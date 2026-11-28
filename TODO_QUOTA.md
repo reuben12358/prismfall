@@ -294,3 +294,8 @@ proofs `mapgen/puzzles/pit.py` (Gym 8) and `heartgarden.py` (Gym 9), in MODULES,
 - [ ] Left: mid-battle barks for K4 (Scizor, Doublade), Kaito (Memory), the tag battle's Cave turn, J3 (second Pokémon by
   `:ch7_ledger`, stage 4, Tsareena) in `PrismfallSpeech::BARKS` (Z-Power 006); the scanner arch on every other Pokémon
   Center door (only 261 / 281 have it); the announcer's three town lines (door, Mart, after a heal).
+
+## Status: Chapter 4 "Both Ways" staging agent (2026-11-27)
+*Running note. Layer: `mapgen/layouts/story_ch4.py` (V124 CH4_STEP); scenes `plugins/Prismfall Cutscenes/021_Scenes_Ch4.rb`.*
+- [x] Checkpoint 1 (823fde58): Gemini's Ch4 staging as four registered scenes (story/23's words); Ebbmouth Bereaved v1/v2; Teo's LoseText; K2 / Marisol send-out barks.
+- [ ] Next: story_ch4.py on 566 577 570 571 573-575 578 562 561 160 161 164 166 167 168 170 174; build; checkers; Ch5 594 "Juno rejoins"; engine walk (tools/harness/visual/ch4/); GIF.
