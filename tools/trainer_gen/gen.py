@@ -920,7 +920,8 @@ ADMINS.append(("Map 120 Briarwick - first admin battle (Act I; before Gym 2 sinc
       hard={"ab": "HARVEST", "moves": "BRANCHPOKE,SHADOWCLAW,LEECHSEED,WILLOWISP"}),
 ]))
 ADMINS.append(("Map 160 Ebbmouth - Teo Reyes, Ebbmouth Hollow cell (recurring: later battles use versions 1, 2, ...)", "HOLLOW_TEO", "Teo", 23,
-    "Tell my sister— no. Don't tell her anything.", [
+    # still masked when he loses (story/23_SCRIPT_CH4.md asks for this line; "Tell my sister—" suits a later version)
+    "Not now — not NOW, it's jammed—", [
     # Teo fights on the stalled mill-race (WATER_SURFACE, set by TRAINER_FIELDS): Water x1.5 and Swift Swim doubles Speed
     # with no rain. No transition play on purpose - this is the fight before Gym 3 teaches the field.
     P("CARVANHA", 19, "ROUGHSKIN", "ORANBERRY", "JOLLY", "AQUAJET,BITE,POISONFANG,SCARYFACE", "A",
@@ -1021,6 +1022,32 @@ def patch(mons, sp, **kw):
 EXTRA = []  # (note, ttype, name, base_version, cap, lose, mons, mega_std)
 def X(note, tt, nm, v, cap, lose, mons, mega_std=False):
     EXTRA.append((note, tt, nm, v, cap, lose, mons, mega_std))
+
+# ------------------------------------------------------------------------------
+# Ch4 Ebbmouth (story/23_SCRIPT_CH4.md; mapgen/layouts/story_ch4.py), before Gym 3 (cap 23): the Bereaved of the
+# Ebbmouth cell, Lv 20-22, Water / Dark / Poison with no Electric or Grass. v1 = the night on the towpath (a DOUBLE:
+# TrainerBattle.start(:HOLLOW_GRUNT_M, "Bereaved", 1, :HOLLOW_GRUNT_F, "Bereaved", 1), :WATER_SURFACE); v2 = the
+# Reyes Cellar's rearguard (166, two singles). Version 0 of the grunt types is Saltmere's "Grunt" pair.
+X("Ch4 Ebbmouth, the night (160) - the Bereaved on the towpath, double (first)", "HOLLOW_GRUNT_M", "Bereaved", 1, 23,
+  "Go on, then. Stand on the bank and watch it all go.", [
+    P("BASCULIN", 20, "RECKLESS", "ORANBERRY", "ADAMANT", "AQUAJET,BITE,FLAIL,TAILWHIP", "A"),
+    P("STUNKY", 21, "STENCH", "ORANBERRY", "JOLLY", "FURYSWIPES,BITE,POISONGAS,SMOKESCREEN", "A", only="nocasual"),
+])
+X("Ch4 Ebbmouth, the night (160) - the Bereaved on the towpath, double (second)", "HOLLOW_GRUNT_F", "Bereaved", 1, 23,
+  "You're not Meridian. Then why are you in our way?", [
+    P("BUIZEL", 20, "SWIFTSWIM", "ORANBERRY", "JOLLY", "QUICKATTACK,WATERGUN,BITE,TAILWHIP", "S"),
+    P("CROAGUNK", 21, "DRYSKIN", "ORANBERRY", "ADAMANT", "POISONSTING,REVENGE,ASTONISH,TAUNT", "A", only="nocasual"),
+])
+X("Ch4 Reyes Cellar (166) - the Bereaved packing the cell (first single)", "HOLLOW_GRUNT_M", "Bereaved", 2, 23,
+  "Fine. Take the stairs. Take the sacks. Not the wire.", [
+    P("CROAGUNK", 21, "DRYSKIN", "ORANBERRY", "ADAMANT", "POISONSTING,REVENGE,ASTONISH,MUDSLAP", "A"),
+    P("BASCULIN", 22, "RECKLESS", "ORANBERRY", "ADAMANT", "AQUAJET,BITE,SCARYFACE,FLAIL", "A", only="nocasual"),
+])
+X("Ch4 Reyes Cellar (166) - the Bereaved packing the cell (second single)", "HOLLOW_GRUNT_F", "Bereaved", 2, 23,
+  "He said you were all right. He didn't say you were good.", [
+    P("STUNKY", 21, "AFTERMATH", "ORANBERRY", "JOLLY", "FURYSWIPES,ACIDSPRAY,BITE,SMOKESCREEN", "A"),
+    P("BUIZEL", 22, "SWIFTSWIM", "ORANBERRY", "JOLLY", "QUICKATTACK,SWIFT,BITE,WATERGUN", "S", only="nocasual"),
+])
 
 # ------------------------------------------------------------------------------
 # Ch5 Wave 0 rescue (2026-11-23): the Gala raid and the service-lift stair (mapgen/layouts/lumen_interiors.py 186 / 951;

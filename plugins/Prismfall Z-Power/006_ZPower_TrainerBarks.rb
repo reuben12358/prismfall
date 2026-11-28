@@ -14,6 +14,20 @@ module PrismfallSpeech
   BARKS = {
     # Chapter 6 (story/25_SCRIPT_CH6.md): Gym 5, "(When her ace enters:)" - her Claydol, nicknamed Effigy.
     [:LEADER_SAHAR, "Sahar"] => { :sendout => { :CLAYDOL => "Effigy. We've dug up older things than this one." } },
+    # Chapter 4 (story/23_SCRIPT_CH4.md): K2 on Gullcry Cliffs, "(When Honedge enters:)" (versions 20-22, Hard
+    # 120-122, Casual 220-222), and Gym 3, "(When her ace enters:)", her Gyarados nicknamed Lucky.
+    [:RIVAL_KESTREL, "Kestrel", 20]  => { :sendout => { :HONEDGE => "Go on, Morwen. Show them how she held a line." } },
+    [:RIVAL_KESTREL, "Kestrel", 21]  => { :sendout => { :HONEDGE => "Go on, Morwen. Show them how she held a line." } },
+    [:RIVAL_KESTREL, "Kestrel", 22]  => { :sendout => { :HONEDGE => "Go on, Morwen. Show them how she held a line." } },
+    [:RIVAL_KESTREL, "Kestrel", 120] => { :sendout => { :HONEDGE => "Go on, Morwen. Show them how she held a line." } },
+    [:RIVAL_KESTREL, "Kestrel", 121] => { :sendout => { :HONEDGE => "Go on, Morwen. Show them how she held a line." } },
+    [:RIVAL_KESTREL, "Kestrel", 122] => { :sendout => { :HONEDGE => "Go on, Morwen. Show them how she held a line." } },
+    [:RIVAL_KESTREL, "Kestrel", 220] => { :sendout => { :HONEDGE => "Go on, Morwen. Show them how she held a line." } },
+    [:RIVAL_KESTREL, "Kestrel", 221] => { :sendout => { :HONEDGE => "Go on, Morwen. Show them how she held a line." } },
+    [:RIVAL_KESTREL, "Kestrel", 222] => { :sendout => { :HONEDGE => "Go on, Morwen. Show them how she held a line." } },
+    [:LEADER_MARISOL, "Marisol", 0]   => { :sendout => { :GYARADOS => "Up you come, Lucky! They laughed at you on the docks too!" } },
+    [:LEADER_MARISOL, "Marisol", 100] => { :sendout => { :GYARADOS => "Up you come, Lucky! They laughed at you on the docks too!" } },
+    [:LEADER_MARISOL, "Marisol", 200] => { :sendout => { :GYARADOS => "Up you come, Lucky! They laughed at you on the docks too!" } },
     # K3 on the Marrow Road: "(When Honedge's line enters, now a Doublade:)". K3 only (versions 30-32, Hard 130-132,
     # Casual 230-232); K4 carries a Doublade too and has its own lines.
     [:RIVAL_KESTREL, "Kestrel", 30]  => { :sendout => { :DOUBLADE => "Both blades, Morwen. Both." } },

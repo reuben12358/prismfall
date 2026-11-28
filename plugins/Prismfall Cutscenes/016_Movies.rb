@@ -61,6 +61,10 @@ module Prismfall
     SCENE_BGM = {
       "ch2_dorian_stage"      => ["Gym - Warden Hall"],          # Dorian's spotlight flourish
       "ch2_mourner_sermon"    => ["Theme - Hollow"],             # the Mourner's sermon from the torn canvas
+      "ch4_ebbmouth"          => ["Lerucean Town"],              # Ebbmouth's town theme (story/23)
+      "ch4_ebb_aftermath"     => ["Mood - Tension"],             # after the stutter on the Mill Quay
+      "ch4_frostwick"         => ["Town - Isenmar"],
+      "ch4_sleeping_whale"    => ["Radio - Lullaby", "Mood - Emotion"],   # the bard's song
       "ch5_girei_intro"       => ["Theme - Hollow"],
       "ch5_vogel_climax"      => ["Mood - Tension"],
       "ch5_lowlight_grief"    => ["Mood - Farewell"],
@@ -157,7 +161,17 @@ module Prismfall
       :CH21_ARCEUS      => { :play => :pf_play_ch21_arceus_rethink,    :staged => [285],      :canon => [491],
                              :aliases => [:CH21_FINALE, :THE_LIGHT] },
       :RUIN_AURELIUS_DC => { :play => :play_ruin_aurelius_dc,          :staged => [186],      :canon => [491],
-                             :aliases => [:RUIN_R7_AURELIUS, :RUIN_AURELIUS] }
+                             :aliases => [:RUIN_R7_AURELIUS, :RUIN_AURELIUS] },
+      # Ch4 (021_Scenes_Ch4.rb): Gemini's wave 4b / 5a staging split into the script's beats, story/23's words.
+      # Gemini's own ids (:CH4_EBB_STOPPED, :CH7_FROSTWICK_HEARTH) are not aliases: each covered two or three beats.
+      :CH4_EBBMOUTH_ARRIVAL => { :play => :play_ch4_ebbmouth_arrival, :staged => [160], :canon => [160],
+                                 :aliases => [:EBB_ARRIVAL] },
+      :CH4_STRIKE_VOTE      => { :play => :play_ch4_strike_vote,      :staged => [167], :canon => [167],
+                                 :aliases => [:MILL_QUAY_VOTE] },
+      :CH4_FROSTWICK_GATE   => { :play => :play_ch4_frostwick_gate,   :staged => [570], :canon => [570],
+                                 :aliases => [:FROSTWICK_ARRIVAL] },
+      :CH4_SLEEPING_WHALE   => { :play => :play_ch4_sleeping_whale,   :staged => [573], :canon => [573],
+                                 :aliases => [:TWO_HEARTHS_BARD] }
     }
 
     # Ch5: story/24_SCRIPT_CH5.md keeps the glass Lowlight for map 608 after the boss (SH-1 beat 4: "no streets

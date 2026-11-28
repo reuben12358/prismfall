@@ -30826,7 +30826,7 @@ Pokemon = PHANTUMP,16
 #-------------------------------
 [HOLLOW_TEO,Teo]
 Items = SUPERPOTION
-LoseText = Tell my sister— no. Don't tell her anything.
+LoseText = Not now — not NOW, it's jammed—
 Pokemon = CARVANHA,19
     Moves = AQUAJET,BITE,POISONFANG,SCARYFACE
     Ability = ROUGHSKIN
@@ -30849,7 +30849,7 @@ Pokemon = CHEWTLE,21
 #-------------------------------
 [HOLLOW_TEO,Teo,100]
 Items = SUPERPOTION,SUPERPOTION
-LoseText = Tell my sister— no. Don't tell her anything.
+LoseText = Not now — not NOW, it's jammed—
 Pokemon = CARVANHA,19
     Moves = AQUAJET,CRUNCH,POISONFANG,ICEFANG
     Ability = SPEEDBOOST
@@ -30881,7 +30881,7 @@ Pokemon = CHEWTLE,21
     EV = 126,126,4,0,0,0
 #-------------------------------
 [HOLLOW_TEO,Teo,200]
-LoseText = Tell my sister— no. Don't tell her anything.
+LoseText = Not now — not NOW, it's jammed—
 Pokemon = ARROKUDA,18
     Moves = AQUAJET,BITE,FURYATTACK,AGILITY
     Ability = SWIFTSWIM
@@ -45150,6 +45150,186 @@ Pokemon = YAMASK,24
     Nature = BOLD
     IV = 8
     EV = 0
+#-------------------------------
+[HOLLOW_GRUNT_M,Bereaved,1]
+Items = SUPERPOTION
+LoseText = Go on, then. Stand on the bank and watch it all go.
+Pokemon = BASCULIN,20
+    Moves = AQUAJET,BITE,FLAIL,TAILWHIP
+    Ability = RECKLESS
+    Item = ORANBERRY
+    Nature = ADAMANT
+    IV = 12
+Pokemon = STUNKY,21
+    Moves = FURYSWIPES,BITE,POISONGAS,SMOKESCREEN
+    Ability = STENCH
+    Item = ORANBERRY
+    Nature = JOLLY
+    IV = 12
+#-------------------------------
+[HOLLOW_GRUNT_M,Bereaved,101]
+Items = SUPERPOTION,SUPERPOTION
+LoseText = Go on, then. Stand on the bank and watch it all go.
+Pokemon = BASCULIN,20
+    Moves = AQUAJET,BITE,FLAIL,TAILWHIP
+    Ability = RECKLESS
+    Item = ORANBERRY
+    Nature = ADAMANT
+    IV = 20
+    EV = 4,120,0,120,0,0
+Pokemon = STUNKY,21
+    Moves = FURYSWIPES,BITE,POISONGAS,SMOKESCREEN
+    Ability = STENCH
+    Item = ORANBERRY
+    Nature = JOLLY
+    IV = 20
+    EV = 4,126,0,126,0,0
+#-------------------------------
+[HOLLOW_GRUNT_M,Bereaved,201]
+LoseText = Go on, then. Stand on the bank and watch it all go.
+Pokemon = BASCULIN,18
+    Moves = AQUAJET,BITE,FLAIL,TAILWHIP
+    Ability = RECKLESS
+    Item = ORANBERRY
+    Nature = ADAMANT
+    IV = 4
+    EV = 0
+# Ch4 Ebbmouth, the night (160) - the Bereaved on the towpath, double (second)
+#-------------------------------
+[HOLLOW_GRUNT_F,Bereaved,1]
+Items = SUPERPOTION
+LoseText = You're not Meridian. Then why are you in our way?
+Pokemon = BUIZEL,20
+    Moves = QUICKATTACK,WATERGUN,BITE,TAILWHIP
+    Ability = SWIFTSWIM
+    Item = ORANBERRY
+    Nature = JOLLY
+    IV = 12
+Pokemon = CROAGUNK,21
+    Moves = POISONSTING,REVENGE,ASTONISH,TAUNT
+    Ability = DRYSKIN
+    Item = ORANBERRY
+    Nature = ADAMANT
+    IV = 12
+#-------------------------------
+[HOLLOW_GRUNT_F,Bereaved,101]
+Items = SUPERPOTION,SUPERPOTION
+LoseText = You're not Meridian. Then why are you in our way?
+Pokemon = BUIZEL,20
+    Moves = QUICKATTACK,WATERGUN,BITE,TAILWHIP
+    Ability = SWIFTSWIM
+    Item = ORANBERRY
+    Nature = JOLLY
+    IV = 20
+    EV = 4,0,0,120,120,0
+Pokemon = CROAGUNK,21
+    Moves = POISONSTING,REVENGE,ASTONISH,TAUNT
+    Ability = DRYSKIN
+    Item = ORANBERRY
+    Nature = ADAMANT
+    IV = 20
+    EV = 4,126,0,126,0,0
+#-------------------------------
+[HOLLOW_GRUNT_F,Bereaved,201]
+LoseText = You're not Meridian. Then why are you in our way?
+Pokemon = BUIZEL,18
+    Moves = QUICKATTACK,WATERGUN,BITE,TAILWHIP
+    Ability = SWIFTSWIM
+    Item = ORANBERRY
+    Nature = JOLLY
+    IV = 4
+    EV = 0
+# Ch4 Reyes Cellar (166) - the Bereaved packing the cell (first single)
+#-------------------------------
+[HOLLOW_GRUNT_M,Bereaved,2]
+Items = SUPERPOTION
+LoseText = Fine. Take the stairs. Take the sacks. Not the wire.
+Pokemon = CROAGUNK,21
+    Moves = POISONSTING,REVENGE,ASTONISH,MUDSLAP
+    Ability = DRYSKIN
+    Item = ORANBERRY
+    Nature = ADAMANT
+    IV = 12
+Pokemon = BASCULIN,22
+    Moves = AQUAJET,BITE,SCARYFACE,FLAIL
+    Ability = RECKLESS
+    Item = ORANBERRY
+    Nature = ADAMANT
+    IV = 12
+#-------------------------------
+[HOLLOW_GRUNT_M,Bereaved,102]
+Items = SUPERPOTION,SUPERPOTION
+LoseText = Fine. Take the stairs. Take the sacks. Not the wire.
+Pokemon = CROAGUNK,21
+    Moves = POISONSTING,REVENGE,ASTONISH,MUDSLAP
+    Ability = DRYSKIN
+    Item = ORANBERRY
+    Nature = ADAMANT
+    IV = 20
+    EV = 4,126,0,126,0,0
+Pokemon = BASCULIN,22
+    Moves = AQUAJET,BITE,SCARYFACE,FLAIL
+    Ability = RECKLESS
+    Item = ORANBERRY
+    Nature = ADAMANT
+    IV = 20
+    EV = 4,132,0,132,0,0
+#-------------------------------
+[HOLLOW_GRUNT_M,Bereaved,202]
+LoseText = Fine. Take the stairs. Take the sacks. Not the wire.
+Pokemon = CROAGUNK,19
+    Moves = POISONSTING,REVENGE,ASTONISH,MUDSLAP
+    Ability = DRYSKIN
+    Item = ORANBERRY
+    Nature = ADAMANT
+    IV = 4
+    EV = 0
+# Ch4 Reyes Cellar (166) - the Bereaved packing the cell (second single)
+#-------------------------------
+[HOLLOW_GRUNT_F,Bereaved,2]
+Items = SUPERPOTION
+LoseText = He said you were all right. He didn't say you were good.
+Pokemon = STUNKY,21
+    Moves = FURYSWIPES,ACIDSPRAY,BITE,SMOKESCREEN
+    Ability = AFTERMATH
+    Item = ORANBERRY
+    Nature = JOLLY
+    IV = 12
+Pokemon = BUIZEL,22
+    Moves = QUICKATTACK,SWIFT,BITE,WATERGUN
+    Ability = SWIFTSWIM
+    Item = ORANBERRY
+    Nature = JOLLY
+    IV = 12
+#-------------------------------
+[HOLLOW_GRUNT_F,Bereaved,102]
+Items = SUPERPOTION,SUPERPOTION
+LoseText = He said you were all right. He didn't say you were good.
+Pokemon = STUNKY,21
+    Moves = FURYSWIPES,ACIDSPRAY,BITE,SMOKESCREEN
+    Ability = AFTERMATH
+    Item = ORANBERRY
+    Nature = JOLLY
+    IV = 20
+    EV = 4,126,0,126,0,0
+Pokemon = BUIZEL,22
+    Moves = QUICKATTACK,SWIFT,BITE,WATERGUN
+    Ability = SWIFTSWIM
+    Item = ORANBERRY
+    Nature = JOLLY
+    IV = 20
+    EV = 4,0,0,132,132,0
+#-------------------------------
+[HOLLOW_GRUNT_F,Bereaved,202]
+LoseText = He said you were all right. He didn't say you were good.
+Pokemon = STUNKY,19
+    Moves = FURYSWIPES,ACIDSPRAY,BITE,SMOKESCREEN
+    Ability = AFTERMATH
+    Item = ORANBERRY
+    Nature = JOLLY
+    IV = 4
+    EV = 0
+# Ch5 Gala raid (186) - Juno as the PC's partner in the tag battle
 #-------------------------------
 [MERIDIAN_DIRECTORATE,Sergeant,6]
 Items = SUPERPOTION,SUPERPOTION
