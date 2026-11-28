@@ -149,3 +149,13 @@ events:
   at: [47, 26]
   to: {map: 579, x: 37, y: 1, dir: down}
   se: null
+- type: event
+  name: Cold camp
+  pages:
+  - commands: ['A camp, two nights cold. Three sleeping hollows in the snow, close together. Strips of orange cloth in the dead fire: Meridian survey flags, used
+        as kindling.', 'Beside the ash, half a carved bark mask with the same sad face as the masks in Briarwick. Someone stopped carving it halfway.', 'Over the
+        three sets of footprints going north, a fourth set, newer, bigger strides. Boots. In a hurry.']
+    trigger: action
+    move: fixed
+  at: [26, 25]
+  story: ch4

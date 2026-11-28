@@ -22,22 +22,66 @@ events:
   name: Marisol
   at: [10, 8]
   pages:
-  - graphic: {sprite: trainer_SWIMMER_F, dir: down}
-    commands:
-    - 'Marisol Reyes: The Ebb runs both ways. Always has. Lately it can''t decide.'
-    - 'Marisol Reyes: Let''s see if you can!'
-    - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_MARISOL), double: false)'
+  - commands:
+    - if: pfm_get(:ch4_gym3_tried)
       then:
-      - 'Marisol Reyes: Ha! You rode it both ways. Good.'
-      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_MARISOL))'}
-      - {script: 'pbReceiveItem(:TM03)'}
-      - 'Marisol Reyes: Water Pulse. It hits like a wave and leaves them dizzy.'
-      - 'Later, over smoked eel on the quay:'
-      - 'Marisol Reyes: Meridian pays my people. Meridian''s killing my river. Pick one, kid, I dare you.'
-      - selfswitch: [A, true]
-  - cond: {self: A}
-    graphic: {sprite: trainer_SWIMMER_F, dir: down}
-    commands: ['Marisol Reyes: Go on. The river''s still running. For now.']
+      - '\pf[MARISOL,happy,,Marisol]Marisol: Back in the water! That''s the spirit. That''s the ONLY spirit.'
+      - &id001
+        if: 'Prismfall.gym_battle(pfm_gym(:LEADER_MARISOL), double: false)'
+        then:
+        - '\pf[MARISOL,happy,,Marisol]Marisol: ...'
+        - 'Marisol: HA! Tides take it, you rode it both ways!'
+        - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_MARISOL))'}
+        - You received the TIDETURN BADGE.
+        - {script: 'pbSEPlay("Anim/HealBell", 70, 80); pbWait(0.5)
+
+            pbSEPlay("Anim/HealBell", 70, 95); pbWait(0.5)
+
+            pbSEPlay("Anim/HealBell", 80, 55); pbWait(0.8)
+
+            pfm_flash(255, 240, 200, 10, 50)'}
+        - {wait: 24}
+        - '\pf[MARISOL,shocked,,Marisol]Marisol: ...Your box is singing.'
+        - 'Marisol: My da had a harmonium. Played three notes like that and called it a hymn.'
+        - 'Marisol: Never went to chapel in his life.'
+        - {script: 'pbReceiveItem(:TM03)'}
+        - '\pf[MARISOL,happy,,Marisol]Marisol: Water Pulse. Hits like a wave, leaves ''em seasick.'
+        - 'Marisol: And that badge is the Guild''s word, and the Accord''s, that Pokémon up to level twenty-seven will heed you.'
+        - 'Marisol: Come up on the quay. I''m buying you an eel.'
+        - 'Marisol: I''m buying the whole quay an eel.'
+        - var: [CH4_STEP, 6]
+        - selfswitch: [A, true]
+      else:
+      - {script: 'pfm_set(:ch4_gym3_tried)'}
+      - {script: 'pbSEPlay("Ring Glass Harmonic", 35, 60)'}
+      - move:
+          who: Marisol
+          route: [turn_down]
+          wait: true
+      - {wait: 16}
+      - if: pf_chose?(:ch4_teo, :report)
+        then: ['\pf[MARISOL,angry,,Marisol]Marisol: You told them his name. Right. I''ve thought about it all night.', 'Marisol: I''d have done the same, maybe. If
+            he weren''t mine.', 'Marisol: I''m not going to throw this to make you feel bad.', 'Marisol: I''m going to win it to make ME feel better.']
+      - if: pf_chose?(:ch4_teo, :keep_secret)
+        then: ['\pf[MARISOL,smug,,Marisol]Marisol: You kept your mouth shut last night.', 'Marisol: In Ebbmouth that''s worth more than a badge.', 'Marisol: You''re
+            still not getting one free.']
+      - if: pf_chose?(:ch4_teo, :confront)
+        then: ['\pf[MARISOL,smug,,Marisol]Marisol: You saw me at my worst last night.', 'Marisol: Swearing at a kitchen table with a teapot full of keys.', 'Marisol:
+            Now come and see me at my best.']
+      - '\pf[MARISOL,smug,,Marisol]Marisol: The Ebb runs both ways. Always has. Lately it can''t decide.'
+      - 'Marisol: My river, my rules.'
+      - 'Marisol: Water lifts what floats and drowns what doesn''t. So float, kid!'
+      - *id001
+    trigger: action
+    move: fixed
+    graphic: {sprite: MARISOL, dir: down}
+    story: ch4
+  - commands: ['Marisol Reyes: Go on. The river''s still running. For now.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: MARISOL, dir: down}
+    cond: {self: A}
+    story: ch4
 - type: sign
   name: Intake
   at: [3, 5]

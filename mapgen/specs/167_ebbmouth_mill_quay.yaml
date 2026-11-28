@@ -83,3 +83,74 @@ events:
   at: [2, 17]
   item: HEARTSCALE
   hidden: true
+- type: event
+  name: The Strike Vote
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: pfm_cutscene(:CH4_STRIKE_VOTE)
+      then: []
+      else:
+      - {script: pbBGMFade(1.0)}
+      - {script: 'pfm_tone(-14, -10, 6, 14, 20)'}
+      - {script: '3.times { pbSEPlay("Anim/HealBell", 84, 60); pbWait(0.9) }'}
+      - '\pf[MARISOL,neutral]Marisol: Right. Shut up. Thank you.'
+      - 'Marisol: The Thane wants a levy on the catch.'
+      - 'Marisol: Meridian wants a third of the mill crews gone by spring.'
+      - 'Marisol: The river stopped forty seconds this morning, and the Lattice man says that''s "within tolerance".'
+      - 'Marisol: I''ve a motion to strike. I''ve a motion not to.'
+      - 'Marisol: I''ll hear both and then we''ll vote like people, not gulls.'
+      - 'Young Man on the Wheel: Ask her who pays the Warden''s lamp oil!'
+      - {script: 'pbSEPlay("Crowd cheer", 50, 80)'}
+      - {wait: 20}
+      - 'Marisol: Meridian pays for every lamp on this quay, Teo, yours included, and you know it.'
+      - '\pf[TEO,smug]Teo: Then turn yours off, sis. I have.'
+      - 'Teo: They take the river at night! Every night!'
+      - 'Teo: You sleep and the Ebb stops and in the morning it''s "within tolerance"!'
+      - 'Teo: Strike! Strike or drown!'
+      - {script: 'pbSEPlay("Crowd cheer", 76, 100)'}
+      - {wait: 20}
+      - 'Mrs Reyes: TEODOR. Come down off that wheel.'
+      - 'Mrs Reyes: You''ll fall in like your father.'
+      - '\pf[TEO,neutral]Teo: \pfe[sweat]...Hi, Ma.'
+      - {script: 'pbBGMFade(0.2)
+
+          pbSEPlay("Ring Glass Harmonic", 70, 76)'}
+      - {script: 'pfm_tone(-24, -18, 12, 42, 20)'}
+      - {wait: 60}
+      - {script: 'pbSEPlay("Anim/Water5", 86, 90)
+
+          pfm_shake(5, 16, 8)'}
+      - {script: 'pfm_tone(-14, -10, 6, 14, 20)'}
+      - '\pf[MARISOL,sad]Marisol: One minute. That''s a minute now.'
+      - 'Marisol: We don''t vote in the dark.'
+      - 'Marisol: Every hall votes at first light, the way we always have.'
+      - 'Marisol: Go home. Kiss somebody. Count your nets.'
+      - '\pf[TEO,happy]Teo: You''re the ferry kid. The null one.'
+      - 'Teo: Yes, I know; the fishwives here write to the fishwives in Saltmere.'
+      - 'Teo: Teo. Teo Reyes. The disaster in the family.'
+      - 'Teo: Free lesson, since you came all this way.'
+      - 'Teo: The Ebb runs in on the morning tide and out at night. Three hundred years.'
+      - 'Teo: My da set his watch by it.'
+      - '\pf[TEO,angry]Teo: Now it stops when Meridian gets thirsty. Count it with me next time.'
+      - 'Teo: One. Two. It''s always on the hour. Rivers don''t wear watches.'
+      - 'Teo: Don''t tell my sister I was charming.'
+      - 'Teo: She thinks I''m a lost cause. It''s the one thing we agree on.'
+      - '\pf[MARISOL,sad]Marisol: He''s nineteen. He thinks shouting is a plan.'
+      - 'Marisol: Gym''s open at first light, after the vote.'
+      - 'Marisol: Get some sleep, kid. There''s a bed at the Center.'
+      - {script: 'pfm_tone(0, 0, 0, 0, 20)'}
+    - var: [CH4_STEP, 3]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH4_STEP, 2]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH4_STEP, 3]
+  at: [1, 1]
+  story: ch4

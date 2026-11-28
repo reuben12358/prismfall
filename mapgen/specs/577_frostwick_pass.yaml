@@ -830,14 +830,25 @@ events:
   at: [8, 36]
   pages:
   - trigger: action
-    commands: ['THE HANDFAST ARCH: half whale-jaw, half living briar, raised when the border was last agreed.', A brass Meridian sunburst has been bolted
-        across the keystone. The bolts are new and very shiny.]
+    commands: ['THE HANDFAST ARCH: half whale-jaw, half living briar, raised when the border was last agreed.', A brass Meridian sunburst has been bolted across the
+        keystone. The bolts are new and very shiny.]
 - type: event
   name: Toll hut ledgers
   at: [36, 78]
   pages:
-  - trigger: action
-    commands: ['Two ledgers on the empty toll hut''s counter, one per kingdom. They disagree about everything, including the date.']
+  - commands:
+    - Two ledgers on the empty toll hut's counter, one per kingdom. They disagree about everything, including the date.
+    - selfswitch: [A, true]
+    trigger: action
+    move: fixed
+    story: ch4
+  - commands: ['The Elowen ledger has a new entry, two days old: "Three on foot. Grey cloaks. Paid in silk."', 'The Isenmar ledger, same day: "Nobody."']
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+      self: A
+    story: ch4
 - type: event
   name: Bothy keeper
   at: [16, 82]
@@ -959,12 +970,130 @@ events:
   dir: down
   sprite: trainer_BLACKBELT
   trainer: [BLACKBELT, Hrodgar]
-  intro: Elowen side, Isenmar side. Nobody crosses my arch without a fair fight.
-  after: A fair fight. Pass, and don't trust the toll hut's ledgers.
+  intro: I keep the arch. The Elowen forester keeps the other half. We've never agreed which half is which.
+  after: Pass. You've a thaw in you. Isenmar respects a thaw. It doesn't trust one.
+  story_fields: ch4
 - type: event
   name: Snow bank
   at: [17, 3]
   pages:
   - trigger: action
-    commands: ['A steep bank of packed snow, scored with sled-tracks, climbs into the giant trees: the bottom of the old drove road (the Wolfsrime).', You
-        could slide down it from the top. Nobody climbs up it.]
+    commands: ['A steep bank of packed snow, scored with sled-tracks, climbs into the giant trees: the bottom of the old drove road (the Wolfsrime).', You could slide
+        down it from the top. Nobody climbs up it.]
+- type: event
+  name: Under the Arch 1
+  pages:
+  - commands: []
+    trigger: touch
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm_get(:ch4_under_arch)'
+      then:
+      - {script: 'pfm_set(:ch4_under_arch)'}
+      - {script: 'pfm_tone(-6, -4, 10, 10, 30)'}
+      - {wait: 24}
+      - raw:
+        - 203
+        - [8, 2, 3]
+      - {wait: 20}
+      - {script: 'pbSEPlay("Ring Glass Harmonic", 45, 150)
+
+          pfm_glow(255, 220, 120, 12, 16)'}
+      - {wait: 16}
+      - {script: pfm_pan_home(20)}
+      - You walk under it. For a step you are in neither kingdom.
+      - move:
+          who: player
+          route: [turn_down, wait 8]
+          wait: true
+      - {script: 'pbSEPlay("Heartbeat Sub-Pulse", 55, 100)
+
+          pfm_flash(255, 255, 255, 6, 40)'}
+      - {wait: 30}
+      - {script: 'pfm_tone(0, 0, 0, 0, 30)'}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+    through: true
+  at: [8, 37]
+  story: ch4
+- type: event
+  name: Under the Arch 2
+  pages:
+  - commands: []
+    trigger: touch
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm_get(:ch4_under_arch)'
+      then:
+      - {script: 'pfm_set(:ch4_under_arch)'}
+      - {script: 'pfm_tone(-6, -4, 10, 10, 30)'}
+      - {wait: 24}
+      - raw:
+        - 203
+        - [8, 2, 3]
+      - {wait: 20}
+      - {script: 'pbSEPlay("Ring Glass Harmonic", 45, 150)
+
+          pfm_glow(255, 220, 120, 12, 16)'}
+      - {wait: 16}
+      - {script: pfm_pan_home(20)}
+      - You walk under it. For a step you are in neither kingdom.
+      - move:
+          who: player
+          route: [turn_down, wait 8]
+          wait: true
+      - {script: 'pbSEPlay("Heartbeat Sub-Pulse", 55, 100)
+
+          pfm_flash(255, 255, 255, 6, 40)'}
+      - {wait: 30}
+      - {script: 'pfm_tone(0, 0, 0, 0, 30)'}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+    through: true
+  at: [8, 38]
+  story: ch4
+- type: event
+  name: Under the Arch 3
+  pages:
+  - commands: []
+    trigger: touch
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm_get(:ch4_under_arch)'
+      then:
+      - {script: 'pfm_set(:ch4_under_arch)'}
+      - {script: 'pfm_tone(-6, -4, 10, 10, 30)'}
+      - {wait: 24}
+      - raw:
+        - 203
+        - [8, 2, 3]
+      - {wait: 20}
+      - {script: 'pbSEPlay("Ring Glass Harmonic", 45, 150)
+
+          pfm_glow(255, 220, 120, 12, 16)'}
+      - {wait: 16}
+      - {script: pfm_pan_home(20)}
+      - You walk under it. For a step you are in neither kingdom.
+      - move:
+          who: player
+          route: [turn_down, wait 8]
+          wait: true
+      - {script: 'pbSEPlay("Heartbeat Sub-Pulse", 55, 100)
+
+          pfm_flash(255, 255, 255, 6, 40)'}
+      - {wait: 30}
+      - {script: 'pfm_tone(0, 0, 0, 0, 30)'}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+    through: true
+  at: [8, 39]
+  story: ch4

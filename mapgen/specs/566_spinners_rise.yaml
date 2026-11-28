@@ -27,26 +27,68 @@ events:
   name: The Fleece Cross
   at: [50, 34]
   pages:
-  - trigger: action
-    commands: ['THE FLEECE CROSS. A market cross from the old wool fairs, hung with yarn tied by every spinner who ever sold here.', The newest ribbon is
-        dyed with all three of the Ford's colours. It is still wet.]
+  - commands:
+    - THE FLEECE CROSS. A market cross from the old wool fairs, hung with yarn tied by every spinner who ever sold here.
+    - The newest ribbon is dyed with all three of the Ford's colours. It is still wet.
+    - {script: 'pfm_set(:ch4_fleece_cross)'}
+    trigger: action
+    move: fixed
+    story: ch4
 - type: event
   name: Ribbon-tier
   at: [52, 36]
   pages:
-  - graphic: {sprite: NPC 27, dir: down}
+  - commands: ['Ribbon-tier: Tie one for the road. The cross remembers who passed. The tax-man does too, but the cross is kinder.']
     trigger: action
     move: fixed
-    commands: ['Ribbon-tier: Tie one for the road. The cross remembers who passed. The tax-man does too, but the cross is kinder.']
+    graphic: {sprite: NPC 27, dir: down}
+    story: ch4
+  - commands:
+    - if: pfm_get(:ch4_fleece_cross)
+      then: ['Ribbon-tier: Three women in grey tied a ribbon here two nights back.', 'Ribbon-tier: Grey ribbon. Nobody ties grey.', 'Ribbon-tier: One of them cut
+          it off the spool with shears so sharp the end didn''t fray.', 'Ribbon-tier: You don''t see that outside Briarwick.']
+      else: ['Ribbon-tier: Tie one for the road. The cross remembers who passed. The tax-man does too, but the cross is kinder.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 27, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 4]
+    story: ch4
+  - commands: ['Ribbon-tier: Tie one for the road. The cross remembers who passed. The tax-man does too, but the cross is kinder.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 27, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+    story: ch4
 - type: event
   name: Shepherd
   at: [60, 92]
   pages:
-  - graphic: {sprite: NPC 20, dir: down}
+  - commands:
+    - 'Shepherd: The hamlet sleeps anyone the fell catches out. Third cottage, door''s never locked. Mind the dog. The dog is a Lillipup and it is in charge.'
+    - selfswitch: [A, true]
     trigger: action
     move: fixed
-    commands: ['Shepherd: The hamlet sleeps anyone the fell catches out. Third cottage, door''s never locked. Mind the dog. The dog is a Lillipup and it
-        is in charge.']
+    graphic: {sprite: NPC 20, dir: down}
+    story: ch4
+  - commands: ['Shepherd: Boy in a black coat came up the drove road yesterday at a run.', 'Shepherd: Didn''t stop at the Cross.', 'Shepherd: Everybody stops at the
+        Cross. Even the Wooloo stop at the Cross.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 4]
+      self: A
+    story: ch4
+  - commands: ['Shepherd: The hamlet sleeps anyone the fell catches out. Third cottage, door''s never locked. Mind the dog. The dog is a Lillipup and it is in charge.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+      self: A
+    story: ch4
 - type: event
   name: Third cottage
   at: [71, 91]
@@ -160,12 +202,12 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "if $game_variables[603] == 1\n  steps = $stats.distance_walked - $game_variables[604]\n  ev = $game_map.events.values.find { |e| e.name\
-        \ == 'Shepherd boy' }\n  $game_self_switches[[566, ev.id, 'A']] = false if ev\n  if steps <= 73\n    $game_variables[603] = 2\n    pbMessage(_INTL('You\
-        \ reach the Fleece Cross first! A moment later the Skiddo skids up in a spray of gravel, and the boy stares.'))\n    pbMessage(_INTL('Shepherd boy:\
-        \ ...You took the drove road. Nobody takes the drove road. Here, you won it fair.'))\n    pbReceiveItem(:QUICKCLAW)\n    pfm_set(:ram_race_won)\
-        \ rescue nil\n  else\n    $game_variables[603] = 3\n    pbMessage(_INTL('The boy is already at the cross, lying in the grass with his hands behind\
-        \ his head, pretending he has been there for hours.'))\n  end\n  $game_map.need_refresh = true\nend"}
+    - {script: "if $game_variables[603] == 1\n  steps = $stats.distance_walked - $game_variables[604]\n  ev = $game_map.events.values.find { |e| e.name == 'Shepherd\
+        \ boy' }\n  $game_self_switches[[566, ev.id, 'A']] = false if ev\n  if steps <= 73\n    $game_variables[603] = 2\n    pbMessage(_INTL('You reach the Fleece\
+        \ Cross first! A moment later the Skiddo skids up in a spray of gravel, and the boy stares.'))\n    pbMessage(_INTL('Shepherd boy: ...You took the drove road.\
+        \ Nobody takes the drove road. Here, you won it fair.'))\n    pbReceiveItem(:QUICKCLAW)\n    pfm_set(:ram_race_won) rescue nil\n  else\n    $game_variables[603]\
+        \ = 3\n    pbMessage(_INTL('The boy is already at the cross, lying in the grass with his hands behind his head, pretending he has been there for hours.'))\n\
+        \  end\n  $game_map.need_refresh = true\nend"}
 - type: event
   name: Ram Race finish 2
   at: [48, 33]
@@ -173,12 +215,12 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "if $game_variables[603] == 1\n  steps = $stats.distance_walked - $game_variables[604]\n  ev = $game_map.events.values.find { |e| e.name\
-        \ == 'Shepherd boy' }\n  $game_self_switches[[566, ev.id, 'A']] = false if ev\n  if steps <= 73\n    $game_variables[603] = 2\n    pbMessage(_INTL('You\
-        \ reach the Fleece Cross first! A moment later the Skiddo skids up in a spray of gravel, and the boy stares.'))\n    pbMessage(_INTL('Shepherd boy:\
-        \ ...You took the drove road. Nobody takes the drove road. Here, you won it fair.'))\n    pbReceiveItem(:QUICKCLAW)\n    pfm_set(:ram_race_won)\
-        \ rescue nil\n  else\n    $game_variables[603] = 3\n    pbMessage(_INTL('The boy is already at the cross, lying in the grass with his hands behind\
-        \ his head, pretending he has been there for hours.'))\n  end\n  $game_map.need_refresh = true\nend"}
+    - {script: "if $game_variables[603] == 1\n  steps = $stats.distance_walked - $game_variables[604]\n  ev = $game_map.events.values.find { |e| e.name == 'Shepherd\
+        \ boy' }\n  $game_self_switches[[566, ev.id, 'A']] = false if ev\n  if steps <= 73\n    $game_variables[603] = 2\n    pbMessage(_INTL('You reach the Fleece\
+        \ Cross first! A moment later the Skiddo skids up in a spray of gravel, and the boy stares.'))\n    pbMessage(_INTL('Shepherd boy: ...You took the drove road.\
+        \ Nobody takes the drove road. Here, you won it fair.'))\n    pbReceiveItem(:QUICKCLAW)\n    pfm_set(:ram_race_won) rescue nil\n  else\n    $game_variables[603]\
+        \ = 3\n    pbMessage(_INTL('The boy is already at the cross, lying in the grass with his hands behind his head, pretending he has been there for hours.'))\n\
+        \  end\n  $game_map.need_refresh = true\nend"}
 - type: event
   name: Ram Race finish 3
   at: [49, 33]
@@ -186,12 +228,12 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "if $game_variables[603] == 1\n  steps = $stats.distance_walked - $game_variables[604]\n  ev = $game_map.events.values.find { |e| e.name\
-        \ == 'Shepherd boy' }\n  $game_self_switches[[566, ev.id, 'A']] = false if ev\n  if steps <= 73\n    $game_variables[603] = 2\n    pbMessage(_INTL('You\
-        \ reach the Fleece Cross first! A moment later the Skiddo skids up in a spray of gravel, and the boy stares.'))\n    pbMessage(_INTL('Shepherd boy:\
-        \ ...You took the drove road. Nobody takes the drove road. Here, you won it fair.'))\n    pbReceiveItem(:QUICKCLAW)\n    pfm_set(:ram_race_won)\
-        \ rescue nil\n  else\n    $game_variables[603] = 3\n    pbMessage(_INTL('The boy is already at the cross, lying in the grass with his hands behind\
-        \ his head, pretending he has been there for hours.'))\n  end\n  $game_map.need_refresh = true\nend"}
+    - {script: "if $game_variables[603] == 1\n  steps = $stats.distance_walked - $game_variables[604]\n  ev = $game_map.events.values.find { |e| e.name == 'Shepherd\
+        \ boy' }\n  $game_self_switches[[566, ev.id, 'A']] = false if ev\n  if steps <= 73\n    $game_variables[603] = 2\n    pbMessage(_INTL('You reach the Fleece\
+        \ Cross first! A moment later the Skiddo skids up in a spray of gravel, and the boy stares.'))\n    pbMessage(_INTL('Shepherd boy: ...You took the drove road.\
+        \ Nobody takes the drove road. Here, you won it fair.'))\n    pbReceiveItem(:QUICKCLAW)\n    pfm_set(:ram_race_won) rescue nil\n  else\n    $game_variables[603]\
+        \ = 3\n    pbMessage(_INTL('The boy is already at the cross, lying in the grass with his hands behind his head, pretending he has been there for hours.'))\n\
+        \  end\n  $game_map.need_refresh = true\nend"}
 - type: event
   name: Ram Race finish 4
   at: [50, 33]
@@ -199,12 +241,12 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "if $game_variables[603] == 1\n  steps = $stats.distance_walked - $game_variables[604]\n  ev = $game_map.events.values.find { |e| e.name\
-        \ == 'Shepherd boy' }\n  $game_self_switches[[566, ev.id, 'A']] = false if ev\n  if steps <= 73\n    $game_variables[603] = 2\n    pbMessage(_INTL('You\
-        \ reach the Fleece Cross first! A moment later the Skiddo skids up in a spray of gravel, and the boy stares.'))\n    pbMessage(_INTL('Shepherd boy:\
-        \ ...You took the drove road. Nobody takes the drove road. Here, you won it fair.'))\n    pbReceiveItem(:QUICKCLAW)\n    pfm_set(:ram_race_won)\
-        \ rescue nil\n  else\n    $game_variables[603] = 3\n    pbMessage(_INTL('The boy is already at the cross, lying in the grass with his hands behind\
-        \ his head, pretending he has been there for hours.'))\n  end\n  $game_map.need_refresh = true\nend"}
+    - {script: "if $game_variables[603] == 1\n  steps = $stats.distance_walked - $game_variables[604]\n  ev = $game_map.events.values.find { |e| e.name == 'Shepherd\
+        \ boy' }\n  $game_self_switches[[566, ev.id, 'A']] = false if ev\n  if steps <= 73\n    $game_variables[603] = 2\n    pbMessage(_INTL('You reach the Fleece\
+        \ Cross first! A moment later the Skiddo skids up in a spray of gravel, and the boy stares.'))\n    pbMessage(_INTL('Shepherd boy: ...You took the drove road.\
+        \ Nobody takes the drove road. Here, you won it fair.'))\n    pbReceiveItem(:QUICKCLAW)\n    pfm_set(:ram_race_won) rescue nil\n  else\n    $game_variables[603]\
+        \ = 3\n    pbMessage(_INTL('The boy is already at the cross, lying in the grass with his hands behind his head, pretending he has been there for hours.'))\n\
+        \  end\n  $game_map.need_refresh = true\nend"}
 - type: event
   name: Ram Race finish 5
   at: [51, 33]
@@ -212,12 +254,12 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "if $game_variables[603] == 1\n  steps = $stats.distance_walked - $game_variables[604]\n  ev = $game_map.events.values.find { |e| e.name\
-        \ == 'Shepherd boy' }\n  $game_self_switches[[566, ev.id, 'A']] = false if ev\n  if steps <= 73\n    $game_variables[603] = 2\n    pbMessage(_INTL('You\
-        \ reach the Fleece Cross first! A moment later the Skiddo skids up in a spray of gravel, and the boy stares.'))\n    pbMessage(_INTL('Shepherd boy:\
-        \ ...You took the drove road. Nobody takes the drove road. Here, you won it fair.'))\n    pbReceiveItem(:QUICKCLAW)\n    pfm_set(:ram_race_won)\
-        \ rescue nil\n  else\n    $game_variables[603] = 3\n    pbMessage(_INTL('The boy is already at the cross, lying in the grass with his hands behind\
-        \ his head, pretending he has been there for hours.'))\n  end\n  $game_map.need_refresh = true\nend"}
+    - {script: "if $game_variables[603] == 1\n  steps = $stats.distance_walked - $game_variables[604]\n  ev = $game_map.events.values.find { |e| e.name == 'Shepherd\
+        \ boy' }\n  $game_self_switches[[566, ev.id, 'A']] = false if ev\n  if steps <= 73\n    $game_variables[603] = 2\n    pbMessage(_INTL('You reach the Fleece\
+        \ Cross first! A moment later the Skiddo skids up in a spray of gravel, and the boy stares.'))\n    pbMessage(_INTL('Shepherd boy: ...You took the drove road.\
+        \ Nobody takes the drove road. Here, you won it fair.'))\n    pbReceiveItem(:QUICKCLAW)\n    pfm_set(:ram_race_won) rescue nil\n  else\n    $game_variables[603]\
+        \ = 3\n    pbMessage(_INTL('The boy is already at the cross, lying in the grass with his hands behind his head, pretending he has been there for hours.'))\n\
+        \  end\n  $game_map.need_refresh = true\nend"}
 - type: event
   name: Ram Race finish 6
   at: [52, 33]
@@ -225,12 +267,12 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "if $game_variables[603] == 1\n  steps = $stats.distance_walked - $game_variables[604]\n  ev = $game_map.events.values.find { |e| e.name\
-        \ == 'Shepherd boy' }\n  $game_self_switches[[566, ev.id, 'A']] = false if ev\n  if steps <= 73\n    $game_variables[603] = 2\n    pbMessage(_INTL('You\
-        \ reach the Fleece Cross first! A moment later the Skiddo skids up in a spray of gravel, and the boy stares.'))\n    pbMessage(_INTL('Shepherd boy:\
-        \ ...You took the drove road. Nobody takes the drove road. Here, you won it fair.'))\n    pbReceiveItem(:QUICKCLAW)\n    pfm_set(:ram_race_won)\
-        \ rescue nil\n  else\n    $game_variables[603] = 3\n    pbMessage(_INTL('The boy is already at the cross, lying in the grass with his hands behind\
-        \ his head, pretending he has been there for hours.'))\n  end\n  $game_map.need_refresh = true\nend"}
+    - {script: "if $game_variables[603] == 1\n  steps = $stats.distance_walked - $game_variables[604]\n  ev = $game_map.events.values.find { |e| e.name == 'Shepherd\
+        \ boy' }\n  $game_self_switches[[566, ev.id, 'A']] = false if ev\n  if steps <= 73\n    $game_variables[603] = 2\n    pbMessage(_INTL('You reach the Fleece\
+        \ Cross first! A moment later the Skiddo skids up in a spray of gravel, and the boy stares.'))\n    pbMessage(_INTL('Shepherd boy: ...You took the drove road.\
+        \ Nobody takes the drove road. Here, you won it fair.'))\n    pbReceiveItem(:QUICKCLAW)\n    pfm_set(:ram_race_won) rescue nil\n  else\n    $game_variables[603]\
+        \ = 3\n    pbMessage(_INTL('The boy is already at the cross, lying in the grass with his hands behind his head, pretending he has been there for hours.'))\n\
+        \  end\n  $game_map.need_refresh = true\nend"}
 - type: event
   name: Ram Race finish 7
   at: [53, 33]
@@ -238,9 +280,9 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "if $game_variables[603] == 1\n  steps = $stats.distance_walked - $game_variables[604]\n  ev = $game_map.events.values.find { |e| e.name\
-        \ == 'Shepherd boy' }\n  $game_self_switches[[566, ev.id, 'A']] = false if ev\n  if steps <= 73\n    $game_variables[603] = 2\n    pbMessage(_INTL('You\
-        \ reach the Fleece Cross first! A moment later the Skiddo skids up in a spray of gravel, and the boy stares.'))\n    pbMessage(_INTL('Shepherd boy:\
-        \ ...You took the drove road. Nobody takes the drove road. Here, you won it fair.'))\n    pbReceiveItem(:QUICKCLAW)\n    pfm_set(:ram_race_won)\
-        \ rescue nil\n  else\n    $game_variables[603] = 3\n    pbMessage(_INTL('The boy is already at the cross, lying in the grass with his hands behind\
-        \ his head, pretending he has been there for hours.'))\n  end\n  $game_map.need_refresh = true\nend"}
+    - {script: "if $game_variables[603] == 1\n  steps = $stats.distance_walked - $game_variables[604]\n  ev = $game_map.events.values.find { |e| e.name == 'Shepherd\
+        \ boy' }\n  $game_self_switches[[566, ev.id, 'A']] = false if ev\n  if steps <= 73\n    $game_variables[603] = 2\n    pbMessage(_INTL('You reach the Fleece\
+        \ Cross first! A moment later the Skiddo skids up in a spray of gravel, and the boy stares.'))\n    pbMessage(_INTL('Shepherd boy: ...You took the drove road.\
+        \ Nobody takes the drove road. Here, you won it fair.'))\n    pbReceiveItem(:QUICKCLAW)\n    pfm_set(:ram_race_won) rescue nil\n  else\n    $game_variables[603]\
+        \ = 3\n    pbMessage(_INTL('The boy is already at the cross, lying in the grass with his hands behind his head, pretending he has been there for hours.'))\n\
+        \  end\n  $game_map.need_refresh = true\nend"}

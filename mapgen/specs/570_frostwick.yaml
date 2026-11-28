@@ -125,17 +125,36 @@ events:
   - graphic: {sprite: NPC 06, dir: down}
     trigger: action
     move: fixed
-    commands: ['Rimewood honey! The bees sleep all winter, so every jar is a summer someone saved.', Isenmar folk pay in eel. I've learned to like eel.
-        Mostly.]
+    commands: ['Rimewood honey! The bees sleep all winter, so every jar is a summer someone saved.', Isenmar folk pay in eel. I've learned to like eel. Mostly.]
 - type: event
   name: Fishmonger
   at: [40, 28]
   pages:
-  - graphic: {sprite: NPC 20, dir: down}
+  - commands:
+    - Lagoon char, smoked eel, a Spheal-fat candle if your nights are long.
+    - The Elowen lot haggle in poetry. I haggle in fish. We both go home happy.
+    - selfswitch: [A, true]
     trigger: action
     move: fixed
-    commands: ['Lagoon char, smoked eel, a Spheal-fat candle if your nights are long.', The Elowen lot haggle in poetry. I haggle in fish. We both go home
-        happy.]
+    graphic: {sprite: NPC 20, dir: down}
+    story: ch4
+  - commands: ['Fishmonger: Boy in a black coat bought one smoked eel and asked had anyone seen a woman in a mask.', 'Fishmonger: I said, in Frostwick? It''s Thawfeast
+        in a fortnight, love.', 'Fishmonger: Everyone''s in a mask. He didn''t laugh. Then he bought a second eel.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 4]
+      self: A
+    story: ch4
+  - commands: ['Lagoon char, smoked eel, a Spheal-fat candle if your nights are long.', The Elowen lot haggle in poetry. I haggle in fish. We both go home happy.]
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+      self: A
+    story: ch4
 - type: event
   name: Girl in ogre mask
   at: [9, 26]
@@ -180,11 +199,45 @@ events:
   name: Old woman by the brazier
   at: [30, 33]
   pages:
-  - graphic: {sprite: NPC 28, dir: down}
+  - commands:
+    - Lights in the Glade after dark. Flying squirrels, my gran said. Shocking little things.
+    - selfswitch: [A, true]
     trigger: action
     move: fixed
-    commands: ['Lights in the Glade after dark. Flying squirrels, my gran said. Shocking little things.', 'The Glade? Up the Rimewood path, if you can get
-        past the sapling. Nobody can. That''s why it''s still got squirrels.']
+    graphic: {sprite: NPC 28, dir: down}
+    story: ch4
+  - commands:
+    - The Glade? Up the Rimewood path, if you can get past the sapling. Nobody can. That's why it's still got squirrels.
+    - selfswitch: [B, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 28, dir: down}
+    cond: {self: A}
+    story: ch4
+  - commands: ['The Glade? Up the Rimewood path, if you can get past the sapling. Nobody can. That''s why it''s still got squirrels.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 28, dir: down}
+    cond: {self: B}
+    story: ch4
+  - commands: ['Old Woman: Three women in grey slept by my brazier two nights back.', 'Old Woman: One had shears on her belt.', 'Old Woman: I woke and my old shawl
+        was mended. Twelve years I''ve had that hole.', 'Old Woman: She didn''t take a thing. Didn''t leave a name.', 'Old Woman: Hollow, the huscarl says.', 'Old
+        Woman: I said, then the Hollow darn better than the huscarls.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 28, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 4]
+      self: B
+    story: ch4
+  - commands: ['The Glade? Up the Rimewood path, if you can get past the sapling. Nobody can. That''s why it''s still got squirrels.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 28, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+      self: B
+    story: ch4
 - type: event
   name: Swinub herder
   at: [50, 39]
@@ -200,8 +253,8 @@ events:
   - graphic: {sprite: NPC 09, dir: down}
     trigger: action
     move: fixed
-    commands: ['Up here we weave the silk that froze in the Rimewood. It never thaws, so it never frays.', 'The walkways? Elowen children learn to cross
-        them before they learn to read.']
+    commands: ['Up here we weave the silk that froze in the Rimewood. It never thaws, so it never frays.', 'The walkways? Elowen children learn to cross them before
+        they learn to read.']
 - type: item
   at: [40, 41]
   item: SNOWBALL
@@ -215,3 +268,158 @@ events:
   at: [8, 44]
   text: SOUTH GATE - The Frostflat Causeway to Saltmere. Unhook the customs chain at the Border Stones on your way.
   post: false
+- type: event
+  name: Frostwick East Gate 1
+  pages:
+  - commands: []
+    trigger: touch
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm_get(:ch4_frostwick_gate)'
+      then:
+      - {script: 'pfm_set(:ch4_frostwick_gate)'}
+      - if: pfm_cutscene(:CH4_FROSTWICK_GATE)
+        then: []
+        else:
+        - raw:
+          - 203
+          - [4, 8, 4]
+        - {wait: 30}
+        - raw:
+          - 203
+          - [6, 8, 4]
+        - 'Huscarl at the gate: Wipe your boots. Declare any honey.'
+        - 'Forester at the gate: He means welcome. We both mean welcome.'
+        - 'Forester at the gate: We just say it in two languages and neither of them is "welcome".'
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+    through: true
+  at: [58, 22]
+  story: ch4
+- type: event
+  name: Frostwick East Gate 2
+  pages:
+  - commands: []
+    trigger: touch
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm_get(:ch4_frostwick_gate)'
+      then:
+      - {script: 'pfm_set(:ch4_frostwick_gate)'}
+      - if: pfm_cutscene(:CH4_FROSTWICK_GATE)
+        then: []
+        else:
+        - raw:
+          - 203
+          - [4, 8, 4]
+        - {wait: 30}
+        - raw:
+          - 203
+          - [6, 8, 4]
+        - 'Huscarl at the gate: Wipe your boots. Declare any honey.'
+        - 'Forester at the gate: He means welcome. We both mean welcome.'
+        - 'Forester at the gate: We just say it in two languages and neither of them is "welcome".'
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+    through: true
+  at: [58, 23]
+  story: ch4
+- type: event
+  name: Frostwick East Gate 3
+  pages:
+  - commands: []
+    trigger: touch
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm_get(:ch4_frostwick_gate)'
+      then:
+      - {script: 'pfm_set(:ch4_frostwick_gate)'}
+      - if: pfm_cutscene(:CH4_FROSTWICK_GATE)
+        then: []
+        else:
+        - raw:
+          - 203
+          - [4, 8, 4]
+        - {wait: 30}
+        - raw:
+          - 203
+          - [6, 8, 4]
+        - 'Huscarl at the gate: Wipe your boots. Declare any honey.'
+        - 'Forester at the gate: He means welcome. We both mean welcome.'
+        - 'Forester at the gate: We just say it in two languages and neither of them is "welcome".'
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+    through: true
+  at: [58, 24]
+  story: ch4
+- type: event
+  name: Frostwick East Gate 4
+  pages:
+  - commands: []
+    trigger: touch
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm_get(:ch4_frostwick_gate)'
+      then:
+      - {script: 'pfm_set(:ch4_frostwick_gate)'}
+      - if: pfm_cutscene(:CH4_FROSTWICK_GATE)
+        then: []
+        else:
+        - raw:
+          - 203
+          - [4, 8, 4]
+        - {wait: 30}
+        - raw:
+          - 203
+          - [6, 8, 4]
+        - 'Huscarl at the gate: Wipe your boots. Declare any honey.'
+        - 'Forester at the gate: He means welcome. We both mean welcome.'
+        - 'Forester at the gate: We just say it in two languages and neither of them is "welcome".'
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+    through: true
+  at: [58, 25]
+  story: ch4
+- type: event
+  name: Frostwick East Gate 5
+  pages:
+  - commands: []
+    trigger: touch
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm_get(:ch4_frostwick_gate)'
+      then:
+      - {script: 'pfm_set(:ch4_frostwick_gate)'}
+      - if: pfm_cutscene(:CH4_FROSTWICK_GATE)
+        then: []
+        else:
+        - raw:
+          - 203
+          - [4, 8, 4]
+        - {wait: 30}
+        - raw:
+          - 203
+          - [6, 8, 4]
+        - 'Huscarl at the gate: Wipe your boots. Declare any honey.'
+        - 'Forester at the gate: He means welcome. We both mean welcome.'
+        - 'Forester at the gate: We just say it in two languages and neither of them is "welcome".'
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 4]
+    through: true
+  at: [58, 26]
+  story: ch4

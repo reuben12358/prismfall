@@ -660,26 +660,211 @@ events:
   name: Professor Larch
   at: [12, 6]
   pages:
-  - graphic: {sprite: trainer_PROFESSOR, dir: left}
-    commands:
-    - if: pfm_gym_won?(:LEADER_MARISOL)
-      then: ['Professor Larch: Came by Gale Post with the tide data. Look. The stutters line up exactly with the Lattice draw peaks.', 'Professor Larch: It''s not
-          the Hollow stopping the river. It''s us. It''s MY design.']
-      else: ['Professor Larch: Not now, child. I''m counting tides.']
-take_events:
-- template: pokecenter
-  name: Nurse
-  at: [7, 2]
-- template: pokecenter
-  name: Healing balls
-  at: [5, 2]
-- template: pokecenter
-  name: PC
-  at: [11, 1]
-- template: pokecenter
-  name: Town Map, size(2,1)
-  at: [12, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    story: ch4
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: LARCH, dir: left}
+    cond:
+      var: [CH4_STEP, 6]
+    story: ch4
+  - commands: ['\pf[LARCH,neutral,,Professor Larch]Larch: I''m going back to the Landing on the morning post-boat.', 'Larch: Try not to be filmed.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: LARCH, dir: left}
+    cond:
+      var: [CH4_STEP, 7]
+    story: ch4
+- type: event
+  name: Larch's Tide Tables
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - move:
+        who: player
+        route: [right, right, right, right, up, up, turn_right]
+        wait: true
+    - move:
+        who: Professor Larch
+        route: [turn_left]
+        wait: true
+    - '\pf[LARCH,angry,,Professor Larch]Larch: There you are. Sit.'
+    - 'Larch: No. First. You dropped a mill-race gate. At night. In Isenmar.'
+    - 'Larch: During a Hollow sabotage.'
+    - 'Larch: Four days after I said, in writing, "wear a hat".'
+    - '\pf[LARCH,angry,anger,Professor Larch]Larch: This is LECTURE THREE. It has a DIAGRAM.'
+    - choices: ['You came all this way to tell me off?', I wore a hat., '...']
+      branches:
+      - ['\pf[LARCH,deadpan,,Professor Larch]Larch: I came all this way because of the river.', 'Larch: Telling you off is on the way.']
+      - ['\pf[LARCH,deadpan,,Professor Larch]Larch: You did not wear a hat.']
+      - ['\pf[LARCH,deadpan,,Professor Larch]Larch: Silence. Lovely. Your mother did that.', 'Larch: It never worked on me either.']
+      cancel: 3
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: Drink this. It''s disgusting.'
+    - {script: 'pbSEPlay("GUI storage pick up", 80, 90)'}
+    - 'Received: a cup of kelp tea. You hold it. It holds you back.'
+    - move:
+        who: Professor Larch
+        route: [turn_down, wait 6, turn_left]
+        wait: true
+    - {script: 'pbSEPlay("GUI trainer card open", 80, 80)'}
+    - {script: '2.times { pbSEPlay("GUI storage put down", 70, 110); pbWait(0.25) }'}
+    - 'Larch: Tide tables. Ebbmouth, six months.'
+    - 'Larch: Every stutter the Guild''s logged since winter, by the minute.'
+    - 'Larch: I''ve been collecting them by post.'
+    - 'Larch: And this, on top: the tidal Lattice''s draw, hour by hour.'
+    - 'Larch: Don''t ask how I got it. I trained half the linemen in Isenmar.'
+    - 'Larch: Some of them still answer my letters.'
+    - {script: 'pbSEPlay("GUI trainer card open", 70, 120)'}
+    - {wait: 20}
+    - {script: 'pbSEPlay("Ring Glass Harmonic", 40, 120)
 
+        pfm_glow(200, 220, 255, 14, 24)'}
+    - {wait: 24}
+    - '\pf[LARCH,sad,,Professor Larch]Larch: Every one. Every single stutter is a draw peak.'
+    - 'Larch: On the hour, every hour they need the load.'
+    - 'Larch: And last night. Midnight to five to one. That''s the night export: Meridian runs the Lattice flat out while the Guild''s asleep, fills the Prism Cells,
+      and ships them south to the Concert of Regions on the night boats.'
+    - 'Larch: The quarantine has an exemption for that. It always did.'
+    - 'Larch: The Hollow blew the intake at eight minutes to one.'
+    - 'Larch: The river came back at eight minutes to one.'
+    - 'Larch: They didn''t stop your river, child. They started it.'
+    - 'Larch: All at once, in the dark, with a child on the water, because nobody looked.'
+    - 'Larch: Both of those are true. That''s the trouble with being right in a hurry.'
+    - {wait: 40}
+    - 'Larch: It''s not the Hollow stopping the river. It''s us.'
+    - 'Larch: It''s my design.'
+    - choices: ['Your design?', 'You built it?', '...']
+      branches:
+      - []
+      - []
+      - []
+      cancel: 3
+    - '\pf[LARCH,sad,,Professor Larch]Larch: I was Meridian''s Chief Engineer. The Lattice is mine.'
+    - 'Larch: Pylon, intake, the cells, the switching.'
+    - 'Larch: I drew the first one on a napkin in a Lumen tea-shop.'
+    - 'Larch: I lit up this whole region, you know. Eleven cities on my design.'
+    - 'Larch: And I think I''m killing it.'
+    - 'Larch: I left them eight years ago. Don''t ask me why yet.'
+    - 'Larch: I''ll tell you when I can say it without throwing something.'
+    - '\pf[LARCH,deadpan,,Professor Larch]Larch: Drink your tea.'
+    - choices: [(Drink it.), (Save it for later.)]
+      branches:
+      - - '\pf[LARCH,shocked,exclaim,Professor Larch]Larch: ...You actually—'
+        - 'Larch: Don''t tell anyone. They''ll expect it of themselves.'
+        - {script: 'pbSEPlay("Use item in party", 70, 70)'}
+        - move:
+            who: player
+            route:
+            - jump: [0, 0]
+            - wait 8
+            wait: true
+        - {script: 'pfm_shake(1, 20, 6)'}
+      - ['\pf[LARCH,shocked,,Professor Larch]Larch: That''s what Kestrel says. He''s had one "for later" since spring.']
+      cancel: 0
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: I''m going back to the Landing on the morning post-boat.'
+    - 'Larch: Tidewatch doesn''t run itself, and I need to put these somewhere Meridian doesn''t read my letters.'
+    - 'Larch: You go on up the Lock Road to Lumen.'
+    - 'Larch: Rook Calder''s the next Warden. Pretty boy, very loud, always being filmed.'
+    - 'Larch: Try not to be filmed.'
+    - var: [CH4_STEP, 7]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH4_STEP, 6]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH4_STEP, 7]
+  at: [0, 0]
+  story: ch4
+- type: event
+  name: Center (the night)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pfm_tone(0, 0, 0, 0, 30)'}
+    - selfswitch: [A, true]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH4_STEP, 4]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH4_STEP, 4]
+      self: A
+  at: [1, 0]
+  story: ch4
+- type: event
+  name: Gale Post desk
+  pages:
+  - commands: ['Gale Post clerk: Nothing waiting for you today.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 16, dir: down}
+  - commands:
+    - 'GALE POST DESK: A letter is waiting. No name on the envelope. The paper is cheap and heavy and smells of lamp-oil.'
+    - {script: 'pbSEPlay("GUI trainer card open", 70, 80)'}
+    - '"Whoever you are —
+
+      stay away from my grandson."'
+    - '"Everyone who gets close to that boy''s mother''s ghost gets hurt."'
+    - move:
+        who: Professor Larch
+        route:
+        - through_on
+        - {speed: 5}
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - up
+        - up
+        - up
+        - turn_up
+        - through_off
+        wait: true
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: That''s Hesper Vane''s paper. She buys it from the Landing chandler by the ream and writes to nobody.'
+    - 'Larch: ...Well. She wrote to you.'
+    - if: pf_chose?(:ch4_kestrel_mourner, :kind)
+      then:
+      - {script: 'pbSEPlay("GUI storage pick up", 60, 130)'}
+      - '"Ferry kid. Gone home. Gran wrote. Don''t follow. — K.
+
+        The eel was good. Don''t tell anyone."'
+      else: ['Nurse: Your friend in the black coat took the salt-sledge south at dawn.', 'Nurse: He left owing the eel stall for one eel.', 'Nurse: The eel stall''s
+          started a third page.']
+    - {script: '$PokemonGlobal.pf_quests.delete(:ch4_eighteen_roads) rescue nil'}
+    - {script: 'pfm_quest(:ch4_eighteen_roads, "Eighteen Roads", "Earn the fourth badge in Lumen City, up the Lock Road.")'}
+    - var: [STORY_CHAPTER, 5]
+    - selfswitch: [A, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 16, dir: down}
+    cond:
+      var: [CH4_STEP, 7]
+  - commands: ['Gale Post clerk: Nothing waiting for you today.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 16, dir: down}
+    cond:
+      var: [CH4_STEP, 7]
+      self: A
+  at: [2, 2]
+  story: ch4
 ---
 id: 162
 name: Ebbmouth Mart
@@ -1194,18 +1379,127 @@ events:
 - type: exit
   at: [6, 8]
   link: EB_REYES
-- type: npc
+- type: event
   name: Mrs Reyes
   at: [7, 4]
   sprite: NPC 28
   dir: down
   text: 'Mrs Reyes: Marisol''s at the locks, Teo''s... out. Always out. Mind the cellar stairs, they''re rotten.'
-- type: sign
+  pages:
+  - commands: ['Mrs Reyes: Marisol''s at the locks, Teo''s... out. Always out. Mind the cellar stairs, they''re rotten.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 28, dir: down}
+    story: ch4
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH4_STEP, 4]
+    story: ch4
+  - commands: ['Mrs Reyes: He hasn''t come home. He''ll come home.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 28, dir: down}
+    cond:
+      switch: CH4_TEO_MET
+      var: [CH4_STEP, 5]
+    story: ch4
+- type: event
   at: [1, 6]
   post: false
   name: Cellar door
   text: 'The cellar door is barred from below. [TODO map 166: Hollow cell]'
-
+  pages:
+  - commands:
+    - if: pfm_has?(:CELLARKEY) || (pf_chose?(:ch4_teo, :report) && $game_variables[@@CH4_STEP] >= 5)
+      then:
+      - {script: 'pbSEPlay("Door slide", 80, 80)'}
+      - transfer: {map: 166, x: 13, y: 4, dir: down}
+      else: [The cellar door is barred from below.]
+    trigger: action
+    move: fixed
+    story: ch4
+- type: event
+  name: Reyes kitchen (night)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: pf_chose?(:ch4_teo, :confront)
+      then:
+      - {script: 'pbSEPlay("Anim/Water1", 30, 60)'}
+      - {wait: 20}
+      - '\pf[MARISOL,sad,,Marisol (kitchen)]Marisol: Sit. You''re going to anyway.'
+      - move:
+          who: player
+          route: [up, left, turn_left]
+          wait: true
+      - 'Marisol: Our da worked the Guild Mill forty years.'
+      - 'Marisol: AF 297, the first time the Ebb stuttered, he was in the race clearing weed off the wheel.'
+      - 'Marisol: It stopped. He thought it was done. Then it started.'
+      - 'Marisol: Teo was fifteen. He was on the platform.'
+      - 'Marisol: He''s been on that platform ever since, one way or another.'
+      - '\pf[MARISOL,angry,,Marisol (kitchen)]Marisol: And yes. YES. I knew. I''ve known since winter.'
+      - 'Marisol: I tell him where the Lattice patrols are going to be. Every week.'
+      - 'Marisol: Tides take me, I''m the Warden and I tell a Hollow cell where the guards walk.'
+      - 'Marisol: Because he''s nineteen and furious and he''s RIGHT about the river, and because if they catch him they''ll put him in a Meridian cell, not an Accord
+        one, and I don''t know what happens in those.'
+      - '\pf[MARISOL,crying,,Marisol (kitchen)]Marisol: And tonight he nearly put a little girl under my da''s wheel.'
+      - 'Marisol: So you tell me which of us is the monster.'
+      - choices: [Neither of you., Both of you., '...']
+        branches:
+        - ['\pf[MARISOL,crying,,Marisol (kitchen)]Marisol: That''s kind. It''s not true, but it''s kind.']
+        - ['\pf[MARISOL,neutral,,Marisol (kitchen)]Marisol: Ha. Yes. That''s the Ebbmouth answer.', 'Marisol: You''d make a good Guild steward.']
+        - ['\pf[MARISOL,neutral,,Marisol (kitchen)]Marisol: ...Yeah. Me neither.']
+        cancel: 3
+      - '\pf[MARISOL,neutral,,Marisol (kitchen)]Marisol: The cellar''s his. The door''s barred from below, but there''s a key in the teapot.'
+      - 'Marisol: Go and look, if you want to know who my brother is. I can''t.'
+      - 'Marisol: Gym''s open at first light. Come and fight me.'
+      - 'Marisol: I''ll be better at it than this.'
+      - {script: 'pfm_item(:CELLARKEY, 1, "Cellar Key")'}
+      else:
+      - '\pf[MARISOL,neutral,,Marisol (kitchen)]Marisol: Not tonight, kid. Tonight I''m sitting here till he comes home or doesn''t. Cellar key''s in the teapot if
+        you''re curious. I''m not.'
+      - {script: 'pfm_item(:CELLARKEY, 1, "Cellar Key")'}
+    - selfswitch: [A, true]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH4_STEP, 4]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH4_STEP, 4]
+      self: A
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH4_STEP, 5]
+  at: [0, 0]
+  story: ch4
+- type: event
+  name: Marisol (kitchen)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: ['\pf[MARISOL,neutral,,Marisol (kitchen)]Marisol: Gym''s open at first light. Come and fight me.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: MARISOL, dir: right}
+    cond:
+      var: [CH4_STEP, 4]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH4_STEP, 5]
+  at: [4, 6]
+  story: ch4
 ---
 id: 165
 name: Net-mender's House

@@ -52,13 +52,22 @@ events:
     - {script: pfp_flip(317)}
     - {se: Strength push}
     - The lock gate swings open.
-- type: npc
+- type: event
   name: Lock-keeper
   at: [17, 15]
   sprite: NPC 25
   dir: down
-  commands: ['Lock-keeper: Water lifts what floats. Current takes what''s loose. A gate stops what''s drifting. That''s the whole job, kid; the rest is
-      overtime.', 'Lock-keeper: Raise the water and the raft goes inland. Drop it and the chain winds her home. Same in the basins, only bigger.']
+  commands: ['Lock-keeper: Water lifts what floats. Current takes what''s loose. A gate stops what''s drifting. That''s the whole job, kid; the rest is overtime.',
+    'Lock-keeper: Raise the water and the raft goes inland. Drop it and the chain winds her home. Same in the basins, only bigger.']
+  pages:
+  - commands: ['Gym Guide: The Tidelock! Water-types, and the Water Surface field.', 'Gym Guide: Electric and Grass do well here. Fire doesn''t.', 'Gym Guide: Fire
+        never does, near a lock.', 'Gym Guide: The puzzle''s the lock itself.', 'Gym Guide: Raise the water and anything loose drifts inland, till the end of the
+        channel or a shut gate stops it.', 'Gym Guide: Lower it and the chain winds the raft home. That''s the whole job.', 'Gym Guide: The Warden''s been in since
+        five. She''s in a mood.', 'Gym Guide: A GOOD mood, mind. For Marisol, a fight''s a good mood.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 25, dir: down}
+    story: ch4
 - type: trainer
   at: [7, 15]
   sight: 3

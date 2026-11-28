@@ -26,29 +26,134 @@ events:
   at: [10, 2]
   post: false
   text: A salt-curled chart of Ebbmouth River. Red pins trace the Meridian intake conduit under the Guild Mill.
-- type: sign
+- type: event
   name: Framed photograph
   at: [6, 3]
   post: false
   text: 'Resting on the cold forge hood: two children on the Guild Mill platform with a big man between them. On the back: "Da, Mari, Teo. AF 291."'
-- type: sign
+  pages:
+  - commands:
+    - if: pf_chose?(:ch4_teo, :report)
+      then: ['PHOTO (on the floor, boot-printed): two children on the Guild Mill''s platform with a big man between them. On the back: "Da, Mari, Teo. AF 291."']
+      else: ['PHOTO (on the forge''s hood): two children on the Guild Mill''s platform with a big man between them. On the back: "Da, Mari, Teo. AF 291."']
+    trigger: action
+    move: fixed
+    story: ch4
+- type: event
   name: Hollow dispatch table
   at: [9, 7]
   post: false
   text: 'Coils of copper wire, grey stencil paint, and a folded note pinned under a wrench: "Sis — they''ll come here first. Don''t lie for me. — T."'
-- type: npc
+  pages:
+  - commands:
+    - if: pf_chose?(:ch4_teo, :report)
+      then: ['Coils of copper wire and grey stencil paint, half boxed. Whatever was pinned here is gone.']
+      else: ['NOTE (pinned to the map): "Sis — they''ll come here first. Don''t lie for me. Don''t stop lying for me either. Love to Ma. — T."']
+    trigger: action
+    move: fixed
+    story: ch4
+- type: event
   name: Bereaved Lookout
   at: [6, 8]
   sprite: trainer_HOLLOW_GRUNT_M
   dir: right
   text: 'Bereaved: Keep your voice down. You can hear boots on the flagstones upstairs when the tide drops.'
-- type: npc
+  pages:
+  - commands:
+    - 'Bereaved: He said you''d come. He said you''re all right.'
+    - 'Bereaved: We''re still not letting you through.'
+    - if: TrainerBattle.start(:HOLLOW_GRUNT_M, "Bereaved", 2)
+      then:
+      - selfswitch: [A, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_HOLLOW_GRUNT_M, dir: right}
+    story: ch4
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    story: ch4
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+    story: ch4
+- type: event
   name: Bereaved Courier
   at: [11, 9]
   sprite: trainer_HOLLOW_GRUNT_F
   dir: left
   text: 'Bereaved: We''re packing the charts and the wire before Meridian sweeps the locks. Teo''s already gone south.'
+  pages:
+  - commands:
+    - 'Bereaved: Teo''s gone south. Don''t ask where.'
+    - if: TrainerBattle.start(:HOLLOW_GRUNT_F, "Bereaved", 2)
+      then:
+      - selfswitch: [A, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_HOLLOW_GRUNT_F, dir: left}
+    story: ch4
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    story: ch4
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+    story: ch4
 - type: item
   name: Item
   at: [3, 9]
   item: NETBALL
+- type: event
+  name: Cellar (by :ch4_teo)
+  pages:
+  - commands:
+    - if: pf_chose?(:ch4_teo, :report)
+      then:
+      - {script: 'pbSetSelfSwitch(%EV[Bereaved Lookout]%, "B", true)'}
+      - {script: 'pbSetSelfSwitch(%EV[Bereaved Courier]%, "B", true)'}
+      - {script: 'pbSetSelfSwitch(%EV[Meridian Guard (cellar) 1]%, "B", true)'}
+      - {script: 'pbSetSelfSwitch(%EV[Meridian Guard (cellar) 2]%, "B", true)'}
+    - selfswitch: [A, true]
+    trigger: autorun
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  at: [0, 0]
+  story: ch4
+- type: event
+  name: Meridian Guard (cellar) 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: ['Meridian Guard: Nothing here. Cleared out before we came. Somebody tipped them.', 'Meridian Guard: ...Not you. You''re the one who told us. Thanks
+        again.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_SCIENTIST, dir: down}
+    cond: {self: B}
+  at: [8, 4]
+  story: ch4
+- type: event
+  name: Meridian Guard (cellar) 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pbSEPlay("GUI storage put down", 70, 90)'}
+    - 'Meridian Guard: Nothing here. Cleared out before we came. Somebody tipped them.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_SCIENTIST, dir: left}
+    cond: {self: B}
+  at: [10, 4]
+  story: ch4

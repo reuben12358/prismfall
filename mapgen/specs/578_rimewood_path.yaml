@@ -225,14 +225,20 @@ events:
   name: The Lantern Birch
   at: [41, 40]
   pages:
-  - trigger: action
-    commands:
-    - THE LANTERN BIRCH. Trappers hang a light here for whoever is late. Tonight it is out.
-    - if: PBDayNight.isNight? && !pfm?(:lantern_birch)
-      then:
-      - You relight the lantern. Somewhere down the path, someone laughs with relief.
-      - {script: 'pbReceiveItem(:NEVERMELTICE)'}
-      - {script: 'pfm_set(:lantern_birch)'}
+  - commands:
+    - if: pfm?(:lantern_birch)
+      then: ['Trapper''s note: "For whoever''s late. — the trappers."', 'Somebody has added under it in a sharp hand: "Not late. Ahead."', 'Then, in a third hand,
+          very neat: "Mind the boy in the coat. He walks like he''s angry at the snow."']
+      else:
+      - THE LANTERN BIRCH. Trappers hang a light here for whoever is late. Tonight it is out.
+      - if: PBDayNight.isNight? && !pfm?(:lantern_birch)
+        then:
+        - You relight the lantern. Somewhere down the path, someone laughs with relief.
+        - {script: 'pbReceiveItem(:NEVERMELTICE)'}
+        - {script: 'pfm_set(:lantern_birch)'}
+    trigger: action
+    move: fixed
+    story: ch4
 - type: event
   name: Charcoal kiln
   at: [7, 52]
@@ -246,8 +252,8 @@ events:
   - graphic: {sprite: NPC 03, dir: down}
     trigger: action
     move: fixed
-    commands: ['Charcoal burner: Elowen wood, Isenmar fire. Best charcoal in two kingdoms. Neither will admit it.', 'Charcoal burner: Came the long way
-        round? The brook''s quicker. Step on the ice by the stair and let it take you.']
+    commands: ['Charcoal burner: Elowen wood, Isenmar fire. Best charcoal in two kingdoms. Neither will admit it.', 'Charcoal burner: Came the long way round? The
+        brook''s quicker. Step on the ice by the stair and let it take you.']
 - type: event
   name: Trapper
   at: [63, 73]
@@ -300,8 +306,8 @@ events:
   at: [45, 15]
   pages:
   - trigger: action
-    commands: [A blue blaze on a birch. The path is the white ones. This one points off into the trees., 'Faint Stantler tracks lead off the path. Follow
-        them, and only them.']
+    commands: [A blue blaze on a birch. The path is the white ones. This one points off into the trees., 'Faint Stantler tracks lead off the path. Follow them, and
+        only them.']
 - type: event
   name: Stantler tracks
   at: [57, 17]
