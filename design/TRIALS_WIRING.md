@@ -81,8 +81,8 @@
 | **The Rootward Wake** `EL_ROOTWARD_WAKE` | Elowen | 10 | 8 | 296 built |  | designed | designed |  |
 | **The Bride Tree's Heart** `EL_BRIDE_TREE_HEART` | Elowen | 11 | 9 | 294 built | `JUNO_BRIDE_TREE` | needs maps | in maps |  |
 | **Crystal Sleep** `IS_ALEXANDRA` | Isenmar | 11 | 10 | 309 planned |  | designed | designed |  |
-| **Eleven Years at One Hole** `IS_ELEVEN_YEARS` | Isenmar | 11 | 9 | 300 built |  | designed | designed |  |
-| **The Harpoon Rite** `IS_HARPOON_RITE` | Isenmar | 11 | 9 | 306 built |  | designed | designed |  |
+| **Eleven Years at One Hole** `IS_ELEVEN_YEARS` | Isenmar | 11 | 9 | 300 built | `TORSTEIN` | designed | in maps |  |
+| **The Harpoon Rite** `IS_HARPOON_RITE` | Isenmar | 11 | 9 | 300 built, 306 built | `HALLA` `OLD_BULL` | designed | in maps |  |
 | **The Sinking Quarter** `IS_SINKING_QUARTER` | Isenmar | 11 | 0 | 309 planned |  | designed | designed |  |
 | **The White Stag** `IS_WHITE_STAG` | Isenmar | 11 | 9 | 710 planned |  | designed | designed |  |
 | **Cut Loose** `ZE_COURIER` | Zenith | 12 | 10 | 730 planned |  | designed | designed |  |
@@ -129,6 +129,8 @@
 | **Hand of the Accord** `CR_ACCORD_CHAMPIONS` | Crownhaven | 21 | 0 | 496 planned |  | designed | designed |  |
 | **Bedside Manner** `NA_BEDSIDE_MANNER` | Nadir | 21 | 18 | 223 built | `CORVIN_INFIRMARY` `WARD_BED` `WENLOW_INFIRMARY` | needs maps | in maps |  |
 | **The Meteor Champion** `CR_LIN` | Crownhaven | 22 | 0 | 105 built |  | designed | designed |  |
+| **Crown of the Hoarwood** `PG_CALYREX` | Postgame | 22 | 0 | 306 built, 701 planned, 760 planned | `ANJA_TALLY` `PG_GLASTRIER_GROUND` `PG_HARVEST_KING` `PG_SPECTRIER_GROUND` | designed | partly, needs maps | waits on map 701, 760 |
+| **The Thawed Sea and the Deep Seams** `PG_WEATHER_TRIO` | Postgame | 22 | 0 | 308 built, 726 planned, 783 planned | `ANJA_VAULT` `PG_SKYREACH_SUMMIT` `PG_UNDERSANDS` `PG_VAULT_KYOGRE` | designed | partly, needs maps | waits on map 726, 783 |
 
 ## Event and quest-reward Pokemon
 
@@ -173,9 +175,10 @@
 | `EL_EVER_BLOOM` Floette (form 4) | gift | 10 |  | 294 built | `EL_EVER_BLOOM` | designed |
 | `EL_GERALD` Scatterbug | gift | 10 |  | 682 planned | `EL_GERALD` | designed |
 | `EL_RANK_COMFEY` Comfey | gift | 10 |  | (rank reward) |  | rank reward |
-| `IS_CETODDLE` Cetoddle | gift | 11 |  | 300 built | `IS_HARPOON_RITE` | designed |
+| `IS_CETODDLE` Cetoddle | gift | 11 |  | 300 built | `IS_HARPOON_RITE` | in maps |
 | `IS_RANK_LAPRAS` Lapras | gift | 11 |  | (rank reward) |  | rank reward |
-| `IS_TATSUGIRI` Tatsugiri (form 1) | gift | 11 |  | 300 built | `IS_ELEVEN_YEARS` | designed |
+| `IS_TATSUGIRI` Tatsugiri (form 1) | gift | 11 |  | 300 built | `IS_ELEVEN_YEARS` | in maps |
+| `IS_OLD_BULL` Cetitan | boss | 11 |  | 300 built | `IS_HARPOON_RITE` | in maps |
 | `IS_WHITE_STAG` Sawsbuck (form 3) | battle | 11 |  | 701 planned | `IS_WHITE_STAG` | designed |
 | `ZE_KLEFKI` Klefki | gift | 12 |  | 730 planned | `ZE_COURIER` | designed |
 | `AN_HATENNA` Hatenna | gift | 13 |  | 743 planned | `AN_UMBRELLA` | designed |
