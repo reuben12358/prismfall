@@ -9,7 +9,8 @@ CH6_STEP (V126, design/FLAGS.md), map by map:
   608 the Lowlight      the Act II opener (STORY_CHAPTER >= 6, once): dawn, the barrier, Rook on the vault stair;
                         Dex's glass warms under your hand (an inspect page on Ch5's "Glass Dex"); Marlo at the shrine;
                         Juno's goodbye (talk to her)                                              0 -> 1
-  180 the Concourse     the Meridian Mainline leaves from the Concourse's west avenue (warps x 0, y 32-37 <-> 612's
+  180 the Concourse     after the Shatter (S115): the office worker, the old man, the pin-seller, the lift-grille's
+                        seal. The Meridian Mainline leaves from the Concourse's west avenue (warps x 0, y 32-37 <-> 612's
                         south edge; Gemini's 612 had no way in from Lumen). At step 0 a porter points you to the
                         Lowlight instead (the one functional line this layer adds).
   612 the Mainline      "The Checkpoint" as you join the queue (Gemini's touch scanners retired)  1 -> 2
@@ -165,6 +166,27 @@ MAINLINE_IN = [IF('$game_variables[126] == 0',
                    IF('$game_variables[126] == 1', [{'transfer': {'map': 612, 'x': 55, 'y': 36, 'dir': 'right'}}],
                       [{'transfer': {'map': 612, 'x': 57, 'y': 61, 'dir': 'up'}}]),
                    S('pfm_fade_in(10)')])]
+
+
+# 180 after the Shatter (S115 CH5_MANDATE on): the script's changed townsfolk lines, as pages on the Concourse's own NPCs
+MANDATE_LINES = {
+    'Office Worker': [N('Office Worker', "They've put Mandate men on every lift down to Nadir."),
+                      N('Office Worker', "My cleaner lives down there. She hasn't been up in a week."),
+                      N('Office Worker', "The office is filthy and nobody's allowed to say why.")],
+    'Old Man': [N('Old Man', "Gas lamps and smog. I said it was worse."),
+                N('Old Man', "I'd take it back now. I'd take it all back.")],
+    'Pin-seller': [N('Pin-seller', "Anniversary pins, half price. ...Quarter price."),
+                   MV('Pin-seller', ['turn_down', 'wait 20']),                       # she can't look at them
+                   N('Pin-seller', "...Take one. Please. I can't look at them.")],
+    'Lift-grille': ["LIFT-GRILLE: A brass barrier over it now, and a Directorate seal. Someone has chalked a grey ring on the seal."]}
+
+
+def pages_180(spec_events):
+    out = {}
+    for name, lines in MANDATE_LINES.items():
+        g = (next(e for e in spec_events if e.get('name') == name)['pages'][0].get('graphic') or {})
+        out[name] = [page(list(lines), g.get('sprite', ''), g.get('dir', 'down'), cond={'switch': 'CH5_MANDATE'})]
+    return out
 
 
 def events_180():
@@ -783,7 +805,7 @@ def spec_events(mid):
 
 def main():
     print('map 608: %d events' % SL.patch(FILES[608], 608, events_608(), pages_608(), TAG))
-    print('map 180: %d events' % SL.patch(FILES[180], 180, events_180(), None, TAG))
+    print('map 180: %d events' % SL.patch(FILES[180], 180, events_180(), pages_180(spec_events(180)), TAG))
     print('map 612: %d events' % SL.patch(FILES[612], 612, events_612(), None, TAG))
     print('map 204: %d events' % SL.patch(FILES[204], 204, events_204(), pages_204(spec_events(204)), TAG))
     print('map 213: %d events' % SL.patch(FILES[213], 213, events_213(), None, TAG))

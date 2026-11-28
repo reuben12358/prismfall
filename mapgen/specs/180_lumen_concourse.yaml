@@ -255,6 +255,18 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: NPC 17, dir: down}
+  - commands:
+    - 'Pin-seller: Anniversary pins, half price. ...Quarter price.'
+    - move:
+        who: Pin-seller
+        route: [turn_down, wait 20]
+        wait: true
+    - 'Pin-seller: ...Take one. Please. I can''t look at them.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 17, dir: down}
+    cond: {switch: CH5_MANDATE}
+    story: ch6
   at: [42, 19]
 - type: sign
   name: Plaza banner
@@ -299,6 +311,11 @@ events:
         of the bars, where you''d only see it looking down: a grey ring, broken at the top.']
     trigger: action
     move: fixed
+  - commands: ['LIFT-GRILLE: A brass barrier over it now, and a Directorate seal. Someone has chalked a grey ring on the seal.']
+    trigger: action
+    move: fixed
+    cond: {switch: CH5_MANDATE}
+    story: ch6
   at: [75, 38]
 - type: event
   name: Nadir Kid
@@ -380,6 +397,13 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: NPC 14, dir: down}
+  - commands: ['Office Worker: They''ve put Mandate men on every lift down to Nadir.', 'Office Worker: My cleaner lives down there. She hasn''t been up in a week.',
+      'Office Worker: The office is filthy and nobody''s allowed to say why.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 14, dir: down}
+    cond: {switch: CH5_MANDATE}
+    story: ch6
   at: [33, 24]
 - type: event
   name: Old Man
@@ -388,6 +412,12 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: NPC 03, dir: left}
+  - commands: ['Old Man: Gas lamps and smog. I said it was worse.', 'Old Man: I''d take it back now. I''d take it all back.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 03, dir: left}
+    cond: {switch: CH5_MANDATE}
+    story: ch6
   at: [40, 28]
 - type: event
   name: Airship Spotter
