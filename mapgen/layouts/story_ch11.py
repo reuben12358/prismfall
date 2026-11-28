@@ -1,0 +1,670 @@
+#!/usr/bin/env python3
+"""story_ch11: the Chapter 11 story beats ("The Thaw", story/30_SCRIPT_CH11.md) on the Rimeholt maps that are built:
+Gemini's Rimeholt town and Whalebone Keep (layouts/rimeholt_town.py 300-304, layouts/whalebone_keep.py 305-308). A STORY
+LAYER (storylayer.py): events are upserted by name, Gemini's NPCs get new pages with set_pages (they keep their place),
+and nothing else in those specs changes.
+
+CH11_STEP (V132, design/FLAGS.md), map by map:
+  303 the Icewall Gate   arrival: the scanner arch's chime, the gate skald, the city and its towers      1 -> 2
+  300 Thane's Harbour    "When the Lake Breathes" (Anja's drill) and "Toes" (Anja meets Juno); Juno stops
+                         following and stays on the harbour                                              2 -> 3
+  300 / 301 / 304        townsfolk before the Thaw in the script's words (Tage, the fisher at the open hole,
+                         Old Torstein, the sled-wright, the fur-trader); 301's Circular (Marisol's post,
+                         Rook, Valen's reply on :warn_both)
+  306 the Mead Hall      Thane Eirik signing papers (touch, once, before the Thaw)
+  301 the Center         "Red and Climbing" on coming in to rest after Gym 10 (night; the checkpoint)    (4)
+  300 the second tower   Tage's console, the horn, the ice singing                                      (4)
+  300 the platform stair "Securing the Lattice" (the partner battle, once S128 is on) and "It's Proof"
+                         (GO_THIN_ICE; the TOWER CACHE)                                                  4 -> 5
+  300 tower four         the platform: Anja at the ladder, the warm rain, the Kyogre boss (once 309's
+                         sprint has set pfm :ch11_sprint)                                                5 -> 6
+  307 the Thane's Seat   the court and :ch11_anja; the evacuation order (:war_warning lines)             6 -> 7
+  300 / 301 / 303 / 306  the three days: Super Rod, Rock Climb (TM100), Wenlow's letter (S174), refugees
+  300 the south causeway the third day: the screens, the host east, the column south; Juno goes          7 -> 8
+Unbuilt (mapgen/REFINE_QUEUE.md, Chapter 11): 309 the Sinking Quarter (the crack line sets S128 / V107 = 1; "The Lake
+Breathes" and GO_WEATHER; the sprint ends by setting pfm :ch11_sprint and walking onto 300's tower four, (39, 33)), 310-313
+/ 315-316 the Lake Hall (Gym 10 sets V132 = 4), 314 Net Row (dawn, V132 == 6), the roads 700-731. Ebbmouth's strike (160 /
+167, V132 8 -> 9) belongs to the Ch4 maps' owner. Gemini's Kyogre scene (016_Movies.rb :CH11_RETHINK, canon 309) plays the
+crack, the breathing and the eye on 309; nothing here plays them.
+
+Run after rimeholt_town.py / whalebone_keep.py (which rewrite these specs from scratch):
+    python3 -I layouts/story_ch11.py && python3 -I build.py 300 301 303 304 306 307 --no-preview"""
+import os, sys, copy
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from story_early import P, N, S, IF, CH, MV, ITEM, SW, page, ev
+import story_early as SE
+import storylayer as SL
+
+TAG = 'ch11'
+STEP = 'CH11_STEP'
+SE.NAMES.update({'ANJA': 'Anja', 'EIRIK': 'Eirik', 'JUNO': 'Juno', 'VOSS': 'Voss', 'VALEN': 'Valen'})
+FILES = {300: '300_rimeholt_thanes_harbour.yaml', 301: '301_rimeholt_pc.yaml', 303: '303_rimeholt_icewall_gate.yaml',
+         304: '304_rimeholt_sled_market.yaml', 306: '306_whalebone_keep_mead_hall.yaml', 307: '307_whalebone_keep_thanes_seat.yaml'}
+OFFICER, HIRD = 'trainer_MERIDIAN_DIRECTORATE', 'trainer_ISENMAR_HIRDMAN'
+KIDS = ['NPC 02', 'NPC 05', 'NPC 08', 'NPC 26', 'NPC 02', 'NPC 05']
+EST = 'pf_flag(:JUNO_ESTRANGED)'
+
+
+def V(n, **kw): return dict({'var': [STEP, n]}, **kw)
+def at(e, x, y): e['at'] = [x, y]; return e
+def show(sheet, d=2): return [{'graphic': [sheet, 0, d, 0]}, {'opacity': 255}]
+def to(x, y, face='turn_up'): return [{'script': 'moveto(%d, %d)' % (x, y)}, face]
+def walk_on(name, x, y):
+    """an actor with no look of its own: a scene's move route gives it one (and takes it away)"""
+    return at(ev(name, page([], through=True)), x, y)
+def actor(name, x, y, sheet, d, lines, cond, gone=None, trigger='action'):
+    ps = [page([]), page(list(lines), sheet, d, cond=cond, trigger=trigger)]
+    if gone: ps.append(page([], cond=gone))
+    return at(ev(name, *ps), x, y)
+def quest(text):
+    """the chapter's one quest line, rewritten (pfm_quest only logs a new id)"""
+    return [S('$PokemonGlobal.pf_quests.delete(:ch11_eighteen_roads) rescue nil'),
+            S('pfm_quest(:ch11_eighteen_roads, "Eighteen Roads", "%s")' % text.replace('"', '\\"'))]
+def se(name, vol=80, pitch=100): return S('pbSEPlay("%s", %d, %d)' % (name, vol, pitch))
+CHIME = S('pbSEPlay("Mining ping", 60, 130)\npbWait(0.12)\npbSEPlay("Mining ping", 60, 110)')   # the two-note chime
+NIGHT = (-96, -88, -40, 60)
+def night(dur=20): return S('pfm_tone(%d, %d, %d, %d, %d)' % (NIGHT + (dur,)))
+def watcher(flag):
+    """a map flag can't be a page condition: a quiet parallel page turns it into the event's self switch A"""
+    return page([IF('pfm_get(:%s)' % flag, [{'selfswitch': ['A', True]}], [{'wait': 30}])], trigger='parallel', through=True)
+
+
+# ============================================================================================ 303 arrival (1 -> 2)
+ARRIVAL = [
+    MV('player', ['up', 'up']),                                                   # in under the whale ribs
+    CHIME,                                                                       # SE: the two-note chime
+    "◆ PRIORITY GUEST ◆ Welcome to Rimeholt, \\PN. Warmth is a right. Meridian Heat Services.",
+    S('pfm_face("Gate Skald", :player)'),
+    N('Gate Skald', "Mind the ice past the towers. It's thin."),
+    N('Gate Skald', "It's been thin since the summer. They say it's fine."),
+    N('Gate Skald', "They've got a machine that says it's fine."),
+    MV('Gate Skald', ['turn_right']),
+    # inside the gate, the city: sled-roads, the first tower on its steel piles, the ice round its feet grey and wet like
+    # old glass; by it a fishing hole, open, black water, steaming. Nobody is fishing it.
+    MV('player', ['turn_right']),
+    {'raw': [203, [6, 12, 4]]}, {'wait': 50}, {'raw': [203, [8, 3, 4]]}, {'wait': 24},
+    S('pbSEPlay("Anim/Water1", 50, 60)'), {'wait': 30}, S('pbSEPlay("Anim/Water1", 40, 55)'), {'wait': 50},
+    S('pfm_pan_home(24)'), MV('player', ['turn_up']),
+    {'var': [STEP, 2]},
+    *quest('Find Warden Anja Sorrel. The Lake Hall is on the ice past the harbour.'),
+    {'selfswitch': ['A', True]}]
+
+
+def events_303():
+    return [at(ev('Icewall Arrival', page([]), page(ARRIVAL, cond=V(1), trigger='autorun'),
+                  page([], cond={'self': 'A'}), page([], cond=V(2))), 0, 0)]
+
+
+# The ice-climbers' wall opens after the court (V132 >= 7): Rock Climb, TM100. Pages added to Gemini's Halvor.
+HALVOR = [page([N('Ice-Climber Halvor', "We're climbing down today, not up. Same rope."),
+                S('pbReceiveItem(:TM100)'), {'selfswitch': ['A', True]}], 'NPC 18', 'up', cond=V(7)),
+          page([N('Ice-Climber Halvor', "We're climbing down today, not up. Same rope.")], 'NPC 18', 'up', cond={'self': 'A'})]
+
+
+# ============================================================================================ 300 the drill and "Toes" (2 -> 3)
+CHILDREN = ['Drill child %d' % i for i in range(1, 7)]
+ANJA, JUNO = 'Warden Anja Sorrel', 'Juno Hale'            # Gemini's two harbour NPCs, now the scene's actors
+def tap(n): return ['right', 'turn_down', 'wait 10'] * n
+
+DRILL = [
+    MV('player', ['up', 'up', 'up', 'up']),                                      # up the causeway onto the harbour ice
+    IF(EST, [MV(JUNO, show('JUNO', 8))]),                                         # estranged: already here, with her papers
+    # a line of children in fur hoods; a tall woman with an unlit pipe walks down it tapping each one on the hood
+    MV(ANJA, ['wait 6'] + tap(6)),
+    P('ANJA', 'neutral', "What do you do when the ice sings?", '', ANJA),
+    *[MV(c, [{'jump': [0, 0]}], wait=False) for c in CHILDREN], {'waitmove': True},
+    N('Children', "Lie down flat!"),
+    N('Anja', "What do you do when the ice cracks?"),
+    *[MV(c, [{'jump': [0, 0]}], wait=False) for c in CHILDREN], {'waitmove': True},
+    N('Children', "Roll to the marker!"),
+    N('Anja', "And what do you do when the lake breathes?"),
+    *[MV(c, [{'jump': [0, 0]}], wait=False) for c in CHILDREN], {'waitmove': True},
+    N('Children', "RUN!"),
+    N('Anja', "Run where?"),
+    N('Children', "To the TOWERS!"),
+    P('ANJA', 'smug', "Good. You'll all live to be as ugly as me. Off to school.", '', ANJA),
+    # they scatter
+    MV(CHILDREN[0], ['through_on', {'speed': 5}, 'left', 'left', 'left', 'up', 'up', 'left', 'left', {'opacity': 0}], wait=False),
+    MV(CHILDREN[1], ['through_on', {'speed': 5}, 'up', 'left', 'up', 'up', 'up', 'left', {'opacity': 0}], wait=False),
+    MV(CHILDREN[2], ['through_on', {'speed': 5}, 'left', 'up', 'up', 'up', 'up', 'up', {'opacity': 0}], wait=False),
+    MV(CHILDREN[3], ['through_on', {'speed': 5}, 'right', 'up', 'up', 'up', 'up', 'right', {'opacity': 0}], wait=False),
+    MV(CHILDREN[4], ['through_on', {'speed': 5}, 'right', 'right', 'up', 'up', 'right', 'right', {'opacity': 0}], wait=False),
+    MV(CHILDREN[5], ['through_on', {'speed': 5}, 'right', 'right', 'right', 'up', 'right', 'right', {'opacity': 0}]),
+    {'wait': 10},
+    # she turns, and sees Juno, and her eyebrows, which have rime in them, go up very slowly
+    IF(EST, [], [S('pfm_juno_part("%s")' % JUNO), MV(JUNO, show('JUNO', 8) + ['through_on', 'right', 'up', 'through_off', 'turn_up'])]),
+    MV(ANJA, ['down', 'turn_down', 'wait 40']),
+    # ============================================================ comedy scene Ch11, "Toes"
+    P('JUNO', 'happy', "Warden Sorrel! I'm Juno Hale, Warden of Verdance, and the Greenward bloc believes that sustainable Imprint stewardship—", '', JUNO),
+    P('ANJA', 'neutral', "How many toes have you got, girl?", '', ANJA),
+    P('JUNO', 'shocked', "...Ten?", 'question', JUNO),
+    N('Anja', "Come back in February and tell me your policy."),
+    P('JUNO', 'panic', "I had a second page!", '', JUNO),
+    P('ANJA', 'smug', "Read it to the fish. They've nowhere to be.", '', ANJA),
+    S('pfm_face("%s", :player)' % ANJA),
+    P('ANJA', 'neutral', "You're the badge-hunter. The one with no colour.", '', ANJA),
+    N('Anja', "I heard. Lake Hall's past the towers. Don't walk on the grey."),
+    S('pfm_face("%s", "%s")' % (ANJA, JUNO)),
+    N('Anja', "And you, Verdance. You want me to choose between my principles and my grandchildren's toes?"),
+    N('Anja', "Easy choice. Toes. Every time. The heaters stay on."),
+    # she goes; Juno watches her go
+    MV(ANJA, ['through_on', 'right', 'up', 'up', 'up', 'up', 'right', 'up', 'up', 'up', {'opacity': 0}], wait=False),
+    MV(JUNO, ['wait 20', 'turn_up', 'wait 50']),
+    {'waitmove': True},
+    IF(EST, [S('pfm_face("%s", :player)' % JUNO), {'wait': 10},
+             N('Juno', "Oh. You came."),
+             MV(JUNO, ['through_on', 'up', 'up', 'left', 'up', 'up', 'up', 'up', 'up', {'opacity': 0}]),
+             S('pbSetSelfSwitch(%EV[Juno Hale]%, "A", true)')],                    # off toward the Keep without waiting
+       [S('pfm_face("%s", :player)' % JUNO), S('pfm_face(:player, "%s")' % JUNO),
+        P('JUNO', 'sad', "She's terrifying. I want her to like me so much.", '', JUNO)]),
+    {'var': [STEP, 3]}]                                                            # the Lake Hall's doors open
+
+LAKE_HALL_DOOR = [page([
+    IF('$game_variables[@@CH11_STEP] >= 3 && pbRgssExists?("Data/Map310.rxdata")',
+       [S("pbFadeOutIn do\n  $game_temp.player_new_map_id = 310\n  $game_temp.player_new_x = 10\n  $game_temp.player_new_y = 15\n"
+          "  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend")],
+       [S('pbSEPlay("Door slide", 70, 60)'), MV('player', ['dir_fix_on', 'backward', 'dir_fix_off']),
+        IF('$game_variables[@@CH11_STEP] >= 3',
+           [N('Lake Hall Attendant', "Not yet. The ice in the hall's still setting.")],
+           [N('Lake Hall Attendant', "Hall's shut while the Warden's on the harbour ice with the children.")])])],
+    trigger='touch', through=True)]
+
+
+# ============================================================================================ 300 townsfolk (before the Thaw)
+TAGE_DAY = [N('Tage', "Tower Three's running at a hundred and twelve percent. It's fine. It's within tolerance."),
+            N('Tage', "The tolerance was raised in the spring. Everything's within tolerance if you raise the tolerance.")]
+FISHER_DAY = [N('Fisher', "Thirty years I've cut holes. They close by morning. This one's been open since midsummer."),
+              N('Fisher', "Fish come up to look at me. Fish shouldn't be curious.")]
+FISHER_ROD = [N('Ice-Fisher', "Water's open everywhere. Might as well fish it."), S('pbReceiveItem(:SUPERROD)'), {'selfswitch': ['A', True]}]
+TORSTEIN_DAY = [N('Old Torstein', "Eleven years I've fished this exact hole, friend. Eleven winters!"),
+                N('Old Torstein', "Something's been nibbling my line since Tuesday. Never takes the hook. Patient fish. I respect it.")]
+TORSTEIN_AFTER = [N('Old Torstein', "Something's moving under me. Fish, I expect.")]
+
+def townsfolk_300():
+    """Gemini's NPCs, in the script's words; nobody stands about between Gym 10 and the court (no side content then)"""
+    return {
+        'Technician Tage': [page(TAGE_DAY, 'NPC 18', 'right'), page([], cond=V(4))],
+        'Harbour Ice-Fisher': [page(FISHER_DAY, 'NPC 20', 'down'), page([], cond=V(4)),
+                               page(FISHER_ROD, 'NPC 20', 'down', cond=V(7)),
+                               page([FISHER_ROD[0]], 'NPC 20', 'down', cond={'self': 'A'})],
+        'Old Torstein': [page(TORSTEIN_DAY, 'NPC 10', 'down'), page([], cond=V(4)), page(TORSTEIN_AFTER, 'NPC 10', 'down', cond=V(7))],
+        'Rimeholt Lake Hall Door (310)': LAKE_HALL_DOOR}
+
+
+# ============================================================================================ 301 "Red and Climbing" (V132 4, night)
+COMPANION = 'Companion (night)'
+RED_AND_CLIMBING = [
+    S('pfm_fade_out(20)'), {'heal': True},                                       # you sleep at the Center
+    MV('player', to(3, 3, 'turn_down')),
+    {'wait': 40}, night(0), S('pfm_fade_in(30)'), night(10),
+    # night; the Center's window rattles; somewhere a dog is barking and won't stop
+    S('pbSEPlay("Anim/Wind1", 60, 70)\npfm_shake(1, 20, 6)'), {'wait': 16},
+    S('3.times { pbSEPlay("Cries/HOUNDOUR", 50, 120) rescue nil; pbWait(0.6) }'), {'wait': 10},
+    IF(EST, [
+        # it's Anja at the door instead, coat over her nightshirt, pipe in her teeth, not lit
+        MV(COMPANION, show('ANJA', 8) + to(7, 9, 'turn_up') + ['through_on', 'up', 'up', 'up', 'left', 'left', 'left', 'up', 'up', 'up', 'turn_left']),
+        MV('player', ['turn_down']),
+        P('ANJA', 'neutral', "Up. Boots. Now. Something's wrong with my towers and I want somebody who can walk on bad ice.", '', COMPANION)],
+       [MV(COMPANION, show('JUNO', 8) + to(4, 3, 'turn_left')),
+        # Juno is shaking your shoulder, in her coat and nightdress, her wreath crooked
+        MV(COMPANION, [{'jump': [0, 0]}, {'jump': [0, 0]}]), MV('player', ['turn_down']),
+        P('JUNO', 'panic', "\\PN. \\PN, get up.", 'exclaim', COMPANION),
+        N('Juno', "The lamps on the towers. They've gone from red to white. Is that— is white normal? Nobody's out there. Why is nobody out there?")]),
+    {'selfswitch': ['A', True]}, S('pfm_set(:ch11_night, true)'),
+    S('Prismfall.checkpoint'),
+    # fade; the harbour at night; the ice is wet, your boots splash where yesterday they rang
+    S('pfm_fade_out(24)'),
+    {'transfer': {'map': 300, 'x': 28, 'y': 29, 'dir': 'up'}}]
+
+def events_301():
+    return [at(ev('Red and Climbing', page([]), page(RED_AND_CLIMBING, cond=V(4), trigger='autorun'),
+                  page([], cond={'self': 'A'}), page([], cond=V(5))), 0, 0),
+            walk_on(COMPANION, 0, 1)]
+
+# 301's Circular: Marisol's post and Rook's (Gemini's clerk, the script's words); Valen's reply if the PC let Juno send
+# :warn_both from Frostfang; Wenlow's letter after the court (S174, the hook of "The Doctor's Cell").
+CLERK = 'Gale Post Clerk'
+CIRCULAR = [N('Gale Post Clerk', "Gale Post — Rimeholt Harbour Relay! Here's the latest Wardens' Circular off the line:"),
+            '"EBB GUILD VOTES TO STRIKE IF THE THANE\'S LEVY COMES DOWN THE ROAD. If you\'re a Warden and you\'ve got sleds, don\'t lend them to a war." — Marisol',
+            '"Rotom says hi." — Rook',
+            IF("pf_choice(:war_warning) == :warn_both", [
+                N('Gale Post Clerk', "And one reply to Warden Hale's from Frostfang. In the Sovereign's own hand."),
+                P('VALEN', 'neutral', "Received, Warden Hale. Both crowns have it from me as well."),
+                N('Valen', "Thank you for looking.")]),
+            {'selfswitch': ['A', True]}]
+WENLOW = ["A letter on the Circular board, in a child's careful capitals:",
+          '"DR CORVIN WAS ARRESTED UNDER THE MANDATE FOR TREATING HOLLOW PEOPLE. THEY HAVE HIM ON A BARGE ON LAKE SALLOW. HE SAID NOT TO TELL YOU. I AM TELLING YOU." — WENLOW',
+          SW('DOCTORS_CELL_QUEST'), {'selfswitch': ['B', True]}]
+def clerk_pages():
+    return [page(CIRCULAR, 'NPC 14', 'right'),
+            page([N('Gale Post Clerk', "Airship mail from Skyreach meets our sled-relays out at Anchorhold on the Mast Glacier. Stay warm out there!")],
+                 'NPC 14', 'right', cond={'self': 'A'}),
+            page(WENLOW, 'NPC 14', 'right', cond=V(7)),
+            page([N('Gale Post Clerk', "The child's letter's still pinned up. Nobody's had the heart to take it down.")], 'NPC 14', 'right', cond={'self': 'B'})]
+
+
+# ============================================================================================ 300 the Thaw night
+TAGE_N = 'Tage (console)'
+def say_c(juno, anja=None, expr='neutral', emote=''):
+    """a line of the night companion: Juno, or Anja when Juno is estranged (None = cut)"""
+    j = P('JUNO', expr, juno, emote, COMPANION)
+    if anja is None: return IF('!' + EST, [j])
+    return IF(EST, [P('ANJA', expr, anja, emote, COMPANION)], [j])
+
+CONSOLE = [
+    MV('player', to(28, 29, 'turn_up')),
+    IF(EST, [MV(COMPANION, show('ANJA', 8) + to(27, 29, 'turn_up'))], [MV(COMPANION, show('JUNO', 8) + to(27, 29, 'turn_up'))]),
+    night(0), S('pfm_fade_in(0)'), night(30),
+    # the ice is wet; your boots splash where yesterday they rang
+    MV('player', ['up', {'se': 'Anim/Water1'}, 'up', {'se': 'Anim/Water1'}], wait=False),
+    MV(COMPANION, ['up', 'up', 'turn_right']), {'waitmove': True},
+    # Tage at the console in the tower's hut, alone, in a coat over pyjamas; every number on the screen is red
+    MV(TAGE_N, show('NPC 18', 8)), {'wait': 20},
+    MV(TAGE_N, ['turn_down']),
+    N('Tage', "Don't— don't touch anything. I'm— it's fine. It's a spike."),
+    N('Tage', "Tower Three's been spiking all week, it comes back down, it always comes back down."),
+    S('pbSEPlay("Voltorb Flip mark", 70, 60) rescue nil\npfm_flash(255, 40, 40, 6, 90)'),
+    "DRAW 141% · 148% · 155% · ICE LOAD: — · — · —",
+    MV(TAGE_N, ['turn_up']),
+    N('Tage', "The ice load sensor stopped answering an hour ago."),
+    N('Tage', "I thought it was the cold. It's built for cold."),
+    IF(EST, [P('ANJA', 'neutral', "Wake the city.", '', COMPANION)], [P('JUNO', 'neutral', "Wake the city.", '', COMPANION)]),
+    MV(TAGE_N, ['turn_down']),
+    N('Tage', "I can't, I need authorisation from—"),
+    IF(EST, [P('ANJA', 'angry', "I'm the Warden of this lake. That's authorisation.", '', COMPANION)],
+            [P('JUNO', 'angry', "I'm a Warden. That's authorisation. WAKE THE CITY.", '', COMPANION)]),
+    # his hand hovers over a big brass lever under a glass cap; he breaks the glass (estranged: Anja breaks it herself)
+    IF(EST, [MV(COMPANION, ['turn_up', 'wait 10'])], [MV(TAGE_N, ['turn_up', 'wait 24'])]),
+    S('pbSEPlay("Glass Shatter Burst", 70, 110)'), {'wait': 16},
+    # a horn, long and low, from every tower at once; lights come on across Rimeholt, one window, ten, a hundred
+    S('pbSEPlay("Ferry Foghorn", 100, 55)'), {'wait': 30},
+    S('pfm_tone(-80, -72, -36, 50, 12)'), {'wait': 8}, S('pfm_tone(-64, -56, -30, 40, 12)'), {'wait': 8},
+    S('pfm_tone(-44, -40, -20, 30, 16)'), {'wait': 40},
+    # then, under the horn, another sound: deep, everywhere, coming up through your feet. The ice singing.
+    S('pbSEPlay("Anim/Earth4", 90, 45)\npfm_shake(2, 6, 40)'), {'wait': 30},
+    S('pbSEPlay("Anim/Ice8", 70, 40)'), {'wait': 50},
+    MV('player', ['turn_down']), MV(COMPANION, ['turn_down']),
+    S('pfm_set(:ch11_night, :horn)'),
+    {'selfswitch': ['B', True]}]
+
+# --- "Securing the Lattice" (the partner battle) and "It's Proof" (GO_THIN_ICE): back on the platform stair once the ice
+# has gone on 309 (S128 CH11_THAW, V107 = 1 set there)
+OFF_A, OFF_B, CART = 'Directorate Officer (stair)', 'Directorate Officer (cart)', 'Lattice handcart'
+PARTNER_END = S('pbDeregisterPartner rescue ($PokemonGlobal.partner = nil)')
+LATTICE = [
+    S('pfm_fade_out(10)'),
+    MV('player', to(28, 27, 'turn_right')),
+    IF(EST, [MV(COMPANION, show('ANJA', 4) + to(27, 27, 'turn_right'))], [MV(COMPANION, show('JUNO', 4) + to(27, 27, 'turn_right'))]),
+    MV(OFF_A, show(OFFICER, 4) + to(32, 27, 'turn_left')), MV(OFF_B, show(OFFICER, 4) + to(32, 26, 'turn_left')),
+    MV(CART, show('pf_minecart', 4) + to(33, 26, 'turn_left')),
+    S('pfm_tone(-44, -40, -20, 30, 0)'), S('pfm_fade_in(0)'), S('pfm_tone(-44, -40, -20, 30, 16)'),
+    # on the tower platform's stair, two Directorate officers with a handcart full of steel cases; one holds up a hand
+    MV(OFF_A, ['left', 'left', 'turn_left']),
+    N('Directorate Officer', "Platform's closed. Lattice asset recovery."),
+    N('Directorate Officer', "Go back to the shelters."),
+    say_c("There are people in the WATER.", None, 'angry'),
+    N('Directorate Officer', "And there are forty million crowns of Prism equipment on this platform, Warden, and our orders are very clear about which one we're here for."),
+    N('Directorate Officer', "Step back, or be stepped back."),
+    IF(EST, [S('pbRegisterPartner(:LEADER_ANJA, "Anja", 1)'),
+             P('ANJA', 'angry', "My lake. My city. My platform. With me, southerner.", '', COMPANION)],
+            [S('pbRegisterPartner(:RIVAL_JUNO, "Juno", Prismfall::Rival.version_for(5))'),
+             P('JUNO', 'angry', "\\PN. With me.", '', COMPANION)]),
+    S('setBattleRule("double")\nsetBattleRule("fieldChange", [2, :WATER_SURFACE, "The ice under the battlefield gives way!"])'),
+    IF('TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Ostrander", 11, :MERIDIAN_DIRECTORATE, "Vell", 11)', [
+        PARTNER_END,
+        # the handcart goes over the edge of the stair into the black water, cases and all
+        MV(CART, ['through_on', {'speed': 4}, 'right', 'down', {'opacity': 128}, 'down', {'opacity': 0}], wait=False),
+        S('pbWait(0.5)\npbSEPlay("Anim/Water5", 90, 70)\npfm_shake(2, 14, 8)'), {'wait': 20},
+        MV(OFF_B, ['turn_right', 'wait 40']),                                   # one of them watches it go
+        MV(OFF_A, ['turn_down', 'wait 20']),                                    # and sits down on the stair, helmet off
+        N('Directorate Officer', "It's not my equipment."),
+        N('Directorate Officer', "I don't even know what's in them."),
+        {'var': [STEP, 5]},
+        {'jump_label': 'proof'}],
+       [PARTNER_END, {'exit': True}]),                                            # LOSE: whiteout; the night restarts here
+    {'label': 'proof'},
+    # ============================================================ "It's Proof" (the platform shakes)
+    S('pbSEPlay("Anim/Earth3", 80, 60)\npfm_shake(3, 10, 20)'),
+    MV(TAGE_N, show('NPC 18', 2) + to(29, 26, 'turn_down')),
+    MV(TAGE_N, [{'speed': 5}, 'down', 'turn_down']),                              # out of the hut, stops dead at the stair
+    S('pfm_face(:player, "%s")' % TAGE_N),
+    N('Tage', "The core! The data core, I've— no, this is the cache, the core's still in the rack, it's got everything, every reading, every override, who raised the tolerance, it's PROOF—"),
+    N('Tage', "Please. Please, I can't— my legs won't— it's two steps. It's right inside the door."),
+    N('Tage', "It'll prove who's to blame. It'll prove it wasn't us. It wasn't ME."),
+    # through the hut door, the rack; a green light on it; two steps; the ice round the hut is grey and humming
+    S('pfm_flash(60, 255, 120, 10, 60)\npbSEPlay("Anim/Ice1", 50, 40)'), {'wait': 20},
+    {'label': 'proof_choice'},
+    CH(["Go back for it.", "Pull Tage off the platform. Leave it."], [
+        ["The hut's on the grey ice. Go in anyway?",
+         CH(["Go in.", "No."], [
+             [MV('player', ['through_on', 'up', {'se': 'Anim/Ice1'}, 'wait 6', 'right', 'turn_up']),      # (28, 26) -> (29, 26)      # two steps; your hand on the core
+              S('pfm_flash(60, 255, 120, 8, 120)'), {'wait': 20},
+              # the ice remembers your weight; the floor goes. The hut, the rack, the green light, and you
+              S('pbSEPlay("Field Shatter", 90, 60)\npfm_shake(4, 16, 12)'),
+              MV('player', [{'opacity': 160}, 'wait 4', {'opacity': 80}, 'wait 4', {'opacity': 0}], wait=False),
+              S('pbSEPlay("Anim/Water5", 100, 50)'), S('pfm_tone(-140, -110, -40, 120, 20)'),
+              # above you, very far up, a white square that was the door; it gets smaller
+              S('pfm_flash(255, 255, 255, 30, 60)'), {'wait': 40}, S('pfm_fade_out(40)'),
+              S('Prismfall.game_over(:GO_THIN_ICE)'), {'exit': True}],
+             [{'jump_label': 'proof_choice'}]], cancel=2)],
+        [MV('player', ['turn_up'], wait=False), MV(COMPANION, ['through_on', 'up', 'turn_right', 'through_off']),
+         # you get him by the scarf; Juno by the coat. He's still holding the cache.
+         MV(TAGE_N, ['through_on', 'down', 'down', 'turn_up', 'through_off'], wait=False), MV('player', ['down', 'turn_up']),
+         {'waitmove': True},
+         # behind you the hut leans, and leans, and goes into the lake with a long hiss of steam
+         S('pbSEPlay("Mining collapse", 80, 60)\npfm_shake(3, 8, 24)'), {'wait': 24},
+         S('pbSEPlay("Anim/Fire2", 80, 50)\npbSEPlay("Anim/Water5", 90, 60)'), {'wait': 10},
+         S('pfm_flash(60, 255, 120, 20, 50)'), {'wait': 30},                     # the green light goes down like a coin
+         MV(TAGE_N, ['turn_down']),
+         N('Tage', "That was everything."),
+         N('Tage', "That was everything that happened."),
+         say_c("You're everything that happened.", None, 'neutral'),
+         IF('!' + EST, [N('Juno', "You saw it. Remember it.")]),
+         MV(TAGE_N, ['turn_down']), S('pfm_face("%s", :player)' % TAGE_N),         # he presses the little cylinder into your hands
+         N('Tage', "You keep it. They'll search me. They won't search a guest."),
+         ITEM('TOWERCACHE', 1, 'Tower Cache')]], cancel=0),
+    MV(OFF_A, [{'opacity': 0}], wait=False), MV(OFF_B, [{'opacity': 0}], wait=False),
+    {'selfswitch': ['A', True]}]
+
+# --- the tower-four platform and Kyogre: once 309's sprint (the puzzle engineer's) has set pfm :ch11_sprint and walked
+# the player onto the platform. Kyogre's eye and the breathing are 309's (:CH11_RETHINK); this is the ladder and the boss.
+PLATFORM = [
+    S('pfm_fade_out(10)'),
+    MV('player', to(39, 34, 'turn_up')),
+    IF(EST, [], [MV(COMPANION, show('JUNO', 2) + to(40, 33, 'turn_down'))]),
+    MV('Anja (ladder)', show('ANJA', 2) + to(38, 33, 'turn_down')),
+    MV('Platform child 1', show('NPC 02', 2) + to(37, 34, 'turn_down')), MV('Platform child 2', show('NPC 26', 2) + to(41, 34, 'turn_down')),
+    S('pfm_tone(-60, -54, -26, 40, 0)'), S('pfm_fade_in(0)'), S('pfm_tone(-60, -54, -26, 40, 16)'),
+    # steel, on piles that go down into the bedrock; children in fur hoods lying flat, the way they were taught; Anja
+    # at the ladder hauling people up by their collars, one after another
+    MV('Anja (ladder)', ['turn_down', 'wait 8', {'jump': [0, 0]}, 'wait 8', 'turn_left', 'wait 8', 'turn_down']),
+    MV('Platform child 1', ['turn_left', 'wait 10', 'turn_down'], wait=False),
+    P('ANJA', 'neutral', "Good. You ran.", '', 'Anja (ladder)'),
+    N('Anja', "Now help from here."),
+    # the water at the platform's edge rises again, and doesn't sigh out: a hill of black water with the eye in it, and
+    # rain from a clear sky, warm and heavy, on a frozen sea at midnight
+    S('pbSEPlay("Anim/Water5", 100, 40)\npfm_shake(2, 4, 50)'), {'wait': 30},
+    S('pbSEPlay("Anim/Earth4", 90, 40)'), S('pfm_tone(-70, -60, -10, 50, 20)'),
+    S('$game_screen.weather(:HeavyRain, 9, 20) rescue nil'), {'wait': 40},
+    IF('Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)', [
+        IF('(Prismfall::Bosses.last_result || {})[:result] == :calmed', [
+            # the scar is warm as a hand; white-gold light through your wet coat, between your fingers, in the rain
+            S('pbSEPlay("Anim/Saint7", 70, 70)\npfm_glow(70, 62, 30, 30, 40)'),
+            # the great eye looks at it, then at you; then it closes, the hill of water goes down; the rain stops here and
+            # goes on out east, a grey wall walking away across the ice
+            {'wait': 40}, S('pbSEPlay("Anim/Water2", 80, 50)'),
+            S('$game_screen.weather(:Rain, 4, 60) rescue nil'), {'wait': 50}, S('$game_screen.weather(:None, 0, 80) rescue nil'),
+            'FIELD NOTES: "It looked at me as if I were very small and very familiar."'],
+           [# Kyogre goes under. Not beaten: tired. The water closes over the eye like a lid. The rain moves east.
+            S('pbSEPlay("Anim/Water5", 80, 45)'), {'wait': 40},
+            S('$game_screen.weather(:Rain, 5, 80) rescue nil'), {'wait': 60}, S('$game_screen.weather(:None, 0, 120) rescue nil'),
+            "FIELD NOTES: \"It went back down. I don't think I won. I think it decided I wasn't worth staying up for.\""]),
+        SW('CH11_KYOGRE_DONE'), {'var': [STEP, 6]},
+        S('pfm_set(:ch11_night, nil)'),
+        S('pfm_fade_out(40)'),                                                       # to dawn (314's scene, unbuilt)
+        *[MV(n, [{'opacity': 0}], wait=False) for n in (COMPANION, 'Anja (ladder)', 'Platform child 1', 'Platform child 2')],
+        {'selfswitch': ['B', True]},
+        S('pfm_fade_in(40)')],
+       [{'exit': True}])]                                                             # LOSE: whiteout; restarts here
+
+
+# ============================================================================================ 300 the third day (7 -> 8)
+HOST = ['Host %d' % i for i in range(1, 5)]
+COLUMN = ['Column family %d' % i for i in range(1, 4)]
+CROWD = ['Screen crowd %d' % i for i in range(1, 4)]
+JUNO_COL = 'Juno (column)'
+THIRD_DAY = [
+    S('pfm_fade_out(16)'),
+    MV('player', to(10, 16, 'turn_up')),
+    *[MV(c, show(s, 8) + to(x, 16, 'turn_up')) for c, s, x in zip(CROWD, ('NPC 20', 'NPC 23', 'NPC 21'), (8, 11, 12))],
+    S('$game_screen.weather(:None, 0, 0) rescue nil'), S('pfm_tone(-8, -10, -4, 30, 0)'), S('pfm_fade_in(0)'),
+    S('pfm_tone(-8, -10, -4, 30, 20)'),
+    # morning of the third day; the rain has stopped over Rimeholt at last. Out east, a grey wall three days thick.
+    # Every screen in the harbour is on; a crowd under each one, in the cold.
+    S('pfm_screens(2)'),
+    N('Newsreader', "—catastrophic flooding in the western dunes of Ossaria, where, we can now confirm, the forward camps of the Ashkaar legions have been—"),
+    S('pfm_screens(1)'),
+    N('Dominar Hrothgar Ashfall', "Isenmar sent its sea-beast against my soldiers sleeping in their tents. Four hundred of my sons drowned on dry land. The Thane will answer for every one."),
+    S('pfm_screens(1)'),
+    P('EIRIK', 'angry', "My city is under the lake because Ashkaar closed the passes and stopped our heat. Ashkaar starved Rimeholt, and the lake ate what was left. Ashkaar will answer for it."),
+    S('pfm_screens(1)'),
+    P('VOSS', 'happy', "Meridian deeply regrets the hostilities."),
+    N('Voss', "As a neutral partner to every crown in the Accord, the Fellowship stands ready to provide logistics, heat and medical support to both parties, on equal terms, for as long as they're needed."),
+    S('pfm_screens(3)'),
+    "◆ ISENMAR AND ASHKAAR AT WAR ◆",
+    {'wait': 60},                                                                   # nobody in the crowd says anything
+    # down the road, east, the Thane's host is already moving: war-sleds, harpooners, skalds with horns
+    S('pbSEPlay("Ferry Foghorn", 70, 80)'),
+    *[MV(h, ['wait %d' % (i * 10)] + show(s, 6) + ['through_on'] + ['right'] * 22 + [{'opacity': 0}], wait=False)
+      for i, (h, s) in enumerate(zip(HOST, ('trainer_HARPOONER', 'trainer_ISENMAR_SOLDIER_M', 'trainer_ISENMAR_SOLDIER_F', 'NPC 22')))],
+    {'wait': 90}, S('pbSEPlay("Ferry Foghorn", 50, 70)'), {'wait': 60},
+    S('pfm_fade_out(16)'),
+    *[MV(c, [{'opacity': 0}], wait=False) for c in CROWD],
+    MV('player', to(23, 33, 'turn_down')),
+    S('pfm_fade_in(16)'),
+    # south, at the Icewall Gate, the other column: families with everything they own on hand-sleds
+    *[MV(f, ['wait %d' % (i * 12)] + show(s, 2) + ['through_on'] + ['down'] * 8 + [{'opacity': 0}], wait=False)
+      for i, (f, s) in enumerate(zip(COLUMN, ('NPC 11', 'NPC 03', 'NPC 17')))],
+    {'wait': 50},
+    IF(EST, [
+        # Juno is at the head of the column and sees the PC across the gate. She lifts a hand. She doesn't come over.
+        MV(JUNO_COL, ['turn_up', 'wait 30', {'jump': [0, 0]}, 'wait 30', 'turn_down', 'through_on', 'down', 'down', 'down', {'opacity': 0}])],
+       [S('pfm_face("%s", :player)' % JUNO_COL),
+        P('JUNO', 'neutral', "Both ways at once.", '', JUNO_COL),
+        N('Juno', "Like the Ebb."),
+        N('Juno', "I'm going with them to the border."),
+        N('Juno', "Somebody has to stand there with a Warden's sash on while the Thornguard count."),
+        N('Juno', "Then I'll come and find you. Wherever you are."),
+        P('JUNO', 'sad', "Don't do anything brave without me.", '', JUNO_COL),
+        MV(JUNO_COL, ['turn_down', 'through_on', 'down', 'down', 'down', {'opacity': 0}])]),
+    {'var': ['WAR_STATE', 2]}, {'var': [STEP, 8]},
+    *quest('Walk the column south as far as Ebbmouth. Then back north, east on the Sled-Road, to Anchorhold and the airships.')]
+
+
+def events_300(spec_events):
+    g = {e['name']: e for e in spec_events}
+    out = [
+        at(ev('When the Lake Breathes', page([]), page(DRILL, cond=V(2), trigger='autorun'), page([], cond=V(3))), 1, 0),
+        at(ev(ANJA, page([N('Anja', "What do you do when the ice sings?")], 'ANJA', 'right'), page([], cond=V(3))), 18, 30),
+        at(ev(JUNO, page([], through=True), page([P('JUNO', 'sad', "She's terrifying. I want her to like me so much.", '', JUNO)], 'JUNO', 'up', cond=V(3)),
+              page([], cond={'self': 'A'}), page([], cond=V(4))), 25, 33),
+        *[at(ev(c, page([], KIDS[i], 'up'), page([], cond=V(3))), 19 + i, 31) for i, c in enumerate(CHILDREN)],
+        # the night (V132 4): Red and Climbing (301) sets pfm :ch11_night and walks you here
+        at(ev('Tower Two Console', page([]), dict(watcher('ch11_night'), cond=V(4)), page(CONSOLE, cond={'self': 'A'}, trigger='autorun'),
+              page([], cond={'self': 'B'}), page([], cond=V(5))), 2, 0),
+        walk_on(COMPANION, 27, 30), walk_on(TAGE_N, 29, 26),
+        at(ev('Securing the Lattice', page([]), page(LATTICE, cond=V(4, switch='CH11_THAW'), trigger='autorun'),
+              page([], cond={'self': 'A'}), page([], cond=V(5))), 3, 0),
+        walk_on(OFF_A, 35, 27), walk_on(OFF_B, 32, 26), walk_on(CART, 33, 26),
+        at(ev('Tower Four Platform', page([]), dict(watcher('ch11_sprint'), cond=V(5)), page(PLATFORM, cond={'self': 'A'}, trigger='autorun'),
+              page([], cond={'self': 'B'}), page([], cond=V(6))), 4, 0),
+        walk_on('Anja (ladder)', 38, 33), walk_on('Platform child 1', 37, 34), walk_on('Platform child 2', 41, 34),
+        # the third day: Juno at the head of the south column (talk to her)
+        actor(JUNO_COL, 23, 35, 'JUNO', 'up', THIRD_DAY, V(7), V(8)),
+        *[walk_on(c, 9 + i, 18) for i, c in enumerate(CROWD)],
+        *[walk_on(h, 4 + i, 20) for i, h in enumerate(HOST)],
+        *[walk_on(f, x, 30) for f, x in zip(COLUMN, (21, 22, 25))]]
+    return out
+
+
+def night_pages(spec_events, names):
+    """Gemini's other harbour folk are indoors from the badge to the court, and back after it"""
+    out = {}
+    for e in spec_events:
+        if e.get('name') not in names: continue
+        base = {k: v for k, v in e['pages'][0].items() if k != 'story'}
+        out[e['name']] = [page([], cond=V(4)), dict(copy.deepcopy(base), cond=V(7))]
+    return out
+
+
+# ============================================================================================ 304 the Sled Market
+SLED_WRIGHT = [page([IF('$game_variables[@@WAR_STATE] >= 2',
+                        [N('Sled-Wright', "Half my stalls are shuttered under wartime rationing — every ash-wood runner we cut goes straight east to Skaldfast.")],
+                        [N('Sled-Wright', "The Thane's buying every war-sled in the city. 'Just in case.'"),
+                         N('Sled-Wright', "Just in case what, I said. He said 'just in case.'")])], 'NPC 20', 'down')]
+STAGE_304 = {"Hoarwood Furrier: Birchwood's dear this winter, and nobody in Rimeholt's buying it because everyone's got Meridian's towers.":
+                 [N('Hoarwood Furrier', "Wood's dear this year. Nobody's buying it. Everyone's got the towers.")]}
+
+
+# ============================================================================================ 306 the Mead Hall: Eirik
+EIRIK_HALL = 'Thane Eirik (Mead Hall)'
+MEAD_HALL = [
+    # a long hall like the inside of a ship, a fire down the middle, whale jaws for rafters; at the end a big tired man
+    # with a grey beard plaited in two, signing papers one after another without reading them
+    S('3.times { pbSEPlay("GUI storage put down", 50, 120); pbWait(0.5) }'),
+    S('pfm_face("%s", :player)' % EIRIK_HALL),
+    P('EIRIK', 'neutral', "Warden Hale's friend. Sit. Eat something.", '', EIRIK_HALL),
+    N('Eirik', "Everyone who comes in here wants a thing and nobody eats."),
+    N('Eirik', "I'll tell you what I tell all the southerners."),
+    N('Eirik', "Ten years ago a winter killed four hundred people in this city."),
+    N('Eirik', "Old people. Babies."),
+    N('Eirik', "I buried them on the ice because the ground was too hard to dig."),
+    N('Eirik', "Then Meridian came with the towers, and nobody has died of cold in Rimeholt in eight years. You can say what you like about Meridian. I will sign whatever they put in front of me, as long as nobody dies of cold."),
+    MV(EIRIK_HALL, ['turn_down', 'wait 20']), S('pbSEPlay("GUI storage put down", 50, 120)'),     # signing another paper
+    P('EIRIK', 'sad', "And now Ashkaar has closed the passes, and the forge-heat doesn't come up the pipe from Cindervault any more, so my towers run on the lake. Meridian says the lake can take it.", '', EIRIK_HALL),
+    N('Eirik', "My sister says the lake can take it. So the lake can take it."),
+    IF('pf_choice(:ch8_caldera) == :shutdown', [
+        N('Eirik', "And Cindervault shut its tap anyway. Somebody down there decided my city could do without. They were right, it turns out. We did without, by drinking the lake.")]),
+    {'selfswitch': ['A', True]}]
+
+def events_306():
+    refugees = [('Refugee 1', 8, 16, 'NPC 11', 'right'), ('Refugee 2', 22, 16, 'NPC 03', 'left'), ('Refugee 3', 24, 12, 'NPC 02', 'left'),
+                ('Refugee 4', 6, 12, 'NPC 17', 'right')]
+    return [at(ev(EIRIK_HALL, page(MEAD_HALL, 'EIRIK', 'down', trigger='touch'),
+                  page([N('Eirik', "Sit. Eat something. Everyone who comes in here wants a thing and nobody eats.")], 'EIRIK', 'down', cond={'self': 'A'}),
+                  page([], cond={'switch': 'CH11_THAW'})), 13, 9)] + \
+           [at(ev(n, page([]), page([], s, d, cond=V(6))), x, y) for n, x, y, s, d in refugees]   # the lower town's families, after the Thaw
+
+
+# ============================================================================================ 307 the court (6 -> 7)
+EIRIK = 'Thane Eirik Sorrel'                                                       # Gemini's, on the whale-jaw seat
+ANJA_C, DELEGATE, TAGE_C = 'Anja (court)', 'Meridian Envoy', 'Tage (court)'
+COURT = [
+    MV('player', ['up', 'up', 'up', 'up']),
+    # the hall is full: fishers in wet furs, skalds, the Meridian delegate in a dry coat, Directorate officers by the doors.
+    # Eirik on the whale-jaw seat; he hasn't slept. Anja alone in the middle of the floor.
+    {'wait': 20},
+    P('EIRIK', 'angry', "Two hundred and six.", '', EIRIK),
+    N('Eirik', "That is how many of my people are not in their beds this morning."),
+    N('Eirik', "Some of them are in other people's beds. Some of them are under the lake."),
+    MV(DELEGATE, ['left', 'turn_up']),
+    N('Meridian Delegate', "Your Majesty, Meridian Heat Services extends its deepest sympathy."),
+    N('Meridian Delegate', "The towers operated within the tolerances agreed with your Warden."),
+    N('Meridian Delegate', "Responsibility for the—"),
+    N('Eirik', "Did you know?"),                                                  # to Anja, not looking at the delegate
+    {'wait': 50},                                                                 # Anja doesn't answer. Eirik looks at you.
+    S('pfm_face("%s", :player)' % EIRIK),
+    P('EIRIK', 'neutral', "You were on the platform. With the technician.", '', EIRIK),
+    N('Eirik', "My sister says you saw his console before the ice went."),
+    N('Eirik', "Tell me what you saw."),
+    # in your bag, Tage's cache; in Tage's head, every number; Anja is looking at the floor
+    MV(ANJA_C, ['turn_down', 'wait 30']), MV(TAGE_C, ['turn_up']),
+    CH(["Tell the court what the console showed. Every number.", "Say nothing. Let her answer."], [
+        [S('pf_choose(:ch11_anja, :expose)'),
+         # you say it: the draw at 155%, the sensor dead an hour, the tolerance raised in the spring, the monthly readings
+         # signed in the Warden's hand. Tage stands up at the back when you say his name.
+         {'wait': 30}, MV(TAGE_C, ['up', 'turn_up']),
+         N('Tage', "Yes. That's right. I'll swear to it."),
+         {'wait': 40},                                                            # the hall goes very quiet
+         P('EIRIK', 'sad', "...Anja.", 'dots', EIRIK),
+         MV(ANJA_C, ['turn_up']),
+         P('ANJA', 'neutral', "It's true. All of it. I read them.", '', ANJA_C),
+         P('EIRIK', 'angry', "Then hear me.", '', EIRIK),
+         N('Eirik', "My sister is stripped of her honours, her seat at this table, and her name on the harbour wall."),
+         N('Eirik', "Wardens can't be unmade by kings."),
+         N('Eirik', "But I can make sure no Isenmar hall ever opens its door to her again."),
+         S('pfm_face("%s", "%s")' % (EIRIK, DELEGATE)),
+         N('Eirik', "And Meridian."),
+         N('Eirik', "Meridian, who wrote \"within tolerance\" on two hundred and six graves."),
+         N('Eirik', "You'll hear from my lawyers. You'll hear from every hall on this coast."),
+         # the delegate leaves; nobody stops him; nobody bows
+         MV(DELEGATE, ['through_on', 'down', 'down', 'down', 'left', 'left', 'left', 'down', 'down', {'opacity': 0}]),
+         # Anja walks out past you; she doesn't look at you; at the door she stops
+         MV(ANJA_C, ['through_on', 'right', 'down', 'down', 'down', 'down', 'left', 'down', 'down', 'turn_down']),
+         P('ANJA', 'neutral', "You did right. I'd have done the same.", '', ANJA_C),
+         N('Anja', "I'll never forgive you for it. Both of those."),
+         MV(ANJA_C, ['down', {'opacity': 0}])],
+        [S('pf_choose(:ch11_anja, :let_confess)'),
+         S('pfm_face(:player, "%s")' % ANJA_C), {'wait': 40},                    # the hall looks at you looking at Anja
+         MV(ANJA_C, ['turn_up']),                                                 # she lifts her head
+         P('ANJA', 'neutral', "I knew.", '', ANJA_C),
+         N('Anja', "Every month. The ice load and the draw."),
+         N('Anja', "I read them, brother, and I signed them, and I told you the lake could take it. I told you because the babies were warm and I wanted them to stay warm."),
+         N('Anja', "I'd tell you again if it was last winter."),
+         P('ANJA', 'angry', "But it isn't last winter.", '', ANJA_C),
+         S('pfm_face("%s", "%s")' % (ANJA_C, DELEGATE)),                          # she turns to the delegate
+         N('Anja', "Meridian Heat Services wrote \"within tolerance\" on that letter every month."),
+         N('Anja', "Your tolerance. Your towers. Your lake, you thought."),
+         N('Anja', "It's mine. Get out of my hall."),
+         MV(DELEGATE, ['turn_up', 'wait 30']), {'wait': 30},                       # he looks at the Thane; the Thane says nothing at all
+         MV(DELEGATE, ['through_on', 'down', 'down', 'down', 'left', 'left', 'left', 'down', 'down', {'opacity': 0}]),
+         {'wait': 40},
+         P('EIRIK', 'sad', "...Sit down, Anja. Sit by me.", '', EIRIK),
+         N('Eirik', "We've a city to move."),
+         # on her way to the seat she passes you, and puts a hand on your shoulder for one second, hard, like a vice
+         MV(ANJA_C, ['through_on', 'down', 'down', 'left', 'turn_right', 'wait 20']),
+         S('pbSEPlay("Player bump", 60, 70)\npfm_shake(1, 20, 4)'),
+         MV(ANJA_C, ['up', 'up', 'up', 'up', 'up', 'up', 'turn_down', 'through_off'])]], cancel=0),
+    # either way Anja breaks with Meridian publicly. The evacuation order:
+    S('pfm_face("%s", :player)' % EIRIK), MV(EIRIK, ['turn_down']),
+    P('EIRIK', 'neutral', "Martial law, from this hour.", '', EIRIK),
+    N('Eirik', "The lower town is gone. The upper town won't hold another freeze on this much water."),
+    N('Eirik', "Every family south of the second tower goes south."),
+    N('Eirik', "Over Frostfang, down the Icecutters' Haul, into Elowen, to my cousins in the Hoarwood and wherever the Queen will have them."),
+    N('Eirik', "Warden Hale. You'll walk with them."),
+    N('Eirik', "The Thornguard will want to count them at the border, and they'll count them slower if there's no Warden of Elowen standing there."),
+    MV('Juno (court)', show('JUNO', 8) + ['through_on', 'up', 'up', 'turn_up']),   # at the back of the hall
+    P('JUNO', 'neutral', "I'll go. Of course I'll go.", '', 'Juno (court)'),
+    IF("pf_choice(:war_warning) == :warn_isenmar", [
+        P('EIRIK', 'neutral', "And you. Your letter from Frostfang came to my hand last night, two hours before the horn. Fifty fires on Ossarian sand.", '', EIRIK),
+        N('Eirik', "My generals said nonsense. They are not saying nonsense this morning.")]),
+    IF("pf_choice(:war_warning) == :warn_both", [
+        P('EIRIK', 'neutral', "The Sovereign's letter reached me with your Warden's name on it.", '', EIRIK),
+        N('Eirik', "Every hall has it. Ashkaar has it."),
+        N('Eirik', "So the Dominar can't say he wasn't seen. Good. Let him be seen.")]),
+    IF("pf_choice(:war_warning) == :warn_ashkaar", [
+        P('EIRIK', 'neutral', "And there's a rumour from the pass that someone told an Ashkaar rider his camps had been spotted.", '', EIRIK),
+        N('Eirik', "If I find out who, I'll thank them for nothing.")]),
+    # :silent: he doesn't mention the sands. Nobody does. Nobody knows.
+    S('pfm_fade_out(24)'),
+    *[MV(n, [{'opacity': 0}], wait=False) for n in (ANJA_C, TAGE_C, 'Juno (court)')],
+    {'var': [STEP, 7]},
+    S('pfm_fade_in(24)')]
+
+def events_307():
+    folk = [('Court officer 1', 7, 19, OFFICER, 'up'), ('Court officer 2', 17, 19, OFFICER, 'up'),
+            ('Court officer 3', 4, 15, OFFICER, 'right'), ('Court officer 4', 20, 15, OFFICER, 'left'),
+            ('Court fisher 1', 5, 13, 'NPC 20', 'right'), ('Court fisher 2', 19, 13, 'NPC 21', 'left'),
+            ('Court skald 1', 6, 17, 'NPC 22', 'up'), ('Court skald 2', 18, 17, 'NPC 17', 'up')]
+    return [at(ev('The Court', page([]), page(COURT, cond=V(6), trigger='autorun'), page([], cond=V(7))), 0, 0),
+            at(ev(EIRIK, page([]),
+                  page([N('Eirik', "Every family south of the second tower goes south."), N('Eirik', "We've a city to move.")], 'EIRIK', 'down', cond=V(6)),
+                  page([N('Eirik', "Ashkaar starved Rimeholt, and the lake ate what was left. Ashkaar will answer for it.")], 'EIRIK', 'down', cond=V(8))), 12, 8),
+            actor(ANJA_C, 12, 13, 'ANJA', 'up', [], V(6), V(7)),
+            actor(TAGE_C, 11, 19, 'NPC 18', 'up', [], V(6), V(7)),
+            walk_on('Juno (court)', 13, 19)] + \
+           [actor(n, x, y, s, d, [], V(6), V(7)) for n, x, y, s, d in folk]
+
+
+def main():
+    import yaml
+    def spec_events(mid):
+        return next(d for d in yaml.safe_load_all(open(os.path.join(SL.HERE, 'specs', FILES[mid]))) if d and d.get('id') == mid)['events']
+    s300 = spec_events(300)
+    print('map 303: %d events' % SL.patch(FILES[303], 303, events_303(), {'Ice-Climber Halvor': HALVOR}, TAG))
+    print('map 300: %d events' % SL.patch(FILES[300], 300, events_300(s300), night_pages(s300, ('Harpooner Watch', 'Harbour Skater')), TAG))
+    print('map 301: %d events' % SL.patch(FILES[301], 301, events_301(), None, TAG))
+    print('map 306: %d events' % SL.patch(FILES[306], 306, events_306(), None, TAG))
+    print('map 307: %d events' % SL.patch(FILES[307], 307, events_307(), {DELEGATE: [page([], cond=V(7))]}, TAG))
+    sets = {300: townsfolk_300(), 301: {CLERK: clerk_pages()}, 304: {'Sled-Wright': SLED_WRIGHT}}
+    for mid, table in sorted(sets.items()):
+        for name, pages in table.items():
+            n = SL.set_pages(FILES[mid], mid, name, pages, TAG)
+            if not n and not any(e.get('name') == name for e in spec_events(mid)):
+                raise SystemExit('story_ch11: no event %r on map %d' % (name, mid))
+            print('map %d: %-32s %d changed' % (mid, name, n))
+    print('map 304: stage %s' % sorted(SL.replace_lines(FILES[304], 304, STAGE_304, TAG).values()))
+
+
+if __name__ == '__main__':
+    main()
