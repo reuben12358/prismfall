@@ -756,8 +756,8 @@ def events_160_night():
               page([N('Towpath Gatekeeper', "Gate's shut.")], 'NPC 03', 'up'),
               page([N('Towpath Gatekeeper', "The towpath east. The Reedholms, the Icecutters' Haul, the Locks, and up onto the Crownland. Lumen's four days on foot."),
                     N('Towpath Gatekeeper', "Or one by airship, if you're rich. You're not rich.")], 'NPC 03', 'up', cond=V(7))), 58, 37),
-        at(ev('Towpath gate', page(step_back(N('Towpath Gatekeeper', "Gate's shut.")), trigger='touch', through=True),
-              page([], cond=V(7), through=True)), 58, 36),
+    ] + touch_strip('Towpath gate', [(58, 35), (58, 36)],      # (58, 37) is the gatekeeper's own tile
+                    [page(step_back(N('Towpath Gatekeeper', "Gate's shut."))), page([], cond=V(7))]) + [
         at(ev('Towpath east sign', page(["SIGN: THE TOWPATH EAST — The Lock Road. The Reedholms · the Icecutters' Haul · Brassfall · the Icefall Locks · LUMEN CITY."])), 57, 35),
     ]
 

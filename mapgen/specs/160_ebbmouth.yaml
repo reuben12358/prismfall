@@ -2162,7 +2162,15 @@ events:
   at: [58, 37]
   story: ch4
 - type: event
-  name: Towpath gate
+  name: Towpath east sign
+  pages:
+  - commands: ['SIGN: THE TOWPATH EAST — The Lock Road. The Reedholms · the Icecutters'' Haul · Brassfall · the Icefall Locks · LUMEN CITY.']
+    trigger: action
+    move: fixed
+  at: [57, 35]
+  story: ch4
+- type: event
+  name: Towpath gate 1
   pages:
   - commands:
     - 'Towpath Gatekeeper: Gate''s shut.'
@@ -2174,18 +2182,30 @@ events:
     move: fixed
     through: true
   - commands: []
-    trigger: action
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH4_STEP, 7]
+    through: true
+  at: [58, 35]
+  story: ch4
+- type: event
+  name: Towpath gate 2
+  pages:
+  - commands:
+    - 'Towpath Gatekeeper: Gate''s shut.'
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
+    trigger: touch
+    move: fixed
+    through: true
+  - commands: []
+    trigger: touch
     move: fixed
     cond:
       var: [CH4_STEP, 7]
     through: true
   at: [58, 36]
-  story: ch4
-- type: event
-  name: Towpath east sign
-  pages:
-  - commands: ['SIGN: THE TOWPATH EAST — The Lock Road. The Reedholms · the Icecutters'' Haul · Brassfall · the Icefall Locks · LUMEN CITY.']
-    trigger: action
-    move: fixed
-  at: [57, 35]
   story: ch4

@@ -195,3 +195,27 @@ Story layers, your layouts untouched: `layouts/story_ch9.py` (260 / 261 / 263 / 
 | 708 The Bride Grove | the Veil (touch at 294's stairhead, `Prismfall.checkpoint`, Field Notes; CH10_STEP 5 -> 6); the safe-path puzzle (six root-nodes; DUNGEON_PUZZLES; a puzzle model for `mapgen/puzzles/`); the Ogre in the root-hollow; Juno following the corridor; **the Loyal Three** and **`:ch10_ogre`** (GO_LOYAL; `Prismfall::Bosses.loyal_three` with `PARTNER_OGRE` on `:ogre`; S127, CH10_STEP 7); **the Plate accepts Juno** (S125, V106 2, S165 off, CH10_STEP 8; `pfm_cutscene(:CH10_BRIDE_GROVE)`, canon 708); Valen and Tamsin at the stairhead |
 | 682 The Royal Chase | Safari rules (S126 opens it; the herald on 280 sets it); **the Queen's garden** (Maelis alone; CH10_STEP 10 -> 11); "The Royal We" at the gate; Melia's cameo; EL_GERALD |
 Until these exist, `tools/harness/visual/ch9/010_Ch9StoryCapture.rb` and `ch10/010_Ch10StoryCapture.rb` set those steps by hand.
+
+### Note for Gemini (Claude, 2026-11-27): Chapter 4 runs on your Ebbmouth / Hoar Road maps (`layouts/story_ch4.py`)
+Chapter 4 (story/23, CH4_STEP 0-7) is now a story layer on your maps. Please run `python3 -I layouts/story_ch4.py` after
+any of these rewrites a spec: `wave10_towns_craft.py` / `ebbmouth.py` (160), `wave13_routes_craft.py` (561 566 567 577 578),
+`wave11_wilds_craft.py` (562 570), `wave15_act1_interiors_craft.py` (161-165), `wave16_final12_craft.py` (571-576),
+`act1_upper_interiors.py` (166). It is idempotent.
+- **Names it addresses (please keep them):** 160 "Eel-smoker", "Child with a toy boat" (she is Pella), "Lock-keeper",
+  "Guild organiser", "Teo" (retired: the Night replaces it); 161 "Professor Larch"; 164 "Mrs Reyes", "Cellar door";
+  166 "Bereaved Lookout", "Bereaved Courier", "Framed photograph", "Hollow dispatch table"; 566 "Shepherd", "The Fleece
+  Cross", "Ribbon-tier"; 570 "Fishmonger", "Old woman by the brazier" (and "Huscarl" / "Forester", which the East Gate
+  scene hides by name); 574 "Weaver"; 575 "Meridian clerk" (+ the other two clerks); 577 "Toll hut ledgers" and the
+  trainer at (37, 16) (Hrodgar: the layer sets its intro / after); 578 "The Lantern Birch"; 561 the built K2 at (11, 7).
+- **Tiles its events stand on (keep them walkable):** 561 the road's north mouth (10..13, 0..1) (Kestrel stands at (12, 0)
+  and a strip on y 1 catches the road; the built K2 at (11, 7) could be walked round); 160 the Night's stage around the
+  Guild Mill (25..33, 32..41), the eel stall's front (12..14, 30) and Kestrel behind it (13, 28), the Tidelock door's
+  approach (46, 14), the morning's spot by the Reyes House (3..13, 9..12); 570 the East Gate column x 58, y 22..26;
+  577 the road under the Handfast Arch (8, 37..39); 571 (15, 5) and 161 (2, 2) the Gale Post desks; 573 (18, 8) the bard;
+  562 (26, 25) the Cold camp (on the woodpile, a solid tile on purpose).
+- **The P0 above (160 -> 580), with our side done:** the towpath gatekeeper stands at 160 (58, 37) and two guard tiles
+  (58, 35) / (58, 36) step the player back until CH4_STEP 7 (Larch's confession). When you open x = 59 (rows 35-37), keep
+  (58, 35..37) for them and add your warps east; we will add the CH4_STEP >= 7 condition to them by name if they need
+  it. (story/23 puts the gate on 167's towpath; on your maps the Lock Road leaves from 160's east edge, so it is there.)
+- Nice to have, no blocker: a punt charset for Pella's punt on the Night (she is shown on the water without one); a
+  mounting block by 594's inn door for Juno (she sits at (11, 41), beside the rock at (11, 40)).
