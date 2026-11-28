@@ -323,7 +323,8 @@ P_PAIR = re.compile(r':([A-Z][A-Z0-9_]+)\s*,\s*' + STR + r'(?:\s*,\s*(\d+))?')
 P_TB = re.compile(r'(?:TrainerBattle\.start\w*|pbTrainerBattle|pbDoubleTrainerBattle|cameo_battle)\s*\(')
 P_RIVAL = re.compile(r'rival_battle\(\s*:([A-Z][A-Z0-9_]+)\s*,\s*' + STR + r'\s*,\s*(\d+)')
 P_GYM = re.compile(r'gym_battle\(\s*(?:(\d+)|pfm_gym\(\s*:([A-Z][A-Z0-9_]+)\s*\))')
-P_PARTNER = re.compile(r'pbRegisterPartner\(\s*:([A-Z][A-Z0-9_]+)\s*,\s*' + STR + r'(?:\s*,\s*(\d+))?')
+P_PARTNER = re.compile(r'pbRegisterPartner\(\s*:([A-Z][A-Z0-9_]+)\s*,\s*' + STR +
+                       r'(?:\s*,\s*(?:(\d+)|Prismfall::Rival\.version_for\(\s*(\d+)\s*\)))?')   # a rival partner: n*10 + slot
 P_INTRO = re.compile(r'pbTrainerIntro\(\s*:([A-Z][A-Z0-9_]+)')
 ITEM_CALLS = r'pbItemBall|pbReceiveItem|pbStoreItem|pbHasItem\?|\$bag\.(?:add|has\?|remove|quantity|can_add\?)|GameData::Item\.(?:get|try_get)|pf_mega_stone|pf_z_crystal'
 P_IGUARD = re.compile(r'GameData::Item\.exists\?\(\s*:([A-Z][A-Z0-9_]*)')
@@ -607,6 +608,10 @@ def check_script(code, kind, where, rb, items, species, moves, ours, stock, ttyp
         else:
             check_trainer((g[0], g[1], g[2], 'gym %d' % n), where, ours, stock, ttypes, F)
     for p in P_PARTNER.finditer(raw):
+        if p.group(4):
+            for slot in (0, 1, 2):
+                check_trainer((p.group(1), p.group(2), int(p.group(4)) * 10 + slot, 'partner (rival battle %s)' % p.group(4)), where, ours, stock, ttypes, F)
+            continue
         check_trainer((p.group(1), p.group(2), int(p.group(3) or 0), 'partner'), where, ours, stock, ttypes, F)
     for p in P_INTRO.finditer(raw):
         if p.group(1) not in ttypes: F('ERROR', 'trainer', where, 'pbTrainerIntro(:%s): no such trainer type' % p.group(1))
