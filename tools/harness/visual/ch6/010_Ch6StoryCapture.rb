@@ -12,7 +12,7 @@
 # are unbuilt but no step lives on them.
 # Battles are auto-won; choices from CH6_CHOICES (0-based, in order: Juno, the drill site, Sahar's joke, Kestrel),
 # default 0,2,1,0 (:sanctuary, :encourage). Gym prompts take the per-step picks. No frames unless CH6_SHOTS=1 (every
-# 30th; delete frames/ch6_* and captures_keep/ch6_* after). RESULT lines in demo.log; a failed stage stops (FAIL).
+# 30th, ~1.8 GB to the rubbing; CH6_SHOTS_FROM=k3 starts at the Ossuary's door; delete frames/ch6_* and captures_keep/ch6_* after). RESULT lines in demo.log; a failed stage stops (FAIL).
 #   cp maps_out/Data/Map{180,200,201,203,204,209,210,211,212,213,608,612,620,624}.rxdata maps_out/Data/system_prismfall.txt \
 #      maps_out/Data/mapinfos_prismfall.txt /home/claude/run_intro/game/Data/
 #   bash tools/harness/visual/intro/run_intro.sh --capture $PWD/tools/harness/visual/ch6/010_Ch6StoryCapture.rb --plan ch6story
@@ -199,7 +199,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch6story")
       $scene.createSpritesets
       $game_map.need_refresh = true
       self.every = 30
-      record("ch6_story") if ENV["CH6_SHOTS"] == "1"
+      record("ch6_story") if ENV["CH6_SHOTS"] == "1" && ENV["CH6_SHOTS_FROM"].to_s.empty?
       self.auto = true
       t0 = System.uptime
       # --- 608: the opener plays by itself
@@ -272,7 +272,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch6story")
       c6_step("Mural IV", 624, 18, 6, :use)
       c6_wait_step(7, "the rubbing")
       log("RESULT rubbing: S116=#{$game_switches[116]} item=#{(pfm_has?(:DUNEHOLTRUBBING) rescue nil).inspect}")
-      # --- out: Lecture, Archaeological; K3; Juno's letter
+      # --- out: Lecture, Archaeological; K3; Juno's letter (CH6_SHOTS=1 CH6_SHOTS_FROM=k3 records only from here)
+      record("ch6_story") if ENV["CH6_SHOTS"] == "1" && ENV["CH6_SHOTS_FROM"] == "k3"
       c6_step("out of the Ossuary", 624, 21, 38, :touch, [], 620)
       c6_wait_step(8, "K3", 9000)
       log("RESULT k3: S117=#{$game_switches[117]} rumor=#{(pf_choice(:ch6_kestrel_rumor) rescue nil).inspect} V114=#{$game_variables[114]} " \

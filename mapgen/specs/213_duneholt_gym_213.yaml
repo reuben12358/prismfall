@@ -49,7 +49,7 @@ events:
     move: fixed
     story: ch6
   - commands:
-    - if: pfm_get(:ch6_sahar_tried)
+    - if: 'pfm_get(:ch6_sahar_tried) ? true : false'
       then: ['\pf[SAHAR,neutral,,Warden Sahar]Sahar: Again. Good. The second dig always finds more.']
       else:
       - {script: 'pfm_glow(70, 56, 20, 24, 30)'}

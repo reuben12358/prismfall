@@ -54,6 +54,8 @@ def actor(name, x, y, sheet, d, lines, cond, gone=None, through=False):
     ps = [page([]), page(list(lines), sheet, d, cond=cond, through=through)]
     if gone: ps.append(page([], cond=gone))
     return at(ev(name, *ps), x, y)
+# Every IF condition here must give true or false: Essentials v21 runs a conditional's Else branch only when the
+# result is exactly false, so a nil (pfm_get of an unset key) skips both branches.
 def quest(text):
     """the chapter's one quest line, rewritten (pfm_quest only logs a new id)"""
     return [S('$PokemonGlobal.pf_quests.delete(:ch6_eighteen_roads) rescue nil'),
@@ -243,7 +245,7 @@ def setpages_203():
 
 
 # ============================================================================================ 209 Sahar's Dig Lab
-REMIND = [IF('(pf_trial_ready?(:SAHAR_DIGLAB) rescue false)', [S('pf_trial_talk(:SAHAR_DIGLAB)')],
+REMIND = [IF('(pf_trial_ready?(:SAHAR_DIGLAB) rescue false) ? true : false', [S('pf_trial_talk(:SAHAR_DIGLAB)')],
              [say('SAHAR', "Walk the bones, never the sand.", 'Sahar')])]
 FIRST_MEETING = [
     # at the back, brushing dust off a skull the size of a cart, one stroke at a time
@@ -485,7 +487,7 @@ ARENA_WIN = [
     S('pfm_fade_out(20)'), {'var': [STEP, 5]},
     {'se': 'Door exit'}, {'transfer': {'map': 210, 'x': 14, 'y': 11, 'dir': 'right'}},   # the lift up to the excavators
     S('pfm_fade_in(20)')]
-ARENA = [IF('pfm_get(:ch6_sahar_tried)', [say('SAHAR', "Again. Good. The second dig always finds more.", 'Warden Sahar')], ARENA_INTRO),
+ARENA = [IF('pfm_get(:ch6_sahar_tried) ? true : false', [say('SAHAR', "Again. Good. The second dig always finds more.", 'Warden Sahar')], ARENA_INTRO),
          S('pfm_set(:ch6_sahar_tried)'),
          IF('Prismfall.gym_battle(pfm_gym(:LEADER_SAHAR), double: false)', ARENA_WIN)]
 
@@ -613,7 +615,7 @@ LECTURE = [
 RETRY = [S('pfm_fade_out(8)'), MV(KES, show('KESTREL', 2) + [{'script': 'moveto(66, 36)'}]), MV(SAHAR_M, [{'opacity': 255}]),
          MV('player', [{'script': 'moveto(66, 38)'}, 'turn_up']), S('pfm_tone(34, -6, -40, 10, 14)'),
          say('KESTREL', "Again. I'm not done being right.", KES)] + K3_BATTLE
-LECTURE_K3 = [IF('pfm_get(:ch6_k3_tried)', RETRY, LECTURE)]
+LECTURE_K3 = [IF('pfm_get(:ch6_k3_tried) ? true : false', RETRY, LECTURE)]
 
 LETTER_LINES = [
     "\\c[3]\\PN,",
@@ -712,7 +714,7 @@ RUBBING = [
     N('Sahar', "I burned the first one I ever made; I'm not burning a second."),
     {'switch': ['CH6_OSSUARY_DONE', True]}, {'var': [STEP, 7]},
     gone(COMP, 24)]                                                                  # she'll be outside, at the door
-ALL4 = ' && '.join('pfm_get(:ch6_mural%d)' % i for i in (1, 2, 3, 4))
+ALL4 = '(%s) ? true : false' % ' && '.join('pfm_get(:ch6_mural%d)' % i for i in (1, 2, 3, 4))
 
 
 def mural_page(n, desc, sahar):

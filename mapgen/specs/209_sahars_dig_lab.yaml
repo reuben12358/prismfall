@@ -20,7 +20,7 @@ events:
   at: [10, 5]
   pages:
   - commands:
-    - if: (pf_trial_ready?(:SAHAR_DIGLAB) rescue false)
+    - if: '(pf_trial_ready?(:SAHAR_DIGLAB) rescue false) ? true : false'
       then:
       - {script: 'pf_trial_talk(:SAHAR_DIGLAB)'}
       else: ['\pf[SAHAR,neutral,,Sahar]Sahar: Walk the bones, never the sand.']
@@ -62,7 +62,7 @@ events:
       var: [CH6_STEP, 3]
     story: ch6
   - commands:
-    - if: (pf_trial_ready?(:SAHAR_DIGLAB) rescue false)
+    - if: '(pf_trial_ready?(:SAHAR_DIGLAB) rescue false) ? true : false'
       then:
       - {script: 'pf_trial_talk(:SAHAR_DIGLAB)'}
       else: ['\pf[SAHAR,neutral,,Sahar]Sahar: Walk the bones, never the sand.']
@@ -80,7 +80,7 @@ events:
       var: [CH6_STEP, 4]
     story: ch6
   - commands:
-    - if: (pf_trial_ready?(:SAHAR_DIGLAB) rescue false)
+    - if: '(pf_trial_ready?(:SAHAR_DIGLAB) rescue false) ? true : false'
       then:
       - {script: 'pf_trial_talk(:SAHAR_DIGLAB)'}
       else: ['\pf[SAHAR,neutral,,Sahar]Sahar: Walk the bones, never the sand.']

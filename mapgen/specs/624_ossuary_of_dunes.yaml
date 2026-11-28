@@ -184,7 +184,7 @@ events:
       - 'Sahar: Look at the posture. He isn''t praying.'
       - 'Sahar: He''s giving the sun an order.'
       - {script: 'pfm_set(:ch6_mural1)'}
-      - if: pfm_get(:ch6_mural1) && pfm_get(:ch6_mural2) && pfm_get(:ch6_mural3) && pfm_get(:ch6_mural4)
+      - if: '(pfm_get(:ch6_mural1) && pfm_get(:ch6_mural2) && pfm_get(:ch6_mural3) && pfm_get(:ch6_mural4)) ? true : false'
         then:
         - {script: 'pf_echo_follow(:stop)'}
         - {script: pfm_fade_out(10)}
@@ -244,7 +244,7 @@ events:
       - '\pf[SAHAR,sad,,Sahar (companion)]Sahar: That''s our western dunes. Before the Dry Tide was dry.'
       - 'Sahar: The sea came that far once.'
       - {script: 'pfm_set(:ch6_mural2)'}
-      - if: pfm_get(:ch6_mural1) && pfm_get(:ch6_mural2) && pfm_get(:ch6_mural3) && pfm_get(:ch6_mural4)
+      - if: '(pfm_get(:ch6_mural1) && pfm_get(:ch6_mural2) && pfm_get(:ch6_mural3) && pfm_get(:ch6_mural4)) ? true : false'
         then:
         - {script: 'pf_echo_follow(:stop)'}
         - {script: pfm_fade_out(10)}
@@ -296,7 +296,7 @@ events:
       - '\pf[SAHAR,shocked,dots,Sahar (companion)]Sahar: ...Eighteen locks. One for each.'
       - 'Sahar: He didn''t pray to it. He tried to lock it up.'
       - {script: 'pfm_set(:ch6_mural3)'}
-      - if: pfm_get(:ch6_mural1) && pfm_get(:ch6_mural2) && pfm_get(:ch6_mural3) && pfm_get(:ch6_mural4)
+      - if: '(pfm_get(:ch6_mural1) && pfm_get(:ch6_mural2) && pfm_get(:ch6_mural3) && pfm_get(:ch6_mural4)) ? true : false'
         then:
         - {script: 'pf_echo_follow(:stop)'}
         - {script: pfm_fade_out(10)}
@@ -348,7 +348,7 @@ events:
       - '\pf[SAHAR,sad,,Sahar (companion)]Sahar: And the lights fell. Eighteen of them. Onto all of us.'
       - 'Sahar: And the city went into the sea, and three hundred years later we built Zenith on its roof and called it progress.'
       - {script: 'pfm_set(:ch6_mural4)'}
-      - if: pfm_get(:ch6_mural1) && pfm_get(:ch6_mural2) && pfm_get(:ch6_mural3) && pfm_get(:ch6_mural4)
+      - if: '(pfm_get(:ch6_mural1) && pfm_get(:ch6_mural2) && pfm_get(:ch6_mural3) && pfm_get(:ch6_mural4)) ? true : false'
         then:
         - {script: 'pf_echo_follow(:stop)'}
         - {script: pfm_fade_out(10)}

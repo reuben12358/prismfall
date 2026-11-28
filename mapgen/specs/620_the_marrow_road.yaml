@@ -1152,7 +1152,7 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - if: pfm_get(:ch6_k3_tried)
+    - if: 'pfm_get(:ch6_k3_tried) ? true : false'
       then:
       - {script: pfm_fade_out(8)}
       - move:
