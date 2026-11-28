@@ -707,17 +707,42 @@ events:
   name: Gale Post Clerk
   at: [3, 6]
   pages:
-  - graphic: {sprite: NPC 14, dir: right}
-    trigger: action
-    commands:
+  - commands:
     - 'Gale Post Clerk: Gale Post — Rimeholt Harbour Relay! Here''s the latest Wardens'' Circular off the line:'
-    - '"EBB GUILD VOTES TO STRIKE IF THE THANE''S LEVY COMES DOWN THE ROAD. If you''re a Warden and you''ve got sleds, don''t lend them to a war. — Marisol Reyes"'
-    - '"Rotom says hi. — Rook"'
+    - '"EBB GUILD VOTES TO STRIKE IF THE THANE''S LEVY COMES DOWN THE ROAD. If you''re a Warden and you''ve got sleds, don''t lend them to a war." — Marisol'
+    - '"Rotom says hi." — Rook'
+    - if: pf_choice(:war_warning) == :warn_both
+      then: ['Gale Post Clerk: And one reply to Warden Hale''s from Frostfang. In the Sovereign''s own hand.', '\pf[VALEN,neutral]Valen: Received, Warden Hale. Both
+          crowns have it from me as well.', 'Valen: Thank you for looking.']
     - selfswitch: [A, true]
-  - cond: {self: A}
-    graphic: {sprite: NPC 14, dir: right}
     trigger: action
-    commands: ['Gale Post Clerk: Airship mail from Skyreach meets our sled-relays out at Anchorhold on the Mast Glacier. Stay warm out there!']
+    move: fixed
+    graphic: {sprite: NPC 14, dir: right}
+    story: ch11
+  - commands: ['Gale Post Clerk: Airship mail from Skyreach meets our sled-relays out at Anchorhold on the Mast Glacier. Stay warm out there!']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 14, dir: right}
+    cond: {self: A}
+    story: ch11
+  - commands:
+    - 'A letter on the Circular board, in a child''s careful capitals:'
+    - '"DR CORVIN WAS ARRESTED UNDER THE MANDATE FOR TREATING HOLLOW PEOPLE. THEY HAVE HIM ON A BARGE ON LAKE SALLOW. HE SAID NOT TO TELL YOU. I AM TELLING YOU."
+      — WENLOW'
+    - switch: [DOCTORS_CELL_QUEST, true]
+    - selfswitch: [B, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 14, dir: right}
+    cond:
+      var: [CH11_STEP, 7]
+    story: ch11
+  - commands: ['Gale Post Clerk: The child''s letter''s still pinned up. Nobody''s had the heart to take it down.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 14, dir: right}
+    cond: {self: B}
+    story: ch11
 - type: event
   name: Harbour Skald
   at: [10, 6]
@@ -735,16 +760,104 @@ events:
     trigger: action
     move: fixed
     commands: ['Sled-Driver: Nothing beats a cast-iron kettle after crossing the Whalebone Road. Even the towers can''t match real birchwood heat.']
-take_events:
-- template: pokecenter
-  name: Nurse
-  at: [8, 2]
-- template: pokecenter
-  name: Healing balls
-  at: [7, 2]
-- template: pokecenter
-  name: PC
-  at: [11, 2]
-- template: pokecenter
-  name: Town Map, size(2,1)
-  at: [12, 1]
+- type: event
+  name: Red and Climbing
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: pfm_fade_out(20)}
+    - {heal: true}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(3, 3)'}
+        - turn_down
+        wait: true
+    - {wait: 40}
+    - {script: 'pfm_tone(-96, -88, -40, 60, 0)'}
+    - {script: pfm_fade_in(30)}
+    - {script: 'pfm_tone(-96, -88, -40, 60, 10)'}
+    - {script: 'pbSEPlay("Anim/Wind1", 60, 70)
+
+        pfm_shake(1, 20, 6)'}
+    - {wait: 16}
+    - {script: '3.times { pbSEPlay("Cries/HOUNDOUR", 50, 120) rescue nil; pbWait(0.6) }'}
+    - {wait: 10}
+    - if: pf_flag(:JUNO_ESTRANGED)
+      then:
+      - move:
+          who: Companion (night)
+          route:
+          - graphic: [ANJA, 0, 8, 0]
+          - {opacity: 255}
+          - {script: 'moveto(7, 9)'}
+          - turn_up
+          - through_on
+          - up
+          - up
+          - up
+          - left
+          - left
+          - left
+          - up
+          - up
+          - up
+          - turn_left
+          wait: true
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - '\pf[ANJA,neutral,,Companion (night)]Anja: Up. Boots. Now. Something''s wrong with my towers and I want somebody who can walk on bad ice.'
+      else:
+      - move:
+          who: Companion (night)
+          route:
+          - graphic: [JUNO, 0, 8, 0]
+          - {opacity: 255}
+          - {script: 'moveto(4, 3)'}
+          - turn_left
+          wait: true
+      - move:
+          who: Companion (night)
+          route:
+          - jump: [0, 0]
+          - jump: [0, 0]
+          wait: true
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - '\pf[JUNO,panic,exclaim,Companion (night)]Juno: \PN. \PN, get up.'
+      - 'Juno: The lamps on the towers. They''ve gone from red to white. Is that— is white normal? Nobody''s out there. Why is nobody out there?'
+    - selfswitch: [A, true]
+    - {script: 'pfm_set(:ch11_night, true)'}
+    - {script: Prismfall.checkpoint}
+    - {script: pfm_fade_out(24)}
+    - transfer: {map: 300, x: 28, y: 29, dir: up}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH11_STEP, 4]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 5]
+  at: [0, 0]
+  story: ch11
+- type: event
+  name: Companion (night)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [0, 1]
+  story: ch11

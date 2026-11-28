@@ -127,3 +127,99 @@ events:
   at: [26, 15]
   item: EXPCANDYL
   hidden: false
+- type: event
+  name: Thane Eirik (Mead Hall)
+  pages:
+  - commands:
+    - {script: '3.times { pbSEPlay("GUI storage put down", 50, 120); pbWait(0.5) }'}
+    - {script: 'pfm_face("Thane Eirik (Mead Hall)", :player)'}
+    - '\pf[EIRIK,neutral,,Thane Eirik (Mead Hall)]Eirik: Warden Hale''s friend. Sit. Eat something.'
+    - 'Eirik: Everyone who comes in here wants a thing and nobody eats.'
+    - 'Eirik: I''ll tell you what I tell all the southerners.'
+    - 'Eirik: Ten years ago a winter killed four hundred people in this city.'
+    - 'Eirik: Old people. Babies.'
+    - 'Eirik: I buried them on the ice because the ground was too hard to dig.'
+    - 'Eirik: Then Meridian came with the towers, and nobody has died of cold in Rimeholt in eight years. You can say what you like about Meridian. I will sign whatever
+      they put in front of me, as long as nobody dies of cold.'
+    - move:
+        who: Thane Eirik (Mead Hall)
+        route: [turn_down, wait 20]
+        wait: true
+    - {script: 'pbSEPlay("GUI storage put down", 50, 120)'}
+    - '\pf[EIRIK,sad,,Thane Eirik (Mead Hall)]Eirik: And now Ashkaar has closed the passes, and the forge-heat doesn''t come up the pipe from Cindervault any more,
+      so my towers run on the lake. Meridian says the lake can take it.'
+    - 'Eirik: My sister says the lake can take it. So the lake can take it.'
+    - if: pf_choice(:ch8_caldera) == :shutdown
+      then: ['Eirik: And Cindervault shut its tap anyway. Somebody down there decided my city could do without. They were right, it turns out. We did without, by
+          drinking the lake.']
+    - selfswitch: [A, true]
+    trigger: touch
+    move: fixed
+    graphic: {sprite: EIRIK, dir: down}
+  - commands: ['Eirik: Sit. Eat something. Everyone who comes in here wants a thing and nobody eats.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: EIRIK, dir: down}
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: CH11_THAW}
+  at: [13, 9]
+  story: ch11
+- type: event
+  name: Refugee 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 11, dir: right}
+    cond:
+      var: [CH11_STEP, 6]
+  at: [8, 16]
+  story: ch11
+- type: event
+  name: Refugee 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 03, dir: left}
+    cond:
+      var: [CH11_STEP, 6]
+  at: [22, 16]
+  story: ch11
+- type: event
+  name: Refugee 3
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 02, dir: left}
+    cond:
+      var: [CH11_STEP, 6]
+  at: [24, 12]
+  story: ch11
+- type: event
+  name: Refugee 4
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 17, dir: right}
+    cond:
+      var: [CH11_STEP, 6]
+  at: [6, 12]
+  story: ch11

@@ -152,6 +152,22 @@ events:
     move: fixed
     commands: ['Ice-Climber Halvor: We test pitons along the east curtain of the Icewall every morning before the sun hits it.', 'Ice-Climber Halvor: Once you''ve
         got Warden Anja''s Sounding Badge, ask around the wall — a good Rock Climb harness gets you down sheer faces as cleanly as up.']
+  - commands:
+    - 'Ice-Climber Halvor: We''re climbing down today, not up. Same rope.'
+    - {script: 'pbReceiveItem(:TM100)'}
+    - selfswitch: [A, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 18, dir: up}
+    cond:
+      var: [CH11_STEP, 7]
+    story: ch11
+  - commands: ['Ice-Climber Halvor: We''re climbing down today, not up. Same rope.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 18, dir: up}
+    cond: {self: A}
+    story: ch11
 - type: sign
   name: Icewall Gate Sign
   at: [12, 15]
@@ -174,3 +190,68 @@ events:
   at: [30, 17]
   item: SNOWBALL
   hidden: true
+- type: event
+  name: Icewall Arrival
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - move:
+        who: player
+        route: [up, up]
+        wait: true
+    - {script: 'pbSEPlay("Mining ping", 60, 130)
+
+        pbWait(0.12)
+
+        pbSEPlay("Mining ping", 60, 110)'}
+    - ◆ PRIORITY GUEST ◆ Welcome to Rimeholt, \PN. Warmth is a right. Meridian Heat Services.
+    - {script: 'pfm_face("Gate Skald", :player)'}
+    - 'Gate Skald: Mind the ice past the towers. It''s thin.'
+    - 'Gate Skald: It''s been thin since the summer. They say it''s fine.'
+    - 'Gate Skald: They''ve got a machine that says it''s fine.'
+    - move:
+        who: Gate Skald
+        route: [turn_right]
+        wait: true
+    - move:
+        who: player
+        route: [turn_right]
+        wait: true
+    - raw:
+      - 203
+      - [6, 12, 4]
+    - {wait: 50}
+    - raw:
+      - 203
+      - [8, 3, 4]
+    - {wait: 24}
+    - {script: 'pbSEPlay("Anim/Water1", 50, 60)'}
+    - {wait: 30}
+    - {script: 'pbSEPlay("Anim/Water1", 40, 55)'}
+    - {wait: 50}
+    - {script: pfm_pan_home(24)}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - var: [CH11_STEP, 2]
+    - {script: '$PokemonGlobal.pf_quests.delete(:ch11_eighteen_roads) rescue nil'}
+    - {script: 'pfm_quest(:ch11_eighteen_roads, "Eighteen Roads", "Find Warden Anja Sorrel. The Lake Hall is on the ice past the harbour.")'}
+    - selfswitch: [A, true]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH11_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 2]
+  at: [0, 0]
+  story: ch11

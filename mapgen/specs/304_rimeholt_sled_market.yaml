@@ -210,13 +210,14 @@ events:
   name: Sled-Wright
   at: [20, 11]
   pages:
-  - graphic: {sprite: NPC 20, dir: down}
+  - commands:
+    - if: $game_variables[@@WAR_STATE] >= 2
+      then: ['Sled-Wright: Half my stalls are shuttered under wartime rationing — every ash-wood runner we cut goes straight east to Skaldfast.']
+      else: ['Sled-Wright: The Thane''s buying every war-sled in the city. ''Just in case.''', 'Sled-Wright: Just in case what, I said. He said ''just in case.''']
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_variables[122] >= 2\n  pbMessage(_INTL(\"Sled-Wright: Half my stalls are shuttered under wartime rationing — every ash-wood runner we cut\
-        \ goes straight east to Skaldfast.\"))\nelse\n  pbMessage(_INTL(\"Sled-Wright: The Thane's buying every war-sled in the city. 'Just in case.'\"))\n  pbMessage(_INTL(\"\
-        Sled-Wright: Just in case what, I said. He looked east toward the glacier and said 'just in case.'\"))\nend"}
+    graphic: {sprite: NPC 20, dir: down}
+    story: ch11
 - type: event
   name: Hoarwood Furrier
   at: [36, 29]
@@ -224,8 +225,8 @@ events:
   - graphic: {sprite: NPC 18, dir: left}
     trigger: action
     move: fixed
-    commands: ['Hoarwood Furrier: Birchwood''s dear this winter, and nobody in Rimeholt''s buying it because everyone''s got Meridian''s towers.', 'Hoarwood Furrier:
-        Mark my words, southerner — a fur coat never fails when a wire snaps.']
+    commands: ['Hoarwood Furrier: Wood''s dear this year. Nobody''s buying it. Everyone''s got the towers.', 'Hoarwood Furrier: Mark my words, southerner — a fur
+        coat never fails when a wire snaps.']
 - type: event
   name: Ice-Fishmonger
   at: [16, 25]

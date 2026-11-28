@@ -217,17 +217,24 @@ events:
   name: Rimeholt Lake Hall Door (310)
   at: [37, 10]
   pages:
-  - trigger: touch
-    through: true
-    commands:
-    - if: pbRgssExists?("Data/Map310.rxdata")
+  - commands:
+    - if: $game_variables[@@CH11_STEP] >= 3 && pbRgssExists?("Data/Map310.rxdata")
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 310\n  $game_temp.player_new_x = 10\n  $game_temp.player_new_y = 15\n  $game_temp.player_new_direction\
           \ = 8\n  $scene.transfer_player\nend"}
       else:
-      - 'Lake Hall Attendant: Rimeholt Lake Hall is closed while Warden Anja Sorrel drills the harbour children on thin-ice safety down on the frozen quay. Speak
-        with her by the harbour piers first!'
-      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      - {script: 'pbSEPlay("Door slide", 70, 60)'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+      - if: $game_variables[@@CH11_STEP] >= 3
+        then: ['Lake Hall Attendant: Not yet. The ice in the hall''s still setting.']
+        else: ['Lake Hall Attendant: Hall''s shut while the Warden''s on the harbour ice with the children.']
+    trigger: touch
+    move: fixed
+    through: true
+    story: ch11
 - type: event
   name: Rimeholt Tally Board
   at: [26, 21]
@@ -238,56 +245,113 @@ events:
         Check Isenmar's Tally notices?\"))\n    pf_trial_board(:ISENMAR)\n  end\nend"}
 - type: event
   name: Warden Anja Sorrel
-  at: [19, 24]
   pages:
-  - graphic: {sprite: ANJA, dir: down}
+  - commands: ['Anja: What do you do when the ice sings?']
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_switches[128]\n  pbMessage(_INTL(\"Warden Anja: I read the numbers every month, and I signed anyway because the heaters were warm.\"))\n\
-        \  pbMessage(_INTL(\"Warden Anja: Now my brother holds court in Whalebone Keep. Walk straight up the north causeway when you're ready.\"))\nelse\n  pbMessage(_INTL(\"\
-        Warden Anja: What do you do when the ice sings? Lie down flat. What do you do when the lake breathes? RUN — to the towers.\"))\n  pbMessage(_INTL(\"Warden\
-        \ Anja: You're the badge-hunter with no colour. The Lake Hall sits up on the north-east terrace — don't walk on the grey ice.\"))\n  pbMessage(_INTL(\"Warden\
-        \ Anja: That green-sashed girl from Verdance wanted me to choose between her policy paper and my grandchildren's toes. Easy choice. Toes. Every time.\"))\n\
-        end"}
+    graphic: {sprite: ANJA, dir: right}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 3]
+  at: [18, 30]
+  story: ch11
 - type: event
   name: Juno Hale
-  at: [18, 25]
   pages:
-  - graphic: {sprite: JUNO, dir: up}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_switches[128]\n  pbMessage(_INTL(\"Juno: Everything's warm, and everything's growing, and nobody asks what it's drinking... That's what Uncle\
-        \ Rowan meant.\"))\nelse\n  pbMessage(_INTL(\"Juno: I had a second page on sustainable Imprint stewardship, and Warden Anja asked me how many toes I had!\"\
-        ))\n  pbMessage(_INTL(\"Juno: She's terrifying. I want her to like me so much.\"))\nend"}
+    through: true
+  - commands: ['\pf[JUNO,sad,,Juno Hale]Juno: She''s terrifying. I want her to like me so much.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: up}
+    cond:
+      var: [CH11_STEP, 3]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 4]
+  at: [25, 33]
+  story: ch11
 - type: event
   name: Technician Tage
   at: [28, 26]
   pages:
-  - graphic: {sprite: NPC 18, dir: right}
+  - commands: ['Tage: Tower Three''s running at a hundred and twelve percent. It''s fine. It''s within tolerance.', 'Tage: The tolerance was raised in the spring.
+        Everything''s within tolerance if you raise the tolerance.']
     trigger: action
     move: fixed
-    commands: ['Tage: Tower Two''s running at a hundred and twelve percent, and Tower Three''s ticking up beside it. It''s fine. It''s within tolerance.', 'Tage:
-        ...The tolerance was raised in the spring. Everything''s within tolerance if you raise the tolerance.']
+    graphic: {sprite: NPC 18, dir: right}
+    story: ch11
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 4]
+    story: ch11
 - type: event
   name: Old Torstein
   at: [11, 27]
   pages:
-  - graphic: {sprite: NPC 25, dir: down}
+  - commands: ['Old Torstein: Eleven years I''ve fished this exact hole, friend. Eleven winters!', 'Old Torstein: Something''s been nibbling my line since Tuesday.
+        Never takes the hook. Patient fish. I respect it.']
     trigger: action
     move: fixed
-    commands: ['Old Torstein: Eleven years I''ve fished this exact hole, friend. Eleven winters! Something''s been nibbling my line since Tuesday.', 'Old Torstein:
-        Eh? Why is my ice-stool breathing? Nonsense, that''s just the lake wind under my coat. Quiet now, you''ll spook the bite!']
+    graphic: {sprite: NPC 10, dir: down}
+    story: ch11
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 4]
+    story: ch11
+  - commands: ['Old Torstein: Something''s moving under me. Fish, I expect.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 10, dir: down}
+    cond:
+      var: [CH11_STEP, 7]
+    story: ch11
 - type: event
   name: Harbour Ice-Fisher
   at: [31, 27]
   pages:
-  - graphic: {sprite: NPC 20, dir: down}
+  - commands: ['Fisher: Thirty years I''ve cut holes. They close by morning. This one''s been open since midsummer.', 'Fisher: Fish come up to look at me. Fish shouldn''t
+        be curious.']
     trigger: action
     move: fixed
-    commands: ['Ice-Fisher: Thirty years I''ve cut holes on Lake Rime. They always freeze shut by morning. This open water by the towers has been steaming since midsummer.',
-      'Ice-Fisher: Seel, Spheal, and even Lapras swim right up to the timber wharves here — cast a rod off the planks if you want a cold-water catch!']
+    graphic: {sprite: NPC 20, dir: down}
+    story: ch11
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 4]
+    story: ch11
+  - commands:
+    - 'Ice-Fisher: Water''s open everywhere. Might as well fish it.'
+    - {script: 'pbReceiveItem(:SUPERROD)'}
+    - selfswitch: [A, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: down}
+    cond:
+      var: [CH11_STEP, 7]
+    story: ch11
+  - commands: ['Ice-Fisher: Water''s open everywhere. Might as well fish it.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: down}
+    cond: {self: A}
+    story: ch11
 - type: event
   name: Harpooner Watch
   at: [4, 23]
@@ -296,6 +360,19 @@ events:
     trigger: action
     move: fixed
     commands: ['Harpooner Watch: Whalebone Keep rises straight north across the frozen narrows. Thane Eirik''s lamps never go out up on the rock.']
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 4]
+    story: ch11
+  - graphic: {sprite: trainer_HARPOONER, dir: right}
+    trigger: action
+    move: fixed
+    commands: ['Harpooner Watch: Whalebone Keep rises straight north across the frozen narrows. Thane Eirik''s lamps never go out up on the rock.']
+    cond:
+      var: [CH11_STEP, 7]
+    story: ch11
 - type: event
   name: Harbour Skater
   at: [24, 27]
@@ -304,6 +381,19 @@ events:
     trigger: action
     move: fixed
     commands: ['Harbour Skater: Gran Anja says when the lake breathes, you run for the heat-tower pilings — they''re the only things bolted down to bedrock!']
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 4]
+    story: ch11
+  - graphic: {sprite: NPC 01, dir: left}
+    trigger: action
+    move: fixed
+    commands: ['Harbour Skater: Gran Anja says when the lake breathes, you run for the heat-tower pilings — they''re the only things bolted down to bedrock!']
+    cond:
+      var: [CH11_STEP, 7]
+    story: ch11
 - type: sign
   name: Rimeholt Welcome Sign
   at: [20, 35]
@@ -343,3 +433,1402 @@ events:
   at: [16, 35]
   item: PEARL
   hidden: true
+- type: event
+  name: When the Lake Breathes
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - move:
+        who: player
+        route: [up, up, up, up]
+        wait: true
+    - if: pf_flag(:JUNO_ESTRANGED)
+      then:
+      - move:
+          who: Juno Hale
+          route:
+          - graphic: [JUNO, 0, 8, 0]
+          - {opacity: 255}
+          wait: true
+    - move:
+        who: Warden Anja Sorrel
+        route: [wait 6, right, turn_down, wait 10, right, turn_down, wait 10, right, turn_down, wait 10, right, turn_down, wait 10, right, turn_down, wait 10, right,
+          turn_down, wait 10]
+        wait: true
+    - '\pf[ANJA,neutral,,Warden Anja Sorrel]Anja: What do you do when the ice sings?'
+    - move:
+        who: Drill child 1
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Drill child 2
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Drill child 3
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Drill child 4
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Drill child 5
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Drill child 6
+        route:
+        - jump: [0, 0]
+        wait: false
+    - {waitmove: true}
+    - 'Children: Lie down flat!'
+    - 'Anja: What do you do when the ice cracks?'
+    - move:
+        who: Drill child 1
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Drill child 2
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Drill child 3
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Drill child 4
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Drill child 5
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Drill child 6
+        route:
+        - jump: [0, 0]
+        wait: false
+    - {waitmove: true}
+    - 'Children: Roll to the marker!'
+    - 'Anja: And what do you do when the lake breathes?'
+    - move:
+        who: Drill child 1
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Drill child 2
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Drill child 3
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Drill child 4
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Drill child 5
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Drill child 6
+        route:
+        - jump: [0, 0]
+        wait: false
+    - {waitmove: true}
+    - 'Children: RUN!'
+    - 'Anja: Run where?'
+    - 'Children: To the TOWERS!'
+    - '\pf[ANJA,smug,,Warden Anja Sorrel]Anja: Good. You''ll all live to be as ugly as me. Off to school.'
+    - move:
+        who: Drill child 1
+        route:
+        - through_on
+        - {speed: 5}
+        - left
+        - left
+        - left
+        - up
+        - up
+        - left
+        - left
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Drill child 2
+        route:
+        - through_on
+        - {speed: 5}
+        - up
+        - left
+        - up
+        - up
+        - up
+        - left
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Drill child 3
+        route:
+        - through_on
+        - {speed: 5}
+        - left
+        - up
+        - up
+        - up
+        - up
+        - up
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Drill child 4
+        route:
+        - through_on
+        - {speed: 5}
+        - right
+        - up
+        - up
+        - up
+        - up
+        - right
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Drill child 5
+        route:
+        - through_on
+        - {speed: 5}
+        - right
+        - right
+        - up
+        - up
+        - right
+        - right
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Drill child 6
+        route:
+        - through_on
+        - {speed: 5}
+        - right
+        - right
+        - right
+        - up
+        - right
+        - right
+        - {opacity: 0}
+        wait: true
+    - {wait: 10}
+    - if: pf_flag(:JUNO_ESTRANGED)
+      then: []
+      else:
+      - {script: pfm_juno_part("Juno Hale")}
+      - move:
+          who: Juno Hale
+          route:
+          - graphic: [JUNO, 0, 8, 0]
+          - {opacity: 255}
+          - through_on
+          - right
+          - up
+          - through_off
+          - turn_up
+          wait: true
+    - move:
+        who: Warden Anja Sorrel
+        route: [down, turn_down, wait 40]
+        wait: true
+    - '\pf[JUNO,happy,,Juno Hale]Juno: Warden Sorrel! I''m Juno Hale, Warden of Verdance, and the Greenward bloc believes that sustainable Imprint stewardship—'
+    - '\pf[ANJA,neutral,,Warden Anja Sorrel]Anja: How many toes have you got, girl?'
+    - '\pf[JUNO,shocked,question,Juno Hale]Juno: ...Ten?'
+    - 'Anja: Come back in February and tell me your policy.'
+    - '\pf[JUNO,panic,,Juno Hale]Juno: I had a second page!'
+    - '\pf[ANJA,smug,,Warden Anja Sorrel]Anja: Read it to the fish. They''ve nowhere to be.'
+    - {script: 'pfm_face("Warden Anja Sorrel", :player)'}
+    - '\pf[ANJA,neutral,,Warden Anja Sorrel]Anja: You''re the badge-hunter. The one with no colour.'
+    - 'Anja: I heard. Lake Hall''s past the towers. Don''t walk on the grey.'
+    - {script: 'pfm_face("Warden Anja Sorrel", "Juno Hale")'}
+    - 'Anja: And you, Verdance. You want me to choose between my principles and my grandchildren''s toes?'
+    - 'Anja: Easy choice. Toes. Every time. The heaters stay on.'
+    - move:
+        who: Warden Anja Sorrel
+        route:
+        - through_on
+        - right
+        - up
+        - up
+        - up
+        - up
+        - right
+        - up
+        - up
+        - up
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Juno Hale
+        route: [wait 20, turn_up, wait 50]
+        wait: true
+    - {waitmove: true}
+    - if: pf_flag(:JUNO_ESTRANGED)
+      then:
+      - {script: 'pfm_face("Juno Hale", :player)'}
+      - {wait: 10}
+      - 'Juno: Oh. You came.'
+      - move:
+          who: Juno Hale
+          route:
+          - through_on
+          - up
+          - up
+          - left
+          - up
+          - up
+          - up
+          - up
+          - up
+          - {opacity: 0}
+          wait: true
+      - {script: 'pbSetSelfSwitch(%EV[Juno Hale]%, "A", true)'}
+      else:
+      - {script: 'pfm_face("Juno Hale", :player)'}
+      - {script: 'pfm_face(:player, "Juno Hale")'}
+      - '\pf[JUNO,sad,,Juno Hale]Juno: She''s terrifying. I want her to like me so much.'
+    - var: [CH11_STEP, 3]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH11_STEP, 2]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 3]
+  at: [1, 0]
+  story: ch11
+- type: event
+  name: Drill child 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 02, dir: up}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 3]
+  at: [19, 31]
+  story: ch11
+- type: event
+  name: Drill child 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 05, dir: up}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 3]
+  at: [20, 31]
+  story: ch11
+- type: event
+  name: Drill child 3
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 08, dir: up}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 3]
+  at: [21, 31]
+  story: ch11
+- type: event
+  name: Drill child 4
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 26, dir: up}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 3]
+  at: [22, 31]
+  story: ch11
+- type: event
+  name: Drill child 5
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 02, dir: up}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 3]
+  at: [23, 31]
+  story: ch11
+- type: event
+  name: Drill child 6
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 05, dir: up}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 3]
+  at: [24, 31]
+  story: ch11
+- type: event
+  name: Tower Two Console
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: pfm_get(:ch11_night)
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 30}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [CH11_STEP, 4]
+  - commands:
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(28, 29)'}
+        - turn_up
+        wait: true
+    - if: pf_flag(:JUNO_ESTRANGED)
+      then:
+      - move:
+          who: Companion (night)
+          route:
+          - graphic: [ANJA, 0, 8, 0]
+          - {opacity: 255}
+          - {script: 'moveto(27, 29)'}
+          - turn_up
+          wait: true
+      else:
+      - move:
+          who: Companion (night)
+          route:
+          - graphic: [JUNO, 0, 8, 0]
+          - {opacity: 255}
+          - {script: 'moveto(27, 29)'}
+          - turn_up
+          wait: true
+    - {script: 'pfm_tone(-96, -88, -40, 60, 0)'}
+    - {script: pfm_fade_in(0)}
+    - {script: 'pfm_tone(-96, -88, -40, 60, 30)'}
+    - move:
+        who: player
+        route:
+        - up
+        - {se: Anim/Water1}
+        - up
+        - {se: Anim/Water1}
+        wait: false
+    - move:
+        who: Companion (night)
+        route: [up, up, turn_right]
+        wait: true
+    - {waitmove: true}
+    - move:
+        who: Tage (console)
+        route:
+        - graphic: [NPC 18, 0, 8, 0]
+        - {opacity: 255}
+        wait: true
+    - {wait: 20}
+    - move:
+        who: Tage (console)
+        route: [turn_down]
+        wait: true
+    - 'Tage: Don''t— don''t touch anything. I''m— it''s fine. It''s a spike.'
+    - 'Tage: Tower Three''s been spiking all week, it comes back down, it always comes back down.'
+    - {script: 'pbSEPlay("Voltorb Flip mark", 70, 60) rescue nil
+
+        pfm_flash(255, 40, 40, 6, 90)'}
+    - 'DRAW 141% · 148% · 155% · ICE LOAD: — · — · —'
+    - move:
+        who: Tage (console)
+        route: [turn_up]
+        wait: true
+    - 'Tage: The ice load sensor stopped answering an hour ago.'
+    - 'Tage: I thought it was the cold. It''s built for cold.'
+    - if: pf_flag(:JUNO_ESTRANGED)
+      then: ['\pf[ANJA,neutral,,Companion (night)]Anja: Wake the city.']
+      else: ['\pf[JUNO,neutral,,Companion (night)]Juno: Wake the city.']
+    - move:
+        who: Tage (console)
+        route: [turn_down]
+        wait: true
+    - 'Tage: I can''t, I need authorisation from—'
+    - if: pf_flag(:JUNO_ESTRANGED)
+      then: ['\pf[ANJA,angry,,Companion (night)]Anja: I''m the Warden of this lake. That''s authorisation.']
+      else: ['\pf[JUNO,angry,,Companion (night)]Juno: I''m a Warden. That''s authorisation. WAKE THE CITY.']
+    - if: pf_flag(:JUNO_ESTRANGED)
+      then:
+      - move:
+          who: Companion (night)
+          route: [turn_up, wait 10]
+          wait: true
+      else:
+      - move:
+          who: Tage (console)
+          route: [turn_up, wait 24]
+          wait: true
+    - {script: 'pbSEPlay("Glass Shatter Burst", 70, 110)'}
+    - {wait: 16}
+    - {script: 'pbSEPlay("Ferry Foghorn", 100, 55)'}
+    - {wait: 30}
+    - {script: 'pfm_tone(-80, -72, -36, 50, 12)'}
+    - {wait: 8}
+    - {script: 'pfm_tone(-64, -56, -30, 40, 12)'}
+    - {wait: 8}
+    - {script: 'pfm_tone(-44, -40, -20, 30, 16)'}
+    - {wait: 40}
+    - {script: 'pbSEPlay("Anim/Earth4", 90, 45)
+
+        pfm_shake(2, 6, 40)'}
+    - {wait: 30}
+    - {script: 'pbSEPlay("Anim/Ice8", 70, 40)'}
+    - {wait: 50}
+    - move:
+        who: player
+        route: [turn_down]
+        wait: true
+    - move:
+        who: Companion (night)
+        route: [turn_down]
+        wait: true
+    - {script: 'pfm_set(:ch11_night, :horn)'}
+    - selfswitch: [B, true]
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 5]
+  at: [2, 0]
+  story: ch11
+- type: event
+  name: Companion (night)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [27, 30]
+  story: ch11
+- type: event
+  name: Tage (console)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [29, 26]
+  story: ch11
+- type: event
+  name: Securing the Lattice
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: pfm_fade_out(10)}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(28, 27)'}
+        - turn_right
+        wait: true
+    - if: pf_flag(:JUNO_ESTRANGED)
+      then:
+      - move:
+          who: Companion (night)
+          route:
+          - graphic: [ANJA, 0, 4, 0]
+          - {opacity: 255}
+          - {script: 'moveto(27, 27)'}
+          - turn_right
+          wait: true
+      else:
+      - move:
+          who: Companion (night)
+          route:
+          - graphic: [JUNO, 0, 4, 0]
+          - {opacity: 255}
+          - {script: 'moveto(27, 27)'}
+          - turn_right
+          wait: true
+    - move:
+        who: Directorate Officer (stair)
+        route:
+        - graphic: [trainer_MERIDIAN_DIRECTORATE, 0, 4, 0]
+        - {opacity: 255}
+        - {script: 'moveto(32, 27)'}
+        - turn_left
+        wait: true
+    - move:
+        who: Directorate Officer (cart)
+        route:
+        - graphic: [trainer_MERIDIAN_DIRECTORATE, 0, 4, 0]
+        - {opacity: 255}
+        - {script: 'moveto(32, 26)'}
+        - turn_left
+        wait: true
+    - move:
+        who: Lattice handcart
+        route:
+        - graphic: [pf_minecart, 0, 4, 0]
+        - {opacity: 255}
+        - {script: 'moveto(33, 26)'}
+        - turn_left
+        wait: true
+    - {script: 'pfm_tone(-44, -40, -20, 30, 0)'}
+    - {script: pfm_fade_in(0)}
+    - {script: 'pfm_tone(-44, -40, -20, 30, 16)'}
+    - move:
+        who: Directorate Officer (stair)
+        route: [left, turn_left]
+        wait: true
+    - 'Directorate Officer: Platform''s closed. Lattice asset recovery.'
+    - 'Directorate Officer: Go back to the shelters.'
+    - if: '!pf_flag(:JUNO_ESTRANGED)'
+      then: ['\pf[JUNO,angry,,Companion (night)]Juno: There are people in the WATER.']
+    - 'Directorate Officer: And there are forty million crowns of Prism equipment on this platform, Warden, and our orders are very clear about which one we''re here
+      for.'
+    - 'Directorate Officer: Step back, or be stepped back.'
+    - if: pf_flag(:JUNO_ESTRANGED)
+      then:
+      - {script: 'pbRegisterPartner(:LEADER_ANJA, "Anja", 1)'}
+      - '\pf[ANJA,angry,,Companion (night)]Anja: My lake. My city. My platform. With me, southerner.'
+      else:
+      - {script: 'pbRegisterPartner(:RIVAL_JUNO, "Juno", Prismfall::Rival.version_for(5))'}
+      - '\pf[JUNO,angry,,Companion (night)]Juno: \PN. With me.'
+    - {script: 'setBattleRule("double")
+
+        setBattleRule("fieldChange", [2, :WATER_SURFACE, "The ice under the battlefield gives way!"])'}
+    - if: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Ostrander", 11, :MERIDIAN_DIRECTORATE, "Vell", 11)
+      then:
+      - &id001 {script: pbDeregisterPartner rescue ($PokemonGlobal.partner = nil)}
+      - move:
+          who: Lattice handcart
+          route:
+          - through_on
+          - {speed: 4}
+          - right
+          - down
+          - {opacity: 128}
+          - down
+          - {opacity: 0}
+          wait: false
+      - {script: 'pbWait(0.5)
+
+          pbSEPlay("Anim/Water5", 90, 70)
+
+          pfm_shake(2, 14, 8)'}
+      - {wait: 20}
+      - move:
+          who: Directorate Officer (cart)
+          route: [turn_right, wait 40]
+          wait: true
+      - move:
+          who: Directorate Officer (stair)
+          route: [turn_down, wait 20]
+          wait: true
+      - 'Directorate Officer: It''s not my equipment.'
+      - 'Directorate Officer: I don''t even know what''s in them.'
+      - var: [CH11_STEP, 5]
+      - {jump_label: proof}
+      else:
+      - *id001
+      - {exit: true}
+    - {label: proof}
+    - {script: 'pbSEPlay("Anim/Earth3", 80, 60)
+
+        pfm_shake(3, 10, 20)'}
+    - move:
+        who: Tage (console)
+        route:
+        - graphic: [NPC 18, 0, 2, 0]
+        - {opacity: 255}
+        - {script: 'moveto(29, 26)'}
+        - turn_down
+        wait: true
+    - move:
+        who: Tage (console)
+        route:
+        - {speed: 5}
+        - down
+        - turn_down
+        wait: true
+    - {script: 'pfm_face(:player, "Tage (console)")'}
+    - 'Tage: The core! The data core, I''ve— no, this is the cache, the core''s still in the rack, it''s got everything, every reading, every override, who raised
+      the tolerance, it''s PROOF—'
+    - 'Tage: Please. Please, I can''t— my legs won''t— it''s two steps. It''s right inside the door.'
+    - 'Tage: It''ll prove who''s to blame. It''ll prove it wasn''t us. It wasn''t ME.'
+    - {script: 'pfm_flash(60, 255, 120, 10, 60)
+
+        pbSEPlay("Anim/Ice1", 50, 40)'}
+    - {wait: 20}
+    - {label: proof_choice}
+    - choices: [Go back for it., Pull Tage off the platform. Leave it.]
+      branches:
+      - - The hut's on the grey ice. Go in anyway?
+        - choices: [Go in., No.]
+          branches:
+          - - move:
+                who: player
+                route:
+                - through_on
+                - up
+                - {se: Anim/Ice1}
+                - wait 6
+                - right
+                - turn_up
+                wait: true
+            - {script: 'pfm_flash(60, 255, 120, 8, 120)'}
+            - {wait: 20}
+            - {script: 'pbSEPlay("Field Shatter", 90, 60)
+
+                pfm_shake(4, 16, 12)'}
+            - move:
+                who: player
+                route:
+                - {opacity: 160}
+                - wait 4
+                - {opacity: 80}
+                - wait 4
+                - {opacity: 0}
+                wait: false
+            - {script: 'pbSEPlay("Anim/Water5", 100, 50)'}
+            - {script: 'pfm_tone(-140, -110, -40, 120, 20)'}
+            - {script: 'pfm_flash(255, 255, 255, 30, 60)'}
+            - {wait: 40}
+            - {script: pfm_fade_out(40)}
+            - {script: 'Prismfall.game_over(:GO_THIN_ICE)'}
+            - {exit: true}
+          - - {jump_label: proof_choice}
+          cancel: 2
+      - - move:
+            who: player
+            route: [turn_up]
+            wait: false
+        - move:
+            who: Companion (night)
+            route: [through_on, up, turn_right, through_off]
+            wait: true
+        - move:
+            who: Tage (console)
+            route: [through_on, down, down, turn_up, through_off]
+            wait: false
+        - move:
+            who: player
+            route: [down, turn_up]
+            wait: true
+        - {waitmove: true}
+        - {script: 'pbSEPlay("Mining collapse", 80, 60)
+
+            pfm_shake(3, 8, 24)'}
+        - {wait: 24}
+        - {script: 'pbSEPlay("Anim/Fire2", 80, 50)
+
+            pbSEPlay("Anim/Water5", 90, 60)'}
+        - {wait: 10}
+        - {script: 'pfm_flash(60, 255, 120, 20, 50)'}
+        - {wait: 30}
+        - move:
+            who: Tage (console)
+            route: [turn_down]
+            wait: true
+        - 'Tage: That was everything.'
+        - 'Tage: That was everything that happened.'
+        - if: '!pf_flag(:JUNO_ESTRANGED)'
+          then: ['\pf[JUNO,neutral,,Companion (night)]Juno: You''re everything that happened.']
+        - if: '!pf_flag(:JUNO_ESTRANGED)'
+          then: ['Juno: You saw it. Remember it.']
+        - move:
+            who: Tage (console)
+            route: [turn_down]
+            wait: true
+        - {script: 'pfm_face("Tage (console)", :player)'}
+        - 'Tage: You keep it. They''ll search me. They won''t search a guest.'
+        - {script: 'pfm_item(:TOWERCACHE, 1, "Tower Cache")'}
+      cancel: 0
+    - move:
+        who: Directorate Officer (stair)
+        route:
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Directorate Officer (cart)
+        route:
+        - {opacity: 0}
+        wait: false
+    - selfswitch: [A, true]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH11_STEP, 4]
+      switch: CH11_THAW
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 5]
+  at: [3, 0]
+  story: ch11
+- type: event
+  name: Directorate Officer (stair)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [35, 27]
+  story: ch11
+- type: event
+  name: Directorate Officer (cart)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [32, 26]
+  story: ch11
+- type: event
+  name: Lattice handcart
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [33, 26]
+  story: ch11
+- type: event
+  name: Tower Four Platform
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: pfm_get(:ch11_sprint)
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 30}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [CH11_STEP, 5]
+  - commands:
+    - {script: pfm_fade_out(10)}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(39, 34)'}
+        - turn_up
+        wait: true
+    - if: pf_flag(:JUNO_ESTRANGED)
+      then: []
+      else:
+      - move:
+          who: Companion (night)
+          route:
+          - graphic: [JUNO, 0, 2, 0]
+          - {opacity: 255}
+          - {script: 'moveto(40, 33)'}
+          - turn_down
+          wait: true
+    - move:
+        who: Anja (ladder)
+        route:
+        - graphic: [ANJA, 0, 2, 0]
+        - {opacity: 255}
+        - {script: 'moveto(38, 33)'}
+        - turn_down
+        wait: true
+    - move:
+        who: Platform child 1
+        route:
+        - graphic: [NPC 02, 0, 2, 0]
+        - {opacity: 255}
+        - {script: 'moveto(37, 34)'}
+        - turn_down
+        wait: true
+    - move:
+        who: Platform child 2
+        route:
+        - graphic: [NPC 26, 0, 2, 0]
+        - {opacity: 255}
+        - {script: 'moveto(41, 34)'}
+        - turn_down
+        wait: true
+    - {script: 'pfm_tone(-60, -54, -26, 40, 0)'}
+    - {script: pfm_fade_in(0)}
+    - {script: 'pfm_tone(-60, -54, -26, 40, 16)'}
+    - move:
+        who: Anja (ladder)
+        route:
+        - turn_down
+        - wait 8
+        - jump: [0, 0]
+        - wait 8
+        - turn_left
+        - wait 8
+        - turn_down
+        wait: true
+    - move:
+        who: Platform child 1
+        route: [turn_left, wait 10, turn_down]
+        wait: false
+    - '\pf[ANJA,neutral,,Anja (ladder)]Anja: Good. You ran.'
+    - 'Anja: Now help from here.'
+    - {script: 'pbSEPlay("Anim/Water5", 100, 40)
+
+        pfm_shake(2, 4, 50)'}
+    - {wait: 30}
+    - {script: 'pbSEPlay("Anim/Earth4", 90, 40)'}
+    - {script: 'pfm_tone(-70, -60, -10, 50, 20)'}
+    - {script: '$game_screen.weather(:HeavyRain, 9, 20) rescue nil'}
+    - {wait: 40}
+    - if: Prismfall::Bosses.wild_battle(:KYOGRE_ISENMAR)
+      then:
+      - if: (Prismfall::Bosses.last_result || {})[:result] == :calmed
+        then:
+        - {script: 'pbSEPlay("Anim/Saint7", 70, 70)
+
+            pfm_glow(70, 62, 30, 30, 40)'}
+        - {wait: 40}
+        - {script: 'pbSEPlay("Anim/Water2", 80, 50)'}
+        - {script: '$game_screen.weather(:Rain, 4, 60) rescue nil'}
+        - {wait: 50}
+        - {script: '$game_screen.weather(:None, 0, 80) rescue nil'}
+        - 'FIELD NOTES: "It looked at me as if I were very small and very familiar."'
+        else:
+        - {script: 'pbSEPlay("Anim/Water5", 80, 45)'}
+        - {wait: 40}
+        - {script: '$game_screen.weather(:Rain, 5, 80) rescue nil'}
+        - {wait: 60}
+        - {script: '$game_screen.weather(:None, 0, 120) rescue nil'}
+        - 'FIELD NOTES: "It went back down. I don''t think I won. I think it decided I wasn''t worth staying up for."'
+      - switch: [CH11_KYOGRE_DONE, true]
+      - var: [CH11_STEP, 6]
+      - {script: 'pfm_set(:ch11_night, nil)'}
+      - {script: pfm_fade_out(40)}
+      - move:
+          who: Companion (night)
+          route:
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: Anja (ladder)
+          route:
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: Platform child 1
+          route:
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: Platform child 2
+          route:
+          - {opacity: 0}
+          wait: false
+      - selfswitch: [B, true]
+      - {script: pfm_fade_in(40)}
+      else:
+      - {exit: true}
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 6]
+  at: [4, 0]
+  story: ch11
+- type: event
+  name: Anja (ladder)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [38, 33]
+  story: ch11
+- type: event
+  name: Platform child 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [37, 34]
+  story: ch11
+- type: event
+  name: Platform child 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [41, 34]
+  story: ch11
+- type: event
+  name: Juno (column)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: pfm_fade_out(16)}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(10, 16)'}
+        - turn_up
+        wait: true
+    - move:
+        who: Screen crowd 1
+        route:
+        - graphic: [NPC 20, 0, 8, 0]
+        - {opacity: 255}
+        - {script: 'moveto(8, 16)'}
+        - turn_up
+        wait: true
+    - move:
+        who: Screen crowd 2
+        route:
+        - graphic: [NPC 23, 0, 8, 0]
+        - {opacity: 255}
+        - {script: 'moveto(11, 16)'}
+        - turn_up
+        wait: true
+    - move:
+        who: Screen crowd 3
+        route:
+        - graphic: [NPC 21, 0, 8, 0]
+        - {opacity: 255}
+        - {script: 'moveto(12, 16)'}
+        - turn_up
+        wait: true
+    - {script: '$game_screen.weather(:None, 0, 0) rescue nil'}
+    - {script: 'pfm_tone(-8, -10, -4, 30, 0)'}
+    - {script: pfm_fade_in(0)}
+    - {script: 'pfm_tone(-8, -10, -4, 30, 20)'}
+    - {script: pfm_screens(2)}
+    - 'Newsreader: —catastrophic flooding in the western dunes of Ossaria, where, we can now confirm, the forward camps of the Ashkaar legions have been—'
+    - {script: pfm_screens(1)}
+    - 'Dominar Hrothgar Ashfall: Isenmar sent its sea-beast against my soldiers sleeping in their tents. Four hundred of my sons drowned on dry land. The Thane will
+      answer for every one.'
+    - {script: pfm_screens(1)}
+    - '\pf[EIRIK,angry]Eirik: My city is under the lake because Ashkaar closed the passes and stopped our heat. Ashkaar starved Rimeholt, and the lake ate what was
+      left. Ashkaar will answer for it.'
+    - {script: pfm_screens(1)}
+    - '\pf[VOSS,happy]Voss: Meridian deeply regrets the hostilities.'
+    - 'Voss: As a neutral partner to every crown in the Accord, the Fellowship stands ready to provide logistics, heat and medical support to both parties, on equal
+      terms, for as long as they''re needed.'
+    - {script: pfm_screens(3)}
+    - ◆ ISENMAR AND ASHKAAR AT WAR ◆
+    - {wait: 60}
+    - {script: 'pbSEPlay("Ferry Foghorn", 70, 80)'}
+    - move:
+        who: Host 1
+        route:
+        - wait 0
+        - graphic: [trainer_HARPOONER, 0, 6, 0]
+        - {opacity: 255}
+        - through_on
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Host 2
+        route:
+        - wait 10
+        - graphic: [trainer_ISENMAR_SOLDIER_M, 0, 6, 0]
+        - {opacity: 255}
+        - through_on
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Host 3
+        route:
+        - wait 20
+        - graphic: [trainer_ISENMAR_SOLDIER_F, 0, 6, 0]
+        - {opacity: 255}
+        - through_on
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Host 4
+        route:
+        - wait 30
+        - graphic: [NPC 22, 0, 6, 0]
+        - {opacity: 255}
+        - through_on
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: false
+    - {wait: 90}
+    - {script: 'pbSEPlay("Ferry Foghorn", 50, 70)'}
+    - {wait: 60}
+    - {script: pfm_fade_out(16)}
+    - move:
+        who: Screen crowd 1
+        route:
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Screen crowd 2
+        route:
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Screen crowd 3
+        route:
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(23, 33)'}
+        - turn_down
+        wait: true
+    - {script: pfm_fade_in(16)}
+    - move:
+        who: Column family 1
+        route:
+        - wait 0
+        - graphic: [NPC 11, 0, 2, 0]
+        - {opacity: 255}
+        - through_on
+        - down
+        - down
+        - down
+        - down
+        - down
+        - down
+        - down
+        - down
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Column family 2
+        route:
+        - wait 12
+        - graphic: [NPC 03, 0, 2, 0]
+        - {opacity: 255}
+        - through_on
+        - down
+        - down
+        - down
+        - down
+        - down
+        - down
+        - down
+        - down
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Column family 3
+        route:
+        - wait 24
+        - graphic: [NPC 17, 0, 2, 0]
+        - {opacity: 255}
+        - through_on
+        - down
+        - down
+        - down
+        - down
+        - down
+        - down
+        - down
+        - down
+        - {opacity: 0}
+        wait: false
+    - {wait: 50}
+    - if: pf_flag(:JUNO_ESTRANGED)
+      then:
+      - move:
+          who: Juno (column)
+          route:
+          - turn_up
+          - wait 30
+          - jump: [0, 0]
+          - wait 30
+          - turn_down
+          - through_on
+          - down
+          - down
+          - down
+          - {opacity: 0}
+          wait: true
+      else:
+      - {script: 'pfm_face("Juno (column)", :player)'}
+      - '\pf[JUNO,neutral,,Juno (column)]Juno: Both ways at once.'
+      - 'Juno: Like the Ebb.'
+      - 'Juno: I''m going with them to the border.'
+      - 'Juno: Somebody has to stand there with a Warden''s sash on while the Thornguard count.'
+      - 'Juno: Then I''ll come and find you. Wherever you are.'
+      - '\pf[JUNO,sad,,Juno (column)]Juno: Don''t do anything brave without me.'
+      - move:
+          who: Juno (column)
+          route:
+          - turn_down
+          - through_on
+          - down
+          - down
+          - down
+          - {opacity: 0}
+          wait: true
+    - var: [WAR_STATE, 2]
+    - var: [CH11_STEP, 8]
+    - {script: '$PokemonGlobal.pf_quests.delete(:ch11_eighteen_roads) rescue nil'}
+    - {script: 'pfm_quest(:ch11_eighteen_roads, "Eighteen Roads", "Walk the column south as far as Ebbmouth. Then back north, east on the Sled-Road, to Anchorhold
+        and the airships.")'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: up}
+    cond:
+      var: [CH11_STEP, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 8]
+  at: [23, 35]
+  story: ch11
+- type: event
+  name: Screen crowd 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [9, 18]
+  story: ch11
+- type: event
+  name: Screen crowd 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [10, 18]
+  story: ch11
+- type: event
+  name: Screen crowd 3
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [11, 18]
+  story: ch11
+- type: event
+  name: Host 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [4, 20]
+  story: ch11
+- type: event
+  name: Host 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [5, 20]
+  story: ch11
+- type: event
+  name: Host 3
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [6, 20]
+  story: ch11
+- type: event
+  name: Host 4
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [7, 20]
+  story: ch11
+- type: event
+  name: Column family 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [21, 30]
+  story: ch11
+- type: event
+  name: Column family 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [22, 30]
+  story: ch11
+- type: event
+  name: Column family 3
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [25, 30]
+  story: ch11
