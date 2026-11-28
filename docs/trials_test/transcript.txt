@@ -75,10 +75,8 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     | 
     | --- Turn 2 ---
     |   [Machoke 76/76 | Carkol 63/63]
-    |   Machoke used Low Sweep!
-    |   The pit erupted as Machoke pressed the attack!
+    |   Machoke used Rock Tomb!
     |     HP Carkol (foe): 63 -> 0 / 63
-    |   A critical hit!
     |   It's super effective!
     |   The opposing Carkol fainted!
     |     xx fainted: Carkol (foe)
@@ -106,18 +104,9 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     | 
     | --- Turn 1 ---
     |   [Machoke 76/76 | Capsakid 52/52]
-    |   Machoke used Knock Off!
-    |     HP Capsakid (foe): 52 -> 4 / 52
-    |   The opposing Capsakid used Growth!
-    |     (anim: StatUp)
-    |   The opposing Capsakid's Attack rose!
-    |   The opposing Capsakid's Special Attack rose!
-    |   (end of round)
-    | 
-    | --- Turn 2 ---
-    |   [Machoke 76/76 | Capsakid 4/52]
-    |   Machoke used Knock Off!
-    |     HP Capsakid (foe): 4 -> 0 / 52
+    |   Machoke used Low Sweep!
+    |   The pit erupted as Machoke pressed the attack!
+    |     HP Capsakid (foe): 52 -> 0 / 52
     |   The opposing Capsakid fainted!
     |     xx fainted: Capsakid (foe)
     |   The crowd went wild for Machoke!
@@ -129,12 +118,13 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Ashkaar Soldier Vasha sent out Houndour!
     |     >> sent out (foe): Houndour Lv.20 [EARLYBIRD]
     | 
-    | --- Turn 3 ---
+    | --- Turn 2 ---
     |   [Machoke 76/76 | Houndour 52/52]
     |   The opposing Houndour used Bite!
     |     HP Machoke (player): 76 -> 68 / 76
     |   It's not very effective...
-    |   Machoke used Rock Tomb!
+    |   Machoke used Low Sweep!
+    |   The pit erupted as Machoke pressed the attack!
     |     HP Houndour (foe): 52 -> 0 / 52
     |   It's super effective!
     |   The opposing Houndour fainted!
@@ -168,20 +158,8 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Machoke's evasiveness harshly fell!
     |   Machoke used Low Sweep!
     |   The pit erupted as Machoke pressed the attack!
-    |     HP Salandit (foe): 54 -> 2 / 54
-    |   It's not very effective...
-    |     (anim: StatDown)
-    |   The opposing Salandit's Speed fell!
-    |   (end of round)
-    | 
-    | --- Turn 2 ---
-    |   [Machoke 68/76 | Salandit 2/54]
-    |   Ashkaar Officer Brakka used a Super Potion.
-    |     HP Salandit (foe): 2 -> 54 / 54
-    |   The opposing Salandit's HP was restored.
-    |   Machoke used Rock Tomb!
     |     HP Salandit (foe): 54 -> 0 / 54
-    |   It's super effective!
+    |   It's not very effective...
     |   The opposing Salandit fainted!
     |     xx fainted: Salandit (foe)
     |   The crowd went wild for Machoke!
@@ -193,10 +171,9 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Ashkaar Officer Brakka sent out Numel!
     |     >> sent out (foe): Numel Lv.20 [OBLIVIOUS]
     | 
-    | --- Turn 3 ---
+    | --- Turn 2 ---
     |   [Machoke 68/76 | Numel 59/59]
-    |   Machoke used Karate Chop!
-    |   The pit erupted as Machoke pressed the attack!
+    |   Machoke used Rock Tomb!
     |     HP Numel (foe): 59 -> 0 / 59
     |   The opposing Numel fainted!
     |     xx fainted: Numel (foe)
@@ -210,18 +187,15 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Ashkaar Officer Brakka sent out Fletchinder!
     |     >> sent out (foe): Fletchinder Lv.21 [FLAMEBODY]
     | 
-    | --- Turn 4 ---
+    | --- Turn 3 ---
     |   [Machoke 68/76 | Fletchinder 62/62]
     |   The opposing Fletchinder used Ember!
-    |     HP Machoke (player): 68 -> 49 / 76
-    |   A critical hit!
+    |     HP Machoke (player): 68 -> 56 / 76
     |   Machoke used Low Sweep!
     |   The pit erupted as Machoke pressed the attack!
     |     HP Fletchinder (foe): 62 -> 0 / 62
+    |   A critical hit!
     |   It's not very effective...
-    |     [ability: Fletchinder (foe)'s Flame Body]
-    |     (anim: Burn)
-    |   Machoke was burned!
     |   The opposing Fletchinder fainted!
     |     xx fainted: Fletchinder (foe)
     |   The crowd went wild for Machoke!
@@ -248,13 +222,10 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Machoke's Attack rose!
     | 
     | --- Turn 1 ---
-    |   [Machoke 49/76 BURN | Cinderpaw 68/68]
-    |   The wild Cinderpaw used Work Up!
-    |     (anim: StatUp)
-    |   The wild Cinderpaw's Attack rose!
-    |   The wild Cinderpaw's Special Attack rose!
-    |   Machoke used Low Sweep!
-    |   The pit erupted as Machoke pressed the attack!
+    |   [Machoke 56/76 | Cinderpaw 68/68]
+    |   The wild Cinderpaw used Ember!
+    |     HP Machoke (player): 56 -> 41 / 76
+    |   Machoke used Rock Tomb!
     |     HP Cinderpaw (foe): 68 -> 1 / 68
     |   It's super effective!
     |     (anim: StatDown)
@@ -265,12 +236,9 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |     (anim: StatUp)
     |   The wild Cinderpaw's Special Attack rose!
     |   (end of round)
-    |     (anim: Burn)
-    |     HP Machoke (player): 49 -> 45 / 76
-    |   Machoke was hurt by its burn!
     | 
     | --- Turn 2 ---
-    |   [Machoke 45/76 BURN | Cinderpaw 68/68]
+    |   [Machoke 41/76 | Cinderpaw 68/68]
     |   Machoke used Low Sweep!
     |   The pit erupted as Machoke pressed the attack!
     |     HP Cinderpaw (foe): 68 -> 0 / 68
@@ -5188,3 +5156,348 @@ RESULT: player lost after 5 turn(s)
     |   (overworld message) Your standing in The Trial by Flames rose to Dragonsworn!
 -- talk TAMM
   Recruit Tamm: Grit and I go up every morning now. Three feet. Then four. The Roost-mistress says by spring I'll be a rider. I said that's a lie. She said it's a forecast.
+
+=== 11. Rimeholt, Chapter 11, and two post-game cards on Whalebone Keep (122_Quests_Rimeholt.rb) ===
+-- talk TORSTEIN
+  Old Torstein: Something's moving under me. Fish, I expect.
+  Old Torstein: Eleven years at this hole. Something's had my bait every morning of them, and never once the hook.
+  Old Torstein: My rod's older than the hole. Yours looks younger. You'd not lend an old man a go with it? Or take one yourself, and I'll watch.
+  Fish Old Torstein's hole?
+  NEW QUEST: "Eleven Years at One Hole" Fish Old Torstein's hole with the Super Rod.
+  Old Torstein: Good. Drop it straight down. It likes the dark side of the hole. Don't ask me how I know.
+-- talk TORSTEIN
+  Old Torstein: Not with that rod. It's had that rod's bait for eleven years. It wants to see something new.
+  Old Torstein: Ask the fisher by the wharves. She's been handing out the good rods since the water opened.
+-- talk TORSTEIN
+  You drop the Super Rod's line into the old hole, on the dark side.
+  Something takes the hook at once, as if it had been waiting for a better rod.
+  A Tatsugiri comes up out of the hole, very offended, holding the bait in its mouth like a bone.
+  Old Torstein: THAT'S HIM! Eleven years! ELEVEN!
+  Old Torstein: ...How long has that been there?
+  Ice-Fisher: About eleven years, sir.
+  Old Torstein: Huh. I thought the ice had got lumpy.
+  Old Torstein: Take the little one. He's yours. He's eaten enough of my bait to be anybody's.
+  A new notch is cut in the Tally Mast, beside your name.
+  QUEST COMPLETE: "Eleven Years at One Hole"
+  Tester obtained Tatsugiri!
+  Your standing in The Tally rose to Harpooner!
+  Old Torstein: I'll keep the big one. It's warm. I'd been wondering why the ice was warm.
+-- talk TORSTEIN
+  Old Torstein: Eleven years. And now I sit on a Pokémon. I'm a Harpooner's tale now, they tell me.
+-- talk HALLA
+  Old Halla: Every notch on these timbers is somebody who stood on the ice when it would have been easier to run.
+  Old Halla: A Harpooner earns the rank one way. At dusk, at the hole by the second tower, the Old Bull comes up to look at you.
+  Old Halla: He's a Cetitan. Older than me. Nobody has ever harpooned him, and nobody is meant to.
+  Old Halla: The rite is to stand your ground. That's all. It's harder than it sounds.
+  Take the Harpoon Rite?
+  NEW QUEST: "The Harpoon Rite" Walk out onto Lake Rime at dusk and face the Old Bull at the ice-hole by Tower Two.
+  Old Halla: Skeggi keeps the hole. Go at dusk. Come back and tell me, and I'll cut your notch.
+-- talk OLD_BULL
+  Rite-Harpooner Skeggi: Not yet. He comes up at dusk, when the light goes the colour of the ice.
+  Rite-Harpooner Skeggi: Come back then. I'll be here. I'm always here.
+-- talk OLD_BULL
+  Rite-Harpooner Skeggi: Dusk. Stand on the mark. Don't throw anything. Don't run.
+  Rite-Harpooner Skeggi: You went down. Everybody does, the first time. He'll come up again tomorrow at dusk.
+    | talk OLD_BULL
+    | =============
+    |   (overworld message) Rite-Harpooner Skeggi: Dusk. Stand on the mark. Don't throw anything. Don't run.
+    | 
+    | --- Battle start ---
+    |   field: FROZEN_LAKE | weather: None | terrain: None
+    |   Oh! A wild the Old Bull appeared!
+    |   Go! Lucario!
+    |     >> sent out (player): Lucario Lv.56 [STEADFAST]
+    | ## FIELD CHANGE: NONE -> FROZEN_LAKE
+    |   The battle is taking place on a frozen lake!
+    |   The Old Bull heaves up out of the hole and looks at you!
+    |   The wild the Old Bull settled comfortably onto the ice!
+    |     (anim: StatUp)
+    |   The wild the Old Bull's Defense rose!
+    | 
+    | --- Turn 1 ---
+    |   [Lucario 161/161 | the Old Bull 305/305]
+    |   Lucario ignored orders!
+    |   Lucario used Close Combat!
+    |     HP the Old Bull (foe): 305 -> 122 / 305
+    |   It's super effective!
+    |     (anim: StatDown)
+    |   Lucario's Defense fell!
+    |   Lucario's Special Defense fell!
+    |   The wild the Old Bull used Body Slam!
+    |     HP Lucario (player): 161 -> 120 / 161
+    |   It's not very effective...
+    |   (end of round)
+    | 
+    | --- Turn 2 ---
+    |   [Lucario 120/161 | the Old Bull 122/305]
+    |   Lucario used Aura Sphere!
+    |     HP the Old Bull (foe): 122 -> 1 / 305
+    |   It's super effective!
+    |   The wild the Old Bull's shield shattered!
+    |     HP the Old Bull (foe): 1 -> 305 / 305
+    |   The wild the Old Bull rears up and comes down on the ice!
+    | ## FIELD CHANGE: FROZEN_LAKE -> WATER_SURFACE
+    |   The ice round the hole broke into open water!
+    |   The wild the Old Bull used Body Slam!
+    |     HP Lucario (player): 120 -> 80 / 161
+    |   It's not very effective...
+    |   (end of round)
+    | 
+    | --- Turn 3 ---
+    |   [Lucario 80/161 | the Old Bull 305/305]
+    |   Lucario turned away!
+    |   The wild the Old Bull used Liquidation!
+    |   The wild the Old Bull rode the waves into the attack!
+    |     HP Lucario (player): 80 -> 0 / 161
+    |   Lucario fainted!
+    |     xx fainted: Lucario (player)
+    |   (end of round)
+    |   Use next Pokémon?  [auto: Yes]
+    |   You're in charge, Tatsugiri!
+    |     >> sent out (player): Tatsugiri Lv.48 [COMMANDER]
+    | 
+    | --- Turn 4 ---
+    |   [Tatsugiri 135/135 | the Old Bull 305/305]
+    |   Tatsugiri used Nasty Plot!
+    |     (anim: StatUp)
+    |   Tatsugiri's Special Attack rose sharply!
+    |   The wild the Old Bull used Body Slam!
+    |     HP Tatsugiri (player): 135 -> 62 / 135
+    |   (end of round)
+    | 
+    | --- Turn 5 ---
+    |   [Tatsugiri 62/135 | the Old Bull 305/305]
+    |   Tatsugiri used Muddy Water!
+    |   Tatsugiri rode the waves into the attack!
+    |     HP the Old Bull (foe): 305 -> 1 / 305
+    |   The wild the Old Bull's shield shattered!
+    |     HP the Old Bull (foe): 1 -> 305 / 305
+    |   The wild the Old Bull blows a plume of freezing spray!
+    |     (anim: StatUp)
+    |   The wild the Old Bull's Attack rose!
+    |   The wild the Old Bull used Body Slam!
+    |     HP Tatsugiri (player): 62 -> 0 / 135
+    |   Tatsugiri fainted!
+    |     xx fainted: Tatsugiri (player)
+    |   (end of round)
+    |   Use next Pokémon?  [auto: Yes]
+    |   You're in charge, Garchomp!
+    |     >> sent out (player): Garchomp Lv.55 [SANDVEIL]
+    | 
+    | --- Turn 6 ---
+    |   [Garchomp 200/200 | the Old Bull 305/305]
+    |   Garchomp pretended not to notice!
+    |   The wild the Old Bull used Icicle Crash!
+    |     HP Garchomp (player): 200 -> 0 / 200
+    |   It's super effective!
+    |   Garchomp fainted!
+    |     xx fainted: Garchomp (player)
+    |   (end of round)
+    |   Use next Pokémon?  [auto: Yes]
+    |   You're in charge, Swampert!
+    |     >> sent out (player): Swampert Lv.55 [TORRENT]
+    | 
+    | --- Turn 7 ---
+    |   [Swampert 192/192 | the Old Bull 305/305]
+    |   Swampert ignored orders!
+    |   Swampert used Protect!
+    |   Swampert protected itself!
+    |   The wild the Old Bull used Body Slam!
+    |     (anim: Protect)
+    |   Swampert protected itself!
+    |   (end of round)
+    | 
+    | --- Turn 8 ---
+    |   [Swampert 192/192 | the Old Bull 305/305]
+    |   Swampert ignored orders!
+    |   Swampert used Ice Beam!
+    |     HP the Old Bull (foe): 305 -> 289 / 305
+    |   It's not very effective...
+    |   Ice is spreading across the water... (2 more)
+    |   The wild the Old Bull used Body Slam!
+    |     HP Swampert (player): 192 -> 130 / 192
+    |     (anim: Paralysis)
+    |   Swampert is paralyzed! It may be unable to move!
+    |   (end of round)
+    | 
+    | --- Turn 9 ---
+    |   [Swampert 130/192 PARALYSIS | the Old Bull 289/305]
+    |   The wild the Old Bull used Icicle Crash!
+    |     HP Swampert (player): 130 -> 26 / 192
+    |   Swampert ignored orders!
+    |   Swampert used Ice Beam!
+    |     HP the Old Bull (foe): 289 -> 275 / 305
+    |   It's not very effective...
+    |   Ice is spreading across the water... (1 more)
+    |   (end of round)
+    | 
+    | --- Turn 10 ---
+    |   [Swampert 26/192 PARALYSIS | the Old Bull 275/305]
+    |   The wild the Old Bull used Icicle Crash!
+    |     HP Swampert (player): 26 -> 0 / 192
+    |   Swampert fainted!
+    |     xx fainted: Swampert (player)
+    |   You have no more Pokémon that can fight!
+    |   You panicked and dropped $6,720...
+    |   battle result code: 2
+    |   (overworld message) Rite-Harpooner Skeggi: You went down. Everybody does, the first time. He'll come up again tomorrow at dusk.
+-- talk OLD_BULL
+  Rite-Harpooner Skeggi: Dusk. Stand on the mark. Don't throw anything. Don't run.
+  Rite-Harpooner Skeggi: Twice! He slapped it twice. He does that for the ones he likes.
+  Tester obtained Cetoddle!
+  Rite-Harpooner Skeggi: His calf. They do that sometimes. It's decided you're the ice now. Go and tell Halla.
+  QUEST LOG: "The Harpoon Rite" Tell Old Halla at the Great Tally that you stood your ground.
+    | talk OLD_BULL
+    | =============
+    |   (overworld message) Rite-Harpooner Skeggi: Dusk. Stand on the mark. Don't throw anything. Don't run.
+    | 
+    | --- Battle start ---
+    |   field: FROZEN_LAKE | weather: None | terrain: None
+    |   Oh! A wild the Old Bull appeared!
+    |   Go! Lucario!
+    |     >> sent out (player): Lucario Lv.56 [STEADFAST]
+    | ## FIELD CHANGE: NONE -> FROZEN_LAKE
+    |   The battle is taking place on a frozen lake!
+    |   The Old Bull heaves up out of the hole and looks at you!
+    |   The wild the Old Bull settled comfortably onto the ice!
+    |     (anim: StatUp)
+    |   The wild the Old Bull's Defense rose!
+    | 
+    | --- Turn 1 ---
+    |   [Lucario 161/161 | the Old Bull 305/305]
+    |   Lucario used Nasty Plot!
+    |     (anim: StatUp)
+    |   Lucario's Special Attack rose sharply!
+    |   The wild the Old Bull used Body Slam!
+    |     HP Lucario (player): 161 -> 134 / 161
+    |   It's not very effective...
+    |   (end of round)
+    | 
+    | --- Turn 2 ---
+    |   [Lucario 134/161 | the Old Bull 305/305]
+    |   Lucario ignored orders!
+    |   Lucario used Close Combat!
+    |     HP the Old Bull (foe): 305 -> 128 / 305
+    |   It's super effective!
+    |     (anim: StatDown)
+    |   Lucario's Defense fell!
+    |   Lucario's Special Defense fell!
+    |   The wild the Old Bull used Body Slam!
+    |     HP Lucario (player): 134 -> 96 / 161
+    |   It's not very effective...
+    |   (end of round)
+    | 
+    | --- Turn 3 ---
+    |   [Lucario 96/161 | the Old Bull 128/305]
+    |   Lucario used Close Combat!
+    |     HP the Old Bull (foe): 128 -> 1 / 305
+    |   It's super effective!
+    |     (anim: StatDown)
+    |   Lucario's Defense fell!
+    |   Lucario's Special Defense fell!
+    |   The wild the Old Bull's shield shattered!
+    |     HP the Old Bull (foe): 1 -> 305 / 305
+    |   The wild the Old Bull rears up and comes down on the ice!
+    | ## FIELD CHANGE: FROZEN_LAKE -> WATER_SURFACE
+    |   The ice round the hole broke into open water!
+    |   The wild the Old Bull used Body Slam!
+    |     HP Lucario (player): 96 -> 44 / 161
+    |   It's not very effective...
+    |   (end of round)
+    | 
+    | --- Turn 4 ---
+    |   [Lucario 44/161 | the Old Bull 305/305]
+    |   Lucario ignored orders!
+    |   Lucario used Aura Sphere!
+    |     HP the Old Bull (foe): 305 -> 1 / 305
+    |   It's super effective!
+    |   The wild the Old Bull's shield shattered!
+    |     HP the Old Bull (foe): 1 -> 305 / 305
+    |   The wild the Old Bull blows a plume of freezing spray!
+    |     (anim: StatUp)
+    |   The wild the Old Bull's Attack rose!
+    |   The wild the Old Bull used Body Slam!
+    |     HP Lucario (player): 44 -> 0 / 161
+    |   It's not very effective...
+    |   Lucario fainted!
+    |     xx fainted: Lucario (player)
+    |   (end of round)
+    |   Use next Pokémon?  [auto: Yes]
+    |   You're in charge, Garchomp!
+    |     >> sent out (player): Garchomp Lv.55 [SANDVEIL]
+    | 
+    | --- Turn 5 ---
+    |   [Garchomp 200/200 | the Old Bull 305/305]
+    |   Garchomp used Swords Dance!
+    |     (anim: StatUp)
+    |   Garchomp's Attack rose sharply!
+    |   The wild the Old Bull used Icicle Crash!
+    |     HP Garchomp (player): 200 -> 0 / 200
+    |   It's super effective!
+    |   Garchomp fainted!
+    |     xx fainted: Garchomp (player)
+    |   (end of round)
+    |   Use next Pokémon?  [auto: Yes]
+    |   You're in charge, Swampert!
+    |     >> sent out (player): Swampert Lv.55 [TORRENT]
+    | 
+    | --- Turn 6 ---
+    |   [Swampert 192/192 | the Old Bull 305/305]
+    |   Swampert used Surf!
+    |   Swampert rode the waves into the attack!
+    |     HP the Old Bull (foe): 305 -> 0 / 305
+    |   A critical hit!
+    |   The wild the Old Bull fainted!
+    |     xx fainted: the Old Bull (foe)
+    |   Swampert is at the level cap (Lv. 51) and can't gain Exp. Points.
+    |   battle result code: 1
+    |   (overworld message) Rite-Harpooner Skeggi: Twice! He slapped it twice. He does that for the ones he likes.
+    |   (overworld message) Tester obtained Cetoddle!
+    |   (overworld message) Rite-Harpooner Skeggi: His calf. They do that sometimes. It's decided you're the ice now. Go and tell Halla.
+    |   (overworld message) QUEST LOG: "The Harpoon Rite" Tell Old Halla at the Great Tally that you stood your ground.
+-- talk HALLA
+  Old Halla: He slapped the ice twice? Twice!
+  Old Halla: There. Harpooner. You'll never hold a harpoon in my hall, and you'll never need to.
+  Old Halla: Take this. It's ice that won't melt. We give it to the ones who didn't.
+  A new notch is cut in the Tally Mast, beside your name.
+  QUEST COMPLETE: "The Harpoon Rite"
+  You obtained a piece of Never-Melt Ice!
+  You put the piece of Never-Melt Ice in your Bag's Items pocket.
+-- talk ANJA_VAULT
+  Anja: It came back. Not to the harbour. Here, under my brother's floor, in the meltwater.
+  Anja: I hear it breathing at night. The whole Keep does. Nobody says so.
+  Anja: It isn't anybody's now. Not the Plate's, not the lake's. If it's going to be anybody's, I'd rather it was yours.
+  Go down to the meltwater?
+  NEW QUEST: "The Thawed Sea and the Deep Seams" Kyogre, in the ice vault's meltwater.
+  Anja: The south arch. Don't walk on the grey.
+-- talk PG_VAULT_KYOGRE
+  QUEST LOG: "The Thawed Sea and the Deep Seams" Groudon, in the Undersands.
+  Anja: Sahar will want to know. She was in the sand when the other one woke. The Undersands, she said.
+-- talk PG_UNDERSANDS
+  Sahar: The Undersands are warm again. Not warm. Hot. Something is turning over down there.
+  QUEST LOG: "The Thawed Sea and the Deep Seams" The Skyreach summit.
+-- talk PG_SKYREACH_SUMMIT
+  Larch pins the card back up, face down, and draws a small star on it.
+  QUEST COMPLETE: "The Thawed Sea and the Deep Seams"
+  Your standing in The Registry rose to Sighting!
+-- talk ANJA_TALLY
+  Anja: There's a song older than the Whale song. Isenmar children don't learn it any more.
+  Ysolde: Gravenmoor's children do. We sing it at the barrows. It's the same song with the other half.
+  Anja: A king who fed the north, and two horses who carried him. One white as the Hoarwood in January.
+  Ysolde: One black as the inside of a barrow. He lost them, and then he lost the harvest, and then he lost himself.
+  Anja: The Glass is open. Things that went to sleep are waking. If the horses are back, he'll come looking.
+  Follow the winter legend?
+  NEW QUEST: "Crown of the Hoarwood" Tame both steeds: the white in the Hoarwood, the black in the Obsidian Barrows.
+  Ysolde: The black one is in my barrows. Be kind to it. It's been alone a long time.
+  Anja: The white one is in the Hoarwood. Be quick with it. It isn't.
+-- talk PG_GLASTRIER_GROUND
+-- talk PG_SPECTRIER_GROUND
+  Far off, north, something like a harvest bell rings once in the Hoarwood.
+  QUEST LOG: "Crown of the Hoarwood" Bring the steeds' trail back to the Hoarwood's old harvest field, and unite the Harvest King.
+-- talk PG_HARVEST_KING
+  Where the king sat, there's a bridle of old braided grass and silver, still warm.
+  Larch pins the card back up, face down, and draws a small star on it.
+  QUEST COMPLETE: "Crown of the Hoarwood"
+  You obtained a set of Reins of Unity!
+  You put the set of Reins of Unity in your Bag's Key Items pocket.
+  Your standing in The Registry rose to Tracker!

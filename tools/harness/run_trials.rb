@@ -1286,6 +1286,97 @@ check("Tamm's after line plays once, then his own lines", !tr.talk_ready?(:TAMM)
 tr.define_singleton_method(:trainer_battle, tb_orig)
 
 #-------------------------------------------------------------------------------
+section("11. Rimeholt, Chapter 11, and two post-game cards on Whalebone Keep (122_Quests_Rimeholt.rb)")
+#-------------------------------------------------------------------------------
+# Through the TALK rows the Rimeholt map events call (mapgen/trial_overlay.py 300 / 306 / 308); the Old Bull is a
+# real boss battle; the post-game legends are forced catches (their own fights are the Bosses harness's).
+rq = [:IS_ELEVEN_YEARS, :IS_HARPOON_RITE, :PG_CALYREX, :PG_WEATHER_TRIO]
+check("the four Rimeholt / Keep cards are wired (no stubs) and every event Pokemon they name is registered and not a stub",
+      rq.all? { |q| tr.get(q) && !tr.get(q)[:stub] } &&
+      [:IS_TATSUGIRI, :IS_CETODDLE, :IS_OLD_BULL, :PG_KYOGRE, :PG_GROUDON, :PG_RAYQUAZA, :PG_GLASTRIER, :PG_SPECTRIER, :PG_CALYREX].all? { |m| em.exists?(m) && !em.get(m)[:stub] },
+      rq.reject { |q| tr.get(q) && !tr.get(q)[:stub] }.inspect)
+$player.party = [mk(:LUCARIO, 56, [:AURASPHERE, :FLASHCANNON, :CLOSECOMBAT, :NASTYPLOT]),
+                 mk(:SWAMPERT, 55, [:EARTHQUAKE, :SURF, :ICEBEAM, :PROTECT]),
+                 mk(:GARCHOMP, 55, [:EARTHQUAKE, :DRAGONCLAW, :CRUNCH, :SWORDSDANCE])]
+badges9.call(9)
+# --- Eleven Years at One Hole (300, Old Torstein) -------------------------------------------------
+$game_variables[132] = 6
+check("Eleven Years waits for the court (CH11_STEP 6: Torstein only talks about fish)", tr.state(:IS_ELEVEN_YEARS) == :locked && !tr.talk_ready?(:TORSTEIN))
+$game_variables[132] = 7
+check("offered by Old Torstein after the court (CH11_STEP 7, 9 badges)", tr.state(:IS_ELEVEN_YEARS) == :available && tr.talk_ready?(:TORSTEIN))
+otalk(:TORSTEIN, ["I'll fish it."])
+had_rod = $bag.has?(:SUPERROD)
+$bag.remove(:SUPERROD, 99) if had_rod
+otalk(:TORSTEIN)
+check("without the Super Rod he sends you to the ice-fisher: still on :catch", tr.at?(:IS_ELEVEN_YEARS, :catch), tr.step(:IS_ELEVEN_YEARS))
+$bag.add(:SUPERROD)
+otalk(:TORSTEIN)
+tats = all_mons9.call.find { |p| p.isSpecies?(:TATSUGIRI) }
+check("with the Super Rod: the Tatsugiri (form 1, Commander) comes up and is yours; the quest is done",
+      tr.done?(:IS_ELEVEN_YEARS) && tats && tats.form == 1 && tats.ability_id == :COMMANDER && em.status(:IS_TATSUGIRI) == :gifted,
+      "#{tr.state(:IS_ELEVEN_YEARS)} #{tats ? [tats.level, tats.form, tats.ability_id].inspect : 'no Tatsugiri'}")
+otalk(:TORSTEIN)
+check("Torstein's after line plays once, then his own lines", !tr.talk_ready?(:TORSTEIN))
+# --- The Harpoon Rite (306 Old Halla -> 300 the hole by Tower Two) ---------------------------------
+$game_variables[132] = 6
+check("the Harpoon Rite waits for the court too (no side content between Gym 10 and the court)", tr.state(:IS_HARPOON_RITE) == :locked)
+$game_variables[132] = 7
+otalk(:HALLA, ["I'll face the Old Bull."])
+check("Old Halla offers it at the Great Tally: step :ask, the rite-harpooner's row is live", tr.at?(:IS_HARPOON_RITE, :ask) && tr.talk_ready?(:OLD_BULL), tr.step(:IS_HARPOON_RITE))
+dn = class << PBDayNight; self; end
+dusk_now = false
+ev_orig, ni_orig = PBDayNight.method(:isEvening?), PBDayNight.method(:isNight?)
+dn.send(:define_method, :isEvening?) { |*_a| dusk_now }
+dn.send(:define_method, :isNight?) { |*_a| false }
+otalk(:OLD_BULL)
+check("at noon Skeggi says the Old Bull comes up at dusk (no battle)", tr.at?(:IS_HARPOON_RITE, :ask) && em.status(:IS_OLD_BULL).nil?, em.status(:IS_OLD_BULL).inspect)
+dusk_now = true
+6.times do |i|
+  break if !tr.at?(:IS_HARPOON_RITE, :ask)
+  $player.heal_party
+  srand(7100 + i)
+  ftalk(:OLD_BULL)
+end
+calf = all_mons9.call.find { |p| p.isSpecies?(:CETODDLE) }
+check("at dusk the Old Bull (Cetitan, 3 bars, :FROZEN_LAKE -> :WATER_SURFACE) is beaten, never caught; its calf joins: step :tally",
+      tr.at?(:IS_HARPOON_RITE, :tally) && em.status(:IS_OLD_BULL) == :won && calf && em.status(:IS_CETODDLE) == :gifted,
+      "#{tr.step(:IS_HARPOON_RITE)} #{em.status(:IS_OLD_BULL).inspect} #{calf ? calf.level : 'no calf'}")
+otalk(:HALLA)
+check("Halla cuts the notch: done, Never-Melt Ice, +4 Isenmar", tr.done?(:IS_HARPOON_RITE) && $bag.has?(:NEVERMELTICE), tr.state(:IS_HARPOON_RITE))
+dn.send(:define_method, :isEvening?, ev_orig)
+dn.send(:define_method, :isNight?, ni_orig)
+# --- T3-1 The Thawed Sea and the Deep Seams (308) -------------------------------------------------
+[160, 270, 285].each { |n| $game_switches[n] = false }
+check("T3-1 is locked before the post-game", tr.state(:PG_WEATHER_TRIO) == :locked)
+[160, 270].each { |n| $game_switches[n] = true }
+check("still locked until Tier 3 opens (S285)", tr.state(:PG_WEATHER_TRIO) == :locked)
+$game_switches[285] = true
+check("Anja offers it in the Ice Vault once Tier 3 is open", tr.state(:PG_WEATHER_TRIO) == :available && tr.talk_ready?(:ANJA_VAULT))
+otalk(:ANJA_VAULT, ["I'll go down."])
+check("accepted: step :sea, Kyogre's meltwater row is live", tr.at?(:PG_WEATHER_TRIO, :sea) && tr.talk_ready?(:PG_VAULT_KYOGRE), tr.step(:PG_WEATHER_TRIO))
+force_catch.call { otalk(:PG_VAULT_KYOGRE) }
+check("Kyogre caught in the vault (308): step :seams (the Undersands, 783, not built yet)",
+      tr.at?(:PG_WEATHER_TRIO, :seams) && em.status(:PG_KYOGRE) == :caught, "#{tr.step(:PG_WEATHER_TRIO)} #{em.status(:PG_KYOGRE).inspect}")
+force_catch.call { otalk(:PG_UNDERSANDS); otalk(:PG_SKYREACH_SUMMIT) }
+check("the Groudon and Rayquaza rows close the card once their maps exist (rows played headless)", tr.done?(:PG_WEATHER_TRIO), tr.state(:PG_WEATHER_TRIO))
+# --- T2-5 Crown of the Hoarwood (306) --------------------------------------------------------------
+$game_switches[279] = true
+check("Crown of the Hoarwood stays locked while the Hoarwood (701) and the Obsidian Barrows (760) are unbuilt",
+      tr.state(:PG_CALYREX) == :locked && !tr.talk_ready?(:ANJA_TALLY))
+mb_orig = Prismfall::Conditions::FUNCTIONS["map_built"]
+Prismfall::Conditions::FUNCTIONS["map_built"] = [1, proc { |_id| true }]
+check("with both maps built Anja offers it at the Great Tally", tr.state(:PG_CALYREX) == :available && tr.talk_ready?(:ANJA_TALLY))
+otalk(:ANJA_TALLY, ["I'll find the steeds."])
+force_catch.call { otalk(:PG_GLASTRIER_GROUND) }
+check("one steed is not enough: still :steeds after Glastrier", tr.at?(:PG_CALYREX, :steeds) && tr.flag(:PG_CALYREX, :white), tr.step(:PG_CALYREX))
+force_catch.call { otalk(:PG_SPECTRIER_GROUND) }
+check("both steeds: the harvest bell, step :king", tr.at?(:PG_CALYREX, :king), tr.step(:PG_CALYREX))
+force_catch.call { otalk(:PG_HARVEST_KING) }
+check("the Harvest King: done, the Reins of Unity", tr.done?(:PG_CALYREX) && $bag.has?(:REINSOFUNITY), tr.state(:PG_CALYREX))
+Prismfall::Conditions::FUNCTIONS["map_built"] = mb_orig
+[160, 270, 279, 285].each { |n| $game_switches[n] = false }
+
+#-------------------------------------------------------------------------------
 fails = RESULTS.reject { |r| r[1] }
 File.write(File.join(OUT, "transcript.txt"), "LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).\n" + TRANSCRIPT.join("\n") + "\n")
 report = ["# Prismfall Trials - headless test report", "",

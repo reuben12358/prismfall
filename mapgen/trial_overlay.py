@@ -279,3 +279,17 @@ EVENTS[560] = EVENTS.get(560, []) + [
     ev('The Matriarch', (50, 12), 'CAUSEWAY_MATRIARCH', 'Followers/KANGASKHAN', condition='badges >= 16 && !quest_done(:IS_CAUSEWAY_MATRIARCH)')]
 # Afraid of Heights (Ch8): Gemini's Recruit Tamm on the Dragon Roosts gets the branch.
 PATCHES[248] = dict(PATCHES.get(248, {}), **{'Recruit Tamm': 'TAMM'})
+# Rimeholt (Ch11) and two post-game cards on Whalebone Keep (plugins/Prismfall Trials/122_Quests_Rimeholt.rb,
+# 156_Talk_Rimeholt.rb; 2026-11-27). Torstein's pages are layouts/story_ch11.py's (he talks about fish until the court).
+PATCHES[300] = dict(PATCHES.get(300, {}), **{'Old Torstein': 'TORSTEIN'})
+EVENTS[300] = EVENTS.get(300, []) + [
+    ev('Rite-Harpooner Skeggi', (30, 28), 'OLD_BULL', 'trainer_HARPOONER', d='left', condition='quest_step(:IS_HARPOON_RITE) == :ask'),
+    ev("Torstein's Avalugg", (9, 27), sprite='Followers/AVALUGG', condition='quest_done(:IS_ELEVEN_YEARS)',
+       cmds=["The Avalugg blinks at you, slowly. It's warm, for an iceberg."])]
+PATCHES[306] = dict(PATCHES.get(306, {}), **{'Old Halla Brinesdottir': 'HALLA'})
+EVENTS[306] = EVENTS.get(306, []) + [
+    ev('Anja (Great Tally)', '@Great Tally Board', 'ANJA_TALLY', 'ANJA', d='left',
+       condition='switch(160) && switch(270) && !quest_done(:PG_CALYREX)')]
+EVENTS[308] = EVENTS.get(308, []) + [
+    ev('Anja (Ice Vault)', (17, 7), 'ANJA_VAULT', 'ANJA', condition='switch(160) && switch(285) && !quest_done(:PG_WEATHER_TRIO)'),
+    ev('Kyogre (meltwater)', (16, 27), 'PG_VAULT_KYOGRE', 'Followers/KYOGRE', condition='quest_step(:PG_WEATHER_TRIO) == :sea')]

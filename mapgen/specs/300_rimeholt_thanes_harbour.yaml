@@ -1034,7 +1034,7 @@ events:
     - {script: 'pfm_tone(-44, -40, -20, 30, 16)'}
     - move:
         who: Directorate Officer (stair)
-        route: [left, turn_left]
+        route: [left, left, turn_left]
         wait: true
     - 'Directorate Officer: Platform''s closed. Lattice asset recovery.'
     - 'Directorate Officer: Go back to the shelters.'

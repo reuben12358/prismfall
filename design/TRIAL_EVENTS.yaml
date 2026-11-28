@@ -384,6 +384,30 @@ maps:
     events:
     - {name: Juno (Bride Tree), key: JUNO_BRIDE_TREE, near: "under the Bride Tree", sprite: "Juno Hale (Ever-Bloom)", trigger: action, condition: "badges >= 9 && !quest_done(:EL_BRIDE_TREE_HEART)",
        note: "After J3: the Venusaurite. If the Ch10/Ch11 story already places Juno here, patch that event instead."}
+  300:
+    name: Rimeholt - Thane's Harbour
+    events:
+    - {name: Old Torstein, key: TORSTEIN, patch: "Gemini's 'Old Torstein' (his pages are layouts/story_ch11.py's: fish talk before the Thaw, gone from Gym 10 to the court): {if: pf_trial_ready?(:TORSTEIN), then: talk, else: his own lines}",
+       note: "Eleven Years at One Hole (Ch11, badges >= 9, CH11_STEP >= 7). Needs the Super Rod (the harbour ice-fisher's, CH11_STEP >= 7). Placed 2026-11-27."}
+    - {name: Rite-Harpooner Skeggi, key: OLD_BULL, near: "beside the ice-hole at Tower Two's foot (29, 27)", sprite: trainer_HARPOONER, trigger: action,
+       condition: "quest_step(:IS_HARPOON_RITE) == :ask", note: "The Harpoon Rite: at dusk (evening or night) the Old Bull (IS_OLD_BULL, Cetitan Lv 52, 3 bars, :FROZEN_LAKE -> :WATER_SURFACE); its calf IS_CETODDLE joins. Placed at (30, 28)."}
+    - {name: "Torstein's Avalugg", near: "beside Old Torstein", sprite: Followers/AVALUGG, trigger: action, condition: "quest_done(:IS_ELEVEN_YEARS)",
+       note: "His 'seat', standing up at last (no talk row; one line). Placed at (9, 27)."}
+  306:
+    name: Whalebone Keep - Mead Hall
+    events:
+    - {name: Old Halla Brinesdottir, key: HALLA, patch: "Gemini's 'Old Halla Brinesdottir' (her own lines still open the Isenmar keeper): {if: pf_trial_ready?(:HALLA), then: talk, else: her own script}",
+       note: "The Harpoon Rite (Ch11, badges >= 9, CH11_STEP >= 7): the offer and the notch. Placed 2026-11-27."}
+    - {name: Anja (Great Tally), key: ANJA_TALLY, near: "at the Great Tally Board", sprite: ANJA, trigger: action,
+       condition: "switch(160) && switch(270) && !quest_done(:PG_CALYREX)",
+       note: "T2-5 Crown of the Hoarwood (Anja and Ysolde): unlocks on S279 once 701 and 760 are built (map_built). Placed at (27, 12)."}
+  308:
+    name: Whalebone Keep - Ice Vault
+    events:
+    - {name: Anja (Ice Vault), key: ANJA_VAULT, near: "at the foot of the vault stair", sprite: ANJA, trigger: action,
+       condition: "switch(160) && switch(285) && !quest_done(:PG_WEATHER_TRIO)", note: "T3-1 The Thawed Sea and the Deep Seams. Placed at (17, 7)."}
+    - {name: Kyogre (meltwater), key: PG_VAULT_KYOGRE, near: "the meltwater channel inside the south arch (to 318)", sprite: Followers/KYOGRE, trigger: action,
+       condition: "quest_step(:PG_WEATHER_TRIO) == :sea", note: "PG_KYOGRE (Lv 95, 3 bars, caught on the last). Move to 318 (the Sleeping Whale depths) when it is built. Placed at (16, 27)."}
   320:
     name: Skyreach - Mast Ward
     events:
@@ -526,6 +550,10 @@ maps:
     events:
     - {name: "Mega Stone: ABOMASITE", near: "under the frost-giant pine", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 13 && !has_item(:ABOMASITE)",
        commands: ["{script: 'pf_mega_stone(:ABOMASITE)'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - {name: Glastrier's ground, key: PG_GLASTRIER_GROUND, near: "a straight line of frost across a clearing", sprite: Followers/GLASTRIER, trigger: action,
+       condition: "quest_step(:PG_CALYREX) == :steeds && !quest_flag(:PG_CALYREX, :white)", note: "T2-5 (post-game): PG_GLASTRIER Lv 93, :FROZEN_LAKE."}
+    - {name: The Harvest King, key: PG_HARVEST_KING, near: "a stone in the old harvest field, under the snow", sprite: Followers/CALYREX, trigger: action,
+       condition: "quest_step(:PG_CALYREX) == :king", note: "T2-5: PG_CALYREX Lv 93, :MEADOW; the Reins of Unity."}
   703:
     name: Gossamer Heartwood
     events:
@@ -543,6 +571,8 @@ maps:
     events:
     - {name: "Z-Crystal: FLYINIUMZ", near: "the wind-scoured ledge at the summit", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 10 && !has_item(:FLYINIUMZ)",
        commands: ["{script: 'pf_z_crystal(:FLYINIUMZ)'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - {name: Rayquaza (summit), key: PG_SKYREACH_SUMMIT, near: "the summit's open sky", sprite: Followers/RAYQUAZA, trigger: action,
+       condition: "quest_step(:PG_WEATHER_TRIO) == :sky", note: "T3-1's last leg: PG_RAYQUAZA Lv 98, :STORMFRONT ('the Skyreach summit')."}
   732:
     name: The Tetherline
     events:
@@ -554,6 +584,11 @@ maps:
     - {name: "Mega Stone: GARDEVOIRITE", near: "the heart of the mirror maze", sprite: "Object ball", trigger: action, condition: "badges >= 13 && !has_item(:GARDEVOIRITE)",
        commands: ["{script: 'pf_mega_stone(:GARDEVOIRITE)'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A",
        note: "Puzzle reward (puzzle team): the Looking-Glass Wood's mirror maze, solved."}
+  760:
+    name: The Obsidian Barrows
+    events:
+    - {name: Spectrier's ground, key: PG_SPECTRIER_GROUND, near: "between the barrow-stones", sprite: Followers/SPECTRIER, trigger: action,
+       condition: "quest_step(:PG_CALYREX) == :steeds && !quest_flag(:PG_CALYREX, :black)", note: "T2-5 (post-game): PG_SPECTRIER Lv 93, :HOLLOW_CATHEDRAL (Ysolde's half of the song)."}
   773:
     name: The Vertebrae
     events:
@@ -569,6 +604,11 @@ maps:
     events:
     - {name: "Z-Crystal: PSYCHIUMZ", near: "the humming standing stone on the moor", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 13 && !has_item(:PSYCHIUMZ)",
        commands: ["{script: 'pf_z_crystal(:PSYCHIUMZ, \"Wedged in a crack of the standing stone: a sliver of violet glass. The humming stops when you take it.\")'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+  783:
+    name: Duneholt Undersands
+    events:
+    - {name: Sahar (Undersands), key: PG_UNDERSANDS, near: "where the sand is hot", sprite: SAHAR, trigger: action,
+       condition: "quest_step(:PG_WEATHER_TRIO) == :seams", note: "T3-1: Sahar, then PG_GROUDON Lv 95, :DESERT."}
   785:
     name: Darkglass Mine B1F
     events:
