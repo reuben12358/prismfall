@@ -5,6 +5,15 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/dist/Prismfall_DevKit"
+
+# Gate: the Tilesets file must already match the tileset registry (export_tilesets_rxdata.py --check), or nothing is
+# packaged and the last dist/ stays as it was. A stale one crashed every map on tilesets 59-61 (Wednesday audit).
+if [[ -f "$ROOT/maps_out/tilesets_prismfall.json" ]] && ! python3 -I "$ROOT/mapgen/export_tilesets_rxdata.py" --check; then
+  echo "package.sh: maps_out/Data/Tilesets_prismfall.rxdata does not match the registry; run" \
+       "python3 -I mapgen/export_tilesets_rxdata.py, commit it, then package again. Nothing was packaged." >&2
+  exit 1
+fi
+
 rm -rf "$ROOT/dist" && mkdir -p "$OUT"/{Plugins,PBS,Data,Design,Story,Docs,Tools/mapgen}
 
 # Plugins: ours + the generated maps runtime/installer plugin(s)
