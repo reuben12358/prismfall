@@ -283,8 +283,8 @@ events:
   - graphic: {sprite: trainer_ENGINEER, dir: up}
     trigger: action
     move: fixed
-    commands: ['Lift Guard: The Long Drop. Down to Nadir.', 'Lift Guard: Nobody''s going down this week. Gala week.', 'Lift Guard: ...You don''t want Nadir
-        anyway. Nadir comes up to you.']
+    commands: ['Lift Guard: The Long Drop. Down to Nadir.', 'Lift Guard: Nobody''s going down this week. Gala week.', 'Lift Guard: ...You don''t want Nadir anyway.
+        Nadir comes up to you.']
 - type: event
   name: Road-mender
   at: [143, 23]
@@ -300,8 +300,8 @@ events:
   - graphic: {sprite: NPC 25, dir: down}
     trigger: action
     move: fixed
-    commands: ['Tithe-collector: A tithe for the Accord, a tithe for the Queen. They both take a tenth.', 'Tithe-collector: Farmers here keep eight. They
-        used to keep nine. Ask me how I sleep.']
+    commands: ['Tithe-collector: A tithe for the Accord, a tithe for the Queen. They both take a tenth.', 'Tithe-collector: Farmers here keep eight. They used to
+        keep nine. Ask me how I sleep.']
 - type: event
   name: Barley Farmer
   at: [72, 50]
@@ -317,8 +317,8 @@ events:
   - graphic: {sprite: NPC 18, dir: down}
     trigger: action
     move: fixed
-    commands: ['Innkeeper: Welcome to The Four Ways! Warm pie, cold cider, and a mounting block that sees half Velmora pass by.', 'Innkeeper: Don''t ask
-        me who nailed that blank fifth arm onto the signpost pointing at the Crownwall. Nobody admits to it.']
+    commands: ['Innkeeper: Welcome to The Four Ways! Warm pie, cold cider, and a mounting block that sees half Velmora pass by.', 'Innkeeper: Don''t ask me who nailed
+        that blank fifth arm onto the signpost pointing at the Crownwall. Nobody admits to it.']
 - type: event
   name: Shrine-keeper
   at: [109, 57]
@@ -326,8 +326,8 @@ events:
   - graphic: {sprite: NPC 25, dir: up}
     trigger: action
     move: fixed
-    commands: ['Shrine-keeper: "And keep the One." Every prayer ends that way.', 'Shrine-keeper: I''ve said it forty years. The Choir says it means the
-        Sovereign.', 'Shrine-keeper: My gran said it meant the Ogre. Nobody''s ever told me to my face.']
+    commands: ['Shrine-keeper: "And keep the One." Every prayer ends that way.', 'Shrine-keeper: I''ve said it forty years. The Choir says it means the Sovereign.',
+      'Shrine-keeper: My gran said it meant the Ogre. Nobody''s ever told me to my face.']
 - type: trainer
   at: [64, 32]
   sight: 4
@@ -388,8 +388,8 @@ events:
   name: Four-Kingdom Signpost
   at: [26, 45]
   post: false
-  text: 'FOUR-KINGDOM SIGNPOST: ← ISENMAR (THE LOCKS) · ↑ ELOWEN (VERDANCE, BY PRISM FALLS) · ↓ ZENITH (LUMEN) · ↘ NADIR (THE LONG DROP). A fifth arm has
-    been nailed on, pointing straight at the Crownwall. It''s blank.'
+  text: 'FOUR-KINGDOM SIGNPOST: ← ISENMAR (THE LOCKS) · ↑ ELOWEN (VERDANCE, BY PRISM FALLS) · ↓ ZENITH (LUMEN) · ↘ NADIR (THE LONG DROP). A fifth arm has been nailed
+    on, pointing straight at the Crownwall. It''s blank.'
 - type: sign
   name: Prayer Board
   at: [107, 56]
@@ -399,8 +399,8 @@ events:
   name: Southgate Chapel Window
   at: [111, 55]
   post: false
-  text: 'SOUTHGATE CHAPEL WINDOW: Eighteen panes of coloured glass around one clear pane. The clear pane in the middle catches the sun and throws it on
-    the floor as a small colourless star.'
+  text: 'SOUTHGATE CHAPEL WINDOW: Eighteen panes of coloured glass around one clear pane. The clear pane in the middle catches the sun and throws it on the floor
+    as a small colourless star.'
 - type: sign
   name: Southgate Shrine Door
   at: [108, 55]
@@ -425,8 +425,8 @@ events:
   name: Bricked-Up Accord Cave
   at: [74, 16]
   post: false
-  text: A narrow cave mouth cut into the Crownwall's white chalk foot, bricked up with old Accord mortar. Several bricks are loose—cold air seeps out, smelling
-    of wet chalk and faraway bells.
+  text: A narrow cave mouth cut into the Crownwall's white chalk foot, bricked up with old Accord mortar. Several bricks are loose—cold air seeps out, smelling of
+    wet chalk and faraway bells.
 - type: item
   at: [22, 65]
   item: SUPERPOTION
@@ -444,3 +444,77 @@ events:
   item: REVIVE
   name: Accord Cave Loose-Brick Revive
   hidden: true
+- type: event
+  name: Juno (Four Ways)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - move:
+        who: player
+        route: [right, right, right, right, right, right, right, right, right, turn_right]
+        wait: true
+    - move:
+        who: Juno (Four Ways)
+        route:
+        - turn_down
+        - wait 24
+        - turn_left
+        - jump: [0, 0]
+        wait: true
+    - '\pf[JUNO,happy,,Juno (Four Ways)]Juno: \PN! You got my letter! You came!'
+    - 'Juno: I''ve been here two hours. I''ve had three pies.'
+    - 'Juno: The innkeeper thinks I''m a bride waiting for someone who isn''t coming.'
+    - '\pf[JUNO,deadpan,,Juno (Four Ways)]Juno: I didn''t correct her. She gave me the third pie free.'
+    - 'Juno: The hatbox isn''t eggs this time. It''s a dress for the gala.'
+    - 'Juno: Mum made it out of a curtain. It''s a very good curtain.'
+    - 'Juno: Uncle Rowan says hello. And "be careful in Lumen".'
+    - 'Juno: And "don''t eat anything that glows". Which is all of Lumen, so.'
+    - choices: ['How is he?', 'Did you tell him about the Pageant?', '...']
+      branches:
+      - - '\pf[JUNO,deadpan,,Juno (Four Ways)]Juno: Busy. Warden business.'
+        - 'Juno: He went off the morning I left with his Phantump and his big coat, and he wouldn''t say where. He never says where.'
+        - '\pf[JUNO,sad,,Juno (Four Ways)]Juno: He held my face before he went. Like this.'
+        - move:
+            who: Juno (Four Ways)
+            route: [turn_left, wait 4]
+            wait: true
+        - {script: 'pbSEPlay("Heartbeat Sub-Pulse", 30, 120)'}
+        - {wait: 36}
+        - 'Juno: And he said, "You''re going to be braver than all of us."'
+        - 'Juno: Then he left.'
+        - 'Juno: He''s very dramatic, for a gardener.'
+      - ['\pf[JUNO,sad,,Juno (Four Ways)]Juno: I did. He laughed and said "Ask your Warden!", because he IS a Warden, you see.', 'Juno: And then he stopped laughing
+          in the middle.', '\pf[JUNO,sad,,Juno (Four Ways)]Juno: I think everyone in Verdance is pretending not to know something.', 'Juno: I''m going to find out
+          what.']
+      - ['\pf[JUNO,sad,,Juno (Four Ways)]Juno: You''re doing the silence. I missed the silence.', 'Juno: Kestrel just shouts at it.']
+      cancel: 3
+    - '\pf[JUNO,happy,,Juno (Four Ways)]Juno: Come on! Lumen! Ten years of light!'
+    - 'Juno: I''ve never been anywhere with an airship!'
+    - move:
+        who: Juno (Four Ways)
+        route:
+        - through_on
+        - jump: [0, 0]
+        - up
+        - left
+        - left
+        - down
+        - turn_right
+        - through_off
+        wait: true
+    - {script: 'pfm_vanish("Juno (Four Ways)", 24)'}
+    - var: [CH5_STEP, 2]
+    trigger: autorun
+    move: fixed
+    graphic: {sprite: JUNO, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 5]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH5_STEP, 2]
+  at: [11, 41]
+  story: ch5

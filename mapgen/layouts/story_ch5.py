@@ -240,9 +240,56 @@ add(608,
 )
 
 
+# ===================================================================================================== 594 Wallshadow Row
+# "Juno at the Four Ways" (story/24 594; V125 <= 1 -> 2). Wallshadow Row is Gemini's layout (wallshadow_row.py), so this
+# event goes in as a story layer (storylayer.patch, tag ch5). The road from Coppice Ride lands at (1, 41), at the inn
+# yard; 594 is the only way on to 593 and 582, so the scene plays on the first entry in Chapter 5 instead of on a touch
+# tile (the yard is open on every side). Juno sits on the mounting block by the inn door. "(Juno becomes a follower.)":
+# the Lumen layers stage her as an implied companion with lines but no map event (180, 181, 582), so she falls in
+# behind you and goes from the map; a real follower would double her on 185 / 186 / 193 and at Ch6's goodbye on 608.
+FOUR_WAYS = [
+    MV('player', ['right', 'right', 'right', 'right', 'right', 'right', 'right', 'right', 'right', 'turn_right']),
+    # on the mounting block in her blossoms and veil, a hatbox on her knees, eating a pie with great concentration
+    MV('Juno (Four Ways)', ['turn_down', 'wait 24', 'turn_left', {'jump': [0, 0]}]),
+    P('JUNO', 'happy', "\\PN! You got my letter! You came!", '', 'Juno (Four Ways)'),
+    N('Juno', "I've been here two hours. I've had three pies."),
+    N('Juno', "The innkeeper thinks I'm a bride waiting for someone who isn't coming."),
+    P('JUNO', 'deadpan', "I didn't correct her. She gave me the third pie free.", '', 'Juno (Four Ways)'),
+    N('Juno', "The hatbox isn't eggs this time. It's a dress for the gala."),
+    N('Juno', "Mum made it out of a curtain. It's a very good curtain."),
+    N('Juno', "Uncle Rowan says hello. And \"be careful in Lumen\"."),
+    N('Juno', "And \"don't eat anything that glows\". Which is all of Lumen, so."),
+    CH(["How is he?", "Did you tell him about the Pageant?", "..."], [
+        [P('JUNO', 'deadpan', "Busy. Warden business.", '', 'Juno (Four Ways)'),
+         N('Juno', "He went off the morning I left with his Phantump and his big coat, and he wouldn't say where. He never says where."),
+         P('JUNO', 'sad', "He held my face before he went. Like this.", '', 'Juno (Four Ways)'),
+         # she puts both hands on your cheeks, very gently, the way you'd hold something that might spill
+         MV('Juno (Four Ways)', ['turn_left', 'wait 4']), S('pbSEPlay("Heartbeat Sub-Pulse", 30, 120)'), {'wait': 36},
+         N('Juno', "And he said, \"You're going to be braver than all of us.\""),
+         N('Juno', "Then he left."),
+         N('Juno', "He's very dramatic, for a gardener.")],
+        [P('JUNO', 'sad', "I did. He laughed and said \"Ask your Warden!\", because he IS a Warden, you see.", '', 'Juno (Four Ways)'),
+         N('Juno', "And then he stopped laughing in the middle."),
+         P('JUNO', 'sad', "I think everyone in Verdance is pretending not to know something.", '', 'Juno (Four Ways)'),
+         N('Juno', "I'm going to find out what.")],
+        [P('JUNO', 'sad', "You're doing the silence. I missed the silence.", '', 'Juno (Four Ways)'),
+         N('Juno', "Kestrel just shouts at it.")]], cancel=3),
+    P('JUNO', 'happy', "Come on! Lumen! Ten years of light!", '', 'Juno (Four Ways)'),
+    N('Juno', "I've never been anywhere with an airship!"),
+    # (Juno becomes a follower.) she hops down with the hatbox and falls in behind you
+    MV('Juno (Four Ways)', ['through_on', {'jump': [0, 0]}, 'up', 'left', 'left', 'down', 'turn_right', 'through_off']),
+    S('pfm_vanish("Juno (Four Ways)", 24)'),
+    {'var': [STEP, 2]}]
+EVENTS_594 = [dict(ev('Juno (Four Ways)', page([]),
+                      page(FOUR_WAYS, 'JUNO', 'down', cond={'var': ['STORY_CHAPTER', 5]}, trigger='autorun'),
+                      page([], cond={'var': [STEP, 2]})), at=[11, 41])]
+
+
 if __name__ == '__main__':
     # 180 and 181 re-read these events when their layouts run (wave10_towns_craft.py 180 / lumen.py 181). 608's craft
     # (wave8_story_craft.py) carries its old events over, so its staged pages are copied in here.
     import storylayer as SL
     print('608: %d events synced' % SL.sync_pages('608_lumen_lowlight_shattered.yaml', 608, EVENTS[608],
                                                  ['Aftermath', 'Valen at the Veil', 'Voss with the crate', 'Testimony'], 'ch5'))
+    # 594 is Gemini's (wallshadow_row.py): Juno at the Four Ways goes in as a story layer
+    print('594: %d events' % SL.patch('594_wallshadow_row.yaml', 594, EVENTS_594, None, 'ch5'))
