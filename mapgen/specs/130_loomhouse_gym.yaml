@@ -906,9 +906,11 @@ events:
   at:
   - 11
   - 21
+  note: 'stood on: a walk-on ladder tile, triggered by stepping onto it (Player Touch)'
   pages:
   - graphic:
       tile: 554
+    trigger: touch
     commands:
     - A rope ladder. Climb down and back round to the first deck?
     - choices:
@@ -940,9 +942,11 @@ events:
   at:
   - 3
   - 13
+  note: 'stood on: a walk-on ladder tile, triggered by stepping onto it (Player Touch)'
   pages:
   - graphic:
       tile: 554
+    trigger: touch
     commands:
     - A rope ladder. Climb down and back round to the first deck?
     - choices:
@@ -974,9 +978,11 @@ events:
   at:
   - 18
   - 15
+  note: 'stood on: a walk-on ladder tile, triggered by stepping onto it (Player Touch)'
   pages:
   - graphic:
       tile: 554
+    trigger: touch
     commands:
     - A rope ladder. Climb down and back round to the first deck?
     - choices:
@@ -1008,9 +1014,11 @@ events:
   at:
   - 11
   - 7
+  note: 'stood on: a walk-on ladder tile, triggered by stepping onto it (Player Touch)'
   pages:
   - graphic:
       tile: 554
+    trigger: touch
     commands:
     - A rope ladder. Climb down and back round to the first deck?
     - choices:

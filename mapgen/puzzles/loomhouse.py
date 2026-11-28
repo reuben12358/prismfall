@@ -50,7 +50,7 @@ LOFTS = _lofts()
 
 def lofts_model():
     cells, _ = grid_cells(132, LOFTS, '#')
-    solid = {s[0] for s in SPOOLS.values()} | set(CORDS.values()) | set(LADDERS.values()) | {LOFT_AT[k] for k in ('mossy', 'hollis', 'ash', 'item')}
+    solid = {s[0] for s in SPOOLS.values()} | set(CORDS.values()) | {LOFT_AT[k] for k in ('mossy', 'hollis', 'ash', 'item')}
     cells -= {(132, x, y) for x, y in solid}
     cells -= {(132,) + LOFT_AT['down']}      # exits to other rooms: not part of this proof
     ci = {'alpha': 0, 'brass': 1, 'gamma': 2}
@@ -72,7 +72,8 @@ def lofts_model():
         return lambda v, c: (v, (132,) + CENTRE[on if v[ci[cd]] else off])
     dev = [Device('Cord ' + n, [c for c in around(132, *p) if c in cells], cord(n), n + ' cord') for n, p in CORDS.items()]
     dev += [Device('Spool ' + n, [c for c in around(132, *s[0]) if c in cells], spool(n), n) for n, s in SPOOLS.items()]
-    dev += [Device('Ladder P%d' % p, [c for c in around(132, *pos) if c in cells], lambda v, c: (v, (132,) + CENTRE[1]), 'ladder P%d' % p)
+    # a rope ladder is stood on (a walk-on ladder tile: it runs as you step onto it), so it is used from its own cell
+    dev += [Device('Ladder P%d' % p, [(132,) + pos], lambda v, c: (v, (132,) + CENTRE[1]), 'ladder P%d' % p)
             for p, pos in LADDERS.items()]
     m = Model('lh_lofts (132)', cells, passable, (132,) + LOFT_AT['arrive'], (0, 0, 0, 0), dev, [(132,) + LOFT_AT['warp']],
               resets=around(132, *LOFT_AT['mossy']))

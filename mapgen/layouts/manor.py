@@ -307,9 +307,14 @@ def build_546():
             {'cond': {'var': [PZ.V_PORTRAIT, rank + 1]}, 'graphic': {'tile': P1('mn_port%s' % who)}, 'commands': [{'script': 'pfm_portrait(%d)' % pos}]},
             {'cond': {'switch': PZ.S_GALLERY}, 'graphic': {'tile': P1('mn_port%s' % who)}, 'commands': [{'script': 'pfm_portrait(%d)' % pos}]}]})
     hx, hy = next(iter(PZ.Zone('d').portrait))
-    E.append({'type': 'event', 'name': 'Attic hatch', 'at': [hx, hy - 1], 'pages': [
+    # Once the cord is pulled (S_HATCH) the ladder is STOOD ON (mapgen/reach.py STANDON, 2026-11-27): mn_ladder is a
+    # walk-on tile, so Essentials runs that page only from the tile itself (Game_Event#over_trigger?), never from the
+    # hatch stand below it. It triggers as you step up onto the ladder (Player Touch). The closed hatch stays solid and
+    # is pulled from the stand, (hx, hy).
+    E.append({'type': 'event', 'name': 'Attic hatch', 'at': [hx, hy - 1],
+              'note': 'page 2 (S_HATCH, the ladder down) is stood on: step up onto the ladder to climb (Player Touch)', 'pages': [
         {'graphic': {'tile': P1('mn_hatch')}, 'commands': [{'script': 'pfm_manor_hatch'}]},
-        {'cond': {'switch': PZ.S_HATCH}, 'graphic': {'tile': P1('mn_ladder')}, 'commands': [
+        {'cond': {'switch': PZ.S_HATCH}, 'graphic': {'tile': P1('mn_ladder')}, 'trigger': 'touch', 'commands': [
             "The attic ladder hangs down into the nook.",
             {'choices': ['Climb up.', 'Not yet.'], 'cancel': 2, 'branches': [[{'se': 'Door exit'}, {'transfer': {'map': 547, 'x': 4, 'y': 11, 'dir': 'up'}}], []]}]}]})
     # the ghosts' three scenes (existing events, kept), Dame Rosamund, the ghost girl, the Channeler, the Cleanse Tag
@@ -515,8 +520,11 @@ def main(which=None):
     os.makedirs('/tmp/mb14', exist_ok=True)
     if not sel or '546' in sel:
         m = build_546(); m.preview('/tmp/mb14/m546.png', scale=0.5)
+        # Armchair g2 is wedged between the gallery's curio cases (puzzles/manor.py zone g): never beside a floor tile,
+        # never moves; scenery by design, so reach.py does not ask for a way to it.
         write(m, 546, 'Thistledown Manor', {'gates': [{'name': 'Dining room (locked until the portraits are set)', 'from': [[28, 37]],
-                                                       'sealed': [[46, 30], [49, 24]]}]})
+                                                       'sealed': [[46, 30], [49, 24]]}],
+                                            'reach_ignore': ['^Armchair g2$']})
     if not sel or '547' in sel:
         m = build_547(); m.preview('/tmp/mb14/m547.png', scale=0.5)
         write(m, 547, 'Thistledown Manor - Attic')

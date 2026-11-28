@@ -15,6 +15,7 @@ gates:
   sealed:
   - [46, 30]
   - [49, 24]
+reach_ignore: [^Armchair g2$]
 raw: data/raw/546.npy
 tileset: 59
 events:
@@ -171,12 +172,14 @@ events:
 - type: event
   name: Attic hatch
   at: [49, 23]
+  note: 'page 2 (S_HATCH, the ladder down) is stood on: step up onto the ladder to climb (Player Touch)'
   pages:
   - graphic: {tile: 24274}
     commands:
     - {script: pfm_manor_hatch}
   - cond: {switch: 524}
     graphic: {tile: 24275}
+    trigger: touch
     commands:
     - The attic ladder hangs down into the nook.
     - choices: [Climb up., Not yet.]

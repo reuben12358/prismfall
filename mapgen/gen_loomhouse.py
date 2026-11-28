@@ -360,8 +360,13 @@ def main():
         {'se': 'Door exit'}, {'script': 'pfp_flip(%d)\npfp_cycle(%d, 3)' % (g1.S_BRASS, g1.V_BRIDGE)},
         {'if': 'pbGet(%d) == 0' % g1.V_BRIDGE, 'then': ['The wire hums. Far across the canopy, a plank bridge folds away.'],
          'else': ['The wire hums. Somewhere ahead, something heavy slides: a plank bridge swings out over the drop.']}]}]})
+    # The rope ladders are STOOD ON (mapgen/reach.py STANDON, 2026-11-27): the ladder tile is a walk-on tile, so Essentials
+    # runs an event showing it only from the tile itself (Game_Event#over_trigger?), never from beside. They trigger as
+    # you step onto them (Player Touch); the Lofts model (puzzles/loomhouse.py) uses each from its own cell.
     for p, pos in g1.LADDERS.items():
-        ev.append({'type': 'event', 'name': 'Rope ladder P%d' % p, 'at': list(pos), 'pages': [{'graphic': {'tile': MI(962)}, 'commands': [
+        ev.append({'type': 'event', 'name': 'Rope ladder P%d' % p, 'at': list(pos),
+                   'note': 'stood on: a walk-on ladder tile, triggered by stepping onto it (Player Touch)',
+                   'pages': [{'graphic': {'tile': MI(962)}, 'trigger': 'touch', 'commands': [
             'A rope ladder. Climb down and back round to the first deck?',
             {'choices': ['Yes', 'No'], 'cancel': 2, 'branches': [[
                 {'tone': [-255, -255, -255, 0, 8]}, {'wait': 8},
