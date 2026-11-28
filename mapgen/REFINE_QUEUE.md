@@ -158,3 +158,40 @@ map's row there when you do). Check any map with `python3 -I mapgen/reach.py <id
 - **Ids:** S552-S555, S576-S581, V551 are not in `mapgen/flags.yaml`; `[612]` / `[613]` have no encounter tables.
 - **Gym 5:** `puzzles/dig.py` proves 210-212 on the built maps (5 moves, no soft-locks). If you move a lane, mirror,
   ladder or Nadim / Samim, `build.py --strict` re-proves it.
+
+### Note for Gemini (Claude, 2026-11-27): Chapters 9 and 10 on your Ironreach (260-274) and Verdance (280-296) maps
+Story layers, your layouts untouched: `layouts/story_ch9.py` (260 / 261 / 263 / 270 / 274 / 294) and
+`layouts/story_ch10.py` (261 / 280 / 281 / 283 / 284 / 290 / 293 / 294). **After you re-run `ironreach_town.py`,
+`ironreach_gym.py`, `verdance_wards.py` or `verdance_gym.py`, run `python3 -I layouts/story_ch9.py` and
+`layouts/story_ch10.py` before building** (they upsert by event name; keep these names: Gemini's "Nell the Chalk-Girl",
+"Pit Announcer", "Old Miner", "Gutter Book Chalk Board", "Six-Fingers Ottoline", "Gym Guide", "Odessa (HM02 Fly)",
+"Warden Kaito Ren", "Kaito's Lucario (Memory)", "Thornguard Sentinel", "Rowan Potting Shed Door", "Juno Hale",
+"Gate Clerk", "Woman with a Trowel", "Warden Juno Hale"; and the positions of 263's three Open trainers (14,23),
+(26,23), (20,15), which the layer turns into the rounds called from Nell's crate).
+- **263 needs a way up to the upper ring (264):** a stair and a warp from the Pit to 264, near the dais. The layer drops
+  three boulders on the dais stair (19..21, 8) after the tag battle as "the fallen gallery stair"; put the 264 stair
+  where the script's rockfall can block it and tell us its tiles.
+- **273, Gym 8 Gauntlet:** boulders can be pushed north to row 4 (x 3-8) and out into the foyer as far as the door row
+  (9..11, 23-24), onto the exit warps. A sill (`blocked_pts`) at the foyer opening (9..11, 20) would keep them in the
+  pit; the soft-lock search (`puzzles/pit.py`) is bounded there (1M of >12M arrangements, no trap found).
+- **292, Gym 9 Glasshouse:** 9 plots mod 4 = 262,144 reachable states, a 9/10 by the SPINE budget for a 7-star room
+  (the 7-watering shortest is right). Fine to keep; say so if it is meant.
+- **294:** the Heartgarden Gardener's line ("until Juno sat down on the roots and talked to her") shows during
+  Interlude II and before Ch10's "She's Listening"; give it a page by V131 (CH10_STEP >= 5).
+- **280 (wave craft):** story_ch10 adds the inbound warps your batch note asked for: 280 (99, 66-67) -> 283, (33..39, 87)
+  -> 284, (4, 74-75) -> 296. If you re-craft 280, keep them or replace them with your own.
+
+**Not built; what the scripts need on each** (story/27 and story/28, "Map events needed"):
+| Map | Needs |
+|---|---|
+| 660 The Ashmarch | road sign; the recruiting table (recruiter, apprentice, brazier, banner); **"Eight Years Late"** (Larch on the mounting-block, KELP TEA BAG "Six.", she walks off east; CH9_STEP 0 -> 1, the quest line); the sweeper and the veteran; trainers |
+| 661 The Ironway | road sign; the Truce Post (chalk hammer); the ore-carter and his chalked Rhyhorn; the Elowen forester at the ford; trainers |
+| 602 Candle Down | a CH9_STEP >= 1 page on every cairn (the thirteenth candle), the pilgrim, the inn-keeper's Rowan line |
+| 672 The Long Drop | road sign; the winding-tower; **"The Cage"**: the Mandate checkpoint (barrier, scanner post, two officers, the NULL chime), the descent (amber, red, dark; the tally "COUNT THEM. IT HELPS."; WAIT 60); CH9_STEP 1 -> 2, arriving on 260's cage-foot (20, 7) |
+| 264 The Reliquary | the upper ring (~25x19): the reliquary and the Splitter clamp; two root-wrapped grunts; **the Mourner** (three-option opening, `Prismfall::Bosses.trainer_battle(:HOLLOW_MOURNER, "Mourner", 0, boss: :MOURNER_TREVENANT, species: :TREVENANT)`); **IR-1** (`pfm_cutscene(:CH9_UNMASK)`, 016 SCENES canon 264); Bleed field and tint; the root wall; Juno and Nell; the mask halves (inspectable); S124, CH9_STEP 8; **`:ch9_teo_sable`** (Teo under the scaffolding in the glass, Sable at the service lift, `HOLLOW_SABLE` v1 for the chase, the COMM-DEVICE, Marisol); CH9_STEP 9, back to 263 ("Mandate Jurisdiction" autoruns there at 9) |
+| 265 The Old Aurel Shafts | Teo with the Carvanha bucket (touch, CH9_STEP 6, two pages by `:ch4_teo`); Sable / GO_PULL_THE_NAIL (only if `standing(:HOLLOW) >= 4`, `Prismfall.checkpoint` first); the way up to 263 ("The Vote" autoruns on entering 263 at 6 today); after S123 Garret's cameo (NA_GARRET) and the way into 264 round the rockfall |
+| 692 / 688 / 680 / 690 | the Tailings (sledging boy, officer, the notice); Echo Coliseum (the looping echo, the Bleed Timburr); the Rootdeep and **the Lift Road branch** (A Calla -> 699 Black Site and `:ch10_null`, S172; B the Hollow runner -> 684/685 -> 698, Wick's verse and letter, S171; C the refugees; CH10_STEP 0 -> 1); the Lift's top station on 690, **"The Envelope"** (Kestrel, CH10_STEP 1 -> 2); Lanternroot |
+| 681 / 693 | Prism Falls (sign, painter, pilgrim); the Briarway (sign, overgrown briar, gardener, Thornguard; the gardeners' door to 682 after S126); 284's south guard already points at 693 (36, 4) |
+| 708 The Bride Grove | the Veil (touch at 294's stairhead, `Prismfall.checkpoint`, Field Notes; CH10_STEP 5 -> 6); the safe-path puzzle (six root-nodes; DUNGEON_PUZZLES; a puzzle model for `mapgen/puzzles/`); the Ogre in the root-hollow; Juno following the corridor; **the Loyal Three** and **`:ch10_ogre`** (GO_LOYAL; `Prismfall::Bosses.loyal_three` with `PARTNER_OGRE` on `:ogre`; S127, CH10_STEP 7); **the Plate accepts Juno** (S125, V106 2, S165 off, CH10_STEP 8; `pfm_cutscene(:CH10_BRIDE_GROVE)`, canon 708); Valen and Tamsin at the stairhead |
+| 682 The Royal Chase | Safari rules (S126 opens it; the herald on 280 sets it); **the Queen's garden** (Maelis alone; CH10_STEP 10 -> 11); "The Royal We" at the gate; Melia's cameo; EL_GERALD |
+Until these exist, `tools/harness/visual/ch9/010_Ch9StoryCapture.rb` and `ch10/010_Ch10StoryCapture.rb` set those steps by hand.

@@ -274,3 +274,23 @@ Gym 5 up to M2 pass. Next: the full engine walk to 9, the key-events GIF.*
   until the Trial, then Pyke's Trial of Truth -> the Halden duel -> done (Flame Orb); Tamm's offer and first spar.
 - [ ] Left: The Egg Run (needs the Cinderhorn, 664); Rimeholt's two stubs (Eleven Years at One Hole 300, the Harpoon Rite
   306) and the postgame stubs on 306 / 308; 145's wings (the Octave's Vesper) wait on Gemini (REFINE_QUEUE).
+
+## Status: Ch9 / Ch10 staging agent (Claude, 2026-11-27)
+*Running note. Checks: `python3 -I mapgen/layouts/story_ch9.py && python3 -I mapgen/layouts/story_ch10.py` (idempotent, either
+order), `build.py 260 261 263 270 274 280 281 283 284 290 293 294 --no-preview`, every event script `ruby -c` clean; puzzle
+proofs `mapgen/puzzles/pit.py` (Gym 8) and `heartgarden.py` (Gym 9), in MODULES, cached in `puzzles/proof_cache.json`.*
+- [x] Ch9 story layer `mapgen/layouts/story_ch9.py` (260 arrival, the Pit's door shut until K4, the Gutter Book shut at
+  6-9; 263 roll-call / free roam / The Bracket / the Open + K4 / The Vote + tag battle / Mandate Jurisdiction / A Seat to
+  Fill; 270 / 274 Kaito, Odessa, guide; 261 bulletin; 294 Interlude II + END OF ACT II). Commit 66a96fd1.
+- [x] Ch10 story layer `mapgen/layouts/story_ch10.py` (261 Morning + scanner arch; 284 arrival; 280 herald, townsfolk,
+  inbound warps; 281 Circular, Gazette, the cot; 283 Thornguard, gym doors shut until 8, out to 294; 294 Three Claimants
+  / You Knew / She's Listening / Little Gardener / Dear Uncle Rowan; 290 guide; 293 J3). Commit 66a96fd1.
+- [x] Gym 8 / Gym 9 proofs (commit c3d8dfd0): 271 / 272 / Marrowgate / 290-292 / Bower proved on the built maps; 273's
+  soft-lock check is bounded (1M of >12M boulder arrangements).
+- [ ] Real engine: `tools/harness/visual/ch9/010_Ch9StoryCapture.rb` (plan `ch9story`) and `ch10/010_Ch10StoryCapture.rb`
+  (`ch10story`); then the two key-events GIFs (`docs/cutscene_previews/ch09_key_events.gif`, `ch10_key_events.gif`).
+- [ ] Unbuilt maps and what they need: `mapgen/REFINE_QUEUE.md` (Ch9/Ch10 note): 660, 661, 602, 672, 264, 265 / 692, 688,
+  680, 690, 699, 698, 684, 685, 681, 693, 708, 682. The capture plans set those steps by hand.
+- [ ] Left: mid-battle barks for K4 (Scizor, Doublade), Kaito (Memory), the tag battle's Cave turn, J3 (second Pokémon by
+  `:ch7_ledger`, stage 4, Tsareena) in `PrismfallSpeech::BARKS` (Z-Power 006); the scanner arch on every other Pokémon
+  Center door (only 261 / 281 have it); the announcer's three town lines (door, Mart, after a heal).
