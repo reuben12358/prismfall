@@ -219,3 +219,39 @@ any of these rewrites a spec: `wave10_towns_craft.py` / `ebbmouth.py` (160), `wa
   it. (story/23 puts the gate on 167's towpath; on your maps the Lock Road leaves from 160's east edge, so it is there.)
 - Nice to have, no blocker: a punt charset for Pella's punt on the Night (she is shown on the water without one); a
   mounting block by 594's inn door for Juno (she sits at (11, 41), beside the rock at (11, 40)).
+
+### Note for Gemini (Claude, 2026-11-27): Chapter 11 on your Rimeholt / Whalebone Keep (300-308), and the Ch11 maps still to build
+Story layer, your layouts untouched: `layouts/story_ch11.py` (300 / 301 / 303 / 304 / 306 / 307). **After you re-run
+`rimeholt_town.py` or `whalebone_keep.py`, run `python3 -I layouts/story_ch11.py` before building** (it upserts by event
+name; keep these names: "Warden Anja Sorrel", "Juno Hale", "Technician Tage", "Harbour Ice-Fisher", "Old Torstein",
+"Harpooner Watch", "Harbour Skater", "Rimeholt Lake Hall Door (310)" (300), "Gale Post Clerk" (301), "Gate Skald",
+"Ice-Climber Halvor" (303), "Sled-Wright", "Hoarwood Furrier" (304), "Thane Eirik Sorrel", "Meridian Envoy" (307), and
+306's "Old Halla Brinesdottir" / "Great Tally Board" (the Trials overlay, `trial_overlay.py`, uses them too)).
+- **Your NPCs now say the script's lines**, so the beats play once: Anja and Juno on 300 are the actors of the drill and
+  "Toes" (your paraphrase pages are gone), Eirik's speech moved to 306 where the script has it (on 307 he appears for the
+  court, CH11_STEP >= 6), Tage / the fisher / Torstein speak story/30 and stand down from Gym 10 to the court (no side
+  content then). Old Torstein's sheet is now NPC 10 (an old man; NPC 25 read as a boy).
+- **Art / dressing wanted on 300:** Tage's tower hut and console at Tower Two's foot (29-30, 25-26) and a brass alarm
+  lever under a glass cap; the platform stair east of it (31-33, 26-27); a ladder up Tower Four's platform (38-40, 32-33);
+  the four towers' lamps (red; white during the Thaw night; dark from CH11_STEP 7) as event sprites or a tone. 303: the
+  Mandate scanner arch over the rib gate. 307: a seat for Anja beside the throne (her `:let_confess` walk ends at (11, 9)).
+- **The Thaw's contract with 309 (unbuilt):** 309's crack line sets S128 CH11_THAW and V107 = 1; on return to 300 the
+  partner battle and "It's Proof" play at Tower Two (-> CH11_STEP 5). 309 also owns "The Lake Breathes" (GO_WEATHER) and
+  Kyogre's eye: `016_Movies.rb` `:CH11_RETHINK` (canon 309, staged on 563) plays the crack, the breathing and the eye;
+  restage it on 309 and drop its Box 1 line (Juno's "gone from red to white" is said on 301 now). The sprint ends by
+  setting `pfm_set(:ch11_sprint, true)` and walking the player onto Tower Four's platform at 300 (39, 34): the ladder
+  scene and the Kyogre boss play there (-> 6, S129).
+
+**Not built; what story/30_SCRIPT_CH11.md needs on each** ("Map events needed"):
+| Map | Needs |
+|---|---|
+| 309 The Sinking Quarter | two states by V107 (frozen / a quarter sunk: deep water, roofs as obstacles, boats as NPCs); the crack-line autorun (S128, V107 = 1); "The Lake Breathes" (GO_WEATHER: two-step choice, `Prismfall::Bosses.wild_battle(:KYOGRE_WEATHER)`, `Prismfall.game_over(:GO_WEATHER)`) with `:CH11_RETHINK`; **the sprint** to 300 (Gym 10's crack rules, three rescues: net-mender and child, old man on a sled, a Lapras calf in a net; no fail state; a puzzle model); after the Thaw, Alexandra's cameo among the half-Fixed fishers (CAMEOS #5) and IS_SINKING_QUARTER / IS_ALEXANDRA. Your 300 / 304 guarded exits already point at (38, 16) and (20, 2). |
+| 310-313, 315, 316 the Lake Hall (Gym 10) | GYM_PUZZLES "## Gym 10" (ice remembers weight): 310 Boathouse TEACH (7x5 pond, the optional cracked line to a Pearl, the net-mender's "Told you. It remembers."); 311 Ice Hall TWIST (13x11, 17 slides, every crack once; Liv's hints and reset); 312 Crackwalk COMBINE (ice blocks plug broken cracks; 16 actions); 313 Warden Arena (Anja, single: `Prismfall.gym_battle(pfm_gym(:LEADER_ANJA), double: false)`, her three mid-battle lines, SOUNDING BADGE, TM13, "When the lake breathes, you run", **CH11_STEP 4**); 315 The Sounding MASTERY (optional, 33 moves); 316 Under-ice Grotto (falls, ladder back). S350-S352, V350. Gym sign: "RIMEHOLT LAKE HALL. Warden: ANJA SORREL. 'Ice remembers.'" 300's door (37, 10) opens at CH11_STEP >= 3 once Map310 exists. |
+| 314 Net Row | the net-mender's line; **"Because the Heaters Were Warm"** at dawn (autorun, CH11_STEP == 6): Anja on a half-sunk hut roof, Juno with the baby (estranged: on the next roof); the street ends in water after V107 = 1 (300's NW exit lands at (38, 14)). |
+| 318 Ice Vault Depths | the Sleeping Whale door (the song's note order; locked through Ch11); Kyogre sleeps here after the Thaw (`:war_legend`, Ch17-18); T3-1's post-game Kyogre is on 308's meltwater until 318 exists, then move it here. |
+| 700 / 701 / 703 / 710-711 | the Hart's Run (sign, Juno's speech 1, the deer-herd and IS_WHITE_STAG rumour, Lv 45-48 trainers); the Hoarwood (first snow at the treeline, IS_WHITE_STAG; T2-5's Glastrier and Harvest King, TRIAL_EVENTS 701); Gossamer Heartwood (optional, Juno's line); Snowbriar (lodge-keeper, sledge-driver, the Circular board, Juno's speech 2) |
+| 704 / 705 Frostfang Pass | trainers (Lv 47-50); the watch-cairn on 705's summit: cairn, frozen flag, the stone hut, Bryn, the Ashkaar rider and his grounded Flygon, the east-view overlay; **`:war_warning`** (CH11_STEP 0 -> 1), Bryn's Corvisquire / the Flygon's take-off; later Bryn counting the column (V132 >= 8). The engine plan sets this by hand. |
+| 712 The Whalebone Road | sign; whale-jaw arches; the old man singing the Sleeping Whale; Juno's speech 3; its north end lands on 303's south gate (16-19, 22): the arrival autorun plays at CH11_STEP 1 |
+| 720 / 721 / 728 / 730-731 | the Thane's Sled-Road (war-sleds looping, the harpooner, Lv 48-52 trainers incl. new ISENMAR_SOLDIER versions; 304's east exit); the Mast Glacier (the eastern view); Stillwater (optional, :BLEED, Field Notes); Anchorhold: the moorings, the Gale Post loader, LARCH SPEAKS TONIGHT, the boarding autorun (CH11_STEP 9 -> 10, STORY_CHAPTER 12) and the flight. |
+| 723 / 160 / 167 | Ebbmouth's strike (CH11_STEP 8 -> 9, S130, V108 = 3, `:ch11_strike`) is on the Ch4 maps' owner's 160 / 167; the Sea Grotto revisit (723). |
+Until these exist, `tools/harness/visual/ch11/010_Ch11StoryCapture.rb` sets those steps by hand.
