@@ -39,6 +39,20 @@ module PrismfallSpeech
     [:RIVAL_KESTREL, "Kestrel", 230] => { :sendout => { :DOUBLADE => "Both blades, Morwen. Both." } },
     [:RIVAL_KESTREL, "Kestrel", 231] => { :sendout => { :DOUBLADE => "Both blades, Morwen. Both." } },
     [:RIVAL_KESTREL, "Kestrel", 232] => { :sendout => { :DOUBLADE => "Both blades, Morwen. Both." } },
+    # Chapter 9 (story/27_SCRIPT_CH9.md): K4, the Ironreach Open final, "(When Scizor enters:)" and "(When his ace,
+    # Doublade, enters:)" (versions 40-42, Hard 140-142, Casual 240-242); Gym 8, Kaito's ace Lucario "Memory".
+    [:RIVAL_KESTREL, "Kestrel", 40]   => { :sendout => { :SCIZOR => "Cracked blade. Still cuts.", :DOUBLADE => "Both blades, Morwen. She's watching. I don't know who. Somebody." } },
+    [:RIVAL_KESTREL, "Kestrel", 41]   => { :sendout => { :SCIZOR => "Cracked blade. Still cuts.", :DOUBLADE => "Both blades, Morwen. She's watching. I don't know who. Somebody." } },
+    [:RIVAL_KESTREL, "Kestrel", 42]   => { :sendout => { :SCIZOR => "Cracked blade. Still cuts.", :DOUBLADE => "Both blades, Morwen. She's watching. I don't know who. Somebody." } },
+    [:RIVAL_KESTREL, "Kestrel", 140]  => { :sendout => { :SCIZOR => "Cracked blade. Still cuts.", :DOUBLADE => "Both blades, Morwen. She's watching. I don't know who. Somebody." } },
+    [:RIVAL_KESTREL, "Kestrel", 141]  => { :sendout => { :SCIZOR => "Cracked blade. Still cuts.", :DOUBLADE => "Both blades, Morwen. She's watching. I don't know who. Somebody." } },
+    [:RIVAL_KESTREL, "Kestrel", 142]  => { :sendout => { :SCIZOR => "Cracked blade. Still cuts.", :DOUBLADE => "Both blades, Morwen. She's watching. I don't know who. Somebody." } },
+    [:RIVAL_KESTREL, "Kestrel", 240]  => { :sendout => { :SCIZOR => "Cracked blade. Still cuts.", :DOUBLADE => "Both blades, Morwen. She's watching. I don't know who. Somebody." } },
+    [:RIVAL_KESTREL, "Kestrel", 241]  => { :sendout => { :SCIZOR => "Cracked blade. Still cuts.", :DOUBLADE => "Both blades, Morwen. She's watching. I don't know who. Somebody." } },
+    [:RIVAL_KESTREL, "Kestrel", 242]  => { :sendout => { :SCIZOR => "Cracked blade. Still cuts.", :DOUBLADE => "Both blades, Morwen. She's watching. I don't know who. Somebody." } },
+    [:LEADER_KAITO, "Kaito", 0]    => { :sendout => { :LUCARIO => "Memory. It remembers for me." } },
+    [:LEADER_KAITO, "Kaito", 100]  => { :sendout => { :LUCARIO => "Memory. It remembers for me." } },
+    [:LEADER_KAITO, "Kaito", 200]  => { :sendout => { :LUCARIO => "Memory. It remembers for me." } },
     # Ruin Route R7, the Hijack: Gilded King Aurelius (story/42_SCRIPT_RUIN_KING.md). Gilgamesh's personality only
     # (Reuben 2026-11-24: no portals, no summoned weapons). "Mongrel" turns to delighted respect on Gilt's send-out and
     # is gone for good once Gilt is cornered (:ace_low), in his LoseText and after the battle.
