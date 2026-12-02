@@ -158,6 +158,11 @@ map's row there when you do). Check any map with `python3 -I mapgen/reach.py <id
 - **Ids:** S552-S555, S576-S581, V551 are not in `mapgen/flags.yaml`; `[612]` / `[613]` have no encounter tables.
 - **Gym 5:** `puzzles/dig.py` proves 210-212 on the built maps (5 moves, no soft-locks). If you move a lane, mirror,
   ladder or Nadim / Samim, `build.py --strict` re-proves it.
+- **Seen in the engine (2026-12-02, `ch6/010_Ch6StoryCapture.rb`, GIF `docs/cutscene_previews/ch06_key_events.gif`):**
+  620 renders strongly pink-red around the skull (the sand, walls and checkerboard floor), before any story tone; the
+  desert road reads more like the Lumen Lowlight than bone and sand. 608's opener happens in the walled strip at the
+  Veil (x 1-7): the shrine and the barrier are only implied there until they are drawn. 204's deep-works scene plays
+  on the dark shelf east of the well; the Drilbur and Excadrill read as ordinary followers (no collars or cables).
 
 ### Note for Gemini (Claude, 2026-11-27): Chapters 9 and 10 on your Ironreach (260-274) and Verdance (280-296) maps
 Story layers, your layouts untouched: `layouts/story_ch9.py` (260 / 261 / 263 / 270 / 274 / 294) and
