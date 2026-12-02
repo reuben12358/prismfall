@@ -49,7 +49,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
       self.auto = false
       stop
       log("done")
-      exit
+      exit!(1)                                       # a plain exit is caught and the engine waits out its timeout
     end
 
     def c10_goto(map, x, y, dir)
@@ -200,12 +200,12 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
                        DemoRun.mon(:GARDEVOIR, 49, [:PSYCHIC, :MOONBLAST, :THUNDERBOLT, :PROTECT])]
       8.times { |i| $player.badges[i] = true }
       { :ch2_tamsin => (ENV["CH10_TAMSIN"] || "keep_secret").to_sym, :ch7_ledger => :reassure, :ch9_teo_sable => :save_teo,
-        :ch9_rowan_words => :look_after, :pro_fellowship => :accept }.each { |k, v| pf_choose(k, v) }
+        :ch9_rowan_words => :look_after, :pro_fellowship => :accept }.each { |k, v| Prismfall::Choices.make(k, v, false) }
       $game_switches[122] = true; $game_switches[123] = true; $game_switches[124] = true
       $game_switches[182] = true if ENV["CH10_VENAM"] == "1"
       $game_variables[130] = 12; $game_variables[101] = 3; $game_variables[102] = 10; $game_variables[131] = 0
       $game_map.setup(261)
-      $game_player.moveto(7, 6); $game_player.turn_down
+      $game_player.moveto(5, 13); $game_player.turn_down
       $scene.disposeSpritesets rescue nil
       $scene.createSpritesets
       $game_map.need_refresh = true
@@ -216,7 +216,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
       f = c10_run(4000) { c10_selfsw("Morning") && c10_idle? }
       log("RESULT morning: selfA=#{c10_selfsw('Morning').inspect} quest=#{($PokemonGlobal.pf_quests[:eighteen_roads] rescue nil).inspect} frames=#{f}")
       c10_fail("Morning did not play") if !c10_selfsw("Morning")
-      ok, f = c10_walk(7, 9, :touch)
+      ok, f = c10_walk(12, 16, :touch)
       log("RESULT scanner arch: seen=#{pfm?(:pc_arch).inspect} map=#{$game_map.map_id}")
       # --- by hand: 692 / 680 / 690 (the Lift Road and Kestrel's envelope) are not built
       $game_variables[131] = 2
@@ -229,7 +229,6 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
       # --- up through the Market Terraces (the new inbound warps) to the Glasshouse Ward
       ok, f = c10_walk(19, 6, :touch); c10_run(300, 5) { $game_map.map_id == 280 && c10_idle? }
       log("RESULT 284 -> 280: map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y}")
-      ok, f = c10_walk(58, 70, :use); log("RESULT florist: ok=#{ok}")
       ok, f = c10_walk(99, 66, :touch, 8000); c10_run(300, 5) { $game_map.map_id == 283 && c10_idle? }
       log("RESULT 280 -> 283: map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y}")
       ok, f = c10_walk(24, 9, :touch)
@@ -246,14 +245,14 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
       stop
       log("RESULT she's listening: CH10_STEP=#{$game_variables[131]} ok=#{ok}")
       c10_fail("She's Listening did not reach 5") if $game_variables[131] < 5
-      ok, f = c10_walk(19, 34, :touch); log("RESULT the stairhead (708 not built): map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y}")
+      ok, f = c10_walk(19, 35, :touch); log("RESULT the stairhead (708 not built): map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y}")
       # --- by hand: 708 the Bride Grove is not built
-      pf_choose(:ch10_ogre, :ogre); $game_switches[127] = true; $game_switches[125] = true
+      Prismfall::Choices.make(:ch10_ogre, :ogre, false); $game_switches[127] = true; $game_switches[125] = true
       $game_variables[106] = 2; $game_switches[165] = false; $game_variables[131] = 8
       log("RESULT by hand (708): ch10_ogre=#{pf_choice(:ch10_ogre).inspect} S125=#{$game_switches[125]} CH10_STEP=8")
       # --- Gym 9
       c10_goto(283, 24, 10, 8)
-      ok, f = c10_walk(24, 9, :touch); c10_run(300, 5) { $game_map.map_id == 290 && c10_idle? }
+      ok, f = c10_walk(24, 8, :touch); c10_run(300, 5) { $game_map.map_id == 290 && c10_idle? }
       log("RESULT gym doors at 8: map=#{$game_map.map_id}")
       c10_fail("the gym's doors did not open at 8") if $game_map.map_id != 290
       ok, f = c10_walk(6, 13, :use); log("RESULT gym guide: ok=#{ok}")
@@ -282,7 +281,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
       log("RESULT herald: S126=#{$game_switches[126]} frames=#{f}")
       $game_variables[131] = 11
       log("RESULT by hand (682): CH10_STEP=11")
-      c10_goto(281, 7, 8, 8)
+      c10_goto(281, 12, 16, 8)
       c10_shot("ch10_night")
       f = c10_run(8000, 60) { $game_variables[131] >= 12 && $game_map.map_id == 281 && c10_idle? }
       stop

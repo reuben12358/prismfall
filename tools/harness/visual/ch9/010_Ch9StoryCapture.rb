@@ -52,7 +52,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch9story")
       self.auto = false
       stop
       log("done")
-      exit
+      exit!(1)                                       # a plain exit is caught and the engine waits out its timeout
     end
 
     def c9_goto(map, x, y, dir)
@@ -193,7 +193,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch9story")
       # the earlier chapters' keys (Core choices) the scenes branch on
       { :ch2_tamsin => :expose, :ch3_juno_talk => :told, :ch4_teo => :keep_secret, :ch5_lowlight_testimony => :mourner,
         :ch6_drillsite => :sanctuary, :ch6_kestrel_rumor => :warn, :ch7_ledger => :reassure, :ch8_caldera => :shutdown
-      }.each { |k, v| pf_choose(k, v) }
+      }.each { |k, v| Prismfall::Choices.make(k, v, false) }   # quietly: no map scene to show effects on yet
       $game_variables[102] = 9
       $game_variables[130] = 2                         # by hand: 660 (Larch, -> 1) and 672 (the cage, -> 2) are not built
       $game_map.setup(260)
@@ -238,7 +238,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch9story")
       c9_fail("K4 did not reach 5") if $game_variables[130] < 5
       # --- Gym 8, walked on the solver's routes
       c9_goto(260, 21, 37, 8)
-      ok, f = c9_walk(21, 36, :touch)
+      ok, f = c9_walk(21, 35, :touch)                  # past the chalk note's tile, into the door
       c9_run(300, 5) { $game_map.map_id == 270 && c9_idle? }
       log("RESULT pit door at CH9_STEP 5: map=#{$game_map.map_id}")
       c9_fail("the Pit's door did not open at 5") if $game_map.map_id != 270
@@ -279,7 +279,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch9story")
       c9_fail("The Vote did not reach 7") if $game_variables[130] < 7
       # --- by hand: 264 the Reliquary is not built (the Mourner, IR-1, S124, :ch9_teo_sable)
       $game_switches[124] = true; $game_variables[130] = 8
-      pf_choose(:ch9_teo_sable, (ENV["CH9_TEO"] || "save_teo").to_sym)
+      Prismfall::Choices.make(:ch9_teo_sable, (ENV["CH9_TEO"] || "save_teo").to_sym, false)
       $game_variables[130] = 9
       log("RESULT by hand (264): S124=#{$game_switches[124]} ch9_teo_sable=#{pf_choice(:ch9_teo_sable).inspect} CH9_STEP=9")
       # --- 263: "Mandate Jurisdiction" (9 -> 10) and "A Seat to Fill" (-> 11)
@@ -293,7 +293,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch9story")
           "quest=#{($PokemonGlobal.pf_quests[:eighteen_roads] rescue nil).inspect} frames=#{f}")
       c9_fail("Mandate / Seat did not reach 11") if $game_variables[130] < 11
       # --- 261: the night bulletin; sleep; Interlude II on 294
-      c9_goto(261, 7, 9, 8)
+      c9_goto(261, 12, 16, 8)
       f = c9_run(6000) { $game_map.map_id == 294 && c9_idle? }
       log("RESULT bulletin -> interlude: map=#{$game_map.map_id} V119=#{$game_variables[119]} name=#{$player.name} " \
           "party=#{$player.party.map { |p| p.species }.inspect} pos=#{$game_player.x},#{$game_player.y} frames=#{f}")

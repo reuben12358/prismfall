@@ -2107,6 +2107,21 @@ events:
     commands:
     - {script: 'pbMessage(_INTL("ACCORD BROADCAST — Verdance Market Terraces: Glasshouse Ward shutters opened for morning sun. Pilgrims bound for the Cathedral of
         the Evergreen please use the east terrace stair."))'}
+  - commands:
+    - 'GAZETTE: JUNO HALE CONFIRMED: PLATE ACCEPTS 15-YEAR-OLD'
+    - if: pf_choice(:ch10_succession_stance) == :accord
+      then: ['GAZETTE: NULL WITNESS BACKS SOVEREIGN']
+      else:
+      - if: pf_choice(:ch10_succession_stance) == :kingdoms
+        then: ['GAZETTE: NULL WITNESS: GIVE THEM TO THE CROWNS']
+        else:
+        - if: pf_choice(:ch10_succession_stance) == :nobody
+          then: ['GAZETTE: ''NOBODY'', SAYS THE NULL']
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 10]
+    story: ch10
 - type: event
   name: Wardens Circular Board
   at: [22, 14]
@@ -2115,6 +2130,15 @@ events:
     commands:
     - {script: 'pbMessage(_INTL("WARDENS'' CIRCULAR — Elowen Conservatory: Briar Hall and the Cathedral stand above the Market Terraces. Keep status cures ready from
         Verdance Mart before entering the Heartgarden."))'}
+  - commands: ['WARDEN CIRCULAR — GALE POST RELAY, WARDENS ONLY. (Somebody has left it on the public board.)', 'ODESSA: relay test. is this thing on. who''s still
+        talking to who after ironreach', 'DORIAN: *Enter, stage left, seventeen Wardens, not looking at each other.*', 'ILSA: Corvin, stop composing that. We can
+        all feel you composing it.', 'CORVIN: I wasn''t going to send it.', 'CORVIN: I''ve sent it.', 'CORVIN: Disregard.', 'BASTIAN: Re: Saltmere harvest supper
+        invitation (AF 299). Yes please.', 'ANJA: Toes.']
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 3]
+    story: ch10
 - type: event
   name: Guest Rest Bench
   at: [3, 10]
@@ -2156,39 +2180,6 @@ events:
     move: fixed
     commands: ['Apprentice: We dry fresh chamomile and pecha petals right beside the lily pond here — and Verdance Mart outside carries full League tonics!']
 - type: event
-  name: Wardens' Circular
-  pages:
-  - commands: ['WARDEN CIRCULAR — GALE POST RELAY, WARDENS ONLY. (Somebody has left it on the public board.)', 'ODESSA: relay test. is this thing on. who''s still
-        talking to who after ironreach', 'DORIAN: *Enter, stage left, seventeen Wardens, not looking at each other.*', 'ILSA: Corvin, stop composing that. We can
-        all feel you composing it.', 'CORVIN: I wasn''t going to send it.', 'CORVIN: I''ve sent it.', 'CORVIN: Disregard.', 'BASTIAN: Re: Saltmere harvest supper
-        invitation (AF 299). Yes please.', 'ANJA: Toes.']
-    trigger: action
-    move: fixed
-  at: [13, 3]
-  story: ch10
-- type: event
-  name: Gazette board
-  pages:
-  - commands: [The Gazette board is papered over with notices about the pollen.]
-    trigger: action
-    move: fixed
-  - commands:
-    - 'GAZETTE: JUNO HALE CONFIRMED: PLATE ACCEPTS 15-YEAR-OLD'
-    - if: pf_choice(:ch10_succession_stance) == :accord
-      then: ['GAZETTE: NULL WITNESS BACKS SOVEREIGN']
-      else:
-      - if: pf_choice(:ch10_succession_stance) == :kingdoms
-        then: ['GAZETTE: NULL WITNESS: GIVE THEM TO THE CROWNS']
-        else:
-        - if: pf_choice(:ch10_succession_stance) == :nobody
-          then: ['GAZETTE: ''NOBODY'', SAYS THE NULL']
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH10_STEP, 10]
-  at: [12, 7]
-  story: ch10
-- type: event
   name: Sleep (night)
   pages:
   - commands: []
@@ -2199,7 +2190,7 @@ events:
     - move:
         who: player
         route:
-        - {script: 'moveto(7, 4)'}
+        - {script: 'moveto(12, 7)'}
         - turn_up
         wait: true
     - {script: pfm_fade_in(16)}
@@ -2252,7 +2243,7 @@ events:
     cond:
       var: [STORY_ACT, 3]
     through: true
-  at: [6, 8]
+  at: [11, 16]
   story: ch10
 - type: event
   name: Mandate scanner arch 2
@@ -2267,7 +2258,7 @@ events:
     cond:
       var: [STORY_ACT, 3]
     through: true
-  at: [7, 8]
+  at: [12, 16]
   story: ch10
 - type: event
   name: Mandate scanner arch 3
@@ -2282,7 +2273,7 @@ events:
     cond:
       var: [STORY_ACT, 3]
     through: true
-  at: [8, 8]
+  at: [13, 16]
   story: ch10
 take_events:
 - template: pokecenter

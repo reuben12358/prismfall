@@ -782,7 +782,7 @@ KAITO_AFTER = [IF('$game_switches[343]', MARROWGATE[0]['then'],
 # ============================================================================================ 261 the bulletin, then sleep
 BULLETIN = [
     S('pfm_fade_out(0)'),
-    MV('player', to(7, 7, 'turn_up')),
+    MV('player', to(14, 3, 'turn_up')),                                              # under the Accord broadcast screen
     S('pfm_fade_in(20)'),
     S('pbSEPlay("PC access", 70, 80)'),                                                # every screen in the Center
     S('3.times { pfm_tone(-20, -16, 24, 30, 3); pfm_tone(-44, -36, -6, 40, 3) }'),
@@ -791,12 +791,12 @@ BULLETIN = [
     N('Gazette Reader', "In Lumen, Chairman Voss said Meridian \"will carry this responsibility with the seriousness it deserves\"."),
     N('Gazette Reader', "One unidentified member of the public was seen to enter the Bleed."),
     N('Gazette Reader', "Witnesses report they were unharmed."),
-    MV('player', ['through_on', 'down', 'left', 'left', 'through_off', 'turn_down']),  # the board by the door
+    S('pfm_fade_out(10)'), MV('player', to(15, 15, 'turn_up')), S('pfm_fade_in(10)'),   # the board by the door
     "GAZETTE: MOURNER IS GRASS WARDEN",
     by_choice('ch9_teo_sable', [('save_teo', ["GAZETTE: EBBMOUTH BOY PULLED FROM GLASS"]),
                                 ('chase_sable', ["GAZETTE: WARDEN'S BROTHER LOST IN IRONREACH GLASS"])]),
     "GAZETTE: HAMMER BOMBER STILL AT LARGE",
-    MV('player', ['through_on', 'up', 'right', 'right', 'right', 'up', 'up', 'through_off', 'turn_up']),   # to the counter
+    S('pfm_fade_out(10)'), MV('player', to(7, 7, 'turn_up')), S('pfm_fade_in(10)'),     # to the counter
     N('Nurse', "The one who walked in. That was you."),
     N('Nurse', "...Here. Your Pokémon are fine."),
     S('pbSEPlay("Anim/HealBell", 80, 100)\n$player.heal_party'), {'wait': 20},
@@ -892,7 +892,7 @@ STAIR = [IF('pfm?(:il2_tree) && pfm?(:il2_trev) && pfm?(:il2_shed)', [
     {'var': [STEP, 12]}, {'var': ['STORY_ACT', 3]}, {'var': ['STORY_CHAPTER', 10]},
     S('pf_chapter_card(10) if defined?(pf_chapter_card)'),
     MV('player', [{'opacity': 255}]),
-    {'transfer': {'map': 261, 'x': 7, 'y': 6, 'dir': 'down'}},                        # Chapter 10 opens there ("Morning")
+    {'transfer': {'map': 261, 'x': 5, 'y': 13, 'dir': 'down'}},                       # the guest bench; Chapter 10 opens there ("Morning")
     {'heal': 0},
     S('pfm_fade_in(40)')], [
     MV('player', ['dir_fix_on', 'backward', 'dir_fix_off']), N('Rowan', "Not yet.")])]

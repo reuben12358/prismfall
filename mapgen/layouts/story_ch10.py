@@ -66,7 +66,7 @@ def arch_events(cells):
 # ============================================================================================ 261 "Morning"
 MORNING = [
     S('pfm_fade_out(0)'),
-    MV('player', to(7, 6, 'turn_down')),
+    MV('player', to(5, 13, 'turn_down')),                                            # waking on the guest bench
     S('pfm_fade_in(30)'), {'wait': 20},                                              # morning; the Center is quiet
     S('pfm_face("Nell (morning)", :player)'),
     N('Nell', "You're awake."),
@@ -75,13 +75,13 @@ MORNING = [
     N('Nell', "She went up with the Sovereign's people in the night. In the Sovereign's own cage."),
     N('Nell', "She didn't want to go and she didn't want to stay."),
     N('Nell', "She left you this."),
-    MV('Nell (morning)', ['up', 'turn_up']), S('pbSEPlay("GUI storage pick up", 70, 110)'),
+    MV('Nell (morning)', ['turn_up', {'jump': [0, 0]}]), S('pbSEPlay("GUI storage pick up", 70, 110)'),
     '"\\PN — They\'re taking me to Verdance. The Sovereign says I have to be there when they open his letter. I don\'t know what letter. I don\'t know anything any more. Come the long way if you want. I\'d understand. I\'d come the long way. — J."',
     act('Nell (morning)', 'hop'),                                                    # holding up her chalk
     N('Nell', "She saved me."),
     N('Nell', "The roots came up and she had her arms round me and I couldn't see anything but flowers."),
     N('Nell', "Tell her I've got the neatest S in Ironreach and she can have it."),
-    MV('Nell (morning)', ['down', 'turn_up']),
+    MV('Nell (morning)', ['turn_up']),
     S('pfm_quest(:eighteen_roads, "Eighteen Roads", "Go to Verdance. Up the Root Road: the Tailings, the Rootdeep\'s Lift Road, then the Crown Road west.")'),
     {'selfswitch': ['A', True]}]
 
@@ -91,7 +91,7 @@ def events_261():
                   page([], cond=V(1))), 1, 0),
             at(ev('Nell (morning)', page([], through=True),
                   page([N('Nell', "Tell her I've got the neatest S in Ironreach and she can have it.")], 'NPC 06', 'up', cond=V9(12)),
-                  page([], cond=V(1), through=True)), 7, 8)] + arch_events([(6, 9), (7, 9), (8, 9)])
+                  page([], cond=V(1), through=True)), 5, 14)] + arch_events([(x, 16) for x in range(10, 15)])
 
 
 # ============================================================================================ 284 arrival (2 -> 3)
@@ -163,7 +163,7 @@ GAZETTE = ["GAZETTE: JUNO HALE CONFIRMED: PLATE ACCEPTS 15-YEAR-OLD",
                                                 ('kingdoms', ["GAZETTE: NULL WITNESS: GIVE THEM TO THE CROWNS"]),
                                                 ('nobody', ["GAZETTE: 'NOBODY', SAYS THE NULL"])])]
 SLEEP_281 = [   # "autorun on sleeping at 281 with V131 == 11": the night in the Heartgarden
-    S('pfm_fade_out(0)'), MV('player', to(7, 4, 'turn_up')), S('pfm_fade_in(16)'),
+    S('pfm_fade_out(0)'), MV('player', to(12, 7, 'turn_up')), S('pfm_fade_in(16)'),
     N('Nurse', "You look done in. There's a cot in the back. Go on."),
     S('pfm_fade_out(40)'), {'wait': 20},
     S('pfm_set(:ch10_night)'),
@@ -172,11 +172,15 @@ SLEEP_281 = [   # "autorun on sleeping at 281 with V131 == 11": the night in the
 
 
 def events_281():
-    return ([at(ev("Wardens' Circular", page(CIRCULAR)), 13, 3),
-             at(ev('Gazette board', page(["The Gazette board is papered over with notices about the pollen."]),
-                   page(GAZETTE, cond=V(10))), 12, 7),
-             at(ev('Sleep (night)', page([]), page(SLEEP_281, cond=V(11), trigger='autorun'), page([], cond={'self': 'A'}),
-                   page([], cond=V(12))), 0, 0)] + arch_events([(6, 8), (7, 8), (8, 8)]))
+    return ([at(ev('Sleep (night)', page([]), page(SLEEP_281, cond=V(11), trigger='autorun'), page([], cond={'self': 'A'}),
+                   page([], cond=V(12))), 0, 0)] + arch_events([(x, 16) for x in range(11, 14)]))
+
+
+def pages_281():
+    """Gemini's Center has a Wardens' Circular board and an Accord broadcast screen: the script's post one goes on the
+    board, the Gazette's headlines (10+) on the screen"""
+    return {'Wardens Circular Board': [page(CIRCULAR, cond=V(3))],
+            'Accord Broadcast Screen': [page(GAZETTE, cond=V(10))]}
 
 
 # ============================================================================================ 283 the Glasshouse Ward
@@ -416,7 +420,7 @@ NIGHT = [
     S('pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the tenth badge in Rimeholt, up the Hart Road through the Hoarwood into Isenmar. Juno wants to come.")'),
     MV('player', [{'opacity': 255}]),
     {'selfswitch': ['A', False]},
-    {'transfer': {'map': 281, 'x': 7, 'y': 4, 'dir': 'down'}},
+    {'transfer': {'map': 281, 'x': 3, 'y': 11, 'dir': 'up'}},                         # morning, on the guest bench
     {'heal': 0},
     S('pfm_fade_in(40)')]
 
@@ -497,7 +501,7 @@ def main():
         look = (e['pages'][0].get('graphic') or {}) if e.get('type') == 'event' else {'sprite': e.get('sprite', 'NPC 05'), 'dir': e.get('dir', 'down')}
         mv = (e['pages'][0].get('move') if e.get('type') == 'event' else e.get('move')) or 'fixed'
         print('map 280: %s (%d)' % (name, SL.set_pages(f280, 280, name, [page(cmds, look.get('sprite', 'NPC 05'), look.get('dir', 'down'), move=mv)], TAG)))
-    print('map 281: %d events' % SL.patch(f281, 281, events_281(), None, TAG))
+    print('map 281: %d events' % SL.patch(f281, 281, events_281(), pages_281(), TAG))
     print('map 283: %d events' % SL.patch(f283, 283, events_283(), None, TAG))
     g290 = spec_events(f290, 290)
     guide = gem_page(g290, 'Gym Guide'); guide['commands'] = GUIDE
