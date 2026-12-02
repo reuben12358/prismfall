@@ -1245,13 +1245,13 @@ def build_461():
     PCK._put_rug(L, 'nordic', 2, 8, 6, 12, z=1, mask=floor)
     PCK._put_rug(L, PCK.BROWN_WOVEN_RUG, 14, 7, 19, 11, z=1, mask=floor)
 
-    # Vaulted Timber Back Wall: Crimson Alpine Windows, Gold Dragon Banners, Timber Pilasters & Media Wall!
+    # Vaulted Timber Back Wall: Matched Gold Dragon Banners, Crimson Alpine Windows, Timber Pilasters & Media Wall!
+    PCK._put_grid_force(L, PCK.BANNER_GOLD_L, 1, 1, z_rows=(1, 1))
     PCK._put_grid_force(L, PCK.HOTEL_RED_WIN, 2, 1, z_rows=(1, 1))
     PCK._put_grid_force(L, PCK.TAPESTRY_GOLD, 4, 1, z_rows=(1, 1))
     PCK._put_grid_force(L, PCK.PILASTER_TIMBER, c_x0 - 1, 1, z_rows=(1, 1))
-    PCK._put_grid_force(L, PCK.BANNER_GOLD_L, c_x0, 1, z_rows=(1, 1))
-    PCK._put_grid_force(L, PCK.BANNER_GOLD_R, c_x1, 1, z_rows=(1, 1))
     PCK._put_grid_force(L, PCK.PILASTER_TIMBER, c_x1 + 1, 1, z_rows=(1, 1))
+    PCK._put_grid_force(L, PCK.BANNER_GOLD_R, 17, 1, z_rows=(1, 1))
     PCK._place_wall_media(L, anc, cfg)
 
     # Center-North Recessed Volcanic-Slate Healing Sanctuary (x=7..13, y=5, verified spotless 0x8f!)

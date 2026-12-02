@@ -1377,7 +1377,7 @@ def build_481():
     cfg = dict(PCK.THEMES['lucent'])
     cfg['counter'] = 'royal_rose'
     cfg['runner_rug'] = PCK.HOTEL_CRIMSON_RUG
-    cfg['lounge_rug'] = PCK.CREAM_MEDALLION_RUG
+    cfg['lounge_rug'] = PCK.SILVER_DIAMOND_CARPET
 
     # Sculpted 25x18 Imperial Cathedral-Hall Silhouette (outer corner chamfers outside 512x384 arrival viewport -> 0px void!)
     chamfers = ((1, 15, 2, 15), (22, 15, 23, 15))
@@ -1391,12 +1391,12 @@ def build_481():
     PCK._put_9slice(L, PCK.CLEAN_WHITE_MARBLE, cx - 2, vy, cx + 2, vy, z=0, mask=floor)
     PCK._put_9slice(L, PCK.CLEAN_WHITE_MARBLE, cx - 1, ey, cx + 1, ey, z=0, mask=floor)
 
-    # Royal Crimson-and-Gold Imperial Runner + Cream Medallion Wing Rugs (ZERO yellow Poké Ball floor stickers!)
+    # Royal Crimson-and-Gold Imperial Runner + Refined Silver-Slate Diamond Wing Carpets (ZERO Gen-3 yellow borders!)
     PCK._put_rug(L, PCK.HOTEL_CRIMSON_RUG, cx - 1, 8, cx + 1, ey, z=1, mask=floor)
-    PCK._put_rug(L, PCK.CREAM_MEDALLION_RUG, 2, 9, 6, 13, z=1, mask=floor)
-    PCK._put_rug(L, PCK.CREAM_MEDALLION_RUG, 18, 9, 22, 13, z=1, mask=floor)
+    PCK._put_rug(L, PCK.SILVER_DIAMOND_CARPET, 2, 9, 6, 13, z=1, mask=floor)
+    PCK._put_rug(L, PCK.SILVER_DIAMOND_CARPET, 18, 9, 22, 13, z=1, mask=floor)
 
-    # Grand Vaulted Clerestory Back Wall: Arch Windows, Gold Imperial Banners, Stone Pilasters & Wall Media
+    # Grand Vaulted Clerestory Back Wall: Arch Windows, Identical Gold Imperial Banners, Stone Pilasters & Wall Media
     PCK._put_grid_force(L, PCK.ARCH_WIN_BLUE, 2, 1, z_rows=(1, 1))
     PCK._put_grid_force(L, PCK.BANNER_GOLD_L, 5, 1, z_rows=(1, 1))
     PCK._put_grid_force(L, PCK.TAPESTRY_GOLD, 6, 1, z_rows=(1, 1))
@@ -1407,7 +1407,7 @@ def build_481():
     PCK._put_grid_force(L, PCK.BANNER_GOLD_R, 23, 1, z_rows=(1, 1))
     PCK._place_wall_media(L, anc, cfg)
 
-    # Center-North Spotless Royal-Sapphire & Crimson-Rose Imperial Healing Counter (x=9..15, y=5, verified 0x8f!)
+    # Center-North Spotless Royal-Sapphire & Crimson-Rose Imperial Healing Counter (x=9..15, y=5, anchored into y=2!)
     counter_cells = []
     shadow_casters = []
     PCK._paint_healing_sanctuary(L, ts34, anc, 'royal_rose', counter_cells, shadow_casters,
@@ -1418,19 +1418,21 @@ def build_481():
     # West Wing — Sovereign Reflection Salon: Grand Piano, Bookcases, Bust, Royal Sofa & Tea Table!
     PCK._put_grid_force(L, PCK.GRAND_PIANO, 2, 4, z_rows=(2, 1, 1))
     PCK._put_grid_force(L, PCK.MAHOGANY_BOOKCASE, 5, 3, z_rows=(2, 1, 1))
-    PCK._put_pair_prop(L, PCK.MARBLE_URN, 1, 5)
+    PCK._put_pair_prop(L, PCK.SILVER_CHALICE_LAMP, 1, 5)
     PCK._put_pair_prop(L, PCK.PLANTS['palm'], 1, 9)
     rb0, rb1 = anc['rest_bench']
+    PCK._fill_rug_under(L, PCK.SILVER_DIAMOND_CARPET[1][1], rb0[0], rb0[1] - 1, 3, 2)
     PCK._put_sofa_solid(L, ts34, PCK.SOFA_GREY, rb0[0], rb0[1])
-    PCK._put_coffee_table(L, 3, 13, props=[(0, 0, 4557), (1, 0, 4541)])
+    PCK._put_coffee_table(L, 3, 13, rug_fill_tile=PCK.SILVER_DIAMOND_CARPET[1][1], props=[(0, 0, 4557), (1, 0, 4541)])
     PCK._put_pair_prop(L, PCK.MARBLE_BUST, 1, 13)
     shadow_casters.extend([('top', x, 7) for x in (2, 3, 4)])
 
     # East Wing — Delegation Conservatory Lounge: Octagonal Marble Fountain (3x3), World Globe, Chart Table, Circular Easel!
     PCK._put_grid_force(L, PCK.FOUNTAIN_3X3, 19, 6, z_rows=(2, 1, 1))
+    PCK._fill_rug_under(L, PCK.SILVER_DIAMOND_CARPET[1][1], 19, 11, 3, 2)
     PCK._put_grid_force(L, PCK.CHART_TABLE, 19, 11, z_rows=(2, 1))
     PCK._put_pair_prop(L, PCK.WORLD_GLOBE, 23, 5)
-    PCK._put_pair_prop(L, PCK.MARBLE_URN, 23, 9)
+    PCK._put_pair_prop(L, PCK.CRIMSON_LAMP, 23, 9)
     PCK._put_pair_prop(L, PCK.PLANTS['ficus'], 23, 12)
     PCK._put_pair_prop(L, PCK.BRASS_LAMP, 22, 14)
     bx, by = anc['board']

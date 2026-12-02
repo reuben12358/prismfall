@@ -809,13 +809,13 @@ tiles:
 - tile: 673
   at: [2, 10]
   layer: 0
-- tile: 673
+- tile: 7761
   at: [3, 10]
   layer: 0
-- tile: 673
+- tile: 7761
   at: [4, 10]
   layer: 0
-- tile: 673
+- tile: 7761
   at: [5, 10]
   layer: 0
 - tile: 673
@@ -884,13 +884,13 @@ tiles:
 - tile: 673
   at: [2, 11]
   layer: 0
-- tile: 673
+- tile: 7761
   at: [3, 11]
   layer: 0
-- tile: 673
+- tile: 7761
   at: [4, 11]
   layer: 0
-- tile: 673
+- tile: 7761
   at: [5, 11]
   layer: 0
 - tile: 673
@@ -932,13 +932,13 @@ tiles:
 - tile: 673
   at: [18, 11]
   layer: 0
-- tile: 673
+- tile: 7761
   at: [19, 11]
   layer: 0
-- tile: 673
+- tile: 7761
   at: [20, 11]
   layer: 0
-- tile: 673
+- tile: 7761
   at: [21, 11]
   layer: 0
 - tile: 673
@@ -1007,13 +1007,13 @@ tiles:
 - tile: 673
   at: [18, 12]
   layer: 0
-- tile: 673
+- tile: 7761
   at: [19, 12]
   layer: 0
-- tile: 673
+- tile: 7761
   at: [20, 12]
   layer: 0
-- tile: 673
+- tile: 7761
   at: [21, 12]
   layer: 0
 - tile: 673
@@ -1034,10 +1034,10 @@ tiles:
 - tile: 673
   at: [2, 13]
   layer: 0
-- tile: 673
+- tile: 7761
   at: [3, 13]
   layer: 0
-- tile: 673
+- tile: 7761
   at: [4, 13]
   layer: 0
 - tile: 673
@@ -1109,10 +1109,10 @@ tiles:
 - tile: 673
   at: [2, 14]
   layer: 0
-- tile: 673
+- tile: 7761
   at: [3, 14]
   layer: 0
-- tile: 673
+- tile: 7761
   at: [4, 14]
   layer: 0
 - tile: 673
@@ -1433,7 +1433,7 @@ tiles:
 - tile: 2087
   at: [14, 1]
   layer: 1
-- tile: 5197
+- tile: 5195
   at: [16, 1]
   layer: 1
 - tile: 2704
@@ -1448,7 +1448,7 @@ tiles:
 - tile: 4731
   at: [22, 1]
   layer: 1
-- tile: 5198
+- tile: 5196
   at: [23, 1]
   layer: 1
 - tile: 2094
@@ -1469,6 +1469,9 @@ tiles:
 - tile: 5203
   at: [8, 2]
   layer: 1
+- tile: 5832
+  at: [9, 2]
+  layer: 1
 - tile: 2094
   at: [10, 2]
   layer: 1
@@ -1481,7 +1484,10 @@ tiles:
 - tile: 2095
   at: [14, 2]
   layer: 1
-- tile: 5205
+- tile: 5835
+  at: [15, 2]
+  layer: 1
+- tile: 5203
   at: [16, 2]
   layer: 1
 - tile: 2712
@@ -1496,7 +1502,7 @@ tiles:
 - tile: 4739
   at: [22, 2]
   layer: 1
-- tile: 5206
+- tile: 5204
   at: [23, 2]
   layer: 1
 - tile: 5710
@@ -1514,7 +1520,7 @@ tiles:
 - tile: 5709
   at: [8, 3]
   layer: 1
-- tile: 5859
+- tile: 5836
   at: [9, 3]
   layer: 1
 - tile: 6035
@@ -1529,7 +1535,10 @@ tiles:
 - tile: 5709
   at: [13, 3]
   layer: 1
-- tile: 5861
+- tile: 5709
+  at: [14, 3]
+  layer: 1
+- tile: 5836
   at: [15, 3]
   layer: 1
 - tile: 5855
@@ -1574,13 +1583,13 @@ tiles:
 - tile: 6044
   at: [11, 4]
   layer: 1
-- tile: 8272
+- tile: 3391
   at: [14, 4]
   layer: 1
 - tile: 7235
   at: [15, 4]
   layer: 1
-- tile: 8272
+- tile: 2253
   at: [1, 5]
   layer: 1
 - tile: 7352
@@ -1706,19 +1715,19 @@ tiles:
 - tile: 7882
   at: [1, 9]
   layer: 1
-- tile: 960
+- tile: 7752
   at: [2, 9]
   layer: 1
-- tile: 961
+- tile: 7753
   at: [3, 9]
   layer: 1
-- tile: 961
+- tile: 7753
   at: [4, 9]
   layer: 1
-- tile: 961
+- tile: 7753
   at: [5, 9]
   layer: 1
-- tile: 962
+- tile: 7754
   at: [6, 9]
   layer: 1
 - tile: 7180
@@ -1730,40 +1739,40 @@ tiles:
 - tile: 7182
   at: [13, 9]
   layer: 1
-- tile: 960
+- tile: 7752
   at: [18, 9]
   layer: 1
-- tile: 961
+- tile: 7753
   at: [19, 9]
   layer: 1
-- tile: 961
+- tile: 7753
   at: [20, 9]
   layer: 1
-- tile: 961
+- tile: 7753
   at: [21, 9]
   layer: 1
-- tile: 962
+- tile: 7754
   at: [22, 9]
   layer: 1
-- tile: 8272
+- tile: 2252
   at: [23, 9]
   layer: 1
 - tile: 5716
   at: [1, 10]
   layer: 1
-- tile: 968
+- tile: 7760
   at: [2, 10]
   layer: 1
-- tile: 969
+- tile: 7761
   at: [3, 10]
   layer: 1
-- tile: 969
+- tile: 7761
   at: [4, 10]
   layer: 1
-- tile: 969
+- tile: 7761
   at: [5, 10]
   layer: 1
-- tile: 970
+- tile: 7762
   at: [6, 10]
   layer: 1
 - tile: 7180
@@ -1775,25 +1784,25 @@ tiles:
 - tile: 7182
   at: [13, 10]
   layer: 1
-- tile: 968
+- tile: 7760
   at: [18, 10]
   layer: 1
-- tile: 969
+- tile: 7761
   at: [19, 10]
   layer: 1
-- tile: 969
+- tile: 7761
   at: [20, 10]
   layer: 1
-- tile: 969
+- tile: 7761
   at: [21, 10]
   layer: 1
-- tile: 970
+- tile: 7762
   at: [22, 10]
   layer: 1
 - tile: 5716
   at: [1, 11]
   layer: 1
-- tile: 968
+- tile: 7760
   at: [2, 11]
   layer: 1
 - tile: 6032
@@ -1805,7 +1814,7 @@ tiles:
 - tile: 6034
   at: [5, 11]
   layer: 1
-- tile: 970
+- tile: 7762
   at: [6, 11]
   layer: 1
 - tile: 7180
@@ -1817,34 +1826,34 @@ tiles:
 - tile: 7182
   at: [13, 11]
   layer: 1
-- tile: 968
+- tile: 7760
   at: [18, 11]
   layer: 1
-- tile: 969
+- tile: 7761
   at: [19, 11]
   layer: 1
-- tile: 969
+- tile: 7761
   at: [20, 11]
   layer: 1
-- tile: 969
+- tile: 7761
   at: [21, 11]
   layer: 1
-- tile: 970
+- tile: 7762
   at: [22, 11]
   layer: 1
-- tile: 968
+- tile: 7760
   at: [2, 12]
   layer: 1
-- tile: 969
+- tile: 7761
   at: [3, 12]
   layer: 1
-- tile: 969
+- tile: 7761
   at: [4, 12]
   layer: 1
-- tile: 969
+- tile: 7761
   at: [5, 12]
   layer: 1
-- tile: 970
+- tile: 7762
   at: [6, 12]
   layer: 1
 - tile: 7180
@@ -1856,7 +1865,7 @@ tiles:
 - tile: 7182
   at: [13, 12]
   layer: 1
-- tile: 968
+- tile: 7760
   at: [18, 12]
   layer: 1
 - tile: 7001
@@ -1868,7 +1877,7 @@ tiles:
 - tile: 7003
   at: [21, 12]
   layer: 1
-- tile: 970
+- tile: 7762
   at: [22, 12]
   layer: 1
 - tile: 7134
@@ -1877,7 +1886,7 @@ tiles:
 - tile: 3384
   at: [1, 13]
   layer: 1
-- tile: 976
+- tile: 7768
   at: [2, 13]
   layer: 1
 - tile: 3466
@@ -1886,10 +1895,10 @@ tiles:
 - tile: 3467
   at: [4, 13]
   layer: 1
-- tile: 977
+- tile: 7769
   at: [5, 13]
   layer: 1
-- tile: 978
+- tile: 7770
   at: [6, 13]
   layer: 1
 - tile: 7180
@@ -1904,19 +1913,19 @@ tiles:
 - tile: 3313
   at: [17, 13]
   layer: 1
-- tile: 976
+- tile: 7768
   at: [18, 13]
   layer: 1
-- tile: 977
+- tile: 7769
   at: [19, 13]
   layer: 1
-- tile: 977
+- tile: 7769
   at: [20, 13]
   layer: 1
-- tile: 977
+- tile: 7769
   at: [21, 13]
   layer: 1
-- tile: 978
+- tile: 7770
   at: [22, 13]
   layer: 1
 - tile: 5716
@@ -2036,10 +2045,7 @@ tiles:
 - tile: 4652
   at: [7, 3]
   layer: 2
-- tile: 8264
-  at: [14, 3]
-  layer: 2
-- tile: 8264
+- tile: 2245
   at: [1, 4]
   layer: 2
 - tile: 7344
@@ -2072,7 +2078,7 @@ tiles:
 - tile: 7874
   at: [1, 8]
   layer: 2
-- tile: 8264
+- tile: 2244
   at: [23, 8]
   layer: 2
 - tile: 6024

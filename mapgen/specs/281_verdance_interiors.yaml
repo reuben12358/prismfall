@@ -1420,26 +1420,20 @@ tiles:
 - tile: 5548
   at: [8, 1]
   layer: 1
-- tile: 4216
-  at: [9, 1]
-  layer: 1
-- tile: 4217
+- tile: 2057
   at: [10, 1]
   layer: 1
-- tile: 4218
+- tile: 2058
   at: [11, 1]
   layer: 1
 - tile: 2028
   at: [12, 1]
   layer: 1
-- tile: 4219
+- tile: 2057
   at: [13, 1]
   layer: 1
-- tile: 4220
+- tile: 2058
   at: [14, 1]
-  layer: 1
-- tile: 4221
-  at: [15, 1]
   layer: 1
 - tile: 5548
   at: [16, 1]
@@ -1477,22 +1471,22 @@ tiles:
 - tile: 5556
   at: [8, 2]
   layer: 1
-- tile: 4224
+- tile: 3483
   at: [9, 2]
   layer: 1
-- tile: 4225
+- tile: 2065
   at: [10, 2]
   layer: 1
-- tile: 4226
+- tile: 2066
   at: [11, 2]
   layer: 1
-- tile: 4227
+- tile: 2065
   at: [13, 2]
   layer: 1
-- tile: 4228
+- tile: 2066
   at: [14, 2]
   layer: 1
-- tile: 4229
+- tile: 3487
   at: [15, 2]
   layer: 1
 - tile: 5556
@@ -1534,7 +1528,7 @@ tiles:
 - tile: 5709
   at: [8, 3]
   layer: 1
-- tile: 3391
+- tile: 3476
   at: [9, 3]
   layer: 1
 - tile: 5709
@@ -1546,7 +1540,7 @@ tiles:
 - tile: 5709
   at: [14, 3]
   layer: 1
-- tile: 3391
+- tile: 3478
   at: [15, 3]
   layer: 1
 - tile: 5710
@@ -1573,7 +1567,7 @@ tiles:
 - tile: 5716
   at: [1, 4]
   layer: 1
-- tile: 5439
+- tile: 3476
   at: [9, 4]
   layer: 1
 - tile: 6035
@@ -1582,7 +1576,7 @@ tiles:
 - tile: 6036
   at: [11, 4]
   layer: 1
-- tile: 5439
+- tile: 3478
   at: [15, 4]
   layer: 1
 - tile: 5716
@@ -1609,7 +1603,7 @@ tiles:
 - tile: 6307
   at: [6, 5]
   layer: 1
-- tile: 7134
+- tile: 3476
   at: [9, 5]
   layer: 1
 - tile: 6043
@@ -1621,14 +1615,20 @@ tiles:
 - tile: 3391
   at: [14, 5]
   layer: 1
-- tile: 7134
+- tile: 3478
   at: [15, 5]
+  layer: 1
+- tile: 5716
+  at: [16, 5]
   layer: 1
 - tile: 8579
   at: [21, 5]
   layer: 1
 - tile: 8580
   at: [22, 5]
+  layer: 1
+- tile: 4307
+  at: [23, 5]
   layer: 1
 - tile: 5716
   at: [1, 6]
@@ -1647,9 +1647,6 @@ tiles:
   layer: 1
 - tile: 6315
   at: [6, 6]
-  layer: 1
-- tile: 7134
-  at: [8, 6]
   layer: 1
 - tile: 4309
   at: [9, 6]
@@ -1672,7 +1669,7 @@ tiles:
 - tile: 4311
   at: [15, 6]
   layer: 1
-- tile: 7134
+- tile: 5716
   at: [16, 6]
   layer: 1
 - tile: 5716
@@ -1729,13 +1726,13 @@ tiles:
 - tile: 6227
   at: [21, 8]
   layer: 1
-- tile: 960
+- tile: 789
   at: [11, 9]
   layer: 1
-- tile: 961
+- tile: 790
   at: [12, 9]
   layer: 1
-- tile: 962
+- tile: 791
   at: [13, 9]
   layer: 1
 - tile: 6232
@@ -1762,13 +1759,13 @@ tiles:
 - tile: 7885
   at: [5, 10]
   layer: 1
-- tile: 968
+- tile: 797
   at: [11, 10]
   layer: 1
-- tile: 969
+- tile: 798
   at: [12, 10]
   layer: 1
-- tile: 970
+- tile: 799
   at: [13, 10]
   layer: 1
 - tile: 6240
@@ -1789,13 +1786,13 @@ tiles:
 - tile: 5716
   at: [1, 11]
   layer: 1
-- tile: 968
+- tile: 797
   at: [11, 11]
   layer: 1
-- tile: 969
+- tile: 798
   at: [12, 11]
   layer: 1
-- tile: 970
+- tile: 799
   at: [13, 11]
   layer: 1
 - tile: 3466
@@ -1804,13 +1801,13 @@ tiles:
 - tile: 3467
   at: [4, 12]
   layer: 1
-- tile: 968
+- tile: 797
   at: [11, 12]
   layer: 1
-- tile: 969
+- tile: 798
   at: [12, 12]
   layer: 1
-- tile: 970
+- tile: 799
   at: [13, 12]
   layer: 1
 - tile: 5423
@@ -1822,13 +1819,16 @@ tiles:
 - tile: 3475
   at: [4, 13]
   layer: 1
-- tile: 968
+- tile: 4307
+  at: [7, 13]
+  layer: 1
+- tile: 797
   at: [11, 13]
   layer: 1
-- tile: 969
+- tile: 798
   at: [12, 13]
   layer: 1
-- tile: 970
+- tile: 799
   at: [13, 13]
   layer: 1
 - tile: 2255
@@ -1849,13 +1849,13 @@ tiles:
 - tile: 5716
   at: [1, 14]
   layer: 1
-- tile: 968
+- tile: 797
   at: [11, 14]
   layer: 1
-- tile: 969
+- tile: 798
   at: [12, 14]
   layer: 1
-- tile: 970
+- tile: 799
   at: [13, 14]
   layer: 1
 - tile: 5454
@@ -1879,13 +1879,13 @@ tiles:
 - tile: 5716
   at: [2, 15]
   layer: 1
-- tile: 968
+- tile: 797
   at: [11, 15]
   layer: 1
-- tile: 969
+- tile: 798
   at: [12, 15]
   layer: 1
-- tile: 970
+- tile: 799
   at: [13, 15]
   layer: 1
 - tile: 1641
@@ -1912,13 +1912,13 @@ tiles:
 - tile: 3391
   at: [10, 16]
   layer: 1
-- tile: 968
+- tile: 797
   at: [11, 16]
   layer: 1
-- tile: 969
+- tile: 798
   at: [12, 16]
   layer: 1
-- tile: 970
+- tile: 799
   at: [13, 16]
   layer: 1
 - tile: 3391
@@ -1945,26 +1945,20 @@ tiles:
 - tile: 1641
   at: [22, 16]
   layer: 1
-- tile: 976
+- tile: 805
   at: [11, 17]
   layer: 1
-- tile: 977
+- tile: 806
   at: [12, 17]
   layer: 1
-- tile: 978
+- tile: 807
   at: [13, 17]
   layer: 1
-- tile: 5431
-  at: [9, 3]
-  layer: 2
 - tile: 6027
   at: [10, 3]
   layer: 2
 - tile: 6028
   at: [11, 3]
-  layer: 2
-- tile: 5431
-  at: [15, 3]
   layer: 2
 - tile: 5847
   at: [17, 3]
@@ -1978,23 +1972,14 @@ tiles:
 - tile: 7898
   at: [4, 4]
   layer: 2
-- tile: 7126
-  at: [9, 4]
-  layer: 2
-- tile: 7126
-  at: [15, 4]
-  layer: 2
 - tile: 8571
   at: [21, 4]
   layer: 2
 - tile: 8572
   at: [22, 4]
   layer: 2
-- tile: 7126
-  at: [8, 5]
-  layer: 2
-- tile: 7126
-  at: [16, 5]
+- tile: 4299
+  at: [23, 4]
   layer: 2
 - tile: 4058
   at: [22, 6]
@@ -2071,6 +2056,9 @@ tiles:
 - tile: 4541
   at: [4, 12]
   layer: 2
+- tile: 4299
+  at: [7, 12]
+  layer: 2
 - tile: 2247
   at: [16, 12]
   layer: 2
@@ -2107,21 +2095,6 @@ events:
     commands:
     - {script: 'pbMessage(_INTL("ACCORD BROADCAST — Verdance Market Terraces: Glasshouse Ward shutters opened for morning sun. Pilgrims bound for the Cathedral of
         the Evergreen please use the east terrace stair."))'}
-  - commands:
-    - 'GAZETTE: JUNO HALE CONFIRMED: PLATE ACCEPTS 15-YEAR-OLD'
-    - if: pf_choice(:ch10_succession_stance) == :accord
-      then: ['GAZETTE: NULL WITNESS BACKS SOVEREIGN']
-      else:
-      - if: pf_choice(:ch10_succession_stance) == :kingdoms
-        then: ['GAZETTE: NULL WITNESS: GIVE THEM TO THE CROWNS']
-        else:
-        - if: pf_choice(:ch10_succession_stance) == :nobody
-          then: ['GAZETTE: ''NOBODY'', SAYS THE NULL']
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH10_STEP, 10]
-    story: ch10
 - type: event
   name: Wardens Circular Board
   at: [22, 14]
@@ -2130,15 +2103,6 @@ events:
     commands:
     - {script: 'pbMessage(_INTL("WARDENS'' CIRCULAR — Elowen Conservatory: Briar Hall and the Cathedral stand above the Market Terraces. Keep status cures ready from
         Verdance Mart before entering the Heartgarden."))'}
-  - commands: ['WARDEN CIRCULAR — GALE POST RELAY, WARDENS ONLY. (Somebody has left it on the public board.)', 'ODESSA: relay test. is this thing on. who''s still
-        talking to who after ironreach', 'DORIAN: *Enter, stage left, seventeen Wardens, not looking at each other.*', 'ILSA: Corvin, stop composing that. We can
-        all feel you composing it.', 'CORVIN: I wasn''t going to send it.', 'CORVIN: I''ve sent it.', 'CORVIN: Disregard.', 'BASTIAN: Re: Saltmere harvest supper
-        invitation (AF 299). Yes please.', 'ANJA: Toes.']
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH10_STEP, 3]
-    story: ch10
 - type: event
   name: Guest Rest Bench
   at: [3, 10]
@@ -2179,102 +2143,6 @@ events:
     trigger: action
     move: fixed
     commands: ['Apprentice: We dry fresh chamomile and pecha petals right beside the lily pond here — and Verdance Mart outside carries full League tonics!']
-- type: event
-  name: Sleep (night)
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-  - commands:
-    - {script: pfm_fade_out(0)}
-    - move:
-        who: player
-        route:
-        - {script: 'moveto(12, 7)'}
-        - turn_up
-        wait: true
-    - {script: pfm_fade_in(16)}
-    - 'Nurse: You look done in. There''s a cot in the back. Go on.'
-    - {script: pfm_fade_out(40)}
-    - {wait: 20}
-    - {script: 'pfm_set(:ch10_night)'}
-    - selfswitch: [A, true]
-    - transfer: {map: 294, x: 11, y: 8, dir: up}
-    trigger: autorun
-    move: fixed
-    cond:
-      var: [CH10_STEP, 11]
-  - commands: []
-    trigger: action
-    move: fixed
-    cond: {self: A}
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH10_STEP, 12]
-  at: [0, 0]
-  story: ch10
-- type: event
-  name: Mandate scanner arch 1
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  - commands: &id001
-    - {script: 'pbSEPlay("Mining ping", 60, 130)
-
-        pbWait(0.12)
-
-        pbSEPlay("Mining ping", 60, 110)'}
-    - if: '!pfm?(:pc_arch)'
-      then:
-      - if: pf_choice(:pro_fellowship) == :accept
-        then: ['◆ FELLOWSHIP PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you''re safe.']
-        else: ['◆ PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you''re safe.']
-      - 'Nurse: They put them in every Center last week. Under the Mandate.'
-      - 'Nurse: It''s very polite. It says hello to everyone by name.'
-      - 'Nurse: It says hello to me by name.'
-      - '\pfe[dots]Nurse: I''ve never told it my name.'
-      - {script: 'pfm_set(:pc_arch)'}
-    trigger: touch
-    move: fixed
-    cond:
-      var: [STORY_ACT, 3]
-    through: true
-  at: [11, 16]
-  story: ch10
-- type: event
-  name: Mandate scanner arch 2
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  - commands: *id001
-    trigger: touch
-    move: fixed
-    cond:
-      var: [STORY_ACT, 3]
-    through: true
-  at: [12, 16]
-  story: ch10
-- type: event
-  name: Mandate scanner arch 3
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  - commands: *id001
-    trigger: touch
-    move: fixed
-    cond:
-      var: [STORY_ACT, 3]
-    through: true
-  at: [13, 16]
-  story: ch10
 take_events:
 - template: pokecenter
   name: Nurse

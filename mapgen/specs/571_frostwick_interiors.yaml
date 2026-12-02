@@ -951,19 +951,19 @@ tiles:
 - tile: 1454
   at: [7, 14]
   layer: 0
-- tile: 1048
+- tile: 616
   at: [8, 14]
   layer: 0
-- tile: 1049
+- tile: 617
   at: [9, 14]
   layer: 0
-- tile: 1049
+- tile: 617
   at: [10, 14]
   layer: 0
-- tile: 1049
+- tile: 617
   at: [11, 14]
   layer: 0
-- tile: 1050
+- tile: 618
   at: [12, 14]
   layer: 0
 - tile: 1455
@@ -1017,13 +1017,13 @@ tiles:
 - tile: 1454
   at: [8, 15]
   layer: 0
-- tile: 1048
+- tile: 616
   at: [9, 15]
   layer: 0
-- tile: 1049
+- tile: 617
   at: [10, 15]
   layer: 0
-- tile: 1050
+- tile: 618
   at: [11, 15]
   layer: 0
 - tile: 1455
@@ -1069,13 +1069,19 @@ tiles:
   at: [6, 1]
   layer: 1
 - tile: 5531
-  at: [11, 1]
+  at: [7, 1]
   layer: 1
 - tile: 5532
-  at: [12, 1]
+  at: [8, 1]
   layer: 1
 - tile: 2028
   at: [14, 1]
+  layer: 1
+- tile: 3369
+  at: [15, 1]
+  layer: 1
+- tile: 3370
+  at: [16, 1]
   layer: 1
 - tile: 5544
   at: [19, 1]
@@ -1096,10 +1102,22 @@ tiles:
   at: [6, 2]
   layer: 1
 - tile: 5539
-  at: [11, 2]
+  at: [7, 2]
   layer: 1
 - tile: 5540
-  at: [12, 2]
+  at: [8, 2]
+  layer: 1
+- tile: 5944
+  at: [11, 2]
+  layer: 1
+- tile: 3377
+  at: [15, 2]
+  layer: 1
+- tile: 3378
+  at: [16, 2]
+  layer: 1
+- tile: 5947
+  at: [17, 2]
   layer: 1
 - tile: 5552
   at: [19, 2]
@@ -1134,7 +1152,7 @@ tiles:
 - tile: 5709
   at: [10, 3]
   layer: 1
-- tile: 5971
+- tile: 5948
   at: [11, 3]
   layer: 1
 - tile: 6035
@@ -1152,7 +1170,7 @@ tiles:
 - tile: 5709
   at: [16, 3]
   layer: 1
-- tile: 5973
+- tile: 5948
   at: [17, 3]
   layer: 1
 - tile: 5710
@@ -1638,48 +1656,6 @@ events:
     trigger: action
     move: fixed
     commands: ['Skier: Best oak floorboards on the northern border! Warm your boots on the hearth rug before heading back up the pass.']
-- type: event
-  name: Gale Post desk
-  pages:
-  - commands: ['Gale Post clerk: Nothing waiting for you today.']
-    trigger: action
-    move: fixed
-    graphic: {sprite: NPC 16, dir: down}
-  - commands:
-    - 'GALE POST DESK: Two letters are waiting.'
-    - {script: 'pbSEPlay("GUI trainer card open", 80, 110)'}
-    - '"Dear \PN,
-
-      Forty eggs, forty caterpillars. One is a Spewpa already and very rude."'
-    - '"Uncle Rowan cried. He says he didn''t. He did."'
-    - '"I told him about the Pageant, and what the man in the mask said about Verdance. He went quiet and said, ''Did he, now.''"'
-    - '"Then he went out to water Aunt Elin and he was out there until dark. I''ve never seen him angry before. I think he''s angry with the man."'
-    - '"He''s off on Warden business next week, so I''m minding the Heartgarden by myself, which means I''m minding a tree."'
-    - '"Write back! The Gale Post knows where I am. Everyone knows where I am. I''m the one wearing a tree.
-
-      — Juno"'
-    - '"P.S. Don''t let Kestrel be rude to you.
-
-      P.P.S. Is he being rude to you?"'
-    - {script: 'pbSEPlay("GUI trainer card open", 70, 90)'}
-    - '"You''re in Isenmar. Wear a hat. Lecture Three is postponed on account of weather. — I.L."'
-    - {script: 'pfm_item(:KELPTEABAG, 1, "Kelp Tea Bag")'}
-    - '"Three. You have a set."'
-    - selfswitch: [A, true]
-    trigger: action
-    move: fixed
-    graphic: {sprite: NPC 16, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 4]
-  - commands: ['Gale Post clerk: Nothing waiting for you today.']
-    trigger: action
-    move: fixed
-    graphic: {sprite: NPC 16, dir: down}
-    cond:
-      var: [STORY_CHAPTER, 4]
-      self: A
-  at: [17, 9]
-  story: ch4
 take_events:
 - template: pokecenter
   name: Nurse
@@ -2733,36 +2709,7 @@ events:
   - graphic: {sprite: NPC 16, dir: down}
     trigger: action
     commands: [I sat in the middle of the table to be polite. Now both of them are mad at me.]
-- type: event
-  name: Bard
-  pages:
-  - commands:
-    - if: pfm_cutscene(:CH4_SLEEPING_WHALE)
-      then: []
-      else:
-      - 'Bard: A song for the stranger?'
-      - 'Bard: It''s the only one I know all the way through. Everybody in Isenmar does.'
-      - {script: 'pbBGMFade(0.8)
 
-          pbSEPlay("Ring Glass Harmonic", 50, 68)'}
-      - {wait: 20}
-      - 'Bard: ♪ Sleep, old whale, under the ice. We salted the sea, and we''ve paid the price. ♪'
-      - 'Bard: ♪ Keep your eyes shut and your great heart slow, for the day you wake, all the ice will go. ♪'
-      - 'Bard: My gran said the frozen sea''s a blanket, and there''s something asleep under it.'
-      - 'Bard: When the whale wakes, the sea remembers it''s a sea.'
-      - 'Bard: The southerners think it''s a lullaby.'
-      - 'Bard: It''s a warning. We just sing it gently.'
-    - selfswitch: [A, true]
-    trigger: action
-    move: fixed
-    graphic: {sprite: NPC 10, dir: left}
-  - commands: ['Bard: The southerners think it''s a lullaby.', 'Bard: It''s a warning. We just sing it gently.']
-    trigger: action
-    move: fixed
-    graphic: {sprite: NPC 10, dir: left}
-    cond: {self: A}
-  at: [18, 8]
-  story: ch4
 ---
 id: 574
 name: Rime-silk Loft
@@ -2781,24 +2728,14 @@ events:
   name: Weaver
   at: [6, 7]
   pages:
-  - commands:
-    - Briarwick silk drifts west on the wind and freezes in the Rimewood. We spin it again here.
-    - Rime-silk never thaws. Never. We've tried. The kettle tried hardest.
-    - selfswitch: [A, true]
+  - graphic: {sprite: NPC 14, dir: down}
     trigger: action
-    move: fixed
-    graphic: {sprite: NPC 14, dir: down}
-    story: ch4
-  - commands: ['Weaver: Briarwick silk drifts west on the wind and freezes in the Rimewood. We''ve been weaving Tamsin Loom''s wood for a hundred years and she''s
-        never once sent a bill. Don''t tell her.']
-    trigger: action
-    move: fixed
-    graphic: {sprite: NPC 14, dir: down}
-    cond: {self: A}
-    story: ch4
+    commands: [Briarwick silk drifts west on the wind and freezes in the Rimewood. We spin it again here., Rime-silk never thaws. Never. We've tried. The kettle tried
+        hardest.]
 - type: item
   at: [11, 10]
   item: SILKSCARF
+
 ---
 id: 575
 name: Border House
@@ -2831,75 +2768,10 @@ events:
   name: Meridian clerk
   at: [10, 6]
   pages:
-  - commands:
-    - move:
-        who: Elowen clerk
-        route: [turn_down]
-        wait: false
-    - move:
-        who: Isenmar clerk
-        route: [turn_down]
-        wait: true
-    - 'Elowen Clerk: Name and town, please.'
-    - 'Isenmar Clerk: Name and hall.'
-    - 'Meridian Clerk: Name and tint. Hand on the plate, please.'
-    - {script: 'pbSEPlay("Ring Glass Harmonic", 70, 140)'}
-    - {wait: 40}
-    - 'Meridian Clerk: \pfe[dots]...'
-    - 'Meridian Clerk: I''ll put "pending".'
-    - move:
-        who: Elowen clerk
-        route: [turn_right]
-        wait: true
-    - 'Elowen Clerk: There''s no box for "pending".'
-    - move:
-        who: Isenmar clerk
-        route: [turn_left]
-        wait: true
-    - 'Isenmar Clerk: There''s no box for anything. Stamp it and let them through.'
-    - move:
-        who: Elowen clerk
-        route: [turn_down]
-        wait: false
-    - move:
-        who: Isenmar clerk
-        route: [turn_down]
-        wait: true
-    - {script: 'pbSEPlay("Anim/Blow1", 80, 90)'}
-    - move:
-        who: Elowen clerk
-        route:
-        - jump: [0, 0]
-        wait: true
-    - {wait: 8}
-    - {script: 'pbSEPlay("Anim/Blow1", 80, 80)'}
-    - move:
-        who: Isenmar clerk
-        route:
-        - jump: [0, 0]
-        wait: true
-    - {wait: 14}
-    - {script: 'pbSEPlay("Anim/Blow4", 90, 70)
+  - graphic: {sprite: NPC 16, dir: down}
+    trigger: action
+    commands: ['*THUMP* Sunburst. Over both of theirs. Standard procedure now.', 'Whose procedure? The procedure''s. Next.']
 
-        pfm_shake(2, 14, 6)'}
-    - move:
-        who: self
-        route:
-        - jump: [0, 0]
-        wait: true
-    - {wait: 10}
-    - Your travel paper now has three seals on it. The sunburst covers half of each of the others.
-    - selfswitch: [A, true]
-    trigger: action
-    move: fixed
-    graphic: {sprite: NPC 16, dir: down}
-    story: ch4
-  - commands: ['*THUMP* Sunburst. Over both of theirs. Standard procedure now.', 'Whose procedure? The procedure''s. Next.']
-    trigger: action
-    move: fixed
-    graphic: {sprite: NPC 16, dir: down}
-    cond: {self: A}
-    story: ch4
 ---
 id: 576
 name: Halvard's Smokehouse

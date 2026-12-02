@@ -706,13 +706,13 @@ tiles:
 - tile: 5777
   at: [18, 8]
   layer: 0
-- tile: 969
+- tile: 7761
   at: [19, 8]
   layer: 0
-- tile: 969
+- tile: 7761
   at: [20, 8]
   layer: 0
-- tile: 969
+- tile: 7761
   at: [21, 8]
   layer: 0
 - tile: 5777
@@ -781,13 +781,13 @@ tiles:
 - tile: 5777
   at: [18, 9]
   layer: 0
-- tile: 969
+- tile: 7761
   at: [19, 9]
   layer: 0
-- tile: 969
+- tile: 7761
   at: [20, 9]
   layer: 0
-- tile: 969
+- tile: 7761
   at: [21, 9]
   layer: 0
 - tile: 5777
@@ -931,10 +931,10 @@ tiles:
 - tile: 5777
   at: [18, 11]
   layer: 0
-- tile: 969
+- tile: 7761
   at: [19, 11]
   layer: 0
-- tile: 969
+- tile: 7761
   at: [20, 11]
   layer: 0
 - tile: 5777
@@ -1006,10 +1006,10 @@ tiles:
 - tile: 5777
   at: [18, 12]
   layer: 0
-- tile: 969
+- tile: 7761
   at: [19, 12]
   layer: 0
-- tile: 969
+- tile: 7761
   at: [20, 12]
   layer: 0
 - tile: 5777
@@ -1414,11 +1414,14 @@ tiles:
 - tile: 2087
   at: [7, 1]
   layer: 1
-- tile: 5195
+- tile: 5196
   at: [8, 1]
   layer: 1
-- tile: 5196
-  at: [9, 1]
+- tile: 2086
+  at: [10, 1]
+  layer: 1
+- tile: 2087
+  at: [11, 1]
   layer: 1
 - tile: 2028
   at: [12, 1]
@@ -1429,10 +1432,7 @@ tiles:
 - tile: 3370
   at: [14, 1]
   layer: 1
-- tile: 5198
-  at: [15, 1]
-  layer: 1
-- tile: 5197
+- tile: 5196
   at: [16, 1]
   layer: 1
 - tile: 2704
@@ -1462,11 +1462,17 @@ tiles:
 - tile: 2095
   at: [7, 2]
   layer: 1
-- tile: 5203
+- tile: 5204
   at: [8, 2]
   layer: 1
-- tile: 5204
+- tile: 5832
   at: [9, 2]
+  layer: 1
+- tile: 2094
+  at: [10, 2]
+  layer: 1
+- tile: 2095
+  at: [11, 2]
   layer: 1
 - tile: 3377
   at: [13, 2]
@@ -1474,10 +1480,10 @@ tiles:
 - tile: 3378
   at: [14, 2]
   layer: 1
-- tile: 5206
+- tile: 5835
   at: [15, 2]
   layer: 1
-- tile: 5205
+- tile: 5204
   at: [16, 2]
   layer: 1
 - tile: 2712
@@ -1516,7 +1522,7 @@ tiles:
 - tile: 5709
   at: [8, 3]
   layer: 1
-- tile: 5859
+- tile: 5836
   at: [9, 3]
   layer: 1
 - tile: 5709
@@ -1528,7 +1534,7 @@ tiles:
 - tile: 5709
   at: [14, 3]
   layer: 1
-- tile: 5861
+- tile: 5836
   at: [15, 3]
   layer: 1
 - tile: 5710
@@ -1555,7 +1561,7 @@ tiles:
 - tile: 5716
   at: [1, 4]
   layer: 1
-- tile: 5859
+- tile: 5836
   at: [9, 4]
   layer: 1
 - tile: 6035
@@ -1564,7 +1570,7 @@ tiles:
 - tile: 6036
   at: [11, 4]
   layer: 1
-- tile: 5861
+- tile: 5836
   at: [15, 4]
   layer: 1
 - tile: 5855
@@ -1588,7 +1594,7 @@ tiles:
 - tile: 6044
   at: [11, 5]
   layer: 1
-- tile: 8272
+- tile: 7134
   at: [14, 5]
   layer: 1
 - tile: 7235
@@ -1660,19 +1666,19 @@ tiles:
 - tile: 5709
   at: [15, 7]
   layer: 1
-- tile: 960
+- tile: 7752
   at: [18, 7]
   layer: 1
-- tile: 961
+- tile: 7753
   at: [19, 7]
   layer: 1
-- tile: 961
+- tile: 7753
   at: [20, 7]
   layer: 1
-- tile: 961
+- tile: 7753
   at: [21, 7]
   layer: 1
-- tile: 962
+- tile: 7754
   at: [22, 7]
   layer: 1
 - tile: 3159
@@ -1681,7 +1687,7 @@ tiles:
 - tile: 5716
   at: [1, 8]
   layer: 1
-- tile: 968
+- tile: 7760
   at: [18, 8]
   layer: 1
 - tile: 6993
@@ -1693,7 +1699,7 @@ tiles:
 - tile: 6995
   at: [21, 8]
   layer: 1
-- tile: 970
+- tile: 7762
   at: [22, 8]
   layer: 1
 - tile: 5716
@@ -1726,7 +1732,7 @@ tiles:
 - tile: 7498
   at: [13, 9]
   layer: 1
-- tile: 968
+- tile: 7760
   at: [18, 9]
   layer: 1
 - tile: 7001
@@ -1738,7 +1744,7 @@ tiles:
 - tile: 7003
   at: [21, 9]
   layer: 1
-- tile: 970
+- tile: 7762
   at: [22, 9]
   layer: 1
 - tile: 5716
@@ -1771,19 +1777,19 @@ tiles:
 - tile: 7506
   at: [13, 10]
   layer: 1
-- tile: 968
+- tile: 7760
   at: [18, 10]
   layer: 1
-- tile: 969
+- tile: 7761
   at: [19, 10]
   layer: 1
-- tile: 969
+- tile: 7761
   at: [20, 10]
   layer: 1
-- tile: 969
+- tile: 7761
   at: [21, 10]
   layer: 1
-- tile: 970
+- tile: 7762
   at: [22, 10]
   layer: 1
 - tile: 5716
@@ -1819,7 +1825,7 @@ tiles:
 - tile: 2255
   at: [17, 11]
   layer: 1
-- tile: 968
+- tile: 7760
   at: [18, 11]
   layer: 1
 - tile: 7386
@@ -1828,10 +1834,10 @@ tiles:
 - tile: 7387
   at: [20, 11]
   layer: 1
-- tile: 969
+- tile: 7761
   at: [21, 11]
   layer: 1
-- tile: 970
+- tile: 7762
   at: [22, 11]
   layer: 1
 - tile: 7134
@@ -1867,7 +1873,7 @@ tiles:
 - tile: 7506
   at: [13, 12]
   layer: 1
-- tile: 968
+- tile: 7760
   at: [18, 12]
   layer: 1
 - tile: 7394
@@ -1876,10 +1882,10 @@ tiles:
 - tile: 7395
   at: [20, 12]
   layer: 1
-- tile: 969
+- tile: 7761
   at: [21, 12]
   layer: 1
-- tile: 970
+- tile: 7762
   at: [22, 12]
   layer: 1
 - tile: 5716
@@ -1912,19 +1918,19 @@ tiles:
 - tile: 7506
   at: [13, 13]
   layer: 1
-- tile: 976
+- tile: 7768
   at: [18, 13]
   layer: 1
-- tile: 977
+- tile: 7769
   at: [19, 13]
   layer: 1
-- tile: 977
+- tile: 7769
   at: [20, 13]
   layer: 1
-- tile: 977
+- tile: 7769
   at: [21, 13]
   layer: 1
-- tile: 978
+- tile: 7770
   at: [22, 13]
   layer: 1
 - tile: 5716
@@ -2062,7 +2068,7 @@ tiles:
 - tile: 7126
   at: [8, 4]
   layer: 2
-- tile: 8264
+- tile: 7126
   at: [14, 4]
   layer: 2
 - tile: 7126
@@ -2160,174 +2166,18 @@ events:
   name: Guest Rest Bench
   at: [3, 11]
   pages:
-  - commands:
+  - trigger: action
+    commands:
     - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
         \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
-    trigger: action
-    move: fixed
-    story: ch12
-  - commands:
-    - if: pbConfirmMessage(_INTL("A quiet cushioned alcove beside the lounge. Take a short breather here?"))
-      then:
-      - {script: pfm_fade_out(20)}
-      - {script: $player.heal_party if $player}
-      - move:
-          who: player
-          route:
-          - {script: 'moveto(1, 12)'}
-          - turn_left
-          wait: true
-      - {wait: 40}
-      - {script: 'pfm_tone(-58, -62, -6, 50, 30)'}
-      - {script: 'pbSEPlay("Anim/Knock", 70, 110)
-
-          pbWait(0.3)
-
-          pbSEPlay("Anim/Knock", 70, 110)'}
-      - {wait: 20}
-      - move:
-          who: Odessa (window)
-          route:
-          - graphic: [ODESSA, 0, 6, 0]
-          - {opacity: 255}
-          - through_on
-          - jump: [0, 0]
-          wait: true
-      - {script: 'pf_emote(:player, :exclaim)'}
-      - '\pf[ODESSA,neutral,,Odessa (window)]Odessa: Curfew''s on, so we''re going over the roofs. Keep low.'
-      - 'Odessa: Don''t look at the searchlights; they''re slower than they look and faster than you think.'
-      - {script: Prismfall.checkpoint}
-      - {script: pfm_fade_out(24)}
-      - move:
-          who: Odessa (window)
-          route:
-          - {opacity: 0}
-          wait: true
-      - {script: 'pbSEPlay("Anim/Wind5", 60, 70)
-
-          pbWait(0.8)
-
-          4.times { pbSEPlay("Player jump", 50, 80); pbWait(0.35) }
-
-          pbSEPlay("Anim/Wind1", 60, 60)
-
-          pbWait(0.8)
-
-          6.times { |i| pbSEPlay("Mining iron", 30, 90 + i * 4); pbWait(0.3) }'}
-      - if: pbRgssExists?("Data/Map744.rxdata")
-        then:
-        - {script: '$game_temp.player_new_map_id = 744
-
-            $game_temp.player_new_x = 10
-
-            $game_temp.player_new_y = 22
-
-            $game_temp.player_new_direction = 8
-
-            $scene.transfer_player'}
-        else:
-        - {script: 'pbSEPlay("Player bump", 70, 70)'}
-        - {wait: 20}
-        - {script: pfm_fade_in(20)}
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH12_STEP, 5]
-    story: ch12
-  - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
-        \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH12_STEP, 6]
-    story: ch12
 - type: event
   name: Guest Rest Bench East
   at: [4, 11]
   pages:
-  - commands:
+  - trigger: action
+    commands:
     - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
         \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
-    trigger: action
-    move: fixed
-    story: ch12
-  - commands:
-    - if: pbConfirmMessage(_INTL("A quiet cushioned alcove beside the lounge. Take a short breather here?"))
-      then:
-      - {script: pfm_fade_out(20)}
-      - {script: $player.heal_party if $player}
-      - move:
-          who: player
-          route:
-          - {script: 'moveto(1, 12)'}
-          - turn_left
-          wait: true
-      - {wait: 40}
-      - {script: 'pfm_tone(-58, -62, -6, 50, 30)'}
-      - {script: 'pbSEPlay("Anim/Knock", 70, 110)
-
-          pbWait(0.3)
-
-          pbSEPlay("Anim/Knock", 70, 110)'}
-      - {wait: 20}
-      - move:
-          who: Odessa (window)
-          route:
-          - graphic: [ODESSA, 0, 6, 0]
-          - {opacity: 255}
-          - through_on
-          - jump: [0, 0]
-          wait: true
-      - {script: 'pf_emote(:player, :exclaim)'}
-      - '\pf[ODESSA,neutral,,Odessa (window)]Odessa: Curfew''s on, so we''re going over the roofs. Keep low.'
-      - 'Odessa: Don''t look at the searchlights; they''re slower than they look and faster than you think.'
-      - {script: Prismfall.checkpoint}
-      - {script: pfm_fade_out(24)}
-      - move:
-          who: Odessa (window)
-          route:
-          - {opacity: 0}
-          wait: true
-      - {script: 'pbSEPlay("Anim/Wind5", 60, 70)
-
-          pbWait(0.8)
-
-          4.times { pbSEPlay("Player jump", 50, 80); pbWait(0.35) }
-
-          pbSEPlay("Anim/Wind1", 60, 60)
-
-          pbWait(0.8)
-
-          6.times { |i| pbSEPlay("Mining iron", 30, 90 + i * 4); pbWait(0.3) }'}
-      - if: pbRgssExists?("Data/Map744.rxdata")
-        then:
-        - {script: '$game_temp.player_new_map_id = 744
-
-            $game_temp.player_new_x = 10
-
-            $game_temp.player_new_y = 22
-
-            $game_temp.player_new_direction = 8
-
-            $scene.transfer_player'}
-        else:
-        - {script: 'pbSEPlay("Player bump", 70, 70)'}
-        - {wait: 20}
-        - {script: pfm_fade_in(20)}
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH12_STEP, 5]
-    story: ch12
-  - commands:
-    - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
-        \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH12_STEP, 6]
-    story: ch12
 - type: event
   name: Grounded Porter
   at: [2, 9]
@@ -2355,42 +2205,6 @@ events:
     move: fixed
     commands: ['Gale Post Clerk: Welcome to Skyreach''s Mast Ward lounge! Every airship parcel bound for Crownhaven or the frozen north gets charted on that map table
         right behind me.', 'Gale Post Clerk: Step across the plaza east to Gale Post Hall if you''re looking for Postmaster Halloran or Warden Odessa!']
-- type: event
-  name: Dawn news
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-  - commands:
-    - {wait: 10}
-    - {script: pfm_screens(3)}
-    - {script: 'pfm_tone(-30, -10, 40, 30, 12)'}
-    - 'SCREEN: "—Hollow sympathiser Imelda Larch, who last night bombed Skyreach''s Stormwatch relay in an attempt to—"'
-    - 'SCREEN (Meridian Spokesman): "We are cooperating fully with the Directorate. Professor Larch''s state of mind has been a concern to her former colleagues for
-      some time."'
-    - {script: 'pbSEPlay("Glitch Tear Static", 50, 80)'}
-    - 'SCREEN: ◆ LARCH: WANTED FOR QUESTIONING ◆'
-    - {script: pfm_fade_in(16)}
-    - selfswitch: [A, true]
-    trigger: autorun
-    move: fixed
-    cond:
-      var: [CH12_STEP, 7]
-  - commands: []
-    trigger: action
-    move: fixed
-    cond: {self: A}
-  at: [0, 0]
-  story: ch12
-- type: event
-  name: Odessa (window)
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  at: [0, 12]
-  story: ch12
 take_events:
 - template: pokecenter
   name: Nurse
