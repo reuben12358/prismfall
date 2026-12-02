@@ -17,7 +17,6 @@
 #   pbChapterOpeningCard(:PROLOGUE)
 #   pbChapterOpeningCard(12)
 #   pbChapterOpeningCard(:CH23, duration: 6.5, skippable: false)
-#   pfm_chapter_card(:FALLMORN)
 #===============================================================================
 
 module Prismfall
@@ -325,25 +324,11 @@ module Prismfall
         ribbon_y: 248,
         ruin:     false
       },
-      :CH22 => {
-        slug:     "ch22_postgame_fallmorn",
-        num:      "POST-GAME",
-        title:    "Fallmorn",
-        act:      "POST-GAME · FALLMORN",
-        location: "Ferrow's Landing · Dawn Strait",
-        particle: :fallmorn,
-        accent:   [248, 198, 104],
-        accent2:  [122, 218, 196],
-        cam:      [1.085, 1.015, -0.024, 0.022, 0.010, -0.008],
-        ribbon_y: 246,
-        ruin:     false
-      },
       :CH23 => {
         slug:     "ch23_ruin_route",
-        num:      "RUIN ROUTE",
+        num:      "GILDED KING",
         title:    "Every Type and None",
-        act:      "RUIN ROUTE · GILDED KING",
-        location: "Shattered Sanctuary · AF 0",
+        act:      "RUIN ROUTE",
         particle: :gildeddust,
         accent:   [255, 192, 74],
         accent2:  [255, 236, 162],
@@ -377,9 +362,6 @@ module Prismfall
       :LAST_GATE             => :CH19,
       :FESTIVAL_OF_CHAMPIONS => :CH20,
       :SOVEREIGN             => :CH21,
-      :POSTGAME              => :CH22,
-      :FALLMORN              => :CH22,
-      :POST_GAME             => :CH22,
       :RUIN                  => :CH23,
       :RUIN_ROUTE            => :CH23,
       :EVERY_TYPE_AND_NONE   => :CH23
