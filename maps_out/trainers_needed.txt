@@ -1,8 +1,7 @@
 # map_id<TAB>TrainerBattle.start arguments used by generated events (must exist in PBS trainers)
-330	:GAMBLER, "Rafe"
-331	:BIRDKEEPER, "Piers"
-331	:COOLTRAINER_M, "Avery"
-332	:BIRDKEEPER, "Robin"
-332	:COOLTRAINER_F, "Wrenna"
-332	:COOLTRAINER_M, "Wilbur"
-333	Prismfall.gym_battle(pfm_gym(:LEADER_ODESSA), double: true)
+310	:HIKER, "Torkel"
+311	:COOLTRAINER_F, "Annika"
+311	:SWIMMER_M, "Rurik"
+312	:COOLTRAINER_F, "Saga"
+312	:COOLTRAINER_M, "Jokull"
+313	Prismfall.gym_battle(pfm_gym(:LEADER_ANJA), double: false)

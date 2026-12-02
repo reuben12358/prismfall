@@ -143,6 +143,15 @@ module PrismfallMaps
     306 => [10, 2, -10, 6],   # Whalebone Keep - Mead Hall
     307 => [8, 2, -6, 8],   # Whalebone Keep - Thane's Seat
     308 => [-22, -10, 16, 16],   # Whalebone Keep - Ice Vault
+    309 => [-14, -6, 16, 12],   # Rimeholt - Sinking Quarter
+    310 => [-10, -2, 16, 8],   # Rimeholt Gym - Entrance
+    311 => [-12, -2, 18, 8],   # Rimeholt Gym - Puzzle Room 1
+    312 => [-14, -2, 20, 8],   # Rimeholt Gym - Puzzle Room 2
+    313 => [-14, -4, 20, 8],   # Rimeholt Gym - Warden Arena
+    314 => [-10, -4, 14, 10],   # Rimeholt - Net Row
+    315 => [-18, -4, 22, 10],   # Rimeholt Gym - The Sounding
+    316 => [-24, -8, 22, 14],   # Rimeholt Gym - Under-Ice Grotto
+    318 => [-28, -12, 22, 18],   # Whalebone Keep - Ice Vault Depths
     320 => [-6, -4, 6, 8],   # Skyreach - Mast Ward
     321 => [-2, -2, 2, 4],   # Skyreach Pokémon Center
     322 => [-2, -2, 2, 4],   # Skyreach Mart
@@ -259,6 +268,10 @@ module PrismfallMaps
     304 => ["prismfall_seamist", 0, 20, 0, 100, 1, 0],   # Rimeholt - Sled Market
     305 => ["prismfall_seamist", 0, 24, 0, 100, 1, 0],   # Whalebone Keep - Bailey
     308 => ["prismfall_cave", 0, 22, 1, 100, 1, 0],   # Whalebone Keep - Ice Vault
+    309 => ["prismfall_seamist", 0, 26, 0, 100, 1, 0],   # Rimeholt - Sinking Quarter
+    314 => ["prismfall_seamist", 0, 24, 0, 100, 1, 0],   # Rimeholt - Net Row
+    316 => ["prismfall_cave", 0, 24, 1, 100, 1, 0],   # Rimeholt Gym - Under-Ice Grotto
+    318 => ["prismfall_cave", 0, 26, 1, 100, 1, 0],   # Whalebone Keep - Ice Vault Depths
     520 => ["prismfall_seamist", 0, 30, 0, 200, 1, 0],   # The Ferrymen's Mile
     524 => ["prismfall_spores", 0, 40, 1, 100, 1, -1],   # Gossamer Wood
     525 => ["prismfall_spores", 0, 70, 1, 100, 1, -1],   # Gossamer Deepwood

@@ -143,6 +143,15 @@
 306	305	Whalebone Keep - Mead Hall
 307	306	Whalebone Keep - Thane's Seat
 308	306	Whalebone Keep - Ice Vault
+309	300	Rimeholt - Sinking Quarter
+310	300	Rimeholt Gym - Entrance
+311	310	Rimeholt Gym - Puzzle Room 1
+312	310	Rimeholt Gym - Puzzle Room 2
+313	310	Rimeholt Gym - Warden Arena
+314	300	Rimeholt - Net Row
+315	310	Rimeholt Gym - The Sounding
+316	310	Rimeholt Gym - Under-Ice Grotto
+318	308	Whalebone Keep - Ice Vault Depths
 320	0	Skyreach - Mast Ward
 321	320	Skyreach Pokémon Center
 322	320	Skyreach Mart

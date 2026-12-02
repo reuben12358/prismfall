@@ -811,6 +811,68 @@ ShowArea = true
 BattleBack = cave1
 MapPosition = 0,3,2
 #-------------------------------
+[309]   # Rimeholt - Sinking Quarter
+Name = Rimeholt - Sinking Quarter
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,3,2
+BattleBack = snow
+Weather = Snow,20
+#-------------------------------
+[310]   # Rimeholt Gym - Entrance
+Name = Rimeholt Lake Hall
+SnapEdges = true
+MapPosition = 0,3,2
+BattleBack = indoor1
+#-------------------------------
+[311]   # Rimeholt Gym - Puzzle Room 1
+Name = Rimeholt Lake Hall
+SnapEdges = true
+MapPosition = 0,3,2
+BattleBack = indoor1
+#-------------------------------
+[312]   # Rimeholt Gym - Puzzle Room 2
+Name = Rimeholt Lake Hall
+SnapEdges = true
+MapPosition = 0,3,2
+BattleBack = indoor1
+#-------------------------------
+[313]   # Rimeholt Gym - Warden Arena
+Name = Rimeholt Lake Hall
+SnapEdges = true
+MapPosition = 0,3,2
+BattleBack = indoor1
+#-------------------------------
+[314]   # Rimeholt - Net Row
+Name = Rimeholt - Net Row
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,3,2
+BattleBack = snow
+Weather = Snow,20
+#-------------------------------
+[315]   # Rimeholt Gym - The Sounding
+Name = Rimeholt Lake Hall
+SnapEdges = true
+MapPosition = 0,3,2
+BattleBack = indoor1
+#-------------------------------
+[316]   # Rimeholt Gym - Under-Ice Grotto
+Name = Under-Ice Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave1
+MapPosition = 0,3,2
+#-------------------------------
+[318]   # Whalebone Keep - Ice Vault Depths
+Name = Ice Vault Depths
+Outdoor = false
+ShowArea = true
+BattleBack = cave1
+MapPosition = 0,3,2
+#-------------------------------
 [320]   # Skyreach - Mast Ward
 Name = Skyreach - Mast Ward
 Outdoor = true

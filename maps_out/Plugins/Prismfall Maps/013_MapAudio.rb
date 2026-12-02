@@ -137,6 +137,15 @@ module PrismfallMaps
     306 => { :bgm => "Theme - Accord", :bgs => "" },   # Whalebone Keep - Mead Hall
     307 => { :bgm => "Theme - Accord", :bgs => "" },   # Whalebone Keep - Thane's Seat
     308 => { :bgm => "Dungeon - Ruins", :bgs => "Drip - Nadir", :bgs_volume => 45 },   # Whalebone Keep - Ice Vault
+    309 => { :bgm => "Town - Isenmar", :bgs => "Wind - Isenmar", :bgs_volume => 55, :rain => true },   # Rimeholt - Sinking Quarter
+    310 => { :bgm => "Gym - Warden Hall", :bgs => "Wind - Isenmar", :bgs_volume => 25 },   # Rimeholt Gym - Entrance
+    311 => { :bgm => "Gym - Warden Hall", :bgs => "Wind - Isenmar", :bgs_volume => 25 },   # Rimeholt Gym - Puzzle Room 1
+    312 => { :bgm => "Gym - Warden Hall", :bgs => "Wind - Isenmar", :bgs_volume => 25 },   # Rimeholt Gym - Puzzle Room 2
+    313 => { :bgm => "Gym - Warden Hall", :bgs => "Wind - Isenmar", :bgs_volume => 30 },   # Rimeholt Gym - Warden Arena
+    314 => { :bgm => "Town - Isenmar", :bgs => "Saltmere Harbor", :bgs_volume => 55, :rain => true },   # Rimeholt - Net Row
+    315 => { :bgm => "Gym - Warden Hall", :bgs => "Drip - Nadir", :bgs_volume => 35 },   # Rimeholt Gym - The Sounding
+    316 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 50 },   # Rimeholt Gym - Under-Ice Grotto
+    318 => { :bgm => "Dungeon - Deep", :bgs => "Drip - Nadir", :bgs_volume => 55 },   # Whalebone Keep - Ice Vault Depths
     320 => { :bgm => "Town - Zenith", :bgs => "Wind - Isenmar", :bgs_volume => 60, :rain => true },   # Skyreach - Mast Ward
     321 => { :bgs => "" },   # Skyreach Pokémon Center
     322 => { :bgs => "" },   # Skyreach Mart

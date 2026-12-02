@@ -64,6 +64,10 @@ variables:
   G11_CHUTE_N: 358    # Gym 11 Mail Chute (332): North vane dir (0 north->shutter, 1 south->hub)
   G11_CHUTE_W: 359    # Gym 11 Mail Chute (332): West vane dir (0 west->B, 1 east->hub)
   G11_ARCHIVE_BITS: 455 # Gym 11 Dead-Letter Archive Mastery (332): 4-kingdom bitmask (1..15)
+  G10_FALLS: 350      # Gym 10 (310-315): total falls through ice -> Liv hint tiers & Net-Mender reaction
+  G10_RETURN_ROOM: 351 # Gym 10 (316): return room ID (310/311/312/315) for climb-out ladder
+  D13_WHALESONG: 561  # D13 Ice Vault Depths (318): acoustic whalesong progression counter
+
 switches:
   G7_POURED_K1: 335   # Gym 7: crucible K1..K3 spent
   G7_POURED_K2: 336
@@ -153,3 +157,11 @@ switches:
   D3_BRIDGE_A: 511    # Cocoonfall Hollow crystal-silk bridges taut
   D3_BRIDGE_B: 512
   D3_BRIDGE_C: 513
+  G10_HALL: 350       # Gym 10 Ice Hall (311): room cleared
+  G10_CRACKWALK: 351  # Gym 10 Crackwalk (312): room cleared
+  G10_SOUNDING: 352   # Gym 10 The Sounding Mastery (315): room cleared
+  D13_WALL_LOW: 561   # D13 Ice Vault Depths (318): Low Wavy ice wall shattered
+  D13_WALL_MID: 562   # D13 Ice Vault Depths (318): Mid Double ice wall shattered
+  D13_WALL_HIGH: 563  # D13 Ice Vault Depths (318): High Dotted ice wall shattered
+  D13_WALL_WHALE: 564 # D13 Ice Vault Depths (318): Whale Plain ice wall shattered
+  D13_SANCTUM_DOOR: 565 # D13 Ice Vault Depths (318): Abyssal Basin sanctum door shattered
