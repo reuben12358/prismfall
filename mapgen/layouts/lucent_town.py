@@ -701,9 +701,9 @@ def build_340():
     m.rect(14, 15, 18, 16, 'q')
     m.rect(4, 22, 39, 5, 'q')
     m.rect(18, 31, 10, 9, 'q')
-    # Asymmetric Reflecting Water Basins (Still water 'w') framing the Central Fountain!
-    m.rect(16, 20, 4, 3, 'w')     # West Mirror Pool (16..19, 20..22)
-    m.rect(27, 25, 5, 3, 'w')     # SE Mirror Pool (27..31, 25..27)
+    # Scholar Cloister Ornamental Garden Parterres flanking Central Fountain (replaces raw cut-out black water rectangle!)
+    m.rect(16, 20, 3, 2, '.')     # West Ornamental Blossom Parterre (16..18, 20..21)
+    m.rect(27, 20, 3, 2, '.')     # East Ornamental Blossom Parterre (27..29, 20..21) — symmetrical framing!
     # Asymmetric Scholar Cloister Garden Parterres (non-symmetric -> low mirror!)
     m.rect(3, 35, 6, 5, '.')      # SW Scholar Birch-Violet Parterre
     m.rect(13, 35, 4, 4, '.')     # South-Central Garden Bed
@@ -755,14 +755,23 @@ def build_340():
     _place_arch(m, 'lm_viewer', 25, 38)       # Brass sky-telescope overlooking the inverted Speculum!
 
     # ---- 3. Brass-Cyan Inlays & Sealed Mirror-Fog Perimeter ----
+    # Route brass-cyan promenade conduits cleanly AROUND lm_fountain (x=19..26, y=16..22) — zero off-center stab through basin!
     inlays = set()
     for x in range(1, 45):
         inlays.add((x, 24))
-    for y in range(15, 40):
-        inlays.add((22, y))
-    for x in range(6, 37):
+    for x in range(19, 27):
         inlays.add((x, 16))
-    for y in range(11, 15):
+        inlays.add((x, 22))
+    for y in range(16, 23):
+        inlays.add((19, y))
+        inlays.add((26, y))
+    for y in range(25, 40):
+        inlays.add((22, y))
+    for x in range(6, 19):
+        inlays.add((x, 16))
+    for x in range(27, 37):
+        inlays.add((x, 16))
+    for y in range(11, 16):
         inlays.add((6, y))
     m.inlay([pt for pt in sorted(inlays) if m.cls[pt[1], pt[0]] in 'pq' and not m.taken[pt[1], pt[0]]])
 

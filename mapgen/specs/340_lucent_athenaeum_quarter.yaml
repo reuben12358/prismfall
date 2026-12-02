@@ -122,85 +122,29 @@ events:
   name: Dawn Secret Articles Autorun
   at: [0, 0]
   pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    story: ch13
-  - commands:
-    - {script: pfm_fade_out(0)}
-    - move:
-        who: player
-        route:
-        - {script: 'moveto(22, 15)'}
-        - turn_up
-        wait: true
-    - {script: 'pfm_tone(26, 8, -4, 30, 0)'}
-    - {script: $game_map.autoplay}
-    - {wait: 20}
-    - raw:
-      - 203
-      - [8, 5, 2]
-    - {script: '4.times { pfm_flash(230, 240, 255, 4, 70); pbWait(0.4) }'}
-    - {script: 'pbSEPlay("Anim/HealBell", 45, 48)'}
-    - {wait: 40}
-    - {script: pfm_pan_home(24)}
-    - {script: 'pbSEPlay("Door exit", 70, 90)'}
-    - {script: 'pfm_appear("Ilsa (steps)", 14)'}
-    - move:
-        who: Ilsa (steps)
-        route: [down, down, turn_down]
-        wait: true
-    - '\pf[ILSA,neutral,,Ilsa (steps)]Ilsa: Father''s Secret Articles.'
-    - 'Ilsa: The parts of the Concordance the Accord doesn''t teach.'
-    - 'Ilsa: I took them out of his desk at four this morning while he was looking at the sky.'
-    - 'Ilsa: Don''t read them yet. Go and find Bastian Ore first.'
-    - 'Ilsa: Cragholm, in the Bone Sands. He was *there*. In AF 290.'
-    - 'Ilsa: He''ll tell you what the Articles don''t.'
-    - {script: 'pfm_item(:SECRETARTICLES, 1, "Secret Articles (sealed)")'}
-    - move:
-        who: Ilsa (steps)
-        route: [turn_up]
-        wait: true
-    - '\pf[ILSA,sad,dots,Ilsa (steps)]Ilsa: (turning back to the doors) I''m going to go and sit with my father now.'
-    - 'Ilsa: Neither of us will say anything at all.'
-    - move:
-        who: Ilsa (steps)
-        route: [up, up, up]
-        wait: true
-    - {script: 'pbSEPlay("Door exit", 60, 80)'}
-    - move:
-        who: Ilsa (steps)
-        route:
-        - {opacity: 0}
-        wait: true
-    - {wait: 40}
-    - {script: '6.times { pfm_flash(240, 246, 255, 3, 50); pbWait(0.25) }'}
-    - {script: pfm_six_wings(3)}
-    - {wait: 20}
-    - {script: pbBGMFade(2.0)}
-    - {script: pfm_fade_out(40)}
-    - {script: 'pfm_card(:PF_ACT3_END, "END OF ACT III")'}
-    - var: [CH13_STEP, 10]
-    - var: [STORY_ACT, 4]
-    - var: [STORY_CHAPTER, 14]
-    - {script: 'pf_chapter_card(14) if defined?(pf_chapter_card)'}
-    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"Through the Grave Glass at Vigil, north to Cragholm in the Bone Sands. Find Bastian Ore, the\
-        \ oldest Warden. He was there.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"Through the Grave Glass at Vigil, north to Cragholm in the Bone\
-        \ Sands. Find Bastian Ore, the oldest Warden. He was there.\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — Through\
-        \ the Grave Glass at Vigil, north to Cragholm in the Bone Sands. Find Bastian Ore, the oldest Warden. He was there.\"))\nend"}
-    - {script: $game_map.autoplay}
-    - {script: pfm_fade_in(40)}
-    trigger: autorun
-    move: fixed
-    cond:
+  - trigger: touch
+    commands: []
+  - cond:
       var: [CH13_STEP, 9]
-    story: ch13
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH13_STEP, 10]
-    story: ch13
+    trigger: autorun
+    through: true
+    commands:
+    - {script: "if $game_variables[134].to_i == 9\n  pbSEPlay(\"Mirror Crack\", 75, 95)\n  pbMessage(_INTL(\"(Dawn. The Athenaeum steps, covered in broken glass.\
+        \ The upside-down city in the sky has a crack across it like a broken plate. Somewhere, a bell that isn't ringing for anything.)\"))\n  pbMessage(_INTL(\"\
+        (Ilsa comes down the steps with her earmuffs round her neck and her robes torn at the hem. She holds a thick envelope sealed with the Sovereign's own wax.)\"\
+        ))\n  pbMessage(_INTL(\"\\\\pf[ILSA,neutral]Ilsa: Father's Secret Articles.\"))\n  pbMessage(_INTL(\"\\\\pf[ILSA,neutral]Ilsa: The parts of the Concordance\
+        \ the Accord doesn't teach. I took them out of his desk at four this morning while he was looking at the sky.\"))\n  pbMessage(_INTL(\"\\\\pf[ILSA,neutral]Ilsa:\
+        \ Don't read them yet. Go and find Bastian Ore first. Cragholm, in the Bone Sands. He was *there*. In AF 290. He'll tell you what the Articles don't.\"))\n\
+        \  pfm_item(:SECRET_ARTICLES, 1, \"Secret Articles (Sealed)\") if defined?(pfm_item)\n  pbMessage(_INTL(\"\\\\pf[ILSA,sad]Ilsa: I'm going to go and sit with\
+        \ my father now. Neither of us will say anything at all.\"))\n  pbMessage(_INTL(\"(She goes in. In every broken pane of glass around you, on every step, hundreds\
+        \ of tiny reflections of the morning — and in every one, at the edge, six black wings fold, and unfold, and fold.)\"))\n  $game_variables[134] = 10\n  $game_variables[101]\
+        \ = 4\n  $game_variables[102] = 14\n  pf_chapter_card(14) if defined?(pf_chapter_card)\n  pfm_quest(:ch14_eighteen_roads, \"Eighteen Roads\", \"Through the\
+        \ Grave Glass at Vigil, north to Cragholm in the Bone Sands. Find Bastian Ore, the oldest Warden. He was there.\") if defined?(pfm_quest)\n  $game_self_switches[[340,\
+        \ @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nelse\n  $game_self_switches[[340, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n\
+        end"}
+  - cond: {self: A}
+    trigger: touch
+    commands: []
 - type: sign
   name: Athenaeum Sign
   at: [18, 15]
@@ -349,26 +293,4 @@ events:
   at: [19, 28]
   item: STARPIECE
   hidden: true
-- type: event
-  name: Ilsa (steps)
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  - commands: []
-    trigger: action
-    move: fixed
-    graphic: {sprite: ILSA, dir: down, opacity: 0}
-    through: true
-    cond:
-      var: [CH13_STEP, 9]
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH13_STEP, 10]
-    through: true
-  at: [22, 12]
-  story: ch13
 raw: data/raw/340.npy

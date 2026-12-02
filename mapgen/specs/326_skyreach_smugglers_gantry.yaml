@@ -30,22 +30,11 @@ events:
   at: [29, 16]
   to: {map: 323, x: 1, y: 37, dir: right}
   se: Door enter
-- type: event
+- type: sign
   name: Flight Safety Placard
   at: [6, 11]
   post: false
   text: 'ODESSA''S GALE POST SKIFF — FLIGHT SAFETY BRIEFING: ''There is one rope. Hold it. (P.S. Professor Larch did six feet without letting go!)'''
-  pages:
-  - commands: ['ODESSA''S GALE POST SKIFF — FLIGHT SAFETY BRIEFING: ''There is one rope. Hold it.''']
-    trigger: action
-    move: fixed
-    story: ch12
-  - commands: ['ODESSA''S GALE POST SKIFF — FLIGHT SAFETY BRIEFING: ''There is one rope. Hold it. (P.S. Professor Larch did six feet without letting go!)''']
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH12_STEP, 4]
-    story: ch12
 - type: sign
   name: Lower Gantries Return Sign
   at: [26, 13]
@@ -55,28 +44,31 @@ events:
   name: Gantry Rain Puddle
   at: [14, 17]
   pages:
-  - commands: []
-    trigger: touch
-    move: fixed
+  - trigger: touch
     through: true
-    story: ch12
+    commands:
+    - {script: 'pbMessage(_INTL("You glance down at a dark rainwater puddle collecting between the iron deck plates."))
+
+        pbMessage(_INTL("For half a second, your reflection seems caught mid-yawn — then snaps sharply back to attention!"))
+
+        pbMessage(_INTL("Kit (blinking from the berth): Wait — did you just see that?! Do it again! ...Aw, it won''t."))
+
+        $game_self_switches[[326, @event_id, "A"]] = true
+
+        $game_map.need_refresh = true'}
+  - cond: {self: A}
+    trigger: touch
+    through: true
+    commands: []
 - type: event
   name: Kit the Courier
   at: [8, 13]
   pages:
-  - commands: ['Kit: That''s Captain Odessa''s emergency skiff right off the rail! Just a wing, a wicker basket, and one good rope.']
+  - graphic: {sprite: NPC 05, dir: left}
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 05, dir: left}
-    story: ch12
-  - commands: ['Kit: That''s Captain Odessa''s emergency skiff right off the rail! Just a wing, a wicker basket, and one good rope.', 'Kit: Professor Larch yelled
+    commands: ['Kit: That''s Captain Odessa''s emergency skiff right off the rail! Just a wing, a wicker basket, and one good rope.', 'Kit: Professor Larch yelled
         ''LECTURE FOURTEEN'' when it dropped six feet on the tether. Captain laughed so hard she had to sit down!']
-    trigger: action
-    move: fixed
-    graphic: {sprite: NPC 05, dir: left}
-    cond:
-      var: [CH12_STEP, 4]
-    story: ch12
 - type: event
   name: Smuggler Quartermaster
   at: [17, 19]
@@ -125,171 +117,4 @@ events:
   at: [19, 13]
   item: NUGGET
   hidden: true
-- type: event
-  name: Flight Safety
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-  - commands:
-    - {script: pfm_fade_out(8)}
-    - move:
-        who: player
-        route:
-        - {script: 'moveto(7, 12)'}
-        - turn_left
-        wait: true
-    - move:
-        who: Odessa (skiff)
-        route:
-        - graphic: [ODESSA, 0, 6, 0]
-        - {opacity: 255}
-        - through_on
-        - {script: 'moveto(3, 12)'}
-        - step_anime_on
-        wait: false
-    - move:
-        who: Larch (rope)
-        route:
-        - graphic: [LARCH, 0, 4, 0]
-        - {opacity: 255}
-        - {script: 'moveto(5, 12)'}
-        wait: true
-    - {script: pfm_fade_in(16)}
-    - {script: 'pbSEPlay("Anim/Wind1", 60, 80)'}
-    - {wait: 20}
-    - '\pf[ODESSA,happy,,Odessa (skiff)]Odessa: Drill! If it goes wrong tonight, this is your door.'
-    - 'Odessa: Safety briefing! There''s one rope. Hold it.'
-    - '\pf[LARCH,panic,question,Larch (rope)]Larch: Where is the rest of the briefing?'
-    - '\pf[ODESSA,smug,,Odessa (skiff)]Odessa: That was the long version.'
-    - '\pf[LARCH,angry,,Larch (rope)]Larch: I have a DOCTORATE in things that should not be airborne and this is all of them!'
-    - '\pf[ODESSA,happy,,Odessa (skiff)]Odessa: Professor, you invented the thing that''s eating the country.'
-    - 'Odessa: You don''t get to be scared of a kite.'
-    - '\pf[LARCH,deadpan,,Larch (rope)]Larch: ...That''s fair. I hate that that''s fair.'
-    - choices: [(Let go of the rope)]
-      branches:
-      - []
-      cancel: 1
-    - '\pf[LARCH,panic,exclaim,Larch (rope)]Larch: LECTURE FOURTEEN STARTS NOW—'
-    - {script: 'pbSEPlay("Anim/Wind5", 80, 110)'}
-    - move:
-        who: Odessa (skiff)
-        route:
-        - dir_fix_on
-        - {speed: 6}
-        - down
-        wait: false
-    - move:
-        who: Larch (rope)
-        route:
-        - jump: [0, 0]
-        wait: true
-    - {waitmove: true}
-    - {wait: 10}
-    - move:
-        who: Odessa (skiff)
-        route:
-        - jump: [0, 0]
-        - {speed: 2}
-        - up
-        - dir_fix_off
-        wait: true
-    - {script: 'pf_emote("Odessa (skiff)", :music)'}
-    - move:
-        who: Odessa (skiff)
-        route: [turn_down, wait 5, turn_right, wait 5, turn_down, wait 5, turn_right]
-        wait: true
-    - '\pf[ODESSA,happy,,Odessa (skiff)]Odessa: Six feet! She did six feet!'
-    - {script: 'pfm_face(:player, "Odessa (skiff)")'}
-    - 'Odessa: You heard her. Lecture fourteen. Don''t let me forget.'
-    - var: [CH12_STEP, 4]
-    - move:
-        who: player
-        route: [right, right, right, down, down, down, right, down, right, right, right, down, turn_down]
-        wait: true
-    - {script: "e = pfm_event(\"Reflection (puddle)\")\nif e\n  e.character_name = $game_player.character_name\n  e.direction = 2\n  e.opacity = 0\nend"}
-    - move:
-        who: Reflection (puddle)
-        route:
-        - {opacity: 130}
-        - step_anime_on
-        - wait 24
-        wait: true
-    - {script: 'pbSEPlay("Player bump", 50, 140)'}
-    - move:
-        who: Reflection (puddle)
-        route: [step_anime_off, turn_up]
-        wait: true
-    - {script: 'pf_emote(:player, :question)'}
-    - {script: 'pfm_face("Kit the Courier", :player)'}
-    - {script: 'pf_emote("Kit the Courier", :exclaim)'}
-    - 'Kit: Do it again!'
-    - {wait: 50}
-    - move:
-        who: Reflection (puddle)
-        route:
-        - {opacity: 70}
-        - wait 6
-        - {opacity: 0}
-        wait: true
-    trigger: autorun
-    move: fixed
-    cond:
-      var: [CH12_STEP, 3]
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH12_STEP, 4]
-  at: [0, 0]
-  story: ch12
-- type: event
-  name: Odessa (skiff)
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  at: [3, 12]
-  story: ch12
-- type: event
-  name: Larch (rope)
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  at: [5, 12]
-  story: ch12
-- type: event
-  name: Reflection (puddle)
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  at: [14, 18]
-  story: ch12
-- type: event
-  name: Curfew night
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-  - commands:
-    - if: '[2, 5, 6, 7].include?($game_variables[@@CH12_STEP])'
-      then:
-      - {script: 'pfm_tone(-58, -62, -6, 50, 0)'}
-    - {erase: true}
-    trigger: parallel
-    move: fixed
-    cond:
-      var: [CH12_STEP, 2]
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH12_STEP, 8]
-  at: [1, 0]
-  story: ch12
 raw: data/raw/326.npy

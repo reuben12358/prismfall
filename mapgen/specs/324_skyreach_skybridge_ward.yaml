@@ -158,15 +158,7 @@ events:
   - graphic: {sprite: NPC 05, dir: up}
     trigger: action
     move: fixed
-    commands:
-    - move:
-        who: Skybridge Child
-        route: [turn_up]
-        wait: true
-    - {script: 'pbSEPlay("Anim/Thunder1", 30, 60)'}
-    - {wait: 12}
-    - 'Child: My dad says there''s a dragon in it.'
-    - 'Child: My mum says there''s a dragon in everything if you''re drunk enough.'
+    commands: ['Child (pointing up at the storm): My dad says there''s a dragon in it.', 'Child: My mum says there''s a dragon in everything if you''re drunk enough.']
 - type: event
   name: Courier Relay Watchman
   at: [26, 11]
@@ -191,8 +183,7 @@ events:
   - graphic: {sprite: NPC 17, dir: up}
     trigger: action
     move: fixed
-    commands: ['Cloud-Gazer: East of here the Glass Road drops off the plateau onto Conductors'' Causeway.']
-    story: ch12
+    commands: ['Cloud-Gazer: East of here the Glass Road drops off the plateau onto Conductors'' Causeway. Folks say puddles out that way reflect a half-second late.']
 - type: event
   name: Skybridge Kilowattrel
   at: [43, 13]
@@ -216,26 +207,4 @@ events:
   at: [5, 20]
   item: WINGBALL
   hidden: true
-- type: event
-  name: Curfew night
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-  - commands:
-    - if: '[2, 5, 6, 7].include?($game_variables[@@CH12_STEP])'
-      then:
-      - {script: 'pfm_tone(-58, -62, -6, 50, 0)'}
-    - {erase: true}
-    trigger: parallel
-    move: fixed
-    cond:
-      var: [CH12_STEP, 2]
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH12_STEP, 8]
-  at: [0, 0]
-  story: ch12
 raw: data/raw/324.npy
