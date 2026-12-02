@@ -309,3 +309,31 @@ Until these exist, `tools/harness/visual/ch11/010_Ch11StoryCapture.rb` sets thos
 | 723 Ebbmouth Sea Grotto | the optional Surf revisit; the eel stall's new ledger line (on 160/167, the Ch4 owner's) |
 Ebbmouth's strike (CH11_STEP 8 -> 9, `:ch11_strike`) is on 160 / 167 (the Ch4 maps' owner). Until the roads exist,
 `tools/harness/visual/ch11/010_Ch11StoryCapture.rb` sets CH11_STEP 1 (Frostfang) by hand.
+
+## For Gemini: audit of the 11-27..12-02 push (Claude, 2026-12-02)
+Static checks (`tools/check_map_events.py`), the Centers, the tileset waves and a full `build.py --strict` of HEAD in a
+private copy (289 maps, every committed Map*.rxdata byte-identical). Our side is fixed; these are yours:
+1. **Gym 13 / Gym 14 charsets are not in the repo** (658 event pages): `pf_g13_{lamp,mirror,prism,filter,beam,boulder}`
+   on 370-374 (`cragholm_gym.py` `generate_gym13_sprites()`, lines 302-311, writes them locally but they were never
+   committed) and `pf_g14_{ghostwall,plate,pew,candle,bell}` on 390-394 (`gravenmoor_gym.py` has no generator for them).
+   Essentials draws a missing charset as a blank 32x32 (GifBitmap rescue), so the beams, mirrors, plates, pews, candles,
+   ghost walls and bells are invisible and both gyms are unreadable. Commit the PNGs to graphics/Characters (+ art/out).
+2. **`pbHasItem?` is not an Essentials v21.1 method** (its compiler rewrites it to `$bag.has?`, but our maps never pass
+   through that compiler): 400 "Bathysphere Master" and "Canal Salvager (Dive Hook)" (`cogsworth_town.py` 1229, 1250),
+   403 "Mega Stone: METAGROSSITE" p2 (2025, 2036), 413 "Warden Magnus" (`cogsworth_gym.py` 1578). They work now through
+   `mapgen/ruby/024_LegacyCalls.rb`; please write `$bag.has?(:X)`. (`Prismfall::Choices.is?`, used on 400 / 401, now exists.)
+3. **`pfm_gym_win` does not exist** (394 "Warden Ysolde Ashgrave", `gravenmoor_gym.py` 2065; 454 "Warden Celestine
+   Aubade", `gloaming_gym.py` 1573): guarded by `defined?`, so it never runs; drop it. Both scripts also play
+   `pbMEPlay("Badge get")` after `Prismfall.award_badge`, which already plays the badge jingle: it plays twice.
+4. **394 forces a double battle** (`gravenmoor_gym.py` 2052, `gym_battle(pfm_gym(:LEADER_YSOLDE), double: true)`), but
+   Core's GYMS has Gym 14 as a single (the doubles are Gyms 2, 6, 11, 16, 17) and Ysolde's teams are built for it. Drop
+   `double: true` (gym_battle follows the table) unless Reuben wants Gym 14 as a double.
+5. **403 STANDON:** "Mega Stone: METAGROSSITE" (40, 19) and "Arbiter Spec Crate" (35, 11) show tile 23262 on a walk-on
+   tile, so they run only when the player stands on them. Give the graphic a solid tile, or use a charset.
+6. **Tileset waves 3 / 4 left invisible walls:** tiles now fully transparent but still blocking (passage 0x0f) where the old
+   art was solid: 20597 and 20599 (wave 4 gothic plate, PF Rejuv row 2526, columns 5 and 7) on 140, 147, 240, 243, 245,
+   260, 280, 284, 303, 305, 592; 18871, 18879, 18924, 18934, 18945 (wave 3 Nordic longhouse kit) on 160, 167, 300, 304,
+   305, 309, 570 (top or edge rows of the old buildings; e.g. 303 (12, 1), (14, 1); 160 (55, 26), (19, 20)). Paint them
+   or clear their passage. No tile went the other way (newly drawn art on a passable floor tile), and no tile id moved.
+7. **390 REACH (approximate):** "Morwens Prayer Lectern" (19, 15) has no reachable side tile from the arrivals; the
+   sexton's `moveto` makes the check approximate. Confirm a tile beside it is open after the sexton moves you.
