@@ -264,6 +264,11 @@ module Prismfall
         return Narrative.store[:choices].has_key?(canonical(key))
       end
 
+      # Prismfall::Choices.is?(:ch16_rook, :leak_now) -> the choice was made with that value (map scripts use it)
+      def self.is?(key, value)
+        return made?(key) && get(key) == value
+      end
+
       # Records a decision. Returns false if refused (:once and already made).
       def self.make(key, value, show_effects = true)
         skip_effects = Narrative::LEGACY_ALIASES_SKIP_EFFECTS && legacy_alias?(key)

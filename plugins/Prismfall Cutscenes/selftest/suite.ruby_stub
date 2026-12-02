@@ -799,10 +799,12 @@ check "expressive lines leave nothing behind", $live == before && !X.active?, [$
 section "chapter opening cards (020)"
 K = Prismfall::ChapterCards
 check "ids: numbers, keys, names, slugs", K.resolve_key(5) == :CH05 && K.resolve_key(:PROLOGUE) == :CH00 && K.resolve_key("ch05_ten_years_of_light") == :CH05 &&
-      K.resolve_key(:fallmorn) == :CH22 && K.resolve_key("ruin route") == :CH23 && K.resolve_key(99).nil? && K.resolve_key(:NOPE).nil?
-check "V102 -> card: 0-21, post-game 23, none for the epilogue", K.key_for_chapter(0) == :CH00 && K.key_for_chapter(21) == :CH21 && K.key_for_chapter(22).nil? &&
-      K.key_for_chapter(23) == :CH22 && K.key_for_chapter(nil).nil?
-check "24 cards, each with the fields the player reads", K::CHAPTERS.length == 24 && K::CHAPTERS.values.all? { |c| c[:slug] && c[:num] && c[:title] && c[:act] && c[:location] && c[:cam].length == 6 && K::ParticleEmitter::COUNTS[c[:particle]] }
+      K.resolve_key(:fallmorn).nil? && K.resolve_key("ruin route") == :CH23 && K.resolve_key(99).nil? && K.resolve_key(:NOPE).nil?
+check "V102 -> card: 0-21, none for the epilogue (22) or the post-game (23)", K.key_for_chapter(0) == :CH00 && K.key_for_chapter(21) == :CH21 && K.key_for_chapter(22).nil? &&
+      K.key_for_chapter(23).nil? && K.key_for_chapter(nil).nil?
+check "23 cards, each with the three lines the player reads (no place line); the Ruin card is RUIN ROUTE / GILDED KING",
+      K::CHAPTERS.length == 23 && K::TEXT_MID.keys == [:act, :num, :title] && K::CHAPTERS[:CH23][:act] == "RUIN ROUTE" && K::CHAPTERS[:CH23][:num] == "GILDED KING" &&
+      K::CHAPTERS.values.all? { |c| c[:slug] && c[:num] && c[:title] && c[:act] && c[:cam].length == 6 && K::ParticleEmitter::COUNTS[c[:particle]] }
 $opt[:assets] = true
 missing = K::CHAPTERS.values.reject { |c| C::Gfx.resolve(K::ART_FOLDER + c[:slug]) }.map { |c| c[:slug] }
 check "every card has its painting", missing.empty?, missing.inspect

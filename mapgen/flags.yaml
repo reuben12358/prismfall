@@ -65,6 +65,19 @@ variables:
   G11_CHUTE_W: 359    # Gym 11 Mail Chute (332): West vane dir (0 west->B, 1 east->hub)
   # Gym 12 (Lucent Athenaeum Mind Hall - Ilsa Marr)
   G12_RESETS: 360
+  # Gyms 13-17 (Gemini's layouts; registered 2026-12-02 by the audit from each layout's own flag table)
+  G13_GLOW: 365       # Gym 13 Cragholm (cragholm_gym.py, 370-374): glow colour 0 red, 1 blue, 2 green, 3 amethyst
+  G13_HINT_371: 366   # Pell's hint tier in 371
+  G13_SEAM_SEQ: 367   # 374 Mastery: seam sequence 0..4
+  G14_ECHO_LEN: 370   # Gym 14 Gravenmoor (gravenmoor_gym.py, 390-394): echo length 0..12
+  G15_TICK_411: 375   # Gym 15 Cogsworth (cogsworth_gym.py, 410-413): 411 Tolerance Time-Clock 0..3
+  G15_TICK_412: 376   # 412 Crane Bay Tolerance Clock 0..3
+  G15_HINT_411: 377   # 411 Klink Foreman hint tier
+  G15_HINT_412: 378   # 412 Klink Foreman hint tier
+  G17_CLOCK: 385      # Gym 17 Gloaming (gloaming_gym.py, 450-454): Midnight Ballroom steps 0..40
+  COGS_LETTERS_MASK: 477  # Cogsworth (cogsworth_town.py) 400: ZE_LETTERS_DOWN commuters bitmask (bits 0..4 = 31)
+  COGS_SORT_C: 478    # 403 Strade Works sorting line Diverter C (0 off / 1 on; target 1)
+  COGS_SORT_DONE: 479 # 403 sorting line dispatched (1 = crate delivered to the Metagrossite chute)
   G11_ARCHIVE_BITS: 455 # Gym 11 Dead-Letter Archive Mastery (332): 4-kingdom bitmask (1..15)
   G10_FALLS: 350      # Gym 10 (310-315): total falls through ice -> Liv hint tiers & Net-Mender reaction
   G10_RETURN_ROOM: 351 # Gym 10 (316): return room ID (310/311/312/315) for climb-out ladder
@@ -150,6 +163,31 @@ switches:
   G12_ATRIUM: 361
   G12_GALLERY: 362
   G12_QUIET_DONE: 363
+  # Gyms 13-17 (Gemini's layouts; registered 2026-12-02 by the audit from each layout's own flag table)
+  G13_GATE_1: 365     # Gym 13 Cragholm (cragholm_gym.py, 370-374): 371 Blue Gate
+  G13_GATE_2: 366     # 372 Amethyst Gate
+  G13_STORY_DONE: 367 # 374 Mastery solved (NE fugitive alcove; 373 Bastian reads it)
+  G13_TEACH_DONE: 368 # 370 Teach Gate
+  G13_SIDE_371: 369   # 371 Side Alcove shutter
+  G14_NAVE_DONE: 370  # Gym 14 Gravenmoor (gravenmoor_gym.py, 390-394): 391 Living Nave solved
+  G14_CRYPT_DONE: 371 # 393 Requiem Crypt solved (North Chancel Gate)
+  G14_CHAPEL_DONE: 372 # 390 Morwen's chapel lectern
+  G14_TEACH_DONE: 373 # 390 teach: Grand Nave Arch to 391
+  G14_CRYPT_PHASE: 374 # 393 Living Phase OFF / Dead Phase ON
+  G15_VALVE_A: 375    # Gym 15 Cogsworth (cogsworth_gym.py, 410-413): 411 Steam-Valve A
+  G15_VALVE_B: 376    # 411 Steam-Valve B
+  G15_VALVE_C: 377    # 411 Steam-Valve C
+  G15_LINE_DONE: 378  # 411 cleared / puzzle skip
+  G15_P4_JAM: 379     # 412 Press P4 jammed by Crate 2
+  G15_VALVE_X: 475    # 412 Conveyor Valve X (Lane 2 direction)
+  G15_VALVE_Y: 476    # 412 Conveyor Valve Y (Lane 3 direction)
+  G15_P2_JAM: 477     # 412 Press P2 jammed by Crate 1
+  COGS_SORT_A: 478    # Cogsworth (cogsworth_town.py) 403 Strade Works sorting line Diverter A (target ON)
+  COGS_SORT_B: 479    # 403 Diverter B (target OFF)
+  G17_PATH_DONE: 385  # Gym 17 Gloaming (gloaming_gym.py, 450-454): 451 Red Path done
+  G17_BALL_DONE: 386  # 452 Midnight Ballroom done
+  G17_PRINCESSES: 387 # 453 the Eight Princesses (Moon-Gate)
+  G17_NINTH_DONE: 388 # 450 the Ninth Door Mastery
   G11_L6: 455         # Gym 11 Gust Deck (331): Lane L6 direction (OFF P3->P1, ON P1->P3)
   G11_CHUTE_DONE: 456 # Gym 11 Mail Chute (332): All 3 Pigeonholes filled, North Shutter open
   G11_ARCHIVE_DONE: 457 # Gym 11 Dead-Letter Archive Mastery (332): 4 parcels sorted + Morwen bundle kept

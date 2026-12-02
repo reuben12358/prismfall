@@ -16,11 +16,16 @@ Kinds (one line per finding: LEVEL kind map NNN "event": message):
   method    every method a script calls with no receiver (foo(...), and bare pbXxx / pf_xxx / pfm_xxx) and every
             Const.meth / Const::Const is defined somewhere in plugins/, maps_out/Plugins/, mapgen/ruby/, Essentials
             (--essentials, read only) or the base project's third-party plugins (--base/Plugins, read only).
+            A method or module a map's own event script defines at run time (`def`, `alias`, `module`, `const_set`:
+            Gemini's gym bootstraps) is INFO on that map and WARN on a map that only calls it; a call guarded by
+            `defined?(name)` that names nothing is INFO (it never runs).
   item / species / move   ids the events hand out, battle or test exist in PBS (base + Gen 9 pack + ours).
             pfm_item / pfm_has? / pfm_take of an id with no PBS entry is a story item (INFO).
   flag      switch / variable NAMES resolve (design/FLAGS.md, mapgen/flags.yaml) and numeric ids don't collide:
             ERROR when a numeric id is registered to (or used by) another area with another meaning; WARN when a
-            puzzle id (>300) is used by number and not registered in flags.yaml; INFO for numeric story ids.
+            puzzle id (>300) is used by number and not registered in flags.yaml; INFO for numeric story ids. A
+            REGISTERED id that one area writes and another only reads (page conditions, branches, script reads) is
+            INFO, not a collision.
   registry  game over ids, narrative choice keys and values, Trials talk keys / trials / quests, event Pokémon,
             bosses and pfm_cutscene scene ids exist in the plugins' registries.
   graphic   every charset an event page shows exists (graphics/Characters, maps_out/Graphics, the base project).
@@ -211,8 +216,8 @@ def walk_cmds(cmds, U, where, guards=frozenset()):
         if isinstance(c, str): U.add('text', c, where); continue
         if not isinstance(c, dict): continue
         if 'if' in c: U.add('cond', str(c['if']), where, guards)
-        if 'if_switch' in c: U.add('switch', c['if_switch'][0], where)
-        if 'if_var' in c: U.add('var', c['if_var'][0], where)
+        if 'if_switch' in c: U.add('switch_cond', c['if_switch'][0], where)
+        if 'if_var' in c: U.add('var_cond', c['if_var'][0], where)
         g = guards | {int(x) for x in P_GUARD.findall(str(c['if']))} | set(P_IGUARD.findall(str(c['if']))) if 'if' in c else guards
         if 'then' in c: walk_cmds(c['then'], U, where, g)
         if 'else' in c: walk_cmds(c['else'], U, where, guards)
@@ -247,9 +252,9 @@ def walk_route(route, U, where):
 
 def walk_cond(c, U, where):
     if not c: return
-    if c.get('switch') is not None: U.add('switch', c['switch'], where)
-    if c.get('switch2') is not None: U.add('switch', c['switch2'], where)
-    if c.get('var'): U.add('var', c['var'][0], where)
+    if c.get('switch') is not None: U.add('switch_cond', c['switch'], where)
+    if c.get('switch2') is not None: U.add('switch_cond', c['switch2'], where)
+    if c.get('var'): U.add('var_cond', c['var'][0], where)
 
 
 def walk_event(e, U, mid):
@@ -276,7 +281,7 @@ def walk_event(e, U, mid):
         if e.get('gfx'): U.add('graphic', e['gfx'][0], where)
         if e.get('to'): U.add('transfer', e['to'].get('map'), where)
         if e.get('locked'):
-            U.add('switch', e['locked']['until'], where)
+            U.add('switch_cond', e['locked']['until'], where)
             walk_cmds(e['locked'].get('commands'), U, where)
     elif t in ('warp', 'exit'):
         if e.get('to'): U.add('transfer', e['to'].get('map'), where)
@@ -350,7 +355,7 @@ REG_CALLS = [('game_over', re.compile(r'game_over\(\s*:([A-Z][A-Z0-9_]*)')),
              ('eventmon', re.compile(r'(?:pf_event_\w+|EventMons\.\w+)\(\s*:([A-Z][A-Z0-9_]*)')),
              ('boss', re.compile(r'Bosses\.(?:wild_battle|exists\?|get)\(\s*:([A-Z][A-Z0-9_]*)')),
              ('scene', re.compile(r'(?:pfm_cutscene|Cutscene\.play_scene)\(\s*:([A-Z][A-Z0-9_]*)'))]
-P_BARE_CALL = re.compile(r'(?<![.\w:$@?!])([a-z_][A-Za-z0-9_]*[?!]?)\s*\(')
+P_BARE_CALL = re.compile(r'(?<![.\w:$@?])(?<!\w!)([a-z_][A-Za-z0-9_]*[?!]?)\s*\(')   # `!foo(` is a call; `foo!(` isn't two
 P_BARE_PREFIX = re.compile(r'(?<![.\w:$@])((?:pb[A-Z]|pfm?_)[A-Za-z0-9_]*[?!]?)(?![\w(?!])')
 P_CONST_CALL = re.compile(r'(?<![\w:$@])((?:[A-Z]\w*::)*[A-Z]\w*)\.([a-z_][A-Za-z0-9_]*[?!]?)')
 P_CONST_PATH = re.compile(r'(?<![\w:.$@])([A-Z]\w*(?:::[A-Z]\w*)+)')
@@ -358,7 +363,8 @@ P_GUARD = re.compile(r'(?:pbRgssExists\?|FileTest\.exist\?|File\.exist\?|safeExi
 OBJECT_METHODS = {'new', 'class', 'name', 'constants', 'const_get', 'const_defined?', 'instance_methods',
                   'method_defined?', 'respond_to?', 'send', 'public_send', 'is_a?', 'nil?', 'instance_variable_get',
                   'instance_variable_set', 'instance_variable_defined?', 'freeze', 'frozen?', 'inspect', 'to_s',
-                  'methods', 'singleton_class', 'module_eval', 'class_eval', 'define_method', 'private_method_defined?'}
+                  'methods', 'singleton_class', 'module_eval', 'class_eval', 'define_method', 'private_method_defined?',
+                  'const_set', 'module_function', 'define_singleton_method', 'extend', 'include', 'attr_accessor'}
 
 
 def locals_of(code):
@@ -419,6 +425,8 @@ def main():
 
     # every spec: map ids, owners, and every switch / variable use (the collision index)
     spec_ids, owner_of, uses_all = set(), {}, collections.defaultdict(set)
+    writes_all = collections.defaultdict(set)
+    rt_meth, rt_const = collections.defaultdict(set), collections.defaultdict(set)   # name -> maps whose scripts define it
     selected = []
     for f in all_files + [f for f in files if f not in all_files]:
         for d, owner in spec_docs(f):
@@ -428,6 +436,12 @@ def main():
             for kind, payload, where, _g in U.items:
                 for k, i in id_uses(kind, payload, flag_names):
                     uses_all[(k, i)].add(d['id'])
+                for k, i in id_writes(kind, payload, flag_names):
+                    writes_all[(k, i)].add(d['id'])
+                if kind == 'script' and ('def ' in payload or 'const_set' in payload or 'module ' in payload):
+                    ms, cs = script_defs(payload)
+                    for n in ms: rt_meth[n].add(d['id'])
+                    for n in cs: rt_const[n].add(d['id'])
             if f in files and (not want_ids or d['id'] in want_ids):
                 selected.append((f, d, owner, U))
 
@@ -441,7 +455,8 @@ def main():
         mid = d['id']
         ev_names = {e.get('name') for e in d.get('events') or []}
         for kind, payload, where, guards in U.items:
-            C({'script': 'script', 'cond': 'script', 'switch': 'flag', 'var': 'flag', 'boss': 'species'}.get(kind, kind))
+            C({'script': 'script', 'cond': 'script', 'switch': 'flag', 'var': 'flag', 'switch_cond': 'flag', 'var_cond': 'flag',
+               'boss': 'species'}.get(kind, kind))
             if kind == 'trainer':
                 check_trainer(payload, where, ours, stock, ttypes, F)
             elif kind == 'item':
@@ -456,7 +471,7 @@ def main():
             elif kind == 'boss':
                 if payload.get('id') not in R['boss']: F('WARN', 'registry', where, 'boss :%s not registered (plain WildBattle fallback)' % payload.get('id'))
                 if payload.get('species') not in species: F('ERROR', 'species', where, 'boss species :%s not in PBS' % payload.get('species'))
-            elif kind in ('switch', 'var'):
+            elif kind in ('switch', 'var', 'switch_cond', 'var_cond'):
                 check_flag_name(kind, payload, where, flag_names, F)
             elif kind == 'text':
                 for v in P_TEXTVAR.findall(payload):
@@ -467,7 +482,7 @@ def main():
                 payload = P_EVREF.sub('1', payload)
                 payload = P_ATAT.sub(lambda m: str(flag_names['variables'].get(m.group(1), flag_names['switches'].get(m.group(1), 0))) if (m.group(1) in flag_names['variables'] or m.group(1) in flag_names['switches']) else m.group(0), payload)
                 check_script(payload, kind, where, rb, items, species, moves, ours, stock, ttypes, gyms, gym_by_type, R,
-                             flag_names, spec_ids, built, F, guards)
+                             flag_names, spec_ids, built, F, guards, rt=(rt_meth, rt_const))
                 ruby_blocks.append((where, kind, payload))
         # numeric ids: collisions
         seen = set()
@@ -475,7 +490,7 @@ def main():
             for k, i in id_uses(kind, payload, flag_names, numeric_only=True):
                 if (k, i, where[0]) in seen: continue
                 seen.add((k, i, where[0]))
-                check_collision(k, i, where, flag_ids, uses_all, owner_of, owner, F)
+                check_collision(k, i, where, flag_ids, uses_all, owner_of, owner, F, writes_all, mid in writes_all.get((k, i), ()))
 
     if not a.no_ruby and ruby_blocks:
         ruby_syntax(ruby_blocks, F)
@@ -508,8 +523,8 @@ def main():
 def id_uses(kind, payload, flag_names, numeric_only=False):
     """(S|V, id) pairs a use touches."""
     out = []
-    if kind in ('switch', 'var'):
-        k = 'S' if kind == 'switch' else 'V'
+    if kind in ('switch', 'var', 'switch_cond', 'var_cond'):
+        k = 'S' if kind.startswith('switch') else 'V'
         if isinstance(payload, int): out.append((k, payload))
         elif not numeric_only and isinstance(payload, str):
             i = flag_names['switches' if k == 'S' else 'variables'].get(payload)
@@ -525,7 +540,34 @@ def id_uses(kind, payload, flag_names, numeric_only=False):
     return out
 
 
+P_SWVAR_WRITE = re.compile(r'\$game_(switches|variables)\[\s*(\d+)\s*\]\s*(?:=(?![=~>])|[-+*/|&]=|\|\|=)|\bpbSet\(\s*(\d+)')
+
+
+def id_writes(kind, payload, flag_names):
+    """(S|V, id) pairs a use ASSIGNS (event switch / variable commands, route switch_on/off, script assignments).
+    Page conditions, conditional branches, locked doors and script reads are reads."""
+    if kind in ('switch', 'var'): return id_uses(kind, payload, flag_names)
+    out = []
+    if kind == 'script':
+        for m in P_SWVAR_WRITE.finditer(payload):
+            if m.group(1): out.append(('S' if m.group(1) == 'switches' else 'V', int(m.group(2))))
+            else: out.append(('V', int(m.group(3))))
+    return out
+
+
+P_DEF = re.compile(r'\bdef\s+(?:self\.)?([a-z_]\w*[?!=]?)|\balias\s+:?([a-z_]\w*[?!]?)|\balias_method\s*\(?\s*:([a-z_]\w*[?!]?)')
+P_DEFCONST = re.compile(r'\b(?:module|class)\s+(?:::)?([A-Z]\w*)|const_set\(\s*:([A-Z]\w*)|\b([A-Z]\w*)\s*=\s*(?:Module|Class)\.new')
+
+
+def script_defs(code):
+    """methods and constants a map's own event script defines at run time (Gemini's gym bootstraps: `unless
+    defined?(::PrismfallGym13) ... ::Object.const_set(:PrismfallGym13, mod)`)."""
+    s = strip_ruby(code)
+    return {next(g for g in m if g) for m in P_DEF.findall(s)}, {next(g for g in m if g) for m in P_DEFCONST.findall(s)}
+
+
 def check_flag_name(kind, payload, where, flag_names, F):
+    kind = kind.replace('_cond', '')
     if isinstance(payload, str):
         reg = flag_names['switches' if kind == 'switch' else 'variables']
         if payload not in reg: F('ERROR', 'flag', where, 'unknown %s name %r (build.py fails)' % (kind, payload))
@@ -534,7 +576,7 @@ def check_flag_name(kind, payload, where, flag_names, F):
 GLOBAL_PUZZLE = {('S', 301), ('S', 302)}
 
 
-def check_collision(k, i, where, flag_ids, uses_all, owner_of, owner, F):
+def check_collision(k, i, where, flag_ids, uses_all, owner_of, owner, F, writes_all=None, i_write=True):
     regs = flag_ids.get((k, i), [])
     label = '%s%d' % (k, i)
     if i <= 100:
@@ -549,6 +591,20 @@ def check_collision(k, i, where, flag_ids, uses_all, owner_of, owner, F):
     others = sorted({owner_of.get(m, '?') for m in uses_all.get((k, i), ()) if owner_of.get(m) != owner})
     if regs:
         F('INFO', 'flag', where, '%s by number = %s' % (label, '/'.join('%s (%s)' % r for r in regs)))
+    if others and regs and writes_all is not None:
+        # a REGISTERED id that only one area writes and another only reads is a cross-reference, not a collision
+        other_writers = sorted({owner_of.get(m, '?') for m in writes_all.get((k, i), ()) if owner_of.get(m) != owner})
+        maps = sorted(m for m in uses_all[(k, i)] if owner_of.get(m) != owner)
+        if not i_write and not other_writers:
+            others = []      # nobody else writes it either: same as an unshared registered read
+        elif not i_write:
+            F('INFO', 'flag', where, '%s read here; written by %s (maps %s), registered as %s' % (
+                label, ', '.join(other_writers), ', '.join(map(str, maps[:8])), '/'.join(n for n, _ in regs)))
+            return
+        elif not other_writers:
+            F('INFO', 'flag', where, '%s also read by %s (maps %s), registered as %s' % (
+                label, ', '.join(others), ', '.join(map(str, maps[:8])), '/'.join(n for n, _ in regs)))
+            return
     if others:
         maps = sorted(m for m in uses_all[(k, i)] if owner_of.get(m) != owner)
         F('ERROR', 'flag', where, '%s is also used by %s (maps %s)%s' % (
@@ -586,8 +642,16 @@ def graphic_exists(name, dirs):
 
 
 def check_script(code, kind, where, rb, items, species, moves, ours, stock, ttypes, gyms, gym_by_type, R, flag_names,
-                 spec_ids, built, F, guards=frozenset()):
+                 spec_ids, built, F, guards=frozenset(), rt=None):
     raw = code
+    rt_meth, rt_const = rt or ({}, {})
+    def runtime(name, table, what):
+        """True when a map event script defines it (INFO on this map, WARN when only another map does)."""
+        maps = table.get(name)
+        if not maps: return False
+        if where[0] in maps: F('INFO', 'method', where, '%s is defined by this map\'s own event script (run-time)' % what)
+        else: F('WARN', 'method', where, '%s is defined only by the event scripts of map(s) %s: it exists only after one of them ran this session' % (what, ', '.join(map(str, sorted(maps)[:6]))))
+        return True
     guards = guards | {int(x) for x in P_GUARD.findall(raw)} | set(P_IGUARD.findall(raw))
     # trainers
     for m in P_TB.finditer(raw):
@@ -658,21 +722,33 @@ def check_script(code, kind, where, rb, items, species, moves, ours, stock, ttyp
     loc = locals_of(s)
     called = set(P_BARE_CALL.findall(s)) | set(P_BARE_PREFIX.findall(s))
     SCRIPT_REFS['method'] += len(called) + len(set(P_CONST_CALL.findall(s)))
+    own_m, own_c = script_defs(raw)            # defined in this very block (a bootstrap's own helpers)
+    guarded = set(re.findall(r'defined\?\(\s*(?:::)?([A-Za-z_]\w*[?!]?)', s))
     for name in sorted(called):
-        if name in RUBY_KEYWORDS or name in loc or name in rb.methods: continue
+        if name in RUBY_KEYWORDS or name in loc or name in rb.methods or name in own_m or name in OBJECT_METHODS: continue
+        if runtime(name, rt_meth, name): continue
+        if name in guarded:
+            F('INFO', 'method', where, '%s is not defined anywhere; the call is guarded by defined?(%s), so it never runs' % (name, name)); continue
         F('ERROR', 'method', where, '%s is not defined in plugins, maps_out/Plugins, mapgen/ruby or Essentials' % name)
     for const, meth in set(P_CONST_CALL.findall(s)):
         segs = const.split('::')
         if segs[0] in RGSS: continue
-        bad = [x for x in segs if x not in rb.consts and x not in RGSS]
-        if bad: F('ERROR', 'method', where, '%s: constant %s is not defined' % (const, bad[0])); continue
-        if meth in OBJECT_METHODS: continue
-        if meth not in rb.methods: F('ERROR', 'method', where, '%s.%s is not defined' % (const, meth))
+        bad = [x for x in segs if x not in rb.consts and x not in RGSS and x not in own_c]
+        if bad:
+            if all(x in rt_const or x in own_c for x in bad):
+                if runtime(bad[0], rt_const, '%s.%s (%s)' % (const, meth, bad[0])): continue
+            F('ERROR', 'method', where, '%s: constant %s is not defined' % (const, bad[0])); continue
+        if meth in OBJECT_METHODS or meth in own_m: continue
+        if meth not in rb.methods:
+            if runtime(meth, rt_meth, '%s.%s' % (const, meth)): continue
+            F('ERROR', 'method', where, '%s.%s is not defined' % (const, meth))
     for path in set(P_CONST_PATH.findall(s)):
         segs = path.split('::')
         if segs[0] in RGSS: continue
-        bad = [x for x in segs if x not in rb.consts and x not in RGSS]
-        if bad: F('ERROR', 'method', where, '%s: constant %s is not defined' % (path, bad[0]))
+        bad = [x for x in segs if x not in rb.consts and x not in RGSS and x not in own_c]
+        if bad:
+            if all(x in rt_const for x in bad) and runtime(bad[0], rt_const, path): continue
+            F('ERROR', 'method', where, '%s: constant %s is not defined' % (path, bad[0]))
 
 
 RUBY_CHECK = r'''

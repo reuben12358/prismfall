@@ -1,17 +1,19 @@
 #===============================================================================
 # Prismfall Cutscenes - 020 Chapter opening cards
-# (Gemini spec 2026-11-24_rejuv-chapter-opening-cards: the 24 paintings, the
+# (Gemini spec 2026-11-24_rejuv-chapter-opening-cards: the paintings, the
 #  manifest and the particle emitter are Gemini's; the player, the once-a-chapter
-#  flag and the V102 hook were reworked on install, see gemini_recommends/REVIEW.md)
+#  flag and the V102 hook were reworked on install, see gemini_recommends/REVIEW.md.
+#  2026-12-02, Gemini's 2026-12-01 proposal from Reuben's review: no place line,
+#  no post-game "Fallmorn" card, the Ruin card reads RUIN ROUTE / GILDED KING.)
 #-------------------------------------------------------------------------------
 # A six-second opening page for a chapter: the chapter's painting
 # (Graphics/Pictures/ChapterCards/<slug>.png, 512x384, no text) under a slow
-# pan, drifting particles, a dark ribbon, and "ACT / CHAPTER n / Title / place"
+# pan, drifting particles, a dark ribbon, and "ACT / CHAPTER n / Title"
 # coming in one line at a time. USE or BACK skips it after 1.5 s.
 #
 #   pf_chapter_card                 the card of the current chapter (V102), once a save
 #   pf_chapter_card(12)             chapter 12's card, once a save
-#   pf_chapter_card(:RUIN)          :PROLOGUE, :FALLMORN, :CH07, "ch05_ten_years_of_light", ...
+#   pf_chapter_card(:RUIN)          :PROLOGUE, :CH07, "ch05_ten_years_of_light", ...
 #   pf_chapter_card(5, force: true) again, even if it has been shown
 #   pbChapterOpeningCard(id, duration: 6.0, skippable: true, play_chime: true, duck_bgm: false)
 #                                   Gemini's call: always plays, never marks the chapter as shown
@@ -20,7 +22,7 @@
 # chapter plays there and then, once a save (the list is saved in
 # $PokemonGlobal). Set from anywhere else (a battle, the debug menu) it waits
 # until the player is standing free on the map. V102 0-21 are the Prologue and
-# Chapters 1-21; 23 (post-game) is "Fallmorn"; 22 (the epilogue) has no card.
+# Chapters 1-21; 22 (the epilogue) and 23 (the post-game) have no card.
 # The Ruin Route does not move V102: call pf_chapter_card(:RUIN) where it begins.
 #   Prismfall::ChapterCards.auto = false    turns the automatic card off
 # (it is off by default under the capture harness, ENV["DEMO_PLAN"]).
@@ -36,22 +38,22 @@ module Prismfall
     VIEWPORT_Z       = 100_000      # above message boxes and the black of a screen fade
     TARGET_W         = 512
     TARGET_H         = 384
-    RIBBON_H         = 110   # [PF] was 96: the bottom rule struck through the location line (Gemini QA 2026-11-26)
+    RIBBON_H         = 96    # three lines (act, chapter, title); it was 110 while a place line sat under the title
     # Where each text line's middle sits, in pixels below the ribbon's top rule. text_sprite centres the drawn glyphs
     # on these, so they land in the same place whether the engine's draw_text centres text in its rect or puts it at
     # the top: in the Linux mkxp-z capture the old 40 px rects were top-aligned, so the act line sat on the top rule
-    # and the location floated mid-ribbon (2026-11-26 capture).
-    TEXT_MID         = { :act => 16, :num => 34, :title => 59, :loc => 87 }
+    # and the location floated mid-ribbon (2026-11-26 capture). The place line is gone (Reuben, 2026-12-01).
+    TEXT_MID         = { :act => 23, :num => 41, :title => 66 }
     LEAD_SEC         = 0.30         # the map fades to black before the painting, and back after
     SKIP_GRACE_SEC   = 1.5
     SKIP_FADE_SEC    = 0.45
     CHAPTER_VAR      = 102          # V102 STORY_CHAPTER (design/FLAGS.md)
-    POSTGAME_VALUE   = 23           # V102 in the post-game -> :CH22 "Fallmorn"
 
     CHIME_SE      = "Chapter Card Prismatic Wipe"     # audio/gemini_cc0/SE; silent when not installed
     RUIN_CHIME_SE = "Glitch Tear Static"
 
-    # Complete 24-chapter manifest (Prologue, Chapters 1-21, Post-Game Fallmorn, Ruin Route)
+    # The 23 cards: Prologue, Chapters 1-21, Ruin Route (the post-game "Fallmorn" card was dropped, Reuben 2026-12-01;
+    # its painting ch22_postgame_fallmorn.png stays on disk, unused). `location:` is kept as a note; it is not drawn.
     CHAPTERS = {
       :CH00 => {
         slug:     "ch00_prologue",
@@ -339,25 +341,11 @@ module Prismfall
         ribbon_y: 248,
         ruin:     false
       },
-      :CH22 => {
-        slug:     "ch22_postgame_fallmorn",
-        num:      "POST-GAME",
-        title:    "Fallmorn",
-        act:      "POST-GAME · FALLMORN",
-        location: "Ferrow's Landing · Dawn Strait",
-        particle: :fallmorn,
-        accent:   [248, 198, 104],
-        accent2:  [122, 218, 196],
-        cam:      [1.085, 1.015, -0.024, 0.022, 0.010, -0.008],
-        ribbon_y: 246,
-        ruin:     false
-      },
       :CH23 => {
         slug:     "ch23_ruin_route",
-        num:      "RUIN ROUTE",
+        num:      "GILDED KING",
         title:    "Every Type and None",
-        act:      "RUIN ROUTE · GILDED KING",
-        location: "Shattered Sanctuary · AF 0",
+        act:      "RUIN ROUTE",
         particle: :gildeddust,
         accent:   [255, 192, 74],
         accent2:  [255, 236, 162],
@@ -391,9 +379,6 @@ module Prismfall
       :LAST_GATE             => :CH19,
       :FESTIVAL_OF_CHAMPIONS => :CH20,
       :SOVEREIGN             => :CH21,
-      :POSTGAME              => :CH22,
-      :FALLMORN              => :CH22,
-      :POST_GAME             => :CH22,
       :RUIN                  => :CH23,
       :RUIN_ROUTE            => :CH23,
       :EVERY_TYPE_AND_NONE   => :CH23
@@ -429,7 +414,6 @@ module Prismfall
       def key_for_chapter(value)
         return nil if !value.is_a?(Integer)
         return format("CH%02d", value).to_sym if value.between?(0, 21)
-        return :CH22 if value == POSTGAME_VALUE
         return nil
       end
 
@@ -918,7 +902,6 @@ module Prismfall
         text_sprite(:act, @cfg[:act], 15, Color.new(*@cfg[:accent]), true, false, @ribbon_y + TEXT_MID[:act], 50)
         text_sprite(:num, "—  #{@cfg[:num]}  —", 17, Color.new(244, 224, 178), true, false, @ribbon_y + TEXT_MID[:num], 51)
         text_sprite(:title, @cfg[:title], 30, Color.new(252, 249, 240), true, true, @ribbon_y + TEXT_MID[:title], 52)
-        text_sprite(:loc, @cfg[:location], 15, Color.new(204, 216, 238), false, false, @ribbon_y + TEXT_MID[:loc], 53)
         curtain = sprite(:curtain, black, 90)
         curtain.opacity = 0
         hide_layers
@@ -1044,7 +1027,6 @@ module Prismfall
         animate_text(@sprites[:act],   @ribbon_y + TEXT_MID[:act],   t, 1.35, 1.88, 5, out_fade)
         animate_text(@sprites[:num],   @ribbon_y + TEXT_MID[:num],   t, 1.65, 2.20, 6, out_fade)
         animate_text(@sprites[:title], @ribbon_y + TEXT_MID[:title], t, 2.00, 2.68, 9, out_fade)
-        animate_text(@sprites[:loc],   @ribbon_y + TEXT_MID[:loc],   t, 2.52, 3.12, 4, out_fade)
       end
 
       def animate_text(sp, target_y, t, t0, t1, slide_px, out_fade)
