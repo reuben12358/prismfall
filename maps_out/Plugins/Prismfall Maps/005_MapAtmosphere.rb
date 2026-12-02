@@ -143,6 +143,17 @@ module PrismfallMaps
     306 => [10, 2, -10, 6],   # Whalebone Keep - Mead Hall
     307 => [8, 2, -6, 8],   # Whalebone Keep - Thane's Seat
     308 => [-22, -10, 16, 16],   # Whalebone Keep - Ice Vault
+    320 => [-6, -4, 6, 8],   # Skyreach - Mast Ward
+    321 => [-2, -2, 2, 4],   # Skyreach Pokémon Center
+    322 => [-2, -2, 2, 4],   # Skyreach Mart
+    323 => [-10, -8, 2, 10],   # Skyreach - Lower Gantries
+    324 => [-4, -2, 8, 8],   # Skyreach - Skybridge Ward
+    325 => [4, 2, -2, 0],   # Gale Post Hall
+    326 => [-14, -12, -2, 14],   # Skyreach - Smugglers' Gantry
+    330 => [-4, -4, 6, 6],   # Skyreach Gym - Entrance
+    331 => [-4, -4, 6, 6],   # Skyreach Gym - Puzzle Room 1
+    332 => [-4, -4, 6, 6],   # Skyreach Gym - Puzzle Room 2
+    333 => [-4, -4, 8, 8],   # Skyreach Gym - Warden Arena
     520 => [4, 4, -4, 0],   # The Ferrymen's Mile
     521 => [6, 4, -4, 0],   # Windfall Row
     522 => [-14, -18, 22, 46],   # The Glassed Orchard

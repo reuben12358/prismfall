@@ -811,6 +811,74 @@ ShowArea = true
 BattleBack = cave1
 MapPosition = 0,3,2
 #-------------------------------
+[320]   # Skyreach - Mast Ward
+Name = Skyreach - Mast Ward
+Outdoor = true
+ShowArea = true
+HealingSpot = 320,8,19
+MapPosition = 0,19,14
+BattleBack = city
+#-------------------------------
+[321]   # Skyreach Pokémon Center
+Name = Skyreach Pokémon Center
+ShowArea = false
+HealingSpot = 320,8,19
+MapPosition = 0,19,14
+#-------------------------------
+[322]   # Skyreach Mart
+Name = Skyreach Mart
+MapPosition = 0,19,14
+#-------------------------------
+[323]   # Skyreach - Lower Gantries
+Name = Skyreach - Lower Gantries
+Outdoor = true
+ShowArea = true
+MapPosition = 0,19,14
+BattleBack = city
+#-------------------------------
+[324]   # Skyreach - Skybridge Ward
+Name = Skyreach - Skybridge Ward
+Outdoor = true
+ShowArea = true
+MapPosition = 0,19,14
+BattleBack = city
+#-------------------------------
+[325]   # Gale Post Hall
+Name = Gale Post Hall
+MapPosition = 0,19,14
+SnapEdges = true
+#-------------------------------
+[326]   # Skyreach - Smugglers' Gantry
+Name = Skyreach - Smugglers' Gantry
+Outdoor = true
+ShowArea = true
+MapPosition = 0,19,14
+BattleBack = city
+#-------------------------------
+[330]   # Skyreach Gym - Entrance
+Name = Skyreach Gym
+SnapEdges = true
+MapPosition = 0,19,14
+BattleBack = indoor3
+#-------------------------------
+[331]   # Skyreach Gym - Puzzle Room 1
+Name = Skyreach Gym
+SnapEdges = true
+MapPosition = 0,19,14
+BattleBack = indoor3
+#-------------------------------
+[332]   # Skyreach Gym - Puzzle Room 2
+Name = Skyreach Gym
+SnapEdges = true
+MapPosition = 0,19,14
+BattleBack = indoor3
+#-------------------------------
+[333]   # Skyreach Gym - Warden Arena
+Name = Skyreach Gym
+SnapEdges = true
+MapPosition = 0,19,14
+BattleBack = indoor3
+#-------------------------------
 [520]   # The Ferrymen's Mile
 Name = The Ferrymen's Mile
 Outdoor = true

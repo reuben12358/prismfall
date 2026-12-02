@@ -137,6 +137,17 @@ module PrismfallMaps
     306 => { :bgm => "Theme - Accord", :bgs => "" },   # Whalebone Keep - Mead Hall
     307 => { :bgm => "Theme - Accord", :bgs => "" },   # Whalebone Keep - Thane's Seat
     308 => { :bgm => "Dungeon - Ruins", :bgs => "Drip - Nadir", :bgs_volume => 45 },   # Whalebone Keep - Ice Vault
+    320 => { :bgm => "Town - Zenith", :bgs => "Wind - Isenmar", :bgs_volume => 60, :rain => true },   # Skyreach - Mast Ward
+    321 => { :bgs => "" },   # Skyreach Pokémon Center
+    322 => { :bgs => "" },   # Skyreach Mart
+    323 => { :bgm => "Town - Zenith", :bgs => "Wind - Isenmar", :bgs_volume => 65, :rain => true },   # Skyreach - Lower Gantries
+    324 => { :bgm => "Town - Zenith", :bgs => "Wind - Isenmar", :bgs_volume => 70, :rain => true },   # Skyreach - Skybridge Ward
+    325 => { :bgm => "Town - Zenith", :bgs => "" },   # Gale Post Hall
+    326 => { :bgm => "Town - Nadir", :bgs => "Wind - Isenmar", :bgs_volume => 55, :rain => true },   # Skyreach - Smugglers' Gantry
+    330 => { :bgm => "Gym - Warden Hall", :bgs => "Wind - Isenmar", :bgs_volume => 45 },   # Skyreach Gym - Entrance
+    331 => { :bgm => "Gym - Warden Hall", :bgs => "Wind - Isenmar", :bgs_volume => 50 },   # Skyreach Gym - Puzzle Room 1
+    332 => { :bgm => "Gym - Warden Hall", :bgs => "Wind - Isenmar", :bgs_volume => 55 },   # Skyreach Gym - Puzzle Room 2
+    333 => { :bgm => "Gym - Warden Hall", :bgs => "Wind - Isenmar", :bgs_volume => 65 },   # Skyreach Gym - Warden Arena
     520 => { :bgm => "Route - Elowen", :bgs => "Saltmere Harbor", :bgs_volume => 60, :rain => true },   # The Ferrymen's Mile
     521 => { :bgm => "Route - Elowen", :bgs => "" },   # Windfall Row
     522 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 70, :rain => true },   # The Glassed Orchard

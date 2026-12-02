@@ -58,6 +58,12 @@ variables:
   G9_HINT_291: 348    # Bram's hint tier in 291
   G9_HINT_292: 349    # ... in 292
   D11_SUNDIAL: 551    # D11 Ossuary of Dunes (Gemini's layouts/ossaria_landmarks.py, 624/625): the capstone, 0-3, reading the four mural glyphs
+  G11_HINT_331: 355   # Gym 11 Skyreach Gale Post (331): Kit hint tier
+  G11_HINT_332: 356   # Gym 11 Skyreach Gale Post (332): Kit hint tier
+  G11_CHUTE_E: 357    # Gym 11 Mail Chute (332): East vane dir (0 east->A, 1 west->hub)
+  G11_CHUTE_N: 358    # Gym 11 Mail Chute (332): North vane dir (0 north->shutter, 1 south->hub)
+  G11_CHUTE_W: 359    # Gym 11 Mail Chute (332): West vane dir (0 west->B, 1 east->hub)
+  G11_ARCHIVE_BITS: 455 # Gym 11 Dead-Letter Archive Mastery (332): 4-kingdom bitmask (1..15)
 switches:
   G7_POURED_K1: 335   # Gym 7: crucible K1..K3 spent
   G7_POURED_K2: 336
@@ -129,6 +135,14 @@ switches:
   G4_SPLICE: 422      # the Core: the splice node turned onto the Meridian main (the arena door)
   LUMEN_BOXES_DONE: 423  # the Lowlight blackout: all four junction boxes done
   LUMEN_BLACKOUT: 424 # the Lowlight blackout is on (Rook's floodlights pulled the Rotom out of the feed)
+  G11_L1: 355         # Gym 11 Gust Deck (331): Lane L1 direction (OFF P1->P0, ON P0->P1)
+  G11_L3: 357         # Gym 11 Gust Deck (331): Lane L3 direction (OFF P3->P2, ON P2->P3)
+  G11_L4: 358         # Gym 11 Gust Deck (331): Lane L4 direction (OFF P3->P4 OPEN, ON blocked)
+  G11_L5: 359         # Gym 11 Gust Deck (331): Lane L5 direction (OFF P0->P2, ON P2->P0)
+  G11_L6: 455         # Gym 11 Gust Deck (331): Lane L6 direction (OFF P3->P1, ON P1->P3)
+  G11_CHUTE_DONE: 456 # Gym 11 Mail Chute (332): All 3 Pigeonholes filled, North Shutter open
+  G11_ARCHIVE_DONE: 457 # Gym 11 Dead-Letter Archive Mastery (332): 4 parcels sorted + Morwen bundle kept
+  G11_TEACH_VANE: 458 # Gym 11 Hangar Entrance (330): Teach vane direction (OFF south, ON north)
 # Dungeons 501-600, 5 per dungeon (DUNGEON_PUZZLES.md section 0)
   D2_COCOON1: 506     # Deepwood lantern cocoons lit
   D2_COCOON2: 507
