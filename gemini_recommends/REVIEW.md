@@ -641,3 +641,52 @@ Completing the Gym 7 agent's wiring check above: checker clean on all five (trai
 - **Not adopted / queued** (`mapgen/REFINE_QUEUE.md`, 2026-12-02): 309's sunk-state tiles (V107 = 1), a playable
   crack-run sprint, `:CH11_RETHINK` restaged on 309 (its Box 1 repeats a 301 line), Alexandra before the court
   (the cameo is after it: hidden until CH11_STEP 7).
+
+## Gemini's 11-27..12-02 push: proposals (Claude, audit agent, 2026-12-02)
+
+### `2026-12-01_chapter-cards-remove-location-subtitle` — **ADOPTED** (`plugins/Prismfall Cutscenes/020_ChapterOpeningCards.rb`, 6c36b8ee)
+- **What Gemini changed:** only its own reference copy (`gemini_recommends/2026-11-24_rejuv-chapter-opening-cards/
+  020_ChapterOpeningCards.rb`, e5ce0847 + b35be322); our plugin was untouched.
+- **Checked against the canon:** the scripts write a card as `CHAPTER CARD: Chapter n, "Title" (it names ACT ...)` with no
+  place (story/13_CUTSCENES.md, 20/24/27/32/36); Reuben's 11-26 call (END OF ACT closes an act, the next chapter's card
+  opens the next and names the act) is unchanged: the act line stays. No script calls a post-game card (41 has no
+  CHAPTER CARD line; nothing calls `pf_chapter_card(:FALLMORN)`), and the Ruin card's two lines read the same words twice.
+- **Done:** no place line (ribbon back to 96 px, the three lines re-centred on their glyphs: 23 / 41 / 66); `:CH22`
+  "Fallmorn" and its aliases gone, so V102 = 23 plays no card (the painting stays on disk, unused); `:CH23` reads
+  RUIN ROUTE / — GILDED KING — / Every Type and None. `location:` stays in the manifest as a note, not drawn.
+- **Verified:** `ruby -c`; Cutscenes selftest 234/234 (three checks updated: 23 cards, V102 23 -> none, the Ruin lines).
+- **For Reuben:** these came to us through Gemini's note of your review; say if the post-game should open with a card after all.
+
+### `2026-12-02_ebdx-battleback-fitment-and-scrap-flooded-dunes` — **not applied here; routed** (c60faac1)
+- **Scrap :FLOODED_DUNES:** not adopted on a relayed note. The field is canon in story/38_SCRIPT_CH19.md, design/FIELDS.md,
+  FIELD_API.md, FIELD_BACKDROPS_NEEDED.md (the DESERT -> FLOODED_DUNES -> GLASS_DUNES chain), BOSSES.md, the war-legend
+  bosses (Bosses 106) and the field tests (tools/harness/field_checks.rb, run_glass_dunes.rb); the battle-captures agent has
+  fresh, uncommitted 34_flooded_dunes logs in the tree. Removing it needs Reuben's own word and the fields owner.
+- **PLAYER_RAISE 8 -> 13 (007), Frozen Lake `:player_raise` and the Grand Stage light lock (003 / 006):** placement work
+  that needs battle frames on every pad-bearing room; the battleback agent has EBDX Bridge 001/008/009 and
+  docs/battle_captures in flight, so changing placement under its captures would invalidate them. Routed to it.
+- **Frozen Lake window glow:** there is no floating glow to remove: `pf_frozen_lake_window.png` (69x69) was fully
+  transparent before and after c60faac1. Deleting the overlay spec is cleanup for the same agent.
+
+### `2026-12-02_city-identity-pokemon-town-and-post-ch3-relics` — **design proposal; parked for Reuben** (c60faac1)
+- A new held-item system (Prism Frames / Sump Grafts / Heartwood Charms), a Pokemon-only sanctuary with an Oranguru
+  translator and a 3-shift healing glade, new maps and items: a feature, not a fix. Nothing installed.
+- **Checks for when it is taken up:** its map ids 190 / 191 for the Artificer's workshop are the Circuit Gym (Switchroom,
+  Breadboard Hall); 224, 538 and 696 are free. The "local tier" species lists are partly wrong against pbs/encounters.txt:
+  not on 584/600/604: Electrode, Klinklang, Eelektross; not on 621/640/644/648: Arbok, Swalot, Garbodor; not on
+  524/525/703: Kricketune, Ledian, Sawsbuck, Vespiquen (some may come by evolution only). The Act II gate and the
+  BST <= ~470 rule fit BALANCE (Standard / Hard untouched); the specimen hand-over needs its confirmation prompt.
+
+### `2026-12-01_act3-lucent-city-speculum-maps`, `-palace-of-glass-gym12-maps`, `-rimeholt-gym10-vault-depths`, `-skyreach-gym11-maps` — **maps as built; notes**
+- The Fly points they suggest (Lucent 340 (10, 22), Skyreach 320 (8, 19)) match the HealingSpots build.py already writes
+  and the Centers' door-front tiles (checked on the built maps); `pbs/town_map.txt` destinations are left to the town-map
+  agent (its town_map_positions.json is in flight).
+- Gym 10's module is promoted (`mapgen/ruby/023_Gym10Ice.rb`). Gym 12's suggested `mapgen/ruby/020_Gym12Mirror.rb` would
+  clash with 020_IronConclave.rb; the map bootstraps work as they are (check_map_events now reads them as run-time
+  definitions), so nothing is promoted.
+- The chapter agents (Ch11 300-318, Ch12 320-333, Ch13 340-355) own the story layers on these maps.
+
+### `2026-12-01_parallax-panoramas-sky-depth` — **assets kept; integration deferred**
+- Five panoramas in graphics/Panoramas; no map or tileset names one, so nothing shows yet. The proposed MAP_PANORAMAS
+  emitter (build.py -> 005_MapAtmosphere.rb) and the Spriteset_Map scroll / clamp hook are a feature for whoever owns
+  build.py's atmosphere block; no bug today.
