@@ -47,64 +47,154 @@ events:
   name: Provost Ilsa Marr
   at: [20, 8]
   pages:
-  - graphic: {sprite: ILSA, dir: down}
+  - commands:
+    - if: $game_variables[@@CH13_STEP] <= 3
+      then:
+      - raw:
+        - 203
+        - [8, 4, 3]
+      - {wait: 24}
+      - {script: 'pfm_glow(18, 18, 30, 16, 10)'}
+      - {script: pfm_pan_home(24)}
+      - move:
+          who: Provost Ilsa Marr
+          route: [turn_down]
+          wait: true
+      - '\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: You''re thinking very loudly. Please stop.'
+      - choices: [(Think about nothing), (Think about Larch's tea), (Think about Kestrel buying four eels)]
+        branches:
+        - ['\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: That''s worse. Now it''s just a hum.']
+        - ['\pf[ILSA,shocked,exclaim,Provost Ilsa Marr]Ilsa: Oh, that''s vile. Who does that to kelp?', '\pf[ILSA,angry,,Provost Ilsa Marr]Ilsa: No— stop— you''re
+            thinking about it *more* now—']
+        - ['\pf[ILSA,happy,,Provost Ilsa Marr]Ilsa: ...Heh.', '\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: I didn''t laugh. Provosts don''t laugh.', 'Ilsa: You imagined
+            it, loudly.']
+        cancel: 1
+      - '\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: Ilsa Marr. Provost. Warden of the Mind Plate, which is upstairs, upside down.'
+      - 'Ilsa: My gym''s through that door. Do it quickly. I have a trial to host, and you have something in you I''d like to look at afterwards, if you''ll let me.'
+      - move:
+          who: Provost Ilsa Marr
+          route: [turn_left, wait 10, turn_down]
+          wait: true
+      - {script: 'pbSEPlay("GUI storage put down", 40, 130)'}
+      - '\pf[ILSA,sad,,Provost Ilsa Marr]Ilsa: (quietly, putting her earmuffs straight) Someone sealed a memory in you. A long time ago.'
+      - 'Ilsa: I can hear the seal. It''s very well made.'
+      - {script: 'pbSEPlay("Ring Glass Harmonic", 60, 90)'}
+      - var: [CH13_STEP, 4]
+      else:
+      - if: $game_variables[@@CH13_STEP] == 4
+        then: ['Ilsa: The Mind Hall is across the east plaza. Win the Candour Badge, then come back to this desk so we can look at that seal.']
+        else:
+        - if: $game_variables[@@CH13_STEP] == 5
+          then:
+          - {script: pfm_fade_out(12)}
+          - move:
+              who: player
+              route:
+              - {script: 'moveto(20, 9)'}
+              - turn_up
+              wait: true
+          - move:
+              who: Provost Ilsa Marr
+              route: [turn_down]
+              wait: true
+          - {script: pfm_fade_in(14)}
+          - '\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: Sit. Close your eyes. I''ll be there.'
+          - 'Ilsa: You won''t see me. You''ll feel me, like a hand on the back of a chair.'
+          - '\pf[ILSA,sad,,Provost Ilsa Marr]Ilsa: It was a Ghost-type that sealed it. I can feel the shape of the curtain.'
+          - 'Ilsa: Whoever asked it to do that loved you very much and was very frightened.'
+          - {script: Prismfall.checkpoint}
+          - {script: 'pfm_tone(230, 230, 240, 0, 30)'}
+          - {script: pbBGMFade(2.0)}
+          - {script: 'pfm_memory(:town, 36)'}
+          - {script: 'pfm_tone(0, 0, 0, 0, 0)'}
+          - {script: '3.times { |i| pbSEPlay("Anim/HealBell", 70 - i * 8, 62 + i * 4); pbWait(0.55) }'}
+          - {wait: 40}
+          - 'Child: Mum''s singing. Do you want to see the light?'
+          - 'Child: It''s going to hurt.'
+          - choices: ['"Show me."', '"I''m scared too."', '"...Not yet."']
+            branches:
+            - - {script: 'pf_choose(:ch13_remember, :show)'}
+              - '\pf[PLAYER,neutral]\PN: Show me.'
+              - 'Child: Okay. Hold my hand. Not too tight.'
+            - - {script: 'pf_choose(:ch13_remember, :scared)'}
+              - '\pf[PLAYER,sad]\PN: I''m scared too.'
+              - 'Child: (taking your hand anyway) I know. That''s why I waited for you.'
+            - - {script: 'pf_choose(:ch13_remember, :not_yet)'}
+              - '\pf[PLAYER,sad]\PN: ...Not yet.'
+              - 'Child: (nodding, very seriously) Okay. I''ll keep it. It''s heavy, though. Don''t leave it too long.'
+              - {script: 'pfm_memory(:alone, 30)'}
+              - {script: pbBGSFade(2.0) rescue nil}
+              - {wait: 40}
+              - {script: pfm_memory_off(40)}
+            cancel: 0
+          - if: pf_choice(:ch13_remember) != :not_yet
+            then:
+            - {script: 'pfm_memory(:chapel, 36)'}
+            - {script: 'pbSEPlay("Anim/Sing", 60, 64)'}
+            - {wait: 70}
+            - {script: pfm_memory_note}
+            - {script: pfm_memory_crack}
+            - 'Voice: (a man''s, through the light, very calm) Find the child.'
+            - {script: pfm_memory_curtain}
+            - {script: pfm_memory_off(40)}
+          - switch: [CH13_MINDSCAPE_DONE, true]
+          - {script: $game_map.autoplay}
+          - move:
+              who: Provost Ilsa Marr
+              route:
+              - {script: 'moveto(21, 9)'}
+              - turn_left
+              wait: true
+          - move:
+              who: player
+              route: [turn_right]
+              wait: true
+          - {script: 'pfm_tone(14, 14, 20, 60, 30)'}
+          - {wait: 40}
+          - '\pf[ILSA,sad,dots,Provost Ilsa Marr]Ilsa: (very quietly) The man in white was my father.'
+          - 'Ilsa: I''ve known for ten years.'
+          - 'Ilsa: I read it out of him at my mother''s funeral, the winter after the Glassfall.'
+          - 'Ilsa: I was twenty-one. I never said a word.'
+          - '\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: The truth is a weapon. I''ve kept it sheathed.'
+          - 'Ilsa: Don''t mistake that for mercy.'
+          - move:
+              who: Provost Ilsa Marr
+              route: [turn_down, wait 12, turn_left]
+              wait: true
+          - 'Ilsa: (putting the earmuffs back on) The trial''s in the morning.'
+          - 'Ilsa: He''ll be sitting at the top of the court in that white coat, presiding. And I''ll be sitting next to him, and I''ll be hosting it, and neither
+            of us will say anything at all. That''s the family business.'
+          - if: pf_choice(:ch13_remember) == :not_yet
+            then: ['\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: You said "not yet". That''s allowed.', 'Ilsa: Not everybody''s ready to be five again.', 'Ilsa: I''ll
+                keep the door. It''ll open by itself one day, somewhere worse.', '\pf[ILSA,sad,,Provost Ilsa Marr]Ilsa: I''m sorry about that.']
+          - {script: pfm_fade_out(30)}
+          - move:
+              who: Provost Ilsa Marr
+              route:
+              - {script: 'moveto(20, 8)'}
+              - turn_down
+              wait: true
+          - var: [CH13_STEP, 6]
+          else:
+          - if: $game_variables[@@CH13_STEP] >= 10
+            then: ['Ilsa: Take the Secret Articles north to Cragholm and find Bastian Ore. He was there in AF 290.']
+            else: ['Ilsa: The trial''s in the morning.']
     trigger: action
     move: fixed
-    commands:
-    - {script: "step = $game_variables[134].to_i\nif step < 4\n  pbMessage(_INTL(\"\\\\pf[ILSA,neutral]Ilsa: You're thinking very loudly. Please stop.\"))\n  ch =\
-        \ pbMessage(_INTL(\"What do you think about?\"), [_INTL(\"(Think about nothing)\"), _INTL(\"(Think about Larch's tea)\"), _INTL(\"(Think about Kestrel buying\
-        \ four eels)\")], 1)\n  case ch\n  when 0\n    pbMessage(_INTL(\"\\\\pf[ILSA,neutral]Ilsa: That's worse. Now it's just a hum.\"))\n  when 1\n    pbMessage(_INTL(\"\
-        \\\\pf[ILSA,shocked]Ilsa: Oh, that's vile. Who does that to kelp?\"))\n    pbMessage(_INTL(\"\\\\pf[ILSA,angry]Ilsa: No— stop— you're thinking about it *more*\
-        \ now—\"))\n  when 2\n    pbMessage(_INTL(\"\\\\pf[ILSA,happy]Ilsa: ...Heh.\"))\n    pbMessage(_INTL(\"\\\\pf[ILSA,neutral]Ilsa: I didn't laugh. Provosts\
-        \ don't laugh. You imagined it, loudly.\"))\n  end\n  pbMessage(_INTL(\"\\\\pf[ILSA,neutral]Ilsa: Ilsa Marr. Provost. Warden of the Mind Plate, which is upstairs,\
-        \ upside down.\"))\n  pbMessage(_INTL(\"\\\\pf[ILSA,neutral]Ilsa: My gym's through the Mind Hall doors across the east plaza. Do it quickly. I have a trial\
-        \ to host, and you have something in you I'd like to look at afterwards, if you'll let me.\"))\n  pbMessage(_INTL(\"\\\\pf[ILSA,sad]Ilsa: (quietly, putting\
-        \ her earmuffs straight) Someone sealed a memory in you. A long time ago. I can hear the seal. It's very well made.\"))\n  $game_variables[134] = 4\n  pbSEPlay(\"\
-        Mining reveal\", 80, 105)\n  pbMessage(_INTL(\"(The Athenaeum Mind Hall — Lucent Gym — is now open!)\"))\nelsif step == 4\n  pbMessage(_INTL(\"\\\\pf[ILSA,neutral]Ilsa:\
-        \ The Mind Hall is across the east plaza. Win the Candour Badge, then come back to this desk so we can look at that seal.\"))\nelsif step == 5\n  pbMessage(_INTL(\"\
-        \\\\pf[ILSA,neutral]Ilsa: Sit. Close your eyes. I'll be there. You won't see me. You'll feel me, like a hand on the back of a chair.\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[ILSA,sad]Ilsa: It was a Ghost-type that sealed it. I can feel the shape of the curtain. Whoever asked it to do that loved you very much and was very\
-        \ frightened.\"))\n  if pbConfirmMessage(_INTL(\"Close your eyes and let Ilsa open the sealed memory?\"))\n    $game_screen.start_tone_change(Tone.new(235,\
-        \ 235, 255, 0), 20)\n    pbWait(0.5)\n    pbMessage(_INTL(\"(White. Bells. Lower Crownhaven, AF 290 — eighteen Festival banners, and a child of five with\
-        \ your face on the chapel steps, holding a Choir ribbon.)\"))\n    pbMessage(_INTL(\"Child: Mum's singing. Do you want to see the light? It's going to hurt.\"\
-        ))\n    mem = pbMessage(_INTL(\"How do you answer?\"), [_INTL(\"\\\"Show me.\\\"\"), _INTL(\"\\\"I'm scared too.\\\"\"), _INTL(\"\\\"...Not yet.\\\"\")],\
-        \ 1)\n    if mem == 0\n      pf_choose(:ch13_remember, :show) if defined?(pf_choose)\n      pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]You: Show me.\"))\n  \
-        \    pbMessage(_INTL(\"Child: Okay. Hold my hand. Not too tight.\"))\n    elsif mem == 1\n      pf_choose(:ch13_remember, :scared) if defined?(pf_choose)\n\
-        \      pbMessage(_INTL(\"\\\\pf[PLAYER,sad]You: I'm scared too.\"))\n      pbMessage(_INTL(\"Child: (taking your hand anyway) I know. That's why I waited\
-        \ for you.\"))\n    else\n      pf_choose(:ch13_remember, :not_yet) if defined?(pf_choose)\n      pbMessage(_INTL(\"\\\\pf[PLAYER,sad]You: ...Not yet.\"))\n\
-        \      pbMessage(_INTL(\"Child: Okay. I'll keep it. It's heavy, though. Don't leave it too long.\"))\n    end\n    if mem != 2\n      pbSEPlay(\"Mirror Crack\"\
-        , 85, 90)\n      pbMessage(_INTL(\"(Inside the chapel: a Choir in white, Ines singing in the front row, a white-robed man under a blazing eighteen-colour\
-        \ Crown — and behind the loft, hidden brass machines stamped with gold sunbursts.)\"))\n      pbMessage(_INTL(\"(A crack like ice on a lake. White light splits\
-        \ the clear stone; a splinter drives into the child's chest; a veiled Ghost Warden throws herself over you; a calm voice says 'Find the child'; a Mismagius\
-        \ draws darkness shut like a curtain.)\"))\n    end\n    $game_screen.start_tone_change(Tone.new(-6, -8, 6, 8), 20)\n    pbWait(0.5)\n    $game_switches[135]\
-        \ = true\n    $game_variables[134] = 6\n    pbMessage(_INTL(\"(You wake in the Reading Hall chair. Ilsa sits on the marble beside you, her earmuffs in her\
-        \ hands, white as chalk.)\"))\n    if mem == 2\n      pbMessage(_INTL(\"\\\\pf[ILSA,sad]Ilsa: You said 'not yet'. That's allowed. Not everybody's ready to\
-        \ be five again.\"))\n      pbMessage(_INTL(\"\\\\pf[ILSA,sad]Ilsa: I'll keep the door. It'll open by itself one day, somewhere worse. I'm sorry about that.\"\
-        ))\n    else\n      pbMessage(_INTL(\"\\\\pf[ILSA,sad]Ilsa: ...The man in white was my father. I've known for ten years. I never said a word.\"))\n    end\n\
-        \    pbMessage(_INTL(\"\\\\pf[ILSA,neutral]Ilsa: (putting her earmuffs back on) The trial's in the morning. Juno is waiting by the cloister reflecting pool\
-        \ east of the nave.\"))\n  end\nelsif step >= 10\n  pbMessage(_INTL(\"\\\\pf[ILSA,neutral]Ilsa: Take the Secret Articles north to Cragholm and find Bastian\
-        \ Ore. He was there in AF 290 — he'll tell you what my father wrote around.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[ILSA,neutral]Ilsa: The trial's in the morning.\
-        \ He'll be sitting at the top of the court in that white coat, presiding, and neither of us will say anything at all.\"))\nend"}
+    graphic: {sprite: ILSA, dir: down}
+    story: ch13
 - type: event
   name: Warden Juno
   at: [32, 15]
   pages:
-  - graphic: {sprite: JUNO, dir: up}
+  - commands:
+    - if: $game_variables[@@CH13_STEP] >= 7
+      then: ['Juno: Maybe Veil can teach me how.']
+      else: ['Juno: I''m sitting by the cloister water trying to cut this speech down from eleven drafts. Go talk to Provost Ilsa up on the reading dais first.']
     trigger: action
     move: fixed
-    commands:
-    - {script: "step = $game_variables[134].to_i\nif step == 6\n  pbMessage(_INTL(\"\\\\pf[JUNO,sad]Juno: Don't. I know. I look like a wedding that got lost. He's\
-        \ in a cell under this building. I've written this speech eleven times — it says 'uncle' in all of them.\"))\n  pbMessage(_INTL(\"(Her blossom veil stirs.\
-        \ A small white Ralts with a green bowl of hair peers out, its red horn glowing faintly.)\"))\n  pbMessage(_INTL(\"\\\\pf[JUNO,happy]Juno: Since the Threshold,\
-        \ I think. Ilsa says Ralts can feel when you're frightened, and they come closer instead of running away. That's backwards. I like it.\"))\n  ch = pbMessage(_INTL(\"\
-        What do you say to Juno?\"), [_INTL(\"It's picked you.\"), _INTL(\"(Say nothing.)\")], 1)\n  if ch == 0\n    pbMessage(_INTL(\"\\\\pf[JUNO,happy]Juno: Has\
-        \ it? ...Then you're Veil. I name things after where they hide. It's a system.\"))\n  else\n    pbMessage(_INTL(\"\\\\pf[JUNO,happy]Juno: You're right, it's\
-        \ not my decision. ...Veil? Do you want to be Veil? It's nodding. Or shivering. I'm counting it.\"))\n  end\n  pbMessage(_INTL(\"\\\\pf[JUNO,sad]Juno: Uncle\
-        \ Rowan's ring still won't talk to me. Maybe Veil can teach me how to stop being scared.\"))\n  $game_variables[134] = 7\n  pbMessage(_INTL(\"(Kaito is waiting\
-        \ in the cloister colonnade nearby. Rest at the Lucent Pokémon Center when you're ready for the morning of the Tribunal.)\"))\nelsif step >= 7\n  pbMessage(_INTL(\"\
-        \\\\pf[JUNO,neutral]Juno: Veil hasn't left my shoulder since it crawled out of the blossoms. Whatever happens in that glass dome, I won't read the speech\
-        \ shaking.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[JUNO,sad]Juno: I'm sitting by the cloister water trying to cut this speech down from eleven drafts. Go talk\
-        \ to Provost Ilsa up on the reading dais first — she's been waiting for you.\"))\nend"}
+    graphic: {sprite: JUNO, dir: up}
+    story: ch13
 - type: event
   name: Juno Ralts Veil
   at: [33, 15]
@@ -121,20 +211,57 @@ events:
   name: Warden Kaito
   at: [35, 18]
   pages:
-  - graphic: {sprite: KAITO, dir: left}
+  - commands:
+    - if: $game_variables[@@CH13_STEP] == 7 && pf_choice(:ch13_kaito).nil?
+      then:
+      - move:
+          who: Warden Kaito
+          route: [face_player]
+          wait: true
+      - '\pf[KAITO,neutral,,Warden Kaito]Kaito: You. Sit.'
+      - 'Kaito: Tomorrow they''ll ask the Wardens if anyone has anything to add.'
+      - 'Kaito: Usually nobody does.'
+      - move:
+          who: Warden Kaito
+          route: [turn_left]
+          wait: true
+      - '\pf[KAITO,neutral,dots,Warden Kaito]Kaito: Fifteen years ago I did something on the Sovereign''s order.'
+      - 'Kaito: Nobody knows. My Lucario knows. He could feel them.'
+      - 'Kaito: I could say it. In the court. With him sitting there.'
+      - 'Kaito: It would end things. It might end me.'
+      - move:
+          who: Warden Kaito
+          route: [face_player]
+          wait: true
+      - 'Kaito: You don''t owe me an answer. I''m asking anyway. Should I?'
+      - choices: [Say it., It isn't yours to carry alone. Not tomorrow.]
+        branches:
+        - - {script: 'pf_choose(:ch13_kaito, :encourage)'}
+          - '\pf[KAITO,neutral,,Warden Kaito]Kaito: ...Right.'
+          - move:
+              who: Warden Kaito
+              route: [left, turn_right]
+              wait: true
+          - 'Kaito: A fist is a promise. Don''t make one you won''t keep.'
+        - - {script: 'pf_choose(:ch13_kaito, :spare)'}
+          - {wait: 50}
+          - '\pf[KAITO,neutral,,Warden Kaito]Kaito: (after a long time) ...Maybe. Maybe not tomorrow.'
+          - move:
+              who: Warden Kaito
+              route: [turn_up, wait 30, turn_left]
+              wait: true
+        cancel: 0
+      else:
+      - if: pf_choice(:ch13_kaito) == :encourage
+        then: ['Kaito: A fist is a promise. Don''t make one you won''t keep.']
+        else:
+        - if: pf_choice(:ch13_kaito) == :spare
+          then: ['Kaito: ...Maybe. Maybe not tomorrow.']
+          else: ['Kaito: Provost Ilsa''s waiting on the reading dais. Talk to me tonight.']
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_variables[134].to_i < 6\n  pbMessage(_INTL(\"\\\\pf[KAITO,neutral]Kaito: Provost Ilsa's waiting on the reading dais. Talk to me tonight after\
-        \ you've finished with the Mind Hall.\"))\nelsif $game_self_switches[[344, @event_id, \"A\"]]\n  if (pf_choice(:ch13_kaito) == :encourage rescue false)\n\
-        \    pbMessage(_INTL(\"\\\\pf[KAITO,neutral]Kaito: A fist is a promise. When the clerk asks the Wardens' row tomorrow, I'll stand.\"))\n  else\n    pbMessage(_INTL(\"\
-        \\\\pf[KAITO,neutral]Kaito: ...Not tomorrow. Maybe one day, when the Accord can bear hearing it.\"))\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[KAITO,neutral]Kaito:\
-        \ You. Sit. Tomorrow they'll ask the Wardens if anyone has anything to add. Usually nobody does.\"))\n  pbMessage(_INTL(\"\\\\pf[KAITO,neutral]Kaito: Fifteen\
-        \ years ago I did something on the Sovereign's order. Marrowgate. My Lucario knows. I could say it in the court, with him sitting there. Should I?\"))\n \
-        \ ch = pbMessage(_INTL(\"How do you answer Kaito?\"), [_INTL(\"Say it.\"), _INTL(\"It isn't yours to carry alone. Not tomorrow.\")], 1)\n  if ch == 0\n  \
-        \  pf_choose(:ch13_kaito, :encourage) if defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\pf[KAITO,neutral]Kaito: ...Right. A fist is a promise. Don't make\
-        \ one you won't keep.\"))\n  else\n    pf_choose(:ch13_kaito, :spare) if defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\pf[KAITO,neutral]Kaito: ...Maybe.\
-        \ Maybe not tomorrow.\"))\n  end\n  $game_self_switches[[344, @event_id, \"A\"]] = true\nend"}
+    graphic: {sprite: KAITO, dir: left}
+    story: ch13
 - type: event
   name: Vesper (Ch13)
   at: [32, 9]
@@ -164,15 +291,19 @@ events:
   name: Undercroft Jailer
   at: [8, 9]
   pages:
-  - graphic: {sprite: trainer_WARDGUARD, dir: down}
+  - commands:
+    - if: $game_variables[@@CH13_STEP] >= 6 && $game_variables[@@CH13_STEP] <= 7 && pfm_has?(:WICKS_LETTER) && !pfm?(:wicks_letter_delivered)
+      then:
+      - {script: 'pbSEPlay("GUI storage pick up", 60, 100)'}
+      - 'Jailer: From Brother Wick? ...I''ll see he gets it. I''ll read it first. I''m not a monster; I''m a jailer.'
+      - {script: 'pfm_take(:WICKS_LETTER)
+
+          pfm_set(:wicks_letter_delivered)'}
+      else: ['Jailer: These stone stairs drop down into the Sealed Stacks. The Concordance Original is kept under glass down there.']
     trigger: action
     move: fixed
-    commands:
-    - {script: "if (pfm_has?(:WICKS_LETTER) rescue false) && !$game_self_switches[[344, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Undercroft Jailer: Hold on — is that\
-        \ wax seal from the Lantern Hollow?\"))\n  pbMessage(_INTL(\"Undercroft Jailer: From Brother Wick? ...I'll see Rowan gets it in his cell below. I'll read\
-        \ it first. I'm not a monster; I'm a jailer.\"))\n  pfm_take(:WICKS_LETTER) if defined?(pfm_take)\n  pfm_set(:wicks_letter_delivered) if defined?(pfm_set)\n\
-        \  $game_self_switches[[344, @event_id, \"A\"]] = true\nelse\n  pbMessage(_INTL(\"Undercroft Jailer: These stone stairs drop down into the Sealed Stacks —\
-        \ the Concordance Original is kept under glass down there, and Super Nerd Lorimer refuses to leave the shelves.\"))\nend"}
+    graphic: {sprite: trainer_WARDGUARD, dir: down}
+    story: ch13
 - type: event
   name: Lucent Student
   at: [11, 18]
@@ -201,4 +332,144 @@ events:
   at: [9, 17]
   post: false
   text: 'ATHENAEUM CATALOGUE — ''Section IX: Reflections That Lag · Section XII: On the Nature of the Mindscape.'''
+- type: event
+  name: Veil (cloister)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: pfm_fade_out(24)}
+    - if: pf_flag(:JUNO_ESTRANGED)
+      then:
+      - move:
+          who: player
+          route:
+          - {script: 'moveto(29, 14)'}
+          - turn_right
+          wait: true
+      - move:
+          who: Warden Juno
+          route: [turn_up]
+          wait: true
+      - move:
+          who: Juno Ralts Veil
+          route:
+          - graphic: [Followers/RALTS, 0, 4, 0]
+          - {opacity: 255}
+          - through_on
+          wait: true
+      - {script: pfm_fade_in(30)}
+      - {wait: 30}
+      - move:
+          who: Warden Juno
+          route: [turn_left]
+          wait: true
+      - {wait: 40}
+      - move:
+          who: Warden Juno
+          route: [turn_right]
+          wait: true
+      - {script: '3.times { pbSEPlay("Voice - Juno", 35, 90); pbWait(0.7) }'}
+      - {wait: 50}
+      - move:
+          who: player
+          route: [turn_left, left, left]
+          wait: true
+      else:
+      - move:
+          who: Warden Juno
+          route: [turn_up]
+          wait: true
+      - move:
+          who: player
+          route:
+          - {script: 'moveto(30, 15)'}
+          - turn_right
+          wait: true
+      - {script: pfm_fade_in(30)}
+      - {script: 'pbSEPlay("Anim/Water1", 30, 140)'}
+      - {wait: 20}
+      - move:
+          who: Warden Juno
+          route:
+          - dir_fix_on
+          - jump: [0, 0]
+          - dir_fix_off
+          wait: true
+      - {wait: 16}
+      - move:
+          who: player
+          route: [right]
+          wait: true
+      - move:
+          who: Warden Juno
+          route: [turn_left]
+          wait: true
+      - '\pf[JUNO,sad,,Warden Juno]Juno: Don''t. I know. I look like a wedding that got lost.'
+      - 'Juno: He''s in a cell under this building.'
+      - 'Juno: Tomorrow I sit in the Wardens'' row and listen to them decide what he is.'
+      - 'Juno: I''ve written this speech eleven times. It says "uncle" in all of them.'
+      - move:
+          who: Juno Ralts Veil
+          route:
+          - graphic: [Followers/RALTS, 0, 4, 0]
+          - {opacity: 0}
+          - through_on
+          wait: true
+      - {script: 'pfm_appear("Juno Ralts Veil", 24)
+
+          (GameData::Species.play_cry(:RALTS) rescue nil)'}
+      - {script: 'pfm_glow(30, 10, 14, 14, 10)'}
+      - move:
+          who: Warden Juno
+          route: [turn_right]
+          wait: true
+      - '\pf[JUNO,shocked,question,Warden Juno]Juno: ...Oh. Hello. How long have you been in there?'
+      - '\pf[JUNO,happy,,Warden Juno]Juno: Since the Threshold, I think.'
+      - 'Juno: Ilsa says Ralts can feel what you feel. So it''s had a horrible week.'
+      - 'Juno: Everyone stares at the veil. Nobody looks inside it.'
+      - 'Juno: That''s actually very clever of you.'
+      - move:
+          who: Warden Juno
+          route: [turn_left]
+          wait: true
+      - '\pf[JUNO,neutral,,Warden Juno]Juno: They feel it when you''re frightened, and they come closer instead of running away. That''s backwards. I like it.'
+      - choices: [It's picked you., (Say nothing.)]
+        branches:
+        - ['\pf[JUNO,happy,,Warden Juno]Juno: Has it? ...Then you''re Veil.', 'Juno: I name things after where they hide. It''s a system.']
+        - - '\pf[JUNO,happy,,Warden Juno]Juno: You''re right, it''s not my decision.'
+          - move:
+              who: Warden Juno
+              route: [turn_right]
+              wait: true
+          - 'Juno: ...Veil? Do you want to be Veil?'
+          - move:
+              who: Juno Ralts Veil
+              route:
+              - dir_fix_on
+              - jump: [0, 0]
+              - dir_fix_off
+              wait: true
+          - move:
+              who: Warden Juno
+              route: [turn_left]
+              wait: true
+          - 'Juno: It''s nodding. Or shivering. I''m counting it.'
+        cancel: 2
+      - '\pf[JUNO,sad,,Warden Juno]Juno: Uncle Rowan''s ring still won''t talk to me.'
+      - 'Juno: Maybe it''s waiting for me to stop being scared.'
+      - 'Juno: Maybe Veil can teach me how.'
+    - var: [CH13_STEP, 7]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH13_STEP, 6]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH13_STEP, 7]
+  at: [0, 0]
+  story: ch13
 raw: data/raw/344.npy

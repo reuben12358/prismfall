@@ -2219,26 +2219,68 @@ events:
   name: Scholar Rest Bench
   at: [3, 11]
   pages:
-  - trigger: action
-    commands:
-    - {script: "if $game_variables[134].to_i == 7\n  if pbConfirmMessage(_INTL(\"A quiet scholar's rest bench in the west reflection alcove. The Tribunal convenes\
-        \ in the morning — rest until dawn?\"))\n    pbFadeOutIn do\n      $player.heal_party if $player\n      pfm_set(:lucent_woke_tribunal_day) if defined?(pfm_set)\n\
-        \    end\n    pbSEPlay(\"Mining reveal\", 75, 110)\n    pbMessage(_INTL(\"(Morning breaks white through the high panes. Across the Tribunal Ward to the east,\
-        \ the Glass Court's bells begin to toll.)\"))\n    pbMessage(_INTL(\"(Your Pokémon are fully rested. The Accord's tribunal is gathering east in the Tribunal\
-        \ Ward.)\"))\n  end\nelse\n  if pbConfirmMessage(_INTL(\"A quiet cushioned alcove for visiting scholars. Take a short breather here?\"))\n    pbFadeOutIn\
-        \ { $player.heal_party if $player }\n    pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\n  end\nend"}
+  - commands:
+    - if: $game_variables[@@CH13_STEP] == 7 && pfm_get(:ch13_court).to_i == 0
+      then:
+      - if: pf_choice(:ch13_kaito).nil?
+        then: [Kaito is still waiting in the Athenaeum's cloister colonnade.]
+        else:
+        - if: pbConfirmMessage(_INTL("The Tribunal convenes in the morning. Rest until dawn?"))
+          then:
+          - {script: pfm_fade_out(30)}
+          - {heal: 0}
+          - {script: 'pfm_set(:ch13_court, 1)'}
+          - move:
+              who: player
+              route:
+              - {script: 'moveto(3, 12)'}
+              - turn_up
+              wait: true
+          - {script: 'pfm_tone(30, 26, 20, 0, 0)'}
+          - {script: pfm_fade_in(40)}
+          - {script: '4.times { |i| pbSEPlay("Anim/HealBell", 60, 50 + (i % 2) * 6); pbWait(0.7) }'}
+          - {wait: 20}
+          - {script: pfm_fade_out(30)}
+          - transfer: {map: 349, x: 15, y: 11, dir: up}
+      else:
+      - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove for visiting scholars. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party\
+          \ if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
+    trigger: action
+    move: fixed
+    story: ch13
 - type: event
   name: Scholar Rest Bench East
   at: [4, 11]
   pages:
-  - trigger: action
-    commands:
-    - {script: "if $game_variables[134].to_i == 7\n  if pbConfirmMessage(_INTL(\"A quiet scholar's rest bench in the west reflection alcove. The Tribunal convenes\
-        \ in the morning — rest until dawn?\"))\n    pbFadeOutIn do\n      $player.heal_party if $player\n      pfm_set(:lucent_woke_tribunal_day) if defined?(pfm_set)\n\
-        \    end\n    pbSEPlay(\"Mining reveal\", 75, 110)\n    pbMessage(_INTL(\"(Morning breaks white through the high panes. Across the Tribunal Ward to the east,\
-        \ the Glass Court's bells begin to toll.)\"))\n    pbMessage(_INTL(\"(Your Pokémon are fully rested. The Accord's tribunal is gathering east in the Tribunal\
-        \ Ward.)\"))\n  end\nelse\n  if pbConfirmMessage(_INTL(\"A quiet cushioned alcove for visiting scholars. Take a short breather here?\"))\n    pbFadeOutIn\
-        \ { $player.heal_party if $player }\n    pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\n  end\nend"}
+  - commands:
+    - if: $game_variables[@@CH13_STEP] == 7 && pfm_get(:ch13_court).to_i == 0
+      then:
+      - if: pf_choice(:ch13_kaito).nil?
+        then: [Kaito is still waiting in the Athenaeum's cloister colonnade.]
+        else:
+        - if: pbConfirmMessage(_INTL("The Tribunal convenes in the morning. Rest until dawn?"))
+          then:
+          - {script: pfm_fade_out(30)}
+          - {heal: 0}
+          - {script: 'pfm_set(:ch13_court, 1)'}
+          - move:
+              who: player
+              route:
+              - {script: 'moveto(3, 12)'}
+              - turn_up
+              wait: true
+          - {script: 'pfm_tone(30, 26, 20, 0, 0)'}
+          - {script: pfm_fade_in(40)}
+          - {script: '4.times { |i| pbSEPlay("Anim/HealBell", 60, 50 + (i % 2) * 6); pbWait(0.7) }'}
+          - {wait: 20}
+          - {script: pfm_fade_out(30)}
+          - transfer: {map: 349, x: 15, y: 11, dir: up}
+      else:
+      - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove for visiting scholars. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party\
+          \ if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
+    trigger: action
+    move: fixed
+    story: ch13
 - type: event
   name: Athenaeum Novice
   at: [18, 10]

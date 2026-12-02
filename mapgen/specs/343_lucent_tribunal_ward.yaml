@@ -34,13 +34,28 @@ events:
   name: Glass Court Rotunda Doors
   at: [21, 9]
   pages:
-  - trigger: action
-    commands:
-    - {script: "if $game_switches[137]\n  pbMessage(_INTL(\"THE GLASS COURT ROTUNDA — The great glass dome overhead stands spider-webbed with fractures from the Fault.\
-        \ Accord bailiffs are clearing shattered panes from the steps.\"))\nelsif $game_variables[134].to_i == 7\n  pbMessage(_INTL(\"THE GLASS COURT ROTUNDA — The\
-        \ gallery doors gleam beneath the clear glass dome. Within, eighteen choristers wait behind Sovereign Valen's white chair.\"))\n  pbMessage(_INTL(\"(Court\
-        \ Bailiff: 'Witnesses and Wardens are taking their seats — the tribunal docket is set for morning!')\"))\nelse\n  pbMessage(_INTL(\"THE GLASS COURT ROTUNDA\
-        \ — Accord High Tribunal Chamber. Presiding: Sovereign Valen. Hosting: Provost Ilsa Marr.\"))\nend"}
+  - commands:
+    - if: $game_variables[@@CH13_STEP] == 7 && pfm_get(:ch13_court).to_i == 2
+      then:
+      - {script: 'pbSEPlay("Door enter", 80, 90)'}
+      - {script: pfm_fade_out(20)}
+      - transfer: {map: 349, x: 15, y: 11, dir: up}
+      else:
+      - if: $game_variables[@@CH13_STEP] == 8 && pfm_get(:ch13_court).to_i < 4
+        then:
+        - {script: 'pbSEPlay("Door enter", 80, 90)'}
+        - {script: 'pfm_set(:ch13_court, 4)'}
+        - {script: pfm_fade_out(24)}
+        - transfer: {map: 349, x: 15, y: 11, dir: up}
+        else:
+        - {script: "if $game_switches[137]\n  pbMessage(_INTL(\"THE GLASS COURT ROTUNDA — The great glass dome overhead stands spider-webbed with fractures from the\
+            \ Fault. Accord bailiffs are clearing shattered panes from the steps.\"))\nelsif $game_variables[134].to_i == 7\n  pbMessage(_INTL(\"THE GLASS COURT ROTUNDA\
+            \ — The gallery doors gleam beneath the clear glass dome. Within, eighteen choristers wait behind Sovereign Valen's white chair.\"))\n  pbMessage(_INTL(\"\
+            (Court Bailiff: 'Witnesses and Wardens are taking their seats — the tribunal docket is set for morning!')\"))\nelse\n  pbMessage(_INTL(\"THE GLASS COURT\
+            \ ROTUNDA — Accord High Tribunal Chamber. Presiding: Sovereign Valen. Hosting: Provost Ilsa Marr.\"))\nend"}
+    trigger: action
+    move: fixed
+    story: ch13
 - type: event
   name: Accord Broadcast Screen 1
   at: [13, 15]
@@ -211,4 +226,65 @@ events:
   at: [21, 28]
   item: NUGGET
   hidden: true
+- type: event
+  name: The hour after
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: pfm_get(:ch13_court).to_i == 3
+      then:
+      - {script: pfm_fade_in(30)}
+      - if: pfm?(:ch13_corridor)
+        then:
+        - {script: 'pfm_cast({ "Ilsa (corridor)" => ["ILSA", 21, 9, 2] })
+
+            pfm_event("Ilsa (corridor)").opacity = 0'}
+        - {script: 'pfm_appear("Ilsa (corridor)", 14)'}
+        - move:
+            who: player
+            route: [turn_up]
+            wait: true
+        - '\pf[ILSA,neutral,,Ilsa (corridor)]Ilsa: (very low) The woman in the grey hat, third row.'
+        - 'Ilsa: Sable. Sabine Kroll, Meridian. I read it straight out of her.'
+        - 'Ilsa: And I can''t say it in there, because a Provost''s reading isn''t evidence without something to hang it on.'
+        - 'Ilsa: Keep that casing. Somebody will believe it, one day.'
+        - {script: 'pfm_vanish("Ilsa (corridor)", 16)'}
+      - {script: pbBGMFade(1.0)}
+      - move:
+          who: player
+          route: [through_on, down, down, down, down, down, left, left, through_off, turn_left]
+          wait: true
+      - {script: pfm_screens(2)}
+      - {script: 'pbSEPlay("Glitch Tear Static", 50, 90)'}
+      - {wait: 12}
+      - '\pf[VOSS,sad,,Accord Broadcast Screen 2]Voss: If any Meridian contractor acted outside the law, they acted alone. I am appalled.'
+      - 'Voss: I''ve ordered a full inquiry. The Fellowship will cooperate in every way.'
+      - MERIDIAN APPROVAL +4 · "DIRECTOR'S CANDOUR PRAISED"
+      - switch: [CH13_TRIBUNAL_DONE, true]
+      - var: [CH13_STEP, 8]
+      - {script: $game_map.autoplay}
+      else:
+      - {erase: true}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH13_STEP, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH13_STEP, 8]
+  at: [0, 0]
+  story: ch13
+- type: event
+  name: Ilsa (corridor)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [22, 9]
+  story: ch13
 raw: data/raw/343.npy
