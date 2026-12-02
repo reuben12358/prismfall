@@ -241,8 +241,9 @@
   step set by hand (Gym 5 walked, both ends of :ch6_drillsite's sanctuary branch, K3, STORY_CHAPTER 7). GIF:
   `docs/cutscene_previews/ch06_key_events.gif` (1.4 MB).
 - [ ] Waiting on maps: 602 Candle Down and 603 the Highwold (script beats + six routes.py trainers; no step there).
-- [ ] Not walked in the engine yet: the `:hollow` / `:directorate` branches of the Deep-works (`CH6_CHOICES=0,0,1,0` /
-  `0,1,1,0`), the 612 "someone_else" testimony line, the K3 / Sahar retry lines after a loss.
+- [x] All three `:ch6_drillsite` branches walked to the chapter close (`CH6_CHOICES=0,0,1,0` / `0,1,1,0` / `0,2,1,0`:
+  Sergeant v6, Bereaved v7 + the Mandate Pass, sanctuary). Not walked: 612's "someone_else" testimony branch, the K3 /
+  Sahar retry lines after a loss.
 - [ ] Owners: `[612]` / `[613]` encounter tables; MANDATE PASS and DUNEHOLT RUBBING item entries (descriptions in the
   script); register S552-S555 / S576-S581 / V551 in flags.yaml (Gemini); art and dressing in REFINE_QUEUE's Ch6 note.
 ## Status: battle-systems backlog agent (2026-11-27)
