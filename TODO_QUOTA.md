@@ -230,12 +230,21 @@
   vote, the Night the Ebb Stopped and 573's bard are unstaged); Ch5's "Juno rejoins at the Four Ways" (594, CH5_STEP
   1 -> 2, the follower) is unstaged, so 582's gate scene has Juno talk without her having rejoined.
 
-## Status: Chapter 6 staging agent (2026-11-27)
-*Running note. Done and committed: the story layer `mapgen/layouts/story_ch6.py` (596f2b2a + fixes), the Duneholt
-Sergeant v6 / Bereaved v7 PBS blocks (78dde2ee), the Gym 5 proof `mapgen/puzzles/dig.py` (07a262b0), the ace /
-Doublade barks (6e4efd7c), 206's gallery shut in Ch6 (1434a145), REVIEW verdict (6f413f35), REFINE_QUEUE note
-(46049504), the capture plan `tools/harness/visual/ch6/010_Ch6StoryCapture.rb`. Engine so far: CH6_STEP 0 -> 4 and
-Gym 5 up to M2 pass. Next: the full engine walk to 9, the key-events GIF.*
+## Status: Chapter 6 staging agent (2026-11-27, finished 2026-12-02)
+- [x] Ch6 staged on the built maps: `mapgen/layouts/story_ch6.py` (story layer over Gemini's Duneholt / Ossaria
+  layouts, 608 and 180), CH6_STEP 0 -> 9 as FLAGS.md, the script's words, bracketed narration staged. Includes the
+  180 <-> 612 Mainline link, 180's after-the-Shatter lines, 206's gallery shut through Ch6, the Dig's door at step 4.
+- [x] PBS: `[MERIDIAN_DIRECTORATE,Sergeant,6]` and `[HOLLOW_GRUNT_M,Bereaved,7]` (gen.py, 3 versions each); barks for
+  Sahar's Effigy and K3's Doublade (Z-Power 006).
+- [x] Gym 5 proof `mapgen/puzzles/dig.py` on the built 210-212 (5 moves, no soft-locks; in MODULES).
+- [x] Real engine: `tools/harness/visual/ch6/010_Ch6StoryCapture.rb` (plan `ch6story`) walks CH6_STEP 0 -> 9 with no
+  step set by hand (Gym 5 walked, both ends of :ch6_drillsite's sanctuary branch, K3, STORY_CHAPTER 7). GIF:
+  `docs/cutscene_previews/ch06_key_events.gif` (1.4 MB).
+- [ ] Waiting on maps: 602 Candle Down and 603 the Highwold (script beats + six routes.py trainers; no step there).
+- [ ] Not walked in the engine yet: the `:hollow` / `:directorate` branches of the Deep-works (`CH6_CHOICES=0,0,1,0` /
+  `0,1,1,0`), the 612 "someone_else" testimony line, the K3 / Sahar retry lines after a loss.
+- [ ] Owners: `[612]` / `[613]` encounter tables; MANDATE PASS and DUNEHOLT RUBBING item entries (descriptions in the
+  script); register S552-S555 / S576-S581 / V551 in flags.yaml (Gemini); art and dressing in REFINE_QUEUE's Ch6 note.
 ## Status: battle-systems backlog agent (2026-11-27)
 *Running note. Checks: `run_finale_bosses.rb`, `run_story_hooks.rb`, `winrates_r4.rb` ARC* cells in a private run dir.*
 - [x] Ogerpon on Juno's J4 (168e8c2e); Aurelia 824–826 WATER_SURFACE (996b5b54); Ruin Inverse overlays (133ace4c); Ch11 harpooners checked (b8be22d0).
@@ -311,3 +320,8 @@ proofs `mapgen/puzzles/pit.py` (Gym 8) and `heartgarden.py` (Gym 9), in MODULES,
 - [x] STANDON 132 / 546 (b737bcfa); packaging gate (04cfadf0).
 - [ ] Left: the unbuilt maps' beats (309's crack line, the Lake Breathes, the sprint; Gym 10; 314's dawn; the roads;
   Ebbmouth's strike on the Ch4 owner's 160 / 167); a Ch11 key-events GIF once 309 and Gym 10 exist.
+
+## Status: Gemini 11-27..12-02 audit agent (Claude, 2026-12-02)
+*Running note. Scope: Gemini's 21 commits 93247888..3fc04bc8 (authored "Reuben D'cunha"): static checks, Centers, player
+sheets, chapter cards, proposals, tilesets, private strict build.*
+- [ ] Started; nothing committed yet.
