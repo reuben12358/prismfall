@@ -1073,6 +1073,12 @@ Brann, single battle. Badge 7 + TM35 Flamethrower.
 ---
 ## Gym 8 — Ironreach, the Pit · Kaito Ren (Fighting, `:COLOSSEUM`, cap 43) · ★★★★★★
 
+> **Built (2026-11-27):** Gemini's `mapgen/layouts/ironreach_gym.py` (270-274; Marrowgate is an alcove of 273, S343, not a
+> map 275). Proof: `mapgen/puzzles/pit.py`, step by step on the BUILT maps (zones read from each room's step-hook Ruby):
+> 271 west 30 actions / east 39 (exhaustive, no soft-lock); 272 102 actions (replayed; all 375,821 boulder arrangements
+> keep a reset or door in reach); 273 40 actions (soft-lock check bounded); Marrowgate 35 (exhaustive). A tag happens when a
+> partner ends ADJACENT to you (not on your tile), unless you stand on a rope. Kaito's scene: `layouts/story_ch9.py`.
+
 **Core rule: every step you take, they take.** Sparring partners are **pursuers**: after each of your steps, each one
 steps one tile toward you (`pfp_pursue(:chase)`).
 - **Movement:** they first try the axis with the larger gap; if that is blocked, the other axis; if both are blocked,
@@ -1156,6 +1162,10 @@ are the pursuers. Lv 39–42.
 
 ---
 ## Gym 9 — Verdance, the Heartgarden Gym · Juno Hale (Grass, `:FLOWER_GARDEN`, cap 47) · ★★★★★★★
+
+> **Built (2026-11-27):** Gemini's `mapgen/layouts/verdance_gym.py` (290-293; the Bride Bower is an alcove of 292, S347, not a
+> map 297). Proof: `mapgen/puzzles/heartgarden.py`, exhaustive on the BUILT maps: 290 1 watering, 291 2 (P2, P6), 292 7
+> over 262,144 plot states, the Bower 6; no soft-lock. Juno's J3 scene: `layouts/story_ch10.py`.
 
 **Core rule: water spreads.** Watering a plot grows it **and its neighbours** by one stage, mod 4:
 - 0 bare bed
