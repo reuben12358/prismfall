@@ -2,7 +2,9 @@
 # Prismfall Field Effects - Wardens' mid-battle lines (the scripts' "(Mid-battle ...)" beats)
 #-------------------------------------------------------------------------------
 # A Warden says a line, once per battle, when:
-#   :field_change  her field turns into :to   (:FROZEN_LAKE cracking to :WATER_SURFACE: "the lake's first crack")
+#   :meter         a field meter (a transition rule's :id) moves for the first time  (:FROZEN_LAKE's :crack meter:
+#                  "the lake's first crack", the first "The lake ice groaned and cracked!")
+#   :field_change  her field turns into :to
 #   :mega          one of her Pokemon of :species Mega Evolves
 #   :last          her last able Pokemon is sent out
 # story/30_SCRIPT_CH11.md, 313 the Warden Arena (Anja). Spoken through FieldEffects::StoryHooks.speak (the EBDX
@@ -14,7 +16,7 @@ module FieldEffects
   module WardenLines
     LINES = [
       { :trainer => [:LEADER_ANJA, "Anja"], :versions => [0],
-        :field_change => { :to => :WATER_SURFACE, :line => "Hear that? That's the lake learning you." },
+        :meter        => { :id => :crack, :line => "Hear that? That's the lake learning you." },
         :mega         => { :species => :GLALIE, :line => "The old ones knew how to close a crack. So does he." },
         :last         => { :line => "Matriarch. Show them what's under the ice." } }
     ]
@@ -45,6 +47,15 @@ module FieldEffects
       end
     end
 
+    def meter(battle, rule)
+      return if !rule || !rule[:id]
+      each_row(battle) do |row, i, t|
+        mt = row[:meter]
+        next if !mt || mt[:id] != rule[:id]
+        say(battle, :meter, i, t, mt[:line])
+      end
+    end
+
     def mega_evolved(battle, battler)
       return if !battler || !battler.opposes?
       each_row(battle) do |row, i, t|
@@ -62,6 +73,15 @@ module FieldEffects
         next if !row[:last] || t.party.count { |p| p && p.able? } != 1
         say(battle, :last, i, t, row[:last][:line])
       end
+    end
+  end
+
+  class << self
+    alias prismfall_wl_count_transition count_transition unless method_defined?(:prismfall_wl_count_transition)
+    def count_transition(battle, rule, idx)
+      ret = prismfall_wl_count_transition(battle, rule, idx)
+      FieldEffects::WardenLines.meter(battle, rule) rescue nil
+      return ret
     end
   end
 

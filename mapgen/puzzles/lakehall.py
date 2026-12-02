@@ -209,6 +209,16 @@ def model(mid):
 
     def goal(st):
         return goal_cell in R.region(st[0], set(b for b in st[2] if b))
+
+    def move(st, q, lab):
+        """the state one move from tile q (the replay helper)"""
+        p, cr, bl = st
+        d = D[lab.strip('[]').split(' ')[0]]
+        n = (q[0] + d[0], q[1] + d[1])
+        if lab.startswith('['):
+            return push(q, bl.index(n), d, cr, bl) if n in bl else None
+        return step_from(q, d, cr, bl)[0]
+    R.move = move
     return R, start, actions, goal
 
 
@@ -253,3 +263,26 @@ CHECKS = []
 EXTRA = [check_310, check_311, check_312, check_315]
 ROOMS = {}       # Gemini's rooms keep their own runtime (023_Gym10Ice.rb); nothing generated into the registry
 RUBY = ''
+
+
+
+def concrete_route(mid):
+    """the shortest solution as [(x, y, move)]: the tile you stand on and the move (U/D/L/R, or [X] to push), for
+    replaying it in the engine (tools/harness/visual/ch11/010_Ch11StoryCapture.rb)"""
+    got = model(mid)
+    if got is None: return None
+    R, start, actions, goal = got
+    dist = {start: 0}; prev = {start: None}; q = deque([start])
+    while q:
+        s = q.popleft()
+        if goal(s): break
+        for lab, t in actions(s):
+            if t not in dist: dist[t] = dist[s] + 1; prev[t] = (s, lab); q.append(t)
+    end = min((s for s in dist if goal(s)), key=lambda s: dist[s])
+    steps = []; s = end
+    while prev[s]: steps.append((prev[s][0], prev[s][1], s)); s = prev[s][0]
+    out = []
+    for s, lab, t in reversed(steps):
+        cell = next(c for c in R.region(s[0], set(b for b in s[2] if b)) if R.move(s, c, lab) == t)
+        out.append((cell[0], cell[1], lab))
+    return out
