@@ -1213,6 +1213,313 @@ SnapEdges = true
 MapPosition = 0,20,15
 BattleBack = indoor3
 #-------------------------------
+[420]   # Underveil - Lantern Tiers
+Name = Underveil - Lantern Tiers
+Outdoor = true
+ShowArea = true
+HealingSpot = 420,17,34
+MapPosition = 0,16,18
+BattleBack = city
+#-------------------------------
+[421]   # Underveil Pokémon Center
+Name = Underveil Pokémon Center
+ShowArea = false
+HealingSpot = 420,17,34
+MapPosition = 0,16,18
+#-------------------------------
+[422]   # Underveil Mart
+Name = Underveil Mart
+MapPosition = 0,16,18
+#-------------------------------
+[423]   # Underveil - Moon Market
+Name = Underveil - Moon Market
+Outdoor = true
+ShowArea = true
+MapPosition = 0,16,18
+BattleBack = city
+#-------------------------------
+[424]   # Underveil - Sump Docks
+Name = Underveil - Sump Docks
+Outdoor = true
+ShowArea = true
+MapPosition = 0,16,18
+BattleBack = water
+#-------------------------------
+[425]   # Underveil - Barons' Stair
+Name = Underveil - Barons' Stair
+Outdoor = true
+ShowArea = true
+MapPosition = 0,16,18
+BattleBack = city
+#-------------------------------
+[426]   # Underveil - Bell Tower of Aurel
+Name = Underveil - Bell Tower of Aurel
+SnapEdges = true
+MapPosition = 0,16,18
+BattleBack = cave
+#-------------------------------
+[427]   # Nyx's Hall of Whispers
+Name = Nyx's Hall of Whispers
+SnapEdges = true
+MapPosition = 0,16,18
+BattleBack = indoor3
+#-------------------------------
+[429]   # Drowned Cathedral of Aurel
+Name = Drowned Cathedral of Aurel
+SnapEdges = true
+MapPosition = 0,16,18
+BattleBack = indoor3
+#-------------------------------
+[430]   # Underveil Gym - Entrance
+Name = Underveil Gym - Entrance
+SnapEdges = true
+MapPosition = 0,16,18
+BattleBack = indoor3
+#-------------------------------
+[431]   # Underveil Gym - Puzzle Room 1
+Name = Underveil Gym - Puzzle Room 1
+SnapEdges = true
+MapPosition = 0,16,18
+BattleBack = indoor3
+#-------------------------------
+[432]   # Underveil Gym - Puzzle Room 2
+Name = Underveil Gym - Puzzle Room 2
+SnapEdges = true
+MapPosition = 0,16,18
+BattleBack = indoor3
+#-------------------------------
+[433]   # Underveil Gym - Warden Arena
+Name = Underveil Gym - Warden Arena
+SnapEdges = true
+MapPosition = 0,16,18
+BattleBack = indoor3
+#-------------------------------
+[440]   # Gloaming
+Name = Gloaming
+Outdoor = true
+ShowArea = true
+Bicycle = true
+HealingSpot = 440,13,37
+MapPosition = 0,22,17
+BattleBack = forest
+#-------------------------------
+[441]   # Gloaming Pokémon Center
+Name = Gloaming Pokémon Center
+ShowArea = false
+HealingSpot = 440,13,37
+MapPosition = 0,22,17
+#-------------------------------
+[442]   # Gloaming Mart
+Name = Gloaming Mart
+MapPosition = 0,22,17
+#-------------------------------
+[443]   # Great Tree Roots
+Name = Great Tree Roots
+SnapEdges = true
+MapPosition = 0,22,17
+BattleBack = cave1
+#-------------------------------
+[450]   # Gloaming Gym - Entrance
+Name = Gloaming Gym - Entrance
+SnapEdges = true
+MapPosition = 0,22,17
+BattleBack = indoor1
+#-------------------------------
+[451]   # Gloaming Gym - Puzzle Room 1
+Name = Gloaming Gym - Puzzle Room 1
+SnapEdges = true
+MapPosition = 0,22,17
+BattleBack = indoor1
+#-------------------------------
+[452]   # Gloaming Gym - Puzzle Room 2
+Name = Gloaming Gym - Puzzle Room 2
+SnapEdges = true
+MapPosition = 0,22,17
+BattleBack = indoor1
+#-------------------------------
+[453]   # Gloaming Gym - Puzzle Room 3
+Name = Gloaming Gym - Puzzle Room 3
+SnapEdges = true
+MapPosition = 0,22,17
+BattleBack = indoor1
+#-------------------------------
+[454]   # Gloaming Gym - Warden Arena
+Name = Gloaming Gym - Warden Arena
+SnapEdges = true
+MapPosition = 0,22,17
+BattleBack = indoor1
+#-------------------------------
+[460]   # Wyrmrest
+Name = Wyrmrest
+Outdoor = true
+ShowArea = true
+Bicycle = true
+HealingSpot = 460,15,35
+MapPosition = 0,25,13
+BattleBack = mountain
+#-------------------------------
+[461]   # Wyrmrest Pokémon Center
+Name = Wyrmrest Pokémon Center
+ShowArea = false
+HealingSpot = 460,15,35
+MapPosition = 0,25,13
+#-------------------------------
+[462]   # Wyrmrest Mart
+Name = Wyrmrest Mart
+MapPosition = 0,25,13
+#-------------------------------
+[470]   # Wyrmrest Gym - Entrance
+Name = Wyrmrest Gym - Entrance
+SnapEdges = true
+MapPosition = 0,25,13
+BattleBack = indoor1
+#-------------------------------
+[471]   # Wyrmrest Gym - Puzzle Room 1
+Name = Wyrmrest Gym - Puzzle Room 1
+SnapEdges = true
+MapPosition = 0,25,13
+BattleBack = indoor1
+#-------------------------------
+[472]   # Wyrmrest Gym - Puzzle Room 2
+Name = Wyrmrest Gym - Puzzle Room 2
+SnapEdges = true
+MapPosition = 0,25,13
+BattleBack = indoor1
+#-------------------------------
+[473]   # Wyrmrest Gym - Puzzle Room 3
+Name = Wyrmrest Gym - Puzzle Room 3
+SnapEdges = true
+MapPosition = 0,25,13
+BattleBack = indoor1
+#-------------------------------
+[474]   # Wyrmrest Gym - Warden Arena
+Name = Wyrmrest Gym - Warden Arena
+SnapEdges = true
+MapPosition = 0,25,13
+BattleBack = indoor1
+#-------------------------------
+[480]   # Lower Crownhaven
+Name = Lower Crownhaven
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,14,9
+HealingSpot = 480,23,34
+#-------------------------------
+[481]   # Crownhaven Pokémon Center
+Name = Crownhaven Pokémon Center
+ShowArea = false
+HealingSpot = 480,23,34
+MapPosition = 0,14,9
+#-------------------------------
+[482]   # Crownhaven - The Eighteen Gates
+Name = Crownhaven - The Eighteen Gates
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,14,9
+#-------------------------------
+[483]   # Upper Crownhaven - Basilica Close
+Name = Upper Crownhaven - Basilica Close
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,14,9
+#-------------------------------
+[484]   # Basilica of First Light
+Name = Basilica of First Light
+ShowArea = true
+MapPosition = 0,14,9
+#-------------------------------
+[485]   # Basilica Crypts
+Name = Basilica Crypts
+ShowArea = true
+MapPosition = 0,14,9
+#-------------------------------
+[486]   # Accord Palace - Court of Wardens
+Name = Accord Palace - Court of Wardens
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,14,9
+#-------------------------------
+[487]   # Accord Palace - Sovereign's Throne Room
+Name = Accord Palace - Sovereign's Throne Room
+ShowArea = true
+MapPosition = 0,14,9
+#-------------------------------
+[488]   # Accord Palace - Gallery of Plates
+Name = Accord Palace - Gallery of Plates
+ShowArea = true
+MapPosition = 0,14,9
+#-------------------------------
+[489]   # Glassfall Memorial Garden
+Name = Glassfall Memorial Garden
+Outdoor = true
+ShowArea = true
+Bicycle = false
+MapPosition = 0,14,9
+#-------------------------------
+[490]   # Temple-Arena of the Blessing - Hall of Eighteen Doors
+Name = Temple-Arena of the Blessing - Hall of Eighteen Doors
+ShowArea = true
+MapPosition = 0,14,9
+#-------------------------------
+[491]   # Temple-Arena of the Blessing - Altar Stage
+Name = Temple-Arena of the Blessing - Altar Stage
+ShowArea = true
+MapPosition = 0,14,9
+#-------------------------------
+[492]   # Accord Palace - Entrance Hall
+Name = Accord Palace - Entrance Hall
+ShowArea = true
+MapPosition = 0,14,9
+#-------------------------------
+[493]   # Concordance Spire - Lobby (Battle Tower)
+Name = Concordance Spire - Lobby (Battle Tower)
+ShowArea = true
+MapPosition = 0,14,9
+#-------------------------------
+[494]   # Concordance Spire - Arena
+Name = Concordance Spire - Arena
+ShowArea = true
+MapPosition = 0,14,9
+#-------------------------------
+[495]   # Temple-Arena of the Blessing - Processional Plaza
+Name = Temple-Arena of the Blessing - Processional Plaza
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,14,9
+#-------------------------------
+[496]   # Lower Crownhaven - Market Ring
+Name = Lower Crownhaven - Market Ring
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,14,9
+#-------------------------------
+[497]   # Lower Crownhaven - Pilgrims' Quarter
+Name = Lower Crownhaven - Pilgrims' Quarter
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,14,9
+#-------------------------------
+[498]   # Concordance Spire - Exterior
+Name = Concordance Spire - Exterior
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,14,9
+#-------------------------------
+[499]   # Festival Grounds - Court of Eight Pavilions
+Name = Festival Grounds - Court of Eight Pavilions
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,14,9
+#-------------------------------
 [520]   # The Ferrymen's Mile
 Name = The Ferrymen's Mile
 Outdoor = true
@@ -1620,6 +1927,161 @@ ShowArea = true
 BattleBack = desert
 MapPosition = 0,18,3
 #-------------------------------
+[860]   # The Gloamwood
+Name = The Gloamwood
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,23,17
+BattleBack = forest
+#-------------------------------
+[861]   # The Thornwar Marches
+Name = The Thornwar Marches
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,23,16
+BattleBack = mountain
+#-------------------------------
+[864]   # Wyrmscar Rift
+Name = Wyrmscar Rift
+ShowArea = true
+Bicycle = true
+MapPosition = 0,25,14
+BattleBack = cave1
+#-------------------------------
+[865]   # Wyrmscar Depths
+Name = Wyrmscar Depths
+ShowArea = true
+Bicycle = false
+MapPosition = 0,25,14
+BattleBack = cave1
+#-------------------------------
+[868]   # The Rainbow Scar
+Name = The Rainbow Scar
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,22,18
+BattleBack = distorted
+#-------------------------------
+[870]   # Thornwatch
+Name = Thornwatch
+Outdoor = true
+ShowArea = true
+Bicycle = true
+HealingSpot = 870,12,24
+MapPosition = 0,23,15
+BattleBack = mountain
+#-------------------------------
+[871]   # Thornwatch Pokémon Center
+Name = Thornwatch Pokémon Center
+ShowArea = false
+HealingSpot = 870,12,24
+MapPosition = 0,23,15
+#-------------------------------
+[872]   # The Wyrmspine
+Name = The Wyrmspine
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,24,14
+BattleBack = mountain
+#-------------------------------
+[880]   # The Pilgrim Pass
+Name = The Pilgrim Pass
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,22,12
+BattleBack = mountain
+#-------------------------------
+[884]   # Sovereign's Ascent 1F
+Name = Sovereign's Ascent 1F
+ShowArea = true
+Bicycle = true
+MapPosition = 0,16,10
+BattleBack = cave1
+#-------------------------------
+[885]   # Sovereign's Ascent 2F
+Name = Sovereign's Ascent 2F
+ShowArea = true
+Bicycle = true
+MapPosition = 0,16,10
+BattleBack = cave1
+#-------------------------------
+[886]   # Sovereign's Ascent Summit
+Name = Sovereign's Ascent Summit
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,16,10
+BattleBack = mountain
+#-------------------------------
+[888]   # The Glassfall Scar
+Name = The Glassfall Scar
+Outdoor = true
+ShowArea = true
+Bicycle = false
+MapPosition = 0,13,8
+BattleBack = distorted
+#-------------------------------
+[890]   # Pilgrim's Rest
+Name = Pilgrim's Rest
+Outdoor = true
+ShowArea = true
+Bicycle = true
+HealingSpot = 890,9,24
+MapPosition = 0,18,10
+BattleBack = mountain
+#-------------------------------
+[891]   # Pilgrim's Rest Pokémon Center
+Name = Pilgrim's Rest Pokémon Center
+ShowArea = false
+HealingSpot = 890,9,24
+MapPosition = 0,18,10
+#-------------------------------
+[892]   # Dominar's Toll
+Name = Dominar's Toll
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,24,12
+BattleBack = mountain
+#-------------------------------
+[893]   # The Coronation Road
+Name = The Coronation Road
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,15,10
+BattleBack = city
+#-------------------------------
+[900]   # Hallow Strait
+Name = Hallow Strait
+ShowArea = true
+Outdoor = true
+DiveMap = 901
+Weather = Rain,25
+MapPosition = 0,13,19
+#-------------------------------
+[901]   # Hallow Strait Seabed
+Name = Hallow Strait Seabed
+ShowArea = true
+Underwater = true
+MapPosition = 0,13,19
+#-------------------------------
+[905]   # Shardfall Isles
+Name = Shardfall Isles
+ShowArea = true
+Outdoor = true
+MapPosition = 0,21,19
+#-------------------------------
+[910]   # Antumbra - Distortion Core
+Name = Antumbra - Distortion Core
+ShowArea = true
+MapPosition = 0,28,19
+#-------------------------------
 [920]   # The Rimed Sands
 Name = The Rimed Sands
 Outdoor = true
@@ -1680,6 +2142,27 @@ SnapEdges = true
 [959]   # Skyport Customs
 Name = Skyport Customs
 MapPosition = 0,19,14
+#-------------------------------
+[960]   # The Ledger Hall
+Name = The Ledger Hall
+ShowArea = true
+MapPosition = 0,13,15
+#-------------------------------
+[961]   # Glassed Orchard - Ruin
+Name = Glassed Orchard - Ruin
+ShowArea = true
+MapPosition = 0,14,16
+#-------------------------------
+[962]   # Aurelia - Gilded Chain Foundry
+Name = Aurelia - Gilded Chain Foundry
+ShowArea = true
+MapPosition = 0,16,19
+#-------------------------------
+[963]   # Crownhaven - Ruined Crown
+Name = Crownhaven - Ruined Crown
+ShowArea = true
+Outdoor = true
+MapPosition = 0,14,9
 #-------------------------------
 [990]   # Prismfall Test Arena
 Name = Test Arena

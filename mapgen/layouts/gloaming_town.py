@@ -1376,22 +1376,22 @@ def build_441():
             if floor[yy, xx]:
                 L[0, yy, xx] = PCK.SUNLIT_LAWN[(yy % 2) * 2 + (xx % 2)]
 
-    # Harmonized cream-and-gold garden stone runner (ZERO yellow Poké Ball floor stickers!)
-    PCK._put_rug(L, PCK.CREAM_MEDALLION_RUG, cx - 1, 8, cx + 1, ey, z=1, mask=floor)
+    # Harmonized Gen 4/5 botanical emerald-moss & cedar runner (ZERO Gen-3 yellow borders/stickers!)
+    PCK._put_rug(L, PCK.EMERALD_MOSS_RUG, cx - 1, 8, cx + 1, ey, z=1, mask=floor)
 
-    # Panoramic 3-wide Glass Conservatory North Facade + Timber Pilasters + Media Wall!
+    # Panoramic Glass Conservatory North Facade + Timber Pilasters + Media Wall (clear of y=2 counter caps!)
     PCK._put_grid_force(L, PCK.GLASS_WIN_L, 2, 1, z_rows=(1, 1))
     PCK._put_grid_force(L, PCK.PILASTER_TIMBER, c_x0 - 1, 1, z_rows=(1, 1))
-    PCK._put_grid_force(L, PCK.GLASS_WIN_L, 8, 1, z_rows=(1, 1))
-    PCK._put_grid_force(L, PCK.GLASS_WIN_R, 11, 1, z_rows=(1, 1))
+    PCK._put_grid_force(L, PCK.MODERN_WIN_2X2, 8, 1, z_rows=(1, 1))
+    PCK._put_grid_force(L, PCK.MODERN_WIN_2X2, 11, 1, z_rows=(1, 1))
     PCK._put_grid_force(L, PCK.PILASTER_TIMBER, c_x1 + 1, 1, z_rows=(1, 1))
     PCK._place_wall_media(L, anc, cfg)
 
-    # Center-North Recessed Spotless Emerald-and-Gold Botanical Counter (x=7..13, y=5, verified 0x8f!)
+    # Center-North Recessed Spotless Emerald-and-Gold Botanical Counter (x=7..13, y=5, walnut-mahogany rails, ZERO plant barricades!)
     counter_cells = []
     shadow_casters = []
     PCK._paint_healing_sanctuary(L, ts34, anc, 'emerald_recessed', counter_cells, shadow_casters,
-                                 pier_kind='hedge', plant_key='ficus')
+                                 pier_kind='timber', plant_key='ficus')
     PCK._put_pair_prop(L, PCK.GOTHIC_LANTERN, 6, 5)
     PCK._put_pair_prop(L, PCK.GOTHIC_LANTERN, 14, 5)
 

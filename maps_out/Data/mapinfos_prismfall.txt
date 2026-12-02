@@ -206,6 +206,56 @@
 411	410	Cogsworth Gym - Puzzle Room 1
 412	410	Cogsworth Gym - Puzzle Room 2
 413	410	Cogsworth Gym - Warden Arena
+420	0	Underveil - Lantern Tiers
+421	420	Underveil Pokémon Center
+422	420	Underveil Mart
+423	420	Underveil - Moon Market
+424	420	Underveil - Sump Docks
+425	420	Underveil - Barons' Stair
+426	420	Underveil - Bell Tower of Aurel
+427	420	Nyx's Hall of Whispers
+429	420	Drowned Cathedral of Aurel
+430	420	Underveil Gym - Entrance
+431	420	Underveil Gym - Puzzle Room 1
+432	420	Underveil Gym - Puzzle Room 2
+433	420	Underveil Gym - Warden Arena
+440	0	Gloaming
+441	440	Gloaming Pokémon Center
+442	440	Gloaming Mart
+443	440	Great Tree Roots
+450	440	Gloaming Gym - Entrance
+451	450	Gloaming Gym - Puzzle Room 1
+452	450	Gloaming Gym - Puzzle Room 2
+453	450	Gloaming Gym - Puzzle Room 3
+454	450	Gloaming Gym - Warden Arena
+460	0	Wyrmrest
+461	460	Wyrmrest Pokémon Center
+462	460	Wyrmrest Mart
+470	460	Wyrmrest Gym - Entrance
+471	470	Wyrmrest Gym - Puzzle Room 1
+472	470	Wyrmrest Gym - Puzzle Room 2
+473	470	Wyrmrest Gym - Puzzle Room 3
+474	470	Wyrmrest Gym - Warden Arena
+480	0	Lower Crownhaven
+481	480	Crownhaven Pokémon Center
+482	480	Crownhaven - The Eighteen Gates
+483	480	Upper Crownhaven - Basilica Close
+484	480	Basilica of First Light
+485	480	Basilica Crypts
+486	480	Accord Palace - Court of Wardens
+487	480	Accord Palace - Sovereign's Throne Room
+488	480	Accord Palace - Gallery of Plates
+489	480	Glassfall Memorial Garden
+490	480	Temple-Arena of the Blessing - Hall of Eighteen Doors
+491	480	Temple-Arena of the Blessing - Altar Stage
+492	480	Accord Palace - Entrance Hall
+493	480	Concordance Spire - Lobby (Battle Tower)
+494	480	Concordance Spire - Arena
+495	480	Temple-Arena of the Blessing - Processional Plaza
+496	480	Lower Crownhaven - Market Ring
+497	480	Lower Crownhaven - Pilgrims' Quarter
+498	480	Concordance Spire - Exterior
+499	480	Festival Grounds - Court of Eight Pavilions
 520	0	The Ferrymen's Mile
 521	0	Windfall Row
 522	521	The Glassed Orchard
@@ -268,6 +318,27 @@
 624	620	Ossuary of Dunes
 625	624	Ossuary of Dunes - Script Vault
 628	620	Sinkfield
+860	0	The Gloamwood
+861	0	The Thornwar Marches
+864	0	Wyrmscar Rift
+865	0	Wyrmscar Depths
+868	0	The Rainbow Scar
+870	0	Thornwatch
+871	870	Thornwatch Pokémon Center
+872	0	The Wyrmspine
+880	0	The Pilgrim Pass
+884	0	Sovereign's Ascent 1F
+885	0	Sovereign's Ascent 2F
+886	0	Sovereign's Ascent Summit
+888	0	The Glassfall Scar
+890	0	Pilgrim's Rest
+891	890	Pilgrim's Rest Pokémon Center
+892	0	Dominar's Toll
+893	0	The Coronation Road
+900	100	Hallow Strait
+901	900	Hallow Strait Seabed
+905	900	Shardfall Isles
+910	420	Antumbra - Distortion Core
 920	0	The Rimed Sands
 924	0	Ashkaar Siege Camp
 925	0	The Steamline
@@ -278,4 +349,8 @@
 951	185	Meridian Spire - Service Lifts
 952	185	Meridian Spire - Plate Vault
 959	196	Skyport Customs
+960	483	The Ledger Hall
+961	960	Glassed Orchard - Ruin
+962	960	Aurelia - Gilded Chain Foundry
+963	960	Crownhaven - Ruined Crown
 990	0	Prismfall Test Arena

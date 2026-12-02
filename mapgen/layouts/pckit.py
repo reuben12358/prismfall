@@ -116,16 +116,15 @@ SAGE_MARBLE = [
     [1112, 1113, 1114],
     [1120, 1121, 1122],
 ]
-SANDSTONE_TRAVERTINE = [
-    [1048, 1049, 1050],
-    [1056, 1057, 1058],
-    [1064, 1065, 1066],
+STONE_DIAMOND_FLOOR = [        # Cohesive Gen 4/5 beveled stone diamond-grid floor (true 9-slice!)
+    [616, 617, 618],
+    [624, 625, 626],
+    [632, 633, 634],
 ]
-HONEY_PARQUET = [
-    [1051, 1052, 1053],
-    [1059, 1060, 1061],
-    [1067, 1068, 1069],
-]
+SANDSTONE_TRAVERTINE = STONE_DIAMOND_FLOOR   # Safe cohesive alias (retires broken 1048..1066 color swatches!)
+WARM_TRAVERTINE_TILE = 508                   # Crisp Gen 4/5 warm sandstone checkered limestone
+WARM_ASHLAR_TILE = 512                       # Crisp Gen 4/5 warm carved sandstone ashlar stone
+WARM_PARQUET_TILE = 513                      # Crisp Gen 4/5 warm woven desert cedar parquet
 STEEL_SLATE_FLOOR = [
     [640, 641, 642],
     [648, 649, 650],
@@ -137,7 +136,7 @@ PEARL_GLASS_FLOOR = [
     [680, 681, 682],
 ]
 
-# --- Harmonized Woven Rugs (ALL verified pas=0x00, pri=0; ZERO yellow Poké Ball decals!) ---
+# --- Harmonized Gen 4/5 Woven Rugs (ALL verified pas=0x00, pri=0; ZERO Gen-3 yellow borders/stickers!) ---
 HOTEL_CRIMSON_RUG = [
     [7172, 7173, 7174],
     [7180, 7181, 7182],
@@ -158,11 +157,17 @@ BROWN_WOVEN_RUG = [
     [8628, 8629, 8630],
     [8636, 8637, 8638],
 ]
-CREAM_MEDALLION_RUG = [
-    [960, 961, 962],
-    [968, 969, 970],
-    [976, 977, 978],
+TERRACOTTA_CARAVAN_RUG = [     # Rich Gen 4/5 desert rust-terracotta & crimson striped caravan carpet
+    [3522, 3523, 3524],
+    [3530, 3531, 3532],
+    [3538, 3539, 3540],
 ]
+EMERALD_MOSS_RUG = [           # Rich Gen 4/5 botanical emerald-moss & cedar conservatory carpet
+    [789, 790, 791],
+    [797, 798, 799],
+    [805, 806, 807],
+]
+CREAM_MEDALLION_RUG = SILVER_DIAMOND_CARPET  # Safe alias retiring Gen-3 yellow-border 960..978
 NORDIC_RUG_4 = [
     [1008, 1009, 1010],
     [1016, 1017, 1018],
@@ -170,60 +175,73 @@ NORDIC_RUG_4 = [
     [1032, 1033, 1034],
 ]
 
-# --- Spotless 2x-Zoom-Verified 0x8f Counter Families (ZERO white cutout blotches!) ---
+# --- Spotless 2x-Zoom-Verified 0x8f Counter Families (with flush y=2 wall-join top caps!) ---
 # NOTE: 5849, 5858, 5961, 5970, 7241, 7532 are BANNED (white clipboard/notch glitches!).
 COUNTERS = {
-    'blue': {                  # Spotless sky-blue counter with blue hydrangea corners
-        'side_l': 5859, 'side_r': 5861,
+    'blue': {                  # Spotless sky-blue counter with blue hydrangea corners & flush y=2 caps
+        'top_l': 5832, 'top_r': 5835,
+        'side_l': 5836, 'side_r': 5836,
         'ret_l': 5840, 'ret_r': 5843,
         'sw': 5848, 'mid': 5850, 'center': 5850, 'se': 5851,
         'style': 'u_desk',
     },
-    'wood': {                  # Spotless warm honey-oak counter with mint potted corners
-        'side_l': 5971, 'side_r': 5973,
+    'wood': {                  # Spotless warm honey-oak counter with mint potted corners & flush y=2 caps
+        'top_l': 5944, 'top_r': 5947,
+        'side_l': 5948, 'side_r': 5948,
         'ret_l': 5952, 'ret_r': 5955,
         'sw': 5960, 'mid': 5962, 'center': 5962, 'se': 5963,
         'style': 'u_desk',
     },
-    'mahogany': {              # Spotless rich walnut-mahogany lodge/guild desk with floral corners
-        'side_l': 3476, 'side_r': 3476,
+    'mahogany': {              # Spotless rich walnut-mahogany lodge/guild desk with mirror rails & flush y=2 caps
+        'top_l': 3483, 'top_r': 3487,
+        'side_l': 3476, 'side_r': 3478,
         'ret_l': 3491, 'ret_r': 3495,
         'sw': 3499, 'mid': 3500, 'center': 3500, 'se': 3503,
         'style': 'u_desk',
     },
-    'sandstone': {             # Spotless carved desert travertine-sandstone counter
+    'sandstone': {             # Spotless carved desert travertine-sandstone counter with flush y=2 caps
+        'top_l': 3832, 'top_r': 3833,
         'side_l': 3840, 'side_r': 3841,
         'ret_l': 3848, 'ret_r': 3849,
         'sw': 3824, 'mid': 3825, 'center': 3825, 'se': 3826,
         'style': 'u_desk',
     },
-    'navy': {                  # Spotless Antumbra deep-indigo & silver marble counter
+    'navy': {                  # Spotless Antumbra deep-indigo & silver marble counter with flush y=2 caps
+        'top_l': 7515, 'top_r': 7518,
         'side_l': 7523, 'side_r': 7526,
         'ret_l': 7523, 'ret_r': 7526,
         'sw': 7531, 'mid': 7533, 'center': 7533, 'se': 7534,
         'style': 'u_desk',
     },
-    'royal_rose': {            # Spotless royal sapphire-blue counter with crimson rose corners
-        'side_l': 5859, 'side_r': 5861,
+    'royal_rose': {            # Spotless royal sapphire-blue counter with crimson rose corners & flush y=2 caps
+        'top_l': 5832, 'top_r': 5835,
+        'side_l': 5836, 'side_r': 5836,
         'ret_l': 7232, 'ret_r': 7235,
         'sw': 7240, 'mid': 7242, 'center': 7242, 'se': 7243,
         'style': 'u_desk',
     },
     'hotel_blue': {            # Alias to royal_rose for backward compatibility
-        'side_l': 5859, 'side_r': 5861,
+        'top_l': 5832, 'top_r': 5835,
+        'side_l': 5836, 'side_r': 5836,
         'ret_l': 7232, 'ret_r': 7235,
         'sw': 7240, 'mid': 7242, 'center': 7242, 'se': 7243,
         'style': 'u_desk',
     },
-    'emerald_recessed': {      # Spotless botanical emerald-and-gold conservatory bar (framed by lush greenery!)
+    'emerald_recessed': {      # Spotless botanical emerald-and-gold conservatory bar framed by warm mahogany side rails (ZERO plant barricades!)
+        'top_l': 3483, 'top_r': 3487,
+        'side_l': 3476, 'side_r': 3478,
         'sw': 4309, 'mid': 4310, 'center': 4310, 'se': 4311,
         'style': 'recessed',
     },
-    'slate_recessed': {        # Spotless carved quarry/volcanic stone bar (framed by stone piers!)
+    'slate_recessed': {        # Spotless carved quarry/volcanic stone bar with flush y=2 stone ledge caps
+        'top_l': 5221, 'top_r': 5222,
+        'side_l': 5229, 'side_r': 5230,
         'sw': 5224, 'mid': 5225, 'center': 5225, 'se': 5226,
         'style': 'recessed',
     },
-    'modern_glass': {          # Spotless Lumen Zenith glass-front architectural bar (symmetric 2992..2995!)
+    'modern_glass': {          # Spotless Lumen Zenith glass-front architectural bar with flush y=2 steel rail caps
+        'top_l': 5832, 'top_r': 5835,
+        'side_l': 5836, 'side_r': 5836,
         'sw': 2992, 'mid': 2993, 'center': 2994, 'se': 2995,
         'style': 'recessed',
     },
@@ -245,23 +263,24 @@ BULLETIN_BOARD = [[5795, 5796, 5797], [5803, 5804, 5805]]
 
 # Wall Windows, Banners, Pilasters, Art & Clocks (all 0x0f solid on wall rows y=1..2)
 ARCH_WIN_BLUE = [[2086, 2087], [2094, 2095]]
+MODERN_WIN_2X2 = [[2057, 2058], [2065, 2066]]
 SEA_DRAPE_WIN = [[2041, 2042], [2049, 2050]]
 SEA_CURT_WIN = [[2044, 2045], [2052, 2053]]
 CABIN_WIN = [[5544], [5552]]
 GLASS_WIN_L = [[4216, 4217, 4218], [4224, 4225, 4226]]
 GLASS_WIN_R = [[4219, 4220, 4221], [4227, 4228, 4229]]
 HOTEL_RED_WIN = [[7124, 7125], [7132, 7133]]
-GOTHIC_LANCET_WIN = [[8242], [8250]]
-GOTHIC_PANEL_WIN = [[8001], [8009]]
+GOTHIC_WINDOW = HOTEL_RED_WIN                      # Crisp alpha-clean symmetric crimson-draped gothic window!
+GOTHIC_LANCET_WIN = GOTHIC_WINDOW                  # Safe alias retiring broken 8242/8250 portrait edge!
 SHER_ARCH_WIN = [[5544], [5552]]
-BANNER_GOLD_L = [[5196], [5204]]
-BANNER_GOLD_R = [[5198], [5206]]
-PILASTER_STONE_L = [[5195], [5203]]
-PILASTER_STONE_R = [[5197], [5205]]
+BANNER_GOLD_L = [[5196], [5204]]                   # Identical arched-top hanging gold banners (5198 BANNED!)
+BANNER_GOLD_R = [[5196], [5204]]
+PILASTER_STONE_L = [[5195], [5203]]                # Identical arched-top hanging stone banners (5197 BANNED!)
+PILASTER_STONE_R = [[5195], [5203]]
 PILASTER_TIMBER = [[5548], [5556]]
 TAPESTRY_GOLD = [[5531, 5532], [5539, 5540]]
 HOTEL_PORTRAIT = [[7356, 7357], [7364, 7365]]
-GOTHIC_PORTRAIT = [[8225, 8226], [8233, 8234]]
+GOTHIC_PORTRAIT = HOTEL_PORTRAIT                   # Crisp intact 2x2 gothic framed portrait (retires clipped 8225..8234!)
 SHOJI_BLOSSOM = [[8547, 8548, 8549], [8555, 8556, 8557]]
 WALL_PAINTING_LAND = [[3369, 3370], [3377, 3378]]
 WALL_PAINTING_WARM = [[3373, 3374], [3381, 3382]]
@@ -285,7 +304,7 @@ PANTRY_SHELF_A = [[4056, 4057], [4064, 4065]]
 PANTRY_BOTTLES = [[4058, 4059], [4066, 4067]]
 MART_SHELF_A = [[2748, 2749], [2756, 2757], [2764, 2765]]        # Retained ONLY for Cragholm Mart 362!
 MART_SHELF_B = [[2750, 2751], [2758, 2759], [2766, 2767]]        # Retained ONLY for Cragholm Mart 362!
-GRANDFATHER_CLOCK = [[3633], [3641], [3649]]
+GRANDFATHER_CLOCK = [[3632, 3633], [3640, 3641], [3648, 3649]]   # Full intact 2x3 grandfather clock!
 VENDING_MACHINE = [[5116], [5124]]
 FLOWER_CART = [[5446, 5447], [5454, 5455]]
 BONSAI = [[8571, 8572], [8579, 8580]]
@@ -316,7 +335,8 @@ SCHOLAR_DESK_B = [[7386, 7387], [7394, 7395]]
 LOCKERS_3 = [[3352, 3353, 3354], [3360, 3361, 3362]]
 LIFE_RING = [[4118, 4119], [4126, 4127]]
 
-# 1x2 Plants, Lamps, Stove, Urns, Globes, Busts: (top_L2, base_L1)
+# 1x2 Plants, Lamps, Stove, Planters, Globes, Busts: (top_L2, base_L1)
+# NOTE: 8264/8272 & 8265/8273 (blown-out white-orange glowing vases) are BANNED & PURGED!
 PLANTS = {
     'parlor': (5415, 5423),
     'fern': (5431, 5439),
@@ -324,13 +344,15 @@ PLANTS = {
     'palm': (7874, 7882),
     'modern_a': (6677, 6685),
     'modern_b': (6678, 6686),
+    'terra_ficus': (4299, 4307),
 }
+TERRA_FICUS = (4299, 4307)               # Crisp terracotta-potted conservatory/oasis ficus (00p2, 0fp0)
 STOVE_KETTLE = (2470, 2478)
 FURNACE_HEARTH = (2464, 2472)
 BRASS_LAMP = (2247, 2255)
+CRIMSON_LAMP = (2244, 2252)              # Ornate silver floor lamp with crimson/ruby glow (00p1, 0fp0)
+SILVER_CHALICE_LAMP = (2245, 2253)       # Classical silver-stone pedestal chalice lamp (00p1, 0fp0)
 GOTHIC_LANTERN = (7946, 7954)
-MARBLE_URN = (8264, 8272)
-TERRACOTTA_URN = (8265, 8273)
 COAT_STAND = (2271, 2279)
 FISHING_RODS = (4060, 4068)
 WORLD_GLOBE = (3151, 3159)
@@ -360,7 +382,7 @@ THEMES = {
         'wall_clock': WALL_CLOCK_GOLD,
         'wall_art': HOTEL_PORTRAIT,
         'sofa': SOFA_GREY,
-        'hearth': MARBLE_URN,
+        'hearth': SILVER_CHALICE_LAMP,
         'lamp': BRASS_LAMP,
         'plant': 'ficus',
         'foyer_stool': 3391,
@@ -395,7 +417,7 @@ THEMES = {
         'wall_clock': WALL_CLOCK_GOLD,
         'wall_art': WALL_PAINTING_SEA,
         'sofa': SOFA_GREY,
-        'hearth': MARBLE_URN,
+        'hearth': SILVER_CHALICE_LAMP,
         'lamp': BRASS_LAMP,
         'plant': 'palm',
         'foyer_stool': 3391,
@@ -445,7 +467,7 @@ THEMES = {
         'wall_clock': WALL_CLOCK_DARK,
         'wall_art': HOTEL_PORTRAIT,
         'sofa': SOFA_GREY,
-        'hearth': MARBLE_URN,
+        'hearth': SILVER_CHALICE_LAMP,
         'lamp': BRASS_LAMP,
         'plant': 'modern_a',
         'foyer_stool': 3391,
@@ -483,7 +505,7 @@ THEMES = {
         'wall_base': 5533,          # Warm Sheridan cedar wainscoting
         'floor_center': 'oak',
         'floor_wings': 'oak',
-        'floor_vestibule': CREAM_STONE,
+        'floor_vestibule': STONE_DIAMOND_FLOOR,
         'runner_rug': SHER_RUG,
         'lounge_rug': 'nordic',
         'counter': 'mahogany',
@@ -508,7 +530,7 @@ THEMES = {
         'wall_base': 1440,          # Deep warm rustic timber-log cabin wall
         'floor_center': 'oak',
         'floor_wings': 'oak',
-        'floor_vestibule': CREAM_STONE,
+        'floor_vestibule': STONE_DIAMOND_FLOOR,
         'runner_rug': SHER_RUG,
         'lounge_rug': 'nordic',
         'counter': 'wood',
@@ -531,11 +553,11 @@ THEMES = {
         'label': 'Sandstone Oasis Caravanserai',
         'wall_kind': 'tectonic',
         'wall_base': 1896,          # Carved golden-ochre sandstone
-        'floor_center': SANDSTONE_TRAVERTINE,
-        'floor_wings': HONEY_PARQUET,
-        'floor_vestibule': SANDSTONE_TRAVERTINE,
-        'runner_rug': BROWN_WOVEN_RUG,
-        'lounge_rug': CREAM_MEDALLION_RUG,
+        'floor_center': CLEAN_WHITE_MARBLE,
+        'floor_wings': WARM_ASHLAR_TILE,
+        'floor_vestibule': CLEAN_WHITE_MARBLE,
+        'runner_rug': TERRACOTTA_CARAVAN_RUG,
+        'lounge_rug': BROWN_WOVEN_RUG,
         'counter': 'sandstone',
         'window': ARCH_WIN_BLUE,
         'banner_l': TAPESTRY_GOLD,
@@ -545,7 +567,7 @@ THEMES = {
         'wall_clock': WALL_CLOCK_GOLD,
         'wall_art': WALL_PAINTING_WARM,
         'sofa': WOOD_BENCH,
-        'hearth': TERRACOTTA_URN,
+        'hearth': TERRA_FICUS,
         'lamp': BRASS_LAMP,
         'plant': 'palm',
         'foyer_stool': 3391,
@@ -556,7 +578,7 @@ THEMES = {
         'label': 'Volcanic Forge Masonry Hall',
         'wall_kind': 'tectonic',
         'wall_base': 1832,          # Rich crimson & obsidian volcanic masonry
-        'floor_center': SANDSTONE_TRAVERTINE,
+        'floor_center': STONE_DIAMOND_FLOOR,
         'floor_wings': DARK_CHARCOAL_STONE,
         'floor_vestibule': DARK_CHARCOAL_STONE,
         'runner_rug': HOTEL_CRIMSON_RUG,
@@ -659,8 +681,8 @@ THEMES = {
         'floor_center': SAGE_MARBLE,
         'floor_wings': 'glass',
         'floor_vestibule': SAGE_MARBLE,
-        'runner_rug': CREAM_MEDALLION_RUG,
-        'lounge_rug': CREAM_MEDALLION_RUG,
+        'runner_rug': EMERALD_MOSS_RUG,
+        'lounge_rug': EMERALD_MOSS_RUG,
         'counter': 'emerald_recessed',
         'window': GLASS_WIN_L,
         'banner_l': TAPESTRY_GOLD,
@@ -670,7 +692,7 @@ THEMES = {
         'wall_clock': WALL_CLOCK_GOLD,
         'wall_art': WALL_PAINTING_LAND,
         'sofa': WOOD_BENCH,
-        'hearth': MARBLE_URN,
+        'hearth': TERRA_FICUS,
         'lamp': BRASS_LAMP,
         'plant': 'ficus',
         'foyer_stool': 3391,
@@ -786,6 +808,11 @@ def _put_wing_floor(L, wing_spec, x0, y0, x1, y1, mask=None):
             for x in range(max(0, x0 + 1), min(W, x1)):
                 if mask is None or mask[y, x]:
                     L[0, y, x] = FLOOR_GLASS
+    elif isinstance(wing_spec, int):
+        for y in range(max(0, y0), min(H, y1 + 1)):
+            for x in range(max(0, x0), min(W, x1 + 1)):
+                if mask is None or mask[y, x]:
+                    L[0, y, x] = wing_spec
     else:
         _put_9slice(L, wing_spec, x0, y0, x1, y1, z=0, mask=mask)
 
@@ -1221,8 +1248,9 @@ def pc_anchors(size='capital', layout='antumbra_marble', variant=None):
 # 6. Helper: Paint Spotless Healing Sanctuary (U-Desk OR Recessed Pier Niche!)
 # =============================================================================
 def _paint_healing_sanctuary(L, ts, anc, counter_key, counter_cells, shadow_casters, pier_kind='stone', plant_key='ficus'):
-    """Paint the 7-wide unobstructed Healing Sanctuary with 100% verified 0x8f counter tiles
-    and ZERO white cutout blotches!
+    """Paint the 7-wide unobstructed Healing Sanctuary with 100% verified 0x8f counter tiles,
+    flush y=fy0-1 wall-join top caps (anchored cleanly into the back wall wainscoting),
+    ZERO plant barricades, ZERO white cutout blotches, and ZERO blown-out glowing urns!
     """
     ctr = COUNTERS[counter_key]
     c_x0, c_x1 = anc['counter_xs']
@@ -1245,6 +1273,11 @@ def _paint_healing_sanctuary(L, ts, anc, counter_key, counter_cells, shadow_cast
         L[1, cy, c_x0 + dx] = t
         counter_cells.append((c_x0 + dx, cy))
 
+    # Anchor left & right counter returns 1 tile up into the back wall wainscoting (y = fy0 - 1 = 2)!
+    if fy0 - 1 >= 0 and 'top_l' in ctr and 'top_r' in ctr:
+        L[1, fy0 - 1, c_x0] = ctr['top_l']
+        L[1, fy0 - 1, c_x1] = ctr['top_r']
+
     if ctr['style'] == 'u_desk':
         # Clean side returns sealing smoothly back to wall y=fy0..cy-1 (ALL 0x8f!)
         L[1, cy - 1, c_x0] = ctr['ret_l']
@@ -1255,42 +1288,23 @@ def _paint_healing_sanctuary(L, ts, anc, counter_key, counter_cells, shadow_cast
             L[1, y, c_x1] = ctr['side_r']
             counter_cells.extend([(c_x0, y), (c_x1, y)])
     else:
-        # Recessed architectural bar: flank left & right sides (x=c_x0, c_x1, y=fy0..cy-1) with
-        # lush conservatory flowerbeds/hedges, stone lantern piers, or sleek Zenith planters!
-        if pier_kind == 'hedge':
-            # Lush botanical conservatory greenery framing Verdance's emerald bar (ZERO white diamond tiles!)
-            _put_pair_prop(L, PLANTS['fern'], c_x0, fy0 + 1)
-            _put_pair_prop(L, PLANTS['fern'], c_x1, fy0 + 1)
-            _put_pair_prop(L, PLANTS['ficus'], c_x0, cy - 1)
-            _put_pair_prop(L, PLANTS['ficus'], c_x1, cy - 1)
-            L[1, fy0, c_x0] = 3391
-            L[1, fy0, c_x1] = 3391
-            _ensure_solid_cells(L, ts, [(c_x0, y) for y in range(fy0, cy)] + [(c_x1, y) for y in range(fy0, cy)])
-        elif pier_kind == 'glass':
-            # Sleek blue-steel vertical architectural rails (0x8f!) seamlessly framing Lumen's modern glass bar!
-            for y in range(fy0, cy):
-                L[1, y, c_x0] = 5859
-                L[1, y, c_x1] = 5861
-                counter_cells.extend([(c_x0, y), (c_x1, y)])
-        else:
-            # Clean carved quarry/volcanic stone piers framing Cindervault & Cragholm slate bar (no duplicate lanterns!)
-            for y in range(fy0, cy):
-                L[1, y, c_x0] = 5229
-                L[1, y, c_x1] = 5230
-                counter_cells.extend([(c_x0, y), (c_x1, y)])
+        # Recessed architectural bar: clean 0x8f vertical side walls (mahogany timber for emerald_recessed,
+        # blue-steel rails for modern_glass, carved stone piers for slate_recessed — ZERO plant barricades!)
+        for y in range(fy0, cy):
+            L[1, y, c_x0] = ctr['side_l']
+            L[1, y, c_x1] = ctr['side_r']
+            counter_cells.extend([(c_x0, y), (c_x1, y)])
 
     # Full 3-row sleek Healing Machine directly left of Nurse Joy (ZERO overlap!)
     _put_grid_force(L, HEAL_POD_3ROW, hx, hy, z_rows=(2, 1, 1))
 
-    # Balanced right-bay botanical/urn accent inside the sanctuary on Nurse Joy's exact row
+    # Balanced right-bay botanical accent inside the sanctuary on Nurse Joy's exact row (ZERO blown-out urns!)
     rx = c_x1 - 1
     if rx > nx:
-        if pier_kind == 'hedge':
+        if counter_key == 'emerald_recessed':
             L[1, ny, rx] = 3391
         elif counter_key == 'sandstone':
-            _put_pair_prop(L, TERRACOTTA_URN, rx, ny)
-        elif counter_key in ('navy', 'royal_rose'):
-            _put_pair_prop(L, MARBLE_URN, rx, ny)
+            _put_pair_prop(L, TERRA_FICUS, rx, ny)
         elif cy - fy0 >= 3:
             _put_pair_prop(L, PLANTS[plant_key], rx, ny)
         else:
@@ -1428,7 +1442,7 @@ def _decorate_frontier_cabin(L, floor, ts, anc, cfg, counter_cells, shadow_caste
         _put_9slice(L, SANDSTONE_TRAVERTINE, 15, fy0, 19, 7, z=0, mask=floor)
 
         _put_grid_force(L, CABIN_WIN, 1, 1, z_rows=(1, 1))
-        _put_grid_force(L, TAPESTRY_GOLD, 8, 1, z_rows=(1, 1))
+        _put_grid_force(L, TAPESTRY_GOLD, 7, 1, z_rows=(1, 1))
         _put_grid_force(L, CABIN_WIN, 18, 1, z_rows=(1, 1))
         _place_wall_media(L, anc, cfg)
 
@@ -1460,7 +1474,8 @@ def _decorate_frontier_cabin(L, floor, ts, anc, cfg, counter_cells, shadow_caste
         _put_9slice(L, DARK_CHARCOAL_STONE, 1, fy0, 4, 6, z=0, mask=floor)
 
         _put_grid_force(L, CABIN_WIN, 4, 1, z_rows=(1, 1))
-        _put_grid_force(L, TAPESTRY_GOLD, 11, 1, z_rows=(1, 1))
+        _put_grid_force(L, TAPESTRY_GOLD, 7, 1, z_rows=(1, 1))
+        _put_grid_force(L, WALL_PAINTING_LAND, 15, 1, z_rows=(1, 1))
         _put_grid_force(L, CABIN_WIN, 19, 1, z_rows=(1, 1))
         _place_wall_media(L, anc, cfg)
 
@@ -1499,7 +1514,7 @@ def _decorate_coastal_pavilion(L, floor, ts, anc, cfg, counter_cells, shadow_cas
     c_x0, c_x1 = anc['counter_xs']
 
     if size == 'capital':
-        # 141 Saltmere: Bright white marble promenade + sea-blue stone wings + maritime blue rugs!
+        # 141 Saltmere: Bright white marble promenade + sea-blue stone wings + maritime blue & silver rugs!
         _put_9slice(L, BLUE_STONE, 1, fy0, 7, fy1, z=0, mask=floor)
         _put_9slice(L, BLUE_STONE, 17, fy0, 23, fy1, z=0, mask=floor)
         _put_9slice(L, CLEAN_WHITE_MARBLE, 8, fy0, 16, fy1, z=0, mask=floor)
@@ -1508,19 +1523,18 @@ def _decorate_coastal_pavilion(L, floor, ts, anc, cfg, counter_cells, shadow_cas
 
         _put_rug(L, BLUE_MARITIME_RUG, cx - 1, 10, cx + 1, ey, z=1, mask=floor)
         _put_rug(L, BLUE_MARITIME_RUG, 2, 11, 7, 14, z=1, mask=floor)
-        _put_rug(L, CREAM_MEDALLION_RUG, 18, 7, 22, 13, z=1, mask=floor)
+        _put_rug(L, SILVER_DIAMOND_CARPET, 18, 7, 22, 13, z=1, mask=floor)
 
-        # Complete panoramic draped ocean windows & maritime wall art across north wall!
+        # Complete panoramic draped ocean windows & matched hanging gold banners flanking the counter!
         _put_grid_force(L, SEA_DRAPE_WIN, 2, 1, z_rows=(1, 1))
         _put_grid_force(L, SEA_CURT_WIN, 5, 1, z_rows=(1, 1))
-        _put_grid_force(L, PILASTER_STONE_L, c_x0 - 1, 1, z_rows=(1, 1))
-        _put_grid_force(L, PILASTER_STONE_R, c_x1 + 1, 1, z_rows=(1, 1))
-        _put_grid_force(L, BANNER_GOLD_L, c_x0, 1, z_rows=(1, 1))
-        _put_grid_force(L, BANNER_GOLD_R, c_x1, 1, z_rows=(1, 1))
+        _put_grid_force(L, BANNER_GOLD_L, c_x0 - 1, 1, z_rows=(1, 1))
+        _put_grid_force(L, ARCH_WIN_BLUE, 10, 1, z_rows=(1, 1))
         _put_grid_force(L, WALL_PAINTING_SEA, 13, 1, z_rows=(1, 1))
+        _put_grid_force(L, BANNER_GOLD_R, c_x1 + 1, 1, z_rows=(1, 1))
         _place_wall_media(L, anc, cfg)
 
-        # Spotless Sky-Blue Coastal Counter (x=9..15, y=6)
+        # Spotless Sky-Blue Coastal Counter (x=9..15, y=6) anchored cleanly into y=2!
         _paint_healing_sanctuary(L, ts, anc, 'blue', counter_cells, shadow_casters, plant_key='palm')
         _put_pair_prop(L, PLANTS['palm'], 8, 5)
         _put_pair_prop(L, PLANTS['palm'], 16, 5)
@@ -1532,14 +1546,14 @@ def _decorate_coastal_pavilion(L, floor, ts, anc, cfg, counter_cells, shadow_cas
         _fill_rug_under(L, BLUE_MARITIME_RUG[1][1], 3, 12, 3, 2)
         _put_sofa_solid(L, ts, SOFA_GREY, rb0[0], rb0[1])
         _put_pair_prop(L, BRASS_LAMP, 1, 13)
-        _put_pair_prop(L, MARBLE_URN, 6, 5)
+        _put_pair_prop(L, SILVER_CHALICE_LAMP, 6, 5)
         shadow_casters.extend([('top', x, 7) for x in (2, 3, 4)])
 
         # East Wing: Harbor Navigation Salon (Giant Tide-Chart Table cleanly on carpet + Life Ring + Study Desk!)
-        _fill_rug_under(L, CREAM_MEDALLION_RUG[1][1], 19, 8, 3, 2)
+        _fill_rug_under(L, SILVER_DIAMOND_CARPET[1][1], 19, 8, 3, 2)
         _put_grid_force(L, CHART_TABLE, 19, 8, z_rows=(1, 1))
         _put_grid_force(L, LIFE_RING, 22, 4, z_rows=(1, 1))
-        _fill_rug_under(L, CREAM_MEDALLION_RUG[1][1], 19, 12, 2, 2)
+        _fill_rug_under(L, SILVER_DIAMOND_CARPET[1][1], 19, 12, 2, 2)
         _put_grid_force(L, SCHOLAR_DESK_A, 19, 12, z_rows=(1, 1))
         _ensure_solid_cells(L, ts, [(19, 13), (20, 13)])
         _put_pair_prop(L, PLANTS['palm'], 23, 10)
@@ -1561,8 +1575,9 @@ def _decorate_coastal_pavilion(L, floor, ts, anc, cfg, counter_cells, shadow_cas
         _put_rug(L, BLUE_MARITIME_RUG, 2, 8, 7, 12, z=1, mask=floor)
 
         _put_grid_force(L, SEA_CURT_WIN, 1, 1, z_rows=(1, 1))
-        _put_grid_force(L, SEA_DRAPE_WIN, 11, 1, z_rows=(1, 1))
-        _put_grid_force(L, WALL_PAINTING_SEA, 17, 1, z_rows=(1, 1))
+        _put_grid_force(L, PILASTER_TIMBER, 11, 1, z_rows=(1, 1))
+        _put_grid_force(L, WALL_PAINTING_SEA, 16, 1, z_rows=(1, 1))
+        _put_grid_force(L, PILASTER_TIMBER, 19, 1, z_rows=(1, 1))
         _place_wall_media(L, anc, cfg)
 
         # NE-Offset Spotless Warm Oak Harbor Counter (x=12..18, y=5)
@@ -1590,8 +1605,9 @@ def _decorate_coastal_pavilion(L, floor, ts, anc, cfg, counter_cells, shadow_cas
 
 def _decorate_conservatory(L, floor, ts, anc, cfg, counter_cells, shadow_casters):
     """281 Verdance — Sunlit Botanical Glasshouse Conservatory (25x18).
-    3-Wide Panoramic Glass Walls, Recessed Emerald Counter framed by lush indoor greenery,
-    West Smooth Sunlit Lawn & Indoor Conservatory Tree Grove, East Indoor Lily-Pad Pond & Herbarium!
+    3-Wide Panoramic Glass Walls, Recessed Emerald-and-Gold Counter with clean walnut-mahogany
+    architectural side rails (ZERO plant barricades!), West Smooth Sunlit Lawn & Indoor Tree Grove,
+    East Indoor Lily-Pad Pond & Herbarium!
     """
     cx = anc['cx']
     fy0, fy1 = anc['floor_y']
@@ -1611,22 +1627,20 @@ def _decorate_conservatory(L, floor, ts, anc, cfg, counter_cells, shadow_casters
             if floor[yy, xx]:
                 L[0, yy, xx] = SUNLIT_LAWN[(yy % 2) * 2 + (xx % 2)]
 
-    # Harmonized cream-and-gold garden stone runner (ZERO yellow Poké Ball sticker!)
-    _put_rug(L, CREAM_MEDALLION_RUG, cx - 1, 9, cx + 1, ey, z=1, mask=floor)
+    # Harmonized Gen 4/5 botanical emerald-moss & cedar runner!
+    _put_rug(L, EMERALD_MOSS_RUG, cx - 1, 9, cx + 1, ey, z=1, mask=floor)
 
-    # Massive 3-wide Sunlit Glass Conservatory Walls across the north facade!
+    # Panoramic Sunlit Glass Conservatory North Facade (cleanly framing the walnut-mahogany counter rails!)
     _put_grid_force(L, GLASS_WIN_L, 2, 1, z_rows=(1, 1))
     _put_grid_force(L, GLASS_WIN_R, 5, 1, z_rows=(1, 1))
     _put_grid_force(L, PILASTER_TIMBER, c_x0 - 1, 1, z_rows=(1, 1))
+    _put_grid_force(L, MODERN_WIN_2X2, 10, 1, z_rows=(1, 1))
+    _put_grid_force(L, MODERN_WIN_2X2, 13, 1, z_rows=(1, 1))
     _put_grid_force(L, PILASTER_TIMBER, c_x1 + 1, 1, z_rows=(1, 1))
-    _put_grid_force(L, GLASS_WIN_L, 9, 1, z_rows=(1, 1))
-    _put_grid_force(L, GLASS_WIN_R, 13, 1, z_rows=(1, 1))
     _place_wall_media(L, anc, cfg)
 
-    # Recessed Emerald-and-Gold Conservatory Nurse Counter framed by lush greenery!
-    _paint_healing_sanctuary(L, ts, anc, 'emerald_recessed', counter_cells, shadow_casters, pier_kind='hedge', plant_key='ficus')
-    _put_pair_prop(L, PLANTS['ficus'], 8, 6)
-    _put_pair_prop(L, PLANTS['ficus'], 16, 6)
+    # Recessed Emerald-and-Gold Conservatory Nurse Counter with clean mahogany side rails (ZERO plant barricades!)
+    _paint_healing_sanctuary(L, ts, anc, 'emerald_recessed', counter_cells, shadow_casters, pier_kind='timber', plant_key='ficus')
 
     # West Garden Grove: Full 3x3 Indoor Tree + Framed Blooming Purple Flowerbed + Wooden Garden Rest Bench + Tea Table!
     _put_grid_force(L, INDOOR_TREE_3X3, 2, 4, z_rows=(2, 1, 1))
@@ -1636,6 +1650,7 @@ def _decorate_conservatory(L, floor, ts, anc, cfg, counter_cells, shadow_casters
     _put_coffee_table(L, 3, 12, props=[(0, 0, 4557), (1, 0, 4541)])
     _put_pair_prop(L, PLANTS['fern'], 1, 10)
     _put_pair_prop(L, PLANTS['parlor'], 1, 13)
+    _put_pair_prop(L, TERRA_FICUS, 7, 13)
     shadow_casters.extend([('top', x, 7) for x in (2, 3, 4)])
 
     # East Reflection Pond & Herbarium: Indoor Lily-Pad Pond + Bonsai + Flower Cart + Apothecary Herb Shelf!
@@ -1646,6 +1661,7 @@ def _decorate_conservatory(L, floor, ts, anc, cfg, counter_cells, shadow_casters
     _put_grid_force(L, FLOWER_CART, 17, 13, z_rows=(2, 1))
     _put_grid_force(L, PANTRY_BOTTLES, 22, 6, z_rows=(2, 1))
     _put_pair_prop(L, PLANTS['ficus'], 23, 10)
+    _put_pair_prop(L, TERRA_FICUS, 23, 5)
     _put_pair_prop(L, BRASS_LAMP, 16, 13)
 
     bx, by = anc['board']
@@ -1657,6 +1673,7 @@ def _decorate_conservatory(L, floor, ts, anc, cfg, counter_cells, shadow_casters
 def _decorate_desert_oasis(L, floor, ts, anc, cfg, counter_cells, shadow_casters, size='capital'):
     """201 Duneholt (Sandstone Courtyard, Limestone Water Cistern, Fossil Study Alcove)
     & 611 Copperdune (Asymmetric NW-Offset Sandstone Desk, East Rail-Relay & Caravan Lounge)!
+    Cohesive Gen 4/5 warm sandstone ashlar, desert cedar parquet, ivory marble & terracotta caravan rugs!
     """
     cx = anc['cx']
     fy0, fy1 = anc['floor_y']
@@ -1664,85 +1681,85 @@ def _decorate_desert_oasis(L, floor, ts, anc, cfg, counter_cells, shadow_casters
     c_x0, c_x1 = anc['counter_xs']
 
     if size == 'capital':
-        # 201 Duneholt (25x18)
-        _put_9slice(L, HONEY_PARQUET, 1, fy0, 7, fy1, z=0, mask=floor)
-        _put_9slice(L, HONEY_PARQUET, 17, fy0, 23, fy1, z=0, mask=floor)
-        _put_9slice(L, SANDSTONE_TRAVERTINE, 8, fy0, 16, fy1, z=0, mask=floor)
-        _put_9slice(L, SANDSTONE_TRAVERTINE, cx - 2, vy, cx + 2, vy, z=0, mask=floor)
-        _put_9slice(L, SANDSTONE_TRAVERTINE, cx - 1, ey, cx + 1, ey, z=0, mask=floor)
+        # 201 Duneholt (25x18): Warm Gen 4/5 sandstone ashlar wings + cream marble oasis plaza!
+        _put_wing_floor(L, WARM_ASHLAR_TILE, 1, fy0, 7, fy1, mask=floor)
+        _put_wing_floor(L, WARM_ASHLAR_TILE, 17, fy0, 23, fy1, mask=floor)
+        _put_9slice(L, CLEAN_WHITE_MARBLE, 8, fy0, 16, fy1, z=0, mask=floor)
+        _put_9slice(L, CLEAN_WHITE_MARBLE, cx - 2, vy, cx + 2, vy, z=0, mask=floor)
+        _put_9slice(L, CLEAN_WHITE_MARBLE, cx - 1, ey, cx + 1, ey, z=0, mask=floor)
 
-        # Harmonized terracotta woven caravan rugs & cream sandstone carpet (ZERO yellow Poké Ball!)
-        _put_rug(L, BROWN_WOVEN_RUG, cx - 1, 9, cx + 1, ey, z=1, mask=floor)
-        _put_rug(L, CREAM_MEDALLION_RUG, 2, 10, 7, 14, z=1, mask=floor)
-        _put_rug(L, BROWN_WOVEN_RUG, 17, 10, 22, 13, z=1, mask=floor)
+        # Harmonized Gen 4/5 terracotta caravan runner & warm woven oasis rugs (ZERO Gen-3 mustard tiles!)
+        _put_rug(L, TERRACOTTA_CARAVAN_RUG, cx - 1, 9, cx + 1, ey, z=1, mask=floor)
+        _put_rug(L, BROWN_WOVEN_RUG, 2, 10, 7, 14, z=1, mask=floor)
+        _put_rug(L, TERRACOTTA_CARAVAN_RUG, 17, 10, 22, 13, z=1, mask=floor)
 
         _put_grid_force(L, ARCH_WIN_BLUE, 2, 1, z_rows=(1, 1))
         _put_grid_force(L, TAPESTRY_GOLD, 5, 1, z_rows=(1, 1))
         _put_grid_force(L, PILASTER_STONE_L, c_x0 - 1, 1, z_rows=(1, 1))
         _put_grid_force(L, PILASTER_STONE_R, c_x1 + 1, 1, z_rows=(1, 1))
-        _put_grid_force(L, TAPESTRY_GOLD, 9, 1, z_rows=(1, 1))
+        _put_grid_force(L, TAPESTRY_GOLD, 10, 1, z_rows=(1, 1))
         _put_grid_force(L, WALL_PAINTING_WARM, 13, 1, z_rows=(1, 1))
         _place_wall_media(L, anc, cfg)
 
-        # Spotless Carved Sandstone Counter (x=9..15, y=6)
+        # Spotless Carved Sandstone Counter (x=9..15, y=6) anchored flush into y=2!
         _paint_healing_sanctuary(L, ts, anc, 'sandstone', counter_cells, shadow_casters, plant_key='palm')
         _put_pair_prop(L, PLANTS['palm'], 8, 5)
         _put_pair_prop(L, PLANTS['palm'], 16, 5)
 
-        # West Oasis Courtyard: Octagonal Limestone Water Cistern + Palms + Terracotta Amphorae + Shade Bench!
+        # West Oasis Courtyard: Octagonal Limestone Water Cistern + Palms + Terracotta Planters + Shade Bench!
         _put_grid_force(L, FOUNTAIN_3X3, 3, 5, z_rows=(1, 1, 1))
         _put_pair_prop(L, PLANTS['palm'], 2, 5)
-        _put_pair_prop(L, TERRACOTTA_URN, 6, 5)
-        _put_pair_prop(L, TERRACOTTA_URN, 2, 9)
+        _put_pair_prop(L, TERRA_FICUS, 6, 5)
+        _put_pair_prop(L, BRASS_LAMP, 2, 9)
         rb0 = anc['rest_bench'][0]
-        _fill_rug_under(L, CREAM_MEDALLION_RUG[1][1], 3, 11, 3, 2)
+        _fill_rug_under(L, BROWN_WOVEN_RUG[1][1], 3, 11, 3, 2)
         _put_sofa_solid(L, ts, WOOD_BENCH, rb0[0], rb0[1])
-        _put_coffee_table(L, 3, 14, rug_fill_tile=CREAM_MEDALLION_RUG[1][1], props=[(0, 0, 3428), (1, 0, 4541)])
+        _put_coffee_table(L, 3, 14, rug_fill_tile=BROWN_WOVEN_RUG[1][1], props=[(0, 0, 3428), (1, 0, 4541)])
         _put_pair_prop(L, BRASS_LAMP, 1, 12)
         shadow_casters.extend([('top', x, 8) for x in (3, 4, 5)])
 
         # East Ossarian Dig & Fossil Study Alcove (honoring Sahar's Dig Lab!)
         _put_grid_force(L, FOSSIL_CASE_A, 18, 6, z_rows=(2, 1))
         _put_grid_force(L, FOSSIL_CASE_B, 21, 6, z_rows=(2, 1))
-        _fill_rug_under(L, BROWN_WOVEN_RUG[1][1], 21, 10, 2, 2)
+        _fill_rug_under(L, TERRACOTTA_CARAVAN_RUG[1][1], 21, 10, 2, 2)
         _put_grid_force(L, FOSSIL_RAPTOR, 21, 10, z_rows=(2, 1))
-        _put_coffee_table(L, 18, 10, rug_fill_tile=BROWN_WOVEN_RUG[1][1], props=[(0, 0, 3428), (1, 0, 4528)])
+        _put_coffee_table(L, 18, 10, rug_fill_tile=TERRACOTTA_CARAVAN_RUG[1][1], props=[(0, 0, 3428), (1, 0, 4528)])
         _put_pair_prop(L, PLANTS['palm'], 23, 5)
-        _put_pair_prop(L, TERRACOTTA_URN, 23, 12)
+        _put_pair_prop(L, TERRA_FICUS, 23, 12)
 
         bx, by = anc['board']
         _put_tf(L, 'easel1', bx, by - 1)
         L[1, vy, cx - 2] = 3391
         L[1, vy, cx + 2] = 3391
     else:
-        # 611 Copperdune (21x16): Asymmetric NW-Offset Sandstone Desk + East Rail-Relay & Caravan Lounge!
-        _put_9slice(L, HONEY_PARQUET, 1, fy0, 19, fy1, z=0, mask=floor)
-        _put_9slice(L, SANDSTONE_TRAVERTINE, 1, fy0, 9, 7, z=0, mask=floor)
-        _put_9slice(L, SANDSTONE_TRAVERTINE, cx - 2, vy, cx + 2, vy, z=0, mask=floor)
-        _put_9slice(L, SANDSTONE_TRAVERTINE, cx - 1, ey, cx + 1, ey, z=0, mask=floor)
+        # 611 Copperdune (21x16): Warm Gen 4/5 desert cedar parquet + ivory marble desk bay + terracotta caravan rugs!
+        _put_wing_floor(L, WARM_PARQUET_TILE, 1, fy0, 19, fy1, mask=floor)
+        _put_9slice(L, CLEAN_WHITE_MARBLE, 1, fy0, 9, 7, z=0, mask=floor)
+        _put_9slice(L, CLEAN_WHITE_MARBLE, cx - 2, vy, cx + 2, vy, z=0, mask=floor)
+        _put_9slice(L, CLEAN_WHITE_MARBLE, cx - 1, ey, cx + 1, ey, z=0, mask=floor)
 
-        _put_rug(L, BROWN_WOVEN_RUG, cx - 1, 10, cx + 1, ey, z=1, mask=floor)
-        _put_rug(L, CREAM_MEDALLION_RUG, 13, 8, 18, 12, z=1, mask=floor)
+        _put_rug(L, TERRACOTTA_CARAVAN_RUG, cx - 1, 10, cx + 1, ey, z=1, mask=floor)
+        _put_rug(L, BROWN_WOVEN_RUG, 13, 8, 18, 12, z=1, mask=floor)
 
-        _put_grid_force(L, TAPESTRY_GOLD, 2, 1, z_rows=(1, 1))
-        _put_grid_force(L, ARCH_WIN_BLUE, 7, 1, z_rows=(1, 1))
-        _put_grid_force(L, WALL_PAINTING_WARM, 17, 1, z_rows=(1, 1))
+        _put_grid_force(L, WALL_PAINTING_WARM, 6, 1, z_rows=(1, 1))
+        _put_grid_force(L, TAPESTRY_GOLD, 13, 1, z_rows=(1, 1))
+        _put_grid_force(L, ARCH_WIN_BLUE, 17, 1, z_rows=(1, 1))
         _place_wall_media(L, anc, cfg)
 
-        # NW-Offset Spotless Sandstone Counter (x=2..8, y=5)
+        # NW-Offset Spotless Sandstone Counter (x=2..8, y=5) anchored flush into y=2!
         _paint_healing_sanctuary(L, ts, anc, 'sandstone', counter_cells, shadow_casters, plant_key='palm')
-        _put_pair_prop(L, TERRACOTTA_URN, 1, 5)
+        _put_pair_prop(L, TERRA_FICUS, 1, 5)
         _put_pair_prop(L, PLANTS['palm'], 1, 9)
-        _put_pair_prop(L, TERRACOTTA_URN, 2, 12)
+        _put_pair_prop(L, BRASS_LAMP, 2, 12)
 
         # East Sand-Runner & Rail-Relay Lounge (crates flush against east wall, caravan bench, palms!)
         _put_grid_force(L, WOOD_CRATES, 18, 4, z_rows=(2, 1))
         _put_grid_force(L, ORE_GOLD, 18, 6, z_rows=(2, 1))
         _put_pair_prop(L, PLANTS['palm'], 19, 10)
         rb0 = anc['rest_bench'][0]
-        _fill_rug_under(L, CREAM_MEDALLION_RUG[1][1], 14, 9, 3, 2)
+        _fill_rug_under(L, BROWN_WOVEN_RUG[1][1], 14, 9, 3, 2)
         _put_sofa_solid(L, ts, WOOD_BENCH, rb0[0], rb0[1])
-        _put_coffee_table(L, 14, 12, rug_fill_tile=CREAM_MEDALLION_RUG[1][1], props=[(0, 0, 3428), (1, 0, 4528)])
+        _put_coffee_table(L, 14, 12, rug_fill_tile=BROWN_WOVEN_RUG[1][1], props=[(0, 0, 3428), (1, 0, 4528)])
         _put_pair_prop(L, BRASS_LAMP, 12, 10)
         _put_grid_force(L, SHER_BOOKCASE, 14, 4, z_rows=(2, 1, 1))
 
@@ -1764,7 +1781,7 @@ def _decorate_volcanic_forge(L, floor, ts, anc, cfg, counter_cells, shadow_caste
 
     _put_9slice(L, DARK_CHARCOAL_STONE, 1, fy0, 7, fy1, z=0, mask=floor)
     _put_9slice(L, DARK_CHARCOAL_STONE, 17, fy0, 23, fy1, z=0, mask=floor)
-    _put_9slice(L, SANDSTONE_TRAVERTINE, 8, fy0, 16, fy1, z=0, mask=floor)
+    _put_9slice(L, STONE_DIAMOND_FLOOR, 8, fy0, 16, fy1, z=0, mask=floor)
     _put_9slice(L, DARK_CHARCOAL_STONE, cx - 2, vy, cx + 2, vy, z=0, mask=floor)
     _put_9slice(L, DARK_CHARCOAL_STONE, cx - 1, ey, cx + 1, ey, z=0, mask=floor)
 
@@ -1773,12 +1790,12 @@ def _decorate_volcanic_forge(L, floor, ts, anc, cfg, counter_cells, shadow_caste
     _put_rug(L, 'nordic', 2, 9, 7, 14, z=1, mask=floor)
     _put_rug(L, SHER_RUG, 17, 9, 22, 13, z=1, mask=floor)
 
-    # Vaulted crimson-obsidian masonry back wall: red windows, stone pilasters, warm tapestries!
+    # Vaulted crimson-obsidian masonry back wall: red windows, matched stone banners, warm tapestries!
     _put_grid_force(L, HOTEL_RED_WIN, 2, 1, z_rows=(1, 1))
     _put_grid_force(L, HOTEL_PORTRAIT, 5, 1, z_rows=(1, 1))
     _put_grid_force(L, PILASTER_STONE_L, c_x0 - 1, 1, z_rows=(1, 1))
     _put_grid_force(L, PILASTER_STONE_R, c_x1 + 1, 1, z_rows=(1, 1))
-    _put_grid_force(L, TAPESTRY_GOLD, 9, 1, z_rows=(1, 1))
+    _put_grid_force(L, TAPESTRY_GOLD, 10, 1, z_rows=(1, 1))
     _put_grid_force(L, HOTEL_RED_WIN, 13, 1, z_rows=(1, 1))
     _place_wall_media(L, anc, cfg)
 
@@ -1787,11 +1804,11 @@ def _decorate_volcanic_forge(L, floor, ts, anc, cfg, counter_cells, shadow_caste
     _put_pair_prop(L, GOTHIC_LANTERN, 8, 6)
     _put_pair_prop(L, GOTHIC_LANTERN, 16, 6)
 
-    # West Caldera Hearth Alcove: glowing furnace + kettle stove + timber sideboard + dark leather sofa!
+    # West Caldera Hearth Alcove: glowing furnace + kettle stove + crimson lamp + dark leather sofa!
     _put_pair_prop(L, FURNACE_HEARTH, 2, 5)
     _put_pair_prop(L, hearth_override or STOVE_KETTLE, 3, 5)
     _put_pair_prop(L, GOTHIC_LANTERN, 5, 5)
-    _put_pair_prop(L, TERRACOTTA_URN, 6, 5)
+    _put_pair_prop(L, CRIMSON_LAMP, 6, 5)
     rb0 = anc['rest_bench'][0]
     _fill_rug_under(L, NORDIC_RUG_4[1][1], 3, 9, 3, 2)
     _put_sofa_solid(L, ts, SOFA_BLK, rb0[0], rb0[1])
@@ -1816,8 +1833,8 @@ def _decorate_volcanic_forge(L, floor, ts, anc, cfg, counter_cells, shadow_caste
 
 def _decorate_apothecary_marsh(L, floor, ts, anc, cfg, counter_cells, shadow_casters, hearth_override=None):
     """221 Mirefen — Quiet Candlelit Herbalist & Apothecary Infirmary (21x16).
-    Dark gothic stone-brick, lancet windows, real Apothecary Blackboard, NW-offset Antumbra desk,
-    East Herbalist Potion-Vial Dispensary & SW Wormwood Tea Hearth!
+    Dark gothic stone-brick, alpha-clean gothic windows & portrait, real Apothecary Blackboard,
+    NW-offset Antumbra desk, East Herbalist Potion-Vial Dispensary & SW Wormwood Tea Hearth!
     """
     cx = anc['cx']
     fy0, fy1 = anc['floor_y']
@@ -1831,9 +1848,11 @@ def _decorate_apothecary_marsh(L, floor, ts, anc, cfg, counter_cells, shadow_cas
     _put_rug(L, SHER_RUG, cx - 1, 9, cx + 1, ey, z=1, mask=floor)
     _put_rug(L, BROWN_WOVEN_RUG, 2, 9, 7, 12, z=1, mask=floor)
 
-    # Tall Gothic Lancet Windows & Real Apothecary Blackboard on back wall (ZERO hay bales!)
-    _put_grid_force(L, GOTHIC_LANCET_WIN, 1, 1, z_rows=(1, 1))
-    _put_grid_force(L, GOTHIC_PANEL_WIN, 8, 1, z_rows=(1, 1))
+    # Alpha-Clean Gothic Casement Window, Framed Portrait, Matched Stone Banners & Apothecary Blackboard!
+    _put_grid_force(L, PILASTER_STONE_L, 1, 1, z_rows=(1, 1))
+    _put_grid_force(L, GOTHIC_WINDOW, 6, 1, z_rows=(1, 1))
+    _put_grid_force(L, PILASTER_STONE_R, 9, 1, z_rows=(1, 1))
+    _put_grid_force(L, HOTEL_PORTRAIT, 13, 1, z_rows=(1, 1))
     _put_grid_force(L, APOTH_BLACKBOARD, 17, 2, z_rows=(1,))
     _place_wall_media(L, anc, cfg)
 
@@ -1887,12 +1906,11 @@ def _decorate_gothic_sanctuary(L, floor, ts, anc, cfg, counter_cells, shadow_cas
     _put_rug(L, SILVER_DIAMOND_CARPET, 2, 8, 6, 12, z=1, mask=floor)
     _put_rug(L, SILVER_DIAMOND_CARPET, 15, 9, 18, 12, z=1, mask=floor)
 
-    # Vaulted gothic stone-brick back wall: lancet windows, portrait, pilasters, clock, PC, monitor, town map!
-    _put_grid_force(L, GOTHIC_LANCET_WIN, 2, 1, z_rows=(1, 1))
+    # Vaulted gothic stone-brick back wall: alpha-clean gothic windows, portrait, matched banners & media!
+    _put_grid_force(L, GOTHIC_WINDOW, 1, 1, z_rows=(1, 1))
     _put_grid_force(L, GOTHIC_PORTRAIT, 3, 1, z_rows=(1, 1))
-    _put_grid_force(L, GOTHIC_LANCET_WIN, 5, 1, z_rows=(1, 1))
     _put_grid_force(L, PILASTER_STONE_L, c_x0 - 1, 1, z_rows=(1, 1))
-    _put_grid_force(L, GOTHIC_LANCET_WIN, 12, 1, z_rows=(1, 1))
+    _put_grid_force(L, GOTHIC_WINDOW, 11, 1, z_rows=(1, 1))
     _put_grid_force(L, PILASTER_STONE_R, c_x1 + 1, 1, z_rows=(1, 1))
     _place_wall_media(L, anc, cfg)
 
@@ -1938,12 +1956,12 @@ def _decorate_mining_guild(L, floor, ts, anc, cfg, counter_cells, shadow_casters
     c_x0, c_x1 = anc['counter_xs']
 
     if variant == 'cragholm':
-        # 361 Cragholm: Warm canyon travertine atrium + dark quarry wings + terracotta/crimson woven rugs!
+        # 361 Cragholm: Cohesive quarry diamond-stone atrium + dark charcoal wings + terracotta/brown woven rugs!
         _put_9slice(L, DARK_CHARCOAL_STONE, 1, fy0, 7, fy1, z=0, mask=floor)
         _put_9slice(L, DARK_CHARCOAL_STONE, 17, fy0, 23, fy1, z=0, mask=floor)
-        _put_9slice(L, SANDSTONE_TRAVERTINE, 8, fy0, 16, fy1, z=0, mask=floor)
-        _put_9slice(L, SANDSTONE_TRAVERTINE, cx - 2, vy, cx + 2, vy, z=0, mask=floor)
-        _put_9slice(L, SANDSTONE_TRAVERTINE, cx - 1, ey, cx + 1, ey, z=0, mask=floor)
+        _put_9slice(L, STONE_DIAMOND_FLOOR, 8, fy0, 16, fy1, z=0, mask=floor)
+        _put_9slice(L, STONE_DIAMOND_FLOOR, cx - 2, vy, cx + 2, vy, z=0, mask=floor)
+        _put_9slice(L, STONE_DIAMOND_FLOOR, cx - 1, ey, cx + 1, ey, z=0, mask=floor)
 
         _put_rug(L, BROWN_WOVEN_RUG, cx - 1, 9, cx + 1, ey, z=1, mask=floor)
         _put_rug(L, 'nordic', 2, 9, 7, 14, z=1, mask=floor)
@@ -1953,7 +1971,7 @@ def _decorate_mining_guild(L, floor, ts, anc, cfg, counter_cells, shadow_casters
         _put_grid_force(L, TAPESTRY_GOLD, 5, 1, z_rows=(1, 1))
         _put_grid_force(L, PILASTER_STONE_L, c_x0 - 1, 1, z_rows=(1, 1))
         _put_grid_force(L, PILASTER_STONE_R, c_x1 + 1, 1, z_rows=(1, 1))
-        _put_grid_force(L, TAPESTRY_GOLD, 9, 1, z_rows=(1, 1))
+        _put_grid_force(L, TAPESTRY_GOLD, 10, 1, z_rows=(1, 1))
         _put_grid_force(L, HOTEL_RED_WIN, 13, 1, z_rows=(1, 1))
         _place_wall_media(L, anc, cfg)
 
@@ -1964,7 +1982,7 @@ def _decorate_mining_guild(L, floor, ts, anc, cfg, counter_cells, shadow_casters
 
         # West Miners' Stove & Ginger-Tea Lounge (matches Caravaneer & Rest Bench dialogue!)
         _put_pair_prop(L, hearth_override or STOVE_KETTLE, 1, 7)
-        _put_grid_force(L, GRANDFATHER_CLOCK, 6, 4, z_rows=(2, 2, 1))
+        _put_grid_force(L, GRANDFATHER_CLOCK, 5, 4, z_rows=(2, 2, 1))
         rb0 = anc['rest_bench'][0]
         _fill_rug_under(L, NORDIC_RUG_4[1][1], 3, 9, 3, 2)
         _put_sofa_solid(L, ts, WOOD_BENCH, rb0[0], rb0[1])
@@ -2002,9 +2020,9 @@ def _decorate_mining_guild(L, floor, ts, anc, cfg, counter_cells, shadow_casters
         _put_grid_force(L, HOTEL_RED_WIN, 21, 1, z_rows=(1, 1))
         _place_wall_media(L, anc, cfg)
 
-        # NW-Offset Spotless Mahogany Guild Desk (x=4..10, y=6)
+        # NW-Offset Spotless Mahogany Guild Desk (x=4..10, y=6) anchored flush into y=2!
         _paint_healing_sanctuary(L, ts, anc, 'mahogany', counter_cells, shadow_casters, plant_key='parlor')
-        _put_grid_force(L, GRANDFATHER_CLOCK, 2, 4, z_rows=(2, 2, 1))
+        _put_grid_force(L, GRANDFATHER_CLOCK, 1, 4, z_rows=(2, 2, 1))
 
         # SW Off-Duty Miners' Kettle Stove & Leather Sofa Lounge!
         _put_pair_prop(L, hearth_override or STOVE_KETTLE, 1, 9)
@@ -2052,9 +2070,9 @@ def _decorate_zenith_modern(L, floor, ts, anc, cfg, counter_cells, shadow_caster
 
     # Wide Modern Glass Panes + Glowing Zenith Holographic News Wall (sc_x=20 -> 19..21, 1..2)!
     _put_grid_force(L, GLASS_WIN_L, 5, 1, z_rows=(1, 1))
-    _put_grid_force(L, GLASS_WIN_R, 9, 1, z_rows=(1, 1))
-    _put_grid_force(L, GLASS_WIN_L, 13, 1, z_rows=(1, 1))
     _put_grid_force(L, PILASTER_STONE_L, c_x0 - 1, 1, z_rows=(1, 1))
+    _put_grid_force(L, MODERN_WIN_2X2, 10, 1, z_rows=(1, 1))
+    _put_grid_force(L, MODERN_WIN_2X2, 13, 1, z_rows=(1, 1))
     _put_grid_force(L, PILASTER_STONE_R, c_x1 + 1, 1, z_rows=(1, 1))
     _place_wall_media(L, anc, cfg, use_holo=True)
 
@@ -2106,19 +2124,18 @@ def _decorate_skyport_lounge(L, floor, ts, anc, cfg, counter_cells, shadow_caste
 
     _put_rug(L, BLUE_MARITIME_RUG, cx - 1, 9, cx + 1, ey, z=1, mask=floor)
     _put_rug(L, BLUE_MARITIME_RUG, 2, 9, 7, 14, z=1, mask=floor)
-    _put_rug(L, CREAM_MEDALLION_RUG, 18, 7, 22, 13, z=1, mask=floor)
+    _put_rug(L, SILVER_DIAMOND_CARPET, 18, 7, 22, 13, z=1, mask=floor)
 
-    # Wide Panoramic Sky-Deck Glass & Arched Windows across north wall!
+    # Wide Panoramic Sky-Deck Glass & Arched Windows + Identical Flanking Gold Banners!
     _put_grid_force(L, GLASS_WIN_L, 2, 1, z_rows=(1, 1))
     _put_grid_force(L, ARCH_WIN_BLUE, 6, 1, z_rows=(1, 1))
-    _put_grid_force(L, PILASTER_STONE_L, c_x0 - 1, 1, z_rows=(1, 1))
-    _put_grid_force(L, PILASTER_STONE_R, c_x1 + 1, 1, z_rows=(1, 1))
-    _put_grid_force(L, BANNER_GOLD_L, c_x0, 1, z_rows=(1, 1))
-    _put_grid_force(L, BANNER_GOLD_R, c_x1, 1, z_rows=(1, 1))
+    _put_grid_force(L, BANNER_GOLD_L, c_x0 - 1, 1, z_rows=(1, 1))
+    _put_grid_force(L, ARCH_WIN_BLUE, 10, 1, z_rows=(1, 1))
     _put_grid_force(L, WALL_PAINTING_LAND, 13, 1, z_rows=(1, 1))
+    _put_grid_force(L, BANNER_GOLD_R, c_x1 + 1, 1, z_rows=(1, 1))
     _place_wall_media(L, anc, cfg)
 
-    # Center-North Spotless Royal Rose-Trimmed Blue Desk (x=9..15, y=6)
+    # Center-North Spotless Royal Rose-Trimmed Blue Desk (x=9..15, y=6) anchored flush into y=2!
     _paint_healing_sanctuary(L, ts, anc, 'royal_rose', counter_cells, shadow_casters, plant_key='ficus')
     _put_pair_prop(L, PLANTS['ficus'], 8, 5)
     _put_pair_prop(L, PLANTS['ficus'], 16, 5)
@@ -2135,10 +2152,10 @@ def _decorate_skyport_lounge(L, floor, ts, anc, cfg, counter_cells, shadow_caste
     _put_pair_prop(L, COAT_STAND, 6, 13)
 
     # East Airship Navigation & Gale Post Salon: Giant Flight-Chart Table cleanly inside carpet + World Globe!
-    _fill_rug_under(L, CREAM_MEDALLION_RUG[1][1], 19, 8, 3, 2)
+    _fill_rug_under(L, SILVER_DIAMOND_CARPET[1][1], 19, 8, 3, 2)
     _put_grid_force(L, CHART_TABLE, 19, 8, z_rows=(1, 1))
     _put_pair_prop(L, WORLD_GLOBE, 23, 7)
-    _fill_rug_under(L, CREAM_MEDALLION_RUG[1][1], 19, 11, 2, 2)
+    _fill_rug_under(L, SILVER_DIAMOND_CARPET[1][1], 19, 11, 2, 2)
     _put_grid_force(L, SCHOLAR_DESK_B, 19, 11, z_rows=(1, 1))
     _ensure_solid_cells(L, ts, [(19, 12), (20, 12)])
     _put_pair_prop(L, BRASS_LAMP, 17, 11)
@@ -2173,19 +2190,19 @@ def _decorate_antumbra_marble(L, floor, ts, anc, cfg, counter_cells, shadow_cast
     _put_rug(L, SILVER_DIAMOND_CARPET, 2, 9, 7, 14, z=1, mask=floor)
     _put_rug(L, SILVER_DIAMOND_CARPET, 17, 7, 22, 13, z=1, mask=floor)
 
-    # Classical arched clerestory windows, gilded stone pilasters & portraits!
+    # Classical arched clerestory windows, portraits & identical matched gold banners flanking the counter!
     _put_grid_force(L, ARCH_WIN_BLUE, 2, 1, z_rows=(1, 1))
     _put_grid_force(L, HOTEL_PORTRAIT, 5, 1, z_rows=(1, 1))
-    _put_grid_force(L, PILASTER_STONE_L, c_x0 - 1, 1, z_rows=(1, 1))
-    _put_grid_force(L, PILASTER_STONE_R, c_x1 + 1, 1, z_rows=(1, 1))
-    _put_grid_force(L, BANNER_GOLD_L, c_x0, 1, z_rows=(1, 1))
-    _put_grid_force(L, BANNER_GOLD_R, c_x1, 1, z_rows=(1, 1))
+    _put_grid_force(L, BANNER_GOLD_L, c_x0 - 1, 1, z_rows=(1, 1))
+    _put_grid_force(L, ARCH_WIN_BLUE, 10, 1, z_rows=(1, 1))
+    _put_grid_force(L, ARCH_WIN_BLUE, 13, 1, z_rows=(1, 1))
+    _put_grid_force(L, BANNER_GOLD_R, c_x1 + 1, 1, z_rows=(1, 1))
     _place_wall_media(L, anc, cfg)
 
-    # Center-North Spotless Antumbra Deep-Navy & Silver Counter (x=9..15, y=6)
+    # Center-North Spotless Antumbra Deep-Navy & Silver Counter (x=9..15, y=6) anchored flush into y=2!
     _paint_healing_sanctuary(L, ts, anc, 'navy', counter_cells, shadow_casters, plant_key='ficus')
-    _put_pair_prop(L, MARBLE_URN, 8, 5)
-    _put_pair_prop(L, MARBLE_URN, 16, 5)
+    _put_pair_prop(L, SILVER_CHALICE_LAMP, 8, 5)
+    _put_pair_prop(L, SILVER_CHALICE_LAMP, 16, 5)
 
     # West Scholar Reflection & Tribunal Rest Alcove (Antique Mahogany Piano + Scholar Rest Bench + Marble Bust!)
     _put_grid_force(L, ANTIQUE_PIANO, 2, 5, z_rows=(2, 1, 1))
@@ -2205,7 +2222,7 @@ def _decorate_antumbra_marble(L, floor, ts, anc, cfg, counter_cells, shadow_cast
     _fill_rug_under(L, SILVER_DIAMOND_CARPET[1][1], 19, 11, 2, 2)
     _put_grid_force(L, SCHOLAR_DESK_B, 19, 11, z_rows=(1, 1))
     _ensure_solid_cells(L, ts, [(19, 12), (20, 12)])
-    _put_pair_prop(L, MARBLE_URN, 23, 6)
+    _put_pair_prop(L, PLANTS['ficus'], 23, 6)
     _put_pair_prop(L, MARBLE_BUST, 23, 10)
     _put_pair_prop(L, BRASS_LAMP, 17, 14)
 
@@ -2274,6 +2291,16 @@ BANNED_TILES = {
     536, 537, 538, 539, 540, 544, 545, 546, 547, 548, 552, 553, 554, 555, 556, 560, 561, 562, 563, 564,
     # Glitched white-blotch / notched counter tiles
     5849, 5858, 5961, 5970, 7241, 7532,
+    # Image 21: Opaque-white-backed clipped window panels & broken portrait-frame slivers
+    8000, 8001, 8008, 8009, 8242, 8250,
+    # Image 23: Flat-top mismatched right banner / stone-pilaster tiles (missing hanging arch top!)
+    5197, 5198,
+    # Images 24 & 25: Blown-out unreadable white-and-orange glowing vase/urn tiles
+    8264, 8272, 8265, 8273,
+    # Image 26: Flat Gen-3 mustard floor, Gen-3 yellow-border rug, & mismatched color-swatch tiles
+    1051, 1052, 1053, 1059, 1060, 1061, 1067, 1068, 1069,
+    960, 961, 962, 968, 969, 970, 976, 977, 978,
+    1057, 1058, 1064, 1065, 1066,
 }
 
 

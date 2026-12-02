@@ -201,6 +201,56 @@ module PrismfallMaps
     411 => { :bgm => "Gym", :bgs => "" },   # Cogsworth Gym - Puzzle Room 1
     412 => { :bgm => "Gym", :bgs => "" },   # Cogsworth Gym - Puzzle Room 2
     413 => { :bgm => "Gym", :bgs => "" },   # Cogsworth Gym - Warden Arena
+    420 => { :bgm => "Town - Nadir", :bgs => "Drip - Nadir", :bgs_volume => 35 },   # Underveil - Lantern Tiers
+    421 => { :bgs => "" },   # Underveil Pokémon Center
+    422 => { :bgs => "" },   # Underveil Mart
+    423 => { :bgm => "Town - Nadir", :bgs => "Drip - Nadir", :bgs_volume => 30 },   # Underveil - Moon Market
+    424 => { :bgm => "Town - Nadir", :bgs => "Drip - Nadir", :bgs_volume => 40 },   # Underveil - Sump Docks
+    425 => { :bgm => "Town - Nadir", :bgs => "Drip - Nadir", :bgs_volume => 35 },   # Underveil - Barons' Stair
+    426 => { :bgm => "Cave", :bgs => "Drip - Nadir", :bgs_volume => 30 },   # Underveil - Bell Tower of Aurel
+    427 => { :bgm => "Town - Nadir", :bgs => "" },   # Nyx's Hall of Whispers
+    429 => { :bgm => "Town - Gravenmoor", :bgs => "Drip - Nadir", :bgs_volume => 35 },   # Drowned Cathedral of Aurel
+    430 => { :bgm => "Gym", :bgs => "" },   # Underveil Gym - Entrance
+    431 => { :bgm => "Gym", :bgs => "" },   # Underveil Gym - Puzzle Room 1
+    432 => { :bgm => "Gym", :bgs => "" },   # Underveil Gym - Puzzle Room 2
+    433 => { :bgm => "Gym", :bgs => "" },   # Underveil Gym - Warden Arena
+    440 => { :bgm => "Natural Park", :bgs => "" },   # Gloaming
+    441 => { :bgs => "" },   # Gloaming Pokémon Center
+    442 => { :bgs => "" },   # Gloaming Mart
+    443 => { :bgm => "Natural Park", :bgs => "" },   # Great Tree Roots
+    450 => { :bgm => "Gym", :bgs => "" },   # Gloaming Gym - Entrance
+    451 => { :bgm => "Gym", :bgs => "" },   # Gloaming Gym - Puzzle Room 1
+    452 => { :bgm => "Gym", :bgs => "" },   # Gloaming Gym - Puzzle Room 2
+    453 => { :bgm => "Gym", :bgs => "" },   # Gloaming Gym - Puzzle Room 3
+    454 => { :bgm => "Gym", :bgs => "" },   # Gloaming Gym - Warden Arena
+    460 => { :bgm => "Ingido Plateau", :bgs => "" },   # Wyrmrest
+    461 => { :bgs => "" },   # Wyrmrest Pokémon Center
+    462 => { :bgs => "" },   # Wyrmrest Mart
+    470 => { :bgm => "Gym", :bgs => "" },   # Wyrmrest Gym - Entrance
+    471 => { :bgm => "Gym", :bgs => "" },   # Wyrmrest Gym - Puzzle Room 1
+    472 => { :bgm => "Gym", :bgs => "" },   # Wyrmrest Gym - Puzzle Room 2
+    473 => { :bgm => "Gym", :bgs => "" },   # Wyrmrest Gym - Puzzle Room 3
+    474 => { :bgm => "Gym", :bgs => "" },   # Wyrmrest Gym - Warden Arena
+    480 => { :bgm => "Town - Crownhaven", :bgs => "" },   # Lower Crownhaven
+    481 => { :bgs => "" },   # Crownhaven Pokémon Center
+    482 => { :bgm => "Town - Crownhaven", :bgs => "" },   # Crownhaven - The Eighteen Gates
+    483 => { :bgm => "Town - Crownhaven", :bgs => "" },   # Upper Crownhaven - Basilica Close
+    484 => { :bgm => "Town - Crownhaven", :bgs => "" },   # Basilica of First Light
+    485 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Basilica Crypts
+    486 => { :bgm => "Town - Crownhaven", :bgs => "" },   # Accord Palace - Court of Wardens
+    487 => { :bgm => "Town - Crownhaven", :bgs => "" },   # Accord Palace - Sovereign's Throne Room
+    488 => { :bgm => "Town - Crownhaven", :bgs => "" },   # Accord Palace - Gallery of Plates
+    489 => { :bgm => "Natural Park", :bgs => "" },   # Glassfall Memorial Garden
+    490 => { :bgs => "" },   # Temple-Arena of the Blessing - Hall of Eighteen Doors
+    491 => { :bgs => "" },   # Temple-Arena of the Blessing - Altar Stage
+    492 => { :bgm => "Town - Crownhaven", :bgs => "" },   # Accord Palace - Entrance Hall
+    493 => { :bgm => "Town - Crownhaven", :bgs => "" },   # Concordance Spire - Lobby (Battle Tower)
+    494 => { :bgs => "" },   # Concordance Spire - Arena
+    495 => { :bgm => "Town - Crownhaven", :bgs => "" },   # Temple-Arena of the Blessing - Processional Plaza
+    496 => { :bgm => "Town - Crownhaven", :bgs => "" },   # Lower Crownhaven - Market Ring
+    497 => { :bgm => "Town - Crownhaven", :bgs => "" },   # Lower Crownhaven - Pilgrims' Quarter
+    498 => { :bgm => "Town - Crownhaven", :bgs => "" },   # Concordance Spire - Exterior
+    499 => { :bgm => "Town - Crownhaven", :bgs => "" },   # Festival Grounds - Court of Eight Pavilions
     520 => { :bgm => "Route - Elowen", :bgs => "Saltmere Harbor", :bgs_volume => 60, :rain => true },   # The Ferrymen's Mile
     521 => { :bgm => "Route - Elowen", :bgs => "" },   # Windfall Row
     522 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 70, :rain => true },   # The Glassed Orchard
@@ -263,6 +313,23 @@ module PrismfallMaps
     624 => { :bgm => "Dungeon - Ruins", :bgs => "Drip - Nadir", :bgs_volume => 40 },   # Ossuary of Dunes
     625 => { :bgm => "Dungeon - Ruins", :bgs => "Drip - Nadir", :bgs_volume => 35 },   # Ossuary of Dunes - Script Vault
     628 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 70 },   # Sinkfield
+    860 => { :bgm => "Natural Park", :bgs => "" },   # The Gloamwood
+    861 => { :bgm => "Route 3", :bgs => "" },   # The Thornwar Marches
+    864 => { :bgm => "Cave", :bgs => "" },   # Wyrmscar Rift
+    865 => { :bgm => "Cave", :bgs => "" },   # Wyrmscar Depths
+    868 => { :bgm => "Radio - Lullaby", :bgs => "" },   # The Rainbow Scar
+    870 => { :bgm => "Lerucean Town", :bgs => "" },   # Thornwatch
+    871 => { :bgs => "" },   # Thornwatch Pokémon Center
+    872 => { :bgm => "Route 3", :bgs => "" },   # The Wyrmspine
+    880 => { :bgm => "Ingido Plateau", :bgs => "" },   # The Pilgrim Pass
+    884 => { :bgm => "Cave", :bgs => "" },   # Sovereign's Ascent 1F
+    885 => { :bgm => "Cave", :bgs => "" },   # Sovereign's Ascent 2F
+    886 => { :bgm => "Ingido Plateau", :bgs => "" },   # Sovereign's Ascent Summit
+    888 => { :bgm => "Radio - Lullaby", :bgs => "" },   # The Glassfall Scar
+    890 => { :bgm => "Lerucean Town", :bgs => "" },   # Pilgrim's Rest
+    891 => { :bgs => "" },   # Pilgrim's Rest Pokémon Center
+    892 => { :bgm => "Route 3", :bgs => "" },   # Dominar's Toll
+    893 => { :bgm => "Route 3", :bgs => "" },   # The Coronation Road
     920 => { :bgm => "War - March", :bgs => "War - Distant Battle", :bgs_volume => 65, :rain => true },   # The Rimed Sands
     924 => { :bgm => "War - March", :bgs => "War - Distant Battle", :bgs_volume => 70, :rain => true },   # Ashkaar Siege Camp
     925 => { :bgm => "War - Battlefield", :bgs => "Glassfall Bleed", :bgs_volume => 70, :rain => true },   # The Steamline
