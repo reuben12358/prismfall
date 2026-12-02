@@ -406,8 +406,11 @@ maps:
     events:
     - {name: Anja (Ice Vault), key: ANJA_VAULT, near: "at the foot of the vault stair", sprite: ANJA, trigger: action,
        condition: "switch(160) && switch(285) && !quest_done(:PG_WEATHER_TRIO)", note: "T3-1 The Thawed Sea and the Deep Seams. Placed at (17, 7)."}
-    - {name: Kyogre (meltwater), key: PG_VAULT_KYOGRE, near: "the meltwater channel inside the south arch (to 318)", sprite: Followers/KYOGRE, trigger: action,
-       condition: "quest_step(:PG_WEATHER_TRIO) == :sea", note: "PG_KYOGRE (Lv 95, 3 bars, caught on the last). Move to 318 (the Sleeping Whale depths) when it is built. Placed at (16, 27)."}
+  318:
+    name: Whalebone Keep - Ice Vault Depths
+    events:
+    - {name: Kyogre (Abyssal Basin), key: PG_VAULT_KYOGRE, near: "the Abyssal Basin, by the Lore Monolith (16, 27)", sprite: Followers/KYOGRE, trigger: action,
+       condition: "quest_step(:PG_WEATHER_TRIO) == :sea", note: "PG_KYOGRE (Lv 95, 3 bars, caught on the last). Kyogre sleeps here after the Thaw (story/30); moved from 308 on 2026-12-02."}
   320:
     name: Skyreach - Mast Ward
     events:

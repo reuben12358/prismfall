@@ -41,7 +41,8 @@ SE.NAMES.update({'ANJA': 'Anja', 'EIRIK': 'Eirik', 'JUNO': 'Juno', 'VOSS': 'Voss
 FILES = {300: '300_rimeholt_thanes_harbour.yaml', 301: '301_rimeholt_pc.yaml', 303: '303_rimeholt_icewall_gate.yaml',
          304: '304_rimeholt_sled_market.yaml', 306: '306_whalebone_keep_mead_hall.yaml', 307: '307_whalebone_keep_thanes_seat.yaml',
          309: '309_rimeholt_sinking_quarter.yaml', 311: '311_rimeholt_gym_ice_hall.yaml', 312: '312_rimeholt_gym_crackwalk.yaml',
-         313: '313_rimeholt_gym_warden_arena.yaml', 314: '314_rimeholt_net_row.yaml', 315: '315_rimeholt_gym_the_sounding.yaml'}
+         313: '313_rimeholt_gym_warden_arena.yaml', 314: '314_rimeholt_net_row.yaml', 315: '315_rimeholt_gym_the_sounding.yaml',
+         308: '308_whalebone_keep_ice_vault.yaml'}
 OFFICER, HIRD = 'trainer_MERIDIAN_DIRECTORATE', 'trainer_ISENMAR_HIRDMAN'
 KIDS = ['NPC 02', 'NPC 05', 'NPC 08', 'NPC 26', 'NPC 02', 'NPC 05']
 EST = 'pf_flag(:JUNO_ESTRANGED)'
@@ -882,6 +883,16 @@ def safety_line(name, x, y):
     return at(ev(name, page([IF('pbConfirmMessage(_INTL("Haul yourself back to the start along Liv\'s safety line?"))',
                                 [S('PrismfallGym10.safety_line(10, 16) if defined?(PrismfallGym10)')])], tile=ROPE)), x, y)
 
+# ============================================================================================ 308 -> 318 the Vault Depths
+# DUNGEON_PUZZLES (the Ice Vault): "The Depths (318) can only be reached after the Thaw". Gemini's south arch was guarded
+# only by Map318 existing (its own closed-door line said "only when the lake thaws"); now it opens on S128 CH11_THAW.
+# Shut, the arch rings cold and turns you back; the two inscriptions beside it say why.
+DEPTHS_ARCH = [page([IF('$game_switches[@@CH11_THAW]',
+                        [S("pbFadeOutIn do\n  $game_temp.player_new_map_id = 318\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y = 4\n"
+                           "  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend")],
+                        [S('pbSEPlay("Anim/Ice1", 80, 60)\npfm_flash(170, 210, 255, 8, 70)'),
+                         MV('player', ['dir_fix_on', 'backward', 'dir_fix_off'])])], trigger='touch', through=True)]
+
 def main():
     import yaml
     def spec_events(mid):
@@ -910,6 +921,8 @@ def main():
     print('map 309: Alexandra %d changed' % SL.set_pages(FILES[309], 309, 'Alexandra', alexandra_pages(spec_events(309)), TAG))
     # 314 dawn
     print('map 314: %d events' % SL.patch(FILES[314], 314, events_314(), None, TAG))
+    for x in (15, 16, 17):
+        print('map 308: South to Ice Vault Depths %d: %d changed' % (x, SL.set_pages(FILES[308], 308, 'South to Ice Vault Depths %d' % x, DEPTHS_ARCH, TAG)))
     # Gym 10: Anja's words and fight (313), Liv's first-fall line and her hint (311 / 312 / 315), 315's safety lines
     print('map 313: %s %d changed' % (ANJA_W, SL.set_pages(FILES[313], 313, ANJA_W, ANJA_PAGES, TAG)))
     for mid in (311, 312, 315):

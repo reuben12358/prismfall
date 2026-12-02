@@ -291,5 +291,8 @@ EVENTS[306] = EVENTS.get(306, []) + [
     ev('Anja (Great Tally)', '@Great Tally Board', 'ANJA_TALLY', 'ANJA', d='left',
        condition='switch(160) && switch(270) && !quest_done(:PG_CALYREX)')]
 EVENTS[308] = EVENTS.get(308, []) + [
-    ev('Anja (Ice Vault)', (17, 7), 'ANJA_VAULT', 'ANJA', condition='switch(160) && switch(285) && !quest_done(:PG_WEATHER_TRIO)'),
-    ev('Kyogre (meltwater)', (16, 27), 'PG_VAULT_KYOGRE', 'Followers/KYOGRE', condition='quest_step(:PG_WEATHER_TRIO) == :sea')]
+    ev('Anja (Ice Vault)', (17, 7), 'ANJA_VAULT', 'ANJA', condition='switch(160) && switch(285) && !quest_done(:PG_WEATHER_TRIO)')]
+# Kyogre sleeps in the Vault Depths after the Thaw (story/30_SCRIPT_CH11.md); 318 is built since 1e5df70d: the
+# post-game Kyogre waits in its Abyssal Basin, by the Lore Monolith.
+EVENTS[318] = EVENTS.get(318, []) + [
+    ev('Kyogre (Abyssal Basin)', (16, 30), 'PG_VAULT_KYOGRE', 'Followers/KYOGRE', condition='quest_step(:PG_WEATHER_TRIO) == :sea')]

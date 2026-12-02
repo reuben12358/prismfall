@@ -42,7 +42,7 @@ legend = lambda do |id, species, level, field, where, quest, extra = {}|
   em.register(id, { :species => species, :level => level, :kind => :boss, :field => field, :boss => boss,
                     :on_ko => :retry, :where => where, :chapter => 22, :quest => quest }.merge(extra))
 end
-legend.call(:PG_KYOGRE, :KYOGRE, 95, :WATER_SURFACE, "the Whalebone Keep ice vault (308): Anja", :PG_WEATHER_TRIO,
+legend.call(:PG_KYOGRE, :KYOGRE, 95, :WATER_SURFACE, "the Vault Depths under Whalebone Keep (318): Anja", :PG_WEATHER_TRIO,
             :boss => { :intro => "The meltwater stands up. The eye in it is the one from the harbour." })
 legend.call(:PG_GROUDON, :GROUDON, 95, :DESERT, "the Duneholt Undersands (783): Sahar", :PG_WEATHER_TRIO,
             :boss => { :intro => "The sand turns red, and then it turns over." })

@@ -15,8 +15,8 @@
 #                              Hoarwood (701) and the Obsidian Barrows (760), and the king comes back to the
 #                              Hoarwood: none built yet, so the card stays locked until both maps exist
 #                              (map_built below), like the guarded exits that open when a map ships.
-#   The Thawed Sea...          (T3-1) Anja in the Ice Vault (308): Kyogre in the vault's meltwater (its
-#                              Sleeping Whale depths, 318, are not built; move it there when they are).
+#   The Thawed Sea...          (T3-1) Anja in the Ice Vault (308): Kyogre in the Vault Depths' Abyssal Basin
+#                              (318, where it sleeps after the Thaw).
 #                              Groudon in the Undersands (783) and the Skyreach summit wait on their maps.
 # Talk rows: 156_Talk_Rimeholt.rb. Event Pokemon: 135_EventMons_Rimeholt.rb. Map events:
 # mapgen/trial_overlay.py (300, 306, 308) and design/TRIAL_EVENTS.yaml.
@@ -203,8 +203,8 @@ tr.quest(:PG_WEATHER_TRIO, {
   :title => "The Thawed Sea and the Deep Seams", :giver => "Anja and Sahar", :map => 308, :where => "the Whalebone Keep ice vault", :rec_level => 98, :points => 5,
   :unlock => "switch(160) && switch(285)",
   :summary => "Kyogre and Groudon, awake and unbound. Anja and Sahar were there the first time.",
-  :steps => { :sea => "Kyogre, in the ice vault's meltwater.", :seams => "Groudon, in the Undersands.", :sky => "The Skyreach summit." },
-  :touches => "S286 PG_T3_WEATHER; Kyogre on 308 now (its depths, 318, unbuilt); Groudon (783) and the summit wait on their maps",
+  :steps => { :sea => "Kyogre, in the Vault Depths below the ice vault.", :seams => "Groudon, in the Undersands.", :sky => "The Skyreach summit." },
+  :touches => "S286 PG_T3_WEATHER; Kyogre in the Vault Depths (318); Groudon (783) and the summit wait on their maps",
   :design => "3-bar rematches, :catch => :last_bar; both open Rayquaza.",
   :scenes => {
     :offer => [
@@ -212,11 +212,11 @@ tr.quest(:PG_WEATHER_TRIO, {
       [:ANJA, :sad, "I hear it breathing at night. The whole Keep does. Nobody says so."],
       [:ANJA, :neutral, "It isn't anybody's now. Not the Plate's, not the lake's. If it's going to be anybody's, I'd rather it was yours."],
       { :choice => "Go down to the meltwater?", :options => [
-          ["I'll go down.", [{ :accept => true }, [:ANJA, :neutral, "The south arch. Don't walk on the grey."]]],
+          ["I'll go down.", [{ :accept => true }, [:ANJA, :neutral, "Through the south arch, all the way down. Don't walk on the grey."]]],
           ["Not yet.", [[:ANJA, :neutral, "It's not going anywhere. That's rather the problem."]]]] }
     ],
     :sea => [
-      { :map => "The meltwater channel at the vault's south arch is black and warm. Then an eye opens in it, blue and gold, and it knows you." },
+      { :map => "The Abyssal Basin under the Vault Depths is black and warm. Then an eye opens in it, blue and gold, and it knows you." },
       { :event_battle => :PG_KYOGRE,
         :caught => [{ :run => :sea_done }], :won => [{ :run => :sea_done }],
         :lost => ["The water closes over the eye like a lid. It'll come up again."] }

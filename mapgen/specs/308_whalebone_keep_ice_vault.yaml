@@ -43,47 +43,65 @@ events:
   name: South to Ice Vault Depths 15
   at: [15, 30]
   pages:
-  - trigger: touch
-    through: true
-    commands:
-    - if: pbRgssExists?("Data/Map318.rxdata")
+  - commands:
+    - if: $game_switches[@@CH11_THAW]
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 318\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - (An ancient door of blue glacier-ice blocks the descent into the Vault Depths. Four carved whale-song channels run dry across its threshold — only when the
-        lake thaws will the song carry down into the dark below.)
-      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      - {script: 'pbSEPlay("Anim/Ice1", 80, 60)
+
+          pfm_flash(170, 210, 255, 8, 70)'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+    trigger: touch
+    move: fixed
+    through: true
+    story: ch11
 - type: event
   name: South to Ice Vault Depths 16
   at: [16, 30]
   pages:
-  - trigger: touch
-    through: true
-    commands:
-    - if: pbRgssExists?("Data/Map318.rxdata")
+  - commands:
+    - if: $game_switches[@@CH11_THAW]
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 318\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - (An ancient door of blue glacier-ice blocks the descent into the Vault Depths. Four carved whale-song channels run dry across its threshold — only when the
-        lake thaws will the song carry down into the dark below.)
-      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      - {script: 'pbSEPlay("Anim/Ice1", 80, 60)
+
+          pfm_flash(170, 210, 255, 8, 70)'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+    trigger: touch
+    move: fixed
+    through: true
+    story: ch11
 - type: event
   name: South to Ice Vault Depths 17
   at: [17, 30]
   pages:
-  - trigger: touch
-    through: true
-    commands:
-    - if: pbRgssExists?("Data/Map318.rxdata")
+  - commands:
+    - if: $game_switches[@@CH11_THAW]
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 318\n  $game_temp.player_new_x = 16\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - (An ancient door of blue glacier-ice blocks the descent into the Vault Depths. Four carved whale-song channels run dry across its threshold — only when the
-        lake thaws will the song carry down into the dark below.)
-      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      - {script: 'pbSEPlay("Anim/Ice1", 80, 60)
+
+          pfm_flash(170, 210, 255, 8, 70)'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+    trigger: touch
+    move: fixed
+    through: true
+    story: ch11
 - type: event
   name: Vault Lorekeeper
   at: [14, 7]

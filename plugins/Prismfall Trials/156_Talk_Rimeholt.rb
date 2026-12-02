@@ -7,8 +7,8 @@
 #       while the Harpoon Rite is open), Torstein's Avalugg beside him once the quest is done (new, no talk)
 #   306 the Mead Hall: "Old Halla Brinesdottir" (patch HALLA: the Harpoon Rite; her own lines still open the
 #       Isenmar keeper), Anja at the Great Tally in the post-game (new, ANJA_TALLY: Crown of the Hoarwood)
-#   308 the Ice Vault: Anja by the vault stair in the post-game (new, ANJA_VAULT), Kyogre in the meltwater at
-#       the south arch while T3-1 is on its first step (new, PG_VAULT_KYOGRE)
+#   308 the Ice Vault: Anja by the vault stair in the post-game (new, ANJA_VAULT); 318 the Vault Depths: Kyogre in
+#       the Abyssal Basin while T3-1 is on its first step (new, PG_VAULT_KYOGRE)
 #   Not built: the steeds and the king (701 the Hoarwood, 760 the Obsidian Barrows: PG_GLASTRIER_GROUND,
 #       PG_SPECTRIER_GROUND, PG_HARVEST_KING), Sahar in the Undersands (783, PG_UNDERSANDS) and the Skyreach
 #       summit (PG_SKYREACH_SUMMIT): their rows are here; their events wait for the maps (TRIAL_EVENTS.yaml).
