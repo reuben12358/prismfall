@@ -690,3 +690,26 @@ Completing the Gym 7 agent's wiring check above: checker clean on all five (trai
 - Five panoramas in graphics/Panoramas; no map or tileset names one, so nothing shows yet. The proposed MAP_PANORAMAS
   emitter (build.py -> 005_MapAtmosphere.rb) and the Spriteset_Map scroll / clamp hook are a feature for whoever owns
   build.py's atmosphere block; no bug today.
+
+### `2026-12-01_act3-skyreach-gym11-maps` (93247888) — Chapter 12 staging verdict: **maps adopted; story re-staged; one Gym 11 soft-lock fixed**
+- **Adopted as built:** the eleven maps, Gym 11's mechanics (the TEACH vane, the coupled-vane Gust Deck, the Mail Chute's
+  sacks that ride the wind, the archive folded into 332 as GYM_PUZZLES' 334 mastery), and the NPC lines that already say
+  the script's words (the dock-hand, the Directorate clerk, the Skybridge child, the Wardens' Circular with Anja's
+  conditional reply, the Mandate arch's PRIORITY GUEST / SUSPENDED, the curfew / dawn-news screen).
+- **The proposal's table is stale, the spec is right:** 333 is a double battle with the POSTMARK BADGE and TM51 (the table
+  says single, "Gale Badge", TM58). Odessa's page now plays story/31's scene with portraits, eleven notes and her two
+  mid-battle lines (Z-Power 005 :mega "Post! Special delivery!", 006 :sendout Corviknight "Taxi. Take us home.");
+  [LEADER_ODESSA,Odessa] and her team are untouched.
+- **Re-staged (spoilers and paraphrase):** 332's Quarantine pigeonhole read Morwen's letter before K5 (the chapter's
+  second key event is the first time the PC reads her words); 326's placard and Kit described the drill before it
+  happened; 324's Cloud-Gazer announced the half-second reflection (Ch12's cliffhanger, 740); 325's Larch and Odessa spoke
+  a summary of "Guest of the Post" (the scene now plays, Odessa down the rope onto the table); 333 and 323 sent the PC for
+  HM05 the night of the badge (the script holds side content until CH12_STEP 8). The Gym door was open from arrival;
+  a slate holds it until the drill (CH12_STEP 4), as Ch7's does.
+- **Gym 11 soft-lock (fixed in the story layer, queued for the layout):** `mapgen/puzzles/galepost.py` models 332 with
+  every push the engine allows; Gemini's solver pushed only two of the three sacks and had no soft-lock pass. Two return
+  chutes rode the player onto a tile that can hold a sack (the player inside it, unable to move), and a sack could be
+  pushed onto the ledge chute, sealing the ledge. Both chutes now land on a free tile and are not Through. 331's
+  14-action claim is exact on the built map.
+- **Not adopted:** the skiff "moored at (2,1)" is an airship in the tiles; the script's skiff (a wing, a basket, a rope) is
+  an art request (REFINE_QUEUE). The Fly point is the audit's note above.
