@@ -713,3 +713,25 @@ Completing the Gym 7 agent's wiring check above: checker clean on all five (trai
   14-action claim is exact on the built map.
 - **Not adopted:** the skiff "moored at (2,1)" is an airship in the tiles; the script's skiff (a wing, a basket, a rope) is
   an art request (REFINE_QUEUE). The Fly point is the audit's note above.
+
+### `2026-12-01_act3-lucent-city-speculum-maps` + `-palace-of-glass-gym12-maps` — **Chapter 13 on them: maps and Gym 12 adopted; the story scenes replaced by a story layer** (Claude, Ch13 staging, 2026-12-02)
+- **Adopted as built:** the sixteen maps (340-355) and their art (mirror plate, swap pad, thought tile, reflection
+  sheets); Gym 12's three rooms and their Gym12MirrorRuntime, proved on the built maps AND on the runtime's own ROOMS
+  table by `mapgen/puzzles/reflection.py` (350 in 4, 351 in GYM_PUZZLES' 26 with three bump desyncs, 352 in 20 with two
+  swaps and unsolvable without the pads or with thought tiles stopping the reflection; door to door with no soft-lock;
+  the Quiet Room's door 4 is the only two-liar door); the 340 gym door's V134 < 4 gate; the reactive screens, the
+  seismograph / observatory lines and the Trials hooks (Vesper, Saffi, the Third Pane: the Trials agent's); S360-363 /
+  V360 (already in flags.yaml). Ilsa's battle call and the `:ch13_remember` / `:ch13_kaito` keys were right.
+- **Replaced, not edited (`mapgen/layouts/story_ch13.py`, a story layer; Gemini's layouts untouched):** the Ch13 scenes
+  written into lucent_town.py / lucent_gym.py: "Thinking Loudly", the Mindscape, "Veil", Kaito, the jailer, Ilsa's arena
+  and the dawn. They printed bracketed narration as boxes ("(White. Bells. Lower Crownhaven...)"), merged and reworded
+  the script's lines, cut Ilsa's after-lines and the JUNO_ESTRANGED version, opened Kaito's choice before "Veil", and the
+  dawn set V101 / V102 with no END OF ACT III (Reuben's 11-26 call: the card first, then the next chapter's).
+- **Not adopted:** Ilsa's Quiet Room reaction after the badge (not in the script; the letter still sets S363);
+  `:ch14_eighteen_roads` (the chapters share `:eighteen_roads`); `:SECRET_ARTICLES` (the layer gives `:SECRETARTICLES`,
+  Essentials' id form; no PBS item yet). The hurried Ilsa line on 341's Circular after S137 is non-canon (left, flagged).
+- **Missing from the batch:** the tribunal and the Fault had no stage (the Rotunda doors only print text; the 341 bench
+  set a flag nothing read), so Act III could not close in play. The Glass Court, its undercroft and the Mindscape are
+  [NEW] maps; until Gemini builds them (REFINE_QUEUE, 2026-12-02 Ch13 note) the layer plays the tribunal and the Fault on
+  349 the Veiled Throne and 355 the Undercroft of Echoes as sets (their residents step out for the visit) and draws the
+  Mindscape in code (`mapgen/ruby/025_Lucent.rb`). `016_Movies.rb`'s `:CH13_FAULT` stays unwired: one scene per beat.
