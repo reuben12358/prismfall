@@ -1403,6 +1403,31 @@ S("Ch14 - Marchetti in the Darkglass gallery (field :DARK_CRYSTAL; she shot the 
     P("MABOSSTIFF", 63, "INTIMIDATE", "BLACKGLASSES", "ADAMANT", "CRUNCH,JAWLOCK,PLAYROUGH,PSYCHICFANGS", "BA",
       casual={"item": "SITRUSBERRY"}),
 ])
+# --- Ch14: the Cragholm raid, the lift-shaft tag (story/33_SCRIPT_CH14.md "Thistle holds"; mapgen/layouts/story_ch14.py,
+# 363 the shaft-head). TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Pruitt", :MERIDIAN_DIRECTORATE, "Vance") with
+# pbRegisterPartner(:HOLLOW_THISTLE, "Thistle", 14), field :CAVE. After Gym 13 (cap 67); the script's Lv 62-63.
+S("Ch14 - Officer Pruitt at the Cragholm shaft-head, first of the lift-cage pair (double with Vance vs the PC + Thistle; "
+  "field :CAVE). The hounds: Intimidate twice, Sucker Punch and Extreme Speed for the slow web.",
+  "MERIDIAN_DIRECTORATE", "Pruitt", 0, 67, "Cage is stuck. ...Somebody cut the guide-rope.", [
+    P("MIGHTYENA", 62, "INTIMIDATE", "SITRUSBERRY", "JOLLY", "CRUNCH,PLAYROUGH,SUCKERPUNCH,ICEFANG", "A"),
+    P("ARCANINE", 63, "INTIMIDATE", "SITRUSBERRY", "ADAMANT", "FLAREBLITZ,EXTREMESPEED,WILDCHARGE,CRUNCH", "A",
+      casual={"moves": "FLAMETHROWER,EXTREMESPEED,WILDCHARGE,CRUNCH"}),
+])
+S("Ch14 - Officer Vance at the Cragholm shaft-head, second of the lift-cage pair (double with Pruitt; field :CAVE). The "
+  "steel: Magnezone's Flash Cannon for the Rock types, Corviknight's Bulk Up behind Mirror Armor (the Intimidates bounce).",
+  "MERIDIAN_DIRECTORATE", "Vance", 0, 67, "Note it. Hollow insurgent, one; challenger, one. Note it.", [
+    P("MAGNEZONE", 62, "STURDY", "SITRUSBERRY", "MODEST", "THUNDERBOLT,FLASHCANNON,VOLTSWITCH,PROTECT", "S"),
+    P("CORVIKNIGHT", 63, "MIRRORARMOR", "LEFTOVERS", "IMPISH", "BRAVEBIRD,IRONHEAD,BULKUP,ROOST", "BPD",
+      casual={"moves": "BRAVEBIRD,IRONHEAD,BULKUP,PROTECT"}),
+])
+S("Ch14 partner - Thistle beside the PC at the Cragholm shaft-head (version 14; field :CAVE). She fights with the field: "
+  "Sticky Web on the shaft-head slows both cages' hounds; Tsareena's Queenly Majesty stops their Sucker Punch and "
+  "Extreme Speed; Leavanny's Swords Dance behind the web.",
+  "HOLLOW_THISTLE", "Thistle", 14, 67, "I know where a thread will fall.", [
+    P("ARIADOS", 61, "INSOMNIA", "FOCUSSASH", "ADAMANT", "STICKYWEB,MEGAHORN,POISONJAB,SUCKERPUNCH", "A"),
+    P("TSAREENA", 62, "QUEENLYMAJESTY", "SITRUSBERRY", "JOLLY", "POWERWHIP,HIGHJUMPKICK,TRIPLEAXEL,UTURN", "A"),
+    P("LEAVANNY", 63, "SWARM", "LIFEORB", "JOLLY", "LEAFBLADE,XSCISSOR,POISONJAB,SWORDSDANCE", "A"),
+], nobag="partner")
 S("Ch16 - Marchetti, tag DOUBLE with Quent v1 vs player + Rook on the casting floor (field :FACTORY). Fire x1.2 softens "
   "Steel plating; Iron Head x1.5.",
   "MERIDIAN_MARCHETTI", "Helene", 2, 71, "Doctor, if you break one more thing in here -", [

@@ -28,7 +28,12 @@ module PrismfallSpeech
     # versions only (the Festival draws 92 / 98 keep quiet).
     [:LEADER_ODESSA, "Odessa", 0]   => { :mega => "Post! Special delivery!" },
     [:LEADER_ODESSA, "Odessa", 100] => { :mega => "Post! Special delivery!" },
-    [:LEADER_ODESSA, "Odessa", 200] => { :mega => "Post! Special delivery!" }
+    [:LEADER_ODESSA, "Odessa", 200] => { :mega => "Post! Special delivery!" },
+    # Gym 13 (story/33_SCRIPT_CH14.md, 373 the Warden Arena): "Mid-battle (Amber Mega Evolves): Rock's patient. So's
+    # this." - his gym versions only (the last Mega the PC faces without a ring).
+    [:LEADER_BASTIAN, "Bastian", 0]   => { :mega => "Rock's patient. So's this." },
+    [:LEADER_BASTIAN, "Bastian", 100] => { :mega => "Rock's patient. So's this." },
+    [:LEADER_BASTIAN, "Bastian", 200] => { :mega => "Rock's patient. So's this." }
   }
 
   module_function

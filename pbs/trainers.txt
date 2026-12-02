@@ -31606,6 +31606,134 @@ Pokemon = MABOSSTIFF,59
     Nature = ADAMANT
     IV = 16
     EV = 0
+# Ch14 - Officer Pruitt at the Cragholm shaft-head, first of the lift-cage pair (double with Vance vs the PC + Thistle; field :CAVE). The hounds: Intimidate twice, Sucker Punch and Extreme Speed for the slow web.
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Pruitt]
+Items = FULLRESTORE,FULLRESTORE
+LoseText = Cage is stuck. ...Somebody cut the guide-rope.
+Pokemon = MIGHTYENA,62
+    Moves = CRUNCH,PLAYROUGH,SUCKERPUNCH,ICEFANG
+    Ability = INTIMIDATE
+    Item = SITRUSBERRY
+    Nature = JOLLY
+    IV = 28
+Pokemon = ARCANINE,63
+    Moves = FLAREBLITZ,EXTREMESPEED,WILDCHARGE,CRUNCH
+    Ability = INTIMIDATE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 28
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Pruitt,100]
+Items = FULLRESTORE,FULLRESTORE,FULLRESTORE
+LoseText = Cage is stuck. ...Somebody cut the guide-rope.
+Pokemon = MIGHTYENA,63
+    Moves = CRUNCH,PLAYROUGH,SUCKERPUNCH,ICEFANG
+    Ability = INTIMIDATE
+    Item = SITRUSBERRY
+    Nature = JOLLY
+    IV = 31
+    EV = 4,252,0,252,0,0
+Pokemon = ARCANINE,64
+    Moves = FLAREBLITZ,EXTREMESPEED,WILDCHARGE,CRUNCH
+    Ability = INTIMIDATE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 31
+    EV = 4,252,0,252,0,0
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Pruitt,200]
+Items = HYPERPOTION
+LoseText = Cage is stuck. ...Somebody cut the guide-rope.
+Pokemon = MIGHTYENA,58
+    Moves = CRUNCH,PLAYROUGH,SUCKERPUNCH,ICEFANG
+    Ability = INTIMIDATE
+    Item = SITRUSBERRY
+    Nature = JOLLY
+    IV = 16
+    EV = 0
+Pokemon = ARCANINE,59
+    Moves = FLAMETHROWER,EXTREMESPEED,WILDCHARGE,CRUNCH
+    Ability = INTIMIDATE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 16
+    EV = 0
+# Ch14 - Officer Vance at the Cragholm shaft-head, second of the lift-cage pair (double with Pruitt; field :CAVE). The steel: Magnezone's Flash Cannon for the Rock types, Corviknight's Bulk Up behind Mirror Armor (the Intimidates bounce).
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Vance]
+Items = FULLRESTORE,FULLRESTORE
+LoseText = Note it. Hollow insurgent, one; challenger, one. Note it.
+Pokemon = MAGNEZONE,62
+    Moves = THUNDERBOLT,FLASHCANNON,VOLTSWITCH,PROTECT
+    Ability = STURDY
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 28
+Pokemon = CORVIKNIGHT,63
+    Moves = BRAVEBIRD,IRONHEAD,BULKUP,ROOST
+    Ability = MIRRORARMOR
+    Item = LEFTOVERS
+    Nature = IMPISH
+    IV = 28
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Vance,100]
+Items = FULLRESTORE,FULLRESTORE,FULLRESTORE
+LoseText = Note it. Hollow insurgent, one; challenger, one. Note it.
+Pokemon = MAGNEZONE,63
+    Moves = THUNDERBOLT,FLASHCANNON,VOLTSWITCH,PROTECT
+    Ability = STURDY
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 31
+    EV = 4,0,0,252,252,0
+Pokemon = CORVIKNIGHT,64
+    Moves = BRAVEBIRD,IRONHEAD,BULKUP,ROOST
+    Ability = MIRRORARMOR
+    Item = LEFTOVERS
+    Nature = IMPISH
+    IV = 31
+    EV = 252,4,252,0,0,0
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Vance,200]
+Items = HYPERPOTION
+LoseText = Note it. Hollow insurgent, one; challenger, one. Note it.
+Pokemon = MAGNEZONE,58
+    Moves = THUNDERBOLT,FLASHCANNON,VOLTSWITCH,PROTECT
+    Ability = STURDY
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 16
+    EV = 0
+Pokemon = CORVIKNIGHT,59
+    Moves = BRAVEBIRD,IRONHEAD,BULKUP,PROTECT
+    Ability = MIRRORARMOR
+    Item = LEFTOVERS
+    Nature = IMPISH
+    IV = 16
+    EV = 0
+# Ch14 partner - Thistle beside the PC at the Cragholm shaft-head (version 14; field :CAVE). She fights with the field: Sticky Web on the shaft-head slows both cages' hounds; Tsareena's Queenly Majesty stops their Sucker Punch and Extreme Speed; Leavanny's Swords Dance behind the web.
+#-------------------------------
+[HOLLOW_THISTLE,Thistle,14]
+LoseText = I know where a thread will fall.
+Pokemon = ARIADOS,61
+    Moves = STICKYWEB,MEGAHORN,POISONJAB,SUCKERPUNCH
+    Ability = INSOMNIA
+    Item = FOCUSSASH
+    Nature = ADAMANT
+    IV = 28
+Pokemon = TSAREENA,62
+    Moves = POWERWHIP,HIGHJUMPKICK,TRIPLEAXEL,UTURN
+    Ability = QUEENLYMAJESTY
+    Item = SITRUSBERRY
+    Nature = JOLLY
+    IV = 28
+Pokemon = LEAVANNY,63
+    Moves = LEAFBLADE,XSCISSOR,POISONJAB,SWORDSDANCE
+    Ability = SWARM
+    Item = LIFEORB
+    Nature = JOLLY
+    IV = 28
 # Ch16 - Marchetti, tag DOUBLE with Quent v1 vs player + Rook on the casting floor (field :FACTORY). Fire x1.2 softens Steel plating; Iron Head x1.5.
 #-------------------------------
 [MERIDIAN_MARCHETTI,Helene,2]
