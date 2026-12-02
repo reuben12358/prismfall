@@ -2358,3 +2358,17 @@ events:
     through: true
   at: [0, 1]
   story: ch11
+take_events:
+- template: pokecenter
+  name: Nurse
+  at: [7, 5]
+- template: pokecenter
+  name: Healing balls
+  at: [6, 5]
+- template: pokecenter
+  name: PC
+  at: [12, 4]
+- template: pokecenter
+  name: Town Map, size(2,1)
+  at: [21, 2]
+parent: 300

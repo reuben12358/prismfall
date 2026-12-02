@@ -30,6 +30,16 @@ def merge(evs, events, pages, tag):
     return evs
 
 
+def _events_chunk(lines, k, evs, last):
+    """Rewrite a map document's `events:` block (it starts at line k) with `evs`, keeping every top-level key AFTER the
+    block (Gemini's PC kit writes `take_events:` and `parent:` there) byte for byte."""
+    end = next((n for n in range(k + 1, len(lines)) if lines[n] and not lines[n].startswith((' ', '-', '#'))), len(lines))
+    rest = lines[end:]
+    body = yaml.safe_dump({'events': evs}, sort_keys=False, default_flow_style=None, width=160, allow_unicode=True)
+    return ('\n'.join(lines[:k]) + '\n' + body.rstrip('\n') + ('\n' + '\n'.join(rest) if rest else '')
+            + ('\n' if last and not rest else ''))
+
+
 def patch(spec_file, mid, events, pages=None, tag='story'):
     path = os.path.join(HERE, 'specs', spec_file)
     chunks = open(path, encoding='utf-8').read().split('\n---\n')
@@ -38,13 +48,8 @@ def patch(spec_file, mid, events, pages=None, tag='story'):
         if not doc or doc.get('id') != mid: continue
         lines = chunk.split('\n')
         k = next(n for n, l in enumerate(lines) if l.startswith('events:'))
-        # a top-level key after `events:` (261's `take_events:`) stays where it is, byte for byte
-        end = next((n for n in range(k + 1, len(lines)) if lines[n] and not lines[n].startswith((' ', '-', '#'))), len(lines))
-        rest = lines[end:]
         evs = merge(doc.get('events') or [], events, pages, tag)
-        body = yaml.safe_dump({'events': evs}, sort_keys=False, default_flow_style=None, width=160, allow_unicode=True)
-        chunks[i] = ('\n'.join(lines[:k]) + '\n' + body.rstrip('\n') + ('\n' + '\n'.join(rest) if rest else '')
-                     + ('\n' if i == len(chunks) - 1 and not rest else ''))
+        chunks[i] = _events_chunk(lines, k, evs, i == len(chunks) - 1)   # keys after `events:` stay, byte for byte
         open(path, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
         return len(evs)
     raise SystemExit('storylayer %s: no map %d in %s' % (tag, mid, path))
@@ -65,8 +70,7 @@ def sync_pages(spec_file, mid, source, names, tag='story'):
         e['pages'] = [{k: v for k, v in p.items() if k != '_placed'} for p in source[n]['pages']]
     lines = text.split('\n')
     k = next(i for i, l in enumerate(lines) if l.startswith('events:'))
-    body = yaml.safe_dump({'events': evs}, sort_keys=False, default_flow_style=None, width=160, allow_unicode=True)
-    open(path, 'w', encoding='utf-8').write('\n'.join(lines[:k]) + '\n' + body)
+    open(path, 'w', encoding='utf-8').write(_events_chunk(lines, k, evs, True))
     return len(names)
 
 
@@ -105,10 +109,7 @@ def replace_lines(spec_file, mid, mapping, tag='story'):
         if not hits: return hits
         lines = chunk.split('\n')
         k = next(n for n, l in enumerate(lines) if l.startswith('events:'))
-        tail = [l for l in lines[k + 1:] if l and not l.startswith((' ', '-', '#'))]
-        if tail: raise SystemExit('storylayer %s: `events:` is not the last key of map %d (%s)' % (tag, mid, tail[0]))
-        body = yaml.safe_dump({'events': evs}, sort_keys=False, default_flow_style=None, width=160, allow_unicode=True)
-        chunks[i] = '\n'.join(lines[:k]) + '\n' + body.rstrip('\n') + ('\n' if i == len(chunks) - 1 else '')
+        chunks[i] = _events_chunk(lines, k, evs, i == len(chunks) - 1)
         open(path, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
         return hits
     raise SystemExit('storylayer %s: no map %d in %s' % (tag, mid, path))
@@ -133,8 +134,7 @@ def set_pages_at(spec_file, mid, at, pages, tag='story', name=None):
         e['type'] = 'event'; e['pages'] = new          # pages tagged, the event not: patch() must never drop it
         lines = chunk.split('\n')
         k = next(j for j, l in enumerate(lines) if l.startswith('events:'))
-        body = yaml.safe_dump({'events': evs}, sort_keys=False, default_flow_style=None, width=160, allow_unicode=True)
-        chunks[i] = '\n'.join(lines[:k]) + '\n' + body.rstrip('\n') + ('\n' if i == len(chunks) - 1 else '')
+        chunks[i] = _events_chunk(lines, k, evs, i == len(chunks) - 1)
         open(path, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
         return 1
     raise SystemExit('storylayer %s: no map %d in %s' % (tag, mid, path))
@@ -158,8 +158,7 @@ def set_pages(spec_file, mid, name, pages, tag='story'):
         if not n: return 0
         lines = chunk.split('\n')
         k = next(j for j, l in enumerate(lines) if l.startswith('events:'))
-        body = yaml.safe_dump({'events': evs}, sort_keys=False, default_flow_style=None, width=160, allow_unicode=True)
-        chunks[i] = '\n'.join(lines[:k]) + '\n' + body.rstrip('\n') + ('\n' if i == len(chunks) - 1 else '')
+        chunks[i] = _events_chunk(lines, k, evs, i == len(chunks) - 1)
         open(path, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
         return n
     raise SystemExit('storylayer %s: no map %d in %s' % (tag, mid, path))

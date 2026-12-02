@@ -1101,6 +1101,118 @@ SnapEdges = true
 MapPosition = 0,21,2
 BattleBack = cave1
 #-------------------------------
+[380]   # Gravenmoor
+Name = Gravenmoor
+Outdoor = true
+ShowArea = true
+HealingSpot = 380,16,37
+MapPosition = 0,27,18
+BattleBack = city
+#-------------------------------
+[381]   # Gravenmoor Pokémon Center
+Name = Gravenmoor Pokémon Center
+ShowArea = false
+HealingSpot = 380,16,37
+MapPosition = 0,27,18
+#-------------------------------
+[382]   # Gravenmoor Mart
+Name = Gravenmoor Mart
+MapPosition = 0,27,18
+#-------------------------------
+[383]   # Vane Hall
+Name = Vane Hall
+ShowArea = true
+MapPosition = 0,27,18
+SnapEdges = true
+BattleBack = indoor1
+#-------------------------------
+[384]   # Lantern Hospice
+Name = Lantern Hospice
+ShowArea = true
+MapPosition = 0,27,18
+SnapEdges = true
+BattleBack = indoor1
+#-------------------------------
+[390]   # Gravenmoor Gym - Entrance
+Name = Gravenmoor Gym - Entrance
+ShowArea = true
+SnapEdges = true
+MapPosition = 0,27,18
+BattleBack = indoor1
+#-------------------------------
+[391]   # Gravenmoor Gym - Puzzle Room 1
+Name = Gravenmoor Gym - Puzzle Room 1
+SnapEdges = true
+MapPosition = 0,27,18
+BattleBack = indoor1
+#-------------------------------
+[392]   # Gravenmoor Gym - Puzzle Room 2
+Name = Gravenmoor Gym - Puzzle Room 2
+SnapEdges = true
+MapPosition = 0,27,18
+BattleBack = indoor1
+#-------------------------------
+[393]   # Gravenmoor Gym - Puzzle Room 3
+Name = Gravenmoor Gym - Puzzle Room 3
+SnapEdges = true
+MapPosition = 0,27,18
+BattleBack = indoor1
+#-------------------------------
+[394]   # Gravenmoor Gym - Warden Arena
+Name = Gravenmoor Gym - Warden Arena
+ShowArea = true
+SnapEdges = true
+MapPosition = 0,27,18
+BattleBack = indoor1
+#-------------------------------
+[400]   # Cogsworth
+Name = Cogsworth
+Outdoor = true
+ShowArea = true
+HealingSpot = 400,28,34
+MapPosition = 0,20,15
+BattleBack = city
+#-------------------------------
+[401]   # Cogsworth Pokémon Center
+Name = Cogsworth Pokémon Center
+ShowArea = false
+HealingSpot = 400,28,34
+MapPosition = 0,20,15
+#-------------------------------
+[402]   # Cogsworth Mart
+Name = Cogsworth Mart
+MapPosition = 0,20,15
+#-------------------------------
+[403]   # Strade Works - Foundry Floor
+Name = Strade Works - Foundry Floor
+SnapEdges = true
+MapPosition = 0,20,15
+BattleBack = indoor3
+#-------------------------------
+[410]   # Cogsworth Gym - Entrance
+Name = Cogsworth Gym - Entrance
+SnapEdges = true
+MapPosition = 0,20,15
+BattleBack = indoor3
+#-------------------------------
+[411]   # Cogsworth Gym - Puzzle Room 1
+Name = Cogsworth Gym - Puzzle Room 1
+SnapEdges = true
+MapPosition = 0,20,15
+BattleBack = indoor3
+#-------------------------------
+[412]   # Cogsworth Gym - Puzzle Room 2
+Name = Cogsworth Gym - Puzzle Room 2
+SnapEdges = true
+MapPosition = 0,20,15
+BattleBack = indoor3
+#-------------------------------
+[413]   # Cogsworth Gym - Warden Arena
+Name = Cogsworth Gym - Warden Arena
+SnapEdges = true
+MapPosition = 0,20,15
+BattleBack = indoor3
+#-------------------------------
 [520]   # The Ferrymen's Mile
 Name = The Ferrymen's Mile
 Outdoor = true

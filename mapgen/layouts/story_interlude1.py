@@ -249,11 +249,9 @@ def patch(mid):
         if not doc or doc.get('id') != mid: continue
         lines = chunk.split('\n')
         k = next(n for n, l in enumerate(lines) if l.startswith('events:'))
-        tail = [l for l in lines[k + 1:] if l and not l.startswith((' ', '-', '#'))]
-        if tail: raise SystemExit('story_interlude1: `events:` is not the last key of map %d (%s)' % (mid, tail[0]))
         evs = merge(doc.get('events') or [], mid)
-        body = yaml.safe_dump({'events': evs}, sort_keys=False, default_flow_style=None, width=160, allow_unicode=True)
-        chunks[i] = '\n'.join(lines[:k]) + '\n' + body.rstrip('\n') + ('\n' if i == len(chunks) - 1 else '')
+        import storylayer   # keys after `events:` (Gemini's PC kit: take_events, parent) stay, byte for byte
+        chunks[i] = storylayer._events_chunk(lines, k, evs, i == len(chunks) - 1)
         open(path, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
         return len(evs)
     raise SystemExit('story_interlude1: no map %d in %s' % (mid, path))

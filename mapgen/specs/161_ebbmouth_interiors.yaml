@@ -1821,6 +1821,20 @@ events:
       self: A
   at: [2, 2]
   story: ch4
+take_events:
+- template: pokecenter
+  name: Nurse
+  at: [15, 4]
+- template: pokecenter
+  name: Healing balls
+  at: [14, 4]
+- template: pokecenter
+  name: PC
+  at: [10, 3]
+- template: pokecenter
+  name: Town Map, size(2,1)
+  at: [4, 2]
+parent: 160
 ---
 id: 162
 name: Ebbmouth Mart

@@ -576,8 +576,7 @@ def edit(spec_file, mid, fns):
         for fn in fns: fn(evs)
         lines = chunk.split('\n')
         k = next(n for n, l in enumerate(lines) if l.startswith('events:'))
-        body = yaml.safe_dump({'events': evs}, sort_keys=False, default_flow_style=None, width=160, allow_unicode=True)
-        chunks[i] = '\n'.join(lines[:k]) + '\n' + body.rstrip('\n') + ('\n' if i == len(chunks) - 1 else '')
+        chunks[i] = SL._events_chunk(lines, k, evs, i == len(chunks) - 1)   # keeps keys after `events:`
         open(path, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
         return
     raise SystemExit('story_ch7: no map %d in %s' % (mid, path))

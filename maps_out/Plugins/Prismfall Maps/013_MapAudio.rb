@@ -183,6 +183,24 @@ module PrismfallMaps
     372 => { :bgm => "Gym", :bgs => "" },   # Cragholm Gym - Quarry
     373 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Cragholm Gym - Warden Arena
     374 => { :bgm => "Mood - Mystery", :bgs => "" },   # Cragholm Gym - Bastian's Seam
+    380 => { :bgm => "Town - Gravenmoor", :bgs => "Moor Fog", :bgs_volume => 35, :rain => true },   # Gravenmoor
+    381 => { :bgs => "" },   # Gravenmoor Pokémon Center
+    382 => { :bgs => "" },   # Gravenmoor Mart
+    383 => { :bgm => "Mood - Haunted", :bgs => "" },   # Vane Hall
+    384 => { :bgm => "Mood - Quiet", :bgs => "" },   # Lantern Hospice
+    390 => { :bgm => "Gym", :bgs => "" },   # Gravenmoor Gym - Entrance
+    391 => { :bgm => "Gym", :bgs => "" },   # Gravenmoor Gym - Puzzle Room 1
+    392 => { :bgm => "Gym", :bgs => "" },   # Gravenmoor Gym - Puzzle Room 2
+    393 => { :bgm => "Gym", :bgs => "" },   # Gravenmoor Gym - Puzzle Room 3
+    394 => { :bgm => "Gym", :bgs => "" },   # Gravenmoor Gym - Warden Arena
+    400 => { :bgm => "Cedolan City", :bgs => "" },   # Cogsworth
+    401 => { :bgs => "" },   # Cogsworth Pokémon Center
+    402 => { :bgs => "" },   # Cogsworth Mart
+    403 => { :bgm => "Cedolan City", :bgs => "" },   # Strade Works - Foundry Floor
+    410 => { :bgm => "Gym", :bgs => "" },   # Cogsworth Gym - Entrance
+    411 => { :bgm => "Gym", :bgs => "" },   # Cogsworth Gym - Puzzle Room 1
+    412 => { :bgm => "Gym", :bgs => "" },   # Cogsworth Gym - Puzzle Room 2
+    413 => { :bgm => "Gym", :bgs => "" },   # Cogsworth Gym - Warden Arena
     520 => { :bgm => "Route - Elowen", :bgs => "Saltmere Harbor", :bgs_volume => 60, :rain => true },   # The Ferrymen's Mile
     521 => { :bgm => "Route - Elowen", :bgs => "" },   # Windfall Row
     522 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 70, :rain => true },   # The Glassed Orchard
