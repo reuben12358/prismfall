@@ -154,6 +154,18 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch9story")
     end
 
     def c9_ev(name); return $game_map.events.values.find { |e| e.name == name }; end
+
+    # the room's trainers first (they walk up to you when they see you, which the step-level proof doesn't model:
+    # it keeps them on their marks), then back in at the door: partners and boulders on their marks again
+    def c9_trainers(mid, ax, ay)
+      $game_map.events.values.select { |e| e.name =~ /\ATrainer\(/ }.each do |e|
+        next if $game_self_switches[[mid, e.id, "A"]]
+        ok, f = c9_walk(e.x, e.y, :use)
+        log("RESULT #{mid} trainer at #{e.x},#{e.y}: ok=#{ok} battles=#{Ch9Cap.battles.length}")
+      end
+      c9_goto(mid, ax, ay, 8)
+      c9_run(60, 10) { c9_idle? }
+    end
     def c9_selfsw(name, ch = "A")
       ev = c9_ev(name)
       return nil if !ev
@@ -204,6 +216,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch9story")
       self.every = 45
       self.auto = true
       t0 = System.uptime
+      if ENV["CH9_FROM"] == "gym"                    # debugging only: start at the gym with K4 set by hand
+        $game_variables[130] = 5; $game_switches[122] = true
+        log("RESULT CH9_FROM=gym: CH9_STEP 5 and S122 set by hand")
+      else
       # --- 260: arrival at the cage-foot (2)
       f = c9_run(3000) { c9_selfsw("Ironreach Arrival") && c9_idle? }
       log("RESULT arrival: selfA=#{c9_selfsw('Ironreach Arrival').inspect} pos=#{$game_player.x},#{$game_player.y} frames=#{f}")
@@ -236,6 +252,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch9story")
       log("RESULT the open + K4: CH9_STEP=#{$game_variables[130]} S122=#{$game_switches[122]} rounds=#{[1, 2, 3].map { |i| pfm?("ch9_open#{i}".to_sym) ? 1 : 0 }.join} " \
           "chalk=#{pfm_has?(:OPENCHAMPIONSCHALK).inspect} ysolde=#{c9_at('Ysolde')} battles=#{Ch9Cap.battles[n0..-1].inspect} frames=#{f}")
       c9_fail("K4 did not reach 5") if $game_variables[130] < 5
+      end
       # --- Gym 8, walked on the solver's routes
       c9_goto(260, 21, 37, 8)
       ok, f = c9_walk(21, 35, :touch)                  # past the chalk note's tile, into the door
@@ -246,6 +263,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch9story")
       Ch9Cap.gym = true
       ok, f = c9_walk(10, 4, :touch); c9_run(300, 5) { $game_map.map_id == 271 && c9_idle? }
       log("RESULT into 271: map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y}")
+      c9_trainers(271, 14, 22)
       c9_replay("271 west", Ch9Cap::ROUTES["271w"])
       c9_fail("271 west bell not rung") if !$game_switches[344]
       ok, f = c9_walk(14, 23, :use)            # back to the foot of the room (next to the door mat)
@@ -254,10 +272,12 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch9story")
       c9_fail("271 east bell not rung") if !$game_switches[340]
       ok, f = c9_walk(24, 4, :touch); c9_run(300, 5) { $game_map.map_id == 272 && c9_idle? }
       log("RESULT into 272: map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y}")
+      c9_trainers(272, 14, 22)
       c9_replay("272", Ch9Cap::ROUTES["272"])
       c9_fail("272 bell not rung") if !$game_switches[341]
       ok, f = c9_walk(14, 4, :touch); c9_run(300, 5) { $game_map.map_id == 273 && c9_idle? }
       log("RESULT into 273: map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y}")
+      c9_trainers(273, 10, 22)
       c9_replay("273", Ch9Cap::ROUTES["273"])
       c9_fail("273 plates not held") if !$game_switches[342]
       ok, f = c9_walk(10, 4, :touch); c9_run(300, 5) { $game_map.map_id == 274 && c9_idle? }
@@ -353,7 +373,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch9story")
   alias c9_pbShowCommands pbShowCommands unless defined?(c9_pbShowCommands)
   def pbShowCommands(msgwindow, commands = nil, cmdIfCancel = 0, defaultCmd = 0)
     if DemoRun.auto && commands && commands.length > 1
-      pick = Ch9Cap.gym ? 0 : (Ch9Cap.choices.shift || 0)
+      # in a gym: Yes to a Yes/No (a spigot, Strength); the last option of a menu (Hiro's / Bram's loop: "Never mind")
+      pick = Ch9Cap.gym ? (commands.length == 2 ? 0 : commands.length - 1) : (Ch9Cap.choices.shift || 0)
       DemoRun.log("choice #{pick}: #{commands[pick]}")
       20.times { Graphics.update }
       return pick

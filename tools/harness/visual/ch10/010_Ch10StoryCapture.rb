@@ -330,7 +330,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
   alias c10_pbShowCommands pbShowCommands unless defined?(c10_pbShowCommands)
   def pbShowCommands(msgwindow, commands = nil, cmdIfCancel = 0, defaultCmd = 0)
     if DemoRun.auto && commands && commands.length > 1
-      pick = Ch10Cap.gym ? 0 : (Ch10Cap.choices.shift || 0)
+      # in a gym: Yes to a Yes/No (a spigot, Strength); the last option of a menu (Hiro's / Bram's loop: "Never mind")
+      pick = Ch10Cap.gym ? (commands.length == 2 ? 0 : commands.length - 1) : (Ch10Cap.choices.shift || 0)
       DemoRun.log("choice #{pick}: #{commands[pick]}")
       20.times { Graphics.update }
       return pick
