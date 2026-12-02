@@ -151,17 +151,17 @@ def build_495():
     # South Ceremonial Processional Way to 499 Festival Grounds (8-wide open avenue x=21..28!)
     m.ht[36:40, 21:29] = 2
 
-    # Three 5-Row Imperial Marble Staircases Linking Processional Terrace <-> Temple-Arena Platform
-    m.stairs(22, 16, w=6, n=5, c='u')   # Central Grand Processional Stair (x=22..27, y=16..20)
+    # Three 5-Row Imperial Marble Staircases Linking Processional Terrace <-> Temple-Arena Platform (cx=25.0!)
+    m.stairs(23, 16, w=5, n=5, c='u')   # Central Grand Processional Stair (x=23..27, y=16..20, cx=25.0!)
     m.stairs(10, 16, w=4, n=5, c='u')   # West Delegation Stair
     m.stairs(36, 16, w=4, n=5, c='u')   # East Delegation Stair
 
     m.plan_cliffs(rows=5)
 
-    # Twin Ceremonial Reflecting Basins flanking the Central Prism Sunburst Plaza
+    # Twin Ceremonial Reflecting Basins flanking the Central Prism Sunburst Plaza (symmetrical around cx=25.0!)
     pool_mask = np.zeros((H, W), dtype=bool)
     pool_mask[25:30, 8:15] = True
-    pool_mask[25:30, 35:42] = True
+    pool_mask[25:30, 36:43] = True
 
     E = []
     sign_bases = []
@@ -195,29 +195,29 @@ def build_495():
     # ---- 3. 18 Ceremonial Banners & Eternal Braziers Ringing the Processional Approach ----
     # 9 along West Colonnade & Upper Platform (Gyms 1..9), 9 along East Colonnade & Upper Platform (Gyms 10..18)!
     west_banners = [(7, 13), (15, 13), (17, 13), (18, 21), (18, 25), (18, 29), (18, 33), (20, 34), (15, 34)]
-    east_banners = [(32, 13), (34, 13), (42, 13), (31, 21), (31, 25), (31, 29), (31, 33), (29, 34), (34, 34)]
+    east_banners = [(32, 13), (34, 13), (42, 13), (32, 21), (32, 25), (32, 29), (32, 33), (30, 34), (35, 34)]
     for i, (bx, by) in enumerate(west_banners):
         _place_banner_prop(r, E, i + 1, bx, by, west_side=True)
     for i, (bx, by) in enumerate(east_banners):
         _place_banner_prop(r, E, 10 + i, bx, by, west_side=False)
 
-    # Eternal Ceremonial Braziers & Winged Marble Statues framing the Grand Portal & Staircase
-    for bx, by in ((21, 14), (29, 14), (21, 22), (28, 22), (21, 32), (28, 32)):
+    # Eternal Ceremonial Braziers & Winged Marble Statues framing the Grand Portal & Staircase (cx=25.0!)
+    for bx, by in ((21, 14), (29, 14), (21, 22), (29, 22), (21, 32), (29, 32)):
         CC._place_prop(r, 'fw_brazier', bx, by, solid=True)
     CC._place_prop(r, 'lm_statue', 13, 22, solid=True)
-    CC._place_prop(r, 'lm_statue', 35, 22, solid=True)
+    CC._place_prop(r, 'lm_statue', 36, 22, solid=True)
     CC._place_prop(r, 'lm_statue', 19, 22, solid=True)
-    CC._place_prop(r, 'lm_statue', 29, 22, solid=True)
+    CC._place_prop(r, 'lm_statue', 30, 22, solid=True)
 
     # Delegation Viewing Stands (West & East Plaza marble seating, blossom trees & planters!)
-    for bx, by in ((8, 31), (11, 31), (8, 34), (11, 34), (37, 31), (40, 31), (37, 34), (40, 34)):
+    for bx, by in ((8, 31), (11, 31), (8, 34), (11, 34), (38, 31), (41, 31), (38, 34), (41, 34)):
         CC._place_prop(r, 'lm_bench', bx, by, solid=True)
-    for px, py in ((6, 24), (6, 30), (42, 24), (42, 30), (14, 15), (35, 15)):
+    for px, py in ((6, 24), (6, 30), (43, 24), (43, 30), (14, 15), (35, 15)):
         CC._place_prop(r, 'pf_planter0' if (px + py) % 2 == 0 else 'pf_planter3', px, py, solid=True)
-    for tx, ty in ((5, 32), (42, 32), (1, 6), (1, 28), (46, 6), (46, 28)):
+    for tx, ty in ((5, 32), (43, 32), (1, 6), (1, 28), (46, 6), (46, 28)):
         CC._place_prop(r, 'nt_blossom' if (tx + ty) % 2 == 0 else 'nt_tree_pink', tx, ty, solid=True)
 
-    CC._place_rail_row(r, 14, 21, 16)
+    CC._place_rail_row(r, 14, 22, 16)
     CC._place_rail_row(r, 28, 35, 16)
 
     CC._place_signpost(
@@ -235,17 +235,17 @@ def build_495():
     CC._paint_tier_ground(r, 4, [P1('T_f0'), P1('T_f1'), P1('T_f2')], seed=1)
     CC._paint_tier_ground(r, 3, [P1('lm_plaza0'), P1('lm_plaza1')], seed=2)
     CC._paint_tier_ground(r, 2, [P1('lm_pave0'), P1('lm_pave1'), P1('lm_pave2'), P1('lm_pave3')], seed=3)
-    CC._paint_tile_rect(r, 19, 22, 30, 36, [P1('lm_plaza0'), P1('lm_plaza1')], seed=7)
+    CC._paint_tile_rect(r, 19, 22, 31, 36, [P1('lm_plaza0'), P1('lm_plaza1')], seed=7)
     CC._paint_tile_rect(r, 0, 19, 10, 21, [P1('lm_plaza0'), P1('lm_plaza1')], seed=8)
 
     CC._paint_water_mask(r, pool_mask, auto_name='Ocean', cls_char='w')
     CC._frame_water_coping(r, pool_mask)
 
-    CC._place_sun_mosaic(r, 23, 25)     # Centerpiece Prism-Sunburst Plaza Mosaic (23..27, 25..29)!
-    CC._place_inlay_rect(r, 20, 23, 29, 31)
+    CC._place_sun_mosaic(r, 23, 25)     # Centerpiece Prism-Sunburst Plaza Mosaic (23..27, locked dead-on cx=25.0!)
+    CC._place_inlay_rect(r, 20, 23, 30, 31)
     CC._place_inlay_line_h(r, 3, 19, 20)
-    CC._place_carpet_runner(r, 23, 14, 26, 15, kind='lm')
-    CC._place_carpet_runner(r, 23, 31, 26, 38, kind='lm')
+    CC._place_carpet_runner(r, 24, 14, 26, 15, kind='lm')
+    CC._place_carpet_runner(r, 24, 31, 26, 38, kind='lm')
 
     # ---- 5. Bidirectional Warps -> 483 Upper Crownhaven (W) & 499 Festival Grounds (S) ----
     for idx, wy in enumerate((19, 20, 21)):
@@ -1004,17 +1004,17 @@ def build_499():
     # West Entry Boulevard from 480 Lower Crownhaven NE Gate (cliff y=15..19, clear lane y=20..25 -> arrival (2, 22)!)
     m.ht[16:26, 0:6] = 2
 
-    # Three 5-Row Imperial Marble Staircases Linking Pavilion Court <-> Crownhaven Host Esplanade
-    m.stairs(27, 11, w=6, n=5, c='u')   # Central Grand Stair (x=27..32, y=11..15)
+    # Three 5-Row Imperial Marble Staircases Linking Pavilion Court <-> Crownhaven Host Esplanade (cx=29.0!)
+    m.stairs(27, 11, w=5, n=5, c='u')   # Central Grand Stair (x=27..31, y=11..15, cx=29.0!)
     m.stairs(12, 11, w=4, n=5, c='u')   # West Esplanade Stair
     m.stairs(44, 11, w=4, n=5, c='u')   # East Esplanade Stair
 
     m.plan_cliffs(rows=5)
 
-    # Twin Celebratory Fountain Pools flanking the Central Festival Plaza
+    # Twin Celebratory Fountain Pools flanking the Central Festival Plaza (symmetrical around cx=29.0!)
     pool_mask = np.zeros((H, W), dtype=bool)
     pool_mask[24:28, 21:25] = True
-    pool_mask[24:28, 35:39] = True
+    pool_mask[24:28, 34:38] = True
 
     E = []
     sign_bases = []
@@ -1128,7 +1128,7 @@ def build_499():
         CC._place_prop(r, 'nt_blossom' if (tx + ty) % 2 == 0 else 'nt_tree_pink', tx, ty, solid=True)
 
     CC._place_rail_row(r, 16, 26, 11)
-    CC._place_rail_row(r, 33, 43, 11)
+    CC._place_rail_row(r, 32, 43, 11)
 
     CC._place_signpost(
         r, E, sign_bases, 'Court of Eight Pavilions Directory', 26, 22,
@@ -1141,16 +1141,16 @@ def build_499():
     CC._paint_tier_ground(r, 4, [P1('T_f0'), P1('T_f1'), P1('T_f2')], seed=1)
     CC._paint_tier_ground(r, 3, [P1('lm_plaza0'), P1('lm_plaza1')], seed=2)
     CC._paint_tier_ground(r, 2, [P1('lm_pave0'), P1('lm_pave1'), P1('lm_pave2'), P1('lm_pave3')], seed=3)
-    CC._paint_tile_rect(r, 19, 17, 40, 32, [P1('lm_plaza0'), P1('lm_plaza1')], seed=7)
+    CC._paint_tile_rect(r, 19, 17, 39, 32, [P1('lm_plaza0'), P1('lm_plaza1')], seed=7)
     CC._paint_tile_rect(r, 0, 21, 12, 23, [P1('lm_plaza0'), P1('lm_plaza1')], seed=8)
 
     CC._paint_water_mask(r, pool_mask, auto_name='Ocean', cls_char='w')
     CC._frame_water_coping(r, pool_mask)
 
-    CC._place_sun_mosaic(r, 27, 17)     # Grand North Plaza Sunburst Medallion!
-    CC._place_inlay_rect(r, 19, 17, 40, 32)
+    CC._place_sun_mosaic(r, 27, 17)     # Grand North Plaza Sunburst Medallion (27..31, locked dead-on cx=29.0!)
+    CC._place_inlay_rect(r, 19, 17, 39, 32)
     CC._place_inlay_line_h(r, 3, 18, 22)
-    CC._place_carpet_runner(r, 28, 3, 31, 10, kind='lm')
+    CC._place_carpet_runner(r, 28, 3, 30, 10, kind='lm')
 
     # ---- 5. Bidirectional Warps -> 480 Lower Crownhaven (W) & 495 Temple-Arena Plaza (N) ----
     for idx, wy in enumerate((21, 22, 23)):

@@ -49,7 +49,7 @@ events:
     West Wing: Sovereign''s Throne Room & Sanctum  |  East Wing: Gallery of Plates  |  Center: Palace Entrance Hall.'
 - type: sign
   name: Accord Pavilion Plaque
-  at: [26, 27]
+  at: [27, 26]
   post: false
   text: THE EIGHTEEN-SEAT ACCORD PAVILION — Where all eighteen Wardens convene beneath the open caldera sky before each Tuning.
 - type: warp

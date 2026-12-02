@@ -16,7 +16,7 @@ rubric: true
 events:
 - type: sign
   name: Glassfall Memorial Cenotaph Plaque
-  at: [24, 8]
+  at: [21, 12]
   post: false
   text: 'GLASSFALL MEMORIAL GARDEN — AF 290.
 
@@ -62,7 +62,7 @@ events:
     commands: [Ribbon wraps a soft pink feeler around Carol's wrist and hums a reassuring note.]
 - type: event
   name: Vesper
-  at: [26, 11]
+  at: [26, 10]
   pages:
   - graphic: {sprite: VESPER, dir: down}
     trigger: action
@@ -73,7 +73,7 @@ events:
         \  pbMessage(_INTL(\"\\\\pf[VESPER,neutral]Vesper: The Octave remembers every song you helped finish.\"))\nend"}
 - type: event
   name: Eevee Amen
-  at: [27, 11]
+  at: [27, 10]
   pages:
   - graphic: {sprite: Followers/EEVEE, dir: down}
     trigger: action

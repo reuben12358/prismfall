@@ -666,8 +666,8 @@ def build_486():
     m.ht[21:42, 5:49] = 2
     m.ht[40:44, 23:31] = 2     # South Courtyard Gate <-> 483 Basilica Close!
 
-    # Three Grand 5-Row Imperial Marble Staircases Linking Courtyard <-> Palace Facade Terrace
-    m.stairs(24, 20, w=6, n=5, c='u')   # Central Grand Palace Stair
+    # Three Grand 5-Row Imperial Marble Staircases Linking Courtyard <-> Palace Facade Terrace (centered on lb_council door x=27!)
+    m.stairs(25, 20, w=5, n=5, c='u')   # Central Grand Palace Stair (x=25..29, cx=27.0!)
     m.stairs(10, 20, w=4, n=5, c='u')   # West Throne Wing Stair
     m.stairs(40, 20, w=4, n=5, c='u')   # East Plate Gallery Stair
 
@@ -715,36 +715,36 @@ def build_486():
     assert gal_door == (43, 17), f'Unexpected 486 Gallery Wing door: {gal_door}'
     E.append(ev_gal)
 
-    # (d) Courtyard 18-Seat Accord Pavilion (Benches, Banners, Statues & Fountains!)
+    # (d) Courtyard 18-Seat Accord Pavilion (Benches, Banners, Statues & Fountains symmetrically locked on cx=27.0!)
     CC._place_prop(r, 'lm_statue', 22, 13, solid=True)
-    CC._place_prop(r, 'lm_statue', 30, 13, solid=True)
+    CC._place_prop(r, 'lm_statue', 31, 13, solid=True)
     CC._place_prop(r, 'pf_fountain', 14, 34, solid=True)
     CC._place_prop(r, 'pf_fountain', 35, 34, solid=True)
-    # 18-Seat Accord Pavilion Marble Benches ringing the central sunburst (24..28, 28..32)!
-    for bx, by in ((20, 27), (20, 30), (20, 33), (32, 27), (32, 30), (32, 33), (23, 35), (29, 35)):
+    # 18-Seat Accord Pavilion Marble Benches ringing the central sunburst (25..29, 28..32)!
+    for bx, by in ((20, 27), (20, 30), (20, 33), (33, 27), (33, 30), (33, 33), (23, 35), (30, 35)):
         CC._place_prop(r, 'lm_bench', bx, by, solid=True)
-    for lx, ly in ((18, 25), (35, 25), (18, 33), (35, 33)):
+    for lx, ly in ((18, 25), (36, 25), (18, 33), (36, 33)):
         CC._place_prop(r, 'lm_bannerlamp_w' if lx < 27 else 'lm_bannerlamp', lx, ly, solid=True)
     CC._place_prop(r, 'lm_arclamp', 21, 38, solid=True)
-    CC._place_prop(r, 'lm_arclamp', 32, 38, solid=True)
+    CC._place_prop(r, 'lm_arclamp', 33, 38, solid=True)
     CC._place_prop(r, 'nt_blossom', 6, 4, solid=True)
     CC._place_prop(r, 'nt_blossom', 44, 4, solid=True)
     CC._place_prop(r, 'nt_tree_pink', 7, 35, solid=True)
     CC._place_prop(r, 'nt_blossom', 43, 35, solid=True)
     CC._place_prop(r, 'pf_planter0', 15, 16, solid=True)
-    CC._place_prop(r, 'pf_planter1', 37, 16, solid=True)
+    CC._place_prop(r, 'pf_planter1', 38, 16, solid=True)
     for rx, ry in ((1, 8), (1, 24), (1, 36), (50, 8), (50, 24), (50, 36)):
         CC._place_prop(r, 'nt_blossom' if (rx + ry) % 2 == 0 else 'nt_tree_pink', rx, ry, solid=True)
 
-    CC._place_rail_row(r, 15, 23, 19)
-    CC._place_rail_row(r, 31, 39, 19)
+    CC._place_rail_row(r, 15, 24, 19)
+    CC._place_rail_row(r, 30, 39, 19)
 
     CC._place_signpost(
         r, E, sign_bases, 'Court of Wardens Plaque', 22, 39,
         "ACCORD PALACE — COURT OF WARDENS.\nWest Wing: Sovereign's Throne Room & Sanctum  |  East Wing: Gallery of Plates  |  Center: Palace Entrance Hall.",
     )
     CC._place_signpost(
-        r, E, sign_bases, 'Accord Pavilion Plaque', 26, 26,
+        r, E, sign_bases, 'Accord Pavilion Plaque', 27, 25,
         "THE EIGHTEEN-SEAT ACCORD PAVILION — Where all eighteen Wardens convene beneath the open caldera sky before each Tuning.",
     )
 
@@ -753,16 +753,16 @@ def build_486():
     CC._paint_tier_ground(r, 4, [P1('T_f0'), P1('T_f1'), P1('T_f2')], seed=1)
     CC._paint_tier_ground(r, 3, [P1('lm_plaza0'), P1('lm_plaza1')], seed=2)
     CC._paint_tier_ground(r, 2, [P1('lm_pave0'), P1('lm_pave1'), P1('lm_pave2'), P1('lm_pave3')], seed=3)
-    CC._paint_tile_rect(r, 19, 26, 34, 36, [P1('lm_plaza0'), P1('lm_plaza1')], seed=9)
+    CC._paint_tile_rect(r, 19, 26, 35, 36, [P1('lm_plaza0'), P1('lm_plaza1')], seed=9)
 
     CC._paint_water_mask(r, pool_mask, auto_name='Ocean', cls_char='w')
     CC._frame_water_coping(r, pool_mask)
 
-    CC._place_sun_mosaic(r, 24, 28)   # Center of 18-Seat Accord Pavilion!
-    CC._place_sun_mosaic(r, 24, 13)   # Upper Palace Terrace Sunburst!
-    CC._place_inlay_rect(r, 19, 26, 34, 36)
-    CC._place_inlay_rect(r, 17, 11, 36, 18)
-    CC._place_carpet_runner(r, 25, 36, 28, 41, kind='lm')
+    CC._place_sun_mosaic(r, 25, 28)   # Center of 18-Seat Accord Pavilion (25..29, cx=27.0!)
+    CC._place_sun_mosaic(r, 25, 13)   # Upper Palace Terrace Sunburst (25..29, cx=27.0!)
+    CC._place_inlay_rect(r, 19, 26, 35, 36)
+    CC._place_inlay_rect(r, 18, 11, 36, 18)
+    CC._place_carpet_runner(r, 25, 36, 29, 41, kind='lm')
 
     # ---- 4. Bidirectional South Gate Warp -> 483 Basilica Close ----
     for idx, wx in enumerate(range(25, 29)):

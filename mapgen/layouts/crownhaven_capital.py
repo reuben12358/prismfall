@@ -805,7 +805,7 @@ def build_480():
     # TIER 3 — Upper Sovereign's Gate, Imperial Chancery & Concordance Spire Terrace (ht=3, lmw5_ch)
     m.ht[3:21, 6:33] = 3      # NW Terrace: Imperial Chancery & Noble Row (lip y=20 -> drop y=20..24)
     m.ht[2:22, 33:60] = 3     # North-Central Hero Summit: North Gate -> 482 Eighteen Gates (lip y=21 -> drop y=21..25)
-    m.ht[3:21, 60:86] = 3     # NE Terrace: Concordance Spire Observatory & Festival Boulevard (lip y=20 -> drop y=20..24)
+    m.ht[6:21, 60:86] = 3     # NE Terrace: Concordance Spire Observatory (5-row stone cliff flush behind lb_spire wings!)
     # North Gatethroat -> 482 Eighteen Gates
     m.ht[0:4, 42:50] = 3
     # NE Guarded Festival Boulevard -> 499 Court of Eight Pavilions (cliff y=9..13, clear lane y=14..18!)
@@ -837,7 +837,7 @@ def build_480():
     m.stairs(43, 21, w=6, n=5, c='u')   # Tier 3 N Summit     -> Tier 2 Sunburst Plaza (y=21..25)
     m.stairs(63, 20, w=5, n=5, c='u')   # Tier 3 NE Spire     -> Tier 2 East Accord (y=20..24)
     m.stairs(24, 47, w=5, n=5, c='u')   # Tier 2 West Civic   -> Tier 1 SW Basin Promenade (y=47..51)
-    m.stairs(43, 48, w=6, n=5, c='u')   # Tier 2 Sunburst     -> Tier 1 Coronation Boulevard (y=48..52)
+    m.stairs(43, 48, w=5, n=5, c='u')   # Tier 2 Sunburst     -> Tier 1 Coronation Boulevard (43..47, cx=45.0!)
     m.stairs(63, 47, w=5, n=5, c='u')   # Tier 2 East Accord  -> Tier 1 SE Overlook Promenade (y=47..51)
 
     m.plan_cliffs(rows=5)
@@ -1073,7 +1073,9 @@ def build_480():
     _paint_tier_ground(r, 1, [P1('lm_low0'), P1('lm_low1'), P1('lm_low2'), P1('lm_low3')], seed=4)
 
     # Dark basalt Coronation Boulevard along Tier 1 central spine + E/W arterial avenues
-    _paint_tile_rect(r, 42, 53, 49, 75, [P1('lm_road0'), P1('lm_road1')], seed=10)
+    # Exact 7x7 ivory-marble Arrival Sunburst Court (42..48, 55..61) framing 5x5 lm_sun (43..47, 56..60) with 1-tile border on ALL 4 sides (cx=45.0!)
+    _paint_tile_rect(r, 44, 53, 46, 75, [P1('lm_road0'), P1('lm_road1')], seed=10)
+    _paint_tile_rect(r, 42, 55, 48, 61, [P1('lm_road0'), P1('lm_road1')], seed=10)
     _paint_tile_rect(r, 0, 37, 32, 39, [P1('lm_pave5'), P1('lm_pave6')], seed=11)
     _paint_tile_rect(r, 60, 37, 91, 39, [P1('lm_pave5'), P1('lm_pave6')], seed=12)
     _paint_tile_rect(r, 0, 58, 20, 60, [P1('lm_road0'), P1('lm_road1')], seed=13)
@@ -1085,22 +1087,22 @@ def build_480():
     _paint_water_mask(r, deep_mask, auto_name='Sea deep', cls_char='W')
     _frame_water_coping(r, basin_mask, corner_palette=[P1('lm_plaza0'), P1('lm_plaza1')])
 
-    # Walkable 5x5 Golden Prism-Sun Mosaics & Brass-Gold Light Conduits (never bisecting lm_sun!)
+    # Walkable 5x5 Golden Prism-Sun Mosaics & Brass-Gold Light Conduits (0.0-tile mathematical symmetry!)
     _place_inlay_rect(r, 34, 32, 57, 44)
     _place_inlay_rect(r, 39, 10, 52, 19)
-    _place_inlay_line_v(r, 45, 53, 55)
-    _place_inlay_line_v(r, 46, 53, 55)
-    _place_inlay_line_v(r, 45, 61, 66)
-    _place_inlay_line_v(r, 46, 61, 66)
+    _place_inlay_rect(r, 43, 12, 48, 17)   # Tier 3 Even 6x6 Imperial Gate Court matching cx=45.5 arch & stairs!
+    _place_inlay_line_v(r, 44, 53, 54)     # Symmetrical twin conduits flanking cx=45.0!
+    _place_inlay_line_v(r, 46, 53, 54)
+    _place_inlay_line_v(r, 44, 62, 66)
+    _place_inlay_line_v(r, 46, 62, 66)
     _place_inlay_line_h(r, 8, 33, 38)
     _place_inlay_line_h(r, 58, 84, 38)
-    _place_sun_mosaic(r, 43, 12)   # Tier 3 North Imperial Gate Summit
-    _place_sun_mosaic(r, 35, 35)   # Tier 2 West Sunburst Plaza
-    _place_sun_mosaic(r, 52, 35)   # Tier 2 East Sunburst Plaza
-    _place_sun_mosaic(r, 43, 56)   # Tier 1 Coronation Boulevard Arrival (100% pristine & uncut!)
+    _place_sun_mosaic(r, 35, 35)   # Tier 2 West Sunburst Plaza (symmetric mirror of East!)
+    _place_sun_mosaic(r, 52, 35)   # Tier 2 East Sunburst Plaza (symmetric mirror of West!)
+    _place_sun_mosaic(r, 43, 56)   # Tier 1 Coronation Boulevard Arrival (43..47 centered dead-on 42..48 pad, cx=45.0!)
 
     # Walkable crimson-gold processional runners down the ceremonial axes
-    _place_carpet_runner(r, 44, 5, 47, 10, kind='lm')
+    _place_carpet_runner(r, 44, 5, 47, 19, kind='lm')
     _place_carpet_runner(r, 22, 34, 24, 37, kind='lm')
 
     # ---- 6. Warps & Guarded Cross-Batch Script Gates ----
@@ -1707,10 +1709,11 @@ def build_482():
     _paint_water_mask(r, pool_mask, auto_name='Ocean', cls_char='w')
     _frame_water_coping(r, pool_mask)
 
-    _place_sun_mosaic(r, 29, 9)    # Tier 3 Summit Sunburst
-    _place_sun_mosaic(r, 29, 37)   # Tier 1 Arrival Sunburst
+    _place_inlay_rect(r, 29, 9, 34, 13)    # Tier 3 Even 6x5 Imperial Seal Court (cx=31.5!)
+    _place_inlay_rect(r, 29, 37, 34, 41)   # Tier 1 Even 6x5 Arrival Seal Court (cx=31.5!)
     _place_carpet_runner(r, 30, 5, 33, 14, kind='lm')
     _place_carpet_runner(r, 30, 20, 33, 30, kind='lm')
+    _place_carpet_runner(r, 30, 36, 33, 45, kind='lm')
     _place_inlay_line_v(r, 28, 8, 14)
     _place_inlay_line_v(r, 35, 8, 14)
     _place_inlay_line_v(r, 28, 20, 30)
@@ -1811,7 +1814,8 @@ def build_483():
     m.ht[:, :] = 4  # Caldera crown rim cliffs
 
     # Tier 3 — Upper Basilica Terrace, Cloisters, Valen's Memorial Garden & Arena Approach (ht=3, lip y=20 -> drop y=20..24)
-    m.ht[2:21, 16:56] = 3      # Central Grand Basilica Acropolis
+    # North rim pulled flush to y=6 so 5-row carved acropolis stone cliff (y=5..9) frames lb_spire wings & twin gt_towers with ZERO empty cream-brick back gap!
+    m.ht[6:21, 16:56] = 3      # Central Grand Basilica Acropolis (zero back gap behind wings!)
     m.ht[5:21, 56:68] = 3      # NE Basilica Garden & Arena Processional Terrace
     m.ht[6:15, 67:72] = 3      # NE Guarded Gate -> 495 Temple-Arena Processional Plaza (cliff y=5..9, lane y=10..14!)
 
@@ -1819,22 +1823,22 @@ def build_483():
     m.ht[17:53, 5:16] = 2      # West Palace Gate Terrace (clean 5-row stone cliff y=16..20 behind Accord Palace Gate!)
     m.ht[21:53, 16:67] = 2     # Grand Basilica Square & East Royal Close
     m.ht[21:30, 66:72] = 2     # East Memorial Gate -> 489 Glassfall Memorial Garden (cliff y=20..24, lane y=25..29!)
-    m.ht[52:56, 32:40] = 2     # South Acropolis Entry <- 482 Eighteen Gates!
+    m.ht[52:56, 32:41] = 2     # South Acropolis Entry <- 482 Eighteen Gates (centered around cx=36.0!)
     # Sculpted lower-south bastion corners
     m.ht[49:56, 0:12] = 4
     m.ht[49:56, 60:72] = 4
 
-    # Three Grand 5-Row Marble Staircases Up to the Basilica Steps
-    m.stairs(33, 20, w=6, n=5, c='u')   # Central Grand Basilica Steps (Draw steps!)
-    m.stairs(19, 20, w=4, n=5, c='u')   # West Cloister Stair
-    m.stairs(50, 20, w=4, n=5, c='u')   # East Memorial Garden Stair
+    # Three Grand 5-Row Marble Staircases Up to the Basilica Steps (7-wide center stair 33..39 locked dead-center on Basilica door x=36!)
+    m.stairs(33, 20, w=7, n=5, c='u')   # Central Grand Basilica Steps (33..39 -> 3 left, door col 36 center, 3 right!)
+    m.stairs(19, 20, w=4, n=5, c='u')   # West Cloister Stair (19..22, 10 tiles left of 33)
+    m.stairs(50, 20, w=4, n=5, c='u')   # East Memorial Garden Stair (50..53, 10 tiles right of 39!)
 
     m.plan_cliffs(rows=5)
 
-    # Twin Serene Basilica Cloister Reflecting Pools on Tier 2
+    # Twin Serene Basilica Cloister Reflecting Pools on Tier 2 (symmetrical around cx=36.0!)
     pool_mask = np.zeros((H, W), dtype=bool)
     pool_mask[41:47, 16:25] = True
-    pool_mask[41:47, 47:56] = True
+    pool_mask[41:47, 48:57] = True
 
     E = []
     sign_bases = []
@@ -1863,12 +1867,15 @@ def build_483():
         plaque="BASILICA CHAPTERHOUSE — Record books of every Tuning since AF 0 are preserved behind sealed oak doors.",
     )
     E.append(ev_chap_e)
+    # Lush Tier 4 Acropolis Crown Blossoms cresting the carved stone wall behind the Basilica wings!
+    for bx, by in ((18, 1), (24, 1), (29, 1), (41, 1), (46, 1), (52, 1)):
+        _place_prop(r, 'nt_blossom' if bx % 2 == 0 else 'nt_tree_pink', bx, by, solid=True)
     _place_prop(r, 'pf_bellpost', 24, 14, solid=True)   # West Bellpost (Glassfall Sliver #1!)
     _place_prop(r, 'pf_bellpost', 47, 14, solid=True)
     for tx, ty in ((20, 15), (55, 16), (63, 11)):
         _place_prop(r, 'lm_topiary', tx, ty, solid=True)
     _place_prop(r, 'lm_bench', 27, 16, solid=True)
-    _place_prop(r, 'lm_bench', 43, 16, solid=True)
+    _place_prop(r, 'lm_bench', 44, 16, solid=True)
 
     # (b) West Terrace: Accord Palace Gate (`lb_gate` 8x5 at (7, 22) -> door (11, 26) -> 486 Court of Wardens!)
     _place_bldg(r, 'lb_gate', 7, 22)
@@ -1900,29 +1907,30 @@ def build_483():
     _place_prop(r, 'nt_tree_pink', 63, 16, solid=True)
     _place_prop(r, 'pf_planter1', 59, 18, solid=True)
 
-    # (e) Night of Masques Wooden Stage Backdrop, Seating & Lanterns in Basilica Square (x=31..40, y=31..35)
-    for lx in (29, 42):
+    # (e) Night of Masques Wooden Stage Backdrop, Seating & Lanterns in Basilica Square (symmetrical around cx=36.0!)
+    for lx in (29, 43):
         _place_prop(r, 'lm_bannerlamp_w', lx, 31, solid=True)
         _place_prop(r, 'lm_bannerlamp', lx, 36, solid=True)
     _place_prop(r, 'lm_statue', 27, 25, solid=True)
-    _place_prop(r, 'lm_statue', 43, 25, solid=True)
-    for bx, by in ((27, 37), (43, 37), (33, 38), (37, 38), (22, 31), (48, 31)):
+    _place_prop(r, 'lm_statue', 44, 25, solid=True)
+    for bx, by in ((28, 37), (43, 37), (33, 38), (38, 38), (22, 31), (49, 31)):
         _place_prop(r, 'lm_bench', bx, by, solid=True)
     _place_prop(r, 'lm_arclamp', 31, 47, solid=True)
-    _place_prop(r, 'lm_arclamp', 40, 47, solid=True)
+    _place_prop(r, 'lm_arclamp', 41, 47, solid=True)
     _place_prop(r, 'lm_topiary', 24, 28, solid=True)
-    _place_prop(r, 'lm_topiary', 47, 28, solid=True)
+    _place_prop(r, 'lm_topiary', 48, 28, solid=True)
     _place_prop(r, 'nt_blossom', 18, 29, solid=True)
     _place_prop(r, 'nt_blossom', 51, 25, solid=True)
     _place_prop(r, 'nt_tree_pink', 60, 22, solid=True)
     _place_prop(r, 'pf_planter0', 22, 36, solid=True)
-    _place_prop(r, 'pf_planter3', 48, 36, solid=True)
+    _place_prop(r, 'pf_planter3', 49, 36, solid=True)
 
     # Outer caldera blossom framing
     for rx, ry in ((2, 8), (2, 18), (2, 36), (2, 46), (68, 4), (68, 18), (68, 36), (68, 46)):
         _place_prop(r, 'nt_blossom' if (rx + ry) % 2 == 0 else 'nt_tree_pink', rx, ry, solid=True)
 
-    _place_rail_row(r, 24, 31, 19)
+    # Flush symmetric golden balustrades framing the 7-wide Central Grand Basilica Steps (33..39)!
+    _place_rail_row(r, 24, 32, 19)
     _place_rail_row(r, 40, 48, 19)
 
     _place_signpost(
@@ -1930,7 +1938,7 @@ def build_483():
         "UPPER CROWNHAVEN — BASILICA CLOSE.\nNorth: Basilica of First Light  |  West: Accord Palace  |  East: Glassfall Memorial Garden  |  Northeast: Temple-Arena Plaza.",
     )
     _place_signpost(
-        r, E, sign_bases, 'Masques Playbill Sign', 31, 35,
+        r, E, sign_bases, 'Masques Playbill Sign', 30, 35,
         "BASILICA SQUARE STAGE — 'THE GILDED KING. A PLAY BY ANSEL CREWE. FIRST PERFORMANCE IN 248 YEARS. NIGHT OF MASQUES (DAY 5).'",
     )
     _place_signpost(
@@ -1948,22 +1956,22 @@ def build_483():
     _paint_tier_ground(r, 3, [P1('lm_plaza0'), P1('lm_plaza1')], seed=2)
     _paint_tier_ground(r, 2, [P1('lm_pave0'), P1('lm_pave1'), P1('lm_pave2'), P1('lm_pave3'), P1('lm_pave4')], seed=3)
 
-    # Basilica Square raised sunlit marble apron + wooden Night of Masques planks stage (x=32..39, y=31..34)
-    _paint_tile_rect(r, 26, 26, 45, 40, [P1('lm_plaza0'), P1('lm_plaza1')], seed=8)
-    _paint_tile_rect(r, 32, 31, 39, 34, [P1('H_f0'), P1('H_f1'), P1('H_f2')], seed=9)
+    # Basilica Square raised sunlit marble apron (27..45, cx=36.0!) + wooden Night of Masques planks stage (32..40, cx=36.0!)
+    _paint_tile_rect(r, 27, 26, 45, 40, [P1('lm_plaza0'), P1('lm_plaza1')], seed=8)
+    _paint_tile_rect(r, 32, 31, 40, 34, [P1('H_f0'), P1('H_f1'), P1('H_f2')], seed=9)
     # NE Basilica Garden quiet stone & Valen Memorial apron
     _paint_tile_rect(r, 56, 13, 66, 19, [P1('lm_plaza0'), P1('lm_plaza1')], seed=10)
 
     _paint_water_mask(r, pool_mask, auto_name='Ocean', cls_char='w')
     _frame_water_coping(r, pool_mask)
 
-    _place_sun_mosaic(r, 33, 41)   # Basilica Square South Medallion
-    _place_carpet_runner(r, 34, 16, 37, 19, kind='lm')
-    _place_inlay_rect(r, 26, 26, 45, 40)
-    _place_inlay_line_h(r, 12, 26, 27)
+    _place_sun_mosaic(r, 34, 41)   # Basilica Square South Medallion (34..38, locked dead-on cx=36.0!)
+    _place_carpet_runner(r, 35, 16, 37, 19, kind='lm')   # 3-wide royal runner locked dead-on Basilica door x=36!
+    _place_inlay_rect(r, 27, 26, 45, 40)
+    _place_inlay_line_h(r, 12, 27, 27)
     _place_inlay_line_h(r, 45, 65, 27)
     _place_inlay_line_v(r, 35, 46, 53)
-    _place_inlay_line_v(r, 36, 46, 53)
+    _place_inlay_line_v(r, 37, 46, 53)
 
     # ---- 4. Bidirectional Warps & Guarded NE Gate -> 495 Temple-Arena Plaza ----
     # South -> 482 Eighteen Gates
@@ -2016,7 +2024,7 @@ def build_483():
         'end'
     )
     E.append({
-        'type': 'event', 'name': 'Hierophant Ellery', 'at': [35, 19],
+        'type': 'event', 'name': 'Hierophant Ellery', 'at': [36, 19],
         'pages': [{'graphic': {'sprite': 'MAUD', 'dir': 'down'}, 'trigger': 'action', 'commands': [{'script': draw_rb}]}],
     })
 
@@ -2119,7 +2127,7 @@ def build_483():
         'end'
     )
     E.append({
-        'type': 'event', 'name': 'Dorian', 'at': [35, 33],
+        'type': 'event', 'name': 'Dorian', 'at': [36, 33],
         'pages': [{'graphic': {'sprite': 'DORIAN', 'dir': 'down'}, 'trigger': 'action', 'commands': [{'script': masques_rb}]}],
     })
     E.append(_make_npc('Celestine', (32, 32), 'CELESTINE', 'right', [
@@ -2307,10 +2315,10 @@ def build_489():
 
     m.plan_cliffs(rows=5)
 
-    # Reflecting Pool & Upper Spring feeding a 5-row Waterfall (`fw_fall` at (25, 15)!)
+    # Reflecting Pool & Upper Spring feeding a 5-row Waterfall (`fw_fall` at (25, 15) — cx=26.5!)
     pool_mask = np.zeros((H, W), dtype=bool)
-    pool_mask[10:15, 25:29] = True      # Upper Tier 3 headspring
-    pool_mask[20:32, 21:33] = True      # Central Luminous Reflecting Pool
+    pool_mask[13:15, 25:29] = True      # Clean 2-row Tier 3 headspring spillway (symmetrical coping at x=24 & x=29!)
+    pool_mask[20:32, 21:33] = True      # Central Luminous Reflecting Pool (21..32, cx=26.5!)
     deep_mask = np.zeros((H, W), dtype=bool)
     deep_mask[23:29, 24:30] = True
 
@@ -2318,7 +2326,7 @@ def build_489():
     sign_bases = []
 
     # ---- 2. Cenotaph, Crystalline Glassfall Figures (`lm_fixed0..7`), Weeping Blossoms & Benches ----
-    # Head of the Garden Cenotaph (`lm_statue` + `pf_shrine` + flanking `lm_bannerlamp_w`)
+    # Head of the Garden Cenotaph (`lm_statue` 2x3 at 26..27 + symmetrical `pf_shrine` & `lm_bannerlamp_w` locked on cx=26.5!)
     _place_prop(r, 'lm_statue', 26, 4, solid=True)
     _place_prop(r, 'pf_shrine', 13, 5, solid=True)
     _place_prop(r, 'pf_shrine', 39, 5, solid=True)
@@ -2339,6 +2347,7 @@ def build_489():
     _place_prop(r, 'pf_stonebench', 26, 35, solid=True)
     _place_prop(r, 'pf_bellpost', 18, 22, solid=True)
     _place_prop(r, 'pf_bellpost', 35, 22, solid=True)
+    _place_prop(r, 'pf_bellpost', 32, 11, solid=True)   # Symmetrical companion across from Cenotaph Plaque (21, 11)!
     _place_prop(r, 'lm_arclamp', 7, 20, solid=True)
     _place_prop(r, 'lm_arclamp', 7, 25, solid=True)
 
@@ -2352,15 +2361,16 @@ def build_489():
     for tnm, tx, ty in trees:
         _place_prop(r, tnm, tx, ty, solid=True)
 
-    azaleas = [(10, 20), (14, 29), (16, 26), (36, 26), (40, 21), (20, 32), (32, 32), (19, 9), (33, 9)]
+    azaleas = [(10, 20), (14, 29), (16, 26), (36, 26), (40, 21), (20, 32), (32, 32), (19, 9), (34, 9), (24, 6), (29, 6)]
     for idx, (ax, ay) in enumerate(azaleas):
         _place_prop(r, f'nt_azalea{idx % 3}', ax, ay, solid=True)
 
-    _place_rail_row(r, 21, 24, 14)
-    _place_rail_row(r, 29, 32, 14)
+    # Symmetrical golden balustrades framing the 4-wide waterfall headspring (25..28) & marble coping (24, 29)!
+    _place_rail_row(r, 20, 23, 14)
+    _place_rail_row(r, 30, 33, 14)
 
     _place_signpost(
-        r, E, sign_bases, 'Glassfall Memorial Cenotaph Plaque', 24, 7,
+        r, E, sign_bases, 'Glassfall Memorial Cenotaph Plaque', 21, 11,
         "GLASSFALL MEMORIAL GARDEN — AF 290.\n'In remembrance of the forty who stood beneath the broken Crown — and for those who still sing to them until the light returns.'",
     )
     _place_signpost(
@@ -2390,6 +2400,9 @@ def build_489():
     _paint_tile_rect(r, 13, 25, 16, 33, [P1('lm_pave0'), P1('lm_pave1')], seed=15)
     _paint_tile_rect(r, 37, 25, 41, 33, [P1('lm_pave0'), P1('lm_pave1')], seed=16)
 
+    # Symmetrical Even 6x5 Octave Sanctuary Dais (24..29, 8..12 — locked dead-on cx=26.5 above waterfall 25..28!)
+    _paint_tile_rect(r, 24, 8, 29, 12, [P1('lm_road0'), P1('lm_road1')], seed=17)
+
     _paint_water_mask(r, pool_mask, auto_name='Still water', cls_char='w')
     _paint_water_mask(r, deep_mask, auto_name='Sea deep', cls_char='W')
     _frame_water_coping(r, pool_mask, corner_palette=[P1('lm_plaza0'), P1('lm_plaza1')])
@@ -2407,7 +2420,9 @@ def build_489():
     for lx, ly in ((22, 22), (31, 22), (22, 30), (31, 30)):
         _place_prop(r, 'nt_lily', lx, ly, solid=False)
 
-    _place_sun_mosaic(r, 24, 9)    # Upper Octave Amphitheatre Sunburst (where Vesper stands!)
+    # Even 6x5 Gold-Inlaid Octave Amphitheatre Dais (24..29, 8..12 — 0.0-tile symmetry with statue 26..27 & waterfall 25..28!)
+    _place_inlay_rect(r, 24, 8, 29, 12)
+    _place_carpet_runner(r, 25, 9, 28, 11, kind='lm')
     _place_inlay_rect(r, 20, 19, 33, 32)
 
     # ---- 4. Bidirectional West Gate Warp -> 483 Basilica Close ----
@@ -2453,11 +2468,11 @@ def build_489():
         'end'
     )
     E.append({
-        'type': 'event', 'name': 'Vesper', 'at': [26, 11],
+        'type': 'event', 'name': 'Vesper', 'at': [26, 10],
         'pages': [{'graphic': {'sprite': 'VESPER', 'dir': 'down'}, 'trigger': 'action', 'commands': [{'script': vesper_rb}]}],
     })
     E.append({
-        'type': 'event', 'name': 'Eevee Amen', 'at': [27, 11],
+        'type': 'event', 'name': 'Eevee Amen', 'at': [27, 10],
         'pages': [{'graphic': {'sprite': 'Followers/EEVEE', 'dir': 'down'}, 'trigger': 'action', 'step_anime': True,
                    'commands': ["Amen watches the waterfall with bright, steady eyes — its fur shimmers faintly with prism light."]}],
     })

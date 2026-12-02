@@ -131,7 +131,7 @@ events:
         end"}
 - type: event
   name: Arena Banner 13
-  at: [31, 23]
+  at: [32, 23]
   pages:
   - trigger: action
     commands:
@@ -139,7 +139,7 @@ events:
         end"}
 - type: event
   name: Arena Banner 14
-  at: [31, 27]
+  at: [32, 27]
   pages:
   - trigger: action
     commands:
@@ -147,7 +147,7 @@ events:
         end"}
 - type: event
   name: Arena Banner 15
-  at: [31, 31]
+  at: [32, 31]
   pages:
   - trigger: action
     commands:
@@ -155,7 +155,7 @@ events:
         end"}
 - type: event
   name: Arena Banner 16
-  at: [31, 35]
+  at: [32, 35]
   pages:
   - trigger: action
     commands:
@@ -163,7 +163,7 @@ events:
         end"}
 - type: event
   name: Arena Banner 17
-  at: [29, 36]
+  at: [30, 36]
   pages:
   - trigger: action
     commands:
@@ -171,7 +171,7 @@ events:
         end"}
 - type: event
   name: Arena Banner 18
-  at: [34, 36]
+  at: [35, 36]
   pages:
   - trigger: action
     commands:

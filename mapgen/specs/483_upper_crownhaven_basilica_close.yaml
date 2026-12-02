@@ -54,7 +54,7 @@ events:
     North: Basilica of First Light  |  West: Accord Palace  |  East: Glassfall Memorial Garden  |  Northeast: Temple-Arena Plaza.'
 - type: sign
   name: Masques Playbill Sign
-  at: [31, 36]
+  at: [30, 36]
   post: false
   text: BASILICA SQUARE STAGE — 'THE GILDED KING. A PLAY BY ANSEL CREWE. FIRST PERFORMANCE IN 248 YEARS. NIGHT OF MASQUES (DAY 5).'
 - type: sign
@@ -146,7 +146,7 @@ events:
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Hierophant Ellery
-  at: [35, 19]
+  at: [36, 19]
   pages:
   - graphic: {sprite: MAUD, dir: down}
     trigger: action
@@ -231,7 +231,7 @@ events:
         \  $game_variables[141] = 5 if $game_variables[141].to_i < 5\nend"}
 - type: event
   name: Dorian
-  at: [35, 33]
+  at: [36, 33]
   pages:
   - graphic: {sprite: DORIAN, dir: down}
     trigger: action
