@@ -114,6 +114,7 @@ Weather = Rain,10
 #-------------------------------
 [141]   # Saltmere Pokémon Center
 Name = Saltmere Pokémon Center
+ShowArea = false
 HealingSpot = 140,54,25
 MapPosition = 0,6,18
 #-------------------------------
@@ -199,6 +200,7 @@ Weather = Rain,30
 #-------------------------------
 [161]   # Ebbmouth Pokémon Center
 Name = Ebbmouth Pokémon Center
+ShowArea = false
 HealingSpot = 160,7,21
 MapPosition = 0,3,7
 #-------------------------------
@@ -265,6 +267,7 @@ MapPosition = 0,16,16
 #-------------------------------
 [182]   # Lumen Pokémon Center
 Name = Lumen Pokémon Center
+ShowArea = false
 HealingSpot = 180,25,46
 MapPosition = 0,16,16
 #-------------------------------
@@ -497,6 +500,7 @@ BattleBack = cave1
 #-------------------------------
 [241]   # Cindervault Pokémon Center
 Name = Cindervault Pokémon Center
+ShowArea = false
 HealingSpot = 240,7,21
 MapPosition = 0,24,8
 #-------------------------------
@@ -649,6 +653,7 @@ BattleBack = field
 #-------------------------------
 [281]   # Verdance Pokémon Center
 Name = Verdance Pokémon Center
+ShowArea = false
 HealingSpot = 280,50,66
 MapPosition = 0,9,10
 #-------------------------------
@@ -810,6 +815,291 @@ Outdoor = false
 ShowArea = true
 BattleBack = cave1
 MapPosition = 0,3,2
+#-------------------------------
+[309]   # Rimeholt - Sinking Quarter
+Name = Rimeholt - Sinking Quarter
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,3,2
+BattleBack = snow
+Weather = Snow,20
+#-------------------------------
+[310]   # Rimeholt Gym - Entrance
+Name = Rimeholt Lake Hall
+SnapEdges = true
+MapPosition = 0,3,2
+BattleBack = indoor1
+#-------------------------------
+[311]   # Rimeholt Gym - Puzzle Room 1
+Name = Rimeholt Lake Hall
+SnapEdges = true
+MapPosition = 0,3,2
+BattleBack = indoor1
+#-------------------------------
+[312]   # Rimeholt Gym - Puzzle Room 2
+Name = Rimeholt Lake Hall
+SnapEdges = true
+MapPosition = 0,3,2
+BattleBack = indoor1
+#-------------------------------
+[313]   # Rimeholt Gym - Warden Arena
+Name = Rimeholt Lake Hall
+SnapEdges = true
+MapPosition = 0,3,2
+BattleBack = indoor1
+#-------------------------------
+[314]   # Rimeholt - Net Row
+Name = Rimeholt - Net Row
+Outdoor = true
+ShowArea = true
+Bicycle = true
+MapPosition = 0,3,2
+BattleBack = snow
+Weather = Snow,20
+#-------------------------------
+[315]   # Rimeholt Gym - The Sounding
+Name = Rimeholt Lake Hall
+SnapEdges = true
+MapPosition = 0,3,2
+BattleBack = indoor1
+#-------------------------------
+[316]   # Rimeholt Gym - Under-Ice Grotto
+Name = Under-Ice Grotto
+Outdoor = false
+ShowArea = true
+BattleBack = cave1
+MapPosition = 0,3,2
+#-------------------------------
+[318]   # Whalebone Keep - Ice Vault Depths
+Name = Ice Vault Depths
+Outdoor = false
+ShowArea = true
+BattleBack = cave1
+MapPosition = 0,3,2
+#-------------------------------
+[320]   # Skyreach - Mast Ward
+Name = Skyreach - Mast Ward
+Outdoor = true
+ShowArea = true
+HealingSpot = 320,8,19
+MapPosition = 0,19,14
+BattleBack = city
+#-------------------------------
+[321]   # Skyreach Pokémon Center
+Name = Skyreach Pokémon Center
+ShowArea = false
+HealingSpot = 320,8,19
+MapPosition = 0,19,14
+#-------------------------------
+[322]   # Skyreach Mart
+Name = Skyreach Mart
+MapPosition = 0,19,14
+#-------------------------------
+[323]   # Skyreach - Lower Gantries
+Name = Skyreach - Lower Gantries
+Outdoor = true
+ShowArea = true
+MapPosition = 0,19,14
+BattleBack = city
+#-------------------------------
+[324]   # Skyreach - Skybridge Ward
+Name = Skyreach - Skybridge Ward
+Outdoor = true
+ShowArea = true
+MapPosition = 0,19,14
+BattleBack = city
+#-------------------------------
+[325]   # Gale Post Hall
+Name = Gale Post Hall
+MapPosition = 0,19,14
+SnapEdges = true
+#-------------------------------
+[326]   # Skyreach - Smugglers' Gantry
+Name = Skyreach - Smugglers' Gantry
+Outdoor = true
+ShowArea = true
+MapPosition = 0,19,14
+BattleBack = city
+#-------------------------------
+[330]   # Skyreach Gym - Entrance
+Name = Skyreach Gym
+SnapEdges = true
+MapPosition = 0,19,14
+BattleBack = indoor3
+#-------------------------------
+[331]   # Skyreach Gym - Puzzle Room 1
+Name = Skyreach Gym
+SnapEdges = true
+MapPosition = 0,19,14
+BattleBack = indoor3
+#-------------------------------
+[332]   # Skyreach Gym - Puzzle Room 2
+Name = Skyreach Gym
+SnapEdges = true
+MapPosition = 0,19,14
+BattleBack = indoor3
+#-------------------------------
+[333]   # Skyreach Gym - Warden Arena
+Name = Skyreach Gym
+SnapEdges = true
+MapPosition = 0,19,14
+BattleBack = indoor3
+#-------------------------------
+[340]   # Lucent - Athenaeum Quarter
+Name = Lucent - Athenaeum Quarter
+Outdoor = true
+ShowArea = true
+HealingSpot = 340,10,22
+MapPosition = 0,28,16
+BattleBack = city
+#-------------------------------
+[341]   # Lucent Pokémon Center
+Name = Lucent Pokémon Center
+ShowArea = false
+HealingSpot = 340,10,22
+MapPosition = 0,28,16
+#-------------------------------
+[342]   # Lucent Mart
+Name = Lucent Mart
+MapPosition = 0,28,16
+#-------------------------------
+[343]   # Lucent - Tribunal Ward
+Name = Lucent - Tribunal Ward
+Outdoor = true
+ShowArea = true
+MapPosition = 0,28,16
+BattleBack = city
+#-------------------------------
+[344]   # Lucent Athenaeum - Great Reading Hall
+Name = Lucent Athenaeum - Great Reading Hall
+ShowArea = true
+MapPosition = 0,28,16
+SnapEdges = true
+#-------------------------------
+[345]   # Lucent Athenaeum - Sealed Stacks
+Name = Lucent Athenaeum - Sealed Stacks
+ShowArea = true
+MapPosition = 0,28,16
+BattleBack = cave1
+SnapEdges = true
+#-------------------------------
+[346]   # The Speculum - Mirror City
+Name = The Speculum - Mirror City
+Outdoor = true
+ShowArea = true
+MapPosition = 0,28,16
+BattleBack = city
+#-------------------------------
+[347]   # Palace of Glass - Gate of Veils
+Name = Palace of Glass - Gate of Veils
+Outdoor = true
+ShowArea = true
+MapPosition = 0,28,16
+BattleBack = city
+#-------------------------------
+[348]   # Palace of Glass - Hall of Mirrors
+Name = Palace of Glass - Hall of Mirrors
+SnapEdges = true
+MapPosition = 0,28,16
+BattleBack = indoor1
+#-------------------------------
+[349]   # Palace of Glass - Veiled Throne
+Name = Palace of Glass - Veiled Throne
+SnapEdges = true
+MapPosition = 0,28,16
+BattleBack = indoor1
+#-------------------------------
+[350]   # Lucent Gym - Entrance
+Name = Lucent Gym - Reading Room
+SnapEdges = true
+MapPosition = 0,28,16
+BattleBack = indoor1
+#-------------------------------
+[351]   # Lucent Gym - Puzzle Room 1
+Name = Lucent Gym - Mirror Hall
+SnapEdges = true
+MapPosition = 0,28,16
+BattleBack = indoor1
+#-------------------------------
+[352]   # Lucent Gym - Puzzle Room 2
+Name = Lucent Gym - Swap Atrium
+SnapEdges = true
+MapPosition = 0,28,16
+BattleBack = indoor1
+#-------------------------------
+[353]   # Lucent Gym - Puzzle Room 3
+Name = Lucent Gym - The Quiet Room
+SnapEdges = true
+MapPosition = 0,28,16
+BattleBack = indoor1
+#-------------------------------
+[354]   # Lucent Gym - Warden Arena
+Name = Lucent Gym - Warden Arena
+SnapEdges = true
+MapPosition = 0,28,16
+BattleBack = indoor1
+#-------------------------------
+[355]   # Palace of Glass - Undercroft of Echoes
+Name = Palace of Glass - Undercroft of Echoes
+SnapEdges = true
+MapPosition = 0,28,16
+BattleBack = cave1
+#-------------------------------
+[360]   # Cragholm
+Name = Cragholm
+Outdoor = true
+ShowArea = true
+HealingSpot = 360,20,35
+MapPosition = 0,21,2
+BattleBack = rocky
+#-------------------------------
+[361]   # Cragholm Pokémon Center
+Name = Cragholm Pokémon Center
+ShowArea = false
+HealingSpot = 360,20,35
+MapPosition = 0,21,2
+#-------------------------------
+[362]   # Cragholm Mart
+Name = Cragholm Mart
+MapPosition = 0,21,2
+ShowArea = false
+#-------------------------------
+[363]   # Cragholm - Lift Galleries
+Name = Cragholm - Lift Galleries
+SnapEdges = true
+MapPosition = 0,21,2
+BattleBack = cave1
+#-------------------------------
+[370]   # Cragholm Gym - Lamp Room
+Name = Cragholm Gym - Lamp Room
+SnapEdges = true
+MapPosition = 0,21,2
+BattleBack = cave1
+#-------------------------------
+[371]   # Cragholm Gym - Prism Gallery
+Name = Cragholm Gym - Prism Gallery
+SnapEdges = true
+MapPosition = 0,21,2
+BattleBack = cave1
+#-------------------------------
+[372]   # Cragholm Gym - Quarry
+Name = Cragholm Gym - Quarry
+SnapEdges = true
+MapPosition = 0,21,2
+BattleBack = cave1
+#-------------------------------
+[373]   # Cragholm Gym - Warden Arena
+Name = Cragholm Gym - Warden Arena
+SnapEdges = true
+MapPosition = 0,21,2
+BattleBack = cave1
+#-------------------------------
+[374]   # Cragholm Gym - Bastian's Seam
+Name = Cragholm Gym - Bastian's Seam
+SnapEdges = true
+MapPosition = 0,21,2
+BattleBack = cave1
 #-------------------------------
 [520]   # The Ferrymen's Mile
 Name = The Ferrymen's Mile

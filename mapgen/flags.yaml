@@ -58,6 +58,18 @@ variables:
   G9_HINT_291: 348    # Bram's hint tier in 291
   G9_HINT_292: 349    # ... in 292
   D11_SUNDIAL: 551    # D11 Ossuary of Dunes (Gemini's layouts/ossaria_landmarks.py, 624/625): the capstone, 0-3, reading the four mural glyphs
+  G11_HINT_331: 355   # Gym 11 Skyreach Gale Post (331): Kit hint tier
+  G11_HINT_332: 356   # Gym 11 Skyreach Gale Post (332): Kit hint tier
+  G11_CHUTE_E: 357    # Gym 11 Mail Chute (332): East vane dir (0 east->A, 1 west->hub)
+  G11_CHUTE_N: 358    # Gym 11 Mail Chute (332): North vane dir (0 north->shutter, 1 south->hub)
+  G11_CHUTE_W: 359    # Gym 11 Mail Chute (332): West vane dir (0 west->B, 1 east->hub)
+  # Gym 12 (Lucent Athenaeum Mind Hall - Ilsa Marr)
+  G12_RESETS: 360
+  G11_ARCHIVE_BITS: 455 # Gym 11 Dead-Letter Archive Mastery (332): 4-kingdom bitmask (1..15)
+  G10_FALLS: 350      # Gym 10 (310-315): total falls through ice -> Liv hint tiers & Net-Mender reaction
+  G10_RETURN_ROOM: 351 # Gym 10 (316): return room ID (310/311/312/315) for climb-out ladder
+  D13_WHALESONG: 561  # D13 Ice Vault Depths (318): acoustic whalesong progression counter
+
 switches:
   G7_POURED_K1: 335   # Gym 7: crucible K1..K3 spent
   G7_POURED_K2: 336
@@ -129,6 +141,19 @@ switches:
   G4_SPLICE: 422      # the Core: the splice node turned onto the Meridian main (the arena door)
   LUMEN_BOXES_DONE: 423  # the Lowlight blackout: all four junction boxes done
   LUMEN_BLACKOUT: 424 # the Lowlight blackout is on (Rook's floodlights pulled the Rotom out of the feed)
+  G11_L1: 355         # Gym 11 Gust Deck (331): Lane L1 direction (OFF P1->P0, ON P0->P1)
+  G11_L3: 357         # Gym 11 Gust Deck (331): Lane L3 direction (OFF P3->P2, ON P2->P3)
+  G11_L4: 358         # Gym 11 Gust Deck (331): Lane L4 direction (OFF P3->P4 OPEN, ON blocked)
+  G11_L5: 359         # Gym 11 Gust Deck (331): Lane L5 direction (OFF P0->P2, ON P2->P0)
+  # Gym 12 (Lucent Athenaeum Mind Hall - Ilsa Marr)
+  G12_HALL: 360
+  G12_ATRIUM: 361
+  G12_GALLERY: 362
+  G12_QUIET_DONE: 363
+  G11_L6: 455         # Gym 11 Gust Deck (331): Lane L6 direction (OFF P3->P1, ON P1->P3)
+  G11_CHUTE_DONE: 456 # Gym 11 Mail Chute (332): All 3 Pigeonholes filled, North Shutter open
+  G11_ARCHIVE_DONE: 457 # Gym 11 Dead-Letter Archive Mastery (332): 4 parcels sorted + Morwen bundle kept
+  G11_TEACH_VANE: 458 # Gym 11 Hangar Entrance (330): Teach vane direction (OFF south, ON north)
 # Dungeons 501-600, 5 per dungeon (DUNGEON_PUZZLES.md section 0)
   D2_COCOON1: 506     # Deepwood lantern cocoons lit
   D2_COCOON2: 507
@@ -139,3 +164,11 @@ switches:
   D3_BRIDGE_A: 511    # Cocoonfall Hollow crystal-silk bridges taut
   D3_BRIDGE_B: 512
   D3_BRIDGE_C: 513
+  G10_HALL: 350       # Gym 10 Ice Hall (311): room cleared
+  G10_CRACKWALK: 351  # Gym 10 Crackwalk (312): room cleared
+  G10_SOUNDING: 352   # Gym 10 The Sounding Mastery (315): room cleared
+  D13_WALL_LOW: 561   # D13 Ice Vault Depths (318): Low Wavy ice wall shattered
+  D13_WALL_MID: 562   # D13 Ice Vault Depths (318): Mid Double ice wall shattered
+  D13_WALL_HIGH: 563  # D13 Ice Vault Depths (318): High Dotted ice wall shattered
+  D13_WALL_WHALE: 564 # D13 Ice Vault Depths (318): Whale Plain ice wall shattered
+  D13_SANCTUM_DOOR: 565 # D13 Ice Vault Depths (318): Abyssal Basin sanctum door shattered

@@ -149,6 +149,9 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[312] = :FROZEN_LAKE   # Rimeholt Gym - Puzzle Room 2
   FieldEffects::MAP_FIELDS[313] = :FROZEN_LAKE   # Rimeholt Gym - Warden Arena
   FieldEffects::MAP_FIELDS[314] = :SNOWY_MOUNTAIN   # Rimeholt - Net Row
+  FieldEffects::MAP_FIELDS[315] = :FROZEN_LAKE   # Rimeholt Gym - The Sounding
+  FieldEffects::MAP_FIELDS[316] = :FROZEN_LAKE   # Rimeholt Gym - Under-Ice Grotto
+  FieldEffects::MAP_FIELDS[318] = :FROZEN_LAKE   # Whalebone Keep - Ice Vault Depths
   FieldEffects::MAP_FIELDS[320] = :STORMFRONT   # Skyreach - Mast Ward
   FieldEffects::MAP_FIELDS[321] = :NONE   # Skyreach Pokémon Center
   FieldEffects::MAP_FIELDS[322] = :NONE   # Skyreach Mart
@@ -180,10 +183,11 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[361] = :NONE   # Cragholm Pokémon Center
   FieldEffects::MAP_FIELDS[362] = :NONE   # Cragholm Mart
   FieldEffects::MAP_FIELDS[363] = :CAVE   # Cragholm - Lift Galleries
-  FieldEffects::MAP_FIELDS[370] = :CRYSTAL_CAVERN   # Cragholm Gym - Entrance
-  FieldEffects::MAP_FIELDS[371] = :CRYSTAL_CAVERN   # Cragholm Gym - Puzzle Room 1
-  FieldEffects::MAP_FIELDS[372] = :CRYSTAL_CAVERN   # Cragholm Gym - Puzzle Room 2
+  FieldEffects::MAP_FIELDS[370] = :CRYSTAL_CAVERN   # Cragholm Gym - Lamp Room
+  FieldEffects::MAP_FIELDS[371] = :CRYSTAL_CAVERN   # Cragholm Gym - Prism Gallery
+  FieldEffects::MAP_FIELDS[372] = :CRYSTAL_CAVERN   # Cragholm Gym - Quarry
   FieldEffects::MAP_FIELDS[373] = :CRYSTAL_CAVERN   # Cragholm Gym - Warden Arena
+  FieldEffects::MAP_FIELDS[374] = :CRYSTAL_CAVERN   # Cragholm Gym - Bastian's Seam
   FieldEffects::MAP_FIELDS[380] = :HOLLOW_CATHEDRAL   # Gravenmoor
   FieldEffects::MAP_FIELDS[381] = :NONE   # Gravenmoor Pokémon Center
   FieldEffects::MAP_FIELDS[382] = :NONE   # Gravenmoor Mart

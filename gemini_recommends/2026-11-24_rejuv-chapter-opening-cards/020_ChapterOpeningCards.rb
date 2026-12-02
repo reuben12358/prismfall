@@ -17,7 +17,6 @@
 #   pbChapterOpeningCard(:PROLOGUE)
 #   pbChapterOpeningCard(12)
 #   pbChapterOpeningCard(:CH23, duration: 6.5, skippable: false)
-#   pfm_chapter_card(:FALLMORN)
 #===============================================================================
 
 module Prismfall
@@ -325,25 +324,11 @@ module Prismfall
         ribbon_y: 248,
         ruin:     false
       },
-      :CH22 => {
-        slug:     "ch22_postgame_fallmorn",
-        num:      "POST-GAME",
-        title:    "Fallmorn",
-        act:      "POST-GAME · FALLMORN",
-        location: "Ferrow's Landing · Dawn Strait",
-        particle: :fallmorn,
-        accent:   [248, 198, 104],
-        accent2:  [122, 218, 196],
-        cam:      [1.085, 1.015, -0.024, 0.022, 0.010, -0.008],
-        ribbon_y: 246,
-        ruin:     false
-      },
       :CH23 => {
         slug:     "ch23_ruin_route",
-        num:      "RUIN ROUTE",
+        num:      "GILDED KING",
         title:    "Every Type and None",
-        act:      "RUIN ROUTE · GILDED KING",
-        location: "Shattered Sanctuary · AF 0",
+        act:      "RUIN ROUTE",
         particle: :gildeddust,
         accent:   [255, 192, 74],
         accent2:  [255, 236, 162],
@@ -377,9 +362,6 @@ module Prismfall
       :LAST_GATE             => :CH19,
       :FESTIVAL_OF_CHAMPIONS => :CH20,
       :SOVEREIGN             => :CH21,
-      :POSTGAME              => :CH22,
-      :FALLMORN              => :CH22,
-      :POST_GAME             => :CH22,
       :RUIN                  => :CH23,
       :RUIN_ROUTE            => :CH23,
       :EVERY_TYPE_AND_NONE   => :CH23
@@ -850,11 +832,10 @@ module Prismfall
         gleam.opacity = 0
         @sprites[:gleam] = gleam
 
-        # 5. Staggered text sprites
-        @sprites[:act]   = build_text_sprite(@cfg[:act], 15, Color.new(*@cfg[:accent]), bold: true, italic: false, y: @ribbon_y + 7, z: 50)
-        @sprites[:num]   = build_text_sprite("—  #{@cfg[:num]}  —", 17, Color.new(244, 224, 178), bold: true, italic: false, y: @ribbon_y + 24, z: 51)
-        @sprites[:title] = build_text_sprite(@cfg[:title], 30, Color.new(252, 249, 240), bold: true, italic: true, y: @ribbon_y + 42, z: 52)
-        @sprites[:loc]   = build_text_sprite(@cfg[:location], 15, Color.new(204, 216, 238), bold: false, italic: false, y: @ribbon_y + 74, z: 53)
+        # 5. Staggered text sprites (Act -> Chapter Number -> Chapter Name; no location subtitle)
+        @sprites[:act]   = build_text_sprite(@cfg[:act], 15, Color.new(*@cfg[:accent]), bold: true, italic: false, y: @ribbon_y + 11, z: 50)
+        @sprites[:num]   = build_text_sprite("—  #{@cfg[:num]}  —", 17, Color.new(244, 224, 178), bold: true, italic: false, y: @ribbon_y + 30, z: 51)
+        @sprites[:title] = build_text_sprite(@cfg[:title], 30, Color.new(252, 249, 240), bold: true, italic: true, y: @ribbon_y + 52, z: 52)
 
         # 6. Curtain fade overlay
         curtain = Sprite.new(@vp)
@@ -963,11 +944,10 @@ module Prismfall
           gleam.opacity = 0
         end
 
-        # Staggered serif text reveals
-        animate_text(@sprites[:act],   @ribbon_y + 7,  t, 1.35, 1.88, 5, out_fade)
-        animate_text(@sprites[:num],   @ribbon_y + 24, t, 1.65, 2.20, 6, out_fade)
-        animate_text(@sprites[:title], @ribbon_y + 42, t, 2.00, 2.68, 9, out_fade)
-        animate_text(@sprites[:loc],   @ribbon_y + 74, t, 2.52, 3.12, 4, out_fade)
+        # Staggered serif text reveals (Act -> Chapter Number -> Chapter Name only)
+        animate_text(@sprites[:act],   @ribbon_y + 11, t, 1.35, 1.88, 5, out_fade)
+        animate_text(@sprites[:num],   @ribbon_y + 30, t, 1.65, 2.20, 6, out_fade)
+        animate_text(@sprites[:title], @ribbon_y + 52, t, 2.00, 2.68, 9, out_fade)
       end
 
       def animate_text(sprite, target_y, t, t0, t1, slide_px, out_fade)

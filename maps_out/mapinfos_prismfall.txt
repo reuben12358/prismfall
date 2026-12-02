@@ -143,6 +143,51 @@
 306	305	Whalebone Keep - Mead Hall
 307	306	Whalebone Keep - Thane's Seat
 308	306	Whalebone Keep - Ice Vault
+309	300	Rimeholt - Sinking Quarter
+310	300	Rimeholt Gym - Entrance
+311	310	Rimeholt Gym - Puzzle Room 1
+312	310	Rimeholt Gym - Puzzle Room 2
+313	310	Rimeholt Gym - Warden Arena
+314	300	Rimeholt - Net Row
+315	310	Rimeholt Gym - The Sounding
+316	310	Rimeholt Gym - Under-Ice Grotto
+318	308	Whalebone Keep - Ice Vault Depths
+320	0	Skyreach - Mast Ward
+321	320	Skyreach Pokémon Center
+322	320	Skyreach Mart
+323	320	Skyreach - Lower Gantries
+324	320	Skyreach - Skybridge Ward
+325	320	Gale Post Hall
+326	320	Skyreach - Smugglers' Gantry
+330	320	Skyreach Gym - Entrance
+331	330	Skyreach Gym - Puzzle Room 1
+332	330	Skyreach Gym - Puzzle Room 2
+333	330	Skyreach Gym - Warden Arena
+340	0	Lucent - Athenaeum Quarter
+341	340	Lucent Pokémon Center
+342	340	Lucent Mart
+343	340	Lucent - Tribunal Ward
+344	340	Lucent Athenaeum - Great Reading Hall
+345	344	Lucent Athenaeum - Sealed Stacks
+346	340	The Speculum - Mirror City
+347	346	Palace of Glass - Gate of Veils
+348	347	Palace of Glass - Hall of Mirrors
+349	348	Palace of Glass - Veiled Throne
+350	340	Lucent Gym - Entrance
+351	350	Lucent Gym - Puzzle Room 1
+352	350	Lucent Gym - Puzzle Room 2
+353	350	Lucent Gym - Puzzle Room 3
+354	350	Lucent Gym - Warden Arena
+355	347	Palace of Glass - Undercroft of Echoes
+360	0	Cragholm
+361	360	Cragholm Pokémon Center
+362	360	Cragholm Mart
+363	360	Cragholm - Lift Galleries
+370	360	Cragholm Gym - Lamp Room
+371	370	Cragholm Gym - Prism Gallery
+372	370	Cragholm Gym - Quarry
+373	370	Cragholm Gym - Warden Arena
+374	370	Cragholm Gym - Bastian's Seam
 520	0	The Ferrymen's Mile
 521	0	Windfall Row
 522	521	The Glassed Orchard

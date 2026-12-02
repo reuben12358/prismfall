@@ -89,6 +89,7 @@ module PrismfallMaps
     232 => { :bgm => "Gym - Warden Hall", :bgs => "Drip - Nadir", :bgs_volume => 55 },   # Mirefen Gym - Puzzle Room 2
     233 => { :bgm => "Gym - Warden Hall", :bgs => "Drip - Nadir", :bgs_volume => 55 },   # Mirefen Gym - Warden Arena
     240 => { :bgm => "Town - Ashkaar", :bgs => "Lava - Ashkaar", :bgs_volume => 55 },   # Cindervault - Forge Terraces
+    241 => { :bgs => "" },   # Cindervault Pokémon Center
     243 => { :bgm => "Town - Ashkaar", :bgs => "Lava - Ashkaar", :bgs_volume => 55 },   # Cindervault - Caldera Gate
     244 => { :bgm => "Town - Ashkaar", :bgs => "" },   # Hearthguild Hall
     245 => { :bgm => "Town - Ashkaar", :bgs => "Lava - Ashkaar", :bgs_volume => 55 },   # Pyre Keep - Rampart
@@ -137,6 +138,51 @@ module PrismfallMaps
     306 => { :bgm => "Theme - Accord", :bgs => "" },   # Whalebone Keep - Mead Hall
     307 => { :bgm => "Theme - Accord", :bgs => "" },   # Whalebone Keep - Thane's Seat
     308 => { :bgm => "Dungeon - Ruins", :bgs => "Drip - Nadir", :bgs_volume => 45 },   # Whalebone Keep - Ice Vault
+    309 => { :bgm => "Town - Isenmar", :bgs => "Wind - Isenmar", :bgs_volume => 55, :rain => true },   # Rimeholt - Sinking Quarter
+    310 => { :bgm => "Gym - Warden Hall", :bgs => "Wind - Isenmar", :bgs_volume => 25 },   # Rimeholt Gym - Entrance
+    311 => { :bgm => "Gym - Warden Hall", :bgs => "Wind - Isenmar", :bgs_volume => 25 },   # Rimeholt Gym - Puzzle Room 1
+    312 => { :bgm => "Gym - Warden Hall", :bgs => "Wind - Isenmar", :bgs_volume => 25 },   # Rimeholt Gym - Puzzle Room 2
+    313 => { :bgm => "Gym - Warden Hall", :bgs => "Wind - Isenmar", :bgs_volume => 30 },   # Rimeholt Gym - Warden Arena
+    314 => { :bgm => "Town - Isenmar", :bgs => "Saltmere Harbor", :bgs_volume => 55, :rain => true },   # Rimeholt - Net Row
+    315 => { :bgm => "Gym - Warden Hall", :bgs => "Drip - Nadir", :bgs_volume => 35 },   # Rimeholt Gym - The Sounding
+    316 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 50 },   # Rimeholt Gym - Under-Ice Grotto
+    318 => { :bgm => "Dungeon - Deep", :bgs => "Drip - Nadir", :bgs_volume => 55 },   # Whalebone Keep - Ice Vault Depths
+    320 => { :bgm => "Town - Zenith", :bgs => "Wind - Isenmar", :bgs_volume => 60, :rain => true },   # Skyreach - Mast Ward
+    321 => { :bgs => "" },   # Skyreach Pokémon Center
+    322 => { :bgs => "" },   # Skyreach Mart
+    323 => { :bgm => "Town - Zenith", :bgs => "Wind - Isenmar", :bgs_volume => 65, :rain => true },   # Skyreach - Lower Gantries
+    324 => { :bgm => "Town - Zenith", :bgs => "Wind - Isenmar", :bgs_volume => 70, :rain => true },   # Skyreach - Skybridge Ward
+    325 => { :bgm => "Town - Zenith", :bgs => "" },   # Gale Post Hall
+    326 => { :bgm => "Town - Nadir", :bgs => "Wind - Isenmar", :bgs_volume => 55, :rain => true },   # Skyreach - Smugglers' Gantry
+    330 => { :bgm => "Gym - Warden Hall", :bgs => "Wind - Isenmar", :bgs_volume => 45 },   # Skyreach Gym - Entrance
+    331 => { :bgm => "Gym - Warden Hall", :bgs => "Wind - Isenmar", :bgs_volume => 50 },   # Skyreach Gym - Puzzle Room 1
+    332 => { :bgm => "Gym - Warden Hall", :bgs => "Wind - Isenmar", :bgs_volume => 55 },   # Skyreach Gym - Puzzle Room 2
+    333 => { :bgm => "Gym - Warden Hall", :bgs => "Wind - Isenmar", :bgs_volume => 65 },   # Skyreach Gym - Warden Arena
+    340 => { :bgm => "Town - Antumbra", :bgs => "" },   # Lucent - Athenaeum Quarter
+    341 => { :bgs => "" },   # Lucent Pokémon Center
+    342 => { :bgs => "" },   # Lucent Mart
+    343 => { :bgm => "Town - Antumbra", :bgs => "" },   # Lucent - Tribunal Ward
+    344 => { :bgm => "Town - Antumbra", :bgs => "" },   # Lucent Athenaeum - Great Reading Hall
+    345 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Lucent Athenaeum - Sealed Stacks
+    346 => { :bgm => "Route - Antumbra", :bgs => "Wind - Isenmar", :bgs_volume => 40, :rain => true },   # The Speculum - Mirror City
+    347 => { :bgm => "Route - Antumbra", :bgs => "Wind - Isenmar", :bgs_volume => 45, :rain => true },   # Palace of Glass - Gate of Veils
+    348 => { :bgm => "Dungeon - Manor", :bgs => "Glassfall Bleed", :bgs_volume => 25 },   # Palace of Glass - Hall of Mirrors
+    349 => { :bgm => "Theme - Accord", :bgs => "Glassfall Bleed", :bgs_volume => 20 },   # Palace of Glass - Veiled Throne
+    350 => { :bgm => "Gym - Warden Hall", :bgs => "Glassfall Bleed", :bgs_volume => 20 },   # Lucent Gym - Entrance
+    351 => { :bgm => "Gym - Warden Hall", :bgs => "Glassfall Bleed", :bgs_volume => 25 },   # Lucent Gym - Puzzle Room 1
+    352 => { :bgm => "Gym - Warden Hall", :bgs => "Glassfall Bleed", :bgs_volume => 30 },   # Lucent Gym - Puzzle Room 2
+    353 => { :bgm => "Mood - Mystery", :bgs => "" },   # Lucent Gym - Puzzle Room 3
+    354 => { :bgm => "Gym - Warden Hall", :bgs => "Glassfall Bleed", :bgs_volume => 30 },   # Lucent Gym - Warden Arena
+    355 => { :bgm => "Dungeon - Ruins", :bgs => "Drip - Nadir", :bgs_volume => 55 },   # Palace of Glass - Undercroft of Echoes
+    360 => { :bgm => "Town - Ossaria", :bgs => "" },   # Cragholm
+    361 => { :bgs => "" },   # Cragholm Pokémon Center
+    362 => { :bgs => "" },   # Cragholm Mart
+    363 => { :bgm => "Cave - Deep", :bgs => "" },   # Cragholm - Lift Galleries
+    370 => { :bgm => "Gym", :bgs => "" },   # Cragholm Gym - Lamp Room
+    371 => { :bgm => "Gym", :bgs => "" },   # Cragholm Gym - Prism Gallery
+    372 => { :bgm => "Gym", :bgs => "" },   # Cragholm Gym - Quarry
+    373 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Cragholm Gym - Warden Arena
+    374 => { :bgm => "Mood - Mystery", :bgs => "" },   # Cragholm Gym - Bastian's Seam
     520 => { :bgm => "Route - Elowen", :bgs => "Saltmere Harbor", :bgs_volume => 60, :rain => true },   # The Ferrymen's Mile
     521 => { :bgm => "Route - Elowen", :bgs => "" },   # Windfall Row
     522 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 70, :rain => true },   # The Glassed Orchard
