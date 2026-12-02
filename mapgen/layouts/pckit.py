@@ -627,6 +627,31 @@ THEMES = {
         'tone': [-10, -8, 4, 2],
         'default_npcs': [],
     },
+    'gravenmoor': {
+        'label': 'Gothic Candlelit Sanctuary',
+        'wall_kind': 'tectonic',
+        'wall_base': 1192,          # Dark gothic slate-granite stone-brick masonry
+        'floor_center': ALPINE_SLATE,
+        'floor_wings': DARK_CHARCOAL_STONE,
+        'floor_vestibule': DARK_CHARCOAL_STONE,
+        'runner_rug': HOTEL_CRIMSON_RUG,
+        'lounge_rug': SILVER_DIAMOND_CARPET,
+        'counter': 'navy',
+        'window': GOTHIC_LANCET_WIN,
+        'banner_l': PILASTER_STONE_L,
+        'banner_r': PILASTER_STONE_R,
+        'pilaster_l': PILASTER_STONE_L,
+        'pilaster_r': PILASTER_STONE_R,
+        'wall_clock': WALL_CLOCK_DARK,
+        'wall_art': GOTHIC_PORTRAIT,
+        'sofa': SOFA_BLK,
+        'hearth': STOVE_KETTLE,
+        'lamp': GOTHIC_LANTERN,
+        'plant': 'fern',
+        'foyer_stool': 4077,
+        'tone': [-10, -12, 8, 12],
+        'default_npcs': [],
+    },
     'verdance': {
         'label': 'Botanical Glasshouse Conservatory',
         'wall_kind': 'tectonic',
@@ -1143,6 +1168,14 @@ def pc_anchors(size='capital', layout='antumbra_marble', variant=None):
             nx=5, ny=4, pc=(10, 3), screen=(12, 2), town_map=(15, 2),
             rest_bench=((3, 11), (4, 11)), board=(14, 12),
             npc_spots=((2, 9), (15, 9), (12, 6)),
+        )
+
+    # --- 7B. Gothic Candlelit Sanctuary (381 Gravenmoor, Town 21x16) ---
+    if layout == 'gothic_sanctuary':
+        return _with_nurse(
+            nx=10, ny=4, pc=(15, 3), screen=(17, 2), town_map=(18, 2),
+            rest_bench=((2, 9), (3, 9)), board=(15, 12),
+            npc_spots=((5, 10), (15, 9), (7, 11)),
         )
 
     # --- 8. Mining Guild Sanctuary (261 Ironreach & 361 Cragholm, Capital 25x18) ---
@@ -1831,6 +1864,70 @@ def _decorate_apothecary_marsh(L, floor, ts, anc, cfg, counter_cells, shadow_cas
     L[1, vy, cx + 2] = 4077
 
 
+def _decorate_gothic_sanctuary(L, floor, ts, anc, cfg, counter_cells, shadow_casters, hearth_override=None):
+    """381 Gravenmoor — Bespoke Gothic Candlelit Sanctuary (21x16).
+    Dark slate-granite vaulted walls, tall gothic lancet windows & portraits, center-north
+    Antumbra deep-navy & silver sanctuary desk flanked by gothic lanterns, West Mourner's Hearth,
+    Grandfather Clock & dark-leather rest alcove, East Candlelit Vigil Library & Wardens' Circular!
+    """
+    cx = anc['cx']
+    fy0, fy1 = anc['floor_y']
+    vy, ey = anc['vestibule_y'], anc['exit_y']
+    c_x0, c_x1 = anc['counter_xs']
+
+    # Cool alpine-slate central nave + dark charcoal side wings & vestibule
+    _put_9slice(L, DARK_CHARCOAL_STONE, 1, fy0, 6, fy1, z=0, mask=floor)
+    _put_9slice(L, DARK_CHARCOAL_STONE, 14, fy0, 19, fy1, z=0, mask=floor)
+    _put_9slice(L, ALPINE_SLATE, 7, fy0, 13, fy1, z=0, mask=floor)
+    _put_9slice(L, DARK_CHARCOAL_STONE, cx - 2, vy, cx + 2, vy, z=0, mask=floor)
+    _put_9slice(L, DARK_CHARCOAL_STONE, cx - 1, ey, cx + 1, ey, z=0, mask=floor)
+
+    # Harmonized crimson velvet center runner + Antumbra silver-slate diamond wing rugs (ZERO yellow stickers!)
+    _put_rug(L, HOTEL_CRIMSON_RUG, cx - 1, 8, cx + 1, ey, z=1, mask=floor)
+    _put_rug(L, SILVER_DIAMOND_CARPET, 2, 8, 6, 12, z=1, mask=floor)
+    _put_rug(L, SILVER_DIAMOND_CARPET, 15, 9, 18, 12, z=1, mask=floor)
+
+    # Vaulted gothic stone-brick back wall: lancet windows, portrait, pilasters, clock, PC, monitor, town map!
+    _put_grid_force(L, GOTHIC_LANCET_WIN, 2, 1, z_rows=(1, 1))
+    _put_grid_force(L, GOTHIC_PORTRAIT, 3, 1, z_rows=(1, 1))
+    _put_grid_force(L, GOTHIC_LANCET_WIN, 5, 1, z_rows=(1, 1))
+    _put_grid_force(L, PILASTER_STONE_L, c_x0 - 1, 1, z_rows=(1, 1))
+    _put_grid_force(L, GOTHIC_LANCET_WIN, 12, 1, z_rows=(1, 1))
+    _put_grid_force(L, PILASTER_STONE_R, c_x1 + 1, 1, z_rows=(1, 1))
+    _place_wall_media(L, anc, cfg)
+
+    # Center-North Spotless Antumbra Navy-Silver Healing Sanctuary (x=7..13, y=5) flanked by Gothic Lanterns!
+    _paint_healing_sanctuary(L, ts, anc, 'navy', counter_cells, shadow_casters, plant_key='fern')
+    _put_pair_prop(L, GOTHIC_LANTERN, 6, 5)
+    _put_pair_prop(L, GOTHIC_LANTERN, 14, 5)
+
+    # West Wing: Warm Mourner's Hearth Stove, Tall Grandfather Clock, Dark-Leather Rest Sofa & Candle Tea Table!
+    _put_pair_prop(L, hearth_override or STOVE_KETTLE, 1, 5)
+    _put_grid_force(L, GRANDFATHER_CLOCK, 4, 3, z_rows=(2, 2, 1))
+    _put_pair_prop(L, PLANTS['fern'], 1, 7)
+    _put_pair_prop(L, GOTHIC_LANTERN, 1, 10)
+    rb0 = anc['rest_bench'][0]
+    _fill_rug_under(L, SILVER_DIAMOND_CARPET[1][1], 2, 8, 3, 2)
+    _put_sofa_solid(L, ts, SOFA_BLK, rb0[0], rb0[1])
+    _put_coffee_table(L, 2, 11, rug_fill_tile=SILVER_DIAMOND_CARPET[1][1], props=[(0, 0, 3428), (1, 0, 4528)])
+    shadow_casters.extend([('top', x, rb0[1] + 1) for x in (2, 3, 4)])
+
+    # East Wing: Candlelit Vigil Archive (Mahogany Bookcase, Scholar Desk, Lanterns, Wardens' Circular Easel!)
+    _put_grid_force(L, MAHOGANY_BOOKCASE, 17, 6, z_rows=(2, 2, 1))
+    _fill_rug_under(L, SILVER_DIAMOND_CARPET[1][1], 17, 10, 2, 2)
+    _put_grid_force(L, SCHOLAR_DESK_A, 17, 10, z_rows=(1, 1))
+    _ensure_solid_cells(L, ts, [(17, 11), (18, 11)])
+    _put_pair_prop(L, GOTHIC_LANTERN, 19, 10)
+    _put_pair_prop(L, PLANTS['fern'], 19, 12)
+    _put_pair_prop(L, GOTHIC_LANTERN, 14, 12)
+    shadow_casters.extend([('top', x, 9) for x in (17, 18, 19)])
+
+    bx, by = anc['board']
+    _put_tf(L, 'easel1', bx, by - 1)
+    L[1, vy, cx - 2] = 4077
+    L[1, vy, cx + 2] = 4077
+
+
 def _decorate_mining_guild(L, floor, ts, anc, cfg, counter_cells, shadow_casters, variant='ironreach', hearth_override=None):
     """261 Ironreach (NW Mahogany Guild Desk, Steel Lockers, Assay Workbench & Ore Bins)
     & 361 Cragholm (Center Recessed Quarry-Slate Apse, Crystal-Seam Ore Gallery & Lamp-Runners' Lanterns)!
@@ -2395,6 +2492,7 @@ DEFAULT_LAYOUT_FOR_THEME = {
     'cindervault': 'volcanic_forge',
     'cogsworth': 'mining_guild',
     'underveil': 'apothecary_marsh',
+    'gravenmoor': 'gothic_sanctuary',
     'verdance': 'conservatory',
 }
 
@@ -2464,6 +2562,8 @@ def build_grand_pc(
         chamfers = ((1, 15, 3, 15), (21, 15, 23, 15))
     elif layout == 'apothecary_marsh':
         chamfers = ((1, 13, 1, 13), (19, 13, 19, 13))
+    elif layout == 'gothic_sanctuary':
+        chamfers = ((1, 13, 1, 13), (19, 13, 19, 13))
     elif layout == 'mining_guild' and variant == 'ironreach':
         chamfers = ((22, 15, 23, 15),)
     elif layout == 'conservatory':
@@ -2492,6 +2592,8 @@ def build_grand_pc(
         _decorate_volcanic_forge(L, floor, ts34, anc, cfg, counter_cells, shadow_casters, hearth_override=hearth_override)
     elif layout == 'apothecary_marsh':
         _decorate_apothecary_marsh(L, floor, ts34, anc, cfg, counter_cells, shadow_casters, hearth_override=hearth_override)
+    elif layout == 'gothic_sanctuary':
+        _decorate_gothic_sanctuary(L, floor, ts34, anc, cfg, counter_cells, shadow_casters, hearth_override=hearth_override)
     elif layout == 'mining_guild':
         _decorate_mining_guild(L, floor, ts34, anc, cfg, counter_cells, shadow_casters, variant=variant or 'ironreach', hearth_override=hearth_override)
     elif layout == 'zenith_modern':
@@ -2683,6 +2785,7 @@ if __name__ == '__main__':
         ('duneholt', 'town', 'desert_oasis', None, False),
         ('cindervault', 'capital', 'volcanic_forge', None, False),
         ('underveil', 'town', 'apothecary_marsh', None, False),
+        ('gravenmoor', 'town', 'gothic_sanctuary', None, False),
         ('cogsworth', 'capital', 'mining_guild', 'ironreach', False),
         ('cogsworth', 'capital', 'mining_guild', 'cragholm', False),
         ('zenith', 'capital', 'zenith_modern', None, False),
