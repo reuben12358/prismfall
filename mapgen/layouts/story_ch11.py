@@ -39,7 +39,9 @@ TAG = 'ch11'
 STEP = 'CH11_STEP'
 SE.NAMES.update({'ANJA': 'Anja', 'EIRIK': 'Eirik', 'JUNO': 'Juno', 'VOSS': 'Voss', 'VALEN': 'Valen'})
 FILES = {300: '300_rimeholt_thanes_harbour.yaml', 301: '301_rimeholt_pc.yaml', 303: '303_rimeholt_icewall_gate.yaml',
-         304: '304_rimeholt_sled_market.yaml', 306: '306_whalebone_keep_mead_hall.yaml', 307: '307_whalebone_keep_thanes_seat.yaml'}
+         304: '304_rimeholt_sled_market.yaml', 306: '306_whalebone_keep_mead_hall.yaml', 307: '307_whalebone_keep_thanes_seat.yaml',
+         309: '309_rimeholt_sinking_quarter.yaml', 311: '311_rimeholt_gym_ice_hall.yaml', 312: '312_rimeholt_gym_crackwalk.yaml',
+         313: '313_rimeholt_gym_warden_arena.yaml', 314: '314_rimeholt_net_row.yaml', 315: '315_rimeholt_gym_the_sounding.yaml'}
 OFFICER, HIRD = 'trainer_MERIDIAN_DIRECTORATE', 'trainer_ISENMAR_HIRDMAN'
 KIDS = ['NPC 02', 'NPC 05', 'NPC 08', 'NPC 26', 'NPC 02', 'NPC 05']
 EST = 'pf_flag(:JUNO_ESTRANGED)'
@@ -194,32 +196,43 @@ def townsfolk_300():
 # ============================================================================================ 301 "Red and Climbing" (V132 4, night)
 COMPANION = 'Companion (night)'
 RED_AND_CLIMBING = [
-    S('pfm_fade_out(20)'), {'heal': True},                                       # you sleep at the Center
-    MV('player', to(3, 3, 'turn_down')),
+    S('pfm_fade_out(20)'), {'heal': True},                                       # you sleep at the Center, on the guest bench
+    MV('player', to(3, 12, 'turn_up')),
     {'wait': 40}, night(0), S('pfm_fade_in(30)'), night(10),
     # night; the Center's window rattles; somewhere a dog is barking and won't stop
     S('pbSEPlay("Anim/Wind1", 60, 70)\npfm_shake(1, 20, 6)'), {'wait': 16},
     S('3.times { pbSEPlay("Cries/HOUNDOUR", 50, 120) rescue nil; pbWait(0.6) }'), {'wait': 10},
     IF(EST, [
         # it's Anja at the door instead, coat over her nightshirt, pipe in her teeth, not lit
-        MV(COMPANION, show('ANJA', 8) + to(7, 9, 'turn_up') + ['through_on', 'up', 'up', 'up', 'left', 'left', 'left', 'up', 'up', 'up', 'turn_left']),
+        MV(COMPANION, show('ANJA', 8) + to(12, 15, 'turn_up') + ['through_on', 'up', 'up', 'up'] + ['left'] * 8 + ['turn_left']),
         MV('player', ['turn_down']),
         P('ANJA', 'neutral', "Up. Boots. Now. Something's wrong with my towers and I want somebody who can walk on bad ice.", '', COMPANION)],
-       [MV(COMPANION, show('JUNO', 8) + to(4, 3, 'turn_left')),
+       [MV(COMPANION, show('JUNO', 8) + to(4, 12, 'turn_left')),
         # Juno is shaking your shoulder, in her coat and nightdress, her wreath crooked
         MV(COMPANION, [{'jump': [0, 0]}, {'jump': [0, 0]}]), MV('player', ['turn_down']),
         P('JUNO', 'panic', "\\PN. \\PN, get up.", 'exclaim', COMPANION),
         N('Juno', "The lamps on the towers. They've gone from red to white. Is that— is white normal? Nobody's out there. Why is nobody out there?")]),
-    {'selfswitch': ['A', True]}, S('pfm_set(:ch11_night, true)'),
+    S('pfm_set(:ch11_night, true)'),
     S('Prismfall.checkpoint'),
     # fade; the harbour at night; the ice is wet, your boots splash where yesterday they rang
     S('pfm_fade_out(24)'),
     {'transfer': {'map': 300, 'x': 28, 'y': 29, 'dir': 'up'}}]
 
 def events_301():
-    return [at(ev('Red and Climbing', page([]), page(RED_AND_CLIMBING, cond=V(4), trigger='autorun'),
-                  page([], cond={'self': 'A'}), page([], cond=V(5))), 0, 0),
-            walk_on(COMPANION, 0, 1)]
+    return [walk_on(COMPANION, 0, 1)]
+
+# "Red and Climbing" plays when you lie down on the Center's guest bench (Gemini's "Guest Rest Bench", the PC
+# redesign of 2026-12) after Gym 10 and before the Thaw: the script's "autorun on sleeping at 301 with V132 == 4".
+def bench_pages(spec_events, name):
+    e = next(e for e in spec_events if e.get('name') == name)
+    own = {k: v for k, v in e['pages'][0].items() if k != 'story'}
+    sleep = page([IF('pfm_get(:ch11_night) || $game_switches[@@CH11_THAW]', own['commands'],
+                     [{'choices': ['Rest here tonight.', 'Not yet.'], 'cancel': 2,
+                       'branches': [RED_AND_CLIMBING, []]}])])
+    return [dict(copy.deepcopy(own)), dict(sleep, cond=V(4)), dict(copy.deepcopy(own), cond=V(5))]
+
+# the Center's screen on the third day
+SCREEN_301 = {'Accord Broadcast Screen': [page(["◆ ISENMAR AND ASHKAAR AT WAR ◆"], cond=V(8))]}
 
 # 301's Circular: Marisol's post and Rook's (Gemini's clerk, the script's words); Valen's reply if the PC let Juno send
 # :warn_both from Frostfang; Wenlow's letter after the court (S174, the hook of "The Doctor's Cell").
@@ -285,7 +298,10 @@ CONSOLE = [
     S('pbSEPlay("Anim/Ice8", 70, 40)'), {'wait': 50},
     MV('player', ['turn_down']), MV(COMPANION, ['turn_down']),
     S('pfm_set(:ch11_night, :horn)'),
-    {'selfswitch': ['B', True]}]
+    {'selfswitch': ['B', True]},
+    # off the tower platform toward the lower town (309: "the ice goes")
+    S('pfm_fade_out(16)'),
+    {'transfer': {'map': 309, 'x': 37, 'y': 16, 'dir': 'left'}}]
 
 # --- "Securing the Lattice" (the partner battle) and "It's Proof" (GO_THIN_ICE): back on the platform stair once the ice
 # has gone on 309 (S128 CH11_THAW, V107 = 1 set there)
@@ -364,7 +380,10 @@ LATTICE = [
          N('Tage', "You keep it. They'll search me. They won't search a guest."),
          ITEM('TOWERCACHE', 1, 'Tower Cache')]], cancel=0),
     MV(OFF_A, [{'opacity': 0}], wait=False), MV(OFF_B, [{'opacity': 0}], wait=False),
-    {'selfswitch': ['A', True]}]
+    {'selfswitch': ['A', True]},
+    # the platform shakes; back down to the harbour edge on 309 ("The Lake Breathes")
+    S('pfm_fade_out(20)'),
+    {'transfer': {'map': 309, 'x': 21, 'y': 16, 'dir': 'down'}}]
 
 # --- the tower-four platform and Kyogre: once 309's sprint (the puzzle engineer's) has set pfm :ch11_sprint and walked
 # the player onto the platform. Kyogre's eye and the breathing are 309's (:CH11_RETHINK); this is the ladder and the boss.
@@ -401,10 +420,10 @@ PLATFORM = [
             "FIELD NOTES: \"It went back down. I don't think I won. I think it decided I wasn't worth staying up for.\""]),
         SW('CH11_KYOGRE_DONE'), {'var': [STEP, 6]},
         S('pfm_set(:ch11_night, nil)'),
-        S('pfm_fade_out(40)'),                                                       # to dawn (314's scene, unbuilt)
+        S('pfm_fade_out(40)'),                                                       # to dawn on Net Row (314)
         *[MV(n, [{'opacity': 0}], wait=False) for n in (COMPANION, 'Anja (ladder)', 'Platform child 1', 'Platform child 2')],
         {'selfswitch': ['B', True]},
-        S('pfm_fade_in(40)')],
+        {'transfer': {'map': 314, 'x': 8, 'y': 14, 'dir': 'left'}}],
        [{'exit': True}])]                                                             # LOSE: whiteout; restarts here
 
 
@@ -646,6 +665,223 @@ def events_307():
            [actor(n, x, y, s, d, [], V(6), V(7)) for n, x, y, s, d in folk]
 
 
+# ============================================================================================ 309 the Sinking Quarter
+# Gemini's 309 (layouts/rimeholt_districts.py, Batch 3I): the bell square (21, 14), the two towers on their piles
+# (13, 12-15) and (29, 14-17), the black open water between them (x 11-30, rows 18-24) with two plank crossings, the
+# lower town south. The Thaw night plays here as the script has it; Kyogre's eye is a map event (016_Movies.rb
+# :CH11_RETHINK, canon 309, is not wired to any map: one scene per beat).
+LAMPS = ['Lamp-bearer %d' % i for i in range(1, 5)]
+GREYS = ['Meridian grey %d' % i for i in (1, 2)]
+EYE = 'The eye'
+THE_ICE_GOES = [
+    MV('player', to(37, 16, 'turn_left')),
+    IF(EST, [MV(COMPANION, show('ANJA', 4) + to(38, 16, 'turn_left'))], [MV(COMPANION, show('JUNO', 4) + to(38, 16, 'turn_left'))]),
+    night(0), S('pfm_fade_in(0)'), night(20),
+    # the lower town all lit up now, people coming out of every door with lamps
+    *[MV(n, ['wait %d' % (i * 8)] + show(sp, 2) + [{'script': 'moveto(%d, %d)' % (x, y)}, 'through_on', d1, d1, 'turn_up'], wait=False)
+      for i, (n, sp, x, y, d1) in enumerate(zip(LAMPS, ('NPC 11', 'NPC 17', 'NPC 03', 'NPC 21'),
+                                                 (8, 20, 33, 6), (16, 15, 24, 25), ('right', 'down', 'up', 'right')))],
+    S('pfm_tone(-70, -64, -30, 50, 16)'), {'wait': 40},
+    # the ice cracks: not like a window; like a page tearing, a long black line from the second tower's feet out to
+    # the far end of Net Row, and the far side tilts the way a table tilts when one leg goes
+    S('pbSEPlay("Mirror Crack", 90, 50)\npfm_shake(2, 4, 30)'), {'wait': 24},
+    S('pbSEPlay("Mining collapse", 100, 40)\npfm_shake(5, 6, 40)'), {'wait': 20},     # the world's biggest door, opening
+    MV(LAMPS[2], ['through_on', 'down', {'opacity': 160}, 'down', {'opacity': 0}], wait=False),   # the lamps on that side slide
+    MV(LAMPS[3], ['wait 10', 'through_on', 'left', {'opacity': 160}, 'down', {'opacity': 0}], wait=False),
+    S('pbSEPlay("Crowd gasp", 90, 80)'),
+    S('6.times { |i| pbSEPlay("Anim/HealBell", 90, (i.even? ? 60 : 55)); pbWait(0.35) }'),    # the harbour bell, over and over
+    # across the black line, figures in Meridian grey running the other way, toward the towers, with crates
+    *[MV(n, ['wait %d' % (i * 10)] + show(OFFICER, 6) + [{'script': 'moveto(%d, 19)' % (24 + i)}, 'through_on', {'speed': 5},
+                                                          'right', 'right', 'up', 'up', 'right', {'opacity': 0}], wait=False)
+      for i, n in enumerate(GREYS)],
+    {'wait': 40},
+    say_c("They're— they're not helping.", None, 'shocked'),
+    IF('!' + EST, [N('Juno', "Why aren't they helping?")]),
+    SW('CH11_THAW'), {'var': ['RIMEHOLT_STATE', 1]},
+    # back up to the tower stair (300), where the officers have the handcart
+    S('pfm_fade_out(16)'),
+    {'transfer': {'map': 300, 'x': 28, 'y': 27, 'dir': 'right'}}]
+
+BREATHES = [
+    MV('player', to(21, 16, 'turn_down')),
+    IF(EST, [MV(COMPANION, show('ANJA', 2) + to(20, 16, 'turn_down'))], [MV(COMPANION, show('JUNO', 2) + to(20, 16, 'turn_down'))]),
+    S('pfm_tone(-80, -72, -34, 50, 0)'), S('pfm_fade_in(0)'), S('pfm_tone(-80, -72, -34, 50, 16)'),
+    # the black line has stopped widening; for a moment everything is still; the bell has stopped
+    {'wait': 60},
+    # the whole harbour lifts, slowly, like a chest filling, slabs and lamps and people with it; then it lets out,
+    # down through the cracks, with a long sigh you feel in your teeth
+    S('pbSEPlay("Anim/Water5", 70, 40)\npfm_shake(1, 2, 40)'), {'wait': 40},
+    S('pbSEPlay("Anim/Wind8", 80, 45)\npfm_shake(2, 2, 30)'), {'wait': 40},
+    # in the black water beyond the second tower something opens: an eye, blue and gold, ridged with red light
+    MV(EYE, show('Followers/KYOGRE', 8) + [{'opacity': 0}, 'step_anime_on']),
+    S('pfm_appear("%s", 40)' % EYE), {'wait': 30},
+    S('pbSEPlay("Cries/KYOGRE", 70, 50) rescue nil'), {'wait': 30},
+    # it looks at the city, the towers, and you; under your collar the colourless scar goes cold, then warm
+    S('pbSEPlay("Anim/Saint7", 60, 60)\npfm_glow(40, 36, 20, 20, 20)'),
+    P('ANJA', 'panic', "That's not a Pokémon, that's WEATHER!"),            # from somewhere across the ice
+    N('Anja', "TOWERS! EVERYBODY TO THE TOWERS!"),
+    {'label': 'breathe'},
+    CH(["Fight it now.", "Get to the towers."], [
+        ["Anja said run. Fight it here, on the broken ice?",
+         CH(["Fight it.", "No."], [
+             [S('Prismfall::Bosses.wild_battle(:KYOGRE_WEATHER)'),
+              # it doesn't fight you; it rolls over like a sleeper turning in bed, the harbour turns with it, your slab
+              # stands up on its end, and the lamps go out
+              S('pbSEPlay("Anim/Water5", 100, 40)\npfm_shake(6, 4, 40)'), MV('player', [{'jump': [0, 0]}, {'opacity': 0}]),
+              S('pfm_fade_out(30)'), S('Prismfall.game_over(:GO_WEATHER)'), {'exit': True}],
+             [{'jump_label': 'breathe'}]], cancel=2)],
+        []], cancel=0),
+    S('pfm_vanish("%s", 30)' % EYE)]
+
+# The sprint (309 -> 300's fourth tower). The script's crack-run on Gym 10's rules (a puzzle-engineer layout) needs ice
+# tiles 309 doesn't have; until then it runs as a scripted dash with its three rescues: reaching one is a choice, every
+# one reached follows you up the ladder (pfm :ch11_rescued, for IS_SINKING_QUARTER), a missed one's slab goes under,
+# and there is no fail state. It ends by setting pfm :ch11_sprint and putting you on 300's tower-four platform.
+RESCUES = [('Net-mender and child', 'NPC 03', (15, 21), "Go for the net-mender and the child."),
+           ('Old man on a sled', 'NPC 10', (22, 23), "Go for the old man on the sled."),
+           ('Lapras calf', 'Followers/LAPRAS', (27, 20), "Go for the Lapras calf in the net.")]
+def rescue(name, sheet, xy, prompt):
+    return [MV(name, show(sheet, 8) + [{'script': 'moveto(%d, %d)' % xy}, 'step_anime_on']),
+            MV(name, ['wait 6', {'jump': [0, 0]}, 'wait 6', {'jump': [0, 0]}], wait=False),     # their slab is tilting
+            S('pbSEPlay("Mirror Crack", 70, 70)'),
+            CH([prompt, "Keep running."], [
+                [MV('player', ['through_on', {'speed': 5}, {'se': 'Anim/Ice1'}, 'wait 4', {'se': 'Anim/Ice1'}, 'through_off']),
+                 S('pfm_set(:ch11_rescued, (pfm_get(:ch11_rescued) || 0) + 1)'),
+                 MV(name, [{'opacity': 128}, 'wait 8', {'opacity': 0}])],                   # carried along to the platform
+                [S('pbSEPlay("Anim/Water5", 70, 60)'), S('pfm_vanish("%s", 30)' % name)]], cancel=2)]
+SPRINT = [
+    S('pfm_set(:ch11_rescued, 0)'),
+    MV(COMPANION, ['through_on', {'speed': 5}, 'right', 'right', 'right', {'opacity': 0}], wait=False),
+    MV('player', ['through_on', {'speed': 5}, 'down', 'down', {'se': 'Mirror Crack'}, 'right', {'se': 'Mirror Crack'}, 'through_off']),
+    *rescue(*RESCUES[0]),
+    MV('player', ['through_on', {'speed': 5}, 'right', {'se': 'Mirror Crack'}, 'right', {'se': 'Mirror Crack'}, 'right', 'through_off']),
+    *rescue(*RESCUES[1]),
+    MV('player', ['through_on', {'speed': 5}, 'right', {'se': 'Mirror Crack'}, 'right', {'se': 'Mirror Crack'}, 'right', 'through_off']),
+    *rescue(*RESCUES[2]),
+    MV('player', ['through_on', {'speed': 5}, 'right', {'se': 'Mirror Crack'}, 'right', {'se': 'Mirror Crack'}, 'right', 'through_off']),
+    S('pfm_set(:ch11_sprint, true)'),
+    {'selfswitch': ['A', True]},
+    S('pfm_fade_out(12)'),
+    {'transfer': {'map': 300, 'x': 39, 'y': 34, 'dir': 'up'}}]
+
+def events_309():
+    horn = page([IF('pfm_get(:ch11_night) == :horn', [{'selfswitch': ['A', True]}], [{'wait': 30}])], trigger='parallel', through=True)
+    return [at(ev('The Ice Goes', page([]), dict(horn, cond=V(4)), page(THE_ICE_GOES, cond={'self': 'A'}, trigger='autorun'),
+                  page([], cond={'switch': 'CH11_THAW'})), 0, 0),
+            at(ev('The Lake Breathes', page([]), page(BREATHES + SPRINT, cond=V(5), trigger='autorun'),
+                  page([], cond={'self': 'A'}), page([], cond=V(6))), 1, 0),
+            walk_on(COMPANION, 2, 0), walk_on(EYE, 21, 21),
+            *[walk_on(n, 3 + i, 0) for i, n in enumerate(LAMPS + GREYS)],
+            *[walk_on(r[0], 10 + i, 0) for i, r in enumerate(RESCUES)]]
+
+# Alexandra (CAMEOS #5, "Crystal Sleep") is in the Sinking Quarter from the morning after the court (side content
+# opens at CH11_STEP 7); Gemini's pre-Thaw page is taken off, its post-Thaw lines kept.
+def alexandra_pages(spec_events):
+    e = next(e for e in spec_events if e.get('name') == 'Alexandra')
+    own = {k: v for k, v in next(pg for pg in e['pages'] if pg.get('graphic')).items() if k not in ('story', 'cond')}
+    return [page([]), dict(copy.deepcopy(own), cond=V(7))]
+
+
+# ============================================================================================ 314 Net Row: dawn (V132 6)
+ANJA_ROOF, JUNO_BABY = 'Anja (roof)', 'Juno (baby)'
+HEATERS = [
+    S('$game_screen.weather(:Rain, 5, 0) rescue nil'),
+    MV('player', to(8, 14, 'turn_left')),
+    IF(EST, [MV(JUNO_BABY, show('JUNO', 4) + to(5, 17, 'turn_left'))], [MV(JUNO_BABY, show('JUNO', 4) + to(7, 15, 'turn_left'))]),
+    MV(ANJA_ROOF, show('ANJA', 6) + to(2, 13, 'turn_right')),
+    S('pfm_tone(-30, -30, -10, 60, 0)'), S('pfm_fade_in(30)'),
+    # dawn, if you can call it that; rain; the far end of Net Row ends in black water, roofs standing out of it like
+    # the backs of whales; boats out everywhere, pulling people off the roofs
+    {'wait': 50},
+    # Anja on the roof of a fishing hut that's half under, her coat open in the rain, watching her city
+    MV(ANJA_ROOF, ['turn_left', 'wait 40', 'turn_right']),
+    P('ANJA', 'sad', "I read the numbers.", '', ANJA_ROOF),
+    N('Anja', "Every month Meridian sent me the readings. Ice load. Draw."),
+    N('Anja', "Every month the ice got thinner and the draw got bigger and they sent me a letter that said \"within tolerance\", and I signed it."),
+    N('Anja', "I put my name under it."),
+    N('Anja', "I read them. I *read* them."),
+    N('Anja', "And I signed anyway, because the heaters were warm."),
+    {'wait': 30},                                                                  # rime melted out of her eyebrows
+    P('ANJA', 'neutral', "My brother's holding court at noon. In the Keep.", '', ANJA_ROOF),
+    N('Anja', "He'll want to know whose fault it was. Everyone will want to know whose fault it was."),
+    N('Anja', "You were on that platform. You saw Tage's console. You'll be asked."),
+    # beside you, Juno, wet through and shaking, with somebody's baby still in her arms
+    IF(EST, [MV(JUNO_BABY, ['turn_left', 'wait 20'])], [S('pfm_face("%s", :player)' % JUNO_BABY)]),
+    P('JUNO', 'sad', "That's what Uncle Rowan meant. Isn't it.", '', JUNO_BABY),
+    N('Juno', "The flowers. The heaters. It's all the same thing."),
+    P('JUNO', 'crying', "Everything's warm, and everything's growing, and nobody asks what it's drinking.", '', JUNO_BABY),
+    {'selfswitch': ['A', True]},
+    S('pfm_fade_out(30)'),
+    MV(ANJA_ROOF, [{'opacity': 0}], wait=False), MV(JUNO_BABY, [{'opacity': 0}]),
+    S('$game_screen.weather(:None, 0, 0) rescue nil'),
+    S('pfm_fade_in(30)')]
+
+def events_314():
+    return [at(ev('Because the Heaters Were Warm', page([]), page(HEATERS, cond=V(6), trigger='autorun'),
+                  page([], cond={'self': 'A'}), page([], cond=V(7))), 0, 0),
+            walk_on(ANJA_ROOF, 1, 0), walk_on(JUNO_BABY, 2, 0)]
+
+
+# ============================================================================================ Gym 10, the Lake Hall
+GYM10 = 'pfm_gym(:LEADER_ANJA)'                                                # [LEADER_ANJA,Anja] v0 / 100 / 200
+ANJA_W = 'Warden Anja Sorrel'
+# Her mid-battle lines (the lake's first crack, Mega Glalie, the Matriarch) are battle hooks:
+# plugins/Prismfall Field Effects/014_FieldEffects_WardenLines.rb.
+ANJA_WIN = [
+    # (LoseText, PBS: "The ice held for you. It doesn't hold for many.")
+    P('ANJA', 'neutral', "Here. The SOUNDING BADGE.", '', ANJA_W),
+    S('Prismfall.award_badge(%s)' % GYM10),
+    S('10.times { |i| pbSEPlay("Anim/HealBell", 65, 60 + i * 6); pbWait(0.2) }\npfm_flash(200, 230, 255, 10, 80)'),   # ten notes
+    N('Anja', "My family's line is a hundred fathoms of rope with a knot in it for every name the lake's ever learned."),
+    N('Anja', "You're the newest knot."),
+    S('pbReceiveItem(:TM13)'),
+    N('Anja', "One more thing, and I'll say it to you like I say it to the children."),
+    N('Anja', "When the lake breathes, you run. You don't look. You don't help. You run, to the towers, and you help from there."),
+    MV(ANJA_W, ['turn_left', 'wait 30']),                                       # quietly, not to the PC
+    P('ANJA', 'sad', "...The towers are the only thing out there with legs in the bedrock.", '', ANJA_W),
+    MV(ANJA_W, ['turn_down']),
+    IF('$game_variables[@@CH11_STEP] < 4', [{'var': [STEP, 4]}]),               # "V132 = 4" (never back down)
+    {'selfswitch': ['A', True]}]
+ANJA_PAGES = [
+    page([P('ANJA', 'neutral', "Ice remembers. Every crack. Every weight.", '', ANJA_W),
+          N('Anja', "You walk on my lake, it knows your name by spring."),
+          N('Anja', "Southerners think the ice is the enemy. It isn't."),
+          N('Anja', "The ice is the only reason we're standing up."),
+          N('Anja', "The water's the enemy. Always was."),
+          P('ANJA', 'smug', "Show me how heavy you are.", '', ANJA_W),
+          IF('Prismfall.gym_battle(%s, double: false)' % GYM10, ANJA_WIN)],     # LOSE: whiteout to the Pokemon Center
+         'ANJA', 'down'),
+    page([N('Anja', "When the lake breathes, you run.")], 'ANJA', 'down', cond={'self': 'A'})]
+
+# Liv, on the first fall (311 / 312, once across both rooms): the script's line, from where she stands
+LIV_FALL = [S('pfm_face("Apprentice Liv", :player)'),
+            N('Liv', "Gran says you get one go over each crack. She also says when the lake breathes you run. She says that about everything. She said it about my birthday."),
+            S('pfm_set(:g10_liv_fall, true)'), {'selfswitch': ['A', True]}]
+def liv_fall():
+    return at(ev('Liv (first fall)', page([]),
+                 page([IF('pfm_get(:g10_liv_fall)', [{'selfswitch': ['A', True]}], LIV_FALL)], cond={'var': ['G10_FALLS', 1]}, trigger='autorun'),
+                 page([], cond={'self': 'A'})), 1, 0)
+
+# Liv's tier-2 hint repeated the birthday line in other words: the beat is the fall scene above, so the hint keeps
+# only its hint.
+LIV_HINT_FIX = (" — Gran also says when the lake breathes you run. She says that about my birthday.", ".")
+def liv_pages(spec_events):
+    e = next(e for e in spec_events if e.get('name') == 'Apprentice Liv')
+    pages = []
+    for pg in e['pages']:
+        pg = copy.deepcopy({k: v for k, v in pg.items() if k != 'story'})
+        for c in pg.get('commands') or []:
+            if isinstance(c, dict) and 'script' in c: c['script'] = c['script'].replace(*LIV_HINT_FIX)
+        pages.append(pg)
+    return pages
+
+# 315's safety lines (mapgen/puzzles/lakehall.py found the west channel, x 4 rows 5-10, holds you with no fall and no
+# way to Liv once the blocks have moved): a coiled sled-rope pegged at each end, back to the room's start.
+ROPE = 20298                                                                    # Gemini's hb_rope (solid)
+def safety_line(name, x, y):
+    return at(ev(name, page([IF('pbConfirmMessage(_INTL("Haul yourself back to the start along Liv\'s safety line?"))',
+                                [S('PrismfallGym10.safety_line(10, 16) if defined?(PrismfallGym10)')])], tile=ROPE)), x, y)
+
 def main():
     import yaml
     def spec_events(mid):
@@ -664,6 +900,22 @@ def main():
                 raise SystemExit('story_ch11: no event %r on map %d' % (name, mid))
             print('map %d: %-32s %d changed' % (mid, name, n))
     print('map 304: stage %s' % sorted(SL.replace_lines(FILES[304], 304, STAGE_304, TAG).values()))
+    # 301: the guest bench is the night's bed; the Center's screen on the third day
+    s301 = spec_events(301)
+    for name in ('Guest Rest Bench', 'Guest Rest Bench East'):
+        print('map 301: %-32s %d changed' % (name, SL.set_pages(FILES[301], 301, name, bench_pages(s301, name), TAG)))
+    print('map 301: %d events (screen)' % SL.patch(FILES[301], 301, events_301(), SCREEN_301, TAG))
+    # 309 the Thaw night; Alexandra after the court
+    print('map 309: %d events' % SL.patch(FILES[309], 309, events_309(), None, TAG))
+    print('map 309: Alexandra %d changed' % SL.set_pages(FILES[309], 309, 'Alexandra', alexandra_pages(spec_events(309)), TAG))
+    # 314 dawn
+    print('map 314: %d events' % SL.patch(FILES[314], 314, events_314(), None, TAG))
+    # Gym 10: Anja's words and fight (313), Liv's first-fall line and her hint (311 / 312 / 315), 315's safety lines
+    print('map 313: %s %d changed' % (ANJA_W, SL.set_pages(FILES[313], 313, ANJA_W, ANJA_PAGES, TAG)))
+    for mid in (311, 312, 315):
+        evs = [liv_fall()] if mid in (311, 312) else [safety_line('Safety line (north)', 4, 4), safety_line('Safety line (south)', 4, 11)]
+        print('map %d: %d events' % (mid, SL.patch(FILES[mid], mid, evs, None, TAG)))
+        print('map %d: Apprentice Liv %d changed' % (mid, SL.set_pages(FILES[mid], mid, 'Apprentice Liv', liv_pages(spec_events(mid)), TAG)))
 
 
 if __name__ == '__main__':

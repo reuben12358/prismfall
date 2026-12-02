@@ -282,6 +282,7 @@ events:
         \ exit\") || picked == _INTL(\"Skip this room\")\n  $game_switches[351] = true\n  pbFadeOutIn do\n    $PokemonGlobal.ice_sliding = false if $PokemonGlobal\n\
         \    $game_player.walk_anime = true if $game_player\n    $game_player.moveto(18, 5)\n    $game_player.direction = 8\n    $game_player.straighten\n    $game_map.refresh\n\
         \  end\n  pbSEPlay(\"Anim/HealBell\", 85, 105)\n  pbMessage(_INTL(\"Liv: Straight across the cleared line — go show Gran what you're made of!\"))\nend"}
+    story: ch11
 - type: trainer
   name: Trainer(3)
   at: [10, 20]
@@ -310,3 +311,28 @@ events:
   at: [23, 19]
   post: false
   text: 'EAST DOOR: THE SOUNDING (MASTERY) — Anja''s optional 3-block deep-ice trial & family sounding-line.'
+- type: event
+  name: Liv (first fall)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: pfm_get(:g10_liv_fall)
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {script: 'pfm_face("Apprentice Liv", :player)'}
+      - 'Liv: Gran says you get one go over each crack. She also says when the lake breathes you run. She says that about everything. She said it about my birthday.'
+      - {script: 'pfm_set(:g10_liv_fall, true)'}
+      - selfswitch: [A, true]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [G10_FALLS, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  at: [1, 0]
+  story: ch11

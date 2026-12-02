@@ -109,3 +109,119 @@ events:
   at: [33, 10]
   item: STARPIECE
   hidden: true
+- type: event
+  name: Because the Heaters Were Warm
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: '$game_screen.weather(:Rain, 5, 0) rescue nil'}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(8, 14)'}
+        - turn_left
+        wait: true
+    - if: pf_flag(:JUNO_ESTRANGED)
+      then:
+      - move:
+          who: Juno (baby)
+          route:
+          - graphic: [JUNO, 0, 4, 0]
+          - {opacity: 255}
+          - {script: 'moveto(5, 17)'}
+          - turn_left
+          wait: true
+      else:
+      - move:
+          who: Juno (baby)
+          route:
+          - graphic: [JUNO, 0, 4, 0]
+          - {opacity: 255}
+          - {script: 'moveto(7, 15)'}
+          - turn_left
+          wait: true
+    - move:
+        who: Anja (roof)
+        route:
+        - graphic: [ANJA, 0, 6, 0]
+        - {opacity: 255}
+        - {script: 'moveto(2, 13)'}
+        - turn_right
+        wait: true
+    - {script: 'pfm_tone(-30, -30, -10, 60, 0)'}
+    - {script: pfm_fade_in(30)}
+    - {wait: 50}
+    - move:
+        who: Anja (roof)
+        route: [turn_left, wait 40, turn_right]
+        wait: true
+    - '\pf[ANJA,sad,,Anja (roof)]Anja: I read the numbers.'
+    - 'Anja: Every month Meridian sent me the readings. Ice load. Draw.'
+    - 'Anja: Every month the ice got thinner and the draw got bigger and they sent me a letter that said "within tolerance", and I signed it.'
+    - 'Anja: I put my name under it.'
+    - 'Anja: I read them. I *read* them.'
+    - 'Anja: And I signed anyway, because the heaters were warm.'
+    - {wait: 30}
+    - '\pf[ANJA,neutral,,Anja (roof)]Anja: My brother''s holding court at noon. In the Keep.'
+    - 'Anja: He''ll want to know whose fault it was. Everyone will want to know whose fault it was.'
+    - 'Anja: You were on that platform. You saw Tage''s console. You''ll be asked.'
+    - if: pf_flag(:JUNO_ESTRANGED)
+      then:
+      - move:
+          who: Juno (baby)
+          route: [turn_left, wait 20]
+          wait: true
+      else:
+      - {script: 'pfm_face("Juno (baby)", :player)'}
+    - '\pf[JUNO,sad,,Juno (baby)]Juno: That''s what Uncle Rowan meant. Isn''t it.'
+    - 'Juno: The flowers. The heaters. It''s all the same thing.'
+    - '\pf[JUNO,crying,,Juno (baby)]Juno: Everything''s warm, and everything''s growing, and nobody asks what it''s drinking.'
+    - selfswitch: [A, true]
+    - {script: pfm_fade_out(30)}
+    - move:
+        who: Anja (roof)
+        route:
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Juno (baby)
+        route:
+        - {opacity: 0}
+        wait: true
+    - {script: '$game_screen.weather(:None, 0, 0) rescue nil'}
+    - {script: pfm_fade_in(30)}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH11_STEP, 6]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 7]
+  at: [0, 0]
+  story: ch11
+- type: event
+  name: Anja (roof)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [1, 0]
+  story: ch11
+- type: event
+  name: Juno (baby)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [2, 0]
+  story: ch11

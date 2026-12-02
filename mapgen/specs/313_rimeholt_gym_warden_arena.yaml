@@ -51,27 +51,45 @@ events:
   name: Warden Anja Sorrel
   at: [10, 5]
   pages:
-  - graphic: {sprite: ANJA, dir: down}
+  - commands:
+    - '\pf[ANJA,neutral,,Warden Anja Sorrel]Anja: Ice remembers. Every crack. Every weight.'
+    - 'Anja: You walk on my lake, it knows your name by spring.'
+    - 'Anja: Southerners think the ice is the enemy. It isn''t.'
+    - 'Anja: The ice is the only reason we''re standing up.'
+    - 'Anja: The water''s the enemy. Always was.'
+    - '\pf[ANJA,smug,,Warden Anja Sorrel]Anja: Show me how heavy you are.'
+    - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_ANJA), double: false)'
+      then:
+      - '\pf[ANJA,neutral,,Warden Anja Sorrel]Anja: Here. The SOUNDING BADGE.'
+      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_ANJA))'}
+      - {script: '10.times { |i| pbSEPlay("Anim/HealBell", 65, 60 + i * 6); pbWait(0.2) }
+
+          pfm_flash(200, 230, 255, 10, 80)'}
+      - 'Anja: My family''s line is a hundred fathoms of rope with a knot in it for every name the lake''s ever learned.'
+      - 'Anja: You''re the newest knot.'
+      - {script: 'pbReceiveItem(:TM13)'}
+      - 'Anja: One more thing, and I''ll say it to you like I say it to the children.'
+      - 'Anja: When the lake breathes, you run. You don''t look. You don''t help. You run, to the towers, and you help from there.'
+      - move:
+          who: Warden Anja Sorrel
+          route: [turn_left, wait 30]
+          wait: true
+      - '\pf[ANJA,sad,,Warden Anja Sorrel]Anja: ...The towers are the only thing out there with legs in the bedrock.'
+      - move:
+          who: Warden Anja Sorrel
+          route: [turn_down]
+          wait: true
+      - if: $game_variables[@@CH11_STEP] < 4
+        then:
+        - var: [CH11_STEP, 4]
+      - selfswitch: [A, true]
     trigger: action
     move: fixed
-    commands:
-    - {script: "pbMessage(_INTL(\"Anja: Ice remembers. Every crack. Every weight.\"))\npbMessage(_INTL(\"Anja: You walk on my lake, it knows your name by spring.\"\
-        ))\npbMessage(_INTL(\"Anja: Southerners think the ice is the enemy. It isn't. The ice is the only reason we're standing up. The water's the enemy. Always\
-        \ was.\"))\npbMessage(_INTL(\"Anja: Show me how heavy you are.\"))\nif Prismfall.gym_battle(pfm_gym(:LEADER_ANJA), double: false)\n  pbMessage(_INTL(\"Anja:\
-        \ The ice held for you. It doesn't hold for many.\"))\n  pbMessage(_INTL(\"Anja: Here. The SOUNDING BADGE.\"))\n  Prismfall.award_badge(pfm_gym(:LEADER_ANJA))\n\
-        \  pbSEPlay(\"Anim/HealBell\", 95, 100)\n  pbMessage(_INTL(\"Ten notes ring out across the frozen court. Your badge case hums with a clear, deep resonance\
-        \ like wind over sea-ice.\"))\n  pbMessage(_INTL(\"Anja: My family's line is a hundred fathoms of rope with a knot in it for every name the lake's ever learned.\
-        \ You're the newest knot.\"))\n  pbReceiveItem(:TM13)\n  pbMessage(_INTL(\"Anja: TM13 — Ice Beam. Sharp, clean, and true. And with the Sounding Badge, Pokémon\
-        \ up to level 55 will heed your call.\"))\n  if $game_switches[352]\n    pbMessage(_INTL(\"Anja: ...And Liv told me you solved The Sounding and tied your\
-        \ name onto my grandfather's sounding-line. Not one challenger in ten finds that room, let alone crosses it.\"))\n  end\n  pbMessage(_INTL(\"Anja: One more\
-        \ thing, and I'll say it to you like I say it to the children.\"))\n  pbMessage(_INTL(\"Anja: When the lake breathes, you run. You don't look. You don't help.\
-        \ You run, to the towers, and you help from there.\"))\n  pbMessage(_INTL(\"Anja: ...The towers are the only thing out there with legs in the bedrock.\"))\n\
-        \  $game_variables[132] = 4 if $game_variables[132].to_i < 4\n  $game_self_switches[[313, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nend"}
-  - cond: {self: A}
     graphic: {sprite: ANJA, dir: down}
+    story: ch11
+  - commands: ['Anja: When the lake breathes, you run.']
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_switches[352]\n  pbMessage(_INTL(\"Anja: You crossed The Sounding and held your footing on my lake. Use the east pier shortcut whenever you're\
-        \ ready to head back to Thane's Harbour.\"))\nelse\n  pbMessage(_INTL(\"Anja: The Sounding Badge is yours. Take the east pier shortcut back to the Boathouse\
-        \ so you don't have to re-skate the halls — and remember what I told you about the towers.\"))\nend"}
+    graphic: {sprite: ANJA, dir: down}
+    cond: {self: A}
+    story: ch11

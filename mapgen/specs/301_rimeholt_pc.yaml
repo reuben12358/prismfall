@@ -2176,6 +2176,12 @@ events:
     commands:
     - {script: 'pbMessage(_INTL("ACCORD BROADCAST — Rimeholt Thane''s Harbour: Sled Market open under lantern-light. Pack warm gear before crossing the Mast Glacier
         toward Anchorhold."))'}
+  - commands: [◆ ISENMAR AND ASHKAAR AT WAR ◆]
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 8]
+    story: ch11
 - type: event
   name: Wardens Circular Board
   at: [15, 14]
@@ -2192,6 +2198,100 @@ events:
     commands:
     - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
         \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
+    story: ch11
+  - commands:
+    - if: pfm_get(:ch11_night) || $game_switches[@@CH11_THAW]
+      then:
+      - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
+          \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
+      else:
+      - choices: [Rest here tonight., Not yet.]
+        cancel: 2
+        branches:
+        - - {script: pfm_fade_out(20)}
+          - {heal: true}
+          - move:
+              who: player
+              route:
+              - {script: 'moveto(3, 12)'}
+              - turn_up
+              wait: true
+          - {wait: 40}
+          - {script: 'pfm_tone(-96, -88, -40, 60, 0)'}
+          - {script: pfm_fade_in(30)}
+          - {script: 'pfm_tone(-96, -88, -40, 60, 10)'}
+          - {script: 'pbSEPlay("Anim/Wind1", 60, 70)
+
+              pfm_shake(1, 20, 6)'}
+          - {wait: 16}
+          - {script: '3.times { pbSEPlay("Cries/HOUNDOUR", 50, 120) rescue nil; pbWait(0.6) }'}
+          - {wait: 10}
+          - if: pf_flag(:JUNO_ESTRANGED)
+            then:
+            - move:
+                who: Companion (night)
+                route:
+                - graphic: [ANJA, 0, 8, 0]
+                - {opacity: 255}
+                - {script: 'moveto(12, 15)'}
+                - turn_up
+                - through_on
+                - up
+                - up
+                - up
+                - left
+                - left
+                - left
+                - left
+                - left
+                - left
+                - left
+                - left
+                - turn_left
+                wait: true
+            - move:
+                who: player
+                route: [turn_down]
+                wait: true
+            - '\pf[ANJA,neutral,,Companion (night)]Anja: Up. Boots. Now. Something''s wrong with my towers and I want somebody who can walk on bad ice.'
+            else:
+            - move:
+                who: Companion (night)
+                route:
+                - graphic: [JUNO, 0, 8, 0]
+                - {opacity: 255}
+                - {script: 'moveto(4, 12)'}
+                - turn_left
+                wait: true
+            - move:
+                who: Companion (night)
+                route:
+                - jump: [0, 0]
+                - jump: [0, 0]
+                wait: true
+            - move:
+                who: player
+                route: [turn_down]
+                wait: true
+            - '\pf[JUNO,panic,exclaim,Companion (night)]Juno: \PN. \PN, get up.'
+            - 'Juno: The lamps on the towers. They''ve gone from red to white. Is that— is white normal? Nobody''s out there. Why is nobody out there?'
+          - {script: 'pfm_set(:ch11_night, true)'}
+          - {script: Prismfall.checkpoint}
+          - {script: pfm_fade_out(24)}
+          - transfer: {map: 300, x: 28, y: 29, dir: up}
+        - []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 4]
+    story: ch11
+  - trigger: action
+    commands:
+    - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
+        \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
+    cond:
+      var: [CH11_STEP, 5]
+    story: ch11
 - type: event
   name: Guest Rest Bench East
   at: [4, 11]
@@ -2200,6 +2300,100 @@ events:
     commands:
     - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
         \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
+    story: ch11
+  - commands:
+    - if: pfm_get(:ch11_night) || $game_switches[@@CH11_THAW]
+      then:
+      - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
+          \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
+      else:
+      - choices: [Rest here tonight., Not yet.]
+        cancel: 2
+        branches:
+        - - {script: pfm_fade_out(20)}
+          - {heal: true}
+          - move:
+              who: player
+              route:
+              - {script: 'moveto(3, 12)'}
+              - turn_up
+              wait: true
+          - {wait: 40}
+          - {script: 'pfm_tone(-96, -88, -40, 60, 0)'}
+          - {script: pfm_fade_in(30)}
+          - {script: 'pfm_tone(-96, -88, -40, 60, 10)'}
+          - {script: 'pbSEPlay("Anim/Wind1", 60, 70)
+
+              pfm_shake(1, 20, 6)'}
+          - {wait: 16}
+          - {script: '3.times { pbSEPlay("Cries/HOUNDOUR", 50, 120) rescue nil; pbWait(0.6) }'}
+          - {wait: 10}
+          - if: pf_flag(:JUNO_ESTRANGED)
+            then:
+            - move:
+                who: Companion (night)
+                route:
+                - graphic: [ANJA, 0, 8, 0]
+                - {opacity: 255}
+                - {script: 'moveto(12, 15)'}
+                - turn_up
+                - through_on
+                - up
+                - up
+                - up
+                - left
+                - left
+                - left
+                - left
+                - left
+                - left
+                - left
+                - left
+                - turn_left
+                wait: true
+            - move:
+                who: player
+                route: [turn_down]
+                wait: true
+            - '\pf[ANJA,neutral,,Companion (night)]Anja: Up. Boots. Now. Something''s wrong with my towers and I want somebody who can walk on bad ice.'
+            else:
+            - move:
+                who: Companion (night)
+                route:
+                - graphic: [JUNO, 0, 8, 0]
+                - {opacity: 255}
+                - {script: 'moveto(4, 12)'}
+                - turn_left
+                wait: true
+            - move:
+                who: Companion (night)
+                route:
+                - jump: [0, 0]
+                - jump: [0, 0]
+                wait: true
+            - move:
+                who: player
+                route: [turn_down]
+                wait: true
+            - '\pf[JUNO,panic,exclaim,Companion (night)]Juno: \PN. \PN, get up.'
+            - 'Juno: The lamps on the towers. They''ve gone from red to white. Is that— is white normal? Nobody''s out there. Why is nobody out there?'
+          - {script: 'pfm_set(:ch11_night, true)'}
+          - {script: Prismfall.checkpoint}
+          - {script: pfm_fade_out(24)}
+          - transfer: {map: 300, x: 28, y: 29, dir: up}
+        - []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 4]
+    story: ch11
+  - trigger: action
+    commands:
+    - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
+        \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
+    cond:
+      var: [CH11_STEP, 5]
+    story: ch11
 - type: event
   name: Sled-Driver
   at: [15, 5]
@@ -2257,98 +2451,6 @@ events:
     move: fixed
     commands: ['Harbour Skald: Warden Anja fights on the Frozen Lake field — Ice moves strike half again as hard, and skaters pick up speed.', 'Harbour Skald: Heavy
         Fire or Earthquake blows crack the lake into open Water Surface — though watch out for her Mega Glalie sealing those cracks shut!']
-- type: event
-  name: Red and Climbing
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-  - commands:
-    - {script: pfm_fade_out(20)}
-    - {heal: true}
-    - move:
-        who: player
-        route:
-        - {script: 'moveto(3, 3)'}
-        - turn_down
-        wait: true
-    - {wait: 40}
-    - {script: 'pfm_tone(-96, -88, -40, 60, 0)'}
-    - {script: pfm_fade_in(30)}
-    - {script: 'pfm_tone(-96, -88, -40, 60, 10)'}
-    - {script: 'pbSEPlay("Anim/Wind1", 60, 70)
-
-        pfm_shake(1, 20, 6)'}
-    - {wait: 16}
-    - {script: '3.times { pbSEPlay("Cries/HOUNDOUR", 50, 120) rescue nil; pbWait(0.6) }'}
-    - {wait: 10}
-    - if: pf_flag(:JUNO_ESTRANGED)
-      then:
-      - move:
-          who: Companion (night)
-          route:
-          - graphic: [ANJA, 0, 8, 0]
-          - {opacity: 255}
-          - {script: 'moveto(7, 9)'}
-          - turn_up
-          - through_on
-          - up
-          - up
-          - up
-          - left
-          - left
-          - left
-          - up
-          - up
-          - up
-          - turn_left
-          wait: true
-      - move:
-          who: player
-          route: [turn_down]
-          wait: true
-      - '\pf[ANJA,neutral,,Companion (night)]Anja: Up. Boots. Now. Something''s wrong with my towers and I want somebody who can walk on bad ice.'
-      else:
-      - move:
-          who: Companion (night)
-          route:
-          - graphic: [JUNO, 0, 8, 0]
-          - {opacity: 255}
-          - {script: 'moveto(4, 3)'}
-          - turn_left
-          wait: true
-      - move:
-          who: Companion (night)
-          route:
-          - jump: [0, 0]
-          - jump: [0, 0]
-          wait: true
-      - move:
-          who: player
-          route: [turn_down]
-          wait: true
-      - '\pf[JUNO,panic,exclaim,Companion (night)]Juno: \PN. \PN, get up.'
-      - 'Juno: The lamps on the towers. They''ve gone from red to white. Is that— is white normal? Nobody''s out there. Why is nobody out there?'
-    - selfswitch: [A, true]
-    - {script: 'pfm_set(:ch11_night, true)'}
-    - {script: Prismfall.checkpoint}
-    - {script: pfm_fade_out(24)}
-    - transfer: {map: 300, x: 28, y: 29, dir: up}
-    trigger: autorun
-    move: fixed
-    cond:
-      var: [CH11_STEP, 4]
-  - commands: []
-    trigger: action
-    move: fixed
-    cond: {self: A}
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH11_STEP, 5]
-  at: [0, 0]
-  story: ch11
 - type: event
   name: Companion (night)
   pages:

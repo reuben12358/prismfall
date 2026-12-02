@@ -131,16 +131,15 @@ events:
         if picked == _INTL(\"Reset the ice\")\n  PrismfallGym10.reset_room(14, 17, nil, []) if defined?(::PrismfallGym10)\n  pbSEPlay(\"Anim/HealBell\", 80, 110)\n\
         \  pbMessage(_INTL(\"Liv: Fresh coat laid! Every crack is sealed and every block is back on its mark.\"))\nelsif picked == _INTL(\"Ask for a hint\")\n  if\
         \ falls >= 2\n    pbMessage(_INTL(\"Liv: Gran says you get one go over each crack. Plan where you've already been.\"))\n    pbMessage(_INTL(\"Liv: The straight\
-        \ way up crosses the middle crack twice — Gran also says when the lake breathes you run. She says that about my birthday.\"))\n    pbMessage(_INTL(\"Liv:\
-        \ Full 17-slide line from the start tile: Up, Right, Up, Left, Up, Left, Down, Left, Down, Right, Up, Left, Down, Right, Up, Right, Up!\"))\n  elsif falls\
-        \ >= 1\n    pbMessage(_INTL(\"Liv: Gran says you get one go over each crack. Plan where you've already been.\"))\n    pbMessage(_INTL(\"Liv: The straight\
-        \ way up crosses the middle crack twice — Gran also says when the lake breathes you run. She says that about my birthday.\"))\n    pbMessage(_INTL(\"(Hint\
-        \ 2 of 3 — Liv shares the full slide sequence after one more fall.)\"))\n  else\n    pbMessage(_INTL(\"Liv: Gran says you get one go over each crack. Plan\
-        \ where you've already been.\"))\n    pbMessage(_INTL(\"(Hint 1 of 3 — deeper hints unlock if you drop through a crack.)\"))\n  end\nelsif picked == _INTL(\"\
-        Slide to cleared exit\") || picked == _INTL(\"Skip this room\")\n  $game_switches[350] = true\n  pbFadeOutIn do\n    $PokemonGlobal.ice_sliding = false if\
-        \ $PokemonGlobal\n    $game_player.walk_anime = true if $game_player\n    $game_player.moveto(14, 5)\n    $game_player.direction = 8\n    $game_player.straighten\n\
-        \    $game_map.refresh\n  end\n  pbSEPlay(\"Anim/HealBell\", 85, 105)\n  pbMessage(_INTL(\"Liv: Straight across the cleared line — go show Gran what you're\
-        \ made of!\"))\nend"}
+        \ way up crosses the middle crack twice.\"))\n    pbMessage(_INTL(\"Liv: Full 17-slide line from the start tile: Up, Right, Up, Left, Up, Left, Down, Left,\
+        \ Down, Right, Up, Left, Down, Right, Up, Right, Up!\"))\n  elsif falls >= 1\n    pbMessage(_INTL(\"Liv: Gran says you get one go over each crack. Plan where\
+        \ you've already been.\"))\n    pbMessage(_INTL(\"Liv: The straight way up crosses the middle crack twice.\"))\n    pbMessage(_INTL(\"(Hint 2 of 3 — Liv shares\
+        \ the full slide sequence after one more fall.)\"))\n  else\n    pbMessage(_INTL(\"Liv: Gran says you get one go over each crack. Plan where you've already\
+        \ been.\"))\n    pbMessage(_INTL(\"(Hint 1 of 3 — deeper hints unlock if you drop through a crack.)\"))\n  end\nelsif picked == _INTL(\"Slide to cleared exit\"\
+        ) || picked == _INTL(\"Skip this room\")\n  $game_switches[350] = true\n  pbFadeOutIn do\n    $PokemonGlobal.ice_sliding = false if $PokemonGlobal\n    $game_player.walk_anime\
+        \ = true if $game_player\n    $game_player.moveto(14, 5)\n    $game_player.direction = 8\n    $game_player.straighten\n    $game_map.refresh\n  end\n  pbSEPlay(\"\
+        Anim/HealBell\", 85, 105)\n  pbMessage(_INTL(\"Liv: Straight across the cleared line — go show Gran what you're made of!\"))\nend"}
+    story: ch11
 - type: trainer
   name: Trainer(3)
   at: [10, 20]
@@ -299,3 +298,28 @@ events:
     through: true
     dir_fix: true
     commands: []
+- type: event
+  name: Liv (first fall)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: pfm_get(:g10_liv_fall)
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {script: 'pfm_face("Apprentice Liv", :player)'}
+      - 'Liv: Gran says you get one go over each crack. She also says when the lake breathes you run. She says that about everything. She said it about my birthday.'
+      - {script: 'pfm_set(:g10_liv_fall, true)'}
+      - selfswitch: [A, true]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [G10_FALLS, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  at: [1, 0]
+  story: ch11

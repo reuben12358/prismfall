@@ -102,6 +102,10 @@ events:
   name: Alexandra
   at: [15, 24]
   pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    story: ch11
   - graphic: {sprite: ALEXANDRA, dir: down}
     trigger: action
     move: fixed
@@ -111,6 +115,9 @@ events:
         \ can hear us through the frost.\"))\nelse\n  pbMessage(_INTL(\"Alexandra: Look closely at the stillness beneath this cracked ice... some folk in this harbour\
         \ barely stir when the cold bites.\"))\n  pbMessage(_INTL(\"Alexandra: I travel listening for the Fixed — those caught between waking and crystal sleep. Even\
         \ in Isenmar's chill, I think the sleepers may be dreaming.\"))\nend"}
+    cond:
+      var: [CH11_STEP, 7]
+    story: ch11
 - type: event
   name: Lower-Shelf Fisher
   at: [9, 25]
@@ -162,3 +169,560 @@ events:
   at: [9, 17]
   item: BIGPEARL
   hidden: true
+- type: event
+  name: The Ice Goes
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: pfm_get(:ch11_night) == :horn
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 30}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [CH11_STEP, 4]
+  - commands:
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(37, 16)'}
+        - turn_left
+        wait: true
+    - if: pf_flag(:JUNO_ESTRANGED)
+      then:
+      - move:
+          who: Companion (night)
+          route:
+          - graphic: [ANJA, 0, 4, 0]
+          - {opacity: 255}
+          - {script: 'moveto(38, 16)'}
+          - turn_left
+          wait: true
+      else:
+      - move:
+          who: Companion (night)
+          route:
+          - graphic: [JUNO, 0, 4, 0]
+          - {opacity: 255}
+          - {script: 'moveto(38, 16)'}
+          - turn_left
+          wait: true
+    - {script: 'pfm_tone(-96, -88, -40, 60, 0)'}
+    - {script: pfm_fade_in(0)}
+    - {script: 'pfm_tone(-96, -88, -40, 60, 20)'}
+    - move:
+        who: Lamp-bearer 1
+        route:
+        - wait 0
+        - graphic: [NPC 11, 0, 2, 0]
+        - {opacity: 255}
+        - {script: 'moveto(8, 16)'}
+        - through_on
+        - right
+        - right
+        - turn_up
+        wait: false
+    - move:
+        who: Lamp-bearer 2
+        route:
+        - wait 8
+        - graphic: [NPC 17, 0, 2, 0]
+        - {opacity: 255}
+        - {script: 'moveto(20, 15)'}
+        - through_on
+        - down
+        - down
+        - turn_up
+        wait: false
+    - move:
+        who: Lamp-bearer 3
+        route:
+        - wait 16
+        - graphic: [NPC 03, 0, 2, 0]
+        - {opacity: 255}
+        - {script: 'moveto(33, 24)'}
+        - through_on
+        - up
+        - up
+        - turn_up
+        wait: false
+    - move:
+        who: Lamp-bearer 4
+        route:
+        - wait 24
+        - graphic: [NPC 21, 0, 2, 0]
+        - {opacity: 255}
+        - {script: 'moveto(6, 25)'}
+        - through_on
+        - right
+        - right
+        - turn_up
+        wait: false
+    - {script: 'pfm_tone(-70, -64, -30, 50, 16)'}
+    - {wait: 40}
+    - {script: 'pbSEPlay("Mirror Crack", 90, 50)
+
+        pfm_shake(2, 4, 30)'}
+    - {wait: 24}
+    - {script: 'pbSEPlay("Mining collapse", 100, 40)
+
+        pfm_shake(5, 6, 40)'}
+    - {wait: 20}
+    - move:
+        who: Lamp-bearer 3
+        route:
+        - through_on
+        - down
+        - {opacity: 160}
+        - down
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Lamp-bearer 4
+        route:
+        - wait 10
+        - through_on
+        - left
+        - {opacity: 160}
+        - down
+        - {opacity: 0}
+        wait: false
+    - {script: 'pbSEPlay("Crowd gasp", 90, 80)'}
+    - {script: '6.times { |i| pbSEPlay("Anim/HealBell", 90, (i.even? ? 60 : 55)); pbWait(0.35) }'}
+    - move:
+        who: Meridian grey 1
+        route:
+        - wait 0
+        - graphic: [trainer_MERIDIAN_DIRECTORATE, 0, 6, 0]
+        - {opacity: 255}
+        - {script: 'moveto(24, 19)'}
+        - through_on
+        - {speed: 5}
+        - right
+        - right
+        - up
+        - up
+        - right
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Meridian grey 2
+        route:
+        - wait 10
+        - graphic: [trainer_MERIDIAN_DIRECTORATE, 0, 6, 0]
+        - {opacity: 255}
+        - {script: 'moveto(25, 19)'}
+        - through_on
+        - {speed: 5}
+        - right
+        - right
+        - up
+        - up
+        - right
+        - {opacity: 0}
+        wait: false
+    - {wait: 40}
+    - if: '!pf_flag(:JUNO_ESTRANGED)'
+      then: ['\pf[JUNO,shocked,,Companion (night)]Juno: They''re— they''re not helping.']
+    - if: '!pf_flag(:JUNO_ESTRANGED)'
+      then: ['Juno: Why aren''t they helping?']
+    - switch: [CH11_THAW, true]
+    - var: [RIMEHOLT_STATE, 1]
+    - {script: pfm_fade_out(16)}
+    - transfer: {map: 300, x: 28, y: 27, dir: right}
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: CH11_THAW}
+  at: [0, 0]
+  story: ch11
+- type: event
+  name: The Lake Breathes
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(21, 16)'}
+        - turn_down
+        wait: true
+    - if: pf_flag(:JUNO_ESTRANGED)
+      then:
+      - move:
+          who: Companion (night)
+          route:
+          - graphic: [ANJA, 0, 2, 0]
+          - {opacity: 255}
+          - {script: 'moveto(20, 16)'}
+          - turn_down
+          wait: true
+      else:
+      - move:
+          who: Companion (night)
+          route:
+          - graphic: [JUNO, 0, 2, 0]
+          - {opacity: 255}
+          - {script: 'moveto(20, 16)'}
+          - turn_down
+          wait: true
+    - {script: 'pfm_tone(-80, -72, -34, 50, 0)'}
+    - {script: pfm_fade_in(0)}
+    - {script: 'pfm_tone(-80, -72, -34, 50, 16)'}
+    - {wait: 60}
+    - {script: 'pbSEPlay("Anim/Water5", 70, 40)
+
+        pfm_shake(1, 2, 40)'}
+    - {wait: 40}
+    - {script: 'pbSEPlay("Anim/Wind8", 80, 45)
+
+        pfm_shake(2, 2, 30)'}
+    - {wait: 40}
+    - move:
+        who: The eye
+        route:
+        - graphic: [Followers/KYOGRE, 0, 8, 0]
+        - {opacity: 255}
+        - {opacity: 0}
+        - step_anime_on
+        wait: true
+    - {script: 'pfm_appear("The eye", 40)'}
+    - {wait: 30}
+    - {script: 'pbSEPlay("Cries/KYOGRE", 70, 50) rescue nil'}
+    - {wait: 30}
+    - {script: 'pbSEPlay("Anim/Saint7", 60, 60)
+
+        pfm_glow(40, 36, 20, 20, 20)'}
+    - '\pf[ANJA,panic]Anja: That''s not a Pokémon, that''s WEATHER!'
+    - 'Anja: TOWERS! EVERYBODY TO THE TOWERS!'
+    - {label: breathe}
+    - choices: [Fight it now., Get to the towers.]
+      branches:
+      - - Anja said run. Fight it here, on the broken ice?
+        - choices: [Fight it., No.]
+          branches:
+          - - {script: 'Prismfall::Bosses.wild_battle(:KYOGRE_WEATHER)'}
+            - {script: 'pbSEPlay("Anim/Water5", 100, 40)
+
+                pfm_shake(6, 4, 40)'}
+            - move:
+                who: player
+                route:
+                - jump: [0, 0]
+                - {opacity: 0}
+                wait: true
+            - {script: pfm_fade_out(30)}
+            - {script: 'Prismfall.game_over(:GO_WEATHER)'}
+            - {exit: true}
+          - - {jump_label: breathe}
+          cancel: 2
+      - []
+      cancel: 0
+    - {script: 'pfm_vanish("The eye", 30)'}
+    - {script: 'pfm_set(:ch11_rescued, 0)'}
+    - move:
+        who: Companion (night)
+        route:
+        - through_on
+        - {speed: 5}
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: player
+        route:
+        - through_on
+        - {speed: 5}
+        - down
+        - down
+        - {se: Mirror Crack}
+        - right
+        - {se: Mirror Crack}
+        - through_off
+        wait: true
+    - move:
+        who: Net-mender and child
+        route:
+        - graphic: [NPC 03, 0, 8, 0]
+        - {opacity: 255}
+        - {script: 'moveto(15, 21)'}
+        - step_anime_on
+        wait: true
+    - move:
+        who: Net-mender and child
+        route:
+        - wait 6
+        - jump: [0, 0]
+        - wait 6
+        - jump: [0, 0]
+        wait: false
+    - {script: 'pbSEPlay("Mirror Crack", 70, 70)'}
+    - choices: [Go for the net-mender and the child., Keep running.]
+      branches:
+      - - move:
+            who: player
+            route:
+            - through_on
+            - {speed: 5}
+            - {se: Anim/Ice1}
+            - wait 4
+            - {se: Anim/Ice1}
+            - through_off
+            wait: true
+        - {script: 'pfm_set(:ch11_rescued, (pfm_get(:ch11_rescued) || 0) + 1)'}
+        - move:
+            who: Net-mender and child
+            route:
+            - {opacity: 128}
+            - wait 8
+            - {opacity: 0}
+            wait: true
+      - - {script: 'pbSEPlay("Anim/Water5", 70, 60)'}
+        - {script: 'pfm_vanish("Net-mender and child", 30)'}
+      cancel: 2
+    - move:
+        who: player
+        route:
+        - through_on
+        - {speed: 5}
+        - right
+        - {se: Mirror Crack}
+        - right
+        - {se: Mirror Crack}
+        - right
+        - through_off
+        wait: true
+    - move:
+        who: Old man on a sled
+        route:
+        - graphic: [NPC 10, 0, 8, 0]
+        - {opacity: 255}
+        - {script: 'moveto(22, 23)'}
+        - step_anime_on
+        wait: true
+    - move:
+        who: Old man on a sled
+        route:
+        - wait 6
+        - jump: [0, 0]
+        - wait 6
+        - jump: [0, 0]
+        wait: false
+    - {script: 'pbSEPlay("Mirror Crack", 70, 70)'}
+    - choices: [Go for the old man on the sled., Keep running.]
+      branches:
+      - - move:
+            who: player
+            route:
+            - through_on
+            - {speed: 5}
+            - {se: Anim/Ice1}
+            - wait 4
+            - {se: Anim/Ice1}
+            - through_off
+            wait: true
+        - {script: 'pfm_set(:ch11_rescued, (pfm_get(:ch11_rescued) || 0) + 1)'}
+        - move:
+            who: Old man on a sled
+            route:
+            - {opacity: 128}
+            - wait 8
+            - {opacity: 0}
+            wait: true
+      - - {script: 'pbSEPlay("Anim/Water5", 70, 60)'}
+        - {script: 'pfm_vanish("Old man on a sled", 30)'}
+      cancel: 2
+    - move:
+        who: player
+        route:
+        - through_on
+        - {speed: 5}
+        - right
+        - {se: Mirror Crack}
+        - right
+        - {se: Mirror Crack}
+        - right
+        - through_off
+        wait: true
+    - move:
+        who: Lapras calf
+        route:
+        - graphic: [Followers/LAPRAS, 0, 8, 0]
+        - {opacity: 255}
+        - {script: 'moveto(27, 20)'}
+        - step_anime_on
+        wait: true
+    - move:
+        who: Lapras calf
+        route:
+        - wait 6
+        - jump: [0, 0]
+        - wait 6
+        - jump: [0, 0]
+        wait: false
+    - {script: 'pbSEPlay("Mirror Crack", 70, 70)'}
+    - choices: [Go for the Lapras calf in the net., Keep running.]
+      branches:
+      - - move:
+            who: player
+            route:
+            - through_on
+            - {speed: 5}
+            - {se: Anim/Ice1}
+            - wait 4
+            - {se: Anim/Ice1}
+            - through_off
+            wait: true
+        - {script: 'pfm_set(:ch11_rescued, (pfm_get(:ch11_rescued) || 0) + 1)'}
+        - move:
+            who: Lapras calf
+            route:
+            - {opacity: 128}
+            - wait 8
+            - {opacity: 0}
+            wait: true
+      - - {script: 'pbSEPlay("Anim/Water5", 70, 60)'}
+        - {script: 'pfm_vanish("Lapras calf", 30)'}
+      cancel: 2
+    - move:
+        who: player
+        route:
+        - through_on
+        - {speed: 5}
+        - right
+        - {se: Mirror Crack}
+        - right
+        - {se: Mirror Crack}
+        - right
+        - through_off
+        wait: true
+    - {script: 'pfm_set(:ch11_sprint, true)'}
+    - selfswitch: [A, true]
+    - {script: pfm_fade_out(12)}
+    - transfer: {map: 300, x: 39, y: 34, dir: up}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH11_STEP, 5]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 6]
+  at: [1, 0]
+  story: ch11
+- type: event
+  name: Companion (night)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [2, 0]
+  story: ch11
+- type: event
+  name: The eye
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [21, 21]
+  story: ch11
+- type: event
+  name: Lamp-bearer 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [3, 0]
+  story: ch11
+- type: event
+  name: Lamp-bearer 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [4, 0]
+  story: ch11
+- type: event
+  name: Lamp-bearer 3
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [5, 0]
+  story: ch11
+- type: event
+  name: Lamp-bearer 4
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [6, 0]
+  story: ch11
+- type: event
+  name: Meridian grey 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [7, 0]
+  story: ch11
+- type: event
+  name: Meridian grey 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [8, 0]
+  story: ch11
+- type: event
+  name: Net-mender and child
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [10, 0]
+  story: ch11
+- type: event
+  name: Old man on a sled
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [11, 0]
+  story: ch11
+- type: event
+  name: Lapras calf
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [12, 0]
+  story: ch11

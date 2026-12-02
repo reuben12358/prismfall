@@ -389,8 +389,33 @@ events:
         \ cleared exit\") || picked == _INTL(\"Skip this room\")\n  $game_switches[352] = true\n  pbFadeOutIn do\n    $PokemonGlobal.ice_sliding = false if $PokemonGlobal\n\
         \    $game_player.walk_anime = true if $game_player\n    $game_player.moveto(13, 4)\n    $game_player.direction = 8\n    $game_player.straighten\n    $game_map.refresh\n\
         \  end\n  pbSEPlay(\"Anim/HealBell\", 85, 105)\n  pbMessage(_INTL(\"Liv: Straight across the cleared line — go show Gran what you're made of!\"))\nend"}
+    story: ch11
 - type: sign
   name: Sounding Plaque
   at: [14, 17]
   post: false
   text: THE SOUNDING — 'Every name the lake has learned since AF 90.' Reach the north coffer to earn Anja's heirloom cache.
+- type: event
+  name: Safety line (north)
+  pages:
+  - commands:
+    - if: pbConfirmMessage(_INTL("Haul yourself back to the start along Liv's safety line?"))
+      then:
+      - {script: 'PrismfallGym10.safety_line(10, 16) if defined?(PrismfallGym10)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: '', dir: down, tile: 20298}
+  at: [4, 4]
+  story: ch11
+- type: event
+  name: Safety line (south)
+  pages:
+  - commands:
+    - if: pbConfirmMessage(_INTL("Haul yourself back to the start along Liv's safety line?"))
+      then:
+      - {script: 'PrismfallGym10.safety_line(10, 16) if defined?(PrismfallGym10)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: '', dir: down, tile: 20298}
+  at: [4, 11]
+  story: ch11
