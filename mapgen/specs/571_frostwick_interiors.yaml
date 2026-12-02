@@ -1678,7 +1678,7 @@ events:
     cond:
       var: [STORY_CHAPTER, 4]
       self: A
-  at: [15, 5]
+  at: [17, 9]
   story: ch4
 take_events:
 - template: pokecenter

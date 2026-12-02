@@ -230,7 +230,7 @@ def events_571():
     return [at(ev('Gale Post desk',
                   page(["Gale Post clerk: Nothing waiting for you today."], 'NPC 16', 'down'),
                   page(JUNO_LETTER + [{'selfswitch': ['A', True]}], 'NPC 16', 'down', cond=CHAP(4)),
-                  page(["Gale Post clerk: Nothing waiting for you today."], 'NPC 16', 'down', cond=CHAP(4, self='A'))), 15, 5)]
+                  page(["Gale Post clerk: Nothing waiting for you today."], 'NPC 16', 'down', cond=CHAP(4, self='A'))), 17, 9)]   # beside the writing desk in Gemini's Center (571 v2)
 
 
 def events_573():
@@ -808,8 +808,9 @@ def events_167():
 TIDE_TABLES = [
     # Larch at the corner table in her oilskin, salt in her grey braid, rolled charts, a Gale Post satchel, a pot of
     # something brown and terrible steaming beside her
-    MV('player', ['right', 'right', 'right', 'right', 'up', 'up', 'turn_right']),
-    MV('Professor Larch', ['turn_left']),
+    # (Gemini's Center v2: Larch sits at (7, 9) below the chart table; a short cut puts you at her side)
+    S('pfm_fade_out(10)'), MV('player', [{'script': 'moveto(8, 9)'}, 'turn_left']), MV('Professor Larch', ['turn_right']),
+    S('pfm_fade_in(16)'),
     P('LARCH', 'angry', "There you are. Sit.", '', 'Professor Larch'),
     N('Larch', "No. First. You dropped a mill-race gate. At night. In Isenmar."),
     N('Larch', "During a Hollow sabotage."),
@@ -823,7 +824,7 @@ TIDE_TABLES = [
     S('pbSEPlay("GUI storage pick up", 80, 90)'),
     "Received: a cup of kelp tea. You hold it. It holds you back.",
     # she unrolls the first chart across the table and weighs the corners with sugar bowls
-    MV('Professor Larch', ['turn_down', 'wait 6', 'turn_left']), S('pbSEPlay("GUI trainer card open", 80, 80)'),
+    MV('Professor Larch', ['turn_down', 'wait 6', 'turn_right']), S('pbSEPlay("GUI trainer card open", 80, 80)'),
     S('2.times { pbSEPlay("GUI storage put down", 70, 110); pbWait(0.25) }'),
     N('Larch', "Tide tables. Ebbmouth, six months."),
     N('Larch', "Every stutter the Guild's logged since winter, by the minute."),
@@ -873,8 +874,7 @@ HESPER = [
     "\"Whoever you are —\nstay away from my grandson.\"",
     "\"Everyone who gets close to that boy's mother's ghost gets hurt.\"",
     # Larch reads over your shoulder, because of course she does
-    MV('Professor Larch', ['through_on', {'speed': 5}, 'left', 'left', 'left', 'left', 'left', 'left', 'left', 'left',
-                           'up', 'up', 'up', 'turn_up', 'through_off']),
+    MV('Professor Larch', ['through_on', {'speed': 5}, 'down', 'down', 'down', 'left', 'turn_left', 'through_off']),
     P('LARCH', 'neutral', "That's Hesper Vane's paper. She buys it from the Landing chandler by the ream and writes to nobody.", '', 'Professor Larch'),
     N('Larch', "...Well. She wrote to you."),
     IF(chose('ch4_kestrel_mourner', 'kind'), [
@@ -893,14 +893,14 @@ def events_161():
                   page([], cond=V(4, self='A'))), 1, 0),
             at(ev('Gale Post desk', page(["Gale Post clerk: Nothing waiting for you today."], 'NPC 16', 'down'),
                   page(HESPER, 'NPC 16', 'down', cond=V(7)),
-                  page(["Gale Post clerk: Nothing waiting for you today."], 'NPC 16', 'down', cond=V(7, self='A'))), 2, 2)]
+                  page(["Gale Post clerk: Nothing waiting for you today."], 'NPC 16', 'down', cond=V(7, self='A'))), 4, 12)]   # beside the writing desk (161 v2)
 
 
 def setpages_161():
     return {'Professor Larch': [page([]),                                       # at the Landing until the tide tables
-                                page([], 'LARCH', 'left', cond=V(6)),
+                                page([], 'LARCH', 'right', cond=V(6)),
                                 page([P('LARCH', 'neutral', "I'm going back to the Landing on the morning post-boat.", '', 'Professor Larch'),
-                                      N('Larch', "Try not to be filmed.")], 'LARCH', 'left', cond=V(7))]}
+                                      N('Larch', "Try not to be filmed.")], 'LARCH', 'right', cond=V(7))]}
 
 
 # ===================================================================================================== 164 / 166 the Reyes House

@@ -1615,14 +1615,14 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic: {sprite: LARCH, dir: left}
+    graphic: {sprite: LARCH, dir: right}
     cond:
       var: [CH4_STEP, 6]
     story: ch4
   - commands: ['\pf[LARCH,neutral,,Professor Larch]Larch: I''m going back to the Landing on the morning post-boat.', 'Larch: Try not to be filmed.']
     trigger: action
     move: fixed
-    graphic: {sprite: LARCH, dir: left}
+    graphic: {sprite: LARCH, dir: right}
     cond:
       var: [CH4_STEP, 7]
     story: ch4
@@ -1641,14 +1641,18 @@ events:
     trigger: action
     move: fixed
   - commands:
+    - {script: pfm_fade_out(10)}
     - move:
         who: player
-        route: [right, right, right, right, up, up, turn_right]
+        route:
+        - {script: 'moveto(8, 9)'}
+        - turn_left
         wait: true
     - move:
         who: Professor Larch
-        route: [turn_left]
+        route: [turn_right]
         wait: true
+    - {script: pfm_fade_in(16)}
     - '\pf[LARCH,angry,,Professor Larch]Larch: There you are. Sit.'
     - 'Larch: No. First. You dropped a mill-race gate. At night. In Isenmar.'
     - 'Larch: During a Hollow sabotage.'
@@ -1665,7 +1669,7 @@ events:
     - 'Received: a cup of kelp tea. You hold it. It holds you back.'
     - move:
         who: Professor Larch
-        route: [turn_down, wait 6, turn_left]
+        route: [turn_down, wait 6, turn_right]
         wait: true
     - {script: 'pbSEPlay("GUI trainer card open", 80, 80)'}
     - {script: '2.times { pbSEPlay("GUI storage put down", 70, 110); pbWait(0.25) }'}
@@ -1779,18 +1783,11 @@ events:
         route:
         - through_on
         - {speed: 5}
+        - down
+        - down
+        - down
         - left
-        - left
-        - left
-        - left
-        - left
-        - left
-        - left
-        - left
-        - up
-        - up
-        - up
-        - turn_up
+        - turn_left
         - through_off
         wait: true
     - '\pf[LARCH,neutral,,Professor Larch]Larch: That''s Hesper Vane''s paper. She buys it from the Landing chandler by the ream and writes to nobody.'
@@ -1819,7 +1816,7 @@ events:
     cond:
       var: [CH4_STEP, 7]
       self: A
-  at: [2, 2]
+  at: [4, 12]
   story: ch4
 take_events:
 - template: pokecenter
