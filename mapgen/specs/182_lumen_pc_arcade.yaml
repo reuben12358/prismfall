@@ -1,221 +1,2204 @@
-# Map 182 revamped by layouts/wave16_final12_craft.py (Wave 2 Map Craft; data/raw/182.npy).
+# Map 182: Grand Capital 25x18 Lumen Pokémon Center (pckit.py, Phase 2A; data/raw/182.npy).
 # Map 183 below is preserved 100% byte-identical.
 id: 182
 name: Lumen Pokémon Center
-parent: 180
-template: pokecenter
-exit_link: LC_PC
-drop_template_events: [Bill]
-tileset: 34
 bgm: Poke Center
-tone: [-4, -2, 8, 2]
+map_audio: {bgs: ''}
+tone: [2, 4, 8, 0]
 metadata:
+  ShowArea: false
   HealingSpot: [180, 25, 46]
   MapPosition: [0, 16, 16]
-stretch:
-- [y, 9, 1]
-tile_edits:
-- [0, 0, 0, 15, 11, 0]
-- [1, 0, 0, 15, 11, 0]
-- [2, 0, 0, 15, 11, 0]
-- [0, 0, 0, 5541]
-- [0, 1, 0, 7520]
-- [0, 2, 0, 11, 1, 7521]
-- [0, 13, 0, 7522]
-- [0, 14, 0, 5543]
-- [0, 0, 1, 5541]
-- [0, 1, 1, 7536]
-- [0, 2, 1, 11, 1, 7537]
-- [0, 13, 1, 7538]
-- [0, 14, 1, 5543]
-- [0, 0, 2, 5541]
-- [0, 1, 2, 7745]
-- [0, 2, 2, 7737]
-- [0, 3, 2, 7745]
-- [0, 4, 2, 5768]
-- [0, 5, 2, 5, 1, 5769]
-- [0, 10, 2, 5770]
-- [0, 11, 2, 7745]
-- [0, 12, 2, 7737]
-- [0, 13, 2, 7745]
-- [0, 14, 2, 5543]
-- [0, 0, 3, 5541]
-- [0, 1, 3, 7737]
-- [0, 2, 3, 7745]
-- [0, 3, 3, 7737]
-- [0, 4, 3, 5776]
-- [0, 5, 3, 5, 1, 5777]
-- [0, 10, 3, 5778]
-- [0, 11, 3, 7737]
-- [0, 12, 3, 7745]
-- [0, 13, 3, 7737]
-- [0, 14, 3, 5543]
-- [0, 0, 4, 5541]
-- [0, 1, 4, 7745]
-- [0, 2, 4, 7737]
-- [0, 3, 4, 7745]
-- [0, 4, 4, 5776]
-- [0, 5, 4, 536]
-- [0, 6, 4, 537]
-- [0, 7, 4, 538]
-- [0, 8, 4, 539]
-- [0, 9, 4, 540]
-- [0, 10, 4, 5778]
-- [0, 11, 4, 7745]
-- [0, 12, 4, 7737]
-- [0, 13, 4, 7745]
-- [0, 14, 4, 5543]
-- [0, 0, 5, 5541]
-- [0, 1, 5, 7737]
-- [0, 2, 5, 7745]
-- [0, 3, 5, 7737]
-- [0, 4, 5, 5776]
-- [0, 5, 5, 544]
-- [0, 6, 5, 545]
-- [0, 7, 5, 546]
-- [0, 8, 5, 547]
-- [0, 9, 5, 548]
-- [0, 10, 5, 5778]
-- [0, 11, 5, 7737]
-- [0, 12, 5, 7745]
-- [0, 13, 5, 7737]
-- [0, 14, 5, 5543]
-- [0, 0, 6, 5541]
-- [0, 1, 6, 7745]
-- [0, 2, 6, 7737]
-- [0, 3, 6, 7745]
-- [0, 4, 6, 5776]
-- [0, 5, 6, 552]
-- [0, 6, 6, 553]
-- [0, 7, 6, 554]
-- [0, 8, 6, 555]
-- [0, 9, 6, 556]
-- [0, 10, 6, 5778]
-- [0, 11, 6, 7745]
-- [0, 12, 6, 7737]
-- [0, 13, 6, 7745]
-- [0, 14, 6, 5543]
-- [0, 0, 7, 5549]
-- [0, 1, 7, 5554]
-- [0, 2, 7, 7745]
-- [0, 3, 7, 7737]
-- [0, 4, 7, 5784]
-- [0, 5, 7, 560]
-- [0, 6, 7, 561]
-- [0, 7, 7, 562]
-- [0, 8, 7, 563]
-- [0, 9, 7, 564]
-- [0, 10, 7, 5786]
-- [0, 11, 7, 7737]
-- [0, 12, 7, 7745]
-- [0, 13, 7, 5553]
-- [0, 14, 7, 5551]
-- [0, 0, 8, 5437]
-- [0, 1, 8, 5549]
-- [0, 2, 8, 2, 1, 5550]
-- [0, 4, 8, 5554]
-- [0, 5, 8, 5768]
-- [0, 6, 8, 3, 1, 5769]
-- [0, 9, 8, 5770]
-- [0, 10, 8, 5553]
-- [0, 11, 8, 2, 1, 5550]
-- [0, 13, 8, 5551]
-- [0, 14, 8, 5437]
-- [0, 0, 9, 4, 1, 5437]
-- [0, 4, 9, 5549]
-- [0, 5, 9, 5554]
-- [0, 6, 9, 5768]
-- [0, 7, 9, 5769]
-- [0, 8, 9, 5770]
-- [0, 9, 9, 5553]
-- [0, 10, 9, 5551]
-- [0, 11, 9, 4, 1, 5437]
-- [0, 0, 10, 5, 1, 5437]
-- [0, 5, 10, 5549]
-- [0, 6, 10, 3, 1, 5550]
-- [0, 9, 10, 5551]
-- [0, 10, 10, 5, 1, 5437]
-- [1, 2, 0, 2086]
-- [1, 3, 0, 2087]
-- [1, 7, 0, 7312]
-- [1, 8, 0, 7313]
-- [1, 9, 0, 7314]
-- [1, 11, 0, 5847]
-- [1, 12, 0, 4730]
-- [1, 13, 0, 4731]
-- [1, 2, 1, 2094]
-- [1, 3, 1, 2095]
-- [1, 7, 1, 7320]
-- [1, 8, 1, 7321]
-- [1, 9, 1, 7322]
-- [1, 11, 1, 5855]
-- [1, 12, 1, 4738]
-- [1, 13, 1, 4739]
-- [1, 4, 2, 2714]
-- [1, 5, 2, 2715]
-- [1, 9, 2, 5843]
-- [1, 1, 3, 7134]
-- [1, 4, 3, 2722]
-- [1, 5, 3, 2723]
-- [1, 6, 3, 5849]
-- [1, 7, 3, 5850]
-- [1, 8, 3, 5852]
-- [1, 9, 3, 5851]
-- [1, 13, 3, 7134]
-- [1, 2, 4, 6032]
-- [1, 3, 4, 6034]
-- [1, 13, 4, 4077]
-- [1, 1, 5, 3466]
-- [1, 2, 5, 3467]
-- [1, 1, 6, 3474]
-- [1, 2, 6, 3475]
-- [1, 11, 6, 2712]
-- [1, 12, 6, 2713]
-- [1, 13, 6, 2255]
-- [1, 2, 7, 7177]
-- [1, 12, 7, 7177]
-- [1, 5, 8, 4077]
-- [1, 6, 8, 7496]
-- [1, 7, 8, 7497]
-- [1, 8, 8, 7498]
-- [1, 9, 8, 4077]
-- [1, 6, 9, 7512]
-- [1, 7, 9, 444]
-- [1, 8, 9, 7514]
-- [2, 4, 1, 2706]
-- [2, 5, 1, 2707]
-- [2, 1, 2, 7126]
-- [2, 13, 2, 7126]
-- [2, 2, 3, 6024]
-- [2, 3, 3, 6026]
-- [2, 1, 5, 3428]
-- [2, 2, 5, 4528]
-- [2, 11, 5, 2704]
-- [2, 12, 5, 2705]
-- [2, 13, 5, 2247]
+biome: interior
+palette: interior
+tileset: 34
+map: '.........................
+
+  .........................
+
+  .........................
+
+  .........................
+
+  .........................
+
+  .........................
+
+  .........................
+
+  .........................
+
+  .........................
+
+  .........................
+
+  .........................
+
+  .........................
+
+  .........................
+
+  .........................
+
+  .........................
+
+  .........................
+
+  .........................
+
+  .........................
+
+  '
+tiles:
+- tile: 1408
+  at: [0, 0]
+  layer: 0
+- tile: 1409
+  at: [1, 0]
+  layer: 0
+- tile: 1409
+  at: [2, 0]
+  layer: 0
+- tile: 1409
+  at: [3, 0]
+  layer: 0
+- tile: 1409
+  at: [4, 0]
+  layer: 0
+- tile: 1409
+  at: [5, 0]
+  layer: 0
+- tile: 1409
+  at: [6, 0]
+  layer: 0
+- tile: 1409
+  at: [7, 0]
+  layer: 0
+- tile: 1409
+  at: [8, 0]
+  layer: 0
+- tile: 1409
+  at: [9, 0]
+  layer: 0
+- tile: 1409
+  at: [10, 0]
+  layer: 0
+- tile: 1409
+  at: [11, 0]
+  layer: 0
+- tile: 1409
+  at: [12, 0]
+  layer: 0
+- tile: 1409
+  at: [13, 0]
+  layer: 0
+- tile: 1409
+  at: [14, 0]
+  layer: 0
+- tile: 1409
+  at: [15, 0]
+  layer: 0
+- tile: 1409
+  at: [16, 0]
+  layer: 0
+- tile: 1409
+  at: [17, 0]
+  layer: 0
+- tile: 1409
+  at: [18, 0]
+  layer: 0
+- tile: 1409
+  at: [19, 0]
+  layer: 0
+- tile: 1409
+  at: [20, 0]
+  layer: 0
+- tile: 1409
+  at: [21, 0]
+  layer: 0
+- tile: 1409
+  at: [22, 0]
+  layer: 0
+- tile: 1409
+  at: [23, 0]
+  layer: 0
+- tile: 1410
+  at: [24, 0]
+  layer: 0
+- tile: 1416
+  at: [0, 1]
+  layer: 0
+- tile: 1427
+  at: [1, 1]
+  layer: 0
+- tile: 1428
+  at: [2, 1]
+  layer: 0
+- tile: 1428
+  at: [3, 1]
+  layer: 0
+- tile: 1428
+  at: [4, 1]
+  layer: 0
+- tile: 1428
+  at: [5, 1]
+  layer: 0
+- tile: 1428
+  at: [6, 1]
+  layer: 0
+- tile: 1428
+  at: [7, 1]
+  layer: 0
+- tile: 1428
+  at: [8, 1]
+  layer: 0
+- tile: 1428
+  at: [9, 1]
+  layer: 0
+- tile: 1428
+  at: [10, 1]
+  layer: 0
+- tile: 1428
+  at: [11, 1]
+  layer: 0
+- tile: 1428
+  at: [12, 1]
+  layer: 0
+- tile: 1428
+  at: [13, 1]
+  layer: 0
+- tile: 1428
+  at: [14, 1]
+  layer: 0
+- tile: 1428
+  at: [15, 1]
+  layer: 0
+- tile: 1428
+  at: [16, 1]
+  layer: 0
+- tile: 1428
+  at: [17, 1]
+  layer: 0
+- tile: 1428
+  at: [18, 1]
+  layer: 0
+- tile: 1428
+  at: [19, 1]
+  layer: 0
+- tile: 1428
+  at: [20, 1]
+  layer: 0
+- tile: 1428
+  at: [21, 1]
+  layer: 0
+- tile: 1428
+  at: [22, 1]
+  layer: 0
+- tile: 1429
+  at: [23, 1]
+  layer: 0
+- tile: 1418
+  at: [24, 1]
+  layer: 0
+- tile: 1416
+  at: [0, 2]
+  layer: 0
+- tile: 1435
+  at: [1, 2]
+  layer: 0
+- tile: 1436
+  at: [2, 2]
+  layer: 0
+- tile: 1436
+  at: [3, 2]
+  layer: 0
+- tile: 1436
+  at: [4, 2]
+  layer: 0
+- tile: 1436
+  at: [5, 2]
+  layer: 0
+- tile: 1436
+  at: [6, 2]
+  layer: 0
+- tile: 1436
+  at: [7, 2]
+  layer: 0
+- tile: 1436
+  at: [8, 2]
+  layer: 0
+- tile: 1436
+  at: [9, 2]
+  layer: 0
+- tile: 1436
+  at: [10, 2]
+  layer: 0
+- tile: 1436
+  at: [11, 2]
+  layer: 0
+- tile: 1436
+  at: [12, 2]
+  layer: 0
+- tile: 1436
+  at: [13, 2]
+  layer: 0
+- tile: 1436
+  at: [14, 2]
+  layer: 0
+- tile: 1436
+  at: [15, 2]
+  layer: 0
+- tile: 1436
+  at: [16, 2]
+  layer: 0
+- tile: 1436
+  at: [17, 2]
+  layer: 0
+- tile: 1436
+  at: [18, 2]
+  layer: 0
+- tile: 1436
+  at: [19, 2]
+  layer: 0
+- tile: 1436
+  at: [20, 2]
+  layer: 0
+- tile: 1436
+  at: [21, 2]
+  layer: 0
+- tile: 1436
+  at: [22, 2]
+  layer: 0
+- tile: 1437
+  at: [23, 2]
+  layer: 0
+- tile: 1418
+  at: [24, 2]
+  layer: 0
+- tile: 1416
+  at: [0, 3]
+  layer: 0
+- tile: 1152
+  at: [1, 3]
+  layer: 0
+- tile: 1153
+  at: [2, 3]
+  layer: 0
+- tile: 1153
+  at: [3, 3]
+  layer: 0
+- tile: 1153
+  at: [4, 3]
+  layer: 0
+- tile: 1153
+  at: [5, 3]
+  layer: 0
+- tile: 1153
+  at: [6, 3]
+  layer: 0
+- tile: 1154
+  at: [7, 3]
+  layer: 0
+- tile: 7752
+  at: [8, 3]
+  layer: 0
+- tile: 7753
+  at: [9, 3]
+  layer: 0
+- tile: 7753
+  at: [10, 3]
+  layer: 0
+- tile: 7753
+  at: [11, 3]
+  layer: 0
+- tile: 7753
+  at: [12, 3]
+  layer: 0
+- tile: 7753
+  at: [13, 3]
+  layer: 0
+- tile: 7753
+  at: [14, 3]
+  layer: 0
+- tile: 7753
+  at: [15, 3]
+  layer: 0
+- tile: 7754
+  at: [16, 3]
+  layer: 0
+- tile: 1152
+  at: [17, 3]
+  layer: 0
+- tile: 1153
+  at: [18, 3]
+  layer: 0
+- tile: 1153
+  at: [19, 3]
+  layer: 0
+- tile: 1153
+  at: [20, 3]
+  layer: 0
+- tile: 1153
+  at: [21, 3]
+  layer: 0
+- tile: 1153
+  at: [22, 3]
+  layer: 0
+- tile: 1154
+  at: [23, 3]
+  layer: 0
+- tile: 1418
+  at: [24, 3]
+  layer: 0
+- tile: 1416
+  at: [0, 4]
+  layer: 0
+- tile: 1160
+  at: [1, 4]
+  layer: 0
+- tile: 1161
+  at: [2, 4]
+  layer: 0
+- tile: 1161
+  at: [3, 4]
+  layer: 0
+- tile: 1161
+  at: [4, 4]
+  layer: 0
+- tile: 1161
+  at: [5, 4]
+  layer: 0
+- tile: 1161
+  at: [6, 4]
+  layer: 0
+- tile: 1162
+  at: [7, 4]
+  layer: 0
+- tile: 7760
+  at: [8, 4]
+  layer: 0
+- tile: 7761
+  at: [9, 4]
+  layer: 0
+- tile: 7761
+  at: [10, 4]
+  layer: 0
+- tile: 7761
+  at: [11, 4]
+  layer: 0
+- tile: 7761
+  at: [12, 4]
+  layer: 0
+- tile: 7761
+  at: [13, 4]
+  layer: 0
+- tile: 7761
+  at: [14, 4]
+  layer: 0
+- tile: 7761
+  at: [15, 4]
+  layer: 0
+- tile: 7762
+  at: [16, 4]
+  layer: 0
+- tile: 1160
+  at: [17, 4]
+  layer: 0
+- tile: 1161
+  at: [18, 4]
+  layer: 0
+- tile: 1161
+  at: [19, 4]
+  layer: 0
+- tile: 1161
+  at: [20, 4]
+  layer: 0
+- tile: 1161
+  at: [21, 4]
+  layer: 0
+- tile: 1161
+  at: [22, 4]
+  layer: 0
+- tile: 1162
+  at: [23, 4]
+  layer: 0
+- tile: 1418
+  at: [24, 4]
+  layer: 0
+- tile: 1416
+  at: [0, 5]
+  layer: 0
+- tile: 1160
+  at: [1, 5]
+  layer: 0
+- tile: 1161
+  at: [2, 5]
+  layer: 0
+- tile: 1161
+  at: [3, 5]
+  layer: 0
+- tile: 1161
+  at: [4, 5]
+  layer: 0
+- tile: 1161
+  at: [5, 5]
+  layer: 0
+- tile: 1161
+  at: [6, 5]
+  layer: 0
+- tile: 1162
+  at: [7, 5]
+  layer: 0
+- tile: 7760
+  at: [8, 5]
+  layer: 0
+- tile: 7761
+  at: [9, 5]
+  layer: 0
+- tile: 7761
+  at: [10, 5]
+  layer: 0
+- tile: 7761
+  at: [11, 5]
+  layer: 0
+- tile: 7761
+  at: [12, 5]
+  layer: 0
+- tile: 7761
+  at: [13, 5]
+  layer: 0
+- tile: 7761
+  at: [14, 5]
+  layer: 0
+- tile: 7761
+  at: [15, 5]
+  layer: 0
+- tile: 7762
+  at: [16, 5]
+  layer: 0
+- tile: 1160
+  at: [17, 5]
+  layer: 0
+- tile: 1161
+  at: [18, 5]
+  layer: 0
+- tile: 1161
+  at: [19, 5]
+  layer: 0
+- tile: 1161
+  at: [20, 5]
+  layer: 0
+- tile: 1161
+  at: [21, 5]
+  layer: 0
+- tile: 1161
+  at: [22, 5]
+  layer: 0
+- tile: 1162
+  at: [23, 5]
+  layer: 0
+- tile: 1418
+  at: [24, 5]
+  layer: 0
+- tile: 1416
+  at: [0, 6]
+  layer: 0
+- tile: 1160
+  at: [1, 6]
+  layer: 0
+- tile: 1161
+  at: [2, 6]
+  layer: 0
+- tile: 1161
+  at: [3, 6]
+  layer: 0
+- tile: 1161
+  at: [4, 6]
+  layer: 0
+- tile: 1161
+  at: [5, 6]
+  layer: 0
+- tile: 1161
+  at: [6, 6]
+  layer: 0
+- tile: 1162
+  at: [7, 6]
+  layer: 0
+- tile: 7760
+  at: [8, 6]
+  layer: 0
+- tile: 7761
+  at: [9, 6]
+  layer: 0
+- tile: 7761
+  at: [10, 6]
+  layer: 0
+- tile: 7761
+  at: [11, 6]
+  layer: 0
+- tile: 7761
+  at: [12, 6]
+  layer: 0
+- tile: 7761
+  at: [13, 6]
+  layer: 0
+- tile: 7761
+  at: [14, 6]
+  layer: 0
+- tile: 7761
+  at: [15, 6]
+  layer: 0
+- tile: 7762
+  at: [16, 6]
+  layer: 0
+- tile: 1160
+  at: [17, 6]
+  layer: 0
+- tile: 1161
+  at: [18, 6]
+  layer: 0
+- tile: 1161
+  at: [19, 6]
+  layer: 0
+- tile: 1161
+  at: [20, 6]
+  layer: 0
+- tile: 1161
+  at: [21, 6]
+  layer: 0
+- tile: 1161
+  at: [22, 6]
+  layer: 0
+- tile: 1162
+  at: [23, 6]
+  layer: 0
+- tile: 1418
+  at: [24, 6]
+  layer: 0
+- tile: 1416
+  at: [0, 7]
+  layer: 0
+- tile: 1160
+  at: [1, 7]
+  layer: 0
+- tile: 1161
+  at: [2, 7]
+  layer: 0
+- tile: 1161
+  at: [3, 7]
+  layer: 0
+- tile: 1161
+  at: [4, 7]
+  layer: 0
+- tile: 1161
+  at: [5, 7]
+  layer: 0
+- tile: 1161
+  at: [6, 7]
+  layer: 0
+- tile: 1162
+  at: [7, 7]
+  layer: 0
+- tile: 7760
+  at: [8, 7]
+  layer: 0
+- tile: 7761
+  at: [9, 7]
+  layer: 0
+- tile: 7761
+  at: [10, 7]
+  layer: 0
+- tile: 7761
+  at: [11, 7]
+  layer: 0
+- tile: 7761
+  at: [12, 7]
+  layer: 0
+- tile: 7761
+  at: [13, 7]
+  layer: 0
+- tile: 7761
+  at: [14, 7]
+  layer: 0
+- tile: 7761
+  at: [15, 7]
+  layer: 0
+- tile: 7762
+  at: [16, 7]
+  layer: 0
+- tile: 1160
+  at: [17, 7]
+  layer: 0
+- tile: 1161
+  at: [18, 7]
+  layer: 0
+- tile: 1161
+  at: [19, 7]
+  layer: 0
+- tile: 1161
+  at: [20, 7]
+  layer: 0
+- tile: 1161
+  at: [21, 7]
+  layer: 0
+- tile: 1161
+  at: [22, 7]
+  layer: 0
+- tile: 1162
+  at: [23, 7]
+  layer: 0
+- tile: 1418
+  at: [24, 7]
+  layer: 0
+- tile: 1416
+  at: [0, 8]
+  layer: 0
+- tile: 1160
+  at: [1, 8]
+  layer: 0
+- tile: 1161
+  at: [2, 8]
+  layer: 0
+- tile: 1161
+  at: [3, 8]
+  layer: 0
+- tile: 1161
+  at: [4, 8]
+  layer: 0
+- tile: 1161
+  at: [5, 8]
+  layer: 0
+- tile: 1161
+  at: [6, 8]
+  layer: 0
+- tile: 1162
+  at: [7, 8]
+  layer: 0
+- tile: 7760
+  at: [8, 8]
+  layer: 0
+- tile: 7761
+  at: [9, 8]
+  layer: 0
+- tile: 7761
+  at: [10, 8]
+  layer: 0
+- tile: 7761
+  at: [11, 8]
+  layer: 0
+- tile: 7761
+  at: [12, 8]
+  layer: 0
+- tile: 7761
+  at: [13, 8]
+  layer: 0
+- tile: 7761
+  at: [14, 8]
+  layer: 0
+- tile: 7761
+  at: [15, 8]
+  layer: 0
+- tile: 7762
+  at: [16, 8]
+  layer: 0
+- tile: 1160
+  at: [17, 8]
+  layer: 0
+- tile: 1161
+  at: [18, 8]
+  layer: 0
+- tile: 1161
+  at: [19, 8]
+  layer: 0
+- tile: 1161
+  at: [20, 8]
+  layer: 0
+- tile: 1161
+  at: [21, 8]
+  layer: 0
+- tile: 1161
+  at: [22, 8]
+  layer: 0
+- tile: 1162
+  at: [23, 8]
+  layer: 0
+- tile: 1418
+  at: [24, 8]
+  layer: 0
+- tile: 1416
+  at: [0, 9]
+  layer: 0
+- tile: 1160
+  at: [1, 9]
+  layer: 0
+- tile: 1161
+  at: [2, 9]
+  layer: 0
+- tile: 1161
+  at: [3, 9]
+  layer: 0
+- tile: 1161
+  at: [4, 9]
+  layer: 0
+- tile: 1161
+  at: [5, 9]
+  layer: 0
+- tile: 1161
+  at: [6, 9]
+  layer: 0
+- tile: 1162
+  at: [7, 9]
+  layer: 0
+- tile: 7760
+  at: [8, 9]
+  layer: 0
+- tile: 7761
+  at: [9, 9]
+  layer: 0
+- tile: 536
+  at: [10, 9]
+  layer: 0
+- tile: 537
+  at: [11, 9]
+  layer: 0
+- tile: 538
+  at: [12, 9]
+  layer: 0
+- tile: 539
+  at: [13, 9]
+  layer: 0
+- tile: 540
+  at: [14, 9]
+  layer: 0
+- tile: 7761
+  at: [15, 9]
+  layer: 0
+- tile: 7762
+  at: [16, 9]
+  layer: 0
+- tile: 1160
+  at: [17, 9]
+  layer: 0
+- tile: 1161
+  at: [18, 9]
+  layer: 0
+- tile: 1161
+  at: [19, 9]
+  layer: 0
+- tile: 1161
+  at: [20, 9]
+  layer: 0
+- tile: 1161
+  at: [21, 9]
+  layer: 0
+- tile: 1161
+  at: [22, 9]
+  layer: 0
+- tile: 1162
+  at: [23, 9]
+  layer: 0
+- tile: 1418
+  at: [24, 9]
+  layer: 0
+- tile: 1416
+  at: [0, 10]
+  layer: 0
+- tile: 1160
+  at: [1, 10]
+  layer: 0
+- tile: 1161
+  at: [2, 10]
+  layer: 0
+- tile: 1161
+  at: [3, 10]
+  layer: 0
+- tile: 1161
+  at: [4, 10]
+  layer: 0
+- tile: 1161
+  at: [5, 10]
+  layer: 0
+- tile: 1161
+  at: [6, 10]
+  layer: 0
+- tile: 1162
+  at: [7, 10]
+  layer: 0
+- tile: 7760
+  at: [8, 10]
+  layer: 0
+- tile: 7761
+  at: [9, 10]
+  layer: 0
+- tile: 544
+  at: [10, 10]
+  layer: 0
+- tile: 545
+  at: [11, 10]
+  layer: 0
+- tile: 546
+  at: [12, 10]
+  layer: 0
+- tile: 547
+  at: [13, 10]
+  layer: 0
+- tile: 548
+  at: [14, 10]
+  layer: 0
+- tile: 7761
+  at: [15, 10]
+  layer: 0
+- tile: 7762
+  at: [16, 10]
+  layer: 0
+- tile: 1160
+  at: [17, 10]
+  layer: 0
+- tile: 1161
+  at: [18, 10]
+  layer: 0
+- tile: 1161
+  at: [19, 10]
+  layer: 0
+- tile: 1161
+  at: [20, 10]
+  layer: 0
+- tile: 1161
+  at: [21, 10]
+  layer: 0
+- tile: 1161
+  at: [22, 10]
+  layer: 0
+- tile: 1162
+  at: [23, 10]
+  layer: 0
+- tile: 1418
+  at: [24, 10]
+  layer: 0
+- tile: 1416
+  at: [0, 11]
+  layer: 0
+- tile: 1160
+  at: [1, 11]
+  layer: 0
+- tile: 1161
+  at: [2, 11]
+  layer: 0
+- tile: 5420
+  at: [3, 11]
+  layer: 0
+- tile: 5420
+  at: [4, 11]
+  layer: 0
+- tile: 1161
+  at: [5, 11]
+  layer: 0
+- tile: 1161
+  at: [6, 11]
+  layer: 0
+- tile: 1162
+  at: [7, 11]
+  layer: 0
+- tile: 7760
+  at: [8, 11]
+  layer: 0
+- tile: 7761
+  at: [9, 11]
+  layer: 0
+- tile: 552
+  at: [10, 11]
+  layer: 0
+- tile: 553
+  at: [11, 11]
+  layer: 0
+- tile: 554
+  at: [12, 11]
+  layer: 0
+- tile: 555
+  at: [13, 11]
+  layer: 0
+- tile: 556
+  at: [14, 11]
+  layer: 0
+- tile: 7761
+  at: [15, 11]
+  layer: 0
+- tile: 7762
+  at: [16, 11]
+  layer: 0
+- tile: 1160
+  at: [17, 11]
+  layer: 0
+- tile: 1161
+  at: [18, 11]
+  layer: 0
+- tile: 1161
+  at: [19, 11]
+  layer: 0
+- tile: 1161
+  at: [20, 11]
+  layer: 0
+- tile: 1161
+  at: [21, 11]
+  layer: 0
+- tile: 1161
+  at: [22, 11]
+  layer: 0
+- tile: 1162
+  at: [23, 11]
+  layer: 0
+- tile: 1418
+  at: [24, 11]
+  layer: 0
+- tile: 1416
+  at: [0, 12]
+  layer: 0
+- tile: 1160
+  at: [1, 12]
+  layer: 0
+- tile: 1161
+  at: [2, 12]
+  layer: 0
+- tile: 5420
+  at: [3, 12]
+  layer: 0
+- tile: 5420
+  at: [4, 12]
+  layer: 0
+- tile: 1161
+  at: [5, 12]
+  layer: 0
+- tile: 1161
+  at: [6, 12]
+  layer: 0
+- tile: 1162
+  at: [7, 12]
+  layer: 0
+- tile: 7760
+  at: [8, 12]
+  layer: 0
+- tile: 7761
+  at: [9, 12]
+  layer: 0
+- tile: 560
+  at: [10, 12]
+  layer: 0
+- tile: 561
+  at: [11, 12]
+  layer: 0
+- tile: 562
+  at: [12, 12]
+  layer: 0
+- tile: 563
+  at: [13, 12]
+  layer: 0
+- tile: 564
+  at: [14, 12]
+  layer: 0
+- tile: 7761
+  at: [15, 12]
+  layer: 0
+- tile: 7762
+  at: [16, 12]
+  layer: 0
+- tile: 1160
+  at: [17, 12]
+  layer: 0
+- tile: 1161
+  at: [18, 12]
+  layer: 0
+- tile: 1161
+  at: [19, 12]
+  layer: 0
+- tile: 1161
+  at: [20, 12]
+  layer: 0
+- tile: 1161
+  at: [21, 12]
+  layer: 0
+- tile: 1161
+  at: [22, 12]
+  layer: 0
+- tile: 1162
+  at: [23, 12]
+  layer: 0
+- tile: 1418
+  at: [24, 12]
+  layer: 0
+- tile: 1416
+  at: [0, 13]
+  layer: 0
+- tile: 1160
+  at: [1, 13]
+  layer: 0
+- tile: 1161
+  at: [2, 13]
+  layer: 0
+- tile: 1161
+  at: [3, 13]
+  layer: 0
+- tile: 1161
+  at: [4, 13]
+  layer: 0
+- tile: 1161
+  at: [5, 13]
+  layer: 0
+- tile: 1161
+  at: [6, 13]
+  layer: 0
+- tile: 1162
+  at: [7, 13]
+  layer: 0
+- tile: 7760
+  at: [8, 13]
+  layer: 0
+- tile: 7761
+  at: [9, 13]
+  layer: 0
+- tile: 7761
+  at: [10, 13]
+  layer: 0
+- tile: 7761
+  at: [11, 13]
+  layer: 0
+- tile: 7761
+  at: [12, 13]
+  layer: 0
+- tile: 7761
+  at: [13, 13]
+  layer: 0
+- tile: 7761
+  at: [14, 13]
+  layer: 0
+- tile: 7761
+  at: [15, 13]
+  layer: 0
+- tile: 7762
+  at: [16, 13]
+  layer: 0
+- tile: 1160
+  at: [17, 13]
+  layer: 0
+- tile: 1161
+  at: [18, 13]
+  layer: 0
+- tile: 1161
+  at: [19, 13]
+  layer: 0
+- tile: 1161
+  at: [20, 13]
+  layer: 0
+- tile: 1161
+  at: [21, 13]
+  layer: 0
+- tile: 1161
+  at: [22, 13]
+  layer: 0
+- tile: 1162
+  at: [23, 13]
+  layer: 0
+- tile: 1418
+  at: [24, 13]
+  layer: 0
+- tile: 1416
+  at: [0, 14]
+  layer: 0
+- tile: 1160
+  at: [1, 14]
+  layer: 0
+- tile: 1161
+  at: [2, 14]
+  layer: 0
+- tile: 1161
+  at: [3, 14]
+  layer: 0
+- tile: 1161
+  at: [4, 14]
+  layer: 0
+- tile: 1161
+  at: [5, 14]
+  layer: 0
+- tile: 1161
+  at: [6, 14]
+  layer: 0
+- tile: 1162
+  at: [7, 14]
+  layer: 0
+- tile: 7760
+  at: [8, 14]
+  layer: 0
+- tile: 7761
+  at: [9, 14]
+  layer: 0
+- tile: 7761
+  at: [10, 14]
+  layer: 0
+- tile: 7761
+  at: [11, 14]
+  layer: 0
+- tile: 7761
+  at: [12, 14]
+  layer: 0
+- tile: 7761
+  at: [13, 14]
+  layer: 0
+- tile: 7761
+  at: [14, 14]
+  layer: 0
+- tile: 7761
+  at: [15, 14]
+  layer: 0
+- tile: 7762
+  at: [16, 14]
+  layer: 0
+- tile: 1160
+  at: [17, 14]
+  layer: 0
+- tile: 1161
+  at: [18, 14]
+  layer: 0
+- tile: 1161
+  at: [19, 14]
+  layer: 0
+- tile: 1161
+  at: [20, 14]
+  layer: 0
+- tile: 1161
+  at: [21, 14]
+  layer: 0
+- tile: 1161
+  at: [22, 14]
+  layer: 0
+- tile: 1162
+  at: [23, 14]
+  layer: 0
+- tile: 1418
+  at: [24, 14]
+  layer: 0
+- tile: 1416
+  at: [0, 15]
+  layer: 0
+- tile: 1168
+  at: [1, 15]
+  layer: 0
+- tile: 1169
+  at: [2, 15]
+  layer: 0
+- tile: 1169
+  at: [3, 15]
+  layer: 0
+- tile: 1169
+  at: [4, 15]
+  layer: 0
+- tile: 1169
+  at: [5, 15]
+  layer: 0
+- tile: 1169
+  at: [6, 15]
+  layer: 0
+- tile: 1170
+  at: [7, 15]
+  layer: 0
+- tile: 7768
+  at: [8, 15]
+  layer: 0
+- tile: 7769
+  at: [9, 15]
+  layer: 0
+- tile: 7769
+  at: [10, 15]
+  layer: 0
+- tile: 7769
+  at: [11, 15]
+  layer: 0
+- tile: 7769
+  at: [12, 15]
+  layer: 0
+- tile: 7769
+  at: [13, 15]
+  layer: 0
+- tile: 7769
+  at: [14, 15]
+  layer: 0
+- tile: 7769
+  at: [15, 15]
+  layer: 0
+- tile: 7770
+  at: [16, 15]
+  layer: 0
+- tile: 1168
+  at: [17, 15]
+  layer: 0
+- tile: 1169
+  at: [18, 15]
+  layer: 0
+- tile: 1169
+  at: [19, 15]
+  layer: 0
+- tile: 1169
+  at: [20, 15]
+  layer: 0
+- tile: 1169
+  at: [21, 15]
+  layer: 0
+- tile: 1169
+  at: [22, 15]
+  layer: 0
+- tile: 1170
+  at: [23, 15]
+  layer: 0
+- tile: 1418
+  at: [24, 15]
+  layer: 0
+- tile: 1424
+  at: [0, 16]
+  layer: 0
+- tile: 5550
+  at: [1, 16]
+  layer: 0
+- tile: 5550
+  at: [2, 16]
+  layer: 0
+- tile: 5550
+  at: [3, 16]
+  layer: 0
+- tile: 5550
+  at: [4, 16]
+  layer: 0
+- tile: 5550
+  at: [5, 16]
+  layer: 0
+- tile: 5550
+  at: [6, 16]
+  layer: 0
+- tile: 5550
+  at: [7, 16]
+  layer: 0
+- tile: 5550
+  at: [8, 16]
+  layer: 0
+- tile: 1422
+  at: [9, 16]
+  layer: 0
+- tile: 7752
+  at: [10, 16]
+  layer: 0
+- tile: 7753
+  at: [11, 16]
+  layer: 0
+- tile: 7753
+  at: [12, 16]
+  layer: 0
+- tile: 7753
+  at: [13, 16]
+  layer: 0
+- tile: 7754
+  at: [14, 16]
+  layer: 0
+- tile: 1423
+  at: [15, 16]
+  layer: 0
+- tile: 5550
+  at: [16, 16]
+  layer: 0
+- tile: 5550
+  at: [17, 16]
+  layer: 0
+- tile: 5550
+  at: [18, 16]
+  layer: 0
+- tile: 5550
+  at: [19, 16]
+  layer: 0
+- tile: 5550
+  at: [20, 16]
+  layer: 0
+- tile: 5550
+  at: [21, 16]
+  layer: 0
+- tile: 5550
+  at: [22, 16]
+  layer: 0
+- tile: 5550
+  at: [23, 16]
+  layer: 0
+- tile: 1426
+  at: [24, 16]
+  layer: 0
+- tile: 5437
+  at: [0, 17]
+  layer: 0
+- tile: 5437
+  at: [1, 17]
+  layer: 0
+- tile: 5437
+  at: [2, 17]
+  layer: 0
+- tile: 5437
+  at: [3, 17]
+  layer: 0
+- tile: 5437
+  at: [4, 17]
+  layer: 0
+- tile: 5437
+  at: [5, 17]
+  layer: 0
+- tile: 5437
+  at: [6, 17]
+  layer: 0
+- tile: 5437
+  at: [7, 17]
+  layer: 0
+- tile: 5437
+  at: [8, 17]
+  layer: 0
+- tile: 1424
+  at: [9, 17]
+  layer: 0
+- tile: 1422
+  at: [10, 17]
+  layer: 0
+- tile: 7752
+  at: [11, 17]
+  layer: 0
+- tile: 7753
+  at: [12, 17]
+  layer: 0
+- tile: 7754
+  at: [13, 17]
+  layer: 0
+- tile: 1423
+  at: [14, 17]
+  layer: 0
+- tile: 1426
+  at: [15, 17]
+  layer: 0
+- tile: 5437
+  at: [16, 17]
+  layer: 0
+- tile: 5437
+  at: [17, 17]
+  layer: 0
+- tile: 5437
+  at: [18, 17]
+  layer: 0
+- tile: 5437
+  at: [19, 17]
+  layer: 0
+- tile: 5437
+  at: [20, 17]
+  layer: 0
+- tile: 5437
+  at: [21, 17]
+  layer: 0
+- tile: 5437
+  at: [22, 17]
+  layer: 0
+- tile: 5437
+  at: [23, 17]
+  layer: 0
+- tile: 5437
+  at: [24, 17]
+  layer: 0
+- tile: 7124
+  at: [2, 1]
+  layer: 1
+- tile: 7125
+  at: [3, 1]
+  layer: 1
+- tile: 7356
+  at: [5, 1]
+  layer: 1
+- tile: 7357
+  at: [6, 1]
+  layer: 1
+- tile: 5195
+  at: [8, 1]
+  layer: 1
+- tile: 5196
+  at: [9, 1]
+  layer: 1
+- tile: 2028
+  at: [12, 1]
+  layer: 1
+- tile: 5198
+  at: [15, 1]
+  layer: 1
+- tile: 5197
+  at: [16, 1]
+  layer: 1
+- tile: 2704
+  at: [18, 1]
+  layer: 1
+- tile: 2705
+  at: [19, 1]
+  layer: 1
+- tile: 4730
+  at: [21, 1]
+  layer: 1
+- tile: 4731
+  at: [22, 1]
+  layer: 1
+- tile: 2028
+  at: [23, 1]
+  layer: 1
+- tile: 7132
+  at: [2, 2]
+  layer: 1
+- tile: 7133
+  at: [3, 2]
+  layer: 1
+- tile: 7364
+  at: [5, 2]
+  layer: 1
+- tile: 7365
+  at: [6, 2]
+  layer: 1
+- tile: 5203
+  at: [8, 2]
+  layer: 1
+- tile: 5204
+  at: [9, 2]
+  layer: 1
+- tile: 5206
+  at: [15, 2]
+  layer: 1
+- tile: 5205
+  at: [16, 2]
+  layer: 1
+- tile: 2712
+  at: [18, 2]
+  layer: 1
+- tile: 2713
+  at: [19, 2]
+  layer: 1
+- tile: 4738
+  at: [21, 2]
+  layer: 1
+- tile: 4739
+  at: [22, 2]
+  layer: 1
+- tile: 5710
+  at: [1, 3]
+  layer: 1
+- tile: 5683
+  at: [2, 3]
+  layer: 1
+- tile: 5684
+  at: [3, 3]
+  layer: 1
+- tile: 5685
+  at: [4, 3]
+  layer: 1
+- tile: 5710
+  at: [5, 3]
+  layer: 1
+- tile: 5709
+  at: [7, 3]
+  layer: 1
+- tile: 5709
+  at: [8, 3]
+  layer: 1
+- tile: 5970
+  at: [9, 3]
+  layer: 1
+- tile: 5709
+  at: [12, 3]
+  layer: 1
+- tile: 5709
+  at: [13, 3]
+  layer: 1
+- tile: 5709
+  at: [14, 3]
+  layer: 1
+- tile: 5973
+  at: [15, 3]
+  layer: 1
+- tile: 5709
+  at: [16, 3]
+  layer: 1
+- tile: 5709
+  at: [18, 3]
+  layer: 1
+- tile: 5709
+  at: [19, 3]
+  layer: 1
+- tile: 5709
+  at: [20, 3]
+  layer: 1
+- tile: 5709
+  at: [21, 3]
+  layer: 1
+- tile: 5709
+  at: [22, 3]
+  layer: 1
+- tile: 5691
+  at: [2, 4]
+  layer: 1
+- tile: 5692
+  at: [3, 4]
+  layer: 1
+- tile: 5693
+  at: [4, 4]
+  layer: 1
+- tile: 5716
+  at: [5, 4]
+  layer: 1
+- tile: 2255
+  at: [6, 4]
+  layer: 1
+- tile: 5716
+  at: [7, 4]
+  layer: 1
+- tile: 5970
+  at: [9, 4]
+  layer: 1
+- tile: 6035
+  at: [10, 4]
+  layer: 1
+- tile: 6036
+  at: [11, 4]
+  layer: 1
+- tile: 5973
+  at: [15, 4]
+  layer: 1
+- tile: 5855
+  at: [17, 4]
+  layer: 1
+- tile: 5716
+  at: [18, 4]
+  layer: 1
+- tile: 5423
+  at: [23, 4]
+  layer: 1
+- tile: 5423
+  at: [1, 5]
+  layer: 1
+- tile: 5699
+  at: [2, 5]
+  layer: 1
+- tile: 5700
+  at: [3, 5]
+  layer: 1
+- tile: 5701
+  at: [4, 5]
+  layer: 1
+- tile: 5716
+  at: [5, 5]
+  layer: 1
+- tile: 5423
+  at: [8, 5]
+  layer: 1
+- tile: 5952
+  at: [9, 5]
+  layer: 1
+- tile: 6043
+  at: [10, 5]
+  layer: 1
+- tile: 6044
+  at: [11, 5]
+  layer: 1
+- tile: 5423
+  at: [14, 5]
+  layer: 1
+- tile: 5955
+  at: [15, 5]
+  layer: 1
+- tile: 5423
+  at: [16, 5]
+  layer: 1
+- tile: 5709
+  at: [17, 5]
+  layer: 1
+- tile: 5716
+  at: [1, 6]
+  layer: 1
+- tile: 5960
+  at: [9, 6]
+  layer: 1
+- tile: 5961
+  at: [10, 6]
+  layer: 1
+- tile: 5961
+  at: [11, 6]
+  layer: 1
+- tile: 5962
+  at: [12, 6]
+  layer: 1
+- tile: 5961
+  at: [13, 6]
+  layer: 1
+- tile: 5961
+  at: [14, 6]
+  layer: 1
+- tile: 5963
+  at: [15, 6]
+  layer: 1
+- tile: 5716
+  at: [16, 6]
+  layer: 1
+- tile: 5716
+  at: [1, 7]
+  layer: 1
+- tile: 5709
+  at: [9, 7]
+  layer: 1
+- tile: 5709
+  at: [10, 7]
+  layer: 1
+- tile: 5709
+  at: [11, 7]
+  layer: 1
+- tile: 5709
+  at: [12, 7]
+  layer: 1
+- tile: 5709
+  at: [13, 7]
+  layer: 1
+- tile: 5709
+  at: [14, 7]
+  layer: 1
+- tile: 5709
+  at: [15, 7]
+  layer: 1
+- tile: 2756
+  at: [19, 7]
+  layer: 1
+- tile: 2757
+  at: [20, 7]
+  layer: 1
+- tile: 2758
+  at: [21, 7]
+  layer: 1
+- tile: 2759
+  at: [22, 7]
+  layer: 1
+- tile: 2764
+  at: [19, 8]
+  layer: 1
+- tile: 2765
+  at: [20, 8]
+  layer: 1
+- tile: 2766
+  at: [21, 8]
+  layer: 1
+- tile: 2767
+  at: [22, 8]
+  layer: 1
+- tile: 2478
+  at: [1, 9]
+  layer: 1
+- tile: 5589
+  at: [3, 9]
+  layer: 1
+- tile: 5590
+  at: [4, 9]
+  layer: 1
+- tile: 5591
+  at: [5, 9]
+  layer: 1
+- tile: 5716
+  at: [6, 9]
+  layer: 1
+- tile: 3649
+  at: [8, 9]
+  layer: 1
+- tile: 5716
+  at: [9, 9]
+  layer: 1
+- tile: 3649
+  at: [16, 9]
+  layer: 1
+- tile: 5716
+  at: [17, 9]
+  layer: 1
+- tile: 5411
+  at: [2, 10]
+  layer: 1
+- tile: 5412
+  at: [3, 10]
+  layer: 1
+- tile: 5412
+  at: [4, 10]
+  layer: 1
+- tile: 5412
+  at: [5, 10]
+  layer: 1
+- tile: 5413
+  at: [6, 10]
+  layer: 1
+- tile: 5709
+  at: [8, 10]
+  layer: 1
+- tile: 5709
+  at: [16, 10]
+  layer: 1
+- tile: 5952
+  at: [18, 10]
+  layer: 1
+- tile: 5955
+  at: [22, 10]
+  layer: 1
+- tile: 5423
+  at: [23, 10]
+  layer: 1
+- tile: 2255
+  at: [1, 11]
+  layer: 1
+- tile: 5419
+  at: [2, 11]
+  layer: 1
+- tile: 3466
+  at: [3, 11]
+  layer: 1
+- tile: 3467
+  at: [4, 11]
+  layer: 1
+- tile: 5420
+  at: [5, 11]
+  layer: 1
+- tile: 5421
+  at: [6, 11]
+  layer: 1
+- tile: 5960
+  at: [18, 11]
+  layer: 1
+- tile: 5961
+  at: [19, 11]
+  layer: 1
+- tile: 5961
+  at: [20, 11]
+  layer: 1
+- tile: 5961
+  at: [21, 11]
+  layer: 1
+- tile: 5963
+  at: [22, 11]
+  layer: 1
+- tile: 5716
+  at: [1, 12]
+  layer: 1
+- tile: 5419
+  at: [2, 12]
+  layer: 1
+- tile: 3474
+  at: [3, 12]
+  layer: 1
+- tile: 3475
+  at: [4, 12]
+  layer: 1
+- tile: 5420
+  at: [5, 12]
+  layer: 1
+- tile: 5421
+  at: [6, 12]
+  layer: 1
+- tile: 5709
+  at: [18, 12]
+  layer: 1
+- tile: 5709
+  at: [19, 12]
+  layer: 1
+- tile: 5709
+  at: [20, 12]
+  layer: 1
+- tile: 5709
+  at: [21, 12]
+  layer: 1
+- tile: 5709
+  at: [22, 12]
+  layer: 1
+- tile: 5716
+  at: [1, 13]
+  layer: 1
+- tile: 5419
+  at: [2, 13]
+  layer: 1
+- tile: 5420
+  at: [3, 13]
+  layer: 1
+- tile: 5420
+  at: [4, 13]
+  layer: 1
+- tile: 5420
+  at: [5, 13]
+  layer: 1
+- tile: 5421
+  at: [6, 13]
+  layer: 1
+- tile: 7172
+  at: [11, 13]
+  layer: 1
+- tile: 7173
+  at: [12, 13]
+  layer: 1
+- tile: 7174
+  at: [13, 13]
+  layer: 1
+- tile: 5716
+  at: [1, 14]
+  layer: 1
+- tile: 5358
+  at: [2, 14]
+  layer: 1
+- tile: 5359
+  at: [3, 14]
+  layer: 1
+- tile: 5428
+  at: [4, 14]
+  layer: 1
+- tile: 5423
+  at: [5, 14]
+  layer: 1
+- tile: 5429
+  at: [6, 14]
+  layer: 1
+- tile: 5423
+  at: [8, 14]
+  layer: 1
+- tile: 5716
+  at: [9, 14]
+  layer: 1
+- tile: 7180
+  at: [11, 14]
+  layer: 1
+- tile: 7181
+  at: [12, 14]
+  layer: 1
+- tile: 7182
+  at: [13, 14]
+  layer: 1
+- tile: 5423
+  at: [16, 14]
+  layer: 1
+- tile: 5716
+  at: [17, 14]
+  layer: 1
+- tile: 3313
+  at: [22, 14]
+  layer: 1
+- tile: 5124
+  at: [23, 14]
+  layer: 1
+- tile: 5716
+  at: [1, 15]
+  layer: 1
+- tile: 5366
+  at: [2, 15]
+  layer: 1
+- tile: 5367
+  at: [3, 15]
+  layer: 1
+- tile: 7180
+  at: [11, 15]
+  layer: 1
+- tile: 7181
+  at: [12, 15]
+  layer: 1
+- tile: 7182
+  at: [13, 15]
+  layer: 1
+- tile: 2255
+  at: [20, 15]
+  layer: 1
+- tile: 1425
+  at: [1, 16]
+  layer: 1
+- tile: 1425
+  at: [2, 16]
+  layer: 1
+- tile: 1425
+  at: [3, 16]
+  layer: 1
+- tile: 1425
+  at: [4, 16]
+  layer: 1
+- tile: 1425
+  at: [5, 16]
+  layer: 1
+- tile: 1425
+  at: [6, 16]
+  layer: 1
+- tile: 1425
+  at: [7, 16]
+  layer: 1
+- tile: 1425
+  at: [8, 16]
+  layer: 1
+- tile: 4077
+  at: [10, 16]
+  layer: 1
+- tile: 7180
+  at: [11, 16]
+  layer: 1
+- tile: 7181
+  at: [12, 16]
+  layer: 1
+- tile: 7182
+  at: [13, 16]
+  layer: 1
+- tile: 4077
+  at: [14, 16]
+  layer: 1
+- tile: 1425
+  at: [16, 16]
+  layer: 1
+- tile: 1425
+  at: [17, 16]
+  layer: 1
+- tile: 1425
+  at: [18, 16]
+  layer: 1
+- tile: 1425
+  at: [19, 16]
+  layer: 1
+- tile: 1425
+  at: [20, 16]
+  layer: 1
+- tile: 1425
+  at: [21, 16]
+  layer: 1
+- tile: 1425
+  at: [22, 16]
+  layer: 1
+- tile: 1425
+  at: [23, 16]
+  layer: 1
+- tile: 7188
+  at: [11, 17]
+  layer: 1
+- tile: 7189
+  at: [12, 17]
+  layer: 1
+- tile: 7190
+  at: [13, 17]
+  layer: 1
+- tile: 5675
+  at: [2, 2]
+  layer: 2
+- tile: 5676
+  at: [3, 2]
+  layer: 2
+- tile: 5677
+  at: [4, 2]
+  layer: 2
+- tile: 5709
+  at: [2, 3]
+  layer: 2
+- tile: 2247
+  at: [6, 3]
+  layer: 2
+- tile: 6027
+  at: [10, 3]
+  layer: 2
+- tile: 6028
+  at: [11, 3]
+  layer: 2
+- tile: 5847
+  at: [17, 3]
+  layer: 2
+- tile: 5415
+  at: [23, 3]
+  layer: 2
+- tile: 5415
+  at: [1, 4]
+  layer: 2
+- tile: 5415
+  at: [8, 4]
+  layer: 2
+- tile: 5415
+  at: [14, 4]
+  layer: 2
+- tile: 5415
+  at: [16, 4]
+  layer: 2
+- tile: 2748
+  at: [19, 6]
+  layer: 2
+- tile: 2749
+  at: [20, 6]
+  layer: 2
+- tile: 2750
+  at: [21, 6]
+  layer: 2
+- tile: 2751
+  at: [22, 6]
+  layer: 2
+- tile: 3633
+  at: [8, 7]
+  layer: 2
+- tile: 3633
+  at: [16, 7]
+  layer: 2
+- tile: 2470
+  at: [1, 8]
+  layer: 2
+- tile: 5581
+  at: [3, 8]
+  layer: 2
+- tile: 5582
+  at: [4, 8]
+  layer: 2
+- tile: 5583
+  at: [5, 8]
+  layer: 2
+- tile: 3641
+  at: [8, 8]
+  layer: 2
+- tile: 3641
+  at: [16, 8]
+  layer: 2
+- tile: 1176
+  at: [3, 9]
+  layer: 2
+- tile: 1176
+  at: [4, 9]
+  layer: 2
+- tile: 1176
+  at: [5, 9]
+  layer: 2
+- tile: 5415
+  at: [23, 9]
+  layer: 2
+- tile: 2247
+  at: [1, 10]
+  layer: 2
+- tile: 5709
+  at: [3, 10]
+  layer: 2
+- tile: 5709
+  at: [4, 10]
+  layer: 2
+- tile: 5709
+  at: [5, 10]
+  layer: 2
+- tile: 3428
+  at: [3, 11]
+  layer: 2
+- tile: 4528
+  at: [4, 11]
+  layer: 2
+- tile: 5350
+  at: [2, 13]
+  layer: 2
+- tile: 5351
+  at: [3, 13]
+  layer: 2
+- tile: 5415
+  at: [5, 13]
+  layer: 2
+- tile: 5415
+  at: [8, 13]
+  layer: 2
+- tile: 5415
+  at: [16, 13]
+  layer: 2
+- tile: 3305
+  at: [22, 13]
+  layer: 2
+- tile: 5116
+  at: [23, 13]
+  layer: 2
+- tile: 2247
+  at: [20, 14]
+  layer: 2
+- tile: 5716
+  at: [10, 16]
+  layer: 2
 events:
+- type: exit
+  name: Exit West
+  at: [11, 17]
+  link: LC_PC
+  arrive: [12, 16, up]
+- type: exit
+  name: Exit Center
+  at: [12, 17]
+  link: LC_PC
+  arrive: [12, 16, up]
+- type: exit
+  name: Exit East
+  at: [13, 17]
+  link: LC_PC
+  arrive: [12, 16, up]
+- type: mart
+  name: Center Supply Clerk
+  at: [20, 10]
+  sprite: NPC 19
+  dir: down
+  greeting: 'Supply Clerk: Welcome to Lumen Concourse''s Grand Center! We stock travel essentials here — and Lumen Arcade next door carries TMs, stones, and vitamins!'
+  items: [POKEBALL, GREATBALL, POTION, SUPERPOTION, HYPERPOTION, ANTIDOTE, PARALYZEHEAL, AWAKENING, BURNHEAL, ICEHEAL, SUPERREPEL, ESCAPEROPE]
+- type: event
+  name: News screen
+  at: [19, 2]
+  pages:
+  - trigger: action
+    commands: ['The news screen: TEN YEARS OF LIGHT. Highlights of the anniversary parade, on a loop.']
+  - cond: {switch: CH5_MANDATE}
+    trigger: action
+    commands: ['The news screen: the Sovereign, gravely: "Meridian is granted the Mandate wherever a Lattice stands. Velmora endures."']
+- type: event
+  name: Wardens Circular Board
+  at: [22, 14]
+  pages:
+  - trigger: action
+    commands:
+    - {script: 'pbMessage(_INTL("WARDENS'' CIRCULAR — Lumen Concourse: TEN YEARS OF LIGHT gala banners line the Spire District. Circuit Gym remains open for Accord
+        challengers."))'}
+- type: event
+  name: Guest Rest Bench
+  at: [3, 9]
+  pages:
+  - trigger: action
+    commands:
+    - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
+        \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
+- type: event
+  name: Guest Rest Bench East
+  at: [4, 9]
+  pages:
+  - trigger: action
+    commands:
+    - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
+        \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
 - type: event
   name: Gale Post desk
-  at: [3, 6]
+  at: [2, 11]
   pages:
-  - graphic: {sprite: NPC 16, dir: down}
+  - graphic: {sprite: NPC 14, dir: right}
+    trigger: action
+    move: fixed
     commands:
     - 'GALE POST DESK: "I''ve been invited to the Spire''s gala. I am not going. There is nothing in that building I want to see again. — I.L."'
     - {script: 'pfm_item(:KELPTEA, 1, "KELP TEA BAG") rescue nil'}
     - Four. She's not even pretending these are a joke any more.
     - selfswitch: [A, true]
   - cond: {self: A}
-    graphic: {sprite: NPC 16, dir: down}
+    graphic: {sprite: NPC 14, dir: right}
+    trigger: action
+    move: fixed
     commands: ['Gale Post: Nothing else for you today. Lumen''s mail is all gala invitations this week.']
 - type: event
-  name: News screen
-  at: [11, 6]
+  name: Concourse Commuter
+  at: [6, 12]
   pages:
-  - commands: ['The news screen: TEN YEARS OF LIGHT. Highlights of the anniversary parade, on a loop.']
-  - cond: {switch: CH5_MANDATE}
-    commands: ['The news screen: the Sovereign, gravely: "Meridian is granted the Mandate wherever a Lattice stands. Velmora endures."']
+  - graphic: {sprite: NPC 20, dir: left}
+    trigger: action
+    move: fixed
+    commands: ['Commuter: Even the healing pods here tap Meridian''s clean Concourse mains — quietest brass-deco hall in the whole capital.', 'Commuter: Heading to
+        Circuit Gym? Watch the Electric Terrain switches in the Switchroom!']
+- type: event
+  name: Skyport Courier
+  at: [18, 13]
+  pages:
+  - graphic: {sprite: NPC 17, dir: up}
+    trigger: action
+    move: fixed
+    commands: ['Courier: Airship shuttles up on Skyport Terrace run like clockwork when the Spire isn''t hogging the berth.']
 - type: event
   name: Lamplight
+  at: [0, 0]
+  story: interlude1
   pages:
   - commands: []
     trigger: action
@@ -228,12 +2211,10 @@ events:
       - {script: 'pfm_card(:PF_IL1_CARD, "The same night. Ferrow''s Landing.")'}
       - transfer: {map: 106, x: 2, y: 5, dir: up}
       else:
-      - {script: 'pfm_card(:PF_ACT1_END, "END OF ACT I")'}
       - var: [CH5_STEP, 13]
       - var: [STORY_ACT, 2]
       - var: [STORY_CHAPTER, 6]
       - switch: [EDDA_SMUGGLER, true]
-      - {script: 'pf_chapter_card(6) if defined?(pf_chapter_card)'}
       - {script: pfm_fade_in(30)}
     trigger: autorun
     move: fixed
@@ -244,8 +2225,20 @@ events:
     move: fixed
     cond:
       var: [CH5_STEP, 13]
-  at: [0, 0]
-  story: interlude1
+take_events:
+- template: pokecenter
+  name: Nurse
+  at: [12, 5]
+- template: pokecenter
+  name: Healing balls
+  at: [11, 5]
+- template: pokecenter
+  name: PC
+  at: [17, 4]
+- template: pokecenter
+  name: Town Map, size(2,1)
+  at: [21, 2]
+parent: 180
 ---
 # Map 183 revamped by layouts/wave8_story_craft.py (Wave 2 Map Craft; data/raw/183.npy).
 id: 183

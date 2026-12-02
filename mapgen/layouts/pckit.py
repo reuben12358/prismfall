@@ -1045,6 +1045,8 @@ def verify_grand_pc(L, spec, counter_cells=(), label='Grand PC'):
                     over_traps.append((e.get('name'), (fx, fy), 'sign on passable tile'))
         elif et == 'event':
             for pi, pg in enumerate(e.get('pages') or [{}]):
+                if not pg.get('commands'):
+                    continue
                 trig = pg.get('trigger', 'action')
                 g = pg.get('graphic') or {}
                 has_solid = bool(g.get('sprite')) or (bool(g.get('tile')) and (ts['passages'][g['tile']] & 0x0f) == 0x0f)
@@ -1114,11 +1116,15 @@ def verify_grand_pc(L, spec, counter_cells=(), label='Grand PC'):
 
     # Check reachability of all events + take_events (including 0x80 counter interactions!)
     all_check = list(events) + [
-        {'type': 'event', 'name': te['name'], 'at': te['at'], 'pages': [{'trigger': 'action'}]}
+        {'type': 'event', 'name': te['name'], 'at': te['at'], 'pages': [{'trigger': 'action', 'commands': ['check']}]}
         for te in take_events if te.get('name') != 'Healing balls'
     ]
     missing = []
     for e in all_check:
+        if e.get('type') == 'event':
+            non_empty = [pg for pg in (e.get('pages') or []) if pg.get('commands')]
+            if non_empty and all(pg.get('trigger', 'action') in ('autorun', 'parallel') for pg in non_empty):
+                continue
         at = tuple(e['at'])
         fp = _event_footprint(e)
         et = e.get('type')
@@ -1208,8 +1214,14 @@ def build_grand_pc(
     npc_specs=None,
     extra_events=None,
     rest_ruby=None,
+    rest_names=('Guest Rest Bench', 'Guest Rest Bench East'),
     screen_ruby=None,
+    screen_name='Accord Broadcast Screen',
+    screen_event=None,
     board_ruby=None,
+    nurse_prepend=None,
+    hearth_override=None,
+    accent_coords=None,
     tone=None,
     bgm='Poke Center',
     verify=True,
@@ -1446,7 +1458,7 @@ def build_grand_pc(
         bt = int(L[1, rb0[1], sofa_x + dx])
         if bt > 0 and (ts34['passages'][bt] & 0x0f) != 0x0f and blk34 is not None:
             L[2, rb0[1], sofa_x + dx] = blk34
-    _put_pair_prop(L, cfg['hearth'], 1, rb0[1])
+    _put_pair_prop(L, hearth_override or cfg['hearth'], 1, rb0[1])
     _put_pair_prop(L, cfg['lamp'], 1, rb0[1] + 2)
     # Coffee / study table cleanly on L1 over opaque rug center on L0 -> zero white cutouts + visible L2 tabletop props!
     tbl_y = rb0[1] + 2
@@ -1547,8 +1559,9 @@ def build_grand_pc(
 
     if is_cap:
         # 4 grand framing accents at the 4 corners of the central atrium!
-        _place_accent(7, 8)
-        _place_accent(17, 8)
+        a0, a1 = accent_coords if accent_coords is not None else ((7, 8), (17, 8))
+        _place_accent(*a0)
+        _place_accent(*a1)
         _put_pair_prop(L, PLANTS[cfg['plant']], 8, 14)
         _put_pair_prop(L, PLANTS[cfg['plant']], 16, 14)
         shadow_casters.extend([('left', 9, 14), ('left', 17, 14)])
@@ -1557,8 +1570,9 @@ def build_grand_pc(
             _put_grid_force(L, FLOWER_CART, 7, 12, z_rows=(2, 1))
     else:
         # Twin atrium accents + foyer parlor trees
-        _place_accent(6, 7)
-        _place_accent(14, 7)
+        a0, a1 = accent_coords if accent_coords is not None else ((6, 7), (14, 7))
+        _place_accent(*a0)
+        _place_accent(*a1)
         _put_pair_prop(L, PLANTS[cfg['plant']], 7, 12)
         _put_pair_prop(L, PLANTS[cfg['plant']], 13, 12)
         shadow_casters.extend([('left', 8, 12), ('left', 14, 12)])
@@ -1628,16 +1642,21 @@ def build_grand_pc(
         })
 
     # Accord Broadcast Screen (on solid back wall -> 0 over_trigger!)
-    sc_script = screen_ruby or (
-        f'pbMessage(_INTL("ACCORD BROADCAST — {name}: All regional travel lanes are open. '
-        f'Remember to heal your Pokémon before heading out!"))'
-    )
-    events.append({
-        'type': 'event',
-        'name': 'Accord Broadcast Screen',
-        'at': [sc_x, sc_y],
-        'pages': [{'trigger': 'action', 'commands': [{'script': sc_script}]}],
-    })
+    if screen_event is not None:
+        ev_sc = dict(screen_event)
+        ev_sc['at'] = [sc_x, sc_y]
+        events.append(ev_sc)
+    else:
+        sc_script = screen_ruby or (
+            f'pbMessage(_INTL("ACCORD BROADCAST — {name}: All regional travel lanes are open. '
+            f'Remember to heal your Pokémon before heading out!"))'
+        )
+        events.append({
+            'type': 'event',
+            'name': screen_name,
+            'at': [sc_x, sc_y],
+            'pages': [{'trigger': 'action', 'commands': [{'script': sc_script}]}],
+        })
 
     # Wardens' Circular Board (on solid easel base -> 0 over_trigger!)
     bd_script = board_ruby or (
@@ -1658,11 +1677,11 @@ def build_grand_pc(
         'end'
     )
     events.append({
-        'type': 'event', 'name': 'Guest Rest Bench',
+        'type': 'event', 'name': rest_names[0],
         'at': list(rb0), 'pages': [{'trigger': 'action', 'commands': [{'script': rs_script}]}],
     })
     events.append({
-        'type': 'event', 'name': 'Guest Rest Bench East',
+        'type': 'event', 'name': rest_names[1],
         'at': list(rb1), 'pages': [{'trigger': 'action', 'commands': [{'script': rs_script}]}],
     })
 
@@ -1677,8 +1696,11 @@ def build_grand_pc(
     if extra_events:
         events.extend(extra_events)
 
+    nurse_te = {'template': 'pokecenter', 'name': 'Nurse', 'at': list(anc['nurse'])}
+    if nurse_prepend:
+        nurse_te['prepend'] = list(nurse_prepend)
     take_events = [
-        {'template': 'pokecenter', 'name': 'Nurse', 'at': list(anc['nurse'])},
+        nurse_te,
         {'template': 'pokecenter', 'name': 'Healing balls', 'at': list(anc['healing_balls'])},
         {'template': 'pokecenter', 'name': 'PC', 'at': list(anc['pc'])},
         {'template': 'pokecenter', 'name': 'Town Map, size(2,1)', 'at': list(anc['town_map'])},
