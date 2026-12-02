@@ -324,4 +324,18 @@ proofs `mapgen/puzzles/pit.py` (Gym 8) and `heartgarden.py` (Gym 9), in MODULES,
 ## Status: Gemini 11-27..12-02 audit agent (Claude, 2026-12-02)
 *Running note. Scope: Gemini's 21 commits 93247888..3fc04bc8 (authored "Reuben D'cunha"): static checks, Centers, player
 sheets, chapter cards, proposals, tilesets, private strict build.*
-- [ ] Started; nothing committed yet.
+- [x] Checkpoint 1 (6c36b8ee): flags.yaml registers G13/G14/G15/G17/COGS ids; mapgen/ruby/024_LegacyCalls.rb (pbHasItem?);
+  Choices.is?; check_map_events read/write-aware flags + run-time bootstrap defs; chapter cards per Gemini's 12-01 proposal.
+- [ ] Next: Centers engine heal check (2 Centers), player looks artcheck, private strict build, REVIEW / REFINE_QUEUE notes.
+
+## Status: Chapter 12 "Dead Letters" staging agent (Claude, 2026-12-02)
+*Running note. Layer `mapgen/layouts/story_ch12.py` (V133 CH12_STEP) on Gemini's Skyreach 320-326 / Gym 11 330-333;
+proof `mapgen/puzzles/galepost.py`; engine plan `tools/harness/visual/ch12/`.*
+- [ ] Started: inventory done (unbuilt: mail-ship, 732, 724-726, 334 (Gemini folded the archive into 332), 744-746,
+  Voss's office, 740). Next: the layer, the gym proof, the engine walk, the GIF.
+
+## Status: Chapter 13 "Behind the Glass" staging agent (Claude, 2026-12-02)
+*Running note. Layer: `mapgen/layouts/story_ch13.py` (V134 CH13_STEP) + `mapgen/ruby/025_Lucent.rb`; checks: `ruby -c`,
+`python3 -I tools/check_map_events.py 340 341 343 344 349 354 355`, real engine `tools/harness/visual/ch13/`.*
+- [x] Checkpoint 1 (6b8e34e8): the layer on 340 341 343 344 349 354 355 (built; 0 event errors).
+- [ ] Next: Gym 12 proof (`mapgen/puzzles/reflection.py`), engine walk, GIF, REFINE_QUEUE / REVIEW notes.
