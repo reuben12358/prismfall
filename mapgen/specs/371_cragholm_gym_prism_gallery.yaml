@@ -2111,16 +2111,18 @@ events:
   dir: right
   sight: 2
   sprite: trainer_HIKER
-  trainer: [HIKER, Anselm]
-  intro: 'Hiker Anselm: Every mirror in Bastian''s gallery has seventy years of dust behind it! Let''s knock some loose!'
-  after: 'Hiker Anselm: Sharp eyes! Now remember: the last filter crystal sets the colour!'
+  trainer: [HIKER, Dolph]
+  intro: 'Hiker Dolph: Every mirror in Bastian''s gallery has seventy years of dust behind it! Let''s knock some loose!'
+  after: 'Hiker Dolph: Sharp eyes! Now remember: the last filter crystal sets the colour!'
+  story_trainer: ch14
 - type: trainer
   name: Trainer(2)
   at: [26, 12]
   dir: left
   sight: 2
-  sprite: trainer_RUINMANIAC
-  trainer: [RUINMANIAC, Njal]
-  intro: 'Ruin Maniac Njal: The shortest beam path misses the sapphire crystal completely — just like your guard!'
-  after: 'Ruin Maniac Njal: Splendid! Go light the Blue Gate and head up into the Quarry.'
+  sprite: trainer_LADY
+  trainer: [LADY, Jacinth]
+  intro: 'Gemcutter Jacinth: The shortest beam path misses the sapphire crystal completely — just like your guard!'
+  after: 'Gemcutter Jacinth: Splendid! Go light the Blue Gate and head up into the Quarry.'
+  story_trainer: ch14
 raw: data/raw/371.npy

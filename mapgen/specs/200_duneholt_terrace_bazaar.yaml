@@ -273,3 +273,237 @@ events:
   hidden: true
   name: HiddenItem (upper terrace sand)
   fixed: true
+- type: event
+  name: Duneholt at the War's Edge (Ch14)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: pfm_fade_out(1)}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(2, 22)'}
+        - turn_right
+        wait: true
+    - {script: 'pfm_cast({ "Water queue 1" => ["NPC 10", 31, 26, 4], "Water queue 2" => ["NPC 22", 32, 26, 4], "Water queue 3" => ["NPC 05", 33, 26, 4], "Water queue
+        4" => ["NPC 19", 34, 26, 4] })'}
+    - {script: 'pfm_cast({ "Caravan-mother (leaving)" => ["NPC 04", 27, 22, 6], "Caravan woman (leaving)" => ["NPC 22", 28, 22, 6], "Drover (leaving)" => ["NPC 03",
+        29, 22, 6], "Drover 2 (leaving)" => ["NPC 17", 30, 22, 6] })'}
+    - {script: pfm_fade_in(20)}
+    - {script: 'pbSEPlay("Anim/Wind1", 50, 70)'}
+    - raw:
+      - 203
+      - [6, 14, 4]
+    - {wait: 30}
+    - move:
+        who: Water queue 1
+        route: [turn_up, wait 20, turn_left]
+        wait: false
+    - move:
+        who: Water queue 3
+        route: [step_anime_on, wait 30, step_anime_off]
+        wait: true
+    - move:
+        who: Caravan-mother (leaving)
+        route:
+        - through_on
+        - {speed: 3}
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Caravan woman (leaving)
+        route:
+        - through_on
+        - {speed: 3}
+        - wait 8
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Drover (leaving)
+        route:
+        - through_on
+        - {speed: 3}
+        - wait 16
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Drover 2 (leaving)
+        route:
+        - through_on
+        - {speed: 3}
+        - wait 24
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: false
+    - raw:
+      - 203
+      - [6, 6, 3]
+    - {wait: 70}
+    - {script: pfm_pan_home(40)}
+    - var: [DUNEHOLT_WELL, 1]
+    - selfswitch: [A, true]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH14_STEP, 10]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 10]
+      self: A
+  at: [5, 0]
+  story: ch14
+- type: event
+  name: Water queue 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [6, 0]
+  story: ch14
+- type: event
+  name: Water queue 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [7, 0]
+  story: ch14
+- type: event
+  name: Water queue 3
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [8, 0]
+  story: ch14
+- type: event
+  name: Water queue 4
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [9, 0]
+  story: ch14
+- type: event
+  name: Caravan-mother (leaving)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [10, 0]
+  story: ch14
+- type: event
+  name: Caravan woman (leaving)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [11, 0]
+  story: ch14
+- type: event
+  name: Drover (leaving)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [12, 0]
+  story: ch14
+- type: event
+  name: Drover 2 (leaving)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [13, 0]
+  story: ch14

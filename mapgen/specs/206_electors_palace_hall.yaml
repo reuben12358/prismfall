@@ -121,3 +121,129 @@ events:
     move: fixed
     commands: ['Crypt Warden: The eastern steps descend directly into the Royal Crypt corner of the Necropolis of the Electors.', 'Crypt Warden: Mind your lanterns
         down there — Channelers and Ruin Maniacs haunt the lower chambers.']
+- type: event
+  name: The Elector's Lease (Ch14)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - 'Palace Guard: The Elector''s always pleased to see a celebrity.'
+    - {script: pfm_fade_out(10)}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(14, 9)'}
+        - turn_up
+        wait: true
+    - {script: pfm_fade_in(16)}
+    - raw:
+      - 203
+      - [2, 3, 3]
+    - {wait: 24}
+    - {script: pfm_pan_home(24)}
+    - '\pf[KASSAN,happy,,Prince-Elector Kassan (Ch14)]Kassan: The ferry child! Sit, sit. Have a date. Have two.'
+    - 'Kassan: I''ve been following your career. Everyone has.'
+    - 'Kassan: It''s the only thing on the screens that isn''t the war.'
+    - '\pf[KASSAN,smug,,Prince-Elector Kassan (Ch14)]Kassan: You''ll have heard I''ve declared Ossaria neutral. Wise, everybody says.'
+    - 'Kassan: Then you''ll have heard I''ve done something cleverer. Look.'
+    - move:
+        who: Prince-Elector Kassan (Ch14)
+        route: [step_anime_on, wait 16, step_anime_off]
+        wait: true
+    - {script: 'pbSEPlay("GUI menu open", 70, 50)'}
+    - {script: 'pfm_glow(40, 30, 0, 14, 20)'}
+    - '\pf[KASSAN,happy,,Prince-Elector Kassan (Ch14)]Kassan: The Elector''s Lease.'
+    - 'Kassan: The western dunes, let to the Isenmar crown, the Ashkaar crown and the Meridian Fellowship at once.'
+    - 'Kassan: Fifty years. Paid in advance.'
+    - 'Kassan: All three of them signed it without reading the other two.'
+    - '\pf[KASSAN,smug,,Prince-Elector Kassan (Ch14)]Kassan: The Bone Sands have buried every army that ever marched into them.'
+    - 'Kassan: I only charge for the plot.'
+    - {script: 'pfm_face("Isenmar Quartermaster (Ch14)", "Ashkaar Quartermaster (Ch14)")'}
+    - {wait: 30}
+    - {script: 'pfm_face("Ashkaar Quartermaster (Ch14)", "Isenmar Quartermaster (Ch14)")'}
+    - {wait: 50}
+    - {script: 'pfm_face("Prince-Elector Kassan (Ch14)", :player)'}
+    - '\pf[KASSAN,neutral,,Prince-Elector Kassan (Ch14)]Kassan: The well? Sahar''s well? Regrettable.'
+    - 'Kassan: Meridian assures me the drill has found nothing but warm rock.'
+    - 'Kassan: Warm rock is very good for the economy.'
+    - var: [CH14_STEP, 11]
+    - selfswitch: [A, true]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH14_STEP, 10]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 10]
+      self: A
+  at: [5, 0]
+  story: ch14
+- type: event
+  name: Prince-Elector Kassan (Ch14)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: &id001 ['\pf[KASSAN,smug,,Prince-Elector Kassan (Ch14)]Kassan: Warm rock is very good for the economy.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: KASSAN, dir: down}
+    cond:
+      var: [CH14_STEP, 10]
+  - commands: *id001
+    trigger: action
+    move: fixed
+    graphic: {sprite: KASSAN, dir: down}
+    cond:
+      var: [CH14_STEP, 11]
+  at: [14, 7]
+  story: ch14
+- type: event
+  name: Meridian Paymaster (Ch14)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_ADMIN, dir: right}
+    cond:
+      var: [CH14_STEP, 10]
+  at: [12, 10]
+  story: ch14
+- type: event
+  name: Isenmar Quartermaster (Ch14)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_ISENMAR_OFFICER, dir: left}
+    cond:
+      var: [CH14_STEP, 10]
+  at: [22, 13]
+  story: ch14
+- type: event
+  name: Ashkaar Quartermaster (Ch14)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_ASHKAAR_OFFICER, dir: right}
+    cond:
+      var: [CH14_STEP, 10]
+  at: [6, 13]
+  story: ch14

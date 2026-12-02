@@ -33,152 +33,431 @@ events:
   name: Darkglass Seam Passage (784)
   at: [39, 46]
   pages:
-  - trigger: touch
-    commands:
-    - if: pbRgssExists?("Data/Map784.rxdata")
+  - commands:
+    - if: 'pbRgssExists?("Data/Map784.rxdata") ? true : false'
       then:
-      - {script: "if $game_variables[135].to_i == 9 && !(defined?(pfm?) && pfm?(:ch14_thistle_held))\n  pbMessage(_INTL(\"Thistle is holding the main lift-shaft to\
-          \ the north! Help her cut the Directorate's cages first before chasing Larch down the Darkglass seam!\"))\n  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD],\
-          \ true)\nelse\n  pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 784\n  $game_temp.player_new_x = 22\n  $game_temp.player_new_y\
-          \ = 37\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend\nend"}
+      - if: '($game_variables[135] == 9 && !pfm?(:ch14_thistle_held)) ? true : false'
+        then:
+        - '\pf[THISTLE,neutral]Thistle: I know where a thread will fall. This one falls here.'
+        - &id001
+          move:
+            who: player
+            route: [dir_fix_on, backward, dir_fix_off]
+            wait: true
+        else:
+        - {se: Door enter}
+        - {script: pfm_fade_out(8)}
+        - transfer: {map: 784, x: 22, y: 37, dir: up}
+        - {script: pfm_fade_in(8)}
       else:
-      - The black crystal gallery ahead drinks the lamplight — Darkglass Mine lies just beyond, where Helene Marchetti waits in the dark. (The Darkglass Mine map
-        is being carved in the next Act IV batch!)
-      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      - {script: 'pbSEPlay("Player bump", 70, 70)'}
+      - 'Miner: Not down the Darkglass side. Not today.'
+      - *id001
+    trigger: touch
+    move: fixed
+    story: ch14
 - type: event
   name: Ch14 Raid Aftermath Controller
   at: [0, 0]
   pages:
-  - trigger: touch
-    commands: []
-  - cond: {switch: 139}
+  - commands: []
+    trigger: action
+    move: fixed
+    story: ch14
+  - commands:
+    - {script: pfm_fade_out(10)}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(24, 28)'}
+        - turn_up
+        wait: true
+    - {script: 'pfm_cast({ "Pip (aftermath)" => ["PIP", 23, 26, 2], "Thistle (aftermath)" => ["THISTLE", 26, 27, 4], "Bastian (aftermath)" => ["BASTIAN", 24, 26,
+        2] })'}
+    - if: (pf_flag(:ROWAN_ALIVE) == true)
+      then:
+      - {script: 'pfm_cast({ "Rowan (aftermath)" => ["ROWAN", 27, 28, 4] })'}
+    - {script: pfm_fade_in(20)}
+    - move:
+        who: Pip (aftermath)
+        route: [step_anime_on, wait 30, step_anime_off]
+        wait: true
+    - '\pf[PIP,sad,,Pip (aftermath)]Pip: All of them. Every one. And the grey coats got nobody.'
+    - move:
+        who: Thistle (aftermath)
+        route: [step_anime_on, wait 24, step_anime_off]
+        wait: true
+    - '\pf[THISTLE,neutral,,Thistle (aftermath)]Thistle: I said I know where a thread will fall.'
+    - 'Thistle: I didn''t say it wouldn''t hurt.'
+    - if: (pf_flag(:ROWAN_ALIVE) == true)
+      then:
+      - {script: 'pfm_face("Rowan (aftermath)", "Thistle (aftermath)")'}
+      - '\pf[ROWAN,neutral,,Rowan (aftermath)]Rowan: That was well done.'
+      - {script: 'pfm_face("Rowan (aftermath)", :player)'}
+      - 'Rowan: The Directorate will be back. The Lantern Hollow moves tonight.'
+      - 'Rowan: West, to Gravenmoor. The dead don''t inform on anyone.'
+    - '\pf[BASTIAN,neutral,,Bastian (aftermath)]Bastian: They''ll come back with more lamps. Good luck to them.'
+    - 'Bastian: I''ve got forty years of lamps.'
+    - '\pf[BASTIAN,sad,,Bastian (aftermath)]Bastian: Go south, child. Duneholt. Sahar''s well''s gone dry, and the drill''s found something hot under it, and she
+      won''t ask for help, so I''m asking for her. Then Gravenmoor.'
+    - 'Bastian: The dead have a lot to say this year.'
+    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"South to Duneholt. Sahar Ostrand's well is dry.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text]\
+        \ = \"South to Duneholt. Sahar Ostrand's well is dry.\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — South to Duneholt.\
+        \ Sahar Ostrand's well is dry.\"))\nend"}
+    - {script: pfm_fade_out(12)}
+    - {script: 'pfm_cast({ "Pip (aftermath)" => ["", 0, 0, 2], "Thistle (aftermath)" => ["", 0, 0, 2], "Bastian (aftermath)" => ["", 0, 0, 2], "Rowan (aftermath)"
+        => ["", 0, 0, 2] })'}
+    - {script: pfm_fade_in(12)}
+    - selfswitch: [A, true]
     trigger: autorun
-    commands:
-    - {script: "if $game_switches[139] && !(defined?(pfm?) && pfm?(:ch14_refuge_aftermath))\n  pfm_set(:ch14_refuge_aftermath) if defined?(pfm_set)\n  pbMessage(_INTL(\"\
-        (The back seam. Everyone counted out and counted back in. Pip has counted them three times.)\"))\n  pbMessage(_INTL(\"\\\\pf[PIP,sad]Pip: All of them. Every\
-        \ one. And the grey coats got nobody.\"))\n  pbMessage(_INTL(\"\\\\pf[THISTLE,neutral]Thistle: (coiling her cut rope, a bandage round her hand) I said I know\
-        \ where a thread will fall. I didn't say it wouldn't hurt.\"))\n  if (defined?(pf_flag) && pf_flag(:ROWAN_ALIVE))\n    pbMessage(_INTL(\"\\\\pf[ROWAN,neutral]Rowan:\
-        \ That was well done. The Directorate will be back. The Lantern Hollow moves tonight — west, to Gravenmoor. The dead don't inform on anyone.\"))\n  end\n\
-        \  pbMessage(_INTL(\"\\\\pf[BASTIAN,neutral]Bastian: They'll come back with more lamps. Good luck to them. I've got forty years of lamps.\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[BASTIAN,sad]Bastian: Go south, child. Duneholt. Sahar's well's gone dry, and the drill's found something hot under it, and she won't ask for help,\
-        \ so I'm asking for her. Then Gravenmoor.\"))\n  $game_self_switches[[363, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nend"}
-  - cond: {self: A}
-    trigger: touch
-    commands: []
+    move: fixed
+    cond: {switch: CH14_RAID_DONE}
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: CH14_RAID_DONE, self: A}
+    story: ch14
 - type: event
   name: Thistle (Lift-Shaft Raid)
   at: [24, 9]
   pages:
-  - trigger: touch
-    commands: []
-  - cond:
-      var: [135, 9]
-    graphic: {sprite: THISTLE, dir: up}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "if (defined?(pfm?) && pfm?(:ch14_thistle_held))\n  pbMessage(_INTL(\"\\\\pf[THISTLE,neutral]Thistle: The cage's guide-rope is cut. Go — Larch went\
-        \ down the Darkglass seam in the southeast with the director's dogs after her! I'll hold this.\"))\nelse\n  pbMessage(_INTL(\"(The main shaft. Refugees file\
-        \ down the back seam, children first. Above, iron lift-cages packed with grey coats clang downward.)\"))\n  pbMessage(_INTL(\"\\\\pf[THISTLE,neutral]Thistle:\
-        \ I know where a thread will fall. This one falls here.\"))\n  hollow_st = (defined?(pf_standing) ? pf_standing(:HOLLOW).to_i : 0)\n  if hollow_st >= 3\n\
-        \    pbMessage(_INTL(\"\\\\pf[THISTLE,happy]Thistle: You've been kind to my people when it cost you. I noticed. I notice everything that isn't said. Stand\
-        \ by me.\"))\n  else\n    pbMessage(_INTL(\"\\\\pf[THISTLE,happy]Thistle: I don't owe you this. I'm doing it anyway. Stand there and don't get in my way.\"\
-        ))\n  end\n  pbMessage(_INTL(\"(The first cage hits the landing. Two Directorate officers step out!)\"))\n  pbRegisterPartner(:HOLLOW_THISTLE, \"Thistle\"\
-        , 1)\n  setBattleRule(\"field\", :CAVE)\n  win = TrainerBattle.start(:MERIDIAN_DIRECTORATE, \"Grane\", :MERIDIAN_DIRECTORATE, \"Tull\")\n  pbDeregisterPartner\n\
-        \  if win\n    pbSEPlay(\"Cut\", 90, 100) rescue pbSEPlay(\"Mining reveal\", 90, 100)\n    pbMessage(_INTL(\"(Thistle cuts the cage's guide-rope with one\
-        \ stroke. It doesn't fall. It just won't come any lower.)\"))\n    pbMessage(_INTL(\"\\\\pf[THISTLE,neutral]Thistle: Go. Larch went down the Darkglass side\
-        \ in the southeast with the director's dogs after her. I'll hold this. I've held worse.\"))\n    pfm_set(:ch14_thistle_held) if defined?(pfm_set)\n    $game_map.need_refresh\
-        \ = true\n  end\nend"}
-  - cond: {switch: 139}
+    through: true
+    story: ch14
+  - commands:
+    - {script: 'pbSEPlay("Elevator moving", 60, 90)'}
+    - raw:
+      - 203
+      - [8, 2, 3]
+    - {wait: 24}
+    - {script: pfm_pan_home(16)}
+    - move:
+        who: Thistle (Lift-Shaft Raid)
+        route: [turn_left, step_anime_on, wait 40, step_anime_off]
+        wait: true
+    - {script: 'pfm_face("Thistle (Lift-Shaft Raid)", :player)'}
+    - '\pf[THISTLE,neutral,,Thistle (Lift-Shaft Raid)]Thistle: I know where a thread will fall. This one falls here.'
+    - if: '(pf_standing(:HOLLOW).to_i >= 3) ? true : false'
+      then: ['\pf[THISTLE,happy,,Thistle (Lift-Shaft Raid)]Thistle: You''ve been kind to my people when it cost you.', 'Thistle: I noticed. I notice everything that
+          isn''t said. Stand by me.']
+      else: ['\pf[THISTLE,happy,,Thistle (Lift-Shaft Raid)]Thistle: I don''t owe you this. I''m doing it anyway.', 'Thistle: Stand there and don''t get in my way.']
+    - {script: 'pbSEPlay("Elevator end", 90, 70)
+
+        pfm_shake(3, 20, 8)'}
+    - move:
+        who: Raid Directorate Officer 1
+        route:
+        - graphic: [trainer_MERIDIAN_DIRECTORATE, 0, 2, 0]
+        - {opacity: 255}
+        - {script: 'moveto(23, 6)'}
+        - through_on
+        - down
+        - down
+        - through_off
+        wait: false
+    - move:
+        who: Raid Directorate Officer 2
+        route:
+        - graphic: [trainer_MERIDIAN_DIRECTORATE, 0, 2, 0]
+        - {opacity: 255}
+        - {script: 'moveto(25, 6)'}
+        - through_on
+        - down
+        - down
+        - through_off
+        wait: true
+    - if: pfm_ch14_shaft
+      then:
+      - move:
+          who: Thistle (Lift-Shaft Raid)
+          route: [turn_up]
+          wait: true
+      - {script: 'pbSEPlay("Cut", 90, 90)'}
+      - {wait: 10}
+      - {script: 'pbSEPlay("Elevator end", 80, 40)
+
+          pfm_shake(2, 16, 8)'}
+      - move:
+          who: Raid Directorate Officer 1
+          route:
+          - through_on
+          - up
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: Raid Directorate Officer 2
+          route:
+          - through_on
+          - up
+          - up
+          - {opacity: 0}
+          wait: true
+      - {script: 'pfm_face("Thistle (Lift-Shaft Raid)", :player)'}
+      - '\pf[THISTLE,neutral,,Thistle (Lift-Shaft Raid)]Thistle: Go. Larch went down the Darkglass side with the director''s dogs after her.'
+      - 'Thistle: I''ll hold this. I''ve held worse.'
+      - {script: 'pfm_set(:ch14_thistle_held)'}
+      - selfswitch: [A, true]
+      else:
+      - {script: 'pfm_selfsw("The Raid (Ch14)", "A", false)
+
+          pfm_selfsw("Professor Larch", "A", false)'}
+      - {exit: true}
     trigger: touch
-    commands: []
+    move: fixed
+    graphic: {sprite: THISTLE, dir: up}
+    cond:
+      var: [CH14_STEP, 9]
+    story: ch14
+  - commands: ['\pf[THISTLE,neutral,,Thistle (Lift-Shaft Raid)]Thistle: Go. Larch went down the Darkglass side with the director''s dogs after her.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: THISTLE, dir: up}
+    cond:
+      var: [CH14_STEP, 9]
+      self: A
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: CH14_RAID_DONE}
+    story: ch14
 - type: event
   name: Raid Directorate Officer 1
   at: [22, 8]
   pages:
-  - trigger: touch
-    commands: []
-  - cond:
-      var: [135, 9]
-    graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: down}
+  - commands: []
     trigger: action
     move: fixed
-    commands: ['Directorate Officer: Step away from the shaft-head! Speak to that Hollow insurgent if you mean to obstruct the Mandate!']
-  - cond: {switch: 139}
-    trigger: touch
-    commands: []
+    through: true
+    story: ch14
 - type: event
   name: Raid Directorate Officer 2
   at: [26, 8]
   pages:
-  - trigger: touch
-    commands: []
-  - cond:
-      var: [135, 9]
-    graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: down}
+  - commands: []
     trigger: action
     move: fixed
-    commands: ['Directorate Officer: Step away from the shaft-head! Speak to that Hollow insurgent if you mean to obstruct the Mandate!']
-  - cond: {switch: 139}
-    trigger: touch
-    commands: []
+    through: true
+    story: ch14
 - type: event
   name: Pip (Deep Seams)
   at: [21, 17]
   pages:
-  - graphic: {sprite: PIP, dir: down}
+  - commands:
+    - '\pf[PIP,happy,,Pip (Deep Seams)]Pip: Welcome to the Tunnel Relay! Three heats through the ladders and lifts against my board times.'
+    - '\pf[PIP,smug,,Pip (Deep Seams)]Pip: Tally of times Grandad ''couldn''t hear'' the Directorate this week: eleven. Want to see the relay board?'
+    - {script: "if pbConfirmMessage(_INTL(\"Check Pip's Tunnel Relay board?\"))\n  pbMessage(_INTL(\"TUNNEL RELAY BOARD — Heat 1: 42s (Hard Stone) · Heat 2: 36s (Light\
+        \ Clay) · Heat 3: 31s (Glimmet 'Lampwick', Lv 34, Toxic Debris!).\"))\n  pbMessage(_INTL(\"\\\\pf[PIP,happy]Pip: She glows when she's happy. She's always\
+        \ happy. It's exhausting. Come back once the Directorate clears off and we'll run the full clock!\"))\nend"}
     trigger: action
     move: fixed
-    commands:
-    - {script: "step = $game_variables[135].to_i\nif step == 9 && !$game_switches[139]\n  pbMessage(_INTL(\"\\\\pf[PIP,panic]Pip: I'm counting the kids down the back\
-        \ seam! Help Thistle at the top lift-shaft, quick!\"))\nelsif step == 2\n  pbMessage(_INTL(\"\\\\pf[PIP,neutral]Pip: Beyond the counterweight timber door:\
-        \ everyone the Accord and the sun-badge lot would rather didn't exist. Grandad collects them. Like stamps.\"))\n  pbMessage(_INTL(\"\\\\pf[PIP,happy]Pip:\
-        \ Professor Larch is at the west bench under the hooded lamp — go talk to her first!\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[PIP,happy]Pip: Welcome to the Tunnel\
-        \ Relay! Three heats through the ladders and lifts against my board times.\"))\n  pbMessage(_INTL(\"\\\\pf[PIP,smug]Pip: Tally of times Grandad 'couldn't\
-        \ hear' the Directorate this week: eleven. Want to see the relay board?\"))\n  if pbConfirmMessage(_INTL(\"Check Pip's Tunnel Relay board (OS_TUNNEL_RELAY)?\"\
-        ))\n    pbMessage(_INTL(\"TUNNEL RELAY BOARD — Heat 1: 42s (Hard Stone) · Heat 2: 36s (Light Clay) · Heat 3: 31s (Glimmet 'Lampwick', Lv 34, Toxic Debris!).\"\
-        ))\n    pbMessage(_INTL(\"\\\\pf[PIP,happy]Pip: She glows when she's happy. She's always happy. It's exhausting. Come back once the Directorate clears off\
-        \ and we'll run the full clock!\"))\n  end\nend"}
+    graphic: {sprite: PIP, dir: down}
+    story: ch14
+  - commands: ['\pf[PIP,neutral,,Pip (Deep Seams)]Pip: Everyone the Accord and the sun-badge lot would rather didn''t exist.', 'Pip: Grandad collects them. Like stamps.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: PIP, dir: down}
+    cond:
+      var: [CH14_STEP, 2]
+    story: ch14
+  - commands:
+    - '\pf[PIP,happy,,Pip (Deep Seams)]Pip: Welcome to the Tunnel Relay! Three heats through the ladders and lifts against my board times.'
+    - '\pf[PIP,smug,,Pip (Deep Seams)]Pip: Tally of times Grandad ''couldn''t hear'' the Directorate this week: eleven. Want to see the relay board?'
+    - {script: "if pbConfirmMessage(_INTL(\"Check Pip's Tunnel Relay board?\"))\n  pbMessage(_INTL(\"TUNNEL RELAY BOARD — Heat 1: 42s (Hard Stone) · Heat 2: 36s (Light\
+        \ Clay) · Heat 3: 31s (Glimmet 'Lampwick', Lv 34, Toxic Debris!).\"))\n  pbMessage(_INTL(\"\\\\pf[PIP,happy]Pip: She glows when she's happy. She's always\
+        \ happy. It's exhausting. Come back once the Directorate clears off and we'll run the full clock!\"))\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: PIP, dir: down}
+    cond:
+      var: [CH14_STEP, 3]
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 9]
+    story: ch14
+  - commands:
+    - '\pf[PIP,happy,,Pip (Deep Seams)]Pip: Welcome to the Tunnel Relay! Three heats through the ladders and lifts against my board times.'
+    - '\pf[PIP,smug,,Pip (Deep Seams)]Pip: Tally of times Grandad ''couldn''t hear'' the Directorate this week: eleven. Want to see the relay board?'
+    - {script: "if pbConfirmMessage(_INTL(\"Check Pip's Tunnel Relay board?\"))\n  pbMessage(_INTL(\"TUNNEL RELAY BOARD — Heat 1: 42s (Hard Stone) · Heat 2: 36s (Light\
+        \ Clay) · Heat 3: 31s (Glimmet 'Lampwick', Lv 34, Toxic Debris!).\"))\n  pbMessage(_INTL(\"\\\\pf[PIP,happy]Pip: She glows when she's happy. She's always\
+        \ happy. It's exhausting. Come back once the Directorate clears off and we'll run the full clock!\"))\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: PIP, dir: down}
+    cond:
+      var: [CH14_STEP, 10]
+    story: ch14
 - type: event
   name: Ossarian Well-Woman
   at: [19, 27]
   pages:
-  - graphic: {sprite: NPC 12, dir: right}
+  - commands:
+    - {script: 'pfm_face("Ossarian Well-Woman", "Isenmar Mother")'}
+    - 'Well-woman: Your children eat our bread while your army drinks our wells.'
+    - {script: 'pfm_face("Isenmar Mother", "Ossarian Well-Woman")'}
+    - 'Isenmar Mother: My children didn''t send the army.'
+    - {script: 'pfm_cast({ "Bastian (stew pot)" => ["BASTIAN", 20, 28, 8] })'}
+    - {script: 'pbSEPlay("Player bump", 40, 60)'}
+    - {script: 'pfm_face("Bastian (stew pot)", "Ossarian Well-Woman")'}
+    - '\pf[BASTIAN,neutral,,Bastian (stew pot)]Bastian: Seam doesn''t ask. Seam doesn''t care. Pot''s big. Next.'
+    - move:
+        who: Bastian (stew pot)
+        route:
+        - through_on
+        - down
+        - down
+        - {opacity: 0}
+        wait: true
     trigger: action
     move: fixed
-    commands: ['Ossarian Well-Woman: Your children eat our bread while your army drinks our wells.', 'Isenmar Mother: My children didn''t send the army.', '\pf[BASTIAN,neutral]Bastian
-        (calling from across the cavern): Seam doesn''t ask. Seam doesn''t care. Pot''s big. Next.']
+    graphic: {sprite: NPC 12, dir: right}
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 9]
+    story: ch14
+  - commands:
+    - {script: 'pfm_face("Ossarian Well-Woman", "Isenmar Mother")'}
+    - 'Well-woman: Your children eat our bread while your army drinks our wells.'
+    - {script: 'pfm_face("Isenmar Mother", "Ossarian Well-Woman")'}
+    - 'Isenmar Mother: My children didn''t send the army.'
+    - {script: 'pfm_cast({ "Bastian (stew pot)" => ["BASTIAN", 20, 28, 8] })'}
+    - {script: 'pbSEPlay("Player bump", 40, 60)'}
+    - {script: 'pfm_face("Bastian (stew pot)", "Ossarian Well-Woman")'}
+    - '\pf[BASTIAN,neutral,,Bastian (stew pot)]Bastian: Seam doesn''t ask. Seam doesn''t care. Pot''s big. Next.'
+    - move:
+        who: Bastian (stew pot)
+        route:
+        - through_on
+        - down
+        - down
+        - {opacity: 0}
+        wait: true
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 12, dir: right}
+    cond:
+      var: [CH14_STEP, 10]
+    story: ch14
 - type: event
   name: Isenmar Mother
   at: [21, 27]
   pages:
-  - graphic: {sprite: NPC 14, dir: left}
+  - commands: ['Isenmar Mother: We came south off the Thaw with what we could carry. Bastian handed my youngest a mug of warm broth and never asked our kingdom.']
     trigger: action
     move: fixed
-    commands: ['Isenmar Mother: We came south off the Thaw with what we could carry. Bastian handed my youngest a mug of warm broth and never asked our kingdom.']
+    graphic: {sprite: NPC 14, dir: left}
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 9]
+    story: ch14
+  - commands: ['Isenmar Mother: We came south off the Thaw with what we could carry. Bastian handed my youngest a mug of warm broth and never asked our kingdom.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 14, dir: left}
+    cond:
+      var: [CH14_STEP, 10]
+    story: ch14
 - type: event
   name: The Long Table
   at: [24, 30]
   pages:
-  - trigger: action
-    commands:
-    - {script: "if $game_variables[135].to_i == 4\n  pbMessage(_INTL(\"(Date-bread and miners' stew at one long table: miners, refugees, Hollow, Larch, Pip, Anja,\
-        \ Bastian carving with a knife bigger than Pip. It's too small. Nobody minds.)\"))\n  rowan_alive = (defined?(pf_flag) ? pf_flag(:ROWAN_ALIVE) : true)\n \
-        \ juno_here = !(defined?(pf_flag) ? pf_flag(:JUNO_ESTRANGED) : false)\n  if rowan_alive && juno_here\n    pbMessage(_INTL(\"(Juno came down on the night lift\
-        \ with Odessa's courier, to see him. She sits at the far end. Rowan sits at the near end. They don't speak.)\"))\n    pbMessage(_INTL(\"(Halfway through,\
-        \ she passes the salt down the table without being asked. It gets to him. He uses it.)\"))\n  elsif !rowan_alive && juno_here\n    pbMessage(_INTL(\"(Juno\
-        \ came down on the night lift. She sits next to Thistle, who was in the undercroft when they brought him up. Neither eats much. Thistle cuts Juno's bread\
-        \ for her, without asking.)\"))\n  end\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,happy]Bastian: Eat. All of you. The Deep Works can register my stew. Eh? What?\
-        \ Can't hear a thing.\"))\n  pbMessage(_INTL(\"(Bastian nods quietly towards his lamp-room in the southwest seam. He's ready to tell you about AF 290.)\"\
-        ))\nelse\n  pbMessage(_INTL(\"A long plank table laid with date-bread, salt-bowls, and battered tin mugs of miners' stew.\"))\nend"}
+  - commands: ['A long plank table laid with date-bread, salt-bowls and battered tin mugs of miners'' stew.']
+    trigger: action
+    move: fixed
+    story: ch14
+  - commands:
+    - if: 'pfm?(:ch14_meal) ? true : false'
+      then: ['A long plank table laid with date-bread, salt-bowls and battered tin mugs of miners'' stew.']
+      else:
+      - {script: pfm_fade_out(12)}
+      - move:
+          who: player
+          route:
+          - {script: 'moveto(24, 31)'}
+          - turn_up
+          wait: true
+      - {script: 'pfm_cast({ "Bastian (long table)" => ["BASTIAN", 20, 30, 6], "Pip (long table)" => ["PIP", 26, 31, 8], "Larch (long table)" => ["LARCH", 22, 29,
+          2], "Miner (long table)" => ["NPC 10", 25, 29, 2], "Refugee (long table)" => ["NPC 19", 23, 31, 8] })'}
+      - {script: pfm_fade_in(16)}
+      - move:
+          who: Bastian (long table)
+          route: [step_anime_on, wait 30, step_anime_off]
+          wait: true
+      - if: '((pf_flag(:ROWAN_ALIVE) == true) && !(pf_flag(:JUNO_ESTRANGED) == true)) ? true : false'
+        then:
+        - {script: 'pfm_cast({ "Juno (long table)" => ["JUNO", 27, 29, 2], "Rowan (long table)" => ["ROWAN", 21, 31, 8] })'}
+        - {wait: 40}
+        - move:
+            who: Juno (long table)
+            route: [turn_left, wait 10]
+            wait: true
+        - {script: '3.times { |i| pbSEPlay("GUI sel cursor", 40, 120 - i * 10); pbWait(0.35) }'}
+        - move:
+            who: Rowan (long table)
+            route: [turn_right, wait 20, turn_up]
+            wait: true
+        - move:
+            who: Juno (long table)
+            route: [turn_down]
+            wait: true
+      - if: '(!(pf_flag(:ROWAN_ALIVE) == true) && !(pf_flag(:JUNO_ESTRANGED) == true)) ? true : false'
+        then:
+        - {script: 'pfm_cast({ "Juno (long table)" => ["JUNO", 26, 29, 2], "Thistle (long table)" => ["THISTLE", 27, 29, 4] })'}
+        - {wait: 30}
+        - move:
+            who: Thistle (long table)
+            route: [step_anime_on, wait 30, step_anime_off]
+            wait: true
+      - '\pf[BASTIAN,happy,,Bastian (long table)]Bastian: Eat. All of you. The Deep Works can register my stew.'
+      - 'Bastian: Eh? What? Can''t hear a thing.'
+      - {script: 'pfm_set(:ch14_meal)'}
+      - {script: pfm_fade_out(16)}
+      - {script: 'pfm_cast({ "Bastian (long table)" => ["", 0, 0, 2], "Pip (long table)" => ["", 0, 0, 2], "Larch (long table)" => ["", 0, 0, 2], "Miner (long table)"
+          => ["", 0, 0, 2], "Refugee (long table)" => ["", 0, 0, 2], "Juno (long table)" => ["", 0, 0, 2], "Rowan (long table)" => ["", 0, 0, 2], "Thistle (long table)"
+          => ["", 0, 0, 2] })'}
+      - {script: pfm_fade_in(16)}
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 4]
+    story: ch14
+  - commands: ['A long plank table laid with date-bread, salt-bowls and battered tin mugs of miners'' stew.']
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 5]
+    story: ch14
 - type: event
   name: Salvaged Meridian Screens
   at: [29, 25]
   pages:
-  - trigger: action
-    commands: ['(A salvaged Meridian screen flickers across three channels: the Steamline across Ossaria''s western dunes, Isenmar''s trenches on the Rimed Sands
-        facing Ashkaar''s Siege Camp...)', '(Between them rolls a Meridian convoy with LATTICE DEFENCE SUPPLY painted on every wagon. A miner freezes the frame: identical
-        crates heading into BOTH camps.)']
+  - commands:
+    - {script: 'pbSEPlay("GUI menu open", 50, 60)
+
+        pfm_flash(140, 170, 220, 4, 40)'}
+    - THE STEAMLINE — steam-glass across Ossaria's western dunes.
+    - THE RIMED SANDS — Isenmar's trenches, facing Ashkaar's Siege Camp.
+    - Between them, a Meridian convoy. LATTICE DEFENCE SUPPLY on every wagon.
+    - {script: 'pbSEPlay("GUI sel decision", 60, 60)
+
+        pfm_flash(255, 255, 255, 2, 30)'}
+    - The frame holds. The same crates, going to both camps.
+    trigger: action
+    move: fixed
+    story: ch14
 - type: event
   name: Duneholt Depot Clerk
   at: [31, 26]
@@ -196,22 +475,228 @@ events:
   name: Day-Two Refuge Cot
   at: [15, 31]
   pages:
-  - trigger: action
-    commands:
-    - {script: "if $game_variables[135].to_i == 3\n  if pbConfirmMessage(_INTL(\"A spare miners' cot strung beneath warm lanterns. Rest for the night?\"))\n    pbFadeOutIn\
-        \ do\n      $player.heal_party if $player\n    end\n    pbSEPlay(\"Exclaim\", 85, 100)\n    pbMessage(_INTL(\"(Morning, if it's morning; the lamps get turned\
-        \ up, so it must be. A commotion at the timber counterweight door.)\"))\n    pbMessage(_INTL(\"(A column of people in Rimeholt furs comes in out of the dark,\
-        \ frostbitten, carrying children, led by a broad woman with a white bone-flag on a pole.)\"))\n    pbMessage(_INTL(\"Zainab: Forty-one living. Six who weren't,\
-        \ by the Rimed Sands, and I carried those too, to the carters' ground.\"))\n    pbMessage(_INTL(\"Zainab: Zainab Darzi, Bone Chronicler. Somebody write that\
-        \ down, because I already did.\"))\n    pbMessage(_INTL(\"(Behind her, last, limping, pulling a sledge with two children asleep on it: Anja.)\"))\n    if\
-        \ (defined?(pf_flag) && pf_flag(:ANJA_EXPOSED))\n      pbMessage(_INTL(\"\\\\pf[ANJA,sad]Anja: (looking at the floor) Rimeholt. Forty-one. I counted them\
-        \ twice. It's the only thing I'm still allowed to count.\"))\n    else\n      pbMessage(_INTL(\"\\\\pf[ANJA,neutral]Anja: (pulling off a mitten and holding\
-        \ out her hand) You let me say it myself. I've been saying it all the way here. To every one of them.\"))\n      pbMessage(_INTL(\"(You shake it. Her hand\
-        \ is ice.)\"))\n    end\n    pbMessage(_INTL(\"\\\\pf[ANJA,angry]Anja: I sat on the readings. I sat on them and the sea came in. These are the ones the sea\
-        \ didn't take. That's my count now.\"))\n    pbMessage(_INTL(\"\\\\pf[ANJA,neutral]Anja: Tomorrow I go west to Skaldfast. Sigrun will want the readings I\
-        \ didn't sit on — especially the ones that make her look bad.\"))\n    $game_variables[135] = 4\n    $game_map.need_refresh = true\n  end\nelse\n  if pbConfirmMessage(_INTL(\"\
-        A warm refuge cot smelling of clean linen and stone dust. Rest your Pokémon?\"))\n    pbFadeOutIn { $player.heal_party if $player }\n    pbMessage(_INTL(\"\
-        Your Pokémon are fully rested.\"))\n  end\nend"}
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"A warm refuge cot smelling of clean linen and stone dust. Rest your Pokémon?\"))\n  pbFadeOutIn { $player.heal_party }\n\
+        \  pbMessage(_INTL(\"Your Pokémon are fully rested.\"))\nend"}
+    trigger: action
+    move: fixed
+    story: ch14
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"A spare miners' cot strung beneath warm lanterns. Rest for the night?\"))\n  pfm_set(:ch14_slept)\nend"}
+    - if: 'pfm?(:ch14_slept) ? true : false'
+      then:
+      - {script: pfm_fade_out(20)}
+      - {script: $player.heal_party}
+      - {wait: 40}
+      - move:
+          who: player
+          route:
+          - {script: 'moveto(24, 28)'}
+          - turn_up
+          wait: true
+      - move:
+          who: Zainab (refuge)
+          route:
+          - {script: 'moveto(24, 21)'}
+          - turn_down
+          wait: true
+      - move:
+          who: Rimeholt refugee 1
+          route:
+          - {script: 'moveto(25, 20)'}
+          - turn_down
+          wait: true
+      - move:
+          who: Rimeholt refugee 2
+          route:
+          - {script: 'moveto(23, 20)'}
+          - turn_down
+          wait: true
+      - move:
+          who: Anja (refuge)
+          route:
+          - {script: 'moveto(24, 19)'}
+          - turn_down
+          wait: true
+      - move:
+          who: Rimeholt child 1
+          route:
+          - {script: 'moveto(24, 17)'}
+          - turn_down
+          wait: true
+      - move:
+          who: Rimeholt child 2
+          route:
+          - {script: 'moveto(24, 18)'}
+          - turn_down
+          wait: true
+      - {script: pfm_fade_in(30)}
+      - {script: 'pfm_glow(36, 26, 4, 20, 16)'}
+      - {script: 'pbSEPlay("Door slide", 80, 45)'}
+      - {wait: 10}
+      - {script: 'pbSEPlay("Crowd gasp", 45, 90)'}
+      - raw:
+        - 203
+        - [8, 3, 3]
+      - {wait: 16}
+      - move:
+          who: Zainab (refuge)
+          route:
+          - graphic: [NPC 23, 0, 2, 0]
+          - {opacity: 255}
+          - through_on
+          - {speed: 3}
+          - down
+          - down
+          - down
+          - down
+          - down
+          - left
+          - turn_down
+          - through_off
+          wait: false
+      - move:
+          who: Rimeholt refugee 1
+          route:
+          - wait 10
+          - graphic: [NPC 19, 0, 2, 0]
+          - {opacity: 255}
+          - through_on
+          - {speed: 3}
+          - down
+          - down
+          - down
+          - down
+          - down
+          - turn_down
+          - through_off
+          wait: false
+      - move:
+          who: Rimeholt refugee 2
+          route:
+          - wait 16
+          - graphic: [NPC 22, 0, 2, 0]
+          - {opacity: 255}
+          - through_on
+          - {speed: 3}
+          - down
+          - down
+          - down
+          - down
+          - down
+          - turn_down
+          - through_off
+          wait: false
+      - {script: pfm_pan_home(40)}
+      - {wait: 20}
+      - 'Zainab: Forty-one living. Six who weren''t, by the Rimed Sands, and I carried those too, to the carters'' ground.'
+      - 'Zainab: Zainab Darzi, Bone Chronicler. Somebody write that down, because I already did.'
+      - move:
+          who: Anja (refuge)
+          route:
+          - graphic: [ANJA, 0, 2, 0]
+          - {opacity: 255}
+          - through_on
+          - {speed: 2}
+          - down
+          - down
+          - down
+          - down
+          - down
+          - down
+          - down
+          - down
+          - right
+          - turn_down
+          - through_off
+          wait: false
+      - move:
+          who: Rimeholt child 2
+          route:
+          - wait 6
+          - graphic: [NPC 09, 0, 2, 0]
+          - {opacity: 255}
+          - through_on
+          - {speed: 2}
+          - down
+          - down
+          - down
+          - down
+          - down
+          - down
+          - down
+          - down
+          - left
+          - left
+          - turn_down
+          - through_off
+          wait: false
+      - move:
+          who: Rimeholt child 1
+          route:
+          - wait 12
+          - graphic: [NPC 05, 0, 2, 0]
+          - {opacity: 255}
+          - through_on
+          - {speed: 2}
+          - down
+          - down
+          - down
+          - down
+          - down
+          - down
+          - down
+          - down
+          - down
+          - right
+          - right
+          - turn_down
+          - through_off
+          wait: false
+      - {wait: 150}
+      - {wait: 20}
+      - if: (pf_flag(:ANJA_EXPOSED) == true)
+        then:
+        - {script: 'pfm_face("Anja (refuge)", :player)'}
+        - {wait: 20}
+        - move:
+            who: Anja (refuge)
+            route: [turn_down, wait 20]
+            wait: true
+        - '\pf[ANJA,sad,,Anja (refuge)]Anja: Rimeholt. Forty-one. I counted them twice.'
+        - 'Anja: It''s the only thing I''m still allowed to count.'
+        else:
+        - move:
+            who: Anja (refuge)
+            route: [down, turn_left]
+            wait: true
+        - '\pf[ANJA,neutral,,Anja (refuge)]Anja: You let me say it myself.'
+        - 'Anja: I''ve been saying it all the way here. To every one of them.'
+        - move:
+            who: player
+            route: [turn_right]
+            wait: true
+        - {script: 'pbSEPlay("GUI sel cursor", 50, 70)'}
+        - {wait: 24}
+        - {script: 'pfm_glow(-30, -10, 30, 14, 10)'}
+      - '\pf[ANJA,angry,,Anja (refuge)]Anja: I sat on the readings.'
+      - 'Anja: I sat on them and the sea came in.'
+      - 'Anja: These are the ones the sea didn''t take. That''s my count now.'
+      - var: [CH14_STEP, 4]
+      else: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 3]
+    story: ch14
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"A warm refuge cot smelling of clean linen and stone dust. Rest your Pokémon?\"))\n  pbFadeOutIn { $player.heal_party }\n\
+        \  pbMessage(_INTL(\"Your Pokémon are fully rested.\"))\nend"}
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 4]
+    story: ch14
 - type: event
   name: Squeezebox Miner
   at: [26, 34]
@@ -224,162 +709,496 @@ events:
   name: Professor Larch
   at: [6, 28]
   pages:
-  - graphic: {sprite: LARCH, dir: right}
+  - commands: ['\pf[LARCH,sad,,Professor Larch]Larch: Never, ever let them examine you. Not for any reason.']
     trigger: action
     move: fixed
-    commands:
-    - {script: "step = $game_variables[135].to_i\nif step <= 2\n  pbMessage(_INTL(\"\\\\pf[LARCH,happy]Larch: There you are. Odessa said you'd be 'along when you're\
-        \ along'. She was right, which she'll be insufferable about.\"))\n  pbMessage(_INTL(\"\\\\pf[LARCH,neutral]Larch: Hiding, mostly, and reading my own papers\
-        \ cut to pieces on the screens down here. I sound like a lunatic with excellent posture.\"))\n  pbMessage(_INTL(\"\\\\pf[LARCH,sad]Larch: One thing. Before\
-        \ anybody else gets to you, and they will try.\"))\n  pbMessage(_INTL(\"\\\\pf[LARCH,sad]Larch: If anyone from Meridian ever offers to 'check you over', a\
-        \ Fellowship medical, a scan, a nice doctor with warm hands... no. Never, ever let them examine you.\"))\n  pbMessage(_INTL(\"\\\\pf[LARCH,sad]Larch: Not\
-        \ for any reason. Not even if I'm the reason.\"))\n  pbMessage(_INTL(\"\\\\pf[LARCH,neutral]Larch: Promise me you heard that. You don't have to say it. You\
-        \ just have to have heard it.\"))\n  $game_variables[135] = 3 if step < 3\n  $game_map.need_refresh = true\nelsif step == 8\n  pbMessage(_INTL(\"(Larch has\
-        \ your badge case open under the hooded lamp. Thirteen badges in their slots. She lifts the lining with a pen-knife.)\"))\n  pbMessage(_INTL(\"\\\\pf[LARCH,neutral]Larch:\
-        \ I've wanted to do this since Ferrow's Landing. The way it chords when you win — badge cases don't have opinions.\"))\n  pbMessage(_INTL(\"(Inside the lining:\
-        \ a sliver of rainbow-dark glass, wired to a flat brass button stamped with a sunburst.)\"))\n  pbMessage(_INTL(\"\\\\pf[LARCH,angry]Larch: Lattice-glass.\
-        \ And a transmitter. Every badge you've won, it's recorded your resonance with that Warden's Plate — thirteen Plates — and sent them home.\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[LARCH,angry]Larch: Voss isn't watching you. He's TUNING you.\"))\n  pbMessage(_INTL(\"\\\\pf[LARCH,sad]Larch: They issued that case to every Fellowship\
-        \ child. I wrote the charter. I signed the form it came with.\"))\n  pbMessage(_INTL(\"\\\\pf[PLAYER,neutral](Your first words since the Mindscape:) What\
-        \ do we do with it?\"))\n  pbMessage(_INTL(\"\\\\pf[LARCH,neutral]Larch: 'We.' Good. Three ways. Choose. It's your case.\"))\n  $game_switches[138] = true\n\
-        \  cmd = pbMessage(_INTL(\"What will you do with the badge-case transmitter?\"), [_INTL(\"Smash it.\"), _INTL(\"Feed it lies.\"), _INTL(\"Leave it.\")], 0)\n\
-        \  if cmd == 0\n    pf_choose(:ch14_telemetry, :destroy) if defined?(pf_choose)\n    pbSEPlay(\"Rock Smash\", 90, 100) rescue nil\n    pbMessage(_INTL(\"\
-        (You put a stone through it. The brass button cracks, and the glass goes to sand.)\"))\n    pbMessage(_INTL(\"\\\\pf[LARCH,neutral]Larch: He'll know by morning.\
-        \ He'll stop guessing and start hurrying. That's not nothing.\"))\n  elsif cmd == 1\n    pf_choose(:ch14_telemetry, :sabotage) if defined?(pf_choose)\n  \
-        \  pbMessage(_INTL(\"(Larch rewires the lining with a crumb of crystal from Bastian's seam.)\"))\n    pbMessage(_INTL(\"\\\\pf[LARCH,smug]Larch: It'll keep\
-        \ singing. Flat. A quarter-tone under every Plate all the way to the Festival. He'll build his whole machine to a wrong note.\"))\n    pbMessage(_INTL(\"\\\
-        \\pf[LARCH,sad]Larch: Every badge from here on, you'll wonder if he's heard it. So will I. Win them anyway.\"))\n  else\n    pf_choose(:ch14_telemetry, :leave)\
-        \ if defined?(pf_choose)\n    pbMessage(_INTL(\"(You fold the lining back in. Larch watches in silence.)\"))\n    pbMessage(_INTL(\"\\\\pf[LARCH,sad]Larch:\
-        \ ...All right. Your case. Your call. I'd have liked to break something today.\"))\n  end\n  pbSEPlay(\"Exclaim\", 95, 90)\n  pbMessage(_INTL(\"(Above, a\
-        \ lift-cage slams down too fast. Then another. The upper gallery lamps go out one by one.)\"))\n  pbMessage(_INTL(\"\\\\pf[PIP,panic]Pip: Grandad says they're\
-        \ on the lifts! Grey coats! Get the doctor and the Hollow out the back seam, NOW!\"))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,angry]Bastian (from above, not deaf\
-        \ at all): NOBODY RUNS DOWN THE MAIN SHAFT! Pip, the back seam. You, child, up to the shaft!\"))\n  Prismfall.checkpoint if defined?(Prismfall) && Prismfall.respond_to?(:checkpoint)\n\
-        \  $game_variables[135] = 9\n  $game_map.need_refresh = true\nelsif step == 9 && !$game_switches[139]\n  pbMessage(_INTL(\"\\\\pf[LARCH,angry]Larch: Get up\
-        \ to the main lift-shaft and stand with Thistle — and do NOT listen to that man in the white coat outside my alcove!\"))\nelsif step >= 10\n  pbMessage(_INTL(\"\
-        \\\\pf[LARCH,neutral]Larch: A ring nobody's ever heard sing, on a child nobody can scan. When the dust settles, humour an old engineer with a real test match\
-        \ — my Magnezone Coil-0 has been itching for a spar.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[LARCH,neutral]Larch: Rest on the refuge cot if you haven't yet,\
-        \ and speak with Bastian in his southwest lamp-room. Come straight back to me after the Ring-Day.\"))\nend"}
+    graphic: {sprite: LARCH, dir: right}
+    story: ch14
+  - commands:
+    - '\pf[LARCH,happy,,Professor Larch]Larch: There you are. Odessa said you''d be "along when you''re along".'
+    - 'Larch: She was right, which she''ll be insufferable about.'
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: You''ll want to know what I''ve been doing. Hiding, mostly, and reading my own papers back to myself on the screens
+      down here. They''ve cut it to pieces. I sound like a lunatic. I sound like a lunatic with excellent posture.'
+    - '\pf[LARCH,sad,,Professor Larch]Larch: One thing. Before anybody else gets to you, and they will try.'
+    - 'Larch: If anyone from Meridian ever offers to "check you over", a Fellowship medical, a scan, a nice doctor with warm hands...'
+    - 'Larch: no. Never, ever let them examine you.'
+    - 'Larch: Not for any reason. Not even if I''m the reason.'
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: Promise me you heard that.'
+    - 'Larch: You don''t have to say it. You just have to have heard it.'
+    - var: [CH14_STEP, 3]
+    trigger: action
+    move: fixed
+    graphic: {sprite: LARCH, dir: right}
+    cond:
+      var: [CH14_STEP, 2]
+    story: ch14
+  - commands: ['\pf[LARCH,sad,,Professor Larch]Larch: Never, ever let them examine you. Not for any reason.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: LARCH, dir: right}
+    cond:
+      var: [CH14_STEP, 3]
+    story: ch14
+  - commands:
+    - {script: pfm_fade_out(8)}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(7, 28)'}
+        - turn_left
+        wait: true
+    - move:
+        who: Professor Larch
+        route:
+        - {script: 'moveto(6, 28)'}
+        - turn_right
+        wait: true
+    - {script: pfm_fade_in(12)}
+    - {script: 'pfm_glow(30, 24, 6, 16, 20)'}
+    - move:
+        who: Professor Larch
+        route: [turn_down, wait 16]
+        wait: true
+    - {script: '2.times { pbSEPlay("Mining pick", 30, 170); pbWait(0.3) }'}
+    - move:
+        who: Professor Larch
+        route: [turn_right]
+        wait: true
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: I''ve wanted to do this since Ferrow''s Landing.'
+    - 'Larch: The way it chords when you win.'
+    - 'Larch: That''s not a badge case. Badge cases don''t have opinions.'
+    - move:
+        who: Professor Larch
+        route: [turn_down, wait 20]
+        wait: true
+    - {script: 'pbSEPlay("Ring Glass Harmonic", 35, 170)
+
+        pfm_flash(170, 150, 230, 4, 70)'}
+    - {wait: 20}
+    - move:
+        who: Professor Larch
+        route: [turn_right]
+        wait: true
+    - '\pf[LARCH,angry,,Professor Larch]Larch: Lattice-glass. And a transmitter.'
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: Every badge you''ve won, it''s recorded your... whatever it is in you.'
+    - 'Larch: Resonating with that Warden''s Plate. Thirteen Plates.'
+    - 'Larch: And it''s sent every one of them home.'
+    - '\pf[LARCH,angry,,Professor Larch]Larch: Voss isn''t watching you. He''s tuning you.'
+    - {wait: 30}
+    - '\pf[LARCH,sad,,Professor Larch]Larch: They issued that case to every Fellowship child.'
+    - 'Larch: I wrote the Fellowship''s charter. I signed the form it came with.'
+    - {wait: 20}
+    - '\pf[PLAYER,neutral]\PN: What do we do with it?'
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: "We." Good. Three ways. Choose. It''s your case.'
+    - switch: [CH14_TELEMETRY_SCENE, true]
+    - choices: [Smash it., Feed it lies., Leave it.]
+      branches:
+      - - {script: 'pf_choose(:ch14_telemetry, :destroy)'}
+        - {script: 'pbSEPlay("Rock Smash", 90, 100)
+
+            pfm_shake(2, 18, 6)'}
+        - {wait: 8}
+        - {script: 'pbSEPlay("Glass Shatter Burst", 45, 140)'}
+        - {wait: 16}
+        - '\pf[LARCH,neutral,,Professor Larch]Larch: He''ll know by morning. He''ll stop guessing and start hurrying.'
+        - 'Larch: That''s not nothing. That''s not everything, either.'
+      - - {script: 'pf_choose(:ch14_telemetry, :sabotage)'}
+        - move:
+            who: Professor Larch
+            route: [turn_down, step_anime_on]
+            wait: true
+        - {script: '3.times { pbSEPlay("Mining pick", 30, 180); pbWait(0.35) }'}
+        - move:
+            who: Professor Larch
+            route: [step_anime_off, turn_right]
+            wait: true
+        - '\pf[LARCH,smug,,Professor Larch]Larch: It''ll keep singing. Flat.'
+        - 'Larch: A quarter-tone under every Plate, every badge, all the way to the Festival.'
+        - 'Larch: He''ll build his whole machine to a wrong note.'
+        - '\pf[LARCH,sad,,Professor Larch]Larch: And every badge from here on, you''ll wonder if he''s heard it.'
+        - 'Larch: So will I. Win them anyway.'
+      - - {script: 'pf_choose(:ch14_telemetry, :leave)'}
+        - {script: 'pbSEPlay("GUI menu close", 60, 70)'}
+        - {wait: 20}
+        - '\pf[LARCH,sad,,Professor Larch]Larch: ...All right. Your case. Your call.'
+        - {wait: 50}
+        - 'Larch: I''d have liked to break something today. I''ll find something else.'
+      cancel: 0
+    - var: [CH14_STEP, 9]
+    trigger: action
+    move: fixed
+    graphic: {sprite: LARCH, dir: right}
+    cond:
+      var: [CH14_STEP, 8]
+    story: ch14
+  - commands: ['\pf[LARCH,sad,,Professor Larch]Larch: Never, ever let them examine you. Not for any reason.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: LARCH, dir: right}
+    cond:
+      var: [CH14_STEP, 9]
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 9]
+      self: A
+    story: ch14
+  - commands: ['\pf[LARCH,neutral,,Professor Larch]Larch: A ring nobody''s ever heard sing, on a child nobody can scan. I''d like to see it work before somebody else
+        does. Humour an old engineer.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: LARCH, dir: right}
+    cond:
+      var: [CH14_STEP, 10]
+    story: ch14
 - type: event
   name: Doctor Percival Quent
   at: [10, 28]
   pages:
-  - trigger: touch
-    commands: []
-  - cond:
-      var: [135, 9]
-    graphic: {sprite: QUENT, dir: left}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "pbMessage(_INTL(\"(At Larch's bench, a tall man in a pristine white coat, a black case at his feet, unhurried as if he'd been here for hours.)\"))\n\
-        pbMessage(_INTL(\"\\\\pf[QUENT,neutral]Quent: Ah. You must be the young person with the unusual badge case. Doctor Percival Quent. Fellowship medical.\"))\n\
-        pbMessage(_INTL(\"\\\\pf[QUENT,happy]Quent: Someone's interfered with your device. It may be dangerous, all that loose glass. I can remove it painlessly —\
-        \ and give you a full Fellowship medical.\"))\npbMessage(_INTL(\"\\\\pf[QUENT,happy]Quent: You'd like to know what you are, surely?\"))\nans = pbMessage(_INTL(\"\
-        Allow Doctor Quent to examine you?\"), [_INTL(\"No.\"), _INTL(\"Let him look.\")], 1)\nif ans == 1\n  pbMessage(_INTL(\"\\\\pf[QUENT,happy]Quent: Sensible.\
-        \ Sit. This won't hurt at all.\"))\n  if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n    Prismfall.game_over(:GO_WILLING)\n  else\n    pbMessage(_INTL(\"\
-        GAME OVER — WILLING: The exam was painless, as promised. You've been asleep since. Meridian sends flowers.\"))\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[QUENT,neutral]Quent:\
-        \ (picking up the black case) Of course. The offer stands. It always stands.\"))\n  pbMessage(_INTL(\"(He walks calmly up the gallery between the Directorate\
-        \ troopers, who part for him without being told.)\"))\n  $game_self_switches[[363, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nend"}
-  - cond: {self: A}
-    trigger: touch
-    commands: []
-  - cond: {switch: 139}
-    trigger: touch
-    commands: []
+    through: true
+    story: ch14
 - type: event
   name: Lantern Hollow Leader
   at: [40, 26]
   pages:
-  - graphic: {sprite: ROWAN, dir: left}
+  - commands:
+    - if: (pf_flag(:ROWAN_ALIVE) == true)
+      then:
+      - {script: 'pfm_face("Lantern Hollow Leader", :player)'}
+      - {wait: 40}
+      - '\pf[ROWAN,neutral,,Lantern Hollow Leader]Rowan: You broke a chain for me. I''m told I''m supposed to say something about debt. I''m too tired for debt. Sit,
+        if you like.'
+      else:
+      - if: (pf_flag(:TEO_SAVED) == true)
+        then: ['\pf[TEO,neutral,,Lantern Hollow Leader]Teo: He''d have known what to say to you. I don''t. I just know where the bread is.']
+        else: ['\pf[WICK,neutral,,Lantern Hollow Leader]Wick: We lead by committee. The committee''s two people who don''t agree on anything. It''s very Hollow.']
     trigger: action
     move: fixed
-    commands:
-    - {script: "if (defined?(pf_flag) ? pf_flag(:ROWAN_ALIVE) : true)\n  pbMessage(_INTL(\"\\\\pf[ROWAN,neutral]Rowan: (gaunt, in a blanket, a chain-gall on his wrist)\
-        \ You broke a chain for me. I'm told I'm supposed to say something about debt. I'm too tired for debt. Sit, if you like.\"))\nelsif (defined?(pf_flag) &&\
-        \ pf_flag(:TEO_SAVED))\n  pbMessage(_INTL(\"\\\\pf[TEO,sad]Teo: (holding Rowan's lantern) He'd have known what to say to you. I don't. I just know where the\
-        \ bread is.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[WICK,deadpan]Wick: We lead by committee now. The committee's two people who don't agree on anything. It's\
-        \ very Hollow.\"))\nend"}
+    graphic: {sprite: ROWAN, dir: left}
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: CH14_RAID_DONE}
+    story: ch14
 - type: event
   name: Thistle (Hollow Alcove)
   at: [39, 28]
   pages:
-  - graphic: {sprite: THISTLE, dir: down}
+  - commands:
+    - if: '(pf_standing(:HOLLOW).to_i >= 3) ? true : false'
+      then: ['\pf[THISTLE,neutral,,Thistle (Hollow Alcove)]Thistle: You. Sit by me. Hold this end. Don''t pull.']
+      else:
+      - move:
+          who: Thistle (Hollow Alcove)
+          route: [step_anime_on, wait 30, step_anime_off]
+          wait: true
+      - '\pf[THISTLE,neutral,dots,Thistle (Hollow Alcove)]Thistle: ...'
     trigger: action
     move: fixed
-    commands:
-    - {script: "hollow_st = (defined?(pf_standing) ? pf_standing(:HOLLOW).to_i : 0)\nif hollow_st >= 3\n  pbMessage(_INTL(\"\\\\pf[THISTLE,neutral]Thistle: (mending\
-        \ a climbing rope) You. Sit by me. Hold this end. Don't pull.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[THISTLE,neutral]Thistle: (knotting a pit-rope without\
-        \ looking up) Know where a thread falls before it breaks. That's all there is to keeping people alive down here.\"))\nend"}
-  - cond:
-      var: [135, 9]
-    trigger: touch
-    commands: []
-  - cond: {switch: 139}
     graphic: {sprite: THISTLE, dir: down}
+    story: ch14
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "hollow_st = (defined?(pf_standing) ? pf_standing(:HOLLOW).to_i : 0)\nif hollow_st >= 3\n  pbMessage(_INTL(\"\\\\pf[THISTLE,neutral]Thistle: (mending\
-        \ a climbing rope) You. Sit by me. Hold this end. Don't pull.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[THISTLE,neutral]Thistle: (knotting a pit-rope without\
-        \ looking up) Know where a thread falls before it breaks. That's all there is to keeping people alive down here.\"))\nend"}
+    cond:
+      var: [CH14_STEP, 9]
+    story: ch14
+  - commands:
+    - if: '(pf_standing(:HOLLOW).to_i >= 3) ? true : false'
+      then: ['\pf[THISTLE,neutral,,Thistle (Hollow Alcove)]Thistle: You. Sit by me. Hold this end. Don''t pull.']
+      else:
+      - move:
+          who: Thistle (Hollow Alcove)
+          route: [step_anime_on, wait 30, step_anime_off]
+          wait: true
+      - '\pf[THISTLE,neutral,dots,Thistle (Hollow Alcove)]Thistle: ...'
+    trigger: action
+    move: fixed
+    graphic: {sprite: THISTLE, dir: down}
+    cond: {switch: CH14_RAID_DONE}
+    story: ch14
 - type: event
   name: Doctor Corvin
   at: [39, 33]
   pages:
-  - graphic: {sprite: CORVIN, dir: right}
+  - commands:
+    - '\pf[CORVIN,neutral,,Doctor Corvin]Corvin: You got me off a barge. I''ve been trying to work out how to pay that back. I''ve settled on "keep people alive in
+      a hole". Will that do?'
+    - move:
+        who: Medic Wenlow
+        route:
+        - turn_left
+        - jump: [0, 0]
+        - turn_up
+        wait: true
+    - {script: 'pbSEPlay("Player bump", 50, 140)'}
     trigger: action
     move: fixed
-    commands:
-    - {script: "if (defined?(pf_flag) ? pf_flag(:CORVIN_FREED) : true)\n  pbMessage(_INTL(\"\\\\pf[CORVIN,neutral]Corvin: (mask slung round his neck) You got me off\
-        \ a barge. I've been trying to work out how to pay that back. I've settled on 'keep people alive in a hole'. Will that do?\"))\n  pbMessage(_INTL(\"\\\\pf[WENLOW,happy]Wenlow:\
-        \ (waves with a bandage roll and promptly drops it) Oh! Sorry, Doctor!\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[WENLOW,happy]Wenlow: Doctor Corvin's... away.\
-        \ I'm in charge! Of everything. I've read the book twice. The second time I understood about half.\"))\nend"}
+    graphic: {sprite: CORVIN, dir: right}
+    story: ch14
 - type: event
   name: Medic Wenlow
   at: [39, 35]
   pages:
-  - graphic: {sprite: WENLOW, dir: up}
+  - commands:
+    - if: (pf_flag(:CORVIN_FREED) == true)
+      then:
+      - move:
+          who: Medic Wenlow
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {script: 'pbSEPlay("Player bump", 50, 140)'}
+      else: ['\pf[WENLOW,happy,,Medic Wenlow]Wenlow: Doctor Corvin''s... away. I''m in charge! Of everything. I''ve read the book twice. The second time I understood
+          about half.']
+    - {script: 'pfm_fade_out(8)
+
+        $player.heal_party
+
+        pbSEPlay("Anim/HealBell", 70, 100)'}
+    - {script: pfm_fade_in(8)}
     trigger: action
     move: fixed
-    commands:
-    - {script: 'pbMessage(_INTL("\\pf[WENLOW,happy]Wenlow: Field Hospital at your service! Let me patch up your Pokémon — I only dropped the salve once today!"))
-
-        pbFadeOutIn { $player.heal_party if $player }
-
-        pbSEPlay("Heal", 85, 100) rescue nil
-
-        pbMessage(_INTL("Your Pokémon are fighting fit again!"))'}
+    graphic: {sprite: WENLOW, dir: up}
+    story: ch14
 - type: event
   name: Bastian Ore (Lamp-Room)
   at: [11, 46]
   pages:
-  - graphic: {sprite: BASTIAN, dir: down}
+  - commands: ['\pf[BASTIAN,deadpan,,Bastian Ore (Lamp-Room)]Bastian: Eh?']
     trigger: action
     move: fixed
-    commands:
-    - {script: "step = $game_variables[135].to_i\nif (step == 7) || (pf_trial_ready?(:BASTIAN_LAMPROOM) rescue false)\n  if (pf_trial_ready?(:BASTIAN_LAMPROOM) rescue\
-        \ false)\n    pf_trial_talk(:BASTIAN_LAMPROOM)\n  else\n    pbMessage(_INTL(\"\\\\pf[BASTIAN,happy]Bastian: Flawless cut, that was. Holloway cut this ring\
-        \ ten years back and sent it to me in a sock — 'It sulks.' Hold out your hand.\"))\n    pbMessage(_INTL(\"(He drops the plain gold band into your palm. The\
-        \ colourless chip catches the lamplight... and SINGS, one clear note.)\"))\n    pbMessage(_INTL(\"\\\\pf[PIP,shocked]Pip: Grandad! Grandad, it's SINGING!\"\
-        ))\n    pbMessage(_INTL(\"\\\\pf[BASTIAN,sad]Bastian: Holloway swore they don't sing. Here — an Aggronite to start you off. Wear it.\"))\n    pbReceiveItem(:MEGARING)\
-        \ if !$bag.has?(:MEGARING)\n    pbReceiveItem(:AGGRONITE) if !$bag.has?(:AGGRONITE)\n  end\n  pbMessage(_INTL(\"(Larch has closed her book by the door, staring\
-        \ at the ring the way she stared at the NULL scan.)\"))\n  pbMessage(_INTL(\"\\\\pf[LARCH,neutral]Larch: (quietly, to nobody) Brann cut that ten years ago.\"\
-        ))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,deadpan]Bastian: Eh?\"))\n  pbMessage(_INTL(\"\\\\pf[LARCH,neutral]Larch: Nothing. An old woman doing sums. Come to\
-        \ my bench when you have a minute — I want to open your badge case.\"))\n  $game_variables[135] = 8 if step < 8\n  $game_map.need_refresh = true\nelsif step\
-        \ == 4\n  pbMessage(_INTL(\"(Bastian closes his lamp-room door, and then closes a second door you didn't know was there.)\"))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,neutral]Bastian:\
-        \ Ilsa says you went into your own head and came out with a church in it. Good. Then you'll know I'm not making this up.\"))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,neutral]Bastian:\
-        \ AF 290. I was carrying the Stone Plate nearest the Choir loft.\"))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,sad]Bastian: There was brass behind the loft that\
-        \ had no business in a church. Big brass, with dials. And men in white coats with little gold suns on their pockets.\"))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,angry]Bastian:\
-        \ When the Crown cracked, the dials jumped. They weren't surprised. They were PLEASED.\"))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,sad]Bastian: Then Valen said\
-        \ 'find the child', and Morwen Vane threw herself over a little thing in a Choir ribbon. Seventy-four, and I still sleep with a lamp lit. I'm telling you\
-        \ anyway.\"))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,deadpan]Bastian: Meet me up by the top lift-cage in the morning. I'll open the Gym once I'm done mishearing\
-        \ the Directorate.\"))\n  $game_variables[135] = 5\n  $game_map.need_refresh = true\nelsif step < 4\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,neutral]Bastian: Speak\
-        \ with Professor Larch at the west bench and get a night's sleep on the refuge cot first. Come back to my lamp-room on day two.\"))\nelse\n  if pbConfirmMessage(_INTL(\"\
-        \\\\pf[BASTIAN,happy]Bastian: Kettle's on. Want an old man to tell the long cut of the Crown story again?\"))\n    pbMessage(_INTL(\"\\\\pf[BASTIAN,neutral]Bastian:\
-        \ Four stones set in the Choir arch above the loft. First was AMETHYST — um, where was I? Right, then a ruby RED beside the brass dial...\"))\n    pbMessage(_INTL(\"\
-        \\\\pf[BASTIAN,neutral]Bastian: Then an emerald GREEN above the choirboys — um, where was I? Ah, and last a sapphire BLUE right over the Stone Plate.\"))\n\
-        \    pbMessage(_INTL(\"\\\\pf[BASTIAN,happy]Bastian: AMETHYST, RED, GREEN, BLUE. Rock remembers the order even when old men wander off!\"))\n  else\n    pbMessage(_INTL(\"\
-        \\\\pf[BASTIAN,neutral]Bastian: Mind your head out there, child. Forty years of lamps haven't gone out yet.\"))\n  end\nend"}
+    graphic: {sprite: BASTIAN, dir: down}
+    story: ch14
+  - commands:
+    - if: 'pfm?(:ch14_meal) ? true : false'
+      then: []
+      else:
+      - {script: pfm_fade_out(12)}
+      - move:
+          who: player
+          route:
+          - {script: 'moveto(24, 31)'}
+          - turn_up
+          wait: true
+      - {script: 'pfm_cast({ "Bastian (long table)" => ["BASTIAN", 20, 30, 6], "Pip (long table)" => ["PIP", 26, 31, 8], "Larch (long table)" => ["LARCH", 22, 29,
+          2], "Miner (long table)" => ["NPC 10", 25, 29, 2], "Refugee (long table)" => ["NPC 19", 23, 31, 8] })'}
+      - {script: pfm_fade_in(16)}
+      - move:
+          who: Bastian (long table)
+          route: [step_anime_on, wait 30, step_anime_off]
+          wait: true
+      - if: '((pf_flag(:ROWAN_ALIVE) == true) && !(pf_flag(:JUNO_ESTRANGED) == true)) ? true : false'
+        then:
+        - {script: 'pfm_cast({ "Juno (long table)" => ["JUNO", 27, 29, 2], "Rowan (long table)" => ["ROWAN", 21, 31, 8] })'}
+        - {wait: 40}
+        - move:
+            who: Juno (long table)
+            route: [turn_left, wait 10]
+            wait: true
+        - {script: '3.times { |i| pbSEPlay("GUI sel cursor", 40, 120 - i * 10); pbWait(0.35) }'}
+        - move:
+            who: Rowan (long table)
+            route: [turn_right, wait 20, turn_up]
+            wait: true
+        - move:
+            who: Juno (long table)
+            route: [turn_down]
+            wait: true
+      - if: '(!(pf_flag(:ROWAN_ALIVE) == true) && !(pf_flag(:JUNO_ESTRANGED) == true)) ? true : false'
+        then:
+        - {script: 'pfm_cast({ "Juno (long table)" => ["JUNO", 26, 29, 2], "Thistle (long table)" => ["THISTLE", 27, 29, 4] })'}
+        - {wait: 30}
+        - move:
+            who: Thistle (long table)
+            route: [step_anime_on, wait 30, step_anime_off]
+            wait: true
+      - '\pf[BASTIAN,happy,,Bastian (long table)]Bastian: Eat. All of you. The Deep Works can register my stew.'
+      - 'Bastian: Eh? What? Can''t hear a thing.'
+      - {script: 'pfm_set(:ch14_meal)'}
+      - {script: pfm_fade_out(16)}
+      - {script: 'pfm_cast({ "Bastian (long table)" => ["", 0, 0, 2], "Pip (long table)" => ["", 0, 0, 2], "Larch (long table)" => ["", 0, 0, 2], "Miner (long table)"
+          => ["", 0, 0, 2], "Refugee (long table)" => ["", 0, 0, 2], "Juno (long table)" => ["", 0, 0, 2], "Rowan (long table)" => ["", 0, 0, 2], "Thistle (long table)"
+          => ["", 0, 0, 2] })'}
+    - {script: pfm_fade_out(10)}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(11, 47)'}
+        - turn_up
+        wait: true
+    - move:
+        who: Bastian Ore (Lamp-Room)
+        route:
+        - {script: 'moveto(11, 46)'}
+        - turn_down
+        wait: true
+    - {script: 'pfm_tone(-20, -30, -46, 16, 24)'}
+    - {script: 'pbSEPlay("Door exit", 70, 80)'}
+    - {wait: 24}
+    - {script: 'pbSEPlay("Door exit", 60, 60)'}
+    - {wait: 24}
+    - '\pf[BASTIAN,neutral,,Bastian Ore (Lamp-Room)]Bastian: Ilsa says you went into your own head and came out with a church in it.'
+    - 'Bastian: Good. Then you''ll know I''m not making this up.'
+    - 'Bastian: I''ve seen three Festivals, two Sovereigns and one crown break.'
+    - 'Bastian: AF 290. I was carrying the Stone Plate in the procession. Wardens carry their Plates up the nave, you see, and then the Choir sings, and the Crown
+      takes them.'
+    - 'Bastian: I was nearest the Choir loft.'
+    - '\pf[BASTIAN,sad,,Bastian Ore (Lamp-Room)]Bastian: There was brass behind the loft that had no business in a church.'
+    - 'Bastian: Big brass, with dials.'
+    - 'Bastian: And men in white coats with little gold suns on their pockets, watching the dials.'
+    - {script: pfm_scar(1)}
+    - '\pf[BASTIAN,neutral,,Bastian Ore (Lamp-Room)]Bastian: When the Crown cracked, the dials jumped. They weren''t surprised.'
+    - '\pf[BASTIAN,angry,,Bastian Ore (Lamp-Room)]Bastian: They were *pleased*.'
+    - '\pf[BASTIAN,sad,,Bastian Ore (Lamp-Room)]Bastian: Then Valen said "find the child". And Morwen Vane threw herself over a little thing in a Choir ribbon. And
+      the next week Morwen was ruined, and nobody ever asked me what I saw.'
+    - 'Bastian: I never told. I was afraid. I''m still afraid.'
+    - 'Bastian: Seventy-four, and I still sleep with a lamp lit.'
+    - '\pf[BASTIAN,neutral,,Bastian Ore (Lamp-Room)]Bastian: I''m telling you anyway.'
+    - move:
+        who: Bastian Ore (Lamp-Room)
+        route: [turn_left, wait 30]
+        wait: true
+    - {script: 'pfm_face("Bastian Ore (Lamp-Room)", :player)'}
+    - '\pf[BASTIAN,deadpan,,Bastian Ore (Lamp-Room)]Bastian: Ilsa''s father''s papers. Don''t open them in here.'
+    - 'Bastian: Accord business in my lamp-room, and the ceiling falls in.'
+    - 'Bastian: That''s a mining rule. I just made it up.'
+    - var: [CH14_STEP, 5]
+    - {script: pfm_fade_out(30)}
+    - {wait: 30}
+    - {se: Door exit}
+    - transfer: {map: 360, x: 24, y: 14, dir: up}
+    trigger: action
+    move: fixed
+    graphic: {sprite: BASTIAN, dir: down}
+    cond:
+      var: [CH14_STEP, 4]
+    story: ch14
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"\\\\pf[BASTIAN,happy]Bastian: Kettle's on. Want an old man to tell the long cut of the Crown story again?\"))\n  pbMessage(_INTL(\"\
+        \\\\pf[BASTIAN,neutral]Bastian: Four stones set in the Choir arch above the loft. First was AMETHYST — um, where was I? Right, then a ruby RED beside the\
+        \ brass dial...\"))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,neutral]Bastian: Then an emerald GREEN above the choirboys — um, where was I? Ah, and last a sapphire\
+        \ BLUE right over the Stone Plate.\"))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,happy]Bastian: AMETHYST, RED, GREEN, BLUE. Rock remembers the order even when old\
+        \ men wander off!\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,neutral]Bastian: Mind your head out there, child. Forty years of lamps haven't gone out yet.\"\
+        ))\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: BASTIAN, dir: down}
+    cond:
+      var: [CH14_STEP, 5]
+    story: ch14
+  - commands:
+    - {script: pfm_fade_out(10)}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(11, 47)'}
+        - turn_up
+        wait: true
+    - move:
+        who: Bastian Ore (Lamp-Room)
+        route:
+        - {script: 'moveto(11, 46)'}
+        - turn_down
+        wait: true
+    - {script: 'pfm_cast({ "Pip (lamp-room)" => ["PIP", 13, 46, 4], "Larch (lamp-room)" => ["LARCH", 15, 44, 4] })'}
+    - {script: pfm_fade_in(16)}
+    - if: '(pf_trial_ready?(:BASTIAN_LAMPROOM) rescue false) ? true : false'
+      then:
+      - {script: 'pfm_scene_part(:OS_RING_DAY, :ringday, 0)'}
+      - move:
+          who: Bastian Ore (Lamp-Room)
+          route: [turn_left, wait 16]
+          wait: true
+      - {script: '2.times { pbSEPlay("GUI menu open", 45, 55); pbWait(0.4) }'}
+      - move:
+          who: Bastian Ore (Lamp-Room)
+          route: [turn_down]
+          wait: true
+      - {script: 'pfm_glow(40, 34, 10, 10, 10)'}
+      - {script: 'pfm_scene_part(:OS_RING_DAY, :ringday, 1)'}
+      - move:
+          who: Bastian Ore (Lamp-Room)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {script: 'pfm_ring_sings(:player)'}
+      - {script: 'pfm_scene_part(:OS_RING_DAY, :ringday, 2)'}
+      - {script: pfm_ring_answers}
+      - move:
+          who: Pip (lamp-room)
+          route:
+          - jump: [-1, 0]
+          wait: false
+      - move:
+          who: Bastian Ore (Lamp-Room)
+          route: [turn_left, wait 20]
+          wait: false
+      - move:
+          who: Larch (lamp-room)
+          route: [turn_down, wait 10]
+          wait: true
+      - {script: 'pfm_face("Larch (lamp-room)", :player)'}
+      - {script: 'pfm_face("Bastian Ore (Lamp-Room)", :player)'}
+      - {script: 'pfm_scene_part(:OS_RING_DAY, :ringday, 3)'}
+    - {script: 'pfm_face("Larch (lamp-room)", :player)'}
+    - {wait: 40}
+    - move:
+        who: Larch (lamp-room)
+        route: [turn_up, wait 10]
+        wait: true
+    - '\pf[LARCH,neutral,,Larch (lamp-room)]Larch: Brann cut that ten years ago.'
+    - '\pf[BASTIAN,deadpan,,Bastian Ore (Lamp-Room)]Bastian: Eh?'
+    - {script: 'pfm_face("Larch (lamp-room)", "Bastian Ore (Lamp-Room)")'}
+    - 'Larch: Nothing. An old woman doing sums.'
+    - var: [CH14_STEP, 8]
+    - {script: pfm_fade_out(16)}
+    - {script: 'pfm_cast({ "Pip (lamp-room)" => ["", 0, 0, 2], "Larch (lamp-room)" => ["", 0, 0, 2] })'}
+    - {script: pfm_fade_in(16)}
+    trigger: action
+    move: fixed
+    graphic: {sprite: BASTIAN, dir: down}
+    cond:
+      var: [CH14_STEP, 7]
+    story: ch14
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"\\\\pf[BASTIAN,happy]Bastian: Kettle's on. Want an old man to tell the long cut of the Crown story again?\"))\n  pbMessage(_INTL(\"\
+        \\\\pf[BASTIAN,neutral]Bastian: Four stones set in the Choir arch above the loft. First was AMETHYST — um, where was I? Right, then a ruby RED beside the\
+        \ brass dial...\"))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,neutral]Bastian: Then an emerald GREEN above the choirboys — um, where was I? Ah, and last a sapphire\
+        \ BLUE right over the Stone Plate.\"))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,happy]Bastian: AMETHYST, RED, GREEN, BLUE. Rock remembers the order even when old\
+        \ men wander off!\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,neutral]Bastian: Mind your head out there, child. Forty years of lamps haven't gone out yet.\"\
+        ))\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: BASTIAN, dir: down}
+    cond:
+      var: [CH14_STEP, 8]
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 9]
+    story: ch14
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"\\\\pf[BASTIAN,happy]Bastian: Kettle's on. Want an old man to tell the long cut of the Crown story again?\"))\n  pbMessage(_INTL(\"\
+        \\\\pf[BASTIAN,neutral]Bastian: Four stones set in the Choir arch above the loft. First was AMETHYST — um, where was I? Right, then a ruby RED beside the\
+        \ brass dial...\"))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,neutral]Bastian: Then an emerald GREEN above the choirboys — um, where was I? Ah, and last a sapphire\
+        \ BLUE right over the Stone Plate.\"))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,happy]Bastian: AMETHYST, RED, GREEN, BLUE. Rock remembers the order even when old\
+        \ men wander off!\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,neutral]Bastian: Mind your head out there, child. Forty years of lamps haven't gone out yet.\"\
+        ))\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: BASTIAN, dir: down}
+    cond:
+      var: [CH14_STEP, 10]
+    story: ch14
 - type: item
   name: Darkglass Seam Dusk Ball
   at: [33, 49]
@@ -390,4 +1209,573 @@ events:
   at: [17, 50]
   item: HARDSTONE
   hidden: true
+- type: event
+  name: The long way (Ch14)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - move:
+        who: Pip (Deep Seams)
+        route:
+        - {script: 'moveto(13, 9)'}
+        - turn_left
+        wait: true
+    - {script: pfm_fade_in(16)}
+    - {wait: 10}
+    - move:
+        who: Pip (Deep Seams)
+        route: [step_anime_on, wait 24, step_anime_off]
+        wait: true
+    - move:
+        who: Pip (Deep Seams)
+        route:
+        - {speed: 5}
+        - right
+        - right
+        - down
+        - down
+        - turn_up
+        wait: false
+    - move:
+        who: player
+        route: [right, right, right, right, down]
+        wait: true
+    - move:
+        who: Pip (Deep Seams)
+        route: [step_anime_on, wait 24, step_anime_off]
+        wait: true
+    - move:
+        who: Pip (Deep Seams)
+        route:
+        - {speed: 5}
+        - down
+        - down
+        - down
+        - down
+        - down
+        - turn_up
+        wait: false
+    - move:
+        who: player
+        route: [down, down, down, down, down]
+        wait: true
+    - move:
+        who: Pip (Deep Seams)
+        route: [step_anime_on, wait 36, step_anime_off]
+        wait: true
+    - move:
+        who: Pip (Deep Seams)
+        route:
+        - {speed: 5}
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - down
+        - turn_up
+        wait: false
+    - move:
+        who: player
+        route: [down, right, right, right, right, right, right, right, right, right]
+        wait: true
+    - move:
+        who: Pip (Deep Seams)
+        route: [step_anime_on, wait 24, step_anime_off]
+        wait: true
+    - move:
+        who: Pip (Deep Seams)
+        route: [turn_down]
+        wait: true
+    - {script: 'pbSEPlay("Door slide", 80, 45)
+
+        pfm_shake(1, 14, 10)'}
+    - {wait: 16}
+    - {script: 'pbSEPlay("Elevator end", 50, 50)'}
+    - {wait: 10}
+    - move:
+        who: Pip (Deep Seams)
+        route: [through_on, down, down, down, down, down, down, down, down, turn_up, through_off]
+        wait: false
+    - move:
+        who: player
+        route: [down, down, down, down, down, down, down]
+        wait: true
+    - {script: 'pfm_glow(40, 26, 0, 30, 30)'}
+    - raw:
+      - 203
+      - [2, 5, 3]
+    - {wait: 30}
+    - {script: pfm_pan_home(24)}
+    - '\pf[PIP,neutral,,Pip (Deep Seams)]Pip: Everyone the Accord and the sun-badge lot would rather didn''t exist.'
+    - 'Pip: Grandad collects them. Like stamps.'
+    - selfswitch: [A, true]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH14_STEP, 2]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 2]
+      self: A
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 3]
+  at: [2, 0]
+  story: ch14
+- type: event
+  name: The Raid (Ch14)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: pfm_fade_out(1)}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(7, 28)'}
+        - turn_left
+        wait: true
+    - {script: pfm_fade_in(4)}
+    - {wait: 20}
+    - {script: 'pbSEPlay("Elevator moving", 80, 150)'}
+    - {wait: 14}
+    - {script: 'pbSEPlay("Elevator end", 90, 60)
+
+        pfm_shake(2, 20, 8)'}
+    - {wait: 10}
+    - {script: 'pbSEPlay("Elevator moving", 80, 160)'}
+    - {wait: 10}
+    - {script: 'pbSEPlay("Elevator end", 90, 55)
+
+        pfm_shake(3, 20, 8)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pfm_lamps_out(10, 0.22)'}
+    - move:
+        who: Pip (raid)
+        route:
+        - graphic: [PIP, 0, 2, 0]
+        - {opacity: 255}
+        - through_on
+        - jump: [0, 3]
+        wait: true
+    - {script: 'pbSEPlay("Player bump", 70, 70)'}
+    - '\pf[PIP,panic,exclaim,Pip (raid)]Pip: Grandad says they''re on the lifts!'
+    - 'Pip: Grey coats! All of them! He says get the doctor and the old lady and the... and the Hollow ones out the back seam, NOW.'
+    - '\pf[BASTIAN,angry]Bastian: NOBODY RUNS DOWN THE MAIN SHAFT.'
+    - 'Bastian: Pip, the back seam. You, child, with me.'
+    - move:
+        who: Pip (raid)
+        route:
+        - through_on
+        - {speed: 5}
+        - down
+        - right
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Professor Larch
+        route:
+        - through_on
+        - {speed: 4}
+        - down
+        - right
+        - right
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: true
+    - {script: 'pfm_selfsw("Professor Larch", "A", true)'}
+    - selfswitch: [A, true]
+    - {script: Prismfall.checkpoint}
+    - move:
+        who: player
+        route: [down, right, right, right]
+        wait: true
+    - {wait: 10}
+    - move:
+        who: Doctor Percival Quent
+        route:
+        - graphic: [QUENT, 0, 2, 0]
+        - {opacity: 255}
+        - {opacity: 0}
+        wait: true
+    - {script: 'pfm_appear("Doctor Percival Quent", 30)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {wait: 30}
+    - '\pf[QUENT,neutral,,Doctor Percival Quent]Quent: Ah. You must be the young person with the unusual badge case.'
+    - 'Quent: Doctor Percival Quent. Fellowship medical.'
+    - '\pf[QUENT,happy,,Doctor Percival Quent]Quent: Someone''s interfered with your device. It may be dangerous, all that loose glass.'
+    - 'Quent: I can remove it painlessly. Two minutes.'
+    - 'Quent: And while you''re here, a full Fellowship medical, since nobody seems to have given you one.'
+    - 'Quent: You''d like to know what you are, surely?'
+    - choices: [Let him look., No.]
+      branches:
+      - - '\pf[QUENT,happy,,Doctor Percival Quent]Quent: Sensible. Sit. This won''t hurt at all.'
+        - {script: 'Prismfall.game_over(:GO_WILLING)'}
+      - - move:
+            who: Doctor Percival Quent
+            route: [turn_down, wait 10]
+            wait: true
+        - '\pf[QUENT,neutral,,Doctor Percival Quent]Quent: Of course. The offer stands.'
+        - 'Quent: It always stands.'
+        - move:
+            who: Doctor Percival Quent
+            route:
+            - through_on
+            - right
+            - right
+            - up
+            - up
+            - up
+            - {opacity: 0}
+            wait: true
+      cancel: 2
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH14_STEP, 9]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 9]
+      self: A
+  at: [3, 0]
+  story: ch14
+- type: event
+  name: Refuge looks (Ch14)
+  pages:
+  - commands:
+    - {script: "lead = pfm_event(\"Lantern Hollow Leader\")\nif lead && !$game_switches[139]\n  lead.character_name = (pf_flag(:ROWAN_ALIVE) == true) ? \"ROWAN\"\
+        \ : ((pf_flag(:TEO_SAVED) == true) ? \"TEO\" : \"WICK\")\nend\npfm_erase(\"Doctor Corvin\") if pf_flag(:CORVIN_FREED) != true"}
+    - raw:
+      - 116
+      - []
+    trigger: parallel
+    move: fixed
+  at: [4, 0]
+  story: ch14
+- type: event
+  name: Pip (raid)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [8, 25]
+  story: ch14
+- type: event
+  name: Zainab (refuge)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 3]
+    through: true
+  - commands: ['Zainab: Zainab Darzi, Bone Chronicler. Somebody write that down, because I already did.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 23, dir: down}
+    cond:
+      var: [CH14_STEP, 4]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 5]
+  at: [23, 26]
+  story: ch14
+- type: event
+  name: Rimeholt refugee 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 19, dir: down}
+    cond:
+      var: [CH14_STEP, 4]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 5]
+  at: [25, 25]
+  story: ch14
+- type: event
+  name: Rimeholt refugee 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 22, dir: down}
+    cond:
+      var: [CH14_STEP, 4]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 5]
+  at: [23, 25]
+  story: ch14
+- type: event
+  name: Anja (refuge)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 3]
+    through: true
+  - commands: ['\pf[ANJA,neutral,,Anja (refuge)]Anja: Sigrun will want the readings I didn''t sit on. All of them. Even the ones that make her look bad. Especially
+        those.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: ANJA, dir: down}
+    cond:
+      var: [CH14_STEP, 4]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 5]
+  at: [25, 27]
+  story: ch14
+- type: event
+  name: Rimeholt child 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 05, dir: down}
+    cond:
+      var: [CH14_STEP, 4]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 5]
+  at: [26, 26]
+  story: ch14
+- type: event
+  name: Rimeholt child 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 3]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 09, dir: down}
+    cond:
+      var: [CH14_STEP, 4]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 5]
+  at: [22, 26]
+  story: ch14
+- type: event
+  name: Bastian (long table)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [15, 1]
+  story: ch14
+- type: event
+  name: Pip (long table)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [16, 1]
+  story: ch14
+- type: event
+  name: Larch (long table)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [17, 1]
+  story: ch14
+- type: event
+  name: Miner (long table)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [18, 1]
+  story: ch14
+- type: event
+  name: Refugee (long table)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [19, 1]
+  story: ch14
+- type: event
+  name: Juno (long table)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [20, 1]
+  story: ch14
+- type: event
+  name: Rowan (long table)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [21, 1]
+  story: ch14
+- type: event
+  name: Thistle (long table)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [22, 1]
+  story: ch14
+- type: event
+  name: Pip (lamp-room)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [23, 1]
+  story: ch14
+- type: event
+  name: Larch (lamp-room)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [24, 1]
+  story: ch14
+- type: event
+  name: Pip (aftermath)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [25, 1]
+  story: ch14
+- type: event
+  name: Thistle (aftermath)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [26, 1]
+  story: ch14
+- type: event
+  name: Bastian (aftermath)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [27, 1]
+  story: ch14
+- type: event
+  name: Rowan (aftermath)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [28, 1]
+  story: ch14
+- type: event
+  name: Bastian (stew pot)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [29, 1]
+  story: ch14
 raw: data/raw/363.npy

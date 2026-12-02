@@ -112,13 +112,23 @@ events:
   name: Cragholm Gym Door
   at: [64, 14]
   pages:
-  - trigger: touch
-    commands:
-    - {script: "step = $game_variables[135].to_i\nif step > 0 && step < 6\n  pbMessage(_INTL(\"Lamp-House Usher: Warden Ore hasn't opened the Lamp Galleries yet —\
-        \ the Directorate's been pestering him by the top lift-cage.\"))\n  pbMessage(_INTL(\"Lamp-House Usher: Head to the northwest lift-cage and follow Pip down\
-        \ into the Lift Galleries first!\"))\n  pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)\nelse\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn\
-        \ do\n    $game_temp.player_new_map_id = 370\n    $game_temp.player_new_x = 12\n    $game_temp.player_new_y = 19\n    $game_temp.player_new_direction = 8\n\
-        \    $scene.transfer_player\n  end\nend"}
+  - commands:
+    - if: $game_variables[135] >= 6
+      then:
+      - {se: Door enter}
+      - {script: pfm_fade_out(8)}
+      - transfer: {map: 370, x: 12, y: 19, dir: up}
+      - {script: pfm_fade_in(8)}
+      else:
+      - {script: 'pbSEPlay("Player bump", 80, 80)'}
+      - 'Lamp-House Usher: Warden Ore hasn''t opened the Lamp Galleries yet.'
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+    trigger: touch
+    move: fixed
+    story: ch14
 - type: event
   name: West Rim Trail 35
   at: [0, 35]
@@ -204,82 +214,257 @@ events:
   name: Cragholm Ch14 Story Controller
   at: [0, 0]
   pages:
-  - trigger: touch
-    commands: []
-  - cond:
-      var: [135, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    story: ch14
+  - commands:
+    - {script: "if $game_player.y <= 15 && $game_player.x >= 16 && $game_player.x <= 36\n  $game_self_switches[[@map_id, @event_id, \"B\"]] = true\n  $game_map.need_refresh\
+        \ = true\nend"}
+    - {wait: 6}
+    trigger: parallel
+    move: fixed
+    cond:
+      var: [CH14_STEP, 1]
+    story: ch14
+  - commands:
+    - {script: pfm_fade_out(10)}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(24, 14)'}
+        - turn_up
+        wait: true
+    - move:
+        who: Directorate Officer
+        route:
+        - {script: 'moveto(25, 11)'}
+        - turn_left
+        wait: true
+    - {script: pfm_fade_in(16)}
+    - {script: 'pbSEPlay("Elevator moving", 45, 70)'}
+    - raw:
+      - 203
+      - [8, 4, 3]
+    - {wait: 24}
+    - {script: 'pbSEPlay("Elevator end", 50, 60)'}
+    - {wait: 16}
+    - move:
+        who: Directorate Sentry
+        route: [turn_down, wait 16, turn_right]
+        wait: true
+    - {script: pfm_pan_home(24)}
+    - 'Directorate Officer: —registered with the Deep Works office by sundown, Warden.'
+    - 'Directorate Officer: Every miner. Every name.'
+    - '\pf[BASTIAN,neutral,,Bastian Ore (Top Lift)]Bastian: Eh?'
+    - move:
+        who: Directorate Officer
+        route:
+        - jump: [0, 0]
+        wait: true
+    - 'Directorate Officer: EVERY NAME.'
+    - '\pf[BASTIAN,happy,,Bastian Ore (Top Lift)]Bastian: Lovely weather for it.'
+    - move:
+        who: Directorate Officer
+        route: [up, right, right, right, right, turn_left]
+        wait: false
+    - move:
+        who: Bastian Ore (Top Lift)
+        route: [turn_right, wait 30]
+        wait: true
+    - {script: 'pfm_face("Bastian Ore (Top Lift)", :player)'}
+    - {script: 'pfm_glow(46, 36, 8, 10, 16)'}
+    - '\pf[BASTIAN,neutral,,Bastian Ore (Top Lift)]Bastian: Ilsa sent you? Course she did.'
+    - 'Bastian: She sent word on a mirror, and the mirror sent it to me crooked, but I got the gist.'
+    - 'Bastian: Sit down. No, there. That crate. I''m telling you about the crown.'
+    - {wait: 20}
+    - move:
+        who: Bastian Ore (Top Lift)
+        route: [turn_left, wait 24, turn_up, wait 16]
+        wait: true
+    - {script: 'pfm_face("Bastian Ore (Top Lift)", :player)'}
+    - '\pf[BASTIAN,deadpan,,Bastian Ore (Top Lift)]Bastian: ...Not here. The rock''s got ears and so''s that lot. Pip!'
+    - move:
+        who: Pip (Lift-Cages)
+        route:
+        - graphic: [PIP, 0, 2, 0]
+        - {opacity: 255}
+        - {script: 'moveto(25, 9)'}
+        - through_on
+        wait: true
+    - {script: 'pbSEPlay("Player jump", 80, 90)'}
+    - move:
+        who: Pip (Lift-Cages)
+        route:
+        - jump: [0, 4]
+        - turn_left
+        wait: true
+    - {script: 'pbSEPlay("Player bump", 70, 70)'}
+    - '\pf[PIP,happy,,Pip (Lift-Cages)]Pip: Here! Is this them? The ferry one?'
+    - 'Pip: You''re shorter than on the screens. Everyone is.'
+    - 'Pip: I''m Pip. I''m fourteen. I''m the fastest lamp-runner in Ossaria, and that''s not bragging, there''s a board.'
+    - '\pf[BASTIAN,neutral,,Bastian Ore (Top Lift)]Bastian: Take them down. The long way. Not the lifts.'
+    - '\pf[PIP,smug,,Pip (Lift-Cages)]Pip: The long way''s my favourite way. Keep up!'
+    - var: [CH14_STEP, 2]
+    - move:
+        who: Pip (Lift-Cages)
+        route:
+        - {speed: 5}
+        - left
+        - left
+        - left
+        - up
+        - up
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: player
+        route: [left, left]
+        wait: true
+    - {script: pfm_fade_out(14)}
+    - {se: Door enter}
+    - transfer: {map: 363, x: 11, y: 9, dir: right}
     trigger: autorun
-    commands:
-    - {script: "if $game_variables[135].to_i == 1\n  pbMessage(_INTL(\"(Cragholm. A canyon wall of lamplit galleries, linked by iron lift-cages that clank and sway\
-        \ on chains. Hundreds of little lamps, like a city built inside a lantern.)\"))\n  pbMessage(_INTL(\"Directorate Officer: —registered with the Deep Works\
-        \ office by sundown, Warden. Every miner. Every name.\"))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,neutral]Bastian: Eh?\"))\n  pbMessage(_INTL(\"Directorate Officer:\
-        \ (louder) EVERY NAME.\"))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,happy]Bastian: Lovely weather for it.\"))\n  pbMessage(_INTL(\"(The officer gives up and stalks\
-        \ off. Bastian turns the lamp on his miner's hat towards you.)\"))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,neutral]Bastian: Ilsa sent you? Course she did. She\
-        \ sent word on a mirror, and the mirror sent it to me crooked, but I got the gist.\"))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,neutral]Bastian: Sit down. No,\
-        \ there. That crate. I'm telling you about the crown.\"))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,deadpan]Bastian: ...Not here. The rock's got ears and so's that\
-        \ lot. Pip!\"))\n  pbSEPlay(\"Exclaim\", 85, 105)\n  pbMessage(_INTL(\"(A girl drops out of the lift-cage above on a rope and lands square on the crate without\
-        \ falling off.)\"))\n  pbMessage(_INTL(\"\\\\pf[PIP,happy]Pip: Here! Is this them? The ferry one? You're shorter than on the screens. Everyone is.\"))\n \
-        \ pbMessage(_INTL(\"\\\\pf[PIP,happy]Pip: I'm Pip. I'm fourteen. I'm the fastest lamp-runner in Ossaria, and that's not bragging, there's a board.\"))\n \
-        \ pbMessage(_INTL(\"\\\\pf[BASTIAN,neutral]Bastian: Take them down. The long way. Not the lifts.\"))\n  pbMessage(_INTL(\"\\\\pf[PIP,smug]Pip: The long way's\
-        \ my favourite way. Keep up! Head through the northwest lift-gallery mouth!\"))\n  $game_variables[135] = 2\n  $game_map.need_refresh = true\nend"}
-  - cond:
-      var: [135, 2]
-    trigger: touch
-    commands: []
-  - cond:
-      var: [135, 5]
+    move: fixed
+    cond:
+      var: [CH14_STEP, 1]
+      self: B
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 2]
+    story: ch14
+  - commands:
+    - {script: pfm_fade_out(1)}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(24, 14)'}
+        - turn_up
+        wait: true
+    - move:
+        who: Directorate Officer
+        route:
+        - {script: 'moveto(29, 10)'}
+        - turn_left
+        wait: true
+    - move:
+        who: Bastian Ore (Top Lift)
+        route:
+        - {script: 'moveto(24, 11)'}
+        - turn_down
+        wait: true
+    - {script: pfm_fade_in(30)}
+    - move:
+        who: Directorate Officer
+        route: [left, left, left, left, down, turn_left]
+        wait: true
+    - 'Directorate Officer: Warden Ore! Are you sheltering fugitives?'
+    - {script: 'pfm_face("Bastian Ore (Top Lift)", "Directorate Officer")'}
+    - '\pf[BASTIAN,happy,,Bastian Ore (Top Lift)]Bastian: Eh? Ferrets? No ferrets here, son.'
+    - 'Directorate Officer: FUGITIVES.'
+    - '\pf[BASTIAN,happy,,Bastian Ore (Top Lift)]Bastian: Oh, I''ve had it for years. Doctor says it''s the dust.'
+    - {wait: 20}
+    - {script: 'pbSEPlay("Mining iron", 30, 170)'}
+    - {wait: 6}
+    - {script: 'pbSEPlay("Mining iron", 25, 150)'}
+    - {wait: 10}
+    - move:
+        who: Bastian Ore (Top Lift)
+        route: [turn_left]
+        wait: true
+    - '\pf[BASTIAN,shocked,shock,Bastian Ore (Top Lift)]Bastian: Pip! Those are the ginger ones! Put two back!'
+    - {script: 'pfm_face("Bastian Ore (Top Lift)", "Directorate Officer")'}
+    - 'Directorate Officer: ...'
+    - '\pf[BASTIAN,happy,,Bastian Ore (Top Lift)]Bastian: Eh?'
+    - move:
+        who: Directorate Officer
+        route: [up, right, right, right, right, turn_left]
+        wait: true
+    - {script: 'pfm_face("Bastian Ore (Top Lift)", :player)'}
+    - '\pf[BASTIAN,neutral,,Bastian Ore (Top Lift)]Bastian: Gym''s open.'
+    - 'Bastian: Go and break your head on my lamps. I''ll be along in ten minutes.'
+    - 'Bastian: Rock''s patient. I''m only seventy-four.'
+    - var: [CH14_STEP, 6]
+    - move:
+        who: Bastian Ore (Top Lift)
+        route:
+        - through_on
+        - down
+        - down
+        - right
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: true
     trigger: autorun
-    commands:
-    - {script: "if $game_variables[135].to_i == 5\n  pbMessage(_INTL(\"(Morning on the top lift-cage gallery. A Directorate officer marches right up to Bastian.)\"\
-        ))\n  pbMessage(_INTL(\"Directorate Officer: Warden Ore! Are you sheltering fugitives?\"))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,happy]Bastian: Eh? Ferrets?\
-        \ No ferrets here, son.\"))\n  pbMessage(_INTL(\"Directorate Officer: FUGITIVES.\"))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,happy]Bastian: Oh, I've had it for\
-        \ years. Doctor says it's the dust.\"))\n  pbSEPlay(\"Exclaim\", 85, 115)\n  pbMessage(_INTL(\"(Forty meters away, behind rock, Pip opens a biscuit tin.)\"\
-        ))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,shocked]Bastian: Pip! Those are the ginger ones! Put two back!\"))\n  pbMessage(_INTL(\"Directorate Officer: ...\"\
-        ))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,happy]Bastian: Eh?\"))\n  pbMessage(_INTL(\"(The officer gives up and retreats down the stairs. Bastian turns to you,\
-        \ not deaf at all.)\"))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,neutral]Bastian: Gym's open. Go and break your head on my lamps. I'll be along in ten minutes.\"\
-        ))\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,neutral]Bastian: Rock's patient. I'm only seventy-four.\"))\n  $game_variables[135] = 6\n  $game_map.need_refresh =\
-        \ true\nend"}
-  - cond:
-      var: [135, 6]
-    trigger: touch
-    commands: []
+    move: fixed
+    cond:
+      var: [CH14_STEP, 5]
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 6]
+    story: ch14
 - type: event
   name: Bastian Ore (Top Lift)
   at: [24, 11]
   pages:
-  - graphic: {sprite: BASTIAN, dir: down}
+  - commands: ['\pf[BASTIAN,neutral,,Bastian Ore (Top Lift)]Bastian: Eh?']
     trigger: action
     move: fixed
-    commands:
-    - {script: "step = $game_variables[135].to_i\nif step == 0\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,happy]Bastian: Eh? The ferry child! You're early. Take the northwest\
-        \ lift-gallery down if you want a look at the deep seams, or head east into my Lamp Galleries.\"))\nelsif step < 5\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,neutral]Bastian:\
-        \ Not up here — the Directorate's got ears on every chain. Follow Pip down the Lift Galleries behind me.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[BASTIAN,happy]Bastian:\
-        \ Gym's open! East gallery. Rock's patient; I'm only seventy-four.\"))\nend"}
-  - cond:
-      var: [135, 6]
-    trigger: touch
-    commands: []
+    graphic: {sprite: BASTIAN, dir: down}
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 2]
+    story: ch14
+  - commands: ['\pf[BASTIAN,neutral,,Bastian Ore (Top Lift)]Bastian: Rock''s patient. I''m only seventy-four.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: BASTIAN, dir: down}
+    cond:
+      var: [CH14_STEP, 5]
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 6]
+    story: ch14
 - type: event
   name: Pip (Lift-Cages)
   at: [27, 12]
   pages:
-  - graphic: {sprite: PIP, dir: down}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_variables[135].to_i == 9 && !$game_switches[139]\n  pbMessage(_INTL(\"\\\\pf[PIP,panic]Pip: Grey coats are swarming the shaft! Get back down\
-        \ to the Lift Galleries!\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[PIP,happy]Pip: I'm Pip! Fastest lamp-runner in Ossaria — there's a board down in the Lift Galleries\
-        \ if you don't believe me.\"))\n  pbMessage(_INTL(\"\\\\pf[PIP,smug]Pip: Once Grandad's done talking your ear off, race my Tunnel Relay down the ladders!\
-        \ Beat three heats and I've got a glowing Glimmet named Lampwick with your name on it.\"))\nend"}
+    through: true
+    story: ch14
 - type: event
   name: Directorate Officer
   at: [29, 10]
   pages:
-  - graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: left}
+  - commands: ['Directorate Officer: Meridian Deep Works holds a century lease on everything under this mountain, signed by Prince-Elector Kassan himself.']
     trigger: action
     move: fixed
-    commands: ['Directorate Officer: Meridian Deep Works holds a century lease on everything under this mountain, signed by Prince-Elector Kassan himself.', 'Directorate
+    graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: left}
+    story: ch14
+  - commands: ['Directorate Officer: Meridian Deep Works holds a century lease on everything under this mountain, signed by Prince-Elector Kassan himself.', 'Directorate
         Officer: Warden Ore insists he cannot hear our registration orders. Remarkably, he heard a biscuit tin open forty yards away.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: left}
+    cond:
+      var: [CH14_STEP, 6]
+    story: ch14
 - type: event
   name: Directorate Sentry
   at: [20, 11]
@@ -376,9 +561,10 @@ events:
   dir: left
   sight: 3
   sprite: trainer_LADY
-  trainer: [LADY, Arabella]
-  intro: 'Gemcutter Arabella: Not with the Gym — I cut rough stone right here on the quarry approach! Let''s test your facets!'
-  after: 'Gemcutter Arabella: Clean cleavage! Bastian''s crystal gallery won''t rattle you at all.'
+  trainer: [LADY, Opaline]
+  intro: 'Gemcutter Opaline: Not with the Gym — I cut rough stone right here on the quarry approach! Let''s test your facets!'
+  after: 'Gemcutter Opaline: Clean cleavage! Bastian''s crystal gallery won''t rattle you at all.'
+  story_trainer: ch14
 - type: item
   name: Canyon Ore Hard Stone
   at: [79, 41]

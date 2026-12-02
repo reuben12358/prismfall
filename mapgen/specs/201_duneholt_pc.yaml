@@ -2191,6 +2191,35 @@ events:
     move: fixed
     commands: ['Scout: The Center''s limestone water cistern right here is filtered through three feet of canyon stone. Best cup in Duneholt, and it doesn''t cost
         a bone.']
+- type: event
+  name: 'Mail-call: Marisol (Ch14)'
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {wait: 20}
+    - {script: 'pfm_emote("Gale Post Clerk", 3)'}
+    - {script: 'pfm_face("Gale Post Clerk", :player)'}
+    - 'Gale Post Clerk: \PN? Letter for you.'
+    - {script: 'pbSEPlay("GUI menu open", 60, 80)'}
+    - {wait: 16}
+    - \c[3]My sledges are in the bazaar, under the green awnings. Food or harpoon-guns, I haven't decided what goes on them, and I want you to walk them through the
+      steam-glass into Skaldfast, because nobody shoots the Unimprinted.
+    - \c[3]The caravan-mothers lead us out at first light. Come if you're coming. — M.
+    - selfswitch: [A, true]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH14_STEP, 11]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 11]
+      self: A
+  at: [5, 0]
+  story: ch14
 take_events:
 - template: pokecenter
   name: Nurse
