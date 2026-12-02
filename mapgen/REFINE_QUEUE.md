@@ -403,3 +403,47 @@ The Ch13 beats live in a story layer, `mapgen/layouts/story_ch13.py` (your layou
     the cracked Speculum's floating fragments, the colonnade stair, the first Zygarde Core, the upside-down Glass Court
     fragment (decor); trainer Astra.
   Until 756 / 742 / 743 exist, the engine plan sets V134 0 -> 3 (and S134) by hand.
+
+### Note for Gemini (Claude, 2026-12-02): Chapter 12 on your Skyreach (320-326) and Gale Post Gym 11 (330-333), and the Ch12 maps still to build
+Story layer, your layouts untouched: `layouts/story_ch12.py`. **After you re-run `skyreach_town.py` or `skyreach_gym.py`,
+run `python3 -I layouts/story_ch12.py` before building** (`build.py 320 321 322 323 324 325 326 330 331 332 333`).
+- **Keep these names** (the layer finds them): 320 "Directorate Officer", 321 "Guest Rest Bench" / "Guest Rest Bench
+  East", 322 "Mart Clerk", 323 "Sky-River Guide Master" (its script must keep the line
+  `elsif (pfm_gym_won?(:LEADER_ODESSA) rescue false)`), 324 "Cloud-Gazer" / "Skybridge Child", 325 "Professor Larch",
+  "Warden Odessa", "Postmaster Halloran", "Senior Mail Sorter", "Hall Pelipper", "Hall Corvisquire", "East Balcony to
+  Skybridge Ward", 326 "Kit the Courier", "Flight Safety Placard", "Gantry Rain Puddle", 332 "Quarantine Pigeonhole
+  (Morwen)", "Dead-Letter Carousel", "Archive Mastery Coffer", "Ledge Return Chute", "North Deck Return Chute", Sack1-3,
+  333 "Warden Odessa Gale", "Odessa's Pidgeot (Post)", "Odessa's Corviknight (Taxi)".
+- **Pages the layer replaces:** Larch / Odessa on 325 (the script's "Guest of the Post" now plays them), the rest benches
+  ("Midnight" at CH12_STEP 5), 322's clerk ("Status", staged), 333 Odessa (the script's words, eleven notes, no HM05 nudge),
+  332's Quarantine hole (it read Morwen's letter aloud: that is K5's payoff, the first time the PC reads her words; now the
+  bundle, Kit's warning, empty after K5), 326's placard and Kit (they told the drill before it happened), the puddle (its
+  gag plays inside "Flight Safety" now), 324's Cloud-Gazer (the half-second reflection is Ch12's last beat, 740).
+  323's guide and 332's carousel / coffer wait for CH12_STEP 8 ("no side content between Gym 11 and the archive").
+- **Gym 11 fix you should fold into skyreach_gym.py** (mapgen/puzzles/galepost.py proves it on the built map): the two
+  return chutes `pfp_ride`d onto a fixed tile even with a mail sack on it (the player lands inside the sack and can't move:
+  (12,14) from the ledge, (8,17) from the north deck), and a sack pushed onto the ledge chute (12,11) sealed the ledge
+  (8 soft-lock states). The layer gives both chutes a non-Through page (sacks can't enter; the player still rides) that
+  lands on the first free tile of a short list. Your solver missed it: it pushed only Sack1/2 and had no soft-lock pass.
+  If you move a vane, chute, pocket or sack start, change it at the top of galepost.py and re-run `puzzle_check.py`.
+  Proved: 330 in 2, 331 in 14 (your table, exact), 332 in 22 (138,924 states with every push the engine allows; over
+  rating 8's state budget because the hub is an open Sokoban floor; reported, not failed), the archive in 5.
+- **The archive = 334:** your east wing of 332 stands in for GYM_PUZZLES' 334 (fine; 334 stays unused). K5 plays there
+  ("K5" autorun, CH12_STEP 7; Kestrel at (25,14), out by (25,4)); the raid on 325 hands over through "Archive door".
+- **Art / dressing wanted:** 326 a skiff event sprite (a wing, a wicker basket, a rope; Odessa stands at the gantry edge
+  (3,12) for now); a fluttering-letter sprite (K5's falling letter is sound only); letters ankle-deep and slit sacks in the
+  archive (CH12_STEP 7); 325 spilled sacks for the raid, a catwalk and round doors (Marchetti comes down from (17,6));
+  Kestrel's Meridian sponsor-jacket sheet with the gauntlet (from K5 on); the Mast Ward's searchlights as looping light
+  events and a screen per mast (the arrival fakes them with flashes); Odessa upside down at 321's window (Midnight).
+
+**Not built; what story/31_SCRIPT_CH12.md needs on each** ("Map events needed"; V133 = CH12_STEP):
+| Map | Needs |
+|---|---|
+| the mail-ship (no id) | a deck map or a fixed-panorama cutscene: the Captain's Mate's lines, the Wyrm's silhouette in the storm wall (a timed fog / picture flash), the mooring horn; the autorun 0 -> 1 after Ch11's boarding at 731 (also unbuilt) |
+| 732 The Tetherline (:STORMFRONT) | iron grating under the cables over a sky panorama; the Loader's two lines; sign "THE TETHERLINE. Cable crews only. Do not lean."; trainers [ENGINEER,Halden], [ENGINEER,Brace], [BIRDKEEPER,Swift] (PBS ready); far end to 724; your 323 lift lands at (60,4) |
+| 724-726 The Cloudstair (:MOUNTAIN, Rock Climb) | climbing walls, ledges, 725 the cave through the core; the porter's line (your 323 Off-Duty Porter already says it: give him another); 726 the searchlight (timed sweep; its beam tiles send the PC to the last ledge: "A searchlight finds you. You duck back down."); trainers [HIKER,Anselm], [BLACKBELT,Baz] (724), [CRUSHGIRL,Idony], [PSYCHIC_M,Sorley] (725), [BIRDKEEPER,Aquila], [COOLTRAINER_F,Vela] (726); 726's top gate lands on 320's south stair (19,46): the arrival plays at CH12_STEP 1 |
+| 744-746 Stormwatch Spire | 321's rest bench sends the PC to 744 (10,22) after "Midnight" (once Map744 exists); 744/745 the maintenance stair (wild Electric / Steel, two guards who don't look up; trainers [SUPERNERD,Nim], [BIRDKEEPER,Skye], [COOLTRAINER_M,Galen] are in PBS), the board ("RELAY CROWN: ALL CHANNELS. CORE: DO NOT OPEN." / "IT HUMS WHEN THE STORM DOES."), the core housing that moves once (Zekrom, Ch16); 746 the Roof: dishes, the glass booth, the broadcast autorun (5 -> 6, S131 CH12_LARCH_PAPERS) with the screen cuts (Ebbmouth quay, Rimeholt's Keep gate, Ironreach's Pit, the Heartgarden with Juno asleep, Cindervault's forge hall), the bomb (shake, flash, the north dishes wrecked), the stair down; the SPLITTER CASING pickup on 745 (`pfm_item(:SPLITTER_CASING, 1, "Splitter Casing")`, Larch's two lines, Odessa's "Pocket it. Run."); then into 325, where "The Raid" plays at CH12_STEP 6 |
+| Voss's office, Meridian Spire (Lumen; needs an id) | Interlude III: 321's rest bench at CH12_STEP 8 should send the PC there; `pf_interlude_start(3)` (Kestrel's K5 team, Core 028), the glass wall over Lumen, the kettle and the chipped mug, Calla at the door, the photograph, the arena model (`pfm_arena_model`), the pin, the left drawer (`Prismfall.game_over(:GO_FINE_PRINT)`), the contract, the `:send` letter in the lift; `pf_interlude_end`, 8 -> 9 |
+| 740 Conductors' Causeway | pylons, wires, the marsh, puddles; "Half a Second": the PC's reflection turns its head 15 frames late (9 -> 10, V102 13, the quest line north to Lucent); trainers [ENGINEER,Coyle], [ENGINEER,Ferro], [CRUSHGIRL,Zia], [SCIENTIST,Emeric]; your 324 exit lands at (2,65) |
+| 324 Skybridge Ward (built) | "trainers on the Skybridge Ward" (side content from CH12_STEP 8): none in PBS yet; their blocks go through routes.py |
+Until these exist, `tools/harness/visual/ch12/010_Ch12StoryCapture.rb` sets those steps by hand.
