@@ -327,16 +327,39 @@ proofs `mapgen/puzzles/pit.py` (Gym 8) and `heartgarden.py` (Gym 9), in MODULES,
 sheets, chapter cards, proposals, tilesets, private strict build.*
 - [x] Checkpoint 1 (6c36b8ee): flags.yaml registers G13/G14/G15/G17/COGS ids; mapgen/ruby/024_LegacyCalls.rb (pbHasItem?);
   Choices.is?; check_map_events read/write-aware flags + run-time bootstrap defs; chapter cards per Gemini's 12-01 proposal.
-- [ ] Next: Centers engine heal check (2 Centers), player looks artcheck, private strict build, REVIEW / REFINE_QUEUE notes.
+- [x] Checks: check_map_events over Gemini's 84 changed specs (and all specs) now ERROR only on Gemini's missing G13/G14
+  charsets (658 pages) and two unregistered Trials talk keys; tileset waves: no ID shifts, 7 tiles left as invisible
+  walls; Centers (21, incl. 421): nurse / PC / counter / doors / exits / our story events all fine statically and by
+  reach.py; private strict build of HEAD: 289 maps, all committed Map*.rxdata byte-identical, one strict failure (300
+  "Securing the Lattice" -> 309 (21, 16) blocked, Ch11's). REVIEW verdicts 1b932e58; REFINE_QUEUE for Gemini 569007ee;
+  old interior layouts can no longer overwrite Gemini's Centers (86c9f982).
+- [ ] Ours, left: Trials talk keys `:AN_GIMMIGHOUL_COINS` (380 lantern-priest) and `:ABBESS` (440) are called by Gemini's
+  maps but have no TALK entry (the quests are stubs; the maps fall back to plain lines).
+- [ ] Next: real-engine heal at 241 and 401 + two chapter cards (plan /tmp, not committed), player looks (artcheck looks,fish).
 
 ## Status: Chapter 12 "Dead Letters" staging agent (Claude, 2026-12-02)
 *Running note. Layer `mapgen/layouts/story_ch12.py` (V133 CH12_STEP) on Gemini's Skyreach 320-326 / Gym 11 330-333;
 proof `mapgen/puzzles/galepost.py`; engine plan `tools/harness/visual/ch12/`.*
-- [ ] Started: inventory done (unbuilt: mail-ship, 732, 724-726, 334 (Gemini folded the archive into 332), 744-746,
-  Voss's office, 740). Next: the layer, the gym proof, the engine walk, the GIF.
+- [x] Story layer (6f80b37a, fab1106f): 320 arrival 1->2, gym slate (<4), 325 Guest of the Post 2->3, 326 Flight Safety +
+  mirror gag 3->4, 333 Odessa (double, Postmark Badge, 11 notes, TM51) 4->5, 321 Midnight (V133 5; 744 when built),
+  325 the raid (Marchetti) 6->7, 332 archive K5 + :ch12_letter 7->8, 322 Status, 321 dawn news; spoilers re-staged;
+  HM05 / archive coffer held to 8. Mid-battle lines in Z-Power 005/006. strict build 0 warnings, check_map_events 0.
+- [x] Gym 11 proofs `mapgen/puzzles/galepost.py` (fab1106f): 330 2, 331 14, 332 22 (exact sack/wind model; found and
+  fixed two soft-locks in Gemini's return chutes), archive 5. REFINE_QUEUE note + REVIEW verdict (78517f00, 2afac029).
+- [ ] Engine walk `tools/harness/visual/ch12/010_Ch12StoryCapture.rb` (plan ch12story) + ch12_key_events.gif: waiting
+  for the run_intro lock.
+- [ ] Unbuilt (REFINE_QUEUE): mail-ship, 732, 724-726, 744-746, Voss's office (no id), 740; Skybridge Ward trainers.
 
 ## Status: Chapter 13 "Behind the Glass" staging agent (Claude, 2026-12-02)
 *Running note. Layer: `mapgen/layouts/story_ch13.py` (V134 CH13_STEP) + `mapgen/ruby/025_Lucent.rb`; checks: `ruby -c`,
 `python3 -I tools/check_map_events.py 340 341 343 344 349 354 355`, real engine `tools/harness/visual/ch13/`.*
 - [x] Checkpoint 1 (6b8e34e8): the layer on 340 341 343 344 349 354 355 (built; 0 event errors).
 - [ ] Next: Gym 12 proof (`mapgen/puzzles/reflection.py`), engine walk, GIF, REFINE_QUEUE / REVIEW notes.
+
+## Status: Chapter 14 "The Deep Seams" staging agent (Claude, 2026-12-02)
+*Running note. Layer: `mapgen/layouts/story_ch14.py` (V135 CH14_STEP) + `mapgen/ruby/026_Cragholm.rb`; checks: `ruby -c`,
+`python3 -I tools/check_map_events.py 200 201 204 206 209 360 363 371 372 373 930`, real engine `tools/harness/visual/ch14/`.*
+- [x] Raid PBS (5aa578c4): `[MERIDIAN_DIRECTORATE,Pruitt/Vance]` v0/100/200, `[HOLLOW_THISTLE,Thistle,14]` partner (gen.py);
+  Bastian's Mega line (Z-Power 005). validate_trainers 0 errors.
+- [x] Story layer (570fa952) on 360 363 373 (+ Gym 13 trainers on 360 371 372) and Duneholt 200 201 204 206 209, 930.
+- [ ] Next: Gym 13 proof module (`mapgen/puzzles/`), engine walk + ch14_key_events.gif, REFINE_QUEUE / REVIEW notes.
