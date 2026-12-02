@@ -603,7 +603,7 @@ K3_AFTER = [
 K3_BATTLE = [S('pfm_set(:ch6_k3_tried)'), IF('Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 3, field: :DESERT)', K3_AFTER)]
 
 LECTURE = [
-    S('pfm_tone(34, -6, -40, 10, 30)'),                                             # outside, in the evening light
+    S('pfm_tone(14, -4, -20, 10, 30)'),                                             # outside, in the evening light
     MV(SAHAR_M, [{'opacity': 255}, 'turn_up']), {'wait': 30},                        # looking at the seal-stone you came out past
     S('pfm_face(:player, "%s")' % SAHAR_M),
     say('SAHAR', "The seal on that inner door was three hundred years old.", SAHAR_M),
@@ -635,7 +635,7 @@ LECTURE = [
     N('Kestrel', "Getting there first. Leaning on things."),
     N('Kestrel', "Fight me. I need to know if I'm getting closer.")] + K3_BATTLE
 RETRY = [S('pfm_fade_out(8)'), MV(KES, show('KESTREL', 2) + [{'script': 'moveto(66, 36)'}]), MV(SAHAR_M, [{'opacity': 255}]),
-         MV('player', [{'script': 'moveto(66, 38)'}, 'turn_up']), S('pfm_tone(34, -6, -40, 10, 14)'),
+         MV('player', [{'script': 'moveto(66, 38)'}, 'turn_up']), S('pfm_tone(14, -4, -20, 10, 14)'),
          say('KESTREL', "Again. I'm not done being right.", KES)] + K3_BATTLE
 LECTURE_K3 = [IF('pfm_get(:ch6_k3_tried) ? true : false', RETRY, LECTURE)]
 

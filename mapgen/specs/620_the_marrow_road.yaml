@@ -1173,7 +1173,7 @@ events:
           - {script: 'moveto(66, 38)'}
           - turn_up
           wait: true
-      - {script: 'pfm_tone(34, -6, -40, 10, 14)'}
+      - {script: 'pfm_tone(14, -4, -20, 10, 14)'}
       - '\pf[KESTREL,neutral,,Kestrel (brow)]Kestrel: Again. I''m not done being right.'
       - &id001 {script: 'pfm_set(:ch6_k3_tried)'}
       - &id002
@@ -1253,7 +1253,7 @@ events:
         - switch: [CH6_K3_DONE, true]
         - var: [CH6_STEP, 8]
       else:
-      - {script: 'pfm_tone(34, -6, -40, 10, 30)'}
+      - {script: 'pfm_tone(14, -4, -20, 10, 30)'}
       - move:
           who: Sahar (Door in the Skull)
           route:
