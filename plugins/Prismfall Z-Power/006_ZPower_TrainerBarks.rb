@@ -53,6 +53,20 @@ module PrismfallSpeech
     [:LEADER_KAITO, "Kaito", 0]    => { :sendout => { :LUCARIO => "Memory. It remembers for me." } },
     [:LEADER_KAITO, "Kaito", 100]  => { :sendout => { :LUCARIO => "Memory. It remembers for me." } },
     [:LEADER_KAITO, "Kaito", 200]  => { :sendout => { :LUCARIO => "Memory. It remembers for me." } },
+    # Chapter 12 (story/31_SCRIPT_CH12.md): Gym 11, "(Her last Pokemon, Corviknight 'Taxi':)", and K5 in the Dead-Letter
+    # Archive, "(Mid-battle, Aegislash 'Morwen':)" (versions 50-52, Hard 150-152, Casual 250-252).
+    [:LEADER_ODESSA, "Odessa", 0]   => { :sendout => { :CORVIKNIGHT => "Taxi. Take us home." } },
+    [:LEADER_ODESSA, "Odessa", 100] => { :sendout => { :CORVIKNIGHT => "Taxi. Take us home." } },
+    [:LEADER_ODESSA, "Odessa", 200] => { :sendout => { :CORVIKNIGHT => "Taxi. Take us home." } },
+    [:RIVAL_KESTREL, "Kestrel", 50]  => { :sendout => { :AEGISLASH => "I named her after the only person who never lied to me." } },
+    [:RIVAL_KESTREL, "Kestrel", 51]  => { :sendout => { :AEGISLASH => "I named her after the only person who never lied to me." } },
+    [:RIVAL_KESTREL, "Kestrel", 52]  => { :sendout => { :AEGISLASH => "I named her after the only person who never lied to me." } },
+    [:RIVAL_KESTREL, "Kestrel", 150] => { :sendout => { :AEGISLASH => "I named her after the only person who never lied to me." } },
+    [:RIVAL_KESTREL, "Kestrel", 151] => { :sendout => { :AEGISLASH => "I named her after the only person who never lied to me." } },
+    [:RIVAL_KESTREL, "Kestrel", 152] => { :sendout => { :AEGISLASH => "I named her after the only person who never lied to me." } },
+    [:RIVAL_KESTREL, "Kestrel", 250] => { :sendout => { :AEGISLASH => "I named her after the only person who never lied to me." } },
+    [:RIVAL_KESTREL, "Kestrel", 251] => { :sendout => { :AEGISLASH => "I named her after the only person who never lied to me." } },
+    [:RIVAL_KESTREL, "Kestrel", 252] => { :sendout => { :AEGISLASH => "I named her after the only person who never lied to me." } },
     # Ruin Route R7, the Hijack: Gilded King Aurelius (story/42_SCRIPT_RUIN_KING.md). Gilgamesh's personality only
     # (Reuben 2026-11-24: no portals, no summoned weapons). "Mongrel" turns to delighted respect on Gilt's send-out and
     # is gone for good once Gilt is cornered (:ace_low), in his LoseText and after the battle.

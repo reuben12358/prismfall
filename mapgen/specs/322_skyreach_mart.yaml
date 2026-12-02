@@ -28,12 +28,23 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_variables[133].to_i >= 7 && !$game_self_switches[[322, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Mart Clerk (turning the terminal round, apologetic):\
-        \ I'm so sorry. It just came through. I didn't do it.\"))\n  pbMessage(_INTL(\"TERMINAL: Fellowship status: SUSPENDED. Priority services withdrawn. Please\
-        \ present yourself to a Directorate officer.\"))\n  pbMessage(_INTL(\"Mart Clerk: I can still sell you things. Cash. I'm not supposed to. I'm going to.\"\
-        ))\n  $game_self_switches[[322, @event_id, \"A\"]] = true\nelse\n  pbMessage(_INTL(\"Mart Clerk: Welcome to Skyreach Mart! Wing Balls, Full Restores, and\
-        \ Max Potions — stocked for high-altitude flight!\"))\nend\npbPokemonMart([:POKEBALL, :GREATBALL, :ULTRABALL, :WINGBALL, :QUICKBALL, :DUSKBALL, :HYPERPOTION,\
-        \ :MAXPOTION, :FULLRESTORE, :FULLHEAL, :REVIVE, :MAXREPEL, :ESCAPEROPE])"}
+    - if: $game_variables[@@CH12_STEP] >= 7 && !$game_self_switches[[322, @event_id, "A"]]
+      then:
+      - move:
+          who: Mart Clerk
+          route: [turn_down, wait 10, turn_right]
+          wait: true
+      - {script: 'pbSEPlay("PC access", 70, 80)'}
+      - 'Mart Clerk: I''m so sorry.'
+      - 'Mart Clerk: It just came through. I didn''t do it.'
+      - 'TERMINAL: Fellowship status: SUSPENDED. Priority services withdrawn. Please present yourself to a Directorate officer at your earliest convenience.'
+      - 'Mart Clerk: I can still sell you things. Cash.'
+      - 'Mart Clerk: I''m not supposed to. I''m going to.'
+      - {script: '$game_self_switches[[322, @event_id, "A"]] = true'}
+      else: ['Mart Clerk: Welcome to Skyreach Mart! Wing Balls, Full Restores, and Max Potions — stocked for high-altitude flight!']
+    - {script: 'pbPokemonMart([:POKEBALL, :GREATBALL, :ULTRABALL, :WINGBALL, :QUICKBALL, :DUSKBALL, :HYPERPOTION, :MAXPOTION, :FULLRESTORE, :FULLHEAL, :REVIVE, :MAXREPEL,
+        :ESCAPEROPE])'}
+    story: ch12
 - type: event
   name: Sky-Courier Shopper
   at: [7, 6]

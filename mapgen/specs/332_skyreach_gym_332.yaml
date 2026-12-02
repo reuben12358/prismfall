@@ -397,56 +397,310 @@ events:
   - graphic: {tile: 23029}
     trigger: action
     commands:
-    - {script: "if $game_switches[457]\n  pbMessage(_INTL(\"Dead-Letter Carousel: All four kingdom parcels are sorted cleanly, and the black-ribbon bundle rests untouched\
-        \ in Quarantine.\"))\nelse\n  riddles = [\n    [1, \"Parcel #1: 'Deliver where the loom-shuttles sing beneath the Elder Tree.'\", 0],\n    [2, \"Parcel #2:\
-        \ 'Deliver where the sea freezes hard and harpoons lean against the icewall.'\", 1],\n    [4, \"Parcel #3: 'Deliver where the hearth-forges roar beneath volcanic\
-        \ ash.'\", 2],\n    [8, \"Parcel #4: 'Deliver where the scholar-city hangs upside down in the mirror sky.'\", 3]\n  ]\n  bits = $game_variables[455].to_i\n\
-        \  pending = riddles.select { |b, _, _| (bits & b) == 0 }\n  if pending.empty?\n    pbMessage(_INTL(\"Dead-Letter Carousel: All four kingdom dead letters\
-        \ are routed! Only ONE black-ribbon letter remains in the 'ABROAD — QUARANTINE' shelf on the east wall. Inspect it to finish the Archive.\"))\n  else\n  \
-        \  bit, txt, ans = pending[0]\n    pbMessage(_INTL(\"Dead-Letter Carousel ({1}/4 sorted):\\n{2}\", 4 - pending.length, txt))\n    ch = pbMessage(_INTL(\"\
-        Which Kingdom Pigeonhole should receive this letter?\"), [_INTL(\"Elowen\"), _INTL(\"Isenmar\"), _INTL(\"Ashkaar\"), _INTL(\"Antumbra\"), _INTL(\"Leave it\"\
-        )], 5)\n    if ch == ans\n      $game_variables[455] = bits | bit\n      $game_map.need_refresh = true\n      pbSEPlay(\"Anim/HealBell\", 85, 115)\n     \
-        \ if ($game_variables[455] & 15) == 15\n        pbMessage(_INTL(\"WHOOSH! That's all four kingdom parcels delivered! Check the black-ribbon Quarantine pigeonhole\
-        \ on the east wall for the fifth and final letter.\"))\n      else\n        pbMessage(_INTL(\"WHOOSH! The parcel snaps straight into its kingdom pigeonhole!\"\
-        ))\n      end\n    elsif ch >= 0 && ch < 4\n      pbSEPlay(\"GUI sel buzzer\", 80, 100)\n      pbMessage(_INTL(\"The wind kicks that parcel right back onto\
-        \ the carousel! Check the Gale Post Slang Glossary by the doorway.\"))\n    end\n  end\nend"}
+    - if: '[5, 6, 7].include?($game_variables[@@CH12_STEP])'
+      then:
+      - {script: 'pbSEPlay("Player bump", 70, 90)'}
+      - 'A card is wedged in the brass: "ARCHIVE SHUT TONIGHT. — O.G."'
+      else:
+      - {script: "if $game_switches[457]\n  pbMessage(_INTL(\"Dead-Letter Carousel: All four kingdom parcels are sorted cleanly, and the black-ribbon bundle rests\
+          \ untouched in Quarantine.\"))\nelse\n  riddles = [\n    [1, \"Parcel #1: 'Deliver where the loom-shuttles sing beneath the Elder Tree.'\", 0],\n    [2,\
+          \ \"Parcel #2: 'Deliver where the sea freezes hard and harpoons lean against the icewall.'\", 1],\n    [4, \"Parcel #3: 'Deliver where the hearth-forges\
+          \ roar beneath volcanic ash.'\", 2],\n    [8, \"Parcel #4: 'Deliver where the scholar-city hangs upside down in the mirror sky.'\", 3]\n  ]\n  bits = $game_variables[455].to_i\n\
+          \  pending = riddles.select { |b, _, _| (bits & b) == 0 }\n  if pending.empty?\n    pbMessage(_INTL(\"Dead-Letter Carousel: All four kingdom dead letters\
+          \ are routed! Only ONE black-ribbon letter remains in the 'ABROAD — QUARANTINE' shelf on the east wall. Inspect it to finish the Archive.\"))\n  else\n\
+          \    bit, txt, ans = pending[0]\n    pbMessage(_INTL(\"Dead-Letter Carousel ({1}/4 sorted):\\n{2}\", 4 - pending.length, txt))\n    ch = pbMessage(_INTL(\"\
+          Which Kingdom Pigeonhole should receive this letter?\"), [_INTL(\"Elowen\"), _INTL(\"Isenmar\"), _INTL(\"Ashkaar\"), _INTL(\"Antumbra\"), _INTL(\"Leave\
+          \ it\")], 5)\n    if ch == ans\n      $game_variables[455] = bits | bit\n      $game_map.need_refresh = true\n      pbSEPlay(\"Anim/HealBell\", 85, 115)\n\
+          \      if ($game_variables[455] & 15) == 15\n        pbMessage(_INTL(\"WHOOSH! That's all four kingdom parcels delivered! Check the black-ribbon Quarantine\
+          \ pigeonhole on the east wall for the fifth and final letter.\"))\n      else\n        pbMessage(_INTL(\"WHOOSH! The parcel snaps straight into its kingdom\
+          \ pigeonhole!\"))\n      end\n    elsif ch >= 0 && ch < 4\n      pbSEPlay(\"GUI sel buzzer\", 80, 100)\n      pbMessage(_INTL(\"The wind kicks that parcel\
+          \ right back onto the carousel! Check the Gale Post Slang Glossary by the doorway.\"))\n    end\n  end\nend"}
+    story: ch12
 - type: event
   name: Quarantine Pigeonhole (Morwen)
   at: [26, 14]
   pages:
-  - trigger: action
-    commands:
-    - {script: "pbMessage(_INTL(\"PIGEONHOLE: ABROAD — CLOSED BY QUARANTINE. Inside sits an old bundle tied in black ribbon.\"))\npbMessage(_INTL(\"Postmark: Crownhaven,\
-        \ AF 290. Addressed to 'I.' — \\\"Keep wilting, love. Keep them small and safe and far. I'll carry the name. — M.\\\"\"))\nif $game_switches[457]\n  pbMessage(_INTL(\"\
-        The black-ribbon bundle rests safely in the quarantine slot. Some letters you keep.\"))\nelsif ($game_variables[455].to_i & 15) < 15\n  pbMessage(_INTL(\"\
-        Four deliverable kingdom parcels still wait on the Dead-Letter Carousel in the center of the Archive. Route those first!\"))\nelse\n  ch = pbMessage(_INTL(\"\
-        What will you do with the undeliverable quarantine letter?\"), [_INTL(\"Leave it safely in the carousel\"), _INTL(\"Force it down the sealed chute\")], 0)\n\
-        \  if ch == 0\n    $game_switches[457] = true\n    $game_map.need_refresh = true\n    pbSEPlay(\"Anim/HealBell\", 95, 105)\n    pbMessage(_INTL(\"You retie\
-        \ the black ribbon gently and leave the letter safe in its slot. ...A brass latch clicks open on the Archive Mastery Coffer to the north!\"))\n  else\n  \
-        \  pbSEPlay(\"GUI sel buzzer\", 80, 100)\n    pbMessage(_INTL(\"The quarantine chute is sealed with Crownhaven wax. Kit's voice echoes from the foyer: 'Captain\
-        \ says some letters you don't force — you keep them safe.'\"))\n  end\nend"}
+  - commands:
+    - {script: "if $game_variables[@@CH12_STEP] >= 8\n  pbMessage(_INTL(\"PIGEONHOLE: ABROAD — CLOSED BY QUARANTINE. It's empty.\"))\n  if !$game_switches[457] &&\
+        \ ($game_variables[455].to_i & 15) == 15\n    $game_switches[457] = true\n    $game_map.need_refresh = true\n    pbSEPlay(\"Anim/HealBell\", 95, 105)\n  \
+        \  pbMessage(_INTL(\"Odessa: Some letters you keep.\"))\n  end\nelse\n  pbMessage(_INTL(\"PIGEONHOLE: ABROAD — CLOSED BY QUARANTINE. A bundle of old letters,\
+        \ tied in black ribbon, stuffed into the hole.\"))\n  pbMessage(_INTL(\"Kit: Don't touch that one. Captain says those are the saddest letters in the world.\
+        \ Nobody knows who 'I.' is.\"))\n  if !$game_switches[457] && ($game_variables[455].to_i & 15) == 15 && !(5..7).include?($game_variables[@@CH12_STEP])\n \
+        \   $game_switches[457] = true\n    $game_map.need_refresh = true\n    pbSEPlay(\"Anim/HealBell\", 95, 105)\n    pbMessage(_INTL(\"You leave the bundle where\
+        \ it is. A brass latch clicks open on the Archive Mastery Coffer to the north.\"))\n  end\nend"}
+    trigger: action
+    move: fixed
+    story: ch12
 - type: event
   name: Archive Mastery Coffer
   at: [25, 8]
   pages:
   - graphic: {tile: 24344}
     trigger: action
-    commands: [A brass-bound Dead-Letter Archive Coffer. Locked until the Archive Carousel is properly sorted!]
+    commands:
+    - if: '[5, 6, 7].include?($game_variables[@@CH12_STEP])'
+      then:
+      - {script: 'pbSEPlay("Player bump", 70, 90)'}
+      - 'A card is wedged in the brass: "ARCHIVE SHUT TONIGHT. — O.G."'
+      else: [A brass-bound Dead-Letter Archive Coffer. Locked until the Archive Carousel is properly sorted!]
+    story: ch12
   - cond: {switch: 457}
     graphic: {tile: 24344}
     trigger: action
     commands:
-    - {script: 'pbReceiveItem(:ELEMENTALSEED, 2)
+    - if: '[5, 6, 7].include?($game_variables[@@CH12_STEP])'
+      then:
+      - {script: 'pbSEPlay("Player bump", 70, 90)'}
+      - 'A card is wedged in the brass: "ARCHIVE SHUT TONIGHT. — O.G."'
+      else:
+      - {script: 'pbReceiveItem(:ELEMENTALSEED, 2)
 
-        pbReceiveItem(:SHARPBEAK, 1)
+          pbReceiveItem(:SHARPBEAK, 1)
 
-        pbMessage(_INTL("Inside the Gale Post Archive Coffer: Elemental Seed x2 and a Sharp Beak — plus a margin note in Odessa''s hand: ''Some letters you keep.''"))
+          pbMessage(_INTL("Inside the Gale Post Archive Coffer: Elemental Seed x2 and a Sharp Beak — plus a margin note in Odessa''s hand: ''Some letters you keep.''"))
 
-        $game_self_switches[[332, @event_id, "A"]] = true
+          $game_self_switches[[332, @event_id, "A"]] = true
 
-        $game_map.need_refresh = true'}
+          $game_map.need_refresh = true'}
+    story: ch12
   - cond: {self: A}
     graphic: {tile: 24345}
     trigger: action
-    commands: ['The Dead-Letter Archive Coffer is empty. Odessa''s note still rests inside: ''Some letters you keep.''']
+    commands:
+    - if: '[5, 6, 7].include?($game_variables[@@CH12_STEP])'
+      then:
+      - {script: 'pbSEPlay("Player bump", 70, 90)'}
+      - 'A card is wedged in the brass: "ARCHIVE SHUT TONIGHT. — O.G."'
+      else: ['The Dead-Letter Archive Coffer is empty. Odessa''s note still rests inside: ''Some letters you keep.''']
+    story: ch12
+- type: event
+  name: K5
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pfm_tone(-36, -40, -20, 40, 20)'}
+    - {script: '4.times { |i| pbSEPlay("GUI storage put down", 50, 70 + i * 15); pbWait(0.25) }'}
+    - move:
+        who: player
+        route: [up, up, up]
+        wait: true
+    - {script: 'pbSEPlay("Ring Glass Harmonic", 50, 60)'}
+    - {wait: 20}
+    - move:
+        who: Kestrel (archive)
+        route: [turn_left]
+        wait: true
+    - {script: 'pfm_face(:player, "Kestrel (archive)")'}
+    - '\pf[KESTREL,neutral,,Kestrel (archive)]Kestrel: You. Of course you.'
+    - 'Kestrel: Don''t. I know what you''re going to say. "That''s not yours."'
+    - 'Kestrel: It is. It''s hers. It''s the only thing of hers left in the world that isn''t a lie somebody else told.'
+    - '\pf[KESTREL,angry,,Kestrel (archive)]Kestrel: He''s going to give me the file. All of it. AF 290.'
+    - 'Kestrel: What really happened to her.'
+    - 'Kestrel: All I had to do was walk in here while the Directorate made a noise.'
+    - {script: 'pbSEPlay("Ring Glass Harmonic", 70, 50)
+
+        pfm_glow(10, 14, 30, 8, 8)'}
+    - 'Kestrel: And he gave me this, so nobody stops me.'
+    - 'Kestrel: Want to see what it does?'
+    - if: 'Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 5, field: :STORMFRONT)'
+      then:
+      - {script: 'pbSEPlay("Glitch Tear Static", 40, 140)'}
+      - '\pf[KESTREL,panic,,Kestrel (archive)]Kestrel: No— no, that''s— it''s supposed to—'
+      - move:
+          who: Kestrel (archive)
+          route:
+          - through_on
+          - {speed: 5}
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          - up
+          wait: false
+      - {wait: 30}
+      - {script: '5.times { |i| pbSEPlay("Player jump", 40, 90 + i * 6); pbWait(0.16) }'}
+      - {waitmove: true}
+      - {script: 'pbSEPlay("Door exit", 70, 80)'}
+      - move:
+          who: Kestrel (archive)
+          route:
+          - {opacity: 0}
+          wait: true
+      - {wait: 20}
+      - {script: '6.times { |i| pbSEPlay("GUI storage put down", 25 + i * 4, 150 - i * 6); pbWait(0.4) }'}
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - {wait: 30}
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {wait: 30}
+      - switch: [CH12_K5_DONE, true]
+      - var: [KESTREL_STAGE, 2]
+      - 'ENVELOPE: Postmarked Crownhaven, AF 290, and stamped over it: UNDELIVERABLE — QUARANTINE. Addressed to "I.", and under that a street the rain got to long
+        ago, in a country across the sea.'
+      - {script: 'pbSEPlay("GUI storage pick up", 50, 90)'}
+      - 'LETTER: "I. — You must not let the child come back. Not for my sake, not for anything. If Valen learns what lodged in that little chest, he will put a crown
+        on it."'
+      - 'LETTER: "Keep wilting, love. Keep them small and safe and far. I''ll carry the name. — M."'
+      - 'LETTER: Under the M, a tiny drawing: a sprig of something, three leaves.'
+      - {label: letter}
+      - choices: [Keep the letter., Send it to Kestrel by Gale Post., Burn it.]
+        branches:
+        - - {script: 'pf_choose(:ch12_letter, :keep)'}
+          - {script: 'pbSEPlay("GUI storage put down", 60, 80)'}
+          - {wait: 16}
+          - {script: 'pbSEPlay("Anim/HealBell", 45, 45)
+
+              pfm_glow(16, 14, 6, 8, 8)'}
+          - {script: 'pfm_item(:MORWENS_LETTER, 1, "Morwen''s Letter")'}
+        - - {script: 'pf_choose(:ch12_letter, :send)'}
+          - move:
+              who: Kit (archive)
+              route:
+              - graphic: [NPC 05, 0, 8, 0]
+              - {opacity: 255}
+              - {script: 'moveto(24, 19)'}
+              - up
+              - up
+              wait: true
+          - {script: 'pf_emote("Kit (archive)", :exclaim)'}
+          - 'Kit: Kestrel Vane, Meridian Spire, Lumen.'
+          - 'Kit: That''s easy. That''s a real address.'
+          - {wait: 30}
+          - 'Kit: It''s been undeliverable for ten years. Not any more.'
+          - {script: 'pbSEPlay("Mining hammer", 40, 130)'}
+          - {wait: 12}
+          - move:
+              who: Kit (archive)
+              route:
+              - through_on
+              - {speed: 5}
+              - down
+              - down
+              - down
+              - down
+              - {opacity: 0}
+              wait: true
+        - - choices: [Burn it., No.]
+            branches:
+            - - {script: 'pf_choose(:ch12_letter, :burn)'}
+              - {script: 'pbSEPlay("Anim/Fire1", 60, 110)
+
+                  pfm_glow(60, 30, -10, 12, 30)'}
+              - {wait: 20}
+              - {script: 'pbSEPlay("Anim/Fire2", 35, 140)'}
+              - {wait: 30}
+              - move:
+                  who: Odessa (archive)
+                  route:
+                  - graphic: [ODESSA, 0, 8, 0]
+                  - {opacity: 255}
+                  - {script: 'moveto(24, 19)'}
+                  - up
+                  wait: true
+              - {script: 'pfm_face(:player, "Odessa (archive)")'}
+              - {wait: 20}
+              - '\pf[ODESSA,sad,,Odessa (archive)]Odessa: Dead letters are the last thing some people ever said.'
+              - {wait: 40}
+            - - {jump_label: letter}
+            cancel: 2
+        cancel: 0
+      - var: [CH12_STEP, 8]
+      - if: pf_choice(:ch12_letter) != :burn
+        then:
+        - {script: 'pbSEPlay("Door exit", 60, 90)'}
+        - move:
+            who: Odessa (archive)
+            route:
+            - graphic: [ODESSA, 0, 2, 0]
+            - {opacity: 255}
+            - {script: 'moveto(25, 5)'}
+            - through_on
+            - {speed: 4}
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - down
+            - left
+            - turn_down
+            - through_off
+            wait: true
+        - {script: 'pfm_face(:player, "Odessa (archive)")'}
+        - '\pf[ODESSA,neutral,,Odessa (archive)]Odessa: She''s out. Cragholm by now, under a mountain with a lot of miners who owe me favours.'
+        - 'Odessa: She was sick twice over the Mast Glacier and lectured me the whole way.'
+        - 'Odessa: Lecture fourteen. It''s about wind shear. It''s actually very good.'
+      - '\pf[ODESSA,neutral,,Odessa (archive)]Odessa: They''ll shut the Post, you know. Not today. Some day soon. "Pending review."'
+      - '\pf[ODESSA,smug,,Odessa (archive)]Odessa: Let them. The wind doesn''t care.'
+      - {script: pfm_fade_out(30)}
+      - move:
+          who: Odessa (archive)
+          route:
+          - {opacity: 0}
+          wait: true
+      - transfer: {map: 325, x: 12, y: 12, dir: down}
+      - {script: pfm_fade_in(20)}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH12_STEP, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH12_STEP, 8]
+  at: [21, 3]
+  story: ch12
+- type: event
+  name: Kestrel (archive)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: KESTREL, dir: right}
+    cond:
+      var: [CH12_STEP, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH12_STEP, 8]
+  at: [25, 14]
+  story: ch12
+- type: event
+  name: Kit (archive)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [24, 20]
+  story: ch12
+- type: event
+  name: Odessa (archive)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [26, 5]
+  story: ch12
 raw: data/raw/332.npy

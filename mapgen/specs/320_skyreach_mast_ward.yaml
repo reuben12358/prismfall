@@ -219,8 +219,15 @@ events:
   - graphic: {sprite: NPC 26, dir: left}
     trigger: action
     move: fixed
-    commands: ['Directorate Officer: Curfew begins at 21:00 sharp. Stay off the mooring gantries after the nine-bell.', '(A narrow band of steel sits on his wrist,
-        set with a bead of cloudy Lattice-glass.)']
+    commands:
+    - 'Directorate Officer: Curfew begins at 21:00 sharp. Stay off the mooring gantries after the nine-bell.'
+    - move:
+        who: Directorate Officer
+        route: [turn_down, wait 8, turn_left]
+        wait: true
+    - {script: 'pbSEPlay("Ring Glass Harmonic", 40, 140)
+
+        pfm_glow(14, 18, 34, 8, 10)'}
 - type: event
   name: Gale Post Courier
   at: [29, 20]
@@ -268,4 +275,193 @@ events:
   at: [9, 10]
   item: SWIFTFEATHER
   hidden: true
+- type: event
+  name: Arrival (Skyreach)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: pf_chapter_card(12)}
+    - {script: pfm_fade_out(8)}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(19, 42)'}
+        - turn_up
+        wait: true
+    - {script: pfm_fade_in(16)}
+    - raw:
+      - 203
+      - [8, 14, 3]
+    - {script: '3.times { |i| pbSEPlay("Anim/Wind1", 50, 60 + i * 6); pbWait(0.6) }'}
+    - {script: 'pbSEPlay("Door slide", 35, 45)'}
+    - {wait: 24}
+    - {script: 'pfm_tone(-40, -50, -6, 40, 30)'}
+    - {script: 'pbSEPlay("PC open", 70, 50)
+
+        pfm_flash(220, 235, 255, 6, 70)'}
+    - {wait: 24}
+    - {script: 'pbSEPlay("PC open", 70, 56)
+
+        pfm_flash(220, 235, 255, 6, 70)'}
+    - {wait: 16}
+    - {script: '10.times { |i| pbSEPlay("PC open", 35, 60 + i * 4); pfm_flash(210, 230, 255, 3, 36); pbWait(0.12) }'}
+    - {script: '9.times { pbSEPlay("Anim/HealBell", 80, 45); pbWait(0.75) }'}
+    - {script: pfm_screens(2)}
+    - 'SCREEN: ◆ MANDATE CURFEW IN EFFECT 21:00–06:00 ◆ Remain indoors. The Directorate thanks you for your patience.'
+    - {script: pfm_pan_home(24)}
+    - {script: 'pfm_tone(-58, -62, -6, 50, 20)'}
+    - move:
+        who: Officer (bridge) 1
+        route:
+        - graphic: [trainer_MERIDIAN_DIRECTORATE, 0, 4, 0]
+        - {opacity: 255}
+        - through_on
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        wait: false
+    - move:
+        who: Officer (bridge) 2
+        route:
+        - wait 8
+        - graphic: [trainer_MERIDIAN_DIRECTORATE, 0, 4, 0]
+        - {opacity: 255}
+        - through_on
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        wait: true
+    - {waitmove: true}
+    - move:
+        who: Officer (bridge) 1
+        route: [turn_down]
+        wait: false
+    - move:
+        who: Officer (bridge) 2
+        route: [turn_down]
+        wait: true
+    - {script: 'pbSEPlay("Ring Glass Harmonic", 45, 140)
+
+        pfm_glow(14, 18, 34, 8, 12)'}
+    - move:
+        who: Officer (bridge) 1
+        route:
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Officer (bridge) 2
+        route:
+        - wait 8
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - {opacity: 0}
+        wait: true
+    - var: [CH12_STEP, 2]
+    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"Find the Gale Post Hall. Odessa Gale's gym is the Post itself.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text]\
+        \ = \"Find the Gale Post Hall. Odessa Gale's gym is the Post itself.\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\"\
+        \ — Find the Gale Post Hall. Odessa Gale's gym is the Post itself.\"))\nend"}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH12_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH12_STEP, 2]
+  at: [0, 0]
+  story: ch12
+- type: event
+  name: Officer (bridge) 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [29, 37]
+  story: ch12
+- type: event
+  name: Officer (bridge) 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [30, 37]
+  story: ch12
+- type: event
+  name: Curfew night
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '[2, 5, 6, 7].include?($game_variables[@@CH12_STEP])'
+      then:
+      - {script: 'pfm_tone(-58, -62, -6, 50, 0)'}
+    - {erase: true}
+    trigger: parallel
+    move: fixed
+    cond:
+      var: [CH12_STEP, 2]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH12_STEP, 8]
+  at: [0, 1]
+  story: ch12
+- type: event
+  name: Gym door slate
+  pages:
+  - commands:
+    - if: $game_variables[@@CH12_STEP] < 4
+      then:
+      - {script: 'pbSEPlay("Player bump", 80, 80)'}
+      - 'A slate hangs on the hangar door, chalked in big round letters: "GONE FLYING. SMUGGLERS'' GANTRY. — O.G."'
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+    trigger: touch
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH12_STEP, 4]
+    through: true
+  at: [20, 11]
+  story: ch12
 raw: data/raw/320.npy

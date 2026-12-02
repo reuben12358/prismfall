@@ -2160,18 +2160,174 @@ events:
   name: Guest Rest Bench
   at: [3, 11]
   pages:
-  - trigger: action
-    commands:
+  - commands:
     - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
         \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
+    trigger: action
+    move: fixed
+    story: ch12
+  - commands:
+    - if: pbConfirmMessage(_INTL("A quiet cushioned alcove beside the lounge. Take a short breather here?"))
+      then:
+      - {script: pfm_fade_out(20)}
+      - {script: $player.heal_party if $player}
+      - move:
+          who: player
+          route:
+          - {script: 'moveto(1, 12)'}
+          - turn_left
+          wait: true
+      - {wait: 40}
+      - {script: 'pfm_tone(-58, -62, -6, 50, 30)'}
+      - {script: 'pbSEPlay("Anim/Knock", 70, 110)
+
+          pbWait(0.3)
+
+          pbSEPlay("Anim/Knock", 70, 110)'}
+      - {wait: 20}
+      - move:
+          who: Odessa (window)
+          route:
+          - graphic: [ODESSA, 0, 6, 0]
+          - {opacity: 255}
+          - through_on
+          - jump: [0, 0]
+          wait: true
+      - {script: 'pf_emote(:player, :exclaim)'}
+      - '\pf[ODESSA,neutral,,Odessa (window)]Odessa: Curfew''s on, so we''re going over the roofs. Keep low.'
+      - 'Odessa: Don''t look at the searchlights; they''re slower than they look and faster than you think.'
+      - {script: Prismfall.checkpoint}
+      - {script: pfm_fade_out(24)}
+      - move:
+          who: Odessa (window)
+          route:
+          - {opacity: 0}
+          wait: true
+      - {script: 'pbSEPlay("Anim/Wind5", 60, 70)
+
+          pbWait(0.8)
+
+          4.times { pbSEPlay("Player jump", 50, 80); pbWait(0.35) }
+
+          pbSEPlay("Anim/Wind1", 60, 60)
+
+          pbWait(0.8)
+
+          6.times { |i| pbSEPlay("Mining iron", 30, 90 + i * 4); pbWait(0.3) }'}
+      - if: pbRgssExists?("Data/Map744.rxdata")
+        then:
+        - {script: '$game_temp.player_new_map_id = 744
+
+            $game_temp.player_new_x = 10
+
+            $game_temp.player_new_y = 22
+
+            $game_temp.player_new_direction = 8
+
+            $scene.transfer_player'}
+        else:
+        - {script: 'pbSEPlay("Player bump", 70, 70)'}
+        - {wait: 20}
+        - {script: pfm_fade_in(20)}
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH12_STEP, 5]
+    story: ch12
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
+        \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH12_STEP, 6]
+    story: ch12
 - type: event
   name: Guest Rest Bench East
   at: [4, 11]
   pages:
-  - trigger: action
-    commands:
+  - commands:
     - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
         \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
+    trigger: action
+    move: fixed
+    story: ch12
+  - commands:
+    - if: pbConfirmMessage(_INTL("A quiet cushioned alcove beside the lounge. Take a short breather here?"))
+      then:
+      - {script: pfm_fade_out(20)}
+      - {script: $player.heal_party if $player}
+      - move:
+          who: player
+          route:
+          - {script: 'moveto(1, 12)'}
+          - turn_left
+          wait: true
+      - {wait: 40}
+      - {script: 'pfm_tone(-58, -62, -6, 50, 30)'}
+      - {script: 'pbSEPlay("Anim/Knock", 70, 110)
+
+          pbWait(0.3)
+
+          pbSEPlay("Anim/Knock", 70, 110)'}
+      - {wait: 20}
+      - move:
+          who: Odessa (window)
+          route:
+          - graphic: [ODESSA, 0, 6, 0]
+          - {opacity: 255}
+          - through_on
+          - jump: [0, 0]
+          wait: true
+      - {script: 'pf_emote(:player, :exclaim)'}
+      - '\pf[ODESSA,neutral,,Odessa (window)]Odessa: Curfew''s on, so we''re going over the roofs. Keep low.'
+      - 'Odessa: Don''t look at the searchlights; they''re slower than they look and faster than you think.'
+      - {script: Prismfall.checkpoint}
+      - {script: pfm_fade_out(24)}
+      - move:
+          who: Odessa (window)
+          route:
+          - {opacity: 0}
+          wait: true
+      - {script: 'pbSEPlay("Anim/Wind5", 60, 70)
+
+          pbWait(0.8)
+
+          4.times { pbSEPlay("Player jump", 50, 80); pbWait(0.35) }
+
+          pbSEPlay("Anim/Wind1", 60, 60)
+
+          pbWait(0.8)
+
+          6.times { |i| pbSEPlay("Mining iron", 30, 90 + i * 4); pbWait(0.3) }'}
+      - if: pbRgssExists?("Data/Map744.rxdata")
+        then:
+        - {script: '$game_temp.player_new_map_id = 744
+
+            $game_temp.player_new_x = 10
+
+            $game_temp.player_new_y = 22
+
+            $game_temp.player_new_direction = 8
+
+            $scene.transfer_player'}
+        else:
+        - {script: 'pbSEPlay("Player bump", 70, 70)'}
+        - {wait: 20}
+        - {script: pfm_fade_in(20)}
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH12_STEP, 5]
+    story: ch12
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
+        \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH12_STEP, 6]
+    story: ch12
 - type: event
   name: Grounded Porter
   at: [2, 9]
@@ -2199,6 +2355,42 @@ events:
     move: fixed
     commands: ['Gale Post Clerk: Welcome to Skyreach''s Mast Ward lounge! Every airship parcel bound for Crownhaven or the frozen north gets charted on that map table
         right behind me.', 'Gale Post Clerk: Step across the plaza east to Gale Post Hall if you''re looking for Postmaster Halloran or Warden Odessa!']
+- type: event
+  name: Dawn news
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {wait: 10}
+    - {script: pfm_screens(3)}
+    - {script: 'pfm_tone(-30, -10, 40, 30, 12)'}
+    - 'SCREEN: "—Hollow sympathiser Imelda Larch, who last night bombed Skyreach''s Stormwatch relay in an attempt to—"'
+    - 'SCREEN (Meridian Spokesman): "We are cooperating fully with the Directorate. Professor Larch''s state of mind has been a concern to her former colleagues for
+      some time."'
+    - {script: 'pbSEPlay("Glitch Tear Static", 50, 80)'}
+    - 'SCREEN: ◆ LARCH: WANTED FOR QUESTIONING ◆'
+    - {script: pfm_fade_in(16)}
+    - selfswitch: [A, true]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH12_STEP, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  at: [0, 0]
+  story: ch12
+- type: event
+  name: Odessa (window)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [0, 12]
+  story: ch12
 take_events:
 - template: pokecenter
   name: Nurse

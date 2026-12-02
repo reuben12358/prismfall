@@ -110,13 +110,15 @@ events:
     move: fixed
     commands:
     - {script: "if $game_self_switches[[323, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Sky-River Guide: With HM05 Waterfall and Odessa's Postmark Badge, no cascade\
-        \ in Velmora will hold you back. Safe climbs, flyer!\"))\nelsif (pfm_gym_won?(:LEADER_ODESSA) rescue false)\n  pbMessage(_INTL(\"Sky-River Guide: Well I'll\
-        \ be — that's Odessa's Postmark Badge on your coat! You actually kept your feet on the Captain's Deck!\"))\n  pbMessage(_INTL(\"Sky-River Guide: By Gale Post\
-        \ charter, anyone who clears the Stormfront gets our sky-river rigging. Take this!\"))\n  pbReceiveItem(:HM05)\n  pbMessage(_INTL(\"Sky-River Guide: HM05\
-        \ Waterfall! Lets your Pokémon climb straight up sheer cascades. You'll need it on the roads ahead.\"))\n  $game_self_switches[[323, @event_id, \"A\"]] =\
-        \ true\n  $game_map.need_refresh = true\nelse\n  pbMessage(_INTL(\"Sky-River Guide: We're the guides who haul mail barges up the plateau's sky-rivers when\
-        \ the airships are grounded.\"))\n  pbMessage(_INTL(\"Sky-River Guide: Earn Warden Odessa's Postmark Badge up in Mast Ward and come back — I've got HM05 Waterfall\
-        \ set aside for flyers who keep their footing!\"))\nend"}
+        \ in Velmora will hold you back. Safe climbs, flyer!\"))\nelsif (pfm_gym_won?(:LEADER_ODESSA) rescue false) && $game_variables[@@CH12_STEP].to_i < 8\n  pbMessage(_INTL(\"\
+        Sky-River Guide: Not tonight, flyer. Curfew. Barges go up the sky-rivers at first light.\"))\nelsif (pfm_gym_won?(:LEADER_ODESSA) rescue false)\n  pbMessage(_INTL(\"\
+        Sky-River Guide: Well I'll be — that's Odessa's Postmark Badge on your coat! You actually kept your feet on the Captain's Deck!\"))\n  pbMessage(_INTL(\"\
+        Sky-River Guide: By Gale Post charter, anyone who clears the Stormfront gets our sky-river rigging. Take this!\"))\n  pbReceiveItem(:HM05)\n  pbMessage(_INTL(\"\
+        Sky-River Guide: HM05 Waterfall! Lets your Pokémon climb straight up sheer cascades. You'll need it on the roads ahead.\"))\n  $game_self_switches[[323, @event_id,\
+        \ \"A\"]] = true\n  $game_map.need_refresh = true\nelse\n  pbMessage(_INTL(\"Sky-River Guide: We're the guides who haul mail barges up the plateau's sky-rivers\
+        \ when the airships are grounded.\"))\n  pbMessage(_INTL(\"Sky-River Guide: Earn Warden Odessa's Postmark Badge up in Mast Ward and come back — I've got HM05\
+        \ Waterfall set aside for flyers who keep their footing!\"))\nend"}
+    story: ch12
 - type: event
   name: Lower Gantries Dead-Letter Door
   at: [6, 10]
@@ -192,4 +194,26 @@ events:
   at: [19, 39]
   item: STARPIECE
   hidden: true
+- type: event
+  name: Curfew night
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '[2, 5, 6, 7].include?($game_variables[@@CH12_STEP])'
+      then:
+      - {script: 'pfm_tone(-58, -62, -6, 50, 0)'}
+    - {erase: true}
+    trigger: parallel
+    move: fixed
+    cond:
+      var: [CH12_STEP, 2]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH12_STEP, 8]
+  at: [0, 0]
+  story: ch12
 raw: data/raw/323.npy

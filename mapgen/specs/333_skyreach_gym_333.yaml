@@ -64,27 +64,62 @@ events:
   name: Warden Odessa Gale
   at: [10, 5]
   pages:
-  - graphic: {sprite: ODESSA, dir: down}
+  - commands:
+    - if: pfm_get(:ch12_g11_tried)
+      then: ['\pf[ODESSA,happy,,Warden Odessa Gale]Odessa: Hold onto something. No, really.']
+      else:
+      - {script: 'pbSEPlay("Anim/Wind1", 70, 70)
+
+          pbSEPlay("Anim/Thunder9", 30, 50)'}
+      - move:
+          who: Odessa's Pidgeot (Post)
+          route: [step_anime_on]
+          wait: false
+      - move:
+          who: Odessa's Corviknight (Taxi)
+          route: [step_anime_on]
+          wait: false
+      - {wait: 20}
+      - '\pf[ODESSA,happy,,Warden Odessa Gale]Odessa: Hold onto something. No, really.'
+      - '\pf[ODESSA,neutral,,Warden Odessa Gale]Odessa: I''ve flown letters through three storms and a Bleed.'
+      - 'Odessa: People write things in letters they''d never say.'
+      - 'Odessa: Love. Sorry. Goodbye.'
+      - 'Odessa: I carry them. I don''t read them. I don''t hand them to a clerk because he said please.'
+      - '\pf[ODESSA,smug,,Warden Odessa Gale]Odessa: Let''s see if you can keep your feet.'
+    - {script: 'pfm_set(:ch12_g11_tried)'}
+    - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_ODESSA), double: true)'
+      then:
+      - '\pf[ODESSA,happy,,Warden Odessa Gale]Odessa: You kept your feet! Nobody keeps their feet.'
+      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_ODESSA))'}
+      - {script: '11.times { |i| pbSEPlay("Anim/HealBell", 70, 64 + i * 5); pbWait(0.2) }
+
+          pfm_flash(255, 250, 230, 10, 80)'}
+      - '\pf[ODESSA,neutral,,Warden Odessa Gale]Odessa: The POSTMARK BADGE. Every letter that goes through Skyreach gets one.'
+      - 'Odessa: Means it got here. Means somebody carried it.'
+      - {script: 'pbReceiveItem(:TM51)'}
+      - if: $game_switches[457]
+        then: ['Odessa: ...And Kit told me you sorted the Dead-Letter Archive upstairs, and left that black-ribbon bundle where it was.', 'Odessa: Good call, flyer.
+            Some letters you keep.']
+      - move:
+          who: Warden Odessa Gale
+          route: [turn_up]
+          wait: true
+      - {script: 'pbSEPlay("Anim/Thunder4", 40, 60)'}
+      - {wait: 30}
+      - 'Odessa: Get some sleep. Not too much. Midnight.'
+      - {script: '$game_variables[@@CH12_STEP] = 5 if $game_variables[@@CH12_STEP] < 5'}
+      - selfswitch: [A, true]
     trigger: action
     move: fixed
-    commands:
-    - {script: "pbMessage(_INTL(\"Odessa: Hold onto something. No, really.\"))\npbMessage(_INTL(\"Odessa: I've flown letters through three storms and a Bleed. People\
-        \ write things in letters they'd never say. Love. Sorry. Goodbye.\"))\npbMessage(_INTL(\"Odessa: I carry them. I don't read them. I don't hand them to a clerk\
-        \ because he said please. Let's see if you can keep your feet!\"))\nif Prismfall.gym_battle(pfm_gym(:LEADER_ODESSA), double: true)\n  pbMessage(_INTL(\"Odessa:\
-        \ You kept your feet! Nobody keeps their feet.\"))\n  Prismfall.award_badge(pfm_gym(:LEADER_ODESSA))\n  pbMessage(_INTL(\"Odessa: The POSTMARK BADGE. Every\
-        \ letter that goes through Skyreach gets one. Means it got here. Means somebody carried it.\"))\n  pbReceiveItem(:TM51)\n  pbMessage(_INTL(\"Odessa: TM51\
-        \ Roost — because even the fastest flyers need a ledge to catch their breath. And go see the sky-river guides down in Lower Gantries for HM05 Waterfall!\"\
-        ))\n  if $game_switches[457]\n    pbMessage(_INTL(\"Odessa: ...And Kit told me you sorted the Dead-Letter Archive upstairs — and left that black-ribbon bundle\
-        \ untouched in Quarantine instead of forcing it.\"))\n    pbMessage(_INTL(\"Odessa: Good call, flyer. Some letters you keep.\"))\n  end\n  pbMessage(_INTL(\"\
-        Odessa (looking up at the storm, quieter): Get some sleep. Not too much. Midnight.\"))\n  $game_variables[133] = 5 if $game_variables[133].to_i < 5\n  $game_self_switches[[333,\
-        \ @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nend"}
-  - cond: {self: A}
     graphic: {sprite: ODESSA, dir: down}
+    story: ch12
+  - commands:
+    - if: $game_variables[@@CH12_STEP] >= 8
+      then: ['\pf[ODESSA,smug,,Warden Odessa Gale]Odessa: Let them. The wind doesn''t care.']
+      else: ['\pf[ODESSA,neutral,,Warden Odessa Gale]Odessa: Get some sleep. Not too much. Midnight.']
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_switches[457]\n  pbMessage(_INTL(\"Odessa: You kept your feet AND respected the Dead-Letter Archive. Some letters you keep.\"))\n  pbMessage(_INTL(\"\
-        Odessa: Take the east fast-exit lift back to the Hangar — and stop by Lower Gantries for the sky-river guides' HM05 Waterfall!\"))\nelse\n  pbMessage(_INTL(\"\
-        Odessa: The Postmark Badge is yours, flyer. Means it got here. Means somebody carried it.\"))\n  pbMessage(_INTL(\"Odessa: Take the east fast-exit lift back\
-        \ to the Hangar, and check in with the sky-river guides down in Lower Gantries for HM05 Waterfall!\"))\nend"}
+    graphic: {sprite: ODESSA, dir: down}
+    cond: {self: A}
+    story: ch12
 raw: data/raw/333.npy

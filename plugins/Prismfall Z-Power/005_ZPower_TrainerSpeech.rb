@@ -23,7 +23,12 @@ module PrismfallSpeech
     # story/08_ACT_V.md Ch18; mapgen/REQUESTS.md (story editor, Celestine item 4).
     [:LEADER_CELESTINE, "Celestine"] => {
       :zmove => "This is the part where it hugs you. Hold still. It's worse if you don't."
-    }
+    },
+    # Gym 11 (story/31_SCRIPT_CH12.md, 333 the Captain's Deck): "(Mega Pidgeot:) Post! Special delivery!" - her gym
+    # versions only (the Festival draws 92 / 98 keep quiet).
+    [:LEADER_ODESSA, "Odessa", 0]   => { :mega => "Post! Special delivery!" },
+    [:LEADER_ODESSA, "Odessa", 100] => { :mega => "Post! Special delivery!" },
+    [:LEADER_ODESSA, "Odessa", 200] => { :mega => "Post! Special delivery!" }
   }
 
   module_function

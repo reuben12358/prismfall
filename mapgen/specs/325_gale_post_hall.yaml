@@ -87,29 +87,55 @@ events:
   name: Professor Larch
   at: [5, 8]
   pages:
-  - graphic: {sprite: LARCH, dir: down}
+  - commands:
+    - if: $game_variables[@@CH12_STEP] >= 5
+      then: ['\pf[LARCH,neutral,,Professor Larch]Larch: I''m going to say something tonight, \PN. On every screen.', 'Larch: Meridian built me an audience.']
+      else: ['\pf[LARCH,neutral,,Professor Larch]Larch: Odessa''s been kind enough to hide me. In plain sight.', 'Larch: Nobody looks at a woman sorting mail.']
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_variables[133].to_i >= 5 || (pfm_gym_won?(:LEADER_ODESSA) rescue false)\n  pbMessage(_INTL(\"Professor Larch: You earned Odessa's Postmark\
-        \ Badge! Good — then you're ready for what comes next.\"))\n  pbMessage(_INTL(\"Professor Larch: Tonight at midnight, from Stormwatch Spire, I'm reading my\
-        \ AF 292 Lattice report onto every screen in Velmora. Meridian built me an audience.\"))\nelse\n  pbMessage(_INTL(\"Professor Larch: Oh! You found me! Odessa's\
-        \ been kind enough to hide me in plain sight — nobody looks twice at an old woman sorting mail badly.\"))\n  pbMessage(_INTL(\"Professor Larch: Did you see\
-        \ the Directorate officers' wrist-bands outside? Grown Lattice-glass. They pry heartstones open instead of asking.\"))\n  pbMessage(_INTL(\"Professor Larch:\
-        \ Challenge Odessa in the Gale Post Gym across the plaza first. After tonight's broadcast, there may not be a gym tomorrow.\"))\nend"}
+    graphic: {sprite: LARCH, dir: down}
+    story: ch12
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH12_STEP, 6]
+    story: ch12
 - type: event
   name: Warden Odessa
   at: [8, 9]
   pages:
-  - graphic: {sprite: ODESSA, dir: down}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "if (pfm_gym_won?(:LEADER_ODESSA) rescue false)\n  pbMessage(_INTL(\"Odessa: Still got your sea-legs — or sky-legs, rather! The Post owes you one,\
-        \ flyer.\"))\n  pbMessage(_INTL(\"Odessa: They'll try to shut the Post down pending review. Let them. The wind doesn't care.\"))\nelse\n  pbMessage(_INTL(\"\
-        Odessa: Odessa Gale. I run the Post and the Post runs me. Skyreach's got one law: the wind doesn't care. Everything else is negotiable.\"))\n  pbMessage(_INTL(\"\
-        Odessa: Larch has put three Lumen letters in the Isenmar pigeonhole already this morning, so I'd better go fly something before I lose my mind.\"))\n  pbMessage(_INTL(\"\
-        Odessa: Meet me on the Captain's Deck inside the Gale Post Gym across Mast Ward whenever you're ready to test your footing!\"))\nend"}
+    story: ch12
+  - commands:
+    - if: $game_variables[@@CH12_STEP] >= 5
+      then: ['\pf[ODESSA,neutral,,Warden Odessa]Odessa: Get some sleep. Not too much. Midnight.']
+      else:
+      - if: $game_variables[@@CH12_STEP] >= 4
+        then: ['\pf[ODESSA,happy,,Warden Odessa]Odessa: You heard her. Lecture fourteen. Don''t let me forget.']
+        else: ['\pf[ODESSA,neutral,,Warden Odessa]Odessa: Midnight. Stormwatch Spire. The relay crown''s at the top of the storm.', 'Odessa: Get your badge first.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: ODESSA, dir: down}
+    cond:
+      var: [CH12_STEP, 3]
+    story: ch12
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH12_STEP, 6]
+    story: ch12
+  - commands: ['\pf[ODESSA,neutral,,Warden Odessa]Odessa: They''ll shut the Post, you know. Not today. Some day soon. "Pending review."', '\pf[ODESSA,smug,,Warden
+        Odessa]Odessa: Let them. The wind doesn''t care.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: ODESSA, dir: down}
+    cond:
+      var: [CH12_STEP, 8]
+    story: ch12
 - type: sign
   name: Gale Post Charter Plaque
   at: [7, 5]
@@ -154,4 +180,452 @@ events:
   at: [21, 7]
   item: PPUP
   hidden: false
+- type: event
+  name: Guest of the Post
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: pfm_fade_out(1)}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(12, 15)'}
+        - turn_up
+        wait: true
+    - {script: pfm_fade_in(12)}
+    - move:
+        who: player
+        route: [up, up, up]
+        wait: true
+    - {script: 'pbSEPlay("Fly", 50, 110)'}
+    - move:
+        who: Hall Pelipper
+        route:
+        - jump: [0, 0]
+        wait: false
+    - {script: 'pbSEPlay("Cries/PELIPPER", 40, 120)'}
+    - move:
+        who: Hall Corvisquire
+        route:
+        - jump: [0, 0]
+        - turn_up
+        - wait 6
+        - turn_left
+        wait: true
+    - move:
+        who: player
+        route: [left, left, left, left, left, left, up, up, turn_left]
+        wait: true
+    - move:
+        who: Professor Larch
+        route: [turn_left, wait 4, turn_right, wait 4, turn_left, wait 4, turn_right]
+        wait: false
+    - {script: '3.times { pbSEPlay("GUI storage put down", 60, 130); pbWait(0.2) }'}
+    - {waitmove: true}
+    - {script: 'pfm_face("Professor Larch", :player)'}
+    - '\pf[LARCH,happy,,Professor Larch]Larch: \PN! You found it. Of course you found it.'
+    - 'Larch: Did you come up the Cloudstair? Don''t tell me. I know you did.'
+    - 'Larch: You''ve got that look. The rock-dust look.'
+    - {script: 'pbSEPlay("Fly", 60, 140)'}
+    - move:
+        who: Warden Odessa
+        route:
+        - {opacity: 0}
+        - through_on
+        - {script: 'moveto(6, 5)'}
+        - graphic: [ODESSA, 0, 2, 0]
+        - {opacity: 255}
+        - jump: [-1, 4]
+        - turn_right
+        wait: true
+    - {script: 'pbSEPlay("Anim/Crash", 40, 130)'}
+    - {script: 'pfm_face(:player, "Warden Odessa")'}
+    - '\pf[ODESSA,happy,,Warden Odessa]Odessa: So this is the famous one. No colour on the scanners.'
+    - 'Odessa: You''d make a great smuggler.'
+    - '\pf[ODESSA,smug,,Warden Odessa]Odessa: Odessa Gale. I run the Post and the Post runs me.'
+    - 'Odessa: Skyreach''s got one law: the wind doesn''t care.'
+    - 'Odessa: Everything else is negotiable.'
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: Odessa''s been kind enough to hide me. In plain sight.'
+    - 'Larch: Nobody looks at a woman sorting mail.'
+    - '\pf[ODESSA,neutral,,Warden Odessa]Odessa: She''s terrible at it.'
+    - 'Odessa: Three letters to Lumen in the Isenmar hole this morning.'
+    - {script: 'pfm_face(:player, "Professor Larch")'}
+    - {wait: 16}
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: Did you see the officers on the bridges? The bands on their wrists?'
+    - 'Larch: Lattice-glass. Meridian can''t buy a Warden''s ring off the Hearthguild, so it grows its own keystones.'
+    - 'Larch: A Warden''s ring asks a heartstone to open. Theirs pry it open.'
+    - '\pf[LARCH,sad,,Professor Larch]Larch: If they come for me tonight and Marchetti''s dog changes shape on you, don''t stand there gawping.'
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: And the dragon. The crews'' dragon in the storm.'
+    - 'Larch: I''ve seen the drawings they make of it.'
+    - {script: 'pbSEPlay("Anim/Thunder1", 30, 60)'}
+    - {wait: 20}
+    - '\pf[LARCH,shocked,dots,Professor Larch]Larch: That''s impossible. That''s the shape of the Spire''s core.'
+    - 'Larch: I signed off on that core. It was a battery.'
+    - {wait: 20}
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: I''m going to say something tonight, \PN. On every screen.'
+    - 'Larch: Odessa''s relays reach every Center in Velmora, and every Center has a screen now, thanks to the Mandate.'
+    - 'Larch: Meridian built me an audience.'
+    - '\pf[LARCH,sad,,Professor Larch]Larch: Everything I wrote in AF 292. The report they buried.'
+    - 'Larch: Rimeholt''s in it. Cindervault''s in it. The Ebb''s in it. Lumen''s Plate.'
+    - 'Larch: I predicted all of it, and then I took their money and I let them bury it.'
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: And a Lattice technician in Rimeholt sent me something on the ship you came in on.'
+    - 'Larch: The last hour of Tower Three. Signed "Tage".'
+    - 'Larch: I don''t know who Tage is. I''d like to buy him a drink.'
+    - '\pf[ODESSA,neutral,,Warden Odessa]Odessa: Midnight. Stormwatch Spire. The relay crown''s at the top of the storm.'
+    - 'Odessa: Get your badge first.'
+    - 'Odessa: If tonight goes how I think it''ll go, there won''t be a gym tomorrow.'
+    - move:
+        who: Warden Odessa
+        route:
+        - jump: [3, 0]
+        - through_off
+        - turn_down
+        wait: true
+    - {script: pfm_fade_out(30)}
+    - var: [CH12_STEP, 3]
+    - {wait: 20}
+    - {script: pfm_fade_in(30)}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH12_STEP, 2]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH12_STEP, 3]
+  at: [0, 0]
+  story: ch12
+- type: event
+  name: The Raid
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: pfm_fade_out(1)}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(20, 10)'}
+        - turn_left
+        wait: true
+    - move:
+        who: Larch (raid)
+        route:
+        - graphic: [LARCH, 0, 4, 0]
+        - {opacity: 255}
+        - {script: 'moveto(21, 9)'}
+        wait: false
+    - move:
+        who: Odessa (raid)
+        route:
+        - graphic: [ODESSA, 0, 4, 0]
+        - {opacity: 255}
+        - {script: 'moveto(21, 11)'}
+        wait: false
+    - move:
+        who: Officer (raid) 1
+        route:
+        - graphic: [trainer_MERIDIAN_DIRECTORATE, 0, 6, 0]
+        - {opacity: 255}
+        - {script: 'moveto(15, 9)'}
+        wait: false
+    - move:
+        who: Officer (raid) 2
+        route:
+        - graphic: [trainer_MERIDIAN_DIRECTORATE, 0, 6, 0]
+        - {opacity: 255}
+        - {script: 'moveto(15, 11)'}
+        wait: false
+    - move:
+        who: Officer (raid) 3
+        route:
+        - graphic: [trainer_MERIDIAN_DIRECTORATE, 0, 8, 0]
+        - {opacity: 255}
+        - {script: 'moveto(12, 13)'}
+        wait: false
+    - move:
+        who: Officer (raid) 4
+        route:
+        - graphic: [trainer_MERIDIAN_DIRECTORATE, 0, 6, 0]
+        - {opacity: 255}
+        - {script: 'moveto(8, 11)'}
+        wait: false
+    - move:
+        who: Marchetti (raid)
+        route:
+        - graphic: [MARCHETTI, 0, 2, 0]
+        - {opacity: 255}
+        - {script: 'moveto(17, 6)'}
+        wait: false
+    - move:
+        who: Manectric (raid)
+        route:
+        - graphic: [Followers/MANECTRIC, 0, 2, 0]
+        - {opacity: 255}
+        - {script: 'moveto(16, 6)'}
+        - step_anime_on
+        wait: false
+    - move:
+        who: Postmaster Halloran
+        route: [turn_down]
+        wait: false
+    - move:
+        who: Senior Mail Sorter
+        route: [turn_down]
+        wait: false
+    - {wait: 4}
+    - {script: 'pfm_tone(-40, -46, -20, 40, 20)'}
+    - {script: 'pbSEPlay("Cries/PELIPPER", 80, 130)'}
+    - move:
+        who: Hall Pelipper
+        route:
+        - jump: [0, 0]
+        - jump: [0, 0]
+        wait: false
+    - {script: 'pbSEPlay("Fly", 70, 120)'}
+    - {script: 'pf_act("Postmaster Halloran", :shudder)'}
+    - {script: 'pf_act("Senior Mail Sorter", :shudder)'}
+    - {wait: 20}
+    - {script: 'pfm_face(:player, "Marchetti (raid)")'}
+    - '\pf[MARCHETTI,neutral,,Marchetti (raid)]Marchetti: Professor Larch. Warden Gale. And our Fellowship guest.'
+    - 'Marchetti: Good. Everyone I wanted, in one room.'
+    - 'Marchetti: Nobody is under arrest. You''re all under protection.'
+    - 'Marchetti: A Hollow bomb has just destroyed public infrastructure, and the Directorate''s first duty is your safety.'
+    - '\pf[LARCH,angry,,Larch (raid)]Larch: A Hollow— You did that. Your people did that.'
+    - '\pf[MARCHETTI,neutral,,Marchetti (raid)]Marchetti: Professor. You''ll want to be careful what you say in front of witnesses.'
+    - 'Marchetti: It''s all being written down.'
+    - move:
+        who: Odessa (raid)
+        route: [turn_left]
+        wait: true
+    - '\pf[ODESSA,neutral,,Odessa (raid)]Odessa: Skiff. Gantry. Two minutes.'
+    - 'Odessa: Keep her busy.'
+    - move:
+        who: Marchetti (raid)
+        route: [down, down, down, right, down, turn_right]
+        wait: false
+    - move:
+        who: Manectric (raid)
+        route: [wait 8, down, down, down, right, down, turn_right]
+        wait: false
+    - move:
+        who: Odessa (raid)
+        route:
+        - through_on
+        - right
+        - right
+        - up
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Larch (raid)
+        route:
+        - through_on
+        - wait 6
+        - right
+        - right
+        - {opacity: 0}
+        wait: false
+    - '\pf[MARCHETTI,neutral,,Marchetti (raid)]Marchetti: You''re not under arrest.'
+    - {waitmove: true}
+    - 'Marchetti: You''re under protection.'
+    - 'Marchetti: Learn the difference before it''s taught to you.'
+    - {script: 'Prismfall.set_field_rule(:STORMFRONT)'}
+    - if: TrainerBattle.start(:MERIDIAN_MARCHETTI, "Helene")
+      then:
+      - move:
+          who: Manectric (raid)
+          route:
+          - {opacity: 0}
+          wait: true
+      - {script: 'pbSEPlay("Battle recall", 70, 100)'}
+      - '\pf[MARCHETTI,neutral,,Marchetti (raid)]Marchetti: Fine.'
+      - 'Marchetti: I''ll note that you resisted protection.'
+      - {script: 'pfm_face(:player, "East Balcony to Skybridge Ward")'}
+      - move:
+          who: Skiff (seen)
+          route:
+          - graphic: [ODESSA, 0, 2, 0]
+          - {opacity: 255}
+          - through_on
+          - {speed: 2}
+          - down
+          - {opacity: 160}
+          - down
+          - {opacity: 80}
+          - down
+          - {opacity: 0}
+          wait: false
+      - {script: 'pbSEPlay("Anim/Wind5", 70, 80)'}
+      - {wait: 40}
+      - {script: 'pbSEPlay("Anim/Wind1", 30, 120)'}
+      - 'Larch (off): —LECTURE FOURTEEN—'
+      - {script: 'pbSEPlay("Anim/Thunder1", 80, 70)
+
+          pfm_flash(230, 220, 255, 6, 120)'}
+      - {wait: 30}
+      - {script: 'pfm_face("Marchetti (raid)", :player)'}
+      - '\pf[MARCHETTI,angry,,Marchetti (raid)]Marchetti: Get me an airship. Any airship.'
+      - move:
+          who: Officer (raid) 2
+          route: [turn_right]
+          wait: true
+      - 'Directorate Officer: Director, nothing flies into the Stormfront. Only the Post.'
+      - switch: [CH12_GALE_RAID, true]
+      - var: [CH12_STEP, 7]
+      - {script: pfm_fade_out(16)}
+      - move:
+          who: Marchetti (raid)
+          route:
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: Officer (raid) 1
+          route:
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: Officer (raid) 2
+          route:
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: Officer (raid) 3
+          route:
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: Officer (raid) 4
+          route:
+          - {opacity: 0}
+          wait: true
+      - {script: pfm_fade_in(10)}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH12_STEP, 6]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH12_STEP, 7]
+  at: [1, 0]
+  story: ch12
+- type: event
+  name: Archive door
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {wait: 20}
+    - {script: 'pbSEPlay("GUI storage put down", 80, 60)
+
+        pbWait(0.2)
+
+        pbSEPlay("Anim/Crash", 50, 70)'}
+    - {script: 'pf_emote(:player, :exclaim)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {wait: 16}
+    - {script: pfm_fade_out(16)}
+    - transfer: {map: 332, x: 24, y: 19, dir: up}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH12_STEP, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH12_STEP, 8]
+  at: [2, 0]
+  story: ch12
+- type: event
+  name: Larch (raid)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [21, 9]
+  story: ch12
+- type: event
+  name: Odessa (raid)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [21, 11]
+  story: ch12
+- type: event
+  name: Skiff (seen)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [24, 9]
+  story: ch12
+- type: event
+  name: Marchetti (raid)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [17, 6]
+  story: ch12
+- type: event
+  name: Manectric (raid)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [16, 6]
+  story: ch12
+- type: event
+  name: Officer (raid) 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [15, 9]
+  story: ch12
+- type: event
+  name: Officer (raid) 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [15, 11]
+  story: ch12
+- type: event
+  name: Officer (raid) 3
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [12, 13]
+  story: ch12
+- type: event
+  name: Officer (raid) 4
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [8, 11]
+  story: ch12
 raw: data/raw/325.npy
