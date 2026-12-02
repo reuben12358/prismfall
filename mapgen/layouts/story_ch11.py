@@ -68,8 +68,9 @@ CHIME = S('pbSEPlay("Mining ping", 60, 130)\npbWait(0.12)\npbSEPlay("Mining ping
 NIGHT = (-96, -88, -40, 60)
 def night(dur=20): return S('pfm_tone(%d, %d, %d, %d, %d)' % (NIGHT + (dur,)))
 def watcher(flag):
-    """a map flag can't be a page condition: a quiet parallel page turns it into the event's self switch A"""
-    return page([IF('pfm_get(:%s)' % flag, [{'selfswitch': ['A', True]}], [{'wait': 30}])], trigger='parallel', through=True)
+    """a map flag can't be a page condition: a quiet parallel page turns it into the event's self switch A
+    (strictly true / false: in v21 a script branch that returns nil runs neither branch)"""
+    return page([IF('pfm_get(:%s) ? true : false' % flag, [{'selfswitch': ['A', True]}], [{'wait': 30}])], trigger='parallel', through=True)
 
 
 # ============================================================================================ 303 arrival (1 -> 2)
@@ -860,7 +861,7 @@ LIV_FALL = [S('pfm_face("Apprentice Liv", :player)'),
             S('pfm_set(:g10_liv_fall, true)'), {'selfswitch': ['A', True]}]
 def liv_fall():
     return at(ev('Liv (first fall)', page([]),
-                 page([IF('pfm_get(:g10_liv_fall)', [{'selfswitch': ['A', True]}], LIV_FALL)], cond={'var': ['G10_FALLS', 1]}, trigger='autorun'),
+                 page([IF('pfm_get(:g10_liv_fall) == true', [{'selfswitch': ['A', True]}], LIV_FALL)], cond={'var': ['G10_FALLS', 1]}, trigger='autorun'),
                  page([], cond={'self': 'A'})), 1, 0)
 
 # Liv's tier-2 hint repeated the birthday line in other words: the beat is the fall scene above, so the hint keeps

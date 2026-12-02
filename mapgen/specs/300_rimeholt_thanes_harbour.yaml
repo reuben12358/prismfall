@@ -817,7 +817,7 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - if: pfm_get(:ch11_night)
+    - if: 'pfm_get(:ch11_night) ? true : false'
       then:
       - selfswitch: [A, true]
       else:
@@ -1265,7 +1265,7 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - if: pfm_get(:ch11_sprint)
+    - if: 'pfm_get(:ch11_sprint) ? true : false'
       then:
       - selfswitch: [A, true]
       else:

@@ -305,7 +305,7 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - if: pfm_get(:g10_liv_fall)
+    - if: pfm_get(:g10_liv_fall) == true
       then:
       - selfswitch: [A, true]
       else:
