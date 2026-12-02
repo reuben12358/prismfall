@@ -157,6 +157,22 @@ module PrismfallMaps
     331 => { :bgm => "Gym - Warden Hall", :bgs => "Wind - Isenmar", :bgs_volume => 50 },   # Skyreach Gym - Puzzle Room 1
     332 => { :bgm => "Gym - Warden Hall", :bgs => "Wind - Isenmar", :bgs_volume => 55 },   # Skyreach Gym - Puzzle Room 2
     333 => { :bgm => "Gym - Warden Hall", :bgs => "Wind - Isenmar", :bgs_volume => 65 },   # Skyreach Gym - Warden Arena
+    340 => { :bgm => "Town - Antumbra", :bgs => "" },   # Lucent - Athenaeum Quarter
+    341 => { :bgs => "" },   # Lucent Pokémon Center
+    342 => { :bgs => "" },   # Lucent Mart
+    343 => { :bgm => "Town - Antumbra", :bgs => "" },   # Lucent - Tribunal Ward
+    344 => { :bgm => "Town - Antumbra", :bgs => "" },   # Lucent Athenaeum - Great Reading Hall
+    345 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Lucent Athenaeum - Sealed Stacks
+    346 => { :bgm => "Route - Antumbra", :bgs => "Wind - Isenmar", :bgs_volume => 40, :rain => true },   # The Speculum - Mirror City
+    347 => { :bgm => "Route - Antumbra", :bgs => "Wind - Isenmar", :bgs_volume => 45, :rain => true },   # Palace of Glass - Gate of Veils
+    348 => { :bgm => "Dungeon - Manor", :bgs => "Glassfall Bleed", :bgs_volume => 25 },   # Palace of Glass - Hall of Mirrors
+    349 => { :bgm => "Theme - Accord", :bgs => "Glassfall Bleed", :bgs_volume => 20 },   # Palace of Glass - Veiled Throne
+    350 => { :bgm => "Gym - Warden Hall", :bgs => "Glassfall Bleed", :bgs_volume => 20 },   # Lucent Gym - Entrance
+    351 => { :bgm => "Gym - Warden Hall", :bgs => "Glassfall Bleed", :bgs_volume => 25 },   # Lucent Gym - Puzzle Room 1
+    352 => { :bgm => "Gym - Warden Hall", :bgs => "Glassfall Bleed", :bgs_volume => 30 },   # Lucent Gym - Puzzle Room 2
+    353 => { :bgm => "Mood - Mystery", :bgs => "" },   # Lucent Gym - Puzzle Room 3
+    354 => { :bgm => "Gym - Warden Hall", :bgs => "Glassfall Bleed", :bgs_volume => 30 },   # Lucent Gym - Warden Arena
+    355 => { :bgm => "Dungeon - Ruins", :bgs => "Drip - Nadir", :bgs_volume => 55 },   # Palace of Glass - Undercroft of Echoes
     520 => { :bgm => "Route - Elowen", :bgs => "Saltmere Harbor", :bgs_volume => 60, :rain => true },   # The Ferrymen's Mile
     521 => { :bgm => "Route - Elowen", :bgs => "" },   # Windfall Row
     522 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 70, :rain => true },   # The Glassed Orchard

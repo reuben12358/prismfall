@@ -63,6 +63,8 @@ variables:
   G11_CHUTE_E: 357    # Gym 11 Mail Chute (332): East vane dir (0 east->A, 1 west->hub)
   G11_CHUTE_N: 358    # Gym 11 Mail Chute (332): North vane dir (0 north->shutter, 1 south->hub)
   G11_CHUTE_W: 359    # Gym 11 Mail Chute (332): West vane dir (0 west->B, 1 east->hub)
+  # Gym 12 (Lucent Athenaeum Mind Hall - Ilsa Marr)
+  G12_RESETS: 360
   G11_ARCHIVE_BITS: 455 # Gym 11 Dead-Letter Archive Mastery (332): 4-kingdom bitmask (1..15)
   G10_FALLS: 350      # Gym 10 (310-315): total falls through ice -> Liv hint tiers & Net-Mender reaction
   G10_RETURN_ROOM: 351 # Gym 10 (316): return room ID (310/311/312/315) for climb-out ladder
@@ -143,6 +145,11 @@ switches:
   G11_L3: 357         # Gym 11 Gust Deck (331): Lane L3 direction (OFF P3->P2, ON P2->P3)
   G11_L4: 358         # Gym 11 Gust Deck (331): Lane L4 direction (OFF P3->P4 OPEN, ON blocked)
   G11_L5: 359         # Gym 11 Gust Deck (331): Lane L5 direction (OFF P0->P2, ON P2->P0)
+  # Gym 12 (Lucent Athenaeum Mind Hall - Ilsa Marr)
+  G12_HALL: 360
+  G12_ATRIUM: 361
+  G12_GALLERY: 362
+  G12_QUIET_DONE: 363
   G11_L6: 455         # Gym 11 Gust Deck (331): Lane L6 direction (OFF P3->P1, ON P1->P3)
   G11_CHUTE_DONE: 456 # Gym 11 Mail Chute (332): All 3 Pigeonholes filled, North Shutter open
   G11_ARCHIVE_DONE: 457 # Gym 11 Dead-Letter Archive Mastery (332): 4 parcels sorted + Morwen bundle kept

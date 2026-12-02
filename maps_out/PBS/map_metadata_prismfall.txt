@@ -941,6 +941,106 @@ SnapEdges = true
 MapPosition = 0,19,14
 BattleBack = indoor3
 #-------------------------------
+[340]   # Lucent - Athenaeum Quarter
+Name = Lucent - Athenaeum Quarter
+Outdoor = true
+ShowArea = true
+HealingSpot = 340,10,22
+MapPosition = 0,28,16
+BattleBack = city
+#-------------------------------
+[341]   # Lucent Pokémon Center
+Name = Lucent Pokémon Center
+ShowArea = false
+HealingSpot = 340,10,22
+MapPosition = 0,28,16
+#-------------------------------
+[342]   # Lucent Mart
+Name = Lucent Mart
+MapPosition = 0,28,16
+#-------------------------------
+[343]   # Lucent - Tribunal Ward
+Name = Lucent - Tribunal Ward
+Outdoor = true
+ShowArea = true
+MapPosition = 0,28,16
+BattleBack = city
+#-------------------------------
+[344]   # Lucent Athenaeum - Great Reading Hall
+Name = Lucent Athenaeum - Great Reading Hall
+ShowArea = true
+MapPosition = 0,28,16
+SnapEdges = true
+#-------------------------------
+[345]   # Lucent Athenaeum - Sealed Stacks
+Name = Lucent Athenaeum - Sealed Stacks
+ShowArea = true
+MapPosition = 0,28,16
+BattleBack = cave1
+SnapEdges = true
+#-------------------------------
+[346]   # The Speculum - Mirror City
+Name = The Speculum - Mirror City
+Outdoor = true
+ShowArea = true
+MapPosition = 0,28,16
+BattleBack = city
+#-------------------------------
+[347]   # Palace of Glass - Gate of Veils
+Name = Palace of Glass - Gate of Veils
+Outdoor = true
+ShowArea = true
+MapPosition = 0,28,16
+BattleBack = city
+#-------------------------------
+[348]   # Palace of Glass - Hall of Mirrors
+Name = Palace of Glass - Hall of Mirrors
+SnapEdges = true
+MapPosition = 0,28,16
+BattleBack = indoor1
+#-------------------------------
+[349]   # Palace of Glass - Veiled Throne
+Name = Palace of Glass - Veiled Throne
+SnapEdges = true
+MapPosition = 0,28,16
+BattleBack = indoor1
+#-------------------------------
+[350]   # Lucent Gym - Entrance
+Name = Lucent Gym - Reading Room
+SnapEdges = true
+MapPosition = 0,28,16
+BattleBack = indoor1
+#-------------------------------
+[351]   # Lucent Gym - Puzzle Room 1
+Name = Lucent Gym - Mirror Hall
+SnapEdges = true
+MapPosition = 0,28,16
+BattleBack = indoor1
+#-------------------------------
+[352]   # Lucent Gym - Puzzle Room 2
+Name = Lucent Gym - Swap Atrium
+SnapEdges = true
+MapPosition = 0,28,16
+BattleBack = indoor1
+#-------------------------------
+[353]   # Lucent Gym - Puzzle Room 3
+Name = Lucent Gym - The Quiet Room
+SnapEdges = true
+MapPosition = 0,28,16
+BattleBack = indoor1
+#-------------------------------
+[354]   # Lucent Gym - Warden Arena
+Name = Lucent Gym - Warden Arena
+SnapEdges = true
+MapPosition = 0,28,16
+BattleBack = indoor1
+#-------------------------------
+[355]   # Palace of Glass - Undercroft of Echoes
+Name = Palace of Glass - Undercroft of Echoes
+SnapEdges = true
+MapPosition = 0,28,16
+BattleBack = cave1
+#-------------------------------
 [520]   # The Ferrymen's Mile
 Name = The Ferrymen's Mile
 Outdoor = true
