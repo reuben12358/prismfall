@@ -78,6 +78,10 @@ ALL_SHADOW_TILES = (
     17207, 17397, 24033, 25851,
 )
 ALL_SHADOW_SET = frozenset(ALL_SHADOW_TILES)
+# Built-in PF Rejuv 16px cliff-foot AO tiles (e.g., Cindervault's 23764); skip double-painting AO over these.
+EXISTING_AO_TILES = frozenset((23665, 23764, 23863, 23984))
+# Verified PF Rejuv wooden river-bridge & harbour-pier deck tiles (identical across TS 50..61).
+_EXTRA_BRIDGE_DECK_TILES = frozenset((4937, 4953, 7965, 7972, 7973, 7974, 7981))
 SURF_TAGS = frozenset((5, 6, 7))  # DeepWater, StillWater, Water
 
 _VERIFY_CACHE = {}
@@ -207,7 +211,8 @@ def passability_map(Lr, tid):
 # =============================================================================
 _NON_BUILDING_RE = re.compile(
     r'^(nt_|tr_|pf_g_|kf_tree|ice_|wb_elder|cs_|lm_sun|lm_pool|'
-    r'lm_rug|mn_rug|gp\d|gr_|brine|brp|brg|brx|bw_|sb_|fw_log)|'
+    r'lm_rug|mn_rug|gp\d|gr_|brine|brp|brg|brx|bw_|sb_|fw_log|fw_fall|'
+    r'gl_field|gl_graves|gd_wave|ak_boulder|ak_rock)|'
     r'(fountain|hounds|statue|monument|stall|well|gazebo|cart|wagon|ship|boat|pool|basin)',
     re.I,
 )
@@ -314,7 +319,7 @@ def _bridge_tiles(tid):
     """Return set of resolved bridge / pier / deck tile IDs."""
     if tid in _BRIDGE_TILE_CACHE:
         return _BRIDGE_TILE_CACHE[tid]
-    tiles = set()
+    tiles = set(_EXTRA_BRIDGE_DECK_TILES)
     for name, st in K.STAMPS.items():
         if _BRIDGE_RE.search(name):
             res = RC.resolve(np.array(st['layers'], dtype=np.int32), tid)
@@ -323,6 +328,34 @@ def _bridge_tiles(tid):
                     tiles.add(int(t))
     _BRIDGE_TILE_CACHE[tid] = tiles
     return tiles
+
+
+def _bridge_mask(L, tid, pmap=None):
+    """Return (H, W) bool mask of bridge / pier / boardwalk deck cells."""
+    _, H, W = L.shape
+    ts = R.tilesets()[tid]
+    tag = ts['terrain_tags']
+    bset = _bridge_tiles(tid)
+    if pmap is None:
+        pmap = passability_map(L, tid)
+
+    is_br = np.zeros((H, W), dtype=bool)
+    for y in range(H):
+        for x in range(W):
+            # Pier/bridge planks on L0 (even when a corner mooring post sits on L1)
+            if int(L[0, y, x]) in _EXTRA_BRIDGE_DECK_TILES:
+                is_br[y, x] = True
+                continue
+            if (int(pmap[y, x, 0]) & 0x0f) == 0x0f:
+                continue
+            for z in (0, 1, 2):
+                t = int(L[z, y, x])
+                if t <= 0:
+                    continue
+                if t in bset or (t < len(tag) and tag[t] == 15):
+                    is_br[y, x] = True
+                    break
+    return is_br
 
 
 def detect_buildings(Lr, tid):
@@ -405,25 +438,11 @@ def detect_cliff_bases(Lr, tid):
 
 
 def detect_bridges(Lr, tid):
-    """Auto-detect bridge / pier spans whose south edge drops into water (tag 5/6/7) or lower road."""
+    """Auto-detect bridge / pier spans whose south edge drops into water (tag 5/6/7)."""
     L = np.asarray(Lr, dtype=np.int32)
     _, H, W = L.shape
-    ts = R.tilesets()[tid]
-    tag = ts['terrain_tags']
-    bset = _bridge_tiles(tid)
     pmap = passability_map(L, tid)
-
-    is_br = np.zeros((H, W), dtype=bool)
-    for y in range(H):
-        for x in range(W):
-            for z in (1, 2):
-                t = int(L[z, y, x])
-                if t <= 0:
-                    continue
-                if t in bset or (t < len(tag) and tag[t] == 15):
-                    if pmap[y, x, 0] == 0:
-                        is_br[y, x] = True
-                        break
+    is_br = _bridge_mask(L, tid, pmap)
 
     rects = []
     for y in range(H - 1):
@@ -501,7 +520,7 @@ def apply_cast_shadows(
       * Smooth foundation AO (`24033`) south of buildings (automatically skipping doorways!)
       * Smooth wall-base AO (`25851` / `24033`) on the 1 walkable tile south of every cliff/retaining wall
         (and water-safe `14446` pri=1 water shadow below coastal quays/sea-cliffs!)
-      * Bridge under-shadows (`14438 / 14445..14447` pri=1 over water; `17109..17111` pri=0 over ground)
+      * Bridge under-shadows (`14438 / 14445..14447` pri=1 over open water; `17109..17111` pri=0 over ground)
       * Subtle prop contact AO (`24033`) south of freestanding statues/fountains/pillars/signposts
       * `auto_detect=True` automatically finds buildings, cliffs/retaining walls, bridges, and props
         on existing compiled maps (e.g. 140, 180, 280, 340)!
@@ -511,6 +530,8 @@ def apply_cast_shadows(
     """
     verify_shadow_tiles(tid)
     ts = R.tilesets()[tid]
+    pri = ts['priorities']
+    tag = ts['terrain_tags']
     L = Lr if in_place else np.array(Lr, dtype=np.int32, copy=True)
     _, H, W = L.shape
 
@@ -539,18 +560,27 @@ def apply_cast_shadows(
         br_rects.extend(detect_bridges(L, tid))
         p_pts.extend(detect_props(L, tid))
 
+    skip_tiles = ALL_SHADOW_SET | EXISTING_AO_TILES | stair_set
+
     def _free_ground_layer(x, y):
         if not (0 <= x < W and 0 <= y < H):
             return None
         if (x, y) in avoid:
             return None
+        if int(L[0, y, x]) == 0:
+            return None
         if p_before[y, x, 0] != 0 or p_before[y, x, 1] != 0 or p_before[y, x, 2] != 0:
             return None
-        if any(int(L[z, y, x]) in ALL_SHADOW_SET or int(L[z, y, x]) in stair_set for z in (0, 1, 2)):
+        if any(int(L[z, y, x]) in skip_tiles for z in (0, 1, 2)):
             return None
-        if L[1, y, x] == 0 and L[2, y, x] == 0:
+        l1 = int(L[1, y, x])
+        l2 = int(L[2, y, x])
+        if l1 == 0 and l2 == 0:
             return 1
-        if L[2, y, x] == 0:
+        if l2 == 0:
+            # Never place a pri=0 ground shadow on L2 above an overhead pri>0 canopy/arch tile on L1
+            if l1 > 0 and l1 < len(pri) and int(pri[l1]) > 0:
+                return None
             return 2
         return None
 
@@ -561,13 +591,17 @@ def apply_cast_shadows(
             return None
         if int(p_before[y, x, 2]) not in SURF_TAGS:
             return None
-        if any(int(L[z, y, x]) in ALL_SHADOW_SET for z in (1, 2)):
+        l1 = int(L[1, y, x])
+        l2 = int(L[2, y, x])
+        if l2 != 0:
             return None
-        if L[2, y, x] == 0:
-            return 2
-        return None
+        # Only paint over open unobstructed water (allow water autotiles < 384 on L1, never boats/ships/rocks >= 384!)
+        if l1 != 0 and not (l1 < 384 and l1 < len(tag) and int(tag[l1]) in SURF_TAGS):
+            return None
+        return 2
 
     stats = {'east_building': 0, 'building_ao': 0, 'cliff_ao': 0, 'bridge': 0, 'prop_ao': 0}
+    cliff_water_ao = 0
 
     # --- Pass A: East-Side Building Cast Shadows + South Foundation AO ---
     if east_shadows or building_south_ao:
@@ -613,8 +647,9 @@ def apply_cast_shadows(
                 if zw is not None:
                     L[zw, sy, cx] = 14446
                     stats['cliff_ao'] += 1
+                    cliff_water_ao += 1
 
-    # --- Pass C: Bridge & Pier Under-Shadows ---
+    # --- Pass C: Bridge & Pier Under-Shadows (South Edge Over Open Water / Lower Road) ---
     if bridge_shadows:
         for bx, by, bw, bh in br_rects:
             sy = by + bh
@@ -651,7 +686,8 @@ def apply_cast_shadows(
     pg_after = len(PG.hits(L, ts, list(avoid_pts)))
     assert pg_after <= pg_before, f'depthkit: introduced {pg_after - pg_before} new passguard hit(s) on TS {tid}!'
 
-    stats['total'] = sum(stats.values())
+    stats['total'] = stats['east_building'] + stats['building_ao'] + stats['cliff_ao'] + stats['bridge'] + stats['prop_ao']
+    stats['cliff_water_ao'] = cliff_water_ao
     stats['buildings_detected'] = len(b_rects)
     stats['cliff_bases_detected'] = len(cliff_cells)
     stats['bridges_detected'] = len(br_rects)

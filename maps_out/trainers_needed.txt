@@ -1,11 +1,17 @@
 # map_id<TAB>TrainerBattle.start arguments used by generated events (must exist in PBS trainers)
-344	:OCTAVE_VESPER, "Vesper", 1
-345	:SUPERNERD, "Lorimer"
-350	:SUPERNERD, "Bede"
-351	:PSYCHIC_F, "Cassia"
-351	:PSYCHIC_M, "Caspian"
-352	:PSYCHIC_F, "Orla"
-352	:PSYCHIC_M, "Leander"
-353	:CHANNELER, "Morgane"
-354	Prismfall.gym_battle(pfm_gym(:LEADER_ILSA), double: false)
-355	:CHANNELER, "Ione"
+100	Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 1, can_lose: true)
+120	:HOLLOW_THISTLE, "Thistle"
+140	Prismfall.rival_battle(:RIVAL_JUNO, "Juno", 1, can_lose: true)
+160	:HOLLOW_TEO, "Teo"
+220	:PUNK_ZARA, "Zara"
+360	:LADY, "Arabella"
+363	:MERIDIAN_DIRECTORATE, "Grane", :MERIDIAN_DIRECTORATE, "Tull"
+371	:HIKER, "Anselm"
+371	:RUINMANIAC, "Njal"
+372	:ENGINEER, "Coyle"
+372	:ENGINEER, "Ferro"
+372	:HIKER, "Hallvard"
+373	:LEADER_BASTIAN, "Bastian"
+373	Prismfall.gym_battle(pfm_gym(:LEADER_BASTIAN), double: false)
+590	:ENGINEER, "Corwin"
+590	:POKEMONBREEDER, "Ingvild"

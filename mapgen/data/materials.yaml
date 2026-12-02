@@ -1,7 +1,7 @@
 # Material / era tags for tile ids (MAPGEN 2g). build.py reads each map's `biome:` and reports tiles whose material
 # the biome forbids (`--strict` makes that an error). Untagged tiles are allowed everywhere: tag families as you meet them.
 # Ranges are inclusive tile ids; `shared` applies to every tileset whose first 8616 ids are Tectonic Outside (30, 33, 40).
-materials: [wood, stone, earth, plant, water, rope, silk, crystal, iron, metal, concrete, modern, fabric]
+materials: [wood, stone, earth, plant, water, rope, silk, crystal, iron, metal, concrete, modern, fabric, shadow]
 biomes:
   forest:      {forbid: [iron, metal, concrete, modern, fabric]}
   route:       {forbid: [iron, metal, concrete, modern]}
@@ -52,27 +52,57 @@ tilesets:
     - [2304, 2359, modern]       # Goldenleaf: Poke Center / Mart
     - [11496, 14431, modern]     # Aevium Past: city blocks, cars, signage
     - [14560, 17743, modern]     # Aevium Past: city blocks
+    - [14429, 14431, shadow]     # depthkit.py pure translucent black cast shadows (listed after modern so it wins)
+    - [17093, 17095, shadow]
+    - [17101, 17103, shadow]
+    - [17109, 17111, shadow]
+    - [17207, 17207, shadow]
+    - [17397, 17397, shadow]
   51:
     - [1416, 1433, modern]       # Goldenleaf: Poke Center / Mart fronts
     - [1760, 1807, modern]       # Goldenleaf: train
     - [2304, 2359, modern]       # Goldenleaf: Poke Center / Mart
     - [11496, 14431, modern]     # Aevium Past: city blocks, cars, signage
     - [14560, 17743, modern]     # Aevium Past: city blocks
+    - [14429, 14431, shadow]     # depthkit.py pure translucent black cast shadows
+    - [17093, 17095, shadow]
+    - [17101, 17103, shadow]
+    - [17109, 17111, shadow]
+    - [17207, 17207, shadow]
+    - [17397, 17397, shadow]
   52:
     - [1416, 1433, modern]       # Goldenleaf: Poke Center / Mart fronts
     - [1760, 1807, modern]       # Goldenleaf: train
     - [2304, 2359, modern]       # Goldenleaf: Poke Center / Mart
     - [11496, 14431, modern]     # Aevium Past: city blocks, cars, signage
     - [14560, 17743, modern]     # Aevium Past: city blocks
+    - [14429, 14431, shadow]     # depthkit.py pure translucent black cast shadows
+    - [17093, 17095, shadow]
+    - [17101, 17103, shadow]
+    - [17109, 17111, shadow]
+    - [17207, 17207, shadow]
+    - [17397, 17397, shadow]
   53:
     - [1416, 1433, modern]       # Goldenleaf: Poke Center / Mart fronts
     - [1760, 1807, modern]       # Goldenleaf: train
     - [2304, 2359, modern]       # Goldenleaf: Poke Center / Mart
     - [11496, 14431, modern]     # Aevium Past: city blocks, cars, signage
     - [14560, 17743, modern]     # Aevium Past: city blocks
+    - [14429, 14431, shadow]     # depthkit.py pure translucent black cast shadows
+    - [17093, 17095, shadow]
+    - [17101, 17103, shadow]
+    - [17109, 17111, shadow]
+    - [17207, 17207, shadow]
+    - [17397, 17397, shadow]
   56:                            # map builder 10: PF Rejuv Shore (same sheet)
     - [1416, 1433, modern]       # Goldenleaf: Poke Center / Mart fronts
     - [1760, 1807, modern]       # Goldenleaf: train
     - [2304, 2359, modern]       # Goldenleaf: Poke Center / Mart
     - [11496, 14431, modern]     # Aevium Past: city blocks, cars, signage
     - [14560, 17743, modern]     # Aevium Past: city blocks
+    - [14429, 14431, shadow]     # depthkit.py pure translucent black cast shadows
+    - [17093, 17095, shadow]
+    - [17101, 17103, shadow]
+    - [17109, 17111, shadow]
+    - [17207, 17207, shadow]
+    - [17397, 17397, shadow]

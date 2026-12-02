@@ -179,6 +179,15 @@
 353	350	Lucent Gym - Puzzle Room 3
 354	350	Lucent Gym - Warden Arena
 355	347	Palace of Glass - Undercroft of Echoes
+360	0	Cragholm
+361	360	Cragholm Pokémon Center
+362	360	Cragholm Mart
+363	360	Cragholm - Lift Galleries
+370	360	Cragholm Gym - Lamp Room
+371	370	Cragholm Gym - Prism Gallery
+372	370	Cragholm Gym - Quarry
+373	370	Cragholm Gym - Warden Arena
+374	370	Cragholm Gym - Bastian's Seam
 520	0	The Ferrymen's Mile
 521	0	Windfall Row
 522	521	The Glassed Orchard

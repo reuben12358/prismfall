@@ -89,6 +89,7 @@ module PrismfallMaps
     232 => { :bgm => "Gym - Warden Hall", :bgs => "Drip - Nadir", :bgs_volume => 55 },   # Mirefen Gym - Puzzle Room 2
     233 => { :bgm => "Gym - Warden Hall", :bgs => "Drip - Nadir", :bgs_volume => 55 },   # Mirefen Gym - Warden Arena
     240 => { :bgm => "Town - Ashkaar", :bgs => "Lava - Ashkaar", :bgs_volume => 55 },   # Cindervault - Forge Terraces
+    241 => { :bgs => "" },   # Cindervault Pokémon Center
     243 => { :bgm => "Town - Ashkaar", :bgs => "Lava - Ashkaar", :bgs_volume => 55 },   # Cindervault - Caldera Gate
     244 => { :bgm => "Town - Ashkaar", :bgs => "" },   # Hearthguild Hall
     245 => { :bgm => "Town - Ashkaar", :bgs => "Lava - Ashkaar", :bgs_volume => 55 },   # Pyre Keep - Rampart
@@ -173,6 +174,15 @@ module PrismfallMaps
     353 => { :bgm => "Mood - Mystery", :bgs => "" },   # Lucent Gym - Puzzle Room 3
     354 => { :bgm => "Gym - Warden Hall", :bgs => "Glassfall Bleed", :bgs_volume => 30 },   # Lucent Gym - Warden Arena
     355 => { :bgm => "Dungeon - Ruins", :bgs => "Drip - Nadir", :bgs_volume => 55 },   # Palace of Glass - Undercroft of Echoes
+    360 => { :bgm => "Town - Ossaria", :bgs => "" },   # Cragholm
+    361 => { :bgs => "" },   # Cragholm Pokémon Center
+    362 => { :bgs => "" },   # Cragholm Mart
+    363 => { :bgm => "Cave - Deep", :bgs => "" },   # Cragholm - Lift Galleries
+    370 => { :bgm => "Gym", :bgs => "" },   # Cragholm Gym - Lamp Room
+    371 => { :bgm => "Gym", :bgs => "" },   # Cragholm Gym - Prism Gallery
+    372 => { :bgm => "Gym", :bgs => "" },   # Cragholm Gym - Quarry
+    373 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Cragholm Gym - Warden Arena
+    374 => { :bgm => "Mood - Mystery", :bgs => "" },   # Cragholm Gym - Bastian's Seam
     520 => { :bgm => "Route - Elowen", :bgs => "Saltmere Harbor", :bgs_volume => 60, :rain => true },   # The Ferrymen's Mile
     521 => { :bgm => "Route - Elowen", :bgs => "" },   # Windfall Row
     522 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 70, :rain => true },   # The Glassed Orchard

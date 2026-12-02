@@ -114,6 +114,7 @@ Weather = Rain,10
 #-------------------------------
 [141]   # Saltmere Pokémon Center
 Name = Saltmere Pokémon Center
+ShowArea = false
 HealingSpot = 140,54,25
 MapPosition = 0,6,18
 #-------------------------------
@@ -199,6 +200,7 @@ Weather = Rain,30
 #-------------------------------
 [161]   # Ebbmouth Pokémon Center
 Name = Ebbmouth Pokémon Center
+ShowArea = false
 HealingSpot = 160,7,21
 MapPosition = 0,3,7
 #-------------------------------
@@ -265,6 +267,7 @@ MapPosition = 0,16,16
 #-------------------------------
 [182]   # Lumen Pokémon Center
 Name = Lumen Pokémon Center
+ShowArea = false
 HealingSpot = 180,25,46
 MapPosition = 0,16,16
 #-------------------------------
@@ -497,6 +500,7 @@ BattleBack = cave1
 #-------------------------------
 [241]   # Cindervault Pokémon Center
 Name = Cindervault Pokémon Center
+ShowArea = false
 HealingSpot = 240,7,21
 MapPosition = 0,24,8
 #-------------------------------
@@ -649,6 +653,7 @@ BattleBack = field
 #-------------------------------
 [281]   # Verdance Pokémon Center
 Name = Verdance Pokémon Center
+ShowArea = false
 HealingSpot = 280,50,66
 MapPosition = 0,9,10
 #-------------------------------
@@ -1039,6 +1044,61 @@ BattleBack = indoor1
 Name = Palace of Glass - Undercroft of Echoes
 SnapEdges = true
 MapPosition = 0,28,16
+BattleBack = cave1
+#-------------------------------
+[360]   # Cragholm
+Name = Cragholm
+Outdoor = true
+ShowArea = true
+HealingSpot = 360,20,35
+MapPosition = 0,21,2
+BattleBack = rocky
+#-------------------------------
+[361]   # Cragholm Pokémon Center
+Name = Cragholm Pokémon Center
+ShowArea = false
+HealingSpot = 360,20,35
+MapPosition = 0,21,2
+#-------------------------------
+[362]   # Cragholm Mart
+Name = Cragholm Mart
+MapPosition = 0,21,2
+ShowArea = false
+#-------------------------------
+[363]   # Cragholm - Lift Galleries
+Name = Cragholm - Lift Galleries
+SnapEdges = true
+MapPosition = 0,21,2
+BattleBack = cave1
+#-------------------------------
+[370]   # Cragholm Gym - Lamp Room
+Name = Cragholm Gym - Lamp Room
+SnapEdges = true
+MapPosition = 0,21,2
+BattleBack = cave1
+#-------------------------------
+[371]   # Cragholm Gym - Prism Gallery
+Name = Cragholm Gym - Prism Gallery
+SnapEdges = true
+MapPosition = 0,21,2
+BattleBack = cave1
+#-------------------------------
+[372]   # Cragholm Gym - Quarry
+Name = Cragholm Gym - Quarry
+SnapEdges = true
+MapPosition = 0,21,2
+BattleBack = cave1
+#-------------------------------
+[373]   # Cragholm Gym - Warden Arena
+Name = Cragholm Gym - Warden Arena
+SnapEdges = true
+MapPosition = 0,21,2
+BattleBack = cave1
+#-------------------------------
+[374]   # Cragholm Gym - Bastian's Seam
+Name = Cragholm Gym - Bastian's Seam
+SnapEdges = true
+MapPosition = 0,21,2
 BattleBack = cave1
 #-------------------------------
 [520]   # The Ferrymen's Mile

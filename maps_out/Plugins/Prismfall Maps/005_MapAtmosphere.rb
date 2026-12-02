@@ -25,7 +25,7 @@ module PrismfallMaps
     132 => [-14, -8, -20, 15],   # Loomhouse Upper Lofts - Canopy Lofts
     134 => [-16, -10, -20, 15],   # Loomhouse Upper Lofts - Granny's Knot
     140 => [8, 4, -12, 0],   # Saltmere
-    141 => [8, 2, -6, 0],   # Saltmere Pokémon Center
+    141 => [6, 4, 6, 0],   # Saltmere Pokémon Center
     142 => [8, 2, -6, 0],   # Saltmere Mart
     143 => [4, 4, -4, 0],   # Saltmere Harbour Office
     144 => [6, 4, -8, 0],   # Saltwife's House
@@ -37,7 +37,7 @@ module PrismfallMaps
     168 => [8, 4, -8, 4],   # The Net Loft
     542 => [14, 6, -12, 0],   # The Brinewife's Rest
     160 => [-6, -4, 6, 18],   # Ebbmouth
-    161 => [-6, 0, 8, 4],   # Ebbmouth Pokémon Center
+    161 => [4, 2, -2, 0],   # Ebbmouth Pokémon Center
     162 => [-6, 0, 8, 4],   # Ebbmouth Mart
     163 => [-4, 0, 6, 4],   # Anglers' Guild
     164 => [-2, 0, 6, 4],   # Reyes House
@@ -51,7 +51,7 @@ module PrismfallMaps
     174 => [-6, -8, 4, 14],   # Tidelock Gym - Warden's Pool
     180 => [6, 4, 0, 0],   # Lumen City - The Concourse
     181 => [-24, -28, -8, 30],   # Lumen City - The Lowlight
-    182 => [-4, -2, 8, 2],   # Lumen Pokémon Center
+    182 => [2, 4, 8, 0],   # Lumen Pokémon Center
     183 => [-10, -8, 10, 6],   # Lumen Arcade 1F
     184 => [-4, -2, 8, 2],   # Lumen Arcade Dept. Store 2F
     185 => [4, 0, -4, 8],   # Meridian Spire - Lobby
@@ -70,7 +70,7 @@ module PrismfallMaps
     198 => [2, 0, -6, 10],   # Meridian Spire - Executive Gallery
     199 => [-18, -20, 10, 34],   # Meridian Spire - Dark Stone Core
     200 => [14, 6, -4, 4],   # Duneholt - Terrace Bazaar
-    201 => [10, 4, -6, 2],   # Duneholt Pokémon Center
+    201 => [12, 6, -8, 0],   # Duneholt Pokémon Center
     202 => [10, 4, -6, 2],   # Duneholt Mart
     203 => [16, 8, -4, 6],   # Duneholt - Sandgate
     204 => [10, 8, 2, 0],   # Duneholt - Aquifer Quarter
@@ -85,7 +85,7 @@ module PrismfallMaps
     213 => [24, 12, -12, 4],   # Duneholt Gym - Warden Arena
     214 => [6, 0, -8, 12],   # Duneholt - Sinkwells
     220 => [-14, -4, -6, 18],   # Mirefen
-    221 => [-6, -2, -2, 8],   # Mirefen Pokémon Center
+    221 => [-10, -8, 4, 2],   # Mirefen Pokémon Center
     222 => [-6, -2, -2, 8],   # Mirefen Mart
     223 => [-10, -2, -4, 12],   # Corvin Mott's Infirmary
     230 => [-12, 2, -8, 12],   # Mirefen Gym - Entrance
@@ -93,7 +93,7 @@ module PrismfallMaps
     232 => [-16, 4, -12, 16],   # Mirefen Gym - Puzzle Room 2
     233 => [-10, 6, -12, 12],   # Mirefen Gym - Warden Arena
     240 => [22, 2, -16, 10],   # Cindervault - Forge Terraces
-    241 => [12, 2, -10, 4],   # Cindervault Pokémon Center
+    241 => [12, 4, -8, 0],   # Cindervault Pokémon Center
     242 => [12, 2, -10, 4],   # Cindervault Mart
     243 => [20, 0, -18, 10],   # Cindervault - Caldera Gate
     244 => [16, 2, -16, 8],   # Hearthguild Hall
@@ -109,7 +109,7 @@ module PrismfallMaps
     254 => [-14, -18, -22, 18],   # Pyre Keep - Ancestor Crypts
     255 => [28, 2, -22, 12],   # Cindervault - Tap Chamber
     260 => [-10, -8, -4, 10],   # Ironreach
-    261 => [-4, -4, -2, 6],   # Ironreach Pokémon Center
+    261 => [4, 2, -2, 4],   # Ironreach Pokémon Center
     262 => [-4, -4, -2, 6],   # Ironreach Mart
     263 => [-6, -8, -4, 8],   # The Iron Pit
     270 => [-4, -6, -4, 6],   # Ironreach Gym - Entrance
@@ -118,7 +118,7 @@ module PrismfallMaps
     273 => [-6, -8, -4, 8],   # Ironreach Gym - Puzzle Room 3
     274 => [-6, -8, -4, 8],   # Ironreach Gym - Warden Arena
     280 => [-6, 10, -12, 0],   # Verdance - Market Terraces
-    281 => [6, 8, -6, 0],   # Verdance Pokémon Center
+    281 => [-2, 8, -4, 0],   # Verdance Pokémon Center
     282 => [6, 8, -6, 0],   # Verdance Mart
     283 => [-4, 10, -10, 0],   # Verdance - Glasshouse Ward
     284 => [-6, 10, -12, 0],   # Verdance - Kingsgate Barbican
@@ -135,7 +135,7 @@ module PrismfallMaps
     295 => [2, 8, -4, 0],   # Cathedral of the Evergreen
     296 => [-14, -4, -10, 12],   # Verdance - Rootward
     300 => [-10, -4, 14, 10],   # Rimeholt - Thane's Harbour
-    301 => [6, 2, -6, 0],   # Rimeholt Pokémon Center
+    301 => [12, 4, -10, 0],   # Rimeholt Pokémon Center
     302 => [6, 2, -6, 0],   # Rimeholt Mart
     303 => [-10, -4, 14, 12],   # Rimeholt - Icewall Gate
     304 => [-8, -2, 10, 10],   # Rimeholt - Sled Market
@@ -153,7 +153,7 @@ module PrismfallMaps
     316 => [-24, -8, 22, 14],   # Rimeholt Gym - Under-Ice Grotto
     318 => [-28, -12, 22, 18],   # Whalebone Keep - Ice Vault Depths
     320 => [-6, -4, 6, 8],   # Skyreach - Mast Ward
-    321 => [-2, -2, 2, 4],   # Skyreach Pokémon Center
+    321 => [2, 2, 10, 0],   # Skyreach Pokémon Center
     322 => [-2, -2, 2, 4],   # Skyreach Mart
     323 => [-10, -8, 2, 10],   # Skyreach - Lower Gantries
     324 => [-4, -2, 8, 8],   # Skyreach - Skybridge Ward
@@ -164,7 +164,7 @@ module PrismfallMaps
     332 => [-4, -4, 6, 6],   # Skyreach Gym - Puzzle Room 2
     333 => [-4, -4, 8, 8],   # Skyreach Gym - Warden Arena
     340 => [-6, -4, 8, 6],   # Lucent - Athenaeum Quarter
-    341 => [-4, -4, 6, 4],   # Lucent Pokémon Center
+    341 => [4, 4, 12, 0],   # Lucent Pokémon Center
     342 => [-4, -4, 6, 4],   # Lucent Mart
     343 => [-8, -6, 10, 8],   # Lucent - Tribunal Ward
     344 => [-6, -8, 6, 8],   # Lucent Athenaeum - Great Reading Hall
@@ -179,6 +179,15 @@ module PrismfallMaps
     353 => [-18, -14, 16, 18],   # Lucent Gym - Puzzle Room 3
     354 => [-14, -12, 22, 12],   # Lucent Gym - Warden Arena
     355 => [-24, -18, 16, 20],   # Palace of Glass - Undercroft of Echoes
+    360 => [8, -2, -10, 4],   # Cragholm
+    361 => [8, 2, -6, 0],   # Cragholm Pokémon Center
+    362 => [8, 2, -6, 0],   # Cragholm Mart
+    363 => [-12, -14, -8, 6],   # Cragholm - Lift Galleries
+    370 => [-10, -12, 6, 8],   # Cragholm Gym - Lamp Room
+    371 => [-12, -12, 10, 8],   # Cragholm Gym - Prism Gallery
+    372 => [-14, -12, 12, 8],   # Cragholm Gym - Quarry
+    373 => [-10, -14, 16, 10],   # Cragholm Gym - Warden Arena
+    374 => [-14, -14, 14, 12],   # Cragholm Gym - Bastian's Seam
     520 => [4, 4, -4, 0],   # The Ferrymen's Mile
     521 => [6, 4, -4, 0],   # Windfall Row
     522 => [-14, -18, 22, 46],   # The Glassed Orchard
@@ -219,7 +228,7 @@ module PrismfallMaps
     585 => [-18, -14, 8, 28],   # Sluiceworks Turbine Hall
     588 => [-18, -12, 22, 36],   # Ebb Hollow
     590 => [-4, -2, 8, 8],   # Brassfall
-    591 => [6, 2, -6, 0],   # Brassfall Pokémon Center
+    591 => [8, 3, -8, 0],   # Brassfall Pokémon Center
     592 => [-6, -2, 10, 12],   # The Icecutters' Haul
     593 => [4, 2, -2, 0],   # The Arc-Lamp Mile
     594 => [0, 2, -2, 0],   # Wallshadow Row
@@ -231,7 +240,7 @@ module PrismfallMaps
     606 => [16, 10, -8, 4],   # Temple of the Noon Sun
     608 => [-36, -44, 14, 52],   # The Lowlight (Shattered)
     610 => [16, 6, -10, 4],   # Copperdune
-    611 => [10, 4, -6, 2],   # Copperdune Pokémon Center
+    611 => [12, 6, -8, 0],   # Copperdune Pokémon Center
     612 => [6, 4, -2, 4],   # The Meridian Mainline
     613 => [24, 18, 4, 2],   # Sunbleach Flats
     620 => [18, 2, -12, 8],   # The Marrow Road
