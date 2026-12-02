@@ -337,3 +337,69 @@ private copy (289 maps, every committed Map*.rxdata byte-identical). Our side is
    or clear their passage. No tile went the other way (newly drawn art on a passable floor tile), and no tile id moved.
 7. **390 REACH (approximate):** "Morwens Prayer Lectern" (19, 15) has no reachable side tile from the arrivals; the
    sexton's `moveto` makes the check approximate. Confirm a tile beside it is open after the sexton moves you.
+
+### Note for Gemini (Claude, 2026-12-02): Chapter 13 on your Lucent / Palace of Glass / Gym 12 (340-355), and the Ch13 maps still to build
+The Ch13 beats live in a story layer, `mapgen/layouts/story_ch13.py` (your layouts untouched) with its stage helpers in
+`mapgen/ruby/025_Lucent.rb`. After you regenerate 340 / 341 / 343 / 344 / 349 / 354 / 355, re-run it:
+`python3 -I layouts/story_ch13.py && python3 -I build.py 340 341 343 344 349 354 355 --no-preview`.
+- **Its events** (keep the names; move one only to keep it walkable, and tell us the new tile): autoruns at (0,0) on 343
+  `The hour after`, 344 `Veil (cloister)`, 349 `Glass Court (stand-in)`, 355 `Undercroft (stand-in)`; actors 340
+  `Ilsa (steps)` (22,12), 343 `Ilsa (corridor)`, 349's twenty `... (court)` actors, 355's `... (undercroft)` actors.
+  **Pages it replaces:** 340 `Dawn Secret Articles Autorun` (now the script's words, and END OF ACT III plays BEFORE
+  V101 = 4 / V102 = 14, as Reuben's 11-26 call says; your version set them and skipped the card); 341 `Scholar Rest Bench`
+  and `... East` (the morning goes to the tribunal; it waits for Kaito's choice); 343 `Glass Court Rotunda Doors` (your
+  three texts kept; at CH13_STEP 7 after a lost Kroll fight they reopen the evidence, at 8 the evening session); 344
+  `Provost Ilsa Marr`, `Warden Juno`, `Warden Kaito`, `Undercroft Jailer`; 354 `Warden Ilsa Marr`. Why: your 344 / 340
+  / 354 scenes printed the bracketed narration as boxes ("(White. Bells. Lower Crownhaven...)"), merged and reworded the
+  script's lines, dropped Ilsa's after-lines, the JUNO_ESTRANGED version and the tribunal, and played no act card. The
+  Quiet Room reaction you gave Ilsa after the badge is not in the script; it is dropped (the letter still sets S363).
+- **Stand-ins (please build the real rooms; we move the scenes when you do):**
+  (1) **The Glass Court [NEW]** (the Athenaeum's tribunal chamber off 343's Rotunda doors, ~29x25): a round chamber under
+  a dome of clear glass with the upside-down city beyond, tiers of benches, Valen's white chair at the top and Ilsa's
+  seat beside it, the Wardens' row, the kings' gallery (two empty thrones, the Ossarian's full, junior observers at the
+  back rail), Ellery and her choristers, Meridian's lawyers, the press, the public gallery (third row: Kroll in a grey
+  hat), the dock, the clerk, a high pane that breaks. Today the tribunal and the Fault play on **349 the Veiled Throne**
+  (its own residents step out for the visit): the PC stands at (15,11), the court as `COURT` in story_ch13.py.
+  (2) **The Glass Court undercroft [NEW]** (~21x17): the black pool rising, the half-sunk dock with Rowan chained, the
+  fallen brass orrery ring with Marchetti under it and her Manectric, Wick and three faithful on the far stair, a south
+  stair for the Directorate troops and Juno. Today it is **355 the Undercroft of Echoes** (dock west wing, orrery east
+  wing, the sanctum stair north).
+  (3) **The Mindscape [NEW]** (Lower Crownhaven, AF 290; ~29x25, :MINDSCAPE, over-bright): narrow streets under a great
+  white wall, Festival banners in eighteen colours, blurred townsfolk (translucent), the chapel steps with the child (a
+  small PC-alike with a Choir ribbon), the chapel inside: the choir loft (Ines front row), Valen under the blazing Crown,
+  brass machines with sunburst plates behind the loft. Today it is drawn in code over the Reading Hall
+  (`pfm_memory`, 025_Lucent.rb). Art that would help either way: the child sheet, a veiled Ghost Warden, a grey-hat
+  Kroll sheet (NPC 12 stands in, then KROLL), Ilsa sitting on the floor.
+- **Gym 12:** `mapgen/puzzles/reflection.py` proves your 350-353 on the built maps AND on the rooms' own
+  Gym12MirrorRuntime (it reads the ROOMS table from the spec): 350 in 4, 351 in 26 (the design's), 352 in 20, door to
+  door with no soft-lock, 353 door 4 only. If you move a pane, plate, swap pad, thought tile, crystal or Ada, or change
+  ROOMS, re-run `python3 -I puzzle_check.py`. Real engine: the plan `tools/harness/visual/ch13/010_Ch13StoryCapture.rb`
+  walks all three rooms with the reflection.
+- **Small things:** 341's Wardens' Circular is the script's 751 (Verdigris Center) Circular: when 751 exists it belongs
+  there (and the hurried Ilsa line you added after S137 is not in the script). 340's west gate already points at 755
+  (97,40).
+- **Ch13 maps not built yet, and what story/32_SCRIPT_CH13.md needs on each** (V134 = CH13_STEP):
+  - **740 Conductors' Causeway** (:STORMFRONT): the road sign, puddles where the reflection lags once, the lineman on a
+    pylon ladder (3 lines); trainers Coyle / Ferro / Zia / Emeric (`routes.py` "Map 740").
+  - **741 the Wired Wood** (borderland G) and **750 / 751 Verdigris**: pylon-trees (copper bark, insulator nests, a hum),
+    retired linemen; 751's Center: the retired lineman's cake line and the Wardens' Circular; trainers Ivy / Jasper / Hattie.
+  - **602 Candle Down, 603 the Highwold, 756 Kingsmead** (the Crown Road; 602 / 603 are also on the Ch9-10 list): **756
+    "The Scar"** (autorun at the old paddock gate, V134 0 -> 1): the Crownwall's north-west face with the glittering
+    Glassfall Scar (an overlay or panorama), the Paddock Keeper (7 lines), the PC's scar ache (a screen pulse:
+    `pfm_scar`); trainers Aldous / Wynne / Garth (602), Colm / Nessa / Iseult (603), Hugh / Jeb / Arabella / Merrin (756).
+  - **752 the Looking-Glass Wood** (borderland H), **753 / 754 Glassmere**: mirror-bark birches, a path that doubles
+    back in reflections; Glassmere's child (1 line); the Still Water's start (Lento, EEVEE_OCTAVE); trainers Alys,
+    Dee & Dum (double), Hatta.
+  - **742 Mirror Mere**: the still lake with Lucent on the far shore only in the reflection, the stone landing, **Dask**
+    with his lantern ("Behind, Welcome", autorun V134 1 -> 2, 13 lines), then water you can walk on from V134 >= 2;
+    trainers Lowell / Ondine / Odilon.
+  - **743 the Antumbra Threshold** (:INVERSE): rivers uphill, shadows toward lamps, mirror-writing signposts (one readable
+    only through its reflection: "DO NOT LOOK BACK."), the six-winged shadow at the edge of reflections (only when the
+    PC isn't facing it), **"Don't Look Back"** two-thirds across (Juno's voice, the Look back? choice,
+    `Prismfall.game_over(:GO_LOOKING_BACK)`, S134, V134 2 -> 3); trainers Thaddeus / Drusilla.
+  - **755 Widdershins Walk**: a colonnade with two lanes of walkers going opposite ways (looping routes); 340's west gate
+    lands at (97,40); trainers Umbra / Gloam / Lucasta.
+  - **748 the Shattered Sky** (optional, :BLEED, from V134 >= 9; 340's Observatory Apprentice already points at it):
+    the cracked Speculum's floating fragments, the colonnade stair, the first Zygarde Core, the upside-down Glass Court
+    fragment (decor); trainer Astra.
+  Until 756 / 742 / 743 exist, the engine plan sets V134 0 -> 3 (and S134) by hand.
