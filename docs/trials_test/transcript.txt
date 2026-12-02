@@ -50,9 +50,12 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Ashkaar Soldier Rekk sent out Sizzlipede!
     |     >> sent out (foe): Sizzlipede Lv.19 [FLASHFIRE]
     |   Go! Machoke!
-    |     >> sent out (player): Machoke Lv.23 [GUTS]
+    |     >> sent out (player): Machoke Lv.23 [NOGUARD]
     | ## FIELD CHANGE: NONE -> COLOSSEUM
     |   The crowd roars as the fighters enter the pit!
+    |   The crowd chanted for Machoke!
+    |     (anim: StatUp)
+    |   Machoke's Attack rose!
     | 
     | --- Turn 1 ---
     |   [Machoke 76/76 | Sizzlipede 52/52]
@@ -72,9 +75,10 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     | 
     | --- Turn 2 ---
     |   [Machoke 76/76 | Carkol 63/63]
-    |   Machoke used Karate Chop!
+    |   Machoke used Low Sweep!
     |   The pit erupted as Machoke pressed the attack!
     |     HP Carkol (foe): 63 -> 0 / 63
+    |   A critical hit!
     |   It's super effective!
     |   The opposing Carkol fainted!
     |     xx fainted: Carkol (foe)
@@ -93,15 +97,17 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Ashkaar Soldier Vasha sent out Capsakid!
     |     >> sent out (foe): Capsakid Lv.19 [CHLOROPHYLL]
     |   Go! Machoke!
-    |     >> sent out (player): Machoke Lv.23 [GUTS]
+    |     >> sent out (player): Machoke Lv.23 [NOGUARD]
     | ## FIELD CHANGE: NONE -> COLOSSEUM
     |   The crowd roars as the fighters enter the pit!
+    |   The crowd chanted for Machoke!
+    |     (anim: StatUp)
+    |   Machoke's Attack rose!
     | 
     | --- Turn 1 ---
     |   [Machoke 76/76 | Capsakid 52/52]
-    |   Machoke used Karate Chop!
-    |   The pit erupted as Machoke pressed the attack!
-    |     HP Capsakid (foe): 52 -> 3 / 52
+    |   Machoke used Knock Off!
+    |     HP Capsakid (foe): 52 -> 4 / 52
     |   The opposing Capsakid used Growth!
     |     (anim: StatUp)
     |   The opposing Capsakid's Attack rose!
@@ -109,10 +115,9 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   (end of round)
     | 
     | --- Turn 2 ---
-    |   [Machoke 76/76 | Capsakid 3/52]
-    |   Machoke used Karate Chop!
-    |   The pit erupted as Machoke pressed the attack!
-    |     HP Capsakid (foe): 3 -> 0 / 52
+    |   [Machoke 76/76 | Capsakid 4/52]
+    |   Machoke used Knock Off!
+    |     HP Capsakid (foe): 4 -> 0 / 52
     |   The opposing Capsakid fainted!
     |     xx fainted: Capsakid (foe)
     |   The crowd went wild for Machoke!
@@ -126,10 +131,7 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     | 
     | --- Turn 3 ---
     |   [Machoke 76/76 | Houndour 52/52]
-    |   The opposing Houndour used Smog!
-    |   The opposing Houndour's attack missed!
-    |   Machoke used Low Sweep!
-    |   The pit erupted as Machoke pressed the attack!
+    |   Machoke used Rock Tomb!
     |     HP Houndour (foe): 52 -> 0 / 52
     |   It's super effective!
     |   The opposing Houndour fainted!
@@ -149,18 +151,21 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Ashkaar Officer Brakka sent out Salandit!
     |     >> sent out (foe): Salandit Lv.20 [CORROSION]
     |   Go! Machoke!
-    |     >> sent out (player): Machoke Lv.23 [GUTS]
+    |     >> sent out (player): Machoke Lv.23 [NOGUARD]
     | ## FIELD CHANGE: NONE -> COLOSSEUM
     |   The crowd roars as the fighters enter the pit!
+    |   The crowd chanted for Machoke!
+    |     (anim: StatUp)
+    |   Machoke's Attack rose!
     | 
     | --- Turn 1 ---
     |   [Machoke 76/76 | Salandit 54/54]
-    |   The opposing Salandit used Sweet Scent!
-    |     (anim: StatDown)
-    |   Machoke's evasiveness harshly fell!
-    |   Machoke used Rock Tomb!
+    |   The opposing Salandit used Ember!
+    |     HP Machoke (player): 76 -> 63 / 76
+    |   Machoke used Low Sweep!
+    |   The pit erupted as Machoke pressed the attack!
     |     HP Salandit (foe): 54 -> 0 / 54
-    |   It's super effective!
+    |   It's not very effective...
     |   The opposing Salandit fainted!
     |     xx fainted: Salandit (foe)
     |   The crowd went wild for Machoke!
@@ -173,9 +178,8 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |     >> sent out (foe): Numel Lv.20 [OBLIVIOUS]
     | 
     | --- Turn 2 ---
-    |   [Machoke 76/76 | Numel 59/59]
-    |   Machoke used Karate Chop!
-    |   The pit erupted as Machoke pressed the attack!
+    |   [Machoke 63/76 | Numel 59/59]
+    |   Machoke used Rock Tomb!
     |     HP Numel (foe): 59 -> 0 / 59
     |   The opposing Numel fainted!
     |     xx fainted: Numel (foe)
@@ -190,13 +194,17 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |     >> sent out (foe): Fletchinder Lv.21 [FLAMEBODY]
     | 
     | --- Turn 3 ---
-    |   [Machoke 76/76 | Fletchinder 62/62]
-    |   The opposing Fletchinder used Growl!
-    |     (anim: StatDown)
-    |   Machoke's Attack fell!
-    |   Machoke used Rock Tomb!
+    |   [Machoke 63/76 | Fletchinder 62/62]
+    |   The opposing Fletchinder used Ember!
+    |     HP Machoke (player): 63 -> 41 / 76
+    |   A critical hit!
+    |   Machoke used Low Sweep!
+    |   The pit erupted as Machoke pressed the attack!
     |     HP Fletchinder (foe): 62 -> 0 / 62
-    |   It's super effective!
+    |   It's not very effective...
+    |     [ability: Fletchinder (foe)'s Flame Body]
+    |     (anim: Burn)
+    |   Machoke was burned!
     |   The opposing Fletchinder fainted!
     |     xx fainted: Fletchinder (foe)
     |   The crowd went wild for Machoke!
@@ -214,13 +222,16 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   field: COLOSSEUM | weather: None | terrain: None
     |   Oh! A wild Cinderpaw appeared!
     |   Go! Machoke!
-    |     >> sent out (player): Machoke Lv.23 [GUTS]
+    |     >> sent out (player): Machoke Lv.23 [NOGUARD]
     | ## FIELD CHANGE: NONE -> COLOSSEUM
     |   The crowd roars as the fighters enter the pit!
     |   Cinderpaw shakes its ember mane. The barge deck shudders under its paws!
+    |   The crowd chanted for Machoke!
+    |     (anim: StatUp)
+    |   Machoke's Attack rose!
     | 
     | --- Turn 1 ---
-    |   [Machoke 76/76 | Cinderpaw 68/68]
+    |   [Machoke 41/76 BURN | Cinderpaw 68/68]
     |   The wild Cinderpaw used Work Up!
     |     (anim: StatUp)
     |   The wild Cinderpaw's Attack rose!
@@ -237,10 +248,13 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |     (anim: StatUp)
     |   The wild Cinderpaw's Special Attack rose!
     |   (end of round)
+    |     (anim: Burn)
+    |     HP Machoke (player): 41 -> 37 / 76
+    |   Machoke was hurt by its burn!
     | 
     | --- Turn 2 ---
-    |   [Machoke 76/76 | Cinderpaw 68/68]
-    |   Machoke used Karate Chop!
+    |   [Machoke 37/76 BURN | Cinderpaw 68/68]
+    |   Machoke used Low Sweep!
     |   The pit erupted as Machoke pressed the attack!
     |     HP Cinderpaw (foe): 68 -> 0 / 68
     |   It's super effective!
@@ -5464,6 +5478,36 @@ RESULT: player lost after 5 turn(s)
   QUEST COMPLETE: "The Harpoon Rite"
   You obtained a piece of Never-Melt Ice!
   You put the piece of Never-Melt Ice in your Bag's Items pocket.
+-- talk ALEXANDRA
+  NEW QUEST: "Crystal Sleep" Find the woman with the Latias in the Sinking Quarter.
+  Alexandra: Can you hear me? ...No. Not this one either.
+  Alexandra: You're the one who was on the platform. They say you ran when you were told to. That's rarer than it sounds.
+  Alexandra: My mother has been asleep in crystal for a long time. These people look like her. Halfway between here and somewhere else.
+  Alexandra: Three of them are still out on the ice, and it freezes again tonight. Help me get them to the towers' shelters.
+  QUEST LOG: "Crystal Sleep" Help Alexandra move three Fixed fishers to the tower shelters before the next freeze.
+-- talk FIXED_FISHER_1
+  Alexandra: Can you hear me? Take my friend's arm. That's it. One step, then another.
+-- talk FIXED_FISHER_1
+  The fisher sits very still, frost in the creases of their coat.
+-- talk FIXED_FISHER_2
+  Alexandra: Can you hear me? Take my friend's arm. That's it. One step, then another.
+-- talk FIXED_FISHER_3
+  Alexandra: Can you hear me? Take my friend's arm. That's it. One step, then another.
+  Alexandra: Three. And how many more in this city alone? ...Don't answer that.
+  QUEST LOG: "Crystal Sleep" Alexandra wants to know whether this world is worth waking up in.
+-- talk ALEXANDRA
+  Alexandra: Where I come from, I'm the one they call when a world needs deciding about.
+  Alexandra: Show me whether this one is worth waking up in.
+-- talk ALEXANDRA
+  Alexandra: Where I come from, I'm the one they call when a world needs deciding about.
+  Alexandra: Show me whether this one is worth waking up in.
+  Alexandra: It is. Or you are. That will do for now.
+  Alexandra: These are my mother's notes. Crystal stasis, from a doctor who didn't believe in giving up. Show them to your Mirefen Warden.
+  FIELD NOTES: "Alexandra thinks the Fixed can hear us. The sleepers may be dreaming."
+  Alexandra: My mother has been asleep in crystal for a long time. I'd like to know if yours wake up.
+  A new notch is cut in the Tally Mast, beside your name.
+  QUEST COMPLETE: "Crystal Sleep"
+  Your standing in The Tally rose to Shieldwall!
 -- talk ANJA_VAULT
   Anja: It came back. Not to the harbour. Here, under my brother's floor, in the meltwater.
   Anja: I hear it breathing at night. The whole Keep does. Nobody says so.

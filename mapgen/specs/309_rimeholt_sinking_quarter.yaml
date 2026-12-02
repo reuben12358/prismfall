@@ -118,6 +118,11 @@ events:
     cond:
       var: [CH11_STEP, 7]
     story: ch11
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: CAMEO_ALEXANDRA_DONE}
+    story: ch11
 - type: event
   name: Lower-Shelf Fisher
   at: [9, 25]
@@ -354,7 +359,7 @@ events:
     - move:
         who: player
         route:
-        - {script: 'moveto(21, 16)'}
+        - {script: 'moveto(21, 17)'}
         - turn_down
         wait: true
     - if: pf_flag(:JUNO_ESTRANGED)
@@ -364,7 +369,7 @@ events:
           route:
           - graphic: [ANJA, 0, 2, 0]
           - {opacity: 255}
-          - {script: 'moveto(20, 16)'}
+          - {script: 'moveto(20, 17)'}
           - turn_down
           wait: true
       else:
@@ -373,7 +378,7 @@ events:
           route:
           - graphic: [JUNO, 0, 2, 0]
           - {opacity: 255}
-          - {script: 'moveto(20, 16)'}
+          - {script: 'moveto(20, 17)'}
           - turn_down
           wait: true
     - {script: 'pfm_tone(-80, -72, -34, 50, 0)'}

@@ -384,7 +384,7 @@ LATTICE = [
     {'selfswitch': ['A', True]},
     # the platform shakes; back down to the harbour edge on 309 ("The Lake Breathes")
     S('pfm_fade_out(20)'),
-    {'transfer': {'map': 309, 'x': 21, 'y': 16, 'dir': 'down'}}]
+    {'transfer': {'map': 309, 'x': 21, 'y': 17, 'dir': 'down'}}]
 
 # --- the tower-four platform and Kyogre: once 309's sprint (the puzzle engineer's) has set pfm :ch11_sprint and walked
 # the player onto the platform. Kyogre's eye and the breathing are 309's (:CH11_RETHINK); this is the ladder and the boss.
@@ -704,8 +704,8 @@ THE_ICE_GOES = [
     {'transfer': {'map': 300, 'x': 28, 'y': 27, 'dir': 'right'}}]
 
 BREATHES = [
-    MV('player', to(21, 16, 'turn_down')),
-    IF(EST, [MV(COMPANION, show('ANJA', 2) + to(20, 16, 'turn_down'))], [MV(COMPANION, show('JUNO', 2) + to(20, 16, 'turn_down'))]),
+    MV('player', to(21, 17, 'turn_down')),
+    IF(EST, [MV(COMPANION, show('ANJA', 2) + to(20, 17, 'turn_down'))], [MV(COMPANION, show('JUNO', 2) + to(20, 17, 'turn_down'))]),
     S('pfm_tone(-80, -72, -34, 50, 0)'), S('pfm_fade_in(0)'), S('pfm_tone(-80, -72, -34, 50, 16)'),
     # the black line has stopped widening; for a moment everything is still; the bell has stopped
     {'wait': 60},
@@ -780,7 +780,7 @@ def events_309():
 def alexandra_pages(spec_events):
     e = next(e for e in spec_events if e.get('name') == 'Alexandra')
     own = {k: v for k, v in next(pg for pg in e['pages'] if pg.get('graphic')).items() if k not in ('story', 'cond')}
-    return [page([]), dict(copy.deepcopy(own), cond=V(7))]
+    return [page([]), dict(copy.deepcopy(own), cond=V(7)), page([], cond={'switch': 'CAMEO_ALEXANDRA_DONE'})]   # gone after Crystal Sleep
 
 
 # ============================================================================================ 314 Net Row: dawn (V132 6)

@@ -1214,7 +1214,7 @@ events:
         wait: false
     - selfswitch: [A, true]
     - {script: pfm_fade_out(20)}
-    - transfer: {map: 309, x: 21, y: 16, dir: down}
+    - transfer: {map: 309, x: 21, y: 17, dir: down}
     trigger: autorun
     move: fixed
     cond:
