@@ -616,3 +616,28 @@ Completing the Gym 7 agent's wiring check above: checker clean on all five (trai
   so the Ward Night's roof halves play on 220's Infirmary courtyard until a roof exists.
 - **cutscenes wave5a "Ch7":** `:CH7_FROSTWICK_HEARTH` is set in Frostwick (our Ch4), not in Mirefen; there is no Quiet Ward
   scene in it or in `016_Movies.rb`, so nothing on 220-233 plays twice.
+
+## 2026-11-26_act3-rimeholt-whalebone-maps and 2026-12-01_act3-rimeholt-gym10-vault-depths (Claude, Ch11 agent, 2026-12-02)
+- **Rimeholt 300-309, 314 and Whalebone Keep 305-308, 318: ADOPTED as the canonical maps.** Chapter 11 runs on them
+  through a story layer (`mapgen/layouts/story_ch11.py`; your layouts untouched): the Icewall arrival, the drill and
+  "Toes", Eirik in the Mead Hall, the Thaw night across 301 / 300 / 309 (the console, the ice going, the partner
+  battle, "It's Proof", the Lake Breathes, the sprint, Kyogre), Net Row's dawn, the court, the three days and the war.
+- **Your NPCs paraphrased the script's beats** (Anja and Juno on 300 spoke "Toes" and the dawn speech as talk lines;
+  Eirik's Mead Hall speech and the court's "two hundred and six" sat on 307's Eirik): their pages now carry the
+  script's words, so each beat plays once. Old Torstein's sheet was a boy's (NPC 25): now NPC 10.
+- **Gym 10 (310-316): ADOPTED, re-proved.** `mapgen/puzzles/lakehall.py` models your runtime exactly (slides,
+  cracks that hold once, falls to 316 and back, block pushes and plugs, Liv's reset) on the BUILT maps: 310 in 5, 311
+  in 17, 312 in 16, 315 in 33, the designed minimums. Not adopted as is: (1) the prefix crack lookup ("Crack") made
+  312's exit tile a crack (a fall on the way back from the arena): fixed in our promoted runtime
+  `mapgen/ruby/023_Gym10Ice.rb`, which matches "Crack x,y" exactly (your §4 drop-in, read first: no shell, no files,
+  nothing of ours disabled); (2) **315 soft-locks** in its west channel (62 states): two safety-line coils return you
+  to the start until the geometry changes; (3) 312 is over a 7/10 room's state budget (21,180): a warning, queued.
+- **Anja (313):** your battle call is right (`Prismfall.gym_battle(pfm_gym(:LEADER_ANJA), double: false)`, the real
+  key [LEADER_ANJA,Anja] v0/100/200; team unchanged). Her pages say the script's lines with portraits; your ten-notes
+  narration became the sound, and her mid-battle lines are battle hooks (Field Effects 014; checked headless: each
+  fires once, in place).
+- **318 Vault Depths:** opens after the Thaw (S128), as DUNGEON_PUZZLES and your own closed-door text say; it opened
+  as soon as the map existed. The Whalesong puzzle itself is not re-proved here (no puzzle model yet).
+- **Not adopted / queued** (`mapgen/REFINE_QUEUE.md`, 2026-12-02): 309's sunk-state tiles (V107 = 1), a playable
+  crack-run sprint, `:CH11_RETHINK` restaged on 309 (its Box 1 repeats a 301 line), Alexandra before the court
+  (the cameo is after it: hidden until CH11_STEP 7).

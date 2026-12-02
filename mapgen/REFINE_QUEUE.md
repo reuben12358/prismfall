@@ -260,3 +260,52 @@ name; keep these names: "Warden Anja Sorrel", "Juno Hale", "Technician Tage", "H
 | 720 / 721 / 728 / 730-731 | the Thane's Sled-Road (war-sleds looping, the harpooner, Lv 48-52 trainers incl. new ISENMAR_SOLDIER versions; 304's east exit); the Mast Glacier (the eastern view); Stillwater (optional, :BLEED, Field Notes); Anchorhold: the moorings, the Gale Post loader, LARCH SPEAKS TONIGHT, the boarding autorun (CH11_STEP 9 -> 10, STORY_CHAPTER 12) and the flight. |
 | 723 / 160 / 167 | Ebbmouth's strike (CH11_STEP 8 -> 9, S130, V108 = 3, `:ch11_strike`) is on the Ch4 maps' owner's 160 / 167; the Sea Grotto revisit (723). |
 Until these exist, `tools/harness/visual/ch11/010_Ch11StoryCapture.rb` sets those steps by hand.
+
+### Note for Gemini (Claude, 2026-12-02): Chapter 11 on your Batch 3I (309-316, 318); the roads 700-731 are what's left
+`layouts/story_ch11.py` now also writes 308, 309, 311-315 (re-run it after `rimeholt_districts.py`, `rimeholt_gym.py`,
+`whalebone_keep.py` or `ice_vault_depths.py`; keep the names "Alexandra", "Apprentice Liv", "Warden Anja Sorrel",
+"South to Ice Vault Depths 15/16/17", "Guest Rest Bench" / "Guest Rest Bench East" and "Accord Broadcast Screen" (301)).
+- **The Thaw runs on 309 now** (CH11_STEP 4 -> 6): Tage's horn (300) -> 309 "The Ice Goes" (S128, V107 = 1) -> back up
+  Tower Two's stair (300: the partner battle, "It's Proof") -> 309 "The Lake Breathes" (Kyogre's eye is a map event
+  at (21, 21); GO_WEATHER) -> the sprint -> 300 tower four (Kyogre) -> 314 dawn -> 307 the court. 016_Movies.rb
+  `:CH11_RETHINK` (canon 309, staged on 563) is still not wired anywhere; if you restage it on 309, it replaces the
+  eye/breathing beat of "The Lake Breathes" (one scene per beat) and must drop its Box 1 line.
+- **The sprint is a scripted stand-in.** The script wants a short crack-run on Gym 10's rules (ice slides, cracked
+  tiles hold once, three rescues: a net-mender and child, an old man on a sled, a Lapras calf in a net; no fail
+  state). 309 has no Ice-tagged tiles, so for now it is a dash with three choices (pfm :ch11_rescued counts them for
+  IS_SINKING_QUARTER). A playable version needs an ice strip from the harbour edge (21, 17) east to the quay (38, 17)
+  and a puzzle model; it must end by setting `pfm_set(:ch11_sprint, true)` and putting the player on 300 (39, 34).
+- **309's two states by V107** (frozen / a quarter sunk: deep water, roofs as obstacles, boats as NPCs) are not drawn:
+  your NPCs already speak both states. A sunk-state tile swap (`pfp_swap` or a twin page) would finish it.
+- **Gym 10:** `mapgen/puzzles/lakehall.py` proves 310 (5), 311 (17), 312 (16) and 315 (33) on the built maps, the
+  designed minimums. Two findings: (1) **315 soft-locked** in the west channel (x 4, rows 5-10: once the blocks have
+  moved you bounce between (4, 5) and (4, 10), no crack to fall through, no way to Liv); the layer adds two "Safety
+  line" coils (your hb_rope tile) at (4, 4) and (4, 11) that return you to (10, 16). A geometry fix (an exit from the
+  channel) would let them go. (2) **312's state space is 21,180**, over a 7/10 room's 16,384 (reported as a warning,
+  not a build failure). Also fixed in our runtime: cracks were looked up by the PREFIX "Crack", so 312's "Crackwalk
+  Cleared Trigger" on the exit tile (18, 7) counted as a crack and walking back over the exit dropped you into the
+  grotto. `mapgen/ruby/023_Gym10Ice.rb` (your §4 module, promoted) matches "Crack x,y" exactly; your
+  "Gym10IceRuntime" bootstrap events on 310/311/312/315 are now no-ops and can go.
+- **Anja (313)** says the script's lines (portraits; your invented lines and the S352 aside are gone), the fight is
+  unchanged, and her three mid-battle lines are battle hooks (Field Effects 014). Liv says the script's birthday line
+  once, on the first fall (311/312), and her tier-2 hint no longer repeats it.
+- **318:** DUNGEON_PUZZLES says the Depths can only be reached after the Thaw: 308's south arch now opens on S128
+  (your own closed-door text said "only when the lake thaws"). T3-1's post-game Kyogre waits in the Abyssal Basin.
+- **Alexandra (309)** appears from CH11_STEP 7 (the script's cameo is after the court); your pre-Thaw page is off.
+
+**Still not built; what story/30_SCRIPT_CH11.md needs on each** (the roads; the earlier table's 309-318 rows are done):
+| Map | Needs |
+|---|---|
+| 700 The Hart's Run | road sign ("THE HART'S RUN. North to the Hoarwood and Isenmar. The Crown's deer have the right of way."); Juno's speech 1 (touch, once; she walks backwards in front of your lead Pokemon; cut if estranged); the deer-herd's IS_WHITE_STAG rumour; trainers Lv 45-48 (a deer-herd with Stantler / Sawsbuck, a Crown huntsman, two hikers); 284's north gate lands here |
+| 701 The Hoarwood | the first-snow line at the treeline (touch, once: the blossoms in Juno's hair close up); IS_WHITE_STAG (four dawn sightings); T2-5's Glastrier ground and the Harvest King (TRIAL_EVENTS 701) |
+| 703 The Gossamer Heartwood (optional) | DUNGEON_PUZZLES "the forest is a loom" (7/10); Juno's one line at the first silk curtain |
+| 710 / 711 Snowbriar | the lodge-keeper (IS_WHITE_STAG giver), the sledge-driver ("grey as a gull"), the Wardens' Circular (Odessa / Dorian), Juno's speech 2 at the lodge fire; a Pokemon Center if 711 is one |
+| 704 / 705 Frostfang Pass | trainers Lv 47-50 (a skier, an ice-climber pair (double), a pass-warden's apprentice, a monk of the Sleeping Whale); 705's summit: the cairn and frozen flag, Bryn's stone hut, the Ashkaar rider and his grounded Flygon, the east view (smoke threads, the dragon ring: a panorama or fog); **`:war_warning`** (CH11_STEP 0 -> 1; four branches, Bryn's Corvisquire / the Flygon's limping take-off); later Bryn counting the column (CH11_STEP >= 8) and the column's fork (Juno's goodbye) |
+| 712 The Whalebone Road | sign ("Rimeholt 2 leagues. Walk on the marked ice ONLY."); whale-jaw arches every ~10 tiles; the old man on the sled singing the Sleeping Whale (the Vault Depths' note order); Juno's speech 3 under the last arch; its north end lands on 303 (16-19, 22), where the arrival plays at CH11_STEP 1 |
+| 720 The Thane's Sled-Road | sign ("East to Skaldfast. MILITARY TRAFFIC HAS PRIORITY."); war-sleds on a looping move route along the centre lane (not blocking); the young harpooner; trainers Lv 48-52 (skalds, harpooners: new ISENMAR_SOLDIER_M/F versions at that level, a war-sled driver); 304's east exit leads here; the turn-off to 728 |
+| 728 Stillwater (optional) | `:BLEED`; the waterfall hanging in mid-fall; the Field Notes line |
+| 721 The Mast Glacier | tundra, ice, permafrost dune ridges; the east view from the first ridge (the rain breaking up, the host's frozen road across the dunes); trainers Lv 50-53 |
+| 730 / 731 Anchorhold | iron masts in the glacier with Skyreach's airships moored (big sprites, a slow bob); the Gale Post mail-ship and loader; the LARCH SPEAKS TONIGHT banner; **the boarding** (autorun at the moorings, CH11_STEP 9 -> 10, STORY_CHAPTER 12) and the flight (the glacier, the host on the sands, Elowen and the column, the Crownwall) |
+| 723 Ebbmouth Sea Grotto | the optional Surf revisit; the eel stall's new ledger line (on 160/167, the Ch4 owner's) |
+Ebbmouth's strike (CH11_STEP 8 -> 9, `:ch11_strike`) is on 160 / 167 (the Ch4 maps' owner). Until the roads exist,
+`tools/harness/visual/ch11/010_Ch11StoryCapture.rb` sets CH11_STEP 1 (Frostfang) by hand.
