@@ -44,7 +44,7 @@ events:
     graphic: {sprite: NPC 27, dir: down}
     story: ch4
   - commands:
-    - if: pfm_get(:ch4_fleece_cross)
+    - if: pfm?(:ch4_fleece_cross)
       then: ['Ribbon-tier: Three women in grey tied a ribbon here two nights back.', 'Ribbon-tier: Grey ribbon. Nobody ties grey.', 'Ribbon-tier: One of them cut
           it off the spool with shears so sharp the end didn''t fray.', 'Ribbon-tier: You don''t see that outside Briarwick.']
       else: ['Ribbon-tier: Tie one for the road. The cross remembers who passed. The tax-man does too, but the cross is kinder.']

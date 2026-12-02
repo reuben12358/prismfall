@@ -80,6 +80,8 @@ def touch_strip(base, cells, pages):
             p = copy.deepcopy(p); p['trigger'] = 'touch'; p['through'] = True; ps.append(p)
         out.append(at(ev('%s %d' % (base, i + 1), *ps), x, y))
     return out
+# NOTE: an IF's script must return true / false. Essentials stores the result and runs `else` only when it is exactly
+# false, so a nil (pfm_get on an unset flag) skips BOTH branches. Use pfm?(:flag), never a bare pfm_get(:flag).
 def step_back(line):
     return [line, MV('player', ['dir_fix_on', 'backward', 'dir_fix_off'])]
 
@@ -105,7 +107,7 @@ def setpages_566():
                      page(SHEPHERD_BUILT, 'NPC 20', 'down', cond=CHAP(5, self='A'))],
         'The Fleece Cross': [page(FLEECE_BUILT + [S('pfm_set(:ch4_fleece_cross)')])],
         'Ribbon-tier': [page(RIBBON_BUILT, 'NPC 27', 'down'),
-                        page([IF('pfm_get(:ch4_fleece_cross)', RIBBON_CH4, RIBBON_BUILT)], 'NPC 27', 'down', cond=CHAP(4)),
+                        page([IF('pfm?(:ch4_fleece_cross)', RIBBON_CH4, RIBBON_BUILT)], 'NPC 27', 'down', cond=CHAP(4)),
                         page(RIBBON_BUILT, 'NPC 27', 'down', cond=CHAP(5))]}
 
 
@@ -333,7 +335,7 @@ K2_WIN = [
     # north toward Ebbmouth, fast, coat flapping
     MV('Kestrel K2', ['through_on', {'speed': 5}, 'up', 'up', 'up', {'opacity': 0}]),
     {'switch': ['CH4_K2_DONE', True]}, {'var': ['KESTREL_STAGE', 1]}, {'var': [STEP, 1]}]
-K2 = [IF('pfm_get(:ch4_k2_tried)', K2_RETRY, K2_INTRO),
+K2 = [IF('pfm?(:ch4_k2_tried)', K2_RETRY, K2_INTRO),
       IF('Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 2)', K2_WIN)]
 
 
@@ -644,8 +646,8 @@ NIGHT_SURGE = [
     IF(chose('ch4_teo', 'report'),
        [{'heal': True}, {'transfer': {'map': 161, 'x': 7, 'y': 8, 'dir': 'up'}}, {'wait': 10}, tone(0, 0, 0, 0, 40)],
        [{'transfer': {'map': 164, 'x': 6, 'y': 7, 'dir': 'up'}}, {'wait': 10}, tone(*DARK, dur=30)])]
-NIGHT = [IF('pfm_get(:ch4_night_double)', NIGHT_RETRY, NIGHT_OPEN + NIGHT_STOP + NIGHT_DOUBLE + [{'wait': 1}]),
-         IF('pfm_get(:ch4_night_double)', [
+NIGHT = [IF('pfm?(:ch4_night_double)', NIGHT_RETRY, NIGHT_OPEN + NIGHT_STOP + NIGHT_DOUBLE + [{'wait': 1}]),
+         IF('pfm?(:ch4_night_double)', [
              IF('!pfm_get(:ch4_night_teo_seen)', NIGHT_TEO + [S('pfm_set(:ch4_night_teo_seen)')],
                 [N('Masked Boy', "Get back! GET BACK—")]),
              S('setBattleRule("field", :WATER_SURFACE)'),
@@ -1040,7 +1042,7 @@ def setpages_170():
 
 
 def setpages_174():
-    gym = [IF('pfm_get(:ch4_gym3_tried)', MARISOL_RETRY + MARISOL_GYM[-1:], [S('pfm_set(:ch4_gym3_tried)')] + MARISOL_GYM)]
+    gym = [IF('pfm?(:ch4_gym3_tried)', MARISOL_RETRY + MARISOL_GYM[-1:], [S('pfm_set(:ch4_gym3_tried)')] + MARISOL_GYM)]
     return {'Marisol': [page(gym, 'MARISOL', 'down'),
                         page(["Marisol Reyes: Go on. The river's still running. For now."], 'MARISOL', 'down', cond={'self': 'A'})]}
 

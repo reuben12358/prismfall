@@ -23,7 +23,7 @@ events:
   at: [10, 8]
   pages:
   - commands:
-    - if: pfm_get(:ch4_gym3_tried)
+    - if: pfm?(:ch4_gym3_tried)
       then:
       - '\pf[MARISOL,happy,,Marisol]Marisol: Back in the water! That''s the spirit. That''s the ONLY spirit.'
       - &id001

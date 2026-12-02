@@ -1077,7 +1077,7 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - if: pfm_get(:ch4_night_double)
+    - if: pfm?(:ch4_night_double)
       then:
       - {script: pbBGMFade(1.0)}
       - {script: pfm_fade_out(16)}
@@ -1346,7 +1346,7 @@ events:
             wait: true
         - {script: 'pfm_vanish("Cowl with shears", 20)'}
       - {wait: 1}
-    - if: pfm_get(:ch4_night_double)
+    - if: pfm?(:ch4_night_double)
       then:
       - if: '!pfm_get(:ch4_night_teo_seen)'
         then:

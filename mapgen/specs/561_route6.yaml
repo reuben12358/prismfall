@@ -219,7 +219,7 @@ events:
     move: fixed
     through: true
   - commands:
-    - if: pfm_get(:ch4_k2_tried)
+    - if: pfm?(:ch4_k2_tried)
       then:
       - move:
           who: player
@@ -349,7 +349,7 @@ events:
     move: fixed
     through: true
   - commands:
-    - if: pfm_get(:ch4_k2_tried)
+    - if: pfm?(:ch4_k2_tried)
       then:
       - move:
           who: player
@@ -479,7 +479,7 @@ events:
     move: fixed
     through: true
   - commands:
-    - if: pfm_get(:ch4_k2_tried)
+    - if: pfm?(:ch4_k2_tried)
       then:
       - move:
           who: player
@@ -609,7 +609,7 @@ events:
     move: fixed
     through: true
   - commands:
-    - if: pfm_get(:ch4_k2_tried)
+    - if: pfm?(:ch4_k2_tried)
       then:
       - move:
           who: player
