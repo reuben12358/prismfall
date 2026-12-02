@@ -1173,7 +1173,7 @@ events:
   - graphic: {sprite: NPC 16, dir: down}
     commands:
     - "GALE POST DESK: \\"I've been invited to the Spire's gala. I am not going. There is nothing in that building I want to see again. — I.L.\\""
-    - {script: 'pfm_item(:KELPTEA, 1, "KELP TEA BAG") rescue nil'}
+    - {script: 'pfm_item(:KELPTEABAG, 1, "KELP TEA BAG") rescue nil'}
     - "Four. She's not even pretending these are a joke any more."
     - {selfswitch: [A, true]}
   - cond: {self: A}
@@ -1208,7 +1208,10 @@ def main(which=None):
     for k, fn in builders:
         if not sel or k in sel:
             fn(); done.append(k)
-    if not sel or '182' in sel or '183' in sel:
+    # 182 / 183 are no longer this script's: Gemini's grand_pcs_phase2a.py writes the Lumen Center (182) and
+    # wave8_story_craft.py the Arcade (183), and story_interlude1.py layers on 182. Writing these old templates would
+    # erase all three, so it happens only when asked for by name ("182" / "183"), never on a plain run.
+    if '182' in sel or '183' in sel:
         open(os.path.join(HERE, 'specs', '182_lumen_pc_arcade.yaml'), 'w').write(TEMPLATES)
         done += ['182', '183']
     print('wrote', ' '.join(done))

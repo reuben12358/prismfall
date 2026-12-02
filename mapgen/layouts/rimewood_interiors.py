@@ -3,8 +3,22 @@
 Run: python3 -I layouts/rimewood.py int  (or this file), then build.py 571-576."""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from interiorkit import Room, write, combine, HERE
+from interiorkit import Room, combine, HERE
+from interiorkit import write as _kit_write
 import story_early as SE
+
+
+def write(fname, specs, comment=''):
+    """interiorkit.write, except over a spec file another layout has since taken over (its first line no longer names
+    this script): Gemini's crafted interiors and Centers (wave15 / grand_pcs_phase2a) and the story layers on them would
+    be erased. Those files are skipped with a note."""
+    p = os.path.join(HERE, 'specs', fname)
+    if os.path.exists(p):
+        head = open(p, encoding='utf-8').readline()
+        if 'layouts/%s' % os.path.basename(__file__) not in head:
+            print('skipped specs/%s: another layout writes it now (%s)' % (fname, head.strip()[:100]))
+            return
+    _kit_write(fname, specs, comment)
 
 
 def H(i, name, **kw):
