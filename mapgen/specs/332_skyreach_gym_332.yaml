@@ -41,24 +41,30 @@ events:
   name: North Deck Return Chute
   at: [9, 5]
   pages:
-  - graphic: {tile: 25926}
-    trigger: touch
-    through: true
-    commands:
-    - {script: 'pbSEPlay("Anim/Wind1", 90, 108)
+  - commands:
+    - {script: 'spot = [[8, 17], [9, 17], [7, 17], [8, 18], [9, 18], [7, 18], [10, 17]].find { |x, y| !PrismfallPuzzles.blocked_by_event?(x, y) } || [8, 17]
 
-        pfp_ride(8, 17)'}
+        pbSEPlay("Anim/Wind1", 90, 108)
+
+        pfp_ride(*spot)'}
+    trigger: touch
+    move: fixed
+    graphic: {sprite: '', dir: down, tile: 25926}
+    story: ch12
 - type: event
   name: Ledge Return Chute
   at: [12, 11]
   pages:
-  - graphic: {tile: 25926}
-    trigger: touch
-    through: true
-    commands:
-    - {script: 'pbSEPlay("Anim/Wind1", 90, 108)
+  - commands:
+    - {script: 'spot = [[12, 14], [13, 14], [11, 14], [12, 15], [13, 15], [11, 15], [12, 16]].find { |x, y| !PrismfallPuzzles.blocked_by_event?(x, y) } || [12, 14]
 
-        pfp_ride(12, 14)'}
+        pbSEPlay("Anim/Wind1", 90, 108)
+
+        pfp_ride(*spot)'}
+    trigger: touch
+    move: fixed
+    graphic: {sprite: '', dir: down, tile: 25926}
+    story: ch12
 - type: event
   name: North Chute Shutter
   at: [10, 7]

@@ -36,7 +36,9 @@ V133 CH12_STEP (design/FLAGS.md) on the built maps:
 "No side content between V133 5 and 8": the sky-river guides' HM05 (323) and the archive's carousel / coffer (332)
 wait for V133 >= 8. Gemini's beats that spoiled later ones are re-staged: 332's Quarantine pigeonhole read Morwen's
 letter aloud before K5 (now: the bundle, Kit's warning, empty after K5); 326's placard and Kit told the drill before it
-happened; 324's Cloud-Gazer told the half-second reflection (Ch12's last beat). Night tint: V133 2 (the curfew) and 5-7
+happened; 324's Cloud-Gazer told the half-second reflection (Ch12's last beat). Gym 11 fix (mapgen/puzzles/galepost.py
+found it): 332's two return chutes now land on a free tile and are not Through (they could put the player inside a mail
+sack, and a sack pushed onto the ledge's chute sealed the ledge). Night tint: V133 2 (the curfew) and 5-7
 (after the gym: midnight, the raid); 3-4 is the next afternoon (15_COMEDY: "Flight Safety" in the afternoon).
 
 Mid-battle lines (Odessa's Mega Pidgeot and "Taxi", K5's Aegislash "Morwen") are PrismfallSpeech LINES / BARKS
@@ -585,6 +587,27 @@ ARCHIVE_SHUT = [S('pbSEPlay("Player bump", 70, 90)'),
                 'A card is wedged in the brass: "ARCHIVE SHUT TONIGHT. — O.G."']
 
 
+# The return chutes (Gemini's 'Ledge Return Chute' (12, 11) and 'North Deck Return Chute' (9, 5)) rode the player onto
+# their landing tile even with a mail sack on it (the player inside the sack, unable to move), and a sack could be
+# pushed onto the ledge's chute, sealing the ledge: two soft-locks mapgen/puzzles/galepost.py found on the built 332.
+# They now land on the first tile of a short list with no sack on it, and they are not Through (a sack can't go on
+# them; the player still steps on and rides). Keep these lists the same as LEDGE_LAND / NORTH_LAND in galepost.py.
+CHUTE_LANDINGS = {'Ledge Return Chute': [(12, 14), (13, 14), (11, 14), (12, 15), (13, 15), (11, 15), (12, 16)],
+                  'North Deck Return Chute': [(8, 17), (9, 17), (7, 17), (8, 18), (9, 18), (7, 18), (10, 17)]}
+
+
+def chute_pages(spec):
+    out = {}
+    for name, spots in CHUTE_LANDINGS.items():
+        e = next((e for e in spec['events'] if e.get('name') == name), None)
+        if e is None: raise SystemExit('story_ch12: no %r on 332' % name)
+        tile = (e['pages'][0].get('graphic') or {}).get('tile', 25926)
+        ride = ('spot = [%s].find { |x, y| !PrismfallPuzzles.blocked_by_event?(x, y) } || [%d, %d]\n'
+                'pbSEPlay("Anim/Wind1", 90, 108)\npfp_ride(*spot)' % (', '.join('[%d, %d]' % c for c in spots), spots[0][0], spots[0][1]))
+        out[name] = [page([S(ride)], tile=tile, trigger='touch')]
+    return out
+
+
 def events_332():
     return [at(ev('K5', page([]), page(K5, cond=V(7), trigger='autorun'), page([], cond=V(8))), 21, 3),
             at(ev(KESTREL, page([]), page([], 'KESTREL', 'right', cond=V(7)), page([], cond=V(8))), 25, 14),
@@ -690,6 +713,8 @@ def main():
         page(G11_FIGHT, 'ODESSA', 'down'), page(G11_AFTER, 'ODESSA', 'down', cond={'self': 'A'})], TAG)))
     print('map 332: %d events' % SL.patch(FILES[332], 332, events_332(), None, TAG))
     print('map 332: Quarantine (%d)' % SL.set_pages(FILES[332], 332, 'Quarantine Pigeonhole (Morwen)', [page(QUARANTINE)], TAG))
+    for name, pages in chute_pages(spec_of(332)).items():
+        print('map 332: %s (%d)' % (name, SL.set_pages(FILES[332], 332, name, pages, TAG)))
     edit(332, [gate_side_content('Dead-Letter Carousel'), gate_side_content('Archive Mastery Coffer')])
     print('map 332: the carousel and the coffer shut at V133 5-7')
     for mid, mapping in STAGE.items():

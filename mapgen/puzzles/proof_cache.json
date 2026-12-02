@@ -1,4 +1,13 @@
 {
+ "g11_332": {
+  "key": "0782959ddee6c455f8055ab7da0b9cb3",
+  "lines": [
+   "ok   g11_332 (Mail Chute, COMBINE: sacks ride the wind) [built map]: 138924 reachable states, shortest solution 22 moves: push 9,15 E > push 10,15 N > push 10,14 N > push 12,16 W > push 11,16 W > push 10,16 N > push 10,15 N > push 10,14 N > ride the North Chute > push 13,10 E > push 14,10 E > return chute 12,11 > vane N > push 10,15 W > push 9,15 W > push 8,15 W > push 10,16 E > push 11,16 E > push 12,16 E > push 13,16 E > vane N > ride the North Chute",
+   "  68540 pushes put a sack off the sorting floor (foyer / archive); after every one Kit or the valve is in reach",
+   "  rated 8/10: the route is in budget (22 of 28 moves); the state space is not (138924 states, budget 65536: an open Sokoban hub), reported, not failed"
+  ],
+  "ok": true
+ },
  "gym8_p271e": {
   "key": "c91d7f281b3523d2c07e80bcbb7c1cf2",
   "lines": [
