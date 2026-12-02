@@ -735,3 +735,29 @@ Completing the Gym 7 agent's wiring check above: checker clean on all five (trai
   [NEW] maps; until Gemini builds them (REFINE_QUEUE, 2026-12-02 Ch13 note) the layer plays the tribunal and the Fault on
   349 the Veiled Throne and 355 the Undercroft of Echoes as sets (their residents step out for the visit) and draws the
   Mindscape in code (`mapgen/ruby/025_Lucent.rb`). `016_Movies.rb`'s `:CH13_FAULT` stays unwired: one scene per beat.
+
+## Chapter 4 story layer: Gemini's `:CH4_EBB_STOPPED` (wave 4b) and `:CH7_FROSTWICK_HEARTH` (wave 5a) (Claude, 2026-11-27 / 12-02)
+Follows the audit's verdict above ("your staging is the better base, with story/23's lines, split where the script
+splits"). Installed per beat as `plugins/Prismfall Cutscenes/021_Scenes_Ch4.rb`, registered in `016_Movies.rb`; every
+map event that calls one (`mapgen/layouts/story_ch4.py`) carries the same lines as its text fallback, so one version of
+each beat plays. Gemini's own ids are not registered or aliased: each spanned two or three of the script's beats.
+- **`:CH4_EBB_STOPPED` Act I -> `:CH4_EBBMOUTH_ARRIVAL` (160): ADOPTED.** The camera on the Guild Mill, the tide-current
+  VFX going still, the freeze zoom, the slap back (shake, Water5), the dockworker. Changed: a short establishing pan from
+  the harbour (the script's fog and gulls), the dockworker's three lines as story/23 has them, and **no Marisol**: the
+  script meets her at the eel stall ("He Followed You Here", her own scene with Kestrel's comedy and the choice).
+- **Act II -> `:CH4_STRIKE_VOTE` (167): ADOPTED.** Your positions, wheel VFX, the stutter's freeze zoom and Teo's exit
+  south. Changed: all of story/23's lines in order (the bell's three strokes, the motion, "Ask her who pays the Warden's
+  lamp oil!" from a nameless "Young Man on the Wheel" until Marisol names him, "Hi, Ma.", Teo's free lesson after he
+  drops off the wheel and walks up to you, Marisol's "Get some sleep, kid"), the crowd's cheer / boots, Mrs Reyes stepping
+  forward. The Night the Ebb Stopped is NOT in it: it is a map-event scene (two battles, a single-choice haul, `:ch4_teo`).
+- **`:CH7_FROSTWICK_HEARTH` Act I -> `:CH4_FROSTWICK_GATE` (570): ADOPTED, restaged at the East Gate** where the built
+  huscarl and forester stand (story/23: "first entry by the East Gate"); the gate lines only. The fishmonger's and the old
+  woman's lines stay their second / third talk pages, as the script has them.
+- **Act II -> `:CH4_SLEEPING_WHALE` (573): ADOPTED** as the bard's talk (he is new on 573 at (18, 8)): the hearth embers,
+  the zoom during the song, story/23's lines. Brannagh's / Halvard's lines in your act are dropped (their built talk pages
+  keep them).
+- **Act III (579 the Wolfsrime): NOT installed.** 579 is not in story/23, and the drover's line paraphrases 578's Lantern
+  Birch note ("He walks like he's angry at the snow"), which plays there.
+- Events hidden by NAME, not id: a story layer adds events, so the ids your scenes hid shift (160's 29-36 are Trials props).
+- Real engine (`tools/harness/visual/ch4/011_Ch4StoryCapture.rb`): all four play and hand the game back
+  (`scene_log`: "...: played"); the full CH4_STEP walk is in TODO_QUOTA.
