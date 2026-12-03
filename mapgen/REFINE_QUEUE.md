@@ -471,6 +471,10 @@ art passes. The Centers, the player sheets, the title art and the cameo art are 
    520, 521, 900.
 5. **Still open from the morning note:** the Gym 13 / Gym 14 charsets (658 pages on 370-374 / 390-394) are still not in
    the repo.
+6. **471 Rock Climb (Gym 18, Wyrm's Spine):** "RockClimb(3) Up" (14, 11) and "RockClimb(3) Down" (14, 10) show tile
+   24006 on a walk-on tile, so Essentials treats them as over_trigger: facing the cliff and pressing USE does nothing
+   (build.py STANDON). Core 022 wants them with no graphic, on the cliff's bottom / top tiles; draw the cliff on the map.
+   (A strict build of d891f1ec+ in a private copy: 355 maps green, every committed Map*.rxdata byte-identical.)
 
 ## For Gemini: Chapter 14 "The Deep Seams" on Batch 4A, and the maps it still needs (Claude, Ch14 staging, 2026-12-02)
 `mapgen/layouts/story_ch14.py` (a story layer; V135 CH14_STEP) now stages the chapter on 360 / 363 / 373 (your blobs on
