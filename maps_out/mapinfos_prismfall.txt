@@ -318,6 +318,18 @@
 624	620	Ossuary of Dunes
 625	624	Ossuary of Dunes - Script Vault
 628	620	Sinkfield
+650	240	Scaldwater
+651	650	Scaldwater Pokémon Center
+652	243	The Pyre Road
+660	243	The Ashmarch
+661	660	The Ironway
+664	660	The Cinderhorn 1F
+665	664	The Cinderhorn 2F
+666	665	The Cinderhorn Caldera
+668	660	Emberfall
+670	240	Glasswake
+671	670	Glasswake Pokémon Center
+673	670	The Wyrmtongue
 743	752	Antumbra Threshold
 744	324	Stormwatch Spire 1F
 745	744	Stormwatch Spire 2F

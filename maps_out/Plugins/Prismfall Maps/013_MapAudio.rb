@@ -313,6 +313,18 @@ module PrismfallMaps
     624 => { :bgm => "Dungeon - Ruins", :bgs => "Drip - Nadir", :bgs_volume => 40 },   # Ossuary of Dunes
     625 => { :bgm => "Dungeon - Ruins", :bgs => "Drip - Nadir", :bgs_volume => 35 },   # Ossuary of Dunes - Script Vault
     628 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 70 },   # Sinkfield
+    650 => { :bgm => "Town - Ashkaar", :bgs => "" },   # Scaldwater
+    651 => { :bgs => "" },   # Scaldwater Pokémon Center
+    652 => { :bgm => "Route - Ashkaar", :bgs => "" },   # The Pyre Road
+    660 => { :bgm => "Route - Ashkaar", :bgs => "" },   # The Ashmarch
+    661 => { :bgm => "Route - Ashkaar", :bgs => "" },   # The Ironway
+    664 => { :bgm => "Dungeon - The Cinderhorn", :bgs => "Lava - Ashkaar", :bgs_volume => 45, :rain => true },   # The Cinderhorn 1F
+    665 => { :bgm => "Dungeon - The Cinderhorn", :bgs => "Lava - Ashkaar", :bgs_volume => 50, :rain => true },   # The Cinderhorn 2F
+    666 => { :bgm => "Dungeon - The Cinderhorn", :bgs => "Lava - Ashkaar", :bgs_volume => 55, :rain => true },   # The Cinderhorn Caldera
+    668 => { :bgm => "Radio - Lullaby", :bgs => "" },   # Emberfall
+    670 => { :bgm => "Town - Ashkaar", :bgs => "" },   # Glasswake
+    671 => { :bgs => "" },   # Glasswake Pokémon Center
+    673 => { :bgm => "Route - Ashkaar", :bgs => "" },   # The Wyrmtongue
     754 => { :bgs => "" },   # Glassmere Pokémon Center
     771 => { :bgs => "" },   # Vigil Pokémon Center
     808 => { :bgs => "" },   # The Hush

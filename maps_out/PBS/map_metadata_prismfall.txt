@@ -1927,6 +1927,97 @@ ShowArea = true
 BattleBack = desert
 MapPosition = 0,18,3
 #-------------------------------
+[650]   # Scaldwater
+Name = Scaldwater
+ShowArea = true
+Outdoor = true
+HealingSpot = 650,24,16
+MapPosition = 0,23,9
+BattleBack = field
+#-------------------------------
+[651]   # Scaldwater Pokémon Center
+Name = Scaldwater Pokémon Center
+ShowArea = false
+HealingSpot = 650,24,16
+MapPosition = 0,23,9
+#-------------------------------
+[652]   # The Pyre Road
+Name = The Pyre Road
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,24,9
+BattleBack = volcano
+#-------------------------------
+[660]   # The Ashmarch
+Name = The Ashmarch
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,23,7
+BattleBack = volcano
+#-------------------------------
+[661]   # The Ironway
+Name = The Ironway
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,21,7
+BattleBack = rocky
+#-------------------------------
+[664]   # The Cinderhorn 1F
+Name = The Cinderhorn 1F
+ShowArea = true
+Outdoor = false
+Bicycle = true
+MapPosition = 0,25,10
+BattleBack = volcano
+#-------------------------------
+[665]   # The Cinderhorn 2F
+Name = The Cinderhorn 2F
+ShowArea = true
+Outdoor = false
+Bicycle = true
+MapPosition = 0,25,10
+BattleBack = volcano
+#-------------------------------
+[666]   # The Cinderhorn Caldera
+Name = The Cinderhorn Caldera
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,25,10
+BattleBack = volcano
+#-------------------------------
+[668]   # Emberfall
+Name = Emberfall
+ShowArea = true
+Outdoor = true
+MapPosition = 0,25,7
+BattleBack = volcano
+#-------------------------------
+[670]   # Glasswake
+Name = Glasswake
+ShowArea = true
+Outdoor = true
+HealingSpot = 670,22,16
+MapPosition = 0,23,4
+BattleBack = volcano
+#-------------------------------
+[671]   # Glasswake Pokémon Center
+Name = Glasswake Pokémon Center
+ShowArea = false
+HealingSpot = 670,22,16
+MapPosition = 0,23,4
+#-------------------------------
+[673]   # The Wyrmtongue
+Name = The Wyrmtongue
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,24,3
+BattleBack = volcano
+#-------------------------------
 [743]   # Antumbra Threshold
 Name = Antumbra Threshold
 ShowArea = true
