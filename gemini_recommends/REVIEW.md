@@ -835,3 +835,19 @@ each beat plays. Gemini's own ids are not registered or aliased: each spanned tw
 - **Not adopted:** a Zekrom sprite standing on the Tempest Altar at all times (09 #23 keeps the Wyrm unseen until Ch16;
   it shows from S160 POSTGAME now), and Larch / Odessa on the roof before midnight (CH12_STEP 5 only; 324's lift is shut
   until then).
+
+### UI reskin waves 1-11 and the Trainer Card kit (1e62e0ff .. ea3e5987, 0fe69c02; no proposal folder) — **art only; fits without code, three sheets wrong** (Claude, audit agent, 2026-12-03)
+- 384 PNGs under graphics/UI, graphics/EBDX/Pictures/UI and the windowskins: every one replaces a stock file of the
+  same name, and all but five are the same size, so no plugin changes. The Trainer Card kit is the layout Core 001
+  already expects (`icon_badges_18` 288x64, `icon_badge_slot` 32x32); the six `Town Map/player_PLAYER_{A..F}` pins are
+  new names Essentials looks up by trainer type (A and B show today).
+- **Wrong sizes (queued for Gemini):** `UI/statuses.png` 44x112 and `UI/Battle/icon_statuses.png` 44x96 are two rows
+  short for this project (the Generation 9 pack adds Drowsy and Frostbite, so FAINTED / Pokerus / bad poison sit two
+  rows lower: a fainted Pokemon shows no icon in the party menu); `EBDX moveSelButtons.png` is 2 px short (Fairy row).
+  `Trainer Card/bg` 32x32 against 8x8 is a tiled plane, fine.
+
+### PLAYER_C-F, where it stands on 2026-12-03 — **art only; not selectable in the game**
+- Nothing changed in code since the round-2 note above: no `[PLAYER_C..F]` trainer types, no player metadata 3-6, Core
+  026 has looks 1 and 2, and the intro on 109 offers "Style A" / "Style B". The art suite is complete and matches A / B
+  in every size. The wiring list in the round-2 note stands; it is one change across PBS, Core 026, Cutscenes 014 /
+  017, EBDX Bridge 010 and `story_early.py`, plus Reuben's word on a six-way choice in the intro.
