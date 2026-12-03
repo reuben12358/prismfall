@@ -2022,6 +2022,14 @@ Bicycle = false
 MapPosition = 0,22,13
 BattleBack = cave1
 #-------------------------------
+[648]   # The Weeping Fen
+Name = The Weeping Fen
+ShowArea = true
+Outdoor = true
+Bicycle = false
+MapPosition = 0,19,12
+BattleBack = marsh
+#-------------------------------
 [650]   # Scaldwater
 Name = Scaldwater
 ShowArea = true
@@ -2044,6 +2052,14 @@ Bicycle = true
 MapPosition = 0,24,9
 BattleBack = volcano
 #-------------------------------
+[658]   # Lantern Isle
+Name = Lantern Isle
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,22,11
+BattleBack = beach
+#-------------------------------
 [660]   # The Ashmarch
 Name = The Ashmarch
 ShowArea = true
@@ -2059,6 +2075,22 @@ Outdoor = true
 Bicycle = true
 MapPosition = 0,21,7
 BattleBack = rocky
+#-------------------------------
+[662]   # The Cinderglass Barrens
+Name = The Cinderglass Barrens
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,24,6
+BattleBack = volcanic
+#-------------------------------
+[663]   # The Petrified Ashwood
+Name = The Petrified Ashwood
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,24,5
+BattleBack = volcanic
 #-------------------------------
 [664]   # The Cinderhorn 1F
 Name = The Cinderhorn 1F
@@ -2105,6 +2137,14 @@ ShowArea = false
 HealingSpot = 670,22,16
 MapPosition = 0,23,4
 #-------------------------------
+[672]   # The Long Drop
+Name = The Long Drop
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,16,12
+BattleBack = rocky
+#-------------------------------
 [673]   # The Wyrmtongue
 Name = The Wyrmtongue
 ShowArea = true
@@ -2112,6 +2152,275 @@ Outdoor = true
 Bicycle = true
 MapPosition = 0,24,3
 BattleBack = volcano
+#-------------------------------
+[680]   # The Rootdeep
+Name = The Rootdeep
+ShowArea = true
+Outdoor = false
+Bicycle = true
+MapPosition = 0,14,13
+BattleBack = cave1
+#-------------------------------
+[681]   # Prism Falls
+Name = Prism Falls
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,11,11
+BattleBack = forest
+#-------------------------------
+[682]   # The Royal Chase
+Name = The Royal Chase
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,8,11
+BattleBack = forest
+#-------------------------------
+[684]   # Grudgestone Quarry
+Name = Grudgestone Quarry
+ShowArea = true
+Outdoor = false
+Bicycle = false
+MapPosition = 0,15,14
+BattleBack = cave1
+#-------------------------------
+[685]   # Grudgestone Quarry B1F
+Name = Grudgestone Quarry B1F
+ShowArea = true
+Outdoor = false
+Bicycle = false
+MapPosition = 0,15,14
+BattleBack = cave1
+#-------------------------------
+[688]   # Echo Coliseum
+Name = Echo Coliseum
+ShowArea = true
+Outdoor = true
+Bicycle = false
+MapPosition = 0,17,14
+BattleBack = rocky
+#-------------------------------
+[690]   # Lanternroot
+Name = Lanternroot
+ShowArea = true
+Outdoor = true
+Bicycle = true
+HealingSpot = 690,22,16
+MapPosition = 0,12,12
+BattleBack = forest
+#-------------------------------
+[691]   # Lanternroot Pokémon Center
+Name = Lanternroot Pokémon Center
+ShowArea = false
+HealingSpot = 690,22,16
+MapPosition = 0,12,12
+#-------------------------------
+[692]   # The Tailings
+Name = The Tailings
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,15,13
+BattleBack = rocky
+#-------------------------------
+[693]   # The Briarway
+Name = The Briarway
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,10,11
+BattleBack = forest
+#-------------------------------
+[698]   # Hollow Sanctuary
+Name = Hollow Sanctuary
+ShowArea = true
+Outdoor = true
+Bicycle = false
+MapPosition = 0,10,13
+BattleBack = forest
+#-------------------------------
+[699]   # Meridian Black Site
+Name = Meridian Black Site
+ShowArea = true
+Outdoor = false
+Bicycle = false
+MapPosition = 0,13,14
+BattleBack = indoor3
+#-------------------------------
+[700]   # The Hart's Run
+Name = The Hart's Run
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,8,9
+BattleBack = field
+#-------------------------------
+[701]   # The Hoarwood
+Name = The Hoarwood
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,6,9
+BattleBack = snow
+#-------------------------------
+[703]   # Gossamer Heartwood
+Name = Gossamer Heartwood
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,12,13
+BattleBack = forest
+#-------------------------------
+[704]   # Frostfang Pass
+Name = Frostfang Pass
+ShowArea = true
+Outdoor = false
+Bicycle = true
+MapPosition = 0,5,5
+BattleBack = cave2
+#-------------------------------
+[705]   # Frostfang Pass 2F
+Name = Frostfang Pass 2F
+ShowArea = true
+Outdoor = false
+Bicycle = true
+MapPosition = 0,5,5
+BattleBack = snow
+#-------------------------------
+[708]   # The Bride Grove
+Name = The Bride Grove
+ShowArea = true
+Outdoor = true
+Bicycle = false
+MapPosition = 0,8,10
+BattleBack = forest
+#-------------------------------
+[710]   # Snowbriar
+Name = Snowbriar
+ShowArea = true
+Outdoor = true
+Bicycle = true
+HealingSpot = 710,26,17
+MapPosition = 0,5,8
+BattleBack = snow
+#-------------------------------
+[711]   # Snowbriar Pokémon Center
+Name = Snowbriar Pokémon Center
+ShowArea = false
+HealingSpot = 710,26,17
+MapPosition = 0,5,8
+#-------------------------------
+[712]   # The Whalebone Road
+Name = The Whalebone Road
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,4,4
+BattleBack = snow
+#-------------------------------
+[720]   # The Thane's Sled-Road
+Name = The Thane's Sled-Road
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,4,1
+BattleBack = snow
+#-------------------------------
+[721]   # The Mast Glacier
+Name = The Mast Glacier
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,6,2
+BattleBack = snow
+#-------------------------------
+[723]   # Ebbmouth Sea Grotto
+Name = Ebbmouth Sea Grotto
+ShowArea = true
+Outdoor = false
+Bicycle = true
+MapPosition = 0,2,6
+BattleBack = cave
+#-------------------------------
+[724]   # Cloudstair - Lower
+Name = Cloudstair - Lower
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,19,15
+BattleBack = mountain
+#-------------------------------
+[725]   # Cloudstair - Inner
+Name = Cloudstair - Inner
+ShowArea = true
+Outdoor = false
+Bicycle = true
+MapPosition = 0,19,15
+BattleBack = cave
+#-------------------------------
+[726]   # Cloudstair - Summit
+Name = Cloudstair - Summit
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,19,15
+BattleBack = mountain
+#-------------------------------
+[728]   # Stillwater
+Name = Stillwater
+ShowArea = true
+Outdoor = true
+Bicycle = false
+MapPosition = 0,2,3
+BattleBack = snow
+#-------------------------------
+[730]   # Anchorhold
+Name = Anchorhold
+ShowArea = true
+Outdoor = true
+Bicycle = true
+HealingSpot = 730,18,35
+MapPosition = 0,8,3
+BattleBack = snow
+#-------------------------------
+[731]   # Anchorhold Pokémon Center
+Name = Anchorhold Pokémon Center
+ShowArea = false
+HealingSpot = 730,18,35
+MapPosition = 0,8,3
+#-------------------------------
+[732]   # The Tetherline
+Name = The Tetherline
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,18,15
+BattleBack = city
+#-------------------------------
+[740]   # Conductors' Causeway
+Name = Conductors' Causeway
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,18,13
+BattleBack = city
+#-------------------------------
+[741]   # The Wired Wood
+Name = The Wired Wood
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,18,12
+BattleBack = forest
+#-------------------------------
+[742]   # Mirror Mere
+Name = Mirror Mere
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,10,6
+BattleBack = water
 #-------------------------------
 [743]   # Antumbra Threshold
 Name = Antumbra Threshold
@@ -2149,6 +2458,21 @@ Outdoor = true
 MapPosition = 0,18,14
 BattleBack = city
 #-------------------------------
+[750]   # Verdigris
+Name = Verdigris
+ShowArea = true
+Outdoor = true
+Bicycle = true
+HealingSpot = 750,26,17
+MapPosition = 0,17,11
+BattleBack = city
+#-------------------------------
+[751]   # Verdigris Pokémon Center
+Name = Verdigris Pokémon Center
+ShowArea = false
+HealingSpot = 750,26,17
+MapPosition = 0,17,11
+#-------------------------------
 [752]   # The Looking-Glass Wood
 Name = The Looking-Glass Wood
 ShowArea = true
@@ -2170,6 +2494,54 @@ ShowArea = false
 HealingSpot = 753,27,16
 MapPosition = 0,11,6
 #-------------------------------
+[755]   # Widdershins Walk
+Name = Widdershins Walk
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,26,16
+BattleBack = city
+#-------------------------------
+[756]   # Kingsmead
+Name = Kingsmead
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,12,7
+BattleBack = field
+#-------------------------------
+[760]   # The Obsidian Barrows
+Name = The Obsidian Barrows
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,20,4
+BattleBack = rocky
+#-------------------------------
+[761]   # Spinefall Gorge
+Name = Spinefall Gorge
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,22,4
+BattleBack = rocky
+#-------------------------------
+[764]   # Geode Hollow
+Name = Geode Hollow
+ShowArea = true
+Outdoor = false
+Bicycle = false
+MapPosition = 0,22,5
+BattleBack = cave1
+#-------------------------------
+[765]   # Geode Hollow B1F
+Name = Geode Hollow B1F
+ShowArea = true
+Outdoor = false
+Bicycle = false
+MapPosition = 0,22,5
+BattleBack = cave1
+#-------------------------------
 [768]   # The Dreaming Quarter
 Name = The Dreaming Quarter
 ShowArea = true
@@ -2190,6 +2562,94 @@ Name = Vigil Pokémon Center
 ShowArea = false
 HealingSpot = 770,22,16
 MapPosition = 0,20,3
+#-------------------------------
+[772]   # Yesterday's Road
+Name = Yesterday's Road
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,28,17
+BattleBack = city
+#-------------------------------
+[773]   # The Vertebrae
+Name = The Vertebrae
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,21,3
+BattleBack = rocky
+#-------------------------------
+[780]   # The Jawbone Ridge
+Name = The Jawbone Ridge
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,20,2
+BattleBack = rocky
+#-------------------------------
+[781]   # Hindmoor
+Name = Hindmoor
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,25,17
+BattleBack = city
+#-------------------------------
+[783]   # Duneholt Undersands
+Name = Duneholt Undersands
+ShowArea = true
+Outdoor = false
+Bicycle = false
+MapPosition = 0,17,2
+BattleBack = cave1
+#-------------------------------
+[784]   # Darkglass Mine
+Name = Darkglass Mine
+ShowArea = true
+Outdoor = false
+Bicycle = false
+MapPosition = 0,19,2
+BattleBack = cave1
+#-------------------------------
+[785]   # Darkglass Mine B1F
+Name = Darkglass Mine B1F
+ShowArea = true
+Outdoor = false
+Bicycle = false
+MapPosition = 0,19,2
+BattleBack = cave1
+#-------------------------------
+[788]   # Stonesleep
+Name = Stonesleep
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,18,2
+BattleBack = rocky
+#-------------------------------
+[790]   # Downflame Road
+Name = Downflame Road
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,26,18
+BattleBack = city
+#-------------------------------
+[800]   # The Noonless Road
+Name = The Noonless Road
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,28,18
+BattleBack = city
+#-------------------------------
+[801]   # The Slag Mesa
+Name = The Slag Mesa
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,21,14
+BattleBack = rocky
 #-------------------------------
 [804]   # Barrow of the Wardens
 Name = Barrow of the Wardens
@@ -2217,6 +2677,22 @@ ShowArea = true
 Outdoor = true
 MapPosition = 0,26,19
 BattleBack = forest
+#-------------------------------
+[810]   # The Dry Tide
+Name = The Dry Tide
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,15,3
+BattleBack = sand
+#-------------------------------
+[811]   # The Smokestack Parade
+Name = The Smokestack Parade
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,20,14
+BattleBack = city
 #-------------------------------
 [820]   # The Hanging Stair
 Name = The Hanging Stair
@@ -2287,6 +2763,46 @@ SnapEdges = true
 MapPosition = 0,14,10
 BattleBack = indoor3
 #-------------------------------
+[840]   # The Blindwater
+Name = The Blindwater
+ShowArea = true
+Outdoor = false
+Bicycle = true
+MapPosition = 0,18,18
+BattleBack = cave
+#-------------------------------
+[841]   # The Gloamwood Verge
+Name = The Gloamwood Verge
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,21,17
+BattleBack = forest
+#-------------------------------
+[844]   # Lightless Deep
+Name = Lightless Deep
+ShowArea = true
+Outdoor = false
+Bicycle = false
+MapPosition = 0,20,17
+BattleBack = cave
+#-------------------------------
+[845]   # Lightless Deep B1F
+Name = Lightless Deep B1F
+ShowArea = true
+Outdoor = false
+Bicycle = false
+MapPosition = 0,20,17
+BattleBack = cave
+#-------------------------------
+[848]   # The Inverted Ward
+Name = The Inverted Ward
+ShowArea = true
+Outdoor = false
+Bicycle = false
+MapPosition = 0,18,17
+BattleBack = indoorc
+#-------------------------------
 [850]   # Mothwell
 Name = Mothwell
 ShowArea = true
@@ -2300,6 +2816,15 @@ Name = Mothwell Pokémon Center
 ShowArea = false
 HealingSpot = 850,26,16
 MapPosition = 0,21,18
+#-------------------------------
+[852]   # The Throat
+Name = The Throat
+ShowArea = true
+Outdoor = false
+Bicycle = true
+DarkMap = false
+MapPosition = 0,17,18
+BattleBack = cave
 #-------------------------------
 [860]   # The Gloamwood
 Name = The Gloamwood

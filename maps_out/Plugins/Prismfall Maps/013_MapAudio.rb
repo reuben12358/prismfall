@@ -325,23 +325,89 @@ module PrismfallMaps
     641 => { :bgm => "Route - Borderlands", :bgs => "" },   # Lake Sallow
     644 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 55, :rain => true },   # Miasma Caverns
     645 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 55, :rain => true },   # Miasma Caverns B1F
+    648 => { :bgm => "Bleed - Fen", :bgs => "Drip - Nadir", :bgs_volume => 55, :rain => true },   # The Weeping Fen
     650 => { :bgm => "Town - Ashkaar", :bgs => "" },   # Scaldwater
     651 => { :bgs => "" },   # Scaldwater Pokémon Center
     652 => { :bgm => "Route - Ashkaar", :bgs => "" },   # The Pyre Road
+    658 => { :bgm => "Route - Shore", :bgs => "Waves - Saltmere", :bgs_volume => 45, :rain => true },   # Lantern Isle
     660 => { :bgm => "Route - Ashkaar", :bgs => "" },   # The Ashmarch
     661 => { :bgm => "Route - Ashkaar", :bgs => "" },   # The Ironway
+    662 => { :bgm => "Route - Ashkaar", :bgs => "Wind - Isenmar", :bgs_volume => 50, :rain => true },   # The Cinderglass Barrens
+    663 => { :bgm => "Route - Ashkaar", :bgs => "Wind - Isenmar", :bgs_volume => 45, :rain => true },   # The Petrified Ashwood
     664 => { :bgm => "Dungeon - The Cinderhorn", :bgs => "Lava - Ashkaar", :bgs_volume => 45, :rain => true },   # The Cinderhorn 1F
     665 => { :bgm => "Dungeon - The Cinderhorn", :bgs => "Lava - Ashkaar", :bgs_volume => 50, :rain => true },   # The Cinderhorn 2F
     666 => { :bgm => "Dungeon - The Cinderhorn", :bgs => "Lava - Ashkaar", :bgs_volume => 55, :rain => true },   # The Cinderhorn Caldera
     668 => { :bgm => "Radio - Lullaby", :bgs => "" },   # Emberfall
     670 => { :bgm => "Town - Ashkaar", :bgs => "" },   # Glasswake
     671 => { :bgs => "" },   # Glasswake Pokémon Center
+    672 => { :bgm => "Route - Nadir", :bgs => "Drip - Nadir", :bgs_volume => 50, :rain => true },   # The Long Drop
     673 => { :bgm => "Route - Ashkaar", :bgs => "" },   # The Wyrmtongue
+    680 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 55, :rain => true },   # The Rootdeep
+    681 => { :bgm => "Route - Elowen", :bgs => "Waterfall", :bgs_volume => 80, :rain => true },   # Prism Falls
+    682 => { :bgm => "Route - Elowen", :bgs => "" },   # The Royal Chase
+    684 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 55, :rain => true },   # Grudgestone Quarry
+    685 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 55, :rain => true },   # Grudgestone Quarry B1F
+    688 => { :bgm => "Bleed - Fen", :bgs => "Wind - Isenmar", :bgs_volume => 45, :rain => true },   # Echo Coliseum
+    690 => { :bgm => "Town - Elowen", :bgs => "" },   # Lanternroot
+    691 => { :bgs => "" },   # Lanternroot Pokémon Center
+    692 => { :bgm => "Route - Nadir", :bgs => "Wind - Isenmar", :bgs_volume => 45, :rain => true },   # The Tailings
+    693 => { :bgm => "Route - Elowen", :bgs => "" },   # The Briarway
+    698 => { :bgm => "Town - Elowen", :bgs => "" },   # Hollow Sanctuary
+    699 => { :bgm => "Dungeon - Factory", :bgs => "Hum - Meridian", :bgs_volume => 80, :rain => true },   # Meridian Black Site
+    700 => { :bgm => "Route - Elowen", :bgs => "" },   # The Hart's Run
+    701 => { :bgm => "Route - Isenmar", :bgs => "Wind - Cold", :bgs_volume => 80, :rain => true },   # The Hoarwood
+    703 => { :bgm => "Route - Elowen", :bgs => "" },   # Gossamer Heartwood
+    704 => { :bgm => "Dungeon - Ice", :bgs => "Wind - Cold", :bgs_volume => 80, :rain => true },   # Frostfang Pass
+    705 => { :bgm => "Dungeon - Ice", :bgs => "Wind - Cold", :bgs_volume => 80, :rain => true },   # Frostfang Pass 2F
+    708 => { :bgm => "Bleed - Grove", :bgs => "Gossamer Deepwood", :bgs_volume => 45, :rain => true },   # The Bride Grove
+    710 => { :bgm => "Town - Isenmar", :bgs => "" },   # Snowbriar
+    711 => { :bgs => "" },   # Snowbriar Pokémon Center
+    712 => { :bgm => "Route - Isenmar", :bgs => "Wind - Cold", :bgs_volume => 55, :rain => true },   # The Whalebone Road
+    720 => { :bgm => "Route - Isenmar", :bgs => "Wind - Cold", :bgs_volume => 55, :rain => true },   # The Thane's Sled-Road
+    721 => { :bgm => "Route - Isenmar", :bgs => "Wind - Cold", :bgs_volume => 60, :rain => true },   # The Mast Glacier
+    723 => { :bgm => "Dungeon - Cave", :bgs => "Waterfall", :bgs_volume => 50, :rain => true },   # Ebbmouth Sea Grotto
+    724 => { :bgm => "Route - Zenith", :bgs => "Wind - Cold", :bgs_volume => 60, :rain => true },   # Cloudstair - Lower
+    725 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 50, :rain => true },   # Cloudstair - Inner
+    726 => { :bgm => "Route - Zenith", :bgs => "Wind - Cold", :bgs_volume => 65, :rain => true },   # Cloudstair - Summit
+    728 => { :bgm => "Bleed - Fen", :bgs => "Wind - Cold", :bgs_volume => 35, :rain => true },   # Stillwater
+    730 => { :bgm => "Town - Isenmar", :bgs => "Wind - Cold", :bgs_volume => 45, :rain => true },   # Anchorhold
+    731 => { :bgs => "" },   # Anchorhold Pokémon Center
+    732 => { :bgm => "Route - Zenith", :bgs => "Wind - Cold", :bgs_volume => 65, :rain => true },   # The Tetherline
+    740 => { :bgm => "Route - Zenith", :bgs => "Wind - Cold", :bgs_volume => 55, :rain => true },   # Conductors' Causeway
+    741 => { :bgm => "Route - Zenith", :bgs => "Forest", :bgs_volume => 40, :rain => true },   # The Wired Wood
+    742 => { :bgm => "Route - Antumbra", :bgs => "Water - Calm", :bgs_volume => 35, :rain => true },   # Mirror Mere
+    750 => { :bgm => "Town - Elowen", :bgs => "" },   # Verdigris
+    751 => { :bgs => "" },   # Verdigris Pokémon Center
     754 => { :bgs => "" },   # Glassmere Pokémon Center
+    755 => { :bgm => "Route - Antumbra", :bgs => "Wind - Cold", :bgs_volume => 45, :rain => true },   # Widdershins Walk
+    756 => { :bgm => "Route - Elowen", :bgs => "" },   # Kingsmead
+    760 => { :bgm => "Route - Antumbra", :bgs => "Wind - Isenmar", :bgs_volume => 55, :rain => true },   # The Obsidian Barrows
+    761 => { :bgm => "Route - Ossaria", :bgs => "Waterfall", :bgs_volume => 55, :rain => true },   # Spinefall Gorge
+    764 => { :bgm => "Dungeon - Cave", :bgs => "Cave - Drip", :bgs_volume => 55, :rain => true },   # Geode Hollow
+    765 => { :bgm => "Dungeon - Cave", :bgs => "Cave - Drip", :bgs_volume => 60, :rain => true },   # Geode Hollow B1F
     771 => { :bgs => "" },   # Vigil Pokémon Center
+    772 => { :bgm => "Route - Antumbra", :bgs => "Wind - Cold", :bgs_volume => 45, :rain => true },   # Yesterday's Road
+    773 => { :bgm => "Route - Ossaria", :bgs => "Wind - Dry", :bgs_volume => 50, :rain => true },   # The Vertebrae
+    780 => { :bgm => "Route - Ossaria", :bgs => "Wind - Dry", :bgs_volume => 55, :rain => true },   # The Jawbone Ridge
+    781 => { :bgm => "Route - Antumbra", :bgs => "Wind - Cold", :bgs_volume => 55, :rain => true },   # Hindmoor
+    783 => { :bgm => "Dungeon - Ruins", :bgs => "Cave - Rumble", :bgs_volume => 55, :rain => true },   # Duneholt Undersands
+    784 => { :bgm => "Dungeon - Cave", :bgs => "Cave - Drip", :bgs_volume => 55, :rain => true },   # Darkglass Mine
+    785 => { :bgm => "Dungeon - Cave", :bgs => "Cave - Drip", :bgs_volume => 55, :rain => true },   # Darkglass Mine B1F
+    788 => { :bgm => "Bleed - Quiet", :bgs => "Bleed - Hum", :bgs_volume => 50, :rain => true },   # Stonesleep
+    790 => { :bgm => "Route - Antumbra", :bgs => "Wind - Cold", :bgs_volume => 45, :rain => true },   # Downflame Road
+    800 => { :bgm => "Route - Antumbra", :bgs => "Wind - Cold", :bgs_volume => 50, :rain => true },   # The Noonless Road
+    801 => { :bgm => "Route - Zenith", :bgs => "Wind - Dry", :bgs_volume => 55, :rain => true },   # The Slag Mesa
     808 => { :bgs => "" },   # The Hush
+    810 => { :bgm => "Route - Ossaria", :bgs => "Wind - Dry", :bgs_volume => 55, :rain => true },   # The Dry Tide
+    811 => { :bgm => "Route - Zenith", :bgs => "Wind - Dry", :bgs_volume => 45, :rain => true },   # The Smokestack Parade
     831 => { :bgs => "" },   # Midstair Pokémon Center
+    840 => { :bgm => "Route - Nadir", :bgs => "Drip - Nadir", :bgs_volume => 55, :rain => true },   # The Blindwater
+    841 => { :bgm => "Natural Park", :bgs => "Wind - Cold", :bgs_volume => 30, :rain => true },   # The Gloamwood Verge
+    844 => { :bgm => "Cave", :bgs => "Drip - Nadir", :bgs_volume => 45, :rain => true },   # Lightless Deep
+    845 => { :bgm => "Cave", :bgs => "Drip - Nadir", :bgs_volume => 45, :rain => true },   # Lightless Deep B1F
+    848 => { :bgm => "Radio - Lullaby", :bgs => "Wind - Cold", :bgs_volume => 35, :rain => true },   # The Inverted Ward
     851 => { :bgs => "" },   # Mothwell Pokémon Center
+    852 => { :bgm => "Route - Nadir", :bgs => "Drip - Nadir", :bgs_volume => 55, :rain => true },   # The Throat
     860 => { :bgm => "Natural Park", :bgs => "" },   # The Gloamwood
     861 => { :bgm => "Route 3", :bgs => "" },   # The Thornwar Marches
     864 => { :bgm => "Cave", :bgs => "" },   # Wyrmscar Rift

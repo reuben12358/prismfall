@@ -330,33 +330,93 @@
 641	650	Lake Sallow
 644	640	Miasma Caverns
 645	644	Miasma Caverns B1F
+648	220	The Weeping Fen
 650	240	Scaldwater
 651	650	Scaldwater Pokémon Center
 652	243	The Pyre Road
+658	641	Lantern Isle
 660	243	The Ashmarch
 661	660	The Ironway
+662	670	The Cinderglass Barrens
+663	662	The Petrified Ashwood
 664	660	The Cinderhorn 1F
 665	664	The Cinderhorn 2F
 666	665	The Cinderhorn Caldera
 668	660	Emberfall
 670	240	Glasswake
 671	670	Glasswake Pokémon Center
+672	260	The Long Drop
 673	670	The Wyrmtongue
+680	690	The Rootdeep
+681	690	Prism Falls
+682	693	The Royal Chase
+684	692	Grudgestone Quarry
+685	684	Grudgestone Quarry B1F
+688	692	Echo Coliseum
+690	680	Lanternroot
+691	690	Lanternroot Pokémon Center
+692	260	The Tailings
+693	280	The Briarway
+698	685	Hollow Sanctuary
+699	680	Meridian Black Site
+700	280	The Hart's Run
+701	710	The Hoarwood
+703	525	Gossamer Heartwood
+704	701	Frostfang Pass
+705	704	Frostfang Pass 2F
+708	294	The Bride Grove
+710	701	Snowbriar
+711	710	Snowbriar Pokémon Center
+712	303	The Whalebone Road
+720	304	The Thane's Sled-Road
+721	720	The Mast Glacier
+723	160	Ebbmouth Sea Grotto
+724	732	Cloudstair - Lower
+725	724	Cloudstair - Inner
+726	320	Cloudstair - Summit
+728	720	Stillwater
+730	721	Anchorhold
+731	730	Anchorhold Pokémon Center
+732	323	The Tetherline
+740	324	Conductors' Causeway
+741	750	The Wired Wood
+742	753	Mirror Mere
 743	752	Antumbra Threshold
 744	324	Stormwatch Spire 1F
 745	744	Stormwatch Spire 2F
 746	745	Stormwatch Spire Roof
 748	340	The Shattered Sky
+750	741	Verdigris
+751	750	Verdigris Pokémon Center
 752	753	The Looking-Glass Wood
 753	752	Glassmere
 754	753	Glassmere Pokémon Center
+755	340	Widdershins Walk
+756	594	Kingsmead
+760	770	The Obsidian Barrows
+761	360	Spinefall Gorge
+764	761	Geode Hollow
+765	764	Geode Hollow B1F
 768	360	The Dreaming Quarter
 770	360	Vigil
 771	770	Vigil Pokémon Center
+772	770	Yesterday's Road
+773	360	The Vertebrae
+780	360	The Jawbone Ridge
+781	770	Hindmoor
+783	204	Duneholt Undersands
+784	360	Darkglass Mine
+785	784	Darkglass Mine B1F
+788	360	Stonesleep
+790	380	Downflame Road
+800	380	The Noonless Road
+801	400	The Slag Mesa
 804	380	Barrow of the Wardens
 805	804	Barrow Sanctum
 806	805	Giratina's Reverse Depths
 808	806	The Hush
+810	200	The Dry Tide
+811	400	The Smokestack Parade
 820	832	The Hanging Stair
 821	820	The Drownings
 822	821	Under the Drownings
@@ -368,8 +428,14 @@
 831	830	Midstair Pokémon Center
 832	400	The Brink
 838	821	Accord Archive
+840	850	The Blindwater
+841	440	The Gloamwood Verge
+844	840	Lightless Deep
+845	844	Lightless Deep B1F
+848	840	The Inverted Ward
 850	440	Mothwell
 851	850	Mothwell Pokémon Center
+852	420	The Throat
 860	0	The Gloamwood
 861	0	The Thornwar Marches
 864	0	Wyrmscar Rift

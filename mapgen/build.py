@@ -301,6 +301,13 @@ def page_cond(c):
     if not c:
         return None
     var = [flag(c['var'][0], 'variables'), c['var'][1]] if c.get('var') else None
+    sw = c.get('switch')
+    if isinstance(sw, (list, tuple)):
+        # `switch: [a, b]` means BOTH switches (Gemini's 725 wind-shutters). Written through as a list, the page's
+        # switch1_id was an Array and $game_switches[[861, 862]] raised on entering the map.
+        if len(sw) > 2 or (len(sw) == 2 and c.get('switch2') is not None):
+            raise ValueError('page condition: an RMXP page has two switch slots, got %r + switch2 %r' % (sw, c.get('switch2')))
+        c = dict(c, switch=sw[0] if sw else None, switch2=sw[1] if len(sw) == 2 else c.get('switch2'))
     sw1 = flag(c['switch'], 'switches') if c.get('switch') is not None else None
     sw2 = flag(c['switch2'], 'switches') if c.get('switch2') is not None else None
     return G.condition(switch1=sw1, switch2=sw2, var=var, self_sw=c.get('self'))
