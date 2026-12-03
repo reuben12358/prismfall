@@ -139,6 +139,13 @@ def read_flags():
             by_id[(k, int(i))].append((name, 'flags.yaml')); by_name[kind][name] = int(i)
     md = os.path.join(ROOT, 'design', 'FLAGS.md')
     for line in open(md, encoding='utf-8'):
+        r = re.match(r'\|\s*([SV])(\d+)\s*[\u2013-]\s*[SV]?(\d+)\s*\|\s*([^|]*)\|', line)   # a range row: | S271–S278 | PG_T1_* |
+        if r:
+            cell = r.group(4).strip()
+            if cell.strip('()').lower() != 'reserved':
+                for i in range(int(r.group(2)), int(r.group(3)) + 1):
+                    by_id[(r.group(1), i)].append((cell[:40] or 'range row', 'FLAGS.md'))
+            continue
         m = re.match(r'\|\s*([SV])(\d+)\s*\|\s*([^|]*)\|', line)
         if not m: continue
         kind = 'switches' if m.group(1) == 'S' else 'variables'
@@ -183,6 +190,12 @@ def registries(plugins, maps_plugins):
         R['talk'].update(re.findall(r'^\s*:([A-Z][A-Z0-9_]*)\s*=>\s*\{\s*(?::board|:rows)', t, re.M))
         R['quest'].update(re.findall(r'\.quest\(\s*:([A-Z][A-Z0-9_]*)', t))
         R['eventmon'].update(re.findall(r'(?:\b[a-z_]+|EventMons)\.(?:register|call)\(\s*:([A-Z][A-Z0-9_]*)\s*,\s*\{', t))
+        # table-driven registrations: rows `[:PG_X, :SPECIES, lv, ...]` fed to a register lambda, and interpolated ids
+        # `legend.call(:"PG_ROAM_#{sp}", ...)` over rows `[:SPECIES, lv, ...]` in the same file
+        if re.search(r'\b[a-z_]+\.call\(\s*(?:id|:")', t):
+            R['eventmon'].update(re.findall(r'\[:([A-Z][A-Z0-9_]*),\s*:[A-Z][A-Z0-9_]*,\s*\d+\s*,', t))
+            for prefix in re.findall(r'\.call\(\s*:"([A-Z][A-Z0-9_]*)#\{\w+\}"', t):
+                R['eventmon'].update(prefix + sp for sp in re.findall(r'^\s*\[?\[:([A-Z][A-Z0-9_]*),\s*\d+\s*,', t, re.M))
     tc = read(os.path.join(trials, '001_Trials_Config.rb'))
     R['trial'] = set(re.findall(r'^\s{6}:([A-Z][A-Z0-9_]*)\s*=>\s*\{', block(tc, 'TRIALS'), re.M))
     R['boss'] = set()
@@ -191,6 +204,18 @@ def registries(plugins, maps_plugins):
     mv = read(os.path.join(plugins, 'Prismfall Cutscenes', '016_Movies.rb'))
     sc = block(mv, 'SCENES') + block(mv, 'CUTSCENE_SCENES')
     R['scene'] = set(re.findall(r'^\s*:([A-Z][A-Z0-9_]*)\s*=>', sc, re.M)) | set(re.findall(r':([A-Z][A-Z0-9_]*)', ' '.join(re.findall(r':aliases\s*=>\s*\[([^\]]*)\]', sc))))
+    for f, t in text.items():      # other files add to the registries: CUTSCENE_SCENES.merge!({ :HJ_RINGS => proc { ... } }) (019)
+        i = t.find('SCENES.merge!(')
+        while i >= 0:
+            j, depth = t.find('{', i), 0
+            for k in range(j, len(t)):
+                if t[k] == '{': depth += 1
+                elif t[k] == '}':
+                    depth -= 1
+                    if depth == 0: break
+            R['scene'].update(re.findall(r'^\s*:([A-Z][A-Z0-9_]*)\s*=>\s*(?:proc|lambda|->)', t[j:k + 1], re.M))
+            i = t.find('SCENES.merge!(', k)
+        R['scene'].update(re.findall(r'SCENES\[:([A-Z][A-Z0-9_]*)\]\s*=', t))
     return R
 
 

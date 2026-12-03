@@ -78,6 +78,15 @@ variables:
   COGS_LETTERS_MASK: 477  # Cogsworth (cogsworth_town.py) 400: ZE_LETTERS_DOWN commuters bitmask (bits 0..4 = 31)
   COGS_SORT_C: 478    # 403 Strade Works sorting line Diverter C (0 off / 1 on; target 1)
   COGS_SORT_DONE: 479 # 403 sorting line dispatched (1 = crate delivered to the Metagrossite chute)
+  # Gemini's afternoon push 2026-12-02 (registered by the audit from each layout's own constants / docstring)
+  G18_TIDE: 390       # Gym 18 Wyrmrest (wyrmrest_gym.py, 470-474): 0 low tide (crust walkable) / 1 high tide
+  G18_PAN_A: 391      # weight on Scale Pan A (also 470's Teach Pan)
+  G18_PAN_B: 392      # weight on Scale Pan B (473 Hoard Scales)
+  CROWN_ARCHIVE_DESK: 620 # Crownhaven (crownhaven_palace.py) 487 Sanctum Writing Desk
+  CROWN_SPIRE_BP_1: 621   # Crownhaven (crownhaven_finale.py) 493 / 494 Spire receptionist / judge points
+  CROWN_SPIRE_BP_2: 622
+  CROWN_SPIRE_BP_3: 623
+  PILGRIM_SHRINES_LIT: 630 # pilgrim_approach.py 880: roadside shrines lit (0..18)
   G11_ARCHIVE_BITS: 455 # Gym 11 Dead-Letter Archive Mastery (332): 4-kingdom bitmask (1..15)
   G10_FALLS: 350      # Gym 10 (310-315): total falls through ice -> Liv hint tiers & Net-Mender reaction
   G10_RETURN_ROOM: 351 # Gym 10 (316): return room ID (310/311/312/315) for climb-out ladder
@@ -188,6 +197,91 @@ switches:
   G17_BALL_DONE: 386  # 452 Midnight Ballroom done
   G17_PRINCESSES: 387 # 453 the Eight Princesses (Moon-Gate)
   G17_NINTH_DONE: 388 # 450 the Ninth Door Mastery
+  # Gemini's afternoon push 2026-12-02 (registered by the audit from each layout's own constants / docstring)
+  G16_L1: 380         # Gym 16 Underveil (underveil_gym.py, 430-433): 431 Shuttered Lantern 1 (South Entry)
+  G16_L2: 381         # 431 Lantern 2 (West Cloister)
+  G16_L3: 382         # 431 Lantern 3 (Central Shadow Alcove)
+  G16_L4: 383         # 431 Lantern 4 (East Gallery)
+  G16_GALLERY_DONE: 384 # 431 cleared / puzzle skip
+  G16_D1: 480         # 432 Vault Door d1 (H <-> R1)
+  G16_D2: 481         # 432 Vault Door d2 (H <-> R2)
+  G16_D3: 482         # 432 Vault Door d3 (R2 <-> R3)
+  G16_D4: 483         # 432 Vault Door d4 (R3 <-> X)
+  G16_D5: 484         # 432 Vault Door d5 (R1 <-> R3)
+  G16_DOS_A: 485      # 432 Dossier A held (in Gym 17's 485-489 overflow block; Gloaming does not use it)
+  G16_DOS_B: 486      # 432 Dossier B held
+  G16_DOS_C: 487      # 432 Dossier C held
+  G16_VAULT_INIT: 488 # 432 one-shot vault door setup
+  G16_430_DEMO: 489   # 430 entrance teach lantern open
+  G18_RING: 390       # Gym 18 Wyrmrest (wyrmrest_gym.py, 470-474): 472 Statue Court chained ring solved
+  G18_SCALES: 391     # 473 Hoard Scales solved
+  G18_HEIR: 392       # 470 East Mastery Alcove ("Weighing of the Heir")
+  G18_TEACH_DONE: 393 # 470 Gate Teach Scale
+  G18_SPINE_DONE: 394 # 471 Wyrm's Spine recall gauntlet
+  CROWN_GATE_ARRIVAL: 620 # Crownhaven (crownhaven_capital.py) 480 gate arrival seen
+  CROWN_ARENA_USHER: 621  # 480 arena usher
+  CROWN_BASILICA_BELL: 622 # 483 Basilica bell
+  CROWN_CENOTAPH: 623 # 489 eastern cenotaph shrine
+  CROWN_SANCTUM_SILL: 624 # crownhaven_palace.py 487 sanctum window sill
+  CROWN_LARCH_486: 625 # 486 Professor Larch
+  CROWN_YSOLDE_CHAPEL: 626 # 484 Ysolde's chapel
+  CROWN_VALEN_PLINTH: 627 # crownhaven_capital.py 483 Valen memorial plinth
+  CROWN_SEALED_ARCHIVE: 628 # crownhaven_palace.py 485 the AF 290 sealed archive
+  CROWN_SWEETS_BAKER: 629 # crownhaven_districts.py 499 festival sweets baker
+  CROWN_ARENA_SLIVER: 630 # crownhaven_finale.py 491 arena stands Glassfall sliver
+  CROWN_SCAFFOLD_SLIVER: 631 # crownhaven_districts.py 498 spire scaffold sliver
+  CROWN_LARCH_STALL: 632 # 499 Larch's sliver stall
+  PILGRIM_EDDA: 640   # pilgrim_approach.py 890 Edda "Last Port" keepsake
+  ASCENT_GATE_W: 641  # sovereigns_ascent.py 885 west prism shortcut
+  ASCENT_GATE_E: 642  # 885 east prism shortcut
+  ASCENT_CHILD_SPACE: 643 # 888 the child-sized empty space (AF 290)
+  ASCENT_PLINTH_BACK: 644 # 893 the empty plinth's back inscription
+  RUIN_REFLECTION: 660 # ruin_route.py 960 the Reflection beaten
+  RUIN_ORCHARD: 661   # 961 Elder Glass Tree settled
+  RUIN_CHAIN: 662     # 962 Gilded Chain tempered
+  RUIN_AURELIUS: 663  # 963 Gilded King Aurelius defeated
+  RUIN_VOSS_CHAIN: 664 # 963 :ruin_voss resolved
+  PGS_PARADOX: 670    # postgame_sanctuaries.py 905 Star-Crater paradox anomaly settled
+  PGS_TAPU_KOKO: 671  # 905 north monolith
+  PGS_TAPU_LELE: 672  # 905 west monolith
+  PGS_TAPU_BULU: 673  # 905 east monolith
+  PGS_TAPU_FINI: 674  # 905 south-east monolith
+  PGS_GIRATINA: 675   # 910 Giratina's Distortion Core settled
+  PGS_DASK: 676       # 910 Archseer Dask beaten
+  PGS_NOVA: 677       # 910 Nova beaten
+  PGS_MELIA: 678      # 905 Melia beaten
+  PILGRIM_SHRINE_1: 680  # pilgrim_approach.py 880: shrines 1..18 lit (680..697)
+  PILGRIM_SHRINE_2: 681
+  PILGRIM_SHRINE_3: 682
+  PILGRIM_SHRINE_4: 683
+  PILGRIM_SHRINE_5: 684
+  PILGRIM_SHRINE_6: 685
+  PILGRIM_SHRINE_7: 686
+  PILGRIM_SHRINE_8: 687
+  PILGRIM_SHRINE_9: 688
+  PILGRIM_SHRINE_10: 689
+  PILGRIM_SHRINE_11: 690
+  PILGRIM_SHRINE_12: 691
+  PILGRIM_SHRINE_13: 692
+  PILGRIM_SHRINE_14: 693
+  PILGRIM_SHRINE_15: 694
+  PILGRIM_SHRINE_16: 695
+  PILGRIM_SHRINE_17: 696
+  PILGRIM_SHRINE_18: 697
+  PILGRIM_REWARD: 698 # 890 Eighteen Shrines reward claimed
+  PILGRIM_ORRIN: 699  # 892 Captain Orrin cleared
+  GLOAM_860_SLIVER: 700 # gloamwood_frontier.py 860 sliver claimed
+  GLOAM_861_GOOMY: 701  # 861 Goomy "Puddle" gift
+  GLOAM_861_GARRISON: 702 # 861 Thornwar fort stand-down reward
+  GLOAM_870_SLIVER: 703 # 870 Truce Bell sliver
+  GLOAM_870_BROME: 704  # 870 Watch-Captain Brome duel won
+  GLOAM_870_BELL: 705   # 870 "The Truce Bell" recast
+  WYRM_872_EMBER: 706   # wyrmrest_frontier.py 872 hot-spring Turtonator "Ember"
+  WYRM_872_SLIVER: 707  # 872 ledge sliver
+  WYRM_864_SLIVER: 708  # 864 hoard sliver
+  WYRM_864_SIGRUN: 709  # 864 Sigrun's halfway confession
+  WYRM_865_LIGHTSTONE: 710 # 865 AS_LIGHT_STONE_HOME done
+  WYRM_868_SLIVER: 711  # 868 Rainbow Scar sliver
   G11_L6: 455         # Gym 11 Gust Deck (331): Lane L6 direction (OFF P3->P1, ON P1->P3)
   G11_CHUTE_DONE: 456 # Gym 11 Mail Chute (332): All 3 Pigeonholes filled, North Shutter open
   G11_ARCHIVE_DONE: 457 # Gym 11 Dead-Letter Archive Mastery (332): 4 parcels sorted + Morwen bundle kept
