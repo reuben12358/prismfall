@@ -188,10 +188,37 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch13story")
         "ROWAN_ALIVE=#{(pf_flag(:ROWAN_ALIVE) rescue '?')}"
     end
 
+    # the act's closing card and the next chapter's card, with the story variables at the moment each plays (hooked at
+    # run time: the map helpers' plugin may load after this one)
+    def c13_hook_cards
+      return if Object.private_method_defined?(:c13_pfm_card) || Object.method_defined?(:c13_pfm_card)
+      Object.class_eval do
+        if method_defined?(:pfm_card) || private_method_defined?(:pfm_card)
+          alias_method :c13_pfm_card, :pfm_card
+          define_method(:pfm_card) do |scene, *lines|
+            Ch13Cap.cards << "#{scene}@V101=#{$game_variables[101]},V102=#{$game_variables[102]}"
+            DemoRun.log("RESULT card #{scene}: V134=#{$game_variables[134]} V101=#{$game_variables[101]} V102=#{$game_variables[102]}")
+            c13_pfm_card(scene, *lines)
+          end
+        end
+        if method_defined?(:pf_chapter_card) || private_method_defined?(:pf_chapter_card)
+          alias_method :c13_pf_chapter_card, :pf_chapter_card
+          define_method(:pf_chapter_card) do |id = nil, force: false, **opts|
+            Ch13Cap.cards << "chapter #{id.inspect}@V102=#{$game_variables[102]}"
+            DemoRun.log("RESULT chapter card #{id.inspect}: V101=#{$game_variables[101]} V102=#{$game_variables[102]}")
+            c13_pf_chapter_card(id, force: force, **opts)
+          end
+        end
+      end
+    rescue StandardError => e
+      log("card hooks: #{e.class} #{e.message}")
+    end
+
     def run
       self.started = true
       File.write("#{DemoRun::ROOT}/demo.log", "") rescue Dir.mkdir(DemoRun::ROOT)
       log("ch13 story capture boot ok; choices #{Ch13Cap.choices.inspect}")
+      c13_hook_cards
       Graphics.transition(0)
       PrismfallMaps.define_singleton_method(:apply_start_position) { false } if defined?(PrismfallMaps)
       Game.start_new
@@ -343,21 +370,6 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch13story")
     return c13_pbShowCommands(msgwindow, commands, cmdIfCancel, defaultCmd)
   end
   public :pbShowCommands
-  # the act's closing card and the next chapter's card, with the story variables at the moment each plays
-  alias c13_pfm_card pfm_card unless defined?(c13_pfm_card)
-  def pfm_card(scene, *lines)
-    Ch13Cap.cards << "#{scene}@V101=#{$game_variables[101]},V102=#{$game_variables[102]}" if DemoRun.started
-    DemoRun.log("RESULT card #{scene}: V134=#{$game_variables[134]} V101=#{$game_variables[101]} V102=#{$game_variables[102]}")
-    return c13_pfm_card(scene, *lines)
-  end
-  if defined?(pf_chapter_card)
-    alias c13_pf_chapter_card pf_chapter_card unless defined?(c13_pf_chapter_card)
-    def pf_chapter_card(id = nil, force: false, **opts)
-      Ch13Cap.cards << "chapter #{id.inspect}@V102=#{$game_variables[102]}" if DemoRun.started
-      DemoRun.log("RESULT chapter card #{id.inspect}: V101=#{$game_variables[101]} V102=#{$game_variables[102]}")
-      return c13_pf_chapter_card(id, force: force, **opts)
-    end
-  end
   class Battle
     alias c13_pbCommandPhase pbCommandPhase unless method_defined?(:c13_pbCommandPhase)
     def pbCommandPhase
