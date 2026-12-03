@@ -8,6 +8,19 @@
   ],
   "ok": true
  },
+ "g13_372_quarry": {
+  "key": "f5b35608d1cb40d1ccd93bc1361d1964",
+  "lines": [
+   "ok   g13_372 (Quarry, COMBINE) [built map]: solvable, no soft-lock",
+   "  P4: outside the boulder zone the stairs, the winch / foreman and the gate approach are joined (353 squares; 4 more are reached only through the zone and count as inside)",
+   "  P2: the lower lamp stays out of the boulder zone, the upper lamp never meets a Q mirror",
+   "  P1: 64824 boulder layouts reachable; in none of them is the walker cut off from the stairs (the winch is always in reach)",
+   "  P3: from the start layout at glow 0: 7 moves (Q1 > Q1 > push up > push up > the winch (boulders back) > push up > push up)",
+   "  P3: from the start layout at glow 3: 2 moves (push up > push up)",
+   "  rated 9/10: shortest 7 of 36 moves"
+  ],
+  "ok": true
+ },
  "gym8_p271e": {
   "key": "c91d7f281b3523d2c07e80bcbb7c1cf2",
   "lines": [
