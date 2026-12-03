@@ -5,8 +5,8 @@
 the tiles, headers and every other event stay as Gemini built them.
 
 V133 CH12_STEP (design/FLAGS.md) on the built maps:
-  0 -> 1   the mail-ship (no map: a deck map or a cutscene, not built; Ch11's close at 731 is not built either)
-  -        732 the Tetherline, 724-726 the Cloudstair (not built; 726's back gate lands on 320's south stair)
+  0 -> 1   the mail-ship: NOT STAGED (no deck map; Gemini's 730 loader flies to 732 and sets nothing). TODO_QUOTA.
+  -        732 the Tetherline, 724-726 the Cloudstair: Gemini's (batch 6G+); 726's gate lands on 320 (19, 46)
   320 "Arrival (Skyreach)"   1 -> 2: Chapter 12's card (once a save), the pan up the needle, dusk, the searchlights,
                              nine strokes, the curfew screens, two officers with Lattice-glass wrist-bands; quest line
   320 "Gym door slate"       V133 < 4: the Gale Post's hangar door is shut (Guest of the Post and the drill first)
@@ -34,7 +34,7 @@ V133 CH12_STEP (design/FLAGS.md) on the built maps:
                              V114 KESTREL_STAGE 2, Odessa back from the storm; out to 325
   322 Mart Clerk             V133 >= 7, once: "Status" (the terminal turned round, SUSPENDED, "Cash.")
   321 "Dawn news"            V133 >= 7, once: the Center's screens in Meridian blue (WANTED FOR QUESTIONING)
-  -        8 -> 9 Interlude III (Voss's office: no map id yet), 9 -> 10 740 Conductors' Causeway (not built)
+  -        8 -> 9 Interlude III (Voss's office: no map yet) and 9 -> 10 "Half a Second" on Gemini's 740: NOT STAGED
 "No side content between V133 5 and 8": the sky-river guides' HM05 (323) and the archive's carousel / coffer (332)
 wait for V133 >= 8. Gemini's beats that spoiled later ones are re-staged: 332's Quarantine pigeonhole read Morwen's
 letter aloud before K5 (now: the bundle, Kit's warning, empty after K5); 326's placard and Kit told the drill before it

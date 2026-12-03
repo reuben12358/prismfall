@@ -355,18 +355,35 @@ sheets, chapter cards, proposals, tilesets, private strict build.*
   with invisible-wall tiles, 471 Rock Climb, G13/G14 charsets still missing).
 - [ ] Engine heal at 241 / 401 and the two chapter cards: one waiter (60 s) queued for run_intro; plan in /tmp/audit_plans.
 
-## Status: Chapter 12 "Dead Letters" staging agent (Claude, 2026-12-02)
-*Running note. Layer `mapgen/layouts/story_ch12.py` (V133 CH12_STEP) on Gemini's Skyreach 320-326 / Gym 11 330-333;
-proof `mapgen/puzzles/galepost.py`; engine plan `tools/harness/visual/ch12/`.*
-- [x] Story layer (6f80b37a, fab1106f): 320 arrival 1->2, gym slate (<4), 325 Guest of the Post 2->3, 326 Flight Safety +
-  mirror gag 3->4, 333 Odessa (double, Postmark Badge, 11 notes, TM51) 4->5, 321 Midnight (V133 5; 744 when built),
-  325 the raid (Marchetti) 6->7, 332 archive K5 + :ch12_letter 7->8, 322 Status, 321 dawn news; spoilers re-staged;
-  HM05 / archive coffer held to 8. Mid-battle lines in Z-Power 005/006. strict build 0 warnings, check_map_events 0.
-- [x] Gym 11 proofs `mapgen/puzzles/galepost.py` (fab1106f): 330 2, 331 14, 332 22 (exact sack/wind model; found and
-  fixed two soft-locks in Gemini's return chutes), archive 5. REFINE_QUEUE note + REVIEW verdict (78517f00, 2afac029).
-- [ ] Engine walk `tools/harness/visual/ch12/010_Ch12StoryCapture.rb` (plan ch12story) + ch12_key_events.gif: waiting
-  for the run_intro lock.
-- [ ] Unbuilt (REFINE_QUEUE): mail-ship, 732, 724-726, 744-746, Voss's office (no id), 740; Skybridge Ward trainers.
+## Status: Chapter 12 "Dead Letters" staging agent (Claude, 2026-12-02 / 12-03) — DONE on the Skyreach, Gym 11 and Spire maps
+*Layer `mapgen/layouts/story_ch12.py` (V133 CH12_STEP; re-run it after skyreach_town.py / skyreach_gym.py /
+batch6c_zenith_spire.py); proof `mapgen/puzzles/galepost.py`; engine plan `tools/harness/visual/ch12/010_Ch12StoryCapture.rb`
+(plan `ch12story`; `CH12_FROM=midnight|raid`, `CH12_LETTER=0|1|2`, `CH12_SHOTS=1`).*
+- [x] Story layer (6f80b37a, fab1106f, 5f7a47ea, 7bbbe9aa): 320 arrival 1->2 + the gym slate (<4), 325 Guest of the Post
+  2->3, 326 Flight Safety + the mirror gag 3->4, 333 Odessa (double, Postmark Badge, eleven notes, TM51) 4->5, 321
+  Midnight -> 744, 746 the Larch Papers broadcast 5->6 (S131, the bomb), 745 the descent (SPLITTER CASING, S743), 325 the
+  raid (Marchetti) 6->7 (S132), 332's archive wing K5 + :ch12_letter 7->8 (S133, V114 2), 322 Status, 321 the dawn news.
+  Gemini's spoilers re-staged (332's quarantine letter, 326's placard / Kit, 324's Cloud-Gazer, 746's Zekrom sprite);
+  HM05 and the archive coffer wait for 8; the Spire lift is shut before 5. Mid-battle lines in Z-Power 005 / 006.
+- [x] Gym 11 proofs (fab1106f): 330 in 2, 331 in 14, 332 in 22 (every push the engine allows; two soft-locks in
+  Gemini's return chutes found and fixed by the layer), the archive in 5. `puzzle_check.py` all green.
+- [x] Real engine (548d4e4c; 619 s): every step above played, Gym 11 walked on the proofs' routes, the Spire walked
+  (two breakers, the core). GIF `docs/cutscene_previews/ch12_key_events.gif` (48 frames, 1.0 MB). REVIEW verdicts
+  2afac029 + 548d4e4c; REFINE_QUEUE note 78517f00.
+- [ ] **Still on a hand-set step (maps now exist; listed, not staged):**
+  - **0 -> 1, the mail-ship.** Nothing sets V133 = 1, so 320's arrival never plays in a real game. 730's "Gale Post
+    Loader (Airship to 732)" flies the PC to 732; the Captain's Mate's scene (the Wyrm in the storm wall, the mooring
+    horn) has no deck map: stage it as the flight's cutscene there (or on 732's arrival) and set 1. 732's Loader, 724's
+    porter and 726's searchlight are Gemini's and need the script's words checked (the porter's line is also said by
+    323's Off-Duty Porter: one of them should lose it). 726's gate lands on 320 (19, 46), as the arrival expects.
+  - **8 -> 9, Interlude III.** Voss's office (Meridian Spire) still has no map or id. 321's rest bench at V133 8 should
+    start it (`pf_interlude_start(3)` ... `Prismfall.game_over(:GO_FINE_PRINT)` ... `pf_interlude_end`).
+  - **9 -> 10, "Half a Second" on 740.** Gemini's "Lagging-Reflection Rain-Puddle" (36, 38) tells it in its own words
+    and sets nothing: it needs the script's staging (the reflection turns 15 frames late), V133 10, V102 13, the quest
+    line. 324's exit lands on 740 (2, 65).
+- [ ] Also open: "trainers on the Skybridge Ward" (324, from V133 8; no PBS blocks); Marchetti's Lattice band "screams"
+  on Mega and K5's Gauntlet surge are in-battle visuals (battle-systems); art wanted is in REFINE_QUEUE (the skiff, a
+  falling letter, Kestrel's sponsor jacket, the broadcast's screen cuts). The Mandate arch reads SUSPENDED on 321 only.
 
 ## Status: Chapter 13 "Behind the Glass" staging agent (Claude, 2026-12-02)
 *Running note. Layer: `mapgen/layouts/story_ch13.py` (V134 CH13_STEP) + `mapgen/ruby/025_Lucent.rb`; checks: `ruby -c`,

@@ -1,9 +1,9 @@
 #===============================================================================
 # Ch12 "Dead Letters" in the real engine, dev tool (mapgen/layouts/story_ch12.py on Gemini's Skyreach 320-326 and
 # Gale Post Gym 11 330-333). Walks CH12_STEP (V133) on the BUILT maps. Set BY HAND only for the unbuilt maps' beats:
-#   0 -> 1   the mail-ship (no map), 732 the Tetherline, 724-726 the Cloudstair: the run starts at 320's back gate
+#   0 -> 1   the mail-ship (no map; nothing on 730 / 732 / 724-726 sets the step yet): the run starts at 320's back gate
 #   8 -> 9   Interlude III (Voss's office: no map id), V119 3 -> 0
-#   9 -> 10  740 Conductors' Causeway (V102 13)
+#   9 -> 10  740 Conductors' Causeway, "Half a Second" (not staged on Gemini's 740 yet; V102 13)
 # Played: 320 arrival (-> 2) -> the Gym door slate turns you back -> 325 "Guest of the Post" (-> 3) -> 326 "Flight
 # Safety" + the mirror gag (-> 4) -> Gym 11 WALKED on mapgen/puzzles/galepost.py's routes (330: 2 moves, 331: 14,
 # 332: 22 pushes / vanes / rides) -> 333 Odessa (double, auto-won; Postmark Badge = badge 11, TM51, -> 5) -> 321 the
@@ -15,7 +15,7 @@
 # story scenes every 120th frame (CH12_EVERY) into frames/ch12_story (not the gym walk); delete frames/ch12_* and captures_keep/ch12_*
 # after. RESULT lines in demo.log; a stage that fails stops the run (FAIL).
 #   python3 -I mapgen/export_tilesets_rxdata.py
-#   cp maps_out/Data/Map32[0-6].rxdata maps_out/Data/Map33[0-3].rxdata maps_out/Data/system_prismfall.txt /home/claude/run_intro/game/Data/
+#   cp maps_out/Data/Map32[0-6].rxdata maps_out/Data/Map33[0-3].rxdata maps_out/Data/Map74[4-6].rxdata maps_out/Data/system_prismfall.txt "$RUN/game/Data/"
 #   bash tools/harness/visual/intro/run_intro.sh --capture $PWD/tools/harness/visual/ch12/010_Ch12StoryCapture.rb --plan ch12story
 #===============================================================================
 if ENV["DEMO_PLAN"].to_s.start_with?("ch12story")
@@ -252,7 +252,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch12story")
       10.times { |i| $player.badges[i] = true }
       $game_variables[101] = 3; $game_variables[102] = 12
       $game_variables[133] = 1
-      log("RESULT by hand: V133 0 -> 1 (the mail-ship, 732 the Tetherline, 724-726 the Cloudstair are not built)")
+      log("RESULT by hand: V133 0 -> 1 (the mail-ship is not staged; nothing sets 1 yet)")
       $game_map.setup(320)
       $game_player.moveto(19, 46); $game_player.turn_up
       $scene.disposeSpritesets rescue nil
@@ -354,7 +354,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch12story")
       $game_variables[119] = 3; $game_variables[119] = 0; $game_variables[133] = 9
       log("RESULT by hand: V119 3 -> 0, V133 8 -> 9 (Interlude III: Voss's office has no map)")
       $game_variables[133] = 10; $game_variables[102] = 13
-      log("RESULT by hand: V133 9 -> 10, V102 13 (740 Conductors' Causeway is not built)")
+      log("RESULT by hand: V133 9 -> 10, V102 13 (\"Half a Second\" is not staged on 740 yet)")
       log("RESULT end: #{c12_state} secs=#{(System.uptime - t0).round(1)}")
       self.auto = false
       stop

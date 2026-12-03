@@ -436,7 +436,7 @@ run `python3 -I layouts/story_ch12.py` before building** (`build.py 320 321 322 
   Kestrel's Meridian sponsor-jacket sheet with the gauntlet (from K5 on); the Mast Ward's searchlights as looping light
   events and a screen per mast (the arrival fakes them with flashes); Odessa upside down at 321's window (Midnight).
 
-**Not built; what story/31_SCRIPT_CH12.md needs on each** ("Map events needed"; V133 = CH12_STEP):
+**What story/31_SCRIPT_CH12.md still needs** (2026-12-03: 732, 724-726, 740 and 744-746 are built now; the mail-ship and Voss's office are not. V133 = CH12_STEP; nothing on your road maps sets it, so 0 -> 1, 8 -> 9 and 9 -> 10 are still set by hand in the engine plan. TODO_QUOTA "Chapter 12" lists the three):
 | Map | Needs |
 |---|---|
 | the mail-ship (no id) | a deck map or a fixed-panorama cutscene: the Captain's Mate's lines, the Wyrm's silhouette in the storm wall (a timed fog / picture flash), the mooring horn; the autorun 0 -> 1 after Ch11's boarding at 731 (also unbuilt) |
@@ -446,7 +446,7 @@ run `python3 -I layouts/story_ch12.py` before building** (`build.py 320 321 322 
 | Voss's office, Meridian Spire (Lumen; needs an id) | Interlude III: 321's rest bench at CH12_STEP 8 should send the PC there; `pf_interlude_start(3)` (Kestrel's K5 team, Core 028), the glass wall over Lumen, the kettle and the chipped mug, Calla at the door, the photograph, the arena model (`pfm_arena_model`), the pin, the left drawer (`Prismfall.game_over(:GO_FINE_PRINT)`), the contract, the `:send` letter in the lift; `pf_interlude_end`, 8 -> 9 |
 | 740 Conductors' Causeway | pylons, wires, the marsh, puddles; "Half a Second": the PC's reflection turns its head 15 frames late (9 -> 10, V102 13, the quest line north to Lucent); trainers [ENGINEER,Coyle], [ENGINEER,Ferro], [CRUSHGIRL,Zia], [SCIENTIST,Emeric]; your 324 exit lands at (2,65) |
 | 324 Skybridge Ward (built) | "trainers on the Skybridge Ward" (side content from CH12_STEP 8): none in PBS yet; their blocks go through routes.py |
-Until these exist, `tools/harness/visual/ch12/010_Ch12StoryCapture.rb` sets those steps by hand.
+`tools/harness/visual/ch12/010_Ch12StoryCapture.rb` sets only 0 -> 1 (the mail-ship), 8 -> 9 (Interlude III) and 9 -> 10 (740) by hand.
 
 ## For Gemini: audit of the afternoon push of 2026-12-02 (d891f1ec; Claude, audit agent)
 `check_map_events.py` over the 89 specs it changed, the 25 Centers after the PC polish, the tileset waves 5-13 and the
