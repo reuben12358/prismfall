@@ -54,7 +54,7 @@ events:
     - if: $game_variables[@@CH13_STEP] < 4
       then: ['Ilsa: You''re thinking very loudly. Please stop.']
       else:
-      - if: pfm_get(:ch13_g12_tried)
+      - if: pfm?(:ch13_g12_tried)
         then: ['Ilsa: Don''t mistake that for mercy. Shall we?']
         else:
         - {script: 'pfm_glow(20, 40, 60, 20, 10)'}
@@ -68,7 +68,7 @@ events:
         - 'Ilsa: The truth is a weapon. I''ve kept it sheathed for ten years.'
         - 'Ilsa: Don''t mistake that for mercy. Shall we?'
       - {script: 'pfm_set(:ch13_g12_tried)'}
-      - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_ILSA), double: false)'
+      - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_ILSA), double: false) == true'
         then:
         - '\pf[ILSA,neutral,,Warden Ilsa Marr]Ilsa: ...Quiet, for once.'
         - 'Ilsa: Your thoughts were very loud. I liked them.'

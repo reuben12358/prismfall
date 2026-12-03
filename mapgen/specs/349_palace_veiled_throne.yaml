@@ -347,7 +347,7 @@ events:
             - {wait: 30}
           cancel: 0
         - {script: 'pfm_set(:ch13_court, 2)'}
-      - if: pf_flag(:IRONREACH_EVIDENCE)
+      - if: pf_flag(:IRONREACH_EVIDENCE) == true
         then:
         - 'Clerk of the Court: Has the witness any further evidence for the record?'
         - move:
@@ -409,7 +409,7 @@ events:
 
             pfm_flash(220, 245, 255, 6, 120)'}
         - {wait: 20}
-        - if: pfm_ch13_kroll
+        - if: pfm_ch13_kroll == true
           then:
           - '\pf[KROLL,smug,,Grey hat (court)]Kroll: (as the guards close in) Inquiry. There''ll be an inquiry. You''ll see.'
           - {script: 'pbSEPlay("Anim/Smokescreen", 90, 80)

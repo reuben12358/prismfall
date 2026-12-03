@@ -248,7 +248,7 @@ VEIL_ESTRANGED = [
     MV('player', ['turn_left', 'left', 'left'])]
 VEIL = [
     S('pfm_fade_out(24)'),
-    IF('pf_flag(:JUNO_ESTRANGED)', VEIL_ESTRANGED, VEIL_FULL),
+    IF('pf_flag(:JUNO_ESTRANGED) == true', VEIL_ESTRANGED, VEIL_FULL),
     {'var': [STEP, 7]}]
 
 
@@ -283,7 +283,7 @@ KAITO_TALK = [IF('$game_variables[@@CH13_STEP] == 7 && pf_choice(:ch13_kaito).ni
 JUNO_TALK = [IF('$game_variables[@@CH13_STEP] >= 7', [N('Juno', "Maybe Veil can teach me how.")], [
     N('Juno', "I'm sitting by the cloister water trying to cut this speech down from eleven drafts. Go talk to Provost Ilsa up on the reading dais first.")])]
 
-JAILER_TALK = [IF('$game_variables[@@CH13_STEP] >= 6 && $game_variables[@@CH13_STEP] <= 7 && pfm_has?(:WICKS_LETTER) && !pfm?(:wicks_letter_delivered)', [
+JAILER_TALK = [IF('$game_variables[@@CH13_STEP] >= 6 && $game_variables[@@CH13_STEP] <= 7 && pfm_has?(:WICKS_LETTER) == true && !pfm?(:wicks_letter_delivered)', [
     S('pbSEPlay("GUI storage pick up", 60, 100)'),
     N('Jailer', "From Brother Wick? ...I'll see he gets it. I'll read it first. I'm not a monster; I'm a jailer."),
     S('pfm_take(:WICKS_LETTER)\npfm_set(:wicks_letter_delivered)')], [
@@ -322,7 +322,7 @@ G12_WIN = [
     {'selfswitch': ['A', True]}]
 G12_FIGHT = [
     IF('$game_variables[@@CH13_STEP] < 4', [N('Ilsa', "You're thinking very loudly. Please stop.")], [
-        IF('pfm_get(:ch13_g12_tried)', [N('Ilsa', "Don't mistake that for mercy. Shall we?")], [
+        IF('pfm?(:ch13_g12_tried)', [N('Ilsa', "Don't mistake that for mercy. Shall we?")], [
             # (A round room with no corners. The walls are mirrors. In every one, the room is slightly different.)
             S('pfm_glow(20, 40, 60, 20, 10)'), S('pbSEPlay("Ring Glass Harmonic", 50, 70)'),
             MV('player', ['turn_left', 'wait 8', 'turn_right', 'wait 8', 'turn_up']),
@@ -331,7 +331,7 @@ G12_FIGHT = [
             N('Ilsa', "The truth is a weapon. I've kept it sheathed for ten years."),
             N('Ilsa', "Don't mistake that for mercy. Shall we?")]),
         S('pfm_set(:ch13_g12_tried)'),                         # Hush's line: PrismfallSpeech::BARKS (Z-Power 006)
-        IF('Prismfall.gym_battle(pfm_gym(:LEADER_ILSA), double: false)', G12_WIN)])]
+        IF('Prismfall.gym_battle(pfm_gym(:LEADER_ILSA), double: false) == true', G12_WIN)])]
 
 
 # ============================================================================================ 341 the bench: morning
@@ -349,7 +349,7 @@ BENCH_REST = [S('if pbConfirmMessage(_INTL("A quiet cushioned alcove for visitin
                 '  pbMessage(_INTL("You and your Pokémon feel refreshed and calm."))\nend')]
 BENCH = [IF('$game_variables[@@CH13_STEP] == 7 && pfm_get(:ch13_court).to_i == 0', [
     IF('pf_choice(:ch13_kaito).nil?', ["Kaito is still waiting in the Athenaeum's cloister colonnade."], [
-        IF('pbConfirmMessage(_INTL("The Tribunal convenes in the morning. Rest until dawn?"))', WAKE)])], BENCH_REST)]
+        IF('pbConfirmMessage(_INTL("The Tribunal convenes in the morning. Rest until dawn?")) == true', WAKE)])], BENCH_REST)]
 
 
 # ============================================================================================ 349 the Glass Court (stand-in)
@@ -500,7 +500,7 @@ EVIDENCE = [
     S('pbSEPlay("Battle throw", 90, 100)'), {'wait': 8},
     S('pfm_cast({ "Sharpedo (court)" => ["Followers/SHARPEDO", 15, 13, 4] })\n(GameData::Species.play_cry(:SHARPEDO) rescue nil)\npfm_flash(220, 245, 255, 6, 120)'),
     {'wait': 20},
-    IF('pfm_ch13_kroll', KROLL_WIN, KROLL_LOSE)]
+    IF('pfm_ch13_kroll == true', KROLL_WIN, KROLL_LOSE)]
 CASING = [
     N(CLERK, "Has the witness any further evidence for the record?"),
     # (You put the Splitter casing on the rail. It's circumstantial. The Meridian lawyers say so, at length.)
@@ -509,7 +509,7 @@ CASING = [
     MV('Lawyer (court) 1', ['right', 'turn_left', 'through_off']), {'wait': 20},
     court(3), S('pfm_set(:ch13_corridor)'),
     S('pfm_fade_out(30)'), to(343, 21, 10, 'down')]
-EVIDENCE_PART = [IF('pf_flag(:IRONREACH_EVIDENCE)', EVIDENCE + [
+EVIDENCE_PART = [IF('pf_flag(:IRONREACH_EVIDENCE) == true', EVIDENCE + [
     IF('pfm_get(:ch13_court).to_i == 2 && $game_map.map_id == 349', [court(3), S('pfm_fade_out(30)'), to(343, 21, 10, 'down')])],
     CASING)]
 CAST_IN = [

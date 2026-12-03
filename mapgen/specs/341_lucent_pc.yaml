@@ -2243,7 +2243,7 @@ events:
       - if: pf_choice(:ch13_kaito).nil?
         then: [Kaito is still waiting in the Athenaeum's cloister colonnade.]
         else:
-        - if: pbConfirmMessage(_INTL("The Tribunal convenes in the morning. Rest until dawn?"))
+        - if: pbConfirmMessage(_INTL("The Tribunal convenes in the morning. Rest until dawn?")) == true
           then:
           - {script: pfm_fade_out(30)}
           - {heal: 0}
@@ -2276,7 +2276,7 @@ events:
       - if: pf_choice(:ch13_kaito).nil?
         then: [Kaito is still waiting in the Athenaeum's cloister colonnade.]
         else:
-        - if: pbConfirmMessage(_INTL("The Tribunal convenes in the morning. Rest until dawn?"))
+        - if: pbConfirmMessage(_INTL("The Tribunal convenes in the morning. Rest until dawn?")) == true
           then:
           - {script: pfm_fade_out(30)}
           - {heal: 0}

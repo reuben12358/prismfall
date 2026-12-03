@@ -292,7 +292,7 @@ events:
   at: [8, 9]
   pages:
   - commands:
-    - if: $game_variables[@@CH13_STEP] >= 6 && $game_variables[@@CH13_STEP] <= 7 && pfm_has?(:WICKS_LETTER) && !pfm?(:wicks_letter_delivered)
+    - if: $game_variables[@@CH13_STEP] >= 6 && $game_variables[@@CH13_STEP] <= 7 && pfm_has?(:WICKS_LETTER) == true && !pfm?(:wicks_letter_delivered)
       then:
       - {script: 'pbSEPlay("GUI storage pick up", 60, 100)'}
       - 'Jailer: From Brother Wick? ...I''ll see he gets it. I''ll read it first. I''m not a monster; I''m a jailer.'
@@ -340,7 +340,7 @@ events:
     move: fixed
   - commands:
     - {script: pfm_fade_out(24)}
-    - if: pf_flag(:JUNO_ESTRANGED)
+    - if: pf_flag(:JUNO_ESTRANGED) == true
       then:
       - move:
           who: player
