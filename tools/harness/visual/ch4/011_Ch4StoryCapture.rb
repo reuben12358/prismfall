@@ -11,7 +11,7 @@
 # Two hand transfers stand in for roads: into 174 (Gym 3's basins are not walked here; build.py's g3 proofs pass), and
 # 160 -> 580 (Gemini's 160 has no exit into 580 yet: REFINE_QUEUE P0). Battles are auto-won; choices from CH4_CHOICES
 # (0-based, in order: K2 opener, the Mourner, "does he bite", :ch4_teo, the kitchen, Pick One, Larch x2, the tea, Juno),
-# default 0,0,1,2,1,2,1,1,0,0 (:kind, :confront). No frames unless CH4_SHOTS=1 (every 30th, one folder per key beat: ch4_k2,
+# default 0,0,1,2,1,2,1,1,0,0 (:kind, :confront). No frames unless CH4_SHOTS=1 (PNG every 60th, one folder per key beat: ch4_k2,
 # ch4_ebbmouth, ch4_vote, ch4_night, ch4_gym, ch4_larch; delete frames/ch4_* and captures_keep/ch4_* after). RESULT lines in demo.log; a failed stage stops (FAIL).
 #   cp maps_out/Data/Map{160,161,164,166,167,170,174,561,570,573,577,580,582,591,594}.rxdata \
 #      maps_out/Data/system_prismfall.txt maps_out/Data/mapinfos_prismfall.txt /home/claude/run_intro/game/Data/
@@ -149,6 +149,17 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch4story")
       return $game_self_switches[[$game_map.map_id, ev.id, ch]]
     end
 
+    # CH4_SHOTS=1 writes PNG, not BMP (a third of the disk: the brief's ~300 MB cap on frames)
+    alias c4_tick0 tick unless method_defined?(:c4_tick0)
+    def tick
+      return c4_tick0 if ENV["CH4_SHOTS"] != "1" || DemoRun::SLOW
+      @frame += 1
+      update_idle
+      return if !@rec || @frame % @every != 0
+      Graphics.screenshot(format("%s/f%05d.png", @rec, @shots))
+      @shots += 1
+    end
+
     # CH4_SHOTS=1: one frame folder per key beat (record restarts its counter), for make_story_gif.py
     def c4_rec(name)
       return if ENV["CH4_SHOTS"] != "1"
@@ -198,7 +209,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch4story")
       $scene.disposeSpritesets rescue nil
       $scene.createSpritesets
       $game_map.need_refresh = true
-      self.every = 30
+      self.every = 60
       self.auto = true
       t0 = System.uptime
       c4_run(30) { false }
@@ -279,6 +290,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch4story")
       log("RESULT close: STORY_CHAPTER=#{$game_variables[102]} quest=#{($PokemonGlobal.pf_quests[:ch4_eighteen_roads] rescue nil).inspect}")
       c4_step("out of the Center", 161, 10, 15, :touch, 160)
       c4_run(40) { false }
+      c4_goto(160, 58, 36, 2)                 # across the river to the east edge (hand transfer; no step lives on the way)
       c4_step("the towpath gatekeeper", 160, 58, 37, :use)
       log("RESULT ch4 done: #{c4_state} secs=#{(System.uptime - t0).round(1)}")
       # --- Ch5: the P0 seam (160 x 59 is solid) is crossed by hand; then 591 -> 594 -> 582
@@ -301,7 +313,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch4story")
     end
   end
   # CH4_SHOTS=1: the registered live-map scenes write their own frames (they run their own loop, outside DemoRun's
-  # tick): Captures/ch4_scene_<id>, one PNG per third of a second of scene time
+  # tick): Captures/ch4_scene_<id>, one PNG per second of scene time
   if ENV["CH4_SHOTS"] == "1"
     module Prismfall
       module Cutscene
@@ -312,7 +324,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch4story")
             dir = "Captures/ch4_scene_#{key}"
             Dir.mkdir("Captures") rescue nil
             Dir.mkdir(dir) rescue nil
-            return c4_play_scene(id, preview: preview, capture_dir: dir, capture_fps: 3, **opts)
+            return c4_play_scene(id, preview: preview, capture_dir: dir, capture_fps: 1, **opts)
           end
         end
       end
