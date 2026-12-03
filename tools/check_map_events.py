@@ -441,6 +441,7 @@ def main():
     gym_by_type = {g[0]: n for n, g in gyms.items()}
     flag_ids, flag_names = read_flags()
     R = registries(plugins, maps_plugins)
+    aliases = charset_aliases()
     char_dirs = [os.path.join(ROOT, 'graphics', 'Characters'), os.path.join(ROOT, 'maps_out', 'Graphics', 'Characters'),
                  os.path.join(a.base, 'Graphics', 'Characters')]
     built = {int(m) for f in glob.glob(os.path.join(ROOT, 'maps_out', 'Data', 'Map*.rxdata')) for m in re.findall(r'Map(\d+)', f)}
@@ -488,7 +489,10 @@ def main():
                 iid, how = payload
                 if iid not in items: F('ERROR', 'item', where, ':%s (%s) is not in PBS items' % (iid, how))
             elif kind == 'graphic':
-                if not graphic_exists(payload, char_dirs): F('ERROR', 'graphic', where, 'charset %r not found' % payload)
+                if not graphic_exists(payload, char_dirs):
+                    al = aliases.get(payload)
+                    if al and graphic_exists(al, char_dirs): F('INFO', 'graphic', where, 'charset %r is not a file; Core 025 shows %r' % (payload, al))
+                    else: F('ERROR', 'graphic', where, 'charset %r not found' % payload)
             elif kind == 'transfer':
                 if payload is not None and int(payload) not in spec_ids and int(payload) not in built:
                     if int(payload) in guards: F('INFO', 'transfer', where, 'exit to unbuilt map %s, guarded by pbRgssExists?' % payload)
@@ -656,6 +660,14 @@ def check_trainer(t, where, ours, stock, ttypes, F):
         F('WARN', 'trainer', where, '%s is a base-project sample trainer' % label)
     else:
         F('ERROR', 'trainer', where, '%s is not in pbs/trainers*.txt' % label)
+
+
+def charset_aliases():
+    """Core 025 CHARSET_ALIASES: {name on the map: sheet it wears}; the game swaps them when the target exists."""
+    t = read(os.path.join(ROOT, 'plugins', 'Prismfall Core', '025_CharsetAliases.rb'))
+    i = t.find('CHARSET_ALIASES = {')
+    j = t.find('\n  }', i)
+    return dict(re.findall(r'"([^"]+)"\s*=>\s*"([^"]+)"', t[i:j])) if i >= 0 else {}
 
 
 def graphic_exists(name, dirs):

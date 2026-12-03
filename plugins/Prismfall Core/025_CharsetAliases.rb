@@ -17,7 +17,13 @@ module Prismfall
     "trainer_RIVAL1"    => "KESTREL",
     "trainer_PROFESSOR" => "LARCH",
     # Exclusive placeholders (audited across maps_out and war.py; Gemini wiring proposal 2026-11-22)
-    "trainer_ROCKER"          => "ROOK"      # all 4 events are Rook (181/186/193/608)
+    "trainer_ROCKER"          => "ROOK",     # all 4 events are Rook (181/186/193/608)
+    # Gemini's war / Ch6-9 road maps (602, 634, 650-652, 660, 661, 670-673, 921-923, 927) name the cutscene engine's
+    # war sheets on map events. Those live in Plugins/Prismfall Cutscenes/Graphics/Characters, where only Cutscenes 017
+    # looks, so on a map Essentials drew a blank 32x32 (an invisible, solid soldier). They wear the real sheets.
+    "pfw_soldier_ashkaar"     => "trainer_ASHKAAR_SOLDIER_M",
+    "pfw_soldier_isenmar"     => "trainer_ISENMAR_SOLDIER_M",
+    "pfw_eirik"               => "EIRIK"     # 923 Skaldfast Great Hall (pfw_eirik is a 64x64-frame cutscene sheet)
     # (2026-11-26: the 926 "Partner" rows for trainer_ELITEFOUR_Lance / trainer_LEADER_Misty went with the Ch19 rebuild;
     #  no built map uses either sheet. A Sigrun or Marisol event is reached by name below.)
   }

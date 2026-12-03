@@ -19,3 +19,12 @@ if !defined?(pbQuantity)
     return $bag.quantity(item)
   end
 end
+
+# pbPlayCry went in v20 (GameData::Species.play_cry / Pokemon#play_cry). 743, 768, 770, 805, 806 and 850 call it.
+if !defined?(pbPlayCry)
+  def pbPlayCry(pkmn, volume = 90, pitch = nil)
+    return if !pkmn
+    return pkmn.play_cry(volume, pitch) if pkmn.is_a?(Pokemon)
+    return Pokemon.play_cry(pkmn, 0, volume, pitch || 100)
+  end
+end

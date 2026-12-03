@@ -89,6 +89,9 @@ variables:
   PILGRIM_SHRINES_LIT: 630 # pilgrim_approach.py 880: roadside shrines lit (0..18)
   D_AURELIA_BREATH: 571  # Drowned Aurelia (act4_sunken_aurelia.py, 824-826; DUNGEON_PUZZLES 571-575): breath steps (30)
   AURELIA_MURALS: 720 # 826 the six murals read (bitmask, 63 = all)
+  # Gemini's batches 6C-6F (registered 2026-12-02 night by the audit from each layout's own constants; 556-560 and
+  # 566-569 are DUNGEON_PUZZLES' Cinderhorn and Reverse Depths blocks)
+  B6E_PRESSURE: 556  # batch6e_cinderhorn_volcano.py: Caldera Pressure Gauge (0..5; at 5, Caldera vents & resets)
   G11_ARCHIVE_BITS: 455 # Gym 11 Dead-Letter Archive Mastery (332): 4-kingdom bitmask (1..15)
   G10_FALLS: 350      # Gym 10 (310-315): total falls through ice -> Liv hint tiers & Net-Mender reaction
   G10_RETURN_ROOM: 351 # Gym 10 (316): return room ID (310/311/312/315) for climb-out ladder
@@ -299,6 +302,72 @@ switches:
   AURELIA_TERRACE_WARDEN: 727 # 824 Terrace Warden (Gilder automaton) beaten
   AURELIA_KLEFKI: 728    # 825 Klefki "Doorkeeper" battled
   AURELIA_VOSS_BREACH: 729 # 826 Voss breach + admin battle cleared
+  # Gemini's batches 6C-6F (registered 2026-12-02 night by the audit from each layout's own constants; 556-560 and
+  # 566-569 are DUNGEON_PUZZLES' Cinderhorn and Reverse Depths blocks)
+  B6C_MIRROR_WEST: 750  # batch6c_looking_glass.py: 752 West Looking-Glass Reflection Stone attuned
+  B6C_MIRROR_EAST: 751  # batch6c_looking_glass.py: 752 East Looking-Glass Reflection Stone attuned
+  B6C_MIRROR_SOUTH: 752  # batch6c_looking_glass.py: 752 South Looking-Glass Reflection Stone attuned (opens Heart Veil -> GARDEVOIRITE)
+  B6C_SPIRE_CORE_RUMBLE: 740  # batch6c_zenith_spire.py: 745 Zekrom core housing warm-shard movement seen
+  B6C_SPIRE_BREAKER_W: 741  # batch6c_zenith_spire.py: 745 West Capacitor Breaker engaged
+  B6C_SPIRE_BREAKER_E: 742  # batch6c_zenith_spire.py: 745 East Capacitor Breaker engaged
+  B6C_SPLITTER_CASING: 743  # batch6c_zenith_spire.py: 745 SPLITTER CASING picked up
+  B6C_ZYGARDE_CORE_1: 745  # batch6c_zenith_spire.py: 748 First Zygarde Core claimed
+  B6D_ARCHIVE_BRANN: 772  # batch6d_accord_archive.py: 838 Brann Holloway confession & Maren's Hymn Page claimed
+  B6D_REV_FLIP: 566  # batch6d_antumbra_crypts.py: see the layout
+  B6D_REV_PLATE_W: 567  # batch6d_antumbra_crypts.py: see the layout
+  B6D_REV_PLATE_E: 568  # batch6d_antumbra_crypts.py: see the layout
+  B6D_REV_SEAL: 569  # batch6d_antumbra_crypts.py: see the layout
+  B6D_KOMALA_768: 760  # batch6d_antumbra_crypts.py: 768 Static Komala Lv 60 battled/caught
+  B6D_SLIVER_768: 761  # batch6d_antumbra_crypts.py: 768 Glassfall Sliver (Ch14 #4) claimed
+  B6D_VIGIL_BRAZIER_W: 762  # batch6d_antumbra_crypts.py: 804 West Barrow Vigil Brazier lit
+  B6D_VIGIL_BRAZIER_E: 763  # batch6d_antumbra_crypts.py: 804 East Barrow Vigil Brazier lit
+  B6D_BARROW_SEAL_OPEN: 764  # batch6d_antumbra_crypts.py: 804 Sanctum Vigil Seal opened
+  B6D_BRONZONG_805: 765  # batch6d_antumbra_crypts.py: 805 Static Bronzong "Six O'Clock" Lv 66 battled/caught
+  B6D_UMBRELLA_743: 773  # batch6d_antumbra_crypts.py: 743 AN_UMBRELLA fallback completed
+  B6D_LOOK_BACK_DONE: 774  # batch6d_antumbra_crypts.py: 806 Ruin Route black glass pane resolved
+  B6D_SLIVER_808: 766  # batch6d_waystations.py: 808 Glassfall Sliver (Ch15 #5 in silent ripple)
+  B6D_MORELULL_850: 767  # batch6d_waystations.py: 850 Static Morelull "Lamp" Lv 74
+  B6D_SLIVER_850: 768  # batch6d_waystations.py: 850 Glassfall Sliver (Ch18 #4 under Lantern-Pool)
+  B6D_MOTH_LAMP_1: 769  # batch6d_waystations.py: 850 Canal Lantern 1 relit
+  B6D_MOTH_LAMP_2: 770  # batch6d_waystations.py: 850 Canal Lantern 2 relit
+  B6D_MOTH_LAMP_3: 771  # batch6d_waystations.py: 850 Canal Lantern 3 relit
+  B6D_MOTH_LAMP_REWARD: 775  # batch6d_waystations.py: 850 Lantern Moths sidequest reward claimed
+  B6D_ELECTOR_770: 776  # batch6d_waystations.py: 770 OS_UNQUIET_ELECTOR fallback completed
+  B6E_COLD_PYRE_652: 779  # batch6e_ashkaar_highways.py: 652 The Pyre Road: Secret NW Cold Oath-Pyre relit
+  B6E_SWEEPER_TUNNEL_660: 787  # batch6e_ashkaar_highways.py: 660 The Ashmarch: Secret Sweepers' Under-Road Tunnel cache claimed
+  B6E_RUNAWAY_CART_661: 788  # batch6e_ashkaar_highways.py: 661 The Ironway: Secret Runaway Ore-Cart Closed Spur tested
+  B6E_SEACAVE_673: 789  # batch6e_ashkaar_highways.py: 673 The Wyrmtongue: Secret Left-Fork Sea-Cave Lookout visited
+  B6E_TRUCE_BRAWL_650: 777  # batch6e_ashkaar_waystations.py: 650 Scaldwater: "Truce of the Waters" bath-house brawl resolved
+  B6E_ASHES_HOME_650: 778  # batch6e_ashkaar_waystations.py: 650 Scaldwater: AS_ASHES Quartermaster & Houndour urn beat resolved
+  B6E_MAROWAK_668: 784  # batch6e_ashkaar_waystations.py: 668 Emberfall: Static Cold-Fire Alolan Marowak Lv 42 settled
+  B6E_SHRINE_668: 785  # batch6e_ashkaar_waystations.py: 668 Emberfall: Cold-Fire Shrine Relic claimed
+  B6E_GLASS_DONE_670: 786  # batch6e_ashkaar_waystations.py: 670 Glasswake: "The Glassblower's Apprentice" lens crafted & rewarded
+  B6E_GLASS_ORE_670: 790  # batch6e_ashkaar_waystations.py: 670 Glasswake: Raw cooled obsidian gathered from east lava flow
+  B6E_POOL_B1: 556  # batch6e_cinderhorn_volcano.py: 1F Vent B1 -> drains 2F Central Channel B1
+  B6E_POOL_B2: 557  # batch6e_cinderhorn_volcano.py: 1F Vent B2 -> drains 2F East Bleeder Basin B2
+  B6E_POOL_C1: 558  # batch6e_cinderhorn_volcano.py: 2F Vent C1 -> drains 666 West Mastery Moat C1 (TM26 EARTHQUAKE)
+  B6E_POOL_C2: 559  # batch6e_cinderhorn_volcano.py: 2F Vent C2 -> drains 666 Outer Summit Causeway C2
+  B6E_POOL_C3: 560  # batch6e_cinderhorn_volcano.py: 2F Vent C3 -> drains 666 Inner Summit Causeway C3
+  B6E_BLEED_2F: 780  # batch6e_cinderhorn_volcano.py: 2F Primary Pressure Bleeder Valve used (resets on caldera vent)
+  B6E_BLEED_1F: 781  # batch6e_cinderhorn_volcano.py: 1F Deep-Tube Secondary Bleeder Valve used (resets on caldera vent)
+  B6E_DRUDDIGON_664: 782  # batch6e_cinderhorn_volcano.py: 664 AS_DRUDDIGON "The Lava-Tube Terror" Boss Druddigon Lv 40 settled
+  B6E_HEATRAN_666: 783  # batch6e_cinderhorn_volcano.py: 666 Cinderhorn Caldera Static Heatran Lv 70 settled
+  B6F_GAS_PATH_640: 799  # batch6f_miasma_fen_caverns.py: 640 Leechman's Walk: Secret sunk plank path / marsh-gas burner cache
+  B6F_GEYSER_641: 800  # batch6f_miasma_fen_caverns.py: 641 Lake Sallow: Secret thermal geyser shelf cache
+  B6F_DAM_A_644: 801  # batch6f_miasma_fen_caverns.py: 644 Miasma Caverns 1F: West Stone-Dam Bridge A drained (Zone 0 <-> West Gallery)
+  B6F_DAM_B_644: 802  # batch6f_miasma_fen_caverns.py: 644 Miasma Caverns 1F: East Stone-Dam Bridge B drained (Zone 0 <-> East Terrace)
+  B6F_DAM_C_644: 803  # batch6f_miasma_fen_caverns.py: 644 Miasma Caverns 1F: North/Vault Spillway Dam C drained (North B1F + East Vault)
+  B6F_GAS_VENT_644: 804  # batch6f_miasma_fen_caverns.py: 644 Miasma Caverns 1F: North Toxic Gas Curtain permanently purged
+  B6F_TOXTRICITY_645: 805  # batch6f_miasma_fen_caverns.py: 645 Miasma Caverns B1F: Static Luminescent Toxtricity Lv 42 settled
+  B6F_SPORE_ALT_645: 806  # batch6f_miasma_fen_caverns.py: 645 Miasma Caverns B1F: Spore-Crystal Relic Shrine claimed (TM06 + TOXICORB)
+  B6F_CHARWELL_CHAR: 795  # batch6f_nadir_charwell.py: 630 Charwell: "Clean Water" Step 1 — raw bone-char & Grandmother's story discovered
+  B6F_CHARWELL_WEIR: 796  # batch6f_nadir_charwell.py: 630 Charwell: "Clean Water" Step 2 — failing filter weir packed & rewarded
+  B6F_GUTTER_SHRINE: 797  # batch6f_nadir_charwell.py: 633 The Gutterfall: Secret ledge behind the blue waterfall memorial lantern
+  B6F_WORMWOOD_PIPE: 798  # batch6f_nadir_charwell.py: 634 Wormwood Lea: Secret warm blue outfall pipe discovered
+  B6F_CAIRN_602: 791  # batch6f_ossaria_highlands.py: 602 Candle Down: Eternal-Flame Cairn & Crownwall Foot Stair secret
+  B6F_DEWPOND_603: 792  # batch6f_ossaria_highlands.py: 603 The Highwold: Eternal Dew-Pond night shimmer cache
+  B6F_SPRING_621: 793  # batch6f_ossaria_highlands.py: 621 The Leach Canyons: Secret clean side-canyon spring cache
+  B6F_BURIAL_632: 794  # batch6f_ossaria_highlands.py: 632 The Kneeling Stones: Dusk shadow buried-door secret cache
   G11_L6: 455         # Gym 11 Gust Deck (331): Lane L6 direction (OFF P3->P1, ON P1->P3)
   G11_CHUTE_DONE: 456 # Gym 11 Mail Chute (332): All 3 Pigeonholes filled, North Shutter open
   G11_ARCHIVE_DONE: 457 # Gym 11 Dead-Letter Archive Mastery (332): 4 parcels sorted + Morwen bundle kept

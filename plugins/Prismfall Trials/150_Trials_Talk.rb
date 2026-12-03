@@ -133,6 +133,11 @@ module Prismfall
 
     # True if a TALK row would run a quest scene now. For existing story NPCs:
     #   if: 'pf_trial_ready?(:WENNA)'  then: [{script: 'pf_trial_talk(:WENNA)'}]  else: [their own lines]
+    # Prismfall::Trials::Talk.exists?(:KEY): is there a TALK entry (Gemini's road maps ask before pf_trial_talk)
+    module Talk
+      def self.exists?(key); return Prismfall::Trials::TALK.key?(key.to_sym); end
+    end
+
     def self.talk_ready?(key)
       t = TALK[key.to_sym]
       return false if !t
