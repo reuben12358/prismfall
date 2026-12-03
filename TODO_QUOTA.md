@@ -70,7 +70,7 @@
 - [x] Cutscene P0 engine fixes from the cinematics spec §2.0 (2026-11-23): `hitstop` / `slowmo(0)` on the wall clock (no more deadlock), `bgm_cut` / `bgs_cut` and BGS memorize/restore, captions clear the letterbox bars; selftest 159/159 (the no-art portrait checks now use Delphine / Kassan: Martin and Wenna have art). Plus `016_Movies.rb` (play_movie, acting sheets).
 - [ ] Cutscene P0, rest (Wednesday audit wording): bust lifecycle, input lock, fade/tint stacking. The two-pillar laws are the style rule. Rewriting existing scenes needs Reuben's sign-off, one scene at a time.
 - [x] **In-engine cutscene engine installed, no `.ogv`** (2026-11-25, Gemini `2026-11-24_rejuv-advanced-animations-engine` §5): Cutscenes `017_AdvancedAnimations.rb` (engine + 13 scenes, newest versions) and `016_Movies.rb` (the `pfm_cutscene` registry with map guards, aliases, `SCENE_BGM` / `SCENE_SE`); session restore, interactive `say`, photosensitive damping. Ch5's Shatter on 952 is wired (`pfm_cutscene(:SH1)`, text fallback). Verdicts in `gemini_recommends/REVIEW.md`.
-- [ ] Cutscene scenes waiting on maps (each is a logged no-op until restaged on its real map, then set `:staged` = `:canon` in `016_Movies.rb` `SCENES`): Ch8 → 244 (and split 240 / 255 / 244), Ch9 → 264, Ch10 → 708, Ch11 → 309, Ch13 → 343, Ch15 → 391, Ch16 → 223 + 363, Ch17 → 826, Ch21 → 491, Ruin R7 → 491 (split at the Kneel choice).
+- [ ] Cutscene scenes waiting on maps (each is a logged no-op until restaged on its real map, then set `:staged` = `:canon` in `016_Movies.rb` `SCENES`): Ch8 → 244 (and split 240 / 255 / 244), Ch9 → 264, Ch10 → 708, Ch11 → 309, Ch13: none (the beats are staged by map events, `story_ch13.py`; `:CH13_FAULT` stays unwired: one scene per beat), Ch15 → 391, Ch16 → 223 + 363, Ch17 → 826, Ch21 → 491, Ruin R7 → 491 (split at the Kneel choice).
 - [ ] Cutscene wiring left for the map owners: `pfm_cutscene(:CH2_PAGEANT)` in 145's pageant event (ready, plays on the built map); 926 keeps the four-outcome `Cutscene.play(:WAR_CLIMAX)` unless Gemini's single-outcome `:WAR1` is given branches.
 - [ ] **Reuben decides:** Ch5 Lowlight cutaway in the vault scene (`SH1_LOWLIGHT_CUTAWAY`, off: the script keeps Dex for 608); the Gilded King's entrance theme (`ruin_cosmic_air` is provisional). Missing assets: `Pictures/cut_ch2_pageant_tear_90deg`, a bronze bell SE (`Foundry Bell`).
 - [x] Audio v4.3 wiring (2026-11-25): `design/MAP_AUDIO.yaml` → `mapgen/map_audio.py` → `Prismfall Maps/013_MapAudio.rb` (117 maps, run-time, installed files only); trainer-type BGMs (all but the Gilded King, on hold); ME/SE hooks in `Prismfall Core/031_AudioCues.rb`; `VoiceTicker` (`Prismfall Cutscenes/014_Portraits_Voice.rb`, Options > Voice Blips); the 90-cue `AUDIO` matrix; v5 field-audio BGS. State and gaps: `design/AUDIO.md` §4b.
@@ -190,7 +190,7 @@
   selftest 234 / 234. Real engine (`tools/harness/visual/speech/009_ExpressiveCapture.rb`, plan `expr`): the two-NPC
   talk (two-speaker stage, balloon, step back, turns) and 106's finale (END OF ACT I, then Chapter 6's card) as
   expected; frames looked at and deleted. Codex rebuilt (dist_web left uncommitted).
-- [ ] Map builders: when Acts II-IV's closing events are built (Ch9 294, Ch13 340, Ch17 docks), play END OF ACT before
+- [ ] Map builders: when Acts II-IV's closing events are built (Ch9 294, Ch13 340 done 2026-12-02 in `story_ch13.py`, Ch17 docks), play END OF ACT before
   setting V101 / V102, as the scripts now write; the chapter card follows by itself. The Ruin Route's first event calls
   `pf_chapter_card(:RUIN)`. Layouts that name Hrothgar's lines need `SE.NAMES['HROTHGAR'] = 'Dominar'` (or the
   registered "Dominar Hrothgar") so the `[name: Dominar]` holds keep his face.
@@ -353,8 +353,11 @@ proof `mapgen/puzzles/galepost.py`; engine plan `tools/harness/visual/ch12/`.*
 ## Status: Chapter 13 "Behind the Glass" staging agent (Claude, 2026-12-02)
 *Running note. Layer: `mapgen/layouts/story_ch13.py` (V134 CH13_STEP) + `mapgen/ruby/025_Lucent.rb`; checks: `ruby -c`,
 `python3 -I tools/check_map_events.py 340 341 343 344 349 354 355`, real engine `tools/harness/visual/ch13/`.*
-- [x] Checkpoint 1 (6b8e34e8): the layer on 340 341 343 344 349 354 355 (built; 0 event errors).
-- [ ] Next: Gym 12 proof (`mapgen/puzzles/reflection.py`), engine walk, GIF, REFINE_QUEUE / REVIEW notes.
+- [x] Checkpoint 1 (6b8e34e8): the layer on 340 341 343 344 349 354 355 (built; 0 event errors). Re-run on the merged
+  specs after d891f1ec (11f07ec4).
+- [x] Gym 12 proof (64b0ac0c): `mapgen/puzzles/reflection.py` in MODULES (350 in 4, 351 in 26, 352 in 20; door to door,
+  no soft-lock; 353 door 4); REFINE_QUEUE note (dca57e82); REVIEW verdict (6c8a118a).
+- [ ] Engine walk queued (plan `ch13story`, one waiter, 65 s between lock tries); then the GIF.
 
 ## Status: Chapter 14 "The Deep Seams" staging agent (Claude, 2026-12-02)
 *Running note. Layer: `mapgen/layouts/story_ch14.py` (V135 CH14_STEP) + `mapgen/ruby/026_Cragholm.rb`; checks: `ruby -c`,
