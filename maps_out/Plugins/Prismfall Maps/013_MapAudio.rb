@@ -313,6 +313,7 @@ module PrismfallMaps
     624 => { :bgm => "Dungeon - Ruins", :bgs => "Drip - Nadir", :bgs_volume => 40 },   # Ossuary of Dunes
     625 => { :bgm => "Dungeon - Ruins", :bgs => "Drip - Nadir", :bgs_volume => 35 },   # Ossuary of Dunes - Script Vault
     628 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 70 },   # Sinkfield
+    754 => { :bgs => "" },   # Glassmere Pokémon Center
     831 => { :bgs => "" },   # Midstair Pokémon Center
     860 => { :bgm => "Natural Park", :bgs => "" },   # The Gloamwood
     861 => { :bgm => "Route 3", :bgs => "" },   # The Thornwar Marches
@@ -332,6 +333,7 @@ module PrismfallMaps
     892 => { :bgm => "Route 3", :bgs => "" },   # Dominar's Toll
     893 => { :bgm => "Route 3", :bgs => "" },   # The Coronation Road
     920 => { :bgm => "War - March", :bgs => "War - Distant Battle", :bgs_volume => 65, :rain => true },   # The Rimed Sands
+    923 => { :bgm => "Theme - Accord", :bgs => "" },   # Skaldfast - Great Hall
     924 => { :bgm => "War - March", :bgs => "War - Distant Battle", :bgs_volume => 70, :rain => true },   # Ashkaar Siege Camp
     925 => { :bgm => "War - Battlefield", :bgs => "Glassfall Bleed", :bgs_volume => 70, :rain => true },   # The Steamline
     926 => { :bgm => "War - Battlefield", :bgs => "War - Distant Battle", :bgs_volume => 75, :rain => true },   # The Glass Dunes

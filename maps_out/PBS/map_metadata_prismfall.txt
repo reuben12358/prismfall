@@ -1927,6 +1927,56 @@ ShowArea = true
 BattleBack = desert
 MapPosition = 0,18,3
 #-------------------------------
+[744]   # Stormwatch Spire 1F
+Name = Stormwatch Spire 1F
+ShowArea = true
+Outdoor = false
+MapPosition = 0,19,13
+BattleBack = indoor3
+#-------------------------------
+[745]   # Stormwatch Spire 2F
+Name = Stormwatch Spire 2F
+ShowArea = true
+Outdoor = false
+MapPosition = 0,19,13
+BattleBack = indoor3
+#-------------------------------
+[746]   # Stormwatch Spire Roof
+Name = Stormwatch Spire Roof
+ShowArea = true
+Outdoor = true
+Weather = Storm,45
+MapPosition = 0,19,13
+BattleBack = city
+#-------------------------------
+[748]   # The Shattered Sky
+Name = The Shattered Sky
+ShowArea = true
+Outdoor = true
+MapPosition = 0,18,14
+BattleBack = city
+#-------------------------------
+[752]   # The Looking-Glass Wood
+Name = The Looking-Glass Wood
+ShowArea = true
+Outdoor = true
+MapPosition = 0,11,7
+BattleBack = forest
+#-------------------------------
+[753]   # Glassmere
+Name = Glassmere
+ShowArea = true
+Outdoor = true
+HealingSpot = 753,27,16
+MapPosition = 0,11,6
+BattleBack = city
+#-------------------------------
+[754]   # Glassmere Pokémon Center
+Name = Glassmere Pokémon Center
+ShowArea = false
+HealingSpot = 753,27,16
+MapPosition = 0,11,6
+#-------------------------------
 [820]   # The Hanging Stair
 Name = The Hanging Stair
 ShowArea = true
@@ -2152,6 +2202,28 @@ BattleBack = field
 Weather = Snow,10
 MapPosition = 0,11,2
 #-------------------------------
+[921]   # Skaldfast - Outer Walls
+Name = Skaldfast - Outer Walls
+ShowArea = true
+Outdoor = true
+Weather = Snow,25
+MapPosition = 0,9,2
+BattleBack = snow
+#-------------------------------
+[922]   # Skaldfast - Rime Keep
+Name = Skaldfast - Rime Keep
+ShowArea = true
+Outdoor = true
+Weather = Snow,15
+MapPosition = 0,9,2
+BattleBack = snow
+#-------------------------------
+[923]   # Skaldfast - Great Hall
+Name = Skaldfast - Great Hall
+ShowArea = true
+Outdoor = false
+MapPosition = 0,9,2
+#-------------------------------
 [924]   # Ashkaar Siege Camp
 Name = Ashkaar Siege Camp
 Outdoor = true
@@ -2172,6 +2244,13 @@ Outdoor = true
 ShowArea = true
 BattleBack = field
 MapPosition = 0,13,2
+#-------------------------------
+[927]   # Cinder Cape Warfort
+Name = Cinder Cape Warfort
+ShowArea = true
+Outdoor = true
+MapPosition = 0,26,3
+BattleBack = volcano
 #-------------------------------
 [928]   # Ashkaar Siege Camp - Command Pavilion
 Name = Ashkaar Siege Camp - Command Pavilion

@@ -318,6 +318,13 @@
 624	620	Ossuary of Dunes
 625	624	Ossuary of Dunes - Script Vault
 628	620	Sinkfield
+744	324	Stormwatch Spire 1F
+745	744	Stormwatch Spire 2F
+746	745	Stormwatch Spire Roof
+748	340	The Shattered Sky
+752	753	The Looking-Glass Wood
+753	752	Glassmere
+754	753	Glassmere Pokémon Center
 820	832	The Hanging Stair
 821	820	The Drownings
 822	821	Under the Drownings
@@ -350,9 +357,13 @@
 905	900	Shardfall Isles
 910	420	Antumbra - Distortion Core
 920	0	The Rimed Sands
+921	920	Skaldfast - Outer Walls
+922	921	Skaldfast - Rime Keep
+923	922	Skaldfast - Great Hall
 924	0	Ashkaar Siege Camp
 925	0	The Steamline
 926	0	The Glass Dunes
+927	924	Cinder Cape Warfort
 928	924	Ashkaar Siege Camp - Command Pavilion
 929	0	The Observers' Mesa
 930	0	The Bone-Carters' Camp
