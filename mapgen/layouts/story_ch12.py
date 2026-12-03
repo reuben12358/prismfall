@@ -19,8 +19,10 @@ V133 CH12_STEP (design/FLAGS.md) on the built maps:
                              Odessa]; her team untouched), POSTMARK BADGE, eleven notes, TM51 Roost, 4 -> 5
   321 the rest benches       V133 5: "Midnight" (night, the knock at the window, Odessa upside down from the gutter,
                              Prismfall.checkpoint, the roofs) -> 744 when it is built; otherwise back at the bench, still 5
-  -        744-746 Stormwatch Spire (not built): the climb, the core, the broadcast (5 -> 6, S131), the bomb, the
-                             SPLITTER CASING on 745
+  324 the Spire lift         shut before V133 5 (Gemini's Relay Engineer line), then up to 744 (Gemini's batch 6C)
+  746 "The Broadcast"        5 -> 6: the Larch Papers at the relay crown (S131), the bomb, SIGNAL LOST -> 745
+  745 "The Descent"          V133 6: the stair in the smoke, the SPLITTER CASING (pfm_item; S743), Larch's and Odessa's
+                             lines; 745's core housing moves once (staged, no boxes); then down and out to 325
   325 "The Raid"             6 -> 7: in from the balcony, the Directorate in the hall, Marchetti and her Manectric,
                              TrainerBattle.start(:MERIDIAN_MARCHETTI, "Helene") on :STORMFRONT, the skiff into the storm,
                              "Get me an airship", S132
@@ -59,7 +61,8 @@ SE.NAMES.update({'ODESSA': 'Odessa', 'LARCH': 'Larch', 'MARCHETTI': 'Marchetti',
 FILES = {320: '320_skyreach_mast_ward.yaml', 321: '321_skyreach_pc.yaml', 322: '322_skyreach_mart.yaml',
          323: '323_skyreach_lower_gantries.yaml', 324: '324_skyreach_skybridge_ward.yaml', 325: '325_gale_post_hall.yaml',
          326: '326_skyreach_smugglers_gantry.yaml', 330: '330_skyreach_gym_330.yaml', 331: '331_skyreach_gym_331.yaml',
-         332: '332_skyreach_gym_332.yaml', 333: '333_skyreach_gym_333.yaml'}
+         332: '332_skyreach_gym_332.yaml', 333: '333_skyreach_gym_333.yaml',
+         744: '744_stormwatch_spire_1f.yaml', 745: '745_stormwatch_spire_2f.yaml', 746: '746_stormwatch_spire_roof.yaml'}
 NIGHT = 'pfm_tone(-58, -62, -6, 50, %d)'            # the curfew: searchlit night under the storm
 OFFICER = 'trainer_MERIDIAN_DIRECTORATE'
 DAWN = [   # the dawn news (Center screens; story/31 "The dawn news")
@@ -628,6 +631,117 @@ def gate_side_content(name):
     return fn
 
 
+# ============================================================================================ 744-746 Stormwatch Spire
+# Gemini's batch 6C (layouts/batch6c_zenith_spire.py) built the Spire; its booth event told the broadcast in three boxes
+# on a talk and its debris gave a Star Piece. The script's scenes play here now, with its Larch and Odessa as actors.
+BOOTH, SWITCHBOARD = 'Professor Larch Broadcast Booth', 'Warden Odessa Switchboard'
+BROADCAST = [   # 746 the Roof: autorun at the relay crown, V133 5 -> 6 (key event 1)
+    S('pfm_fade_out(1)'), moveto('player', 16, 23, 'up'), S(NIGHT % 20),
+    # (The top of the spire. A ring of relay dishes round a little glass booth, and above it, close enough to touch,
+    #  the underside of the storm: slow, purple, full of light.)
+    S('pbSEPlay("Anim/Thunder9", 40, 50)\npfm_glow(30, 10, 60, 16, 16)'), S(NIGHT % 10),
+    MV('player', ['up']),
+    P('ODESSA', 'neutral', "Every Center. Every mast. Every screen in Velmora.", '', SWITCHBOARD),
+    N('Odessa', "You're live in three. Two."),
+    MV(SWITCHBOARD, ['turn_left']), S('pbSEPlay("PC open", 80, 90)'), S('pfm_screens(3)'), S(NIGHT % 6),   # (She points.)
+    P('LARCH', 'neutral', "Good evening. My name is Imelda Larch.", '', BOOTH),
+    N('Larch', "Most of you have never heard of me, and every one of you has a light on because of me."),
+    N('Larch', "Twenty-one years ago I designed the Prism Lattice. Eleven cities."),
+    N('Larch', "I was very proud. In AF 292 I wrote a report for the Fellowship's board."),
+    N('Larch', "This is it."),
+    S('pbSEPlay("GUI storage pick up", 70, 80)'), {'wait': 30},                       # she holds it up: SUPPRESSED
+    N('Larch', "Page four. Lattice extraction accelerates the Bleed."),
+    N('Larch', "Every Plate we draw on thins the world around it."),
+    N('Larch', "I gave them the rate. I gave them the cities that would go first."),
+    P('LARCH', 'sad', "Ebbmouth's river. Lumen's Plate. Cindervault's caldera. Rimeholt's lake.", '', BOOTH),
+    N('Larch', "In that order. It's in my handwriting."),
+    N('Larch', "I was right about all of it, and nobody stopped, and I took the money and I let them put this in a drawer."),
+    S('pbSEPlay("GUI storage put down", 60, 110)'),                                  # (a smaller sheet)
+    P('LARCH', 'neutral', "This came to me on a mail-ship today, from a technician named Tage. It's the last hour of Rimeholt's Tower Three. The draw at a hundred and fifty-five percent.", '', BOOTH),
+    N('Larch', "An override signed in Lumen, not in Rimeholt."),
+    S('pbSEPlay("GUI storage put down", 60, 120)'),                                  # (another)
+    N('Larch', "And these are the heat contracts. Isenmar's and Ashkaar's."),
+    N('Larch', "Side by side. Same price per—"),
+    MV(BOOTH, ['turn_down']), {'wait': 30},                                          # she stops herself, looks into the camera
+    P('LARCH', 'sad', "No. You won't read that page.", '', BOOTH),
+    N('Larch', "Nobody will. Here's the only line that matters."),
+    P('LARCH', 'neutral', "I designed the Lattice. I was wrong.", '', BOOTH),
+    N('Larch', "I'm telling you now because nobody else will."),
+    {'switch': ['CH12_LARCH_PAPERS', True]}, {'var': [STEP, 6]},
+    S('pfm_screens(3)'), S(NIGHT % 6), {'wait': 30},                                 # the realm hears it: the quick cuts
+    P('LARCH', 'neutral', "Section two. The Unimprinted. In AF 290, at Crownhaven, during the—", '', BOOTH),
+    # (A sound under the floor. Not loud. A cough of the building. Then the relay mast below the booth bends like a
+    #  reed, and the dishes on the north side go up in white light.)
+    S('pbSEPlay("Anim/Earth4", 60, 60)'), {'wait': 24},
+    S('pbSEPlay("Anim/Explosion", 100, 80)\npfm_shake(7, 14, 40)\npfm_flash(255, 255, 255, 12, 255)'),
+    S('pbSEPlay("Mining collapse", 90, 60)'), {'wait': 20},
+    'MONITOR: ◆ SIGNAL LOST ◆',
+    S('pfm_tone(-70, -70, -50, 80, 20)'),                                           # smoke
+    MV(BOOTH, [{'jump': [0, 0]}], wait=False), MV(SWITCHBOARD, ['turn_left', {'jump': [0, 0]}]),
+    P('ODESSA', 'angry', "Up. UP. That wasn't the storm.", 'exclaim', SWITCHBOARD),
+    S('pfm_fade_out(16)'),
+    {'transfer': {'map': 745, 'x': 16, 'y': 6, 'dir': 'down'}}]
+
+DESCENT = [   # 745: the stair down in the smoke; the SPLITTER CASING (V133 6, once)
+    MV('Larch (stair)', show('LARCH', 2) + [{'script': 'moveto(17, 6)'}], wait=False),
+    MV('Odessa (stair)', show('ODESSA', 2) + [{'script': 'moveto(16, 7)'}]),
+    S('pfm_tone(-70, -70, -50, 80, 20)'),
+    # (Down the stair in the smoke. Below, on every landing, boots. Torches. Directorate grey, coming up.)
+    S('5.times { |i| pbSEPlay("Player bump", 50 + i * 8, 60); pbWait(0.3) }'),
+    # (in the wreckage of the relay mast's base, something glints in the debris by your foot)
+    MV('player', ['turn_left']), S('pbSEPlay("Mining ping", 70, 110)\npfm_glow(20, 20, 30, 6, 8)'), S('pfm_tone(-70, -70, -50, 80, 6)'),
+    MV('player', ['left']),
+    S('pfm_item(:SPLITTER_CASING, 1, "Splitter Casing")'),
+    'SPLITTER CASING: "A fragment of a Splitter\'s housing. The same make as the one at Lumen\'s Shatter."',
+    {'switch': ['B6C_SPLITTER_CASING', True]},
+    P('LARCH', 'shocked', "That's— that's what cracked Lumen's Plate.", '', 'Larch (stair)'),
+    N('Larch', "That's the Hammer's. That's Sable's—"),
+    P('ODESSA', 'neutral', "Then it's the same hand that did Lumen. Pocket it. Run.", '', 'Odessa (stair)'),
+    MV('Odessa (stair)', ['through_on', {'speed': 5}, 'down', 'down', 'down'] + hide(), wait=False),
+    MV('Larch (stair)', ['through_on', {'speed': 5}, 'left', 'down', 'down', 'down'] + hide())]
+CORE = [S(   # the core's housing: the shard goes warm, and something inside the cylinder moves, once (Zekrom; Ch16)
+    'if !$game_switches[740]\n'
+    '  $game_switches[740] = true\n'
+    '  pbSEPlay("Anim/Saint7", 50, 40)\n'
+    '  pfm_glow(20, 14, 0, 10, 10)\n'
+    '  pbWait(0.4)\n'
+    '  pbSEPlay("Mining collapse", 70, 50)\n'
+    '  pfm_shake(3, 6, 30)\n'
+    '  pf_emote(:player, :jolt)\n'
+    'else\n'
+    '  pbMessage(_INTL("STORMWATCH CORE HOUSING — Sealed steel containment drum. Even with the turbines quiet, it hums in a slow, living rhythm."))\n'
+    'end')]
+LIFT_324 = [IF('$game_variables[@@CH12_STEP] < 5', [
+    N('Relay Engineer', "Stormwatch Spire's upper maintenance catwalk is sealed by Directorate curfew until midnight. Only relay crews and Wardens are cleared up there!"),
+    BACK], [
+    S('pbFadeOutIn do\n  $game_temp.player_new_map_id = 744\n  $game_temp.player_new_x = 10\n  $game_temp.player_new_y = 22\n'
+      '  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend')])]
+
+
+def events_746():
+    return [at(ev('The Broadcast', page([]), page(BROADCAST, cond=V(5), trigger='autorun'), page([], cond=V(6))), 0, 0)]
+
+
+def events_745():
+    return [at(ev('The Descent', page([]), page(DESCENT, cond=V(6), trigger='autorun'), page([], cond=V(7)),
+                  page([], cond={'switch': 'B6C_SPLITTER_CASING'})), 0, 0),
+            walk_on('Larch (stair)', 17, 6), walk_on('Odessa (stair)', 16, 7)]
+
+
+def spire_pages(spec746):
+    """746: Larch and Odessa are on the roof for the broadcast only; the Tempest Altar's Zekrom shows in the post-game"""
+    g = {e['name']: e for e in spec746['events']}
+    altar = [c for c in g['Tempest Altar (Zekrom Beacon)']['pages'][0]['commands']]
+    return {BOOTH: [page([]), page([], 'LARCH', 'down', cond=V(5)),
+                    page(["The glass broadcast booth smells of ozone and scorched paper."], cond=V(6))],
+            SWITCHBOARD: [page([]), page([], 'ODESSA', 'down', cond=V(5)), page([], cond=V(6))],
+            'Tempest Altar (Zekrom Beacon)': [page(copy.deepcopy(altar)), dict(page(copy.deepcopy(altar), 'Followers/ZEKROM', 'down', cond={'switch': 'POSTGAME'}))]}
+
+
+DEBRIS_PAGES = [page(["A cramped service alcove under the north relay conduit. Fresh boot-scuffs mark the grate — someone came up here before you with heavy tool-cases."], through=True),
+                page(["Only scorched cable-sheathing remains where you recovered the Splitter Casing."], through=True, cond={'switch': 'B6C_SPLITTER_CASING'})]
+
+
 # ============================================================================================ edits of Gemini's events
 def first_page(name, commands):
     """Gemini's event keeps its graphic, conditions and later pages; its FIRST page gets these commands"""
@@ -717,6 +831,15 @@ def main():
         print('map 332: %s (%d)' % (name, SL.set_pages(FILES[332], 332, name, pages, TAG)))
     edit(332, [gate_side_content('Dead-Letter Carousel'), gate_side_content('Archive Mastery Coffer')])
     print('map 332: the carousel and the coffer shut at V133 5-7')
+    if os.path.exists(os.path.join(SL.HERE, 'specs', FILES[746])):
+        for name in ('Stormwatch Spire Lift 27', 'Stormwatch Spire Lift 28', 'Stormwatch Spire Lift 29'):
+            print('map 324: %s (%d)' % (name, SL.set_pages(FILES[324], 324, name, [page(LIFT_324, trigger='touch')], TAG)))
+        print('map 746: %d events' % SL.patch(FILES[746], 746, events_746(), None, TAG))
+        for name, pages in spire_pages(spec_of(746)).items():
+            print('map 746: %s (%d)' % (name, SL.set_pages(FILES[746], 746, name, pages, TAG)))
+        print('map 745: %d events' % SL.patch(FILES[745], 745, events_745(), None, TAG))
+        print('map 745: debris (%d)' % SL.set_pages(FILES[745], 745, 'Splitter Casing Debris', DEBRIS_PAGES, TAG))
+        edit(745, [first_page('Zekrom Core Housing', CORE)]); print('map 745: the core housing')
     for mid, mapping in STAGE.items():
         print('map %d: stage directions %s' % (mid, sorted(SL.replace_lines(FILES[mid], mid, mapping, TAG).values())))
 

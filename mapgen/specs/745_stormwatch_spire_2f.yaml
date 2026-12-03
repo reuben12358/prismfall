@@ -149,10 +149,10 @@ events:
   - trigger: action
     through: true
     commands:
-    - {script: "if !$game_switches[740]\n  $game_switches[740] = true\n  pbSEPlay(\"Mining collapse\", 70, 75)\n  pbMessage(_INTL(\"The steel cylinder beside the\
-        \ catwalk is as big as a house — bolted rivets, hazard stripes, frost-cold plating.\"))\n  pbMessage(_INTL(\"As you step close, the splinter in your chest\
-        \ turns suddenly warm... and deep inside the cylinder, something heavy MOVES, once, like a sleeper turning over.\"))\nelse\n  pbMessage(_INTL(\"STORMWATCH\
-        \ CORE HOUSING — Sealed steel containment drum. Even with the turbines quiet, it hums in a slow, living rhythm.\"))\nend"}
+    - {script: "if !$game_switches[740]\n  $game_switches[740] = true\n  pbSEPlay(\"Anim/Saint7\", 50, 40)\n  pfm_glow(20, 14, 0, 10, 10)\n  pbWait(0.4)\n  pbSEPlay(\"\
+        Mining collapse\", 70, 50)\n  pfm_shake(3, 6, 30)\n  pf_emote(:player, :jolt)\nelse\n  pbMessage(_INTL(\"STORMWATCH CORE HOUSING — Sealed steel containment\
+        \ drum. Even with the turbines quiet, it hums in a slow, living rhythm.\"))\nend"}
+    story: ch12
 - type: event
   name: Stormwatch Maintenance Board
   at: [14, 26]
@@ -164,14 +164,17 @@ events:
   name: Splitter Casing Debris
   at: [14, 6]
   pages:
-  - trigger: action
+  - commands: [A cramped service alcove under the north relay conduit. Fresh boot-scuffs mark the grate — someone came up here before you with heavy tool-cases.]
+    trigger: action
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_switches[743]\n  pbMessage(_INTL(\"Only scorched cable-sheathing remains where you recovered the Splitter Casing.\"))\nelsif $game_switches[131]\n\
-        \  $game_switches[743] = true\n  pbMessage(_INTL(\"Glinting in the blasted wreckage beside the relay mast: a curved shard of dark Meridian casing with a blinking\
-        \ dead indicator.\"))\n  pbMessage(_INTL(\"SPLITTER CASING — Identical make to the device that shattered Lumen's Plate! You pocket the evidence carefully.\"\
-        ))\n  pbReceiveItem(:STARPIECE)\nelse\n  pbMessage(_INTL(\"A cramped service alcove under the north relay conduit. Fresh boot-scuffs mark the grate — someone\
-        \ came up here before you with heavy tool-cases.\"))\nend"}
+    story: ch12
+  - commands: [Only scorched cable-sheathing remains where you recovered the Splitter Casing.]
+    trigger: action
+    move: fixed
+    cond: {switch: B6C_SPLITTER_CASING}
+    through: true
+    story: ch12
 - type: trainer
   name: Bird Keeper Skye
   at: [6, 17]
@@ -205,4 +208,99 @@ events:
   at: [19, 6]
   item: MAXETHER
   hidden: true
+- type: event
+  name: The Descent
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - move:
+        who: Larch (stair)
+        route:
+        - graphic: [LARCH, 0, 2, 0]
+        - {opacity: 255}
+        - {script: 'moveto(17, 6)'}
+        wait: false
+    - move:
+        who: Odessa (stair)
+        route:
+        - graphic: [ODESSA, 0, 2, 0]
+        - {opacity: 255}
+        - {script: 'moveto(16, 7)'}
+        wait: true
+    - {script: 'pfm_tone(-70, -70, -50, 80, 20)'}
+    - {script: '5.times { |i| pbSEPlay("Player bump", 50 + i * 8, 60); pbWait(0.3) }'}
+    - move:
+        who: player
+        route: [turn_left]
+        wait: true
+    - {script: 'pbSEPlay("Mining ping", 70, 110)
+
+        pfm_glow(20, 20, 30, 6, 8)'}
+    - {script: 'pfm_tone(-70, -70, -50, 80, 6)'}
+    - move:
+        who: player
+        route: [left]
+        wait: true
+    - {script: 'pfm_item(:SPLITTER_CASING, 1, "Splitter Casing")'}
+    - 'SPLITTER CASING: "A fragment of a Splitter''s housing. The same make as the one at Lumen''s Shatter."'
+    - switch: [B6C_SPLITTER_CASING, true]
+    - '\pf[LARCH,shocked,,Larch (stair)]Larch: That''s— that''s what cracked Lumen''s Plate.'
+    - 'Larch: That''s the Hammer''s. That''s Sable''s—'
+    - '\pf[ODESSA,neutral,,Odessa (stair)]Odessa: Then it''s the same hand that did Lumen. Pocket it. Run.'
+    - move:
+        who: Odessa (stair)
+        route:
+        - through_on
+        - {speed: 5}
+        - down
+        - down
+        - down
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Larch (stair)
+        route:
+        - through_on
+        - {speed: 5}
+        - left
+        - down
+        - down
+        - down
+        - {opacity: 0}
+        wait: true
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH12_STEP, 6]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH12_STEP, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: B6C_SPLITTER_CASING}
+  at: [0, 0]
+  story: ch12
+- type: event
+  name: Larch (stair)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [17, 6]
+  story: ch12
+- type: event
+  name: Odessa (stair)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [16, 7]
+  story: ch12
 raw: data/raw/745.npy

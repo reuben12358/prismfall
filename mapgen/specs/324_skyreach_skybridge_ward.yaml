@@ -39,44 +39,59 @@ events:
   name: Stormwatch Spire Lift 27
   at: [27, 0]
   pages:
-  - trigger: touch
-    commands:
-    - if: pbRgssExists?("Data/Map744.rxdata")
+  - commands:
+    - if: $game_variables[@@CH12_STEP] < 5
       then:
-      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 744\n  $game_temp.player_new_x = 10\n  $game_temp.player_new_y = 22\n  $game_temp.player_new_direction\
-          \ = 8\n  $scene.transfer_player\nend"}
-      else:
       - 'Relay Engineer: Stormwatch Spire''s upper maintenance catwalk is sealed by Directorate curfew until midnight. Only relay crews and Wardens are cleared up
         there!'
-      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+      else:
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 744\n  $game_temp.player_new_x = 10\n  $game_temp.player_new_y = 22\n  $game_temp.player_new_direction\
+          \ = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    story: ch12
 - type: event
   name: Stormwatch Spire Lift 28
   at: [28, 0]
   pages:
-  - trigger: touch
-    commands:
-    - if: pbRgssExists?("Data/Map744.rxdata")
+  - commands:
+    - if: $game_variables[@@CH12_STEP] < 5
       then:
-      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 744\n  $game_temp.player_new_x = 10\n  $game_temp.player_new_y = 22\n  $game_temp.player_new_direction\
-          \ = 8\n  $scene.transfer_player\nend"}
-      else:
       - 'Relay Engineer: Stormwatch Spire''s upper maintenance catwalk is sealed by Directorate curfew until midnight. Only relay crews and Wardens are cleared up
         there!'
-      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+      else:
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 744\n  $game_temp.player_new_x = 10\n  $game_temp.player_new_y = 22\n  $game_temp.player_new_direction\
+          \ = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    story: ch12
 - type: event
   name: Stormwatch Spire Lift 29
   at: [29, 0]
   pages:
-  - trigger: touch
-    commands:
-    - if: pbRgssExists?("Data/Map744.rxdata")
+  - commands:
+    - if: $game_variables[@@CH12_STEP] < 5
       then:
-      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 744\n  $game_temp.player_new_x = 10\n  $game_temp.player_new_y = 22\n  $game_temp.player_new_direction\
-          \ = 8\n  $scene.transfer_player\nend"}
-      else:
       - 'Relay Engineer: Stormwatch Spire''s upper maintenance catwalk is sealed by Directorate curfew until midnight. Only relay crews and Wardens are cleared up
         there!'
-      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+      else:
+      - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 744\n  $game_temp.player_new_x = 10\n  $game_temp.player_new_y = 22\n  $game_temp.player_new_direction\
+          \ = 8\n  $scene.transfer_player\nend"}
+    trigger: touch
+    move: fixed
+    story: ch12
 - type: event
   name: Conductors Causeway Exit 14
   at: [47, 14]

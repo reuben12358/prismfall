@@ -2,13 +2,13 @@
 # Ch12 "Dead Letters" in the real engine, dev tool (mapgen/layouts/story_ch12.py on Gemini's Skyreach 320-326 and
 # Gale Post Gym 11 330-333). Walks CH12_STEP (V133) on the BUILT maps. Set BY HAND only for the unbuilt maps' beats:
 #   0 -> 1   the mail-ship (no map), 732 the Tetherline, 724-726 the Cloudstair: the run starts at 320's back gate
-#   5 -> 6   744-746 Stormwatch Spire: the broadcast (S131)
 #   8 -> 9   Interlude III (Voss's office: no map id), V119 3 -> 0
 #   9 -> 10  740 Conductors' Causeway (V102 13)
 # Played: 320 arrival (-> 2) -> the Gym door slate turns you back -> 325 "Guest of the Post" (-> 3) -> 326 "Flight
 # Safety" + the mirror gag (-> 4) -> Gym 11 WALKED on mapgen/puzzles/galepost.py's routes (330: 2 moves, 331: 14,
 # 332: 22 pushes / vanes / rides) -> 333 Odessa (double, auto-won; Postmark Badge = badge 11, TM51, -> 5) -> 321 the
-# rest bench: "Midnight" (checkpoint; 744 not built, so back at the bench) -> [by hand 6] -> 325 the raid (Marchetti,
+# rest bench: "Midnight" (checkpoint) -> 744 / 745 (the breakers, the core) / 746 the broadcast (-> 6, S131) -> 745 the
+# SPLITTER CASING -> 324 -> 325 the raid (Marchetti,
 # auto-won; S132, -> 7) -> the archive door -> 332 K5 (auto-won; :ch12_letter, S133, V114 2, -> 8) -> 325 -> 322
 # "Status" -> 321 the dawn news.
 # Battles are auto-won. CH12_LETTER picks the letter (0 keep, 1 send, 2 burn; default 0). CH12_SHOTS=1 records the
@@ -298,7 +298,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch12story")
     end
 
     def c12_second_half(t0, letter)
-      # --- 321: Midnight at the rest bench (744-746 are not built: back at the bench, still 5)
+      # --- 321: Midnight at the rest bench (-> 744)
       if ENV["CH12_FROM"] != "raid"
       c12_goto(321, 3, 12, 8)
       Ch12Cap.choices = [0]
@@ -306,11 +306,33 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch12story")
       c12_run(300) { c12_idle? }
       log("RESULT midnight: ok=#{ok} #{c12_state} frames=#{f}")
       end
-      $game_variables[133] = 6; $game_switches[131] = true; $game_map.need_refresh = true
-      log("RESULT by hand: V133 5 -> 6, S131 (744-746 Stormwatch Spire, the broadcast, are not built)")
-      # --- 325: the raid, then the archive door -> 332: K5
+      # --- 744-746 Stormwatch Spire: up the stair, the two breakers, the roof: the broadcast (-> 6, S131), the bomb,
+      #     745's descent (the SPLITTER CASING), down and out by the Skybridge balcony into the raid
+      c12_goto(744, 10, 22, 8) if $game_map.map_id != 744
+      c12_shots(false)
+      c12_walk(10, 5, :touch)
+      c12_fail("744's stair did not lead to 745") if $game_map.map_id != 745
+      c12_walk(6, 13, :use); c12_walk(26, 13, :use)
+      log("RESULT 745 breakers: S741=#{$game_switches[741]} S742=#{$game_switches[742]} battles=#{Ch12Cap.battles.length}")
+      c12_push(16, 18, 8)                                       # the core housing is used standing on it
+      log("RESULT 745 core housing: S740=#{$game_switches[740]}")
+      c12_shots(true)
+      c12_walk(16, 9, :touch)                                   # the relay shutter (open: both breakers)
+      c12_walk(16, 5, :touch)
+      f = c12_run(12000) { c12_step >= 6 && $game_map.map_id == 745 && c12_idle? }
+      log("RESULT 746 the broadcast + 745 the descent: #{c12_state} S743=#{$game_switches[743]} " \
+          "story_items=#{(PrismfallMaps.flags[:story_items] rescue nil).inspect} frames=#{f}")
+      c12_fail("the broadcast did not reach CH12_STEP 6 / S131") if c12_step < 6 || !$game_switches[131]
+      c12_fail("the SPLITTER CASING was not picked up") if !$game_switches[743]
+      c12_shots(false)
+      c12_walk(16, 9, :touch)                                   # open for good once S131 is on
+      c12_walk(16, 29, :touch)
+      c12_walk(10, 24, :touch)
+      c12_fail("the Spire did not lead out to 324") if $game_map.map_id != 324
+      # --- 325: the raid (in by the east balcony), then the archive door -> 332: K5
       Ch12Cap.choices = (letter == 2) ? [2, 0] : [letter]     # the raid has no prompt; K5's letter is the next one
-      c12_goto(325, 12, 15, 8)
+      c12_shots(true)
+      c12_walk(22, 11, :touch)
       f = c12_run(12000) { c12_step >= 7 }
       log("RESULT 325 the raid: #{c12_state} S132=#{$game_switches[132]} frames=#{f}")
       c12_fail("the raid did not reach CH12_STEP 7") if c12_step < 7
