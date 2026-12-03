@@ -12,7 +12,7 @@
 #   the well-head -> 12 -> 13 BY HAND (781 Hindmoor; STORY_CHAPTER 15).
 # Hand transfers (c14_goto) between maps that are not walked; the gym is walked room to room. Battles are auto-won; choices
 # from CH14_CHOICES (0-based, in order: the cot "Yes", the badge case, Willing, the winch "Yes"), default 0,1,1,0
-# (:sabotage, "No."). Frames only with CH14_SHOTS=1 (every 60th, the scenes only, not the gym walk); delete
+# (:sabotage, "No."). Frames only with CH14_SHOTS=1 (every CH14_EVERY-th, default 120; the scenes only, not the gym walk); delete
 # frames/ch14_story and captures_keep/ch14_story after. RESULT lines in demo.log; a failed stage stops (FAIL).
 #   python3 -I mapgen/export_tilesets_rxdata.py
 #   cp maps_out/Data/Map{200,201,204,206,209,360,361,362,363,370,371,372,373,374,930}.rxdata \
@@ -211,7 +211,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch14story")
       $game_variables[101] = 4; $game_variables[102] = 14; $game_variables[134] = 10; $game_variables[115] = 2
       $game_variables[135] = 0
       t0 = System.uptime
-      self.every = 60
+      self.every = (ENV["CH14_EVERY"] || "120").to_i
       self.auto = true
       # --- 0 -> 1: 770 Vigil, the Grave Glass (not built)
       $game_variables[135] = 1
