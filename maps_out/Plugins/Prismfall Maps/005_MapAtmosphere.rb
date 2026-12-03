@@ -315,6 +315,13 @@ module PrismfallMaps
     624 => [-12, -16, -24, 16],   # Ossuary of Dunes
     625 => [-8, -14, -20, 14],   # Ossuary of Dunes - Script Vault
     628 => [-22, -16, 18, 38],   # Sinkfield
+    744 => [-6, -2, 12, 8],   # Stormwatch Spire 1F
+    745 => [-10, -4, 16, 10],   # Stormwatch Spire 2F
+    746 => [-14, -10, 20, 14],   # Stormwatch Spire Roof
+    748 => [-10, -14, 24, 16],   # The Shattered Sky
+    752 => [-10, -6, 16, 10],   # The Looking-Glass Wood
+    753 => [-10, -6, 18, 10],   # Glassmere
+    754 => [-6, -4, 12, 4],   # Glassmere Pokémon Center
     820 => [-16, -12, 4, 14],   # The Hanging Stair
     821 => [-14, -6, 12, 14],   # The Drownings
     822 => [-36, -8, 30, 14],   # Under the Drownings
@@ -347,9 +354,13 @@ module PrismfallMaps
     905 => [4, 2, 12, 0],   # Shardfall Isles
     910 => [-24, -26, 22, 34],   # Antumbra - Distortion Core
     920 => [10, 6, 14, 10],   # The Rimed Sands
+    921 => [6, 4, 14, 12],   # Skaldfast - Outer Walls
+    922 => [2, 6, 18, 12],   # Skaldfast - Rime Keep
+    923 => [8, 2, -6, 6],   # Skaldfast - Great Hall
     924 => [18, 4, -10, 10],   # Ashkaar Siege Camp
     925 => [6, -4, 10, 30],   # The Steamline
     926 => [6, 10, 4, 14],   # The Glass Dunes
+    927 => [16, -2, -14, 8],   # Cinder Cape Warfort
     928 => [16, 2, -10, 0],   # Ashkaar Siege Camp - Command Pavilion
     929 => [16, 8, 0, 10],   # The Observers' Mesa
     930 => [14, 8, 0, 6],   # The Bone-Carters' Camp
@@ -422,6 +433,10 @@ module PrismfallMaps
     624 => ["prismfall_cave", 0, 24, 1, 100, 1, 0],   # Ossuary of Dunes
     625 => ["prismfall_cave", 0, 20, 1, 100, 1, 0],   # Ossuary of Dunes - Script Vault
     628 => ["prismfall_glass", 0, 38, 1, 180, 1, 0],   # Sinkfield
+    746 => ["prismfall_seamist", 0, 36, 0, 200, 3, 0],   # Stormwatch Spire Roof
+    748 => ["prismfall_seamist", 0, 32, 0, 200, 2, -1],   # The Shattered Sky
+    752 => ["prismfall_seamist", 0, 26, 0, 200, 1, 0],   # The Looking-Glass Wood
+    753 => ["prismfall_seamist", 0, 24, 0, 200, 1, 0],   # Glassmere
     820 => ["prismfall_seamist", 0, 44, 0, 200, 1, 1],   # The Hanging Stair
     821 => ["prismfall_seamist", 0, 42, 0, 200, 2, 0],   # The Drownings
     822 => ["prismfall_seamist", 0, 52, 0, 200, 1, 1],   # Under the Drownings
@@ -441,6 +456,8 @@ module PrismfallMaps
     901 => ["prismfall_seamist", 0, 55, 0, 200, 1, 1],   # Hallow Strait Seabed
     910 => ["prismfall_glass", 0, 62, 1, 200, 2, -1],   # Antumbra - Distortion Core
     920 => ["prismfall_seamist", 0, 24, 0, 200, 1, 0],   # The Rimed Sands
+    921 => ["prismfall_seamist", 0, 24, 0, 200, 1, 0],   # Skaldfast - Outer Walls
+    922 => ["prismfall_seamist", 0, 20, 0, 200, 1, 0],   # Skaldfast - Rime Keep
     925 => ["prismfall_seamist", 0, 60, 0, 150, 2, 0],   # The Steamline
     926 => ["prismfall_seamist", 0, 30, 0, 200, 1, 0],   # The Glass Dunes
     951 => ["prismfall_cave", 0, 32, 1, 100, 1, 0],   # Meridian Spire - Service Lifts
