@@ -416,5 +416,29 @@ batch6c_zenith_spire.py); proof `mapgen/puzzles/galepost.py`; engine plan `tools
 - [x] Story layer (570fa952) on 360 363 373 (+ Gym 13 trainers on 360 371 372) and Duneholt 200 201 204 206 209, 930.
 - [x] Gym 13 proofs `mapgen/puzzles/lamps.py` (865b2a61): 370 2, 371 3 (M2 M3 M4), 372 7 + no soft-lock over 64824
   boulder layouts, 374 the colour order; REFINE_QUEUE (55c33d7c) + REVIEW (2ebc9977).
+- [x] 770 the Grave Glass (67a96076): CH14_STEP 0 -> 1 on Gemini's Vigil; the engine plan walks it.
 - [ ] Engine walk `tools/harness/visual/ch14/010_Ch14StoryCapture.rb` (plan ch14story) + ch14_key_events.gif: queued
-  on the run_intro lock.
+  on the engine slots (see the result line below once it has run).
+- [ ] **For a follow-up agent (all 477 maps exist since Batch 6K): three Ch14 steps are still HAND-SET in the engine
+  plan and played in the game by Gemini's own blobs, not by `story_ch14.py`.** Restage each from
+  story/33_SCRIPT_CH14.md (the script's words, one box a line, the bracketed narration played), then make the plan walk
+  it instead of setting it:
+  - **9 -> 10, Marchetti:** Gemini put her on **785** (Darkglass Mine B1F), not 784: `TrainerBattle.start(
+    :MERIDIAN_MARCHETTI, "Helene", 1)`, `:ch14_marchetti`, S139. Needed: the two `:ch13_fault` openings (cane and
+    brace / the jaw scar), the trooper shooting the work-lamps out, `:DARK_CRYSTAL`, the lose path (whiteout to 361,
+    replay from the shaft), show_evidence only with SPLITTERCASING or IRONREACH_EVIDENCE. 363's passage now lands on
+    784 (15, 37) and is gated on `pfm?(:ch14_thistle_held)`; 363's aftermath plays on S139.
+  - **11 -> 12, Groudon:** on **783** (`Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)`, S140; tuning untouched,
+    not catchable). Needed: Sahar reading the glyphs, the three between-bar readings, the sinking, V109 = 2, the lose
+    path (whiteout to 201); OS_UNDERSANDS's escort (a stub in Trials 120); the trainers Tobiah / Dunstan / Lisle and
+    the optional M7 (`LEADER_SAHAR,Sahar,14` is not in PBS). 204's "Down the Dry Well (Ch14)" (21, 18) transfers to
+    783 (20, 4) at CH14_STEP 11; 204's well-head scene plays at 12.
+  - **12 -> 13, Hindmoor:** on **781** (sets 13). Needed: Pip to the border stones, the airship (`pfm_shadow_pass`
+    + a picture), "Who'd sponsor a *graveyard*?", STORY_CHAPTER 15 through a map event (the Ch15 card), the quest log.
+  - No step, but the script's beats on maps built since: 772 (the hiker, the novice, Osgood / Ilia / Mott), 760 (the
+    kneeling mirror, Sliver #1, the caravan guide), 761, 773 (the survey post lineman), 764 / 765 (Lairon "Wart"), 768
+    (Komala, Sliver #4), 788 (the intern), 810 (Hamid), 771's Circular; check each against Gemini's events with
+    `tools/check_script_trainers.py` / `check_map_events.py` (770 calls an unregistered talk key `:OS_UNQUIET_ELECTOR`).
+  - Waiting list (no PBS / quest yet): M5 `PROFESSOR_LARCH,Imelda,14`, M7, `SIDE_LAMPRUNNER` Pip, `SIDE_CARTER`
+    Zainab, OS_TUNNEL_RELAY (Pip's board on 363 is a preview), OS_CARTERS_DEAD; Zainab's new sheet (`ZAINAB.png`)
+    can replace `NPC 23` in the layer (363 column, 930).
