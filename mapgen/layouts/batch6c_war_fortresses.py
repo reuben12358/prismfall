@@ -80,7 +80,7 @@ from rimeholt_town import (
 
 RAW_DIR = os.path.join(HERE, 'data', 'raw')
 SPEC_DIR = os.path.join(HERE, 'specs')
-CHAR_DIR = '/home/antigravity/pf_engine_run/game/Graphics/Characters'
+CHAR_DIR = os.path.join(os.environ.get('PRISMFALL_GFX', '/home/antigravity/pf_engine_run/game/Graphics'), 'Characters')
 
 TID_SNOW = 52    # PF Rejuv Snow: 921 Skaldfast Outer Walls, 922 Skaldfast Rime Keep
 TID_MANOR = 59   # PF Rejuv Manor: 923 Skaldfast Great Hall

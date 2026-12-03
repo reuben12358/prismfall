@@ -1597,7 +1597,7 @@ def _render_live_map(mid):
             f = R.charframe(g.character_name, g.character_hue, g.direction, g.pattern)
             if f is None:
                 # Fallback to engine Graphics/Characters (includes Followers/*.png such as TOXTRICITY_1, SEVIPER, SKIDDO, CLODSIRE!)
-                fp = os.path.join('/home/antigravity/pf_engine_run/game/Graphics/Characters', g.character_name + '.png')
+                fp = os.path.join(os.environ.get('PRISMFALL_GFX', '/home/antigravity/pf_engine_run/game/Graphics'), 'Characters', g.character_name + '.png')
                 if os.path.exists(fp):
                     sh = Image.open(fp).convert('RGBA')
                     fw, fh = sh.width // 4, sh.height // 4
