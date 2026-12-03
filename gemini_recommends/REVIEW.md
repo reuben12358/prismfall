@@ -825,3 +825,13 @@ each beat plays. Gemini's own ids are not registered or aliased: each spanned tw
   art/out. The proposal's `pf_cg_show` / `pf_cg_swap` / `pf_cg_hide` and `021_StoryCG.rb` do not exist (021 is
   `021_Scenes_Ch4.rb`), and none of the 49 `cg_*` pictures in graphics/Pictures is referenced by any plugin, layer or
   spec. Showing CGs is a Cutscenes feature to build once (next free number), then each chapter owner places its beats.
+
+### Batch 6C, Stormwatch Spire 744-746 (7a378247) — Chapter 12 verdict: **maps adopted; the broadcast re-staged**
+- **Adopted:** the three floors, the maintenance board (the script's words), the guards who don't look up, the breakers.
+- **Re-staged from story/31:** the Larch Papers were three boxes on a talk with Larch (the chapter's first key event);
+  the whole broadcast now plays as 746's autorun (5 -> 6, S131, the bomb, SIGNAL LOST) and hands over to 745, where the
+  SPLITTER CASING is a story item with Larch's and Odessa's lines (the debris gave `:STARPIECE`; Ch13 and Ch14 test for
+  the casing). The core housing's two narrator boxes are a sound and a shake.
+- **Not adopted:** a Zekrom sprite standing on the Tempest Altar at all times (09 #23 keeps the Wyrm unseen until Ch16;
+  it shows from S160 POSTGAME now), and Larch / Odessa on the roof before midnight (CH12_STEP 5 only; 324's lift is shut
+  until then).
