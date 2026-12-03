@@ -68,7 +68,6 @@ events:
         - 'Ilsa: The truth is a weapon. I''ve kept it sheathed for ten years.'
         - 'Ilsa: Don''t mistake that for mercy. Shall we?'
       - {script: 'pfm_set(:ch13_g12_tried)'}
-      - {script: 'EliteBattle.set(:nextBattleScript, { "lastOpp" => "Hush. They''re loud. Quiet them." }) if defined?(EliteBattle)'}
       - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_ILSA), double: false)'
         then:
         - '\pf[ILSA,neutral,,Warden Ilsa Marr]Ilsa: ...Quiet, for once.'

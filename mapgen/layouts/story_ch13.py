@@ -330,7 +330,7 @@ G12_FIGHT = [
             N('Ilsa', "I don't choose what it shows. You do."),
             N('Ilsa', "The truth is a weapon. I've kept it sheathed for ten years."),
             N('Ilsa', "Don't mistake that for mercy. Shall we?")]),
-        S('pfm_set(:ch13_g12_tried)'), ebdx_ace("Hush. They're loud. Quiet them."),
+        S('pfm_set(:ch13_g12_tried)'),                         # Hush's line: PrismfallSpeech::BARKS (Z-Power 006)
         IF('Prismfall.gym_battle(pfm_gym(:LEADER_ILSA), double: false)', G12_WIN)])]
 
 

@@ -67,6 +67,10 @@ module PrismfallSpeech
     [:RIVAL_KESTREL, "Kestrel", 250] => { :sendout => { :AEGISLASH => "I named her after the only person who never lied to me." } },
     [:RIVAL_KESTREL, "Kestrel", 251] => { :sendout => { :AEGISLASH => "I named her after the only person who never lied to me." } },
     [:RIVAL_KESTREL, "Kestrel", 252] => { :sendout => { :AEGISLASH => "I named her after the only person who never lied to me." } },
+    # Chapter 13 (story/32_SCRIPT_CH13.md): Gym 12, "(Her last Pokemon, Hatterene 'Hush':)".
+    [:LEADER_ILSA, "Ilsa", 0]   => { :sendout => { :HATTERENE => "Hush. They're loud. Quiet them." } },
+    [:LEADER_ILSA, "Ilsa", 100] => { :sendout => { :HATTERENE => "Hush. They're loud. Quiet them." } },
+    [:LEADER_ILSA, "Ilsa", 200] => { :sendout => { :HATTERENE => "Hush. They're loud. Quiet them." } },
     # Ruin Route R7, the Hijack: Gilded King Aurelius (story/42_SCRIPT_RUIN_KING.md). Gilgamesh's personality only
     # (Reuben 2026-11-24: no portals, no summoned weapons). "Mongrel" turns to delighted respect on Gilt's send-out and
     # is gone for good once Gilt is cornered (:ace_low), in his LoseText and after the battle.
