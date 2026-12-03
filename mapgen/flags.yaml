@@ -92,6 +92,7 @@ variables:
   # Gemini's batches 6C-6F (registered 2026-12-02 night by the audit from each layout's own constants; 556-560 and
   # 566-569 are DUNGEON_PUZZLES' Cinderhorn and Reverse Depths blocks)
   B6E_PRESSURE: 556  # batch6e_cinderhorn_volcano.py: Caldera Pressure Gauge (0..5; at 5, Caldera vents & resets)
+  # Gemini's batches 6G-6L (registered 2026-12-03 by the audit from each layout's own constants)
   G11_ARCHIVE_BITS: 455 # Gym 11 Dead-Letter Archive Mastery (332): 4-kingdom bitmask (1..15)
   G10_FALLS: 350      # Gym 10 (310-315): total falls through ice -> Liv hint tiers & Net-Mender reaction
   G10_RETURN_ROOM: 351 # Gym 10 (316): return room ID (310/311/312/315) for climb-out ladder
@@ -368,6 +369,124 @@ switches:
   B6F_DEWPOND_603: 792  # batch6f_ossaria_highlands.py: 603 The Highwold: Eternal Dew-Pond night shimmer cache
   B6F_SPRING_621: 793  # batch6f_ossaria_highlands.py: 621 The Leach Canyons: Secret clean side-canyon spring cache
   B6F_BURIAL_632: 794  # batch6f_ossaria_highlands.py: 632 The Kneeling Stones: Dusk shadow buried-door secret cache
+  # Gemini's batches 6G-6L (registered 2026-12-03 by the audit from each layout's own constants)
+  B6H_LOOM_A: 541  # batch6h_elowen_royal_way.py: Gossamer Heartwood Silk Anchor West
+  B6H_LOOM_B: 542  # batch6h_elowen_royal_way.py: Gossamer Heartwood Silk Anchor Center
+  B6H_LOOM_C: 543  # batch6h_elowen_royal_way.py: Gossamer Heartwood Silk Anchor East
+  B6G_FEN_BELL_648: 807  # batch6g_ashkaar_fen_isle.py: 648 The Weeping Fen: Secret Sunk Chapel Bell / Medicine-Runner's Sack cache
+  B6G_ISLE_LOGBOOK_658: 808  # batch6g_ashkaar_fen_isle.py: 658 Lantern Isle: Unlit Lighthouse Keeper's Logbook & Lamp-Oil Cache
+  B6G_ISLE_LAPRAS_658: 809  # batch6g_ashkaar_fen_isle.py: 658 Lantern Isle: South Cove Friendly Lapras encounter/gift
+  B6G_LAVATUBE_662: 810  # batch6g_ashkaar_fen_isle.py: 662 The Cinderglass Barrens: Secret Obsidian Lava-Tube discovery cache
+  B6G_LIVING_TREE_663: 811  # batch6g_ashkaar_fen_isle.py: 663 The Petrified Ashwood: Secret Living-Heart Stone Tree cache
+  B6G_ADIT_672: 812  # batch6g_ironreach_quarry_echo.py: 672 The Long Drop: Secret Pit-Fighter's Iron-Handprint Side Adit
+  B6G_BLEEDING_ROOT_680: 813  # batch6g_rootdeep_lanternroot.py: 680 The Rootdeep: Secret "The Root That Bleeds" cut root inspected
+  B6G_BRIDGE_A_684: 814  # batch6g_ironreach_quarry_echo.py: 684 Grudgestone Quarry 1F: West Counterweight Haul-Span A raised
+  B6G_BRIDGE_B_684: 815  # batch6g_ironreach_quarry_echo.py: 684 Grudgestone Quarry 1F: East Counterweight Haul-Span B raised
+  B6G_BRIDGE_C_684: 816  # batch6g_ironreach_quarry_echo.py: 684 Grudgestone Quarry 1F: North Derrick & NW Seam Haul-Span C raised
+  B6G_DERRICK_BRAKE_684: 817  # batch6g_ironreach_quarry_echo.py: 684 Grudgestone Quarry 1F: Central Derrick Brake released (opens North B1F portcullis)
+  B6G_SABLEYE_685: 818  # batch6g_ironreach_quarry_echo.py: 685 Grudgestone Quarry B1F: Static Gem-Seam Guardian Sableye (Lv 44) settled
+  B6G_TM60_685: 819  # batch6g_ironreach_quarry_echo.py: 685 Grudgestone Quarry B1F: Grudgestone Relic Pedestal (TM60 Drain Punch + ROCKGEM)
+  B6G_TIMBURR_688: 820  # batch6g_ironreach_quarry_echo.py: 688 Echo Coliseum: Static Bleed-Touched Timburr (Lv 42) settled
+  B6G_RELIQ_688: 821  # batch6g_ironreach_quarry_echo.py: 688 Echo Coliseum: Echo Coliseum Bleed Reliquary (EXPERTBELT + MUSCLEBAND)
+  B6G_BLEEDING_DONE_690: 822  # batch6g_rootdeep_lanternroot.py: 690 Lanternroot: Miner's Wife "The Root That Bleeds" sidequest completed
+  B6G_ENGINE_692: 823  # batch6g_ironreach_quarry_echo.py: 692 The Tailings: Secret Tailings Slide Buried Engine House (ASSAULTVEST + IRONBALL)
+  B6H_PRISM_GROTTO_681: 826  # batch6h_elowen_royal_way.py: 681 Prism Falls: Secret Inverted Rainbow Grotto behind falls
+  B6H_HEDGE_DOOR_693: 827  # batch6h_elowen_royal_way.py: 693 The Briarway: Secret Gardeners' Door in the hedge
+  B6H_GERALD_682: 828  # batch6h_elowen_royal_way.py: 682 The Royal Chase: EL_GERALD royal Scatterbugs completed
+  B6H_WICK_HYMN_698: 829  # batch6h_elowen_royal_way.py: 698 Hollow Sanctuary: Brother Wick early Hymn verse & blessing
+  B6H_ROOT_SHRINE_698: 830  # batch6h_elowen_royal_way.py: 698 Hollow Sanctuary: Ancient Root Sanctuary Shrine cache
+  B6H_LOOM_VAULT_703: 831  # batch6h_elowen_royal_way.py: 703 Gossamer Heartwood: Silk-Loom Resonance Vault cache
+  B6H_OLD_PINCER_703: 832  # batch6h_elowen_royal_way.py: 703 Gossamer Heartwood: Old Pincer Lv 62 boss defeated & PINSIRITE claimed
+  B6H_GATE_A_699: 833  # batch6h_meridian_hart_hoarwood.py: 699 Meridian Black Site: West Cryo-Reactor Laser Catwalk A powered
+  B6H_GATE_B_699: 834  # batch6h_meridian_hart_hoarwood.py: 699 Meridian Black Site: East Telemetry Laser Catwalk B powered
+  B6H_GATE_C_699: 835  # batch6h_meridian_hart_hoarwood.py: 699 Meridian Black Site: North Cradle / NW Prototype Catwalk C powered
+  B6H_OVERRIDE_699: 836  # batch6h_meridian_hart_hoarwood.py: 699 Meridian Black Site: Mainframe Override Clearance (opens Cradle Bulkhead)
+  B6H_CRADLE_CACHE_699: 837  # batch6h_meridian_hart_hoarwood.py: 699 Meridian Black Site: Type: Null Cradle Memory-Drive Archive
+  B6H_PROTO_CACHE_699: 838  # batch6h_meridian_hart_hoarwood.py: 699 Meridian Black Site: Genesect Prototype Bay Mastery Dossier Cache
+  B6H_HART_EYE_700: 839  # batch6h_meridian_hart_hoarwood.py: 700 The Hart's Run: Secret Carved White Hart's Eye Trapdoor Cache
+  B6H_WARM_LODGE_701: 840  # batch6h_meridian_hart_hoarwood.py: 701 The Hoarwood: Secret Warm-Room Royal Hunting Lodge Cache
+  B6H_STAG_START_710: 841  # batch6h_frostfang_snowbriar.py: 710 Snowbriar: IS_WHITE_STAG quest started with Lodge-Keeper
+  B6H_STAG_DONE_701: 842  # batch6h_meridian_hart_hoarwood.py: 701 The Hoarwood: IS_WHITE_STAG resolved
+  B6H_FANG_CLEFT_704: 843  # batch6h_frostfang_snowbriar.py: 704 Frostfang Pass 1F: Secret Frozen Fang-Cleft Cache
+  B6H_SUMMIT_CACHE_705: 844  # batch6h_frostfang_snowbriar.py: 705 Frostfang Pass 2F: Summit Watch-Cairn Relic Cache
+  B6I_GROVE_CORRIDOR_708: 845  # batch6i_isenmar_bride_whalebone.py: 708 The Bride Grove: 6-Node Root-Resonance Safe Corridor open
+  B6I_GROVE_NODE_1: 846  # batch6i_isenmar_bride_whalebone.py: 708 Root-Node 1 calmed
+  B6I_GROVE_NODE_2: 847  # batch6i_isenmar_bride_whalebone.py: 708 Root-Node 2 calmed
+  B6I_GROVE_NODE_3: 848  # batch6i_isenmar_bride_whalebone.py: 708 Root-Node 3 calmed
+  B6I_GROVE_NODE_4: 849  # batch6i_isenmar_bride_whalebone.py: 708 Root-Node 4 calmed
+  B6I_GROVE_NODE_5: 850  # batch6i_isenmar_bride_whalebone.py: 708 Root-Node 5 calmed
+  B6I_GROVE_NODE_6: 851  # batch6i_isenmar_bride_whalebone.py: 708 Root-Node 6 calmed (sets S845)
+  B6I_GROVE_BISCUIT_708: 852  # batch6i_isenmar_bride_whalebone.py: 708 Secret Ogerpon Biscuit-Hollow relic
+  B6I_WHALE_BLANK_712: 853  # batch6i_isenmar_bride_whalebone.py: 712 Secret Blank Last Arch inner carving cache
+  B6I_JUNO_SPEECH3_712: 854  # batch6i_isenmar_bride_whalebone.py: 712 Juno's 3rd Thane-Speech rehearsal witnessed
+  B6I_SLED_WRECK_720: 855  # batch6i_isenmar_bride_whalebone.py: 720 Secret Ice-Locked Wreck cache
+  B6I_CREVASSE_SHIP_721: 856  # batch6i_isenmar_bride_whalebone.py: 721 Secret Crevasse Airship-That-Never-Left cache
+  B6I_GROTTO_VALVE_A: 857  # batch6i_cloudstair_grotto.py: 723 West Ebb-Sluice Valve lowered (opens mid-cavern weir -> East Chamber)
+  B6I_GROTTO_VALVE_B: 858  # batch6i_cloudstair_grotto.py: 723 East Flood-Sluice Valve lowered (opens North Tide-Pool Sanctuary -> SLOWBRONITE)
+  B6I_GROTTO_RELIC_723: 859  # batch6i_cloudstair_grotto.py: 723 Deep Grotto Luminous Reliquary cache
+  B6I_CLIMB_WINCH_724: 860  # batch6i_cloudstair_grotto.py: 724 Cloudstair Lower Piton Winch Shortcut extended
+  B6I_INNER_DAMPER_A: 861  # batch6i_cloudstair_grotto.py: 725 Cloudstair Inner West Wind-Shaft Damper A closed
+  B6I_INNER_DAMPER_B: 862  # batch6i_cloudstair_grotto.py: 725 Cloudstair Inner East Wind-Shaft Damper B closed (unlocks North Summit Shutter)
+  B6I_SUMMIT_RELAY_726: 863  # batch6i_cloudstair_grotto.py: 726 Cloudstair Summit Directorate Searchlight Relay Box jammed
+  B6I_STILLWATER_ECHO_728: 864  # batch6i_stillwater_anchorhold.py: 728 Stillwater: Hanging Waterfall Suspended-Moment Echo Relic
+  B6I_CUT_LOOSE_START_730: 865  # batch6i_stillwater_anchorhold.py: 730 Anchorhold: ZE_COURIER ("Cut Loose") accepted from Anchor-Smithy Pilot
+  B6I_CUT_LOOSE_DONE_730: 866  # batch6i_stillwater_anchorhold.py: 730 Anchorhold: ZE_COURIER resolved (EventMon Klefki Lv 50 PRANKSTER or Meridian)
+  B6I_LARCH_BOARDED_730: 867  # batch6i_stillwater_anchorhold.py: 730 Anchorhold: Ch11 Close "LARCH SPEAKS TONIGHT" boarding triggered
+  B6I_UNUSED_MAST_732: 868  # batch6i_stillwater_anchorhold.py: 732 The Tetherline: Secret Unused-Mast Maintenance Cradle cache
+  B6J_GROUNDED_COND_740: 869  # batch6j_zenith_verdigris.py: 740 Conductors' Causeway: Secret Grounded Conductor quiet cache
+  B6J_PUDDLE_REFLECT_740: 870  # batch6j_zenith_verdigris.py: 740 Conductors' Causeway: Ch12 Cliffhanger lagging puddle reflection seen
+  B6J_GREENHOUSE_BEE_741: 871  # batch6j_zenith_verdigris.py: 741 The Wired Wood: Secret Clockwork Greenhouse-Factory cache
+  B6J_VERDIGRIS_BELL_750: 872  # batch6j_zenith_verdigris.py: 750 Verdigris: Oxidized Patina-Bell Artisan keepsake quest
+  B6J_SUNWISE_SECRET_755: 873  # batch6j_widdershins_kingsmead_barrows.py: 755 Widdershins Walk: Turn sunwise three times sundial secret cache
+  B6J_FARRIER_FORGE_756: 874  # batch6j_widdershins_kingsmead_barrows.py: 756 Kingsmead: Untended eternal farrier's forge secret
+  B6J_HORSE_FAIR_756: 875  # batch6j_widdershins_kingsmead_barrows.py: 756 Kingsmead: Horse-fair paddock racing errand completed
+  B6J_EMPTY_MIRROR_760: 876  # batch6j_widdershins_kingsmead_barrows.py: 760 The Obsidian Barrows: Secret mirror with no tomb behind it
+  B6J_SHADOWS_UP_760: 877  # batch6j_widdershins_kingsmead_barrows.py: 760 The Obsidian Barrows: AN_SHADOWS_UP ("Shadows Fall Upward") sidequest
+  B6J_BEHIND_FALL_761: 878  # batch6j_widdershins_kingsmead_barrows.py: 761 Spinefall Gorge: Secret dry cave behind the fossil waterfall
+  B6J_GEODE1F_PRISM_A: 879  # batch6j_geode_yesterdays.py: 764 Geode Hollow 1F: West Quartz Prism attuned (opens East Bridge Barrier)
+  B6J_GEODE1F_PRISM_B: 880  # batch6j_geode_yesterdays.py: 764 Geode Hollow 1F: East Tourmaline Prism attuned (opens North Stairwell to B1F)
+  B6J_GEODEB1_NODE_1: 881  # batch6j_geode_yesterdays.py: 765 Geode Hollow B1F: West Amethyst Prism Node aligned (opens East Gallery Barrier)
+  B6J_GEODEB1_NODE_2: 882  # batch6j_geode_yesterdays.py: 765 Geode Hollow B1F: East Sapphire Prism Node aligned (opens North Emerald Barrier)
+  B6J_GEODEB1_NODE_3: 883  # batch6j_geode_yesterdays.py: 765 Geode Hollow B1F: North Emerald Prism Node aligned (opens Central Core Sanctum)
+  B6J_GEODEB1_HEART: 884  # batch6j_geode_yesterdays.py: 765 Geode Hollow B1F: Central Amethyst Heart-Crystal Reliquary claimed
+  B6J_EARLIER_YOU_772: 885  # batch6j_geode_yesterdays.py: 772 Yesterday's Road: Secret "Earlier You" traveller encounter
+  B6J_SYNOD_TOLL_772: 886  # batch6j_geode_yesterdays.py: 772 Yesterday's Road: Twin Synod Double-End Toll receipt
+  B6K_HOLLOW_DRUM_773: 887  # batch6k_ossaria_vertebrae_hindmoor.py: 773 The Vertebrae: Canon Secret Hollow 4th Stone Drum
+  B6K_DRILL_NINE_773: 888  # batch6k_ossaria_vertebrae_hindmoor.py: 773 The Vertebrae: Meridian Survey Post Drill Nine report
+  B6K_TOOTH_CAVE_780: 889  # batch6k_ossaria_vertebrae_hindmoor.py: 780 The Jawbone Ridge: Canon Secret Cave in the Largest Tooth
+  B6K_SLIVER_780: 890  # batch6k_ossaria_vertebrae_hindmoor.py: 780 The Jawbone Ridge: Ch15 Glassfall Sliver #1 at Highest-Tooth Cairn
+  B6K_AIRSHIP_781: 891  # batch6k_ossaria_vertebrae_hindmoor.py: 781 Hindmoor: Ch14 Cliffhanger Meridian Sponsor Airship Flyover Cutscene
+  B6K_BACK_COTTAGE_781: 892  # batch6k_ossaria_vertebrae_hindmoor.py: 781 Hindmoor: Canon Secret Walk-Backwards Moor Cottage
+  B6K_SLIVER_781: 893  # batch6k_ossaria_vertebrae_hindmoor.py: 781 Hindmoor: Ch15 Glassfall Sliver #2 in shallow standing pool
+  B6K_SEAL_A_783: 894  # batch6k_ossaria_vertebrae_hindmoor.py: 783 Duneholt Undersands: West Telluric Unown Seal Obelisk A
+  B6K_SEAL_B_783: 895  # batch6k_ossaria_vertebrae_hindmoor.py: 783 Duneholt Undersands: East Aquifer Valve Seal Obelisk B
+  B6K_SLIVER_783: 896  # batch6k_ossaria_vertebrae_hindmoor.py: 783 Duneholt Undersands: Ch14 Glassfall Sliver #5 in Unown Glyph Chamber
+  B6K_MINE1F_BREAKER_A: 897  # batch6k_darkglass_stonesleep.py: 784 Darkglass Mine 1F: West Junction Breaker A (opens East Blast Door A)
+  B6K_MINE1F_HOIST_B: 898  # batch6k_darkglass_stonesleep.py: 784 Darkglass Mine 1F: East Hoist Counterweight Lever B (opens North Blast Door B)
+  B6K_MINEB1_RELAY_A: 899  # batch6k_darkglass_stonesleep.py: 785 Darkglass Mine B1F: West Directorate Relay A (opens East Bulkhead A)
+  B6K_MINEB1_FUSE_B: 900  # batch6k_darkglass_stonesleep.py: 785 Darkglass Mine B1F: East Shot-Lamp Fuse Box B (opens North Darkglass Vault Door B)
+  B6K_BONEWRIGHT_788: 901  # batch6k_darkglass_stonesleep.py: 788 Stonesleep: Bonewright Petrified Tooth Fossil Relic claimed
+  B6K_DARK_DOOR_790: 902  # batch6k_downflame_slag_mesa.py: 790 Downflame Road: Canon Secret Blown-Out Candle Dark Doorway
+  B6K_SUNDIAL_800: 903  # batch6k_downflame_slag_mesa.py: 800 The Noonless Road: Canon Secret One-Minute Working Sundial
+  B6K_SLIVER_800: 904  # batch6k_downflame_slag_mesa.py: 800 The Noonless Road: Ch15 Glassfall Sliver #4 behind NOON 1 MILE milestone
+  B6K_SLIVER_801: 905  # batch6k_downflame_slag_mesa.py: 801 The Slag Mesa: Ch16 Glassfall Sliver #1 inside Slagglass bubble
+  B6K_HEATMOR_801: 906  # batch6k_downflame_slag_mesa.py: 801 The Slag Mesa: Static EventMon Heatmor "Torch" (Lv 67, Flash Fire)
+  B6K_SLAG_SHAPE_801: 907  # batch6k_downflame_slag_mesa.py: 801 The Slag Mesa: Canon Secret Cooled Slag Flow Shaped Round Something Large
+  B6L_NIGHT_TIDE_810: 908  # batch6l_dry_tide_smokestack.py: 810 The Dry Tide: Canon Secret "At night you can hear the tide. Follow it."
+  B6L_STACK9_HOLLOW_811: 909  # batch6l_dry_tide_smokestack.py: 811 The Smokestack Parade: Canon Secret "Stack 9 has no furnace under it."
+  B6L_THROAT_GATE_852: 910  # batch6l_throat_blindwater_deep.py: 852 The Throat: Ch18 Opening Beat (Corvin or Wenlow satchel inspected)
+  B6L_SLIVER_852: 911  # batch6l_throat_blindwater_deep.py: 852 The Throat: Ch18 Glassfall Sliver #1 at the Echo-Ledge
+  B6L_CHAPEL_852: 912  # batch6l_throat_blindwater_deep.py: 852 The Throat: Canon Secret Air Pocket Smugglers' Chapel
+  B6L_SLIVER_840: 913  # batch6l_throat_blindwater_deep.py: 840 The Blindwater: Ch18 Glassfall Sliver #2 on central Surf Dry Island
+  B6L_LUMEN_PIER_840: 914  # batch6l_throat_blindwater_deep.py: 840 The Blindwater: Canon Secret Side Channel under Lumen's Foundations
+  B6L_DEEP_TENDRIL_A_844: 915  # batch6l_throat_blindwater_deep.py: 844 Lightless Deep 1F: West Crystal-Vine Resonance Valve A (opens Barrier A)
+  B6L_DEEP_TENDRIL_B_844: 916  # batch6l_throat_blindwater_deep.py: 844 Lightless Deep 1F: East Crystal-Vine Resonance Valve B (opens North Seal B)
+  B6L_MURAL_844: 917  # batch6l_throat_blindwater_deep.py: 844 Lightless Deep 1F: Ancient Loyal Three & Gossamer Ogre Mural read
+  B6L_CORVIN_ROUNDS_844: 918  # batch6l_throat_blindwater_deep.py: 844 Lightless Deep 1F: Corvin Hangout "Rounds" / Mother Gutter Ledger echo
+  B6L_SANCTUM_SEAL_845: 919  # batch6l_throat_blindwater_deep.py: 845 Lightless Deep B1F: Sweetrot Chain Anchor (opens Inner Sanctum Seal)
+  B6L_SLIVER_848: 920  # batch6l_inverted_ward_gloamwood.py: 848 The Inverted Ward: Ch18 Glassfall Sliver #3 on the ceiling-as-floor
+  B6L_BED_NINE_848: 921  # batch6l_inverted_ward_gloamwood.py: 848 The Inverted Ward: Bed Nine Choir ledger + TM92 Trick Room
+  B6L_LATE_CLEARING_841: 922  # batch6l_inverted_ward_gloamwood.py: 841 The Gloamwood Verge: Canon Secret "always one hour later" sundial clearing
   G11_L6: 455         # Gym 11 Gust Deck (331): Lane L6 direction (OFF P3->P1, ON P1->P3)
   G11_CHUTE_DONE: 456 # Gym 11 Mail Chute (332): All 3 Pigeonholes filled, North Shutter open
   G11_ARCHIVE_DONE: 457 # Gym 11 Dead-Letter Archive Mastery (332): 4 parcels sorted + Morwen bundle kept
