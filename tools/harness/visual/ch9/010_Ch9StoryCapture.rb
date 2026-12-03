@@ -213,7 +213,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch9story")
       $scene.disposeSpritesets rescue nil
       $scene.createSpritesets
       $game_map.need_refresh = true
-      self.every = 45
+      self.every = (ENV["SHOT_EVERY"] || 150).to_i
       self.auto = true
       t0 = System.uptime
       if ENV["CH9_FROM"] == "gym"                    # debugging only: start at the gym with K4 set by hand

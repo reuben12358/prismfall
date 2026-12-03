@@ -209,7 +209,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
       $scene.disposeSpritesets rescue nil
       $scene.createSpritesets
       $game_map.need_refresh = true
-      self.every = 45
+      self.every = (ENV["SHOT_EVERY"] || 150).to_i
       self.auto = true
       t0 = System.uptime
       # --- 261: "Morning"
