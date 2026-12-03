@@ -1927,6 +1927,68 @@ ShowArea = true
 BattleBack = desert
 MapPosition = 0,18,3
 #-------------------------------
+[820]   # The Hanging Stair
+Name = The Hanging Stair
+ShowArea = true
+Outdoor = true
+MapPosition = 0,19,16
+#-------------------------------
+[821]   # The Drownings
+Name = The Drownings
+ShowArea = true
+Outdoor = true
+DiveMap = 822
+Weather = Rain,20
+MapPosition = 0,18,19
+#-------------------------------
+[822]   # Under the Drownings
+Name = Under the Drownings
+ShowArea = true
+Underwater = true
+MapPosition = 0,17,19
+#-------------------------------
+[824]   # Aurelia - Drowned Spires
+Name = Aurelia - Drowned Spires
+ShowArea = true
+Underwater = true
+MapPosition = 0,16,19
+#-------------------------------
+[825]   # Aurelia - Air Halls
+Name = Aurelia - Air Halls
+ShowArea = true
+MapPosition = 0,16,19
+#-------------------------------
+[826]   # Aurelia - Gilded Throne Vault
+Name = Aurelia - Gilded Throne Vault
+ShowArea = true
+MapPosition = 0,16,19
+#-------------------------------
+[828]   # Ironbloom
+Name = Ironbloom
+ShowArea = true
+Outdoor = true
+MapPosition = 0,21,16
+#-------------------------------
+[830]   # Midstair
+Name = Midstair
+ShowArea = true
+Outdoor = true
+HealingSpot = 830,32,23
+MapPosition = 0,19,17
+#-------------------------------
+[831]   # Midstair Pokémon Center
+Name = Midstair Pokémon Center
+ShowArea = false
+HealingSpot = 830,32,23
+MapPosition = 0,19,17
+#-------------------------------
+[832]   # The Brink
+Name = The Brink
+ShowArea = true
+Outdoor = true
+Weather = Storm,40
+MapPosition = 0,20,16
+#-------------------------------
 [860]   # The Gloamwood
 Name = The Gloamwood
 Outdoor = true

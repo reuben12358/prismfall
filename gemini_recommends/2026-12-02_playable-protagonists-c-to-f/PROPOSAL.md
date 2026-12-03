@@ -138,3 +138,48 @@ SurfFishCharset = PLAYER_F_surffish_offset
 | `PLAYER_F_surffish_offset.png` | `384×320` | `96×80` | `(48, 60)` | `True` | `0` | `0` | `0px` | `16` | `0` | `5916` | `912f4a95c540` |
 
 *(Byte-identical walk aliases `trainer_PLAYER_A.png` through `trainer_PLAYER_F.png` are also triple-synced across all 3 character folders.)*
+
+---
+
+## 4. Complete Battle / VS / Portrait / Cutscene Pose Suite (`PLAYER_C`–`PLAYER_F` — 64 New Game-Ready Assets)
+
+- **Update Date:** 2026-12-03
+- **Status:** **COMPLETE & TRIPLE-SYNCED (`64/64 PASS`)** — All four new playable protagonists (`PLAYER_C` Wren, `PLAYER_D` Sera, `PLAYER_E` Vale, `PLAYER_F` Talia) now have **100% asset parity** with `PLAYER_A` and `PLAYER_B` across EBDX VS Cut-Ins, 16-frame B2W2 Animated Battle Fronts, 5-frame Official B2W2 Battle Back Throws, 12-file Pixel-Locked Dialogue Portrait Sets, and 4-cell Cutscene Acting Pose Strips.
+- **Triple-Synced Byte-Identically (SHA-256 verified, 192 copies)** across:
+  1. `graphics/{EBDX/VS,Trainers,Portraits,Characters}/`
+  2. `art/out/Graphics/{EBDX/VS,Trainers,Portraits,Characters}/`
+  3. `/home/antigravity/pf_engine_run/game/Graphics/{EBDX/VS,Trainers,Portraits,Characters}/`
+- **Visual Proofs:**
+  - Full Art Suite Proof (`1340×1366`): `previews/226_protagonists_c_to_f_full_art_suite_proof.png`
+  - Live 6-Protagonist Animated Front (16f) + Back Throw (5f) GIF (`1050×444`): `previews/226_protagonists_c_to_f_battle_anims.gif`
+- **Wiring Validator:** `python3 tools/check_art_wiring.py` exits `0` (`0 error(s)`).
+
+### A. Verified 64-Asset QA Audit Summary
+
+| Protagonist | VS Cut-In (`EBDX/VS/`) `256×136` | Battle Front (`Trainers/`) `2560×160` (16f) | Battle Back (`Trainers/`) `800×160` (5f) | Dialogue Portraits (`Portraits/`) `96×96` (12 files) | Cutscene Pose (`Characters/`) `128×48` (4f) |
+|---|---|---|---|---|---|
+| **`PLAYER_C` (Wren)** | `32c` · `by=136` · `exact2x` · `semi=0` · `87b689c9206a` | `26c` · `by=158` · `0px` drift · B2W2 `Blue` · `cc1e3a52e7bf` | `28c` · `by=160` · `F5/F1=0.79` · B/W `Hilbert` · `48dbb9dd8cc3` | `12/12` (`<=19c`, `semi=0`, `0px` head/collar drift) | `15c` · `pose_PLAYER_C.png` · `d902413c16c3` |
+| **`PLAYER_D` (Sera)** | `34c` · `by=136` · `exact2x` · `semi=0` · `ad485376e749` | `26c` · `by=158` · `0px` drift · B2W2 `Skyla` · `9d80203a664c` | `28c` · `by=160` · `F5/F1=0.87` · B/W `Hilda` · `b4ea01ef6062` | `12/12` (`<=19c`, `semi=0`, `0px` head/collar drift) | `15c` · `pose_PLAYER_D.png` · `f2adfacfff0e` |
+| **`PLAYER_E` (Vale)** | `31c` · `by=136` · `exact2x` · `semi=0` · `2f9dcd17b016` | `26c` · `by=158` · `0px` drift · B2W2 `N` · `ef04ffbb4f8e` | `28c` · `by=160` · `F5/F1=0.81` · B2W2 `Hugh` · `f79f78567522` | `12/12` (`<=21c`, `semi=0`, `0px` head/collar drift) | `14c` · `pose_PLAYER_E.png` · `5489c2033369` |
+| **`PLAYER_F` (Talia)** | `34c` · `by=136` · `exact2x` · `semi=0` · `68a5f631b7a3` | `26c` · `by=158` · `0px` drift · B2W2 `Gardenia` · `dfda9a25aeb1` | `28c` · `by=160` · `F5/F1=0.82` · B2W2 `Bianca` · `eee45d3caad8` | `12/12` (`<=18c`, `semi=0`, `0px` head/collar drift) | `15c` · `pose_PLAYER_F.png` · `0d47792aae0a` |
+
+*(Every single asset across all 64 files passed `exact2x=True`, `semi=0`, `orphans=0`. Each protagonist's 12 portrait files include `PLAYER_X.png` plus `_neutral`, `_happy`, `_angry`, `_sad`, `_surprised`, `_shocked`, `_panic`, `_smug`, `_blush`, `_crying`, and `_deadpan`. Each cutscene pose sheet maps 1:1 to `PLAYER_A`/`PLAYER_B`'s 4 acting slots: `0 => :determined`, `1 => :recoil`, `2 => :thoughtful`, `3 => :reach`.)*
+
+### B. Updated Claude Integration Wiring Notes (Full 6-Protagonist Playability)
+
+With all 64 battle/VS/portrait/pose files now on disk (in addition to the 36 overworld sheets + 6 `trainer_PLAYER_*` aliases from Section 1), **zero placeholder fallbacks are needed** when enabling `pbChangePlayer(1..6)`:
+
+1. **`pbs/trainer_types.txt`:** Add `[PLAYER_C]`, `[PLAYER_D]`, `[PLAYER_E]`, `[PLAYER_F]` mirroring `[PLAYER_A]` / `[PLAYER_B]` (appropriate `Gender = Male / Female / Unknown`).
+2. **`pbs/metadata.txt` & `plugins/Prismfall Core/026_PlayerLooks.rb`:** Wire Slots `3..6` as shown in Section 2 above — `Graphics/Trainers/PLAYER_{C..F}.png` and `_back.png` now pass all existence checks natively.
+3. **`plugins/Prismfall EBDX Bridge/010_Bridge_VersusIntro.rb` (`THEMES`):** Register dedicated existing VS band themes for the 4 new player busts:
+   ```ruby
+   "PLAYER_C" => :teal,
+   "PLAYER_D" => :red,
+   "PLAYER_E" => :violet,
+   "PLAYER_F" => :green,
+   ```
+4. **`plugins/Prismfall Cutscenes/014_Portraits.rb`:** Extend dynamic `:PLAYER` portrait resolution so player trainer types `:PLAYER_C`..`:PLAYER_F` resolve to `PLAYER_C`..`PLAYER_F` portraits (matching `:PLAYER_A`/`:PLAYER_B`), and update `tools/check_art_wiring.py` line 191 (`PLAYER_A..PLAYER_F`) once wired.
+5. **`plugins/Prismfall Cutscenes/018_ExpressiveDialogue.rb`:**
+   - Extend `resolve_character` regex (`/\APLAYER_[A-F]\z/i`)
+   - Add `:PLAYER_C`..`:PLAYER_F` entries to `POSE_NAMES` (`{ :determined => 0, :recoil => 1, :thoughtful => 2, :reach => 3 }`) and `RESTRAINED_POSES` (`{ :angry => 0, :shocked => 1, :panic => 1, :sad => 3 }`) matching `:PLAYER_A` & `:PLAYER_B`.
+
