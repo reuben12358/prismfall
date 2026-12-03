@@ -60,8 +60,7 @@ events:
   name: RockClimb(6) Lower Face Up
   at: [22, 45]
   pages:
-  - graphic: {tile: 24006}
-    trigger: action
+  - trigger: action
     commands:
     - {script: "if defined?(pbRockClimb) && $player && $player.badge_count >= 10 && $player.get_pokemon_with_move(:ROCKCLIMB)\n  pbRockClimb(6)\nelsif pbConfirmMessage(_INTL(\"\
         Porters' iron pitons scale this sheer cliff face! Climb up the handholds?\"))\n  pbSEPlay(\"Rock climb\", 80, 100) rescue pbSEPlay(\"Player jump\", 80, 100)\n\
@@ -70,8 +69,7 @@ events:
   name: RockClimb(6) Lower Face Down
   at: [22, 41]
   pages:
-  - graphic: {tile: 24006}
-    trigger: action
+  - trigger: action
     commands:
     - {script: "if defined?(pbRockClimb) && $player && $player.badge_count >= 10 && $player.get_pokemon_with_move(:ROCKCLIMB)\n  pbRockClimb(6)\nelsif pbConfirmMessage(_INTL(\"\
         Climb back down the porters' piton wall to the lower ledge?\"))\n  pbSEPlay(\"Rock climb\", 80, 100) rescue pbSEPlay(\"Player jump\", 80, 100)\n  pbFadeOutIn\
@@ -80,8 +78,7 @@ events:
   name: RockClimb(6) Upper Face Up
   at: [44, 32]
   pages:
-  - graphic: {tile: 24006}
-    trigger: action
+  - trigger: action
     commands:
     - {script: "if defined?(pbRockClimb) && $player && $player.badge_count >= 10 && $player.get_pokemon_with_move(:ROCKCLIMB)\n  pbRockClimb(6)\nelsif pbConfirmMessage(_INTL(\"\
         Porters' iron pitons scale this sheer cliff face! Climb up the handholds?\"))\n  pbSEPlay(\"Rock climb\", 80, 100) rescue pbSEPlay(\"Player jump\", 80, 100)\n\
@@ -90,8 +87,7 @@ events:
   name: RockClimb(6) Upper Face Down
   at: [44, 28]
   pages:
-  - graphic: {tile: 24006}
-    trigger: action
+  - trigger: action
     commands:
     - {script: "if defined?(pbRockClimb) && $player && $player.badge_count >= 10 && $player.get_pokemon_with_move(:ROCKCLIMB)\n  pbRockClimb(6)\nelsif pbConfirmMessage(_INTL(\"\
         Climb back down the porters' piton wall to the lower ledge?\"))\n  pbSEPlay(\"Rock climb\", 80, 100) rescue pbSEPlay(\"Player jump\", 80, 100)\n  pbFadeOutIn\

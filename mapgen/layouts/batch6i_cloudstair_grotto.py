@@ -161,9 +161,9 @@ def _rock_climb_pair(events, name_prefix, bot_at, top_at, steps, tid, dest_up, d
         'end'
     )
     events.append({'type': 'event', 'name': f'RockClimb({steps}) {name_prefix} Up', 'at': list(bot_at),
-                   'pages': [{'graphic': {'tile': lad_t}, 'trigger': 'action', 'commands': [{'script': up_rb}]}]})
+                   'pages': [{'trigger': 'action', 'commands': [{'script': up_rb}]}]})
     events.append({'type': 'event', 'name': f'RockClimb({steps}) {name_prefix} Down', 'at': list(top_at),
-                   'pages': [{'graphic': {'tile': lad_t}, 'trigger': 'action', 'commands': [{'script': dn_rb}]}]})
+                   'pages': [{'trigger': 'action', 'commands': [{'script': dn_rb}]}]})
 
 
 # =================================================================================================

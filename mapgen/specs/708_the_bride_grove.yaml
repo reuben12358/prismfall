@@ -13,6 +13,8 @@ metadata:
   Bicycle: false
   MapPosition: [0, 8, 10]
   BattleBack: forest
+walk_from:
+- [28, 30]
 gates:
 - name: 708 Bride Grove 6-Node Bleed Veil Gate
   from:
@@ -176,7 +178,9 @@ events:
   name: Bleed Veil Barrier 27
   at: [27, 36]
   pages:
-  - graphic: {tile: 22888}
+  - graphic: {sprite: pf_bleed_veil_door, dir: down}
+    step_anime: true
+    dir_fix: true
     trigger: action
     commands:
     - {script: 'cnt = (846..851).count { |s| $game_switches[s] }
@@ -200,7 +204,9 @@ events:
   name: Bleed Veil Barrier 28
   at: [28, 36]
   pages:
-  - graphic: {tile: 22888}
+  - graphic: {sprite: pf_bleed_veil_door, dir: down}
+    step_anime: true
+    dir_fix: true
     trigger: action
     commands:
     - {script: 'cnt = (846..851).count { |s| $game_switches[s] }
@@ -224,7 +230,9 @@ events:
   name: Bleed Veil Barrier 29
   at: [29, 36]
   pages:
-  - graphic: {tile: 22888}
+  - graphic: {sprite: pf_bleed_veil_door, dir: down}
+    step_anime: true
+    dir_fix: true
     trigger: action
     commands:
     - {script: 'cnt = (846..851).count { |s| $game_switches[s] }
@@ -248,7 +256,9 @@ events:
   name: Bleed Veil Barrier 30
   at: [30, 36]
   pages:
-  - graphic: {tile: 22888}
+  - graphic: {sprite: pf_bleed_veil_door, dir: down}
+    step_anime: true
+    dir_fix: true
     trigger: action
     commands:
     - {script: 'cnt = (846..851).count { |s| $game_switches[s] }

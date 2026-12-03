@@ -504,7 +504,7 @@ def build_708():
         E.append({
             'type': 'event', 'name': f'Bleed Veil Barrier {vx}', 'at': [vx, 36],
             'pages': [
-                {'graphic': {'tile': veil_tile}, 'trigger': 'action', 'commands': [{'script': veil_rb}]},
+                {'graphic': {'sprite': 'pf_bleed_veil_door', 'dir': 'down'}, 'step_anime': True, 'dir_fix': True, 'trigger': 'action', 'commands': [{'script': veil_rb}]},
                 {'cond': {'switch': S_GROVE_CORRIDOR_708}, 'trigger': 'action', 'through': True, 'commands': []},
                 {'cond': {'switch': S_LOYAL_THREE_DONE}, 'trigger': 'action', 'through': True, 'commands': []},
                 {'cond': {'switch': S_PUZZLE_SKIP}, 'trigger': 'action', 'through': True, 'commands': []},
@@ -722,8 +722,9 @@ def build_708():
     _assert_no_stump_big(Lr, '708 The Bride Grove')
     _verify_no_walkable_water(Lr, TID_WILD, '708 The Bride Grove', bridges=bridges)
     PG.guard(Lr, TID_WILD, [tuple(e['at']) for e in E])
+    E_open_708 = [e for e in E if not str(e.get('name', '')).startswith('Bleed Veil Barrier')]
     P6A._verify_map_strict(
-        Lr, TID_WILD, E, start=(14, 3), label='708 The Bride Grove',
+        Lr, TID_WILD, E_open_708, start=(14, 3), label='708 The Bride Grove',
         check_rubric=True, outdoor=True,
         must_be_clear=[(14, 3), (14, 1), (14, 12), (28, 39), (28, 34), (28, 26), (43, 23)],
     )
@@ -744,6 +745,7 @@ def build_708():
             'MapPosition': POS_708,
             'BattleBack': 'forest',
         },
+        'walk_from': [[28, 30]],
         'gates': [{
             'name': '708 Bride Grove 6-Node Bleed Veil Gate',
             'from': [[14, 3]],
