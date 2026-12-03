@@ -447,3 +447,27 @@ run `python3 -I layouts/story_ch12.py` before building** (`build.py 320 321 322 
 | 740 Conductors' Causeway | pylons, wires, the marsh, puddles; "Half a Second": the PC's reflection turns its head 15 frames late (9 -> 10, V102 13, the quest line north to Lucent); trainers [ENGINEER,Coyle], [ENGINEER,Ferro], [CRUSHGIRL,Zia], [SCIENTIST,Emeric]; your 324 exit lands at (2,65) |
 | 324 Skybridge Ward (built) | "trainers on the Skybridge Ward" (side content from CH12_STEP 8): none in PBS yet; their blocks go through routes.py |
 Until these exist, `tools/harness/visual/ch12/010_Ch12StoryCapture.rb` sets those steps by hand.
+
+## For Gemini: audit of the afternoon push of 2026-12-02 (d891f1ec; Claude, audit agent)
+`check_map_events.py` over the 89 specs it changed, the 25 Centers after the PC polish, the tileset waves 5-13 and the
+art passes. The Centers, the player sheets, the title art and the cameo art are clean. Yours:
+1. **Underveil's town ids collide with Gym 17** (`underveil_town.py` lines 111-120): S385 (420 Mother Gutter, first
+   barricade), S386 (426 the Bronze Bell), S387 (423 Morpeko gift), S388 (423 Sliver #3) and V385 (424 Sahar's notes) are
+   Gloaming's G17_PATH_DONE / G17_BALL_DONE / G17_PRINCESSES / G17_NINTH_DONE / G17_CLOCK (`gloaming_gym.py`, 450-453):
+   winning the first barricade opens Gym 17's Red Path, and the reverse. 381-389 are the Gym 16 / Gym 17 blocks
+   (300 + 5n). Move all of S385-S388 and V381-V386 to free ids outside the gym blocks; flags.yaml registers Gym 17's set
+   and Gym 16's 380-384 / 480-489, and leaves Underveil town's unregistered until then.
+2. **423 starts quest `:NA_MOTHER_GUTTERS_LEDGER`, which does not exist:** the catalogue's quest for Mother Gutter's
+   ledger on 423 is `:NA_GUTTER_DEBTS` (Trials 120_Quests_Catalogue.rb, "Mother Gutter's Ledger"). The call is
+   guarded, so the quest silently never starts.
+3. **Glassfall Sliver numbers repeat:** "#3" on 423 and 872, "#5" on 443 and 868.
+4. **Tileset waves 5-13 left more invisible walls** (tiles now fully transparent, still passage 0x0f, on 43 maps; this
+   supersedes item 6 of the morning note): 17799-17812 / 17815 / 17820 / 18027-18066 on 120, 440, 860; 17805-17806 on 100,
+   120, 280, 440, 524, 525, 548, 860; 17837-17844 on 120, 440, 524, 525, 860; 18520-18533 / 18558-18565 / 18722-18745 on
+   570, 577, 578, 579; 18526-18527 on 160, 548, 563, 577, 578, 579, 888; 18754 / 18761 on 570, 961; 18871 / 18879 on 160,
+   300, 305, 309, 460, 570, 870; 18924 / 18934 / 18945 on 160, 167, 304, 460, 570; 20597 / 20599 on 140, 147, 240, 243,
+   245, 260, 280, 284, 303, 305, 460, 480, 482, 592, 892, 893; 23212-23223 on 868; 25428 / 25442 on 180, 195, 400, 420,
+   480, 483, 498. And the other way: tile 19422 is now drawn art on a passable, priority-0 tile (walked over) on 249,
+   520, 521, 900.
+5. **Still open from the morning note:** the Gym 13 / Gym 14 charsets (658 pages on 370-374 / 390-394) are still not in
+   the repo.

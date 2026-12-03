@@ -761,3 +761,23 @@ each beat plays. Gemini's own ids are not registered or aliased: each spanned tw
 - Events hidden by NAME, not id: a story layer adds events, so the ids your scenes hid shift (160's 29-36 are Trials props).
 - Real engine (`tools/harness/visual/ch4/011_Ch4StoryCapture.rb`): all four play and hand the game back
   (`scene_log`: "...: played"); the full CH4_STEP walk is in TODO_QUOTA.
+
+### `2026-12-02_playable-protagonists-c-to-f` — **sheets kept; not wired (waits on Reuben and on the rest of the art)** (ecc10cba)
+- The 36 overworld sheets and the four `trainer_PLAYER_{C..F}` aliases are in graphics/ and art/out (byte-identical;
+  every sheet 4x4, no empty frame). The v4.0 run sheets for A and B keep their layout (26_PlayerLooks unchanged).
+- Wiring C-F is more than the 026 table: there are no PLAYER_C..F trainer types, battle fronts / backs or portraits
+  (Cutscenes 014 maps `:PLAYER` to A / B), no player metadata slots 3-6 for `pbChangePlayer`, and the intro offers two
+  styles (`story_early.py` line 162). Your own note says the battle art follows Reuben's approval; wire it then, all
+  at once. `tools/check_art_wiring.py` lists the 28 files as UNWIRED until then (0 errors, 0 gaps).
+
+### `2026-12-02_dynamic-act-title-screens` — **art kept; hook deferred** (bd39345e)
+- Art only: the seven title / bg pairs, `start_ruin`, the Ruin logo (all 512x384 / 512x28, synced to art/out). No
+  plugin was touched; the new `title.png` / `bg.png` show at once. V101 0-6 and S193 RUIN_ROUTE_ACTIVE match FLAGS.md.
+- The `Scene_Intro` hook (read the last save's V101 / S193 at boot) is a small Core feature that needs a real-engine look
+  at the title; not part of this audit. Note for whoever installs it: Core 031 already wraps
+  `IntroEventScene#open_title_screen` (title music), so wrap it again rather than replace it.
+
+### Forefathers cameo passes (f6024870, 0e4da662; no proposal folder) — **checked, fine**
+- All ten cameos: 16-frame battle strips 2560x160 and 5-frame backs 800x160 (no empty frame, feet on one line),
+  12 portraits each at 96x96, VS busts 256x136; sizes unchanged, graphics/ and art/out identical; `check_art_wiring.py`
+  0 errors, 0 gaps. Home-game looks, as design/CAMEOS.md requires.
