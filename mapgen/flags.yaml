@@ -87,6 +87,8 @@ variables:
   CROWN_SPIRE_BP_2: 622
   CROWN_SPIRE_BP_3: 623
   PILGRIM_SHRINES_LIT: 630 # pilgrim_approach.py 880: roadside shrines lit (0..18)
+  D_AURELIA_BREATH: 571  # Drowned Aurelia (act4_sunken_aurelia.py, 824-826; DUNGEON_PUZZLES 571-575): breath steps (30)
+  AURELIA_MURALS: 720 # 826 the six murals read (bitmask, 63 = all)
   G11_ARCHIVE_BITS: 455 # Gym 11 Dead-Letter Archive Mastery (332): 4-kingdom bitmask (1..15)
   G10_FALLS: 350      # Gym 10 (310-315): total falls through ice -> Liv hint tiers & Net-Mender reaction
   G10_RETURN_ROOM: 351 # Gym 10 (316): return room ID (310/311/312/315) for climb-out ladder
@@ -282,6 +284,21 @@ switches:
   WYRM_864_SIGRUN: 709  # 864 Sigrun's halfway confession
   WYRM_865_LIGHTSTONE: 710 # 865 AS_LIGHT_STONE_HOME done
   WYRM_868_SLIVER: 711  # 868 Rainbow Scar sliver
+  D_AURELIA_WEST_BELL: 571 # Drowned Aurelia (act4_sunken_aurelia.py; DUNGEON_PUZZLES 571-575): 824 west bell tipped
+  D_AURELIA_GATE_1: 572  # 825 floodgate 1 open (drains hall 1; 824 air pocket 1, 826 alcove 1)
+  D_AURELIA_GATE_2: 573  # 825 floodgate 2 open
+  D_AURELIA_GATE_3: 574  # 825 floodgate 3 open
+  D_AURELIA_SUN_COURT: 575 # 826 the Sun Court's three alcoves lit
+  STAIR_ROOK_GOODBYE: 720 # act4_drowned_descent.py 830 Rook's Ch17 goodbye seen
+  STAIR_LIFT_STRIKE: 721  # 830 NA_LIFT_STRIKE union settlement done
+  STAIR_SLIVER_BRINK: 722 # 832 Glassfall sliver (Brink cairn)
+  STAIR_SLIVER_TOWER: 723 # 820 Glassfall sliver (scrap-tower summit)
+  STAIR_SLIVER_SEABED: 724 # 822 Glassfall sliver (sunken barge)
+  STAIR_SLIVER_IRONBLOOM: 725 # 828 Glassfall sliver (Ironbloom heart)
+  AURELIA_RELICANTH: 726 # 824 Relicanth "Old Gilder" battled
+  AURELIA_TERRACE_WARDEN: 727 # 824 Terrace Warden (Gilder automaton) beaten
+  AURELIA_KLEFKI: 728    # 825 Klefki "Doorkeeper" battled
+  AURELIA_VOSS_BREACH: 729 # 826 Voss breach + admin battle cleared
   G11_L6: 455         # Gym 11 Gust Deck (331): Lane L6 direction (OFF P3->P1, ON P1->P3)
   G11_CHUTE_DONE: 456 # Gym 11 Mail Chute (332): All 3 Pigeonholes filled, North Shutter open
   G11_ARCHIVE_DONE: 457 # Gym 11 Dead-Letter Archive Mastery (332): 4 parcels sorted + Morwen bundle kept
