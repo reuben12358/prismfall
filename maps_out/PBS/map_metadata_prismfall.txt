@@ -1927,6 +1927,104 @@ ShowArea = true
 BattleBack = desert
 MapPosition = 0,18,3
 #-------------------------------
+[650]   # Scaldwater
+Name = Scaldwater
+ShowArea = true
+Outdoor = true
+HealingSpot = 650,24,16
+MapPosition = 0,23,9
+BattleBack = field
+#-------------------------------
+[651]   # Scaldwater Pokémon Center
+Name = Scaldwater Pokémon Center
+ShowArea = false
+HealingSpot = 650,24,16
+MapPosition = 0,23,9
+#-------------------------------
+[652]   # The Pyre Road
+Name = The Pyre Road
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,24,9
+BattleBack = volcano
+#-------------------------------
+[660]   # The Ashmarch
+Name = The Ashmarch
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,23,7
+BattleBack = volcano
+#-------------------------------
+[661]   # The Ironway
+Name = The Ironway
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,21,7
+BattleBack = rocky
+#-------------------------------
+[664]   # The Cinderhorn 1F
+Name = The Cinderhorn 1F
+ShowArea = true
+Outdoor = false
+Bicycle = true
+MapPosition = 0,25,10
+BattleBack = volcano
+#-------------------------------
+[665]   # The Cinderhorn 2F
+Name = The Cinderhorn 2F
+ShowArea = true
+Outdoor = false
+Bicycle = true
+MapPosition = 0,25,10
+BattleBack = volcano
+#-------------------------------
+[666]   # The Cinderhorn Caldera
+Name = The Cinderhorn Caldera
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,25,10
+BattleBack = volcano
+#-------------------------------
+[668]   # Emberfall
+Name = Emberfall
+ShowArea = true
+Outdoor = true
+MapPosition = 0,25,7
+BattleBack = volcano
+#-------------------------------
+[670]   # Glasswake
+Name = Glasswake
+ShowArea = true
+Outdoor = true
+HealingSpot = 670,22,16
+MapPosition = 0,23,4
+BattleBack = volcano
+#-------------------------------
+[671]   # Glasswake Pokémon Center
+Name = Glasswake Pokémon Center
+ShowArea = false
+HealingSpot = 670,22,16
+MapPosition = 0,23,4
+#-------------------------------
+[673]   # The Wyrmtongue
+Name = The Wyrmtongue
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,24,3
+BattleBack = volcano
+#-------------------------------
+[743]   # Antumbra Threshold
+Name = Antumbra Threshold
+ShowArea = true
+Outdoor = true
+MapPosition = 0,25,16
+BattleBack = forest
+#-------------------------------
 [744]   # Stormwatch Spire 1F
 Name = Stormwatch Spire 1F
 ShowArea = true
@@ -1976,6 +2074,54 @@ Name = Glassmere Pokémon Center
 ShowArea = false
 HealingSpot = 753,27,16
 MapPosition = 0,11,6
+#-------------------------------
+[768]   # The Dreaming Quarter
+Name = The Dreaming Quarter
+ShowArea = true
+Outdoor = true
+MapPosition = 0,29,16
+BattleBack = city
+#-------------------------------
+[770]   # Vigil
+Name = Vigil
+ShowArea = true
+Outdoor = true
+HealingSpot = 770,22,16
+MapPosition = 0,20,3
+BattleBack = city
+#-------------------------------
+[771]   # Vigil Pokémon Center
+Name = Vigil Pokémon Center
+ShowArea = false
+HealingSpot = 770,22,16
+MapPosition = 0,20,3
+#-------------------------------
+[804]   # Barrow of the Wardens
+Name = Barrow of the Wardens
+ShowArea = true
+SnapEdges = true
+MapPosition = 0,29,17
+BattleBack = cave1
+#-------------------------------
+[805]   # Barrow Sanctum
+Name = Barrow Sanctum
+ShowArea = true
+SnapEdges = true
+MapPosition = 0,29,17
+BattleBack = cave1
+#-------------------------------
+[806]   # Giratina's Reverse Depths
+Name = Giratina's Reverse Depths
+ShowArea = true
+MapPosition = 0,29,19
+BattleBack = cave1
+#-------------------------------
+[808]   # The Hush
+Name = The Hush
+ShowArea = true
+Outdoor = true
+MapPosition = 0,26,19
+BattleBack = forest
 #-------------------------------
 [820]   # The Hanging Stair
 Name = The Hanging Stair
@@ -2038,6 +2184,27 @@ ShowArea = true
 Outdoor = true
 Weather = Storm,40
 MapPosition = 0,20,16
+#-------------------------------
+[838]   # Accord Archive
+Name = Accord Archive
+ShowArea = true
+SnapEdges = true
+MapPosition = 0,14,10
+BattleBack = indoor3
+#-------------------------------
+[850]   # Mothwell
+Name = Mothwell
+ShowArea = true
+Outdoor = true
+HealingSpot = 850,26,16
+MapPosition = 0,21,18
+BattleBack = city
+#-------------------------------
+[851]   # Mothwell Pokémon Center
+Name = Mothwell Pokémon Center
+ShowArea = false
+HealingSpot = 850,26,16
+MapPosition = 0,21,18
 #-------------------------------
 [860]   # The Gloamwood
 Name = The Gloamwood
