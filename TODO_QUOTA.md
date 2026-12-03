@@ -308,7 +308,12 @@ proofs `mapgen/puzzles/pit.py` (Gym 8) and `heartgarden.py` (Gym 9), in MODULES,
 ## Status: Chapter 4 "Both Ways" staging agent (2026-11-27)
 *Running note. Layer: `mapgen/layouts/story_ch4.py` (V124 CH4_STEP); scenes `plugins/Prismfall Cutscenes/021_Scenes_Ch4.rb`.*
 - [x] Checkpoint 1 (823fde58): Gemini's Ch4 staging as four registered scenes (story/23's words); Ebbmouth Bereaved v1/v2; Teo's LoseText; K2 / Marisol send-out barks.
-- [ ] Next: story_ch4.py on 566 577 570 571 573-575 578 562 561 160 161 164 166 167 168 170 174; build; checkers; Ch5 594 "Juno rejoins"; engine walk (tools/harness/visual/ch4/); GIF.
+- [x] Checkpoint 2 (38792de0 ... 9b1c04dc): `story_ch4.py` on 160 161 164 166 167 170 174 561 562 566 570 571 573-575 577 578 (CH4_STEP 0-7, S111, S112, V108, V102 = 5); build 0 warnings, check_map_events 0 / 0, reach 0; re-run clean on Gemini's Center v2 (desks re-seated 0db4ecbb; take_events kept).
+- [x] Ch5 gap (080e14d6): 594 "Juno at the Four Ways" (CH5_STEP <= 1 -> 2) in `story_ch5.py` (patch, tag ch5; 608 sync unchanged).
+- [x] Gym 3: `gym_battle(pfm_gym(:LEADER_MARISOL))`, award_badge, TM03 were wired; proofs `puzzles/tidelock.py` (g3_practice, g3_basin) pass; added the openers by `:ch4_teo`, the third note, Lucky's bark, the door shut until CH4_STEP 5.
+- [x] Real engine so far (`tools/harness/visual/ch4/011_Ch4StoryCapture.rb`): the four scenes play; K2 (with intro), arrival, eel stall, vote, the Night (double, Teo v0, :confront), the kitchen and Cellar Key: CH4_STEP 0 -> 4 with no step set by hand. Fixed on the way: nil IF conditions (c90ff1fb), the Night's tone after pfm_glow, the kitchen blocking the cellar (9b1c04dc).
+- [ ] Next: the full walk to CH4_STEP 7 and CH5_STEP 3 (queued for an engine slot); `docs/cutscene_previews/ch04_key_events.gif`.
+- [ ] For other owners: nil-returning IF conditions (`IF('pfm_get(:x)', a, b)` runs neither branch) also in story_ch11.py (lines ~72, 230, 863) and story_ch13.py (~325); Bersi's page after S112 on 168 is the Trials' (`pf_trial_talk(:BERSI)`).
 
 ## Status: Chapter 11 "The Thaw" + Rimeholt Trials agent (Claude, 2026-11-27)
 - [x] Ch11 story layer on Gemini's Rimeholt / Whalebone Keep: `mapgen/layouts/story_ch11.py` (300 301 303 304 306 307;
