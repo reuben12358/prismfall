@@ -371,4 +371,7 @@ proof `mapgen/puzzles/galepost.py`; engine plan `tools/harness/visual/ch12/`.*
 - [x] Raid PBS (5aa578c4): `[MERIDIAN_DIRECTORATE,Pruitt/Vance]` v0/100/200, `[HOLLOW_THISTLE,Thistle,14]` partner (gen.py);
   Bastian's Mega line (Z-Power 005). validate_trainers 0 errors.
 - [x] Story layer (570fa952) on 360 363 373 (+ Gym 13 trainers on 360 371 372) and Duneholt 200 201 204 206 209, 930.
-- [ ] Next: Gym 13 proof module (`mapgen/puzzles/`), engine walk + ch14_key_events.gif, REFINE_QUEUE / REVIEW notes.
+- [x] Gym 13 proofs `mapgen/puzzles/lamps.py` (865b2a61): 370 2, 371 3 (M2 M3 M4), 372 7 + no soft-lock over 64824
+  boulder layouts, 374 the colour order; REFINE_QUEUE (55c33d7c) + REVIEW (2ebc9977).
+- [ ] Engine walk `tools/harness/visual/ch14/010_Ch14StoryCapture.rb` (plan ch14story) + ch14_key_events.gif: queued
+  on the run_intro lock.
