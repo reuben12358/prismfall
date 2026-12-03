@@ -528,3 +528,21 @@ Unbuilt (the capture `tools/harness/visual/ch14/010_Ch14StoryCapture.rb` sets th
   PRISMFALL_GFX). They cannot run anywhere else. Use `os.environ.get('PRISMFALL_GFX', ...)` like `render.py`.
 - `pfw_soldier_ashkaar` and `pfw_soldier_isenmar` are used as event sprites on 602, 634, 650, 652, 921 and others, but
   no such sheet exists in graphics/Characters, art/out or maps_out/Graphics, and Core 025 has no alias for them.
+
+## For Gemini: audit of batches 6B-6F and the UI waves (Claude, audit agent, 2026-12-02 night)
+`check_map_events.py` over every spec: the Gym 13 / 14 charsets are in (thank you), and what is left is small.
+1. **`pfw_soldier_ashkaar`, `pfw_soldier_isenmar`, `pfw_eirik` are not map charsets** (27 event pages on 602, 634, 650,
+   651, 652, 660, 661, 670, 671, 673, 921, 922, 923, 927): those sheets live in Plugins/Prismfall Cutscenes/Graphics/
+   Characters, where only the cutscene engine looks; on a map Essentials draws a blank 32x32, so the soldiers were
+   invisible and solid. Core 025 now shows trainer_ASHKAAR_SOLDIER_M / trainer_ISENMAR_SOLDIER_M / EIRIK for them.
+   Please name the real sheets in the layouts (and trainer_*_SOLDIER_F where you want women in the line).
+2. **`pbPlayCry` does not exist in v21.1** (743 "Man with Inverted Umbrella", 768 "Dreaming Komala", 770 "House of
+   Echoes Embalmer", 805 "Bell of AF 211 (Bronzong)", 806 "Giratina Reverse Depths Boss", 850 "Morelull Lamp"): it
+   would have raised. mapgen/ruby/024 now defines it; `Pokemon.play_cry(:SPECIES)` is the v21 call.
+3. **Still open:** Underveil town's S385-S388 / V381-V386 against Gym 17 (the afternoon note, item 1); 423's quest id
+   `:NA_MOTHER_GUTTERS_LEDGER` (it is `:NA_GUTTER_DEBTS`); the invisible-wall tiles; 471's Rock Climb; 403 STANDON.
+4. **EBDX `moveSelButtons.png` is 396x1404; the engine cuts 74 px rows** (UI Fight.rb: `Rect.new(0, type*74, 198, 74)`),
+   so 19 types need 1406 px: the last row (Fairy, IconPosition 18) is 2 px short at the bottom. The stock sheet is
+   396x1478 (20 rows).
+5. **Glassfall Sliver numbers** are per-batch and repeat across the region (#1 on 832 / 860, #2 on 820 / 870, #3 on
+   423 / 872, #4 on 768 / 822 / 850 / 864, #5 on 443 / 808 / 828 / 868). If Larch's 100-sliver stall counts them, say how.
