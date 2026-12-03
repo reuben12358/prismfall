@@ -481,7 +481,9 @@ events:
       - *id008
       - *id009
       - *id010
-      - {script: pfm_event("Juno (court)").opacity = 255}
+      - {script: 'pfm_event("Juno (court)").opacity = 255
+
+          pfm_event("Grey hat (court)").opacity = 0 if pf_flag(:IRONREACH_EVIDENCE)'}
       - {script: 'pfm_tone(-24, -36, -30, 30, 40)'}
       - raw:
         - 203

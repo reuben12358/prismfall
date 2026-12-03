@@ -524,7 +524,7 @@ TRIBUNAL = [IF('pfm_get(:ch13_court).to_i == 1 || pfm_get(:ch13_court).to_i == 2
     ] + EVIDENCE_PART, [{'erase': True}])]
 
 FAULT = [IF('pfm_get(:ch13_court).to_i == 4', CAST_IN + [
-    S('pfm_event("Juno (court)").opacity = 255'),
+    S('pfm_event("Juno (court)").opacity = 255\npfm_event("Grey hat (court)").opacity = 0 if pf_flag(:IRONREACH_EVIDENCE)'),   # Kroll got away
     S(EVENING % 40),
     # (The evening session. Rowan back in the dock. Valen in the white chair, the seal in his gloved hand, about to
     #  speak.)
