@@ -313,6 +313,7 @@ module PrismfallMaps
     624 => { :bgm => "Dungeon - Ruins", :bgs => "Drip - Nadir", :bgs_volume => 40 },   # Ossuary of Dunes
     625 => { :bgm => "Dungeon - Ruins", :bgs => "Drip - Nadir", :bgs_volume => 35 },   # Ossuary of Dunes - Script Vault
     628 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 70 },   # Sinkfield
+    831 => { :bgs => "" },   # Midstair Pokémon Center
     860 => { :bgm => "Natural Park", :bgs => "" },   # The Gloamwood
     861 => { :bgm => "Route 3", :bgs => "" },   # The Thornwar Marches
     864 => { :bgm => "Cave", :bgs => "" },   # Wyrmscar Rift

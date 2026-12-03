@@ -318,6 +318,16 @@
 624	620	Ossuary of Dunes
 625	624	Ossuary of Dunes - Script Vault
 628	620	Sinkfield
+820	832	The Hanging Stair
+821	820	The Drownings
+822	821	Under the Drownings
+824	822	Aurelia - Drowned Spires
+825	824	Aurelia - Air Halls
+826	825	Aurelia - Gilded Throne Vault
+828	832	Ironbloom
+830	820	Midstair
+831	830	Midstair Pokémon Center
+832	400	The Brink
 860	0	The Gloamwood
 861	0	The Thornwar Marches
 864	0	Wyrmscar Rift
