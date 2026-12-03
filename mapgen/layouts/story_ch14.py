@@ -612,7 +612,7 @@ COT_REST = [S('if pbConfirmMessage(_INTL("A warm refuge cot smelling of clean li
 DARKGLASS = [IF('pbRgssExists?("Data/Map784.rxdata") ? true : false',
                 [IF('($game_variables[135] == 9 && !pfm?(:ch14_thistle_held)) ? true : false',
                     [say('THISTLE', "I know where a thread will fall. This one falls here.", None), BACK],
-                    [{'se': 'Door enter'}, S('pfm_fade_out(8)'), to(784, 22, 37, 'up'), S('pfm_fade_in(8)')])],
+                    [{'se': 'Door enter'}, S('pfm_fade_out(8)'), to(784, 15, 37, 'right'), S('pfm_fade_in(8)')])],
                 [S('pbSEPlay("Player bump", 70, 70)'), N('Miner', "Not down the Darkglass side. Not today."), BACK])]
 
 

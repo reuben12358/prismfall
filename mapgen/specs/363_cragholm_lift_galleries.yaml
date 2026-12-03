@@ -47,7 +47,7 @@ events:
         else:
         - {se: Door enter}
         - {script: pfm_fade_out(8)}
-        - transfer: {map: 784, x: 22, y: 37, dir: up}
+        - transfer: {map: 784, x: 15, y: 37, dir: right}
         - {script: pfm_fade_in(8)}
       else:
       - {script: 'pbSEPlay("Player bump", 70, 70)'}
