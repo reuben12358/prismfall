@@ -231,10 +231,6 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch13story")
                        DemoRun.mon(:GARDEVOIR, 60, [:PSYCHIC, :MOONBLAST, :THUNDERBOLT, :PROTECT])]
       11.times { |i| $player.badges[i] = true }
       $game_variables[101] = 3; $game_variables[102] = 13
-      pf_choose(:ch9_teo_sable, :chase_sable) if ENV["CH13_EVIDENCE"] != "0"
-      (PrismfallMaps.flags[:story_items] ||= []) << :WICKS_LETTER if ENV["CH13_LETTER"] != "0"
-      log("RESULT inputs: :ch9_teo_sable=#{(pf_choice(:ch9_teo_sable) rescue '?').inspect} " \
-          "IRONREACH_EVIDENCE=#{(pf_flag(:IRONREACH_EVIDENCE) rescue '?')} WICKS_LETTER=#{pfm_has?(:WICKS_LETTER)}")
       $game_variables[134] = 1
       log("RESULT by hand: V134 0 -> 1 (756 Kingsmead, the Scar, is not built)")
       $game_variables[134] = 2
@@ -249,6 +245,11 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch13story")
       self.every = [(ENV["CH13_EVERY"] || 40).to_i, 30].max
       self.auto = true
       t0 = System.uptime
+      # earlier chapters' state (its bond message needs the map scene up)
+      pf_choose(:ch9_teo_sable, :chase_sable) if ENV["CH13_EVIDENCE"] != "0"
+      (PrismfallMaps.flags[:story_items] ||= []) << :WICKS_LETTER if ENV["CH13_LETTER"] != "0"
+      log("RESULT inputs: :ch9_teo_sable=#{(pf_choice(:ch9_teo_sable) rescue '?').inspect} " \
+          "IRONREACH_EVIDENCE=#{(pf_flag(:IRONREACH_EVIDENCE) rescue '?')} WICKS_LETTER=#{pfm_has?(:WICKS_LETTER)}")
       # --- 344 "Thinking Loudly"
       ok, f = c13_walk(22, 11, :touch)
       c13_run(300) { c13_idle? && $game_map.map_id == 344 }

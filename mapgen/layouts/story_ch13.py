@@ -760,6 +760,56 @@ def events_340():
     return [ilsa]
 
 
+# ============================================================================================ 743 the Antumbra Threshold
+# "Don't Look Back" (GO_LOOKING_BACK). Gemini's five trigger tiles across the causeway (36-40, 22) keep their place; their
+# pages become the script's scene. Dask walks ahead (38, 12), his back to you.
+DASK_743 = 'Archseer Dask'
+LOOK_BACK = [
+    MV('player', ['turn_down']), {'wait': 30},                                              # (You turn.)
+    # (On the far shore there's no one. In the water at your feet, there's you, facing the other way, already walking back
+    #  toward the shore you came from. It doesn't look round.)
+    pan(2, 4, 3), {'wait': 30}, S('pfm_pan_home(20)'),
+    S('pfm_cast({ "Reflection (threshold)" => ["pf_reflection_pc", $game_player.x, $game_player.y + 1, 2] })\n'
+      'pfm_event("Reflection (threshold)").opacity = 150'),
+    MV('Reflection (threshold)', ['through_on', {'speed': 2}, 'down', 'down', 'down', {'opacity': 0}]),
+    # (When you try to move, your feet move the wrong way.)
+    MV('player', ['turn_up', 'wait 10', 'dir_fix_on', {'speed': 2}, 'backward', 'backward', 'dir_fix_off']),
+    S('pbSEPlay("Mirror Crack", 70, 60)\npfm_tone(-60, -40, 20, 120, 30)'),
+    S('Prismfall.game_over(:GO_LOOKING_BACK)')]
+KEEP_WALKING = [
+    # (You keep walking. The voice calls twice more, then stops in the middle of your name.)
+    MV('player', ['turn_up', {'speed': 3}, 'up', 'up'], wait=False),
+    S('pbSEPlay("Voice - Juno", 50, 104)\npbWait(0.9)\npbSEPlay("Voice - Juno", 36, 108)\npbWait(0.35)\npbSEStop'),
+    {'waitmove': 0}, {'wait': 30},
+    # (On the far side, the ground is ordinary ground again, and there's a city.)
+    S('pfm_fade_in(30)'), pan(8, 5, 3), {'wait': 40}, S('pfm_pan_home(24)'),
+    {'switch': ['CH13_ANTUMBRA_ENTERED', True]}, {'var': [STEP, 3]}]
+THRESHOLD = [IF('$game_variables[@@CH13_STEP] == 2', [
+    # (Behind you, very far, from the shore you left, a voice.)
+    S('pbBGMFade(1.0)'), {'wait': 20}, S('pbSEPlay("Voice - Juno", 60, 100)'), {'wait': 16},
+    N('Juno', "\\PN! \\PN, wait! It's me! I came the long way— wait for me! Please!"),
+    # (It's her voice exactly. The catch in it. The way she says your name like a question.)
+    S('pbSEPlay("Voice - Juno", 70, 112)'), S('pf_emote(:player, :question)'), {'wait': 40},
+    MV(DASK_743, ['turn_up']),
+    P('DASK', 'neutral', "(ahead, not turning) Behind, welcome.", '', DASK_743),
+    CH(['Look back.', 'Keep walking.'], [
+        [CH(['Yes.', 'No.'], [LOOK_BACK, []], cancel=2)],
+        []], cancel=2),
+    IF('$game_variables[@@CH13_STEP] == 2', KEEP_WALKING + [S('$game_map.autoplay')])])]
+SE.NAMES.update({'DASK': 'Dask'})
+
+
+def apply_743():
+    f = '743_antumbra_threshold.yaml'
+    if not os.path.exists(os.path.join(SL.HERE, 'specs', f)): return
+    print('map 743: %d events' % SL.patch(f, 743, [walk_on('Reflection (threshold)', 38, 24)], None, TAG))
+    n = 0
+    for x in range(36, 41):
+        n += SL.set_pages(f, 743, 'Dont Look Back Trigger %d' % x,
+                          [page(THRESHOLD, trigger='touch', through=True), page([], cond={'switch': 'CH13_ANTUMBRA_ENTERED'}, through=True)], TAG)
+    print('map 743: "Don\'t Look Back" (%d trigger tiles)' % n)
+
+
 # ============================================================================================ apply
 def spec_of(mid):
     return next(d for d in yaml.safe_load_all(open(os.path.join(SL.HERE, 'specs', FILES[mid]))) if d and d.get('id') == mid)
