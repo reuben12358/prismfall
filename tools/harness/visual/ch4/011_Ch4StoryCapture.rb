@@ -68,7 +68,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch4story")
       blocked = {}
       $game_map.events.each_value do |e|
         next if e.x == tx && e.y == ty
-        next if e.through && e.character_name.to_s == "" && e.trigger != 1 && e.trigger != 2
+        # no look of its own: the player walks through it (RMXP); touch strips stay out of the route
+        next if e.character_name.to_s == "" && e.tile_id.to_i <= 0 && e.trigger != 1 && e.trigger != 2
         blocked[[e.x, e.y]] = true
       end
       start = [$game_player.x, $game_player.y]
@@ -283,8 +284,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch4story")
       # --- Ch5: the P0 seam (160 x 59 is solid) is crossed by hand; then 591 -> 594 -> 582
       c4_goto(580, 1, 44, 6)
       log("RESULT seam: crossed 160 -> 580 by hand transfer (Gemini's 160 has no exit there yet)")
-      c4_goto(591, 7, 9, 8)
-      c4_step("591 Juno's letter", 591, 3, 6, :use)
+      c4_goto(591, 10, 14, 8)
+      c4_step("591 Juno's letter", 591, 7, 11, :use)
       c4_wait("ch5 step 1") { $game_variables[125] >= 1 }
       c4_goto(594, 1, 41, 6)
       c4_wait("594 the Four Ways", 9000) { $game_variables[125] >= 2 }
@@ -297,6 +298,24 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch4story")
       self.auto = false
       stop
       log("done")
+    end
+  end
+  # CH4_SHOTS=1: the registered live-map scenes write their own frames (they run their own loop, outside DemoRun's
+  # tick): Captures/ch4_scene_<id>, one PNG per third of a second of scene time
+  if ENV["CH4_SHOTS"] == "1"
+    module Prismfall
+      module Cutscene
+        class << self
+          alias c4_play_scene play_scene unless method_defined?(:c4_play_scene)
+          def play_scene(id, preview: false, **opts)
+            key = (scene_key(id) || id).to_s.downcase.sub(/\Ach4_/, "")
+            dir = "Captures/ch4_scene_#{key}"
+            Dir.mkdir("Captures") rescue nil
+            Dir.mkdir(dir) rescue nil
+            return c4_play_scene(id, preview: preview, capture_dir: dir, capture_fps: 3, **opts)
+          end
+        end
+      end
     end
   end
   # every change of CH4_STEP / CH5_STEP as it happens; a heartbeat every 600 frames

@@ -2407,7 +2407,7 @@ events:
       - '\pf[MARISOL,sad,,Marisol (kitchen)]Marisol: Sit. You''re going to anyway.'
       - move:
           who: player
-          route: [up, left, turn_left]
+          route: [up, turn_right]
           wait: true
       - 'Marisol: Our da worked the Guild Mill forty years.'
       - 'Marisol: AF 297, the first time the Ebb stuttered, he was in the race clearing weed off the wheel.'
@@ -2463,7 +2463,7 @@ events:
   - commands: ['\pf[MARISOL,neutral,,Marisol (kitchen)]Marisol: Gym''s open at first light. Come and fight me.']
     trigger: action
     move: fixed
-    graphic: {sprite: MARISOL, dir: right}
+    graphic: {sprite: MARISOL, dir: left}
     cond:
       var: [CH4_STEP, 4]
   - commands: []
@@ -2471,7 +2471,7 @@ events:
     move: fixed
     cond:
       var: [CH4_STEP, 5]
-  at: [4, 6]
+  at: [7, 6]
   story: ch4
 ---
 id: 165

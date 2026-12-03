@@ -577,7 +577,7 @@ NIGHT_SURGE = [
     MV('Floatzel', ['down', 'turn_left']), MV('Marisol (night)', ['turn_up']), {'wait': 16},
     S('pbSEPlay("Anim/Water3", 90, 100)'), {'wait': 16},                       # the river, running, roaring, alive
     # the boy pushes his mask up to see the water: soaked, shaking, very young; in the mill's lamplight his face is plain
-    MV('Masked Boy', [{'graphic': ['TEO', 0, 2, 0]}]), S('pfm_glow(255, 200, 120, 14, 24)'), {'wait': 30},
+    MV('Masked Boy', [{'graphic': ['TEO', 0, 2, 0]}]), S('pfm_glow(255, 200, 120, 14, 24)'), tone(*DARK, dur=10), {'wait': 20},   # pfm_glow ends on the map's own tone
     # Marisol comes up the race steps with Pella in her arms; she sees him
     gone('Pella (punt)', 8), gone('Floatzel', 8),
     MV('Marisol (night)', [{'script': 'moveto(31, 40)'}, 'turn_left', 'through_on', 'left', 'turn_up']),
@@ -911,7 +911,7 @@ KITCHEN_CONFRONT = [
     # wet oilskin; on the dresser a photograph: a big man with a union pin and Marisol's grin, at the Guild Mill
     S('pbSEPlay("Anim/Water1", 30, 60)'), {'wait': 20},
     P('MARISOL', 'sad', "Sit. You're going to anyway.", '', 'Marisol (kitchen)'),
-    MV('player', ['up', 'left', 'turn_left']),
+    MV('player', ['up', 'turn_right']),
     N('Marisol', "Our da worked the Guild Mill forty years."),
     N('Marisol', "AF 297, the first time the Ebb stuttered, he was in the race clearing weed off the wheel."),
     N('Marisol', "It stopped. He thought it was done. Then it started."),
@@ -946,7 +946,7 @@ def events_164():
     return [at(ev('Reyes kitchen (night)', page([]), page(KITCHEN, cond=V(4), trigger='autorun'), page([], cond=V(4, self='A')),
                   page([], cond=V(5))), 0, 0),
             at(ev('Marisol (kitchen)', page([]), page([P('MARISOL', 'neutral', "Gym's open at first light. Come and fight me.", '', 'Marisol (kitchen)')],
-                                                     'MARISOL', 'right', cond=V(4)), page([], cond=V(5))), 4, 6)]
+                                                     'MARISOL', 'left', cond=V(4)), page([], cond=V(5))), 7, 6)]   # off (4, 6): row 6 is the only way to the cellar door
 
 
 def setpages_164():

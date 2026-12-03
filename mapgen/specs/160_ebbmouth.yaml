@@ -1477,7 +1477,8 @@ events:
             - graphic: [TEO, 0, 2, 0]
             wait: true
         - {script: 'pfm_glow(255, 200, 120, 14, 24)'}
-        - {wait: 30}
+        - {script: 'pfm_tone(-100, -95, -45, 60, 10)'}
+        - {wait: 20}
         - {script: 'pfm_vanish("Pella (punt)", 8)'}
         - {script: 'pfm_vanish("Floatzel", 8)'}
         - move:
