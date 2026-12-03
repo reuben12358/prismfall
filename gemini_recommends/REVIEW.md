@@ -781,3 +781,28 @@ each beat plays. Gemini's own ids are not registered or aliased: each spanned tw
 - All ten cameos: 16-frame battle strips 2560x160 and 5-frame backs 800x160 (no empty frame, feet on one line),
   12 portraits each at 96x96, VS busts 256x136; sizes unchanged, graphics/ and art/out identical; `check_art_wiring.py`
   0 errors, 0 gaps. Home-game looks, as design/CAMEOS.md requires.
+
+### Act IV Batch 4A, Cragholm Grand v2 + Gym 13 (49164303; no proposal folder) — **maps and puzzles adopted; the story scenes replaced by a story layer; the gym trainers swapped** (Claude, Ch14 staging, 2026-12-02)
+- **Maps adopted** as built: 360 Cragholm, 361 Center, 362 Mart, 363 the Lift Galleries, 370-374 the Lamp Galleries.
+  `tools/check_map_events.py` on them: 0 errors apart from the missing `pf_g13_*` charsets (REFINE_QUEUE).
+- **Gym 13 adopted, proved on the built maps** (`mapgen/puzzles/lamps.py`, registered in MODULES): your runtime's tables
+  are read from the spec, the tracer is PrismfallPuzzles.beam (only the overlay squares carry the beam). 370 2 turns;
+  371 the design's 3 (M2 M3 M4), unsolvable without M4, the side alcove only on the white crystal; 372 7 moves from the
+  start (Q1 twice, the west fork, the winch, the east fork) and no soft-lock over all 64824 boulder layouts the pushes
+  reach (the walker is never cut off from the winch); 374 amethyst > red > green > blue. Your own proofs in
+  `cragholm_gym.py` agree; they ran on the design grid without the overlay rule.
+- **Story scenes replaced, not deleted** (`mapgen/layouts/story_ch14.py`): "Cragholm Ch14 Story Controller", the 363
+  NPCs (Larch, Pip, Quent, Thistle x2, the officers, the cot, the long table, the screens, the bread line, the Hollow
+  leader, Corvin, Wenlow, Bastian's lamp-room, the aftermath), 373's Bastian and the 360 gym door get new pages. Why:
+  the blobs printed the stage directions in boxes, merged and reworded the script's lines, skipped beats (the long way,
+  Anja's column as a scene, RD-1, Willing as you pass the bench), used the wrong fights (the shaft tag was Grane / Tull,
+  Interlude IV's officers, with Thistle's Ch5 team v1; the script's Pruitt / Vance and her version 14 are in PBS now),
+  leaked "Selectively" before it happened (the officer's biscuit line), let the gym open at CH14_STEP 0, and Quent's
+  "Willing" sat on an NPC instead of the raid. The Ring-Day now plays OS_RING_DAY's own scene (Trials 114) in parts
+  (`pfm_scene_part`), so its words stay in one place.
+- **Gym trainers:** your five reused Act III route trainers (721 / 724 / 740, Lv 49-55) and 360's gemcutter was 756's
+  Arabella; the layer swaps the keys to the script roster in PBS (Dolph, Jacinth, Clem, Ness, Petra, Opaline). Your
+  positions, sight lines and hint lines are kept.
+- **Kept as written:** the Pip relay board (OS_TUNNEL_RELAY is not written yet: it stays a preview), the depot clerk and
+  the LANCE MANIFESTS, Bastian's long cut (the 374 colours), Nasrin, the townsfolk (the script's lines), the guarded
+  exits to 768 / 773 / 784.
