@@ -301,6 +301,8 @@ module PrismfallMaps
     595 => { :bgm => "Route - Elowen", :bgs => "Gossamer Deepwood", :bgs_volume => 45, :rain => true },   # Coppice Ride
     600 => { :bgm => "Route - Borderlands", :bgs => "Wind - Isenmar", :bgs_volume => 45 },   # The Brass Dunes
     601 => { :bgm => "Route - Ossaria", :bgs => "Wind - Isenmar", :bgs_volume => 60 },   # The Rib Road
+    602 => { :bgm => "Route - Elowen", :bgs => "" },   # Candle Down
+    603 => { :bgm => "Route - Elowen", :bgs => "" },   # The Highwold
     604 => { :bgm => "Route - Nadir", :bgs => "Machinery - Zenith", :bgs_volume => 50 },   # Static Tunnels
     605 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 55 },   # Static Tunnels Depths
     606 => { :bgm => "Dungeon - Ruins", :bgs => "" },   # Temple of the Noon Sun
@@ -310,9 +312,19 @@ module PrismfallMaps
     612 => { :bgm => "Route - Borderlands", :bgs => "Machinery - Zenith", :bgs_volume => 45 },   # The Meridian Mainline
     613 => { :bgm => "Route - Ossaria", :bgs => "Wind - Isenmar", :bgs_volume => 50 },   # Sunbleach Flats
     620 => { :bgm => "Route - Ossaria", :bgs => "Wind - Isenmar", :bgs_volume => 55 },   # The Marrow Road
+    621 => { :bgm => "Route - Ossaria", :bgs => "Wind - Isenmar", :bgs_volume => 45, :rain => true },   # The Leach Canyons
     624 => { :bgm => "Dungeon - Ruins", :bgs => "Drip - Nadir", :bgs_volume => 40 },   # Ossuary of Dunes
     625 => { :bgm => "Dungeon - Ruins", :bgs => "Drip - Nadir", :bgs_volume => 35 },   # Ossuary of Dunes - Script Vault
     628 => { :bgm => "Mood - Mystery", :bgs => "Glassfall Bleed", :bgs_volume => 70 },   # Sinkfield
+    630 => { :bgm => "Town - Ossaria", :bgs => "" },   # Charwell
+    631 => { :bgs => "" },   # Charwell Pokémon Center
+    632 => { :bgm => "Route - Ossaria", :bgs => "Wind - Isenmar", :bgs_volume => 50, :rain => true },   # The Kneeling Stones
+    633 => { :bgm => "Route - Nadir", :bgs => "Drip - Nadir", :bgs_volume => 55, :rain => true },   # The Gutterfall
+    634 => { :bgm => "Route - Elowen", :bgs => "" },   # Wormwood Lea
+    640 => { :bgm => "Route - Nadir", :bgs => "Drip - Nadir", :bgs_volume => 50, :rain => true },   # Leechman's Walk
+    641 => { :bgm => "Route - Borderlands", :bgs => "" },   # Lake Sallow
+    644 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 55, :rain => true },   # Miasma Caverns
+    645 => { :bgm => "Dungeon - Cave", :bgs => "Drip - Nadir", :bgs_volume => 55, :rain => true },   # Miasma Caverns B1F
     650 => { :bgm => "Town - Ashkaar", :bgs => "" },   # Scaldwater
     651 => { :bgs => "" },   # Scaldwater Pokémon Center
     652 => { :bgm => "Route - Ashkaar", :bgs => "" },   # The Pyre Road

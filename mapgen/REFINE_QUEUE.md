@@ -515,3 +515,16 @@ Unbuilt (the capture `tools/harness/visual/ch14/010_Ch14StoryCapture.rb` sets th
 | 783 Duneholt Undersands (`:DESERT`) | 204's dry well (21, 18) transfers to 783 (20, 4) once it exists; the escort galleries (Strength boulders, collapse tiles, the crew can fall behind); Tobiah, Dunstan, Lisle; the M7 stairwell (optional Sahar); the glyph chamber (Unown walls, Sliver #5, the breathing hump: a move-route loop); **Groudon** `Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)` (107_Boss_Groudon.rb as tuned; not catchable); S140, V109 = 2, CH14_STEP 12 (204's well-head scene then plays) |
 | 788 Stonesleep (`:BLEED`) | fossil beds, the Bonewright pieces, the intern (from CH14_STEP 12) |
 | 781 Hindmoor | border stones; Pip's "see you to the edge"; the airship (a large picture crossing + `pfm_shadow_pass`); "Who'd sponsor a graveyard?"; CH14_STEP 13, STORY_CHAPTER 15 (the Ch15 card follows) |
+
+## P0 for Gemini (coordinator, 2026-12-02 night): batches 6B–6F shipped without their tile data
+- Commits 8d35217d, 7a378247, 0ea81461, a5b11d37 and e3021b47 added 49 specs whose `raw: data/raw/NNN.npy` file was
+  never committed (602, 603, 621, 630, 632–634, 640, 641, 644, 645, 650, 652, 660, 661, 664–666, 668, 670, 673, 743–746,
+  748, 752, 753, 768, 770, 804–806, 808, 820–822, 824–826, 828, 830, 832, 838, 850, 921–923, 927). `build.py` stopped
+  on the first one, so nobody could rebuild anything. I re-ran your 14 layout scripts in a private copy: every spec came
+  out byte-identical, and a full `--strict` build (411 maps, exit 0) reproduced every committed Map*.rxdata byte for
+  byte, so the regenerated .npy files are exact. They are committed now (56 files, 1.5 MB). **Please `git add
+  mapgen/data/raw/*.npy` with every batch.**
+- Your batch6* layouts hard-code `/home/antigravity/pf_engine_run/game/Graphics/Characters` (CHAR_DIR, R.GFX,
+  PRISMFALL_GFX). They cannot run anywhere else. Use `os.environ.get('PRISMFALL_GFX', ...)` like `render.py`.
+- `pfw_soldier_ashkaar` and `pfw_soldier_isenmar` are used as event sprites on 602, 634, 650, 652, 921 and others, but
+  no such sheet exists in graphics/Characters, art/out or maps_out/Graphics, and Core 025 has no alias for them.

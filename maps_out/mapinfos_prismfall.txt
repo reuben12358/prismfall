@@ -306,6 +306,8 @@
 595	0	Coppice Ride
 600	0	The Brass Dunes
 601	0	The Rib Road
+602	594	Candle Down
+603	602	The Highwold
 604	600	Static Tunnels
 605	604	Static Tunnels Depths
 606	613	Temple of the Noon Sun
@@ -315,9 +317,19 @@
 612	0	The Meridian Mainline
 613	0	Sunbleach Flats
 620	0	The Marrow Road
+621	630	The Leach Canyons
 624	620	Ossuary of Dunes
 625	624	Ossuary of Dunes - Script Vault
 628	620	Sinkfield
+630	621	Charwell
+631	630	Charwell Pokémon Center
+632	620	The Kneeling Stones
+633	220	The Gutterfall
+634	630	Wormwood Lea
+640	220	Leechman's Walk
+641	650	Lake Sallow
+644	640	Miasma Caverns
+645	644	Miasma Caverns B1F
 650	240	Scaldwater
 651	650	Scaldwater Pokémon Center
 652	243	The Pyre Road

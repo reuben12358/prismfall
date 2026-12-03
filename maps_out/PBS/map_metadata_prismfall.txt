@@ -1837,6 +1837,22 @@ BattleBack = desert
 Weather = Sandstorm,40
 MapPosition = 0,16,4
 #-------------------------------
+[602]   # Candle Down
+Name = Candle Down
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,16,11
+BattleBack = field
+#-------------------------------
+[603]   # The Highwold
+Name = The Highwold
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,16,7
+BattleBack = field
+#-------------------------------
 [604]   # Static Tunnels
 Name = Static Tunnels
 Outdoor = false
@@ -1906,6 +1922,14 @@ Bicycle = true
 BattleBack = desert
 MapPosition = 0,17,4
 #-------------------------------
+[621]   # The Leach Canyons
+Name = The Leach Canyons
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,19,5
+BattleBack = rocky
+#-------------------------------
 [624]   # Ossuary of Dunes
 Name = Ossuary of Dunes
 Outdoor = false
@@ -1926,6 +1950,77 @@ Outdoor = true
 ShowArea = true
 BattleBack = desert
 MapPosition = 0,18,3
+#-------------------------------
+[630]   # Charwell
+Name = Charwell
+ShowArea = true
+Outdoor = true
+Bicycle = true
+HealingSpot = 630,22,16
+MapPosition = 0,19,6
+BattleBack = rocky
+#-------------------------------
+[631]   # Charwell Pokémon Center
+Name = Charwell Pokémon Center
+ShowArea = false
+HealingSpot = 630,22,16
+MapPosition = 0,19,6
+#-------------------------------
+[632]   # The Kneeling Stones
+Name = The Kneeling Stones
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,18,4
+BattleBack = sand
+#-------------------------------
+[633]   # The Gutterfall
+Name = The Gutterfall
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,20,12
+BattleBack = cave1
+#-------------------------------
+[634]   # Wormwood Lea
+Name = Wormwood Lea
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,20,8
+BattleBack = field
+#-------------------------------
+[640]   # Leechman's Walk
+Name = Leechman's Walk
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,21,13
+BattleBack = marsh
+#-------------------------------
+[641]   # Lake Sallow
+Name = Lake Sallow
+ShowArea = true
+Outdoor = true
+Bicycle = true
+MapPosition = 0,22,10
+BattleBack = water
+#-------------------------------
+[644]   # Miasma Caverns
+Name = Miasma Caverns
+ShowArea = true
+Outdoor = false
+Bicycle = false
+MapPosition = 0,22,13
+BattleBack = cave1
+#-------------------------------
+[645]   # Miasma Caverns B1F
+Name = Miasma Caverns B1F
+ShowArea = true
+Outdoor = false
+Bicycle = false
+MapPosition = 0,22,13
+BattleBack = cave1
 #-------------------------------
 [650]   # Scaldwater
 Name = Scaldwater
