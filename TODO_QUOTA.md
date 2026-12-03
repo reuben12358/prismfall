@@ -324,8 +324,15 @@ proofs `mapgen/puzzles/pit.py` (Gym 8) and `heartgarden.py` (Gym 9), in MODULES,
 - [x] Rimeholt Trials (4d17d494): Eleven Years at One Hole, the Harpoon Rite, T2-5 Crown of the Hoarwood (locked until
   701 / 760 exist), T3-1 The Thawed Sea (Kyogre on 308; 783 / 726 unbuilt). run_trials.rb section 11: 253/253.
 - [x] STANDON 132 / 546 (b737bcfa); packaging gate (04cfadf0).
-- [ ] Left: the unbuilt maps' beats (309's crack line, the Lake Breathes, the sprint; Gym 10; 314's dawn; the roads;
-  Ebbmouth's strike on the Ch4 owner's 160 / 167); a Ch11 key-events GIF once 309 and Gym 10 exist.
+- [x] 2026-12-02, on Gemini's Batch 3I (3528e6ca, 00237301, f1112d5a, fb05caea, 9d7d18c3): 309 (the ice goes, the Lake
+  Breathes, the sprint with three rescues, Alexandra's Crystal Sleep), 314's dawn, Gym 10 (Anja via
+  `Prismfall.gym_battle(pfm_gym(:LEADER_ANJA))`, badge, TM13, -> 4; Liv's first fall; 315's safety lines), the 318 gate.
+  Proof `mapgen/puzzles/lakehall.py` (310 / 311 / 312 / 315; 312 is over the state budget, WARN). Anja's WardenLines.
+  Trials report 260/260. Strict true/false in the tower watchers and Liv's fall (a nil branch looped her autorun).
+- [x] Real engine 6edc71d5: plan `rimeholt11` walks CH11_STEP 1 -> 8 on the built maps (only Frostfang 704/705 by
+  hand), Gym 10 walked with 0 falls, Eleven Years done; `docs/cutscene_previews/ch11_key_events.gif`.
+- [ ] Left (Gemini's maps): the roads 700-731 (REFINE_QUEUE 7797377f), 309's ice tiles for the real crack-run sprint,
+  312's state budget; Ebbmouth's strike on the Ch4 owner's 160 / 167.
 
 ## Status: Gemini 11-27..12-02 audit agent (Claude, 2026-12-02)
 *Running note. Scope: Gemini's 21 commits 93247888..3fc04bc8 (authored "Reuben D'cunha"): static checks, Centers, player
