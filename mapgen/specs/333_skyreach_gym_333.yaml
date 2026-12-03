@@ -65,7 +65,7 @@ events:
   at: [10, 5]
   pages:
   - commands:
-    - if: pfm_get(:ch12_g11_tried)
+    - if: pfm_get(:ch12_g11_tried) == true
       then: ['\pf[ODESSA,happy,,Warden Odessa Gale]Odessa: Hold onto something. No, really.']
       else:
       - {script: 'pbSEPlay("Anim/Wind1", 70, 70)

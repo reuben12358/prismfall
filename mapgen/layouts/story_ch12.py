@@ -455,7 +455,7 @@ G11_WIN = [
     S('$game_variables[@@CH12_STEP] = 5 if $game_variables[@@CH12_STEP] < 5'),
     {'selfswitch': ['A', True]}]
 G11_FIGHT = [
-    IF('pfm_get(:ch12_g11_tried)', [P('ODESSA', 'happy', "Hold onto something. No, really.", '', ODESSA_ARENA)], [
+    IF('pfm_get(:ch12_g11_tried) == true', [P('ODESSA', 'happy', "Hold onto something. No, really.", '', ODESSA_ARENA)], [
         # (An open deck on the outside of the spire, in the wind, with the storm wall close enough overhead to hear it
         #  hum. Odessa on the far rail with her goggles down.)
         S('pbSEPlay("Anim/Wind1", 70, 70)\npbSEPlay("Anim/Thunder9", 30, 50)'),

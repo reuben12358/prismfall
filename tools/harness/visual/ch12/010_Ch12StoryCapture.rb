@@ -12,7 +12,7 @@
 # auto-won; S132, -> 7) -> the archive door -> 332 K5 (auto-won; :ch12_letter, S133, V114 2, -> 8) -> 325 -> 322
 # "Status" -> 321 the dawn news.
 # Battles are auto-won. CH12_LETTER picks the letter (0 keep, 1 send, 2 burn; default 0). CH12_SHOTS=1 records the
-# story scenes every 30th frame into frames/ch12_story (not the gym walk); delete frames/ch12_* and captures_keep/ch12_*
+# story scenes every 120th frame (CH12_EVERY) into frames/ch12_story (not the gym walk); delete frames/ch12_* and captures_keep/ch12_*
 # after. RESULT lines in demo.log; a stage that fails stops the run (FAIL).
 #   python3 -I mapgen/export_tilesets_rxdata.py
 #   cp maps_out/Data/Map32[0-6].rxdata maps_out/Data/Map33[0-3].rxdata maps_out/Data/system_prismfall.txt /home/claude/run_intro/game/Data/
@@ -258,7 +258,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch12story")
       $scene.disposeSpritesets rescue nil
       $scene.createSpritesets
       $game_map.need_refresh = true
-      self.every = [(ENV["CH12_EVERY"] || 30).to_i, 15].max
+      self.every = [(ENV["CH12_EVERY"] || 120).to_i, 15].max
       self.auto = true
       t0 = System.uptime
       if %w[midnight raid].include?(ENV["CH12_FROM"])      # debug shortcut: through Gym 11, set by hand
@@ -277,9 +277,9 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch12story")
       c12_run(120) { c12_idle? }
       log("RESULT gym slate (step #{c12_step}): ok=#{ok} #{c12_state}")
       c12_fail("the Gym door let the player in at CH12_STEP #{c12_step}") if $game_map.map_id != 320
-      # --- 325: Guest of the Post
-      ok, f = c12_walk(31, 18, :touch)
+      # --- 325: Guest of the Post (it plays inside the door walk)
       c12_shots(true)
+      ok, f = c12_walk(31, 18, :touch)
       c12_wait_step(3, 9000, "325 Guest of the Post")
       # --- 326: Flight Safety, then the mirror gag at the puddle
       c12_goto(326, 27, 15, 4)
@@ -321,6 +321,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch12story")
       c12_fail("K5 did not set S133 / V114 2") if !$game_switches[133] || $game_variables[114] != 2
       # --- 322: Status
       c12_goto(322, 5, 8, 8)
+      Ch12Cap.choices = [2]                                     # the Mart's menu: "No, thanks"
       c12_push(2, 5, 8)                                         # across the counter to the clerk
       log("RESULT status: clerk selfA=#{c12_selfsw('Mart Clerk').inspect} #{c12_state}")
       # --- 321: the dawn news
