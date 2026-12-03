@@ -72,7 +72,7 @@ events:
       - {script: '13.times { |i| pbSEPlay("Anim/HealBell", 65, 60 + i * 5); pbWait(0.18) }
 
           pfm_flash(255, 236, 200, 10, 60)'}
-      - \me[Key item get]You received the GEODE BADGE!\wtnp[30]
+      - You received the GEODE BADGE!
       - {script: 'pbReceiveItem(:TM76)'}
       - '\pf[BASTIAN,neutral,,Warden Bastian Ore]Bastian: Come down to my lamp-room after. Not now. After.'
       - 'Bastian: I want to wash my hands first. Old man''s thing.'

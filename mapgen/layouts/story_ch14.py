@@ -682,7 +682,7 @@ ARENA_WIN = [
     S('Prismfall.award_badge(%s)' % GYM13),
     # the case's thirteen notes, one after another and then together
     S('13.times { |i| pbSEPlay("Anim/HealBell", 65, 60 + i * 5); pbWait(0.18) }\npfm_flash(255, 236, 200, 10, 60)'),
-    "\\me[Key item get]You received the GEODE BADGE!\\wtnp[30]",
+    "You received the GEODE BADGE!",                                               # award_badge plays the jingle
     S('pbReceiveItem(:TM76)'),
     say('BASTIAN', "Come down to my lamp-room after. Not now. After.", 'Warden Bastian Ore'),
     N('Bastian', "I want to wash my hands first. Old man's thing."),
