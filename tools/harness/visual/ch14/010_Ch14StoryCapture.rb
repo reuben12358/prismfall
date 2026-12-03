@@ -1,6 +1,6 @@
 #===============================================================================
 # Ch14 "The Deep Seams" in the real engine, dev tool (mapgen/layouts/story_ch14.py on Gemini's Cragholm / Duneholt maps).
-#   CH14_STEP 0 -> 1 BY HAND (770 Vigil, the Grave Glass: not built) -> 360: walk up to the top lift-cage, "Sit Down"
+#   770 Vigil: the Grave Glass (-> 1) -> 360: walk up to the top lift-cage, "Sit Down"
 #   (-> 2) -> 363 "The long way" -> Larch (-> 3) -> the bread line, the screens -> the cot: day two, Anja's column (-> 4)
 #   -> the long table (the meal) -> Bastian's lamp-room: the Account (-> 5) -> 360 "Selectively" (-> 6) -> the gym door
 #   -> Gym 13 WALKED on the solver's route (puzzles/lamps.py: 370 T1 T2; 371 M2 M3 M4; 372 Q1 Q1, Boulder 1 up twice,
@@ -15,7 +15,7 @@
 # (:sabotage, "No."). Frames only with CH14_SHOTS=1 (every CH14_EVERY-th, default 120; the scenes only, not the gym walk); delete
 # frames/ch14_story and captures_keep/ch14_story after. RESULT lines in demo.log; a failed stage stops (FAIL).
 #   python3 -I mapgen/export_tilesets_rxdata.py
-#   cp maps_out/Data/Map{200,201,204,206,209,360,361,362,363,370,371,372,373,374,930}.rxdata \
+#   cp maps_out/Data/Map{200,201,204,206,209,360,361,362,363,370,371,372,373,374,770,771,930}.rxdata \
 #      maps_out/Data/system_prismfall.txt maps_out/Data/mapinfos_prismfall.txt /home/claude/run_intro/game/Data/
 #   RUN_TIMEOUT=2400 bash tools/harness/visual/intro/run_intro.sh --art /tmp/<gym 13 charsets> \
 #      --capture $PWD/tools/harness/visual/ch14/010_Ch14StoryCapture.rb --plan ch14story
@@ -213,15 +213,19 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch14story")
       t0 = System.uptime
       self.every = (ENV["CH14_EVERY"] || "120").to_i
       self.auto = true
-      # --- 0 -> 1: 770 Vigil, the Grave Glass (not built)
-      $game_variables[135] = 1
-      c14_hand("770 the Grave Glass: CH14_STEP 0 -> 1")
-      # --- 360: up the canyon to the top lift-cage
-      $game_map.setup(360)
-      $game_player.moveto(24, 18); $game_player.turn_up
+      # --- 770 Vigil: up to the Grave Glass at the north gate
+      $game_map.setup(770)
+      $game_player.moveto(37, 16); $game_player.turn_up
       $scene.disposeSpritesets rescue nil
       $scene.createSpritesets
       $game_map.need_refresh = true
+      c14_shots_on
+      c14_run(40, 40) { true }
+      c14_step("the Grave Glass", 770, 37, 12, :touch)
+      c14_wait_step(1, "the Grave Glass")
+      c14_step("the Glass itself (760 not built)", 770, 37, 11, :touch)
+      # --- 360: up the canyon to the top lift-cage (772 / 760 / 761 / 773 are not built: a hand transfer)
+      c14_goto(360, 24, 18, 8)
       c14_shots_on
       c14_run(40, 40) { true }
       ok, f = c14_walk(24, 15, :touch)

@@ -13,7 +13,7 @@ narration played (move routes, fades, tones, SEs, pfm_* staging; mapgen/ruby/026
 016_Movies.rb registers no Ch14 scene, so RD-1 "The Ring Sings" is played on the tilemap here.
 
 CH14_STEP (V135, design/FLAGS.md), map by map:
-  0 -> 1   770 Vigil, the Grave Glass: NOT BUILT (tools/harness/visual/ch14/010_Ch14StoryCapture.rb sets it by hand)
+  770 the Grave Glass    0 -> 1  (Gemini's Batch 6D) as you step up to the Glass at the north gate: the embalmer, "thin"
   360 "Sit Down"         1 -> 2  as you come up to the top lift-cage: the officer, Bastian, Pip drops in on a rope;
                                  "the long way" (a fade down into 363's top gallery)
   363 "The long way"     2       Pip runs ahead through the galleries, waits and taps her foot; the timber door on its
@@ -51,7 +51,7 @@ Lv 49-55); they become the script's Gym 13 roster from routes.py (Dolph, Jacinth
 360's gemcutter Arabella (756 Kingsmead) becomes Opaline. Positions, sight and Gemini's hint lines stay.
 
 Run after cragholm_town.py / cragholm_gym.py / the Duneholt layouts (they rewrite these specs from scratch):
-    python3 -I layouts/story_ch14.py && python3 -I build.py 200 201 204 206 209 360 363 370 371 372 373 930 --no-preview"""
+    python3 -I layouts/story_ch14.py && python3 -I build.py 200 201 204 206 209 360 363 370 371 372 373 770 930 --no-preview"""
 import copy, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from story_early import P, N, S, IF, CH, MV, page, ev
@@ -64,7 +64,7 @@ STEP = 'CH14_STEP'
 SE.NAMES.update({'BASTIAN': 'Bastian', 'PIP': 'Pip', 'LARCH': 'Larch', 'ANJA': 'Anja', 'THISTLE': 'Thistle',
                  'ROWAN': 'Rowan', 'TEO': 'Teo', 'WICK': 'Wick', 'CORVIN': 'Corvin', 'WENLOW': 'Wenlow', 'JUNO': 'Juno',
                  'QUENT': 'Quent', 'KASSAN': 'Kassan', 'SAHAR': 'Sahar'})
-FILES = {200: '200_duneholt_terrace_bazaar.yaml', 201: '201_duneholt_pc.yaml', 204: '204_duneholt_aquifer_quarter.yaml',
+FILES = {770: '770_vigil.yaml', 200: '200_duneholt_terrace_bazaar.yaml', 201: '201_duneholt_pc.yaml', 204: '204_duneholt_aquifer_quarter.yaml',
          206: '206_electors_palace_hall.yaml', 209: '209_sahars_dig_lab.yaml', 360: '360_cragholm.yaml',
          363: '363_cragholm_lift_galleries.yaml', 370: '370_cragholm_gym_lamp_room.yaml',
          371: '371_cragholm_gym_prism_gallery.yaml', 372: '372_cragholm_gym_quarry.yaml',
@@ -104,6 +104,35 @@ BACK = MV('player', ['dir_fix_on', 'backward', 'dir_fix_off'])
 def tap(who, n=2):
     """Pip waits at a landing and taps her foot"""
     return MV(who, ['step_anime_on', 'wait %d' % (12 * n), 'step_anime_off'])
+
+
+# ============================================================================================ 770 Vigil, the Grave Glass
+EMBALMER = 'Grave Glass Embalmer'
+GRAVE_GLASS = [
+    # the north gate; the Grave Glass stands across the road like a door with no handle; in it, the road goes on, under
+    # a darker sky
+    MV('player', ['turn_up']), S('pbSEPlay("Ring Glass Harmonic", 40, 60)'), pan(8, 2), {'wait': 30},
+    S('pfm_tone(-30, -30, -10, 20, 20)'), {'wait': 20}, S('pfm_fade_in(20)'), S('pfm_pan_home(20)'),
+    S('pfm_face("%s", :player)' % EMBALMER), S('pfm_face(:player, "%s")' % EMBALMER),
+    N('Embalmer', "North? Through there? Living folk go through now and then."),
+    N('Embalmer', "Mind you come out the far side the same shape."),
+    MV(EMBALMER, ['turn_up', 'wait 24']), S('pfm_face("%s", :player)' % EMBALMER),      # squinting at you
+    '\\pfe[question]Embalmer: ...Huh. You don\'t show up right in it.',
+    N('Embalmer', "Not wrong. Just thin. Like you've been through before."),
+    # under your collar, the scar is cool; for once, it's the glass that's warm
+    MV('player', ['turn_up']), S('pfm_glow(50, 30, 6, 30, 30)'),
+    {'var': [STEP, 1]}]
+EMBALMER_IDLE = [N('Embalmer', "Mind you come out the far side the same shape.")]
+
+
+def events_770():
+    strip = [at(ev('The Grave Glass (Ch14) %d' % (i + 1), page(GRAVE_GLASS, trigger='touch', through=True),
+                   page([], cond=V(1), through=True)), 36 + i, 12) for i in range(4)]
+    return strip
+
+
+def setpages_770():
+    return {EMBALMER: [page(GRAVE_GLASS, 'NPC 19', 'down'), page(EMBALMER_IDLE, 'NPC 19', 'down', cond=V(1))]}
 
 
 # ============================================================================================ 360 Cragholm
@@ -892,6 +921,7 @@ def spec_events(mid):
 
 
 def main():
+    print('map 770: %d events' % SL.patch(FILES[770], 770, events_770(), None, TAG))
     print('map 363: %d events' % SL.patch(FILES[363], 363, events_363(), None, TAG))
     print('map 200: %d events' % SL.patch(FILES[200], 200, events_200(), None, TAG))
     print('map 201: %d events' % SL.patch(FILES[201], 201, events_201(), None, TAG))
@@ -899,7 +929,7 @@ def main():
     print('map 206: %d events' % SL.patch(FILES[206], 206, events_206(), None, TAG))
     print('map 209: %d events' % SL.patch(FILES[209], 209, events_209(), None, TAG))
     print('map 930: %d events' % SL.patch(FILES[930], 930, events_930(), None, TAG))
-    sets = {360: setpages_360(), 363: setpages_363(), 373: setpages_373()}
+    sets = {360: setpages_360(), 363: setpages_363(), 373: setpages_373(), 770: setpages_770()}
     for mid, table in sorted(sets.items()):
         names = [e.get('name') for e in spec_events(mid)]
         for name, pages in table.items():

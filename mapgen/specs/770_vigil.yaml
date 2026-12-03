@@ -291,14 +291,48 @@ events:
   name: Grave Glass Embalmer
   at: [38, 13]
   pages:
-  - graphic: {sprite: NPC 19, dir: down}
+  - commands:
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pbSEPlay("Ring Glass Harmonic", 40, 60)'}
+    - raw:
+      - 203
+      - [8, 2, 3]
+    - {wait: 30}
+    - {script: 'pfm_tone(-30, -30, -10, 20, 20)'}
+    - {wait: 20}
+    - {script: pfm_fade_in(20)}
+    - {script: pfm_pan_home(20)}
+    - {script: 'pfm_face("Grave Glass Embalmer", :player)'}
+    - {script: 'pfm_face(:player, "Grave Glass Embalmer")'}
+    - 'Embalmer: North? Through there? Living folk go through now and then.'
+    - 'Embalmer: Mind you come out the far side the same shape.'
+    - move:
+        who: Grave Glass Embalmer
+        route: [turn_up, wait 24]
+        wait: true
+    - {script: 'pfm_face("Grave Glass Embalmer", :player)'}
+    - '\pfe[question]Embalmer: ...Huh. You don''t show up right in it.'
+    - 'Embalmer: Not wrong. Just thin. Like you''ve been through before.'
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pfm_glow(50, 30, 6, 30, 30)'}
+    - var: [CH14_STEP, 1]
     trigger: action
-    commands:
-    - {script: "if $game_variables[135].to_i == 0\n  pbMessage(_INTL(\"Vigil Embalmer: North? Through the Grave Glass? Living folk go through now and then. Mind you\
-        \ come out the far side the same shape.\"))\n  pbMessage(_INTL(\"Vigil Embalmer (squinting at you): ...Huh. You don't show up right in it. Not wrong. Just\
-        \ thin. Like you've been through before.\"))\n  pbMessage(_INTL(\"(Under your collar, the scar is cool. For once, it's the glass that's warm.)\"))\n  $game_variables[135]\
-        \ = 1\nelse\n  pbMessage(_INTL(\"Vigil Embalmer: The Grave Glass remembers every face that crosses between Ossaria's sand and Antumbra's twilight. Yours still\
-        \ gleams warm in the frame.\"))\nend"}
+    move: fixed
+    graphic: {sprite: NPC 19, dir: down}
+    story: ch14
+  - commands: ['Embalmer: Mind you come out the far side the same shape.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 19, dir: down}
+    cond:
+      var: [CH14_STEP, 1]
+    story: ch14
 - type: event
   name: Gale Post Siege Courier
   at: [18, 16]
@@ -407,4 +441,94 @@ events:
   at: [51, 47]
   item: REAPERCLOTH
   hidden: true
+- type: event
+  name: The Grave Glass (Ch14) 1
+  pages:
+  - commands: &id001
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pbSEPlay("Ring Glass Harmonic", 40, 60)'}
+    - raw:
+      - 203
+      - [8, 2, 3]
+    - {wait: 30}
+    - {script: 'pfm_tone(-30, -30, -10, 20, 20)'}
+    - {wait: 20}
+    - {script: pfm_fade_in(20)}
+    - {script: pfm_pan_home(20)}
+    - {script: 'pfm_face("Grave Glass Embalmer", :player)'}
+    - {script: 'pfm_face(:player, "Grave Glass Embalmer")'}
+    - 'Embalmer: North? Through there? Living folk go through now and then.'
+    - 'Embalmer: Mind you come out the far side the same shape.'
+    - move:
+        who: Grave Glass Embalmer
+        route: [turn_up, wait 24]
+        wait: true
+    - {script: 'pfm_face("Grave Glass Embalmer", :player)'}
+    - '\pfe[question]Embalmer: ...Huh. You don''t show up right in it.'
+    - 'Embalmer: Not wrong. Just thin. Like you''ve been through before.'
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pfm_glow(50, 30, 6, 30, 30)'}
+    - var: [CH14_STEP, 1]
+    trigger: touch
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 1]
+    through: true
+  at: [36, 12]
+  story: ch14
+- type: event
+  name: The Grave Glass (Ch14) 2
+  pages:
+  - commands: *id001
+    trigger: touch
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 1]
+    through: true
+  at: [37, 12]
+  story: ch14
+- type: event
+  name: The Grave Glass (Ch14) 3
+  pages:
+  - commands: *id001
+    trigger: touch
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 1]
+    through: true
+  at: [38, 12]
+  story: ch14
+- type: event
+  name: The Grave Glass (Ch14) 4
+  pages:
+  - commands: *id001
+    trigger: touch
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 1]
+    through: true
+  at: [39, 12]
+  story: ch14
 raw: data/raw/770.npy
