@@ -11,7 +11,7 @@
 # Two hand transfers stand in for roads: into 174 (Gym 3's basins are not walked here; build.py's g3 proofs pass), and
 # 160 -> 580 (Gemini's 160 has no exit into 580 yet: REFINE_QUEUE P0). Battles are auto-won; choices from CH4_CHOICES
 # (0-based, in order: K2 opener, the Mourner, "does he bite", :ch4_teo, the kitchen, Pick One, Larch x2, the tea, Juno),
-# default 0,0,1,2,1,2,1,1,0,0 (:kind, :confront). No frames unless CH4_SHOTS=1 (PNG every 60th, one folder per key beat: ch4_k2,
+# default 0,0,1,2,1,2,1,1,0,0 (:kind, :confront). No frames unless CH4_SHOTS=1 (PNG every 30th, one folder per key beat: ch4_k2,
 # ch4_ebbmouth, ch4_vote, ch4_night, ch4_gym, ch4_larch; delete frames/ch4_* and captures_keep/ch4_* after). RESULT lines in demo.log; a failed stage stops (FAIL).
 #   cp maps_out/Data/Map{160,161,164,166,167,170,174,561,570,573,577,580,582,591,594}.rxdata \
 #      maps_out/Data/system_prismfall.txt maps_out/Data/mapinfos_prismfall.txt /home/claude/run_intro/game/Data/
@@ -197,7 +197,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch4story")
       $player.name = "Wren"
       $PokemonSystem.textspeed = 2
       $PokemonSystem.battlescene = 1
-      $player.party = [DemoRun.mon(:SWAMPERT, 23, [:SURF, :MUDSHOT, :ICEFANG, :PROTECT]),
+      $player.party = [DemoRun.mon(:SWAMPERT, 23, [:WATERPULSE, :MUDSHOT, :ICEFANG, :PROTECT]),
                        DemoRun.mon(:KIRLIA, 22, [:CONFUSION, :DRAININGKISS, :THUNDERBOLT, :PROTECT])]
       2.times { |i| $player.badges[i] = true }
       Prismfall::AdvancedAnimations.auto_advance = true if defined?(Prismfall::AdvancedAnimations)
@@ -209,7 +209,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch4story")
       $scene.disposeSpritesets rescue nil
       $scene.createSpritesets
       $game_map.need_refresh = true
-      self.every = 60
+      self.every = 30
       self.auto = true
       t0 = System.uptime
       c4_run(30) { false }
@@ -269,6 +269,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch4story")
       # --- 160 the morning after
       c4_wait("the morning after") { $game_variables[124] >= 5 }
       log("RESULT morning: pearl=#{$bag.quantity(:BIGPEARL)} char=#{pfm_has?(:SMOKEDCHAR).inspect} tone=#{$game_screen.tone.red.round}")
+      c4_goto(160, 46, 15, 8)                 # across the river (hand transfer on the map; no step lives on the way)
       c4_step("the Tidelock door", 160, 46, 13, :touch, 170)
       # --- Gym 3 (basins not walked: build.py proves g3_practice and g3_basin) -> 174 Marisol
       c4_goto(174, 10, 10, 8)
@@ -313,7 +314,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch4story")
     end
   end
   # CH4_SHOTS=1: the registered live-map scenes write their own frames (they run their own loop, outside DemoRun's
-  # tick): Captures/ch4_scene_<id>, one PNG per second of scene time
+  # tick): Captures/ch4_scene_<id>, two PNGs per second of scene time
   if ENV["CH4_SHOTS"] == "1"
     module Prismfall
       module Cutscene
@@ -324,7 +325,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch4story")
             dir = "Captures/ch4_scene_#{key}"
             Dir.mkdir("Captures") rescue nil
             Dir.mkdir(dir) rescue nil
-            return c4_play_scene(id, preview: preview, capture_dir: dir, capture_fps: 1, **opts)
+            return c4_play_scene(id, preview: preview, capture_dir: dir, capture_fps: 2, **opts)
           end
         end
       end
