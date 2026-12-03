@@ -806,3 +806,22 @@ each beat plays. Gemini's own ids are not registered or aliased: each spanned tw
 - **Kept as written:** the Pip relay board (OS_TUNNEL_RELAY is not written yet: it stays a preview), the depot clerk and
   the LANCE MANIFESTS, Bastian's long cut (the 374 colours), Nasrin, the townsfolk (the script's lines), the guarded
   exits to 768 / 773 / 784.
+
+### `2026-12-02_playable-protagonists-c-to-f`, round 2 (3bc44fd8): the battle / VS / portrait suite — **art complete; still not wired**
+- Now on disk for C-F, the same shapes as A / B: battle fronts 2560x160 (16 frames), backs 800x160, VS busts 256x136,
+  12 portraits each at 96x96, `pose_PLAYER_{C..F}` 128x48, plus the 24 movement sheets and 4 walk aliases.
+  `check_art_wiring.py`: 0 errors, 4 gaps (no VS THEMES colour for C-F), 42 unwired files (all C-F).
+- **Nothing reaches them yet.** A player can't be C-F: the intro asks "Style A / Style B" (`story_early.py` line 162,
+  `pbChangePlayer(1/2)`), and `pbChangePlayer(n)` returns false for n > 2 because the project's player metadata has only
+  [1] / [2]. Wiring all six needs, in one change: player metadata 3-6 (or Core 026 creating them); `[PLAYER_C..F]` in
+  pbs/trainer_types.txt; Core 026 `PLAYER_LOOKS` 3-6; every place that picks A or B by look — Cutscenes 014
+  `art_id` (look 2 -> B, else A), 017 `player_key` / `player_key?` / `cast_sheet` (and its scenes' `sheet: "PLAYER_A"`
+  actors), EBDX Bridge 010 `player_id` (B only for PLAYER_B or a female player) and `THEMES` colours; the Interludes
+  (Core 028) wrap the same metadata; and the intro choice itself (six options: a story-presentation call for Reuben).
+  Until then a C-F save is impossible, so nothing is broken, only unused. Not wired in this audit.
+
+### `2026-12-02_rejuv-story-cg-wave4-ch1-to-ch6` (5a175a37) — **art kept; no CG player exists yet**
+- Ten 512x384 CGs (ch01 orchard, ch02 breakwater, ch03 loomhouse, ch04 ebb, ch06 ossuary door; a / b each), synced to
+  art/out. The proposal's `pf_cg_show` / `pf_cg_swap` / `pf_cg_hide` and `021_StoryCG.rb` do not exist (021 is
+  `021_Scenes_Ch4.rb`), and none of the 49 `cg_*` pictures in graphics/Pictures is referenced by any plugin, layer or
+  spec. Showing CGs is a Cutscenes feature to build once (next free number), then each chapter owner places its beats.
