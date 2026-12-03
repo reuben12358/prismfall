@@ -163,6 +163,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch9story")
         ok, f = c9_walk(e.x, e.y, :use)
         log("RESULT #{mid} trainer at #{e.x},#{e.y}: ok=#{ok} battles=#{Ch9Cap.battles.length}")
       end
+      c9_goto(270, 10, 14, 8)                          # out and back in: a trainer who walked up to you is home again
       c9_goto(mid, ax, ay, 8)
       c9_run(60, 10) { c9_idle? }
     end
