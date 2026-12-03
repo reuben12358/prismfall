@@ -354,7 +354,20 @@ sheets, chapter cards, proposals, tilesets, private strict build.*
   title art only; cameo art checked; strict build of the new HEAD in a private copy: 355 maps green, all committed
   maps byte-identical. Gemini notes bac806e2 / fc6e9e93 (Underveil town ids collide with Gym 17, 423 quest id, 43 maps
   with invisible-wall tiles, 471 Rock Climb, G13/G14 charsets still missing).
-- [ ] Engine heal at 241 / 401 and the two chapter cards: one waiter (60 s) queued for run_intro; plan in /tmp/audit_plans.
+- [x] Engine (slot B, 12-02): heal at 241 and 401 through the counter (party full, pokecenterMapId set, one heal each),
+  401's broadcast screen runs `Choices.is?`, both exits land at the parent's door; chapter cards CH23 / CH14 play with
+  three centred lines. Plans kept: `tools/harness/visual/audit/009_AuditCenters.rb`, `010_AuditUI.rb`.
+- [x] Batches 6B-6L and UI waves (b6baa1a0, 09bc22db, aea39376): every flag id the 477 maps use by number is registered
+  (Underveil town's excepted: it collides with Gym 17); `pbPlayCry`, `Trials::Talk.exists?`; REVIEW 324f4975 / 7b58cd01;
+  Gemini notes cefe8204 / 8115dbca (708 Invalid next, 785 casing id, status icon sheets two rows short, moveSelButtons).
+- [ ] Not done: one engine frame each of the party menu and bag under the new UI art (both slots were busy; run
+  `010_AuditUI.rb`, plan `auditui`: it has a fainted Pokemon in slot 3 to show the missing FNT icon).
+- [ ] check_map_events on all specs: 22 errors left. Gemini's: Underveil / Gym 17 ids (10), 423's quest id, 708's script,
+  785's item id. Ours: Trials talk keys `:AN_GIMMIGHOUL_COINS` (380), `:ABBESS` (440), `:AN_UMBRELLA` (743),
+  `:OS_UNQUIET_ELECTOR` (770) have no TALK entry (stub quests; the maps fall back); the Ch15 layer's uncommitted 920
+  "The trench-head (Ch15)" p3 does not compile (`"Frigibax "Sledge""` inside a string) and names event Pokemon
+  `:CH15_SINISTEA` (383), `:CH15_SIX_OCLOCK` (805), `:CH15_SLEDGE` (920) that no plugin registers yet.
+- [ ] PLAYER_C-F: art complete, not selectable (REVIEW has the wiring list); needs Reuben's word on a six-way intro choice.
 
 ## Status: Chapter 12 "Dead Letters" staging agent (Claude, 2026-12-02 / 12-03) — DONE on the Skyreach, Gym 11 and Spire maps
 *Layer `mapgen/layouts/story_ch12.py` (V133 CH12_STEP; re-run it after skyreach_town.py / skyreach_gym.py /
