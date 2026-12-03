@@ -57,7 +57,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch12story")
 
     def c12_state
       "V133=#{$game_variables[133]} S131-133=#{(131..133).map { |i| $game_switches[i] ? 1 : 0 }.join} V114=#{$game_variables[114]} " \
-        "V119=#{$game_variables[119]} V102=#{$game_variables[102]} map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y}"
+        "V119=#{$game_variables[119]} V102=#{$game_variables[102]} map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y} shot=#{@shots.inspect}"
     end
 
     def c12_goto(map, x, y, dir)
@@ -261,6 +261,12 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch12story")
       self.every = [(ENV["CH12_EVERY"] || 30).to_i, 15].max
       self.auto = true
       t0 = System.uptime
+      if %w[midnight raid].include?(ENV["CH12_FROM"])      # debug shortcut: through Gym 11, set by hand
+        $game_variables[133] = 5; $player.badges[10] = true
+        log("RESULT by hand (CH12_FROM=#{ENV['CH12_FROM']}): V133 5, badge 11")
+        c12_shots(true)
+        return c12_second_half(t0, letter)
+      end
       c12_shots(true)
       # --- 320: the arrival
       c12_wait_step(2, 6000, "320 arrival")
@@ -288,12 +294,18 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch12story")
       c12_wait_step(5, 3000, "333 Odessa")
       log("RESULT gym 11: badge11=#{$player.badges[10].inspect} TM51=#{$bag.quantity(:TM51)} battles=#{Ch12Cap.battles.inspect}")
       c12_fail("Gym 11 did not give the badge") if !$player.badges[10]
+      c12_second_half(t0, letter)
+    end
+
+    def c12_second_half(t0, letter)
       # --- 321: Midnight at the rest bench (744-746 are not built: back at the bench, still 5)
+      if ENV["CH12_FROM"] != "raid"
       c12_goto(321, 3, 12, 8)
       Ch12Cap.choices = [0]
       ok, f = c12_walk(3, 11, :use)
       c12_run(300) { c12_idle? }
       log("RESULT midnight: ok=#{ok} #{c12_state} frames=#{f}")
+      end
       $game_variables[133] = 6; $game_switches[131] = true; $game_map.need_refresh = true
       log("RESULT by hand: V133 5 -> 6, S131 (744-746 Stormwatch Spire, the broadcast, are not built)")
       # --- 325: the raid, then the archive door -> 332: K5
@@ -336,7 +348,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch12story")
         c12_update
         @c12_tick += 1
         if $game_variables && DemoRun.started && $game_variables[133] != @c12_step
-          DemoRun.log("RESULT step #{@c12_step.inspect} -> #{$game_variables[133]} on map #{$game_map&.map_id} " \
+          DemoRun.log("RESULT step #{@c12_step.inspect} -> #{$game_variables[133]} on map #{$game_map&.map_id} shot=#{DemoRun.instance_variable_get(:@shots)} " \
                       "(event #{$game_system.map_interpreter.instance_variable_get(:@event_id) rescue '?'})") if !@c12_step.nil?
           @c12_step = $game_variables[133]
         end
