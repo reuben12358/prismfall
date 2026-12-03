@@ -318,6 +318,7 @@
 624	620	Ossuary of Dunes
 625	624	Ossuary of Dunes - Script Vault
 628	620	Sinkfield
+743	752	Antumbra Threshold
 744	324	Stormwatch Spire 1F
 745	744	Stormwatch Spire 2F
 746	745	Stormwatch Spire Roof
@@ -325,6 +326,13 @@
 752	753	The Looking-Glass Wood
 753	752	Glassmere
 754	753	Glassmere Pokémon Center
+768	360	The Dreaming Quarter
+770	360	Vigil
+771	770	Vigil Pokémon Center
+804	380	Barrow of the Wardens
+805	804	Barrow Sanctum
+806	805	Giratina's Reverse Depths
+808	806	The Hush
 820	832	The Hanging Stair
 821	820	The Drownings
 822	821	Under the Drownings
@@ -335,6 +343,9 @@
 830	820	Midstair
 831	830	Midstair Pokémon Center
 832	400	The Brink
+838	821	Accord Archive
+850	440	Mothwell
+851	850	Mothwell Pokémon Center
 860	0	The Gloamwood
 861	0	The Thornwar Marches
 864	0	Wyrmscar Rift

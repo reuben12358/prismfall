@@ -1927,6 +1927,13 @@ ShowArea = true
 BattleBack = desert
 MapPosition = 0,18,3
 #-------------------------------
+[743]   # Antumbra Threshold
+Name = Antumbra Threshold
+ShowArea = true
+Outdoor = true
+MapPosition = 0,25,16
+BattleBack = forest
+#-------------------------------
 [744]   # Stormwatch Spire 1F
 Name = Stormwatch Spire 1F
 ShowArea = true
@@ -1976,6 +1983,54 @@ Name = Glassmere Pokémon Center
 ShowArea = false
 HealingSpot = 753,27,16
 MapPosition = 0,11,6
+#-------------------------------
+[768]   # The Dreaming Quarter
+Name = The Dreaming Quarter
+ShowArea = true
+Outdoor = true
+MapPosition = 0,29,16
+BattleBack = city
+#-------------------------------
+[770]   # Vigil
+Name = Vigil
+ShowArea = true
+Outdoor = true
+HealingSpot = 770,22,16
+MapPosition = 0,20,3
+BattleBack = city
+#-------------------------------
+[771]   # Vigil Pokémon Center
+Name = Vigil Pokémon Center
+ShowArea = false
+HealingSpot = 770,22,16
+MapPosition = 0,20,3
+#-------------------------------
+[804]   # Barrow of the Wardens
+Name = Barrow of the Wardens
+ShowArea = true
+SnapEdges = true
+MapPosition = 0,29,17
+BattleBack = cave1
+#-------------------------------
+[805]   # Barrow Sanctum
+Name = Barrow Sanctum
+ShowArea = true
+SnapEdges = true
+MapPosition = 0,29,17
+BattleBack = cave1
+#-------------------------------
+[806]   # Giratina's Reverse Depths
+Name = Giratina's Reverse Depths
+ShowArea = true
+MapPosition = 0,29,19
+BattleBack = cave1
+#-------------------------------
+[808]   # The Hush
+Name = The Hush
+ShowArea = true
+Outdoor = true
+MapPosition = 0,26,19
+BattleBack = forest
 #-------------------------------
 [820]   # The Hanging Stair
 Name = The Hanging Stair
@@ -2038,6 +2093,27 @@ ShowArea = true
 Outdoor = true
 Weather = Storm,40
 MapPosition = 0,20,16
+#-------------------------------
+[838]   # Accord Archive
+Name = Accord Archive
+ShowArea = true
+SnapEdges = true
+MapPosition = 0,14,10
+BattleBack = indoor3
+#-------------------------------
+[850]   # Mothwell
+Name = Mothwell
+ShowArea = true
+Outdoor = true
+HealingSpot = 850,26,16
+MapPosition = 0,21,18
+BattleBack = city
+#-------------------------------
+[851]   # Mothwell Pokémon Center
+Name = Mothwell Pokémon Center
+ShowArea = false
+HealingSpot = 850,26,16
+MapPosition = 0,21,18
 #-------------------------------
 [860]   # The Gloamwood
 Name = The Gloamwood
