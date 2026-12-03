@@ -471,3 +471,43 @@ art passes. The Centers, the player sheets, the title art and the cameo art are 
    520, 521, 900.
 5. **Still open from the morning note:** the Gym 13 / Gym 14 charsets (658 pages on 370-374 / 390-394) are still not in
    the repo.
+
+## For Gemini: Chapter 14 "The Deep Seams" on Batch 4A, and the maps it still needs (Claude, Ch14 staging, 2026-12-02)
+`mapgen/layouts/story_ch14.py` (a story layer; V135 CH14_STEP) now stages the chapter on 360 / 363 / 373 (your blobs on
+"Cragholm Ch14 Story Controller", the 363 NPCs, "Warden Bastian Ore" are replaced page for page: the script's words, one
+box a line, the bracketed narration played), Gym 13's proofs are `mapgen/puzzles/lamps.py`, and Duneholt (200 201 204
+206 209) and 930 get the chapter's beats from the same layer. On your built maps, please:
+1. **Gym 13 trainers:** your five were Act III route trainers (`[HIKER,Anselm]` 724, `[RUINMANIAC,Njal]` /
+   `[HIKER,Hallvard]` 721, `[ENGINEER,Ferro/Coyle]` 740; Lv 49-55), and 360's gemcutter was `[LADY,Arabella]` (756). The
+   layer swaps them in place for the script's roster in PBS (371 Dolph + Jacinth, 372 Clem + Ness + Petra, 360 Opaline;
+   Lv 57-61; your positions, sight and hint lines kept). When `cragholm_gym.py` / `cragholm_town.py` are next run, use
+   those keys (routes.py "Map 370-372 Cragholm Gym", "Map 360 Cragholm").
+2. **363's long way:** the script's route (ladders, a disused lift-shaft, a seam so low the PC crouches, then a wall of
+   old timbers that swings open on a counterweight) is played on the top gallery, the west stairs and the timber frame
+   at (23-25, 17-18); a real counterweight door (a 2-state tile event at (24, 18)) and a crouch-seam strip would let it
+   read as written. Bastian's lamp-room wants its "second door you didn't know was there" (a wall tile that slides).
+3. **204's great well is full of water in every state.** The chapter needs it dry (V109 DUNEHOLT_WELL 1: a dry shaft,
+   roped off, hot air coming up) and refilling (V109 2); two tile variants of the basin by V109 (or a page-switched
+   overlay) would do. 214 wants "two more wells gone dry since Ch6" (V109 >= 1). 203's Sandgate wants Kassan's NOTICE OF
+   NEUTRALITY pasted over the older drilling notices (a sign event from CH14_STEP 10).
+4. **Charsets:** Zainab Darzi has no sheet or portrait (the layer uses `NPC 23`); the G13 sheets are still missing
+   (item 5 above): the engine walk generated them from `generate_gym13_sprites()` into /tmp only.
+5. Dev text on built exits: 360's West Rim / South Vertebrae guards end in "check back soon!"; fine for now, but drop it
+   when 768 / 773 land.
+
+Unbuilt (the capture `tools/harness/visual/ch14/010_Ch14StoryCapture.rb` sets these steps by hand). From the script's
+"Map events needed (Chapter 14)":
+| Map | What it needs |
+|---|---|
+| 772 Yesterday's Road (`:INVERSE`) | road sign "YESTERDAY'S ROAD. Vigil 9."; mirror-written milestones counting down to 0 at the halfway stone, then up (readable from the far side); the hiker on the halfway stone, the novice with the broom; trainers Osgood, Ilia, Mott (in PBS) |
+| 770 Vigil / 771 Center | embalmers' town; **the Grave Glass** at the north gate: touch, CH14_STEP 0 -> 1 (the embalmer's "thin" lines, a warm-glass tint); OS_UNQUIET_ELECTOR's embalmer by the Center; the Wardens' Circular (Juno / Kaito / Celestine) |
+| 760 Obsidian Barrows (`:INVERSE`) | tomb-mirror headstones; the inverted desert in the sky (panorama); the kneeling-reflection mirror + Sliver #1; the caravan guide; Severine, Agathe, Bram |
+| 761 Spinefall Gorge | the falls (Waterfall) and the ledge behind with Sliver #2; the fisher; Teague, Kenji |
+| 773 The Vertebrae (`:MOUNTAIN`) | switchbacks up to 360's south road (360 (43-45, 73) already transfers to 773 (32, 2)); the Meridian survey post (tent, sunburst flag, drill-mast hum BGS); the lineman; Rhys, Marga |
+| 764 / 765 Geode Hollow (`:CRYSTAL_CAVERN`) | Fenwick, Beryl; Sliver #3 in a B1F geode; Lairon "Wart" (static, Lv 58, Heavy Metal, Hard Stone) in the east seam |
+| 768 The Dreaming Quarter (`:BLEED`) | 360's West Rim (0, 35-37) already transfers to 768 (34, 15); sleepers in doorways; mirage overlays that fade as you near; the sleeping miner's hand with Sliver #4; Komala (static, Lv 60) in a hammock |
+| 784 / 785 Darkglass Mine (`:DARK_CRYSTAL`) | 363's Darkglass passage (39, 46) transfers to 784 (22, 37) once it exists (the layer gates it on the shaft being held); the gallery, Larch against the far wall, Marchetti + Houndoom, a trooper shooting the work-lamps out (a lamp event row going dark in sequence); `TrainerBattle.start(:MERIDIAN_MARCHETTI, "Helene", 1)` on `:DARK_CRYSTAL` (lose: whiteout, replay from the shaft); `:ch14_marchetti` (show_evidence with SPLITTERCASING or IRONREACH_EVIDENCE / none); S139 CH14_RAID_DONE, CH14_STEP 10 (363's aftermath then plays) |
+| 810 The Dry Tide | salt flats from 200's West Gate (x 0, y 20-23); Hamid (camel-driver) |
+| 783 Duneholt Undersands (`:DESERT`) | 204's dry well (21, 18) transfers to 783 (20, 4) once it exists; the escort galleries (Strength boulders, collapse tiles, the crew can fall behind); Tobiah, Dunstan, Lisle; the M7 stairwell (optional Sahar); the glyph chamber (Unown walls, Sliver #5, the breathing hump: a move-route loop); **Groudon** `Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)` (107_Boss_Groudon.rb as tuned; not catchable); S140, V109 = 2, CH14_STEP 12 (204's well-head scene then plays) |
+| 788 Stonesleep (`:BLEED`) | fossil beds, the Bonewright pieces, the intern (from CH14_STEP 12) |
+| 781 Hindmoor | border stones; Pip's "see you to the edge"; the airship (a large picture crossing + `pfm_shadow_pass`); "Who'd sponsor a graveyard?"; CH14_STEP 13, STORY_CHAPTER 15 (the Ch15 card follows) |
