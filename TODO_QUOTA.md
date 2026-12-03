@@ -335,7 +335,13 @@ sheets, chapter cards, proposals, tilesets, private strict build.*
   old interior layouts can no longer overwrite Gemini's Centers (86c9f982).
 - [ ] Ours, left: Trials talk keys `:AN_GIMMIGHOUL_COINS` (380 lantern-priest) and `:ABBESS` (440) are called by Gemini's
   maps but have no TALK entry (the quests are stubs; the maps fall back to plain lines).
-- [ ] Next: real-engine heal at 241 and 401 + two chapter cards (plan /tmp, not committed), player looks (artcheck looks,fish).
+- [x] Player looks in the engine (artcheck looks,fish): fishing, surf, surf-fishing for A and B all draw right.
+- [x] Widened to the afternoon push (d891f1ec): flags registered + checker range rows / table event-mons / merged scenes
+  (7f429f6e); 25 Centers re-checked after the PC polish (all fine); PLAYER_C-F sheets valid but unwired by design;
+  title art only; cameo art checked; strict build of the new HEAD in a private copy: 355 maps green, all committed
+  maps byte-identical. Gemini notes bac806e2 / fc6e9e93 (Underveil town ids collide with Gym 17, 423 quest id, 43 maps
+  with invisible-wall tiles, 471 Rock Climb, G13/G14 charsets still missing).
+- [ ] Engine heal at 241 / 401 and the two chapter cards: one waiter (60 s) queued for run_intro; plan in /tmp/audit_plans.
 
 ## Status: Chapter 12 "Dead Letters" staging agent (Claude, 2026-12-02)
 *Running note. Layer `mapgen/layouts/story_ch12.py` (V133 CH12_STEP) on Gemini's Skyreach 320-326 / Gym 11 330-333;
