@@ -204,7 +204,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
     end
 
     # walk the real exits map by map: no teleport
-    def c10_travel(maps, label = nil)
+    def c10_travel(maps, label = nil, redirect: false)
       maps.each do |m|
         next if $game_map.map_id == m
         from = $game_map.map_id
@@ -216,7 +216,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
         Ch10Cap.travel = false
         c10_run(900, 5) { Ch10Cap.visited.include?(m) && !$game_temp.player_transferring }
         log("RESULT walk #{from} -> #{m}: ok=#{ok} #{c10_state} via=#{Ch10Cap.visited.inspect} battles=#{Ch10Cap.battles.length} frames=#{f}")
-        c10_fail("#{label || 'travel'}: stuck on #{from}, not on #{m}") if !Ch10Cap.visited.include?(m)
+        if !Ch10Cap.visited.include?(m)
+          return false if redirect && $game_map.map_id != from    # a scene took you elsewhere (the Lift Road's branch)
+          c10_fail("#{label || 'travel'}: stuck on #{from}, not on #{m}")
+        end
         break if $game_map.map_id != m             # a scene there moved you on (the cage): the rest of the list is moot
         c10_settle(20000)
       end
@@ -354,7 +357,14 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
       c10_travel([260], "out of the Center")
       log("RESULT scanner arch: seen=#{pfm?(:pc_arch).inspect}")
       # --- the Tailings, the Rootdeep: the Lift Road branch at the lift's foot (0 -> 1), up the Lift: "The Envelope" (-> 2)
-      c10_travel([692, 680, 690], "the Lift Road")
+      c10_travel([692, 680], "the Lift Road")
+      if !c10_travel([690], "up the Lift", redirect: true)
+        # the branch by Standing took you off the Lift Road: A (699 Project NULL) brings you back to the lift's foot
+        # itself; B (698 the Hollow Sanctuary) leaves you in Wick's cave: back out through the quarry on foot
+        c10_wait_step(1, "the lift road branch (#{$game_map.map_id})", 12000)
+        c10_travel([685, 684, 692, 680], "out of the Sanctuary") if $game_map.map_id == 698
+        c10_travel([690], "up the Lift")
+      end
       stop
       c10_wait_step(2, "the lift road + the envelope")
       # --- Prism Falls, the Briarway, the Kingsgate: the arrival (-> 3)

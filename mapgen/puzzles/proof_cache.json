@@ -22,7 +22,7 @@
   "ok": true
  },
  "gym8_p271e": {
-  "key": "c91d7f281b3523d2c07e80bcbb7c1cf2",
+  "key": "d8c1730debe090d07fd83e101cfb3ed0",
   "lines": [
    "ok   Gym 8 271 east (the rope lines) [built map]: 29526 reachable states, shortest 39 actions (38 steps, 1 pushes/uses): RRRRRRRUUUUUUUUULLLLUUUUUUUUUUUUUURRDRr",
    "  proved: every reachable state can still reach S340 (no soft-lock)"
@@ -30,7 +30,7 @@
   "ok": true
  },
  "gym8_p271w": {
-  "key": "c91d7f281b3523d2c07e80bcbb7c1cf2",
+  "key": "d8c1730debe090d07fd83e101cfb3ed0",
   "lines": [
    "ok   Gym 8 271 west (the pillar) [built map]: 3532 reachable states, shortest 30 actions (29 steps, 1 pushes/uses): LLLLLULUUURUULLLLUUUUUUURRUUUu",
    "  proved: every reachable state can still reach S344 (no soft-lock)"
