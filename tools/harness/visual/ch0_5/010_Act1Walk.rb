@@ -429,7 +429,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       @t0 = System.uptime
       log("RESULT start: #{w_state}")
       w_run(30) { false }
-      order = %w[ch0 ch1 ch2 ch3 ch4 ch5]
+      order = %w[ch0 ch1 ch1b ch2 ch3 ch3b ch4 ch4b ch5 ch5b ch5c]
       start = from.empty? ? 0 : order.index(from)
       order[start..-1].each { |c| send("w_#{c}") }
       log("RESULT ACT I DONE: #{w_state} battles=#{Act1.battles.length} choices=#{Act1.choices.length} " \
@@ -471,6 +471,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       w_do("Lost Skwovet")                        # Biscuit (BISCUIT); he wanders
       w_do("Bleed Veil 1", :here)                 # back through the Veil: Larch's Lecture One
       w_wait("the Orchard (S105)") { $game_switches[105] }
+    end
+
+    def w_ch1b
+      w_save("ch1b")
       w_go(521, 523)
       w_do("Bed", :use)
       w_wait("ch1 close") { $game_variables[102] >= 2 }
@@ -508,6 +512,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       w_do("Joltik 2")
       w_do("Tamsin")
       w_want("Gym 2") { ($player.badge_count rescue 0) >= 2 }
+    end
+
+    def w_ch3b
+      w_save("ch3b")
       # the Matriarch (puzzles/dungeons.py d3: anchor 2)
       w_go(130, 120, 524, 525, 548)
       w_settle
@@ -545,6 +553,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       end
       w_go(160) if $game_map.map_id != 160
       w_wait("the morning after", 30000) { $game_variables[124] >= 5 }
+    end
+
+    def w_ch4b
+      w_save("ch4b")
       # Gym 3 (puzzles/tidelock.py: practice gate > wheel; basins E > gate > E > W > C > the Race)
       w_go(170)
       w_do("Practice gate lever")
@@ -592,6 +604,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
         w_do(n) if w_ev(n)&.list.to_a.length > 1
       end
       w_wait("the blackout ends") { $game_variables[125] >= 5 }
+    end
+
+    def w_ch5b
+      w_save("ch5b")
       # Gym 4 (puzzles/circuit.py: 190 node 5,9 > node 13,9; 191 node 6,15 > node 21,10 > node 11,10;
       # 192 dock > recall > turn c x2 > dock > recall; 193 splice)
       w_go(180, 190)
@@ -606,6 +622,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       w_do("Rook")
       w_wait("gym 4") { $game_variables[125] >= 6 }
       w_rec_off
+    end
+
+    def w_ch5c
+      w_save("ch5c")
       w_go(192, 191, 190, 180, 185, 186)
       w_rec("gala")
       w_wait("the Gala") { $game_variables[125] >= 7 }
