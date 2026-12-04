@@ -55,7 +55,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch7story")
     end
 
     C7_DIRS = { 2 => [0, 1], 4 => [-1, 0], 6 => [1, 0], 8 => [0, -1] }
-    C7_WALKABLE = /\A(Sludge \d|Sludge Sluice Gate|Arena Bridge|Dispensary Bridge|Teach Bridge|Gym door slate|Ward Night)/
+    C7_WALKABLE = /\A(Sludge \d|Sludge Sluice Gate|Arena Bridge|Dispensary Bridge|Teach Bridge|Gym door slate|Ward Night|Escort|Weeping Fen Field Notes)/
 
     # the first step toward a tile next to (tx, ty), round every event tile but the walkable ones (sludge, bridges,
     # the gate: the engine's passable? decides those); 0 = there already, nil = no way
