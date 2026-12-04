@@ -665,6 +665,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       w_rec("lowlight")
       w_do("Dex", :touch)
       w_wait("Dex") { $game_variables[125] >= 4 }
+      w_do("Rook")                                # the stream; his floodlights pull the Rotom out (LUMEN_BLACKOUT)
+      w_want("the blackout (S424)") { $game_switches[424] }
       w_rec_off
       4.times do |i|
         break if $game_variables[125] >= 5
