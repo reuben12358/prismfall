@@ -39,19 +39,22 @@ events:
   name: Hollow Cathedral Gym 14 Door (390)
   at: [43, 15]
   pages:
-  - trigger: touch
-    through: true
-    commands:
-    - if: pbRgssExists?("Data/Map390.rxdata")
+  - commands:
+    - if: ($game_variables[@@CH15_STEP] >= 4 || pfm_gym_won?(:LEADER_YSOLDE))
       then:
-      - {script: "if $game_variables[136].to_i < 4 && !(defined?(pfm_gym_won?) && pfm_gym_won?(:LEADER_YSOLDE))\n  pbMessage(_INTL(\"(The heavy oak cathedral doors\
-          \ are latched against the moor fog. Candles flicker behind the lead glass.)\"))\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,sad]Ysolde (voice from the porch): Wait,\
-          \ ferry child. Kestrel went up the north-west hill to Vane Hall first — walk that house with him before you step into Morwen's nave.\"))\n  pbMoveRoute($game_player,\
-          \ [PBMoveRoute::BACKWARD], true)\nelse\npbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 390\n  $game_temp.player_new_x\
-          \ = 12\n  $game_temp.player_new_y = 19\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend\nend"}
+      - {script: 'pbSEPlay("Door enter", 80, 100) rescue nil'}
+      - {script: pfm_fade_out(8)}
+      - transfer: {map: 390, x: 12, y: 19, dir: up}
       else:
-      - The Hollow Cathedral doors stand sealed behind iron chains.
-      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+      - {script: 'pbSEPlay("Door slide", 70, 60) rescue nil'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+    trigger: touch
+    move: fixed
+    through: true
+    story: ch15
 - type: event
   name: South Gate Downflame Road 41
   at: [41, 67]
@@ -134,52 +137,243 @@ events:
   name: Gravenmoor Gate Autorun (Louder)
   at: [0, 0]
   pages:
-  - trigger: touch
-    commands: []
-  - cond:
-      var: [136, 2]
+  - commands: []
+    trigger: action
+    move: fixed
+    story: ch15
+  - commands:
+    - {script: pfm_fade_out(1)}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(42, 64)'}
+        - turn_up
+        wait: true
+    - {script: 'pfm_cast({ "Dask (gate)" => ["DASK", 42, 61, 4], "Ysolde (lantern)" => ["YSOLDE", 42, 53, 2] })'}
+    - {script: pfm_fade_in(24)}
+    - {script: 'pbSEPlay("Anim/HealBell", 50, 60) rescue nil'}
+    - raw:
+      - 203
+      - [8, 5, 3]
+    - {wait: 50}
+    - {script: pfm_pan_home(24)}
+    - move:
+        who: player
+        route: [up, up]
+        wait: true
+    - '\pf[DASK,neutral,,Dask (gate)]Dask: You came by the road. Good.'
+    - 'Dask: Roads are honest. Mirrors are not.'
+    - '\pf[DASK,sad,,Dask (gate)]Dask: The echoes are louder. Louder, the echoes.'
+    - 'Dask: Since the Fault, since the boy came with his brass glove.'
+    - 'Dask: Something behind the Glass is listening back.'
+    - move:
+        who: Dask (gate)
+        route: [turn_down, wait 20]
+        wait: true
+    - '\pf[DASK,neutral,,Dask (gate)]Dask: You still haven''t looked back.'
+    - 'Dask: Good. Keep not doing it.'
+    - 'Dask: One day you''ll have to decide whether that''s a rule or a habit.'
+    - move:
+        who: Dask (gate)
+        route:
+        - through_on
+        - left
+        - {opacity: 204}
+        - left
+        - {opacity: 153}
+        - left
+        - {opacity: 102}
+        - left
+        - {opacity: 51}
+        - left
+        - {opacity: 0}
+        - {opacity: 0}
+        wait: true
+    - {wait: 20}
+    - move:
+        who: player
+        route: [up, up, up, up, up, up, up]
+        wait: true
+    - {script: 'pfm_flash(255, 230, 170, 10, 50)'}
+    - '\pf[YSOLDE,neutral,,Ysolde (lantern)]Ysolde: You''re the ferry child. I''ve been waiting for you. And for him. He''s come in on the white ship. He went straight
+      up the hill.'
+    - '\pf[YSOLDE,sad,,Ysolde (lantern)]Ysolde: Vane Hall. His home.'
+    - 'Ysolde: Nobody''s lived there since AF 290 except the dust and the... well. You''ll see.'
+    - '\pf[YSOLDE,neutral,,Ysolde (lantern)]Ysolde: The dead aren''t gone here.'
+    - 'Ysolde: They''re just very bad at conversation.'
+    - var: [CH15_STEP, 3]
+    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"Gravenmoor. Kestrel went up the hill to Vane Hall.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text]\
+        \ = \"Gravenmoor. Kestrel went up the hill to Vane Hall.\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — Gravenmoor.\
+        \ Kestrel went up the hill to Vane Hall.\"))\nend"}
+    - {script: pfm_fade_out(12)}
+    - {script: 'pfm_cast({ "Dask (gate)" => ["", 0, 0, 2], "Ysolde (lantern)" => ["", 0, 0, 2] })'}
+    - {script: pfm_fade_in(12)}
     trigger: autorun
-    through: true
-    commands:
-    - {script: "if $game_variables[136].to_i == 2\n  pbSEPlay(\"Anim/HealBell\", 65, 75) rescue nil\n  pbMessage(_INTL(\"(Gravenmoor. Grey slate, candle-lanterns,\
-        \ and barrows knee-deep in fog. Faint grey echoes repeat quiet gestures along every lane.)\"))\n  pbMessage(_INTL(\"(At the gate stands an old man veiled\
-        \ in chips of mirror-glass: Archseer Dask.)\"))\n  pbMessage(_INTL(\"\\\\pf[DASK,neutral]Dask: You came by the road. Good. Roads are honest. Mirrors are not.\"\
-        ))\n  pbMessage(_INTL(\"\\\\pf[DASK,sad]Dask: The echoes are louder. Louder, the echoes. Since the Fault, since the boy came with his brass glove. Something\
-        \ behind the Glass is listening back.\"))\n  pbMessage(_INTL(\"\\\\pf[DASK,neutral]Dask: You still haven't looked back. Good. Keep not doing it. One day you'll\
-        \ have to decide whether that's a rule or a habit.\"))\n  pbMessage(_INTL(\"(He walks off into the fog, and the fog doesn't seem to notice him go.)\"))\n\
-        \  pbMessage(_INTL(\"(Further in, under a lit lantern on a pole, waits a pale woman in layered black lace: Warden Ysolde Ashgrave.)\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[YSOLDE,neutral]Ysolde: You're the ferry child. I've been waiting for you. And for him. He's come in on the white ship. He went straight up the hill.\"\
-        ))\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,sad]Ysolde: Vane Hall. His home. Nobody's lived there since AF 290 except the dust and the... well. You'll see.\"))\n\
-        \  pbMessage(_INTL(\"\\\\pf[YSOLDE,neutral]Ysolde: The dead aren't gone here. They're just very bad at conversation.\"))\n  $game_variables[136] = 3\n  pfm_quest(:ch15_vane_hall,\
-        \ \"Vane Hall\", \"Follow Kestrel up the north-west hill to Vane Hall before challenging Ysolde in the Hollow Cathedral.\") if defined?(pfm_quest)\n  $game_self_switches[[380,\
-        \ @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nelse\n  $game_self_switches[[380, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n\
-        end"}
-  - cond: {self: A}
-    trigger: touch
-    commands: []
+    move: fixed
+    cond:
+      var: [CH15_STEP, 2]
+    story: ch15
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 3]
+    story: ch15
 - type: event
   name: Moors Edge Post-K6 Autorun
   at: [1, 0]
   pages:
-  - trigger: touch
-    commands: []
-  - cond:
-      var: [136, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    story: ch15
+  - commands:
+    - {script: pfm_fade_out(1)}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(43, 17)'}
+        - turn_down
+        wait: true
+    - {script: 'pfm_cast({ "Kestrel (moor)" => ["KESTREL", 38, 26, 4], "Ysolde (moor)" => ["YSOLDE", 45, 25, 4] })'}
+    - {script: pfm_fade_in(24)}
+    - raw:
+      - 203
+      - [2, 6, 3]
+    - {wait: 30}
+    - move:
+        who: Kestrel (moor)
+        route:
+        - {speed: 4}
+        - left
+        - left
+        - left
+        - left
+        wait: false
+    - move:
+        who: Ysolde (moor)
+        route:
+        - {speed: 5}
+        - left
+        - down
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        wait: true
+    - {waitmove: true}
+    - move:
+        who: Kestrel (moor)
+        route: [turn_right]
+        wait: true
+    - {wait: 20}
+    - move:
+        who: Ysolde (moor)
+        route:
+        - jump: [0, 0]
+        wait: true
+    - {wait: 30}
+    - {script: 'pbSEPlay("Battle ball drop", 50, 90) rescue nil'}
+    - {script: 'pfm_cast({ "Mismagius (ball)" => ["Followers/MISMAGIUS", 34, 25, 2] })'}
+    - move:
+        who: Mismagius (ball)
+        route:
+        - {opacity: 110}
+        - wait 16
+        - {opacity: 0}
+        wait: true
+    - {script: 'pfm_cast({ "Mismagius (ball)" => ["", 0, 0, 2] })'}
+    - {wait: 20}
+    - move:
+        who: Ysolde (moor)
+        route:
+        - jump: [0, 0]
+        wait: true
+    - {wait: 90}
+    - move:
+        who: Kestrel (moor)
+        route: [turn_left]
+        wait: true
+    - move:
+        who: Kestrel (moor)
+        route:
+        - through_on
+        - left
+        - {opacity: 213}
+        - left
+        - {opacity: 171}
+        - left
+        - {opacity: 129}
+        - left
+        - {opacity: 87}
+        - left
+        - {opacity: 45}
+        - left
+        - {opacity: 3}
+        - {opacity: 0}
+        wait: true
+    - {wait: 50}
+    - move:
+        who: Ysolde (moor)
+        route: [turn_down, wait 30, turn_up]
+        wait: true
+    - {wait: 20}
+    - {script: pfm_pan_home(24)}
+    - {script: pfm_fade_out(20)}
+    - move:
+        who: Ysolde (moor)
+        route:
+        - {script: 'moveto(43, 18)'}
+        - turn_up
+        wait: true
+    - {wait: 20}
+    - {script: pfm_fade_in(20)}
+    - '\pf[YSOLDE,sad,,Ysolde (moor)]Ysolde: She made me swear. "When he''s ready."'
+    - 'Ysolde: I don''t think anyone is ever ready. I''m sorry I waited.'
+    - {wait: 40}
+    - 'Ysolde: I''ll keep it. I''m good at keeping things.'
+    - 'Ysolde: It''s the only thing I''m good at.'
+    - selfswitch: [A, true]
+    - move:
+        who: Ysolde (moor)
+        route: [turn_down]
+        wait: true
+    - move:
+        who: Ysolde (moor)
+        route:
+        - through_on
+        - down
+        - {opacity: 192}
+        - down
+        - {opacity: 129}
+        - down
+        - {opacity: 66}
+        - down
+        - {opacity: 3}
+        - {opacity: 0}
+        wait: true
+    - {script: 'pfm_cast({ "Kestrel (moor)" => ["", 0, 0, 2], "Ysolde (moor)" => ["", 0, 0, 2] })'}
     trigger: autorun
-    through: true
-    commands:
-    - {script: "if $game_variables[136].to_i == 7 && !(defined?(pfm?) && pfm?(:ch15_moors_edge))\n  pbMessage(_INTL(\"(From the Cathedral steps, down at the edge\
-        \ of the moor in the fog: Kestrel walking fast. Ysolde catching him up with her lantern. You can't hear them. You can see them.)\"))\n  pbMessage(_INTL(\"\
-        (She holds out a Poké Ball. He looks at it. He takes it. Inside, for a second, a shape in a witch's hat.)\"))\n  pbMessage(_INTL(\"(She holds out a sealed\
-        \ letter. He looks at it for a long time. He doesn't take it. He walks on into the fog.)\"))\n  pbMessage(_INTL(\"(Ysolde stands there with the letter. Then\
-        \ she puts it inside her coat, very carefully, like something that could still break.)\"))\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,sad]Ysolde (later, on the Cathedral\
-        \ steps): She made me swear. 'When he's ready.' I don't think anyone is ever ready. I'm sorry I waited.\"))\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,sad]Ysolde:\
-        \ I'll keep it. I'm good at keeping things. It's the only thing I'm good at.\"))\n  pbMessage(_INTL(\"(Down in the barrows below the Lantern Hospice, someone\
-        \ is kneeling beside a plain headstone.)\"))\n  pfm_set(:ch15_moors_edge) if defined?(pfm_set)\n  $game_self_switches[[380, @event_id, \"A\"]] = true\n  $game_map.need_refresh\
-        \ = true\nelse\n  $game_self_switches[[380, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nend"}
-  - cond: {self: A}
-    trigger: touch
-    commands: []
+    move: fixed
+    cond:
+      var: [CH15_STEP, 7]
+    story: ch15
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    story: ch15
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 8]
+    story: ch15
 - type: event
   name: 'Echo: Sweeping Woman'
   at: [40, 36]
@@ -187,10 +381,11 @@ events:
   - graphic: {sprite: pf_reflection_shade, dir: down, opacity: 160}
     trigger: action
     move: custom
-    commands: [(A faint grey echo of an old woman sweeps patiently across a stone step that isn't there anymore.), (Her broom passes cleanly through the mist without
-        moving a single fallen leaf.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 35, 80) rescue nil'}
     route: [turn_left, wait 16, turn_down, wait 14, turn_right, wait 16, turn_down, wait 14]
     repeat: true
+    story: ch15
 - type: event
   name: 'Echo: Child A'
   at: [45, 36]
@@ -198,9 +393,11 @@ events:
   - graphic: {sprite: pf_reflection_shade, dir: right, opacity: 155}
     trigger: action
     move: custom
-    commands: ['(Two grey child echoes play a silent hopscotch game — the exact same three moves, over and over, for two hundred years.)']
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 35, 130) rescue nil'}
     route: [right, wait 12, down, wait 12, left, up, wait 18]
     repeat: true
+    story: ch15
 - type: event
   name: 'Echo: Child B'
   at: [46, 39]
@@ -208,9 +405,11 @@ events:
   - graphic: {sprite: pf_reflection_shade, dir: up, opacity: 155}
     trigger: action
     move: custom
-    commands: ['(The second child echo laughs without a sound and steps back to its chalk mark, waiting for the same turn to begin again.)']
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 35, 140) rescue nil'}
     route: [up, wait 14, left, wait 12, right, down, wait 18]
     repeat: true
+    story: ch15
 - type: event
   name: 'Echo: Aldous'
   at: [48, 46]
@@ -221,44 +420,93 @@ events:
     route: [turn_up, wait 20, step_anime_on, wait 16, step_anime_off, wait 20]
     repeat: true
     commands:
-    - {script: "if (defined?(pfm?) && pfm?(:an_aldous_done))\n  pbMessage(_INTL(\"(Only a warm draft remains beside the weathered oak door leaning against the barrow\
-        \ wall. Aldous finally walked home.)\"))\nelsif (defined?(pfm?) && pfm?(:an_aldous_door_item) && pfm?(:an_aldous_plan))\n  if pbConfirmMessage(_INTL(\"Lean\
-        \ the old AF 211 oak door from Vane Hall against the exact spot marked on the Hospice plan?\"))\n    pbSEPlay(\"Door enter\", 85, 95) rescue nil\n    pbMessage(_INTL(\"\
-        (You set the old oak door flush against the granite wall. Somewhere over Gravenmoor, a clock strikes six.)\"))\n    pbMessage(_INTL(\"(Aldous raises his translucent\
-        \ hand and waves at the door. Slowly, with a quiet creak of brass hinges, the door opens inward onto warm lamplight.)\"))\n    pbMessage(_INTL(\"(Aldous tips\
-        \ his hat to you — and steps through. The door closes behind him. He is the only echo in Gravenmoor that has ever left.)\"))\n    pbMessage(_INTL(\"\\\\pf[YSOLDE,sad]Ysolde\
-        \ (softly): Oh. Oh, he's gone. That's — I'll miss him. Isn't that ridiculous. Nobody's ever left before.\"))\n    pfm_set(:an_aldous_done) if defined?(pfm_set)\n\
-        \    pfm_take(:ALDOUS_OLD_DOOR) if defined?(pfm_take)\n    pfm_quest_done(:an_aldous_door) if defined?(pfm_quest_done)\n    pbReceiveItem(:REAPERCLOTH)\n\
-        \    pbReceiveItem(:CLEANSETAG, 2)\n    $game_self_switches[[380, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelse\n  pbMessage(_INTL(\"\
-        (An echo of a cheerful bearded man in an old coat waves warmly at a completely blank granite wall.)\"))\n  if (defined?(pfm?) && pfm?(:an_aldous_started))\n\
-        \    pbMessage(_INTL(\"(Ysolde's hint: Check the AF 211 town plan in the Lantern Hospice archive, and look for an old spare oak door in Vane Hall's music\
-        \ room cellar nook.)\"))\n  end\nend"}
-  - cond: {self: A}
+    - if: (pfm?(:an_aldous_door_item) && pfm?(:an_aldous_plan))
+      then:
+      - if: pbConfirmMessage(_INTL("Lean the old door against the barrow-stone?"))
+        then:
+        - {script: 'pbSEPlay("Door enter", 80, 80) rescue nil'}
+        - {wait: 20}
+        - {script: '6.times { |i| pbSEPlay("Anim/HealBell", 70, 70); pbWait(0.5) }'}
+        - move:
+            who: 'Echo: Aldous'
+            route: [step_anime_on, wait 30, step_anime_off]
+            wait: true
+        - {script: 'pbSEPlay("Door exit", 80, 70) rescue nil'}
+        - {script: 'pfm_flash(255, 220, 150, 16, 90)'}
+        - move:
+            who: 'Echo: Aldous'
+            route:
+            - through_on
+            - up
+            - {opacity: 80}
+            - up
+            - {opacity: 0}
+            wait: true
+        - {script: 'pbSEPlay("Door enter", 60, 70) rescue nil'}
+        - {wait: 30}
+        - '\pf[YSOLDE,sad]Ysolde: Oh. Oh, he''s gone. That''s — I''ll miss him. Isn''t that ridiculous. Nobody''s ever left before.'
+        - {script: 'pfm_set(:an_aldous_done)'}
+        - {script: 'pfm_take(:ALDOUS_OLD_DOOR)'}
+        - {script: 'pfm_quest_done(:an_aldous_door)'}
+        - {script: 'pbReceiveItem(:REAPERCLOTH)'}
+        - {script: 'pbReceiveItem(:CLEANSETAG, 2)'}
+        - selfswitch: [A, true]
+      else:
+      - {script: 'pbSEPlay("Anim/HealBell", 35, 90) rescue nil'}
+    story: ch15
+  - commands: []
     trigger: touch
-    commands: []
+    move: fixed
+    cond: {self: A}
+    through: true
+    story: ch15
 - type: event
   name: Ysolde by Aldous (Ch15 Comedy)
   at: [47, 47]
   pages:
-  - graphic: {sprite: YSOLDE, dir: right}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "step = $game_variables[136].to_i\nif (defined?(pfm?) && pfm?(:an_aldous_done))\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,sad]Ysolde: The wall looks terribly\
-        \ empty at six o'clock now. Thank you for giving him his door back.\"))\nelsif !(defined?(pfm?) && pfm?(:an_aldous_started))\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,neutral]Ysolde:\
-        \ This is Aldous. He died in AF 211. He'd like to say hello.\"))\n  pbMessage(_INTL(\"(The grey echo waves earnestly at the blank granite wall.)\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[YSOLDE,sad]Ysolde: He's waving at where the door used to be. They do that.\"))\n  pbMessage(_INTL(\"Say hello to Aldous?\"), [_INTL(\"Hello, Aldous.\"\
-        )], 1)\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,happy]Ysolde: Oh, he's delighted. He'll talk about that for decades.\"))\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,deadpan]Ysolde:\
-        \ He will, literally, say 'someone said hello' every evening at six until the moor wears away. I do apologize in advance to my successors.\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[YSOLDE,neutral]Ysolde: If you ever feel like doing a kindness for a ghost, the AF 211 town plan is in the Lantern Hospice archive, and Vane Hall still\
-        \ has an old spare cellar door from that lane...\"))\n  pfm_set(:an_aldous_started) if defined?(pfm_set)\n  pfm_quest(:an_aldous_door, \"Aldous's Door\",\
-        \ \"Check the AF 211 town plan in Lantern Hospice (384) and find the old oak door in Vane Hall (383), then return it to Aldous.\") if defined?(pfm_quest)\n\
-        else\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,neutral]Ysolde: Check the AF 211 town plan in the Lantern Hospice archive and Vane Hall's old cellar door if you want\
-        \ to give Aldous his doorway back.\"))\nend"}
-  - cond:
-      var: [136, 6]
-    trigger: touch
-    commands: []
+    story: ch15
+  - commands:
+    - if: pfm?(:an_aldous_done)
+      then: ['\pf[YSOLDE,sad]Ysolde: Oh. Oh, he''s gone. That''s — I''ll miss him. Isn''t that ridiculous. Nobody''s ever left before.']
+      else:
+      - if: pfm?(:an_aldous_started)
+        then: ['Ysolde: The town plan of AF 211 is in the Hospice archive. His door is somewhere in Vane Hall.']
+        else:
+        - '\pf[YSOLDE,neutral]Ysolde: This is Aldous. He died in AF 211. He''d like to say hello.'
+        - move:
+            who: 'Echo: Aldous'
+            route: [step_anime_on, wait 30, step_anime_off]
+            wait: true
+        - '\pf[YSOLDE,sad]Ysolde: He''s waving at where the door used to be. They do that.'
+        - choices: ['Hello, Aldous.']
+          branches:
+          - []
+          cancel: 1
+        - move:
+            who: 'Echo: Aldous'
+            route:
+            - jump: [0, 0]
+            wait: true
+        - '\pf[YSOLDE,happy]Ysolde: Oh, he''s delighted. He''ll talk about that for decades.'
+        - '\pf[YSOLDE,deadpan]Ysolde: He will, literally, say "someone said hello" every evening at six until the moor wears away. I do apologize in advance to my
+          successors.'
+        - {script: 'pfm_set(:an_aldous_started)'}
+        - {script: 'pfm_quest(:an_aldous_door, "Aldous''s Door", "Aldous waves at where his door used to be. The town plan of AF 211 is in the Hospice archive.")'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: YSOLDE, dir: right}
+    cond:
+      var: [CH15_STEP, 3]
+    story: ch15
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 6]
+    story: ch15
 - type: event
   name: Synod Lantern-Priest (AN_GIMMIGHOUL_COINS)
   at: [72, 20]
@@ -276,55 +524,129 @@ events:
   name: Captain Edda at Morwens Grave
   at: [66, 49]
   pages:
-  - trigger: touch
-    commands: []
-  - cond:
-      var: [136, 7]
-    graphic: {sprite: EDDA, dir: left}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "step = $game_variables[136].to_i\nif step == 7\n  pbMessage(_INTL(\"(A squat old woman in a salt-stained sea-coat kneels at the plain M.V. stone,\
-        \ laying wet green kelp-flowers across the granite.)\"))\n  pbMessage(_INTL(\"\\\\pf[EDDA,neutral]Edda: Sprog.\"))\n  pbMessage(_INTL(\"\\\\pf[EDDA,neutral]Edda:\
-        \ I took you out on the night ferry. Brought you back on the last one. Tide's got a sense of humour.\"))\n  pbMessage(_INTL(\"\\\\pf[EDDA,neutral]Edda: She\
-        \ paid me in her Warden's ring. Hers. Off her own hand. I never sold it. Twenty different times I nearly did. Couldn't.\"))\n  pbMessage(_INTL(\"(She holds\
-        \ it out: a heavy ring of black glass and silver. In the black glass, very faint, the same colourless chip as yours.)\"))\n  pbMessage(_INTL(\"\\\\pf[EDDA,sad]Edda:\
-        \ Her boy should have it. I'm a coward about boys. You give it to him. When you think he'll not throw it in the sea.\"))\n  pfm_item(:MORWENS_RING, 1, \"\
-        Morwen's Ring\") if defined?(pfm_item)\n  pbMessage(_INTL(\"\\\\pf[EDDA,neutral]Edda (getting up, knees cracking): The Dovetail's at the Hindmoor staithe.\
-        \ Smuggling, these days, since they took my licence. Mail, medicine, the odd Warden. Come and see me.\"))\n  pbMessage(_INTL(\"\\\\pf[EDDA,neutral]Edda: Don't\
-        \ tell anyone. Tell everyone.\"))\n  $game_variables[136] = 8\n  pfm_quest(:ch15_the_taken, \"The Taken\", \"Meet Odessa at her Gale Post skiff mooring on\
-        \ Gravenmoor's south-east cliff pier.\") if defined?(pfm_quest)\n  $game_map.need_refresh = true\nelse\n  pbMessage(_INTL(\"\\\\pf[EDDA,neutral]Edda: Keep\
-        \ that ring safe until the lad's ready to hear it, sprog. And go see Odessa down at the south-east cliff mooring — she's got a skiff waiting.\"))\nend"}
+    story: ch15
+  - commands:
+    - {script: 'pbSEPlay("Anim/Water1", 40, 120) rescue nil'}
+    - {wait: 16}
+    - '\pf[EDDA,neutral,,Captain Edda at Morwens Grave]Edda: Sprog.'
+    - 'Edda: I took you out on the night ferry. Brought you back on the last one.'
+    - 'Edda: Tide''s got a sense of humour.'
+    - {wait: 30}
+    - 'Edda: She paid me in her Warden''s ring. Hers. Off her own hand.'
+    - 'Edda: I never sold it. Twenty different times I nearly did. Couldn''t.'
+    - {script: 'pfm_face("Captain Edda at Morwens Grave", :player)'}
+    - {script: 'pbSEPlay("Mining ping", 60, 140) rescue nil'}
+    - {script: 'pfm_flash(230, 240, 255, 8, 60)'}
+    - {wait: 16}
+    - '\pf[EDDA,sad,,Captain Edda at Morwens Grave]Edda: Her boy should have it. I''m a coward about boys.'
+    - 'Edda: You give it to him. When you think he''ll not throw it in the sea.'
+    - {script: 'pfm_item(:MORWENSRING, 1, "Morwen''s Ring")'}
+    - move:
+        who: Captain Edda at Morwens Grave
+        route:
+        - jump: [0, 0]
+        wait: true
+    - {script: 'pbSEPlay("Player bump", 50, 60) rescue nil'}
+    - {wait: 6}
+    - {script: 'pbSEPlay("Player bump", 50, 50) rescue nil'}
+    - '\pf[EDDA,neutral,,Captain Edda at Morwens Grave]Edda: The Dovetail''s at the Hindmoor staithe.'
+    - 'Edda: Smuggling, these days, since they took my licence.'
+    - 'Edda: Mail, medicine, the odd Warden. Come and see me.'
+    - 'Edda: Don''t tell anyone. Tell everyone.'
+    - var: [CH15_STEP, 8]
+    - move:
+        who: Captain Edda at Morwens Grave
+        route:
+        - through_on
+        - down
+        - {opacity: 160}
+        - down
+        - {opacity: 60}
+        - down
+        - {opacity: 0}
+        wait: true
+    trigger: action
+    move: fixed
+    graphic: {sprite: EDDA, dir: left}
+    cond:
+      var: [CH15_STEP, 7]
+    story: ch15
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 8]
+    story: ch15
 - type: event
   name: Odessa at Gale Post Skiff
   at: [69, 57]
   pages:
-  - graphic: {sprite: ODESSA, dir: down}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "step = $game_variables[136].to_i\nif step == 8\n  pbMessage(_INTL(\"\\\\pf[ODESSA,neutral]Odessa: Told you. Somebody worth fetching. Get in.\"))\n\
-        \  pbMessage(_INTL(\"\\\\pf[ODESSA,neutral]Odessa: Warden Anja Sorrel is held in the Ashkaar Siege Camp past the Glass Dunes. We'll fly over the lines; from\
-        \ the drop it's a short walk across the sands.\"))\n  pbMessage(_INTL(\"\\\\pf[ODESSA,neutral]Odessa: I don't land in camps. Camps shoot at things that land.\"\
-        ))\n  if pbRgssExists?(\"Data/Map926.rxdata\")\n    ch = pbMessage(_INTL(\"Board Odessa's skiff for War 3: The Taken?\"), [_INTL(\"Fly to the Glass Dunes\
-        \ (Map 926)\"), _INTL(\"Resolve War 3 briefing here\"), _INTL(\"Not yet\")], 3)\n    if ch == 0\n      pbSEPlay(\"Door enter\", 85, 110) rescue nil\n    \
-        \  pbFadeOutIn do\n        $game_temp.player_new_map_id = 926\n        $game_temp.player_new_x = 51\n        $game_temp.player_new_y = 3\n        $game_temp.player_new_direction\
-        \ = 8\n        $scene.transfer_player\n      end\n    elsif ch == 1\n      wc = pbMessage(_INTL(\"Dominar Hrothgar holds Warden Anja in the Command Pavilion.\
-        \ What is your call?\"), [_INTL(\"Free her by night\"), _INTL(\"Broker a prisoner exchange\"), _INTL(\"Leave it\")], 3)\n      if wc == 0\n        pf_choose(:war_prisoner,\
-        \ :free) if defined?(pf_choose)\n        pbMessage(_INTL(\"\\\\pf[ANJA,neutral]Anja: Every time someone saves me, I owe them a count I can't pay. I'll start\
-        \ a new ledger. Yours is the first line.\"))\n      elsif wc == 1\n        pf_choose(:war_prisoner, :exchange) if defined?(pf_choose)\n        pbMessage(_INTL(\"\
-        \\\\pf[ANJA,neutral]Anja: That's the first time those two crowns have agreed on anything since AF 290. Write that down too.\"))\n      else\n        pf_choose(:war_prisoner,\
-        \ :leave) if defined?(pf_choose)\n        pbMessage(_INTL(\"\\\\pf[ANJA,sad]Anja: ...Count it. Somebody should.\"))\n      end\n      $game_variables[136]\
-        \ = 9\n      pbMessage(_INTL(\"\\\\pf[ODESSA,neutral]Odessa: Mail's mail. People are mail too, if you squint. Next road's north-east — the Noonless Road and\
-        \ the Barrow of the Wardens.\"))\n    end\n  else\n    pbMessage(_INTL(\"\\\\pf[ODESSA,neutral]Odessa: Sand-squall's thick over the Glass Dunes right now\
-        \ — I'll drop you as soon as the line clears, or tell me your call for Anja now.\"))\n    $game_variables[136] = 9\n  end\nelse\n  v = (defined?(pfm_add)\
-        \ ? pfm_add(:odessa_mail_call, 1) : 1)\n  pbMessage(_INTL(\"\\\\pf[ODESSA,happy]Odessa: Mail Call! I fly both sides' postbags over the front. Read nothing,\
-        \ know everything.\"))\n  case v % 3\n  when 1\n    pbMessage(_INTL(\"\\\\pf[ODESSA,neutral]Odessa: An Isenmar sled-runner wrote his mother in Ebbmouth asking\
-        \ for dry wool socks and a jar of Larch's kelp tea — purely to thaw boot-laces with.\"))\n  when 2\n    pbMessage(_INTL(\"\\\\pf[ODESSA,neutral]Odessa: An\
-        \ Ashkaar dragon-rider sent three charcoal sketches of a Trapinch back to Cindervault. Signed it 'still grounded, don't tell Dad.'\"))\n  else\n    pbMessage(_INTL(\"\
-        \\\\pf[ODESSA,sad]Odessa: Both bags weigh the same, sprog. Half the letters are asking when the trains run again.\"))\n  end\n  if pbRgssExists?(\"Data/Map920.rxdata\"\
-        ) && pbConfirmMessage(_INTL(\"Need a quick skiff hop back to the Rimed Sands?\"))\n    pbFadeOutIn do\n      $game_temp.player_new_map_id = 920\n      $game_temp.player_new_x\
-        \ = 8\n      $game_temp.player_new_y = 34\n      $game_temp.player_new_direction = 8\n      $scene.transfer_player\n    end\n  end\nend"}
+    story: ch15
+  - commands:
+    - {script: 'pfm_add(:odessa_mail_call, 1)'}
+    - '\pf[ODESSA,happy,,Odessa at Gale Post Skiff]Odessa: Mail''s mail!'
+    - if: (pfm_count(:odessa_mail_call) % 3 == 1)
+      then: ['Odessa: An Isenmar sled-runner wrote his mother in Ebbmouth for dry wool socks and a jar of Larch''s kelp tea.', 'Odessa: To thaw boot-laces with.']
+    - if: (pfm_count(:odessa_mail_call) % 3 == 2)
+      then: ['Odessa: An Ashkaar dragon-rider sent three charcoal sketches of a Trapinch back to Cindervault.', 'Odessa: Signed it "still grounded, don''t tell Dad."']
+    - if: (pfm_count(:odessa_mail_call) % 3 == 0)
+      then: ['\pf[ODESSA,sad,,Odessa at Gale Post Skiff]Odessa: Both bags weigh the same.', 'Odessa: Half the letters are asking when the trains run again.']
+    - choices: [To Duneholt., To the Rimed Sands., Stay.]
+      branches:
+      - - {script: pfm_fade_out(16)}
+        - transfer: {map: 200, x: 12, y: 22, dir: down}
+      - - {script: pfm_fade_out(16)}
+        - transfer: {map: 920, x: 54, y: 14, dir: left}
+      - []
+      cancel: 3
+    trigger: action
+    move: fixed
+    graphic: {sprite: ODESSA, dir: down}
+    cond:
+      var: [CH15_STEP, 3]
+    story: ch15
+  - commands:
+    - '\pf[ODESSA,neutral,,Odessa at Gale Post Skiff]Odessa: Told you. Somebody worth fetching. Get in.'
+    - 'Odessa: We''ll fly over the lines; from the drop it''s a short walk across the sands.'
+    - 'Odessa: I don''t land in camps. Camps shoot at things that land.'
+    - {script: 'pfm_shadow_pass(40, 80)'}
+    - {script: pfm_fade_out(20)}
+    - transfer: {map: 926, x: 51, y: 3, dir: up}
+    trigger: action
+    move: fixed
+    graphic: {sprite: ODESSA, dir: down}
+    cond:
+      var: [CH15_STEP, 8]
+    story: ch15
+  - commands:
+    - {script: 'pfm_add(:odessa_mail_call, 1)'}
+    - '\pf[ODESSA,happy,,Odessa at Gale Post Skiff]Odessa: Mail''s mail!'
+    - if: (pfm_count(:odessa_mail_call) % 3 == 1)
+      then: ['Odessa: An Isenmar sled-runner wrote his mother in Ebbmouth for dry wool socks and a jar of Larch''s kelp tea.', 'Odessa: To thaw boot-laces with.']
+    - if: (pfm_count(:odessa_mail_call) % 3 == 2)
+      then: ['Odessa: An Ashkaar dragon-rider sent three charcoal sketches of a Trapinch back to Cindervault.', 'Odessa: Signed it "still grounded, don''t tell Dad."']
+    - if: (pfm_count(:odessa_mail_call) % 3 == 0)
+      then: ['\pf[ODESSA,sad,,Odessa at Gale Post Skiff]Odessa: Both bags weigh the same.', 'Odessa: Half the letters are asking when the trains run again.']
+    - choices: [To Duneholt., To the Rimed Sands., Stay.]
+      branches:
+      - - {script: pfm_fade_out(16)}
+        - transfer: {map: 200, x: 12, y: 22, dir: down}
+      - - {script: pfm_fade_out(16)}
+        - transfer: {map: 920, x: 54, y: 14, dir: left}
+      - []
+      cancel: 3
+    trigger: action
+    move: fixed
+    graphic: {sprite: ODESSA, dir: down}
+    cond:
+      var: [CH15_STEP, 9]
+    story: ch15
 - type: event
   name: Lantern-Priest Maren
   at: [41, 29]
@@ -435,4 +757,49 @@ events:
   at: [56, 54]
   item: SPELLTAG
   hidden: true
+- type: event
+  name: Dask (gate)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [2, 0]
+  story: ch15
+- type: event
+  name: Ysolde (lantern)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [3, 0]
+  story: ch15
+- type: event
+  name: Kestrel (moor)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [4, 0]
+  story: ch15
+- type: event
+  name: Ysolde (moor)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [5, 0]
+  story: ch15
+- type: event
+  name: Mismagius (ball)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [6, 0]
+  story: ch15
 raw: data/raw/380.npy

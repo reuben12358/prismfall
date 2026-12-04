@@ -766,27 +766,30 @@ events:
   dir: left
   sight: 2
   sprite: trainer_CHANNELER
-  trainer: [CHANNELER, Drusilla]
-  intro: 'Channeler Drusilla: Behind the bell''s chime, everyone is expected — even you!'
-  after: 'Channeler Drusilla: You walk smoothly over open graves. Move that middle pew aside in the Living Nave to pass the choke ahead.'
+  trainer: [CHANNELER, Beatrix]
+  intro: 'Channeler Beatrix: Behind the bell''s chime, everyone is expected — even you!'
+  after: 'Channeler Beatrix: You walk smoothly over open graves. Move that middle pew aside in the Living Nave to pass the choke ahead.'
+  story_trainer: ch15
 - type: trainer
   name: Trainer(2)
   at: [10, 15]
   dir: right
   sight: 2
   sprite: trainer_CHANNELER
-  trainer: [CHANNELER, Umbra]
-  intro: 'Channeler Umbra: Between the living candles and the dead stones, shadows grow twice as long! Face mine!'
-  after: 'Channeler Umbra: Not a flinch! Bridge the northern crypt to reach the Requiem Crypt.'
+  trainer: [CHANNELER, Grizel]
+  intro: 'Channeler Grizel: Between the living candles and the dead stones, shadows grow twice as long! Face mine!'
+  after: 'Channeler Grizel: Not a flinch! Bridge the northern crypt to reach the Requiem Crypt.'
+  story_trainer: ch15
 - type: trainer
   name: Trainer(2)
   at: [18, 8]
   dir: left
   sight: 2
   sprite: trainer_HOLLOW_MOURNER
-  trainer: [BURGLAR, Gloam]
-  intro: 'Mourner-Acolyte Gloam: Few challengers cross both crypts without losing their bearings. Let''s test your nerve before the Requiem Crypt!'
-  after: 'Mourner-Acolyte Gloam: Well crossed! The Requiem Crypt opens straight ahead at the altar threshold.'
+  trainer: [HOLLOW_GRUNT_F, Acolyte]
+  intro: 'Mourner-Acolyte: Few challengers cross both crypts without losing their bearings. Let''s test your nerve before the Requiem Crypt!'
+  after: 'Mourner-Acolyte: Well crossed! The Requiem Crypt opens straight ahead at the altar threshold.'
+  story_trainer: ch15
 - type: event
   name: Dead Candle 4_8
   at: [4, 8]

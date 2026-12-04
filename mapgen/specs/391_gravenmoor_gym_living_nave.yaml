@@ -188,18 +188,20 @@ events:
   dir: right
   sight: 2
   sprite: trainer_CHANNELER
-  trainer: [CHANNELER, Maud]
-  intro: 'Channeler Maud: You hear the bronze bell, don''t you? Before you ring it, let the Living Nave test your lantern!'
-  after: 'Channeler Maud: Steady flame! Remember — push the pews here while the wood still yields.'
+  trainer: [CHANNELER, Edwina]
+  intro: 'Channeler Edwina: You hear the bronze bell, don''t you? Before you ring it, let the Living Nave test your lantern!'
+  after: 'Channeler Edwina: Steady flame! Remember — push the pews here while the wood still yields.'
+  story_trainer: ch15
 - type: trainer
   name: Trainer(2)
   at: [23, 14]
   dir: left
   sight: 2
   sprite: trainer_GENTLEMAN
-  trainer: [GENTLEMAN, Hatta]
-  intro: 'Gentleman Hatta: The living walk the carpet; the dead walk the stone beneath. Care for a civilized duel between bells?'
-  after: 'Gentleman Hatta: Splendid composure! Don''t leave that central pew blocking the narrow arch in the Dead Nave.'
+  trainer: [GENTLEMAN, Mortimer]
+  intro: 'Gentleman Mortimer: The living walk the carpet; the dead walk the stone beneath. Care for a civilized duel between bells?'
+  after: 'Gentleman Mortimer: Splendid composure! Don''t leave that central pew blocking the narrow arch in the Dead Nave.'
+  story_trainer: ch15
 - type: event
   name: Living Candle 4_8
   at: [4, 8]
@@ -240,96 +242,273 @@ events:
   name: Cathedral Echo CE-1 Autorun
   at: [1, 0]
   pages:
-  - trigger: touch
-    commands: []
-  - cond:
-      var: [136, 5]
+  - commands: []
+    trigger: action
+    move: fixed
+    story: ch15
+  - commands:
+    - {script: pfm_fade_out(1)}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(14, 10)'}
+        - turn_up
+        wait: true
+    - {script: 'pfm_cast({ "Ysolde (nave)" => ["YSOLDE", 16, 10, 8] })'}
+    - {script: pfm_fade_in(24)}
+    - {script: 'pbSEPlay("Anim/Saint7", 60, 120) rescue nil'}
+    - {script: 'pfm_flash(230, 244, 255, 12, 90)'}
+    - {wait: 20}
+    - '\pf[YSOLDE,sad,,Ysolde (nave)]Ysolde: Kestrel. Not like this.'
+    - 'Ysolde: She made me swear — when you were ready —'
+    - move:
+        who: Kestrel at Altar Step (K6)
+        route: [turn_down]
+        wait: true
+    - '\pf[KESTREL,angry,,Kestrel at Altar Step (K6)]Kestrel: Ten years, Ysolde. "When he''s ready."'
+    - 'Kestrel: I''m ready. Watch me be ready.'
+    - move:
+        who: Kestrel at Altar Step (K6)
+        route:
+        - turn_up
+        - jump: [0, 0]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Saint7", 100, 160) rescue nil'}
+    - {script: 'pfm_shake(3, 20, 14)'}
+    - {script: 'pfm_flash(255, 240, 200, 10, 110)'}
+    - {wait: 16}
+    - {script: 'pfm_tone(-20, -30, -50, 200, 24)'}
+    - {script: 'pfm_letterbox(true, 20)'}
+    - if: (pf_choice(:ch13_remember) == :not_yet)
+      then: [(You said 'not yet'. The Cathedral doesn't ask.)]
+    - {script: 'pfm_echo(:arena, 30)'}
+    - {script: '3.times { |i| pbSEPlay("Anim/HealBell", 70, 70 + (i * 10)); pbWait(0.6) }'}
+    - {wait: 30}
+    - {script: pfm_echo_voss}
+    - {script: pfm_echo_rise}
+    - {script: pfm_echo_break}
+    - {wait: 30}
+    - {script: pfm_echo_glassfall}
+    - {script: pfm_echo_run}
+    - {script: pfm_echo_valen}
+    - 'Valen: Find the child. Whatever it costs. Find the child.'
+    - {script: 'pfm_echo(:vestry, 24)'}
+    - {wait: 20}
+    - '\pf[MORWEN,neutral]Morwen: Take them. Edda''s boat is at the Landing at midnight.'
+    - 'Morwen: I''ll carry the name. Go.'
+    - {script: 'pbSEPlay("Anim/Sing", 50, 55) rescue nil'}
+    - {wait: 24}
+    - '\pf[MORWEN,sad]Morwen: Go.'
+    - {script: pfm_echo_curtain}
+    - {script: pfm_echo_door}
+    - {wait: 20}
+    - 'Morwen: Kestrel. I''m sorry.'
+    - {wait: 60}
+    - move:
+        who: Kestrel at Altar Step (K6)
+        route:
+        - {opacity: 0}
+        wait: true
+    - {script: 'pfm_cast({ "Morwen (echo)" => ["MORWEN", 14, 8, 8] })'}
+    - move:
+        who: Morwen (echo)
+        route:
+        - {opacity: 175}
+        wait: true
+    - {script: pfm_echo_off(30)}
+    - {script: 'pfm_tone(-14, -20, -30, 110, 20)'}
+    - {wait: 30}
+    - move:
+        who: Morwen (echo)
+        route: [turn_down]
+        wait: true
+    - {wait: 30}
+    - '\pf[MORWEN,neutral,dots,Morwen (echo)]Morwen: Little one. You came back.'
+    - 'Morwen: I told her not to let you.'
+    - move:
+        who: Morwen (echo)
+        route:
+        - {opacity: 120}
+        - wait 8
+        - {opacity: 60}
+        - wait 8
+        - {opacity: 0}
+        wait: true
+    - {script: 'pfm_letterbox(false, 20)'}
+    - {script: 'pfm_cast({ "Morwen (echo)" => ["", 0, 0, 2], "Ysolde (nave)" => ["", 0, 0, 2] })'}
+    - switch: [CH15_ECHO_DONE, true]
+    - var: [CH15_STEP, 6]
+    - {script: pfm_fade_in(24)}
     trigger: autorun
-    through: true
-    commands:
-    - {script: "if $game_variables[136].to_i == 5 && !$game_switches[141]\n  pbSEPlay(\"Anim/HealBell\", 80, 70) rescue nil\n  pbMessage(_INTL(\"(The Living Nave.\
-        \ Candles lean in a soundless wind. At the High Altar stands Kestrel, the brass Gauntlet raised on his left arm, its glass lattice glowing white against the\
-        \ Spooky Plate niche.)\"))\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,sad]Ysolde: Kestrel. Not like this. She made me swear — when you were ready —\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[KESTREL,angry]Kestrel: Ten years, Ysolde. 'When he's ready.' I'm ready. Watch me be ready.\"))\n  pbMessage(_INTL(\"(He closes his fist. The Gauntlet\
-        \ screams like a tuning fork. Every candle in the Cathedral leans toward the altar.)\"))\n  $game_screen.start_tone_change(Tone.new(-35, -45, -10, 170), 24)\
-        \ if $game_screen\n  pbWait(24)\n  if defined?(pf_choice) && (pf_choice(:ch13_remember) == :not_yet rescue false)\n    pbMessage(_INTL(\"(You said 'not yet'.\
-        \ The Cathedral doesn't ask.)\"))\n  end\n  pbMessage(_INTL(\"(Crownhaven's arena, ten years ago, from high in the stands, through someone's eyes. Bells.\
-        \ The Choir in white, eighteen of them, and in the front row a young woman with her hair pinned up, singing: Ines.)\"))\n  pbMessage(_INTL(\"(The eyes turn:\
-        \ behind the Choir loft, half-hidden, big brass machines with dials and little gold sunburst plates. One man in a white coat leans eagerly to read a dial,\
-        \ pushing his hair out of his eyes: Aurelian Voss.)\"))\n  pbMessage(_INTL(\"(The Crown on Valen's head, eighteen Plates around it, begins to glow. The Choir's\
-        \ note rises. The dials climb.)\"))\n  $game_screen.start_flash(Color.new(255, 255, 255, 235), 20) if $game_screen\n  pbSEPlay(\"Battle damage super\", 90,\
-        \ 65) rescue nil\n  pbWait(20)\n  pbMessage(_INTL(\"(A sound like a bell breaking. A splinter of colourless light flies out of the Crown across the whole\
-        \ arena and goes straight into the chest of a child of five in the front of the Choir. The child just stands there, glowing.)\"))\n  pbMessage(_INTL(\"(The\
-        \ Glassfall rolls down the lower stands like a white wave — forty people stop mid-movement and turn to glass. The eyes run down the stairs against the crowd.\
-        \ She throws herself over the child under a Warden's coat, and the light goes over.)\"))\n  pbMessage(_INTL(\"Valen (on his knees on the dais, the Crown cracked):\
-        \ Find the child. Whatever it costs. Find the child.\"))\n  $game_screen.start_tone_change(Tone.new(-55, -60, -25, 200), 18) if $game_screen\n  pbWait(18)\n\
-        \  pbMessage(_INTL(\"(A small stone vestry. A woman in a Warden's coat kneeling by the sleeping, faintly glowing child. Ines at the door, shaking.)\"))\n\
-        \  pbMessage(_INTL(\"\\\\pf[MORWEN,neutral]Morwen: Take them. Edda's boat is at the Landing at midnight. I'll carry the name. Go.\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[MORWEN,sad]Morwen: Go.\"))\n  pbMessage(_INTL(\"(A Mismagius rises out of the dark, gently, and lays a hand over the sleeping child's eyes the way\
-        \ you'd close a curtain. Ines takes the child. The door closes.)\"))\n  pbMessage(_INTL(\"Morwen (alone in the vestry, kneeling, to no one): Kestrel. I'm\
-        \ sorry.\"))\n  pbWait(40)\n  pbMessage(_INTL(\"(And then, impossibly, the echo turns her head. Across the nave. Across ten years. She looks straight at you.)\"\
-        ))\n  pbMessage(_INTL(\"\\\\pf[MORWEN,neutral]Morwen: Little one. You came back. I told her not to let you.\"))\n  $game_screen.start_tone_change(Tone.new(-12,\
-        \ -16, 4, 10), 24) if $game_screen\n  pbWait(24)\n  $game_switches[141] = true\n  $game_variables[136] = 6\n  pbMessage(_INTL(\"(The echo fades. From the\
-        \ north-west Choir Loft drifts a single pure voice singing... while Kestrel stands motionless by the altar step, his Gauntlet smoking.)\"))\n  $game_self_switches[[391,\
-        \ @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nelse\n  $game_self_switches[[391, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n\
-        end"}
-  - cond: {self: A}
-    trigger: touch
-    commands: []
+    move: fixed
+    cond:
+      var: [CH15_STEP, 5]
+    story: ch15
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 6]
+    story: ch15
 - type: event
   name: Choir Loft Ines Echo (GO_ECHO)
   at: [5, 7]
   pages:
-  - trigger: touch
-    commands: []
-  - cond:
-      var: [136, 6]
-    graphic: {sprite: pf_reflection_shade, dir: down, opacity: 155}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "pbMessage(_INTL(\"(An echo is still singing in the Choir loft. A young woman with her hair pinned up. She's singing the note from before it broke.)\"\
-        ))\nif pbConfirmMessage(_INTL(\"Stay and listen?\"))\n  pbMessage(_INTL(\"(You stay. It's the most beautiful thing you've ever heard, and you've heard it\
-        \ before.)\"))\n  if pbConfirmMessage(_INTL(\"Stay and listen a little longer?\"))\n    pbMessage(_INTL(\"\\\\pf[YSOLDE,panic]Ysolde (from very far off):\
-        \ Echoes are a door that only opens one way —\"))\n    $game_player.opacity = 150 if $game_player\n    pbMessage(_INTL(\"(Your hand on the loft rail is translucent.\
-        \ You can see the stone through it.)\"))\n    if pbConfirmMessage(_INTL(\"Stay for the end of the song?\"))\n      if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n\
-        \        Prismfall.game_over(:GO_ECHO)\n      else\n        pbMessage(_INTL(\"GAME OVER — You stayed for the song. Gravenmoor has one more echo now. It sings\
-        \ harmony.\"))\n      end\n    end\n    $game_player.opacity = 255 if $game_player\n  end\nend"}
-  - cond:
-      var: [136, 7]
-    trigger: touch
-    commands: []
+    story: ch15
+  - commands:
+    - {script: 'pbSEPlay("Anim/Sing", 70, 110) rescue nil'}
+    - {wait: 20}
+    - Stay and listen?
+    - choices: [Stay., Go.]
+      branches:
+      - - {script: '3.times { |i| pbSEPlay("Anim/Sing", 80, 110); pbWait(0.8) }'}
+        - {script: 'pfm_glow(40, 36, 20, 30, 20)'}
+        - Stay and listen?
+        - '\pf[YSOLDE,panic]Ysolde: Echoes are a door that only opens one way —'
+        - {script: pfm_translucent(140)}
+        - {wait: 20}
+        - choices: [Stay., Go.]
+          branches:
+          - - Stay and listen?
+            - {script: pfm_translucent(70)}
+            - choices: [Stay., Go.]
+              branches:
+              - - {script: pfm_translucent(20)}
+                - {script: pfm_fade_out(40)}
+                - {script: 'Prismfall.game_over(:GO_ECHO)'}
+                - {script: pfm_translucent(255)}
+                - {script: pfm_fade_in(10)}
+              - - {script: pfm_translucent(255)}
+              cancel: 2
+          - - {script: pfm_translucent(255)}
+          cancel: 2
+      - - {script: pfm_translucent(255)}
+      cancel: 2
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_reflection_shade, dir: down, opacity: 155}
+    cond:
+      var: [CH15_STEP, 6]
+    story: ch15
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 7]
+    story: ch15
 - type: event
   name: Kestrel at Altar Step (K6)
   at: [14, 8]
   pages:
-  - trigger: touch
-    commands: []
-  - cond:
-      var: [136, 6]
-    graphic: {sprite: KESTREL, dir: down}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "pbMessage(_INTL(\"(Kestrel stands where Morwen's echo was. The Gauntlet is smoking. He looks at you like he's never seen you before.)\"))\nif defined?(pf_choice)\
-        \ && (pf_choice(:ch12_letter) == :send rescue false)\n  pbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: You sent me her letter. Her letter to that woman.\
-        \ And you still came here.\"))\nend\npbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: My whole life for you. Do you know what they called me in school? The\
-        \ Glassfall boy.\"))\npbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: My grandmother spat on her grave. Spat on it. I watched. And she was saving YOU.\"))\n\
-        pbMessage(_INTL(\"(The Gauntlet flares. Every candle in the nave gutters all at once.)\"))\nwon = if defined?(Prismfall) && Prismfall.respond_to?(:rival_battle)\n\
-        \        Prismfall.rival_battle(:RIVAL_KESTREL, \"Kestrel\", 6, field: :HOLLOW_CATHEDRAL, can_lose: true)\n      else\n        setBattleRule(\"field\", :HOLLOW_CATHEDRAL)\n\
-        \        setBattleRule(\"canLose\")\n        TrainerBattle.start(:RIVAL_KESTREL, \"Kestrel\", 60)\n      end\nif !won\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel:\
-        \ Stay down. Stay down. She'd have wanted you to stay down.\"))\nend\npbMessage(_INTL(\"(He is on his knees on the altar step, recalling Aegislash. He doesn't\
-        \ look up.)\"))\nch = pbMessage(_INTL(\"What do you say to Kestrel?\"), [\n  _INTL(\"I'm sorry. I didn't know. I'd give it back if I could.\"),\n  _INTL(\"\
-        I was five. She chose. Don't make her choice my crime.\"),\n  _INTL(\"...Your mother saved my life. I'll make it worth it.\")\n], 1)\nif ch == 0\n  pf_choose(:ch15_kestrel,\
-        \ :sorry) if defined?(pf_choose)\n  pbMessage(_INTL(\"\\\\pf[PLAYER,sad]I'm sorry. I didn't know. I'd give it back if I could.\"))\n  pbMessage(_INTL(\"\\\
-        \\pf[KESTREL,sad]Kestrel: ...You can't. That's the whole problem. You can't.\"))\nelsif ch == 1\n  pf_choose(:ch15_kestrel, :she_chose) if defined?(pf_choose)\n\
-        \  pbMessage(_INTL(\"\\\\pf[PLAYER,angry]I was five. She chose. Don't you dare make her choice my crime.\"))\n  pbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel\
-        \ (looking up, almost relieved): ...There you are. I wondered if there was anybody in there.\"))\nelse\n  pf_choose(:ch15_kestrel, :resolve) if defined?(pf_choose)\n\
-        \  pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]...Your mother saved my life. I'm going to make it worth it.\"))\n  pbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel\
-        \ (standing): Then you'd better. You'd better.\"))\nend\npbMessage(_INTL(\"(He walks out of the Cathedral without another word. The door doesn't bang. That's\
-        \ worse.)\"))\n$game_switches[142] = true\n$game_variables[114] = 3\n$game_variables[136] = 7\n$game_map.need_refresh = true"}
-  - cond:
-      var: [136, 7]
-    trigger: touch
-    commands: []
+    story: ch15
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: KESTREL, dir: up}
+    cond:
+      var: [CH15_STEP, 4]
+    through: true
+    story: ch15
+  - commands:
+    - {wait: 20}
+    - if: (pf_choice(:ch12_letter) == :send)
+      then: ['\pf[KESTREL,angry,,Kestrel at Altar Step (K6)]Kestrel: You sent me her *letter*. Her letter to that woman.', 'Kestrel: And you still came here.']
+    - '\pf[KESTREL,angry,,Kestrel at Altar Step (K6)]Kestrel: My whole life for you.'
+    - 'Kestrel: Do you know what they called me in school? The Glassfall boy.'
+    - 'Kestrel: My grandmother spat on her grave. Spat on it. I watched.'
+    - 'Kestrel: And she was saving YOU.'
+    - {script: 'pbSEPlay("Anim/Saint7", 90, 150) rescue nil'}
+    - {script: 'pfm_flash(255, 240, 200, 8, 120)'}
+    - {script: 'pfm_tone(-50, -50, -30, 40, 10)'}
+    - if: pfm_ch15_k6
+      then: []
+      else: ['\pf[KESTREL,sad,,Kestrel at Altar Step (K6)]Kestrel: Stay down. Stay down. She''d have wanted you to stay down.']
+    - {script: pfm_fade_in(20)}
+    - {script: 'pbSEPlay("Battle recall", 70, 90) rescue nil'}
+    - move:
+        who: Kestrel at Altar Step (K6)
+        route: [turn_up, wait 30]
+        wait: true
+    - choices: [I'm sorry. I didn't know., I was five. She chose., Your mother saved my life.]
+      branches:
+      - - {script: 'pf_choose(:ch15_kestrel, :sorry)'}
+        - '\pf[PLAYER,sad]\PN: I''m sorry. I didn''t know. I''d give it back if I could.'
+        - {wait: 60}
+        - '\pf[KESTREL,sad,,Kestrel at Altar Step (K6)]Kestrel: ...You can''t.'
+        - 'Kestrel: That''s the whole problem. You can''t.'
+      - - {script: 'pf_choose(:ch15_kestrel, :she_chose)'}
+        - '\pf[PLAYER,angry]\PN: I was five. She chose. Don''t you dare make her choice my crime.'
+        - move:
+            who: Kestrel at Altar Step (K6)
+            route: [turn_down, wait 16]
+            wait: true
+        - '\pf[KESTREL,angry,,Kestrel at Altar Step (K6)]Kestrel: ...There you are.'
+        - 'Kestrel: I wondered if there was anybody in there.'
+      - - {script: 'pf_choose(:ch15_kestrel, :resolve)'}
+        - '\pf[PLAYER,neutral]\PN: ...Your mother saved my life. I''m going to make it worth it.'
+        - move:
+            who: Kestrel at Altar Step (K6)
+            route:
+            - turn_down
+            - jump: [0, 0]
+            wait: true
+        - '\pf[KESTREL,neutral,,Kestrel at Altar Step (K6)]Kestrel: Then you''d better. You''d better.'
+      cancel: 0
+    - move:
+        who: Kestrel at Altar Step (K6)
+        route:
+        - through_on
+        - left
+        - down
+        - down
+        - down
+        - down
+        - down
+        - down
+        - {opacity: 120}
+        - down
+        - down
+        - {opacity: 0}
+        wait: true
+    - {script: 'pbSEPlay("Door exit", 30, 80) rescue nil'}
+    - {wait: 30}
+    - switch: [CH15_K6_DONE, true]
+    - var: [KESTREL_STAGE, 3]
+    - var: [CH15_STEP, 7]
+    trigger: action
+    move: fixed
+    graphic: {sprite: KESTREL, dir: down}
+    cond:
+      var: [CH15_STEP, 6]
+    story: ch15
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 7]
+    story: ch15
+- type: event
+  name: Ysolde (nave)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [2, 0]
+  story: ch15
+- type: event
+  name: Morwen (echo)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [3, 0]
+  story: ch15
 raw: data/raw/391.npy

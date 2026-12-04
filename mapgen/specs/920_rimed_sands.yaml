@@ -130,8 +130,8 @@ events:
   - graphic: {sprite: NPC 11, dir: right}
     trigger: action
     move: fixed
-    commands: ['Isenmar picket: The sand was hot when we got here. We fixed that.', 'Picket: Our Glaceon froze it a yard deep. You can feel the cold through
-        your boots. That''s the line.']
+    commands: ['Isenmar picket: The sand was hot when we got here. We fixed that.', 'Picket: Our Glaceon froze it a yard deep. You can feel the cold through your
+        boots. That''s the line.']
 - type: event
   name: Skald
   at: [28, 17]
@@ -172,8 +172,8 @@ events:
   - graphic: {sprite: NPC 28, dir: down}
     trigger: action
     move: fixed
-    commands: ['Watch-post sergeant: Up here you can see Skaldfast burning and the Steamline smoking. Pick which to look at.', 'Sergeant: The ice on the
-        flats? Slide it. The children of Skaldfast could, before.']
+    commands: ['Watch-post sergeant: Up here you can see Skaldfast burning and the Steamline smoking. Pick which to look at.', 'Sergeant: The ice on the flats? Slide
+        it. The children of Skaldfast could, before.']
 - type: event
   name: Signal horn
   at: [40, 2]
@@ -183,3 +183,294 @@ events:
 - type: item
   at: [5, 28]
   item: FULLRESTORE
+- type: event
+  name: The trench-head (Ch15)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '((pfm_get(:ch15_convoy) == :through && $game_variables[@@CH15_STEP] == 0) ? true : false)'
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 10}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [STORY_CHAPTER, 15]
+  - commands:
+    - {script: 'pf_echo_follow(:stop)'}
+    - {script: pfm_fade_out(12)}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(54, 14)'}
+        - turn_left
+        wait: true
+    - {script: 'pfm_cast({ "Sled-runner (trench) 1" => ["NPC 20", 53, 13, 2], "Sled-runner (trench) 2" => ["NPC 21", 53, 15, 8], "Frigibax (Sledge)" => ["Followers/FRIGIBAX",
+        52, 15, 6], "Trench sledge 1" => ["pf_minecart", 55, 14, 4], "Trench sledge 2" => ["pf_minecart", 56, 14, 4], "Trench sledge 3" => ["pf_minecart", 57, 14,
+        4] })'}
+    - if: (pf_flag(:TEO_SAVED) == true)
+      then:
+      - {script: 'pfm_cast({ "Teo (trench-head)" => ["TEO", 52, 14, 6] })'}
+    - {script: pfm_fade_in(20)}
+    - move:
+        who: Sled-runner (trench) 1
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Sled-runner (trench) 2
+        route:
+        - jump: [0, 0]
+        wait: true
+    - {script: 'pbSEPlay("Crowd gasp", 25, 120) rescue nil'}
+    - {wait: 16}
+    - if: (pf_flag(:TEO_SAVED) == true)
+      then:
+      - '\pf[TEO,neutral,,Teo (trench-head)]Teo: Marisol said you''d come. She said it like a threat.'
+      - 'Teo: Get the sledges into the ditch, I''ll get them over the glacier tonight.'
+      - {wait: 30}
+      - '\pf[TEO,sad,,Teo (trench-head)]Teo: ...Thanks. For the Fault, too. If that was you.'
+      - 'Teo: Somebody said it was you.'
+    - {script: 'pfm_face("Sled-runner (trench) 2", :player)'}
+    - move:
+        who: player
+        route: [turn_down]
+        wait: true
+    - 'Sled-runner: Ashkaar''s got dragons. Isenmar''s got one.'
+    - 'Sled-runner: It hates the cold, and it hates dragons, and it pulled a sledge all the way here out of spite.'
+    - 'Sled-runner: Take it. It likes you, and I''m not sure it likes anybody.'
+    - move:
+        who: Frigibax (Sledge)
+        route:
+        - jump: [0, 0]
+        wait: true
+    - {script: 'pf_event_gift(:CH15_SLEDGE)'}
+    - var: [CH15_STEP, 1]
+    - {script: 'pfm_set(:ch15_convoy, :done)'}
+    - {script: pfm_fade_out(12)}
+    - {script: 'pfm_cast({ "Teo (trench-head)" => ["", 0, 0, 2], "Sled-runner (trench) 1" => ["", 0, 0, 2], "Sled-runner (trench) 2" => ["", 0, 0, 2], "Frigibax (Sledge)"
+        => ["", 0, 0, 2], "Trench sledge 1" => ["", 0, 0, 2], "Trench sledge 2" => ["", 0, 0, 2], "Trench sledge 3" => ["", 0, 0, 2] })'}
+    - selfswitch: [B, true]
+    - {script: pfm_fade_in(12)}
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 1]
+  at: [2, 0]
+  story: ch15
+- type: event
+  name: Odessa's skiff (Rimed Sands)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - selfswitch: [A, true]
+    - if: '!(pf_choice(:war_convoy) == :refuse) && ($game_variables[@@CH15_STEP] == 1)'
+      then:
+      - {script: 'pfm_shadow_pass(50, 80)'}
+      - {script: 'pbSEPlay("Anim/Wind1", 70, 90) rescue nil'}
+      - {script: 'pfm_cast({ "Odessa (Rimed Sands)" => ["ODESSA", $game_player.x, $game_player.y - 1, 2] })'}
+      - move:
+          who: Odessa (Rimed Sands)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - '\pf[ODESSA,happy,,Odessa (Rimed Sands)]Odessa: Mail''s mail! Get in.'
+      - 'Odessa: You''re overdue at a graveyard, and I''ve a sack for Vigil that won''t deliver itself.'
+      - {script: 'pfm_tone(90, 90, 100, 40, 24)'}
+      - {script: 'pbSEPlay("Anim/Wind8", 70, 110) rescue nil'}
+      - move:
+          who: Odessa (Rimed Sands)
+          route: [turn_left, wait 20]
+          wait: true
+      - '\pf[ODESSA,neutral,,Odessa (Rimed Sands)]Odessa: I fly both sides'' mail now.'
+      - 'Odessa: Same sack. I read nothing. I know everything.'
+      - 'Odessa: You''d be amazed what a war says in its letters home.'
+      - move:
+          who: Odessa (Rimed Sands)
+          route: [turn_down]
+          wait: true
+      - 'Odessa: If they take somebody worth fetching, I''ll come back for you.'
+      - 'Odessa: Don''t make that face. They will.'
+      - {script: pfm_fade_out(24)}
+      - {script: 'pfm_cast({ "Odessa (Rimed Sands)" => ["", 0, 0, 2] })'}
+      - transfer: {map: 770, x: 61, y: 46, dir: left}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH15_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 2]
+  at: [3, 0]
+  story: ch15
+- type: event
+  name: The Isenmar lines (Anja)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '((pfm_get(:ch15_taken) == :free) ? true : false)'
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 10}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [CH15_STEP, 9]
+  - commands:
+    - selfswitch: [B, true]
+    - {script: 'pfm_set(:ch15_taken, :done)'}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(54, 14)'}
+        - turn_left
+        wait: true
+    - {script: 'pfm_cast({ "Anja (Isenmar lines)" => ["ANJA", 53, 14, 4] })'}
+    - {script: pfm_fade_in(24)}
+    - {wait: 20}
+    - '\pf[ANJA,neutral,,Anja (Isenmar lines)]Anja: Every time someone saves me, I owe them a count I can''t pay.'
+    - {wait: 30}
+    - 'Anja: I''ll start a new ledger. Yours is the first line.'
+    - move:
+        who: Anja (Isenmar lines)
+        route:
+        - through_on
+        - left
+        - {opacity: 204}
+        - left
+        - {opacity: 153}
+        - left
+        - {opacity: 102}
+        - left
+        - {opacity: 51}
+        - left
+        - {opacity: 0}
+        - {opacity: 0}
+        wait: true
+    - {script: 'pfm_cast({ "Anja (Isenmar lines)" => ["", 0, 0, 2] })'}
+    - {script: pfm_fade_out(20)}
+    - '\pf[ODESSA,neutral]Odessa: Mail''s mail. People are mail too, if you squint.'
+    - transfer: {map: 380, x: 68, y: 57, dir: right}
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 10]
+  at: [4, 0]
+  story: ch15
+- type: event
+  name: Odessa (Rimed Sands)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [5, 0]
+  story: ch15
+- type: event
+  name: Teo (trench-head)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [6, 0]
+  story: ch15
+- type: event
+  name: Sled-runner (trench) 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [7, 0]
+  story: ch15
+- type: event
+  name: Sled-runner (trench) 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [8, 0]
+  story: ch15
+- type: event
+  name: Frigibax (Sledge)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [9, 0]
+  story: ch15
+- type: event
+  name: Anja (Isenmar lines)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [10, 0]
+  story: ch15
+- type: event
+  name: Trench sledge 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [11, 0]
+  story: ch15
+- type: event
+  name: Trench sledge 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [12, 0]
+  story: ch15
+- type: event
+  name: Trench sledge 3
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [13, 0]
+  story: ch15

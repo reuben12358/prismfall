@@ -51,38 +51,109 @@ events:
   - graphic: {sprite: Followers/GIRATINA_1, dir: down}
     trigger: action
     commands:
-    - {script: "if $game_switches[143]\n  pbMessage(_INTL(\"(Where the jagged crack bled grey light across the Reverse Depths, only calm twilight glass remains. Far\
-        \ away in the dark, Giratina watches the mended seam.)\"))\nelse\n  Pokemon.play_cry(:GIRATINA)\n  pbMessage(_INTL(\"(The tear in the air stands wide open.\
-        \ Through it you can see the Hollow Cathedral nave, the candles, an altar step. Something pulls it wider from the other side.)\"))\n  pbMessage(_INTL(\"(A\
-        \ shape like a shadow with a crown of ribs drags itself halfway through the tear and turns its red eyes on you. Along its side gleams a long grey wound like\
-        \ glass.)\"))\n  if pbConfirmMessage(_INTL(\"Confront Giratina inside the torn Glass (:INVERSE, 3-bar Boss)?\"))\n    res = nil\n    if defined?(Prismfall::Bosses)\
-        \ && Prismfall::Bosses.respond_to?(:wild_battle)\n      res = Prismfall::Bosses.wild_battle(:GIRATINA_DEPTHS)\n    else\n      setBattleRule(\"field\", :INVERSE)\n\
-        \      setBattleRule(\"canLose\")\n      WildBattle.start(:GIRATINA, 70)\n      res = [1, 4].include?($game_variables[1]) ? :yielded : :lost\n    end\n  \
-        \  if res && res != :lost && res != 2\n      pbMessage(_INTL(\"(Giratina does not flee. It looks at you — the way the sea-beast in Isenmar looked at you,\
-        \ and the red one under the sand. It knows what you carry.)\"))\n      pbMessage(_INTL(\"(It turns its back on you, takes the edges of the tear in its claws,\
-        \ and pulls them shut, slowly, like a sailor mending a net. The grey light goes out.)\"))\n      pbMessage(_INTL(\"(The wound along its side does not close.\
-        \ It glides back into the dark with it still open. To the east, a silent rift opens toward The Hush.)\"))\n      $game_switches[143] = true\n      $game_variables[136]\
-        \ = 11 if $game_variables[136].to_i < 11\n    else\n      pbMessage(_INTL(\"(Giratina coils back inside the flaring rift. Rest by the southern mirror flame\
-        \ and climb back onto the arena when ready.)\"))\n    end\n  end\nend"}
-  - cond: {switch: 143}
+    - {script: 'pbSEPlay("Mirror Crack", 90, 50) rescue nil'}
+    - {script: 'pfm_flash(170, 176, 190, 12, 120)'}
+    - {script: 'pfm_shake(3, 8, 20)'}
+    - {wait: 20}
+    - move:
+        who: Giratina Reverse Depths Boss
+        route:
+        - jump: [0, 0]
+        - wait 10
+        - turn_down
+        wait: true
+    - {script: 'pbSEPlay("Cries/GIRATINA", 90, 90) rescue nil'}
+    - {script: 'pfm_flash(200, 30, 40, 8, 90)'}
+    - {wait: 20}
+    - if: '(Prismfall::Bosses.wild_battle(:GIRATINA_DEPTHS) ? true : false)'
+      then:
+      - {wait: 40}
+      - {script: 'pfm_face("Giratina Reverse Depths Boss", :player)'}
+      - {wait: 60}
+      - {script: 'pfm_glow(40, 36, 20, 30, 20)'}
+      - {wait: 30}
+      - move:
+          who: Giratina Reverse Depths Boss
+          route: [turn_up, wait 20]
+          wait: true
+      - {script: '4.times { |i| pbSEPlay("Mirror Crack", 60, 60 + (i * 12)); pfm_tone(-12 * (i + 1), -12 * (i + 1), -8 * (i + 1), 0, 10) }'}
+      - {wait: 20}
+      - {script: pfm_fade_in(30)}
+      - move:
+          who: Giratina Reverse Depths Boss
+          route:
+          - through_on
+          - {opacity: 170}
+          - up
+          - {opacity: 90}
+          - up
+          - {opacity: 0}
+          wait: true
+      - switch: [CH15_GIRATINA_DONE, true]
+      - var: [CH15_STEP, 11]
+      else:
+      - {exit: true}
+    story: ch15
+  - commands: []
     trigger: action
-    through: true
-    commands: ['(Only quiet, mended twilight glass hovers above the luminous octagon where Giratina closed the tear.)']
+    move: fixed
+    cond: {switch: CH15_GIRATINA_DONE}
+    story: ch15
 - type: event
   name: Black Glass Pane (Ruin Door)
   at: [18, 7]
   pages:
-  - trigger: action
-    commands:
-    - {script: "ruin_ok = (defined?(Prismfall::Ledger) && Prismfall::Ledger.respond_to?(:ruin_unlocked?) && Prismfall::Ledger.ruin_unlocked?) rescue false\nif !ruin_ok\n\
-        \  pbMessage(_INTL(\"A freestanding pane of black glass reflects only the upside-down twilight sky. Its surface remains cold and closed.\"))\nelsif $game_switches[774]\n\
-        \  pbMessage(_INTL(\"The black glass pane stands silent now. Whatever called from behind it has stopped forever.\"))\nelse\n  pbMessage(_INTL(\"(At the far\
-        \ edge of the Depths, a pane of black glass stands on its own, like a door with no wall.)\"))\n  pbMessage(_INTL(\"(In it: Juno, waving and laughing from\
-        \ the Lucent stairs, calling your name. You know this picture. You have died in it.)\"))\n  ch = pbMessage(_INTL(\"Look back?\"), [_INTL(\"Don't.\"), _INTL(\"\
-        Look back.\")], 1)\n  if ch == 1\n    pf_choose(:ch15_look_back, :yes) if defined?(pf_choose)\n    $game_switches[774] = true\n    pbMessage(_INTL(\"(You\
-        \ look. Nothing happens to you. The reflection lowers her hand and steps aside. It isn't Juno.)\"))\n    Prismfall::Ledger.start_ruin_route if defined?(Prismfall::Ledger)\
-        \ && Prismfall::Ledger.respond_to?(:start_ruin_route)\n  else\n    pf_choose(:ch15_look_back, :no) if defined?(pf_choose)\n    $game_switches[774] = true\n\
-        \    pbMessage(_INTL(\"(You walk past. Behind you the glass goes on calling — until it stops, and never starts again on this save.)\"))\n  end\nend"}
+  - commands:
+    - if: (pfm_ruin_unlocked? && !$game_switches[774])
+      then:
+      - {script: 'pfm_cast({ "Juno (the pane)" => ["JUNO", $game_player.x, $game_player.y - 1, 2] })'}
+      - move:
+          who: Juno (the pane)
+          route:
+          - {opacity: 150}
+          wait: true
+      - move:
+          who: Juno (the pane)
+          route:
+          - jump: [0, 0]
+          - wait 10
+          - jump: [0, 0]
+          wait: true
+      - {script: 'pbSEPlay("Anim/Sing", 50, 130) rescue nil'}
+      - {wait: 30}
+      - Look back?
+      - choices: [Look., Don't.]
+        branches:
+        - - {script: 'pf_choose(:ch15_look_back, :yes)'}
+          - {script: '$game_switches[774] = true'}
+          - {wait: 60}
+          - move:
+              who: Juno (the pane)
+              route:
+              - graphic: [pf_reflection_shade, 0, 2, 0]
+              - {opacity: 150}
+              - wait 30
+              - through_on
+              - right
+              - wait 20
+              wait: true
+          - {script: 'pfm_cast({ "Juno (the pane)" => ["", 0, 0, 2] })'}
+          - {script: 'Prismfall::Ledger.start_ruin_route'}
+        - - {script: 'pf_choose(:ch15_look_back, :no)'}
+          - {script: '$game_switches[774] = true'}
+          - move:
+              who: player
+              route: [through_on, left, left, left, through_off]
+              wait: true
+          - {script: 'pbSEPlay("Anim/Sing", 40, 130) rescue nil'}
+          - {wait: 30}
+          - {script: 'pbSEPlay("Anim/Sing", 20, 130) rescue nil'}
+          - {wait: 40}
+          - {script: 'pfm_cast({ "Juno (the pane)" => ["", 0, 0, 2] })'}
+        cancel: 2
+    trigger: action
+    move: fixed
+    story: ch15
 - type: event
   name: Reversal Bell
   at: [27, 27]
@@ -159,4 +230,13 @@ events:
   at: [31, 10]
   item: PPMAX
   hidden: true
+- type: event
+  name: Juno (the pane)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [1, 0]
+  story: ch15
 raw: data/raw/806.npy

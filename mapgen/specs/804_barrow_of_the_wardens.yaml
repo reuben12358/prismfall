@@ -240,18 +240,19 @@ events:
   - graphic: {sprite: NPC 14, dir: left, opacity: 150}
     trigger: action
     move: fixed
-    commands: [(A translucent nobleman in a frost-dusted coat bows deeply beside the eastern Warden alcoves.), 'Revenant Lord Faraday: Three centuries of Wardens
-        rest beneath these grey-glass Plate replicas. Kindle both southern Vigil Braziers, living traveller, and the Sanctum north will receive you.']
+    commands: [(A translucent nobleman in a frost-dusted coat bows deeply beside the eastern Warden alcoves.), 'Barrow Steward: Three centuries of Wardens rest beneath
+        these grey-glass Plate replicas. Kindle both southern Vigil Braziers, living traveller, and the Sanctum north will receive you.']
 - type: trainer
   name: Channeler Umbra
   at: [24, 24]
-  sprite: trainer_CHANNELER
+  sprite: trainer_GENTLEMAN
   dir: down
   sight: 3
-  trainer: [CHANNELER, Umbra]
-  intro: 'Channeler Umbra: None walk the Barrow of the Wardens unweighed! Show the sleeping eighteen how you fight on :CAVE!'
-  after: 'Channeler Umbra: Steady footsteps. Even the ancient lamps lean toward you — pass on to the Vigil Braziers and the Sanctum above.'
+  trainer: [GENTLEMAN, Faraday]
+  intro: 'Revenant Lord Faraday: None walk the Barrow of the Wardens unweighed! Show the sleeping eighteen how you fight on :CAVE!'
+  after: 'Revenant Lord Faraday: Steady footsteps. Even the ancient lamps lean toward you — pass on to the Vigil Braziers and the Sanctum above.'
   field: CAVE
+  story_trainer: ch15
 - type: event
   name: Barrow Lantern-Priest
   at: [21, 38]

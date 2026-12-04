@@ -51,26 +51,41 @@ events:
   name: Warden Ysolde Ashgrave
   at: [12, 7]
   pages:
-  - graphic: {sprite: YSOLDE, dir: down}
+  - commands:
+    - '\pf[YSOLDE,neutral,,Warden Ysolde Ashgrave]Ysolde: Morwen taught me in this room. She''d stand there, where you are.'
+    - 'Ysolde: She said the dead fight beside the living here, so you''d better be worth fighting beside.'
+    - '\pf[YSOLDE,sad,,Warden Ysolde Ashgrave]Ysolde: I''m going to fight you, and then he''s going to do something I can''t stop.'
+    - 'Ysolde: I want you to know I tried. Win, please. It''ll be easier for you after.'
+    - if: '(Prismfall.gym_battle(pfm_gym(:LEADER_YSOLDE)) ? true : false)'
+      then:
+      - '\pf[YSOLDE,neutral,,Warden Ysolde Ashgrave]Ysolde: There. Morwen''s room has a new name in it.'
+      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_YSOLDE))'}
+      - \PN received the KNELL BADGE.
+      - {script: 'pbReceiveItem(:TM30)'}
+      - {script: '3.times { |i| pbSEPlay("Anim/Sing", 30, 80 + (i * 12)); pbWait(0.5) }'}
+      - {script: 'pfm_flash(255, 230, 170, 4, 50)'}
+      - {wait: 6}
+      - {script: 'pfm_flash(255, 230, 170, 4, 40)'}
+      - move:
+          who: Warden Ysolde Ashgrave
+          route: [turn_up, wait 10, turn_down]
+          wait: true
+      - '\pf[YSOLDE,panic,exclaim,Warden Ysolde Ashgrave]Ysolde: He''s started. Come on.'
+      - if: ($game_variables[@@CH15_STEP] < 5)
+        then:
+        - var: [CH15_STEP, 5]
+      - selfswitch: [A, true]
+      - {script: pfm_fade_out(16)}
+      - transfer: {map: 391, x: 14, y: 10, dir: up}
     trigger: action
     move: fixed
-    commands:
-    - {script: "if (defined?(pfm_gym_won?) && pfm_gym_won?(:LEADER_YSOLDE)) || $game_self_switches[[394, @event_id, \"A\"]]\n  if $game_variables[136].to_i == 5\n\
-        \    pbMessage(_INTL(\"\\\\pf[YSOLDE,panic]Ysolde: Hurry back to the Living Nave — Kestrel has already started the echo at the altar!\"))\n  else\n    pbMessage(_INTL(\"\
-        \\\\pf[YSOLDE,neutral]Ysolde: The candles are still lit, ferry child. Morwen's room has your name in it now.\"))\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,neutral]Ysolde:\
-        \ Morwen taught me in this room. She'd stand there, where you are.\"))\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,neutral]Ysolde: She said the dead fight beside the\
-        \ living here, so you'd better be worth fighting beside.\"))\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,sad]Ysolde: I'm going to fight you, and then he's going to\
-        \ do something I can't stop.\"))\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,sad]Ysolde: I want you to know I tried. Win, please. It'll be easier for you after.\"\
-        ))\n  win = if defined?(Prismfall) && Prismfall.respond_to?(:gym_battle) && defined?(pfm_gym)\n          Prismfall.gym_battle(pfm_gym(:LEADER_YSOLDE), double:\
-        \ true)\n        else\n          setBattleRule(\"field\", :HOLLOW_CATHEDRAL)\n          setBattleRule(\"double\")\n          TrainerBattle.start(:LEADER_YSOLDE,\
-        \ \"Ysolde\")\n        end\n  if win\n    pbMessage(_INTL(\"\\\\pf[YSOLDE,neutral]Ysolde: There. Morwen's room has a new name in it.\"))\n    if defined?(Prismfall)\
-        \ && Prismfall.respond_to?(:award_badge)\n      Prismfall.award_badge(14)\n    elsif $player && $player.badges\n      $player.badges[13] = true\n    end\n\
-        \    pfm_gym_win(:LEADER_YSOLDE) if defined?(pfm_gym_win)\n    pbMEPlay(\"Badge get\") rescue nil\n    pbMessage(_INTL(\"You received the KNELL BADGE from\
-        \ Warden Ysolde Ashgrave!\"))\n    pbReceiveItem(:TM30)\n    pbSEPlay(\"Anim/HealBell\", 65, 72) rescue nil\n    pbMessage(_INTL(\"(Up in the nave, very faint,\
-        \ a Choir is tuning. Ysolde's lantern flickers.)\"))\n    pbMessage(_INTL(\"\\\\pf[YSOLDE,panic]Ysolde: He's started. Come on!\"))\n    $game_variables[136]\
-        \ = 5 if $game_variables[136].to_i < 5\n    $game_self_switches[[394, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n    if pbConfirmMessage(_INTL(\"\
-        Follow Ysolde straight back to the Living Nave (391)?\"))\n      pbFadeOutIn do\n        $game_temp.player_new_map_id = 391\n        $game_temp.player_new_x\
-        \ = 14\n        $game_temp.player_new_y = 20\n        $game_temp.player_new_direction = 8\n        $scene.transfer_player\n      end\n    end\n  end\nend"}
+    graphic: {sprite: YSOLDE, dir: down}
+    story: ch15
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    story: ch15
 - type: event
   name: Chancel Candle 5_16
   at: [5, 16]

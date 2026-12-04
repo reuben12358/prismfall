@@ -33,107 +33,102 @@ events:
   name: Kestrel in Vane Hall
   at: [16, 20]
   pages:
-  - graphic: {sprite: KESTREL, dir: up}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "vstep = (defined?(pfm_get) ? pfm_get(:vane_step).to_i : 0)\nif $game_variables[136].to_i >= 4\n  pbMessage(_INTL(\"(Only dust hangs in the entrance\
-        \ hall now. Kestrel is already waiting at the Cathedral altar.)\"))\nelsif vstep == 0\n  pbMessage(_INTL(\"(Kestrel stands in the entrance hall in his sponsor\
-        \ jacket, the brass Gauntlet on his left arm, staring up the stairs. He doesn't turn round.)\"))\n  pbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: Go away.\"\
-        ))\n  pbMessage(_INTL(\"(He doesn't move. Neither do you.)\"))\n  pbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: Fine. Don't touch anything.\"))\n  pbMessage(_INTL(\"\
-        (The hall grandfather clock is stopped at 11:40. Faint clock-chimes whisper through the house — beginning in the West Parlour at 11:00.)\"))\nelsif vstep\
-        \ == 1\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel: ...Upstairs next. The Nursery clock stopped at 11:10.\"))\nelsif vstep == 2\n  pbMessage(_INTL(\"\\\
-        \\pf[KESTREL,neutral]Kestrel: East through the upstairs arch. Mother's Study — 11:25.\"))\nelsif vstep == 3\n  pbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel:\
-        \ Down the servants' back stair to the east gallery. 11:35.\"))\nelse\n  # 5. HALL 11:40 FINALE!\n  pbSEPlay(\"Battle damage super\", 90, 75) rescue nil\n\
-        \  pfm_shake(5, 10, 14) if defined?(pfm_shake)\n  pbMessage(_INTL(\"(11:40. The front door bangs violently open. Cold moor fog rolls across the parquet. Nobody\
-        \ comes through it. The grandfather clock pendulum shudders — and stops dead.)\"))\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel (very quietly): She never\
-        \ came back. They said she was at the Festival. They said she did a terrible thing. Then they sold the horses.\"))\n  pbMessage(_INTL(\"(Kestrel walks to\
-        \ the front door without looking at you.)\"))\n  pbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: Voss says it's all in the Cathedral. The whole night. Recorded.\
-        \ And I've got a glove that can play it back.\"))\n  pbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: Go and get your badge. I'll be waiting at the altar.\
-        \ You're going to watch it with me.\"))\n  $game_variables[136] = 4 if $game_variables[136].to_i < 4\n  $game_switches[178] = true\n  pfm_quest_done(:ch15_vane_hall)\
-        \ if defined?(pfm_quest_done)\n  pbMessage(_INTL(\"(The Hollow Cathedral — Gravenmoor Gym 14 — is now open!)\"))\n  $game_map.need_refresh = true\nend"}
-  - cond:
-      var: [136, 4]
-    trigger: touch
-    commands: []
+    story: ch15
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: KESTREL, dir: up}
+    cond:
+      var: [CH15_STEP, 3]
+    through: true
+    story: ch15
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 4]
+    story: ch15
 - type: event
   name: 'Echo 1: Parlour (11:00)'
   at: [6, 19]
   pages:
-  - graphic: {sprite: pf_reflection_shade, dir: left, opacity: 165}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "vstep = (defined?(pfm_get) ? pfm_get(:vane_step).to_i : 0)\npbSEPlay(\"Anim/HealBell\", 70, 95) rescue nil\npbMessage(_INTL(\"(11:00 — THE PARLOUR.\
-        \ A grey echo of a younger woman laughs warmly over a spread of playing cards beside the cold grate.)\"))\npbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel (from\
-        \ the archway): ...She laughed. I forgot she did that.\"))\nif vstep < 1\n  pfm_set(:vane_step, 1) if defined?(pfm_set)\n  pbMessage(_INTL(\"(Up the central\
-        \ staircase, a clock hand clicks forward to 11:10 in the Nursery.)\"))\nend"}
+    through: true
+    story: ch15
 - type: event
   name: 'Echo 2: Nursery Morwen (11:10)'
   at: [16, 7]
   pages:
-  - graphic: {sprite: MORWEN, dir: left, opacity: 165}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "vstep = (defined?(pfm_get) ? pfm_get(:vane_step).to_i : 0)\nif vstep < 1\n  pbMessage(_INTL(\"(The nursery clock hands stand still at 11:10, waiting\
-        \ for the earlier echo in the West Parlour at 11:00.)\"))\nelse\n  pbSEPlay(\"Anim/HealBell\", 70, 100) rescue nil\n  pbMessage(_INTL(\"(11:10 — THE NURSERY.\
-        \ Morwen Vane sits in the rocking chair, reading aloud to a six-year-old boy in a nightshirt: a story about a gentle ferryman carrying lanterns across black\
-        \ water.)\"))\n  pbMessage(_INTL(\"\\\\pf[KESTREL,panic]Kestrel (stopping dead in the doorway): That's my room. That's — don't touch that.\"))\n  if vstep\
-        \ < 2\n    pfm_set(:vane_step, 2) if defined?(pfm_set)\n    pbMessage(_INTL(\"(Through the east archway, a pen scratches softly in the Study — 11:25.)\"))\n\
-        \  end\nend"}
+    through: true
+    story: ch15
 - type: event
   name: 'Nursery Model Ferry (Sliver #3)'
   at: [18, 6]
   pages:
-  - trigger: action
-    commands:
-    - {script: "vstep = (defined?(pfm_get) ? pfm_get(:vane_step).to_i : 0)\nif $game_variables[136].to_i < 4 && vstep < 3\n  pbMessage(_INTL(\"(A hand-carved wooden\
-        \ model ferry sits on the windowsill. Something pale and glass-sharp glints behind its little tin lamp.)\"))\n  pbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel\
-        \ (sharply): I said don't touch that.\"))\nelsif !$game_self_switches[[383, @event_id, \"A\"]]\n  pbMessage(_INTL(\"(Kestrel has left the nursery. Behind\
-        \ the little carved model ferry on the windowsill rests a pale splinter of colourless glass.)\"))\n  pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall Sliver\")\
-        \ if defined?(pfm_item)\n  pfm_add(:glassfall_slivers, 1) if defined?(pfm_add)\n  $game_self_switches[[383, @event_id, \"A\"]] = true\n  $game_map.need_refresh\
-        \ = true\nelse\n  pbMessage(_INTL(\"(The little carved model ferry rests peacefully on the windowsill, its mast tilted toward the mist.)\"))\nend"}
+  - commands:
+    - if: (pfm_get(:vane_step).to_i >= 3 || $game_variables[@@CH15_STEP] >= 4)
+      then:
+      - {script: 'pfm_item(:GLASSFALL_SLIVER, 1, "Glassfall Sliver")'}
+      - {script: 'pfm_add(:glassfall_slivers, 1)'}
+      - selfswitch: [A, true]
+      else:
+      - {script: 'pbSEPlay("Player bump", 60, 80) rescue nil'}
+      - {script: 'pfm_face("Kestrel in Vane Hall", :player)'}
+      - {script: 'pfm_emote("Kestrel in Vane Hall", 3)'}
+    trigger: action
+    move: fixed
+    story: ch15
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    story: ch15
 - type: event
   name: 'Echo 3: Study Morwen (11:25)'
   at: [26, 9]
   pages:
-  - graphic: {sprite: MORWEN, dir: up, opacity: 165}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "vstep = (defined?(pfm_get) ? pfm_get(:vane_step).to_i : 0)\nif vstep < 2\n  pbMessage(_INTL(\"(The study clock holds at 11:25. Walk the Parlour (11:00)\
-        \ and Nursery (11:10) first so the night unfolds in order.)\"))\nelse\n  pbSEPlay(\"Anim/HealBell\", 70, 105) rescue nil\n  pbMessage(_INTL(\"(11:25 — THE\
-        \ STUDY. Morwen sits at the mahogany desk, writing a letter, crying without making a sound. She presses wax over the fold and writes on the front: 'Kestrel,\
-        \ when he's ready.')\"))\n  pbMessage(_INTL(\"(Kestrel takes one quick step toward the desk — and the echo vanishes into dust.)\"))\n  if vstep < 3\n    pfm_set(:vane_step,\
-        \ 3) if defined?(pfm_set)\n    pbMessage(_INTL(\"(Down the servants' back stair to the south, hurried footsteps echo — 11:35.)\"))\n  end\nend"}
+    through: true
+    story: ch15
 - type: event
   name: 'Echo 4: Servants Stair Maid (11:35)'
   at: [29, 16]
   pages:
-  - graphic: {sprite: pf_reflection_shade, dir: up, opacity: 165}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "vstep = (defined?(pfm_get) ? pfm_get(:vane_step).to_i : 0)\nif vstep < 3\n  pbMessage(_INTL(\"(The gallery clock points to 11:35. Complete the earlier\
-        \ echoes in order: 11:00 Parlour -> 11:10 Nursery -> 11:25 Study.)\"))\nelse\n  pbSEPlay(\"Anim/HealBell\", 70, 90) rescue nil\n  pbMessage(_INTL(\"(11:35\
-        \ — THE SERVANTS' STAIR. A maid's echo presses her palms against the tall pane: 'The Warden's not back yet. Ma'am, the Warden's not back yet.')\"))\n  pbMessage(_INTL(\"\
-        (From the darkened landing above, an old woman's sharp voice answers: 'Then lock the doors.')\"))\n  if vstep < 4\n    pfm_set(:vane_step, 4) if defined?(pfm_set)\n\
-        \    pbMessage(_INTL(\"(In the central Entrance Hall, the great grandfather clock groans toward 11:40. Return to Kestrel in the hall.)\"))\n  end\nend"}
+    through: true
+    story: ch15
 - type: event
   name: Warm Teacup (Sinistea Antique)
   at: [7, 7]
   pages:
-  - trigger: action
-    commands:
-    - {script: "if !$game_self_switches[[383, @event_id, \"A\"]]\n  pbMessage(_INTL(\"(A silver tea service rests beside the dust-sheeted grand piano. One porcelain\
-        \ cup is still warm. Stamped beneath the saucer rim: 'V.H. AF 211.')\"))\n  if pbConfirmMessage(_INTL(\"Lift the warm Antique teacup?\"))\n    pbSEPlay(\"\
-        Cries/SINISTEA\", 90, 100) rescue nil\n    pbMessage(_INTL(\"A swirl of violet tea rises out of the Antique cup — a wild Sinistea attacks!\"))\n    EventHandlers.add(:on_wild_pokemon_created,\
-        \ :pf_vane_sinistea_antique, proc { |pkmn|\n      if $game_temp && $game_temp.instance_variable_get(:@pf_vane_antique) && pkmn.isSpecies?(:SINISTEA)\n   \
-        \     pkmn.form = 1\n        pkmn.calc_stats\n        $game_temp.instance_variable_set(:@pf_vane_antique, false)\n      end\n    })\n    $game_temp.instance_variable_set(:@pf_vane_antique,\
-        \ true) if $game_temp\n    setBattleRule(\"field\", :HOLLOW_CATHEDRAL)\n    WildBattle.start(:SINISTEA, 64)\n    $game_temp.instance_variable_set(:@pf_vane_antique,\
-        \ false) if $game_temp\n    $game_self_switches[[383, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelse\n  pbMessage(_INTL(\"(The\
-        \ silver saucer bearing the 'V.H. AF 211' authenticity mark now sits cool and quiet beside the piano.)\"))\nend"}
+  - commands:
+    - A tea service on a dust-sheeted piano. One cup is warm.
+    - 'Under it, the maker''s mark: "V.H. AF 211".'
+    - if: pbConfirmMessage(_INTL("Lift the cup?"))
+      then:
+      - {script: 'r = pf_event_battle(:CH15_SINISTEA)
+
+          pbSetSelfSwitch(@event_id, "A", true) if r == :caught || r == :won'}
+    trigger: action
+    move: fixed
+    story: ch15
+  - commands: [A tea service on a dust-sheeted piano. The cups are cold.]
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    story: ch15
 - type: event
   name: Old Oak Cellar Door (AN_ALDOUS_DOOR)
   at: [3, 10]
@@ -191,4 +186,402 @@ events:
   at: [26, 17]
   post: false
   text: 'MORWEN VANE''S TROPHY CASE — Ribboned medals from the Crownhaven Festival and a velvet stand labelled in thick crayon: ''MUMS. DONT TOUCH. - K.'''
+- type: event
+  name: Vane Hall (entrance)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - move:
+        who: Kestrel in Vane Hall
+        route:
+        - {script: 'moveto(16, 17)'}
+        - turn_up
+        wait: true
+    - move:
+        who: player
+        route: [up, up, up]
+        wait: true
+    - {wait: 20}
+    - '\pf[KESTREL,neutral,,Kestrel in Vane Hall]Kestrel: Go away.'
+    - {wait: 60}
+    - '\pf[KESTREL,angry,,Kestrel in Vane Hall]Kestrel: Fine. Don''t touch anything.'
+    - {script: 'pfm_set(:vane_step, 0)'}
+    - selfswitch: [A, true]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH15_STEP, 3]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 4]
+  at: [0, 0]
+  story: ch15
+- type: event
+  name: Vane Hall 11:00
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '((pfm_get(:vane_step).to_i == 0 && pfm_in?(2, 14, 9, 23)) ? true : false)'
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 10}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [CH15_STEP, 3]
+  - commands:
+    - move:
+        who: 'Echo 1: Parlour (11:00)'
+        route:
+        - graphic: [pf_reflection_shade, 0, 4, 0]
+        - {opacity: 0}
+        - {opacity: 50}
+        - wait 4
+        - {opacity: 110}
+        - wait 4
+        - {opacity: 165}
+        wait: true
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 95) rescue nil'}
+    - move:
+        who: 'Echo 1: Parlour (11:00)'
+        route:
+        - jump: [0, 0]
+        - wait 8
+        - jump: [0, 0]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Sing", 40, 140) rescue nil'}
+    - {script: pfm_behind("Kestrel in Vane Hall")}
+    - {wait: 16}
+    - '\pf[KESTREL,sad,,Kestrel in Vane Hall]Kestrel: ...She laughed. I forgot she did that.'
+    - move:
+        who: 'Echo 1: Parlour (11:00)'
+        route:
+        - {opacity: 90}
+        - wait 6
+        - {opacity: 0}
+        wait: true
+    - {script: 'pbSEPlay("Mining ping", 70, 60) rescue nil'}
+    - {wait: 10}
+    - {script: 'pfm_set(:vane_step, 1)'}
+    - selfswitch: [B, true]
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 4]
+  at: [1, 0]
+  story: ch15
+- type: event
+  name: Vane Hall 11:10
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '((pfm_get(:vane_step).to_i == 1 && pfm_in?(11, 6, 21, 10)) ? true : false)'
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 10}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [CH15_STEP, 3]
+  - commands:
+    - move:
+        who: 'Echo: the boy (nursery)'
+        route:
+        - graphic: [NPC 02, 0, 6, 0]
+        - {opacity: 0}
+        - {opacity: 50}
+        - wait 4
+        - {opacity: 110}
+        - wait 4
+        - {opacity: 165}
+        wait: true
+    - move:
+        who: 'Echo 2: Nursery Morwen (11:10)'
+        route:
+        - graphic: [MORWEN, 0, 4, 0]
+        - {opacity: 0}
+        - {opacity: 50}
+        - wait 4
+        - {opacity: 110}
+        - wait 4
+        - {opacity: 165}
+        wait: true
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 100) rescue nil'}
+    - {script: 'pbSEPlay("GUI storage put down", 40, 140) rescue nil'}
+    - {wait: 30}
+    - {script: pfm_behind("Kestrel in Vane Hall")}
+    - {wait: 10}
+    - '\pf[KESTREL,angry,,Kestrel in Vane Hall]Kestrel: That''s my room. That''s — don''t touch that.'
+    - move:
+        who: 'Echo: the boy (nursery)'
+        route:
+        - {opacity: 90}
+        - wait 6
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: 'Echo 2: Nursery Morwen (11:10)'
+        route:
+        - {opacity: 90}
+        - wait 6
+        - {opacity: 0}
+        wait: true
+    - {script: 'pbSEPlay("Mining ping", 70, 60) rescue nil'}
+    - {wait: 10}
+    - {script: 'pfm_set(:vane_step, 2)'}
+    - selfswitch: [B, true]
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 4]
+  at: [2, 0]
+  story: ch15
+- type: event
+  name: Vane Hall 11:25
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '((pfm_get(:vane_step).to_i == 2 && pfm_in?(23, 6, 30, 10)) ? true : false)'
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 10}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [CH15_STEP, 3]
+  - commands:
+    - move:
+        who: 'Echo 3: Study Morwen (11:25)'
+        route:
+        - graphic: [MORWEN, 0, 8, 0]
+        - {opacity: 0}
+        - {opacity: 50}
+        - wait 4
+        - {opacity: 110}
+        - wait 4
+        - {opacity: 165}
+        wait: true
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 105) rescue nil'}
+    - {script: '3.times { pbSEPlay("GUI storage put down", 40, 150); pbWait(0.5) }'}
+    - {wait: 20}
+    - {script: 'pbSEPlay("Mining ping", 40, 90) rescue nil'}
+    - 'On the front, in her hand: "Kestrel, when he''s ready."'
+    - {script: pfm_behind("Kestrel in Vane Hall")}
+    - {script: 'pfm_face("Kestrel in Vane Hall", "Echo 3: Study Morwen (11:25)")'}
+    - {wait: 10}
+    - move:
+        who: Kestrel in Vane Hall
+        route: [forward]
+        wait: true
+    - move:
+        who: 'Echo 3: Study Morwen (11:25)'
+        route:
+        - {opacity: 0}
+        wait: true
+    - {wait: 30}
+    - {script: 'pbSEPlay("Mining ping", 70, 60) rescue nil'}
+    - {wait: 10}
+    - {script: 'pfm_set(:vane_step, 3)'}
+    - selfswitch: [B, true]
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 4]
+  at: [3, 0]
+  story: ch15
+- type: event
+  name: Vane Hall 11:35
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '((pfm_get(:vane_step).to_i == 3 && pfm_in?(23, 14, 30, 23)) ? true : false)'
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 10}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [CH15_STEP, 3]
+  - commands:
+    - move:
+        who: 'Echo 4: Servants Stair Maid (11:35)'
+        route:
+        - graphic: [pf_reflection_shade, 0, 8, 0]
+        - {opacity: 0}
+        - {opacity: 50}
+        - wait 4
+        - {opacity: 110}
+        - wait 4
+        - {opacity: 165}
+        wait: true
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 90) rescue nil'}
+    - {script: pfm_behind("Kestrel in Vane Hall")}
+    - 'Maid: The Warden''s not back yet. Ma''am, the Warden''s not back yet.'
+    - {wait: 20}
+    - 'Old woman: Then lock the doors.'
+    - move:
+        who: 'Echo 4: Servants Stair Maid (11:35)'
+        route:
+        - {opacity: 90}
+        - wait 6
+        - {opacity: 0}
+        wait: true
+    - {script: 'pbSEPlay("Mining ping", 70, 60) rescue nil'}
+    - {wait: 10}
+    - {script: 'pfm_set(:vane_step, 4)'}
+    - selfswitch: [B, true]
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 4]
+  at: [4, 0]
+  story: ch15
+- type: event
+  name: Vane Hall 11:40
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '((pfm_get(:vane_step).to_i == 4 && pfm_in?(11, 14, 21, 22)) ? true : false)'
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 10}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [CH15_STEP, 3]
+  - commands:
+    - {script: pfm_behind("Kestrel in Vane Hall")}
+    - {script: 'pbSEPlay("Door exit", 100, 60) rescue nil'}
+    - {script: 'pfm_shake(5, 14, 10)'}
+    - {script: 'pfm_flash(200, 210, 230, 6, 80)'}
+    - move:
+        who: player
+        route: [turn_down]
+        wait: true
+    - move:
+        who: Kestrel in Vane Hall
+        route: [turn_down]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Wind1", 60, 80) rescue nil'}
+    - {wait: 50}
+    - {script: 'pbSEPlay("Mining ping", 80, 50) rescue nil'}
+    - {wait: 30}
+    - '\pf[KESTREL,sad,,Kestrel in Vane Hall]Kestrel: She never came back.'
+    - 'Kestrel: They said she was at the Festival. They said she did a terrible thing.'
+    - 'Kestrel: Then they sold the horses.'
+    - {script: pfm_fade_out(12)}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(16, 20)'}
+        - turn_down
+        wait: true
+    - move:
+        who: Kestrel in Vane Hall
+        route:
+        - {script: 'moveto(16, 23)'}
+        - turn_down
+        wait: true
+    - {script: pfm_fade_in(12)}
+    - '\pf[KESTREL,neutral,,Kestrel in Vane Hall]Kestrel: Voss says it''s all in the Cathedral. The whole night. Recorded.'
+    - 'Kestrel: And I''ve got a glove that can play it back.'
+    - '\pf[KESTREL,angry,,Kestrel in Vane Hall]Kestrel: Go and get your badge. I''ll be waiting at the altar.'
+    - 'Kestrel: You''re going to watch it with me.'
+    - move:
+        who: Kestrel in Vane Hall
+        route:
+        - through_on
+        - down
+        - {opacity: 0}
+        wait: true
+    - {script: 'pbSEPlay("Door exit", 60, 100) rescue nil'}
+    - var: [CH15_STEP, 4]
+    - switch: [VANE_HALL_DONE, true]
+    - selfswitch: [B, true]
+    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"The Hollow Cathedral: Gym 14. Kestrel is waiting at the altar.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text]\
+        \ = \"The Hollow Cathedral: Gym 14. Kestrel is waiting at the altar.\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\"\
+        \ — The Hollow Cathedral: Gym 14. Kestrel is waiting at the altar.\"))\nend"}
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 4]
+  at: [5, 0]
+  story: ch15
+- type: event
+  name: 'Echo: the boy (nursery)'
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [15, 7]
+  story: ch15
 raw: data/raw/383.npy

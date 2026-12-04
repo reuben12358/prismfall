@@ -51,8 +51,8 @@ events:
     trigger: action
     commands: &id001
     - if: '!pfm?(:war_partner_done)'
-      then: [(The ground is shaking. Over the sea the clouds are turning the wrong way. Not yet.), '(The lines first: the side you did not choose is between
-          you and the crest.)']
+      then: [(The ground is shaking. Over the sea the clouds are turning the wrong way. Not yet.), '(The lines first: the side you did not choose is between you and
+          the crest.)']
       else:
       - if: pfm?(:war_battle_done)
         then: ['(The glass hums underfoot, quietly. It is over.)']
@@ -118,8 +118,7 @@ events:
   at: [40, 9]
   pages:
   - trigger: action
-    commands: ['The bone-carters'' white banner on the crest''s east shoulder. Under it, a tally-stick for every soldier carried off the sand. Both armies''
-        names.']
+    commands: ['The bone-carters'' white banner on the crest''s east shoulder. Under it, a tally-stick for every soldier carried off the sand. Both armies'' names.']
 - type: event
   name: Wrecked sled
   at: [10, 18]
@@ -131,8 +130,8 @@ events:
   at: [7, 9]
   pages:
   - trigger: action
-    commands: ['A wave, taller than a house, standing on dry sand. It broke over the dunes at noon and the ice caught it before it landed.', 'Inside the
-        curl the light is green. Something small and silver is frozen in it, mid-leap. A Feebas, maybe.']
+    commands: ['A wave, taller than a house, standing on dry sand. It broke over the dunes at noon and the ice caught it before it landed.', 'Inside the curl the
+        light is green. Something small and silver is frozen in it, mid-leap. A Feebas, maybe.']
 - type: event
   name: The causeway
   at: [13, 22]
@@ -199,3 +198,249 @@ events:
 - type: item
   at: [58, 46]
   item: MAXREVIVE
+- type: event
+  name: The line across the dunes (Ch15)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '((pfm_get(:ch15_convoy) == :dunes && $game_variables[@@CH15_STEP] == 0) ? true : false)'
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 10}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [STORY_CHAPTER, 15]
+  - commands:
+    - selfswitch: [A, false]
+    - {script: 'pfm_cast({ "Caravan-mother (dunes)" => ["NPC 04", 55, 30, 4], "Dunes sledge 1" => ["pf_minecart", 58, 30, 4], "Dunes sledge 2" => ["pf_minecart",
+        59, 30, 4], "Dunes sledge 3" => ["pf_minecart", 60, 30, 4] })'}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(57, 30)'}
+        - turn_left
+        wait: true
+    - {script: pfm_fade_in(20)}
+    - {script: 'pbSEPlay("Anim/Wind1", 50, 80) rescue nil'}
+    - move:
+        who: Caravan-mother (dunes)
+        route: [left, left, left, left, left, left, left, left, left, left, left, left]
+        wait: false
+    - move:
+        who: Dunes sledge 1
+        route: [wait 4, left, left, left, left, left, left, left, left, left, left, left, left]
+        wait: false
+    - move:
+        who: Dunes sledge 2
+        route: [wait 8, left, left, left, left, left, left, left, left, left, left, left, left]
+        wait: false
+    - move:
+        who: Dunes sledge 3
+        route: [wait 12, left, left, left, left, left, left, left, left, left, left, left, left]
+        wait: false
+    - move:
+        who: player
+        route: [left, left, left, left, left, left, left, left, left, left, left, left]
+        wait: true
+    - {waitmove: true}
+    - {script: 'pfm_set(:ch15_convoy, :marker)'}
+    - {script: pfm_fade_out(16)}
+    - {script: 'pfm_cast({ "Caravan-mother (dunes)" => ["", 0, 0, 2], "Dunes sledge 1" => ["", 0, 0, 2], "Dunes sledge 2" => ["", 0, 0, 2], "Dunes sledge 3" => ["",
+        0, 0, 2] })'}
+    - transfer: {map: 925, x: 22, y: 15, dir: left}
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 1]
+  at: [2, 0]
+  story: ch15
+- type: event
+  name: The caravan well (exchange)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '((pfm_get(:ch15_taken) == :exchange) ? true : false)'
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 10}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [CH15_STEP, 9]
+  - commands:
+    - selfswitch: [B, true]
+    - {script: 'pfm_set(:ch15_taken, :done)'}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(36, 35)'}
+        - turn_up
+        wait: true
+    - {script: 'pfm_cast({ "Elder Ossa (well)" => ["NPC 10", 34, 32, 2], "Zainab (well)" => ["NPC 23", 37, 32, 2], "The Dominar''s nephew" => ["trainer_ASHKAAR_SOLDIER_M",
+        31, 33, 6], "Isenmar rider (well)" => ["trainer_ISENMAR_SOLDIER_M", 30, 33, 6], "Anja (well)" => ["ANJA", 41, 33, 4], "Ashkaar rider (well)" => ["trainer_ASHKAAR_OFFICER",
+        42, 33, 4] })'}
+    - {script: 'pfm_tone(40, 10, -20, 30, 0)'}
+    - {script: pfm_fade_in(30)}
+    - {script: 'pfm_tone(40, 10, -20, 30, 20)'}
+    - 'Zainab: No blood at a well. That''s the oldest law in the sand, older than both your crowns. Walk them across. Slowly.'
+    - 'Zainab: I''m writing this down.'
+    - move:
+        who: The Dominar's nephew
+        route:
+        - through_on
+        - {speed: 2}
+        - right
+        - right
+        - right
+        - right
+        wait: false
+    - move:
+        who: Anja (well)
+        route:
+        - through_on
+        - {speed: 2}
+        - left
+        - left
+        - left
+        - left
+        wait: true
+    - {waitmove: true}
+    - {wait: 40}
+    - move:
+        who: The Dominar's nephew
+        route: [right, right, right, right, right]
+        wait: false
+    - {wait: 10}
+    - {script: 'pfm_face("Anja (well)", :player)'}
+    - '\pf[ANJA,neutral,,Anja (well)]Anja: That''s the first time those two crowns have agreed on anything since AF 290.'
+    - 'Anja: Write that down too.'
+    - move:
+        who: Anja (well)
+        route: [left, left, left, left, left]
+        wait: true
+    - {script: pfm_fade_out(20)}
+    - {script: 'pfm_cast({ "Elder Ossa (well)" => ["", 0, 0, 2], "Zainab (well)" => ["", 0, 0, 2], "The Dominar''s nephew" => ["", 0, 0, 2], "Anja (well)" => ["",
+        0, 0, 2], "Isenmar rider (well)" => ["", 0, 0, 2], "Ashkaar rider (well)" => ["", 0, 0, 2] })'}
+    - '\pf[ODESSA,neutral]Odessa: Mail''s mail. People are mail too, if you squint.'
+    - transfer: {map: 380, x: 68, y: 57, dir: right}
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 10]
+  at: [3, 0]
+  story: ch15
+- type: event
+  name: Caravan-mother (dunes)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [4, 0]
+  story: ch15
+- type: event
+  name: Dunes sledge 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [5, 0]
+  story: ch15
+- type: event
+  name: Dunes sledge 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [6, 0]
+  story: ch15
+- type: event
+  name: Dunes sledge 3
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [7, 0]
+  story: ch15
+- type: event
+  name: Elder Ossa (well)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [8, 0]
+  story: ch15
+- type: event
+  name: Zainab (well)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [9, 0]
+  story: ch15
+- type: event
+  name: The Dominar's nephew
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [10, 0]
+  story: ch15
+- type: event
+  name: Anja (well)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [11, 0]
+  story: ch15
+- type: event
+  name: Isenmar rider (well)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [12, 0]
+  story: ch15
+- type: event
+  name: Ashkaar rider (well)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [13, 0]
+  story: ch15

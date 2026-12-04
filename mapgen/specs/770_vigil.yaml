@@ -337,14 +337,11 @@ events:
   name: Gale Post Siege Courier
   at: [18, 16]
   pages:
-  - graphic: {sprite: NPC 20, dir: down}
+  - commands: ['Gale Post Courier: Every dispatch from the front passes through Vigil''s board before heading into Antumbra.']
     trigger: action
-    commands:
-    - {script: "if $game_variables[136].to_i == 1\n  pbMessage(_INTL(\"Gale Post Courier (white with road dust, pinning a notice): THE SIEGE OF SKALDFAST!\"))\n \
-        \ pbMessage(_INTL(\"Courier: Ashkaar's dragons have ringed the fortress and burned the sled-road on the Mast Glacier. A sortie on the Rimed Sands was repulsed.\
-        \ Taken by Ashkaar...\"))\n  pbMessage(_INTL(\"Courier (quietly): ...Warden Anja Sorrel of Rimeholt. Gale Post says you knew her. I'm sorry. She went west\
-        \ from the seams with a list.\"))\n  $game_variables[136] = 2\nelse\n  pbMessage(_INTL(\"Gale Post Courier: Every dispatch from the front passes through Vigil's\
-        \ board before heading into Antumbra. Odessa's skiff is moored down at the south-east cliff pier.\"))\nend"}
+    move: fixed
+    graphic: {sprite: NPC 20, dir: down}
+    story: ch15
 - type: event
   name: House of Echoes Embalmer
   at: [53, 17]

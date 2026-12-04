@@ -507,3 +507,289 @@ events:
     through: true
   at: [13, 0]
   story: ch14
+- type: event
+  name: Bazaar sledge 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_minecart, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 1]
+  at: [10, 24]
+  story: ch15
+- type: event
+  name: Bazaar sledge 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_minecart, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 1]
+  at: [12, 24]
+  story: ch15
+- type: event
+  name: Bazaar sledge 3
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_minecart, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 1]
+  at: [14, 24]
+  story: ch15
+- type: event
+  name: Bazaar sledge 4
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_minecart, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 1]
+  at: [16, 24]
+  story: ch15
+- type: event
+  name: Green awnings 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: &id005
+    - if: (pf_choice(:war_convoy) != nil)
+      then:
+      - {script: 'pfm_face("Sled-runner (convoy)", :player)'}
+      - {wait: 10}
+      - {script: 'pfm_set(:ch15_convoy, :marker)'}
+      - {script: pfm_fade_out(20)}
+      - transfer: {map: 925, x: 22, y: 15, dir: left}
+      - {exit: true}
+    - move:
+        who: player
+        route: [turn_left]
+        wait: true
+    - {script: 'pfm_face("Caravan-mother (convoy)", :player)'}
+    - {wait: 16}
+    - 'Caravan-mother: The Unimprinted. Good.'
+    - 'Caravan-mother: My house leads you to the glass. Past the glass, the glass is yours.'
+    - {script: 'pfm_face("Sled-runner (convoy)", :player)'}
+    - move:
+        who: Sled-runner (convoy)
+        route:
+        - jump: [0, 0]
+        wait: true
+    - 'Sled-runner: Captain Reyes says read it before you decide.'
+    - 'Sled-runner: Then decide quick. Siege closes tonight.'
+    - {script: 'pbSEPlay("GUI storage put down", 60, 130) rescue nil'}
+    - '"Two cargoes in the bazaar. I bought both. Under the left tarps, food: grain, salt-fish, milk powder for the Skaldfast creche. Under the right, harpoon-guns
+      from the Ebb yards."'
+    - '"Skaldfast''s walls hold three days on either. Not both: the sledges won''t take both through the steam."'
+    - '"Whichever you walk in, I''ll stand behind. Whichever you leave, my people sell back to the bazaar, and the caravan-mothers give it to the refugees here."'
+    - '"Nobody shoots the Unimprinted. Prove it. — M."'
+    - choices: [Walk the food in., Walk the guns in., I won't walk a war.]
+      branches:
+      - - {script: 'pf_choose(:war_convoy, :relief)'}
+        - move:
+            who: Sled-runner (convoy)
+            route: [turn_down, wait 12]
+            wait: true
+        - {script: 'pbSEPlay("Anim/Wind1", 50, 130) rescue nil'}
+        - 'Sled-runner: Milk powder. Fifty sacks of it.'
+        - 'Sled-runner: The Thane''ll hate it. The creche won''t.'
+        - &id002 {script: 'pfm_set(:ch15_convoy, :walk)'}
+        - &id003 {script: pfm_fade_out(20)}
+        - &id004
+          transfer: {map: 930, x: 40, y: 16, dir: left}
+      - - {script: 'pf_choose(:war_convoy, :arms)'}
+        - move:
+            who: Sled-runner (convoy)
+            route: [turn_down, wait 12]
+            wait: true
+        - 'Sled-runner: Right. Harpoons. Skaldfast''ll hold.'
+        - {wait: 30}
+        - 'Sled-runner: Somebody on the other side won''t.'
+        - *id002
+        - *id003
+        - *id004
+      - - {script: 'pf_choose(:war_convoy, :refuse)'}
+        - 'Caravan-mother: Then the bazaar eats today. That''s not nothing, child.'
+        - move:
+            who: Caravan-mother (convoy)
+            route: [turn_left, wait 20]
+            wait: true
+        - 'Caravan-mother: Marisol will be angry. Marisol is often angry.'
+        - 'Caravan-mother: The bazaar is often hungry.'
+        - {script: pfm_fade_out(16)}
+        - var: [CH15_STEP, 1]
+        - {wait: 10}
+        - {script: pfm_fade_in(16)}
+      cancel: 0
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 15]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 1]
+  at: [8, 22]
+  story: ch15
+- type: event
+  name: Green awnings 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: *id005
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 15]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 1]
+  at: [8, 23]
+  story: ch15
+- type: event
+  name: Caravan-mother (convoy)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: *id005
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 04, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 1]
+  at: [5, 23]
+  story: ch15
+- type: event
+  name: Sled-runner (convoy)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands: *id005
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: right}
+    cond:
+      var: [STORY_CHAPTER, 15]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 1]
+  at: [7, 24]
+  story: ch15
+- type: event
+  name: Odessa's skiff (Duneholt)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - selfswitch: [A, true]
+    - if: (pf_choice(:war_convoy) == :refuse) && ($game_variables[@@CH15_STEP] == 1)
+      then:
+      - {script: 'pfm_shadow_pass(50, 80)'}
+      - {script: 'pbSEPlay("Anim/Wind1", 70, 90) rescue nil'}
+      - {script: 'pfm_cast({ "Odessa (Duneholt)" => ["ODESSA", $game_player.x, $game_player.y - 1, 2] })'}
+      - move:
+          who: Odessa (Duneholt)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - '\pf[ODESSA,happy,,Odessa (Duneholt)]Odessa: Mail''s mail! Get in.'
+      - 'Odessa: You''re overdue at a graveyard, and I''ve a sack for Vigil that won''t deliver itself.'
+      - {script: 'pfm_tone(90, 90, 100, 40, 24)'}
+      - {script: 'pbSEPlay("Anim/Wind8", 70, 110) rescue nil'}
+      - move:
+          who: Odessa (Duneholt)
+          route: [turn_left, wait 20]
+          wait: true
+      - '\pf[ODESSA,neutral,,Odessa (Duneholt)]Odessa: I fly both sides'' mail now.'
+      - 'Odessa: Same sack. I read nothing. I know everything.'
+      - 'Odessa: You''d be amazed what a war says in its letters home.'
+      - move:
+          who: Odessa (Duneholt)
+          route: [turn_down]
+          wait: true
+      - 'Odessa: If they take somebody worth fetching, I''ll come back for you.'
+      - 'Odessa: Don''t make that face. They will.'
+      - {script: pfm_fade_out(24)}
+      - {script: 'pfm_cast({ "Odessa (Duneholt)" => ["", 0, 0, 2] })'}
+      - transfer: {map: 770, x: 61, y: 46, dir: left}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH15_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 2]
+  at: [14, 0]
+  story: ch15
+- type: event
+  name: Odessa (Duneholt)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [15, 0]
+  story: ch15

@@ -32,8 +32,8 @@ events:
   name: Map table
   at: [11, 9]
   post: false
-  text: 'The western dunes in sand on a lacquer table: Skaldfast a white stone, the Siege Camp a red one, the Steamline a line of salt. Someone has drawn
-    the bone-carters'' banner in the margin. Small.'
+  text: 'The western dunes in sand on a lacquer table: Skaldfast a white stone, the Siege Camp a red one, the Steamline a line of salt. Someone has drawn the bone-carters''
+    banner in the margin. Small.'
 - type: sign
   name: Oath-brazier
   at: [6, 7]
@@ -49,6 +49,119 @@ events:
   at: [9, 4]
   post: false
   text: An iron cage, the kind they keep hawks in, made larger.
+- type: event
+  name: The Taken
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: (pf_choice(:war_prisoner) == :free)
+      then:
+      - {jump_label: night}
+    - move:
+        who: player
+        route: [up, up, up, up, up]
+        wait: true
+    - {wait: 16}
+    - '\pf[HROTHGAR,neutral,,Dominar Hrothgar]Dominar: Speak plainly. The brazier is lit.'
+    - 'Dominar: In this tent a lie is a death sentence, and I have signed eleven.'
+    - 'Dominar: The Unimprinted. My daughter''s friend, they tell me, and the Thane''s sister''s.'
+    - 'Dominar: Everyone''s friend. Have you come to buy a Warden?'
+    - '\pf[ANJA,neutral,,Anja (taken)]Anja: Tell my brother I''d have signed for the heaters again.'
+    - 'Anja: Tell him that first. Then whatever this is.'
+    - choices: [Free her., Broker an exchange., Leave it.]
+      branches:
+      - - {script: 'pf_choose(:war_prisoner, :free)'}
+        - {jump_label: night}
+      - - {script: 'pf_choose(:war_prisoner, :exchange)'}
+        - {script: 'pfm_set(:ch15_taken, :exchange)'}
+        - var: [CH15_STEP, 9]
+        - {script: pfm_fade_out(24)}
+        - transfer: {map: 926, x: 36, y: 35, dir: up}
+      - - {script: 'pf_choose(:war_prisoner, :leave)'}
+        - '\pf[HROTHGAR,neutral,,Dominar Hrothgar]Dominar: Wise. Or cold.'
+        - 'Dominar: The brazier can''t tell the difference. Neither can I.'
+        - move:
+            who: player
+            route: [turn_down, down]
+            wait: true
+        - '\pf[ANJA,sad,,Anja (taken)]Anja: Count it. Somebody should.'
+        - var: [CH15_STEP, 9]
+        - {script: pfm_fade_out(20)}
+        - '\pf[ODESSA,neutral]Odessa: Mail''s mail. People are mail too, if you squint.'
+        - transfer: {map: 380, x: 68, y: 57, dir: right}
+      cancel: 0
+    - {exit: true}
+    - {label: night}
+    - {script: pfm_fade_out(20)}
+    - {script: 'pfm_set(:ch15_night, true)'}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(7, 7)'}
+        - turn_up
+        wait: true
+    - {script: 'pfm_cast({ "Cage-Warden Hesk" => ["trainer_ASHKAAR_OFFICER", 7, 5, 2] })'}
+    - move:
+        who: Dominar Hrothgar
+        route:
+        - {opacity: 0}
+        wait: true
+    - {script: pfm_fade_in(24)}
+    - {wait: 10}
+    - {script: 'pfm_emote("Cage-Warden Hesk", 3)'}
+    - if: pfm_ch15_cage
+      then:
+      - {script: pfm_fade_out(24)}
+      - {script: 'pfm_set(:ch15_night, nil)'}
+      - {script: 'pfm_set(:ch15_taken, :free)'}
+      - {script: 'pfm_cast({ "Cage-Warden Hesk" => ["", 0, 0, 2] })'}
+      - var: [CH15_STEP, 9]
+      - transfer: {map: 920, x: 54, y: 14, dir: left}
+      else:
+      - {script: 'pfm_set(:ch15_night, nil)'}
+      - {exit: true}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH15_STEP, 8]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 9]
+  at: [0, 0]
+  story: ch15
+- type: event
+  name: Anja (taken)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: ANJA, dir: up}
+    cond:
+      var: [CH15_STEP, 8]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 9]
+  at: [6, 3]
+  story: ch15
+- type: event
+  name: Cage-Warden Hesk
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [1, 0]
+  story: ch15
 raw: data/raw/928.npy
 tileset: 59
 events:

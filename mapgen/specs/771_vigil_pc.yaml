@@ -1695,12 +1695,14 @@ events:
   name: Vigil Wardens Circular
   at: [16, 2]
   pages:
-  - trigger: action
-    commands:
-    - {script: "if $game_switches[140] || $game_variables[136].to_i >= 1\n  pbMessage(_INTL(\"WARDENS' CIRCULAR — Vigil Feed (Act IV):\"))\n  pbMessage(_INTL(\"Sahar:\
-        \ 'Duneholt's well is at four feet and rising. I'm not crying, it's the dust.'\"))\n  pbMessage(_INTL(\"Kaito: 'Congratulations.'  /  Sahar: 'I said it's\
-        \ the dust.'\"))\nelse\n  pbMessage(_INTL(\"WARDENS' CIRCULAR — Vigil Feed (Act IV):\"))\n  pbMessage(_INTL(\"Juno: 'IS ANYONE ELSE'S MIRROR DOING THE WINGS\
-        \ THING.'\"))\n  pbMessage(_INTL(\"Kaito: 'Yes. Ignore it.'  /  Celestine: 'Do NOT ignore it.'\"))\nend"}
+  - commands:
+    - if: ($game_variables[@@CH15_STEP] >= 1 || $game_switches[@@CH14_GROUDON_DONE])
+      then: [WARDENS' CIRCULAR, 'Sahar: Duneholt''s well is at four feet and rising. I''m not crying, it''s the dust.', 'Kaito: Congratulations.', 'Sahar: I said
+          it''s the dust.']
+      else: [WARDENS' CIRCULAR, 'Juno: IS ANYONE ELSE''S MIRROR DOING THE WINGS THING.', 'Kaito: Yes. Ignore it.', 'Celestine: Do NOT ignore it.']
+    trigger: action
+    move: fixed
+    story: ch15
 - type: event
   name: Vigil Waystation Board
   at: [15, 12]
@@ -1760,6 +1762,98 @@ events:
     trigger: action
     move: fixed
     commands: ['Scout: If you''re bound for the Obsidian Barrows or Hindmoor, keep a Ghost-resist or Dark counter handy for :INVERSE fields!']
+- type: event
+  name: The Siege news
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pfm_cast({ "Gale Post courier (board)" => ["NPC 20", 15, 13, 8], "Board crowd 1" => ["NPC 10", 14, 13, 6], "Board crowd 2" => ["NPC 22", 16, 13, 4],
+        "Board crowd 3" => ["NPC 03", 17, 13, 4] })'}
+    - move:
+        who: player
+        route: [up, right, right, turn_right]
+        wait: true
+    - {script: 'pbSEPlay("GUI storage put down", 60, 120) rescue nil'}
+    - {wait: 12}
+    - 'Courier: THE SIEGE OF SKALDFAST.'
+    - 'Courier: Ashkaar''s dragons have ringed the fortress and burned the sled-road on the Mast Glacier. The Ebb Guild is running sleds over the glacier from Anchorhold
+      by night.'
+    - 'Courier: A sortie on the Rimed Sands, repulsed. Taken by Ashkaar...'
+    - {wait: 30}
+    - move:
+        who: Board crowd 1
+        route: [turn_down, wait 4, turn_up]
+        wait: false
+    - move:
+        who: Board crowd 2
+        route: [turn_down, wait 4, turn_up]
+        wait: false
+    - move:
+        who: Board crowd 3
+        route: [turn_down, wait 4, turn_up]
+        wait: false
+    - {wait: 30}
+    - 'Courier: ...Warden Anja Sorrel of Rimeholt.'
+    - {script: 'pfm_face("Gale Post courier (board)", :player)'}
+    - {wait: 10}
+    - 'Courier: Gale Post says you knew her. I''m sorry.'
+    - 'Courier: She went west from the seams, didn''t she. With a list.'
+    - {script: 'pfm_quest(:ch15_the_taken, "The Taken", "Anja is held in the Ashkaar Siege Camp. Odessa says she''ll come back for you.")'}
+    - var: [CH15_STEP, 2]
+    - var: [WAR_STATE, 3]
+    - {script: pfm_fade_out(12)}
+    - {script: 'pfm_cast({ "Gale Post courier (board)" => ["", 0, 0, 2], "Board crowd 1" => ["", 0, 0, 2], "Board crowd 2" => ["", 0, 0, 2], "Board crowd 3" => ["",
+        0, 0, 2] })'}
+    - {script: pfm_fade_in(12)}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH15_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 2]
+  at: [0, 0]
+  story: ch15
+- type: event
+  name: Gale Post courier (board)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [1, 0]
+  story: ch15
+- type: event
+  name: Board crowd 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [2, 0]
+  story: ch15
+- type: event
+  name: Board crowd 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [3, 0]
+  story: ch15
+- type: event
+  name: Board crowd 3
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [4, 0]
+  story: ch15
 take_events:
 - template: pokecenter
   name: Nurse

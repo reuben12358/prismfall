@@ -85,8 +85,8 @@ events:
   at: [29, 8]
   pages:
   - trigger: action
-    commands: ['Where ice meets fire the air is a wall: steam that never thins, and inside it the Bleed ringing like a struck glass.', Soldiers who walk
-        in come out with frost on one side of their face and burns on the other. You walk in. It goes quiet.]
+    commands: ['Where ice meets fire the air is a wall: steam that never thins, and inside it the Bleed ringing like a struck glass.', Soldiers who walk in come out
+        with frost on one side of their face and burns on the other. You walk in. It goes quiet.]
 - type: event
   name: Glassed sand
   at: [35, 22]
@@ -128,8 +128,8 @@ events:
   at: [14, 20]
   pages:
   - trigger: action
-    commands: ['The sea came this far. Then the Glaceon lines came out of their trenches and the sea stopped, mid-wave, and stayed.', 'The ice is clear
-        as a window. There are fish in it, and a boot, and the Isenmar standard, still upright.']
+    commands: ['The sea came this far. Then the Glaceon lines came out of their trenches and the sea stopped, mid-wave, and stayed.', 'The ice is clear as a window.
+        There are fish in it, and a boot, and the Isenmar standard, still upright.']
 - type: event
   name: Ice-locked whaleboat
   at: [21, 9]
@@ -179,3 +179,295 @@ events:
     trigger: action
     commands: ['Ember-Rider Kessa: You stood between. So we both had something to aim at.']
   fixed: true
+- type: event
+  name: Sledge 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_minecart, dir: left}
+    cond: {self: A}
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 1]
+  at: [2, 31]
+  story: ch15
+- type: event
+  name: Sledge 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_minecart, dir: left}
+    cond: {self: A}
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 1]
+  at: [3, 31]
+  story: ch15
+- type: event
+  name: Sledge 3
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: pf_minecart, dir: left}
+    cond: {self: A}
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 1]
+  at: [4, 31]
+  story: ch15
+- type: event
+  name: The Convoy marker (Ch15)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '((pfm_get(:ch15_convoy) == :marker && $game_variables[@@CH15_STEP] == 0) ? true : false)'
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 10}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [STORY_CHAPTER, 15]
+  - commands:
+    - selfswitch: [A, false]
+    - {script: 'pfm_cast({ "Caravan-mother (marker)" => ["NPC 04", 20, 15, 4] })'}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(22, 15)'}
+        - turn_left
+        wait: true
+    - move:
+        who: Sledge 1
+        route:
+        - {script: 'moveto(23, 15)'}
+        - turn_left
+        wait: true
+    - move:
+        who: Sledge 2
+        route:
+        - {script: 'moveto(24, 15)'}
+        - turn_left
+        wait: true
+    - move:
+        who: Sledge 3
+        route:
+        - {script: 'moveto(25, 15)'}
+        - turn_left
+        wait: true
+    - {script: 'pfm_selfsw("Sledge 1", "A", true)'}
+    - {script: 'pfm_selfsw("Sledge 2", "A", true)'}
+    - {script: 'pfm_selfsw("Sledge 3", "A", true)'}
+    - {script: pfm_fade_in(20)}
+    - {wait: 10}
+    - move:
+        who: Caravan-mother (marker)
+        route: [turn_right, wait 10]
+        wait: true
+    - 'Caravan-mother: Past the glass, the glass is yours.'
+    - move:
+        who: Caravan-mother (marker)
+        route:
+        - through_on
+        - down
+        - right
+        - right
+        - {opacity: 160}
+        - right
+        - right
+        - {opacity: 0}
+        wait: true
+    - {script: 'pfm_cast({ "Caravan-mother (marker)" => ["", 0, 0, 2] })'}
+    - {script: 'pf_echo_follow(:convoy, ["Sledge 1", "Sledge 2", "Sledge 3"], spacing: 1)'}
+    - {script: 'pfm_set(:ch15_convoy, :steam)'}
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 1]
+  at: [6, 0]
+  story: ch15
+- type: event
+  name: The Steamline patrol
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '((pfm_get(:ch15_convoy) == :steam && $game_variables[@@CH15_STEP] == 0 && $game_player.x <= 11) ? true : false)'
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 10}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [STORY_CHAPTER, 15]
+  - commands:
+    - selfswitch: [A, false]
+    - {script: 'pbSEPlay("Anim/Wind8", 90, 70) rescue nil'}
+    - {wait: 12}
+    - {script: 'pbSEPlay("Anim/Wind8", 90, 60) rescue nil'}
+    - {script: 'x = $game_player.x; y = $game_player.y
+
+        pfm_cast({ "Patrol Dragonite" => ["Followers/DRAGONITE", x - 3, y, 6], "Rider Torvald" => ["trainer_ASHKAAR_OFFICER", x - 2, y - 1, 6], "Rider Esk" => ["trainer_ASHKAAR_SOLDIER_M",
+        x - 2, y + 1, 6] })'}
+    - move:
+        who: player
+        route: [turn_left]
+        wait: true
+    - move:
+        who: Patrol Dragonite
+        route:
+        - jump: [0, 0]
+        wait: true
+    - {script: 'pfm_shake(4, 14, 10)'}
+    - {script: 'pbSEPlay("Anim/Earth1", 80, 80) rescue nil'}
+    - {script: 'pbSEPlay("Cries/DRAGONITE", 80, 100) rescue nil'}
+    - {script: 'pfm_flash(255, 255, 255, 6, 90)'}
+    - {wait: 10}
+    - 'Ashkaar Rider: Halt! Sledges into Skaldfast. Under whose banner?'
+    - if: (pf_choice(:war_convoy) == :relief)
+      then: ['Ashkaar Rider: Food, the runners say. Everyone says food.', 'Ashkaar Rider: Show me, or show me your Pokémon.']
+      else:
+      - 'Ashkaar Rider: Food, the runners say.'
+      - move:
+          who: Rider Torvald
+          route: [through_on, right, wait 16]
+          wait: true
+      - {script: 'pbSEPlay("Anim/Sword1", 60, 120) rescue nil'}
+      - move:
+          who: Rider Torvald
+          route: [dir_fix_on, left, dir_fix_off]
+          wait: true
+      - 'Ashkaar Rider: ...Food. Draw.'
+    - if: pfm_ch15_patrol
+      then:
+      - if: (pf_choice(:war_convoy) == :relief)
+        then:
+        - move:
+            who: Rider Torvald
+            route: [wait 20]
+            wait: true
+        - 'Ashkaar Rider: ...Go on.'
+        - 'Ashkaar Rider: Dominar''s orders are "no arms past the glass".'
+        - 'Ashkaar Rider: He never said anything about milk.'
+        else: ['Ashkaar Rider: The Dominar will hear the Unimprinted carry harpoons now.', 'Ashkaar Rider: Remember who you used to be.']
+      - {script: 'pbSEPlay("Anim/Wind8", 80, 80) rescue nil'}
+      - move:
+          who: Rider Torvald
+          route:
+          - through_on
+          - up
+          - {opacity: 120}
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: Rider Esk
+          route:
+          - through_on
+          - up
+          - {opacity: 120}
+          - up
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: Patrol Dragonite
+          route:
+          - through_on
+          - jump: [0, -3]
+          - {opacity: 0}
+          wait: true
+      - {waitmove: true}
+      - {script: 'pfm_cast({ "Patrol Dragonite" => ["", 0, 0, 2], "Rider Torvald" => ["", 0, 0, 2], "Rider Esk" => ["", 0, 0, 2] })'}
+      - {script: 'pfm_set(:ch15_convoy, :through)'}
+      - selfswitch: [B, true]
+      else:
+      - {exit: true}
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 1]
+  at: [7, 0]
+  story: ch15
+- type: event
+  name: Caravan-mother (marker)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [8, 0]
+  story: ch15
+- type: event
+  name: Patrol Dragonite
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [9, 0]
+  story: ch15
+- type: event
+  name: Rider Torvald
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [10, 0]
+  story: ch15
+- type: event
+  name: Rider Esk
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [11, 0]
+  story: ch15

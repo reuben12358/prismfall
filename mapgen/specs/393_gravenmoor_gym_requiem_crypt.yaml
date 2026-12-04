@@ -489,10 +489,11 @@ events:
   at: [7, 19]
   dir: right
   sight: 2
-  sprite: trainer_CHANNELER
-  trainer: [CHANNELER, Runa]
-  intro: 'Channeler Runa: The Choir of Bells remembers every footstep Morwen ever took. Let''s hear yours!'
-  after: 'Channeler Runa: Clear as silver! Step past the High Chancel gate and rest before facing Ysolde.'
+  sprite: trainer_LADY
+  trainer: [LADY, Ermengarde]
+  intro: 'Lady Ermengarde: The Choir of Bells remembers every footstep Morwen ever took. Let''s hear yours!'
+  after: 'Lady Ermengarde: Clear as silver! Step past the High Chancel gate and rest before facing Ysolde.'
+  story_trainer: ch15
 - type: event
   name: Pre-Warden Rest Pew 9
   at: [9, 6]
@@ -501,7 +502,7 @@ events:
     commands:
     - {script: "if pbConfirmMessage(_INTL(\"Warm beeswax tapers glow before the High Chancel doors. Rest and heal your Pokémon before facing Warden Ysolde?\"))\n\
         \  pbSEPlay(\"Anim/HealBell\", 85, 105) rescue nil\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Your party is fully restored and\
-        \ ready for Ysolde's Double Battle!\"))\nend"}
+        \ ready for Warden Ysolde!\"))\nend"}
 - type: event
   name: Pre-Warden Rest Pew 10
   at: [10, 6]
@@ -510,7 +511,7 @@ events:
     commands:
     - {script: "if pbConfirmMessage(_INTL(\"Warm beeswax tapers glow before the High Chancel doors. Rest and heal your Pokémon before facing Warden Ysolde?\"))\n\
         \  pbSEPlay(\"Anim/HealBell\", 85, 105) rescue nil\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Your party is fully restored and\
-        \ ready for Ysolde's Double Battle!\"))\nend"}
+        \ ready for Warden Ysolde!\"))\nend"}
 - type: event
   name: Pre-Warden Rest Pew 18
   at: [18, 6]
@@ -519,7 +520,7 @@ events:
     commands:
     - {script: "if pbConfirmMessage(_INTL(\"Warm beeswax tapers glow before the High Chancel doors. Rest and heal your Pokémon before facing Warden Ysolde?\"))\n\
         \  pbSEPlay(\"Anim/HealBell\", 85, 105) rescue nil\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Your party is fully restored and\
-        \ ready for Ysolde's Double Battle!\"))\nend"}
+        \ ready for Warden Ysolde!\"))\nend"}
 - type: event
   name: Pre-Warden Rest Pew 19
   at: [19, 6]
@@ -528,5 +529,5 @@ events:
     commands:
     - {script: "if pbConfirmMessage(_INTL(\"Warm beeswax tapers glow before the High Chancel doors. Rest and heal your Pokémon before facing Warden Ysolde?\"))\n\
         \  pbSEPlay(\"Anim/HealBell\", 85, 105) rescue nil\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Your party is fully restored and\
-        \ ready for Ysolde's Double Battle!\"))\nend"}
+        \ ready for Warden Ysolde!\"))\nend"}
 raw: data/raw/393.npy

@@ -115,52 +115,137 @@ events:
   name: Hush Sound Return Trigger 32
   at: [32, 5]
   pages:
-  - trigger: touch
+  - commands:
+    - if: ($game_variables[@@CH15_STEP] == 11)
+      then:
+      - {script: pfm_hush_lift}
+      - {wait: 30}
+      - {script: 'pbSEPlay("Anim/Wind1", 60, 90) rescue nil'}
+      - {wait: 50}
+      - {script: 'pbSEPlay("Cries/PIDGEY", 50, 110) rescue nil'}
+      - {wait: 50}
+      - {script: '6.times { |i| pbSEPlay("Mining ping", 35 + (i * 4), 55); pbWait(0.3) }'}
+      - {wait: 20}
+      - {script: 'pfm_glow(40, 30, 10, 30, 20)'}
+      - var: [CH15_STEP, 12]
+      - var: [STORY_CHAPTER, 16]
+      - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"North-east to Cogsworth and the Slag Mesa. Gym 15. Somebody in the Strade Works has been building\
+          \ something with Voss's name on the blueprints.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"North-east to Cogsworth and the Slag Mesa. Gym\
+          \ 15. Somebody in the Strade Works has been building something with Voss's name on the blueprints.\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"\
+          QUEST LOG: \\\"Eighteen Roads\\\" — North-east to Cogsworth and the Slag Mesa. Gym 15. Somebody in the Strade Works has been building something with Voss's\
+          \ name on the blueprints.\"))\nend"}
+    trigger: touch
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[136].to_i == 11\n  pbMessage(_INTL(\"(At the far edge of the Hush, where the sound starts again, you stop and listen to it come\
-        \ back: wind, then a bird, then far off, something industrial: hammers. A lot of hammers. Cogsworth.)\"))\n  pbMessage(_INTL(\"(In your pocket, Morwen's Ring\
-        \ is cold. Under your collar, the scar is warm.)\"))\n  $game_variables[136] = 12\n  $game_variables[102] = 16 if $game_variables[102].to_i < 16\nend"}
+    story: ch15
 - type: event
   name: Hush Sound Return Trigger 33
   at: [33, 5]
   pages:
-  - trigger: touch
+  - commands:
+    - if: ($game_variables[@@CH15_STEP] == 11)
+      then:
+      - {script: pfm_hush_lift}
+      - {wait: 30}
+      - {script: 'pbSEPlay("Anim/Wind1", 60, 90) rescue nil'}
+      - {wait: 50}
+      - {script: 'pbSEPlay("Cries/PIDGEY", 50, 110) rescue nil'}
+      - {wait: 50}
+      - {script: '6.times { |i| pbSEPlay("Mining ping", 35 + (i * 4), 55); pbWait(0.3) }'}
+      - {wait: 20}
+      - {script: 'pfm_glow(40, 30, 10, 30, 20)'}
+      - var: [CH15_STEP, 12]
+      - var: [STORY_CHAPTER, 16]
+      - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"North-east to Cogsworth and the Slag Mesa. Gym 15. Somebody in the Strade Works has been building\
+          \ something with Voss's name on the blueprints.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"North-east to Cogsworth and the Slag Mesa. Gym\
+          \ 15. Somebody in the Strade Works has been building something with Voss's name on the blueprints.\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"\
+          QUEST LOG: \\\"Eighteen Roads\\\" — North-east to Cogsworth and the Slag Mesa. Gym 15. Somebody in the Strade Works has been building something with Voss's\
+          \ name on the blueprints.\"))\nend"}
+    trigger: touch
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[136].to_i == 11\n  pbMessage(_INTL(\"(At the far edge of the Hush, where the sound starts again, you stop and listen to it come\
-        \ back: wind, then a bird, then far off, something industrial: hammers. A lot of hammers. Cogsworth.)\"))\n  pbMessage(_INTL(\"(In your pocket, Morwen's Ring\
-        \ is cold. Under your collar, the scar is warm.)\"))\n  $game_variables[136] = 12\n  $game_variables[102] = 16 if $game_variables[102].to_i < 16\nend"}
+    story: ch15
 - type: event
   name: Hush Sound Return Trigger 34
   at: [34, 5]
   pages:
-  - trigger: touch
+  - commands:
+    - if: ($game_variables[@@CH15_STEP] == 11)
+      then:
+      - {script: pfm_hush_lift}
+      - {wait: 30}
+      - {script: 'pbSEPlay("Anim/Wind1", 60, 90) rescue nil'}
+      - {wait: 50}
+      - {script: 'pbSEPlay("Cries/PIDGEY", 50, 110) rescue nil'}
+      - {wait: 50}
+      - {script: '6.times { |i| pbSEPlay("Mining ping", 35 + (i * 4), 55); pbWait(0.3) }'}
+      - {wait: 20}
+      - {script: 'pfm_glow(40, 30, 10, 30, 20)'}
+      - var: [CH15_STEP, 12]
+      - var: [STORY_CHAPTER, 16]
+      - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"North-east to Cogsworth and the Slag Mesa. Gym 15. Somebody in the Strade Works has been building\
+          \ something with Voss's name on the blueprints.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"North-east to Cogsworth and the Slag Mesa. Gym\
+          \ 15. Somebody in the Strade Works has been building something with Voss's name on the blueprints.\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"\
+          QUEST LOG: \\\"Eighteen Roads\\\" — North-east to Cogsworth and the Slag Mesa. Gym 15. Somebody in the Strade Works has been building something with Voss's\
+          \ name on the blueprints.\"))\nend"}
+    trigger: touch
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[136].to_i == 11\n  pbMessage(_INTL(\"(At the far edge of the Hush, where the sound starts again, you stop and listen to it come\
-        \ back: wind, then a bird, then far off, something industrial: hammers. A lot of hammers. Cogsworth.)\"))\n  pbMessage(_INTL(\"(In your pocket, Morwen's Ring\
-        \ is cold. Under your collar, the scar is warm.)\"))\n  $game_variables[136] = 12\n  $game_variables[102] = 16 if $game_variables[102].to_i < 16\nend"}
+    story: ch15
 - type: event
   name: Hush Sound Return Trigger 35
   at: [35, 5]
   pages:
-  - trigger: touch
+  - commands:
+    - if: ($game_variables[@@CH15_STEP] == 11)
+      then:
+      - {script: pfm_hush_lift}
+      - {wait: 30}
+      - {script: 'pbSEPlay("Anim/Wind1", 60, 90) rescue nil'}
+      - {wait: 50}
+      - {script: 'pbSEPlay("Cries/PIDGEY", 50, 110) rescue nil'}
+      - {wait: 50}
+      - {script: '6.times { |i| pbSEPlay("Mining ping", 35 + (i * 4), 55); pbWait(0.3) }'}
+      - {wait: 20}
+      - {script: 'pfm_glow(40, 30, 10, 30, 20)'}
+      - var: [CH15_STEP, 12]
+      - var: [STORY_CHAPTER, 16]
+      - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"North-east to Cogsworth and the Slag Mesa. Gym 15. Somebody in the Strade Works has been building\
+          \ something with Voss's name on the blueprints.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"North-east to Cogsworth and the Slag Mesa. Gym\
+          \ 15. Somebody in the Strade Works has been building something with Voss's name on the blueprints.\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"\
+          QUEST LOG: \\\"Eighteen Roads\\\" — North-east to Cogsworth and the Slag Mesa. Gym 15. Somebody in the Strade Works has been building something with Voss's\
+          \ name on the blueprints.\"))\nend"}
+    trigger: touch
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[136].to_i == 11\n  pbMessage(_INTL(\"(At the far edge of the Hush, where the sound starts again, you stop and listen to it come\
-        \ back: wind, then a bird, then far off, something industrial: hammers. A lot of hammers. Cogsworth.)\"))\n  pbMessage(_INTL(\"(In your pocket, Morwen's Ring\
-        \ is cold. Under your collar, the scar is warm.)\"))\n  $game_variables[136] = 12\n  $game_variables[102] = 16 if $game_variables[102].to_i < 16\nend"}
+    story: ch15
 - type: event
   name: Hush Sound Return Trigger 36
   at: [36, 5]
   pages:
-  - trigger: touch
+  - commands:
+    - if: ($game_variables[@@CH15_STEP] == 11)
+      then:
+      - {script: pfm_hush_lift}
+      - {wait: 30}
+      - {script: 'pbSEPlay("Anim/Wind1", 60, 90) rescue nil'}
+      - {wait: 50}
+      - {script: 'pbSEPlay("Cries/PIDGEY", 50, 110) rescue nil'}
+      - {wait: 50}
+      - {script: '6.times { |i| pbSEPlay("Mining ping", 35 + (i * 4), 55); pbWait(0.3) }'}
+      - {wait: 20}
+      - {script: 'pfm_glow(40, 30, 10, 30, 20)'}
+      - var: [CH15_STEP, 12]
+      - var: [STORY_CHAPTER, 16]
+      - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"North-east to Cogsworth and the Slag Mesa. Gym 15. Somebody in the Strade Works has been building\
+          \ something with Voss's name on the blueprints.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"North-east to Cogsworth and the Slag Mesa. Gym\
+          \ 15. Somebody in the Strade Works has been building something with Voss's name on the blueprints.\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"\
+          QUEST LOG: \\\"Eighteen Roads\\\" — North-east to Cogsworth and the Slag Mesa. Gym 15. Somebody in the Strade Works has been building something with Voss's\
+          \ name on the blueprints.\"))\nend"}
+    trigger: touch
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[136].to_i == 11\n  pbMessage(_INTL(\"(At the far edge of the Hush, where the sound starts again, you stop and listen to it come\
-        \ back: wind, then a bird, then far off, something industrial: hammers. A lot of hammers. Cogsworth.)\"))\n  pbMessage(_INTL(\"(In your pocket, Morwen's Ring\
-        \ is cold. Under your collar, the scar is warm.)\"))\n  $game_variables[136] = 12\n  $game_variables[102] = 16 if $game_variables[102].to_i < 16\nend"}
+    story: ch15
 - type: event
   name: Silent Ripple Sliver
   at: [34, 29]
