@@ -944,9 +944,47 @@ def bride_grove():
     print('map 708: the Bride Grove staged')
 
 
+# --- 682 the Royal Chase: the Queen's garden (10 -> 11), through the gate in the inner wall (Gemini's NW walled garden)
+MAELIS682 = 'Queen Maelis (garden)'
+QUEENS_GARDEN = [
+    # (A small private garden in the Chase's heart: a sundial, a bench, an old woman alone on it with her crown off in
+    #  her lap. No Thornguard. Nobody at all.)
+    {'wait': 10}, S('pfm_walk_to(:player, 22, 22)'), MV('player', ['turn_up']), {'wait': 30},
+    P('MAELIS', 'neutral', "Sit, child. I don't bite. I used to. My teeth aren't what they were.", '', MAELIS682),
+    MV('player', ['up', 'turn_left']), {'wait': 20},                                 # you sit
+    N('Maelis', "You stood in that grove with her. The null child."),
+    N('Maelis', "Everyone in Velmora's heard of you, and everyone wants you to say something for them."),
+    N('Maelis', "I find I don't. I find I'd like to say something to you."),
+    N('Maelis', "I've sat on the Thorn Throne sixty-one years. I've buried four Sovereigns."),
+    N('Maelis', "Did you know that? Wyndham, and the three before her."),
+    N('Maelis', "Every one of them died tired."),
+    N('Maelis', "Every Sovereign since Maren has died tired."),
+    N('Maelis', "They come to the Festival young and strong, and ten years later they're old men at fifty, and nobody asks why, because the Accord says it's the weight of the office."),
+    P('MAELIS', 'smug', "It's a very heavy office, apparently. Heavier than mine.", '', MAELIS682),
+    N('Maelis', "I'm eighty-two and I can still climb my own stairs."),
+    P('MAELIS', 'neutral', "So ask yourself, little colourless thing, why the Accord needs a new champion so badly this year.", '', MAELIS682),
+    N('Maelis', "And why its Sovereign looks at you the way he did on my chapel steps."),
+    N('Maelis', "Then come and tell me what you find out. I'll pay well."),
+    N('Maelis', "I always pay well. It's how I've outlived everyone who didn't."),
+    {'var': [STEP, 11]}]
+CHASE_WARDEN = [N('Chase Warden', "Thirty Chase Balls, five hundred steps."),
+                N('Chase Warden', "Don't feed the Scatterbug. Don't name the Scatterbug."),
+                N('Chase Warden', "They've all got names already. Every one. It's a whole thing.")]
+
+
+def royal_chase():
+    r_edit('682_the_royal_chase.yaml', 682, [
+        r_add(at(ev(MAELIS682, dict(OFF), page([], 'MAELIS', 'down', cond=V(10)), page([], cond=V(11), through=True)), 22, 20),
+              *[at(ev("The Queen's garden %d" % x, dict(OFF), page(QUEENS_GARDEN, cond=V(10), trigger='touch', through=True),
+                      page([], cond=V(11), through=True)), x, 25) for x in (20, 21, 22, 23, 24)]),
+        r_talk('Chase Game-Warden', CHASE_WARDEN)])
+    print('map 682: the Queen\'s garden staged')
+
+
 def main():
     lift_road()
     bride_grove()
+    royal_chase()
     f261, f280, f281 = '261_ironreach_pc.yaml', '280_verdance.yaml', '281_verdance_interiors.yaml'
     f283, f284, f290 = '283_verdance_glasshouse_ward.yaml', '284_verdance_kingsgate_barbican.yaml', '290_verdance_gym.yaml'
     f293, f294 = '293_verdance_gym_293.yaml', '294_the_heartgarden.yaml'

@@ -246,10 +246,9 @@ events:
   pages:
   - graphic: {sprite: NPC 06, dir: down}
     trigger: action
-    commands:
-    - {script: "pbMessage(_INTL(\"Game-Warden: Rest beside the kennel hearth any time, traveller — I'll patch your team right up!\"))\nif pbConfirmMessage(_INTL(\"\
-        Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"\
-        Game-Warden: Good hunting — with Poké Balls only, mind you!\"))\nend"}
+    commands: ['Chase Warden: Thirty Chase Balls, five hundred steps.', 'Chase Warden: Don''t feed the Scatterbug. Don''t name the Scatterbug.', 'Chase Warden: They''ve
+        all got names already. Every one. It''s a whole thing.']
+    story: ch10
 - type: event
   name: Chase Stantler
   at: [36, 48]
@@ -297,4 +296,275 @@ events:
   at: [39, 9]
   post: false
   text: ↑ THE HART'S RUN — Royal Hunt Bridleway (North-West toward The Hoarwood & Isenmar).
+- type: event
+  name: Queen Maelis (garden)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: MAELIS, dir: down}
+    cond:
+      var: [CH10_STEP, 10]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 11]
+    through: true
+  at: [22, 20]
+  story: ch10
+- type: event
+  name: The Queen's garden 20
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {wait: 10}
+    - {script: 'pfm_walk_to(:player, 22, 22)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {wait: 30}
+    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: Sit, child. I don''t bite. I used to. My teeth aren''t what they were.'
+    - move:
+        who: player
+        route: [up, turn_left]
+        wait: true
+    - {wait: 20}
+    - 'Maelis: You stood in that grove with her. The null child.'
+    - 'Maelis: Everyone in Velmora''s heard of you, and everyone wants you to say something for them.'
+    - 'Maelis: I find I don''t. I find I''d like to say something to you.'
+    - 'Maelis: I''ve sat on the Thorn Throne sixty-one years. I''ve buried four Sovereigns.'
+    - 'Maelis: Did you know that? Wyndham, and the three before her.'
+    - 'Maelis: Every one of them died tired.'
+    - 'Maelis: Every Sovereign since Maren has died tired.'
+    - 'Maelis: They come to the Festival young and strong, and ten years later they''re old men at fifty, and nobody asks why, because the Accord says it''s the weight
+      of the office.'
+    - '\pf[MAELIS,smug,,Queen Maelis (garden)]Maelis: It''s a very heavy office, apparently. Heavier than mine.'
+    - 'Maelis: I''m eighty-two and I can still climb my own stairs.'
+    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: So ask yourself, little colourless thing, why the Accord needs a new champion so badly this year.'
+    - 'Maelis: And why its Sovereign looks at you the way he did on my chapel steps.'
+    - 'Maelis: Then come and tell me what you find out. I''ll pay well.'
+    - 'Maelis: I always pay well. It''s how I''ve outlived everyone who didn''t.'
+    - var: [CH10_STEP, 11]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH10_STEP, 10]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 11]
+    through: true
+  at: [20, 25]
+  story: ch10
+- type: event
+  name: The Queen's garden 21
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {wait: 10}
+    - {script: 'pfm_walk_to(:player, 22, 22)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {wait: 30}
+    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: Sit, child. I don''t bite. I used to. My teeth aren''t what they were.'
+    - move:
+        who: player
+        route: [up, turn_left]
+        wait: true
+    - {wait: 20}
+    - 'Maelis: You stood in that grove with her. The null child.'
+    - 'Maelis: Everyone in Velmora''s heard of you, and everyone wants you to say something for them.'
+    - 'Maelis: I find I don''t. I find I''d like to say something to you.'
+    - 'Maelis: I''ve sat on the Thorn Throne sixty-one years. I''ve buried four Sovereigns.'
+    - 'Maelis: Did you know that? Wyndham, and the three before her.'
+    - 'Maelis: Every one of them died tired.'
+    - 'Maelis: Every Sovereign since Maren has died tired.'
+    - 'Maelis: They come to the Festival young and strong, and ten years later they''re old men at fifty, and nobody asks why, because the Accord says it''s the weight
+      of the office.'
+    - '\pf[MAELIS,smug,,Queen Maelis (garden)]Maelis: It''s a very heavy office, apparently. Heavier than mine.'
+    - 'Maelis: I''m eighty-two and I can still climb my own stairs.'
+    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: So ask yourself, little colourless thing, why the Accord needs a new champion so badly this year.'
+    - 'Maelis: And why its Sovereign looks at you the way he did on my chapel steps.'
+    - 'Maelis: Then come and tell me what you find out. I''ll pay well.'
+    - 'Maelis: I always pay well. It''s how I''ve outlived everyone who didn''t.'
+    - var: [CH10_STEP, 11]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH10_STEP, 10]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 11]
+    through: true
+  at: [21, 25]
+  story: ch10
+- type: event
+  name: The Queen's garden 22
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {wait: 10}
+    - {script: 'pfm_walk_to(:player, 22, 22)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {wait: 30}
+    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: Sit, child. I don''t bite. I used to. My teeth aren''t what they were.'
+    - move:
+        who: player
+        route: [up, turn_left]
+        wait: true
+    - {wait: 20}
+    - 'Maelis: You stood in that grove with her. The null child.'
+    - 'Maelis: Everyone in Velmora''s heard of you, and everyone wants you to say something for them.'
+    - 'Maelis: I find I don''t. I find I''d like to say something to you.'
+    - 'Maelis: I''ve sat on the Thorn Throne sixty-one years. I''ve buried four Sovereigns.'
+    - 'Maelis: Did you know that? Wyndham, and the three before her.'
+    - 'Maelis: Every one of them died tired.'
+    - 'Maelis: Every Sovereign since Maren has died tired.'
+    - 'Maelis: They come to the Festival young and strong, and ten years later they''re old men at fifty, and nobody asks why, because the Accord says it''s the weight
+      of the office.'
+    - '\pf[MAELIS,smug,,Queen Maelis (garden)]Maelis: It''s a very heavy office, apparently. Heavier than mine.'
+    - 'Maelis: I''m eighty-two and I can still climb my own stairs.'
+    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: So ask yourself, little colourless thing, why the Accord needs a new champion so badly this year.'
+    - 'Maelis: And why its Sovereign looks at you the way he did on my chapel steps.'
+    - 'Maelis: Then come and tell me what you find out. I''ll pay well.'
+    - 'Maelis: I always pay well. It''s how I''ve outlived everyone who didn''t.'
+    - var: [CH10_STEP, 11]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH10_STEP, 10]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 11]
+    through: true
+  at: [22, 25]
+  story: ch10
+- type: event
+  name: The Queen's garden 23
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {wait: 10}
+    - {script: 'pfm_walk_to(:player, 22, 22)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {wait: 30}
+    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: Sit, child. I don''t bite. I used to. My teeth aren''t what they were.'
+    - move:
+        who: player
+        route: [up, turn_left]
+        wait: true
+    - {wait: 20}
+    - 'Maelis: You stood in that grove with her. The null child.'
+    - 'Maelis: Everyone in Velmora''s heard of you, and everyone wants you to say something for them.'
+    - 'Maelis: I find I don''t. I find I''d like to say something to you.'
+    - 'Maelis: I''ve sat on the Thorn Throne sixty-one years. I''ve buried four Sovereigns.'
+    - 'Maelis: Did you know that? Wyndham, and the three before her.'
+    - 'Maelis: Every one of them died tired.'
+    - 'Maelis: Every Sovereign since Maren has died tired.'
+    - 'Maelis: They come to the Festival young and strong, and ten years later they''re old men at fifty, and nobody asks why, because the Accord says it''s the weight
+      of the office.'
+    - '\pf[MAELIS,smug,,Queen Maelis (garden)]Maelis: It''s a very heavy office, apparently. Heavier than mine.'
+    - 'Maelis: I''m eighty-two and I can still climb my own stairs.'
+    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: So ask yourself, little colourless thing, why the Accord needs a new champion so badly this year.'
+    - 'Maelis: And why its Sovereign looks at you the way he did on my chapel steps.'
+    - 'Maelis: Then come and tell me what you find out. I''ll pay well.'
+    - 'Maelis: I always pay well. It''s how I''ve outlived everyone who didn''t.'
+    - var: [CH10_STEP, 11]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH10_STEP, 10]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 11]
+    through: true
+  at: [23, 25]
+  story: ch10
+- type: event
+  name: The Queen's garden 24
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {wait: 10}
+    - {script: 'pfm_walk_to(:player, 22, 22)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {wait: 30}
+    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: Sit, child. I don''t bite. I used to. My teeth aren''t what they were.'
+    - move:
+        who: player
+        route: [up, turn_left]
+        wait: true
+    - {wait: 20}
+    - 'Maelis: You stood in that grove with her. The null child.'
+    - 'Maelis: Everyone in Velmora''s heard of you, and everyone wants you to say something for them.'
+    - 'Maelis: I find I don''t. I find I''d like to say something to you.'
+    - 'Maelis: I''ve sat on the Thorn Throne sixty-one years. I''ve buried four Sovereigns.'
+    - 'Maelis: Did you know that? Wyndham, and the three before her.'
+    - 'Maelis: Every one of them died tired.'
+    - 'Maelis: Every Sovereign since Maren has died tired.'
+    - 'Maelis: They come to the Festival young and strong, and ten years later they''re old men at fifty, and nobody asks why, because the Accord says it''s the weight
+      of the office.'
+    - '\pf[MAELIS,smug,,Queen Maelis (garden)]Maelis: It''s a very heavy office, apparently. Heavier than mine.'
+    - 'Maelis: I''m eighty-two and I can still climb my own stairs.'
+    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: So ask yourself, little colourless thing, why the Accord needs a new champion so badly this year.'
+    - 'Maelis: And why its Sovereign looks at you the way he did on my chapel steps.'
+    - 'Maelis: Then come and tell me what you find out. I''ll pay well.'
+    - 'Maelis: I always pay well. It''s how I''ve outlived everyone who didn''t.'
+    - var: [CH10_STEP, 11]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH10_STEP, 10]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 11]
+    through: true
+  at: [24, 25]
+  story: ch10
 raw: data/raw/682.npy
