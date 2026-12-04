@@ -431,7 +431,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       @t0 = System.uptime
       log("RESULT start: #{w_state}")
       w_run(30) { false }
-      order = %w[ch0 ch1 ch1b ch2 ch3 ch3b ch4 ch4b ch5 ch5b ch5c]
+      order = %w[ch0 ch1 ch1b ch2 ch2b ch3 ch3b ch4 ch4b ch5 ch5b ch5c]
       start = from.empty? ? 0 : order.index(from)
       order[start..-1].each { |c| send("w_#{c}") }
       log("RESULT ACT I DONE: #{w_state} battles=#{Act1.battles.length} choices=#{Act1.choices.length} " \
@@ -493,6 +493,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       w_do("Curtain rope", :use)
       w_do("Dorian", :use)
       w_want("Gym 1 (S110)") { $game_switches[110] }
+    end
+
+    def w_ch2b
+      w_save("ch2b")
       w_go(150, 147, 140, 145)
       w_do("Pageant", :use)
       w_want("the Pageant (S108)") { $game_switches[108] }
