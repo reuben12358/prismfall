@@ -135,6 +135,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       return nil if !$game_map.valid?(nx, ny)
       return nil if !$game_map.passable?(x, y, d, $game_player) || !$game_map.passable?(nx, ny, 10 - d, $game_player)
       return nil if solid[[nx, ny]]
+      return @w_warps[[nx, ny]] if @w_warps && @w_warps[[nx, ny]]
       if @w_webs                       # Gym 2's canopy: a taut web throws (PrismfallPuzzles.web_throw), chained
         k = PrismfallPuzzles.web_kind(nx, ny)
         if k == :taut
@@ -165,6 +166,12 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       return [[], st] if goals.key?(st)
       solid = w_solid
       @w_webs = (defined?(PrismfallPuzzles) && PrismfallPuzzles.respond_to?(:web_data)) ? PrismfallPuzzles.web_data : nil
+      @w_warps = {}                    # same-map stairs / ladders: stepping on one lands on its target
+      $game_map.events.each_value do |e|
+        next if !e.list || ![1, 2].include?(e.trigger)
+        c = e.list.find { |cm| cm.code == 201 && cm.parameters[0] == 0 && cm.parameters[1] == $game_map.map_id }
+        @w_warps[[e.x, e.y]] = [c.parameters[2], c.parameters[3]] if c
+      end
       prev = { st => nil }
       q = [st]; i = 0
       while i < q.length
@@ -521,8 +528,15 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
 
     def w_ch3b
       w_save("ch3b")
+      # Tamsin's confession in the guild loft (:ch2_tamsin opens the Deepwood's crystal silk)
+      w_go(130, 120, 123)
+      w_settle
+      w_do("Tamsin (loft)")
+      w_want("the confession (:ch2_tamsin)") { !pf_choice(:ch2_tamsin).nil? }
       # the Matriarch (puzzles/dungeons.py d3: anchor 2)
-      w_go(130, 120, 524, 525, 548)
+      w_go(120, 524, 525)
+      w_do("Crystal silk")
+      w_go(548)
       w_settle
       w_do("Anchor 2")
       w_do("Glass Matriarch")
