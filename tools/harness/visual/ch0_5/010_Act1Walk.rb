@@ -453,7 +453,13 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       end
       self.auto = true
       @t0 = System.uptime
-      log("RESULT start: #{w_state}")
+      it = $game_system.map_interpreter
+      log("RESULT start: #{w_state} interpreter: running=#{it.running?} ev=#{it.instance_variable_get(:@event_id)} " \
+          "map=#{it.instance_variable_get(:@map_id)} len=#{it.instance_variable_get(:@list)&.length} idx=#{it.instance_variable_get(:@index)}")
+      if !from.empty? && it.running? && it.instance_variable_get(:@map_id) != $game_map.map_id
+        log("RESULT WARN the #{from} save carried another map's running event list (map #{it.instance_variable_get(:@map_id)}): cleared (re-test only)")
+        it.setup(nil, 0)
+      end
       w_run(30) { false }
       order = %w[ch0 ch1 ch1b ch2 ch2b ch3 ch3b ch4 ch4b ch5 ch5b ch5c]
       start = from.empty? ? 0 : order.index(from)
@@ -741,6 +747,11 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
           end
         end
         @act1_seen = cur
+        it = $game_system.map_interpreter
+        if it.running? && (im = it.instance_variable_get(:@map_id)) != $game_map.map_id && im != @act1_foreign
+          @act1_foreign = im
+          DemoRun.log("RESULT WARN the map interpreter runs map #{im}'s list on map #{$game_map.map_id} (len #{it.instance_variable_get(:@list)&.length})")
+        end
         m = [$game_map.map_id, $game_player.x, $game_player.y]
         if @act1_map && m[0] != @act1_map[0]
           DemoRun.log("RESULT map #{@act1_map[0]} (#{@act1_map[1]},#{@act1_map[2]}) -> #{m[0]} (#{m[1]},#{m[2]})")
@@ -753,6 +764,19 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
                     "idx=#{it.instance_variable_get(:@index)} msg=#{$game_temp.message_window_showing} battle=#{$game_temp.in_battle} " \
                     "text=#{Act1.text[0, 50].inspect}") rescue nil
       end
+    end
+  end
+
+  # what the map interpreter is given to run (who started a scene): list length, event, map, its first line
+  class Interpreter
+    alias act1_setup setup unless method_defined?(:act1_setup)
+    def setup(list, event_id, map_id = nil)
+      if DemoRun.started && list && list.length > 2 && self.equal?($game_system.map_interpreter)
+        first = list.find { |c| [101, 355].include?(c.code) }
+        DemoRun.log("  run ev=#{event_id} map=#{map_id || $game_map&.map_id} len=#{list.length} " \
+                    "(#{($game_map.events[event_id].name rescue '-').inspect}) #{first&.parameters&.first.to_s[0, 50].inspect}")
+      end
+      act1_setup(list, event_id, map_id)
     end
   end
 
