@@ -344,8 +344,9 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch9story")
       c9_fail("Larch's goodbye did not reach 1") if $game_variables[130] < 1
       # --- the Iron Road: the Ironway, Leach Ford, Charwell, the Leach Canyons, the Rib Road, the Highwold, Candle Down,
       #     the Four Ways, the Long Drop: "The Cage" (1 -> 2) drops you on 260's cage-foot
-      c9_travel([661, 634, 630, 621, 601, 603, 602, 594, 672], "the Iron Road")
+      c9_travel([661, 634, 630, 621, 601, 603, 602, 594], "the Iron Road")
       c9_shots_on("ch9_cage")
+      c9_travel([672], "the Long Drop")
       f = c9_run(9000) { $game_map.map_id == 260 && $game_variables[130] >= 2 && c9_selfsw("Ironreach Arrival") && c9_idle? }
       stop
       log("RESULT the cage + arrival: CH9_STEP=#{$game_variables[130]} map=#{$game_map.map_id} arrivalA=#{c9_selfsw('Ironreach Arrival').inspect} frames=#{f}")

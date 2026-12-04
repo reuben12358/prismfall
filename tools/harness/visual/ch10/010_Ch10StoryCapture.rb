@@ -353,11 +353,11 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
       f = c10_run(4000) { c10_selfsw("Morning") && c10_idle? }
       log("RESULT morning: selfA=#{c10_selfsw('Morning').inspect} quest=#{($PokemonGlobal.pf_quests[:eighteen_roads][:text] rescue nil).inspect} frames=#{f}")
       c10_fail("Morning did not play") if !c10_selfsw("Morning")
-      c10_shots_on("ch10_road")
       c10_travel([260], "out of the Center")
       log("RESULT scanner arch: seen=#{pfm?(:pc_arch).inspect}")
       # --- the Tailings, the Rootdeep: the Lift Road branch at the lift's foot (0 -> 1), up the Lift: "The Envelope" (-> 2)
       c10_travel([692, 680], "the Lift Road")
+      c10_shots_on("ch10_lift")
       if !c10_travel([690], "up the Lift", redirect: true)
         # the branch by Standing took you off the Lift Road: A (699 Project NULL) brings you back to the lift's foot
         # itself; B (698 the Hollow Sanctuary) leaves you in Wick's cave: back out through the quarry on foot
