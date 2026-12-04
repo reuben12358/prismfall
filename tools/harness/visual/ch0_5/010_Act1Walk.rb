@@ -211,18 +211,19 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
     # :touch (move into it) / :edge (move off the map). Returns true once the action has run (or, with want_map, once
     # the map is want_map). Fails the run when no way is found for 300 tries.
     def w_drive(label, limit = 30000, want_map: nil, &goals_fn)
-      f = 0; nopath = 0; acted = nil; seen = false; map0 = $game_map.map_id; tries = 0; @w_ban = {}
+      f = 0; nopath = 0; acted = nil; seen = false; map0 = $game_map.map_id; tries = 0; @w_ban = {}; @w_reached = false
       dirs = nil; goal = nil
       loop do
         w_frame
         f += 1
         w_fail("#{label}: no result after #{limit} frames") if f > limit
+        @w_reached = true if want_map && want_map.include?($game_map.map_id)   # an event may carry you on at once
         if w_busy?
           seen = true if acted
           dirs = nil if w_story_busy?      # an event / battle / transfer moved things: plan again after it
           next
         end
-        return true if want_map && want_map.include?($game_map.map_id)
+        return true if want_map && (want_map.include?($game_map.map_id) || @w_reached)
         if acted
           if want_map
             next if f - acted < 30
@@ -386,7 +387,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
           g
         end
         w_settle
-        w_fail("hop #{from} -> #{to}: on map #{$game_map.map_id}") if !tos.include?($game_map.map_id)
+        if !tos.include?($game_map.map_id)
+          w_fail("hop #{from} -> #{to}: on map #{$game_map.map_id}") if !@w_reached
+          log("RESULT hop #{from} -> #{to}: reached, and an event there carried the player on to #{$game_map.map_id}")
+        end
       end
     end
 
