@@ -473,7 +473,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
         it.setup(nil, 0)
       end
       w_run(30) { false }
-      order = %w[ch0 ch1 ch1b ch2 ch2b ch3 ch3b ch4 ch4b ch5 ch5b ch5c]
+      order = %w[ch0 ch1 ch1b ch2 ch2b ch3 ch3b ch4 ch4b ch5 ch5a ch5b ch5c]
       start = from.empty? ? 0 : order.index(from)
       order[start..-1].each { |c| send("w_#{c}") }
       log("RESULT ACT I DONE: #{w_state} battles=#{Act1.battles.length} choices=#{Act1.choices.length} " \
@@ -652,6 +652,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       w_wait("Juno's letter") { $game_variables[125] >= 1 }
       w_go(590, 581, 595, 594)
       w_wait("the Four Ways") { $game_variables[125] >= 2 }
+    end
+
+    def w_ch5a
+      w_save("ch5a")
       w_go(593, 582)
       w_do("Scanner", :touch)
       w_wait("the West Gate") { $game_variables[125] >= 3 }
