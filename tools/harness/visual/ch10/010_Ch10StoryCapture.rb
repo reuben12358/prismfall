@@ -438,7 +438,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
       log("RESULT dear uncle rowan: CH10_STEP=#{$game_variables[131]} STORY_CHAPTER=#{$game_variables[102]} map=#{$game_map.map_id} " \
           "quest=#{($PokemonGlobal.pf_quests[:eighteen_roads][:text] rescue nil).inspect} secs=#{(System.uptime - t0).round(1)}")
       c10_fail("the chapter did not close") if $game_variables[131] < 12 || $game_variables[102] != 11
-      c10_settle(600)
+      c10_settle(6000)                                  # on waking, Ch11 opens here ("Walking Papers"): let it finish before saving
       self.auto = false
       c10_chain_save("ch10_end") if from == ""
       stop
