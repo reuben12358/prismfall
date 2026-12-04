@@ -244,4 +244,45 @@ events:
   at: [114, 63]
   post: false
   text: ↓ GOSSAMER HEARTWOOD — Ancient Silkwood Clearing.
+- type: event
+  name: Juno's first speech
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm?(:ch11_speech1)'
+      then:
+      - {script: 'pfm_set(:ch11_speech1)'}
+      - if: '!(pf_flag(:JUNO_ESTRANGED))'
+        then:
+        - {wait: 20}
+        - '\pf[JUNO,happy,,Juno]Juno: Right. You''re the Thane. Be the Thane. Look kingly.'
+        - {script: 'Pokemon.play_cry($player.party[0].species) rescue nil'}
+        - {wait: 20}
+        - '\pf[JUNO,neutral,,Juno]Juno: "Your Majesty. The Greenward bloc proposes that no Plate should be drawn past the point where its land can—"'
+        - 'Juno: Do you think "drawn" sounds rude? It sounds rude.'
+        - 'Juno: "—tapped"? "Milked"?'
+        - {script: 'Pokemon.play_cry($player.party[0].species) rescue nil'}
+        - {wait: 30}
+        - '\pf[JUNO,sad,,Juno]Juno: That''s what the Thane will do as well, isn''t it.'
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 11]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 1]
+    through: true
+  at: [1, 1]
+  story: ch11
 raw: data/raw/700.npy

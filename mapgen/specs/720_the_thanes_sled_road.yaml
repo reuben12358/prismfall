@@ -229,4 +229,26 @@ events:
   at: [72, 49]
   item: BIGPEARL
   hidden: true
+- type: trainer
+  name: Isenmar Harpooner M
+  at: [62, 36]
+  sprite: trainer_ISENMAR_SOLDIER_M
+  dir: down
+  sight: 3
+  trainer: [ISENMAR_SOLDIER_M, Harpooner]
+  intro: Hold on the rib-road, traveller! Only steady hands pass under the Thane's arches into Rimeholt!
+  after: Line's cut. Let it run.
+  field: SNOWY_MOUNTAIN
+  story: ch11
+- type: trainer
+  name: Isenmar Harpooner F
+  at: [95, 34]
+  sprite: trainer_ISENMAR_SOLDIER_F
+  dir: left
+  sight: 3
+  trainer: [ISENMAR_SOLDIER_F, Harpooner]
+  intro: Eight names carved in bone behind you, and the last arch still blank. Let's see if your team endures Isenmar cold!
+  after: The last arch is blank. Don't hurry to fill it.
+  field: SNOWY_MOUNTAIN
+  story: ch11
 raw: data/raw/720.npy

@@ -220,3 +220,150 @@ events:
       var: [CH10_STEP, 3]
   at: [0, 0]
   story: ch10
+- type: event
+  name: Thornguard Sergeant
+  pages:
+  - commands: ['Thornguard Sergeant: Isenmar? Hm. Her Majesty''s compliments, Warden, and the border''s open. For now.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_THORNGUARD, dir: right}
+    cond:
+      var: [STORY_CHAPTER, 11]
+  at: [17, 20]
+  story: ch11
+- type: event
+  name: Kingsgate (leaving) 18
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm?(:ch11_kingsgate)'
+      then:
+      - {script: 'pfm_set(:ch11_kingsgate)'}
+      - {script: 'pfm_face("Thornguard Sergeant", :player)'}
+      - {script: 'pfm_face(:player, "Thornguard Sergeant")'}
+      - 'Thornguard Sergeant: Isenmar? Hm. Her Majesty''s compliments, Warden, and the border''s open. For now.'
+      - 'Thornguard Sergeant: The Thane''s been asking about grazing rights on our side of the Hart''s Run, if he has to "move people".'
+      - 'Thornguard Sergeant: Move what people, I said. He didn''t say.'
+      - if: '!(pf_flag(:JUNO_ESTRANGED))'
+        then:
+        - {wait: 20}
+        - '\pf[JUNO,neutral,,Juno]Juno: Move people.'
+        - '\pf[JUNO,neutral,question,Juno]Juno: Why would you need to move people?'
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 11]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 1]
+    through: true
+  at: [18, 21]
+  story: ch11
+- type: event
+  name: Kingsgate (leaving) 19
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm?(:ch11_kingsgate)'
+      then:
+      - {script: 'pfm_set(:ch11_kingsgate)'}
+      - {script: 'pfm_face("Thornguard Sergeant", :player)'}
+      - {script: 'pfm_face(:player, "Thornguard Sergeant")'}
+      - 'Thornguard Sergeant: Isenmar? Hm. Her Majesty''s compliments, Warden, and the border''s open. For now.'
+      - 'Thornguard Sergeant: The Thane''s been asking about grazing rights on our side of the Hart''s Run, if he has to "move people".'
+      - 'Thornguard Sergeant: Move what people, I said. He didn''t say.'
+      - if: '!(pf_flag(:JUNO_ESTRANGED))'
+        then:
+        - {wait: 20}
+        - '\pf[JUNO,neutral,,Juno]Juno: Move people.'
+        - '\pf[JUNO,neutral,question,Juno]Juno: Why would you need to move people?'
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 11]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 1]
+    through: true
+  at: [19, 21]
+  story: ch11
+- type: event
+  name: Kingsgate (leaving) 20
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm?(:ch11_kingsgate)'
+      then:
+      - {script: 'pfm_set(:ch11_kingsgate)'}
+      - {script: 'pfm_face("Thornguard Sergeant", :player)'}
+      - {script: 'pfm_face(:player, "Thornguard Sergeant")'}
+      - 'Thornguard Sergeant: Isenmar? Hm. Her Majesty''s compliments, Warden, and the border''s open. For now.'
+      - 'Thornguard Sergeant: The Thane''s been asking about grazing rights on our side of the Hart''s Run, if he has to "move people".'
+      - 'Thornguard Sergeant: Move what people, I said. He didn''t say.'
+      - if: '!(pf_flag(:JUNO_ESTRANGED))'
+        then:
+        - {wait: 20}
+        - '\pf[JUNO,neutral,,Juno]Juno: Move people.'
+        - '\pf[JUNO,neutral,question,Juno]Juno: Why would you need to move people?'
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 11]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 1]
+    through: true
+  at: [20, 21]
+  story: ch11
+- type: event
+  name: Kingsgate (leaving) 21
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm?(:ch11_kingsgate)'
+      then:
+      - {script: 'pfm_set(:ch11_kingsgate)'}
+      - {script: 'pfm_face("Thornguard Sergeant", :player)'}
+      - {script: 'pfm_face(:player, "Thornguard Sergeant")'}
+      - 'Thornguard Sergeant: Isenmar? Hm. Her Majesty''s compliments, Warden, and the border''s open. For now.'
+      - 'Thornguard Sergeant: The Thane''s been asking about grazing rights on our side of the Hart''s Run, if he has to "move people".'
+      - 'Thornguard Sergeant: Move what people, I said. He didn''t say.'
+      - if: '!(pf_flag(:JUNO_ESTRANGED))'
+        then:
+        - {wait: 20}
+        - '\pf[JUNO,neutral,,Juno]Juno: Move people.'
+        - '\pf[JUNO,neutral,question,Juno]Juno: Why would you need to move people?'
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 11]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 1]
+    through: true
+  at: [21, 21]
+  story: ch11

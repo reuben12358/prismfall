@@ -307,4 +307,41 @@ events:
   at: [21, 124]
   post: false
   text: ↓ SAWYER'S CROSS (The Icecutters' Haul) — Timber-haul road south.
+- type: event
+  name: The first snow
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm?(:ch11_first_snow)'
+      then:
+      - {script: 'pfm_set(:ch11_first_snow)'}
+      - if: '!(pf_flag(:JUNO_ESTRANGED))'
+        then:
+        - {script: 'pfm_tone(-10, -6, 10, 20, 40)'}
+        - {wait: 30}
+        - '\pf[JUNO,happy,,Juno]Juno: Oh. Oh, it''s— I''ve never— Verdance doesn''t—'
+        - 'Juno: It''s COLD. Why didn''t anyone tell me it was this cold?'
+        - 'Juno: You told me. You told me twice. I know.'
+        - {script: 'pfm_tone(0, 0, 0, 0, 40)'}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 11]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 1]
+    through: true
+  at: [1, 1]
+  story: ch11
 raw: data/raw/701.npy

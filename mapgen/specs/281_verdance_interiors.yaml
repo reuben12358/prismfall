@@ -2263,6 +2263,80 @@ events:
     through: true
   at: [13, 16]
   story: ch10
+- type: event
+  name: Walking Papers
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {wait: 20}
+    - if: pf_flag(:JUNO_ESTRANGED)
+      then: ['"Gone ahead to Rimeholt by the mail-sled. Don''t wait for me. — J."', 'Nurse: She asked me if you''d slept well. Then she said not to tell you she asked.']
+      else:
+      - move:
+          who: Juno (Walking Papers)
+          route:
+          - graphic: [JUNO, 0, 4, 0]
+          - {opacity: 255}
+          wait: true
+      - '\pf[JUNO,panic,,Juno (Walking Papers)]Juno: "—the Greenward bloc believes that sustainable Imprint stewardship is—"'
+      - 'Juno: no. "—believes in—" no.'
+      - {script: 'pfm_face("Juno (Walking Papers)", :player)'}
+      - anim: [Juno (Walking Papers), 3]
+      - 'Juno: Hi. Morning. Hi.'
+      - '\pf[JUNO,neutral,,Juno (Walking Papers)]Juno: I''m going north.'
+      - 'Juno: The northern Wardens haven''t answered a single letter, so I''m going to stand in their halls till they do.'
+      - 'Juno: Anja Sorrel first. Rimeholt.'
+      - 'Juno: She signed the heat contract. Her whole city runs on Meridian.'
+      - '\pf[JUNO,sad,,Juno (Walking Papers)]Juno: If the Greenward can''t talk to her, it can''t talk to anybody.'
+      - '\pf[JUNO,happy,,Juno (Walking Papers)]Juno: And your tenth badge is up there. So. Same road.'
+      - 'Juno: If you want. You don''t have to.'
+      - move:
+          who: Juno (Walking Papers)
+          route: [turn_down]
+          wait: true
+      - {wait: 20}
+      - {script: 'pfm_juno_join(:hart_road, "Juno (Walking Papers)")'}
+    - {script: "$PokemonGlobal.pf_quests.delete(:ch6_eighteen_roads) rescue nil\nif !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"North up the Hart Road to Rimeholt,\
+        \ Isenmar's capital on the frozen lake.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"North up the Hart Road to Rimeholt, Isenmar's capital on\
+        \ the frozen lake.\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — North up the Hart Road to Rimeholt, Isenmar's\
+        \ capital on the frozen lake.\"))\nend"}
+    - selfswitch: [A, true]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 11]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 1]
+    through: true
+  at: [1, 1]
+  story: ch11
+- type: event
+  name: Juno (Walking Papers)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 1]
+    through: true
+  at: [14, 15]
+  story: ch11
 take_events:
 - template: pokecenter
   name: Nurse

@@ -1,32 +1,40 @@
 #===============================================================================
-# Ch11 "The Thaw" in the real engine, dev tool (mapgen/layouts/story_ch11.py on Gemini's Rimeholt and Whalebone Keep,
-# plugins/Prismfall Trials/122_Quests_Rimeholt.rb). Walks CH11_STEP (V132) on the BUILT maps:
-#   [by hand: 704/705 Frostfang is not built: :war_warning = :warn_both, CH11_STEP 1; Juno follows (:hart_road)]
-#   303 the Icewall Gate arrival (-> 2) -> north into 300: the drill and "Toes" (-> 3; Juno stops following)
-#   -> 301 the Circular (Marisol, Rook, Valen's reply) -> 306 Eirik in the Mead Hall (touch, once)
-#   -> Gym 10 WALKED: 310 / 311 / 312 on the proof's routes (mapgen/puzzles/lakehall.py concrete_route: slides over
-#   the cracks, the pushes), 313 Anja (-> 4, the Sounding Badge, TM13)
-#   -> 301 the guest bench: "Red and Climbing" -> 300 Tage's console -> 309 the ice goes (S128, V107 1) -> 300
-#   "Securing the Lattice" and "It's Proof" (-> 5) -> 309 "The Lake Breathes" and the sprint -> 300 tower four,
-#   Kyogre (-> 6) -> 314 dawn -> 307 the court (-> 7) -> 300 the Super Rod and Eleven Years at One Hole (Old
-#   Torstein: offer, then the catch) -> 300 the third day (Juno at the column; -> 8, WAR_STATE 2).
-# Battles are auto-won; CH11_CHOICES picks the prompts in order (the bench, It's Proof, the Lake Breathes, the three
-# rescues, the court, Torstein), default 0,1,1,0,1,0,1,0.
-# CH11_SHOTS=1 records the key beats every 90th frame into $RUN/frames/ch11_* (~140 MB, about 180 frames; the GIF is
-# docs/cutscene_previews/ch11_key_events.gif); delete $RUN/frames/ch11_* and $RUN/captures_keep/ch11_* after.
-# Under the slot's lock (slot A: RUN=/home/claude/run_intro DISPLAY_NUM=178; slot B: run_intro_b, 179):
-#   cp maps_out/Data/Map30[0-9].rxdata maps_out/Data/Map31[0-8].rxdata maps_out/Data/system_prismfall.txt $RUN/game/Data/
-#   RUN=... DISPLAY_NUM=... CH11_SHOTS=1 RUN_TIMEOUT=2400 bash tools/harness/visual/intro/run_intro.sh \
-#     --capture $PWD/tools/harness/visual/ch11/010_Ch11StoryCapture.rb --plan rimeholt11
-# Last run 2026-12-02 (slot B, about 8 minutes): every RESULT green, CH11_STEP 1 -> 8, Gym 10 walked with 0 falls.
+# Ch11 "The Thaw" in the real engine, dev tool (mapgen/layouts/story_ch11.py on Gemini's Hart Road, Frostfang, Rimeholt
+# and Whalebone Keep; plugins/Prismfall Trials/122_Quests_Rimeholt.rb).
+#   ONE continuous walk from Chapter 10's end (/home/claude/prismfall_chain/ch10_end.rxdata, the real save ch10/010's
+#   walk wrote). No step or flag is set by hand and nothing is teleported: every map change is a real exit walked onto,
+#   or a scene's own transfer.
+#   281 "Walking Papers" (Juno joins) -> 280 -> 284 the sergeant at the gate -> 693 -> 682 -> 700 (speech one) -> 701
+#   (the first snow) -> 704 -> 705 "Those Aren't Caravans" + :war_warning (0 -> 1) -> 712 -> 303 the arrival (-> 2) ->
+#   300 the drill and "Toes" (-> 3) -> 301 the Circular -> 306 Eirik -> Gym 10 WALKED (310 / 311 / 312 on the proof's
+#   routes) -> 313 Anja (-> 4) -> 301 "Red and Climbing" -> the Thaw night on 300 / 309 (-> 5, Kyogre -> 6) -> 314 dawn ->
+#   307 the court (-> 7) -> 300 the Super Rod, Eleven Years at One Hole, the third day (-> 8, WAR_STATE 2) -> saves
+#   /home/claude/prismfall_chain/ch11_at8.rxdata. 8 -> 10 (the column south, the Ebbmouth Strike, Anchorhold's close) is
+#   not staged yet (TODO_QUOTA), so no ch11_end is written.
+# Battles are auto-won by the harness. Choices: the war warning by label (CH11_WAR, default 2 = :warn_both), the rest
+# in order from CH11_CHOICES (the bench, It's Proof, the Lake Breathes, the three rescues, the court, Torstein; default
+# 0,1,1,0,1,0,1,0). CH11_SHOTS=1 records key beats (every CH11_EVERY-th frame, >= 30). CH11_FROM=rimeholt re-tests
+# from this walk's own save at the Icewall Gate.
+#   RUN_TIMEOUT=5400 bash tools/harness/visual/intro/run_intro.sh --capture $PWD/tools/harness/visual/ch11/010_Ch11StoryCapture.rb --plan rimeholt11
 #===============================================================================
 if ENV["DEMO_PLAN"].to_s.start_with?("rimeholt11")
   module Ch11Cap
     @choices = (ENV["CH11_CHOICES"] || "0,1,1,0,1,0,1,0").split(",").map(&:to_i)
     @battles = []
-    class << self; attr_accessor :choices, :battles; end
+    @gym = false
+    @travel = false
+    @visited = []
+    class << self; attr_accessor :choices, :battles, :gym, :travel, :visited; end
+    # choices by their first option's label: the index to pick
+    PICKS = {
+      "Tell Bryn to send it again, to the Thane's own hand." => (ENV["CH11_WAR"] || "2").to_i
+    }
+    CHAIN_DIR = "/home/claude/prismfall_chain"
   end
   class << DemoRun
+    alias c11_log0 log unless method_defined?(:c11_log0)
+    def log(msg); c11_log0((@rec && msg.to_s.start_with?("RESULT")) ? "#{msg} shot=#{@shots}" : msg); end
+
     def c11_run(limit, min = 30)
       f = 0
       loop do
@@ -39,100 +47,263 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rimeholt11")
       return f
     end
 
-    def c11_busy?
-      return $game_system.map_interpreter.running? || $game_temp.player_transferring || $game_player.moving? ||
-             ($PokemonGlobal && $PokemonGlobal.ice_sliding) ||
-             $game_player.move_route_forcing || $game_temp.message_window_showing || $game_temp.in_battle ||
-             $game_map.events.values.any?(&:starting)
-    end
     def c11_idle?; return !c11_busy?; end
 
     def c11_fail(msg)
-      log("FAIL #{msg}")
+      log("FAIL #{msg} (#{c11_state})")
       self.auto = false
       stop
       log("done")
-      exit
+      exit!(1)                                       # a plain exit is caught and the engine waits out its timeout
     end
 
-    def c11_goto(map, x, y, dir)
-      $game_temp.player_new_map_id = map; $game_temp.player_new_x = x; $game_temp.player_new_y = y
-      $game_temp.player_new_direction = dir; $game_temp.player_transferring = true
-      c11_run(300, 5) { $game_map.map_id == map && !$game_temp.player_transferring }
+    def c11_state
+      "CH11_STEP=#{$game_variables[132]} STORY_CHAPTER=#{$game_variables[102]} map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y}"
     end
 
-    C11_DIRS = { 2 => [0, 1], 4 => [-1, 0], 6 => [1, 0], 8 => [0, -1] }
+    def c11_busy?
+      return $game_system.map_interpreter.running? || $game_temp.player_transferring || $game_player.moving? ||
+             $game_player.move_route_forcing || $game_temp.message_window_showing || $game_temp.in_battle ||
+             $game_map.events.values.any?(&:starting)
+    end
 
-    def c11_route(tx, ty)
+    def c11_settle(limit = 3000); c11_run(limit, 20) { c11_idle? }; end
+
+    C9_DIRS = { 2 => [0, 1], 4 => [-1, 0], 6 => [1, 0], 8 => [0, -1] }
+
+    def c11_blocked
       blocked = {}
       $game_map.events.each_value do |e|
-        next if e.through || (e.x == tx && e.y == ty)
-        blocked[[e.x, e.y]] = true if e.character_name.to_s != "" || e.tile_id > 0 || e.trigger == 1
+        next if e.through
+        blocked[[e.x, e.y]] = true if e.character_name.to_s != "" || e.tile_id > 0
+      end
+      return blocked
+    end
+
+    # the PLAYER's passability (bridges over water only from a bridge), not the generic event one
+    def c11_can_step?(x, y, d)
+      return $game_player.can_move_from_coordinate?(x, y, d) if $game_player.respond_to?(:can_move_from_coordinate?)
+      return $game_player.passable?(x, y, d)
+    end
+
+    # the player's steps (directions) to a tile next to one of `targets` ([[x, y], ...]) and the last facing; or to
+    # the tile itself with exact: true. nil = no way.
+    def c11_plan(targets, exact = false)
+      blocked = c11_blocked
+      goal = {}
+      targets.each do |tx, ty|
+        if exact
+          goal[[tx, ty]] = nil
+        else
+          C9_DIRS.each { |d, (dx, dy)| goal[[tx - dx, ty - dy]] ||= d }
+        end
+        blocked.delete([tx, ty])
       end
       start = [$game_player.x, $game_player.y]
-      near = ->(c) { (c[0] - tx).abs + (c[1] - ty).abs == 1 }
-      return 0 if near.call(start)
-      first = { start => nil }
+      return [[], goal[start]] if goal.key?(start)
+      prev = { start => nil }
       q = [start]
       until q.empty?
         c = q.shift
-        C11_DIRS.each do |d, (dx, dy)|
+        C9_DIRS.each do |d, (dx, dy)|
           n = [c[0] + dx, c[1] + dy]
-          next if first.key?(n) || blocked[n] || !$game_player.passable?(c[0], c[1], d)
-          first[n] = first[c] || d
-          return first[n] if near.call(n)
+          next if prev.key?(n) || !$game_map.valid?(n[0], n[1]) || blocked[n]
+          next if !c11_can_step?(c[0], c[1], d)
+          prev[n] = [c, d]
+          if goal.key?(n)
+            dirs = []
+            k = n
+            while prev[k]
+              k, dd = prev[k]
+              dirs.unshift(dd)
+            end
+            return [dirs, goal[n]]
+          end
           q << n
         end
       end
       return nil
     end
 
-    # walk next to (tx, ty) and use it (:use) or step onto it (:touch); waits for whatever it starts to finish
+    # walk next to (tx, ty) and use it (:use), face it (:face) or step onto it (:touch); waits for what it starts
     def c11_walk(tx, ty, how = :use, limit = 6000)
+      return c11_go([[tx, ty]], how, limit)
+    end
+
+    def c11_go(targets, how = :use, limit = 6000, exact: false)
       map0 = $game_map.map_id
-      f = 0; stuck = 0; acting = false; seen = false
+      f = 0; replans = 0
       loop do
-        Graphics.update; Input.update
-        $scene.update
-        f += 1
+        f += c11_run(600, 1) { c11_idle? }
         return [false, f] if f > limit
-        busy = c11_busy?
-        seen = true if busy && acting
-        next if busy
-        if acting
-          next if !seen && $game_map.map_id == map0 && f < limit
-          return [seen || $game_map.map_id != map0, f]       # false: nothing started
-        end
-        d = c11_route(tx, ty)
-        if d.nil?
-          stuck += 1
-          return [false, f] if stuck > 90
+        return [true, f] if $game_map.map_id != map0
+        plan = c11_plan(targets, exact)
+        if plan.nil?
+          replans += 1
+          return [false, f] if replans > 20
+          f += c11_run(30, 30) { true }
           next
         end
-        stuck = 0
-        if d == 0
-          dx, dy = tx - $game_player.x, ty - $game_player.y
-          dir = (dx > 0) ? 6 : (dx < 0) ? 4 : (dy > 0) ? 2 : 8
-          acting = true
-          if how == :touch then $game_player.move_generic(dir) else $game_player.turn_generic(dir); $game_player.instance_variable_set(:@c11_use, true) end
+        dirs, face = plan
+        moved_all = true
+        dirs.each do |d|
+          x0, y0 = $game_player.x, $game_player.y
+          $game_player.move_generic(d)
+          f += c11_run(600, 1) { c11_idle? }
+          return [true, f] if $game_map.map_id != map0
+          if $game_player.x == x0 && $game_player.y == y0
+            moved_all = false
+            break
+          end
+        end
+        if !moved_all
+          replans += 1
+          return [false, f] if replans > 20
           next
         end
-        $game_player.move_generic(d)
+        return [true, f] if exact || face.nil?
+        case how
+        when :touch
+          $game_player.move_generic(face)
+        when :face
+          $game_player.turn_generic(face)
+        else
+          $game_player.turn_generic(face)
+          c11_run(6, 6) { true }
+          $game_player.instance_variable_set(:@c11_use, true)
+        end
+        f += c11_run(60, 8) { c11_busy? }
+        f += c11_run(limit, 1) { c11_idle? }
+        return [true, f]
       end
     end
 
+    # every event on this map whose live page moves the player to `target` (Transfer Player or a scripted transfer)
+    def c11_warps_to(target)
+      $game_map.events.values.select do |e|
+        list = e.list rescue nil
+        next false if !list
+        list.any? do |c|
+          (c.code == 201 && c.parameters[0] == 0 && c.parameters[1] == target) ||
+            ([355, 655].include?(c.code) && c.parameters[0].to_s =~ /player_new_map_id\s*=\s*#{target}\b/)
+        end
+      end
+    end
 
-    # Gym 10 on the proof's routes (python3 -I -c "from puzzles import lakehall; print(lakehall.concrete_route(N))" in mapgen)
-    G10_ROUTES = {
-      310 => [[10, 11, "U"], [10, 7, "R"], [13, 7, "U"], [13, 6, "L"], [11, 6, "U"]],
-      311 => [[14, 17, "U"], [14, 12, "R"], [19, 12, "U"], [19, 10, "L"], [17, 10, "U"], [17, 8, "L"], [10, 8, "D"], [10, 13, "L"],
-              [9, 13, "D"], [9, 16, "R"], [11, 16, "U"], [11, 10, "L"], [9, 10, "D"], [9, 11, "R"], [13, 11, "U"], [13, 10, "R"], [14, 10, "U"]],
-      312 => [[14, 17, "U"], [14, 10, "L"], [9, 10, "U"], [9, 9, "R"], [12, 9, "D"], [12, 11, "[R]"], [12, 11, "L"], [9, 11, "D"],
-              [9, 16, "R"], [19, 16, "U"], [19, 12, "[U]"], [19, 12, "U"], [19, 9, "L"], [17, 9, "U"], [17, 8, "R"], [18, 8, "U"]]
-    }
-    C11_KEY = { "U" => 8, "D" => 2, "L" => 4, "R" => 6 }
+    # walk the real exits map by map: no teleport
+    def c11_travel(maps, label = nil)
+      maps.each do |m|
+        next if $game_map.map_id == m
+        from = $game_map.map_id
+        ws = c11_warps_to(m)
+        c11_fail("#{label || 'travel'}: no exit from #{from} to #{m}") if ws.empty?
+        Ch11Cap.travel = true
+        Ch11Cap.visited = []
+        ok, f = c11_go(ws.map { |e| [e.x, e.y] }, :touch, 40000)
+        Ch11Cap.travel = false
+        c11_run(900, 5) { Ch11Cap.visited.include?(m) && !$game_temp.player_transferring }
+        log("RESULT walk #{from} -> #{m}: ok=#{ok} #{c11_state} via=#{Ch11Cap.visited.inspect} battles=#{Ch11Cap.battles.length} frames=#{f}")
+        c11_fail("#{label || 'travel'}: stuck on #{from}, not on #{m}") if !Ch11Cap.visited.include?(m)
+        break if $game_map.map_id != m             # a scene there moved you on (the cage): the rest of the list is moot
+        c11_settle(20000)
+      end
+    end
 
-    # walk to (tx, ty) over floor only (never onto ice)
+    # replay a solver route (puzzles/pit.py) step by step, exactly as the proof walked it
+    C9_KEY = { "U" => 8, "D" => 2, "L" => 4, "R" => 6 }
+    def c11_replay(label, route)
+      c11_fail("no route for #{label}") if route.to_s.empty?
+      route.each_char.with_index do |ch, i|
+        c11_run(600, 1) { c11_idle? }
+        $PokemonMap.strengthUsed = true if $PokemonMap          # Strength is out (the boulders' own check)
+        d = C9_KEY[ch.upcase]
+        if ch == ch.upcase
+          x0, y0 = $game_player.x, $game_player.y
+          $game_player.move_generic(d)
+          c11_run(600, 1) { c11_idle? }
+          moved = ($game_player.x != x0 || $game_player.y != y0)
+          log("RESULT #{label} step #{i} #{ch}: did not move at #{x0},#{y0}") if !moved
+        else
+          $game_player.turn_generic(d)
+          c11_run(10, 2) { true }
+          $game_player.instance_variable_set(:@c11_use, true)
+          c11_run(900, 50) { c11_idle? }
+        end
+      end
+      c11_run(600, 1) { c11_idle? }
+      log("RESULT #{label}: route #{route.length} done at #{$game_player.x},#{$game_player.y} map=#{$game_map.map_id} " \
+          "S340-344=#{(340..344).map { |s| $game_switches[s] ? 1 : 0 }.join} rounds=#{$game_variables[340]} pushes=#{$game_variables[341]}")
+    end
+
+    def c11_ev(name); return $game_map.events.values.find { |e| e.name == name }; end
+
+    # a room's trainers first (they walk up to you when they see you, which the step-level proof doesn't model: it keeps
+    # them on their marks), then out of the room's own door and back in: partners and boulders on their marks again
+    def c11_trainers(mid, back_to, ax, ay)
+      $game_map.events.values.select { |e| e.name =~ /\ATrainer\(/ }.each do |e|
+        next if $game_self_switches[[mid, e.id, "A"]]
+        ok, f = c11_walk(e.x, e.y, :use)
+        log("RESULT #{mid} trainer at #{e.x},#{e.y}: ok=#{ok} battles=#{Ch11Cap.battles.length}")
+      end
+      c11_travel([back_to, mid], "#{mid} out and back in")
+      ok, f = c11_go([[ax, ay]], :touch, 3000, exact: true)
+      c11_settle(200)
+      log("RESULT #{mid} back in at #{$game_player.x},#{$game_player.y} (route start #{ax},#{ay})")
+      c11_fail("#{mid}: not at the route's start") if [$game_player.x, $game_player.y] != [ax, ay]
+    end
+    def c11_at(*names); return names.map { |n| e = c11_ev(n); "#{n}:#{e&.x},#{e&.y}#{(e && e.character_name.to_s == '') ? '(hidden)' : ''}" }.join(" "); end
+
+    def c11_names
+      File.foreach("Data/system_prismfall.txt") do |l|
+        next if l.start_with?("#")
+        kind, id, name = l.chomp.split("\t", 3)
+        next if !name
+        list = (kind == "S") ? $data_system.switches : $data_system.variables
+        list[id.to_i] = name if list[id.to_i].to_s.empty?
+      end
+    rescue StandardError => e
+      log("names: #{e.message}")
+    end
+
+    def c11_shots_on(name)
+      return if ENV["CH11_SHOTS"] != "1"
+      self.every = [(ENV["CH11_EVERY"] || 30).to_i, 30].max
+      record(name)
+    end
+
+    def c11_chain_save(name)
+      Dir.mkdir(Ch11Cap::CHAIN_DIR) if !Dir.exist?(Ch11Cap::CHAIN_DIR)
+      Game.save("#{Ch11Cap::CHAIN_DIR}/#{name}.rxdata", safe: true)
+      log("RESULT chain saved #{Ch11Cap::CHAIN_DIR}/#{name}.rxdata: #{c11_state}")
+    end
+
+    def c11_chain_load(name)
+      path = "#{Ch11Cap::CHAIN_DIR}/#{name}.rxdata"
+      return false if !File.exist?(path)
+      SaveData.mark_values_as_unloaded                 # Game.start_new marked them loaded: load_all_values would skip them
+      Game.load(SaveData.read_from_file(path))
+      c11_names
+      $scene.disposeSpritesets rescue nil
+      $scene.createSpritesets
+      $game_map.need_refresh = true
+      log("RESULT start: loaded #{path}: CH10_STEP=#{$game_variables[131]} badges=#{$player.badge_count} " \
+          "party=#{$player.party.map { |pk| "#{pk.species}#{pk.level}" }.join(',')} #{c11_state}")
+      return true
+    end
+
+    def c11_step; return $game_variables[132]; end
+    def c11_shot(name); c11_shots_on(name); end
+    def c11_selfsw(name, ch = "A", mid = nil)
+      ev = c11_ev(name)
+      return nil if !ev
+      return $game_self_switches[[mid || $game_map.map_id, ev.id, ch]]
+    end
+    def c11_wait_step(n, label, limit = 12000)
+      f = c11_run(limit) { c11_step >= n && c11_idle? }
+      log("RESULT #{label}: #{c11_state} juno=#{(pfm_juno? rescue nil).inspect} frames=#{f}")
+      c11_fail("#{label} did not reach #{n}") if c11_step < n
+    end
+
     def c11_floor_to(tx, ty, limit = 3000)
       f = 0
       loop do
@@ -179,149 +350,126 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rimeholt11")
           "S350-352=#{(350..352).map { |n| $game_switches[n] ? 1 : 0 }.join}")
     end
 
-    def c11_ev(name); return $game_map.events.values.find { |e| e.name == name }; end
-    def c11_selfsw(name, ch = "A", mid = nil)
-      mid ||= $game_map.map_id
-      ev = (mid == $game_map.map_id) ? c11_ev(name) : nil
-      return nil if !ev
-      return $game_self_switches[[mid, ev.id, ch]]
-    end
 
-    def c11_names
-      File.foreach("Data/system_prismfall.txt") do |l|
-        next if l.start_with?("#")
-        kind, id, name = l.chomp.split("\t", 3)
-        next if !name
-        list = (kind == "S") ? $data_system.switches : $data_system.variables
-        list[id.to_i] = name if list[id.to_i].to_s.empty?
-      end
-    rescue StandardError => e
-      log("names: #{e.message}")
-    end
-
-    def c11_shot(name); record(name) if ENV["CH11_SHOTS"] == "1"; end
-    def c11_step; return $game_variables[132]; end
     def c11_trial(id)
       tr = Prismfall::Trials
       "#{id} state=#{tr.state(id).inspect} step=#{(tr.active?(id) ? tr.step(id) : nil).inspect}"
     end
 
+
     def run
       self.started = true
       File.write("#{DemoRun::ROOT}/demo.log", "") rescue Dir.mkdir(DemoRun::ROOT)
-      log("rimeholt11 capture boot ok; choices #{Ch11Cap.choices.inspect}")
+      log("ch11 story capture boot ok; choices #{Ch11Cap.choices.inspect}")
       Graphics.transition(0)
       PrismfallMaps.define_singleton_method(:apply_start_position) { false } if defined?(PrismfallMaps)
       Game.start_new
       c11_names
-      pbChangePlayer(1)
-      $player.name = "Wren"
-      $PokemonSystem.textspeed = 3
-      $PokemonSystem.givenicknames = 1                    # a gift's nickname prompt would open the text-entry screen
-      $PokemonSystem.battlescene = 1
-      $player.party = [DemoRun.mon(:SWAMPERT, 52, [:SURF, :EARTHQUAKE, :ICEBEAM, :PROTECT]),
-                       DemoRun.mon(:GARDEVOIR, 52, [:PSYCHIC, :MOONBLAST, :THUNDERBOLT, :PROTECT])]
-      9.times { |i| $player.badges[i] = true }
-      { :ch8_caldera => :shutdown, :pro_fellowship => :accept }.each { |k, v| Prismfall::Choices.make(k, v, false) }
-      # by hand: Frostfang (704/705) is not built
-      Prismfall::Choices.make(:war_warning, :warn_both, false)
-      $game_variables[101] = 3; $game_variables[102] = 11; $game_variables[122] = 1; $game_variables[132] = 1
-      $game_map.setup(303)
-      $game_player.moveto(17, 21); $game_player.turn_up
-      pfm_juno_join(:hart_road)
-      $scene.disposeSpritesets rescue nil
-      $scene.createSpritesets
-      $game_map.need_refresh = true
-      self.every = 90
+      self.every = 30
       self.auto = true
-      log("RESULT by hand (704/705): war_warning=#{pf_choice(:war_warning).inspect} CH11_STEP=1 juno=#{pfm_juno?.inspect}")
-      # --- 303 arrival ------------------------------------------------------------------------------------------
-      f = c11_run(4000) { c11_step >= 2 && c11_idle? }
-      log("RESULT arrival: CH11_STEP=#{c11_step} quest=#{($PokemonGlobal.pf_quests[:ch11_eighteen_roads] rescue nil).inspect} frames=#{f}")
-      c11_fail("the Icewall arrival did not reach 2") if c11_step < 2
-      # --- 300 the drill and Toes -------------------------------------------------------------------------------
-      c11_shot("ch11_toes")
-      ok, f = c11_walk(17, 6, :touch)
-      c11_run(300, 5) { $game_map.map_id == 300 }
-      f = c11_run(9000) { c11_step >= 3 && c11_idle? }
+      t0 = System.uptime
+      from = ENV["CH11_FROM"].to_s
+      save = (from == "") ? "ch10_end" : "ch11_mid_#{from}"
+      c11_fail("no save #{save} in #{Ch11Cap::CHAIN_DIR}") if !c11_chain_load(save)
+      $PokemonSystem.textspeed = 2
+      $PokemonSystem.battlescene = 1
+      log("RESULT CH11_FROM=#{from}: a re-test from this walk's own mid-chapter save, not the verifying run") if from != ""
+      if from == ""
+      # --- 281 "Walking Papers" (Juno joins); out through the Kingsgate (the sergeant), the Briarway, the Royal Chase
+      f = c11_run(4000) { c11_selfsw("Walking Papers") && c11_idle? }
+      log("RESULT walking papers: selfA=#{c11_selfsw('Walking Papers').inspect} juno=#{(pfm_juno? rescue nil).inspect} " \
+          "quest=#{($PokemonGlobal.pf_quests[:eighteen_roads][:text] rescue nil).inspect} frames=#{f}")
+      c11_fail("Walking Papers did not play") if !c11_selfsw("Walking Papers")
+      c11_shot("ch11_road")
+      c11_travel([280, 284, 693], "out through the Kingsgate")
+      log("RESULT the sergeant: seen=#{pfm?(:ch11_kingsgate).inspect}")
+      # --- the Hart Road: 682 -> 700 (speech one) -> 701 (the first snow) -> 704 -> 705 "Those Aren't Caravans" (0 -> 1)
+      c11_travel([682, 700, 701, 704, 705], "the Hart Road")
       stop
-      j = c11_ev("Juno Hale")
-      log("RESULT toes: CH11_STEP=#{c11_step} map=#{$game_map.map_id} juno_following=#{pfm_juno?.inspect} juno_event=#{j&.x},#{j&.y} " \
-          "shown=#{j && j.character_name.to_s != ''} frames=#{f}")
-      c11_fail("Toes did not reach 3") if c11_step < 3
+      c11_wait_step(1, "those aren't caravans", 9000)
+      log("RESULT war_warning=#{pf_choice(:war_warning).inspect} speech1=#{pfm?(:ch11_speech1).inspect} snow=#{pfm?(:ch11_first_snow).inspect}")
+      # --- 712 the Whalebone Road -> 303 the Icewall Gate arrival (-> 2)
+      c11_travel([712, 303], "the Whalebone Road")
+      c11_wait_step(2, "the icewall arrival", 4000)
+      c11_chain_save("ch11_mid_rimeholt")
+      end
+      # --- 300 the drill and Toes (-> 3)
+      c11_shot("ch11_toes")
+      c11_travel([300], "into the harbour")
+      c11_wait_step(3, "toes", 9000)
+      stop
       ok, f = c11_walk(28, 26, :use); log("RESULT Tage (day): ok=#{ok}")
-      # --- 301 the Circular, 306 Eirik --------------------------------------------------------------------------
-      c11_goto(301, 12, 15, 8)
+      # --- 301 the Circular, 306 Eirik
+      c11_travel([301], "to the Center")
       ok, f = c11_walk(18, 12, :use)
       log("RESULT Circular: ok=#{ok} clerk_selfA=#{c11_selfsw('Gale Post Clerk').inspect}")
-      c11_goto(306, 15, 18, 8)
+      c11_travel([300, 305, 306], "to the Mead Hall")
       ok, f = c11_walk(13, 9, :touch)                     # a touch event: v21.1's USE only starts triggers 0 and 2
       log("RESULT Eirik (Mead Hall): ok=#{ok} selfA=#{c11_selfsw('Thane Eirik (Mead Hall)').inspect}")
-      # --- Gym 10, walked ------------------------------------------------------------------------------------------
-      c11_goto(310, 10, 15, 8)
+      # --- Gym 10, walked (310 / 311 / 312 on the proof's routes), Anja (-> 4)
+      c11_travel([305, 300, 310], "to the Lake Hall")
       c11_shot("ch11_gym10")
       c11_ice(310)
-      ok, f = c11_walk(11, 4, :touch); c11_run(300, 5) { $game_map.map_id == 311 && c11_idle? }
+      c11_travel([311], "310 -> 311")
       c11_ice(311)
-      ok, f = c11_walk(14, 4, :touch); c11_run(300, 5) { $game_map.map_id == 312 && c11_idle? }
+      c11_travel([312], "311 -> 312")
       c11_ice(312)
       stop
-      ok, f = c11_walk(18, 4, :touch); c11_run(300, 5) { $game_map.map_id == 313 && c11_idle? }
-      log("RESULT into the arena: map=#{$game_map.map_id}")
+      c11_travel([313], "into the arena")
       c11_shot("ch11_anja")
       ok, f = c11_walk(10, 5, :use, 9000)
       stop
-      log("RESULT Anja: ok=#{ok} CH11_STEP=#{c11_step} badge10=#{$player.badges[9].inspect} TM13=#{$bag.quantity(:TM13)} battles=#{Ch11Cap.battles.inspect}")
+      log("RESULT Anja: ok=#{ok} CH11_STEP=#{c11_step} badge10=#{$player.badges[9].inspect} TM13=#{$bag.quantity(:TM13)} battles=#{Ch11Cap.battles.last(1).inspect}")
       c11_fail("Gym 10 did not reach 4") if c11_step < 4 || !$player.badges[9]
       # --- the Thaw night: 301 bench -> 300 console -> 309 -> 300 lattice/proof -> 309 breathes/sprint -> 300 Kyogre -> 314
-      c11_goto(301, 12, 15, 8)
+      c11_travel([310, 300, 301], "back to the Center")
       c11_shot("ch11_thaw")
       ok, f = c11_walk(3, 11, :use, 30000)
       f = c11_run(40000, 60) { c11_step >= 6 && $game_map.map_id == 314 && c11_idle? }
       log("RESULT the Thaw night: CH11_STEP=#{c11_step} map=#{$game_map.map_id} S128=#{$game_switches[128]} V107=#{$game_variables[107]} " \
-          "S129=#{$game_switches[129]} rescued=#{pfm_get(:ch11_rescued).inspect} night=#{pfm_get(:ch11_night).inspect} battles=#{Ch11Cap.battles.inspect} frames=#{f}")
+          "S129=#{$game_switches[129]} rescued=#{pfm_get(:ch11_rescued).inspect} night=#{pfm_get(:ch11_night).inspect} battles=#{Ch11Cap.battles.last(4).inspect} frames=#{f}")
       c11_fail("the Thaw night did not reach 6 on Net Row") if c11_step < 6
       f = c11_run(6000) { c11_selfsw("Because the Heaters Were Warm") && c11_idle? }
       stop
       log("RESULT dawn (314): selfA=#{c11_selfsw('Because the Heaters Were Warm').inspect} frames=#{f}")
-      # --- 307 the court ---------------------------------------------------------------------------------------------
-      c11_goto(307, 12, 20, 8)
+      # --- 307 the court (-> 7)
       c11_shot("ch11_court")
-      f = c11_run(12000) { c11_step >= 7 && c11_idle? }
+      c11_travel([300, 305, 306, 307], "to the Thane's Seat")
+      c11_wait_step(7, "the court")
       stop
-      log("RESULT court: CH11_STEP=#{c11_step} ch11_anja=#{pf_choice(:ch11_anja).inspect} frames=#{f}")
-      c11_fail("the court did not reach 7") if c11_step < 7
-      # --- 300 the three days: the Super Rod, Eleven Years at One Hole -------------------------------------------------
-      c11_goto(300, 23, 37, 8)
+      log("RESULT ch11_anja=#{pf_choice(:ch11_anja).inspect}")
+      # --- 300 the three days: the Super Rod, Eleven Years at One Hole; the third day (-> 8)
+      c11_travel([306, 305, 300], "down to the harbour")
       ok, f = c11_walk(31, 27, :use)
       log("RESULT ice-fisher: ok=#{ok} superrod=#{$bag.has?(:SUPERROD)}")
-      log("RESULT before Torstein: #{c11_trial(:IS_ELEVEN_YEARS)} #{c11_trial(:IS_HARPOON_RITE)}")
       ok, f = c11_walk(11, 27, :use)
       log("RESULT Torstein 1: ok=#{ok} #{c11_trial(:IS_ELEVEN_YEARS)}")
       ok, f = c11_walk(11, 27, :use)
-      tats = $player.party.find { |p| p.isSpecies?(:TATSUGIRI) }
-      av = c11_ev("Torstein's Avalugg")
-      log("RESULT Torstein 2: ok=#{ok} #{c11_trial(:IS_ELEVEN_YEARS)} tatsugiri=#{tats ? tats.level : 'none'} " \
-          "avalugg_shown=#{av && av.character_name.to_s != ''}")
-      # --- 300 the third day ----------------------------------------------------------------------------------------------
+      log("RESULT Torstein 2: ok=#{ok} #{c11_trial(:IS_ELEVEN_YEARS)}")
       ok, f = c11_walk(23, 35, :use, 12000)
       log("RESULT third day: ok=#{ok} CH11_STEP=#{c11_step} WAR_STATE=#{$game_variables[122]} " \
-          "quest=#{($PokemonGlobal.pf_quests[:ch11_eighteen_roads] rescue nil).inspect}")
+          "quest=#{($PokemonGlobal.pf_quests[:eighteen_roads][:text] rescue nil).inspect} secs=#{(System.uptime - t0).round(1)}")
+      c11_fail("the third day did not reach 8") if c11_step < 8
+      # (8 -> 10: the column south, the Ebbmouth Strike on 160/167, Anchorhold 730's close: not staged yet; TODO_QUOTA)
+      c11_settle(600)
       self.auto = false
+      c11_chain_save("ch11_at8") if from == ""
       stop
       log("done")
     end
   end
-  # every change of CH11_STEP as it happens
+  # every change of CH11_STEP as it happens (which map, which event)
   module Graphics
-    @c11_seen = nil
+    @c11_step = nil
     class << self
-      alias c11_gupdate update unless method_defined?(:c11_gupdate)
+      alias c11_update update unless method_defined?(:c11_update)
       def update
-        c11_gupdate
-        if $game_variables && DemoRun.started && $game_variables[132] != @c11_seen
-          DemoRun.log("RESULT step #{@c11_seen.inspect} -> #{$game_variables[132]} on map #{$game_map&.map_id}") if !@c11_seen.nil?
-          @c11_seen = $game_variables[132]
+        c11_update
+        Ch11Cap.visited << $game_map.map_id if $game_map && Ch11Cap.visited.last != $game_map.map_id
+        if $game_variables && DemoRun.started && $game_variables[132] != @c11_step
+          DemoRun.log("RESULT step #{@c11_step.inspect} -> #{$game_variables[132]} on map #{$game_map&.map_id} " \
+                      "(event #{$game_system.map_interpreter.instance_variable_get(:@event_id) rescue '?'})") if !@c11_step.nil?
+          @c11_step = $game_variables[132]
         end
       end
     end
@@ -331,13 +479,17 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rimeholt11")
       alias c11_trigger? trigger? unless method_defined?(:c11_trigger?)
       def trigger?(button)
         if button == Input::USE && DemoRun.auto
-          if $game_player && $game_player.instance_variable_get(:@c11_use)     # a walk's use: one press, now
+          if $game_player && $game_player.instance_variable_get(:@c11_use)     # a walk's or route's use: one press, now
             $game_player.instance_variable_set(:@c11_use, false)
             @c11_used = DemoRun.frame
             return true
           end
-          return false if DemoRun.frame % 30 != 0 || @c11_used == DemoRun.frame
-          return false if !$game_temp.message_window_showing && !$game_temp.in_battle
+          # otherwise only to read on: a message, a battle, a menu (never at a free player, who'd talk to whatever
+          # was in front of them on the road)
+          free = $scene.is_a?(Scene_Map) && !$game_temp.message_window_showing && !$game_temp.in_battle &&
+                 !$game_system.map_interpreter.running?
+          return false if free
+          return false if DemoRun.frame % 45 != 0 || @c11_used == DemoRun.frame
           @c11_used = DemoRun.frame
           return true
         end
@@ -348,27 +500,25 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rimeholt11")
   alias c11_pbShowCommands pbShowCommands unless defined?(c11_pbShowCommands)
   def pbShowCommands(msgwindow, commands = nil, cmdIfCancel = 0, defaultCmd = 0)
     if DemoRun.auto && commands && commands.length > 1
-      pick = Ch11Cap.choices.shift || 0
-      DemoRun.log("choice #{pick}: #{commands[pick]}")
+      first = commands[0].to_s.gsub(/\\[a-z]+\[[^\]]*\]|<[^>]*>/i, "").strip
+      pick = if Ch11Cap::PICKS.key?(first) then Ch11Cap::PICKS[first]
+             elsif Ch11Cap.gym || Ch11Cap.travel then (commands.length == 2 ? 0 : commands.length - 1)
+             else (Ch11Cap.choices.shift || 0)
+             end
+      DemoRun.log("choice #{pick}: #{commands[pick]} (of #{commands.map(&:to_s).inspect})")
       20.times { Graphics.update }
       return pick
     end
     return c11_pbShowCommands(msgwindow, commands, cmdIfCancel, defaultCmd)
   end
   public :pbShowCommands
-  alias c11_pbEnterPokemonName pbEnterPokemonName unless defined?(c11_pbEnterPokemonName)
-  def pbEnterPokemonName(helptext, minlength, maxlength, initialText = "", pokemon = nil, nofadeout = false)
-    return "" if DemoRun.auto
-    return c11_pbEnterPokemonName(helptext, minlength, maxlength, initialText, pokemon, nofadeout)
-  end
   class Battle
     alias c11_pbCommandPhase pbCommandPhase unless method_defined?(:c11_pbCommandPhase)
     def pbCommandPhase
       if DemoRun.auto
         names = (@opponent || []).map { |t| "#{t.trainer_type}/#{t.name}" }
-        names = [(@battlers[1].pokemon.species rescue :wild)] if names.empty?
-        f = (field_effect rescue nil)
-        DemoRun.log("battle vs #{names.join(' + ')} field=#{f.inspect} partner=#{($PokemonGlobal.partner ? $PokemonGlobal.partner[1] : nil).inspect}")
+        names = ["wild #{@battlers[1]&.species}"] if names.empty?
+        DemoRun.log("battle vs #{names.join(' + ')}")
         Ch11Cap.battles << names
         60.times { @scene.pbUpdate rescue Graphics.update }
         @decision = 1

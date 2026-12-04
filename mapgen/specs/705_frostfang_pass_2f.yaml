@@ -81,30 +81,20 @@ events:
   name: Pass-Warden Bryn (War Warning Ch11)
   at: [26, 13]
   pages:
-  - graphic: {sprite: trainer_POKEMONRANGER_F, dir: down}
+  - commands: ['Bryn: Cookfires. Four days now. Dragons over them since yesterday.']
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_variables[132] >= 1\n  pbMessage(_INTL(\"Pass-Warden Bryn (peering through her brass spyglass): Still counting cookfires north-east past\
-        \ the Mast Glacier. A hundred and sixty dragon-shadows turning over Kassan's dunes...\"))\n  pbMessage(_INTL(\"Bryn: Tell Thane Eirik in Rimeholt what you\
-        \ saw with your own eyes. Nobody's listening to a pass-watch's dispatches.\"))\nelse\n  pbMessage(_INTL(\"(Through the summit wind-arch, north-east past the\
-        \ Mast Glacier's white tongue, thin grey threads of cookfire smoke rise from the bone sands — twenty, fifty, too many to count. High above them turns a wheel\
-        \ of black dragon-specks.)\"))\n  pbMessage(_INTL(\"\\\\pf[JUNO,neutral]Juno: Are those chimneys? There's no town out there... Larch's map says there's no\
-        \ town out there.\"))\n  pbMessage(_INTL(\"\\\\pf[JUNO,shocked]Juno: ...Those aren't caravans, are they.\"))\n  pbMessage(_INTL(\"Pass-Warden Bryn (lowering\
-        \ a long brass glass): Cookfires. Four days now. Dragons over them since yesterday. I counted a hundred and sixty in that ring before the light went.\"))\n\
-        \  pbMessage(_INTL(\"Bryn: That's Ossarian sand, Kassan's land. Ashkaar's got no business on it unless somebody let them. I sent word down to Rimeholt and\
-        \ got back: 'The Thane is aware.' He isn't. Nobody is.\"))\n  cmd = pbMessage(_INTL(\"What will you carry down to Rimeholt?\"), [_INTL(\"Warn Thane Eirik\
-        \ face-to-face\"), _INTL(\"Send Juno's seal straight to the Wardens\")], 1)\n  if cmd == 0\n    pbMessage(_INTL(\"Bryn: Good. Take my tally-slate and lay\
-        \ it right on Eirik's mead-table. Maybe he'll hear it from a trainer with nine Seals.\"))\n  else\n    pbMessage(_INTL(\"\\\\pf[JUNO,neutral]Juno: I'll draft\
-        \ the Circular copy tonight in Rimeholt. Every Warden needs to know before the snow melts.\"))\n  end\n  $game_variables[132] = 1\nend"}
+    graphic: {sprite: BRYN, dir: down}
+    story: ch11
 - type: event
   name: Juno (Frostfang Watch-Cairn)
   at: [28, 13]
   pages:
-  - graphic: {sprite: JUNO, dir: down}
+  - commands: []
     trigger: action
     move: fixed
-    commands: ['\pf[JUNO,neutral]Juno: The air up here is so clear it hurts... Talk to Pass-Warden Bryn beside the black-stone cairn so we don''t miss a single count.']
+    through: true
+    story: ch11
 - type: event
   name: Black-Stone Watch-Cairn (Relic)
   at: [27, 12]
@@ -167,4 +157,186 @@ events:
   at: [30, 46]
   post: false
   text: 'WATCH-WARDEN NOTICE: On clear mornings the Mast Glacier and western Ossarian dunes lie visible north-east beyond the cairn.'
+- type: event
+  name: Those Aren't Caravans
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {wait: 16}
+    - {script: 'pfm_walk_to(:player, 27, 15)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: '$game_map.start_scroll(8, 6, 3)
+
+        pbWait(0.05) while $game_map.scrolling?
+
+        $game_map.start_scroll(6, 6, 3)
+
+        pbWait(0.05) while $game_map.scrolling?'}
+    - {wait: 60}
+    - {script: 'pbSEPlay("Anim/Wind1", 50, 70) rescue nil'}
+    - {wait: 40}
+    - if: '!(pf_flag(:JUNO_ESTRANGED))'
+      then: ['\pf[JUNO,neutral,,Juno]Juno: Are those chimneys? There''s no town out there.', 'Juno: Larch''s map says there''s no town out there.', '\pf[JUNO,shocked,dots,Juno]Juno:
+          Those aren''t caravans, are they.']
+    - {script: pfm_pan_home(16)}
+    - {script: 'pbSEPlay("Door slide", 70, 70)'}
+    - move:
+        who: Pass-Warden Bryn (War Warning Ch11)
+        route:
+        - graphic: [BRYN, 0, 2, 0]
+        - {opacity: 255}
+        - down
+        - turn_right
+        wait: true
+    - {script: 'pfm_face(:player, "Pass-Warden Bryn (War Warning Ch11)")'}
+    - 'Bryn: Cookfires. Four days now. Dragons over them since yesterday. I''ve counted a hundred and sixty in that ring before the light went.'
+    - 'Bryn: That''s Ossarian sand, that. Western dunes. Kassan''s land.'
+    - 'Bryn: Ashkaar''s got no business on it unless somebody let them.'
+    - 'Bryn: I sent it down the mountain. They sent back: "Thank you for your diligence. The Thane is aware of all troop movements." He isn''t. Nobody is.'
+    - 'Bryn: You''re the only two who''ve looked.'
+    - move:
+        who: Ashkaar Rider
+        route:
+        - graphic: [trainer_ASHKAAR_EMBER_RIDER, 0, 2, 0]
+        - {opacity: 255}
+        wait: true
+    - move:
+        who: Flygon (rider)
+        route:
+        - graphic: [Followers/FLYGON, 0, 4, 0]
+        - {opacity: 255}
+        wait: true
+    - {script: 'pfm_face(:player, "Ashkaar Rider")'}
+    - anim: [Ashkaar Rider, 3]
+    - 'Ashkaar Rider: Don''t. Please. I''m not a spy.'
+    - 'Ashkaar Rider: My Flygon threw a feather in the wind off the glacier and I came down where I could. I''ll be gone when she can fly.'
+    - move:
+        who: Ashkaar Rider
+        route: [turn_up]
+        wait: true
+    - {wait: 30}
+    - 'Ashkaar Rider: ...You saw them. Of course you did.'
+    - 'Ashkaar Rider: Everyone can see them from here.'
+    - 'Ashkaar Rider: That''s why the Dominar said not to fly this way.'
+    - if: '!(pf_flag(:JUNO_ESTRANGED))'
+      then: ['\pf[JUNO,neutral,,Juno]Juno: I''m a Warden now.', 'Juno: The Circular goes to every Warden and to the Sovereign.', 'Juno: I could send it. Or you could
+          tell her. Or him. Or... nobody.']
+    - choices: ['Tell Bryn to send it again, to the Thane''s own hand.', 'Tell the rider to take word home: they''ve been seen.', 'Juno sends it on the Circular:
+          every Warden, and the Sovereign.', Say nothing.]
+      branches:
+      - - {script: 'pf_choose(:war_warning, :warn_isenmar)'}
+        - 'Bryn: To his hand.'
+        - 'Bryn: With a Warden''s name on it, they''ll have to open it. Right.'
+        - move:
+            who: Pass-Warden Bryn (War Warning Ch11)
+            route:
+            - turn_up
+            - {wait: 30}
+            - turn_right
+            wait: true
+        - {script: 'Pokemon.play_cry(:CORVISQUIRE) rescue nil'}
+        - {wait: 30}
+        - move:
+            who: Ashkaar Rider
+            route: [turn_right]
+            wait: true
+        - {wait: 40}
+      - - {script: 'pf_choose(:war_warning, :warn_ashkaar)'}
+        - 'Ashkaar Rider: ...Seen. By an Isenmar watch, and a Warden of Elowen, and— you. He''ll want to know that. He hates being seen before he''s ready. It might
+          make him wait.'
+        - 'Ashkaar Rider: Or it might make him hurry. I don''t know which. I only carry things.'
+        - move:
+            who: Pass-Warden Bryn (War Warning Ch11)
+            route: [turn_up]
+            wait: true
+        - 'Bryn: I didn''t hear any of that.'
+        - 'Bryn: I''m deaf on the east side. Always have been.'
+      - - {script: 'pf_choose(:war_warning, :warn_both)'}
+        - if: '!(pf_flag(:JUNO_ESTRANGED))'
+          then:
+          - {wait: 40}
+          - '\pf[JUNO,neutral,,Juno]Juno: Everyone gets it. Isenmar. Ashkaar. The Sovereign.'
+          - 'Juno: If anyone''s going to start a war, they''ll have to start it knowing everyone saw them come.'
+          - {script: 'pfm_set(:ch11_valen_reply)'}
+          else:
+          - {wait: 40}
+          - {script: 'pfm_set(:ch11_valen_reply)'}
+      - - {script: 'pf_choose(:war_warning, :silent)'}
+        - move:
+            who: Pass-Warden Bryn (War Warning Ch11)
+            route: [turn_left]
+            wait: true
+        - {wait: 20}
+        - if: '!(pf_flag(:JUNO_ESTRANGED))'
+          then: ['\pf[JUNO,sad,,Juno]Juno: It''s not our war. Is it?', 'Juno: It''s not anyone''s yet.']
+        - move:
+            who: Ashkaar Rider
+            route: [turn_right]
+            wait: true
+        - move:
+            who: Flygon (rider)
+            route:
+            - through_on
+            - right
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: Ashkaar Rider
+            route:
+            - through_on
+            - right
+            - right
+            - {opacity: 0}
+            wait: true
+      cancel: 0
+    - var: [CH11_STEP, 1]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 11]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 1]
+    through: true
+  at: [1, 1]
+  story: ch11
+- type: event
+  name: Ashkaar Rider
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 1]
+    through: true
+  at: [29, 11]
+  story: ch11
+- type: event
+  name: Flygon (rider)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 1]
+    through: true
+  at: [30, 11]
+  story: ch11
 raw: data/raw/705.npy

@@ -120,26 +120,6 @@ events:
   after: That'll be a verse. Not a kind one.
   field: SNOWY_MOUNTAIN
 - type: trainer
-  name: Isenmar Harpooner M
-  at: [39, 50]
-  sprite: trainer_ISENMAR_SOLDIER_M
-  dir: left
-  sight: 3
-  trainer: [ISENMAR_SOLDIER_M, Harpooner]
-  intro: Hold on the rib-road, traveller! Only steady hands pass under the Thane's arches into Rimeholt!
-  after: Line's cut. Let it run.
-  field: SNOWY_MOUNTAIN
-- type: trainer
-  name: Isenmar Harpooner F
-  at: [33, 33]
-  sprite: trainer_ISENMAR_SOLDIER_F
-  dir: right
-  sight: 3
-  trainer: [ISENMAR_SOLDIER_F, Harpooner]
-  intro: Eight names carved in bone behind you, and the last arch still blank. Let's see if your team endures Isenmar cold!
-  after: The last arch is blank. Don't hurry to fill it.
-  field: SNOWY_MOUNTAIN
-- type: trainer
   name: Sled-Driver Orm
   at: [39, 104]
   sprite: trainer_SAILOR

@@ -894,7 +894,243 @@ DEPTHS_ARCH = [page([IF('$game_switches[@@CH11_THAW]',
                         [S('pbSEPlay("Anim/Ice1", 80, 60)\npfm_flash(170, 210, 255, 8, 70)'),
                          MV('player', ['dir_fix_on', 'backward', 'dir_fix_off'])])], trigger='touch', through=True)]
 
+# ============================================================================================ the Hart Road (2026-12-04)
+# 281 "Walking Papers" -> 284's gate (the sergeant) -> 693 -> 682 -> 700 (speech one) -> 701 (the first snow) -> 704 ->
+# 705 "Those Aren't Caravans" + :war_warning (V132 0 -> 1) -> 712 -> 303. Gemini's Bryn on 705 (its own war-warning
+# page) and its Juno stand-in there are replaced in place: one version per beat. The Sled-Road's harpooners are the
+# script's on 720 (routes.py's two `Harpooner` blocks were placed on 712 by Gemini's layout: moved).
+import yaml
+CH11 = {'var': ['STORY_CHAPTER', 11]}
+OFF = page([], through=True)
+NOT_EST = '!(%s)' % EST
+
+
+def r_edit(fname, mid, fns, chunk_index=0):
+    path = os.path.join(SL.HERE, 'specs', fname)
+    chunks = open(path, encoding='utf-8').read().split('\n---\n')
+    for i, chunk in enumerate(chunks):
+        doc = yaml.safe_load(chunk)
+        if not doc or doc.get('id') != mid: continue
+        evs = doc.get('events') or []
+        for fn in fns: fn(evs)
+        lines = chunk.split('\n')
+        k = next(n for n, l in enumerate(lines) if l.startswith('events:'))
+        chunks[i] = SL._events_chunk(lines, k, evs, i == len(chunks) - 1)
+        open(path, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
+        return
+    raise SystemExit('story_ch11: no map %d in %s' % (mid, fname))
+
+
+def r_named(evs, name):
+    e = next((e for e in evs if e.get('name') == name), None)
+    if e is None: raise SystemExit('story_ch11: no event %r' % name)
+    return e
+
+
+def r_pages(name, pages):
+    def fn(evs):
+        e = r_named(evs, name)
+        for k in ('text', 'post', 'sprite', 'dir', 'move', 'lines'):
+            e.pop(k, None)
+        e['type'] = 'event'
+        e['pages'] = [dict(copy.deepcopy(p), story=TAG) for p in pages]
+    return fn
+
+
+def r_add(*new):
+    def fn(evs):
+        for n in new:
+            old = next((i for i, e in enumerate(evs) if e.get('name') == n['name']), None)
+            n = dict(copy.deepcopy(n)); n['story'] = TAG
+            if old is None: evs.append(n)
+            else: evs[old] = n
+    return fn
+
+
+def r_take(names):
+    """remove events by name; returns them (moved to another map)"""
+    taken = []
+    def fn(evs):
+        for n in names:
+            i = next((i for i, e in enumerate(evs) if e.get('name') == n and e.get('at') == names[n]), None)
+            if i is not None: taken.append(evs.pop(i))
+    return fn, taken
+
+
+def once(flag, cmds): return [IF('!pfm?(:%s)' % flag, [S('pfm_set(:%s)' % flag)] + cmds)]
+def lead_cry(): return S('Pokemon.play_cry($player.party[0].species) rescue nil')
+QUEST11 = S('$PokemonGlobal.pf_quests.delete(:ch6_eighteen_roads) rescue nil\n'
+            'if !pfm_quest(:eighteen_roads, "Eighteen Roads", "North up the Hart Road to Rimeholt, Isenmar\'s capital on the frozen lake.")\n'
+            '  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = "North up the Hart Road to Rimeholt, Isenmar\'s capital on the frozen lake."\n'
+            '  pbMessage("\\\\se[GUI save choice]" + _INTL("QUEST LOG: \\"Eighteen Roads\\" — North up the Hart Road to Rimeholt, Isenmar\'s capital on the frozen lake."))\n'
+            'end')
+
+# --- 281 "Walking Papers" (on waking, V132 0; Juno joins for the Hart Road)
+JUNO281 = 'Juno (Walking Papers)'
+WALKING_PAPERS = [
+    {'wait': 20},
+    IF(EST, [
+        # (Juno isn't here. On the counter there's a note in green ink, very short.)
+        '"Gone ahead to Rimeholt by the mail-sled. Don\'t wait for me. — J."',
+        N('Nurse', "She asked me if you'd slept well. Then she said not to tell you she asked.")], [
+        # (Juno at the counter in a travelling coat over her Warden's sash, a satchel so full it won't close, reading
+        #  from a sheaf of paper under her breath.)
+        MV(JUNO281, [{'graphic': ['JUNO', 0, 4, 0]}, {'opacity': 255}]),
+        P('JUNO', 'panic', "\"—the Greenward bloc believes that sustainable Imprint stewardship is—\"", '', JUNO281),
+        N('Juno', "no. \"—believes in—\" no."),
+        S('pfm_face("%s", :player)' % JUNO281), {'anim': [JUNO281, 3]},
+        N('Juno', "Hi. Morning. Hi."),
+        P('JUNO', 'neutral', "I'm going north.", '', JUNO281),
+        N('Juno', "The northern Wardens haven't answered a single letter, so I'm going to stand in their halls till they do."),
+        N('Juno', "Anja Sorrel first. Rimeholt."),
+        N('Juno', "She signed the heat contract. Her whole city runs on Meridian."),
+        P('JUNO', 'sad', "If the Greenward can't talk to her, it can't talk to anybody.", '', JUNO281),
+        P('JUNO', 'happy', "And your tenth badge is up there. So. Same road.", '', JUNO281),
+        N('Juno', "If you want. You don't have to."),
+        MV(JUNO281, ['turn_down']), {'wait': 20},                            # she is already holding the door
+        S('pfm_juno_join(:hart_road, "%s")' % JUNO281)]),
+    QUEST11,
+    {'selfswitch': ['A', True]}]
+
+# --- 284: the Thornguard sergeant at the gate (touch, once, on leaving)
+SERGEANT = 'Thornguard Sergeant'
+THE_GATE = once('ch11_kingsgate', [
+    S('pfm_face("%s", :player)' % SERGEANT), S('pfm_face(:player, "%s")' % SERGEANT),
+    N('Thornguard Sergeant', "Isenmar? Hm. Her Majesty's compliments, Warden, and the border's open. For now."),
+    N('Thornguard Sergeant', "The Thane's been asking about grazing rights on our side of the Hart's Run, if he has to \"move people\"."),
+    N('Thornguard Sergeant', "Move what people, I said. He didn't say."),
+    IF(NOT_EST, [{'wait': 20},
+                 P('JUNO', 'neutral', "Move people.", '', 'Juno'),
+                 P('JUNO', 'neutral', "Why would you need to move people?", 'question', 'Juno')])])
+
+# --- 700 the Hart's Run: Juno's first speech (to your lead Pokémon); 701: the first snow
+SPEECH1 = once('ch11_speech1', [IF(NOT_EST, [
+    {'wait': 20},
+    P('JUNO', 'happy', "Right. You're the Thane. Be the Thane. Look kingly.", '', 'Juno'),
+    lead_cry(), {'wait': 20},                                                  # your lead Pokémon looks at her
+    P('JUNO', 'neutral', "\"Your Majesty. The Greenward bloc proposes that no Plate should be drawn past the point where its land can—\"", '', 'Juno'),
+    N('Juno', "Do you think \"drawn\" sounds rude? It sounds rude."),
+    N('Juno', "\"—tapped\"? \"Milked\"?"),
+    lead_cry(), {'wait': 30},                                                  # your Pokémon sits down
+    P('JUNO', 'sad', "That's what the Thane will do as well, isn't it.", '', 'Juno')])])
+FIRST_SNOW = once('ch11_first_snow', [IF(NOT_EST, [
+    S('pfm_tone(-10, -6, 10, 20, 40)'), {'wait': 30},
+    P('JUNO', 'happy', "Oh. Oh, it's— I've never— Verdance doesn't—", '', 'Juno'),
+    N('Juno', "It's COLD. Why didn't anyone tell me it was this cold?"),
+    N('Juno', "You told me. You told me twice. I know."),
+    S('pfm_tone(0, 0, 0, 0, 40)')])])
+
+# --- 705 Frostfang Pass: "Those Aren't Caravans" -> :war_warning (V132 0 -> 1)
+BRYN705, RIDER705, FLYGON705 = 'Pass-Warden Bryn (War Warning Ch11)', 'Ashkaar Rider', 'Flygon (rider)'
+CARAVANS = [
+    {'wait': 16}, S('pfm_walk_to(:player, 27, 15)'), MV('player', ['turn_up']),
+    # (The top of the pass. A cairn of black stones, a frozen flag, a stone hut with smoke. North-east, beyond the Mast
+    #  Glacier, the land goes the colour of old bone, and along the horizon thin grey threads going straight up.)
+    S('$game_map.start_scroll(8, 6, 3)\npbWait(0.05) while $game_map.scrolling?\n$game_map.start_scroll(6, 6, 3)\npbWait(0.05) while $game_map.scrolling?'),
+    {'wait': 60}, S('pbSEPlay("Anim/Wind1", 50, 70) rescue nil'), {'wait': 40},  # a slow ring of black specks, turning
+    IF(NOT_EST, [P('JUNO', 'neutral', "Are those chimneys? There's no town out there.", '', 'Juno'),
+                 N('Juno', "Larch's map says there's no town out there."),
+                 P('JUNO', 'shocked', "Those aren't caravans, are they.", 'dots', 'Juno')]),
+    S('pfm_pan_home(16)'),
+    S('pbSEPlay("Door slide", 70, 70)'), MV(BRYN705, [{'graphic': ['BRYN', 0, 2, 0]}, {'opacity': 255}, 'down', 'turn_right']),
+    S('pfm_face(:player, "%s")' % BRYN705),
+    N('Bryn', "Cookfires. Four days now. Dragons over them since yesterday. I've counted a hundred and sixty in that ring before the light went."),
+    N('Bryn', "That's Ossarian sand, that. Western dunes. Kassan's land."),
+    N('Bryn', "Ashkaar's got no business on it unless somebody let them."),
+    N('Bryn', "I sent it down the mountain. They sent back: \"Thank you for your diligence. The Thane is aware of all troop movements.\" He isn't. Nobody is."),
+    N('Bryn', "You're the only two who've looked."),
+    # (Behind the cairn, out of the wind, a young man in a scorched leather coat, a Flygon curled round him like a cat.)
+    MV(RIDER705, [{'graphic': ['trainer_ASHKAAR_EMBER_RIDER', 0, 2, 0]}, {'opacity': 255}]),
+    MV(FLYGON705, [{'graphic': ['Followers/FLYGON', 0, 4, 0]}, {'opacity': 255}]),
+    S('pfm_face(:player, "%s")' % RIDER705), {'anim': [RIDER705, 3]},
+    N('Ashkaar Rider', "Don't. Please. I'm not a spy."),
+    N('Ashkaar Rider', "My Flygon threw a feather in the wind off the glacier and I came down where I could. I'll be gone when she can fly."),
+    MV(RIDER705, ['turn_up']), {'wait': 30},                                    # looking at the smoke
+    N('Ashkaar Rider', "...You saw them. Of course you did."),
+    N('Ashkaar Rider', "Everyone can see them from here."),
+    N('Ashkaar Rider', "That's why the Dominar said not to fly this way."),
+    IF(NOT_EST, [P('JUNO', 'neutral', "I'm a Warden now.", '', 'Juno'),             # to the PC, very low
+                 N('Juno', "The Circular goes to every Warden and to the Sovereign."),
+                 N('Juno', "I could send it. Or you could tell her. Or him. Or... nobody.")]),
+    CH(["Tell Bryn to send it again, to the Thane's own hand.", "Tell the rider to take word home: they've been seen.",
+        "Juno sends it on the Circular: every Warden, and the Sovereign.", "Say nothing."], [
+        [S('pf_choose(:war_warning, :warn_isenmar)'),
+         N('Bryn', "To his hand."),
+         N('Bryn', "With a Warden's name on it, they'll have to open it. Right."),
+         MV(BRYN705, ['turn_up', {'wait': 30}, 'turn_right']), S('Pokemon.play_cry(:CORVISQUIRE) rescue nil'),   # her Corvisquire looks at the wind and sighs
+         {'wait': 30}, MV(RIDER705, ['turn_right']), {'wait': 40}],                # his hand on his Flygon's neck
+        [S('pf_choose(:war_warning, :warn_ashkaar)'),
+         N('Ashkaar Rider', "...Seen. By an Isenmar watch, and a Warden of Elowen, and— you. He'll want to know that. He hates being seen before he's ready. It might make him wait."),
+         N('Ashkaar Rider', "Or it might make him hurry. I don't know which. I only carry things."),
+         MV(BRYN705, ['turn_up']),                                              # turning her back
+         N('Bryn', "I didn't hear any of that."),
+         N('Bryn', "I'm deaf on the east side. Always have been.")],
+        [S('pf_choose(:war_warning, :warn_both)'),
+         IF(NOT_EST, [{'wait': 40},                                              # Juno writes it on her knee, Warden's seal and all
+                      P('JUNO', 'neutral', "Everyone gets it. Isenmar. Ashkaar. The Sovereign.", '', 'Juno'),
+                      N('Juno', "If anyone's going to start a war, they'll have to start it knowing everyone saw them come."),
+                      S('pfm_set(:ch11_valen_reply)')],
+            [{'wait': 40}, S('pfm_set(:ch11_valen_reply)')])],                   # estranged: the PC writes it, with Bryn's seal
+        [S('pf_choose(:war_warning, :silent)'),
+         MV(BRYN705, ['turn_left']), {'wait': 20},                               # you hand Bryn her glass back
+         IF(NOT_EST, [P('JUNO', 'sad', "It's not our war. Is it?", '', 'Juno'),
+                      N('Juno', "It's not anyone's yet.")]),
+         MV(RIDER705, ['turn_right']), MV(FLYGON705, ['through_on', 'right', {'opacity': 0}], wait=False),
+         MV(RIDER705, ['through_on', 'right', 'right', {'opacity': 0}])]]),
+    {'var': [STEP, 1]}]
+BRYN_AFTER = [N('Bryn', "Cookfires. Four days now. Dragons over them since yesterday.")]
+
+
+def hart_road():
+    f281 = '281_verdance_interiors.yaml'
+    r_edit(f281, 281, [r_add(
+        at(ev('Walking Papers', dict(OFF), page(WALKING_PAPERS, cond=dict(CH11), trigger='autorun', through=True),
+              page([], cond={'self': 'A'}, through=True), page([], cond=V(1), through=True)), 1, 1),
+        at(ev(JUNO281, dict(OFF), page([], cond=V(1), through=True)), 14, 15))])
+    r_edit('284_verdance_kingsgate_barbican.yaml', 284, [r_add(
+        at(ev(SERGEANT, page([N('Thornguard Sergeant', "Isenmar? Hm. Her Majesty's compliments, Warden, and the border's open. For now.")],
+                             'trainer_THORNGUARD', 'right', cond=dict(CH11))), 17, 20),
+        *[at(ev('Kingsgate (leaving) %d' % x, dict(OFF), page(THE_GATE, cond=dict(CH11), trigger='touch', through=True),
+                page([], cond=V(1), through=True)), x, 21) for x in (18, 19, 20, 21)])])
+    r_edit('700_the_harts_run.yaml', 700, [r_add(
+        at(ev("Juno's first speech", dict(OFF), page(SPEECH1, cond=dict(CH11), trigger='autorun', through=True),
+              page([], cond={'self': 'A'}, through=True), page([], cond=V(1), through=True)), 1, 1))])
+    r_edit('701_the_hoarwood.yaml', 701, [r_add(
+        at(ev('The first snow', dict(OFF), page(FIRST_SNOW, cond=dict(CH11), trigger='autorun', through=True),
+              page([], cond={'self': 'A'}, through=True), page([], cond=V(1), through=True)), 1, 1))])
+    r_edit('705_frostfang_pass_2f.yaml', 705, [
+        r_pages(BRYN705, [page(BRYN_AFTER, 'BRYN', 'down')]),
+        r_pages('Juno (Frostfang Watch-Cairn)', [dict(OFF)]),                    # Juno is with you (the follower), or not here
+        r_add(at(ev("Those Aren't Caravans", dict(OFF), page(CARAVANS, cond=dict(CH11), trigger='autorun', through=True),
+                    page([], cond=V(1), through=True)), 1, 1),
+              at(ev(RIDER705, dict(OFF), page([], cond=V(1), through=True)), 29, 11),
+              at(ev(FLYGON705, dict(OFF), page([], cond=V(1), through=True)), 30, 11))])
+    print('maps 281 / 284 / 700 / 701 / 705: the Hart Road staged')
+
+
+# --- 720 the Thane's Sled-Road: the war-bound harpooners (story/30 "Map 720"), off 712 where Gemini's layout put them
+HARPOONERS = {'Isenmar Harpooner M': [39, 50], 'Isenmar Harpooner F': [33, 33]}
+HARPOON_AT = {'Isenmar Harpooner M': ([62, 36], 'down'), 'Isenmar Harpooner F': ([95, 34], 'left')}
+
+
+def sled_road():
+    take, taken = r_take(HARPOONERS)
+    r_edit('712_the_whalebone_road.yaml', 712, [take])
+    def put(evs):
+        for e in taken:
+            e = copy.deepcopy(e)
+            e['at'], e['dir'] = HARPOON_AT[e['name']]
+            e['story'] = TAG
+            old = next((i for i, x in enumerate(evs) if x.get('name') == e['name']), None)
+            if old is None: evs.append(e)
+            else: evs[old] = e
+    r_edit('720_the_thanes_sled_road.yaml', 720, [put])
+    print('maps 712 -> 720: %d harpooners moved' % len(taken))
+
+
 def main():
+    hart_road()
+    sled_road()
     import yaml
     def spec_events(mid):
         return next(d for d in yaml.safe_load_all(open(os.path.join(SL.HERE, 'specs', FILES[mid]))) if d and d.get('id') == mid)['events']
