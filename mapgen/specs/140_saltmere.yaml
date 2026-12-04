@@ -112,8 +112,8 @@ events:
   post: false
 - type: sign
   name: Pageant poster
-  text: '"THE PAGEANT OF THE PRISMFALL - a Gift of Love from the Original One. Festival Year: Opening Night! With the companion piece THE LOYAL THREE. By
-    leave of the Accord."'
+  text: '"THE PAGEANT OF THE PRISMFALL - a Gift of Love from the Original One. Festival Year: Opening Night! With the companion piece THE LOYAL THREE. By leave of
+    the Accord."'
   at: [38, 26]
   post: false
 - type: sign
@@ -172,16 +172,19 @@ events:
   name: Royal notice
   pages:
   - commands: []
-  - cond: {switch: CH3_PAGEANT_DONE}
-    trigger: action
+    story: act1_walk
+  - cond:
+      switch: CH3_PAGEANT_DONE
+      var: [KESTREL_STAGE, 1]
+    trigger: autorun
     commands:
     - if: pfm?(:ch2_closed)
-      then: []
+      then:
+      - selfswitch: [A, true]
       else:
-      - (Next morning. A herald in Elowen green is pasting a notice to the charter stone. A small crowd watches without booing, which in Saltmere is a kind
-        of booing.)
-      - 'NOTICE: "HER MAJESTY QUEEN MAELIS notes with grief the Hollow outrage in HER free port of Saltmere, where the Crown''s protection was refused.
-        The Crown''s protection remains available. -- By Order, Briar Keep."'
+      - (Next morning. A herald in Elowen green is pasting a notice to the charter stone. A small crowd watches without booing, which in Saltmere is a kind of booing.)
+      - 'NOTICE: "HER MAJESTY QUEEN MAELIS notes with grief the Hollow outrage in HER free port of Saltmere, where the Crown''s protection was refused. The Crown''s
+        protection remains available. -- By Order, Briar Keep."'
       - (Dorian walks up, reads it, and tears it down in one long rip.)
       - '\pf[DORIAN,angry,anger]Dorian: "HER" free port.'
       - '\pf[DORIAN,neutral]Dorian: Somebody fetch the paste. We''ll put the charter back up where it belongs.'
@@ -194,17 +197,20 @@ events:
       - var: [STORY_CHAPTER, 3]
       - {script: 'pfm_set(:ch2_closed)'}
       - selfswitch: [A, true]
+    story: act1_walk
   - cond: {self: A}
     trigger: action
     commands: ['The charter is back up on the stone. Someone has pasted it on twice, for emphasis.']
+    story: act1_walk
   at: [47, 41]
 - type: event
   name: Kestrel
   pages:
   - commands: []
+    story: act1_walk
   - cond: {switch: CH3_PAGEANT_DONE}
     graphic: {sprite: trainer_RIVAL1, dir: left}
-    trigger: action
+    trigger: autorun
     commands:
     - (The crowd is thinning. Against the wall by the stage door, a boy in a too-big black coat is breathing very fast.)
     - '\pf[KESTREL,surprised]Kestrel: You were in there. You heard him.'
@@ -222,8 +228,10 @@ events:
     - '\pf[JUNO,sad]Juno: ...Who talks like that?'
     - var: [KESTREL_STAGE, 1]
     - selfswitch: [A, true]
+    story: act1_walk
   - cond: {self: A}
     commands: []
+    story: act1_walk
   at: [36, 27]
 - type: npc
   name: Eevee breeder
@@ -237,8 +245,8 @@ events:
   name: Gate Warden
   pages:
   - graphic: {sprite: trainer_GENTLEMAN, dir: down}
-    commands: ['Gate Warden: The North Gate is shut while the Pageant runs. Accord orders: nobody leaves with a full purse or an empty seat.', 'Gate Warden:
-        Come back when the curtain''s down. The Saltings road isn''t going anywhere. It never does.']
+    commands: ['Gate Warden: The North Gate is shut while the Pageant runs. Accord orders: nobody leaves with a full purse or an empty seat.', 'Gate Warden: Come
+        back when the curtain''s down. The Saltings road isn''t going anywhere. It never does.']
   - cond: {switch: CH3_PAGEANT_DONE}
     graphic: {sprite: trainer_GENTLEMAN, dir: left}
     commands: ['Gate Warden: The gate''s open. After last night... mind the Grey Saltings. And mind who you talk to.']
@@ -312,16 +320,15 @@ events:
     - if: '!pfm?(:sm_arrived) && $game_player.x >= 80'
       then:
       - {se: Horse}
-      - 'Through the East Gate the whole port opens out below you: oil lamps along the promenade, striped awnings, the white salt lake beyond, and the smell
-        of burnt sugar on the wind.'
+      - 'Through the East Gate the whole port opens out below you: oil lamps along the promenade, striped awnings, the white salt lake beyond, and the smell of burnt
+        sugar on the wind.'
       - Out on the lake, a long green barge flying Elowen's briar crown is rowing for the harbour mouth.
       - {se: Applause}
       - 'The Breakwater: BOOOOOOOOOOOO.'
       - (The green barge turns, slowly, and rows away.)
       - '\pf[JUNO,deadpan]Juno: That''s the Queen''s tax-barge. They do that every week. It''s tradition. The barge comes, everyone boos, the barge goes.'
       - '\pf[JUNO,neutral]Juno: Mum says it''s the only time in history a tax has been defeated by noise.'
-      - '\pf[JUNO,happy]Juno: I''m taking the tarts to the Lantern Theatre! Find me on the green after. Don''t go into the gym without me! I need to be
-        AUDIENCE!'
+      - '\pf[JUNO,happy]Juno: I''m taking the tarts to the Lantern Theatre! Find me on the green after. Don''t go into the gym without me! I need to be AUDIENCE!'
       - {script: pfm_juno_part("Juno (arrival)")}
       - move:
           who: Juno (arrival)
@@ -390,8 +397,8 @@ events:
 - type: event
   name: Lamplighter
   pages:
-  - commands: ['Lamplighter: No Meridian lamps on the promenade. The Warden says these lamps are part of the set. Meridian can light the rest of Velmora;
-        the set stays oil.']
+  - commands: ['Lamplighter: No Meridian lamps on the promenade. The Warden says these lamps are part of the set. Meridian can light the rest of Velmora; the set
+        stays oil.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 26, dir: down}

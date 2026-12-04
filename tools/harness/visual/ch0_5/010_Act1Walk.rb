@@ -24,7 +24,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
     @battles = []; @choices = []; @text = ""; @press = nil; @maps = []
     class << self; attr_accessor :battles, :choices, :text, :press, :maps; end
     SAVES = "/tmp/act1/saves"
-    STEP_VARS = [101, 102, 124, 125]
+    STEP_VARS = [101, 102, 124, 125, 114]          # + KESTREL_STAGE
     FLAGS = (101..115).to_a
     # choice rules: the first rule whose pattern matches one of the commands picks that command
     PICKS = [/\AStandard/, /\ANo\b.*nickname|\ANo\z/]
@@ -496,9 +496,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       w_go(150, 147, 140, 145)
       w_do("Pageant", :use)
       w_want("the Pageant (S108)") { $game_switches[108] }
-      w_go(140)
-      w_do("Royal notice", :use)
-      w_wait("ch2 close") { $game_variables[102] >= 3 }
+      w_go(140)                                   # Kestrel by the stage door, then "(Next morning...)" (story_act1_walk.py)
+      w_wait("ch2 close") { $game_variables[102] >= 3 && $game_variables[114] >= 1 && pfm?(:ch2_closed) }
     end
 
     #--- Ch3: Briarwick ------------------------------------------------------------
