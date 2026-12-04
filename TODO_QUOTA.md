@@ -479,4 +479,7 @@ batch6c_zenith_spire.py); proof `mapgen/puzzles/galepost.py`; engine plan `tools
   battles auto-won). Saves per stretch in /tmp/act1/saves (ACT1_FROM=ch1b|ch2|ch3|ch3b|ch4|ch4b|ch5|ch5b|ch5c re-tests).
 - Walked so far: Ch0 (109) -> Ch1 (100/103/520/521/522/523, STORY_CHAPTER 2) -> Saltmere J1. Static inventory: every
   step value of V101/V102/V124/V125 and S101-S115 has a setter on a built map (no unset value).
-- Next: Gym 1 -> Ch3 Briarwick -> Ch4 -> the 160 -> 580 seam -> Ch5 -> Interlude I; GIF docs/cutscene_previews/ch05_key_events.gif.
+- Holes fixed so far: (1) Ch2 close on 140 was a stand-on-only action event (Kestrel + the herald now autorun in order,
+  story_act1_walk.py); (2) Gym 2 had no way down from Tamsin's ledge (safety-net edge, gen_loomhouse.py); (3) 14 cameo
+  charsets were WebP named .png and crashed the engine on 525 (re-saved as PNG). Walked to: Cocoonfall approach (Ch3).
+- Next: Ch3 Matriarch -> Ch4 -> the 160 -> 580 seam -> Ch5 -> Interlude I; GIF docs/cutscene_previews/ch05_key_events.gif.
