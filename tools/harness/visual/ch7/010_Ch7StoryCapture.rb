@@ -172,14 +172,12 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch7story")
       log("names: #{e.message}")
     end
 
-    # one frame folder for the whole run; record() resets the frame counter, so keep the numbering across segments
-    def c7_shots(on)
+    # CH7_SHOTS=1: one frame folder per key beat (Captures/ch7_<seg>), every CH7_EVERY-th frame, only while a beat plays
+    def c7_shots(on, seg = nil)
       return if ENV["CH7_SHOTS"] != "1"
-      if on
-        record("ch7_story")
-        @shots = @c7_kept if @c7_kept
-      else
-        @c7_kept = @shots
+      if on && seg
+        record("ch7_#{seg}")
+      elsif !on
         stop
       end
     end
@@ -262,7 +260,6 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch7story")
         log("RESULT by hand (CH7_FROM=gym, a re-test): V127 4, V128 2, S118, S119, :ch7_ledger :reassure")
         return c7_second_half(t0)
       end
-      c7_shots(true)
       # --- the Leach Road, walked: 620 -> 632 -> 621 (the Escort) -> 630 -> 634 -> 633
       c7_settle
       c7_exit("620 -> 632 the Kneeling Stones", 129, 35, 632)
@@ -274,6 +271,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch7story")
       c7_exit("630 -> 634 Wormwood Lea", 37, 55, 634)
       c7_exit("634 -> 633 the Gutterfall", 38, 53, 633)
       # --- 633 "Down": the lift-cage (0 -> 1), down to 220
+      c7_shots(true, "down")
       ok, f = c7_walk(40, 93, :touch, [], 20000)
       c7_run(3000, 5) { $game_map.map_id == 220 && c7_idle? }
       log("RESULT down: ok=#{ok} #{c7_state} frames=#{f}")
@@ -282,6 +280,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch7story")
       f = c7_run(3000) { c7_selfsw("Arrival (Mirefen)") && c7_idle? }
       log("RESULT arrival: selfA=#{c7_selfsw('Arrival (Mirefen)').inspect} #{c7_state} frames=#{f}")
       c7_fail("the arrival did not play") if !c7_selfsw("Arrival (Mirefen)")
+      c7_shots(false)
       # --- offer 1 at the Sweet Market
       ok, f = c7_walk(21, 31, :use)
       log("RESULT offer 1: ok=#{ok} selfA=#{c7_selfsw('Sweetrot Vendor').inspect} #{c7_state} frames=#{f}")
@@ -293,7 +292,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch7story")
       c7_fail("the Gym door let the player in at CH7_STEP #{$game_variables[127]}") if $game_map.map_id != 220
       # --- 223: the Quiet Ward
       ok, f = c7_walk(31, 11, :touch)
-      c7_shots(true)
+      c7_shots(true, "ward")
       f = c7_run(8000) { $game_map.map_id == 223 && $game_variables[127] >= 2 && c7_idle? }
       log("RESULT quiet ward: #{c7_state} frames=#{f}")
       c7_fail("The Quiet Ward did not reach 2") if $game_variables[127] < 2
@@ -303,6 +302,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch7story")
       log("RESULT R.A. + J2: ok=#{ok} ch7_ledger=#{pf_choice(:ch7_ledger).inspect} bond=#{(Prismfall::Bonds.get(:JUNO) rescue (pf_bond(:JUNO) rescue '?'))} " \
           "battles=#{Ch7Cap.battles.inspect} #{c7_state} frames=#{f + f2}")
       c7_fail("J2 did not reach 3 / S118") if $game_variables[127] < 3 || !$game_switches[118]
+      c7_shots(false)
       # --- out to 220: offer 2 walks up the walkway; the medicine-runner goes to the Fen at dusk, Corvin points
       c7_exit("223 -> 220", 12, 18, 220)
       f = c7_run(6000) { c7_selfsw("Offer 2 (walkway)") && c7_selfsw("The Fen (dusk)") && c7_idle? }
@@ -311,11 +311,13 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch7story")
       c7_fail("offer 2 / the medicine-runner did not play") if !c7_selfsw("Offer 2 (walkway)") || !c7_selfsw("The Fen (dusk)")
       # --- 648 the Weeping Fen: Field Notes, Brother Wick (3 -> 4, S119)
       c7_exit("220 -> 648 the Weeping Fen (south pier)", 21, 39, 648)
+      c7_shots(true, "wick")
       ok, f = c7_walk(37, 33, :use, [], 20000)
       f2 = c7_run(6000) { $game_variables[127] >= 4 && c7_idle? }
       log("RESULT wick: ok=#{ok} fen_notes=#{pfm_get(:ch7_fen_notes).inspect} talkdown=#{(pf_cond('standing(:HOLLOW) >= 4 || choice(:ch5_lowlight_testimony) == :someone_else') rescue '?').inspect} " \
           "battles=#{Ch7Cap.battles.last.inspect} #{c7_state} frames=#{f + f2}")
       c7_fail("Brother Wick did not reach 4 / S119") if $game_variables[127] < 4 || !$game_switches[119]
+      c7_shots(false)
       c7_exit("648 -> 220 (north-west pier)", 18, 0, 220)
       # --- 223: Invoice
       c7_exit("220 -> 223", 31, 11, 223)
@@ -352,7 +354,6 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch7story")
       c7_g6("232 cross 1, island refill", 232, 13, 16, :use)
       c7_g6("232 cross 2, basin B <- 5 (7)", 232, 25, 10, :use, [1])
       c7_g6("232 the arena bridge", 232, 14, 4, :touch, [], 233)
-      c7_shots(true)
       c7_g6("Corvin", 233, 10, 5, :use)
       f = c7_run(1200) { c7_idle? && $game_variables[127] >= 5 }
       Ch7Cap.gym = false
@@ -367,6 +368,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch7story")
     def c7_ward(t0)
       # --- 220: the Ward Night, then the close
       ok, f = c7_walk(31, 12, :touch, [], 20000)
+      c7_shots(true, "night")
       f2 = c7_run(20000) { $game_variables[127] >= 7 && $game_map.map_id == 220 && c7_idle? }
       log("RESULT ward night + close: ward_night=#{pfm_get(:ch7_ward_night).inspect} STORY_CHAPTER=#{$game_variables[102]} " \
           "quest=#{($PokemonGlobal.pf_quests[:eighteen_roads] rescue nil).inspect} story_items=#{(PrismfallMaps.flags[:story_items] rescue nil).inspect} " \
