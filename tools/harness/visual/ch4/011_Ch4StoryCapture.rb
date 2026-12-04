@@ -8,8 +8,8 @@
 #   Larch's Tide Tables (-> 7) -> the Gale Post desk (STORY_CHAPTER 5) -> the towpath gatekeeper.
 #   Then Ch5: 591 Juno's letter (CH5_STEP -> 1) -> 594 the Four Ways (-> 2) -> 582 the scanner (-> 3).
 # Hand transfers (c4_goto) between maps only; no CH4_STEP / CH5_STEP is ever set by hand after the start (0).
-# Two hand transfers stand in for roads: into 174 (Gym 3's basins are not walked here; build.py's g3 proofs pass), and
-# 160 -> 580 (Gemini's 160 has no exit into 580 yet: REFINE_QUEUE P0). Battles are auto-won; choices from CH4_CHOICES
+# One hand transfer stands in for a road: into 174 (Gym 3's basins are not walked here; build.py's g3 proofs pass).
+# 160 <-> 580 is WALKED both ways through the towpath gate (story_ch4.py opens the seam). Battles are auto-won; choices from CH4_CHOICES
 # (0-based, in order: K2 opener, the Mourner, "does he bite", :ch4_teo, the kitchen, Pick One, Larch x2, the tea, Juno),
 # default 0,0,1,2,1,2,1,1,0,0 (:kind, :confront). No frames unless CH4_SHOTS=1 (PNG every 30th, one folder per key beat: ch4_k2,
 # ch4_ebbmouth, ch4_vote, ch4_night, ch4_gym, ch4_larch; delete frames/ch4_* and captures_keep/ch4_* after). RESULT lines in demo.log; a failed stage stops (FAIL).
@@ -120,6 +120,27 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch4story")
           how == :touch ? $game_player.move_generic(dir) : $game_player.turn_generic(dir)
           next
         end
+        $game_player.move_generic(d)
+      end
+    end
+
+    # walk until next to (tx, ty), using nothing -> [ok, frames]
+    def c4_walk_near(tx, ty, limit = 6000)
+      f = 0; stuck = 0
+      loop do
+        Graphics.update; Input.update
+        $scene.update
+        f += 1
+        return [false, f] if f > limit
+        next if c4_busy?
+        d = c4_route(tx, ty)
+        return [true, f] if d == 0
+        if d.nil?
+          stuck += 1
+          return [false, f] if stuck > 90
+          next
+        end
+        stuck = 0
         $game_player.move_generic(d)
       end
     end
@@ -269,6 +290,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch4story")
       # --- 160 the morning after
       c4_wait("the morning after") { $game_variables[124] >= 5 }
       log("RESULT morning: pearl=#{$bag.quantity(:BIGPEARL)} char=#{pfm_has?(:SMOKEDCHAR).inspect} tone=#{$game_screen.tone.red.round}")
+      # the towpath gate holds at step 5 (its two tiles are the way into 580 from step 7)
+      c4_goto(160, 56, 36, 6)
+      c4_step("the towpath gate at step 5", 160, 58, 36, :touch)
+      c4_fail("the towpath gate let the player through at CH4_STEP 5") if $game_map.map_id != 160
       c4_goto(160, 46, 15, 8)                 # across the river (hand transfer on the map; no step lives on the way)
       c4_step("the Tidelock door", 160, 46, 13, :touch, 170)
       # --- Gym 3 (basins not walked: build.py proves g3_practice and g3_basin) -> 174 Marisol
@@ -291,12 +316,22 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch4story")
       log("RESULT close: STORY_CHAPTER=#{$game_variables[102]} quest=#{($PokemonGlobal.pf_quests[:ch4_eighteen_roads] rescue nil).inspect}")
       c4_step("out of the Center", 161, 10, 15, :touch, 160)
       c4_run(40) { false }
-      c4_goto(160, 58, 36, 2)                 # across the river to the east edge (hand transfer; no step lives on the way)
+      # the Center to the east edge on foot if the router finds the bridges; else a hand transfer on the same map
+      ok, f = c4_walk_near(58, 37)
+      log("RESULT walk to the towpath: ok=#{ok} #{c4_state} frames=#{f}")
+      c4_goto(160, 56, 36, 6) if !ok
       c4_step("the towpath gatekeeper", 160, 58, 37, :use)
       log("RESULT ch4 done: #{c4_state} secs=#{(System.uptime - t0).round(1)}")
-      # --- Ch5: the P0 seam (160 x 59 is solid) is crossed by hand; then 591 -> 594 -> 582
-      c4_goto(580, 1, 44, 6)
-      log("RESULT seam: crossed 160 -> 580 by hand transfer (Gemini's 160 has no exit there yet)")
+      # --- the seam, walked: the gate tile -> 580 (1, 44); 580's west edge -> 160 (57, 36), not back onto the gate; again
+      c4_step("the towpath gate (east)", 160, 58, 36, :touch, 580)
+      log("RESULT seam east: #{c4_state}")
+      c4_step("580's west edge (back)", 580, 0, 44, :touch, 160)
+      c4_run(90) { false }
+      log("RESULT seam west: #{c4_state}")
+      c4_fail("landing from 580 bounced the player back") if $game_map.map_id != 160
+      c4_step("the towpath gate (east again)", 160, 58, 36, :touch, 580)
+      log("RESULT seam: 160 <-> 580 walked both ways, no hand transfer")
+      # --- Ch5 (the Lock Road's maps between 580 and 594 are not walked here: hand transfers between maps)
       c4_goto(591, 10, 14, 8)
       c4_step("591 Juno's letter", 591, 7, 11, :use)
       c4_wait("ch5 step 1") { $game_variables[125] >= 1 }

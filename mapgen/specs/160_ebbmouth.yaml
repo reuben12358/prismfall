@@ -2182,7 +2182,8 @@ events:
     trigger: touch
     move: fixed
     through: true
-  - commands: []
+  - commands:
+    - transfer: {map: 580, x: 1, y: 44, dir: right}
     trigger: touch
     move: fixed
     cond:
@@ -2202,7 +2203,8 @@ events:
     trigger: touch
     move: fixed
     through: true
-  - commands: []
+  - commands:
+    - transfer: {map: 580, x: 1, y: 44, dir: right}
     trigger: touch
     move: fixed
     cond:

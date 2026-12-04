@@ -29,7 +29,8 @@ CH4_STEP (V124, design/FLAGS.md), map by map:
   161 / 160            the close: Hesper's letter, Kestrel's note or the nurse; the towpath gatekeeper; V102 = 5
 Not here: Bersi's page after S112 (168 is the Trials' pf_trial_talk(:BERSI)), the Half-Tally board (Trials),
 the Frostflat Causeway / Rehearsal (no story events). 167's towpath gate east is staged at 160's east edge, where
-Gemini's 580 lands (580 warps to 160 (58, 36)); 160's x = 59 has no exit yet (REFINE_QUEUE P0 for Gemini).
+Gemini's 580 lands. 160's x = 59 is solid, so the layer opens the seam itself: the two gate tiles (58, 35..36) warp
+to 580 (1, 44) from step 7, and 580's "To Ebbmouth" warps land at 160 (57, 36).
 
 Run after the layouts that write these specs:
     python3 -I layouts/story_ch4.py && python3 -I build.py 160 161 164 166 167 170 174 561 562 566 570 571 577 578 --no-preview"""
@@ -48,7 +49,9 @@ FILES = {566: '566_spinners_rise.yaml', 577: '577_frostwick_pass.yaml', 570: '57
          575: '571_frostwick_interiors.yaml', 578: '578_rimewood_path.yaml', 562: '562_rimewood.yaml',
          561: '561_route6.yaml', 160: '160_ebbmouth.yaml', 161: '161_ebbmouth_interiors.yaml',
          164: '161_ebbmouth_interiors.yaml', 166: '166_reyes_cellar.yaml', 167: '167_ebbmouth_mill_quay.yaml',
-         170: '170_tidelock_gym.yaml', 174: '174_tidelock_gym_174.yaml'}
+         170: '170_tidelock_gym.yaml', 174: '174_tidelock_gym_174.yaml', 580: '580_the_reedholms.yaml'}
+# 580's five "To Ebbmouth" warps (0, 42..46) pointed at 160 (58, 36), which is now a gate tile: land at (57, 36)
+SEAM_580 = {'to': {'map': 160, 'x': 57, 'y': 36, 'dir': 'left'}}
 SECURITY = 'trainer_SCIENTIST'          # Meridian Security, as story_ch5 dresses it (the Directorate comes in Ch6)
 GRUNT_M, GRUNT_F = 'trainer_HOLLOW_GRUNT_M', 'trainer_HOLLOW_GRUNT_F'
 
@@ -758,8 +761,12 @@ def events_160_night():
               page([N('Towpath Gatekeeper', "Gate's shut.")], 'NPC 03', 'up'),
               page([N('Towpath Gatekeeper', "The towpath east. The Reedholms, the Icecutters' Haul, the Locks, and up onto the Crownland. Lumen's four days on foot."),
                     N('Towpath Gatekeeper', "Or one by airship, if you're rich. You're not rich.")], 'NPC 03', 'up', cond=V(7))), 58, 37),
+    # The towpath gate IS the way into 580 (Gemini's 160 has no exit there: x = 59 is solid, P0 since 11-27): the last
+    # walkable column's two tiles turn you back until step 7, then carry you to 580's west arrival. 580's own
+    # "To Ebbmouth" warps are re-aimed one tile inland (SEAM_580 below), so coming back never lands on these.
     ] + touch_strip('Towpath gate', [(58, 35), (58, 36)],      # (58, 37) is the gatekeeper's own tile
-                    [page(step_back(N('Towpath Gatekeeper', "Gate's shut."))), page([], cond=V(7))]) + [
+                    [page(step_back(N('Towpath Gatekeeper', "Gate's shut."))),
+                     page([{'transfer': {'map': 580, 'x': 1, 'y': 44, 'dir': 'right'}}], cond=V(7))]) + [
         at(ev('Towpath east sign', page(["SIGN: THE TOWPATH EAST — The Lock Road. The Reedholms · the Icecutters' Haul · Brassfall · the Icefall Locks · LUMEN CITY."])), 57, 35),
     ]
 
@@ -1085,6 +1092,7 @@ def main():
                 raise SystemExit('story_ch4: no event %r on map %d' % (name, mid))
             print('map %d: %-28s %d changed' % (mid, name, n))
     print('map 577: Hrodgar %d changed' % edit_at(FILES[577], 577, (37, 16), HRODGAR))
+    print('map 580: To Ebbmouth %d changed' % sum(edit_at(FILES[580], 580, (0, y), SEAM_580) for y in range(42, 47)))
     # the built K2 at (11, 7): retired (Kestrel stands in the road's real gap now)
     print('map 561: built K2 %d changed' % SL.set_pages_at(FILES[561], 561, (11, 7), [page([])], TAG, name='Kestrel (built K2, retired)'))
 

@@ -23,28 +23,33 @@ events:
 - type: warp
   name: To Ebbmouth
   at: [0, 42]
-  to: {map: 160, x: 58, y: 36, dir: left}
+  to: {map: 160, x: 57, y: 36, dir: left}
   se: Door exit
+  story_fields: ch4
 - type: warp
   name: To Ebbmouth
   at: [0, 43]
-  to: {map: 160, x: 58, y: 36, dir: left}
+  to: {map: 160, x: 57, y: 36, dir: left}
   se: Door exit
+  story_fields: ch4
 - type: warp
   name: To Ebbmouth
   at: [0, 44]
-  to: {map: 160, x: 58, y: 36, dir: left}
+  to: {map: 160, x: 57, y: 36, dir: left}
   se: Door exit
+  story_fields: ch4
 - type: warp
   name: To Ebbmouth
   at: [0, 45]
-  to: {map: 160, x: 58, y: 36, dir: left}
+  to: {map: 160, x: 57, y: 36, dir: left}
   se: Door exit
+  story_fields: ch4
 - type: warp
   name: To Ebbmouth
   at: [0, 46]
-  to: {map: 160, x: 58, y: 36, dir: left}
+  to: {map: 160, x: 57, y: 36, dir: left}
   se: Door exit
+  story_fields: ch4
 - type: warp
   name: Voltaic Sluiceworks Door
   at: [18, 14]
@@ -61,8 +66,7 @@ events:
   name: Reedholms Road Sign
   at: [8, 43]
   post: false
-  text: THE REEDHOLMS — The Lock Road. ← Ebbmouth · → the Icecutters' Haul · ↑ the Sluiceworks dam. The boardwalks are re-laid every spring. This spring
-    they weren't.
+  text: THE REEDHOLMS — The Lock Road. ← Ebbmouth · → the Icecutters' Haul · ↑ the Sluiceworks dam. The boardwalks are re-laid every spring. This spring they weren't.
 - type: sign
   name: Sluiceworks Dam Sign
   at: [15, 19]
@@ -85,8 +89,7 @@ events:
     graphic: {sprite: NPC 03, dir: down}
     trigger: action
     move: fixed
-    commands: ['Eel-weir Keeper: Since they blew the intake it''s run like a clock.', 'Eel-weir Keeper: Meridian''s still fixing it. I hope they take their
-        time.']
+    commands: ['Eel-weir Keeper: Since they blew the intake it''s run like a clock.', 'Eel-weir Keeper: Meridian''s still fixing it. I hope they take their time.']
 - type: event
   name: Fisher at the Veil
   at: [12, 71]
@@ -97,8 +100,8 @@ events:
     - if: defined?(pf_trial_ready?) && pf_trial_ready?(:VEIL_FISHER)
       then:
       - {script: 'pf_trial_talk(:VEIL_FISHER)'}
-      else: ['Fisher at the Veil: Holmsby. The Ebb took it in AF 296.', 'Fisher at the Veil: Didn''t flood it. Lifted the river clean off its bed and left
-          it hanging.', 'Fisher at the Veil: My sister''s house is in there. Still dry, I''d bet.', 'Fisher at the Veil: You''ll go in? Nobody goes in.']
+      else: ['Fisher at the Veil: Holmsby. The Ebb took it in AF 296.', 'Fisher at the Veil: Didn''t flood it. Lifted the river clean off its bed and left it hanging.',
+        'Fisher at the Veil: My sister''s house is in there. Still dry, I''d bet.', 'Fisher at the Veil: You''ll go in? Nobody goes in.']
 - type: event
   name: Teo on the Channel 1
   at: [55, 43]
@@ -112,8 +115,8 @@ events:
       - '\pf[TEO,smug]Teo: Don''t wave. You''ll make me look like I''ve got friends.'
       - if: defined?(pf_choice) && pf_choice(:ch4_teo) == :confront
         then: ['\pf[TEO,smug]Teo: Mari says you sat in the kitchen with her. Nobody sits in the kitchen with her when she''s like that. Not even me. ...Thanks.']
-        else: ['\pf[TEO,smug]Teo: You told the Lattice man you didn''t see my face. You were a foot from my face. I owe you. The Hollow pay their debts.
-            Eventually. In eels.']
+        else: ['\pf[TEO,smug]Teo: You told the Lattice man you didn''t see my face. You were a foot from my face. I owe you. The Hollow pay their debts. Eventually.
+            In eels.']
       - '\pf[TEO,sad]Teo: Tell her I''m eating. Don''t tell her where.'
       - (The punt slides quietly back into the reeds.)
       - {script: 'pfm_set(:ch5_teo_reedholms)'}
@@ -131,8 +134,8 @@ events:
       - '\pf[TEO,smug]Teo: Don''t wave. You''ll make me look like I''ve got friends.'
       - if: defined?(pf_choice) && pf_choice(:ch4_teo) == :confront
         then: ['\pf[TEO,smug]Teo: Mari says you sat in the kitchen with her. Nobody sits in the kitchen with her when she''s like that. Not even me. ...Thanks.']
-        else: ['\pf[TEO,smug]Teo: You told the Lattice man you didn''t see my face. You were a foot from my face. I owe you. The Hollow pay their debts.
-            Eventually. In eels.']
+        else: ['\pf[TEO,smug]Teo: You told the Lattice man you didn''t see my face. You were a foot from my face. I owe you. The Hollow pay their debts. Eventually.
+            In eels.']
       - '\pf[TEO,sad]Teo: Tell her I''m eating. Don''t tell her where.'
       - (The punt slides quietly back into the reeds.)
       - {script: 'pfm_set(:ch5_teo_reedholms)'}
@@ -150,8 +153,8 @@ events:
       - '\pf[TEO,smug]Teo: Don''t wave. You''ll make me look like I''ve got friends.'
       - if: defined?(pf_choice) && pf_choice(:ch4_teo) == :confront
         then: ['\pf[TEO,smug]Teo: Mari says you sat in the kitchen with her. Nobody sits in the kitchen with her when she''s like that. Not even me. ...Thanks.']
-        else: ['\pf[TEO,smug]Teo: You told the Lattice man you didn''t see my face. You were a foot from my face. I owe you. The Hollow pay their debts.
-            Eventually. In eels.']
+        else: ['\pf[TEO,smug]Teo: You told the Lattice man you didn''t see my face. You were a foot from my face. I owe you. The Hollow pay their debts. Eventually.
+            In eels.']
       - '\pf[TEO,sad]Teo: Tell her I''m eating. Don''t tell her where.'
       - (The punt slides quietly back into the reeds.)
       - {script: 'pfm_set(:ch5_teo_reedholms)'}
@@ -163,8 +166,8 @@ events:
   - trigger: action
     commands:
     - if: defined?(pf_choice) && pf_choice(:ch4_teo) == :report
-      then: ['WANTED POSTER: "TEO REYES — WANTED — SABOTAGE OF THE MERIDIAN TIDAL LATTICE." Someone has drawn him a moustache. Under it, smaller: "HE PULLED
-          PELLA OUT."']
+      then: ['WANTED POSTER: "TEO REYES — WANTED — SABOTAGE OF THE MERIDIAN TIDAL LATTICE." Someone has drawn him a moustache. Under it, smaller: "HE PULLED PELLA
+          OUT."']
       else: ['A smoke-blackened tally board nailed to the reed hut: "SPRING BOARDWALK REPAIRS — DEFERRED UNTIL THE EBB SETTLES."']
 - type: event
   name: Reed-cutter
@@ -175,8 +178,8 @@ events:
     commands:
     - if: defined?(pf_choice) && pf_choice(:ch4_teo) == :report
       then: ['Reed-cutter: Those went up on every hut from here to the Haul. They came down again on every hut, too. Wasn''t me. Mostly.']
-      else: ['Reed-cutter: The Ebb flips twice a day out here when the Lattice isn''t choking it. Leave a punt untied at dusk and it drifts clean down to
-          the Sunk Holm.']
+      else: ['Reed-cutter: The Ebb flips twice a day out here when the Lattice isn''t choking it. Leave a punt untied at dusk and it drifts clean down to the Sunk
+          Holm.']
 - type: event
   name: Heron Islet Wingull
   at: [69, 39]
