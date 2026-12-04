@@ -37,7 +37,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch14story")
     def c14_shots_on
       return if ENV["CH14_SHOTS"] != "1"
       if !@c14_dir
-        record(ENV["CH14_FROM"].to_s.empty? ? "ch14_story" : "ch14_story_b"); @c14_dir = @rec
+        record({ "gym" => "ch14_story_b", "raid" => "ch14_story_c" }[ENV["CH14_FROM"].to_s] || "ch14_story"); @c14_dir = @rec
       else
         @rec = @c14_dir                                  # resume without starting the count again
       end
@@ -224,7 +224,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch14story")
       t0 = System.uptime
       self.every = (ENV["CH14_EVERY"] || "120").to_i
       self.auto = true
-      if ENV["CH14_FROM"] != "gym"
+      if ENV["CH14_FROM"].to_s.empty?
         # --- 770 Vigil: up to the Grave Glass at the north gate
         $game_map.setup(770)
         $game_player.moveto(37, 16); $game_player.turn_up
@@ -269,52 +269,61 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch14story")
         $game_map.need_refresh = true
         c14_hand("CH14_FROM=gym: started at CH14_STEP 6 by the gym door")
       end
-      # --- Gym 13, walked (puzzles/lamps.py)
-      c14_shots_off
-      c14_goto(360, 64, 15, 8)
-      c14_step("the gym door", 360, 64, 14, :touch, [], 370)
-      Ch14Cap.gym = true
-      n0 = Ch14Cap.battles.length
-      c14_settle
-      c14_step("370 T1", 370, 9, 11, :use)
-      c14_step("370 T2", 370, 9, 8, :use)
-      log("RESULT 370: S368=#{$game_switches[368]}")
-      c14_step("370 north gate", 370, 12, 5, :touch, [], 371)
-      c14_settle
-      c14_step("371 M2", 371, 12, 8, :use)
-      c14_step("371 M3", 371, 18, 8, :use)
-      c14_step("371 M4", 371, 18, 15, :use)
-      log("RESULT 371: S365=#{$game_switches[365]}")
-      c14_step("371 north gate", 371, 15, 5, :touch, [], 372)
-      c14_settle
-      c14_step("372 Q1 (1)", 372, 11, 22, :use)
-      c14_step("372 Q1 (2)", 372, 11, 22, :use)
-      log("RESULT 372 glow: V365=#{$game_variables[365]}")
-      c14_step("372 Boulder 1 up (1)", 372, 11, 12, :use, [], nil, from: [11, 13])
-      c14_step("372 Boulder 1 up (2)", 372, 11, 11, :use, [], nil, from: [11, 12])
-      log("RESULT 372 glow: V365=#{$game_variables[365]}")
-      c14_step("372 the winch", 372, 13, 22, :use, [0])
-      c14_step("372 Boulder 2 up (1)", 372, 19, 12, :use, [], nil, from: [19, 13])
-      c14_step("372 Boulder 2 up (2)", 372, 19, 11, :use, [], nil, from: [19, 12])
-      log("RESULT 372: V365=#{$game_variables[365]} S366=#{$game_switches[366]}")
-      c14_step("372 north gate", 372, 15, 5, :touch, [], 373)
-      c14_settle
-      c14_shots_on
-      Ch14Cap.gym = false
-      c14_step("Bastian (Gym 13)", 373, 13, 7, :use)
-      f = c14_run(1200) { c14_idle? && $game_variables[135] >= 7 }
-      log("RESULT gym 13: #{c14_state} badge13=#{$player.badges[12].inspect} TM76=#{$bag.quantity(:TM76)} " \
-          "battles=#{Ch14Cap.battles[n0..-1].inspect} frames=#{f}")
-      c14_fail("Gym 13 did not end on CH14_STEP 7 with the badge") if $game_variables[135] < 7 || !$player.badges[12]
-      # --- 363: the Ring-Day, the badge case, the raid
-      c14_goto(363, 11, 49, 8)
-      c14_settle
-      c14_step("the Ring-Day", 363, 11, 46, :use)
-      c14_wait_step(8, "the Ring-Day")
-      log("RESULT ring: MEGARING=#{$bag.quantity(:MEGARING)} AGGRONITE=#{$bag.quantity(:AGGRONITE)} " \
-          "quest=#{(Prismfall::Trials.state(:OS_RING_DAY) rescue '?').inspect}")
-      c14_step("the badge case", 363, 6, 28, :use)
-      c14_wait_step(9, "the badge case")
+      if ENV["CH14_FROM"] == "raid"                     # the last third: the raid replays from the bench
+        $game_variables[135] = 9; $game_switches[138] = true
+        12.times { |i| $player.badges[i] = true }; $player.badges[12] = true
+        pf_choose(:ch14_telemetry, :sabotage) if pf_choice(:ch14_telemetry).nil?
+        c14_hand("CH14_FROM=raid: started at CH14_STEP 9 (the badge case done, :sabotage)")
+        c14_shots_on
+        c14_goto(363, 7, 29, 8)
+      else
+        # --- Gym 13, walked (puzzles/lamps.py)
+        c14_shots_off
+        c14_goto(360, 64, 15, 8)
+        c14_step("the gym door", 360, 64, 14, :touch, [], 370)
+        Ch14Cap.gym = true
+        n0 = Ch14Cap.battles.length
+        c14_settle
+        c14_step("370 T1", 370, 9, 11, :use)
+        c14_step("370 T2", 370, 9, 8, :use)
+        log("RESULT 370: S368=#{$game_switches[368]}")
+        c14_step("370 north gate", 370, 12, 5, :touch, [], 371)
+        c14_settle
+        c14_step("371 M2", 371, 12, 8, :use)
+        c14_step("371 M3", 371, 18, 8, :use)
+        c14_step("371 M4", 371, 18, 15, :use)
+        log("RESULT 371: S365=#{$game_switches[365]}")
+        c14_step("371 north gate", 371, 15, 5, :touch, [], 372)
+        c14_settle
+        c14_step("372 Q1 (1)", 372, 11, 22, :use)
+        c14_step("372 Q1 (2)", 372, 11, 22, :use)
+        log("RESULT 372 glow: V365=#{$game_variables[365]}")
+        c14_step("372 Boulder 1 up (1)", 372, 11, 12, :use, [], nil, from: [11, 13])
+        c14_step("372 Boulder 1 up (2)", 372, 11, 11, :use, [], nil, from: [11, 12])
+        log("RESULT 372 glow: V365=#{$game_variables[365]}")
+        c14_step("372 the winch", 372, 13, 22, :use, [0])
+        c14_step("372 Boulder 2 up (1)", 372, 19, 12, :use, [], nil, from: [19, 13])
+        c14_step("372 Boulder 2 up (2)", 372, 19, 11, :use, [], nil, from: [19, 12])
+        log("RESULT 372: V365=#{$game_variables[365]} S366=#{$game_switches[366]}")
+        c14_step("372 north gate", 372, 15, 5, :touch, [], 373)
+        c14_settle
+        c14_shots_on
+        Ch14Cap.gym = false
+        c14_step("Bastian (Gym 13)", 373, 13, 7, :use)
+        f = c14_run(1200) { c14_idle? && $game_variables[135] >= 7 }
+        log("RESULT gym 13: #{c14_state} badge13=#{$player.badges[12].inspect} TM76=#{$bag.quantity(:TM76)} " \
+            "battles=#{Ch14Cap.battles[n0..-1].inspect} frames=#{f}")
+        c14_fail("Gym 13 did not end on CH14_STEP 7 with the badge") if $game_variables[135] < 7 || !$player.badges[12]
+        # --- 363: the Ring-Day, the badge case, the raid
+        c14_goto(363, 11, 49, 8)
+        c14_settle
+        c14_step("the Ring-Day", 363, 11, 46, :use)
+        c14_wait_step(8, "the Ring-Day")
+        log("RESULT ring: MEGARING=#{$bag.quantity(:MEGARING)} AGGRONITE=#{$bag.quantity(:AGGRONITE)} " \
+            "quest=#{(Prismfall::Trials.state(:OS_RING_DAY) rescue '?').inspect}")
+        c14_step("the badge case", 363, 6, 28, :use)
+        c14_wait_step(9, "the badge case")
+      end
       f = c14_run(9000) { c14_selfsw("The Raid (Ch14)") && c14_idle? }
       log("RESULT the raid + Willing: telemetry=#{(pf_choice(:ch14_telemetry) rescue nil).inspect} S138=#{$game_switches[138]} " \
           "raid=#{c14_selfsw('The Raid (Ch14)').inspect} frames=#{f}")
@@ -406,7 +415,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch14story")
   alias c14_pbShowCommands pbShowCommands unless defined?(c14_pbShowCommands)
   def pbShowCommands(msgwindow, commands = nil, cmdIfCancel = 0, defaultCmd = 0)
     if DemoRun.auto && commands && commands.length > 1
-      pick = Ch14Cap.picks.shift || (Ch14Cap.gym ? 0 : (Ch14Cap.choices.shift || 0))
+      pick = if commands.include?("Let him look.") then (ENV["CH14_WILLING"] || "1").to_i      # "No."
+             elsif commands.include?("Feed it lies.") then (ENV["CH14_TELEMETRY"] || "1").to_i  # :sabotage
+             else Ch14Cap.picks.shift || 0                                                       # Yes
+             end
       pick = [[pick, 0].max, commands.length - 1].min
       DemoRun.log("choice #{pick}: #{commands[pick]}")
       20.times { Graphics.update }
