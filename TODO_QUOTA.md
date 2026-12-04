@@ -406,7 +406,28 @@ batch6c_zenith_spire.py); proof `mapgen/puzzles/galepost.py`; engine plan `tools
   specs after d891f1ec (11f07ec4).
 - [x] Gym 12 proof (64b0ac0c): `mapgen/puzzles/reflection.py` in MODULES (350 in 4, 351 in 26, 352 in 20; door to door,
   no soft-lock; 353 door 4); REFINE_QUEUE note (dca57e82); REVIEW verdict (6c8a118a).
-- [ ] Engine walk queued (plan `ch13story`, one waiter, 65 s between lock tries); then the GIF.
+- [x] Real engine, 2026-12-03 (`tools/harness/visual/ch13/010_Ch13StoryCapture.rb`, plan `ch13story`, slot A, 12 min):
+  CH13_STEP 3 -> 4 (344 Thinking Loudly) -> Gym 12 WALKED with the reflection (350 S362, 351 S360, 352 S361: the proof's
+  key presses, bumps and swaps done by the engine) -> 5 (354 Ilsa: badge 12, TM29) -> 6 (344 the Mindscape,
+  `:ch13_remember` :show, S135, ILSA +1) -> 7 (Veil) -> the jailer took WICK'S LETTER -> Kaito `:ch13_kaito` :encourage
+  (KAITO_TESTIFIED, ILSA 3) -> 341 bench -> 349 the tribunal (V113 2, `:ch13_rowan_testimony` :mercy, JUNO +3, ROWAN +3,
+  Kroll fought) -> 8 (343 Voss, S136) -> the Rotunda doors -> 349 the Fault -> 355 `:ch13_fault` :rowan (V113 3, S137)
+  -> 9 -> 340 dawn: card PF_ACT3_END played at V101 3 / V102 13, THEN V101 4 / V102 14 and Chapter 14's card -> 10; quest
+  "Eighteen Roads" updated, SECRETARTICLES given. `docs/cutscene_previews/ch13_key_events.gif` (2.7 MB, 92 frames of
+  that run; frames deleted).
+- [ ] **Still set by hand in the plan (not staged; for a follow-up agent, the maps now exist):** V134 0 -> 1 on **756
+  Kingsmead** ("The Scar": the spec has no CH13 event) and 1 -> 2 on **742 Mirror Mere** ("Behind, Welcome", Dask: no
+  CH13 event). 2 -> 3 + S134 on **743** is also set by hand: Gemini's own trigger strip (36-40, 22) plays it with the
+  narration as boxes; the script-worded scene is drafted in `story_ch13.py` (`THRESHOLD`, `apply_743()`, NOT called from
+  `main()`, not built, not engine-tested). The plan's log lines still say those maps are "not built".
+- [ ] Not staged / not checked against the script: 740, 741, 750 / 751 (the Circular belongs at 751, Gemini put it on
+  341), 752-754, 755, 748 (townsfolk and road beats; Gemini's text as built). The Glass Court, its undercroft and the
+  Mindscape are still [NEW] and unbuilt: the tribunal / the Fault play on 349 / 355 as stand-in sets and the Mindscape
+  is drawn in code (REFINE_QUEUE, 2026-12-02 Ch13 note). Lower Crownhaven (480) now exists and could host the Mindscape.
+- [ ] Left: Ilsa's mid-battle line "when the field turns" (no field-change bark hook; Hush's send-out line is in
+  `PrismfallSpeech::BARKS`); the engine run covered one choice path (the casing / corridor path, `:not_yet`,
+  JUNO_ESTRANGED, condemn / refuse, `:marchetti` and the Kroll-loss restart are built and `check_map_events`-clean but
+  were not played: `CH13_CHOICES`, `CH13_EVIDENCE=0`); the tribunal got few GIF frames (every 150th frame).
 
 ## Status: Chapter 14 "The Deep Seams" staging agent (Claude, 2026-12-02)
 *Running note. Layer: `mapgen/layouts/story_ch14.py` (V135 CH14_STEP) + `mapgen/ruby/026_Cragholm.rb`; checks: `ruby -c`,
