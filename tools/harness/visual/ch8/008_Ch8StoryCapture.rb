@@ -208,9 +208,9 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch8story")
     # walk onto an exit tile and through it (a real warp / door / edge: no teleport)
     def c8_exit(label, tx, ty, want)
       ok, f = c8_walk(tx, ty, :touch, [], 20000)
-      c8_run(900, 5) { $game_map.map_id == want && c8_idle? }
+      c8_run(900, 5) { Array(want).include?($game_map.map_id) && c8_idle? }
       log("RESULT walk #{label}: ok=#{ok} #{c8_state} battles=#{Ch8Cap.battles.length} frames=#{f}")
-      c8_fail("#{label}: on map #{$game_map.map_id}, not #{want}") if $game_map.map_id != want
+      c8_fail("#{label}: on map #{$game_map.map_id}, not #{want}") if !Array(want).include?($game_map.map_id)
     end
 
     def c8_settle(limit = 3000)
@@ -264,7 +264,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch8story")
       c8_fail("the Hollow faithful did not reach 2") if $game_variables[129] < 2
       c8_exit("650 -> 652 the Pyre Road", 73, 30, 652)
       # --- 652 "Say True": the strip below the gate's ridge brings the PC to the gate (2 -> 3); then up to 243
-      c8_exit("652 -> 243 the Caldera Gate (over the oath-gate)", 65, 0, 243)
+      c8_exit("652 -> 243 the Caldera Gate (over the oath-gate; The Hug takes you on to 244)", 65, 0, [243, 244])
       log("RESULT say true: ashkaar_watched=#{pfm_get(:ashkaar_watched).inspect} #{c8_state}")
       c8_fail("the oath-gate did not reach 3") if $game_variables[129] < 3 && $game_map.map_id != 244
       # --- "The Hug" (243) -> 244, then "My Father"
