@@ -367,8 +367,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch7story")
 
     def c7_ward(t0)
       # --- 220: the Ward Night, then the close
-      ok, f = c7_walk(31, 12, :touch, [], 20000)
       c7_shots(true, "night")
+      ok, f = c7_walk(31, 12, :touch, [], 20000)
       f2 = c7_run(20000) { $game_variables[127] >= 7 && $game_map.map_id == 220 && c7_idle? }
       log("RESULT ward night + close: ward_night=#{pfm_get(:ch7_ward_night).inspect} STORY_CHAPTER=#{$game_variables[102]} " \
           "quest=#{($PokemonGlobal.pf_quests[:eighteen_roads] rescue nil).inspect} story_items=#{(PrismfallMaps.flags[:story_items] rescue nil).inspect} " \
