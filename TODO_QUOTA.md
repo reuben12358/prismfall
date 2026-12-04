@@ -438,8 +438,18 @@ batch6c_zenith_spire.py); proof `mapgen/puzzles/galepost.py`; engine plan `tools
 - [x] Gym 13 proofs `mapgen/puzzles/lamps.py` (865b2a61): 370 2, 371 3 (M2 M3 M4), 372 7 + no soft-lock over 64824
   boulder layouts, 374 the colour order; REFINE_QUEUE (55c33d7c) + REVIEW (2ebc9977).
 - [x] 770 the Grave Glass (67a96076): CH14_STEP 0 -> 1 on Gemini's Vigil; the engine plan walks it.
-- [ ] Engine walk `tools/harness/visual/ch14/010_Ch14StoryCapture.rb` (plan ch14story) + ch14_key_events.gif: queued
-  on the engine slots (see the result line below once it has run).
+- [x] Engine walk `tools/harness/visual/ch14/010_Ch14StoryCapture.rb` (plan ch14story), in three runs (whole, then
+  `CH14_FROM=gym`, `CH14_FROM=raid`; 2026-12-03/04): 770 the Grave Glass 0 -> 1, 360 Sit Down 1 -> 2, the long way,
+  Larch 2 -> 3, the bread line, the screens, the Hollow, day two 3 -> 4, the meal, the Account 4 -> 5, Selectively
+  5 -> 6, Gym 13 walked on the solver's route (V365 0 -> 3, S368 / S365 / S366), Bastian 6 -> 7 (badge 13, TM76), the
+  Ring-Day 7 -> 8 (MEGARING, AGGRONITE, OS_RING_DAY done), the badge case 8 -> 9 (:sabotage, S138), the raid, Willing
+  ("No"; a run that took "Let him look" got the GO_WILLING screen), Thistle holds (Pruitt + Vance, ally Thistle;
+  the partner deregistered), the aftermath (quest log), 200 (V109 1), 930 Zainab, 206 the Lease 10 -> 11, 201
+  Marisol's letter, 209 Sahar, 204 the dry well and the well-head. By hand: 9 -> 10, 11 -> 12, 12 -> 13 (below).
+  `docs/cutscene_previews/ch14_key_events.gif` (1.6 MB, 10 parts); frames deleted.
+- [ ] Seen in the walk, for Gemini (not yet in REFINE_QUEUE): 360 (11, 45), the lip of the waterfall, is walkable
+  (the walker stood in the water); Duneholt 200 / 204 / 930 play under a heavy violet tone at CH14_STEP 10-12 (whose
+  tone rule?); 770's "House of Echoes Embalmer" calls the unregistered talk key `:OS_UNQUIET_ELECTOR`.
 - [ ] **For a follow-up agent (all 477 maps exist since Batch 6K): three Ch14 steps are still HAND-SET in the engine
   plan and played in the game by Gemini's own blobs, not by `story_ch14.py`.** Restage each from
   story/33_SCRIPT_CH14.md (the script's words, one box a line, the bracketed narration played), then make the plan walk
