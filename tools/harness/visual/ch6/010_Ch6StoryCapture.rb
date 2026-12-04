@@ -407,7 +407,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch6story")
   alias c6_pbShowCommands pbShowCommands unless defined?(c6_pbShowCommands)
   def pbShowCommands(msgwindow, commands = nil, cmdIfCancel = 0, defaultCmd = 0)
     if DemoRun.auto && commands && commands.length > 1
-      pick = Ch6Cap.gym ? (Ch6Cap.g5.shift || commands.length - 1) : (Ch6Cap.choices.shift || 0)
+      pick = if Ch6Cap.gym then (Ch6Cap.g5.shift || commands.length - 1)
+             elsif commands.map(&:to_s) == ["Yes", "No"] then 1          # a stray prompt on the way: not a story choice
+             else (Ch6Cap.choices.shift || 0)
+             end
       DemoRun.log("choice #{pick}: #{commands[pick]}")
       20.times { Graphics.update }
       return pick
