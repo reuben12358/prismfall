@@ -1040,7 +1040,9 @@ MARISOL_GYM = [
         N('Marisol', "And that badge is the Guild's word, and the Accord's, that Pokémon up to level twenty-seven will heed you."),
         N('Marisol', "Come up on the quay. I'm buying you an eel."),
         N('Marisol', "I'm buying the whole quay an eel."),
-        {'var': [STEP, 6]}, {'selfswitch': ['A', True]}])]
+        {'var': [STEP, 6]}, {'selfswitch': ['A', True]},
+        # up on the quay (Act I walk, 2026-12-04): the Race only runs north, so the Warden's Pool had no way back out
+        {'se': 'Door exit'}, {'transfer': {'map': 160, 'x': 46, 'y': 14, 'dir': 'down'}}])]
 MARISOL_RETRY = [P('MARISOL', 'happy', "Back in the water! That's the spirit. That's the ONLY spirit.", '', 'Marisol')]
 
 
@@ -1050,8 +1052,14 @@ def setpages_170():
 
 def setpages_174():
     gym = [IF('pfm?(:ch4_gym3_tried)', MARISOL_RETRY + MARISOL_GYM[-1:], [S('pfm_set(:ch4_gym3_tried)')] + MARISOL_GYM)]
+    # the pool's stair: down to the basins' north landing before the badge; after it, up the lock steps to the quay
+    # (the Race only runs north: from the landing there is no way back across the basins)
+    out = [page([{'se': 'Door exit'}, {'transfer': {'map': 173, 'x': 14, 'y': 4, 'dir': 'down'}}], trigger='touch'),
+           page([{'se': 'Door exit'}, {'transfer': {'map': 160, 'x': 46, 'y': 14, 'dir': 'down'}}], trigger='touch',
+                cond={'var': [STEP, 6]})]
     return {'Marisol': [page(gym, 'MARISOL', 'down'),
-                        page(["Marisol Reyes: Go on. The river's still running. For now."], 'MARISOL', 'down', cond={'self': 'A'})]}
+                        page(["Marisol Reyes: Go on. The river's still running. For now."], 'MARISOL', 'down', cond={'self': 'A'})],
+            'Back to the Basins': out}
 
 
 # ===================================================================================================== writing the specs

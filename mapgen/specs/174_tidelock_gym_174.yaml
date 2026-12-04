@@ -13,11 +13,26 @@ tone: [-6, -8, 4, 14]
 raw: data/raw/174.npy
 tileset: 58
 events:
-- type: warp
+- type: event
   name: Back to the Basins
   at: [10, 18]
   to: {map: 173, x: 14, y: 4, dir: down}
   se: Door exit
+  pages:
+  - commands:
+    - {se: Door exit}
+    - transfer: {map: 173, x: 14, y: 4, dir: down}
+    trigger: touch
+    move: fixed
+    story: ch4
+  - commands:
+    - {se: Door exit}
+    - transfer: {map: 160, x: 46, y: 14, dir: down}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH4_STEP, 6]
+    story: ch4
 - type: event
   name: Marisol
   at: [10, 8]
@@ -51,6 +66,8 @@ events:
         - 'Marisol: I''m buying the whole quay an eel.'
         - var: [CH4_STEP, 6]
         - selfswitch: [A, true]
+        - {se: Door exit}
+        - transfer: {map: 160, x: 46, y: 14, dir: down}
       else:
       - {script: 'pfm_set(:ch4_gym3_tried)'}
       - {script: 'pbSEPlay("Ring Glass Harmonic", 35, 60)'}
