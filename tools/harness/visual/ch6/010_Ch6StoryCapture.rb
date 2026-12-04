@@ -74,18 +74,34 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch6story")
       start = [$game_player.x, $game_player.y]
       near = ->(c) { (c[0] - tx).abs + (c[1] - ty).abs == 1 }
       return 0 if near.call(start)
-      first = { start => nil }
+      # the long roads and the Concourse are big and full of events: one search per walk, followed step by step, and
+      # searched again only when the player leaves the path or stands still on it (someone in the way)
+      key = [$game_map.map_id, tx, ty]
+      @c6_same = (@c6_last == start) ? @c6_same.to_i + 1 : 0
+      @c6_last = start
+      if @c6_key == key && @c6_same < 24 && (i = @c6_path.index(start)) && i < @c6_path.length - 1
+        nx = @c6_path[i + 1]
+        hit = C6_DIRS.find { |_d, (dx, dy)| [start[0] + dx, start[1] + dy] == nx }
+        return hit[0] if hit
+      end
+      prev = { start => nil }
       q = [start]
       until q.empty?
         c = q.shift
         C6_DIRS.each do |d, (dx, dy)|
           n = [c[0] + dx, c[1] + dy]
-          next if first.key?(n) || blocked[n] || !$game_player.passable?(c[0], c[1], d)
-          first[n] = first[c] || d
-          return first[n] if near.call(n)
+          next if prev.key?(n) || blocked[n] || !$game_player.passable?(c[0], c[1], d)
+          prev[n] = c
+          if near.call(n)
+            path = [n]
+            path.unshift(prev[path[0]]) while prev[path[0]]
+            @c6_key = key; @c6_path = path; @c6_same = 0
+            return C6_DIRS.find { |_d, (dx2, dy2)| [start[0] + dx2, start[1] + dy2] == path[1] }[0]
+          end
           q << n
         end
       end
+      @c6_key = nil
       return nil
     end
 
