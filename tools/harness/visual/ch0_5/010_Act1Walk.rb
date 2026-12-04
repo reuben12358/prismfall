@@ -302,10 +302,11 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
     end
 
     # the exits of this map that lead to map `to`, on their live pages
-    def w_exits(to)
+    def w_exits(to, only = nil)
       g = {}
       $game_map.events.each_value do |e|
         next if !e.list || ![0, 1, 2].include?(e.trigger)
+        next if only && e.name != only
         hit = e.list.any? do |c|
           (c.code == 201 && c.parameters[0] == 0 && c.parameters[1] == to) ||
             (c.code == 355 && c.parameters[0].to_s =~ /player_new_map_id\s*=\s*#{to}\b/)
@@ -319,7 +320,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
           g[[e.x, e.y]] = [:here, nil] if e.through || e.character_name.to_s == ""
         end
       end
-      if MapFactoryHelper.mapsConnected?($game_map.map_id, to)
+      if !only && MapFactoryHelper.mapsConnected?($game_map.map_id, to)
         w, h = $game_map.width, $game_map.height
         edge = []
         (0...w).each { |x| edge << [x, 0, 8] << [x, h - 1, 2] }
@@ -338,12 +339,14 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
     # walk map to map along a chain of map ids, through real exits only
     def w_go(*chain)
       chain.each do |to|
+        only = nil
+        to, only = to.first if to.is_a?(Hash)          # {map => "exit event name"}: through that exit only
         tos = Array(to)
         next if tos.include?($game_map.map_id)
         from = $game_map.map_id
         w_drive("hop #{from} -> #{to}", 40000, want_map: tos) do
           g = {}
-          tos.each { |t| g.merge!(w_exits(t)) { |_k, a, _b| a } }
+          tos.each { |t| g.merge!(w_exits(t, only)) { |_k, a, _b| a } }
           w_fail("hop #{from} -> #{to}: no exit to #{to} on map #{$game_map.map_id} (live pages)") if g.empty?
           g
         end
@@ -501,7 +504,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
     #--- Ch3: Briarwick ------------------------------------------------------------
     def w_ch3
       w_save("ch3")
-      w_go(541, 544, 540, 524, 120)
+      w_go(541, 552, 540, 524, 120)
       w_settle
       w_do("Pylon watch 1", :touch)
       w_want("Thistle (S106)") { $game_switches[106] }
@@ -533,7 +536,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
     #--- Ch4: the Hoar Road, Ebbmouth, Gym 3 ---------------------------------------
     def w_ch4
       w_save("ch4")
-      w_go(120, 566, 577, 570, 578, 562, 561)
+      w_go(120, 566, 577, 570, 578, 562, 561, 564, { 561 => "North mouth" })   # Gullcry: the cliffs' south half -> the caves -> the north half
       w_settle
       w_go(160)                                  # 561's gap strips (K2) lie on the way north
       w_wait("K2 and the arrival") { $game_variables[124] >= 1 }
