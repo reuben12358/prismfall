@@ -524,6 +524,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       w_save("ch3")
       w_go(541, 552, 540, 524, 120)
       w_settle
+      w_do("Tamsin (square)", :touch)             # :met_tamsin (the pylon's watchers wait for it)
+      w_want("met Tamsin") { pfm?(:met_tamsin) }
       w_do("Pylon watch 1", :touch)
       w_want("Thistle (S106)") { $game_switches[106] }
       # Gym 2, the Canopy (puzzles/canopy.py: Joltik 1 > Joltik 2; the webs are walked by the router's throw model)
