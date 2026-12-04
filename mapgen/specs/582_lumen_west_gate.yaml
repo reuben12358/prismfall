@@ -50,8 +50,8 @@ events:
     - 'Meridian Security: You''re on the Chair''s list. Personally. Gala guest, tomorrow night, at the Spire.'
     - 'Meridian Security: And this came for you. It''s been waiting a week. I was told you''d come up the Lock Road.'
     - {script: 'pfm_item(:GALAINVITATION, 1, "GALA INVITATION")'}
-    - '"Meridian Concord requests the pleasure of your company at the Tenth Year Gala, Meridian Spire, Lumen City. Guest of the Chair." Under the print,
-      by hand: "I''d like to hear how you''re finding the place. — A.V."'
+    - '"Meridian Concord requests the pleasure of your company at the Tenth Year Gala, Meridian Spire, Lumen City. Guest of the Chair." Under the print, by hand:
+      "I''d like to hear how you''re finding the place. — A.V."'
     - '\pf[JUNO,shocked]Juno: You''re on a LIST?'
     - '\pf[JUNO,shocked]Juno: I''m on Uncle Rowan''s list. You''re on a list with your own NAME on it.'
     - '\pf[JUNO,neutral]Juno: ...How did he know which road you''d come up?'
@@ -77,7 +77,8 @@ events:
     graphic: {sprite: trainer_SCIENTIST, dir: down}
     cond:
       var: [CH5_STEP, 3]
-  at: [6, 9]
+  at: [7, 9]
+  story_fields: act1_walk
 - type: sign
   name: Gate board
   post: false
