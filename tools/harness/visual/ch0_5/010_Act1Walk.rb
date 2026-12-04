@@ -479,7 +479,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
         it.setup(nil, 0)
       end
       w_run(30) { false }
-      order = %w[ch0 ch1 ch1b ch2 ch2b ch3 ch3b ch4 ch4b ch5 ch5a ch5b ch5c]
+      order = %w[ch0 ch1 ch1b ch2 ch2b ch3 ch3b ch4 ch4b ch5 ch5a ch5b ch5c ch5d]
       start = from.empty? ? 0 : order.index(from)
       order[start..-1].each { |c| send("w_#{c}") }
       log("RESULT ACT I DONE: #{w_state} battles=#{Act1.battles.length} choices=#{Act1.choices.length} " \
@@ -723,6 +723,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       w_do("Testimony")
       w_wait("the testimony") { $game_variables[125] >= 11 }
       w_rec_off
+    end
+
+    def w_ch5d
+      w_save("ch5d")
       w_go(952)
       w_rec("larch")
       w_wait("Larch at 3 a.m.", 30000) { $game_variables[125] >= 12 && $game_map.map_id == 106 }
