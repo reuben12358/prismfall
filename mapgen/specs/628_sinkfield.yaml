@@ -128,9 +128,27 @@ events:
   name: The Sinking Sandal
   at: [13, 19]
   pages:
-  - trigger: action
-    commands: ['(Just beside the bleached fossil rib-stones, a caravan boy''s weathered leather sandal and strap rest on the shimmering liquefied sand.)', '(As you
-        watch, it tilts and sinks, very slowly, the way a leaf goes under in a dark pond — until the glassy surface closes smooth over it.)']
+  - commands:
+    - if: (($game_player.x - 13).abs + ($game_player.y - 19).abs) <= 3
+      then:
+      - {wait: 20}
+      - {script: 'pbSEPlay("Anim/Earth1", 30, 60)'}
+      - {script: 'pfm_sink("The Sinking Sandal", 3.2)'}
+      - {script: 'pbSEPlay("Anim/Bubble1", 40, 70)'}
+      - selfswitch: [A, true]
+      else:
+      - {wait: 8}
+    trigger: parallel
+    move: fixed
+    graphic: {sprite: Object sandal, dir: down}
+    through: true
+    story: ch6
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    through: true
+    story: ch6
   fixed: true
 - type: event
   name: The Glint on the Sand (GO_SINKFIELD)

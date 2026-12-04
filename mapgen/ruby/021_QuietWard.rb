@@ -289,3 +289,19 @@ def pfm_walk_to(name, tx, ty, wait = true, limit = 400)
   end
   return true
 end
+
+# Something on loose sand (or in a pool) goes under, slowly, the way a leaf goes under in a pond: its lower part sinks
+# out of sight line by line (the bush depth grows), then the last of it fades. 628's caravan boy's sandal (Ch6).
+def pfm_sink(name, secs = 3.0)
+  ev = PrismfallStaging.char(name)
+  return false if !ev
+  h = 32
+  n = [(secs * 20).round, 8].max
+  n.times do |i|
+    ev.instance_variable_set(:@bush_depth, (h * (i + 1) / n.to_f).round)
+    ev.opacity = 255 - (200 * (i + 1) / n) if i > n * 2 / 3
+    pbWait(secs / n)
+  end
+  ev.opacity = 0
+  return true
+end

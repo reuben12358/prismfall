@@ -797,6 +797,118 @@ FILES = {180: '180_lumen_concourse.yaml', 200: '200_duneholt_terrace_bazaar.yaml
          624: '624_ossuary_of_dunes.yaml'}
 
 
+# ============================================================================================ the Crown Road (Gemini's batch 6F)
+# 612's west trestle -> 602 Candle Down -> 603 the Highwold -> 600: no step lives here (CH6_STEP stays 2), the script's
+# words replace Gemini's paraphrases on the same signs / NPCs; the six routes.py trainers are Gemini's, in place.
+# 628 Sinkfield: the caravan boy's sandal sinks as you pass (it was two bracketed boxes).
+import copy, yaml
+FILES.update({602: '602_candle_down.yaml', 603: '603_the_highwold.yaml', 628: '628_sinkfield.yaml'})
+
+
+def c6_edit(mid, fns):
+    path = os.path.join(SL.HERE, 'specs', FILES[mid])
+    chunks = open(path, encoding='utf-8').read().split('\n---\n')
+    for i, chunk in enumerate(chunks):
+        doc = yaml.safe_load(chunk)
+        if not doc or doc.get('id') != mid: continue
+        evs = doc.get('events') or []
+        for fn in fns: fn(evs)
+        lines = chunk.split('\n')
+        k = next(n for n, l in enumerate(lines) if l.startswith('events:'))
+        chunks[i] = SL._events_chunk(lines, k, evs, i == len(chunks) - 1)
+        open(path, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
+        return
+    raise SystemExit('story_ch6: no map %d' % mid)
+
+
+def c6_named(evs, name):
+    e = next((e for e in evs if e.get('name') == name), None)
+    if e is None: raise SystemExit('story_ch6: no event %r' % name)
+    return e
+
+
+def c6_sign(name, text):
+    def fn(evs): c6_named(evs, name)['text'] = text
+    return fn
+
+
+def c6_talk(name, commands):
+    def fn(evs):
+        e = c6_named(evs, name)
+        e['pages'][0]['commands'] = copy.deepcopy(commands); e['pages'][0]['story'] = TAG
+    return fn
+
+
+def c6_inspect(name, commands):
+    """a sign becomes an inspect event (the same tile, no graphic) that plays commands"""
+    def fn(evs):
+        e = c6_named(evs, name)
+        for k in [k for k in e if k not in ('name', 'at')]: del e[k]
+        e['type'] = 'event'; e['pages'] = [dict(page(copy.deepcopy(commands)), story=TAG)]
+    return fn
+
+
+OLD_PILGRIM = 'Old Pilgrim (Gap Overlook)'
+SCAR = [N('Old Pilgrim', "That's the Scar. Where the Glassfall came down, ten years back."),
+        N('Old Pilgrim', "Forty of them, in there."),
+        N('Old Pilgrim', "Nobody lights candles for those. The Accord says it's \"not encouraged\".")]
+GAP_CAIRN = [
+    "From here the Crownwall has one gap in it, a notch in the white, and through it, very far off, something glitters "
+    "on the inside of the wall like frost on a window.",
+    {'raw': [203, [4, 6, 4]]}, {'wait': 24}, S('pfm_flash(230, 240, 255, 6, 70)'), {'wait': 10},    # the glitter
+    S('pfm_flash(230, 240, 255, 6, 50)'), {'wait': 16}, S('pfm_pan_home(24)'),
+    MV(OLD_PILGRIM, ['face_player'])] + SCAR
+CROWN_ROAD = {
+    602: [c6_sign('Candle Down East Sign', "CANDLE DOWN — The Crown Road. ↙ Wallshadow Row · ↘ the Meridian Mainline · ↑ the "
+                  "Highwold. Light one for whoever you've lost."),
+          c6_sign('Roadside Candle Cairn W', "Twelve candles in the niche. Twelve on the next one. And the next."),
+          c6_sign('Roadside Candle Cairn E', "Twelve candles in the niche. Twelve on the next one. And the next."),
+          c6_inspect('Crownwall Gap Cairn', GAP_CAIRN),
+          c6_talk(OLD_PILGRIM, [MV(OLD_PILGRIM, ['face_player'])] + SCAR),
+          c6_talk('Crown Road Pilgrim', [N('Pilgrim', "News travels round the Crown Road faster than the Gale Post."),
+                                         N('Pilgrim', "Every cairn from here to Kingsmead's got twelve on it."),
+                                         N('Pilgrim', "I didn't know any of them. I light them anyway."),
+                                         N('Pilgrim', "Somebody should be counting.")])],
+    603: [c6_sign('Highwold SW Sign', "THE HIGHWOLD — The Crown Road, north. ↓ Candle Down · → the Brass Dunes & Ossaria · "
+                  "← Kingsmead (closed)."),
+          c6_sign('The Wold Stones (Center Altar)', "Eighteen standing stones in a ring, and in the middle a flat one with "
+                  "nothing carved on it. The eighteen are worn smooth by three hundred years of hands. The middle one isn't. "
+                  "Nobody touches the middle one."),
+          c6_talk('Highwold Shepherd', [N('Shepherd', "Sheep won't graze inside the ring. Never have."),
+                                        N('Shepherd', "Not even the stupid ones, and I've some very stupid ones.")]),
+          c6_talk('Dew-Pond Girl', [N('Dew-pond Girl', "The dew-pond fills itself every morning and nobody knows how."),
+                                    N('Dew-pond Girl', "Grandad says the wold sweats. I say that's disgusting.")])]}
+INN = ('pbMessage(_INTL("Coaching-inn Keeper: Tea, bed, a horse if you\'ve money. The road north\'s clear."))\n'
+       'pbMessage(_INTL("Coaching-inn Keeper: The road east\'s full of Ashkaar envoys going to see the Sovereign about the '
+       'Shatter. They\'ve been very polite. It\'s frightening."))\n')
+
+
+def inn_keeper(evs):
+    """602: the keeper's two lines from the script; Gemini's rest-your-Pokémon offer stays after them"""
+    c = c6_named(evs, 'Coaching-Inn Keeper')['pages'][0]['commands'][0]
+    first = c['script'].split('\n', 1)
+    if 'Coaching-Inn Keeper: Tea, bed, a warm hearth' in first[0]:
+        c['script'] = INN + first[1]
+
+
+# (Halfway across, a caravan boy's sandal lies on the sand beside the path. As you watch, it sinks, very slowly, the
+#  way a leaf goes under in a pond. It's gone.)
+SANDAL = 'The Sinking Sandal'
+SANDAL_PAGES = [
+    page([IF('(($game_player.x - 13).abs + ($game_player.y - 19).abs) <= 3', [
+        {'wait': 20}, S('pbSEPlay("Anim/Earth1", 30, 60)'), S('pfm_sink("%s", 3.2)' % SANDAL),
+        S('pbSEPlay("Anim/Bubble1", 40, 70)'), {'selfswitch': ['A', True]}], [{'wait': 8}])],
+         'Object sandal', 'down', trigger='parallel', through=True),
+    page([], cond={'self': 'A'}, through=True)]
+
+
+def crown_road_main():
+    for mid, fns in CROWN_ROAD.items():
+        c6_edit(mid, fns + ([inn_keeper] if mid == 602 else []))
+        print('map %d: the Crown Road (the script\'s signs and lines)' % mid)
+    print('map 628: the sandal (%d)' % SL.set_pages(FILES[628], 628, SANDAL, SANDAL_PAGES, TAG))
+
+
 def spec_events(mid):
     import yaml
     for d in yaml.safe_load_all(open(os.path.join(SL.HERE, 'specs', FILES[mid]), encoding='utf-8')):
@@ -824,6 +936,7 @@ def main():
             print('map %d: %-36s %d of %d event(s) changed' % (mid, name, n, len(same)))
     for mid, mapping in STAGE.items():
         print('map %d: stage directions %s' % (mid, sorted(SL.replace_lines(FILES[mid], mid, mapping, TAG).values())))
+    crown_road_main()
 
 
 if __name__ == '__main__':

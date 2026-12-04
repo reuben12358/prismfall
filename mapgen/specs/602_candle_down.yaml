@@ -168,8 +168,9 @@ events:
   - graphic: {sprite: NPC 08, dir: right}
     trigger: action
     move: fixed
-    commands: ['Pilgrim: News travels round the Crown Road faster than the Gale Post.', 'Pilgrim: Every cairn from here to Kingsmead''s got twelve candles on it.
-        I didn''t know any of them. I light them anyway. Somebody should be counting.']
+    commands: ['Pilgrim: News travels round the Crown Road faster than the Gale Post.', 'Pilgrim: Every cairn from here to Kingsmead''s got twelve on it.', 'Pilgrim:
+        I didn''t know any of them. I light them anyway.', 'Pilgrim: Somebody should be counting.']
+    story: ch6
 - type: event
   name: Old Pilgrim (Gap Overlook)
   at: [18, 19]
@@ -177,8 +178,15 @@ events:
   - graphic: {sprite: NPC 18, dir: left}
     trigger: action
     move: fixed
-    commands: ['Old Pilgrim: Look through the notch in the white Crownwall... see that frost-like glitter far across the valley?', 'Old Pilgrim: That''s the Scar.
-        Where the Glassfall came down, ten years back. Forty of them, in there. Nobody lights candles for those. The Accord says it''s "not encouraged".']
+    commands:
+    - move:
+        who: Old Pilgrim (Gap Overlook)
+        route: [face_player]
+        wait: true
+    - 'Old Pilgrim: That''s the Scar. Where the Glassfall came down, ten years back.'
+    - 'Old Pilgrim: Forty of them, in there.'
+    - 'Old Pilgrim: Nobody lights candles for those. The Accord says it''s "not encouraged".'
+    story: ch6
 - type: event
   name: Coaching-Inn Keeper
   at: [87, 21]
@@ -186,10 +194,10 @@ events:
   - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     commands:
-    - {script: "pbMessage(_INTL(\"Coaching-Inn Keeper: Tea, bed, a warm hearth if you're bound for the Highwold! The road east's been full of Ashkaar envoys — terribly\
-        \ polite. It's frightening. Rest your Pokémon?\"))\nif pbConfirmMessage(_INTL(\"Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n\
-        \  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"Coaching-Inn Keeper: All fresh for the downs! Mind the candle-cairns along\
-        \ the ridge.\"))\nend"}
+    - {script: "pbMessage(_INTL(\"Coaching-inn Keeper: Tea, bed, a horse if you've money. The road north's clear.\"))\npbMessage(_INTL(\"Coaching-inn Keeper: The\
+        \ road east's full of Ashkaar envoys going to see the Sovereign about the Shatter. They've been very polite. It's frightening.\"))\nif pbConfirmMessage(_INTL(\"\
+        Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"\
+        Coaching-Inn Keeper: All fresh for the downs! Mind the candle-cairns along the ridge.\"))\nend"}
 - type: event
   name: Polite Ashkaar Envoy
   at: [91, 23]
@@ -259,7 +267,7 @@ events:
   name: Candle Down East Sign
   at: [100, 52]
   post: false
-  text: CANDLE DOWN — East Approach. ← Crown Road & Coaching Inn · → The Meridian Mainline (612).
+  text: CANDLE DOWN — The Crown Road. ↙ Wallshadow Row · ↘ the Meridian Mainline · ↑ the Highwold. Light one for whoever you've lost.
 - type: sign
   name: Highwold Ascent Sign
   at: [57, 14]
@@ -270,21 +278,42 @@ events:
   at: [80, 22]
   post: false
   text: EAST JUNCTION COACHING INN — Hot tea, fresh feed & free Pokémon rest. → Verdigris Fork.
-- type: sign
-  name: Crownwall Gap Cairn
+- name: Crownwall Gap Cairn
   at: [14, 19]
-  post: false
-  text: THE GAP CAIRN — Twelve wax candles burn in the white-stone niche. Through the cliff gap far west, a silver scar glitters inside the Crownwall.
+  type: event
+  pages:
+  - commands:
+    - From here the Crownwall has one gap in it, a notch in the white, and through it, very far off, something glitters on the inside of the wall like frost on a
+      window.
+    - raw:
+      - 203
+      - [4, 6, 4]
+    - {wait: 24}
+    - {script: 'pfm_flash(230, 240, 255, 6, 70)'}
+    - {wait: 10}
+    - {script: 'pfm_flash(230, 240, 255, 6, 50)'}
+    - {wait: 16}
+    - {script: pfm_pan_home(24)}
+    - move:
+        who: Old Pilgrim (Gap Overlook)
+        route: [face_player]
+        wait: true
+    - 'Old Pilgrim: That''s the Scar. Where the Glassfall came down, ten years back.'
+    - 'Old Pilgrim: Forty of them, in there.'
+    - 'Old Pilgrim: Nobody lights candles for those. The Accord says it''s "not encouraged".'
+    trigger: action
+    move: fixed
+    story: ch6
 - type: sign
   name: Roadside Candle Cairn W
   at: [24, 52]
   post: false
-  text: CANDLE CAIRN — Twelve candles in the niche. Twelve on the next one. And the next.
+  text: Twelve candles in the niche. Twelve on the next one. And the next.
 - type: sign
   name: Roadside Candle Cairn E
   at: [66, 52]
   post: false
-  text: CANDLE CAIRN — Twelve wax tapers sheltered from the highland wind in neat chalk hollows.
+  text: Twelve candles in the niche. Twelve on the next one. And the next.
 - type: item
   name: Item 602 UltraBall
   at: [37, 47]

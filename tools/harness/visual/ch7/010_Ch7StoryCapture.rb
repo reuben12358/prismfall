@@ -416,7 +416,11 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch7story")
   alias c7_pbShowCommands pbShowCommands unless defined?(c7_pbShowCommands)
   def pbShowCommands(msgwindow, commands = nil, cmdIfCancel = 0, defaultCmd = 0)
     if DemoRun.auto && commands && commands.length > 1
-      pick = Ch7Cap.gym ? (Ch7Cap.picks.shift || commands.length - 1) : (Ch7Cap.choices.shift || commands.length - 1)
+      story = commands.any? { |c| c.to_s =~ /\ATake (one|it)\.|Rowan Ashby|\AI'm fine\./ }   # the chapter's own prompts
+      pick = if Ch7Cap.gym then (Ch7Cap.picks.shift || commands.length - 1)
+             elsif story then (Ch7Cap.choices.shift || commands.length - 1)
+             else commands.length - 1                  # anything else on the way (a Yes / No): its last option
+             end
       pick = commands.length - 1 if pick >= commands.length
       DemoRun.log("choice #{pick}: #{commands[pick]}")
       20.times { Graphics.update }

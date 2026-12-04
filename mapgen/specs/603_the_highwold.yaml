@@ -168,7 +168,8 @@ events:
   - graphic: {sprite: NPC 18, dir: right}
     trigger: action
     move: fixed
-    commands: ['Shepherd: Sheep won''t graze inside the Wold Stones ring. Never have.', 'Shepherd: Not even the stupid ones, and I''ve some very stupid ones.']
+    commands: ['Shepherd: Sheep won''t graze inside the ring. Never have.', 'Shepherd: Not even the stupid ones, and I''ve some very stupid ones.']
+    story: ch6
 - type: event
   name: Grazing Mareep I
   at: [49, 36]
@@ -206,7 +207,8 @@ events:
   - graphic: {sprite: NPC 03, dir: left}
     trigger: action
     move: fixed
-    commands: ['Dew-Pond Girl: The dew-pond fills itself every morning and nobody knows how.', 'Dew-Pond Girl: Grandad says the wold sweats. I say that''s disgusting.']
+    commands: ['Dew-pond Girl: The dew-pond fills itself every morning and nobody knows how.', 'Dew-pond Girl: Grandad says the wold sweats. I say that''s disgusting.']
+    story: ch6
 - type: event
   name: Caravan Drover Medic
   at: [112, 48]
@@ -270,13 +272,13 @@ events:
   name: The Wold Stones (Center Altar)
   at: [64, 27]
   post: false
-  text: THE WOLD STONES — Eighteen standing stones in an unbroken ring, worn smooth by three hundred years of hands. In the middle stands a smooth stone with nothing
-    carved on it. Nobody touches the middle one.
+  text: Eighteen standing stones in a ring, and in the middle a flat one with nothing carved on it. The eighteen are worn smooth by three hundred years of hands.
+    The middle one isn't. Nobody touches the middle one.
 - type: sign
   name: Highwold SW Sign
   at: [28, 73]
   post: false
-  text: THE HIGHWOLD — The Crown Road, north. ↓ Candle Down (602) · → Brass Dunes (600) & Rib Road (601) · ← Kingsmead (closed).
+  text: THE HIGHWOLD — The Crown Road, north. ↓ Candle Down · → the Brass Dunes & Ossaria · ← Kingsmead (closed).
 - type: sign
   name: Highwold Brass Dunes Sign
   at: [61, 74]
