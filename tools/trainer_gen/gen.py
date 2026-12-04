@@ -1428,6 +1428,34 @@ S("Ch14 partner - Thistle beside the PC at the Cragholm shaft-head (version 14; 
     P("TSAREENA", 62, "QUEENLYMAJESTY", "SITRUSBERRY", "JOLLY", "POWERWHIP,HIGHJUMPKICK,TRIPLEAXEL,UTURN", "A"),
     P("LEAVANNY", 63, "SWARM", "LIFEORB", "JOLLY", "LEAFBLADE,XSCISSOR,POISONJAB,SWORDSDANCE", "A"),
 ], nobag="partner")
+# --- Ch15: War 2, the Steamline patrol, and War 3, the cage guard (story/34_SCRIPT_CH15.md; mapgen/layouts/story_ch15.py,
+# 925 / 928; mapgen/ruby/027_Gravenmoor.rb pfm_ch15_patrol / pfm_ch15_cage). The patrol is before Gym 14 (cap 67; the
+# script's Lv 64-65), the cage after it (cap 71; Lv 67). Both on :BLEED.
+S("Ch15 - Rider Torvald, first of the Ashkaar dragon patrol on the Steamline (double with Rider Esk; field :BLEED). The "
+  "landing: Dragonite's Multiscale takes the first hit, Garchomp's Earthquake spares his own flyer.",
+  "ASHKAAR_OFFICER", "Rider Torvald", 0, 67, "The Dominar will hear of this.", [
+    P("DRAGONITE", 64, "MULTISCALE", "SITRUSBERRY", "ADAMANT", "DRAGONCLAW,EXTREMESPEED,FIREPUNCH,ROOST", "A",
+      casual={"moves": "DRAGONCLAW,AERIALACE,FIREPUNCH,ROOST"}),
+    P("GARCHOMP", 65, "ROUGHSKIN", "SITRUSBERRY", "JOLLY", "EARTHQUAKE,DRAGONCLAW,ROCKSLIDE,PROTECT", "A",
+      casual={"moves": "DIG,DRAGONCLAW,ROCKSLIDE,PROTECT"}),
+], nobag=True)
+S("Ch15 - Rider Esk, second of the Ashkaar dragon patrol on the Steamline (double with Rider Torvald; field :BLEED). "
+  "Intimidate on the landing; Haxorus's Mold Breaker Earthquake does not spare a Levitator.",
+  "ASHKAAR_SOLDIER", "Rider Esk", 0, 67, "Milk. We were sent out for milk.", [
+    P("SALAMENCE", 64, "INTIMIDATE", "SITRUSBERRY", "NAIVE", "DRAGONCLAW,FLAMETHROWER,AERIALACE,PROTECT", "MX"),
+    P("HAXORUS", 65, "MOLDBREAKER", "SITRUSBERRY", "ADAMANT", "DRAGONCLAW,EARTHQUAKE,POISONJAB,DRAGONDANCE", "A",
+      casual={"moves": "DRAGONCLAW,BULLDOZE,POISONJAB,SCARYFACE"}),
+], nobag=True)
+S("Ch15 - Cage-Warden Hesk, the night guard at Anja's cage in the Command Pavilion (:war_prisoner :free; single, field "
+  ":BLEED). Awake when the camp is not: Hydreigon leads, Tyranitar's sand closes.",
+  "ASHKAAR_OFFICER", "Cage-Warden Hesk", 0, 71, "...She counted my steps. Every night. I never knew why.", [
+    P("HYDREIGON", 66, "LEVITATE", "SITRUSBERRY", "MODEST", "DARKPULSE,DRAGONPULSE,FLAMETHROWER,UTURN", "S"),
+    P("KOMMOO", 66, "BULLETPROOF", "SITRUSBERRY", "ADAMANT", "CLANGINGSCALES,CLOSECOMBAT,POISONJAB,DRAGONDANCE", "A",
+      casual={"moves": "DRAGONCLAW,BRICKBREAK,POISONJAB,SCARYFACE"}),
+    P("ARCANINE", 67, "INTIMIDATE", "SITRUSBERRY", "ADAMANT", "FLAREBLITZ,EXTREMESPEED,WILDCHARGE,CRUNCH", "A", only="nocasual"),
+    P("TYRANITAR", 67, "SANDSTREAM", "LEFTOVERS", "ADAMANT", "STONEEDGE,CRUNCH,EARTHQUAKE,DRAGONDANCE", "BA",
+      casual={"moves": "ROCKSLIDE,CRUNCH,BULLDOZE,SCARYFACE"}),
+])
 S("Ch16 - Marchetti, tag DOUBLE with Quent v1 vs player + Rook on the casting floor (field :FACTORY). Fire x1.2 softens "
   "Steel plating; Iron Head x1.5.",
   "MERIDIAN_MARCHETTI", "Helene", 2, 71, "Doctor, if you break one more thing in here -", [

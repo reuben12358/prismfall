@@ -45144,6 +45144,192 @@ Pokemon = PHANTUMP,26
     IV = 8
     EV = 0
 #-------------------------------
+[ASHKAAR_OFFICER,Rider Torvald]
+LoseText = The Dominar will hear of this.
+Pokemon = DRAGONITE,64
+    Moves = DRAGONCLAW,EXTREMESPEED,FIREPUNCH,ROOST
+    Ability = MULTISCALE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 28
+Pokemon = GARCHOMP,65
+    Moves = EARTHQUAKE,DRAGONCLAW,ROCKSLIDE,PROTECT
+    Ability = ROUGHSKIN
+    Item = SITRUSBERRY
+    Nature = JOLLY
+    IV = 28
+#-------------------------------
+[ASHKAAR_OFFICER,Rider Torvald,100]
+LoseText = The Dominar will hear of this.
+Pokemon = DRAGONITE,65
+    Moves = DRAGONCLAW,EXTREMESPEED,FIREPUNCH,ROOST
+    Ability = MULTISCALE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 31
+    EV = 4,252,0,252,0,0
+Pokemon = GARCHOMP,66
+    Moves = EARTHQUAKE,DRAGONCLAW,ROCKSLIDE,PROTECT
+    Ability = ROUGHSKIN
+    Item = SITRUSBERRY
+    Nature = JOLLY
+    IV = 31
+    EV = 4,252,0,252,0,0
+#-------------------------------
+[ASHKAAR_OFFICER,Rider Torvald,200]
+LoseText = The Dominar will hear of this.
+Pokemon = DRAGONITE,61
+    Moves = DRAGONCLAW,AERIALACE,FIREPUNCH,ROOST
+    Ability = MULTISCALE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 16
+    EV = 0
+Pokemon = GARCHOMP,62
+    Moves = DIG,DRAGONCLAW,ROCKSLIDE,PROTECT
+    Ability = ROUGHSKIN
+    Item = SITRUSBERRY
+    Nature = JOLLY
+    IV = 16
+    EV = 0
+# Ch15 - Rider Esk, second of the Ashkaar dragon patrol on the Steamline (double with Rider Torvald; field :BLEED). Intimidate on the landing; Haxorus's Mold Breaker Earthquake does not spare a Levitator.
+#-------------------------------
+[ASHKAAR_SOLDIER,Rider Esk]
+LoseText = Milk. We were sent out for milk.
+Pokemon = SALAMENCE,64
+    Moves = DRAGONCLAW,FLAMETHROWER,AERIALACE,PROTECT
+    Ability = INTIMIDATE
+    Item = SITRUSBERRY
+    Nature = NAIVE
+    IV = 28
+Pokemon = HAXORUS,65
+    Moves = DRAGONCLAW,EARTHQUAKE,POISONJAB,DRAGONDANCE
+    Ability = MOLDBREAKER
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 28
+#-------------------------------
+[ASHKAAR_SOLDIER,Rider Esk,100]
+LoseText = Milk. We were sent out for milk.
+Pokemon = SALAMENCE,65
+    Moves = DRAGONCLAW,FLAMETHROWER,AERIALACE,PROTECT
+    Ability = INTIMIDATE
+    Item = SITRUSBERRY
+    Nature = NAIVE
+    IV = 31
+    EV = 0,128,0,252,128,0
+Pokemon = HAXORUS,66
+    Moves = DRAGONCLAW,EARTHQUAKE,POISONJAB,DRAGONDANCE
+    Ability = MOLDBREAKER
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 31
+    EV = 4,252,0,252,0,0
+#-------------------------------
+[ASHKAAR_SOLDIER,Rider Esk,200]
+LoseText = Milk. We were sent out for milk.
+Pokemon = SALAMENCE,61
+    Moves = DRAGONCLAW,FLAMETHROWER,AERIALACE,PROTECT
+    Ability = INTIMIDATE
+    Item = SITRUSBERRY
+    Nature = NAIVE
+    IV = 16
+    EV = 0
+Pokemon = HAXORUS,62
+    Moves = DRAGONCLAW,BULLDOZE,POISONJAB,SCARYFACE
+    Ability = MOLDBREAKER
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 16
+    EV = 0
+# Ch15 - Cage-Warden Hesk, the night guard at Anja's cage in the Command Pavilion (:war_prisoner :free; single, field :BLEED). Awake when the camp is not: Hydreigon leads, Tyranitar's sand closes.
+#-------------------------------
+[ASHKAAR_OFFICER,Cage-Warden Hesk]
+Items = FULLRESTORE,FULLRESTORE
+LoseText = ...She counted my steps. Every night. I never knew why.
+Pokemon = HYDREIGON,66
+    Moves = DARKPULSE,DRAGONPULSE,FLAMETHROWER,UTURN
+    Ability = LEVITATE
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 28
+Pokemon = KOMMOO,66
+    Moves = CLANGINGSCALES,CLOSECOMBAT,POISONJAB,DRAGONDANCE
+    Ability = BULLETPROOF
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 28
+Pokemon = ARCANINE,67
+    Moves = FLAREBLITZ,EXTREMESPEED,WILDCHARGE,CRUNCH
+    Ability = INTIMIDATE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 28
+Pokemon = TYRANITAR,67
+    Moves = STONEEDGE,CRUNCH,EARTHQUAKE,DRAGONDANCE
+    Ability = SANDSTREAM
+    Item = LEFTOVERS
+    Nature = ADAMANT
+    IV = 28
+#-------------------------------
+[ASHKAAR_OFFICER,Cage-Warden Hesk,100]
+Items = FULLRESTORE,FULLRESTORE,FULLRESTORE
+LoseText = ...She counted my steps. Every night. I never knew why.
+Pokemon = HYDREIGON,67
+    Moves = DARKPULSE,DRAGONPULSE,FLAMETHROWER,UTURN
+    Ability = LEVITATE
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 31
+    EV = 4,0,0,252,252,0
+Pokemon = KOMMOO,67
+    Moves = CLANGINGSCALES,CLOSECOMBAT,POISONJAB,DRAGONDANCE
+    Ability = BULLETPROOF
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 31
+    EV = 4,252,0,252,0,0
+Pokemon = ARCANINE,68
+    Moves = FLAREBLITZ,EXTREMESPEED,WILDCHARGE,CRUNCH
+    Ability = INTIMIDATE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 31
+    EV = 4,252,0,252,0,0
+Pokemon = TYRANITAR,68
+    Moves = STONEEDGE,CRUNCH,EARTHQUAKE,DRAGONDANCE
+    Ability = SANDSTREAM
+    Item = LEFTOVERS
+    Nature = ADAMANT
+    IV = 31
+    EV = 252,252,4,0,0,0
+#-------------------------------
+[ASHKAAR_OFFICER,Cage-Warden Hesk,200]
+Items = HYPERPOTION
+LoseText = ...She counted my steps. Every night. I never knew why.
+Pokemon = HYDREIGON,63
+    Moves = DARKPULSE,DRAGONPULSE,FLAMETHROWER,UTURN
+    Ability = LEVITATE
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 16
+    EV = 0
+Pokemon = KOMMOO,63
+    Moves = DRAGONCLAW,BRICKBREAK,POISONJAB,SCARYFACE
+    Ability = BULLETPROOF
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 16
+    EV = 0
+Pokemon = TYRANITAR,64
+    Moves = ROCKSLIDE,CRUNCH,BULLDOZE,SCARYFACE
+    Ability = SANDSTREAM
+    Item = LEFTOVERS
+    Nature = ADAMANT
+    IV = 16
+    EV = 0
+# Ch16 - Marchetti, tag DOUBLE with Quent v1 vs player + Rook on the casting floor (field :FACTORY). Fire x1.2 softens Steel plating; Iron Head x1.5.
+#-------------------------------
 [HOLLOW_GRUNT_M,Pallbearer,5]
 Items = SUPERPOTION,SUPERPOTION
 LoseText = We were told nobody gets hurt.
