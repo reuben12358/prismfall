@@ -629,7 +629,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       w_go(174)
       w_do("Marisol")
       w_wait("gym 3") { $game_variables[124] >= 6 }
-      w_go([171, 172, 173], 170, 160)
+      w_go(160)                                  # Marisol brings you up on the quay (story_ch4.py); Pick One plays
       w_settle
       w_go(161)
       w_wait("larch's tide tables") { $game_variables[124] >= 7 }
