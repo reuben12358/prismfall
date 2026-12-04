@@ -151,7 +151,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
             case PrismfallPuzzles.web_kind(tx, ty)
             when :taut then next
             when :sticky, :floor then return [tx, ty]
-            else return nil              # the safety net: never planned
+            else return @w_fall ? (@w_webs[:start] || nil) : nil   # the safety net lowers you to the hall's start
             end
           end
           return nil
@@ -167,6 +167,14 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
 
     # breadth-first from the player to any goal tile -> [dirs, goal] or nil
     def w_plan(goals)
+      @w_fall = false
+      r = w_plan1(goals)
+      return r if r || !@w_webs
+      @w_fall = true                   # no way on the webs: Tamsin's net is the way down (PrismfallPuzzles.web_fall)
+      return w_plan1(goals)
+    end
+
+    def w_plan1(goals)
       st = [$game_player.x, $game_player.y]
       return [[], st] if goals.key?(st)
       solid = w_solid
