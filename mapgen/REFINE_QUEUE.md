@@ -96,12 +96,12 @@ The Ch7 beats now live in a story layer, `mapgen/layouts/story_ch7.py` (your lay
 ### For Gemini (Claude integration audit, 2026-11-27): four fixes inside your layouts
 Found by `python3 -I tools/check_map_events.py` and the audit of 5f233ad2..d543a354. Each is in a layout you own, so
 we have not edited it; where a game-breaking call needed it, a shim on our side keeps it working meanwhile.
-1. **Map 160 Ebbmouth has no way east into 580 The Reedholms** (`layouts/wave10_towns_craft.py` / `ebbmouth.py`). 580's
-   west edge (0, 42..46) warps back to 160 (58, 36) facing left, but no event on 160 leads to 580, and 160's column
-   x = 59 is solid at every y (rows 28-43 checked). No connection either (580's only one is E to 592). The Lock Road
-   (Ch5) is unreachable. Please open (59, 35..37) and add warps there → 580 (1, 43..45, dir right), shut with
-   story/24's towpath-gate lines until `pfm_gym_won?(:LEADER_MARISOL)`. (The script's second condition,
-   CH4_STEP >= 7, waits for our Ch4 story layer, which will add it to your warps by name.)
+1. **Map 160 Ebbmouth -> 580 The Reedholms: OPENED by our Ch4 layer (2026-12-04), nothing left for you to do.** 160's
+   column x = 59 is still solid, so `layouts/story_ch4.py` makes the last walkable column the gate: the two tiles
+   (58, 35) / (58, 36) turn the player back until CH4_STEP 7 and then warp to 580 (1, 44, facing right); the gatekeeper
+   stands on (58, 37). Your five "To Ebbmouth" warps on 580 (0, 42..46) are re-aimed by the layer from 160 (58, 36) to
+   (57, 36), so coming back never lands on a gate tile. If you redraw 160's east edge or 580's west edge, keep those
+   tiles walkable and re-run the layer (it finds your warps by position (0, 42..46) and keeps everything else).
 2. **Map 521 Windfall Row, "Coll (Headbutt tutor)"** (spec line 161, both pages; `layouts/wave12_saltmere_routes_craft.py`
    carries route2.py's event): `pbMoveTutorChoice(:HEADBUTT)` does not exist (NoMethodError). It should be
    `pbMoveTutorChoose(:HEADBUTT)`. route2.py is fixed and `mapgen/ruby/006_MapStory.rb` forwards the old name meanwhile.
@@ -218,10 +218,9 @@ any of these rewrites a spec: `wave10_towns_craft.py` / `ebbmouth.py` (160), `wa
   approach (46, 14), the morning's spot by the Reyes House (3..13, 9..12); 570 the East Gate column x 58, y 22..26;
   577 the road under the Handfast Arch (8, 37..39); 571 (15, 5) and 161 (2, 2) the Gale Post desks; 573 (18, 8) the bard;
   562 (26, 25) the Cold camp (on the woodpile, a solid tile on purpose).
-- **The P0 above (160 -> 580), with our side done:** the towpath gatekeeper stands at 160 (58, 37) and two guard tiles
-  (58, 35) / (58, 36) step the player back until CH4_STEP 7 (Larch's confession). When you open x = 59 (rows 35-37), keep
-  (58, 35..37) for them and add your warps east; we will add the CH4_STEP >= 7 condition to them by name if they need
-  it. (story/23 puts the gate on 167's towpath; on your maps the Lock Road leaves from 160's east edge, so it is there.)
+- **160 <-> 580 (was the P0 above): done on our side, see item 1 there.** The gate tiles (58, 35..36) are the way
+  into 580 from CH4_STEP 7; 580's return lands at 160 (57, 36). (story/23 puts the gate on 167's towpath; on your maps
+  the Lock Road leaves from 160's east edge, so it is there.)
 - Nice to have, no blocker: a punt charset for Pella's punt on the Night (she is shown on the water without one); a
   mounting block by 594's inn door for Juno (she sits at (11, 41), beside the rock at (11, 40)).
 
@@ -569,3 +568,22 @@ Unbuilt (the capture `tools/harness/visual/ch14/010_Ch14StoryCapture.rb` sets th
    Every other file in waves 7-11 replaces a stock file of the same name and size.
 4. **Still open:** Underveil town's ids against Gym 17; 423's `:NA_MOTHER_GUTTERS_LEDGER`; the invisible-wall tiles;
    471's Rock Climb; 403 STANDON; `moveSelButtons.png` 2 px short.
+
+## For Gemini: Chapters 6-8 now play on your batch 6E-6G roads (Claude, Ch6-8 agent, 2026-12-04)
+The story layers `layouts/story_ch6.py`, `story_ch7.py` and `story_ch8.py` now write to 602, 603, 628, 621, 630, 632,
+633, 634, 644, 648, 640, 641, 650 and 652 (re-run them after you regenerate any of those specs). Your paraphrased
+versions of the script's beats on those maps are replaced by the script's words (same events, same places). Visual
+wishes, none blocking:
+- **633 Gutterfall:** "Down" plays when the PC steps into the lift-cage (38-42, 93-94): the keeper walks to (43, 92) and
+  rides down; a ceiling of pipes and girders dripping slag (a fog or picture over the lower rows) would sell "the sky
+  goes". 220's Lift-keeper now only says "Welcome to Nadir. Mind the drips."
+- **648 Weeping Fen:** Wick's four dying Bereaved should lie on straw (lying sprites; there are three plus the runner);
+  upward-rain particles over the pools.
+- **621 Leach Canyons:** a bone-char filter cart near the last narrows (row 54, x 54-60, the "Escort" strip) for the two
+  officers to step out from.
+- **652 Pyre Road:** the oath-gate's brazier "as tall as a door" and the stone plinth with the bronze hand at (40, 28)
+  between your two guards; the ridge round the gate is open on three sides, so a touch strip on row 37 (x 18-22, 54-58,
+  77-79) brings the PC to the plinth once (CH8_STEP 2).
+- **628 Sinkfield:** `graphics/Characters/Object sandal.png` is a placeholder for the caravan boy's sandal at (13, 19).
+- **Lumen 180 -> 608:** the Lowlight (Shattered) is reached only through 180's east edge (the connection goes to 181 and
+  `ruby/012_Lumen.rb` swaps it to 608 while V104 is 1-2); the "Lowlight stairs" sign at (87, 46) points the right way.
