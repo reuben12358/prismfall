@@ -135,6 +135,22 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       return nil if !$game_map.valid?(nx, ny)
       return nil if !$game_map.passable?(x, y, d, $game_player) || !$game_map.passable?(nx, ny, 10 - d, $game_player)
       return nil if solid[[nx, ny]]
+      if @w_webs                       # Gym 2's canopy: a taut web throws (PrismfallPuzzles.web_throw), chained
+        k = PrismfallPuzzles.web_kind(nx, ny)
+        if k == :taut
+          jump = @w_webs[:jump] || 3
+          tx, ty = nx, ny
+          20.times do
+            tx += dx * jump; ty += dy * jump
+            case PrismfallPuzzles.web_kind(tx, ty)
+            when :taut then next
+            when :sticky, :floor then return [tx, ty]
+            else return nil              # the safety net: never planned
+            end
+          end
+          return nil
+        end
+      end
       if $game_map.terrain_tag(nx, ny).ledge
         lx = nx + dx; ly = ny + dy
         return nil if !$game_map.valid?(lx, ly) || solid[[lx, ly]] || !$game_map.passable?(lx, ly, 10 - d, $game_player)
@@ -148,6 +164,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       st = [$game_player.x, $game_player.y]
       return [[], st] if goals.key?(st)
       solid = w_solid
+      @w_webs = (defined?(PrismfallPuzzles) && PrismfallPuzzles.respond_to?(:web_data)) ? PrismfallPuzzles.web_data : nil
       prev = { st => nil }
       q = [st]; i = 0
       while i < q.length
@@ -182,7 +199,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
           dirs = nil
           next
         end
-        return true if want_map && $game_map.map_id == want_map
+        return true if want_map && want_map.include?($game_map.map_id)
         if acted
           if want_map
             next if f - acted < 30
@@ -313,15 +330,17 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
     # walk map to map along a chain of map ids, through real exits only
     def w_go(*chain)
       chain.each do |to|
-        next if $game_map.map_id == to
+        tos = Array(to)
+        next if tos.include?($game_map.map_id)
         from = $game_map.map_id
-        w_drive("hop #{from} -> #{to}", 40000, want_map: to) do
-          g = w_exits(to)
+        w_drive("hop #{from} -> #{to}", 40000, want_map: tos) do
+          g = {}
+          tos.each { |t| g.merge!(w_exits(t)) { |_k, a, _b| a } }
           w_fail("hop #{from} -> #{to}: no exit to #{to} on map #{$game_map.map_id} (live pages)") if g.empty?
           g
         end
         w_settle
-        w_fail("hop #{from} -> #{to}: on map #{$game_map.map_id}") if $game_map.map_id != to
+        w_fail("hop #{from} -> #{to}: on map #{$game_map.map_id}") if !tos.include?($game_map.map_id)
       end
     end
 
@@ -392,6 +411,11 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       $PokemonSystem.battlescene = 1
       Prismfall::AdvancedAnimations.auto_advance = true if defined?(Prismfall::AdvancedAnimations)
       self.every = (ENV["ACT1_EVERY"] || "30").to_i
+      if ENV["ACT1_FAST"].to_i > 60        # game time = frames / 60 (DemoRun's virtual clock), frames as fast as allowed
+        enable_virtual_clock
+        Graphics.frame_rate = ENV["ACT1_FAST"].to_i
+        log("fast: virtual clock, frame_rate #{Graphics.frame_rate}")
+      end
       self.auto = true
       @t0 = System.uptime
       log("RESULT start: #{w_state}")
@@ -413,7 +437,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       3.times do
         break if $game_switches[101]
         w_do("Rail watch 1", :here)
-        w_drive("off the rail") { { [$game_player.x, $game_player.y + 1] => [:here, nil] } } if !$game_switches[101]
+        off = [$game_player.x, $game_player.y + 1]
+        w_drive("off the rail") { { off => [:here, nil] } } if !$game_switches[101]
       end
       w_want("PRO_FERRY_DONE") { $game_switches[101] }
       w_go(100)
@@ -433,7 +458,9 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       w_wait("K1") { $game_switches[104] }
       w_go(520, 521, 522)
       w_settle
-      w_do("Bleed Veil 1", :here)
+      w_do("Glassed Wurmple")                     # the swarm settles (SWARM)
+      w_do("Lost Skwovet")                        # Biscuit (BISCUIT); he wanders
+      w_do("Bleed Veil 1", :here)                 # back through the Veil: Larch's Lecture One
       w_wait("the Orchard (S105)") { $game_switches[105] }
       w_go(521, 523)
       w_do("Bed", :use)
@@ -459,19 +486,148 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       w_wait("ch2 close") { $game_variables[102] >= 3 }
     end
 
+    #--- Ch3: Briarwick ------------------------------------------------------------
     def w_ch3
       w_save("ch3")
-      w_fail("ch3 not written yet")
+      w_go(541, 544, 540, 524, 120)
+      w_settle
+      w_do("Pylon watch 1", :here)
+      w_want("Thistle (S106)") { $game_switches[106] }
+      # Gym 2, the Canopy (puzzles/canopy.py: Joltik 1 > Joltik 2; the webs are walked by the router's throw model)
+      w_go(130, 131)
+      w_do("Joltik 1")
+      w_do("Joltik 2")
+      w_do("Tamsin")
+      w_want("Gym 2") { ($player.badge_count rescue 0) >= 2 }
+      # the Matriarch (puzzles/dungeons.py d3: anchor 2)
+      w_go(130, 120, 524, 525, 548)
+      w_settle
+      w_do("Anchor 2")
+      w_do("Glass Matriarch")
+      w_want("the Matriarch (S107)") { $game_switches[107] }
+      w_go(525, 524, 120)
+      w_settle
+      ev = w_ev("Charcoal child")
+      w_do("Charcoal child") if ev && ev.list && ev.list.length > 1
+      w_go(121)
+      w_do("Gale Post desk")
+      w_wait("ch3 close") { $game_variables[102] >= 4 }
     end
 
+    #--- Ch4: the Hoar Road, Ebbmouth, Gym 3 ---------------------------------------
     def w_ch4
       w_save("ch4")
-      w_fail("ch4 not written yet")
+      w_go(120, 566, 577, 570, 578, 562, 561)
+      w_settle
+      w_go(160)                                  # 561's gap strips (K2) lie on the way north
+      w_wait("K2 and the arrival") { $game_variables[124] >= 1 }
+      w_do("Eel stall 1", :here)
+      w_wait("the eel stall") { $game_variables[124] >= 2 }
+      w_go(167)
+      w_wait("the strike vote") { $game_variables[124] >= 3 }
+      w_go(160)
+      w_wait("the night", 30000) { $game_variables[124] >= 4 }
+      if $game_map.map_id == 164
+        w_settle
+        w_go(166)
+        w_do("Bereaved Lookout") if w_ev("Bereaved Lookout")&.character_name.to_s != ""
+        w_do("Bereaved Courier") if w_ev("Bereaved Courier")&.character_name.to_s != ""
+        w_go(164)
+      end
+      w_go(160) if $game_map.map_id != 160
+      w_wait("the morning after", 30000) { $game_variables[124] >= 5 }
+      # Gym 3 (puzzles/tidelock.py: practice gate > wheel; basins E > gate > E > W > C > the Race)
+      w_go(170)
+      w_do("Practice gate lever")
+      w_do("Practice wheel")
+      w_go(171)
+      w_do("Wheel E")                            # Low -> Mid (172)
+      w_do("Gate lever")
+      w_do("Wheel E")                            # Mid -> High (173): the raft parks at the island
+      w_do("Wheel W")                            # High -> Mid
+      w_do("Wheel C")                            # Mid -> High, from the island
+      w_do("The Race", :here)
+      w_go(174)
+      w_do("Marisol")
+      w_wait("gym 3") { $game_variables[124] >= 6 }
+      w_go([171, 172, 173], 170, 160)
+      w_settle
+      w_go(161)
+      w_wait("larch's tide tables") { $game_variables[124] >= 7 }
+      w_do("Gale Post desk")
+      w_wait("ch4 close") { $game_variables[102] >= 5 }
+      w_go(160, 580)                             # the towpath gate: the 160 -> 580 seam, walked
     end
 
+    #--- Ch5: the Lock Road, Lumen, the Gala, the Shatter; Interlude I --------------
     def w_ch5
       w_save("ch5")
-      w_fail("ch5 not written yet")
+      w_go(580, 592, 590, 591)
+      w_do("Gale Post Clerk")
+      w_wait("Juno's letter") { $game_variables[125] >= 1 }
+      w_go(590, 581, 595, 594)
+      w_wait("the Four Ways") { $game_variables[125] >= 2 }
+      w_go(593, 582)
+      w_do("Scanner", :here)
+      w_wait("the West Gate") { $game_variables[125] >= 3 }
+      w_go(180)
+      w_settle
+      w_go(181)
+      w_rec("lowlight")
+      w_do("Dex", :touch)
+      w_wait("Dex") { $game_variables[125] >= 4 }
+      w_rec_off
+      4.times do |i|
+        break if $game_variables[125] >= 5
+        n = "Junction box #{i + 1}"
+        w_do(n) if w_ev(n)&.list.to_a.length > 1
+      end
+      w_wait("the blackout ends") { $game_variables[125] >= 5 }
+      # Gym 4 (puzzles/circuit.py: 190 node 5,9 > node 13,9; 191 node 6,15 > node 21,10 > node 11,10;
+      # 192 dock > recall > turn c x2 > dock > recall; 193 splice)
+      w_go(180, 190)
+      w_do("Node 5,9"); w_do("Node 13,9")
+      w_go(191)
+      w_do("Node 6,15"); w_do("Node 21,10"); w_do("Node 11,10")
+      w_go(192)
+      w_do("Socket"); w_do("Socket"); w_do("Node 17,16"); w_do("Node 17,16"); w_do("Socket"); w_do("Socket")
+      w_go(193)
+      w_do("Splice node")
+      w_rec("gym4")
+      w_do("Rook")
+      w_wait("gym 4") { $game_variables[125] >= 6 }
+      w_rec_off
+      w_go(192, 191, 190, 180, 185, 186)
+      w_rec("gala")
+      w_wait("the Gala") { $game_variables[125] >= 7 }
+      w_do("Replica")
+      w_wait("the raid") { $game_variables[125] >= 8 }
+      w_rec_off
+      w_go(951, 952)
+      w_rec("shatter")
+      w_wait("the Shatter", 40000) { $game_variables[125] >= 9 }
+      w_rec_off
+      w_go(608)
+      w_settle
+      w_rec("testimony")
+      w_do("Valen at the Veil")
+      w_wait("Valen") { $game_variables[125] >= 10 }
+      w_do("Testimony")
+      w_wait("the testimony") { $game_variables[125] >= 11 }
+      w_rec_off
+      w_go(952)
+      w_rec("larch")
+      w_wait("Larch at 3 a.m.", 30000) { $game_variables[125] >= 12 && $game_map.map_id == 106 }
+      w_rec_off
+      w_go(105)
+      w_do("Trunk")
+      w_wait("the trunk", 30000) { PrismfallMaps.flags[:il1_packed] }
+      w_go(106)
+      w_rec("lamplight")
+      gallery = [$game_player.x + 1, $game_player.y]
+      w_drive("the gallery step") { { gallery => [:here, nil] } }
+      w_wait("END OF ACT I", 40000) { $game_variables[102] >= 6 && $game_map.map_id == 182 }
+      w_rec_off
     end
   end
 
