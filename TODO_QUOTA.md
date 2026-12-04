@@ -473,3 +473,10 @@ batch6c_zenith_spire.py); proof `mapgen/puzzles/galepost.py`; engine plan `tools
   - Waiting list (no PBS / quest yet): M5 `PROFESSOR_LARCH,Imelda,14`, M7, `SIDE_LAMPRUNNER` Pip, `SIDE_CARTER`
     Zainab, OS_TUNNEL_RELAY (Pip's board on 363 is a preview), OS_CARTERS_DEAD; Zainab's new sheet (`ZAINAB.png`)
     can replace `NPC 23` in the layer (363 column, 930).
+
+## Status: Act I one-walk agent (Ch0-Ch5, Claude, 2026-12-04) — in progress
+- Plan: tools/harness/visual/ch0_5/010_Act1Walk.rb (New Game -> STORY_CHAPTER 6, real exits only, no hand-set steps;
+  battles auto-won). Saves per stretch in /tmp/act1/saves (ACT1_FROM=ch1b|ch2|ch3|ch3b|ch4|ch4b|ch5|ch5b|ch5c re-tests).
+- Walked so far: Ch0 (109) -> Ch1 (100/103/520/521/522/523, STORY_CHAPTER 2) -> Saltmere J1. Static inventory: every
+  step value of V101/V102/V124/V125 and S101-S115 has a setter on a built map (no unset value).
+- Next: Gym 1 -> Ch3 Briarwick -> Ch4 -> the 160 -> 580 seam -> Ch5 -> Interlude I; GIF docs/cutscene_previews/ch05_key_events.gif.

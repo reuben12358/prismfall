@@ -314,10 +314,9 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
         if e.trigger == 0
           g.merge!(w_around(e.x, e.y, :use)) { |_k, a, _b| a }
           g[[e.x, e.y]] ||= [:usehere, nil] if e.through || e.character_name.to_s == ""
-        elsif e.through || e.character_name.to_s == ""
-          g[[e.x, e.y]] = [:here, nil]
-        else
+        else                           # walk onto it, or bump into it where its tile is solid (check_event_trigger_touch)
           g.merge!(w_around(e.x, e.y, :touch)) { |_k, a, _b| a }
+          g[[e.x, e.y]] = [:here, nil] if e.through || e.character_name.to_s == ""
         end
       end
       if MapFactoryHelper.mapsConnected?($game_map.map_id, to)
@@ -504,7 +503,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       w_save("ch3")
       w_go(541, 544, 540, 524, 120)
       w_settle
-      w_do("Pylon watch 1", :here)
+      w_do("Pylon watch 1", :touch)
       w_want("Thistle (S106)") { $game_switches[106] }
       # Gym 2, the Canopy (puzzles/canopy.py: Joltik 1 > Joltik 2; the webs are walked by the router's throw model)
       w_go(130, 131)
@@ -538,7 +537,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       w_settle
       w_go(160)                                  # 561's gap strips (K2) lie on the way north
       w_wait("K2 and the arrival") { $game_variables[124] >= 1 }
-      w_do("Eel stall 1", :here)
+      w_do("Eel stall 1", :touch)
       w_wait("the eel stall") { $game_variables[124] >= 2 }
       w_go(167)
       w_wait("the strike vote") { $game_variables[124] >= 3 }
@@ -567,7 +566,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       w_do("Wheel E")                            # Mid -> High (173): the raft parks at the island
       w_do("Wheel W")                            # High -> Mid
       w_do("Wheel C")                            # Mid -> High, from the island
-      w_do("The Race", :here)
+      w_do("The Race", :touch)
       w_go(174)
       w_do("Marisol")
       w_wait("gym 3") { $game_variables[124] >= 6 }
@@ -589,7 +588,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       w_go(590, 581, 595, 594)
       w_wait("the Four Ways") { $game_variables[125] >= 2 }
       w_go(593, 582)
-      w_do("Scanner", :here)
+      w_do("Scanner", :touch)
       w_wait("the West Gate") { $game_variables[125] >= 3 }
       w_go(180)
       w_settle
