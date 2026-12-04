@@ -294,21 +294,22 @@ events:
         \ three Pokémon in glowing Sweetrot-pink collars — Okidogi, Munkidori, and Fezandipiti!\"))\n  pbMessage(_INTL(\"All three kneel in a neat pageant row before\
         \ Juno, heads bowed... while the monkey's blank pink eyes slide toward the green Plate.\"))\n  pbMessage(_INTL(\"Juno: \\\\PN — it's the Loyal Three from\
         \ the shrine! The Ogre's roaring at the Plate — who do we stand with?!\"))\n  c = pbMessage(_INTL(\"Who do you stand with in the Root-Hollow?\"), [_INTL(\"\
-        Stand with the Ogre\"), _INTL(\"Stand with the Three\"), _INTL(\"Hesitate\")], 0)\n  if c == 1\n    if pbConfirmMessage(_INTL(\"...They're the heroes of the\
-        \ old story. Step aside and stand with the Loyal Three?\"))\n      pbMessage(_INTL(\"You step aside. Okidogi lays a paw on the green light — Sweetrot pink\
-        \ bleeds up into every blossom on the Bride Tree. The Ogre throws itself alone against three...\"))\n      if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n\
+        Stand with the Ogre\"), _INTL(\"Stand with the Three\"), _INTL(\"Hesitate\")], 0)\n  go_on = true\n  if c == 1\n    if pbConfirmMessage(_INTL(\"...They're\
+        \ the heroes of the old story. Step aside and stand with the Loyal Three?\"))\n      pbMessage(_INTL(\"You step aside. Okidogi lays a paw on the green light\
+        \ — Sweetrot pink bleeds up into every blossom on the Bride Tree. The Ogre throws itself alone against three...\"))\n      if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n\
         \        Prismfall.game_over(:GO_LOYAL)\n      else\n        pbMessage(_INTL(\"The grove falls silent beneath a peach-coloured sky.\"))\n      end\n     \
-        \ next\n    else\n      pbMessage(_INTL(\"You hold your ground and look again at the glowing collars.\"))\n      next\n    end\n  elsif c == 0\n    (pf_choose(:ch10_ogre,\
-        \ :ogre) rescue nil)\n    pbMessage(_INTL(\"You step across the worn ring and stand shoulder-to-knee beside the Ogre. It looks up through its carved mask\
-        \ — then turns to face the Three with you!\"))\n  else\n    (pf_choose(:ch10_ogre, :hesitate) rescue nil)\n    pbMessage(_INTL(\"You hesitate. The Ogre looks\
-        \ at you once, turns its back, and plants its club to face the Three alone.\"))\n  end\n  won = (defined?(Prismfall::Bosses) && Prismfall::Bosses.respond_to?(:loyal_three))\
-        \ ? Prismfall::Bosses.loyal_three : true\n  if won\n    pbSEPlay(\"Anim/Glass\", 90, 100) rescue nil\n    $game_screen.start_flash(Color.new(255, 220, 240,\
-        \ 200), 18)\n    pbMessage(_INTL(\"All three pink collars crack at once! The blank peach glare dies out of their eyes, and the Three flee back up through\
-        \ the bloom.\"))\n    $game_switches[127] = true\n    $game_switches[845] = true\n    $game_switches[223] = true if c == 0\n    $game_variables[131] = 7 if\
-        \ $game_variables[131] < 7\n    if c == 0\n      pbMessage(_INTL(\"The Ogre wipes its eyes beneath the bark mask, then walks quietly to Juno's side. Juno\
-        \ whispers: 'Every biscuit... for twelve years, by yourself.'\"))\n    else\n      pbMessage(_INTL(\"The Ogre lingers a moment in the broken bloom, then climbs\
-        \ silently up the stair. Juno whispers: 'It saved her for twelve years, and we didn't know.'\"))\n    end\n    pbMessage(_INTL(\"The green Meadow Plate hums\
-        \ warmly in the Bride Tree's roots directly behind the Ogre. Inspect the Meadow Plate with Juno!\"))\n    $game_map.need_refresh = true\n  end\nend"}
+        \ go_on = false\n    else\n      pbMessage(_INTL(\"You hold your ground and look again at the glowing collars.\"))\n      go_on = false\n    end\n  elsif\
+        \ c == 0\n    (pf_choose(:ch10_ogre, :ogre) rescue nil)\n    pbMessage(_INTL(\"You step across the worn ring and stand shoulder-to-knee beside the Ogre. It\
+        \ looks up through its carved mask — then turns to face the Three with you!\"))\n  else\n    (pf_choose(:ch10_ogre, :hesitate) rescue nil)\n    pbMessage(_INTL(\"\
+        You hesitate. The Ogre looks at you once, turns its back, and plants its club to face the Three alone.\"))\n  end\n  won = false\n  if go_on\n    won = (defined?(Prismfall::Bosses)\
+        \ && Prismfall::Bosses.respond_to?(:loyal_three)) ? Prismfall::Bosses.loyal_three : true\n  end\n  if won\n    pbSEPlay(\"Anim/Glass\", 90, 100) rescue nil\n\
+        \    $game_screen.start_flash(Color.new(255, 220, 240, 200), 18)\n    pbMessage(_INTL(\"All three pink collars crack at once! The blank peach glare dies out\
+        \ of their eyes, and the Three flee back up through the bloom.\"))\n    $game_switches[127] = true\n    $game_switches[845] = true\n    $game_switches[223]\
+        \ = true if c == 0\n    $game_variables[131] = 7 if $game_variables[131] < 7\n    if c == 0\n      pbMessage(_INTL(\"The Ogre wipes its eyes beneath the bark\
+        \ mask, then walks quietly to Juno's side. Juno whispers: 'Every biscuit... for twelve years, by yourself.'\"))\n    else\n      pbMessage(_INTL(\"The Ogre\
+        \ lingers a moment in the broken bloom, then climbs silently up the stair. Juno whispers: 'It saved her for twelve years, and we didn't know.'\"))\n    end\n\
+        \    pbMessage(_INTL(\"The green Meadow Plate hums warmly in the Bride Tree's roots directly behind the Ogre. Inspect the Meadow Plate with Juno!\"))\n  \
+        \  $game_map.need_refresh = true\n  end\nend"}
 - type: event
   name: Okidogi (Sweetrot Collar)
   at: [25, 31]

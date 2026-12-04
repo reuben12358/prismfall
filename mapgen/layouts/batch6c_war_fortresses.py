@@ -768,7 +768,7 @@ def build_921():
 
     # Optional Garrison Sparring Battle (verified PBS trainer with +100/+200!)
     E.append(_optional_spar_npc(
-        'Trencher Bersi Spar', [48, 34], 'pfw_soldier_isenmar', 'left',
+        'Trencher Bersi Spar', [48, 34], 'trainer_ISENMAR_SOLDIER_M', 'left',
         'ISENMAR_TRENCHER', 'Bersi',
         'Hird-Trencher: East wall\'s holding, but the recruits are stiff from the cold! Care to sharpen your team on a real Skaldfast winter drill?',
         'Hird-Trencher: Now THAT melts the rime off a shield! The Thane\'s lucky you\'re walking these walls.',
@@ -787,11 +787,11 @@ def build_921():
         'Ebb-Guild Sled Captain: Marisol\'s runners hauled grain and harpoon-shafts over the Mast Glacier with lamps shuttered.',
         'Sled Captain: If you see the bone-carters\' white banner on the Rimed Sands east of here, let them pass. Nobody shoots at a burial cart.',
     ]))
-    E.append(_npc('Wall Captain', [56, 35], 'pfw_soldier_isenmar', 'right', [
+    E.append(_npc('Wall Captain', [56, 35], 'trainer_ISENMAR_SOLDIER_M', 'right', [
         'Wall Captain: Look east across the drawbridge — that\'s the Rimed Sands where our Glaceon froze Ashkaar\'s dunes a yard deep.',
         'Wall Captain: Three nights ago a Charizard wing grazed that southeast turret. Still smells like pine pitch and charcoal.',
     ]))
-    E.append(_npc('Keep Gate Guard', [36, 13], 'pfw_soldier_isenmar', 'down', [
+    E.append(_npc('Keep Gate Guard', [36, 13], 'trainer_ISENMAR_SOLDIER_M', 'down', [
         'Keep Guard: Beyond these doors lies Rime Keep, built straight over the frozen spring, and above it the Great Hall.',
         'Keep Guard: Thane Eirik\'s captains hold council inside — step lightly on the bridge.',
     ]))
@@ -1018,11 +1018,11 @@ def build_922():
     _warp_strip(E, 'Portal to Great Hall', [(x, 10) for x in range(31, 37)], 923, 18, 25, 'up', se='Door enter')
 
     # Canon :war_prisoner Lore Hook (West Prison-Keep Bastion)
-    E.append(_npc('Rime Keep Jailer', [14, 22], 'pfw_soldier_isenmar', 'down', [
+    E.append(_npc('Rime Keep Jailer', [14, 22], 'trainer_ISENMAR_SOLDIER_M', 'down', [
         'Rime Keep Jailer: Inside that frost-iron turret sits the Dominar\'s own nephew — taken in a raid on the western dunes.',
         'Jailer: Thane Eirik gave strict orders: warm hearth, hot salt-fish, and an iron latch. If Ashkaar holds Warden Anja, we hold a prince to trade.',
     ]))
-    E.append(_npc('Ashkaar Hostage Window', [11, 22], 'pfw_soldier_ashkaar', 'down', [
+    E.append(_npc('Ashkaar Hostage Window', [11, 22], 'trainer_ASHKAAR_SOLDIER_M', 'down', [
         'Captive Prince (from the iron grate): Tell my uncle the food is terrible and the fish smells like glacier mud — and tell Warden Anja I didn\'t drop her notebooks.',
     ]))
 
@@ -1031,7 +1031,7 @@ def build_922():
         'Spring-Watch Scholar: Warden Anja set this brass tripod here right before she rode out onto the Rimed Sands.',
         'Scholar: She said Rime Keep\'s spring hasn\'t frozen all the way to the bottom since AF 290 — something under the ice is still breathing.',
     ]))
-    E.append(_npc('Bridge Hirdman', [31, 31], 'pfw_soldier_isenmar', 'right', [
+    E.append(_npc('Bridge Hirdman', [31, 31], 'trainer_ISENMAR_SOLDIER_M', 'right', [
         'Bridge Hirdman: Look straight down over the timbers — seventy feet to the spring, and every drop is clear as blown glass.',
     ]))
     E.append(_follower('Keep Walrein', [40, 44], 'WALREIN', 'left',
@@ -1214,7 +1214,7 @@ def _build_923_impl():
     )
     E.append({
         'type': 'event', 'name': 'Thane Eirik', 'at': [18, 6],
-        'pages': [{'graphic': {'sprite': 'pfw_eirik', 'dir': 'down'}, 'trigger': 'action', 'commands': [{'script': thane_rb}]}],
+        'pages': [{'graphic': {'sprite': 'EIRIK', 'dir': 'down'}, 'trigger': 'action', 'commands': [{'script': thane_rb}]}],
     })
 
     # Canon Ch19 Armistice Table & Prince-Elector Kassan's Uninvited Seat (:war_terms)!
@@ -1241,7 +1241,7 @@ def _build_923_impl():
         'Sister Astrid: We turned the western aisle into a triage ward when the siege began. Bring your Pokémon close to the hearth — I\'ll see to every scrape.',
         'Sister Astrid: Warm, rested, and steady! Keep your mittens dry out on the keep bridge.'
     ))
-    E.append(_npc('Wounded Harpooner', [6, 20], 'pfw_soldier_isenmar', 'right', [
+    E.append(_npc('Wounded Harpooner', [6, 20], 'trainer_ISENMAR_SOLDIER_F', 'right', [
         'Wounded Harpooner: Caught a Charizard tail-draft off the eastern wall. Sister Astrid says I\'ll be back on my sled by Friday.',
     ]))
     E.append(_follower('Hospital Beartic', [6, 14], 'BEARTIC', 'down',
@@ -1252,7 +1252,7 @@ def _build_923_impl():
         'Skald-Clerk: Here\'s the western front on lacquer: Skaldfast here on the glacier snout, our white trenches on the Rimed Sands, the Steamline between, and Ashkaar\'s Siege Camp east.',
         'Skald-Clerk: And far to the northeast on Ashkaar\'s coast — Cinder Cape Warfort, launching supply dragons across the Ember Sea.',
     ]))
-    E.append(_npc('Hirdman Banner-Bearer', [14, 19], 'pfw_soldier_isenmar', 'right', [
+    E.append(_npc('Hirdman Banner-Bearer', [14, 19], 'trainer_ISENMAR_SOLDIER_M', 'right', [
         'Banner-Bearer: Every king\'s envoy who enters this hall walks beneath the old glacier standards first.',
     ]))
 
@@ -1485,7 +1485,7 @@ def build_927():
 
     # Optional Ashkaar Garrison Sparring Duel (verified PBS trainer with +100/+200!)
     E.append(_optional_spar_npc(
-        'Launch-Master Ilka Spar', [57, 25], 'pfw_soldier_ashkaar', 'left',
+        'Launch-Master Ilka Spar', [57, 25], 'trainer_ASHKAAR_SOLDIER_F', 'left',
         'COOLTRAINER_F', 'Ilka',
         'Dragon-Flight Captain: You walked all the way up the basalt ramps of Cinder Cape Warfort! Care to test your heat-tolerance in a volcanic deck bout?',
         'Dragon-Flight Captain: Fired in clean iron! No wonder Warden Sigrun talks about you.',
@@ -1500,11 +1500,11 @@ def build_927():
     ))
 
     # Canonical NPCs & Perched Ashkaar War-Dragons!
-    E.append(_npc('Warfort Quartermaster', [31, 16], 'pfw_soldier_ashkaar', 'down', [
+    E.append(_npc('Warfort Quartermaster', [31, 16], 'trainer_ASHKAAR_SOLDIER_F', 'down', [
         'Quartermaster: Every dragon-barge, siege sling, and coal-sack bound for the Ashkaar Siege Camp in Ossaria stages right here on Cinder Cape.',
         'Quartermaster: From these basalt cliffs we see straight across the Ember Sea — and west all the way to the smoke over Glasswake.',
     ]))
-    E.append(_npc('Siege Gate Sentry', [24, 52], 'pfw_soldier_ashkaar', 'down', [
+    E.append(_npc('Siege Gate Sentry', [24, 52], 'trainer_ASHKAAR_SOLDIER_M', 'down', [
         'Sentry: Cinder Cape Warfort — the Dominion\'s northeast iron fist. State your business and mind the molten moat.',
     ]))
     E.append(_npc('Dragon-Handler', [61, 20], 'NPC 25', 'right', [

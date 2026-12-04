@@ -51,7 +51,7 @@ events:
   - graphic: {tile: 25932}
     trigger: action
     commands:
-    - {script: "pbSEPlay(\"Anim/HealBell\", 95, 70) rescue nil\nif !$game_switches[386]\n  $game_switches[386] = true\n  pbMessage(_INTL(\"GONG—! A deep bronze note\
+    - {script: "pbSEPlay(\"Anim/HealBell\", 95, 70) rescue nil\nif !$game_switches[961]\n  $game_switches[961] = true\n  pbMessage(_INTL(\"GONG—! A deep bronze note\
         \ rolls down the flooded tower shaft and across all three tiers of Underveil.\"))\n  pbMessage(_INTL(\"Inscribed around its rim in worn Aurelian script: \\\
         \"RING ONCE FOR THE TIDE. RING TWICE FOR THE CROWN. RING NEVER FOR A TYRANT.\\\"\"))\nelse\n  pbMessage(_INTL(\"GONG—! The Great Bell of Aurel resonates softly\
         \ through the damp stone, answering the lanterns on Barons' Stair.\"))\nend"}

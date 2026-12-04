@@ -526,6 +526,7 @@ def build_708():
         '  pbMessage(_INTL("All three kneel in a neat pageant row before Juno, heads bowed... while the monkey\'s blank pink eyes slide toward the green Plate."))\n'
         '  pbMessage(_INTL("Juno: \\\\PN — it\'s the Loyal Three from the shrine! The Ogre\'s roaring at the Plate — who do we stand with?!"))\n'
         '  c = pbMessage(_INTL("Who do you stand with in the Root-Hollow?"), [_INTL("Stand with the Ogre"), _INTL("Stand with the Three"), _INTL("Hesitate")], 0)\n'
+        '  go_on = true\n'
         '  if c == 1\n'
         '    if pbConfirmMessage(_INTL("...They\'re the heroes of the old story. Step aside and stand with the Loyal Three?"))\n'
         '      pbMessage(_INTL("You step aside. Okidogi lays a paw on the green light — Sweetrot pink bleeds up into every blossom on the Bride Tree. The Ogre throws itself alone against three..."))\n'
@@ -534,10 +535,10 @@ def build_708():
         '      else\n'
         '        pbMessage(_INTL("The grove falls silent beneath a peach-coloured sky."))\n'
         '      end\n'
-        '      next\n'
+        '      go_on = false\n'
         '    else\n'
         '      pbMessage(_INTL("You hold your ground and look again at the glowing collars."))\n'
-        '      next\n'
+        '      go_on = false\n'
         '    end\n'
         '  elsif c == 0\n'
         '    (pf_choose(:ch10_ogre, :ogre) rescue nil)\n'
@@ -546,7 +547,10 @@ def build_708():
         '    (pf_choose(:ch10_ogre, :hesitate) rescue nil)\n'
         '    pbMessage(_INTL("You hesitate. The Ogre looks at you once, turns its back, and plants its club to face the Three alone."))\n'
         '  end\n'
-        '  won = (defined?(Prismfall::Bosses) && Prismfall::Bosses.respond_to?(:loyal_three)) ? Prismfall::Bosses.loyal_three : true\n'
+        '  won = false\n'
+        '  if go_on\n'
+        '    won = (defined?(Prismfall::Bosses) && Prismfall::Bosses.respond_to?(:loyal_three)) ? Prismfall::Bosses.loyal_three : true\n'
+        '  end\n'
         '  if won\n'
         '    pbSEPlay("Anim/Glass", 90, 100) rescue nil\n'
         '    $game_screen.start_flash(Color.new(255, 220, 240, 200), 18)\n'
@@ -1318,7 +1322,7 @@ def build_720():
     P6A._warp_strip(E, 'East Road to The Mast Glacier', [(139, y) for y in range(34, 39)], 721, 2, 98, 'right', se='Door exit')
 
     # CANON CH11 BEAT: Young Harpooner on a Resting War-Sled (`story/30_SCRIPT_CH11.md`!)
-    E.append(P6A._npc('Young War-Sled Harpooner', (48, 39), 'pfw_soldier_isenmar', 'up', [
+    E.append(P6A._npc('Young War-Sled Harpooner', (48, 39), 'trainer_ISENMAR_SOLDIER_M', 'up', [
         'Harpooner (eating black bread on a resting sled): My nan\'s house went under in the Thaw. So I\'m going to fight Ashkaar.',
         'Harpooner: ...That doesn\'t really follow, does it. Everyone\'s going, though.',
     ]))
@@ -1625,7 +1629,7 @@ def build_721():
     P6A._warp_strip(E, 'North Mooring Approach to Anchorhold', [(x, 1) for x in range(34, 39)], 730, 32, 55, 'up', se='Door exit')
 
     # CANON CH11 EASTERN VIEW OVERLOOK (`story/30_SCRIPT_CH11.md`!)
-    E.append(P6A._npc('Glacier Ridge Lookout', (44, 63), 'pfw_soldier_isenmar', 'right', [
+    E.append(P6A._npc('Glacier Ridge Lookout', (44, 63), 'trainer_ISENMAR_SOLDIER_F', 'right', [
         'Glacier Lookout: Look east off this permafrost ridge. The grey wall of Primal rain is breaking up at last...',
         'Glacier Lookout: And down there on the brown dunes, see that long white streak? The Thane\'s host froze the sand itself to march on Skaldfast.',
         'Glacier Lookout: Climb the 6-row glacier stair north through the anchored masts to reach Anchorhold\'s airship berths.',

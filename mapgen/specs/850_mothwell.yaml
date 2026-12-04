@@ -261,8 +261,8 @@ events:
   - graphic: {sprite: Followers/MORELULL, dir: down}
     trigger: action
     commands:
-    - {script: "if $game_switches[767]\n  pbMessage(_INTL(\"The Lantern-Pool spring shimmers softly with gentle amber light.\"))\nelse\n  pbPlayCry(:MORELULL)\n \
-        \ pbMessage(_INTL(\"(The Lantern-Pool spring glows from beneath with warm amber-gold spores!)\"))\n  pbMessage(_INTL(\"Hovering brightest of all above the\
+    - {script: "if $game_switches[767]\n  pbMessage(_INTL(\"The Lantern-Pool spring shimmers softly with gentle amber light.\"))\nelse\n  Pokemon.play_cry(:MORELULL)\n\
+        \  pbMessage(_INTL(\"(The Lantern-Pool spring glows from beneath with warm amber-gold spores!)\"))\n  pbMessage(_INTL(\"Hovering brightest of all above the\
         \ water's edge is Morelull \\\"Lamp\\\", pulsing like a harbour beacon!\"))\n  if pbConfirmMessage(_INTL(\"Battle wild Lamp (Lv. 74)?\"))\n    setBattleRule(\"\
         field\", :CAVE)\n    setBattleRule(\"canLose\")\n    pk = Pokemon.new(:MORELULL, 74)\n    pk.ability = :EFFECTSPORE\n    pk.name = \"Lamp\"\n    pk.calc_stats\n\
         \    WildBattle.start(pk)\n    if [1, 4].include?($game_variables[1])\n      $game_switches[767] = true\n      pbMessage(_INTL(\"Morelull \\\"Lamp\\\" twirls\

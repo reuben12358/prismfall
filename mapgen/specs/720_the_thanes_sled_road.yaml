@@ -96,7 +96,7 @@ events:
   name: Young War-Sled Harpooner
   at: [48, 39]
   pages:
-  - graphic: {sprite: pfw_soldier_isenmar, dir: up}
+  - graphic: {sprite: trainer_ISENMAR_SOLDIER_M, dir: up}
     trigger: action
     move: fixed
     commands: ['Harpooner (eating black bread on a resting sled): My nan''s house went under in the Thaw. So I''m going to fight Ashkaar.', 'Harpooner: ...That doesn''t

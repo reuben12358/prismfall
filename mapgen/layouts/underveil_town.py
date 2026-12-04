@@ -32,7 +32,7 @@ Native Prismfall v2 Subterranean Lantern-Lit Cliff Metropolis Architecture:
         `:ch17_nyx` V138 4->5 + ARENA_SCHEMATICS!), Moon Market Steps Nadir Independence autorun/trigger (V138 2->3,
         S149=ON, V111=3!), Ysolde's 41 Lanterns dusk beat (V138 10->11), Morpeko "Market Day" gift (Lv 45),
         Six-Fingers Ottoline + 3 Kennel Cages (`NA_DOGS_OF_THE_MOON_MARKET` / Houndoominite), Mother Gutter's Ledger
-        (`NA_MOTHER_GUTTERS_LEDGER` + SUMP_BARON boss fight Lv 71-73), Glassfall Sliver #3 under stall, Postgame echo!
+        (`NA_GUTTER_DEBTS` + SUMP_BARON boss fight Lv 71-73), Glassfall Sliver #3 under stall, Postgame echo!
   - 424 Underveil - Sump Docks (48x36, TS 60, :WATER_SURFACE)
       * Subterranean tidal harbour with timber piers, cranes, moored skiffs & upper Net-Loft catwalk:
         Gale Post Dive Barge with Sahar Ostrand (V138 5..6->7 Aurelia Dive -> guarded 824 + Field Notes hangout) &
@@ -45,7 +45,7 @@ Native Prismfall v2 Subterranean Lantern-Lit Cliff Metropolis Architecture:
         Bell of Aurel chime (V138 -> 1!), 2 verified FREE PBS Directorate trainers ([MERIDIAN_DIRECTORATE, Tull] & Grane)!
   - 426 Underveil - Bell Tower of Aurel (27x40, TS 60 cvZ/qy, :CAVE)
       * Vertical ruined drowned-tower interior connecting 420 Lantern Tiers <-> 425 Barons' Stair summit!
-        Flooded inner shaft, Great Bronze Bell of Aurel (`S386`), 2 verified FREE PBS trainers ([PSYCHIC_M, Thaddeus], [BURGLAR, Soot])!
+        Flooded inner shaft, Great Bronze Bell of Aurel (`S961`), 2 verified FREE PBS trainers ([PSYCHIC_M, Thaddeus], [BURGLAR, Soot])!
   - 427 Nyx's Hall of Whispers (31x23, TS 59 PF Rejuv Manor, :NEW_MOON)
       * Nadir's subterranean Royal Court & Shadow Broker's Great Hall: velvet carpets, ledger library, roaring hearth,
         Nadir Festival Delegation council reacting to S149 & `:ch17_nyx`, Cipher Desk, DARKGEM!
@@ -107,17 +107,17 @@ S_CH17_AURELIA_DONE = 147
 S_CH17_SHARD_NAMED = 148
 S_CH17_NADIR_INDEP = 149
 
-# Local Underveil town/district state (reserved 381..389)
-S_BARRICADE1_HELD = 385   # 420 First Barricade tag double won (Mother Gutter + PC vs Mallory & Kade)
-S_BELL_RUNG = 386         # 426 Great Bronze Bell of Aurel rung
-S_MORPEKO_GIFT = 387      # 423 Morpeko "Market Day" adopted
-S_MARKET_SLIVER = 388     # 423 Glassfall Sliver #3 under stall claimed
-V_DELIVER_LETTERS = 381   # 420 ZE_LETTERS_DOWN 5-door delivery bitmask (bits 0..4 = 31)
-V_LEDGER_STATE = 382      # 423 NA_MOTHER_GUTTERS_LEDGER (0=open, 1=active, 2=debts settled, 3=done)
-V_LEDGER_MASK = 383       # 423 3-debtor bitmask (bits 0..2 = 7)
-V_NYX_SECRETS = 384       # 423 Nyx Hangout rumor index
-V_SAHAR_NOTES = 385       # 424 Sahar Hangout Field Notes index
-V_EDDA_TIDES = 386        # 424 Edda Hangout Tide Tables index
+# Local Underveil town/district state (S960..S963 / V960..V965; moved off Gym 16/17's 380-389 blocks)
+S_BARRICADE1_HELD = 960   # 420 First Barricade tag double won (Mother Gutter + PC vs Mallory & Kade)
+S_BELL_RUNG = 961         # 426 Great Bronze Bell of Aurel rung
+S_MORPEKO_GIFT = 962      # 423 Morpeko "Market Day" adopted
+S_MARKET_SLIVER = 963     # 423 Glassfall Sliver #3 under stall claimed
+V_DELIVER_LETTERS = 960   # 420 ZE_LETTERS_DOWN 5-door delivery bitmask (bits 0..4 = 31)
+V_LEDGER_STATE = 961      # 423 NA_GUTTER_DEBTS (0=open, 1=active, 2=debts settled, 3=done)
+V_LEDGER_MASK = 962       # 423 3-debtor bitmask (bits 0..2 = 7)
+V_NYX_SECRETS = 963       # 423 Nyx Hangout rumor index
+V_SAHAR_NOTES = 964       # 424 Sahar Hangout Field Notes index
+V_EDDA_TIDES = 965        # 424 Edda Hangout Tide Tables index
 
 # Register 5-row & 4-row subterranean stone retaining cliff kits (cliff geometry ONLY — ZERO outdoor shadow strips!)
 _rw5 = DK.extend_cliff_rows('rw', total_rows=5, register_as='rw5_und')
@@ -1699,7 +1699,7 @@ def build_423():
             ],
         })
 
-    # (6) MOTHER GUTTER'S LEDGER (`NA_MOTHER_GUTTERS_LEDGER` + Verified PBS Boss Fight [SUMP_BARON, Mother Gutter] Lv 71-73!)
+    # (6) MOTHER GUTTER'S LEDGER (`NA_GUTTER_DEBTS` + Verified PBS Boss Fight [SUMP_BARON, Mother Gutter] Lv 71-73!)
     _place_prop(r, 'pf_stall2', 35, 20, solid=True)
     gutter_ledger_ruby = (
         f'st = $game_variables[{V_LEDGER_STATE}].to_i\n'
@@ -1709,7 +1709,7 @@ def build_423():
         '  pbMessage(_INTL("\\\\pf[GUTTER,neutral]Mother Gutter: My ledger has three debtors right here in the Moon Market: the Bandage Peddler, the Lantern Smith, and the Sump Broker."))\n'
         '  pbMessage(_INTL("\\\\pf[GUTTER,neutral]Mother Gutter: Collect from \'em, pay \'em yourself, or forgive \'em — I don\'t care which, long as you do it on purpose. Then come square with me and Collateral!"))\n'
         f'  $game_variables[{V_LEDGER_STATE}] = 1\n'
-        '  pf_quest_start(:NA_MOTHER_GUTTERS_LEDGER) if defined?(pf_quest_start) && (defined?(pf_quest_available?) && pf_quest_available?(:NA_MOTHER_GUTTERS_LEDGER))\n'
+        '  pf_quest_start(:NA_GUTTER_DEBTS) if defined?(pf_quest_start) && (defined?(pf_quest_available?) && pf_quest_available?(:NA_GUTTER_DEBTS))\n'
         'elsif ($game_variables[' + str(V_LEDGER_MASK) + '].to_i & 7) < 7\n'
         f'  cnt = (0..2).count {{ |i| ($game_variables[{V_LEDGER_MASK}].to_i & (1 << i)) != 0 }}\n'
         '  pbMessage(_INTL("\\\\pf[GUTTER,neutral]Mother Gutter: You\'ve settled {1}/3 market debtors on my list. Speak to the Bandage Peddler, Lantern Smith, and Sump Broker around the stalls!", cnt))\n'
@@ -1719,7 +1719,7 @@ def build_423():
         '    setBattleRule("field", :CORROSIVE_MIRE)\n'
         '    if TrainerBattle.start(:SUMP_BARON, "Mother Gutter")\n'
         f'      $game_variables[{V_LEDGER_STATE}] = 3\n'
-        '      pf_quest_complete(:NA_MOTHER_GUTTERS_LEDGER) if defined?(pf_quest_complete) && (defined?(pf_quest_active?) && pf_quest_active?(:NA_MOTHER_GUTTERS_LEDGER))\n'
+        '      pf_quest_complete(:NA_GUTTER_DEBTS) if defined?(pf_quest_complete) && (defined?(pf_quest_active?) && pf_quest_active?(:NA_GUTTER_DEBTS))\n'
         '      $player.money += 8000 if $player\n'
         '      pbReceiveItem(:BLACKSLUDGE)\n'
         '      pbMessage(_INTL("\\\\pf[GUTTER,happy]Mother Gutter: Hah! Worth every copper. Eight thousand Pokédollars and a jar of Collateral\'s finest Black Sludge — Nadir remembers its friends!"))\n'

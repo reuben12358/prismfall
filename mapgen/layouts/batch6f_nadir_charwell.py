@@ -1214,7 +1214,7 @@ def build_634():
         'Still-Keeper: Mirefen\'s doctor buys half our wormwood. The other half goes in drinks that make you forget Mirefen. Same plant. That\'s medicine! Care for a restorative tonic for your Pokémon?',
         'Still-Keeper: Bitter going down, bright going out! Your team\'s ready for the Gutterfall.',
     ))
-    E.append(P6A._npc('Ironway Ford Warden', [65, 19], 'pfw_soldier_ashkaar', 'down', [
+    E.append(P6A._npc('Ironway Ford Warden', [65, 19], 'trainer_ASHKAAR_SOLDIER_M', 'down', [
         'Ford Warden: East across the timber ford climbs onto the Ironway ore-rails toward Ashkaar. Keep clear of rolling ore-carts!',
     ]))
     E.append(P6A._follower('Meadow Deerling', [22, 16], 'DEERLING', 'right',

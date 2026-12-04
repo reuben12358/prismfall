@@ -105,7 +105,7 @@ events:
   name: Beacon Keeper
   at: [59, 20]
   pages:
-  - graphic: {sprite: pfw_soldier_ashkaar, dir: down}
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_F, dir: down}
     trigger: action
     move: fixed
     commands: ['Beacon Keeper: This fire guides Cinder Cape Warfort''s dragon-flights home through fog and ash! Never let it blink.']

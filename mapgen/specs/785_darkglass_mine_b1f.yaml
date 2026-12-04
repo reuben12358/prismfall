@@ -233,7 +233,7 @@ events:
         \ it.\"))\n  pbMessage(_INTL(\"Marchetti: Fight me or step aside.\"))\n  pbSEPlay(\"Break\", 90, 90) rescue nil\n  $game_screen.start_flash(Color.new(120,\
         \ 60, 180, 150), 14)\n  pbMessage(_INTL(\"(A Directorate trooper shoots out the last work-lamps in a line! The dark crystal hums as both Mega Rings catch\
         \ the gloom!)\"))\n  setBattleRule(\"field\", :DARK_CRYSTAL)\n  if TrainerBattle.start(:MERIDIAN_MARCHETTI, \"Helene\", 1)\n    pbMessage(_INTL(\"Marchetti:\
-        \ (recalling Houndoom, breathing hard in the dark) Lights. ...Someone get the lights. Well. That's that.\"))\n    has_ev = (pbHasItem?(:SPLITTERCASING) rescue\
+        \ (recalling Houndoom, breathing hard in the dark) Lights. ...Someone get the lights. Well. That's that.\"))\n    has_ev = (pfm_has?(:SPLITTER_CASING) rescue\
         \ false) || (defined?(pf_flag?) && (pf_flag?(:IRONREACH_EVIDENCE) rescue false))\n    if has_ev\n      ch = pbMessage(_INTL(\"Hold out the Skyreach Splitter\
         \ evidence to Marchetti?\"), [_INTL(\"Show her the evidence\"), _INTL(\"Say nothing\")], 1)\n      if ch == 0\n        pf_choose(:ch14_marchetti, :show_evidence)\
         \ if defined?(pf_choose)\n        pbMessage(_INTL(\"Marchetti: (reads the MERIDIAN SPECIAL ACCOUNTS stamp twice, going very still) ...I was on those catwalks.\

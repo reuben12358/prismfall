@@ -202,8 +202,7 @@ events:
   name: 'Mega Stone: METAGROSSITE'
   at: [40, 19]
   pages:
-  - graphic: {tile: 23262}
-    trigger: action
+  - trigger: action
     commands: ['SORTING DELIVERY CHUTE — Empty. Route the three conveyor diverters (A, B, C) and hit the Dispatch Console to deliver the locked alloy crate here!']
   - cond:
       var: [479, 1]
@@ -249,8 +248,7 @@ events:
   name: Arbiter Spec Crate
   at: [35, 11]
   pages:
-  - graphic: {tile: 23262}
-    trigger: action
+  - trigger: action
     commands: ['ARBITER ENGINE CRATE #14 — Stencilled in neat engineer''s print: ''KEYSTONE CRADLE — SITE AURELIA. TOLERANCE ±0.00mm — M. STRADE.''', Beside it sit
         unfinished Meridian airship hull ribs strapped beneath a heavy iron crane.]
 - type: event

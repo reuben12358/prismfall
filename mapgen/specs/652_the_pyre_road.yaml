@@ -71,7 +71,7 @@ events:
   name: Ashkaar Oath-Gate Guard
   at: [39, 28]
   pages:
-  - graphic: {sprite: pfw_soldier_ashkaar, dir: down}
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: down}
     trigger: action
     move: fixed
     commands:
@@ -86,7 +86,7 @@ events:
   name: Oath-Gate Guard II
   at: [41, 28]
   pages:
-  - graphic: {sprite: pfw_soldier_ashkaar, dir: down}
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: down}
     trigger: action
     move: fixed
     commands: ['Oath-Guard: Every legionary lights an oath-pyre along this road before first posting. Not one of them is ever let go out.']
@@ -94,7 +94,7 @@ events:
   name: Legion Recruit Tamm
   at: [49, 31]
   pages:
-  - graphic: {sprite: pfw_soldier_ashkaar, dir: down}
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: down}
     trigger: action
     move: fixed
     commands: ['Legion Recruit: I''m a dragon-rider. They gave me a Trapinch until I''m ready.', 'Legion Recruit: I''m afraid of heights. They don''t know. Don''t

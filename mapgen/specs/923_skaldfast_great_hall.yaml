@@ -32,7 +32,7 @@ events:
   name: Thane Eirik
   at: [18, 6]
   pages:
-  - graphic: {sprite: pfw_eirik, dir: down}
+  - graphic: {sprite: EIRIK, dir: down}
     trigger: action
     commands:
     - {script: "ws = $game_variables[122]\nif ws >= 5\n  pbMessage(_INTL(\"Thane Eirik: The long table held both banners without splitting. That's more than half\
@@ -74,7 +74,7 @@ events:
   name: Wounded Harpooner
   at: [6, 20]
   pages:
-  - graphic: {sprite: pfw_soldier_isenmar, dir: right}
+  - graphic: {sprite: trainer_ISENMAR_SOLDIER_F, dir: right}
     trigger: action
     move: fixed
     commands: ['Wounded Harpooner: Caught a Charizard tail-draft off the eastern wall. Sister Astrid says I''ll be back on my sled by Friday.']
@@ -102,7 +102,7 @@ events:
   name: Hirdman Banner-Bearer
   at: [14, 19]
   pages:
-  - graphic: {sprite: pfw_soldier_isenmar, dir: right}
+  - graphic: {sprite: trainer_ISENMAR_SOLDIER_M, dir: right}
     trigger: action
     move: fixed
     commands: ['Banner-Bearer: Every king''s envoy who enters this hall walks beneath the old glacier standards first.']

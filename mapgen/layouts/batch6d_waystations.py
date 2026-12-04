@@ -670,7 +670,7 @@ def build_770():
         '  pbMessage(_INTL("Vigil Embalmer: A dead Ossarian Elector keeps walking out of his tomb-mirror to vote! The Veiled Synod claims his reflection, but Vigil says our dead are Vigil\'s."))\n'
         '  if pbConfirmMessage(_INTL("Witness the Unquiet Elector\'s final ballot right here in the House of Echoes courtyard?"))\n'
         '    pbMessage(_INTL("(The translucent Elector drops a dry clay shard into the bronze urn, nods gravely to you, and dissolves in gold dust — leaving his Galarian Yamask happily rattling beside the rail!)"))\n'
-        '    pbPlayCry(:YAMASK)\n'
+        '    Pokemon.play_cry(:YAMASK)\n'
         '    pbReceiveItem(:SPELLTAG)\n'
         f'    $game_switches[{S_ELECTOR_770}] = true\n'
         '  end\n'

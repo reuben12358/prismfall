@@ -208,8 +208,7 @@ events:
   name: RockClimb(3) Up
   at: [14, 11]
   pages:
-  - graphic: {tile: 24006}
-    trigger: action
+  - trigger: action
     commands:
     - {script: "if pbConfirmMessage(_INTL(\"Carved dragon-claw handholds ascend the volcanic spine cliff! Climb up to the upper shelf?\"))\n  pbSEPlay(\"Rock climb\"\
         , 80, 100) rescue pbSEPlay(\"Player jump\", 80, 100)\n  pbFadeOutIn do\n    $game_player.moveto(14, 9)\n    $game_player.turn_up\n  end\nend"}
@@ -217,8 +216,7 @@ events:
   name: RockClimb(3) Down
   at: [14, 10]
   pages:
-  - graphic: {tile: 24006}
-    trigger: action
+  - trigger: action
     commands:
     - {script: "if pbConfirmMessage(_INTL(\"Climb back down the volcanic spine handholds to the central ridge?\"))\n  pbSEPlay(\"Rock climb\", 80, 100) rescue pbSEPlay(\"\
         Player jump\", 80, 100)\n  pbFadeOutIn do\n    $game_player.moveto(14, 12)\n    $game_player.turn_down\n  end\nend"}

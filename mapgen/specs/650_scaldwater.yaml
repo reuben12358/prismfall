@@ -162,7 +162,7 @@ events:
   name: Off-Duty Legionnaire (Truce Brawl)
   at: [35, 30]
   pages:
-  - graphic: {sprite: pfw_soldier_ashkaar, dir: right}
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: right}
     trigger: action
     move: fixed
     commands:
@@ -187,7 +187,7 @@ events:
   name: Legion Quartermaster (AS_ASHES)
   at: [58, 16]
   pages:
-  - graphic: {sprite: pfw_soldier_ashkaar, dir: down}
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: down}
     trigger: action
     move: fixed
     commands:

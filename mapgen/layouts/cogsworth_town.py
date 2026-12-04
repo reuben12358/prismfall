@@ -2047,7 +2047,7 @@ def build_403():
         'at': [40, 19],
         'pages': [
             {
-                'graphic': {'tile': T_CRATE}, 'trigger': 'action',
+                'trigger': 'action',   # crate drawn in the map tiles under a solid lid (after PG.guard below)
                 'commands': ["SORTING DELIVERY CHUTE — Empty. Route the three conveyor diverters (A, B, C) and hit the Dispatch Console to deliver the locked alloy crate here!"],
             },
             {
@@ -2099,7 +2099,7 @@ def build_403():
         'name': 'Arbiter Spec Crate',
         'at': [35, 11],
         'pages': [{
-            'graphic': {'tile': T_CRATE}, 'trigger': 'action',
+            'trigger': 'action',   # crate drawn in the map tiles under a solid lid (after PG.guard below)
             'commands': [
                 "ARBITER ENGINE CRATE #14 — Stencilled in neat engineer's print: 'KEYSTONE CRADLE — SITE AURELIA. TOLERANCE ±0.00mm — M. STRADE.'",
                 "Beside it sit unfinished Meridian airship hull ribs strapped beneath a heavy iron crane.",
@@ -2216,6 +2216,13 @@ def build_403():
 
     ev_pts = [tuple(e['at']) for e in E] + [(22, 32), (22, 6), (40, 20)]
     PG.guard(Lr, TID_OUT, ev_pts, 'Map 403 Strade Works')
+    # The Metagrossite chute crate (40, 19) and the Arbiter Spec Crate (35, 11): the crate tile (passable, priority 2)
+    # sits on layer 1 with the sheet's invisible solid tile on layer 2, so the graphic-less events are solid and fire
+    # with Action from beside (a passable tile graphic on the event made them step-on only).
+    blk403 = PG.blocker(R.tilesets()[TID_OUT])
+    for cx, cy in ((40, 19), (35, 11)):
+        Lr[1, cy, cx] = T_CRATE
+        Lr[2, cy, cx] = blk403
     _assert_braziers_intact(Lr, TID_OUT, braziers, 'Map 403 Strade Works')
     _verify_map_strict(
         Lr, TID_OUT, E, start=(22, 32), label='Map 403 Strade Works - Foundry Floor (45x35)',

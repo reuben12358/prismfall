@@ -662,7 +662,7 @@ def build_730():
     E.append(P6A._npc('Storm Forecaster', (17, 47), 'NPC 14', 'right', [
         'Forecaster: Barometer\'s falling three points an hour over the Mast Glacier. If you\'re crossing to Skyreach, catch the Gale Post boat before midnight!',
     ]))
-    E.append(P6A._npc('Night Convoy Quartermaster', (25, 48), 'pfw_soldier_isenmar', 'right', [
+    E.append(P6A._npc('Night Convoy Quartermaster', (25, 48), 'trainer_ISENMAR_SOLDIER_F', 'right', [
         'Quartermaster: Once dark falls, our sled-convoys run supply chains east over the glacier to Skaldfast while Ashkaar dragon scouts circle high above the mist.',
     ]))
     E.append(P6A._npc('Harbor Supply Peddler', (51, 47), 'NPC 08', 'left', [

@@ -212,7 +212,7 @@ events:
   name: West Mile-Fort Sentry
   at: [31, 31]
   pages:
-  - graphic: {sprite: pfw_soldier_ashkaar, dir: down}
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: down}
     trigger: action
     move: fixed
     commands: ['Mile-Fort Sentry: West lies the Ironway — Nadir''s ore-rail pass down toward the Leach ford. East lies Cindervault''s Caldera Gate.']
@@ -220,7 +220,7 @@ events:
   name: Cinderhorn Scout
   at: [96, 51]
   pages:
-  - graphic: {sprite: pfw_soldier_ashkaar, dir: left}
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: left}
     trigger: action
     move: fixed
     commands: ['Cinderhorn Scout: That lava-tube mouth climbs straight up through the Cinderhorn to the open summit caldera!', 'Cinderhorn Scout: Mind the magma pressure

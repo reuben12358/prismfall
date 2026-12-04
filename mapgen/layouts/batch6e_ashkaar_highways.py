@@ -349,15 +349,15 @@ def build_652():
     )
     E.append({
         'type': 'event', 'name': 'Ashkaar Oath-Gate Guard', 'at': [39, 28],
-        'pages': [{'graphic': {'sprite': 'pfw_soldier_ashkaar', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
+        'pages': [{'graphic': {'sprite': 'trainer_ASHKAAR_SOLDIER_M', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
                    'commands': [{'script': oath_rb}]}],
     })
-    E.append(P6A._npc('Oath-Gate Guard II', [41, 28], 'pfw_soldier_ashkaar', 'down', [
+    E.append(P6A._npc('Oath-Gate Guard II', [41, 28], 'trainer_ASHKAAR_SOLDIER_M', 'down', [
         'Oath-Guard: Every legionary lights an oath-pyre along this road before first posting. Not one of them is ever let go out.',
     ]))
 
     # CANON CH8 COMEDY NPC: Legion Recruit Tamm holding Trapinch (`story/29_SCRIPT_CH8.md`!)
-    E.append(P6A._npc('Legion Recruit Tamm', [49, 31], 'pfw_soldier_ashkaar', 'down', [
+    E.append(P6A._npc('Legion Recruit Tamm', [49, 31], 'trainer_ASHKAAR_SOLDIER_M', 'down', [
         'Legion Recruit: I\'m a dragon-rider. They gave me a Trapinch until I\'m ready.',
         'Legion Recruit: I\'m afraid of heights. They don\'t know. Don\'t tell them.',
         'Legion Recruit: ...I just told you. I can\'t lie. It\'s the law. It\'s awful.',
@@ -699,10 +699,10 @@ def build_660():
         'pages': [{'graphic': {'sprite': 'NPC 25', 'dir': 'left'}, 'trigger': 'action', 'move': 'fixed',
                    'commands': [{'script': sweeper_rb}]}],
     })
-    E.append(P6A._npc('West Mile-Fort Sentry', [31, 31], 'pfw_soldier_ashkaar', 'down', [
+    E.append(P6A._npc('West Mile-Fort Sentry', [31, 31], 'trainer_ASHKAAR_SOLDIER_M', 'down', [
         'Mile-Fort Sentry: West lies the Ironway — Nadir\'s ore-rail pass down toward the Leach ford. East lies Cindervault\'s Caldera Gate.',
     ]))
-    E.append(P6A._npc('Cinderhorn Scout', [96, 51], 'pfw_soldier_ashkaar', 'left', [
+    E.append(P6A._npc('Cinderhorn Scout', [96, 51], 'trainer_ASHKAAR_SOLDIER_M', 'left', [
         'Cinderhorn Scout: That lava-tube mouth climbs straight up through the Cinderhorn to the open summit caldera!',
         'Cinderhorn Scout: Mind the magma pressure vents inside — drain too many pools without bleeding the pressure and the whole mountain refills!',
     ]))
@@ -1020,7 +1020,7 @@ def build_661():
         'Rail-Spiker: Three hundred yards of incline from Ashkaar\'s iron seams down to Elowen\'s Leach ford.',
         'Rail-Spiker: When the war drums start in Cindervault, Ashkaar posts checkpoint guards right here by the switching yard.',
     ]))
-    E.append(P6A._npc('Truce Post Guard', [8, 39], 'pfw_soldier_ashkaar', 'right', [
+    E.append(P6A._npc('Truce Post Guard', [8, 39], 'trainer_ASHKAAR_SOLDIER_M', 'right', [
         'Truce Post Guard: Elowen banners west of the stream, Dominion iron east of it. Keep your cargo tally honest!',
     ]))
 
@@ -1308,7 +1308,7 @@ def build_673():
     ))
     E.append(P6A._follower('Beacon Salamence', [57, 19], 'SALAMENCE', 'left',
                            'Salamence spreads its crimson wings beside the Signal Beacon Tower, riding the hot sea-breeze!'))
-    E.append(P6A._npc('Beacon Keeper', [59, 20], 'pfw_soldier_ashkaar', 'down', [
+    E.append(P6A._npc('Beacon Keeper', [59, 20], 'trainer_ASHKAAR_SOLDIER_F', 'down', [
         'Beacon Keeper: This fire guides Cinder Cape Warfort\'s dragon-flights home through fog and ash! Never let it blink.',
     ]))
 

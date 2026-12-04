@@ -1430,7 +1430,7 @@ def build_783():
         f'if $game_switches[{S_CH14_GROUDON_DONE}]\n'
         '  pbMessage(_INTL("(Where the red rock breathed beneath the dry well, the floor is cool and quiet now. Far below, you hear the gentle trickle of Duneholt\'s refilling aquifer.)"))\n'
         'else\n'
-        '  pbPlayCry(:GROUDON)\n'
+        '  Pokemon.play_cry(:GROUDON)\n'
         '  $game_screen.start_shake(6, 6, 24)\n'
         '  pbMessage(_INTL("(The red rock opens one eye — the size of a door, and the colour of the inside of a forge.)"))\n'
         '  pbMessage(_INTL("Sahar: \'The Year of Two Weathers.\' It\'s here. It\'s all here. It\'s been here the whole time, under the well, and I dug everywhere else."))\n'

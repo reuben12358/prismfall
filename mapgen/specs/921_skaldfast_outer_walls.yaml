@@ -168,7 +168,7 @@ events:
   name: Trencher Bersi Spar
   at: [48, 34]
   pages:
-  - graphic: {sprite: pfw_soldier_isenmar, dir: left}
+  - graphic: {sprite: trainer_ISENMAR_SOLDIER_M, dir: left}
     trigger: action
     commands:
     - {script: "pbMessage(_INTL(\"Hird-Trencher: East wall's holding, but the recruits are stiff from the cold! Care to sharpen your team on a real Skaldfast winter\
@@ -198,7 +198,7 @@ events:
   name: Wall Captain
   at: [56, 35]
   pages:
-  - graphic: {sprite: pfw_soldier_isenmar, dir: right}
+  - graphic: {sprite: trainer_ISENMAR_SOLDIER_M, dir: right}
     trigger: action
     move: fixed
     commands: ['Wall Captain: Look east across the drawbridge — that''s the Rimed Sands where our Glaceon froze Ashkaar''s dunes a yard deep.', 'Wall Captain: Three
@@ -207,7 +207,7 @@ events:
   name: Keep Gate Guard
   at: [36, 13]
   pages:
-  - graphic: {sprite: pfw_soldier_isenmar, dir: down}
+  - graphic: {sprite: trainer_ISENMAR_SOLDIER_M, dir: down}
     trigger: action
     move: fixed
     commands: ['Keep Guard: Beyond these doors lies Rime Keep, built straight over the frozen spring, and above it the Great Hall.', 'Keep Guard: Thane Eirik''s captains

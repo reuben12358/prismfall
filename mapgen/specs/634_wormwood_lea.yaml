@@ -176,7 +176,7 @@ events:
   name: Ironway Ford Warden
   at: [65, 19]
   pages:
-  - graphic: {sprite: pfw_soldier_ashkaar, dir: down}
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: down}
     trigger: action
     move: fixed
     commands: ['Ford Warden: East across the timber ford climbs onto the Ironway ore-rails toward Ashkaar. Keep clear of rolling ore-carts!']

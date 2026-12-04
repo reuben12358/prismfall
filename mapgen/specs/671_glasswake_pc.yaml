@@ -1756,7 +1756,7 @@ events:
   name: Dragon-Mail Courier
   at: [7, 12]
   pages:
-  - graphic: {sprite: pfw_soldier_ashkaar, dir: up}
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_F, dir: up}
     trigger: action
     move: fixed
     commands: ['Courier: If you''re heading east out along the Wyrmtongue to Cinder Cape Warfort, bring Water or Ground moves — the spit runs scorching hot!']

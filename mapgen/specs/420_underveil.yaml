@@ -51,8 +51,8 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "if ($game_variables[381].to_i & 1) == 0\n  pbMessage(_INTL('Door #1 (Boiler-Maker\\'s Widow): \"A letter from the Cogsworth third shift?! Bless your\
-        \ boots, child — we thought the Directorate burned the postbag!\"'))\n  $game_variables[381] = $game_variables[381].to_i | 1\n  cnt = (0..4).count { |i| ($game_variables[381].to_i\
+    - {script: "if ($game_variables[960].to_i & 1) == 0\n  pbMessage(_INTL('Door #1 (Boiler-Maker\\'s Widow): \"A letter from the Cogsworth third shift?! Bless your\
+        \ boots, child — we thought the Directorate burned the postbag!\"'))\n  $game_variables[960] = $game_variables[960].to_i | 1\n  cnt = (0..4).count { |i| ($game_variables[960].to_i\
         \ & (1 << i)) != 0 }\n  pbSEPlay(\"Item get\", 80, 100) rescue nil\n  pbMessage(_INTL(\"ZE_LETTERS_DOWN delivery logged! ({1}/5 Underveil doors reached.)\"\
         , cnt))\n  if cnt == 5\n    pbMessage(_INTL(\"All five third-shift letters from Cogsworth delivered safely through Underveil! The neighbours press two Exp.\
         \ Candy L into your hand.\"))\n    pbReceiveItem(:EXPCANDYL, 2)\n  end\nelse\n  pbMessage(_INTL(\"Lantern Shanty Door #1: The third-shift letter has already\
@@ -63,8 +63,8 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "if ($game_variables[381].to_i & 2) == 0\n  pbMessage(_INTL('Door #2 (Old Sump-Skiff Rigger): \"From my boy up at Strade Works! Says he\\'s bringing\
-        \ ginger cakes when the strike settles. Thank you!\"'))\n  $game_variables[381] = $game_variables[381].to_i | 2\n  cnt = (0..4).count { |i| ($game_variables[381].to_i\
+    - {script: "if ($game_variables[960].to_i & 2) == 0\n  pbMessage(_INTL('Door #2 (Old Sump-Skiff Rigger): \"From my boy up at Strade Works! Says he\\'s bringing\
+        \ ginger cakes when the strike settles. Thank you!\"'))\n  $game_variables[960] = $game_variables[960].to_i | 2\n  cnt = (0..4).count { |i| ($game_variables[960].to_i\
         \ & (1 << i)) != 0 }\n  pbSEPlay(\"Item get\", 80, 100) rescue nil\n  pbMessage(_INTL(\"ZE_LETTERS_DOWN delivery logged! ({1}/5 Underveil doors reached.)\"\
         , cnt))\n  if cnt == 5\n    pbMessage(_INTL(\"All five third-shift letters from Cogsworth delivered safely through Underveil! The neighbours press two Exp.\
         \ Candy L into your hand.\"))\n    pbReceiveItem(:EXPCANDYL, 2)\n  end\nelse\n  pbMessage(_INTL(\"Lantern Shanty Door #2: The third-shift letter has already\
@@ -75,8 +75,8 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "if ($game_variables[381].to_i & 4) == 0\n  pbMessage(_INTL('Door #3 (Night-Shift Welder\\'s Sister): \"He\\'s safe on the upper rim? That\\'s all\
-        \ I needed to hear tonight. Keep your lantern low, traveller.\"'))\n  $game_variables[381] = $game_variables[381].to_i | 4\n  cnt = (0..4).count { |i| ($game_variables[381].to_i\
+    - {script: "if ($game_variables[960].to_i & 4) == 0\n  pbMessage(_INTL('Door #3 (Night-Shift Welder\\'s Sister): \"He\\'s safe on the upper rim? That\\'s all\
+        \ I needed to hear tonight. Keep your lantern low, traveller.\"'))\n  $game_variables[960] = $game_variables[960].to_i | 4\n  cnt = (0..4).count { |i| ($game_variables[960].to_i\
         \ & (1 << i)) != 0 }\n  pbSEPlay(\"Item get\", 80, 100) rescue nil\n  pbMessage(_INTL(\"ZE_LETTERS_DOWN delivery logged! ({1}/5 Underveil doors reached.)\"\
         , cnt))\n  if cnt == 5\n    pbMessage(_INTL(\"All five third-shift letters from Cogsworth delivered safely through Underveil! The neighbours press two Exp.\
         \ Candy L into your hand.\"))\n    pbReceiveItem(:EXPCANDYL, 2)\n  end\nelse\n  pbMessage(_INTL(\"Lantern Shanty Door #3: The third-shift letter has already\
@@ -87,8 +87,8 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "if ($game_variables[381].to_i & 8) == 0\n  pbMessage(_INTL('Door #4 (Lift-Cager\\'s Family): \"Five words in pencil from Midstair — worth more than\
-        \ Aurelian gold. Here, take my thanks!\"'))\n  $game_variables[381] = $game_variables[381].to_i | 8\n  cnt = (0..4).count { |i| ($game_variables[381].to_i\
+    - {script: "if ($game_variables[960].to_i & 8) == 0\n  pbMessage(_INTL('Door #4 (Lift-Cager\\'s Family): \"Five words in pencil from Midstair — worth more than\
+        \ Aurelian gold. Here, take my thanks!\"'))\n  $game_variables[960] = $game_variables[960].to_i | 8\n  cnt = (0..4).count { |i| ($game_variables[960].to_i\
         \ & (1 << i)) != 0 }\n  pbSEPlay(\"Item get\", 80, 100) rescue nil\n  pbMessage(_INTL(\"ZE_LETTERS_DOWN delivery logged! ({1}/5 Underveil doors reached.)\"\
         , cnt))\n  if cnt == 5\n    pbMessage(_INTL(\"All five third-shift letters from Cogsworth delivered safely through Underveil! The neighbours press two Exp.\
         \ Candy L into your hand.\"))\n    pbReceiveItem(:EXPCANDYL, 2)\n  end\nelse\n  pbMessage(_INTL(\"Lantern Shanty Door #4: The third-shift letter has already\
@@ -99,10 +99,10 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "if ($game_variables[381].to_i & 16) == 0\n  pbMessage(_INTL('THE GREEN DOOR — Open and empty inside; a kettle still sits warm on the cold grate. (Speak\
+    - {script: "if ($game_variables[960].to_i & 16) == 0\n  pbMessage(_INTL('THE GREEN DOOR — Open and empty inside; a kettle still sits warm on the cold grate. (Speak\
         \ to the neighbour standing right beside the green door!)'))\n  pbMessage(_INTL(\"Neighbour (leaning out): \\\"Looking for the green door's mum? She went\
         \ to the barricade with a frying pan. She's fine. She's at the barricade. With a frying pan.\\\"\"))\n  pbMessage(_INTL(\"You leave the last Cogsworth letter\
-        \ safely in the neighbour's care.\"))\n  $game_variables[381] = $game_variables[381].to_i | 16\n  cnt = (0..4).count { |i| ($game_variables[381].to_i & (1\
+        \ safely in the neighbour's care.\"))\n  $game_variables[960] = $game_variables[960].to_i | 16\n  cnt = (0..4).count { |i| ($game_variables[960].to_i & (1\
         \ << i)) != 0 }\n  pbSEPlay(\"Item get\", 80, 100) rescue nil\n  pbMessage(_INTL(\"ZE_LETTERS_DOWN delivery logged! ({1}/5 Underveil doors reached.)\", cnt))\n\
         \  if cnt == 5\n    pbMessage(_INTL(\"All five third-shift letters from Cogsworth delivered safely through Underveil! The neighbours press two Exp. Candy\
         \ L into your hand.\"))\n    pbReceiveItem(:EXPCANDYL, 2)\n  end\nelse\n  pbMessage(_INTL(\"The green door stands ajar — her neighbour is keeping the Cogsworth\
@@ -149,13 +149,13 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_switches[385]\n  pbMessage(_INTL(\"\\\\pf[GUTTER,neutral]Mother Gutter: We held the first stair, topsider. Get up Barons' Stair east of here\
+    - {script: "if $game_switches[960]\n  pbMessage(_INTL(\"\\\\pf[GUTTER,neutral]Mother Gutter: We held the first stair, topsider. Get up Barons' Stair east of here\
         \ — there's a second Directorate shield wall advancing on the lantern crowd!\"))\nelse\n  pbMessage(_INTL(\"(Smoke hangs thick over the Lantern Tiers. Broken\
         \ lanterns litter the gutters. Lift-cage grilles are lashed across the east stair.)\"))\n  pbMessage(_INTL(\"\\\\pf[GUTTER,angry]Mother Gutter: Topsider!\
         \ You're the ferry one. Good. Get up here. We've got a Directorate line coming and I've got one Muk!\"))\n  if pbConfirmMessage(_INTL(\"Stand on the barricade\
         \ beside Mother Gutter and her Muk against the Directorate pair?\"))\n    pbRegisterPartner(:SUMP_BARON, \"Mother Gutter\", 17) rescue nil\n    setBattleRule(\"\
         field\", :CORROSIVE_MIRE)\n    win = TrainerBattle.start(:MERIDIAN_DIRECTORATE, \"Mallory\", :MERIDIAN_DIRECTORATE, \"Kade\")\n    pbDeregisterPartner rescue\
-        \ nil\n    if win\n      $game_switches[385] = true\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"(Collateral the Muk oozes back across the\
+        \ nil\n    if win\n      $game_switches[960] = true\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"(Collateral the Muk oozes back across the\
         \ iron grille, smoking where the Directorate's flames hit the mud.)\"))\n      pbMessage(_INTL(\"\\\\pf[GUTTER,neutral]Mother Gutter: Held. For now. They'll\
         \ come back with the second line on Barons' Stair right behind us — go see to it!\"))\n    end\n  else\n    pbMessage(_INTL(\"\\\\pf[GUTTER,angry]Mother Gutter:\
         \ Heal at the Poké Center west of here if you need to — Collateral can hold 'em for five minutes!\"))\n  end\nend"}

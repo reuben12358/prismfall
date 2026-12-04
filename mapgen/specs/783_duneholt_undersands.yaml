@@ -278,11 +278,11 @@ events:
     move: fixed
     commands:
     - {script: "if $game_switches[140]\n  pbMessage(_INTL(\"(Where the red rock breathed beneath the dry well, the floor is cool and quiet now. Far below, you hear\
-        \ the gentle trickle of Duneholt's refilling aquifer.)\"))\nelse\n  pbPlayCry(:GROUDON)\n  $game_screen.start_shake(6, 6, 24)\n  pbMessage(_INTL(\"(The red\
-        \ rock opens one eye — the size of a door, and the colour of the inside of a forge.)\"))\n  pbMessage(_INTL(\"Sahar: 'The Year of Two Weathers.' It's here.\
-        \ It's all here. It's been here the whole time, under the well, and I dug everywhere else.\"))\n  pbMessage(_INTL(\"(The Undersands shake! Sand pours from\
-        \ the ceiling as Groudon stands up, filling the Glyph Chamber!)\"))\n  if pbConfirmMessage(_INTL(\"Confront Groudon in the Unown Glyph Chamber (:DESERT, 3-bar\
-        \ Primal Boss)?\"))\n    res = nil\n    if defined?(Prismfall::Bosses) && Prismfall::Bosses.respond_to?(:wild_battle)\n      res = Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)\n\
+        \ the gentle trickle of Duneholt's refilling aquifer.)\"))\nelse\n  Pokemon.play_cry(:GROUDON)\n  $game_screen.start_shake(6, 6, 24)\n  pbMessage(_INTL(\"\
+        (The red rock opens one eye — the size of a door, and the colour of the inside of a forge.)\"))\n  pbMessage(_INTL(\"Sahar: 'The Year of Two Weathers.' It's\
+        \ here. It's all here. It's been here the whole time, under the well, and I dug everywhere else.\"))\n  pbMessage(_INTL(\"(The Undersands shake! Sand pours\
+        \ from the ceiling as Groudon stands up, filling the Glyph Chamber!)\"))\n  if pbConfirmMessage(_INTL(\"Confront Groudon in the Unown Glyph Chamber (:DESERT,\
+        \ 3-bar Primal Boss)?\"))\n    res = nil\n    if defined?(Prismfall::Bosses) && Prismfall::Bosses.respond_to?(:wild_battle)\n      res = Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)\n\
         \    else\n      setBattleRule(\"field\", :DESERT)\n      setBattleRule(\"canLose\")\n      WildBattle.start(:GROUDON, 66)\n      res = [1, 4].include?($game_variables[1])\
         \ ? :defeated : :lost\n    end\n    if res && res != :lost && res != 2\n      pbMessage(_INTL(\"(Groudon sags. The furnace heat drains from the chamber like\
         \ a held breath. It gives you a long, quiet look — then sinks slowly back into the floor of the Undersands.)\"))\n      pbMessage(_INTL(\"(Silence. Then,\

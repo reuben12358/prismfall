@@ -511,7 +511,7 @@ def build_602():
         'Coaching-Inn Keeper: Tea, bed, a warm hearth if you\'re bound for the Highwold! The road east\'s been full of Ashkaar envoys — terribly polite. It\'s frightening. Rest your Pokémon?',
         'Coaching-Inn Keeper: All fresh for the downs! Mind the candle-cairns along the ridge.',
     ))
-    E.append(P6A._npc('Polite Ashkaar Envoy', [91, 23], 'pfw_soldier_ashkaar', 'left', [
+    E.append(P6A._npc('Polite Ashkaar Envoy', [91, 23], 'trainer_ASHKAAR_SOLDIER_M', 'left', [
         'Ashkaar Envoy: Good day, traveller of the Crown Road. We are proceeding peacefully to address the Sovereign concerning Lumen\'s Shatter. Please enjoy your afternoon.',
     ]))
     E.append(P6A._follower('Inn Skiddo', [82, 22], 'SKIDDO', 'down',

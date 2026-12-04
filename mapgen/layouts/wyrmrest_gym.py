@@ -181,8 +181,9 @@ def verify_all_gym18_proofs():
         | {(x, y) for x in range(4, 9) for y in range(13, 19)}
         # Central Ridge (Post-Sluice -> Rock Climb base (14,12)): x=11..17, y=12..15
         | {(x, y) for x in range(11, 18) for y in range(12, 16)}
-        # Upper West-Central Shelf (Rock Climb top (14,9) -> East Tide Crossing B): x=12..17, y=8..10
-        | {(x, y) for x in range(12, 18) for y in range(8, 11)}
+        # Upper West-Central Shelf (Rock Climb top (14,9) -> East Tide Crossing B): x=12..17, y=8..9
+        # (row 10-11 below it is the drawn 2-row Rock Climb cliff face, solid)
+        | {(x, y) for x in range(12, 18) for y in range(8, 10)}
         # East Cascade Ledge (Trainer Vharn + Waterfall base (23,9)): x=21..25, y=8..12
         | {(x, y) for x in range(21, 26) for y in range(8, 13)}
         # North Summit Crest (Waterfall top (23,6) -> North Arch (14,6)): x=13..24, y=6..7
@@ -1140,8 +1141,7 @@ def build_471():
 
     # Visual Socket Plate at (6, 13), Rock Climb Rung Markers at (14, 11..10), 3-wide Waterfall & North Arch at (14, 6)!
     m.late.append((1, 6, 13, T_GRATE_OFF))
-    m.late.append((1, 14, 11, P1('cv_ladder_q')))
-    m.late.append((1, 14, 10, P1('cv_ladder_q')))
+    # (the Rock Climb rungs at (14, 10..11) go on the drawn cliff face after PG.guard, below)
     m.late.append((1, 14, 6, T_PDOOR_OPEN))
     # 3-wide cascading Dragon-Spring Waterfall facade across (22..24, 7) using crisp fw_fall mid/foam tiles!
     wf = STAMPS['fw_fall']['layers']
@@ -1288,10 +1288,11 @@ def build_471():
         '  end\n'
         'end'
     )
+    # No event graphic: the cliff face + rungs are map tiles (solid), so both fire with Action from (14, 12) / (14, 9).
     E.append({'type': 'event', 'name': 'RockClimb(3) Up', 'at': [14, 11],
-              'pages': [{'graphic': {'tile': P1('cv_ladder_q')}, 'trigger': 'action', 'commands': [{'script': climb_up_rb}]}]})
+              'pages': [{'trigger': 'action', 'commands': [{'script': climb_up_rb}]}]})
     E.append({'type': 'event', 'name': 'RockClimb(3) Down', 'at': [14, 10],
-              'pages': [{'graphic': {'tile': P1('cv_ladder_q')}, 'trigger': 'action', 'commands': [{'script': climb_dn_rb}]}]})
+              'pages': [{'trigger': 'action', 'commands': [{'script': climb_dn_rb}]}]})
 
     # Stage 4: Dragon-Spring Waterfall Ascent between (23, 8) and (23, 6)!
     fall_up_rb = (
@@ -1344,6 +1345,19 @@ def build_471():
     _fix_autotiles(Lr)
     Lr = _apply_den_shadows(Lr, m, E, braziers, 'Map 471 Wyrm Spine')
     PG.guard(Lr, TID_FORGE, [tuple(e['at']) for e in E] + [(14, 22), (14, 7)], 'Map 471 Wyrm Spine')
+    # Stage 3 Rock Climb cliff: a 2-row cvE rock face (lit lip on row 10, shaded foot on row 11) drops from the Upper
+    # Shelf (rows 8-9) to the Central Ridge (row 12) across x=12..17; the iron rungs sit on it at x=14 under the sheet's
+    # invisible solid tile (the rung tile is a priority-0 decal, which would otherwise make the face walkable).
+    kit_rc = K.KITS['cvE']
+    blk_rc = PG.blocker(R.tilesets()[TID_FORGE])
+    rung = P1('cv_ladder_q')
+    for cy, row in ((10, kit_rc['rows'][0]), (11, kit_rc['rows'][-1])):
+        for cx in range(12, 18):
+            Lr[0, cy, cx] = row[0] if cx == 12 else (row[2] if cx == 17 else row[1])
+            Lr[1, cy, cx] = 0
+            Lr[2, cy, cx] = 0
+        Lr[1, cy, 14] = rung
+        Lr[2, cy, 14] = blk_rc
     _verify_gym_map(
         Lr, E, start=(14, 22), label='Map 471 Wyrmrest Gym - Puzzle Room 1 (Wyrm\'s Spine, 29x25)',
         must_be_clear=[(14, 22), (14, 7)], braziers=braziers, exit_row=24,

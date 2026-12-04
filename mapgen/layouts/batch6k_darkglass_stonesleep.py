@@ -712,7 +712,7 @@ def build_785():
         '  setBattleRule("field", :DARK_CRYSTAL)\n'
         '  if TrainerBattle.start(:MERIDIAN_MARCHETTI, "Helene", 1)\n'
         '    pbMessage(_INTL("Marchetti: (recalling Houndoom, breathing hard in the dark) Lights. ...Someone get the lights. Well. That\'s that."))\n'
-        '    has_ev = (pbHasItem?(:SPLITTERCASING) rescue false) || (defined?(pf_flag?) && (pf_flag?(:IRONREACH_EVIDENCE) rescue false))\n'
+        '    has_ev = (pfm_has?(:SPLITTER_CASING) rescue false) || (defined?(pf_flag?) && (pf_flag?(:IRONREACH_EVIDENCE) rescue false))\n'
         '    if has_ev\n'
         '      ch = pbMessage(_INTL("Hold out the Skyreach Splitter evidence to Marchetti?"), [_INTL("Show her the evidence"), _INTL("Say nothing")], 1)\n'
         '      if ch == 0\n'

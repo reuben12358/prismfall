@@ -53,10 +53,10 @@ events:
         \ Price\\\"\"),\n    _INTL(\"Hangout: Secrets for Sale\"),\n    _INTL(\"Off to Gym 16\")\n  ], 3)\n  if cmd == 0\n    pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx:\
         \ Three hundred gold for a rumour, five hundred for a truth, and ten thousand for me to forget you asked.\"))\n    pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx:\
         \ Though since you held Mother Gutter's stair with a Muk, I'll quote you wholesale: one Badge battle, double rules, no refunds.\"))\n  elsif cmd == 1\n  \
-        \  idx = $game_variables[384].to_i\n    rumors = [\n      \"Nyx: Secret #1 — Meridian's Directorate pays its lift-guards late whenever Voss diverts bronze\
+        \  idx = $game_variables[963].to_i\n    rumors = [\n      \"Nyx: Secret #1 — Meridian's Directorate pays its lift-guards late whenever Voss diverts bronze\
         \ to Aurelia.\",\n      \"Nyx: Secret #2 — Six-Fingers Ottoline has been hiding Houndoom pups behind the kennel stalls since the Purge started.\",\n     \
         \ \"Nyx: Secret #3 — Three hundred years ago, my family sealed an iron door in the drowned palace with no lock — only our silence.\"\n    ]\n    pbMessage(_INTL(\"\
-        {1}\", rumors[idx % rumors.length]))\n    $game_variables[384] = idx + 1\n  else\n    pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx: See you on the New Moon stage,\
+        {1}\", rumors[idx % rumors.length]))\n    $game_variables[963] = idx + 1\n  else\n    pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx: See you on the New Moon stage,\
         \ sweetheart.\"))\n  end\nelsif step == 4\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Business. I have something you want — Meridian's install plans for\
         \ the new Festival arena. Every cable, every lock, every room under the stands.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx: The price is a secret. Yours.\
         \ The real one — the one you don't know yet, sweetheart, but you will by tonight. I want to know it first.\"))\n  c = pbMessage(_INTL(\"Accept Nyx's bargain\
@@ -171,11 +171,11 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_switches[387]\n  pbMessage(_INTL(\"Burned-Stall Vendor: Glad Market Day has someone steady looking after it. Keep plenty of seeds in its\
+    - {script: "if $game_switches[962]\n  pbMessage(_INTL(\"Burned-Stall Vendor: Glad Market Day has someone steady looking after it. Keep plenty of seeds in its\
         \ pouch!\"))\nelse\n  pbMessage(_INTL(\"Burned-Stall Vendor: My stall caught a flare during the Purge. This little Morpeko eats whenever it's scared — it's\
         \ been eating since midnight.\"))\n  pbMessage(_INTL(\"Burned-Stall Vendor: Take it somewhere quieter, please. ...Is anywhere quieter?\"))\n  if pbConfirmMessage(_INTL(\"\
         Adopt Morpeko \\\"Market Day\\\" (Lv. 45, Hunger Switch)?\"))\n    pkmn = Pokemon.new(:MORPEKO, 45)\n    pkmn.name = \"Market Day\"\n    if pbAddPokemon(pkmn)\n\
-        \      $game_switches[387] = true\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"Morpeko \\\"Market Day\\\" hopped eagerly into your party!\"\
+        \      $game_switches[962] = true\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"Morpeko \\\"Market Day\\\" hopped eagerly into your party!\"\
         ))\n    end\n  end\nend"}
 - type: event
   name: Morpeko Market Day
@@ -186,7 +186,7 @@ events:
     move: fixed
     step_anime: true
     commands: ['Market Day (Morpeko): Mor-peko! (It nervously nibbles a scorched berry seed and peers up at you.)']
-  - cond: {switch: 387}
+  - cond: {switch: 962}
     trigger: action
     through: true
     commands: []
@@ -253,19 +253,19 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "st = $game_variables[382].to_i\nif st >= 3\n  pbMessage(_INTL(\"\\\\pf[GUTTER,happy]Mother Gutter: Good ledger work, topsider. Paid or forgiven —\
+    - {script: "st = $game_variables[961].to_i\nif st >= 3\n  pbMessage(_INTL(\"\\\\pf[GUTTER,happy]Mother Gutter: Good ledger work, topsider. Paid or forgiven —\
         \ long as you did it on purpose, my Muk approves.\"))\nelsif st == 0\n  pbMessage(_INTL(\"\\\\pf[GUTTER,neutral]Mother Gutter: My ledger has three debtors\
         \ right here in the Moon Market: the Bandage Peddler, the Lantern Smith, and the Sump Broker.\"))\n  pbMessage(_INTL(\"\\\\pf[GUTTER,neutral]Mother Gutter:\
-        \ Collect from 'em, pay 'em yourself, or forgive 'em — I don't care which, long as you do it on purpose. Then come square with me and Collateral!\"))\n  $game_variables[382]\
-        \ = 1\n  pf_quest_start(:NA_MOTHER_GUTTERS_LEDGER) if defined?(pf_quest_start) && (defined?(pf_quest_available?) && pf_quest_available?(:NA_MOTHER_GUTTERS_LEDGER))\n\
-        elsif ($game_variables[383].to_i & 7) < 7\n  cnt = (0..2).count { |i| ($game_variables[383].to_i & (1 << i)) != 0 }\n  pbMessage(_INTL(\"\\\\pf[GUTTER,neutral]Mother\
-        \ Gutter: You've settled {1}/3 market debtors on my list. Speak to the Bandage Peddler, Lantern Smith, and Sump Broker around the stalls!\", cnt))\nelse\n\
-        \  pbMessage(_INTL(\"\\\\pf[GUTTER,angry]Mother Gutter: All three marks in my ledger crossed off! Now let's see if you've got the spine to back your own ink\
-        \ — Collateral, front and center!\"))\n  if pbConfirmMessage(_INTL(\"Battle Sump Baron Mother Gutter (Lv. 71-73, :CORROSIVE_MIRE) to close her ledger?\"))\n\
-        \    setBattleRule(\"field\", :CORROSIVE_MIRE)\n    if TrainerBattle.start(:SUMP_BARON, \"Mother Gutter\")\n      $game_variables[382] = 3\n      pf_quest_complete(:NA_MOTHER_GUTTERS_LEDGER)\
-        \ if defined?(pf_quest_complete) && (defined?(pf_quest_active?) && pf_quest_active?(:NA_MOTHER_GUTTERS_LEDGER))\n      $player.money += 8000 if $player\n\
-        \      pbReceiveItem(:BLACKSLUDGE)\n      pbMessage(_INTL(\"\\\\pf[GUTTER,happy]Mother Gutter: Hah! Worth every copper. Eight thousand Pokédollars and a jar\
-        \ of Collateral's finest Black Sludge — Nadir remembers its friends!\"))\n    end\n  end\nend"}
+        \ Collect from 'em, pay 'em yourself, or forgive 'em — I don't care which, long as you do it on purpose. Then come square with me and Collateral!\"))\n  $game_variables[961]\
+        \ = 1\n  pf_quest_start(:NA_GUTTER_DEBTS) if defined?(pf_quest_start) && (defined?(pf_quest_available?) && pf_quest_available?(:NA_GUTTER_DEBTS))\nelsif ($game_variables[962].to_i\
+        \ & 7) < 7\n  cnt = (0..2).count { |i| ($game_variables[962].to_i & (1 << i)) != 0 }\n  pbMessage(_INTL(\"\\\\pf[GUTTER,neutral]Mother Gutter: You've settled\
+        \ {1}/3 market debtors on my list. Speak to the Bandage Peddler, Lantern Smith, and Sump Broker around the stalls!\", cnt))\nelse\n  pbMessage(_INTL(\"\\\\\
+        pf[GUTTER,angry]Mother Gutter: All three marks in my ledger crossed off! Now let's see if you've got the spine to back your own ink — Collateral, front and\
+        \ center!\"))\n  if pbConfirmMessage(_INTL(\"Battle Sump Baron Mother Gutter (Lv. 71-73, :CORROSIVE_MIRE) to close her ledger?\"))\n    setBattleRule(\"field\"\
+        , :CORROSIVE_MIRE)\n    if TrainerBattle.start(:SUMP_BARON, \"Mother Gutter\")\n      $game_variables[961] = 3\n      pf_quest_complete(:NA_GUTTER_DEBTS)\
+        \ if defined?(pf_quest_complete) && (defined?(pf_quest_active?) && pf_quest_active?(:NA_GUTTER_DEBTS))\n      $player.money += 8000 if $player\n      pbReceiveItem(:BLACKSLUDGE)\n\
+        \      pbMessage(_INTL(\"\\\\pf[GUTTER,happy]Mother Gutter: Hah! Worth every copper. Eight thousand Pokédollars and a jar of Collateral's finest Black Sludge\
+        \ — Nadir remembers its friends!\"))\n    end\n  end\nend"}
 - type: event
   name: Market Muk
   at: [37, 22]
@@ -283,12 +283,12 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_variables[382].to_i < 1\n  pbMessage(_INTL(\"Bandage Peddler: Mother Gutter's ledger? I spent every coin on gauze after the Purge — my partner's\
-        \ coughing up soot.\"))\nelsif ($game_variables[383].to_i & 1) != 0\n  pbMessage(_INTL(\"Bandage Peddler: My line in Mother Gutter's ledger is settled. Appreciate\
+    - {script: "if $game_variables[961].to_i < 1\n  pbMessage(_INTL(\"Bandage Peddler: Mother Gutter's ledger? I spent every coin on gauze after the Purge — my partner's\
+        \ coughing up soot.\"))\nelsif ($game_variables[962].to_i & 1) != 0\n  pbMessage(_INTL(\"Bandage Peddler: My line in Mother Gutter's ledger is settled. Appreciate\
         \ your straight dealing.\"))\nelse\n  pbMessage(_INTL(\"Bandage Peddler: Mother Gutter's ledger? I spent every coin on gauze after the Purge — my partner's\
         \ coughing up soot.\"))\n  c = pbMessage(_INTL(\"How will you settle this entry in Mother Gutter's ledger?\"), [_INTL(\"Collect the debt\"), _INTL(\"Forgive\
         \ the debt\")], 2)\n  pbMessage(_INTL(c == 0 ? \"You collect the stamped tally-chit and mark the ledger line PAID.\" : \"You strike the line clean across\
-        \ the ledger: FORGIVEN.\"))\n  $game_variables[383] = $game_variables[383].to_i | 1\n  pbSEPlay(\"Item get\", 75, 100) rescue nil\nend"}
+        \ the ledger: FORGIVEN.\"))\n  $game_variables[962] = $game_variables[962].to_i | 1\n  pbSEPlay(\"Item get\", 75, 100) rescue nil\nend"}
 - type: event
   name: Lantern Smith
   at: [29, 23]
@@ -297,12 +297,12 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_variables[382].to_i < 1\n  pbMessage(_INTL(\"Lantern Smith: Mandate fined my workshop twice last week. I've got the coin, if you really want\
-        \ to take it.\"))\nelsif ($game_variables[383].to_i & 2) != 0\n  pbMessage(_INTL(\"Lantern Smith: My line in Mother Gutter's ledger is settled. Appreciate\
+    - {script: "if $game_variables[961].to_i < 1\n  pbMessage(_INTL(\"Lantern Smith: Mandate fined my workshop twice last week. I've got the coin, if you really want\
+        \ to take it.\"))\nelsif ($game_variables[962].to_i & 2) != 0\n  pbMessage(_INTL(\"Lantern Smith: My line in Mother Gutter's ledger is settled. Appreciate\
         \ your straight dealing.\"))\nelse\n  pbMessage(_INTL(\"Lantern Smith: Mandate fined my workshop twice last week. I've got the coin, if you really want to\
         \ take it.\"))\n  c = pbMessage(_INTL(\"How will you settle this entry in Mother Gutter's ledger?\"), [_INTL(\"Collect the debt\"), _INTL(\"Forgive the debt\"\
         )], 2)\n  pbMessage(_INTL(c == 0 ? \"You collect the stamped tally-chit and mark the ledger line PAID.\" : \"You strike the line clean across the ledger:\
-        \ FORGIVEN.\"))\n  $game_variables[383] = $game_variables[383].to_i | 2\n  pbSEPlay(\"Item get\", 75, 100) rescue nil\nend"}
+        \ FORGIVEN.\"))\n  $game_variables[962] = $game_variables[962].to_i | 2\n  pbSEPlay(\"Item get\", 75, 100) rescue nil\nend"}
 - type: event
   name: Sump Broker
   at: [26, 30]
@@ -311,12 +311,12 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_variables[382].to_i < 1\n  pbMessage(_INTL(\"Sump Broker: Tell Mother Gutter I'm flat broke! (...Okay, fine, I was bluffing. Take the tab\
-        \ or let it slide!)\"))\nelsif ($game_variables[383].to_i & 4) != 0\n  pbMessage(_INTL(\"Sump Broker: My line in Mother Gutter's ledger is settled. Appreciate\
+    - {script: "if $game_variables[961].to_i < 1\n  pbMessage(_INTL(\"Sump Broker: Tell Mother Gutter I'm flat broke! (...Okay, fine, I was bluffing. Take the tab\
+        \ or let it slide!)\"))\nelsif ($game_variables[962].to_i & 4) != 0\n  pbMessage(_INTL(\"Sump Broker: My line in Mother Gutter's ledger is settled. Appreciate\
         \ your straight dealing.\"))\nelse\n  pbMessage(_INTL(\"Sump Broker: Tell Mother Gutter I'm flat broke! (...Okay, fine, I was bluffing. Take the tab or let\
         \ it slide!)\"))\n  c = pbMessage(_INTL(\"How will you settle this entry in Mother Gutter's ledger?\"), [_INTL(\"Collect the debt\"), _INTL(\"Forgive the\
         \ debt\")], 2)\n  pbMessage(_INTL(c == 0 ? \"You collect the stamped tally-chit and mark the ledger line PAID.\" : \"You strike the line clean across the\
-        \ ledger: FORGIVEN.\"))\n  $game_variables[383] = $game_variables[383].to_i | 4\n  pbSEPlay(\"Item get\", 75, 100) rescue nil\nend"}
+        \ ledger: FORGIVEN.\"))\n  $game_variables[962] = $game_variables[962].to_i | 4\n  pbSEPlay(\"Item get\", 75, 100) rescue nil\nend"}
 - type: event
   name: 'Rumour Vendor (Sliver #3)'
   at: [17, 30]
@@ -325,11 +325,11 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_switches[388]\n  pbMessage(_INTL(\"Rumour Vendor: Pleasure trading secrets! That prism splinter hummed every time a lantern swung past my\
+    - {script: "if $game_switches[963]\n  pbMessage(_INTL(\"Rumour Vendor: Pleasure trading secrets! That prism splinter hummed every time a lantern swung past my\
         \ stall.\"))\nelse\n  pbMessage(_INTL(\"Rumour Vendor: Found a singing glass sliver wedged under my stall beam after the Fault shook the Sump. Money's useless\
         \ today — trade me a rumour from topside for it?\"))\n  if pbConfirmMessage(_INTL(\"Share a rumour from Cogsworth & Lumen City in exchange for Glassfall Sliver\
         \ #3?\"))\n    pbMessage(_INTL(\"Rumour Vendor: Strade Works building an eighteen-lock ring?! Worth ten slivers! Here — take it, and keep it dry!\"))\n  \
-        \  pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall Sliver\") if defined?(pfm_item)\n    pbReceiveItem(:STARPIECE)\n    $game_switches[388] = true\n    pbMessage(_INTL(\"\
+        \  pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall Sliver\") if defined?(pfm_item)\n    pbReceiveItem(:STARPIECE)\n    $game_switches[963] = true\n    pbMessage(_INTL(\"\
         Recovered Glassfall Sliver #3 (plus a Star Piece) from beneath the Moon Market stall!\"))\n  end\nend"}
 - type: event
   name: Sweetrot Echo (Postgame)
