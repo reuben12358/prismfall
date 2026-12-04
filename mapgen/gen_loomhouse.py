@@ -101,6 +101,17 @@ def windows(K, h, xs, y0):
             for c in range(2): h.put(K.CU('window_%s_%d' % (part, c)), x + c, y0 + dy, 1)
 
 
+# Walking off the south edge of Tamsin's ledge (a bump into the drop) offers the net: the only way back down to the
+# lobby once you are up (Act I walk, 2026-12-04: after the badge the player was stuck on the ledge). The net's lines are
+# the script's FALL lines (story/21_SCRIPT_CH3.md, Gym 2 section 131).
+NET_DOWN = ["Far below the ledge, Tamsin's safety net sways in the dark. Drop into it?",
+            {'choices': ['Drop.', 'Not yet.'], 'cancel': 2, 'branches': [
+                ["You drop into Tamsin's safety net, far below.", {'se': 'Battle damage weak'},
+                 {'transfer': {'map': 131, 'x': 12, 'y': 33, 'dir': 'up'}},          # puzzles/canopy.py AT['start']
+                 'The net lowers you, very gently, all the way back to the bottom of the hollow. A card is pinned to it: "Sorry! \u2014 T.L."'],
+                []]}]
+
+
 def main():
     import hallkit as K
     from puzzles import loomhouse as g1
@@ -292,6 +303,8 @@ def main():
                     say('TAMSIN', 'crying', "You finished Gran's row. ...She'd have shouted. Happily. Sorry — I'm crying, that's the Silkwood, it's very dusty.")]},
                 say('TAMSIN', 'neutral', "The Cutter in town owes me a favour. Tell him I sent you. And— thank you. Not sorry. Thank you."),
                 say('TAMSIN', 'neutral', "The stair behind me goes up to Gran's practice lofts. They're open to you now. Mind the brass wire. It isn't hers.")]}]},
+        *[{'type': 'event', 'name': 'Safety net %d' % (x - 14), 'at': [x, 8], 'pages': [{'trigger': 'touch', 'commands': NET_DOWN}]}
+          for x in range(15, 23)],    # the way back down from Tamsin's ledge (the webs only climb; the lofts loop back here)
         {'type': 'event', 'name': 'Upper lofts stair', 'at': list(A['stair']), 'pages': [{'trigger': 'touch', 'commands': [
             {'if': 'pfm_gym_won?(:LEADER_TAMSIN)', 'then': [{'se': 'Door exit'},
                 {'transfer': {'map': 132, 'x': g1.LOFT_AT['arrive'][0], 'y': g1.LOFT_AT['arrive'][1], 'dir': 'up'}}],

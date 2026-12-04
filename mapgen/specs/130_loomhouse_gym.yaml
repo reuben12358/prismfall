@@ -521,6 +521,86 @@ events:
     - '\pf[TAMSIN,neutral]Tamsin: The stair behind me goes up to Gran''s practice lofts. They''re open to you now. Mind the
       brass wire. It isn''t hers.'
 - type: event
+  name: Safety net 1
+  at:
+  - 15
+  - 8
+  pages:
+  - trigger: touch
+    commands: &id001
+    - Far below the ledge, Tamsin's safety net sways in the dark. Drop into it?
+    - choices:
+      - Drop.
+      - Not yet.
+      cancel: 2
+      branches:
+      - - You drop into Tamsin's safety net, far below.
+        - se: Battle damage weak
+        - transfer:
+            map: 131
+            x: 12
+            y: 33
+            dir: up
+        - 'The net lowers you, very gently, all the way back to the bottom of the hollow. A card is pinned to it: "Sorry!
+          — T.L."'
+      - []
+- type: event
+  name: Safety net 2
+  at:
+  - 16
+  - 8
+  pages:
+  - trigger: touch
+    commands: *id001
+- type: event
+  name: Safety net 3
+  at:
+  - 17
+  - 8
+  pages:
+  - trigger: touch
+    commands: *id001
+- type: event
+  name: Safety net 4
+  at:
+  - 18
+  - 8
+  pages:
+  - trigger: touch
+    commands: *id001
+- type: event
+  name: Safety net 5
+  at:
+  - 19
+  - 8
+  pages:
+  - trigger: touch
+    commands: *id001
+- type: event
+  name: Safety net 6
+  at:
+  - 20
+  - 8
+  pages:
+  - trigger: touch
+    commands: *id001
+- type: event
+  name: Safety net 7
+  at:
+  - 21
+  - 8
+  pages:
+  - trigger: touch
+    commands: *id001
+- type: event
+  name: Safety net 8
+  at:
+  - 22
+  - 8
+  pages:
+  - trigger: touch
+    commands: *id001
+- type: event
   name: Upper lofts stair
   at:
   - 20

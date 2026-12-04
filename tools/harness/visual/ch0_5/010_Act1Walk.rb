@@ -138,9 +138,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       dx, dy = W_DIRS[d]
       nx = x + dx; ny = y + dy
       return nil if !$game_map.valid?(nx, ny)
-      return nil if !$game_map.passable?(x, y, d, $game_player) || !$game_map.passable?(nx, ny, 10 - d, $game_player)
+      return nil if !$game_map.passable?(x, y, d, $game_player)
+      return @w_warps[[nx, ny]] if @w_warps && @w_warps[[nx, ny]] && !solid[[nx, ny]]   # walked onto or bumped
+      return nil if !$game_map.passable?(nx, ny, 10 - d, $game_player)
       return nil if solid[[nx, ny]]
-      return @w_warps[[nx, ny]] if @w_warps && @w_warps[[nx, ny]]
       if @w_webs                       # Gym 2's canopy: a taut web throws (PrismfallPuzzles.web_throw), chained
         k = PrismfallPuzzles.web_kind(nx, ny)
         if k == :taut
