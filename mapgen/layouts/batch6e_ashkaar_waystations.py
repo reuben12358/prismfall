@@ -443,7 +443,7 @@ def build_650():
     )
     E.append({
         'type': 'event', 'name': 'Off-Duty Legionnaire (Truce Brawl)', 'at': [35, 30],
-        'pages': [{'graphic': {'sprite': 'pfw_soldier_ashkaar', 'dir': 'right'}, 'trigger': 'action', 'move': 'fixed',
+        'pages': [{'graphic': {'sprite': 'trainer_ASHKAAR_SOLDIER_M', 'dir': 'right'}, 'trigger': 'action', 'move': 'fixed',
                    'commands': [{'script': truce_rb}]}],
     })
     E.append(P6A._npc('Nadir Boilermaker', [37, 30], 'trainer_ENGINEER', 'left', [
@@ -469,7 +469,7 @@ def build_650():
     )
     E.append({
         'type': 'event', 'name': 'Legion Quartermaster (AS_ASHES)', 'at': [58, 16],
-        'pages': [{'graphic': {'sprite': 'pfw_soldier_ashkaar', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
+        'pages': [{'graphic': {'sprite': 'trainer_ASHKAAR_SOLDIER_M', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
                    'commands': [{'script': ashes_rb}]}],
     })
     E.append(P6A._follower('Urn Houndour', [60, 16], 'HOUNDOUR', 'down',
@@ -664,7 +664,7 @@ def build_651():
         P6A._npc('Hot-Spring Mineralogist', anc['npc_spots'][0], 'NPC 14', 'right', [
             'Mineralogist: See the indoor basin over east? That water is piped straight off the coolest vein of the Sulfur Reach — rich in golden quartz!',
         ]),
-        P6A._npc('Off-Duty Scout', anc['npc_spots'][1], 'pfw_soldier_ashkaar', 'left', [
+        P6A._npc('Off-Duty Scout', anc['npc_spots'][1], 'trainer_ASHKAAR_SOLDIER_M', 'left', [
             'Off-Duty Scout: Honest word: Scaldwater\'s Pokémon Center has the softest cedar towels between here and Wyrmrest. Don\'t tell my captain I said so.',
         ]),
         P6A._npc('Elowen Herbalist', anc['npc_spots'][2], 'NPC 08', 'up', [
@@ -980,10 +980,10 @@ def build_670():
         'Black-Mirror Buyer: Only Glasswake pours obsidian thin enough for Lucent\'s scrying frames without a single ripple.',
         'Black-Mirror Buyer: Gaze too long into a cooling mirror here and you\'ll swear you see yesterday\'s furnace fire.',
     ]))
-    E.append(P6A._npc('Wyrmtongue Supply Sentry', [69, 28], 'pfw_soldier_ashkaar', 'left', [
+    E.append(P6A._npc('Wyrmtongue Supply Sentry', [69, 28], 'trainer_ASHKAAR_SOLDIER_M', 'left', [
         'Supply Sentry: East across the Wyrmtongue spit lies Cinder Cape Warfort! Mind the crashing sea and the molten fissures out on the basalt prongs.',
     ]))
-    E.append(P6A._npc('Siege Road Watchman', [7, 29], 'pfw_soldier_ashkaar', 'right', [
+    E.append(P6A._npc('Siege Road Watchman', [7, 29], 'trainer_ASHKAAR_SOLDIER_M', 'right', [
         'Watchman: West road runs straight out onto Ossaria\'s dunes toward the Ashkaar Siege Camp. Supply wagons roll out at dawn!',
     ]))
     E.append(P6A._follower('Kiln Magcargo', [35, 16], 'MAGCARGO', 'down',
@@ -1181,7 +1181,7 @@ def build_671():
         P6A._npc('Ossaria Sand-Caravaneer', anc['npc_spots'][1], 'NPC 25', 'left', [
             'Caravaneer: Every pane in those arched windows was blown two streets over! Best trade stop between Duneholt and Cinder Cape.',
         ]),
-        P6A._npc('Dragon-Mail Courier', anc['npc_spots'][2], 'pfw_soldier_ashkaar', 'up', [
+        P6A._npc('Dragon-Mail Courier', anc['npc_spots'][2], 'trainer_ASHKAAR_SOLDIER_F', 'up', [
             'Courier: If you\'re heading east out along the Wyrmtongue to Cinder Cape Warfort, bring Water or Ground moves — the spit runs scorching hot!',
         ]),
     ]

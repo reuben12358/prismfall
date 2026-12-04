@@ -219,7 +219,7 @@ events:
   name: Wyrmtongue Supply Sentry
   at: [69, 28]
   pages:
-  - graphic: {sprite: pfw_soldier_ashkaar, dir: left}
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: left}
     trigger: action
     move: fixed
     commands: ['Supply Sentry: East across the Wyrmtongue spit lies Cinder Cape Warfort! Mind the crashing sea and the molten fissures out on the basalt prongs.']
@@ -227,7 +227,7 @@ events:
   name: Siege Road Watchman
   at: [7, 29]
   pages:
-  - graphic: {sprite: pfw_soldier_ashkaar, dir: right}
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: right}
     trigger: action
     move: fixed
     commands: ['Watchman: West road runs straight out onto Ossaria''s dunes toward the Ashkaar Siege Camp. Supply wagons roll out at dawn!']

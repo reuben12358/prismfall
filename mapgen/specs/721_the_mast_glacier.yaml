@@ -96,7 +96,7 @@ events:
   name: Glacier Ridge Lookout
   at: [44, 63]
   pages:
-  - graphic: {sprite: pfw_soldier_isenmar, dir: right}
+  - graphic: {sprite: trainer_ISENMAR_SOLDIER_F, dir: right}
     trigger: action
     move: fixed
     commands: ['Glacier Lookout: Look east off this permafrost ridge. The grey wall of Primal rain is breaking up at last...', 'Glacier Lookout: And down there on

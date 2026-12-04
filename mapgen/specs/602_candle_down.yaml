@@ -194,7 +194,7 @@ events:
   name: Polite Ashkaar Envoy
   at: [91, 23]
   pages:
-  - graphic: {sprite: pfw_soldier_ashkaar, dir: left}
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: left}
     trigger: action
     move: fixed
     commands: ['Ashkaar Envoy: Good day, traveller of the Crown Road. We are proceeding peacefully to address the Sovereign concerning Lumen''s Shatter. Please enjoy

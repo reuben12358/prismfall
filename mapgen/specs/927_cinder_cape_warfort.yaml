@@ -108,7 +108,7 @@ events:
   name: Launch-Master Ilka Spar
   at: [57, 25]
   pages:
-  - graphic: {sprite: pfw_soldier_ashkaar, dir: left}
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_F, dir: left}
     trigger: action
     commands:
     - {script: "pbMessage(_INTL(\"Dragon-Flight Captain: You walked all the way up the basalt ramps of Cinder Cape Warfort! Care to test your heat-tolerance in a\
@@ -129,7 +129,7 @@ events:
   name: Warfort Quartermaster
   at: [31, 16]
   pages:
-  - graphic: {sprite: pfw_soldier_ashkaar, dir: down}
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_F, dir: down}
     trigger: action
     move: fixed
     commands: ['Quartermaster: Every dragon-barge, siege sling, and coal-sack bound for the Ashkaar Siege Camp in Ossaria stages right here on Cinder Cape.', 'Quartermaster:
@@ -138,7 +138,7 @@ events:
   name: Siege Gate Sentry
   at: [24, 52]
   pages:
-  - graphic: {sprite: pfw_soldier_ashkaar, dir: down}
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: down}
     trigger: action
     move: fixed
     commands: ['Sentry: Cinder Cape Warfort — the Dominion''s northeast iron fist. State your business and mind the molten moat.']

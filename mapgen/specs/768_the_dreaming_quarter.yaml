@@ -85,12 +85,12 @@ events:
   - graphic: {sprite: Followers/KOMALA, dir: down}
     trigger: action
     commands:
-    - {script: "if $game_switches[760]\n  pbMessage(_INTL(\"The empty rope hammock sways gently in the quiet canyon mist.\"))\nelse\n  pbPlayCry(:KOMALA)\n  pbMessage(_INTL(\"\
-        (Swinging lazily in a woven hammock strung between two pit-props: a peacefully snoring Komala.)\"))\n  pbMessage(_INTL(\"It is the only thing on the entire\
-        \ Dreaming Quarter that is asleep on purpose!\"))\n  if pbConfirmMessage(_INTL(\"Battle wild Komala (Lv. 60)?\"))\n    setBattleRule(\"field\", :BLEED)\n\
-        \    setBattleRule(\"canLose\")\n    pk = Pokemon.new(:KOMALA, 60)\n    pk.ability = :COMATOSE\n    pk.name = \"Komala\"\n    pk.calc_stats\n    WildBattle.start(pk)\n\
-        \    if [1, 4].include?($game_variables[1])\n      $game_switches[760] = true\n      pbMessage(_INTL(\"Komala hugs its log tightly and drifts off into a contented\
-        \ nap.\"))\n    end\n  end\nend"}
+    - {script: "if $game_switches[760]\n  pbMessage(_INTL(\"The empty rope hammock sways gently in the quiet canyon mist.\"))\nelse\n  Pokemon.play_cry(:KOMALA)\n\
+        \  pbMessage(_INTL(\"(Swinging lazily in a woven hammock strung between two pit-props: a peacefully snoring Komala.)\"))\n  pbMessage(_INTL(\"It is the only\
+        \ thing on the entire Dreaming Quarter that is asleep on purpose!\"))\n  if pbConfirmMessage(_INTL(\"Battle wild Komala (Lv. 60)?\"))\n    setBattleRule(\"\
+        field\", :BLEED)\n    setBattleRule(\"canLose\")\n    pk = Pokemon.new(:KOMALA, 60)\n    pk.ability = :COMATOSE\n    pk.name = \"Komala\"\n    pk.calc_stats\n\
+        \    WildBattle.start(pk)\n    if [1, 4].include?($game_variables[1])\n      $game_switches[760] = true\n      pbMessage(_INTL(\"Komala hugs its log tightly\
+        \ and drifts off into a contented nap.\"))\n    end\n  end\nend"}
   - cond: {switch: 760}
     trigger: action
     through: true

@@ -57,10 +57,10 @@ events:
         \ cmd == 0\n    if pbRgssExists?(\"Data/Map824.rxdata\")\n      pbSEPlay(\"Anim/Dive\", 85, 100) rescue nil\n      pbFadeOutIn do\n        $game_temp.player_new_map_id\
         \ = 824\n        $game_temp.player_new_x = 24\n        $game_temp.player_new_y = 24\n        $game_temp.player_new_direction = 2\n        $scene.transfer_player\n\
         \      end\n    else\n      pbMessage(_INTL(\"DROWNED SPIRES OF AURELIA (824) — The brass dive bell swings gently above the green sump water, ready for the\
-        \ Aurelia expedition.\"))\n    end\n  elsif cmd == 1\n    idx = $game_variables[385].to_i\n    notes = [\n      \"Sahar (Field Note #1): The Gilded King wasn't\
+        \ Aurelia expedition.\"))\n    end\n  elsif cmd == 1\n    idx = $game_variables[964].to_i\n    notes = [\n      \"Sahar (Field Note #1): The Gilded King wasn't\
         \ just a tyrant — his engineers cast chains tuned to the Plates themselves.\",\n      \"Sahar (Field Note #2): Every tower in Underveil is actually the roof\
         \ of an Aurelian spire. We've been standing on a drowned crown.\",\n      \"Sahar (Field Note #3): Princess Maren didn't steal the Crown to rule — she pulled\
-        \ the splinter free so no king could bind the sky again.\"\n    ]\n    pbMessage(_INTL(\"{1}\", notes[idx % notes.length]))\n    $game_variables[385] = idx\
+        \ the splinter free so no king could bind the sky again.\"\n    ]\n    pbMessage(_INTL(\"{1}\", notes[idx % notes.length]))\n    $game_variables[964] = idx\
         \ + 1\n  end\nend"}
 - type: event
   name: Edda (Sump Docks)
@@ -73,10 +73,10 @@ events:
     - {script: "cmd = pbMessage(_INTL(\"\\\\pf[EDDA,neutral]Edda: (tapping her pipe on a bollard) Tide's still dropping. Need charts, or need supplies that don't\
         \ show up on Zenith manifests?\"), [\n  _INTL(\"Smuggler's Dive Stock\"),\n  _INTL(\"Hangout: Tide Tables & Rumours\"),\n  _INTL(\"See you later\")\n], 3)\n\
         if cmd == 0\n  pbPokemonMart([:DIVEBALL, :DUSKBALL, :NETBALL, :FULLRESTORE, :MAXREVIVE, :MAGICALSEED, :ELEMENTALSEED, :BLACKSLUDGE])\nelsif cmd == 1\n  idx\
-        \ = $game_variables[386].to_i\n  lines = [\n    \"Edda: My divers swear they heard singing down in the lower Gilder galleries — a Lapras and two women who\
+        \ = $game_variables[965].to_i\n  lines = [\n    \"Edda: My divers swear they heard singing down in the lower Gilder galleries — a Lapras and two women who\
         \ don't belong on any Velmora chart. ('Deliverer' cameo!)\",\n    \"Edda: Tide tables don't lie, kid. Kings lie, corporations lie, even bells lie. Water just\
         \ goes where the rock lets it.\",\n    \"Edda: If you're heading into the Throat tunnel south of Lantern Tiers, pack Antidotes and keep both hands on the\
-        \ oars.\"\n  ]\n  pbMessage(_INTL(\"{1}\", lines[idx % lines.length]))\n  $game_variables[386] = idx + 1\nend"}
+        \ oars.\"\n  ]\n  pbMessage(_INTL(\"{1}\", lines[idx % lines.length]))\n  $game_variables[965] = idx + 1\nend"}
 - type: event
   name: Brann Holloway (Bollard)
   at: [11, 26]

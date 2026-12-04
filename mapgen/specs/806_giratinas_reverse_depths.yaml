@@ -52,11 +52,11 @@ events:
     trigger: action
     commands:
     - {script: "if $game_switches[143]\n  pbMessage(_INTL(\"(Where the jagged crack bled grey light across the Reverse Depths, only calm twilight glass remains. Far\
-        \ away in the dark, Giratina watches the mended seam.)\"))\nelse\n  pbPlayCry(:GIRATINA)\n  pbMessage(_INTL(\"(The tear in the air stands wide open. Through\
-        \ it you can see the Hollow Cathedral nave, the candles, an altar step. Something pulls it wider from the other side.)\"))\n  pbMessage(_INTL(\"(A shape like\
-        \ a shadow with a crown of ribs drags itself halfway through the tear and turns its red eyes on you. Along its side gleams a long grey wound like glass.)\"\
-        ))\n  if pbConfirmMessage(_INTL(\"Confront Giratina inside the torn Glass (:INVERSE, 3-bar Boss)?\"))\n    res = nil\n    if defined?(Prismfall::Bosses) &&\
-        \ Prismfall::Bosses.respond_to?(:wild_battle)\n      res = Prismfall::Bosses.wild_battle(:GIRATINA_DEPTHS)\n    else\n      setBattleRule(\"field\", :INVERSE)\n\
+        \ away in the dark, Giratina watches the mended seam.)\"))\nelse\n  Pokemon.play_cry(:GIRATINA)\n  pbMessage(_INTL(\"(The tear in the air stands wide open.\
+        \ Through it you can see the Hollow Cathedral nave, the candles, an altar step. Something pulls it wider from the other side.)\"))\n  pbMessage(_INTL(\"(A\
+        \ shape like a shadow with a crown of ribs drags itself halfway through the tear and turns its red eyes on you. Along its side gleams a long grey wound like\
+        \ glass.)\"))\n  if pbConfirmMessage(_INTL(\"Confront Giratina inside the torn Glass (:INVERSE, 3-bar Boss)?\"))\n    res = nil\n    if defined?(Prismfall::Bosses)\
+        \ && Prismfall::Bosses.respond_to?(:wild_battle)\n      res = Prismfall::Bosses.wild_battle(:GIRATINA_DEPTHS)\n    else\n      setBattleRule(\"field\", :INVERSE)\n\
         \      setBattleRule(\"canLose\")\n      WildBattle.start(:GIRATINA, 70)\n      res = [1, 4].include?($game_variables[1]) ? :yielded : :lost\n    end\n  \
         \  if res && res != :lost && res != 2\n      pbMessage(_INTL(\"(Giratina does not flee. It looks at you — the way the sea-beast in Isenmar looked at you,\
         \ and the red one under the sand. It knows what you carry.)\"))\n      pbMessage(_INTL(\"(It turns its back on you, takes the edges of the tear in its claws,\

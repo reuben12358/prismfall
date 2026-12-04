@@ -154,7 +154,7 @@ events:
   name: Night Convoy Quartermaster
   at: [25, 48]
   pages:
-  - graphic: {sprite: pfw_soldier_isenmar, dir: right}
+  - graphic: {sprite: trainer_ISENMAR_SOLDIER_F, dir: right}
     trigger: action
     move: fixed
     commands: ['Quartermaster: Once dark falls, our sled-convoys run supply chains east over the glacier to Skaldfast while Ashkaar dragon scouts circle high above

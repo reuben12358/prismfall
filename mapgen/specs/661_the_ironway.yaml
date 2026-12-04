@@ -146,7 +146,7 @@ events:
   name: Truce Post Guard
   at: [8, 39]
   pages:
-  - graphic: {sprite: pfw_soldier_ashkaar, dir: right}
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: right}
     trigger: action
     move: fixed
     commands: ['Truce Post Guard: Elowen banners west of the stream, Dominion iron east of it. Keep your cargo tally honest!']

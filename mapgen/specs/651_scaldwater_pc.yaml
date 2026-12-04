@@ -1687,7 +1687,7 @@ events:
   name: Off-Duty Scout
   at: [14, 10]
   pages:
-  - graphic: {sprite: pfw_soldier_ashkaar, dir: left}
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: left}
     trigger: action
     move: fixed
     commands: ['Off-Duty Scout: Honest word: Scaldwater''s Pokémon Center has the softest cedar towels between here and Wyrmrest. Don''t tell my captain I said so.']
