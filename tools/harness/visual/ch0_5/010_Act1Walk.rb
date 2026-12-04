@@ -12,7 +12,8 @@
 # harness, not here). Name entry is answered "Wren" / no nickname. Choices: by label rules (W_PICKS), else option 0.
 # Every change of V101 / V102 / V124 / V125 and S101-S115 is logged as
 #   RESULT step Vnnn a -> b on map M (event id "name")        and every map change as  RESULT map A (x,y) -> B (x,y)
-# Checkpoints: the walk saves (Game.save, as a player would) at each chapter start into /tmp/act1/saves/chN.rxdata.
+# Checkpoints: the walk saves (Game.save, as a player would) at each stretch into /home/claude/prismfall_chain/act1_saves;
+# a walk from New Game ends by saving /home/claude/prismfall_chain/ch5_end.rxdata (the chapter chain: Ch6 starts there).
 # ACT1_FROM=chN resumes from such a save to re-test a later stretch (iteration only: the report's run has no FROM).
 # ACT1_SHOTS=1: sparse PNG frames of Ch5's key beats into Captures/ch05_<beat> (every ACT1_EVERY-th, default 30).
 #   python3 -I mapgen/export_tilesets_rxdata.py
@@ -23,7 +24,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
   module Act1
     @battles = []; @choices = []; @text = ""; @press = nil; @maps = []
     class << self; attr_accessor :battles, :choices, :text, :press, :maps; end
-    SAVES = "/tmp/act1/saves"
+    SAVES = "/home/claude/prismfall_chain/act1_saves"   # re-test points (not /tmp: it is wiped on restart)
+    CHAIN_END = "/home/claude/prismfall_chain/ch5_end.rxdata"   # the chapter chain: Ch6's walk starts here
     STEP_VARS = [101, 102, 124, 125, 114]          # + KESTREL_STAGE
     FLAGS = (101..115).to_a
     # choice rules: the first rule whose pattern matches one of the commands picks that command
@@ -397,7 +399,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
     end
 
     def w_save(tag)
-      Dir.mkdir("/tmp/act1") rescue nil
+      Dir.mkdir(File.dirname(Act1::SAVES)) rescue nil
       Dir.mkdir(Act1::SAVES) rescue nil
       ok = Game.save("#{Act1::SAVES}/#{tag}.rxdata", safe: true)
       log("RESULT checkpoint #{tag}: saved=#{ok} #{w_state}")
@@ -476,6 +478,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       order[start..-1].each { |c| send("w_#{c}") }
       log("RESULT ACT I DONE: #{w_state} battles=#{Act1.battles.length} choices=#{Act1.choices.length} " \
           "maps=#{Act1.maps.length} secs=#{(System.uptime - @t0).round}")
+      if from.empty?                  # only a walk from New Game writes the chain's end save (as a player saves)
+        ok = Game.save(Act1::CHAIN_END)
+        log("RESULT chain save: #{Act1::CHAIN_END} saved=#{ok} #{w_state}")
+      end
       w_run(60, 60) { true }
       self.auto = false
       stop
