@@ -73,8 +73,9 @@ events:
   - graphic: {sprite: NPC 25, dir: up}
     trigger: action
     move: fixed
-    commands: ['Caravan Guide: They say the nine stones knelt when the Prismfall came over.', 'Caravan Guide: Looked up, saw the sky breaking, and knelt. Stones aren''t
-        stupid.']
+    commands: ['Caravan Guide: They say they knelt when the Prismfall came over.', 'Caravan Guide: Looked up, saw the sky breaking, and knelt.', 'Caravan Guide: Stones
+        aren''t stupid.']
+    story: ch7
 - type: event
   name: Crossroads Water-Bearer
   at: [14, 48]
@@ -147,8 +148,7 @@ events:
   name: Ossaria Crossroads Post
   at: [32, 43]
   post: false
-  text: 'THE KNEELING STONES — Crossroads of Ossaria. ← DUNEHOLT (620 Marrow Road) · ↓ CHARWELL & THE LEACH (621) · → VIGIL (closed: "BY ORDER OF THE EMBALMERS. WE''RE
-    BUSY.").'
+  text: '← DUNEHOLT · ↓ CHARWELL & THE LEACH · → VIGIL (closed: "BY ORDER OF THE EMBALMERS. WE''RE BUSY.").'
 - type: sign
   name: Kneeling Stones Lore Plaque
   at: [35, 21]

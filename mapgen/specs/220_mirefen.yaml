@@ -440,8 +440,8 @@ events:
   - graphic: {sprite: NPC 19, dir: right}
     trigger: action
     move: fixed
-    commands: ['Lift-keeper: Down''s a copper. Up''s a silver. Don''t ask why. Everybody asks why.', 'Lift-keeper: Welcome to Nadir. Mind the drips off Zenith''s
-        pipes — and don''t buy cheap rebreathers. The cheap ones are just masks.']
+    commands: ['Lift-keeper: Welcome to Nadir. Mind the drips.']
+    story: ch7
 - type: event
   name: Noodle-cart Cook
   at: [13, 26]
@@ -983,4 +983,89 @@ events:
     move: fixed
     through: true
   at: [16, 6]
+  story: ch7
+- type: event
+  name: The Fen (dusk)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: pfm_dusk(30)}
+    - {script: 'pfm_appear("Corvin (steps)", 12)'}
+    - move:
+        who: Corvin (steps)
+        route: [face_player]
+        wait: true
+    - {wait: 16}
+    - {script: 'pfm_appear("Medicine-runner (dusk)", 12)'}
+    - {script: (pfm_event("Medicine-runner (dusk)").move_speed = 5) rescue nil}
+    - {script: 'pfm_walk_to("Medicine-runner (dusk)", 21, 38, false)'}
+    - move:
+        who: Corvin (steps)
+        route: [turn_down]
+        wait: true
+    - raw:
+      - 203
+      - [2, 14, 4]
+    - {script: 'ev = pfm_event("Medicine-runner (dusk)")
+
+        pbWait(0.05) while ev && ev.move_route_forcing'}
+    - {script: 'pfm_vanish("Medicine-runner (dusk)", 20)'}
+    - {script: pfm_pan_home(30)}
+    - move:
+        who: Corvin (steps)
+        route: [face_player]
+        wait: true
+    - {wait: 12}
+    - move:
+        who: Corvin (steps)
+        route: [turn_down]
+        wait: true
+    - {wait: 30}
+    - move:
+        who: Corvin (steps)
+        route: [face_player]
+        wait: true
+    - {wait: 10}
+    - move:
+        who: Corvin (steps)
+        route: [turn_up]
+        wait: true
+    - {script: 'pfm_vanish("Corvin (steps)", 12)'}
+    - selfswitch: [A, true]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH7_STEP, 3]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH7_STEP, 4]
+  at: [4, 0]
+  story: ch7
+- type: event
+  name: Corvin (steps)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: CORVIN, dir: down, opacity: 0}
+    through: true
+  at: [30, 12]
+  story: ch7
+- type: event
+  name: Medicine-runner (dusk)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_HOLLOW_GRUNT_M, dir: down, opacity: 0}
+    through: true
+  at: [29, 13]
   story: ch7

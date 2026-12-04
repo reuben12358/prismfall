@@ -235,3 +235,55 @@ def pfm_dreaming_eyes(secs = 3.2)
   vp.dispose
   return true
 end
+
+# An actor walks to (tx, ty) by the shortest walkable path (a breadth-first search over the map's passability; other
+# characters are walked round): the Ch7 / Ch8 road scenes (the medicine-runner to the Fen pier, the officers at the
+# Leach narrows, the Lift-keeper into the cage). wait: false starts the walk and returns at once. Returns false if no way.
+def pfm_walk_to(name, tx, ty, wait = true, limit = 400)
+  ev = (name == :player) ? $game_player : PrismfallStaging.char(name)
+  return false if !ev
+  start = [ev.x, ev.y]
+  return true if start == [tx, ty]
+  taken = {}
+  $game_map.events.each_value do |o|
+    next if o == ev || o.through || o.character_name.to_s == ""
+    taken[[o.x, o.y]] = true
+  end
+  taken[[$game_player.x, $game_player.y]] = true if ev != $game_player
+  prev = { start => nil }
+  q = [start]
+  steps = { 2 => [0, 1], 4 => [-1, 0], 6 => [1, 0], 8 => [0, -1] }
+  found = false
+  until q.empty? || prev.length > limit * 20
+    c = q.shift
+    if c == [tx, ty]
+      found = true
+      break
+    end
+    steps.each do |d, (dx, dy)|
+      n = [c[0] + dx, c[1] + dy]
+      next if prev.key?(n) || !$game_map.valid?(n[0], n[1])
+      next if taken[n] && n != [tx, ty]
+      next if !ev.passable?(c[0], c[1], d) && !ev.through
+      prev[n] = [c, d]
+      q << n
+    end
+  end
+  return false if !found
+  dirs = []
+  c = [tx, ty]
+  while prev[c]
+    c, d = prev[c]
+    dirs.unshift(d)
+  end
+  codes = { 2 => PBMoveRoute::DOWN, 4 => PBMoveRoute::LEFT, 6 => PBMoveRoute::RIGHT, 8 => PBMoveRoute::UP }
+  pbMoveRoute(ev, dirs.first(limit).map { |d| codes[d] })
+  if wait
+    until !ev.move_route_forcing
+      Graphics.update
+      Input.update
+      pbUpdateSceneMap
+    end
+  end
+  return true
+end

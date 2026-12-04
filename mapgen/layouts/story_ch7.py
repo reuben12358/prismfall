@@ -38,7 +38,7 @@ Run after mirefen_town.py / mirefen_gym.py (they rewrite these specs from scratc
     python3 -I layouts/story_ch7.py && python3 -I build.py 220 223 230 233 --no-preview"""
 import copy, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from story_early import P, N, S, IF, CH, MV, page, ev
+from story_early import P, N, S, IF, CH, MV, SW, page, ev
 import story_early as SE
 import storylayer as SL
 import yaml
@@ -565,6 +565,238 @@ G6_FIGHT = [
     IF('Prismfall.gym_battle(pfm_gym(:LEADER_CORVIN), double: true)', G6_WIN)]
 
 
+# ============================================================================================ the Leach Road (Gemini's batch 6F / 6G)
+# 620's east end -> 632 the Kneeling Stones -> 621 the Leach Canyons (the Escort) -> 630 Charwell -> 634 Wormwood Lea ->
+# 633 the Gutterfall ("Down", 0 -> 1) -> 220. The script's words replace Gemini's paraphrases on the same NPCs / signs.
+FILES.update({632: '632_the_kneeling_stones.yaml', 621: '621_the_leach_canyons.yaml', 630: '630_charwell.yaml',
+              634: '634_wormwood_lea.yaml', 633: '633_the_gutterfall.yaml', 648: '648_the_weeping_fen.yaml',
+              644: '644_miasma_caverns.yaml'})
+SE.NAMES.update({'WICK': 'Wick'})
+
+
+def set_sign(name, text):
+    def fn(evs):
+        e = next((e for e in evs if e.get('name') == name), None)
+        if e is None or e.get('type') != 'sign': raise SystemExit('story_ch7: no sign %r' % name)
+        e['text'] = text
+    return fn
+
+
+ROAD_TALK = {
+    632: {'Ossarian Caravan Guide': [N('Caravan Guide', "They say they knelt when the Prismfall came over."),
+                                     N('Caravan Guide', "Looked up, saw the sky breaking, and knelt."),
+                                     N('Caravan Guide', "Stones aren't stupid.")]},
+    621: {'Ossarian Char-Burner': [N('Char-burner', "Ossarian bone-char filters Nadir's poison."),
+                                   N('Char-burner', "Burn the bones, pack the char, run the water through."),
+                                   N('Char-burner', "Clean water. For now. The runoff's thicker every month.")]},
+    630: {'Sump-Folk Woman': [N('Sump-folk Woman', "Up top they say Nadir's dirty."),
+                              N('Sump-folk Woman', "Up top's where the dirt comes FROM, love."),
+                              N('Sump-folk Woman', "We just live under the tap.")]},
+}
+ROAD_SIGNS = {
+    632: {'Ossaria Crossroads Post': "← DUNEHOLT · ↓ CHARWELL & THE LEACH · → VIGIL (closed: \"BY ORDER OF THE EMBALMERS. WE'RE BUSY.\")."},
+    621: {'Leach Canyons North Sign': "THE LEACH CANYONS — ↑ the Kneeling Stones · ↓ Charwell & Wormwood Lea. Don't drink the river. "
+                                      "The river's had a drink already."},
+    634: {'Wormwood Lea North Sign': "WORMWOOD LEA — ↑ Charwell · ↓ the Gutterfall (NADIR). The wormwood stills: bitters, tonics, and "
+                                     "Mirefen's medicine."},
+}
+STILL_KEEPER = ('pbMessage(_INTL("Still-keeper: Mirefen\'s doctor buys half our wormwood."))\n'
+                'pbMessage(_INTL("Still-keeper: The other half goes in drinks that make you forget Mirefen."))\n'
+                'pbMessage(_INTL("Still-keeper: Same plant. That\'s medicine."))\n')
+
+
+def still_keeper(evs):
+    """634: the script's three lines in place of Gemini's one long paraphrase; its tonic (the heal) stays after them"""
+    e = next(e for e in evs if e.get('name') == 'Wormwood Still-Keeper')
+    c = e['pages'][0]['commands'][0]
+    first = c['script'].split('\n', 1)
+    if 'Care for a restorative tonic' in first[0]:
+        c['script'] = STILL_KEEPER + first[1]
+
+
+# --- 621 "Escort" (only if :ch6_drillsite == :hollow; once): a touch strip across the last narrows before Charwell
+OFFICER = 'trainer_MERIDIAN_DIRECTORATE'
+ESCORT_IF = ('$game_variables[@@STORY_CHAPTER] >= 7 && (pf_choice(:ch6_drillsite) rescue nil) == :hollow && '
+             'pfm_get(:ch7_escort) != true')
+ESCORT = [
+    # (Two Directorate officers step out from behind a filter cart.)
+    S('pfm_approach("Officer (escort) 1", 3, 1)'), S('pfm_approach("Officer (escort) 2", 3, 2)'),
+    N('Directorate Officer', "By Mandate. You're the obstruction from Duneholt."),
+    N('Directorate Officer', "You're to be escorted to the nearest checkpoint for questioning."),
+    N('Directorate Officer', "That's not a request. It's not even an escort."),
+    N('Directorate Officer', "It's an arrest with good manners."),
+    S('pfm_set(:ch7_escort)'),
+    IF('TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Officer", 7, :MERIDIAN_DIRECTORATE, "Officer", 77) == true', [
+        N('Directorate Officer', "...You'll be in another report."),
+        # (They let you through. They don't know what else to do.)
+        MV('Officer (escort) 1', ['turn_left', 'wait 8', 'turn_right', 'wait 8', 'face_player']),
+        MV('Officer (escort) 2', ['face_player'], wait=False), {'wait': 20},
+        MV('Officer (escort) 1', ['through_on', 'away_player', 'away_player'], wait=False),
+        MV('Officer (escort) 2', ['through_on', 'away_player', 'away_player']),
+        S('pfm_vanish("Officer (escort) 1", 16)'), S('pfm_vanish("Officer (escort) 2", 16)')])]
+
+
+def events_621():
+    strip = [at(ev('Escort', page([IF(ESCORT_IF, ESCORT)], trigger='touch', through=True)), x, 54) for x in range(54, 61)]
+    for i, e in enumerate(strip): e['name'] = 'Escort' if i == 0 else 'Escort %d' % i
+    return strip + [ghost('Officer (escort) 1', 52, 52, OFFICER, 'right'), ghost('Officer (escort) 2', 62, 53, OFFICER, 'left')]
+
+
+# --- 633 "Down" (V127 0 -> 1): the cage's ten tiles play it the first time; after that they are the lift again
+KEEPER633 = 'Gutterfall Lift-Keeper (Ch7 Down)'
+LIFT_DOWN = [{'se': 'Door enter'}, {'transfer': {'map': 220, 'x': 15, 'y': 6, 'dir': 'down', 'fade': True}}]
+DOWN = [
+    # (The edge of the Crownland. The Leach goes over it in a blue waterfall into a gulf of air, and beside the fall,
+    #  from the cliffs above, Zenith's outfall pours in: grey, warm, steaming. A ladder-town of shacks clings to the rock.)
+    {'raw': [203, [8, 14, 4]]}, S('pbSEPlay("Anim/Water1", 60, 55)'), {'wait': 40},
+    S('pfm_glow(-20, 10, 50, 20, 14)'),                                              # the fall's blue
+    S('pbSEPlay("Anim/Wind1", 55, 45)'), S('pfm_glow(26, 22, 18, 20, 14)'),        # the outfall: grey, warm, steaming
+    S('pfm_pan_home(30)'),
+    S('pfm_walk_to("%s", 43, 92)' % KEEPER633), MV(KEEPER633, ['face_player']),
+    N('Lift-keeper', "Down's a copper. Up's a silver."),
+    N('Lift-keeper', "Don't ask why. Everybody asks why."),
+    # (The lift-cage rattles down the cliff beside the fall. The light changes as you go.)
+    S('pbSEPlay("Door slide", 70, 70)'), {'wait': 12},
+    S('pbSEPlay("Elevator moving", 80, 90)'), S('pfm_shake(2, 10, 30)'), S('pfm_tone(-24, -30, -10, 20, 40)'),
+    S('pbSEPlay("Elevator moving", 80, 80)'), S('pfm_shake(2, 10, 20)'), S('pfm_tone(-62, -70, -58, 60, 50)'),
+    # (Then the sky goes: you're under the overhang, and above you, instead of sky, there's a ceiling of pipes and
+    #  girders dripping slag, a city's underside, a city on a lid.)
+    S('pfm_shadow_pass(50, 90)'),
+    S('3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }'), S('pfm_flash(255, 120, 40, 6, 80)'), {'wait': 16},
+    S('pfm_flash(255, 120, 40, 6, 60)'),
+    # (The air tastes of pennies.)
+    S('pbSEPlay("Slots coin", 60, 60)'), S('pf_emote(:player, :sweat, wait: true)'),
+    S('pbSEPlay("Elevator end", 80, 100)'), {'wait': 10},
+    N('Lift-keeper', "Welcome to Nadir. Mind the drips."),
+    N('Lift-keeper', "Rebreathers at the bottom, two bones."),
+    N('Lift-keeper', "Don't buy the cheap ones. The cheap ones are just masks."),
+    {'var': [STEP, 1]},
+    S('pfm_fade_out(16)'), {'se': 'Door enter'}, {'transfer': {'map': 220, 'x': 15, 'y': 6, 'dir': 'down'}}, S('pfm_fade_in(16)')]
+CAGE = [page([IF('$game_variables[@@STORY_CHAPTER] >= 7 && $game_variables[@@CH7_STEP] == 0', DOWN, LIFT_DOWN)],
+             trigger='touch', through=True),
+        page(LIFT_DOWN, cond=V(1), trigger='touch', through=True)]
+
+
+# --- 220: the medicine-runner at dusk (after J2 and offer 2, before the Fen): Corvin points you after him
+RUNNER = [
+    # (A Hollow medicine-runner went into the Fen at dusk with a sack of Corvin's bandages; Corvin points you after him.)
+    S('pfm_dusk(30)'),
+    S('pfm_appear("Corvin (steps)", 12)'), MV('Corvin (steps)', ['face_player']), {'wait': 16},
+    S('pfm_appear("Medicine-runner (dusk)", 12)'),
+    S('(pfm_event("Medicine-runner (dusk)").move_speed = 5) rescue nil'),
+    S('pfm_walk_to("Medicine-runner (dusk)", 21, 38, false)'),
+    MV('Corvin (steps)', ['turn_down']),
+    {'raw': [203, [2, 14, 4]]},                                                   # the camera follows him to the Fen pier
+    S('ev = pfm_event("Medicine-runner (dusk)")\npbWait(0.05) while ev && ev.move_route_forcing'),
+    S('pfm_vanish("Medicine-runner (dusk)", 20)'),
+    S('pfm_pan_home(30)'),
+    MV('Corvin (steps)', ['face_player']), {'wait': 12},
+    MV('Corvin (steps)', ['turn_down']), {'wait': 30},                            # that way: the walkways down to the Fen
+    MV('Corvin (steps)', ['face_player']), {'wait': 10},
+    MV('Corvin (steps)', ['turn_up']), S('pfm_vanish("Corvin (steps)", 12)'),
+    {'selfswitch': ['A', True]}]
+
+
+def events_220_road():
+    return [at(ev('The Fen (dusk)', page([]), page(RUNNER, cond=V(3), trigger='autorun'), page([], cond={'self': 'A'}),
+                  page([], cond=V(4))), 4, 0),
+            ghost('Corvin (steps)', 30, 12, 'CORVIN', 'down'),
+            ghost('Medicine-runner (dusk)', 29, 13, 'trainer_HOLLOW_GRUNT_M', 'down')]
+
+
+# --- 648 the Weeping Fen: Field Notes once, and "Brother Wick" (V127 3 -> 4, S119)
+WICK = 'Brother Wick (Drowned Chapel)'
+FEN_NOTES = [IF('pfm_get(:ch7_fen_notes) != true', [
+    S('pbSEPlay("GUI sel decision", 75, 100)'),
+    "FIELD NOTES: \"THE WEEPING FEN — BLEED. Rain falls upward here. The pools cry. I don't know why the pools cry. "
+    "(Larch: 'Nobody knows why pools cry. Come out of the pools.')\"",
+    S('pfm_set(:ch7_fen_notes)')])]
+WICK_MURMUR = [MV(WICK, ['turn_left']), S('pbSEPlay("Anim/Wind1", 30, 40)'), {'wait': 40}]   # still murmuring over the nearest
+WICK_SCENE = [
+    # (A drowned chapel, half sunk, its roof open to the upward rain. Inside, an old man with one milky eye sits among
+    #  four dying Bereaved on straw, with his hand on the forehead of the nearest one, murmuring.)
+    MV(WICK, ['turn_left']), S('pbSEPlay("Anim/Wind1", 30, 40)'), {'wait': 40},
+    MV(WICK, ['face_player']), {'wait': 12},
+    P('WICK', 'neutral', "Ah. The one who walks in.", '', WICK),
+    N('Wick', "I hoped I'd meet you. I'm told I mustn't."),
+    N('Wick', "Brother Wick. I was a priest of the Prism Choir until I read the wrong book."),
+    N('Wick', "Now I'm the Hollow's, which is a smaller choir with worse hymns."),
+    N('Wick', "These four were in the Lowlight. Not inside the glass."),
+    N('Wick', "At the edge. The edge is slower. I'm blessing them. They asked."),
+    IF('pf_cond("standing(:HOLLOW) >= 4 || choice(:ch5_lowlight_testimony) == :someone_else") == true', [
+        P('WICK', 'neutral', "You told the Directorate somebody else was in the vault.", '', WICK),
+        N('Wick', "Word got down here. Or you've been kind to us, which is rarer."),
+        N('Wick', "Either way, I don't have to fight you. Sit.")], [
+        P('WICK', 'sad', "I won't let you take them up into the Mandate's hands.", '', WICK),
+        N('Wick', "Not tonight. Forgive me. I'm very bad at this."),
+        S('setBattleRule("field", :HOLLOW_CATHEDRAL)'),
+        IF('TrainerBattle.start(:HOLLOW_WICK, "Wick", 0) == true', [
+            P('WICK', 'neutral', "There. You've beaten an old man in a chapel. Now sit, please, my knees are worse than my Pokémon.",
+              '', WICK)], [{'exit': True}])]),
+    P('WICK', 'neutral', "The Choir teaches that the Plates were a gift.", '', WICK),
+    N('Wick', "Child, nobody bleeds for three hundred years from a gift."),
+    N('Wick', "A gift doesn't need eighteen Wardens to guard it."),
+    N('Wick', "A gift doesn't need a Festival every ten years to keep it quiet."),
+    N('Wick', "A wound does."),
+    P('WICK', 'sad', "And the woman who broke the Zap Plate wasn't one of ours.", '', WICK),
+    N('Wick', "Not the way she says."),
+    N('Wick', "The Mourner came back from Lumen with his hand burned and didn't speak for three days."),
+    N('Wick', "He doesn't want to break them any more."),
+    N('Wick', "He wants to carry them home."),
+    # (He looks at you. Not at your face. At your chest, where the scar is, under your shirt.)
+    MV(WICK, ['face_player']), {'wait': 24}, S('pfm_glow(-30, -30, -10, 16, 30)'),
+    N('Wick', "But you can't carry what you can't hold."),
+    N('Wick', "And nobody can hold them. Nobody I've ever met."),
+    # (He doesn't say why he's looking. He looks away.)
+    {'wait': 20}, MV(WICK, ['turn_left']), {'wait': 30},
+    SW('CH7_WICK_DONE'), {'var': [STEP, 4]}]
+WICK_PAGE = [IF('$game_variables[@@CH7_STEP] == 3 && $game_switches[@@CH7_WICK_DONE] != true', WICK_SCENE, WICK_MURMUR)]
+
+
+VENAM = 'Venam (Sewer Royalty Cameo)'
+VENAM_EYES = ('\n      if pfm_get(:ch7_ward_night).to_i >= 2\n'
+              '        pbMessage(_INTL("Venam: Moving eyes? Yeah. Mine did that. Nobody believed me either."))\n'
+              '      end')
+
+
+def venam(evs):
+    """644: Venam's cameo after J2 (CAMEOS.md: "after Gym 6 and J2"; the board's unlock is badges >= 6 && S118), and the
+    script's one extra line for a PC who has seen Ama's eyes move, right after she speaks of being stone"""
+    for name in (VENAM, "Venam's Seviper"):
+        e = next((e for e in evs if e.get('name') == name), None)
+        if e is None: continue
+        real = [p for p in e['pages'] if p.get('commands')]
+        if not real: continue
+        pg = real[-1]
+        pg['cond'] = {'switch': 'CH7_J2_DONE'}
+        c = pg['commands'][0]
+        if name == VENAM and isinstance(c, dict) and 'Moving eyes?' not in c.get('script', ''):
+            key = 'pbReceiveItem(:BLACKSLUDGE)'
+            assert key in c['script']
+            c['script'] = c['script'].replace(key, key + VENAM_EYES, 1)
+        e['pages'] = [dict(page([], through=True), story=TAG), pg]
+
+
+def road_main():
+    for mid, talks in ROAD_TALK.items():
+        edit(FILES[mid], mid, [first_page(n, c) for n, c in talks.items()])
+    for mid, signs in ROAD_SIGNS.items():
+        edit(FILES[mid], mid, [set_sign(n, t) for n, t in signs.items()])
+    edit(FILES[634], 634, [still_keeper])
+    print('maps 632 / 621 / 630 / 634: the script\'s lines and signs')
+    print('map 621: %d events (Escort)' % SL.patch(FILES[621], 621, events_621(), None, TAG))
+    n = sum(SL.set_pages_at(FILES[633], 633, [x, y], CAGE, TAG) for x in range(38, 43) for y in (93, 94))
+    edit(FILES[633], 633, [first_page(KEEPER633, [N('Lift-keeper', "Down's a copper. Up's a silver."),
+                                                  N('Lift-keeper', "Don't ask why. Everybody asks why.")])])
+    print('map 633: "Down" on the cage (%d tiles changed), the Lift-keeper' % n)
+    edit(FILES[220], 220, [first_page('Lift-keeper', [N('Lift-keeper', "Welcome to Nadir. Mind the drips.")])])
+    for k in range(1, 6):
+        SL.set_pages(FILES[648], 648, 'Weeping Fen Field Notes %d' % k, [page(FEN_NOTES, trigger='touch', through=True)], TAG)
+    print('map 648: Brother Wick (%d)' % SL.set_pages(FILES[648], 648, WICK, [page(WICK_PAGE, 'WICK', 'left')], TAG))
+    edit(FILES[644], 644, [venam])
+    print('map 644: Venam after J2, the moving-eyes line')
+
+
 def edit(spec_file, mid, fns):
     """apply fn(events) for each fn to one map's events block (only that block is re-dumped, as storylayer does)"""
     path = os.path.join(SL.HERE, 'specs', spec_file)
@@ -587,7 +819,7 @@ def spec_of(mid):
 
 
 def main():
-    print('map 220: %d events' % SL.patch(FILES[220], 220, events_220(), None, TAG))
+    print('map 220: %d events' % SL.patch(FILES[220], 220, events_220() + events_220_road(), None, TAG))
     for name, pages in pages_220(spec_of(220)).items():
         print('map 220: %s pages (%d)' % (name, SL.set_pages(FILES[220], 220, name, pages, TAG)))
     print('map 223: %d events' % SL.patch(FILES[223], 223, events_223(), None, TAG))
@@ -601,6 +833,7 @@ def main():
     after = after[0] if after else page([], 'CORVIN', 'down', cond={'self': 'A'})
     after = {k: v for k, v in after.items() if k != 'story'}
     print('map 233: Corvin (%d)' % SL.set_pages(FILES[233], 233, CORVIN_ARENA, [page(G6_FIGHT, 'CORVIN', 'down'), after], TAG))
+    road_main()
 
 
 if __name__ == '__main__':

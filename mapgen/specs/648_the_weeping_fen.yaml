@@ -71,121 +71,150 @@ events:
   name: Weeping Fen Field Notes 1
   at: [18, 7]
   pages:
-  - trigger: touch
+  - commands:
+    - if: pfm_get(:ch7_fen_notes) != true
+      then:
+      - {script: 'pbSEPlay("GUI sel decision", 75, 100)'}
+      - 'FIELD NOTES: "THE WEEPING FEN — BLEED. Rain falls upward here. The pools cry. I don''t know why the pools cry. (Larch: ''Nobody knows why pools cry. Come
+        out of the pools.'')"'
+      - {script: 'pfm_set(:ch7_fen_notes)'}
+    trigger: touch
+    move: fixed
     through: true
-    commands:
-    - {script: 'pbSEPlay("GUI sel decision", 75, 100) rescue nil
-
-        pbMessage(_INTL("FIELD NOTES — THE WEEPING FEN (BLEED):\nRain falls upward here. The pools cry. I don''t know why the pools cry.\n(Larch, in the margin: ''Nobody
-        knows why pools cry. Come out of the pools.'')"))
-
-        $game_self_switches[[648, @event_id, "A"]] = true
-
-        $game_map.need_refresh = true'}
-  - cond: {self: A}
-    trigger: action
-    through: true
-    commands: []
+    story: ch7
 - type: event
   name: Weeping Fen Field Notes 2
   at: [19, 7]
   pages:
-  - trigger: touch
+  - commands:
+    - if: pfm_get(:ch7_fen_notes) != true
+      then:
+      - {script: 'pbSEPlay("GUI sel decision", 75, 100)'}
+      - 'FIELD NOTES: "THE WEEPING FEN — BLEED. Rain falls upward here. The pools cry. I don''t know why the pools cry. (Larch: ''Nobody knows why pools cry. Come
+        out of the pools.'')"'
+      - {script: 'pfm_set(:ch7_fen_notes)'}
+    trigger: touch
+    move: fixed
     through: true
-    commands:
-    - {script: 'pbSEPlay("GUI sel decision", 75, 100) rescue nil
-
-        pbMessage(_INTL("FIELD NOTES — THE WEEPING FEN (BLEED):\nRain falls upward here. The pools cry. I don''t know why the pools cry.\n(Larch, in the margin: ''Nobody
-        knows why pools cry. Come out of the pools.'')"))
-
-        $game_self_switches[[648, @event_id, "A"]] = true
-
-        $game_map.need_refresh = true'}
-  - cond: {self: A}
-    trigger: action
-    through: true
-    commands: []
+    story: ch7
 - type: event
   name: Weeping Fen Field Notes 3
   at: [20, 7]
   pages:
-  - trigger: touch
+  - commands:
+    - if: pfm_get(:ch7_fen_notes) != true
+      then:
+      - {script: 'pbSEPlay("GUI sel decision", 75, 100)'}
+      - 'FIELD NOTES: "THE WEEPING FEN — BLEED. Rain falls upward here. The pools cry. I don''t know why the pools cry. (Larch: ''Nobody knows why pools cry. Come
+        out of the pools.'')"'
+      - {script: 'pfm_set(:ch7_fen_notes)'}
+    trigger: touch
+    move: fixed
     through: true
-    commands:
-    - {script: 'pbSEPlay("GUI sel decision", 75, 100) rescue nil
-
-        pbMessage(_INTL("FIELD NOTES — THE WEEPING FEN (BLEED):\nRain falls upward here. The pools cry. I don''t know why the pools cry.\n(Larch, in the margin: ''Nobody
-        knows why pools cry. Come out of the pools.'')"))
-
-        $game_self_switches[[648, @event_id, "A"]] = true
-
-        $game_map.need_refresh = true'}
-  - cond: {self: A}
-    trigger: action
-    through: true
-    commands: []
+    story: ch7
 - type: event
   name: Weeping Fen Field Notes 4
   at: [21, 7]
   pages:
-  - trigger: touch
+  - commands:
+    - if: pfm_get(:ch7_fen_notes) != true
+      then:
+      - {script: 'pbSEPlay("GUI sel decision", 75, 100)'}
+      - 'FIELD NOTES: "THE WEEPING FEN — BLEED. Rain falls upward here. The pools cry. I don''t know why the pools cry. (Larch: ''Nobody knows why pools cry. Come
+        out of the pools.'')"'
+      - {script: 'pfm_set(:ch7_fen_notes)'}
+    trigger: touch
+    move: fixed
     through: true
-    commands:
-    - {script: 'pbSEPlay("GUI sel decision", 75, 100) rescue nil
-
-        pbMessage(_INTL("FIELD NOTES — THE WEEPING FEN (BLEED):\nRain falls upward here. The pools cry. I don''t know why the pools cry.\n(Larch, in the margin: ''Nobody
-        knows why pools cry. Come out of the pools.'')"))
-
-        $game_self_switches[[648, @event_id, "A"]] = true
-
-        $game_map.need_refresh = true'}
-  - cond: {self: A}
-    trigger: action
-    through: true
-    commands: []
+    story: ch7
 - type: event
   name: Weeping Fen Field Notes 5
   at: [22, 7]
   pages:
-  - trigger: touch
+  - commands:
+    - if: pfm_get(:ch7_fen_notes) != true
+      then:
+      - {script: 'pbSEPlay("GUI sel decision", 75, 100)'}
+      - 'FIELD NOTES: "THE WEEPING FEN — BLEED. Rain falls upward here. The pools cry. I don''t know why the pools cry. (Larch: ''Nobody knows why pools cry. Come
+        out of the pools.'')"'
+      - {script: 'pfm_set(:ch7_fen_notes)'}
+    trigger: touch
+    move: fixed
     through: true
-    commands:
-    - {script: 'pbSEPlay("GUI sel decision", 75, 100) rescue nil
-
-        pbMessage(_INTL("FIELD NOTES — THE WEEPING FEN (BLEED):\nRain falls upward here. The pools cry. I don''t know why the pools cry.\n(Larch, in the margin: ''Nobody
-        knows why pools cry. Come out of the pools.'')"))
-
-        $game_self_switches[[648, @event_id, "A"]] = true
-
-        $game_map.need_refresh = true'}
-  - cond: {self: A}
-    trigger: action
-    through: true
-    commands: []
+    story: ch7
 - type: event
   name: Brother Wick (Drowned Chapel)
   at: [37, 33]
   pages:
-  - graphic: {sprite: WICK, dir: down}
+  - commands:
+    - if: $game_variables[@@CH7_STEP] == 3 && $game_switches[@@CH7_WICK_DONE] != true
+      then:
+      - move:
+          who: Brother Wick (Drowned Chapel)
+          route: [turn_left]
+          wait: true
+      - {script: 'pbSEPlay("Anim/Wind1", 30, 40)'}
+      - {wait: 40}
+      - move:
+          who: Brother Wick (Drowned Chapel)
+          route: [face_player]
+          wait: true
+      - {wait: 12}
+      - '\pf[WICK,neutral,,Brother Wick (Drowned Chapel)]Wick: Ah. The one who walks in.'
+      - 'Wick: I hoped I''d meet you. I''m told I mustn''t.'
+      - 'Wick: Brother Wick. I was a priest of the Prism Choir until I read the wrong book.'
+      - 'Wick: Now I''m the Hollow''s, which is a smaller choir with worse hymns.'
+      - 'Wick: These four were in the Lowlight. Not inside the glass.'
+      - 'Wick: At the edge. The edge is slower. I''m blessing them. They asked.'
+      - if: pf_cond("standing(:HOLLOW) >= 4 || choice(:ch5_lowlight_testimony) == :someone_else") == true
+        then: ['\pf[WICK,neutral,,Brother Wick (Drowned Chapel)]Wick: You told the Directorate somebody else was in the vault.', 'Wick: Word got down here. Or you''ve
+            been kind to us, which is rarer.', 'Wick: Either way, I don''t have to fight you. Sit.']
+        else:
+        - '\pf[WICK,sad,,Brother Wick (Drowned Chapel)]Wick: I won''t let you take them up into the Mandate''s hands.'
+        - 'Wick: Not tonight. Forgive me. I''m very bad at this.'
+        - {script: 'setBattleRule("field", :HOLLOW_CATHEDRAL)'}
+        - if: TrainerBattle.start(:HOLLOW_WICK, "Wick", 0) == true
+          then: ['\pf[WICK,neutral,,Brother Wick (Drowned Chapel)]Wick: There. You''ve beaten an old man in a chapel. Now sit, please, my knees are worse than my
+              Pokémon.']
+          else:
+          - {exit: true}
+      - '\pf[WICK,neutral,,Brother Wick (Drowned Chapel)]Wick: The Choir teaches that the Plates were a gift.'
+      - 'Wick: Child, nobody bleeds for three hundred years from a gift.'
+      - 'Wick: A gift doesn''t need eighteen Wardens to guard it.'
+      - 'Wick: A gift doesn''t need a Festival every ten years to keep it quiet.'
+      - 'Wick: A wound does.'
+      - '\pf[WICK,sad,,Brother Wick (Drowned Chapel)]Wick: And the woman who broke the Zap Plate wasn''t one of ours.'
+      - 'Wick: Not the way she says.'
+      - 'Wick: The Mourner came back from Lumen with his hand burned and didn''t speak for three days.'
+      - 'Wick: He doesn''t want to break them any more.'
+      - 'Wick: He wants to carry them home.'
+      - move:
+          who: Brother Wick (Drowned Chapel)
+          route: [face_player]
+          wait: true
+      - {wait: 24}
+      - {script: 'pfm_glow(-30, -30, -10, 16, 30)'}
+      - 'Wick: But you can''t carry what you can''t hold.'
+      - 'Wick: And nobody can hold them. Nobody I''ve ever met.'
+      - {wait: 20}
+      - move:
+          who: Brother Wick (Drowned Chapel)
+          route: [turn_left]
+          wait: true
+      - {wait: 30}
+      - switch: [CH7_WICK_DONE, true]
+      - var: [CH7_STEP, 4]
+      else:
+      - move:
+          who: Brother Wick (Drowned Chapel)
+          route: [turn_left]
+          wait: true
+      - {script: 'pbSEPlay("Anim/Wind1", 30, 40)'}
+      - {wait: 40}
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_switches[119]\n  pbMessage(_INTL(\"\\\\pf[WICK,neutral]Wick: The pools remember every hymn the Choir cut out of the book. Go softly back\
-        \ to Doctor Corvin, child.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[WICK,neutral]Wick: Ah. The one who walks in. I hoped I'd meet you. I'm told I mustn't.\"\
-        ))\n  pbMessage(_INTL(\"Wick: Brother Wick. I was a priest of the Prism Choir until I read the wrong book. Now I'm the Hollow's, which is a smaller choir\
-        \ with worse hymns.\"))\n  pbMessage(_INTL(\"Wick: These four were in the Lowlight. Not inside the glass — at the edge. The edge is slower. I'm blessing them.\
-        \ They asked.\"))\n  friendly = (defined?(pf_cond) && pf_cond(\"standing(:HOLLOW) >= 4 || choice(:ch5_lowlight_testimony) == :someone_else\")) rescue false\n\
-        \  if friendly\n    pbMessage(_INTL(\"\\\\pf[WICK,neutral]Wick: You told the Directorate somebody else was in the vault — or you've been kind to us, which\
-        \ is rarer.\"))\n    pbMessage(_INTL(\"Wick: Either way, I don't have to fight you. Sit.\"))\n    won = true\n  else\n    pbMessage(_INTL(\"\\\\pf[WICK,sad]Wick:\
-        \ I won't let you take them up into the Mandate's hands. Not tonight. Forgive me. I'm very bad at this.\"))\n    setBattleRule(\"field\", :BLEED) rescue nil\n\
-        \    won = TrainerBattle.start(:HOLLOW_WICK, \"Wick\")\n    if won\n      pbMessage(_INTL(\"\\\\pf[WICK,neutral]Wick: There. You've beaten an old man in a\
-        \ chapel. Now sit, please, my knees are worse than my Pokémon.\"))\n    end\n  end\n  if won\n    pbMessage(_INTL(\"\\\\pf[WICK,neutral]Wick: The Choir teaches\
-        \ that the Plates were a gift. Child, nobody bleeds for three hundred years from a gift.\"))\n    pbMessage(_INTL(\"Wick: A gift doesn't need eighteen Wardens\
-        \ to guard it, or a Festival every ten years to keep it quiet. A wound does.\"))\n    pbMessage(_INTL(\"\\\\pf[WICK,sad]Wick: And the woman who broke the\
-        \ Zap Plate wasn't one of ours. The Mourner came back from Lumen with his hand burned — he doesn't want to break them any more. He wants to carry them home.\"\
-        ))\n    pbMessage(_INTL(\"(He looks not at your face, but at your chest, where the scar sits beneath your shirt.)\"))\n    pbMessage(_INTL(\"Wick: But you\
-        \ can't carry what you can't hold. And nobody can hold them. Nobody I've ever met.\"))\n    $game_switches[119] = true\n    $game_variables[127] = 4 if $game_variables[127]\
-        \ < 4\n  end\nend"}
+    graphic: {sprite: WICK, dir: left}
+    story: ch7
 - type: event
   name: Bereaved Pilgrim 1
   at: [33, 33]

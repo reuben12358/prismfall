@@ -42,56 +42,646 @@ events:
   at: [39, 0]
   to: {map: 634, x: 38, y: 51, dir: up}
   se: Door exit
-- type: warp
-  name: Gutterfall Lift Down to Mirefen 1
+- name: Gutterfall Lift Down to Mirefen 1
   at: [38, 93]
-  to: {map: 220, x: 15, y: 6, dir: down}
-  se: Door enter
-- type: warp
-  name: Gutterfall Lift Down to Mirefen 2
+  type: event
+  pages:
+  - commands:
+    - if: $game_variables[@@STORY_CHAPTER] >= 7 && $game_variables[@@CH7_STEP] == 0
+      then:
+      - raw:
+        - 203
+        - [8, 14, 4]
+      - {script: 'pbSEPlay("Anim/Water1", 60, 55)'}
+      - {wait: 40}
+      - {script: 'pfm_glow(-20, 10, 50, 20, 14)'}
+      - {script: 'pbSEPlay("Anim/Wind1", 55, 45)'}
+      - {script: 'pfm_glow(26, 22, 18, 20, 14)'}
+      - {script: pfm_pan_home(30)}
+      - {script: 'pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)'}
+      - move:
+          who: Gutterfall Lift-Keeper (Ch7 Down)
+          route: [face_player]
+          wait: true
+      - 'Lift-keeper: Down''s a copper. Up''s a silver.'
+      - 'Lift-keeper: Don''t ask why. Everybody asks why.'
+      - {script: 'pbSEPlay("Door slide", 70, 70)'}
+      - {wait: 12}
+      - {script: 'pbSEPlay("Elevator moving", 80, 90)'}
+      - {script: 'pfm_shake(2, 10, 30)'}
+      - {script: 'pfm_tone(-24, -30, -10, 20, 40)'}
+      - {script: 'pbSEPlay("Elevator moving", 80, 80)'}
+      - {script: 'pfm_shake(2, 10, 20)'}
+      - {script: 'pfm_tone(-62, -70, -58, 60, 50)'}
+      - {script: 'pfm_shadow_pass(50, 90)'}
+      - {script: '3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }'}
+      - {script: 'pfm_flash(255, 120, 40, 6, 80)'}
+      - {wait: 16}
+      - {script: 'pfm_flash(255, 120, 40, 6, 60)'}
+      - {script: 'pbSEPlay("Slots coin", 60, 60)'}
+      - {script: 'pf_emote(:player, :sweat, wait: true)'}
+      - {script: 'pbSEPlay("Elevator end", 80, 100)'}
+      - {wait: 10}
+      - 'Lift-keeper: Welcome to Nadir. Mind the drips.'
+      - 'Lift-keeper: Rebreathers at the bottom, two bones.'
+      - 'Lift-keeper: Don''t buy the cheap ones. The cheap ones are just masks.'
+      - var: [CH7_STEP, 1]
+      - {script: pfm_fade_out(16)}
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down}
+      - {script: pfm_fade_in(16)}
+      else:
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    through: true
+    story: ch7
+  - commands:
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH7_STEP, 1]
+    through: true
+    story: ch7
+- name: Gutterfall Lift Down to Mirefen 2
   at: [39, 93]
-  to: {map: 220, x: 15, y: 6, dir: down}
-  se: Door enter
-- type: warp
-  name: Gutterfall Lift Down to Mirefen 3
+  type: event
+  pages:
+  - commands:
+    - if: $game_variables[@@STORY_CHAPTER] >= 7 && $game_variables[@@CH7_STEP] == 0
+      then:
+      - raw:
+        - 203
+        - [8, 14, 4]
+      - {script: 'pbSEPlay("Anim/Water1", 60, 55)'}
+      - {wait: 40}
+      - {script: 'pfm_glow(-20, 10, 50, 20, 14)'}
+      - {script: 'pbSEPlay("Anim/Wind1", 55, 45)'}
+      - {script: 'pfm_glow(26, 22, 18, 20, 14)'}
+      - {script: pfm_pan_home(30)}
+      - {script: 'pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)'}
+      - move:
+          who: Gutterfall Lift-Keeper (Ch7 Down)
+          route: [face_player]
+          wait: true
+      - 'Lift-keeper: Down''s a copper. Up''s a silver.'
+      - 'Lift-keeper: Don''t ask why. Everybody asks why.'
+      - {script: 'pbSEPlay("Door slide", 70, 70)'}
+      - {wait: 12}
+      - {script: 'pbSEPlay("Elevator moving", 80, 90)'}
+      - {script: 'pfm_shake(2, 10, 30)'}
+      - {script: 'pfm_tone(-24, -30, -10, 20, 40)'}
+      - {script: 'pbSEPlay("Elevator moving", 80, 80)'}
+      - {script: 'pfm_shake(2, 10, 20)'}
+      - {script: 'pfm_tone(-62, -70, -58, 60, 50)'}
+      - {script: 'pfm_shadow_pass(50, 90)'}
+      - {script: '3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }'}
+      - {script: 'pfm_flash(255, 120, 40, 6, 80)'}
+      - {wait: 16}
+      - {script: 'pfm_flash(255, 120, 40, 6, 60)'}
+      - {script: 'pbSEPlay("Slots coin", 60, 60)'}
+      - {script: 'pf_emote(:player, :sweat, wait: true)'}
+      - {script: 'pbSEPlay("Elevator end", 80, 100)'}
+      - {wait: 10}
+      - 'Lift-keeper: Welcome to Nadir. Mind the drips.'
+      - 'Lift-keeper: Rebreathers at the bottom, two bones.'
+      - 'Lift-keeper: Don''t buy the cheap ones. The cheap ones are just masks.'
+      - var: [CH7_STEP, 1]
+      - {script: pfm_fade_out(16)}
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down}
+      - {script: pfm_fade_in(16)}
+      else:
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    through: true
+    story: ch7
+  - commands:
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH7_STEP, 1]
+    through: true
+    story: ch7
+- name: Gutterfall Lift Down to Mirefen 3
   at: [40, 93]
-  to: {map: 220, x: 15, y: 6, dir: down}
-  se: Door enter
-- type: warp
-  name: Gutterfall Lift Down to Mirefen 4
+  type: event
+  pages:
+  - commands:
+    - if: $game_variables[@@STORY_CHAPTER] >= 7 && $game_variables[@@CH7_STEP] == 0
+      then:
+      - raw:
+        - 203
+        - [8, 14, 4]
+      - {script: 'pbSEPlay("Anim/Water1", 60, 55)'}
+      - {wait: 40}
+      - {script: 'pfm_glow(-20, 10, 50, 20, 14)'}
+      - {script: 'pbSEPlay("Anim/Wind1", 55, 45)'}
+      - {script: 'pfm_glow(26, 22, 18, 20, 14)'}
+      - {script: pfm_pan_home(30)}
+      - {script: 'pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)'}
+      - move:
+          who: Gutterfall Lift-Keeper (Ch7 Down)
+          route: [face_player]
+          wait: true
+      - 'Lift-keeper: Down''s a copper. Up''s a silver.'
+      - 'Lift-keeper: Don''t ask why. Everybody asks why.'
+      - {script: 'pbSEPlay("Door slide", 70, 70)'}
+      - {wait: 12}
+      - {script: 'pbSEPlay("Elevator moving", 80, 90)'}
+      - {script: 'pfm_shake(2, 10, 30)'}
+      - {script: 'pfm_tone(-24, -30, -10, 20, 40)'}
+      - {script: 'pbSEPlay("Elevator moving", 80, 80)'}
+      - {script: 'pfm_shake(2, 10, 20)'}
+      - {script: 'pfm_tone(-62, -70, -58, 60, 50)'}
+      - {script: 'pfm_shadow_pass(50, 90)'}
+      - {script: '3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }'}
+      - {script: 'pfm_flash(255, 120, 40, 6, 80)'}
+      - {wait: 16}
+      - {script: 'pfm_flash(255, 120, 40, 6, 60)'}
+      - {script: 'pbSEPlay("Slots coin", 60, 60)'}
+      - {script: 'pf_emote(:player, :sweat, wait: true)'}
+      - {script: 'pbSEPlay("Elevator end", 80, 100)'}
+      - {wait: 10}
+      - 'Lift-keeper: Welcome to Nadir. Mind the drips.'
+      - 'Lift-keeper: Rebreathers at the bottom, two bones.'
+      - 'Lift-keeper: Don''t buy the cheap ones. The cheap ones are just masks.'
+      - var: [CH7_STEP, 1]
+      - {script: pfm_fade_out(16)}
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down}
+      - {script: pfm_fade_in(16)}
+      else:
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    through: true
+    story: ch7
+  - commands:
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH7_STEP, 1]
+    through: true
+    story: ch7
+- name: Gutterfall Lift Down to Mirefen 4
   at: [41, 93]
-  to: {map: 220, x: 15, y: 6, dir: down}
-  se: Door enter
-- type: warp
-  name: Gutterfall Lift Down to Mirefen 5
+  type: event
+  pages:
+  - commands:
+    - if: $game_variables[@@STORY_CHAPTER] >= 7 && $game_variables[@@CH7_STEP] == 0
+      then:
+      - raw:
+        - 203
+        - [8, 14, 4]
+      - {script: 'pbSEPlay("Anim/Water1", 60, 55)'}
+      - {wait: 40}
+      - {script: 'pfm_glow(-20, 10, 50, 20, 14)'}
+      - {script: 'pbSEPlay("Anim/Wind1", 55, 45)'}
+      - {script: 'pfm_glow(26, 22, 18, 20, 14)'}
+      - {script: pfm_pan_home(30)}
+      - {script: 'pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)'}
+      - move:
+          who: Gutterfall Lift-Keeper (Ch7 Down)
+          route: [face_player]
+          wait: true
+      - 'Lift-keeper: Down''s a copper. Up''s a silver.'
+      - 'Lift-keeper: Don''t ask why. Everybody asks why.'
+      - {script: 'pbSEPlay("Door slide", 70, 70)'}
+      - {wait: 12}
+      - {script: 'pbSEPlay("Elevator moving", 80, 90)'}
+      - {script: 'pfm_shake(2, 10, 30)'}
+      - {script: 'pfm_tone(-24, -30, -10, 20, 40)'}
+      - {script: 'pbSEPlay("Elevator moving", 80, 80)'}
+      - {script: 'pfm_shake(2, 10, 20)'}
+      - {script: 'pfm_tone(-62, -70, -58, 60, 50)'}
+      - {script: 'pfm_shadow_pass(50, 90)'}
+      - {script: '3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }'}
+      - {script: 'pfm_flash(255, 120, 40, 6, 80)'}
+      - {wait: 16}
+      - {script: 'pfm_flash(255, 120, 40, 6, 60)'}
+      - {script: 'pbSEPlay("Slots coin", 60, 60)'}
+      - {script: 'pf_emote(:player, :sweat, wait: true)'}
+      - {script: 'pbSEPlay("Elevator end", 80, 100)'}
+      - {wait: 10}
+      - 'Lift-keeper: Welcome to Nadir. Mind the drips.'
+      - 'Lift-keeper: Rebreathers at the bottom, two bones.'
+      - 'Lift-keeper: Don''t buy the cheap ones. The cheap ones are just masks.'
+      - var: [CH7_STEP, 1]
+      - {script: pfm_fade_out(16)}
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down}
+      - {script: pfm_fade_in(16)}
+      else:
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    through: true
+    story: ch7
+  - commands:
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH7_STEP, 1]
+    through: true
+    story: ch7
+- name: Gutterfall Lift Down to Mirefen 5
   at: [42, 93]
-  to: {map: 220, x: 15, y: 6, dir: down}
-  se: Door enter
-- type: warp
-  name: Gutterfall Lift Down to Mirefen 6
+  type: event
+  pages:
+  - commands:
+    - if: $game_variables[@@STORY_CHAPTER] >= 7 && $game_variables[@@CH7_STEP] == 0
+      then:
+      - raw:
+        - 203
+        - [8, 14, 4]
+      - {script: 'pbSEPlay("Anim/Water1", 60, 55)'}
+      - {wait: 40}
+      - {script: 'pfm_glow(-20, 10, 50, 20, 14)'}
+      - {script: 'pbSEPlay("Anim/Wind1", 55, 45)'}
+      - {script: 'pfm_glow(26, 22, 18, 20, 14)'}
+      - {script: pfm_pan_home(30)}
+      - {script: 'pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)'}
+      - move:
+          who: Gutterfall Lift-Keeper (Ch7 Down)
+          route: [face_player]
+          wait: true
+      - 'Lift-keeper: Down''s a copper. Up''s a silver.'
+      - 'Lift-keeper: Don''t ask why. Everybody asks why.'
+      - {script: 'pbSEPlay("Door slide", 70, 70)'}
+      - {wait: 12}
+      - {script: 'pbSEPlay("Elevator moving", 80, 90)'}
+      - {script: 'pfm_shake(2, 10, 30)'}
+      - {script: 'pfm_tone(-24, -30, -10, 20, 40)'}
+      - {script: 'pbSEPlay("Elevator moving", 80, 80)'}
+      - {script: 'pfm_shake(2, 10, 20)'}
+      - {script: 'pfm_tone(-62, -70, -58, 60, 50)'}
+      - {script: 'pfm_shadow_pass(50, 90)'}
+      - {script: '3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }'}
+      - {script: 'pfm_flash(255, 120, 40, 6, 80)'}
+      - {wait: 16}
+      - {script: 'pfm_flash(255, 120, 40, 6, 60)'}
+      - {script: 'pbSEPlay("Slots coin", 60, 60)'}
+      - {script: 'pf_emote(:player, :sweat, wait: true)'}
+      - {script: 'pbSEPlay("Elevator end", 80, 100)'}
+      - {wait: 10}
+      - 'Lift-keeper: Welcome to Nadir. Mind the drips.'
+      - 'Lift-keeper: Rebreathers at the bottom, two bones.'
+      - 'Lift-keeper: Don''t buy the cheap ones. The cheap ones are just masks.'
+      - var: [CH7_STEP, 1]
+      - {script: pfm_fade_out(16)}
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down}
+      - {script: pfm_fade_in(16)}
+      else:
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    through: true
+    story: ch7
+  - commands:
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH7_STEP, 1]
+    through: true
+    story: ch7
+- name: Gutterfall Lift Down to Mirefen 6
   at: [38, 94]
-  to: {map: 220, x: 15, y: 6, dir: down}
-  se: Door enter
-- type: warp
-  name: Gutterfall Lift Down to Mirefen 7
+  type: event
+  pages:
+  - commands:
+    - if: $game_variables[@@STORY_CHAPTER] >= 7 && $game_variables[@@CH7_STEP] == 0
+      then:
+      - raw:
+        - 203
+        - [8, 14, 4]
+      - {script: 'pbSEPlay("Anim/Water1", 60, 55)'}
+      - {wait: 40}
+      - {script: 'pfm_glow(-20, 10, 50, 20, 14)'}
+      - {script: 'pbSEPlay("Anim/Wind1", 55, 45)'}
+      - {script: 'pfm_glow(26, 22, 18, 20, 14)'}
+      - {script: pfm_pan_home(30)}
+      - {script: 'pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)'}
+      - move:
+          who: Gutterfall Lift-Keeper (Ch7 Down)
+          route: [face_player]
+          wait: true
+      - 'Lift-keeper: Down''s a copper. Up''s a silver.'
+      - 'Lift-keeper: Don''t ask why. Everybody asks why.'
+      - {script: 'pbSEPlay("Door slide", 70, 70)'}
+      - {wait: 12}
+      - {script: 'pbSEPlay("Elevator moving", 80, 90)'}
+      - {script: 'pfm_shake(2, 10, 30)'}
+      - {script: 'pfm_tone(-24, -30, -10, 20, 40)'}
+      - {script: 'pbSEPlay("Elevator moving", 80, 80)'}
+      - {script: 'pfm_shake(2, 10, 20)'}
+      - {script: 'pfm_tone(-62, -70, -58, 60, 50)'}
+      - {script: 'pfm_shadow_pass(50, 90)'}
+      - {script: '3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }'}
+      - {script: 'pfm_flash(255, 120, 40, 6, 80)'}
+      - {wait: 16}
+      - {script: 'pfm_flash(255, 120, 40, 6, 60)'}
+      - {script: 'pbSEPlay("Slots coin", 60, 60)'}
+      - {script: 'pf_emote(:player, :sweat, wait: true)'}
+      - {script: 'pbSEPlay("Elevator end", 80, 100)'}
+      - {wait: 10}
+      - 'Lift-keeper: Welcome to Nadir. Mind the drips.'
+      - 'Lift-keeper: Rebreathers at the bottom, two bones.'
+      - 'Lift-keeper: Don''t buy the cheap ones. The cheap ones are just masks.'
+      - var: [CH7_STEP, 1]
+      - {script: pfm_fade_out(16)}
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down}
+      - {script: pfm_fade_in(16)}
+      else:
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    through: true
+    story: ch7
+  - commands:
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH7_STEP, 1]
+    through: true
+    story: ch7
+- name: Gutterfall Lift Down to Mirefen 7
   at: [39, 94]
-  to: {map: 220, x: 15, y: 6, dir: down}
-  se: Door enter
-- type: warp
-  name: Gutterfall Lift Down to Mirefen 8
+  type: event
+  pages:
+  - commands:
+    - if: $game_variables[@@STORY_CHAPTER] >= 7 && $game_variables[@@CH7_STEP] == 0
+      then:
+      - raw:
+        - 203
+        - [8, 14, 4]
+      - {script: 'pbSEPlay("Anim/Water1", 60, 55)'}
+      - {wait: 40}
+      - {script: 'pfm_glow(-20, 10, 50, 20, 14)'}
+      - {script: 'pbSEPlay("Anim/Wind1", 55, 45)'}
+      - {script: 'pfm_glow(26, 22, 18, 20, 14)'}
+      - {script: pfm_pan_home(30)}
+      - {script: 'pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)'}
+      - move:
+          who: Gutterfall Lift-Keeper (Ch7 Down)
+          route: [face_player]
+          wait: true
+      - 'Lift-keeper: Down''s a copper. Up''s a silver.'
+      - 'Lift-keeper: Don''t ask why. Everybody asks why.'
+      - {script: 'pbSEPlay("Door slide", 70, 70)'}
+      - {wait: 12}
+      - {script: 'pbSEPlay("Elevator moving", 80, 90)'}
+      - {script: 'pfm_shake(2, 10, 30)'}
+      - {script: 'pfm_tone(-24, -30, -10, 20, 40)'}
+      - {script: 'pbSEPlay("Elevator moving", 80, 80)'}
+      - {script: 'pfm_shake(2, 10, 20)'}
+      - {script: 'pfm_tone(-62, -70, -58, 60, 50)'}
+      - {script: 'pfm_shadow_pass(50, 90)'}
+      - {script: '3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }'}
+      - {script: 'pfm_flash(255, 120, 40, 6, 80)'}
+      - {wait: 16}
+      - {script: 'pfm_flash(255, 120, 40, 6, 60)'}
+      - {script: 'pbSEPlay("Slots coin", 60, 60)'}
+      - {script: 'pf_emote(:player, :sweat, wait: true)'}
+      - {script: 'pbSEPlay("Elevator end", 80, 100)'}
+      - {wait: 10}
+      - 'Lift-keeper: Welcome to Nadir. Mind the drips.'
+      - 'Lift-keeper: Rebreathers at the bottom, two bones.'
+      - 'Lift-keeper: Don''t buy the cheap ones. The cheap ones are just masks.'
+      - var: [CH7_STEP, 1]
+      - {script: pfm_fade_out(16)}
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down}
+      - {script: pfm_fade_in(16)}
+      else:
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    through: true
+    story: ch7
+  - commands:
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH7_STEP, 1]
+    through: true
+    story: ch7
+- name: Gutterfall Lift Down to Mirefen 8
   at: [40, 94]
-  to: {map: 220, x: 15, y: 6, dir: down}
-  se: Door enter
-- type: warp
-  name: Gutterfall Lift Down to Mirefen 9
+  type: event
+  pages:
+  - commands:
+    - if: $game_variables[@@STORY_CHAPTER] >= 7 && $game_variables[@@CH7_STEP] == 0
+      then:
+      - raw:
+        - 203
+        - [8, 14, 4]
+      - {script: 'pbSEPlay("Anim/Water1", 60, 55)'}
+      - {wait: 40}
+      - {script: 'pfm_glow(-20, 10, 50, 20, 14)'}
+      - {script: 'pbSEPlay("Anim/Wind1", 55, 45)'}
+      - {script: 'pfm_glow(26, 22, 18, 20, 14)'}
+      - {script: pfm_pan_home(30)}
+      - {script: 'pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)'}
+      - move:
+          who: Gutterfall Lift-Keeper (Ch7 Down)
+          route: [face_player]
+          wait: true
+      - 'Lift-keeper: Down''s a copper. Up''s a silver.'
+      - 'Lift-keeper: Don''t ask why. Everybody asks why.'
+      - {script: 'pbSEPlay("Door slide", 70, 70)'}
+      - {wait: 12}
+      - {script: 'pbSEPlay("Elevator moving", 80, 90)'}
+      - {script: 'pfm_shake(2, 10, 30)'}
+      - {script: 'pfm_tone(-24, -30, -10, 20, 40)'}
+      - {script: 'pbSEPlay("Elevator moving", 80, 80)'}
+      - {script: 'pfm_shake(2, 10, 20)'}
+      - {script: 'pfm_tone(-62, -70, -58, 60, 50)'}
+      - {script: 'pfm_shadow_pass(50, 90)'}
+      - {script: '3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }'}
+      - {script: 'pfm_flash(255, 120, 40, 6, 80)'}
+      - {wait: 16}
+      - {script: 'pfm_flash(255, 120, 40, 6, 60)'}
+      - {script: 'pbSEPlay("Slots coin", 60, 60)'}
+      - {script: 'pf_emote(:player, :sweat, wait: true)'}
+      - {script: 'pbSEPlay("Elevator end", 80, 100)'}
+      - {wait: 10}
+      - 'Lift-keeper: Welcome to Nadir. Mind the drips.'
+      - 'Lift-keeper: Rebreathers at the bottom, two bones.'
+      - 'Lift-keeper: Don''t buy the cheap ones. The cheap ones are just masks.'
+      - var: [CH7_STEP, 1]
+      - {script: pfm_fade_out(16)}
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down}
+      - {script: pfm_fade_in(16)}
+      else:
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    through: true
+    story: ch7
+  - commands:
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH7_STEP, 1]
+    through: true
+    story: ch7
+- name: Gutterfall Lift Down to Mirefen 9
   at: [41, 94]
-  to: {map: 220, x: 15, y: 6, dir: down}
-  se: Door enter
-- type: warp
-  name: Gutterfall Lift Down to Mirefen 10
+  type: event
+  pages:
+  - commands:
+    - if: $game_variables[@@STORY_CHAPTER] >= 7 && $game_variables[@@CH7_STEP] == 0
+      then:
+      - raw:
+        - 203
+        - [8, 14, 4]
+      - {script: 'pbSEPlay("Anim/Water1", 60, 55)'}
+      - {wait: 40}
+      - {script: 'pfm_glow(-20, 10, 50, 20, 14)'}
+      - {script: 'pbSEPlay("Anim/Wind1", 55, 45)'}
+      - {script: 'pfm_glow(26, 22, 18, 20, 14)'}
+      - {script: pfm_pan_home(30)}
+      - {script: 'pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)'}
+      - move:
+          who: Gutterfall Lift-Keeper (Ch7 Down)
+          route: [face_player]
+          wait: true
+      - 'Lift-keeper: Down''s a copper. Up''s a silver.'
+      - 'Lift-keeper: Don''t ask why. Everybody asks why.'
+      - {script: 'pbSEPlay("Door slide", 70, 70)'}
+      - {wait: 12}
+      - {script: 'pbSEPlay("Elevator moving", 80, 90)'}
+      - {script: 'pfm_shake(2, 10, 30)'}
+      - {script: 'pfm_tone(-24, -30, -10, 20, 40)'}
+      - {script: 'pbSEPlay("Elevator moving", 80, 80)'}
+      - {script: 'pfm_shake(2, 10, 20)'}
+      - {script: 'pfm_tone(-62, -70, -58, 60, 50)'}
+      - {script: 'pfm_shadow_pass(50, 90)'}
+      - {script: '3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }'}
+      - {script: 'pfm_flash(255, 120, 40, 6, 80)'}
+      - {wait: 16}
+      - {script: 'pfm_flash(255, 120, 40, 6, 60)'}
+      - {script: 'pbSEPlay("Slots coin", 60, 60)'}
+      - {script: 'pf_emote(:player, :sweat, wait: true)'}
+      - {script: 'pbSEPlay("Elevator end", 80, 100)'}
+      - {wait: 10}
+      - 'Lift-keeper: Welcome to Nadir. Mind the drips.'
+      - 'Lift-keeper: Rebreathers at the bottom, two bones.'
+      - 'Lift-keeper: Don''t buy the cheap ones. The cheap ones are just masks.'
+      - var: [CH7_STEP, 1]
+      - {script: pfm_fade_out(16)}
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down}
+      - {script: pfm_fade_in(16)}
+      else:
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    through: true
+    story: ch7
+  - commands:
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH7_STEP, 1]
+    through: true
+    story: ch7
+- name: Gutterfall Lift Down to Mirefen 10
   at: [42, 94]
-  to: {map: 220, x: 15, y: 6, dir: down}
-  se: Door enter
+  type: event
+  pages:
+  - commands:
+    - if: $game_variables[@@STORY_CHAPTER] >= 7 && $game_variables[@@CH7_STEP] == 0
+      then:
+      - raw:
+        - 203
+        - [8, 14, 4]
+      - {script: 'pbSEPlay("Anim/Water1", 60, 55)'}
+      - {wait: 40}
+      - {script: 'pfm_glow(-20, 10, 50, 20, 14)'}
+      - {script: 'pbSEPlay("Anim/Wind1", 55, 45)'}
+      - {script: 'pfm_glow(26, 22, 18, 20, 14)'}
+      - {script: pfm_pan_home(30)}
+      - {script: 'pfm_walk_to("Gutterfall Lift-Keeper (Ch7 Down)", 43, 92)'}
+      - move:
+          who: Gutterfall Lift-Keeper (Ch7 Down)
+          route: [face_player]
+          wait: true
+      - 'Lift-keeper: Down''s a copper. Up''s a silver.'
+      - 'Lift-keeper: Don''t ask why. Everybody asks why.'
+      - {script: 'pbSEPlay("Door slide", 70, 70)'}
+      - {wait: 12}
+      - {script: 'pbSEPlay("Elevator moving", 80, 90)'}
+      - {script: 'pfm_shake(2, 10, 30)'}
+      - {script: 'pfm_tone(-24, -30, -10, 20, 40)'}
+      - {script: 'pbSEPlay("Elevator moving", 80, 80)'}
+      - {script: 'pfm_shake(2, 10, 20)'}
+      - {script: 'pfm_tone(-62, -70, -58, 60, 50)'}
+      - {script: 'pfm_shadow_pass(50, 90)'}
+      - {script: '3.times { pbSEPlay("Anim/Bubble1", 50, 60); pbWait(0.4) }'}
+      - {script: 'pfm_flash(255, 120, 40, 6, 80)'}
+      - {wait: 16}
+      - {script: 'pfm_flash(255, 120, 40, 6, 60)'}
+      - {script: 'pbSEPlay("Slots coin", 60, 60)'}
+      - {script: 'pf_emote(:player, :sweat, wait: true)'}
+      - {script: 'pbSEPlay("Elevator end", 80, 100)'}
+      - {wait: 10}
+      - 'Lift-keeper: Welcome to Nadir. Mind the drips.'
+      - 'Lift-keeper: Rebreathers at the bottom, two bones.'
+      - 'Lift-keeper: Don''t buy the cheap ones. The cheap ones are just masks.'
+      - var: [CH7_STEP, 1]
+      - {script: pfm_fade_out(16)}
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down}
+      - {script: pfm_fade_in(16)}
+      else:
+      - {se: Door enter}
+      - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    through: true
+    story: ch7
+  - commands:
+    - {se: Door enter}
+    - transfer: {map: 220, x: 15, y: 6, dir: down, fade: true}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH7_STEP, 1]
+    through: true
+    story: ch7
 - type: event
   name: Gutterfall Lift-Keeper (Ch7 Down)
   at: [43, 90]
@@ -99,12 +689,8 @@ events:
   - graphic: {sprite: trainer_FOREMAN, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_variables[127] >= 1\n  pbMessage(_INTL(\"Lift-Keeper: Step right onto the iron grate cage whenever you're heading down to Mirefen. Mind the\
-        \ drips!\"))\nelse\n  pbMessage(_INTL(\"Lift-Keeper: Down's a copper. Up's a silver. Don't ask why. Everybody asks why.\"))\n  pbMessage(_INTL(\"(Far overhead,\
-        \ Zenith's outfall steams into the blue waterfall — down here, the sky gives way to iron girders and dripping slag.)\"))\n  pbMessage(_INTL(\"Lift-Keeper:\
-        \ Welcome to Nadir. Mind the drips. Rebreathers at the bottom, two bones. Don't buy the cheap ones — the cheap ones are just masks.\"))\n  $game_variables[127]\
-        \ = 1\nend"}
+    commands: ['Lift-keeper: Down''s a copper. Up''s a silver.', 'Lift-keeper: Don''t ask why. Everybody asks why.']
+    story: ch7
 - type: event
   name: Rebreather Peddler
   at: [36, 90]

@@ -935,6 +935,11 @@ events:
   name: Venam (Sewer Royalty Cameo)
   at: [45, 31]
   pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+    story: ch7
   - graphic: {sprite: VENAM, dir: left}
     trigger: action
     move: fixed
@@ -951,18 +956,26 @@ events:
         \ && Prismfall.respond_to?(:cameo_battle)\n            Prismfall.cameo_battle(:FESTIVAL_VENAM, \"Venam\", 1, field: :CORROSIVE_MIRE)\n          else\n   \
         \         setBattleRule(\"field\", :CORROSIVE_MIRE) rescue nil\n            TrainerBattle.start(:FESTIVAL_VENAM, \"Venam\", 1)\n          end\n    if won\n\
         \      $game_switches[182] = true\n      pbMessage(_INTL(\"\\\\pf[VENAM,happy]Venam: Hah!! Now THAT had some bite! Take this Black Sludge — and tell Doctor\
-        \ Corvin I'll record my story about being turned to stone whenever he's ready.\"))\n      pbReceiveItem(:BLACKSLUDGE)\n    end\n  else\n    pbMessage(_INTL(\"\
+        \ Corvin I'll record my story about being turned to stone whenever he's ready.\"))\n      pbReceiveItem(:BLACKSLUDGE)\n      if pfm_get(:ch7_ward_night).to_i\
+        \ >= 2\n        pbMessage(_INTL(\"Venam: Moving eyes? Yeah. Mine did that. Nobody believed me either.\"))\n      end\n    end\n  else\n    pbMessage(_INTL(\"\
         Venam: No sweat! Me and Seviper aren't going anywhere till this runoff clears.\"))\n  end\nend"}
+    cond: {switch: CH7_J2_DONE}
 - type: event
   name: Venam's Seviper
   at: [46, 31]
   pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+    story: ch7
   - graphic: {sprite: Followers/SEVIPER, dir: left}
     trigger: action
     move: fixed
     commands:
     - {se: Cries/SEVIPER}
     - Seviper coils proudly beside Venam, its bladed tail gleaming purple in the cavern glow!
+    cond: {switch: CH7_J2_DONE}
 - type: trainer
   name: Hiker Grubb
   at: [10, 29]

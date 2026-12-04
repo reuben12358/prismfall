@@ -117,7 +117,9 @@ events:
   - graphic: {sprite: NPC 08, dir: right}
     trigger: action
     move: fixed
-    commands: ['Sump-Folk Woman: Up top they say Nadir''s dirty.', 'Sump-Folk Woman: Up top''s where the dirt comes FROM, love. We just live under the tap.']
+    commands: ['Sump-folk Woman: Up top they say Nadir''s dirty.', 'Sump-folk Woman: Up top''s where the dirt comes FROM, love.', 'Sump-folk Woman: We just live under
+        the tap.']
+    story: ch7
 - type: event
   name: Sump-Folk Grandmother (Mara)
   at: [62, 35]
