@@ -310,15 +310,17 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
     end
 
     # talk to / use an event by name (:use), walk into it (:touch), or stand on it (:here / :usehere = stand + USE)
-    def w_do(name, how = :use, limit = 30000)
+    # from: only these stand tiles (a puzzle model's stand cells: the Live Wire Hall's socket refuses a player on the wire)
+    def w_do(name, how = :use, limit = 30000, from: nil)
       ev = w_ev(name)
       w_fail("#{name}: no such event on map #{$game_map.map_id}") if !ev
       w_drive(name, limit) do
         e = w_ev(name)
-        case how
-        when :here, :usehere then { [e.x, e.y] => [how, nil] }
-        else w_around(e.x, e.y, how)
-        end
+        g = case how
+            when :here, :usehere then { [e.x, e.y] => [how, nil] }
+            else w_around(e.x, e.y, how)
+            end
+        from ? g.select { |k, _v| from.include?(k) } : g
       end
       w_settle
       w_log_step(name)
@@ -685,7 +687,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       w_go(191)
       w_do("Node 6,15"); w_do("Node 21,10"); w_do("Node 11,10")
       w_go(192)
-      w_do("Socket"); w_do("Socket"); w_do("Node 17,16"); w_do("Node 17,16"); w_do("Socket"); w_do("Socket")
+      sock = [[7, 16], [8, 17]]                  # circuit.py model_192: the socket's stand cells (off the wire)
+      w_do("Socket", from: sock); w_do("Socket", from: sock)
+      w_do("Node 17,16"); w_do("Node 17,16")
+      w_do("Socket", from: sock); w_do("Socket", from: sock)
       w_go(193)
       w_do("Splice node")
       w_rec("gym4")
