@@ -563,13 +563,17 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
 
     def w_ch3b
       w_save("ch3b")
-      # Tamsin's confession in the guild loft (:ch2_tamsin opens the Deepwood's crystal silk)
-      w_go(130, 120, 123)
-      w_settle
-      w_do("Tamsin (loft)")
+      # Tamsin's confession (:ch2_tamsin) plays in the Warden's loft right after the badge (gen_loomhouse.py); it
+      # opens the Deepwood's crystal silk. The Guildhall loft (123) keeps a guarded copy for a player who leaves first.
+      log("RESULT the confession: :ch2_tamsin=#{(pf_choice(:ch2_tamsin) rescue '?').inspect}")
+      if pf_choice(:ch2_tamsin).nil?
+        w_go(130, 120, 123)
+        w_settle
+        w_do("Tamsin (loft)")
+      end
       w_want("the confession (:ch2_tamsin)") { !pf_choice(:ch2_tamsin).nil? }
       # the Matriarch (puzzles/dungeons.py d3: anchor 2)
-      w_go(120, 524, 525)
+      w_go(130, 120, 524, 525)
       w_do("Crystal silk")
       w_go(548)
       w_settle
