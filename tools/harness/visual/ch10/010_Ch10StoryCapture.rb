@@ -360,9 +360,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
       c10_shots_on("ch10_lift")
       if !c10_travel([690], "up the Lift", redirect: true)
         # the branch by Standing took you off the Lift Road: A (699 Project NULL) brings you back to the lift's foot
-        # itself; B (698 the Hollow Sanctuary) leaves you in Wick's cave: back out through the quarry on foot
+        # itself; B (698 the Hollow Sanctuary) leaves you in Wick's cave: out on foot by the east root-arch
         c10_wait_step(1, "the lift road branch (#{$game_map.map_id})", 12000)
-        c10_travel([685, 684, 692, 680], "out of the Sanctuary") if $game_map.map_id == 698
+        # (Grudgestone Quarry's rooms are islands: back through 684 needs Surf; the root-arch east is dry land)
+        c10_travel([703, 700, 280, 296], "out of the Sanctuary") if $game_map.map_id == 698
         c10_travel([690], "up the Lift")
       end
       stop
