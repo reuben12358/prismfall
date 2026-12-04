@@ -902,8 +902,9 @@ def events_294():
     out = [at(ev('Interlude II (dawn)', page([]), page(IL2_OPEN, cond=ILON, trigger='autorun'),
                  page([], cond=dict(ILON, self='A')), page([], cond={'var': [IL, 3]})), 0, 0),
            at(ev('Bride Tree', page([]), page(BRIDE_TREE, cond=ILON), page([], cond={'var': [IL, 3]})), 19, 20),
-           at(ev('Glasswood', page([], through=True), page(GLASSWOOD, 'Followers/TREVENANT', 'down', cond=ILON, move='toward'),
-                 page([], cond={'var': [IL, 3]}, through=True)), 9, 7)]
+           # by the tree, not following: an approach-mover could stop on (8, 7), the only tile the shed is used from
+           at(ev('Glasswood', page([], through=True), page(GLASSWOOD, 'Followers/TREVENANT', 'up', cond=ILON),
+                 page([], cond={'var': [IL, 3]}, through=True)), 21, 22)]
     for i, (x, y) in enumerate([(18, 34), (19, 34), (20, 34), (18, 35), (21, 35)], 1):
         out.append(at(ev('Stairhead (Interlude II) %d' % i, page([], through=True),
                          page(STAIR, cond=ILON, trigger='touch', through=True),

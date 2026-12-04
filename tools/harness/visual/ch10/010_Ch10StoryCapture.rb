@@ -70,7 +70,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
       blocked = {}
       $game_map.events.each_value do |e|
         next if e.through || (e.x == tx && e.y == ty)
-        blocked[[e.x, e.y]] = true if e.character_name.to_s != "" || e.tile_id > 0 || e.trigger == 1
+        blocked[[e.x, e.y]] = true if e.character_name.to_s != "" || e.trigger == 1   # tile events (the plots): passable? decides
       end
       start = [$game_player.x, $game_player.y]
       near = ->(c) { (c[0] - tx).abs + (c[1] - ty).abs == 1 }
@@ -203,7 +203,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
         :ch9_rowan_words => :look_after, :pro_fellowship => :accept }.each { |k, v| Prismfall::Choices.make(k, v, false) }
       $game_switches[122] = true; $game_switches[123] = true; $game_switches[124] = true
       $game_switches[182] = true if ENV["CH10_VENAM"] == "1"
-      $game_variables[130] = 12; $game_variables[101] = 3; $game_variables[102] = 10; $game_variables[131] = 0
+      $game_variables[130] = 12; $game_variables[101] = 3; $game_variables[102] = 10
+      $game_variables[131] = (ENV["CH10_FROM"] == "gym") ? 5 : 0
       $game_map.setup(261)
       $game_player.moveto(5, 13); $game_player.turn_down
       $scene.disposeSpritesets rescue nil
@@ -212,6 +213,9 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
       self.every = (ENV["SHOT_EVERY"] || 150).to_i
       self.auto = true
       t0 = System.uptime
+      if ENV["CH10_FROM"] == "gym"                   # debugging only: skip to the gym
+        log("RESULT CH10_FROM=gym: everything before the Bride Grove skipped")
+      else
       # --- 261: "Morning"
       f = c10_run(4000) { c10_selfsw("Morning") && c10_idle? }
       log("RESULT morning: selfA=#{c10_selfsw('Morning').inspect} quest=#{($PokemonGlobal.pf_quests[:eighteen_roads] rescue nil).inspect} frames=#{f}")
@@ -245,8 +249,9 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
       stop
       log("RESULT she's listening: CH10_STEP=#{$game_variables[131]} ok=#{ok}")
       c10_fail("She's Listening did not reach 5") if $game_variables[131] < 5
-      ok, f = c10_walk(19, 35, :touch); log("RESULT the stairhead (708 not built): map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y}")
-      # --- by hand: 708 the Bride Grove is not built
+      ok, f = c10_walk(19, 35, :touch); log("RESULT the stairhead (into 708): map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y}")
+      end
+      # --- by hand: 708 the Bride Grove (built by Gemini since; its beats are not staged by this layer yet)
       Prismfall::Choices.make(:ch10_ogre, :ogre, false); $game_switches[127] = true; $game_switches[125] = true
       $game_variables[106] = 2; $game_switches[165] = false; $game_variables[131] = 8
       log("RESULT by hand (708): ch10_ogre=#{pf_choice(:ch10_ogre).inspect} S125=#{$game_switches[125]} CH10_STEP=8")

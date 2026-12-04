@@ -217,7 +217,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch9story")
       self.every = (ENV["SHOT_EVERY"] || 150).to_i
       self.auto = true
       t0 = System.uptime
-      if ENV["CH9_FROM"] == "gym"                    # debugging only: start at the gym with K4 set by hand
+      if %w[gym bulletin].include?(ENV["CH9_FROM"])  # debugging only: start at the gym (or the bulletin) with the steps before set by hand
         $game_variables[130] = 5; $game_switches[122] = true
         log("RESULT CH9_FROM=gym: CH9_STEP 5 and S122 set by hand")
       else
@@ -254,6 +254,13 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch9story")
           "chalk=#{pfm_has?(:OPENCHAMPIONSCHALK).inspect} ysolde=#{c9_at('Ysolde')} battles=#{Ch9Cap.battles[n0..-1].inspect} frames=#{f}")
       c9_fail("K4 did not reach 5") if $game_variables[130] < 5
       end
+      if ENV["CH9_FROM"] == "bulletin"
+        7.times { |i| $player.badges[i] = true }; $player.badges[7] = true
+        $game_switches[123] = true; $game_switches[124] = true
+        Prismfall::Choices.make(:ch9_teo_sable, :save_teo, false)
+        $game_variables[130] = 11
+        log("RESULT CH9_FROM=bulletin: CH9_STEP 11 set by hand")
+      else
       # --- Gym 8, walked on the solver's routes
       c9_goto(260, 21, 37, 8)
       ok, f = c9_walk(21, 35, :touch)                  # past the chalk note's tile, into the door
@@ -313,6 +320,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch9story")
           "rowan_words=#{pf_choice(:ch9_rowan_words).inspect} bond_juno=#{(pf_bond(:JUNO) rescue '?')} bond_kestrel=#{(pf_bond(:KESTREL) rescue '?')} " \
           "quest=#{($PokemonGlobal.pf_quests[:eighteen_roads] rescue nil).inspect} frames=#{f}")
       c9_fail("Mandate / Seat did not reach 11") if $game_variables[130] < 11
+      end
       # --- 261: the night bulletin; sleep; Interlude II on 294
       c9_goto(261, 12, 16, 8)
       f = c9_run(6000) { $game_map.map_id == 294 && c9_idle? }
@@ -322,7 +330,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch9story")
       c9_run(600, 30) { c9_idle? }
       ok, f = c9_walk(19, 34, :touch); log("RESULT stair too early: map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y}")
       ok, f = c9_walk(19, 20, :use); log("RESULT the bride tree: ok=#{ok} done=#{pfm?(:il2_tree).inspect}")
-      g = c9_ev("Glasswood")
+      g = c9_ev("Glasswood")   # by the Bride Tree
       ok, f = c9_walk(g.x, g.y, :use) if g; log("RESULT glasswood: ok=#{ok} done=#{pfm?(:il2_trev).inspect} at=#{g&.x},#{g&.y}")
       ok, f = c9_walk(8, 6, :use); log("RESULT the shed: ok=#{ok} done=#{pfm?(:il2_shed).inspect} pos=#{$game_player.x},#{$game_player.y}")
       c9_shot("ch9_interlude")
