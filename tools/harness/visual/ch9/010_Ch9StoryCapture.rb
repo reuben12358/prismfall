@@ -28,7 +28,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch9story")
     @battles = []
     @gym = false
     @travel = false
-    class << self; attr_accessor :choices, :battles, :gym, :travel; end
+    @visited = []
+    class << self; attr_accessor :choices, :battles, :gym, :travel, :visited; end
     # choices by their first option's label: the index to pick
     PICKS = {
       "Where are you going?"      => 0,
@@ -213,11 +214,13 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch9story")
         ws = c9_warps_to(m)
         c9_fail("#{label || 'travel'}: no exit from #{from} to #{m}") if ws.empty?
         Ch9Cap.travel = true
+        Ch9Cap.visited = []
         ok, f = c9_go(ws.map { |e| [e.x, e.y] }, :touch, 40000)
         Ch9Cap.travel = false
-        c9_run(900, 5) { $game_map.map_id == m && !$game_temp.player_transferring }
-        log("RESULT walk #{from} -> #{m}: ok=#{ok} #{c9_state} battles=#{Ch9Cap.battles.length} frames=#{f}")
-        c9_fail("#{label || 'travel'}: stuck on #{from}, not on #{m}") if $game_map.map_id != m
+        c9_run(900, 5) { Ch9Cap.visited.include?(m) && !$game_temp.player_transferring }
+        log("RESULT walk #{from} -> #{m}: ok=#{ok} #{c9_state} via=#{Ch9Cap.visited.inspect} battles=#{Ch9Cap.battles.length} frames=#{f}")
+        c9_fail("#{label || 'travel'}: stuck on #{from}, not on #{m}") if !Ch9Cap.visited.include?(m)
+        break if $game_map.map_id != m             # a scene there moved you on (the cage): the rest of the list is moot
         c9_settle(20000)
       end
     end
@@ -477,6 +480,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch9story")
       alias c9_update update unless method_defined?(:c9_update)
       def update
         c9_update
+        Ch9Cap.visited << $game_map.map_id if $game_map && Ch9Cap.visited.last != $game_map.map_id
         if $game_variables && DemoRun.started && $game_variables[130] != @c9_step
           DemoRun.log("RESULT step #{@c9_step.inspect} -> #{$game_variables[130]} on map #{$game_map&.map_id} " \
                       "(event #{$game_system.map_interpreter.instance_variable_get(:@event_id) rescue '?'})") if !@c9_step.nil?
