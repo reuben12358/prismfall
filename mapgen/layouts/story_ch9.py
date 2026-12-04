@@ -674,7 +674,10 @@ SEAT_TO_FILL = [
     N('Nyx', "Yours just went up."),
     HOME,
     {'var': [STEP, 11]},
-    S('pfm_quest(:eighteen_roads, "Eighteen Roads", "Go to Verdance, as the Sovereign asked. Up the Root Road.")')]
+    S('if !pfm_quest(:eighteen_roads, "Eighteen Roads", "Go to Verdance, as the Sovereign asked. Up the Root Road.")\n'
+      '  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = "Go to Verdance, as the Sovereign asked. Up the Root Road."\n'
+      '  pbMessage("\\\\se[GUI save choice]" + _INTL("QUEST LOG: \\"Eighteen Roads\\" — Go to Verdance, as the Sovereign asked. Up the Root Road."))\n'
+      'end')]
 
 
 # ---------------------------------------------------------------------------------- 263 events
@@ -924,14 +927,479 @@ def gem_page(evs, name, i=0):
     return {k: v for k, v in copy.deepcopy(e['pages'][i]).items() if k != 'story'}
 
 
+# ============================================================================================ the Iron Road (2026-12-04)
+# Gemini's 660 / 672 (layouts/batch6e_ashkaar_highways.py, batch6g_ironreach_quarry_echo.py) and our 264 / 265
+# (layouts/ironreach_shafts.py). One version per beat: Gemini's checkpoint triggers on 672 are emptied, its tally sign
+# goes (the tally is in the cage, on the way down), its sweeper / sentry / signs say the script's words.
+import yaml
+CH9 = {'var': ['STORY_CHAPTER', 9]}
+QUEST9 = lambda text: S('$PokemonGlobal.pf_quests.delete(:ch6_eighteen_roads) rescue nil\n'
+                        'if !pfm_quest(:eighteen_roads, "Eighteen Roads", "%s")\n'
+                        '  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = "%s"\n'
+                        '  pbMessage("\\\\se[GUI save choice]" + _INTL("QUEST LOG: \\"Eighteen Roads\\" — %s"))\n'
+                        'end' % (text, text, text))
+
+
+def r_edit(fname, mid, fns):
+    """run fns over the events of a spec another layout owns (exact events, every other key byte for byte)"""
+    path = os.path.join(SL.HERE, 'specs', fname)
+    chunks = open(path, encoding='utf-8').read().split('\n---\n')
+    for i, chunk in enumerate(chunks):
+        doc = yaml.safe_load(chunk)
+        if not doc or doc.get('id') != mid: continue
+        evs = doc.get('events') or []
+        for fn in fns: fn(evs)
+        lines = chunk.split('\n')
+        k = next(n for n, l in enumerate(lines) if l.startswith('events:'))
+        chunks[i] = SL._events_chunk(lines, k, evs, i == len(chunks) - 1)
+        open(path, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
+        return
+    raise SystemExit('story_ch9: no map %d in %s' % (mid, fname))
+
+
+def r_named(evs, name):
+    e = next((e for e in evs if e.get('name') == name), None)
+    if e is None: raise SystemExit('story_ch9: no event %r' % name)
+    return e
+
+
+def r_talk(name, commands):
+    """Gemini's NPC keeps its graphic and place; its first page says the script's lines"""
+    def fn(evs):
+        e = r_named(evs, name)
+        e['pages'][0]['commands'] = copy.deepcopy(commands); e['pages'][0]['story'] = TAG
+    return fn
+
+
+def r_sign(name, text):
+    def fn(evs): r_named(evs, name)['text'] = text
+    return fn
+
+
+def r_drop(name):
+    """Gemini's version of a beat we stage: an empty, invisible, through event in its place"""
+    def fn(evs):
+        e = r_named(evs, name)
+        for k in list(e.keys()):
+            if k not in ('name', 'at'): del e[k]
+        e.update({'type': 'event', 'pages': [dict(page([], through=True), story=TAG)]})
+    return fn
+
+
+def r_pages(name, pages):
+    def fn(evs):
+        e = r_named(evs, name)
+        for k in ('text', 'post', 'to', 'link', 'arrive', 'se'):
+            e.pop(k, None)
+        e['type'] = 'event'
+        e['pages'] = [dict(copy.deepcopy(p), story=TAG) for p in pages]
+    return fn
+
+
+def r_add(*new):
+    def fn(evs):
+        for n in new:
+            old = next((i for i, e in enumerate(evs) if e.get('name') == n['name']), None)
+            n = dict(copy.deepcopy(n)); n['story'] = TAG
+            if old is None: evs.append(n)
+            else: evs[old] = n
+    return fn
+
+
+# --- 660 The Ashmarch: "Eight Years Late" (autorun at the first mile-fort, CH9_STEP 0 -> 1)
+LARCH660 = 'Larch (mile-fort)'
+RECRUITER, APPRENTICE = 'Legion Recruiter', 'Forge Apprentice'
+EIGHT_YEARS = [
+    {'wait': 16},
+    # (The legions' marching road, grey with ash. At the mile-fort a recruiting table: a red banner, a brazier, and a
+    #  queue of young men and women holding their own swords.)
+    S('pfm_walk_to(:player, 90, 34)'), MV('player', ['turn_up']), {'wait': 20},
+    N('Legion Recruiter', "Say true or say nothing. Do you want to fight for the Dominar?"),
+    {'wait': 24},
+    N('Forge Apprentice', "...I want to eat."),
+    N('Legion Recruiter', "That's true. Sign here."),
+    MV(APPRENTICE, ['turn_left']), {'wait': 10}, MV(APPRENTICE, ['turn_up']),
+    # (Larch is sitting on the fort's mounting-block with her oilskin buttoned to the chin and a carpet-bag at her feet.)
+    S('pfm_face(:player, "%s")' % LARCH660), {'wait': 16},
+    P('LARCH', 'neutral', "There you are.", '', LARCH660),
+    S('pfm_walk_to(:player, 83, 34)'), S('pfm_face(:player, "%s")' % LARCH660),
+    N('Larch', "I've been sitting on this block for an hour being looked at by soldiers."),
+    N('Larch', "I'm told it's an honour."),
+    N('Larch', "I'm not coming to Ironreach."),
+    N('Larch', "I've a report to finish. I started it in AF 292."),
+    N('Larch', "It's eight years late, and every time I look at it there's a new chapter."),
+    N('Larch', "Ebbmouth's river. The Lowlight. Brann's caldera."),
+    N('Larch', "It's all the same chapter, really."),
+    N('Larch', "I just keep having to write it again with more people in it."),
+    CH(["Where are you going?", "Is it about the Lattice?", "..."], [
+        [P('LARCH', 'deadpan', "Somewhere with a transmitter and a Warden who doesn't do what she's told.", '', LARCH660),
+         N('Larch', "I'll write.")],
+        [P('LARCH', 'sad', "It's about the person who built it.", '', LARCH660),
+         N('Larch', "Which is worse, because I can't blame her.")],
+        [P('LARCH', 'deadpan', "Yes, I'll miss you too. Don't make it a whole thing.", '', LARCH660)]]),
+    P('LARCH', 'neutral', "Kaito Ren keeps the gym at Ironreach.", '', LARCH660),
+    N('Larch', "He was Wardguard. He doesn't talk. You'll get on."),
+    N('Larch', "And the Sovereign's called a Conclave there."),
+    N('Larch', "Every Warden in the realm in one hole in the ground, and a Hammer loose that's already broken one Plate."),
+    P('LARCH', 'angry', "So if anything in Ironreach starts to hum, or glow, or go quiet in the wrong way, you will walk AWAY from it.", '', LARCH660),
+    N('Larch', "This is Lecture Eleven. I'm delivering it in advance to save postage."),
+    MV(LARCH660, ['turn_down']), {'wait': 10},
+    S('pfm_item(:KELPTEABAG, 1, "Kelp Tea Bag (\\"Six.\\")")'),
+    P('LARCH', 'sad', "Look after Juno.", '', LARCH660),
+    N('Larch', "She's going to need somebody who doesn't need anything back."),
+    # MOVE: Larch picks up the carpet-bag and walks east toward Cindervault's coaching-yard, not looking back
+    MV(LARCH660, ['through_on', {'speed': 3}, 'down', 'right', 'right', 'right', 'right', 'right', 'right', 'right',
+                  'right', 'right', 'right', 'right', 'right', {'opacity': 0}], wait=False),
+    {'wait': 40}, S('pfm_face(:player, "%s")' % LARCH660), {'waitmove': True}, {'wait': 20},
+    {'var': [STEP, 1]},
+    QUEST9("Earn the eighth badge in Ironreach, down the Long Drop into Nadir."),
+    {'selfswitch': ['A', True]}]
+
+
+def events_660():
+    gone = page([], cond=V(1), through=True)
+    return [
+        at(ev('Eight Years Late', page([], through=True), page(EIGHT_YEARS, cond=CH9, trigger='autorun', through=True),
+              page([], cond={'self': 'A'}, through=True), dict(gone)), 2, 2),
+        at(ev(LARCH660, page([], through=True), page([], 'LARCH', 'right', cond=CH9), dict(gone)), 82, 32),
+        at(ev(RECRUITER, page([N('Legion Recruiter', "Say true or say nothing. Do you want to fight for the Dominar?")],
+                              'trainer_ASHKAAR_OFFICER', 'down')), 90, 31),
+        at(ev(APPRENTICE, page([N('Forge Apprentice', "...I want to eat.")], 'NPC 09', 'up')), 90, 32),
+        at(ev('Recruit (queue) 1', page([], 'trainer_ASHKAAR_SOLDIER_F', 'left')), 91, 32),
+        at(ev('Recruit (queue) 2', page([], 'trainer_ASHKAAR_SOLDIER_M', 'left')), 92, 32)]
+
+
+SWEEPER = [N('Sweeper', "Ash falls every day."), N('Sweeper', "We sweep it every night. The Dominar says it's discipline. I say it's ash.")]
+VETERAN = [N('Legion Veteran', "The passes are shut to Zenith."),
+           N('Legion Veteran', "You'll be the last thing out of Ashkaar that isn't a soldier. Walk fast.")]
+SIGN660 = ("THE ASHMARCH — Ashkaar. ← the Ironway (to Elowen and Nadir) · → Cindervault. "
+           "Sweep your boots at the mile-forts. The Legion will.")
+
+
+# --- 672 The Long Drop: "The Cage" (CH9_STEP 1 -> 2; also at 0, so nobody walks past the checkpoint unscanned)
+OFF_W, OFF_E = 'Directorate Checkpoint Officer W', 'Directorate Checkpoint Officer E'
+THE_CAGE = [
+    {'wait': 12},
+    S('pfm_walk_to(:player, 32, 17)'), MV('player', ['turn_down']),
+    MV(OFF_W, ['turn_right']), MV(OFF_E, ['turn_left']), {'wait': 10},
+    N('Directorate Officer', "Mandate checkpoint. Nadir lifts are Lattice assets."),
+    N('Directorate Officer', "Hand on the plate."),
+    # MOVE: the PC's turn. SE: chime... nothing. NULL.
+    MV('player', ['down']), {'wait': 16},
+    S('pbSEPlay("Mining reveal", 80, 120)'), {'wait': 50},
+    S('pbSEPlay("GUI sel buzzer", 60, 70)'), {'wait': 20},
+    'NULL',
+    {'wait': 20},
+    N('Directorate Officer', "...You're the null. You're on everybody's list."),
+    N('Directorate Officer', "\"Do not detain.\" I'd love to know why."),
+    MV(OFF_W, ['turn_right']), MV(OFF_E, ['turn_left']), {'wait': 8},
+    N('Directorate Officer', "That's the one who walked in the Lowlight."),        # to her partner, not quietly enough
+    # (The barrier goes up. The cage door rattles shut behind you.)
+    MV(OFF_W, ['left', 'turn_right'], wait=False), MV(OFF_E, ['right', 'turn_left']),
+    S('pbSEPlay("Door slide", 80, 70)'), {'wait': 10},
+    S('pfm_walk_to(:player, 25, 17)'), MV('player', ['turn_up']), {'wait': 8},
+    MV('player', ['through_on', 'up', {'opacity': 0}, 'through_off']),
+    S('pbSEPlay("Door slide", 90, 55)'), {'wait': 24},
+    # (The cage drops. The light goes amber, then red, then nothing but the lamp on the cage roof. Rock goes past.)
+    S('pbSEPlay("Elevator end", 70, 50)\npfm_shake(2, 18, 30)'),
+    S('pfm_tone(60, 10, -50, 20, 40)'), {'wait': 50},
+    S('pfm_shake(1, 16, 40)'),
+    S('pfm_tone(70, -60, -70, 50, 40)'), {'wait': 50},
+    S('pfm_tone(-190, -190, -170, 0, 40)'), {'wait': 40},
+    # (Somebody has scratched a tally on the cage wall: hundreds of little lines, and under them:)
+    S('6.times { pbSEPlay("Anim/Earth4", 40, 120); pbWait(0.35) }'),
+    'COUNT THEM. IT HELPS.',
+    {'wait': 60},
+    {'var': [STEP, 2]},
+    MV('player', [{'opacity': 255}]),
+    {'transfer': {'map': 260, 'x': 20, 'y': 7, 'dir': 'down'}}]
+
+
+def events_672():
+    return [at(ev('The Cage', page([], through=True), page(THE_CAGE, cond=CH9, trigger='autorun', through=True),
+                  page([], cond=V(2), through=True)), 2, 2)]
+
+
+OFFICER_AFTER = [N('Directorate Officer', "\"Do not detain.\" I'd love to know why.")]
+SIGN672 = ("THE LONG DROP — Ironreach's front door. ↓ Ironreach (NADIR) · ↑ the Crown Road. One hour down. Two hours up. "
+           "Nobody knows why it's an extra hour up. Everybody knows.")
+
+
+def iron_road():
+    r_edit('660_the_ashmarch.yaml', 660, [r_add(*events_660()), r_talk('Night Ash-Sweeper', SWEEPER),
+                                          r_talk('West Mile-Fort Sentry', VETERAN), r_sign('Ashmarch East Sign', SIGN660)])
+    r_edit('672_the_long_drop.yaml', 672, [r_add(*events_672())] +
+           [r_drop('The Cage Checkpoint Trigger %d' % i) for i in range(1, 6)] +
+           [r_drop('Cage Wall Tally'), r_talk(OFF_W, OFFICER_AFTER), r_talk(OFF_E, OFFICER_AFTER),
+            r_sign('Long Drop Road Sign', SIGN672)])
+    print('maps 660 / 672: the Iron Road staged')
+
+
+# --- 270 / 265 / 263 / 264: the way up from the gym, the Reliquary (CH9_STEP 6 -> 9)
+GYM_DOOR = {'map': 260, 'x': 21, 'y': 35, 'dir': 'down'}
+def door_page(to, cond=None):
+    return page([S('pbSEPlay("Door exit", 80, 100)'), {'transfer': to}], cond=cond, trigger='touch', through=True)
+GYM_EXIT_PAGES = [door_page(GYM_DOOR),                                          # Kaito's gym: out into Ironreach
+                  door_page({'map': 265, 'x': 15, 'y': 21, 'dir': 'up'}, V(6)),  # the badge won: up through the shafts
+                  door_page(GYM_DOOR, V(7))]                                    # the Conclave over: the town again
+
+TEO265 = 'Teo (shafts)'
+SOMEWHERE_USEFUL = [   # 265, CH9_STEP 6 (story/27 "Somewhere Useful")
+    # (The old mine shafts under the Pit: timber props, abandoned ore carts, the Conclave's noise coming down through
+    #  the rock like weather.)
+    S('3.times { pbSEPlay("Crowd cheer", 30, 60); pbWait(0.8) }'), {'wait': 10},
+    S('pfm_walk_to(:player, 15, 13)'), MV('player', ['turn_up']),
+    # (A young man in a Choir porter's grey coat comes round a prop the other way, a bucket in his hand with a Carvanha
+    #  in it. His face is a face you know.)
+    MV(TEO265, [{'graphic': ['TEO', 0, 2, 0]}, {'opacity': 255}, 'through_on', {'speed': 3}, 'left', 'down', 'down',
+                'through_off', 'turn_down'], wait=False),
+    S('3.times { pbSEPlay("Anim/Water1", 40, 130); pbWait(0.4) }'), {'waitmove': True},
+    {'anim': [TEO265, 3]},
+    P('TEO', 'shocked', "...Oh, tides.", '', TEO265),
+    IF(choice_is('ch4_teo', 'report'),
+       [P('TEO', 'angry', "You. You told them my name once, with Mari standing right there.", '', TEO265),
+        N('Teo', "Don't do it twice. Not today.")],
+       [P('TEO', 'angry', "You didn't see me. Mari can't see me. Not today.", '', TEO265)]),
+    P('TEO', 'angry', "The Hammer's here. Sable's people. They came down with the Fist Plate's escort, in porters' coats, like me.", '', TEO265),
+    N('Teo', "Somebody I trust says they're going to do the reliquary during the vote."),
+    N('Teo', "So somebody I trust is going to stop them. And I'm going to help."),
+    N('Teo', "That's all. That's useful, isn't it?"),
+    P('TEO', 'smug', "Don't tell my sister I was useful. She'll never forgive me.", '', TEO265),
+    # MOVE: Teo goes up the shaft stair two at a time, the Carvanha sloshing.
+    MV(TEO265, ['through_on', {'speed': 5}, 'up', 'up', 'up', 'up', 'up', 'up', 'up', 'up', 'up', {'opacity': 0}], wait=False),
+    S('5.times { pbSEPlay("Anim/Water1", 50, 140); pbWait(0.25) }'), {'waitmove': True},
+    {'selfswitch': ['A', True]}]
+
+SABLE265 = 'Sable (shafts)'
+PULL_THE_NAIL = [   # 265, only if standing(:HOLLOW) >= 4 (NARRATIVE_KEYS §10, GO_PULL_THE_NAIL)
+    S('Prismfall.checkpoint'),
+    # (A woman leans on an ore cart in the lamplight, eating an apple. Hollow grey. The top half of her face behind a
+    #  half-mask, the bottom half smiling.)
+    MV(SABLE265, [{'graphic': ['SABLE', 0, 4, 0]}, {'opacity': 255}]), {'wait': 20},
+    S('pbSEPlay("Anim/Slash1", 40, 140)'), {'wait': 20},
+    S('pfm_face(:player, "%s")' % SABLE265),
+    P('SABLE', 'happy', "There you are. The one who walks in.", '', SABLE265),
+    N('Sable', "I've been dying to meet you properly. Last time you were busy standing in my glass."),
+    N('Sable', "You're a friend of ours. Word gets about."),
+    N('Sable', "Wick likes you. The Ebbmouth boy owes you."),
+    N('Sable', "I don't owe anybody anything, so I can be honest."),
+    N('Sable', "In ten minutes, sixteen Wardens at that table are going to vote to put a leash on Nadir."),
+    N('Sable', "Unless somebody gives them a reason to look somewhere else."),
+    N('Sable', "The reliquary's warded. Nobody can get near it but a Warden."),
+    N('Sable', "And you."),
+    N('Sable', "You could walk right up to it. You could put something on it where nobody else can reach."),
+    MV(SABLE265, ['face_player']), {'wait': 16},                    # she holds out a small brass thing, warm in her hand
+    N('Sable', "One little nail. Pull it. Let them listen."),
+    CH(["Take it.", "No."], [
+        ["...It's a Splitter. It'll Shatter the Plate. Take it?",
+         CH(["Take it.", "No."], [
+             [S('pfm_fade_out(30)'), {'wait': 30},
+              # (You go up the stair with it in your pocket. It's warm the whole way. Nobody stops you. Nobody can.)
+              # (At the reliquary you lay it on the Fist Plate's case, and the light goes out of everything.)
+              S('pbSEPlay("Glass Shatter Burst", 90, 70)\npfm_flash(255, 255, 255, 30, 255)'), {'wait': 60},
+              S('Prismfall.game_over(:GO_PULL_THE_NAIL)')],
+             []])],
+        []]),
+    P('SABLE', 'deadpan', "Shame. You'd have been so good at it.", '', SABLE265),
+    N('Sable', "Then don't be standing under the gallery, sweetling."),
+    # MOVE: Sable walks into the dark between two props and isn't there any more.
+    MV(SABLE265, ['through_on', 'right', 'right', 'right', {'opacity': 128}, 'right', {'opacity': 0}]),
+    ]
+SOMEWHERE_USEFUL = SOMEWHERE_USEFUL[:-1] + [IF('pf_cond("standing(:HOLLOW) >= 4") == true', PULL_THE_NAIL), {'selfswitch': ['A', True]}]
+
+
+def events_265():
+    return [
+        at(ev('Somewhere Useful', page([], through=True), page(SOMEWHERE_USEFUL, cond=V(6), trigger='autorun', through=True),
+              page([], cond={'self': 'A'}, through=True), page([], cond=V(7), through=True)), 1, 2),
+        at(ev(TEO265, page([], through=True)), 16, 8),
+        at(ev('Ore cart 1', page([], 'pf_minecart', 'down')), 8, 11),
+        at(ev('Ore cart 2', page([], 'pf_minecart', 'left')), 21, 16),
+        at(ev(SABLE265, page([], through=True), page([], cond=V(7), through=True)), 20, 4)]
+
+
+
+
+RING_STAIR = page([S('pbSEPlay("Door exit", 80, 100)'), {'transfer': {'map': 264, 'x': 15, 'y': 21, 'dir': 'up'}}],
+                  tile=20198, cond=V(7), trigger='touch')
+
+# --- 264 the Reliquary: "Get Back" -> the Mourner -> the Shatter (7 -> 8) -> :ch9_teo_sable (-> 9)
+MOURNER, TREV, JUNO264, NELL264 = 'The Mourner', 'Trevenant (reliquary)', 'Juno (gallery edge)', 'Nell (gallery edge)'
+CORVIN264, KAITO264, VALEN264 = 'Corvin (ring)', 'Kaito (ring)', 'Valen (ring)'
+TEO264, CARV264, SABLE264, MARI264 = 'Teo (scaffolding)', 'Carvanha (glass)', 'Sable (lift)', 'Marisol (ring)'
+ROOTS = ['Root wall %d' % i for i in (1, 2, 3)]
+CROWD = [(CORVIN264, 'CORVIN', 13, 18), (KAITO264, 'KAITO', 14, 19), (VALEN264, 'VALEN', 17, 19),
+         ('Marchetti (ring)', 'MARCHETTI', 19, 19), ('Voss (ring)', 'VOSS', 22, 18), ('Warden (ring)', 'HOLLIS', 20, 20)]
+GET_BACK = [
+    # (The upper ring. The red emergency lamps. The reliquary on its plinth, the Fist Plate inside it glowing too bright,
+    #  the glass case clamped round with brass: three Splitters, wired together, ticking.)
+    S('pfm_tone(70, -60, -70, 60, 0)'), {'wait': 10},
+    S('pfm_walk_to(:player, 15, 12)'), MV('player', ['turn_up']),
+    S('4.times { pbSEPlay("GUI sel cursor", 50, 60); pbWait(0.5) }'),                 # ticking
+    # (Standing over the reliquary, a figure in a grey cowl and an ash-bark mask with one white lily. Its gloved hands
+    #  are inside the clamp-wires. It isn't planting them. It's pulling them out, one at a time, very carefully.)
+    MV(MOURNER, ['turn_up', {'wait': 10}, 'turn_left', {'wait': 6}, 'turn_up']),
+    S('pbSEPlay("Anim/Slash1", 30, 150)'), {'wait': 16},
+    MV(MOURNER, ['turn_down']), {'anim': [MOURNER, 3]},
+    P('MOURNER', 'shocked', "No. No — not you. Not now.", '', MOURNER),
+    N('The Mourner', "Get back."),
+    CH(["Step away from the Plate.", "What are you doing?", "..."], [
+        [P('MOURNER', 'angry', "I'm trying to SAVE the— you don't understand.", '', MOURNER), N('The Mourner', "Get BACK.")],
+        [P('MOURNER', 'sad', "Taking out what she put in. One wire at a time.", '', MOURNER),
+         N('The Mourner', "If you'd stand still, I'd have one fewer to take out.")],
+        [P('MOURNER', 'neutral', "Yes. Stay quiet. Stay there. Don't come closer.", '', MOURNER)]]),
+    # (Behind him, a Trevenant uncurls out of the rock like a tree standing up.)
+    S('pbSEPlay("Anim/Earth4", 70, 70)\npfm_shake(2, 10, 12)'),
+    MV(TREV, [{'graphic': ['Followers/TREVENANT', 0, 2, 0]}, {'opacity': 120}, {'wait': 6}, {'opacity': 255}]),
+    S('Pokemon.play_cry(:TREVENANT) rescue nil'), {'wait': 20},
+    P('MOURNER', 'angry', "I said get BACK.", '', MOURNER),
+    S('pfm_ch9_mourner'),
+    P('MOURNER', 'sad', "Not now. You don't understand.", '', MOURNER),
+    N('The Mourner', "Get back. Get—"),
+    MV(MOURNER, ['turn_up']),
+    S('pbSEPlay("GUI sel cursor", 80, 150)'), {'wait': 30},                          # a click. Very small.
+    # IR-1 "The Partial Shatter" (story/27 storyboard, five shots) on the ring itself
+    S('pfm_flash(255, 255, 255, 10, 255)'), {'wait': 20},                              # 1: the last Splitter lights white
+    S('pbSEPlay("Ring Glass Harmonic", 100, 60)\npfm_flash(255, 90, 90, 30, 200)'),   # 2: the Plate cracks; one bell note, held
+    S('pfm_tone(-30, -30, -20, 200, 40)'), {'wait': 40},                               #    red going to grey: the Bleed
+    S('pbSEPlay("Glass Quench", 90, 80)\npfm_shake(2, 20, 30)'),                       # 3: the glass runs, frost on a window
+    MV(JUNO264, ['turn_up']), {'anim': [JUNO264, 3]},
+    P('JUNO', 'shocked', "NELL. Get DOWN—", 'exclaim', JUNO264),
+    # 4: he throws himself down the stair between the glass and the gallery; the Trevenant goes with him
+    MV(MOURNER, [{'graphic': ['act_ch9_mourner_dive_side', 0, 4, 0]}, 'through_on', {'speed': 6}, 'left', 'left',
+                 'down', 'left', 'down', 'left', 'down', 'down', {'graphic': ['MOURNER', 0, 8, 0]}], wait=False),
+    MV(TREV, ['through_on', {'speed': 6}, 'left', 'left', 'down', 'left', 'down', 'left', 'down', 'turn_up']),
+    {'waitmove': True},
+    S('pbSEPlay("Anim/Earth4", 100, 50)\npfm_shake(7, 14, 24)'),
+    *[MV(r, [{'graphic': ['act_ch9_trevenant_ingrain_up', 0, 8, 0]}, {'opacity': 255}], wait=False) for r in ROOTS],
+    {'wait': 20}, S('pbSEPlay("Glass Quench", 100, 60)'), {'wait': 30},             # the glass climbs the roots and stops
+    S('pbSEPlay("Glass Shatter Burst", 100, 90)\npfm_flash(230, 240, 255, 12, 255)'),  # 5: the burst catches him full in the face
+    S('pbSEPlay("Anim/Slash10", 90, 70)'),                                            # a crack like a branch breaking
+    MV(MOURNER, [{'graphic': ['act_ch9_mourner_unmask', 0, 2, 0]}]),
+    *[MV('Mask half %d' % i, [{'opacity': 255}], wait=False) for i in (1, 2)],
+    {'wait': 40},
+    # (The man on his knees behind the root-wall: soil under his nails, a soft, bleeding face, the right side of his neck
+    #  and shoulder glass, clear as water, spreading. Juno is three metres away, behind the roots, with Nell in her arms.)
+    P('JUNO', 'shocked', "...", 'dots', JUNO264),
+    N('Juno', "...Uncle Rowan?"),
+    P('ROWAN', 'sad', "Juno.", '', MOURNER),
+    N('Rowan', "Juno. Don't look at me like that."),
+    N('Rowan', "Look at the flowers."),
+    N('Rowan', "Look at what they're standing on."),
+    MV(MOURNER, ['turn_down', {'wait': 20}, {'graphic': ['ROWAN', 0, 2, 0]}, {'wait': 10}, 'turn_left', {'wait': 10}, 'turn_down']),   # he folds forward onto the glass
+    {'switch': ['CH9_MOURNER_UNMASKED', True]}, {'var': [STEP, 8]},
+    {'wait': 30},
+    # (Nobody moves. All round the ring, people. Not one of them can come in.)
+    *[MV(n, [{'graphic': [sheet, 0, 8, 0]}, {'opacity': 255}], wait=False) for n, sheet, _x, _y in CROWD],
+    {'wait': 30},
+    MV(CORVIN264, ['up', {'wait': 4}, 'backward', 'turn_up']),                        # his hand out, snatched back burned
+    P('CORVIN', 'angry', "Someone— someone get him OUT—", '', CORVIN264),
+    # (You walk in. The chime is everywhere. Your skin doesn't burn.)
+    S('pbSEPlay("Ring Glass Harmonic", 50, 120)'),
+    S('pfm_walk_to(:player, 10, 13)'), S('pfm_face(:player, "%s")' % MOURNER), {'wait': 20},
+    # (You get your arms under Rowan's and pull. The glass on his shoulder rings against the floor all the way to the edge.)
+    MV(MOURNER, ['through_on', 'right', 'right', 'down', 'down', 'through_off'], wait=False),
+    S('4.times { pbSEPlay("Ring Glass Harmonic", 40, 170); pbWait(0.3) }'),
+    MV('player', ['through_on', 'right', 'right', 'down', 'through_off', 'turn_down']), {'waitmove': True},
+    MV(CORVIN264, ['turn_left']), MV(KAITO264, ['up', 'turn_left']),                 # at the edge, hands take him
+    {'wait': 30},
+    # (When you look up, everyone is looking at you.)
+    *[S('pfm_face("%s", :player)' % n) for n, _s, _x, _y in CROWD], {'wait': 40},
+    S('pfm_face(:player, "%s")' % VALEN264), {'wait': 60},
+    # --- CHOICE :ch9_teo_sable (key event 2): two things at once
+    cam('left', 8, 5),
+    MV(TEO264, [{'graphic': ['TEO', 0, 2, 0]}, {'opacity': 255}]), MV(CARV264, [{'graphic': ['Followers/CARVANHA', 0, 2, 0]}, {'opacity': 255}]),
+    S('Pokemon.play_cry(:CARVANHA) rescue nil'),
+    P('TEO', 'crying', "Help— somebody— MARI—", '', TEO264),
+    HOME, cam('right', 8, 6),
+    MV(SABLE264, [{'graphic': ['SABLE', 0, 6, 0]}, {'opacity': 255}, 'through_on', {'speed': 5}, 'right', 'right', 'right', 'right', 'up', 'right', 'through_off']),
+    P('SABLE', 'happy', "Lovely work, everyone!", '', SABLE264),
+    S('pbSEPlay("Door slide", 70, 80)'),                                              # the lift's grille is opening for her
+    HOME, {'wait': 10},
+    CH(["Go to Teo.", "Go after Sable."], [
+        [S('pf_choose(:ch9_teo_sable, :save_teo)'),
+         S('pfm_walk_to(:player, 5, 11)'), MV('player', ['turn_left']), {'wait': 20},
+         S('pbSEPlay("Mining collapse", 60, 60)\npfm_shake(2, 12, 16)'), {'wait': 30},      # the timber lifts: your Pokémon at the other end
+         MV(TEO264, ['through_on', 'down', 'through_off']),
+         S('3.times { pbSEPlay("Ring Glass Harmonic", 50, 180); pbWait(0.2) }'),
+         MV(MARI264, [{'graphic': ['MARISOL', 0, 8, 0]}, {'opacity': 255}, {'speed': 5}, 'through_on', 'up', 'up', 'through_off']),
+         MV(MARI264, [{'graphic': ['kneel_MARISOL', 0, 8, 0]}]),
+         P('MARISOL', 'crying', "Teo. Teo, you idiot. You IDIOT.", '', MARI264),
+         N('Marisol', "Look at me."),
+         P('TEO', 'sad', "Hi, Mari. ...I was useful.", '', TEO264),
+         MV(TEO264, ['turn_left', {'wait': 30}, 'turn_down']), S('pfm_flash(220, 235, 255, 10, 120)'), {'wait': 40},
+         N('Marisol', "I don't care. I don't care, I don't CARE."),
+         S('pbSEPlay("Door slide", 90, 50)\npbSEPlay("Elevator end", 60, 70)'),        # the grille clangs shut; the lift goes up
+         MV(SABLE264, [{'opacity': 0}])],
+        [S('pf_choose(:ch9_teo_sable, :chase_sable)'),
+         MV('player', [{'speed': 5}]), S('pfm_walk_to(:player, 26, 9)'), MV('player', [{'speed': 4}, 'turn_right']),
+         P('SABLE', 'angry', "Oh, for— LET GO, you little—", '', SABLE264),
+         S('pfm_ch9_sable_chase'),
+         S('pbSEPlay("Door slide", 90, 50)'), MV(SABLE264, ['turn_left']),
+         S('pbSEPlay("Elevator end", 70, 80)'),
+         MV(SABLE264, ['through_on', 'up', {'opacity': 0}], wait=False),
+         P('SABLE', 'deadpan', "Keep it, then. It only plays one song.", '', SABLE264),
+         S('pbSEPlay("Glitch Tear Static", 60, 110)'), {'wait': 20},
+         'MERIDIAN SPECIAL ACCOUNTS',
+         N('Voice on the device', "Kroll, report."),
+         S('pfm_item(:COMMDEVICE, 1, "Comm-Device")'),
+         S('pfm_walk_to(:player, 6, 13)'), MV('player', ['turn_left']),
+         MV(MARI264, [{'script': 'moveto(4, 12)'}, {'graphic': ['kneel_MARISOL', 0, 8, 0]}, {'opacity': 255}]),
+         MV(TEO264, [{'opacity': 160}]),                                                # glass to the throat, one arm out
+         P('MARISOL', 'crying', "Teo. Teo. TEO.", '', MARI264),
+         MV(MARI264, ['up']), S('pbSEPlay("Anim/Fire1", 50, 120)'), {'wait': 60},      # her hand on the Veil; it burns her
+         N('Marisol', "He was nineteen.")]]),
+    {'var': [STEP, 9]},
+    {'selfswitch': ['A', True]}]
+
+MASK = ["Ash-bark. One half has a lily on it."]
+
+
+def events_264():
+    off = page([], through=True)
+    def cast(name, x, y, cmds=None, sheet='', d='down', show_from=7, gone=9):
+        pages = [dict(off), page(cmds or [], sheet, d, cond=V(show_from))] if sheet else [dict(off)]
+        pages.append(page([], cond=V(gone), through=True))
+        return at(ev(name, *pages), x, y)
+    out = [at(ev('Get Back', dict(off), page(GET_BACK, cond=V(7), trigger='autorun', through=True),
+                 page([], cond={'self': 'A'}, through=True), page([], cond=V(9), through=True)), 1, 2),
+           cast(MOURNER, 15, 9, sheet='MOURNER', d='up'),
+           at(ev(TREV, dict(off), page([], cond=V(9), through=True)), 16, 8),
+           cast('Hammer grunt (roots) 1', 13, 9, sheet='trainer_HOLLOW_GRUNT_M', d='down'),
+           cast('Hammer grunt (roots) 2', 17, 9, sheet='trainer_HOLLOW_GRUNT_F', d='down'),
+           cast(JUNO264, 7, 17, sheet='kneel_JUNO', d='up'),
+           cast(NELL264, 8, 17, sheet='NELL', d='up'),
+           at(ev(TEO264, dict(off), page([], cond=V(9), through=True)), 4, 10),
+           at(ev(CARV264, dict(off), page([], cond=V(9), through=True)), 5, 10),
+           at(ev(SABLE264, dict(off), page([], cond=V(9), through=True)), 22, 10),
+           at(ev(MARI264, dict(off), page([], cond=V(9), through=True)), 4, 14),
+           at(ev('Service lift', page(["A Meridian service lift in the rock wall. The grille is shut."])), 27, 8)]
+    out += [at(ev(r, dict(off), page([], cond=V(9), through=True)), x, 14) for r, x in zip(ROOTS, (8, 9, 10))]
+    out += [at(ev(n, dict(off), page([], cond=V(9), through=True)), x, y) for n, _s, x, y in CROWD]
+    for i, (x, y) in enumerate(((10, 12), (12, 13)), 1):            # the mask halves: inspectable once he is unmasked
+        out.append(at(ev('Mask half %d' % i, dict(off), page(MASK, cond=V(8), through=True)), x, y))
+    return out
+
+
+def shafts_and_ring():
+    SL.set_pages('270_ironreach_gym_270.yaml', 270, 'Exit Gym 9', GYM_EXIT_PAGES, TAG)
+    SL.set_pages('270_ironreach_gym_270.yaml', 270, 'Exit Gym 10', GYM_EXIT_PAGES, TAG)
+    SL.set_pages('270_ironreach_gym_270.yaml', 270, 'Exit Gym 11', GYM_EXIT_PAGES, TAG)
+    print('map 265: %d events' % SL.patch('265_old_aurel_shafts.yaml', 265, events_265(), None, TAG))
+    print('map 264: %d events' % SL.patch('264_the_reliquary.yaml', 264, events_264(), None, TAG))
+
+
 def main():
+    iron_road()
+    shafts_and_ring()
     f260, f261, f263 = '260_ironreach.yaml', '261_ironreach_pc.yaml', '263_the_iron_pit.yaml'
     f270, f274, f294 = '270_ironreach_gym_270.yaml', '274_ironreach_gym_274.yaml', '294_the_heartgarden.yaml'
     print('map 260: %d events' % SL.patch(f260, 260, events_260(), pages_260(spec_events(f260, 260)), TAG))
     # Gemini's three Open trainers become rounds called from Nell's crate (renamed so the scenes can move them)
     for n, (name, home, d, *_rest) in FIGHTERS.items():
         SL.set_pages_at(f263, 263, list(home), fighter_pages(n), TAG, name=name)
-    print('map 263: %d events' % SL.patch(f263, 263, events_263(), pages_263(), TAG))
+    print('map 263: %d events' % SL.patch(f263, 263, events_263() + [
+        at(ev('Ring stair (up to the Reliquary)', page([], through=True), RING_STAIR), 36, 10)], pages_263(), TAG))
     g270 = spec_events(f270, 270)
     guide = gem_page(g270, 'Gym Guide')
     guide['commands'] = GUIDE + [c for c in guide['commands'] if 'rope' in str(c).lower() or 'plate' in str(c).lower()]

@@ -1341,6 +1341,12 @@ S("Ch9 - Sable, tag DOUBLE with Hammer Captain Brisk vs player + Kestrel (field 
     P("DRAPION", 43, "BATTLEARMOR", "SCOPELENS", "ADAMANT", "KNOCKOFF,CROSSPOISON,EARTHQUAKE,FELLSTINGER", "A",
       casual={"moves": "KNOCKOFF,CROSSPOISON,BULLDOZE,PROTECT"}),
 ])
+S("Ch9 - Sable's rearguard of one at the Reliquary's service lift (`:chase_sable`, field :CAVE after the roof-fall). "
+  "Can't be fled. Sniper + Scope Lens on the high-crit moves.",
+  "HOLLOW_SABLE", "Sable", 1, 43, "Keep it, then. It only plays one song.", [
+    P("DRAPION", 43, "SNIPER", "SCOPELENS", "ADAMANT", "NIGHTSLASH,CROSSPOISON,EARTHQUAKE,KNOCKOFF", "A",
+      casual={"ab": "BATTLEARMOR", "moves": "NIGHTSLASH,CROSSPOISON,BULLDOZE,PROTECT"}),
+])
 S("Ch9 - Hammer Captain Brisk, Sable's tag partner (field :COLOSSEUM). Bulldoze counts toward the cave-in and slows both foes.",
   "HOLLOW_ADMIN", "Brisk", 0, 43, "Until they listen! ...They're not listening.", [
     P("MIGHTYENA", 40, "MOXIE", "SITRUSBERRY", "JOLLY", "CRUNCH,FIREFANG,SUCKERPUNCH,SNARL", "A"),

@@ -203,11 +203,8 @@ events:
   - graphic: {sprite: NPC 25, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_variables[110] == 1\n  pbMessage(_INTL(\"Ash-Sweeper: Ever since Brann vented Tap Seven, ash falls ankle-deep every afternoon! We sweep the\
-        \ Ashmarch twice a shift now.\"))\nelse\n  pbMessage(_INTL(\"Ash-Sweeper: The legions' marching road — ash falls on it every day from the Cinderhorn and gets\
-        \ swept clean every night.\"))\nend\nif $game_variables[122] >= 1\n  pbMessage(_INTL(\"Ash-Sweeper: Conscript columns are already turning north at the fork\
-        \ toward the Cinderglass Barrens and Glasswake.\"))\nend"}
+    commands: ['Sweeper: Ash falls every day.', 'Sweeper: We sweep it every night. The Dominar says it''s discipline. I say it''s ash.']
+    story: ch9
 - type: event
   name: West Mile-Fort Sentry
   at: [31, 31]
@@ -215,7 +212,8 @@ events:
   - graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: down}
     trigger: action
     move: fixed
-    commands: ['Mile-Fort Sentry: West lies the Ironway — Nadir''s ore-rail pass down toward the Leach ford. East lies Cindervault''s Caldera Gate.']
+    commands: ['Legion Veteran: The passes are shut to Zenith.', 'Legion Veteran: You''ll be the last thing out of Ashkaar that isn''t a soldier. Walk fast.']
+    story: ch9
 - type: event
   name: Cinderhorn Scout
   at: [96, 51]
@@ -274,7 +272,7 @@ events:
   name: Ashmarch East Sign
   at: [110, 40]
   post: false
-  text: THE ASHMARCH — Ashkaar Legion Highway. → Cindervault Caldera Gate (243) · ← The Ironway (661) · ↘ The Cinderhorn (664) · ↗ Emberfall (668).
+  text: THE ASHMARCH — Ashkaar. ← the Ironway (to Elowen and Nadir) · → Cindervault. Sweep your boots at the mile-forts. The Legion will.
 - type: sign
   name: War Fork Sign
   at: [64, 33]
@@ -303,4 +301,170 @@ events:
   at: [14, 12]
   item: MAXPOTION
   hidden: true
+- type: event
+  name: Eight Years Late
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {wait: 16}
+    - {script: 'pfm_walk_to(:player, 90, 34)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {wait: 20}
+    - 'Legion Recruiter: Say true or say nothing. Do you want to fight for the Dominar?'
+    - {wait: 24}
+    - 'Forge Apprentice: ...I want to eat.'
+    - 'Legion Recruiter: That''s true. Sign here.'
+    - move:
+        who: Forge Apprentice
+        route: [turn_left]
+        wait: true
+    - {wait: 10}
+    - move:
+        who: Forge Apprentice
+        route: [turn_up]
+        wait: true
+    - {script: 'pfm_face(:player, "Larch (mile-fort)")'}
+    - {wait: 16}
+    - '\pf[LARCH,neutral,,Larch (mile-fort)]Larch: There you are.'
+    - {script: 'pfm_walk_to(:player, 83, 34)'}
+    - {script: 'pfm_face(:player, "Larch (mile-fort)")'}
+    - 'Larch: I''ve been sitting on this block for an hour being looked at by soldiers.'
+    - 'Larch: I''m told it''s an honour.'
+    - 'Larch: I''m not coming to Ironreach.'
+    - 'Larch: I''ve a report to finish. I started it in AF 292.'
+    - 'Larch: It''s eight years late, and every time I look at it there''s a new chapter.'
+    - 'Larch: Ebbmouth''s river. The Lowlight. Brann''s caldera.'
+    - 'Larch: It''s all the same chapter, really.'
+    - 'Larch: I just keep having to write it again with more people in it.'
+    - choices: ['Where are you going?', 'Is it about the Lattice?', '...']
+      branches:
+      - ['\pf[LARCH,deadpan,,Larch (mile-fort)]Larch: Somewhere with a transmitter and a Warden who doesn''t do what she''s told.', 'Larch: I''ll write.']
+      - ['\pf[LARCH,sad,,Larch (mile-fort)]Larch: It''s about the person who built it.', 'Larch: Which is worse, because I can''t blame her.']
+      - ['\pf[LARCH,deadpan,,Larch (mile-fort)]Larch: Yes, I''ll miss you too. Don''t make it a whole thing.']
+      cancel: 0
+    - '\pf[LARCH,neutral,,Larch (mile-fort)]Larch: Kaito Ren keeps the gym at Ironreach.'
+    - 'Larch: He was Wardguard. He doesn''t talk. You''ll get on.'
+    - 'Larch: And the Sovereign''s called a Conclave there.'
+    - 'Larch: Every Warden in the realm in one hole in the ground, and a Hammer loose that''s already broken one Plate.'
+    - '\pf[LARCH,angry,,Larch (mile-fort)]Larch: So if anything in Ironreach starts to hum, or glow, or go quiet in the wrong way, you will walk AWAY from it.'
+    - 'Larch: This is Lecture Eleven. I''m delivering it in advance to save postage.'
+    - move:
+        who: Larch (mile-fort)
+        route: [turn_down]
+        wait: true
+    - {wait: 10}
+    - {script: 'pfm_item(:KELPTEABAG, 1, "Kelp Tea Bag (\"Six.\")")'}
+    - '\pf[LARCH,sad,,Larch (mile-fort)]Larch: Look after Juno.'
+    - 'Larch: She''s going to need somebody who doesn''t need anything back.'
+    - move:
+        who: Larch (mile-fort)
+        route:
+        - through_on
+        - {speed: 3}
+        - down
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: false
+    - {wait: 40}
+    - {script: 'pfm_face(:player, "Larch (mile-fort)")'}
+    - {waitmove: true}
+    - {wait: 20}
+    - var: [CH9_STEP, 1]
+    - {script: "$PokemonGlobal.pf_quests.delete(:ch6_eighteen_roads) rescue nil\nif !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"Earn the eighth badge in Ironreach,\
+        \ down the Long Drop into Nadir.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"Earn the eighth badge in Ironreach, down the Long Drop into Nadir.\"\
+        \n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — Earn the eighth badge in Ironreach, down the Long Drop into Nadir.\"\
+        ))\nend"}
+    - selfswitch: [A, true]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 9]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH9_STEP, 1]
+    through: true
+  at: [2, 2]
+  story: ch9
+- type: event
+  name: Larch (mile-fort)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: LARCH, dir: right}
+    cond:
+      var: [STORY_CHAPTER, 9]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH9_STEP, 1]
+    through: true
+  at: [82, 32]
+  story: ch9
+- type: event
+  name: Legion Recruiter
+  pages:
+  - commands: ['Legion Recruiter: Say true or say nothing. Do you want to fight for the Dominar?']
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_ASHKAAR_OFFICER, dir: down}
+  at: [90, 31]
+  story: ch9
+- type: event
+  name: Forge Apprentice
+  pages:
+  - commands: ['Forge Apprentice: ...I want to eat.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 09, dir: up}
+  at: [90, 32]
+  story: ch9
+- type: event
+  name: Recruit (queue) 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_ASHKAAR_SOLDIER_F, dir: left}
+  at: [91, 32]
+  story: ch9
+- type: event
+  name: Recruit (queue) 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: left}
+  at: [92, 32]
+  story: ch9
 raw: data/raw/660.npy

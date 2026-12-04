@@ -73,14 +73,8 @@ events:
   - graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_variables[130] >= 2\n  pbMessage(_INTL(\"Directorate Officer: You're already cleared on the list, Null. Take the shaft road on down to Ironreach.\"\
-        ))\nelse\n  pbMessage(_INTL(\"Directorate Officer: Mandate checkpoint. Nadir lifts are Lattice assets. Hand on the plate.\"))\n  pbSEPlay(\"Mining reveal\"\
-        , 80, 120) rescue nil\n  pbMessage(_INTL(\"(You press your palm to the brass scanner plate. It chimes once... and prints: NULL.)\"))\n  pbMessage(_INTL(\"\
-        Directorate Officer: ...You're the null. You're on everybody's list. 'Do not detain.' I'd love to know why.\"))\n  pbMessage(_INTL(\"Directorate Officer:\
-        \ (lowering her voice to her partner, not quietly enough) That's the one who walked in the Lowlight.\"))\n  pbMessage(_INTL(\"(The brass barrier rattles open!\
-        \ Scratched into the shaft-wall beside the hoist are hundreds of tiny tally marks: 'COUNT THEM. IT HELPS.')\"))\n  $game_variables[130] = 2 if $game_variables[130]\
-        \ < 2\nend"}
+    commands: ['Directorate Officer: "Do not detain." I''d love to know why.']
+    story: ch9
 - type: event
   name: Directorate Checkpoint Officer E
   at: [34, 18]
@@ -88,77 +82,53 @@ events:
   - graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: left}
     trigger: action
     move: fixed
-    commands: ['Directorate Officer: Keep moving, traveller. The winding-cage hauls ore up two hours and drops miners down one.']
-- type: event
-  name: The Cage Checkpoint Trigger 1
+    commands: ['Directorate Officer: "Do not detain." I''d love to know why.']
+    story: ch9
+- name: The Cage Checkpoint Trigger 1
   at: [30, 19]
+  type: event
   pages:
-  - trigger: touch
+  - commands: []
+    trigger: action
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[130] == 1\nif $game_variables[130] >= 2\n  pbMessage(_INTL(\"Directorate Officer: You're already cleared on the list, Null. Take\
-        \ the shaft road on down to Ironreach.\"))\nelse\n  pbMessage(_INTL(\"Directorate Officer: Mandate checkpoint. Nadir lifts are Lattice assets. Hand on the\
-        \ plate.\"))\n  pbSEPlay(\"Mining reveal\", 80, 120) rescue nil\n  pbMessage(_INTL(\"(You press your palm to the brass scanner plate. It chimes once... and\
-        \ prints: NULL.)\"))\n  pbMessage(_INTL(\"Directorate Officer: ...You're the null. You're on everybody's list. 'Do not detain.' I'd love to know why.\"))\n\
-        \  pbMessage(_INTL(\"Directorate Officer: (lowering her voice to her partner, not quietly enough) That's the one who walked in the Lowlight.\"))\n  pbMessage(_INTL(\"\
-        (The brass barrier rattles open! Scratched into the shaft-wall beside the hoist are hundreds of tiny tally marks: 'COUNT THEM. IT HELPS.')\"))\n  $game_variables[130]\
-        \ = 2 if $game_variables[130] < 2\nend\nend"}
-- type: event
-  name: The Cage Checkpoint Trigger 2
+    story: ch9
+- name: The Cage Checkpoint Trigger 2
   at: [31, 19]
+  type: event
   pages:
-  - trigger: touch
+  - commands: []
+    trigger: action
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[130] == 1\nif $game_variables[130] >= 2\n  pbMessage(_INTL(\"Directorate Officer: You're already cleared on the list, Null. Take\
-        \ the shaft road on down to Ironreach.\"))\nelse\n  pbMessage(_INTL(\"Directorate Officer: Mandate checkpoint. Nadir lifts are Lattice assets. Hand on the\
-        \ plate.\"))\n  pbSEPlay(\"Mining reveal\", 80, 120) rescue nil\n  pbMessage(_INTL(\"(You press your palm to the brass scanner plate. It chimes once... and\
-        \ prints: NULL.)\"))\n  pbMessage(_INTL(\"Directorate Officer: ...You're the null. You're on everybody's list. 'Do not detain.' I'd love to know why.\"))\n\
-        \  pbMessage(_INTL(\"Directorate Officer: (lowering her voice to her partner, not quietly enough) That's the one who walked in the Lowlight.\"))\n  pbMessage(_INTL(\"\
-        (The brass barrier rattles open! Scratched into the shaft-wall beside the hoist are hundreds of tiny tally marks: 'COUNT THEM. IT HELPS.')\"))\n  $game_variables[130]\
-        \ = 2 if $game_variables[130] < 2\nend\nend"}
-- type: event
-  name: The Cage Checkpoint Trigger 3
+    story: ch9
+- name: The Cage Checkpoint Trigger 3
   at: [32, 19]
+  type: event
   pages:
-  - trigger: touch
+  - commands: []
+    trigger: action
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[130] == 1\nif $game_variables[130] >= 2\n  pbMessage(_INTL(\"Directorate Officer: You're already cleared on the list, Null. Take\
-        \ the shaft road on down to Ironreach.\"))\nelse\n  pbMessage(_INTL(\"Directorate Officer: Mandate checkpoint. Nadir lifts are Lattice assets. Hand on the\
-        \ plate.\"))\n  pbSEPlay(\"Mining reveal\", 80, 120) rescue nil\n  pbMessage(_INTL(\"(You press your palm to the brass scanner plate. It chimes once... and\
-        \ prints: NULL.)\"))\n  pbMessage(_INTL(\"Directorate Officer: ...You're the null. You're on everybody's list. 'Do not detain.' I'd love to know why.\"))\n\
-        \  pbMessage(_INTL(\"Directorate Officer: (lowering her voice to her partner, not quietly enough) That's the one who walked in the Lowlight.\"))\n  pbMessage(_INTL(\"\
-        (The brass barrier rattles open! Scratched into the shaft-wall beside the hoist are hundreds of tiny tally marks: 'COUNT THEM. IT HELPS.')\"))\n  $game_variables[130]\
-        \ = 2 if $game_variables[130] < 2\nend\nend"}
-- type: event
-  name: The Cage Checkpoint Trigger 4
+    story: ch9
+- name: The Cage Checkpoint Trigger 4
   at: [33, 19]
+  type: event
   pages:
-  - trigger: touch
+  - commands: []
+    trigger: action
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[130] == 1\nif $game_variables[130] >= 2\n  pbMessage(_INTL(\"Directorate Officer: You're already cleared on the list, Null. Take\
-        \ the shaft road on down to Ironreach.\"))\nelse\n  pbMessage(_INTL(\"Directorate Officer: Mandate checkpoint. Nadir lifts are Lattice assets. Hand on the\
-        \ plate.\"))\n  pbSEPlay(\"Mining reveal\", 80, 120) rescue nil\n  pbMessage(_INTL(\"(You press your palm to the brass scanner plate. It chimes once... and\
-        \ prints: NULL.)\"))\n  pbMessage(_INTL(\"Directorate Officer: ...You're the null. You're on everybody's list. 'Do not detain.' I'd love to know why.\"))\n\
-        \  pbMessage(_INTL(\"Directorate Officer: (lowering her voice to her partner, not quietly enough) That's the one who walked in the Lowlight.\"))\n  pbMessage(_INTL(\"\
-        (The brass barrier rattles open! Scratched into the shaft-wall beside the hoist are hundreds of tiny tally marks: 'COUNT THEM. IT HELPS.')\"))\n  $game_variables[130]\
-        \ = 2 if $game_variables[130] < 2\nend\nend"}
-- type: event
-  name: The Cage Checkpoint Trigger 5
+    story: ch9
+- name: The Cage Checkpoint Trigger 5
   at: [34, 19]
+  type: event
   pages:
-  - trigger: touch
+  - commands: []
+    trigger: action
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[130] == 1\nif $game_variables[130] >= 2\n  pbMessage(_INTL(\"Directorate Officer: You're already cleared on the list, Null. Take\
-        \ the shaft road on down to Ironreach.\"))\nelse\n  pbMessage(_INTL(\"Directorate Officer: Mandate checkpoint. Nadir lifts are Lattice assets. Hand on the\
-        \ plate.\"))\n  pbSEPlay(\"Mining reveal\", 80, 120) rescue nil\n  pbMessage(_INTL(\"(You press your palm to the brass scanner plate. It chimes once... and\
-        \ prints: NULL.)\"))\n  pbMessage(_INTL(\"Directorate Officer: ...You're the null. You're on everybody's list. 'Do not detain.' I'd love to know why.\"))\n\
-        \  pbMessage(_INTL(\"Directorate Officer: (lowering her voice to her partner, not quietly enough) That's the one who walked in the Lowlight.\"))\n  pbMessage(_INTL(\"\
-        (The brass barrier rattles open! Scratched into the shaft-wall beside the hoist are hundreds of tiny tally marks: 'COUNT THEM. IT HELPS.')\"))\n  $game_variables[130]\
-        \ = 2 if $game_variables[130] < 2\nend\nend"}
+    story: ch9
 - type: event
   name: Iron-Handprint Side Adit Secret
   at: [10, 57]
@@ -186,11 +156,15 @@ events:
     trigger: action
     move: fixed
     commands: ['Brakeman: Why''s it one hour down and two hours up? Gravity''s free on the way down and the Lattice taxes the steam on the way back up!']
-- type: sign
-  name: Cage Wall Tally
+- name: Cage Wall Tally
   at: [29, 21]
-  post: false
-  text: 'Scratched into the dark iron shaft wall are hundreds of neat vertical tally marks. Beneath them: "COUNT THEM. IT HELPS."'
+  type: event
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+    story: ch9
 - type: sign
   name: Long Drop Road Sign
   at: [35, 8]
@@ -244,4 +218,111 @@ events:
   at: [32, 114]
   item: NUGGET
   hidden: true
+- type: event
+  name: The Cage
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {wait: 12}
+    - {script: 'pfm_walk_to(:player, 32, 17)'}
+    - move:
+        who: player
+        route: [turn_down]
+        wait: true
+    - move:
+        who: Directorate Checkpoint Officer W
+        route: [turn_right]
+        wait: true
+    - move:
+        who: Directorate Checkpoint Officer E
+        route: [turn_left]
+        wait: true
+    - {wait: 10}
+    - 'Directorate Officer: Mandate checkpoint. Nadir lifts are Lattice assets.'
+    - 'Directorate Officer: Hand on the plate.'
+    - move:
+        who: player
+        route: [down]
+        wait: true
+    - {wait: 16}
+    - {script: 'pbSEPlay("Mining reveal", 80, 120)'}
+    - {wait: 50}
+    - {script: 'pbSEPlay("GUI sel buzzer", 60, 70)'}
+    - {wait: 20}
+    - 'NULL'
+    - {wait: 20}
+    - 'Directorate Officer: ...You''re the null. You''re on everybody''s list.'
+    - 'Directorate Officer: "Do not detain." I''d love to know why.'
+    - move:
+        who: Directorate Checkpoint Officer W
+        route: [turn_right]
+        wait: true
+    - move:
+        who: Directorate Checkpoint Officer E
+        route: [turn_left]
+        wait: true
+    - {wait: 8}
+    - 'Directorate Officer: That''s the one who walked in the Lowlight.'
+    - move:
+        who: Directorate Checkpoint Officer W
+        route: [left, turn_right]
+        wait: false
+    - move:
+        who: Directorate Checkpoint Officer E
+        route: [right, turn_left]
+        wait: true
+    - {script: 'pbSEPlay("Door slide", 80, 70)'}
+    - {wait: 10}
+    - {script: 'pfm_walk_to(:player, 25, 17)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {wait: 8}
+    - move:
+        who: player
+        route:
+        - through_on
+        - up
+        - {opacity: 0}
+        - through_off
+        wait: true
+    - {script: 'pbSEPlay("Door slide", 90, 55)'}
+    - {wait: 24}
+    - {script: 'pbSEPlay("Elevator end", 70, 50)
+
+        pfm_shake(2, 18, 30)'}
+    - {script: 'pfm_tone(60, 10, -50, 20, 40)'}
+    - {wait: 50}
+    - {script: 'pfm_shake(1, 16, 40)'}
+    - {script: 'pfm_tone(70, -60, -70, 50, 40)'}
+    - {wait: 50}
+    - {script: 'pfm_tone(-190, -190, -170, 0, 40)'}
+    - {wait: 40}
+    - {script: '6.times { pbSEPlay("Anim/Earth4", 40, 120); pbWait(0.35) }'}
+    - COUNT THEM. IT HELPS.
+    - {wait: 60}
+    - var: [CH9_STEP, 2]
+    - move:
+        who: player
+        route:
+        - {opacity: 255}
+        wait: true
+    - transfer: {map: 260, x: 20, y: 7, dir: down}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 9]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH9_STEP, 2]
+    through: true
+  at: [2, 2]
+  story: ch9
 raw: data/raw/672.npy

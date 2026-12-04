@@ -31181,6 +31181,39 @@ Pokemon = DRAPION,39
     EV = 0
 # Ch9 - Hammer Captain Brisk, Sable's tag partner (field :COLOSSEUM). Bulldoze counts toward the cave-in and slows both foes.
 #-------------------------------
+[HOLLOW_SABLE,Sable,1]
+Items = HYPERPOTION,HYPERPOTION
+LoseText = Keep it, then. It only plays one song.
+Pokemon = DRAPION,43
+    Moves = NIGHTSLASH,CROSSPOISON,EARTHQUAKE,KNOCKOFF
+    Ability = SNIPER
+    Item = SCOPELENS
+    Nature = ADAMANT
+    IV = 24
+#-------------------------------
+[HOLLOW_SABLE,Sable,101]
+Items = FULLRESTORE,FULLRESTORE
+LoseText = Keep it, then. It only plays one song.
+Pokemon = DRAPION,43
+    Moves = NIGHTSLASH,CROSSPOISON,EARTHQUAKE,KNOCKOFF
+    Ability = SNIPER
+    Item = SCOPELENS
+    Nature = ADAMANT
+    IV = 31
+    EV = 4,252,0,252,0,0
+#-------------------------------
+[HOLLOW_SABLE,Sable,201]
+Items = HYPERPOTION
+LoseText = Keep it, then. It only plays one song.
+Pokemon = DRAPION,39
+    Moves = NIGHTSLASH,CROSSPOISON,BULLDOZE,PROTECT
+    Ability = BATTLEARMOR
+    Item = SCOPELENS
+    Nature = ADAMANT
+    IV = 12
+    EV = 0
+# Ch9 - Hammer Captain Brisk, Sable's tag partner (field :COLOSSEUM). Bulldoze counts toward the cave-in and slows both foes.
+#-------------------------------
 [HOLLOW_ADMIN,Brisk]
 Items = HYPERPOTION,HYPERPOTION
 LoseText = Until they listen! ...They're not listening.

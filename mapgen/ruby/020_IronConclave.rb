@@ -49,6 +49,29 @@ module PrismfallConclave
   end
 end
 
+module PrismfallConclave
+  module_function
+
+  # story/27 264 "Get Back": the Mourner (Shiftry, Cacturne, Gourgeist, Trevenant multi-bar), field :COLOSSEUM; a loss
+  # whites out to the checkpoint Corvin's heal set at the top of the stair
+  def mourner
+    setBattleRule("field", :COLOSSEUM) if defined?(FieldEffects)
+    return Prismfall::Bosses.trainer_battle(:HOLLOW_MOURNER, "Mourner", 0, boss: :MOURNER_TREVENANT, species: :TREVENANT) ? true : false
+  end
+
+  # story/27 264 `:chase_sable`: HOLLOW_SABLE version 1, her Drapion in the lift's doorway, field :CAVE
+  def sable_chase
+    if !trainer?(:HOLLOW_SABLE, "Sable", 1)
+      pbMessage(_INTL("(The chase plays here once Sable's version 1 is in PBS.)"))
+      return true
+    end
+    setBattleRule("field", :CAVE) if defined?(FieldEffects)
+    return TrainerBattle.start([:HOLLOW_SABLE, "Sable", 1, "Keep it, then. It only plays one song."]) ? true : false
+  end
+end
+
+def pfm_ch9_mourner;       return PrismfallConclave.mourner;       end
+def pfm_ch9_sable_chase;   return PrismfallConclave.sable_chase;   end
 def pfm_ch9_tag;           return PrismfallConclave.tag;           end
 def pfm_ch9_open(r);       return PrismfallConclave.open_round(r); end
 

@@ -1847,7 +1847,9 @@ events:
     - 'Nyx: Yours just went up.'
     - *id002
     - var: [CH9_STEP, 11]
-    - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Go to Verdance, as the Sovereign asked. Up the Root Road.")'}
+    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"Go to Verdance, as the Sovereign asked. Up the Root Road.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text]\
+        \ = \"Go to Verdance, as the Sovereign asked. Up the Root Road.\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — Go\
+        \ to Verdance, as the Sovereign asked. Up the Root Road.\"))\nend"}
     trigger: autorun
     move: fixed
     cond:
@@ -3035,4 +3037,21 @@ events:
     move: fixed
     through: true
   at: [21, 0]
+  story: ch9
+- type: event
+  name: Ring stair (up to the Reliquary)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {script: 'pbSEPlay("Door exit", 80, 100)'}
+    - transfer: {map: 264, x: 15, y: 21, dir: up}
+    trigger: touch
+    move: fixed
+    graphic: {sprite: '', dir: down, tile: 20198}
+    cond:
+      var: [CH9_STEP, 7]
+  at: [36, 10]
   story: ch9
