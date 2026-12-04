@@ -1,0 +1,551 @@
+#===============================================================================
+# ACT I in ONE walk, New Game -> STORY_CHAPTER 6, in the real engine (dev tool; Reuben's NOTHING FAKED rule).
+#   Game.start_new (the Dovetail, 109) -> Ch0 the last ferry -> Ch1 Ferrow's Landing / the Orchard / the Hales' farm
+#   -> Ch2 Saltmere (J1, Gym 1, the Pageant) -> Ch3 Briarwick (Thistle, Gym 2, the Matriarch, the Gale Post)
+#   -> Ch4 the Hoar Road / Ebbmouth (K2 .. Larch, Gym 3) -> the towpath seam 160 -> 580 -> Ch5 Lumen (Dex, the
+#   blackout, Gym 4, the Gala, the raid, the Shatter, the testimony, Larch at 3 a.m.) -> Interlude I -> V102 = 6.
+# Zero hand-set variables / switches and zero teleports: the plan never writes $game_variables, $game_switches,
+# self switches or player_new_*; it only presses USE, picks menu choices, and walks (move_generic one tile at a
+# time) through exits that exist on the map (Transfer Player events on their live page, connected map edges).
+# The router plans each leg on the live map: Game_Map#passable? for the player, events with a sprite are walls.
+# Battles are AUTO-WON by the harness (Battle#pbCommandPhase sets the decision: the fights are proven by the battle
+# harness, not here). Name entry is answered "Wren" / no nickname. Choices: by label rules (W_PICKS), else option 0.
+# Every change of V101 / V102 / V124 / V125 and S101-S115 is logged as
+#   RESULT step Vnnn a -> b on map M (event id "name")        and every map change as  RESULT map A (x,y) -> B (x,y)
+# Checkpoints: the walk saves (Game.save, as a player would) at each chapter start into /tmp/act1/saves/chN.rxdata.
+# ACT1_FROM=chN resumes from such a save to re-test a later stretch (iteration only: the report's run has no FROM).
+# ACT1_SHOTS=1: sparse PNG frames of Ch5's key beats into Captures/ch05_<beat> (every ACT1_EVERY-th, default 30).
+#   python3 -I mapgen/export_tilesets_rxdata.py
+#   cp maps_out/Data/Map*.rxdata maps_out/Data/system_prismfall.txt maps_out/Data/mapinfos_prismfall.txt "$RUN/game/Data/"
+#   RUN_TIMEOUT=7000 bash tools/harness/visual/intro/run_intro.sh --capture $PWD/tools/harness/visual/ch0_5/010_Act1Walk.rb --plan act1walk
+#===============================================================================
+if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
+  module Act1
+    @battles = []; @choices = []; @text = ""; @press = nil; @maps = []
+    class << self; attr_accessor :battles, :choices, :text, :press, :maps; end
+    SAVES = "/tmp/act1/saves"
+    STEP_VARS = [101, 102, 124, 125]
+    FLAGS = (101..115).to_a
+    # choice rules: the first rule whose pattern matches one of the commands picks that command
+    PICKS = [/\AStandard/, /\ANo\b.*nickname|\ANo\z/]
+  end
+
+  # the manifest / nickname / text entries would wait for typing
+  def pbTrainerName(*_args)
+    $player.name = "Wren"
+    DemoRun.log("name entry: Wren")
+    return true
+  end
+  def pbEnterPlayerName(*_args); return "Wren"; end
+  def pbEnterPokemonName(*_args); return ""; end
+
+  alias act1_pbMessageDisplay pbMessageDisplay unless defined?(act1_pbMessageDisplay)
+  def pbMessageDisplay(msgwindow, message, *args, &block)
+    Act1.text = message.to_s
+    return act1_pbMessageDisplay(msgwindow, message, *args, &block)
+  end
+
+  alias act1_pbShowCommands pbShowCommands unless defined?(act1_pbShowCommands)
+  def pbShowCommands(msgwindow, commands = nil, cmdIfCancel = 0, defaultCmd = 0)
+    if DemoRun.auto && commands && commands.length > 1
+      pick = 0
+      if Act1.text =~ /nickname/i && (i = commands.index { |c| c.to_s =~ /\ANo/ })
+        pick = i
+      elsif (i = commands.index { |c| c.to_s =~ Act1::PICKS[0] })
+        pick = i
+      end
+      Act1.choices << [commands[pick], $game_map&.map_id]
+      DemoRun.log("choice #{pick}: #{commands[pick].inspect} of #{commands.map(&:to_s).inspect} (map #{$game_map&.map_id})")
+      12.times { Graphics.update }
+      return pick
+    end
+    return act1_pbShowCommands(msgwindow, commands, cmdIfCancel, defaultCmd)
+  end
+  public :pbShowCommands
+
+  class << DemoRun
+    alias act1_log0 log unless method_defined?(:act1_log0)
+    def log(msg); act1_log0((@rec && msg.to_s.start_with?("RESULT")) ? "#{msg} shot=#{@shots}" : msg); end
+
+    W_DIRS = { 2 => [0, 1], 4 => [-1, 0], 6 => [1, 0], 8 => [0, -1] }
+
+    def w_frame
+      Graphics.update; Input.update
+      $scene.update
+    end
+
+    def w_run(limit, min = 20)
+      f = 0
+      loop do
+        w_frame
+        f += 1
+        break if f > limit
+        break if f > min && yield
+      end
+      return f
+    end
+
+    def w_busy?
+      return $game_system.map_interpreter.running? || $game_temp.player_transferring || $game_player.moving? ||
+             $game_player.move_route_forcing || $game_temp.message_window_showing || $game_temp.in_battle ||
+             $game_player.jumping? || $game_map.events.values.any?(&:starting)
+    end
+
+    def w_state
+      return "map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y} ACT=#{$game_variables[101]} " \
+             "CH=#{$game_variables[102]} CH4=#{$game_variables[124]} CH5=#{$game_variables[125]} " \
+             "S101-115=#{Act1::FLAGS.map { |s| $game_switches[s] ? 1 : 0 }.join} badges=#{$player.badge_count rescue '?'}"
+    end
+
+    def w_fail(msg)
+      log("FAIL #{msg} | #{w_state} | t=#{(System.uptime - @t0).round rescue '?'}")
+      it = $game_system.map_interpreter
+      log("  interpreter: ev=#{it.instance_variable_get(:@event_id)} idx=#{it.instance_variable_get(:@index)} " \
+          "msg=#{$game_temp.message_window_showing} last_text=#{Act1.text[0, 80].inspect}") rescue nil
+      self.auto = false
+      stop
+      log("done")
+      exit
+    end
+
+    def w_ev(name)
+      return $game_map.events.values.find { |e| e.name == name }
+    end
+
+    def w_selfsw(name, ch = "A")
+      ev = w_ev(name)
+      return nil if !ev
+      return $game_self_switches[[$game_map.map_id, ev.id, ch]]
+    end
+
+    # events the player cannot walk through: a sprite, not Through (Game_Character#passable? for the player)
+    def w_solid
+      s = {}
+      $game_map.events.each_value do |e|
+        next if e.through || e.character_name.to_s == ""
+        s[[e.x, e.y]] = true
+      end
+      return s
+    end
+
+    # one move from (x, y) in d: the tile it lands on (a ledge jumps two), or nil
+    def w_next(x, y, d, solid)
+      dx, dy = W_DIRS[d]
+      nx = x + dx; ny = y + dy
+      return nil if !$game_map.valid?(nx, ny)
+      return nil if !$game_map.passable?(x, y, d, $game_player) || !$game_map.passable?(nx, ny, 10 - d, $game_player)
+      return nil if solid[[nx, ny]]
+      if $game_map.terrain_tag(nx, ny).ledge
+        lx = nx + dx; ly = ny + dy
+        return nil if !$game_map.valid?(lx, ly) || solid[[lx, ly]] || !$game_map.passable?(lx, ly, 10 - d, $game_player)
+        return [lx, ly]
+      end
+      return [nx, ny]
+    end
+
+    # breadth-first from the player to any goal tile -> [dirs, goal] or nil
+    def w_plan(goals)
+      st = [$game_player.x, $game_player.y]
+      return [[], st] if goals.key?(st)
+      solid = w_solid
+      prev = { st => nil }
+      q = [st]; i = 0
+      while i < q.length
+        c = q[i]; i += 1
+        W_DIRS.each_key do |d|
+          n = w_next(c[0], c[1], d, solid)
+          next if !n || prev.key?(n)
+          prev[n] = [c, d]
+          if goals.key?(n)
+            dirs = []; k = n
+            while prev[k]; dirs.unshift(prev[k][1]); k = prev[k][0]; end
+            return [dirs, n]
+          end
+          q << n
+        end
+      end
+      return nil
+    end
+
+    # walk to a goal tile, then do its action. goals: {[x, y] => [kind, dir]}, kind :here / :use (face, USE) /
+    # :touch (move into it) / :edge (move off the map). Returns true once the action has run (or, with want_map, once
+    # the map is want_map). Fails the run when no way is found for 300 tries.
+    def w_drive(label, limit = 30000, want_map: nil, &goals_fn)
+      f = 0; nopath = 0; acted = nil; seen = false; map0 = $game_map.map_id; tries = 0
+      dirs = nil; goal = nil
+      loop do
+        w_frame
+        f += 1
+        w_fail("#{label}: no result after #{limit} frames") if f > limit
+        if w_busy?
+          seen = true if acted
+          dirs = nil
+          next
+        end
+        return true if want_map && $game_map.map_id == want_map
+        if acted
+          if want_map
+            next if f - acted < 30
+          else
+            return true if seen || $game_map.map_id != map0
+            next if f - acted < 50
+          end
+          tries += 1
+          w_fail("#{label}: the action did nothing (#{tries} tries)") if tries > 4
+          acted = nil; dirs = nil
+        end
+        if !dirs
+          gs = goals_fn.call
+          w_fail("#{label}: no goal tile on map #{$game_map.map_id}") if gs.empty?
+          r = w_plan(gs)
+          if !r
+            nopath += 1
+            w_fail("#{label}: no way to #{gs.keys.first(6).inspect} from #{$game_player.x},#{$game_player.y}") if nopath > 300
+            next
+          end
+          dirs, goal = r[0], r[1]
+          @w_goal = gs[goal]
+        end
+        if dirs.empty?
+          kind, d = @w_goal
+          case kind
+          when :here
+            return true if !want_map
+            acted = f; seen = false; dirs = nil
+            next
+          when :use, :usehere
+            $game_player.turn_generic(d) if d && kind == :use
+            Act1.press = DemoRun.frame + 1
+          when :touch, :edge
+            $game_player.move_generic(d)
+          end
+          acted = f; seen = false; dirs = nil
+          next
+        end
+        d = dirs.shift
+        x0, y0 = $game_player.x, $game_player.y
+        $game_player.move_generic(d)
+        dirs = nil if $game_player.x == x0 && $game_player.y == y0 && !$game_player.moving? && !$game_player.jumping?
+      end
+    end
+
+    # tiles next to (x, y) that face it (a counter tile between counts), for :use / :touch
+    def w_around(x, y, kind)
+      g = {}
+      W_DIRS.each do |d, (dx, dy)|
+        g[[x - dx, y - dy]] = [kind, d]
+        if $game_map.valid?(x - dx, y - dy) && w_counter?(x - dx, y - dy)
+          g[[x - 2 * dx, y - 2 * dy]] = [kind, d]
+        end
+      end
+      return g
+    end
+
+    def w_counter?(x, y)
+      pas = $game_map.instance_variable_get(:@passages)
+      [2, 1, 0].any? { |z| (t = $game_map.data[x, y, z]) && t > 0 && (pas[t] & 0x80) != 0 } rescue false
+    end
+
+    def w_log_step(label, extra = "")
+      log("RESULT #{label}: #{w_state}#{extra.empty? ? '' : ' ' + extra} t=#{(System.uptime - @t0).round}")
+    end
+
+    # talk to / use an event by name (:use), walk into it (:touch), or stand on it (:here / :usehere = stand + USE)
+    def w_do(name, how = :use, limit = 30000)
+      ev = w_ev(name)
+      w_fail("#{name}: no such event on map #{$game_map.map_id}") if !ev
+      w_drive(name, limit) do
+        e = w_ev(name)
+        case how
+        when :here, :usehere then { [e.x, e.y] => [how, nil] }
+        else w_around(e.x, e.y, how)
+        end
+      end
+      w_settle
+      w_log_step(name)
+    end
+
+    # walk onto (x, y) (touch strips run on arrival)
+    def w_to(x, y, label = nil)
+      w_drive(label || "to #{x},#{y}") { { [x, y] => [:here, nil] } }
+      w_settle
+    end
+
+    def w_settle(limit = 6000)
+      w_run(limit, 10) { !w_busy? }
+    end
+
+    # the exits of this map that lead to map `to`, on their live pages
+    def w_exits(to)
+      g = {}
+      $game_map.events.each_value do |e|
+        next if !e.list || ![0, 1, 2].include?(e.trigger)
+        hit = e.list.any? do |c|
+          (c.code == 201 && c.parameters[0] == 0 && c.parameters[1] == to) ||
+            (c.code == 355 && c.parameters[0].to_s =~ /player_new_map_id\s*=\s*#{to}\b/)
+        end
+        next if !hit
+        if e.trigger == 0
+          g.merge!(w_around(e.x, e.y, :use)) { |_k, a, _b| a }
+          g[[e.x, e.y]] ||= [:usehere, nil] if e.through || e.character_name.to_s == ""
+        elsif e.through || e.character_name.to_s == ""
+          g[[e.x, e.y]] = [:here, nil]
+        else
+          g.merge!(w_around(e.x, e.y, :touch)) { |_k, a, _b| a }
+        end
+      end
+      if MapFactoryHelper.mapsConnected?($game_map.map_id, to)
+        w, h = $game_map.width, $game_map.height
+        edge = []
+        (0...w).each { |x| edge << [x, 0, 8] << [x, h - 1, 2] }
+        (0...h).each { |y| edge << [0, y, 4] << [w - 1, y, 6] }
+        edge.each do |x, y, d|
+          dx, dy = W_DIRS[d]
+          nm = $map_factory.getNewMap(x + dx, y + dy) rescue nil
+          next if !nm || nm[0].map_id != to
+          next if !$game_player.passable?(x, y, d)
+          g[[x, y]] = [:edge, d]
+        end
+      end
+      return g
+    end
+
+    # walk map to map along a chain of map ids, through real exits only
+    def w_go(*chain)
+      chain.each do |to|
+        next if $game_map.map_id == to
+        from = $game_map.map_id
+        w_drive("hop #{from} -> #{to}", 40000, want_map: to) do
+          g = w_exits(to)
+          w_fail("hop #{from} -> #{to}: no exit to #{to} on map #{$game_map.map_id} (live pages)") if g.empty?
+          g
+        end
+        w_settle
+        w_fail("hop #{from} -> #{to}: on map #{$game_map.map_id}") if $game_map.map_id != to
+      end
+    end
+
+    def w_wait(label, limit = 20000, &cond)
+      f = w_run(limit) { cond.call && !w_busy? }
+      w_log_step(label, "frames=#{f}")
+      w_fail("#{label}: never happened") if !cond.call
+    end
+
+    def w_want(label, &cond)
+      w_fail("#{label}: not so after the beat") if !cond.call
+    end
+
+    def w_save(tag)
+      Dir.mkdir("/tmp/act1") rescue nil
+      Dir.mkdir(Act1::SAVES) rescue nil
+      ok = Game.save("#{Act1::SAVES}/#{tag}.rxdata")
+      log("RESULT checkpoint #{tag}: saved=#{ok} #{w_state}")
+    end
+
+    def w_rec(name)
+      return if ENV["ACT1_SHOTS"] != "1"
+      record("ch05_#{name}")
+      log("RESULT recording ch05_#{name}")
+    end
+
+    def w_rec_off; @rec = nil; end
+
+    # ACT1_SHOTS=1 writes PNG, not BMP
+    alias act1_tick0 tick unless method_defined?(:act1_tick0)
+    def tick
+      return act1_tick0 if ENV["ACT1_SHOTS"] != "1" || DemoRun::SLOW
+      @frame += 1
+      update_idle
+      return if !@rec || @frame % @every != 0
+      Graphics.screenshot(format("%s/f%05d.png", @rec, @shots))
+      @shots += 1
+    end
+
+    def w_names
+      File.foreach("Data/system_prismfall.txt") do |l|
+        next if l.start_with?("#")
+        kind, id, name = l.chomp.split("\t", 3)
+        next if !name
+        list = (kind == "S") ? $data_system.switches : $data_system.variables
+        list[id.to_i] = name if list[id.to_i].to_s.empty?
+      end
+    rescue StandardError => e
+      log("names: #{e.message}")
+    end
+
+    #---------------------------------------------------------------------------
+    def run
+      self.started = true
+      File.write("#{DemoRun::ROOT}/demo.log", "") rescue Dir.mkdir(DemoRun::ROOT)
+      from = ENV["ACT1_FROM"].to_s
+      log("act1 walk boot ok; from=#{from.empty? ? 'NEW GAME' : from}")
+      Graphics.transition(0)
+      w_names                         # the installer's switch / variable names (System.rxdata in a shipped game)
+      if from.empty?
+        Game.start_new                # PrismfallMaps.apply_start_position: the Dovetail's deck
+      else
+        Game.load(SaveData.read_from_file("#{Act1::SAVES}/#{from}.rxdata"))
+      end
+      $scene.disposeSpritesets rescue nil
+      $scene.createSpritesets
+      $PokemonSystem.textspeed = 3
+      $PokemonSystem.battlescene = 1
+      Prismfall::AdvancedAnimations.auto_advance = true if defined?(Prismfall::AdvancedAnimations)
+      self.every = (ENV["ACT1_EVERY"] || "30").to_i
+      self.auto = true
+      @t0 = System.uptime
+      log("RESULT start: #{w_state}")
+      w_run(30) { false }
+      order = %w[ch0 ch1 ch2 ch3 ch4 ch5]
+      start = from.empty? ? 0 : order.index(from)
+      order[start..-1].each { |c| send("w_#{c}") }
+      log("RESULT ACT I DONE: #{w_state} battles=#{Act1.battles.length} choices=#{Act1.choices.length} " \
+          "maps=#{Act1.maps.length} secs=#{(System.uptime - @t0).round}")
+      w_run(60, 60) { true }
+      self.auto = false
+      stop
+      log("done")
+    end
+
+    #--- Ch0: the last ferry (109) ----------------------------------------------
+    def w_ch0
+      w_wait("ch0 prologue") { w_selfsw("Prologue intro") == true }
+      3.times do
+        break if $game_switches[101]
+        w_do("Rail watch 1", :here)
+        w_drive("off the rail") { { [$game_player.x, $game_player.y + 1] => [:here, nil] } } if !$game_switches[101]
+      end
+      w_want("PRO_FERRY_DONE") { $game_switches[101] }
+      w_go(100)
+    end
+
+    #--- Ch1: Ferrow's Landing, the Orchard, the Hales' farm ----------------------
+    def w_ch1
+      w_save("ch1")
+      w_settle
+      w_do("Customs gate 2", :here)
+      w_want("customs (S102)") { $game_switches[102] }
+      w_go(103)
+      w_settle
+      w_do("Starter table", :use)
+      w_want("the starter (S103)") { $game_switches[103] }
+      w_go(100)
+      w_wait("K1") { $game_switches[104] }
+      w_go(520, 521, 522)
+      w_settle
+      w_do("Bleed Veil 1", :here)
+      w_wait("the Orchard (S105)") { $game_switches[105] }
+      w_go(521, 523)
+      w_do("Bed", :use)
+      w_wait("ch1 close") { $game_variables[102] >= 2 }
+    end
+
+    #--- Ch2: Saltmere ------------------------------------------------------------
+    def w_ch2
+      w_save("ch2")
+      w_go(521, 520, 527, 528, 140)
+      w_settle
+      w_do("Juno J1", :use)
+      w_want("J1 (S109)") { $game_switches[109] }
+      w_go(147, 150, 154)
+      w_do("Curtain rope", :use)
+      w_do("Dorian", :use)
+      w_want("Gym 1 (S110)") { $game_switches[110] }
+      w_go(150, 147, 140, 145)
+      w_do("Pageant", :use)
+      w_want("the Pageant (S108)") { $game_switches[108] }
+      w_go(140)
+      w_do("Royal notice", :use)
+      w_wait("ch2 close") { $game_variables[102] >= 3 }
+    end
+
+    def w_ch3
+      w_save("ch3")
+      w_fail("ch3 not written yet")
+    end
+
+    def w_ch4
+      w_save("ch4")
+      w_fail("ch4 not written yet")
+    end
+
+    def w_ch5
+      w_save("ch5")
+      w_fail("ch5 not written yet")
+    end
+  end
+
+  # USE: once when the walker asks (Act1.press), and every 12th frame while a message, an event, a battle or a
+  # menu runs (never while the player walks free, so nothing is talked to by accident)
+  module Input
+    class << self
+      alias act1_trigger? trigger? unless method_defined?(:act1_trigger?)
+      def trigger?(button)
+        if button == Input::USE && DemoRun.auto
+          if Act1.press && DemoRun.frame >= Act1.press
+            Act1.press = nil
+            return true
+          end
+          busy = $game_temp && ($game_temp.message_window_showing || $game_temp.in_battle ||
+                                $game_system.map_interpreter.running? || $game_temp.in_menu)
+          return busy && DemoRun.frame % 12 == 0
+        end
+        return act1_trigger?(button)
+      end
+    end
+  end
+
+  # every step / flag change, every map change; a heartbeat every 1200 frames
+  module Graphics
+    @act1_tick = 0
+    @act1_seen = nil
+    @act1_map = nil
+    class << self
+      alias act1_update update unless method_defined?(:act1_update)
+      def update
+        act1_update
+        @act1_tick += 1
+        return if !$game_variables || !DemoRun.started || !$game_map
+        cur = Act1::STEP_VARS.map { |v| $game_variables[v] } + Act1::FLAGS.map { |s| $game_switches[s] ? 1 : 0 }
+        if @act1_seen && cur != @act1_seen
+          it = $game_system.map_interpreter
+          eid = it.instance_variable_get(:@event_id) rescue nil
+          en = ($game_map.events[eid].name rescue "?")
+          cur.each_with_index do |v, i|
+            next if v == @act1_seen[i]
+            id = i < Act1::STEP_VARS.length ? "V#{Act1::STEP_VARS[i]}" : "S#{Act1::FLAGS[i - Act1::STEP_VARS.length]}"
+            DemoRun.log("RESULT step #{id} #{@act1_seen[i]} -> #{v} on map #{$game_map.map_id} (event #{eid} #{en.inspect})")
+          end
+        end
+        @act1_seen = cur
+        m = [$game_map.map_id, $game_player.x, $game_player.y]
+        if @act1_map && m[0] != @act1_map[0]
+          DemoRun.log("RESULT map #{@act1_map[0]} (#{@act1_map[1]},#{@act1_map[2]}) -> #{m[0]} (#{m[1]},#{m[2]})")
+          Act1.maps << m[0]
+        end
+        @act1_map = m
+        return if @act1_tick % 1200 != 0
+        it = $game_system.map_interpreter
+        DemoRun.log("tick #{@act1_tick} map=#{m[0]} pos=#{m[1]},#{m[2]} run=#{it.running?} ev=#{it.instance_variable_get(:@event_id)} " \
+                    "idx=#{it.instance_variable_get(:@index)} msg=#{$game_temp.message_window_showing} battle=#{$game_temp.in_battle} " \
+                    "text=#{Act1.text[0, 50].inspect}") rescue nil
+      end
+    end
+  end
+
+  class Battle
+    alias act1_pbCommandPhase pbCommandPhase unless method_defined?(:act1_pbCommandPhase)
+    def pbCommandPhase
+      if DemoRun.auto
+        names = (@opponent || []).map { |t| "#{t.trainer_type}/#{t.name}/#{t.version rescue '?'}" }
+        names = ["wild #{(@battlers[1].pokemon.species rescue '?')}"] if names.empty?
+        DemoRun.log("RESULT battle (auto-won) vs #{names.join(' + ')} on map #{$game_map&.map_id}")
+        Act1.battles << names
+        20.times { @scene.pbUpdate rescue Graphics.update }
+        @decision = 1
+        return
+      end
+      act1_pbCommandPhase
+    end
+  end
+end
