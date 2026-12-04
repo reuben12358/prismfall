@@ -194,6 +194,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch8story")
     def c8_chain_load(name)
       path = "#{CHAIN_DIR}/#{name}.rxdata"
       return false if ENV["CH8_CHAIN"] == "0" || !File.exist?(path)
+      SaveData.mark_values_as_unloaded                 # Game.start_new marked them loaded: load_all_values would skip them
       Game.load(SaveData.read_from_file(path))
       c8_names
       $scene.disposeSpritesets rescue nil

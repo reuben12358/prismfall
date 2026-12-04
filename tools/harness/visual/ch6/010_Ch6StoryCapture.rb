@@ -178,6 +178,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch6story")
 
     def c6_chain_load(path)
       return false if ENV["CH6_CHAIN"] == "0" || !File.exist?(path)
+      SaveData.mark_values_as_unloaded                 # Game.start_new marked them loaded: load_all_values would skip them
       Game.load(SaveData.read_from_file(path))
       c6_names
       $scene.disposeSpritesets rescue nil
