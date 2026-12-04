@@ -21,7 +21,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
     @choices = (ENV["CH10_CHOICES"] || "0,0,2").split(",").map(&:to_i)
     @battles = []
     @gym = false
-    class << self; attr_accessor :choices, :battles, :gym; end
+    @hold = false
+    class << self; attr_accessor :choices, :battles, :gym, :hold; end
     # the solver's waterings (mapgen/puzzles/heartgarden.py): spigot event names, in order
     WATER = {
       290 => ["Spigot P0"],
@@ -66,6 +67,13 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
 
     C10_DIRS = { 2 => [0, 1], 4 => [-1, 0], 6 => [1, 0], 8 => [0, -1] }
 
+    # the PLAYER's passability (Game_Map#playerPassable?: bridge-tagged tiles over the canals don't count unless you
+    # are on a bridge), not the generic event one, which let the route walk into a canal bed in 291
+    def c10_can_step?(x, y, d)
+      return $game_player.can_move_from_coordinate?(x, y, d) if $game_player.respond_to?(:can_move_from_coordinate?)
+      return $game_player.passable?(x, y, d)
+    end
+
     def c10_route(tx, ty)
       blocked = {}
       $game_map.events.each_value do |e|
@@ -81,7 +89,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
         c = q.shift
         C10_DIRS.each do |d, (dx, dy)|
           n = [c[0] + dx, c[1] + dy]
-          next if first.key?(n) || blocked[n] || !$game_player.passable?(c[0], c[1], d)
+          next if first.key?(n) || blocked[n] || !c10_can_step?(c[0], c[1], d)
           first[n] = first[c] || d
           return first[n] if near.call(n)
           q << n
@@ -118,6 +126,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
           dir = (dx > 0) ? 6 : (dx < 0) ? 4 : (dy > 0) ? 2 : 8
           acting = true
           if how == :touch then $game_player.move_generic(dir) else $game_player.turn_generic(dir) end
+          return [true, f] if how == :face
           next
         end
         $game_player.move_generic(d)
@@ -176,7 +185,15 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
       Ch10Cap::WATER[mid].each do |name|
         e = c10_ev(name)
         c10_fail("#{mid}: no spigot #{name}") if !e
-        ok, f = c10_walk(e.x, e.y, :use)
+        # ONE use per spigot: walk up and face it with the periodic USE press held back (it would water again while
+        # the player still faces the spigot), press once, let the prompt and its message play out
+        Ch10Cap.hold = true
+        ok, f = c10_walk(e.x, e.y, :face)
+        if ok
+          $game_player.instance_variable_set(:@c10_use, true)
+          c10_run(1200, 10) { c10_idle? }
+        end
+        Ch10Cap.hold = false
         log("RESULT #{mid} #{name}: ok=#{ok} V345=#{$game_variables[345]} S345-348=#{(345..348).map { |s| $game_switches[s] ? 1 : 0 }.join}")
       end
       ok, f = c10_walk(exit_xy[0], exit_xy[1], :touch)
@@ -324,6 +341,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
             @c10_used = DemoRun.frame
             return true
           end
+          return false if Ch10Cap.hold && !$game_temp.message_window_showing
           return false if DemoRun.frame % 45 != 0 || @c10_used == DemoRun.frame
           @c10_used = DemoRun.frame
           return true
