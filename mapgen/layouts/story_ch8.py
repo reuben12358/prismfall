@@ -22,7 +22,7 @@ at 240 (21, 3) for the Five Bells); his fight is LOCKED and the battle call is G
 Trials quest AS_FORGE_REMEMBERS (the Trials owner's).
 
 It also plays the bracketed narrator boxes of Gemini's guarded exits and NPCs on 240 / 243 / 249 (STAGE below), and
-puts the :ashkaar_watched oath-guard on 240 (its setter belongs to 652's oath-gate, which is not built yet).
+puts the :ashkaar_watched oath-guard on 240 (its setter is the "(Say nothing.)" branch of 652's oath-gate, "Say True", below).
 
 Run after cindervault_town.py / cindervault_core.py / cindervault_gym.py (which rewrite these specs from scratch):
     python3 -I layouts/story_ch8.py && python3 -I build.py 240 243 244 249 253 --no-preview"""
@@ -523,6 +523,209 @@ def elder_smith_244(spec_events):
     return [e]
 
 
+# ============================================================================================ the Sulfur Road (Gemini's batch 6E / 6F)
+# 220 -> 640 Leechman's Walk (Larch on the first platform, 0 -> 1) -> 641 Lake Sallow (she takes the barge round) ->
+# 650 Scaldwater (the Hollow faithful in the low bath, 1 -> 2) -> 652 the Pyre Road ("Say True" at the oath-gate, 2 -> 3;
+# "(Say nothing.)" sets :ashkaar_watched, read by 240's Oath-Guard escort) -> 243 "The Hug". The script's words replace
+# Gemini's versions of these beats on the same events (one version per beat).
+import copy, yaml
+RF = {640: '640_leechmans_walk.yaml', 641: '641_lake_sallow.yaml', 650: '650_scaldwater.yaml', 652: '652_the_pyre_road.yaml'}
+CH8 = {'var': ['STORY_CHAPTER', 8]}
+
+
+def r_edit(mid, fns):
+    path = os.path.join(SL.HERE, 'specs', RF[mid])
+    chunks = open(path, encoding='utf-8').read().split('\n---\n')
+    for i, chunk in enumerate(chunks):
+        doc = yaml.safe_load(chunk)
+        if not doc or doc.get('id') != mid: continue
+        evs = doc.get('events') or []
+        for fn in fns: fn(evs)
+        lines = chunk.split('\n')
+        k = next(n for n, l in enumerate(lines) if l.startswith('events:'))
+        chunks[i] = SL._events_chunk(lines, k, evs, i == len(chunks) - 1)
+        open(path, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
+        return
+    raise SystemExit('story_ch8: no map %d' % mid)
+
+
+def r_named(evs, name):
+    e = next((e for e in evs if e.get('name') == name), None)
+    if e is None: raise SystemExit('story_ch8: no event %r' % name)
+    return e
+
+
+def r_talk(name, commands):
+    """Gemini's NPC keeps its graphic; its first page says the script's lines"""
+    def fn(evs):
+        e = r_named(evs, name)
+        if e.get('type') != 'event': raise SystemExit('story_ch8: %r is not a paged event' % name)
+        e['pages'][0]['commands'] = copy.deepcopy(commands); e['pages'][0]['story'] = TAG
+    return fn
+
+
+def r_sign(name, text):
+    def fn(evs): r_named(evs, name)['text'] = text
+    return fn
+
+
+def r_pages(name, pages_fn):
+    """pages_fn(gemini's first-page graphic) -> the event's new pages (tagged)"""
+    def fn(evs):
+        e = r_named(evs, name)
+        g = (e.get('pages') or [{}])[0].get('graphic') or {}
+        e['type'] = 'event'
+        e['pages'] = [dict(copy.deepcopy(p), story=TAG) for p in pages_fn(g.get('sprite', ''), g.get('dir', 'down'))]
+    return fn
+
+
+def r_ghost(name, x, y, sheet, d='down'):
+    e = at(ev(name, page([], sheet, d, through=True)), x, y)
+    e['pages'][0]['graphic']['opacity'] = 0
+    return e
+
+
+# --- 640 Leechman's Walk: Larch on the first platform (0 -> 1)
+LARCH640 = "Larch (Ch8 Leechman's Walk)"
+LARCH_WAITS = [
+    # (Larch is waiting on the first platform with her carpet-bag, a fresh notebook and a thermos.)
+    {'wait': 20}, S('pfm_walk_to(:player, 10, 35)'), MV(LARCH640, ['face_player']), S('pfm_face(:player, "%s")' % LARCH640),
+    P('LARCH', 'neutral', "There you are.", '', LARCH640),
+    N('Larch', "I've borrowed six books from Corvin's library and told him about four of them."),
+    N('Larch', "Brann's expecting me. I wrote to say I'd come with you."),
+    N('Larch', "He wrote back in capitals. That's how he writes."),
+    N('Larch', "That's also how he talks."),
+    P('LARCH', 'deadpan', "He's going to hug you.", '', LARCH640),
+    N('Larch', "I'm telling you now so you can make your peace with it."),
+    MV(LARCH640, ['through_on', 'right', 'right', 'right', 'right', {'opacity': 0}]),     # on ahead along the boards
+    {'var': [STEP, 1]}]
+ROAD640 = {
+    'Leech-Gatherer': [N('Leech-gatherer', "Leeches for the Infirmary. Sixpence a jar."),
+                       N('Leech-gatherer', "The Doctor says they're medicine."),
+                       N('Leech-gatherer', "I say they're the only things in Nadir that work for food.")],
+    'Peat-Cutter': [N('Peat-cutter', "The Lattice runoff's in the peat now."),
+                    N('Peat-cutter', "Burns blue. Pretty. You wouldn't want to cook on it.")]}
+
+# --- 641 Lake Sallow: the steaming lake; Larch goes round by barge
+LARCH641 = 'Larch (Lake Sallow Shore)'
+LAKE = [
+    # (A wide green lake that steams. In the shallows, sulfur crusts like yellow lace. Out in the middle, Lantern Isle's
+    #  one tower, unlit.)
+    {'wait': 16}, {'raw': [203, [6, 14, 4]]}, S('pbSEPlay("Anim/Water1", 50, 55)'), {'wait': 40},
+    {'raw': [203, [2, 12, 4]]}, {'wait': 50}, S('pfm_pan_home(30)'),
+    # (The road east runs out at the water, and the ferry-stage has a sign: FERRY SUSPENDED (HOT).)
+    S('pfm_walk_to("%s", $game_player.x, $game_player.y)' % LARCH641), MV(LARCH641, ['face_player']),
+    S('pfm_face(:player, "%s")' % LARCH641),
+    P('LARCH', 'neutral', "Two years ago you could swim this in October.", '', LARCH641),
+    N('Larch', "Now the fish come up cooked."),
+    N('Larch', "Something's warming it from underneath."),
+    N('Larch', "I'll take the Scaldwater barge round. You go across."),
+    N('Larch', "Meet me at the bath-house, and don't fall in."),
+    N('Larch', "You'll come out as soup."),
+    MV(LARCH641, ['through_on', 'away_player', 'away_player', 'away_player', {'opacity': 0}]),
+    S('pfm_selfsw("%s", "A")' % LARCH641), {'selfswitch': ['A', True]}]
+
+# --- 650 Scaldwater: the Hollow faithful in the low bath (1 -> 2), Larch from the barge
+FAITHFUL = 'Hollow Faithful (Low Bath)'
+WRING = [MV(FAITHFUL, ['turn_left']), S('2.times { pbSEPlay("Anim/Water2", 40, 110); pbWait(0.5) }'), {'wait': 12}]
+LOW_BATH = WRING + [
+    # (A woman in a grey cowl with the hood down, wringing cloths into a bucket of lake water and cooling them on a
+    #  slate. One of Wick's faithful from the Weeping Fen.)
+    MV(FAITHFUL, ['face_player']), {'wait': 10},
+    N('Hollow Faithful', "You're the one Brother Wick talks about."),
+    N('Hollow Faithful', "The one the Fen let through."),
+    N('Hollow Faithful', "He's gone up to Cindervault."),
+    N('Hollow Faithful', "He says the mountain's got a fever, and you don't cure a fever by stoking it."),
+    N('Hollow Faithful', "...He also says hello."),
+    N('Hollow Faithful', "He said to say it like that: \"hello\". He's not good at messages."),
+    S('pfm_approach("Larch (low bath)", 3, 1)'),                                   # in off the barge
+    {'var': [STEP, 2]},
+    P('LARCH', 'sad', "Wick. Of course he's gone up.", '', 'Larch (low bath)'),
+    N('Larch', "Everyone I ever liked is walking toward that mountain."),
+    MV('Larch (low bath)', ['through_on', 'away_player', 'away_player', {'opacity': 0}])]
+FAITHFUL_TALK = [IF('$game_variables[@@CH8_STEP] == 1', LOW_BATH, [
+    IF('$game_variables[@@CH8_STEP] >= 2',
+       [N('Hollow Faithful', "He said to say it like that: \"hello\". He's not good at messages.")], WRING)])]
+ROAD650 = {
+    'Scaldwater Bath-Keeper': [N('Bath-keeper', "The springs run hotter every week."),
+                               N('Bath-keeper', "Used to be you sat in them."),
+                               N('Bath-keeper', "Now you lower yourself in on a rope and pray."),
+                               N('Bath-keeper', "Cindervault's tap, they say. Up the mountain."),
+                               N('Bath-keeper', "Meridian put a pipe in the Flame and now the whole lake's a kettle.")],
+    'Elowen Pilgrim': [N('Elowen Pilgrim', "There's a Hollow woman in the low bath, giving out cool cloths to anyone who walks in from the east."),
+                       N('Elowen Pilgrim', "She won't say her name. She smells of the Fen.")]}
+
+# --- 652 the Pyre Road: "Say True" (2 -> 3). The road north is open on three sides of the gate's ridge, so a touch
+# strip across every way up from the switchbacks (row 37: x 18-22, 54-58, 77-79) brings the PC to the gate once.
+GUARD1 = 'Ashkaar Oath-Gate Guard'
+OATH_STRIP = [(x, 37) for x in list(range(18, 23)) + list(range(54, 59)) + list(range(77, 80))]
+SAY_TRUE = [
+    # (The land climbs out of the steam onto black basalt. Red lacquer banners on the cliffs. Overhead, too high to
+    #  hear, a dragon-rider circles.)
+    S('pfm_shadow_pass(70, 60)'),
+    # (At the oath-gate: a brazier as tall as a door, two guards in red lacquer, and a stone plinth with a bronze hand on it.)
+    S('pfm_walk_to(:player, 40, 29)'), MV('player', ['turn_up']), MV(GUARD1, ['turn_down']),
+    S('pfm_approach("Larch (oath-gate)", 2, 1)'), MV('player', ['turn_up']),
+    S('pbSEPlay("Anim/Fire2", 50, 70)'),
+    N('Oath-Guard', "Hand on the bronze. Say true or say nothing."),
+    N('Oath-Guard', "Are you here to do harm in the Dominion?"),
+    CH(['(Hand on the bronze.) No.', '(Say nothing.)'], [
+        [S('pfm_glow(30, 14, -10, 16, 24)'),                   # (The bronze is warm. The brazier doesn't change.)
+         MV(GUARD1, ['turn_left', 'wait 4', 'turn_down']),     # (The guard nods.)
+         N('Oath-Guard', "True. Walk on.")],
+        [N('Oath-Guard', "Nothing is allowed. Nothing is also noticed."),
+         N('Oath-Guard', "Walk on, and be watched."),
+         S('pfm_set(:ashkaar_watched)')]], cancel=2),
+    S('pfm_face("%s", "Larch (oath-gate)")' % GUARD1),         # (to Larch)
+    N('Oath-Guard', "And you, Elowen woman. Are you here to do harm?"),
+    P('LARCH', 'deadpan', "I'm here to be hugged against my will. Does that count?", '', 'Larch (oath-gate)'),
+    {'wait': 20},
+    N('Oath-Guard', "...True. Walk on."),
+    MV(GUARD1, ['turn_down']),
+    MV('Larch (oath-gate)', ['through_on', 'up', 'up', 'up', {'opacity': 0}]),            # on through the gate
+    {'var': [STEP, 3]}]
+ROAD652 = {
+    'Legion Recruit Tamm': [N('Legion Recruit', "I'm a dragon-rider."),
+                            N('Legion Recruit', "They gave me a Trapinch until I'm ready."),
+                            N('Legion Recruit', "I'm afraid of heights. They don't know. Don't tell them."),
+                            N('Legion Recruit', "...I just told you. I can't lie. It's the law. It's awful.")],
+    'Pilgrim Smith': [N('Pilgrim Smith', "Cindervault's bells used to ring the hours. Now they ring the heat."),
+                      N('Pilgrim Smith', "Three bells, you take your Pokémon off the forges."),
+                      N('Pilgrim Smith', "Four, you take yourself.")]}
+
+
+def road_main():
+    r_edit(640, [r_sign('Leechmans Walk West Sign', "LEECHMAN'S WALK — ← Mirefen & the Sweet Market · → Lake Sallow & the "
+                        "Sulfur Road. Boards only. The boards know where the bottom is. You don't.")]
+           + [r_talk(n, c) for n, c in ROAD640.items()]
+           + [r_pages(LARCH640, lambda sp, d: [page([]), page([], 'LARCH', 'left', cond=CH8), page([], cond=V(1))])])
+    print('map 640: %d events (Larch waits)' % SL.patch(RF[640], 640, [
+        at(ev('Larch waits (640)', page([]), page(LARCH_WAITS, cond=CH8, trigger='autorun'), page([], cond=V(1))), 0, 0)], None, TAG))
+    r_edit(641, [r_sign('Lake Sallow West Sign', "LAKE SALLOW — Elowen's last water. ↑ Scaldwater (the baths) · → the Pyre "
+                        "Road & Ashkaar. Warm water. Do not drink. Do not boil. It's already boiling."),
+                 r_sign('Ferry Suspended Notice', "FERRY SUSPENDED (HOT)."),
+                 r_pages(LARCH641, lambda sp, d: [page([]), page([], 'LARCH', 'right', cond=V(1)), page([], cond={'self': 'A'}),
+                                                  page([], cond=V(2))])])
+    print('map 641: %d events (the lake, Larch)' % SL.patch(RF[641], 641, [
+        at(ev('Lake Sallow (Larch)', page([]), page(LAKE, cond=V(1), trigger='autorun'), page([], cond={'self': 'A'}),
+              page([], cond=V(2))), 0, 0)], None, TAG))
+    r_edit(650, [r_talk(n, c) for n, c in ROAD650.items()]
+           + [r_pages(FAITHFUL, lambda sp, d: [page([]), page(FAITHFUL_TALK, sp or 'trainer_HOLLOW_GRUNT_F', d, cond=CH8)]),
+              r_pages('Larch at Truce Bathhouse', lambda sp, d: [page([])])])
+    print('map 650: %d events (the low bath)' % SL.patch(RF[650], 650, [r_ghost('Larch (low bath)', 33, 46, 'LARCH', 'up')], None, TAG))
+    strip = [at(ev('Oath-gate' if i == 0 else 'Oath-gate %d' % i, page([], through=True),
+                   page(SAY_TRUE, cond=V(2), trigger='touch', through=True), page([], cond=V(3), through=True)), x, y)
+             for i, (x, y) in enumerate(OATH_STRIP)]
+    r_edit(652, [r_sign('Pyre Road Border Sign', "THE PYRE ROAD — Ashkaar, the Dragonfire Dominion. ← Lake Sallow (Elowen) · "
+                        "↑ Cindervault. At the gate, say true or say nothing.")]
+           + [r_talk(n, c) for n, c in ROAD652.items()]
+           + [r_pages(GUARD1, lambda sp, d: [page([IF('$game_variables[@@CH8_STEP] >= 3', [N('Oath-Guard', "True. Walk on.")],
+                                                      [N('Oath-Guard', "Hand on the bronze. Say true or say nothing.")])],
+                                                   sp or 'trainer_ASHKAAR_SOLDIER_M', d)])])
+    print('map 652: %d events (Say True)' % SL.patch(RF[652], 652, strip + [r_ghost('Larch (oath-gate)', 37, 31, 'LARCH', 'up')],
+                                                      None, TAG))
+
+
 def main():
     import yaml
     spec244 = next(d for d in yaml.safe_load_all(open(os.path.join(SL.HERE, 'specs', '244_hearthguild_hall.yaml'))) if d and d.get('id') == 244)
@@ -546,6 +749,7 @@ def main():
     files = {240: '240_cindervault_forge.yaml', 243: '243_caldera_gate.yaml', 249: '249_slag_ward.yaml'}
     for mid, mapping in STAGE.items():
         print('map %d: stage directions %s' % (mid, sorted(SL.replace_lines(files[mid], mid, mapping, TAG).values())))
+    road_main()
 
 
 if __name__ == '__main__':

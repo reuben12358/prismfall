@@ -236,7 +236,7 @@ def pfm_dreaming_eyes(secs = 3.2)
   return true
 end
 
-# An actor walks to (tx, ty) by the shortest walkable path (a breadth-first search over the map's passability; other
+# An actor walks to (tx, ty) (or up to the player, when that is the player's tile) by the shortest walkable path (a breadth-first search over the map's passability; other
 # characters are walked round): the Ch7 / Ch8 road scenes (the medicine-runner to the Fen pier, the officers at the
 # Leach narrows, the Lift-keeper into the cage). wait: false starts the walk and returns at once. Returns false if no way.
 def pfm_walk_to(name, tx, ty, wait = true, limit = 400)
@@ -276,6 +276,8 @@ def pfm_walk_to(name, tx, ty, wait = true, limit = 400)
     c, d = prev[c]
     dirs.unshift(d)
   end
+  dirs.pop if ev != $game_player && [tx, ty] == [$game_player.x, $game_player.y]   # up to the player, not onto them
+  return true if dirs.empty?
   codes = { 2 => PBMoveRoute::DOWN, 4 => PBMoveRoute::LEFT, 6 => PBMoveRoute::RIGHT, 8 => PBMoveRoute::UP }
   pbMoveRoute(ev, dirs.first(limit).map { |d| codes[d] })
   if wait

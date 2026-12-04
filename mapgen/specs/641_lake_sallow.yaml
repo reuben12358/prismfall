@@ -146,11 +146,28 @@ events:
   name: Larch (Lake Sallow Shore)
   at: [16, 27]
   pages:
-  - graphic: {sprite: LARCH, dir: right}
+  - commands: []
     trigger: action
     move: fixed
-    commands: ['Larch: Two years ago you could swim this in October. Now the fish come up cooked.', 'Larch: Something''s warming it from underneath. I''ll take the
-        Scaldwater barge round — you cross the piers or Surf across! Meet me at the bath-house, and don''t fall in. You''ll come out as soup.']
+    story: ch8
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: LARCH, dir: right}
+    cond:
+      var: [CH8_STEP, 1]
+    story: ch8
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    story: ch8
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH8_STEP, 2]
+    story: ch8
 - type: event
   name: Hot-Spring Herbalist
   at: [58, 10]
@@ -235,12 +252,12 @@ events:
   name: Lake Sallow West Sign
   at: [8, 26]
   post: false
-  text: LAKE SALLOW — Elowen's last water. ↑ Scaldwater (650) · ← Leechman's Walk (640). "Warm water. Do not drink. Do not boil. It's already boiling."
+  text: LAKE SALLOW — Elowen's last water. ↑ Scaldwater (the baths) · → the Pyre Road & Ashkaar. Warm water. Do not drink. Do not boil. It's already boiling.
 - type: sign
   name: Ferry Suspended Notice
   at: [18, 26]
   post: false
-  text: FERRY SUSPENDED (HOT) — Lake Sallow surface temp elevated. Cross via the Timber Piers or HM03 Surf!
+  text: FERRY SUSPENDED (HOT).
 - type: sign
   name: Scaldwater Ferry Sign
   at: [57, 8]
@@ -278,4 +295,60 @@ events:
   at: [46, 25]
   item: BIGPEARL
   hidden: true
+- type: event
+  name: Lake Sallow (Larch)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {wait: 16}
+    - raw:
+      - 203
+      - [6, 14, 4]
+    - {script: 'pbSEPlay("Anim/Water1", 50, 55)'}
+    - {wait: 40}
+    - raw:
+      - 203
+      - [2, 12, 4]
+    - {wait: 50}
+    - {script: pfm_pan_home(30)}
+    - {script: 'pfm_walk_to("Larch (Lake Sallow Shore)", $game_player.x, $game_player.y)'}
+    - move:
+        who: Larch (Lake Sallow Shore)
+        route: [face_player]
+        wait: true
+    - {script: 'pfm_face(:player, "Larch (Lake Sallow Shore)")'}
+    - '\pf[LARCH,neutral,,Larch (Lake Sallow Shore)]Larch: Two years ago you could swim this in October.'
+    - 'Larch: Now the fish come up cooked.'
+    - 'Larch: Something''s warming it from underneath.'
+    - 'Larch: I''ll take the Scaldwater barge round. You go across.'
+    - 'Larch: Meet me at the bath-house, and don''t fall in.'
+    - 'Larch: You''ll come out as soup.'
+    - move:
+        who: Larch (Lake Sallow Shore)
+        route:
+        - through_on
+        - away_player
+        - away_player
+        - away_player
+        - {opacity: 0}
+        wait: true
+    - {script: 'pfm_selfsw("Larch (Lake Sallow Shore)", "A")'}
+    - selfswitch: [A, true]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH8_STEP, 1]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH8_STEP, 2]
+  at: [0, 0]
+  story: ch8
 raw: data/raw/641.npy

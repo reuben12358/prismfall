@@ -121,25 +121,64 @@ events:
   name: Larch at Truce Bathhouse
   at: [37, 16]
   pages:
-  - graphic: {sprite: LARCH, dir: down}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_variables[129] < 2\n  pbMessage(_INTL(\"\\\\pf[LARCH,neutral]Larch: There you are — and you didn't even turn into soup crossing the lake.\"\
-        ))\n  pbMessage(_INTL(\"\\\\pf[LARCH,sad]Larch: Did you speak to the woman in the grey cowl down by the low bath? Brother Wick has already gone up to Cindervault.\"\
-        ))\n  pbMessage(_INTL(\"\\\\pf[LARCH,sad]Larch: Everyone I ever liked is walking toward that mountain. Let's head east onto the Pyre Road when you're ready.\"\
-        ))\n  $game_variables[129] = 2\nelse\n  pbMessage(_INTL(\"\\\\pf[LARCH,neutral]Larch: The Pyre Road climbs straight east out of Scaldwater to Cindervault's\
-        \ Caldera Gate. Remember Ashkaar's law: say true, or say nothing.\"))\nend"}
+    story: ch8
 - type: event
   name: Hollow Faithful (Low Bath)
   at: [35, 42]
   pages:
-  - graphic: {sprite: NPC 15, dir: up}
+  - commands: []
     trigger: action
     move: fixed
-    commands: [(A woman in a grey cowl with the hood down wrings cool cloths onto a warm slate beside the low bath.), 'Hollow Faithful: You''re the one Brother Wick
-        talks about. The one the Fen let through.', 'Hollow Faithful: He''s gone up to Cindervault. He says the mountain''s got a fever, and you don''t cure a fever
-        by stoking it.', 'Hollow Faithful: ...He also says hello. He said to say it like that: "hello". He''s not good at messages.']
+    story: ch8
+  - commands:
+    - if: $game_variables[@@CH8_STEP] == 1
+      then:
+      - &id001
+        move:
+          who: Hollow Faithful (Low Bath)
+          route: [turn_left]
+          wait: true
+      - &id002 {script: '2.times { pbSEPlay("Anim/Water2", 40, 110); pbWait(0.5) }'}
+      - &id003 {wait: 12}
+      - move:
+          who: Hollow Faithful (Low Bath)
+          route: [face_player]
+          wait: true
+      - {wait: 10}
+      - 'Hollow Faithful: You''re the one Brother Wick talks about.'
+      - 'Hollow Faithful: The one the Fen let through.'
+      - 'Hollow Faithful: He''s gone up to Cindervault.'
+      - 'Hollow Faithful: He says the mountain''s got a fever, and you don''t cure a fever by stoking it.'
+      - 'Hollow Faithful: ...He also says hello.'
+      - 'Hollow Faithful: He said to say it like that: "hello". He''s not good at messages.'
+      - {script: 'pfm_approach("Larch (low bath)", 3, 1)'}
+      - var: [CH8_STEP, 2]
+      - '\pf[LARCH,sad,,Larch (low bath)]Larch: Wick. Of course he''s gone up.'
+      - 'Larch: Everyone I ever liked is walking toward that mountain.'
+      - move:
+          who: Larch (low bath)
+          route:
+          - through_on
+          - away_player
+          - away_player
+          - {opacity: 0}
+          wait: true
+      else:
+      - if: $game_variables[@@CH8_STEP] >= 2
+        then: ['Hollow Faithful: He said to say it like that: "hello". He''s not good at messages.']
+        else:
+        - *id001
+        - *id002
+        - *id003
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_HOLLOW_GRUNT_F, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 8]
+    story: ch8
 - type: event
   name: Scaldwater Bath-Keeper
   at: [40, 16]
@@ -147,8 +186,9 @@ events:
   - graphic: {sprite: NPC 18, dir: down}
     trigger: action
     move: fixed
-    commands: ['Bath-Keeper: The springs run hotter every week. Used to be you sat in them. Now you lower yourself in on a rope and pray.', 'Bath-Keeper: Cindervault''s
-        tap, they say. Up the mountain. Meridian put a pipe in the Flame and now the whole lake''s a kettle.']
+    commands: ['Bath-keeper: The springs run hotter every week.', 'Bath-keeper: Used to be you sat in them.', 'Bath-keeper: Now you lower yourself in on a rope and
+        pray.', 'Bath-keeper: Cindervault''s tap, they say. Up the mountain.', 'Bath-keeper: Meridian put a pipe in the Flame and now the whole lake''s a kettle.']
+    story: ch8
 - type: event
   name: Elowen Pilgrim
   at: [28, 36]
@@ -156,8 +196,9 @@ events:
   - graphic: {sprite: NPC 08, dir: right}
     trigger: action
     move: fixed
-    commands: ['Elowen Pilgrim: There''s a Hollow woman down by the low bath, handing out cool cloths to anyone walking in from the east.', 'Elowen Pilgrim: She won''t
-        say her name, and she smells faintly of the Weeping Fen.']
+    commands: ['Elowen Pilgrim: There''s a Hollow woman in the low bath, giving out cool cloths to anyone who walks in from the east.', 'Elowen Pilgrim: She won''t
+        say her name. She smells of the Fen.']
+    story: ch8
 - type: event
   name: Off-Duty Legionnaire (Truce Brawl)
   at: [35, 30]
@@ -266,4 +307,14 @@ events:
   at: [14, 16]
   item: LAVACOOKIE
   hidden: true
+- type: event
+  name: Larch (low bath)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: LARCH, dir: up, opacity: 0}
+    through: true
+  at: [33, 46]
+  story: ch8
 raw: data/raw/650.npy

@@ -71,17 +71,14 @@ events:
   name: Ashkaar Oath-Gate Guard
   at: [39, 28]
   pages:
-  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: down}
+  - commands:
+    - if: $game_variables[@@CH8_STEP] >= 3
+      then: ['Oath-Guard: True. Walk on.']
+      else: ['Oath-Guard: Hand on the bronze. Say true or say nothing.']
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_variables[129] >= 3\n  pbMessage(_INTL(\"Oath-Guard: Your word was weighed at the bronze hand. Walk straight up the Pyre Road to Cindervault's\
-        \ Caldera Gate.\"))\nelse\n  pbMessage(_INTL(\"Oath-Guard: Hand on the bronze. Say true or say nothing.\"))\n  ch = pbMessage(_INTL(\"Oath-Guard: Are you\
-        \ here to do harm in the Dominion?\"), [\n    _INTL(\"(Hand on the bronze.) No.\"),\n    _INTL(\"(Say nothing.)\")\n  ], 2)\n  if ch == 0\n    pbMessage(_INTL(\"\
-        (The bronze is warm. The eternal brazier burns steady. The guard nods.)\"))\n    pbMessage(_INTL(\"Oath-Guard: True. Walk on.\"))\n  else\n    pbMessage(_INTL(\"\
-        Oath-Guard: Nothing is allowed. Nothing is also noticed. Walk on, and be watched.\"))\n    pfm_set(:ashkaar_watched) if defined?(pfm_set)\n  end\n  pbMessage(_INTL(\"\
-        Oath-Guard: And you, Elowen woman. Are you here to do harm?\"))\n  pbMessage(_INTL(\"\\\\pf[LARCH,deadpan]Larch: I'm here to be hugged against my will. Does\
-        \ that count?\"))\n  pbMessage(_INTL(\"Oath-Guard: ...True. Walk on.\"))\n  $game_variables[129] = 3\nend"}
+    graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: down}
+    story: ch8
 - type: event
   name: Oath-Gate Guard II
   at: [41, 28]
@@ -97,8 +94,9 @@ events:
   - graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: down}
     trigger: action
     move: fixed
-    commands: ['Legion Recruit: I''m a dragon-rider. They gave me a Trapinch until I''m ready.', 'Legion Recruit: I''m afraid of heights. They don''t know. Don''t
-        tell them.', 'Legion Recruit: ...I just told you. I can''t lie. It''s the law. It''s awful.']
+    commands: ['Legion Recruit: I''m a dragon-rider.', 'Legion Recruit: They gave me a Trapinch until I''m ready.', 'Legion Recruit: I''m afraid of heights. They
+        don''t know. Don''t tell them.', 'Legion Recruit: ...I just told you. I can''t lie. It''s the law. It''s awful.']
+    story: ch8
 - type: event
   name: Tamm's Trapinch
   at: [50, 31]
@@ -116,8 +114,9 @@ events:
   - graphic: {sprite: NPC 25, dir: left}
     trigger: action
     move: fixed
-    commands: ['Pilgrim Smith: Cindervault''s bells used to ring the hours. Now they ring the heat.', 'Pilgrim Smith: Three bells, you take your Pokémon off the forges.
-        Four, you take yourself.']
+    commands: ['Pilgrim Smith: Cindervault''s bells used to ring the hours. Now they ring the heat.', 'Pilgrim Smith: Three bells, you take your Pokémon off the forges.',
+      'Pilgrim Smith: Four, you take yourself.']
+    story: ch8
 - type: event
   name: Pyre Road Legion Medic
   at: [26, 30]
@@ -188,7 +187,7 @@ events:
   name: Pyre Road Border Sign
   at: [7, 48]
   post: false
-  text: THE PYRE ROAD — Ashkaar, the Dragonfire Dominion. ← Scaldwater (650) · ↑ Oath-Gate & Cindervault (243). "At the gate, say true or say nothing."
+  text: THE PYRE ROAD — Ashkaar, the Dragonfire Dominion. ← Lake Sallow (Elowen) · ↑ Cindervault. At the gate, say true or say nothing.
 - type: sign
   name: Caldera Gate Approach Sign
   at: [61, 11]
@@ -207,4 +206,336 @@ events:
   at: [71, 28]
   item: HYPERPOTION
   hidden: true
+- type: event
+  name: Oath-gate
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: &id001
+    - {script: 'pfm_shadow_pass(70, 60)'}
+    - {script: 'pfm_walk_to(:player, 40, 29)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - {script: 'pfm_approach("Larch (oath-gate)", 2, 1)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Fire2", 50, 70)'}
+    - 'Oath-Guard: Hand on the bronze. Say true or say nothing.'
+    - 'Oath-Guard: Are you here to do harm in the Dominion?'
+    - choices: [(Hand on the bronze.) No., (Say nothing.)]
+      branches:
+      - - {script: 'pfm_glow(30, 14, -10, 16, 24)'}
+        - move:
+            who: Ashkaar Oath-Gate Guard
+            route: [turn_left, wait 4, turn_down]
+            wait: true
+        - 'Oath-Guard: True. Walk on.'
+      - - 'Oath-Guard: Nothing is allowed. Nothing is also noticed.'
+        - 'Oath-Guard: Walk on, and be watched.'
+        - {script: 'pfm_set(:ashkaar_watched)'}
+      cancel: 2
+    - {script: 'pfm_face("Ashkaar Oath-Gate Guard", "Larch (oath-gate)")'}
+    - 'Oath-Guard: And you, Elowen woman. Are you here to do harm?'
+    - '\pf[LARCH,deadpan,,Larch (oath-gate)]Larch: I''m here to be hugged against my will. Does that count?'
+    - {wait: 20}
+    - 'Oath-Guard: ...True. Walk on.'
+    - move:
+        who: Ashkaar Oath-Gate Guard
+        route: [turn_down]
+        wait: true
+    - move:
+        who: Larch (oath-gate)
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - var: [CH8_STEP, 3]
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH8_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH8_STEP, 3]
+    through: true
+  at: [18, 37]
+  story: ch8
+- type: event
+  name: Oath-gate 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: *id001
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH8_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH8_STEP, 3]
+    through: true
+  at: [19, 37]
+  story: ch8
+- type: event
+  name: Oath-gate 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: *id001
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH8_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH8_STEP, 3]
+    through: true
+  at: [20, 37]
+  story: ch8
+- type: event
+  name: Oath-gate 3
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: *id001
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH8_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH8_STEP, 3]
+    through: true
+  at: [21, 37]
+  story: ch8
+- type: event
+  name: Oath-gate 4
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: *id001
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH8_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH8_STEP, 3]
+    through: true
+  at: [22, 37]
+  story: ch8
+- type: event
+  name: Oath-gate 5
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: *id001
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH8_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH8_STEP, 3]
+    through: true
+  at: [54, 37]
+  story: ch8
+- type: event
+  name: Oath-gate 6
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: *id001
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH8_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH8_STEP, 3]
+    through: true
+  at: [55, 37]
+  story: ch8
+- type: event
+  name: Oath-gate 7
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: *id001
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH8_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH8_STEP, 3]
+    through: true
+  at: [56, 37]
+  story: ch8
+- type: event
+  name: Oath-gate 8
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: *id001
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH8_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH8_STEP, 3]
+    through: true
+  at: [57, 37]
+  story: ch8
+- type: event
+  name: Oath-gate 9
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: *id001
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH8_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH8_STEP, 3]
+    through: true
+  at: [58, 37]
+  story: ch8
+- type: event
+  name: Oath-gate 10
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: *id001
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH8_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH8_STEP, 3]
+    through: true
+  at: [77, 37]
+  story: ch8
+- type: event
+  name: Oath-gate 11
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: *id001
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH8_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH8_STEP, 3]
+    through: true
+  at: [78, 37]
+  story: ch8
+- type: event
+  name: Oath-gate 12
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: *id001
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH8_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH8_STEP, 3]
+    through: true
+  at: [79, 37]
+  story: ch8
+- type: event
+  name: Larch (oath-gate)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: LARCH, dir: up, opacity: 0}
+    through: true
+  at: [37, 31]
+  story: ch8
 raw: data/raw/652.npy

@@ -146,15 +146,23 @@ events:
   name: Larch (Ch8 Leechman's Walk)
   at: [11, 35]
   pages:
-  - graphic: {sprite: LARCH, dir: left}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_variables[129] >= 1\n  pbMessage(_INTL(\"\\\\pf[LARCH,neutral]Larch: Watch your boots on the damp planks. I'll meet you ahead by the Lake\
-        \ Sallow ferry-stage!\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[LARCH,neutral]Larch: There you are. I've borrowed six books from Corvin's library and told him\
-        \ about four of them.\"))\n  pbMessage(_INTL(\"Larch: Brann's expecting me. I wrote to say I'd come with you. He wrote back in capitals. That's how he writes.\
-        \ That's also how he talks.\"))\n  pbMessage(_INTL(\"\\\\pf[LARCH,deadpan]Larch: He's going to hug you. I'm telling you now so you can make your peace with\
-        \ it.\"))\n  $game_variables[129] = 1\nend"}
+    story: ch8
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: LARCH, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 8]
+    story: ch8
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH8_STEP, 1]
+    story: ch8
 - type: event
   name: Leech-Gatherer
   at: [28, 35]
@@ -162,8 +170,9 @@ events:
   - graphic: {sprite: NPC 21, dir: down}
     trigger: action
     move: fixed
-    commands: ['Leech-Gatherer: Leeches for the Infirmary. Sixpence a jar. The Doctor says they''re medicine.', 'Leech-Gatherer: I say they''re the only things in
-        Nadir that work for food.']
+    commands: ['Leech-gatherer: Leeches for the Infirmary. Sixpence a jar.', 'Leech-gatherer: The Doctor says they''re medicine.', 'Leech-gatherer: I say they''re
+        the only things in Nadir that work for food.']
+    story: ch8
 - type: event
   name: Peat-Cutter
   at: [59, 22]
@@ -171,7 +180,8 @@ events:
   - graphic: {sprite: NPC 25, dir: left}
     trigger: action
     move: fixed
-    commands: ['Peat-Cutter: The Lattice runoff''s in the peat now. Burns blue. Pretty. You wouldn''t want to cook on it.']
+    commands: ['Peat-cutter: The Lattice runoff''s in the peat now.', 'Peat-cutter: Burns blue. Pretty. You wouldn''t want to cook on it.']
+    story: ch8
 - type: event
   name: Boardwalk Apothecary
   at: [30, 38]
@@ -246,7 +256,7 @@ events:
   name: Leechmans Walk West Sign
   at: [7, 35]
   post: false
-  text: LEECHMAN'S WALK — ← Mirefen & the Sweet Market (220) · → Lake Sallow & the Sulfur Road (641). "Boards only. The boards know where the bottom is. You don't."
+  text: LEECHMAN'S WALK — ← Mirefen & the Sweet Market · → Lake Sallow & the Sulfur Road. Boards only. The boards know where the bottom is. You don't.
 - type: sign
   name: Leechmans Walk East Sign
   at: [69, 26]
@@ -279,4 +289,47 @@ events:
   at: [45, 22]
   item: BIGMUSHROOM
   hidden: true
+- type: event
+  name: Larch waits (640)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {wait: 20}
+    - {script: 'pfm_walk_to(:player, 10, 35)'}
+    - move:
+        who: Larch (Ch8 Leechman's Walk)
+        route: [face_player]
+        wait: true
+    - {script: 'pfm_face(:player, "Larch (Ch8 Leechman''s Walk)")'}
+    - '\pf[LARCH,neutral,,Larch (Ch8 Leechman''s Walk)]Larch: There you are.'
+    - 'Larch: I''ve borrowed six books from Corvin''s library and told him about four of them.'
+    - 'Larch: Brann''s expecting me. I wrote to say I''d come with you.'
+    - 'Larch: He wrote back in capitals. That''s how he writes.'
+    - 'Larch: That''s also how he talks.'
+    - '\pf[LARCH,deadpan,,Larch (Ch8 Leechman''s Walk)]Larch: He''s going to hug you.'
+    - 'Larch: I''m telling you now so you can make your peace with it.'
+    - move:
+        who: Larch (Ch8 Leechman's Walk)
+        route:
+        - through_on
+        - right
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: true
+    - var: [CH8_STEP, 1]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 8]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH8_STEP, 1]
+  at: [0, 0]
+  story: ch8
 raw: data/raw/640.npy
