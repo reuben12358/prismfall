@@ -214,7 +214,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
             "#{e.id}:#{e.name}@#{e.x},#{e.y} trig=#{e.trigger} over=#{e.over_trigger?} list=#{e.list&.length} start=#{e.starting}"
           end
           log("  try #{tries} for #{label}: at #{$game_player.x},#{$game_player.y} dir=#{$game_player.direction} " \
-              "fix=#{$game_player.direction_fix} lock=#{$game_player.instance_variable_get(:@locked)} facing #{fx},#{fy}: #{info.join(' | ')}")
+              "fix=#{$game_player.instance_variable_get(:@direction_fix)} lock=#{$game_player.instance_variable_get(:@locked)} facing #{fx},#{fy}: #{info.join(' | ')}")
           w_fail("#{label}: the action did nothing (#{tries} tries)") if tries > 4
           @w_ban[[$game_player.x, $game_player.y]] = true if !want_map
           acted = nil; dirs = nil
@@ -667,9 +667,9 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       alias act1_trigger? trigger? unless method_defined?(:act1_trigger?)
       def trigger?(button)
         if button == Input::USE && DemoRun.auto
-          if Act1.press && DemoRun.frame >= Act1.press
-            Act1.press = nil
-            return true
+          if Act1.press                          # held for the whole frame: every caller sees it (a follower's
+            return true if DemoRun.frame == Act1.press   # own USE check must not eat the press meant for the map)
+            Act1.press = nil if DemoRun.frame > Act1.press
           end
           busy = $game_temp && ($game_temp.message_window_showing || $game_temp.in_battle ||
                                 $game_system.map_interpreter.running? || $game_temp.in_menu)
