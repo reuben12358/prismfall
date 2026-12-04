@@ -1,19 +1,23 @@
 #===============================================================================
 # Ch8 story beats on 244 / 249 / 255 in the real engine, dev tool (mapgen/layouts/story_ch8.py + cindervault.py).
-#   CH8_STEP 3: 240's Foundry doors are barred -> 243: "The Hug" (-> 4, on to 244) -> "My Father" (step stays 4,
-#   :gym7_open) -> 240: through the Foundry doors into Gemini's Gym 7 (layouts/cindervault_gym.py; proofs
-#   puzzles/foundry.py), WALKED: 250 lever + wheel + cross -> 251 / 252 the solver's 7-move route (CH8_VAULT=1 first
-#   plays the mastery vault and the Mould-Runner's reset) -> 253 Brann (LOCKED fight, auto-won; his pages are
-#   story_ch8.py's) -> the Quench Badge, CH8_STEP 5, out into the square -> 240: the Five Bells
-#   (-> 6) -> 249: the evacuation -> down to 255: the Caldera Crisis (6, S120, V110) -> 244: "Whose Is It"
-#   (:ch8_lightstone, -> 7) -> "Chestnuts" (-> 8) -> 240: "The Herald" (-> 9, S121, V122 1) -> 243: leaving (-> 10,
-#   STORY_CHAPTER 9). No step is set by hand after the start (3).
+#   ONE continuous walk from Chapter 7's end (/tmp/prismfall_chain/ch7_end.rxdata, a real save written by ch7/010's
+#   walk; without it, or with CH8_CHAIN=0, it builds that end state and says so: a re-test only). No step or flag is set
+#   by hand and nothing is teleported: every map change is a real exit walked onto, or a scene's own transfer.
+#   220 east -> 640: Larch on the first platform (0 -> 1) -> 641: the lake, she takes the barge -> 650: the Hollow
+#   faithful in the low bath (1 -> 2) -> 652: the strip below the oath-gate's ridge, "Say True" (2 -> 3; CH8_OATH=1, the
+#   default, says nothing: :ashkaar_watched) -> 243: "The Hug" (-> 4, on to 244) -> "My Father" (:gym7_open) -> out
+#   through 249 to 240: the oath-guard escort (if watched) -> the Foundry doors, Gemini's Gym 7 WALKED (250 lever + wheel
+#   + cross -> 251 / 252 the solver's 7-move route; CH8_VAULT=1 first plays the vault and the Mould-Runner's reset) ->
+#   253 Brann (LOCKED fight, auto-won) -> the Quench Badge, 5, out into the square -> 240: the Five Bells (-> 6) -> 249:
+#   the evacuation -> down the tap stair to 255: the Caldera Crisis (6, S120, V110) -> 244: "Whose Is It" (-> 7) ->
+#   "Chestnuts" (-> 8) -> out through 249 to 240: "The Herald" (-> 9, S121, V122 1) -> down to 243: leaving (-> 10,
+#   STORY_CHAPTER 9) -> saves /tmp/prismfall_chain/ch8_end.rxdata.
 # Battles are auto-won; choices come from CH8_CHOICES (0-based, in order: the hug, Sigrun, detonator, caldera branch,
 # Light Stone, Larch at the door), default 1,0,1,0,1,2. No frames unless CH8_SHOTS=1 (every CH8_EVERY-th frame, default
 # 30, never less; delete frames/ch8_* and captures_keep/ch8_* after). RESULT lines in demo.log; a stage that fails stops the run (FAIL).
-#   cp maps_out/Data/Map{240,243,244,249,250,251,252,253,255}.rxdata maps_out/Data/system_prismfall.txt /home/claude/run_intro/game/Data/
+#   cp maps_out/Data/Map{220,240,243,244,249,250,251,252,253,255,640,641,650,651,652}.rxdata maps_out/Data/system_prismfall.txt /home/claude/run_intro/game/Data/
 #   (with the lock: see .agent_brief.md; CH8_VAULT=1 CH8_SHOTS=1 CH8_EVERY=45 for the vault and sparse frames;
-#   CH8_WATCHED=1 sets :ashkaar_watched first and talks to 240's oath-guard escort)
+#   CH8_OATH=0 says true at 652's oath-gate instead)
 #   bash tools/harness/visual/intro/run_intro.sh --capture $PWD/tools/harness/visual/ch8/008_Ch8StoryCapture.rb --plan ch8story
 # The switch / variable names Essentials needs for switch page conditions (S120 on 244) are what the Debug menu's
 # "Install Prismfall maps" writes into System.rxdata; this plan puts them into $data_system in memory only.
@@ -53,12 +57,6 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch8story")
       exit
     end
 
-    def c8_goto(map, x, y, dir)
-      $game_temp.player_new_map_id = map; $game_temp.player_new_x = x; $game_temp.player_new_y = y
-      $game_temp.player_new_direction = dir; $game_temp.player_transferring = true
-      c8_run(300, 5) { $game_map.map_id == map && !$game_temp.player_transferring }
-    end
-
     def c8_busy?
       return $game_system.map_interpreter.running? || $game_temp.player_transferring || $game_player.moving? ||
              $game_player.move_route_forcing || $game_temp.message_window_showing || $game_temp.in_battle ||
@@ -73,7 +71,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch8story")
     def c8_route(tx, ty)
       blocked = {}
       $game_map.events.each_value do |e|
-        next if e.name =~ /\A([XM]\d|Trench|Teach X) / || (e.x == tx && e.y == ty)
+        next if e.name =~ /\A([XM]\d|Trench|Teach X) |\AOath-gate/ || (e.x == tx && e.y == ty)
         blocked[[e.x, e.y]] = true
       end
       start = [$game_player.x, $game_player.y]
@@ -180,6 +178,44 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch8story")
       log("names: #{e.message}")
     end
 
+    CHAIN_DIR = "/tmp/prismfall_chain"
+
+    def c8_state
+      "CH8_STEP=#{$game_variables[129]} STORY_CHAPTER=#{$game_variables[102]} map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y}"
+    end
+
+    def c8_chain_save(name)
+      Dir.mkdir(CHAIN_DIR) if !Dir.exist?(CHAIN_DIR)
+      Game.save("#{CHAIN_DIR}/#{name}.rxdata", safe: true)
+      log("RESULT chain saved #{CHAIN_DIR}/#{name}.rxdata: #{c8_state}")
+    end
+
+    # the end of Chapter 7's walk (a real save written by ch7/010) is where this walk starts
+    def c8_chain_load(name)
+      path = "#{CHAIN_DIR}/#{name}.rxdata"
+      return false if ENV["CH8_CHAIN"] == "0" || !File.exist?(path)
+      Game.load(SaveData.read_from_file(path))
+      c8_names
+      $scene.disposeSpritesets rescue nil
+      $scene.createSpritesets
+      $game_map.need_refresh = true
+      log("RESULT start: loaded Chapter 7's end (#{path}, saved by ch7/010's walk): CH7_STEP=#{$game_variables[127]} " \
+          "badges=#{$player.badge_count} party=#{$player.party.map { |pk| "#{pk.species}#{pk.level}" }.join(',')} #{c8_state}")
+      return true
+    end
+
+    # walk onto an exit tile and through it (a real warp / door / edge: no teleport)
+    def c8_exit(label, tx, ty, want)
+      ok, f = c8_walk(tx, ty, :touch, [], 20000)
+      c8_run(900, 5) { $game_map.map_id == want && c8_idle? }
+      log("RESULT walk #{label}: ok=#{ok} #{c8_state} battles=#{Ch8Cap.battles.length} frames=#{f}")
+      c8_fail("#{label}: on map #{$game_map.map_id}, not #{want}") if $game_map.map_id != want
+    end
+
+    def c8_settle(limit = 3000)
+      c8_run(limit, 20) { c8_idle? && $game_map.events.values.none?(&:starting) }
+    end
+
     def run
       self.started = true
       File.write("#{DemoRun::ROOT}/demo.log", "") rescue Dir.mkdir(DemoRun::ROOT)
@@ -192,24 +228,44 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch8story")
       $player.name = "Wren"
       $PokemonSystem.textspeed = 2
       $PokemonSystem.battlescene = 1
-      $player.party = [DemoRun.mon(:SWAMPERT, 45, [:SURF, :EARTHQUAKE, :ICEBEAM, :PROTECT]),
-                       DemoRun.mon(:GARDEVOIR, 45, [:PSYCHIC, :MOONBLAST, :THUNDERBOLT, :PROTECT])]
-      $game_variables[129] = 3
-      pfm_set(:ashkaar_watched) if ENV["CH8_WATCHED"] == "1"   # what 652's oath-gate (not built) sets on "(Say nothing.)"
-      $game_map.setup(240)                             # the square first: the Foundry's doors at CH8_STEP 3
-      $game_player.moveto(21, 3); $game_player.turn_up
-      $scene.disposeSpritesets rescue nil
-      $scene.createSpritesets
-      $game_map.need_refresh = true
       self.every = [(ENV["CH8_EVERY"] || 30).to_i, 30].max
+      t0 = System.uptime
+      if !c8_chain_load("ch7_end")
+        # no chain save: Chapter 7's end state as its walk leaves it (220, the morning after the Ward Night)
+        $player.party = [DemoRun.mon(:SWAMPERT, 45, [:SURF, :EARTHQUAKE, :ICEBEAM, :PROTECT]),
+                         DemoRun.mon(:GARDEVOIR, 45, [:PSYCHIC, :MOONBLAST, :THUNDERBOLT, :PROTECT])]
+        6.times { |i| $player.badges[i] = true }
+        $game_variables[101] = 2; $game_variables[102] = 8; $game_variables[127] = 7
+        [115, 116, 117, 118, 119].each { |i| $game_switches[i] = true }
+        $game_map.setup(220)
+        $game_player.moveto(16, 7); $game_player.turn_down
+        $scene.disposeSpritesets rescue nil
+        $scene.createSpritesets
+        $game_map.need_refresh = true
+        log("RESULT start: Chapter 7's end state BUILT (no chain save; a re-test, not the verifying run): #{c8_state}")
+      end
       record("ch8_story") if ENV["CH8_SHOTS"] == "1"
       self.auto = true
-      t0 = System.uptime
-      # --- CH8_STEP 3: the Foundry's doors on 240 are still barred
-      ok, f = c8_walk(21, 2, :touch)
-      log("RESULT foundry doors (step 3): ok=#{ok} map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y} frames=#{f}")
-      c8_fail("the Foundry's doors let the player in at CH8_STEP 3") if $game_map.map_id != 240
-      c8_goto(243, 20, 19, 8)
+      c8_settle
+      # --- the Sulfur Road, walked: 220 -> 640 (Larch, 0 -> 1) -> 641 (the lake) -> 650 (the low bath, 1 -> 2) -> 652
+      c8_exit("220 -> 640 Leechman's Walk", 43, 17, 640)
+      f = c8_run(4000) { $game_variables[129] >= 1 && c8_idle? }
+      log("RESULT larch (640): #{c8_state} frames=#{f}")
+      c8_fail("Larch on the first platform did not reach 1") if $game_variables[129] < 1
+      c8_exit("640 -> 641 Lake Sallow", 77, 28, 641)
+      f = c8_run(4000) { c8_selfsw("Lake Sallow (Larch)") && c8_idle? }
+      log("RESULT the lake (641): selfA=#{c8_selfsw('Lake Sallow (Larch)').inspect} #{c8_state} frames=#{f}")
+      c8_fail("the lake scene did not play") if !c8_selfsw("Lake Sallow (Larch)")
+      c8_exit("641 -> 650 Scaldwater", 60, 0, 650)
+      ok, f = c8_walk(35, 42, :use, [], 12000)
+      f2 = c8_run(4000) { $game_variables[129] >= 2 && c8_idle? }
+      log("RESULT the low bath (650): ok=#{ok} #{c8_state} frames=#{f + f2}")
+      c8_fail("the Hollow faithful did not reach 2") if $game_variables[129] < 2
+      c8_exit("650 -> 652 the Pyre Road", 73, 30, 652)
+      # --- 652 "Say True": the strip below the gate's ridge brings the PC to the gate (2 -> 3); then up to 243
+      c8_exit("652 -> 243 the Caldera Gate (over the oath-gate)", 65, 0, 243)
+      log("RESULT say true: ashkaar_watched=#{pfm_get(:ashkaar_watched).inspect} #{c8_state}")
+      c8_fail("the oath-gate did not reach 3") if $game_variables[129] < 3 && $game_map.map_id != 244
       # --- "The Hug" (243) -> 244, then "My Father"
       f = c8_run(5000) { $game_map.map_id == 244 && $game_variables[129] >= 4 }
       log("RESULT the hug: CH8_STEP=#{$game_variables[129]} map=#{$game_map.map_id} frames=#{f}")
@@ -218,18 +274,21 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch8story")
       log("RESULT my father: CH8_STEP=#{$game_variables[129]} selfA=#{c8_selfsw('My Father').inspect} gym7_open=#{pfm_get(:gym7_open).inspect} " \
           "pos=#{$game_player.x},#{$game_player.y} brann_opacity=#{$game_map.events.values.find { |e| e.name == 'Brann' }&.opacity} frames=#{f}")
       c8_fail("My Father did not finish") if !c8_selfsw("My Father") || $game_variables[129] != 4
-      if ENV["CH8_WATCHED"] == "1"        # the oath-guard who keeps a PC that said nothing company (story_ch8.py)
-        c8_goto(240, 31, 37, 2)
-        c8_run(90, 90) { false }
-        esc = $game_map.events.values.find { |e| e.name == "Oath-Guard (escort)" }
-        ok, f = c8_walk(31, 38, :use)
-        log("RESULT escort: selfA=#{c8_selfsw('Oath-Guard (escort)').inspect} sprite=#{esc&.character_name.inspect} ok=#{ok} frames=#{f}")
+      # --- out of the Hall into the town: 244 -> 249 -> 240; the oath-guard keeps a PC who said nothing company
+      c8_exit("244 -> 249 the Slag Ward", 10, 16, 249)
+      c8_exit("249 -> 240 the Forge Terraces", 4, 2, 240)
+      c8_run(90, 90) { false }
+      esc = $game_map.events.values.find { |e| e.name == "Oath-Guard (escort)" }
+      if pfm_get(:ashkaar_watched) == true
+        ok, f = c8_walk(31, 38, :use, [], 12000)
+        log("RESULT escort: watched=true selfA=#{c8_selfsw('Oath-Guard (escort)').inspect} sprite=#{esc&.character_name.inspect} ok=#{ok} frames=#{f}")
         c8_fail("the :ashkaar_watched escort did not show") if !c8_selfsw("Oath-Guard (escort)") || esc.character_name.to_s.empty?
+      else
+        log("RESULT escort: watched=#{pfm_get(:ashkaar_watched).inspect} selfA=#{c8_selfsw('Oath-Guard (escort)').inspect} (said true: no escort)")
       end
       # --- up to the square and through the Foundry's doors: Gemini's Gym 7, walked (layouts/cindervault_gym.py; the
       # route is puzzles/foundry.py's 7-move solution). Gemini's crucible menu is [Aim at the other / Pour / Leave] and
       # ends after an aim; its chutes ask "Drop down?" (Yes = 0).
-      c8_goto(240, 21, 3, 8)
       Ch8Cap.gym = true
       n0 = Ch8Cap.battles.length
       c8_g7("the doors", 240, 21, 2, :touch, [], 250)
@@ -269,7 +328,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch8story")
       f = c8_run(4000) { $game_variables[129] >= 6 && c8_idle? }
       log("RESULT five bells (240): CH8_STEP=#{$game_variables[129]} pos=#{$game_player.x},#{$game_player.y} tone=#{$game_screen.tone.red.round} frames=#{f}")
       c8_fail("the square's Five Bells did not reach 6") if $game_variables[129] < 6
-      c8_goto(249, 6, 9, 6)
+      c8_exit("240 -> 249 the Slag Ward", 20, 27, 249)
       f = c8_run(3000) { c8_selfsw("Five Bells (ward)") && !$game_system.map_interpreter.running? }
       c8_run(240, 240) { false }                       # let the families walk off
       gone = %w[Evacuee\ 1 Evacuee\ 2 Evacuee\ 3 Evacuating\ Mother Child\ with\ Litwick\ Jar].map do |n|
@@ -279,7 +338,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch8story")
       log("RESULT five bells: selfA=#{c8_selfsw('Five Bells (ward)').inspect} tone=#{$game_screen.tone.red.round} evacuees=#{gone.inspect} frames=#{f}")
       c8_fail("the ward's Five Bells did not play") if !c8_selfsw("Five Bells (ward)")
       # --- down the tap stair: the crisis, then 244
-      c8_goto(255, 13, 18, 8)
+      ok, f = c8_walk(20, 13, :touch, [], 12000)              # down the tap stair to 255: the crisis runs on arrival
       f = c8_run(12000) { $game_variables[129] >= 7 && $game_map.map_id == 244 }
       log("RESULT crisis+lightstone: CH8_STEP=#{$game_variables[129]} S120=#{$game_switches[120]} V110=#{$game_variables[110]} " \
           "ch8_caldera=#{pf_choice(:ch8_caldera).inspect} ch8_lightstone=#{pf_choice(:ch8_lightstone).inspect} map=#{$game_map.map_id} " \
@@ -291,17 +350,19 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch8story")
       log("RESULT chestnuts: CH8_STEP=#{$game_variables[129]} map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y} " \
           "tone=#{$game_screen.tone.red.round} shown=#{left.inspect} frames=#{f}")
       # --- next morning: up to the square, "The Herald"; then out through the gate
-      c8_goto(240, 20, 26, 8)
+      c8_exit("244 -> 249", 10, 16, 249)
+      c8_exit("249 -> 240 (the herald waits in the square)", 4, 2, 240)
       f = c8_run(6000) { $game_variables[129] >= 9 && c8_idle? }
       log("RESULT herald: CH8_STEP=#{$game_variables[129]} S121=#{$game_switches[121]} V122=#{$game_variables[122]} " \
           "column=#{%w[Herald Standard-bearer].map { |n| e = $game_map.events.values.find { |x| x.name == n }; "#{n}:#{e&.x},#{e&.y},o#{e&.opacity}" }.inspect} frames=#{f}")
       c8_fail("The Herald did not reach 9") if $game_variables[129] < 9
-      c8_goto(243, 34, 6, 2)
+      ok, f = c8_walk(29, 40, :touch, [], 12000)              # down to the Caldera Gate: leaving
       f = c8_run(3000) { $game_variables[129] >= 10 && c8_idle? }
       log("RESULT leaving: CH8_STEP=#{$game_variables[129]} STORY_CHAPTER=#{$game_variables[102]} quest=#{($PokemonGlobal.pf_quests[:eighteen_roads] rescue nil).inspect} " \
           "frames=#{f} secs=#{(System.uptime - t0).round(1)}")
-      c8_run(60, 60) { true }
+      c8_settle(600)
       self.auto = false
+      c8_chain_save("ch8_end")
       stop
       log("done")
     end
@@ -346,7 +407,11 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch8story")
   alias c8_pbShowCommands pbShowCommands unless defined?(c8_pbShowCommands)
   def pbShowCommands(msgwindow, commands = nil, cmdIfCancel = 0, defaultCmd = 0)
     if DemoRun.auto && commands && commands.length > 1
-      pick = Ch8Cap.gym ? (Ch8Cap.g7.shift || commands.length - 1) : (Ch8Cap.choices.shift || 0)
+      pick = if Ch8Cap.gym then (Ch8Cap.g7.shift || commands.length - 1)
+             elsif commands.include?("(Say nothing.)") then (ENV["CH8_OATH"] || "1").to_i   # 652's oath: 1 = say nothing
+             elsif commands.map(&:to_s) == ["Yes", "No"] then 1                            # a stray prompt on the way
+             else (Ch8Cap.choices.shift || 0)
+             end
       DemoRun.log("choice #{pick}: #{commands[pick]}")
       20.times { Graphics.update }
       return pick
