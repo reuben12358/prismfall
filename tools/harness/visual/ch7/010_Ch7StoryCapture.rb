@@ -1,19 +1,20 @@
 #===============================================================================
 # Ch7 "The Quiet Ward" in the real engine, dev tool (mapgen/layouts/story_ch7.py on Gemini's 220 / 223 / 230-233).
-# Walks CH7_STEP (V127) from 0 to 7. Steps set BY HAND are only the unbuilt maps' own beats:
-#   0 -> 1   633 the Gutterfall "Down" (not built)
-#   3 -> 4   648 the Weeping Fen, Brother Wick (not built; also S119 CH7_WICK_DONE)
-# Everything else is played: 220 arrival (selfA) -> Sweetrot offer 1 (taken) -> the Gym door slate turns you back ->
-# 223 "The Quiet Ward" (-> 2) -> Juno: "R.A." + J2 (auto-won) + :ch7_ledger (-> 3, S118) -> 220: offer 2 walks up
-# (taken: V128 2, Wenlow's panic) -> [648 by hand] -> 223 "Invoice" -> 220: offer 3 (checkpoint, refused: Mother
-# Gutter's barge) -> Gym 6 WALKED (230 teach, 231 four-from-three-and-five, 232 the sludge gallery's two trips, the
-# solver's route in mapgen/puzzles/infirmary.py) -> 233 Corvin (auto-won; Remedy Badge, TM84, -> 5) -> 220: the Ward
-# Night (roof -> 223 Veil -> roof, -> 6) -> the close (-> 7, STORY_CHAPTER 8).
+# Walks CH7_STEP (V127) 0 -> 7 as ONE continuous walk from Chapter 6's end: nothing set by hand, no teleport (every map
+# change is a real exit walked onto). It starts from /tmp/prismfall_chain/ch6_end.rxdata (a real save written at the end
+# of ch6/010's walk); without it (or CH7_CHAIN=0) it builds that end state itself and says so (a re-test only).
+# 620 east -> 632 -> 621 (the Escort strip, on :ch6_drillsite :hollow) -> 630 -> 634 -> 633: "Down" at the lift-cage
+# (0 -> 1) -> 220 arrival (selfA) -> Sweetrot offer 1 -> the Gym door slate turns you back -> 223 "The Quiet Ward" (-> 2)
+# -> Juno: "R.A." + J2 + :ch7_ledger (-> 3, S118) -> out to 220: offer 2 walks up, the medicine-runner at dusk ->
+# the south pier -> 648: Field Notes, Brother Wick (-> 4, S119; the talk-down or HOLLOW_WICK) -> back by the north-west
+# pier -> 223 "Invoice" -> 220 offer 3 (refused: Mother Gutter's barge) -> Gym 6 WALKED (mapgen/puzzles/infirmary.py's
+# route) -> 233 Corvin (-> 5) -> the fast-exit lift and the gym door -> 220: the Ward Night (-> 6) -> the close (-> 7,
+# STORY_CHAPTER 8) -> saves /tmp/prismfall_chain/ch7_end.rxdata for ch8/008.
 # Battles are auto-won; story choices come from CH7_CHOICES (0-based, in order: offer 1, the ledger, offer 2,
 # Invoice, offer 3), default 0,1,0,0,1 (take, reassure, take, "I'm fine.", refuse). Frames only with CH7_SHOTS=1
 # (every 30th, only in the story scenes, not the gym walk; delete frames/ch7_* and captures_keep/ch7_* after).
 # RESULT lines in demo.log; a stage that fails stops the run (FAIL).
-#   cp maps_out/Data/Map{220,221,222,223,230,231,232,233}.rxdata maps_out/Data/system_prismfall.txt /home/claude/run_intro/game/Data/
+#   cp maps_out/Data/Map{220,221,222,223,230,231,232,233,620,621,630,632,633,634,648}.rxdata maps_out/Data/system_prismfall.txt /home/claude/run_intro/game/Data/
 #   bash tools/harness/visual/intro/run_intro.sh --capture $PWD/tools/harness/visual/ch7/010_Ch7StoryCapture.rb --plan ch7story
 #===============================================================================
 if ENV["DEMO_PLAN"].to_s.start_with?("ch7story")
@@ -45,12 +46,6 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch7story")
       stop
       log("done")
       exit
-    end
-
-    def c7_goto(map, x, y, dir)
-      $game_temp.player_new_map_id = map; $game_temp.player_new_x = x; $game_temp.player_new_y = y
-      $game_temp.player_new_direction = dir; $game_temp.player_transferring = true
-      c7_run(300, 5) { $game_map.map_id == map && !$game_temp.player_transferring }
     end
 
     def c7_busy?
@@ -194,6 +189,41 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch7story")
         "map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y} shot=#{@shots.inspect}"
     end
 
+    CHAIN_DIR = "/tmp/prismfall_chain"
+
+    # the end of one chapter's walk, saved as a real save file, is where the next chapter's walk starts
+    def c7_chain_save(name)
+      Dir.mkdir(CHAIN_DIR) if !Dir.exist?(CHAIN_DIR)
+      Game.save("#{CHAIN_DIR}/#{name}.rxdata", safe: true)
+      log("RESULT chain saved #{CHAIN_DIR}/#{name}.rxdata: #{c7_state}")
+    end
+
+    def c7_chain_load(name)
+      path = "#{CHAIN_DIR}/#{name}.rxdata"
+      return false if ENV["CH7_CHAIN"] == "0" || !File.exist?(path)
+      Game.load(SaveData.read_from_file(path))
+      c7_names
+      $scene.disposeSpritesets rescue nil
+      $scene.createSpritesets
+      $game_map.need_refresh = true
+      log("RESULT start: loaded Chapter 6's end (#{path}, saved by ch6/010's walk): STORY_CHAPTER=#{$game_variables[102]} " \
+          "CH6_STEP=#{$game_variables[126]} drillsite=#{(pf_choice(:ch6_drillsite) rescue nil).inspect} badges=#{$player.badge_count} " \
+          "party=#{$player.party.map { |pk| "#{pk.species}#{pk.level}" }.join(',')} #{c7_state}")
+      return true
+    end
+
+    # walk onto an exit tile and through it (a real warp / door / edge: no teleport)
+    def c7_exit(label, tx, ty, want)
+      ok, f = c7_walk(tx, ty, :touch, [], 20000)
+      c7_run(900, 5) { $game_map.map_id == want && c7_idle? }
+      log("RESULT walk #{label}: ok=#{ok} #{c7_state} battles=#{Ch7Cap.battles.length} frames=#{f}")
+      c7_fail("#{label}: on map #{$game_map.map_id}, not #{want}") if $game_map.map_id != want
+    end
+
+    def c7_settle(limit = 3000)
+      c7_run(limit, 20) { c7_idle? && $game_map.events.values.none?(&:starting) }
+    end
+
     def run
       self.started = true
       File.write("#{DemoRun::ROOT}/demo.log", "") rescue Dir.mkdir(DemoRun::ROOT)
@@ -206,35 +236,47 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch7story")
       $player.name = "Wren"
       $PokemonSystem.textspeed = 2
       $PokemonSystem.battlescene = 1
-      $player.party = [DemoRun.mon(:SWAMPERT, 35, [:SURF, :EARTHQUAKE, :ICEBEAM, :PROTECT]),
-                       DemoRun.mon(:GARDEVOIR, 35, [:PSYCHIC, :MOONBLAST, :THUNDERBOLT, :PROTECT])]
-      5.times { |i| $player.badges[i] = true }
-      $game_variables[102] = 7
-      $game_variables[127] = 1                         # BY HAND: 633 "Down" (not built) sets 0 -> 1
-      log("RESULT by hand: V127 0 -> 1 (633 the Gutterfall is not built)")
-      $game_map.setup(220)
-      $game_player.moveto(15, 6); $game_player.turn_down
-      $scene.disposeSpritesets rescue nil
-      $scene.createSpritesets
-      $game_map.need_refresh = true
       self.every = [(ENV["CH7_EVERY"] || 30).to_i, 15].max
-      self.auto = true
       t0 = System.uptime
+      if !c7_chain_load("ch6_end")
+        # no chain save: Chapter 6's end state as its walk leaves it (620, Juno's letter read, :ch6_drillsite :hollow)
+        $player.party = [DemoRun.mon(:SWAMPERT, 35, [:SURF, :EARTHQUAKE, :ICEBEAM, :PROTECT]),
+                         DemoRun.mon(:GARDEVOIR, 35, [:PSYCHIC, :MOONBLAST, :THUNDERBOLT, :PROTECT])]
+        5.times { |i| $player.badges[i] = true }
+        $game_variables[101] = 2; $game_variables[102] = 7; $game_variables[126] = 9
+        [115, 116, 117].each { |i| $game_switches[i] = true }
+        pf_choose(:ch6_drillsite, (ENV["CH7_DRILLSITE"] || "hollow").to_sym) rescue nil
+        $game_map.setup(620)
+        $game_player.moveto(62, 41); $game_player.turn_right
+        $scene.disposeSpritesets rescue nil
+        $scene.createSpritesets
+        $game_map.need_refresh = true
+        log("RESULT start: Chapter 6's end state BUILT (no chain save; a re-test, not the verifying run): #{c7_state}")
+      end
+      self.auto = true
       if ENV["CH7_FROM"] == "gym"                      # debug shortcut: the first half's state, set by hand
         $game_variables[127] = 4; $game_variables[128] = 2; $game_switches[118] = true; $game_switches[119] = true
         pf_choose(:ch7_ledger, :reassure) rescue nil
-        log("RESULT by hand (CH7_FROM=gym): V127 4, V128 2, S118, S119, :ch7_ledger :reassure")
+        $game_map.setup(220); $game_player.moveto(37, 31); $scene.disposeSpritesets rescue nil; $scene.createSpritesets
+        log("RESULT by hand (CH7_FROM=gym, a re-test): V127 4, V128 2, S118, S119, :ch7_ledger :reassure")
         return c7_second_half(t0)
       end
-      if ENV["CH7_FROM"] == "ward"                     # debug shortcut: through Gym 6, set by hand
-        $game_variables[127] = 5; $game_variables[128] = 1; $game_switches[118] = true; $game_switches[119] = true
-        $player.badges[5] = true
-        pf_choose(:ch7_ledger, :reassure) rescue nil
-        log("RESULT by hand (CH7_FROM=ward): V127 5, V128 1, S118, S119, badge 6, :ch7_ledger :reassure")
-        c7_shots(true)
-        return c7_ward(t0)
-      end
       c7_shots(true)
+      # --- the Leach Road, walked: 620 -> 632 -> 621 (the Escort) -> 630 -> 634 -> 633
+      c7_settle
+      c7_exit("620 -> 632 the Kneeling Stones", 129, 35, 632)
+      c7_exit("632 -> 621 the Leach Canyons", 36, 53, 621)
+      c7_exit("621 -> 630 Charwell (over the Escort strip)", 58, 55, 630)
+      log("RESULT escort: drillsite=#{(pf_choice(:ch6_drillsite) rescue nil).inspect} escort=#{pfm_get(:ch7_escort).inspect} " \
+          "battles=#{Ch7Cap.battles.inspect}")
+      c7_fail("the Escort did not play on the hollow branch") if pf_choice(:ch6_drillsite) == :hollow && pfm_get(:ch7_escort) != true
+      c7_exit("630 -> 634 Wormwood Lea", 37, 55, 634)
+      c7_exit("634 -> 633 the Gutterfall", 38, 53, 633)
+      # --- 633 "Down": the lift-cage (0 -> 1), down to 220
+      ok, f = c7_walk(40, 93, :touch, [], 20000)
+      c7_run(3000, 5) { $game_map.map_id == 220 && c7_idle? }
+      log("RESULT down: ok=#{ok} #{c7_state} frames=#{f}")
+      c7_fail("\"Down\" did not take the cage to 220 at CH7_STEP 1") if $game_map.map_id != 220 || $game_variables[127] < 1
       # --- 220: the arrival
       f = c7_run(3000) { c7_selfsw("Arrival (Mirefen)") && c7_idle? }
       log("RESULT arrival: selfA=#{c7_selfsw('Arrival (Mirefen)').inspect} #{c7_state} frames=#{f}")
@@ -260,21 +302,27 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch7story")
       log("RESULT R.A. + J2: ok=#{ok} ch7_ledger=#{pf_choice(:ch7_ledger).inspect} bond=#{(Prismfall::Bonds.get(:JUNO) rescue (pf_bond(:JUNO) rescue '?'))} " \
           "battles=#{Ch7Cap.battles.inspect} #{c7_state} frames=#{f + f2}")
       c7_fail("J2 did not reach 3 / S118") if $game_variables[127] < 3 || !$game_switches[118]
-      # --- out to 220: offer 2 walks up the walkway
-      c7_goto(220, 31, 12, 2)
-      f = c7_run(3000) { c7_selfsw("Offer 2 (walkway)") && c7_idle? }
-      log("RESULT offer 2: selfA=#{c7_selfsw('Offer 2 (walkway)').inspect} #{c7_state} frames=#{f}")
-      c7_fail("offer 2 did not play") if !c7_selfsw("Offer 2 (walkway)")
-      # --- 648 the Weeping Fen is not built: Wick by hand
-      $game_variables[127] = 4; $game_switches[119] = true; $game_map.need_refresh = true
-      log("RESULT by hand: V127 3 -> 4, S119 (648 the Weeping Fen is not built)")
+      # --- out to 220: offer 2 walks up the walkway; the medicine-runner goes to the Fen at dusk, Corvin points
+      c7_exit("223 -> 220", 12, 18, 220)
+      f = c7_run(6000) { c7_selfsw("Offer 2 (walkway)") && c7_selfsw("The Fen (dusk)") && c7_idle? }
+      log("RESULT offer 2 + the medicine-runner: offer2=#{c7_selfsw('Offer 2 (walkway)').inspect} " \
+          "runner=#{c7_selfsw('The Fen (dusk)').inspect} #{c7_state} frames=#{f}")
+      c7_fail("offer 2 / the medicine-runner did not play") if !c7_selfsw("Offer 2 (walkway)") || !c7_selfsw("The Fen (dusk)")
+      # --- 648 the Weeping Fen: Field Notes, Brother Wick (3 -> 4, S119)
+      c7_exit("220 -> 648 the Weeping Fen (south pier)", 21, 39, 648)
+      ok, f = c7_walk(37, 33, :use, [], 20000)
+      f2 = c7_run(6000) { $game_variables[127] >= 4 && c7_idle? }
+      log("RESULT wick: ok=#{ok} fen_notes=#{pfm_get(:ch7_fen_notes).inspect} talkdown=#{(pf_cond('standing(:HOLLOW) >= 4 || choice(:ch5_lowlight_testimony) == :someone_else') rescue '?').inspect} " \
+          "battles=#{Ch7Cap.battles.last.inspect} #{c7_state} frames=#{f + f2}")
+      c7_fail("Brother Wick did not reach 4 / S119") if $game_variables[127] < 4 || !$game_switches[119]
+      c7_exit("648 -> 220 (north-west pier)", 18, 0, 220)
       # --- 223: Invoice
-      c7_goto(223, 12, 17, 8)
+      c7_exit("220 -> 223", 31, 11, 223)
       f = c7_run(4000) { c7_selfsw("Invoice") && c7_idle? }
       log("RESULT invoice: selfA=#{c7_selfsw('Invoice').inspect} story_items=#{(PrismfallMaps.flags[:story_items] rescue nil).inspect} #{c7_state} frames=#{f}")
       c7_fail("Invoice did not play") if !c7_selfsw("Invoice")
       # --- 220: offer 3 at the Center steps
-      c7_goto(220, 10, 19, 8)
+      c7_exit("223 -> 220", 12, 18, 220)
       ok, f = c7_walk(10, 17, :use)
       $game_player.turn_down                           # away from her: the plan's USE presses must not talk again
       log("RESULT offer 3: ok=#{ok} #{c7_state} frames=#{f}")
@@ -287,7 +335,6 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch7story")
       c7_shots(false)
       Ch7Cap.gym = true
       n0 = Ch7Cap.battles.length
-      c7_goto(220, 37, 31, 8)
       c7_g6("the door", 220, 37, 29, :touch, [], 230)
       c7_g6("230 bench: fill 3", 230, 6, 9, :use, [0, 6])
       c7_g6("230 funnel <- 3", 230, 14, 9, :use, [0])
@@ -311,20 +358,22 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch7story")
       log("RESULT gym 6: badge6=#{$player.badges[5].inspect} TM84=#{$bag.quantity(:TM84)} battles=#{Ch7Cap.battles[n0..-1].inspect} " \
           "#{c7_state} frames=#{f}")
       c7_fail("Gym 6 did not end on CH7_STEP 5 with the badge") if $game_variables[127] < 5 || !$player.badges[5]
+      c7_exit("233 -> 230 (the fast-exit lift)", 16, 13, 230)
+      c7_exit("230 -> 220", 10, 16, 220)
       c7_ward(t0)
     end
 
     def c7_ward(t0)
       # --- 220: the Ward Night, then the close
-      c7_goto(220, 31, 14, 8)
-      ok, f = c7_walk(31, 12, :touch)
+      ok, f = c7_walk(31, 12, :touch, [], 20000)
       f2 = c7_run(20000) { $game_variables[127] >= 7 && $game_map.map_id == 220 && c7_idle? }
       log("RESULT ward night + close: ward_night=#{pfm_get(:ch7_ward_night).inspect} STORY_CHAPTER=#{$game_variables[102]} " \
           "quest=#{($PokemonGlobal.pf_quests[:eighteen_roads] rescue nil).inspect} story_items=#{(PrismfallMaps.flags[:story_items] rescue nil).inspect} " \
           "#{c7_state} frames=#{f + f2} secs=#{(System.uptime - t0).round(1)}")
       c7_fail("the chapter did not close (V127 #{$game_variables[127]})") if $game_variables[127] < 7 || $game_variables[102] != 8
-      c7_run(60, 60) { true }
+      c7_settle(600)
       self.auto = false
+      c7_chain_save("ch7_end")
       stop
       log("done")
     end
