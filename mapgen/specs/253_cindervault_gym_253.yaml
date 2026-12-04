@@ -71,7 +71,10 @@ events:
       - 'Brann: I''m not going to make it, there''s a Sovereign''s man in town.'
       - if: $game_switches[339]
         then: ['\pf[BRANN,happy,,Warden Brann]Brann: Ha! Found the cracked one. Aye. Some things you break on purpose.']
-      - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Seven badges. The road west goes down to Ironreach and the Conclave.")'}
+      - {script: "$PokemonGlobal.pf_quests.delete(:ch6_eighteen_roads) rescue nil\nif !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"Seven badges. The road west\
+          \ goes down to Ironreach and the Conclave.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"Seven badges. The road west goes down to Ironreach\
+          \ and the Conclave.\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — Seven badges. The road west goes down to Ironreach\
+          \ and the Conclave.\"))\nend"}
       - if: $game_variables[129] < 5
         then:
         - var: [CH8_STEP, 5]

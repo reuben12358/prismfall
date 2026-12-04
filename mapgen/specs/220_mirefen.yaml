@@ -941,9 +941,10 @@ events:
         - turn_down
         wait: true
     - '\pf[WENLOW,happy,,Wenlow (lift)]Wenlow: Come back! Bring Juno! Bring snacks! Bring weather!'
-    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"Earn the seventh badge in Cindervault, across Lake Sallow into Ashkaar.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text]\
-        \ = \"Earn the seventh badge in Cindervault, across Lake Sallow into Ashkaar.\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen\
-        \ Roads\\\" — Earn the seventh badge in Cindervault, across Lake Sallow into Ashkaar.\"))\nend"}
+    - {script: "$PokemonGlobal.pf_quests.delete(:ch6_eighteen_roads) rescue nil\nif !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"Earn the seventh badge in Cindervault,\
+        \ across Lake Sallow into Ashkaar.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"Earn the seventh badge in Cindervault, across Lake Sallow into\
+        \ Ashkaar.\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — Earn the seventh badge in Cindervault, across Lake Sallow\
+        \ into Ashkaar.\"))\nend"}
     - var: [CH7_STEP, 7]
     - var: [STORY_CHAPTER, 8]
     trigger: autorun

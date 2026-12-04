@@ -298,7 +298,8 @@ CLOSE = [
     MV('player', ['turn_up']),
     MV('Wenlow (lift)', show('WENLOW', 2) + [{'script': 'moveto(16, 6)'}, 'step_anime_on'] + ['turn_left', 'wait 4', 'turn_right', 'wait 4'] * 3 + ['turn_down']),
     P('WENLOW', 'happy', "Come back! Bring Juno! Bring snacks! Bring weather!", '', 'Wenlow (lift)'),
-    S('if !pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the seventh badge in Cindervault, across Lake Sallow into Ashkaar.")\n'
+    S('$PokemonGlobal.pf_quests.delete(:ch6_eighteen_roads) rescue nil\n'     # one "Eighteen Roads" entry from here on
+      'if !pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the seventh badge in Cindervault, across Lake Sallow into Ashkaar.")\n'
       '  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = "Earn the seventh badge in Cindervault, across Lake Sallow into Ashkaar."\n'
       '  pbMessage("\\\\se[GUI save choice]" + _INTL("QUEST LOG: \\"Eighteen Roads\\" — Earn the seventh badge in Cindervault, across Lake Sallow into Ashkaar."))\n'
       'end'),

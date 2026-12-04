@@ -292,7 +292,12 @@ def pages_249(spec_events):
 
 
 # ============================================================================================ 243 / 240: the town's beats
-QUEST = lambda text: S('pfm_quest(:eighteen_roads, "Eighteen Roads", "%s")' % text)
+# the quest log's one "Eighteen Roads" entry, updated in place (pfm_quest only creates; Ch6 kept its own id)
+QUEST = lambda text: S('$PokemonGlobal.pf_quests.delete(:ch6_eighteen_roads) rescue nil\n'
+                       'if !pfm_quest(:eighteen_roads, "Eighteen Roads", "%s")\n'
+                       '  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = "%s"\n'
+                       '  pbMessage("\\\\se[GUI save choice]" + _INTL("QUEST LOG: \\"Eighteen Roads\\" — %s"))\n'
+                       'end' % (text, text, text))
 DRUMS = S('6.times { |i| pbSEPlay("Anim/Earth4", 90, (i.even? ? 60 : 50)); pfm_shake(1, 20, 3); pbWait(0.42) }')
 
 THE_HUG = [   # 243, CH8_STEP 3 -> 4: in through the gate
