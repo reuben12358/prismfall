@@ -159,7 +159,7 @@ events:
     - {wait: 10}
     - {script: 'pfm_face("Sahar", :player)'}
     - '\pf[SAHAR,neutral,,Sahar]Sahar: Bastian sent you. He thinks I won''t ask for help. He''s right.'
-    - 'Sahar: I''m not asking. I''m *telling you* where the stairs are.'
+    - 'Sahar: I''m not asking. I''m TELLING you where the stairs are.'
     - selfswitch: [A, true]
     trigger: autorun
     move: fixed

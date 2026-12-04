@@ -1055,7 +1055,7 @@ events:
     - 'Bastian: And men in white coats with little gold suns on their pockets, watching the dials.'
     - {script: pfm_scar(1)}
     - '\pf[BASTIAN,neutral,,Bastian Ore (Lamp-Room)]Bastian: When the Crown cracked, the dials jumped. They weren''t surprised.'
-    - '\pf[BASTIAN,angry,,Bastian Ore (Lamp-Room)]Bastian: They were *pleased*.'
+    - '\pf[BASTIAN,angry,,Bastian Ore (Lamp-Room)]Bastian: They were PLEASED.'
     - '\pf[BASTIAN,sad,,Bastian Ore (Lamp-Room)]Bastian: Then Valen said "find the child". And Morwen Vane threw herself over a little thing in a Choir ribbon. And
       the next week Morwen was ruined, and nobody ever asked me what I saw.'
     - 'Bastian: I never told. I was afraid. I''m still afraid.'

@@ -504,7 +504,7 @@ ACCOUNT = [
     # under your collar, the scar stings: once, the way a cut stings when someone else says the word "cut"
     S('pfm_scar(1)'),
     say('BASTIAN', "When the Crown cracked, the dials jumped. They weren't surprised.", LAMPROOM),
-    say('BASTIAN', "They were *pleased*.", LAMPROOM, 'angry'),
+    say('BASTIAN', "They were PLEASED.", LAMPROOM, 'angry'),
     say('BASTIAN', "Then Valen said \"find the child\". And Morwen Vane threw herself over a little thing in a Choir ribbon. And the next week Morwen was ruined, and nobody ever asked me what I saw.", LAMPROOM, 'sad'),
     N('Bastian', "I never told. I was afraid. I'm still afraid."),
     N('Bastian', "Seventy-four, and I still sleep with a lamp lit."),
@@ -845,7 +845,7 @@ def events_201():
 SAHAR_HELLO = [
     {'wait': 10}, S('pfm_face("Sahar", :player)'),                                  # sleeves rolled, sand in her hair
     say('SAHAR', "Bastian sent you. He thinks I won't ask for help. He's right.", 'Sahar'),
-    N('Sahar', "I'm not asking. I'm *telling you* where the stairs are."),
+    N('Sahar', "I'm not asking. I'm TELLING you where the stairs are."),
     {'selfswitch': ['A', True]}]
 
 
