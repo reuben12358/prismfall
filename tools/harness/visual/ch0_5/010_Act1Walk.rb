@@ -247,6 +247,13 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
           r = w_plan(gs)
           if !r
             nopath += 1
+            if nopath == 1
+              sol = w_solid; px, py = $game_player.x, $game_player.y
+              nb = W_DIRS.keys.map { |d| "#{d}:#{w_next(px, py, d, sol).inspect}" }.join(" ")
+              nb2 = W_DIRS.keys.map { |d| "#{d}:#{w_next(px, py + 1, d, sol).inspect}" }.join(" ")
+              log("  no path for #{label}: warps=#{@w_warps.to_a.first(3).inspect}(#{@w_warps.length}) webs=#{!@w_webs.nil?} " \
+                  "from #{px},#{py}: #{nb} | from #{px},#{py + 1}: #{nb2}")
+            end
             w_fail("#{label}: no way to #{gs.keys.first(6).inspect} from #{$game_player.x},#{$game_player.y}") if nopath > 300
             next
           end
@@ -392,7 +399,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
     def w_save(tag)
       Dir.mkdir("/tmp/act1") rescue nil
       Dir.mkdir(Act1::SAVES) rescue nil
-      ok = Game.save("#{Act1::SAVES}/#{tag}.rxdata")
+      ok = Game.save("#{Act1::SAVES}/#{tag}.rxdata", safe: true)
       log("RESULT checkpoint #{tag}: saved=#{ok} #{w_state}")
     end
 
@@ -439,6 +446,9 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
         Game.start_new                # PrismfallMaps.apply_start_position: the Dovetail's deck
       else
         Game.load(SaveData.read_from_file("#{Act1::SAVES}/#{from}.rxdata"))
+        $game_system.map_interpreter.setup(nil, 0) if $game_system.map_interpreter.running?
+        $map_factory.setup($game_map.map_id)   # the save keeps its maps' events: read the rebuilt map instead
+        $game_player.center($game_player.x, $game_player.y)
       end
       $scene.disposeSpritesets rescue nil
       $scene.createSpritesets
