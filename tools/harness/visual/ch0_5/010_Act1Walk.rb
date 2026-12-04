@@ -91,6 +91,11 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
              $game_player.jumping? || $game_map.events.values.any?(&:starting)
     end
 
+    def w_story_busy?
+      return $game_system.map_interpreter.running? || $game_temp.player_transferring || $game_player.move_route_forcing ||
+             $game_temp.message_window_showing || $game_temp.in_battle || $game_map.events.values.any?(&:starting)
+    end
+
     def w_state
       return "map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y} ACT=#{$game_variables[101]} " \
              "CH=#{$game_variables[102]} CH4=#{$game_variables[124]} CH5=#{$game_variables[125]} " \
@@ -182,7 +187,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
           prev[n] = [c, d]
           if goals.key?(n)
             dirs = []; k = n
-            while prev[k]; dirs.unshift(prev[k][1]); k = prev[k][0]; end
+            while prev[k]; dirs.unshift([prev[k][1], k]); k = prev[k][0]; end
             return [dirs, n]
           end
           q << n
@@ -203,7 +208,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
         w_fail("#{label}: no result after #{limit} frames") if f > limit
         if w_busy?
           seen = true if acted
-          dirs = nil
+          dirs = nil if w_story_busy?      # an event / battle / transfer moved things: plan again after it
           next
         end
         return true if want_map && want_map.include?($game_map.map_id)
@@ -238,6 +243,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
           end
           dirs, goal = r[0], r[1]
           @w_goal = gs[goal]
+          @w_at = [$game_player.x, $game_player.y]
         end
         if dirs.empty?
           kind, d = @w_goal
@@ -255,10 +261,12 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
           acted = f; seen = false; dirs = nil
           next
         end
-        d = dirs.shift
-        x0, y0 = $game_player.x, $game_player.y
+        if [$game_player.x, $game_player.y] != @w_at    # blocked (someone stepped in the way) or pushed: plan again
+          dirs = nil
+          next
+        end
+        d, @w_at = dirs.shift
         $game_player.move_generic(d)
-        dirs = nil if $game_player.x == x0 && $game_player.y == y0 && !$game_player.moving? && !$game_player.jumping?
       end
     end
 
