@@ -200,7 +200,7 @@
 - [x] Gym 6 proofs on Gemini's built 230-232 (4bb543e9): `mapgen/puzzles/infirmary.py` (230 2 moves, 231 7, 232 16 / 3264 states, rating 6 at its cap; no soft-lock; Quiet Alcove mastery 19 moves).
 - [x] Story layer (fc9efd4a, 837ade58): `mapgen/layouts/story_ch7.py` + `mapgen/ruby/021_QuietWard.rb` on Gemini's 220 / 223 / 230 / 233; MERIDIAN_DIRECTORATE "Officer" v7 + v77 for 621 (c013fba2). Engine: the second half (Gym 6 walked, Corvin, the Ward Night, the close) passes.
 - [x] Real engine (`tools/harness/visual/ch7/010_Ch7StoryCapture.rb`, plan `ch7story`): CH7_STEP 1 -> 2 (223 Quiet Ward) -> 3 (J2, :ch7_ledger; reassure and name_him both played) -> [648 by hand] 4 -> Invoice -> offer 3 refused -> Gym 6 walked -> 5 (233) -> Ward Night -> 6 -> close -> 7, STORY_CHAPTER 8. By hand only: 0 -> 1 (633) and 3 -> 4 + S119 (648). GO_SWEET_TOOTH fired on a third acceptance in an earlier run. GIF: docs/cutscene_previews/ch07_key_events.gif (199987d7). REVIEW verdict ec9c935d.
-- [ ] Left: maps 632 / 621 / 630 / 634 / 633 / 648 / 644-645 (what each needs: mapgen/REFINE_QUEUE.md, "Chapter 7 on your Mirefen"); when 633 / 648 exist, stage "Down" and "Brother Wick" there (V127 0 -> 1, 3 -> 4) and drop the plan's hand-set steps. The Quiet Ward intro is not in the GIF (it plays inside the door walk). A roof for 223 (requested from Gemini). Packaging/captures must run `mapgen/export_tilesets_rxdata.py` (Gym 6 switch names).
+- [x] (2026-12-04, Ch6-8 agent) Maps 632 / 621 / 630 / 634 / 633 / 648 / 644 now carry the script's beats (story_ch7.py): "Down" on 633's cage (0 -> 1), Brother Wick on 648 (3 -> 4, S119), the Escort on 621, the medicine-runner at dusk on 220; the plan's hand-set steps are gone (see the Ch6-8 status below). Was: when 633 / 648 exist, stage "Down" and "Brother Wick" there (V127 0 -> 1, 3 -> 4) and drop the plan's hand-set steps. The Quiet Ward intro is not in the GIF (it plays inside the door walk). A roof for 223 (requested from Gemini). Packaging/captures must run `mapgen/export_tilesets_rxdata.py` (Gym 6 switch names).
 
 ## Status: Gemini overnight integration audit (5f233ad2..d543a354) (Claude, 2026-11-27)
 *Running note so the work can be picked up. Checker: `python3 -I tools/check_map_events.py --range 5f233ad2..d543a354`.*
@@ -240,7 +240,7 @@
 - [x] Real engine: `tools/harness/visual/ch6/010_Ch6StoryCapture.rb` (plan `ch6story`) walks CH6_STEP 0 -> 9 with no
   step set by hand (Gym 5 walked, both ends of :ch6_drillsite's sanctuary branch, K3, STORY_CHAPTER 7). GIF:
   `docs/cutscene_previews/ch06_key_events.gif` (1.4 MB).
-- [ ] Waiting on maps: 602 Candle Down and 603 the Highwold (script beats + six routes.py trainers; no step there).
+- [x] (2026-12-04) 602 Candle Down and 603 the Highwold: the script's beats on Gemini's maps (story_ch6.py), its six routes.py trainers already placed by Gemini; walked in the Ch6 run.
 - [x] All three `:ch6_drillsite` branches walked to the chapter close (`CH6_CHOICES=0,0,1,0` / `0,1,1,0` / `0,2,1,0`:
   Sergeant v6, Bereaved v7 + the Mandate Pass, sanctuary). Not walked: 612's "someone_else" testimony branch, the K3 /
   Sahar retry lines after a loss.
@@ -266,8 +266,8 @@
   The walker now also counts a target that the plan's USE press starts by itself (253's causeway faces Brann).
 - [x] `:ashkaar_watched` (story/29 line 146): 240's "Oath-Guard (escort)" at (31, 38) shows when the flag is set (checked
   in the engine with the flag set by hand) and leaves at CH8_STEP 10.
-- [ ] `:ashkaar_watched` setter: map 652, the Pyre Road oath-gate ("Say True"), is not built. Whoever builds it: the
-  "(Say nothing.)" branch calls `pfm_set(:ashkaar_watched)`.
+- [x] (2026-12-04) `:ashkaar_watched` setter: 652's oath-gate "Say True" (story_ch8.py), its "(Say nothing.)" branch; the
+  escort on 240 is now read in the walk with the flag set by the oath, not by hand.
 - [x] `docs/cutscene_previews/ch08_key_events.gif` (1.42 MB, 35 frames from a sparse real-engine run; frames deleted).
 
 ### Reach checks + Trials on the new maps (Trials agent, 2026-11-27) - status
