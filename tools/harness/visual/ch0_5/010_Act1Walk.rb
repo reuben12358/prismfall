@@ -188,7 +188,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
     # :touch (move into it) / :edge (move off the map). Returns true once the action has run (or, with want_map, once
     # the map is want_map). Fails the run when no way is found for 300 tries.
     def w_drive(label, limit = 30000, want_map: nil, &goals_fn)
-      f = 0; nopath = 0; acted = nil; seen = false; map0 = $game_map.map_id; tries = 0
+      f = 0; nopath = 0; acted = nil; seen = false; map0 = $game_map.map_id; tries = 0; @w_ban = {}
       dirs = nil; goal = nil
       loop do
         w_frame
@@ -208,11 +208,20 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
             next if f - acted < 50
           end
           tries += 1
+          fx = $game_player.x + (W_DIRS[$game_player.direction] || [0, 0])[0]
+          fy = $game_player.y + (W_DIRS[$game_player.direction] || [0, 0])[1]
+          info = $game_map.events.values.select { |e| e.at_coordinate?(fx, fy) || e.at_coordinate?($game_player.x, $game_player.y) }.map do |e|
+            "#{e.id}:#{e.name}@#{e.x},#{e.y} trig=#{e.trigger} over=#{e.over_trigger?} list=#{e.list&.length} start=#{e.starting}"
+          end
+          log("  try #{tries} for #{label}: at #{$game_player.x},#{$game_player.y} dir=#{$game_player.direction} " \
+              "fix=#{$game_player.direction_fix} lock=#{$game_player.instance_variable_get(:@locked)} facing #{fx},#{fy}: #{info.join(' | ')}")
           w_fail("#{label}: the action did nothing (#{tries} tries)") if tries > 4
+          @w_ban[[$game_player.x, $game_player.y]] = true if !want_map
           acted = nil; dirs = nil
         end
         if !dirs
           gs = goals_fn.call
+          gs = gs.reject { |k, _v| @w_ban[k] } if @w_ban.length < gs.length
           w_fail("#{label}: no goal tile on map #{$game_map.map_id}") if gs.empty?
           r = w_plan(gs)
           if !r
