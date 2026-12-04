@@ -184,20 +184,66 @@ events:
   name: Kestrel (The Envelope Ch10)
   at: [43, 47]
   pages:
-  - graphic: {sprite: KESTREL, dir: down}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_variables[131] >= 2\n  pbMessage(_INTL(\"The stone station-bench sits empty in the cool downs breeze. A faint fleck of gold sealing-wax glints\
-        \ between the flagstones.\"))\nelse\n  pbMessage(_INTL(\"(On the station bench sits Kestrel in his oversized black coat, turning a thick envelope with a gold\
-        \ sunburst wax seal over and over. He sees you and tucks it inside his coat.)\"))\n  pbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: Don't. It's post. People\
-        \ get post.\"))\n  pbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: I said don't.\"))\n  pbMessage(_INTL(\"(Kestrel stands up sharply and walks away east along\
-        \ the windy edge of the downs, taking the long way round toward Zenith.)\"))\n  $game_variables[131] = 2\n  $game_map.need_refresh = true\nend"}
-  - cond:
-      var: [131, 2]
-    trigger: action
     through: true
-    commands: [The station bench sits quiet in the wind off Elowen's downs.]
+    story: ch10
+  - commands:
+    - {wait: 20}
+    - {script: 'pfm_walk_to(:player, 41, 48)'}
+    - move:
+        who: player
+        route: [turn_right]
+        wait: true
+    - move:
+        who: Kestrel (The Envelope Ch10)
+        route:
+        - turn_down
+        - {wait: 16}
+        - turn_left
+        - {wait: 16}
+        - turn_down
+        - {wait: 16}
+        wait: true
+    - move:
+        who: Kestrel (The Envelope Ch10)
+        route: [turn_left]
+        wait: true
+    - anim: [Kestrel (The Envelope Ch10), 3]
+    - {wait: 10}
+    - {script: 'pbSEPlay("GUI menu close", 50, 80)'}
+    - '\pf[KESTREL,neutral,,Kestrel (The Envelope Ch10)]Kestrel: Don''t.'
+    - 'Kestrel: It''s post. People get post.'
+    - {wait: 30}
+    - '\pf[KESTREL,angry,,Kestrel (The Envelope Ch10)]Kestrel: I said don''t.'
+    - move:
+        who: Kestrel (The Envelope Ch10)
+        route:
+        - through_on
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: true
+    - var: [CH10_STEP, 2]
+    trigger: autorun
+    move: fixed
+    graphic: {sprite: KESTREL, dir: down}
+    cond:
+      var: [CH10_STEP, 1]
+    story: ch10
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 2]
+    through: true
+    story: ch10
 - type: event
   name: Lanternroot Trials Board
   at: [28, 17]
@@ -213,8 +259,9 @@ events:
   - graphic: {sprite: NPC 14, dir: right}
     trigger: action
     move: fixed
-    commands: ['Fungus-Grower: We grow on the roots. The miners dig past the roots.', 'Fungus-Grower: Every year we argue about it. Every year the roots win, because
+    commands: ['Fungus-grower: We grow on the roots. The miners dig past the roots.', 'Fungus-grower: Every year we argue about it. Every year the roots win, because
         the roots don''t come to the meeting.']
+    story: ch10
 - type: event
   name: Miner's Wife (Bleeding Root Quest)
   at: [54, 37]
@@ -222,14 +269,9 @@ events:
   - graphic: {sprite: NPC 08, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_switches[822]\n  pbMessage(_INTL(\"Miner's Wife: Thank you for showing me that crimson resin, traveller. The elder growers have sealed the\
-        \ eastern grotto with lamp-moss poultices so the root heals.\"))\nelsif $game_switches[813]\n  pbMessage(_INTL(\"Miner's Wife: You found the bleeding root\
-        \ down in the Rootdeep?! Let me see that crimson resin... Oh, mercy — that's a fresh Directorate survey axe-mark!\"))\n  pbMessage(_INTL(\"Miner's Wife: Take\
-        \ this Big Root, Luminous Moss, and Full Heal for bringing word before they cut any deeper! The growers will tend the wound tonight.\"))\n  pbReceiveItem(:BIGROOT)\n\
-        \  pbReceiveItem(:LUMINOUSMOSS)\n  pbReceiveItem(:FULLHEAL)\n  $game_switches[822] = true\nelse\n  pbMessage(_INTL(\"Miner's Wife: There's a root in the low\
-        \ field down in the Rootdeep that bleeds when you cut it. Red. Real blood, near as anyone can tell.\"))\n  pbMessage(_INTL(\"Miner's Wife: Nobody's cut it\
-        \ in thirty years. Somebody cut it last week. If you find it down in the east grotto, bring me word!\"))\nend"}
+    commands: ['Miner''s Wife: There''s a root in the low field that bleeds when you cut it.', 'Miner''s Wife: Red. Real blood, near as anyone can tell.', 'Miner''s
+        Wife: Nobody''s cut it in thirty years. Somebody cut it last week.']
+    story: ch10
 - type: event
   name: Ore-Weighing Clerk
   at: [58, 39]

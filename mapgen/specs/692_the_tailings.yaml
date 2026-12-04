@@ -103,7 +103,13 @@ events:
   - graphic: {sprite: NPC 18, dir: down}
     trigger: action
     move: fixed
-    commands: ['Sledging Boy: They put a barrier at the bottom of the biggest slag cone! It''s the best jump in Nadir now!']
+    commands:
+    - 'Sledging Boy: They put a barrier at the bottom! It''s the best jump in Nadir now!'
+    - {script: 'pfm_face("Directorate Barrier Officer", :player) rescue nil'}
+    - 'Directorate Officer: It is NOT a jump.'
+    - {wait: 30}
+    - 'Directorate Officer: ...It''s quite a good jump.'
+    story: ch10
 - type: event
   name: Directorate Barrier Officer
   at: [57, 31]
@@ -111,13 +117,17 @@ events:
   - graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: left}
     trigger: action
     move: fixed
-    commands: ['Directorate Officer: It is NOT a jump.', 'Directorate Officer: ...It''s quite a good jump.']
+    commands:
+    - 'Directorate Officer: It is NOT a jump.'
+    - {wait: 30}
+    - 'Directorate Officer: ...It''s quite a good jump.'
+    story: ch10
 - type: sign
   name: Mandate Barrier Notice
   at: [50, 31]
   post: false
-  text: 'NOTICE: "BY MANDATE OF THE ACCORD (CONCLAVE OF AF 300): THE DIRECTORATE OPERATES IN ALL LATTICE TERRITORIES."\nUnder it, chalked: "NOT OURS. — the Hollow".
-    Under that, a hammer, scrubbed half out.'
+  text: '"BY MANDATE OF THE ACCORD (CONCLAVE OF AF 300): THE DIRECTORATE OPERATES IN ALL LATTICE TERRITORIES." Under it, chalked: "NOT OURS. — the Hollow". Under
+    that, a hammer, scrubbed half out.'
 - type: event
   name: Buried Engine House Secret
   at: [18, 13]
@@ -141,7 +151,7 @@ events:
   name: Tailings Road Sign
   at: [90, 36]
   post: false
-  text: THE TAILINGS — Nadir. ← the Rootdeep & Lift Road · → Ironreach · ↓ Grudgestone Quarry & Echo Coliseum. Mind the cones. They move.
+  text: THE TAILINGS — Nadir. ← Ironreach · → the Rootdeep & the Lift Road. Mind the cones. They move.
 - type: sign
   name: Grudgestone Quarry Sign
   at: [46, 62]

@@ -46,366 +46,648 @@ events:
   name: Root-Node 1
   at: [12, 16]
   pages:
-  - graphic: {tile: 22890}
+  - commands:
+    - {script: "if !$game_switches[846]\n  $game_switches[846] = true\n  pbSEPlay(\"Mining reveal\", 80, 100)\n  $game_screen.start_flash(Color.new(130, 245, 160,\
+        \ 140), 12)\n  $game_map.need_refresh = true\n  if (846..851).count { |s| $game_switches[s] } >= 6\n    $game_switches[845] = true\n    pbSEPlay(\"Door open\"\
+        , 90, 100)\n  end\nend"}
+    - The root under your feet is warm. The bloom round it lies down, the way grass lies down for wind. It stays down.
+    - if: (846..851).count { |s| $game_switches[s] } == 3 && !pfm?(:ch10_third_node)
+      then:
+      - {script: 'pfm_set(:ch10_third_node)'}
+      - {script: 'dx = 28 - $game_player.x; dy = 27 - $game_player.y
+
+          $game_map.start_scroll(dx > 0 ? 6 : 4, dx.abs, 5) if dx != 0
+
+          pbWait(0.05) while $game_map.scrolling?
+
+          $game_map.start_scroll(dy > 0 ? 2 : 8, dy.abs, 5) if dy != 0
+
+          pbWait(0.05) while $game_map.scrolling?'}
+      - {wait: 60}
+      - {script: pfm_pan_home(16)}
     trigger: action
-    commands:
-    - {script: "if $game_switches[846]\n  pbMessage(_INTL(\"NW Whispering Briar Root: The bloom lies flat and quiet beneath your boots here.\"))\nelse\n  $game_switches[846]\
-        \ = true\n  pbSEPlay(\"Mining reveal\", 80, 100) rescue nil\n  $game_screen.start_flash(Color.new(130, 245, 160, 140), 12)\n  cnt = (846..851).count { |s|\
-        \ $game_switches[s] }\n  pbMessage(_INTL(\"You steady the NW Whispering Briar Root. The runaway petals fold back along the soil... (#{cnt}/6 root-nodes calmed)\"\
-        ))\n  if cnt >= 6\n    $game_switches[845] = true\n    pbSEPlay(\"Door open\", 90, 100) rescue nil\n    pbMessage(_INTL(\"A pale, quiet corridor opens straight\
-        \ across the south root-bridge into the Bride Tree's Root-Hollow!\"))\n  end\n  $game_map.need_refresh = true\nend"}
-  - cond: {switch: 846}
-    graphic: {tile: 22910}
-    trigger: action
-    through: true
-    commands:
-    - {script: "if $game_switches[846]\n  pbMessage(_INTL(\"NW Whispering Briar Root: The bloom lies flat and quiet beneath your boots here.\"))\nelse\n  $game_switches[846]\
-        \ = true\n  pbSEPlay(\"Mining reveal\", 80, 100) rescue nil\n  $game_screen.start_flash(Color.new(130, 245, 160, 140), 12)\n  cnt = (846..851).count { |s|\
-        \ $game_switches[s] }\n  pbMessage(_INTL(\"You steady the NW Whispering Briar Root. The runaway petals fold back along the soil... (#{cnt}/6 root-nodes calmed)\"\
-        ))\n  if cnt >= 6\n    $game_switches[845] = true\n    pbSEPlay(\"Door open\", 90, 100) rescue nil\n    pbMessage(_INTL(\"A pale, quiet corridor opens straight\
-        \ across the south root-bridge into the Bride Tree's Root-Hollow!\"))\n  end\n  $game_map.need_refresh = true\nend"}
+    move: fixed
+    graphic: {sprite: '', dir: down, tile: 22890}
+    story: ch10
 - type: event
   name: Root-Node 2
   at: [12, 34]
   pages:
-  - graphic: {tile: 22890}
+  - commands:
+    - {script: "if !$game_switches[847]\n  $game_switches[847] = true\n  pbSEPlay(\"Mining reveal\", 80, 100)\n  $game_screen.start_flash(Color.new(130, 245, 160,\
+        \ 140), 12)\n  $game_map.need_refresh = true\n  if (846..851).count { |s| $game_switches[s] } >= 6\n    $game_switches[845] = true\n    pbSEPlay(\"Door open\"\
+        , 90, 100)\n  end\nend"}
+    - The root under your feet is warm. The bloom round it lies down, the way grass lies down for wind. It stays down.
+    - if: (846..851).count { |s| $game_switches[s] } == 3 && !pfm?(:ch10_third_node)
+      then:
+      - {script: 'pfm_set(:ch10_third_node)'}
+      - {script: 'dx = 28 - $game_player.x; dy = 27 - $game_player.y
+
+          $game_map.start_scroll(dx > 0 ? 6 : 4, dx.abs, 5) if dx != 0
+
+          pbWait(0.05) while $game_map.scrolling?
+
+          $game_map.start_scroll(dy > 0 ? 2 : 8, dy.abs, 5) if dy != 0
+
+          pbWait(0.05) while $game_map.scrolling?'}
+      - {wait: 60}
+      - {script: pfm_pan_home(16)}
     trigger: action
-    commands:
-    - {script: "if $game_switches[847]\n  pbMessage(_INTL(\"SW Sunken Moss Root: The bloom lies flat and quiet beneath your boots here.\"))\nelse\n  $game_switches[847]\
-        \ = true\n  pbSEPlay(\"Mining reveal\", 80, 100) rescue nil\n  $game_screen.start_flash(Color.new(130, 245, 160, 140), 12)\n  cnt = (846..851).count { |s|\
-        \ $game_switches[s] }\n  pbMessage(_INTL(\"You steady the SW Sunken Moss Root. The runaway petals fold back along the soil... (#{cnt}/6 root-nodes calmed)\"\
-        ))\n  if cnt >= 6\n    $game_switches[845] = true\n    pbSEPlay(\"Door open\", 90, 100) rescue nil\n    pbMessage(_INTL(\"A pale, quiet corridor opens straight\
-        \ across the south root-bridge into the Bride Tree's Root-Hollow!\"))\n  end\n  $game_map.need_refresh = true\nend"}
-  - cond: {switch: 847}
-    graphic: {tile: 22910}
-    trigger: action
-    through: true
-    commands:
-    - {script: "if $game_switches[847]\n  pbMessage(_INTL(\"SW Sunken Moss Root: The bloom lies flat and quiet beneath your boots here.\"))\nelse\n  $game_switches[847]\
-        \ = true\n  pbSEPlay(\"Mining reveal\", 80, 100) rescue nil\n  $game_screen.start_flash(Color.new(130, 245, 160, 140), 12)\n  cnt = (846..851).count { |s|\
-        \ $game_switches[s] }\n  pbMessage(_INTL(\"You steady the SW Sunken Moss Root. The runaway petals fold back along the soil... (#{cnt}/6 root-nodes calmed)\"\
-        ))\n  if cnt >= 6\n    $game_switches[845] = true\n    pbSEPlay(\"Door open\", 90, 100) rescue nil\n    pbMessage(_INTL(\"A pale, quiet corridor opens straight\
-        \ across the south root-bridge into the Bride Tree's Root-Hollow!\"))\n  end\n  $game_map.need_refresh = true\nend"}
+    move: fixed
+    graphic: {sprite: '', dir: down, tile: 22890}
+    story: ch10
 - type: event
   name: Root-Node 3
   at: [22, 41]
   pages:
-  - graphic: {tile: 22890}
+  - commands:
+    - {script: "if !$game_switches[848]\n  $game_switches[848] = true\n  pbSEPlay(\"Mining reveal\", 80, 100)\n  $game_screen.start_flash(Color.new(130, 245, 160,\
+        \ 140), 12)\n  $game_map.need_refresh = true\n  if (846..851).count { |s| $game_switches[s] } >= 6\n    $game_switches[845] = true\n    pbSEPlay(\"Door open\"\
+        , 90, 100)\n  end\nend"}
+    - The root under your feet is warm. The bloom round it lies down, the way grass lies down for wind. It stays down.
+    - if: (846..851).count { |s| $game_switches[s] } == 3 && !pfm?(:ch10_third_node)
+      then:
+      - {script: 'pfm_set(:ch10_third_node)'}
+      - {script: 'dx = 28 - $game_player.x; dy = 27 - $game_player.y
+
+          $game_map.start_scroll(dx > 0 ? 6 : 4, dx.abs, 5) if dx != 0
+
+          pbWait(0.05) while $game_map.scrolling?
+
+          $game_map.start_scroll(dy > 0 ? 2 : 8, dy.abs, 5) if dy != 0
+
+          pbWait(0.05) while $game_map.scrolling?'}
+      - {wait: 60}
+      - {script: pfm_pan_home(16)}
     trigger: action
-    commands:
-    - {script: "if $game_switches[848]\n  pbMessage(_INTL(\"South-West Meadow Root: The bloom lies flat and quiet beneath your boots here.\"))\nelse\n  $game_switches[848]\
-        \ = true\n  pbSEPlay(\"Mining reveal\", 80, 100) rescue nil\n  $game_screen.start_flash(Color.new(130, 245, 160, 140), 12)\n  cnt = (846..851).count { |s|\
-        \ $game_switches[s] }\n  pbMessage(_INTL(\"You steady the South-West Meadow Root. The runaway petals fold back along the soil... (#{cnt}/6 root-nodes calmed)\"\
-        ))\n  if cnt >= 6\n    $game_switches[845] = true\n    pbSEPlay(\"Door open\", 90, 100) rescue nil\n    pbMessage(_INTL(\"A pale, quiet corridor opens straight\
-        \ across the south root-bridge into the Bride Tree's Root-Hollow!\"))\n  end\n  $game_map.need_refresh = true\nend"}
-  - cond: {switch: 848}
-    graphic: {tile: 22910}
-    trigger: action
-    through: true
-    commands:
-    - {script: "if $game_switches[848]\n  pbMessage(_INTL(\"South-West Meadow Root: The bloom lies flat and quiet beneath your boots here.\"))\nelse\n  $game_switches[848]\
-        \ = true\n  pbSEPlay(\"Mining reveal\", 80, 100) rescue nil\n  $game_screen.start_flash(Color.new(130, 245, 160, 140), 12)\n  cnt = (846..851).count { |s|\
-        \ $game_switches[s] }\n  pbMessage(_INTL(\"You steady the South-West Meadow Root. The runaway petals fold back along the soil... (#{cnt}/6 root-nodes calmed)\"\
-        ))\n  if cnt >= 6\n    $game_switches[845] = true\n    pbSEPlay(\"Door open\", 90, 100) rescue nil\n    pbMessage(_INTL(\"A pale, quiet corridor opens straight\
-        \ across the south root-bridge into the Bride Tree's Root-Hollow!\"))\n  end\n  $game_map.need_refresh = true\nend"}
+    move: fixed
+    graphic: {sprite: '', dir: down, tile: 22890}
+    story: ch10
 - type: event
   name: Root-Node 4
   at: [36, 41]
   pages:
-  - graphic: {tile: 22890}
+  - commands:
+    - {script: "if !$game_switches[849]\n  $game_switches[849] = true\n  pbSEPlay(\"Mining reveal\", 80, 100)\n  $game_screen.start_flash(Color.new(130, 245, 160,\
+        \ 140), 12)\n  $game_map.need_refresh = true\n  if (846..851).count { |s| $game_switches[s] } >= 6\n    $game_switches[845] = true\n    pbSEPlay(\"Door open\"\
+        , 90, 100)\n  end\nend"}
+    - The root under your feet is warm. The bloom round it lies down, the way grass lies down for wind. It stays down.
+    - if: (846..851).count { |s| $game_switches[s] } == 3 && !pfm?(:ch10_third_node)
+      then:
+      - {script: 'pfm_set(:ch10_third_node)'}
+      - {script: 'dx = 28 - $game_player.x; dy = 27 - $game_player.y
+
+          $game_map.start_scroll(dx > 0 ? 6 : 4, dx.abs, 5) if dx != 0
+
+          pbWait(0.05) while $game_map.scrolling?
+
+          $game_map.start_scroll(dy > 0 ? 2 : 8, dy.abs, 5) if dy != 0
+
+          pbWait(0.05) while $game_map.scrolling?'}
+      - {wait: 60}
+      - {script: pfm_pan_home(16)}
     trigger: action
-    commands:
-    - {script: "if $game_switches[849]\n  pbMessage(_INTL(\"South-East Petal Root: The bloom lies flat and quiet beneath your boots here.\"))\nelse\n  $game_switches[849]\
-        \ = true\n  pbSEPlay(\"Mining reveal\", 80, 100) rescue nil\n  $game_screen.start_flash(Color.new(130, 245, 160, 140), 12)\n  cnt = (846..851).count { |s|\
-        \ $game_switches[s] }\n  pbMessage(_INTL(\"You steady the South-East Petal Root. The runaway petals fold back along the soil... (#{cnt}/6 root-nodes calmed)\"\
-        ))\n  if cnt >= 6\n    $game_switches[845] = true\n    pbSEPlay(\"Door open\", 90, 100) rescue nil\n    pbMessage(_INTL(\"A pale, quiet corridor opens straight\
-        \ across the south root-bridge into the Bride Tree's Root-Hollow!\"))\n  end\n  $game_map.need_refresh = true\nend"}
-  - cond: {switch: 849}
-    graphic: {tile: 22910}
-    trigger: action
-    through: true
-    commands:
-    - {script: "if $game_switches[849]\n  pbMessage(_INTL(\"South-East Petal Root: The bloom lies flat and quiet beneath your boots here.\"))\nelse\n  $game_switches[849]\
-        \ = true\n  pbSEPlay(\"Mining reveal\", 80, 100) rescue nil\n  $game_screen.start_flash(Color.new(130, 245, 160, 140), 12)\n  cnt = (846..851).count { |s|\
-        \ $game_switches[s] }\n  pbMessage(_INTL(\"You steady the South-East Petal Root. The runaway petals fold back along the soil... (#{cnt}/6 root-nodes calmed)\"\
-        ))\n  if cnt >= 6\n    $game_switches[845] = true\n    pbSEPlay(\"Door open\", 90, 100) rescue nil\n    pbMessage(_INTL(\"A pale, quiet corridor opens straight\
-        \ across the south root-bridge into the Bride Tree's Root-Hollow!\"))\n  end\n  $game_map.need_refresh = true\nend"}
+    move: fixed
+    graphic: {sprite: '', dir: down, tile: 22890}
+    story: ch10
 - type: event
   name: Root-Node 5
   at: [45, 34]
   pages:
-  - graphic: {tile: 22890}
+  - commands:
+    - {script: "if !$game_switches[850]\n  $game_switches[850] = true\n  pbSEPlay(\"Mining reveal\", 80, 100)\n  $game_screen.start_flash(Color.new(130, 245, 160,\
+        \ 140), 12)\n  $game_map.need_refresh = true\n  if (846..851).count { |s| $game_switches[s] } >= 6\n    $game_switches[845] = true\n    pbSEPlay(\"Door open\"\
+        , 90, 100)\n  end\nend"}
+    - The root under your feet is warm. The bloom round it lies down, the way grass lies down for wind. It stays down.
+    - if: (846..851).count { |s| $game_switches[s] } == 3 && !pfm?(:ch10_third_node)
+      then:
+      - {script: 'pfm_set(:ch10_third_node)'}
+      - {script: 'dx = 28 - $game_player.x; dy = 27 - $game_player.y
+
+          $game_map.start_scroll(dx > 0 ? 6 : 4, dx.abs, 5) if dx != 0
+
+          pbWait(0.05) while $game_map.scrolling?
+
+          $game_map.start_scroll(dy > 0 ? 2 : 8, dy.abs, 5) if dy != 0
+
+          pbWait(0.05) while $game_map.scrolling?'}
+      - {wait: 60}
+      - {script: pfm_pan_home(16)}
     trigger: action
-    commands:
-    - {script: "if $game_switches[850]\n  pbMessage(_INTL(\"SE Lantern-Bough Root: The bloom lies flat and quiet beneath your boots here.\"))\nelse\n  $game_switches[850]\
-        \ = true\n  pbSEPlay(\"Mining reveal\", 80, 100) rescue nil\n  $game_screen.start_flash(Color.new(130, 245, 160, 140), 12)\n  cnt = (846..851).count { |s|\
-        \ $game_switches[s] }\n  pbMessage(_INTL(\"You steady the SE Lantern-Bough Root. The runaway petals fold back along the soil... (#{cnt}/6 root-nodes calmed)\"\
-        ))\n  if cnt >= 6\n    $game_switches[845] = true\n    pbSEPlay(\"Door open\", 90, 100) rescue nil\n    pbMessage(_INTL(\"A pale, quiet corridor opens straight\
-        \ across the south root-bridge into the Bride Tree's Root-Hollow!\"))\n  end\n  $game_map.need_refresh = true\nend"}
-  - cond: {switch: 850}
-    graphic: {tile: 22910}
-    trigger: action
-    through: true
-    commands:
-    - {script: "if $game_switches[850]\n  pbMessage(_INTL(\"SE Lantern-Bough Root: The bloom lies flat and quiet beneath your boots here.\"))\nelse\n  $game_switches[850]\
-        \ = true\n  pbSEPlay(\"Mining reveal\", 80, 100) rescue nil\n  $game_screen.start_flash(Color.new(130, 245, 160, 140), 12)\n  cnt = (846..851).count { |s|\
-        \ $game_switches[s] }\n  pbMessage(_INTL(\"You steady the SE Lantern-Bough Root. The runaway petals fold back along the soil... (#{cnt}/6 root-nodes calmed)\"\
-        ))\n  if cnt >= 6\n    $game_switches[845] = true\n    pbSEPlay(\"Door open\", 90, 100) rescue nil\n    pbMessage(_INTL(\"A pale, quiet corridor opens straight\
-        \ across the south root-bridge into the Bride Tree's Root-Hollow!\"))\n  end\n  $game_map.need_refresh = true\nend"}
+    move: fixed
+    graphic: {sprite: '', dir: down, tile: 22890}
+    story: ch10
 - type: event
   name: Root-Node 6
   at: [44, 15]
   pages:
-  - graphic: {tile: 22890}
+  - commands:
+    - {script: "if !$game_switches[851]\n  $game_switches[851] = true\n  pbSEPlay(\"Mining reveal\", 80, 100)\n  $game_screen.start_flash(Color.new(130, 245, 160,\
+        \ 140), 12)\n  $game_map.need_refresh = true\n  if (846..851).count { |s| $game_switches[s] } >= 6\n    $game_switches[845] = true\n    pbSEPlay(\"Door open\"\
+        , 90, 100)\n  end\nend"}
+    - The root under your feet is warm. The bloom round it lies down, the way grass lies down for wind. It stays down.
+    - if: (846..851).count { |s| $game_switches[s] } == 3 && !pfm?(:ch10_third_node)
+      then:
+      - {script: 'pfm_set(:ch10_third_node)'}
+      - {script: 'dx = 28 - $game_player.x; dy = 27 - $game_player.y
+
+          $game_map.start_scroll(dx > 0 ? 6 : 4, dx.abs, 5) if dx != 0
+
+          pbWait(0.05) while $game_map.scrolling?
+
+          $game_map.start_scroll(dy > 0 ? 2 : 8, dy.abs, 5) if dy != 0
+
+          pbWait(0.05) while $game_map.scrolling?'}
+      - {wait: 60}
+      - {script: pfm_pan_home(16)}
     trigger: action
-    commands:
-    - {script: "if $game_switches[851]\n  pbMessage(_INTL(\"NE Crown-Canopy Root: The bloom lies flat and quiet beneath your boots here.\"))\nelse\n  $game_switches[851]\
-        \ = true\n  pbSEPlay(\"Mining reveal\", 80, 100) rescue nil\n  $game_screen.start_flash(Color.new(130, 245, 160, 140), 12)\n  cnt = (846..851).count { |s|\
-        \ $game_switches[s] }\n  pbMessage(_INTL(\"You steady the NE Crown-Canopy Root. The runaway petals fold back along the soil... (#{cnt}/6 root-nodes calmed)\"\
-        ))\n  if cnt >= 6\n    $game_switches[845] = true\n    pbSEPlay(\"Door open\", 90, 100) rescue nil\n    pbMessage(_INTL(\"A pale, quiet corridor opens straight\
-        \ across the south root-bridge into the Bride Tree's Root-Hollow!\"))\n  end\n  $game_map.need_refresh = true\nend"}
-  - cond: {switch: 851}
-    graphic: {tile: 22910}
-    trigger: action
-    through: true
-    commands:
-    - {script: "if $game_switches[851]\n  pbMessage(_INTL(\"NE Crown-Canopy Root: The bloom lies flat and quiet beneath your boots here.\"))\nelse\n  $game_switches[851]\
-        \ = true\n  pbSEPlay(\"Mining reveal\", 80, 100) rescue nil\n  $game_screen.start_flash(Color.new(130, 245, 160, 140), 12)\n  cnt = (846..851).count { |s|\
-        \ $game_switches[s] }\n  pbMessage(_INTL(\"You steady the NE Crown-Canopy Root. The runaway petals fold back along the soil... (#{cnt}/6 root-nodes calmed)\"\
-        ))\n  if cnt >= 6\n    $game_switches[845] = true\n    pbSEPlay(\"Door open\", 90, 100) rescue nil\n    pbMessage(_INTL(\"A pale, quiet corridor opens straight\
-        \ across the south root-bridge into the Bride Tree's Root-Hollow!\"))\n  end\n  $game_map.need_refresh = true\nend"}
+    move: fixed
+    graphic: {sprite: '', dir: down, tile: 22890}
+    story: ch10
 - type: event
   name: Bleed Veil Barrier 27
   at: [27, 36]
   pages:
-  - graphic: {sprite: pf_bleed_veil_door, dir: down}
-    step_anime: true
-    dir_fix: true
+  - commands:
+    - {script: 'pbSEPlay("Glass Quench", 50, 130)'}
     trigger: action
-    commands:
-    - {script: 'cnt = (846..851).count { |s| $game_switches[s] }
-
-        pbMessage(_INTL("A shimmering wall of runaway petals and Bleed static seals the root-bridge! (#{cnt}/6 outer grove root-nodes calmed)"))
-
-        pbMessage(_INTL("Calm all 6 pulsing root-nodes ringing the sunken grove so the quiet corridor holds for Juno."))'}
-  - cond: {switch: 845}
+    move: fixed
+    graphic: {sprite: pf_bleed_veil_door, dir: down}
+    story: ch10
+  - commands: []
     trigger: action
+    move: fixed
+    cond: {switch: 845}
     through: true
-    commands: []
-  - cond: {switch: 127}
-    trigger: action
-    through: true
-    commands: []
-  - cond: {switch: 301}
-    trigger: action
-    through: true
-    commands: []
+    story: ch10
 - type: event
   name: Bleed Veil Barrier 28
   at: [28, 36]
   pages:
-  - graphic: {sprite: pf_bleed_veil_door, dir: down}
-    step_anime: true
-    dir_fix: true
+  - commands:
+    - {script: 'pbSEPlay("Glass Quench", 50, 130)'}
     trigger: action
-    commands:
-    - {script: 'cnt = (846..851).count { |s| $game_switches[s] }
-
-        pbMessage(_INTL("A shimmering wall of runaway petals and Bleed static seals the root-bridge! (#{cnt}/6 outer grove root-nodes calmed)"))
-
-        pbMessage(_INTL("Calm all 6 pulsing root-nodes ringing the sunken grove so the quiet corridor holds for Juno."))'}
-  - cond: {switch: 845}
+    move: fixed
+    graphic: {sprite: pf_bleed_veil_door, dir: down}
+    story: ch10
+  - commands: []
     trigger: action
+    move: fixed
+    cond: {switch: 845}
     through: true
-    commands: []
-  - cond: {switch: 127}
-    trigger: action
-    through: true
-    commands: []
-  - cond: {switch: 301}
-    trigger: action
-    through: true
-    commands: []
+    story: ch10
 - type: event
   name: Bleed Veil Barrier 29
   at: [29, 36]
   pages:
-  - graphic: {sprite: pf_bleed_veil_door, dir: down}
-    step_anime: true
-    dir_fix: true
+  - commands:
+    - {script: 'pbSEPlay("Glass Quench", 50, 130)'}
     trigger: action
-    commands:
-    - {script: 'cnt = (846..851).count { |s| $game_switches[s] }
-
-        pbMessage(_INTL("A shimmering wall of runaway petals and Bleed static seals the root-bridge! (#{cnt}/6 outer grove root-nodes calmed)"))
-
-        pbMessage(_INTL("Calm all 6 pulsing root-nodes ringing the sunken grove so the quiet corridor holds for Juno."))'}
-  - cond: {switch: 845}
+    move: fixed
+    graphic: {sprite: pf_bleed_veil_door, dir: down}
+    story: ch10
+  - commands: []
     trigger: action
+    move: fixed
+    cond: {switch: 845}
     through: true
-    commands: []
-  - cond: {switch: 127}
-    trigger: action
-    through: true
-    commands: []
-  - cond: {switch: 301}
-    trigger: action
-    through: true
-    commands: []
+    story: ch10
 - type: event
   name: Bleed Veil Barrier 30
   at: [30, 36]
   pages:
-  - graphic: {sprite: pf_bleed_veil_door, dir: down}
-    step_anime: true
-    dir_fix: true
+  - commands:
+    - {script: 'pbSEPlay("Glass Quench", 50, 130)'}
     trigger: action
-    commands:
-    - {script: 'cnt = (846..851).count { |s| $game_switches[s] }
-
-        pbMessage(_INTL("A shimmering wall of runaway petals and Bleed static seals the root-bridge! (#{cnt}/6 outer grove root-nodes calmed)"))
-
-        pbMessage(_INTL("Calm all 6 pulsing root-nodes ringing the sunken grove so the quiet corridor holds for Juno."))'}
-  - cond: {switch: 845}
+    move: fixed
+    graphic: {sprite: pf_bleed_veil_door, dir: down}
+    story: ch10
+  - commands: []
     trigger: action
+    move: fixed
+    cond: {switch: 845}
     through: true
-    commands: []
-  - cond: {switch: 127}
-    trigger: action
-    through: true
-    commands: []
-  - cond: {switch: 301}
-    trigger: action
-    through: true
-    commands: []
+    story: ch10
 - type: event
   name: The Masked Ogre (Ogerpon)
   at: [28, 27]
   pages:
-  - graphic: {sprite: Followers/OGERPON, dir: down}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "if (pf_trial_ready?(:PG_BRIDE_TREE_OGRE) rescue false)\n  pf_trial_talk(:PG_BRIDE_TREE_OGRE)\nelsif $game_switches[127]\n  pbSEPlay(\"Cries/OGERPON\"\
-        , 85, 100) rescue nil\n  pbMessage(_INTL(\"The masked Ogre sits quietly among the resting petals beside the Bride Tree's roots, its wooden club laid across\
-        \ its knees.\"))\nelse\n  pbSEPlay(\"Cries/OGERPON\", 95, 100) rescue nil\n  pbMessage(_INTL(\"A small, fierce Pokémon in a bark-carved mask plants its branch\
-        \ club between the roots and the glowing Meadow Plate.\"))\n  pbMessage(_INTL(\"FIELD NOTES: 'The Ogre in the Mask. On every Hollow cowl in Nadir. On the\
-        \ shrine at Briarwick. It's been guarding her the whole time.'\"))\n  pbMessage(_INTL(\"A thick smell of peaches rolls down the grove. Out of the bloom step\
-        \ three Pokémon in glowing Sweetrot-pink collars — Okidogi, Munkidori, and Fezandipiti!\"))\n  pbMessage(_INTL(\"All three kneel in a neat pageant row before\
-        \ Juno, heads bowed... while the monkey's blank pink eyes slide toward the green Plate.\"))\n  pbMessage(_INTL(\"Juno: \\\\PN — it's the Loyal Three from\
-        \ the shrine! The Ogre's roaring at the Plate — who do we stand with?!\"))\n  c = pbMessage(_INTL(\"Who do you stand with in the Root-Hollow?\"), [_INTL(\"\
-        Stand with the Ogre\"), _INTL(\"Stand with the Three\"), _INTL(\"Hesitate\")], 0)\n  go_on = true\n  if c == 1\n    if pbConfirmMessage(_INTL(\"...They're\
-        \ the heroes of the old story. Step aside and stand with the Loyal Three?\"))\n      pbMessage(_INTL(\"You step aside. Okidogi lays a paw on the green light\
-        \ — Sweetrot pink bleeds up into every blossom on the Bride Tree. The Ogre throws itself alone against three...\"))\n      if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n\
-        \        Prismfall.game_over(:GO_LOYAL)\n      else\n        pbMessage(_INTL(\"The grove falls silent beneath a peach-coloured sky.\"))\n      end\n     \
-        \ go_on = false\n    else\n      pbMessage(_INTL(\"You hold your ground and look again at the glowing collars.\"))\n      go_on = false\n    end\n  elsif\
-        \ c == 0\n    (pf_choose(:ch10_ogre, :ogre) rescue nil)\n    pbMessage(_INTL(\"You step across the worn ring and stand shoulder-to-knee beside the Ogre. It\
-        \ looks up through its carved mask — then turns to face the Three with you!\"))\n  else\n    (pf_choose(:ch10_ogre, :hesitate) rescue nil)\n    pbMessage(_INTL(\"\
-        You hesitate. The Ogre looks at you once, turns its back, and plants its club to face the Three alone.\"))\n  end\n  won = false\n  if go_on\n    won = (defined?(Prismfall::Bosses)\
-        \ && Prismfall::Bosses.respond_to?(:loyal_three)) ? Prismfall::Bosses.loyal_three : true\n  end\n  if won\n    pbSEPlay(\"Anim/Glass\", 90, 100) rescue nil\n\
-        \    $game_screen.start_flash(Color.new(255, 220, 240, 200), 18)\n    pbMessage(_INTL(\"All three pink collars crack at once! The blank peach glare dies out\
-        \ of their eyes, and the Three flee back up through the bloom.\"))\n    $game_switches[127] = true\n    $game_switches[845] = true\n    $game_switches[223]\
-        \ = true if c == 0\n    $game_variables[131] = 7 if $game_variables[131] < 7\n    if c == 0\n      pbMessage(_INTL(\"The Ogre wipes its eyes beneath the bark\
-        \ mask, then walks quietly to Juno's side. Juno whispers: 'Every biscuit... for twelve years, by yourself.'\"))\n    else\n      pbMessage(_INTL(\"The Ogre\
-        \ lingers a moment in the broken bloom, then climbs silently up the stair. Juno whispers: 'It saved her for twelve years, and we didn't know.'\"))\n    end\n\
-        \    pbMessage(_INTL(\"The green Meadow Plate hums warmly in the Bride Tree's roots directly behind the Ogre. Inspect the Meadow Plate with Juno!\"))\n  \
-        \  $game_map.need_refresh = true\n  end\nend"}
+    graphic: {sprite: Followers/OGERPON, dir: down}
+    story: ch10
 - type: event
   name: Okidogi (Sweetrot Collar)
   at: [25, 31]
   pages:
-  - graphic: {sprite: Followers/OKIDOGI, dir: up}
+  - commands: []
     trigger: action
     move: fixed
-    commands: ['Okidogi kneels with bowed head, the heavy chain around its shoulders pulsing a sickly Sweetrot pink.', Step forward to the Masked Ogre by the roots
-        to choose where you stand.]
-  - cond: {switch: 127}
-    trigger: action
     through: true
-    commands: []
+    story: ch10
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: CH10_LOYAL_THREE_DONE}
+    through: true
+    story: ch10
 - type: event
   name: Munkidori (Sweetrot Collar)
   at: [28, 32]
   pages:
-  - graphic: {sprite: Followers/MUNKIDORI, dir: up}
+  - commands: []
     trigger: action
     move: fixed
-    commands: ['Munkidori wears a polite pageant smile, its blank pink eyes fixed on the green light beneath the Bride Tree.', Step forward to the Masked Ogre by
-        the roots to choose where you stand.]
-  - cond: {switch: 127}
-    trigger: action
     through: true
-    commands: []
+    story: ch10
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: CH10_LOYAL_THREE_DONE}
+    through: true
+    story: ch10
 - type: event
   name: Fezandipiti (Sweetrot Collar)
   at: [31, 31]
   pages:
-  - graphic: {sprite: Followers/FEZANDIPITI, dir: up}
+  - commands: []
     trigger: action
     move: fixed
-    commands: ['Fezandipiti fans its tail feathers, filling the sunken grove with an overwhelmingly sweet scent of peaches.', Step forward to the Masked Ogre by the
-        roots to choose where you stand.]
-  - cond: {switch: 127}
-    trigger: action
     through: true
-    commands: []
+    story: ch10
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: CH10_LOYAL_THREE_DONE}
+    through: true
+    story: ch10
 - type: event
   name: Meadow Plate Root-Shrine
   at: [28, 25]
   pages:
-  - trigger: action
-    commands:
-    - {script: "if $game_switches[125]\n  pbMessage(_INTL(\"The Meadow Plate rests calmly beneath the Bride Tree's roots. The golden light of the quieted grove feels\
-        \ steady and warm.\"))\nelsif !$game_switches[127]\n  pbMessage(_INTL(\"A warm emerald tablet pulses beneath the Bride Tree's roots, guarded fiercely by the\
-        \ Masked Ogre!\"))\nelse\n  pbMessage(_INTL(\"Juno kneels beside the roots, takes off one gardening glove, and looks up at you. 'I don't know how. Do I say\
-        \ something?'\"))\n  c = pbMessage(_INTL(\"What do you tell Juno?\"), [_INTL(\"Just hold it.\"), _INTL(\"Say what you'd say to a plant.\"), _INTL(\"...\"\
-        )], 0)\n  if c == 0\n    pbMessage(_INTL(\"Juno: Just hold it. Right.\"))\n  elsif c == 1\n    pbMessage(_INTL(\"Juno (a wet laugh): Hello, you. Aren't you\
-        \ lovely. ...That's all I've ever said to a plant.\"))\n  else\n    pbMessage(_INTL(\"Juno: Yes. Quiet's better. Plants like quiet.\"))\n  end\n  pbSEPlay(\"\
-        Mining reveal\", 95, 100) rescue nil\n  $game_screen.start_flash(Color.new(180, 255, 190, 210), 24)\n  pbMessage(_INTL(\"She lays her bare hand on the Meadow\
-        \ Plate. Every vine, rose, and petal-drift across the grove breathes out and lies down in gold light.\"))\n  pbMessage(_INTL(\"Juno: ...Oh. Oh, it's heavy.\
-        \ Nobody said it was heavy. Uncle Rowan held this for twenty-four years, and I never once asked him if it hurt.\"))\n  $game_switches[125] = true\n  $game_variables[106]\
-        \ = 2\n  $game_switches[165] = false\n  $game_variables[131] = 8 if $game_variables[131] < 8\n  pbMessage(_INTL(\"At the stairhead above, Sovereign Valen\
-        \ watches quietly: 'Warden Hale. Remember how she looked when it took her — every seat looks like that from the inside.'\"))\n  $game_map.need_refresh = true\n\
-        end"}
+  - commands: []
+    trigger: action
+    move: fixed
+    story: ch10
 - type: event
   name: Juno (Bride Tree)
   at: [16, 4]
   pages:
-  - graphic: {sprite: JUNO, dir: down}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "if (pf_trial_ready?(:PG_JUNO_BRIDE_TREE) rescue false)\n  pf_trial_talk(:PG_JUNO_BRIDE_TREE)\nelsif $game_switches[125]\n  pbMessage(_INTL(\"Juno:\
-        \ The whole hill feels lighter now that the bloom is resting. Meet me back in the Heartgarden Gym whenever you're ready for your ninth badge!\"))\nelsif $game_switches[127]\n\
-        \  pbMessage(_INTL(\"Juno: Come back down to the roots with me, \\\\PN — the Meadow Plate is waiting under the Bride Tree.\"))\nelsif $game_switches[845]\n\
-        \  pbMessage(_INTL(\"Juno: Oh — you made a path! The Veil doesn't burn when I step where you stepped. Lead the way across the root-bridge to the Bride Tree!\"\
-        ))\nelse\n  cnt = (846..851).count { |s| $game_switches[s] }\n  pbMessage(_INTL(\"Juno: The Bleed bloom parts right where you walk, \\\\PN — calm all six\
-        \ root-nodes ringing the sunken grove (#{cnt}/6) so the quiet corridor stays open down to the Bride Tree!\"))\nend"}
+    through: true
+    story: ch10
+  - commands: ['\pf[JUNO,neutral,,Juno (Bride Tree)]Juno: Go on. Find the way. I''ll come when it''s quiet.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: down}
+    cond:
+      var: [CH10_STEP, 5]
+    story: ch10
+  - commands:
+    - if: pfm?(:ch10_ogre_met)
+      then:
+      - {script: 'pfm_face("Juno (Bride Tree)", :player)'}
+      - '\pf[JUNO,neutral,,Juno (Bride Tree)]Juno: Oh. Oh, it''s a path. You made a path.'
+      - move:
+          who: Juno (Bride Tree)
+          route: [down]
+          wait: true
+      - {script: 'pbSEPlay("Anim/HealBell", 40, 120)'}
+      - {wait: 30}
+      - 'Juno: Step where you step. Right. Right. I can do that.'
+      - 'Juno: I''ve done that my whole life, a bit.'
+      - {script: 'pfm_walk_to(:player, 28, 33)'}
+      - {script: 'pfm_walk_to("Juno (Bride Tree)", 28, 34)'}
+      - move:
+          who: player
+          route: [left, turn_up]
+          wait: true
+      - move:
+          who: Juno (Bride Tree)
+          route: [up, turn_up]
+          wait: true
+      - move:
+          who: The Masked Ogre (Ogerpon)
+          route:
+          - turn_down
+          - {wait: 20}
+          - down
+          - turn_down
+          wait: true
+      - {wait: 30}
+      - '\pf[JUNO,shocked,dots,Juno (Bride Tree)]Juno: ...It knows me. How does it know me?'
+      - '\pf[JUNO,sad,,Juno (Bride Tree)]Juno: I used to leave biscuits by the stair when I was little. For the fairies.'
+      - 'Juno: They were always gone in the morning. Uncle Rowan said it was the badgers.'
+      - {script: 'pfm_tone(-10, -40, -20, 120, 40)'}
+      - {wait: 30}
+      - move:
+          who: Okidogi (Sweetrot Collar)
+          route:
+          - graphic: [Followers/OKIDOGI, 0, 8, 0]
+          - through_on
+          - {opacity: 0}
+          - up
+          - {opacity: 128}
+          - up
+          - {opacity: 255}
+          - through_off
+          - turn_left
+          wait: false
+      - move:
+          who: Munkidori (Sweetrot Collar)
+          route:
+          - graphic: [Followers/MUNKIDORI, 0, 8, 0]
+          - through_on
+          - {opacity: 0}
+          - up
+          - {opacity: 128}
+          - up
+          - {opacity: 255}
+          - through_off
+          - turn_left
+          wait: false
+      - move:
+          who: Fezandipiti (Sweetrot Collar)
+          route:
+          - graphic: [Followers/FEZANDIPITI, 0, 8, 0]
+          - through_on
+          - {opacity: 0}
+          - up
+          - {opacity: 128}
+          - up
+          - {opacity: 255}
+          - through_off
+          - turn_left
+          wait: false
+      - {waitmove: true}
+      - {script: 'pfm_flash(255, 150, 190, 20, 120)'}
+      - move:
+          who: Okidogi (Sweetrot Collar)
+          route: [turn_left]
+          wait: false
+      - move:
+          who: Munkidori (Sweetrot Collar)
+          route: [turn_left]
+          wait: false
+      - move:
+          who: Fezandipiti (Sweetrot Collar)
+          route: [turn_left]
+          wait: false
+      - {wait: 40}
+      - '\pf[JUNO,shocked,exclaim,Juno (Bride Tree)]Juno: It''s them. It''s the Loyal Three.'
+      - 'Juno: From the shrine. From the pageant—'
+      - '\pf[JUNO,happy,,Juno (Bride Tree)]Juno: They''re the heroes! They''ve come to help!'
+      - {script: 'Pokemon.play_cry(:OGERPON) rescue nil'}
+      - {script: 'pbSEPlay("Anim/Earth4", 100, 60)
+
+          pfm_shake(6, 14, 20)'}
+      - {wait: 30}
+      - '\pf[JUNO,panic,,Juno (Bride Tree)]Juno: \PN— which— who do we—'
+      - choices: [Stand with the Ogre., Stand with the Three., Hesitate.]
+        branches:
+        - - {script: 'pf_choose(:ch10_ogre, :ogre)'}
+          - move:
+              who: player
+              route: [through_on, up, up, up, up, through_off, turn_down]
+              wait: true
+          - move:
+              who: The Masked Ogre (Ogerpon)
+              route:
+              - turn_up
+              - {wait: 20}
+              - turn_down
+              wait: true
+          - {script: 'pfm_flash(255, 120, 170, 16, 200)'}
+        - - '...They''re the heroes of the story. Stand with them?'
+          - choices: [Stand with them., No.]
+            branches:
+            - - move:
+                  who: player
+                  route: [left]
+                  wait: true
+              - {wait: 20}
+              - {script: 'pbSEPlay("Anim/HealBell", 50, 60)
+
+                  pfm_tone(80, 20, 20, 0, 60)'}
+              - {wait: 60}
+              - {script: 'pbSEPlay("Crowd gasp", 80, 130)'}
+              - {script: 'Pokemon.play_cry(:OGERPON) rescue nil'}
+              - {wait: 40}
+              - {script: 'Prismfall.game_over(:GO_LOYAL)'}
+            - - {script: 'pf_choose(:ch10_ogre, :hesitate)'}
+              - move:
+                  who: The Masked Ogre (Ogerpon)
+                  route:
+                  - turn_up
+                  - {wait: 30}
+                  - turn_down
+                  wait: true
+            cancel: 0
+        - - {script: 'pf_choose(:ch10_ogre, :hesitate)'}
+          - move:
+              who: The Masked Ogre (Ogerpon)
+              route:
+              - turn_up
+              - {wait: 30}
+              - turn_down
+              wait: true
+        cancel: 0
+      - {script: 'Prismfall::Bosses.loyal_three'}
+      - {script: 'pbSEPlay("Glass Shatter Burst", 90, 110)
+
+          pfm_flash(255, 200, 220, 12, 220)'}
+      - {wait: 30}
+      - move:
+          who: Okidogi (Sweetrot Collar)
+          route:
+          - turn_down
+          - {wait: 10}
+          - through_on
+          - {speed: 5}
+          - down
+          - down
+          - down
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: Munkidori (Sweetrot Collar)
+          route:
+          - turn_down
+          - {wait: 10}
+          - through_on
+          - {speed: 5}
+          - down
+          - down
+          - down
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: Fezandipiti (Sweetrot Collar)
+          route:
+          - turn_down
+          - {wait: 10}
+          - through_on
+          - {speed: 5}
+          - down
+          - down
+          - down
+          - {opacity: 0}
+          wait: false
+      - {waitmove: true}
+      - switch: [CH10_LOYAL_THREE_DONE, true]
+      - var: [CH10_STEP, 7]
+      - if: pf_choice(:ch10_ogre) == :ogre
+        then:
+        - {wait: 30}
+        - {script: 'pbSEPlay("Anim/Earth4", 40, 120)'}
+        - {wait: 60}
+        - {script: 'pfm_walk_to("The Masked Ogre (Ogerpon)", 27, 33)'}
+        - '\pf[JUNO,crying,,Juno (Bride Tree)]Juno: You. You were down here the whole time.'
+        - 'Juno: Every biscuit. Every single biscuit.'
+        - '\pf[JUNO,sad,,Juno (Bride Tree)]Juno: You kept everything away from her. Twelve years. By yourself.'
+        - 'Juno: Because nobody would believe you weren''t the monster.'
+        else:
+        - {wait: 60}
+        - move:
+            who: The Masked Ogre (Ogerpon)
+            route:
+            - through_on
+            - down
+            - down
+            - down
+            - left
+            - down
+            - down
+            - {opacity: 0}
+            wait: true
+        - '\pf[JUNO,sad,,Juno (Bride Tree)]Juno: It saved her.'
+        - 'Juno: It saved her for twelve years, and we didn''t know whose side to be on.'
+      - {script: 'pfm_walk_to("Juno (Bride Tree)", 28, 26)'}
+      - move:
+          who: Juno (Bride Tree)
+          route: [turn_up]
+          wait: true
+      - {script: 'pfm_glow(120, 255, 140, 40, 40) rescue nil'}
+      - '\pf[JUNO,sad,,Juno (Bride Tree)]Juno: I don''t know how. Nobody told me how.'
+      - 'Juno: Is there a — do I say something?'
+      - choices: [Just hold it., Say what you'd say to a plant., '...']
+        branches:
+        - ['\pf[JUNO,neutral,,Juno (Bride Tree)]Juno: Just hold it. Right.']
+        - ['\pf[JUNO,happy,,Juno (Bride Tree)]Juno: Hello, you. Aren''t you lovely.', 'Juno: ...That''s all I''ve got. That''s all I''ve ever said to a plant.']
+        - ['\pf[JUNO,happy,,Juno (Bride Tree)]Juno: Yes. Quiet''s better. Plants like quiet.']
+        cancel: 0
+      - {wait: 30}
+      - {wait: 40}
+      - {script: 'pbSEPlay("Ring Glass Harmonic", 80, 80)
+
+          pfm_flash(255, 240, 160, 40, 220)'}
+      - {script: 'pfm_tone(24, 16, -8, 0, 80)'}
+      - {wait: 80}
+      - '\pf[JUNO,shocked,dots,Juno (Bride Tree)]Juno: ...Oh.'
+      - '\pf[JUNO,crying,,Juno (Bride Tree)]Juno: Oh, it''s heavy. Nobody said it was heavy.'
+      - 'Juno: It''s so heavy. It''s like holding the whole hill.'
+      - '\pf[JUNO,sad,,Juno (Bride Tree)]Juno: He held this for twenty-four years. And watered her every morning.'
+      - 'Juno: And came down here and talked to it.'
+      - 'Juno: And I never once asked him if it hurt.'
+      - {wait: 40}
+      - switch: [CH10_JUNO_WARDEN, true]
+      - var: [VERDANCE_BLOOM, 2]
+      - switch: [THORNGUARD_HEARTGARDEN, false]
+      - var: [CH10_STEP, 8]
+      - move:
+          who: Sovereign Valen (Witness)
+          route:
+          - graphic: [VALEN, 0, 2, 0]
+          - {opacity: 255}
+          wait: true
+      - move:
+          who: Tamsin (Witness)
+          route:
+          - graphic: [TAMSIN, 0, 2, 0]
+          - {opacity: 255}
+          wait: true
+      - {script: 'pfm_walk_to("Tamsin (Witness)", 29, 30, false)'}
+      - {script: 'pfm_walk_to("Sovereign Valen (Witness)", 29, 31)'}
+      - {script: 'pfm_walk_to("Tamsin (Witness)", 27, 27)'}
+      - move:
+          who: Tamsin (Witness)
+          route: [turn_right]
+          wait: true
+      - '\pf[VALEN,neutral,,Sovereign Valen (Witness)]Valen: Warden Hale.'
+      - {wait: 40}
+      - {script: 'pfm_face("Sovereign Valen (Witness)", :player)'}
+      - {script: 'pfm_face(:player, "Sovereign Valen (Witness)")'}
+      - 'Valen: Remember how she looked, just now, when it took her.'
+      - 'Valen: Every seat looks like that from the inside.'
+      - 'Valen: It takes the person who sits in it a little at a time, and it gives back a city. Most days it''s a fair trade.'
+      - '\pf[VALEN,sad,,Sovereign Valen (Witness)]Valen: I asked you to come and see what it costs. Now you''ve seen.'
+      - {wait: 30}
+      - move:
+          who: Sovereign Valen (Witness)
+          route:
+          - through_on
+          - down
+          - left
+          - left
+          - left
+          - {opacity: 0}
+          wait: true
+      else: ['\pf[JUNO,neutral,,Juno (Bride Tree)]Juno: Go on. Find the way. I''ll come when it''s quiet.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: down}
+    cond:
+      var: [CH10_STEP, 6]
+    story: ch10
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: up}
+    cond:
+      var: [CH10_STEP, 7]
+    story: ch10
+  - commands: ['\pf[JUNO,sad,,Juno (Bride Tree)]Juno: It''s so heavy.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: up}
+    cond:
+      var: [CH10_STEP, 8]
+    story: ch10
 - type: event
   name: Sovereign Valen (Witness)
   at: [12, 3]
   pages:
-  - trigger: action
-    through: true
-    commands: []
-  - cond: {switch: 127}
-    graphic: {sprite: VALEN, dir: down}
+  - commands: []
     trigger: action
     move: fixed
-    commands: ['Valen: Remember how she looked, just now, when the Plate took her. Every seat in Velmora looks like that from the inside.', 'Valen: It takes the person
-        who sits in it a little at a time, and gives back a city. Most days it''s a fair trade.']
+    through: true
+    story: ch10
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 8]
+    through: true
+    story: ch10
 - type: event
   name: Tamsin (Witness)
   at: [18, 3]
   pages:
-  - trigger: action
-    through: true
-    commands: []
-  - cond: {switch: 127}
-    graphic: {sprite: TAMSIN, dir: down}
+  - commands: []
     trigger: action
     move: fixed
-    commands: ['Tamsin: Look at the blossoms all along the terrace walls — they''ve finally stopped screaming. Juno did it.']
+    through: true
+    story: ch10
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 8]
+    through: true
+    story: ch10
 - type: event
   name: Border Stone (North)
   at: [42, 14]
@@ -474,4 +756,293 @@ events:
   at: [35, 11]
   item: BIGMUSHROOM
   hidden: true
+- type: event
+  name: The Veil
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {script: Prismfall.checkpoint}
+    - move:
+        who: player
+        route: [down, down]
+        wait: true
+    - {script: 'pbSEPlay("Glass Quench", 60, 120)
+
+        pfm_tone(-40, -45, -30, 150, 30)'}
+    - {wait: 30}
+    - 'FIELD NOTES: "THE BRIDE GROVE — BLEED. A garden with nobody holding it. It grows into the space where a person should be. (Larch, in the margin: ''So does
+      grief. Write that down somewhere else.'')"'
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - move:
+        who: Juno (Bride Tree)
+        route:
+        - down
+        - {wait: 4}
+        - backward
+        wait: true
+    - {script: 'pbSEPlay("Anim/Fire1", 50, 140)'}
+    - '\pf[JUNO,shocked,,Juno (Bride Tree)]Juno: It burns. It — of course it burns.'
+    - 'Juno: Sorry. I knew it would. I just hoped I''d be special.'
+    - '\pf[JUNO,neutral,,Juno (Bride Tree)]Juno: Go on. Find the way. I''ll come when it''s quiet.'
+    - 'Juno: Uncle Rowan says the garden always goes quiet for somebody who knows where they''re going.'
+    - var: [CH10_STEP, 6]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH10_STEP, 5]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 6]
+    through: true
+  at: [1, 1]
+  story: ch10
+- type: event
+  name: The Ogre (meeting) 27
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm?(:ch10_ogre_met)'
+      then:
+      - {script: 'pfm_set(:ch10_ogre_met)'}
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {script: 'dx = 28 - $game_player.x; dy = 27 - $game_player.y
+
+          $game_map.start_scroll(dx > 0 ? 6 : 4, dx.abs, 5) if dx != 0
+
+          pbWait(0.05) while $game_map.scrolling?
+
+          $game_map.start_scroll(dy > 0 ? 2 : 8, dy.abs, 5) if dy != 0
+
+          pbWait(0.05) while $game_map.scrolling?'}
+      - {script: 'pfm_glow(120, 255, 140, 30, 30) rescue nil'}
+      - {script: 'Pokemon.play_cry(:OGERPON) rescue nil
+
+          pfm_shake(3, 14, 16)'}
+      - {wait: 30}
+      - move:
+          who: The Masked Ogre (Ogerpon)
+          route: [turn_down]
+          wait: true
+      - {script: 'pbSEPlay("Anim/Earth4", 70, 90)'}
+      - 'FIELD NOTES: "The Ogre in the Mask. I''ve seen that mask. On every Hollow cowl in Nadir. On the shrine at Briarwick. It''s been here the whole time. It''s
+        been guarding her."'
+      - {wait: 80}
+      - move:
+          who: The Masked Ogre (Ogerpon)
+          route:
+          - turn_left
+          - {wait: 10}
+          - turn_down
+          wait: true
+      - {wait: 20}
+      - {script: pfm_pan_home(16)}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH10_STEP, 6]
+      switch: 845
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 7]
+    through: true
+  at: [27, 35]
+  story: ch10
+- type: event
+  name: The Ogre (meeting) 28
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm?(:ch10_ogre_met)'
+      then:
+      - {script: 'pfm_set(:ch10_ogre_met)'}
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {script: 'dx = 28 - $game_player.x; dy = 27 - $game_player.y
+
+          $game_map.start_scroll(dx > 0 ? 6 : 4, dx.abs, 5) if dx != 0
+
+          pbWait(0.05) while $game_map.scrolling?
+
+          $game_map.start_scroll(dy > 0 ? 2 : 8, dy.abs, 5) if dy != 0
+
+          pbWait(0.05) while $game_map.scrolling?'}
+      - {script: 'pfm_glow(120, 255, 140, 30, 30) rescue nil'}
+      - {script: 'Pokemon.play_cry(:OGERPON) rescue nil
+
+          pfm_shake(3, 14, 16)'}
+      - {wait: 30}
+      - move:
+          who: The Masked Ogre (Ogerpon)
+          route: [turn_down]
+          wait: true
+      - {script: 'pbSEPlay("Anim/Earth4", 70, 90)'}
+      - 'FIELD NOTES: "The Ogre in the Mask. I''ve seen that mask. On every Hollow cowl in Nadir. On the shrine at Briarwick. It''s been here the whole time. It''s
+        been guarding her."'
+      - {wait: 80}
+      - move:
+          who: The Masked Ogre (Ogerpon)
+          route:
+          - turn_left
+          - {wait: 10}
+          - turn_down
+          wait: true
+      - {wait: 20}
+      - {script: pfm_pan_home(16)}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH10_STEP, 6]
+      switch: 845
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 7]
+    through: true
+  at: [28, 35]
+  story: ch10
+- type: event
+  name: The Ogre (meeting) 29
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm?(:ch10_ogre_met)'
+      then:
+      - {script: 'pfm_set(:ch10_ogre_met)'}
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {script: 'dx = 28 - $game_player.x; dy = 27 - $game_player.y
+
+          $game_map.start_scroll(dx > 0 ? 6 : 4, dx.abs, 5) if dx != 0
+
+          pbWait(0.05) while $game_map.scrolling?
+
+          $game_map.start_scroll(dy > 0 ? 2 : 8, dy.abs, 5) if dy != 0
+
+          pbWait(0.05) while $game_map.scrolling?'}
+      - {script: 'pfm_glow(120, 255, 140, 30, 30) rescue nil'}
+      - {script: 'Pokemon.play_cry(:OGERPON) rescue nil
+
+          pfm_shake(3, 14, 16)'}
+      - {wait: 30}
+      - move:
+          who: The Masked Ogre (Ogerpon)
+          route: [turn_down]
+          wait: true
+      - {script: 'pbSEPlay("Anim/Earth4", 70, 90)'}
+      - 'FIELD NOTES: "The Ogre in the Mask. I''ve seen that mask. On every Hollow cowl in Nadir. On the shrine at Briarwick. It''s been here the whole time. It''s
+        been guarding her."'
+      - {wait: 80}
+      - move:
+          who: The Masked Ogre (Ogerpon)
+          route:
+          - turn_left
+          - {wait: 10}
+          - turn_down
+          wait: true
+      - {wait: 20}
+      - {script: pfm_pan_home(16)}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH10_STEP, 6]
+      switch: 845
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 7]
+    through: true
+  at: [29, 35]
+  story: ch10
+- type: event
+  name: The Ogre (meeting) 30
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm?(:ch10_ogre_met)'
+      then:
+      - {script: 'pfm_set(:ch10_ogre_met)'}
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {script: 'dx = 28 - $game_player.x; dy = 27 - $game_player.y
+
+          $game_map.start_scroll(dx > 0 ? 6 : 4, dx.abs, 5) if dx != 0
+
+          pbWait(0.05) while $game_map.scrolling?
+
+          $game_map.start_scroll(dy > 0 ? 2 : 8, dy.abs, 5) if dy != 0
+
+          pbWait(0.05) while $game_map.scrolling?'}
+      - {script: 'pfm_glow(120, 255, 140, 30, 30) rescue nil'}
+      - {script: 'Pokemon.play_cry(:OGERPON) rescue nil
+
+          pfm_shake(3, 14, 16)'}
+      - {wait: 30}
+      - move:
+          who: The Masked Ogre (Ogerpon)
+          route: [turn_down]
+          wait: true
+      - {script: 'pbSEPlay("Anim/Earth4", 70, 90)'}
+      - 'FIELD NOTES: "The Ogre in the Mask. I''ve seen that mask. On every Hollow cowl in Nadir. On the shrine at Briarwick. It''s been here the whole time. It''s
+        been guarding her."'
+      - {wait: 80}
+      - move:
+          who: The Masked Ogre (Ogerpon)
+          route:
+          - turn_left
+          - {wait: 10}
+          - turn_down
+          wait: true
+      - {wait: 20}
+      - {script: pfm_pan_home(16)}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH10_STEP, 6]
+      switch: 845
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 7]
+    through: true
+  at: [30, 35]
+  story: ch10
 raw: data/raw/708.npy

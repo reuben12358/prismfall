@@ -487,7 +487,466 @@ J3 = [
 J3_AFTER = [P('JUNO', 'neutral', "Energy Ball. It's the first move I ever taught anything.", '', JE)]
 
 
+# ============================================================================================ the Lift Road, 708, 682
+# (2026-12-04) Gemini's 692 / 680 / 690 / 699 / 698 (batch6g), 708 (batch6i) and 682 (batch6h) carry the script's
+# words now; Gemini's own versions of these beats (680's five branch triggers, 690's Envelope, 708's root-node / Ogre /
+# Plate texts) are replaced in place: one version per beat.
+import yaml
+CH10 = {'var': ['STORY_CHAPTER', 10]}
+
+
+def r_edit(fname, mid, fns):
+    path = os.path.join(SL.HERE, 'specs', fname)
+    chunks = open(path, encoding='utf-8').read().split('\n---\n')
+    for i, chunk in enumerate(chunks):
+        doc = yaml.safe_load(chunk)
+        if not doc or doc.get('id') != mid: continue
+        evs = doc.get('events') or []
+        for fn in fns: fn(evs)
+        lines = chunk.split('\n')
+        k = next(n for n, l in enumerate(lines) if l.startswith('events:'))
+        chunks[i] = SL._events_chunk(lines, k, evs, i == len(chunks) - 1)
+        open(path, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
+        return
+    raise SystemExit('story_ch10: no map %d in %s' % (mid, fname))
+
+
+def r_named(evs, name):
+    e = next((e for e in evs if e.get('name') == name), None)
+    if e is None: raise SystemExit('story_ch10: no event %r' % name)
+    return e
+
+
+def r_look(e):
+    if e.get('type') == 'event':
+        g = (e.get('pages') or [{}])[0].get('graphic') or {}
+        return g.get('sprite', ''), g.get('dir', 'down'), g.get('tile', 0)
+    return e.get('sprite', ''), e.get('dir', 'down'), 0
+
+
+def r_talk(name, commands):
+    """Gemini's NPC or sign keeps its look and place and says the script's words"""
+    def fn(evs):
+        e = r_named(evs, name)
+        if e.get('type') == 'sign' and all(isinstance(c, str) for c in commands) and len(commands) == 1:
+            e['text'] = commands[0]; return
+        sp, d, tile = r_look(e)
+        for k in ('text', 'post', 'sprite', 'dir', 'move', 'lines'):
+            e.pop(k, None)
+        if e.get('type') != 'event':
+            e['type'] = 'event'; e['pages'] = [page([], sp, d, tile=tile)]
+        e['pages'][0]['commands'] = copy.deepcopy(commands); e['pages'][0]['story'] = TAG
+    return fn
+
+
+def r_pages(name, pages_fn):
+    """pages_fn(sprite, dir, tile) -> the event's new pages"""
+    def fn(evs):
+        e = r_named(evs, name)
+        sp, d, tile = r_look(e)
+        for k in ('text', 'post', 'sprite', 'dir', 'move', 'lines', 'to', 'link', 'arrive', 'se'):
+            e.pop(k, None)
+        e['type'] = 'event'
+        e['pages'] = [dict(copy.deepcopy(p), story=TAG) for p in pages_fn(sp, d, tile)]
+    return fn
+
+
+def r_add(*new):
+    def fn(evs):
+        for n in new:
+            old = next((i for i, e in enumerate(evs) if e.get('name') == n['name']), None)
+            n = dict(copy.deepcopy(n)); n['story'] = TAG
+            if old is None: evs.append(n)
+            else: evs[old] = n
+    return fn
+
+
+def show(sheet, d=2): return [{'graphic': [sheet, 0, d, 0]}, {'opacity': 255}]
+OFF = page([], through=True)
+def hidden(name, x, y, gone=None):
+    pages = [dict(OFF)] + ([page([], cond=gone, through=True)] if gone else [])
+    return at(ev(name, *pages), x, y)
+
+
+# --- 692 The Tailings
+TAILINGS = {
+    'Sledging Boy': [N('Sledging Boy', "They put a barrier at the bottom! It's the best jump in Nadir now!"),
+                     S('pfm_face("Directorate Barrier Officer", :player) rescue nil'),
+                     N('Directorate Officer', "It is NOT a jump."), {'wait': 30},
+                     N('Directorate Officer', "...It's quite a good jump.")],
+    'Directorate Barrier Officer': [N('Directorate Officer', "It is NOT a jump."), {'wait': 30},
+                                    N('Directorate Officer', "...It's quite a good jump.")],
+    'Mandate Barrier Notice': ['"BY MANDATE OF THE ACCORD (CONCLAVE OF AF 300): THE DIRECTORATE OPERATES IN ALL LATTICE '
+                               'TERRITORIES." Under it, chalked: "NOT OURS. — the Hollow". Under that, a hammer, scrubbed half out.'],
+    'Tailings Road Sign': ["THE TAILINGS — Nadir. ← Ironreach · → the Rootdeep & the Lift Road. Mind the cones. They move."]}
+
+# --- 680 The Rootdeep: the Lift Road branch at the lift's foot (0 -> 1), by Standing: A, else B, else C
+CALLA680, RUNNER680, WOMAN680, FAMILY680 = 'Calla (lift)', 'Hollow Runner (lift)', 'Refugee Woman', 'Refugee family'
+OLDMAN = 'Old Man with Pidove'
+UP = [   # C. "Up" (the refugees; also A's "Not today")
+    # (The lift-cage comes down empty and goes up full.)
+    S('pbSEPlay("Elevator end", 70, 60)\npfm_shake(1, 12, 12)'), {'wait': 20},
+    MV(FAMILY680, show('NPC 14', 8) + ['through_on', 'up', 'up', 'through_off', 'turn_up'], wait=False),
+    MV(OLDMAN, ['through_on', 'right', 'right', 'up', 'up', 'up', 'up', 'through_off', 'turn_down'], wait=False),
+    MV('Lift Pidove', [{'opacity': 0}], wait=False),
+    MV(WOMAN680, show('NPC 21', 2)), {'waitmove': True},
+    S('pfm_face(:player, "%s")' % WOMAN680),
+    N('Refugee Woman', "They put the scanners on the cage-foot the morning after the Conclave."),
+    N('Refugee Woman', "Hand on the plate, every time. They said it's for our safety."),
+    N('Refugee Woman', "My husband's tint came up \"Hollow-adjacent\"."),
+    N('Refugee Woman', "He's never been Hollow anything. He sells noodles."),
+    S('pfm_face(:player, "%s")' % OLDMAN),
+    N('Old Man with a Pidove', "Sixty years in Nadir. Never been up."),
+    N('Old Man with a Pidove', "Is it true the sky's blue? My granddaughter says it's blue."),
+    N('Old Man with a Pidove', "I think she's having me on."),
+    MV(WOMAN680, ['through_on', 'up', 'up', 'up', {'opacity': 0}], wait=False),
+    MV(FAMILY680, ['through_on', 'up', 'up', {'opacity': 0}], wait=False),
+    MV(OLDMAN, ['through_on', 'up', {'opacity': 0}]), {'waitmove': True},
+    S('pbSEPlay("Elevator end", 60, 80)'), {'wait': 30},
+    {'var': [STEP, 1]}]
+FELLOWSHIP = [   # A. "A Fellowship Privilege" (standing(:MERIDIAN) >= 4)
+    MV(CALLA680, show('CALLA', 2)), S('pfm_face(:player, "%s")' % CALLA680),
+    P('CALLA', 'neutral', "\\PN. Calla Wren, from the Chairman's office.", '', CALLA680),
+    N('Calla', "We met at the Landing. You won't remember."),
+    N('Calla', "Nobody remembers the person holding the scanner."),
+    N('Calla', "The Chairman asked me to offer you a tour."),
+    N('Calla', "One of our research stations is just off the Lift Road."),
+    N('Calla', "It's a Fellowship privilege. Very few people see it."),
+    {'wait': 40},                                                    # a pause that's slightly too long
+    P('CALLA', 'neutral', "You can say no.", 'dots', CALLA680),
+    CH(["Go with her.", "Not today."], [
+        [{'switch': ['BLACK_SITE_OPEN', True]},
+         # (Through a maintenance door in the root-wall. Behind it, a steel corridor, white light, disinfectant.)
+         MV(CALLA680, ['through_on', 'left', 'left', {'opacity': 0}], wait=False),
+         S('pfm_walk_to(:player, 34, 21)'), S('pbSEPlay("Door slide", 80, 90)'), S('pfm_fade_out(20)'),
+         {'transfer': {'map': 699, 'x': 29, 'y': 49, 'dir': 'up'}}],
+        [P('CALLA', 'neutral', "Of course.", '', CALLA680),
+         MV(CALLA680, ['turn_down', {'wait': 20}, 'turn_left']), {'wait': 10},   # she writes something down; relieved
+         MV(CALLA680, ['through_on', 'left', 'left', {'opacity': 0}])] + UP])]
+LEADERLESS680 = [   # B. "The Leaderless" (standing(:HOLLOW) >= 4)
+    # (A boy in a grey cowl too big for him steps out from behind an ore cart, an Alolan Grimer in his arms.)
+    MV(RUNNER680, show('NPC 07', 6) + ['right']), S('pfm_face(:player, "%s")' % RUNNER680),
+    N('Hollow Runner', "You're the one who walks in. Brother Wick wants you."),
+    N('Hollow Runner', "Not for anything bad. He said to say \"not for anything bad\" twice."),
+    N('Hollow Runner', "Not for anything bad."),
+    {'switch': ['HOLLOW_SANCTUARY_OPEN', True]},
+    # (He leads you back down to the Tailings and into Grudgestone Quarry by a gap in the fence.)
+    MV(RUNNER680, ['through_on', 'down', 'down', {'opacity': 0}], wait=False), S('pfm_fade_out(30)'), {'wait': 20},
+    {'transfer': {'map': 698, 'x': 27, 'y': 44, 'dir': 'up'}}]
+BRANCH = [IF('pf_cond("standing(:MERIDIAN) >= 4") == true', FELLOWSHIP,
+             [IF('pf_cond("standing(:HOLLOW) >= 4") == true', LEADERLESS680, UP)])]
+CALLA_AFTER = [   # A, back at the lift: Calla alone
+    S('pfm_fade_in(20)'), MV(CALLA680, show('CALLA', 4)), S('pfm_face(:player, "%s")' % CALLA680),
+    P('CALLA', 'neutral', "I'm sorry.", '', CALLA680),
+    N('Calla', "It isn't a zoo. I don't know what it is."),
+    MV(CALLA680, ['through_on', 'up', 'up', {'opacity': 0}]),
+    {'var': [STEP, 1]}]
+LIFT_HAND = [N('Lift-hand', "Up's free today. Up's been free all week."),
+             N('Lift-hand', "Everybody wants to go up. Nobody wants to come down.")]
+SIGN680 = "THE ROOTDEEP — where Elowen's roots come through Nadir's roof. ← the Tailings · ↑ the Lift (to Lanternroot & the Crown Road)."
+
+
+def events_680():
+    return [hidden(CALLA680, 35, 20, V(1)), hidden(RUNNER680, 32, 25, V(1)), hidden(WOMAN680, 36, 21, V(1)),
+            hidden(FAMILY680, 37, 20, V(1)),
+            at(ev('Calla at the lift', dict(OFF), page(CALLA_AFTER, cond={'switch': 'BLACK_SITE_OPEN'}, trigger='autorun', through=True),
+                  page([], cond=V(1), through=True)), 1, 1)]
+
+
+# --- 699 the Meridian Black Site: Project NULL and :ch10_null (A)
+QUENT699, CALLA699 = 'Quent (Project NULL)', 'Calla (Black Site)'
+PROJECT_NULL = [
+    S('pfm_fade_in(20)'), S('pfm_walk_to(:player, 29, 15)'), MV('player', ['turn_up']),
+    MV(CALLA699, show('CALLA', 8)),
+    # (A white room with a glass cradle; in it a Pokémon in a heavy iron helmet. Behind the console, a giggling man.)
+    MV(QUENT699, show('QUENT', 4)), S('pfm_face("%s", :player)' % QUENT699),
+    P('QUENT', 'smug', "Oh, it's YOU. The null reading!", '', QUENT699),
+    N('Quent', "I've still only got one probe, you know. You broke the other one at the caldera."),
+    N('Quent', "This is Project NULL. Well. The first one. It's a Type: Null."),
+    N('Quent', "Look at the helmet. That's to keep its strength in."),
+    P('QUENT', 'happy', "And look what it does when you come in.", '', QUENT699),
+    # (In your bag, the badge case hums. Eight notes, low. The helmet turns toward the sound, slowly, and stays there.)
+    S('8.times { |i| pbSEPlay("Anim/HealBell", 50, 50 + i * 3); pbWait(0.25) }'), {'wait': 30},
+    P('QUENT', 'smug', "Just like that. Every time.", '', QUENT699),
+    N('Quent', "It's modelled on something, you see. We're not allowed to say what."),
+    P('CALLA', 'sad', "Doctor.", '', CALLA699),                    # very quietly, by the door
+    P('QUENT', 'happy', "Not allowed! I said not allowed. Calla, I'm a model of discretion.", '', QUENT699),
+    N('Quent', "The Chairman says it's yours, if you like."),
+    N('Quent', "Not today: it can't leave the site uncalibrated before the Festival."),
+    N('Quent', "But it's yours. It likes you. Or it likes something about you."),
+    N('Quent', "It's very hard to tell with the helmet."),
+    CH(["Accept it.", "Leave it."], [
+        [S('pf_choose(:ch10_null, :take)'),
+         MV(CALLA699, ['face_player']), S('pfm_item(:NULLCRADLEKEY, 1, "Null Cradle Key")'),
+         {'switch': ['TYPE_NULL_GIFT', True]},
+         MV('player', ['up']), S('pbSEPlay("Anim/HealBell", 30, 40)'), {'wait': 40},   # the badge case goes quiet
+         P('QUENT', 'happy', "After the Festival, then. Do come back. We'd love the detail.", '', QUENT699)],
+        [S('pf_choose(:ch10_null, :leave)'),
+         P('QUENT', 'sad', "Oh. Well. It'll be here. It's always here.", '', QUENT699)]]),
+    S('pfm_walk_to(:player, 29, 48)'), S('pfm_fade_out(20)'),     # the helmet follows you all the way to the door
+    {'transfer': {'map': 680, 'x': 36, 'y': 22, 'dir': 'down'}}]
+
+
+def events_699():
+    return [hidden(QUENT699, 31, 13), hidden(CALLA699, 27, 16),
+            at(ev('Project NULL', dict(OFF), page(PROJECT_NULL, cond={'switch': 'BLACK_SITE_OPEN'}, trigger='autorun', through=True),
+                  page([], cond=V(1), through=True)), 1, 1)]
+
+
+# --- 698 the Hollow Sanctuary: "The Leaderless" (B)
+WICK698, WOMAN698 = 'Brother Wick (Hollow Sanctuary)', 'Nadir Refuge Weaver'
+THE_LEADERLESS = [
+    S('pfm_fade_in(30)'),
+    # (Behind a curtain of hanging roots: a cave full of lamps and people. The Hollow, leaderless. A kettle. Children.)
+    S('pfm_walk_to(:player, 28, 19)'), S('pfm_face(:player, "%s")' % WICK698), S('pfm_face("%s", :player)' % WICK698),
+    P('WICK', 'sad', "Sit, child. You've seen the Gazette. Everyone has.", '', WICK698),
+    N('Wick', "He's in their cells, and they've written \"terrorist\" next to his name in letters a yard high."),
+    N('Wick', "He was pulling her wires out. I know. You know. The roots know."),
+    N('Wick', "The Gazette doesn't print roots."),
+    P('WICK', 'neutral', "I was going to give you this at the end.", '', WICK698),
+    N('Wick', "There isn't going to be an end the way I thought, so you're having it now."),
+    {'wait': 20},                                                     # a fold of old paper out of his sleeve
+    N('Wick', "The Hymn the Choir sings at every Festival is half a hymn."),
+    N('Wick', "I was defrocked for reading the other half."),
+    N('Wick', "This is the verse I could still remember after they took the book."),
+    S('pfm_item(:HYMNFRAGMENT, 1, "Hymn Fragment")'),
+    P('WICK', 'sad', "I never found the last word. I used to think it was \"kept\".", '', WICK698),
+    N('Wick', "It isn't. It doesn't even rhyme. Kept things don't go home."),
+    N('Wick', "And this. For whoever holds him."),
+    N('Wick', "They'll read it before he does. That's all right. It's for them, too."),
+    S('pfm_item(:WICKSLETTER, 1, "Wick\'s Letter")'),
+    S('pfm_face(:player, "%s")' % WOMAN698),
+    N('Hollow Woman', "They took Mara at Lumen. Thistle."),
+    N('Hollow Woman', "She'd want somebody to say thank you for the Ward, in Mirefen."),
+    N('Hollow Woman', "So. Thank you."),
+    {'var': [STEP, 1]}]
+
+
+def events_698():
+    return [at(ev('The Leaderless', dict(OFF), page(THE_LEADERLESS, cond={'switch': 'HOLLOW_SANCTUARY_OPEN'}, trigger='autorun', through=True),
+                  page([], cond=V(1), through=True)), 1, 1)]
+
+
+# --- 690 Lanternroot: "The Envelope" (on arrival at the top, 1 -> 2)
+KESTREL690 = 'Kestrel (The Envelope Ch10)'
+ENVELOPE = [
+    {'wait': 20}, S('pfm_walk_to(:player, 41, 48)'), MV('player', ['turn_right']),
+    # (On the station's bench, a boy in a black coat a size too big, turning a thick envelope over and over.)
+    MV(KESTREL690, ['turn_down', {'wait': 16}, 'turn_left', {'wait': 16}, 'turn_down', {'wait': 16}]),
+    MV(KESTREL690, ['turn_left']), {'anim': [KESTREL690, 3]}, {'wait': 10},   # he sees you; it goes inside his coat
+    S('pbSEPlay("GUI menu close", 50, 80)'),
+    P('KESTREL', 'neutral', "Don't.", '', KESTREL690),
+    N('Kestrel', "It's post. People get post."),
+    {'wait': 30},
+    P('KESTREL', 'angry', "I said don't.", '', KESTREL690),
+    # MOVE: Kestrel gets up and walks away east along the edge of the downs, the long way round to Zenith.
+    MV(KESTREL690, ['through_on', 'right', 'right', 'right', 'right', 'right', 'right', 'right', {'opacity': 0}]),
+    {'var': [STEP, 2]}]
+LANTERNROOT = {
+    'Lanternroot Fungus-Grower': [N('Fungus-grower', "We grow on the roots. The miners dig past the roots."),
+                                  N('Fungus-grower', "Every year we argue about it. Every year the roots win, because the roots don't come to the meeting.")],
+    "Miner's Wife (Bleeding Root Quest)": [N("Miner's Wife", "There's a root in the low field that bleeds when you cut it."),
+                                           N("Miner's Wife", "Red. Real blood, near as anyone can tell."),
+                                           N("Miner's Wife", "Nobody's cut it in thirty years. Somebody cut it last week.")]}
+
+
+def lift_road():
+    r_edit('692_the_tailings.yaml', 692, [r_talk(n, c) for n, c in TAILINGS.items()])
+    branch = lambda sp, d, tile: [dict(OFF), page(BRANCH, cond=CH10, trigger='touch', through=True), page([], cond=V(1), through=True)]
+    r_edit('680_the_rootdeep.yaml', 680, [r_add(*events_680()), r_talk('Rootdeep Lift-Hand', LIFT_HAND),
+                                          r_talk('Rootdeep Road Sign', [SIGN680]),
+                                          r_pages(OLDMAN, lambda sp, d, t: [page([N('Old Man with a Pidove', "Sixty years in Nadir. Never been up.")], sp, d),
+                                                                            page([], cond=V(1), through=True)]),
+                                          r_pages('Lift Pidove', lambda sp, d, t: [page([], sp, d), page([], cond=V(1), through=True)])] +
+           [r_pages('Lift Road Branch Trigger %d' % i, branch) for i in range(1, 6)])
+    r_edit('699_meridian_black_site.yaml', 699, [r_add(*events_699())])
+    r_edit('698_hollow_sanctuary.yaml', 698, [r_add(*events_698())])
+    r_edit('690_lanternroot.yaml', 690, [r_pages(KESTREL690, lambda sp, d, t: [
+        dict(OFF), page(ENVELOPE, 'KESTREL', 'down', cond=V(1), trigger='autorun'), page([], cond=V(2), through=True)])] +
+        [r_talk(n, c) for n, c in LANTERNROOT.items()])
+    print('maps 692 / 680 / 699 / 698 / 690: the Lift Road staged')
+
+
+# --- 708 The Bride Grove: Juno's trial (5 -> 6 -> 7 -> 8)
+JUNO708, VALEN708, TAMSIN708 = 'Juno (Bride Tree)', 'Sovereign Valen (Witness)', 'Tamsin (Witness)'
+OGRE708, SHRINE708 = 'The Masked Ogre (Ogerpon)', 'Meadow Plate Root-Shrine'
+THREE = ['Okidogi (Sweetrot Collar)', 'Munkidori (Sweetrot Collar)', 'Fezandipiti (Sweetrot Collar)']
+THREE_SHEET = dict(zip(THREE, ('Followers/OKIDOGI', 'Followers/MUNKIDORI', 'Followers/FEZANDIPITI')))
+NODE_SW = {1: 846, 2: 847, 3: 848, 4: 849, 5: 850, 6: 851}
+PATH_OPEN = 845
+PAN_TO_OGRE = S('dx = 28 - $game_player.x; dy = 27 - $game_player.y\n'
+                '$game_map.start_scroll(dx > 0 ? 6 : 4, dx.abs, 5) if dx != 0\npbWait(0.05) while $game_map.scrolling?\n'
+                '$game_map.start_scroll(dy > 0 ? 2 : 8, dy.abs, 5) if dy != 0\npbWait(0.05) while $game_map.scrolling?')
+THE_VEIL = [   # touch at the stairhead (5 -> 6)
+    S('Prismfall.checkpoint'),
+    # (You walk into the Veil: blossom so thick it's black, petals in drifts to the knee, vines like cables, the light
+    #  grey and wrong from every direction.)
+    MV('player', ['down', 'down']), S('pbSEPlay("Glass Quench", 60, 120)\npfm_tone(-40, -45, -30, 150, 30)'), {'wait': 30},
+    'FIELD NOTES: "THE BRIDE GROVE — BLEED. A garden with nobody holding it. It grows into the space where a person '
+    'should be. (Larch, in the margin: \'So does grief. Write that down somewhere else.\')"',
+    MV('player', ['turn_up']),
+    MV(JUNO708, ['down', {'wait': 4}, 'backward']), S('pbSEPlay("Anim/Fire1", 50, 140)'),   # her hand to the shimmer; snatched back
+    P('JUNO', 'shocked', "It burns. It — of course it burns.", '', JUNO708),
+    N('Juno', "Sorry. I knew it would. I just hoped I'd be special."),
+    P('JUNO', 'neutral', "Go on. Find the way. I'll come when it's quiet.", '', JUNO708),
+    N('Juno', "Uncle Rowan says the garden always goes quiet for somebody who knows where they're going."),
+    {'var': [STEP, 6]}]
+
+
+def node_page(n, sp, d, tile, cond=None):
+    sw = NODE_SW[n]
+    return page([
+        S('if !$game_switches[%d]\n  $game_switches[%d] = true\n  pbSEPlay("Mining reveal", 80, 100)\n'
+          '  $game_screen.start_flash(Color.new(130, 245, 160, 140), 12)\n  $game_map.need_refresh = true\n'
+          '  if (846..851).count { |s| $game_switches[s] } >= 6\n    $game_switches[%d] = true\n    pbSEPlay("Door open", 90, 100)\n'
+          '  end\nend' % (sw, sw, PATH_OPEN)),
+        "The root under your feet is warm. The bloom round it lies down, the way grass lies down for wind. It stays down.",
+        # (Halfway down, on the third node: the bloom ahead torn in a wide circle round the Bride Tree's deepest roots,
+        #  and in the middle of the circle, something standing in the dark.)
+        IF('(846..851).count { |s| $game_switches[s] } == 3 && !pfm?(:ch10_third_node)',
+           [S('pfm_set(:ch10_third_node)'), PAN_TO_OGRE, {'wait': 60}, S('pfm_pan_home(16)')])],
+        sp, d, cond=cond, tile=tile)
+
+
+OGRE_MEET = [IF('!pfm?(:ch10_ogre_met)', [
+    S('pfm_set(:ch10_ogre_met)'),
+    MV('player', ['turn_up']), PAN_TO_OGRE,
+    # (A Pokémon, small and fierce, in a bark mask with a scowl and two horns, a club made of a branch, between you and
+    #  the roots where a warm green light pulses under the soil. It sees you, and it roars.)
+    S('pfm_glow(120, 255, 140, 30, 30) rescue nil'),
+    S('Pokemon.play_cry(:OGERPON) rescue nil\npfm_shake(3, 14, 16)'), {'wait': 30},
+    MV(OGRE708, ['turn_down']), S('pbSEPlay("Anim/Earth4", 70, 90)'),               # it plants the club and stays
+    'FIELD NOTES: "The Ogre in the Mask. I\'ve seen that mask. On every Hollow cowl in Nadir. On the shrine at Briarwick. '
+    'It\'s been here the whole time. It\'s been guarding her."',
+    {'wait': 80},                                                                    # you come no closer
+    MV(OGRE708, ['turn_left', {'wait': 10}, 'turn_down']), {'wait': 20},            # it lowers the club an inch
+    S('pfm_pan_home(16)')])]
+
+JUNO_GO_ON = [P('JUNO', 'neutral', "Go on. Find the way. I'll come when it's quiet.", '', JUNO708)]
+JUNO_COMES_DOWN = [   # the PC returns to the stairhead and leads her (V131 stays 6), then the hollow (-> 7 -> 8)
+    S('pfm_face("%s", :player)' % JUNO708),
+    P('JUNO', 'neutral', "Oh. Oh, it's a path. You made a path.", '', JUNO708),
+    MV(JUNO708, ['down']), S('pbSEPlay("Anim/HealBell", 40, 120)'), {'wait': 30},   # the Veil doesn't burn her
+    N('Juno', "Step where you step. Right. Right. I can do that."),
+    N('Juno', "I've done that my whole life, a bit."),
+    # MOVE: Juno follows the PC down the corridor, step for step.
+    S('pfm_walk_to(:player, 28, 33)'), S('pfm_walk_to("%s", 28, 34)' % JUNO708),
+    MV('player', ['left', 'turn_up']), MV(JUNO708, ['up', 'turn_up']),
+    # (At the root-hollow the Ogre sees Juno. It lowers the club all the way, takes one step toward her, and stops.)
+    MV(OGRE708, ['turn_down', {'wait': 20}, 'down', 'turn_down']), {'wait': 30},
+    P('JUNO', 'shocked', "...It knows me. How does it know me?", 'dots', JUNO708),
+    P('JUNO', 'sad', "I used to leave biscuits by the stair when I was little. For the fairies.", '', JUNO708),
+    N('Juno', "They were always gone in the morning. Uncle Rowan said it was the badgers."),
+    # The Loyal Three: a sweet smell, peaches and something under the peaches
+    S('pfm_tone(-10, -40, -20, 120, 40)'), {'wait': 30},
+    *[MV(n, [{'graphic': [THREE_SHEET[n], 0, 8, 0]}, 'through_on', {'opacity': 0}, 'up', {'opacity': 128}, 'up', {'opacity': 255}, 'through_off', 'turn_left'], wait=False)
+      for n in THREE],
+    {'waitmove': True}, S('pfm_flash(255, 150, 190, 20, 120)'),                     # every collar glows pink
+    *[MV(n, ['turn_left'], wait=False) for n in THREE], {'wait': 40},              # they kneel, heads bowed, before Juno
+    P('JUNO', 'shocked', "It's them. It's the Loyal Three.", 'exclaim', JUNO708),
+    N('Juno', "From the shrine. From the pageant—"),
+    P('JUNO', 'happy', "They're the heroes! They've come to help!", '', JUNO708),
+    S('Pokemon.play_cry(:OGERPON) rescue nil'), S('pbSEPlay("Anim/Earth4", 100, 60)\npfm_shake(6, 14, 20)'),   # a terrible, pleading roar
+    {'wait': 30},
+    P('JUNO', 'panic', "\\PN— which— who do we—", '', JUNO708),
+    CH(["Stand with the Ogre.", "Stand with the Three.", "Hesitate."], [
+        [S('pf_choose(:ch10_ogre, :ogre)'),
+         MV('player', ['through_on', 'up', 'up', 'up', 'up', 'through_off', 'turn_down']),   # beside it, between the Plate and the Three
+         MV(OGRE708, ['turn_up', {'wait': 20}, 'turn_down']),
+         S('pfm_flash(255, 120, 170, 16, 200)')],                                   # the Three stand; their collars blaze
+        ["...They're the heroes of the story. Stand with them?",
+         CH(["Stand with them.", "No."], [
+             [MV('player', ['left']), {'wait': 20},
+              S('pbSEPlay("Anim/HealBell", 50, 60)\npfm_tone(80, 20, 20, 0, 60)'), {'wait': 60},   # every blossom turns peach
+              S('pbSEPlay("Crowd gasp", 80, 130)'), S('Pokemon.play_cry(:OGERPON) rescue nil'), {'wait': 40},
+              S('Prismfall.game_over(:GO_LOYAL)')],
+             [S('pf_choose(:ch10_ogre, :hesitate)'), MV(OGRE708, ['turn_up', {'wait': 30}, 'turn_down'])]])],
+        [S('pf_choose(:ch10_ogre, :hesitate)'),
+         MV(OGRE708, ['turn_up', {'wait': 30}, 'turn_down'])]]),                    # it turns its back on you
+    # (The Three come for the Plate.)
+    S('Prismfall::Bosses.loyal_three'),
+    # (The three collars crack. All at once.)
+    S('pbSEPlay("Glass Shatter Burst", 90, 110)\npfm_flash(255, 200, 220, 12, 220)'), {'wait': 30},
+    *[MV(n, ['turn_down', {'wait': 10}, 'through_on', {'speed': 5}, 'down', 'down', 'down', {'opacity': 0}], wait=False) for n in THREE],
+    {'waitmove': True},
+    {'switch': ['CH10_LOYAL_THREE_DONE', True]}, {'var': [STEP, 7]},
+    IF(choice_is('ch10_ogre', 'ogre'),
+       [{'wait': 30}, S('pbSEPlay("Anim/Earth4", 40, 120)'), {'wait': 60},           # it sits down hard; the mask off, and on
+        S('pfm_walk_to("%s", 27, 33)' % OGRE708),                                    # it stands beside Juno, and doesn't leave
+        P('JUNO', 'crying', "You. You were down here the whole time.", '', JUNO708),
+        N('Juno', "Every biscuit. Every single biscuit."),
+        P('JUNO', 'sad', "You kept everything away from her. Twelve years. By yourself.", '', JUNO708),
+        N('Juno', "Because nobody would believe you weren't the monster.")],
+       [{'wait': 60}, MV(OGRE708, ['through_on', 'down', 'down', 'down', 'left', 'down', 'down', {'opacity': 0}]),
+        P('JUNO', 'sad', "It saved her.", '', JUNO708),
+        N('Juno', "It saved her for twelve years, and we didn't know whose side to be on.")]),
+    # "The Plate Accepts Her" (7 -> 8)
+    S('pfm_walk_to("%s", 28, 26)' % JUNO708), MV(JUNO708, ['turn_up']), S('pfm_glow(120, 255, 140, 40, 40) rescue nil'),
+    P('JUNO', 'sad', "I don't know how. Nobody told me how.", '', JUNO708),
+    N('Juno', "Is there a — do I say something?"),
+    CH(["Just hold it.", "Say what you'd say to a plant.", "..."], [
+        [P('JUNO', 'neutral', "Just hold it. Right.", '', JUNO708)],
+        [P('JUNO', 'happy', "Hello, you. Aren't you lovely.", '', JUNO708),
+         N('Juno', "...That's all I've got. That's all I've ever said to a plant.")],
+        [P('JUNO', 'happy', "Yes. Quiet's better. Plants like quiet.", '', JUNO708)]]),
+    {'wait': 30}, {'wait': 40},                                                      # one glove off; her bare hand on the Plate; nothing
+    # (Then the grove breathes out. The bloom lies down, all the way up the stair. The Veil goes. Grey to gold.)
+    S('pbSEPlay("Ring Glass Harmonic", 80, 80)\npfm_flash(255, 240, 160, 40, 220)'),
+    S('pfm_tone(24, 16, -8, 0, 80)'), {'wait': 80},
+    P('JUNO', 'shocked', "...Oh.", 'dots', JUNO708),
+    P('JUNO', 'crying', "Oh, it's heavy. Nobody said it was heavy.", '', JUNO708),
+    N('Juno', "It's so heavy. It's like holding the whole hill."),
+    P('JUNO', 'sad', "He held this for twenty-four years. And watered her every morning.", '', JUNO708),
+    N('Juno', "And came down here and talked to it."),
+    N('Juno', "And I never once asked him if it hurt."),
+    {'wait': 40},                                                                    # Rowan's ring: dull, no colour
+    {'switch': ['CH10_JUNO_WARDEN', True]}, {'var': ['VERDANCE_BLOOM', 2]}, {'switch': ['THORNGUARD_HEARTGARDEN', False]},
+    {'var': [STEP, 8]},
+    # (At the head of the stair, the Sovereign. Tamsin beside him with both hands over her mouth.)
+    MV(VALEN708, show('VALEN', 2)), MV(TAMSIN708, show('TAMSIN', 2)),
+    S('pfm_walk_to("%s", 29, 30, false)' % TAMSIN708), S('pfm_walk_to("%s", 29, 31)' % VALEN708),
+    S('pfm_walk_to("%s", 27, 27)' % TAMSIN708), MV(TAMSIN708, ['turn_right']),
+    P('VALEN', 'neutral', "Warden Hale.", '', VALEN708),
+    {'wait': 40},                                                                    # she can't get up, quite, yet
+    S('pfm_face("%s", :player)' % VALEN708), S('pfm_face(:player, "%s")' % VALEN708),
+    N('Valen', "Remember how she looked, just now, when it took her."),
+    N('Valen', "Every seat looks like that from the inside."),
+    N('Valen', "It takes the person who sits in it a little at a time, and it gives back a city. Most days it's a fair trade."),
+    P('VALEN', 'sad', "I asked you to come and see what it costs. Now you've seen.", '', VALEN708),
+    {'wait': 30},                                                                    # he pulls his glove tighter, though it's warm
+    MV(VALEN708, ['through_on', 'down', 'left', 'left', 'left', {'opacity': 0}])]
+JUNO_AFTER = [P('JUNO', 'sad', "It's so heavy.", '', JUNO708)]
+
+
+def bride_grove():
+    fns = [r_pages(JUNO708, lambda sp, d, t: [
+               page([], through=True),
+               page(JUNO_GO_ON, 'JUNO', 'down', cond=V(5)),
+               page([IF('pfm?(:ch10_ogre_met)', JUNO_COMES_DOWN, JUNO_GO_ON)], 'JUNO', 'down', cond=V(6)),
+               page([], 'JUNO', 'up', cond=V(7)),
+               page(JUNO_AFTER, 'JUNO', 'up', cond=V(8))]),
+           r_pages(VALEN708, lambda sp, d, t: [dict(OFF), page([], cond=V(8), through=True)]),
+           r_pages(TAMSIN708, lambda sp, d, t: [dict(OFF), page([], cond=V(8), through=True)]),
+           r_pages(SHRINE708, lambda sp, d, t: [page([], sp, d, tile=t)]),
+           r_pages(OGRE708, lambda sp, d, t: [page([], sp, d)])]
+    for n in THREE:
+        fns.append(r_pages(n, lambda sp, d, t, n=n: [dict(OFF), page([], cond={'switch': 'CH10_LOYAL_THREE_DONE'}, through=True)]))
+    for i in range(1, 7):
+        fns.append(r_pages('Root-Node %d' % i, lambda sp, d, t, i=i: [node_page(i, sp, d, t)]))
+    for x in (27, 28, 29, 30):
+        fns.append(r_pages('Bleed Veil Barrier %d' % x, lambda sp, d, t: [
+            page([S('pbSEPlay("Glass Quench", 50, 130)')], sp, d, tile=t), page([], cond={'switch': PATH_OPEN}, through=True)]))
+    fns.append(r_add(
+        at(ev('The Veil', dict(OFF), page(THE_VEIL, cond=V(5), trigger='autorun', through=True), page([], cond=V(6), through=True)), 1, 1),
+        *[at(ev('The Ogre (meeting) %d' % x, dict(OFF), page(OGRE_MEET, cond=V(6, switch=PATH_OPEN), trigger='touch', through=True),
+                page([], cond=V(7), through=True)), x, 35) for x in (27, 28, 29, 30)]))
+    r_edit('708_the_bride_grove.yaml', 708, fns)
+    print('map 708: the Bride Grove staged')
+
+
 def main():
+    lift_road()
+    bride_grove()
     f261, f280, f281 = '261_ironreach_pc.yaml', '280_verdance.yaml', '281_verdance_interiors.yaml'
     f283, f284, f290 = '283_verdance_glasshouse_ward.yaml', '284_verdance_kingsgate_barbican.yaml', '290_verdance_gym.yaml'
     f293, f294 = '293_verdance_gym_293.yaml', '294_the_heartgarden.yaml'

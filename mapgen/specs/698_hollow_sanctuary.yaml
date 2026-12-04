@@ -152,4 +152,49 @@ events:
   at: [49, 26]
   post: false
   text: → GOSSAMER HEARTWOOD — Ancient Silkwood Clearing (mind the great sap tree!).
+- type: event
+  name: The Leaderless
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {script: pfm_fade_in(30)}
+    - {script: 'pfm_walk_to(:player, 28, 19)'}
+    - {script: 'pfm_face(:player, "Brother Wick (Hollow Sanctuary)")'}
+    - {script: 'pfm_face("Brother Wick (Hollow Sanctuary)", :player)'}
+    - '\pf[WICK,sad,,Brother Wick (Hollow Sanctuary)]Wick: Sit, child. You''ve seen the Gazette. Everyone has.'
+    - 'Wick: He''s in their cells, and they''ve written "terrorist" next to his name in letters a yard high.'
+    - 'Wick: He was pulling her wires out. I know. You know. The roots know.'
+    - 'Wick: The Gazette doesn''t print roots.'
+    - '\pf[WICK,neutral,,Brother Wick (Hollow Sanctuary)]Wick: I was going to give you this at the end.'
+    - 'Wick: There isn''t going to be an end the way I thought, so you''re having it now.'
+    - {wait: 20}
+    - 'Wick: The Hymn the Choir sings at every Festival is half a hymn.'
+    - 'Wick: I was defrocked for reading the other half.'
+    - 'Wick: This is the verse I could still remember after they took the book.'
+    - {script: 'pfm_item(:HYMNFRAGMENT, 1, "Hymn Fragment")'}
+    - '\pf[WICK,sad,,Brother Wick (Hollow Sanctuary)]Wick: I never found the last word. I used to think it was "kept".'
+    - 'Wick: It isn''t. It doesn''t even rhyme. Kept things don''t go home.'
+    - 'Wick: And this. For whoever holds him.'
+    - 'Wick: They''ll read it before he does. That''s all right. It''s for them, too.'
+    - {script: 'pfm_item(:WICKSLETTER, 1, "Wick''s Letter")'}
+    - {script: 'pfm_face(:player, "Nadir Refuge Weaver")'}
+    - 'Hollow Woman: They took Mara at Lumen. Thistle.'
+    - 'Hollow Woman: She''d want somebody to say thank you for the Ward, in Mirefen.'
+    - 'Hollow Woman: So. Thank you.'
+    - var: [CH10_STEP, 1]
+    trigger: autorun
+    move: fixed
+    cond: {switch: HOLLOW_SANCTUARY_OPEN}
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 1]
+    through: true
+  at: [1, 1]
+  story: ch10
 raw: data/raw/698.npy

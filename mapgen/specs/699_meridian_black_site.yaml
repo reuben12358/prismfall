@@ -916,4 +916,98 @@ events:
   at: [36, 17]
   item: PPMAX
   hidden: true
+- type: event
+  name: Quent (Project NULL)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [31, 13]
+  story: ch10
+- type: event
+  name: Calla (Black Site)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [27, 16]
+  story: ch10
+- type: event
+  name: Project NULL
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {script: pfm_fade_in(20)}
+    - {script: 'pfm_walk_to(:player, 29, 15)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - move:
+        who: Calla (Black Site)
+        route:
+        - graphic: [CALLA, 0, 8, 0]
+        - {opacity: 255}
+        wait: true
+    - move:
+        who: Quent (Project NULL)
+        route:
+        - graphic: [QUENT, 0, 4, 0]
+        - {opacity: 255}
+        wait: true
+    - {script: 'pfm_face("Quent (Project NULL)", :player)'}
+    - '\pf[QUENT,smug,,Quent (Project NULL)]Quent: Oh, it''s YOU. The null reading!'
+    - 'Quent: I''ve still only got one probe, you know. You broke the other one at the caldera.'
+    - 'Quent: This is Project NULL. Well. The first one. It''s a Type: Null.'
+    - 'Quent: Look at the helmet. That''s to keep its strength in.'
+    - '\pf[QUENT,happy,,Quent (Project NULL)]Quent: And look what it does when you come in.'
+    - {script: '8.times { |i| pbSEPlay("Anim/HealBell", 50, 50 + i * 3); pbWait(0.25) }'}
+    - {wait: 30}
+    - '\pf[QUENT,smug,,Quent (Project NULL)]Quent: Just like that. Every time.'
+    - 'Quent: It''s modelled on something, you see. We''re not allowed to say what.'
+    - '\pf[CALLA,sad,,Calla (Black Site)]Calla: Doctor.'
+    - '\pf[QUENT,happy,,Quent (Project NULL)]Quent: Not allowed! I said not allowed. Calla, I''m a model of discretion.'
+    - 'Quent: The Chairman says it''s yours, if you like.'
+    - 'Quent: Not today: it can''t leave the site uncalibrated before the Festival.'
+    - 'Quent: But it''s yours. It likes you. Or it likes something about you.'
+    - 'Quent: It''s very hard to tell with the helmet.'
+    - choices: [Accept it., Leave it.]
+      branches:
+      - - {script: 'pf_choose(:ch10_null, :take)'}
+        - move:
+            who: Calla (Black Site)
+            route: [face_player]
+            wait: true
+        - {script: 'pfm_item(:NULLCRADLEKEY, 1, "Null Cradle Key")'}
+        - switch: [TYPE_NULL_GIFT, true]
+        - move:
+            who: player
+            route: [up]
+            wait: true
+        - {script: 'pbSEPlay("Anim/HealBell", 30, 40)'}
+        - {wait: 40}
+        - '\pf[QUENT,happy,,Quent (Project NULL)]Quent: After the Festival, then. Do come back. We''d love the detail.'
+      - - {script: 'pf_choose(:ch10_null, :leave)'}
+        - '\pf[QUENT,sad,,Quent (Project NULL)]Quent: Oh. Well. It''ll be here. It''s always here.'
+      cancel: 0
+    - {script: 'pfm_walk_to(:player, 29, 48)'}
+    - {script: pfm_fade_out(20)}
+    - transfer: {map: 680, x: 36, y: 22, dir: down}
+    trigger: autorun
+    move: fixed
+    cond: {switch: BLACK_SITE_OPEN}
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 1]
+    through: true
+  at: [1, 1]
+  story: ch10
 raw: data/raw/699.npy

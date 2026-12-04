@@ -98,107 +98,997 @@ events:
   name: Lift Road Branch Trigger 1
   at: [34, 24]
   pages:
-  - trigger: touch
+  - commands: []
+    trigger: action
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[131] == 0\n  m_high = (defined?(pf_cond) && pf_cond(\"standing(:MERIDIAN) >= 4\")) rescue false\n  h_high = (defined?(pf_cond)\
-        \ && pf_cond(\"standing(:HOLLOW) >= 4\")) rescue false\n  if m_high\n    pbMessage(_INTL(\"\\\\pf[CALLA,neutral]Calla: \\\\PN. Calla Wren, from the Chairman's\
-        \ office. We met at the Landing — nobody remembers the person holding the scanner.\"))\n    pbMessage(_INTL(\"Calla: The Chairman asked me to offer you a\
-        \ tour of our research station just off the Lift Road. It's a Fellowship privilege. ...You can say no.\"))\n    if pbConfirmMessage(_INTL(\"Note the maintenance\
-        \ door to the Meridian Black Site?\"))\n      $game_switches[172] = true\n      pbMessage(_INTL(\"Calla: The steel maintenance seal beside the lift-wall is\
-        \ unlocked for you. Project NULL awaits inside... I'm sorry. It isn't a zoo. I don't know what it is.\"))\n    else\n      pbMessage(_INTL(\"\\\\pf[CALLA,neutral]Calla:\
-        \ Of course. (She writes something down. She seems relieved.)\"))\n    end\n  elsif h_high\n    pbMessage(_INTL(\"(A boy in a grey cowl too big for him steps\
-        \ out from behind an overgrown ore cart, cradling an Alolan Grimer.)\"))\n    pbMessage(_INTL(\"Hollow Runner: You're the one who walks in. Brother Wick wants\
-        \ you — not for anything bad! He said to say 'not for anything bad' twice. Not for anything bad.\"))\n    pbMessage(_INTL(\"Hollow Runner: Behind the hanging\
-        \ root curtain at the bottom of Grudgestone Quarry B1F, the Hollow Sanctuary is open for you now.\"))\n    $game_switches[171] = true\n  else\n    pbMessage(_INTL(\"\
-        (The great freight-lift cage groans down empty and rises full — a Nadir family with lashed furniture, an old man holding a Pidove cage, a woman carrying a\
-        \ pit-fighter's belt.)\"))\n    pbMessage(_INTL(\"Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave. My husband's tint\
-        \ came up 'Hollow-adjacent'. He sells noodles.\"))\n    pbMessage(_INTL(\"Old Man with a Pidove: Sixty years in Nadir. Never been up. Is it true the sky's\
-        \ blue? My granddaughter says it's blue. I think she's having me on.\"))\n  end\n  $game_variables[131] = 1\nend"}
+    story: ch10
+  - commands:
+    - if: pf_cond("standing(:MERIDIAN) >= 4") == true
+      then:
+      - move:
+          who: Calla (lift)
+          route:
+          - graphic: [CALLA, 0, 2, 0]
+          - {opacity: 255}
+          wait: true
+      - {script: 'pfm_face(:player, "Calla (lift)")'}
+      - '\pf[CALLA,neutral,,Calla (lift)]Calla: \PN. Calla Wren, from the Chairman''s office.'
+      - 'Calla: We met at the Landing. You won''t remember.'
+      - 'Calla: Nobody remembers the person holding the scanner.'
+      - 'Calla: The Chairman asked me to offer you a tour.'
+      - 'Calla: One of our research stations is just off the Lift Road.'
+      - 'Calla: It''s a Fellowship privilege. Very few people see it.'
+      - {wait: 40}
+      - '\pf[CALLA,neutral,dots,Calla (lift)]Calla: You can say no.'
+      - choices: [Go with her., Not today.]
+        branches:
+        - - switch: [BLACK_SITE_OPEN, true]
+          - move:
+              who: Calla (lift)
+              route:
+              - through_on
+              - left
+              - left
+              - {opacity: 0}
+              wait: false
+          - {script: 'pfm_walk_to(:player, 34, 21)'}
+          - {script: 'pbSEPlay("Door slide", 80, 90)'}
+          - {script: pfm_fade_out(20)}
+          - transfer: {map: 699, x: 29, y: 49, dir: up}
+        - - '\pf[CALLA,neutral,,Calla (lift)]Calla: Of course.'
+          - move:
+              who: Calla (lift)
+              route:
+              - turn_down
+              - {wait: 20}
+              - turn_left
+              wait: true
+          - {wait: 10}
+          - move:
+              who: Calla (lift)
+              route:
+              - through_on
+              - left
+              - left
+              - {opacity: 0}
+              wait: true
+          - &id001 {script: 'pbSEPlay("Elevator end", 70, 60)
+
+              pfm_shake(1, 12, 12)'}
+          - &id002 {wait: 20}
+          - &id003
+            move:
+              who: Refugee family
+              route:
+              - graphic: [NPC 14, 0, 8, 0]
+              - {opacity: 255}
+              - through_on
+              - up
+              - up
+              - through_off
+              - turn_up
+              wait: false
+          - &id004
+            move:
+              who: Old Man with Pidove
+              route: [through_on, right, right, up, up, up, up, through_off, turn_down]
+              wait: false
+          - &id005
+            move:
+              who: Lift Pidove
+              route:
+              - {opacity: 0}
+              wait: false
+          - &id006
+            move:
+              who: Refugee Woman
+              route:
+              - graphic: [NPC 21, 0, 2, 0]
+              - {opacity: 255}
+              wait: true
+          - &id007 {waitmove: true}
+          - &id008 {script: 'pfm_face(:player, "Refugee Woman")'}
+          - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
+          - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
+          - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
+          - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
+          - &id009 {script: 'pfm_face(:player, "Old Man with Pidove")'}
+          - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
+          - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
+          - 'Old Man with a Pidove: I think she''s having me on.'
+          - &id010
+            move:
+              who: Refugee Woman
+              route:
+              - through_on
+              - up
+              - up
+              - up
+              - {opacity: 0}
+              wait: false
+          - &id011
+            move:
+              who: Refugee family
+              route:
+              - through_on
+              - up
+              - up
+              - {opacity: 0}
+              wait: false
+          - &id012
+            move:
+              who: Old Man with Pidove
+              route:
+              - through_on
+              - up
+              - {opacity: 0}
+              wait: true
+          - &id013 {waitmove: true}
+          - &id014 {script: 'pbSEPlay("Elevator end", 60, 80)'}
+          - &id015 {wait: 30}
+          - &id016
+            var: [CH10_STEP, 1]
+        cancel: 0
+      else:
+      - if: pf_cond("standing(:HOLLOW) >= 4") == true
+        then:
+        - move:
+            who: Hollow Runner (lift)
+            route:
+            - graphic: [NPC 07, 0, 6, 0]
+            - {opacity: 255}
+            - right
+            wait: true
+        - {script: 'pfm_face(:player, "Hollow Runner (lift)")'}
+        - 'Hollow Runner: You''re the one who walks in. Brother Wick wants you.'
+        - 'Hollow Runner: Not for anything bad. He said to say "not for anything bad" twice.'
+        - 'Hollow Runner: Not for anything bad.'
+        - switch: [HOLLOW_SANCTUARY_OPEN, true]
+        - move:
+            who: Hollow Runner (lift)
+            route:
+            - through_on
+            - down
+            - down
+            - {opacity: 0}
+            wait: false
+        - {script: pfm_fade_out(30)}
+        - {wait: 20}
+        - transfer: {map: 698, x: 27, y: 44, dir: up}
+        else:
+        - *id001
+        - *id002
+        - *id003
+        - *id004
+        - *id005
+        - *id006
+        - *id007
+        - *id008
+        - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
+        - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
+        - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
+        - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
+        - *id009
+        - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
+        - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
+        - 'Old Man with a Pidove: I think she''s having me on.'
+        - *id010
+        - *id011
+        - *id012
+        - *id013
+        - *id014
+        - *id015
+        - *id016
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+    story: ch10
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 1]
+    through: true
+    story: ch10
 - type: event
   name: Lift Road Branch Trigger 2
   at: [35, 24]
   pages:
-  - trigger: touch
+  - commands: []
+    trigger: action
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[131] == 0\n  m_high = (defined?(pf_cond) && pf_cond(\"standing(:MERIDIAN) >= 4\")) rescue false\n  h_high = (defined?(pf_cond)\
-        \ && pf_cond(\"standing(:HOLLOW) >= 4\")) rescue false\n  if m_high\n    pbMessage(_INTL(\"\\\\pf[CALLA,neutral]Calla: \\\\PN. Calla Wren, from the Chairman's\
-        \ office. We met at the Landing — nobody remembers the person holding the scanner.\"))\n    pbMessage(_INTL(\"Calla: The Chairman asked me to offer you a\
-        \ tour of our research station just off the Lift Road. It's a Fellowship privilege. ...You can say no.\"))\n    if pbConfirmMessage(_INTL(\"Note the maintenance\
-        \ door to the Meridian Black Site?\"))\n      $game_switches[172] = true\n      pbMessage(_INTL(\"Calla: The steel maintenance seal beside the lift-wall is\
-        \ unlocked for you. Project NULL awaits inside... I'm sorry. It isn't a zoo. I don't know what it is.\"))\n    else\n      pbMessage(_INTL(\"\\\\pf[CALLA,neutral]Calla:\
-        \ Of course. (She writes something down. She seems relieved.)\"))\n    end\n  elsif h_high\n    pbMessage(_INTL(\"(A boy in a grey cowl too big for him steps\
-        \ out from behind an overgrown ore cart, cradling an Alolan Grimer.)\"))\n    pbMessage(_INTL(\"Hollow Runner: You're the one who walks in. Brother Wick wants\
-        \ you — not for anything bad! He said to say 'not for anything bad' twice. Not for anything bad.\"))\n    pbMessage(_INTL(\"Hollow Runner: Behind the hanging\
-        \ root curtain at the bottom of Grudgestone Quarry B1F, the Hollow Sanctuary is open for you now.\"))\n    $game_switches[171] = true\n  else\n    pbMessage(_INTL(\"\
-        (The great freight-lift cage groans down empty and rises full — a Nadir family with lashed furniture, an old man holding a Pidove cage, a woman carrying a\
-        \ pit-fighter's belt.)\"))\n    pbMessage(_INTL(\"Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave. My husband's tint\
-        \ came up 'Hollow-adjacent'. He sells noodles.\"))\n    pbMessage(_INTL(\"Old Man with a Pidove: Sixty years in Nadir. Never been up. Is it true the sky's\
-        \ blue? My granddaughter says it's blue. I think she's having me on.\"))\n  end\n  $game_variables[131] = 1\nend"}
+    story: ch10
+  - commands:
+    - if: pf_cond("standing(:MERIDIAN) >= 4") == true
+      then:
+      - move:
+          who: Calla (lift)
+          route:
+          - graphic: [CALLA, 0, 2, 0]
+          - {opacity: 255}
+          wait: true
+      - {script: 'pfm_face(:player, "Calla (lift)")'}
+      - '\pf[CALLA,neutral,,Calla (lift)]Calla: \PN. Calla Wren, from the Chairman''s office.'
+      - 'Calla: We met at the Landing. You won''t remember.'
+      - 'Calla: Nobody remembers the person holding the scanner.'
+      - 'Calla: The Chairman asked me to offer you a tour.'
+      - 'Calla: One of our research stations is just off the Lift Road.'
+      - 'Calla: It''s a Fellowship privilege. Very few people see it.'
+      - {wait: 40}
+      - '\pf[CALLA,neutral,dots,Calla (lift)]Calla: You can say no.'
+      - choices: [Go with her., Not today.]
+        branches:
+        - - switch: [BLACK_SITE_OPEN, true]
+          - move:
+              who: Calla (lift)
+              route:
+              - through_on
+              - left
+              - left
+              - {opacity: 0}
+              wait: false
+          - {script: 'pfm_walk_to(:player, 34, 21)'}
+          - {script: 'pbSEPlay("Door slide", 80, 90)'}
+          - {script: pfm_fade_out(20)}
+          - transfer: {map: 699, x: 29, y: 49, dir: up}
+        - - '\pf[CALLA,neutral,,Calla (lift)]Calla: Of course.'
+          - move:
+              who: Calla (lift)
+              route:
+              - turn_down
+              - {wait: 20}
+              - turn_left
+              wait: true
+          - {wait: 10}
+          - move:
+              who: Calla (lift)
+              route:
+              - through_on
+              - left
+              - left
+              - {opacity: 0}
+              wait: true
+          - &id017 {script: 'pbSEPlay("Elevator end", 70, 60)
+
+              pfm_shake(1, 12, 12)'}
+          - &id018 {wait: 20}
+          - &id019
+            move:
+              who: Refugee family
+              route:
+              - graphic: [NPC 14, 0, 8, 0]
+              - {opacity: 255}
+              - through_on
+              - up
+              - up
+              - through_off
+              - turn_up
+              wait: false
+          - &id020
+            move:
+              who: Old Man with Pidove
+              route: [through_on, right, right, up, up, up, up, through_off, turn_down]
+              wait: false
+          - &id021
+            move:
+              who: Lift Pidove
+              route:
+              - {opacity: 0}
+              wait: false
+          - &id022
+            move:
+              who: Refugee Woman
+              route:
+              - graphic: [NPC 21, 0, 2, 0]
+              - {opacity: 255}
+              wait: true
+          - &id023 {waitmove: true}
+          - &id024 {script: 'pfm_face(:player, "Refugee Woman")'}
+          - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
+          - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
+          - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
+          - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
+          - &id025 {script: 'pfm_face(:player, "Old Man with Pidove")'}
+          - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
+          - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
+          - 'Old Man with a Pidove: I think she''s having me on.'
+          - &id026
+            move:
+              who: Refugee Woman
+              route:
+              - through_on
+              - up
+              - up
+              - up
+              - {opacity: 0}
+              wait: false
+          - &id027
+            move:
+              who: Refugee family
+              route:
+              - through_on
+              - up
+              - up
+              - {opacity: 0}
+              wait: false
+          - &id028
+            move:
+              who: Old Man with Pidove
+              route:
+              - through_on
+              - up
+              - {opacity: 0}
+              wait: true
+          - &id029 {waitmove: true}
+          - &id030 {script: 'pbSEPlay("Elevator end", 60, 80)'}
+          - &id031 {wait: 30}
+          - &id032
+            var: [CH10_STEP, 1]
+        cancel: 0
+      else:
+      - if: pf_cond("standing(:HOLLOW) >= 4") == true
+        then:
+        - move:
+            who: Hollow Runner (lift)
+            route:
+            - graphic: [NPC 07, 0, 6, 0]
+            - {opacity: 255}
+            - right
+            wait: true
+        - {script: 'pfm_face(:player, "Hollow Runner (lift)")'}
+        - 'Hollow Runner: You''re the one who walks in. Brother Wick wants you.'
+        - 'Hollow Runner: Not for anything bad. He said to say "not for anything bad" twice.'
+        - 'Hollow Runner: Not for anything bad.'
+        - switch: [HOLLOW_SANCTUARY_OPEN, true]
+        - move:
+            who: Hollow Runner (lift)
+            route:
+            - through_on
+            - down
+            - down
+            - {opacity: 0}
+            wait: false
+        - {script: pfm_fade_out(30)}
+        - {wait: 20}
+        - transfer: {map: 698, x: 27, y: 44, dir: up}
+        else:
+        - *id017
+        - *id018
+        - *id019
+        - *id020
+        - *id021
+        - *id022
+        - *id023
+        - *id024
+        - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
+        - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
+        - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
+        - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
+        - *id025
+        - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
+        - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
+        - 'Old Man with a Pidove: I think she''s having me on.'
+        - *id026
+        - *id027
+        - *id028
+        - *id029
+        - *id030
+        - *id031
+        - *id032
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+    story: ch10
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 1]
+    through: true
+    story: ch10
 - type: event
   name: Lift Road Branch Trigger 3
   at: [36, 24]
   pages:
-  - trigger: touch
+  - commands: []
+    trigger: action
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[131] == 0\n  m_high = (defined?(pf_cond) && pf_cond(\"standing(:MERIDIAN) >= 4\")) rescue false\n  h_high = (defined?(pf_cond)\
-        \ && pf_cond(\"standing(:HOLLOW) >= 4\")) rescue false\n  if m_high\n    pbMessage(_INTL(\"\\\\pf[CALLA,neutral]Calla: \\\\PN. Calla Wren, from the Chairman's\
-        \ office. We met at the Landing — nobody remembers the person holding the scanner.\"))\n    pbMessage(_INTL(\"Calla: The Chairman asked me to offer you a\
-        \ tour of our research station just off the Lift Road. It's a Fellowship privilege. ...You can say no.\"))\n    if pbConfirmMessage(_INTL(\"Note the maintenance\
-        \ door to the Meridian Black Site?\"))\n      $game_switches[172] = true\n      pbMessage(_INTL(\"Calla: The steel maintenance seal beside the lift-wall is\
-        \ unlocked for you. Project NULL awaits inside... I'm sorry. It isn't a zoo. I don't know what it is.\"))\n    else\n      pbMessage(_INTL(\"\\\\pf[CALLA,neutral]Calla:\
-        \ Of course. (She writes something down. She seems relieved.)\"))\n    end\n  elsif h_high\n    pbMessage(_INTL(\"(A boy in a grey cowl too big for him steps\
-        \ out from behind an overgrown ore cart, cradling an Alolan Grimer.)\"))\n    pbMessage(_INTL(\"Hollow Runner: You're the one who walks in. Brother Wick wants\
-        \ you — not for anything bad! He said to say 'not for anything bad' twice. Not for anything bad.\"))\n    pbMessage(_INTL(\"Hollow Runner: Behind the hanging\
-        \ root curtain at the bottom of Grudgestone Quarry B1F, the Hollow Sanctuary is open for you now.\"))\n    $game_switches[171] = true\n  else\n    pbMessage(_INTL(\"\
-        (The great freight-lift cage groans down empty and rises full — a Nadir family with lashed furniture, an old man holding a Pidove cage, a woman carrying a\
-        \ pit-fighter's belt.)\"))\n    pbMessage(_INTL(\"Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave. My husband's tint\
-        \ came up 'Hollow-adjacent'. He sells noodles.\"))\n    pbMessage(_INTL(\"Old Man with a Pidove: Sixty years in Nadir. Never been up. Is it true the sky's\
-        \ blue? My granddaughter says it's blue. I think she's having me on.\"))\n  end\n  $game_variables[131] = 1\nend"}
+    story: ch10
+  - commands:
+    - if: pf_cond("standing(:MERIDIAN) >= 4") == true
+      then:
+      - move:
+          who: Calla (lift)
+          route:
+          - graphic: [CALLA, 0, 2, 0]
+          - {opacity: 255}
+          wait: true
+      - {script: 'pfm_face(:player, "Calla (lift)")'}
+      - '\pf[CALLA,neutral,,Calla (lift)]Calla: \PN. Calla Wren, from the Chairman''s office.'
+      - 'Calla: We met at the Landing. You won''t remember.'
+      - 'Calla: Nobody remembers the person holding the scanner.'
+      - 'Calla: The Chairman asked me to offer you a tour.'
+      - 'Calla: One of our research stations is just off the Lift Road.'
+      - 'Calla: It''s a Fellowship privilege. Very few people see it.'
+      - {wait: 40}
+      - '\pf[CALLA,neutral,dots,Calla (lift)]Calla: You can say no.'
+      - choices: [Go with her., Not today.]
+        branches:
+        - - switch: [BLACK_SITE_OPEN, true]
+          - move:
+              who: Calla (lift)
+              route:
+              - through_on
+              - left
+              - left
+              - {opacity: 0}
+              wait: false
+          - {script: 'pfm_walk_to(:player, 34, 21)'}
+          - {script: 'pbSEPlay("Door slide", 80, 90)'}
+          - {script: pfm_fade_out(20)}
+          - transfer: {map: 699, x: 29, y: 49, dir: up}
+        - - '\pf[CALLA,neutral,,Calla (lift)]Calla: Of course.'
+          - move:
+              who: Calla (lift)
+              route:
+              - turn_down
+              - {wait: 20}
+              - turn_left
+              wait: true
+          - {wait: 10}
+          - move:
+              who: Calla (lift)
+              route:
+              - through_on
+              - left
+              - left
+              - {opacity: 0}
+              wait: true
+          - &id033 {script: 'pbSEPlay("Elevator end", 70, 60)
+
+              pfm_shake(1, 12, 12)'}
+          - &id034 {wait: 20}
+          - &id035
+            move:
+              who: Refugee family
+              route:
+              - graphic: [NPC 14, 0, 8, 0]
+              - {opacity: 255}
+              - through_on
+              - up
+              - up
+              - through_off
+              - turn_up
+              wait: false
+          - &id036
+            move:
+              who: Old Man with Pidove
+              route: [through_on, right, right, up, up, up, up, through_off, turn_down]
+              wait: false
+          - &id037
+            move:
+              who: Lift Pidove
+              route:
+              - {opacity: 0}
+              wait: false
+          - &id038
+            move:
+              who: Refugee Woman
+              route:
+              - graphic: [NPC 21, 0, 2, 0]
+              - {opacity: 255}
+              wait: true
+          - &id039 {waitmove: true}
+          - &id040 {script: 'pfm_face(:player, "Refugee Woman")'}
+          - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
+          - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
+          - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
+          - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
+          - &id041 {script: 'pfm_face(:player, "Old Man with Pidove")'}
+          - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
+          - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
+          - 'Old Man with a Pidove: I think she''s having me on.'
+          - &id042
+            move:
+              who: Refugee Woman
+              route:
+              - through_on
+              - up
+              - up
+              - up
+              - {opacity: 0}
+              wait: false
+          - &id043
+            move:
+              who: Refugee family
+              route:
+              - through_on
+              - up
+              - up
+              - {opacity: 0}
+              wait: false
+          - &id044
+            move:
+              who: Old Man with Pidove
+              route:
+              - through_on
+              - up
+              - {opacity: 0}
+              wait: true
+          - &id045 {waitmove: true}
+          - &id046 {script: 'pbSEPlay("Elevator end", 60, 80)'}
+          - &id047 {wait: 30}
+          - &id048
+            var: [CH10_STEP, 1]
+        cancel: 0
+      else:
+      - if: pf_cond("standing(:HOLLOW) >= 4") == true
+        then:
+        - move:
+            who: Hollow Runner (lift)
+            route:
+            - graphic: [NPC 07, 0, 6, 0]
+            - {opacity: 255}
+            - right
+            wait: true
+        - {script: 'pfm_face(:player, "Hollow Runner (lift)")'}
+        - 'Hollow Runner: You''re the one who walks in. Brother Wick wants you.'
+        - 'Hollow Runner: Not for anything bad. He said to say "not for anything bad" twice.'
+        - 'Hollow Runner: Not for anything bad.'
+        - switch: [HOLLOW_SANCTUARY_OPEN, true]
+        - move:
+            who: Hollow Runner (lift)
+            route:
+            - through_on
+            - down
+            - down
+            - {opacity: 0}
+            wait: false
+        - {script: pfm_fade_out(30)}
+        - {wait: 20}
+        - transfer: {map: 698, x: 27, y: 44, dir: up}
+        else:
+        - *id033
+        - *id034
+        - *id035
+        - *id036
+        - *id037
+        - *id038
+        - *id039
+        - *id040
+        - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
+        - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
+        - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
+        - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
+        - *id041
+        - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
+        - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
+        - 'Old Man with a Pidove: I think she''s having me on.'
+        - *id042
+        - *id043
+        - *id044
+        - *id045
+        - *id046
+        - *id047
+        - *id048
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+    story: ch10
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 1]
+    through: true
+    story: ch10
 - type: event
   name: Lift Road Branch Trigger 4
   at: [37, 24]
   pages:
-  - trigger: touch
+  - commands: []
+    trigger: action
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[131] == 0\n  m_high = (defined?(pf_cond) && pf_cond(\"standing(:MERIDIAN) >= 4\")) rescue false\n  h_high = (defined?(pf_cond)\
-        \ && pf_cond(\"standing(:HOLLOW) >= 4\")) rescue false\n  if m_high\n    pbMessage(_INTL(\"\\\\pf[CALLA,neutral]Calla: \\\\PN. Calla Wren, from the Chairman's\
-        \ office. We met at the Landing — nobody remembers the person holding the scanner.\"))\n    pbMessage(_INTL(\"Calla: The Chairman asked me to offer you a\
-        \ tour of our research station just off the Lift Road. It's a Fellowship privilege. ...You can say no.\"))\n    if pbConfirmMessage(_INTL(\"Note the maintenance\
-        \ door to the Meridian Black Site?\"))\n      $game_switches[172] = true\n      pbMessage(_INTL(\"Calla: The steel maintenance seal beside the lift-wall is\
-        \ unlocked for you. Project NULL awaits inside... I'm sorry. It isn't a zoo. I don't know what it is.\"))\n    else\n      pbMessage(_INTL(\"\\\\pf[CALLA,neutral]Calla:\
-        \ Of course. (She writes something down. She seems relieved.)\"))\n    end\n  elsif h_high\n    pbMessage(_INTL(\"(A boy in a grey cowl too big for him steps\
-        \ out from behind an overgrown ore cart, cradling an Alolan Grimer.)\"))\n    pbMessage(_INTL(\"Hollow Runner: You're the one who walks in. Brother Wick wants\
-        \ you — not for anything bad! He said to say 'not for anything bad' twice. Not for anything bad.\"))\n    pbMessage(_INTL(\"Hollow Runner: Behind the hanging\
-        \ root curtain at the bottom of Grudgestone Quarry B1F, the Hollow Sanctuary is open for you now.\"))\n    $game_switches[171] = true\n  else\n    pbMessage(_INTL(\"\
-        (The great freight-lift cage groans down empty and rises full — a Nadir family with lashed furniture, an old man holding a Pidove cage, a woman carrying a\
-        \ pit-fighter's belt.)\"))\n    pbMessage(_INTL(\"Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave. My husband's tint\
-        \ came up 'Hollow-adjacent'. He sells noodles.\"))\n    pbMessage(_INTL(\"Old Man with a Pidove: Sixty years in Nadir. Never been up. Is it true the sky's\
-        \ blue? My granddaughter says it's blue. I think she's having me on.\"))\n  end\n  $game_variables[131] = 1\nend"}
+    story: ch10
+  - commands:
+    - if: pf_cond("standing(:MERIDIAN) >= 4") == true
+      then:
+      - move:
+          who: Calla (lift)
+          route:
+          - graphic: [CALLA, 0, 2, 0]
+          - {opacity: 255}
+          wait: true
+      - {script: 'pfm_face(:player, "Calla (lift)")'}
+      - '\pf[CALLA,neutral,,Calla (lift)]Calla: \PN. Calla Wren, from the Chairman''s office.'
+      - 'Calla: We met at the Landing. You won''t remember.'
+      - 'Calla: Nobody remembers the person holding the scanner.'
+      - 'Calla: The Chairman asked me to offer you a tour.'
+      - 'Calla: One of our research stations is just off the Lift Road.'
+      - 'Calla: It''s a Fellowship privilege. Very few people see it.'
+      - {wait: 40}
+      - '\pf[CALLA,neutral,dots,Calla (lift)]Calla: You can say no.'
+      - choices: [Go with her., Not today.]
+        branches:
+        - - switch: [BLACK_SITE_OPEN, true]
+          - move:
+              who: Calla (lift)
+              route:
+              - through_on
+              - left
+              - left
+              - {opacity: 0}
+              wait: false
+          - {script: 'pfm_walk_to(:player, 34, 21)'}
+          - {script: 'pbSEPlay("Door slide", 80, 90)'}
+          - {script: pfm_fade_out(20)}
+          - transfer: {map: 699, x: 29, y: 49, dir: up}
+        - - '\pf[CALLA,neutral,,Calla (lift)]Calla: Of course.'
+          - move:
+              who: Calla (lift)
+              route:
+              - turn_down
+              - {wait: 20}
+              - turn_left
+              wait: true
+          - {wait: 10}
+          - move:
+              who: Calla (lift)
+              route:
+              - through_on
+              - left
+              - left
+              - {opacity: 0}
+              wait: true
+          - &id049 {script: 'pbSEPlay("Elevator end", 70, 60)
+
+              pfm_shake(1, 12, 12)'}
+          - &id050 {wait: 20}
+          - &id051
+            move:
+              who: Refugee family
+              route:
+              - graphic: [NPC 14, 0, 8, 0]
+              - {opacity: 255}
+              - through_on
+              - up
+              - up
+              - through_off
+              - turn_up
+              wait: false
+          - &id052
+            move:
+              who: Old Man with Pidove
+              route: [through_on, right, right, up, up, up, up, through_off, turn_down]
+              wait: false
+          - &id053
+            move:
+              who: Lift Pidove
+              route:
+              - {opacity: 0}
+              wait: false
+          - &id054
+            move:
+              who: Refugee Woman
+              route:
+              - graphic: [NPC 21, 0, 2, 0]
+              - {opacity: 255}
+              wait: true
+          - &id055 {waitmove: true}
+          - &id056 {script: 'pfm_face(:player, "Refugee Woman")'}
+          - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
+          - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
+          - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
+          - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
+          - &id057 {script: 'pfm_face(:player, "Old Man with Pidove")'}
+          - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
+          - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
+          - 'Old Man with a Pidove: I think she''s having me on.'
+          - &id058
+            move:
+              who: Refugee Woman
+              route:
+              - through_on
+              - up
+              - up
+              - up
+              - {opacity: 0}
+              wait: false
+          - &id059
+            move:
+              who: Refugee family
+              route:
+              - through_on
+              - up
+              - up
+              - {opacity: 0}
+              wait: false
+          - &id060
+            move:
+              who: Old Man with Pidove
+              route:
+              - through_on
+              - up
+              - {opacity: 0}
+              wait: true
+          - &id061 {waitmove: true}
+          - &id062 {script: 'pbSEPlay("Elevator end", 60, 80)'}
+          - &id063 {wait: 30}
+          - &id064
+            var: [CH10_STEP, 1]
+        cancel: 0
+      else:
+      - if: pf_cond("standing(:HOLLOW) >= 4") == true
+        then:
+        - move:
+            who: Hollow Runner (lift)
+            route:
+            - graphic: [NPC 07, 0, 6, 0]
+            - {opacity: 255}
+            - right
+            wait: true
+        - {script: 'pfm_face(:player, "Hollow Runner (lift)")'}
+        - 'Hollow Runner: You''re the one who walks in. Brother Wick wants you.'
+        - 'Hollow Runner: Not for anything bad. He said to say "not for anything bad" twice.'
+        - 'Hollow Runner: Not for anything bad.'
+        - switch: [HOLLOW_SANCTUARY_OPEN, true]
+        - move:
+            who: Hollow Runner (lift)
+            route:
+            - through_on
+            - down
+            - down
+            - {opacity: 0}
+            wait: false
+        - {script: pfm_fade_out(30)}
+        - {wait: 20}
+        - transfer: {map: 698, x: 27, y: 44, dir: up}
+        else:
+        - *id049
+        - *id050
+        - *id051
+        - *id052
+        - *id053
+        - *id054
+        - *id055
+        - *id056
+        - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
+        - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
+        - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
+        - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
+        - *id057
+        - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
+        - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
+        - 'Old Man with a Pidove: I think she''s having me on.'
+        - *id058
+        - *id059
+        - *id060
+        - *id061
+        - *id062
+        - *id063
+        - *id064
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+    story: ch10
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 1]
+    through: true
+    story: ch10
 - type: event
   name: Lift Road Branch Trigger 5
   at: [38, 24]
   pages:
-  - trigger: touch
+  - commands: []
+    trigger: action
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[131] == 0\n  m_high = (defined?(pf_cond) && pf_cond(\"standing(:MERIDIAN) >= 4\")) rescue false\n  h_high = (defined?(pf_cond)\
-        \ && pf_cond(\"standing(:HOLLOW) >= 4\")) rescue false\n  if m_high\n    pbMessage(_INTL(\"\\\\pf[CALLA,neutral]Calla: \\\\PN. Calla Wren, from the Chairman's\
-        \ office. We met at the Landing — nobody remembers the person holding the scanner.\"))\n    pbMessage(_INTL(\"Calla: The Chairman asked me to offer you a\
-        \ tour of our research station just off the Lift Road. It's a Fellowship privilege. ...You can say no.\"))\n    if pbConfirmMessage(_INTL(\"Note the maintenance\
-        \ door to the Meridian Black Site?\"))\n      $game_switches[172] = true\n      pbMessage(_INTL(\"Calla: The steel maintenance seal beside the lift-wall is\
-        \ unlocked for you. Project NULL awaits inside... I'm sorry. It isn't a zoo. I don't know what it is.\"))\n    else\n      pbMessage(_INTL(\"\\\\pf[CALLA,neutral]Calla:\
-        \ Of course. (She writes something down. She seems relieved.)\"))\n    end\n  elsif h_high\n    pbMessage(_INTL(\"(A boy in a grey cowl too big for him steps\
-        \ out from behind an overgrown ore cart, cradling an Alolan Grimer.)\"))\n    pbMessage(_INTL(\"Hollow Runner: You're the one who walks in. Brother Wick wants\
-        \ you — not for anything bad! He said to say 'not for anything bad' twice. Not for anything bad.\"))\n    pbMessage(_INTL(\"Hollow Runner: Behind the hanging\
-        \ root curtain at the bottom of Grudgestone Quarry B1F, the Hollow Sanctuary is open for you now.\"))\n    $game_switches[171] = true\n  else\n    pbMessage(_INTL(\"\
-        (The great freight-lift cage groans down empty and rises full — a Nadir family with lashed furniture, an old man holding a Pidove cage, a woman carrying a\
-        \ pit-fighter's belt.)\"))\n    pbMessage(_INTL(\"Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave. My husband's tint\
-        \ came up 'Hollow-adjacent'. He sells noodles.\"))\n    pbMessage(_INTL(\"Old Man with a Pidove: Sixty years in Nadir. Never been up. Is it true the sky's\
-        \ blue? My granddaughter says it's blue. I think she's having me on.\"))\n  end\n  $game_variables[131] = 1\nend"}
+    story: ch10
+  - commands:
+    - if: pf_cond("standing(:MERIDIAN) >= 4") == true
+      then:
+      - move:
+          who: Calla (lift)
+          route:
+          - graphic: [CALLA, 0, 2, 0]
+          - {opacity: 255}
+          wait: true
+      - {script: 'pfm_face(:player, "Calla (lift)")'}
+      - '\pf[CALLA,neutral,,Calla (lift)]Calla: \PN. Calla Wren, from the Chairman''s office.'
+      - 'Calla: We met at the Landing. You won''t remember.'
+      - 'Calla: Nobody remembers the person holding the scanner.'
+      - 'Calla: The Chairman asked me to offer you a tour.'
+      - 'Calla: One of our research stations is just off the Lift Road.'
+      - 'Calla: It''s a Fellowship privilege. Very few people see it.'
+      - {wait: 40}
+      - '\pf[CALLA,neutral,dots,Calla (lift)]Calla: You can say no.'
+      - choices: [Go with her., Not today.]
+        branches:
+        - - switch: [BLACK_SITE_OPEN, true]
+          - move:
+              who: Calla (lift)
+              route:
+              - through_on
+              - left
+              - left
+              - {opacity: 0}
+              wait: false
+          - {script: 'pfm_walk_to(:player, 34, 21)'}
+          - {script: 'pbSEPlay("Door slide", 80, 90)'}
+          - {script: pfm_fade_out(20)}
+          - transfer: {map: 699, x: 29, y: 49, dir: up}
+        - - '\pf[CALLA,neutral,,Calla (lift)]Calla: Of course.'
+          - move:
+              who: Calla (lift)
+              route:
+              - turn_down
+              - {wait: 20}
+              - turn_left
+              wait: true
+          - {wait: 10}
+          - move:
+              who: Calla (lift)
+              route:
+              - through_on
+              - left
+              - left
+              - {opacity: 0}
+              wait: true
+          - &id065 {script: 'pbSEPlay("Elevator end", 70, 60)
+
+              pfm_shake(1, 12, 12)'}
+          - &id066 {wait: 20}
+          - &id067
+            move:
+              who: Refugee family
+              route:
+              - graphic: [NPC 14, 0, 8, 0]
+              - {opacity: 255}
+              - through_on
+              - up
+              - up
+              - through_off
+              - turn_up
+              wait: false
+          - &id068
+            move:
+              who: Old Man with Pidove
+              route: [through_on, right, right, up, up, up, up, through_off, turn_down]
+              wait: false
+          - &id069
+            move:
+              who: Lift Pidove
+              route:
+              - {opacity: 0}
+              wait: false
+          - &id070
+            move:
+              who: Refugee Woman
+              route:
+              - graphic: [NPC 21, 0, 2, 0]
+              - {opacity: 255}
+              wait: true
+          - &id071 {waitmove: true}
+          - &id072 {script: 'pfm_face(:player, "Refugee Woman")'}
+          - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
+          - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
+          - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
+          - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
+          - &id073 {script: 'pfm_face(:player, "Old Man with Pidove")'}
+          - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
+          - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
+          - 'Old Man with a Pidove: I think she''s having me on.'
+          - &id074
+            move:
+              who: Refugee Woman
+              route:
+              - through_on
+              - up
+              - up
+              - up
+              - {opacity: 0}
+              wait: false
+          - &id075
+            move:
+              who: Refugee family
+              route:
+              - through_on
+              - up
+              - up
+              - {opacity: 0}
+              wait: false
+          - &id076
+            move:
+              who: Old Man with Pidove
+              route:
+              - through_on
+              - up
+              - {opacity: 0}
+              wait: true
+          - &id077 {waitmove: true}
+          - &id078 {script: 'pbSEPlay("Elevator end", 60, 80)'}
+          - &id079 {wait: 30}
+          - &id080
+            var: [CH10_STEP, 1]
+        cancel: 0
+      else:
+      - if: pf_cond("standing(:HOLLOW) >= 4") == true
+        then:
+        - move:
+            who: Hollow Runner (lift)
+            route:
+            - graphic: [NPC 07, 0, 6, 0]
+            - {opacity: 255}
+            - right
+            wait: true
+        - {script: 'pfm_face(:player, "Hollow Runner (lift)")'}
+        - 'Hollow Runner: You''re the one who walks in. Brother Wick wants you.'
+        - 'Hollow Runner: Not for anything bad. He said to say "not for anything bad" twice.'
+        - 'Hollow Runner: Not for anything bad.'
+        - switch: [HOLLOW_SANCTUARY_OPEN, true]
+        - move:
+            who: Hollow Runner (lift)
+            route:
+            - through_on
+            - down
+            - down
+            - {opacity: 0}
+            wait: false
+        - {script: pfm_fade_out(30)}
+        - {wait: 20}
+        - transfer: {map: 698, x: 27, y: 44, dir: up}
+        else:
+        - *id065
+        - *id066
+        - *id067
+        - *id068
+        - *id069
+        - *id070
+        - *id071
+        - *id072
+        - 'Refugee Woman: They put the scanners on the cage-foot the morning after the Conclave.'
+        - 'Refugee Woman: Hand on the plate, every time. They said it''s for our safety.'
+        - 'Refugee Woman: My husband''s tint came up "Hollow-adjacent".'
+        - 'Refugee Woman: He''s never been Hollow anything. He sells noodles.'
+        - *id073
+        - 'Old Man with a Pidove: Sixty years in Nadir. Never been up.'
+        - 'Old Man with a Pidove: Is it true the sky''s blue? My granddaughter says it''s blue.'
+        - 'Old Man with a Pidove: I think she''s having me on.'
+        - *id074
+        - *id075
+        - *id076
+        - *id077
+        - *id078
+        - *id079
+        - *id080
+    trigger: touch
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 10]
+    through: true
+    story: ch10
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 1]
+    through: true
+    story: ch10
 - type: event
   name: Rootdeep Lift-Hand
   at: [39, 19]
@@ -206,25 +1096,40 @@ events:
   - graphic: {sprite: NPC 21, dir: left}
     trigger: action
     move: fixed
-    commands: ['Lift-Hand: Up''s free today. Up''s been free all week.', 'Lift-Hand: Everybody wants to go up to Lanternroot. Nobody wants to come down.']
+    commands: ['Lift-hand: Up''s free today. Up''s been free all week.', 'Lift-hand: Everybody wants to go up. Nobody wants to come down.']
+    story: ch10
 - type: event
   name: Old Man with Pidove
   at: [31, 27]
   pages:
-  - graphic: {sprite: NPC 19, dir: right}
+  - commands: ['Old Man with a Pidove: Sixty years in Nadir. Never been up.']
     trigger: action
     move: fixed
-    commands: ['Old Man: Sixty years in Nadir, never been topside. Is it really blue up past the roots?']
+    graphic: {sprite: NPC 19, dir: right}
+    story: ch10
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 1]
+    through: true
+    story: ch10
 - type: event
   name: Lift Pidove
   at: [32, 27]
   pages:
-  - graphic: {sprite: Followers/PIDOVE, dir: up}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {se: Cries/PIDOVE}
-    - Pidove coos softly inside its wicker travel-cage, ruffling its feathers at the cool draft from above.
+    graphic: {sprite: Followers/PIDOVE, dir: up}
+    story: ch10
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 1]
+    through: true
+    story: ch10
 - type: event
   name: 'Z-Crystal: GRASSIUMZ'
   at: [14, 57]
@@ -265,7 +1170,7 @@ events:
   name: Rootdeep Road Sign
   at: [64, 95]
   post: false
-  text: THE ROOTDEEP — where Elowen's roots come through Nadir's roof. → the Tailings · ↑ the Great Freight-Lift (to Lanternroot & Mothwell).
+  text: THE ROOTDEEP — where Elowen's roots come through Nadir's roof. ← the Tailings · ↑ the Lift (to Lanternroot & the Crown Road).
 - type: sign
   name: Freight-Lift Notice
   at: [32, 20]
@@ -322,4 +1227,103 @@ events:
   at: [36, 70]
   item: BALMMUSHROOM
   hidden: true
+- type: event
+  name: Calla (lift)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 1]
+    through: true
+  at: [35, 20]
+  story: ch10
+- type: event
+  name: Hollow Runner (lift)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 1]
+    through: true
+  at: [32, 25]
+  story: ch10
+- type: event
+  name: Refugee Woman
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 1]
+    through: true
+  at: [36, 21]
+  story: ch10
+- type: event
+  name: Refugee family
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 1]
+    through: true
+  at: [37, 20]
+  story: ch10
+- type: event
+  name: Calla at the lift
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {script: pfm_fade_in(20)}
+    - move:
+        who: Calla (lift)
+        route:
+        - graphic: [CALLA, 0, 4, 0]
+        - {opacity: 255}
+        wait: true
+    - {script: 'pfm_face(:player, "Calla (lift)")'}
+    - '\pf[CALLA,neutral,,Calla (lift)]Calla: I''m sorry.'
+    - 'Calla: It isn''t a zoo. I don''t know what it is.'
+    - move:
+        who: Calla (lift)
+        route:
+        - through_on
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - var: [CH10_STEP, 1]
+    trigger: autorun
+    move: fixed
+    cond: {switch: BLACK_SITE_OPEN}
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 1]
+    through: true
+  at: [1, 1]
+  story: ch10
 raw: data/raw/680.npy
