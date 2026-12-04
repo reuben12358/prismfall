@@ -212,7 +212,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch6story")
         next if !e.list || ![0, 1, 2].include?(e.trigger)
         hit = e.list.any? do |c|
           (c.code == 201 && c.parameters[0] == 0 && c.parameters[1] == to) ||
-            (c.code == 355 && c.parameters[0].to_s =~ /player_new_map_id\s*=\s*#{to}\b/)
+            ((c.code == 355 || c.code == 655) && c.parameters[0].to_s =~ /player_new_map_id\s*=\s*#{to}\b/)
         end
         g << [e.x, e.y, nil] if hit
       end
