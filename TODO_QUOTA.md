@@ -506,3 +506,11 @@ batch6c_zenith_spire.py); proof `mapgen/puzzles/galepost.py`; engine plan `tools
   as such). One `w_save("ch6")` at the end of act1walk closes it.
 - [ ] Visual wishes for Gemini in REFINE_QUEUE ("Chapters 6-8 now play on your batch 6E-6G roads"). Not walked: Ch7's
   talk-down branch (needs Ch5's testimony / Hollow standing from a real Ch5 save), Ch8's "say true" (CH8_OATH=0).
+
+## Status: Chapters 9-11, NOTHING FAKED pass (Claude, 2026-12-04)
+- [x] Ch9 continuous real-engine walk (slot B, 27 min): loaded ch8_end.rxdata, CH9_STEP 0 -> 12 with ZERO hand-set steps and
+  ZERO teleports (every map change a real exit or a scene's own transfer): 243 -> 660 Larch (0->1) -> 661 -> 634 -> 630 -> 621 ->
+  601 -> 603 -> 602 -> 594 -> 672 the Cage (->2, lands on 260) -> 263 (->3, ->4, ->5 K4) -> Gym 8 walked 270-274 (Kaito ->6) ->
+  270 door at 6 -> NEW 265 the Old Aurel Shafts (Teo; Sable offered GO_PULL_THE_NAIL, refused) -> 263 the Vote (->7) -> ring
+  stair -> NEW 264 the Reliquary (Mourner, IR-1, ->8 S124, :save_teo ->9) -> 263 Mandate (->10) + Seat (->11) -> 261 -> 294
+  Interlude II (->12, STORY_ACT 3, STORY_CHAPTER 10) -> 261; wrote /home/claude/prismfall_chain/ch9_end.rxdata. Battles auto-won.
