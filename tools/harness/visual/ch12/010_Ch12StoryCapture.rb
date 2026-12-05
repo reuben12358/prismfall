@@ -470,7 +470,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch12story")
     def c12_second_half(t0, letter)
       # --- 321: Midnight at the rest bench (-> 744)
       if ENV["CH12_FROM"] != "raid"
-        c12_travel([330, 320, 321], "to the Center") if $game_map.map_id != 321
+        c12_travel(($game_map.map_id == 333) ? [330, 320, 321] : [320, 321], "to the Center") if $game_map.map_id != 321
         Ch12Cap.choices = [0]
         ok, f = c12_walk(3, 11, :use)
         c12_run(300) { c12_idle? }
