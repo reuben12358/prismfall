@@ -88,7 +88,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
       blocked = {}
       $game_map.events.each_value do |e|
         next if e.through
-        blocked[[e.x, e.y]] = true if e.character_name.to_s != "" || e.tile_id > 0
+        blocked[[e.x, e.y]] = true if e.character_name.to_s != ""   # a tile event (Gym 9's vine bridges) passes by its tile
       end
       return blocked
     end
