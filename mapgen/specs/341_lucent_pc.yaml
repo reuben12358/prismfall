@@ -2228,11 +2228,15 @@ events:
   name: Wardens Circular Board
   at: [16, 14]
   pages:
-  - trigger: action
-    commands:
-    - {script: "pbMessage(_INTL(\"WARDENS' CIRCULAR — Lucent Athenaeum Dispatch:\"))\npbMessage(_INTL(\"Juno: \\\"LUCENT BY THE MERE. TRIBUNAL IN FIVE DAYS. I'VE\
-        \ WRITTEN THE SPEECH ELEVEN TIMES.\\\"\"))\npbMessage(_INTL(\"Margin reply (Kaito): \\\"Stop at ten.\\\"\"))\nif $game_switches[137]\n  pbMessage(_INTL(\"\
-        Fresh ink below, hurried (Ilsa Marr): \\\"All eighteen needles broke at once. The Speculum is cracked. God help us.\\\"\"))\nend"}
+  - commands: [WARDENS' CIRCULAR — Lucent Athenaeum Dispatch. No new posts.]
+    trigger: action
+    move: fixed
+    story: ch13
+  - commands: [WARDENS' CIRCULAR — Lucent Athenaeum Dispatch., 'ILSA: All eighteen needles broke at once. The Speculum is cracked. God help us.']
+    trigger: action
+    move: fixed
+    cond: {switch: CH13_FAULT}
+    story: ch13
 - type: event
   name: Scholar Rest Bench
   at: [3, 11]

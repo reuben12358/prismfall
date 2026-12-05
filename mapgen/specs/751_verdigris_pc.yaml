@@ -1679,8 +1679,7 @@ events:
   name: Verdigris Circular Board
   at: [15, 12]
   pages:
-  - trigger: action
-    commands:
+  - commands:
     - {script: 'pbMessage(_INTL("VERDIGRIS FOUNDRY & BORDERLAND CIRCULAR:"))
 
         pbMessage(_INTL("BELL-FOUNDER NOTICE: Master Corin''s forty-year rain-copper bell is ready on the Upper Terrace! Stop by to ring it."))
@@ -1688,6 +1687,25 @@ events:
         pbMessage(_INTL("GLASS ROAD ADVISORY: Travellers heading west past Kingsmead toward Glassmere and the Mirror Mere — do not gaze too long at lagging reflections."))
 
         '}
+    trigger: action
+    move: fixed
+    story: ch13
+  - commands:
+    - WARDENS' CIRCULAR — GALE POST RELAY, WARDENS ONLY.
+    - 'JUNO: LUCENT BY THE MERE. TRIBUNAL IN FIVE DAYS. I''VE WRITTEN THE SPEECH ELEVEN TIMES.'
+    - 'KAITO: Stop at ten.'
+    - {script: 'pbMessage(_INTL("VERDIGRIS FOUNDRY & BORDERLAND CIRCULAR:"))
+
+        pbMessage(_INTL("BELL-FOUNDER NOTICE: Master Corin''s forty-year rain-copper bell is ready on the Upper Terrace! Stop by to ring it."))
+
+        pbMessage(_INTL("GLASS ROAD ADVISORY: Travellers heading west past Kingsmead toward Glassmere and the Mirror Mere — do not gaze too long at lagging reflections."))
+
+        '}
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 13]
+    story: ch13
 - type: event
   name: Copper-Kettle Hearth Bench W
   at: [2, 9]

@@ -218,4 +218,76 @@ events:
   at: [46, 17]
   item: EXPERTBELT
   hidden: true
+- type: event
+  name: Paddock Keeper
+  pages:
+  - commands: ['Paddock Keeper: Kingsmead''s paddocks were the Crown''s once. Now they''re mine and the Ponyta''s.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 10, dir: right}
+  - commands: ['Paddock Keeper: The Synod says the Glass is thin under the Scar.', 'Paddock Keeper: Says some folk can hear it.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 10, dir: right}
+    cond:
+      var: [CH13_STEP, 1]
+  at: [38, 31]
+  story: ch13
+- type: event
+  name: The Scar
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[@@CH13_STEP] == 0 && $game_player.x <= 41
+      then:
+      - selfswitch: [A, true]
+    - {wait: 3}
+    trigger: parallel
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 13]
+  - commands:
+    - {script: 'pfm_walk_to(:player, 40, 31)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - raw:
+      - 203
+      - [8, 12, 3]
+    - {wait: 24}
+    - {script: pfm_glitter(14)}
+    - {wait: 12}
+    - {script: 'pfm_face("Paddock Keeper", :player)'}
+    - 'Paddock Keeper: The Glassfall Scar. AF 290.'
+    - 'Paddock Keeper: Forty people were up on the wall-walk when the Crown cracked, watching the Festival from the top.'
+    - 'Paddock Keeper: The light came out over the wall and they''re still up there.'
+    - {script: pfm_glitter(6)}
+    - 'Paddock Keeper: In the glitter. You can see a hand, if the sun''s right.'
+    - {script: pfm_pan_home(24)}
+    - {script: pfm_scar(2)}
+    - move:
+        who: player
+        route: [turn_left, wait 4, dir_fix_on, backward, dir_fix_off]
+        wait: true
+    - {wait: 20}
+    - {script: 'pf_emote("Paddock Keeper", :question)'}
+    - 'Paddock Keeper: You all right? People come over queer sometimes, here.'
+    - 'Paddock Keeper: The Synod says the Glass is thin under the Scar.'
+    - 'Paddock Keeper: Says some folk can hear it.'
+    - var: [CH13_STEP, 1]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 13]
+      self: A
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH13_STEP, 1]
+  at: [0, 0]
+  story: ch13
 raw: data/raw/756.npy

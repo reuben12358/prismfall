@@ -95,12 +95,18 @@ events:
   name: Archseer Imre Dask
   at: [33, 12]
   pages:
-  - graphic: {sprite: DASK, dir: down}
+  - commands: ['\pf[DASK,neutral,,Archseer Imre Dask]Dask: Welcome, behind. Behind, welcome.']
     trigger: action
     move: fixed
-    commands: ['Archseer Dask: Welcome, behind. Behind, welcome.', 'Archseer Dask: Lady Ilsa sent word that you would cross the Mirror Mere. The Veiled Synod grants
-        you passage north onto the Antumbra Threshold.', 'Archseer Dask: Remember our one rule once you step past the Glass — whatever calls your name from behind
-        you, never look back through the Mere.']
+    graphic: {sprite: DASK, dir: down}
+    story: ch13
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH13_STEP, 2]
+    through: true
+    story: ch13
 - type: event
   name: Lento (Eevee Octave)
   at: [28, 28]
@@ -251,4 +257,106 @@ events:
   at: [45, 13]
   item: MIRRORHERB
   hidden: true
+- type: event
+  name: Behind, Welcome
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[@@CH13_STEP] == 1 && $game_player.y <= 13
+      then:
+      - selfswitch: [A, true]
+    - {wait: 3}
+    trigger: parallel
+    move: fixed
+    cond:
+      var: [CH13_STEP, 1]
+  - commands:
+    - {script: 'pfm_walk_to(:player, 33, 14)'}
+    - move:
+        who: player
+        route: [turn_down]
+        wait: true
+    - raw:
+      - 203
+      - [2, 9, 3]
+    - {wait: 30}
+    - {script: pfm_mere_city(true)}
+    - {wait: 70}
+    - {script: 'pfm_mere_city(:off)'}
+    - {wait: 24}
+    - {script: pfm_pan_home(24)}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - move:
+        who: Archseer Imre Dask
+        route: [turn_down]
+        wait: true
+    - {script: 'pfm_glow(12, 8, -6, 12, 10)'}
+    - '\pf[DASK,neutral,,Archseer Imre Dask]Dask: Welcome, behind. Behind, welcome.'
+    - 'Dask: Archseer Imre Dask, of the Veiled Synod.'
+    - 'Dask: The Provost sent for you.'
+    - 'Dask: Ilsa Marr doesn''t send for people. So: here I am, sent.'
+    - 'Dask: The Glass is thin this year. It wasn''t thin when I was a boy.'
+    - 'Dask: Something on your side is pulling at it.'
+    - 'Dask: Something on ours is pulling back.'
+    - 'Dask: One rule. Only one.'
+    - 'Dask: Never look back through the Glass once you''ve crossed.'
+    - 'Dask: Not for a voice. Not for a name. Not for anyone.'
+    - 'Dask: Once you''re behind, you''re behind.'
+    - move:
+        who: Archseer Imre Dask
+        route: [turn_up]
+        wait: true
+    - {script: 'pf_emote("Archseer Imre Dask", :dots)'}
+    - 'Dask: Once you''re behind, you''re behind.'
+    - 'Dask: I said it twice. Remember that I said it twice.'
+    - move:
+        who: Archseer Imre Dask
+        route:
+        - through_on
+        - {speed: 3}
+        - up
+        - {se: Anim/Water1}
+        - up
+        - {se: Anim/Water1}
+        - up
+        - {se: Anim/Water1}
+        - up
+        - {se: Anim/Water1}
+        - up
+        - {se: Anim/Water1}
+        - {opacity: 160}
+        - up
+        - {opacity: 80}
+        - up
+        - {opacity: 0}
+        wait: true
+    - {script: 'pfm_flash(220, 235, 255, 10, 60)'}
+    - move:
+        who: player
+        route:
+        - {speed: 3}
+        - up
+        - {se: Anim/Water1}
+        - up
+        - {se: Anim/Water1}
+        - {speed: 4}
+        wait: true
+    - var: [CH13_STEP, 2]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH13_STEP, 1]
+      self: A
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH13_STEP, 2]
+  at: [0, 0]
+  story: ch13
 raw: data/raw/742.npy

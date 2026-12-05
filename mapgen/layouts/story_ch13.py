@@ -44,7 +44,7 @@ the reactive screens / Circular / seismograph lines (lucent_town.py has them).
 
 Run after lucent_town.py / palace_of_glass.py / lucent_gym.py (they rewrite these specs from scratch):
     python3 -I layouts/story_ch13.py && python3 -I build.py 340 341 343 344 349 354 355 --no-preview"""
-import os, sys
+import copy, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from story_early import P, N, S, IF, CH, MV, page, ev
 import story_early as SE
@@ -55,7 +55,8 @@ TAG = 'ch13'
 STEP = 'CH13_STEP'
 SE.NAMES.update({'ILSA': 'Ilsa', 'JUNO': 'Juno', 'KAITO': 'Kaito', 'VALEN': 'Valen', 'ROWAN': 'Rowan',
                  'CELESTINE': 'Celestine', 'KROLL': 'Kroll', 'MARCHETTI': 'Marchetti', 'VOSS': 'Voss'})
-FILES = {340: '340_lucent_athenaeum_quarter.yaml', 341: '341_lucent_pc.yaml', 343: '343_lucent_tribunal_ward.yaml',
+FILES = {756: '756_kingsmead.yaml', 742: '742_mirror_mere.yaml', 751: '751_verdigris_pc.yaml',
+         340: '340_lucent_athenaeum_quarter.yaml', 341: '341_lucent_pc.yaml', 343: '343_lucent_tribunal_ward.yaml',
          344: '344_lucent_athenaeum_reading_hall.yaml', 349: '349_palace_veiled_throne.yaml',
          354: '354_lucent_gym_warden_arena.yaml', 355: '355_palace_undercroft_of_echoes.yaml'}
 CLERK = 'Clerk of the Court'
@@ -760,6 +761,104 @@ def events_340():
     return [ilsa]
 
 
+# ============================================================================================ 751 the Circular
+# story/32: the Wardens' Circular is at Verdigris's Center (751), on the road; Gemini had it on 341 in Lucent.
+CIRCULAR = ["WARDENS' CIRCULAR — GALE POST RELAY, WARDENS ONLY.",
+            "JUNO: LUCENT BY THE MERE. TRIBUNAL IN FIVE DAYS. I'VE WRITTEN THE SPEECH ELEVEN TIMES.",
+            "KAITO: Stop at ten."]
+CIRCULAR_341 = ["WARDENS' CIRCULAR — Lucent Athenaeum Dispatch. No new posts."]
+FAULT_POST_341 = ["WARDENS' CIRCULAR — Lucent Athenaeum Dispatch.",
+                  "ILSA: All eighteen needles broke at once. The Speculum is cracked. God help us."]
+
+
+def board_751(spec):
+    """Gemini's Verdigris board keeps its foundry notices (its first page); from Chapter 13 the Circular is over them"""
+    e = next(e for e in spec['events'] if e.get('name') == 'Verdigris Circular Board')
+    notices = e['pages'][0]['commands']
+    return [page(copy.deepcopy(notices)), page(CIRCULAR + copy.deepcopy(notices), cond={'var': ['STORY_CHAPTER', 13]})]
+
+
+# ============================================================================================ 756 Kingsmead: "The Scar"
+KEEPER = 'Paddock Keeper'
+SCAR = [   # V134 0 -> 1 (story/32 "The Crown Road"): at the old paddock's north rail, on the way west to the Looking-Glass Wood
+    S('pfm_walk_to(:player, 40, 31)'), MV('player', ['turn_up']),
+    # (Kingsmead: old royal paddocks at the foot of the Crownwall's north-west face. The wall goes up, white, forever.
+    #  Halfway up it, a wide patch glitters, as if somebody threw a handful of glass at the stone and it stuck.)
+    pan(8, 12, 3), {'wait': 24}, S('pfm_glitter(14)'), {'wait': 12},
+    S('pfm_face("%s", :player)' % KEEPER),
+    N(KEEPER, "The Glassfall Scar. AF 290."),
+    N(KEEPER, "Forty people were up on the wall-walk when the Crown cracked, watching the Festival from the top."),
+    N(KEEPER, "The light came out over the wall and they're still up there."),
+    S('pfm_glitter(6)'),
+    N(KEEPER, "In the glitter. You can see a hand, if the sun's right."),
+    S('pfm_pan_home(24)'),
+    # (Your chest hurts. Not a lot. The star-shaped scar under your collar, the one with no colour, aches like a bruise
+    #  somebody pressed.)
+    S('pfm_scar(2)'), MV('player', ['turn_left', 'wait 4', 'dir_fix_on', 'backward', 'dir_fix_off']), {'wait': 20},
+    S('pf_emote("%s", :question)' % KEEPER),
+    N(KEEPER, "You all right? People come over queer sometimes, here."),
+    N(KEEPER, "The Synod says the Glass is thin under the Scar."),
+    N(KEEPER, "Says some folk can hear it."),
+    {'var': [STEP, 1]}]
+NEAR_SCAR = '$game_variables[@@CH13_STEP] == 0 && $game_player.x <= 41'   # every way west to 752 crosses x 41
+
+
+def events_756():
+    return [at(ev(KEEPER, page([N(KEEPER, "Kingsmead's paddocks were the Crown's once. Now they're mine and the Ponyta's.")], 'NPC 10', 'right'),
+                  page([N(KEEPER, "The Synod says the Glass is thin under the Scar."), N(KEEPER, "Says some folk can hear it.")],
+                       'NPC 10', 'right', cond=V(1))), 38, 31),
+            at(ev('The Scar', page([]),
+                  page([IF(NEAR_SCAR, [{'selfswitch': ['A', True]}]), {'wait': 3}], cond={'var': ['STORY_CHAPTER', 13]},
+                       trigger='parallel'),
+                  page(SCAR, cond={'var': ['STORY_CHAPTER', 13], 'self': 'A'}, trigger='autorun'),
+                  page([], cond=V(1))), 0, 0)]
+
+
+# ============================================================================================ 742 Mirror Mere: "Behind, Welcome"
+DASK_742 = 'Archseer Imre Dask'          # Gemini's, on the stone landing under the arch (33, 12)
+WELCOME = [   # V134 1 -> 2 (story/32 "Map 742"): at the Mere's edge, under the arch north to the Threshold
+    S('pfm_walk_to(:player, 33, 14)'), MV('player', ['turn_down']),
+    # (A lake so still it isn't a lake. The sky is in it, the birches are in it, you are in it. Halfway across, the
+    #  reflection stops matching: in the water, the far shore has a city on it, white colonnades and an upside-down city
+    #  hanging over them in the sky. On the real far shore there's nothing.)
+    pan(2, 9, 3), {'wait': 30}, S('pfm_mere_city(true)'), {'wait': 70}, S('pfm_mere_city(:off)'), {'wait': 24},
+    S('pfm_pan_home(24)'),
+    # (On a stone landing, a tall old man in a grey robe with a lantern. One eye brown, one eye white.)
+    MV('player', ['turn_up']), MV(DASK_742, ['turn_down']), S('pfm_glow(12, 8, -6, 12, 10)'),
+    P('DASK', 'neutral', "Welcome, behind. Behind, welcome.", '', DASK_742),
+    N('Dask', "Archseer Imre Dask, of the Veiled Synod."),
+    N('Dask', "The Provost sent for you."),
+    N('Dask', "Ilsa Marr doesn't send for people. So: here I am, sent."),
+    N('Dask', "The Glass is thin this year. It wasn't thin when I was a boy."),
+    N('Dask', "Something on your side is pulling at it."),
+    N('Dask', "Something on ours is pulling back."),
+    N('Dask', "One rule. Only one."),
+    N('Dask', "Never look back through the Glass once you've crossed."),
+    N('Dask', "Not for a voice. Not for a name. Not for anyone."),
+    N('Dask', "Once you're behind, you're behind."),
+    MV(DASK_742, ['turn_up']), S('pf_emote("%s", :dots)' % DASK_742),                     # (turning away)
+    N('Dask', "Once you're behind, you're behind."),
+    N('Dask', "I said it twice. Remember that I said it twice."),
+    # (He walks out onto the water. It holds him. It holds you.)
+    MV(DASK_742, ['through_on', {'speed': 3}] + sum([['up', {'se': 'Anim/Water1'}] for _ in range(5)], []) +
+       [{'opacity': 160}, 'up', {'opacity': 80}, 'up', {'opacity': 0}]),
+    S('pfm_flash(220, 235, 255, 10, 60)'),
+    MV('player', [{'speed': 3}, 'up', {'se': 'Anim/Water1'}, 'up', {'se': 'Anim/Water1'}, {'speed': 4}]),
+    {'var': [STEP, 2]}]
+
+
+def events_742():
+    return [at(ev('Behind, Welcome', page([]),
+                  page([IF('$game_variables[@@CH13_STEP] == 1 && $game_player.y <= 13', [{'selfswitch': ['A', True]}]), {'wait': 3}],
+                       cond=V(1), trigger='parallel'),
+                  page(WELCOME, cond=V(1, self='A'), trigger='autorun'),
+                  page([], cond=V(2))), 0, 0)]
+
+
+DASK_742_PAGES = [page([P('DASK', 'neutral', "Welcome, behind. Behind, welcome.", '', DASK_742)], 'DASK', 'down'),
+                  page([], cond=V(2), through=True)]     # he has crossed: he is ahead of you on the Threshold
+
+
 # ============================================================================================ 743 the Antumbra Threshold
 # "Don't Look Back" (GO_LOOKING_BACK). Gemini's five trigger tiles across the causeway (36-40, 22) keep their place; their
 # pages become the script's scene. Dask walks ahead (38, 12), his back to you.
@@ -793,21 +892,32 @@ THRESHOLD = [IF('$game_variables[@@CH13_STEP] == 2', [
     MV(DASK_743, ['turn_up']),
     P('DASK', 'neutral', "(ahead, not turning) Behind, welcome.", '', DASK_743),
     CH(['Look back.', 'Keep walking.'], [
-        [CH(['Yes.', 'No.'], [LOOK_BACK, []], cancel=2)],
+        ['Look back?', CH(['Yes.', 'No.'], [LOOK_BACK, []], cancel=2)],
         []], cancel=2),
     IF('$game_variables[@@CH13_STEP] == 2', KEEP_WALKING + [S('$game_map.autoplay')])])]
 SE.NAMES.update({'DASK': 'Dask'})
 
 
+DASK_743_PAGES = [page([P('DASK', 'neutral', "Behind, welcome.", '', DASK_743)], 'DASK', 'up')]
+NEAR_THRESHOLD = '$game_variables[@@CH13_STEP] == 2 && $game_player.y <= 22'   # two-thirds across: every lane north crosses row 22
+
+
 def apply_743():
+    """Gemini's narration-box strip (36-40, 22) could be walked round (the lanes at x 16-18 and 57-59 cross row 22 too):
+    the strip is emptied and the scene starts anywhere on row 22, two-thirds of the way across"""
     f = '743_antumbra_threshold.yaml'
     if not os.path.exists(os.path.join(SL.HERE, 'specs', f)): return
-    print('map 743: %d events' % SL.patch(f, 743, [walk_on('Reflection (threshold)', 38, 24)], None, TAG))
+    print('map 743: %d events' % SL.patch(f, 743, [
+        walk_on('Reflection (threshold)', 38, 24),
+        at(ev("Don't Look Back", page([]),
+              page([IF(NEAR_THRESHOLD, [{'selfswitch': ['A', True]}]), {'wait': 3}], cond=V(2), trigger='parallel'),
+              page(THRESHOLD, cond=V(2, self='A'), trigger='autorun'),
+              page([], cond={'switch': 'CH13_ANTUMBRA_ENTERED'})), 0, 0)], None, TAG))
     n = 0
     for x in range(36, 41):
-        n += SL.set_pages(f, 743, 'Dont Look Back Trigger %d' % x,
-                          [page(THRESHOLD, trigger='touch', through=True), page([], cond={'switch': 'CH13_ANTUMBRA_ENTERED'}, through=True)], TAG)
-    print('map 743: "Don\'t Look Back" (%d trigger tiles)' % n)
+        n += SL.set_pages(f, 743, 'Dont Look Back Trigger %d' % x, [page([], trigger='touch', through=True)], TAG)
+    print('map 743: Gemini\'s strip emptied (%d tiles)' % n)
+    print('map 743: Dask (%d)' % SL.set_pages(f, 743, DASK_743, DASK_743_PAGES, TAG))
 
 
 # ============================================================================================ apply
@@ -834,6 +944,16 @@ def main():
                  gfx.get('sprite', 'ILSA'), gfx.get('dir', 'down'), cond={'self': 'A'})
     print('map 354: Ilsa (%d)' % SL.set_pages(FILES[354], 354, ILSA_ARENA,
                                               [page(G12_FIGHT, gfx.get('sprite', 'ILSA'), gfx.get('dir', 'down')), after], TAG))
+    # the road to Lucent (Chapter 13 opens on Conductors' Causeway): the Circular at Verdigris, the Scar, the Mere, the Threshold
+    take = spec_of(751).get('take_events')
+    print('map 751: Circular (%d)' % SL.set_pages(FILES[751], 751, 'Verdigris Circular Board', board_751(spec_of(751)), TAG))
+    if spec_of(751).get('take_events') != take: raise SystemExit('story_ch13: 751 lost its take_events')
+    print('map 341: Circular (%d)' % SL.set_pages(FILES[341], 341, 'Wardens Circular Board',
+                                                  [page(CIRCULAR_341), page(FAULT_POST_341, cond={'switch': 'CH13_FAULT'})], TAG))
+    print('map 756: %d events' % SL.patch(FILES[756], 756, events_756(), None, TAG))
+    print('map 742: %d events' % SL.patch(FILES[742], 742, events_742(), None, TAG))
+    print('map 742: Dask (%d)' % SL.set_pages(FILES[742], 742, DASK_742, DASK_742_PAGES, TAG))
+    apply_743()
 
 
 if __name__ == '__main__':

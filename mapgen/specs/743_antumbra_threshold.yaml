@@ -184,96 +184,56 @@ events:
   name: Dont Look Back Trigger 36
   at: [36, 22]
   pages:
-  - trigger: touch
+  - commands: []
+    trigger: touch
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[134].to_i == 2 && !$game_switches[134]\n  pbMessage(_INTL(\"(Behind you, very far, from the shore you left, a voice calls out.)\"\
-        ))\n  pbMessage(_INTL(\"Juno (far off): \\\\PN! \\\\PN, wait! It's me! I came the long way — wait for me! Please!\"))\n  pbMessage(_INTL(\"(It is her voice\
-        \ exactly. The catch in it. The way she says your name like a question.)\"))\n  pbMessage(_INTL(\"\\\\pf[DASK,neutral]Archseer Dask (ahead, not turning):\
-        \ Behind, welcome.\"))\n  ch = pbMessage(_INTL(\"The voice calls again from the Elowen shore.\"), [_INTL(\"Keep walking.\"), _INTL(\"Look back.\")], 1)\n\
-        \  if ch == 1\n    if pbConfirmMessage(_INTL(\"Look back?\"))\n      pbMessage(_INTL(\"(You turn. On the far shore there is no one. In the water at your feet,\
-        \ there is you, already walking back toward Elowen without looking round.)\"))\n      pbMessage(_INTL(\"(When you try to move, your feet move the wrong way.)\"\
-        ))\n      if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n        Prismfall.game_over(:GO_LOOKING_BACK)\n      end\n    else\n      pbMessage(_INTL(\"\
-        (You keep your eyes forward. The voice calls twice more, then stops in the middle of your name.)\"))\n      $game_switches[134] = true\n      $game_variables[134]\
-        \ = 3\n    end\n  else\n    pbMessage(_INTL(\"(You keep walking. The voice calls twice more, then stops in the middle of your name. Ahead, the twilight monoliths\
-        \ open onto Antumbra.)\"))\n    $game_switches[134] = true\n    $game_variables[134] = 3\n  end\nend"}
+    story: ch13
 - type: event
   name: Dont Look Back Trigger 37
   at: [37, 22]
   pages:
-  - trigger: touch
+  - commands: []
+    trigger: touch
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[134].to_i == 2 && !$game_switches[134]\n  pbMessage(_INTL(\"(Behind you, very far, from the shore you left, a voice calls out.)\"\
-        ))\n  pbMessage(_INTL(\"Juno (far off): \\\\PN! \\\\PN, wait! It's me! I came the long way — wait for me! Please!\"))\n  pbMessage(_INTL(\"(It is her voice\
-        \ exactly. The catch in it. The way she says your name like a question.)\"))\n  pbMessage(_INTL(\"\\\\pf[DASK,neutral]Archseer Dask (ahead, not turning):\
-        \ Behind, welcome.\"))\n  ch = pbMessage(_INTL(\"The voice calls again from the Elowen shore.\"), [_INTL(\"Keep walking.\"), _INTL(\"Look back.\")], 1)\n\
-        \  if ch == 1\n    if pbConfirmMessage(_INTL(\"Look back?\"))\n      pbMessage(_INTL(\"(You turn. On the far shore there is no one. In the water at your feet,\
-        \ there is you, already walking back toward Elowen without looking round.)\"))\n      pbMessage(_INTL(\"(When you try to move, your feet move the wrong way.)\"\
-        ))\n      if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n        Prismfall.game_over(:GO_LOOKING_BACK)\n      end\n    else\n      pbMessage(_INTL(\"\
-        (You keep your eyes forward. The voice calls twice more, then stops in the middle of your name.)\"))\n      $game_switches[134] = true\n      $game_variables[134]\
-        \ = 3\n    end\n  else\n    pbMessage(_INTL(\"(You keep walking. The voice calls twice more, then stops in the middle of your name. Ahead, the twilight monoliths\
-        \ open onto Antumbra.)\"))\n    $game_switches[134] = true\n    $game_variables[134] = 3\n  end\nend"}
+    story: ch13
 - type: event
   name: Dont Look Back Trigger 38
   at: [38, 22]
   pages:
-  - trigger: touch
+  - commands: []
+    trigger: touch
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[134].to_i == 2 && !$game_switches[134]\n  pbMessage(_INTL(\"(Behind you, very far, from the shore you left, a voice calls out.)\"\
-        ))\n  pbMessage(_INTL(\"Juno (far off): \\\\PN! \\\\PN, wait! It's me! I came the long way — wait for me! Please!\"))\n  pbMessage(_INTL(\"(It is her voice\
-        \ exactly. The catch in it. The way she says your name like a question.)\"))\n  pbMessage(_INTL(\"\\\\pf[DASK,neutral]Archseer Dask (ahead, not turning):\
-        \ Behind, welcome.\"))\n  ch = pbMessage(_INTL(\"The voice calls again from the Elowen shore.\"), [_INTL(\"Keep walking.\"), _INTL(\"Look back.\")], 1)\n\
-        \  if ch == 1\n    if pbConfirmMessage(_INTL(\"Look back?\"))\n      pbMessage(_INTL(\"(You turn. On the far shore there is no one. In the water at your feet,\
-        \ there is you, already walking back toward Elowen without looking round.)\"))\n      pbMessage(_INTL(\"(When you try to move, your feet move the wrong way.)\"\
-        ))\n      if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n        Prismfall.game_over(:GO_LOOKING_BACK)\n      end\n    else\n      pbMessage(_INTL(\"\
-        (You keep your eyes forward. The voice calls twice more, then stops in the middle of your name.)\"))\n      $game_switches[134] = true\n      $game_variables[134]\
-        \ = 3\n    end\n  else\n    pbMessage(_INTL(\"(You keep walking. The voice calls twice more, then stops in the middle of your name. Ahead, the twilight monoliths\
-        \ open onto Antumbra.)\"))\n    $game_switches[134] = true\n    $game_variables[134] = 3\n  end\nend"}
+    story: ch13
 - type: event
   name: Dont Look Back Trigger 39
   at: [39, 22]
   pages:
-  - trigger: touch
+  - commands: []
+    trigger: touch
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[134].to_i == 2 && !$game_switches[134]\n  pbMessage(_INTL(\"(Behind you, very far, from the shore you left, a voice calls out.)\"\
-        ))\n  pbMessage(_INTL(\"Juno (far off): \\\\PN! \\\\PN, wait! It's me! I came the long way — wait for me! Please!\"))\n  pbMessage(_INTL(\"(It is her voice\
-        \ exactly. The catch in it. The way she says your name like a question.)\"))\n  pbMessage(_INTL(\"\\\\pf[DASK,neutral]Archseer Dask (ahead, not turning):\
-        \ Behind, welcome.\"))\n  ch = pbMessage(_INTL(\"The voice calls again from the Elowen shore.\"), [_INTL(\"Keep walking.\"), _INTL(\"Look back.\")], 1)\n\
-        \  if ch == 1\n    if pbConfirmMessage(_INTL(\"Look back?\"))\n      pbMessage(_INTL(\"(You turn. On the far shore there is no one. In the water at your feet,\
-        \ there is you, already walking back toward Elowen without looking round.)\"))\n      pbMessage(_INTL(\"(When you try to move, your feet move the wrong way.)\"\
-        ))\n      if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n        Prismfall.game_over(:GO_LOOKING_BACK)\n      end\n    else\n      pbMessage(_INTL(\"\
-        (You keep your eyes forward. The voice calls twice more, then stops in the middle of your name.)\"))\n      $game_switches[134] = true\n      $game_variables[134]\
-        \ = 3\n    end\n  else\n    pbMessage(_INTL(\"(You keep walking. The voice calls twice more, then stops in the middle of your name. Ahead, the twilight monoliths\
-        \ open onto Antumbra.)\"))\n    $game_switches[134] = true\n    $game_variables[134] = 3\n  end\nend"}
+    story: ch13
 - type: event
   name: Dont Look Back Trigger 40
   at: [40, 22]
   pages:
-  - trigger: touch
+  - commands: []
+    trigger: touch
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[134].to_i == 2 && !$game_switches[134]\n  pbMessage(_INTL(\"(Behind you, very far, from the shore you left, a voice calls out.)\"\
-        ))\n  pbMessage(_INTL(\"Juno (far off): \\\\PN! \\\\PN, wait! It's me! I came the long way — wait for me! Please!\"))\n  pbMessage(_INTL(\"(It is her voice\
-        \ exactly. The catch in it. The way she says your name like a question.)\"))\n  pbMessage(_INTL(\"\\\\pf[DASK,neutral]Archseer Dask (ahead, not turning):\
-        \ Behind, welcome.\"))\n  ch = pbMessage(_INTL(\"The voice calls again from the Elowen shore.\"), [_INTL(\"Keep walking.\"), _INTL(\"Look back.\")], 1)\n\
-        \  if ch == 1\n    if pbConfirmMessage(_INTL(\"Look back?\"))\n      pbMessage(_INTL(\"(You turn. On the far shore there is no one. In the water at your feet,\
-        \ there is you, already walking back toward Elowen without looking round.)\"))\n      pbMessage(_INTL(\"(When you try to move, your feet move the wrong way.)\"\
-        ))\n      if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n        Prismfall.game_over(:GO_LOOKING_BACK)\n      end\n    else\n      pbMessage(_INTL(\"\
-        (You keep your eyes forward. The voice calls twice more, then stops in the middle of your name.)\"))\n      $game_switches[134] = true\n      $game_variables[134]\
-        \ = 3\n    end\n  else\n    pbMessage(_INTL(\"(You keep walking. The voice calls twice more, then stops in the middle of your name. Ahead, the twilight monoliths\
-        \ open onto Antumbra.)\"))\n    $game_switches[134] = true\n    $game_variables[134] = 3\n  end\nend"}
+    story: ch13
 - type: event
   name: Archseer Dask
   at: [38, 12]
   pages:
-  - graphic: {sprite: DASK, dir: up}
+  - commands: ['\pf[DASK,neutral,,Archseer Dask]Dask: Behind, welcome.']
     trigger: action
     move: fixed
-    commands: ['\pf[DASK,neutral]Archseer Dask: Once you''re behind, you''re behind. I said it twice. Remember that I said it twice.', '\pf[DASK,neutral]Archseer
-        Dask: Everything flips across this threshold — water climbs uphill, shadows lean toward lamps, and type matchups turn inside out on :INVERSE.']
+    graphic: {sprite: DASK, dir: up}
+    story: ch13
 - type: event
   name: Watching Shade Reflection W
   at: [32, 31]
@@ -370,4 +330,132 @@ events:
   at: [24, 11]
   item: STARPIECE
   hidden: true
+- type: event
+  name: Reflection (threshold)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [38, 24]
+  story: ch13
+- type: event
+  name: Don't Look Back
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[@@CH13_STEP] == 2 && $game_player.y <= 22
+      then:
+      - selfswitch: [A, true]
+    - {wait: 3}
+    trigger: parallel
+    move: fixed
+    cond:
+      var: [CH13_STEP, 2]
+  - commands:
+    - if: $game_variables[@@CH13_STEP] == 2
+      then:
+      - {script: pbBGMFade(1.0)}
+      - {wait: 20}
+      - {script: 'pbSEPlay("Voice - Juno", 60, 100)'}
+      - {wait: 16}
+      - 'Juno: \PN! \PN, wait! It''s me! I came the long way— wait for me! Please!'
+      - {script: 'pbSEPlay("Voice - Juno", 70, 112)'}
+      - {script: 'pf_emote(:player, :question)'}
+      - {wait: 40}
+      - move:
+          who: Archseer Dask
+          route: [turn_up]
+          wait: true
+      - '\pf[DASK,neutral,,Archseer Dask]Dask: (ahead, not turning) Behind, welcome.'
+      - choices: [Look back., Keep walking.]
+        branches:
+        - - Look back?
+          - choices: [Yes., No.]
+            branches:
+            - - move:
+                  who: player
+                  route: [turn_down]
+                  wait: true
+              - {wait: 30}
+              - raw:
+                - 203
+                - [2, 4, 3]
+              - {wait: 30}
+              - {script: pfm_pan_home(20)}
+              - {script: 'pfm_cast({ "Reflection (threshold)" => ["pf_reflection_pc", $game_player.x, $game_player.y + 1, 2] })
+
+                  pfm_event("Reflection (threshold)").opacity = 150'}
+              - move:
+                  who: Reflection (threshold)
+                  route:
+                  - through_on
+                  - {speed: 2}
+                  - down
+                  - down
+                  - down
+                  - {opacity: 0}
+                  wait: true
+              - move:
+                  who: player
+                  route:
+                  - turn_up
+                  - wait 10
+                  - dir_fix_on
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  - dir_fix_off
+                  wait: true
+              - {script: 'pbSEPlay("Mirror Crack", 70, 60)
+
+                  pfm_tone(-60, -40, 20, 120, 30)'}
+              - {script: 'Prismfall.game_over(:GO_LOOKING_BACK)'}
+            - []
+            cancel: 2
+        - []
+        cancel: 2
+      - if: $game_variables[@@CH13_STEP] == 2
+        then:
+        - move:
+            who: player
+            route:
+            - turn_up
+            - {speed: 3}
+            - up
+            - up
+            wait: false
+        - {script: 'pbSEPlay("Voice - Juno", 50, 104)
+
+            pbWait(0.9)
+
+            pbSEPlay("Voice - Juno", 36, 108)
+
+            pbWait(0.35)
+
+            pbSEStop'}
+        - {waitmove: 0}
+        - {wait: 30}
+        - {script: pfm_fade_in(30)}
+        - raw:
+          - 203
+          - [8, 5, 3]
+        - {wait: 40}
+        - {script: pfm_pan_home(24)}
+        - switch: [CH13_ANTUMBRA_ENTERED, true]
+        - var: [CH13_STEP, 3]
+        - {script: $game_map.autoplay}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH13_STEP, 2]
+      self: A
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: CH13_ANTUMBRA_ENTERED}
+  at: [0, 0]
+  story: ch13
 raw: data/raw/743.npy
