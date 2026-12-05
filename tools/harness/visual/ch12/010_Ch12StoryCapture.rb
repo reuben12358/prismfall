@@ -6,8 +6,8 @@
 #   the Gym door slate -> 325 Guest of the Post (-> 3) -> 324/320/323 -> 326 Flight Safety + the mirror gag (-> 4) ->
 #   323/320 -> Gym 11 walked on mapgen/puzzles/galepost.py's routes -> 333 Odessa (-> 5) -> 330/320/321 Midnight ->
 #   744/745/746 the broadcast (-> 6, S131) -> 745 the SPLITTER CASING -> 324 -> 325 the raid (-> 7) -> 332 K5 (-> 8) ->
-#   324/320/322 Status -> 320/321 the dawn news -> the rest bench: Interlude III (8 -> 9; another agent's map: if it
-#   starts nothing the walk logs the GAP and stops, no ch12_end) -> 320/324/740 "Half a Second" (-> 10, V102 13) ->
+#   324/320/322 Status -> 320/321 the dawn news -> the rest bench: Interlude III on 983 Voss's office as Kestrel (the
+#   folder, "Sign the contract.", -> 9, V119 3 -> 0) -> 320/324/740 "Half a Second" (-> 10, V102 13) ->
 #   /home/claude/prismfall_chain/ch12_end.rxdata.
 # Battles are auto-won (fights are proven by the battle harness). CH12_LETTER picks the letter (0 keep, 1 send, 2 burn).
 # Re-tests from a hand-built start (never the verifying run): CH12_FROM=ship (730, Ch11 at step 9) | midnight | raid
@@ -529,17 +529,30 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch12story")
       c12_travel([320, 321], "to the Center")
       f = c12_run(3000) { c12_selfsw("Dawn news") && c12_idle? }
       log("RESULT dawn news: selfA=#{c12_selfsw('Dawn news').inspect} frames=#{f}")
-      # --- Interlude III (8 -> 9): the rest bench at V133 8 (the map-building agent's Voss's office)
+      # --- Interlude III (8 -> 9): the rest bench at V133 8 -> 983 Voss's office, as Kestrel (story_interlude3.py):
+      #     Voss across the desk (the folder, the contract, he goes out), then the contract: "Sign the contract."
+      party0 = $player.party.map { |pk| "#{pk.species}#{pk.level}" }.join(",")
       Ch12Cap.choices = [0]
+      c12_shots(true)
       ok, f = c12_walk(3, 11, :use)
-      f = c12_run(30000) { c12_step >= 9 && c12_idle? }
-      if c12_step < 9
-        log("RESULT GAP: Interlude III (8 -> 9) is not on the maps yet: the rest bench at V133 8 starts nothing (#{c12_state}). " \
+      c12_run(3000) { $game_map.map_id == 983 && c12_idle? }
+      if $game_map.map_id != 983
+        log("RESULT GAP: Interlude III (8 -> 9): the rest bench at V133 8 started nothing (#{c12_state}). " \
             "Not set by hand: the walk stops here, no ch12_end.")
         log("RESULT end: #{c12_state} secs=#{(System.uptime - t0).round(1)}")
         self.auto = false; stop; log("done")
         return
       end
+      log("RESULT bench -> 983: V119=#{$game_variables[119]} charset=#{$game_player.character_name} " \
+          "party=#{$player.party.map { |pk| "#{pk.species}#{pk.level}" }.join(',')} #{c12_state}")
+      ok, f = c12_walk(10, 7, :use, 3000)
+      c12_run(6000) { c12_idle? && pfm?(:il3_out) }
+      log("RESULT 983 the folder: ok=#{ok} contract=#{pfm?(:il3_contract)} voss_out=#{pfm?(:il3_out)}")
+      c12_fail("Voss did not go out") if !pfm?(:il3_out)
+      ok, f = c12_walk(10, 7, :use, 3000)
+      c12_run(20000) { c12_step >= 9 && $game_map.map_id == 321 && c12_idle? }
+      c12_fail("Interlude III did not end on CH12_STEP 9 back at 321") if c12_step < 9 || $game_map.map_id != 321 || $game_variables[119] != 0
+      log("RESULT party back: #{$player.party.map { |pk| "#{pk.species}#{pk.level}" }.join(',')} (before: #{party0}) charset=#{$game_player.character_name}")
       log("RESULT Interlude III: #{c12_state} V119=#{$game_variables[119]}")
       c12_causeway(t0)
     end
@@ -608,7 +621,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch12story")
   alias c12_pbShowCommands pbShowCommands unless defined?(c12_pbShowCommands)
   def pbShowCommands(msgwindow, commands = nil, cmdIfCancel = 0, defaultCmd = 0)
     if DemoRun.auto && commands && commands.length > 1
-      pick = Ch12Cap.choices.shift || 0
+      pick = commands.index("Sign the contract.") || Ch12Cap.choices.shift || 0
       pick = commands.length - 1 if pick >= commands.length
       DemoRun.log("choice #{pick}: #{commands[pick]}")
       20.times { Graphics.update }
