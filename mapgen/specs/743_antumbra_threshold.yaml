@@ -426,6 +426,7 @@ events:
             - {speed: 3}
             - up
             - up
+            - {speed: 4}
             wait: false
         - {script: 'pbSEPlay("Voice - Juno", 50, 104)
 

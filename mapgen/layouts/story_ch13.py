@@ -877,7 +877,7 @@ LOOK_BACK = [
     S('Prismfall.game_over(:GO_LOOKING_BACK)')]
 KEEP_WALKING = [
     # (You keep walking. The voice calls twice more, then stops in the middle of your name.)
-    MV('player', ['turn_up', {'speed': 3}, 'up', 'up'], wait=False),
+    MV('player', ['turn_up', {'speed': 3}, 'up', 'up', {'speed': 4}], wait=False),
     S('pbSEPlay("Voice - Juno", 50, 104)\npbWait(0.9)\npbSEPlay("Voice - Juno", 36, 108)\npbWait(0.35)\npbSEStop'),
     {'waitmove': 0}, {'wait': 30},
     # (On the far side, the ground is ordinary ground again, and there's a city.)
