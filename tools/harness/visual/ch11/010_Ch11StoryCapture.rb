@@ -304,6 +304,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rimeholt11")
               [9, 16, "R"], [19, 16, "U"], [19, 12, "[U]"], [19, 12, "U"], [19, 9, "L"], [17, 9, "U"], [17, 8, "R"], [18, 8, "U"]]
     }
     C11_KEY = { "U" => 8, "D" => 2, "L" => 4, "R" => 6 }
+    C11_DIRS = C9_DIRS
 
     def c11_step; return $game_variables[132]; end
     def c11_shot(name); c11_shots_on(name); end
