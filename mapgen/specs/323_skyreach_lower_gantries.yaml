@@ -169,8 +169,8 @@ events:
   - graphic: {sprite: NPC 22, dir: right}
     trigger: action
     move: fixed
-    commands: ['Porter: Lifts are for people with nothing to hide. That''s nobody, these days. Keep west along the lower catwalk if you want to see where Odessa moors
-        her skiff.']
+    commands: ['Porter: Keep west along the lower catwalk if you want to see where Odessa moors her skiff.']
+    story: ch12
 - type: event
   name: Gantry Skarmory
   at: [21, 13]

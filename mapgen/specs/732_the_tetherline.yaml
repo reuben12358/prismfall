@@ -74,11 +74,12 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "pbMessage(_INTL(\"Gale Post Loader (handing your pack down onto the iron grating): Up the Cloudstair, straight east along the cables. It's the porters'\
-        \ way.\"))\npbMessage(_INTL(\"Gale Post Loader: Nobody official's climbed it in years — the Directorate's busy searching the upper lifts.\"))\nif pbConfirmMessage(_INTL(\"\
-        Catch a return mail-run back across the clouds to Anchorhold (730)?\"))\n  pbSEPlay(\"Door exit\", 85, 100) rescue nil\n  pbFadeOutIn do\n    $game_temp.player_new_map_id\
-        \ = 730\n    $game_temp.player_new_x = 28\n    $game_temp.player_new_y = 13\n    $game_temp.player_new_direction = 2\n    $scene.transfer_player\n  end\n\
-        end"}
+    - 'Loader: Up the Cloudstair. It''s the porters'' way.'
+    - 'Loader: Nobody official''s climbed it in years. They''ll be looking at the lifts.'
+    - {script: "if pbConfirmMessage(_INTL(\"Catch a return mail-run back across the clouds to Anchorhold (730)?\"))\n  pbSEPlay(\"Door exit\", 85, 100) rescue nil\n\
+        \  pbFadeOutIn do\n    $game_temp.player_new_map_id = 730\n    $game_temp.player_new_x = 28\n    $game_temp.player_new_y = 13\n    $game_temp.player_new_direction\
+        \ = 2\n    $scene.transfer_player\n  end\nend"}
+    story: ch12
 - type: event
   name: 'Mega Stone: ALTARIANITE'
   at: [108, 22]
@@ -187,4 +188,58 @@ events:
   at: [72, 37]
   item: NUGGET
   hidden: true
+- type: event
+  name: The mail-ship
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: pf_chapter_card(12)}
+    - {script: 'pfm_deck(:on)'}
+    - {script: 'pbSEPlay("Anim/Wind1", 45, 60)'}
+    - {wait: 30}
+    - {script: 'pfm_deck(:lightning)'}
+    - {wait: 20}
+    - 'Captain''s Mate: Skyreach. And the Stormfront on top of it, the Sky Plate''s own weather.'
+    - 'Captain''s Mate: Been there since before the Accord. Never rained a drop on the city.'
+    - 'Captain''s Mate: Just sits there and thinks.'
+    - {script: 'pfm_deck(:lightning)'}
+    - 'Captain''s Mate: We''ll not moor at the top. Directorate''s searching every sack at the upper docks since the Thaw.'
+    - 'Captain''s Mate: Everything from Isenmar gets opened.'
+    - 'Captain''s Mate: Captain says we go in low, on the Tetherline, and you climb.'
+    - {script: 'pfm_deck(:wyrm)'}
+    - {wait: 24}
+    - 'Captain''s Mate: Don''t. Crews have a word for that.'
+    - 'Captain''s Mate: The Stormfront Wyrm.'
+    - 'Captain''s Mate: You see it, you don''t say you saw it, and you buy the next round.'
+    - {script: 'pbSEPlay("Ferry Foghorn", 90, 70)'}
+    - {wait: 36}
+    - {script: 'pfm_deck(:shadow)'}
+    - var: [CH12_STEP, 1]
+    - {script: 'pfm_deck(:off)'}
+    - {script: 'pfm_face(:player, "Gale Post Loader (Tetherline)")'}
+    - {script: 'pfm_face("Gale Post Loader (Tetherline)", :player)'}
+    - {script: pfm_fade_in(30)}
+    - move:
+        who: Gale Post Loader (Tetherline)
+        route:
+        - wait 6
+        - jump: [0, 0]
+        wait: true
+    - {script: 'pbSEPlay("GUI menu open", 70, 80)'}
+    - {wait: 8}
+    - 'Loader: Up the Cloudstair. It''s the porters'' way.'
+    - 'Loader: Nobody official''s climbed it in years. They''ll be looking at the lifts.'
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 12]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH12_STEP, 1]
+  at: [0, 0]
+  story: ch12
 raw: data/raw/732.npy

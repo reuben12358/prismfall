@@ -72,9 +72,17 @@ events:
     trigger: touch
     through: true
     commands:
-    - {script: "pbSEPlay(\"Buzzer\", 80, 100) rescue nil\n$game_screen.start_flash(Color.new(255, 245, 180, 180), 10)\npbMessage(_INTL(\"A Directorate searchlight\
-        \ sweeps across the ledge and finds you! You duck back down to the lower cover.\"))\npbFadeOutIn do\n  $game_player.moveto(23, 38)\n  $game_player.turn_up\n\
-        end"}
+    - {script: 'pbSEPlay("Buzzer", 80, 100)
+
+        pfm_flash(255, 245, 180, 10, 150)'}
+    - A searchlight finds you. You duck back down.
+    - {script: "pbFadeOutIn do\n  $game_player.moveto(23, 38)\n  $game_player.turn_up\nend"}
+    story: ch12
+  - cond: {self: B}
+    trigger: action
+    through: true
+    commands: []
+    story: ch12
   - cond: {switch: 863}
     trigger: action
     through: true
@@ -91,9 +99,17 @@ events:
     trigger: touch
     through: true
     commands:
-    - {script: "pbSEPlay(\"Buzzer\", 80, 100) rescue nil\n$game_screen.start_flash(Color.new(255, 245, 180, 180), 10)\npbMessage(_INTL(\"A Directorate searchlight\
-        \ sweeps across the ledge and finds you! You duck back down to the lower cover.\"))\npbFadeOutIn do\n  $game_player.moveto(23, 38)\n  $game_player.turn_up\n\
-        end"}
+    - {script: 'pbSEPlay("Buzzer", 80, 100)
+
+        pfm_flash(255, 245, 180, 10, 150)'}
+    - A searchlight finds you. You duck back down.
+    - {script: "pbFadeOutIn do\n  $game_player.moveto(23, 38)\n  $game_player.turn_up\nend"}
+    story: ch12
+  - cond: {self: B}
+    trigger: action
+    through: true
+    commands: []
+    story: ch12
   - cond: {switch: 863}
     trigger: action
     through: true
@@ -110,9 +126,17 @@ events:
     trigger: touch
     through: true
     commands:
-    - {script: "pbSEPlay(\"Buzzer\", 80, 100) rescue nil\n$game_screen.start_flash(Color.new(255, 245, 180, 180), 10)\npbMessage(_INTL(\"A Directorate searchlight\
-        \ sweeps across the ledge and finds you! You duck back down to the lower cover.\"))\npbFadeOutIn do\n  $game_player.moveto(23, 38)\n  $game_player.turn_up\n\
-        end"}
+    - {script: 'pbSEPlay("Buzzer", 80, 100)
+
+        pfm_flash(255, 245, 180, 10, 150)'}
+    - A searchlight finds you. You duck back down.
+    - {script: "pbFadeOutIn do\n  $game_player.moveto(23, 38)\n  $game_player.turn_up\nend"}
+    story: ch12
+  - cond: {self: B}
+    trigger: action
+    through: true
+    commands: []
+    story: ch12
   - cond: {switch: 863}
     trigger: action
     through: true
@@ -129,9 +153,17 @@ events:
     trigger: touch
     through: true
     commands:
-    - {script: "pbSEPlay(\"Buzzer\", 80, 100) rescue nil\n$game_screen.start_flash(Color.new(255, 245, 180, 180), 10)\npbMessage(_INTL(\"A Directorate searchlight\
-        \ sweeps across the ledge and finds you! You duck back down to the lower cover.\"))\npbFadeOutIn do\n  $game_player.moveto(23, 38)\n  $game_player.turn_up\n\
-        end"}
+    - {script: 'pbSEPlay("Buzzer", 80, 100)
+
+        pfm_flash(255, 245, 180, 10, 150)'}
+    - A searchlight finds you. You duck back down.
+    - {script: "pbFadeOutIn do\n  $game_player.moveto(23, 38)\n  $game_player.turn_up\nend"}
+    story: ch12
+  - cond: {self: B}
+    trigger: action
+    through: true
+    commands: []
+    story: ch12
   - cond: {switch: 863}
     trigger: action
     through: true
@@ -217,4 +249,28 @@ events:
   name: Item AIRBALLOON
   at: [10, 25]
   item: AIRBALLOON
+- type: event
+  name: Searchlight sweep
+  pages:
+  - commands:
+    - {script: "[\"Directorate Searchlight Beam 18\", \"Directorate Searchlight Beam 19\", \"Directorate Searchlight Beam 20\", \"Directorate Searchlight Beam 21\"\
+        ].each do |n|\n  e = $game_map.events.values.find { |v| v.name == n }\n  $game_self_switches[[$game_map.map_id, e.id, \"B\"]] = false if e\nend\n$game_map.need_refresh\
+        \ = true"}
+    - {script: 'pbSEPlay("PC open", 40, 46)'}
+    - {wait: 50}
+    - {script: "[\"Directorate Searchlight Beam 18\", \"Directorate Searchlight Beam 19\", \"Directorate Searchlight Beam 20\", \"Directorate Searchlight Beam 21\"\
+        ].each do |n|\n  e = $game_map.events.values.find { |v| v.name == n }\n  $game_self_switches[[$game_map.map_id, e.id, \"B\"]] = true if e\nend\n$game_map.need_refresh\
+        \ = true"}
+    - {wait: 80}
+    trigger: parallel
+    move: fixed
+  - commands:
+    - {script: "[\"Directorate Searchlight Beam 18\", \"Directorate Searchlight Beam 19\", \"Directorate Searchlight Beam 20\", \"Directorate Searchlight Beam 21\"\
+        ].each do |n|\n  e = $game_map.events.values.find { |v| v.name == n }\n  $game_self_switches[[$game_map.map_id, e.id, \"B\"]] = true if e\nend\n$game_map.need_refresh\
+        \ = true"}
+    trigger: parallel
+    move: fixed
+    cond: {switch: 863}
+  at: [0, 0]
+  story: ch12
 raw: data/raw/726.npy

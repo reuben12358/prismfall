@@ -99,8 +99,9 @@ events:
   - graphic: {sprite: NPC 18, dir: left}
     trigger: action
     move: fixed
-    commands: ['Porter (resting with a bulging mail sack on his back): Lifts are for people with nothing to hide. That''s nobody, these days.', 'Porter: You can hike
-        the carved switchback stairs all the way up — or if you''ve got Rock Climb from Rimeholt, haul straight up the piton walls!']
+    commands: ['Porter: Lifts are for people with nothing to hide. That''s nobody, these days.', 'Porter: You can hike the carved switchback stairs all the way up
+        — or if you''ve got Rock Climb from Rimeholt, haul straight up the piton walls!']
+    story: ch12
 - type: event
   name: Porter Pelipper
   at: [31, 36]

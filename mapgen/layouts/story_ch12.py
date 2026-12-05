@@ -58,7 +58,9 @@ import yaml
 TAG = 'ch12'
 STEP = 'CH12_STEP'
 SE.NAMES.update({'ODESSA': 'Odessa', 'LARCH': 'Larch', 'MARCHETTI': 'Marchetti', 'KESTREL': 'Kestrel'})
-FILES = {320: '320_skyreach_mast_ward.yaml', 321: '321_skyreach_pc.yaml', 322: '322_skyreach_mart.yaml',
+FILES = {730: '730_anchorhold.yaml', 732: '732_the_tetherline.yaml', 724: '724_cloudstair_lower.yaml',
+         726: '726_cloudstair_summit.yaml', 740: '740_conductors_causeway.yaml',
+         320: '320_skyreach_mast_ward.yaml', 321: '321_skyreach_pc.yaml', 322: '322_skyreach_mart.yaml',
          323: '323_skyreach_lower_gantries.yaml', 324: '324_skyreach_skybridge_ward.yaml', 325: '325_gale_post_hall.yaml',
          326: '326_skyreach_smugglers_gantry.yaml', 330: '330_skyreach_gym_330.yaml', 331: '331_skyreach_gym_331.yaml',
          332: '332_skyreach_gym_332.yaml', 333: '333_skyreach_gym_333.yaml',
@@ -742,6 +744,154 @@ DEBRIS_PAGES = [page(["A cramped service alcove under the north relay conduit. F
                 page(["Only scorched cable-sheathing remains where you recovered the Splitter Casing."], through=True, cond={'switch': 'B6C_SPLITTER_CASING'})]
 
 
+# ============================================================================================ 732 the mail-ship, the Tetherline
+LOADER_732 = 'Gale Post Loader (Tetherline)'
+LOADER_LINES = [N('Loader', "Up the Cloudstair. It's the porters' way."),
+                N('Loader', "Nobody official's climbed it in years. They'll be looking at the lifts.")]
+MATE = "Captain's Mate"
+MAILSHIP = [   # 732, on the mail-ship's arrival from 730 (the Ch11 close boards it): V133 0 -> 1 (story/31 "The mail-ship")
+    S('pf_chapter_card(12)'),
+    # (The mail-ship's deck in the late afternoon. Sacks lashed everywhere. A Pelipper asleep on every rail. Ahead, out of
+    #  the plain south of the Crownwall, a thing like a needle: a spire of masts and gantries a mile high, going straight
+    #  up into a wall of cloud that never moves. Lightning walks along the inside of the cloud like veins.)
+    S('pfm_deck(:on)'), S('pbSEPlay("Anim/Wind1", 45, 60)'), {'wait': 30}, S('pfm_deck(:lightning)'), {'wait': 20},
+    N(MATE, "Skyreach. And the Stormfront on top of it, the Sky Plate's own weather."),
+    N(MATE, "Been there since before the Accord. Never rained a drop on the city."),
+    N(MATE, "Just sits there and thinks."),
+    S('pfm_deck(:lightning)'),
+    N(MATE, "We'll not moor at the top. Directorate's searching every sack at the upper docks since the Thaw."),
+    N(MATE, "Everything from Isenmar gets opened."),
+    N(MATE, "Captain says we go in low, on the Tetherline, and you climb."),
+    # (Something moves in the storm wall. Very big, very dark, along the lightning, and gone.)
+    S('pfm_deck(:wyrm)'), {'wait': 24},
+    N(MATE, "Don't. Crews have a word for that."),                                      # (not looking)
+    N(MATE, "The Stormfront Wyrm."),
+    N(MATE, "You see it, you don't say you saw it, and you buy the next round."),
+    # SE: the mooring horn. The ship drops into the shadow of the spire.
+    S('pbSEPlay("Ferry Foghorn", 90, 70)'), {'wait': 36},
+    S('pfm_deck(:shadow)'),
+    {'var': [STEP, 1]},
+    S('pfm_deck(:off)'),
+    # the Tetherline (story/31 "Map 732"): the loader at the gangway, (handing your bag down)
+    S('pfm_face(:player, "%s")' % LOADER_732), S('pfm_face("%s", :player)' % LOADER_732),
+    S('pfm_fade_in(30)'),
+    MV(LOADER_732, ['wait 6', {'jump': [0, 0]}]), S('pbSEPlay("GUI menu open", 70, 80)'), {'wait': 8},
+    ] + LOADER_LINES
+
+
+def events_732():
+    return [at(ev('The mail-ship', page([]), page(MAILSHIP, cond={'var': ['STORY_CHAPTER', 12]}, trigger='autorun'),
+                  page([], cond=V(1))), 0, 0)]
+
+
+def loader_732(evs):
+    """Gemini's loader keeps its sprite and the return run to Anchorhold; its words become the script's"""
+    e = next((e for e in evs if e.get('name') == LOADER_732), None)
+    if e is None: raise SystemExit('story_ch12: no %r on 732' % LOADER_732)
+    cmds = e['pages'][0]['commands']
+    sc = next(c for c in cmds if isinstance(c, dict) and 'script' in c)
+    sc['script'] = '\n'.join(l for l in sc['script'].split('\n') if not l.startswith('pbMessage(_INTL("Gale Post Loader'))
+    e['pages'][0]['commands'] = copy.deepcopy(LOADER_LINES) + [sc]
+    e['pages'][0]['story'] = TAG
+
+
+MATE_730 = "Captain's Mate: Directorate's searching the upper docks"
+def mate_730(evs):
+    """730's boarding (the Ch11 close) also told the mail-ship's beat in a box: the mail-ship scene on 732 says it now"""
+    for e in evs:
+        for p in e.get('pages') or []:
+            for c in p.get('commands') or []:
+                if isinstance(c, dict) and MATE_730 in c.get('script', ''):
+                    c['script'] = '\n'.join(l for l in c['script'].split('\n') if MATE_730 not in l)
+
+
+def porter_724(evs):
+    """724's porter (story/31 "Maps 724-726"): the script's line, without the stage direction printed in his box"""
+    e = next((e for e in evs if e.get('name') == 'Gale Post Porter'), None)
+    if e is None: raise SystemExit('story_ch12: no Gale Post Porter on 724')
+    cmds = e['pages'][0]['commands']
+    if cmds and isinstance(cmds[0], str) and cmds[0].startswith('Porter ('):
+        cmds[0] = "Porter: Lifts are for people with nothing to hide. That's nobody, these days."
+        e['pages'][0]['story'] = TAG
+
+
+def porter_323(evs):
+    """323's off-duty porter said 724's line too (one of them keeps it: the Cloudstair's, where the script puts it)"""
+    e = next((e for e in evs if e.get('name') == 'Off-Duty Porter'), None)
+    if e is None: raise SystemExit('story_ch12: no Off-Duty Porter on 323')
+    e['pages'][0]['commands'] = ["Porter: Keep west along the lower catwalk if you want to see where Odessa moors her skiff."]
+    e['pages'][0]['story'] = TAG
+
+
+# 726 the searchlight (story/31): it sweeps the ledge every few seconds; walking into the beam sends you back to the last
+# ledge. Gemini's four beam tiles stay where they are and go dark between sweeps; its relay box still shuts it off (S863).
+BEAMS = ['Directorate Searchlight Beam %d' % x for x in (18, 19, 20, 21)]
+CAUGHT = [S('pbSEPlay("Buzzer", 80, 100)\npfm_flash(255, 245, 180, 10, 150)'),
+          "A searchlight finds you. You duck back down.",
+          S('pbFadeOutIn do\n  $game_player.moveto(23, 38)\n  $game_player.turn_up\nend')]
+def beams_726(evs):
+    for e in evs:
+        if e.get('name') not in BEAMS: continue
+        p = e['pages']
+        if p[0].get('story') == TAG: continue
+        lit = dict(p[0], commands=copy.deepcopy(CAUGHT), story=TAG)
+        dark = {'cond': {'self': 'B'}, 'trigger': 'action', 'through': True, 'commands': [], 'story': TAG}
+        e['pages'] = [lit, dark] + p[1:]
+def events_726():
+    beams = ', '.join('"%s"' % b for b in BEAMS)
+    flip = ('[%s].each do |n|\n  e = $game_map.events.values.find { |v| v.name == n }\n'
+            '  $game_self_switches[[$game_map.map_id, e.id, "B"]] = %%s if e\nend\n$game_map.need_refresh = true' % beams)
+    return [at(ev('Searchlight sweep',
+                  page([S(flip % 'false'), S('pbSEPlay("PC open", 40, 46)'), {'wait': 50}, S(flip % 'true'), {'wait': 80}],
+                       trigger='parallel'),
+                  page([S(flip % 'true')], cond={'switch': 863}, trigger='parallel')), 0, 0)]
+
+
+# ============================================================================================ 740 "Half a Second"
+POOL = (35, 36)      # Gemini's rain-pool on the causeway's plaza (34-36, 35-37); its "Lagging-Reflection Rain-Puddle" sign at 36, 38
+REFL = 'Reflection (causeway)'
+NEAR_POOL = ('$game_variables[@@CH12_STEP] == 9 && ($game_player.y <= 33 || '
+             '($game_player.y <= 40 && $game_player.x >= 29 && $game_player.x <= 41))')
+HALF = [   # V133 9 -> 10, V102 13 (story/31 "Map 740"): the first puddle on the way north
+    # (Morning. The Glass Road north out of Zenith: a causeway of pylons and wire over a grey marsh, the Lattice lines
+    #  humming overhead. It has rained in the night. The causeway is full of puddles.)
+    S('pfm_tone(-26, -20, -6, 50, 30)'),
+    {'raw': [203, [8, 7, 3]]},
+    S('3.times { |i| pbSEPlay("PC open", 30, 40 + i * 3); pbWait(0.5) }'),
+    S('5.times { |i| pbSEPlay("Anim/Water1", 25 + i * 4, 135 - i * 9); pbWait(0.3) }'),
+    S('pfm_pan_home(24)'),
+    # (You stop at the edge of one.)
+    S('up = $game_player.y >= 36\npfm_walk_to(:player, %d, up ? %d : %d)\nup ? $game_player.turn_up : $game_player.turn_down'
+      % (POOL[0], POOL[1] + 2, POOL[1] - 2)),
+    # (Your reflection looks up at you: the same coat, the same bag, the badge case at your hip.)
+    S('e = pfm_event("%s")\nif e\n  up = $game_player.y >= %d\n  e.moveto($game_player.x, up ? %d : %d)\n'
+      '  e.character_name = $game_player.character_name\n  e.instance_variable_set(:@direction, up ? 2 : 8)\n'
+      '  e.instance_variable_set(:@pattern, 0)\n  e.through = true\n  e.opacity = 0\nend' % (REFL, POOL[1], POOL[1] + 1, POOL[1] - 1)),
+    MV(REFL, [{'opacity': 40}, 'wait 4', {'opacity': 80}, 'wait 4', {'opacity': 120}, 'wait 4', {'opacity': 150}]),
+    {'wait': 40},
+    # (You turn your head.) (Your reflection turns its head.) (Half a second later.)
+    MV('player', ['turn_left'], wait=False),
+    MV(REFL, ['wait 15', 'turn_left']),
+    # (You stay very still. So does it. Then the wind moves the water, and it's just a puddle again.)
+    {'wait': 70},
+    S('pbSEPlay("Anim/Wind1", 40, 80)\npbSEPlay("Anim/Water1", 30, 70)'),
+    MV(REFL, [{'opacity': 100}, 'wait 3', {'opacity': 140}, 'wait 3', {'opacity': 60}, 'wait 3', {'opacity': 90}, 'wait 3',
+              {'opacity': 20}, 'wait 3', {'opacity': 0}]),
+    {'wait': 30},
+    {'var': [STEP, 10]}, {'var': ['STORY_CHAPTER', 13]},
+    quest("North on the Glass Road to Lucent and the Athenaeum. Gym 12. Rowan's tribunal is there."),
+    S('pfm_fade_in(40)')]
+
+
+def events_740():
+    return [at(ev('Half a Second', page([]),
+                  page([IF(NEAR_POOL, [{'selfswitch': ['A', True]}]), {'wait': 3}], cond=V(9), trigger='parallel'),
+                  page(HALF, cond=dict(V(9), self='A'), trigger='autorun'),
+                  page([], cond=V(10))), 0, 0),
+            at(ev(REFL, page([], through=True)), POOL[0], POOL[1])]
+PUDDLE_740 = [page(["Rainwater has pooled between the brass rail plates."])]
+
+
 # ============================================================================================ edits of Gemini's events
 def first_page(name, commands):
     """Gemini's event keeps its graphic, conditions and later pages; its FIRST page gets these commands"""
@@ -840,6 +990,17 @@ def main():
         print('map 745: %d events' % SL.patch(FILES[745], 745, events_745(), None, TAG))
         print('map 745: debris (%d)' % SL.set_pages(FILES[745], 745, 'Splitter Casing Debris', DEBRIS_PAGES, TAG))
         edit(745, [first_page('Zekrom Core Housing', CORE)]); print('map 745: the core housing')
+    # the mail-ship (0 -> 1) on the Tetherline's arrival; the Cloudstair's porter and searchlight in the script's words
+    edit(730, [mate_730]); print('map 730: the boarding no longer tells the mail-ship in a box')
+    print('map 732: %d events' % SL.patch(FILES[732], 732, events_732(), None, TAG))
+    edit(732, [loader_732]); print('map 732: the loader')
+    edit(724, [porter_724]); print('map 724: the porter')
+    edit(323, [porter_323]); print('map 323: the off-duty porter')
+    print('map 726: %d events' % SL.patch(FILES[726], 726, events_726(), None, TAG))
+    edit(726, [beams_726]); print('map 726: the searchlight sweeps')
+    # "Half a Second" (9 -> 10) at the causeway's first puddle
+    print('map 740: %d events' % SL.patch(FILES[740], 740, events_740(), None, TAG))
+    print('map 740: the rain-pool (%d)' % SL.set_pages(FILES[740], 740, 'Lagging-Reflection Rain-Puddle', PUDDLE_740, TAG))
     for mid, mapping in STAGE.items():
         print('map %d: stage directions %s' % (mid, sorted(SL.replace_lines(FILES[mid], mid, mapping, TAG).values())))
 

@@ -63,10 +63,9 @@ events:
         \ for The Tetherline (732)?\"))\n  if !$game_switches[867]\n    $game_switches[867] = true\n    $game_variables[132] = 10 if $game_variables[132] < 10\n \
         \   $game_variables[102] = 12 if $game_variables[102] < 12\n    pbSEPlay(\"Door exit\", 85, 100) rescue nil\n    pbMessage(_INTL(\"The mail-ship slips its\
         \ iron mooring. Anchorhold falls away, and the Mast Glacier spreads out below like a white sheet with folds in it.\"))\n    pbMessage(_INTL(\"East, Isenmar's\
-        \ host marches along its frozen road toward Skaldfast. South, over Ossaria's dunes and Elowen's forest, rises the white ring of the Crownwall.\"))\n    pbMessage(_INTL(\"\
-        Captain's Mate: Directorate's searching the upper docks — Captain Gale says we moor low on the Tetherline, and you climb the Cloudstair!\"))\n  end\n  pbFadeOutIn\
-        \ do\n    $game_temp.player_new_map_id = 732\n    $game_temp.player_new_x = 8\n    $game_temp.player_new_y = 34\n    $game_temp.player_new_direction = 6\n\
-        \    $scene.transfer_player\n  end\nend"}
+        \ host marches along its frozen road toward Skaldfast. South, over Ossaria's dunes and Elowen's forest, rises the white ring of the Crownwall.\"))\n  end\n\
+        \  pbFadeOutIn do\n    $game_temp.player_new_map_id = 732\n    $game_temp.player_new_x = 8\n    $game_temp.player_new_y = 34\n    $game_temp.player_new_direction\
+        \ = 6\n    $scene.transfer_player\n  end\nend"}
 - type: sign
   name: LARCH SPEAKS TONIGHT Banner
   at: [26, 13]

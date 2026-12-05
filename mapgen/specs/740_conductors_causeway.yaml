@@ -95,11 +95,10 @@ events:
   name: Lagging-Reflection Rain-Puddle
   at: [36, 38]
   pages:
-  - trigger: action
-    commands:
-    - {script: "pbMessage(_INTL(\"Rainwater has pooled cleanly between the brass rail plates. You glance down at your reflection.\"))\npbWait(10)\npbMessage(_INTL(\"\
-        You step back — and half a second later, your reflection steps back too.\"))\nif !$game_switches[870]\n  pbMessage(_INTL(\"The glass road north toward Antumbra\
-        \ is already leaking through the rain...\"))\n  $game_switches[870] = true\nend"}
+  - commands: [Rainwater has pooled between the brass rail plates.]
+    trigger: action
+    move: fixed
+    story: ch12
 - type: event
   name: Grounded Conductor Quiet Sanctuary
   at: [51, 68]
@@ -216,4 +215,102 @@ events:
   at: [28, 6]
   item: ZAPPLATE
   hidden: true
+- type: event
+  name: Half a Second
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: $game_variables[@@CH12_STEP] == 9 && ($game_player.y <= 33 || ($game_player.y <= 40 && $game_player.x >= 29 && $game_player.x <= 41))
+      then:
+      - selfswitch: [A, true]
+    - {wait: 3}
+    trigger: parallel
+    move: fixed
+    cond:
+      var: [CH12_STEP, 9]
+  - commands:
+    - {script: 'pfm_tone(-26, -20, -6, 50, 30)'}
+    - raw:
+      - 203
+      - [8, 7, 3]
+    - {script: '3.times { |i| pbSEPlay("PC open", 30, 40 + i * 3); pbWait(0.5) }'}
+    - {script: '5.times { |i| pbSEPlay("Anim/Water1", 25 + i * 4, 135 - i * 9); pbWait(0.3) }'}
+    - {script: pfm_pan_home(24)}
+    - {script: 'up = $game_player.y >= 36
+
+        pfm_walk_to(:player, 35, up ? 38 : 34)
+
+        up ? $game_player.turn_up : $game_player.turn_down'}
+    - {script: "e = pfm_event(\"Reflection (causeway)\")\nif e\n  up = $game_player.y >= 36\n  e.moveto($game_player.x, up ? 37 : 35)\n  e.character_name = $game_player.character_name\n\
+        \  e.instance_variable_set(:@direction, up ? 2 : 8)\n  e.instance_variable_set(:@pattern, 0)\n  e.through = true\n  e.opacity = 0\nend"}
+    - move:
+        who: Reflection (causeway)
+        route:
+        - {opacity: 40}
+        - wait 4
+        - {opacity: 80}
+        - wait 4
+        - {opacity: 120}
+        - wait 4
+        - {opacity: 150}
+        wait: true
+    - {wait: 40}
+    - move:
+        who: player
+        route: [turn_left]
+        wait: false
+    - move:
+        who: Reflection (causeway)
+        route: [wait 15, turn_left]
+        wait: true
+    - {wait: 70}
+    - {script: 'pbSEPlay("Anim/Wind1", 40, 80)
+
+        pbSEPlay("Anim/Water1", 30, 70)'}
+    - move:
+        who: Reflection (causeway)
+        route:
+        - {opacity: 100}
+        - wait 3
+        - {opacity: 140}
+        - wait 3
+        - {opacity: 60}
+        - wait 3
+        - {opacity: 90}
+        - wait 3
+        - {opacity: 20}
+        - wait 3
+        - {opacity: 0}
+        wait: true
+    - {wait: 30}
+    - var: [CH12_STEP, 10]
+    - var: [STORY_CHAPTER, 13]
+    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"North on the Glass Road to Lucent and the Athenaeum. Gym 12. Rowan's tribunal is there.\")\n\
+        \  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"North on the Glass Road to Lucent and the Athenaeum. Gym 12. Rowan's tribunal is there.\"\n  pbMessage(\"\
+        \\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — North on the Glass Road to Lucent and the Athenaeum. Gym 12. Rowan's tribunal is there.\"\
+        ))\nend"}
+    - {script: pfm_fade_in(40)}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH12_STEP, 9]
+      self: A
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH12_STEP, 10]
+  at: [0, 0]
+  story: ch12
+- type: event
+  name: Reflection (causeway)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [35, 36]
+  story: ch12
 raw: data/raw/740.npy
