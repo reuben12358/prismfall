@@ -300,6 +300,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch13story")
     end
 
 
+    def c13_ev(name); return $game_map.events.values.find { |e| e.name == name }; end
+
     def c13_names
       File.foreach("Data/system_prismfall.txt") do |l|
         next if l.start_with?("#")
