@@ -2248,6 +2248,34 @@ events:
     cond:
       var: [CH12_STEP, 6]
     story: ch12
+  - commands:
+    - if: pbConfirmMessage(_INTL("A quiet cushioned alcove beside the lounge. Take a short breather here?")) == true
+      then:
+      - {script: Prismfall.checkpoint}
+      - {script: pfm_fade_out(24)}
+      - {script: $player.heal_party if $player}
+      - {script: pfm_il3_mark}
+      - {wait: 30}
+      - if: pf_interlude_start(3) == true
+        then:
+        - {script: 'pfm_card(:PF_IL3_CARD, "The same night. Lumen.")'}
+        - transfer: {map: 983, x: 10, y: 12, dir: up}
+        else:
+        - var: [CH12_STEP, 9]
+        - {script: pfm_fade_in(30)}
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH12_STEP, 8]
+    story: ch12
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
+        \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH12_STEP, 9]
+    story: ch12
 - type: event
   name: Guest Rest Bench East
   at: [4, 11]
@@ -2333,6 +2361,34 @@ events:
     move: fixed
     cond:
       var: [CH12_STEP, 6]
+    story: ch12
+  - commands:
+    - if: pbConfirmMessage(_INTL("A quiet cushioned alcove beside the lounge. Take a short breather here?")) == true
+      then:
+      - {script: Prismfall.checkpoint}
+      - {script: pfm_fade_out(24)}
+      - {script: $player.heal_party if $player}
+      - {script: pfm_il3_mark}
+      - {wait: 30}
+      - if: pf_interlude_start(3) == true
+        then:
+        - {script: 'pfm_card(:PF_IL3_CARD, "The same night. Lumen.")'}
+        - transfer: {map: 983, x: 10, y: 12, dir: up}
+        else:
+        - var: [CH12_STEP, 9]
+        - {script: pfm_fade_in(30)}
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH12_STEP, 8]
+    story: ch12
+  - commands:
+    - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
+        \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH12_STEP, 9]
     story: ch12
 - type: event
   name: Grounded Porter

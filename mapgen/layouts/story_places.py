@@ -78,7 +78,7 @@ def build_983():
     # the room: books on the west wall, the arena model under glass, a sofa, the photograph, a clock, a globe
     for bx in (3, 5):
         put_stamp(m, 'mn_books2', bx, 3, top_rows=1, solid=True)
-    put_stamp(m, 'mn_plinth', 16, 8, top_rows=1, solid=True)      # the arena model under glass (16, 9)
+    put_stamp(m, 'mn_plinth', 16, 8, top_rows=0, solid=True)      # the arena model under glass (16, 9)
     put_stamp(m, 'mn_globe', 17, 3, top_rows=1, solid=True)
     put_stamp(m, 'mn_sofa', 3, 9, top_rows=0, solid=True)
     put_stamp(m, 'mn_fern', 13, 3, top_rows=1, solid=True)

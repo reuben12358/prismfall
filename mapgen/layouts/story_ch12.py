@@ -34,7 +34,8 @@ V133 CH12_STEP (design/FLAGS.md) on the built maps:
                              V114 KESTREL_STAGE 2, Odessa back from the storm; out to 325
   322 Mart Clerk             V133 >= 7, once: "Status" (the terminal turned round, SUSPENDED, "Cash.")
   321 "Dawn news"            V133 >= 7, once: the Center's screens in Meridian blue (WANTED FOR QUESTIONING)
-  -        8 -> 9 Interlude III (Voss's office: no map yet) and 9 -> 10 "Half a Second" on Gemini's 740: NOT STAGED
+  321 rest benches       8 -> 9: INTERLUDE III as Kestrel in Voss's office (983, Claude's story_places.py; the scene is
+                             layouts/story_interlude3.py); 9 -> 10 "Half a Second" on Gemini's 740
 "No side content between V133 5 and 8": the sky-river guides' HM05 (323) and the archive's carousel / coffer (332)
 wait for V133 >= 8. Gemini's beats that spoiled later ones are re-staged: 332's Quarantine pigeonhole read Morwen's
 letter aloud before K5 (now: the bundle, Kit's warning, empty after K5); 326's placard and Kit told the drill before it
@@ -171,12 +172,14 @@ MIDNIGHT = [   # the rest bench at V133 5: "Midnight" (night; story/31 "Map 321 
 
 
 def rest_pages(spec):
-    """Gemini's two rest benches: its rest, and "Midnight" at V133 5"""
+    """Gemini's two rest benches: its rest, "Midnight" at V133 5, and Interlude III at V133 8"""
     out = {}
     for name in ('Guest Rest Bench', 'Guest Rest Bench East'):
         e = next(e for e in spec['events'] if e.get('name') == name)
         rest = copy.deepcopy(e['pages'][0]['commands'])
-        out[name] = [page(rest), page(MIDNIGHT, cond=V(5)), page(rest, cond=V(6))]
+        import story_interlude3                      # Interlude III: the bench at V133 8 -> Voss's office (983)
+        out[name] = [page(rest), page(MIDNIGHT, cond=V(5)), page(rest, cond=V(6)),
+                     page(story_interlude3.BENCH, cond=V(8)), page(rest, cond=V(9))]
     return out
 
 
