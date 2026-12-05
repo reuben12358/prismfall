@@ -1012,13 +1012,13 @@ SPEECH1 = once('ch11_speech1', [IF(NOT_EST, [
     N('Juno', "Do you think \"drawn\" sounds rude? It sounds rude."),
     N('Juno', "\"—tapped\"? \"Milked\"?"),
     lead_cry(), {'wait': 30},                                                  # your Pokémon sits down
-    P('JUNO', 'sad', "That's what the Thane will do as well, isn't it.", '', 'Juno')])])
+    P('JUNO', 'sad', "That's what the Thane will do as well, isn't it.", '', 'Juno')])]) + [{'selfswitch': ['A', True]}]
 FIRST_SNOW = once('ch11_first_snow', [IF(NOT_EST, [
     S('pfm_tone(-10, -6, 10, 20, 40)'), {'wait': 30},
     P('JUNO', 'happy', "Oh. Oh, it's— I've never— Verdance doesn't—", '', 'Juno'),
     N('Juno', "It's COLD. Why didn't anyone tell me it was this cold?"),
     N('Juno', "You told me. You told me twice. I know."),
-    S('pfm_tone(0, 0, 0, 0, 40)')])])
+    S('pfm_tone(0, 0, 0, 0, 40)')])]) + [{'selfswitch': ['A', True]}]
 
 # --- 705 Frostfang Pass: "Those Aren't Caravans" -> :war_warning (V132 0 -> 1)
 BRYN705, RIDER705, FLYGON705 = 'Pass-Warden Bryn (War Warning Ch11)', 'Ashkaar Rider', 'Flygon (rider)'

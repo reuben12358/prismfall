@@ -267,6 +267,7 @@ events:
         - {script: 'Pokemon.play_cry($player.party[0].species) rescue nil'}
         - {wait: 30}
         - '\pf[JUNO,sad,,Juno]Juno: That''s what the Thane will do as well, isn''t it.'
+    - selfswitch: [A, true]
     trigger: autorun
     move: fixed
     cond:

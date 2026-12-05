@@ -326,6 +326,7 @@ events:
         - 'Juno: It''s COLD. Why didn''t anyone tell me it was this cold?'
         - 'Juno: You told me. You told me twice. I know.'
         - {script: 'pfm_tone(0, 0, 0, 0, 40)'}
+    - selfswitch: [A, true]
     trigger: autorun
     move: fixed
     cond:
