@@ -197,9 +197,12 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rimeholt11")
         from = $game_map.map_id
         ws = c11_warps_to(m)
         c11_fail("#{label || 'travel'}: no exit from #{from} to #{m}") if ws.empty?
+        walk_in = ws.reject { |e| e.trigger == 0 }                # a door you walk into, not a secret you press on
+        how = walk_in.empty? ? :use : :touch
+        ws = walk_in if !walk_in.empty?
         Ch11Cap.travel = true
         Ch11Cap.visited = []
-        ok, f = c11_go(ws.map { |e| [e.x, e.y] }, :touch, 40000)
+        ok, f = c11_go(ws.map { |e| [e.x, e.y] }, how, 40000)
         Ch11Cap.travel = false
         c11_run(900, 5) { Ch11Cap.visited.include?(m) && !$game_temp.player_transferring }
         log("RESULT walk #{from} -> #{m}: ok=#{ok} #{c11_state} via=#{Ch11Cap.visited.inspect} battles=#{Ch11Cap.battles.length} frames=#{f}")

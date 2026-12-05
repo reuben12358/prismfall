@@ -210,9 +210,12 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
         from = $game_map.map_id
         ws = c10_warps_to(m)
         c10_fail("#{label || 'travel'}: no exit from #{from} to #{m}") if ws.empty?
+        walk_in = ws.reject { |e| e.trigger == 0 }                # a door you walk into, not a secret you press on
+        how = walk_in.empty? ? :use : :touch
+        ws = walk_in if !walk_in.empty?
         Ch10Cap.travel = true
         Ch10Cap.visited = []
-        ok, f = c10_go(ws.map { |e| [e.x, e.y] }, :touch, 40000)
+        ok, f = c10_go(ws.map { |e| [e.x, e.y] }, how, 40000)
         Ch10Cap.travel = false
         c10_run(900, 5) { Ch10Cap.visited.include?(m) && !$game_temp.player_transferring }
         log("RESULT walk #{from} -> #{m}: ok=#{ok} #{c10_state} via=#{Ch10Cap.visited.inspect} battles=#{Ch10Cap.battles.length} frames=#{f}")
