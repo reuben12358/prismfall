@@ -5,8 +5,12 @@
 the tiles, headers and every other event stay as Gemini built them.
 
 V133 CH12_STEP (design/FLAGS.md) on the built maps:
-  0 -> 1   the mail-ship: NOT STAGED (no deck map; Gemini's 730 loader flies to 732 and sets nothing). TODO_QUOTA.
-  -        732 the Tetherline, 724-726 the Cloudstair: Gemini's (batch 6G+); 726's gate lands on 320 (19, 46)
+  732 "The mail-ship"        0 -> 1: on the mail-ship's arrival from 730 (Ch11's close boards it): Chapter 12's card, the
+                             deck plate (pfm_deck, ruby/028_Skyreach.rb), the Captain's Mate, the Wyrm along the
+                             lightning, the mooring horn; the loader hands your bag down
+  -        724-726 the Cloudstair (Gemini's): the porter's line, 726's searchlight sweeps; the gate lands on 320 (19, 46)
+  740 "Half a Second"        9 -> 10, V102 13: at the plaza's rain-pool on the way north (a zone: y <= 33, or near the
+                             pool); the reflection turns its head 15 frames late
   320 "Arrival (Skyreach)"   1 -> 2: Chapter 12's card (once a save), the pan up the needle, dusk, the searchlights,
                              nine strokes, the curfew screens, two officers with Lattice-glass wrist-bands; quest line
   320 "Gym door slate"       V133 < 4: the Gale Post's hangar door is shut (Guest of the Post and the drill first)

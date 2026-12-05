@@ -5,8 +5,10 @@ A STORY LAYER (storylayer.py): it upserts its events by name into those specs an
 Gemini's events; the tiles, headers and every other event stay as Gemini built them.
 
 V134 CH13_STEP (design/FLAGS.md) on the built maps:
-  0 -> 3   (756 Kingsmead "The Scar", 742 Mirror Mere "Behind, Welcome", 743 the Threshold "Don't Look Back" + S134:
-           NOT BUILT; the capture sets them by hand)
+  751 the Circular (Juno's post, Kaito's reply; from V102 13)
+  756 "The Scar"          0 -> 1: the Paddock Keeper at Kingsmead's old paddock (a zone: every way west crosses x 41)
+  742 "Behind, Welcome"   1 -> 2: Dask on the landing under the arch (a zone: y <= 13); he walks out onto the water
+  743 "Don't Look Back"   2 -> 3, S134: two-thirds across (a zone: row 22); Look back -> GO_LOOKING_BACK
   344 Provost Ilsa Marr   <= 3 -> 4: "Thinking Loudly" (the script's three thoughts; the gym opens)
   354 Warden Ilsa Marr    4 -> 5: Prismfall.gym_battle(pfm_gym(:LEADER_ILSA), double: false), Hush's line through
                           EBDX's lastOpp, the CANDOUR BADGE, TM29. Gated at CH13_STEP >= 4 (the 340 door is too)
