@@ -1,7 +1,7 @@
 #===============================================================================
 # Ch7 "The Quiet Ward" in the real engine, dev tool (mapgen/layouts/story_ch7.py on Gemini's 220 / 223 / 230-233).
 # Walks CH7_STEP (V127) 0 -> 7 as ONE continuous walk from Chapter 6's end: nothing set by hand, no teleport (every map
-# change is a real exit walked onto). It starts from /tmp/prismfall_chain/ch6_end.rxdata (a real save written at the end
+# change is a real exit walked onto). It starts from /home/claude/prismfall_chain/ch6_end.rxdata (a real save written at the end
 # of ch6/010's walk); without it (or CH7_CHAIN=0) it builds that end state itself and says so (a re-test only).
 # 620 east -> 632 -> 621 (the Escort strip, on :ch6_drillsite :hollow) -> 630 -> 634 -> 633: "Down" at the lift-cage
 # (0 -> 1) -> 220 arrival (selfA) -> Sweetrot offer 1 -> the Gym door slate turns you back -> 223 "The Quiet Ward" (-> 2)
@@ -9,7 +9,7 @@
 # the south pier -> 648: Field Notes, Brother Wick (-> 4, S119; the talk-down or HOLLOW_WICK) -> back by the north-west
 # pier -> 223 "Invoice" -> 220 offer 3 (refused: Mother Gutter's barge) -> Gym 6 WALKED (mapgen/puzzles/infirmary.py's
 # route) -> 233 Corvin (-> 5) -> the fast-exit lift and the gym door -> 220: the Ward Night (-> 6) -> the close (-> 7,
-# STORY_CHAPTER 8) -> saves /tmp/prismfall_chain/ch7_end.rxdata for ch8/008.
+# STORY_CHAPTER 8) -> saves /home/claude/prismfall_chain/ch7_end.rxdata for ch8/008.
 # Battles are auto-won; story choices come from CH7_CHOICES (0-based, in order: offer 1, the ledger, offer 2,
 # Invoice, offer 3), default 0,1,0,0,1 (take, reassure, take, "I'm fine.", refuse). Frames only with CH7_SHOTS=1
 # (every 30th, only in the story scenes, not the gym walk; delete frames/ch7_* and captures_keep/ch7_* after).
@@ -187,7 +187,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch7story")
         "map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y} shot=#{@shots.inspect}"
     end
 
-    CHAIN_DIR = "/tmp/prismfall_chain"
+    CHAIN_DIR = "/home/claude/prismfall_chain"
 
     # the end of one chapter's walk, saved as a real save file, is where the next chapter's walk starts
     def c7_chain_save(name)

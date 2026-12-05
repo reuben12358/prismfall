@@ -1,6 +1,6 @@
 #===============================================================================
 # Ch6 "What the Sand Keeps" in the real engine, dev tool (mapgen/layouts/story_ch6.py on Gemini's maps).
-#   ONE continuous walk from Chapter 5's end: /tmp/act1/saves/ch6.rxdata (a real save from the Ch0-5 walk) if it
+#   ONE continuous walk from Chapter 5's end: ch5_end.rxdata (the Ch0-5 walk's real save, from New Game) if it
 #   exists, else that end state built on 182 (END OF ACT I) and logged as a re-test. No step or flag set by hand, no
 #   teleport: c6_go walks map to map through the live exits (exit events walked onto, connected edges walked off).
 #   182 -> 180 -> the east edge (181, which is 608 from the Shatter on): the Act II opener (autorun) -> Dex's glass ->
@@ -9,7 +9,7 @@
 #   204: The Deep-works, :ch6_drillsite (-> 4) -> 200: the Dig's door -> Gym 5 WALKED (puzzles/dig.py) -> 213 Sahar
 #   (badge, TM83, -> 5) -> 210 the excavators (HM04) -> 200 -> 208 -> 620: The Door in the Skull (-> 6) -> 624: the
 #   murals, the rubbing (-> 7) -> 620: Lecture, Archaeological + K3 (-> 8) -> Juno's letter (-> 9, STORY_CHAPTER 7)
-#   -> saves /tmp/prismfall_chain/ch6_end.rxdata for ch7/010.
+#   -> saves /home/claude/prismfall_chain/ch6_end.rxdata for ch7/010.
 # Battles are auto-won; choices from CH6_CHOICES (0-based, in order: Juno, the drill site, Sahar's joke, Kestrel),
 # default 0,2,1,0 (:sanctuary, :encourage). Gym prompts take the per-step picks. No frames unless CH6_SHOTS=1 (every
 # 30th, ~1.8 GB to the rubbing; CH6_SHOTS_FROM=k3 starts at the Ossuary's door; delete frames/ch6_* and captures_keep/ch6_* after). RESULT lines in demo.log; a failed stage stops (FAIL).
@@ -183,8 +183,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch6story")
       log("names: #{e.message}")
     end
 
-    CHAIN_DIR = "/tmp/prismfall_chain"
-    ACT1_CH6 = "/tmp/act1/saves/ch6.rxdata"            # Chapter 5's end, saved by the Ch0-5 walk (ch0_5/010) if present
+    CHAIN_DIR = "/home/claude/prismfall_chain"
+    ACT1_CH6 = "/home/claude/prismfall_chain/ch5_end.rxdata"   # Chapter 5's end, saved by the Ch0-5 walk from New Game
 
     def c6_chain_save(name)
       Dir.mkdir(CHAIN_DIR) if !Dir.exist?(CHAIN_DIR)

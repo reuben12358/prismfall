@@ -1,6 +1,6 @@
 #===============================================================================
 # Ch8 story beats on 244 / 249 / 255 in the real engine, dev tool (mapgen/layouts/story_ch8.py + cindervault.py).
-#   ONE continuous walk from Chapter 7's end (/tmp/prismfall_chain/ch7_end.rxdata, a real save written by ch7/010's
+#   ONE continuous walk from Chapter 7's end (/home/claude/prismfall_chain/ch7_end.rxdata, a real save written by ch7/010's
 #   walk; without it, or with CH8_CHAIN=0, it builds that end state and says so: a re-test only). No step or flag is set
 #   by hand and nothing is teleported: every map change is a real exit walked onto, or a scene's own transfer.
 #   220 east -> 640: Larch on the first platform (0 -> 1) -> 641: the lake, she takes the barge -> 650: the Hollow
@@ -11,7 +11,7 @@
 #   253 Brann (LOCKED fight, auto-won) -> the Quench Badge, 5, out into the square -> 240: the Five Bells (-> 6) -> 249:
 #   the evacuation -> down the tap stair to 255: the Caldera Crisis (6, S120, V110) -> 244: "Whose Is It" (-> 7) ->
 #   "Chestnuts" (-> 8) -> out through 249 to 240: "The Herald" (-> 9, S121, V122 1) -> down to 243: leaving (-> 10,
-#   STORY_CHAPTER 9) -> saves /tmp/prismfall_chain/ch8_end.rxdata.
+#   STORY_CHAPTER 9) -> saves /home/claude/prismfall_chain/ch8_end.rxdata.
 # Battles are auto-won; choices come from CH8_CHOICES (0-based, in order: the hug, Sigrun, detonator, caldera branch,
 # Light Stone, Larch at the door), default 1,0,1,0,1,2. No frames unless CH8_SHOTS=1 (every CH8_EVERY-th frame, default
 # 30, never less; delete frames/ch8_* and captures_keep/ch8_* after). RESULT lines in demo.log; a stage that fails stops the run (FAIL).
@@ -178,7 +178,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch8story")
       log("names: #{e.message}")
     end
 
-    CHAIN_DIR = "/tmp/prismfall_chain"
+    CHAIN_DIR = "/home/claude/prismfall_chain"
 
     def c8_state
       "CH8_STEP=#{$game_variables[129]} STORY_CHAPTER=#{$game_variables[102]} map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y}"
