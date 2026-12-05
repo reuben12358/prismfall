@@ -474,15 +474,21 @@ batch6c_zenith_spire.py); proof `mapgen/puzzles/galepost.py`; engine plan `tools
     Zainab, OS_TUNNEL_RELAY (Pip's board on 363 is a preview), OS_CARTERS_DEAD; Zainab's new sheet (`ZAINAB.png`)
     can replace `NPC 23` in the layer (363 column, 930).
 
-## Status: Act I one-walk agent (Ch0-Ch5, Claude, 2026-12-04) — in progress
-- Plan: tools/harness/visual/ch0_5/010_Act1Walk.rb (New Game -> STORY_CHAPTER 6, real exits only, no hand-set steps;
-  battles auto-won). Saves per stretch in /tmp/act1/saves (ACT1_FROM=ch1b|ch2|ch3|ch3b|ch4|ch4b|ch5|ch5b|ch5c re-tests).
-- Walked so far: Ch0 (109) -> Ch1 (100/103/520/521/522/523, STORY_CHAPTER 2) -> Saltmere J1. Static inventory: every
-  step value of V101/V102/V124/V125 and S101-S115 has a setter on a built map (no unset value).
-- Holes fixed so far: (1) Ch2 close on 140 was a stand-on-only action event (Kestrel + the herald now autorun in order,
-  story_act1_walk.py); (2) Gym 2 had no way down from Tamsin's ledge (safety-net edge, gen_loomhouse.py); (3) 14 cameo
-  charsets were WebP named .png and crashed the engine on 525 (re-saved as PNG). Walked to: Cocoonfall approach (Ch3).
-- Next: Ch3 Matriarch -> Ch4 -> the 160 -> 580 seam -> Ch5 -> Interlude I; GIF docs/cutscene_previews/ch05_key_events.gif.
+## Status: Act I one-walk agent (Ch0-Ch5, Claude, 2026-12-04) — DONE
+- [x] ONE continuous real-engine walk, New Game -> STORY_CHAPTER 6 (3033 s game time): tools/harness/visual/ch0_5/010_Act1Walk.rb.
+  Zero hand-set variables/switches, zero teleports (93 map changes, all through live exits / connected edges); battles
+  AUTO-WON by the harness (45), choices by label rules (41). 44 step/flag changes logged, each by an event on its map
+  (log: /home/claude/prismfall_chain/act1_final_demo.log). The 160 -> 580 seam is walked: 160 (58,35) -> 580 (1,44).
+- [x] Chain save: /home/claude/prismfall_chain/ch5_end.rxdata (Ch6's walk can start from it). Re-test saves per stretch in
+  /home/claude/prismfall_chain/act1_saves (ACT1_FROM=ch1b|ch2|ch2b|ch3|ch3b|ch4|ch4b|ch5|ch5a|ch5b|ch5c|ch5d).
+- [x] docs/cutscene_previews/ch05_key_events.gif (2.5 MB, Lowlight / Gym 4 / Gala / testimony / Lamplight).
+- Holes fixed: (1) 140 Ch2 close was a stand-on-only action event (Kestrel + herald now autorun in script order;
+  mapgen/layouts/story_act1_walk.py); (2) Gym 2: no way down from Tamsin's ledge (safety-net edge, gen_loomhouse.py);
+  (3) 14 cameo charsets were WebP named .png -> engine crash on 525 (re-saved as PNG); (4) Gym 3: the Race is one-way,
+  so the Warden's Pool (174) had no way out (Marisol brings you up to the quay; story_ch4.py); (5) 582 West Gate: the
+  guard stood on the only tile to the scanner (moved to the plate; story_act1_walk.py).
+- Left: the Shatter (952) and Larch-at-3am scenes run their own render loop, so the walk's frames miss them (the GIF
+  has no Shatter part); Brinecut Mine 1F (544) has no way north on foot from its back door (the road uses 552).
 
 ## Status: Chapters 6-8, nothing faked (Claude, Ch6-8 agent, 2026-12-04)
 - [x] Story layers: Ch6 602 / 603 (the script's signs, cairns, pilgrims, inn-keeper, shepherd, dew-pond girl, Wold
