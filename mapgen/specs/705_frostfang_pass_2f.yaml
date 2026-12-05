@@ -339,4 +339,36 @@ events:
     through: true
   at: [30, 11]
   story: ch11
+- type: event
+  name: Bryn counts the column
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {wait: 20}
+    - {script: 'pfm_face("Pass-Warden Bryn (War Warning Ch11)", :player)'}
+    - 'Bryn: Four hundred and twelve so far.'
+    - 'Bryn: I counted the fires on the sands, and now I''m counting these.'
+    - 'Bryn: I''d like to count something nice next.'
+    - selfswitch: [A, true]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH11_STEP, 8]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 9]
+    through: true
+  at: [2, 1]
+  story: ch11
 raw: data/raw/705.npy

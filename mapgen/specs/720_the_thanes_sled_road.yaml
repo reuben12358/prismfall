@@ -96,11 +96,14 @@ events:
   name: Young War-Sled Harpooner
   at: [48, 39]
   pages:
-  - graphic: {sprite: trainer_ISENMAR_SOLDIER_M, dir: up}
+  - commands:
+    - 'Harpooner: My nan''s house went under in the Thaw. So I''m going to fight Ashkaar.'
+    - {wait: 40}
+    - 'Harpooner: That doesn''t really follow, does it. Everyone''s going, though.'
     trigger: action
     move: fixed
-    commands: ['Harpooner (eating black bread on a resting sled): My nan''s house went under in the Thaw. So I''m going to fight Ashkaar.', 'Harpooner: ...That doesn''t
-        really follow, does it. Everyone''s going, though.']
+    graphic: {sprite: trainer_ISENMAR_SOLDIER_M, dir: down}
+    story: ch11
 - type: event
   name: War-Sled Convoy Lead
   at: [50, 39]

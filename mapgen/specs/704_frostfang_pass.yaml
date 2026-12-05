@@ -141,4 +141,269 @@ events:
   at: [27, 11]
   post: false
   text: ↑ FROSTFANG PASS 2F — High Watch-Cairn & North Descent toward The Whalebone Road.
+- type: event
+  name: Juno (the fork)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 9]
+    through: true
+  at: [32, 58]
+  story: ch11
+- type: event
+  name: The fork 30
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm?(:ch11_fork)'
+      then:
+      - {script: 'pfm_set(:ch11_fork)'}
+      - if: '!(pf_flag(:JUNO_ESTRANGED))'
+        then:
+        - move:
+            who: Juno (the fork)
+            route:
+            - graphic: [JUNO, 0, 8, 0]
+            - {opacity: 255}
+            wait: true
+        - {script: 'pfm_face("Juno (the fork)", :player)'}
+        - {script: 'pfm_face(:player, "Juno (the fork)")'}
+        - '\pf[JUNO,neutral,,Juno (the fork)]Juno: This is me.'
+        - {script: 'pfm_walk_to("Juno (the fork)", $game_player.x, $game_player.y)'}
+        - {wait: 30}
+        - 'Juno: Don''t do anything brave without me. I mean it this time.'
+        - move:
+            who: Juno (the fork)
+            route:
+            - through_on
+            - left
+            - left
+            - down
+            - {opacity: 0}
+            wait: true
+      - {script: pfm_fade_out(30)}
+      - {wait: 30}
+      - {script: pfm_fade_in(30)}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH11_STEP, 8]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 9]
+    through: true
+  at: [30, 61]
+  story: ch11
+- type: event
+  name: The fork 31
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm?(:ch11_fork)'
+      then:
+      - {script: 'pfm_set(:ch11_fork)'}
+      - if: '!(pf_flag(:JUNO_ESTRANGED))'
+        then:
+        - move:
+            who: Juno (the fork)
+            route:
+            - graphic: [JUNO, 0, 8, 0]
+            - {opacity: 255}
+            wait: true
+        - {script: 'pfm_face("Juno (the fork)", :player)'}
+        - {script: 'pfm_face(:player, "Juno (the fork)")'}
+        - '\pf[JUNO,neutral,,Juno (the fork)]Juno: This is me.'
+        - {script: 'pfm_walk_to("Juno (the fork)", $game_player.x, $game_player.y)'}
+        - {wait: 30}
+        - 'Juno: Don''t do anything brave without me. I mean it this time.'
+        - move:
+            who: Juno (the fork)
+            route:
+            - through_on
+            - left
+            - left
+            - down
+            - {opacity: 0}
+            wait: true
+      - {script: pfm_fade_out(30)}
+      - {wait: 30}
+      - {script: pfm_fade_in(30)}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH11_STEP, 8]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 9]
+    through: true
+  at: [31, 61]
+  story: ch11
+- type: event
+  name: The fork 32
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm?(:ch11_fork)'
+      then:
+      - {script: 'pfm_set(:ch11_fork)'}
+      - if: '!(pf_flag(:JUNO_ESTRANGED))'
+        then:
+        - move:
+            who: Juno (the fork)
+            route:
+            - graphic: [JUNO, 0, 8, 0]
+            - {opacity: 255}
+            wait: true
+        - {script: 'pfm_face("Juno (the fork)", :player)'}
+        - {script: 'pfm_face(:player, "Juno (the fork)")'}
+        - '\pf[JUNO,neutral,,Juno (the fork)]Juno: This is me.'
+        - {script: 'pfm_walk_to("Juno (the fork)", $game_player.x, $game_player.y)'}
+        - {wait: 30}
+        - 'Juno: Don''t do anything brave without me. I mean it this time.'
+        - move:
+            who: Juno (the fork)
+            route:
+            - through_on
+            - left
+            - left
+            - down
+            - {opacity: 0}
+            wait: true
+      - {script: pfm_fade_out(30)}
+      - {wait: 30}
+      - {script: pfm_fade_in(30)}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH11_STEP, 8]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 9]
+    through: true
+  at: [32, 61]
+  story: ch11
+- type: event
+  name: The fork 33
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm?(:ch11_fork)'
+      then:
+      - {script: 'pfm_set(:ch11_fork)'}
+      - if: '!(pf_flag(:JUNO_ESTRANGED))'
+        then:
+        - move:
+            who: Juno (the fork)
+            route:
+            - graphic: [JUNO, 0, 8, 0]
+            - {opacity: 255}
+            wait: true
+        - {script: 'pfm_face("Juno (the fork)", :player)'}
+        - {script: 'pfm_face(:player, "Juno (the fork)")'}
+        - '\pf[JUNO,neutral,,Juno (the fork)]Juno: This is me.'
+        - {script: 'pfm_walk_to("Juno (the fork)", $game_player.x, $game_player.y)'}
+        - {wait: 30}
+        - 'Juno: Don''t do anything brave without me. I mean it this time.'
+        - move:
+            who: Juno (the fork)
+            route:
+            - through_on
+            - left
+            - left
+            - down
+            - {opacity: 0}
+            wait: true
+      - {script: pfm_fade_out(30)}
+      - {wait: 30}
+      - {script: pfm_fade_in(30)}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH11_STEP, 8]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 9]
+    through: true
+  at: [33, 61]
+  story: ch11
+- type: event
+  name: The fork 34
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: '!pfm?(:ch11_fork)'
+      then:
+      - {script: 'pfm_set(:ch11_fork)'}
+      - if: '!(pf_flag(:JUNO_ESTRANGED))'
+        then:
+        - move:
+            who: Juno (the fork)
+            route:
+            - graphic: [JUNO, 0, 8, 0]
+            - {opacity: 255}
+            wait: true
+        - {script: 'pfm_face("Juno (the fork)", :player)'}
+        - {script: 'pfm_face(:player, "Juno (the fork)")'}
+        - '\pf[JUNO,neutral,,Juno (the fork)]Juno: This is me.'
+        - {script: 'pfm_walk_to("Juno (the fork)", $game_player.x, $game_player.y)'}
+        - {wait: 30}
+        - 'Juno: Don''t do anything brave without me. I mean it this time.'
+        - move:
+            who: Juno (the fork)
+            route:
+            - through_on
+            - left
+            - left
+            - down
+            - {opacity: 0}
+            wait: true
+      - {script: pfm_fade_out(30)}
+      - {wait: 30}
+      - {script: pfm_fade_in(30)}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH11_STEP, 8]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 9]
+    through: true
+  at: [34, 61]
+  story: ch11
 raw: data/raw/704.npy

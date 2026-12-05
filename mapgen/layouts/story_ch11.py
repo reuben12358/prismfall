@@ -1128,9 +1128,166 @@ def sled_road():
     print('maps 712 -> 720: %d harpooners moved' % len(taken))
 
 
+# ============================================================================================ 8 -> 10 (2026-12-05)
+# The column south (705 Bryn's count, 704's fork: Juno parts), the Ebbmouth Strike on 167 (:ch11_strike, 8 -> 9), the
+# Sled-Road's harpooner (720), Anchorhold's close (730: 9 -> 10, STORY_CHAPTER 12, aboard the mail-ship to 732, where
+# story_ch12.py's mail-ship scene takes over). Gemini's loader page on 730 (its own boarding text) is replaced.
+def tsd(): return choice_is11('ch9_teo_sable', 'save_teo')
+def choice_is11(key, val): return 'pf_choice(:%s) == :%s' % (key, val)
+def show11(sheet, d=2): return [{'graphic': [sheet, 0, d, 0]}, {'opacity': 255}]
+def hid(name, x, y, gone=None):
+    return at(ev(name, dict(OFF), *([page([], cond=gone, through=True)] if gone else [])), x, y)
+
+
+BRYN_COUNT = [   # 705, going down this time (V132 8), as you pass the watch-cairn
+    {'wait': 20}, S('pfm_face("%s", :player)' % BRYN705),
+    N('Bryn', "Four hundred and twelve so far."),
+    N('Bryn', "I counted the fires on the sands, and now I'm counting these."),
+    N('Bryn', "I'd like to count something nice next."),
+    {'selfswitch': ['A', True]}]
+JUNO_FORK = 'Juno (the fork)'
+THE_FORK = once('ch11_fork', [   # 704's south end: the column splits
+    IF(NOT_EST, [
+        MV(JUNO_FORK, show11('JUNO', 8)), S('pfm_face("%s", :player)' % JUNO_FORK), S('pfm_face(:player, "%s")' % JUNO_FORK),
+        P('JUNO', 'neutral', "This is me.", '', JUNO_FORK),
+        S('pfm_walk_to("%s", $game_player.x, $game_player.y)' % JUNO_FORK), {'wait': 30},     # she hugs you, quickly, satchel and all
+        N('Juno', "Don't do anything brave without me. I mean it this time."),
+        MV(JUNO_FORK, ['through_on', 'left', 'left', 'down', {'opacity': 0}])]),
+    S('pfm_fade_out(30)'), {'wait': 30}, S('pfm_fade_in(30)')])
+
+# --- 167 the Mill Quay: the Ebbmouth Strike (8 -> 9)
+MARI167, TEO167, FOREMAN167 = 'Marisol (strike)', 'Teo (banner pole)', 'Directorate Foreman'
+BREAKERS = ['Strikebreaker 1', 'Strikebreaker 2']
+GUILD = [('Guild striker %d' % i, s, x, y) for i, (s, x, y) in enumerate(
+    (('NPC 05', 11, 19), ('NPC 14', 13, 19), ('NPC 21', 15, 19), ('NPC 07', 19, 19), ('NPC 09', 21, 19), ('NPC 25', 12, 20),
+     ('NPC 18', 20, 20)), 1)]
+STRIKE = [
+    {'wait': 20}, S('pfm_walk_to(:player, 17, 20)'), MV('player', ['turn_up']),
+    S('pbSEPlay("Crowd cheer", 60, 90)'), {'wait': 20},
+    IF(tsd(), [MV(TEO167, show11('TEO', 2))]),                                  # he came home alive: up the pole, nailing the banner
+    IF(tsd(), [
+        # (Teo is up the pole on a rope, nailing a banner with his left hand; the fingers of his right are glass.)
+        S('pfm_face("%s", :player)' % TEO167), {'anim': [TEO167, 3]},
+        P('TEO', 'happy', "You came! Look at this. Look at all of them.", '', TEO167),
+        N('Teo', "I told her. I told her a thousand people would come out if she asked them properly.")],
+       ['Under the banner, a photograph under glass. Chalked beneath it: TEO REYES. FIXED AT IRONREACH. CARRIED HOME.']),
+    P('MARISOL', 'angry', "This morning the Thane's levy officers took forty of our sleds for his war.", '', MARI167),
+    N('Marisol', "Forty. Off our quay, out of our barns, without a vote."),
+    N('Marisol', "And for a year Meridian's been drinking our river at night and calling it \"within tolerance\"."),
+    N('Marisol', "Well. Rimeholt was within tolerance. Ask them."),
+    MV(MARI167, ['turn_right', {'wait': 20}, 'turn_down']),                       # she points at the refugees
+    N('Marisol', "Ask them how tolerant the lake was."),
+    P('MARISOL', 'neutral', "So here's the motion. We cut the Lattice. Tonight. With our own saws.", '', MARI167),
+    N('Marisol', "And the Guild runs food to Skaldfast for the families on the front: on our sleds, on our say. Not on Eirik's. All in favour."),
+    *[MV(n, ['turn_up'], wait=False) for n, _s, _x, _y in GUILD], S('pbSEPlay("Crowd cheer", 100, 100)'), {'wait': 50},   # a thousand hands
+    # (Dusk. The whole quay goes down to the Lattice intake with saws.)
+    S('pfm_tone(-40, -50, -10, 30, 60)'), {'wait': 60},
+    S('2.times { pbSEPlay("Anim/Slash10", 80, 50); pbWait(0.9) }\npbSEPlay("Anim/Earth4", 100, 50)\npbBGMFade(1.0)'), {'wait': 40},
+    S('pbSEPlay("Anim/Water5", 90, 70) rescue nil\npfm_shake(3, 12, 20)'), {'wait': 40},   # the river turns; the Ebb runs backward, uphill
+    {'var': ['EBB_STATE', 3]}, {'switch': ['CH11_EBB_STRIKE', True]},
+    S('pbSEPlay("Crowd cheer", 100, 110)'), {'wait': 60},
+    # (Lamps on the coast road. A column of grey coats with batons and a wagon of new cable; a foreman with a megaphone.)
+    MV(FOREMAN167, show11('trainer_MERIDIAN_DIRECTORATE', 8) + ['through_on', 'up', 'up', 'up', 'through_off'], wait=False),
+    *[MV(n, show11('trainer_MERIDIAN_AGENT_M', 8) + ['through_on', 'up', 'up', 'through_off'], wait=False) for n in BREAKERS],
+    {'waitmove': True}, S('pfm_face(:player, "%s")' % FOREMAN167),
+    N('Directorate Foreman', "By order of the Mandate, this is an unlawful obstruction of critical Fellowship infrastructure."),
+    N('Directorate Foreman', "Disperse, and nobody gets hurt."),
+    *[MV(n, ['turn_right'], wait=False) for n, _s, _x, _y in GUILD], MV(MARI167, ['turn_right']), {'wait': 20},   # the Guild links arms
+    IF(tsd(), [
+        P('TEO', 'angry', "Come and take it, then.", '', TEO167),
+        P('MARISOL', 'neutral', "Teo. Shut up.", '', MARI167), {'wait': 20},
+        N('Marisol', "He's right, though.")],
+       [P('MARISOL', 'angry', "Nobody gets hurt.", '', MARI167),
+        N('Marisol', "You'll want to look at that pole."),
+        P('MARISOL', 'crying', "He was nineteen. Nineteen.", '', MARI167),
+        N('Marisol', "Tell me again how the Hollow are the monsters.")]),
+    S('pbSEPlay("Anim/Slash1", 70, 80)'), S('pfm_face("%s", :player)' % MARI167), {'wait': 30},   # batons drawn; she finds you
+    CH(["Stand on the line with Marisol.", "Talk the foreman down."], [
+        [S('pf_choose(:ch11_strike, :stand)'),
+         S('pfm_walk_to(:player, 17, 18)'), MV('player', ['turn_right']), {'wait': 10},      # you take her arm
+         P('MARISOL', 'happy', "Thought you might.", '', MARI167),
+         S('pfm_ch11_strike'),
+         MV(FOREMAN167, ['turn_up']), {'wait': 30},
+         N('Directorate Foreman', "...I'm writing this up as \"infrastructure unrecoverable\"."),
+         *[MV(n, ['through_on', 'down', 'down', 'down', {'opacity': 0}], wait=False) for n in BREAKERS + [FOREMAN167]], {'wait': 60},
+         P('MARISOL', 'sad', "You know what Teo used to say?", '', MARI167),
+         N('Marisol', "That I'd stand up to anyone but never on anyone's side."),
+         S('pfm_face("%s", :player)' % MARI167), {'wait': 20},
+         N('Marisol', "You picked a side. I'll remember that till I'm old.")],
+        [S('pf_choose(:ch11_strike, :mediate)'),
+         S('pfm_walk_to(:player, 24, 20)'), MV('player', ['turn_down']), {'wait': 80},        # hands open, between the lines; you talk
+         MV(FOREMAN167, ['turn_up']), {'wait': 30},                                         # he lowers the megaphone
+         N('Directorate Foreman', "...Fine. \"Infrastructure under review.\""),
+         N('Directorate Foreman', "We'll come back with lawyers instead. That do?"),
+         *[MV(n, ['through_on', 'down', 'down', 'down', {'opacity': 0}], wait=False) for n in BREAKERS + [FOREMAN167]], {'wait': 60},
+         MV(MARI167, ['turn_down']),
+         P('MARISOL', 'neutral', "That was clever. Polite.", '', MARI167),
+         N('Marisol', "Nobody got a bruise."),
+         N('Marisol', "And you never said which side you were on. Not once."),
+         N('Marisol', "I was listening.")]]),
+    S('pfm_tone(0, 0, 0, 0, 40)'),
+    {'var': [STEP, 9]}]
+
+# --- 720 the harpooner on the resting sled; 730 Anchorhold: "LARCH SPEAKS TONIGHT" (9 -> 10, STORY_CHAPTER 12)
+HARPOONER720 = [N('Harpooner', "My nan's house went under in the Thaw. So I'm going to fight Ashkaar."), {'wait': 40},
+                N('Harpooner', "That doesn't really follow, does it. Everyone's going, though.")]
+LOADER730 = 'Gale Post Loader (Airship to 732)'
+QUEST12 = S('if !pfm_quest(:eighteen_roads, "Eighteen Roads", "Skyreach. Odessa Gale\'s eleventh badge, and whatever Larch is going to say.")\n'
+            '  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = "Skyreach. Odessa Gale\'s eleventh badge, and whatever Larch is going to say."\n'
+            '  pbMessage("\\\\se[GUI save choice]" + _INTL("QUEST LOG: \\"Eighteen Roads\\" — Skyreach. Odessa Gale\'s eleventh badge, and whatever Larch is going to say."))\n'
+            'end')
+TO_732 = {'transfer': {'map': 732, 'x': 8, 'y': 34, 'dir': 'right'}}
+LARCH_SPEAKS = [
+    {'wait': 16}, S('pfm_walk_to(:player, 28, 14)'), MV('player', ['turn_up']),
+    # (A Gale Post mail-ship loading in a hurry; off its stern, a long banner in red letters.)
+    S('pbSEPlay("Anim/Wind1", 60, 90) rescue nil'), 'LARCH SPEAKS TONIGHT.',
+    MV(LOADER730, ['turn_left', {'wait': 10}, 'turn_right']),
+    N('Gale Post Loader', "All of it! Every sack! Captain wants us over Skyreach by dark!"),
+    MV(LOADER730, ['turn_down']), {'anim': [LOADER730, 3]},                         # he sees you
+    N('Gale Post Loader', "You! You're the one with no colour. The Professor's lot."),
+    N('Gale Post Loader', "Captain Gale said if you turned up to put you on."),
+    N('Gale Post Loader', "She didn't say why. She never says why."),
+    CH(["Go aboard."], [[]]),
+    # (The ship slips its mooring. Anchorhold falls away; the sands and the Thane's host; south, the forest; the Crownwall.)
+    S('pfm_fade_out(30)'), S('pbSEPlay("Anim/Wind1", 90, 60) rescue nil'), {'wait': 40},
+    {'wait': 60},
+    {'var': [STEP, 10]}, {'var': ['STORY_CHAPTER', 12]},
+    QUEST12,
+    TO_732]
+LOADER_FERRY = [N('Gale Post Loader', "All of it! Every sack! Captain wants us over Skyreach by dark!"),
+                S('pfm_fade_out(20)'), TO_732]
+
+
+def the_close():
+    r_edit('705_frostfang_pass_2f.yaml', 705, [r_add(
+        at(ev("Bryn counts the column", dict(OFF), page(BRYN_COUNT, cond=V(8), trigger='autorun', through=True),
+              page([], cond={'self': 'A'}, through=True), page([], cond=V(9), through=True)), 2, 1))])
+    r_edit('704_frostfang_pass.yaml', 704, [r_add(
+        hid(JUNO_FORK, 32, 58, V(9)),
+        *[at(ev('The fork %d' % x, dict(OFF), page(THE_FORK, cond=V(8), trigger='touch', through=True),
+                page([], cond=V(9), through=True)), x, 61) for x in (30, 31, 32, 33, 34)])])
+    r_edit('167_ebbmouth_mill_quay.yaml', 167, [r_add(
+        at(ev('The Ebbmouth Strike', dict(OFF), page(STRIKE, cond=V(8), trigger='autorun', through=True),
+              page([], cond=V(9), through=True)), 3, 1),
+        at(ev(MARI167, dict(OFF), page([], 'MARISOL', 'down', cond=V(8)), page([], cond=V(9), through=True)), 16, 17),
+        at(ev(TEO167, dict(OFF), page([IF(tsd(), [P('TEO', 'happy', "You came! Look at this. Look at all of them.", '', TEO167)],
+                                          ['TEO REYES. FIXED AT IRONREACH. CARRIED HOME.'])], cond=V(8)),
+              page([], cond=V(9), through=True)), 14, 17),
+        hid(FOREMAN167, 26, 26, V(9)), hid(BREAKERS[0], 25, 26, V(9)), hid(BREAKERS[1], 27, 26, V(9)),
+        *[at(ev(n, dict(OFF), page([], s, 'up', cond=V(8)), page([], cond=V(9), through=True)), x, y) for n, s, x, y in GUILD])])
+    r_edit('720_the_thanes_sled_road.yaml', 720, [r_pages('Young War-Sled Harpooner', [page(HARPOONER720, 'trainer_ISENMAR_SOLDIER_M', 'down')])])
+    r_edit('730_anchorhold.yaml', 730, [
+        r_pages(LOADER730, [page([N('Gale Post Loader', "All of it! Every sack! Captain wants us over Skyreach by dark!")], 'NPC 18', 'down'),
+                            page(LOADER_FERRY, 'NPC 18', 'down', cond=V(10))]),
+        r_add(at(ev('Larch Speaks Tonight', dict(OFF), page(LARCH_SPEAKS, cond=V(9), trigger='autorun', through=True),
+                    page([], cond=V(10), through=True)), 1, 1))])
+    print('maps 705 / 704 / 167 / 720 / 730: the column south, the Strike, the close staged')
+
+
 def main():
     hart_road()
     sled_road()
+    the_close()
     import yaml
     def spec_events(mid):
         return next(d for d in yaml.safe_load_all(open(os.path.join(SL.HERE, 'specs', FILES[mid]))) if d and d.get('id') == mid)['events']

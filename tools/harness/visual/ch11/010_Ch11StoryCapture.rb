@@ -8,13 +8,15 @@
 #   (the first snow) -> 704 -> 705 "Those Aren't Caravans" + :war_warning (0 -> 1) -> 712 -> 303 the arrival (-> 2) ->
 #   300 the drill and "Toes" (-> 3) -> 301 the Circular -> 306 Eirik -> Gym 10 WALKED (310 / 311 / 312 on the proof's
 #   routes) -> 313 Anja (-> 4) -> 301 "Red and Climbing" -> the Thaw night on 300 / 309 (-> 5, Kyogre -> 6) -> 314 dawn ->
-#   307 the court (-> 7) -> 300 the Super Rod, Eleven Years at One Hole, the third day (-> 8, WAR_STATE 2) -> saves
-#   /home/claude/prismfall_chain/ch11_at8.rxdata. 8 -> 10 (the column south, the Ebbmouth Strike, Anchorhold's close) is
-#   not staged yet (TODO_QUOTA), so no ch11_end is written.
+#   307 the court (-> 7) -> 300 the Super Rod, Eleven Years at One Hole, the third day (-> 8, WAR_STATE 2) -> the column
+#   south: 303 -> 712 -> 705 (Bryn counts) -> 704 (the fork: Juno parts) -> 701 -> 592 -> 580 -> 160 -> 167 the Ebbmouth
+#   Strike, :ch11_strike (-> 9) -> back north on foot (160 580 592 590 581 595 594 681 693 682 700 701 704 705 712 303 300
+#   304 720 721) -> 730 Anchorhold "LARCH SPEAKS TONIGHT" (-> 10, STORY_CHAPTER 12, aboard to 732) -> saves
+#   /home/claude/prismfall_chain/ch11_end.rxdata (after Chapter 12's mail-ship arrival has played on 732).
 # Battles are auto-won by the harness. Choices: the war warning by label (CH11_WAR, default 2 = :warn_both), the rest
 # in order from CH11_CHOICES (the bench, It's Proof, the Lake Breathes, the three rescues, the court, Torstein; default
-# 0,1,1,0,1,0,1,0). CH11_SHOTS=1 records key beats (every CH11_EVERY-th frame, >= 30). CH11_FROM=rimeholt re-tests
-# from this walk's own save at the Icewall Gate.
+# 0,1,1,0,1,0,1,0). CH11_SHOTS=1 records key beats (every CH11_EVERY-th frame, >= 30). CH11_FROM=rimeholt|war re-tests
+# from this walk's own saves at the Icewall Gate / on the third day.
 #   RUN_TIMEOUT=5400 bash tools/harness/visual/intro/run_intro.sh --capture $PWD/tools/harness/visual/ch11/010_Ch11StoryCapture.rb --plan rimeholt11
 #===============================================================================
 if ENV["DEMO_PLAN"].to_s.start_with?("rimeholt11")
@@ -190,13 +192,50 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rimeholt11")
       end
     end
 
+    # the border tiles from which one step outward lands on map `target` (Essentials' map connections)
+    def c11_edge_targets(target)
+      out = []
+      w, h = $game_map.width, $game_map.height
+      probe = lambda do |bx, by, d, nx, ny|
+        nm = ($map_factory.getNewMap(nx, ny) rescue nil)
+        out << [bx, by, d] if nm && nm[0] && nm[0].map_id == target
+      end
+      (0...w).each { |x| probe.call(x, 0, 8, x, -1); probe.call(x, h - 1, 2, x, h) }
+      (0...h).each { |y| probe.call(0, y, 4, -1, y); probe.call(w - 1, y, 6, w, y) }
+      return out
+    end
+
+    def c11_edge(target)
+      map0 = $game_map.map_id
+      ts = c11_edge_targets(target)
+      f = 0
+      8.times do
+        break if ts.empty? || $game_map.map_id != map0
+        ok, ff = c11_go(ts.map { |t| [t[0], t[1]] }, :touch, 40000, exact: true)
+        f += ff
+        break if $game_map.map_id != map0
+        t = ts.find { |x| x[0] == $game_player.x && x[1] == $game_player.y }
+        break if !t
+        $game_player.move_generic(t[2])
+        f += c11_run(600, 4) { c11_idle? }
+        ts.delete(t) if $game_map.map_id == map0      # that tile's far side is shut: try another
+      end
+      return [$game_map.map_id == target, f]
+    end
+
     # walk the real exits map by map: no teleport
     def c11_travel(maps, label = nil)
       maps.each do |m|
         next if $game_map.map_id == m
         from = $game_map.map_id
         ws = c11_warps_to(m)
-        c11_fail("#{label || 'travel'}: no exit from #{from} to #{m}") if ws.empty?
+        if ws.empty?                                 # no door: a map edge (a map connection), walked off like any road
+          ok, f = c11_edge(m)
+          log("RESULT walk #{from} -> #{m} (map edge): ok=#{ok} #{c11_state} battles=#{Ch11Cap.battles.length} frames=#{f}")
+          c11_fail("#{label || 'travel'}: no way from #{from} to #{m}") if $game_map.map_id != m
+          c11_settle(20000)
+          next
+        end
         walk_in = ws.reject { |e| e.trigger == 0 }                # a door you walk into, not a secret you press on
         how = walk_in.empty? ? :use : :touch
         ws = walk_in if !walk_in.empty?
@@ -408,6 +447,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rimeholt11")
       c11_wait_step(2, "the icewall arrival", 4000)
       c11_chain_save("ch11_mid_rimeholt")
       end
+      if from != "war"
       # --- 300 the drill and Toes (-> 3)
       c11_shot("ch11_toes")
       c11_travel([300], "into the harbour")
@@ -465,10 +505,38 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rimeholt11")
       log("RESULT third day: ok=#{ok} CH11_STEP=#{c11_step} WAR_STATE=#{$game_variables[122]} " \
           "quest=#{($PokemonGlobal.pf_quests[:eighteen_roads][:text] rescue nil).inspect} secs=#{(System.uptime - t0).round(1)}")
       c11_fail("the third day did not reach 8") if c11_step < 8
-      # (8 -> 10: the column south, the Ebbmouth Strike on 160/167, Anchorhold 730's close: not staged yet; TODO_QUOTA)
-      c11_settle(600)
+      c11_chain_save("ch11_mid_war")
+      end
+      # --- the column south: back over Frostfang (Bryn counts them through), the fork below the pass (Juno parts)
+      c11_shot("ch11_strike")
+      stop
+      c11_travel([303, 712, 705], "the column south")
+      f = c11_run(4000) { c11_selfsw("Bryn counts the column") && c11_idle? }
+      log("RESULT bryn counts: selfA=#{c11_selfsw('Bryn counts the column').inspect} frames=#{f}")
+      c11_travel([704, 701], "down Frostfang")
+      log("RESULT the fork: seen=#{pfm?(:ch11_fork).inspect} juno=#{(pfm_juno? rescue nil).inspect}")
+      c11_fail("the fork scene did not play") if !pfm?(:ch11_fork)
+      # --- the coast road to Ebbmouth; 167 the Mill Quay: the Strike, :ch11_strike (8 -> 9)
+      c11_travel([592, 580, 160], "the coast road")
+      c11_shot("ch11_strike")
+      c11_travel([167], "up the towpath")
+      c11_wait_step(9, "the ebbmouth strike", 20000)
+      stop
+      log("RESULT ch11_strike=#{pf_choice(:ch11_strike).inspect} S130=#{$game_switches[130]} V108=#{$game_variables[108]} battles=#{Ch11Cap.battles.last(1).inspect}")
+      # --- back north on foot (no Fly point for Rimeholt): the Reedholms, the Crown Road, the Hart Road, Frostfang,
+      #     Rimeholt, the Sled-Road, the Mast Glacier; 730 Anchorhold: "LARCH SPEAKS TONIGHT" (9 -> 10, STORY_CHAPTER 12)
+      c11_travel([160, 580, 592, 590, 581, 595, 594, 681, 693, 682, 700, 701, 704, 705, 712, 303, 300, 304, 720, 721], "back north")
+      c11_shot("ch11_close")
+      c11_travel([730], "to Anchorhold")
+      f = c11_run(12000) { c11_step >= 10 && $game_map.map_id == 732 && !$game_temp.player_transferring }
+      stop
+      log("RESULT larch speaks tonight: CH11_STEP=#{c11_step} STORY_CHAPTER=#{$game_variables[102]} map=#{$game_map.map_id} " \
+          "quest=#{($PokemonGlobal.pf_quests[:eighteen_roads][:text] rescue nil).inspect} secs=#{(System.uptime - t0).round(1)}")
+      c11_fail("the chapter did not close aboard the mail-ship") if c11_step < 10 || $game_variables[102] != 12 || $game_map.map_id != 732
+      c11_settle(9000)                               # Chapter 12 opens on the mail-ship's arrival (story_ch12.py): let it play out
+      log("RESULT after the mail-ship's arrival: CH12_STEP=#{$game_variables[133]} #{c11_state}")
       self.auto = false
-      c11_chain_save("ch11_at8") if from == ""
+      c11_chain_save("ch11_end") if from == ""
       stop
       log("done")
     end

@@ -21,3 +21,15 @@ if defined?(PrismfallStaging)
     (PrismfallRimeholt.night?) ? Tone.new(*PrismfallRimeholt::NIGHT) : nil
   end
 end
+
+
+# story/30 "the Ebbmouth Strike", `:stand`: PC + Marisol (LEADER_MARISOL v1) vs the Strikebreaker and the Foreman (v11),
+# a double on the river running again. A loss whites out (the scene restarts at the line).
+def pfm_ch11_strike
+  pbRegisterPartner(:LEADER_MARISOL, "Marisol", 1)
+  setBattleRule("field", :WATER_SURFACE) if defined?(FieldEffects)
+  r = TrainerBattle.start(:MERIDIAN_AGENT_M, "Strikebreaker", 11, :MERIDIAN_DIRECTORATE, "Foreman", 11)
+  return r ? true : false
+ensure
+  pbDeregisterPartner rescue nil
+end

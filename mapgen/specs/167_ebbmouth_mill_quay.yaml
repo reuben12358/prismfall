@@ -154,3 +154,525 @@ events:
       var: [CH4_STEP, 3]
   at: [1, 1]
   story: ch4
+- type: event
+  name: The Ebbmouth Strike
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {wait: 20}
+    - {script: 'pfm_walk_to(:player, 17, 20)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pbSEPlay("Crowd cheer", 60, 90)'}
+    - {wait: 20}
+    - if: pf_choice(:ch9_teo_sable) == :save_teo
+      then:
+      - move:
+          who: Teo (banner pole)
+          route:
+          - graphic: [TEO, 0, 2, 0]
+          - {opacity: 255}
+          wait: true
+    - if: pf_choice(:ch9_teo_sable) == :save_teo
+      then:
+      - {script: 'pfm_face("Teo (banner pole)", :player)'}
+      - anim: [Teo (banner pole), 3]
+      - '\pf[TEO,happy,,Teo (banner pole)]Teo: You came! Look at this. Look at all of them.'
+      - 'Teo: I told her. I told her a thousand people would come out if she asked them properly.'
+      else: ['Under the banner, a photograph under glass. Chalked beneath it: TEO REYES. FIXED AT IRONREACH. CARRIED HOME.']
+    - '\pf[MARISOL,angry,,Marisol (strike)]Marisol: This morning the Thane''s levy officers took forty of our sleds for his war.'
+    - 'Marisol: Forty. Off our quay, out of our barns, without a vote.'
+    - 'Marisol: And for a year Meridian''s been drinking our river at night and calling it "within tolerance".'
+    - 'Marisol: Well. Rimeholt was within tolerance. Ask them.'
+    - move:
+        who: Marisol (strike)
+        route:
+        - turn_right
+        - {wait: 20}
+        - turn_down
+        wait: true
+    - 'Marisol: Ask them how tolerant the lake was.'
+    - '\pf[MARISOL,neutral,,Marisol (strike)]Marisol: So here''s the motion. We cut the Lattice. Tonight. With our own saws.'
+    - 'Marisol: And the Guild runs food to Skaldfast for the families on the front: on our sleds, on our say. Not on Eirik''s. All in favour.'
+    - move:
+        who: Guild striker 1
+        route: [turn_up]
+        wait: false
+    - move:
+        who: Guild striker 2
+        route: [turn_up]
+        wait: false
+    - move:
+        who: Guild striker 3
+        route: [turn_up]
+        wait: false
+    - move:
+        who: Guild striker 4
+        route: [turn_up]
+        wait: false
+    - move:
+        who: Guild striker 5
+        route: [turn_up]
+        wait: false
+    - move:
+        who: Guild striker 6
+        route: [turn_up]
+        wait: false
+    - move:
+        who: Guild striker 7
+        route: [turn_up]
+        wait: false
+    - {script: 'pbSEPlay("Crowd cheer", 100, 100)'}
+    - {wait: 50}
+    - {script: 'pfm_tone(-40, -50, -10, 30, 60)'}
+    - {wait: 60}
+    - {script: '2.times { pbSEPlay("Anim/Slash10", 80, 50); pbWait(0.9) }
+
+        pbSEPlay("Anim/Earth4", 100, 50)
+
+        pbBGMFade(1.0)'}
+    - {wait: 40}
+    - {script: 'pbSEPlay("Anim/Water5", 90, 70) rescue nil
+
+        pfm_shake(3, 12, 20)'}
+    - {wait: 40}
+    - var: [EBB_STATE, 3]
+    - switch: [CH11_EBB_STRIKE, true]
+    - {script: 'pbSEPlay("Crowd cheer", 100, 110)'}
+    - {wait: 60}
+    - move:
+        who: Directorate Foreman
+        route:
+        - graphic: [trainer_MERIDIAN_DIRECTORATE, 0, 8, 0]
+        - {opacity: 255}
+        - through_on
+        - up
+        - up
+        - up
+        - through_off
+        wait: false
+    - move:
+        who: Strikebreaker 1
+        route:
+        - graphic: [trainer_MERIDIAN_AGENT_M, 0, 8, 0]
+        - {opacity: 255}
+        - through_on
+        - up
+        - up
+        - through_off
+        wait: false
+    - move:
+        who: Strikebreaker 2
+        route:
+        - graphic: [trainer_MERIDIAN_AGENT_M, 0, 8, 0]
+        - {opacity: 255}
+        - through_on
+        - up
+        - up
+        - through_off
+        wait: false
+    - {waitmove: true}
+    - {script: 'pfm_face(:player, "Directorate Foreman")'}
+    - 'Directorate Foreman: By order of the Mandate, this is an unlawful obstruction of critical Fellowship infrastructure.'
+    - 'Directorate Foreman: Disperse, and nobody gets hurt.'
+    - move:
+        who: Guild striker 1
+        route: [turn_right]
+        wait: false
+    - move:
+        who: Guild striker 2
+        route: [turn_right]
+        wait: false
+    - move:
+        who: Guild striker 3
+        route: [turn_right]
+        wait: false
+    - move:
+        who: Guild striker 4
+        route: [turn_right]
+        wait: false
+    - move:
+        who: Guild striker 5
+        route: [turn_right]
+        wait: false
+    - move:
+        who: Guild striker 6
+        route: [turn_right]
+        wait: false
+    - move:
+        who: Guild striker 7
+        route: [turn_right]
+        wait: false
+    - move:
+        who: Marisol (strike)
+        route: [turn_right]
+        wait: true
+    - {wait: 20}
+    - if: pf_choice(:ch9_teo_sable) == :save_teo
+      then:
+      - '\pf[TEO,angry,,Teo (banner pole)]Teo: Come and take it, then.'
+      - '\pf[MARISOL,neutral,,Marisol (strike)]Marisol: Teo. Shut up.'
+      - {wait: 20}
+      - 'Marisol: He''s right, though.'
+      else: ['\pf[MARISOL,angry,,Marisol (strike)]Marisol: Nobody gets hurt.', 'Marisol: You''ll want to look at that pole.', '\pf[MARISOL,crying,,Marisol (strike)]Marisol:
+          He was nineteen. Nineteen.', 'Marisol: Tell me again how the Hollow are the monsters.']
+    - {script: 'pbSEPlay("Anim/Slash1", 70, 80)'}
+    - {script: 'pfm_face("Marisol (strike)", :player)'}
+    - {wait: 30}
+    - choices: [Stand on the line with Marisol., Talk the foreman down.]
+      branches:
+      - - {script: 'pf_choose(:ch11_strike, :stand)'}
+        - {script: 'pfm_walk_to(:player, 17, 18)'}
+        - move:
+            who: player
+            route: [turn_right]
+            wait: true
+        - {wait: 10}
+        - '\pf[MARISOL,happy,,Marisol (strike)]Marisol: Thought you might.'
+        - {script: pfm_ch11_strike}
+        - move:
+            who: Directorate Foreman
+            route: [turn_up]
+            wait: true
+        - {wait: 30}
+        - 'Directorate Foreman: ...I''m writing this up as "infrastructure unrecoverable".'
+        - move:
+            who: Strikebreaker 1
+            route:
+            - through_on
+            - down
+            - down
+            - down
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: Strikebreaker 2
+            route:
+            - through_on
+            - down
+            - down
+            - down
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: Directorate Foreman
+            route:
+            - through_on
+            - down
+            - down
+            - down
+            - {opacity: 0}
+            wait: false
+        - {wait: 60}
+        - '\pf[MARISOL,sad,,Marisol (strike)]Marisol: You know what Teo used to say?'
+        - 'Marisol: That I''d stand up to anyone but never on anyone''s side.'
+        - {script: 'pfm_face("Marisol (strike)", :player)'}
+        - {wait: 20}
+        - 'Marisol: You picked a side. I''ll remember that till I''m old.'
+      - - {script: 'pf_choose(:ch11_strike, :mediate)'}
+        - {script: 'pfm_walk_to(:player, 24, 20)'}
+        - move:
+            who: player
+            route: [turn_down]
+            wait: true
+        - {wait: 80}
+        - move:
+            who: Directorate Foreman
+            route: [turn_up]
+            wait: true
+        - {wait: 30}
+        - 'Directorate Foreman: ...Fine. "Infrastructure under review."'
+        - 'Directorate Foreman: We''ll come back with lawyers instead. That do?'
+        - move:
+            who: Strikebreaker 1
+            route:
+            - through_on
+            - down
+            - down
+            - down
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: Strikebreaker 2
+            route:
+            - through_on
+            - down
+            - down
+            - down
+            - {opacity: 0}
+            wait: false
+        - move:
+            who: Directorate Foreman
+            route:
+            - through_on
+            - down
+            - down
+            - down
+            - {opacity: 0}
+            wait: false
+        - {wait: 60}
+        - move:
+            who: Marisol (strike)
+            route: [turn_down]
+            wait: true
+        - '\pf[MARISOL,neutral,,Marisol (strike)]Marisol: That was clever. Polite.'
+        - 'Marisol: Nobody got a bruise.'
+        - 'Marisol: And you never said which side you were on. Not once.'
+        - 'Marisol: I was listening.'
+      cancel: 0
+    - {script: 'pfm_tone(0, 0, 0, 0, 40)'}
+    - var: [CH11_STEP, 9]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH11_STEP, 8]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 9]
+    through: true
+  at: [3, 1]
+  story: ch11
+- type: event
+  name: Marisol (strike)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: MARISOL, dir: down}
+    cond:
+      var: [CH11_STEP, 8]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 9]
+    through: true
+  at: [16, 17]
+  story: ch11
+- type: event
+  name: Teo (banner pole)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: pf_choice(:ch9_teo_sable) == :save_teo
+      then: ['\pf[TEO,happy,,Teo (banner pole)]Teo: You came! Look at this. Look at all of them.']
+      else: [TEO REYES. FIXED AT IRONREACH. CARRIED HOME.]
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 8]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 9]
+    through: true
+  at: [14, 17]
+  story: ch11
+- type: event
+  name: Directorate Foreman
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 9]
+    through: true
+  at: [26, 26]
+  story: ch11
+- type: event
+  name: Strikebreaker 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 9]
+    through: true
+  at: [25, 26]
+  story: ch11
+- type: event
+  name: Strikebreaker 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 9]
+    through: true
+  at: [27, 26]
+  story: ch11
+- type: event
+  name: Guild striker 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 05, dir: up}
+    cond:
+      var: [CH11_STEP, 8]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 9]
+    through: true
+  at: [11, 19]
+  story: ch11
+- type: event
+  name: Guild striker 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 14, dir: up}
+    cond:
+      var: [CH11_STEP, 8]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 9]
+    through: true
+  at: [13, 19]
+  story: ch11
+- type: event
+  name: Guild striker 3
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 21, dir: up}
+    cond:
+      var: [CH11_STEP, 8]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 9]
+    through: true
+  at: [15, 19]
+  story: ch11
+- type: event
+  name: Guild striker 4
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 07, dir: up}
+    cond:
+      var: [CH11_STEP, 8]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 9]
+    through: true
+  at: [19, 19]
+  story: ch11
+- type: event
+  name: Guild striker 5
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 09, dir: up}
+    cond:
+      var: [CH11_STEP, 8]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 9]
+    through: true
+  at: [21, 19]
+  story: ch11
+- type: event
+  name: Guild striker 6
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 25, dir: up}
+    cond:
+      var: [CH11_STEP, 8]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 9]
+    through: true
+  at: [12, 20]
+  story: ch11
+- type: event
+  name: Guild striker 7
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 18, dir: up}
+    cond:
+      var: [CH11_STEP, 8]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 9]
+    through: true
+  at: [20, 20]
+  story: ch11

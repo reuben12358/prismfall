@@ -52,20 +52,21 @@ events:
   name: Gale Post Loader (Airship to 732)
   at: [28, 12]
   pages:
-  - graphic: {sprite: NPC 18, dir: down}
+  - commands: ['Gale Post Loader: All of it! Every sack! Captain wants us over Skyreach by dark!']
     trigger: action
     move: fixed
-    commands:
-    - {script: "pbMessage(_INTL(\"Overhead, a long red banner cracks violently in the glacier wind: 'LARCH SPEAKS TONIGHT.'\"))\nif !$game_switches[867]\n  pbMessage(_INTL(\"\
-        Gale Post Loader: All of it! Every sack! Captain wants us over Skyreach by dark!\"))\n  pbMessage(_INTL(\"Gale Post Loader: Wait — you're the one with no\
-        \ colour! The Professor's lot! Captain Gale said if you turned up to put you straight aboard. She didn't say why. She never says why.\"))\nelse\n  pbMessage(_INTL(\"\
-        Gale Post Loader: Ready for another run across the clouds to Skyreach's Tetherline?\"))\nend\nif pbConfirmMessage(_INTL(\"Board the Gale Post mail-ship bound\
-        \ for The Tetherline (732)?\"))\n  if !$game_switches[867]\n    $game_switches[867] = true\n    $game_variables[132] = 10 if $game_variables[132] < 10\n \
-        \   $game_variables[102] = 12 if $game_variables[102] < 12\n    pbSEPlay(\"Door exit\", 85, 100) rescue nil\n    pbMessage(_INTL(\"The mail-ship slips its\
-        \ iron mooring. Anchorhold falls away, and the Mast Glacier spreads out below like a white sheet with folds in it.\"))\n    pbMessage(_INTL(\"East, Isenmar's\
-        \ host marches along its frozen road toward Skaldfast. South, over Ossaria's dunes and Elowen's forest, rises the white ring of the Crownwall.\"))\n  end\n\
-        \  pbFadeOutIn do\n    $game_temp.player_new_map_id = 732\n    $game_temp.player_new_x = 8\n    $game_temp.player_new_y = 34\n    $game_temp.player_new_direction\
-        \ = 6\n    $scene.transfer_player\n  end\nend"}
+    graphic: {sprite: NPC 18, dir: down}
+    story: ch11
+  - commands:
+    - 'Gale Post Loader: All of it! Every sack! Captain wants us over Skyreach by dark!'
+    - {script: pfm_fade_out(20)}
+    - transfer: {map: 732, x: 8, y: 34, dir: right}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 18, dir: down}
+    cond:
+      var: [CH11_STEP, 10]
+    story: ch11
 - type: sign
   name: LARCH SPEAKS TONIGHT Banner
   at: [26, 13]
@@ -207,4 +208,63 @@ events:
   at: [57, 45]
   item: STARDUST
   hidden: true
+- type: event
+  name: Larch Speaks Tonight
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {wait: 16}
+    - {script: 'pfm_walk_to(:player, 28, 14)'}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Wind1", 60, 90) rescue nil'}
+    - LARCH SPEAKS TONIGHT.
+    - move:
+        who: Gale Post Loader (Airship to 732)
+        route:
+        - turn_left
+        - {wait: 10}
+        - turn_right
+        wait: true
+    - 'Gale Post Loader: All of it! Every sack! Captain wants us over Skyreach by dark!'
+    - move:
+        who: Gale Post Loader (Airship to 732)
+        route: [turn_down]
+        wait: true
+    - anim: [Gale Post Loader (Airship to 732), 3]
+    - 'Gale Post Loader: You! You''re the one with no colour. The Professor''s lot.'
+    - 'Gale Post Loader: Captain Gale said if you turned up to put you on.'
+    - 'Gale Post Loader: She didn''t say why. She never says why.'
+    - choices: [Go aboard.]
+      branches:
+      - []
+      cancel: 0
+    - {script: pfm_fade_out(30)}
+    - {script: 'pbSEPlay("Anim/Wind1", 90, 60) rescue nil'}
+    - {wait: 40}
+    - {wait: 60}
+    - var: [CH11_STEP, 10]
+    - var: [STORY_CHAPTER, 12]
+    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"Skyreach. Odessa Gale's eleventh badge, and whatever Larch is going to say.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text]\
+        \ = \"Skyreach. Odessa Gale's eleventh badge, and whatever Larch is going to say.\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen\
+        \ Roads\\\" — Skyreach. Odessa Gale's eleventh badge, and whatever Larch is going to say.\"))\nend"}
+    - transfer: {map: 732, x: 8, y: 34, dir: right}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH11_STEP, 9]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH11_STEP, 10]
+    through: true
+  at: [1, 1]
+  story: ch11
 raw: data/raw/730.npy
