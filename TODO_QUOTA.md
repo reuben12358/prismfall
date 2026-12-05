@@ -527,3 +527,13 @@ batch6c_zenith_spire.py); proof `mapgen/puzzles/galepost.py`; engine plan `tools
   270 door at 6 -> NEW 265 the Old Aurel Shafts (Teo; Sable offered GO_PULL_THE_NAIL, refused) -> 263 the Vote (->7) -> ring
   stair -> NEW 264 the Reliquary (Mourner, IR-1, ->8 S124, :save_teo ->9) -> 263 Mandate (->10) + Seat (->11) -> 261 -> 294
   Interlude II (->12, STORY_ACT 3, STORY_CHAPTER 10) -> 261; wrote /home/claude/prismfall_chain/ch9_end.rxdata. Battles auto-won.
+- [x] Ch9 GIF docs/cutscene_previews/ch09_key_events.gif (2.6 MB) from a second identical continuous walk.
+- [x] Ch10 continuous real-engine walk (slot B, 26 min): loaded ch9_end.rxdata, CH10_STEP 0 -> 12 with ZERO hand-set steps and
+  ZERO teleports: 261 Morning -> 260 -> 692 -> 680 the Lift Road branch by Standing (this save: B, Wick's cave on 698, 0->1) ->
+  out by 703 -> 700 -> 280 -> 296 -> 690 The Envelope (->2) -> 681 -> 693 -> 284 (->3) -> 294 (->4, ->5) -> 708 the Veil (->6),
+  six root-nodes, the Ogre, Juno comes down, the Loyal Three :ogre (->7), the Plate (->8) -> Gym 9 walked (J3 ->9) -> Little
+  Gardener (->10) -> 280 herald -> 284 -> 693 -> 682 the Queen's garden (->11) -> 700 -> 280 -> 281 Dear Uncle Rowan (->12,
+  STORY_CHAPTER 11; Ch11's "Walking Papers" plays on waking) -> ch10_end.rxdata. GIF ch10_key_events.gif (2.7 MB).
+- [ ] Ch10 left: 688 Echo Coliseum (optional), 681 / 693 NPC lines in the script's words, "The Royal We" and Melia's cameo
+  (682), the Chase's Safari rules (Chase Balls, step count); 684's rooms need Surf on the way back from 698 (REFINE_QUEUE).
+  :CH9_UNMASK and :CH10_BRIDE_GROVE (016 SCENES) are not called: their beats are staged by map events (one scene per beat).
