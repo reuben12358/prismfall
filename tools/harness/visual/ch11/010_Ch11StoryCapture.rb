@@ -294,6 +294,17 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rimeholt11")
       return true
     end
 
+
+    # Gym 10 on the proof's routes (python3 -I -c "from puzzles import lakehall; print(lakehall.concrete_route(N))" in mapgen)
+    G10_ROUTES = {
+      310 => [[10, 11, "U"], [10, 7, "R"], [13, 7, "U"], [13, 6, "L"], [11, 6, "U"]],
+      311 => [[14, 17, "U"], [14, 12, "R"], [19, 12, "U"], [19, 10, "L"], [17, 10, "U"], [17, 8, "L"], [10, 8, "D"], [10, 13, "L"],
+              [9, 13, "D"], [9, 16, "R"], [11, 16, "U"], [11, 10, "L"], [9, 10, "D"], [9, 11, "R"], [13, 11, "U"], [13, 10, "R"], [14, 10, "U"]],
+      312 => [[14, 17, "U"], [14, 10, "L"], [9, 10, "U"], [9, 9, "R"], [12, 9, "D"], [12, 11, "[R]"], [12, 11, "L"], [9, 11, "D"],
+              [9, 16, "R"], [19, 16, "U"], [19, 12, "[U]"], [19, 12, "U"], [19, 9, "L"], [17, 9, "U"], [17, 8, "R"], [18, 8, "U"]]
+    }
+    C11_KEY = { "U" => 8, "D" => 2, "L" => 4, "R" => 6 }
+
     def c11_step; return $game_variables[132]; end
     def c11_shot(name); c11_shots_on(name); end
     def c11_selfsw(name, ch = "A", mid = nil)
