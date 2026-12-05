@@ -435,7 +435,13 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch12story")
       log("RESULT 732 loader faces you: #{c12_state} S867=#{$game_switches[867]}")
       # --- the Tetherline, the Cloudstair (724-726), the summit gate -> 320: the arrival (-> 2)
       c12_shots(false)
-      c12_travel([724, 725, 726, 320], "the Cloudstair")
+      c12_travel([724, 725], "the Cloudstair")
+      ["West Wind-Shaft Damper A", "East Wind-Shaft Damper B"].each do |n|    # 725's gale-shutter: both dampers shut
+        e = c12_ev(n)
+        ok, f = e ? c12_go([[e.x, e.y]], :use, 9000) : [false, 0]
+        log("RESULT 725 #{n}: ok=#{ok} S861/862=#{$game_switches[861] ? 1 : 0}#{$game_switches[862] ? 1 : 0}")
+      end
+      c12_travel([726, 320], "the Cloudstair summit")
       c12_shots(true)
       c12_wait_step(2, 6000, "320 arrival")
       log("RESULT quest: #{($PokemonGlobal.pf_quests[:eighteen_roads] rescue nil).inspect} card=#{(Prismfall::ChapterCards.shown rescue '?')}")
