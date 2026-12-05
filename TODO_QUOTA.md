@@ -384,7 +384,11 @@ batch6c_zenith_spire.py); proof `mapgen/puzzles/galepost.py`; engine plan `tools
 - [x] Real engine (548d4e4c; 619 s): every step above played, Gym 11 walked on the proofs' routes, the Spire walked
   (two breakers, the core). GIF `docs/cutscene_previews/ch12_key_events.gif` (48 frames, 1.0 MB). REVIEW verdicts
   2afac029 + 548d4e4c; REFINE_QUEUE note 78517f00.
-- [ ] **Still on a hand-set step (maps now exist; listed, not staged):**
+- [x] 2026-12-04 (2e9edd8b): the mail-ship 0 -> 1 staged on 732's arrival (deck plate drawn in code, 028_Skyreach.rb; the
+  Captain's Mate's words, the Wyrm, the horn, the loader); "Half a Second" 9 -> 10 + V102 13 on 740 (zone round the plaza
+  pool, the reflection 15 frames late); 724 porter / 726 searchlight (sweeps) / 323 porter checked. Plan bf: one walk from
+  ch11_end with real exits (no teleport); Interlude III logged as a GAP if nothing starts it (map-building agent's).
+- [ ] **(superseded 2026-12-04, see the line above) Still on a hand-set step:**
   - **0 -> 1, the mail-ship.** Nothing sets V133 = 1, so 320's arrival never plays in a real game. 730's "Gale Post
     Loader (Airship to 732)" flies the PC to 732; the Captain's Mate's scene (the Wyrm in the storm wall, the mooring
     horn) has no deck map: stage it as the flight's cutscene there (or on 732's arrival) and set 1. 732's Loader, 724's
@@ -415,7 +419,10 @@ batch6c_zenith_spire.py); proof `mapgen/puzzles/galepost.py`; engine plan `tools
   -> 9 -> 340 dawn: card PF_ACT3_END played at V101 3 / V102 13, THEN V101 4 / V102 14 and Chapter 14's card -> 10; quest
   "Eighteen Roads" updated, SECRETARTICLES given. `docs/cutscene_previews/ch13_key_events.gif` (2.7 MB, 92 frames of
   that run; frames deleted).
-- [ ] **Still set by hand in the plan (not staged; for a follow-up agent, the maps now exist):** V134 0 -> 1 on **756
+- [x] 2026-12-04 (a23c2841): 756 "The Scar" 0 -> 1 (Paddock Keeper; zone x <= 41), 742 "Behind, Welcome" 1 -> 2 (Dask; zone
+  y <= 13), 743 "Don't Look Back" 2 -> 3 + S134 in the script's words (zone row 22: Gemini's strip could be walked round;
+  strip emptied); the Circular moved to 751 (341 keeps the post-Fault post). Plan: from ch12_end, the road walked.
+- [ ] **(superseded 2026-12-04, see above) Still set by hand in the plan:** V134 0 -> 1 on **756
   Kingsmead** ("The Scar": the spec has no CH13 event) and 1 -> 2 on **742 Mirror Mere** ("Behind, Welcome", Dask: no
   CH13 event). 2 -> 3 + S134 on **743** is also set by hand: Gemini's own trigger strip (36-40, 22) plays it with the
   narration as boxes; the script-worded scene is drafted in `story_ch13.py` (`THRESHOLD`, `apply_743()`, NOT called from
