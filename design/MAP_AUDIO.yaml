@@ -133,4 +133,9 @@ maps:
   930: {bgm: "Route - Ossaria", bgs: "War - Distant Battle", bgs_volume: 40}   # The Bone-Carters' Camp
   951: {bgm: "Route - Nadir", bgs: "Machinery - Zenith", bgs_volume: 65, rain: false}   # Meridian Spire - Service Lifts
   952: {bgm: "Mood - Tension", bgs: "Glassfall Bleed", bgs_volume: 55, rain: false}   # Meridian Spire - Plate Vault
+  953: {bgm: "Theme - Accord", bgs: ""}   # Lucent Athenaeum - The Glass Court (Ch13 tribunal)
+  954: {bgm: "Mood - Tension", bgs: "Glassfall Bleed", bgs_volume: 50, rain: false}   # Lucent Athenaeum - Court Undercroft (the Fault)
+  955: {bgm: "Town - Crownhaven", bgm_volume: 45, bgs: ""}   # The Mindscape - Lower Crownhaven (AF 290)
+  956: {bgs: ""}   # The Mindscape - The Chapel (the choir; no music but the note)
+  983: {bgm: "Theme - Meridian", bgm_volume: 70, bgs: "Rain", bgs_volume: 45, rain: false}   # Meridian Spire - Voss's Office (Interlude III)
   990: {bgm: "Town - Crownhaven", bgs: ""}   # Prismfall Test Arena

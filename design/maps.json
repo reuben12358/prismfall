@@ -25472,6 +25472,130 @@
      9
     ]
    }
+  },
+  {
+   "id": 983,
+   "name": "Meridian Spire - Voss's Office",
+   "act": 3,
+   "kingdom": "Zenith",
+   "kind": "interior",
+   "size": [
+    21,
+    14
+   ],
+   "tileset": "PF Rejuv Manor",
+   "bgm": "Theme - Meridian",
+   "field": null,
+   "segment": null,
+   "metadata": {
+    "parent": 185
+   },
+   "layout": "Interlude III (Ch12): the glass wall over Lumen at night, the long desk, the photograph, the arena model, the door to the lift. mapgen/layouts/story_places.py; scene story_interlude3.py.",
+   "connections": []
+  },
+  {
+   "id": 953,
+   "name": "Lucent Athenaeum - The Glass Court",
+   "act": 3,
+   "kingdom": "Antumbra",
+   "kind": "interior",
+   "size": [
+    27,
+    25
+   ],
+   "tileset": "PF Rejuv Manor",
+   "bgm": "Theme - Accord",
+   "field": "MINDSCAPE",
+   "segment": null,
+   "metadata": {
+    "parent": 343
+   },
+   "layout": "Ch13 tribunal chamber off 343's Rotunda doors: the dome, the dais (Valen's white chair, Ilsa's seat), the dock, the Wardens' row, the kings' gallery, the tiers. story_places.py; scene story_ch13.py.",
+   "connections": [
+    {
+     "type": "door",
+     "name": "South doors",
+     "to": 343
+    }
+   ]
+  },
+  {
+   "id": 954,
+   "name": "Lucent Athenaeum - Court Undercroft",
+   "act": 3,
+   "kingdom": "Antumbra",
+   "kind": "dungeon",
+   "size": [
+    30,
+    29
+   ],
+   "tileset": "PF Rejuv Manor",
+   "bgm": "Mood - Tension",
+   "field": "MINDSCAPE",
+   "segment": null,
+   "metadata": {
+    "parent": 953
+   },
+   "layout": "Ch13 the Fault: the flooded undercroft, the black pool, the half-sunk dock, the fallen orrery ring, the far stair, the south stair. story_places.py; scene story_ch13.py.",
+   "connections": [
+    {
+     "type": "door",
+     "name": "South stair",
+     "to": 343
+    }
+   ]
+  },
+  {
+   "id": 955,
+   "name": "The Mindscape - Lower Crownhaven",
+   "act": 3,
+   "kingdom": "Crownhaven",
+   "kind": "town",
+   "size": [
+    29,
+    25
+   ],
+   "tileset": "Crownhaven (55)",
+   "bgm": "Town - Crownhaven",
+   "field": "MINDSCAPE",
+   "segment": null,
+   "metadata": {
+    "parent": 344
+   },
+   "layout": "Ch13 the memory (AF 290): a window of 480 Lower Crownhaven (x 2-30, y 17-41) tile for tile, over-bright; the chapel steps. story_places.py; scene story_ch13.py.",
+   "connections": [
+    {
+     "type": "door",
+     "name": "Chapel",
+     "to": 956
+    }
+   ]
+  },
+  {
+   "id": 956,
+   "name": "The Mindscape - The Chapel",
+   "act": 3,
+   "kingdom": "Crownhaven",
+   "kind": "interior",
+   "size": [
+    23,
+    19
+   ],
+   "tileset": "PF Rejuv Manor",
+   "bgm": "",
+   "field": "MINDSCAPE",
+   "segment": null,
+   "metadata": {
+    "parent": 955
+   },
+   "layout": "Ch13 the memory's chapel: the choir loft, the brass machines with sunbursts behind it, the Crown's place, the pews. story_places.py; scene story_ch13.py.",
+   "connections": [
+    {
+     "type": "door",
+     "name": "Chapel doors",
+     "to": 955
+    }
+   ]
   }
  ]
 }
