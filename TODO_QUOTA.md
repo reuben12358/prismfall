@@ -505,7 +505,7 @@ batch6c_zenith_spire.py); proof `mapgen/puzzles/galepost.py`; engine plan `tools
   on 632 / 621 / 630 / 634, Venam on 644 after J2 with the moving-eyes line; Ch8 640 Larch (0 -> 1), 641 the lake,
   650 the low bath (1 -> 2), 652 "Say True" (2 -> 3; "(Say nothing.)" sets :ashkaar_watched). Gemini's paraphrases of
   those beats replaced. Quest log: one "Eighteen Roads" entry updated in place (Ch8's updates were silently dropped).
-- [x] Real engine, ONE continuous walk per chapter, chained by real saves (/tmp/prismfall_chain/chN_end.rxdata), zero
+- [x] Real engine, ONE continuous walk per chapter, chained by real saves (/home/claude/prismfall_chain/chN_end.rxdata), zero
   steps or flags set by hand, zero teleports (plans ch6/010, ch7/010, ch8/008; battles auto-won):
   Ch6 182 -> 180 -> 608 -> 180 -> 612 -> 602 -> 603 -> 600 -> 610 -> 613 -> 203 -> 200 -> 209 -> 200 -> 204 -> 200 ->
   Gym 5 -> 200 -> 208 -> 620 -> 624 -> 620: steps 0->1 (608) ->2 (612) ->3 (203) ->4 (204) ->5 (213/210) ->6 (620) ->7
@@ -514,9 +514,9 @@ batch6c_zenith_spire.py); proof `mapgen/puzzles/galepost.py`; engine plan `tools
   8. Ch8 220 -> 640 -> 641 -> 650 -> 652 -> 243/244 -> 249 -> 240 (escort read) -> Gym 7 -> 240 -> 249 -> 255 -> 244 ->
   249 -> 240 -> 243: 0->1 (640) ->2 (650) ->3 (652) ->4 (243) ->5 (253) ->6 (240) ->7 ->8 (244) ->9 (240) ->10 (243),
   STORY_CHAPTER 9. GIF: docs/cutscene_previews/ch07_key_events.gif (Down, the Quiet Ward, Wick; 2.9 MB).
-- [ ] Ch5 -> Ch6 seam: the Ch6 walk starts from /tmp/act1/saves/ch6.rxdata when it exists; the Ch0-5 walk (ch0_5/010)
-  ends on 182 at END OF ACT I without saving it, so the verifying Ch6 run started from that end state BUILT (logged
-  as such). One `w_save("ch6")` at the end of act1walk closes it.
+- [x] Ch5 -> Ch6 seam closed (2026-12-04 pm): Ch6 / Ch7 / Ch8 re-walked as ONE unbroken chain from New Game: the Ch0-5 walk's real
+  /home/claude/prismfall_chain/ch5_end.rxdata -> ch6_end -> ch7_end -> ch8_end (same dir), every step through map events, no
+  hand-set step or flag, no teleport; same step logs as above (Wick fought: the real Ch5 state does not meet the talk-down).
 - [ ] Visual wishes for Gemini in REFINE_QUEUE ("Chapters 6-8 now play on your batch 6E-6G roads"). Not walked: Ch7's
   talk-down branch (needs Ch5's testimony / Hollow standing from a real Ch5 save), Ch8's "say true" (CH8_OATH=0).
 
