@@ -16,6 +16,7 @@
 #                               into the child's chest; pain, yours and theirs (the plate-free cousin of 025's
 #                               pfm_memory_crack, played over the real chapel)
 #     pfm_mind_splash(name)     the light breaks on the veiled woman's back like water on a rock
+#     pfm_self_on(map, name)    an event's self switch on another map, by name (the memory hands back to 344)
 # All of them soften under Prismfall::Cutscene.photosensitive? (025's PrismfallLucent.safe?).
 #===============================================================================
 module PrismfallPlaces
@@ -241,4 +242,19 @@ if defined?(Prismfall::Cutscene) && Prismfall::Cutscene.respond_to?(:define)
     background :color, color: [0, 0, 0]
     text "The same night. Lumen."
   end
+end
+
+# a self switch of an event on ANOTHER map, by the event's name (the memory hands the scene back to 344's chair)
+def pfm_self_on(map_id, name, ch = "A", on = true)
+  $pf_places_names ||= {}
+  ids = ($pf_places_names[map_id] ||= begin
+    load_data(sprintf("Data/Map%03d.rxdata", map_id)).events.map { |id, e| [e.name, id] }.to_h
+  rescue StandardError
+    {}
+  end)
+  id = ids[name.to_s]
+  return false if !id
+  $game_self_switches[[map_id, id, ch]] = on
+  $game_map.need_refresh = true if $game_map
+  return true
 end

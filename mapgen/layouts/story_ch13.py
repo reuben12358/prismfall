@@ -10,40 +10,41 @@ V134 CH13_STEP (design/FLAGS.md) on the built maps:
   344 Provost Ilsa Marr   <= 3 -> 4: "Thinking Loudly" (the script's three thoughts; the gym opens)
   354 Warden Ilsa Marr    4 -> 5: Prismfall.gym_battle(pfm_gym(:LEADER_ILSA), double: false), Hush's line through
                           EBDX's lastOpp, the CANDOUR BADGE, TM29. Gated at CH13_STEP >= 4 (the 340 door is too)
-  344 Provost Ilsa Marr   5 -> 6: the Mindscape (key event 1): checkpoint, white, Lower Crownhaven AF 290 drawn over
-                          the screen (mapgen/ruby/025_Lucent.rb: the [NEW] map is not built), the child,
-                          :ch13_remember (show / scared / not_yet via pf_choose), the chapel, the crack, the veiled
-                          woman, "Find the child.", the Mismagius curtain; S135; "The man in white was my father."
+  344 Provost Ilsa Marr   5: the Mindscape (key event 1): Ilsa's four lines, checkpoint, white -> the memory's own rooms
+                          (layouts/story_places.py): 955 "Memory (street)" Lower Crownhaven AF 290 (a window of 480,
+                          over-bright; frosted townsfolk; the child on the chapel steps), :ch13_remember (show / scared /
+                          not_yet via pf_choose) -> 956 "Memory (chapel)" (the choir on the loft, Ines, the brass
+                          machines, Valen and the Crown, the note, the crack, the veiled woman (MORWEN), "Find the
+                          child.", the Mismagius curtain) -> back in the chair: 344 "Mindscape (after)" 5 -> 6 (S135;
+                          "The man in white was my father.")
   344 "Veil (cloister)"   6 -> 7: autorun as the evening falls: Juno and the Ralts at the reflecting pool (the
                           JUNO_ESTRANGED version when that flag holds)
   344 Warden Kaito        V134 7: :ch13_kaito (encourage / spare); the 341 bench won't send you to bed without it
   344 Undercroft Jailer   V134 6-7: WICK'S LETTER (pfm :wicks_letter_delivered: Rowan's extra line in the dock)
   341 Scholar Rest Bench  7: sleep; morning; pfm :ch13_court 1 -> the Glass Court
-  349 "Glass Court (stand-in)"  7 -> (8): THE TRIBUNAL (key event 2) on the Veiled Throne, standing in for the [NEW]
-                          Glass Court: V113 = 2, the clerk, Celestine, Valen, Rowan, Kaito's Marrowgate (only on
+  953 "Glass Court"      7 -> (8): THE TRIBUNAL (key event 2) in the Glass Court (953, story_places.py): V113 = 2, the clerk, Celestine, Valen, Rowan, Kaito's Marrowgate (only on
                           :encourage), the PC's testimony :ch13_rowan_testimony (condemn / mercy / refuse), then the
                           evidence: IRONREACH_EVIDENCE -> Sable unmasked, TrainerBattle :MERIDIAN_KROLL "Sabine"
                           (:MINDSCAPE, can lose: whiteout to 341, the court restarts at the evidence from 343's
                           doors, the testimony kept); else the casing and Ilsa in the corridor (on 343)
   343 "The hour after"    7 -> 8: Voss on every screen; S136
-  343 Rotunda Doors       8: the evening session (pfm :ch13_court 4) -> 349
-  349 "Glass Court (stand-in)"  8: THE FAULT: the carafes, the hum, the scar, the long shake, the dome's glass rain,
-                          the floor goes; checkpoint -> 355
-  355 "Undercroft (stand-in)"   8 -> 9: the flooded undercroft on the Undercroft of Echoes (standing in for the [NEW]
-                          Glass Court undercroft): :ch13_fault (rowan / marchetti), V113 3 or 6, S137
+  343 Rotunda Doors       8: the evening session (pfm :ch13_court 4) -> 953
+  953 "Glass Court"      8: THE FAULT: the carafes, the hum, the scar, the long shake, the dome's glass rain,
+                          the floor goes; checkpoint -> 954
+  954 "Undercroft"       8 -> 9: the flooded undercroft (954, story_places.py; 349 / 355 keep their own residents):
+                          :ch13_fault (rowan / marchetti), V113 3 or 6, S137
   340 "Dawn Secret Articles Autorun" (Gemini's event, its pages replaced)  9 -> 10: dawn on the Athenaeum steps,
                           SECRET ARTICLES, the six wings; END OF ACT III (pfm_card :PF_ACT3_END) BEFORE V101 = 4 and
                           V102 = 14; Chapter 14's card follows; the quest log
 The tribunal's parts hand over through pfm flag :ch13_court (1 = to the court, 2 = the evidence, 3 = the hour
-after, 4 = the evening session, 5 = the undercroft). The stand-in sets erase their own residents for the visit
-(pfm_erase) and cast the court in with pfm_cast; nothing shows there at any other time.
+after, 4 = the evening session, 5 = the undercroft); the court is cast in with pfm_cast. The Mindscape's parts hand
+over through pfm :ch13_mind (1 = the street, 2 = the chapel, 3 = back in the chair).
 
-Not here: 740 741 750 751 602 603 756 752-754 742 743 755 748, the Glass Court, its undercroft and the Mindscape
-(not built: mapgen/REFINE_QUEUE.md lists what each needs); Gemini's Trials hooks (Vesper, Saffi, the Third Pane) and
+Not here: 740 741 750 602 603 752-754 755 748; Gemini's Trials hooks (Vesper, Saffi, the Third Pane) and
 the reactive screens / Circular / seismograph lines (lucent_town.py has them).
 
 Run after lucent_town.py / palace_of_glass.py / lucent_gym.py (they rewrite these specs from scratch):
-    python3 -I layouts/story_ch13.py && python3 -I build.py 340 341 343 344 349 354 355 --no-preview"""
+    python3 -I layouts/story_ch13.py && python3 -I build.py 340 341 343 344 349 354 355 953 954 955 956 --no-preview"""
 import copy, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from story_early import P, N, S, IF, CH, MV, page, ev
@@ -55,11 +56,14 @@ TAG = 'ch13'
 STEP = 'CH13_STEP'
 SE.NAMES.update({'ILSA': 'Ilsa', 'JUNO': 'Juno', 'KAITO': 'Kaito', 'VALEN': 'Valen', 'ROWAN': 'Rowan',
                  'CELESTINE': 'Celestine', 'KROLL': 'Kroll', 'MARCHETTI': 'Marchetti', 'VOSS': 'Voss'})
-FILES = {756: '756_kingsmead.yaml', 742: '742_mirror_mere.yaml', 751: '751_verdigris_pc.yaml',
+FILES = {953: '953_lucent_glass_court.yaml', 954: '954_lucent_court_undercroft.yaml',
+         955: '955_mindscape_lower_crownhaven.yaml', 956: '956_mindscape_chapel.yaml',
+         756: '756_kingsmead.yaml', 742: '742_mirror_mere.yaml', 751: '751_verdigris_pc.yaml',
          340: '340_lucent_athenaeum_quarter.yaml', 341: '341_lucent_pc.yaml', 343: '343_lucent_tribunal_ward.yaml',
          344: '344_lucent_athenaeum_reading_hall.yaml', 349: '349_palace_veiled_throne.yaml',
          354: '354_lucent_gym_warden_arena.yaml', 355: '355_palace_undercroft_of_echoes.yaml'}
 CLERK = 'Clerk of the Court'
+COURT_MAP, UNDER_MAP = 953, 954     # the Glass Court and its undercroft (layouts/story_places.py); 349 / 355 keep their own
 COURT_TONE = 'pfm_tone(-4, -2, 10, 14, %d)'          # under the dome of clear glass
 EVENING = 'pfm_tone(-24, -36, -30, 30, %d)'          # the evening session
 DARKWATER = 'pfm_tone(-96, -84, -40, 70, %d)'        # the undercroft, the black pool rising
@@ -114,6 +118,9 @@ THINKING = [
 
 # ============================================================================================ 344 the Mindscape
 BELLS = S('3.times { |i| pbSEPlay("Anim/HealBell", 70 - i * 8, 62 + i * 4); pbWait(0.55) }')
+MIND_TOWN, MIND_CHAPEL = 955, 956           # the Mindscape's own rooms (layouts/story_places.py)
+WHITE = 'pfm_tone(230, 230, 240, 0, %d)'
+def back_to_chair(): return [S('pfm_self_on(344, "Mindscape (after)")'), to(344, 20, 9, 'up')]
 REMEMBER = [
     [S('pf_choose(:ch13_remember, :show)'),
      PC('neutral', "Show me."),
@@ -125,31 +132,58 @@ REMEMBER = [
      PC('sad', "...Not yet."),
      N('Child', "(nodding, very seriously) Okay. I'll keep it. It's heavy, though. Don't leave it too long."),
      # (The child sits back down on the step with the ribbon. The bells go quiet. White.)
-     S('pfm_memory(:alone, 30)'), S('pbBGSFade(2.0) rescue nil'), {'wait': 40},
-     S('pfm_memory_off(40)')]]
-CHAPEL = [
-    # (The chapel. Inside, a choir in white on a high loft, singing one long note in eighteen voices. In the front row
-    #  a woman with your eyes, singing with her whole body. Ines.) (Below the loft, a white-robed man with a crown on
-    #  his head. The Crown blazes: eighteen colours and one clear stone in the middle. Valen, younger, upright, holding
-    #  up the sky.) (Behind the choir loft, in the shadow: brass machines. Dials, pipes, cables running into the floor.
-    #  On each machine, a small gold plate: a sunburst.)
-    S('pfm_memory(:chapel, 36)'),
-    S('pbSEPlay("Anim/Sing", 60, 64)'), {'wait': 70},
+     MV('Child', ['turn_down', 'wait 30']), S('pbBGMFade(2.0)'), {'wait': 40},
+     S(WHITE % 40), {'wait': 50}]]
+TOWN = [   # 955: Lower Crownhaven, AF 290 (the memory's own street)
+    S(WHITE % 0), S('pfm_mind_child("Child")'), S('pfm_mind_frost'),
+    moveto('player', 17, 23, 'up'),
+    # (Bells. A town of narrow streets under a great white wall, hung with Festival banners in eighteen colours. Lower
+    #  Crownhaven, AF 290. Everything is a little too bright, like a memory of a summer.)
+    S('pfm_tone(44, 40, 30, 0, 40)'), BELLS, pan(8, 8, 3), {'wait': 30}, S('pfm_pan_home(24)'),
+    # (The people in the streets are blurred, like figures behind frosted glass. Only one thing is sharp: a child of
+    #  five on the steps of a chapel, in a coat too big for them, holding a Choir ribbon in both hands.)
+    MV('player', ['up'] * 5 + ['left'] * 7 + ['turn_up']),
+    # (The child looks up at you. They have your face. They're not surprised.)
+    {'wait': 20}, MV('Child', ['turn_down']), {'wait': 30},
+    N('Child', "Mum's singing. Do you want to see the light?"),
+    N('Child', "It's going to hurt."),
+    CH(['"Show me."', '"I\'m scared too."', '"...Not yet."'], REMEMBER, cancel=0),
+    IF('pf_choice(:ch13_remember) != :not_yet', [
+        MV('Child', ['turn_up', 'through_on', 'up', {'opacity': 0}]), MV('player', ['up']),   # in, hand in hand
+        S('pbSEPlay("Door enter", 70, 90)'), S('pfm_fade_out(20)'),
+        S('pfm_set(:ch13_mind, 2)'), to(MIND_CHAPEL, 11, 16, 'up')], back_to_chair())]
+CHAPEL = [   # 956: the chapel inside
+    S('pfm_mind_child("Child")'), moveto('Child', 10, 16, 'up'), moveto('player', 11, 16, 'up'),
+    S('pfm_tone(40, 36, 24, 0, 0)'), S('pfm_fade_in(30)'),
+    # (The chapel. Inside, a choir in white on a high loft, singing one long note in eighteen voices. In the front row a
+    #  woman with your eyes, singing with her whole body. Ines.)
+    S('pbSEPlay("Anim/Sing", 60, 64)'), pan(8, 7, 3), MV('Ines', ['step_anime_on'], wait=False), {'wait': 60},
+    # (Behind the choir loft, in the shadow, where nobody in the congregation can see: brass machines. Dials, pipes,
+    #  cables running into the floor. On each machine, a small gold plate: a sunburst.)
+    pan(8, 3, 2), S('pbSEPlay("Prism Arena Swell", 40, 50)'), {'wait': 50}, S('pfm_pan_home(24)'),
+    # (Below the loft, a white-robed man with a crown on his head. The Crown blazes: eighteen colours and one clear stone
+    #  in the middle. Valen, younger, upright, holding up the sky.)
+    S('pfm_mind_crown(true)'), {'wait': 50},
     # (The note goes higher. The machines hum louder. The child's hand is hot in yours.)
     S('pfm_memory_note'),
     # SE: a crack, like ice on a lake, but inside your head. (The clear stone in the Crown splits. Light comes out of
     # it, all at once, white, everywhere.) (Something comes out of the light, small and sharp and very fast, and goes
-    # into the child's chest.) (Pain. Yours. Theirs. The same.) (A woman in black, with a Ghost Warden's veil over her
-    # face, throws herself over the child, over you, and the light breaks on her back like water on a rock.)
-    S('pfm_memory_crack'),
+    # into the child's chest.) (Pain. Yours. Theirs. The same.)
+    S('pfm_mind_crack("Valen", "Child")'),
+    # (A woman in black, with a Ghost Warden's veil over her face, throws herself over the child, over you, and the light
+    #  breaks on her back like water on a rock.)
+    MV('Veiled woman', [{'graphic': ['MORWEN', 0, 6, 0]}, {'opacity': 255}, 'through_on', {'speed': 5}, {'jump': [1, 0]}]),
+    S('pfm_mind_splash("Veiled woman")'),
     N('Voice', "(a man's, through the light, very calm) Find the child."),
-    # (Darkness. And in the darkness, the shape of a Mismagius, drawing something closed over all of it, slowly,
-    # like a curtain.) (White.)
+    # (Darkness. And in the darkness, the shape of a Mismagius, drawing something closed over all of it, slowly, like a
+    #  curtain.) (White.)
     S('pfm_memory_curtain'),
-    S('pfm_memory_off(40)')]
+    S('pfm_memory_off(40)'), S(WHITE % 0), S('pfm_mind_crown(false)'),
+    S('pfm_set(:ch13_mind, 3)')] + back_to_chair()
 AFTER_MEMORY = [
     # (The Reading Hall. You're in the chair. Ilsa is on the floor beside it, her earmuffs off, in her hands. She's white.)
-    moveto('Provost Ilsa Marr', 21, 9, 'left'), MV('player', ['turn_right']),
+    moveto('Provost Ilsa Marr', 21, 9, 'left'), MV('Provost Ilsa Marr', [{'graphic': ['kneel_ILSA', 0, 4, 0]}]),
+    MV('player', ['turn_right']),
     S('pfm_tone(14, 14, 20, 60, 30)'), {'wait': 40},
     P('ILSA', 'sad', "(very quietly) The man in white was my father.", 'dots', 'Provost Ilsa Marr'),
     N('Ilsa', "I've known for ten years."),
@@ -157,7 +191,7 @@ AFTER_MEMORY = [
     N('Ilsa', "I was twenty-one. I never said a word."),
     P('ILSA', 'neutral', "The truth is a weapon. I've kept it sheathed.", '', 'Provost Ilsa Marr'),
     N('Ilsa', "Don't mistake that for mercy."),
-    MV('Provost Ilsa Marr', ['turn_down', 'wait 12', 'turn_left']),                       # the earmuffs back on
+    MV('Provost Ilsa Marr', [{'graphic': ['ILSA', 0, 4, 0]}, 'turn_down', 'wait 12', 'turn_left']),   # up; the earmuffs back on
     N('Ilsa', "(putting the earmuffs back on) The trial's in the morning."),
     N('Ilsa', "He'll be sitting at the top of the court in that white coat, presiding. And I'll be sitting next to him, and I'll be hosting it, and neither of us will say anything at all. That's the family business."),
     IF('pf_choice(:ch13_remember) == :not_yet', [
@@ -165,29 +199,47 @@ AFTER_MEMORY = [
         N('Ilsa', "Not everybody's ready to be five again."),
         N('Ilsa', "I'll keep the door. It'll open by itself one day, somewhere worse."),
         P('ILSA', 'sad', "I'm sorry about that.", '', 'Provost Ilsa Marr')])]
-MINDSCAPE = [
+MIND_AFTER = [   # 344 again, handed back from 955 / 956 (pfm_self_on)
+    S(WHITE % 0), moveto('player', 20, 9, 'up'),
+    {'switch': ['CH13_MINDSCAPE_DONE', True]},
+    S('$game_map.autoplay')] + AFTER_MEMORY + [
+    S('pfm_fade_out(30)'), moveto('Provost Ilsa Marr', 20, 8, 'down'),
+    S('pfm_set(:ch13_mind, 0)'), {'selfswitch': ['A', False]},
+    {'var': [STEP, 6]}]                                    # the evening falls (025's tone rule); "Veil" follows
+MINDSCAPE = [   # 344: Ilsa opens the door; the memory plays on its own rooms (955 the street, 956 the chapel)
     S('pfm_fade_out(12)'), moveto('player', 20, 9, 'up'), MV('Provost Ilsa Marr', ['turn_down']), S('pfm_fade_in(14)'),
     P('ILSA', 'neutral', "Sit. Close your eyes. I'll be there.", '', 'Provost Ilsa Marr'),
     N('Ilsa', "You won't see me. You'll feel me, like a hand on the back of a chair."),
     P('ILSA', 'sad', "It was a Ghost-type that sealed it. I can feel the shape of the curtain.", '', 'Provost Ilsa Marr'),
     N('Ilsa', "Whoever asked it to do that loved you very much and was very frightened."),
     S('Prismfall.checkpoint'),
-    S('pfm_tone(230, 230, 240, 0, 30)'),                                                     # (White.)
-    S('pbBGMFade(2.0)'),
-    # (Bells. A town of narrow streets under a great white wall, hung with Festival banners in eighteen colours. Lower
-    #  Crownhaven, AF 290. Everything is a little too bright, like a memory of a summer.) (The people in the streets are
-    #  blurred, like figures behind frosted glass. Only one thing is sharp: a child of five on the steps of a chapel, in
-    #  a coat too big for them, holding a Choir ribbon in both hands.) (The child looks up at you. They have your face.
-    #  They're not surprised.)
-    S('pfm_memory(:town, 36)'), S('pfm_tone(0, 0, 0, 0, 0)'), BELLS, {'wait': 40},
-    N('Child', "Mum's singing. Do you want to see the light?"),
-    N('Child', "It's going to hurt."),
-    CH(['"Show me."', '"I\'m scared too."', '"...Not yet."'], REMEMBER, cancel=0),
-    IF('pf_choice(:ch13_remember) != :not_yet', CHAPEL),
-    {'switch': ['CH13_MINDSCAPE_DONE', True]},
-    S('$game_map.autoplay')] + AFTER_MEMORY + [
-    S('pfm_fade_out(30)'), moveto('Provost Ilsa Marr', 20, 8, 'down'),
-    {'var': [STEP, 6]}]                                    # the evening falls (025's tone rule); "Veil" follows
+    S(WHITE % 30),                                                                         # (White.)
+    S('pbBGMFade(2.0)'), {'wait': 30},
+    S('pfm_set(:ch13_mind, 1)'), to(MIND_TOWN, 17, 23, 'up')]
+
+
+def events_955():
+    out = [at(ev('Memory (street)', page([]), page([IF('pfm_get(:ch13_mind).to_i == 1', TOWN, [{'erase': True}])], cond=V(5), trigger='autorun'),
+                 page([], cond=V(6))), 0, 0),
+           at(ev('Child', page([], through=True)), 10, 17)]
+    for i, (x, y, sheet, d) in enumerate([(6, 21, 'NPC 03', 'right'), (18, 19, 'NPC 16', 'left'), (22, 21, 'NPC 07', 'up'),
+                                          (12, 20, 'NPC 11', 'up'), (24, 18, 'NPC 19', 'left'), (20, 23, 'NPC 22', 'up')], 1):
+        out.append(at(ev('Townsfolk %d' % i, page([], sheet, d, move='random', through=True)), x, y))
+    return out
+
+
+def events_956():
+    out = [at(ev('Memory (chapel)', page([]), page([IF('pfm_get(:ch13_mind).to_i == 2', CHAPEL, [{'erase': True}])], cond=V(5), trigger='autorun'),
+                 page([], cond=V(6))), 0, 0),
+           at(ev('Child', page([], through=True)), 10, 16),
+           at(ev('Veiled woman', page([], through=True)), 9, 16),
+           at(ev('Valen', page([], 'VALEN', 'down', cond=V(5))), 11, 8),
+           at(ev('Ines', page([], 'trainer_CANTOR', 'down', cond=V(5))), 11, 5)]
+    for i, x in enumerate((7, 9, 13, 15), 1):                  # the choir in white along the loft's front row
+        out.append(at(ev('Chorister %d' % i, page([], 'trainer_CANTOR', 'down', cond=V(5))), x, 5))
+    for i, x in enumerate((8, 10, 12, 14), 5):
+        out.append(at(ev('Chorister %d' % i, page([], 'trainer_CANTOR', 'down', cond=V(5))), x, 4))
+    return out
 
 
 def ilsa_desk():
@@ -292,7 +344,8 @@ JAILER_TALK = [IF('$game_variables[@@CH13_STEP] >= 6 && $game_variables[@@CH13_S
 
 
 def events_344():
-    return [at(ev('Veil (cloister)', page([]), page(VEIL, cond=V(6), trigger='autorun'), page([], cond=V(7))), 0, 0)]
+    return [at(ev('Veil (cloister)', page([]), page(VEIL, cond=V(6), trigger='autorun'), page([], cond=V(7))), 0, 0),
+            at(ev('Mindscape (after)', page([]), page(MIND_AFTER, cond=V(5, self='A'), trigger='autorun'), page([], cond=V(6))), 1, 0)]
 
 
 def pages_344(spec):
@@ -344,7 +397,7 @@ WAKE = [
     S('4.times { |i| pbSEPlay("Anim/HealBell", 60, 50 + (i % 2) * 6); pbWait(0.7) }'),    # the Glass Court's bells
     {'wait': 20},
     S('pfm_fade_out(30)'),
-    to(349, 15, 11, 'up')]
+    to(COURT_MAP, 15, 11, 'up')]
 BENCH_REST = [S('if pbConfirmMessage(_INTL("A quiet cushioned alcove for visiting scholars. Take a short breather here?"))\n'
                 '  pbFadeOutIn { $player.heal_party if $player }\n'
                 '  pbMessage(_INTL("You and your Pokémon feel refreshed and calm."))\nend')]
@@ -353,10 +406,8 @@ BENCH = [IF('$game_variables[@@CH13_STEP] == 7 && pfm_get(:ch13_court).to_i == 0
         IF('pbConfirmMessage(_INTL("The Tribunal convenes in the morning. Rest until dawn?")) == true', WAKE)])], BENCH_REST)]
 
 
-# ============================================================================================ 349 the Glass Court (stand-in)
-PALACE_349 = ['Archseer Imre Dask', 'Synod Elder Vael', 'Synod Elder Talia', 'Synod Elder Soren', 'Synod Elder Cassian',
-              'Synod Elder Mirea', 'Synod Elder Halda', 'Synod Charter Plaque', 'Court Herald']
-COURT = {   # name: (sheet, x, y, dir)   the PC stands at the witness rail (15, 11)
+# ============================================================================================ 953 the Glass Court
+COURT = {   # name: (sheet, x, y, dir)   the PC stands at the witness rail (15, 11); 953 keeps the dais of the old set
     'Valen (court)': ('VALEN', 13, 6, 2), 'Ilsa (court)': ('ILSA', 15, 7, 2), 'Clerk (court)': ('NPC 22', 11, 9, 2),
     'Rowan (court)': ('ROWAN', 13, 10, 8), 'Guard (court) 1': ('trainer_WARDGUARD', 12, 10, 8),
     'Guard (court) 2': ('trainer_WARDGUARD', 14, 10, 8),
@@ -511,11 +562,10 @@ CASING = [
     court(3), S('pfm_set(:ch13_corridor)'),
     S('pfm_fade_out(30)'), to(343, 21, 10, 'down')]
 EVIDENCE_PART = [IF('pf_flag(:IRONREACH_EVIDENCE) == true', EVIDENCE + [
-    IF('pfm_get(:ch13_court).to_i == 2 && $game_map.map_id == 349', [court(3), S('pfm_fade_out(30)'), to(343, 21, 10, 'down')])],
+    IF('pfm_get(:ch13_court).to_i == 2 && $game_map.map_id == %d' % COURT_MAP, [court(3), S('pfm_fade_out(30)'), to(343, 21, 10, 'down')])],
     CASING)]
 CAST_IN = [
     S('pfm_fade_out(0)'),
-    S('pfm_erase(%s)' % ', '.join('"%s"' % n for n in PALACE_349)),
     cast(COURT),
     S('pfm_event("Juno (court)").opacity = 0 if pf_choice(:ch13_rowan_testimony) == :condemn && pfm_get(:ch13_court).to_i == 2'),
     moveto('player', 15, 11, 'up'), S('$game_player.center($game_player.x, $game_player.y)')]
@@ -555,14 +605,14 @@ FAULT = [IF('pfm_get(:ch13_court).to_i == 4', CAST_IN + [
     MV('player', ['through_on', {'jump': [-1, 1]}, 'through_off']),
     S('pbSEPlay("Anim/Water3", 100, 60)'), S(DARKWATER % 20),
     S('Prismfall.checkpoint'),
-    court(5), S('pfm_fade_out(20)'), to(355, 16, 15, 'up')], [{'erase': True}])]
+    court(5), S('pfm_fade_out(20)'), to(UNDER_MAP, 16, 15, 'up')], [{'erase': True}])]
 
 
-def events_349():
-    out = [at(ev('Glass Court (stand-in)', page([]), page(TRIBUNAL, cond=V(7), trigger='autorun'),
+def events_953():
+    out = [at(ev('Glass Court', page([]), page(TRIBUNAL, cond=V(7), trigger='autorun'),
                  page(FAULT, cond=V(8), trigger='autorun'), page([], cond=V(9))), 0, 0)]
     for n, (_s, x, y, _d) in COURT.items():
-        out.append(walk_on(n, *({'Valen (court)': (12, 7)}.get(n) or (x, y))))   # Dask stands on the white chair's tile
+        out.append(walk_on(n, x, y))
     for n, x, y in COURT_EXTRA:
         out.append(walk_on(n, x, y))
     return out
@@ -596,9 +646,9 @@ HOUR_AFTER = [IF('pfm_get(:ch13_court).to_i == 3', [
 # the evidence, at 8 to the evening session
 GEMINI_DOORS = [{'script': 'if $game_switches[137]\n  pbMessage(_INTL("THE GLASS COURT ROTUNDA — The great glass dome overhead stands spider-webbed with fractures from the Fault. Accord bailiffs are clearing shattered panes from the steps."))\nelsif $game_variables[134].to_i == 7\n  pbMessage(_INTL("THE GLASS COURT ROTUNDA — The gallery doors gleam beneath the clear glass dome. Within, eighteen choristers wait behind Sovereign Valen\'s white chair."))\n  pbMessage(_INTL("(Court Bailiff: \'Witnesses and Wardens are taking their seats — the tribunal docket is set for morning!\')"))\nelse\n  pbMessage(_INTL("THE GLASS COURT ROTUNDA — Accord High Tribunal Chamber. Presiding: Sovereign Valen. Hosting: Provost Ilsa Marr."))\nend'}]
 DOORS = [IF('$game_variables[@@CH13_STEP] == 7 && pfm_get(:ch13_court).to_i == 2', [
-    S('pbSEPlay("Door enter", 80, 90)'), S('pfm_fade_out(20)'), to(349, 15, 11, 'up')], [
+    S('pbSEPlay("Door enter", 80, 90)'), S('pfm_fade_out(20)'), to(COURT_MAP, 15, 11, 'up')], [
     IF('$game_variables[@@CH13_STEP] == 8 && pfm_get(:ch13_court).to_i < 4', [
-        S('pbSEPlay("Door enter", 80, 90)'), court(4), S('pfm_fade_out(24)'), to(349, 15, 11, 'up')],
+        S('pbSEPlay("Door enter", 80, 90)'), court(4), S('pfm_fade_out(24)'), to(COURT_MAP, 15, 11, 'up')],
         GEMINI_DOORS)])]
 
 
@@ -607,9 +657,7 @@ def events_343():
             walk_on('Ilsa (corridor)', 22, 9)]
 
 
-# ============================================================================================ 355 the undercroft (stand-in)
-PALACE_355 = ['Echo of the First Archseer', 'Item (Spell Tag)', 'Fallen Scholar Echo (West)', 'Fallen Scholar Echo (East)',
-              'Trainer(2)', 'Undercroft Stele']
+# ============================================================================================ 954 the undercroft
 UNDER = {'Rowan (undercroft)': ('ROWAN', 8, 17, 6), 'Marchetti (undercroft)': ('MARCHETTI', 24, 17, 4),
          'Manectric (undercroft)': ('Followers/MANECTRIC', 25, 18, 4), 'Wick (undercroft)': ('WICK', 16, 9, 2),
          'Faithful (undercroft) 1': ('trainer_HOLLOW_GRUNT_M', 15, 8, 2), 'Faithful (undercroft) 2': ('trainer_HOLLOW_GRUNT_F', 17, 8, 2),
@@ -677,7 +725,6 @@ FAULT_MARCHETTI = [
     {'var': ['ROWAN_STATUS', 6]}]
 UNDERCROFT = [IF('pfm_get(:ch13_court).to_i == 5', [
     S('pfm_fade_out(0)'),
-    S('pfm_erase(%s)' % ', '.join('"%s"' % n for n in PALACE_355)),
     cast(UNDER),
     moveto('player', 16, 15, 'up'), S('$game_player.center($game_player.x, $game_player.y)'),
     S('pbBGMFade(1.0)'),
@@ -700,8 +747,8 @@ UNDERCROFT = [IF('pfm_get(:ch13_court).to_i == 5', [
     S('pfm_fade_out(40)'), to(340, 22, 15, 'up')], [{'erase': True}])]
 
 
-def events_355():
-    out = [at(ev('Undercroft (stand-in)', page([]), page(UNDERCROFT, cond=V(8), trigger='autorun'), page([], cond=V(9))), 0, 0)]
+def events_954():
+    out = [at(ev('Undercroft', page([]), page(UNDERCROFT, cond=V(8), trigger='autorun'), page([], cond=V(9))), 0, 0)]
     for n, (_s, x, y, _d) in UNDER.items():
         out.append(walk_on(n, x, y))
     for n, x, y in UNDER_LATE:
@@ -936,8 +983,13 @@ def main():
     print('map 344: %d events' % SL.patch(FILES[344], 344, events_344(), None, TAG))
     for name, pages in pages_344(spec_of(344)).items():
         print('map 344: %s (%d)' % (name, SL.set_pages(FILES[344], 344, name, pages, TAG)))
-    print('map 349: %d events' % SL.patch(FILES[349], 349, events_349(), None, TAG))
-    print('map 355: %d events' % SL.patch(FILES[355], 355, events_355(), None, TAG))
+    # the tribunal, the Fault and the Mindscape play on their own rooms (story_places.py); 349 / 355 get their residents back
+    print('map 349: %d events (the stand-in set cleared)' % SL.patch(FILES[349], 349, [], None, TAG))
+    print('map 355: %d events (the stand-in set cleared)' % SL.patch(FILES[355], 355, [], None, TAG))
+    print('map 953: %d events' % SL.patch(FILES[953], 953, events_953(), None, TAG))
+    print('map 954: %d events' % SL.patch(FILES[954], 954, events_954(), None, TAG))
+    print('map 955: %d events' % SL.patch(FILES[955], 955, events_955(), None, TAG))
+    print('map 956: %d events' % SL.patch(FILES[956], 956, events_956(), None, TAG))
     arena = next(e for e in spec_of(354)['events'] if e.get('name') == ILSA_ARENA)
     gfx = (arena['pages'][0].get('graphic') or {})
     after = page([N('Ilsa', "Come to the Reading Hall when you're ready. I won't enjoy it.")],

@@ -105,76 +105,9 @@ events:
           - {script: Prismfall.checkpoint}
           - {script: 'pfm_tone(230, 230, 240, 0, 30)'}
           - {script: pbBGMFade(2.0)}
-          - {script: 'pfm_memory(:town, 36)'}
-          - {script: 'pfm_tone(0, 0, 0, 0, 0)'}
-          - {script: '3.times { |i| pbSEPlay("Anim/HealBell", 70 - i * 8, 62 + i * 4); pbWait(0.55) }'}
-          - {wait: 40}
-          - 'Child: Mum''s singing. Do you want to see the light?'
-          - 'Child: It''s going to hurt.'
-          - choices: ['"Show me."', '"I''m scared too."', '"...Not yet."']
-            branches:
-            - - {script: 'pf_choose(:ch13_remember, :show)'}
-              - '\pf[PLAYER,neutral]\PN: Show me.'
-              - 'Child: Okay. Hold my hand. Not too tight.'
-            - - {script: 'pf_choose(:ch13_remember, :scared)'}
-              - '\pf[PLAYER,sad]\PN: I''m scared too.'
-              - 'Child: (taking your hand anyway) I know. That''s why I waited for you.'
-            - - {script: 'pf_choose(:ch13_remember, :not_yet)'}
-              - '\pf[PLAYER,sad]\PN: ...Not yet.'
-              - 'Child: (nodding, very seriously) Okay. I''ll keep it. It''s heavy, though. Don''t leave it too long.'
-              - {script: 'pfm_memory(:alone, 30)'}
-              - {script: pbBGSFade(2.0) rescue nil}
-              - {wait: 40}
-              - {script: pfm_memory_off(40)}
-            cancel: 0
-          - if: pf_choice(:ch13_remember) != :not_yet
-            then:
-            - {script: 'pfm_memory(:chapel, 36)'}
-            - {script: 'pbSEPlay("Anim/Sing", 60, 64)'}
-            - {wait: 70}
-            - {script: pfm_memory_note}
-            - {script: pfm_memory_crack}
-            - 'Voice: (a man''s, through the light, very calm) Find the child.'
-            - {script: pfm_memory_curtain}
-            - {script: pfm_memory_off(40)}
-          - switch: [CH13_MINDSCAPE_DONE, true]
-          - {script: $game_map.autoplay}
-          - move:
-              who: Provost Ilsa Marr
-              route:
-              - {script: 'moveto(21, 9)'}
-              - turn_left
-              wait: true
-          - move:
-              who: player
-              route: [turn_right]
-              wait: true
-          - {script: 'pfm_tone(14, 14, 20, 60, 30)'}
-          - {wait: 40}
-          - '\pf[ILSA,sad,dots,Provost Ilsa Marr]Ilsa: (very quietly) The man in white was my father.'
-          - 'Ilsa: I''ve known for ten years.'
-          - 'Ilsa: I read it out of him at my mother''s funeral, the winter after the Glassfall.'
-          - 'Ilsa: I was twenty-one. I never said a word.'
-          - '\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: The truth is a weapon. I''ve kept it sheathed.'
-          - 'Ilsa: Don''t mistake that for mercy.'
-          - move:
-              who: Provost Ilsa Marr
-              route: [turn_down, wait 12, turn_left]
-              wait: true
-          - 'Ilsa: (putting the earmuffs back on) The trial''s in the morning.'
-          - 'Ilsa: He''ll be sitting at the top of the court in that white coat, presiding. And I''ll be sitting next to him, and I''ll be hosting it, and neither
-            of us will say anything at all. That''s the family business.'
-          - if: pf_choice(:ch13_remember) == :not_yet
-            then: ['\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: You said "not yet". That''s allowed.', 'Ilsa: Not everybody''s ready to be five again.', 'Ilsa: I''ll
-                keep the door. It''ll open by itself one day, somewhere worse.', '\pf[ILSA,sad,,Provost Ilsa Marr]Ilsa: I''m sorry about that.']
-          - {script: pfm_fade_out(30)}
-          - move:
-              who: Provost Ilsa Marr
-              route:
-              - {script: 'moveto(20, 8)'}
-              - turn_down
-              wait: true
-          - var: [CH13_STEP, 6]
+          - {wait: 30}
+          - {script: 'pfm_set(:ch13_mind, 1)'}
+          - transfer: {map: 955, x: 17, y: 23, dir: up}
           else:
           - if: $game_variables[@@CH13_STEP] >= 10
             then: ['Ilsa: Take the Secret Articles north to Cragholm and find Bastian Ore. He was there in AF 290.']
@@ -471,5 +404,80 @@ events:
     cond:
       var: [CH13_STEP, 7]
   at: [0, 0]
+  story: ch13
+- type: event
+  name: Mindscape (after)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pfm_tone(230, 230, 240, 0, 0)'}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(20, 9)'}
+        - turn_up
+        wait: true
+    - switch: [CH13_MINDSCAPE_DONE, true]
+    - {script: $game_map.autoplay}
+    - move:
+        who: Provost Ilsa Marr
+        route:
+        - {script: 'moveto(21, 9)'}
+        - turn_left
+        wait: true
+    - move:
+        who: Provost Ilsa Marr
+        route:
+        - graphic: [kneel_ILSA, 0, 4, 0]
+        wait: true
+    - move:
+        who: player
+        route: [turn_right]
+        wait: true
+    - {script: 'pfm_tone(14, 14, 20, 60, 30)'}
+    - {wait: 40}
+    - '\pf[ILSA,sad,dots,Provost Ilsa Marr]Ilsa: (very quietly) The man in white was my father.'
+    - 'Ilsa: I''ve known for ten years.'
+    - 'Ilsa: I read it out of him at my mother''s funeral, the winter after the Glassfall.'
+    - 'Ilsa: I was twenty-one. I never said a word.'
+    - '\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: The truth is a weapon. I''ve kept it sheathed.'
+    - 'Ilsa: Don''t mistake that for mercy.'
+    - move:
+        who: Provost Ilsa Marr
+        route:
+        - graphic: [ILSA, 0, 4, 0]
+        - turn_down
+        - wait 12
+        - turn_left
+        wait: true
+    - 'Ilsa: (putting the earmuffs back on) The trial''s in the morning.'
+    - 'Ilsa: He''ll be sitting at the top of the court in that white coat, presiding. And I''ll be sitting next to him, and I''ll be hosting it, and neither of us
+      will say anything at all. That''s the family business.'
+    - if: pf_choice(:ch13_remember) == :not_yet
+      then: ['\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: You said "not yet". That''s allowed.', 'Ilsa: Not everybody''s ready to be five again.', 'Ilsa: I''ll keep
+          the door. It''ll open by itself one day, somewhere worse.', '\pf[ILSA,sad,,Provost Ilsa Marr]Ilsa: I''m sorry about that.']
+    - {script: pfm_fade_out(30)}
+    - move:
+        who: Provost Ilsa Marr
+        route:
+        - {script: 'moveto(20, 8)'}
+        - turn_down
+        wait: true
+    - {script: 'pfm_set(:ch13_mind, 0)'}
+    - selfswitch: [A, false]
+    - var: [CH13_STEP, 6]
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH13_STEP, 5]
+      self: A
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH13_STEP, 6]
+  at: [1, 0]
   story: ch13
 raw: data/raw/344.npy

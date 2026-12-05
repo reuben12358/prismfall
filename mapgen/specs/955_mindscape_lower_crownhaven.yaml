@@ -21,3 +21,163 @@ events:
   pages:
   - commands: ['The chapel''s doors. Inside, eighteen voices on one long note.']
     trigger: action
+- type: event
+  name: Memory (street)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: pfm_get(:ch13_mind).to_i == 1
+      then:
+      - {script: 'pfm_tone(230, 230, 240, 0, 0)'}
+      - {script: pfm_mind_child("Child")}
+      - {script: pfm_mind_frost}
+      - move:
+          who: player
+          route:
+          - {script: 'moveto(17, 23)'}
+          - turn_up
+          wait: true
+      - {script: 'pfm_tone(44, 40, 30, 0, 40)'}
+      - {script: '3.times { |i| pbSEPlay("Anim/HealBell", 70 - i * 8, 62 + i * 4); pbWait(0.55) }'}
+      - raw:
+        - 203
+        - [8, 8, 3]
+      - {wait: 30}
+      - {script: pfm_pan_home(24)}
+      - move:
+          who: player
+          route: [up, up, up, up, up, left, left, left, left, left, left, left, turn_up]
+          wait: true
+      - {wait: 20}
+      - move:
+          who: Child
+          route: [turn_down]
+          wait: true
+      - {wait: 30}
+      - 'Child: Mum''s singing. Do you want to see the light?'
+      - 'Child: It''s going to hurt.'
+      - choices: ['"Show me."', '"I''m scared too."', '"...Not yet."']
+        branches:
+        - - {script: 'pf_choose(:ch13_remember, :show)'}
+          - '\pf[PLAYER,neutral]\PN: Show me.'
+          - 'Child: Okay. Hold my hand. Not too tight.'
+        - - {script: 'pf_choose(:ch13_remember, :scared)'}
+          - '\pf[PLAYER,sad]\PN: I''m scared too.'
+          - 'Child: (taking your hand anyway) I know. That''s why I waited for you.'
+        - - {script: 'pf_choose(:ch13_remember, :not_yet)'}
+          - '\pf[PLAYER,sad]\PN: ...Not yet.'
+          - 'Child: (nodding, very seriously) Okay. I''ll keep it. It''s heavy, though. Don''t leave it too long.'
+          - move:
+              who: Child
+              route: [turn_down, wait 30]
+              wait: true
+          - {script: pbBGMFade(2.0)}
+          - {wait: 40}
+          - {script: 'pfm_tone(230, 230, 240, 0, 40)'}
+          - {wait: 50}
+        cancel: 0
+      - if: pf_choice(:ch13_remember) != :not_yet
+        then:
+        - move:
+            who: Child
+            route:
+            - turn_up
+            - through_on
+            - up
+            - {opacity: 0}
+            wait: true
+        - move:
+            who: player
+            route: [up]
+            wait: true
+        - {script: 'pbSEPlay("Door enter", 70, 90)'}
+        - {script: pfm_fade_out(20)}
+        - {script: 'pfm_set(:ch13_mind, 2)'}
+        - transfer: {map: 956, x: 11, y: 16, dir: up}
+        else:
+        - {script: 'pfm_self_on(344, "Mindscape (after)")'}
+        - transfer: {map: 344, x: 20, y: 9, dir: up}
+      else:
+      - {erase: true}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH13_STEP, 5]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH13_STEP, 6]
+  at: [0, 0]
+  story: ch13
+- type: event
+  name: Child
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [10, 17]
+  story: ch13
+- type: event
+  name: Townsfolk 1
+  pages:
+  - commands: []
+    trigger: action
+    move: random
+    graphic: {sprite: NPC 03, dir: right}
+    through: true
+  at: [6, 21]
+  story: ch13
+- type: event
+  name: Townsfolk 2
+  pages:
+  - commands: []
+    trigger: action
+    move: random
+    graphic: {sprite: NPC 16, dir: left}
+    through: true
+  at: [18, 19]
+  story: ch13
+- type: event
+  name: Townsfolk 3
+  pages:
+  - commands: []
+    trigger: action
+    move: random
+    graphic: {sprite: NPC 07, dir: up}
+    through: true
+  at: [22, 21]
+  story: ch13
+- type: event
+  name: Townsfolk 4
+  pages:
+  - commands: []
+    trigger: action
+    move: random
+    graphic: {sprite: NPC 11, dir: up}
+    through: true
+  at: [12, 20]
+  story: ch13
+- type: event
+  name: Townsfolk 5
+  pages:
+  - commands: []
+    trigger: action
+    move: random
+    graphic: {sprite: NPC 19, dir: left}
+    through: true
+  at: [24, 18]
+  story: ch13
+- type: event
+  name: Townsfolk 6
+  pages:
+  - commands: []
+    trigger: action
+    move: random
+    graphic: {sprite: NPC 22, dir: up}
+    through: true
+  at: [20, 23]
+  story: ch13

@@ -30,3 +30,205 @@ events:
   at: [12, 18]
   to: {map: 955, x: 10, y: 17, dir: down}
   se: Door exit
+- type: event
+  name: Memory (chapel)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: pfm_get(:ch13_mind).to_i == 2
+      then:
+      - {script: pfm_mind_child("Child")}
+      - move:
+          who: Child
+          route:
+          - {script: 'moveto(10, 16)'}
+          - turn_up
+          wait: true
+      - move:
+          who: player
+          route:
+          - {script: 'moveto(11, 16)'}
+          - turn_up
+          wait: true
+      - {script: 'pfm_tone(40, 36, 24, 0, 0)'}
+      - {script: pfm_fade_in(30)}
+      - {script: 'pbSEPlay("Anim/Sing", 60, 64)'}
+      - raw:
+        - 203
+        - [8, 7, 3]
+      - move:
+          who: Ines
+          route: [step_anime_on]
+          wait: false
+      - {wait: 60}
+      - raw:
+        - 203
+        - [8, 3, 2]
+      - {script: 'pbSEPlay("Prism Arena Swell", 40, 50)'}
+      - {wait: 50}
+      - {script: pfm_pan_home(24)}
+      - {script: pfm_mind_crown(true)}
+      - {wait: 50}
+      - {script: pfm_memory_note}
+      - {script: 'pfm_mind_crack("Valen", "Child")'}
+      - move:
+          who: Veiled woman
+          route:
+          - graphic: [MORWEN, 0, 6, 0]
+          - {opacity: 255}
+          - through_on
+          - {speed: 5}
+          - jump: [1, 0]
+          wait: true
+      - {script: pfm_mind_splash("Veiled woman")}
+      - 'Voice: (a man''s, through the light, very calm) Find the child.'
+      - {script: pfm_memory_curtain}
+      - {script: pfm_memory_off(40)}
+      - {script: 'pfm_tone(230, 230, 240, 0, 0)'}
+      - {script: pfm_mind_crown(false)}
+      - {script: 'pfm_set(:ch13_mind, 3)'}
+      - {script: 'pfm_self_on(344, "Mindscape (after)")'}
+      - transfer: {map: 344, x: 20, y: 9, dir: up}
+      else:
+      - {erase: true}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH13_STEP, 5]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH13_STEP, 6]
+  at: [0, 0]
+  story: ch13
+- type: event
+  name: Child
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [10, 16]
+  story: ch13
+- type: event
+  name: Veiled woman
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [9, 16]
+  story: ch13
+- type: event
+  name: Valen
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: VALEN, dir: down}
+    cond:
+      var: [CH13_STEP, 5]
+  at: [11, 8]
+  story: ch13
+- type: event
+  name: Ines
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_CANTOR, dir: down}
+    cond:
+      var: [CH13_STEP, 5]
+  at: [11, 5]
+  story: ch13
+- type: event
+  name: Chorister 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_CANTOR, dir: down}
+    cond:
+      var: [CH13_STEP, 5]
+  at: [7, 5]
+  story: ch13
+- type: event
+  name: Chorister 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_CANTOR, dir: down}
+    cond:
+      var: [CH13_STEP, 5]
+  at: [9, 5]
+  story: ch13
+- type: event
+  name: Chorister 3
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_CANTOR, dir: down}
+    cond:
+      var: [CH13_STEP, 5]
+  at: [13, 5]
+  story: ch13
+- type: event
+  name: Chorister 4
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_CANTOR, dir: down}
+    cond:
+      var: [CH13_STEP, 5]
+  at: [15, 5]
+  story: ch13
+- type: event
+  name: Chorister 5
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_CANTOR, dir: down}
+    cond:
+      var: [CH13_STEP, 5]
+  at: [8, 4]
+  story: ch13
+- type: event
+  name: Chorister 6
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_CANTOR, dir: down}
+    cond:
+      var: [CH13_STEP, 5]
+  at: [10, 4]
+  story: ch13
+- type: event
+  name: Chorister 7
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_CANTOR, dir: down}
+    cond:
+      var: [CH13_STEP, 5]
+  at: [12, 4]
+  story: ch13
+- type: event
+  name: Chorister 8
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_CANTOR, dir: down}
+    cond:
+      var: [CH13_STEP, 5]
+  at: [14, 4]
+  story: ch13

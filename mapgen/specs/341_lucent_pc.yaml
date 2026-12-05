@@ -2263,7 +2263,7 @@ events:
           - {script: '4.times { |i| pbSEPlay("Anim/HealBell", 60, 50 + (i % 2) * 6); pbWait(0.7) }'}
           - {wait: 20}
           - {script: pfm_fade_out(30)}
-          - transfer: {map: 349, x: 15, y: 11, dir: up}
+          - transfer: {map: 953, x: 15, y: 11, dir: up}
       else:
       - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove for visiting scholars. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party\
           \ if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
@@ -2296,7 +2296,7 @@ events:
           - {script: '4.times { |i| pbSEPlay("Anim/HealBell", 60, 50 + (i % 2) * 6); pbWait(0.7) }'}
           - {wait: 20}
           - {script: pfm_fade_out(30)}
-          - transfer: {map: 349, x: 15, y: 11, dir: up}
+          - transfer: {map: 953, x: 15, y: 11, dir: up}
       else:
       - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove for visiting scholars. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party\
           \ if $player }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}

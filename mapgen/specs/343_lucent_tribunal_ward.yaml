@@ -39,14 +39,14 @@ events:
       then:
       - {script: 'pbSEPlay("Door enter", 80, 90)'}
       - {script: pfm_fade_out(20)}
-      - transfer: {map: 349, x: 15, y: 11, dir: up}
+      - transfer: {map: 953, x: 15, y: 11, dir: up}
       else:
       - if: $game_variables[@@CH13_STEP] == 8 && pfm_get(:ch13_court).to_i < 4
         then:
         - {script: 'pbSEPlay("Door enter", 80, 90)'}
         - {script: 'pfm_set(:ch13_court, 4)'}
         - {script: pfm_fade_out(24)}
-        - transfer: {map: 349, x: 15, y: 11, dir: up}
+        - transfer: {map: 953, x: 15, y: 11, dir: up}
         else:
         - {script: "if $game_switches[137]\n  pbMessage(_INTL(\"THE GLASS COURT ROTUNDA — The great glass dome overhead stands spider-webbed with fractures from the\
             \ Fault. Accord bailiffs are clearing shattered panes from the steps.\"))\nelsif $game_variables[134].to_i == 7\n  pbMessage(_INTL(\"THE GLASS COURT ROTUNDA\
