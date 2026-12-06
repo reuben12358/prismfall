@@ -167,6 +167,9 @@ events:
     - '\pf[KASSAN,neutral,,Prince-Elector Kassan (Ch14)]Kassan: The well? Sahar''s well? Regrettable.'
     - 'Kassan: Meridian assures me the drill has found nothing but warm rock.'
     - 'Kassan: Warm rock is very good for the economy.'
+    - {script: '$game_variables[109] = 1 if $game_variables[109].to_i < 1
+
+        $game_map.need_refresh = true'}
     - var: [CH14_STEP, 11]
     - selfswitch: [A, true]
     trigger: autorun

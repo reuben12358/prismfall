@@ -788,6 +788,9 @@ def retrain(mid):
 
 
 # ============================================================================================ Duneholt (200-214)
+# V109 DUNEHOLT_WELL = 1 (dry), never back down from 2 (a player who came into town another way and reaches the bazaar
+# after Groudon; the Lease sets it too, so the well is dry by CH14_STEP 11 whichever gate you used)
+WELL_DRY = '$game_variables[109] = 1 if $game_variables[109].to_i < 1\n$game_map.need_refresh = true'
 QUEUE = ['Water queue %d' % i for i in (1, 2, 3, 4)]
 CARAVAN = [('Caravan-mother (leaving)', 'NPC 04'), ('Caravan woman (leaving)', 'NPC 22'), ('Drover (leaving)', 'NPC 03'),
            ('Drover 2 (leaving)', 'NPC 17')]
@@ -806,12 +809,12 @@ WAR_EDGE = [
     MV(CARAVAN[2][0], ['through_on', {'speed': 3}, 'wait 16'] + ['right'] * 20 + [{'opacity': 0}], wait=False),
     MV(CARAVAN[3][0], ['through_on', {'speed': 3}, 'wait 24'] + ['right'] * 20 + [{'opacity': 0}], wait=False),
     pan(6, 6, 3), {'wait': 70}, S('pfm_pan_home(40)'),
-    {'var': ['DUNEHOLT_WELL', 1]}, {'selfswitch': ['A', True]}]
+    S(WELL_DRY), {'selfswitch': ['A', True]}]
 
 
 def events_200():
     out = [at(ev('Duneholt at the War\'s Edge (Ch14)', page([]), page(WAR_EDGE, cond=V(10), trigger='autorun'),
-                 page([], cond=V(10, self='A'))), 5, 0)]
+                 page([], cond=V(10, self='A')), page([], cond=V(12))), 5, 0)]
     out += [walk_on(q, 6 + i, 0) for i, q in enumerate(QUEUE)]
     out += [walk_on(n, 10 + i, 0) for i, (n, _) in enumerate(CARAVAN)]
     return out
@@ -845,7 +848,7 @@ LEASE = [
     say('KASSAN', "The well? Sahar's well? Regrettable.", KASSAN),                  # lightly, to you only
     N('Kassan', "Meridian assures me the drill has found nothing but warm rock."),
     N('Kassan', "Warm rock is very good for the economy."),
-    {'var': [STEP, 11]}, {'selfswitch': ['A', True]}]
+    S(WELL_DRY), {'var': [STEP, 11]}, {'selfswitch': ['A', True]}]
 KASSAN_IDLE = [say('KASSAN', "Warm rock is very good for the economy.", KASSAN, 'smug')]
 
 

@@ -421,7 +421,9 @@ events:
       - [6, 6, 3]
     - {wait: 70}
     - {script: pfm_pan_home(40)}
-    - var: [DUNEHOLT_WELL, 1]
+    - {script: '$game_variables[109] = 1 if $game_variables[109].to_i < 1
+
+        $game_map.need_refresh = true'}
     - selfswitch: [A, true]
     trigger: autorun
     move: fixed
@@ -433,6 +435,11 @@ events:
     cond:
       var: [CH14_STEP, 10]
       self: A
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 12]
   at: [5, 0]
   story: ch14
 - type: event

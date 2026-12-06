@@ -657,6 +657,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch14story")
       if DemoRun.auto
         names = (@opponent || []).map { |t| "#{t.trainer_type}/#{t.name}/#{t.version rescue '?'}" }
         names += (@player || [])[1..-1].to_a.map { |t| "ally #{t.trainer_type}/#{t.name}" } rescue nil
+        names = ["wild #{(pbParty(1).map { |pk| "#{pk.species} #{pk.level}" }.join(' + ') rescue '?')}"] if names.empty?
         DemoRun.log("battle vs #{names.join(' + ')}")
         Ch14Cap.battles << names
         60.times { @scene.pbUpdate rescue Graphics.update }
