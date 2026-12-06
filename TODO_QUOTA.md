@@ -603,3 +603,14 @@ Order after a regenerate: story_places.py, then the three layers, then build.*
   time and the story layers stage those beats themselves. Later chapters' places with no map, NOT built: Ch15's caravan
   well for `:exchange` (script: a small map or 926), Ch16's Cogsworth clock-tower interior (400 has its door as a sign),
   Ch19's Skaldfast great hall (`:war_terms`). 133 (the Spindle) is in maps.json and not built.
+
+## Coordinator: for the final end-to-end chain run (2026-12-05)
+- [ ] Gym 8's boulders: the Ch9 plan sets `$PokemonMap.strengthUsed = true` by hand because the walk's party (battles
+      are skipped, so it never grows) has no Strength user. Sahar's excavators give Strength in Ch6. The walker should
+      get and use Strength the way a player does (learn it from what Ch6 gives, use it on a boulder), not set the flag.
+- [ ] Ch10 and Ch11 were each walked in two sittings (resumed from the walk's own mid save). The final chain run walks
+      each in one sitting.
+- [ ] Ch9 has not been re-walked since Gemini re-dressed 264/265 (same exits, events and reach).
+- [ ] 265 can be skipped by walking 260 -> 263 directly at CH9_STEP 6 (Teo's build-up is missed): gate or accept.
+- [ ] `GO_FINE_PRINT` (Interlude III): play the real game-over screen and reload once.
+- [ ] 596 Brassfall Union Hall: walk it in the Ch5 stretch (ACT1_FROM=ch5).
