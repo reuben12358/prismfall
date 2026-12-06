@@ -418,24 +418,25 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch14story")
                          DemoRun.mon(:GARDEVOIR, 63, [:PSYCHIC, :MOONBLAST, :THUNDERBOLT, :PROTECT])]
         12.times { |i| $player.badges[i] = true }
         $game_variables[101] = 4; $game_variables[102] = 14; $game_variables[134] = 10; $game_variables[115] = 2
-        pf_choose(:ch13_fault, (ENV["CH14_FAULT"] || "rowan").to_sym)
-        pfm_item(:SPLITTER_CASING, 1, "Splitter Casing") if ENV["CH14_CASING"] != "0"
         self.auto = true
         case from
         when "gym"
-          $game_variables[135] = 6; pfm_set(:ch14_meal)
+          $game_variables[135] = 6
           c14_place(360, 64, 16, 8)
+          pfm_set(:ch14_meal)
         when "raid"
           $game_variables[135] = 9; $game_switches[138] = true; $player.badges[12] = true
-          pf_choose(:ch14_telemetry, :sabotage)
           c14_place(363, 7, 29, 8)
+          pf_choose(:ch14_telemetry, :sabotage)
         when "duneholt"
           $game_variables[135] = 11; $game_switches[138] = true; $game_switches[139] = true; $player.badges[12] = true
           $game_variables[109] = 1
-          pf_choose(:ch14_telemetry, :sabotage); pf_choose(:ch14_marchetti, :none); pfm_set(:ch14_thistle_held)
           c14_place(204, 21, 16, 2)
+          pf_choose(:ch14_telemetry, :sabotage); pf_choose(:ch14_marchetti, :none); pfm_set(:ch14_thistle_held)
         else c14_fail("CH14_FROM=#{from}?")
         end
+        pf_choose(:ch13_fault, (ENV["CH14_FAULT"] || "rowan").to_sym)   # earlier chapters' inputs, once the map is up
+        pfm_item(:SPLITTER_CASING, 1, "Splitter Casing") if ENV["CH14_CASING"] != "0"
         log("RESULT BY HAND (a CH14_FROM start, not the chain): from=#{from} #{c14_state}")
       end
       c14_shots_on

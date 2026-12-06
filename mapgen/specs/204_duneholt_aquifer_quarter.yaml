@@ -1591,6 +1591,7 @@ events:
       - 'Sahar''s Foreman: Ropes aren''t rigged yet. Nobody goes down till the crew''s ready.'
     trigger: action
     move: fixed
+    graphic: {sprite: '', dir: down, tile: 18118}
     cond:
       var: [CH14_STEP, 11]
   at: [21, 18]

@@ -922,7 +922,8 @@ KEEPER_DRY = [N('Well-keeper', "Six hundred years, there was water at the bottom
 def events_204():
     out = [at(ev('The Well-head (Ch14)', page([]), page(WELLHEAD, cond=V(12), trigger='autorun'),
                  page([], cond=V(12, self='A'))), 5, 0),
-           at(ev('Down the Dry Well (Ch14)', page([]), page(DRY_WELL, cond=V(11))), 21, 18)]
+           # the rope down, rigged at the coping (Gemini's rope tile, solid: you face it and press)
+           at(ev('Down the Dry Well (Ch14)', page([]), page(DRY_WELL, cond=V(11), tile=18118)), 21, 18)]
     out += [walk_on(n, 6 + i, 0) for i, n in enumerate(WELLHEAD_CAST)]
     return out
 
