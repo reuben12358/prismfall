@@ -1,0 +1,582 @@
+{
+ "game_overs": [
+  {
+   "id": "GO_HOMEWARD",
+   "title": "Homeward",
+   "hint": "Prologue. Edda asks twice.",
+   "epitaph": "You went home. The lights went out one by one, and you watched them from the other shore.",
+   "how": "Prologue. 109 the Dovetail: the rail (Voss, PRO_FERRY_DONE, the checkpoint), the gangway, 100: Edda asks twice.",
+   "answers": [
+    "I want to go back.",
+    "Take me back."
+   ],
+   "start": "HAND-BUILT new game on 109 at 12,7",
+   "fired": true,
+   "at": {
+    "map": 100,
+    "x": 34,
+    "y": 51
+   },
+   "load_offered": true,
+   "ledger": true,
+   "reload": {
+    "map": 109,
+    "x": 12,
+    "y": 6
+   },
+   "after_reload": "free",
+   "clip": "go_homeward.gif"
+  },
+  {
+   "id": "GO_ORCHARD",
+   "title": "Two in the Orchard",
+   "hint": "Ch1. Some hands shouldn't be held through a Veil.",
+   "epitaph": "She trusted you. That was the whole problem.",
+   "how": "Ch1. 522 the Glassed Orchard: the arrival (the Veil), then Juno from inside it.",
+   "answers": [
+    "Take her hand."
+   ],
+   "start": "HAND-BUILT new game on 522 at 2,37",
+   "fired": true,
+   "at": {
+    "map": 522,
+    "x": 4,
+    "y": 35
+   },
+   "load_offered": true,
+   "ledger": true,
+   "reload": {
+    "map": 522,
+    "x": 4,
+    "y": 35
+   },
+   "after_reload": "free",
+   "choice_after_reload": [
+    "No. Stay there.",
+    "Take her hand."
+   ],
+   "note": "Recording it found it could not be triggered at all (Juno stood two tiles from the Veil), and that its checkpoint sat after the fatal answer, so a reload died again at once. Both fixed (story_gameovers.py); the glass is staged instead of printed.",
+   "clip": "go_orchard.gif"
+  },
+  {
+   "id": "GO_CURTAIN_CALL",
+   "title": "Curtain Call",
+   "hint": "Ch3. The butler mouths a word.",
+   "epitaph": "Your notices were excellent. The run has not closed. It never will.",
+   "how": "Ch3 (optional). 547 Thistledown Manor, the attic: Dame Rosamund's offer after the three scenes.",
+   "answers": [
+    "I'd love to."
+   ],
+   "start": "HAND-BUILT new game on 547 at 4,11",
+   "fired": true,
+   "at": {
+    "map": 547,
+    "x": 17,
+    "y": 6
+   },
+   "load_offered": true,
+   "ledger": true,
+   "reload": {
+    "map": 547,
+    "x": 17,
+    "y": 6
+   },
+   "clip": "go_curtain_call.gif"
+  },
+  {
+   "id": "GO_LIVE_WIRE",
+   "title": "Live Wire",
+   "hint": "Ch5. Rook shouts about hands.",
+   "epitaph": "Even you weren't made to hold lightning bare.",
+   "how": "Ch5. 952 the Plate Vault: the Shatter, the Overcharged Electivire, its bar-break prompt.",
+   "answers": [
+    "Grab the cracked Plate and run."
+   ],
+   "start": "chain save act1_saves/ch5c (it ends on 193 10,8; badges 4, party DONPHAN31,GLISCOR31,SWAMPERT31), then set by hand: on 952 at 12,17",
+   "fired": true,
+   "at": {
+    "map": 952,
+    "x": 12,
+    "y": 12
+   },
+   "load_offered": true,
+   "ledger": true,
+   "reload": {
+    "map": 952,
+    "x": 12,
+    "y": 17
+   },
+   "after_reload": "free",
+   "choice_after_reload": [
+    "Hold the line.",
+    "Grab the cracked Plate and run."
+   ],
+   "note": "Recording it found that after “Load last save” the vault scene started again by itself, with the party as the lost fight left it, and saved over the save before the reload happened. Fixed in the engine (Core 017): nothing starts once a game over has called the title.",
+   "clip": "go_live_wire.gif"
+  },
+  {
+   "id": "GO_SINKFIELD",
+   "title": "Sinkfield",
+   "hint": "Ch6. Walk the bones, never the sand.",
+   "epitaph": "The desert kept you. Somewhere else.",
+   "how": "Ch6 (optional). 628 Sinkfield: the entrance checkpoint, Sahar's third warning, the glint.",
+   "answers": [
+    "Yes",
+    "Yes",
+    "Yes"
+   ],
+   "start": "chain save ch5_end (it ends on 182 5,8; badges 4, party BULBASAUR5,EEVEE10), then set by hand: on 628 at 18,28",
+   "fired": true,
+   "at": {
+    "map": 628,
+    "x": 22,
+    "y": 17
+   },
+   "load_offered": true,
+   "ledger": true,
+   "reload": {
+    "map": 628,
+    "x": 18,
+    "y": 26
+   },
+   "after_reload": "free",
+   "clip": "go_sinkfield.gif"
+  },
+  {
+   "id": "GO_SWEET_TOOTH",
+   "title": "Sweet Tooth",
+   "hint": "Ch7. The third offer is the sweetest.",
+   "epitaph": "You were so happy. You never wondered why again.",
+   "how": "Ch7. 220 Mirefen: the third offer, \"the pink\", on the Center steps.",
+   "answers": [
+    "Take it.",
+    "Take it."
+   ],
+   "start": "chain save ch6_end (it ends on 620 65,35; badges 5, party BULBASAUR5,EEVEE10), then set by hand: on 220 at 8,16",
+   "fired": false,
+   "problem": "the clip did not reach the game over: after 6001 frames: map=220 pos=9,17 run=false msg=true",
+   "note": "Not recorded yet: the clip's hand-built start leaves a message flag set on Mirefen and the vendor cannot be spoken to. The trigger itself is untested.",
+   "clip": null
+  },
+  {
+   "id": "GO_LET_THEM_LISTEN",
+   "title": "Let Them Listen",
+   "hint": "Ch8. A Hammer offers you the last word.",
+   "epitaph": "They listened. There was no one left to tell.",
+   "how": "Ch8. 255 the Tap Chamber: the Caldera Crisis; the Hammer's detonator after the double battle.",
+   "answers": [
+    "(Turn the key.)"
+   ],
+   "start": "chain save ch7_end (it ends on 220 16,8; badges 6, party BULBASAUR5,EEVEE10), then set by hand: on 255 at 13,18",
+   "fired": true,
+   "at": {
+    "map": 255,
+    "x": 13,
+    "y": 17
+   },
+   "load_offered": true,
+   "ledger": true,
+   "reload": {
+    "map": 255,
+    "x": 13,
+    "y": 17
+   },
+   "after_reload": "still in the event after 2 frames",
+   "clip": "go_let_them_listen.gif"
+  },
+  {
+   "id": "GO_PULL_THE_NAIL",
+   "title": "Pull the Nail",
+   "hint": "Ch9. Only the Hollow's friends are asked.",
+   "epitaph": "You pulled the nail. The whole house came down.",
+   "how": "Ch9. 265 the Old Aurel Shafts: \"Somewhere Useful\" (Teo), then Sable, who only asks the Hollow's friends.",
+   "answers": [
+    "Take it.",
+    "Take it."
+   ],
+   "start": "chain save ch9_mid_gym (it ends on 270 10,15; badges 7, party BULBASAUR5,EEVEE10), then set by hand: on 265 at 15,21",
+   "fired": true,
+   "at": {
+    "map": 265,
+    "x": 15,
+    "y": 13
+   },
+   "load_offered": true,
+   "ledger": true,
+   "reload": {
+    "map": 265,
+    "x": 15,
+    "y": 13
+   },
+   "after_reload": "free",
+   "choice_after_reload": [
+    "Take it.",
+    "No."
+   ],
+   "clip": "go_pull_the_nail.gif"
+  },
+  {
+   "id": "GO_LOYAL",
+   "title": "Loyal",
+   "hint": "Ch10. Side with the heroes of the pageant.",
+   "epitaph": "You believed the story everyone told. So did the people who wrote it.",
+   "how": "Ch10. 294 -> 708 the Bride Grove: the Veil (the checkpoint), the root path, the Ogre, Juno, the Loyal Three.",
+   "answers": [
+    "Stand with the Three.",
+    "Stand with them."
+   ],
+   "start": "chain save ch10_mid_grove (it ends on 294 20,22; badges 8, party BULBASAUR5,EEVEE10), then set by hand: on 294 at 20,22",
+   "fired": true,
+   "at": {
+    "map": 708,
+    "x": 26,
+    "y": 33
+   },
+   "load_offered": true,
+   "ledger": true,
+   "reload": {
+    "map": 708,
+    "x": 14,
+    "y": 3
+   },
+   "after_reload": "free",
+   "clip": "go_loyal.gif"
+  },
+  {
+   "id": "GO_WEATHER",
+   "title": "Weather",
+   "hint": "Ch11. When the lake breathes, run.",
+   "epitaph": "You tried to fight the sea. The sea didn't notice. In spring, Rimeholt carved your name on the ice wall, and the thaw took that too.",
+   "how": "",
+   "answers": [
+    "Rest here tonight.",
+    "Pull Tage off the platform",
+    "Fight it now.",
+    "Fight it."
+   ],
+   "start": "chain save ch11_mid_rimeholt (it ends on 303 17,19; badges 10, party BULBASAUR5,EEVEE10), then set by hand: on 301 at 7,8",
+   "note": "Not recorded yet: same route as Thin Ice.",
+   "clip": null
+  },
+  {
+   "id": "GO_THIN_ICE",
+   "title": "Thin Ice",
+   "hint": "Ch11. Ice remembers every weight.",
+   "epitaph": "You went back for the proof. The lake kept it, and you.",
+   "how": "",
+   "answers": [
+    "Rest here tonight.",
+    "Go back for it.",
+    "Go in."
+   ],
+   "start": "chain save ch11_mid_rimeholt (it ends on 303 17,19; badges 10, party BULBASAUR5,EEVEE10), then set by hand: on 301 at 7,8",
+   "fired": false,
+   "problem": "the clip did not reach the game over: after 60001 frames: map=301 pos=3,10 run=false msg=false",
+   "note": "Not recorded yet: the clip's route from the Rimeholt Center to the Lattice is out of date.",
+   "clip": null
+  },
+  {
+   "id": "GO_FINE_PRINT",
+   "title": "Read the Fine Print",
+   "hint": "Interlude III. Calla glances at a drawer.",
+   "epitaph": "Kestrel Vane was reported missing the next morning. Meridian offered a reward.",
+   "how": "Interlude III (as Kestrel). 321 the bench at CH12_STEP 8 (the checkpoint), 983 Voss's office: the drawer.",
+   "answers": [
+    "Open it."
+   ],
+   "start": "HAND-BUILT new game on 321 at 7,8",
+   "fired": true,
+   "at": {
+    "map": 983,
+    "x": 8,
+    "y": 8
+   },
+   "load_offered": true,
+   "ledger": true,
+   "reload": {
+    "map": 321,
+    "x": 3,
+    "y": 10
+   },
+   "after_reload": "free",
+   "clip": "go_fine_print.gif"
+  },
+  {
+   "id": "GO_LOOKING_BACK",
+   "title": "Looking Back",
+   "hint": "Ch13. Dask's one rule.",
+   "epitaph": "You looked back. Now you're the reflection, and something else is wearing your face to the Festival.",
+   "how": "Ch13. 742 the Mirror Mere (Dask's one rule, the checkpoint) -> 743 the Threshold: Juno's voice behind you.",
+   "answers": [
+    "Look back.",
+    "Yes."
+   ],
+   "start": "chain save ch12_end (it ends on 740 37,23; badges 11, party BULBASAUR5,EEVEE10), then set by hand: on 742 at 33,14",
+   "fired": true,
+   "at": {
+    "map": 743,
+    "x": 38,
+    "y": 24
+   },
+   "load_offered": true,
+   "ledger": true,
+   "reload": {
+    "map": 742,
+    "x": 33,
+    "y": 12
+   },
+   "after_reload": "free",
+   "clip": "go_looking_back.gif"
+  },
+  {
+   "id": "GO_WILLING",
+   "title": "Willing",
+   "hint": "Ch14. Never, ever let them examine you.",
+   "epitaph": "The exam was painless, as promised. You've been asleep since. Meridian sends flowers.",
+   "how": "Ch14. 363 the Lift Galleries: the raid; Dr Quent's \"painless\" examination.",
+   "answers": [
+    "Let him look."
+   ],
+   "start": "HAND-BUILT new game on 363 at 7,29",
+   "fired": true,
+   "at": {
+    "map": 363,
+    "x": 10,
+    "y": 29
+   },
+   "load_offered": true,
+   "ledger": true,
+   "reload": {
+    "map": 363,
+    "x": 7,
+    "y": 28
+   },
+   "after_reload": "free",
+   "choice_after_reload": [
+    "Let him look.",
+    "No."
+   ],
+   "clip": "go_willing.gif"
+  },
+  {
+   "id": "GO_ECHO",
+   "title": "Echo",
+   "hint": "Ch15. Echoes are a door that opens one way.",
+   "epitaph": "You stayed for the song. Gravenmoor has one more echo now. It sings harmony.",
+   "how": "Ch15. 391 the Living Nave: CE-1 (5 -> 6, the checkpoint), then the echo still singing in the Choir loft.",
+   "answers": [
+    "Stay.",
+    "Stay.",
+    "Stay."
+   ],
+   "start": "HAND-BUILT new game on 391 at 14,10",
+   "fired": true,
+   "at": {
+    "map": 391,
+    "x": 5,
+    "y": 8
+   },
+   "load_offered": true,
+   "ledger": true,
+   "reload": {
+    "map": 391,
+    "x": 14,
+    "y": 10
+   },
+   "after_reload": "free",
+   "clip": "go_echo.gif"
+  },
+  {
+   "id": "GO_OVERTIME",
+   "title": "Overtime",
+   "hint": "Ch16. We go when the whistle goes.",
+   "epitaph": "You stayed past the whistle. Strade Works issued a statement about an industrial accident.",
+   "note": "Not a map event: it fires from the timed-prompt system (Core 029) when a countdown runs out.",
+   "clip": null
+  },
+  {
+   "id": "GO_INTO_THE_LINE",
+   "title": "Into the Line",
+   "hint": "Ch17. Don't make them choose.",
+   "epitaph": "They didn't choose. The bullet did. Meridian called it a tragic accident, and meant it.",
+   "how": "Ch17. 425 Crownhaven, the Barons' Stair: the gap between the shield wall and the lantern crowd, three times.",
+   "answers": [
+    "Step between them",
+    "Step between them",
+    "Step between them"
+   ],
+   "start": "HAND-BUILT new game on 425 at 17,30",
+   "fired": true,
+   "at": {
+    "map": 425,
+    "x": 17,
+    "y": 28
+   },
+   "load_offered": false,
+   "ledger": true,
+   "reload": null,
+   "note": "Recording it found a script error after the screen, and the same error when you stay back, so the standoff could not end either way (the script asked Game_Temp for a method it does not have). Fixed (story_gameovers.py).",
+   "clip": "go_into_the_line.gif"
+  },
+  {
+   "id": "GO_THE_THRONE",
+   "title": "The Throne",
+   "hint": "Ch17. Don't touch anything gold.",
+   "epitaph": "You fit perfectly. That was the problem the Gilders were trying to solve.",
+   "how": "Ch18. 826 Aurelia, the Gilded Throne Vault: sit, sit anyway, the final warning.",
+   "answers": [
+    "Yes",
+    "Yes",
+    "Yes"
+   ],
+   "start": "HAND-BUILT new game on 826 at 22,14",
+   "fired": true,
+   "at": {
+    "map": 826,
+    "x": 22,
+    "y": 11
+   },
+   "load_offered": false,
+   "ledger": true,
+   "reload": null,
+   "clip": "go_the_throne.gif"
+  },
+  {
+   "id": "GO_FAIR_BARGAIN",
+   "title": "Fair Bargain",
+   "hint": "Ch18. Ask what it costs before you say yes.",
+   "epitaph": "The price was your name. You are very happy now, as a lantern-moth, and you will glow at every dusk.",
+   "how": "Ch18. 440 Gloaming: the lantern-moth vendor's jar.",
+   "answers": [
+    "Buy it.",
+    "Take the jar."
+   ],
+   "start": "HAND-BUILT new game on 440 at 34,44",
+   "fired": true,
+   "at": {
+    "map": 440,
+    "x": 34,
+    "y": 42
+   },
+   "load_offered": false,
+   "ledger": true,
+   "reload": null,
+   "clip": "go_fair_bargain.gif"
+  },
+  {
+   "id": "GO_STAY_OUT",
+   "title": "Somebody Else's Story",
+   "hint": "Ch18. Do what Kestrel asks.",
+   "epitaph": "You did what everyone had told you since the ferry. The Engine took Kestrel instead. He lasted eleven minutes. Velmora lasted a week.",
+   "how": "Ch18. 443, under the roots: Kestrel's last call (K7; by hand: V139 = 7).",
+   "answers": [
+    "Yes."
+   ],
+   "start": "HAND-BUILT new game on 443 at 19,25",
+   "fired": true,
+   "at": {
+    "map": 443,
+    "x": 19,
+    "y": 23
+   },
+   "load_offered": false,
+   "ledger": true,
+   "reload": null,
+   "clip": "go_stay_out.gif"
+  },
+  {
+   "id": "GO_LIARS_PYRE",
+   "title": "Liar's Pyre",
+   "hint": "Ch19. Say true or say nothing.",
+   "epitaph": "Ashkaar burns liars. It is the oldest law, and the dragons remember it even when men forget.",
+   "how": "Ch19. 865, the White-Flame Draco Brazier: the oath you don't mean.",
+   "answers": [
+    "Whatever you want to hear."
+   ],
+   "start": "HAND-BUILT new game on 865 at 19,15",
+   "fired": true,
+   "at": {
+    "map": 865,
+    "x": 19,
+    "y": 13
+   },
+   "load_offered": false,
+   "ledger": true,
+   "reload": null,
+   "clip": "go_liars_pyre.gif"
+  },
+  {
+   "id": "GO_EARLY_CROWN",
+   "title": "Early Crown",
+   "hint": "Ch20. Don't let him hand you anything tonight.",
+   "epitaph": "The Crown was whole for one second. Then it was Meridian's.",
+   "how": "Ch20. 487 the Sovereign's Throne Room: the audience, then the Crown a night early.",
+   "answers": [
+    "Let him set it on your brow tonight.",
+    "Yes"
+   ],
+   "start": "HAND-BUILT new game on 487 at 26,19",
+   "fired": true,
+   "at": {
+    "map": 487,
+    "x": 26,
+    "y": 17
+   },
+   "load_offered": false,
+   "ledger": true,
+   "reload": null,
+   "clip": "go_early_crown.gif"
+  },
+  {
+   "id": "GO_HIS_HAND",
+   "title": "His Hand",
+   "hint": "Ch21. Not chained, not bought.",
+   "epitaph": "It didn't hurt. That was the cruelest part.",
+   "note": "Not a map event: it fires from the finale's script (Core 033).",
+   "clip": null
+  },
+  {
+   "id": "GO_R_WELCOME_BEHIND",
+   "title": "Welcome, Behind",
+   "hint": "Ruin. The Archseer's kindness.",
+   "epitaph": "You stayed behind the Glass. It remembers those who stay perfectly, and forgets them a little more each day.",
+   "how": "Ruin Route. 960: Archseer Dask's door.",
+   "answers": [
+    "Yes",
+    "Yes"
+   ],
+   "start": "HAND-BUILT new game on 960 at 13,30",
+   "fired": true,
+   "at": {
+    "map": 960,
+    "x": 13,
+    "y": 28
+   },
+   "load_offered": false,
+   "ledger": true,
+   "reload": null,
+   "clip": "go_r_welcome_behind.gif"
+  },
+  {
+   "id": "GO_R_KNEEL",
+   "title": "Long Live the King",
+   "hint": "Ruin. A king asks you to kneel.",
+   "epitaph": "You knelt. The Aureate Kingdom stepped through the Glass, golden and unrepentant, and King Aurelius finished his sentence.",
+   "how": "Ruin Route. 963: the Gilded King's open hand.",
+   "answers": [
+    "Kneel."
+   ],
+   "start": "HAND-BUILT new game on 963 at 23,16",
+   "fired": true,
+   "at": {
+    "map": 963,
+    "x": 23,
+    "y": 14
+   },
+   "load_offered": false,
+   "ledger": true,
+   "reload": null,
+   "clip": "go_r_kneel.gif"
+  }
+ ]
+}

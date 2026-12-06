@@ -15,6 +15,12 @@ everything else in the spec stays byte for byte. Re-run after any layout that re
       3. "(Glass rings. Juno goes clear from the fingertips up.)" was printed in a box. It is staged: the ring, the
          screen going cold, Juno fading to glass.
 
+  425 Underveil, the Barons' Stair, GO_INTO_THE_LINE (the Second Barricade's six trigger events):
+      the script asks `if !$game_temp.gameover` to play the stay-back scene, and Game_Temp has no such method. So
+      BOTH ways out stopped on a script error: after the game-over screen, and, worse, when the player stays back
+      (the bell and the standoff's end never played). It asks `$game_temp.title_screen_calling` now, which is what a
+      game over sets.
+
     python3 -I mapgen/layouts/story_gameovers.py"""
 import copy, os, sys
 import yaml
@@ -54,6 +60,38 @@ def move(fname, mid, name, old, new):
     raise SystemExit('story_gameovers: no map %d in %s' % (mid, fname))
 
 
+def sub_scripts(fname, mid, old, new):
+    """every Script command on the map: `old` -> `new`; returns how many commands changed (0 once applied)"""
+    path = os.path.join(SL.HERE, 'specs', fname)
+    chunks = open(path, encoding='utf-8').read().split('\n---\n')
+    def walk(cmds, hits):
+        out = []
+        for c in cmds or []:
+            if isinstance(c, dict):
+                c = dict(c)
+                if isinstance(c.get('script'), str) and old in c['script']:
+                    c['script'] = c['script'].replace(old, new); hits.append(1)
+                for k in ('then', 'else'):
+                    if k in c: c[k] = walk(c[k], hits)
+                if 'branches' in c: c['branches'] = [walk(b, hits) for b in c['branches']]
+            out.append(c)
+        return out
+    for i, chunk in enumerate(chunks):
+        doc = yaml.safe_load(chunk)
+        if not doc or doc.get('id') != mid: continue
+        evs, hits = doc.get('events') or [], []
+        for e in evs:
+            if 'pages' in e:
+                e['pages'] = [dict(p, commands=walk(p.get('commands'), hits)) if p.get('commands') else p for p in e['pages']]
+        if not hits: return 0
+        lines = chunk.split('\n')
+        k = max(j for j, l in enumerate(lines) if l.startswith('events:'))
+        chunks[i] = SL._events_chunk(lines, k, evs, i == len(chunks) - 1)
+        open(path, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
+        return len(hits)
+    raise SystemExit('story_gameovers: no map %d in %s' % (mid, fname))
+
+
 def orchard_juno_pages():
     """Juno's pages with the offer re-ordered and the glass staged; the words are untouched."""
     e = next(e for e in spec_events(ORCHARD, 522) if e.get('name') == 'Juno')
@@ -82,6 +120,8 @@ def main():
     print('map 522: Juno %d moved to the Veil' % move(ORCHARD, 522, 'Juno', (2, 35), (3, 35)))
     print('map 522: Juno %d changed (checkpoint before the offer; the glass staged)'
           % SL.set_pages(ORCHARD, 522, 'Juno', orchard_juno_pages(), TAG))
+    print('map 425: %d scripts changed ($game_temp.gameover -> title_screen_calling)'
+          % sub_scripts('425_underveil_barons_stair.yaml', 425, '$game_temp.gameover', '$game_temp.title_screen_calling'))
 
 
 if __name__ == '__main__':

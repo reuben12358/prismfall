@@ -22,6 +22,16 @@ NOTES = {
     'ORCHARD': "Recording it found it could not be triggered at all (Juno stood two tiles from the Veil), and that its "
                "checkpoint sat after the fatal answer, so a reload died again at once. Both fixed (story_gameovers.py); "
                "the glass is staged instead of printed.",
+    'LIVE_WIRE': "Recording it found that after “Load last save” the vault scene started again by itself, with the "
+                 "party as the lost fight left it, and saved over the save before the reload happened. Fixed in the "
+                 "engine (Core 017): nothing starts once a game over has called the title.",
+    'INTO_THE_LINE': "Recording it found a script error after the screen, and the same error when you stay back, so "
+                     "the standoff could not end either way (the script asked Game_Temp for a method it does not "
+                     "have). Fixed (story_gameovers.py).",
+    'SWEET_TOOTH': "Not recorded yet: the clip's hand-built start leaves a message flag set on Mirefen and the vendor "
+                   "cannot be spoken to. The trigger itself is untested.",
+    'THIN_ICE': "Not recorded yet: the clip's route from the Rimeholt Center to the Lattice is out of date.",
+    'WEATHER': "Not recorded yet: same route as Thin Ice.",
     'OVERTIME': "Not a map event: it fires from the timed-prompt system (Core 029) when a countdown runs out.",
     'HIS_HAND': "Not a map event: it fires from the finale's script (Core 033).",
 }
@@ -106,14 +116,14 @@ def card(n, key, g):
     if g.get('fired'):
         chips.append(('ok', 'Fires in the engine'))
         chips.append(('ok', 'Written in the Ledger') if g.get('ledger') else ('bad', 'Ledger entry missing'))
-        if g.get('reload') is None and 'reload' in g: chips.append(('warn', 'No checkpoint: only “Return to title” on a fresh file'))
+        if g.get('reload') is None and 'reload' in g: chips.append(('warn', 'No checkpoint: “Load last save” goes to your own last save'))
         elif 'after_reload' in g:
             v = g['after_reload']
             chips.append(('bad', 'Reload dies again') if 'DEATH LOOP' in v else
                          ('ok', 'Reload: back at the choice') if g.get('choice_after_reload') else ('ok', 'Reload: back on your feet'))
         elif 'reload' in g: chips.append(('ok', 'Reload works'))
     elif g.get('problem'):
-        chips.append(('bad', 'Clip failed'))
+        chips.append(('todo', 'Not recorded yet'))
     else:
         chips.append(('todo', 'Not recorded yet'))
     media = ('<img class="clip" loading="lazy" src="%s" alt="%s: the lead-up, the screen, the reload" width="512" height="384">' % (gif, e(g['title']))
@@ -125,7 +135,6 @@ def card(n, key, g):
     if g.get('answers'): rows.append(('Fatal answers', ' → '.join('“%s”' % a for a in g['answers'])))
     if g.get('start'): rows.append(('Clip starts from', g['start']))
     if g.get('choice_after_reload'): rows.append(('After the reload', 'offered again: ' + ' / '.join('“%s”' % a for a in g['choice_after_reload'])))
-    if g.get('problem'): rows.append(('Problem', g['problem']))
     if g.get('note'): rows.append(('Found', g['note']))
     dl = ''.join('<dt>%s</dt><dd>%s</dd>' % (e(k), e(v)) for k, v in rows)
     return ('<article class="go" id="%s"><div class="media">%s%s</div><div class="body"><p class="num">%02d · %s</p><h3>%s</h3>'

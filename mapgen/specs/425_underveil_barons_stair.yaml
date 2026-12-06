@@ -87,11 +87,11 @@ events:
         \ back\")], 2)\n    if c2 == 0\n      pbMessage(_INTL(\"Courier (pulling hard): NOT YOU. Nyx said. Don't make them choose!\"))\n      c3 = pbMessage(_INTL(\"\
         Step into the line anyway?\"), [_INTL(\"Step between them\"), _INTL(\"Stay back\")], 2)\n      if c3 == 0\n        if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n\
         \          Prismfall.game_over(:GO_INTO_THE_LINE)\n        else\n          pbMessage(_INTL(\"They didn't choose. The bullet did. Meridian called it a tragic\
-        \ accident, and meant it.\"))\n        end\n      end\n    end\n  end\n  if !$game_temp.gameover\n    pbMessage(_INTL(\"(You stay back. The shield line halts\
-        \ a yard short of the lanterns. Nobody knows why.)\"))\n    pbSEPlay(\"Anim/HealBell\", 90, 75) rescue nil\n    pbMessage(_INTL(\"(Then a single deep bronze\
-        \ bell tolls from the Bell Tower of Aurel above — and the Directorate line steps back. Somebody up there has a lot of people with lanterns.)\"))\n    $game_variables[138]\
-        \ = 1\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Courier: Come on — Nyx is at the empty stall in the Moon Market. She'll want to see you.\"\
-        ))\n  end\nend"}
+        \ accident, and meant it.\"))\n        end\n      end\n    end\n  end\n  if !$game_temp.title_screen_calling\n    pbMessage(_INTL(\"(You stay back. The shield\
+        \ line halts a yard short of the lanterns. Nobody knows why.)\"))\n    pbSEPlay(\"Anim/HealBell\", 90, 75) rescue nil\n    pbMessage(_INTL(\"(Then a single\
+        \ deep bronze bell tolls from the Bell Tower of Aurel above — and the Directorate line steps back. Somebody up there has a lot of people with lanterns.)\"\
+        ))\n    $game_variables[138] = 1\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Courier: Come on — Nyx is at the empty stall in the Moon Market.\
+        \ She'll want to see you.\"))\n  end\nend"}
 - type: event
   name: Barricade Standoff Trigger 15
   at: [15, 26]
@@ -108,11 +108,11 @@ events:
         \ back\")], 2)\n    if c2 == 0\n      pbMessage(_INTL(\"Courier (pulling hard): NOT YOU. Nyx said. Don't make them choose!\"))\n      c3 = pbMessage(_INTL(\"\
         Step into the line anyway?\"), [_INTL(\"Step between them\"), _INTL(\"Stay back\")], 2)\n      if c3 == 0\n        if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n\
         \          Prismfall.game_over(:GO_INTO_THE_LINE)\n        else\n          pbMessage(_INTL(\"They didn't choose. The bullet did. Meridian called it a tragic\
-        \ accident, and meant it.\"))\n        end\n      end\n    end\n  end\n  if !$game_temp.gameover\n    pbMessage(_INTL(\"(You stay back. The shield line halts\
-        \ a yard short of the lanterns. Nobody knows why.)\"))\n    pbSEPlay(\"Anim/HealBell\", 90, 75) rescue nil\n    pbMessage(_INTL(\"(Then a single deep bronze\
-        \ bell tolls from the Bell Tower of Aurel above — and the Directorate line steps back. Somebody up there has a lot of people with lanterns.)\"))\n    $game_variables[138]\
-        \ = 1\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Courier: Come on — Nyx is at the empty stall in the Moon Market. She'll want to see you.\"\
-        ))\n  end\nend"}
+        \ accident, and meant it.\"))\n        end\n      end\n    end\n  end\n  if !$game_temp.title_screen_calling\n    pbMessage(_INTL(\"(You stay back. The shield\
+        \ line halts a yard short of the lanterns. Nobody knows why.)\"))\n    pbSEPlay(\"Anim/HealBell\", 90, 75) rescue nil\n    pbMessage(_INTL(\"(Then a single\
+        \ deep bronze bell tolls from the Bell Tower of Aurel above — and the Directorate line steps back. Somebody up there has a lot of people with lanterns.)\"\
+        ))\n    $game_variables[138] = 1\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Courier: Come on — Nyx is at the empty stall in the Moon Market.\
+        \ She'll want to see you.\"))\n  end\nend"}
   - cond:
       var: [138, 1]
     trigger: action
@@ -134,11 +134,11 @@ events:
         \ back\")], 2)\n    if c2 == 0\n      pbMessage(_INTL(\"Courier (pulling hard): NOT YOU. Nyx said. Don't make them choose!\"))\n      c3 = pbMessage(_INTL(\"\
         Step into the line anyway?\"), [_INTL(\"Step between them\"), _INTL(\"Stay back\")], 2)\n      if c3 == 0\n        if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n\
         \          Prismfall.game_over(:GO_INTO_THE_LINE)\n        else\n          pbMessage(_INTL(\"They didn't choose. The bullet did. Meridian called it a tragic\
-        \ accident, and meant it.\"))\n        end\n      end\n    end\n  end\n  if !$game_temp.gameover\n    pbMessage(_INTL(\"(You stay back. The shield line halts\
-        \ a yard short of the lanterns. Nobody knows why.)\"))\n    pbSEPlay(\"Anim/HealBell\", 90, 75) rescue nil\n    pbMessage(_INTL(\"(Then a single deep bronze\
-        \ bell tolls from the Bell Tower of Aurel above — and the Directorate line steps back. Somebody up there has a lot of people with lanterns.)\"))\n    $game_variables[138]\
-        \ = 1\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Courier: Come on — Nyx is at the empty stall in the Moon Market. She'll want to see you.\"\
-        ))\n  end\nend"}
+        \ accident, and meant it.\"))\n        end\n      end\n    end\n  end\n  if !$game_temp.title_screen_calling\n    pbMessage(_INTL(\"(You stay back. The shield\
+        \ line halts a yard short of the lanterns. Nobody knows why.)\"))\n    pbSEPlay(\"Anim/HealBell\", 90, 75) rescue nil\n    pbMessage(_INTL(\"(Then a single\
+        \ deep bronze bell tolls from the Bell Tower of Aurel above — and the Directorate line steps back. Somebody up there has a lot of people with lanterns.)\"\
+        ))\n    $game_variables[138] = 1\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Courier: Come on — Nyx is at the empty stall in the Moon Market.\
+        \ She'll want to see you.\"))\n  end\nend"}
   - cond:
       var: [138, 1]
     trigger: action
@@ -160,11 +160,11 @@ events:
         \ back\")], 2)\n    if c2 == 0\n      pbMessage(_INTL(\"Courier (pulling hard): NOT YOU. Nyx said. Don't make them choose!\"))\n      c3 = pbMessage(_INTL(\"\
         Step into the line anyway?\"), [_INTL(\"Step between them\"), _INTL(\"Stay back\")], 2)\n      if c3 == 0\n        if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n\
         \          Prismfall.game_over(:GO_INTO_THE_LINE)\n        else\n          pbMessage(_INTL(\"They didn't choose. The bullet did. Meridian called it a tragic\
-        \ accident, and meant it.\"))\n        end\n      end\n    end\n  end\n  if !$game_temp.gameover\n    pbMessage(_INTL(\"(You stay back. The shield line halts\
-        \ a yard short of the lanterns. Nobody knows why.)\"))\n    pbSEPlay(\"Anim/HealBell\", 90, 75) rescue nil\n    pbMessage(_INTL(\"(Then a single deep bronze\
-        \ bell tolls from the Bell Tower of Aurel above — and the Directorate line steps back. Somebody up there has a lot of people with lanterns.)\"))\n    $game_variables[138]\
-        \ = 1\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Courier: Come on — Nyx is at the empty stall in the Moon Market. She'll want to see you.\"\
-        ))\n  end\nend"}
+        \ accident, and meant it.\"))\n        end\n      end\n    end\n  end\n  if !$game_temp.title_screen_calling\n    pbMessage(_INTL(\"(You stay back. The shield\
+        \ line halts a yard short of the lanterns. Nobody knows why.)\"))\n    pbSEPlay(\"Anim/HealBell\", 90, 75) rescue nil\n    pbMessage(_INTL(\"(Then a single\
+        \ deep bronze bell tolls from the Bell Tower of Aurel above — and the Directorate line steps back. Somebody up there has a lot of people with lanterns.)\"\
+        ))\n    $game_variables[138] = 1\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Courier: Come on — Nyx is at the empty stall in the Moon Market.\
+        \ She'll want to see you.\"))\n  end\nend"}
   - cond:
       var: [138, 1]
     trigger: action
@@ -186,11 +186,11 @@ events:
         \ back\")], 2)\n    if c2 == 0\n      pbMessage(_INTL(\"Courier (pulling hard): NOT YOU. Nyx said. Don't make them choose!\"))\n      c3 = pbMessage(_INTL(\"\
         Step into the line anyway?\"), [_INTL(\"Step between them\"), _INTL(\"Stay back\")], 2)\n      if c3 == 0\n        if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n\
         \          Prismfall.game_over(:GO_INTO_THE_LINE)\n        else\n          pbMessage(_INTL(\"They didn't choose. The bullet did. Meridian called it a tragic\
-        \ accident, and meant it.\"))\n        end\n      end\n    end\n  end\n  if !$game_temp.gameover\n    pbMessage(_INTL(\"(You stay back. The shield line halts\
-        \ a yard short of the lanterns. Nobody knows why.)\"))\n    pbSEPlay(\"Anim/HealBell\", 90, 75) rescue nil\n    pbMessage(_INTL(\"(Then a single deep bronze\
-        \ bell tolls from the Bell Tower of Aurel above — and the Directorate line steps back. Somebody up there has a lot of people with lanterns.)\"))\n    $game_variables[138]\
-        \ = 1\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Courier: Come on — Nyx is at the empty stall in the Moon Market. She'll want to see you.\"\
-        ))\n  end\nend"}
+        \ accident, and meant it.\"))\n        end\n      end\n    end\n  end\n  if !$game_temp.title_screen_calling\n    pbMessage(_INTL(\"(You stay back. The shield\
+        \ line halts a yard short of the lanterns. Nobody knows why.)\"))\n    pbSEPlay(\"Anim/HealBell\", 90, 75) rescue nil\n    pbMessage(_INTL(\"(Then a single\
+        \ deep bronze bell tolls from the Bell Tower of Aurel above — and the Directorate line steps back. Somebody up there has a lot of people with lanterns.)\"\
+        ))\n    $game_variables[138] = 1\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Courier: Come on — Nyx is at the empty stall in the Moon Market.\
+        \ She'll want to see you.\"))\n  end\nend"}
   - cond:
       var: [138, 1]
     trigger: action
@@ -212,11 +212,11 @@ events:
         \ back\")], 2)\n    if c2 == 0\n      pbMessage(_INTL(\"Courier (pulling hard): NOT YOU. Nyx said. Don't make them choose!\"))\n      c3 = pbMessage(_INTL(\"\
         Step into the line anyway?\"), [_INTL(\"Step between them\"), _INTL(\"Stay back\")], 2)\n      if c3 == 0\n        if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n\
         \          Prismfall.game_over(:GO_INTO_THE_LINE)\n        else\n          pbMessage(_INTL(\"They didn't choose. The bullet did. Meridian called it a tragic\
-        \ accident, and meant it.\"))\n        end\n      end\n    end\n  end\n  if !$game_temp.gameover\n    pbMessage(_INTL(\"(You stay back. The shield line halts\
-        \ a yard short of the lanterns. Nobody knows why.)\"))\n    pbSEPlay(\"Anim/HealBell\", 90, 75) rescue nil\n    pbMessage(_INTL(\"(Then a single deep bronze\
-        \ bell tolls from the Bell Tower of Aurel above — and the Directorate line steps back. Somebody up there has a lot of people with lanterns.)\"))\n    $game_variables[138]\
-        \ = 1\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Courier: Come on — Nyx is at the empty stall in the Moon Market. She'll want to see you.\"\
-        ))\n  end\nend"}
+        \ accident, and meant it.\"))\n        end\n      end\n    end\n  end\n  if !$game_temp.title_screen_calling\n    pbMessage(_INTL(\"(You stay back. The shield\
+        \ line halts a yard short of the lanterns. Nobody knows why.)\"))\n    pbSEPlay(\"Anim/HealBell\", 90, 75) rescue nil\n    pbMessage(_INTL(\"(Then a single\
+        \ deep bronze bell tolls from the Bell Tower of Aurel above — and the Directorate line steps back. Somebody up there has a lot of people with lanterns.)\"\
+        ))\n    $game_variables[138] = 1\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Courier: Come on — Nyx is at the empty stall in the Moon Market.\
+        \ She'll want to see you.\"))\n  end\nend"}
   - cond:
       var: [138, 1]
     trigger: action

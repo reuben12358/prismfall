@@ -304,6 +304,9 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       # waits for a key nobody presses: the first clip recorded 11,000 frames of that box. The clip ends on the reloaded
       # map as drawn; nothing runs on.
       return if GoCap.reloaded && !GoCap.probing
+      # "Return to title" with no save: the real game is on its title screen. The map scene made for the next clip has
+      # no spritesets yet, and updating it raised (add_tileset for nil) before the RESULT line was written.
+      return if GoCap.titled
       $scene.update
     end
 
@@ -700,7 +703,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       g_go(9, 15, :touch)                                        # the gangway
       g_run(3000) { $game_map.map_id == 100 }
       g_run(20000) { g_idle? }                                   # 100: Docking
-      log("RESULT homeward docked: #{g_state}")
+      lc = $game_map.events.values.find { |e| e.x == 34 && e.y == 51 }
+      log("RESULT homeward docked: #{g_state} title_calling=#{$game_temp.title_screen_calling} lastcall=#{pfm?(:edda_lastcall)} " \
+          "msgflag=#{$game_temp.message_window_showing} at(34,51)=#{lc ? "#{lc.name} trigger=#{lc.trigger} list=#{lc.list ? lc.list.length : 'nil'}" : 'NO EVENT'} " \
+          "docking_selfA=#{(d = g_ev('Docking')) ? $game_self_switches[[100, d.id, 'A']] : '?'}")
       GoCap.picks = ["I want to go back.", "Take me back."]
       GoCap.fallback = :first
       GoCap.rec_start
@@ -767,7 +773,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
     #--- Acts IV-V and the Ruin Route: Gemini's own trigger events, each a hand-built start a few steps away ----------
     # (these chapters are not in the chain yet: nothing but the trigger, the screen and the reload is claimed)
     def g_talk_clip(id, map, name, picks, fallback = :last, dist = 3)
-      g_new(map, name, dist, level: 70, badges: 16) { yield if block_given? }
+      g_new(map, name, dist, 8, level: 70, badges: 16) { yield if block_given? }
       g_settle(2000)
       GoCap.picks = picks
       GoCap.fallback = fallback
