@@ -119,12 +119,18 @@ events:
       else: [(Beyond the Sandgate lie the blinding white linen frames of Sunbleach Flats and the Rib Road. Caravan drovers are still clearing a fresh dune-slide outside
           the outer arch.)]
   fixed: true
-- type: sign
+- type: event
   name: Elector Kassan's Notice
   at: [16, 11]
-  post: false
-  text: 'NOTICE ON THE GATE: "By license of His Excellency Idris Kassan, Prince-Elector of Ossaria, the Concord deep-works are a protected enterprise. Interference
-    is an offence against the Elector."'
+  pages:
+  - trigger: action
+    commands: ['NOTICE ON THE GATE: "By license of His Excellency Idris Kassan, Prince-Elector of Ossaria, the Concord deep-works are a protected enterprise. Interference
+        is an offence against the Elector."']
+  - cond:
+      var: [135, 10]
+    trigger: action
+    commands: ['FRESHLY PASTED OVER THE OLDER DRILLING NOTICES: "NOTICE OF NEUTRALITY — By decree of Prince-Elector Idris Kassan, Ossaria takes no part in the northern
+        hostilities. Meridian charters are suspended pending aquifer review."']
   fixed: true
 - type: sign
   name: Mandate Notice

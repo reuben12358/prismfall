@@ -14,6 +14,24 @@ metadata:
 biome: cave
 tileset: 59
 events:
+- type: event
+  name: Counterweight Timber Door
+  at: [24, 18]
+  pages:
+  - graphic: {tile: 24235}
+    trigger: action
+    commands: [A wall of old mine-timbers rigged on a heavy iron counterweight. A notched lever sits on the inside.]
+  - cond:
+      var: [135, 2]
+    trigger: touch
+    through: true
+    commands: []
+- type: event
+  name: Bastian's Second Sliding Door
+  at: [13, 41]
+  pages:
+  - trigger: action
+    commands: [A hair-thin vertical seam in the timber wall — a second sound-baffle door recessed flush into the rock.]
 - type: warp
   name: Lift-Cage Back to Cragholm 23
   at: [23, 6]

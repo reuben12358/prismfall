@@ -513,7 +513,10 @@ def _finalize_and_verify(r, head_dict, spec_filename, comment, start_pt, targets
         et = e.get('type')
         at = tuple(e['at'])
         if et == 'event':
-            pg0 = (e.get('pages') or [{}])[0]
+            pgs = e.get('pages') or [{}]
+            if all(not p.get('commands') for p in pgs):
+                continue
+            pg0 = pgs[0]
             if pg0.get('trigger') == 'autorun':
                 continue
             is_touch = (pg0.get('trigger') == 'touch')
@@ -925,10 +928,28 @@ def build_203():
         _place_prop(r, nm, px, py, solid=True)
     _dress_canyon_rims(r, 203, min_ht=1)
 
-    sign_bases.append(_place_signpost(
-        r, E, "Elector Kassan's Notice", 16, 10,
-        'NOTICE ON THE GATE: "By license of His Excellency Idris Kassan, Prince-Elector of Ossaria, the Concord deep-works are a protected enterprise. Interference is an offence against the Elector."'
-    ))
+    _place_prop(r, 'pf_signpost', 16, 10, solid=True)
+    sign_bases.append((16, 11))
+    E.append(_fx({
+        'type': 'event',
+        'name': "Elector Kassan's Notice",
+        'at': [16, 11],
+        'pages': [
+            {
+                'trigger': 'action',
+                'commands': [
+                    'NOTICE ON THE GATE: "By license of His Excellency Idris Kassan, Prince-Elector of Ossaria, the Concord deep-works are a protected enterprise. Interference is an offence against the Elector."',
+                ],
+            },
+            {
+                'cond': {'var': [135, 10]},
+                'trigger': 'action',
+                'commands': [
+                    'FRESHLY PASTED OVER THE OLDER DRILLING NOTICES: "NOTICE OF NEUTRALITY — By decree of Prince-Elector Idris Kassan, Ossaria takes no part in the northern hostilities. Meridian charters are suspended pending aquifer review."',
+                ],
+            },
+        ],
+    }))
     sign_bases.append(_place_signpost(
         r, E, 'Mandate Notice', 23, 10,
         'NEWER NOTICE (pasted over a corner): "BY MANDATE OF THE ACCORD: MERIDIAN SECURITY DIRECTORATE OPERATES IN DUNEHOLT FOR THE PROTECTION OF LATTICE ASSETS."'
@@ -1141,6 +1162,52 @@ def build_204():
     )
     deep_heart = _rect_mask(H, W, 18, 20, 21, 23)
     _paint_water_pool(r, well_pool, deep_mask=deep_heart)
+
+    # V109 (DUNEHOLT_WELL) 2-state Great Well Basin Overlay:
+    #   V109 == 0: normal full turquoise aquifer water
+    #   V109 == 1: dry cracked desert basin (Ch14 drought — hot air rising from shaft!)
+    #   V109 == 2: refilling spring water after Undersands Groudon scene
+    dry_tile = P1('lm_plaza0')
+    rope_tile = P1('pf_barricade')
+    for wy in range(19, 24):
+        for wx in range(17, 23):
+            E.append(_fx({
+                'type': 'event',
+                'name': f'Great Well State ({wx},{wy})',
+                'at': [wx, wy],
+                'pages': [
+                    {'trigger': 'action', 'commands': []},
+                    {
+                        'cond': {'var': [109, 1]},
+                        'graphic': {'tile': dry_tile},
+                        'trigger': 'action',
+                        'commands': [],
+                    },
+                    {
+                        'cond': {'var': [109, 2]},
+                        'trigger': 'action',
+                        'commands': [],
+                    },
+                ],
+            }))
+    # Roped-off dry-well notice on impassable NW well-edge tile (16, 19), inspectable from promenade (16, 18) during V109 == 1
+    E.append(_fx({
+        'type': 'event',
+        'name': 'Dry Well Rope Warning',
+        'at': [16, 19],
+        'pages': [
+            {'trigger': 'action', 'commands': []},
+            {
+                'cond': {'var': [109, 1]},
+                'graphic': {'tile': rope_tile},
+                'trigger': 'action',
+                'commands': [
+                    '(Hemp rope is tied across the sandstone coping. Warm, dry air rises out of the empty well-shaft below.)',
+                ],
+            },
+            {'cond': {'var': [109, 2]}, 'trigger': 'action', 'commands': []},
+        ],
+    }))
 
     # Snow-free dry desert sandstone causeway bridges over both feeder canals (ZERO Frostwick snow!)
     _place_stone_bridge(r, 11, 14, 28)
@@ -1451,6 +1518,37 @@ def build_214():
         _fx(item((13, 21), 'ESCAPEROPE')),
         _fx(item((27, 20), 'TELLURICSEED')),
         _fx(hidden((23, 17), 'SOFTSAND', 'HiddenItem (sinkwell rim)')),
+        # Ch14 V109 >= 1: two more sinkwells gone dry since Ch6 (on solid bases of pf_well (15,19) and wr_well (24,19))
+        _fx({
+            'type': 'event',
+            'name': 'Dry Sinkwell West (Ch14)',
+            'at': [15, 19],
+            'pages': [
+                {'trigger': 'action', 'commands': []},
+                {
+                    'cond': {'var': [109, 1]},
+                    'trigger': 'action',
+                    'commands': [
+                        '(Bone-dry down to the cracked limestone bed. Only a month ago this shaft still drew clear water.)',
+                    ],
+                },
+            ],
+        }),
+        _fx({
+            'type': 'event',
+            'name': 'Dry Sinkwell East (Ch14)',
+            'at': [24, 19],
+            'pages': [
+                {'trigger': 'action', 'commands': []},
+                {
+                    'cond': {'var': [109, 1]},
+                    'trigger': 'action',
+                    'commands': [
+                        '(Another sinkwell gone completely dry since Chapter 6 — a chalk tally on the lip marks the last wet day.)',
+                    ],
+                },
+            ],
+        }),
     ]
 
     r.paint()

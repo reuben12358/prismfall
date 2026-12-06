@@ -1048,7 +1048,7 @@ def build_360():
                 'commands': _guarded_transfer(
                     768, 34, 15, 'left',
                     "Canyon Watchman: That rim trail winds down to the Dreaming Quarter and the Darkglass Mine. "
-                    "The rock-fall crews are still clearing the lower switchback — check back soon!"
+                    "Keep clear while the rock-fall crews shore the lower switchback."
                 ),
             }],
         })
@@ -1231,7 +1231,7 @@ def build_360():
         "Spice Merchant: Date-bread, dried figs, and ginger root straight off the Duneholt wagons! Warden Ore buys half our ginger before midday.",
     ]))
 
-    # Lift-Landing Gemcutter Trainer — Verified PBS key ['LADY', 'Arabella']
+    # Lift-Landing Gemcutter Trainer — Verified PBS key ['LADY', 'Opaline']
     E.append({
         'type': 'trainer',
         'name': 'Trainer(3)',
@@ -1239,9 +1239,9 @@ def build_360():
         'dir': 'left',
         'sight': 3,
         'sprite': 'trainer_LADY',
-        'trainer': ['LADY', 'Arabella'],
-        'intro': "Gemcutter Arabella: Not with the Gym — I cut rough stone right here on the quarry approach! Let's test your facets!",
-        'after': "Gemcutter Arabella: Clean cleavage! Bastian's crystal gallery won't rattle you at all.",
+        'trainer': ['LADY', 'Opaline'],
+        'intro': "Gemcutter Opaline: Not with the Gym — I cut rough stone right here on the quarry approach! Let's test your facets!",
+        'after': "Gemcutter Opaline: Clean cleavage! Bastian's crystal gallery won't rattle you at all.",
     })
 
     # 2 Visible Items (hidden=False) + 1 Hidden Item (hidden=True, L2 == 0)
@@ -1882,7 +1882,42 @@ def build_363():
         m.put_prop(nm, cx, cy, top_rows=1, solid=True)
     m.put_prop('pf_minemouth', 38, 44, top_rows=1, solid=False)   # Darkglass Mine mouth at (39, 46)!
 
-    # ---- 3. Warps & Guarded Exits ----
+    # ---- 3. Warps, Counterweight Door & Hidden Lamp-Room Seam ----
+    # 2-State Counterweight Timber Door at (24, 18): closed timber bulkhead before CH14_STEP 2, swung open & walkable from CH14_STEP >= 2!
+    E.append({
+        'type': 'event',
+        'name': 'Counterweight Timber Door',
+        'at': [24, 18],
+        'pages': [
+            {
+                'graphic': {'tile': P1('mn_books')},
+                'trigger': 'action',
+                'commands': [
+                    'A wall of old mine-timbers rigged on a heavy iron counterweight. A notched lever sits on the inside.',
+                ],
+            },
+            {
+                'cond': {'var': [V_CH14_STEP, 2]},
+                'trigger': 'touch',
+                'through': True,
+                'commands': [],
+            },
+        ],
+    })
+    # Bastian's hidden second sliding lamp-room door on the west throat rock wall (13, 41)
+    E.append({
+        'type': 'event',
+        'name': "Bastian's Second Sliding Door",
+        'at': [13, 41],
+        'pages': [
+            {
+                'trigger': 'action',
+                'commands': [
+                    'A hair-thin vertical seam in the timber wall — a second sound-baffle door recessed flush into the rock.',
+                ],
+            },
+        ],
+    })
     # North Upper Lift-Cage Return (23..25, 6) -> 360 Cragholm (24, 8, down)!
     for lx in (23, 24, 25):
         E.append({

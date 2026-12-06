@@ -1498,9 +1498,9 @@ def build_371(beam_371_world):
         'dir': 'right',
         'sight': 2,
         'sprite': 'trainer_HIKER',
-        'trainer': ['HIKER', 'Anselm'],
-        'intro': "Hiker Anselm: Every mirror in Bastian's gallery has seventy years of dust behind it! Let's knock some loose!",
-        'after': "Hiker Anselm: Sharp eyes! Now remember: the last filter crystal sets the colour!",
+        'trainer': ['HIKER', 'Dolph'],
+        'intro': "Hiker Dolph: Every mirror in Bastian's gallery has seventy years of dust behind it! Let's knock some loose!",
+        'after': "Hiker Dolph: Sharp eyes! Now remember: the last filter crystal sets the colour!",
     })
     E.append({
         'type': 'trainer',
@@ -1508,10 +1508,10 @@ def build_371(beam_371_world):
         'at': [26, 12],
         'dir': 'left',
         'sight': 2,
-        'sprite': 'trainer_RUINMANIAC',
-        'trainer': ['RUINMANIAC', 'Njal'],
-        'intro': "Ruin Maniac Njal: The shortest beam path misses the sapphire crystal completely — just like your guard!",
-        'after': "Ruin Maniac Njal: Splendid! Go light the Blue Gate and head up into the Quarry.",
+        'sprite': 'trainer_LADY',
+        'trainer': ['LADY', 'Jacinth'],
+        'intro': "Gemcutter Jacinth: The shortest beam path misses the sapphire crystal completely — just like your guard!",
+        'after': "Gemcutter Jacinth: Splendid! Go light the Blue Gate and head up into the Quarry.",
     })
 
     # Crystal Cavern Decorative Props (outside the 15x11 board!)
@@ -1691,9 +1691,9 @@ def build_372(beam_372):
         'dir': 'left',
         'sight': 2,
         'sprite': 'trainer_HIKER',
-        'trainer': ['HIKER', 'Hallvard'],
-        'intro': "Hiker Hallvard: Every time a crystal gate opens in this quarry, the whole cavern shifts colour! Let's shift your strategy!",
-        'after': "Hiker Hallvard: Solid as bedrock! Head up the quarry stairs and wrestle those ore boulders!",
+        'trainer': ['HIKER', 'Clem'],
+        'intro': "Hiker Clem: Every time a crystal gate opens in this quarry, the whole cavern shifts colour! Let's shift your strategy!",
+        'after': "Hiker Clem: Solid as bedrock! Head up the quarry stairs and wrestle those ore boulders!",
     })
     E.append({
         'type': 'trainer',
@@ -1702,9 +1702,9 @@ def build_372(beam_372):
         'dir': 'right',
         'sight': 2,
         'sprite': 'trainer_ENGINEER',
-        'trainer': ['ENGINEER', 'Ferro'],
-        'intro': "Worker Ferro: One prism splits a beam two ways — block the wrong fork or the gates won't hear you!",
-        'after': "Worker Ferro: You've got an engineer's head on your shoulders!",
+        'trainer': ['ENGINEER', 'Ness'],
+        'intro': "Worker Ness: One prism splits a beam two ways — block the wrong fork or the gates won't hear you!",
+        'after': "Worker Ness: You've got an engineer's head on your shoulders!",
     })
     E.append({
         'type': 'trainer',
@@ -1712,10 +1712,10 @@ def build_372(beam_372):
         'at': [26, 13],
         'dir': 'left',
         'sight': 2,
-        'sprite': 'trainer_ENGINEER',
-        'trainer': ['ENGINEER', 'Coyle'],
-        'intro': "Worker Coyle: Bastian waited seventy-four years for this quarry to cut clean! Show me you're worth his time!",
-        'after': "Worker Coyle: That cut right to the vein! Bastian's arena lies straight north!",
+        'sprite': 'trainer_RUINMANIAC',
+        'trainer': ['RUINMANIAC', 'Petra'],
+        'intro': "Ruin Maniac Petra: Bastian waited seventy-four years for this quarry to cut clean! Show me you're worth his time!",
+        'after': "Ruin Maniac Petra: That cut right to the vein! Bastian's arena lies straight north!",
     })
 
     # Quarry Architecture: North pillar at (15, 7..8), ore carts, crystals, lamps & braziers

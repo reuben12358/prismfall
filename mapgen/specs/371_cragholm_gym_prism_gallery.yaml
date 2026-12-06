@@ -2114,7 +2114,6 @@ events:
   trainer: [HIKER, Dolph]
   intro: 'Hiker Dolph: Every mirror in Bastian''s gallery has seventy years of dust behind it! Let''s knock some loose!'
   after: 'Hiker Dolph: Sharp eyes! Now remember: the last filter crystal sets the colour!'
-  story_trainer: ch14
 - type: trainer
   name: Trainer(2)
   at: [26, 12]
@@ -2124,5 +2123,4 @@ events:
   trainer: [LADY, Jacinth]
   intro: 'Gemcutter Jacinth: The shortest beam path misses the sapphire crystal completely — just like your guard!'
   after: 'Gemcutter Jacinth: Splendid! Go light the Blue Gate and head up into the Quarry.'
-  story_trainer: ch14
 raw: data/raw/371.npy

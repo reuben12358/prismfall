@@ -1057,17 +1057,29 @@ def build_332():
         'to': {'map': 333, 'x': 10, 'y': 15, 'dir': 'up'},
         'se': 'Door enter',
     })
-    # North Deck Convenience Return Chute (9, 5) -> Hub (8, 17)!
+    # North Deck Convenience Return Chute (9, 5) -> Hub (safe free-tile landing, non-Through so sacks can't seal chute!)
+    north_spots = [(8, 17), (9, 17), (7, 17), (8, 18), (9, 18), (7, 18), (10, 17)]
+    north_ride = (
+        'spot = [%s].find { |x, y| !PrismfallPuzzles.blocked_by_event?(x, y) } || [8, 17]\n'
+        'pbSEPlay("Anim/Wind1", 90, 108)\npfp_ride(*spot)'
+        % ', '.join('[%d, %d]' % c for c in north_spots)
+    )
     E.append({
         'type': 'event', 'name': 'North Deck Return Chute', 'at': [9, 5],
-        'pages': [{'graphic': {'tile': T_STRIP_V_ON}, 'trigger': 'touch', 'through': True,
-                   'commands': [{'script': 'pbSEPlay("Anim/Wind1", 90, 108)\npfp_ride(8, 17)'}]}],
+        'pages': [{'graphic': {'tile': T_STRIP_V_ON}, 'trigger': 'touch',
+                   'commands': [{'script': north_ride}]}],
     })
-    # Mid-Lane Ledge Return Chute (12, 11) -> Hub (12, 14)!
+    # Mid-Lane Ledge Return Chute (12, 11) -> Hub (safe free-tile landing, non-Through so sacks can't seal ledge!)
+    ledge_spots = [(12, 14), (13, 14), (11, 14), (12, 15), (13, 15), (11, 15), (12, 16)]
+    ledge_ride = (
+        'spot = [%s].find { |x, y| !PrismfallPuzzles.blocked_by_event?(x, y) } || [12, 14]\n'
+        'pbSEPlay("Anim/Wind1", 90, 108)\npfp_ride(*spot)'
+        % ', '.join('[%d, %d]' % c for c in ledge_spots)
+    )
     E.append({
         'type': 'event', 'name': 'Ledge Return Chute', 'at': [12, 11],
-        'pages': [{'graphic': {'tile': T_STRIP_V_ON}, 'trigger': 'touch', 'through': True,
-                   'commands': [{'script': 'pbSEPlay("Anim/Wind1", 90, 108)\npfp_ride(12, 14)'}]}],
+        'pages': [{'graphic': {'tile': T_STRIP_V_ON}, 'trigger': 'touch',
+                   'commands': [{'script': ledge_ride}]}],
     })
 
     # North Chute Shutter Gate at (10, 7): SOLID bumper when S456 OFF, one-way north-arrival guard when S456 ON (P1-332-2!)

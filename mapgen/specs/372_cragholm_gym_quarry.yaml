@@ -1527,7 +1527,6 @@ events:
   trainer: [HIKER, Clem]
   intro: 'Hiker Clem: Every time a crystal gate opens in this quarry, the whole cavern shifts colour! Let''s shift your strategy!'
   after: 'Hiker Clem: Solid as bedrock! Head up the quarry stairs and wrestle those ore boulders!'
-  story_trainer: ch14
 - type: trainer
   name: Trainer(2)
   at: [4, 13]
@@ -1537,7 +1536,6 @@ events:
   trainer: [ENGINEER, Ness]
   intro: 'Worker Ness: One prism splits a beam two ways — block the wrong fork or the gates won''t hear you!'
   after: 'Worker Ness: You''ve got an engineer''s head on your shoulders!'
-  story_trainer: ch14
 - type: trainer
   name: Trainer(2)
   at: [26, 13]
@@ -1547,5 +1545,4 @@ events:
   trainer: [RUINMANIAC, Petra]
   intro: 'Ruin Maniac Petra: Bastian waited seventy-four years for this quarry to cut clean! Show me you''re worth his time!'
   after: 'Ruin Maniac Petra: That cut right to the vein! Bastian''s arena lies straight north!'
-  story_trainer: ch14
 raw: data/raw/372.npy

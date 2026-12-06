@@ -140,8 +140,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 768\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
           \ = 15\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Canyon Watchman: That rim trail winds down to the Dreaming Quarter and the Darkglass Mine. The rock-fall crews are still clearing the lower switchback —
-        check back soon!'
+      - 'Canyon Watchman: That rim trail winds down to the Dreaming Quarter and the Darkglass Mine. Keep clear while the rock-fall crews shore the lower switchback.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Rim Trail 36
@@ -154,8 +153,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 768\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
           \ = 15\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Canyon Watchman: That rim trail winds down to the Dreaming Quarter and the Darkglass Mine. The rock-fall crews are still clearing the lower switchback —
-        check back soon!'
+      - 'Canyon Watchman: That rim trail winds down to the Dreaming Quarter and the Darkglass Mine. Keep clear while the rock-fall crews shore the lower switchback.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Rim Trail 37
@@ -168,8 +166,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 768\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
           \ = 15\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Canyon Watchman: That rim trail winds down to the Dreaming Quarter and the Darkglass Mine. The rock-fall crews are still clearing the lower switchback —
-        check back soon!'
+      - 'Canyon Watchman: That rim trail winds down to the Dreaming Quarter and the Darkglass Mine. Keep clear while the rock-fall crews shore the lower switchback.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Vertebrae Trail 43
@@ -564,7 +561,6 @@ events:
   trainer: [LADY, Opaline]
   intro: 'Gemcutter Opaline: Not with the Gym — I cut rough stone right here on the quarry approach! Let''s test your facets!'
   after: 'Gemcutter Opaline: Clean cleavage! Bastian''s crystal gallery won''t rattle you at all.'
-  story_trainer: ch14
 - type: item
   name: Canyon Ore Hard Stone
   at: [79, 41]

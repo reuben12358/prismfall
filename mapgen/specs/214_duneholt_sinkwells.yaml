@@ -99,3 +99,25 @@ events:
   hidden: true
   name: HiddenItem (sinkwell rim)
   fixed: true
+- type: event
+  name: Dry Sinkwell West (Ch14)
+  at: [15, 19]
+  pages:
+  - trigger: action
+    commands: []
+  - cond:
+      var: [109, 1]
+    trigger: action
+    commands: [(Bone-dry down to the cracked limestone bed. Only a month ago this shaft still drew clear water.)]
+  fixed: true
+- type: event
+  name: Dry Sinkwell East (Ch14)
+  at: [24, 19]
+  pages:
+  - trigger: action
+    commands: []
+  - cond:
+      var: [109, 1]
+    trigger: action
+    commands: [(Another sinkwell gone completely dry since Chapter 6 — a chalk tally on the lip marks the last wet day.)]
+  fixed: true
