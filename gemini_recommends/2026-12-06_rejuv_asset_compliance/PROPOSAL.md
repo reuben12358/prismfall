@@ -43,10 +43,11 @@ Please remove all remaining Venam, Melia, and Alexandra trainer entries, quests,
 
 ---
 
-## 3. Pending Confirmation from Reuben (Tilesets & Battlebacks Audit)
+## 3. Confirmed Safe (DO NOT Delete) — Tilesets & Autotiles
 
-Because the VM cannot directly load `https://rejuvenationgame.com/asset-usage-permissions`, we are confirming with Reuben whether Rejuvenation's asset usage rules permit credited use of:
-1. **Tilesets** (`PF Rejuv.png`, `PF Rejuv Halls.png`, `Prismfall Interior.png` SheridanInside slices, `DirtDark` autotile — currently credited in `docs/CREDITS.md`), and
-2. **Battlebacks** (note: in v5.2/v5.3 Gemini already repainted the `*_hd.png` rooms with original art, though `docs/CREDITS.md` still lists legacy Rejuvenation source rows and some older non-`_hd` fallback PNGs/bases remain).
+Reuben confirmed directly from `https://rejuvenationgame.com/asset-usage-permissions`:
+> **tilesets/autotiles:** *"Fully free to copy and use. We do however highly recommend creating your own assets for these in the long run to give your game more of its own unique identity."*
 
-Once Reuben confirms the exact tileset/battleback rules, both teams will immediately replace any disallowed tileset or battleback assets as P0!
+- **Keep all tilesets & autotiles intact** (`PF Rejuv.png`, `PF Rejuv Halls.png`, `Prismfall Interior.png`, `RJ *.png` autotiles) — do NOT delete or strip them (and keep proper credit in `docs/CREDITS.md`!).
+- **Battlebacks:** All 54 `*_hd.png` rooms are already original Gemini art; do NOT delete any battlebacks without verifying the exact rule for battlebacks on the permissions page first.
+
