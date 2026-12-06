@@ -464,8 +464,23 @@ batch6c_zenith_spire.py); proof `mapgen/puzzles/galepost.py`; engine plan `tools
 - [ ] Seen in the walk, for Gemini (not yet in REFINE_QUEUE): 360 (11, 45), the lip of the waterfall, is walkable
   (the walker stood in the water); Duneholt 200 / 204 / 930 play under a heavy violet tone at CH14_STEP 10-12 (whose
   tone rule?); 770's "House of Echoes Embalmer" calls the unregistered talk key `:OS_UNQUIET_ELECTOR`.
-- [ ] **For a follow-up agent (all 477 maps exist since Batch 6K): three Ch14 steps are still HAND-SET in the engine
-  plan and played in the game by Gemini's own blobs, not by `story_ch14.py`.** Restage each from
+- [x] **Ch14's three hand-set steps are closed (2026-12-05/06, ec0676bb .. 1146e8a9).** `story_ch14.py` plays 785
+  Marchetti 9 -> 10 (both `:ch13_fault` openings, the trooper shooting the lamps out, v1 on `:DARK_CRYSTAL`,
+  `:ch14_marchetti`, S139, the cut to the refuge), 783 Groudon 11 -> 12 (the breathing hump, Sahar at the glyphs, the
+  boss untouched, the sinking, S140, V109 2, the cut to the well-head) and 781 Hindmoor 12 -> 13 (Pip, the sponsor ship
+  and its banner, the quest log, STORY_CHAPTER 15); Gemini's blobs on those events are replaced. Exits added by event
+  (REFINE_QUEUE): 340 -> 772 the South Coachway, 781 <-> 810 the track, 930 -> 810, 204's rope to 783's south landing.
+  204's well variants are Gemini's Sprint 1; Zainab is on `ZAINAB`; 770's `:OS_UNQUIET_ELECTOR` call is dropped.
+  Engine (plan `ch14/010`, no hand transfers: `c14_travel` / `c14_edge`): `CH14_FROM=raid` walked 9 -> 13 in one run,
+  every map change on foot (363, 784, 785, 363, 360, 773, 780, 770, 781, 810, 930, 810, 200, 205, 206, 201, 209, 204,
+  783, 204, 200, 810, 781), battles auto-won. BGRO (30 fights a cell): Casual 80%, Standard 0%, Hard 0% typical;
+  Standard 33%, Hard 17% prepared. GIF refreshed (13 parts, 2.9 MB).
+- [ ] **Ch14 still open:** the ONE continuous walk from `/home/claude/prismfall_chain/ch13_end.rxdata` (not there yet
+  on 12-06; the plan's default mode loads it, walks 340 -> 772 -> 770 -> 760 -> 761 -> 773 -> 360 and on, and writes
+  `ch14_end`): the first half of that mode (Lucent to the badge case, the gym's exit by the lift pad) has not been run
+  since the hand transfers came out. Not played: the `:marchetti` opening, "Say nothing", the two lose paths.
+- [x] *(superseded by the two lines above)* For a follow-up agent (all 477 maps exist since Batch 6K): three Ch14 steps were HAND-SET in the engine
+  plan and played in the game by Gemini's own blobs, not by `story_ch14.py`. Restage each from
   story/33_SCRIPT_CH14.md (the script's words, one box a line, the bracketed narration played), then make the plan walk
   it instead of setting it:
   - **9 -> 10, Marchetti:** Gemini put her on **785** (Darkglass Mine B1F), not 784: `TrainerBattle.start(
