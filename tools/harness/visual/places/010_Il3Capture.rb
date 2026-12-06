@@ -374,44 +374,48 @@ if ENV["DEMO_PLAN"].to_s.start_with?("il3")
       $scene.disposeSpritesets rescue nil
       $scene.createSpritesets
       $game_map.need_refresh = true
-      c13_run(60, 60) { true }
+      $PokemonSystem.textspeed = 2
+      self.auto = true                                           # 321's dawn news (V133 >= 7) plays on arrival
+      c13_run(4000, 60) { c13_idle? }
       pf_choose(:ch12_letter, :send) rescue log("pf_choose failed")
+      c13_run(600, 30) { c13_idle? }
       log("RESULT TEST START (Interlude III), set by hand, not the verifying run: #{p3_state}")
       Prismfall.singleton_class.send(:alias_method, :p3_game_over, :game_over) rescue nil
       Prismfall.define_singleton_method(:game_over) do |id, *a|
         DemoRun.log("RESULT game over called: #{id.inspect} (intercepted in the harness; the real game shows the screen and reloads the bench's checkpoint) #{DemoRun.p3_state}")
         true
       end
-      $PokemonSystem.textspeed = 2
       self.every = [(ENV["IL3_EVERY"] || 60).to_i, 30].max
-      self.auto = true
       t0 = System.uptime
       party0 = $player.party.map { |pk| "#{pk.species}#{pk.level}" }.join(",")
       # --- 321: the rest bench at CH12_STEP 8
-      ok, f = c13_walk(3, 11, :use)
+      Ch13Cap.travel = true                                    # no idle presses: every use below is one press
+      ok, f = c13_go([[3, 11]], :use, 6000)
       c13_run(3000) { $game_map.map_id == 983 && c13_idle? }
       log("RESULT bench -> office: ok=#{ok} V119=#{$game_variables[119]} charset=#{$game_player.character_name} " \
           "party=#{$player.party.map { |pk| "#{pk.species}#{pk.level}" }.join(',')} #{p3_state}")
       c13_fail("the bench did not start Interlude III") if $game_map.map_id != 983 || $game_variables[119] != 3
       # --- the office, walkable: the photograph, the model, the pin, the drawer (Voss still in the room)
       [[9, 2, "photograph"], [16, 8, "arena model"], [9, 7, "pin"], [8, 7, "drawer (Voss in)"]].each do |x, y, what|
-        ok, f = c13_walk(x, y, :use, 3000)
+        ok, f = c13_go([[x, y]], :use, 3000)
         c13_run(600) { c13_idle? }
         log("RESULT examined #{what}: ok=#{ok} pos=#{$game_player.x},#{$game_player.y}")
       end
       # --- Voss, across the desk: the folder, the contract, he goes out
-      ok, f = c13_walk(10, 7, :use, 3000)
+      ok, f = c13_go([[10, 7]], :use, 6000)
       c13_run(6000) { c13_idle? && pfm?(:il3_out) }
       log("RESULT the folder: ok=#{ok} contract=#{pfm?(:il3_contract)} voss_out=#{pfm?(:il3_out)} #{p3_state}")
       c13_fail("Voss did not go out") if !pfm?(:il3_out)
       # --- the contract: the drawer first (Open it -> GO_FINE_PRINT, intercepted), then Sign
-      ok, f = c13_walk(10, 7, :use, 3000)
+      ok, f = c13_go([[10, 7]], :use, 20000)
       f2 = c13_run(20000) { $game_variables[133] >= 9 && $game_map.map_id == 321 && c13_idle? }
       log("RESULT signed, back: ok=#{ok} V119=#{$game_variables[119]} charset=#{$game_player.character_name} " \
           "party=#{$player.party.map { |pk| "#{pk.species}#{pk.level}" }.join(',')} (before: #{party0}) " \
           "letter=#{(pf_choice(:ch12_letter) rescue '?').inspect} #{p3_state} frames=#{f + f2} secs=#{(System.uptime - t0).round(1)}")
       c13_fail("Interlude III did not end on CH12_STEP 9 back at 321") if $game_variables[133] < 9 || $game_map.map_id != 321 || $game_variables[119] != 0
-      c13_run(60, 60) { true }
+      ok, f = c13_go([[3, 11]], :use, 3000)                    # the bench again at 9: Gemini's rest, nothing more
+      c13_run(600) { c13_idle? }
+      log("RESULT the bench at 9: ok=#{ok} #{p3_state}")
       self.auto = false
       stop
       log("done")
