@@ -2,8 +2,8 @@
 # GLASS_DUNES - (SPINE Revisions 10/18/24) The glass the white fire made of the
 # Bone Sands. Real glass forms from sand only at extreme heat (lightning, the
 # trinitite of a blast site, a meteor's impact glass): here the searing moves of
-# the Ch19 war fuse the DESERT, or Reshiram's Blue Flare fuses Kyogre's flood
-# (FLOODED_DUNES). The climax field of map 926. Both Imprints are still inside.
+# the Ch19 war fuse the DESERT, or Reshiram's Blue Flare fuses the sand under Kyogre's
+# flood (WATER_SURFACE over the dunes). The climax field of map 926. Both Imprints are still inside.
 #   Stage 1 Hot Glass:    glass holds heat for a long time. It feeds fire,
 #                         flashes water to scalding steam (Water attacks can
 #                         burn), nothing freezes, and light bends through the
@@ -18,7 +18,7 @@
 #     (the Choir tunes Glassfall glass by singing to it; a loud enough voice
 #     breaks it). A crack sprays shards at the user's foes and leaves them on
 #     the ground on that side (an entry hazard, Rock-scaled, 1/16). 3 cracks
-#     break the glass apart (DESERT, or FLOODED_DUNES if it's raining); each
+#     break the glass apart (DESERT; the sea, if a sea-storm is on it); each
 #     damaging Fire move anneals one crack; cooling doesn't mend them. Glass
 #     doesn't conduct: Electric is weaker against grounded targets and Electric
 #     Terrain can't form. The sea can drown it again; the beam clash tears the
@@ -167,17 +167,17 @@ FieldEffects.register(:GLASS_DUNES, (lambda do
     battle.pbDisplay(FieldEffects.format("The beams locked over the glass! Both Imprints are ringing in it!"))
     true
   }
-  shatter_to = proc { |battle| [:Rain, :HeavyRain].include?(battle.pbWeather) ? :FLOODED_DUNES : :DESERT }
+  shatter_to = proc { |battle| (battle.pbWeather == :HeavyRain) ? :WATER_SURFACE : :DESERT }
   shatter_msg = "The glass dunes shattered into a thousand pieces and sank back into the dunes!"
   # The sea, the cracks and the clash: the same rules (and ids) on both stages, so their progress carries over.
   transitions_for = lambda { |crack_proc|
     [
-      { :weather => [:HeavyRain], :to => :FLOODED_DUNES,
+      { :weather => [:HeavyRain], :to => :WATER_SURFACE,
         :message => "The flood-sea broke back in over the glass dunes!" },
-      { :id => :pulse, :moves => [:ORIGINPULSE], :to => :FLOODED_DUNES, :uses => 2,
+      { :id => :pulse, :moves => [:ORIGINPULSE], :to => :WATER_SURFACE, :uses => 2,
         :progress_message => "The sea is rising against the glass... ({1} more)",
         :message => "The flood-sea broke back in over the glass dunes!" },
-      { :id => :reflood, :moves => floods, :to => :FLOODED_DUNES, :uses => 3, :even_if_failed => true,
+      { :id => :reflood, :moves => floods, :to => :WATER_SURFACE, :uses => 3, :even_if_failed => true,
         :progress_message => "Water is pooling between the glass dunes... ({1} more)",
         :message => "The flood-sea broke back in over the glass dunes!" },
       { :id => :shatter, :condition => proc { |battle, user, target, move, type| crack_proc.call(move, type) },
@@ -211,8 +211,8 @@ FieldEffects.register(:GLASS_DUNES, (lambda do
                        "Both: Mirror Shot x1.5 and always lowers accuracy. Glass doesn't conduct: Electric moves x0.8 against grounded targets, and Electric Terrain can't form. No sand left: Dig fails, Sand Tomb whips up glass grit (Rock type, x1.2), no sandstorm, nothing takes root.",
                        "Cracking: quakes and heavy blows (Earthquake, Bulldoze, Heavy Slam, High Horsepower, Rock Smash x2, Explosion...), damaging sound moves (the Choir tunes glass by singing to it; a loud enough voice breaks it) and, on Hot Glass, big Ice moves (thermal shock). Shards hit the user's grounded foes (1/16, Rock-scaled) and stay on the ground on their side.",
                        "Broken glass: a grounded Pokemon switching in on that side takes 1/16 (Rock-scaled; Heavy-Duty Boots protect). Rapid Spin, Mortal Spin, Defog and Tidy Up sweep it away. It's gone when the glass breaks or floods.",
-                       "3 cracks break the glass apart: back to the Desert, or into the Flooded Dunes if it's raining. Each damaging Fire move anneals one crack; cooling doesn't mend them.",
-                       "The sea returns: heavy rain, 2 Origin Pulses or 3 floods (Surf, Hydro Pump, Water Spout, Muddy Water...) -> Flooded Dunes.",
+                       "3 cracks break the glass apart: back to the Desert. Each damaging Fire move anneals one crack; cooling doesn't mend them.",
+                       "The sea returns: heavy rain, 2 Origin Pulses or 3 floods (Surf, Hydro Pump, Water Spout, Muddy Water...) -> Water Surface (the sea over the dunes).",
                        "Beam clash: in 2 rounds where opposing sides both land a great Water beam (Origin Pulse, Water Spout, Hydro Cannon, Hydro Pump, Steam Eruption) and a great Fire beam (Blue Flare, Fusion Flare, Blast Burn, Eruption, V-create, Overheat), the Imprints tear open -> the Bleed.",
                        "Telluric Seed: +2 Defense (a glass carapace), but -1 Sp. Def (light passes straight through)."],
     :nature_power  => :POWERGEM,

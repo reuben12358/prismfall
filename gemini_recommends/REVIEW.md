@@ -658,6 +658,12 @@ Completing the Gym 7 agent's wiring check above: checker clean on all five (trai
 - **For Reuben:** these came to us through Gemini's note of your review; say if the post-game should open with a card after all.
 
 ### `2026-12-02_ebdx-battleback-fitment-and-scrap-flooded-dunes` — **not applied here; routed** (c60faac1)
+- **Update 2026-12-06: scrap ADOPTED on Reuben's own word** ("we scrapped flooded dunes coz the field looked weird").
+  `139_Field_FloodedDunes.rb` is gone; DESERT and GLASS_DUNES flood straight into WATER_SURFACE, which knows when it is
+  over sand (Blue Flare / 2 searing moves -> GLASS_DUNES, 2 rounds of sun -> Desert Superbloom; open water is unaffected).
+  Bosses, trainer plays, borrow pools, FIELDS.md, the harness (`run_glass_dunes.rb`: 8 of 8) and `006_Bridge_Art.rb` follow.
+  NOT done: `001_Bridge_Config.rb` still lists the dead `:FLOODED_DUNES` pairs and room (that file holds another
+  agent's uncommitted staged-transition work); the flood-surge band art is cut from the scrapped room.
 - **Scrap :FLOODED_DUNES:** not adopted on a relayed note. The field is canon in story/38_SCRIPT_CH19.md, design/FIELDS.md,
   FIELD_API.md, FIELD_BACKDROPS_NEEDED.md (the DESERT -> FLOODED_DUNES -> GLASS_DUNES chain), BOSSES.md, the war-legend
   bosses (Bosses 106) and the field tests (tools/harness/field_checks.rb, run_glass_dunes.rb); the battle-captures agent has

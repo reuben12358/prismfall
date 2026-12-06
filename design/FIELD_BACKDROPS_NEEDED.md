@@ -1,5 +1,8 @@
 # Field backdrops after the Revision 10 field redesign
 
+> **2026-12-06:** the Flooded Dunes field was scrapped (Reuben). Kyogre's flood-sea over the Bone Sands is Water Surface
+> itself; where this document says Flooded Dunes, read Water Surface over sand (`103_Field_WaterSurface.rb`).
+
 For the backdrop workstream (art/battlebacks, Prismfall EBDX Bridge). The field side keeps one `:backdrop`
 key per field and per stage. The bridge builds `Graphics/EBDX/Battlebacks/battlebg/<key>.png` (+ `_hd`) from
 these keys. If a stage key has no art, the bridge falls back to the stage-1 art. The field plugin never

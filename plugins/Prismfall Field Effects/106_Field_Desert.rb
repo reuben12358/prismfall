@@ -3,8 +3,9 @@
 # buried bones and a white sun. Sand-dwellers own the place: sand abilities
 # work without a sandstorm and Ground types hide in the dunes.
 # Rain (or 3 floods) wakes the seeds sleeping in the sand: stage 2 "Superbloom".
-# A sea-storm (heavy rain) or Origin Pulse drags the sea in over the dunes
-# (FLOODED_DUNES); the bloom drowns the same way, or under 3 more floods.
+# A sea-storm (heavy rain) or Origin Pulse drags the sea in over the dunes and
+# drowns them outright (WATER_SURFACE; 103 knows this water is over sand); the
+# bloom drowns the same way, or under 3 more floods.
 # Searing heat fuses the dunes into glass (GLASS_DUNES, the steam-glass of
 # the Ch19 war). Family: Telluric.
 #===============================================================================
@@ -27,8 +28,8 @@ FieldEffects.register(:DESERT, (lambda do
                        "Physical Ground moves may kick sand in the eyes (20%, accuracy -1). Sand Attack never misses and drops accuracy one stage more; Shore Up also gives +1 Def.",
                        "Earth Eater draws on the dunes (1/16 HP a turn). Dry Skin dries out in the heat (1/8).",
                        "Hail can't form; Sandstorm +3 turns, Sun +2. Grassy Terrain can't take root.",
-                       "Rain, or 3 floods (Surf, Muddy Water, Hydro Pump...) -> Superbloom (stage 2). Heavy rain or Origin Pulse drags the sea in -> Flooded Dunes. 2 searing moves (Eruption, Blast Burn, Fusion Flare, Blue Flare...) -> Glass Dunes.",
-                       "Superbloom: Grass x1.5, Bug x1.2, petal and seed moves x1.5, Chlorophyll and Leaf Guard active, Grass types drink 1/16 HP a turn. Sun, sandstorm or 2 fire attacks bake it back to dunes; heavy rain, Origin Pulse or 3 more floods drown it -> Flooded Dunes.",
+                       "Rain, or 3 floods (Surf, Muddy Water, Hydro Pump...) -> Superbloom (stage 2). Heavy rain or Origin Pulse drags the sea in over the dunes -> Water Surface. 2 searing moves (Eruption, Blast Burn, Fusion Flare, Blue Flare...) -> Glass Dunes.",
+                       "Superbloom: Grass x1.5, Bug x1.2, petal and seed moves x1.5, Chlorophyll and Leaf Guard active, Grass types drink 1/16 HP a turn. Sun, sandstorm or 2 fire attacks bake it back to dunes; heavy rain, Origin Pulse or 3 more floods drown it -> Water Surface.",
                        "Telluric Seed: +1 Defense, +1 Sp. Def, but it's half-buried (-1 Speed)."],
     :nature_power  => :SANDTOMB,
     :camouflage    => :GROUND,
@@ -72,9 +73,9 @@ FieldEffects.register(:DESERT, (lambda do
                         :extend => { :Sandstorm => 3, :Sun => 2 } },
     :terrain       => { :block => [:Grassy], :block_message => "Nothing can take root in the dry dunes!" },
     :transitions   => [
-      { :weather => [:HeavyRain], :to => :FLOODED_DUNES,
+      { :weather => [:HeavyRain], :to => :WATER_SURFACE,
         :message => "A sea-storm broke over the desert! The flood-sea is pouring in over the dunes!" },
-      { :moves => [:ORIGINPULSE], :to => :FLOODED_DUNES,
+      { :moves => [:ORIGINPULSE], :to => :WATER_SURFACE,
         :message => "The sea answered the pulse and poured in over the dunes!" },
       { :weather => [:Rain], :stage => 2,
         :message => "Rain on the dunes! Seeds sleeping in the sand burst into a superbloom!" },
@@ -110,11 +111,11 @@ FieldEffects.register(:DESERT, (lambda do
                             :extend => { :Rain => 2 } },
         :terrain       => { :extend => { :Grassy => 3 } },
         :transitions   => [
-          { :weather => [:HeavyRain], :to => :FLOODED_DUNES,
+          { :weather => [:HeavyRain], :to => :WATER_SURFACE,
             :message => "A sea-storm broke over the bloom! The flood-sea is pouring in over the dunes!" },
-          { :moves => [:ORIGINPULSE], :to => :FLOODED_DUNES,
+          { :moves => [:ORIGINPULSE], :to => :WATER_SURFACE,
             :message => "The sea answered the pulse and poured in over the blooming dunes!" },
-          { :moves => floods, :to => :FLOODED_DUNES, :uses => 3,
+          { :moves => floods, :to => :WATER_SURFACE, :uses => 3,
             :progress_message => "The water is rising through the bloom... ({1} more)",
             :message => "The water kept rising until the sea came in over the dunes!" },
           { :weather => [:Sun, :HarshSun, :Sandstorm], :stage => 1,

@@ -1,5 +1,8 @@
 # Field logic audit (SPINE Revision 24)
 
+> **2026-12-06:** the Flooded Dunes field was scrapped (Reuben). Kyogre's flood-sea over the Bone Sands is Water Surface
+> itself; where this document says Flooded Dunes, read Water Surface over sand (`103_Field_WaterSurface.rb`).
+
 The creator (2026-11-21): *"I just want to make sure our field effects make sense and their transitions are relevant"*
 and *"I'm also perfectly fine with certain field effects not having any transition effects."*
 

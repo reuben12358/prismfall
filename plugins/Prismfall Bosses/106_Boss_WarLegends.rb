@@ -3,8 +3,8 @@
 # story/14_WAR_AND_BLESSING.md "The battle": the PC fights whichever legendary
 # is about to fire on the other army - Reshiram by default, Kyogre if backing
 # Ashkaar. Both start on 926's own field (DESERT; no :field here) and walk the
-# fields team's sequence (Field Effects 106 / 139 / 140):
-#   DESERT -> the flood-sea (FLOODED_DUNES) -> the glass (GLASS_DUNES).
+# fields team's sequence (Field Effects 106 / 103 / 140):
+#   DESERT -> the flood-sea (WATER_SURFACE over the dunes) -> the glass (GLASS_DUNES).
 # Events (after the WAR-1 cutscene beat that wakes the legend):
 #   Script: Prismfall::Bosses.wild_battle(:RESHIRAM_GLASS_DUNES)
 #   Script: Prismfall::Bosses.wild_battle(:KYOGRE_GLASS_DUNES)        # backing Ashkaar
@@ -67,7 +67,7 @@ Prismfall::Bosses.register(:RESHIRAM_GLASS_DUNES, {
     # in one (the AI scores it +16 there), even while the rain halves it.
     1 => { :messages => ["The Northern Sea stands up on the horizon - Kyogre's flood-sea is pouring over the dunes!",
                          "The Light Stone blazes white! Reshiram's fire burns white-hot!"],
-           :field => :FLOODED_DUNES, :field_message => "", :weather => :Rain,
+           :field => :WATER_SURFACE, :field_message => "", :weather => :Rain,
            :learn => { 0 => :BLUEFLARE } },
     # The last bar (Standard / Hard): Turboblaze rings in the glass.
     2 => { :messages => ["Reshiram roars, and the glass dunes ring with the fire that made them!"],
@@ -97,7 +97,7 @@ Prismfall::Bosses.register(:KYOGRE_GLASS_DUNES, {
   :breaks     => {
     # The flood-sea itself: the field changes, the storm passes (no rain x flood stacking), Origin Pulse arrives.
     1 => { :messages => ["Kyogre drags the Northern Sea in over the dunes!"],
-           :field => :FLOODED_DUNES, :field_message => "", :proc => Prismfall::Bosses::WAR_RAIN_PASSES,
+           :field => :WATER_SURFACE, :field_message => "", :proc => Prismfall::Bosses::WAR_RAIN_PASSES,
            :learn => { 0 => :ORIGINPULSE, 3 => :CALMMIND } },
     # The last bar: the sea armours it (Hard: and it gathers the tide, Sp. Atk +1). No Primal Reversion in the fight:
     # Primordial Sea over the flood is x1.95 before STAB and one-shot everything neutral (Hard 0 of 8 with it); the

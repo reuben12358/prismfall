@@ -15,7 +15,7 @@ FieldEffects.register(:BLEED, {
   :intro_message => "Reality frays at the edges... The Bleed is spreading!",
   :description   => "Every 3 rounds it borrows another field's effects. Raw Imprint energy rewards coverage, shapeshifters and type-shifting moves.",
   :notes         => ["Every 3 rounds (and at once) it borrows the full effects of another field at random. Borrowed fields never transform the Bleed and their seeds don't react.",
-                     "Where the Fire and Ice Imprints meet (the Steamline, the Glass Dunes) it only echoes the war's own fields: Volcanic, Cinderglass, Frozen Lake, Snowy Mountain, Desert, Flooded Dunes, Glass Dunes.",
+                     "Where the Fire and Ice Imprints meet (the Steamline, the Glass Dunes) it only echoes the war's own fields: Volcanic, Cinderglass, Frozen Lake, Snowy Mountain, Desert, Water Surface, Glass Dunes.",
                      "Attacks that don't match the user's type x1.2 (raw Imprint energy rewards coverage).",
                      "Type-shifting moves drink the raw Imprints: Judgment, Multi-Attack, Techno Blast, Revelation Dance, Weather Ball, Terrain Pulse, Hidden Power x1.3.",
                      "Protean, Libero and Color Change Pokemon adapt fast (+1 Speed on entry). Mimicry takes the Bleed's natural type (Psychic).",

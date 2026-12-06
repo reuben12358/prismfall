@@ -472,8 +472,8 @@ module FieldEffects
     821 => :BEACH,   # The Drownings
   })
   MAP_BORROW_POOLS.merge!({
-    925 => [:VOLCANIC, :ASHEN_WASTE, :FROZEN_LAKE, :SNOWY_MOUNTAIN, :DESERT, :FLOODED_DUNES, :GLASS_DUNES],   # The Steamline
-    926 => [:VOLCANIC, :ASHEN_WASTE, :FROZEN_LAKE, :SNOWY_MOUNTAIN, :DESERT, :FLOODED_DUNES, :GLASS_DUNES],   # The Glass Dunes
+    925 => [:VOLCANIC, :ASHEN_WASTE, :FROZEN_LAKE, :SNOWY_MOUNTAIN, :DESERT, :WATER_SURFACE, :GLASS_DUNES],   # The Steamline
+    926 => [:VOLCANIC, :ASHEN_WASTE, :FROZEN_LAKE, :SNOWY_MOUNTAIN, :DESERT, :WATER_SURFACE, :GLASS_DUNES],   # The Glass Dunes
   })
   TRAINER_FIELDS.merge!({
     [:RIVAL_KESTREL, 10] => :NONE,   # K1 at Ferrow's Landing is the tutorial battle: learn the bas

@@ -127,7 +127,10 @@ class Battle::AI
     # A blocked move that still counts toward a field transition (:even_if_failed, e.g. Sunny Day on
     # Stormfront -> Rainbow) isn't a wasted turn: let the AI pick it (Gemini review 2026-11-21, Odessa).
     defn = FieldEffects.current_definition(@battle)
-    if defn && (defn[:transitions] || []).any? { |t| t[:even_if_failed] && Array(t[:moves]).include?(@move.id) }
+    if defn && (defn[:transitions] || []).any? { |t|
+         t[:even_if_failed] && Array(t[:moves]).include?(@move.id) &&
+           (!t[:condition] || FieldEffects.safe_call(t[:condition], @battle, @user.battler, nil, @move.move, @move.rough_type))
+       }
       return false
     end
     weather = FieldEffects::AI_WEATHER_MOVES[@move.function_code]

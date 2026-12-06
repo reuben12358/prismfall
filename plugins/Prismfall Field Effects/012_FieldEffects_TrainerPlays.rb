@@ -29,7 +29,7 @@ module FieldEffects
       :LEADER_DORIAN    => { [:GRAND_STAGE, 2] => 10, [:GRAND_STAGE, 3] => 10, [:GRAND_STAGE, 1] => -10 },
       :LEADER_TAMSIN    => { [:WILDFIRE, 2] => 20, :WILDFIRE => -25 },
       :LEADER_MARISOL   => { :UNDERWATER => 22, :WATER_SURFACE => -30,
-                             :FLOODED_DUNES => 18, :GLASS_DUNES => -14 },   # Ch19 war partner (v19) on the Glass Dunes
+                             :GLASS_DUNES => -14 },   # Ch19 war partner (v19): the sea over the dunes is Water Surface, and she dives
       :LEADER_ROOK      => { [:NEON_GRID, 1] => 22, [:NEON_GRID, 2] => -12 },
       :LEADER_SAHAR     => { [:DESERT, 1] => 22, [:DESERT, 2] => -20 },
       :LEADER_CORVIN    => { :WASTELAND => 20, :WATER_SURFACE => -25 },
@@ -45,7 +45,7 @@ module FieldEffects
       :LEADER_NYX       => { [:NEW_MOON, 2] => 16, [:NEW_MOON, 1] => 12, [:NEW_MOON, 3] => -20 },
       :LEADER_CELESTINE => { :FAIRY_TALE => 22, :DRAGONS_DEN => -20 },
       :LEADER_SIGRUN    => { :DRAGONS_DEN => 22, [:DRAGONS_DEN, 2] => 12, :CAVE => -15, :FAIRY_TALE => -20,
-                             :GLASS_DUNES => 14, :FLOODED_DUNES => -14 },   # Ch19 war partner (v19)
+                             :GLASS_DUNES => 14, :WATER_SURFACE => -14 },   # Ch19 war partner (v19)
       # Rivals
       :RIVAL_JUNO       => { :FLOWER_GARDEN => 18, :MEADOW => 18, :WATER_SURFACE => 30, :WILDFIRE => -25 },
       :RIVAL_KESTREL    => { :DRAGONS_DEN => 16 },
@@ -61,12 +61,12 @@ module FieldEffects
       # Isenmar brings the sea (rain -> Superbloom -> the flood; a frozen flood is home too), Ashkaar the glass (two
       # searing moves; Lava Plume x3 re-melts Cinderglass on 924). Without these no captain changed the field in the
       # harness; with them Torkoal opens with Eruption. A snuffed searing move still glasses (:even_if_failed).
-      :ISENMAR_SOLDIER_M  => { :FLOODED_DUNES => 20, :FROZEN_LAKE => 16, [:DESERT, 2] => 8, :GLASS_DUNES => -20 },
-      :ISENMAR_SOLDIER_F  => { :FLOODED_DUNES => 20, :FROZEN_LAKE => 16, [:DESERT, 2] => 8, :GLASS_DUNES => -20 },
-      :ISENMAR_OFFICER    => { :FLOODED_DUNES => 20, :FROZEN_LAKE => 16, [:DESERT, 2] => 8, :GLASS_DUNES => -20 },
-      :ASHKAAR_SOLDIER_M  => { :GLASS_DUNES => 20, :VOLCANIC => 16, :FLOODED_DUNES => -20, [:DESERT, 2] => -10 },
-      :ASHKAAR_SOLDIER_F  => { :GLASS_DUNES => 20, :VOLCANIC => 16, :FLOODED_DUNES => -20, [:DESERT, 2] => -10 },
-      :ASHKAAR_OFFICER    => { :GLASS_DUNES => 20, :VOLCANIC => 16, :FLOODED_DUNES => -20, [:DESERT, 2] => -10 },
+      :ISENMAR_SOLDIER_M  => { :WATER_SURFACE => 20, :FROZEN_LAKE => 16, [:DESERT, 2] => 8, :GLASS_DUNES => -20 },
+      :ISENMAR_SOLDIER_F  => { :WATER_SURFACE => 20, :FROZEN_LAKE => 16, [:DESERT, 2] => 8, :GLASS_DUNES => -20 },
+      :ISENMAR_OFFICER    => { :WATER_SURFACE => 20, :FROZEN_LAKE => 16, [:DESERT, 2] => 8, :GLASS_DUNES => -20 },
+      :ASHKAAR_SOLDIER_M  => { :GLASS_DUNES => 20, :VOLCANIC => 16, :WATER_SURFACE => -20, [:DESERT, 2] => -10 },
+      :ASHKAAR_SOLDIER_F  => { :GLASS_DUNES => 20, :VOLCANIC => 16, :WATER_SURFACE => -20, [:DESERT, 2] => -10 },
+      :ASHKAAR_OFFICER    => { :GLASS_DUNES => 20, :VOLCANIC => 16, :WATER_SURFACE => -20, [:DESERT, 2] => -10 },
       # The Eevee Octave
       :OCTAVE_SINGER      => { :UNDERWATER => 18, :WATER_SURFACE => -25, :INVERSE => 22, [:NEW_MOON, 2] => 14,
                                [:NEON_GRID, 1] => 18, :VOLCANIC => 18 },

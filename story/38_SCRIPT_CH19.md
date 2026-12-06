@@ -235,10 +235,10 @@ V140 = 6.
 ```
 [if :back_ashkaar]
   (Kyogre rises out of its flood-sea, Origin Pulse gathering, turned on the Siege Camp's earthwork, on Sigrun's people, on you.)
-  BATTLE: Prismfall::Bosses.wild_battle(:KYOGRE_GLASS_DUNES) — 3 bars; 926's own field (DESERT → FLOODED_DUNES → GLASS_DUNES).
+  BATTLE: Prismfall::Bosses.wild_battle(:KYOGRE_GLASS_DUNES) — 3 bars; 926's own field (DESERT → WATER_SURFACE → GLASS_DUNES).
 [else]
   (Reshiram unfolds over the Siege Camp, the Light Stone's white fire in its throat, and turns towards the Isenmar lines.)
-  BATTLE: Prismfall::Bosses.wild_battle(:RESHIRAM_GLASS_DUNES) — 3 bars; 926's own field (DESERT → FLOODED_DUNES → GLASS_DUNES).
+  BATTLE: Prismfall::Bosses.wild_battle(:RESHIRAM_GLASS_DUNES) — 3 bars; 926's own field (DESERT → WATER_SURFACE → GLASS_DUNES).
 (LOSE: whiteout to 930; the boss restarts at bar 1.)
 Switch S154 CH19_RESHIRAM_DONE = ON (on either legend; the Reshiram story beat is "it chose Sigrun", below).
 ```

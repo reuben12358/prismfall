@@ -145,8 +145,8 @@ module Harness
       log, info = mini("CHECK Glass Dunes: in the rain the broken glass falls into the flood", :field => :GLASS_DUNES,
                        :party => [mk(:MEW, :moves => [:RAINDANCE, :BULLDOZE])], :foe => mk(:SNORLAX),
                        :script => [:RAINDANCE, :BULLDOZE, :BULLDOZE, :BULLDOZE, :SPLASH])
-      ok = changes(log).last&.first(2) == [:GLASS_DUNES, :FLOODED_DUNES]
-      out << result("Glass Dunes: 3 cracks in the rain -> Flooded Dunes", ok, "changes #{fmt(changes(log))}", log)
+      ok = changes(log).last&.first(2) == [:GLASS_DUNES, :DESERT]
+      out << result("Glass Dunes: 3 cracks in the rain -> Desert (only a sea-storm brings the sea back)", ok, "changes #{fmt(changes(log))}", log)
       out
     end
 

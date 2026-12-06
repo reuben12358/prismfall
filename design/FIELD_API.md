@@ -6,7 +6,7 @@ encyclopedia: records each field the player battles on in save data `:prismfall_
 Never edit the core files to add a field. Validate with `ruby tools/validate_fields.rb` (must print 0 errors).
 
 Implemented fields: 35 (`101_Field_Silkwood.rb` … `140_Field_GlassDunes.rb`; the 31 SPINE roster fields plus `:WILDFIRE`,
-`:MEADOW`, `:FLOODED_DUNES` and `:GLASS_DUNES`, listed in `FieldEffects::EXTRA_FIELDS`). File numbers used: 101–118,
+`:MEADOW` and `:GLASS_DUNES`, listed in `FieldEffects::EXTRA_FIELDS`). File numbers used: 101–118,
 120–125, 130–140. Next free: 141.
 `010_` = v1.1 extensions, `011_` = generated map defaults (do not edit; see §12.6). **v1.1 additions are in §12.**
 Design background: `design/FIELD_RESEARCH.md`.
@@ -290,7 +290,7 @@ multi-hit move after its last hit; status moves, and moves whose hits all missed
 change (the room transition and its message) follows the hit directly. The rest of that move still resolves on the
 field it was used on (the old field *lingers*): its secondary effects, the old field's `:added_effects`,
 `:move_stat_boosts` and `:after_move` hooks, with `battle.field_effect`, `FieldEffects.stage`/`state` reading the old
-field. E.g. Blue Flare on Flooded Dunes: hit -> glassing -> "The white fire flashed the floodwater into scalding steam!"
+field. E.g. Blue Flare on Water Surface over sand (Ch19): hit -> glassing -> "The white fire flashed the flood-sea to steam and fused the drowned sand into glass!"
 -> accuracy drop. The new field takes over after the after-move effects (Life Orb, Eject Button, switching see it). No
 other transition fires while the old field lingers; a real `change_field` (a boss phase) ends it. A hook that used to
 predict a transition (`count + 1 >= uses`) runs after it now: put the line in the rule's `:message` instead.
@@ -356,7 +356,7 @@ FieldEffects.register(:FLOWER_GARDEN, {
 **Per-map pools (v1.1, Revision 18).** A map may narrow what an *open* borrower (`:pool => :all`, i.e. the Bleed)
 draws from: `FieldEffects::MAP_BORROW_POOLS[map_id] = [ids]`, generated into `011_` from a map's `borrow:` list in
 `design/FIELD_DEFAULTS.yaml`. The Steamline (925) and the Glass Dunes (926) use the war pool (Volcanic, Cinderglass,
-Frozen Lake, Snowy Mountain, Desert, Flooded Dunes, Glass Dunes). Fixed pools (PRISM_ARENA's) are never narrowed.
+Frozen Lake, Snowy Mountain, Desert, Water Surface, Glass Dunes). Fixed pools (PRISM_ARENA's) are never narrowed.
 Borrowed hooks run too, so a field's hook that changes the field or keeps per-field counters must first check
 `FieldEffects.current(battle) == :ITS_ID` (see `139_Field_FloodedDunes.rb`'s tide).
 

@@ -81,7 +81,7 @@ module FieldEffects
 
   # Fields added after the SPINE roster (Revision 10). Valid transition targets
   # and listed after the roster in Field Notes.
-  EXTRA_FIELDS = [:WILDFIRE, :MEADOW, :FLOODED_DUNES, :GLASS_DUNES].freeze
+  EXTRA_FIELDS = [:WILDFIRE, :MEADOW, :GLASS_DUNES].freeze
   KNOWN_FIELDS = (ROSTER + EXTRA_FIELDS).freeze
 
   SEED_ITEMS = [:ELEMENTALSEED, :MAGICALSEED, :TELLURICSEED, :SYNTHETICSEED].freeze

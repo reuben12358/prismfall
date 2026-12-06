@@ -86,7 +86,7 @@ Every battle has a field (SPINE Rev 10). The map's default is given in each **Ar
 | **Mountain** | Rock ×1.5, Flying ×1.2, wind ×1.3; Tailwind lasts longer | hail or two blizzards bury it in snow |
 | **Water Surface** | Water ×1.5; Electric ×1.5 on grounded targets; Fire ×0.5; Ground moves and hazards fail | Dive takes it Underwater; big Ice ×3 freezes it |
 | **Neon Grid** | Electric ×1.5, Steel ×1.2; conductors hit as Electric; no sleep | Ground moves and floods black it out |
-| **Desert** | Ground and Fire ×1.2; sand abilities always on; Ground types burrow (special ×0.67) | rain wakes a Superbloom; floods make Flooded Dunes; searing Fire makes Glass Dunes |
+| **Desert** | Ground and Fire ×1.2; sand abilities always on; Ground types burrow (special ×0.67) | rain wakes a Superbloom; a sea-storm or Origin Pulse drowns the dunes into Water Surface; searing Fire makes Glass Dunes |
 | **Corrosive Mire** | Poison ×1.5 and hits Steel; Grass and mud also hit as Poison | Misty Terrain or Purify cleans it |
 | **Volcanic** | Fire ×1.5; Rock comes out superheated; quakes prime eruptions | big Water or Ice ×2, rain or sand quench it into Cinderglass |
 | **Colosseum** | Fighting ×1.2 (×1.5 in a Frenzy); knockouts rally the crowd; mind games booed | three quakes collapse the pit to Cave |
@@ -3013,14 +3013,14 @@ _None this chapter._
 **Boss — Reshiram** (`RESHIRAM_GLASS_DUNES`, Prismfall Bosses; map 926 on its default Desert field)
 
 - Lv 85 Calm; bars Casual 2 / Standard 3 / Hard 3. Bar 1: Flamethrower, Dragon Pulse, Earth Power, Extrasensory.
-- **Break 1:** Kyogre's flood-sea pours in (`:FLOODED_DUNES`, rain) and it learns **Blue Flare**, which glasses the flood in one (`:GLASS_DUNES`). **Break 2:** Fusion Flare, Sp. Def +1.
+- **Break 1:** Kyogre's flood-sea pours in (`:WATER_SURFACE` over the dunes, rain) and it learns **Blue Flare**, which glasses the flood in one (`:GLASS_DUNES`). **Break 2:** Fusion Flare, Sp. Def +1.
 - **Last bar:** it **turns back** (result `:turned_back`): no faint, no catch.
-- *Tip:* Ground, Rock and Dragon. On the Flooded Dunes its Flamethrower is hissed down to ×0.5 but Blue Flare and Fusion Flare are not, and Blue Flare turns the flood to glass, where Fire is ×1.2: switch to Water-resistant, Fire-resistant Pokémon once it learns Blue Flare.
+- *Tip:* Ground, Rock and Dragon. On the flood-sea (Water Surface) every Fire move is hissed down to ×0.5 against grounded Pokémon, and Ground moves sink without hitting, but one Blue Flare turns the flood to glass, where Fire is ×1.2: switch to Water-resistant, Fire-resistant Pokémon once it learns Blue Flare.
 
 **Boss — Kyogre** (`KYOGRE_GLASS_DUNES`, if you back Ashkaar)
 
 - Lv 85 Calm, Drizzle (the dunes bloom); Surf, Ice Beam, Thunder, Aqua Ring; bars Casual 2 / Standard 3 / Hard 3.
-- **Break 1:** the flood-sea (`:FLOODED_DUNES`); the rain passes (so rain and flood don't stack); Origin Pulse and Calm Mind. **Break 2:** Def and Sp. Def +1 (Hard: Sp. Atk +1 too). No Primal Reversion in this fight.
+- **Break 1:** the flood-sea (`:WATER_SURFACE` over the dunes: Water ×1.5, Ground moves fail); the rain passes (so rain and flood don't stack); Origin Pulse and Calm Mind. **Break 2:** Def and Sp. Def +1 (Hard: Sp. Atk +1 too). No Primal Reversion in this fight.
 - **Last bar:** it turns back (`:turned_back`).
 - *Tip:* Electric (×1.3 against grounded targets in the flood) and Grass; Blue Flare or Fusion Flare (or two other searing moves) fuse the flood into the Glass Dunes.
 

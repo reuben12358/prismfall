@@ -461,7 +461,7 @@ Harness (`/home/claude/work/trainers2/run_late.rb`, a well-built Lv 85 six with 
 Reshiram Standard 7/8 (9 turns; before the HP ×1.35 a Life Orb Garchomp broke a bar per Dragon Claw), Hard 5/8;
 Kyogre Standard 5/8 (12 turns), Hard 0/8 for this general team (a counter-team is the Hard plan), Casual 8/8. Neutral
 hits run 60–90% of a bulky Lv 85's HP; the one-shots left are 4× weaknesses (Ice Beam into Garchomp, Thunder into
-Gyarados). Field sequences seen: Reshiram DESERT > FLOODED_DUNES > GLASS_DUNES every run; Kyogre DESERT > bloom > flood,
+Gyarados). Field sequences seen: Reshiram DESERT > WATER_SURFACE > GLASS_DUNES every run (the flood was the since-scrapped FLOODED_DUNES when these ran); Kyogre DESERT > bloom > flood,
 then the tide drains and Origin Pulse re-floods, or Ice Beam ×3 freezes the flood into a Frozen Lake.
 Partner doubles, same team + partner (8 runs): vs Isenmar Standard 6/8, Hard 3/8 (bloom → flood → Frozen Lake);
 vs Ashkaar 8/8 both (bloom from Marisol's rain → sun bakes it back → glass); stand between 8/8. Singles: the gauntlet

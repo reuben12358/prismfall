@@ -4,14 +4,15 @@
 #   PRISM_RUN_DIR=<private run dir> PRISM_OUT=<out dir> ruby tools/harness/run_glass_dunes.rb
 # Real Essentials v21.1 battle code + Prismfall Core / Field Effects / Bosses. Logic test only.
 #
-#   A. scripted walk on 926's own default field: DESERT -> (Origin Pulse) FLOODED_DUNES -> (Blue Flare)
+#   A. scripted walk on 926's own default field: DESERT -> (Origin Pulse) WATER_SURFACE -> (Blue Flare)
 #      GLASS_DUNES -> two beam clashes -> BLEED, which may only echo the war's fields
 #   B. Primal Kyogre: Primordial Sea floods the dunes at send-out; Reshiram's snuffed Blue Flare still glasses
 #      them; two Origin Pulses re-flood the glass; Fusion Flare glasses it again (the tug of war)
 #   C. AI vs AI: a 3-bar Reshiram boss (harness-only definition; its first break brings the flood-sea in)
 #      against an AI-piloted Kyogre team on 926
 #   D. AI vs AI: a Primal Kyogre boss (harness-only) against an AI-piloted fire team on 926
-#   E. the tide: Flooded Dunes under Sunny Day drains into the Desert's Superbloom
+#   E. the sea over sand: two rounds of sun burn it off into the Desert's Superbloom; E2: a battle that starts
+#      on Water Surface (no sand under it) is not glassed by Blue Flare and not burned off by the sun
 #   F. the Steamline 925: default field is the Bleed, and it borrows only from the war pool
 #      (control: the same Bleed on a map without a pool borrows from every field)
 #   G. AI vs AI soldiers on 926 (Isenmar and Ashkaar captains from pbs/trainers.txt, if compiled in)
@@ -188,10 +189,10 @@ log = G.duel("A. Glass Dunes walk (map 926 default, no field rule): Kyogre vs Re
 a_borrowed = G.borrowed_log.select { |m, f, _| m == 926 && f == :BLEED }.flat_map(&:last).uniq
 record("A_walk_desert_flood_glass_bleed", log.title, log, {
   :starts_on_desert     => log.field_changes.first == [:NONE, :DESERT, 1],
-  :desert_flood_glass   => G.chain_ok?(log, :DESERT, :FLOODED_DUNES, :GLASS_DUNES),
-  :beam_clash_to_bleed  => G.chain_ok?(log, :DESERT, :FLOODED_DUNES, :GLASS_DUNES, :BLEED),
+  :desert_flood_glass   => G.chain_ok?(log, :DESERT, :WATER_SURFACE, :GLASS_DUNES),
+  :beam_clash_to_bleed  => G.chain_ok?(log, :DESERT, :WATER_SURFACE, :GLASS_DUNES, :BLEED),
   :transform_strike     => log.include?("The sea answered the pulse") && log.include?("fused the drowned sand into glass"),
-  :steam_on_flood       => log.include?("scalding steam"),
+  :steam_on_flood       => log.include?("flashed the flood-sea to steam"),
   :clash_progress       => log.include?("The glass is singing with both Imprints"),
   :bleed_echoes_war_only => !a_borrowed.empty? && (a_borrowed - WAR_POOL).empty?
 })
@@ -207,12 +208,12 @@ log = G.duel("B. Primal Kyogre (Primordial Sea) vs Reshiram on 926: flood at sen
              :player    => [:THUNDER, :ORIGINPULSE, :ORIGINPULSE, :THUNDER, :THUNDER],
              :foe_moves => [:BLUEFLARE, :DRAGONPULSE, :DRAGONPULSE, :FUSIONFLARE, :DRAGONPULSE])
 first_turn = log.lines.index { |l| l.include?("--- Turn 1 ---") } || 0
-flood_line = log.lines.index { |l| l.include?("FIELD CHANGE: DESERT -> FLOODED_DUNES") } || 9999
+flood_line = log.lines.index { |l| l.include?("FIELD CHANGE: DESERT -> WATER_SURFACE") } || 9999
 record("B_primal_sea_tug_of_war", log.title, log, {
   :flood_before_turn_1   => flood_line < first_turn,
-  :snuffed_flare_glasses => log.include?("fizzled out in the heavy rain") && G.chain_ok?(log, :DESERT, :FLOODED_DUNES, :GLASS_DUNES),
-  :origin_pulse_refloods => G.chain_ok?(log, :DESERT, :FLOODED_DUNES, :GLASS_DUNES, :FLOODED_DUNES),
-  :fusion_flare_reglass  => G.chain_ok?(log, :DESERT, :FLOODED_DUNES, :GLASS_DUNES, :FLOODED_DUNES, :GLASS_DUNES)
+  :snuffed_flare_glasses => log.include?("fizzled out in the heavy rain") && G.chain_ok?(log, :DESERT, :WATER_SURFACE, :GLASS_DUNES),
+  :origin_pulse_refloods => G.chain_ok?(log, :DESERT, :WATER_SURFACE, :GLASS_DUNES, :WATER_SURFACE),
+  :fusion_flare_reglass  => G.chain_ok?(log, :DESERT, :WATER_SURFACE, :GLASS_DUNES, :WATER_SURFACE, :GLASS_DUNES)
 })
 
 #-------------------------------------------------------------------------------
@@ -225,7 +226,7 @@ Prismfall::Bosses.register(:HARNESS_RESHIRAM_GLASSDUNES, {
   :intro => ["The Light Stone cracks white... Reshiram unfolds over the Siege Camp!"],
   :on_break => { :cure_status => true, :reset_stats => :negative },
   :breaks => { 1 => { :messages => ["The Northern Sea stands up on the horizon - Kyogre's flood-sea is pouring over the dunes!"],
-                      :field => :FLOODED_DUNES, :field_message => "", :weather => :Rain } }
+                      :field => :WATER_SURFACE, :field_message => "", :weather => :Rain } }
 })
 party_c = [strong(:KYOGRE, 85, [:ORIGINPULSE, :ICEBEAM, :THUNDER, :CALMMIND], :ability => :DRIZZLE),
            strong(:GARCHOMP, 85, [:EARTHQUAKE, :DRAGONCLAW, :STONEEDGE, :SWORDSDANCE]),
@@ -235,8 +236,8 @@ log = G.ai_boss("C. AI vs AI: Reshiram boss (3 bars, break 1 = the flood-sea) vs
 fired_flare = log.lines.count { |l| l.include?("used Blue Flare") }
 record("C_ai_reshiram_boss", log.title, log, {
   :starts_on_desert => log.field_changes.first&.[](1) == :DESERT,
-  :reaches_flood    => G.chain_ok?(log, :FLOODED_DUNES),
-  :reaches_glass    => G.chain_ok?(log, :FLOODED_DUNES, :GLASS_DUNES),
+  :reaches_flood    => G.chain_ok?(log, :WATER_SURFACE),
+  :reaches_glass    => G.chain_ok?(log, :WATER_SURFACE, :GLASS_DUNES),
   :no_exceptions    => log.errors.empty?
 })
 puts "    Reshiram used Blue Flare #{fired_flare}x"
@@ -256,35 +257,34 @@ party_d = [strong(:RESHIRAM, 85, [:BLUEFLARE, :FUSIONFLARE, :DRAGONPULSE, :EARTH
 log = G.ai_boss("D. AI vs AI: Primal Kyogre boss (2 bars) vs Reshiram, Charizard, Garchomp on 926",
                 :party => party_d, :boss => :HARNESS_KYOGRE_GLASSDUNES)
 record("D_ai_primal_kyogre_boss", log.title, log, {
-  :flooded_at_start => G.chain_ok?(log, :DESERT, :FLOODED_DUNES),
+  :flooded_at_start => G.chain_ok?(log, :DESERT, :WATER_SURFACE),
   :no_exceptions    => log.errors.empty?
 })
 
 #-------------------------------------------------------------------------------
-# E. The tide: Sunny Day on the Flooded Dunes drains it into the Superbloom
+# E. The sea over sand: sun burns it off into the Superbloom (two rounds of sun)
 #-------------------------------------------------------------------------------
-log = G.duel("E. Tide: Flooded Dunes, the player's Sunny Day drains the flood (sun: 2 a round)",
-             :party => strong(:NINETALES, 85, [:SUNNYDAY, :FLAMETHROWER]), :foe => strong(:SNORLAX, 85, [:SPLASH]),
-             :field => :FLOODED_DUNES, :player => [:SUNNYDAY, :FLAMETHROWER, :FLAMETHROWER, :FLAMETHROWER],
-             :foe_moves => [])
-record("E_tide_drains_to_superbloom", log.title, log, {
-  :drains_to_desert_bloom => log.field_changes.any? { |o, n, st| o == :DESERT && n == :DESERT && st == 2 } &&
-                             G.chain_ok?(log, :FLOODED_DUNES, :DESERT),
-  :warned                 => log.include?("sinking into the sand")
+log = G.duel("E. Sea over sand: Origin Pulse floods the desert, the player's Sunny Day burns the sea off",
+             :party => strong(:NINETALES, 85, [:SUNNYDAY, :SPLASH]),
+             :foe => bulky(:KYOGRE, 40, [:ORIGINPULSE, :SPLASH], :ability => :PRESSURE),
+             :player => [:SUNNYDAY, :SPLASH, :SPLASH, :SPLASH],
+             :foe_moves => [:ORIGINPULSE, :SPLASH, :SPLASH, :SPLASH])
+record("E_sun_burns_sea_to_superbloom", log.title, log, {
+  :burns_off_to_bloom => log.field_changes.any? { |o, n, st| o == :DESERT && n == :DESERT && st == 2 } &&
+                         G.chain_ok?(log, :DESERT, :WATER_SURFACE, :DESERT),
+  :warned             => log.include?("burning the flood-sea off")
 })
 
-# E2. AI vs AI under Drought: the AI's keep-the-tide score (Flooded Dunes :ai_score hook) runs at a low tide
-$game_map = Harness::FakeMap.new(926)
-$player.party = [bulky(:KYOGRE, 55, [:SURF, :ICEBEAM, :THUNDER, :CALMMIND], :ability => :PRESSURE)]
-log = Harness.run_battle("E2. AI vs AI on the Flooded Dunes: Kyogre vs a Drought Ninetales (sun drains the tide)",
-                         :seed => 52, :setup => G.ai_setup) do
-  setBattleRule("field", :FLOODED_DUNES)
-  setBattleRule("canLose")
-  setBattleRule("cannotRun")
-  WildBattle.start(bulky(:NINETALES, 85, [:FLAMETHROWER, :SOLARBEAM, :NASTYPLOT, :WILLOWISP], :ability => :DROUGHT))
-end
-record("E2_ai_low_tide", log.title, log, { :no_exceptions => log.errors.empty?,
-                                           :warned => log.include?("sinking into the sand") })
+# E2. Control: a battle that starts on Water Surface (a lake, the open sea) has no sand under it. Blue Flare does not
+# glass it and the sun does not burn it off.
+log = G.duel("E2. Control: Water Surface from the start; Sunny Day and Blue Flare change nothing",
+             :party => strong(:RESHIRAM, 85, [:SUNNYDAY, :BLUEFLARE]), :foe => strong(:SNORLAX, 85, [:SPLASH]),
+             :field => :WATER_SURFACE, :player => [:SUNNYDAY, :BLUEFLARE, :BLUEFLARE, :BLUEFLARE],
+             :foe_moves => [])
+record("E2_open_water_stays_water", log.title, log, {
+  :no_exceptions => log.errors.empty?,
+  :stays_water   => !G.seq(log).include?(:GLASS_DUNES) && !G.seq(log).include?(:DESERT)
+})
 
 #-------------------------------------------------------------------------------
 # F. The Steamline (925): its default is the Bleed, echoing only the war's fields
@@ -338,8 +338,8 @@ end
 # G'. The same captains with the WANTS the field plan suggests to the trainer workstream (mapgen/REQUESTS.md).
 # Harness-only: 012_FieldEffects_TrainerPlays.rb is the trainer workstream's file and is not edited.
 SUGGESTED_WANTS = {
-  :ISENMAR_OFFICER => { :FLOODED_DUNES => 20, :FROZEN_LAKE => 16, [:DESERT, 2] => 8, :GLASS_DUNES => -20 },
-  :ASHKAAR_OFFICER => { :GLASS_DUNES => 20, :VOLCANIC => 16, :FLOODED_DUNES => -20, [:DESERT, 2] => -10 }
+  :ISENMAR_OFFICER => { :WATER_SURFACE => 20, :FROZEN_LAKE => 16, [:DESERT, 2] => 8, :GLASS_DUNES => -20 },
+  :ASHKAAR_OFFICER => { :GLASS_DUNES => 20, :VOLCANIC => 16, :WATER_SURFACE => -20, [:DESERT, 2] => -10 }
 }
 [[:ISENMAR_OFFICER, "Captain", 1], [:ASHKAAR_OFFICER, "Captain", 1]].each_with_index do |(tt, nm, v), i|
   next if !trainer_exists?(tt, nm, v)

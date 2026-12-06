@@ -24,7 +24,11 @@ R = FieldEffects.reg
 # Rules whose trigger or destination is a proc: how to say them in words ([field, transition :id] => [trigger, dest]).
 DOC = {
   [:GLASS_DUNES, :shatter] => ["cracks: quakes, heavy blows, damaging sound moves (and big Ice moves on Hot Glass) x3",
-                              "**Desert** (in rain: **Flooded Dunes**)"],
+                              "**Desert** (under a sea-storm: **Water Surface**)"],
+  [:WATER_SURFACE, :white_fire] => ["over sand only (the sea came in over a Desert or the Glass Dunes this battle): Blue Flare or Fusion Flare, even if the move fails",
+                                    "**Glass Dunes**"],
+  [:WATER_SURFACE, :glassing]   => ["over sand only: 2 other searing moves (Eruption, Blast Burn, Magma Storm, Burn Up, Overheat, Armor Cannon, V-create), even if they fail",
+                                    "**Glass Dunes**"],
   [:GLASS_DUNES, :clash]   => ["beam clash x2", nil],
   [:FROZEN_LAKE, :thaw]    => ["3 rounds of sunlight (each damaging Ice move refreezes one)", nil]
 }.freeze
@@ -33,7 +37,7 @@ HOOK_CHANGES = {
   :GLASS_DUNES => { 1 => ["4 rounds without a damaging Fire move (sun holds the heat, rain cools it twice as fast) → stage 2 (Mirror Glass)",
                           "damaging FIRE-type moves anneal one crack"],
                     2 => ["a damaging FIRE-type move → stage 1 (Hot Glass), and anneals one crack"] },
-  :FLOODED_DUNES => { 1 => ["the tide runs out (5 rounds; rain holds it, Water attacks feed it, sun x2) → **Desert** stage 2 (Superbloom)"] }
+  :WATER_SURFACE => { 1 => ["over sand only: 2 rounds of sun (1 of extremely harsh sunlight) → **Desert** stage 2 (Superbloom)"] }
 }.freeze
 
 def nm(id); R[id] ? R[id][:name] : id.to_s; end
