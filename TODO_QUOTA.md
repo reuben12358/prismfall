@@ -544,6 +544,26 @@ batch6c_zenith_spire.py); proof `mapgen/puzzles/galepost.py`; engine plan `tools
 - [ ] Ch10 left: 688 Echo Coliseum (optional), 681 / 693 NPC lines in the script's words, "The Royal We" and Melia's cameo
   (682), the Chase's Safari rules (Chase Balls, step count); 684's rooms need Surf on the way back from 698 (REFINE_QUEUE).
   :CH9_UNMASK and :CH10_BRIDE_GROVE (016 SCENES) are not called: their beats are staged by map events (one scene per beat).
+- [x] 2026-12-05 re-chain from the New Game chain's ch8_end (12-04 17:38): Ch9 walked again 0 -> 12 unchanged (27 min, no
+  frames) -> ch9_end (12-05 16:46); Ch10 0 -> 8 then, after the machine restarted, 8 -> 12 from the ch10_mid_gym save that same
+  walk wrote (CH10_RESUME=1, logged) -> ch10_end (12-05 21:38).
+- [x] Ch11 staged end to end and walked from that ch10_end with ZERO hand-set steps and ZERO teleports: 281 Walking Papers ->
+  284 the sergeant -> 693 -> 682 -> 700 -> 701 -> 704 -> 705 Those Aren't Caravans + :war_warning (0->1) -> 712 -> 303 (->2) ->
+  300 Toes (->3) -> 301 / 306 -> Gym 10 walked, Anja (->4) -> the Thaw night (->5, Kyogre ->6) -> 307 the court (->7) -> the third
+  day (->8) -> the column south 303 -> 712 -> 705 (Bryn counts) -> 704 (the fork, Juno parts) -> 701 -> 592 -> 580 -> 160 -> 167
+  the Ebbmouth Strike :stand (->9) -> back north on foot 160 580 592 590 581 595 594 681 693 682 700 701 704 705 712 303 300 304
+  720 721 -> 730 LARCH SPEAKS TONIGHT (->10, STORY_CHAPTER 12, aboard to 732) -> ch11_end.rxdata (12-05 22:29; Ch12's mail-ship
+  arrival played during the last settle, so the save has CH12_STEP 1). Two sittings: 0 -> 9 in one, then (the walker took
+  Brassfall's unmended Ice Elevator for a road) 8 -> 10 from the ch11_mid_war save the same walk wrote (CH11_RESUME=1).
+  GIF ch11_key_events.gif refreshed (Frostfang, the Strike, Anchorhold added; 2.98 MB).
+- [ ] Ch9-11 left / honest notes: battles are auto-won; Gym 8's boulders are pushed with `strengthUsed` set by the plan (the
+  chain's party is Bulbasaur 5 / Eevee 10, no Strength user); Ch9 was not re-walked after Gemini re-dressed 264 / 265 (same
+  size, exits and events kept, reach clean): the coordinator's end-to-end chain covers it; 265 can be skipped by going
+  260 -> 263 directly at CH9_STEP 6 (Teo's build-up missed); mid-battle barks (K4, Kaito, the Mourner, J3, Anja); 661 / 602 /
+  681 / 693 / 710 / 712 / 721 NPC lines in the script's words, Juno's second and third speeches (710, 712), 688 Echo Coliseum,
+  "The Royal We", Garret's cameo (265), 728 Stillwater; no Fly point for Rimeholt / Anchorhold / Ironreach in pbs/town_map.txt
+  (the way back north from Ebbmouth is on foot through the Icefall Locks); 701 -> 592 is one-way; the Ch11 [estranged]
+  variants are written but not walked.
 
 ## Status: story places agent (Claude, 2026-12-04 / 12-05) — the places the scripts name that had no map
 *Rooms: `mapgen/layouts/story_places.py` (Claude-owned: geometry + exits). Scenes: layers `story_interlude3.py` (983; its
