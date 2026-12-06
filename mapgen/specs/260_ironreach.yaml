@@ -63,6 +63,7 @@ events:
   at: [21, 35]
   gfx: ['', 0, 2]
   link: IR_GYM
+  to: {map: 270, x: 10, y: 15, dir: up}
   fixed: true
 - type: sign
   name: Miners Union Hall Door

@@ -802,6 +802,7 @@ def build_633():
         ('pf_shrine', 43, 49),           # Secret Behind-the-Falls Memorial Lantern Niche (`S797`)!
         ('fw_brazier', 42, 50), ('fw_brazier', 45, 50),
         ('cv_pump', 27, 11), ('cv_pump', 43, 11),  # Zenith Outfall Sluice Pipes at the Crownland Lip!
+        ('cv_pump', 34, 91), ('cv_pump', 46, 91),  # Lower Lift-Stage Slag-Drip Outfall Pipes flanking the cage!
         ('cv_ladder', 25, 28), ('cv_ladder', 48, 35), ('cv_ladder', 26, 61), ('cv_ladder', 56, 57),
         ('pf_lantern', 28, 30), ('pf_lantern', 44, 30),
         ('pf_lantern', 28, 55), ('pf_lantern', 44, 55),
@@ -988,7 +989,7 @@ def build_633():
         'map_audio': {'bgm': 'Route - Nadir', 'bgs': 'Drip - Nadir', 'bgs_volume': 55},
         'field': 'CORROSIVE_MIRE',
         'tone': [-12, -4, 10, 12],
-        'fog': {'name': 'prismfall_cave', 'opacity': 20, 'blend': 0, 'zoom': 160, 'sx': 0, 'sy': 1},
+        'fog': {'name': 'prismfall_gutterfall_pipes', 'opacity': 34, 'blend': 0, 'zoom': 100, 'sx': 0, 'sy': 0},
         'metadata': {
             'ShowArea': True,
             'Outdoor': True,

@@ -6,7 +6,7 @@ bgm: Route 3
 map_audio: {bgm: Route - Nadir, bgs: Drip - Nadir, bgs_volume: 55}
 field: CORROSIVE_MIRE
 tone: [-12, -4, 10, 12]
-fog: {name: prismfall_cave, opacity: 20, blend: 0, zoom: 160, sx: 0, sy: 1}
+fog: {name: prismfall_gutterfall_pipes, opacity: 34, blend: 0, zoom: 100, sx: 0, sy: 0}
 metadata:
   ShowArea: true
   Outdoor: true
