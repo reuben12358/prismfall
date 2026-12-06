@@ -174,15 +174,24 @@ events:
   name: Deep Mirror-Pool Vision
   at: [35, 39]
   pages:
-  - trigger: action
+  - commands:
+    - {script: 'pbSEPlay("Anim/Water1", 40, 80) rescue nil'}
+    - {wait: 10}
+    - {script: pfm_pool_vision}
+    - {wait: 20}
+    trigger: action
+    move: fixed
     through: true
-    commands: ['(You look down into the black standing pool from the bridge. It does not show the sky — it shows the road behind you, and beneath that, a ferry at
-        night.)', '(A ferry, small and far off, going out over black water. Somebody at the rail is holding a child. For a breath you cannot look away. Then it is
-        only a pool.)']
+    story: ch15
 - type: event
   name: Captain Edda (Hindmoor Staithe)
   at: [20, 54]
   pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+    story: ch15
   - graphic: {sprite: EDDA, dir: right}
     trigger: action
     move: fixed
@@ -192,6 +201,9 @@ events:
         \ :DUSKBALL, :FULLRESTORE])\nelse\n  pbMessage(_INTL(\"Captain Edda: Keep your voice down, sprog. The Dovetail's moored here at the Hindmoor staithe running\
         \ mail and medicine past the quarantine.\"))\n  pbMessage(_INTL(\"Edda: Once you've walked the barrows beneath Gravenmoor's Hospice, come back to the quay.\
         \ I'll open the hold for you.\"))\nend"}
+    cond:
+      var: [CH15_STEP, 8]
+    story: ch15
 - type: event
   name: Walk-Backwards Moor Cottage Door
   at: [11, 9]
@@ -218,30 +230,33 @@ events:
   sprite: trainer_CHANNELER
   dir: left
   sight: 3
-  trainer: [CHANNELER, Morgane]
+  trainer: [CHANNELER, Morag]
   intro: Look over your shoulder, traveller — Hindmoor only shows its true paths backwards! Let my spirits test your footing!
   after: Someone you have forgotten says well done. Walk on into the Downflame.
   field: INVERSE
+  story_trainer: ch15
 - type: trainer
   name: Pilgrim Black Belt Baz
   at: [23, 47]
   sprite: trainer_BLACKBELT
   dir: right
   sight: 3
-  trainer: [BLACKBELT, Baz]
+  trainer: [BLACKBELT, Ansel]
   intro: In Antumbra's Inverse mist, strength flips on its head! Only balance keeps a pilgrim standing!
   after: Rock-solid centre! You did not even flinch when the types inverted.
   field: INVERSE
+  story_trainer: ch15
 - type: trainer
   name: Twilight Punk Gloam
   at: [11, 30]
-  sprite: trainer_BURGLAR
+  sprite: trainer_ROCKER
   dir: right
   sight: 3
-  trainer: [BURGLAR, Gloam]
+  trainer: [ROCKER, Cassidy]
   intro: Big fancy airship overhead, creepy mirror pools underfoot — perfect weather for an Inverse ambush!
   after: Ugh, fine! Head west onto Downflame Road — mind the upside-down candles!
   field: INVERSE
+  story_trainer: ch15
 - type: event
   name: Moor Houndstone
   at: [58, 29]

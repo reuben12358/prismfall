@@ -109,7 +109,8 @@ events:
     move: fixed
     commands: ['Gym Guide: Yo, champ in the making! Welcome to Gravenmoor''s Hollow Cathedral — Warden Ysolde Ashgrave''s Ghost-type sanctum!', 'Gym Guide: Watch
         the :HOLLOW_CATHEDRAL field here! Ghost moves hit 1.5x harder, Will-O-Wisp never misses, and Magical Seeds grant +1 Sp. Def plus Ghost typing.', 'Gym Guide:
-        Bring something that can take a Shadow Ball and a Ghost''s priority, and use the candlelit Rest Pew in the west cloister whenever you need a heal!']
+        Better still — Ysolde fights a DOUBLE BATTLE! Bring a partner who can cover Shadow Ball and Ghost priority, and use the candlelit Rest Pew in the west cloister
+        whenever you need a heal!']
 - type: event
   name: Cathedral Sexton (390)
   at: [15, 17]
@@ -337,7 +338,7 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "pbMessage(_INTL(\"GRAVENMOOR GYM — THE HOLLOW CATHEDRAL\\nWarden: YSOLDE ASHGRAVE (Ghost)\"))\nif (defined?(pfm_gym_won?) && pfm_gym_won?(:LEADER_YSOLDE))\n\
+    - {script: "pbMessage(_INTL(\"GRAVENMOOR GYM — THE HOLLOW CATHEDRAL\\nWarden: YSOLDE ASHGRAVE (Ghost · Double Battle)\"))\nif (defined?(pfm_gym_won?) && pfm_gym_won?(:LEADER_YSOLDE))\n\
         \  pbMessage(_INTL(\"Certified Challengers: Kestrel Vane, \" + ($player ? $player.name : \"You\") + \".\"))\nelse\n  pbMessage(_INTL(\"Certified Challengers:\
         \ Kestrel Vane.\"))\nend"}
 - type: event
@@ -346,7 +347,7 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "pbMessage(_INTL(\"GRAVENMOOR GYM — THE HOLLOW CATHEDRAL\\nWarden: YSOLDE ASHGRAVE (Ghost)\"))\nif (defined?(pfm_gym_won?) && pfm_gym_won?(:LEADER_YSOLDE))\n\
+    - {script: "pbMessage(_INTL(\"GRAVENMOOR GYM — THE HOLLOW CATHEDRAL\\nWarden: YSOLDE ASHGRAVE (Ghost · Double Battle)\"))\nif (defined?(pfm_gym_won?) && pfm_gym_won?(:LEADER_YSOLDE))\n\
         \  pbMessage(_INTL(\"Certified Challengers: Kestrel Vane, \" + ($player ? $player.name : \"You\") + \".\"))\nelse\n  pbMessage(_INTL(\"Certified Challengers:\
         \ Kestrel Vane.\"))\nend"}
 raw: data/raw/390.npy

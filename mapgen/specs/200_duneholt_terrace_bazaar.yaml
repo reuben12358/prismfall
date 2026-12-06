@@ -775,7 +775,7 @@ events:
       - 'Odessa: Don''t make that face. They will.'
       - {script: pfm_fade_out(24)}
       - {script: 'pfm_cast({ "Odessa (Duneholt)" => ["", 0, 0, 2] })'}
-      - transfer: {map: 770, x: 61, y: 46, dir: left}
+      - transfer: {map: 780, x: 48, y: 16, dir: left}
     trigger: autorun
     move: fixed
     cond:

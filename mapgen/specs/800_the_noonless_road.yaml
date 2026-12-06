@@ -108,20 +108,22 @@ events:
   sprite: trainer_CHANNELER
   dir: down
   sight: 3
-  trainer: [CHANNELER, Ione]
+  trainer: [CHANNELER, Wenna]
   intro: Every shadow on the Noonless Road points the same way as the dead Wardens' tombs! Show me if your team can weather Inverse battle!
   after: The echoes remember every fight. This one will take a while to fade.
   field: INVERSE
+  story_trainer: ch15
 - type: trainer
   name: Noonless Hex Maniac Drusilla
   at: [61, 35]
   sprite: trainer_CHANNELER
   dir: left
   sight: 3
-  trainer: [CHANNELER, Drusilla]
+  trainer: [CHANNELER, Ilse]
   intro: Quarter to noon, forever and ever! Turn back to Gravenmoor or break through my spectral guard toward the Slag Mesa!
   after: Behind the glass, everyone's expected. Even you. Walk east to the Slag Mesa.
   field: INVERSE
+  story_trainer: ch15
 - type: event
   name: Sundial Absol
   at: [28, 35]

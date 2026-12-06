@@ -148,20 +148,22 @@ events:
   sprite: trainer_GENTLEMAN
   dir: right
   sight: 3
-  trainer: [GENTLEMAN, Hatta]
+  trainer: [GENTLEMAN, Ashby]
   intro: A most curious thoroughfare — downhill whichever way one turns! Care for a civilised Inverse duel beneath the hanging flames?
   after: Splendid composure! Even the candles bowed toward your team.
   field: INVERSE
+  story_trainer: ch15
 - type: trainer
   name: Candle-Road Psychic Orla
   at: [63, 37]
   sprite: trainer_PSYCHIC_F
   dir: left
   sight: 3
-  trainer: [PSYCHIC_F, Orla]
+  trainer: [PSYCHIC_F, Seren]
   intro: The Hospice candles burn downward because memory sinks before it rises! Let my Psychic-and-Ghost chorus test your balance!
   after: Quiet thoughts, sharp focus — Gravenmoor's echoes will remember you.
   field: INVERSE
+  story_trainer: ch15
 - type: event
   name: Candle Litwick
   at: [15, 17]

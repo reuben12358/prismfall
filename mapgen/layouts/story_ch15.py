@@ -15,32 +15,36 @@ CH15_STEP (V136, design/FLAGS.md), map by map:
   930 / 926 / 925        the walk: the line west, the Convoy marker, the sledges in your footprints
                          (pf_echo_follow), the Steamline patrol (Torvald + Esk, double, :BLEED)
   920 the Rimed Sands    the trench-head: Teo (TEO_SAVED), Frigibax "Sledge"                              0 -> 1
-  920 (200 on :refuse)   Odessa's skiff; it sets you down at Vigil's mooring
+  920 (200 on :refuse)   Odessa's skiff; it sets you down on the Jawbone Ridge (780), by the boarded headframe;
+                         from there on foot: 780 -> 770 Vigil -> 771
   771 Vigil's Center     the Siege news                                                                   1 -> 2
+  770 -> 781 -> 790      Hindmoor and the Downflame Road, on foot (the script's route trainers on 780 781 790 800)
   380 Gravenmoor         "Louder" (Dask, then Ysolde)                                                     2 -> 3
   380                    "The Dead Are Bad at This" (3-5), AN_ALDOUS_DOOR, the Cathedral doors (shut until 4)
   383 Vane Hall          Kestrel; the five rooms in the night's order; the hall                           3 -> 4
-  390 / 394 Gym 14       Ysolde's Narthex line; the Warden Arena: gym_battle(pfm_gym(:LEADER_YSOLDE)),
-                         the Knell Badge, TM30                                                            4 -> 5
+  390 / 394 Gym 14       Ysolde's Narthex line; the Warden Arena: gym_battle(pfm_gym(:LEADER_YSOLDE), double: true),
+                         the Knell Badge, TM30 (the rooms' proof: mapgen/puzzles/cathedral.py)            4 -> 5
   391 the Living Nave    CE-1 "AF 290, Through Her Eyes" (S141)                                           5 -> 6
-  391                    GO_ECHO in the Choir loft; K6 and :ch15_kestrel (S142, V114 = 3)                 6 -> 7
+  391                    GO_ECHO in the Choir loft; K6 by itself when you leave the loft or the altar step
+                         (or speak to him), :ch15_kestrel (S142, V114 = 3)                                6 -> 7
   380                    the moor's edge (from the Cathedral steps); Morwen's grave, MORWEN'S RING        7 -> 8
   380 -> 926 -> 928      War 3, The Taken: the Dominar, Anja's cage, :war_prisoner (the cage guard on
-                         :free and the Isenmar lines on 920; the caravan well on 926 on :exchange)        8 -> 9
+                         :free and the Isenmar lines on 920; on :exchange the caravan well between the
+                         lines, which is 926's own well at (36, 33): the script's "or staged on 926")      8 -> 9
   805 Barrow Sanctum     the barrow-door into the sky                                                     9 -> 10
   806 Reverse Depths     Giratina (S143); the black pane (:ch15_look_back, only ruin_unlocked)            10 -> 11
   808 the Hush           the far edge: the sound comes back; STORY_CHAPTER 16                             11 -> 12
-Not built: 395 Morwen's Chapel (Gemini put the lectern and four candles in 390's side chapel). Built since this layer
-was written and not staged by it yet (TODO_QUOTA.md, Chapter 15): 810 the Dry Tide (the walk still fades from the bazaar
-to 930), 780 the Jawbone Ridge (the skiff still sets you down at Vigil's mooring), 781 Hindmoor's pools and staithe,
-790, 800. No step is set on any of them.
+The chapter opens where Ch14 closed, on Hindmoor's border stones (781): the quest log sends you south by the track,
+810 the Dry Tide, to Duneholt's bazaar (200). The convoy's follow sequence cuts 200 -> 930 -> 926 -> 925 (the maps are
+joined on foot too: 200 - 810 - 930 - 926 - 925 - 920). No step is set on 780, 781, 790, 800 or 810.
+Not built: 395 Morwen's Chapel (Gemini put the lectern and four candles in 390's side chapel).
 
 One scene per beat: Gemini's 016_Movies.rb :CH15_GLASSFALL (canon 391, staged on the stand-in 295, with Juno and
 reworded lines) is not wired to any map; CE-1 is the map event here.
 
 Run after gravenmoor_town.py / gravenmoor_gym.py / batch6d_*.py / duneholt_exterior.py / war_craft.py:
     python3 -I layouts/story_ch15.py
-    python3 -I build.py 200 380 383 390 391 392 393 394 770 771 804 805 806 808 920 925 926 928 930 --no-preview"""
+    python3 -I build.py 200 380 383 390 391 392 393 394 770 771 780 781 790 800 804 805 806 808 920 925 926 928 930 --no-preview"""
 import copy, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from story_early import P, N, S, IF, CH, MV, ITEM, SW, page, ev
@@ -56,10 +60,13 @@ FILES = {200: '200_duneholt_terrace_bazaar.yaml', 380: '380_gravenmoor.yaml', 38
          390: '390_gravenmoor_gym_entrance.yaml', 391: '391_gravenmoor_gym_living_nave.yaml',
          392: '392_gravenmoor_gym_dead_nave.yaml', 393: '393_gravenmoor_gym_requiem_crypt.yaml',
          394: '394_gravenmoor_gym_warden_arena.yaml', 770: '770_vigil.yaml', 771: '771_vigil_pc.yaml',
-         804: '804_barrow_of_the_wardens.yaml', 805: '805_barrow_sanctum.yaml', 806: '806_giratinas_reverse_depths.yaml',
+         780: '780_the_jawbone_ridge.yaml', 781: '781_hindmoor.yaml', 790: '790_downflame_road.yaml',
+         800: '800_the_noonless_road.yaml', 804: '804_barrow_of_the_wardens.yaml', 805: '805_barrow_sanctum.yaml', 806: '806_giratinas_reverse_depths.yaml',
          808: '808_the_hush.yaml', 920: '920_rimed_sands.yaml', 925: '925_steamline.yaml', 926: '926_glass_dunes.yaml',
          928: '928_command_pavilion.yaml', 930: '930_bone_carters_camp.yaml'}
-GYM14 = 'pfm_gym(:LEADER_YSOLDE)'                     # [LEADER_YSOLDE,Ysolde] v0 / 100 / 200; Core's GYMS: a single
+GYM14 = 'pfm_gym(:LEADER_YSOLDE)'                     # [LEADER_YSOLDE,Ysolde] v0 / 100 / 200; the script's double: the event
+                                                      # passes double: true (Core's GYMS row has no :double key: "whatever
+                                                      # the event set"); the team is not touched
 SHADE = 'pf_reflection_shade'
 SLEDGE = 'pf_minecart'                                # stands in for a sand-runner sledge (no sledge sheet yet)
 
@@ -279,8 +286,8 @@ TRENCH = [
     {'var': [STEP, 1]}, S('pfm_set(:ch15_convoy, :done)'),
     S('pfm_fade_out(12)'), uncast([TEO, RUN1, RUN2, FRIG] + SL920), {'selfswitch': ['B', True]}, S('pfm_fade_in(12)')]
 
-# Odessa's skiff (the Rimed Sands lookout; on :refuse outside Duneholt's Gale Post). Until the Jawbone Ridge (780) is
-# built she sets you down where her sack is going: Vigil's mooring.
+# Odessa's skiff (the Rimed Sands lookout; on :refuse outside Duneholt's Gale Post). She sets you down on the Jawbone
+# Ridge (780), on the crest under the boarded Darkglass headframe; Vigil is the west gate, on foot.
 def skiff(odessa):
     return [
         # a Gale Post skiff comes down out of the white sky on a long rope, rocking; Odessa leans over the gunwale
@@ -298,7 +305,7 @@ def skiff(odessa):
         N('Odessa', "If they take somebody worth fetching, I'll come back for you."),
         N('Odessa', "Don't make that face. They will."),
         S('pfm_fade_out(24)'), uncast([odessa]),
-        to(770, 61, 46, 'left')]
+        to(780, 48, 16, 'left')]
 
 ANJA_920 = 'Anja (Isenmar lines)'
 SKIFF_HOME = [S('pfm_fade_out(20)'),
@@ -615,12 +622,17 @@ NARTHEX = {'Warden Ysolde Narthex Welcome': [
     page([P('YSOLDE', 'neutral', "Whatever you move among the living, the dead must walk around."),
           N('Ysolde', "Mind the candles. Some of them are people.")], 'YSOLDE', 'down'),
     page([], cond=V(5))]}
-# Core's GYMS has Gym 14 as a single (Ysolde's teams are built and tuned for it): the maps stop promising a double
+# Gym 14 is the script's double (story/34: "Gym 14 is a double", "394 the Warden Arena (double)"): Gemini's lines that
+# promise one stand (an earlier pass of this layer had taken them out; put back here). 393: the script's stage direction
+# for the echo's first walk was a message box; it is played instead (pfm_g14_echo_stays: she turns, a beat, a low bell).
+GREY = ("pbMessage(_INTL(\"(The grey figure that follows your steps is a woman in a Warden's coat. She has no face you can see. "
+        "She stops on %s and stays, patiently, as if she's done this before.)\"))")
 RETEXT = {
-    390: [("Better still — Ysolde fights a DOUBLE BATTLE! Bring a partner who can cover Shadow Ball and Ghost priority, and use",
-           "Bring something that can take a Shadow Ball and a Ghost's priority, and use"),
-          ("(Ghost · Double Battle)", "(Ghost)")],
-    393: [("ready for Ysolde's Double Battle!", "ready for Warden Ysolde!")],
+    390: [("Bring something that can take a Shadow Ball and a Ghost's priority, and use",
+           "Better still — Ysolde fights a DOUBLE BATTLE! Bring a partner who can cover Shadow Ball and Ghost priority, and use"),
+          ("YSOLDE ASHGRAVE (Ghost)", "YSOLDE ASHGRAVE (Ghost · Double Battle)")],
+    393: [("ready for Warden Ysolde!", "ready for Ysolde's Double Battle!"),
+          (GREY % 'Plate C', 'pfm_g14_echo_stays'), (GREY % 'the plate', 'pfm_g14_echo_stays')],
     804: [("Revenant Lord Faraday: Three centuries", "Barrow Steward: Three centuries")]}
 YSO = 'Warden Ysolde Ashgrave'
 YSO_WIN = [
@@ -641,7 +653,7 @@ YSO_PAGES = [
           N('Ysolde', "She said the dead fight beside the living here, so you'd better be worth fighting beside."),
           P('YSOLDE', 'sad', "I'm going to fight you, and then he's going to do something I can't stop.", '', YSO),
           N('Ysolde', "I want you to know I tried. Win, please. It'll be easier for you after."),
-          IF('(Prismfall.gym_battle(%s) ? true : false)' % GYM14, YSO_WIN)],        # LOSE: whiteout to the Pokemon Center
+          IF('(Prismfall.gym_battle(%s, double: true) ? true : false)' % GYM14, YSO_WIN)],   # LOSE: whiteout to the Pokemon Center
          'YSOLDE', 'down'),
     page([], cond={'self': 'A'})]
 
@@ -654,7 +666,23 @@ RETRAIN = {391: [((5, 14), 'CHANNELER', 'Edwina', 'Channeler Maud', 'Channeler E
                  ((10, 15), 'CHANNELER', 'Grizel', 'Channeler Umbra', 'Channeler Grizel', None),
                  ((18, 8), 'HOLLOW_GRUNT_F', 'Acolyte', 'Mourner-Acolyte Gloam', 'Mourner-Acolyte', 'trainer_HOLLOW_MOURNER')],
            393: [((7, 19), 'LADY', 'Ermengarde', 'Channeler Runa', 'Lady Ermengarde', None)],
-           804: [((24, 24), 'GENTLEMAN', 'Faraday', 'Channeler Umbra', 'Revenant Lord Faraday', None)]}
+           804: [((24, 24), 'GENTLEMAN', 'Faraday', 'Channeler Umbra', 'Revenant Lord Faraday', None)],
+           # the script's route roster (routes.py, PBS in 3 versions) on Gemini's positions; Gemini's were stand-ins
+           # (Njal, Wilbur, Vela; Morgane, Baz, Gloam; Hatta, Orla; Ione, Drusilla). The deserter says the script's line.
+           780: [((29, 28), 'HIKER', 'Gunnar', '', '', None),
+                 ((62, 28), 'COOLTRAINER_F', 'Rosalind', '', '', None),
+                 ((52, 43), 'COOLTRAINER_M', 'Brask', '', '', None, {'intro': "I'm not deserting. I'm going home the long way."})],
+           781: [((46, 47), 'CHANNELER', 'Morag', '', '', None), ((23, 47), 'BLACKBELT', 'Ansel', '', '', None),
+                 ((11, 30), 'ROCKER', 'Cassidy', '', '', None)],
+           790: [((20, 37), 'GENTLEMAN', 'Ashby', '', '', None), ((63, 37), 'PSYCHIC_F', 'Seren', '', '', None)],
+           800: [((22, 16), 'CHANNELER', 'Wenna', '', '', None), ((61, 35), 'CHANNELER', 'Ilse', '', '', None)]}
+
+# 780's hiker with the telescope, 781's deepest pool and the staithe, in the script's words. The pool's vision is played
+# (pfm_pool_vision: a ferry, small and far off; somebody at the rail holding a child), not printed. Edda is at the
+# staithe only after the grave (V136 >= 8): "Sprog" is the grave's line.
+TELESCOPE = [page([N('Hiker', "That's Skaldfast under the smoke. You can see the dragons go round it, very small, like flies round a lamp."),
+                   N('Hiker', "I can't stop watching. I've tried.")], 'trainer_HIKER', 'left')]
+DEEP_POOL = [page([se('Anim/Water1', 40, 80), {'wait': 10}, S('pfm_pool_vision'), {'wait': 20}], through=True)]
 
 
 def _rewrite(mid, fn):
@@ -678,13 +706,14 @@ def retrain(mid):
     """swap the PBS key (and the speaker in the intro / after lines) of a trainer event found by its position"""
     def fn(events):
         n = 0
-        for (x, y), tt, name, old, new, sprite in RETRAIN[mid]:
+        for (x, y), tt, name, old, new, sprite, *lines in RETRAIN[mid]:
             e = next((e for e in events if e.get('type') == 'trainer' and list(e.get('at')) == [x, y]), None)
             if e is None: raise SystemExit('story_ch15: no trainer at %r on map %d' % ((x, y), mid))
             if list(e['trainer'][:2]) == [tt, name]: continue
             e['trainer'] = [tt, name]; e['sprite'] = sprite or 'trainer_' + tt; e['story_trainer'] = TAG
             for k in ('intro', 'after'):
-                if e.get(k): e[k] = e[k].replace(old, new)
+                if e.get(k) and old: e[k] = e[k].replace(old, new)
+            if lines: e.update(lines[0])
             n += 1
         return n
     return _rewrite(mid, fn)
@@ -712,7 +741,7 @@ def retext(mid):
 # ============================================================================================ 391 CE-1 (5 -> 6)
 KES_N, YSO_N, MOR_N, LOFT = 'Kestrel at Altar Step (K6)', 'Ysolde (nave)', 'Morwen (echo)', 'Choir Loft Ines Echo (GO_ECHO)'
 CE1 = [
-    S('pfm_fade_out(1)'), moveto('player', 14, 10, 'up'), cast({YSO_N: ('YSOLDE', 16, 10, 8)}),
+    S('pfm_fade_out(1)'), S('pfm_g14_pews_home'), moveto('player', 14, 10, 'up'), cast({YSO_N: ('YSOLDE', 16, 10, 8)}),
     S('pfm_fade_in(24)'),
     # the nave; candles; Kestrel at the altar, the Gauntlet on his raised left arm, its lattice of glass glowing white;
     # the Spooky Plate's niche behind the altar glows back at it
@@ -763,7 +792,7 @@ CE1 = [
 
 # ---- GO_ECHO "Echo" (the Choir loft; only between the echo and K6)
 def listen(more):
-    return CH(["Stay.", "Go."], [more, [S('pfm_translucent(255)')]], cancel=2)
+    return CH(["Stay.", "Go."], [more, [S('pfm_translucent(255)'), S('pfm_set(:ch15_loft_left)')]], cancel=2)
 LOFT_CMDS = [
     # an echo is still singing in the Choir loft: a young woman with her hair pinned up, the note from before it broke
     S('pbSEPlay("Anim/Sing", 70, 110) rescue nil'), {'wait': 20},
@@ -779,8 +808,10 @@ LOFT_CMDS = [
 
 # ---- K6 (6 -> 7) and :ch15_kestrel
 K6 = [
-    # Kestrel is standing where the echo was; the Gauntlet is smoking
-    {'wait': 20},
+    # Kestrel is standing where the echo was; the Gauntlet is smoking; he's looking at you
+    S('if ($game_player.x - 14).abs > 5 || $game_player.y > 13 || $game_player.y < 9\n'
+      '  pfm_fade_out(12)\n  $game_player.moveto(14, 11)\n  pfm_fade_in(12)\nend'),
+    S('pfm_face(:player, "%s")' % KES_N), S('pfm_face("%s", :player)' % KES_N), {'wait': 20},
     IF(chose('ch12_letter', 'send'), [
         P('KESTREL', 'angry', "You sent me her *letter*. Her letter to that woman.", '', KES_N),
         N('Kestrel', "And you still came here.")]),
@@ -814,8 +845,12 @@ K6 = [
     se('Door exit', 30, 80), {'wait': 30},
     SW('CH15_K6_DONE'), {'var': ['KESTREL_STAGE', 3]}, {'var': [STEP, 7]}]
 
+# "autorun when the PC leaves the loft or the altar step": the chancel is the rows north of the first pews
+K6_LEAVING = 'pfm?(:ch15_loft_left) || $game_player.y >= 12'
+
 def events_391():
-    return [walk_on(YSO_N, 2, 0), walk_on(MOR_N, 3, 0)]
+    return [walk_on(YSO_N, 2, 0), walk_on(MOR_N, 3, 0),
+            staged('K6 (leaving the altar step)', K6_LEAVING, K6, V(6), V(7), 4)]
 
 def setpages_391():
     loft = page(LOFT_CMDS, SHADE, 'down', cond=V(6)); loft['graphic']['opacity'] = 155
@@ -985,6 +1020,11 @@ def main():
     sets(390, NARTHEX)
     sets(391, setpages_391())
     sets(394, {YSO: YSO_PAGES})
+    sets(780, {'Telescope Hiker (War-Smoke Watch)': TELESCOPE})
+    staithe = next(e for e in spec_events(781) if e.get('name') == 'Captain Edda (Hindmoor Staithe)')['pages']
+    hold = copy.deepcopy(next(p for p in staithe if p.get('commands')))
+    hold.pop('story', None); hold['cond'] = V(8)
+    sets(781, {'Deep Mirror-Pool Vision': DEEP_POOL, 'Captain Edda (Hindmoor Staithe)': [page([], through=True), hold]})
     sets(805, {'Barrow-Door Into the Sky %d' % x: SKY_DOOR for x in (18, 19, 20)})
     sets(805, {'Bell of AF 211 (Bronzong)': BELL})
     gira = next(e for e in spec_events(806) if e.get('name') == GIRA)

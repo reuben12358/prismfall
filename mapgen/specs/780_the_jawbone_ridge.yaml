@@ -195,11 +195,12 @@ events:
   name: Telescope Hiker (War-Smoke Watch)
   at: [21, 14]
   pages:
-  - graphic: {sprite: trainer_HIKER, dir: left}
+  - commands: ['Hiker: That''s Skaldfast under the smoke. You can see the dragons go round it, very small, like flies round a lamp.', 'Hiker: I can''t stop watching.
+        I''ve tried.']
     trigger: action
     move: fixed
-    commands: ['Hiker: That brown wall on the western sky is Skaldfast under smoke. Through my glass you can see the dragons go round it, very small, like flies round
-        a lamp.', 'Hiker: I cannot stop watching. I have tried.']
+    graphic: {sprite: trainer_HIKER, dir: left}
+    story: ch15
 - type: event
   name: Jawbone Ridge Scout (Rest Camp)
   at: [83, 25]
@@ -215,33 +216,36 @@ events:
 - type: trainer
   name: Ridge Hiker Njal
   at: [29, 28]
-  sprite: trainer_RUINMANIAC
+  sprite: trainer_HIKER
   dir: down
   sight: 3
-  trainer: [RUINMANIAC, Njal]
+  trainer: [HIKER, Gunnar]
   intro: The teeth of Jawbone Ridge sharpen every trainer who walks between Vigil and Cragholm! Show me your grit!
   after: Steady footing! The mountain wind did not slow you down one step.
   field: MOUNTAIN
+  story_trainer: ch15
 - type: trainer
   name: Jawbone Ace Wilbur
   at: [62, 28]
-  sprite: trainer_COOLTRAINER_M
+  sprite: trainer_COOLTRAINER_F
   dir: left
   sight: 3
-  trainer: [COOLTRAINER_M, Wilbur]
+  trainer: [COOLTRAINER_F, Rosalind]
   intro: High ridge, open sky, zero shelter! My alloy team thrives on the Jawbone's sheer cliffs!
   after: Well fought! You handle high-altitude battles like a seasoned Warden.
   field: MOUNTAIN
+  story_trainer: ch15
 - type: trainer
   name: Ashkaar Deserter Vela
   at: [52, 43]
-  sprite: trainer_COOLTRAINER_F
+  sprite: trainer_COOLTRAINER_M
   dir: up
   sight: 3
-  trainer: [COOLTRAINER_F, Vela]
-  intro: Don't stare at the burn marks on my coat. I'm not deserting Skaldfast — I'm going home the long way. Stand aside!
+  trainer: [COOLTRAINER_M, Brask]
+  intro: I'm not deserting. I'm going home the long way.
   after: '...Good dragons don''t ask who signed the lease. Go on — east to Cragholm, or south to the fossil beds.'
   field: MOUNTAIN
+  story_trainer: ch15
 - type: event
   name: Jawbone Tyranitar
   at: [38, 13]

@@ -141,16 +141,15 @@ events:
         \ = (defined?(pf_echo_follow) && pf_echo_follow(:echo_at?, \"Morwen's echo\", 23, 12))\nev_pb = pfp_ev(\"Plate B\"); $game_self_switches[[393, ev_pb.id, \"\
         A\"]] = pb_ok if ev_pb\nev_pc = pfp_ev(\"Plate C\"); $game_self_switches[[393, ev_pc.id, \"A\"]] = pc_ok if ev_pc\nev_br = pfp_ev(\"CryptBridge_14_11\");\
         \ $game_self_switches[[393, ev_br.id, \"A\"]] = br_ok if ev_br\nif p2\n  $game_self_switches[[393, p2.id, \"A\"]] = ($game_switches[374] && br_ok)\nend\n\
-        $game_map.need_refresh = true\n  if pf_echo_follow(:echo_at?, \"Morwen's echo\", 23, 12)\n    pbSEPlay(\"Anim/HealBell\", 85, 118) rescue nil\n    pbMessage(_INTL(\"\
-        (The grey figure that follows your steps is a woman in a Warden's coat. She has no face you can see. She stops on Plate C and stays, patiently, as if she's\
-        \ done this before.)\"))\n  else\n    pbMessage(_INTL(\"(Morwen's echo walked \" + n.to_s + \" steps and stopped short of Plate C. Ring the Hand-Bell again\
-        \ to clear her and record a direct path onto Plate C in 12 steps or fewer.)\"))\n  end\nelsif defined?(pf_echo_follow) && pf_echo_follow(:length) > 0\n  if\
-        \ pbConfirmMessage(_INTL(\"Clear Morwen's current echo and record a new path (up to 12 steps)?\"))\n    pf_echo_follow(:clear, \"Morwen's echo\", self_switch:\
-        \ \"A\")\n    pf_echo_follow(:record, max: 12, var: 370)\n    pbSEPlay(\"Anim/HealBell\", 80, 125) rescue nil\n    pbMessage(_INTL(\"(A silver chime rings!\
-        \ Walk east into the coffin alcove and step onto Plate C in 12 steps or fewer — Morwen's echo will follow your footsteps!)\"))\n    $game_map.need_refresh\
-        \ = true\n  end\nelse\n  if defined?(pf_echo_follow)\n    pf_echo_follow(:record, max: 12, var: 370)\n    pbSEPlay(\"Anim/HealBell\", 80, 125) rescue nil\n\
-        \    pbMessage(_INTL(\"(A silver hand-bell chimes! Step east into the coffin alcove onto Plate C in 12 steps or fewer. When you reach Plate C, Morwen's echo\
-        \ will replay your steps and hold it!)\"))\n    $game_map.need_refresh = true\n  end\nend"}
+        $game_map.need_refresh = true\n  if pf_echo_follow(:echo_at?, \"Morwen's echo\", 23, 12)\n    pbSEPlay(\"Anim/HealBell\", 85, 118) rescue nil\n    pfm_g14_echo_stays\n\
+        \  else\n    pbMessage(_INTL(\"(Morwen's echo walked \" + n.to_s + \" steps and stopped short of Plate C. Ring the Hand-Bell again to clear her and record\
+        \ a direct path onto Plate C in 12 steps or fewer.)\"))\n  end\nelsif defined?(pf_echo_follow) && pf_echo_follow(:length) > 0\n  if pbConfirmMessage(_INTL(\"\
+        Clear Morwen's current echo and record a new path (up to 12 steps)?\"))\n    pf_echo_follow(:clear, \"Morwen's echo\", self_switch: \"A\")\n    pf_echo_follow(:record,\
+        \ max: 12, var: 370)\n    pbSEPlay(\"Anim/HealBell\", 80, 125) rescue nil\n    pbMessage(_INTL(\"(A silver chime rings! Walk east into the coffin alcove and\
+        \ step onto Plate C in 12 steps or fewer — Morwen's echo will follow your footsteps!)\"))\n    $game_map.need_refresh = true\n  end\nelse\n  if defined?(pf_echo_follow)\n\
+        \    pf_echo_follow(:record, max: 12, var: 370)\n    pbSEPlay(\"Anim/HealBell\", 80, 125) rescue nil\n    pbMessage(_INTL(\"(A silver hand-bell chimes! Step\
+        \ east into the coffin alcove onto Plate C in 12 steps or fewer. When you reach Plate C, Morwen's echo will replay your steps and hold it!)\"))\n    $game_map.need_refresh\
+        \ = true\n  end\nend"}
 - type: event
   name: Morwen's echo
   at: [18, 15]
@@ -178,9 +177,8 @@ events:
         , 23, 12))\nev_pb = pfp_ev(\"Plate B\"); $game_self_switches[[393, ev_pb.id, \"A\"]] = pb_ok if ev_pb\nev_pc = pfp_ev(\"Plate C\"); $game_self_switches[[393,\
         \ ev_pc.id, \"A\"]] = pc_ok if ev_pc\nev_br = pfp_ev(\"CryptBridge_14_11\"); $game_self_switches[[393, ev_br.id, \"A\"]] = br_ok if ev_br\nif p2\n  $game_self_switches[[393,\
         \ p2.id, \"A\"]] = ($game_switches[374] && br_ok)\nend\n$game_map.need_refresh = true\n    if pf_echo_follow(:echo_at?, \"Morwen's echo\", 23, 12)\n     \
-        \ pbSEPlay(\"Anim/HealBell\", 85, 118) rescue nil\n      pbMessage(_INTL(\"(The grey figure that follows your steps is a woman in a Warden's coat. She has\
-        \ no face you can see. She stops on the plate and stays, patiently, as if she's done this before.)\"))\n    else\n      pbMessage(_INTL(\"(You took more than\
-        \ 12 steps, so the echo stopped short of Plate C. Ring the Hand-Bell outside to try a direct path!)\"))\n    end\n  end\nend"}
+        \ pbSEPlay(\"Anim/HealBell\", 85, 118) rescue nil\n      pfm_g14_echo_stays\n    else\n      pbMessage(_INTL(\"(You took more than 12 steps, so the echo stopped\
+        \ short of Plate C. Ring the Hand-Bell outside to try a direct path!)\"))\n    end\n  end\nend"}
   - cond: {self: A}
     graphic: {sprite: pf_g14_plate, dir: right}
     trigger: touch
@@ -502,7 +500,7 @@ events:
     commands:
     - {script: "if pbConfirmMessage(_INTL(\"Warm beeswax tapers glow before the High Chancel doors. Rest and heal your Pokémon before facing Warden Ysolde?\"))\n\
         \  pbSEPlay(\"Anim/HealBell\", 85, 105) rescue nil\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Your party is fully restored and\
-        \ ready for Warden Ysolde!\"))\nend"}
+        \ ready for Ysolde's Double Battle!\"))\nend"}
 - type: event
   name: Pre-Warden Rest Pew 10
   at: [10, 6]
@@ -511,7 +509,7 @@ events:
     commands:
     - {script: "if pbConfirmMessage(_INTL(\"Warm beeswax tapers glow before the High Chancel doors. Rest and heal your Pokémon before facing Warden Ysolde?\"))\n\
         \  pbSEPlay(\"Anim/HealBell\", 85, 105) rescue nil\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Your party is fully restored and\
-        \ ready for Warden Ysolde!\"))\nend"}
+        \ ready for Ysolde's Double Battle!\"))\nend"}
 - type: event
   name: Pre-Warden Rest Pew 18
   at: [18, 6]
@@ -520,7 +518,7 @@ events:
     commands:
     - {script: "if pbConfirmMessage(_INTL(\"Warm beeswax tapers glow before the High Chancel doors. Rest and heal your Pokémon before facing Warden Ysolde?\"))\n\
         \  pbSEPlay(\"Anim/HealBell\", 85, 105) rescue nil\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Your party is fully restored and\
-        \ ready for Warden Ysolde!\"))\nend"}
+        \ ready for Ysolde's Double Battle!\"))\nend"}
 - type: event
   name: Pre-Warden Rest Pew 19
   at: [19, 6]
@@ -529,5 +527,5 @@ events:
     commands:
     - {script: "if pbConfirmMessage(_INTL(\"Warm beeswax tapers glow before the High Chancel doors. Rest and heal your Pokémon before facing Warden Ysolde?\"))\n\
         \  pbSEPlay(\"Anim/HealBell\", 85, 105) rescue nil\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Your party is fully restored and\
-        \ ready for Warden Ysolde!\"))\nend"}
+        \ ready for Ysolde's Double Battle!\"))\nend"}
 raw: data/raw/393.npy

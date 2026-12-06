@@ -56,7 +56,7 @@ events:
     - 'Ysolde: She said the dead fight beside the living here, so you''d better be worth fighting beside.'
     - '\pf[YSOLDE,sad,,Warden Ysolde Ashgrave]Ysolde: I''m going to fight you, and then he''s going to do something I can''t stop.'
     - 'Ysolde: I want you to know I tried. Win, please. It''ll be easier for you after.'
-    - if: '(Prismfall.gym_battle(pfm_gym(:LEADER_YSOLDE)) ? true : false)'
+    - if: '(Prismfall.gym_battle(pfm_gym(:LEADER_YSOLDE), double: true) ? true : false)'
       then:
       - '\pf[YSOLDE,neutral,,Warden Ysolde Ashgrave]Ysolde: There. Morwen''s room has a new name in it.'
       - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_YSOLDE))'}

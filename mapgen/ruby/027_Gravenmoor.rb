@@ -392,6 +392,69 @@ module PrismfallGravenmoor
     close if !@bars
   end
 
+  #------------------------------------------------------------------------------------------------- Hindmoor's deep pool
+  # (A ferry, small and far off, going out over black water. Somebody at the rail is holding a child.) The PC can't
+  # look away for a second. Then it's just a pool.
+  def ferry_plate
+    b = Bitmap.new(W, H)
+    b.fill_rect(0, 0, W, H, c(6, 8, 14))                                  # night
+    b.fill_rect(0, 96, W, H - 96, c(10, 14, 24))                          # black water
+    (100...H).step(9) { |y| (((y * 7) % 23)...W).step(46) { |x| b.fill_rect(x, y, 12, 1, c(34, 44, 66)) } }
+    b.fill_rect(118, 86, 30, 6, c(44, 40, 40))                            # the ferry, small and far off
+    b.fill_rect(122, 92, 22, 3, c(30, 28, 30))
+    b.fill_rect(131, 70, 2, 16, c(44, 40, 40))                            # its mast
+    ellipse(b, 132, 69, 2, 2, c(250, 226, 150))                           # and one lamp
+    ellipse(b, 132, 69, 6, 5, c(250, 226, 150, 40))
+    figure(b, 141, 77, c(70, 74, 92), 9)                                  # somebody at the rail
+    ellipse(b, 144, 82, 2, 2, c(232, 232, 224))                           # holding a child
+    (0...5).each { |i| b.fill_rect(120 + (i * 5), 98 + (i * 3), 14 - (i * 2), 1, c(250, 226, 150, 90 - (i * 16))) }   # the lamp on the water
+    return b
+  end
+
+  def pool_vision
+    return true if !safe?
+    s = sprite(ferry_plate)
+    s.z = 10
+    s.tone = Tone.new(-10, -6, 12, 60)
+    pbSEPlay("Anim/Water1", 50, 60) rescue nil
+    tick(0.9) { |k| s.opacity = (235 * k).round }
+    tick(1.6) { |k| s.opacity = 235 }                                       # you can't look away
+    tick(0.5) { |k| s.opacity = (235 * (1 - k)).round }
+    drop(s)
+    close if !@bars && !@plate
+    return true
+  end
+
+  #------------------------------------------------------------------------------------------------- Gym 14
+  PEW_HOMES = { "Pew1L" => [13, 19], "Pew1R" => [14, 19], "Pew2L" => [13, 14], "Pew2R" => [14, 14],
+                "Pew3L" => [16, 12], "Pew3R" => [17, 12] }                 # gravenmoor_gym.py, the Sexton's reset
+
+  # the Living Nave as it stood, before CE-1's actors take their marks (the pews pushed for the Dead Nave go home)
+  def pews_home
+    return false if !$game_map || $game_map.map_id != 391
+    PEW_HOMES.each do |name, (x, y)|
+      ev = $game_map.events.values.find { |e| e.name == name }
+      ev.moveto(x, y) if ev && (ev.x != x || ev.y != y)
+    end
+    PrismfallPuzzles.store[:g14_pews] = PEW_HOMES.transform_values(&:dup) if defined?(PrismfallPuzzles)
+    return true
+  end
+
+  # 393, the first time the echo walks: (The grey figure that follows your steps is a woman in a Warden's coat. She
+  # has no face you can see. She stops on the plate and stays, patiently, as if she's done this before.)
+  def echo_stays
+    ev = $game_map.events.values.find { |e| e.name == "Morwen's echo" }
+    return false if !ev
+    3.times do |i|                                                         # she settles on the plate
+      ev.opacity = 120 + (i * 28)
+      tick(0.2)
+    end
+    ev.instance_variable_set(:@direction, 2)                               # and turns to where you are; no face
+    pbSEPlay("Anim/HealBell", 55, 60) rescue nil
+    tick(1.0)                                                              # patiently
+    return true
+  end
+
   #------------------------------------------------------------------------------------------------- the rest
   def behind(name, sheet)
     ev = PrismfallStaging.char(name)
@@ -428,6 +491,9 @@ def pfm_echo_door;                      PrismfallGravenmoor.door;               
 def pfm_echo_curtain;                   PrismfallGravenmoor.curtain;            return true; end
 def pfm_echo_off(dur = 30);             PrismfallGravenmoor.off(dur);           return true; end
 def pfm_behind(name, sheet = nil);      return PrismfallGravenmoor.behind(name, sheet); end
+def pfm_pool_vision;                    return PrismfallGravenmoor.pool_vision;         end
+def pfm_g14_pews_home;                  return PrismfallGravenmoor.pews_home;           end
+def pfm_g14_echo_stays;                 return PrismfallGravenmoor.echo_stays;          end
 
 def pfm_in?(x1, y1, x2, y2)
   return false if !$game_player

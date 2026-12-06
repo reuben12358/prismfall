@@ -248,6 +248,7 @@ events:
     story: ch15
   - commands:
     - {script: pfm_fade_out(1)}
+    - {script: pfm_g14_pews_home}
     - move:
         who: player
         route:
@@ -382,10 +383,13 @@ events:
                 - {script: pfm_translucent(255)}
                 - {script: pfm_fade_in(10)}
               - - {script: pfm_translucent(255)}
+                - {script: 'pfm_set(:ch15_loft_left)'}
               cancel: 2
           - - {script: pfm_translucent(255)}
+            - {script: 'pfm_set(:ch15_loft_left)'}
           cancel: 2
       - - {script: pfm_translucent(255)}
+        - {script: 'pfm_set(:ch15_loft_left)'}
       cancel: 2
     trigger: action
     move: fixed
@@ -416,6 +420,10 @@ events:
     through: true
     story: ch15
   - commands:
+    - {script: "if ($game_player.x - 14).abs > 5 || $game_player.y > 13 || $game_player.y < 9\n  pfm_fade_out(12)\n  $game_player.moveto(14, 11)\n  pfm_fade_in(12)\n\
+        end"}
+    - {script: 'pfm_face(:player, "Kestrel at Altar Step (K6)")'}
+    - {script: 'pfm_face("Kestrel at Altar Step (K6)", :player)'}
     - {wait: 20}
     - if: (pf_choice(:ch12_letter) == :send)
       then: ['\pf[KESTREL,angry,,Kestrel at Altar Step (K6)]Kestrel: You sent me her *letter*. Her letter to that woman.', 'Kestrel: And you still came here.']
@@ -510,5 +518,106 @@ events:
     move: fixed
     through: true
   at: [3, 0]
+  story: ch15
+- type: event
+  name: K6 (leaving the altar step)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '((pfm?(:ch15_loft_left) || $game_player.y >= 12) ? true : false)'
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 10}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [CH15_STEP, 6]
+  - commands:
+    - {script: "if ($game_player.x - 14).abs > 5 || $game_player.y > 13 || $game_player.y < 9\n  pfm_fade_out(12)\n  $game_player.moveto(14, 11)\n  pfm_fade_in(12)\n\
+        end"}
+    - {script: 'pfm_face(:player, "Kestrel at Altar Step (K6)")'}
+    - {script: 'pfm_face("Kestrel at Altar Step (K6)", :player)'}
+    - {wait: 20}
+    - if: (pf_choice(:ch12_letter) == :send)
+      then: ['\pf[KESTREL,angry,,Kestrel at Altar Step (K6)]Kestrel: You sent me her *letter*. Her letter to that woman.', 'Kestrel: And you still came here.']
+    - '\pf[KESTREL,angry,,Kestrel at Altar Step (K6)]Kestrel: My whole life for you.'
+    - 'Kestrel: Do you know what they called me in school? The Glassfall boy.'
+    - 'Kestrel: My grandmother spat on her grave. Spat on it. I watched.'
+    - 'Kestrel: And she was saving YOU.'
+    - {script: 'pbSEPlay("Anim/Saint7", 90, 150) rescue nil'}
+    - {script: 'pfm_flash(255, 240, 200, 8, 120)'}
+    - {script: 'pfm_tone(-50, -50, -30, 40, 10)'}
+    - if: pfm_ch15_k6
+      then: []
+      else: ['\pf[KESTREL,sad,,Kestrel at Altar Step (K6)]Kestrel: Stay down. Stay down. She''d have wanted you to stay down.']
+    - {script: pfm_fade_in(20)}
+    - {script: 'pbSEPlay("Battle recall", 70, 90) rescue nil'}
+    - move:
+        who: Kestrel at Altar Step (K6)
+        route: [turn_up, wait 30]
+        wait: true
+    - choices: [I'm sorry. I didn't know., I was five. She chose., Your mother saved my life.]
+      branches:
+      - - {script: 'pf_choose(:ch15_kestrel, :sorry)'}
+        - '\pf[PLAYER,sad]\PN: I''m sorry. I didn''t know. I''d give it back if I could.'
+        - {wait: 60}
+        - '\pf[KESTREL,sad,,Kestrel at Altar Step (K6)]Kestrel: ...You can''t.'
+        - 'Kestrel: That''s the whole problem. You can''t.'
+      - - {script: 'pf_choose(:ch15_kestrel, :she_chose)'}
+        - '\pf[PLAYER,angry]\PN: I was five. She chose. Don''t you dare make her choice my crime.'
+        - move:
+            who: Kestrel at Altar Step (K6)
+            route: [turn_down, wait 16]
+            wait: true
+        - '\pf[KESTREL,angry,,Kestrel at Altar Step (K6)]Kestrel: ...There you are.'
+        - 'Kestrel: I wondered if there was anybody in there.'
+      - - {script: 'pf_choose(:ch15_kestrel, :resolve)'}
+        - '\pf[PLAYER,neutral]\PN: ...Your mother saved my life. I''m going to make it worth it.'
+        - move:
+            who: Kestrel at Altar Step (K6)
+            route:
+            - turn_down
+            - jump: [0, 0]
+            wait: true
+        - '\pf[KESTREL,neutral,,Kestrel at Altar Step (K6)]Kestrel: Then you''d better. You''d better.'
+      cancel: 0
+    - move:
+        who: Kestrel at Altar Step (K6)
+        route:
+        - through_on
+        - left
+        - down
+        - down
+        - down
+        - down
+        - down
+        - down
+        - {opacity: 120}
+        - down
+        - down
+        - {opacity: 0}
+        wait: true
+    - {script: 'pbSEPlay("Door exit", 30, 80) rescue nil'}
+    - {wait: 30}
+    - switch: [CH15_K6_DONE, true]
+    - var: [KESTREL_STAGE, 3]
+    - var: [CH15_STEP, 7]
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 7]
+  at: [4, 0]
   story: ch15
 raw: data/raw/391.npy
