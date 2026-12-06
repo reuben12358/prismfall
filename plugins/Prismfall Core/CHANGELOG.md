@@ -2,6 +2,13 @@
 
 Notes between workstreams. Newest first. Not loaded by the PluginManager (only .rb files are).
 
+## 2026-12-06 - game overs: two cut, the WARNING box
+- `012_Narrative_Data.rb` `GAME_OVERS`: `:GO_INTO_THE_LINE` and `:GO_LIARS_PYRE` removed (Reuben, the six-pillar review).
+  21 canonical + 2 Ruin-only. `Ledger.ruin_progress` counts the registry, so the Ruin Route now needs 21. A Ledger file
+  that already holds a cut key keeps it; it is not listed and does not count.
+- New `035_Warning.rb`: `pf_warn(reason, se:, pulse:)`, the one narration box ("WARNING: ..."), Gemini's windowskin as
+  its own frame, the icon, the text indented past it. Checked in the engine (`tools/harness/visual/looks/013_WarnBox.rb`).
+
 ## 2026-11-19 (later still) - story editor: narrative data for the Gym 1 / Gym 2 swap (SPINE Revision 14)
 - `012_Narrative_Data.rb` `WARDEN_CONSENT`: rows 1-2 swapped (Dorian `choice(:ch5_lowlight_testimony) != :mourner`, then
   Tamsin `choice(:ch2_tamsin) != :keep_secret`) so the list follows `GYMS` order again. Choice descriptions now say Ch2 for

@@ -155,7 +155,7 @@ CHOICES = {
 | `:ch13_rowan_testimony` | always; `:mercy` is the only route to R16 Rowan. |
 | `:ch14_marchetti` `:show_evidence` | holds the Splitter Casing (always found in Ch12) or the comm-device (`chose(:ch9_teo_sable, :chase_sable)`). |
 | `:ch15_look_back` | only if `ruin_unlocked`. `:yes` calls `Prismfall.start_ruin_route` (§11). |
-| `:ch19_oath` `:ruin` | only if `resonance <= -2`. The hidden "Whatever you want to hear." is `GO_LIARS_PYRE` (always offered; see §10). |
+| `:ch19_oath` `:ruin` | only if `resonance <= -2`. |
 | `:ch20_envoy` `:proof` | the PC holds at least two of: Larch Papers (Ch12), Arbiter Blueprints (Ch16), testimony that the Fixed still dream (any one of: Teo's, if `TEO_SAVED`; Corvin's Quiet Ward records, if `CORVIN_FREED`; Venam's Testimony from her optional sidequest). |
 | `:ch20_calla` | only if `choice(:ch16_rook) == :hold` OR `choice(:ch16_magnus) == :conscience` (Calla only defects if someone inside is already moving). |
 | `:sq_little_owl` | the quest's earlier steps need `bond(:ILSA) >= 3` by Ch18. `:reconciled` needs `bond(:ILSA) >= 4` at the final step, else the event records `:refused`. |
@@ -647,10 +647,9 @@ and resolve by `MATCH_RULES`.
 
 ---
 
-## 9. Game overs (23 canonical + 2 Ruin-only)
+## 9. Game overs (21 canonical + 2 Ruin-only)
 
-Ledger unlock = all 23 canonical found (`:ruin_exempt => true` entries don't count). The story lead's GO-20 "Encore" is **cut** (it overlaps
-GO_INTO_THE_LINE and needed four conditions). Two are **new**: `GO_WEATHER` (the one "battle you were told to flee") and `GO_STAY_OUT`.
+Ledger unlock = all 21 canonical found (`:ruin_exempt => true` entries don't count). The story lead's GO-20 "Encore" is **cut** (it needed four conditions). `GO_INTO_THE_LINE` (Ch17) and `GO_LIARS_PYRE` (Ch19) were **cut on 2026-12-06** (Reuben, the six-pillar review). Two are **new**: `GO_WEATHER` (the one "battle you were told to flee") and `GO_STAY_OUT`.
 ```ruby
 LEDGER_SHOW_HINTS = false   # the 'ledgerhints' password, or any seen ending, turns hints on (see §14)
 GAME_OVERS = {
@@ -690,8 +689,6 @@ GAME_OVERS = {
                             :epitaph => "You stayed for the song. Gravenmoor has one more echo now. It sings harmony." },
   :GO_OVERTIME         => { :title => "Overtime",           :hint => "Ch16. We go when the whistle goes.",
                             :epitaph => "You stayed past the whistle. Strade Works issued a statement about an industrial accident." },
-  :GO_INTO_THE_LINE    => { :title => "Into the Line",      :hint => "Ch17. Don't make them choose.",
-                            :epitaph => "They didn't choose. The bullet did. Meridian called it a tragic accident, and meant it." },
   :GO_THE_THRONE       => { :title => "The Throne",         :hint => "Ch17. Don't touch anything gold.",
                             :epitaph => "You fit perfectly. That was the problem the Gilders were trying to solve." },
   # Act V
@@ -699,8 +696,6 @@ GAME_OVERS = {
                             :epitaph => "The price was your name. You are very happy now, as a lantern-moth, and you will glow at every dusk." },
   :GO_STAY_OUT         => { :title => "Somebody Else's Story", :hint => "Ch18. Do what Kestrel asks.",
                             :epitaph => "You did what everyone had told you since the ferry. The Engine took Kestrel instead. He lasted eleven minutes. Velmora lasted a week." },
-  :GO_LIARS_PYRE       => { :title => "Liar's Pyre",        :hint => "Ch19. Say true or say nothing.",
-                            :epitaph => "Ashkaar burns liars. It is the oldest law, and the dragons remember it even when men forget." },
   :GO_EARLY_CROWN      => { :title => "Early Crown",        :hint => "Ch20. Don't let him hand you anything tonight.",
                             :epitaph => "The Crown was whole for one second. Then it was Meridian's." },
   :GO_HIS_HAND         => { :title => "His Hand",           :hint => "Ch21. Not chained, not bought.",
@@ -736,11 +731,9 @@ on the trigger. Every trigger is a deliberate player choice with at least one co
 | GO_WILLING | 14 | capture | accept Quent's "painless" removal | Larch: "Never, ever let them examine you." | before the raid |
 | GO_ECHO | 15 | defy | "Stay and listen?" ×3 | Ysolde's warning; translucent hand on the 2nd | Hollow Cathedral nave |
 | GO_OVERTIME | 16 | timed (klaxon 3) | keep copying blueprints past the whistle | Rook ×2: "no heroics" | core-chamber door |
-| GO_INTO_THE_LINE | 17 | defy | "Step between them?" → Yes | Nyx's courier ×2 | Underveil barricade |
-| GO_THE_THRONE | 17 | capture | "Sit on the Gilded King's throne?" → Yes | Sahar: "Don't touch anything gold"; open-hand armrests | Sun Court antechamber |
+| GO_THE_THRONE | 17 | capture | "Sit on the throne?" → Sit → `WARNING: The armrests' fingers are twitching.` → Sit anyway (the throne closing is played) | Sahar: "Don't touch anything gold"; open-hand armrests | Sun Court antechamber |
 | GO_FAIR_BARGAIN | 18 | joke / defy | accept the moth-stall bargain without asking the price | Celestine on arrival | Gloaming market gate |
 | GO_STAY_OUT | 18 | choice-based (NEW) | after K7: "Stay out of Crownhaven?" → Yes → "He's already walking away. Let him go?" → Yes | Celestine ("It says *walker*"), Sigrun's summons, Larch's letter all say it must be the PC | after K7 |
-| GO_LIARS_PYRE | 19 | defy | the hidden 5th oath "Whatever you want to hear." (always offered; no lie-tracking needed) | gate-guard: "say true or say nothing"; the brazier oath | Rift heart |
 | GO_EARLY_CROWN | 20 | betrayal (Valen's) | accept the crown tonight | Ilsa: "Don't let him hand you anything tonight." | Sanctum door |
 | GO_HIS_HAND | 21 | betrayal | take Voss's hand (any path without `VOSS_ACCEPTED`) | Larch: "Don't let him make you a part. He's very good at parts."; K7 speech; Celestine | before the Coronation |
 | GO_R_WELCOME_BEHIND | R6 | Ruin | accept Dask's offer to stay behind the Glass | Dask's own mirrored pitch | Ruin QF |

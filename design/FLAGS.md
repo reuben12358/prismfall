@@ -169,7 +169,7 @@ Core writes these from NARRATIVE_KEYS only if an event page condition needs one.
 **Superseded:** the crosswalk that used to sit here has been adopted and finalized by Narrative Systems. The single source is **`design/NARRATIVE_KEYS.md`**:
 - Choice keys are lowercase symbols (`:ch9_teo_sable`, `:war_climax`), §4 and §4.3.
 - Derived flags keep their uppercase names (`TEO_SAVED`, `WAR_STOPPED`), §5.
-- Game overs are `GO_<NAME>` (23 canonical plus 2 Ruin-only), §9. "Encore" was cut. `GO_WEATHER` and `GO_STAY_OUT` were added.
+- Game overs are `GO_<NAME>` (21 canonical plus 2 Ruin-only), §9. "Encore", "Into the Line" and "Liar's Pyre" were cut. `GO_WEATHER` and `GO_STAY_OUT` were added.
 - Endings: 1 Good, 1 Bad, 6 Grey, 2 Ruin, §12.
 
 Story-side proposals still waiting on Narrative Systems: `:ch20_colors` (the PC's delegation colors, flavor) and `:ch21_boon` (the Blessed's one decree in the Good ending). Both are described in `story/14_WAR_AND_BLESSING.md`.

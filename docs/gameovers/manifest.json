@@ -299,6 +299,7 @@
     "y": 10
    },
    "after_reload": "free",
+   "note": "Kept in the 2026-12-06 review (it already had Calla's glance, a second confirm, the photograph and Voss at the door). The second confirm is the WARNING box now.",
    "clip": "go_fine_print.gif"
   },
   {
@@ -395,44 +396,14 @@
    "clip": null
   },
   {
-   "id": "GO_INTO_THE_LINE",
-   "title": "Into the Line",
-   "hint": "Ch17. Don't make them choose.",
-   "epitaph": "They didn't choose. The bullet did. Meridian called it a tragic accident, and meant it.",
-   "how": "425 Crownhaven, the Barons' Stair: the gap between the shield wall and the lantern crowd, three times.",
-   "answers": [
-    "Step between them",
-    "Step between them",
-    "Step between them"
-   ],
-   "start": "HAND-BUILT new game on 425 at 17,30",
-   "fired": true,
-   "at": {
-    "map": 425,
-    "x": 17,
-    "y": 28
-   },
-   "load_offered": true,
-   "ledger": true,
-   "reload": {
-    "map": 425,
-    "x": 17,
-    "y": 28
-   },
-   "after_reload": "free",
-   "note": "Recording it found a script error after the screen, and the same error when you stay back, so the standoff could not end either way (the script asked Game_Temp for a method it does not have). Fixed (story_gameovers.py).",
-   "clip": "go_into_the_line.gif"
-  },
-  {
    "id": "GO_THE_THRONE",
    "title": "The Throne",
    "hint": "Ch17. Don't touch anything gold.",
    "epitaph": "You fit perfectly. That was the problem the Gilders were trying to solve.",
-   "how": "826 Aurelia, the Gilded Throne Vault: sit, sit anyway, the final warning.",
+   "how": "826 Aurelia, the Gilded Throne Vault: sit; Sahar, the WARNING; sit anyway; the throne closes, the eyes, the seal.",
    "answers": [
-    "Yes",
-    "Yes",
-    "Yes"
+    "Sit.",
+    "Sit anyway."
    ],
    "start": "HAND-BUILT new game on 826 at 22,14",
    "fired": true,
@@ -449,6 +420,11 @@
     "y": 11
    },
    "after_reload": "free",
+   "choice_after_reload": [
+    "Sit.",
+    "Don't."
+   ],
+   "note": "Rebuilt on 2026-12-06 to the six rules for game overs: two steps instead of three bare prompts, a WARNING box after Sahar speaks, and what the throne does to you is played before the card (the hands close, the Gilded King's eyes open over the murals, the court seals).",
    "clip": "go_the_throne.gif"
   },
   {
@@ -503,32 +479,6 @@
    },
    "after_reload": "free",
    "clip": "go_stay_out.gif"
-  },
-  {
-   "id": "GO_LIARS_PYRE",
-   "title": "Liar's Pyre",
-   "hint": "Ch19. Say true or say nothing.",
-   "epitaph": "Ashkaar burns liars. It is the oldest law, and the dragons remember it even when men forget.",
-   "how": "865, the White-Flame Draco Brazier: the oath you don't mean.",
-   "answers": [
-    "Whatever you want to hear."
-   ],
-   "start": "HAND-BUILT new game on 865 at 19,15",
-   "fired": true,
-   "at": {
-    "map": 865,
-    "x": 19,
-    "y": 13
-   },
-   "load_offered": true,
-   "ledger": true,
-   "reload": {
-    "map": 865,
-    "x": 19,
-    "y": 13
-   },
-   "after_reload": "free",
-   "clip": "go_liars_pyre.gif"
   },
   {
    "id": "GO_EARLY_CROWN",

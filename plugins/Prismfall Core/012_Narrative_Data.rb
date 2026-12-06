@@ -353,7 +353,9 @@ module Prismfall
     MIRRORS_ENABLED = true
 
     #---------------------------------------------------------------------------
-    # 9. Game overs (23 canonical + 2 Ruin-only, :ruin_exempt)
+    # 9. Game overs (21 canonical + 2 Ruin-only, :ruin_exempt)
+    # Cut on 2026-12-06 (the six-pillar review): GO_INTO_THE_LINE (Ch17), GO_LIARS_PYRE (Ch19). A Ledger that already
+    # holds them keeps the keys; they are not listed and do not count.
     #---------------------------------------------------------------------------
     LEDGER_SHOW_HINTS = false   # the 'ledgerhints' password, or any seen ending, turns hints on (see §14)
     GAME_OVERS = {
@@ -393,8 +395,6 @@ module Prismfall
                                 :epitaph => "You stayed for the song. Gravenmoor has one more echo now. It sings harmony." },
       :GO_OVERTIME         => { :title => "Overtime",           :hint => "Ch16. We go when the whistle goes.",
                                 :epitaph => "You stayed past the whistle. Strade Works issued a statement about an industrial accident." },
-      :GO_INTO_THE_LINE    => { :title => "Into the Line",      :hint => "Ch17. Don't make them choose.",
-                                :epitaph => "They didn't choose. The bullet did. Meridian called it a tragic accident, and meant it." },
       :GO_THE_THRONE       => { :title => "The Throne",         :hint => "Ch17. Don't touch anything gold.",
                                 :epitaph => "You fit perfectly. That was the problem the Gilders were trying to solve." },
       # Act V
@@ -402,8 +402,6 @@ module Prismfall
                                 :epitaph => "The price was your name. You are very happy now, as a lantern-moth, and you will glow at every dusk." },
       :GO_STAY_OUT         => { :title => "Somebody Else's Story", :hint => "Ch18. Do what Kestrel asks.",
                                 :epitaph => "You did what everyone had told you since the ferry. The Engine took Kestrel instead. He lasted eleven minutes. Velmora lasted a week." },
-      :GO_LIARS_PYRE       => { :title => "Liar's Pyre",        :hint => "Ch19. Say true or say nothing.",
-                                :epitaph => "Ashkaar burns liars. It is the oldest law, and the dragons remember it even when men forget." },
       :GO_EARLY_CROWN      => { :title => "Early Crown",        :hint => "Ch20. Don't let him hand you anything tonight.",
                                 :epitaph => "The Crown was whole for one second. Then it was Meridian's." },
       :GO_HIS_HAND         => { :title => "His Hand",           :hint => "Ch21. Not chained, not bought.",

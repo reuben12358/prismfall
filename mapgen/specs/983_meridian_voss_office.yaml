@@ -355,8 +355,8 @@ events:
               - {script: pfm_il3_return}
               - {heal: 0}
               - {script: pfm_fade_in(40)}
-            - - Calla looked at it. Open it anyway?
-              - &id004
+            - - &id004 {script: pf_warn("Calla looked at that drawer. Mr. Voss said five minutes.")}
+              - &id005
                 choices: [Open it., No.]
                 branches:
                 - - move:
@@ -413,8 +413,8 @@ events:
   - commands:
     - if: pfm?(:il3_out) == true && !pfm?(:il3_signed)
       then:
-      - Calla looked at it. Open it anyway?
       - *id004
+      - *id005
       else: [The desk's left-hand drawer. It isn't locked.]
     trigger: action
     move: fixed

@@ -177,7 +177,7 @@ events:
         - jump: [0, 0]
         - wait 6
         wait: true
-    - {script: 'pfm_face("Heatmor "Torch" (Slagglass Static)", :player)'}
+    - {script: 'pfm_face(''Heatmor "Torch" (Slagglass Static)'', :player)'}
     - {script: 'pbSEPlay("Cries/HEATMOR", 80, 100) rescue nil'}
     - {wait: 16}
     - {script: 'r = pf_event_battle(:CH16_TORCH)

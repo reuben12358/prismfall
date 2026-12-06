@@ -5,7 +5,7 @@
 > - **Order:** follows `story/37_SCRIPT_CH18.md`. Chapter 20 ("The Festival of Champions") follows.
 > - **Sources:**
 >   - Story: 08_ACT_V Ch19; **14_WAR_AND_BLESSING Part B** (the Battle of the Glass Dunes: staging, choices, outcomes; it wins on conflicts); 03_CAST (Sigrun, Hrothgar, Anja, Marisol, Kassan, Larch, Edda); 13_CUTSCENES WAR-1; 15_COMEDY Ch19 "Weighed".
->   - Keys and rules: NARRATIVE_KEYS (`:ch19_oath`, `:ch19_dominar`, `:war_climax`, `:war_terms`, `WAR_TRUST`, the outcomes, `DOMINAR_SWAYED`, `GO_LIARS_PYRE`); POKEMON_AVAILABILITY §4.
+>   - Keys and rules: NARRATIVE_KEYS (`:ch19_oath`, `:ch19_dominar`, `:war_climax`, `:war_terms`, `WAR_TRUST`, the outcomes, `DOMINAR_SWAYED`); POKEMON_AVAILABILITY §4.
 >   - Design: GYM_PUZZLES Gym 18; WALKTHROUGH Ch19; `design/CHAPTER_BEATS.md`; `design/DENSITY_STANDARD.md`.
 >   - Bosses: `:RESHIRAM_GLASS_DUNES` / `:KYOGRE_GLASS_DUNES` (106) and the new `:RESHIRAM_WYRMREST` (110).
 
@@ -34,7 +34,7 @@ As in the earlier scripts.
 - 12 the Rainbow Scar and the Pilgrim Road
 - 13 Crownhaven's gate (chapter closed; V102 = 20)
 
-**State set here:** S153 CH19_OATH_SPOKEN and S154 CH19_RESHIRAM_DONE. Keys: `:ch19_oath`, `:war_climax`, `:war_terms`, `:ch19_dominar`. The war outcome flags are computed by Core. Game over: `GO_LIARS_PYRE`.
+**State set here:** S153 CH19_OATH_SPOKEN and S154 CH19_RESHIRAM_DONE. Keys: `:ch19_oath`, `:war_climax`, `:war_terms`, `:ch19_dominar`. The war outcome flags are computed by Core. No game over in this chapter ("Liar's Pyre" was cut on 2026-12-06).
 
 ## The chapter's key events (design/CHAPTER_BEATS.md)
 1. **Sigrun's trial and the oath.** At the Draco brazier the PC says aloud what they'll do at the Festival (`:ch19_oath`, the PC's authored line). Reshiram wakes to the truth of it.
@@ -92,7 +92,7 @@ Trainers (Lv 81–82): a dragon tamer, a black belt, a bird keeper.
 [portrait: SIGRUN, deadpan] Tomorrow. Tonight you eat. You look like a dragon's leftovers.
 V140 = 1.
 ```
-*(The gate-guard's "say true or say nothing" foreshadows `GO_LIARS_PYRE`. The Dominar is at the front: the Siege Camp, Ossaria's western dunes, the length of Ashkaar and half of Ossaria away.)*
+*(The gate-guard's "say true or say nothing" is the rule the brazier keeps (the Ruin oath: "The fire didn't burn you. You meant it."). The Dominar is at the front: the Siege Camp, Ossaria's western dunes, the length of Ashkaar and half of Ossaria away.)*
 - **Wyrmrest (460–462):** the Center, the Mart (Badge-17 stock, Dragon Fang, Elemental Seeds), the roosts. **Hangout, Sigrun on the Wyrmrest wall** (from V140 >= 1): *Weights and Measures*. She asks one honest question per visit and answers one.
 
 ### Comedy scene Ch19, **"Weighed"** (touch, Sigrun on the wall at night, V140 == 1 → 2)
@@ -136,9 +136,6 @@ Trainers (Lv 82–83): 2 dragon tamers (Sigrun's own riders, testing).
   [portrait: SIGRUN, shocked] ...The fire didn't burn you. You meant it.
   (She steps aside.)
   [name: Sigrun] Go. I'll weigh you in the hall. God help us both.
-> "Whatever you want to hear."
-  (The fire answers.)
-  Script: Prismfall.game_over(:GO_LIARS_PYRE)
 [on :return / :keep / :open]
   (The white fire leans towards you, and then up, like a candle when a door opens. Far away, somewhere, something answers it.)
   [portrait: SIGRUN, neutral] (very quietly) ...It heard. (She looks at you as if she's never weighed anyone before.) Good.
@@ -439,7 +436,7 @@ QUEST LOG: "The Festival of Champions" — Crownhaven. Seven days. Valen said he
 **864/865 Wyrmscar Rift** (`:CAVE` → `:DRAGONS_DEN`):
 - the walk with Sigrun as a follower NPC; her confession at the roost
 - the hoard (**Sliver #4**)
-- **the Draco brazier**: the oath menu with five options (`GO_LIARS_PYRE` on the fifth); the white fire leaning (picture/flash); S153; V140 2 → 3
+- **the Draco brazier**: the oath menu with three options (four at Resonance ≤ −2); the white fire leaning (picture/flash); S153; V140 2 → 3
 - the rider arriving (V140 3 → 4)
 - the Rift-shrine: the Light Stone hook; **Reshiram at the shrine** on `:neither` (V140 9 → 10); Reshiram's bow to Sigrun; `AS_LIGHT_STONE_HOME`
 - 2 trainers

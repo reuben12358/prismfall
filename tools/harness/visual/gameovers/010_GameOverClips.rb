@@ -784,14 +784,43 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       g_finish(id, 9000)
     end
 
-    # 425 Crownhaven, the Barons' Stair: the gap between the shield wall and the lantern crowd, three times.
-    def go_into_the_line
-      g_talk_clip(:GO_INTO_THE_LINE, 425, "Nyx's Courier (Second Barricade)", ["Step between them"] * 3)
+    #--- the two game overs CUT on 2026-12-06 (the six-pillar review): checks that nothing is fatal there any more ---
+    # GO_KEYS=cut_barricade,cut_oath. Hand-built starts, like the clips; RESULT lines, no clip is kept.
+    # 425 the Barons' Stair: onto the standoff's trigger row. The courier holds you back, the bell: CH17_STEP 0 -> 1.
+    def go_cut_barricade
+      g_new(425, "Barricade Standoff Trigger 18", 3, 8, level: 70, badges: 16)
+      g_settle(2000)
+      GoCap.picks = []
+      GoCap.fallback = :first
+      GoCap.probing = true
+      6.times do
+        break if $game_variables[138] >= 1
+        $game_player.move_generic(8)
+        g_run(20000, 8) { g_idle? }
+      end
+      g_run(9000) { g_idle? && $game_variables[138] >= 1 }
+      log("RESULT cut_barricade: CH17_STEP=#{$game_variables[138]} choices offered=#{GoCap.probe_box.inspect} " \
+          "title_calling=#{$game_temp.title_screen_calling ? true : false} ledger=#{Prismfall::Ledger.game_overs_found.inspect} #{g_state}")
     end
 
-    # 826 Aurelia, the Gilded Throne Vault: sit, sit anyway, the final warning.
+    # 865 the White-Flame Draco Brazier: three oaths are offered (no fifth); the first is spoken; S153, :ch19_oath.
+    def go_cut_oath
+      g_new(865, "White-Flame Draco Brazier", 3, 8, level: 82, badges: 17)
+      g_settle(2000)
+      GoCap.picks = []
+      GoCap.probing = true
+      ev = g_ev("White-Flame Draco Brazier")
+      g_go(ev.x, ev.y, :use)
+      g_run(20000) { g_idle? && $game_switches[153] }
+      log("RESULT cut_oath: offered=#{GoCap.probe_box.inspect} answered=#{GoCap.probe_pick.inspect} S153=#{$game_switches[153]} " \
+          "oath=#{(pf_choice(:ch19_oath) rescue nil).inspect} title_calling=#{$game_temp.title_screen_calling ? true : false} " \
+          "ledger=#{Prismfall::Ledger.game_overs_found.inspect} #{g_state}")
+    end
+
+
+    # 826 Aurelia, the Gilded Throne Vault: sit; Sahar, the WARNING; sit anyway; the throne closes, the eyes, the seal.
     def go_the_throne
-      g_talk_clip(:GO_THE_THRONE, 826, "The Gilded Throne (GO_THE_THRONE)", ["Yes", "Yes", "Yes"])
+      g_talk_clip(:GO_THE_THRONE, 826, "The Gilded Throne (GO_THE_THRONE)", ["Sit.", "Sit anyway."])
     end
 
     # 440 Gloaming: the lantern-moth vendor's jar.
@@ -802,11 +831,6 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
     # 443, under the roots: Kestrel's last call (K7; by hand: V139 = 7).
     def go_stay_out
       g_talk_clip(:GO_STAY_OUT, 443, "Kestrel under the Roots (K7)", ["Yes."]) { $game_variables[139] = 7 }
-    end
-
-    # 865, the White-Flame Draco Brazier: the oath you don't mean.
-    def go_liars_pyre
-      g_talk_clip(:GO_LIARS_PYRE, 865, "White-Flame Draco Brazier", ["Whatever you want to hear."], :first)
     end
 
     # 487 the Sovereign's Throne Room: the audience, then the Crown a night early.

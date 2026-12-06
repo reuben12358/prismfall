@@ -130,6 +130,8 @@ FINE_PRINT = [
     {'wait': 30}, MV('Voss', ['turn_down', 'wait 16']), S('pbSEPlay("Door exit", 35, 70)'), MV('Voss', ['wait 16', 'turn_up']),
     {'wait': 50},
     S('Prismfall.game_over(:GO_FINE_PRINT)')]
+# the second step is a WARNING box (Core 035), the one narration box the game shows (the six-pillar review, 2026-12-06)
+WARN_DRAWER = S('pf_warn("Calla looked at that drawer. Mr. Voss said five minutes.")')
 DRAWER_ASK = [CH(['Open it.', 'No.'], [FINE_PRINT, []], cancel=2)]
 
 # ============================================================================================ 983: signing, and after
@@ -192,9 +194,9 @@ CHOICE = [IF(flag('il3_signed'), [], [
     {'label': 'choose'},
     CH(['Sign the contract.', 'Open the left-hand drawer.'], [
         SIGN + AFTER,
-        ["Calla looked at it. Open it anyway?"] + DRAWER_ASK + [{'jump_label': 'choose'}]], cancel=0)])]
+        [WARN_DRAWER] + DRAWER_ASK + [{'jump_label': 'choose'}]], cancel=0)])]
 DRAWER = [IF(flag('il3_out') + ' && !pfm?(:il3_signed)', [
-    "Calla looked at it. Open it anyway?"] + DRAWER_ASK, [
+    WARN_DRAWER] + DRAWER_ASK, [
     "The desk's left-hand drawer. It isn't locked."])]
 
 

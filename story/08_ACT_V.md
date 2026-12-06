@@ -94,7 +94,7 @@ Gloaming's lantern-moth market offers bargains. One stall promises "the answer t
    - **"I'm going to keep them safe. Whatever it costs me."** (Keep)
    - **"I don't know yet. I'm going to find out with my eyes open."** (Open)
    - *(Only if Resonance ≤ −2:)* **"I'm going to end it. All of it."** Sigrun draws her blade but lets them pass, horrified.
-4. **Game over `GO_LIARS_PYRE` "Liar's Pyre".** A fifth option is always offered: "Whatever you want to hear." Foreshadowing: the Ashkaar gate-guard's "say true or say nothing", and the brazier oath. The fire answers. *Epitaph: "Ashkaar burns liars. It is the oldest law, and the dragons remember it even when men forget."*
+4. *(Cut on 2026-12-06: the game over "Liar's Pyre", a fifth oath "Whatever you want to hear." The gate-guard's "say true or say nothing" stays: it is the rule the Ruin oath answers, "The fire didn't burn you. You meant it.")*
 
 ### The Battle of the Glass Dunes (between the oath and Gym 18)
 After the oath, word comes that Kyogre has risen and is dragging a flood-sea across the desert, and that the Dominar has carried the Light Stone to the front. Sigrun flies the PC to Ossaria's western dunes overnight. The battle, its choices (`:war_climax`, `:war_terms`), WAR-1 and the legendary fight are in **14_WAR_AND_BLESSING Part B**; the Dominar's petition follows it. Then Sigrun flies the PC back to Wyrmrest for Gym 18.

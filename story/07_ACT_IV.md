@@ -241,7 +241,7 @@ She gives the PC the ring (Key Item **Morwen's Ring**; plot-relevant in Act V fo
 **Arrival: Nadir, third visit (aftermath of the Purge).**
 - Underveil is a city of lanterns in the upper towers of drowned Aurelia, in permanent night under the Dread Plate. This morning it is smoke, broken lanterns and Directorate barricades.
 - **Dozens are dead.** Nadir's fighters have pushed the Directorate back to the lifts. Mother Gutter's Muk holds one barricade, and Lantern Hollow volunteers hold another.
-- **Game over `GO_INTO_THE_LINE` "Into the Line".** Trigger: at a barricade, a Directorate line advances on unarmed Nadir protestors. The PC is offered "Step between them?" Nyx's courier warns the PC twice, "Not you. You're the one thing they want alive. Don't make them choose." *Epitaph: "They didn't choose. The bullet did. Meridian called it a tragic accident, and meant it."*
+- **The second barricade.** A Directorate line advances on unarmed Nadir protestors. Nyx's courier holds the PC back: "Not you. You're the one thing they want alive. Don't make them choose." The line stops a yard short; the Bell Tower of Aurel rings once, and it steps back. *(The game over "Into the Line" was cut on 2026-12-06; Chapter 17 keeps The Throne.)*
 
 **Nyx Calloway.**
 - Silk, smoke, a crescent-moon earring. She receives the PC in the **Moon Market** among sellers of secrets.

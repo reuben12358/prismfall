@@ -74,154 +74,280 @@ events:
   name: Nyx's Courier (Second Barricade)
   at: [17, 27]
   pages:
-  - graphic: {sprite: NPC 28, dir: up}
+  - commands:
+    - if: ($game_variables[@@CH17_STEP] < 1)
+      then:
+      - {script: '3.times { |i| pbSEPlay("Player bump", 60 + (i * 10), 60); pbWait(0.5) }'}
+      - {script: 'pfm_shake(2, 8, 12)'}
+      - {wait: 16}
+      - move:
+          who: player
+          route: [turn_up, wait 10, up]
+          wait: true
+      - {script: 'pfm_face("Nyx''s Courier (Second Barricade)", :player)'}
+      - move:
+          who: Nyx's Courier (Second Barricade)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {script: 'pbSEPlay("Player bump", 70, 120) rescue nil'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+      - 'Courier: Not you. You''re the one thing they want alive.'
+      - 'Courier: Don''t make them choose.'
+      - {script: 'pbSEPlay("Player bump", 80, 50) rescue nil'}
+      - {wait: 70}
+      - {script: 'pbSEPlay("Anim/HealBell", 90, 75) rescue nil'}
+      - {wait: 70}
+      - {script: 'pbSEPlay("Player bump", 50, 45) rescue nil'}
+      - {script: 'pfm_shake(1, 6, 10)'}
+      - {wait: 30}
+      - var: [CH17_STEP, 1]
+    - if: ($game_variables[@@CH17_STEP] >= 1)
+      then: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_variables[138].to_i >= 1\n  pbMessage(_INTL(\"Nyx's Courier: The Bell of Aurel rang once and that whole Directorate shield line backed off.\
-        \ Nyx is waiting for you down in the Moon Market!\"))\nelse\n  pbMessage(_INTL(\"(Down Barons' Stair: a Directorate shield wall, shields locked, advancing\
-        \ on a crowd of unarmed Nadir protestors holding lanterns and bedsheets painted with the names of the dead.)\"))\n  pbMessage(_INTL(\"(There's a gap between\
-        \ them. A few yards. Getting smaller.)\"))\n  Prismfall.checkpoint(false)\n  c1 = pbMessage(_INTL(\"Step between the Directorate line and the lantern crowd?\"\
-        ), [_INTL(\"Step between them\"), _INTL(\"Stay back\")], 2)\n  if c1 == 0\n    pbMessage(_INTL(\"Courier (Nyx's boy with a moon earring, grabbing your sleeve):\
-        \ Not you. You're the one thing they want alive. Don't make them choose.\"))\n    c2 = pbMessage(_INTL(\"Pull free and step between them?\"), [_INTL(\"Step\
-        \ between them\"), _INTL(\"Stay back\")], 2)\n    if c2 == 0\n      pbMessage(_INTL(\"Courier (pulling hard): NOT YOU. Nyx said. Don't make them choose!\"\
-        ))\n      c3 = pbMessage(_INTL(\"Step into the line anyway?\"), [_INTL(\"Step between them\"), _INTL(\"Stay back\")], 2)\n      if c3 == 0\n        if defined?(Prismfall)\
-        \ && Prismfall.respond_to?(:game_over)\n          Prismfall.game_over(:GO_INTO_THE_LINE)\n        else\n          pbMessage(_INTL(\"They didn't choose. The\
-        \ bullet did. Meridian called it a tragic accident, and meant it.\"))\n        end\n      end\n    end\n  end\n  if !$game_temp.title_screen_calling\n   \
-        \ pbMessage(_INTL(\"(You stay back. The shield line halts a yard short of the lanterns. Nobody knows why.)\"))\n    pbSEPlay(\"Anim/HealBell\", 90, 75) rescue\
-        \ nil\n    pbMessage(_INTL(\"(Then a single deep bronze bell tolls from the Bell Tower of Aurel above — and the Directorate line steps back. Somebody up there\
-        \ has a lot of people with lanterns.)\"))\n    $game_variables[138] = 1\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Courier: Come on — Nyx is\
-        \ at the empty stall in the Moon Market. She'll want to see you.\"))\n  end\nend"}
+    graphic: {sprite: NPC 28, dir: up}
+    story: gameovers
+  - commands: ['Courier: Nyx is at the stall with no goods, in the Moon Market. She''ll want to see you.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 28, dir: up}
+    cond:
+      var: [CH17_STEP, 1]
+    story: gameovers
 - type: event
   name: Barricade Standoff Trigger 15
   at: [15, 26]
   pages:
-  - trigger: touch
+  - commands:
+    - if: ($game_variables[@@CH17_STEP] < 1)
+      then:
+      - {script: '3.times { |i| pbSEPlay("Player bump", 60 + (i * 10), 60); pbWait(0.5) }'}
+      - {script: 'pfm_shake(2, 8, 12)'}
+      - {wait: 16}
+      - move:
+          who: player
+          route: [turn_up, wait 10, up]
+          wait: true
+      - {script: 'pfm_face("Nyx''s Courier (Second Barricade)", :player)'}
+      - move:
+          who: Nyx's Courier (Second Barricade)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {script: 'pbSEPlay("Player bump", 70, 120) rescue nil'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+      - 'Courier: Not you. You''re the one thing they want alive.'
+      - 'Courier: Don''t make them choose.'
+      - {script: 'pbSEPlay("Player bump", 80, 50) rescue nil'}
+      - {wait: 70}
+      - {script: 'pbSEPlay("Anim/HealBell", 90, 75) rescue nil'}
+      - {wait: 70}
+      - {script: 'pbSEPlay("Player bump", 50, 45) rescue nil'}
+      - {script: 'pfm_shake(1, 6, 10)'}
+      - {wait: 30}
+      - var: [CH17_STEP, 1]
+    trigger: touch
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[138].to_i >= 1\n  pbMessage(_INTL(\"Nyx's Courier: The Bell of Aurel rang once and that whole Directorate shield line backed off.\
-        \ Nyx is waiting for you down in the Moon Market!\"))\nelse\n  pbMessage(_INTL(\"(Down Barons' Stair: a Directorate shield wall, shields locked, advancing\
-        \ on a crowd of unarmed Nadir protestors holding lanterns and bedsheets painted with the names of the dead.)\"))\n  pbMessage(_INTL(\"(There's a gap between\
-        \ them. A few yards. Getting smaller.)\"))\n  Prismfall.checkpoint(false)\n  c1 = pbMessage(_INTL(\"Step between the Directorate line and the lantern crowd?\"\
-        ), [_INTL(\"Step between them\"), _INTL(\"Stay back\")], 2)\n  if c1 == 0\n    pbMessage(_INTL(\"Courier (Nyx's boy with a moon earring, grabbing your sleeve):\
-        \ Not you. You're the one thing they want alive. Don't make them choose.\"))\n    c2 = pbMessage(_INTL(\"Pull free and step between them?\"), [_INTL(\"Step\
-        \ between them\"), _INTL(\"Stay back\")], 2)\n    if c2 == 0\n      pbMessage(_INTL(\"Courier (pulling hard): NOT YOU. Nyx said. Don't make them choose!\"\
-        ))\n      c3 = pbMessage(_INTL(\"Step into the line anyway?\"), [_INTL(\"Step between them\"), _INTL(\"Stay back\")], 2)\n      if c3 == 0\n        if defined?(Prismfall)\
-        \ && Prismfall.respond_to?(:game_over)\n          Prismfall.game_over(:GO_INTO_THE_LINE)\n        else\n          pbMessage(_INTL(\"They didn't choose. The\
-        \ bullet did. Meridian called it a tragic accident, and meant it.\"))\n        end\n      end\n    end\n  end\n  if !$game_temp.title_screen_calling\n   \
-        \ pbMessage(_INTL(\"(You stay back. The shield line halts a yard short of the lanterns. Nobody knows why.)\"))\n    pbSEPlay(\"Anim/HealBell\", 90, 75) rescue\
-        \ nil\n    pbMessage(_INTL(\"(Then a single deep bronze bell tolls from the Bell Tower of Aurel above — and the Directorate line steps back. Somebody up there\
-        \ has a lot of people with lanterns.)\"))\n    $game_variables[138] = 1\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Courier: Come on — Nyx is\
-        \ at the empty stall in the Moon Market. She'll want to see you.\"))\n  end\nend"}
-  - cond:
-      var: [138, 1]
+    story: gameovers
+  - commands: []
     trigger: action
+    move: fixed
+    cond:
+      var: [CH17_STEP, 1]
     through: true
-    commands: []
+    story: gameovers
 - type: event
   name: Barricade Standoff Trigger 16
   at: [16, 26]
   pages:
-  - trigger: touch
+  - commands:
+    - if: ($game_variables[@@CH17_STEP] < 1)
+      then:
+      - {script: '3.times { |i| pbSEPlay("Player bump", 60 + (i * 10), 60); pbWait(0.5) }'}
+      - {script: 'pfm_shake(2, 8, 12)'}
+      - {wait: 16}
+      - move:
+          who: player
+          route: [turn_up, wait 10, up]
+          wait: true
+      - {script: 'pfm_face("Nyx''s Courier (Second Barricade)", :player)'}
+      - move:
+          who: Nyx's Courier (Second Barricade)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {script: 'pbSEPlay("Player bump", 70, 120) rescue nil'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+      - 'Courier: Not you. You''re the one thing they want alive.'
+      - 'Courier: Don''t make them choose.'
+      - {script: 'pbSEPlay("Player bump", 80, 50) rescue nil'}
+      - {wait: 70}
+      - {script: 'pbSEPlay("Anim/HealBell", 90, 75) rescue nil'}
+      - {wait: 70}
+      - {script: 'pbSEPlay("Player bump", 50, 45) rescue nil'}
+      - {script: 'pfm_shake(1, 6, 10)'}
+      - {wait: 30}
+      - var: [CH17_STEP, 1]
+    trigger: touch
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[138].to_i >= 1\n  pbMessage(_INTL(\"Nyx's Courier: The Bell of Aurel rang once and that whole Directorate shield line backed off.\
-        \ Nyx is waiting for you down in the Moon Market!\"))\nelse\n  pbMessage(_INTL(\"(Down Barons' Stair: a Directorate shield wall, shields locked, advancing\
-        \ on a crowd of unarmed Nadir protestors holding lanterns and bedsheets painted with the names of the dead.)\"))\n  pbMessage(_INTL(\"(There's a gap between\
-        \ them. A few yards. Getting smaller.)\"))\n  Prismfall.checkpoint(false)\n  c1 = pbMessage(_INTL(\"Step between the Directorate line and the lantern crowd?\"\
-        ), [_INTL(\"Step between them\"), _INTL(\"Stay back\")], 2)\n  if c1 == 0\n    pbMessage(_INTL(\"Courier (Nyx's boy with a moon earring, grabbing your sleeve):\
-        \ Not you. You're the one thing they want alive. Don't make them choose.\"))\n    c2 = pbMessage(_INTL(\"Pull free and step between them?\"), [_INTL(\"Step\
-        \ between them\"), _INTL(\"Stay back\")], 2)\n    if c2 == 0\n      pbMessage(_INTL(\"Courier (pulling hard): NOT YOU. Nyx said. Don't make them choose!\"\
-        ))\n      c3 = pbMessage(_INTL(\"Step into the line anyway?\"), [_INTL(\"Step between them\"), _INTL(\"Stay back\")], 2)\n      if c3 == 0\n        if defined?(Prismfall)\
-        \ && Prismfall.respond_to?(:game_over)\n          Prismfall.game_over(:GO_INTO_THE_LINE)\n        else\n          pbMessage(_INTL(\"They didn't choose. The\
-        \ bullet did. Meridian called it a tragic accident, and meant it.\"))\n        end\n      end\n    end\n  end\n  if !$game_temp.title_screen_calling\n   \
-        \ pbMessage(_INTL(\"(You stay back. The shield line halts a yard short of the lanterns. Nobody knows why.)\"))\n    pbSEPlay(\"Anim/HealBell\", 90, 75) rescue\
-        \ nil\n    pbMessage(_INTL(\"(Then a single deep bronze bell tolls from the Bell Tower of Aurel above — and the Directorate line steps back. Somebody up there\
-        \ has a lot of people with lanterns.)\"))\n    $game_variables[138] = 1\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Courier: Come on — Nyx is\
-        \ at the empty stall in the Moon Market. She'll want to see you.\"))\n  end\nend"}
-  - cond:
-      var: [138, 1]
+    story: gameovers
+  - commands: []
     trigger: action
+    move: fixed
+    cond:
+      var: [CH17_STEP, 1]
     through: true
-    commands: []
+    story: gameovers
 - type: event
   name: Barricade Standoff Trigger 18
   at: [18, 26]
   pages:
-  - trigger: touch
+  - commands:
+    - if: ($game_variables[@@CH17_STEP] < 1)
+      then:
+      - {script: '3.times { |i| pbSEPlay("Player bump", 60 + (i * 10), 60); pbWait(0.5) }'}
+      - {script: 'pfm_shake(2, 8, 12)'}
+      - {wait: 16}
+      - move:
+          who: player
+          route: [turn_up, wait 10, up]
+          wait: true
+      - {script: 'pfm_face("Nyx''s Courier (Second Barricade)", :player)'}
+      - move:
+          who: Nyx's Courier (Second Barricade)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {script: 'pbSEPlay("Player bump", 70, 120) rescue nil'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+      - 'Courier: Not you. You''re the one thing they want alive.'
+      - 'Courier: Don''t make them choose.'
+      - {script: 'pbSEPlay("Player bump", 80, 50) rescue nil'}
+      - {wait: 70}
+      - {script: 'pbSEPlay("Anim/HealBell", 90, 75) rescue nil'}
+      - {wait: 70}
+      - {script: 'pbSEPlay("Player bump", 50, 45) rescue nil'}
+      - {script: 'pfm_shake(1, 6, 10)'}
+      - {wait: 30}
+      - var: [CH17_STEP, 1]
+    trigger: touch
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[138].to_i >= 1\n  pbMessage(_INTL(\"Nyx's Courier: The Bell of Aurel rang once and that whole Directorate shield line backed off.\
-        \ Nyx is waiting for you down in the Moon Market!\"))\nelse\n  pbMessage(_INTL(\"(Down Barons' Stair: a Directorate shield wall, shields locked, advancing\
-        \ on a crowd of unarmed Nadir protestors holding lanterns and bedsheets painted with the names of the dead.)\"))\n  pbMessage(_INTL(\"(There's a gap between\
-        \ them. A few yards. Getting smaller.)\"))\n  Prismfall.checkpoint(false)\n  c1 = pbMessage(_INTL(\"Step between the Directorate line and the lantern crowd?\"\
-        ), [_INTL(\"Step between them\"), _INTL(\"Stay back\")], 2)\n  if c1 == 0\n    pbMessage(_INTL(\"Courier (Nyx's boy with a moon earring, grabbing your sleeve):\
-        \ Not you. You're the one thing they want alive. Don't make them choose.\"))\n    c2 = pbMessage(_INTL(\"Pull free and step between them?\"), [_INTL(\"Step\
-        \ between them\"), _INTL(\"Stay back\")], 2)\n    if c2 == 0\n      pbMessage(_INTL(\"Courier (pulling hard): NOT YOU. Nyx said. Don't make them choose!\"\
-        ))\n      c3 = pbMessage(_INTL(\"Step into the line anyway?\"), [_INTL(\"Step between them\"), _INTL(\"Stay back\")], 2)\n      if c3 == 0\n        if defined?(Prismfall)\
-        \ && Prismfall.respond_to?(:game_over)\n          Prismfall.game_over(:GO_INTO_THE_LINE)\n        else\n          pbMessage(_INTL(\"They didn't choose. The\
-        \ bullet did. Meridian called it a tragic accident, and meant it.\"))\n        end\n      end\n    end\n  end\n  if !$game_temp.title_screen_calling\n   \
-        \ pbMessage(_INTL(\"(You stay back. The shield line halts a yard short of the lanterns. Nobody knows why.)\"))\n    pbSEPlay(\"Anim/HealBell\", 90, 75) rescue\
-        \ nil\n    pbMessage(_INTL(\"(Then a single deep bronze bell tolls from the Bell Tower of Aurel above — and the Directorate line steps back. Somebody up there\
-        \ has a lot of people with lanterns.)\"))\n    $game_variables[138] = 1\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Courier: Come on — Nyx is\
-        \ at the empty stall in the Moon Market. She'll want to see you.\"))\n  end\nend"}
-  - cond:
-      var: [138, 1]
+    story: gameovers
+  - commands: []
     trigger: action
+    move: fixed
+    cond:
+      var: [CH17_STEP, 1]
     through: true
-    commands: []
+    story: gameovers
 - type: event
   name: Barricade Standoff Trigger 19
   at: [19, 26]
   pages:
-  - trigger: touch
+  - commands:
+    - if: ($game_variables[@@CH17_STEP] < 1)
+      then:
+      - {script: '3.times { |i| pbSEPlay("Player bump", 60 + (i * 10), 60); pbWait(0.5) }'}
+      - {script: 'pfm_shake(2, 8, 12)'}
+      - {wait: 16}
+      - move:
+          who: player
+          route: [turn_up, wait 10, up]
+          wait: true
+      - {script: 'pfm_face("Nyx''s Courier (Second Barricade)", :player)'}
+      - move:
+          who: Nyx's Courier (Second Barricade)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {script: 'pbSEPlay("Player bump", 70, 120) rescue nil'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+      - 'Courier: Not you. You''re the one thing they want alive.'
+      - 'Courier: Don''t make them choose.'
+      - {script: 'pbSEPlay("Player bump", 80, 50) rescue nil'}
+      - {wait: 70}
+      - {script: 'pbSEPlay("Anim/HealBell", 90, 75) rescue nil'}
+      - {wait: 70}
+      - {script: 'pbSEPlay("Player bump", 50, 45) rescue nil'}
+      - {script: 'pfm_shake(1, 6, 10)'}
+      - {wait: 30}
+      - var: [CH17_STEP, 1]
+    trigger: touch
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[138].to_i >= 1\n  pbMessage(_INTL(\"Nyx's Courier: The Bell of Aurel rang once and that whole Directorate shield line backed off.\
-        \ Nyx is waiting for you down in the Moon Market!\"))\nelse\n  pbMessage(_INTL(\"(Down Barons' Stair: a Directorate shield wall, shields locked, advancing\
-        \ on a crowd of unarmed Nadir protestors holding lanterns and bedsheets painted with the names of the dead.)\"))\n  pbMessage(_INTL(\"(There's a gap between\
-        \ them. A few yards. Getting smaller.)\"))\n  Prismfall.checkpoint(false)\n  c1 = pbMessage(_INTL(\"Step between the Directorate line and the lantern crowd?\"\
-        ), [_INTL(\"Step between them\"), _INTL(\"Stay back\")], 2)\n  if c1 == 0\n    pbMessage(_INTL(\"Courier (Nyx's boy with a moon earring, grabbing your sleeve):\
-        \ Not you. You're the one thing they want alive. Don't make them choose.\"))\n    c2 = pbMessage(_INTL(\"Pull free and step between them?\"), [_INTL(\"Step\
-        \ between them\"), _INTL(\"Stay back\")], 2)\n    if c2 == 0\n      pbMessage(_INTL(\"Courier (pulling hard): NOT YOU. Nyx said. Don't make them choose!\"\
-        ))\n      c3 = pbMessage(_INTL(\"Step into the line anyway?\"), [_INTL(\"Step between them\"), _INTL(\"Stay back\")], 2)\n      if c3 == 0\n        if defined?(Prismfall)\
-        \ && Prismfall.respond_to?(:game_over)\n          Prismfall.game_over(:GO_INTO_THE_LINE)\n        else\n          pbMessage(_INTL(\"They didn't choose. The\
-        \ bullet did. Meridian called it a tragic accident, and meant it.\"))\n        end\n      end\n    end\n  end\n  if !$game_temp.title_screen_calling\n   \
-        \ pbMessage(_INTL(\"(You stay back. The shield line halts a yard short of the lanterns. Nobody knows why.)\"))\n    pbSEPlay(\"Anim/HealBell\", 90, 75) rescue\
-        \ nil\n    pbMessage(_INTL(\"(Then a single deep bronze bell tolls from the Bell Tower of Aurel above — and the Directorate line steps back. Somebody up there\
-        \ has a lot of people with lanterns.)\"))\n    $game_variables[138] = 1\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Courier: Come on — Nyx is\
-        \ at the empty stall in the Moon Market. She'll want to see you.\"))\n  end\nend"}
-  - cond:
-      var: [138, 1]
+    story: gameovers
+  - commands: []
     trigger: action
+    move: fixed
+    cond:
+      var: [CH17_STEP, 1]
     through: true
-    commands: []
+    story: gameovers
 - type: event
   name: Barricade Standoff Trigger 20
   at: [20, 26]
   pages:
-  - trigger: touch
+  - commands:
+    - if: ($game_variables[@@CH17_STEP] < 1)
+      then:
+      - {script: '3.times { |i| pbSEPlay("Player bump", 60 + (i * 10), 60); pbWait(0.5) }'}
+      - {script: 'pfm_shake(2, 8, 12)'}
+      - {wait: 16}
+      - move:
+          who: player
+          route: [turn_up, wait 10, up]
+          wait: true
+      - {script: 'pfm_face("Nyx''s Courier (Second Barricade)", :player)'}
+      - move:
+          who: Nyx's Courier (Second Barricade)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {script: 'pbSEPlay("Player bump", 70, 120) rescue nil'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+      - 'Courier: Not you. You''re the one thing they want alive.'
+      - 'Courier: Don''t make them choose.'
+      - {script: 'pbSEPlay("Player bump", 80, 50) rescue nil'}
+      - {wait: 70}
+      - {script: 'pbSEPlay("Anim/HealBell", 90, 75) rescue nil'}
+      - {wait: 70}
+      - {script: 'pbSEPlay("Player bump", 50, 45) rescue nil'}
+      - {script: 'pfm_shake(1, 6, 10)'}
+      - {wait: 30}
+      - var: [CH17_STEP, 1]
+    trigger: touch
+    move: fixed
     through: true
-    commands:
-    - {script: "if $game_variables[138].to_i >= 1\n  pbMessage(_INTL(\"Nyx's Courier: The Bell of Aurel rang once and that whole Directorate shield line backed off.\
-        \ Nyx is waiting for you down in the Moon Market!\"))\nelse\n  pbMessage(_INTL(\"(Down Barons' Stair: a Directorate shield wall, shields locked, advancing\
-        \ on a crowd of unarmed Nadir protestors holding lanterns and bedsheets painted with the names of the dead.)\"))\n  pbMessage(_INTL(\"(There's a gap between\
-        \ them. A few yards. Getting smaller.)\"))\n  Prismfall.checkpoint(false)\n  c1 = pbMessage(_INTL(\"Step between the Directorate line and the lantern crowd?\"\
-        ), [_INTL(\"Step between them\"), _INTL(\"Stay back\")], 2)\n  if c1 == 0\n    pbMessage(_INTL(\"Courier (Nyx's boy with a moon earring, grabbing your sleeve):\
-        \ Not you. You're the one thing they want alive. Don't make them choose.\"))\n    c2 = pbMessage(_INTL(\"Pull free and step between them?\"), [_INTL(\"Step\
-        \ between them\"), _INTL(\"Stay back\")], 2)\n    if c2 == 0\n      pbMessage(_INTL(\"Courier (pulling hard): NOT YOU. Nyx said. Don't make them choose!\"\
-        ))\n      c3 = pbMessage(_INTL(\"Step into the line anyway?\"), [_INTL(\"Step between them\"), _INTL(\"Stay back\")], 2)\n      if c3 == 0\n        if defined?(Prismfall)\
-        \ && Prismfall.respond_to?(:game_over)\n          Prismfall.game_over(:GO_INTO_THE_LINE)\n        else\n          pbMessage(_INTL(\"They didn't choose. The\
-        \ bullet did. Meridian called it a tragic accident, and meant it.\"))\n        end\n      end\n    end\n  end\n  if !$game_temp.title_screen_calling\n   \
-        \ pbMessage(_INTL(\"(You stay back. The shield line halts a yard short of the lanterns. Nobody knows why.)\"))\n    pbSEPlay(\"Anim/HealBell\", 90, 75) rescue\
-        \ nil\n    pbMessage(_INTL(\"(Then a single deep bronze bell tolls from the Bell Tower of Aurel above — and the Directorate line steps back. Somebody up there\
-        \ has a lot of people with lanterns.)\"))\n    $game_variables[138] = 1\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"Courier: Come on — Nyx is\
-        \ at the empty stall in the Moon Market. She'll want to see you.\"))\n  end\nend"}
-  - cond:
-      var: [138, 1]
+    story: gameovers
+  - commands: []
     trigger: action
+    move: fixed
+    cond:
+      var: [CH17_STEP, 1]
     through: true
-    commands: []
+    story: gameovers
 - type: event
   name: Lantern Protestor
   at: [14, 29]

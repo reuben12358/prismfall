@@ -236,7 +236,7 @@ MAG_PAGES = [
 TORCH = 'Heatmor "Torch" (Slagglass Static)'
 TORCH_PAGES = [
     page([S('pbSEPlay("Cries/DURANT", 70, 120) rescue nil'), {'wait': 14}, S('pbSEPlay("Cries/DURANT", 50, 135) rescue nil'), {'wait': 20},
-          MV(TORCH, [{'jump': [0, 0]}, 'wait 6']), S('pfm_face("%s", :player)' % TORCH), S('pbSEPlay("Cries/HEATMOR", 80, 100) rescue nil'), {'wait': 16},
+          MV(TORCH, [{'jump': [0, 0]}, 'wait 6']), S("pfm_face('%s', :player)" % TORCH), S('pbSEPlay("Cries/HEATMOR", 80, 100) rescue nil'), {'wait': 16},
           S('r = pf_event_battle(:CH16_TORCH)\n$game_switches[906] = true if r == :caught || r == :won\n$game_map.need_refresh = true')],
          'Followers/HEATMOR', 'right'),
     page([S('pbSEPlay("Cries/DURANT", 40, 130) rescue nil')], cond={'switch': 906}, through=True)]    # the mound, left in peace

@@ -6,7 +6,7 @@
 > - **Order:** follows `story/35_SCRIPT_CH16.md`. Act V's Chapter 18 ("The Gloaming") follows.
 > - **Sources:**
 >   - Story: 07_ACT_IV Ch17; 03_CAST (Nyx, Sahar, Edda, Rook, Voss, Kroll, Quent, Ysolde, Brann, Mother Gutter, Valen); 09_MYSTERIES (#1, #5, #6, #11, #15, #20, #24); 10_CHOICES_ENDINGS; 15_COMEDY Ch17 "The Price".
->   - Keys: NARRATIVE_KEYS (`:ch17_nyx`, `:ch17_voss_offer`, `NYX_BARGAIN_TAKEN`, `VOSS_FEIGNED`/`VOSS_ACCEPTED`, `CONCORD_OPEN`, `KROLL_EXPOSED_CH13`, `GO_INTO_THE_LINE`, `GO_THE_THRONE`).
+>   - Keys: NARRATIVE_KEYS (`:ch17_nyx`, `:ch17_voss_offer`, `NYX_BARGAIN_TAKEN`, `VOSS_FEIGNED`/`VOSS_ACCEPTED`, `CONCORD_OPEN`, `KROLL_EXPOSED_CH13`, `GO_THE_THRONE`).
 >   - Design: GYM_PUZZLES Gym 16; WALKTHROUGH Ch17; CAMEOS §6 "Deliverer"; `design/CHAPTER_BEATS.md`; `design/DENSITY_STANDARD.md`; `design/POKEMON_AVAILABILITY.md` §4 (the no-legendaries rule).
 >   - Quests: the Trials quests `NA_DOGS_OF_THE_MOON_MARKET` and `NA_MOTHER_GUTTERS_LEDGER` (titles as catalogued), and `ZE_LETTERS_DOWN` (delivery).
 
@@ -40,7 +40,7 @@ As in the earlier scripts.
 - **Switches:** S147 CH17_AURELIA_DONE, S148 CH17_SHARD_NAMED, S149 CH17_NADIR_INDEPENDENT.
 - **Variables:** V111 NADIR_STATE = 3 (independent).
 - **Keys:** `:ch17_nyx`, `:ch17_voss_offer`.
-- **Game overs:** `GO_INTO_THE_LINE`, `GO_THE_THRONE`.
+- **Game over:** `GO_THE_THRONE`.
 - **Key Items:** ARENA SCHEMATICS (on `:trade`), MAREN'S HYMN PAGE (Archive branch).
 
 ## The chapter's key events (design/CHAPTER_BEATS.md)
@@ -105,23 +105,16 @@ BATTLE: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Mallory", :MERIDIAN_DIRECTOR
 (LOSE: whiteout to 421; the barricade restarts.)
 [portrait: GUTTER, neutral] (the Muk oozing back over the stair) Held. For now. They'll come back with the line.
 ```
-### ☠ **`GO_INTO_THE_LINE` "Into the Line"** (at the second barricade, 425, after the fight)
+### The second barricade (425, after the fight; V138 0 → 1)
 ```
 (Down the Barons' Stair: a Directorate line, shields locked, advancing on a crowd of unarmed Nadir protestors with lanterns and bedsheets painted with the names of the dead.)
-(There's a gap between them. A few yards. Getting smaller.)
-> Step between them? (1st)
-  [name: Courier] (Nyx's, a boy with a moon earring, grabbing your sleeve) Not you. You're the one thing they want alive.
-  [name: Courier] Don't make them choose.
-  > Step between them. (2nd)
-    [name: Courier] (pulling) NOT YOU. Nyx said. Don't make them choose.
-    > Step between them. (3rd)  Script: Prismfall.game_over(:GO_INTO_THE_LINE)
-    > Stay back.
-  > Stay back.
-> Stay back.
-(Stay back:) (The line stops a yard short of the lanterns. Nobody knows why. Then a bell rings from the Bell Tower of Aurel, once, and the line steps back. Somebody up there has a lot of people with lanterns.)
+(There's a gap between them. A few yards. Getting smaller. You start forward.)
+[name: Courier] (Nyx's, a boy with a moon earring, grabbing your sleeve) Not you. You're the one thing they want alive.
+[name: Courier] Don't make them choose.
+(The line stops a yard short of the lanterns. Nobody knows why. Then a bell rings from the Bell Tower of Aurel, once, and the line steps back. Somebody up there has a lot of people with lanterns.)
 V138 = 1.
 ```
-*(NARRATIVE_KEYS §9 epitaph: "They didn't choose. The bullet did. Meridian called it a tragic accident, and meant it.")*
+*(The game over "Into the Line" stood here, three prompts, until 2026-12-06. Cut: Chapter 17 keeps The Throne. The courier's two lines stay, said while he holds you back.)*
 
 ## The Moon Market: **Nyx** (touch, the stall with no goods, 423, V138 == 1 → 2)
 ```
@@ -321,13 +314,14 @@ Switch S148 CH17_SHARD_NAMED = ON. V138 = 8.
 > Sit on the throne? (1st)
   [portrait: SAHAR, panic] Don't touch anything gold. *Anything*. Please.
   [name: Sahar] I mean it more than I've ever meant anything.
-  > Sit. (2nd)
-    (The armrests' fingers twitch.)
-    > Sit. (3rd)  Script: Prismfall.game_over(:GO_THE_THRONE)
-    > Don't.
+  WARNING: The armrests' fingers are twitching.
+  > Sit anyway. (2nd)
+    (Played, not printed: you sit. The golden hands close over your wrists. Along both walls the Gilded King's eyes light, mural by mural. The Sun Court's doors seal. Gold fills the room.)
+    Script: Prismfall.game_over(:GO_THE_THRONE)
   > Don't.
 > Don't.
 ```
+*(Rebuilt on 2026-12-06 to the six pillars: two steps, a `pf_warn` box, the consequence played before the card. It was three bare prompts.)*
 *(NARRATIVE_KEYS §9 epitaph: "You fit perfectly. That was the problem the Gilders were trying to solve.")*
 
 ## **Voss in the Sun Court** (autorun as the far wall is cut, V138 == 8 → 9; key event 2)
@@ -521,7 +515,7 @@ None of this chapter's maps is built. **[NEW]** = an event or map not in maps.js
 
 **425 Barons' Stair:**
 - **the second barricade**: the Directorate line advancing (shield-wall events stepping forward on a timer), the protestors with lantern-sheets;
-- **`GO_INTO_THE_LINE`** (three prompts, the courier's warnings);
+- the courier holding the PC back (two lines, no prompt);
 - the bell (Bell Tower 426: an SE plus the line stepping back).
 
 **430–434 Gym 16:** as GYM_PUZZLES; 6 trainers; Nyx double (433); V138 = 4.
@@ -545,7 +539,7 @@ None of this chapter's maps is built. **[NEW]** = an event or map not in maps.js
 **826 Gilded Throne Vault / the Sun Court:**
 - six **mural** interact panels (Sahar reads);
 - **the keystone cradle** (a golden-hand event; the glow sequence: a PC tint and glow overlay, 18 coloured lamp events lit round the walls, a chord SE; S148; V138 7 → 8);
-- **the throne** (`GO_THE_THRONE`, three prompts);
+- **the throne** (`GO_THE_THRONE`: two prompts, a WARNING, the throne closing played out);
 - the far wall cut by a torch (a picture/flash; the salvage crew and Voss enter: V138 8 → 9, the offer);
 - **Kroll or Quent** (by `KROLL_EXPOSED_CH13`; V138 9 → 10; S147);
 - the cradle winched out (a move route through the hole);

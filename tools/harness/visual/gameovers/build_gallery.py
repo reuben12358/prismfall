@@ -15,7 +15,7 @@ OUT = os.path.join(ROOT, 'docs', 'gameovers')
 ACTS = [('Act I', ['HOMEWARD', 'ORCHARD', 'CURTAIN_CALL', 'LIVE_WIRE']),
         ('Act II', ['SINKFIELD', 'SWEET_TOOTH', 'LET_THEM_LISTEN', 'PULL_THE_NAIL', 'LOYAL', 'WEATHER', 'THIN_ICE']),
         ('Act III', ['FINE_PRINT', 'LOOKING_BACK', 'WILLING', 'ECHO', 'OVERTIME']),
-        ('Acts IV and V', ['INTO_THE_LINE', 'THE_THRONE', 'FAIR_BARGAIN', 'STAY_OUT', 'LIARS_PYRE', 'EARLY_CROWN', 'HIS_HAND']),
+        ('Acts IV and V', ['THE_THRONE', 'FAIR_BARGAIN', 'STAY_OUT', 'EARLY_CROWN', 'HIS_HAND']),   # Into the Line and Liar's Pyre: cut 2026-12-06
         ('Ruin Route', ['R_WELCOME_BEHIND', 'R_KNEEL'])]
 # what a clip found and what was done about it (by hand: the only prose here that is not read from the game)
 NOTES = {
@@ -25,9 +25,11 @@ NOTES = {
     'LIVE_WIRE': "Recording it found that after “Load last save” the vault scene started again by itself, with the "
                  "party as the lost fight left it, and saved over the save before the reload happened. Fixed in the "
                  "engine (Core 017): nothing starts once a game over has called the title.",
-    'INTO_THE_LINE': "Recording it found a script error after the screen, and the same error when you stay back, so "
-                     "the standoff could not end either way (the script asked Game_Temp for a method it does not "
-                     "have). Fixed (story_gameovers.py).",
+    'THE_THRONE': "Rebuilt on 2026-12-06 to the six rules for game overs: two steps instead of three bare prompts, a "
+                  "WARNING box after Sahar speaks, and what the throne does to you is played before the card (the hands "
+                  "close, the Gilded King's eyes open over the murals, the court seals).",
+    'FINE_PRINT': "Kept in the 2026-12-06 review (it already had Calla's glance, a second confirm, the photograph and "
+                  "Voss at the door). The second confirm is the WARNING box now.",
     'SWEET_TOOTH': "Not recorded yet: the clip's hand-built start leaves a message flag set on Mirefen and the vendor "
                    "cannot be spoken to. The trigger itself is untested.",
     'THIN_ICE': "Not recorded yet: the clip's route from the Rimeholt Center to the Lattice is out of date.",
@@ -206,6 +208,8 @@ def main():
             '<title>Prismfall: the game overs</title><style>%s</style></head><body><header><h1>Every way the story <b>ends early</b></h1>'
             '<p>Prismfall has %d written game overs. Each one is a choice the story warns you about, not a lost battle. '
             'Each clip is the real game running: the lead-up, the fatal answer, the screen, and what “Load last save” gives you back.</p>'
+            '<p>Reviewed on 6 December 2026 against six rules (a chain of choices, the consequence shown, no filler, doomed paths, a few jokes, a warning first): '
+            '“Into the Line” and “Liar’s Pyre” were cut, “The Throne” was rebuilt, and the rest are being reworked one at a time.</p>'
             '<p>Clips begin from a hand-placed start next to the trigger (the card says which save or new game). '
             'What is checked is the trigger, the screen, the Ledger entry and the reload.</p>'
             '<div class="tally"><span><b>%d / %d</b>fire in the engine</span><span><b>%d</b>clips</span>'

@@ -174,15 +174,63 @@ events:
   name: The Gilded Throne (GO_THE_THRONE)
   at: [22, 11]
   pages:
-  - trigger: action
+  - commands:
+    - {script: Prismfall.checkpoint(false)}
+    - Sit on the throne?
+    - choices: [Sit., Don't.]
+      branches:
+      - - '\pf[SAHAR,panic]Sahar: Don''t touch anything gold. *Anything*. Please.'
+        - 'Sahar: I mean it more than I''ve ever meant anything.'
+        - {script: 'pbSEPlay("Mining ping", 60, 150) rescue nil'}
+        - {script: 'pfm_shake(1, 20, 8)'}
+        - {wait: 12}
+        - {script: pf_warn("The armrests' fingers are twitching.")}
+        - choices: [Sit anyway., Don't.]
+          branches:
+          - - if: ($game_player.y > 11)
+              then:
+              - move:
+                  who: player
+                  route: [through_on, up, through_off]
+                  wait: true
+            - move:
+                who: player
+                route: [turn_down, wait 24]
+                wait: true
+            - {script: 'pbSEPlay("Door slide", 90, 150) rescue nil'}
+            - {script: 'pbSEPlay("Player bump", 90, 60) rescue nil'}
+            - {script: 'pfm_shake(4, 14, 10)'}
+            - move:
+                who: player
+                route:
+                - dir_fix_on
+                - jump: [0, 0]
+                - wait 4
+                - jump: [0, 0]
+                - dir_fix_off
+                wait: true
+            - {wait: 16}
+            - {script: 'pfm_tone(30, 16, -30, 0, 30)'}
+            - {script: pfm_throne_eyes}
+            - {wait: 20}
+            - {script: 'pbSEPlay("Door exit", 100, 50) rescue nil'}
+            - {script: 'pfm_shake(5, 10, 16)'}
+            - {wait: 24}
+            - {script: 'pbSEPlay("Door exit", 100, 44) rescue nil'}
+            - {script: 'pfm_shake(6, 10, 20)'}
+            - {wait: 30}
+            - {script: 'pfm_tone(255, 210, 110, 0, 50)'}
+            - {wait: 60}
+            - {script: pfm_throne_eyes_off}
+            - {script: 'Prismfall.game_over(:GO_THE_THRONE)'}
+          - []
+          cancel: 2
+      - []
+      cancel: 2
+    trigger: action
+    move: fixed
     through: true
-    commands:
-    - {script: "pbMessage(_INTL(\"The Gilded King's throne, towering behind the cradle. Solid gold. Its armrests are cast like open hands, palm up.\"))\nPrismfall.checkpoint(false)\n\
-        if pbConfirmMessage(_INTL(\"Sit on the Gilded King's throne?\"))\n  pbMessage(_INTL(\"\\\\pf[SAHAR,panic]Sahar: Don't touch anything gold. *Anything*. Please\
-        \ — I mean it more than I've ever meant anything!\"))\n  if pbConfirmMessage(_INTL(\"Sit anyway?\"))\n    pbMessage(_INTL(\"(The golden armrests' fingers\
-        \ twitch slightly as your hand nears them.)\"))\n    if pbConfirmMessage(_INTL(\"Sit on the Gilded Throne? (Final Warning)\"))\n      if defined?(Prismfall)\
-        \ && Prismfall.respond_to?(:game_over)\n        Prismfall.game_over(:GO_THE_THRONE)\n      else\n        pbMessage(_INTL(\"You fit perfectly. That was the\
-        \ problem the Gilders were trying to solve.\"))\n      end\n    end\n  end\nend"}
+    story: gameovers
 - type: event
   name: Aurelian Voss (Sun Court Climax)
   at: [26, 15]

@@ -875,6 +875,19 @@ each beat plays. Gemini's own ids are not registered or aliased: each spanned tw
 - **Game overs (Part 2):** the six pillars are taken as the standard for anything I build from here (Chapter 16's
   GO_OVERTIME is next: the klaxons staged in the chamber, not three boxes). Reworking the 25 that exist is a large job
   (several want a playable sequence or a new fight), so it goes one at a time, each with its clip re-recorded.
-  **Nothing is cut until Reuben says which:** your list is GO_INTO_THE_LINE, GO_LIARS_PYRE, GO_FINE_PRINT, and
-  GO_THE_THRONE "cut or elevate". Cutting also changes the Ledger count and `design/NARRATIVE_KEYS.md`.
+  **Reuben, 2026-12-06 15:27: "follow gemini proposal unless u got a better idea". Done the same day:**
+  - **Cut:** GO_INTO_THE_LINE (425: the courier still holds you back and says his two lines, the bell, CH17_STEP 0 -> 1,
+    no prompt) and GO_LIARS_PYRE (865: three oaths, four at low Resonance; B no longer picks the last one). Registry,
+    NARRATIVE_KEYS, the scripts, the bibles, the walkthrough: 21 canonical + 2 Ruin-only; the Ruin Route's graves and
+    "I've done this twenty-one times" follow. Both checked in the engine (`GO_KEYS=cut_barricade,cut_oath`).
+  - **Rebuilt:** GO_THE_THRONE, your "elevate" option (the Ruin Route needs it: "We've done that one"). Two steps,
+    Sahar, `pf_warn`, then the throne closing is played: `pfm_throne_eyes` (mapgen/ruby/031_GameOvers.rb) draws the
+    eyes in code over every "Mural ..." event. **Your gold-clamp / eye VFX would replace my drawn eyes there.**
+  - **Kept, my call:** GO_FINE_PRINT. It was never one click: Calla's glance, a second confirm, the photograph, Voss at
+    the door. The second confirm is the WARNING now. One revert if Reuben wants it gone.
+  - **`pf_warn` is in** (Core 035): your windowskin as its own full-width frame, your icon, the text indented past it
+    on every line. `tools/harness/visual/looks/013_WarnBox.rb` photographs it.
+  - **Note on the audit:** on the maps, Into the Line and The Throne were already three prompts with warnings between
+    (your own events), not one click. The count of real one-click game overs is smaller than the matrix says; I will
+    check each against its map event before reworking it.
 
