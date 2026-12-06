@@ -220,6 +220,7 @@ Sheet: `art/previews/22_player.png`. Scripts: `player.py` (fronts A1 A2 B1 B2), 
 (charsets), `sheet22.py` (exports to `art/work/kitbash/player/`, sheet). Only the two charsets are installed, and only to
 `art/out/preview_only/Graphics/Characters/`. The appearance choice is `pbChangePlayer(1/2)` in `mapgen/layouts/story_early.py`
 (map 109, "That's me. (Style A/B)"), not in Prismfall Core.
+(2026-12-06: six looks now. The choice is the reflection picker `Prismfall.choose_look` in Core 026, `pbChangePlayer(1..6)`.)
 
 - **Concept "off the last ferry":** colourless (chalk white, ash, slate) + one accent, a faded prism-teal canvas sea bag with a red
   ferry tag. The bag is the silhouette everywhere. `player.sea_bag()` builds it standalone from the Backpacker's pack (column-extended

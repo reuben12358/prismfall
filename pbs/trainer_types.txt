@@ -754,3 +754,23 @@ BaseMoney = 60
 Name = Pokémon Trainer
 Gender = Female
 BaseMoney = 60
+#-------------------------------
+[PLAYER_C]
+Name = Pokémon Trainer
+Gender = Male
+BaseMoney = 60
+#-------------------------------
+[PLAYER_D]
+Name = Pokémon Trainer
+Gender = Female
+BaseMoney = 60
+#-------------------------------
+[PLAYER_E]
+Name = Pokémon Trainer
+Gender = Unknown
+BaseMoney = 60
+#-------------------------------
+[PLAYER_F]
+Name = Pokémon Trainer
+Gender = Female
+BaseMoney = 60

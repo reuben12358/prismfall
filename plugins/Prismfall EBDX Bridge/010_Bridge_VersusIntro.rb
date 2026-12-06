@@ -67,7 +67,8 @@ module PrismfallVS
     :MERIDIAN_ADMIN => "MERIDIAN_ADMIN", :MERIDIAN_ASHE => "MERIDIAN_ASHE", :OCTAVE_SINGER => "OCTAVE_SINGER"
   }
   THEMES     = {                   # colour per cast ID (graphics/EBDX/VS/{tunnel,bandfoe,bandplayer}_<theme>.png)
-    "PLAYER_A" => :teal, "PLAYER_B" => :green,
+    "PLAYER_A" => :teal, "PLAYER_B" => :green, "PLAYER_C" => :teal, "PLAYER_D" => :red,
+    "PLAYER_E" => :violet, "PLAYER_F" => :gold,
     "JUNO" => :rose, "KESTREL" => :blue, "DORIAN" => :violet, "TAMSIN" => :gold,
     "LARCH" => :grey, "MARISOL" => :blue, "BRANN" => :red, "CELESTINE" => :violet,
     "VOSS" => :grey, "MARCHETTI" => :red, "KROLL" => :red, "ROWAN" => :green,
@@ -118,8 +119,9 @@ module PrismfallVS
     cast = ($player ? (VS_IDS[$player.trainer_type] rescue nil) : nil)
     return cast if cast && bust(cast)
     tt = ($player ? $player.trainer_type.to_s : "")
-    return "PLAYER_B" if tt.end_with?("PLAYER_B")
-    return "PLAYER_B" if !tt.include?("PLAYER") && ($player.female? rescue false)
+    return tt if tt =~ /\APLAYER_[A-F]\z/                      # the look picked at the start (six: Core 026)
+    return Prismfall.player_art_key.to_s if defined?(Prismfall) && Prismfall.respond_to?(:player_art_key)
+    return "PLAYER_B" if ($player.female? rescue false)
     return "PLAYER_A"
   end
 

@@ -17,14 +17,9 @@ events:
   pages:
   - commands:
     - tone: [-255, -255, -255, 0, 0]
-    - {script: 'pfm_card(:PF_PROLOGUE_CARD, "Spring, AF 300.", "The Concert of Regions has sealed the borders of Velmora.", "This is the final civilian
-        crossing.")'}
+    - {script: 'pfm_card(:PF_PROLOGUE_CARD, "Spring, AF 300.", "The Concert of Regions has sealed the borders of Velmora.", "This is the final civilian crossing.")'}
     - In the black porthole glass, a reflection looks back at you.
-    - choices: [That's me. (Style A), That's me. (Style B)]
-      branches:
-      - - {script: pbChangePlayer(1)}
-      - - {script: pbChangePlayer(2)}
-      cancel: 0
+    - {script: Prismfall.choose_look}
     - tone: [14, -4, -24, 10, 30]
     - {wait: 30}
     - The deck. You stand at the port rail, one bag at your feet. Gulls. On the horizon, a low line of eighteen colored glows.
@@ -50,10 +45,12 @@ events:
     - selfswitch: [A, true]
     trigger: autorun
     move: fixed
+    story: protagonists
   - commands: []
     trigger: action
     move: fixed
     cond: {self: A}
+    story: protagonists
   at: [16, 13]
 - type: sign
   name: Rail sign
@@ -100,14 +97,14 @@ events:
           - ['\pf[VOSS,neutral,,Aurelian Voss]Voss: Or grief. Forgive me. I shouldn''t guess.']
           cancel: 3
           choices: [Nerve., Bad luck., '...']
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Are you challenging the gyms? You''ve got the look. Eighteen Wardens, eighteen badges. Nobody''s done all
-          eighteen in ten years.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Are you challenging the gyms? You''ve got the look. Eighteen Wardens, eighteen badges. Nobody''s done all eighteen
+          in ten years.'
         - '\pf[VOSS,happy,,Aurelian Voss]Voss: Here. You''ll want one of these.'
         - {script: 'pfm_item(:BADGECASE, 1, "Badge Case")'}
         - 'A slim brass case with eighteen empty settings. Stamped on the hinge: MERIDIAN CONCORD.'
         - '\pf[VOSS,neutral,,Aurelian Voss]Voss: We make them for the League anyway. Call it a welcome from a fellow traveler.'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each month, a discount at any Mart.
-          We give them to young trainers with promise.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each month, a discount at any Mart. We give them
+          to young trainers with promise.'
         - branches:
           - - {script: 'pf_choose(:pro_fellowship, :accept)'}
             - {script: 'pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")'}
@@ -124,8 +121,8 @@ events:
           cancel: 0
           choices: [Thank you., 'No, thank you.', '...']
         - The ship's horn sounds, long and low.
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: That''s the Landing. Aurelian Voss. If you ever need anything in Lumen City, ask for me by name. They''ll
-          laugh, and then they''ll fetch me.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: That''s the Landing. Aurelian Voss. If you ever need anything in Lumen City, ask for me by name. They''ll laugh,
+          and then they''ll fetch me.'
         - move:
             route:
             - through_on
@@ -158,8 +155,8 @@ events:
       - branches:
         - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Then you''re doing it on purpose. That''s worse.']
         - ['\pf[EDDA,shocked,sweat,Captain Edda]Edda: ...Oh. Oh, stars. Right. That''s a D. That one''s an O.']
-        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Strong silent type. Wonderful. I''ll just talk to the rail, shall I?', '\pf[EDDA,angry,,Captain Edda]Edda:
-            Rail! Tell the sprog to get off you!']
+        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Strong silent type. Wonderful. I''ll just talk to the rail, shall I?', '\pf[EDDA,angry,,Captain Edda]Edda: Rail!
+            Tell the sprog to get off you!']
         cancel: 3
         choices: [Yes., No., '...']
       - move:
@@ -217,14 +214,14 @@ events:
           - ['\pf[VOSS,neutral,,Aurelian Voss]Voss: Or grief. Forgive me. I shouldn''t guess.']
           cancel: 3
           choices: [Nerve., Bad luck., '...']
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Are you challenging the gyms? You''ve got the look. Eighteen Wardens, eighteen badges. Nobody''s done all
-          eighteen in ten years.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Are you challenging the gyms? You''ve got the look. Eighteen Wardens, eighteen badges. Nobody''s done all eighteen
+          in ten years.'
         - '\pf[VOSS,happy,,Aurelian Voss]Voss: Here. You''ll want one of these.'
         - {script: 'pfm_item(:BADGECASE, 1, "Badge Case")'}
         - 'A slim brass case with eighteen empty settings. Stamped on the hinge: MERIDIAN CONCORD.'
         - '\pf[VOSS,neutral,,Aurelian Voss]Voss: We make them for the League anyway. Call it a welcome from a fellow traveler.'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each month, a discount at any Mart.
-          We give them to young trainers with promise.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each month, a discount at any Mart. We give them
+          to young trainers with promise.'
         - branches:
           - - {script: 'pf_choose(:pro_fellowship, :accept)'}
             - {script: 'pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")'}
@@ -241,8 +238,8 @@ events:
           cancel: 0
           choices: [Thank you., 'No, thank you.', '...']
         - The ship's horn sounds, long and low.
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: That''s the Landing. Aurelian Voss. If you ever need anything in Lumen City, ask for me by name. They''ll
-          laugh, and then they''ll fetch me.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: That''s the Landing. Aurelian Voss. If you ever need anything in Lumen City, ask for me by name. They''ll laugh,
+          and then they''ll fetch me.'
         - move:
             route:
             - through_on
@@ -275,8 +272,8 @@ events:
       - branches:
         - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Then you''re doing it on purpose. That''s worse.']
         - ['\pf[EDDA,shocked,sweat,Captain Edda]Edda: ...Oh. Oh, stars. Right. That''s a D. That one''s an O.']
-        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Strong silent type. Wonderful. I''ll just talk to the rail, shall I?', '\pf[EDDA,angry,,Captain Edda]Edda:
-            Rail! Tell the sprog to get off you!']
+        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Strong silent type. Wonderful. I''ll just talk to the rail, shall I?', '\pf[EDDA,angry,,Captain Edda]Edda: Rail!
+            Tell the sprog to get off you!']
         cancel: 3
         choices: [Yes., No., '...']
       - move:
@@ -334,14 +331,14 @@ events:
           - ['\pf[VOSS,neutral,,Aurelian Voss]Voss: Or grief. Forgive me. I shouldn''t guess.']
           cancel: 3
           choices: [Nerve., Bad luck., '...']
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Are you challenging the gyms? You''ve got the look. Eighteen Wardens, eighteen badges. Nobody''s done all
-          eighteen in ten years.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Are you challenging the gyms? You''ve got the look. Eighteen Wardens, eighteen badges. Nobody''s done all eighteen
+          in ten years.'
         - '\pf[VOSS,happy,,Aurelian Voss]Voss: Here. You''ll want one of these.'
         - {script: 'pfm_item(:BADGECASE, 1, "Badge Case")'}
         - 'A slim brass case with eighteen empty settings. Stamped on the hinge: MERIDIAN CONCORD.'
         - '\pf[VOSS,neutral,,Aurelian Voss]Voss: We make them for the League anyway. Call it a welcome from a fellow traveler.'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each month, a discount at any Mart.
-          We give them to young trainers with promise.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each month, a discount at any Mart. We give them
+          to young trainers with promise.'
         - branches:
           - - {script: 'pf_choose(:pro_fellowship, :accept)'}
             - {script: 'pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")'}
@@ -358,8 +355,8 @@ events:
           cancel: 0
           choices: [Thank you., 'No, thank you.', '...']
         - The ship's horn sounds, long and low.
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: That''s the Landing. Aurelian Voss. If you ever need anything in Lumen City, ask for me by name. They''ll
-          laugh, and then they''ll fetch me.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: That''s the Landing. Aurelian Voss. If you ever need anything in Lumen City, ask for me by name. They''ll laugh,
+          and then they''ll fetch me.'
         - move:
             route:
             - through_on
@@ -392,8 +389,8 @@ events:
       - branches:
         - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Then you''re doing it on purpose. That''s worse.']
         - ['\pf[EDDA,shocked,sweat,Captain Edda]Edda: ...Oh. Oh, stars. Right. That''s a D. That one''s an O.']
-        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Strong silent type. Wonderful. I''ll just talk to the rail, shall I?', '\pf[EDDA,angry,,Captain Edda]Edda:
-            Rail! Tell the sprog to get off you!']
+        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Strong silent type. Wonderful. I''ll just talk to the rail, shall I?', '\pf[EDDA,angry,,Captain Edda]Edda: Rail!
+            Tell the sprog to get off you!']
         cancel: 3
         choices: [Yes., No., '...']
       - move:
@@ -451,14 +448,14 @@ events:
           - ['\pf[VOSS,neutral,,Aurelian Voss]Voss: Or grief. Forgive me. I shouldn''t guess.']
           cancel: 3
           choices: [Nerve., Bad luck., '...']
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Are you challenging the gyms? You''ve got the look. Eighteen Wardens, eighteen badges. Nobody''s done all
-          eighteen in ten years.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Are you challenging the gyms? You''ve got the look. Eighteen Wardens, eighteen badges. Nobody''s done all eighteen
+          in ten years.'
         - '\pf[VOSS,happy,,Aurelian Voss]Voss: Here. You''ll want one of these.'
         - {script: 'pfm_item(:BADGECASE, 1, "Badge Case")'}
         - 'A slim brass case with eighteen empty settings. Stamped on the hinge: MERIDIAN CONCORD.'
         - '\pf[VOSS,neutral,,Aurelian Voss]Voss: We make them for the League anyway. Call it a welcome from a fellow traveler.'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each month, a discount at any Mart.
-          We give them to young trainers with promise.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each month, a discount at any Mart. We give them
+          to young trainers with promise.'
         - branches:
           - - {script: 'pf_choose(:pro_fellowship, :accept)'}
             - {script: 'pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")'}
@@ -475,8 +472,8 @@ events:
           cancel: 0
           choices: [Thank you., 'No, thank you.', '...']
         - The ship's horn sounds, long and low.
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: That''s the Landing. Aurelian Voss. If you ever need anything in Lumen City, ask for me by name. They''ll
-          laugh, and then they''ll fetch me.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: That''s the Landing. Aurelian Voss. If you ever need anything in Lumen City, ask for me by name. They''ll laugh,
+          and then they''ll fetch me.'
         - move:
             route:
             - through_on
@@ -509,8 +506,8 @@ events:
       - branches:
         - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Then you''re doing it on purpose. That''s worse.']
         - ['\pf[EDDA,shocked,sweat,Captain Edda]Edda: ...Oh. Oh, stars. Right. That''s a D. That one''s an O.']
-        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Strong silent type. Wonderful. I''ll just talk to the rail, shall I?', '\pf[EDDA,angry,,Captain Edda]Edda:
-            Rail! Tell the sprog to get off you!']
+        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Strong silent type. Wonderful. I''ll just talk to the rail, shall I?', '\pf[EDDA,angry,,Captain Edda]Edda: Rail!
+            Tell the sprog to get off you!']
         cancel: 3
         choices: [Yes., No., '...']
       - move:
@@ -568,14 +565,14 @@ events:
           - ['\pf[VOSS,neutral,,Aurelian Voss]Voss: Or grief. Forgive me. I shouldn''t guess.']
           cancel: 3
           choices: [Nerve., Bad luck., '...']
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Are you challenging the gyms? You''ve got the look. Eighteen Wardens, eighteen badges. Nobody''s done all
-          eighteen in ten years.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: Are you challenging the gyms? You''ve got the look. Eighteen Wardens, eighteen badges. Nobody''s done all eighteen
+          in ten years.'
         - '\pf[VOSS,happy,,Aurelian Voss]Voss: Here. You''ll want one of these.'
         - {script: 'pfm_item(:BADGECASE, 1, "Badge Case")'}
         - 'A slim brass case with eighteen empty settings. Stamped on the hinge: MERIDIAN CONCORD.'
         - '\pf[VOSS,neutral,,Aurelian Voss]Voss: We make them for the League anyway. Call it a welcome from a fellow traveler.'
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each month, a discount at any Mart.
-          We give them to young trainers with promise.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: And this, if you''ll take it. A Meridian Fellowship. A little money each month, a discount at any Mart. We give them
+          to young trainers with promise.'
         - branches:
           - - {script: 'pf_choose(:pro_fellowship, :accept)'}
             - {script: 'pfm_item(:FELLOWSHIPCARD, 1, "Fellowship Card")'}
@@ -592,8 +589,8 @@ events:
           cancel: 0
           choices: [Thank you., 'No, thank you.', '...']
         - The ship's horn sounds, long and low.
-        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: That''s the Landing. Aurelian Voss. If you ever need anything in Lumen City, ask for me by name. They''ll
-          laugh, and then they''ll fetch me.'
+        - '\pf[VOSS,neutral,,Aurelian Voss]Voss: That''s the Landing. Aurelian Voss. If you ever need anything in Lumen City, ask for me by name. They''ll laugh,
+          and then they''ll fetch me.'
         - move:
             route:
             - through_on
@@ -626,8 +623,8 @@ events:
       - branches:
         - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Then you''re doing it on purpose. That''s worse.']
         - ['\pf[EDDA,shocked,sweat,Captain Edda]Edda: ...Oh. Oh, stars. Right. That''s a D. That one''s an O.']
-        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Strong silent type. Wonderful. I''ll just talk to the rail, shall I?', '\pf[EDDA,angry,,Captain Edda]Edda:
-            Rail! Tell the sprog to get off you!']
+        - ['\pf[EDDA,deadpan,,Captain Edda]Edda: Strong silent type. Wonderful. I''ll just talk to the rail, shall I?', '\pf[EDDA,angry,,Captain Edda]Edda: Rail!
+            Tell the sprog to get off you!']
         cancel: 3
         choices: [Yes., No., '...']
       - move:
@@ -663,8 +660,8 @@ events:
 - type: event
   name: Captain Edda
   pages:
-  - commands: ['\pf[EDDA,neutral]Edda: Thirty-one years on this strait. Never thought I''d see them close it.', '\pf[EDDA,deadpan]Edda: Don''t touch the
-        wheel. Don''t touch the rail. Touch the horizon if you like, it''s free.']
+  - commands: ['\pf[EDDA,neutral]Edda: Thirty-one years on this strait. Never thought I''d see them close it.', '\pf[EDDA,deadpan]Edda: Don''t touch the wheel. Don''t
+        touch the rail. Touch the horizon if you like, it''s free.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 14, dir: down}
@@ -740,8 +737,8 @@ events:
 - type: event
   name: Old Man
   pages:
-  - commands: ['Old Man: See the colors on the skyline? Eighteen of ''em. That''s Velmora.', 'Old Man: When I was a lad you only saw the Imprints on a clear
-        night. Now you see ''em through fog.']
+  - commands: ['Old Man: See the colors on the skyline? Eighteen of ''em. That''s Velmora.', 'Old Man: When I was a lad you only saw the Imprints on a clear night.
+        Now you see ''em through fog.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 06, dir: up}
@@ -749,8 +746,8 @@ events:
 - type: event
   name: Woman with crate
   pages:
-  - commands: ['Woman with crate: I''m going home to Saltmere. My sister says don''t. I said, where else would I go? I get ill anywhere else.', 'Woman with
-        crate: Three weeks abroad and I was grey as dishwater. They call it wilting. You''ll see.']
+  - commands: ['Woman with crate: I''m going home to Saltmere. My sister says don''t. I said, where else would I go? I get ill anywhere else.', 'Woman with crate:
+        Three weeks abroad and I was grey as dishwater. They call it wilting. You''ll see.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 22, dir: down}
@@ -758,8 +755,8 @@ events:
 - type: event
   name: Boy
   pages:
-  - commands: ['Boy: Mum says when we land a machine tells you what color you are! I want to be red.', 'Boy''s Mother: You''ll be green like the rest of
-        us, love. We''re Briarwick.', 'Boy: ...Can I be green AND red?']
+  - commands: ['Boy: Mum says when we land a machine tells you what color you are! I want to be red.', 'Boy''s Mother: You''ll be green like the rest of us, love.
+        We''re Briarwick.', 'Boy: ...Can I be green AND red?']
     trigger: action
     move: random
     graphic: {sprite: NPC 02, dir: up}
@@ -775,8 +772,8 @@ events:
 - type: event
   name: Sailor
   pages:
-  - commands: ['Sailor: Last crossing. After tonight the Concert''s cutters turn back anything bigger than a gull.', 'Sailor: Captain says she''ll tie up
-        at the Landing and learn to knit. She won''t.']
+  - commands: ['Sailor: Last crossing. After tonight the Concert''s cutters turn back anything bigger than a gull.', 'Sailor: Captain says she''ll tie up at the Landing
+        and learn to knit. She won''t.']
     trigger: action
     move: fixed
     graphic: {sprite: trainer_SAILOR, dir: down}

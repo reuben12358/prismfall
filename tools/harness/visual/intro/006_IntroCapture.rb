@@ -19,12 +19,13 @@ if ENV["DEMO_PLAN"].to_s.start_with?("intro")
       $scene.createSpritesets
       30.times { Graphics.update; $scene.miniupdate }
       $player.name = (ENV["IC_PLAYER"] == "B") ? "Rae" : "Wren"
-      pbChangePlayer((ENV["IC_PLAYER"] == "B") ? 2 : 1)   # the intro's look choice (Prismfall Core 026)
+      ic_letter = (ENV["IC_PLAYER"].to_s =~ /\A[A-F]\z/) ? ENV["IC_PLAYER"] : "A"
+      pbChangePlayer("ABCDEF".index(ic_letter) + 1)       # the intro's look choice (Prismfall Core 026): A-F
       $PokemonSystem.textspeed = 1
       $PokemonSystem.battlescene = 0
       # the player's battle art: copy the chosen Gemini player onto the player's trainer type for this run
       tt = $player.trainer_type.to_s
-      src = (ENV["IC_PLAYER"] == "B") ? "PLAYER_B" : "PLAYER_A"
+      src = "PLAYER_#{ic_letter}"
       ["", "_back"].each do |suf|
         break if tt.start_with?("PLAYER_")              # Prismfall Core 026 already gives the player their art
         s = "Graphics/Trainers/#{src}#{suf}.png"

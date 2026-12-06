@@ -92,6 +92,10 @@ module Prismfall
       :LARCH    => { :ponder => 0, :glasses => 1, :explain => 2, :sheepish => 3 },
       :PLAYER_A => { :determined => 0, :recoil => 1, :thoughtful => 2, :reach => 3 },
       :PLAYER_B => { :determined => 0, :recoil => 1, :thoughtful => 2, :reach => 3 },
+      :PLAYER_C => { :determined => 0, :recoil => 1, :thoughtful => 2, :reach => 3 },
+      :PLAYER_D => { :determined => 0, :recoil => 1, :thoughtful => 2, :reach => 3 },
+      :PLAYER_E => { :determined => 0, :recoil => 1, :thoughtful => 2, :reach => 3 },
+      :PLAYER_F => { :determined => 0, :recoil => 1, :thoughtful => 2, :reach => 3 },
       :VOSS     => { :behind_back => 0, :open_palm => 1, :collar => 2, :shock => 3 }
     }
     ROW_POSES = { :crossed => 0, :akimbo => 0, :point => 1, :gesture => 1, :brace => 2, :shrug => 3, :open => 3 }
@@ -104,6 +108,10 @@ module Prismfall
       :LARCH    => { :deadpan => 0, :smug => 1, :happy => 2, :sad => 3, :blush => 3 },
       :PLAYER_A => { :angry => 0, :shocked => 1, :panic => 1, :sad => 3 },
       :PLAYER_B => { :angry => 0, :shocked => 1, :panic => 1, :sad => 3 },
+      :PLAYER_C => { :angry => 0, :shocked => 1, :panic => 1, :sad => 3 },
+      :PLAYER_D => { :angry => 0, :shocked => 1, :panic => 1, :sad => 3 },
+      :PLAYER_E => { :angry => 0, :shocked => 1, :panic => 1, :sad => 3 },
+      :PLAYER_F => { :angry => 0, :shocked => 1, :panic => 1, :sad => 3 },
       :VOSS     => { :deadpan => 0, :smug => 2, :angry => 2, :shocked => 3, :panic => 3 }
     }
     ACTS = %i[nod step_back lean_in turn_away headshake return face shudder hop]

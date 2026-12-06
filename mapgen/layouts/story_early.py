@@ -159,7 +159,7 @@ add(109,
        page([{'tone': [-255, -255, -255, 0, 0]},
              S('pfm_card(:PF_PROLOGUE_CARD, "Spring, AF 300.", "The Concert of Regions has sealed the borders of Velmora.", "This is the final civilian crossing.")'),
              'In the black porthole glass, a reflection looks back at you.',
-             CH(["That's me. (Style A)", "That's me. (Style B)"], [[S('pbChangePlayer(1)')], [S('pbChangePlayer(2)')]], cancel=0),
+             S('Prismfall.choose_look'),          # six reflections (Core 026): Left / Right, "That's me.", "Is this you?"
              {'tone': [14, -4, -24, 10, 30]}, {'wait': 30},
              'The deck. You stand at the port rail, one bag at your feet. Gulls. On the horizon, a low line of eighteen colored glows.',
              N('Deckhand', 'Twenty minutes to the Landing! Mind your bags, mind your feet, mind the Captain!'),

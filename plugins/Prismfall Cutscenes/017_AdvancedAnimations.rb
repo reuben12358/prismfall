@@ -53,19 +53,20 @@ module Prismfall
         return File.exist?(file)
       end
 
-      # [PF] :PLAYER_A or :PLAYER_B, whoever the player chose
+      # [PF] :PLAYER_A .. :PLAYER_F, whoever the player chose (six looks: Core 026)
       def player_key
+        return Prismfall.player_art_key if defined?(Prismfall) && Prismfall.respond_to?(:player_art_key)
         tt = ($player.trainer_type rescue nil).to_s
-        return (tt == "PLAYER_B") ? :PLAYER_B : :PLAYER_A
+        return (tt =~ /\APLAYER_[A-F]\z/) ? tt.to_sym : :PLAYER_A
       end
 
       def player_key?(sym)
-        return [:PLAYER, :PLAYER_A, :PLAYER_B].include?(sym)
+        return sym == :PLAYER || sym.to_s =~ /\APLAYER_[A-F]\z/ ? true : false
       end
 
       # [PF] the scenes name the protagonist's sheet "PLAYER_A"; show the player's own
       def cast_sheet(name)
-        return name if name != "PLAYER_A" && name != "PLAYER_B"
+        return name if name.to_s !~ /\APLAYER_[A-F]\z/
         return player_key.to_s
       end
 

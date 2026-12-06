@@ -25,7 +25,7 @@
 #              neutral happy smug angry crying shocked deadpan panic sad blush surprised
 # Emotes:      sweat shock anger sparkle gloom question exclaim tears blush dots
 # Portrait art: Graphics/Portraits/ID_expression.png, then ID.png (96x96).
-# :PLAYER uses PLAYER_A or PLAYER_B, by the look chosen (pbChangePlayer 1/2).
+# :PLAYER uses PLAYER_A .. PLAYER_F, by the look chosen (pbChangePlayer 1-6, Core 026).
 # Bubbles without art fall back to a round crop of the trainer front sprite's
 # head, then a silhouette. See design/CUTSCENES.md section 6.
 #===============================================================================
@@ -110,7 +110,7 @@ module Prismfall
       def cast?(id)
         return true if !ONLY_CAST
         key = id.to_s.upcase.to_sym
-        base = key.to_s.sub(/_[AB]\z/, "").to_sym   # PLAYER_A / PLAYER_B
+        base = key.to_s.sub(/\APLAYER_[A-F]\z/, "PLAYER").to_sym   # PLAYER_A .. PLAYER_F
         return true if CAST.include?(key) || CAST.include?(base)
         return person(key)[:cast] == true
       end
@@ -147,14 +147,14 @@ module Prismfall
         return { :id => parts[0].upcase.to_sym, :expression => expr, :emotes => emotes, :event => event, :bubble => bubble }
       end
 
-      # The art file id: :PLAYER is PLAYER_A or PLAYER_B, by the look picked at the
-      # start (pbChangePlayer(1) / (2)); register(:ID, art: :OTHER) borrows another's.
+      # The art file id: :PLAYER is PLAYER_A .. PLAYER_F, by the look picked at the
+      # start (pbChangePlayer(1..6)); register(:ID, art: :OTHER) borrows another's.
       def art_id(id)
         key = id.to_s.upcase.to_sym
         return person(key)[:art].to_s.upcase.to_sym if person(key)[:art]
         return key if key != :PLAYER
         look = ($player.character_ID rescue 1) if defined?($player) && $player
-        return (look == 2) ? :PLAYER_B : :PLAYER_A
+        return [:PLAYER_A, :PLAYER_B, :PLAYER_C, :PLAYER_D, :PLAYER_E, :PLAYER_F][(look || 1).to_i - 1] || :PLAYER_A
       end
 
       # Graphics/Portraits/ID_expression.png, else ID.png, else nil (no art yet).

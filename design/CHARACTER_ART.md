@@ -165,7 +165,8 @@ User direction (2026-11-16): stock poses may be reused, but **each character is 
 outfit, props. The stock body is only a pose skeleton. The test: next to its stock source, nobody recognises the source character,
 only the pose. Rules: a strong two-colour identity, one exaggerated feature that reads at 1×, a readable silhouette, and no two
 characters sharing a silhouette or colour pair.
-(Exception: PLAYER_A and PLAYER_B are two looks of the same person and never appear together, so they share the PC pair.)
+(Exception: PLAYER_A to PLAYER_F are six looks of the same person, picked at the porthole in the prologue, and never appear
+together. A map event or cutscene sheet named `PLAYER_A` means "the protagonist" and is drawn in the look the player picked.)
 
 | Character | Colour pair (dominant + accent) | Iconic shape (reads at 1×) | Silhouette | Outfit (faction / personality) | Memorable at a glance |
 |---|---|---|---|---|---|

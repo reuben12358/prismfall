@@ -814,6 +814,13 @@ each beat plays. Gemini's own ids are not registered or aliased: each spanned tw
   exits to 768 / 773 / 784.
 
 ### `2026-12-02_playable-protagonists-c-to-f`, round 2 (3bc44fd8): the battle / VS / portrait suite — **art complete; still not wired**
+- **Update 2026-12-06: WIRED, on Reuben's word ("i suggested 6 protags").** Core 026: `PLAYER_LOOKS` 1-6, player
+  metadata slots 3-6 added when the data loads (the base game has 1 and 2), and the prologue's two text lines are the
+  reflection picker `Prismfall.choose_look` (Left / Right through the six, "That's me.", "Is this you?"). PBS:
+  `[PLAYER_C]` Male, `[PLAYER_D]` Female, `[PLAYER_E]` Unknown, `[PLAYER_F]` Female. Portraits, voice, acting poses,
+  cutscene sheets and the versus bust read the picked look (themes: C teal, D red, E violet, F gold: say if you want
+  others). A map event drawn as `PLAYER_A` is "the protagonist" and wears the picked look (772's Earlier You).
+  Checked in the engine (`tools/harness/visual/looks/012_LookPicker.rb`): every sheet present for all six.
 - Now on disk for C-F, the same shapes as A / B: battle fronts 2560x160 (16 frames), backs 800x160, VS busts 256x136,
   12 portraits each at 96x96, `pose_PLAYER_{C..F}` 128x48, plus the 24 movement sheets and 4 walk aliases.
   `check_art_wiring.py`: 0 errors, 4 gaps (no VS THEMES colour for C-F), 42 unwired files (all C-F).

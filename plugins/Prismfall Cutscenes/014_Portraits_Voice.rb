@@ -33,7 +33,8 @@ module Prismfall
       # Speakers whose blip is another character's file (ids as in Portrait::CAST, values = the name in the file).
       # nil = no voice. Anyone not listed uses their own name: :JUNO -> "Voice - Juno".
       ALIASES = {
-        :PLAYER_A => "Player", :PLAYER_B => "Player",
+        :PLAYER_A => "Player", :PLAYER_B => "Player", :PLAYER_C => "Player", :PLAYER_D => "Player",
+        :PLAYER_E => "Player", :PLAYER_F => "Player",
         :ROWAN    => "Mourner"       # the Mourner unmasked keeps the Mourner's voice (cue sheet #11)
       }
 
