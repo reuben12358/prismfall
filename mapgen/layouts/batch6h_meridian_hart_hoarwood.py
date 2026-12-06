@@ -863,7 +863,7 @@ def build_700():
 
     # --- 6. Events: Live Warps, Secret Hart's Eye Trapdoor (S839), Juno Rehearsal #1 & ALL 4 PBS Trainers! ---
     E = []
-    P6A._warp_strip(E, 'East Royal Gate to Verdance', [(139, y) for y in range(32, 37)], 280, 37, 74, 'up', se='Door exit')
+    P6A._warp_strip(E, 'East Royal Gate to Verdance', [(139, y) for y in range(32, 37)], 280, 2, 46, 'right', se='Door exit')
     P6A._warp_strip(E, 'West Downs Exit to The Hoarwood', [(0, y) for y in range(32, 37)], 701, 77, 114, 'left', se='Door exit')
     P6A._warp_strip(E, 'SW Bridleway to The Royal Chase', [(x, 69) for x in range(14, 19)], 682, 42, 3, 'down', se='Door exit')
     P6A._warp_strip(E, 'SE Silk-Track to Gossamer Heartwood', [(x, 69) for x in range(116, 121)], 703, 38, 3, 'down', se='Door exit')

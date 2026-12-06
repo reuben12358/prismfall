@@ -246,9 +246,12 @@ def build_652():
         (61, 13), (69, 13), (61, 8), (69, 8),
     ):
         P6A._stamp_into(m, W, H, 'fw_brazier', bx, by, solid=True, top_rows=1)
-    # Towering Eternal Oath-Beacons (`pf_beacon` 2x3) + Ashkaar Crimson Standards (`wr_ban_ash`)!
-    for px, py in ((10, 41), (48, 41), (59, 24), (20, 10)):
+    # Towering Eternal Oath-Beacons (`pf_beacon` 2x3 — "as tall as a door"!) + Ashkaar Crimson Standards (`wr_ban_ash`)!
+    # REFINE_QUEUE L584: Twin door-tall oath-gate braziers flanking the archway at (36,26) & (43,26)
+    # + Stone Plinth with Bronze Hand (`lm_cradle_plate` 1x2 at (40,27), solid base (40,28)) between the two guards (39,28) & (41,28)!
+    for px, py in ((10, 41), (48, 41), (59, 24), (20, 10), (36, 26), (43, 26)):
         P6A._stamp_into(m, W, H, 'pf_beacon', px, py, solid=True, top_rows=2)
+    P6A._stamp_into(m, W, H, 'lm_cradle_plate', 40, 27, solid=True, top_rows=1)
     for bx, by in ((33, 23), (46, 23), (61, 4), (69, 4), (4, 42), (4, 49)):
         P6A._stamp_into(m, W, H, 'wr_ban_ash', bx, by, solid=True, top_rows=2)
     # Secret NW Cold Oath-Pyre Shrine Plinth (`pf_shrine` at (12, 7)!) + Road Stone VII (`pf_roadstone`) + Signs!
@@ -443,7 +446,10 @@ def build_652():
     P6A._verify_map_strict(
         Lr, TID_FORGE, E, start=(2, 46), label='652 The Pyre Road',
         check_rubric=True, outdoor=True,
-        must_be_clear=[(0, 46), (2, 46), (65, 6), (65, 0), (39, 29), (13, 10)],
+        must_be_clear=(
+            [(0, 46), (2, 46), (65, 6), (65, 0), (39, 29), (40, 29), (37, 31), (13, 10)]
+            + [(x, 37) for x in list(range(18, 23)) + list(range(54, 59)) + list(range(77, 80))]
+        ),
     )
 
     spec = {

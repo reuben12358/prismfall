@@ -1092,6 +1092,12 @@ def build_621():
         ('hb_barrels', 63, 29), ('hb_crates4', 10, 25),
         ('wr_bones0', 8, 44), ('wr_bones1', 25, 44),
         ('cr_teal_t', 28, 33), ('cr_teal_t', 41, 35),  # Leached mineral crystal spires by water!
+        # REFINE_QUEUE L582: Bone-char filter cart & barrels at the last narrows (row 54, x 54-60) for Escort officers!
+        ('wr_bonecart', 61, 50),         # East shoulder bone-char filter cart (2x2: 61..62, 50..51) behind Officer 2 (62,53)!
+        ('hb_barrels', 63, 50),          # Filter brine barrels beside cart (63, 50..51)
+        ('wr_sacks', 61, 52),            # Packed bone-char sacks
+        ('cv_cart_salt', 51, 50),        # West shoulder bone-char hopper cart behind Officer 1 (52,52)!
+        ('wr_sacks', 52, 50),
     ):
         P6A._stamp_into(m, W, H, nm, px, py, solid=True, top_rows=1 if STAMPS[nm]['h'] >= 2 else None)
 
@@ -1121,6 +1127,7 @@ def build_621():
     open_mask = (~road_mask) & (~m.cliff) & (~m.taken) & (m.ht >= 1) & (m.L[1] == 0)
     open_mask[18:31, 46:72] = False  # keep filter terrace & rail yard crisp!
     open_mask[4:12, 60:73] = False   # keep clean spring alcove clear!
+    open_mask[49:54, 49:65] = False  # keep last narrows Escort filter-cart vignette clean!
     _scatter_canopy_accents(m, W, H, rng, open_mask,
                             ('nt_olive', 'nt_pine_red', 'nt_pine_a', 'nt_teal_a', 'ck_boulder', 'nt_bush0', 'nt_bush1'),
                             count=140)
@@ -1237,7 +1244,8 @@ def build_621():
     P6A._verify_map_strict(
         Lr, TID_LUMEN, E, start=(2, 50), label='621 The Leach Canyons',
         check_rubric=True, outdoor=True,
-        must_be_clear=[(0, 50), (2, 50), (40, 0), (40, 2), (58, 53), (58, 55), (62, 8)],
+        must_be_clear=[(0, 50), (2, 50), (40, 0), (40, 2), (58, 53), (58, 55), (62, 8),
+                       (52, 52), (62, 53), (56, 54), (57, 54), (58, 54), (59, 54), (60, 54)],
     )
 
     spec = {
