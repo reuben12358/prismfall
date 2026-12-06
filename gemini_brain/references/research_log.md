@@ -1,0 +1,66 @@
+# Prismfall Research Log & External Reference Index
+
+> **MANDATORY RESEARCH CAPTURE RULE (Reuben, 2026-12-05):**
+> Whenever Reuben asks us to research ANY topic (game design, fangame benchmarks, pixel art techniques, engine mechanics, music/audio sources, sprite references, licensing, etc.):
+> 1. Distill the actionable findings, benchmarks, URLs, and gotchas into this file (or the relevant domain reference in `prismfall_brain/references/`).
+> 2. Re-save the `prismfall-brain` skill (`save_skill(overwrite=True, skill_dir=...)`).
+> 3. Sync the updated `prismfall_brain/` folder to `gemini_brain/` in the repo on the next push so Claude and future sessions share it immediately.
+
+---
+
+## 1. CC0 1.0 / Public Domain BGS v5 Field-Audio Source Provenance (For `docs/CREDITS.md`)
+*Extracted from `cc0_bgs_v5_upgrade/BEFORE_VS_AFTER_REPORT.md` (2026-11-24). All 9 loops are `20.000 s` (`882,000` samples @ `44.1 kHz` Stereo Ogg Vorbis `-q:a 6`, `-19.5 LUFS`, `TP <= -2.0 dBTP`, equal-power 4.0s crossfade, `LOOPSTART=0` / `LOOPLENGTH=882000`). 100% CC0 1.0 Universal / Public Domain.*
+
+| BGS File | Verified CC0 1.0 / Public Domain Sources |
+| :--- | :--- |
+| `Rain.ogg` | Wikimedia Commons `File:Rain (1).ogg` (PD), `File:Rain against the window.ogg` (PD), `File:Rain and thunder (1).ogg` (PD); OpenGameArt `Rain in the Gutter Loop` (CC0 1.0). *(Initial veranda track dropped after ear-audit caught a 1s voice artifact.)* |
+| `Machinery - Zenith.ogg` | OpenGameArt `Generator (loop)` (CC0 1.0), `Underwater or Space Engine Rumble` (CC0 1.0); Wikimedia Commons `File:Steam engine.ogg` (PD, pitched 0.62×). |
+| `Saltmere Harbor.ogg` | Wikimedia Commons `File:Ocean Waves on a Tropical Beach.ogg` (CC0 1.0), `File:XC707075 - European Herring Gull - Larus argentatus.mp3` (CC0 1.0). |
+| `Gossamer Deepwood.ogg` | Wikimedia Commons `File:Gentle breeze and birds singing.ogg` (PD); OpenGameArt `wind1.wav` (CC0 1.0). |
+| `Drip - Nadir.ogg` | OpenGameArt `Dripping water loop / atmosbasement.flac` (CC0 1.0), `Loopable Dungeon Ambience` (CC0 1.0). *(Seam fixed 2026-11-26 to 0.1 dB.)* |
+| `Wind - Isenmar.ogg` | OpenGameArt `wind1.wav` & `wind2.wav` (CC0 1.0, dual stereo-paired). |
+| `Lava - Ashkaar.ogg` | OpenGameArt `Fireplace Sound loop / fire.wav` (CC0 1.0), `Underwater or Space Engine Rumble` (CC0 1.0) + original CC0 physical Minnaert magma-bubble acoustics layer. |
+| `War - Distant Battle.ogg` | OpenGameArt `Muffled Distant Explosion / NenadSimic` (CC0 1.0), `Battle at Sea / cannon_fire_1 & cannon_hit_1` (CC0 1.0), `wind1.wav` (CC0 1.0); Wikimedia Commons `File:Rain and thunder (1).ogg` (PD). |
+| `Glassfall Bleed.ogg` | Original Prismfall CC0 singing-glass harmonics + OpenGameArt `Loopable Dungeon Ambience` (CC0 1.0). |
+
+---
+
+## 2. Fangame & Official Game Benchmarks Distilled
+
+### A. BigJRA Walkthrough Density Benchmark (Reborn / Rejuvenation / Desolation)
+*Source: BigJRA walkthrough corpus (now codified in repo `design/DENSITY_STANDARD.md`).*
+- **Key finding:** Top fangames sustain **25–34 route/gym/dungeon trainers**, **`>= 3` EventMons / static encounters**, recurring **hangouts**, and **collectible chains** per chapter (Glassfall Slivers / 6-step Trading Chain / Mystery Egg / badge-tier encounter tables).
+- **Applied to Prismfall:** `900/900` non-legendary species + `54/54` regional forms placed across generic trainers (`tools/trainer_gen/coverage.py`); Wave 1 density systems queued.
+
+### B. Fangame Map Scale & Verticality Study (Rejuvenation V14 / B2W2 / Unbound)
+*Full report in `M/FANGAME_MAP_SCALE_AND_VERTICALITY_STUDY.md`; rules codified in skill `prismfall-map-v2`.*
+- **Key findings:** Flatness stems from zero cast shadows (`depthkit.py`), `<1`-screen `15×11` PCs (upgraded to `25×18` / `21×16` via `pckit.py`), collapsed building heights (fixed via `1:2:3` staggered skylines up to 22 tiles), ruler-straight 2-row cliffs (upgraded to 4–6 row sculpted cliffs + value-separated lower tiers), starry wallpaper voids (upgraded via `Graphics/Panoramas/`), and giant rectangular interiors (fixed by sculpting the black void).
+
+### C. Game Freak B2W2 Trainer Movement Economy Forensic Study
+*Full report in `M/previews/TRAINER_MOVEMENT_ECONOMY_TRIAGE.md`.*
+- **Key findings:** Official B2W2 animations (Lance, Steven, Cheren) use **1–2 postures max**, **40–81% pixel-locked lower body**, **0–2px head/foot drift**, and a **Hold → Move → Settle → Hold** cadence where only cloth/cape/hair ripples after the gesture lands.
+
+### D. Pokémon Anime Cutscene Pacing Study (XYZ / Horizons / Masters EX)
+*Full bible in `M/ANIME_CUTSCENE_PACING_BIBLE.md` (adapted to in-engine `017_AdvancedAnimations.rb` after `.ogv` retirement).*
+- **Key findings:** Disaster/scale payoffs need `2.0–3.2s` to register; use `240ms` digital-zero silence vacuums (`RMS == 0.0`) before impact; deploy Pokémon in cutscenes using the **6-Beat Grammar** (Spatial Threat → Trainer Command → Release Beam/Stance → Move Charge → Clash → Aftermath).
+
+### E. Desolation Dialogue Portrait Forensic Study
+*Codified in skill `prismfall-portrait-standard`.*
+- **Key findings:** Untouched `SHIV`/`NOVA`/`GARRET` portraits (`96×96`, `48×48` native) fill **79–100%** of the canvas in extreme close-up 3/4 view with hair cropped at the top edge, coloured dark line art, 22–32 colours, and crisp `>= 2px` native irises with sclera on both sides.
+
+---
+
+## 3. External Asset & Art Reference URLs
+- **Rejuvenation Official Character / CG CDN References (Squarespace):**
+  - Melia (Ch1 Redux / Terajuma / GDC / Kugearen / CG Blacksteeple / CG Picnic V14): `https://images.squarespace-cdn.com/content/v1/6a02f3921797c678bb5367d6/5b71c75e-0adf-4faf-a9e7-d7381a1ded3c/CG_Melia_picnic_v14.png`
+  - Alexandra official portraits:
+    - `https://images.squarespace-cdn.com/content/v1/6a02f3921797c678bb5367d6/5fa156d1-95d0-49dd-937a-49f37139a822/Alexandra.png`
+    - `https://images.squarespace-cdn.com/content/v1/6a02f3921797c678bb5367d6/711f54c6-d086-4f77-b649-4844ef85f372/Alexandra.png`
+    - `https://images.squarespace-cdn.com/content/v1/6a02f3921797c678bb5367d6/ef9f0db0-522d-4c08-bd8f-0dc1a844d844/Alexandra.png`
+- **Note on Rejuvenation Wiki:** Main wiki is gated by anti-bot challenge — never try to bypass; use official CDN/mirrors or in-repo assets.
+- **Game-Dev Agent Skills Reference:** `awesome-gamedev-agent-skills` (adapted into `prismfall-map-v2` §3: sightline guidance, pacing loops, ordered reachability, `3×3` tileable wrap QA, `--require-alpha` checks).
+
+---
+
+## 4. Future Research Entries (Append Chronologically Below)
+*(Add dated `### YYYY-MM-DD — <Topic>` subsections here whenever Reuben asks for new research!)*
