@@ -50,7 +50,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 595\n  $game_temp.player_new_x = 108\n  $game_temp.player_new_y = 36\n  $game_temp.player_new_direction\
           \ = 4\n  $scene.transfer_player\nend"}
-      else: [(The hazel-coppice gate west to Coppice Ride is latched while the woodwards clear felled brush. Not built yet.)]
+      else: ['Gate Notice: West Coppice Ride — woodwards clearing felled hazel.']
 - type: event
   name: To Coppice Ride
   at: [0, 40]
@@ -61,7 +61,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 595\n  $game_temp.player_new_x = 108\n  $game_temp.player_new_y = 36\n  $game_temp.player_new_direction\
           \ = 4\n  $scene.transfer_player\nend"}
-      else: [(The hazel-coppice gate west to Coppice Ride is latched while the woodwards clear felled brush. Not built yet.)]
+      else: ['Gate Notice: West Coppice Ride — woodwards clearing felled hazel.']
 - type: event
   name: To Coppice Ride
   at: [0, 41]
@@ -72,7 +72,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 595\n  $game_temp.player_new_x = 108\n  $game_temp.player_new_y = 36\n  $game_temp.player_new_direction\
           \ = 4\n  $scene.transfer_player\nend"}
-      else: [(The hazel-coppice gate west to Coppice Ride is latched while the woodwards clear felled brush. Not built yet.)]
+      else: ['Gate Notice: West Coppice Ride — woodwards clearing felled hazel.']
 - type: event
   name: To Coppice Ride
   at: [0, 42]
@@ -83,7 +83,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 595\n  $game_temp.player_new_x = 108\n  $game_temp.player_new_y = 36\n  $game_temp.player_new_direction\
           \ = 4\n  $scene.transfer_player\nend"}
-      else: [(The hazel-coppice gate west to Coppice Ride is latched while the woodwards clear felled brush. Not built yet.)]
+      else: ['Gate Notice: West Coppice Ride — woodwards clearing felled hazel.']
 - type: event
   name: To Coppice Ride
   at: [0, 43]
@@ -94,7 +94,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 595\n  $game_temp.player_new_x = 108\n  $game_temp.player_new_y = 36\n  $game_temp.player_new_direction\
           \ = 4\n  $scene.transfer_player\nend"}
-      else: [(The hazel-coppice gate west to Coppice Ride is latched while the woodwards clear felled brush. Not built yet.)]
+      else: ['Gate Notice: West Coppice Ride — woodwards clearing felled hazel.']
 - type: event
   name: To Prism Falls
   at: [0, 21]
@@ -105,7 +105,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 681\n  $game_temp.player_new_x = 128\n  $game_temp.player_new_y = 40\n  $game_temp.player_new_direction\
           \ = 4\n  $scene.transfer_player\nend"}
-      else: [(The Queen's road west toward Prism Falls & Verdance is closed without a Royal Forester's pass.)]
+      else: ['Royal Forester Notice: Queen''s Road west to Prism Falls requires a pass.']
 - type: event
   name: To Prism Falls
   at: [0, 22]
@@ -116,7 +116,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 681\n  $game_temp.player_new_x = 128\n  $game_temp.player_new_y = 40\n  $game_temp.player_new_direction\
           \ = 4\n  $scene.transfer_player\nend"}
-      else: [(The Queen's road west toward Prism Falls & Verdance is closed without a Royal Forester's pass.)]
+      else: ['Royal Forester Notice: Queen''s Road west to Prism Falls requires a pass.']
 - type: event
   name: To Prism Falls
   at: [0, 23]
@@ -127,7 +127,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 681\n  $game_temp.player_new_x = 128\n  $game_temp.player_new_y = 40\n  $game_temp.player_new_direction\
           \ = 4\n  $scene.transfer_player\nend"}
-      else: [(The Queen's road west toward Prism Falls & Verdance is closed without a Royal Forester's pass.)]
+      else: ['Royal Forester Notice: Queen''s Road west to Prism Falls requires a pass.']
 - type: event
   name: To Prism Falls
   at: [0, 24]
@@ -138,7 +138,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 681\n  $game_temp.player_new_x = 128\n  $game_temp.player_new_y = 40\n  $game_temp.player_new_direction\
           \ = 4\n  $scene.transfer_player\nend"}
-      else: [(The Queen's road west toward Prism Falls & Verdance is closed without a Royal Forester's pass.)]
+      else: ['Royal Forester Notice: Queen''s Road west to Prism Falls requires a pass.']
 - type: event
   name: To Kingsmead
   at: [42, 1]
@@ -149,7 +149,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 756\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y = 86\n  $game_temp.player_new_direction\
           \ = 8\n  $scene.transfer_player\nend"}
-      else: [(Kingsmead's Accord paddock gate is chained shut. Nobody passes the reeve without a Sovereign's seal.)]
+      else: ['Reeve''s Notice: Kingsmead Accord paddocks sealed without a Sovereign''s pass.']
 - type: event
   name: To Kingsmead
   at: [43, 1]
@@ -160,7 +160,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 756\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y = 86\n  $game_temp.player_new_direction\
           \ = 8\n  $scene.transfer_player\nend"}
-      else: [(Kingsmead's Accord paddock gate is chained shut. Nobody passes the reeve without a Sovereign's seal.)]
+      else: ['Reeve''s Notice: Kingsmead Accord paddocks sealed without a Sovereign''s pass.']
 - type: event
   name: To Kingsmead
   at: [44, 1]
@@ -171,7 +171,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 756\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y = 86\n  $game_temp.player_new_direction\
           \ = 8\n  $scene.transfer_player\nend"}
-      else: [(Kingsmead's Accord paddock gate is chained shut. Nobody passes the reeve without a Sovereign's seal.)]
+      else: ['Reeve''s Notice: Kingsmead Accord paddocks sealed without a Sovereign''s pass.']
 - type: event
   name: To Kingsmead
   at: [45, 1]
@@ -182,7 +182,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 756\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y = 86\n  $game_temp.player_new_direction\
           \ = 8\n  $scene.transfer_player\nend"}
-      else: [(Kingsmead's Accord paddock gate is chained shut. Nobody passes the reeve without a Sovereign's seal.)]
+      else: ['Reeve''s Notice: Kingsmead Accord paddocks sealed without a Sovereign''s pass.']
 - type: event
   name: To The Long Drop
   at: [121, 71]
@@ -193,7 +193,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 672\n  $game_temp.player_new_x = 32\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
-      else: [(The great iron lift-cage down into Nadir is chained fast for Gala week.)]
+      else: ['Lift Notice: Iron lift-cage to Nadir chained fast for Gala week.']
 - type: event
   name: To The Long Drop
   at: [122, 71]
@@ -204,7 +204,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 672\n  $game_temp.player_new_x = 32\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
-      else: [(The great iron lift-cage down into Nadir is chained fast for Gala week.)]
+      else: ['Lift Notice: Iron lift-cage to Nadir chained fast for Gala week.']
 - type: event
   name: To The Long Drop
   at: [123, 71]
@@ -215,7 +215,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 672\n  $game_temp.player_new_x = 32\n  $game_temp.player_new_y = 4\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
-      else: [(The great iron lift-cage down into Nadir is chained fast for Gala week.)]
+      else: ['Lift Notice: Iron lift-cage to Nadir chained fast for Gala week.']
 - type: event
   name: To Candle Down
   at: [149, 21]
@@ -226,7 +226,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 602\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 55\n  $game_temp.player_new_direction\
           \ = 6\n  $scene.transfer_player\nend"}
-      else: ['(The Crown Road east toward Candle Down is torn up for mending. ''Back in a month,'' the sign says.)']
+      else: ['Road Sign: Crown Road east to Candle Down — under repair, back in a month.']
 - type: event
   name: To Candle Down
   at: [149, 22]
@@ -237,7 +237,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 602\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 55\n  $game_temp.player_new_direction\
           \ = 6\n  $scene.transfer_player\nend"}
-      else: ['(The Crown Road east toward Candle Down is torn up for mending. ''Back in a month,'' the sign says.)']
+      else: ['Road Sign: Crown Road east to Candle Down — under repair, back in a month.']
 - type: event
   name: To Candle Down
   at: [149, 23]
@@ -248,7 +248,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 602\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 55\n  $game_temp.player_new_direction\
           \ = 6\n  $scene.transfer_player\nend"}
-      else: ['(The Crown Road east toward Candle Down is torn up for mending. ''Back in a month,'' the sign says.)']
+      else: ['Road Sign: Crown Road east to Candle Down — under repair, back in a month.']
 - type: event
   name: To Candle Down
   at: [149, 24]
@@ -259,7 +259,7 @@ events:
       then:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 602\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 55\n  $game_temp.player_new_direction\
           \ = 6\n  $scene.transfer_player\nend"}
-      else: ['(The Crown Road east toward Candle Down is torn up for mending. ''Back in a month,'' the sign says.)']
+      else: ['Road Sign: Crown Road east to Candle Down — under repair, back in a month.']
 - type: event
   name: Royal Forester
   at: [7, 22]

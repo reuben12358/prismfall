@@ -231,11 +231,20 @@ def _thrall_ev(name, at, sprite, direction, asleep_line, awake_line):
     }
 
 
-def _switch_gate_tile(name, at, sprite, open_switches, locked_text):
+def _switch_gate_tile(name, at, sprite, open_switches, locked_text=None, flash_rgb=(235, 150, 220)):
     """Solid switchable barrier tile using canonical `'sprite'` key (proves `GATE ok` when shut!)."""
+    r, g, b = flash_rgb
+    fx_rb = (
+        'pbSEPlay("Player bump", 80, 82) rescue nil\n'
+        f'$game_screen.start_flash(Color.new({r}, {g}, {b}, 115), 10) if $game_screen\n'
+        '$game_screen.start_shake(2, 4, 7) if $game_screen'
+    )
+    cmds = [{'script': fx_rb}]
+    if locked_text:
+        cmds.append(locked_text)
     pages = [
         {'graphic': {'sprite': sprite, 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
-         'commands': [locked_text]},
+         'commands': cmds},
     ]
     for sw in open_switches:
         pages.append({'cond': {'switch': sw}, 'trigger': 'action', 'through': True, 'commands': []})
@@ -932,15 +941,16 @@ def build_844():
 
     # CH18 KEY EVENT (`V139 == 0 -> 1`): MOTHER GUTTER (THE FIRST THRALL)!
     gutter_p1_rb = (
-        'pbMessage(_INTL("(A cavern of pink crystal, lit from inside, warm, smelling of peaches. Among the vine rows in her waxed coat, ledger tucked under one arm, Mother Gutter waters a growth with tender care.)"))\n'
+        '$game_screen.start_flash(Color.new(255, 175, 210, 95), 16) if $game_screen\n'
         'pbMessage(_INTL("\\\\pf[GUTTER,happy]Mother Gutter: Oh, it\'s you, topsider. Isn\'t it lovely down here. I come down every night. Have done for —"))\n'
         'pbMessage(_INTL("\\\\pf[GUTTER,neutral]Mother Gutter: — for a long time. Longer than the Barons. Longer than the Sump. I was the first, you know. The first one it asked."))\n'
         'pbMessage(_INTL("\\\\pf[GUTTER,happy]Mother Gutter: It only wanted company. We all only wanted company."))\n'
-        'pbMessage(_INTL("(Deeper down in the crystal sanctum below, something inside a peach-coloured shell turns round. It\'s smiling too.)"))\n'
+        'Pokemon.play_cry(:PECHARUNT, 65, 92) rescue nil\n'
+        '$game_screen.start_flash(Color.new(210, 120, 225, 125), 18) if $game_screen\n'
+        '$game_screen.start_shake(2, 4, 10) if $game_screen\n'
         f'$game_variables[{V_CH18_STEP}] = 1 if $game_variables[{V_CH18_STEP}].to_i < 1'
     )
     gutter_p2_rb = (
-        'pbMessage(_INTL("(Mother Gutter sits quietly on the dark crystal floor with her ledger open across her lap. In your lamp-light, she looks three hundred years old.)"))\n'
         'pbMessage(_INTL("\\\\pf[GUTTER,sad]Mother Gutter: ...Three hundred and eleven years. It says so here. I wrote it down every night. I never read it back."))\n'
         'pbMessage(_INTL("\\\\pf[GUTTER,neutral]Mother Gutter: Help me up, topsider. I\'ve got a Market to run. For however long that is now."))'
     )
@@ -972,7 +982,7 @@ def build_844():
             {'cond': {'switch': S_CH18_PECHARUNT_DONE}, 'graphic': {'sprite': 'CORVIN', 'dir': 'right'},
              'trigger': 'action', 'move': 'fixed',
              'commands': [{'if': f'$game_switches[{S_CORVIN_FREED}]', 'then': [{'script': corvin_rounds_rb}],
-                           'else': ['(A Moon Market runner tends the waking thralls with water-skins and Wenlow\'s old field-notes.)']}]},
+                           'else': ['Moon Market Runner: Corvin left Wenlow\'s old notes with us — water first, then slow stairs up to the Market.']}]},
         ],
     })
 
@@ -983,20 +993,27 @@ def build_844():
             {'trigger': 'action', 'through': True, 'commands': []},
             {'cond': {'switch': S_OGERPON_TRUSTED}, 'graphic': {'sprite': 'Followers/OGERPON', 'dir': 'up'},
              'trigger': 'action', 'move': 'fixed',
-             'commands': [{'if': f'$game_switches[{S_CH18_PECHARUNT_DONE}]',
-                           'then': [
-                               '(Ogerpon stands quietly at the Lightless Deep\'s mouth, staring north toward the ancient crystal mural for a long time.)',
-                               '(Then the little masked Pokémon turns south toward the Gloamwood, glances back to see if you\'re coming, and trots happily at your heel.)',
-                           ],
-                           'else': ['(Ogerpon grips its ivy-cudgel tightly, glaring down into the sweet-smelling pink crystal depths.)']}]},
+             'commands': [{'script': (
+                 'ev = $game_map.events[@event_id]\n'
+                 f'if $game_switches[{S_CH18_PECHARUNT_DONE}]\n'
+                 '  pbMoveRoute(ev, [PBMoveRoute::TURN_UP, PBMoveRoute::WAIT, 14, PBMoveRoute::TURN_DOWN, PBMoveRoute::JUMP, 0, 0], true) if ev\n'
+                 '  Pokemon.play_cry(:OGERPON, 85, 108) rescue nil\n'
+                 '  pbSEPlay("Exclaim", 70, 122) rescue nil\n'
+                 'else\n'
+                 '  pbMoveRoute(ev, [PBMoveRoute::TURN_UP, PBMoveRoute::JUMP, 0, 0], true) if ev\n'
+                 '  Pokemon.play_cry(:OGERPON, 85, 96) rescue nil\n'
+                 '  $game_screen.start_shake(2, 4, 6) if $game_screen\n'
+                 'end'
+             )}]},
         ],
     })
 
     # ANCIENT MURAL (`story/37_SCRIPT_CH18.md` L130, `S917`): The Loyal Three & the Gossamer Ogre!
     mural_rb = (
-        'pbMessage(_INTL("(Scratched into the dark crystal wall, centuries older than the Barons: a round peach-shell trailing chains, and three beasts on chains marching away from it toward a forest.)"))\n'
-        'pbMessage(_INTL("(Next beside it: the three beasts running back in terror, and at the forest edge behind them, a little masked figure brandishing a club.)"))\n'
-        'pbMessage(_INTL("(Every pageant in Velmora had it backwards for 250 years. The Loyal Three were Pecharunt\'s thralls — and the Gossamer Ogre drove them off.)"))\n'
+        'pbSEPlay("Anim/HealBell", 65, 84) rescue nil\n'
+        '$game_screen.start_flash(Color.new(210, 175, 240, 105), 14) if $game_screen\n'
+        'pbMessage(_INTL("Carved Mural Panel I: A peach-shell trailing chains; three beasts bound by those chains marching toward a dark forest."))\n'
+        'pbMessage(_INTL("Carved Mural Panel II: The three beasts fleeing back in terror before a small masked figure raising an ivy club."))\n'
         f'$game_switches[{S_MURAL_844}] = true'
     )
     E.append({
@@ -1007,20 +1024,22 @@ def build_844():
     # 2-STAGE BFS-PROVEN CRYSTAL-TENDRIL PUZZLE: Valves A & B + Solid Switchable Barriers A & B!
     valve_a_rb = (
         f'if $game_switches[{S_DEEP_TENDRIL_A_844}]\n'
-        '  pbMessage(_INTL("The west crystal valve hums clearly; the woven peach-tendrils across the eastern archway have pulled back."))\n'
+        '  pbSEPlay("Anim/HealBell", 55, 118) rescue nil\n'
         'else\n'
-        '  pbSEPlay("Switch", 90, 100) rescue nil\n'
-        '  pbMessage(_INTL("(You shatter the sweet sap-knot binding the West Crystal Valve! A cold chime rings through the cavern — the woven vine barrier to the East Nursery uncurls!)"))\n'
+        '  pbSEPlay("PF_Bell_Break", 85, 112) rescue nil\n'
+        '  $game_screen.start_flash(Color.new(240, 165, 225, 160), 16) if $game_screen\n'
+        '  $game_screen.start_shake(3, 5, 10) if $game_screen\n'
         f'  $game_switches[{S_DEEP_TENDRIL_A_844}] = true\n'
         '  $game_map.need_refresh = true\n'
         'end'
     )
     valve_b_rb = (
         f'if $game_switches[{S_DEEP_TENDRIL_B_844}]\n'
-        '  pbMessage(_INTL("The east crystal valve resonates cleanly; the crystalline seal guarding the north descent to B1F is open."))\n'
+        '  pbSEPlay("Anim/HealBell", 55, 128) rescue nil\n'
         'else\n'
-        '  pbSEPlay("Switch", 90, 100) rescue nil\n'
-        '  pbMessage(_INTL("(You sever the pink resonance-root at the East Crystal Valve! The glowing barrier sealing the North Mural Gallery and B1F Descent dissolves!)"))\n'
+        '  pbSEPlay("PF_Bell_Break", 90, 124) rescue nil\n'
+        '  $game_screen.start_flash(Color.new(255, 185, 235, 180), 18) if $game_screen\n'
+        '  $game_screen.start_shake(4, 5, 12) if $game_screen\n'
         f'  $game_switches[{S_DEEP_TENDRIL_B_844}] = true\n'
         '  $game_map.need_refresh = true\n'
         'end'
@@ -1038,14 +1057,14 @@ def build_844():
         E.append(_switch_gate_tile(
             f'Crystal Tendril Barrier A {by}', (26, by), 'pf_silk_wall',
             [S_DEEP_TENDRIL_A_844, S_PUZZLE_SKIP],
-            '(Thick sweet-scented peach-vines weave tightly across the eastern gallery. Follow the crystal resonance to the West Valve.)',
+            flash_rgb=(245, 155, 210),
         ))
     # Barrier B (`x=20..23, y=14`, solid `pf_g14_ghostwall`, opens on S916 or S301!)
     for bx in (20, 21, 22, 23):
         E.append(_switch_gate_tile(
             f'Crystal Resonance Seal B {bx}', (bx, 14), 'pf_g14_ghostwall',
             [S_DEEP_TENDRIL_B_844, S_PUZZLE_SKIP],
-            '(A humming sheet of pink crystal seals the descent to Lightless Deep B1F. Sever the East Nursery resonance-root to open it.)',
+            flash_rgb=(255, 175, 235),
         ))
 
     # 12 BEWITCHED MOON MARKET THRALLS (verified BOTH-dir sprites; ALL swap to freed/weeping after S150!)
@@ -1217,10 +1236,11 @@ def build_845():
     # SWEETROT CHAIN ANCHOR (`S919`) -> Unseals Inner Peach-Blossom Dais (`GATE ok`!)
     anchor_rb = (
         f'if $game_switches[{S_SANCTUM_SEAL_845}] || $game_switches[{S_CH18_PECHARUNT_DONE}]\n'
-        '  pbMessage(_INTL("The snapped purple chain-anchor lies inert on the dark stone."))\n'
+        '  pbSEPlay("Player bump", 65, 80) rescue nil\n'
         'else\n'
-        '  pbSEPlay("Switch", 90, 100) rescue nil\n'
-        '  pbMessage(_INTL("(You pry free the glowing Sweetrot Chain Anchor! With a hollow rattle, the woven vine seal across the central sanctum bridge collapses!)"))\n'
+        '  pbSEPlay("PF_Bell_Break", 90, 96) rescue nil\n'
+        '  $game_screen.start_flash(Color.new(210, 130, 235, 170), 16) if $game_screen\n'
+        '  $game_screen.start_shake(4, 6, 12) if $game_screen\n'
         f'  $game_switches[{S_SANCTUM_SEAL_845}] = true\n'
         '  $game_map.need_refresh = true\n'
         'end'
@@ -1233,13 +1253,16 @@ def build_845():
         E.append(_switch_gate_tile(
             f'Sanctum Peach-Chain Seal {bx}', (bx, 20), 'pf_silk_wall',
             [S_SANCTUM_SEAL_845, S_CH18_PECHARUNT_DONE, S_PUZZLE_SKIP],
-            '(Twisted purple chains and peach-vines bar the bridge onto the central dais. Break the Sweetrot Chain Anchor in the western gallery!)',
+            flash_rgb=(195, 110, 225),
         ))
 
     # CH18 KEY EVENT 1 BOSS: PECHARUNT (`Prismfall::Bosses.wild_battle(:PECHARUNT_DEEP)`, sets S150 & V139=2!)
     pecharunt_rb = (
-        'pbMessage(_INTL("(At the heart of the pink-crystal dais floats a smooth peach-coloured shell draped in toxic violet chains. It turns slowly toward you, smiling.)"))\n'
-        'pbMessage(_INTL("\\"Mochi... mochi...\\" The sweet perfume thickens until it is hard to breathe."))\n'
+        'ev = $game_map.events[@event_id]\n'
+        'pbMoveRoute(ev, [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::JUMP, 0, 0], true) if ev\n'
+        'Pokemon.play_cry(:PECHARUNT, 90, 100) rescue nil\n'
+        '$game_screen.start_flash(Color.new(235, 130, 225, 160), 16) if $game_screen\n'
+        'pbMessage(_INTL("Pecharunt: Mochi... mochi..."))\n'
         'res = if defined?(Prismfall::Bosses) && Prismfall::Bosses.respond_to?(:wild_battle)\n'
         '  Prismfall::Bosses.wild_battle(:PECHARUNT_DEEP)\n'
         'else\n'
@@ -1247,10 +1270,12 @@ def build_845():
         '  WildBattle.start(:PECHARUNT, 77)\n'
         'end\n'
         'if res == 1 || res == 4 || res == :freed || res == true\n'
-        '  pbSEPlay("Glass break", 90, 100) rescue nil\n'
+        '  pbSEPlay("PF_Bell_Break", 95, 92) rescue nil\n'
+        '  $game_screen.start_shake(5, 6, 18) if $game_screen\n'
+        '  $game_screen.start_flash(Color.new(255, 220, 255, 210), 18) if $game_screen\n'
+        '  pbMoveRoute(ev, [PBMoveRoute::JUMP, 0, 0, PBMoveRoute::OPACITY, 160, PBMoveRoute::WAIT, 6, PBMoveRoute::OPACITY, 60, PBMoveRoute::WAIT, 6, PBMoveRoute::OPACITY, 0], true) if ev\n'
         '  $game_screen.start_tone_change(Tone.new(-48, -48, -32, 30), 40) rescue nil\n'
-        '  pbMessage(_INTL("(The chains come apart. The peach-coloured shell tumbles into a crack in the crystal and is gone, down, somewhere even deeper. The pink light gutters out.)"))\n'
-        '  pbMessage(_INTL("(In the dark, the sound of watering-cans being put down. Then people crying, quietly, the way you cry when you wake up from a good dream into a bad week.)"))\n'
+        '  pbWait(0.7)\n'
         '  pbMessage(_INTL("\\\\pf[GUTTER,sad]Mother Gutter: ...Three hundred and eleven years. It says so here. I wrote it down every night. I never read it back."))\n'
         '  pbMessage(_INTL("\\\\pf[GUTTER,neutral]Mother Gutter: Help me up, topsider. I\'ve got a Market to run. For however long that is now."))\n'
         f'  $game_switches[{S_CH18_PECHARUNT_DONE}] = true\n'
@@ -1264,7 +1289,7 @@ def build_845():
             {'graphic': {'sprite': 'Followers/PECHARUNT', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
              'commands': [{'script': pecharunt_rb}]},
             {'cond': {'switch': S_CH18_PECHARUNT_DONE}, 'trigger': 'action', 'through': True,
-             'commands': ['(Only a faint crack in the cold crystal dais marks where the peach-coloured shell fell away.)']},
+             'commands': [{'script': 'pbSEPlay("Anim/HealBell", 45, 76) rescue nil\n$game_screen.start_flash(Color.new(175, 145, 215, 75), 10) if $game_screen'}]},
         ],
     })
 

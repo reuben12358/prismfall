@@ -82,7 +82,12 @@ events:
   - graphic: {sprite: pf_silk_wall, dir: down}
     trigger: action
     move: fixed
-    commands: [(A living wall of woven briar-thorns seals the Gloamwood road. Speak with Thornguard Captain Rowe just north of the barrier.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 80, 86) rescue nil
+
+        $game_screen.start_flash(Color.new(125, 185, 130, 105), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 7) if $game_screen'}
   - cond: {switch: 166}
     trigger: action
     through: true
@@ -98,7 +103,12 @@ events:
   - graphic: {sprite: pf_silk_wall, dir: down}
     trigger: action
     move: fixed
-    commands: [(A living wall of woven briar-thorns seals the Gloamwood road. Speak with Thornguard Captain Rowe just north of the barrier.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 80, 86) rescue nil
+
+        $game_screen.start_flash(Color.new(125, 185, 130, 105), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 7) if $game_screen'}
   - cond: {switch: 166}
     trigger: action
     through: true
@@ -114,7 +124,12 @@ events:
   - graphic: {sprite: pf_silk_wall, dir: down}
     trigger: action
     move: fixed
-    commands: [(A living wall of woven briar-thorns seals the Gloamwood road. Speak with Thornguard Captain Rowe just north of the barrier.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 80, 86) rescue nil
+
+        $game_screen.start_flash(Color.new(125, 185, 130, 105), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 7) if $game_screen'}
   - cond: {switch: 166}
     trigger: action
     through: true
@@ -130,7 +145,12 @@ events:
   - graphic: {sprite: pf_silk_wall, dir: down}
     trigger: action
     move: fixed
-    commands: [(A living wall of woven briar-thorns seals the Gloamwood road. Speak with Thornguard Captain Rowe just north of the barrier.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 80, 86) rescue nil
+
+        $game_screen.start_flash(Color.new(125, 185, 130, 105), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 7) if $game_screen'}
   - cond: {switch: 166}
     trigger: action
     through: true
@@ -146,7 +166,12 @@ events:
   - graphic: {sprite: pf_silk_wall, dir: down}
     trigger: action
     move: fixed
-    commands: [(A living wall of woven briar-thorns seals the Gloamwood road. Speak with Thornguard Captain Rowe just north of the barrier.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 80, 86) rescue nil
+
+        $game_screen.start_flash(Color.new(125, 185, 130, 105), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 7) if $game_screen'}
   - cond: {switch: 166}
     trigger: action
     through: true
@@ -162,7 +187,12 @@ events:
   - graphic: {sprite: pf_silk_wall, dir: down}
     trigger: action
     move: fixed
-    commands: [(A living wall of woven briar-thorns seals the Gloamwood road. Speak with Thornguard Captain Rowe just north of the barrier.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 80, 86) rescue nil
+
+        $game_screen.start_flash(Color.new(125, 185, 130, 105), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 7) if $game_screen'}
   - cond: {switch: 166}
     trigger: action
     through: true
@@ -179,17 +209,21 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "pbMessage(_INTL(\"Thornguard Captain Rowe: Halt. By royal order of His Highness Prince Caedmon, under the Forest Compact, the Gloamwood is closed\
-        \ to Festival traffic. Turn back.\"))\npbMessage(_INTL(\"(It's noon. It's dusk. The twilight from Gloaming has crept this far west.)\"))\npbMessage(_INTL(\"\
-        Captain Rowe: I said turn back. Don't make me prove it.\"))\nsetBattleRule(\"field\", :FAIRY_TALE)\nif TrainerBattle.start(:THORNGUARD, \"Captain Rowe\")\n\
-        \  pbMessage(_INTL(\"Captain Rowe: (whistling up a second squad) Fine. Then twelve of us.\"))\n  pbMessage(_INTL(\"(From the dusk behind the checkpoint, someone\
-        \ walks straight through the woven thorn barrier as if it weren't there: a tall woman in a gown of moth-wing grey, crowned with dusk-flowers.)\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[CELESTINE,neutral]Celestine: Captain. If you stop this child, the forest will remember your name, and it will say it wrong forever.\"))\n  pbMessage(_INTL(\"\
-        (Every Thornguard at the checkpoint knows Celestine cannot lie. They also know what that means. Captain Rowe lowers his writ and steps aside. The woven thorn\
-        \ barrier unweaves itself.)\"))\n  pbMessage(_INTL(\"\\\\pf[CELESTINE,happy]Celestine: We've met. You were very rude about my soup. You were right, it was\
-        \ terrible. Come along.\"))\n  pbMessage(_INTL(\"Celestine: Gloaming's waited forty years; it can wait for you to walk.\"))\n  pbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine:\
-        \ One rule. In Gloaming, always ask what it costs *before* you say yes. Always. Even me.\"))\n  $game_switches[166] = true\n  $game_variables[139] = 3 if\
-        \ $game_variables[139].to_i < 3\n  $game_map.need_refresh = true\nend"}
+    - {script: "$game_screen.start_tone_change(Tone.new(-24, -22, 16, 18), 18) if $game_screen\npbMessage(_INTL(\"Thornguard Captain Rowe: Halt. By royal order of\
+        \ His Highness Prince Caedmon, under the Forest Compact, the Gloamwood is closed to Festival traffic. Turn back.\"))\npbMessage(_INTL(\"Captain Rowe: I said\
+        \ turn back. Don't make me prove it.\"))\nsetBattleRule(\"field\", :FAIRY_TALE)\nif TrainerBattle.start(:THORNGUARD, \"Captain Rowe\")\n  pbSEPlay(\"Exclaim\"\
+        , 85, 115) rescue nil\n  pbMessage(_INTL(\"Captain Rowe: Fine. Then twelve of us.\"))\n  cel = $game_map.events.values.find { |e| e.name == \"Celestine at\
+        \ the Verge\" }\n  rowe = $game_map.events[@event_id]\n  if cel\n    $game_screen.start_flash(Color.new(190, 175, 230, 110), 14) if $game_screen\n    pbSEPlay(\"\
+        Anim/HealBell\", 65, 108) rescue nil\n    pbMoveRoute(cel, [PBMoveRoute::THROUGH_ON, PBMoveRoute::UP, PBMoveRoute::UP, PBMoveRoute::UP, PBMoveRoute::UP, PBMoveRoute::UP,\
+        \ PBMoveRoute::UP, PBMoveRoute::UP, PBMoveRoute::TURN_LEFT], true)\n  end\n  pbMoveRoute(rowe, [PBMoveRoute::TURN_RIGHT]) if rowe\n  pbMessage(_INTL(\"\\\\\
+        pf[CELESTINE,neutral]Celestine: Captain. If you stop this child, the forest will remember your name, and it will say it wrong forever.\"))\n  pbSEPlay(\"\
+        Player bump\", 70, 95) rescue nil\n  pbMoveRoute(rowe, [PBMoveRoute::TURN_LEFT, PBMoveRoute::LEFT, PBMoveRoute::TURN_RIGHT], true) if rowe\n  $game_switches[166]\
+        \ = true\n  pbSEPlay(\"Anim/HealBell\", 80, 92) rescue nil\n  $game_screen.start_flash(Color.new(180, 220, 195, 140), 16) if $game_screen\n  $game_map.need_refresh\
+        \ = true\n  pbWait(0.35)\n  pbMoveRoute(cel, [PBMoveRoute::TURN_UP]) if cel\n  pbMessage(_INTL(\"\\\\pf[CELESTINE,happy]Celestine: We've met. You were very\
+        \ rude about my soup. You were right, it was terrible. Come along.\"))\n  pbMessage(_INTL(\"Celestine: Gloaming's waited forty years; it can wait for you\
+        \ to walk.\"))\n  pbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine: One rule. In Gloaming, always ask what it costs *before* you say yes. Always. Even\
+        \ me.\"))\n  pbMoveRoute(cel, [PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::OPACITY, 0], true) if cel\n  $game_variables[139] = 3\
+        \ if $game_variables[139].to_i < 3\n  $game_map.need_refresh = true\nend"}
   - cond: {switch: 166}
     graphic: {sprite: trainer_THORNGUARD, dir: right}
     trigger: action

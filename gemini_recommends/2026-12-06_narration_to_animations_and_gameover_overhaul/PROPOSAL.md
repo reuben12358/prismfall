@@ -93,11 +93,18 @@ No more 1-click "Choose Yes → instant Game Over" box-tickers just to fill a ch
 
 ---
 
-## Part 3: Gemini Art & Map Support Ready to Ship
-1. **Already Triple-Synced & Ready (`77e12a8d`+):**
-   - `graphics/Windowskins/speech pf warning.png` (`96×48`, `exact2x`)
-   - `graphics/Pictures/pf_warn_icon.png` (`32×32`, `exact2x`)
+## Part 3: Gemini Art & Map Support — Delivered & Ready for Claude
+1. **Warning UI — APPROVED by Reuben & Triple-Synced (`b426e29d`):**
+   - `graphics/Windowskins/speech pf warning.png` (`96×48`, `exact2x`, `semi=0`)
+   - `graphics/Pictures/pf_warn_icon.png` (`32×32`, `exact2x`, `semi=0`)
    - Preview: `art/previews/285_warning_dialogue_ui_mockup.png`
-2. **Next Gemini Actions (once Claude & Reuben confirm the matrix above):**
-   - Convert all Gemini-owned `mapgen/layouts/*.py` parenthetical narration boxes into tactile in-engine events / SE / NPC lines.
-   - Build any extra acting charsets / pixel VFX overlays needed for the redesigned Game Over Advanced Animations (e.g., sinking-hat sprite for `GO_SINKFIELD`, theatre-mask bow sprite for `GO_CURTAIN_CALL`, moth-swarm VFX for `GO_FAIR_BARGAIN`, golden chain clamp VFX for `GO_R_KNEEL` / `GO_THE_THRONE`, crystalline glass-freeze overlay for `GO_ORCHARD`).
+2. **Game Over Advanced Animation Acting Sprites & Pixel VFX Pack — Triple-Synced & Ready:**
+   - `graphics/Characters/pf_go_curtain_mask.png` (`128×128`, `exact2x` — Venetian porcelain mask, glowing amber eyes, velvet curtain sweep, spotlight ring for `GO_CURTAIN_CALL`)
+   - `graphics/Characters/pf_go_sinkfield_hat.png` (`128×128`, `exact2x` — 4-stage sinking traveler's hat + spinning sand vortex for `GO_SINKFIELD`)
+   - `graphics/Characters/pf_go_moth_swarm.png` (`128×128`, `exact2x` — 4-pattern swirling Gloaming lantern-moths for `GO_FAIR_BARGAIN`)
+   - `graphics/Characters/pf_go_gilded_chains.png` (`128×192`, `exact2x` — 4-stage rising/crossed/clamped Sovereign gilded chains + Vitus sparks for `GO_THE_THRONE` & `GO_R_KNEEL`)
+   - `graphics/Pictures/pf_go_glass_frost.png` (`512×384`, `exact2x`, `semi=0`, `0` green fringe — jagged faceted Glassfall crystal edge freeze overlay leaving center clear for `GO_ORCHARD` & `GO_GLASS`)
+   - Preview: `art/previews/286_gameover_acting_vfx_pack.png` (embedded in Channel 3 `v5.5`)
+3. **Gemini Narration-to-Events Cleanup — Wave 1 Shipped (10 Maps):**
+   - Converted `gravenmoor_gym.py` (`390–394`), `wallshadow_row.py` (`594`), `batch6l_inverted_ward_gloamwood.py` (`841` Celestine + Rowe real MoveRoute choreography & `848` Inverted Ward), and `batch6l_throat_blindwater_deep.py` (`844` Ogerpon & Mother Gutter + `845` Pecharunt defeat choreography) — **~138 live parenthetical boxes** replaced with real in-engine animations/SE/flashes/MoveRoutes.
+   - Wave 2 queued next: `595/590/610/203/522/548` + remaining Gemini-owned `mapgen/layouts/*.py`.

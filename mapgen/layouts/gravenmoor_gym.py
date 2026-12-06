@@ -810,7 +810,9 @@ def build_390():
         '    $scene.transfer_player\n'
         '  end\n'
         'else\n'
-        '  pbMessage(_INTL("(The Grand Nave Arch is latched by a bronze bell-catch. Push the carved oak pew onto the glowing stone plate before the arch to chime it open.)"))\n'
+        '  pbSEPlay("Player bump", 85, 85) rescue nil\n'
+        '  $game_screen.start_shake(2, 4, 8) if $game_screen\n'
+        '  pbMessage(_INTL("Bronze Arch Plate: \'Weight the altar stone with oak to unbar the Grand Nave.\'"))\n'
         'end'
     )
     E.append({
@@ -828,15 +830,16 @@ def build_390():
     # Safe 1-Pew Narthex Teach: Pew_Teach at (11, 10) -> push 1 tile East onto Altar Plate (12, 10) -> S373!
     teach_pew_ruby = (
         f'if $game_switches[{S_TEACH_DONE}]\n'
-        '  pbMessage(_INTL("(The oak pew rests snugly over the stone plate, holding the Grand Nave Arch open.)"))\n'
+        '  pbSEPlay("Player bump", 70, 90) rescue nil\n'
         'else\n'
         '  if pfp_push(true)\n'
         '    ev = pfp_ev("Pew_Teach")\n'
         '    if ev && ev.x == 12 && ev.y == 10\n'
         f'      $game_switches[{S_TEACH_DONE}] = true\n'
         '      pbSEPlay("Anim/HealBell", 85, 105) rescue nil\n'
+        '      $game_screen.start_flash(Color.new(255, 228, 160, 140), 14) if $game_screen\n'
+        '      $game_screen.start_shake(2, 4, 10) if $game_screen\n'
         '      $game_map.need_refresh = true\n'
-        '      pbMessage(_INTL("(A clear bronze chime echoes through the narthex! The Grand Nave Arch unbars.)"))\n'
         '    end\n'
         '  end\n'
         'end'
@@ -920,12 +923,7 @@ def build_390():
     # East Cloister: Morwen's Memorial Chapel (Lectern Prayer + 4-Candle Verse Mastery Reward!)
     lectern_ruby = (
         'pbMessage(_INTL("MORWEN\'S LECTERN — Inscribed in a steady Warden\'s hand:"))\n'
-        'pbMessage(_INTL("\\"I. Keep him. (West candle)  II. Keep the other one. (North candle)  III. Keep the ferryman\'s lamp lit. (East candle)  IV. I will carry the name. — M. (South candle)\\""))\n'
-        f'if $game_switches[{S_CHAPEL_DONE}]\n'
-        '  pbMessage(_INTL("(Four warm flames stand steady around Morwen\'s chapel. Her sealed letter waits in Ysolde\'s keeping.)"))\n'
-        'else\n'
-        '  pbMessage(_INTL("(Light the four chapel candles in the order of Morwen\'s prayer: West, North, East, South.)"))\n'
-        'end'
+        'pbMessage(_INTL("\\"I. Keep him. (West)  II. Keep the other one. (North)  III. Keep the ferryman\'s lamp lit. (East)  IV. I will carry the name. — M. (South)\\""))'
     )
     E.append({'type': 'event', 'name': 'Morwens Prayer Lectern', 'at': [19, 15],
               'pages': [{'trigger': 'action', 'commands': [{'script': lectern_ruby}]}]})
@@ -939,18 +937,21 @@ def build_390():
     for idx, cname, cpos, cline in candle_defs:
         c_ruby = (
             f'if $game_switches[{S_CHAPEL_DONE}]\n'
-            f'  pbMessage(_INTL("({cline} — The candle burns with a quiet golden flame.)"))\n'
+            '  pbSEPlay("Anim/HealBell", 60, 118) rescue nil\n'
+            '  $game_screen.start_flash(Color.new(255, 224, 150, 70), 8) if $game_screen\n'
             'else\n'
             '  st = (defined?(pfm_get) ? pfm_get(:g14_chapel_seq).to_i : 0)\n'
             f'  if st == {idx}\n'
             '    pbSEPlay("Anim/HealBell", 75, 95 + st * 8) rescue nil\n'
+            '    $game_screen.start_flash(Color.new(255, 224, 150, 100), 10) if $game_screen\n'
             f'    pfm_set(:g14_chapel_seq, {idx + 1}) if defined?(pfm_set)\n'
             '    $game_self_switches[[390, @event_id, "A"]] = true\n'
             '    $game_map.need_refresh = true\n'
-            f'    pbMessage(_INTL("({cline})"))\n'
+            f'    pbMessage(_INTL("Carved on the candlestick: \\"{cline}\\""))\n'
             f'    if {idx} == 3\n'
             f'      $game_switches[{S_CHAPEL_DONE}] = true\n'
-            '      pbMessage(_INTL("(All four of Morwen\'s candles burn steady. A velvet pouch rests beneath the lectern!)"))\n'
+            '      pbSEPlay("Anim/HealBell", 90, 125) rescue nil\n'
+            '      $game_screen.start_flash(Color.new(255, 232, 170, 170), 18) if $game_screen\n'
             '      pbReceiveItem(:MAGICALSEED, 2)\n'
             '      pbReceiveItem(:SPELLTAG, 1)\n'
             '      $game_map.need_refresh = true\n'
@@ -1083,8 +1084,8 @@ def build_391():
         'pages': [{
             'graphic': {'tile': T_PDOOR_SHUT}, 'trigger': 'action', 'move': 'fixed',
             'commands': [
-                "(The High Altar of the Living Nave. Behind the wax tapers glows the carved recess of the Spooky Plate.)",
-                "(No stairway opens among the living. Ring any Nave Bell to step into the Dead Nave, where the crypt threshold waits.)",
+                {'script': 'pbSEPlay("Anim/HealBell", 70, 84) rescue nil\n$game_screen.start_flash(Color.new(185, 165, 240, 110), 12) if $game_screen'},
+                "Altar Inscription: 'No stair opens among the living. Strike the Nave Bell to enter the Dead Nave.'",
             ],
         }],
     })
@@ -1158,7 +1159,7 @@ def build_391():
     bell_to_392_rb = (
         save_pews_rb +
         'pbSEPlay("Anim/HealBell", 85, 80) rescue nil\n'
-        'pbMessage(_INTL("(The bronze nave bell tolls once. Cold fog rushes over the candles as the Dead Nave rises around you...)")) if !$game_temp.instance_variable_get(:@g14_bell_seen)\n'
+        '$game_screen.start_flash(Color.new(165, 180, 255, 145), 14) if $game_screen\n'
         '$game_temp.instance_variable_set(:@g14_bell_seen, true)\n'
         '$game_temp.instance_variable_set(:@g14_392_synced, false)\n'
         'if defined?(pfp_swap_map)\n'
@@ -1234,7 +1235,7 @@ def build_391():
     for cx, cy in ((4, 8), (4, 21), (24, 8), (24, 21)):
         E.append({'type': 'event', 'name': f'Living Candle {cx}_{cy}', 'at': [cx, cy],
                   'pages': [{'graphic': {'sprite': 'pf_g14_candle', 'dir': 'right'}, 'trigger': 'action', 'move': 'fixed', 'dir_fix': True,
-                             'commands': ["(A warm beeswax taper burns steadily in the Living Nave.)"]}]})
+                             'commands': [{'script': 'pbSEPlay("Anim/HealBell", 45, 132) rescue nil\n$game_screen.start_flash(Color.new(255, 224, 150, 65), 8) if $game_screen'}]}]})
 
     # =========================================================================
     # CH15 CANON STORY BEATS IN THE LIVING NAVE (391):
@@ -1462,7 +1463,7 @@ def build_392():
                 'type': 'event', 'name': nm, 'at': [sx, ly],
                 'pages': [
                     {'graphic': {'sprite': 'pf_g14_pew', 'dir': dr}, 'trigger': 'action', 'move': 'fixed', 'dir_fix': True,
-                     'commands': ["(The oak pew stands immovable in the Dead Nave — the dead can't move wood. Ring a Nave Bell to push it among the living.)"]},
+                     'commands': [{'script': 'pbSEPlay("Player bump", 85, 76) rescue nil\n$game_screen.start_flash(Color.new(150, 165, 235, 95), 8) if $game_screen\n$game_screen.start_shake(2, 4, 6) if $game_screen'}]},
                     {'cond': {'self': 'A'}, 'trigger': 'touch', 'through': True, 'commands': []},
                 ],
             })
@@ -1473,7 +1474,7 @@ def build_392():
             'type': 'event', 'name': f'CryptPit_{cx}_{cy}', 'at': [cx, cy],
             'pages': [
                 {'graphic': {'sprite': 'pf_g14_plate', 'dir': 'up'}, 'trigger': 'action', 'move': 'fixed', 'dir_fix': True,
-                 'commands': ["(A yawning open crypt cuts across the Dead Nave. Push an oak pew over this mark in the Living Nave to bridge it!)"]},
+                 'commands': [{'script': 'pbSEPlay("Player bump", 75, 68) rescue nil\n$game_screen.start_shake(2, 4, 6) if $game_screen'}]},
                 {'cond': {'self': 'A'}, 'graphic': {'sprite': 'pf_g14_pew', 'dir': 'up'},
                  'trigger': 'touch', 'through': True, 'dir_fix': True, 'commands': []},
             ],
@@ -1486,7 +1487,7 @@ def build_392():
             'pages': [{
                 'graphic': {'sprite': 'pf_g14_ghostwall', 'dir': 'down'},
                 'trigger': 'action', 'move': 'fixed', 'dir_fix': True,
-                'commands': ["(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)"],
+                'commands': [{'script': 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil\n$game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen\n$game_screen.start_shake(2, 4, 6) if $game_screen'}],
             }],
         })
 
@@ -1540,7 +1541,7 @@ def build_392():
     for cx, cy in ((4, 8), (4, 21), (24, 8), (24, 21)):
         E.append({'type': 'event', 'name': f'Dead Candle {cx}_{cy}', 'at': [cx, cy],
                   'pages': [{'graphic': {'sprite': 'pf_g14_candle', 'dir': 'left'}, 'trigger': 'action', 'move': 'fixed', 'dir_fix': True,
-                             'commands': ["(A pale-blue spectral flame flickers silently without giving off heat.)"]}]})
+                             'commands': [{'script': 'pbSEPlay("Anim/HealBell", 45, 140) rescue nil\n$game_screen.start_flash(Color.new(155, 210, 255, 75), 8) if $game_screen'}]}]})
 
     m.paint()
     Lr = RC.resolve(m.L, TID_MANOR).astype(np.int32)
@@ -1623,7 +1624,7 @@ def build_393():
         'type': 'event', 'name': 'Crypt Sanctum Gate', 'at': [14, 8],
         'pages': [
             {'graphic': {'tile': T_GATE_SHUT}, 'trigger': 'action', 'move': 'fixed',
-             'commands': ["(Three bronze seals lock the High Chancel gate: hold Plate B with Pew 1, hold Plate C with Morwen's Echo, bridge the chasm with Pew 2, and stand on Plate A in the Dead Phase!)"]},
+             'commands': [{'script': 'pbSEPlay("Player bump", 85, 80) rescue nil\n$game_screen.start_shake(2, 4, 8) if $game_screen'}, "Bronze Gate Plaque: 'Three seals hold the High Chancel — oak on Plate B, echo on Plate C, bridge the Choir, and stand on Plate A in the Dead Phase.'"]},
             {'cond': {'switch': S_CRYPT_DONE}, 'graphic': {'tile': T_GATE_OPEN}, 'trigger': 'touch', 'through': True, 'commands': []},
             {'cond': {'switch': S_PUZZLE_SKIP}, 'graphic': {'tile': T_GATE_OPEN}, 'trigger': 'touch', 'through': True, 'commands': []},
         ],
@@ -1651,12 +1652,12 @@ def build_393():
         '  pbSEPlay("Anim/HealBell", 85, 78) rescue nil\n'
         '  $game_screen.start_tone_change(Tone.new(-32, -26, 26, 36), 16) if $game_screen\n'
         + crypt_refresh_rb +
-        '  pbMessage(_INTL("(DEAD PHASE — The Ghost Wall seals the eastern coffin alcove, and the northern chasm yawns open beneath the Choir!)"))\n'
+        '  $game_screen.start_flash(Color.new(165, 145, 255, 130), 14) if $game_screen\n'
         'else\n'
         '  pbSEPlay("Anim/HealBell", 85, 112) rescue nil\n'
         '  $game_screen.start_tone_change(Tone.new(-14, -18, 10, 14), 16) if $game_screen\n'
         + crypt_refresh_rb +
-        '  pbMessage(_INTL("(LIVING PHASE — The Ghost Wall fades to mist, the crypt floor knits whole, and the oak pews yield to your push.)"))\n'
+        '  $game_screen.start_flash(Color.new(255, 230, 185, 110), 14) if $game_screen\n'
         'end'
     )
     E.append({
@@ -1673,7 +1674,7 @@ def build_393():
     for pnm, (px, py) in (('CryptPew1', CRYPT_PEW1_HOME), ('CryptPew2', CRYPT_PEW2_HOME)):
         pew_rb = (
             f'if $game_switches[{S_CRYPT_DEAD}]\n'
-            '  pbMessage(_INTL("(The oak pew won\'t budge in the Dead Phase. Ring the Sanctum Bell to return to the Living Phase.)"))\n'
+            '  pbSEPlay("Player bump", 85, 76) rescue nil\n  $game_screen.start_flash(Color.new(150, 165, 235, 95), 8) if $game_screen\n  $game_screen.start_shake(2, 4, 6) if $game_screen\n'
             'else\n'
             '  if pfp_push(true)\n'
             '    pfp_save(:g14_crypt_pews, ["CryptPew1", "CryptPew2"])\n'
@@ -1694,15 +1695,16 @@ def build_393():
     # Hand-Bell Plinth at (18, 16) — Controls pf_echo_follow for Morwen's Echo (max 12 steps, V370)!
     handbell_rb = (
         f'if $game_switches[{S_CRYPT_DEAD}]\n'
-        '  pbMessage(_INTL("(The East Ghost Wall is solid in the Dead Phase. Ring the central Sanctum Bell into the Living Phase before recording Morwen\'s path!)"))\n'
+        '  pbSEPlay("Anim/HealBell", 65, 72) rescue nil\n  $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen\n  $game_screen.start_shake(2, 4, 6) if $game_screen\n'
         'elsif defined?(pf_echo_follow) && pf_echo_follow(:recording?)\n'
         '  n = pf_echo_follow(:replay, "Morwen\'s echo", self_switch: "A")\n'
         + crypt_refresh_rb +
         '  if pf_echo_follow(:echo_at?, "Morwen\'s echo", 23, 12)\n'
         '    pbSEPlay("Anim/HealBell", 85, 118) rescue nil\n'
-        '    pbMessage(_INTL("(The grey figure that follows your steps is a woman in a Warden\'s coat. She has no face you can see. She stops on Plate C and stays, patiently, as if she\'s done this before.)"))\n'
+        '    $game_screen.start_flash(Color.new(210, 225, 255, 145), 14) if $game_screen\n'
         '  else\n'
-        '    pbMessage(_INTL("(Morwen\'s echo walked " + n.to_s + " steps and stopped short of Plate C. Ring the Hand-Bell again to clear her and record a direct path onto Plate C in 12 steps or fewer.)"))\n'
+        '    pbSEPlay("Player bump", 75, 88) rescue nil\n'
+        '    pbMessage(_INTL("Hand-Bell Chime: Echo stopped after " + n.to_s + " steps — reach Plate C in 12 steps or fewer."))\n'
         '  end\n'
         'elsif defined?(pf_echo_follow) && pf_echo_follow(:length) > 0\n'
         '  if pbConfirmMessage(_INTL("Clear Morwen\'s current echo and record a new path (up to 12 steps)?"))\n'
@@ -1748,9 +1750,10 @@ def build_393():
         + crypt_refresh_rb +
         '    if pf_echo_follow(:echo_at?, "Morwen\'s echo", 23, 12)\n'
         '      pbSEPlay("Anim/HealBell", 85, 118) rescue nil\n'
-        '      pbMessage(_INTL("(The grey figure that follows your steps is a woman in a Warden\'s coat. She has no face you can see. She stops on the plate and stays, patiently, as if she\'s done this before.)"))\n'
+        '      $game_screen.start_flash(Color.new(210, 225, 255, 145), 14) if $game_screen\n'
         '    else\n'
-        '      pbMessage(_INTL("(You took more than 12 steps, so the echo stopped short of Plate C. Ring the Hand-Bell outside to try a direct path!)"))\n'
+        '      pbSEPlay("Player bump", 75, 88) rescue nil\n'
+        '      pbMessage(_INTL("Hand-Bell Chime: Exceeded 12 steps. Ring the Hand-Bell outside to try a shorter path."))\n'
         '    end\n'
         '  end\n'
         'end'
@@ -1786,13 +1789,13 @@ def build_393():
         '    pbSEPlay("Anim/HealBell", 95, 115) rescue nil\n'
         '    $game_screen.start_flash(Color.new(210, 225, 255, 180), 18) if $game_screen\n'
         '    $game_map.need_refresh = true\n'
-        '    pbMessage(_INTL("(Three bronze chords ring in harmony across the Requiem Crypt! The High Chancel Gate swings wide — rest at the candles ahead before facing Warden Ysolde!)"))\n'
+        '    $game_screen.start_shake(3, 5, 12) if $game_screen\n'
         '  else\n'
         '    miss = []\n'
         '    miss << "Plate B (push West Pew onto (6,12))" if !pb_ok\n'
         '    miss << "Plate C (guide Morwen\'s echo onto East Plate)" if !pc_ok\n'
         f'    miss << "Dead Phase (ring the central Sanctum Bell)" if !$game_switches[{S_CRYPT_DEAD}]\n'
-        '    pbMessage(_INTL("(Plate A hums, waiting for: " + miss.join(", ") + ".)"))\n'
+        '    pbSEPlay("Player bump", 75, 84) rescue nil\n    pbMessage(_INTL("Plate A Seal — Remaining: " + miss.join(", ") + "."))\n'
         '  end\n'
         'end'
     )
@@ -1814,7 +1817,7 @@ def build_393():
                 {'graphic': {'sprite': 'pf_g14_ghostwall', 'dir': 'left'}, 'trigger': 'touch', 'through': True, 'dir_fix': True, 'commands': []},
                 {'cond': {'switch': S_CRYPT_DEAD}, 'graphic': {'sprite': 'pf_g14_ghostwall', 'dir': 'down'},
                  'trigger': 'action', 'move': 'fixed', 'dir_fix': True,
-                 'commands': ["(The spectral Ghost Wall seals the eastern coffin alcove in the Dead Phase — only Morwen's echo remains inside!)"]},
+                 'commands': [{'script': 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil\n$game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen\n$game_screen.start_shake(2, 4, 6) if $game_screen'}]},
             ],
         })
 
@@ -1827,7 +1830,7 @@ def build_393():
                     {'graphic': {'sprite': 'pf_g14_plate', 'dir': 'down'}, 'trigger': 'touch', 'through': True, 'dir_fix': True, 'commands': []},
                     {'cond': {'switch': S_CRYPT_DEAD}, 'graphic': {'sprite': 'pf_g14_plate', 'dir': 'up'},
                      'trigger': 'action', 'move': 'fixed', 'dir_fix': True,
-                     'commands': ["(An open crypt chasm blocks the Choir! Return to the Living Phase and push the center pew onto this crack to bridge it.)"]},
+                     'commands': [{'script': 'pbSEPlay("Player bump", 75, 68) rescue nil\n$game_screen.start_shake(2, 4, 6) if $game_screen'}]},
                     {'cond': {'switch': S_CRYPT_DEAD, 'self': 'A'}, 'graphic': {'sprite': 'pf_g14_pew', 'dir': 'up'},
                      'trigger': 'touch', 'through': True, 'dir_fix': True, 'commands': []},
                 ],
@@ -1839,7 +1842,7 @@ def build_393():
                     {'trigger': 'touch', 'through': True, 'commands': []},
                     {'cond': {'switch': S_CRYPT_DEAD}, 'graphic': {'sprite': 'pf_g14_plate', 'dir': 'up'},
                      'trigger': 'action', 'move': 'fixed', 'dir_fix': True,
-                     'commands': ["(A dark crypt pit yawns beneath the Choir in the Dead Phase.)"]},
+                     'commands': [{'script': 'pbSEPlay("Player bump", 75, 68) rescue nil\n$game_screen.start_shake(2, 4, 6) if $game_screen'}]},
                 ],
             })
 
@@ -1847,7 +1850,7 @@ def build_393():
     for cx, cy in ((21, 13), (22, 15)):
         E.append({'type': 'event', 'name': f'Alcove Candle {cx}_{cy}', 'at': [cx, cy],
                   'pages': [{'graphic': {'sprite': 'pf_g14_candle', 'dir': 'left'}, 'trigger': 'action', 'move': 'fixed', 'dir_fix': True,
-                             'commands': ["(A pale spectral taper stands inside the coffin alcove. Weave past it within 12 steps!)"]}]})
+                             'commands': [{'script': 'pbSEPlay("Anim/HealBell", 45, 140) rescue nil\n$game_screen.start_flash(Color.new(155, 210, 255, 75), 8) if $game_screen'}]}]})
 
     # Reset Acolyte at (18, 21) (Resets pews + echo + phase, gives clear hints & PUZZLE_SKIP!)
     acolyte_393_rb = (
@@ -2094,7 +2097,7 @@ def build_394():
     for cx, cy in ((5, 16), (19, 14)):
         E.append({'type': 'event', 'name': f'Chancel Candle {cx}_{cy}', 'at': [cx, cy],
                   'pages': [{'graphic': {'sprite': 'pf_g14_candle', 'dir': 'right'}, 'trigger': 'action', 'move': 'fixed', 'dir_fix': True,
-                             'commands': ["(Tall altar tapers cast warm amber pools across the obsidian chancel.)"]}]})
+                             'commands': [{'script': 'pbSEPlay("Anim/HealBell", 45, 132) rescue nil\n$game_screen.start_flash(Color.new(255, 224, 150, 65), 8) if $game_screen'}]}]})
 
     m.paint()
     # Replace bright blue pool water with atmospheric dark mirror-fog crypt abyss (lm_deep + lm_nadir, solid!)

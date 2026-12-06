@@ -80,8 +80,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: 'pbMessage(_INTL("(A cavern of pink crystal, lit from inside, warm, smelling of peaches. Among the vine rows in her waxed coat, ledger tucked under
-        one arm, Mother Gutter waters a growth with tender care.)"))
+    - {script: '$game_screen.start_flash(Color.new(255, 175, 210, 95), 16) if $game_screen
 
         pbMessage(_INTL("\\pf[GUTTER,happy]Mother Gutter: Oh, it''s you, topsider. Isn''t it lovely down here. I come down every night. Have done for —"))
 
@@ -90,7 +89,11 @@ events:
 
         pbMessage(_INTL("\\pf[GUTTER,happy]Mother Gutter: It only wanted company. We all only wanted company."))
 
-        pbMessage(_INTL("(Deeper down in the crystal sanctum below, something inside a peach-coloured shell turns round. It''s smiling too.)"))
+        Pokemon.play_cry(:PECHARUNT, 65, 92) rescue nil
+
+        $game_screen.start_flash(Color.new(210, 120, 225, 125), 18) if $game_screen
+
+        $game_screen.start_shake(2, 4, 10) if $game_screen
 
         $game_variables[139] = 1 if $game_variables[139].to_i < 1'}
   - cond: {switch: 150}
@@ -98,10 +101,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: 'pbMessage(_INTL("(Mother Gutter sits quietly on the dark crystal floor with her ledger open across her lap. In your lamp-light, she looks three hundred
-        years old.)"))
-
-        pbMessage(_INTL("\\pf[GUTTER,sad]Mother Gutter: ...Three hundred and eleven years. It says so here. I wrote it down every night. I never read it back."))
+    - {script: 'pbMessage(_INTL("\\pf[GUTTER,sad]Mother Gutter: ...Three hundred and eleven years. It says so here. I wrote it down every night. I never read it back."))
 
         pbMessage(_INTL("\\pf[GUTTER,neutral]Mother Gutter: Help me up, topsider. I''ve got a Market to run. For however long that is now."))'}
 - type: event
@@ -123,7 +123,7 @@ events:
           \ cleaner handwriting than mine.\"))\nif pbConfirmMessage(_INTL(\"Let Corvin check over your Pokémon while he works his rounds?\"))\n  pbSEPlay(\"Heal party\"\
           , 80, 100)\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Corvin: Go on up to Mothwell and the Verge. I'll see these folk back to\
           \ the Moon Market myself.\"))\nend\n$game_switches[918] = true"}
-      else: [(A Moon Market runner tends the waking thralls with water-skins and Wenlow's old field-notes.)]
+      else: ['Moon Market Runner: Corvin left Wenlow''s old notes with us — water first, then slow stairs up to the Market.']
 - type: event
   name: Ogerpon at the Deep Mouth
   at: [24, 34]
@@ -136,22 +136,23 @@ events:
     trigger: action
     move: fixed
     commands:
-    - if: $game_switches[150]
-      then: ['(Ogerpon stands quietly at the Lightless Deep''s mouth, staring north toward the ancient crystal mural for a long time.)', '(Then the little masked
-          Pokémon turns south toward the Gloamwood, glances back to see if you''re coming, and trots happily at your heel.)']
-      else: ['(Ogerpon grips its ivy-cudgel tightly, glaring down into the sweet-smelling pink crystal depths.)']
+    - {script: "ev = $game_map.events[@event_id]\nif $game_switches[150]\n  pbMoveRoute(ev, [PBMoveRoute::TURN_UP, PBMoveRoute::WAIT, 14, PBMoveRoute::TURN_DOWN,\
+        \ PBMoveRoute::JUMP, 0, 0], true) if ev\n  Pokemon.play_cry(:OGERPON, 85, 108) rescue nil\n  pbSEPlay(\"Exclaim\", 70, 122) rescue nil\nelse\n  pbMoveRoute(ev,\
+        \ [PBMoveRoute::TURN_UP, PBMoveRoute::JUMP, 0, 0], true) if ev\n  Pokemon.play_cry(:OGERPON, 85, 96) rescue nil\n  $game_screen.start_shake(2, 4, 6) if $game_screen\n\
+        end"}
 - type: event
   name: Ancient Crystal Mural (Loyal Three & Ogre)
   at: [16, 8]
   pages:
   - trigger: action
     commands:
-    - {script: 'pbMessage(_INTL("(Scratched into the dark crystal wall, centuries older than the Barons: a round peach-shell trailing chains, and three beasts on
-        chains marching away from it toward a forest.)"))
+    - {script: 'pbSEPlay("Anim/HealBell", 65, 84) rescue nil
 
-        pbMessage(_INTL("(Next beside it: the three beasts running back in terror, and at the forest edge behind them, a little masked figure brandishing a club.)"))
+        $game_screen.start_flash(Color.new(210, 175, 240, 105), 14) if $game_screen
 
-        pbMessage(_INTL("(Every pageant in Velmora had it backwards for 250 years. The Loyal Three were Pecharunt''s thralls — and the Gossamer Ogre drove them off.)"))
+        pbMessage(_INTL("Carved Mural Panel I: A peach-shell trailing chains; three beasts bound by those chains marching toward a dark forest."))
+
+        pbMessage(_INTL("Carved Mural Panel II: The three beasts fleeing back in terror before a small masked figure raising an ivy club."))
 
         $game_switches[917] = true'}
 - type: event
@@ -160,18 +161,18 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "if $game_switches[915]\n  pbMessage(_INTL(\"The west crystal valve hums clearly; the woven peach-tendrils across the eastern archway have pulled back.\"\
-        ))\nelse\n  pbSEPlay(\"Switch\", 90, 100) rescue nil\n  pbMessage(_INTL(\"(You shatter the sweet sap-knot binding the West Crystal Valve! A cold chime rings\
-        \ through the cavern — the woven vine barrier to the East Nursery uncurls!)\"))\n  $game_switches[915] = true\n  $game_map.need_refresh = true\nend"}
+    - {script: "if $game_switches[915]\n  pbSEPlay(\"Anim/HealBell\", 55, 118) rescue nil\nelse\n  pbSEPlay(\"PF_Bell_Break\", 85, 112) rescue nil\n  $game_screen.start_flash(Color.new(240,\
+        \ 165, 225, 160), 16) if $game_screen\n  $game_screen.start_shake(3, 5, 10) if $game_screen\n  $game_switches[915] = true\n  $game_map.need_refresh = true\n\
+        end"}
 - type: event
   name: East Crystal-Vine Valve B
   at: [36, 20]
   pages:
   - trigger: action
     commands:
-    - {script: "if $game_switches[916]\n  pbMessage(_INTL(\"The east crystal valve resonates cleanly; the crystalline seal guarding the north descent to B1F is open.\"\
-        ))\nelse\n  pbSEPlay(\"Switch\", 90, 100) rescue nil\n  pbMessage(_INTL(\"(You sever the pink resonance-root at the East Crystal Valve! The glowing barrier\
-        \ sealing the North Mural Gallery and B1F Descent dissolves!)\"))\n  $game_switches[916] = true\n  $game_map.need_refresh = true\nend"}
+    - {script: "if $game_switches[916]\n  pbSEPlay(\"Anim/HealBell\", 55, 128) rescue nil\nelse\n  pbSEPlay(\"PF_Bell_Break\", 90, 124) rescue nil\n  $game_screen.start_flash(Color.new(255,\
+        \ 185, 235, 180), 18) if $game_screen\n  $game_screen.start_shake(4, 5, 12) if $game_screen\n  $game_switches[916] = true\n  $game_map.need_refresh = true\n\
+        end"}
 - type: event
   name: Crystal Tendril Barrier A 27
   at: [26, 27]
@@ -179,7 +180,12 @@ events:
   - graphic: {sprite: pf_silk_wall, dir: down}
     trigger: action
     move: fixed
-    commands: [(Thick sweet-scented peach-vines weave tightly across the eastern gallery. Follow the crystal resonance to the West Valve.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 80, 82) rescue nil
+
+        $game_screen.start_flash(Color.new(245, 155, 210, 115), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 7) if $game_screen'}
   - cond: {switch: 915}
     trigger: action
     through: true
@@ -195,7 +201,12 @@ events:
   - graphic: {sprite: pf_silk_wall, dir: down}
     trigger: action
     move: fixed
-    commands: [(Thick sweet-scented peach-vines weave tightly across the eastern gallery. Follow the crystal resonance to the West Valve.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 80, 82) rescue nil
+
+        $game_screen.start_flash(Color.new(245, 155, 210, 115), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 7) if $game_screen'}
   - cond: {switch: 915}
     trigger: action
     through: true
@@ -211,7 +222,12 @@ events:
   - graphic: {sprite: pf_silk_wall, dir: down}
     trigger: action
     move: fixed
-    commands: [(Thick sweet-scented peach-vines weave tightly across the eastern gallery. Follow the crystal resonance to the West Valve.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 80, 82) rescue nil
+
+        $game_screen.start_flash(Color.new(245, 155, 210, 115), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 7) if $game_screen'}
   - cond: {switch: 915}
     trigger: action
     through: true
@@ -227,7 +243,12 @@ events:
   - graphic: {sprite: pf_silk_wall, dir: down}
     trigger: action
     move: fixed
-    commands: [(Thick sweet-scented peach-vines weave tightly across the eastern gallery. Follow the crystal resonance to the West Valve.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 80, 82) rescue nil
+
+        $game_screen.start_flash(Color.new(245, 155, 210, 115), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 7) if $game_screen'}
   - cond: {switch: 915}
     trigger: action
     through: true
@@ -243,7 +264,12 @@ events:
   - graphic: {sprite: pf_silk_wall, dir: down}
     trigger: action
     move: fixed
-    commands: [(Thick sweet-scented peach-vines weave tightly across the eastern gallery. Follow the crystal resonance to the West Valve.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 80, 82) rescue nil
+
+        $game_screen.start_flash(Color.new(245, 155, 210, 115), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 7) if $game_screen'}
   - cond: {switch: 915}
     trigger: action
     through: true
@@ -259,7 +285,12 @@ events:
   - graphic: {sprite: pf_g14_ghostwall, dir: down}
     trigger: action
     move: fixed
-    commands: [(A humming sheet of pink crystal seals the descent to Lightless Deep B1F. Sever the East Nursery resonance-root to open it.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 80, 82) rescue nil
+
+        $game_screen.start_flash(Color.new(255, 175, 235, 115), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 7) if $game_screen'}
   - cond: {switch: 916}
     trigger: action
     through: true
@@ -275,7 +306,12 @@ events:
   - graphic: {sprite: pf_g14_ghostwall, dir: down}
     trigger: action
     move: fixed
-    commands: [(A humming sheet of pink crystal seals the descent to Lightless Deep B1F. Sever the East Nursery resonance-root to open it.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 80, 82) rescue nil
+
+        $game_screen.start_flash(Color.new(255, 175, 235, 115), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 7) if $game_screen'}
   - cond: {switch: 916}
     trigger: action
     through: true
@@ -291,7 +327,12 @@ events:
   - graphic: {sprite: pf_g14_ghostwall, dir: down}
     trigger: action
     move: fixed
-    commands: [(A humming sheet of pink crystal seals the descent to Lightless Deep B1F. Sever the East Nursery resonance-root to open it.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 80, 82) rescue nil
+
+        $game_screen.start_flash(Color.new(255, 175, 235, 115), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 7) if $game_screen'}
   - cond: {switch: 916}
     trigger: action
     through: true
@@ -307,7 +348,12 @@ events:
   - graphic: {sprite: pf_g14_ghostwall, dir: down}
     trigger: action
     move: fixed
-    commands: [(A humming sheet of pink crystal seals the descent to Lightless Deep B1F. Sever the East Nursery resonance-root to open it.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 80, 82) rescue nil
+
+        $game_screen.start_flash(Color.new(255, 175, 235, 115), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 7) if $game_screen'}
   - cond: {switch: 916}
     trigger: action
     through: true

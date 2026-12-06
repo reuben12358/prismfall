@@ -51,9 +51,9 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "if $game_switches[919] || $game_switches[150]\n  pbMessage(_INTL(\"The snapped purple chain-anchor lies inert on the dark stone.\"))\nelse\n  pbSEPlay(\"\
-        Switch\", 90, 100) rescue nil\n  pbMessage(_INTL(\"(You pry free the glowing Sweetrot Chain Anchor! With a hollow rattle, the woven vine seal across the central\
-        \ sanctum bridge collapses!)\"))\n  $game_switches[919] = true\n  $game_map.need_refresh = true\nend"}
+    - {script: "if $game_switches[919] || $game_switches[150]\n  pbSEPlay(\"Player bump\", 65, 80) rescue nil\nelse\n  pbSEPlay(\"PF_Bell_Break\", 90, 96) rescue\
+        \ nil\n  $game_screen.start_flash(Color.new(210, 130, 235, 170), 16) if $game_screen\n  $game_screen.start_shake(4, 6, 12) if $game_screen\n  $game_switches[919]\
+        \ = true\n  $game_map.need_refresh = true\nend"}
 - type: event
   name: Sanctum Peach-Chain Seal 16
   at: [16, 20]
@@ -61,7 +61,12 @@ events:
   - graphic: {sprite: pf_silk_wall, dir: down}
     trigger: action
     move: fixed
-    commands: [(Twisted purple chains and peach-vines bar the bridge onto the central dais. Break the Sweetrot Chain Anchor in the western gallery!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 80, 82) rescue nil
+
+        $game_screen.start_flash(Color.new(195, 110, 225, 115), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 7) if $game_screen'}
   - cond: {switch: 919}
     trigger: action
     through: true
@@ -81,7 +86,12 @@ events:
   - graphic: {sprite: pf_silk_wall, dir: down}
     trigger: action
     move: fixed
-    commands: [(Twisted purple chains and peach-vines bar the bridge onto the central dais. Break the Sweetrot Chain Anchor in the western gallery!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 80, 82) rescue nil
+
+        $game_screen.start_flash(Color.new(195, 110, 225, 115), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 7) if $game_screen'}
   - cond: {switch: 919}
     trigger: action
     through: true
@@ -101,7 +111,12 @@ events:
   - graphic: {sprite: pf_silk_wall, dir: down}
     trigger: action
     move: fixed
-    commands: [(Twisted purple chains and peach-vines bar the bridge onto the central dais. Break the Sweetrot Chain Anchor in the western gallery!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 80, 82) rescue nil
+
+        $game_screen.start_flash(Color.new(195, 110, 225, 115), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 7) if $game_screen'}
   - cond: {switch: 919}
     trigger: action
     through: true
@@ -121,7 +136,12 @@ events:
   - graphic: {sprite: pf_silk_wall, dir: down}
     trigger: action
     move: fixed
-    commands: [(Twisted purple chains and peach-vines bar the bridge onto the central dais. Break the Sweetrot Chain Anchor in the western gallery!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 80, 82) rescue nil
+
+        $game_screen.start_flash(Color.new(195, 110, 225, 115), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 7) if $game_screen'}
   - cond: {switch: 919}
     trigger: action
     through: true
@@ -142,20 +162,23 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "pbMessage(_INTL(\"(At the heart of the pink-crystal dais floats a smooth peach-coloured shell draped in toxic violet chains. It turns slowly toward\
-        \ you, smiling.)\"))\npbMessage(_INTL(\"\\\"Mochi... mochi...\\\" The sweet perfume thickens until it is hard to breathe.\"))\nres = if defined?(Prismfall::Bosses)\
-        \ && Prismfall::Bosses.respond_to?(:wild_battle)\n  Prismfall::Bosses.wild_battle(:PECHARUNT_DEEP)\nelse\n  setBattleRule(\"field\", :DARK_CRYSTAL)\n  WildBattle.start(:PECHARUNT,\
-        \ 77)\nend\nif res == 1 || res == 4 || res == :freed || res == true\n  pbSEPlay(\"Glass break\", 90, 100) rescue nil\n  $game_screen.start_tone_change(Tone.new(-48,\
-        \ -48, -32, 30), 40) rescue nil\n  pbMessage(_INTL(\"(The chains come apart. The peach-coloured shell tumbles into a crack in the crystal and is gone, down,\
-        \ somewhere even deeper. The pink light gutters out.)\"))\n  pbMessage(_INTL(\"(In the dark, the sound of watering-cans being put down. Then people crying,\
-        \ quietly, the way you cry when you wake up from a good dream into a bad week.)\"))\n  pbMessage(_INTL(\"\\\\pf[GUTTER,sad]Mother Gutter: ...Three hundred\
-        \ and eleven years. It says so here. I wrote it down every night. I never read it back.\"))\n  pbMessage(_INTL(\"\\\\pf[GUTTER,neutral]Mother Gutter: Help\
-        \ me up, topsider. I've got a Market to run. For however long that is now.\"))\n  $game_switches[150] = true\n  $game_variables[139] = 2 if $game_variables[139].to_i\
+    - {script: "ev = $game_map.events[@event_id]\npbMoveRoute(ev, [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::JUMP, 0, 0], true) if ev\nPokemon.play_cry(:PECHARUNT,\
+        \ 90, 100) rescue nil\n$game_screen.start_flash(Color.new(235, 130, 225, 160), 16) if $game_screen\npbMessage(_INTL(\"Pecharunt: Mochi... mochi...\"))\nres\
+        \ = if defined?(Prismfall::Bosses) && Prismfall::Bosses.respond_to?(:wild_battle)\n  Prismfall::Bosses.wild_battle(:PECHARUNT_DEEP)\nelse\n  setBattleRule(\"\
+        field\", :DARK_CRYSTAL)\n  WildBattle.start(:PECHARUNT, 77)\nend\nif res == 1 || res == 4 || res == :freed || res == true\n  pbSEPlay(\"PF_Bell_Break\", 95,\
+        \ 92) rescue nil\n  $game_screen.start_shake(5, 6, 18) if $game_screen\n  $game_screen.start_flash(Color.new(255, 220, 255, 210), 18) if $game_screen\n  pbMoveRoute(ev,\
+        \ [PBMoveRoute::JUMP, 0, 0, PBMoveRoute::OPACITY, 160, PBMoveRoute::WAIT, 6, PBMoveRoute::OPACITY, 60, PBMoveRoute::WAIT, 6, PBMoveRoute::OPACITY, 0], true)\
+        \ if ev\n  $game_screen.start_tone_change(Tone.new(-48, -48, -32, 30), 40) rescue nil\n  pbWait(0.7)\n  pbMessage(_INTL(\"\\\\pf[GUTTER,sad]Mother Gutter:\
+        \ ...Three hundred and eleven years. It says so here. I wrote it down every night. I never read it back.\"))\n  pbMessage(_INTL(\"\\\\pf[GUTTER,neutral]Mother\
+        \ Gutter: Help me up, topsider. I've got a Market to run. For however long that is now.\"))\n  $game_switches[150] = true\n  $game_variables[139] = 2 if $game_variables[139].to_i\
         \ < 2\n  $game_map.need_refresh = true\nend"}
   - cond: {switch: 150}
     trigger: action
     through: true
-    commands: [(Only a faint crack in the cold crystal dais marks where the peach-coloured shell fell away.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 45, 76) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 145, 215, 75), 10) if $game_screen'}
 - type: event
   name: Dormant Shell (PG_MOCHI_SHELL)
   at: [18, 9]

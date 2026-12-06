@@ -775,7 +775,7 @@ def build_594():
                 'trigger': 'touch',
                 'commands': _guarded_unbuilt_transfer(
                     595, 108, 36, 'left',
-                    "(The hazel-coppice gate west to Coppice Ride is latched while the woodwards clear felled brush. Not built yet.)"
+                    "Gate Notice: West Coppice Ride — woodwards clearing felled hazel."
                 ),
             }],
         })
@@ -789,7 +789,7 @@ def build_594():
                 'trigger': 'touch',
                 'commands': _guarded_unbuilt_transfer(
                     681, 128, 40, 'left',
-                    "(The Queen's road west toward Prism Falls & Verdance is closed without a Royal Forester's pass.)"
+                    "Royal Forester Notice: Queen's Road west to Prism Falls requires a pass."
                 ),
             }],
         })
@@ -803,7 +803,7 @@ def build_594():
                 'trigger': 'touch',
                 'commands': _guarded_unbuilt_transfer(
                     756, 55, 86, 'up',
-                    "(Kingsmead's Accord paddock gate is chained shut. Nobody passes the reeve without a Sovereign's seal.)"
+                    "Reeve's Notice: Kingsmead Accord paddocks sealed without a Sovereign's pass."
                 ),
             }],
         })
@@ -817,7 +817,7 @@ def build_594():
                 'trigger': 'touch',
                 'commands': _guarded_unbuilt_transfer(
                     672, 32, 4, 'down',
-                    "(The great iron lift-cage down into Nadir is chained fast for Gala week.)"
+                    "Lift Notice: Iron lift-cage to Nadir chained fast for Gala week."
                 ),
             }],
         })
@@ -831,7 +831,7 @@ def build_594():
                 'trigger': 'touch',
                 'commands': _guarded_unbuilt_transfer(
                     602, 2, 55, 'right',
-                    "(The Crown Road east toward Candle Down is torn up for mending. 'Back in a month,' the sign says.)"
+                    "Road Sign: Crown Road east to Candle Down — under repair, back in a month."
                 ),
             }],
         })
