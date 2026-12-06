@@ -137,3 +137,107 @@ events:
       var: [CH14_STEP, 10]
   at: [22, 12]
   story: ch14
+- type: event
+  name: The convoy passes (Ch15)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '((pfm_get(:ch15_convoy) == :walk && $game_variables[@@CH15_STEP] == 0) ? true : false)'
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 10}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [STORY_CHAPTER, 15]
+  - commands:
+    - selfswitch: [A, false]
+    - {script: 'pfm_cast({ "Caravan-mother (camp)" => ["NPC 04", 37, 16, 4], "Camp sledge 1" => ["pf_minecart", 41, 16, 4], "Camp sledge 2" => ["pf_minecart", 42,
+        16, 4], "Camp sledge 3" => ["pf_minecart", 43, 16, 4] })'}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(39, 16)'}
+        - turn_left
+        wait: true
+    - {script: pfm_fade_in(20)}
+    - move:
+        who: Caravan-mother (camp)
+        route: [left, left, left, left, left, left, left, left, left]
+        wait: false
+    - move:
+        who: Camp sledge 1
+        route: [wait 4, left, left, left, left, left, left, left, left, left]
+        wait: false
+    - move:
+        who: Camp sledge 2
+        route: [wait 8, left, left, left, left, left, left, left, left, left]
+        wait: false
+    - move:
+        who: Camp sledge 3
+        route: [wait 12, left, left, left, left, left, left, left, left, left]
+        wait: false
+    - move:
+        who: player
+        route: [left, left, left, left, left, left, left, left, left]
+        wait: true
+    - {waitmove: true}
+    - {script: 'pfm_set(:ch15_convoy, :dunes)'}
+    - {script: pfm_fade_out(16)}
+    - {script: 'pfm_cast({ "Caravan-mother (camp)" => ["", 0, 0, 2], "Camp sledge 1" => ["", 0, 0, 2], "Camp sledge 2" => ["", 0, 0, 2], "Camp sledge 3" => ["", 0,
+        0, 2] })'}
+    - transfer: {map: 926, x: 57, y: 30, dir: left}
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 1]
+  at: [2, 0]
+  story: ch15
+- type: event
+  name: Caravan-mother (camp)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [3, 0]
+  story: ch15
+- type: event
+  name: Camp sledge 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [4, 0]
+  story: ch15
+- type: event
+  name: Camp sledge 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [5, 0]
+  story: ch15
+- type: event
+  name: Camp sledge 3
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [6, 0]
+  story: ch15

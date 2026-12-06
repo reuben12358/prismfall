@@ -614,3 +614,5 @@ Order after a regenerate: story_places.py, then the three layers, then build.*
 - [ ] 265 can be skipped by walking 260 -> 263 directly at CH9_STEP 6 (Teo's build-up is missed): gate or accept.
 - [ ] `GO_FINE_PRINT` (Interlude III): play the real game-over screen and reload once.
 - [ ] 596 Brassfall Union Hall: walk it in the Ch5 stretch (ACT1_FROM=ch5).
+- [ ] 423 (Underveil, Ch16): `check_map_events.py 423` reports quest `:NA_GUTTER_DEBTS` not registered and flags
+      V961-V963 / S962 not in flags.yaml (Gemini's 12-05 push). Register the quest in Trials or fix the key; add the flags.
