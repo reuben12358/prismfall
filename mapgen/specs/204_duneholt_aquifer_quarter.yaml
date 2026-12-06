@@ -1593,11 +1593,6 @@ events:
     move: fixed
     cond:
       var: [CH14_STEP, 11]
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH14_STEP, 12]
   at: [21, 18]
   story: ch14
 - type: event

@@ -51,14 +51,16 @@ CH14_STEP (V135, design/FLAGS.md), map by map:
                                  boss restarts at bar 1), the sinking, the trickle, S140, V109 = 2; the cut to the well-head
   204 the well-head      12      an hour later: the pebble, plink; Sahar looks west; Stonesleep
   930 the carters' camp  10+     Zainab at the fire (hangout; OS_CARTERS_DEAD is not written yet)
-  781 Hindmoor           12 -> 13 at the border stones: Pip to the edge, the sponsor ship (pfm_sponsor_ship: the
-                                 shadow, the banner's letters, the fog), the quest log, STORY_CHAPTER 15 (the Ch15 card)
+  781 Hindmoor           12 -> 13 on coming onto the moor, at the border stones: Pip to the edge, the sponsor ship
+                                 (pfm_sponsor_ship: the shadow, the banner's letters, the fog), the quest log,
+                                 STORY_CHAPTER 15 (the Ch15 card)
+  781 <-> 810            the script's transit south: a track from Hindmoor's south edge to the Dry Tide's north edge
 Gym 13's trainers: Gemini's five reused Act III route trainers (Anselm 724, Njal / Hallvard 721, Ferro / Coyle 740,
 Lv 49-55); they become the script's Gym 13 roster from routes.py (Dolph, Jacinth, Clem, Ness, Petra, Lv 57-61), and
 360's gemcutter Arabella (756 Kingsmead) becomes Opaline. Positions, sight and Gemini's hint lines stay.
 
 Run after cragholm_town.py / cragholm_gym.py / the Duneholt layouts (they rewrite these specs from scratch):
-    python3 -I layouts/story_ch14.py && python3 -I build.py 200 201 204 206 209 360 363 370 371 372 373 770 781 783 785 930 --no-preview"""
+    python3 -I layouts/story_ch14.py && python3 -I build.py 200 201 204 206 209 360 363 370 371 372 373 770 781 783 785 810 930 --no-preview"""
 import copy, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from story_early import P, N, S, IF, CH, MV, SW, page, ev
@@ -76,7 +78,7 @@ FILES = {770: '770_vigil.yaml', 200: '200_duneholt_terrace_bazaar.yaml', 201: '2
          363: '363_cragholm_lift_galleries.yaml', 370: '370_cragholm_gym_lamp_room.yaml',
          371: '371_cragholm_gym_prism_gallery.yaml', 372: '372_cragholm_gym_quarry.yaml',
          373: '373_cragholm_gym_warden_arena.yaml', 930: '930_bone_carters_camp.yaml', 781: '781_hindmoor.yaml',
-         783: '783_duneholt_undersands.yaml', 785: '785_darkglass_mine_b1f.yaml'}
+         783: '783_duneholt_undersands.yaml', 785: '785_darkglass_mine_b1f.yaml', 810: '810_the_dry_tide.yaml'}
 GYM13 = 'pfm_gym(:LEADER_BASTIAN)'
 OFFICER = 'trainer_MERIDIAN_DIRECTORATE'
 
@@ -918,7 +920,7 @@ KEEPER_DRY = [N('Well-keeper', "Six hundred years, there was water at the bottom
 def events_204():
     out = [at(ev('The Well-head (Ch14)', page([]), page(WELLHEAD, cond=V(12), trigger='autorun'),
                  page([], cond=V(12, self='A'))), 5, 0),
-           at(ev('Down the Dry Well (Ch14)', page([]), page(DRY_WELL, cond=V(11)), page([], cond=V(12))), 21, 18)]
+           at(ev('Down the Dry Well (Ch14)', page([]), page(DRY_WELL, cond=V(11))), 21, 18)]
     out += [walk_on(n, 6 + i, 0) for i, n in enumerate(WELLHEAD_CAST)]
     return out
 
@@ -1083,34 +1085,49 @@ PIP781 = 'Pip (Hindmoor Border Stones)'
 BORDER = ['Hindmoor Airship Cliffhanger Trigger %d' % y for y in range(26, 32)]
 
 
-def hindmoor(y):
-    """the border stones, the tile (53, y): you stand at (53, 28), Pip beside you"""
-    walk = ['down'] * max(0, 28 - y) + ['up'] * max(0, y - 28)
-    return ([MV('player', walk)] if walk else []) + [
-        # Pip comes south with you as far as the border
-        MV(PIP781, ['through_on', {'speed': 4}, 'down', 'down', 'down', 'left', 'through_off', 'turn_left']),
-        MV('player', ['turn_right']),
-        say('PIP', "Grandad said see you to the edge. This is the edge. I checked.", PIP781),
-        # Hindmoor: heather going grey, standing stones, the road north into Gravenmoor's fog; wind
-        MV('player', ['turn_left']), S('pbSEPlay("Anim/Wind1", 70, 70)'), pan(4, 5, 2), {'wait': 50}, S('pfm_pan_home(40)'),
-        # a shadow goes over you, a big one; overhead, low, an airship in Meridian colours with a gold sunburst on the
-        # envelope, engines droning, heading north into the fog; on its side, in letters a storey high: FELLOWSHIP
-        # CHAMPION SERIES — PROUDLY SPONSORING KESTREL VANE
-        MV('player', ['turn_up'], wait=False), MV(PIP781, ['turn_up']),
-        S('pfm_sponsor_ship(:in)'),
-        say('PIP', "That's a sponsor ship.", PIP781, 'shocked'),
-        S('pfm_sponsor_ship(:out)'),                                                # she watches it go into the fog, frowning
-        say('PIP', "Who'd sponsor a GRAVEYARD?", PIP781, 'neutral', 'question'),
-        S('pfm_sponsor_ship(:fog)'),                                                # the fog closes behind it
-        {'var': [STEP, 13]},
-        quest("North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's sledges, at first light, from Duneholt.)"),
-        MV(PIP781, ['through_on', {'speed': 5}, 'right', 'right', 'right', 'right', 'right', {'opacity': 0}]),   # home, at a run
-        {'var': ['STORY_CHAPTER', 15]}, S('pf_chapter_card(15) if defined?(pf_chapter_card)')]
+HINDMOOR_EV = "Who'd Sponsor a Graveyard? (Ch14)"
+HINDMOOR = [
+    # at the Antumbra border stones, whichever way you came onto the moor
+    S('pfm_fade_out(12)'), moveto('player', 53, 28, 'left'), {'wait': 10}, S('pfm_fade_in(20)'),
+    # Pip comes south with you as far as the border
+    MV(PIP781, ['through_on', {'speed': 4}, 'down', 'down', 'down', 'left', 'through_off', 'turn_left']),
+    MV('player', ['turn_right']),
+    say('PIP', "Grandad said see you to the edge. This is the edge. I checked.", PIP781),
+    # Hindmoor: heather going grey, standing stones, the road north into Gravenmoor's fog; wind
+    MV('player', ['turn_left']), S('pbSEPlay("Anim/Wind1", 70, 70)'), pan(4, 5, 2), {'wait': 50}, S('pfm_pan_home(40)'),
+    # a shadow goes over you, a big one; overhead, low, an airship in Meridian colours with a gold sunburst on the
+    # envelope, engines droning, heading north into the fog; on its side, in letters a storey high: FELLOWSHIP
+    # CHAMPION SERIES — PROUDLY SPONSORING KESTREL VANE
+    MV('player', ['turn_up'], wait=False), MV(PIP781, ['turn_up']),
+    S('pfm_sponsor_ship(:in)'),
+    say('PIP', "That's a sponsor ship.", PIP781, 'shocked'),
+    S('pfm_sponsor_ship(:out)'),                                                    # she watches it go into the fog, frowning
+    say('PIP', "Who'd sponsor a GRAVEYARD?", PIP781, 'neutral', 'question'),
+    S('pfm_sponsor_ship(:fog)'),                                                    # the fog closes behind it
+    quest("North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's sledges, at first light, from Duneholt.)"),
+    MV(PIP781, ['through_on', {'speed': 5}, 'right', 'right', 'right', 'right', 'right', {'opacity': 0}]),   # home, at a run
+    {'var': [STEP, 13]}, {'var': ['STORY_CHAPTER', 15]}, S('pf_chapter_card(15) if defined?(pf_chapter_card)')]
+# The script's transit south ("Hindmoor's edge, the Dry Tide (810), the bone-carters' camp (930)") had no exit on either
+# map (Batch 6K's Hindmoor opens east and west only; the Dry Tide east and west only): a track over the moor's south
+# edge onto the Dry Tide's north edge, five tiles wide, both ways. REFINE_QUEUE asks Gemini to draw it.
+TRACK_781 = [(38 + i, 63) for i in range(5)]
+TRACK_810 = [(34 + i, 0) for i in range(5)]
+
+
+def events_781():
+    out = [at(ev(HINDMOOR_EV, page([]), page(HINDMOOR, cond=V(12), trigger='autorun'), page([], cond=V(13))), 3, 0)]
+    out += [at(ev('South Track to the Dry Tide (Ch14) %d' % (i + 1),
+                  page([to(810, 34 + i, 1, 'down')], trigger='touch', through=True)), x, y) for i, (x, y) in enumerate(TRACK_781)]
+    return out
+
+
+def events_810():
+    return [at(ev("North Track to Hindmoor's Edge (Ch14) %d" % (i + 1),
+                  page([to(781, 38 + i, 62, 'up')], trigger='touch', through=True)), x, y) for i, (x, y) in enumerate(TRACK_810)]
 
 
 def setpages_781():
-    out = {n: [page([], through=True), page(hindmoor(26 + i), cond=V(12), trigger='touch', through=True),
-               page([], cond=V(13), through=True)] for i, n in enumerate(BORDER)}
+    out = {n: [page([], through=True)] for n in BORDER}                             # Gemini's six touch tiles: the scene is HINDMOOR_EV's
     out[PIP781] = [page([], through=True), page([], 'PIP', 'down', cond=V(12)), page([], cond=V(13), through=True)]
     return out
 
@@ -1131,6 +1148,8 @@ def main():
     print('map 209: %d events' % SL.patch(FILES[209], 209, events_209(), None, TAG))
     print('map 930: %d events' % SL.patch(FILES[930], 930, events_930(), None, TAG))
     print('map 785: %d events' % SL.patch(FILES[785], 785, events_785(), None, TAG))
+    print('map 781: %d events' % SL.patch(FILES[781], 781, events_781(), None, TAG))
+    print('map 810: %d events' % SL.patch(FILES[810], 810, events_810(), None, TAG))
     print('map 770: %d embalmer call(s) dropped' % drop_elector_call())
     sets = {360: setpages_360(), 363: setpages_363(), 373: setpages_373(), 770: setpages_770(), 781: setpages_781(),
             783: setpages_783(), 785: setpages_785()}

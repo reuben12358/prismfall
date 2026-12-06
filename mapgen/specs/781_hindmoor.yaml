@@ -75,83 +75,6 @@ events:
     move: fixed
     through: true
     story: ch14
-  - commands:
-    - move:
-        who: player
-        route: [down, down]
-        wait: true
-    - move:
-        who: Pip (Hindmoor Border Stones)
-        route:
-        - through_on
-        - {speed: 4}
-        - down
-        - down
-        - down
-        - left
-        - through_off
-        - turn_left
-        wait: true
-    - move:
-        who: player
-        route: [turn_right]
-        wait: true
-    - '\pf[PIP,neutral,,Pip (Hindmoor Border Stones)]Pip: Grandad said see you to the edge. This is the edge. I checked.'
-    - move:
-        who: player
-        route: [turn_left]
-        wait: true
-    - {script: 'pbSEPlay("Anim/Wind1", 70, 70)'}
-    - raw:
-      - 203
-      - [4, 5, 2]
-    - {wait: 50}
-    - {script: pfm_pan_home(40)}
-    - move:
-        who: player
-        route: [turn_up]
-        wait: false
-    - move:
-        who: Pip (Hindmoor Border Stones)
-        route: [turn_up]
-        wait: true
-    - {script: 'pfm_sponsor_ship(:in)'}
-    - '\pf[PIP,shocked,,Pip (Hindmoor Border Stones)]Pip: That''s a sponsor ship.'
-    - {script: 'pfm_sponsor_ship(:out)'}
-    - '\pf[PIP,neutral,question,Pip (Hindmoor Border Stones)]Pip: Who''d sponsor a GRAVEYARD?'
-    - {script: 'pfm_sponsor_ship(:fog)'}
-    - var: [CH14_STEP, 13]
-    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's sledges, at first\
-        \ light, from Duneholt.)\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's\
-        \ sledges, at first light, from Duneholt.)\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — North to Gravenmoor. The\
-        \ dead have a lot to say this year. (First: Marisol's sledges, at first light, from Duneholt.)\"))\nend"}
-    - move:
-        who: Pip (Hindmoor Border Stones)
-        route:
-        - through_on
-        - {speed: 5}
-        - right
-        - right
-        - right
-        - right
-        - right
-        - {opacity: 0}
-        wait: true
-    - var: [STORY_CHAPTER, 15]
-    - {script: 'pf_chapter_card(15) if defined?(pf_chapter_card)'}
-    trigger: touch
-    move: fixed
-    cond:
-      var: [CH14_STEP, 12]
-    through: true
-    story: ch14
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH14_STEP, 13]
-    through: true
-    story: ch14
 - type: event
   name: Hindmoor Airship Cliffhanger Trigger 27
   at: [53, 27]
@@ -159,83 +82,6 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    through: true
-    story: ch14
-  - commands:
-    - move:
-        who: player
-        route: [down]
-        wait: true
-    - move:
-        who: Pip (Hindmoor Border Stones)
-        route:
-        - through_on
-        - {speed: 4}
-        - down
-        - down
-        - down
-        - left
-        - through_off
-        - turn_left
-        wait: true
-    - move:
-        who: player
-        route: [turn_right]
-        wait: true
-    - '\pf[PIP,neutral,,Pip (Hindmoor Border Stones)]Pip: Grandad said see you to the edge. This is the edge. I checked.'
-    - move:
-        who: player
-        route: [turn_left]
-        wait: true
-    - {script: 'pbSEPlay("Anim/Wind1", 70, 70)'}
-    - raw:
-      - 203
-      - [4, 5, 2]
-    - {wait: 50}
-    - {script: pfm_pan_home(40)}
-    - move:
-        who: player
-        route: [turn_up]
-        wait: false
-    - move:
-        who: Pip (Hindmoor Border Stones)
-        route: [turn_up]
-        wait: true
-    - {script: 'pfm_sponsor_ship(:in)'}
-    - '\pf[PIP,shocked,,Pip (Hindmoor Border Stones)]Pip: That''s a sponsor ship.'
-    - {script: 'pfm_sponsor_ship(:out)'}
-    - '\pf[PIP,neutral,question,Pip (Hindmoor Border Stones)]Pip: Who''d sponsor a GRAVEYARD?'
-    - {script: 'pfm_sponsor_ship(:fog)'}
-    - var: [CH14_STEP, 13]
-    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's sledges, at first\
-        \ light, from Duneholt.)\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's\
-        \ sledges, at first light, from Duneholt.)\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — North to Gravenmoor. The\
-        \ dead have a lot to say this year. (First: Marisol's sledges, at first light, from Duneholt.)\"))\nend"}
-    - move:
-        who: Pip (Hindmoor Border Stones)
-        route:
-        - through_on
-        - {speed: 5}
-        - right
-        - right
-        - right
-        - right
-        - right
-        - {opacity: 0}
-        wait: true
-    - var: [STORY_CHAPTER, 15]
-    - {script: 'pf_chapter_card(15) if defined?(pf_chapter_card)'}
-    trigger: touch
-    move: fixed
-    cond:
-      var: [CH14_STEP, 12]
-    through: true
-    story: ch14
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH14_STEP, 13]
     through: true
     story: ch14
 - type: event
@@ -247,79 +93,6 @@ events:
     move: fixed
     through: true
     story: ch14
-  - commands:
-    - move:
-        who: Pip (Hindmoor Border Stones)
-        route:
-        - through_on
-        - {speed: 4}
-        - down
-        - down
-        - down
-        - left
-        - through_off
-        - turn_left
-        wait: true
-    - move:
-        who: player
-        route: [turn_right]
-        wait: true
-    - '\pf[PIP,neutral,,Pip (Hindmoor Border Stones)]Pip: Grandad said see you to the edge. This is the edge. I checked.'
-    - move:
-        who: player
-        route: [turn_left]
-        wait: true
-    - {script: 'pbSEPlay("Anim/Wind1", 70, 70)'}
-    - raw:
-      - 203
-      - [4, 5, 2]
-    - {wait: 50}
-    - {script: pfm_pan_home(40)}
-    - move:
-        who: player
-        route: [turn_up]
-        wait: false
-    - move:
-        who: Pip (Hindmoor Border Stones)
-        route: [turn_up]
-        wait: true
-    - {script: 'pfm_sponsor_ship(:in)'}
-    - '\pf[PIP,shocked,,Pip (Hindmoor Border Stones)]Pip: That''s a sponsor ship.'
-    - {script: 'pfm_sponsor_ship(:out)'}
-    - '\pf[PIP,neutral,question,Pip (Hindmoor Border Stones)]Pip: Who''d sponsor a GRAVEYARD?'
-    - {script: 'pfm_sponsor_ship(:fog)'}
-    - var: [CH14_STEP, 13]
-    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's sledges, at first\
-        \ light, from Duneholt.)\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's\
-        \ sledges, at first light, from Duneholt.)\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — North to Gravenmoor. The\
-        \ dead have a lot to say this year. (First: Marisol's sledges, at first light, from Duneholt.)\"))\nend"}
-    - move:
-        who: Pip (Hindmoor Border Stones)
-        route:
-        - through_on
-        - {speed: 5}
-        - right
-        - right
-        - right
-        - right
-        - right
-        - {opacity: 0}
-        wait: true
-    - var: [STORY_CHAPTER, 15]
-    - {script: 'pf_chapter_card(15) if defined?(pf_chapter_card)'}
-    trigger: touch
-    move: fixed
-    cond:
-      var: [CH14_STEP, 12]
-    through: true
-    story: ch14
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH14_STEP, 13]
-    through: true
-    story: ch14
 - type: event
   name: Hindmoor Airship Cliffhanger Trigger 29
   at: [53, 29]
@@ -327,83 +100,6 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    through: true
-    story: ch14
-  - commands:
-    - move:
-        who: player
-        route: [up]
-        wait: true
-    - move:
-        who: Pip (Hindmoor Border Stones)
-        route:
-        - through_on
-        - {speed: 4}
-        - down
-        - down
-        - down
-        - left
-        - through_off
-        - turn_left
-        wait: true
-    - move:
-        who: player
-        route: [turn_right]
-        wait: true
-    - '\pf[PIP,neutral,,Pip (Hindmoor Border Stones)]Pip: Grandad said see you to the edge. This is the edge. I checked.'
-    - move:
-        who: player
-        route: [turn_left]
-        wait: true
-    - {script: 'pbSEPlay("Anim/Wind1", 70, 70)'}
-    - raw:
-      - 203
-      - [4, 5, 2]
-    - {wait: 50}
-    - {script: pfm_pan_home(40)}
-    - move:
-        who: player
-        route: [turn_up]
-        wait: false
-    - move:
-        who: Pip (Hindmoor Border Stones)
-        route: [turn_up]
-        wait: true
-    - {script: 'pfm_sponsor_ship(:in)'}
-    - '\pf[PIP,shocked,,Pip (Hindmoor Border Stones)]Pip: That''s a sponsor ship.'
-    - {script: 'pfm_sponsor_ship(:out)'}
-    - '\pf[PIP,neutral,question,Pip (Hindmoor Border Stones)]Pip: Who''d sponsor a GRAVEYARD?'
-    - {script: 'pfm_sponsor_ship(:fog)'}
-    - var: [CH14_STEP, 13]
-    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's sledges, at first\
-        \ light, from Duneholt.)\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's\
-        \ sledges, at first light, from Duneholt.)\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — North to Gravenmoor. The\
-        \ dead have a lot to say this year. (First: Marisol's sledges, at first light, from Duneholt.)\"))\nend"}
-    - move:
-        who: Pip (Hindmoor Border Stones)
-        route:
-        - through_on
-        - {speed: 5}
-        - right
-        - right
-        - right
-        - right
-        - right
-        - {opacity: 0}
-        wait: true
-    - var: [STORY_CHAPTER, 15]
-    - {script: 'pf_chapter_card(15) if defined?(pf_chapter_card)'}
-    trigger: touch
-    move: fixed
-    cond:
-      var: [CH14_STEP, 12]
-    through: true
-    story: ch14
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH14_STEP, 13]
     through: true
     story: ch14
 - type: event
@@ -415,83 +111,6 @@ events:
     move: fixed
     through: true
     story: ch14
-  - commands:
-    - move:
-        who: player
-        route: [up, up]
-        wait: true
-    - move:
-        who: Pip (Hindmoor Border Stones)
-        route:
-        - through_on
-        - {speed: 4}
-        - down
-        - down
-        - down
-        - left
-        - through_off
-        - turn_left
-        wait: true
-    - move:
-        who: player
-        route: [turn_right]
-        wait: true
-    - '\pf[PIP,neutral,,Pip (Hindmoor Border Stones)]Pip: Grandad said see you to the edge. This is the edge. I checked.'
-    - move:
-        who: player
-        route: [turn_left]
-        wait: true
-    - {script: 'pbSEPlay("Anim/Wind1", 70, 70)'}
-    - raw:
-      - 203
-      - [4, 5, 2]
-    - {wait: 50}
-    - {script: pfm_pan_home(40)}
-    - move:
-        who: player
-        route: [turn_up]
-        wait: false
-    - move:
-        who: Pip (Hindmoor Border Stones)
-        route: [turn_up]
-        wait: true
-    - {script: 'pfm_sponsor_ship(:in)'}
-    - '\pf[PIP,shocked,,Pip (Hindmoor Border Stones)]Pip: That''s a sponsor ship.'
-    - {script: 'pfm_sponsor_ship(:out)'}
-    - '\pf[PIP,neutral,question,Pip (Hindmoor Border Stones)]Pip: Who''d sponsor a GRAVEYARD?'
-    - {script: 'pfm_sponsor_ship(:fog)'}
-    - var: [CH14_STEP, 13]
-    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's sledges, at first\
-        \ light, from Duneholt.)\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's\
-        \ sledges, at first light, from Duneholt.)\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — North to Gravenmoor. The\
-        \ dead have a lot to say this year. (First: Marisol's sledges, at first light, from Duneholt.)\"))\nend"}
-    - move:
-        who: Pip (Hindmoor Border Stones)
-        route:
-        - through_on
-        - {speed: 5}
-        - right
-        - right
-        - right
-        - right
-        - right
-        - {opacity: 0}
-        wait: true
-    - var: [STORY_CHAPTER, 15]
-    - {script: 'pf_chapter_card(15) if defined?(pf_chapter_card)'}
-    trigger: touch
-    move: fixed
-    cond:
-      var: [CH14_STEP, 12]
-    through: true
-    story: ch14
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH14_STEP, 13]
-    through: true
-    story: ch14
 - type: event
   name: Hindmoor Airship Cliffhanger Trigger 31
   at: [53, 31]
@@ -499,83 +118,6 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    through: true
-    story: ch14
-  - commands:
-    - move:
-        who: player
-        route: [up, up, up]
-        wait: true
-    - move:
-        who: Pip (Hindmoor Border Stones)
-        route:
-        - through_on
-        - {speed: 4}
-        - down
-        - down
-        - down
-        - left
-        - through_off
-        - turn_left
-        wait: true
-    - move:
-        who: player
-        route: [turn_right]
-        wait: true
-    - '\pf[PIP,neutral,,Pip (Hindmoor Border Stones)]Pip: Grandad said see you to the edge. This is the edge. I checked.'
-    - move:
-        who: player
-        route: [turn_left]
-        wait: true
-    - {script: 'pbSEPlay("Anim/Wind1", 70, 70)'}
-    - raw:
-      - 203
-      - [4, 5, 2]
-    - {wait: 50}
-    - {script: pfm_pan_home(40)}
-    - move:
-        who: player
-        route: [turn_up]
-        wait: false
-    - move:
-        who: Pip (Hindmoor Border Stones)
-        route: [turn_up]
-        wait: true
-    - {script: 'pfm_sponsor_ship(:in)'}
-    - '\pf[PIP,shocked,,Pip (Hindmoor Border Stones)]Pip: That''s a sponsor ship.'
-    - {script: 'pfm_sponsor_ship(:out)'}
-    - '\pf[PIP,neutral,question,Pip (Hindmoor Border Stones)]Pip: Who''d sponsor a GRAVEYARD?'
-    - {script: 'pfm_sponsor_ship(:fog)'}
-    - var: [CH14_STEP, 13]
-    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's sledges, at first\
-        \ light, from Duneholt.)\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's\
-        \ sledges, at first light, from Duneholt.)\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — North to Gravenmoor. The\
-        \ dead have a lot to say this year. (First: Marisol's sledges, at first light, from Duneholt.)\"))\nend"}
-    - move:
-        who: Pip (Hindmoor Border Stones)
-        route:
-        - through_on
-        - {speed: 5}
-        - right
-        - right
-        - right
-        - right
-        - right
-        - {opacity: 0}
-        wait: true
-    - var: [STORY_CHAPTER, 15]
-    - {script: 'pf_chapter_card(15) if defined?(pf_chapter_card)'}
-    trigger: touch
-    move: fixed
-    cond:
-      var: [CH14_STEP, 12]
-    through: true
-    story: ch14
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH14_STEP, 13]
     through: true
     story: ch14
 - type: event
@@ -776,4 +318,140 @@ events:
   at: [17, 11]
   item: NUGGET
   hidden: true
+- type: event
+  name: Who'd Sponsor a Graveyard? (Ch14)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: pfm_fade_out(12)}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(53, 28)'}
+        - turn_left
+        wait: true
+    - {wait: 10}
+    - {script: pfm_fade_in(20)}
+    - move:
+        who: Pip (Hindmoor Border Stones)
+        route:
+        - through_on
+        - {speed: 4}
+        - down
+        - down
+        - down
+        - left
+        - through_off
+        - turn_left
+        wait: true
+    - move:
+        who: player
+        route: [turn_right]
+        wait: true
+    - '\pf[PIP,neutral,,Pip (Hindmoor Border Stones)]Pip: Grandad said see you to the edge. This is the edge. I checked.'
+    - move:
+        who: player
+        route: [turn_left]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Wind1", 70, 70)'}
+    - raw:
+      - 203
+      - [4, 5, 2]
+    - {wait: 50}
+    - {script: pfm_pan_home(40)}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: false
+    - move:
+        who: Pip (Hindmoor Border Stones)
+        route: [turn_up]
+        wait: true
+    - {script: 'pfm_sponsor_ship(:in)'}
+    - '\pf[PIP,shocked,,Pip (Hindmoor Border Stones)]Pip: That''s a sponsor ship.'
+    - {script: 'pfm_sponsor_ship(:out)'}
+    - '\pf[PIP,neutral,question,Pip (Hindmoor Border Stones)]Pip: Who''d sponsor a GRAVEYARD?'
+    - {script: 'pfm_sponsor_ship(:fog)'}
+    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's sledges, at first\
+        \ light, from Duneholt.)\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's\
+        \ sledges, at first light, from Duneholt.)\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — North to Gravenmoor. The\
+        \ dead have a lot to say this year. (First: Marisol's sledges, at first light, from Duneholt.)\"))\nend"}
+    - move:
+        who: Pip (Hindmoor Border Stones)
+        route:
+        - through_on
+        - {speed: 5}
+        - right
+        - right
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: true
+    - var: [CH14_STEP, 13]
+    - var: [STORY_CHAPTER, 15]
+    - {script: 'pf_chapter_card(15) if defined?(pf_chapter_card)'}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH14_STEP, 12]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 13]
+  at: [3, 0]
+  story: ch14
+- type: event
+  name: South Track to the Dry Tide (Ch14) 1
+  pages:
+  - commands:
+    - transfer: {map: 810, x: 34, y: 1, dir: down}
+    trigger: touch
+    move: fixed
+    through: true
+  at: [38, 63]
+  story: ch14
+- type: event
+  name: South Track to the Dry Tide (Ch14) 2
+  pages:
+  - commands:
+    - transfer: {map: 810, x: 35, y: 1, dir: down}
+    trigger: touch
+    move: fixed
+    through: true
+  at: [39, 63]
+  story: ch14
+- type: event
+  name: South Track to the Dry Tide (Ch14) 3
+  pages:
+  - commands:
+    - transfer: {map: 810, x: 36, y: 1, dir: down}
+    trigger: touch
+    move: fixed
+    through: true
+  at: [40, 63]
+  story: ch14
+- type: event
+  name: South Track to the Dry Tide (Ch14) 4
+  pages:
+  - commands:
+    - transfer: {map: 810, x: 37, y: 1, dir: down}
+    trigger: touch
+    move: fixed
+    through: true
+  at: [41, 63]
+  story: ch14
+- type: event
+  name: South Track to the Dry Tide (Ch14) 5
+  pages:
+  - commands:
+    - transfer: {map: 810, x: 38, y: 1, dir: down}
+    trigger: touch
+    move: fixed
+    through: true
+  at: [42, 63]
+  story: ch14
 raw: data/raw/781.npy

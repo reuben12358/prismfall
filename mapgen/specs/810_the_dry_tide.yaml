@@ -209,4 +209,54 @@ events:
   at: [32, 46]
   item: STARDUST
   hidden: true
+- type: event
+  name: North Track to Hindmoor's Edge (Ch14) 1
+  pages:
+  - commands:
+    - transfer: {map: 781, x: 38, y: 62, dir: up}
+    trigger: touch
+    move: fixed
+    through: true
+  at: [34, 0]
+  story: ch14
+- type: event
+  name: North Track to Hindmoor's Edge (Ch14) 2
+  pages:
+  - commands:
+    - transfer: {map: 781, x: 39, y: 62, dir: up}
+    trigger: touch
+    move: fixed
+    through: true
+  at: [35, 0]
+  story: ch14
+- type: event
+  name: North Track to Hindmoor's Edge (Ch14) 3
+  pages:
+  - commands:
+    - transfer: {map: 781, x: 40, y: 62, dir: up}
+    trigger: touch
+    move: fixed
+    through: true
+  at: [36, 0]
+  story: ch14
+- type: event
+  name: North Track to Hindmoor's Edge (Ch14) 4
+  pages:
+  - commands:
+    - transfer: {map: 781, x: 41, y: 62, dir: up}
+    trigger: touch
+    move: fixed
+    through: true
+  at: [37, 0]
+  story: ch14
+- type: event
+  name: North Track to Hindmoor's Edge (Ch14) 5
+  pages:
+  - commands:
+    - transfer: {map: 781, x: 42, y: 62, dir: up}
+    trigger: touch
+    move: fixed
+    through: true
+  at: [38, 0]
+  story: ch14
 raw: data/raw/810.npy
