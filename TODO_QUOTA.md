@@ -392,6 +392,10 @@ batch6c_zenith_spire.py); proof `mapgen/puzzles/galepost.py`; engine plan `tools
   730 boarding -> 732 mail-ship 0 -> 1 -> the Cloudstair (725's two dampers) -> 320 arrival 2 -> ... -> the broadcast 6;
   CH12_FROM=raid with :send and with :burn -> the raid 7 -> K5 8 -> Status -> dawn news -> Interlude III on 983 (Sign) 9
   -> 740 "Half a Second" 10, V102 13. The verifying walk from ch11_end (writes ch12_end) waits on the Ch9-11 chain.
+- [x] **2026-12-06 VERIFYING WALK (ch12/010, 1066 s, no frames): ch11_end -> ch12_end, zero hand-set steps, zero teleports.**
+  Starts at CH12_STEP 1 on 732 (the mail-ship 0 -> 1 plays at the end of the Ch11 walk, before ch11_end is saved) ->
+  the Cloudstair -> 2 on 320 -> 3 on 325 -> 4 on 326 -> Gym 11 walked -> 5 on 333 -> Midnight -> 6 on 746 -> 7 on 325 ->
+  8 on 332 (:keep) -> Status, the dawn news -> Interlude III on 983 (Sign) 9 -> 10 on 740, V102 13. Battles auto-won.
 - [ ] **(superseded 2026-12-04, see the lines above) Still on a hand-set step:**
   - **0 -> 1, the mail-ship.** Nothing sets V133 = 1, so 320's arrival never plays in a real game. 730's "Gale Post
     Loader (Airship to 732)" flies the PC to 732; the Captain's Mate's scene (the Wyrm in the storm wall, the mooring
