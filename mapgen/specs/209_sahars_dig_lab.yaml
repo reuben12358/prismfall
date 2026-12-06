@@ -115,8 +115,9 @@ events:
         \ rescue false }\nif found.empty?\n  pbMessage(_INTL(\"Fossil Tech: Bring me any fossil or Old Amber from Ossaria's sands or mines, and our revival rig will\
         \ wake it up!\"))\nelse\n  cmds = found.map { |_it, _sp, nm| nm } + [_INTL(\"Never mind\")]\n  choice = pbMessage(_INTL(\"Fossil Tech: Oho! You've got fossils\
         \ in your pack! Which one should I revive?\"), cmds, cmds.length)\n  if choice >= 0 && choice < found.length\n    it, sp, nm = found[choice]\n    pbMessage(_INTL(\"\
-        Fossil Tech: Initializing the sandstone resonance tank for your {1}...\", nm))\n    pbSEPlay(\"Mining reveal\")\n    pbWait(18)\n    $bag.remove(it, 1)\n\
+        Fossil Tech: Initializing the sandstone resonance tank for your {1}...\", nm))\n    pbSEPlay(\"Mining reveal\")\n    pbWait(0.9)\n    $bag.remove(it, 1)\n\
         \    pbAddPokemon(sp, 20)\n    pbMessage(_INTL(\"Fossil Tech: Alive and kicking! The desert keeps everything — and we help give it back.\"))\n  end\nend"}
+    story: fixes
 - type: sign
   name: Kevin
   at: [6, 9]

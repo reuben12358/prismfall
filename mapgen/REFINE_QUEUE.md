@@ -702,3 +702,32 @@ Seen on the way, yours to judge:
 - `pf_meridian_airship.png` is navy; the script's ship is "Meridian white with a gold sunburst". The layer draws the
   FELLOWSHIP CHAMPION SERIES banner under it in code.
 - Still open from the first Ch14 walk: 360 (11, 45), the lip of the waterfall, is walkable.
+
+## 2026-12-06 (Claude): P0, a crash on entering Gym 14, and waits written as frames
+
+**The game closes on entering 391 (the Living Nave): "stack level too deep".** The Ch15 walk hit it. A PARALLEL event
+that calls `pbWait` (or `pbMessage`, `pbFadeOutIn`) inside its Script command re-enters itself: the wait keeps the map
+updating, the map updates the event, the event's interpreter is still on the same command and runs the script again.
+Five events had it, all in your gym layouts:
+- 391 `Living Nave Pew Sync`, 392 `Dead Nave Twin Sync` (`gravenmoor_gym.py`)
+- 452 `Midnight Ballroom Clock`, 471 `Magma Tide Clock (471)`, 473 `Magma Tide Clock (473)`
+
+What I did, so the walk could go on: `mapgen/layouts/story_fixes.py` (a story layer, re-applied by
+`tools/rerun_story_layers.sh`) takes every `pbWait(...)` line out of those five parallel scripts and puts one Wait
+command after the script (`{'wait': 4}` for the two syncs, `{'wait': 1}` for the clocks). Nothing else in the scripts
+changed. `~Prismfall Base Fixes/006` also stops any interpreter being updated from inside itself. **Please make the
+same change in your layouts** (a parallel page polls with `{'wait': n}` after the script, never `pbWait` inside it), so
+a regeneration does not depend on the layer.
+
+**`pbWait(n)` counts SECONDS in v21.1, not frames.** `pbWait(20)` is twenty seconds with the controls held. Two action
+events had whole-number waits, also changed by the layer to the frames they meant: 209 `Fossil Technician`
+`pbWait(18)` -> `pbWait(0.9)`, 756 `Kingsmead Horse-Fair Steward` `pbWait(12)` -> `pbWait(0.6)`.
+
+**522, Two in the Orchard could not be triggered** (see `story_gameovers.py`): Juno stood two tiles from the Veil. She
+is at (3, 35) now, against the shimmer. If you re-dress 522, keep (3, 35) and (4, 35) walkable and side by side.
+
+**Game overs with no checkpoint on their map** (Load last save goes back to the player's own last save, however old):
+300 Thin Ice, 309 Weather, 425 Into the Line, 440 Fair Bargain, 443 Stay Out, 487 Early Crown, 743 Looking Back (its
+checkpoint is on 742), 826 The Throne, 865 Liar's Pyre, 960 Welcome Behind, 963 Long Live the King, 983 Fine Print.
+For the ones in your trigger scripts, `Prismfall.checkpoint(false)` as the first line of the scene (before the first
+warning, never after the fatal answer) is all it takes; I will add it by layer where the clips show it is missing.

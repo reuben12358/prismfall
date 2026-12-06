@@ -158,6 +158,22 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch14story")
       end
     end
 
+    # One mirror, used once. Two earlier runs ended with a gate dark after every press had reported ok, so the press is
+    # checked against the mirror's own state (self switch A) and, like a player whose press did nothing, made again.
+    def c14_mirror(label, map, x, y)
+      ev = $game_map.events.values.find { |e| e.x == x && e.y == y && e.name.start_with?("Mirror") }
+      c14_fail("#{label}: no mirror at #{x},#{y} on #{map}") if !ev
+      key = [map, ev.id, "A"]
+      3.times do |n|
+        before = $game_self_switches[key] ? true : false
+        c14_step((n == 0) ? label : "#{label} (pressed again: try #{n + 1})", map, x, y, :use)
+        after = $game_self_switches[key] ? true : false
+        log("RESULT #{label}: #{ev.name} A #{before} -> #{after}#{(after == before) ? ' (NOT TURNED)' : ''}")
+        return true if after != before
+      end
+      c14_fail("#{label}: the mirror did not turn in three presses")
+    end
+
     def c14_state
       return "map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y} CH14_STEP=#{$game_variables[135]} " \
              "V109=#{$game_variables[109]} S138=#{$game_switches[138]} S139=#{$game_switches[139]} S140=#{$game_switches[140]}"
@@ -491,18 +507,18 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch14story")
               "V365=#{$game_variables[365]} player=#{$game_player.x},#{$game_player.y} dir=#{$game_player.direction} | #{txt.join(' ')}")
         end
         g13.call("on entry")
-        c14_step("370 T1", 370, 9, 11, :use)
+        c14_mirror("370 T1", 370, 9, 11)
         g13.call("after T1")
-        c14_step("370 T2", 370, 9, 8, :use)
+        c14_mirror("370 T2", 370, 9, 8)
         g13.call("after T2")
         c14_step("370 north gate", 370, 12, 5, :touch, [], 371)
         c14_settle
         g13.call("371 on entry")
-        c14_step("371 M2", 371, 12, 8, :use)
+        c14_mirror("371 M2", 371, 12, 8)
         g13.call("after 371 M2")
-        c14_step("371 M3", 371, 18, 8, :use)
+        c14_mirror("371 M3", 371, 18, 8)
         g13.call("after 371 M3")
-        c14_step("371 M4", 371, 18, 15, :use)
+        c14_mirror("371 M4", 371, 18, 15)
         g13.call("after 371 M4")
         log("RESULT 371: S365=#{$game_switches[365]}")
         c14_step("371 north gate", 371, 15, 5, :touch, [], 372)

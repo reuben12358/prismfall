@@ -47,7 +47,9 @@ events:
     commands:
     - {script: "if !$game_temp.instance_variable_get(:@g14_391_synced)\n  $game_temp.instance_variable_set(:@g14_391_synced, true)\nif defined?(PrismfallPuzzles)\
         \ && PrismfallPuzzles.store[:g14_pews]\n  PrismfallPuzzles.store[:g14_pews].each do |nm, (px, py)|\n    ev = pfp_ev(nm)\n    ev.moveto(px, py) if ev && (ev.x\
-        \ != px || ev.y != py)\n  end\nend\n$game_map.need_refresh = true\npbWait(4)\nend\npbWait(20)\n"}
+        \ != px || ev.y != py)\n  end\nend\n$game_map.need_refresh = true\nend\n"}
+    - {wait: 4}
+    story: fixes
 - type: event
   name: Pew1L
   at: [13, 19]

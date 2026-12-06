@@ -26,7 +26,9 @@ events:
         \  covered = {}\n  pews.each_value { |xy| covered[xy] = true }\n  $game_map.events.each_value do |ev|\n    if ev.name.start_with?(\"CryptPit_\")\n      $game_self_switches[[392,\
         \ ev.id, \"A\"]] = covered[[ev.x, ev.y]] ? true : false\n    elsif pews.key?(ev.name)\n      px, py = pews[ev.name]\n      on_pit = (py == 17 || py == 11)\
         \ && (px >= 9 && px <= 19)\n      if on_pit\n        $game_self_switches[[392, ev.id, \"A\"]] = true\n        ev.moveto(0, 1)\n      else\n        $game_self_switches[[392,\
-        \ ev.id, \"A\"]] = false\n        ev.moveto(px, py)\n      end\n    end\n  end\n  $game_map.need_refresh = true\nend\npbWait(15)"}
+        \ ev.id, \"A\"]] = false\n        ev.moveto(px, py)\n      end\n    end\n  end\n  $game_map.need_refresh = true\nend\n"}
+    - {wait: 4}
+    story: fixes
 - type: event
   name: Door to Requiem Crypt (393)
   at: [14, 5]

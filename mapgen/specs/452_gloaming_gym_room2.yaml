@@ -36,13 +36,15 @@ events:
   - trigger: parallel
     through: true
     commands:
-    - {script: "if $game_switches[386] || $game_switches[301]\n  pbWait(0.2)\nelse\n  px = $game_player.x; py = $game_player.y\n  if py >= 20\n    $game_variables[385]\
-        \ = 0\n    @pf_ball_last = [px, py]\n  else\n    @pf_ball_last ||= [px, py]\n    if @pf_ball_last != [px, py]\n      @pf_ball_last = [px, py]\n      $game_variables[385]\
+    - {script: "if $game_switches[386] || $game_switches[301]\nelse\n  px = $game_player.x; py = $game_player.y\n  if py >= 20\n    $game_variables[385] = 0\n   \
+        \ @pf_ball_last = [px, py]\n  else\n    @pf_ball_last ||= [px, py]\n    if @pf_ball_last != [px, py]\n      @pf_ball_last = [px, py]\n      $game_variables[385]\
         \ += 1\n      limit = (defined?(Prismfall::Difficulty) && Prismfall::Difficulty.current == :CASUAL rescue false) ? 60 : 40\n      if $game_variables[385]\
         \ == limit - 10\n        pbSEPlay(\"Anim/HealBell\", 60, 80) rescue nil\n      elsif $game_variables[385] >= limit\n        pbSEPlay(\"Anim/HealBell\", 90,\
         \ 65) rescue nil\n        pbMessage(_INTL(\"BONG! The midnight clock strikes twelve — the ballroom spell breaks! Back to the foyer!\"))\n        $game_variables[385]\
         \ = 0\n        pbFadeOutIn do\n          $game_player.moveto(14, 22)\n          $game_player.turn_up\n        end\n        @pf_ball_last = [14, 22]\n    \
-        \  end\n    end\n  end\n  pbWait(0.05)\nend"}
+        \  end\n    end\n  end\nend"}
+    - {wait: 1}
+    story: fixes
 - type: event
   name: West Silver Stair to Room 3 (453)
   at: [6, 6]

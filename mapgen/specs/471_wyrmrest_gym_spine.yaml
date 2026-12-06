@@ -44,15 +44,17 @@ events:
   - trigger: parallel
     through: true
     commands:
-    - {script: "if $game_switches[394] || $game_switches[301]\n  $game_variables[390] = 0\n  pbWait(0.2)\nelse\n  px = $game_player.x; py = $game_player.y\n  @pf_t_last\
-        \ ||= [px, py]\n  @pf_t_cnt ||= 0\n  if @pf_t_last != [px, py]\n    @pf_t_last = [px, py]\n    win = (defined?(Prismfall::Difficulty) && Prismfall::Difficulty.current\
+    - {script: "if $game_switches[394] || $game_switches[301]\n  $game_variables[390] = 0\nelse\n  px = $game_player.x; py = $game_player.y\n  @pf_t_last ||= [px,\
+        \ py]\n  @pf_t_cnt ||= 0\n  if @pf_t_last != [px, py]\n    @pf_t_last = [px, py]\n    win = (defined?(Prismfall::Difficulty) && Prismfall::Difficulty.current\
         \ == :CASUAL rescue false) ? 15 : 10\n    @pf_t_cnt = (@pf_t_cnt + 1) % (win * 2)\n    phase = (@pf_t_cnt >= win) ? 1 : 0\n    rem = win - (@pf_t_cnt % win)\n\
         \    if rem <= 3 && phase == 0\n      pbSEPlay(\"Anim/Fire1\", 55, 110 + (3 - rem) * 15) rescue nil\n    end\n    if $game_variables[390].to_i != phase\n\
         \      $game_variables[390] = phase\n      $game_map.need_refresh = true\n      pbSEPlay(phase == 1 ? \"Anim/Fire4\" : \"Anim/Rock2\", 70, 90) rescue nil\n\
         \      # Safety net: if player stands on a crust tile when High Tide hits, bounce gently to nearest safe ledge!\n      if phase == 1 && (py == 17 && (px ==\
         \ 9 || px == 10))\n        pbMessage(_INTL(\"The magma tide surges! You leap back onto the firm rock ledge!\"))\n        $game_player.moveto(11, 17)\n   \
         \     @pf_t_last = [11, 17]\n      elsif phase == 1 && (py == 9 && px >= 18 && px <= 20)\n        pbMessage(_INTL(\"The magma tide surges! You leap back onto\
-        \ the central shelf!\"))\n        $game_player.moveto(17, 9)\n        @pf_t_last = [17, 9]\n      end\n    end\n  end\n  pbWait(0.05)\nend"}
+        \ the central shelf!\"))\n        $game_player.moveto(17, 9)\n        @pf_t_last = [17, 9]\n      end\n    end\n  end\nend"}
+    - {wait: 1}
+    story: fixes
 - type: event
   name: Tide Crust A 9,17
   at: [9, 17]

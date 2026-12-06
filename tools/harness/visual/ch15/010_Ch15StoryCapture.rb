@@ -471,7 +471,12 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch15story")
       c15_names
       t0 = System.uptime
       self.every = (ENV["CH15_EVERY"] || "120").to_i
-      if from == ""
+      resumed = false
+      if from == "" && ENV["CH15_RESUME"].to_s == "1" && c15_chain_load("ch15_mid_gym")
+        # a second sitting: the save this same walk wrote outside the Cathedral (CH15_STEP 4), from ch14_end; reports say so
+        resumed = true
+        log("RESULT resumed from ch15_mid_gym, written earlier by this same walk from ch14_end")
+      elsif from == ""
         c15_fail("no save ch14_end in #{Ch15Cap::CHAIN_DIR} (the Ch14 walk writes it); CH15_FROM=hindmoor walks from a hand-built copy of that state") if !c15_chain_load("ch14_end")
       elsif from == "hindmoor"                             # Ch14's end state, BUILT BY HAND (not the chain; the log says so)
         pbChangePlayer(1)
@@ -493,41 +498,44 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch15story")
       self.auto = true
       c15_shots_on
       c15_run(40, 40) { true }
-      # --- Hindmoor's border stones: south by the track, the Dry Tide, Duneholt's bazaar at first light
-      c15_travel([810, 200], "the track south, the Dry Tide")
-      c15_settle
-      c15_onto("the green awnings (War 2)", 200, c15_evs("Green awnings"))
-      c15_until("the convoy: the camp, the dunes, the Convoy marker") { $game_map.map_id == 925 && pfm_get(:ch15_convoy) == :steam }
-      log("RESULT :war_convoy = #{pf_choice(:war_convoy).inspect}; sledges following=#{(!pf_echo_follow(:off?)).inspect}")
-      # --- point into the steam: the patrol drops in on the way; off the west edge, the trench-head, the skiff
-      n0 = Ch15Cap.battles.length
-      c15_edge(4, nil, "into the steam")
-      c15_until("the patrol, the trench-head (-> 1), Odessa's skiff") { $game_variables[136] >= 1 && $game_map.map_id == 780 }
-      log("RESULT convoy: battles=#{Ch15Cap.battles[n0..-1].inspect} convoy=#{pfm_get(:ch15_convoy).inspect} " \
-          "Sledge=#{$player.party.find { |pk| pk.species == :FRIGIBAX }&.name.inspect}")
-      # --- the Jawbone Ridge on foot: Vigil, the Center's board
-      c15_travel([770, 771], "the Jawbone Ridge, Vigil")
-      c15_wait_step(2, "the Siege news")
-      c15_settle
-      c15_travel([770, 781, 790, 380], "Hindmoor, the Downflame Road")
-      c15_wait_step(3, "Louder", 30000)
-      c15_settle
-      # --- Vane Hall: the five rooms in the night's order
-      c15_travel([383], "up the hill")
-      c15_scene("Vane Hall (entrance)", "Vane Hall: Kestrel in the hall")
-      [[2, 14, 9, 23], [11, 6, 21, 10], [23, 6, 30, 10], [23, 14, 30, 23], [11, 14, 21, 22]].each_with_index do |(x1, y1, x2, y2), i|
-        cells = (x1..x2).flat_map { |x| (y1..y2).map { |y| [x, y] } }
-        Ch15Cap.travel = true
-        ok, f = c15_go(cells, :touch, 20000, exact: true)
-        Ch15Cap.travel = false
-        done = -> { (i == 4) ? $game_variables[136] >= 4 : pfm_get(:vane_step).to_i == i + 1 }
-        f += c15_run(12000) { done.call && c15_idle? }
-        log("RESULT Vane Hall room #{i + 1}: ok=#{ok} vane_step=#{pfm_get(:vane_step).inspect} #{c15_state} frames=#{f}")
-        c15_fail("Vane Hall room #{i + 1} did not play") if !done.call
+      if !resumed
+        # --- Hindmoor's border stones: south by the track, the Dry Tide, Duneholt's bazaar at first light
+        c15_travel([810, 200], "the track south, the Dry Tide")
+        c15_settle
+        c15_onto("the green awnings (War 2)", 200, c15_evs("Green awnings"))
+        c15_until("the convoy: the camp, the dunes, the Convoy marker") { $game_map.map_id == 925 && pfm_get(:ch15_convoy) == :steam }
+        log("RESULT :war_convoy = #{pf_choice(:war_convoy).inspect}; sledges following=#{(!pf_echo_follow(:off?)).inspect}")
+        # --- point into the steam: the patrol drops in on the way; off the west edge, the trench-head, the skiff
+        n0 = Ch15Cap.battles.length
+        c15_edge(4, nil, "into the steam")
+        c15_until("the patrol, the trench-head (-> 1), Odessa's skiff") { $game_variables[136] >= 1 && $game_map.map_id == 780 }
+        log("RESULT convoy: battles=#{Ch15Cap.battles[n0..-1].inspect} convoy=#{pfm_get(:ch15_convoy).inspect} " \
+            "Sledge=#{$player.party.find { |pk| pk.species == :FRIGIBAX }&.name.inspect}")
+        # --- the Jawbone Ridge on foot: Vigil, the Center's board
+        c15_travel([770, 771], "the Jawbone Ridge, Vigil")
+        c15_wait_step(2, "the Siege news")
+        c15_settle
+        c15_travel([770, 781, 790, 380], "Hindmoor, the Downflame Road")
+        c15_wait_step(3, "Louder", 30000)
+        c15_settle
+        # --- Vane Hall: the five rooms in the night's order
+        c15_travel([383], "up the hill")
+        c15_scene("Vane Hall (entrance)", "Vane Hall: Kestrel in the hall")
+        [[2, 14, 9, 23], [11, 6, 21, 10], [23, 6, 30, 10], [23, 14, 30, 23], [11, 14, 21, 22]].each_with_index do |(x1, y1, x2, y2), i|
+          cells = (x1..x2).flat_map { |x| (y1..y2).map { |y| [x, y] } }
+          Ch15Cap.travel = true
+          ok, f = c15_go(cells, :touch, 20000, exact: true)
+          Ch15Cap.travel = false
+          done = -> { (i == 4) ? $game_variables[136] >= 4 : pfm_get(:vane_step).to_i == i + 1 }
+          f += c15_run(12000) { done.call && c15_idle? }
+          log("RESULT Vane Hall room #{i + 1}: ok=#{ok} vane_step=#{pfm_get(:vane_step).inspect} #{c15_state} frames=#{f}")
+          c15_fail("Vane Hall room #{i + 1} did not play") if !done.call
+        end
+        c15_settle
+        # --- Gym 14 on the proof's routes (mapgen/puzzles/cathedral.py): one pew bridges the north crypt
+        c15_travel([380], "out of Vane Hall")
+        c15_chain_save("ch15_mid_gym") if from == ""
       end
-      c15_settle
-      # --- Gym 14 on the proof's routes (mapgen/puzzles/cathedral.py): one pew bridges the north crypt
-      c15_travel([380], "out of Vane Hall")
       c15_onto("the Cathedral doors", 380, [c15_ev("Hollow Cathedral Gym 14 Door (390)")], want: 390)
       Ch15Cap.free_touch = true
       n0 = Ch15Cap.battles.length

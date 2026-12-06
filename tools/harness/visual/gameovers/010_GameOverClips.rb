@@ -237,7 +237,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
   end
 
   class Battle::Scene
-    alias go_pbShowCommands pbShowCommands unless method_defined?(:go_pbShowCommands)
+    alias go_scene_pbShowCommands pbShowCommands unless method_defined?(:go_scene_pbShowCommands)   # not go_pbShowCommands: that is the map's (above)
     def pbShowCommands(msg, commands, defaultValue)
       if DemoRun.auto && commands && commands.length > 1
         GoCap.on_message(msg)
@@ -247,12 +247,12 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
         GoCap.last_down = DemoRun.frame + 60
         GoCap.last_press = DemoRun.frame + 40
         GoCap.in_cmd = true
-        ret = go_pbShowCommands(msg, commands, defaultValue)
+        ret = go_scene_pbShowCommands(msg, commands, defaultValue)
         GoCap.in_cmd = false
         GoCap.downs = 0
         return ret
       end
-      return go_pbShowCommands(msg, commands, defaultValue)
+      return go_scene_pbShowCommands(msg, commands, defaultValue)
     end
   end
 
@@ -337,6 +337,15 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
     def g_dispose
       ($scene.dispose if $scene.is_a?(Scene_Map) && $scene.instance_variable_get(:@spritesetGlobal)) rescue nil
       GoCap.old_scene = nil
+      # $game_temp outlives Game.start_new / Game.load: a clip that ended mid-message (a timeout) left its flags set,
+      # and the next clip's first text command then waited for ever on a box that was not there (Sweet Tooth)
+      if $game_temp
+        $game_temp.message_window_showing = false
+        $game_temp.in_battle = false
+        $game_temp.in_menu = false
+        $game_temp.title_screen_calling = false
+      end
+      (Prismfall::GameOver.pending_reload = false) rescue nil
     end
 
     def g_place(map, x, y, dir)
@@ -365,8 +374,41 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
                        DemoRun.mon(:GARDEVOIR, level, [:PSYCHIC, :MOONBLAST, :THUNDERBOLT, :PROTECT])]
       badges.times { |i| $player.badges[i] = true }
       yield if block_given?
+      x, y, dir = g_spot(map, x, y) if x.is_a?(String)          # "event name", steps away
       g_place(map, x, y, dir)
       log("RESULT #{GoCap.key} start: HAND-BUILT new game on #{map} at #{x},#{y}")
+    end
+
+    # Where a hand-built clip begins: a walkable tile with nothing on it, `dist` steps on foot from the named event,
+    # found on the map itself (so a re-dressed room moves the start with it). [x, y, facing].
+    def g_spot(map, name, dist)
+      m = Game_Map.new
+      m.setup(map)
+      ev = m.events.values.find { |e| e.name == name }
+      raise "no event #{name.inspect} on map #{map}" if !ev
+      solid = lambda { |x, y| m.events.values.any? { |e| e.at_coordinate?(x, y) && !e.through && e.character_name != "" } }
+      touchy = lambda { |x, y| m.events.values.any? { |e| e.at_coordinate?(x, y) && [1, 2, 3].include?(e.trigger) } }
+      seen = { [ev.x, ev.y] => 0 }
+      q = [[ev.x, ev.y]]
+      best = nil
+      until q.empty?
+        cx, cy = q.shift
+        n = seen[[cx, cy]]
+        best = [cx, cy] if n >= 1 && !touchy.call(cx, cy) && (best.nil? || n > seen[best])
+        next if n >= dist
+        [[0, 1, 2], [-1, 0, 4], [1, 0, 6], [0, -1, 8]].each do |dx, dy, d|
+          nx, ny = cx + dx, cy + dy
+          next if !m.valid?(nx, ny) || seen[[nx, ny]] || solid.call(nx, ny)
+          next if !m.passable?(nx, ny, 10 - d)
+          next if n > 0 && !m.passable?(cx, cy, d)
+          seen[[nx, ny]] = n + 1
+          q << [nx, ny]
+        end
+      end
+      raise "no free tile within #{dist} steps of #{name.inspect} on map #{map}" if !best
+      dx, dy = ev.x - best[0], ev.y - best[1]
+      dir = (dx.abs > dy.abs) ? ((dx > 0) ? 6 : 4) : ((dy > 0) ? 2 : 8)
+      return [best[0], best[1], dir]
     end
 
     # a chain save (a real walk's end state), the step set by hand in the block, then the map
@@ -583,6 +625,9 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       GoCap.probing = true
       GoCap.fallback = :first
       self.auto = true
+      # Scene_Map#main clears this after its loop; this harness drives update itself, so the flag from the game over
+      # was still set and the first probes were sent to the title on their second frame
+      $game_temp.title_screen_calling = false
       f = g_run(2400, 120) { GoCap.second_go || (!$game_system.map_interpreter.running? && !$game_temp.message_window_showing) }
       it = $game_system.map_interpreter
       verdict = GoCap.second_go ? "DEATH LOOP: the same game over again" : (it.running? ? "still in the event after #{f} frames" : "free")
@@ -666,7 +711,13 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
     def go_live_wire
       g_load("act1_saves/ch5c", 952, 12, 17, 8) do
         g_var("CH5_STEP", 8)                                     # by hand: the Gala and the raid are done
-        $player.party.each { |pk| pk.level = 45; pk.calc_stats; pk.heal }
+        # by hand: a party that can break the vault boss's first bar (the prompt is at the break), at the level cap so it
+        # obeys (the chain's own pair at 45 ignored orders, lost, and woke up at home)
+        cap = [(Prismfall.level_cap rescue 30).to_i, 20].max
+        $player.party = [DemoRun.mon(:DONPHAN, cap, [:EARTHQUAKE, :BULLDOZE, :ROLLOUT, :PROTECT]),
+                         DemoRun.mon(:GLISCOR, cap, [:EARTHQUAKE, :BULLDOZE, :AERIALACE, :PROTECT]),
+                         DemoRun.mon(:SWAMPERT, cap, [:EARTHQUAKE, :MUDSHOT, :WATERFALL, :PROTECT])]
+        log("RESULT live_wire party by hand: level cap #{cap}")
       end
       GoCap.battle = :play
       GoCap.picks = ["Grab the cracked Plate and run."]
@@ -674,6 +725,60 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       GoCap.fallback = :first
       GoCap.rec_from = "The cracked Plate is spitting light"
       g_finish(:GO_LIVE_WIRE, 60000)
+    end
+
+    #--- Acts IV-V and the Ruin Route: Gemini's own trigger events, each a hand-built start a few steps away ----------
+    # (these chapters are not in the chain yet: nothing but the trigger, the screen and the reload is claimed)
+    def g_talk_clip(id, map, name, picks, fallback = :last, dist = 3)
+      g_new(map, name, dist, level: 70, badges: 16) { yield if block_given? }
+      g_settle(2000)
+      GoCap.picks = picks
+      GoCap.fallback = fallback
+      GoCap.rec_start
+      g_run(40, 40) { false }
+      ev = g_ev(name)
+      g_go(ev.x, ev.y, :use)
+      g_finish(id, 9000)
+    end
+
+    # Ch17. 425 Crownhaven, the Barons' Stair: the gap between the shield wall and the lantern crowd, three times.
+    def go_into_the_line
+      g_talk_clip(:GO_INTO_THE_LINE, 425, "Nyx's Courier (Second Barricade)", ["Step between them"] * 3)
+    end
+
+    # Ch18. 826 Aurelia, the Gilded Throne Vault: sit, sit anyway, the final warning.
+    def go_the_throne
+      g_talk_clip(:GO_THE_THRONE, 826, "The Gilded Throne (GO_THE_THRONE)", ["Yes", "Yes", "Yes"])
+    end
+
+    # Ch18. 440 Gloaming: the lantern-moth vendor's jar.
+    def go_fair_bargain
+      g_talk_clip(:GO_FAIR_BARGAIN, 440, "Lantern-Moth Vendor (GO_FAIR_BARGAIN)", ["Buy it.", "Take the jar."])
+    end
+
+    # Ch18. 443, under the roots: Kestrel's last call (K7; by hand: V139 = 7).
+    def go_stay_out
+      g_talk_clip(:GO_STAY_OUT, 443, "Kestrel under the Roots (K7)", ["Yes."]) { $game_variables[139] = 7 }
+    end
+
+    # Ch19. 865, the White-Flame Draco Brazier: the oath you don't mean.
+    def go_liars_pyre
+      g_talk_clip(:GO_LIARS_PYRE, 865, "White-Flame Draco Brazier", ["Whatever you want to hear."], :first)
+    end
+
+    # Ch20. 487 the Sovereign's Throne Room: the audience, then the Crown a night early.
+    def go_early_crown
+      g_talk_clip(:GO_EARLY_CROWN, 487, "Sovereign Valen", ["Let him set it on your brow tonight.", "Yes"], :first)
+    end
+
+    # Ruin Route. 960: Archseer Dask's door.
+    def go_r_welcome_behind
+      g_talk_clip(:GO_R_WELCOME_BEHIND, 960, "Archseer Dask", ["Yes", "Yes"])
+    end
+
+    # Ruin Route. 963: the Gilded King's open hand.
+    def go_r_kneel
+      g_talk_clip(:GO_R_KNEEL, 963, "Gilded King Aurelius", ["Kneel."], :first)
     end
 
     # Ch6 (optional). 628 Sinkfield: the entrance checkpoint, Sahar's third warning, the glint.
