@@ -811,6 +811,7 @@ def build_260():
         'at': [21, 35],
         'gfx': ['', 0, 2],
         'link': 'IR_GYM',
+        'to': {'map': 270, 'x': 10, 'y': 15, 'dir': 'up'},
         'fixed': True,
     })
     # Iron bollards framing the wide 2-tile Colosseum forecourt (y=37 stays 100% open!)

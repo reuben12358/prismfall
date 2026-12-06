@@ -6,7 +6,7 @@ bgm: Route 3
 map_audio: {bgm: Mood - Mystery, bgs: Drip - Nadir, bgs_volume: 55}
 field: BLEED
 tone: [-18, -6, 18, 16]
-fog: {name: prismfall_seamist, opacity: 30, blend: 0, zoom: 160, sx: 0, sy: -2}
+fog: {name: prismfall_weeping_rain, opacity: 48, blend: 0, zoom: 100, sx: 0, sy: -3}
 metadata:
   ShowArea: true
   Outdoor: true
@@ -219,7 +219,7 @@ events:
   name: Bereaved Pilgrim 1
   at: [33, 33]
   pages:
-  - graphic: {sprite: NPC 06, dir: right}
+  - graphic: {sprite: pf_bereaved_lying, dir: down}
     trigger: action
     move: fixed
     commands: ['Bereaved: When the rain rises out of the pools here, my chest stops aching for an hour. Brother Wick says we''re allowed to stay until dawn.']
@@ -227,7 +227,7 @@ events:
   name: Bereaved Pilgrim 2
   at: [41, 33]
   pages:
-  - graphic: {sprite: NPC 12, dir: left}
+  - graphic: {sprite: pf_bereaved_lying, dir: left}
     trigger: action
     move: fixed
     commands: ['Bereaved: We were at the Lowlight''s outer gate when the Zap Plate went. Not close enough to turn to glass — just close enough to feel it.']
@@ -235,7 +235,7 @@ events:
   name: Bereaved Pilgrim 3
   at: [33, 37]
   pages:
-  - graphic: {sprite: NPC 22, dir: right}
+  - graphic: {sprite: pf_bereaved_lying, dir: right}
     trigger: action
     move: fixed
     commands: ['Bereaved: Corvin''s medicine-runner dropped off clean gauze and wormwood tea before the fog thickened.']

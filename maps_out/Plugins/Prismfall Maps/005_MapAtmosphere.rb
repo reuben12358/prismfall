@@ -542,12 +542,12 @@ module PrismfallMaps
     624 => ["prismfall_cave", 0, 24, 1, 100, 1, 0],   # Ossuary of Dunes
     625 => ["prismfall_cave", 0, 20, 1, 100, 1, 0],   # Ossuary of Dunes - Script Vault
     628 => ["prismfall_glass", 0, 38, 1, 180, 1, 0],   # Sinkfield
-    633 => ["prismfall_cave", 0, 20, 0, 160, 0, 1],   # The Gutterfall
+    633 => ["prismfall_gutterfall_pipes", 0, 34, 0, 100, 0, 0],   # The Gutterfall
     640 => ["prismfall_cave", 0, 18, 0, 160, 1, 0],   # Leechman's Walk
     641 => ["prismfall_cave", 0, 16, 1, 160, 1, 0],   # Lake Sallow
     644 => ["prismfall_cave", 0, 24, 0, 140, 1, 0],   # Miasma Caverns
     645 => ["prismfall_cave", 0, 20, 1, 150, 0, 1],   # Miasma Caverns B1F
-    648 => ["prismfall_seamist", 0, 30, 0, 160, 0, -2],   # The Weeping Fen
+    648 => ["prismfall_weeping_rain", 0, 48, 0, 100, 0, -3],   # The Weeping Fen
     650 => ["prismfall_cave", 0, 18, 1, 140, 1, 0],   # Scaldwater
     652 => ["prismfall_cave", 0, 18, 1, 160, 1, 0],   # The Pyre Road
     660 => ["prismfall_cave", 0, 20, 1, 160, 1, 0],   # The Ashmarch

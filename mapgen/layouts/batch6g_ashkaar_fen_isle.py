@@ -413,14 +413,14 @@ def build_648():
                    'commands': [{'script': wick_rb}]}],
     })
 
-    # The 4 Bereaved on straw inside the Drowned Chapel + Campfire Hollow Medic (free heal!)
-    E.append(P6A._npc('Bereaved Pilgrim 1', [33, 33], 'NPC 06', 'right', [
+    # The 4 Bereaved on straw inside the Drowned Chapel (`pf_bereaved_lying` sprites!) + Campfire Hollow Medic (free heal!)
+    E.append(P6A._npc('Bereaved Pilgrim 1', [33, 33], 'pf_bereaved_lying', 'down', [
         'Bereaved: When the rain rises out of the pools here, my chest stops aching for an hour. Brother Wick says we\'re allowed to stay until dawn.',
     ]))
-    E.append(P6A._npc('Bereaved Pilgrim 2', [41, 33], 'NPC 12', 'left', [
+    E.append(P6A._npc('Bereaved Pilgrim 2', [41, 33], 'pf_bereaved_lying', 'left', [
         'Bereaved: We were at the Lowlight\'s outer gate when the Zap Plate went. Not close enough to turn to glass — just close enough to feel it.',
     ]))
-    E.append(P6A._npc('Bereaved Pilgrim 3', [33, 37], 'NPC 22', 'right', [
+    E.append(P6A._npc('Bereaved Pilgrim 3', [33, 37], 'pf_bereaved_lying', 'right', [
         'Bereaved: Corvin\'s medicine-runner dropped off clean gauze and wormwood tea before the fog thickened.',
     ]))
     E.append(P6A._npc('Hollow Medicine-Runner', [41, 37], 'trainer_HOLLOW_GRUNT_F', 'left', [
@@ -482,7 +482,7 @@ def build_648():
         'map_audio': {'bgm': 'Mood - Mystery', 'bgs': 'Drip - Nadir', 'bgs_volume': 55},
         'field': 'BLEED',
         'tone': [-18, -6, 18, 16],
-        'fog': {'name': 'prismfall_seamist', 'opacity': 30, 'blend': 0, 'zoom': 160, 'sx': 0, 'sy': -2},
+        'fog': {'name': 'prismfall_weeping_rain', 'opacity': 48, 'blend': 0, 'zoom': 100, 'sx': 0, 'sy': -3},
         'metadata': {
             'ShowArea': True,
             'Outdoor': True,
