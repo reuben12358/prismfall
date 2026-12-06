@@ -87,13 +87,13 @@ Learned from forensic pixel analysis of official B2W2 APNGs (Lance, Steven, Cher
 
 ---
 
-## 8. Official BW/B2W2 16-Pose Choreography & Crisp Integer Review Studio Law (2026-12-05)
-- **Official BW/B2W2 16-Pose Reference Sheets (Reuben Mandate):** Always reference official Black / White / Black 2 / White 2 animated front trainer sheets (`M/scratch/cameo_b2w2_redo/01_official_b2w2_catalog_p1.png`, `01_official_b2w2_catalog_p2.png`, `M/previews/94a_official_b2w2_front_refs.gif`, `M/scratch/official_b2w2_motion_study.png`) for motion choreography, elbow/shoulder proportions, and timing:
-  - Keep torso/face/legs 100% pixel-locked to `F0 == ORIG`; pair subtle silky secondary motion (hair/coat wave) with ONE crisp, anatomically tight signature gesture (`Caitlin`/`Sabrina` shard summon for Archetype Melia, `Steven`/`Clair` compact armored-knight gauntlet raise for Titania, `Cynthia` tapered coat-sleeve sweep for Alexandra, `Sabrina`/`Steven` natural elbow drop for Lin, `Clay` slow hat-tip for Garret, Deso→cut-in beckon for Shiv).
-  - Never allow straight diagonal stick arms or long floating noodle limbs (`V6.3` tightened Titania, Alexandra, and Lin).
-- **Official Rejuvenation Sprite Cropping Rule:** Rejuv `180×180` (`90×90` native) battle sprites like `trainer231.png` (Archetype Melia, tight content `71×79` native) MUST be **trimmed/cropped 1:1 into `80×80` native (`160×160` `exact2x`)** — NEVER downsampled `90×90 -> 80×80`!
-- **Crisp 1:1 Integer Review Studio Rendering Law:** Never render pixel art in HTML review studios with fractional CSS dimensions (`148px` on `256×136` = `1.088×` stretch, `124px` on `96×96` = `1.292×` stretch — smears every pixel row/column!). Always enforce:
-  1. Exact integer CSS sizes (`256×136` VS, `96×96` Portrait, `160×160` live `<canvas>`, and exact `2×`/`3×` integer zoom in lightboxes).
-  2. Full cross-browser crisp CSS stack: `image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; image-rendering: pixelated;`.
-  3. Integer HiDPI `<canvas>` backing store (`DPR = Math.max(1, Math.round(window.devicePixelRatio || 1))`, `canvas.width = cssSize * DPR`, `ctx.imageSmoothingEnabled = false` before every `drawImage`).
+## 8. V7 True Single-Keyframe B2W2 Animation Pipeline & Crisp Integer Studio Law (2026-12-05)
+- **PERMANENT BAN on Python Geometric Stick-Arms (`paint_pixel_limb`):** Never draw human arms, sleeves, or hands with Python circles/lines or blocky ASCII bitmaps over hand-drawn pixel sprites (V6.2/V6.3 failed because mathematical tubes look like MS-Paint stick-arms next to real pixel art).
+- **V7 Master Single-Keyframe Pipeline (Proven 10/10 Quality):**
+  1. Pass **ONE** crisp `8×` nearest-neighbor (`640×640`) image of the character's exact untouched `F0` on a strict unused chroma key (`#00FF00` green, `#00FFFF` cyan, or `#FF00FF` magenta) + **ONE** official BW/B2W2 target pose (`M/scratch/cameo_b2w2_redo/01_official_b2w2_catalog_p1/p2.png`, `pose_plates/`) to `generate_image(AspectRatio="1:1")` for **one single keyframe at a time** (`K1` mid, `K2` peak) — NEVER cramped 4-panel horizontal strips!
+  2. Extract on the exact `80×80` native grid aligned strictly to `F0`'s **boot-bottom (`y0_bot`)** and **leg-center (`leg_cx0`)**, measuring body scale ONLY over the **central head-crown column** (so raised hands or floating props NEVER shrink the sprite!).
+  3. Quantize strictly to **`F0`'s exact RGB palette** (+ clean minimal prop accents like Poké Ball / butterfly / psychic star), preserving `F0 == ORIG` on `F00–F02` and `F15`, with `exact2x=True, semi=0`.
+  4. Visually inspect EVERY generated keyframe & 3× zoom QA sheet before packing; immediately re-roll any single keyframe with wrong arm-side, extra limbs, or scale drift.
+- **Official Rejuvenation Sprite Cropping Rule:** Rejuv `180×180` (`90×90` native) battle sprites (`trainer179.png` Updated Venam, `trainer165.png` Classic Melia) MUST be **trimmed/cropped 1:1 into `80×80` native (`160×160` `exact2x`)** — NEVER downsampled `90×90 -> 80×80`!
+- **Crisp 1:1 Integer Review Studio Rendering Law:** Never render pixel art in HTML review studios with fractional CSS dimensions (`148px` on `256×136` = `1.088×`, `124px` on `96×96` = `1.292×`). Always enforce exact integer CSS sizes (`256×136` VS, `96×96` Portrait, `160×160` live `<canvas>`, exact `2×`/`3×` lightbox zoom), `-webkit-optimize-contrast; crisp-edges; pixelated`, and integer HiDPI `<canvas>` backing stores (`DPR = Math.max(1, Math.round(devicePixelRatio))`, `imageSmoothingEnabled = false`).
 
