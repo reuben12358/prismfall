@@ -245,6 +245,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
         return
       end
       GoCap.old_scene = $scene if $scene.is_a?(Scene_Map)
+      # After "Load last save" the checkpoint's own script command runs again (it saves and says "Progress saved.") and
+      # waits for a key nobody presses: the first clip recorded 11,000 frames of that box. The clip ends on the reloaded
+      # map as drawn; nothing runs on.
+      return if GoCap.reloaded
       $scene.update
     end
 
