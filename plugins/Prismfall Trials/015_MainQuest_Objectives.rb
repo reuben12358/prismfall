@@ -54,7 +54,7 @@ module Prismfall
         1  => ["The Four Ways", "Meet Juno at the Four Ways on Wallshadow Row, then go on to Lumen."],
         2  => ["Lumen West Gate", "Walk the Arc-Lamp Mile with Juno to Lumen's West Gate. They scan everyone."],
         3  => ["Lumen City", "The Circuit Gym is shut for filming. See the Concourse, then take the stairs to the Lowlight."],
-        4  => ["The blackout", "Rook Calder's film set has lost power. Clear the Rotom out of the four junction boxes."],
+        4  => ["The blackout", "Rook Calder's film set has lost power. Clear the Rotom out of the Lowlight's junction boxes."],
         5  => ["Gym 4: the Circuit Gym", "The lights are back. Earn the fourth badge at the Circuit Gym, off the Concourse."],
         6  => ["The Tenth Year Gala", "You have an invitation. Show it at the Meridian Spire."],
         7  => ["The Gala", "Make the rounds of the Gala floor. Everyone who matters in Zenith is here tonight."],

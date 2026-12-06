@@ -206,21 +206,27 @@ module Prismfall
       return false
     end
 
-    # Once a frame on the map (EventHandlers :on_frame_update).
+    # Once a frame on the map (EventHandlers :on_frame_update). The lines are only looked up when the chapter, its
+    # step or the interlude has moved.
     def self.update
       return if !$PokemonGlobal || !$game_variables
-      if @global_id != $PokemonGlobal.object_id      # a new game or a loaded save: nothing has "changed" yet
-        @global_id = $PokemonGlobal.object_id
-        @pending = nil
-        dispose_banner
-        $PokemonGlobal.pf_mainquest_seen = current[:text]
-        return
-      end
-      cur = current
-      if cur[:text] != $PokemonGlobal.pf_mainquest_seen
-        $PokemonGlobal.pf_mainquest_seen = cur[:text]
-        @pending = cur[:title]
-        dispose_banner
+      fresh = (@global_id != $PokemonGlobal.object_id)      # a new game or a loaded save
+      ch = chapter
+      sig = [ch, step(ch), interlude]
+      if fresh || sig != @sig
+        @sig = sig
+        cur = current
+        if fresh                                            # nothing has "changed" yet: start silent
+          @global_id = $PokemonGlobal.object_id
+          @pending = nil
+          dispose_banner
+          $PokemonGlobal.pf_mainquest_seen = cur[:text]
+          return
+        elsif cur[:text] != $PokemonGlobal.pf_mainquest_seen
+          $PokemonGlobal.pf_mainquest_seen = cur[:text]
+          @pending = cur[:title]
+          dispose_banner
+        end
       end
       if banner_blocked?
         # cut short by a battle, a menu or a scene before it could be read: show it again afterwards
