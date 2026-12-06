@@ -782,7 +782,7 @@ def retrain(mid):
             if e.get(k): e[k] = e[k].replace(old, new)
         n += 1
     if n:
-        k = next(i for i, l in enumerate(lines) if l.startswith('events:'))
+        k = max(i for i, l in enumerate(lines) if l.startswith('events:'))
         open(path, 'w', encoding='utf-8').write(SL._events_chunk(lines, k, doc['events'], True))
     return n
 

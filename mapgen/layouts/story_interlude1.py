@@ -248,7 +248,7 @@ def patch(mid):
         doc = yaml.safe_load(chunk)
         if not doc or doc.get('id') != mid: continue
         lines = chunk.split('\n')
-        k = next(n for n, l in enumerate(lines) if l.startswith('events:'))
+        k = max(n for n, l in enumerate(lines) if l.startswith('events:'))
         evs = merge(doc.get('events') or [], mid)
         import storylayer   # keys after `events:` (Gemini's PC kit: take_events, parent) stay, byte for byte
         chunks[i] = storylayer._events_chunk(lines, k, evs, i == len(chunks) - 1)

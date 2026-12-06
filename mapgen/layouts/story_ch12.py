@@ -950,7 +950,7 @@ def edit(mid, fns):
         for fn in fns: fn(evs)
         if evs == before: return
         lines = chunk.split('\n')
-        k = next(n for n, l in enumerate(lines) if l.startswith('events:'))
+        k = max(n for n, l in enumerate(lines) if l.startswith('events:'))
         chunks[i] = SL._events_chunk(lines, k, evs, i == len(chunks) - 1)   # keeps keys after `events:`
         open(path, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
         return

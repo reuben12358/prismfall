@@ -695,7 +695,7 @@ def _rewrite(mid, fn):
         n = fn(doc['events'])
         if n:
             lines = chunk.split('\n')
-            k = next(j for j, l in enumerate(lines) if l.startswith('events:'))
+            k = max(j for j, l in enumerate(lines) if l.startswith('events:'))
             chunks[i] = SL._events_chunk(lines, k, doc['events'], i == len(chunks) - 1)
             open(path, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
         return n

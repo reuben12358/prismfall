@@ -17,6 +17,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
     HOLD    = (ENV["GO_HOLD"] || 100).to_i     # frames a message stays up while recording (60 = 1 s)
     FAST    = 5                                # ... and while not recording
     EVERY   = (ENV["GO_EVERY"] || 6).to_i
+    MAX_SHOTS = 1800                           # three minutes of clip at most
     GO_HOLD = 200                              # frames the finished game-over screen stays up
     CHAIN   = "/home/claude/prismfall_chain"
     @picks = []; @fallback = :last; @battle = :win; @rec = nil; @shots = 0; @last_press = 0; @downs = 0; @last_down = 0
@@ -24,6 +25,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
     @reloaded = false; @titled = false; @quiet = true; @key = nil; @log_msgs = true; @after = 0
     @probing = false; @second_go = false; @probe_box = nil; @probe_pick = nil; @all_picks = []; @press_running = false
     class << self
+      attr_accessor :cmd_open
       attr_accessor :probing, :second_go, :probe_box, :probe_pick, :all_picks, :press_running
       attr_accessor :picks, :fallback, :battle, :rec, :shots, :last_press, :downs, :last_down, :use_once, :in_go,
                     :in_cmd, :go, :rec_from, :old_scene, :reloaded, :titled, :quiet, :key, :log_msgs, :after, :cut_battles
@@ -163,7 +165,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
         go_update
         @go_tick += 1
         @go_battle = ($game_temp && $game_temp.in_battle) ? @go_battle.to_i + 1 : 0
-        if GoCap.rec && DemoRun.frame % GoCap::EVERY == 0 && !(GoCap.cut_battles && @go_battle > 90)
+        # MAX_SHOTS: a clip that hangs must not fill the disk (a stuck Live Wire wrote 1.4 GB of one battle screen)
+        if GoCap.rec && DemoRun.frame % GoCap::EVERY == 0 && !(GoCap.cut_battles && @go_battle > 90) && GoCap.shots < GoCap::MAX_SHOTS
           Graphics.screenshot(format("%s/f%05d.png", GoCap.rec, GoCap.shots))
           GoCap.shots += 1
         end
@@ -195,10 +198,30 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
           end
           talking = GoCap.in_go || GoCap.in_cmd || ($game_temp && ($game_temp.message_window_showing || $game_temp.in_battle))
           talking ||= GoCap.press_running && $game_system && $game_system.map_interpreter.running?   # a movie's own captions
-          return false if !talking || GoCap.downs > 0
+          return false if !talking
+          if GoCap.downs > 0
+            # A battle choice whose message is longer than its box: the box waits for a key before the list under it
+            # takes the cursor, and no key came while the cursor was still to move (Live Wire's prompt hung there).
+            # After four seconds of that, the key the box is waiting for.
+            return false unless GoCap.in_cmd && GoCap.cmd_open && DemoRun.frame - GoCap.cmd_open > 160 &&
+                                DemoRun.frame - GoCap.last_press >= 80
+            GoCap.last_press = DemoRun.frame
+            DemoRun.log("  (USE for the choice's own message box; the cursor still has #{GoCap.downs} to go)")
+            return true
+          end
           gap = GoCap.in_go ? GoCap::GO_HOLD : (GoCap.recording? ? GoCap::HOLD : GoCap::FAST)
           return false if DemoRun.frame - GoCap.last_press < gap
           GoCap.last_press = DemoRun.frame
+          return true
+        end
+        # EBDX's battle choice list (ChoiceWindowEBDX) moves on trigger?, not repeat?: the cursor never moved, and Live
+        # Wire's prompt was answered "Hold the line." Same press, same pacing, as the repeat? below.
+        if button == Input::DOWN && DemoRun.auto && GoCap.downs > 0 && GoCap.cmd_open
+          gap = GoCap.recording? ? 26 : 3
+          return false if DemoRun.frame - GoCap.last_down < gap
+          GoCap.downs -= 1
+          GoCap.last_down = DemoRun.frame
+          GoCap.last_press = DemoRun.frame - (GoCap.recording? ? GoCap::HOLD - 50 : 0)
           return true
         end
         return go_trigger?(button)
@@ -247,8 +270,11 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
         GoCap.last_down = DemoRun.frame + 60
         GoCap.last_press = DemoRun.frame + 40
         GoCap.in_cmd = true
+        GoCap.cmd_open = DemoRun.frame
         ret = go_scene_pbShowCommands(msg, commands, defaultValue)
         GoCap.in_cmd = false
+        GoCap.cmd_open = nil
+        DemoRun.log("battle choice answered: #{ret.inspect}")
         GoCap.downs = 0
         return ret
       end

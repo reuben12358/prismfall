@@ -63,7 +63,7 @@ def move(fname, mid, name, old, new):
         if list(e['at']) == list(new) and e.get('story_fields') == TAG: return 0
         e['at'] = list(new); e['story_fields'] = TAG
         lines = chunk.split('\n')
-        k = next(j for j, l in enumerate(lines) if l.startswith('events:'))
+        k = max(j for j, l in enumerate(lines) if l.startswith('events:'))
         chunks[i] = SL._events_chunk(lines, k, evs, i == len(chunks) - 1)
         open(path, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
         return 1

@@ -1077,7 +1077,7 @@ def edit_at(spec_file, mid, xy, fields, tag=TAG):
         if all(e.get(k) == v for k, v in fields.items()) and e.get('story_fields') == tag: return 0
         e.update(fields); e['story_fields'] = tag
         lines = chunk.split('\n')
-        k = next(j for j, l in enumerate(lines) if l.startswith('events:'))
+        k = max(j for j, l in enumerate(lines) if l.startswith('events:'))
         chunks[i] = SL._events_chunk(lines, k, evs, i == len(chunks) - 1)   # keeps keys after `events:`
         open(path, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
         return 1
