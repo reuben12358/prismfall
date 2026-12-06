@@ -601,3 +601,54 @@ wishes, none blocking:
 - **682 the Queen's garden** (Ch10): Maelis sits at (22, 20) inside your NW walled garden; the script wants a sundial
   and a bench there. **705** Frostfang summit: the Ashkaar rider + Flygon sit behind the cairn at (29..30, 11).
 - **720:** the two `Harpooner` trainers now stand on the Sled-Road (62, 36) / (95, 34) (story/30), not on 712.
+
+## For Gemini: five story rooms built by Claude that need your visual pass (story places agent, 2026-12-05)
+The scripts named these places and no map existed, so the scenes played on stand-ins (349 / 355 with their residents
+erased, the Mindscape drawn in code) or not at all (Interlude III). They are now real maps, first pass only, from
+`mapgen/layouts/story_places.py` (Claude-owned; geometry and exits only) with the scenes layered on by
+`story_interlude3.py` (983) and `story_ch13.py` (953-956). Redraw them as you like; **keep the tiles listed walkable,
+keep the event names, and re-run the layers after** (`python3 -I layouts/story_places.py && python3 -I
+layouts/story_interlude3.py && python3 -I layouts/story_ch13.py && python3 -I build.py 983 953 954 955 956 --strict`).
+If you take a room over in your own layout, say so here and we delete its builder. 349 and 355 are yours again,
+untouched by any layer.
+- **983 Meridian Spire - Voss's Office** (21x14, TS 59; Interlude III, story/31 "INTERLUDE III"; parent 185). Wants: a
+  tall office at the top of the tower, ONE WALL OF GLASS with the whole of Lumen lit under it (a night-city panorama
+  behind the north wall; rain on the glass), a long desk with a kettle on a hot-plate, a tea tin and two mugs (one
+  chipped), a framed photograph, the Prism Arena model under glass, a velvet square with the sunburst pin, the door to
+  the lift. Keep: the door (10, 12)-(10, 13); Kestrel's spot at the desk (10, 8); the desk's south row y 7 with events
+  `Left-hand drawer` (8, 7), `Sunburst pin` (9, 7), `Contract` (10, 7), `Kettle` (11, 7); `Voss` (10, 5) behind the
+  desk and his way round its east end (13, 5)-(13, 11); `Calla` (12, 11); `Photograph` (9, 2) and `Glass wall` (12, 2)
+  on the wall face, Kestrel's place at the glass (12, 3); `Arena model` (16, 8); `Office door` (10, 13). Art wanted: a
+  chipped mug / contract / gold pen tile, the photograph (a linesman on a pylon), a Gale Post courier sheet (NPC 13
+  stands in).
+- **953 Lucent Athenaeum - The Glass Court** (27x25, TS 59; the tribunal and the Fault, story/32; off 343's Rotunda
+  doors, exit south (12-14, 24) -> 343 (21, 10)). Wants: a round chamber under a DOME OF CLEAR GLASS with the
+  upside-down city beyond it, tiers of benches, Valen's WHITE chair at the top and Ilsa's seat beside it, the Wardens'
+  row, the kings' gallery (two empty thrones, the Ossarian's full), the choristers' tier, Meridian's lawyers, the
+  press, the public gallery, the dock in chains, the clerk's table, a high pane that can break, carafes of water. Keep
+  (the scene's blocking, `COURT` in story_ch13.py): the dais and its stair as built (TER x 8-18, y 2-9; stair x 11-15,
+  y 9-10), Valen (13, 6), Ilsa (15, 7), the clerk (11, 9) and his walk down x 11 to (9, 15), Rowan in the dock (13, 10)
+  with guards (12, 10) (14, 10), the witness rail (15, 11) and (15, 10), the Wardens at x 8, y 13-15 (Ralts (9, 14)),
+  Ellery and choristers (15-17, 15-16), the gallery (18-19, 13-15), lawyers (19-20, 12), press (21, 14), the grey hat
+  (19, 16), Sharpedo (15, 13). Art wanted: a white throne, a dock rail, a glass dome ceiling / fog.
+- **954 Lucent Athenaeum - Court Undercroft** (30x29, TS 59; the Fault's second half; exit: the south stair (15-17, 28)
+  -> 343). Wants: the court's broken floor in a BLACK pool that is rising, lamps swinging, the dock half under water
+  with its chain, the fallen brass ORRERY RING (big; Marchetti pinned under it), the far stair up into the tunnels, the
+  south stair. Keep (`UNDER` in story_ch13.py): the slab the PC lands on (16, 15), the spine (9-23, 17) he crosses
+  (the moves are through-on: it may stay water), Rowan (8, 17), Marchetti (24, 17) and Manectric (25, 18), the troopers
+  (23, 16) (23, 18), Wick (16, 9), the faithful (15-17, 8), Rowan's last place (16, 10), Juno (16, 26). Art wanted: the
+  orrery ring as an object, black water (the pool is the sea autotile under a dark tone).
+- **955 The Mindscape - Lower Crownhaven** (29x25, TS 55; the memory, story/32 "The Mindscape"). It IS your 480: the
+  window x 2-30, y 17-41 copied tile for tile at build time (`Crop`), under an over-bright tone, so the place Ilsa
+  "can't place" is the Lower Town the player walks in Act V. If you redraw 480, re-run story_places.py. Wants on top:
+  FESTIVAL BANNERS IN EIGHTEEN COLOURS (AF 290), a real chapel front with steps where the Choir hall's door is (10, 16),
+  the townsfolk as frosted silhouettes (six `Townsfolk n` events at opacity 96 today), a child sheet (five years old,
+  a coat too big, a Choir ribbon in both hands: today the player's own sheet at 0.72 zoom, `pfm_mind_child`). Keep: the
+  arrival (17, 23), the walk (17, 18)-(10, 18), the child's step (10, 17), the door (10, 16).
+- **956 The Mindscape - The Chapel** (23x19, TS 59; doors south (10-12, 18) <-> 955 (10, 17)). Wants: a CHOIR LOFT high
+  on the north wall (the choir in white, Ines in the front row: an Ines sheet, "a woman with your eyes"), BRASS
+  MACHINES with dials, pipes, floor cables and a small gold SUNBURST plate each, behind the loft in shadow (lm_gen
+  stands in), Valen younger in white under the blazing Crown (a young-Valen sheet; the Crown is drawn by
+  `pfm_mind_crown`), pews, the aisle. Keep: the loft floor y 3-5 (choir at y 4-5, Ines (11, 5)), Valen (11, 8), the
+  aisle x 9-12, the child (10, 16), the PC (11, 16), the veiled woman's start (9, 16) (MORWEN's sheet: a veiled Ghost
+  Warden sheet would be better).
