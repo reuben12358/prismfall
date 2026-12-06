@@ -438,6 +438,12 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch12story")
       end
       c12_wait_step(1, 9000, "the mail-ship (732)")
       log("RESULT 732 loader faces you: #{c12_state} S867=#{$game_switches[867]}")
+      if ENV["CH12_STOP"] == "ship"                      # a short re-test of the seam only
+        c12_shots(false)
+        log("RESULT end (CH12_STOP=ship): #{c12_state} secs=#{(System.uptime - t0).round(1)}")
+        self.auto = false; stop; log("done")
+        return
+      end
       # --- the Tetherline, the Cloudstair (724-726), the summit gate -> 320: the arrival (-> 2)
       c12_shots(false)
       c12_travel([724, 725], "the Cloudstair")
