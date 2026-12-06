@@ -429,6 +429,37 @@ module PrismfallGravenmoor
   PEW_HOMES = { "Pew1L" => [13, 19], "Pew1R" => [14, 19], "Pew2L" => [13, 14], "Pew2R" => [14, 14],
                 "Pew3L" => [16, 12], "Pew3R" => [17, 12] }                 # gravenmoor_gym.py, the Sexton's reset
 
+  # The pews stay in the nave: between the pillar rows, and never on a square next to a bell or the Sexton (a bell can
+  # always be rung from every side, and the Sexton can always be asked). mapgen/puzzles/cathedral.py READS these two
+  # tables and PEW_HOMES from this file, so the proof and the engine share one source.
+  NAVE_ZONE = [9, 10, 19, 21]                                              # x1, y1, x2, y2
+  NAVE_KEEP_CLEAR = [[10, 10], [17, 14], [19, 14], [18, 13], [18, 15], [10, 21], [12, 21], [11, 20], [17, 21], [19, 21], [18, 20]]
+
+  def pew_cell_ok?(x, y)
+    return false if x < NAVE_ZONE[0] || x > NAVE_ZONE[2] || y < NAVE_ZONE[1] || y > NAVE_ZONE[3]
+    return !NAVE_KEEP_CLEAR.include?([x, y])
+  end
+
+  # a Living Nave pew pushed one square the way the player faces (391's pew events): PrismfallPuzzles.push_pair inside
+  # the zone, then the twin rule's store (the Dead Nave reads :g14_pews)
+  def pew_push(a, b)
+    return false if !defined?(PrismfallPuzzles) || !$game_player
+    ea, eb = pfp_ev(a), pfp_ev(b)
+    return false if !ea || !eb
+    dx, dy = { 2 => [0, 1], 4 => [-1, 0], 6 => [1, 0], 8 => [0, -1] }[$game_player.direction] || [0, 0]
+    if [ea, eb].any? { |e| !pew_cell_ok?(e.x + dx, e.y + dy) }
+      pbSEPlay("Player bump", 70, 80) rescue nil
+      return false
+    end
+    return false if !PrismfallPuzzles.push_pair(a, b)
+    pbSEPlay("Strength push", 75, 100) rescue nil
+    h = {}
+    PEW_HOMES.each_key { |nm| ev = pfp_ev(nm); h[nm] = [ev.x, ev.y] if ev }
+    PrismfallPuzzles.store[:g14_pews] = h
+    pfp_save(:g14_pews_391, PEW_HOMES.keys)
+    return true
+  end
+
   # the Living Nave as it stood, before CE-1's actors take their marks (the pews pushed for the Dead Nave go home)
   def pews_home
     return false if !$game_map || $game_map.map_id != 391
@@ -493,6 +524,7 @@ def pfm_echo_off(dur = 30);             PrismfallGravenmoor.off(dur);           
 def pfm_behind(name, sheet = nil);      return PrismfallGravenmoor.behind(name, sheet); end
 def pfm_pool_vision;                    return PrismfallGravenmoor.pool_vision;         end
 def pfm_g14_pews_home;                  return PrismfallGravenmoor.pews_home;           end
+def pfm_g14_pew_push(a, b);             return PrismfallGravenmoor.pew_push(a, b);      end
 def pfm_g14_echo_stays;                 return PrismfallGravenmoor.echo_stays;          end
 
 def pfm_in?(x1, y1, x2, y2)

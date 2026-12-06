@@ -1019,6 +1019,14 @@ def main():
     sets(383, setpages_383())
     sets(390, NARTHEX)
     sets(391, setpages_391())
+    # 391's pews: pushed through pfm_g14_pew_push (027_Gravenmoor.rb: the nave zone; the proof is puzzles/cathedral.py)
+    pews = {}
+    for k in (1, 2, 3):
+        for half in 'LR':
+            e = next(e for e in spec_events(391) if e.get('name') == 'Pew%d%s' % (k, half))
+            look = {a: b for a, b in e['pages'][0].items() if a not in ('story', 'commands')}
+            pews[e['name']] = [dict(copy.deepcopy(look), commands=[S('pfm_g14_pew_push("Pew%dL", "Pew%dR")' % (k, k))])]
+    sets(391, pews)
     sets(394, {YSO: YSO_PAGES})
     sets(780, {'Telescope Hiker (War-Smoke Watch)': TELESCOPE})
     staithe = next(e for e in spec_events(781) if e.get('name') == 'Captain Edda (Hindmoor Staithe)')['pages']

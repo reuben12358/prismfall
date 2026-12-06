@@ -57,9 +57,8 @@ events:
     move: fixed
     dir_fix: true
     commands:
-    - {script: "if pfp_push_pair(\"Pew1L\", \"Pew1R\")\n  pbSEPlay(\"Strength push\", 75, 100) rescue nil\nif defined?(PrismfallPuzzles)\n  h = {}\n  %w[Pew1L Pew1R\
-        \ Pew2L Pew2R Pew3L Pew3R].each do |nm|\n    ev = pfp_ev(nm)\n    h[nm] = [ev.x, ev.y] if ev\n  end\n  PrismfallPuzzles.store[:g14_pews] = h\n  pfp_save(:g14_pews_391,\
-        \ %w[Pew1L Pew1R Pew2L Pew2R Pew3L Pew3R])\nend\nend"}
+    - {script: 'pfm_g14_pew_push("Pew1L", "Pew1R")'}
+    story: ch15
 - type: event
   name: Pew1R
   at: [14, 19]
@@ -69,9 +68,8 @@ events:
     move: fixed
     dir_fix: true
     commands:
-    - {script: "if pfp_push_pair(\"Pew1L\", \"Pew1R\")\n  pbSEPlay(\"Strength push\", 75, 100) rescue nil\nif defined?(PrismfallPuzzles)\n  h = {}\n  %w[Pew1L Pew1R\
-        \ Pew2L Pew2R Pew3L Pew3R].each do |nm|\n    ev = pfp_ev(nm)\n    h[nm] = [ev.x, ev.y] if ev\n  end\n  PrismfallPuzzles.store[:g14_pews] = h\n  pfp_save(:g14_pews_391,\
-        \ %w[Pew1L Pew1R Pew2L Pew2R Pew3L Pew3R])\nend\nend"}
+    - {script: 'pfm_g14_pew_push("Pew1L", "Pew1R")'}
+    story: ch15
 - type: event
   name: Pew2L
   at: [13, 14]
@@ -81,9 +79,8 @@ events:
     move: fixed
     dir_fix: true
     commands:
-    - {script: "if pfp_push_pair(\"Pew2L\", \"Pew2R\")\n  pbSEPlay(\"Strength push\", 75, 100) rescue nil\nif defined?(PrismfallPuzzles)\n  h = {}\n  %w[Pew1L Pew1R\
-        \ Pew2L Pew2R Pew3L Pew3R].each do |nm|\n    ev = pfp_ev(nm)\n    h[nm] = [ev.x, ev.y] if ev\n  end\n  PrismfallPuzzles.store[:g14_pews] = h\n  pfp_save(:g14_pews_391,\
-        \ %w[Pew1L Pew1R Pew2L Pew2R Pew3L Pew3R])\nend\nend"}
+    - {script: 'pfm_g14_pew_push("Pew2L", "Pew2R")'}
+    story: ch15
 - type: event
   name: Pew2R
   at: [14, 14]
@@ -93,9 +90,8 @@ events:
     move: fixed
     dir_fix: true
     commands:
-    - {script: "if pfp_push_pair(\"Pew2L\", \"Pew2R\")\n  pbSEPlay(\"Strength push\", 75, 100) rescue nil\nif defined?(PrismfallPuzzles)\n  h = {}\n  %w[Pew1L Pew1R\
-        \ Pew2L Pew2R Pew3L Pew3R].each do |nm|\n    ev = pfp_ev(nm)\n    h[nm] = [ev.x, ev.y] if ev\n  end\n  PrismfallPuzzles.store[:g14_pews] = h\n  pfp_save(:g14_pews_391,\
-        \ %w[Pew1L Pew1R Pew2L Pew2R Pew3L Pew3R])\nend\nend"}
+    - {script: 'pfm_g14_pew_push("Pew2L", "Pew2R")'}
+    story: ch15
 - type: event
   name: Pew3L
   at: [16, 12]
@@ -105,9 +101,8 @@ events:
     move: fixed
     dir_fix: true
     commands:
-    - {script: "if pfp_push_pair(\"Pew3L\", \"Pew3R\")\n  pbSEPlay(\"Strength push\", 75, 100) rescue nil\nif defined?(PrismfallPuzzles)\n  h = {}\n  %w[Pew1L Pew1R\
-        \ Pew2L Pew2R Pew3L Pew3R].each do |nm|\n    ev = pfp_ev(nm)\n    h[nm] = [ev.x, ev.y] if ev\n  end\n  PrismfallPuzzles.store[:g14_pews] = h\n  pfp_save(:g14_pews_391,\
-        \ %w[Pew1L Pew1R Pew2L Pew2R Pew3L Pew3R])\nend\nend"}
+    - {script: 'pfm_g14_pew_push("Pew3L", "Pew3R")'}
+    story: ch15
 - type: event
   name: Pew3R
   at: [17, 12]
@@ -117,9 +112,8 @@ events:
     move: fixed
     dir_fix: true
     commands:
-    - {script: "if pfp_push_pair(\"Pew3L\", \"Pew3R\")\n  pbSEPlay(\"Strength push\", 75, 100) rescue nil\nif defined?(PrismfallPuzzles)\n  h = {}\n  %w[Pew1L Pew1R\
-        \ Pew2L Pew2R Pew3L Pew3R].each do |nm|\n    ev = pfp_ev(nm)\n    h[nm] = [ev.x, ev.y] if ev\n  end\n  PrismfallPuzzles.store[:g14_pews] = h\n  pfp_save(:g14_pews_391,\
-        \ %w[Pew1L Pew1R Pew2L Pew2R Pew3L Pew3R])\nend\nend"}
+    - {script: 'pfm_g14_pew_push("Pew3L", "Pew3R")'}
+    story: ch15
 - type: event
   name: Nave Bell 1 (to Dead Nave)
   at: [10, 9]
