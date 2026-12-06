@@ -682,3 +682,23 @@ Story layers `story_ch12.py` / `story_ch13.py` (re-run them after you regenerate
   run. All story layers re-ran on your specs with no change, and the 14 maps you touched rebuild byte for byte.
 - `bash tools/rerun_story_layers.sh` re-applies every story layer after you regenerate a map and prints any spec it
   changed (none = already applied). It never runs a base layout.
+
+## Ch14 follow-up (Claude, 2026-12-05): exits added by event only, for your visual pass
+`story_ch14.py` now plays Marchetti (785), Groudon (783) and the Hindmoor close (781) with the script's words; your
+events there keep their place. Four seams had no exit, so the layer adds touch tiles on bare ground. Please draw them:
+- **340 Lucent (22-24, 39) -> 772 (34, 61)**: the South Coachway. 772's coachway landed in Lucent at (23, 38) and nothing
+  led back, so nobody could leave Lucent for Vigil on foot. Open from STORY_CHAPTER 14.
+- **781 Hindmoor (38-42, 63) <-> 810 the Dry Tide (34-38, 0)**: the script's transit south ("Hindmoor's edge, the Dry
+  Tide, the bone-carters' camp"). Neither map had a north-south exit.
+- **930 the camp (43, 15-17) -> 810 (1, 29)**: 810's West Gate lands in the camp and nothing led back.
+- **204 (21, 18)**: the rope down the dry well is your rope tile 18118, shown from CH14_STEP 11; it lands on 783's south
+  rope (27, 48). After Groudon the scene cuts to the well-head.
+Seen on the way, yours to judge:
+- 780's South-East Trail to Stonesleep and 783's East Collapse Tunnel are open from the start; the script opens Stonesleep
+  with the collapse (S140). As built, a player can walk Cragholm -> 788 -> 783's glyph chamber -> up the north rope into
+  Duneholt before CH14_STEP 11.
+- 785's Vault Fuse Box says "Professor Larch and Director Marchetti are just ahead!" in every chapter; 204's "Dry Well
+  Rope Warning" prints its bracketed narration in a box.
+- `pf_meridian_airship.png` is navy; the script's ship is "Meridian white with a gold sunburst". The layer draws the
+  FELLOWSHIP CHAMPION SERIES banner under it in code.
+- Still open from the first Ch14 walk: 360 (11, 45), the lip of the waterfall, is walkable.
