@@ -472,7 +472,13 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch15story")
       t0 = System.uptime
       self.every = (ENV["CH15_EVERY"] || "120").to_i
       resumed = false
-      if from == "" && ENV["CH15_RESUME"].to_s == "1" && c15_chain_load("ch15_mid_gym")
+      at_barrow = false
+      if from == "" && ENV["CH15_RESUME"].to_s == "2" && c15_chain_load("ch15_mid_barrow")
+        # a third sitting: the save this same walk wrote on the Noonless Road (CH15_STEP 9); reports say so
+        resumed = true
+        at_barrow = true
+        log("RESULT resumed from ch15_mid_barrow, written earlier by this same walk (ch14_end -> ch15_mid_gym -> here)")
+      elsif from == "" && ENV["CH15_RESUME"].to_s == "1" && c15_chain_load("ch15_mid_gym")
         # a second sitting: the save this same walk wrote outside the Cathedral (CH15_STEP 4), from ch14_end; reports say so
         resumed = true
         log("RESULT resumed from ch15_mid_gym, written earlier by this same walk from ch14_end")
@@ -536,56 +542,65 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch15story")
         c15_travel([380], "out of Vane Hall")
         c15_chain_save("ch15_mid_gym") if from == ""
       end
-      c15_onto("the Cathedral doors", 380, [c15_ev("Hollow Cathedral Gym 14 Door (390)")], want: 390)
-      Ch15Cap.free_touch = true
-      n0 = Ch15Cap.battles.length
-      c15_use_from("390 the teach pew, east onto the plate", 390, [10, 10], [11, 10])
-      c15_fail("390: S373 is off") if !$game_switches[373]
-      c15_onto("390 the Grand Nave Arch", 390, [c15_ev("Door to Living Nave (391)")], want: 391)
-      c15_use_from("391 the north pew, north onto the crypt mark", 391, [16, 13], [16, 12])
-      log("RESULT 391 pews: #{%w[Pew1L Pew2L Pew3L].map { |n| c15_ev(n) }.inspect}")
-      c15_use_from("391 Bell 3, rung from the north", 391, [18, 13], [18, 14], want: 392)
-      c15_run(60, 60) { true }
-      c15_onto("392 over the pew to the crypt door", 392, [c15_ev("Door to Requiem Crypt (393)")], want: 393)
-      c15_use_from("393 the hand-bell (recording)", 393, [18, 15], [18, 16])
-      c15_onto("393 onto Plate C: the echo walks", 393, [[23, 12]])
-      log("RESULT 393 echo: on C=#{pf_echo_follow(:echo_at?, "Morwen's echo", 23, 12).inspect} steps=#{$game_variables[370]}")
-      [[[8, 16], [8, 15]], [[8, 15], [8, 14]], [[8, 14], [8, 13]], [[9, 12], [8, 12]], [[8, 12], [7, 12]]].each_with_index do |(a, b), i|
-        c15_use_from("393 pew 1, push #{i + 1}", 393, a, b)
+      if !at_barrow
+        c15_onto("the Cathedral doors", 380, [c15_ev("Hollow Cathedral Gym 14 Door (390)")], want: 390)
+        Ch15Cap.free_touch = true
+        n0 = Ch15Cap.battles.length
+        c15_use_from("390 the teach pew, east onto the plate", 390, [10, 10], [11, 10])
+        c15_fail("390: S373 is off") if !$game_switches[373]
+        c15_onto("390 the Grand Nave Arch", 390, [c15_ev("Door to Living Nave (391)")], want: 391)
+        c15_use_from("391 the north pew, north onto the crypt mark", 391, [16, 13], [16, 12])
+        log("RESULT 391 pews: #{%w[Pew1L Pew2L Pew3L].map { |n| c15_ev(n) }.inspect}")
+        c15_use_from("391 Bell 3, rung from the north", 391, [18, 13], [18, 14], want: 392)
+        c15_run(60, 60) { true }
+        c15_onto("392 over the pew to the crypt door", 392, [c15_ev("Door to Requiem Crypt (393)")], want: 393)
+        c15_use_from("393 the hand-bell (recording)", 393, [18, 15], [18, 16])
+        c15_onto("393 onto Plate C: the echo walks", 393, [[23, 12]])
+        log("RESULT 393 echo: on C=#{pf_echo_follow(:echo_at?, "Morwen's echo", 23, 12).inspect} steps=#{$game_variables[370]}")
+        [[[8, 16], [8, 15]], [[8, 15], [8, 14]], [[8, 14], [8, 13]], [[9, 12], [8, 12]], [[8, 12], [7, 12]]].each_with_index do |(a, b), i|
+          c15_use_from("393 pew 1, push #{i + 1}", 393, a, b)
+        end
+        [[[12, 14], [12, 13]], [[12, 13], [12, 12]], [[11, 11], [12, 11]], [[12, 11], [13, 11]]].each_with_index do |(a, b), i|
+          c15_use_from("393 pew 2, push #{i + 1}", 393, a, b)
+        end
+        log("RESULT 393 pews: #{c15_ev('CryptPew1').inspect} #{c15_ev('CryptPew2').inspect}")
+        c15_use_from("393 the Sanctum Bell (Dead Phase)", 393, [14, 20], [14, 19])
+        c15_onto("393 over the pew to Plate A", 393, [[14, 9]])
+        c15_fail("393: the gate did not open (S371)") if !$game_switches[371]
+        c15_onto("393 the gate, the arena door", 393, [c15_ev("Door to Warden Arena (394)")], want: 394)
+        Ch15Cap.free_touch = false
+        c15_poke("Ysolde (Gym 14)", 394, "Warden Ysolde Ashgrave")
+        c15_until("Gym 14 (-> 5), the echo CE-1 (-> 6)") { $game_variables[136] >= 6 && $game_map.map_id == 391 }
+        log("RESULT gym 14: badge14=#{$player.badges[13].inspect} TM30=#{$bag.quantity(:TM30)} S141=#{$game_switches[141]} " \
+            "battles=#{Ch15Cap.battles[n0..-1].inspect} pews home=#{%w[Pew1L Pew2L Pew3L].map { |n| c15_ev(n) }.inspect}")
+        c15_fail("Gym 14: no badge / no S141") if !$player.badges[13] || !$game_switches[141]
+        # --- the loft ("Go."): K6 by itself
+        c15_poke("the Choir loft: Go.", 391, "Choir Loft Ines Echo (GO_ECHO)", picks: [1])
+        c15_wait_step(7, "K6", 60000)
+        c15_settle
+        log("RESULT K6: :ch15_kestrel=#{pf_choice(:ch15_kestrel).inspect} V114=#{$game_variables[114]} S142=#{$game_switches[142]} battle=#{Ch15Cap.battles.last.inspect}")
+        # --- out of the Cathedral: the moor's edge, Morwen's grave
+        c15_travel([390, 380], "out of the Cathedral")
+        c15_scene("Moors Edge Post-K6 Autorun", "the moor's edge", 30000)
+        c15_poke("Morwen's grave: Edda", 380, "Captain Edda at Morwens Grave")
+        c15_wait_step(8, "Morwen's Ring")
+        c15_settle
+        log("RESULT ring: MORWENSRING=#{$bag.quantity(:MORWENSRING)}")
+        # --- War 3: the skiff, the drop on the Glass Dunes, the Siege Camp, the Command Pavilion
+        c15_poke("Odessa at the mooring", 380, "Odessa at Gale Post Skiff", want: 926)
+        c15_travel([924, 928], "the drop, the Siege Camp, the war-tent")
+        c15_until("The Taken (-> 9), the skiff home") { $game_variables[136] >= 9 && $game_map.map_id == 380 }
+        log("RESULT :war_prisoner = #{pf_choice(:war_prisoner).inspect} taken=#{pfm_get(:ch15_taken).inspect} via=#{Ch15Cap.visited.inspect} battle=#{Ch15Cap.battles.last.inspect}")
+        c15_chain_save("ch15_mid_barrow") if from == ""
       end
-      [[[12, 14], [12, 13]], [[12, 13], [12, 12]], [[11, 11], [12, 11]], [[12, 11], [13, 11]]].each_with_index do |(a, b), i|
-        c15_use_from("393 pew 2, push #{i + 1}", 393, a, b)
-      end
-      log("RESULT 393 pews: #{c15_ev('CryptPew1').inspect} #{c15_ev('CryptPew2').inspect}")
-      c15_use_from("393 the Sanctum Bell (Dead Phase)", 393, [14, 20], [14, 19])
-      c15_onto("393 over the pew to Plate A", 393, [[14, 9]])
-      c15_fail("393: the gate did not open (S371)") if !$game_switches[371]
-      c15_onto("393 the gate, the arena door", 393, [c15_ev("Door to Warden Arena (394)")], want: 394)
-      Ch15Cap.free_touch = false
-      c15_poke("Ysolde (Gym 14)", 394, "Warden Ysolde Ashgrave")
-      c15_until("Gym 14 (-> 5), the echo CE-1 (-> 6)") { $game_variables[136] >= 6 && $game_map.map_id == 391 }
-      log("RESULT gym 14: badge14=#{$player.badges[13].inspect} TM30=#{$bag.quantity(:TM30)} S141=#{$game_switches[141]} " \
-          "battles=#{Ch15Cap.battles[n0..-1].inspect} pews home=#{%w[Pew1L Pew2L Pew3L].map { |n| c15_ev(n) }.inspect}")
-      c15_fail("Gym 14: no badge / no S141") if !$player.badges[13] || !$game_switches[141]
-      # --- the loft ("Go."): K6 by itself
-      c15_poke("the Choir loft: Go.", 391, "Choir Loft Ines Echo (GO_ECHO)", picks: [1])
-      c15_wait_step(7, "K6", 60000)
-      c15_settle
-      log("RESULT K6: :ch15_kestrel=#{pf_choice(:ch15_kestrel).inspect} V114=#{$game_variables[114]} S142=#{$game_switches[142]} battle=#{Ch15Cap.battles.last.inspect}")
-      # --- out of the Cathedral: the moor's edge, Morwen's grave
-      c15_travel([390, 380], "out of the Cathedral")
-      c15_scene("Moors Edge Post-K6 Autorun", "the moor's edge", 30000)
-      c15_poke("Morwen's grave: Edda", 380, "Captain Edda at Morwens Grave")
-      c15_wait_step(8, "Morwen's Ring")
-      c15_settle
-      log("RESULT ring: MORWENSRING=#{$bag.quantity(:MORWENSRING)}")
-      # --- War 3: the skiff, the drop on the Glass Dunes, the Siege Camp, the Command Pavilion
-      c15_poke("Odessa at the mooring", 380, "Odessa at Gale Post Skiff", want: 926)
-      c15_travel([924, 928], "the drop, the Siege Camp, the war-tent")
-      c15_until("The Taken (-> 9), the skiff home") { $game_variables[136] >= 9 && $game_map.map_id == 380 }
-      log("RESULT :war_prisoner = #{pf_choice(:war_prisoner).inspect} taken=#{pfm_get(:ch15_taken).inspect} via=#{Ch15Cap.visited.inspect} battle=#{Ch15Cap.battles.last.inspect}")
       # --- the Noonless Road, the Barrow of the Wardens, the Sanctum, the door into the sky
-      c15_travel([800, 804, 805], "the Noonless Road, the Barrow")
+      c15_travel([800, 804], "the Noonless Road, the Barrow")
+      # the Barrow's own lock (found by the first walk: it stood at the sealed stair): both Vigil Braziers lit
+      # (S762, S763) unseal the north stair to the Sanctum
+      c15_poke("the West Vigil Brazier", 804, "West Vigil Brazier")
+      c15_poke("the East Vigil Brazier", 804, "East Vigil Brazier")
+      log("RESULT 804 braziers: S762=#{$game_switches[762]} S763=#{$game_switches[763]}")
+      c15_travel([805], "the Sanctum stair")
       c15_onto("the barrow-door into the sky", 805, c15_evs("Barrow-Door Into the Sky"), want: 806)
       c15_fail("the barrow-door: CH15_STEP is not 10") if $game_variables[136] != 10
       # --- Giratina

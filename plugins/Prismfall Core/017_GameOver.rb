@@ -188,6 +188,23 @@ class PrismfallReloadScene
   end
 end
 
+#===============================================================================
+# Nothing starts once the map is closing.
+# A game over called from an AUTORUN page ends that event (command_end) and asks for the title. But the main
+# interpreter, in the same update, refreshes the map and sets up any starting event, and the autorun page is still
+# valid, so the scene started again at once, before Scene_Map ever saw the title flag: after "Load last save" on Live
+# Wire (952) the vault scene's first command, its checkpoint, SAVED OVER the save with the party as the lost fight
+# left it, the movie played, and only then did the game reload, into that save. (Found recording the clip: the boss
+# fight began again with the party's HP unrestored.) While the title is being called, no event is set up.
+#===============================================================================
+class Interpreter
+  alias __prismfall_core_go_setup_starting_event setup_starting_event unless method_defined?(:__prismfall_core_go_setup_starting_event)
+  def setup_starting_event
+    return if $game_temp && $game_temp.title_screen_calling
+    __prismfall_core_go_setup_starting_event
+  end
+end
+
 alias __prismfall_core_pbCallTitle pbCallTitle unless defined?(__prismfall_core_pbCallTitle)
 def pbCallTitle
   if Prismfall::GameOver.pending_reload

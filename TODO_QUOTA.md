@@ -635,3 +635,29 @@ Order after a regenerate: story_places.py, then the three layers, then build.*
 - [ ] 596 Brassfall Union Hall: walk it in the Ch5 stretch (ACT1_FROM=ch5).
 - [ ] 423 (Underveil, Ch16): `check_map_events.py 423` reports quest `:NA_GUTTER_DEBTS` not registered and flags
       V961-V963 / S962 not in flags.yaml (Gemini's 12-05 push). Register the quest in Trials or fix the key; add the flags.
+
+## 2026-12-06: the chain is at Chapter 15's end; game-over reel in progress (coordinator, main thread)
+
+**Chain (nothing set by hand, battles auto-won):** `ch13_end`, `ch14_end`, `ch15_end` written today.
+- Ch13: one sitting from `ch12_end`.
+- Ch14: two sittings (`ch13_end` -> `ch14_mid_gym` at the gym door -> `ch14_end`). `CH14_RESUME=1` loads the mid save.
+- Ch15: two sittings (`ch14_end` -> `ch15_mid_gym` outside the Cathedral -> `ch15_end`); `ch15_mid_barrow` is also
+  written on the way. `CH15_RESUME=1` / `=2`.
+- [ ] Final end-to-end run: each of Ch10, Ch11, Ch14, Ch15 in ONE sitting.
+- [ ] Ch16 onward: no story layer or walk plan yet.
+
+**Found by the walks and fixed today (all pushed):**
+- 391/392/452/471/473: parallel events with `pbWait` inside a script closed the game ("stack level too deep").
+  `story_fixes.py` + Base Fixes 006.
+- 928: `events:` twice in the spec; layers wrote to the block no loader reads. Layers take the last one now.
+- 804: the Sanctum stair is sealed until both Vigil Braziers are lit; the walk lights them.
+- Gym 13's mirrors: a press is checked against the mirror's own state (two runs had ended with a dark gate).
+
+**Game overs (docs/gameovers/, `build_gallery.py` writes manifest.json + index.html):**
+- 522 Two in the Orchard could not be triggered, and reloaded into the same death: `story_gameovers.py`.
+- A game over on an AUTORUN page restarted its scene before the map closed and saved over the save (Live Wire):
+  Core 017 now sets up no event while the title is being called.
+- [ ] Clips still to record: see `python3 -I tools/harness/visual/gameovers/build_gallery.py` ("Not recorded yet").
+- [ ] OVERTIME (Core 029 timed prompts) and HIS_HAND (Core 033 finale) have no clip plan: code triggers.
+- [ ] Twelve game overs have no checkpoint on their map (list in mapgen/REFINE_QUEUE.md, 2026-12-06).
+- [ ] Bracketed narration printed as boxes inside Gemini's trigger scripts (443, 425, 440, 826, 963...): stage it.

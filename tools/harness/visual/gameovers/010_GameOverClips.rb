@@ -25,6 +25,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
     @reloaded = false; @titled = false; @quiet = true; @key = nil; @log_msgs = true; @after = 0
     @probing = false; @second_go = false; @probe_box = nil; @probe_pick = nil; @all_picks = []; @press_running = false
     class << self
+      attr_accessor :went_on
       attr_accessor :cmd_open
       attr_accessor :probing, :second_go, :probe_box, :probe_pick, :all_picks, :press_running
       attr_accessor :picks, :fallback, :battle, :rec, :shots, :last_press, :downs, :last_down, :use_once, :in_go,
@@ -36,6 +37,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
         @key = key; @picks = []; @fallback = :last; @battle = :win; @go = nil; @rec_from = nil
         @reloaded = false; @titled = false; @downs = 0; @use_once = false; @in_go = false; @in_cmd = false; @after = 0
         @probing = false; @second_go = false; @probe_box = nil; @probe_pick = nil; @all_picks = []; @press_running = false
+        @went_on = nil; @cmd_open = nil
         @cut_battles = false
       end
 
@@ -80,7 +82,12 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
         DemoRun.log("  msg: #{t[0, 150]}") if @log_msgs
         if @go && !@reloaded && !@titled
           @after += 1
-          raise "event went on after the game-over screen: #{t[0, 80]}" if @after >= 2
+          # logged, not raised: raised from inside a battle it reached Essentials' error box, which waits for a click
+          # nobody makes (the engine hung for the rest of the run)
+          if @after == 2
+            @went_on = t[0, 80]
+            DemoRun.log("RESULT #{@key} WENT ON after the game-over screen without closing the map: #{t[0, 80]}")
+          end
         end
         rec_start if @rec_from && !@rec && t.include?(@rec_from)
       end
@@ -339,7 +346,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
     def g_idle?; return !g_busy?; end
     def g_settle(limit = 20000, min = 20); return g_run(limit, min) { g_idle? }; end
     def g_ev(name); return $game_map.events.values.find { |e| e.name == name }; end
-    def g_over?; return GoCap.reloaded || GoCap.titled; end
+    def g_over?; return GoCap.reloaded || GoCap.titled || GoCap.went_on; end
 
     def g_names
       @g_ids ||= { "S" => {}, "V" => {} }
@@ -628,6 +635,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
             "run=#{$game_system.map_interpreter.running?} msg=#{$game_temp.message_window_showing}")
         return false
       end
+      if GoCap.went_on && !GoCap.reloaded && !GoCap.titled
+        self.auto = false
+        return false
+      end
       if GoCap.titled
         log("RESULT #{key} reload: NONE (no save file: only 'Return to title' was offered) go=#{GoCap.go.inspect}")
         g_run(40, 40) { false }
@@ -832,7 +843,12 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       g_load("ch6_end", 220, 8, 16, 2) do
         g_var("CH7_STEP", 4); g_var("SWEETROT_TAKEN", 2); g_sw(118); g_sw(119)   # by hand: offers 1 and 2 taken
         (pf_choose(:ch7_ledger, :reassure) rescue nil)
+        # by hand, with the two offers: offer 2's own walkway scene has played (its self switch). Without it that scene
+        # started on arrival and the clip never reached the Center steps.
+        $game_self_switches[[220, 42, "A"]] = true
       end
+      o2 = g_ev("Offer 2 (walkway)")
+      raise "220's 'Offer 2 (walkway)' is event #{o2 ? o2.id : 'nil'}, not 42: fix the self switch above" if !o2 || o2.id != 42
       g_settle(4000)
       GoCap.picks = ["Take it.", "Take it."]
       GoCap.fallback = :last
