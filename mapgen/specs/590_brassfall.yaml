@@ -30,11 +30,18 @@ events:
   at: [4, 22]
   post: false
   text: BRASSFALL — The Lock-and-Lift Town. Cut ice & smoked eel below; Crownland air above.
-- type: sign
+- type: event
   name: Brassfall Union Hall Door
   at: [10, 10]
   post: false
   text: BRASSFALL UNION HALL — 'Steam boiler running out east on the terrace. Members and travelers welcome.'
+  pages:
+  - commands:
+    - {script: 'pbSEPlay("Door enter", 80, 100)'}
+    - transfer: {map: 596, x: 8, y: 9, dir: up}
+    trigger: action
+    move: fixed
+    story: unionhall
 - type: event
   name: Brassfall Arrival 1
   at: [16, 15]
@@ -44,11 +51,10 @@ events:
     commands:
     - if: '!pfm?(:brassfall_arrival)'
       then:
-      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking
-        in the cold.)'
+      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
+        cold.)'
       - 'Lockmaster Garrow: The Locks lift the Ebb''s boats onto the Crownland. Or they would, if the boats were moving.'
-      - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s
-        store.'
+      - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s store.'
       - 'Lockmaster Garrow: It''s perfectly good money!'
       - 'Union Steward Gunnhild: Try buying a pint with it in Ebbmouth.'
       - 'Lockmaster Garrow: ...I''ve never been to Ebbmouth.'
@@ -64,11 +70,10 @@ events:
     commands:
     - if: '!pfm?(:brassfall_arrival)'
       then:
-      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking
-        in the cold.)'
+      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
+        cold.)'
       - 'Lockmaster Garrow: The Locks lift the Ebb''s boats onto the Crownland. Or they would, if the boats were moving.'
-      - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s
-        store.'
+      - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s store.'
       - 'Lockmaster Garrow: It''s perfectly good money!'
       - 'Union Steward Gunnhild: Try buying a pint with it in Ebbmouth.'
       - 'Lockmaster Garrow: ...I''ve never been to Ebbmouth.'
@@ -84,11 +89,10 @@ events:
     commands:
     - if: '!pfm?(:brassfall_arrival)'
       then:
-      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking
-        in the cold.)'
+      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
+        cold.)'
       - 'Lockmaster Garrow: The Locks lift the Ebb''s boats onto the Crownland. Or they would, if the boats were moving.'
-      - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s
-        store.'
+      - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s store.'
       - 'Lockmaster Garrow: It''s perfectly good money!'
       - 'Union Steward Gunnhild: Try buying a pint with it in Ebbmouth.'
       - 'Lockmaster Garrow: ...I''ve never been to Ebbmouth.'
@@ -104,11 +108,10 @@ events:
     commands:
     - if: '!pfm?(:brassfall_arrival)'
       then:
-      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking
-        in the cold.)'
+      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
+        cold.)'
       - 'Lockmaster Garrow: The Locks lift the Ebb''s boats onto the Crownland. Or they would, if the boats were moving.'
-      - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s
-        store.'
+      - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s store.'
       - 'Lockmaster Garrow: It''s perfectly good money!'
       - 'Union Steward Gunnhild: Try buying a pint with it in Ebbmouth.'
       - 'Lockmaster Garrow: ...I''ve never been to Ebbmouth.'
@@ -124,11 +127,10 @@ events:
     commands:
     - if: '!pfm?(:brassfall_arrival)'
       then:
-      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking
-        in the cold.)'
+      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
+        cold.)'
       - 'Lockmaster Garrow: The Locks lift the Ebb''s boats onto the Crownland. Or they would, if the boats were moving.'
-      - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s
-        store.'
+      - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s store.'
       - 'Lockmaster Garrow: It''s perfectly good money!'
       - 'Union Steward Gunnhild: Try buying a pint with it in Ebbmouth.'
       - 'Lockmaster Garrow: ...I''ve never been to Ebbmouth.'
@@ -144,11 +146,10 @@ events:
     commands:
     - if: '!pfm?(:brassfall_arrival)'
       then:
-      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking
-        in the cold.)'
+      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
+        cold.)'
       - 'Lockmaster Garrow: The Locks lift the Ebb''s boats onto the Crownland. Or they would, if the boats were moving.'
-      - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s
-        store.'
+      - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s store.'
       - 'Lockmaster Garrow: It''s perfectly good money!'
       - 'Union Steward Gunnhild: Try buying a pint with it in Ebbmouth.'
       - 'Lockmaster Garrow: ...I''ve never been to Ebbmouth.'
@@ -164,11 +165,10 @@ events:
     commands:
     - if: '!pfm?(:brassfall_arrival)'
       then:
-      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking
-        in the cold.)'
+      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
+        cold.)'
       - 'Lockmaster Garrow: The Locks lift the Ebb''s boats onto the Crownland. Or they would, if the boats were moving.'
-      - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s
-        store.'
+      - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s store.'
       - 'Lockmaster Garrow: It''s perfectly good money!'
       - 'Union Steward Gunnhild: Try buying a pint with it in Ebbmouth.'
       - 'Lockmaster Garrow: ...I''ve never been to Ebbmouth.'
@@ -184,11 +184,10 @@ events:
     commands:
     - if: '!pfm?(:brassfall_arrival)'
       then:
-      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking
-        in the cold.)'
+      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
+        cold.)'
       - 'Lockmaster Garrow: The Locks lift the Ebb''s boats onto the Crownland. Or they would, if the boats were moving.'
-      - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s
-        store.'
+      - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s store.'
       - 'Lockmaster Garrow: It''s perfectly good money!'
       - 'Union Steward Gunnhild: Try buying a pint with it in Ebbmouth.'
       - 'Lockmaster Garrow: ...I''ve never been to Ebbmouth.'
@@ -204,11 +203,10 @@ events:
     commands:
     - if: '!pfm?(:brassfall_arrival)'
       then:
-      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking
-        in the cold.)'
+      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
+        cold.)'
       - 'Lockmaster Garrow: The Locks lift the Ebb''s boats onto the Crownland. Or they would, if the boats were moving.'
-      - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s
-        store.'
+      - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s store.'
       - 'Lockmaster Garrow: It''s perfectly good money!'
       - 'Union Steward Gunnhild: Try buying a pint with it in Ebbmouth.'
       - 'Lockmaster Garrow: ...I''ve never been to Ebbmouth.'
@@ -224,11 +222,10 @@ events:
     commands:
     - if: '!pfm?(:brassfall_arrival)'
       then:
-      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking
-        in the cold.)'
+      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
+        cold.)'
       - 'Lockmaster Garrow: The Locks lift the Ebb''s boats onto the Crownland. Or they would, if the boats were moving.'
-      - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s
-        store.'
+      - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s store.'
       - 'Lockmaster Garrow: It''s perfectly good money!'
       - 'Union Steward Gunnhild: Try buying a pint with it in Ebbmouth.'
       - 'Lockmaster Garrow: ...I''ve never been to Ebbmouth.'
@@ -242,17 +239,17 @@ events:
   - graphic: {sprite: NPC 25, dir: left}
     trigger: action
     move: fixed
-    commands: ['Lockmaster Garrow: Zenith engineers cut every lock on these falls to the millimeter. If the river stutters, take it up with the Spire —
-        not me.']
+    commands: ['Lockmaster Garrow: Zenith engineers cut every lock on these falls to the millimeter. If the river stutters, take it up with the Spire — not me.']
 - type: event
   name: Union Steward Gunnhild
   at: [17, 17]
   pages:
-  - graphic: {sprite: NPC 21, dir: right}
+  - commands: ['Union Steward Gunnhild: Scrip''s only good at Meridian''s store, and the company store doesn''t sell boots that last an Isenmar winter.', 'Union Steward
+        Gunnhild: If you haul anything strange off the sled road, bring it in to the boiler in our Union Hall.']
     trigger: action
     move: fixed
-    commands: ['Union Steward Gunnhild: Scrip''s only good at Meridian''s store, and the company store doesn''t sell boots that last an Isenmar winter.',
-      'Union Steward Gunnhild: If you haul anything strange off the sled road, bring it up to our Union Boiler on the upper terrace.']
+    graphic: {sprite: NPC 21, dir: right}
+    story: unionhall
 - type: sign
   name: Company Store Sign
   at: [28, 28]
@@ -265,8 +262,8 @@ events:
   - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
-    commands: ['Store Clerk: Scrip only. ...You haven''t got scrip.', 'Store Clerk: Nobody who isn''t from here has scrip.', 'Store Clerk: I''ve sold one
-        Potion this year, to myself.']
+    commands: ['Store Clerk: Scrip only. ...You haven''t got scrip.', 'Store Clerk: Nobody who isn''t from here has scrip.', 'Store Clerk: I''ve sold one Potion this
+        year, to myself.']
 - type: event
   name: Brassfall Ice-cutter
   at: [14, 24]
@@ -284,20 +281,10 @@ events:
   name: Union Steam Boiler
   at: [18, 10]
   pages:
-  - trigger: action
-    commands:
-    - if: pfm_has?(:ICEBOUNDSATCHEL) && !pfm_has?(:HEATCONTRACT)
-      then:
-      - You prop the Ice-Bound Satchel against the roaring brass boiler. Meltwater hisses and drips for a long time until the clasp pops free.
-      - {script: 'pfm_take(:ICEBOUNDSATCHEL)
-
-          pfm_item(:HEATCONTRACT, 1, "HEAT CONTRACT (DRAFT)")'}
-      - 'HEAT CONTRACT (DRAFT): "MERIDIAN CONCORD — HEAT SUPPLY CONTRACT 7-B (DRAFT). Party B: the Dominion of Ashkaar. Terms identical to Contract 7 (Isenmar)."
-        Penciled in the margin: "Don''t let the Thane see B."'
-      - 'Union Steward Gunnhild: (reading over your shoulder) Contract Seven. That''s ours. That''s what keeps Rimeholt''s children warm.'
-      - 'Union Steward Gunnhild: And this is the same contract. Word for word. For Ashkaar. They''re selling the same fire to both of them.'
-      - 'Union Steward Gunnhild: Keep that. Don''t show it to an Isenmar man with a drink in him. Or an Ashkaar man with a sword. Or anybody, really.'
-      else: [A massive cast-iron union boiler heating the whole upper terrace. Snow melts three feet back from its firebox.]
+  - commands: [A massive cast-iron union boiler heating the whole upper terrace. Snow melts three feet back from its firebox.]
+    trigger: action
+    move: fixed
+    story: unionhall
 - type: sign
   name: Ice Elevator Board
   at: [30, 10]
@@ -328,8 +315,8 @@ events:
           branches:
           - - {se: Anim/Thunder1}
             - {script: 'pfm_set(:brassfall_elevator)'}
-            - Sparks dance down the brass rail! The cage shakes off its sheath of ice and grinds smoothly to life — the shortcut to the top of the Icefall
-              Locks is open!
+            - Sparks dance down the brass rail! The cage shakes off its sheath of ice and grinds smoothly to life — the shortcut to the top of the Icefall Locks is
+              open!
           - []
         else:
         - if: pfm_has?(:CELLBATTERY)
@@ -353,10 +340,10 @@ events:
     trigger: action
     commands:
     - if: pfm?(:brassfall_elevator)
-      then: ['Lift-boy: It goes all the way to the top of the Locks!', 'Lift-boy: Don''t tell the union I fixed a Meridian lift. Don''t tell Meridian the
-          union let me.']
-      else: ['Lift-boy: It runs off a Cell, and Meridian took the Cells back when the union walked out.', 'Lift-boy: Give the motor a jolt and it''ll go.
-          Anything with a spark in it — or a Cell Battery from the old Sluiceworks.']
+      then: ['Lift-boy: It goes all the way to the top of the Locks!', 'Lift-boy: Don''t tell the union I fixed a Meridian lift. Don''t tell Meridian the union let
+          me.']
+      else: ['Lift-boy: It runs off a Cell, and Meridian took the Cells back when the union walked out.', 'Lift-boy: Give the motor a jolt and it''ll go. Anything
+          with a spark in it — or a Cell Battery from the old Sluiceworks.']
 - type: trainer
   at: [9, 27]
   sight: 3

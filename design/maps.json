@@ -25596,6 +25596,32 @@
      "to": 955
     }
    ]
+  },
+  {
+   "id": 596,
+   "name": "Brassfall Union Hall",
+   "act": 1,
+   "kingdom": "Isenmar",
+   "kind": "interior",
+   "size": [
+    17,
+    11
+   ],
+   "tileset": "PF Rejuv Manor",
+   "bgm": "Town - Isenmar",
+   "field": null,
+   "segment": 3,
+   "metadata": {
+    "parent": 590
+   },
+   "layout": "Ch5 side beat: benches, the stove, the notice board, the boiler (ICE-BOUND SATCHEL -> HEAT CONTRACT). mapgen/layouts/story_places.py; scene story_union_hall.py.",
+   "connections": [
+    {
+     "type": "door",
+     "name": "Hall door",
+     "to": 590
+    }
+   ]
   }
  ]
 }
