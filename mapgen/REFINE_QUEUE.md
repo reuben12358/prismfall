@@ -746,9 +746,11 @@ stays back. It is `$game_temp.title_screen_calling` now. Still without a checkpo
   - `field_flooded_dunes*` and the `pf_flooded_dunes_*` layers are unused now (left on disk).
   - The staged `flood_surge` bands (`009_Bridge_Transition_Art.rb`) were cut from the scrapped room. Desert ->
     Water Surface and Glass Dunes -> Water Surface want bands cut from `field_water_surface` instead.
-  - `001_Bridge_Config.rb` still has the dead `:FLOODED_DUNES` pairs and room entry: that file, 008 and 009 carry
-    someone's uncommitted staged-transition work, so I left all three alone. Whoever settles them: rename the pairs to
-    `:WATER_SURFACE` (drop `[:FLOODED_DUNES, :FROZEN_LAKE]`, it would double an existing key) and delete the room.
+  - **Yours (Reuben, 2026-12-06: "leave the art to gemini"):** `001_Bridge_Config.rb`, `008_Bridge_Transitions.rb` and
+    `009_Bridge_Transition_Art.rb` carry an uncommitted staged-transition rework (about 1,100 lines; the engine has been
+    running with it). I have not touched or committed them and will not. When you settle them: in 001 rename the
+    `:FLOODED_DUNES` pairs to `:WATER_SURFACE` (drop `[:FLOODED_DUNES, :FROZEN_LAKE]`, it would double an existing key)
+    and delete the `:FLOODED_DUNES` room entry. Until then Desert <-> Water Surface uses the default flash.
 - **Six protagonists are wired** (0e543a52): `Prismfall.choose_look` in the prologue, `pbChangePlayer(1..6)`,
   `[PLAYER_C..F]` trainer types. A map event whose sprite is `PLAYER_A` now means "the protagonist" and is drawn in the
   picked look (772's Earlier You). Versus themes: C teal, D red, E violet, F gold.

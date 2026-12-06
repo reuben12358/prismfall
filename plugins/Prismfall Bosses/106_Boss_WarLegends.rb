@@ -19,8 +19,8 @@
 # sweep: Calm natures, no Sp. Atk EVs, HP / Sp. Def EVs, the signature move
 # arriving with the break that changes the field, and on Kyogre the rain
 # clearing as the sea comes in (the sea holds itself up while Kyogre feeds it
-# Water attacks). Hard keeps an edge (Reshiram x1.15 Sp. Atk; both bulkier; Kyogre's last
-# bar adds Sp. Atk +1). Neither fight uses the Primal form: Primordial Sea
+# Water attacks). Hard keeps an edge (Reshiram x1.3 Sp. Atk; both bulkier; Kyogre x1.05
+# Sp. Atk and its last bar adds Sp. Atk +1). Neither fight uses the Primal form: Primordial Sea
 # over the flood one-shot everything neutral (Hard 0 of 8 in the harness), so
 # the Primal is the cutscene's (WAR-1). Reshiram has extra HP (x1.35 Standard):
 # it is weak to the Dragon / Ground / Rock moves every late team carries.
@@ -56,8 +56,12 @@ Prismfall::Bosses.register(:RESHIRAM_GLASS_DUNES, {
   :bars       => { :CASUAL => 2, :default => 3 },
   # Weak to Dragon, Ground and Rock, which every late team carries: without the extra bulk a Life Orb Garchomp broke a
   # bar per Dragon Claw (3 bars in 4.5 turns in the harness).
-  :stat_mults => { :CASUAL => { :HP => 1.15 }, :STANDARD => { :HP => 1.35, :DEFENSE => 1.1, :SPECIAL_DEFENSE => 1.1 },
-                   :HARD => { :HP => 1.5, :SPECIAL_ATTACK => 1.15, :DEFENSE => 1.2, :SPECIAL_DEFENSE => 1.2 } },
+  # Sp. Atk: the sea that pours in is plain Water Surface now (the Flooded Dunes field is gone), which halves white
+  # fire as it lands and no longer lets Earth Power hit as Water as well. Without these the swap made the fight
+  # easier (run_war_legends.rb, 96 seeds, player wins: Standard 88 -> 95, Hard 48 -> 83). With them: 91 and 48.
+  :stat_mults => { :CASUAL => { :HP => 1.15 },
+                   :STANDARD => { :HP => 1.35, :SPECIAL_ATTACK => 1.1, :DEFENSE => 1.1, :SPECIAL_DEFENSE => 1.1 },
+                   :HARD => { :HP => 1.5, :SPECIAL_ATTACK => 1.3, :DEFENSE => 1.2, :SPECIAL_DEFENSE => 1.2 } },
   :catch      => false,
   :intro      => ["The Light Stone cracks white in the Dominar's hand...",
                   "Reshiram unfolds over the Siege Camp, and turns toward the Isenmar lines!"],
@@ -89,7 +93,10 @@ Prismfall::Bosses.register(:KYOGRE_GLASS_DUNES, {
   # Bar 1: Drizzle's rain soaks the dunes into the Superbloom (Grass x1.5 for the player's answers); Surf is a flood.
   :moves      => [:SURF, :ICEBEAM, :THUNDER, :AQUARING],
   :bars       => { :CASUAL => 2, :default => 3 },
-  :stat_mults => { :HARD => { :HP => 1.1, :DEFENSE => 1.1, :SPECIAL_DEFENSE => 1.1 } },   # Sp. Atk x1.15 on Hard: 0 of 8 wins
+  # Sp. Atk x1.05 on Hard stands in for the Ice x1.2 the Flooded Dunes gave its Ice Beam (run_war_legends.rb, 96
+  # seeds, player wins on Hard: 62 before the field swap, 75 after it, 60 with this). x1.1 is already 53; x1.15 was
+  # 0 of 8 on the old field.
+  :stat_mults => { :HARD => { :HP => 1.1, :SPECIAL_ATTACK => 1.05, :DEFENSE => 1.1, :SPECIAL_DEFENSE => 1.1 } },
   :catch      => false,
   :intro      => ["The sea behind Kyogre rises over the Rimed Sands...",
                   "Kyogre comes ashore at the head of its flood, and turns toward the Siege Camp!"],

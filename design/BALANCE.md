@@ -715,6 +715,27 @@ cell is unchanged (26/30). No re-tune proposed.
 | Partner double vs Ashkaar | 8/8 -> 8/8 | glass in 5 of 8; 2 re-flooded by Marisol's side (was: 1 cracked back to sand) |
 | Singles 920 / 924 / 925 / 926 (12 trainers) | all 4/4 -> 4/4 | unchanged sequences |
 
+**The war legends after the Flooded Dunes field was scrapped (Dec 6)** (`tools/harness/run_war_legends.rb`: an AI
+challenger with a Lv 85 six against each legend on 926, the same 96 seeds on the old code, on the swap alone and on
+the retune; player wins of 96):
+
+| Fight | Mode | Flooded Dunes (old) | Water Surface, old numbers | Water Surface, retuned | Change |
+|---|---|---|---|---|---|
+| Reshiram | Casual | 48/48 | 48/48 | 96/96 | none |
+| Reshiram | Standard | 88 | 95 | 91 | Sp. Atk ×1.1 |
+| Reshiram | Hard | 48 | 83 | 48 | Sp. Atk ×1.15 -> ×1.3 |
+| Kyogre | Casual | 48/48 | 48/48 | 96/96 | none |
+| Kyogre | Standard | 90 | 89 | 89 | none |
+| Kyogre | Hard | 62 | 75 | 60 | Sp. Atk ×1.05 |
+
+Why the swap made them easier: on the Flooded Dunes Reshiram's Ground moves also hit as Water (Earth Power ×4 into
+Tyranitar) and white fire ignored the flood's Fire ×0.5; on Water Surface its first Blue Flare lands at half power
+and the next ones are spent reheating the glass under the sea-storm's rain. Kyogre lost the old field's Ice ×1.2
+(Ice Beam no longer one-shots Roserade). Tried and dropped: a Turboblaze exemption from Water Surface's Fire ×0.5
+(20 -> 21 of 24 on its own: the weak first Blue Flare is not what loses it the fight); Reshiram Hard Sp. Atk ×1.3
+with Speed ×1.15 (40 of 96) and Sp. Atk ×1.35 (43), both harder than the old fight; Kyogre Hard Sp. Atk ×1.1 (53 of
+96) and ×1.15 (25 of 48).
+
 No war fight changed its result; the cooling shows up only where the Fire side stops using Fire (Reshiram in its own
 storm), which is the point of it.
 

@@ -669,8 +669,8 @@ Order after a regenerate: story_places.py, then the three layers, then build.*
 - [x] Flooded Dunes scrapped; Water Surface over sand carries the Ch19 chain. Harness: run_glass_dunes 8/8, run_all clean.
 - [ ] The two war-legend fights (`106_Boss_WarLegends.rb`) were tuned on the old field: re-run their win rates
       (Water is x1.5 now, every Fire move is halved on the sea until the glass forms, Ground moves fail on it).
-- [ ] `001_Bridge_Config.rb`: dead `:FLOODED_DUNES` entries; 001 / 008 / 009 still hold uncommitted staged-transition
-      work from an agent that is gone. Needs an owner's decision: commit it or drop it. (Ask Reuben.)
+- [x] `001_Bridge_Config.rb` / 008 / 009 (uncommitted staged-transition rework, dead `:FLOODED_DUNES` entries):
+      Reuben, 2026-12-06: art is Gemini's, the coordinator works on code. Left untouched; note in REFINE_QUEUE.md.
 - [x] Six protagonists wired; picker checked in the engine; Act I's opening walks through it.
 - [ ] Final end-to-end chain run also covers the new opening (the Act I walk picks look 1).
 
