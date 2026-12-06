@@ -253,9 +253,13 @@ def build_740():
     for ax, ay in ((3, 36), (60, 10), (62, 52), (4, 14), (27, 76)):
         P6A._stamp_into(m, W, H, 'lm_airship', ax, ay, solid=True, top_rows=1)
 
-    # Central Causeway Reflective Rain-Puddle (Canon Ch12 Cliffhanger at `(36, 37)`)!
+    # Central Causeway Reflective Rain-Puddle (Canon Ch12 Cliffhanger at `(36, 37)`) + flanking rain puddles along the causeway!
     puddle_mask = np.zeros((H, W), dtype=bool)
     puddle_mask[35:38, 35:38] = True
+    puddle_mask[66:68, 13:15] = True
+    puddle_mask[35:37, 27:29] = True
+    puddle_mask[35:37, 42:44] = True
+    puddle_mask[17:19, 39:41] = True
     P6A._paint_auto_mask(m, puddle_mask, 'Still water', 'rejuvenation', cls_char='w')
     m.ht[puddle_mask] = 0
 
@@ -806,9 +810,9 @@ def build_742():
         for x in range(W):
             if m.cliff[y, x] or m.ht[y, x] == 0 or m.cls[y, x] == 'w':
                 continue
-            if ice_mask[y, x]:
+            if ice_mask[y, x] or (32 <= x <= 36 and 6 <= y <= 10):
                 m.L[0, y, x] = ice_tiles[(x * 3 + y * 5) % 4]
-                m.L[1, y, x] = glaze_tiles[(x + y) % 3] if ((x + y) % 2 == 0) else 0
+                m.L[1, y, x] = glaze_tiles[(x + y) % 3] if ((x + y) % 2 == 0 or (6 <= y <= 10)) else 0
             elif road_mask[y, x]:
                 m.L[0, y, x] = plaza[(x + y) % 2] if (31 <= x <= 37 and y <= 14) else grv_t
                 m.L[1, y, x] = 0

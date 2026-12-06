@@ -421,8 +421,8 @@ def build_756():
     m.ht[8:26, 12:57] = 2
     m.ht[22:26, 12:18] = 1
     m.ht[22:26, 51:57] = 1
-    # Far North-West Crownwall Crown (`ht=3`, y=0..10, x=0..34)
-    m.ht[0:10, 0:34] = 3
+    # Far North Crownwall Face (`ht=3`, y=0..9, x=0..64 — directly north of Paddock Keeper (38, 31) for Ch13 pan!)
+    m.ht[0:10, 0:64] = 3
 
     # Twin 5-Row Grand Meadow Stone Staircases!
     m.stairs(31, 25, w=5, n=5, c='g')    # North Stud-Terrace Stair (`ht=2 -> ht=1`, lands y=30!)
@@ -506,11 +506,19 @@ def build_756():
     # Horse-Fair Pavilion Tent beside the oval paddock
     P6A._stamp_into(m, W, H, 'gl_shed', 39, 32, solid=True, top_rows=2, record_bldg=bldgs)
 
-    # THE GLASSFALL SCAR — glittering crystal glass veins slashing diagonally across the South Crownwall cliff (`ht=2`)!
+    # THE GLASSFALL SCAR — glittering crystal glass veins slashing across BOTH the South overlook (`ht=2`) AND the North Crownwall face (`ht=3`, directly north of Paddock Keeper (38, 31)!)
+    plaza_w = [P1('lm_plaza0'), P1('lm_plaza1')]
+    for cy in range(2, 9):
+        for cx in range(26, 52):
+            if not m.cliff[cy, cx]:
+                m.L[0, cy, cx] = plaza_w[(cx + cy) % 2]
     for gx, gy, gnm in (
         (20, 58, 'cr_clear_t'), (23, 57, 'cr_blue_t'), (26, 59, 'cr_pink_t'),
         (31, 57, 'cr_clear_t'), (35, 58, 'cr_blue_t'), (39, 57, 'cr_pink_t'),
         (42, 59, 'cr_clear_t'), (22, 65, 'cr_clear_e'), (40, 65, 'cr_blue_e'),
+        # North Crownwall Face Glittering Glassfall Scar Patch (directly framed by Ch13 north camera pan!)
+        (32, 4, 'cr_clear_t'), (35, 3, 'cr_blue_t'), (38, 4, 'cr_clear_t'),
+        (41, 3, 'cr_pink_t'), (44, 4, 'cr_clear_t'), (36, 6, 'cr_clear_e'), (40, 6, 'cr_blue_e'),
     ):
         P6A._stamp_into(m, W, H, gnm, gx, gy, solid=True, top_rows=1)
 
@@ -538,6 +546,7 @@ def build_756():
     # --- 6. Dense 3–4 Row Overlapping Elowen Oak & Blossom Canopy Perimeter (ZERO `nt_stump_big`!) ---
     canopy = np.ones((H, W), dtype=bool)
     for x0, y0, x1, y1 in (
+        (25, 0, 53, 12),      # Clear North Crownwall White Wall & Glittering Glassfall Scar Vista!
         (10, 12, 58, 25),     # North Royal Stud Terrace
         (6, 27, 68, 54),      # Central Horse-Fair Meadow & Brook
         (18, 58, 46, 72),     # Glassfall Scar Overlook
