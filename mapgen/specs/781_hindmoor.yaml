@@ -70,152 +70,537 @@ events:
   name: Hindmoor Airship Cliffhanger Trigger 26
   at: [53, 26]
   pages:
-  - trigger: touch
-    through: true
-    commands:
-    - {script: "pbMessage(_INTL(\"Pip: Grandad said see you to the edge. This is the edge. I checked.\"))\npbMessage(_INTL(\"(Hindmoor stretches west: grey heather,\
-        \ standing stones, and Gravenmoor's fog. Then a low, heavy drone rolls out of the clouds.)\"))\npbSEPlay(\"Wind\", 90, 75) rescue nil\nif $game_screen &&\
-        \ $game_screen.pictures\n  $game_screen.pictures[1].show(\"pf_meridian_airship_shadow\", 1, -260, 272, 100, 100, 165, 0)\n  $game_screen.pictures[2].show(\"\
-        pf_meridian_airship\", 1, -260, 114, 100, 100, 255, 0)\n  $game_screen.pictures[1].move(85, 1, 780, 272, 100, 100, 165, 0)\n  $game_screen.pictures[2].move(85,\
-        \ 1, 780, 114, 100, 100, 255, 0)\n  pbWait(2.2)\n  $game_screen.pictures[1].erase\n  $game_screen.pictures[2].erase\nend\npbMessage(_INTL(\"(A massive shadow\
-        \ sweeps across the heather. Overhead glides a Meridian airship blazoned with a golden sunburst — and letters a storey high: FELLOWSHIP CHAMPION SERIES —\
-        \ PROUDLY SPONSORING KESTREL VANE.)\"))\npbMessage(_INTL(\"Pip: ...That's a sponsor ship. Heading straight into Gravenmoor's fog.\"))\npbMessage(_INTL(\"\
-        Pip: Who'd sponsor a graveyard?\"))\npbMessage(_INTL(\"(The fog closes behind the airship's propellers. Chapter 14 closes — ahead lies Gravenmoor and the\
-        \ Hollow Cathedral.)\"))\n$game_switches[891] = true\n$game_variables[135] = 13 if $game_variables[135].to_i < 13\n$game_variables[102] = 15 if $game_variables[102].to_i\
-        \ < 15\n$game_map.need_refresh = true"}
-  - cond: {switch: 891}
+  - commands: []
     trigger: action
+    move: fixed
     through: true
-    commands: []
+    story: ch14
+  - commands:
+    - move:
+        who: player
+        route: [down, down]
+        wait: true
+    - move:
+        who: Pip (Hindmoor Border Stones)
+        route:
+        - through_on
+        - {speed: 4}
+        - down
+        - down
+        - down
+        - left
+        - through_off
+        - turn_left
+        wait: true
+    - move:
+        who: player
+        route: [turn_right]
+        wait: true
+    - '\pf[PIP,neutral,,Pip (Hindmoor Border Stones)]Pip: Grandad said see you to the edge. This is the edge. I checked.'
+    - move:
+        who: player
+        route: [turn_left]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Wind1", 70, 70)'}
+    - raw:
+      - 203
+      - [4, 5, 2]
+    - {wait: 50}
+    - {script: pfm_pan_home(40)}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: false
+    - move:
+        who: Pip (Hindmoor Border Stones)
+        route: [turn_up]
+        wait: true
+    - {script: 'pfm_sponsor_ship(:in)'}
+    - '\pf[PIP,shocked,,Pip (Hindmoor Border Stones)]Pip: That''s a sponsor ship.'
+    - {script: 'pfm_sponsor_ship(:out)'}
+    - '\pf[PIP,neutral,question,Pip (Hindmoor Border Stones)]Pip: Who''d sponsor a GRAVEYARD?'
+    - {script: 'pfm_sponsor_ship(:fog)'}
+    - var: [CH14_STEP, 13]
+    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's sledges, at first\
+        \ light, from Duneholt.)\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's\
+        \ sledges, at first light, from Duneholt.)\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — North to Gravenmoor. The\
+        \ dead have a lot to say this year. (First: Marisol's sledges, at first light, from Duneholt.)\"))\nend"}
+    - move:
+        who: Pip (Hindmoor Border Stones)
+        route:
+        - through_on
+        - {speed: 5}
+        - right
+        - right
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: true
+    - var: [STORY_CHAPTER, 15]
+    - {script: 'pf_chapter_card(15) if defined?(pf_chapter_card)'}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH14_STEP, 12]
+    through: true
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 13]
+    through: true
+    story: ch14
 - type: event
   name: Hindmoor Airship Cliffhanger Trigger 27
   at: [53, 27]
   pages:
-  - trigger: touch
-    through: true
-    commands:
-    - {script: "pbMessage(_INTL(\"Pip: Grandad said see you to the edge. This is the edge. I checked.\"))\npbMessage(_INTL(\"(Hindmoor stretches west: grey heather,\
-        \ standing stones, and Gravenmoor's fog. Then a low, heavy drone rolls out of the clouds.)\"))\npbSEPlay(\"Wind\", 90, 75) rescue nil\nif $game_screen &&\
-        \ $game_screen.pictures\n  $game_screen.pictures[1].show(\"pf_meridian_airship_shadow\", 1, -260, 272, 100, 100, 165, 0)\n  $game_screen.pictures[2].show(\"\
-        pf_meridian_airship\", 1, -260, 114, 100, 100, 255, 0)\n  $game_screen.pictures[1].move(85, 1, 780, 272, 100, 100, 165, 0)\n  $game_screen.pictures[2].move(85,\
-        \ 1, 780, 114, 100, 100, 255, 0)\n  pbWait(2.2)\n  $game_screen.pictures[1].erase\n  $game_screen.pictures[2].erase\nend\npbMessage(_INTL(\"(A massive shadow\
-        \ sweeps across the heather. Overhead glides a Meridian airship blazoned with a golden sunburst — and letters a storey high: FELLOWSHIP CHAMPION SERIES —\
-        \ PROUDLY SPONSORING KESTREL VANE.)\"))\npbMessage(_INTL(\"Pip: ...That's a sponsor ship. Heading straight into Gravenmoor's fog.\"))\npbMessage(_INTL(\"\
-        Pip: Who'd sponsor a graveyard?\"))\npbMessage(_INTL(\"(The fog closes behind the airship's propellers. Chapter 14 closes — ahead lies Gravenmoor and the\
-        \ Hollow Cathedral.)\"))\n$game_switches[891] = true\n$game_variables[135] = 13 if $game_variables[135].to_i < 13\n$game_variables[102] = 15 if $game_variables[102].to_i\
-        \ < 15\n$game_map.need_refresh = true"}
-  - cond: {switch: 891}
+  - commands: []
     trigger: action
+    move: fixed
     through: true
-    commands: []
+    story: ch14
+  - commands:
+    - move:
+        who: player
+        route: [down]
+        wait: true
+    - move:
+        who: Pip (Hindmoor Border Stones)
+        route:
+        - through_on
+        - {speed: 4}
+        - down
+        - down
+        - down
+        - left
+        - through_off
+        - turn_left
+        wait: true
+    - move:
+        who: player
+        route: [turn_right]
+        wait: true
+    - '\pf[PIP,neutral,,Pip (Hindmoor Border Stones)]Pip: Grandad said see you to the edge. This is the edge. I checked.'
+    - move:
+        who: player
+        route: [turn_left]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Wind1", 70, 70)'}
+    - raw:
+      - 203
+      - [4, 5, 2]
+    - {wait: 50}
+    - {script: pfm_pan_home(40)}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: false
+    - move:
+        who: Pip (Hindmoor Border Stones)
+        route: [turn_up]
+        wait: true
+    - {script: 'pfm_sponsor_ship(:in)'}
+    - '\pf[PIP,shocked,,Pip (Hindmoor Border Stones)]Pip: That''s a sponsor ship.'
+    - {script: 'pfm_sponsor_ship(:out)'}
+    - '\pf[PIP,neutral,question,Pip (Hindmoor Border Stones)]Pip: Who''d sponsor a GRAVEYARD?'
+    - {script: 'pfm_sponsor_ship(:fog)'}
+    - var: [CH14_STEP, 13]
+    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's sledges, at first\
+        \ light, from Duneholt.)\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's\
+        \ sledges, at first light, from Duneholt.)\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — North to Gravenmoor. The\
+        \ dead have a lot to say this year. (First: Marisol's sledges, at first light, from Duneholt.)\"))\nend"}
+    - move:
+        who: Pip (Hindmoor Border Stones)
+        route:
+        - through_on
+        - {speed: 5}
+        - right
+        - right
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: true
+    - var: [STORY_CHAPTER, 15]
+    - {script: 'pf_chapter_card(15) if defined?(pf_chapter_card)'}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH14_STEP, 12]
+    through: true
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 13]
+    through: true
+    story: ch14
 - type: event
   name: Hindmoor Airship Cliffhanger Trigger 28
   at: [53, 28]
   pages:
-  - trigger: touch
-    through: true
-    commands:
-    - {script: "pbMessage(_INTL(\"Pip: Grandad said see you to the edge. This is the edge. I checked.\"))\npbMessage(_INTL(\"(Hindmoor stretches west: grey heather,\
-        \ standing stones, and Gravenmoor's fog. Then a low, heavy drone rolls out of the clouds.)\"))\npbSEPlay(\"Wind\", 90, 75) rescue nil\nif $game_screen &&\
-        \ $game_screen.pictures\n  $game_screen.pictures[1].show(\"pf_meridian_airship_shadow\", 1, -260, 272, 100, 100, 165, 0)\n  $game_screen.pictures[2].show(\"\
-        pf_meridian_airship\", 1, -260, 114, 100, 100, 255, 0)\n  $game_screen.pictures[1].move(85, 1, 780, 272, 100, 100, 165, 0)\n  $game_screen.pictures[2].move(85,\
-        \ 1, 780, 114, 100, 100, 255, 0)\n  pbWait(2.2)\n  $game_screen.pictures[1].erase\n  $game_screen.pictures[2].erase\nend\npbMessage(_INTL(\"(A massive shadow\
-        \ sweeps across the heather. Overhead glides a Meridian airship blazoned with a golden sunburst — and letters a storey high: FELLOWSHIP CHAMPION SERIES —\
-        \ PROUDLY SPONSORING KESTREL VANE.)\"))\npbMessage(_INTL(\"Pip: ...That's a sponsor ship. Heading straight into Gravenmoor's fog.\"))\npbMessage(_INTL(\"\
-        Pip: Who'd sponsor a graveyard?\"))\npbMessage(_INTL(\"(The fog closes behind the airship's propellers. Chapter 14 closes — ahead lies Gravenmoor and the\
-        \ Hollow Cathedral.)\"))\n$game_switches[891] = true\n$game_variables[135] = 13 if $game_variables[135].to_i < 13\n$game_variables[102] = 15 if $game_variables[102].to_i\
-        \ < 15\n$game_map.need_refresh = true"}
-  - cond: {switch: 891}
+  - commands: []
     trigger: action
+    move: fixed
     through: true
-    commands: []
+    story: ch14
+  - commands:
+    - move:
+        who: Pip (Hindmoor Border Stones)
+        route:
+        - through_on
+        - {speed: 4}
+        - down
+        - down
+        - down
+        - left
+        - through_off
+        - turn_left
+        wait: true
+    - move:
+        who: player
+        route: [turn_right]
+        wait: true
+    - '\pf[PIP,neutral,,Pip (Hindmoor Border Stones)]Pip: Grandad said see you to the edge. This is the edge. I checked.'
+    - move:
+        who: player
+        route: [turn_left]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Wind1", 70, 70)'}
+    - raw:
+      - 203
+      - [4, 5, 2]
+    - {wait: 50}
+    - {script: pfm_pan_home(40)}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: false
+    - move:
+        who: Pip (Hindmoor Border Stones)
+        route: [turn_up]
+        wait: true
+    - {script: 'pfm_sponsor_ship(:in)'}
+    - '\pf[PIP,shocked,,Pip (Hindmoor Border Stones)]Pip: That''s a sponsor ship.'
+    - {script: 'pfm_sponsor_ship(:out)'}
+    - '\pf[PIP,neutral,question,Pip (Hindmoor Border Stones)]Pip: Who''d sponsor a GRAVEYARD?'
+    - {script: 'pfm_sponsor_ship(:fog)'}
+    - var: [CH14_STEP, 13]
+    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's sledges, at first\
+        \ light, from Duneholt.)\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's\
+        \ sledges, at first light, from Duneholt.)\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — North to Gravenmoor. The\
+        \ dead have a lot to say this year. (First: Marisol's sledges, at first light, from Duneholt.)\"))\nend"}
+    - move:
+        who: Pip (Hindmoor Border Stones)
+        route:
+        - through_on
+        - {speed: 5}
+        - right
+        - right
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: true
+    - var: [STORY_CHAPTER, 15]
+    - {script: 'pf_chapter_card(15) if defined?(pf_chapter_card)'}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH14_STEP, 12]
+    through: true
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 13]
+    through: true
+    story: ch14
 - type: event
   name: Hindmoor Airship Cliffhanger Trigger 29
   at: [53, 29]
   pages:
-  - trigger: touch
-    through: true
-    commands:
-    - {script: "pbMessage(_INTL(\"Pip: Grandad said see you to the edge. This is the edge. I checked.\"))\npbMessage(_INTL(\"(Hindmoor stretches west: grey heather,\
-        \ standing stones, and Gravenmoor's fog. Then a low, heavy drone rolls out of the clouds.)\"))\npbSEPlay(\"Wind\", 90, 75) rescue nil\nif $game_screen &&\
-        \ $game_screen.pictures\n  $game_screen.pictures[1].show(\"pf_meridian_airship_shadow\", 1, -260, 272, 100, 100, 165, 0)\n  $game_screen.pictures[2].show(\"\
-        pf_meridian_airship\", 1, -260, 114, 100, 100, 255, 0)\n  $game_screen.pictures[1].move(85, 1, 780, 272, 100, 100, 165, 0)\n  $game_screen.pictures[2].move(85,\
-        \ 1, 780, 114, 100, 100, 255, 0)\n  pbWait(2.2)\n  $game_screen.pictures[1].erase\n  $game_screen.pictures[2].erase\nend\npbMessage(_INTL(\"(A massive shadow\
-        \ sweeps across the heather. Overhead glides a Meridian airship blazoned with a golden sunburst — and letters a storey high: FELLOWSHIP CHAMPION SERIES —\
-        \ PROUDLY SPONSORING KESTREL VANE.)\"))\npbMessage(_INTL(\"Pip: ...That's a sponsor ship. Heading straight into Gravenmoor's fog.\"))\npbMessage(_INTL(\"\
-        Pip: Who'd sponsor a graveyard?\"))\npbMessage(_INTL(\"(The fog closes behind the airship's propellers. Chapter 14 closes — ahead lies Gravenmoor and the\
-        \ Hollow Cathedral.)\"))\n$game_switches[891] = true\n$game_variables[135] = 13 if $game_variables[135].to_i < 13\n$game_variables[102] = 15 if $game_variables[102].to_i\
-        \ < 15\n$game_map.need_refresh = true"}
-  - cond: {switch: 891}
+  - commands: []
     trigger: action
+    move: fixed
     through: true
-    commands: []
+    story: ch14
+  - commands:
+    - move:
+        who: player
+        route: [up]
+        wait: true
+    - move:
+        who: Pip (Hindmoor Border Stones)
+        route:
+        - through_on
+        - {speed: 4}
+        - down
+        - down
+        - down
+        - left
+        - through_off
+        - turn_left
+        wait: true
+    - move:
+        who: player
+        route: [turn_right]
+        wait: true
+    - '\pf[PIP,neutral,,Pip (Hindmoor Border Stones)]Pip: Grandad said see you to the edge. This is the edge. I checked.'
+    - move:
+        who: player
+        route: [turn_left]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Wind1", 70, 70)'}
+    - raw:
+      - 203
+      - [4, 5, 2]
+    - {wait: 50}
+    - {script: pfm_pan_home(40)}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: false
+    - move:
+        who: Pip (Hindmoor Border Stones)
+        route: [turn_up]
+        wait: true
+    - {script: 'pfm_sponsor_ship(:in)'}
+    - '\pf[PIP,shocked,,Pip (Hindmoor Border Stones)]Pip: That''s a sponsor ship.'
+    - {script: 'pfm_sponsor_ship(:out)'}
+    - '\pf[PIP,neutral,question,Pip (Hindmoor Border Stones)]Pip: Who''d sponsor a GRAVEYARD?'
+    - {script: 'pfm_sponsor_ship(:fog)'}
+    - var: [CH14_STEP, 13]
+    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's sledges, at first\
+        \ light, from Duneholt.)\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's\
+        \ sledges, at first light, from Duneholt.)\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — North to Gravenmoor. The\
+        \ dead have a lot to say this year. (First: Marisol's sledges, at first light, from Duneholt.)\"))\nend"}
+    - move:
+        who: Pip (Hindmoor Border Stones)
+        route:
+        - through_on
+        - {speed: 5}
+        - right
+        - right
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: true
+    - var: [STORY_CHAPTER, 15]
+    - {script: 'pf_chapter_card(15) if defined?(pf_chapter_card)'}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH14_STEP, 12]
+    through: true
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 13]
+    through: true
+    story: ch14
 - type: event
   name: Hindmoor Airship Cliffhanger Trigger 30
   at: [53, 30]
   pages:
-  - trigger: touch
-    through: true
-    commands:
-    - {script: "pbMessage(_INTL(\"Pip: Grandad said see you to the edge. This is the edge. I checked.\"))\npbMessage(_INTL(\"(Hindmoor stretches west: grey heather,\
-        \ standing stones, and Gravenmoor's fog. Then a low, heavy drone rolls out of the clouds.)\"))\npbSEPlay(\"Wind\", 90, 75) rescue nil\nif $game_screen &&\
-        \ $game_screen.pictures\n  $game_screen.pictures[1].show(\"pf_meridian_airship_shadow\", 1, -260, 272, 100, 100, 165, 0)\n  $game_screen.pictures[2].show(\"\
-        pf_meridian_airship\", 1, -260, 114, 100, 100, 255, 0)\n  $game_screen.pictures[1].move(85, 1, 780, 272, 100, 100, 165, 0)\n  $game_screen.pictures[2].move(85,\
-        \ 1, 780, 114, 100, 100, 255, 0)\n  pbWait(2.2)\n  $game_screen.pictures[1].erase\n  $game_screen.pictures[2].erase\nend\npbMessage(_INTL(\"(A massive shadow\
-        \ sweeps across the heather. Overhead glides a Meridian airship blazoned with a golden sunburst — and letters a storey high: FELLOWSHIP CHAMPION SERIES —\
-        \ PROUDLY SPONSORING KESTREL VANE.)\"))\npbMessage(_INTL(\"Pip: ...That's a sponsor ship. Heading straight into Gravenmoor's fog.\"))\npbMessage(_INTL(\"\
-        Pip: Who'd sponsor a graveyard?\"))\npbMessage(_INTL(\"(The fog closes behind the airship's propellers. Chapter 14 closes — ahead lies Gravenmoor and the\
-        \ Hollow Cathedral.)\"))\n$game_switches[891] = true\n$game_variables[135] = 13 if $game_variables[135].to_i < 13\n$game_variables[102] = 15 if $game_variables[102].to_i\
-        \ < 15\n$game_map.need_refresh = true"}
-  - cond: {switch: 891}
+  - commands: []
     trigger: action
+    move: fixed
     through: true
-    commands: []
+    story: ch14
+  - commands:
+    - move:
+        who: player
+        route: [up, up]
+        wait: true
+    - move:
+        who: Pip (Hindmoor Border Stones)
+        route:
+        - through_on
+        - {speed: 4}
+        - down
+        - down
+        - down
+        - left
+        - through_off
+        - turn_left
+        wait: true
+    - move:
+        who: player
+        route: [turn_right]
+        wait: true
+    - '\pf[PIP,neutral,,Pip (Hindmoor Border Stones)]Pip: Grandad said see you to the edge. This is the edge. I checked.'
+    - move:
+        who: player
+        route: [turn_left]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Wind1", 70, 70)'}
+    - raw:
+      - 203
+      - [4, 5, 2]
+    - {wait: 50}
+    - {script: pfm_pan_home(40)}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: false
+    - move:
+        who: Pip (Hindmoor Border Stones)
+        route: [turn_up]
+        wait: true
+    - {script: 'pfm_sponsor_ship(:in)'}
+    - '\pf[PIP,shocked,,Pip (Hindmoor Border Stones)]Pip: That''s a sponsor ship.'
+    - {script: 'pfm_sponsor_ship(:out)'}
+    - '\pf[PIP,neutral,question,Pip (Hindmoor Border Stones)]Pip: Who''d sponsor a GRAVEYARD?'
+    - {script: 'pfm_sponsor_ship(:fog)'}
+    - var: [CH14_STEP, 13]
+    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's sledges, at first\
+        \ light, from Duneholt.)\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's\
+        \ sledges, at first light, from Duneholt.)\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — North to Gravenmoor. The\
+        \ dead have a lot to say this year. (First: Marisol's sledges, at first light, from Duneholt.)\"))\nend"}
+    - move:
+        who: Pip (Hindmoor Border Stones)
+        route:
+        - through_on
+        - {speed: 5}
+        - right
+        - right
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: true
+    - var: [STORY_CHAPTER, 15]
+    - {script: 'pf_chapter_card(15) if defined?(pf_chapter_card)'}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH14_STEP, 12]
+    through: true
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 13]
+    through: true
+    story: ch14
 - type: event
   name: Hindmoor Airship Cliffhanger Trigger 31
   at: [53, 31]
   pages:
-  - trigger: touch
-    through: true
-    commands:
-    - {script: "pbMessage(_INTL(\"Pip: Grandad said see you to the edge. This is the edge. I checked.\"))\npbMessage(_INTL(\"(Hindmoor stretches west: grey heather,\
-        \ standing stones, and Gravenmoor's fog. Then a low, heavy drone rolls out of the clouds.)\"))\npbSEPlay(\"Wind\", 90, 75) rescue nil\nif $game_screen &&\
-        \ $game_screen.pictures\n  $game_screen.pictures[1].show(\"pf_meridian_airship_shadow\", 1, -260, 272, 100, 100, 165, 0)\n  $game_screen.pictures[2].show(\"\
-        pf_meridian_airship\", 1, -260, 114, 100, 100, 255, 0)\n  $game_screen.pictures[1].move(85, 1, 780, 272, 100, 100, 165, 0)\n  $game_screen.pictures[2].move(85,\
-        \ 1, 780, 114, 100, 100, 255, 0)\n  pbWait(2.2)\n  $game_screen.pictures[1].erase\n  $game_screen.pictures[2].erase\nend\npbMessage(_INTL(\"(A massive shadow\
-        \ sweeps across the heather. Overhead glides a Meridian airship blazoned with a golden sunburst — and letters a storey high: FELLOWSHIP CHAMPION SERIES —\
-        \ PROUDLY SPONSORING KESTREL VANE.)\"))\npbMessage(_INTL(\"Pip: ...That's a sponsor ship. Heading straight into Gravenmoor's fog.\"))\npbMessage(_INTL(\"\
-        Pip: Who'd sponsor a graveyard?\"))\npbMessage(_INTL(\"(The fog closes behind the airship's propellers. Chapter 14 closes — ahead lies Gravenmoor and the\
-        \ Hollow Cathedral.)\"))\n$game_switches[891] = true\n$game_variables[135] = 13 if $game_variables[135].to_i < 13\n$game_variables[102] = 15 if $game_variables[102].to_i\
-        \ < 15\n$game_map.need_refresh = true"}
-  - cond: {switch: 891}
+  - commands: []
     trigger: action
+    move: fixed
     through: true
-    commands: []
+    story: ch14
+  - commands:
+    - move:
+        who: player
+        route: [up, up, up]
+        wait: true
+    - move:
+        who: Pip (Hindmoor Border Stones)
+        route:
+        - through_on
+        - {speed: 4}
+        - down
+        - down
+        - down
+        - left
+        - through_off
+        - turn_left
+        wait: true
+    - move:
+        who: player
+        route: [turn_right]
+        wait: true
+    - '\pf[PIP,neutral,,Pip (Hindmoor Border Stones)]Pip: Grandad said see you to the edge. This is the edge. I checked.'
+    - move:
+        who: player
+        route: [turn_left]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Wind1", 70, 70)'}
+    - raw:
+      - 203
+      - [4, 5, 2]
+    - {wait: 50}
+    - {script: pfm_pan_home(40)}
+    - move:
+        who: player
+        route: [turn_up]
+        wait: false
+    - move:
+        who: Pip (Hindmoor Border Stones)
+        route: [turn_up]
+        wait: true
+    - {script: 'pfm_sponsor_ship(:in)'}
+    - '\pf[PIP,shocked,,Pip (Hindmoor Border Stones)]Pip: That''s a sponsor ship.'
+    - {script: 'pfm_sponsor_ship(:out)'}
+    - '\pf[PIP,neutral,question,Pip (Hindmoor Border Stones)]Pip: Who''d sponsor a GRAVEYARD?'
+    - {script: 'pfm_sponsor_ship(:fog)'}
+    - var: [CH14_STEP, 13]
+    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's sledges, at first\
+        \ light, from Duneholt.)\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's\
+        \ sledges, at first light, from Duneholt.)\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — North to Gravenmoor. The\
+        \ dead have a lot to say this year. (First: Marisol's sledges, at first light, from Duneholt.)\"))\nend"}
+    - move:
+        who: Pip (Hindmoor Border Stones)
+        route:
+        - through_on
+        - {speed: 5}
+        - right
+        - right
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: true
+    - var: [STORY_CHAPTER, 15]
+    - {script: 'pf_chapter_card(15) if defined?(pf_chapter_card)'}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH14_STEP, 12]
+    through: true
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 13]
+    through: true
+    story: ch14
 - type: event
   name: Pip (Hindmoor Border Stones)
   at: [55, 25]
   pages:
-  - graphic: {sprite: PIP, dir: down}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_switches[891]\n  pbMessage(_INTL(\"Pip: Still gives me the creeps — a gold-sunburst Meridian sponsor ship cruising straight into a graveyard.\
-        \ Want to watch the sky again or rest up?\"))\n  ch = pbMessage(_INTL(\"What would you like to do?\"), [_INTL(\"Rest team\"), _INTL(\"Replay Airship Flyover\"\
-        ), _INTL(\"Leave\")], 3)\n  if ch == 0\n    pbSEPlay(\"Heal party\", 80, 100)\n    pbFadeOutIn { $player.heal_party if $player }\n    pbMessage(_INTL(\"Pip:\
-        \ Good as new! Mind the standing pools on Hindmoor — they show what's behind you.\"))\n  elsif ch == 1 && $game_screen && $game_screen.pictures\n    $game_screen.pictures[1].show(\"\
-        pf_meridian_airship_shadow\", 1, -260, 272, 100, 100, 165, 0)\n    $game_screen.pictures[2].show(\"pf_meridian_airship\", 1, -260, 114, 100, 100, 255, 0)\n\
-        \    $game_screen.pictures[1].move(85, 1, 780, 272, 100, 100, 165, 0)\n    $game_screen.pictures[2].move(85, 1, 780, 114, 100, 100, 255, 0)\n    pbWait(2.2)\n\
-        \    $game_screen.pictures[1].erase\n    $game_screen.pictures[2].erase\n  end\nelse\n  pbMessage(_INTL(\"Pip: Grandad said see you to the edge. This is the\
-        \ edge. I checked.\"))\npbMessage(_INTL(\"(Hindmoor stretches west: grey heather, standing stones, and Gravenmoor's fog. Then a low, heavy drone rolls out\
-        \ of the clouds.)\"))\npbSEPlay(\"Wind\", 90, 75) rescue nil\nif $game_screen && $game_screen.pictures\n  $game_screen.pictures[1].show(\"pf_meridian_airship_shadow\"\
-        , 1, -260, 272, 100, 100, 165, 0)\n  $game_screen.pictures[2].show(\"pf_meridian_airship\", 1, -260, 114, 100, 100, 255, 0)\n  $game_screen.pictures[1].move(85,\
-        \ 1, 780, 272, 100, 100, 165, 0)\n  $game_screen.pictures[2].move(85, 1, 780, 114, 100, 100, 255, 0)\n  pbWait(2.2)\n  $game_screen.pictures[1].erase\n  $game_screen.pictures[2].erase\n\
-        end\npbMessage(_INTL(\"(A massive shadow sweeps across the heather. Overhead glides a Meridian airship blazoned with a golden sunburst — and letters a storey\
-        \ high: FELLOWSHIP CHAMPION SERIES — PROUDLY SPONSORING KESTREL VANE.)\"))\npbMessage(_INTL(\"Pip: ...That's a sponsor ship. Heading straight into Gravenmoor's\
-        \ fog.\"))\npbMessage(_INTL(\"Pip: Who'd sponsor a graveyard?\"))\npbMessage(_INTL(\"(The fog closes behind the airship's propellers. Chapter 14 closes —\
-        \ ahead lies Gravenmoor and the Hollow Cathedral.)\"))\n$game_switches[891] = true\n$game_variables[135] = 13 if $game_variables[135].to_i < 13\n$game_variables[102]\
-        \ = 15 if $game_variables[102].to_i < 15\n$game_map.need_refresh = true\nend"}
+    through: true
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: PIP, dir: down}
+    cond:
+      var: [CH14_STEP, 12]
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 13]
+    through: true
+    story: ch14
 - type: event
   name: 'Z-Crystal: PSYCHIUMZ'
   at: [42, 19]

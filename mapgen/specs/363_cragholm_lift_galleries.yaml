@@ -560,7 +560,7 @@ events:
       - move:
           who: Zainab (refuge)
           route:
-          - graphic: [NPC 23, 0, 2, 0]
+          - graphic: [ZAINAB, 0, 2, 0]
           - {opacity: 255}
           - through_on
           - {speed: 3}
@@ -1520,7 +1520,7 @@ events:
   - commands: ['Zainab: Zainab Darzi, Bone Chronicler. Somebody write that down, because I already did.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 23, dir: down}
+    graphic: {sprite: ZAINAB, dir: down}
     cond:
       var: [CH14_STEP, 4]
   - commands: []

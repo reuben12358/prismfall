@@ -349,13 +349,13 @@ events:
   - graphic: {sprite: NPC 07, dir: down}
     trigger: action
     commands:
-    - {script: "if defined?(pf_trial_talk) && (Prismfall::Trials::Talk.exists?(:OS_UNQUIET_ELECTOR) rescue false)\n  pf_trial_talk(:OS_UNQUIET_ELECTOR)\nelsif $game_switches[776]\n\
-        \  pbMessage(_INTL(\"Vigil Embalmer: One clean ballot in the urn, and the old Elector finally tipped his hat and returned behind the mirror. Tomb-law wins\
-        \ the day over the Synod!\"))\nelse\n  pbMessage(_INTL(\"Vigil Embalmer: A dead Ossarian Elector keeps walking out of his tomb-mirror to vote! The Veiled\
-        \ Synod claims his reflection, but Vigil says our dead are Vigil's.\"))\n  if pbConfirmMessage(_INTL(\"Witness the Unquiet Elector's final ballot right here\
-        \ in the House of Echoes courtyard?\"))\n    pbMessage(_INTL(\"(The translucent Elector drops a dry clay shard into the bronze urn, nods gravely to you, and\
-        \ dissolves in gold dust — leaving his Galarian Yamask happily rattling beside the rail!)\"))\n    Pokemon.play_cry(:YAMASK)\n    pbReceiveItem(:SPELLTAG)\n\
+    - {script: "if $game_switches[776]\n  pbMessage(_INTL(\"Vigil Embalmer: One clean ballot in the urn, and the old Elector finally tipped his hat and returned behind\
+        \ the mirror. Tomb-law wins the day over the Synod!\"))\nelse\n  pbMessage(_INTL(\"Vigil Embalmer: A dead Ossarian Elector keeps walking out of his tomb-mirror\
+        \ to vote! The Veiled Synod claims his reflection, but Vigil says our dead are Vigil's.\"))\n  if pbConfirmMessage(_INTL(\"Witness the Unquiet Elector's final\
+        \ ballot right here in the House of Echoes courtyard?\"))\n    pbMessage(_INTL(\"(The translucent Elector drops a dry clay shard into the bronze urn, nods\
+        \ gravely to you, and dissolves in gold dust — leaving his Galarian Yamask happily rattling beside the rail!)\"))\n    Pokemon.play_cry(:YAMASK)\n    pbReceiveItem(:SPELLTAG)\n\
         \    $game_switches[776] = true\n  end\nend"}
+    story: ch14
 - type: event
   name: Unquiet Elector Echo
   at: [56, 17]

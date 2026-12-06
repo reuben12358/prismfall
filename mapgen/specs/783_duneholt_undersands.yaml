@@ -273,40 +273,188 @@ events:
   name: Groudon Undersands Boss
   at: [27, 11]
   pages:
-  - graphic: {sprite: Followers/GROUDON, dir: down}
+  - commands:
+    - {script: 'pbSEPlay("Anim/Wind1", 50, 40)
+
+        pfm_glow(60, 20, 0, 20, 20)'}
+    - {wait: 20}
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_switches[140]\n  pbMessage(_INTL(\"(Where the red rock breathed beneath the dry well, the floor is cool and quiet now. Far below, you hear\
-        \ the gentle trickle of Duneholt's refilling aquifer.)\"))\nelse\n  Pokemon.play_cry(:GROUDON)\n  $game_screen.start_shake(6, 6, 24)\n  pbMessage(_INTL(\"\
-        (The red rock opens one eye — the size of a door, and the colour of the inside of a forge.)\"))\n  pbMessage(_INTL(\"Sahar: 'The Year of Two Weathers.' It's\
-        \ here. It's all here. It's been here the whole time, under the well, and I dug everywhere else.\"))\n  pbMessage(_INTL(\"(The Undersands shake! Sand pours\
-        \ from the ceiling as Groudon stands up, filling the Glyph Chamber!)\"))\n  if pbConfirmMessage(_INTL(\"Confront Groudon in the Unown Glyph Chamber (:DESERT,\
-        \ 3-bar Primal Boss)?\"))\n    res = nil\n    if defined?(Prismfall::Bosses) && Prismfall::Bosses.respond_to?(:wild_battle)\n      res = Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS)\n\
-        \    else\n      setBattleRule(\"field\", :DESERT)\n      setBattleRule(\"canLose\")\n      WildBattle.start(:GROUDON, 66)\n      res = [1, 4].include?($game_variables[1])\
-        \ ? :defeated : :lost\n    end\n    if res && res != :lost && res != 2\n      pbMessage(_INTL(\"(Groudon sags. The furnace heat drains from the chamber like\
-        \ a held breath. It gives you a long, quiet look — then sinks slowly back into the floor of the Undersands.)\"))\n      pbMessage(_INTL(\"(Silence. Then,\
-        \ very far down in the dark: a trickle of water running the right way. Duneholt's aquifer is refilling!)\"))\n      pbMessage(_INTL(\"Sahar: The collapse\
-        \ opened the old fossil beds east of here — Stonesleep. Bring me anything with teeth.\"))\n      $game_switches[140] = true\n      $game_variables[109] =\
-        \ 2\n      $game_variables[135] = 12 if $game_variables[135].to_i < 12\n      $game_map.need_refresh = true\n    else\n      pbMessage(_INTL(\"(The furnace-heat\
-        \ pushes you back down the stair! Rest at the Foreman's camp and return when ready.)\"))\n    end\n  end\nend"}
-  - cond: {switch: 140}
+    graphic: {sprite: Followers/GROUDON, dir: down}
+    step_anime: true
+    speed: 1
+    story: ch14
+  - commands:
+    - {script: pbBGMFade(1.0)}
+    - {wait: 20}
+    - move:
+        who: Groudon Undersands Boss
+        route: [step_anime_off, wait 10]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Fire2", 60, 50)
+
+        pfm_glow(150, 60, 0, 30, 50)'}
+    - {wait: 30}
+    - move:
+        who: Professor Sahar (Glyph Chamber)
+        route: [through_on, up, up, up, right, right, right, through_off, turn_right, step_anime_on, wait 40, step_anime_off]
+        wait: true
+    - '\pf[SAHAR,neutral,,Professor Sahar (Glyph Chamber)]Sahar: "The Year of Two Weathers." It''s here. It''s all here. It''s been here the whole time, under the
+      well, and I dug everywhere else.'
+    - {script: 'pbSEPlay("Anim/Earth4", 90, 70)
+
+        pfm_shake(6, 14, 50)'}
+    - {wait: 10}
+    - {script: 'pbSEPlay("Anim/Sand", 80, 70)'}
+    - {script: 'pfm_tone(46, -12, -44, 0, 40)'}
+    - {wait: 20}
+    - {script: 'Pokemon.play_cry(:GROUDON)'}
+    - move:
+        who: Groudon Undersands Boss
+        route:
+        - jump: [0, 0]
+        - step_anime_on
+        wait: true
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
+    - {wait: 30}
+    - if: '(Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS) ? true : false)'
+      then:
+      - {script: 'pfm_tone(46, -12, -44, 0, 1)'}
+      - move:
+          who: Groudon Undersands Boss
+          route: [step_anime_off, wait 20]
+          wait: true
+      - {script: pfm_fade_in(70)}
+      - {wait: 60}
+      - {script: 'pfm_face("Groudon Undersands Boss", :player)'}
+      - {wait: 100}
+      - move:
+          who: Groudon Undersands Boss
+          route: [turn_down, wait 24]
+          wait: true
+      - {script: 'pfm_sink("Groudon Undersands Boss", 5.0)'}
+      - {wait: 90}
+      - {script: 'pbSEPlay("Anim/Water1", 30, 80)'}
+      - {wait: 50}
+      - {script: 'pbSEPlay("Anim/Water1", 45, 90)'}
+      - {script: 'pfm_face("Professor Sahar (Glyph Chamber)", :player)'}
+      - {wait: 50}
+      - switch: [CH14_GROUDON_DONE, true]
+      - var: [DUNEHOLT_WELL, 2]
+      - var: [CH14_STEP, 12]
+      - {script: pfm_fade_out(30)}
+      - {wait: 30}
+      - transfer: {map: 204, x: 21, y: 17, dir: down}
+      else:
+      - {exit: true}
     trigger: action
+    move: fixed
+    graphic: {sprite: Followers/GROUDON, dir: down}
+    cond:
+      var: [CH14_STEP, 11]
+    step_anime: true
+    speed: 1
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: CH14_GROUDON_DONE}
     through: true
-    commands: ['(Cool red stone marks where Groudon sank back into the earth; far below, clear water trickles into Duneholt''s aquifer.)']
+    story: ch14
 - type: event
   name: Professor Sahar (Glyph Chamber)
   at: [23, 12]
   pages:
-  - graphic: {sprite: SAHAR, dir: right}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_switches[140]\n  pbMessage(_INTL(\"Sahar: The King woke the red one and the blue one. Somebody's going to bring the blue one here again,\
-        \ you know. The sand remembers the sea — and doesn't want it back.\"))\n  pbMessage(_INTL(\"Sahar: The collapse opened Stonesleep east through the tunnel.\
-        \ Go look at the fossils — and take care on Hindmoor.\"))\nelse\n  pbMessage(_INTL(\"Sahar: Every inch of this round hall is cut with Unown glyphs recording\
-        \ King Aurelius's 'Year of Two Weathers'. Meridian's Drill Nine woke what sleeps under Duneholt's dry well.\"))\n  pbMessage(_INTL(\"Sahar: Stand steady when\
-        \ you wake it — I'll read the glyphs aloud while you fight.\"))\nend"}
+    through: true
+    story: ch14
+  - commands:
+    - {script: pbBGMFade(1.0)}
+    - {wait: 20}
+    - move:
+        who: Groudon Undersands Boss
+        route: [step_anime_off, wait 10]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Fire2", 60, 50)
+
+        pfm_glow(150, 60, 0, 30, 50)'}
+    - {wait: 30}
+    - move:
+        who: Professor Sahar (Glyph Chamber)
+        route: [through_on, up, up, up, right, right, right, through_off, turn_right, step_anime_on, wait 40, step_anime_off]
+        wait: true
+    - '\pf[SAHAR,neutral,,Professor Sahar (Glyph Chamber)]Sahar: "The Year of Two Weathers." It''s here. It''s all here. It''s been here the whole time, under the
+      well, and I dug everywhere else.'
+    - {script: 'pbSEPlay("Anim/Earth4", 90, 70)
+
+        pfm_shake(6, 14, 50)'}
+    - {wait: 10}
+    - {script: 'pbSEPlay("Anim/Sand", 80, 70)'}
+    - {script: 'pfm_tone(46, -12, -44, 0, 40)'}
+    - {wait: 20}
+    - {script: 'Pokemon.play_cry(:GROUDON)'}
+    - move:
+        who: Groudon Undersands Boss
+        route:
+        - jump: [0, 0]
+        - step_anime_on
+        wait: true
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
+    - {wait: 30}
+    - if: '(Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS) ? true : false)'
+      then:
+      - {script: 'pfm_tone(46, -12, -44, 0, 1)'}
+      - move:
+          who: Groudon Undersands Boss
+          route: [step_anime_off, wait 20]
+          wait: true
+      - {script: pfm_fade_in(70)}
+      - {wait: 60}
+      - {script: 'pfm_face("Groudon Undersands Boss", :player)'}
+      - {wait: 100}
+      - move:
+          who: Groudon Undersands Boss
+          route: [turn_down, wait 24]
+          wait: true
+      - {script: 'pfm_sink("Groudon Undersands Boss", 5.0)'}
+      - {wait: 90}
+      - {script: 'pbSEPlay("Anim/Water1", 30, 80)'}
+      - {wait: 50}
+      - {script: 'pbSEPlay("Anim/Water1", 45, 90)'}
+      - {script: 'pfm_face("Professor Sahar (Glyph Chamber)", :player)'}
+      - {wait: 50}
+      - switch: [CH14_GROUDON_DONE, true]
+      - var: [DUNEHOLT_WELL, 2]
+      - var: [CH14_STEP, 12]
+      - {script: pfm_fade_out(30)}
+      - {wait: 30}
+      - transfer: {map: 204, x: 21, y: 17, dir: down}
+      else:
+      - {exit: true}
+    trigger: action
+    move: fixed
+    graphic: {sprite: SAHAR, dir: right}
+    cond:
+      var: [CH14_STEP, 11]
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: CH14_GROUDON_DONE}
+    through: true
+    story: ch14
 - type: event
   name: 'Unown Glyph Sliver #5'
   at: [15, 12]

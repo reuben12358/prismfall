@@ -102,7 +102,7 @@ events:
         they were.']
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 23, dir: down}
+    graphic: {sprite: ZAINAB, dir: down}
     cond:
       var: [CH14_STEP, 10]
   at: [22, 12]

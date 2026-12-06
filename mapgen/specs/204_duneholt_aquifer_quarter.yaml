@@ -1582,7 +1582,7 @@ events:
       then:
       - {se: Door enter}
       - {script: pfm_fade_out(10)}
-      - transfer: {map: 783, x: 20, y: 4, dir: down}
+      - transfer: {map: 783, x: 27, y: 48, dir: up}
       - {script: pfm_fade_in(10)}
       else:
       - {script: 'pbSEPlay("Anim/Wind1", 60, 40)

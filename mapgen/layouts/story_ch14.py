@@ -35,26 +35,33 @@ CH14_STEP (V135, design/FLAGS.md), map by map:
   363 the raid           9       the lamps go out, Pip, Bastian; checkpoint; "Willing" (GO_WILLING) at the bench
   363 the shaft-head     9       Thistle holds: pbRegisterPartner(:HOLLOW_THISTLE, "Thistle", 14), Pruitt + Vance,
                                  :CAVE (lose: whiteout, the raid replays from the bench, the telemetry choice kept)
-  9 -> 10  784 the Darkglass Mine, Marchetti, :ch14_marchetti, S139: NOT BUILT (set by hand)
+  785 the Darkglass gallery 9 -> 10 (Gemini's Batch 6K put Marchetti on B1F) as you come up from the vault door: the
+                                 two :ch13_fault openings, the trooper shooting the work-lamps out, Marchetti v1
+                                 (:DARK_CRYSTAL; lose: whiteout, the gallery replays, Thistle's battle kept),
+                                 :ch14_marchetti (show_evidence only with the SPLITTER CASING or IRONREACH_EVIDENCE),
+                                 S139; the cut back to the refuge
   363 the aftermath      S139    the back seam; Bastian sends you south; the quest log
   200 the Terrace Bazaar 10      Duneholt at the war's edge: the water queue, the caravans leaving east; V109 = 1
   206 Hall of Audience   10 -> 11 Kassan and the Elector's Lease
   201 the Gale Post      11      Marisol's letter (mail-call)
   209 the Dig Lab        11      Sahar: "Bastian sent you." (OS_AMBER_AGAIN is the Ch6 Sahar's trial talk)
-  204 Aquifer Quarter    10-11   the well-keeper; the dry well is the way down (783 NOT BUILT: a spoken line)
-  11 -> 12 783 the Undersands, Groudon (:GROUDON_UNDERSANDS), S140, V109 = 2: NOT BUILT (set by hand)
+  204 Aquifer Quarter    10-11   the well-keeper; the dry well is the way down (783's south landing, from step 11)
+  783 the glyph chamber  11 -> 12 the breathing hump, Sahar reading by touch, Prismfall::Bosses.wild_battle(
+                                 :GROUDON_UNDERSANDS) (its between-bar readings are the boss's own; lose: whiteout, the
+                                 boss restarts at bar 1), the sinking, the trickle, S140, V109 = 2; the cut to the well-head
   204 the well-head      12      an hour later: the pebble, plink; Sahar looks west; Stonesleep
   930 the carters' camp  10+     Zainab at the fire (hangout; OS_CARTERS_DEAD is not written yet)
-  12 -> 13 781 Hindmoor, the sponsor ship, STORY_CHAPTER 15: NOT BUILT (set by hand)
+  781 Hindmoor           12 -> 13 at the border stones: Pip to the edge, the sponsor ship (pfm_sponsor_ship: the
+                                 shadow, the banner's letters, the fog), the quest log, STORY_CHAPTER 15 (the Ch15 card)
 Gym 13's trainers: Gemini's five reused Act III route trainers (Anselm 724, Njal / Hallvard 721, Ferro / Coyle 740,
 Lv 49-55); they become the script's Gym 13 roster from routes.py (Dolph, Jacinth, Clem, Ness, Petra, Lv 57-61), and
 360's gemcutter Arabella (756 Kingsmead) becomes Opaline. Positions, sight and Gemini's hint lines stay.
 
 Run after cragholm_town.py / cragholm_gym.py / the Duneholt layouts (they rewrite these specs from scratch):
-    python3 -I layouts/story_ch14.py && python3 -I build.py 200 201 204 206 209 360 363 370 371 372 373 770 930 --no-preview"""
+    python3 -I layouts/story_ch14.py && python3 -I build.py 200 201 204 206 209 360 363 370 371 372 373 770 781 783 785 930 --no-preview"""
 import copy, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from story_early import P, N, S, IF, CH, MV, page, ev
+from story_early import P, N, S, IF, CH, MV, SW, page, ev
 import story_early as SE
 import storylayer as SL
 import yaml
@@ -63,12 +70,13 @@ TAG = 'ch14'
 STEP = 'CH14_STEP'
 SE.NAMES.update({'BASTIAN': 'Bastian', 'PIP': 'Pip', 'LARCH': 'Larch', 'ANJA': 'Anja', 'THISTLE': 'Thistle',
                  'ROWAN': 'Rowan', 'TEO': 'Teo', 'WICK': 'Wick', 'CORVIN': 'Corvin', 'WENLOW': 'Wenlow', 'JUNO': 'Juno',
-                 'QUENT': 'Quent', 'KASSAN': 'Kassan', 'SAHAR': 'Sahar'})
+                 'QUENT': 'Quent', 'KASSAN': 'Kassan', 'SAHAR': 'Sahar', 'MARCHETTI': 'Marchetti'})
 FILES = {770: '770_vigil.yaml', 200: '200_duneholt_terrace_bazaar.yaml', 201: '201_duneholt_pc.yaml', 204: '204_duneholt_aquifer_quarter.yaml',
          206: '206_electors_palace_hall.yaml', 209: '209_sahars_dig_lab.yaml', 360: '360_cragholm.yaml',
          363: '363_cragholm_lift_galleries.yaml', 370: '370_cragholm_gym_lamp_room.yaml',
          371: '371_cragholm_gym_prism_gallery.yaml', 372: '372_cragholm_gym_quarry.yaml',
-         373: '373_cragholm_gym_warden_arena.yaml', 930: '930_bone_carters_camp.yaml'}
+         373: '373_cragholm_gym_warden_arena.yaml', 930: '930_bone_carters_camp.yaml', 781: '781_hindmoor.yaml',
+         783: '783_duneholt_undersands.yaml', 785: '785_darkglass_mine_b1f.yaml'}
 GYM13 = 'pfm_gym(:LEADER_BASTIAN)'
 OFFICER = 'trainer_MERIDIAN_DIRECTORATE'
 
@@ -133,6 +141,24 @@ def events_770():
 
 def setpages_770():
     return {EMBALMER: [page(GRAVE_GLASS, 'NPC 19', 'down'), page(EMBALMER_IDLE, 'NPC 19', 'down', cond=V(1))]}
+
+
+ELECTOR_CALL = ('if defined?(pf_trial_talk) && (Prismfall::Trials::Talk.exists?(:OS_UNQUIET_ELECTOR) rescue false)\n'
+                '  pf_trial_talk(:OS_UNQUIET_ELECTOR)\nelsif $game_switches[776]')
+
+
+def drop_elector_call():
+    """Gemini's House of Echoes Embalmer asks the Trials talk table for :OS_UNQUIET_ELECTOR first; the quest is a stub
+    with no talk (Trials 120), so the call never runs and check_map_events flags it. The event's own staging stays."""
+    e = next((e for e in spec_events(770) if e.get('name') == 'House of Echoes Embalmer'), None)
+    if e is None: return 0
+    pages = copy.deepcopy(e['pages']); n = 0
+    for pg in pages:
+        pg.pop('story', None)
+        for c in pg.get('commands') or []:
+            if isinstance(c, dict) and ELECTOR_CALL in str(c.get('script', '')):
+                c['script'] = c['script'].replace(ELECTOR_CALL, 'if $game_switches[776]'); n += 1
+    return SL.set_pages(FILES[770], 770, 'House of Echoes Embalmer', pages, TAG) if n else 0
 
 
 # ============================================================================================ 360 Cragholm
@@ -415,7 +441,7 @@ AFTERMATH = [
 
 # Day two: the column
 # name: (sheet, home x, home y = where they stand all day two, start x, start y in the corridor, the walk in)
-COLUMN = {'Zainab (refuge)': ('NPC 23', 23, 26, 24, 21, ['down'] * 5 + ['left']),
+COLUMN = {'Zainab (refuge)': ('ZAINAB', 23, 26, 24, 21, ['down'] * 5 + ['left']),
           'Rimeholt refugee 1': ('NPC 19', 25, 25, 25, 20, ['down'] * 5),
           'Rimeholt refugee 2': ('NPC 22', 23, 25, 23, 20, ['down'] * 5),
           'Anja (refuge)': ('ANJA', 25, 27, 24, 19, ['down'] * 8 + ['right']),
@@ -883,7 +909,7 @@ WELLHEAD = [
     {'selfswitch': ['A', True]},
     S('pfm_fade_out(16)'), uncast(WELLHEAD_CAST), S('pfm_fade_in(16)')]
 DRY_WELL = [IF('pbRgssExists?("Data/Map783.rxdata") ? true : false',
-               [{'se': 'Door enter'}, S('pfm_fade_out(10)'), to(783, 20, 4, 'down'), S('pfm_fade_in(10)')],
+               [{'se': 'Door enter'}, S('pfm_fade_out(10)'), to(783, 27, 48, 'up'), S('pfm_fade_in(10)')],
                [S('pbSEPlay("Anim/Wind1", 60, 40)\npfm_glow(50, 20, 0, 10, 10)'),            # hot air comes up out of it
                 N("Sahar's Foreman", "Ropes aren't rigged yet. Nobody goes down till the crew's ready.")])]
 KEEPER_DRY = [N('Well-keeper', "Six hundred years, there was water at the bottom of that. Then Meridian put Drill Nine through the floor of it. Now there's something at the bottom that breathes.")]
@@ -911,7 +937,182 @@ ZAINAB_930 = [N('Zainab', "There are dead in the steam-glass west of Duneholt. T
 
 
 def events_930():
-    return [at(ev('Zainab (carters\' fire)', page([], through=True), page(ZAINAB_930, 'NPC 23', 'down', cond=V(10))), 22, 12)]
+    return [at(ev('Zainab (carters\' fire)', page([], through=True), page(ZAINAB_930, 'ZAINAB', 'down', cond=V(10))), 22, 12)]
+
+
+# ============================================================================================ 785 the Darkglass gallery
+M_EV, HOUND, LARCH785 = 'Director Helene Marchetti (Ch14 Raid)', "Marchetti's Houndoom", 'Professor Larch (Darkglass Gallery)'
+TROOPER = 'Directorate Trooper (Darkglass)'
+M_LEAVE = [
+    # her troopers go; she goes last; she doesn't look back
+    MV(TROOPER, ['through_on', {'speed': 4}, 'left', 'left', 'left', 'left', 'left', {'opacity': 0}]),
+    MV(M_EV, ['through_on', 'turn_left', 'wait 10', 'left', 'left', 'left', 'left', {'opacity': 120}, 'left', {'opacity': 0}])]
+M_NONE = [
+    say('MARCHETTI', "You're a good fighter in a bad cause, and I'm the reverse, and we're both very tired.", M_EV),
+    MV(M_EV, ['turn_right', 'wait 8']),                                          # louder
+    N('Marchetti', "Fall back. We'll come back with more lamps.")] + M_LEAVE
+M_SHOW = [
+    S('pf_choose(:ch14_marchetti, :show_evidence)'),
+    # you hold it out: the Splitter casing from the Gale Post wreckage; and the brass comm-box, if you carry it
+    MV('player', ['up', 'wait 10']), S('pbSEPlay("GUI menu open", 70, 80)'), {'wait': 20},
+    PC('angry', "Your own Special Accounts bombed Skyreach."),
+    # she takes it; she turns it over; she reads the stamp twice; her face doesn't do anything at all
+    MV(M_EV, ['step_anime_on', 'wait 14', 'step_anime_off', 'wait 20', 'turn_left', 'wait 24', 'turn_down', 'wait 24',
+              'turn_left', 'wait 24', 'turn_down', 'wait 30']),
+    say('MARCHETTI', "...I was on those catwalks.", M_EV, 'neutral', 'dots'),
+    N('Marchetti', "I had people on those catwalks."),
+    {'wait': 60},                                                                 # she goes very still
+    MV(M_EV, ['step_anime_on', 'wait 14', 'step_anime_off']), S('pbSEPlay("GUI menu close", 70, 80)'),   # she hands it back
+    N('Marchetti', "Keep that. Somewhere dry."),
+    MV(M_EV, ['turn_right', 'wait 8']),                                           # to the dark, louder
+    N('Marchetti', "Gallery's empty! Pull back to the lifts!")] + M_LEAVE
+M_WIN = [
+    S('pfm_dark(true)'),
+    # Houndoom back in its ball; her breathing loud in the dark
+    S('pbSEPlay("Battle recall", 80, 100)'), S('pfm_vanish("%s", 10)' % HOUND), {'wait': 40},
+    MV(M_EV, ['step_anime_on', 'wait 30', 'step_anime_off']),
+    say('MARCHETTI', "Well. That's that.", M_EV),
+    IF('((pfm_has?(:SPLITTER_CASING) ? true : false) || pf_flag(:IRONREACH_EVIDENCE) == true)',
+       [CH(["Show her the evidence.", "Say nothing."], [M_SHOW, [S('pf_choose(:ch14_marchetti, :none)')] + M_NONE], cancel=2)],
+       [S('pf_choose(:ch14_marchetti, :none)')] + M_NONE),
+    SW('CH14_RAID_DONE'), {'var': [STEP, 10]},
+    # back in the refuge (363's aftermath runs on CH14_RAID_DONE)
+    S('pfm_fade_out(24)'), {'wait': 20}, uncast([TROOPER]), to(363, 24, 28, 'up')]
+
+
+def gallery(x):
+    """the gallery's threshold, the tile (x, 17) above the vault door: you come up to (27, 15)"""
+    walk = ['up', 'up'] + ['right'] * max(0, 27 - x) + ['left'] * max(0, x - 27) + ['turn_up']
+    scene = [
+        MV('player', walk), {'wait': 10},
+        # the Darkglass Mine: a gallery of black crystal that drinks light; Larch has her back to the far wall
+        pan(8, 3), {'wait': 30}, MV(LARCH785, ['step_anime_on', 'wait 16', 'step_anime_off']),
+        # between you and her, a Houndoom, and behind it, Director Helene Marchetti
+        MV(HOUND, ['right', 'down', 'right', 'turn_down']), S('Pokemon.play_cry(:HOUNDOOM)'), {'wait': 24},
+        S('pfm_pan_home(24)'),
+        IF('(pf_choice(:ch13_fault) == :rowan)', [
+            # she's on a cane; a steel brace from hip to ankle under the grey coat; she doesn't lean on it while
+            # she's looking at you
+            S('pbSEPlay("Player bump", 60, 150)'), MV(M_EV, ['wait 14', 'turn_right', 'wait 16']),
+            S('pbSEPlay("Player bump", 60, 150)'), MV(M_EV, ['wait 14', 'turn_down', 'wait 40']),
+            say('MARCHETTI', "The undercroft. You looked at me and chose him.", M_EV),
+            N('Marchetti', "I've thought about that every day."),
+            N('Marchetti', "I don't blame you. I'm just saying I've thought about it.")]),
+        IF('(pf_choice(:ch13_fault) == :marchetti)', [
+            # she stands on her own; a white line of scar along her jaw that wasn't there in Lucent
+            MV(M_EV, ['turn_down', 'wait 16', 'turn_left', 'wait 8']), S('pfm_flash(255, 255, 255, 4, 50)'),
+            MV(M_EV, ['wait 20', 'turn_down', 'wait 24']),
+            say('MARCHETTI', "I owe you a life. I know. I'm here anyway.", M_EV),
+            N('Marchetti', "Orders don't care what I owe.")]),
+        MV(M_EV, ['turn_down']),
+        say('MARCHETTI', "Professor Larch is a fugitive under the Mandate. You're obstructing.", M_EV),
+        N('Marchetti', "You're not under arrest. You're under —"),
+        say('MARCHETTI', "— no. I'm not saying \"protection\" again. I've stopped believing it.", M_EV, 'angry'),
+        N('Marchetti', "Fight me or step aside."),
+        # a Directorate trooper shoots out the gallery's work-lamps, one after another; the crystal goes dark, and
+        # in the dark it starts to hum
+        cast({TROOPER: (OFFICER, 32, 14, 8)}),
+        MV(TROOPER, ['turn_up', 'wait 9', 'turn_right', 'wait 9', 'turn_up', 'wait 9', 'turn_left', 'wait 9', 'turn_up'], wait=False),
+        S('pfm_lamps_shot(5)'),
+        IF('pfm_ch14_marchetti', M_WIN,
+           [{'exit': True}])]                           # LOSE: whiteout; the gallery replays, Thistle's battle kept
+    # coming in by the Jawbone Ridge before Thistle has the shaft: the vault holds
+    return [IF('pfm?(:ch14_thistle_held) ? true : false', scene, [S('pbSEPlay("Player bump", 70, 70)'), BACK])]
+
+
+def events_785():
+    out = [at(ev('The Darkglass Gallery (Ch14) %d' % (i + 1), page([], through=True),
+                 page(gallery(25 + i), cond=V(9), trigger='touch', through=True),
+                 page([], cond={'switch': 'CH14_RAID_DONE'}, through=True)), 25 + i, 17) for i in range(5)]
+    return out + [walk_on(TROOPER, 12, 4)]
+
+
+def setpages_785():
+    gone = page([], cond={'switch': 'CH14_RAID_DONE'}, through=True)
+    return {M_EV: [page([], through=True), page([], 'MARCHETTI', 'up', cond=V(9)), gone],
+            HOUND: [page([], through=True), page([], 'Followers/HOUNDOOM', 'down', cond=V(9)), gone],
+            LARCH785: [page([], through=True), page([], 'LARCH', 'down', cond=V(9)), gone]}
+
+
+# ============================================================================================ 783 the glyph chamber
+GROUDON, SAHAR783 = 'Groudon Undersands Boss', 'Professor Sahar (Glyph Chamber)'
+GROUDON_WIN = [
+    S('pfm_tone(46, -12, -44, 0, 1)'),
+    # Groudon sags; the heat goes out of the chamber like a held breath going out of a chest
+    MV(GROUDON, ['step_anime_off', 'wait 20']), S('pfm_fade_in(70)'), {'wait': 60},
+    # it looks at you: a long look, as if it recognises something, and doesn't like it, and doesn't blame you either
+    S('pfm_face("%s", :player)' % GROUDON), {'wait': 100},
+    # then it lies down, and the red rock closes over it, and it sinks, slowly, into the floor of the Undersands
+    MV(GROUDON, ['turn_down', 'wait 24']), S('pfm_sink("%s", 5.0)' % GROUDON),
+    # silence; then, very far off, a sound you haven't heard in Duneholt: water; a trickle, running the right way
+    {'wait': 90}, S('pbSEPlay("Anim/Water1", 30, 80)'), {'wait': 50}, S('pbSEPlay("Anim/Water1", 45, 90)'),
+    S('pfm_face("%s", :player)' % SAHAR783), {'wait': 50},
+    SW('CH14_GROUDON_DONE'), {'var': ['DUNEHOLT_WELL', 2]}, {'var': [STEP, 12]},
+    # the well-head, an hour later (204's scene runs on CH14_STEP 12)
+    S('pfm_fade_out(30)'), {'wait': 30}, to(204, 21, 17, 'down')]
+GROUDON_SCENE = [
+    # the rock opens one eye: the size of a door, and the colour of the inside of a forge
+    S('pbBGMFade(1.0)'), {'wait': 20}, MV(GROUDON, ['step_anime_off', 'wait 10']),
+    S('pbSEPlay("Anim/Fire2", 60, 50)\npfm_glow(150, 60, 0, 30, 50)'), {'wait': 30},
+    # Sahar, beside you, has her hand on the wall, reading the glyphs by touch
+    MV(SAHAR783, ['through_on', 'up', 'up', 'up', 'right', 'right', 'right', 'through_off', 'turn_right',
+                  'step_anime_on', 'wait 40', 'step_anime_off']),
+    say('SAHAR', "\"The Year of Two Weathers.\" It's here. It's all here. It's been here the whole time, under the well, and I dug everywhere else.", SAHAR783),
+    # the Undersands shake; sand pours from the ceiling; Groudon stands up, and the chamber is suddenly much smaller
+    S('pbSEPlay("Anim/Earth4", 90, 70)\npfm_shake(6, 14, 50)'), {'wait': 10}, S('pbSEPlay("Anim/Sand", 80, 70)'),
+    S('pfm_tone(46, -12, -44, 0, 40)'), {'wait': 20},
+    S('Pokemon.play_cry(:GROUDON)'), MV(GROUDON, [{'jump': [0, 0]}, 'step_anime_on']), BACK, {'wait': 30},
+    IF('(Prismfall::Bosses.wild_battle(:GROUDON_UNDERSANDS) ? true : false)', GROUDON_WIN,
+       [{'exit': True}])]                               # LOSE: whiteout; the boss restarts at bar 1
+HUMP_EARLY = [  # before Sahar has told you where the stairs are: the red rock rises and falls; it's breathing
+    S('pbSEPlay("Anim/Wind1", 50, 40)\npfm_glow(60, 20, 0, 20, 20)'), {'wait': 20}, BACK]
+
+
+def setpages_783():
+    hump = dict(step=True)
+    return {GROUDON: [dict(page(HUMP_EARLY, 'Followers/GROUDON', 'down', **hump), speed=1),
+                      dict(page(GROUDON_SCENE, 'Followers/GROUDON', 'down', cond=V(11), **hump), speed=1),
+                      page([], cond={'switch': 'CH14_GROUDON_DONE'}, through=True)],
+            SAHAR783: [page([], through=True),
+                       page(GROUDON_SCENE, 'SAHAR', 'right', cond=V(11)),
+                       page([], cond={'switch': 'CH14_GROUDON_DONE'}, through=True)]}
+
+
+# ============================================================================================ 781 Hindmoor
+PIP781 = 'Pip (Hindmoor Border Stones)'
+BORDER = ['Hindmoor Airship Cliffhanger Trigger %d' % y for y in range(26, 32)]
+
+
+def hindmoor(y):
+    """the border stones, the tile (53, y): you stand at (53, 28), Pip beside you"""
+    walk = ['down'] * max(0, 28 - y) + ['up'] * max(0, y - 28)
+    return ([MV('player', walk)] if walk else []) + [
+        # Pip comes south with you as far as the border
+        MV(PIP781, ['through_on', {'speed': 4}, 'down', 'down', 'down', 'left', 'through_off', 'turn_left']),
+        MV('player', ['turn_right']),
+        say('PIP', "Grandad said see you to the edge. This is the edge. I checked.", PIP781),
+        # Hindmoor: heather going grey, standing stones, the road north into Gravenmoor's fog; wind
+        MV('player', ['turn_left']), S('pbSEPlay("Anim/Wind1", 70, 70)'), pan(4, 5, 2), {'wait': 50}, S('pfm_pan_home(40)'),
+        # a shadow goes over you, a big one; overhead, low, an airship in Meridian colours with a gold sunburst on the
+        # envelope, engines droning, heading north into the fog; on its side, in letters a storey high: FELLOWSHIP
+        # CHAMPION SERIES — PROUDLY SPONSORING KESTREL VANE
+        MV('player', ['turn_up'], wait=False), MV(PIP781, ['turn_up']),
+        S('pfm_sponsor_ship(:in)'),
+        say('PIP', "That's a sponsor ship.", PIP781, 'shocked'),
+        S('pfm_sponsor_ship(:out)'),                                                # she watches it go into the fog, frowning
+        say('PIP', "Who'd sponsor a GRAVEYARD?", PIP781, 'neutral', 'question'),
+        S('pfm_sponsor_ship(:fog)'),                                                # the fog closes behind it
+        {'var': [STEP, 13]},
+        quest("North to Gravenmoor. The dead have a lot to say this year. (First: Marisol's sledges, at first light, from Duneholt.)"),
+        MV(PIP781, ['through_on', {'speed': 5}, 'right', 'right', 'right', 'right', 'right', {'opacity': 0}]),   # home, at a run
+        {'var': ['STORY_CHAPTER', 15]}, S('pf_chapter_card(15) if defined?(pf_chapter_card)')]
+
+
+def setpages_781():
+    out = {n: [page([], through=True), page(hindmoor(26 + i), cond=V(12), trigger='touch', through=True),
+               page([], cond=V(13), through=True)] for i, n in enumerate(BORDER)}
+    out[PIP781] = [page([], through=True), page([], 'PIP', 'down', cond=V(12)), page([], cond=V(13), through=True)]
+    return out
 
 
 # ============================================================================================ run
@@ -929,7 +1130,10 @@ def main():
     print('map 206: %d events' % SL.patch(FILES[206], 206, events_206(), None, TAG))
     print('map 209: %d events' % SL.patch(FILES[209], 209, events_209(), None, TAG))
     print('map 930: %d events' % SL.patch(FILES[930], 930, events_930(), None, TAG))
-    sets = {360: setpages_360(), 363: setpages_363(), 373: setpages_373(), 770: setpages_770()}
+    print('map 785: %d events' % SL.patch(FILES[785], 785, events_785(), None, TAG))
+    print('map 770: %d embalmer call(s) dropped' % drop_elector_call())
+    sets = {360: setpages_360(), 363: setpages_363(), 373: setpages_373(), 770: setpages_770(), 781: setpages_781(),
+            783: setpages_783(), 785: setpages_785()}
     for mid, table in sorted(sets.items()):
         names = [e.get('name') for e in spec_events(mid)]
         for name, pages in table.items():

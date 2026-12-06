@@ -222,57 +222,68 @@ events:
   name: Director Helene Marchetti (Ch14 Raid)
   at: [27, 12]
   pages:
-  - graphic: {sprite: MARCHETTI, dir: down}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_switches[139]\n  pbMessage(_INTL(\"(Only shattered lamp-glass and cold black crystal remain where Director Marchetti stood down and ordered\
-        \ the Directorate back to the lifts.)\"))\nelse\n  pbMessage(_INTL(\"(Black crystal drinks every gleam of light in the gallery. Professor Larch stands backed\
-        \ against the far wall. Between you and her waits Director Helene Marchetti, Houndoom snarling at her heel.)\"))\n  pbMessage(_INTL(\"Marchetti: Professor\
-        \ Larch is a fugitive under the Mandate. You're obstructing. You're not under arrest. You're under — no. I'm not saying 'protection' again. I've stopped believing\
-        \ it.\"))\n  pbMessage(_INTL(\"Marchetti: Fight me or step aside.\"))\n  pbSEPlay(\"Break\", 90, 90) rescue nil\n  $game_screen.start_flash(Color.new(120,\
-        \ 60, 180, 150), 14)\n  pbMessage(_INTL(\"(A Directorate trooper shoots out the last work-lamps in a line! The dark crystal hums as both Mega Rings catch\
-        \ the gloom!)\"))\n  setBattleRule(\"field\", :DARK_CRYSTAL)\n  if TrainerBattle.start(:MERIDIAN_MARCHETTI, \"Helene\", 1)\n    pbMessage(_INTL(\"Marchetti:\
-        \ (recalling Houndoom, breathing hard in the dark) Lights. ...Someone get the lights. Well. That's that.\"))\n    has_ev = (pfm_has?(:SPLITTER_CASING) rescue\
-        \ false) || (defined?(pf_flag?) && (pf_flag?(:IRONREACH_EVIDENCE) rescue false))\n    if has_ev\n      ch = pbMessage(_INTL(\"Hold out the Skyreach Splitter\
-        \ evidence to Marchetti?\"), [_INTL(\"Show her the evidence\"), _INTL(\"Say nothing\")], 1)\n      if ch == 0\n        pf_choose(:ch14_marchetti, :show_evidence)\
-        \ if defined?(pf_choose)\n        pbMessage(_INTL(\"Marchetti: (reads the MERIDIAN SPECIAL ACCOUNTS stamp twice, going very still) ...I was on those catwalks.\
-        \ I had people on those catwalks.\"))\n        pbMessage(_INTL(\"Marchetti: Keep that. Somewhere dry. — Gallery's empty! Pull back to the lifts!\"))\n   \
-        \   else\n        pf_choose(:ch14_marchetti, :none) if defined?(pf_choose)\n        pbMessage(_INTL(\"Marchetti: You're a good fighter in a bad cause, and\
-        \ I'm the reverse, and we're both very tired. Fall back — we'll come back with more lamps.\"))\n      end\n    else\n      ch = pbMessage(_INTL(\"Confront\
-        \ Marchetti about Meridian Special Accounts?\"), [_INTL(\"Tell her what you saw at Skyreach\"), _INTL(\"Say nothing\")], 1)\n      if ch == 0\n        pf_choose(:ch14_marchetti,\
-        \ :show_evidence) if defined?(pf_choose)\n        pbMessage(_INTL(\"Marchetti: ...I was on those catwalks. I had people on those catwalks. Gallery's empty!\
-        \ Pull back to the lifts!\"))\n      else\n        pf_choose(:ch14_marchetti, :none) if defined?(pf_choose)\n        pbMessage(_INTL(\"Marchetti: Fall back.\
-        \ We'll come back with more lamps.\"))\n      end\n    end\n    $game_switches[139] = true\n    $game_variables[135] = 10 if $game_variables[135].to_i < 10\n\
-        \    $game_map.need_refresh = true\n  end\nend"}
-  - cond: {switch: 139}
-    trigger: action
     through: true
-    commands: [(Shattered lamp glass crunches quietly where Director Marchetti recalled her troopers.)]
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: MARCHETTI, dir: up}
+    cond:
+      var: [CH14_STEP, 9]
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: CH14_RAID_DONE}
+    through: true
+    story: ch14
 - type: event
   name: Marchetti's Houndoom
   at: [25, 12]
   pages:
-  - graphic: {sprite: Followers/HOUNDOOM, dir: down}
+  - commands: []
     trigger: action
     move: fixed
-    commands: ['Houndoom lets out a low, cinder-hot growl across the dark crystal floor!']
-  - cond: {switch: 139}
-    trigger: action
     through: true
-    commands: []
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/HOUNDOOM, dir: down}
+    cond:
+      var: [CH14_STEP, 9]
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: CH14_RAID_DONE}
+    through: true
+    story: ch14
 - type: event
   name: Professor Larch (Darkglass Gallery)
   at: [27, 8]
   pages:
-  - graphic: {sprite: LARCH, dir: down}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_switches[139]\n  pbMessage(_INTL(\"Professor Larch: You stood toe-to-toe with a Directorate Mega Ring and won. Bastian says Duneholt's well\
-        \ has gone dry — head south to Sahar, then west to Gravenmoor.\"))\n  pbMessage(_INTL(\"Larch: And check beneath those shot-out lamps on the east wall before\
-        \ you leave — something pink is catching the dark crystal.\"))\nelse\n  pbMessage(_INTL(\"Professor Larch: Stay sharp! Marchetti's troopers shot the lamps\
-        \ out to turn the field to Dark Crystal — and she wears a Meridian Lattice-glass ring!\"))\nend"}
+    through: true
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: LARCH, dir: down}
+    cond:
+      var: [CH14_STEP, 9]
+    story: ch14
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: CH14_RAID_DONE}
+    through: true
+    story: ch14
 - type: event
   name: 'Z-Crystal: FAIRIUMZ'
   at: [34, 13]
@@ -363,4 +374,565 @@ events:
   at: [21, 13]
   item: COMETSHARD
   hidden: true
+- type: event
+  name: The Darkglass Gallery (Ch14) 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: 'pfm?(:ch14_thistle_held) ? true : false'
+      then:
+      - move:
+          who: player
+          route: [up, up, right, right, turn_up]
+          wait: true
+      - {wait: 10}
+      - raw:
+        - 203
+        - [8, 3, 3]
+      - {wait: 30}
+      - move:
+          who: Professor Larch (Darkglass Gallery)
+          route: [step_anime_on, wait 16, step_anime_off]
+          wait: true
+      - move:
+          who: Marchetti's Houndoom
+          route: [right, down, right, turn_down]
+          wait: true
+      - {script: 'Pokemon.play_cry(:HOUNDOOM)'}
+      - {wait: 24}
+      - {script: pfm_pan_home(24)}
+      - if: (pf_choice(:ch13_fault) == :rowan)
+        then:
+        - {script: 'pbSEPlay("Player bump", 60, 150)'}
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [wait 14, turn_right, wait 16]
+            wait: true
+        - {script: 'pbSEPlay("Player bump", 60, 150)'}
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [wait 14, turn_down, wait 40]
+            wait: true
+        - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: The undercroft. You looked at me and chose him.'
+        - 'Marchetti: I''ve thought about that every day.'
+        - 'Marchetti: I don''t blame you. I''m just saying I''ve thought about it.'
+      - if: (pf_choice(:ch13_fault) == :marchetti)
+        then:
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [turn_down, wait 16, turn_left, wait 8]
+            wait: true
+        - {script: 'pfm_flash(255, 255, 255, 4, 50)'}
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [wait 20, turn_down, wait 24]
+            wait: true
+        - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: I owe you a life. I know. I''m here anyway.'
+        - 'Marchetti: Orders don''t care what I owe.'
+      - move:
+          who: Director Helene Marchetti (Ch14 Raid)
+          route: [turn_down]
+          wait: true
+      - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: Professor Larch is a fugitive under the Mandate. You''re obstructing.'
+      - 'Marchetti: You''re not under arrest. You''re under —'
+      - '\pf[MARCHETTI,angry,,Director Helene Marchetti (Ch14 Raid)]Marchetti: — no. I''m not saying "protection" again. I''ve stopped believing it.'
+      - 'Marchetti: Fight me or step aside.'
+      - {script: 'pfm_cast({ "Directorate Trooper (Darkglass)" => ["trainer_MERIDIAN_DIRECTORATE", 32, 14, 8] })'}
+      - move:
+          who: Directorate Trooper (Darkglass)
+          route: [turn_up, wait 9, turn_right, wait 9, turn_up, wait 9, turn_left, wait 9, turn_up]
+          wait: false
+      - {script: pfm_lamps_shot(5)}
+      - if: pfm_ch14_marchetti
+        then: &id004
+        - {script: pfm_dark(true)}
+        - {script: 'pbSEPlay("Battle recall", 80, 100)'}
+        - {script: 'pfm_vanish("Marchetti''s Houndoom", 10)'}
+        - {wait: 40}
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [step_anime_on, wait 30, step_anime_off]
+            wait: true
+        - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: Well. That''s that.'
+        - if: '((pfm_has?(:SPLITTER_CASING) ? true : false) || pf_flag(:IRONREACH_EVIDENCE) == true)'
+          then:
+          - choices: [Show her the evidence., Say nothing.]
+            branches:
+            - - {script: 'pf_choose(:ch14_marchetti, :show_evidence)'}
+              - move:
+                  who: player
+                  route: [up, wait 10]
+                  wait: true
+              - {script: 'pbSEPlay("GUI menu open", 70, 80)'}
+              - {wait: 20}
+              - '\pf[PLAYER,angry]\PN: Your own Special Accounts bombed Skyreach.'
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route: [step_anime_on, wait 14, step_anime_off, wait 20, turn_left, wait 24, turn_down, wait 24, turn_left, wait 24, turn_down, wait 30]
+                  wait: true
+              - '\pf[MARCHETTI,neutral,dots,Director Helene Marchetti (Ch14 Raid)]Marchetti: ...I was on those catwalks.'
+              - 'Marchetti: I had people on those catwalks.'
+              - {wait: 60}
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route: [step_anime_on, wait 14, step_anime_off]
+                  wait: true
+              - {script: 'pbSEPlay("GUI menu close", 70, 80)'}
+              - 'Marchetti: Keep that. Somewhere dry.'
+              - move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route: [turn_right, wait 8]
+                  wait: true
+              - 'Marchetti: Gallery''s empty! Pull back to the lifts!'
+              - &id001
+                move:
+                  who: Directorate Trooper (Darkglass)
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - left
+                  - left
+                  - left
+                  - left
+                  - left
+                  - {opacity: 0}
+                  wait: true
+              - &id002
+                move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route:
+                  - through_on
+                  - turn_left
+                  - wait 10
+                  - left
+                  - left
+                  - left
+                  - left
+                  - {opacity: 120}
+                  - left
+                  - {opacity: 0}
+                  wait: true
+            - - {script: 'pf_choose(:ch14_marchetti, :none)'}
+              - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: You''re a good fighter in a bad cause, and I''m the reverse, and we''re both
+                very tired.'
+              - &id003
+                move:
+                  who: Director Helene Marchetti (Ch14 Raid)
+                  route: [turn_right, wait 8]
+                  wait: true
+              - 'Marchetti: Fall back. We''ll come back with more lamps.'
+              - *id001
+              - *id002
+            cancel: 2
+          else:
+          - {script: 'pf_choose(:ch14_marchetti, :none)'}
+          - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: You''re a good fighter in a bad cause, and I''m the reverse, and we''re both
+            very tired.'
+          - *id003
+          - 'Marchetti: Fall back. We''ll come back with more lamps.'
+          - *id001
+          - *id002
+        - switch: [CH14_RAID_DONE, true]
+        - var: [CH14_STEP, 10]
+        - {script: pfm_fade_out(24)}
+        - {wait: 20}
+        - {script: 'pfm_cast({ "Directorate Trooper (Darkglass)" => ["", 0, 0, 2] })'}
+        - transfer: {map: 363, x: 24, y: 28, dir: up}
+        else:
+        - {exit: true}
+      else:
+      - {script: 'pbSEPlay("Player bump", 70, 70)'}
+      - &id005
+        move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH14_STEP, 9]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: CH14_RAID_DONE}
+    through: true
+  at: [25, 17]
+  story: ch14
+- type: event
+  name: The Darkglass Gallery (Ch14) 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: 'pfm?(:ch14_thistle_held) ? true : false'
+      then:
+      - move:
+          who: player
+          route: [up, up, right, turn_up]
+          wait: true
+      - {wait: 10}
+      - raw:
+        - 203
+        - [8, 3, 3]
+      - {wait: 30}
+      - move:
+          who: Professor Larch (Darkglass Gallery)
+          route: [step_anime_on, wait 16, step_anime_off]
+          wait: true
+      - move:
+          who: Marchetti's Houndoom
+          route: [right, down, right, turn_down]
+          wait: true
+      - {script: 'Pokemon.play_cry(:HOUNDOOM)'}
+      - {wait: 24}
+      - {script: pfm_pan_home(24)}
+      - if: (pf_choice(:ch13_fault) == :rowan)
+        then:
+        - {script: 'pbSEPlay("Player bump", 60, 150)'}
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [wait 14, turn_right, wait 16]
+            wait: true
+        - {script: 'pbSEPlay("Player bump", 60, 150)'}
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [wait 14, turn_down, wait 40]
+            wait: true
+        - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: The undercroft. You looked at me and chose him.'
+        - 'Marchetti: I''ve thought about that every day.'
+        - 'Marchetti: I don''t blame you. I''m just saying I''ve thought about it.'
+      - if: (pf_choice(:ch13_fault) == :marchetti)
+        then:
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [turn_down, wait 16, turn_left, wait 8]
+            wait: true
+        - {script: 'pfm_flash(255, 255, 255, 4, 50)'}
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [wait 20, turn_down, wait 24]
+            wait: true
+        - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: I owe you a life. I know. I''m here anyway.'
+        - 'Marchetti: Orders don''t care what I owe.'
+      - move:
+          who: Director Helene Marchetti (Ch14 Raid)
+          route: [turn_down]
+          wait: true
+      - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: Professor Larch is a fugitive under the Mandate. You''re obstructing.'
+      - 'Marchetti: You''re not under arrest. You''re under —'
+      - '\pf[MARCHETTI,angry,,Director Helene Marchetti (Ch14 Raid)]Marchetti: — no. I''m not saying "protection" again. I''ve stopped believing it.'
+      - 'Marchetti: Fight me or step aside.'
+      - {script: 'pfm_cast({ "Directorate Trooper (Darkglass)" => ["trainer_MERIDIAN_DIRECTORATE", 32, 14, 8] })'}
+      - move:
+          who: Directorate Trooper (Darkglass)
+          route: [turn_up, wait 9, turn_right, wait 9, turn_up, wait 9, turn_left, wait 9, turn_up]
+          wait: false
+      - {script: pfm_lamps_shot(5)}
+      - if: pfm_ch14_marchetti
+        then: *id004
+        else:
+        - {exit: true}
+      else:
+      - {script: 'pbSEPlay("Player bump", 70, 70)'}
+      - *id005
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH14_STEP, 9]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: CH14_RAID_DONE}
+    through: true
+  at: [26, 17]
+  story: ch14
+- type: event
+  name: The Darkglass Gallery (Ch14) 3
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: 'pfm?(:ch14_thistle_held) ? true : false'
+      then:
+      - move:
+          who: player
+          route: [up, up, turn_up]
+          wait: true
+      - {wait: 10}
+      - raw:
+        - 203
+        - [8, 3, 3]
+      - {wait: 30}
+      - move:
+          who: Professor Larch (Darkglass Gallery)
+          route: [step_anime_on, wait 16, step_anime_off]
+          wait: true
+      - move:
+          who: Marchetti's Houndoom
+          route: [right, down, right, turn_down]
+          wait: true
+      - {script: 'Pokemon.play_cry(:HOUNDOOM)'}
+      - {wait: 24}
+      - {script: pfm_pan_home(24)}
+      - if: (pf_choice(:ch13_fault) == :rowan)
+        then:
+        - {script: 'pbSEPlay("Player bump", 60, 150)'}
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [wait 14, turn_right, wait 16]
+            wait: true
+        - {script: 'pbSEPlay("Player bump", 60, 150)'}
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [wait 14, turn_down, wait 40]
+            wait: true
+        - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: The undercroft. You looked at me and chose him.'
+        - 'Marchetti: I''ve thought about that every day.'
+        - 'Marchetti: I don''t blame you. I''m just saying I''ve thought about it.'
+      - if: (pf_choice(:ch13_fault) == :marchetti)
+        then:
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [turn_down, wait 16, turn_left, wait 8]
+            wait: true
+        - {script: 'pfm_flash(255, 255, 255, 4, 50)'}
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [wait 20, turn_down, wait 24]
+            wait: true
+        - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: I owe you a life. I know. I''m here anyway.'
+        - 'Marchetti: Orders don''t care what I owe.'
+      - move:
+          who: Director Helene Marchetti (Ch14 Raid)
+          route: [turn_down]
+          wait: true
+      - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: Professor Larch is a fugitive under the Mandate. You''re obstructing.'
+      - 'Marchetti: You''re not under arrest. You''re under —'
+      - '\pf[MARCHETTI,angry,,Director Helene Marchetti (Ch14 Raid)]Marchetti: — no. I''m not saying "protection" again. I''ve stopped believing it.'
+      - 'Marchetti: Fight me or step aside.'
+      - {script: 'pfm_cast({ "Directorate Trooper (Darkglass)" => ["trainer_MERIDIAN_DIRECTORATE", 32, 14, 8] })'}
+      - move:
+          who: Directorate Trooper (Darkglass)
+          route: [turn_up, wait 9, turn_right, wait 9, turn_up, wait 9, turn_left, wait 9, turn_up]
+          wait: false
+      - {script: pfm_lamps_shot(5)}
+      - if: pfm_ch14_marchetti
+        then: *id004
+        else:
+        - {exit: true}
+      else:
+      - {script: 'pbSEPlay("Player bump", 70, 70)'}
+      - *id005
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH14_STEP, 9]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: CH14_RAID_DONE}
+    through: true
+  at: [27, 17]
+  story: ch14
+- type: event
+  name: The Darkglass Gallery (Ch14) 4
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: 'pfm?(:ch14_thistle_held) ? true : false'
+      then:
+      - move:
+          who: player
+          route: [up, up, left, turn_up]
+          wait: true
+      - {wait: 10}
+      - raw:
+        - 203
+        - [8, 3, 3]
+      - {wait: 30}
+      - move:
+          who: Professor Larch (Darkglass Gallery)
+          route: [step_anime_on, wait 16, step_anime_off]
+          wait: true
+      - move:
+          who: Marchetti's Houndoom
+          route: [right, down, right, turn_down]
+          wait: true
+      - {script: 'Pokemon.play_cry(:HOUNDOOM)'}
+      - {wait: 24}
+      - {script: pfm_pan_home(24)}
+      - if: (pf_choice(:ch13_fault) == :rowan)
+        then:
+        - {script: 'pbSEPlay("Player bump", 60, 150)'}
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [wait 14, turn_right, wait 16]
+            wait: true
+        - {script: 'pbSEPlay("Player bump", 60, 150)'}
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [wait 14, turn_down, wait 40]
+            wait: true
+        - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: The undercroft. You looked at me and chose him.'
+        - 'Marchetti: I''ve thought about that every day.'
+        - 'Marchetti: I don''t blame you. I''m just saying I''ve thought about it.'
+      - if: (pf_choice(:ch13_fault) == :marchetti)
+        then:
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [turn_down, wait 16, turn_left, wait 8]
+            wait: true
+        - {script: 'pfm_flash(255, 255, 255, 4, 50)'}
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [wait 20, turn_down, wait 24]
+            wait: true
+        - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: I owe you a life. I know. I''m here anyway.'
+        - 'Marchetti: Orders don''t care what I owe.'
+      - move:
+          who: Director Helene Marchetti (Ch14 Raid)
+          route: [turn_down]
+          wait: true
+      - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: Professor Larch is a fugitive under the Mandate. You''re obstructing.'
+      - 'Marchetti: You''re not under arrest. You''re under —'
+      - '\pf[MARCHETTI,angry,,Director Helene Marchetti (Ch14 Raid)]Marchetti: — no. I''m not saying "protection" again. I''ve stopped believing it.'
+      - 'Marchetti: Fight me or step aside.'
+      - {script: 'pfm_cast({ "Directorate Trooper (Darkglass)" => ["trainer_MERIDIAN_DIRECTORATE", 32, 14, 8] })'}
+      - move:
+          who: Directorate Trooper (Darkglass)
+          route: [turn_up, wait 9, turn_right, wait 9, turn_up, wait 9, turn_left, wait 9, turn_up]
+          wait: false
+      - {script: pfm_lamps_shot(5)}
+      - if: pfm_ch14_marchetti
+        then: *id004
+        else:
+        - {exit: true}
+      else:
+      - {script: 'pbSEPlay("Player bump", 70, 70)'}
+      - *id005
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH14_STEP, 9]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: CH14_RAID_DONE}
+    through: true
+  at: [28, 17]
+  story: ch14
+- type: event
+  name: The Darkglass Gallery (Ch14) 5
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: 'pfm?(:ch14_thistle_held) ? true : false'
+      then:
+      - move:
+          who: player
+          route: [up, up, left, left, turn_up]
+          wait: true
+      - {wait: 10}
+      - raw:
+        - 203
+        - [8, 3, 3]
+      - {wait: 30}
+      - move:
+          who: Professor Larch (Darkglass Gallery)
+          route: [step_anime_on, wait 16, step_anime_off]
+          wait: true
+      - move:
+          who: Marchetti's Houndoom
+          route: [right, down, right, turn_down]
+          wait: true
+      - {script: 'Pokemon.play_cry(:HOUNDOOM)'}
+      - {wait: 24}
+      - {script: pfm_pan_home(24)}
+      - if: (pf_choice(:ch13_fault) == :rowan)
+        then:
+        - {script: 'pbSEPlay("Player bump", 60, 150)'}
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [wait 14, turn_right, wait 16]
+            wait: true
+        - {script: 'pbSEPlay("Player bump", 60, 150)'}
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [wait 14, turn_down, wait 40]
+            wait: true
+        - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: The undercroft. You looked at me and chose him.'
+        - 'Marchetti: I''ve thought about that every day.'
+        - 'Marchetti: I don''t blame you. I''m just saying I''ve thought about it.'
+      - if: (pf_choice(:ch13_fault) == :marchetti)
+        then:
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [turn_down, wait 16, turn_left, wait 8]
+            wait: true
+        - {script: 'pfm_flash(255, 255, 255, 4, 50)'}
+        - move:
+            who: Director Helene Marchetti (Ch14 Raid)
+            route: [wait 20, turn_down, wait 24]
+            wait: true
+        - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: I owe you a life. I know. I''m here anyway.'
+        - 'Marchetti: Orders don''t care what I owe.'
+      - move:
+          who: Director Helene Marchetti (Ch14 Raid)
+          route: [turn_down]
+          wait: true
+      - '\pf[MARCHETTI,neutral,,Director Helene Marchetti (Ch14 Raid)]Marchetti: Professor Larch is a fugitive under the Mandate. You''re obstructing.'
+      - 'Marchetti: You''re not under arrest. You''re under —'
+      - '\pf[MARCHETTI,angry,,Director Helene Marchetti (Ch14 Raid)]Marchetti: — no. I''m not saying "protection" again. I''ve stopped believing it.'
+      - 'Marchetti: Fight me or step aside.'
+      - {script: 'pfm_cast({ "Directorate Trooper (Darkglass)" => ["trainer_MERIDIAN_DIRECTORATE", 32, 14, 8] })'}
+      - move:
+          who: Directorate Trooper (Darkglass)
+          route: [turn_up, wait 9, turn_right, wait 9, turn_up, wait 9, turn_left, wait 9, turn_up]
+          wait: false
+      - {script: pfm_lamps_shot(5)}
+      - if: pfm_ch14_marchetti
+        then: *id004
+        else:
+        - {exit: true}
+      else:
+      - {script: 'pbSEPlay("Player bump", 70, 70)'}
+      - *id005
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH14_STEP, 9]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: CH14_RAID_DONE}
+    through: true
+  at: [29, 17]
+  story: ch14
+- type: event
+  name: Directorate Trooper (Darkglass)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [12, 4]
+  story: ch14
 raw: data/raw/785.npy
