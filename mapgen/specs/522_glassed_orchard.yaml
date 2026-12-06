@@ -112,8 +112,7 @@ events:
       - '\pf[LARCH,neutral]Larch: ...They calmed down. When you went near them.'
       - '\pf[LARCH,neutral]Larch: Well. That''s that, then.'
       - (Larch writes something in the notebook.)
-      - '\pf[LARCH,neutral]Larch: Listen to me, both of you. Never take a tinted person past a Veil. Never. It isn''t pain that stops them. It''s the body
-        knowing.'
+      - '\pf[LARCH,neutral]Larch: Listen to me, both of you. Never take a tinted person past a Veil. Never. It isn''t pain that stops them. It''s the body knowing.'
       - '\pf[LARCH,neutral]Larch: And you. This is Lecture One. I''m numbering them. I have a feeling.'
       - if: GameData::Item.exists?(:FIELDNOTES)
         then:
@@ -169,31 +168,48 @@ events:
     through: true
 - type: event
   name: Juno
-  at: [2, 35]
+  at: [3, 35]
   pages:
   - cond: {switch: CH1_K1_DONE}
     graphic: {sprite: trainer_RIVAL2, dir: right}
     commands:
     - if: $game_self_switches[[522, 0, 'VEIL']] && $game_player.x >= 4
       then:
+      - {script: Prismfall.checkpoint(false)}
       - '\pf[JUNO,neutral]Juno: Can you pull me through? Just for a second? I only want to grab him.'
       - choices: [No. Stay there., Take her hand.]
         cancel: 1
         branches:
         - ['\pf[JUNO,sad]Juno: ...Right. Yes. The Professor did say never. Sorry. Go on, I''ll shout directions.']
-        - - {script: Prismfall.checkpoint(false)}
-          - '\pf[JUNO,happy]Juno: On three. One, two—'
+        - - '\pf[JUNO,happy]Juno: On three. One, two—'
           - {se: Anim/Ice1}
-          - (Glass rings. Juno goes clear from the fingertips up.)
+          - tone: [40, 70, 110, 90, 30]
+          - move:
+              who: Juno
+              wait: true
+              route:
+              - {opacity: 215}
+              - wait 8
+              - {opacity: 175}
+              - wait 8
+              - {opacity: 135}
+              - wait 8
+              - {se: Anim/Ice1}
+              - {opacity: 95}
+              - wait 8
           - {wait: 60}
           - '\pf[JUNO,shocked]Juno: \PN, I can''t feel my—'
           - {script: 'Prismfall.game_over(:GO_ORCHARD)'}
       else: ['\pf[JUNO,sad]Juno: Biscuit''s in there somewhere. Past the farmhand. Please be careful.']
+    story: gameovers
   - cond: {switch: CH1_ORCHARD_DONE}
     graphic: {sprite: trainer_RIVAL2, dir: right}
     commands: ['\pf[JUNO,happy]Juno: You walked through the Bleed like it was fog. Nobody does that. NOBODY.']
+    story: gameovers
   - cond:
       var: [STORY_CHAPTER, 2]
+    story: gameovers
+  story_fields: gameovers
 - type: event
   name: Professor Larch
   at: [2, 38]

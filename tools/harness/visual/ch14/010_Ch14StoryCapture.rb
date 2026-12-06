@@ -404,7 +404,15 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch14story")
       c14_names
       t0 = System.uptime
       self.every = (ENV["CH14_EVERY"] || "120").to_i
-      if from == ""
+      resumed = false
+      if from == "" && ENV["CH14_RESUME"].to_s == "1" && c14_chain_load("ch14_mid_gym")
+        # a second sitting: the save this same walk wrote at the gym door (CH14_STEP 6), from ch13_end; say so in reports
+        resumed = true
+        log("RESULT resumed from ch14_mid_gym, written earlier by this same walk from ch13_end")
+        $PokemonSystem.textspeed = 2
+        $PokemonSystem.battlescene = 1
+        self.auto = true
+      elsif from == ""
         c14_fail("no save ch13_end in #{Ch14Cap::CHAIN_DIR} (the Ch13 walk writes it)") if !c14_chain_load("ch13_end")
         $PokemonSystem.textspeed = 2
         $PokemonSystem.battlescene = 1
@@ -441,7 +449,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch14story")
       end
       c14_shots_on
       c14_run(40, 40) { true }
-      if from == ""
+      if from == "" && !resumed
         # --- Lucent: out by the South Coachway, Yesterday's Road, Vigil
         c14_travel([772, 770], "the Grave Road")
         c14_do("the Grave Glass", 770, [[36, 12], [37, 12], [38, 12], [39, 12]], :touch)
@@ -471,18 +479,31 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch14story")
       if from == "" || from == "gym"
         # --- Gym 13, walked (puzzles/lamps.py)
         c14_shots_off
+        c14_chain_save("ch14_mid_gym") if from == "" && !resumed
         c14_step("the gym door", 360, 64, 14, :touch, [], 370)
         Ch14Cap.gym = true
         n0 = Ch14Cap.battles.length
         c14_settle
+        g13 = lambda do |tag|
+          devs = $game_map.events.values.select { |e| e.name =~ /^(Mirror|Prism|Filter|Boulder|Lamp|Receptor|Winch|Quartz)/ }
+          txt = devs.sort_by(&:id).map { |e| "#{e.name}@#{e.x},#{e.y}:#{%w[A B].map { |k| $game_self_switches[[$game_map.map_id, e.id, k]] ? k : '-' }.join}" }
+          log("RESULT #{$game_map.map_id} #{tag}: S365=#{$game_switches[365]} S366=#{$game_switches[366]} S368=#{$game_switches[368]} " \
+              "V365=#{$game_variables[365]} player=#{$game_player.x},#{$game_player.y} dir=#{$game_player.direction} | #{txt.join(' ')}")
+        end
+        g13.call("on entry")
         c14_step("370 T1", 370, 9, 11, :use)
+        g13.call("after T1")
         c14_step("370 T2", 370, 9, 8, :use)
-        log("RESULT 370: S368=#{$game_switches[368]}")
+        g13.call("after T2")
         c14_step("370 north gate", 370, 12, 5, :touch, [], 371)
         c14_settle
+        g13.call("371 on entry")
         c14_step("371 M2", 371, 12, 8, :use)
+        g13.call("after 371 M2")
         c14_step("371 M3", 371, 18, 8, :use)
+        g13.call("after 371 M3")
         c14_step("371 M4", 371, 18, 15, :use)
+        g13.call("after 371 M4")
         log("RESULT 371: S365=#{$game_switches[365]}")
         c14_step("371 north gate", 371, 15, 5, :touch, [], 372)
         c14_settle

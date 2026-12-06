@@ -22,7 +22,9 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
     @picks = []; @fallback = :last; @battle = :win; @rec = nil; @shots = 0; @last_press = 0; @downs = 0; @last_down = 0
     @use_once = false; @in_go = false; @in_cmd = false; @go = nil; @rec_from = nil; @old_scene = nil
     @reloaded = false; @titled = false; @quiet = true; @key = nil; @log_msgs = true; @after = 0
+    @probing = false; @second_go = false; @probe_box = nil; @probe_pick = nil; @all_picks = []; @press_running = false
     class << self
+      attr_accessor :probing, :second_go, :probe_box, :probe_pick, :all_picks, :press_running
       attr_accessor :picks, :fallback, :battle, :rec, :shots, :last_press, :downs, :last_down, :use_once, :in_go,
                     :in_cmd, :go, :rec_from, :old_scene, :reloaded, :titled, :quiet, :key, :log_msgs, :after, :cut_battles
 
@@ -31,6 +33,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       def reset(key)
         @key = key; @picks = []; @fallback = :last; @battle = :win; @go = nil; @rec_from = nil
         @reloaded = false; @titled = false; @downs = 0; @use_once = false; @in_go = false; @in_cmd = false; @after = 0
+        @probing = false; @second_go = false; @probe_box = nil; @probe_pick = nil; @all_picks = []; @press_running = false
         @cut_battles = false
       end
 
@@ -51,7 +54,17 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
 
       # the next planned answer if this box offers it, otherwise the fallback (the last option, or the first)
       def pick_for(commands)
+        if @probing
+          labels = commands.map(&:to_s)
+          k = labels.index { |c| @all_picks.none? { |w| c.include?(w) } } || 0
+          if !@probe_box
+            @probe_box = labels
+            @probe_pick = labels[k]
+          end
+          return k
+        end
         want = @picks.first
+        @all_picks |= @picks
         k = want ? commands.index { |c| c.to_s.include?(want) } : nil
         if k
           @picks.shift
@@ -121,6 +134,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
     alias go_main main unless method_defined?(:go_main)
     def main
       GoCap.in_go = true
+      GoCap.second_go = true if GoCap.probing
       GoCap.go = @id
       found, total = Prismfall::Ledger.ruin_progress
       DemoRun.log("RESULT #{GoCap.key} game over: id=#{@id.inspect} title=#{@data[:title].inspect} first=#{@first_time} " \
@@ -162,6 +176,13 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
     end
   end
 
+  # dev: say what a battle-loop error really was (Essentials' own printer can fail on its message)
+  alias go_pbPrintException pbPrintException unless defined?(go_pbPrintException)
+  def pbPrintException(e)
+    DemoRun.log("PRINTED EXCEPTION #{e.class}: #{e.message.to_s.inspect[0, 700]}\n  " + (e.backtrace || []).first(14).join("\n  ")) rescue nil
+    go_pbPrintException(e)
+  end
+
   module Input
     class << self
       alias go_trigger? trigger? unless method_defined?(:go_trigger?)
@@ -173,6 +194,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
             return true
           end
           talking = GoCap.in_go || GoCap.in_cmd || ($game_temp && ($game_temp.message_window_showing || $game_temp.in_battle))
+          talking ||= GoCap.press_running && $game_system && $game_system.map_interpreter.running?   # a movie's own captions
           return false if !talking || GoCap.downs > 0
           gap = GoCap.in_go ? GoCap::GO_HOLD : (GoCap.recording? ? GoCap::HOLD : GoCap::FAST)
           return false if DemoRun.frame - GoCap.last_press < gap
@@ -248,7 +270,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       # After "Load last save" the checkpoint's own script command runs again (it saves and says "Progress saved.") and
       # waits for a key nobody presses: the first clip recorded 11,000 frames of that box. The clip ends on the reloaded
       # map as drawn; nothing runs on.
-      return if GoCap.reloaded
+      return if GoCap.reloaded && !GoCap.probing
       $scene.update
     end
 
@@ -516,7 +538,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
         send(:"go_#{key}")
       rescue Exception => e
         raise if e.is_a?(SystemExit)
-        log("RESULT #{key} EXCEPTION #{e.class}: #{e.message.to_s[0, 300]}\n  " + (e.backtrace || []).first(8).join("\n  "))
+        log("RESULT #{key} EXCEPTION #{e.class}: #{e.message.to_s[0, 300]} #{(e.respond_to?(:event_message) ? e.event_message.to_s : "")[0, 2400].gsub(/[\r\n]+/, " | ")}\n  " + (e.backtrace || []).first(8).join("\n  "))
         $game_temp.title_screen_calling = false rescue nil
         Prismfall::GameOver.pending_reload = false
         $game_temp.in_battle = false rescue nil
@@ -550,7 +572,27 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
           "ledger=#{Prismfall::Ledger.game_over_found?(id)} event_running=#{it.running?} " \
           "(ev #{it.instance_variable_get(:@event_id)} idx #{it.instance_variable_get(:@index)}) " \
           "msg=#{$game_temp.message_window_showing} saves=#{$game_system.save_count}")
+      g_probe(key) if ENV["GO_PROBE"].to_s != "0"
       return true
+    end
+
+    # After "Load last save", NOT part of the clip: play on from the reloaded save, answering the first choice with an
+    # answer the clip did not plan (so not the fatal one), and say whether the player is free or dies again at once.
+    def g_probe(key)
+      GoCap.rec_stop
+      GoCap.probing = true
+      GoCap.fallback = :first
+      self.auto = true
+      f = g_run(2400, 120) { GoCap.second_go || (!$game_system.map_interpreter.running? && !$game_temp.message_window_showing) }
+      it = $game_system.map_interpreter
+      verdict = GoCap.second_go ? "DEATH LOOP: the same game over again" : (it.running? ? "still in the event after #{f} frames" : "free")
+      log("RESULT #{key} after reload: #{verdict}; first choice offered=#{GoCap.probe_box.inspect} answered=#{GoCap.probe_pick.inspect} " \
+          "map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y} frames=#{f}")
+    rescue StandardError => e
+      log("RESULT #{key} after reload: probe error #{e.class}: #{e.message[0, 120]}")
+    ensure
+      GoCap.probing = false
+      self.auto = false
     end
 
     def g_state(extra = "")
@@ -598,7 +640,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       log("RESULT orchard juno at #{j.x},#{j.y}; counter?(3,35)=#{$game_map.counter?(3, 35) rescue '?'} passable(3,35)=#{$game_map.passable?(3, 35, 0) rescue '?'}")
       GoCap.picks = ["Take her hand."]
       GoCap.rec_start
-      g_go(j.x + 2, j.y, :stand)
+      g_go(j.x + 1, j.y, :stand)                                 # (4, 35): in the shimmer, Juno against it at (3, 35)
       g_settle(3000)
       ok = g_face_use(4)
       log("RESULT orchard use from #{$game_player.x},#{$game_player.y} facing Juno: started=#{ok}")
@@ -628,6 +670,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       end
       GoCap.battle = :play
       GoCap.picks = ["Grab the cracked Plate and run."]
+      GoCap.press_running = true                                 # the Shatter's movie waits for USE with no message box
       GoCap.fallback = :first
       GoCap.rec_from = "The cracked Plate is spitting light"
       g_finish(:GO_LIVE_WIRE, 60000)
