@@ -195,6 +195,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch13story")
           n = [c[0] + dx, c[1] + dy]
           next if prev.key?(n) || !$game_map.valid?(n[0], n[1]) || blocked[n]
           next if !c13_can_step?(c[0], c[1], d)
+          next if @c13_bad && @c13_bad[[c[0], c[1], d]]
           next if !$PokemonGlobal.surfing && ($game_map.terrain_tag(n[0], n[1]).can_surf rescue false)   # on foot: no Surf prompts
           prev[n] = [c, d]
           if goal.key?(n)
@@ -214,6 +215,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch13story")
 
     def c13_go(targets, how = :use, limit = 6000, exact: false)
       map0 = $game_map.map_id
+      @c13_bad = {}
       f = 0; replans = 0
       loop do
         f += c13_run(600, 1) { c13_idle? }
@@ -234,13 +236,14 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch13story")
           f += c13_run(600, 1) { c13_idle? }
           return [true, f] if $game_map.map_id != map0
           if $game_player.x == x0 && $game_player.y == y0
+            @c13_bad[[x0, y0, d]] = true                 # (a bridge entered from its side, a ledge: plan round it)
             moved_all = false
             break
           end
         end
         if !moved_all
           replans += 1
-          return [false, f] if replans > 20
+          return [false, f] if replans > 60
           next
         end
         return [true, f] if exact || face.nil?
@@ -411,7 +414,9 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch13story")
         c13_travel([750, 602, 603, 756], "the Crown Road")
         # --- 756 Kingsmead: "The Scar" (0 -> 1), on the way west
         c13_shots(true)
+        Ch13Cap.travel = true
         ok, f = c13_go([[1, 43]], :touch, 20000, exact: true)
+        Ch13Cap.travel = false
         c13_run(9000) { $game_variables[134] >= 1 && c13_idle? }
         c13_shots(false)
         log("RESULT 756 the Scar: #{c13_state}")
@@ -420,7 +425,9 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch13story")
         c13_travel([752, 742], "through the Looking-Glass Wood")
         c13_shots(true)
         ws = c13_warps_to(743)
+        Ch13Cap.travel = true
         ok, f = c13_go(ws.map { |e| [e.x, e.y] }, :touch, 20000)
+        Ch13Cap.travel = false
         c13_run(9000) { $game_variables[134] >= 2 && c13_idle? }
         c13_shots(false)
         log("RESULT 742 Behind, Welcome: #{c13_state}")
@@ -428,7 +435,9 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch13story")
         # --- 743 the Threshold: "Don't Look Back" two-thirds across (2 -> 3, S134); "Keep walking."
         c13_travel([743], "out onto the water")
         c13_shots(true)
+        Ch13Cap.travel = true
         ok, f = c13_go([[38, 18]], :touch, 20000, exact: true)
+        Ch13Cap.travel = false
         c13_run(9000) { $game_variables[134] >= 3 && c13_idle? }
         c13_shots(false)
         log("RESULT 743 Don't Look Back: #{c13_state} S134=#{$game_switches[134]}")

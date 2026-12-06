@@ -831,7 +831,7 @@ def board_751(spec):
 # ============================================================================================ 756 Kingsmead: "The Scar"
 KEEPER = 'Paddock Keeper'
 SCAR = [   # V134 0 -> 1 (story/32 "The Crown Road"): at the old paddock's north rail, on the way west to the Looking-Glass Wood
-    S('pfm_walk_to(:player, 40, 31)'), MV('player', ['turn_up']),
+    S('if $PokemonGlobal.surfing || !pfm_walk_to(:player, 40, 31)\n  pfm_fade_out(12)\n  pbCancelVehicles\n  $game_player.moveto(40, 31)\n  pfm_fade_in(12)\nend'), MV('player', ['turn_up']),   # (a Surfing player is set ashore)
     # (Kingsmead: old royal paddocks at the foot of the Crownwall's north-west face. The wall goes up, white, forever.
     #  Halfway up it, a wide patch glitters, as if somebody threw a handful of glass at the stone and it stuck.)
     pan(8, 12, 3), {'wait': 24}, S('pfm_glitter(14)'), {'wait': 12},
@@ -850,7 +850,7 @@ SCAR = [   # V134 0 -> 1 (story/32 "The Crown Road"): at the old paddock's north
     N(KEEPER, "The Synod says the Glass is thin under the Scar."),
     N(KEEPER, "Says some folk can hear it."),
     {'var': [STEP, 1]}]
-NEAR_SCAR = '$game_variables[@@CH13_STEP] == 0 && $game_player.x <= 41 && !$PokemonGlobal.surfing'   # every way west to 752 crosses x 41
+NEAR_SCAR = '$game_variables[@@CH13_STEP] == 0 && $game_player.x <= 41'   # every way west to 752 crosses x 41
 
 
 def events_756():
@@ -867,7 +867,7 @@ def events_756():
 # ============================================================================================ 742 Mirror Mere: "Behind, Welcome"
 DASK_742 = 'Archseer Imre Dask'          # Gemini's, on the stone landing under the arch (33, 12)
 WELCOME = [   # V134 1 -> 2 (story/32 "Map 742"): at the Mere's edge, under the arch north to the Threshold
-    S('pfm_walk_to(:player, 33, 14)'), MV('player', ['turn_down']),
+    S('if $PokemonGlobal.surfing || !pfm_walk_to(:player, 33, 14)\n  pfm_fade_out(12)\n  pbCancelVehicles\n  $game_player.moveto(33, 14)\n  pfm_fade_in(12)\nend'), MV('player', ['turn_down']),
     # (A lake so still it isn't a lake. The sky is in it, the birches are in it, you are in it. Halfway across, the
     #  reflection stops matching: in the water, the far shore has a city on it, white colonnades and an upside-down city
     #  hanging over them in the sky. On the real far shore there's nothing.)
@@ -899,7 +899,7 @@ WELCOME = [   # V134 1 -> 2 (story/32 "Map 742"): at the Mere's edge, under the 
 
 def events_742():
     return [at(ev('Behind, Welcome', page([]),
-                  page([IF('$game_variables[@@CH13_STEP] == 1 && $game_player.y <= 13 && !$PokemonGlobal.surfing', [{'selfswitch': ['A', True]}]), {'wait': 3}],
+                  page([IF('$game_variables[@@CH13_STEP] == 1 && $game_player.y <= 13', [{'selfswitch': ['A', True]}]), {'wait': 3}],
                        cond=V(1), trigger='parallel'),
                   page(WELCOME, cond=V(1, self='A'), trigger='autorun'),
                   page([], cond=V(2))), 0, 0)]

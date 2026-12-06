@@ -264,7 +264,7 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - if: $game_variables[@@CH13_STEP] == 1 && $game_player.y <= 13 && !$PokemonGlobal.surfing
+    - if: $game_variables[@@CH13_STEP] == 1 && $game_player.y <= 13
       then:
       - selfswitch: [A, true]
     - {wait: 3}
@@ -273,7 +273,8 @@ events:
     cond:
       var: [CH13_STEP, 1]
   - commands:
-    - {script: 'pfm_walk_to(:player, 33, 14)'}
+    - {script: "if $PokemonGlobal.surfing || !pfm_walk_to(:player, 33, 14)\n  pfm_fade_out(12)\n  pbCancelVehicles\n  $game_player.moveto(33, 14)\n  pfm_fade_in(12)\n\
+        end"}
     - move:
         who: player
         route: [turn_down]
