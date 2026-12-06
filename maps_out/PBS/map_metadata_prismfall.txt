@@ -1195,6 +1195,11 @@ SnapEdges = true
 MapPosition = 0,20,15
 BattleBack = indoor3
 #-------------------------------
+[407]   # Cogsworth - Workers' Canteen
+Name = Cogsworth
+MapPosition = 0,20,15
+BattleBack = indoor1
+#-------------------------------
 [410]   # Cogsworth Gym - Entrance
 Name = Cogsworth Gym - Entrance
 SnapEdges = true

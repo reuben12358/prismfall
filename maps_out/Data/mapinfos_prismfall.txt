@@ -204,6 +204,7 @@
 401	400	Cogsworth Pokémon Center
 402	400	Cogsworth Mart
 403	400	Strade Works - Foundry Floor
+407	400	Cogsworth - Workers' Canteen
 410	400	Cogsworth Gym - Entrance
 411	410	Cogsworth Gym - Puzzle Room 1
 412	410	Cogsworth Gym - Puzzle Room 2

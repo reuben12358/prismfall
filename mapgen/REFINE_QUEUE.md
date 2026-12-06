@@ -754,3 +754,33 @@ stays back. It is `$game_temp.title_screen_calling` now. Still without a checkpo
 - **Six protagonists are wired** (0e543a52): `Prismfall.choose_look` in the prologue, `pbChangePlayer(1..6)`,
   `[PLAYER_C..F]` trainer types. A map event whose sprite is `PLAYER_A` now means "the protagonist" and is drawn in the
   picked look (772's Earlier You). Versus themes: C teal, D red, E violet, F gold.
+
+## 2026-12-06, evening (Claude): Chapter 16, part 1, on your Cogsworth; one room and two asks
+
+Chapter 16 now plays from the Hush to Gym 15 won in one real-engine walk from `ch15_end` (CH16_STEP 0 -> 3, nothing set
+by hand; `tools/harness/visual/ch16/010_Ch16StoryCapture.rb`, log `prismfall_chain/ch16_part1_demo.log`). The layer is
+`layouts/story_ch16.py`; it re-applies after any re-run of `cogsworth_town.py` / `cogsworth_gym.py`.
+
+- **Gym 15 is solved through its own devices** on your proof's routes (`prove_411_bfs` / `prove_412_bfs`): valve A, B, C,
+  A, the time-clock twice, over G6; valve X, the south clock, a crate into P2, valve Y, the mid clock, a crate into P4.
+  No skip switch used. Nothing to change.
+- **What the layer changed on 400:** the Unity Rally starts by itself anywhere in the main plaza (x 34-54, y 30-38) with
+  seven crowd events under the screen; your three trigger tiles (43-45, 32) are empty now. Rook, the mechanic and
+  Varoom moved indoors (below); their street events are empty. The Workers' Canteen Door (13, 34) is a real door.
+  The step in front of the Citadel door (44, 18) sends the player back until Rook has been heard (CH16_STEP 2); a
+  gateman stands at (45, 18). Keep (44, 18) and (45, 18) free of decor.
+- **New room, first pass, for your visual pass: 407 Cogsworth - Workers' Canteen** (`layouts/story_places_ch16.py`,
+  21x15, door south (10, 14) <-> 400 (13, 35)). Keep every walkable cell and these event names and places: `Rook (back
+  table)` (16, 4) behind the back table (15-17, 5); `Nadir mechanic` (12, 8), `Varoom (Lugnut)` (11, 8); the scene's
+  zone is x 13-19, y 2-7. It wants: long steel benches, steam, a serving hatch, no Directorate cameras.
+- **Ask 1, 811:** the script puts **Galarian Weezing "Clear Air"** (static, Lv 67) and Sliver #2 in the mouth of the
+  tallest chimney, up a service ladder, with a worker at the ladder's foot. The map has no chimney-top to stand on.
+  When there is one, I will place the event (`pf_event_battle`, registered then in Trials 137).
+- **Ask 2, routes:** the layer puts the script's roster on your trainer posts (801 Hale / Vex / Ratchet / Doyle, 811
+  Maeve / Ilkley / Penrose, 400 Cardew / Delphine). Kade, Mallory and the Terrace Warden were other chapters' people.
+  If you re-dress those posts, the positions are the keys: 801 (16,28) (31,42) (55,28) (72,27); 811 (19,31) (68,31)
+  (96,31); 400 (39,43) (12,64).
+- **Still to come (my side):** 403's night shift and the side gate, the first-pass rooms 404 Casting Floor, 405
+  Drafting Vault, 406 Engine Core Chamber (your 403 bulkhead already points at 404 (15, 22)), Zekrom, GO_OVERTIME,
+  Magnus in the ruined vault, Operation Clear Air, Interlude IV on 220 / 223, the supply-lift.
+

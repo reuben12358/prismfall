@@ -25622,6 +25622,32 @@
      "to": 590
     }
    ]
+  },
+  {
+   "id": 407,
+   "name": "Cogsworth - Workers' Canteen",
+   "act": 4,
+   "kingdom": "Zenith",
+   "kind": "interior",
+   "size": [
+    21,
+    15
+   ],
+   "tileset": "PF Rejuv Manor",
+   "bgm": "Town - Zenith",
+   "field": "FACTORY",
+   "segment": 14,
+   "metadata": {
+    "parent": 400
+   },
+   "layout": "Ch16: long tables, the serving counter and stove, the back table (Rook, :ch16_rook, \"Off Camera\"), the next table (the Nadir mechanic, Varoom \"Lugnut\"). First pass: mapgen/layouts/story_places_ch16.py; scene story_ch16.py.",
+   "connections": [
+    {
+     "type": "door",
+     "name": "Canteen door",
+     "to": 400
+    }
+   ]
   }
  ]
 }

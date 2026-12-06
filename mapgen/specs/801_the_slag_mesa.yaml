@@ -166,19 +166,36 @@ events:
   name: Heatmor "Torch" (Slagglass Static)
   at: [68, 12]
   pages:
-  - graphic: {sprite: Followers/HEATMOR, dir: right}
+  - commands:
+    - {script: 'pbSEPlay("Cries/DURANT", 70, 120) rescue nil'}
+    - {wait: 14}
+    - {script: 'pbSEPlay("Cries/DURANT", 50, 135) rescue nil'}
+    - {wait: 20}
+    - move:
+        who: Heatmor "Torch" (Slagglass Static)
+        route:
+        - jump: [0, 0]
+        - wait 6
+        wait: true
+    - {script: 'pfm_face("Heatmor "Torch" (Slagglass Static)", :player)'}
+    - {script: 'pbSEPlay("Cries/HEATMOR", 80, 100) rescue nil'}
+    - {wait: 16}
+    - {script: 'r = pf_event_battle(:CH16_TORCH)
+
+        $game_switches[906] = true if r == :caught || r == :won
+
+        $game_map.need_refresh = true'}
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_switches[906]\n  pbMessage(_INTL(\"The Durant mound rattles indignantly in peace now that Torch the Heatmor has moved on.\"))\nelse\n  Pokemon.play_cry(:DURANT)\n\
-        \  pbMessage(_INTL(\"(Angry metallic Durant cries rattle from inside the slag mound! Standing politely beside the entrance is a soot-glossy Heatmor, dining\
-        \ one ant at a time!)\"))\n  Pokemon.play_cry(:HEATMOR)\n  if pbConfirmMessage(_INTL(\"Challenge the Slagglass Heatmor 'Torch' (Lv 67, :WASTELAND)?\"))\n\
-        \    setBattleRule(\"field\", :WASTELAND)\n    WildBattle.start(:HEATMOR, 67)\n    $game_switches[906] = true\n    $game_map.need_refresh = true\n  end\n\
-        end"}
-  - cond: {switch: 906}
+    graphic: {sprite: Followers/HEATMOR, dir: right}
+    story: ch16
+  - commands:
+    - {script: 'pbSEPlay("Cries/DURANT", 40, 130) rescue nil'}
     trigger: action
+    move: fixed
+    cond: {switch: 906}
     through: true
-    commands: [(Faint Durant chittering echoes safely inside the cooled slag mound.)]
+    story: ch16
 - type: event
   name: Cooled Slag Silhouette Secret
   at: [12, 13]
@@ -204,43 +221,47 @@ events:
 - type: trainer
   name: Meridian Surveyor Ferro
   at: [16, 28]
-  sprite: trainer_ENGINEER
+  sprite: trainer_SCIENTIST
   dir: right
   sight: 3
-  trainer: [ENGINEER, Ferro]
+  trainer: [SCIENTIST, Hale]
   intro: Meridian Remediation Zone survey! Poison and Steel thrive in the Wasteland — let us log your combat telemetry!
   after: Telemetry noted! You handle Wasteland slag better than our bulldozers.
   field: WASTELAND
+  story_trainer: ch16
 - type: trainer
   name: Slag-Ridge Ace Lucasta
   at: [31, 42]
-  sprite: trainer_COOLTRAINER_F
+  sprite: trainer_ROCKER
   dir: right
   sight: 3
-  trainer: [COOLTRAINER_F, Lucasta]
-  intro: Just stepped out of The Hush and straight into Cogsworth's hammers? Wake your ears up with a real fight!
-  after: Sharp instincts! The Smokestack Parade ahead is going to love you.
+  trainer: [ROCKER, Vex]
+  intro: Hear that hum? That's the glass. I'm louder.
+  after: '...Okay. The glass is louder.'
   field: WASTELAND
+  story_trainer: ch16
 - type: trainer
   name: Directorate Officer Kade
   at: [55, 28]
-  sprite: trainer_MERIDIAN_DIRECTORATE
+  sprite: trainer_BIKER
   dir: left
   sight: 3
-  trainer: [MERIDIAN_DIRECTORATE, Kade]
-  intro: Papers! Nobody crosses the Slag Mesa gantries into Cogsworth without Directorate clearance!
-  after: Stand down... the Director said you'd show up on the eastern road.
+  trainer: [BIKER, Ratchet]
+  intro: Road's ours after the whistle. Toll's a battle.
+  after: Paid in full. Road's yours.
   field: WASTELAND
+  story_trainer: ch16
 - type: trainer
   name: Directorate Officer Mallory
   at: [72, 27]
-  sprite: trainer_MERIDIAN_DIRECTORATE
+  sprite: trainer_ENGINEER
   dir: left
   sight: 3
-  trainer: [MERIDIAN_DIRECTORATE, Mallory]
-  intro: Unity through industry! Step off the Smokestack approach before I call the Strade Works patrol!
-  after: Fine — pass on to the Smokestack Parade. Magnus and Voss are waiting in Cogsworth.
+  trainer: [ENGINEER, Doyle]
+  intro: Finders keepers on the mesa. I found you.
+  after: Keep it, whatever it is you came for.
   field: WASTELAND
+  story_trainer: ch16
 - type: event
   name: Slag Excadrill
   at: [18, 13]

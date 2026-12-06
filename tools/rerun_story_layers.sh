@@ -4,7 +4,7 @@
 # Usage: bash tools/rerun_story_layers.sh        (prints layers that failed, then `git status --short mapgen/specs`)
 set -u
 cd "$(dirname "$0")/../mapgen" || exit 1
-SKIP="story_places.py story_places_v2.py"
+SKIP="story_places.py story_places_v2.py story_places_ch16.py"
 rc_all=0
 for l in layouts/story_*.py; do
   b=$(basename "$l")

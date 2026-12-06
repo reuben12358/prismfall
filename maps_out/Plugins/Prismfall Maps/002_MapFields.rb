@@ -204,6 +204,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[401] = :NONE   # Cogsworth Pokémon Center
   FieldEffects::MAP_FIELDS[402] = :NONE   # Cogsworth Mart
   FieldEffects::MAP_FIELDS[403] = :FACTORY   # Strade Works - Foundry Floor
+  FieldEffects::MAP_FIELDS[407] = :FACTORY   # Cogsworth - Workers' Canteen
   FieldEffects::MAP_FIELDS[410] = :FACTORY   # Cogsworth Gym - Entrance
   FieldEffects::MAP_FIELDS[411] = :FACTORY   # Cogsworth Gym - Puzzle Room 1
   FieldEffects::MAP_FIELDS[412] = :FACTORY   # Cogsworth Gym - Puzzle Room 2

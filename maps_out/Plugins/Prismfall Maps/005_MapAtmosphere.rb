@@ -204,6 +204,7 @@ module PrismfallMaps
     401 => [4, 2, -4, 4],   # Cogsworth Pokémon Center
     402 => [4, 2, -4, 4],   # Cogsworth Mart
     403 => [-4, -4, -2, 8],   # Strade Works - Foundry Floor
+    407 => [8, 2, -8, 6],   # Cogsworth - Workers' Canteen
     410 => [-4, -4, 0, 6],   # Cogsworth Gym - Entrance
     411 => [-4, -4, 0, 6],   # Cogsworth Gym - Puzzle Room 1
     412 => [-4, -4, 0, 6],   # Cogsworth Gym - Puzzle Room 2

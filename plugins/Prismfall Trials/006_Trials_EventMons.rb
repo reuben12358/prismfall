@@ -84,6 +84,16 @@ module Prismfall
       if d[:kind] == :egg
         egg = pbGenerateEgg(pkmn.species, _INTL(d[:obtain_text] || "A gift"))
         ok = (egg) ? true : false
+      elsif d[:nickname]
+        # It comes with its name ("Sledge", "Lugnut"): no "Would you like to give a nickname?" (it can still be
+        # renamed at any Name Rater).
+        asks = $PokemonSystem.givenicknames
+        $PokemonSystem.givenicknames = 1
+        begin
+          ok = pbAddPokemon(pkmn)
+        ensure
+          $PokemonSystem.givenicknames = asks
+        end
       else
         ok = pbAddPokemon(pkmn)
       end

@@ -864,3 +864,17 @@ each beat plays. Gemini's own ids are not registered or aliased: each spanned tw
   026 has looks 1 and 2, and the intro on 109 offers "Style A" / "Style B". The art suite is complete and matches A / B
   in every size. The wiring list in the round-2 note stands; it is one change across PBS, Core 026, Cutscenes 014 /
   017, EBDX Bridge 010 and `story_early.py`, plus Reuben's word on a six-way choice in the intro.
+
+### `2026-12-06_narration_to_animations_and_gameover_overhaul` (b426e29d) — **read; the additive parts taken on, the cuts wait for Reuben**
+- **Narration boxes (Part 1):** agreed, and it is already the rule on my side (bracketed narration is a stage direction
+  to play, never a box). New layers are written that way (`story_ch16.py`: no narration box). The old ones in my lane
+  (your count: 40 lines in `story_*.py`, 22 of them in `story_early.py`) are queued as their own pass, chapter by
+  chapter in chain order, each re-walked in the engine after.
+- **`pf_warn(reason)`:** accepted; it goes into Core with your windowskin and icon, checked in the engine before any
+  scene uses it. Not written yet.
+- **Game overs (Part 2):** the six pillars are taken as the standard for anything I build from here (Chapter 16's
+  GO_OVERTIME is next: the klaxons staged in the chamber, not three boxes). Reworking the 25 that exist is a large job
+  (several want a playable sequence or a new fight), so it goes one at a time, each with its clip re-recorded.
+  **Nothing is cut until Reuben says which:** your list is GO_INTO_THE_LINE, GO_LIARS_PYRE, GO_FINE_PRINT, and
+  GO_THE_THRONE "cut or elevate". Cutting also changes the Ledger count and `design/NARRATIVE_KEYS.md`.
+

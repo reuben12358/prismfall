@@ -48,24 +48,42 @@ events:
   name: Warden Magnus
   at: [11, 6]
   pages:
-  - graphic: {sprite: MAGNUS, dir: down}
+  - commands:
+    - move:
+        who: Warden Magnus
+        route: [turn_right, wait 6]
+        wait: true
+    - {script: '3.times { pbSEPlay("GUI sel cursor", 50, 160); pbWait(0.3) }'}
+    - {script: 'pfm_face("Warden Magnus", :player)'}
+    - '\pf[MAGNUS,neutral,,Warden Magnus]Magnus: Four minutes and twelve seconds through the Crane Bay.'
+    - 'Magnus: Two seconds over tolerance. Acceptable.'
+    - 'Magnus: Faith gave us three hundred years of the Bleed.'
+    - 'Magnus: Engineering will give us the next three hundred without it.'
+    - 'Magnus: I''m told that''s a slogan now. I wrote it as a sentence.'
+    - 'Magnus: Begin when ready. I''m always ready. It saves time.'
+    - if: '(Prismfall.gym_battle(pfm_gym(:LEADER_MAGNUS)) ? true : false)'
+      then:
+      - {script: 'pbSEPlay("GUI storage put down", 60, 150) rescue nil'}
+      - '\pf[MAGNUS,neutral,,Warden Magnus]Magnus: Within tolerance. Yours, not mine.'
+      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_MAGNUS))'}
+      - \PN received the TOLERANCE BADGE.
+      - {script: 'pbReceiveItem(:TM91)'}
+      - 'Magnus: The bathysphere works will fit you for a diving suit.'
+      - 'Magnus: The canals here go down further than people think. Most things do.'
+      - if: ($game_variables[@@CH16_STEP] < 3)
+        then:
+        - var: [CH16_STEP, 3]
+      - selfswitch: [A, true]
     trigger: action
     move: fixed
-    commands:
-    - {script: "already = (defined?(pfm_gym_won?) && pfm_gym_won?(:LEADER_MAGNUS)) || (defined?(Prismfall) && Prismfall.has_badge?(15))\nif already\n  pbMessage(_INTL(\"\
-        \\\\pf[MAGNUS,neutral]Magnus: Within tolerance. Yours, not mine.\"))\n  pbMessage(_INTL(\"\\\\pf[MAGNUS,neutral]Magnus: Visit the Bathysphere Works down by\
-        \ Cogsworth's canal — they will fit you with a certified Dive suit (HM06).\"))\n  pbMessage(_INTL(\"\\\\pf[MAGNUS,neutral]Magnus: The canals here go down\
-        \ further than people think. Most things do.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[MAGNUS,neutral]Magnus: Four minutes and twelve seconds through the Crane\
-        \ Bay. Two seconds over tolerance. Acceptable.\"))\n  pbMessage(_INTL(\"\\\\pf[MAGNUS,neutral]Magnus: Faith gave us three hundred years of the Bleed. Engineering\
-        \ will give us the next three hundred without it.\"))\n  pbMessage(_INTL(\"\\\\pf[MAGNUS,neutral]Magnus: I'm told that's a slogan now. I wrote it as a sentence.\"\
-        ))\n  pbMessage(_INTL(\"\\\\pf[MAGNUS,neutral]Magnus: Begin when ready. I'm always ready. It saves time.\"))\n  win = if defined?(Prismfall) && Prismfall.respond_to?(:gym_battle)\n\
-        \          Prismfall.gym_battle(15, double: false)\n        else\n          setBattleRule(\"field\", :FACTORY)\n          TrainerBattle.start(:LEADER_MAGNUS,\
-        \ \"Magnus\")\n        end\n  if win\n    pbMessage(_INTL(\"\\\\pf[MAGNUS,neutral]Magnus: Within tolerance. Yours, not mine.\"))\n    if defined?(Prismfall)\
-        \ && Prismfall.respond_to?(:award_badge)\n      Prismfall.award_badge(15)\n    elsif $player && $player.badges.is_a?(Array)\n      $player.badges[14] = true\n\
-        \    end\n    pbMessage(_INTL(\"You received the TOLERANCE BADGE from Warden Magnus!\"))\n    pbReceiveItem(:TM91) if !pbHasItem?(:TM91)\n    $game_variables[137]\
-        \ = 3 if $game_variables[137].to_i < 3\n    pbMessage(_INTL(\"\\\\pf[MAGNUS,neutral]Magnus: Take TM91 Flash Cannon as well. The Bathysphere Works by the lower\
-        \ canal will now fit you for a Dive suit.\"))\n    pbMessage(_INTL(\"\\\\pf[MAGNUS,neutral]Magnus: The canals here go down further than people think. Most\
-        \ things do.\"))\n  end\nend"}
+    graphic: {sprite: MAGNUS, dir: down}
+    story: ch16
+  - commands: ['Magnus: The bathysphere works will fit you for a diving suit.', 'Magnus: The canals here go down further than people think. Most things do.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: MAGNUS, dir: down}
+    cond: {self: A}
+    story: ch16
 - type: event
   name: Metagross Engine
   at: [13, 6]

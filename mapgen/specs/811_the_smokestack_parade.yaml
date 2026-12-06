@@ -143,33 +143,36 @@ events:
 - type: trainer
   name: Foundry Foreman Dunmore
   at: [19, 31]
-  sprite: trainer_FOREMAN
+  sprite: trainer_ENGINEER
   dir: left
   sight: 3
-  trainer: [FOREMAN, Dunmore]
+  trainer: [ENGINEER, Maeve]
   intro: Shift-whistle's blowing! Nobody walks the Smokestack Parade past Stacks 1 to 3 without testing their steel!
   after: Clean welds and solid torque — Cogsworth's casting floor is going to respect you.
   field: FACTORY
+  story_trainer: ch16
 - type: trainer
   name: Patent Automaton Warden
   at: [68, 31]
-  sprite: trainer_GILDER_AUTOMATON
+  sprite: trainer_SCIENTIST
   dir: left
   sight: 3
-  trainer: [GILDER_AUTOMATON, Terrace Warden]
-  intro: '[AUTOMATON CHIME] PATENT AVENUE SECURITY PROTOCOL ACTIVE. PRESENT COMPETITIVE CREDENTIALS.'
-  after: '[CHIME] CREDENTIALS VERIFIED. PROCEED TO COGSWORTH GRAND ARCHWAY.'
+  trainer: [SCIENTIST, Ilkley]
+  intro: Stand still. I'm measuring the smoke. You're in the smoke.
+  after: Reading's spoiled. Worth it.
   field: FACTORY
+  story_trainer: ch16
 - type: trainer
   name: Directorate Inspector Kade
   at: [96, 31]
   sprite: trainer_MERIDIAN_DIRECTORATE
   dir: left
   sight: 3
-  trainer: [MERIDIAN_DIRECTORATE, Kade]
-  intro: Hold it! Unauthorized inspection near Stack 9 is strictly prohibited under Meridian Ordinance 14!
-  after: Tch... fine, inspect the eastern terrace if you insist. There's nothing burning up there anyway.
+  trainer: [MERIDIAN_DIRECTORATE, Penrose]
+  intro: Papers. ...You're the ferry child. The Director said you'd come. The Director says a lot of things.
+  after: Go on. He'll be pleased. He's always pleased.
   field: FACTORY
+  story_trainer: ch16
 - type: sign
   name: West Slag Mesa Sign
   at: [8, 31]
