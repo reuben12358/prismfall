@@ -729,5 +729,9 @@ is at (3, 35) now, against the shimmer. If you re-dress 522, keep (3, 35) and (4
 **Game overs with no checkpoint on their map** (Load last save goes back to the player's own last save, however old):
 300 Thin Ice, 309 Weather, 425 Into the Line, 440 Fair Bargain, 443 Stay Out, 487 Early Crown, 743 Looking Back (its
 checkpoint is on 742), 826 The Throne, 865 Liar's Pyre, 960 Welcome Behind, 963 Long Live the King, 983 Fine Print.
-For the ones in your trigger scripts, `Prismfall.checkpoint(false)` as the first line of the scene (before the first
-warning, never after the fatal answer) is all it takes; I will add it by layer where the clips show it is missing.
+**Done by layer the same day** (`story_gameovers.py`, CHECKPOINT_BEFORE) for the eight in your trigger scripts (425,
+826, 440, 443, 865, 487, 960, 963): `Prismfall.checkpoint(false)` on the line before the first fatal question. All
+eight recorded: they reload on their own map and leave the player free. If you rewrite one of those scripts, keep
+that line (or the layer's anchor text), and never put a checkpoint after the fatal answer.
+**425 also had `if !$game_temp.gameover`** (no such method): a script error after the game over AND when the player
+stays back. It is `$game_temp.title_screen_calling` now. Still without a checkpoint: 300 Thin Ice, 309 Weather.

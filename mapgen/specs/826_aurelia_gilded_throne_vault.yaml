@@ -27,328 +27,238 @@ tileset: 59
 events:
 - type: warp
   name: Exit to Air Halls 1
-  at:
-  - 21
-  - 46
-  to:
-    map: 825
-    x: 24
-    y: 8
-    dir: down
+  at: [21, 46]
+  to: {map: 825, x: 24, y: 8, dir: down}
   se: Door exit
 - type: warp
   name: Exit to Air Halls 2
-  at:
-  - 22
-  - 46
-  to:
-    map: 825
-    x: 24
-    y: 8
-    dir: down
+  at: [22, 46]
+  to: {map: 825, x: 24, y: 8, dir: down}
   se: Door exit
 - type: warp
   name: Exit to Air Halls 3
-  at:
-  - 23
-  - 46
-  to:
-    map: 825
-    x: 24
-    y: 8
-    dir: down
+  at: [23, 46]
+  to: {map: 825, x: 24, y: 8, dir: down}
   se: Door exit
 - type: event
   name: Mural I — The Blight
-  at:
-  - 15
-  - 9
+  at: [15, 9]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: 'pbMessage(_INTL("MURAL I (Gold & Lapis): The fields of Velmora grey under an empty sky, the people starving.
-        Sahar traces the inscription quietly."))
+    - {script: 'pbMessage(_INTL("MURAL I (Gold & Lapis): The fields of Velmora grey under an empty sky, the people starving. Sahar traces the inscription quietly."))
 
         $game_variables[720] = ($game_variables[720].to_i | 1)
 
-        '
+        '}
 - type: event
   name: Mural II — The Two Weathers
-  at:
-  - 15
-  - 14
+  at: [15, 14]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: 'pbMessage(_INTL("MURAL II: A red giant and a blue giant under a king holding a gold chain, the land torn between
-        flood and drought. \\pf[SAHAR,shocked]Sahar: \"The red one and the blue one. Duneholt''s glyphs. Isenmar''s sea. It
-        was *him*.\""))
+    - {script: 'pbMessage(_INTL("MURAL II: A red giant and a blue giant under a king holding a gold chain, the land torn between flood and drought. \\pf[SAHAR,shocked]Sahar:
+        \"The red one and the blue one. Duneholt''s glyphs. Isenmar''s sea. It was *him*.\""))
 
         $game_variables[720] = ($game_variables[720].to_i | 2)
 
-        '
+        '}
 - type: event
   name: Mural III — The Chain
-  at:
-  - 15
-  - 19
+  at: [15, 19]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: 'pbMessage(_INTL("MURAL III: A god of every colour, kneeling, bound in gold links beneath the same crowned king."))
+    - {script: 'pbMessage(_INTL("MURAL III: A god of every colour, kneeling, bound in gold links beneath the same crowned king."))
 
         $game_variables[720] = ($game_variables[720].to_i | 4)
 
-        '
+        '}
 - type: event
   name: Mural IV — The Calling
-  at:
-  - 29
-  - 9
+  at: [29, 9]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: 'pbMessage(_INTL("MURAL IV: Eighteen figures in Choir white singing in unison, the bound god raising its head
-        to listen."))
+    - {script: 'pbMessage(_INTL("MURAL IV: Eighteen figures in Choir white singing in unison, the bound god raising its head to listen."))
 
         $game_variables[720] = ($game_variables[720].to_i | 8)
 
-        '
+        '}
 - type: event
   name: Mural V — The God Breaking Itself
-  at:
-  - 29
-  - 14
+  at: [29, 14]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: 'pbMessage(_INTL("MURAL V: The colours flying out of the god in eighteen blazing arcs as the golden capital
-        of Aurelia collapses into the sea."))
+    - {script: 'pbMessage(_INTL("MURAL V: The colours flying out of the god in eighteen blazing arcs as the golden capital of Aurelia collapses into the sea."))
 
         $game_variables[720] = ($game_variables[720].to_i | 16)
 
-        '
+        '}
 - type: event
   name: Mural VI — Princess Maren
-  at:
-  - 29
-  - 19
+  at: [29, 19]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: 'pbMessage(_INTL("MURAL VI: A girl in a torn crown kneeling in the wreck of a golden hand, pulling out a splinter
-        of no colour at all. \\pf[SAHAR,neutral]Sahar: \"Princess Maren.\""))
+    - {script: 'pbMessage(_INTL("MURAL VI: A girl in a torn crown kneeling in the wreck of a golden hand, pulling out a splinter of no colour at all. \\pf[SAHAR,neutral]Sahar:
+        \"Princess Maren.\""))
 
         $game_variables[720] = ($game_variables[720].to_i | 32)
 
-        '
+        '}
 - type: event
   name: Sun Court Floodgate Manifold
-  at:
-  - 14
-  - 42
+  at: [14, 42]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: "g1, g2, g3 = $game_switches[572], $game_switches[573], $game_switches[574]\npbMessage(_INTL(\"SUN COURT FLOODGATE\
-        \ MANIFOLD — Light shafts fall through drained halls above. Status: Gate 1 #{g1 ? 'OPEN' : 'CLOSED'}, Gate 2 #{g2\
-        \ ? 'OPEN' : 'CLOSED'}, Gate 3 #{g3 ? 'OPEN' : 'CLOSED'}.\"))\npbMessage(_INTL(\"Note: Opening Gate 2 floods East\
-        \ Alcove 3's stair — reach Alcove 3 with Gate 2 CLOSED, then open Gate 2 from its interior valve!\"))\nch = pbMessage(_INTL(\"\
-        Adjust a Sun Court floodgate?\"), [\n  _INTL(\"Toggle Gate 1 (West Alcove Light)\"),\n  _INTL(\"Toggle Gate 2 (Center\
-        \ Light / Floods Alcove 3 Stair)\"),\n  _INTL(\"Toggle Gate 3 (East Alcove Light)\"),\n  _INTL(\"Leave manifold\"\
-        )\n], 4)\nif ch == 0\n  $game_switches[572] = !g1\n  pbSEPlay(\"Mining reveal\", 80, 95) rescue nil\nelsif ch == 1\n\
-        \  $game_switches[573] = !g2\n  pbSEPlay(\"Mining reveal\", 80, 95) rescue nil\nelsif ch == 2\n  $game_switches[574]\
-        \ = !g3\n  pbSEPlay(\"Mining reveal\", 80, 95) rescue nil\nend"
+    - {script: "g1, g2, g3 = $game_switches[572], $game_switches[573], $game_switches[574]\npbMessage(_INTL(\"SUN COURT FLOODGATE MANIFOLD — Light shafts fall through\
+        \ drained halls above. Status: Gate 1 #{g1 ? 'OPEN' : 'CLOSED'}, Gate 2 #{g2 ? 'OPEN' : 'CLOSED'}, Gate 3 #{g3 ? 'OPEN' : 'CLOSED'}.\"))\npbMessage(_INTL(\"\
+        Note: Opening Gate 2 floods East Alcove 3's stair — reach Alcove 3 with Gate 2 CLOSED, then open Gate 2 from its interior valve!\"))\nch = pbMessage(_INTL(\"\
+        Adjust a Sun Court floodgate?\"), [\n  _INTL(\"Toggle Gate 1 (West Alcove Light)\"),\n  _INTL(\"Toggle Gate 2 (Center Light / Floods Alcove 3 Stair)\"),\n\
+        \  _INTL(\"Toggle Gate 3 (East Alcove Light)\"),\n  _INTL(\"Leave manifold\")\n], 4)\nif ch == 0\n  $game_switches[572] = !g1\n  pbSEPlay(\"Mining reveal\"\
+        , 80, 95) rescue nil\nelsif ch == 1\n  $game_switches[573] = !g2\n  pbSEPlay(\"Mining reveal\", 80, 95) rescue nil\nelsif ch == 2\n  $game_switches[574] =\
+        \ !g3\n  pbSEPlay(\"Mining reveal\", 80, 95) rescue nil\nend"}
 - type: event
   name: Alcove 3 Interior Gate 2 Valve
-  at:
-  - 39
-  - 31
+  at: [39, 31]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: "if $game_switches[575]\n  pbMessage(_INTL(\"All three golden Sun Court light shafts converge cleanly across\
-        \ the domed ceiling!\"))\nelse\n  g1, g2, g3 = $game_switches[572], $game_switches[573], $game_switches[574]\n  pbMessage(_INTL(\"\
-        ALCOVE 3 INTERIOR VALVE (Gate 2) — Standing safely above the stair! Gates: 1=#{g1 ? 'ON' : 'OFF'}, 2=#{g2 ? 'ON' :\
-        \ 'OFF'}, 3=#{g3 ? 'ON' : 'OFF'}.\"))\n  if pbConfirmMessage(_INTL(\"Turn the interior Gate 2 Valve from inside Alcove\
-        \ 3?\"))\n    pbSEPlay(\"Mining reveal\", 90, 105) rescue nil\n    $game_switches[573] = !g2\n    if $game_switches[572]\
-        \ && $game_switches[573] && $game_switches[574]\n      $game_switches[575] = true\n      pbMessage(_INTL(\"BLINDING\
-        \ GOLD! All three Sun Court alcoves blaze with daylight at once — the Gilded Chain's seal unlocks, revealing a Relic\
-        \ Crown!\"))\n      pbReceiveItem(:RELICCROWN)\n    else\n      pbMessage(_INTL(\"Gate 2 shifted! Open Gates 1 and\
-        \ 3 at the lower manifold first so all three alcoves light at once.\"))\n    end\n  end\nend"
+    - {script: "if $game_switches[575]\n  pbMessage(_INTL(\"All three golden Sun Court light shafts converge cleanly across the domed ceiling!\"))\nelse\n  g1, g2,\
+        \ g3 = $game_switches[572], $game_switches[573], $game_switches[574]\n  pbMessage(_INTL(\"ALCOVE 3 INTERIOR VALVE (Gate 2) — Standing safely above the stair!\
+        \ Gates: 1=#{g1 ? 'ON' : 'OFF'}, 2=#{g2 ? 'ON' : 'OFF'}, 3=#{g3 ? 'ON' : 'OFF'}.\"))\n  if pbConfirmMessage(_INTL(\"Turn the interior Gate 2 Valve from inside\
+        \ Alcove 3?\"))\n    pbSEPlay(\"Mining reveal\", 90, 105) rescue nil\n    $game_switches[573] = !g2\n    if $game_switches[572] && $game_switches[573] &&\
+        \ $game_switches[574]\n      $game_switches[575] = true\n      pbMessage(_INTL(\"BLINDING GOLD! All three Sun Court alcoves blaze with daylight at once —\
+        \ the Gilded Chain's seal unlocks, revealing a Relic Crown!\"))\n      pbReceiveItem(:RELICCROWN)\n    else\n      pbMessage(_INTL(\"Gate 2 shifted! Open\
+        \ Gates 1 and 3 at the lower manifold first so all three alcoves light at once.\"))\n    end\n  end\nend"}
 - type: event
   name: Alcove 3 Stair Flood Guard
-  at:
-  - 38
-  - 37
+  at: [38, 37]
   pages:
   - trigger: touch
     through: true
     commands:
-    - script: "if $game_switches[573] && !$game_switches[575]\n  pbMessage(_INTL(\"Turquoise floodwater surges down Alcove\
-        \ 3's steps while Floodgate 2 is open! Close Gate 2 at the manifold first to climb up dry.\"))\n  pbMoveRoute($game_player,\
-        \ [PBMoveRoute::DOWN], true)\nend"
+    - {script: "if $game_switches[573] && !$game_switches[575]\n  pbMessage(_INTL(\"Turquoise floodwater surges down Alcove 3's steps while Floodgate 2 is open! Close\
+        \ Gate 2 at the manifold first to climb up dry.\"))\n  pbMoveRoute($game_player, [PBMoveRoute::DOWN], true)\nend"}
 - type: event
   name: Keystone Cradle (Golden Hand)
-  at:
-  - 22
-  - 16
+  at: [22, 16]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: "if $game_switches[148]\n  if $game_switches[147]\n    pbMessage(_INTL(\"Only scorched cable-marks remain on\
-        \ the golden dais where Voss's salvage crew winched out the keystone cradle.\"))\n  else\n    pbMessage(_INTL(\"The\
-        \ broken golden hand pulses gently in eighteen faint colours, answering the Legend Plate splinter in your chest.\"\
-        ))\n  end\nelse\n  pbMessage(_INTL(\"In the center of the Sun Court rises a golden hand, open, palm up, the size of\
-        \ a door — the keystone cradle. Its fingertips are broken, as if something was torn out of them.\"))\n  pbMessage(_INTL(\"\
-        You step toward it. Under your collar, the scar goes hot, then cold, then not a temperature at all.\"))\n  pbSEPlay(\"\
-        Heal party\", 90, 85) rescue nil\n  pbMessage(_INTL(\"Eighteen colours bloom around the Sun Court walls, lamp after\
-        \ lamp, answering the glow through your coat!\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,shocked]Nyx (soaked to the knees\
-        \ in a borrowed dive suit on the stair behind you): Oh.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,sad]Nyx: Oh, darling.\
-        \ You're the missing piece.\"))\n  pbMessage(_INTL(\"\\\\pf[SAHAR,neutral]Sahar (kneeling at the cradle's base with\
-        \ her lamp): \\\"Here rests the One that is every color and none.\\\"\"))\n  pbMessage(_INTL(\"\\\\pf[SAHAR,sad]Sahar:\
-        \ It's the Legend Plate. The god's heart. The one that held the other eighteen together — and you've got a piece of\
-        \ it in you.\"))\n  pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]...I know. I think I always knew. I just didn't have the\
-        \ word.\"))\n  $game_switches[148] = true\n  $game_variables[138] = 8 if $game_variables[138].to_i < 8\n  $game_map.need_refresh\
-        \ = true\n  pbMessage(_INTL(\"(A white cutting-torch suddenly hisses against the north-east dome wall! Approach Voss\
-        \ on the upper dais!)\"))\nend"
+    - {script: "if $game_switches[148]\n  if $game_switches[147]\n    pbMessage(_INTL(\"Only scorched cable-marks remain on the golden dais where Voss's salvage crew\
+        \ winched out the keystone cradle.\"))\n  else\n    pbMessage(_INTL(\"The broken golden hand pulses gently in eighteen faint colours, answering the Legend\
+        \ Plate splinter in your chest.\"))\n  end\nelse\n  pbMessage(_INTL(\"In the center of the Sun Court rises a golden hand, open, palm up, the size of a door\
+        \ — the keystone cradle. Its fingertips are broken, as if something was torn out of them.\"))\n  pbMessage(_INTL(\"You step toward it. Under your collar,\
+        \ the scar goes hot, then cold, then not a temperature at all.\"))\n  pbSEPlay(\"Heal party\", 90, 85) rescue nil\n  pbMessage(_INTL(\"Eighteen colours bloom\
+        \ around the Sun Court walls, lamp after lamp, answering the glow through your coat!\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,shocked]Nyx (soaked to the knees\
+        \ in a borrowed dive suit on the stair behind you): Oh.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,sad]Nyx: Oh, darling. You're the missing piece.\"))\n  pbMessage(_INTL(\"\
+        \\\\pf[SAHAR,neutral]Sahar (kneeling at the cradle's base with her lamp): \\\"Here rests the One that is every color and none.\\\"\"))\n  pbMessage(_INTL(\"\
+        \\\\pf[SAHAR,sad]Sahar: It's the Legend Plate. The god's heart. The one that held the other eighteen together — and you've got a piece of it in you.\"))\n\
+        \  pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]...I know. I think I always knew. I just didn't have the word.\"))\n  $game_switches[148] = true\n  $game_variables[138]\
+        \ = 8 if $game_variables[138].to_i < 8\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"(A white cutting-torch suddenly hisses against the north-east\
+        \ dome wall! Approach Voss on the upper dais!)\"))\nend"}
 - type: event
   name: The Gilded Throne (GO_THE_THRONE)
-  at:
-  - 22
-  - 11
+  at: [22, 11]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: "pbMessage(_INTL(\"The Gilded King's throne, towering behind the cradle. Solid gold. Its armrests are cast like\
-        \ open hands, palm up.\"))\nif pbConfirmMessage(_INTL(\"Sit on the Gilded King's throne?\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[SAHAR,panic]Sahar: Don't touch anything gold. *Anything*. Please — I mean it more than I've ever meant anything!\"\
-        ))\n  if pbConfirmMessage(_INTL(\"Sit anyway?\"))\n    pbMessage(_INTL(\"(The golden armrests' fingers twitch slightly\
-        \ as your hand nears them.)\"))\n    if pbConfirmMessage(_INTL(\"Sit on the Gilded Throne? (Final Warning)\"))\n \
-        \     if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n        Prismfall.game_over(:GO_THE_THRONE)\n \
-        \     else\n        pbMessage(_INTL(\"You fit perfectly. That was the problem the Gilders were trying to solve.\"\
-        ))\n      end\n    end\n  end\nend"
+    - {script: "pbMessage(_INTL(\"The Gilded King's throne, towering behind the cradle. Solid gold. Its armrests are cast like open hands, palm up.\"))\nPrismfall.checkpoint(false)\n\
+        if pbConfirmMessage(_INTL(\"Sit on the Gilded King's throne?\"))\n  pbMessage(_INTL(\"\\\\pf[SAHAR,panic]Sahar: Don't touch anything gold. *Anything*. Please\
+        \ — I mean it more than I've ever meant anything!\"))\n  if pbConfirmMessage(_INTL(\"Sit anyway?\"))\n    pbMessage(_INTL(\"(The golden armrests' fingers\
+        \ twitch slightly as your hand nears them.)\"))\n    if pbConfirmMessage(_INTL(\"Sit on the Gilded Throne? (Final Warning)\"))\n      if defined?(Prismfall)\
+        \ && Prismfall.respond_to?(:game_over)\n        Prismfall.game_over(:GO_THE_THRONE)\n      else\n        pbMessage(_INTL(\"You fit perfectly. That was the\
+        \ problem the Gilders were trying to solve.\"))\n      end\n    end\n  end\nend"}
 - type: event
   name: Aurelian Voss (Sun Court Climax)
-  at:
-  - 26
-  - 15
+  at: [26, 15]
   pages:
-  - graphic:
-      sprite: SAHAR
-      dir: left
+  - graphic: {sprite: SAHAR, dir: left}
     trigger: action
     commands:
-    - script: "if $game_switches[147]\n  pbMessage(_INTL(\"Only the circular torch-cut hole remains in the dome wall, sealed\
-        \ behind Meridian's pressure bulkhead. Return to Underveil's Sump Docks.\"))\nelsif !$game_switches[148]\n  pbMessage(_INTL(\"\
-        \\\\pf[SAHAR,neutral]Sahar: Examine the Golden Hand cradle in the center of the Sun Court first — the whole room is\
-        \ waiting to answer it.\"))\nelse\n  pbMessage(_INTL(\"(A white cutting-torch slices open the far wall. Aurelian Voss\
-        \ steps through in a pressure suit, helmet tucked neatly under his arm.)\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,happy]Voss:\
-        \ Oh, look at that. Ten years of telemetry and it's nothing to seeing it in person.\"))\n  pbMessage(_INTL(\"\\\\\
-        pf[VOSS,neutral]Voss: House Aurel. My family. We changed the name and kept the grudge. AF 290? My array. My dials.\
-        \ The Lowlight? I made those twelve *mean* something.\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss: Gods are\
-        \ absentee landlords. I'm not trying to become a god — I'm trying to make sure we never need one again.\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[VOSS,sad]Voss (holding out his palm, open like the cradle): Stand with me at the Festival. Your mother wilted\
-        \ in exile because of a broken god. I can fix the god.\"))\n  cmd = pbMessage(_INTL(\"Answer Aurelian Voss's offer:\"\
-        ), [\n    _INTL(\"Refuse his hand\"),\n    _INTL(\"Feign agreement\"),\n    _INTL(\"Accept — stand with him\")\n \
-        \ ], 1)\n  if cmd == 0\n    pf_choose(:ch17_voss_offer, :refuse) if defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\\
-        pf[VOSS,neutral]Voss: Of course. You've only known for five minutes. I'll ask again when you've caught up.\"))\n \
-        \ elsif cmd == 1\n    pf_choose(:ch17_voss_offer, :feign) if defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\pf[VOSS,happy]Voss:\
-        \ There. Was that so hard? I know you might be lying — come to the Festival anyway.\"))\n  else\n    pf_choose(:ch17_voss_offer,\
-        \ :accept) if defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\pf[VOSS,sad]Voss: ...Thank you. Nobody's ever said yes\
-        \ before. Win your badges. We'll talk about the details.\"))\n  end\n  $game_variables[138] = 9 if $game_variables[138].to_i\
-        \ < 9\n  pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss (as salvage winches grip the golden cradle): I'll leave you with\
-        \ someone. They're holding the door, not you.\"))\n  kroll_exp = (defined?(pf_flag?) && pf_flag?(:KROLL_EXPOSED_CH13))\
-        \ rescue false\n  setBattleRule(\"field\", :CAVE)\n  won = if kroll_exp\n    pbMessage(_INTL(\"\\\\pf[QUENT,happy]Percival\
-        \ Quent: Your readings are *astonishing* right now. Do hold still!\"))\n    TrainerBattle.start(:MERIDIAN_QUENT, \"\
-        Percival\", 2)\n  else\n    pbMessage(_INTL(\"\\\\pf[KROLL,smug]Sabine Kroll: Still nobody knows. Not really. You'd\
-        \ be amazed what people won't believe, even on tape.\"))\n    TrainerBattle.start(:MERIDIAN_KROLL, \"Sabine\", 1)\n\
-        \  end\n  if won\n    $game_switches[147] = true\n    $game_switches[729] = true\n    $game_variables[138] = 10 if\
-        \ $game_variables[138].to_i < 10\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"(Behind them the golden\
-        \ cradle vanishes through the breach. Outside the glass dome, Meridian submarine lights turn away into the green abyss.)\"\
-        ))\n    pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss (over suit radio): Win your badges. I'll see you at the coronation.\"\
-        ))\n  end\nend"
-  - if:
-      switch: 148
-    graphic:
-      sprite: VOSS
-      dir: left
+    - {script: "if $game_switches[147]\n  pbMessage(_INTL(\"Only the circular torch-cut hole remains in the dome wall, sealed behind Meridian's pressure bulkhead.\
+        \ Return to Underveil's Sump Docks.\"))\nelsif !$game_switches[148]\n  pbMessage(_INTL(\"\\\\pf[SAHAR,neutral]Sahar: Examine the Golden Hand cradle in the\
+        \ center of the Sun Court first — the whole room is waiting to answer it.\"))\nelse\n  pbMessage(_INTL(\"(A white cutting-torch slices open the far wall.\
+        \ Aurelian Voss steps through in a pressure suit, helmet tucked neatly under his arm.)\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,happy]Voss: Oh, look at that.\
+        \ Ten years of telemetry and it's nothing to seeing it in person.\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss: House Aurel. My family. We changed the\
+        \ name and kept the grudge. AF 290? My array. My dials. The Lowlight? I made those twelve *mean* something.\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss:\
+        \ Gods are absentee landlords. I'm not trying to become a god — I'm trying to make sure we never need one again.\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,sad]Voss\
+        \ (holding out his palm, open like the cradle): Stand with me at the Festival. Your mother wilted in exile because of a broken god. I can fix the god.\"))\n\
+        \  cmd = pbMessage(_INTL(\"Answer Aurelian Voss's offer:\"), [\n    _INTL(\"Refuse his hand\"),\n    _INTL(\"Feign agreement\"),\n    _INTL(\"Accept — stand\
+        \ with him\")\n  ], 1)\n  if cmd == 0\n    pf_choose(:ch17_voss_offer, :refuse) if defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss: Of\
+        \ course. You've only known for five minutes. I'll ask again when you've caught up.\"))\n  elsif cmd == 1\n    pf_choose(:ch17_voss_offer, :feign) if defined?(pf_choose)\n\
+        \    pbMessage(_INTL(\"\\\\pf[VOSS,happy]Voss: There. Was that so hard? I know you might be lying — come to the Festival anyway.\"))\n  else\n    pf_choose(:ch17_voss_offer,\
+        \ :accept) if defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\pf[VOSS,sad]Voss: ...Thank you. Nobody's ever said yes before. Win your badges. We'll talk about\
+        \ the details.\"))\n  end\n  $game_variables[138] = 9 if $game_variables[138].to_i < 9\n  pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss (as salvage winches grip\
+        \ the golden cradle): I'll leave you with someone. They're holding the door, not you.\"))\n  kroll_exp = (defined?(pf_flag?) && pf_flag?(:KROLL_EXPOSED_CH13))\
+        \ rescue false\n  setBattleRule(\"field\", :CAVE)\n  won = if kroll_exp\n    pbMessage(_INTL(\"\\\\pf[QUENT,happy]Percival Quent: Your readings are *astonishing*\
+        \ right now. Do hold still!\"))\n    TrainerBattle.start(:MERIDIAN_QUENT, \"Percival\", 2)\n  else\n    pbMessage(_INTL(\"\\\\pf[KROLL,smug]Sabine Kroll:\
+        \ Still nobody knows. Not really. You'd be amazed what people won't believe, even on tape.\"))\n    TrainerBattle.start(:MERIDIAN_KROLL, \"Sabine\", 1)\n\
+        \  end\n  if won\n    $game_switches[147] = true\n    $game_switches[729] = true\n    $game_variables[138] = 10 if $game_variables[138].to_i < 10\n    $game_map.need_refresh\
+        \ = true\n    pbMessage(_INTL(\"(Behind them the golden cradle vanishes through the breach. Outside the glass dome, Meridian submarine lights turn away into\
+        \ the green abyss.)\"))\n    pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss (over suit radio): Win your badges. I'll see you at the coronation.\"))\n  end\nend"}
+  - if: {switch: 148}
+    graphic: {sprite: VOSS, dir: left}
     trigger: action
     commands:
-    - script: "if $game_switches[147]\n  pbMessage(_INTL(\"Only the circular torch-cut hole remains in the dome wall, sealed\
-        \ behind Meridian's pressure bulkhead. Return to Underveil's Sump Docks.\"))\nelsif !$game_switches[148]\n  pbMessage(_INTL(\"\
-        \\\\pf[SAHAR,neutral]Sahar: Examine the Golden Hand cradle in the center of the Sun Court first — the whole room is\
-        \ waiting to answer it.\"))\nelse\n  pbMessage(_INTL(\"(A white cutting-torch slices open the far wall. Aurelian Voss\
-        \ steps through in a pressure suit, helmet tucked neatly under his arm.)\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,happy]Voss:\
-        \ Oh, look at that. Ten years of telemetry and it's nothing to seeing it in person.\"))\n  pbMessage(_INTL(\"\\\\\
-        pf[VOSS,neutral]Voss: House Aurel. My family. We changed the name and kept the grudge. AF 290? My array. My dials.\
-        \ The Lowlight? I made those twelve *mean* something.\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss: Gods are\
-        \ absentee landlords. I'm not trying to become a god — I'm trying to make sure we never need one again.\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[VOSS,sad]Voss (holding out his palm, open like the cradle): Stand with me at the Festival. Your mother wilted\
-        \ in exile because of a broken god. I can fix the god.\"))\n  cmd = pbMessage(_INTL(\"Answer Aurelian Voss's offer:\"\
-        ), [\n    _INTL(\"Refuse his hand\"),\n    _INTL(\"Feign agreement\"),\n    _INTL(\"Accept — stand with him\")\n \
-        \ ], 1)\n  if cmd == 0\n    pf_choose(:ch17_voss_offer, :refuse) if defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\\
-        pf[VOSS,neutral]Voss: Of course. You've only known for five minutes. I'll ask again when you've caught up.\"))\n \
-        \ elsif cmd == 1\n    pf_choose(:ch17_voss_offer, :feign) if defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\pf[VOSS,happy]Voss:\
-        \ There. Was that so hard? I know you might be lying — come to the Festival anyway.\"))\n  else\n    pf_choose(:ch17_voss_offer,\
-        \ :accept) if defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\pf[VOSS,sad]Voss: ...Thank you. Nobody's ever said yes\
-        \ before. Win your badges. We'll talk about the details.\"))\n  end\n  $game_variables[138] = 9 if $game_variables[138].to_i\
-        \ < 9\n  pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss (as salvage winches grip the golden cradle): I'll leave you with\
-        \ someone. They're holding the door, not you.\"))\n  kroll_exp = (defined?(pf_flag?) && pf_flag?(:KROLL_EXPOSED_CH13))\
-        \ rescue false\n  setBattleRule(\"field\", :CAVE)\n  won = if kroll_exp\n    pbMessage(_INTL(\"\\\\pf[QUENT,happy]Percival\
-        \ Quent: Your readings are *astonishing* right now. Do hold still!\"))\n    TrainerBattle.start(:MERIDIAN_QUENT, \"\
-        Percival\", 2)\n  else\n    pbMessage(_INTL(\"\\\\pf[KROLL,smug]Sabine Kroll: Still nobody knows. Not really. You'd\
-        \ be amazed what people won't believe, even on tape.\"))\n    TrainerBattle.start(:MERIDIAN_KROLL, \"Sabine\", 1)\n\
-        \  end\n  if won\n    $game_switches[147] = true\n    $game_switches[729] = true\n    $game_variables[138] = 10 if\
-        \ $game_variables[138].to_i < 10\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"(Behind them the golden\
-        \ cradle vanishes through the breach. Outside the glass dome, Meridian submarine lights turn away into the green abyss.)\"\
-        ))\n    pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss (over suit radio): Win your badges. I'll see you at the coronation.\"\
-        ))\n  end\nend"
-  - if:
-      switch: 147
+    - {script: "if $game_switches[147]\n  pbMessage(_INTL(\"Only the circular torch-cut hole remains in the dome wall, sealed behind Meridian's pressure bulkhead.\
+        \ Return to Underveil's Sump Docks.\"))\nelsif !$game_switches[148]\n  pbMessage(_INTL(\"\\\\pf[SAHAR,neutral]Sahar: Examine the Golden Hand cradle in the\
+        \ center of the Sun Court first — the whole room is waiting to answer it.\"))\nelse\n  pbMessage(_INTL(\"(A white cutting-torch slices open the far wall.\
+        \ Aurelian Voss steps through in a pressure suit, helmet tucked neatly under his arm.)\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,happy]Voss: Oh, look at that.\
+        \ Ten years of telemetry and it's nothing to seeing it in person.\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss: House Aurel. My family. We changed the\
+        \ name and kept the grudge. AF 290? My array. My dials. The Lowlight? I made those twelve *mean* something.\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss:\
+        \ Gods are absentee landlords. I'm not trying to become a god — I'm trying to make sure we never need one again.\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,sad]Voss\
+        \ (holding out his palm, open like the cradle): Stand with me at the Festival. Your mother wilted in exile because of a broken god. I can fix the god.\"))\n\
+        \  cmd = pbMessage(_INTL(\"Answer Aurelian Voss's offer:\"), [\n    _INTL(\"Refuse his hand\"),\n    _INTL(\"Feign agreement\"),\n    _INTL(\"Accept — stand\
+        \ with him\")\n  ], 1)\n  if cmd == 0\n    pf_choose(:ch17_voss_offer, :refuse) if defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss: Of\
+        \ course. You've only known for five minutes. I'll ask again when you've caught up.\"))\n  elsif cmd == 1\n    pf_choose(:ch17_voss_offer, :feign) if defined?(pf_choose)\n\
+        \    pbMessage(_INTL(\"\\\\pf[VOSS,happy]Voss: There. Was that so hard? I know you might be lying — come to the Festival anyway.\"))\n  else\n    pf_choose(:ch17_voss_offer,\
+        \ :accept) if defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\pf[VOSS,sad]Voss: ...Thank you. Nobody's ever said yes before. Win your badges. We'll talk about\
+        \ the details.\"))\n  end\n  $game_variables[138] = 9 if $game_variables[138].to_i < 9\n  pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss (as salvage winches grip\
+        \ the golden cradle): I'll leave you with someone. They're holding the door, not you.\"))\n  kroll_exp = (defined?(pf_flag?) && pf_flag?(:KROLL_EXPOSED_CH13))\
+        \ rescue false\n  setBattleRule(\"field\", :CAVE)\n  won = if kroll_exp\n    pbMessage(_INTL(\"\\\\pf[QUENT,happy]Percival Quent: Your readings are *astonishing*\
+        \ right now. Do hold still!\"))\n    TrainerBattle.start(:MERIDIAN_QUENT, \"Percival\", 2)\n  else\n    pbMessage(_INTL(\"\\\\pf[KROLL,smug]Sabine Kroll:\
+        \ Still nobody knows. Not really. You'd be amazed what people won't believe, even on tape.\"))\n    TrainerBattle.start(:MERIDIAN_KROLL, \"Sabine\", 1)\n\
+        \  end\n  if won\n    $game_switches[147] = true\n    $game_switches[729] = true\n    $game_variables[138] = 10 if $game_variables[138].to_i < 10\n    $game_map.need_refresh\
+        \ = true\n    pbMessage(_INTL(\"(Behind them the golden cradle vanishes through the breach. Outside the glass dome, Meridian submarine lights turn away into\
+        \ the green abyss.)\"))\n    pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss (over suit radio): Win your badges. I'll see you at the coronation.\"))\n  end\nend"}
+  - if: {switch: 147}
     trigger: action
     through: true
-    commands:
-    - Only the sealed salvage breach marks where Voss winched out the keystone cradle.
+    commands: [Only the sealed salvage breach marks where Voss winched out the keystone cradle.]
 - type: event
   name: Nyx Return Line to Sump Docks
-  at:
-  - 18
-  - 15
+  at: [18, 15]
   pages:
-  - graphic:
-      sprite: NYX
-      dir: right
+  - graphic: {sprite: NYX, dir: right}
     trigger: action
     commands:
-    - script: "if $game_switches[147]\n  pbMessage(_INTL(\"\\\\pf[NYX,sad]Nyx: Come on, sweetheart. Ysolde's waiting with\
-        \ lanterns up at the Moon Market, and Brann came down on the night lift.\"))\n  if pbConfirmMessage(_INTL(\"Return\
-        \ with Nyx & Sahar straight to Underveil - Sump Docks (424)?\"))\n    pbSEPlay(\"Door exit\", 80, 100)\n    pbFadeOutIn\
-        \ do\n      $game_temp.player_new_map_id = 424\n      $game_temp.player_new_x = 23\n      $game_temp.player_new_y\
-        \ = 27\n      $game_temp.player_new_direction = 8\n      $scene.transfer_player\n    end\n  end\nelse\n  pbMessage(_INTL(\"\
-        \\\\pf[NYX,neutral]Nyx: Read the six golden murals round the walls — then step up to that broken golden hand in the\
-        \ center.\"))\nend"
+    - {script: "if $game_switches[147]\n  pbMessage(_INTL(\"\\\\pf[NYX,sad]Nyx: Come on, sweetheart. Ysolde's waiting with lanterns up at the Moon Market, and Brann\
+        \ came down on the night lift.\"))\n  if pbConfirmMessage(_INTL(\"Return with Nyx & Sahar straight to Underveil - Sump Docks (424)?\"))\n    pbSEPlay(\"Door\
+        \ exit\", 80, 100)\n    pbFadeOutIn do\n      $game_temp.player_new_map_id = 424\n      $game_temp.player_new_x = 23\n      $game_temp.player_new_y = 27\n\
+        \      $game_temp.player_new_direction = 8\n      $scene.transfer_player\n    end\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Read the six golden\
+        \ murals round the walls — then step up to that broken golden hand in the center.\"))\nend"}
 - type: item
   name: Item 826 StarPiece
-  at:
-  - 6
-  - 31
+  at: [6, 31]
   item: STARPIECE
 - type: item
   name: Hidden 826 MaxRevive
-  at:
-  - 22
-  - 35
+  at: [22, 35]
   item: MAXREVIVE
   hidden: true
 raw: data/raw/826.npy

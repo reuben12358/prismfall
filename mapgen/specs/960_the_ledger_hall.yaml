@@ -100,11 +100,11 @@ events:
     commands:
     - {script: "pbMessage(_INTL(\"\\\\pf[DASK,neutral]Archseer Dask: Welcome, behind. You looked. I told you never to look. I'm glad one of us disobeys.\"))\npbMessage(_INTL(\"\
         \\\\pf[DASK,neutral]Archseer Dask: This hall is where the Glass keeps its receipts. Every grave along those cloisters is a door you walked through and never\
-        \ came back from.\"))\nif pbConfirmMessage(_INTL(\"Archseer Dask tilts his head. \\\"You could stay here, behind the Glass, where nothing breaks anymore.\
-        \ Shall I close the door for you?\\\"\"))\n  if pbConfirmMessageSerious(_INTL(\"WARNING: Staying behind the Glass ends your journey here (Game Over: Welcome,\
-        \ Behind). Stay anyway?\"))\n    if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n      Prismfall.game_over(:GO_R_WELCOME_BEHIND)\n    else\n\
-        \      pbMessage(_INTL(\"You stayed behind the Glass. It remembers those who stay perfectly, and forgets them a little more each day.\"))\n    end\n  else\n\
-        \    pbMessage(_INTL(\"\\\\pf[DASK,smug]Archseer Dask: Wise. The Gilded King is watching through the northern glass anyway.\"))\n  end\nend"}
+        \ came back from.\"))\nPrismfall.checkpoint(false)\nif pbConfirmMessage(_INTL(\"Archseer Dask tilts his head. \\\"You could stay here, behind the Glass, where\
+        \ nothing breaks anymore. Shall I close the door for you?\\\"\"))\n  if pbConfirmMessageSerious(_INTL(\"WARNING: Staying behind the Glass ends your journey\
+        \ here (Game Over: Welcome, Behind). Stay anyway?\"))\n    if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n      Prismfall.game_over(:GO_R_WELCOME_BEHIND)\n\
+        \    else\n      pbMessage(_INTL(\"You stayed behind the Glass. It remembers those who stay perfectly, and forgets them a little more each day.\"))\n    end\n\
+        \  else\n    pbMessage(_INTL(\"\\\\pf[DASK,smug]Archseer Dask: Wise. The Gilded King is watching through the northern glass anyway.\"))\n  end\nend"}
 - type: event
   name: Aurelius Mirror Window
   at: [14, 6]

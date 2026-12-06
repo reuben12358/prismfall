@@ -95,21 +95,21 @@ events:
         \ humming gold chain draped across his shoulder.)\"))\n  pbMessage(_INTL(\"\\\\pf[AURELIUS,smug]Gilded King Aurelius: Now, then. Every Plate, every crown,\
         \ every worthy specimen in this land was mine before your grandparents learned to breathe. I am merely collecting interest.\"))\n  pbMessage(_INTL(\"\\\\\
         pf[AURELIUS,smug]Gilded King Aurelius: You walked through twenty-three graves to open my door. Kneel, mongrel. Set that little hoop at my feet, and I will\
-        \ be generous.\"))\n  kneel = pbMessage(_INTL(\"The First Sovereign of Aurelia holds out one open, gauntleted hand.\"), [\n    _INTL(\"Refuse.\"),\n    _INTL(\"\
-        Kneel.\")\n  ], 1)\n  if kneel == 1\n    pbMessage(_INTL(\"(You drop to one knee and lay the Crown on the gold flagstones. His smile widens, neither cruel\
-        \ nor kind: a collector closing a velvet box.)\"))\n    pbMessage(_INTL(\"\\\\pf[AURELIUS,happy]Gilded King Aurelius: Good. You see how simple the world is\
-        \ when things return to their rightful owner?\"))\n    if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n      Prismfall.game_over(:GO_R_KNEEL)\n\
-        \    else\n      pbMessage(_INTL(\"You knelt. The Aureate Kingdom stepped through the Glass, golden and unrepentant.\"))\n    end\n  else\n    pbMessage(_INTL(\"\
-        (You toss the Crown aside onto the flagstones, where it rings once and goes still. Behind you the Black Case hums with colourless emptiness.)\"))\n    pbMessage(_INTL(\"\
-        \\\\pf[AURELIUS,happy]Gilded King Aurelius: Hahaha! Audacious! Unforgivable! Utterly magnificent!\"))\n    pbMessage(_INTL(\"\\\\pf[AURELIUS,angry]Gilded\
-        \ King Aurelius: Stand your ground, insolent mongrel! Face the First Sovereign of Aurelia and prove you have the spine to look heaven in the eye!\"))\n  \
-        \  setBattleRule(\"field\", :PRISM_ARENA)\n    setBattleRule(\"inverseBattle\")\n    setBattleRule(\"canLose\")\n    if TrainerBattle.start(:GILDED_AURELIUS,\
-        \ \"Aurelius\")\n      $game_switches[663] = true\n      pbMessage(_INTL(\"(Hairline cracks of white light race across his armour and crown. He wipes a fleck\
-        \ of golden glass-dust from his cheek and raises one gauntlet in a fierce royal salute.)\"))\n      pbMessage(_INTL(\"\\\\pf[AURELIUS,smug]Gilded King Aurelius:\
-        \ Your turn, sovereign of nothing. Do not dare lose after beating me.\"))\n      pbMessage(_INTL(\"\\\\pf[AURELIUS,happy]Gilded King Aurelius: Make the Original\
-        \ One remember what mortal defiance looks like!\"))\n      pbMessage(_INTL(\"(A last chime of breaking gold, and King Aurelius Aurel disperses back into the\
-        \ Glass. The Unmaking Mirror now waits directly north.)\"))\n    else\n      pbMessage(_INTL(\"\\\\pf[AURELIUS,smug]Gilded King Aurelius: Rise, mongrel. A\
-        \ sovereign expects a second curtain when the first disappoints.\"))\n    end\n  end\nend"}
+        \ be generous.\"))\n  Prismfall.checkpoint(false)\n  kneel = pbMessage(_INTL(\"The First Sovereign of Aurelia holds out one open, gauntleted hand.\"), [\n\
+        \    _INTL(\"Refuse.\"),\n    _INTL(\"Kneel.\")\n  ], 1)\n  if kneel == 1\n    pbMessage(_INTL(\"(You drop to one knee and lay the Crown on the gold flagstones.\
+        \ His smile widens, neither cruel nor kind: a collector closing a velvet box.)\"))\n    pbMessage(_INTL(\"\\\\pf[AURELIUS,happy]Gilded King Aurelius: Good.\
+        \ You see how simple the world is when things return to their rightful owner?\"))\n    if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n     \
+        \ Prismfall.game_over(:GO_R_KNEEL)\n    else\n      pbMessage(_INTL(\"You knelt. The Aureate Kingdom stepped through the Glass, golden and unrepentant.\"\
+        ))\n    end\n  else\n    pbMessage(_INTL(\"(You toss the Crown aside onto the flagstones, where it rings once and goes still. Behind you the Black Case hums\
+        \ with colourless emptiness.)\"))\n    pbMessage(_INTL(\"\\\\pf[AURELIUS,happy]Gilded King Aurelius: Hahaha! Audacious! Unforgivable! Utterly magnificent!\"\
+        ))\n    pbMessage(_INTL(\"\\\\pf[AURELIUS,angry]Gilded King Aurelius: Stand your ground, insolent mongrel! Face the First Sovereign of Aurelia and prove you\
+        \ have the spine to look heaven in the eye!\"))\n    setBattleRule(\"field\", :PRISM_ARENA)\n    setBattleRule(\"inverseBattle\")\n    setBattleRule(\"canLose\"\
+        )\n    if TrainerBattle.start(:GILDED_AURELIUS, \"Aurelius\")\n      $game_switches[663] = true\n      pbMessage(_INTL(\"(Hairline cracks of white light race\
+        \ across his armour and crown. He wipes a fleck of golden glass-dust from his cheek and raises one gauntlet in a fierce royal salute.)\"))\n      pbMessage(_INTL(\"\
+        \\\\pf[AURELIUS,smug]Gilded King Aurelius: Your turn, sovereign of nothing. Do not dare lose after beating me.\"))\n      pbMessage(_INTL(\"\\\\pf[AURELIUS,happy]Gilded\
+        \ King Aurelius: Make the Original One remember what mortal defiance looks like!\"))\n      pbMessage(_INTL(\"(A last chime of breaking gold, and King Aurelius\
+        \ Aurel disperses back into the Glass. The Unmaking Mirror now waits directly north.)\"))\n    else\n      pbMessage(_INTL(\"\\\\pf[AURELIUS,smug]Gilded King\
+        \ Aurelius: Rise, mongrel. A sovereign expects a second curtain when the first disappoints.\"))\n    end\n  end\nend"}
 - type: event
   name: The Unmaking Reflection
   at: [23, 10]

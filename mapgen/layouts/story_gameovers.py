@@ -21,8 +21,15 @@ everything else in the spec stays byte for byte. Re-run after any layout that re
       (the bell and the standoff's end never played). It asks `$game_temp.title_screen_calling` now, which is what a
       game over sets.
 
+  CHECKPOINTS for the eight game overs that had none (425, 826, 440, 443, 865, 487, 960, 963). Recorded on a fresh
+      file, each offered only "Return to title"; with a save, "Load last save" went to the player's own last save,
+      however old. Each trigger script now saves (silently) on the line before its first fatal question. A reload
+      puts the player back on that spot with everything as it was at that line, and the script does not go on (the
+      interpreter was saved on the script's last line): they are on their feet beside the trigger, and it asks
+      again when they use it again. Recorded: all eight reload on their own map and leave the player free.
+
     python3 -I mapgen/layouts/story_gameovers.py"""
-import copy, os, sys
+import copy, glob, os, re, sys
 import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -92,6 +99,59 @@ def sub_scripts(fname, mid, old, new):
     raise SystemExit('story_gameovers: no map %d in %s' % (mid, fname))
 
 
+# (map, the start of the line the checkpoint goes before): the first question that can end in the game over
+CHECKPOINT_BEFORE = [
+    (425, 'c1 = pbMessage(_INTL("Step between the Directorate line'),
+    (826, 'if pbConfirmMessage(_INTL("Sit on the Gilded King\'s throne?"))'),
+    (440, 'c = pbMessage(_INTL("What will you do?")'),
+    (443, 'stay = pbMessage(_INTL("Stay out of Crownhaven?")'),
+    (865, 'ch = pbMessage(_INTL("(The white fire leans forward'),
+    (487, 'early = pbMessage(_INTL("Valen holds the trembling Crown'),
+    (960, 'if pbConfirmMessage(_INTL("Archseer Dask tilts his head.'),
+    (963, 'kneel = pbMessage(_INTL("The First Sovereign of Aurelia holds out'),
+]
+CP_LINE = 'Prismfall.checkpoint(false)'
+
+
+def add_checkpoints(fname, mid, anchor):
+    """in every Script command on the map that can call a game over: CP_LINE on its own line before the line that
+    starts with `anchor`; returns how many scripts changed (0 once applied), and fails if no script has the anchor"""
+    path = os.path.join(SL.HERE, 'specs', fname)
+    chunks = open(path, encoding='utf-8').read().split('\n---\n')
+    pat = re.compile(r'^([ \t]*)(?=' + re.escape(anchor) + ')', re.M)
+    def walk(cmds, hits, seen):
+        out = []
+        for c in cmds or []:
+            if isinstance(c, dict):
+                c = dict(c)
+                sc = c.get('script')
+                if isinstance(sc, str) and 'Prismfall.game_over(' in sc and pat.search(sc):
+                    seen.append(1)
+                    if not re.search(re.escape(CP_LINE) + r'\s*\n[ \t]*' + re.escape(anchor), sc):
+                        c['script'] = pat.sub(lambda m: m.group(1) + CP_LINE + '\n' + m.group(1), sc, count=1)
+                        hits.append(1)
+                for k in ('then', 'else'):
+                    if k in c: c[k] = walk(c[k], hits, seen)
+                if 'branches' in c: c['branches'] = [walk(b, hits, seen) for b in c['branches']]
+            out.append(c)
+        return out
+    for i, chunk in enumerate(chunks):
+        doc = yaml.safe_load(chunk)
+        if not doc or doc.get('id') != mid: continue
+        evs, hits, seen = doc.get('events') or [], [], []
+        for e in evs:
+            if 'pages' in e:
+                e['pages'] = [dict(p, commands=walk(p.get('commands'), hits, seen)) if p.get('commands') else p for p in e['pages']]
+        if not seen: raise SystemExit('story_gameovers: no game-over script with %r on map %d' % (anchor, mid))
+        if not hits: return 0
+        lines = chunk.split('\n')
+        k = max(j for j, l in enumerate(lines) if l.startswith('events:'))
+        chunks[i] = SL._events_chunk(lines, k, evs, i == len(chunks) - 1)
+        open(path, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
+        return len(hits)
+    raise SystemExit('story_gameovers: no map %d in %s' % (mid, fname))
+
+
 def orchard_juno_pages():
     """Juno's pages with the offer re-ordered and the glass staged; the words are untouched."""
     e = next(e for e in spec_events(ORCHARD, 522) if e.get('name') == 'Juno')
@@ -122,6 +182,10 @@ def main():
           % SL.set_pages(ORCHARD, 522, 'Juno', orchard_juno_pages(), TAG))
     print('map 425: %d scripts changed ($game_temp.gameover -> title_screen_calling)'
           % sub_scripts('425_underveil_barons_stair.yaml', 425, '$game_temp.gameover', '$game_temp.title_screen_calling'))
+    for mid, anchor in CHECKPOINT_BEFORE:
+        f = glob.glob(os.path.join(SL.HERE, 'specs', '%d_*.yaml' % mid))
+        if len(f) != 1: raise SystemExit('story_gameovers: %d spec files for map %d' % (len(f), mid))
+        print('map %d: %d scripts given a checkpoint before the fatal question' % (mid, add_checkpoints(os.path.basename(f[0]), mid, anchor)))
 
 
 if __name__ == '__main__':

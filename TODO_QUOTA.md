@@ -659,5 +659,7 @@ Order after a regenerate: story_places.py, then the three layers, then build.*
   Core 017 now sets up no event while the title is being called.
 - [ ] Clips still to record: see `python3 -I tools/harness/visual/gameovers/build_gallery.py` ("Not recorded yet").
 - [ ] OVERTIME (Core 029 timed prompts) and HIS_HAND (Core 033 finale) have no clip plan: code triggers.
-- [ ] Twelve game overs have no checkpoint on their map (list in mapgen/REFINE_QUEUE.md, 2026-12-06).
+- [x] Checkpoints added by layer for the eight later game overs; all 20 recorded ones reload to their own checkpoint.
+- [ ] Sweet Tooth (220), Thin Ice (300), Weather (309): clip plans' staging out of date; 300/309 have no checkpoint.
+- [ ] Do not record clips while a chapter walk runs: both slots share one save file (.agent_core.md).
 - [ ] Bracketed narration printed as boxes inside Gemini's trigger scripts (443, 425, 440, 826, 963...): stage it.

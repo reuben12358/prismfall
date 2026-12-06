@@ -399,7 +399,7 @@
    "title": "Into the Line",
    "hint": "Ch17. Don't make them choose.",
    "epitaph": "They didn't choose. The bullet did. Meridian called it a tragic accident, and meant it.",
-   "how": "Ch17. 425 Crownhaven, the Barons' Stair: the gap between the shield wall and the lantern crowd, three times.",
+   "how": "425 Crownhaven, the Barons' Stair: the gap between the shield wall and the lantern crowd, three times.",
    "answers": [
     "Step between them",
     "Step between them",
@@ -412,9 +412,14 @@
     "x": 17,
     "y": 28
    },
-   "load_offered": false,
+   "load_offered": true,
    "ledger": true,
-   "reload": null,
+   "reload": {
+    "map": 425,
+    "x": 17,
+    "y": 28
+   },
+   "after_reload": "free",
    "note": "Recording it found a script error after the screen, and the same error when you stay back, so the standoff could not end either way (the script asked Game_Temp for a method it does not have). Fixed (story_gameovers.py).",
    "clip": "go_into_the_line.gif"
   },
@@ -423,7 +428,7 @@
    "title": "The Throne",
    "hint": "Ch17. Don't touch anything gold.",
    "epitaph": "You fit perfectly. That was the problem the Gilders were trying to solve.",
-   "how": "Ch18. 826 Aurelia, the Gilded Throne Vault: sit, sit anyway, the final warning.",
+   "how": "826 Aurelia, the Gilded Throne Vault: sit, sit anyway, the final warning.",
    "answers": [
     "Yes",
     "Yes",
@@ -436,9 +441,14 @@
     "x": 22,
     "y": 11
    },
-   "load_offered": false,
+   "load_offered": true,
    "ledger": true,
-   "reload": null,
+   "reload": {
+    "map": 826,
+    "x": 22,
+    "y": 11
+   },
+   "after_reload": "free",
    "clip": "go_the_throne.gif"
   },
   {
@@ -446,7 +456,7 @@
    "title": "Fair Bargain",
    "hint": "Ch18. Ask what it costs before you say yes.",
    "epitaph": "The price was your name. You are very happy now, as a lantern-moth, and you will glow at every dusk.",
-   "how": "Ch18. 440 Gloaming: the lantern-moth vendor's jar.",
+   "how": "440 Gloaming: the lantern-moth vendor's jar.",
    "answers": [
     "Buy it.",
     "Take the jar."
@@ -458,9 +468,14 @@
     "x": 34,
     "y": 42
    },
-   "load_offered": false,
+   "load_offered": true,
    "ledger": true,
-   "reload": null,
+   "reload": {
+    "map": 440,
+    "x": 34,
+    "y": 42
+   },
+   "after_reload": "free",
    "clip": "go_fair_bargain.gif"
   },
   {
@@ -468,7 +483,7 @@
    "title": "Somebody Else's Story",
    "hint": "Ch18. Do what Kestrel asks.",
    "epitaph": "You did what everyone had told you since the ferry. The Engine took Kestrel instead. He lasted eleven minutes. Velmora lasted a week.",
-   "how": "Ch18. 443, under the roots: Kestrel's last call (K7; by hand: V139 = 7).",
+   "how": "443, under the roots: Kestrel's last call (K7; by hand: V139 = 7).",
    "answers": [
     "Yes."
    ],
@@ -479,9 +494,14 @@
     "x": 19,
     "y": 23
    },
-   "load_offered": false,
+   "load_offered": true,
    "ledger": true,
-   "reload": null,
+   "reload": {
+    "map": 443,
+    "x": 19,
+    "y": 23
+   },
+   "after_reload": "free",
    "clip": "go_stay_out.gif"
   },
   {
@@ -489,7 +509,7 @@
    "title": "Liar's Pyre",
    "hint": "Ch19. Say true or say nothing.",
    "epitaph": "Ashkaar burns liars. It is the oldest law, and the dragons remember it even when men forget.",
-   "how": "Ch19. 865, the White-Flame Draco Brazier: the oath you don't mean.",
+   "how": "865, the White-Flame Draco Brazier: the oath you don't mean.",
    "answers": [
     "Whatever you want to hear."
    ],
@@ -500,9 +520,14 @@
     "x": 19,
     "y": 13
    },
-   "load_offered": false,
+   "load_offered": true,
    "ledger": true,
-   "reload": null,
+   "reload": {
+    "map": 865,
+    "x": 19,
+    "y": 13
+   },
+   "after_reload": "free",
    "clip": "go_liars_pyre.gif"
   },
   {
@@ -510,7 +535,7 @@
    "title": "Early Crown",
    "hint": "Ch20. Don't let him hand you anything tonight.",
    "epitaph": "The Crown was whole for one second. Then it was Meridian's.",
-   "how": "Ch20. 487 the Sovereign's Throne Room: the audience, then the Crown a night early.",
+   "how": "487 the Sovereign's Throne Room: the audience, then the Crown a night early.",
    "answers": [
     "Let him set it on your brow tonight.",
     "Yes"
@@ -522,9 +547,14 @@
     "x": 26,
     "y": 17
    },
-   "load_offered": false,
+   "load_offered": true,
    "ledger": true,
-   "reload": null,
+   "reload": {
+    "map": 487,
+    "x": 26,
+    "y": 17
+   },
+   "after_reload": "free",
    "clip": "go_early_crown.gif"
   },
   {
@@ -552,9 +582,14 @@
     "x": 13,
     "y": 28
    },
-   "load_offered": false,
+   "load_offered": true,
    "ledger": true,
-   "reload": null,
+   "reload": {
+    "map": 960,
+    "x": 13,
+    "y": 28
+   },
+   "after_reload": "free",
    "clip": "go_r_welcome_behind.gif"
   },
   {
@@ -573,9 +608,14 @@
     "x": 23,
     "y": 14
    },
-   "load_offered": false,
+   "load_offered": true,
    "ledger": true,
-   "reload": null,
+   "reload": {
+    "map": 963,
+    "x": 23,
+    "y": 14
+   },
+   "after_reload": "free",
    "clip": "go_r_kneel.gif"
   }
  ]

@@ -784,32 +784,32 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       g_finish(id, 9000)
     end
 
-    # Ch17. 425 Crownhaven, the Barons' Stair: the gap between the shield wall and the lantern crowd, three times.
+    # 425 Crownhaven, the Barons' Stair: the gap between the shield wall and the lantern crowd, three times.
     def go_into_the_line
       g_talk_clip(:GO_INTO_THE_LINE, 425, "Nyx's Courier (Second Barricade)", ["Step between them"] * 3)
     end
 
-    # Ch18. 826 Aurelia, the Gilded Throne Vault: sit, sit anyway, the final warning.
+    # 826 Aurelia, the Gilded Throne Vault: sit, sit anyway, the final warning.
     def go_the_throne
       g_talk_clip(:GO_THE_THRONE, 826, "The Gilded Throne (GO_THE_THRONE)", ["Yes", "Yes", "Yes"])
     end
 
-    # Ch18. 440 Gloaming: the lantern-moth vendor's jar.
+    # 440 Gloaming: the lantern-moth vendor's jar.
     def go_fair_bargain
       g_talk_clip(:GO_FAIR_BARGAIN, 440, "Lantern-Moth Vendor (GO_FAIR_BARGAIN)", ["Buy it.", "Take the jar."])
     end
 
-    # Ch18. 443, under the roots: Kestrel's last call (K7; by hand: V139 = 7).
+    # 443, under the roots: Kestrel's last call (K7; by hand: V139 = 7).
     def go_stay_out
       g_talk_clip(:GO_STAY_OUT, 443, "Kestrel under the Roots (K7)", ["Yes."]) { $game_variables[139] = 7 }
     end
 
-    # Ch19. 865, the White-Flame Draco Brazier: the oath you don't mean.
+    # 865, the White-Flame Draco Brazier: the oath you don't mean.
     def go_liars_pyre
       g_talk_clip(:GO_LIARS_PYRE, 865, "White-Flame Draco Brazier", ["Whatever you want to hear."], :first)
     end
 
-    # Ch20. 487 the Sovereign's Throne Room: the audience, then the Crown a night early.
+    # 487 the Sovereign's Throne Room: the audience, then the Crown a night early.
     def go_early_crown
       g_talk_clip(:GO_EARLY_CROWN, 487, "Sovereign Valen", ["Let him set it on your brow tonight.", "Yes"], :first)
     end
