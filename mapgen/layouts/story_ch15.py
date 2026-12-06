@@ -788,7 +788,8 @@ CE1 = [
     MV(MOR_N, [{'opacity': 120}, 'wait 8', {'opacity': 60}, 'wait 8', {'opacity': 0}]),   # [anim: the echo fades; letterbox out; tone back]
     S('pfm_letterbox(false, 20)'), uncast([MOR_N, YSO_N]),
     SW('CH15_ECHO_DONE'), {'var': [STEP, 6]},
-    S('pfm_fade_in(24)')]
+    S('pfm_fade_in(24)'),
+    S('Prismfall.checkpoint')]     # GO_ECHO's checkpoint (NARRATIVE_KEYS: "Hollow Cathedral nave"): the loft's echo is next
 
 # ---- GO_ECHO "Echo" (the Choir loft; only between the echo and K6)
 def listen(more):

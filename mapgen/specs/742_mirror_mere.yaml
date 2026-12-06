@@ -348,6 +348,7 @@ events:
         - {speed: 4}
         wait: true
     - var: [CH13_STEP, 2]
+    - {script: Prismfall.checkpoint}
     trigger: autorun
     move: fixed
     cond:

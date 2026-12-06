@@ -894,7 +894,8 @@ WELCOME = [   # V134 1 -> 2 (story/32 "Map 742"): at the Mere's edge, under the 
        [{'opacity': 160}, 'up', {'opacity': 80}, 'up', {'opacity': 0}]),
     S('pfm_flash(220, 235, 255, 10, 60)'),
     MV('player', [{'speed': 3}, 'up', {'se': 'Anim/Water1'}, 'up', {'se': 'Anim/Water1'}, {'speed': 4}]),
-    {'var': [STEP, 2]}]
+    {'var': [STEP, 2]},
+    S('Prismfall.checkpoint')]     # GO_LOOKING_BACK's checkpoint (NARRATIVE_KEYS: "Mirror Mere"): the rule is said, the Threshold is next
 
 
 def events_742():

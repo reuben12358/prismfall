@@ -24,13 +24,14 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
     @reloaded = false; @titled = false; @quiet = true; @key = nil; @log_msgs = true; @after = 0
     class << self
       attr_accessor :picks, :fallback, :battle, :rec, :shots, :last_press, :downs, :last_down, :use_once, :in_go,
-                    :in_cmd, :go, :rec_from, :old_scene, :reloaded, :titled, :quiet, :key, :log_msgs, :after
+                    :in_cmd, :go, :rec_from, :old_scene, :reloaded, :titled, :quiet, :key, :log_msgs, :after, :cut_battles
 
       def recording?; return !@rec.nil?; end
 
       def reset(key)
         @key = key; @picks = []; @fallback = :last; @battle = :win; @go = nil; @rec_from = nil
         @reloaded = false; @titled = false; @downs = 0; @use_once = false; @in_go = false; @in_cmd = false; @after = 0
+        @cut_battles = false
       end
 
       def rec_start
@@ -147,7 +148,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       def update
         go_update
         @go_tick += 1
-        if GoCap.rec && DemoRun.frame % GoCap::EVERY == 0
+        @go_battle = ($game_temp && $game_temp.in_battle) ? @go_battle.to_i + 1 : 0
+        if GoCap.rec && DemoRun.frame % GoCap::EVERY == 0 && !(GoCap.cut_battles && @go_battle > 90)
           Graphics.screenshot(format("%s/f%05d.png", GoCap.rec, GoCap.shots))
           GoCap.shots += 1
         end
@@ -198,11 +200,14 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
   class Battle
     alias go_pbCommandPhase pbCommandPhase unless method_defined?(:go_pbCommandPhase)
     def pbCommandPhase
+      if DemoRun.auto && GoCap.battle == :play_then_lose && @turnCount < 2
+        return go_pbCommandPhase
+      end
       if DemoRun.auto && GoCap.battle != :play
         names = (@opponent || []).map { |t| "#{t.trainer_type}/#{t.name}" }
         DemoRun.log("battle vs #{names.empty? ? pbParty(1).map(&:species).inspect : names.join(' + ')}: ended by the harness (#{GoCap.battle})")
         20.times { @scene.pbUpdate rescue Graphics.update }
-        @decision = (GoCap.battle == :lose) ? 2 : 1
+        @decision = (GoCap.battle == :win) ? 1 : 2
         return
       end
       go_pbCommandPhase
@@ -315,6 +320,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       $game_map.need_refresh = true
       $PokemonSystem.textspeed = 3
       $PokemonSystem.battlescene = 1
+      $PokemonSystem.runstyle = 1
+      $player.has_running_shoes = true
       $scene.createSpritesets
       Graphics.transition(0)
       self.auto = true
@@ -346,6 +353,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       g_names
       was = "#{$game_map.map_id} #{$game_player.x},#{$game_player.y}"
       yield if block_given?
+      map, x, y, dir = $game_map.map_id, $game_player.x, $game_player.y, $game_player.direction if map.nil?
       g_place(map, x, y, dir)
       log("RESULT #{GoCap.key} start: chain save #{save} (it ends on #{was}; badges #{$player.badge_count}, party " \
           "#{$player.party.map { |pk| "#{pk.species}#{pk.level}" }.join(',')}), then set by hand: on #{map} at #{x},#{y}")
@@ -461,6 +469,28 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
         g_run(20, 3) { g_busy? }
         return true
       end
+    end
+
+    # the real exits of this map that lead to `target`, nearest first
+    def g_travel(target, limit = 20000)
+      from = $game_map.map_id
+      ws = $game_map.events.values.select do |e|
+        list = (e.list rescue nil)
+        next false if !list
+        list.any? do |c|
+          (c.code == 201 && c.parameters[0] == 0 && c.parameters[1] == target) ||
+            ([355, 655].include?(c.code) && c.parameters[0].to_s =~ /player_new_map_id\s*=\s*#{target}\b/)
+        end
+      end
+      ws = ws.sort_by { |e| (e.x - $game_player.x).abs + (e.y - $game_player.y).abs }
+      ws.each do |e|
+        g_go(e.x, e.y, (e.trigger == 0) ? :use : :touch, limit)
+        g_run(900, 5) { $game_map.map_id != from && !$game_temp.player_transferring }
+        break if $game_map.map_id != from
+      end
+      ok = ($game_map.map_id == target)
+      log("RESULT #{GoCap.key} walk #{from} -> #{target}: ok=#{ok} exits=#{ws.length} #{g_state}")
+      return ok
     end
 
     def g_face_use(dir)
@@ -632,6 +662,165 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       g_run(30, 30) { false }
       g_go(10, 17, :use)
       g_finish(:GO_SWEET_TOOTH)
+    end
+
+    # Ch8. 255 the Tap Chamber: the Caldera Crisis; the Hammer's detonator after the double battle.
+    def go_let_them_listen
+      g_load("ch7_end", 255, 13, 18, 8) do
+        g_var("CH8_STEP", 5); g_var("STORY_CHAPTER", 8)          # by hand: the trials and the Hammers' warning are done
+      end
+      GoCap.picks = ["(Turn the key.)"]
+      GoCap.fallback = :first
+      GoCap.rec_from = "In his hand, a brass detonator"
+      g_finish(:GO_LET_THEM_LISTEN, 40000)
+    end
+
+    # Ch9. 265 the Old Aurel Shafts: "Somewhere Useful" (Teo), then Sable, who only asks the Hollow's friends.
+    def go_pull_the_nail
+      g_load("ch9_mid_gym", 265, 15, 21, 8) do
+        g_var("CH9_STEP", 6)                                     # by hand: the gym door at 6
+        d = 4 - pf_standing(:HOLLOW).to_i
+        pf_standing_add(:HOLLOW, d) if d > 0                     # by hand: Hollow Standing 4 (the offer's condition)
+      end
+      log("RESULT pull_the_nail standing: HOLLOW=#{pf_standing(:HOLLOW)} CH9_STEP=#{g_v('CH9_STEP')}")
+      GoCap.picks = ["Take it.", "Take it."]
+      GoCap.fallback = :first
+      GoCap.rec_from = "The reliquary's warded"
+      g_finish(:GO_PULL_THE_NAIL, 40000)
+    end
+
+    # Ch10. 294 -> 708 the Bride Grove: the Veil (the checkpoint), the root path, the Ogre, Juno, the Loyal Three.
+    def go_loyal
+      g_load("ch10_mid_grove", nil, 0, 0, 0)
+      GoCap.fallback = :first
+      g_settle(4000)
+      g_travel(708)
+      g_run(20000, 60) { g_idle? && g_v("CH10_STEP") >= 6 }      # the Veil: 5 -> 6
+      log("RESULT loyal veil: CH10_STEP=#{g_v('CH10_STEP')} save=#{SaveData.exists?} #{g_state}")
+      (1..6).each do |i|
+        e = g_ev("Root-Node #{i}")
+        next if !e
+        g_go(e.x, e.y, :use, 20000)
+        g_settle(9000)
+      end
+      if !$game_switches[845]
+        $game_switches[845] = true; $game_map.need_refresh = true
+        log("RESULT loyal BY HAND: the root path (S845) was not opened by the walk")
+      end
+      g_go(28, 35, :touch, 20000)
+      g_settle(9000)
+      if !pfm?(:ch10_ogre_met)
+        pfm_set(:ch10_ogre_met)
+        log("RESULT loyal BY HAND: :ch10_ogre_met")
+      end
+      GoCap.picks = ["Stand with the Three.", "Stand with them."]
+      GoCap.rec_from = "It's them. It's the Loyal Three."
+      j = g_ev("Juno (Bride Tree)")
+      g_go(j.x, j.y, :use, 20000)
+      g_finish(:GO_LOYAL, 40000)
+    end
+
+    # Ch11. 301 the Center's bench at 4 (the checkpoint), then the Thaw night plays by itself: 300, 309, 300 ...
+    def g_thaw(picks)
+      g_load("ch11_mid_rimeholt", 301, 7, 8, 8) do
+        g_var("CH11_STEP", 4); $player.badges[9] = true          # by hand: Gym 10 (Anja) is won
+      end
+      GoCap.fallback = :first
+      g_settle(9000)
+      log("RESULT #{GoCap.key} at the Center: CH11_STEP=#{g_v('CH11_STEP')} #{g_state}")
+      GoCap.picks = picks
+      g_go(3, 11, :use, 9000)                                    # "Rest here tonight.": the night, the checkpoint
+    end
+
+    def go_thin_ice
+      g_thaw(["Rest here tonight.", "Go back for it.", "Go in."])
+      GoCap.rec_from = "The core! The data core"
+      g_finish(:GO_THIN_ICE, 60000)
+    end
+
+    def go_weather
+      g_thaw(["Rest here tonight.", "Pull Tage off the platform", "Fight it now.", "Fight it."])
+      GoCap.rec_from = "That's not a Pokémon, that's WEATHER"
+      GoCap.cut_battles = true
+      GoCap.battle = :play_then_lose
+      g_finish(:GO_WEATHER, 90000)
+    end
+
+    # Interlude III (as Kestrel). 321 the bench at CH12_STEP 8 (the checkpoint), 983 Voss's office: the drawer.
+    def go_fine_print
+      g_new(321, 7, 8, 8, level: 58, badges: 11) do
+        g_var("STORY_ACT", 3); g_var("STORY_CHAPTER", 12); g_var("CH12_STEP", 8); g_var(114, 2)
+        [131, 132, 133].each { |sw| g_sw(sw) }
+      end
+      GoCap.fallback = :first
+      g_settle(9000)
+      (pf_choose(:ch12_letter, :send) rescue nil)
+      g_go(3, 11, :use, 9000)                                    # the bench: the checkpoint, the swap, the office
+      g_run(9000) { $game_map.map_id == 983 && g_idle? }
+      log("RESULT fine_print office: V119=#{$game_variables[119]} charset=#{$game_player.character_name} save=#{SaveData.exists?} #{g_state}")
+      g_go(10, 7, :use, 9000)                                    # Voss across the desk: the folder, the contract, he steps out
+      g_run(20000) { g_idle? && pfm?(:il3_out) }
+      log("RESULT fine_print voss out: #{pfm?(:il3_out)} contract=#{pfm?(:il3_contract)} #{g_state}")
+      GoCap.picks = ["Open it."]
+      GoCap.rec_start
+      g_run(40, 40) { false }
+      g_go(8, 7, :use, 6000)
+      g_finish(:GO_FINE_PRINT, 20000)
+    end
+
+    # Ch13. 742 the Mirror Mere (Dask's one rule, the checkpoint) -> 743 the Threshold: Juno's voice behind you.
+    def go_looking_back
+      g_load("ch12_end", 742, 33, 14, 8) do
+        g_var("STORY_CHAPTER", 13); g_var("CH13_STEP", 1)        # by hand: the Scar and the Looking-Glass Wood are walked
+      end
+      GoCap.fallback = :last
+      g_run(60, 60) { false }
+      g_go(33, 13, :stand)
+      g_run(30000, 60) { g_idle? && g_v("CH13_STEP") >= 2 }      # "Behind, Welcome": the rule, twice
+      log("RESULT looking_back mere: CH13_STEP=#{g_v('CH13_STEP')} save=#{SaveData.exists?} #{g_state}")
+      g_travel(743)
+      g_settle(3000)
+      g_go(38, 27, :stand, 20000)
+      GoCap.picks = ["Look back.", "Yes."]
+      GoCap.rec_start
+      g_go(38, 22, :stand, 9000)
+      g_finish(:GO_LOOKING_BACK, 30000)
+    end
+
+    # Ch14. 363 the Lift Galleries: the raid; Dr Quent's "painless" examination.
+    def go_willing
+      g_new(363, 7, 29, 8, level: 63, badges: 13) do
+        g_var("STORY_ACT", 4); g_var("STORY_CHAPTER", 14); g_var("CH13_STEP", 10); g_var(115, 2)
+        g_var("CH14_STEP", 9); g_sw(138)                         # by hand: the Ring-Day and the badge case are done
+      end
+      (pf_choose(:ch14_telemetry, :sabotage) rescue nil)
+      (pf_choose(:ch13_fault, :rowan) rescue nil)
+      (pfm_item(:SPLITTER_CASING, 1, "Splitter Casing") rescue nil)
+      GoCap.picks = ["Let him look."]
+      GoCap.fallback = :last
+      GoCap.rec_from = "You must be the young person"
+      g_finish(:GO_WILLING, 40000)
+    end
+
+    # Ch15. 391 the Living Nave: CE-1 (5 -> 6, the checkpoint), then the echo still singing in the Choir loft.
+    def go_echo
+      g_new(391, 14, 10, 8, level: 66, badges: 14) do
+        g_var("STORY_ACT", 4); g_var("STORY_CHAPTER", 15); g_var("CH13_STEP", 10); g_var(115, 2)
+        g_var("CH14_STEP", 13); g_var(109, 2); [138, 139, 140].each { |sw| g_sw(sw) }
+        g_var("CH15_STEP", 5)                                    # by hand: Gravenmoor and Gym 14 are done
+      end
+      (pf_choose(:ch13_fault, :rowan) rescue nil); (pf_choose(:ch14_telemetry, :sabotage) rescue nil)
+      (pf_choose(:ch14_marchetti, :none) rescue nil); pfm_set(:ch14_thistle_held)
+      GoCap.fallback = :first
+      g_run(60000, 60) { g_idle? && g_v("CH15_STEP") >= 6 }      # CE-1 "AF 290, Through Her Eyes"
+      log("RESULT echo after CE-1: CH15_STEP=#{g_v('CH15_STEP')} save=#{SaveData.exists?} #{g_state}")
+      loft = $game_map.events.values.find { |e| e.name.to_s.include?("GO_ECHO") }
+      GoCap.picks = ["Stay.", "Stay.", "Stay."]
+      GoCap.fallback = :last
+      GoCap.rec_start
+      g_run(30, 30) { false }
+      g_go(loft.x, loft.y, :use, 9000)
+      g_finish(:GO_ECHO, 30000)
     end
 
     def run

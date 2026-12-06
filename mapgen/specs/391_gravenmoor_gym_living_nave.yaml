@@ -334,6 +334,7 @@ events:
     - switch: [CH15_ECHO_DONE, true]
     - var: [CH15_STEP, 6]
     - {script: pfm_fade_in(24)}
+    - {script: Prismfall.checkpoint}
     trigger: autorun
     move: fixed
     cond:
