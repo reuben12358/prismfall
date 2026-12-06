@@ -52,7 +52,7 @@ Load this skill before ANY Prismfall task. Keep context lean: read the Top 25 La
 7. **Cameo portraits & art locks:** Option 1 untouched 1:1 VS cut-in crops for the 7 non-Desolation cameos; untouched Desolation originals for `SHIV`/`NOVA`/`GARRET`. **Never touch** approved cameo anims (`Venam`, `Shelly`, `Amaria`, `Lin`, `Shiv`, `Nova`, `Garret`), the 60 cameo OW sprites, `EBDX/VS/<NAME>.png`, or pre-existing `JUNO` art.
 8. **Basic, cool, SLOW battle animations from default pose:** Never frantic/fast or multi-pose chaos; obey Game Freak B2W2 Movement-Economy (`1–2` postures, `0px` foot/head drift, pixel-locked body, `hold → move → settle → hold`). Never copy mainline Game Freak poses 1:1 for Prismfall originals.
 9. **Strict pixel-art hygiene:** Native resolution doubled `exact2x` nearest-neighbour, hard alpha (`0` or `255`, `semi == 0`), `0` orphan pixels, OW `Left == mirror(Right)` (`0.0%` diff, foot `y=45`), real PNG (NEVER WebP renamed `.png` — crashes `mkxp-z`!).
-10. **Never alter `prismfall_velmora.png`** (Town Map) and **never scrap `:FLOODED_DUNES`**.
+10. **Never alter `prismfall_velmora.png`** (Town Map). Note: Reuben scrapped `:FLOODED_DUNES` (`a93eab02`; `:WATER_SURFACE` carries Ch19).
 
 ### World, Maps & UI
 11. **Follow `prismfall-map-v2` on every map:** `25×18` / `21×16` Grand PCs, `4–6`-row cliffs, `depthkit.py` cast shadows & AO, sculpted interior voids (no giant grey rectangles), organic coastlines, `16×12` camera framing.
@@ -64,14 +64,14 @@ Load this skill before ANY Prismfall task. Keep context lean: read the Top 25 La
 ### Cutscenes, Dialogue & Audio
 16. **In-engine cutscenes only — ZERO `.ogv` movies.** Stage every `017_AdvancedAnimations.rb` scene on its real canon map, using pure pixel VFX (zero MS-Paint circles/ovals), zero actor/PC overlap, and zero awkward PC mannequin presence.
 17. **Expressive Dialogue = "Natural Restraint":** Portraits `0px` static (zero typing bob/bounce), `<= 3` earned emotes per conversation, `:context` auto-facing.
-18. **Never paraphrase or reword canon `story/*.md` scripts.** Use verbatim script words and one box per line; play bracketed stage directions as action/sound/effects rather than printing `(bracketed narration)` boxes.
+18. **Never paraphrase or reword canon `story/*.md` scripts.** Use verbatim script words and one box per line; play bracketed stage directions as action/sound/effects rather than printing `(bracketed narration)` boxes (ONLY `WARNING:` boxes allowed, using approved `speech pf warning.png` + `pf_warn_icon.png`).
 19. **Soundtrack law:** Battle music stays authentic Pokémon/RPG battle music; anime OSTs serve world/character/cutscene beats (and nothing is wired until Reuben locks picks). Audio files MUST be `44.1 kHz Stereo Ogg Vorbis q6` (`-14 LUFS`, exact `LOOPSTART`/`LOOPLENGTH` — Essentials v21.1 ignores `.mp3`!).
 
 ### Verification, QA, Research & Communication
 20. **Always visually inspect your own output** via `view_file` (`<= 1380px` wide; slice tall sheets into strips and inspect every strip). Critique honestly before showing Reuben.
 21. **Compile-check Ruby scripts properly:** `ruby -c` misses `Invalid next`! Always check with `RubyVM::InstructionSequence.compile` (and `tools/check_map_events.py --base /home/antigravity/pf_engine_run/game --essentials /home/antigravity/pf_engine_run/base`).
 22. **Essentials v21.1 API discipline:** Use `$bag.has?(:ITEM)` (not `pbHasItem?`), `Pokemon.play_cry(:SPECIES)` (not `pbPlayCry`), `pfm_has?(:STORY_ITEM)` for story items, strict boolean `IF(...)` conditions (never nil-returning `pfm_get`), and check `decision == 1` after `WildBattle.start` (since running returns `true`!).
-23. **Review Studio Hub rules:** Stamp `🟡 WIP / UPDATING` in both Hub and studio BEFORE editing; flip `🟢 READY` ONLY after visual + Playwright QA passes. Keep Hub `<= 6` rows (archive older studios to `scratch/archived_studios/`).
+23. **5-Channel Permanent Review System (ZERO 1-Off Pages!):** Keep active sidebar artifacts strictly `<= 9` (Master Hub + Plan + Channels 1–5). NEVER create 1-off review HTML/MD galleries — route all new art/UI/map/sprite previews into Channel 1 or Channel 3, stamp `🟡 WIP` before editing, and flip `🟢 READY` ONLY after Playwright + `view_file` QA passes. When retiring an artifact, archive BOTH the file and its `.metadata.json` (renamed `.metadata.bak`) into `scratch/archived_artifacts/`.
 24. **Never tell Reuben to open `localhost`** (VM is remote) and **never ask Reuben to paste or upload files** (find a workaround).
 25. **Be concise, use clickable `file://` links**, and do NOT re-summarize an artifact in chat after writing it.
 26. **Mandatory Research Capture Rule (Reuben, 2026-12-05):** Whenever Reuben asks us to research anything, distill the findings into `prismfall_brain/references/research_log.md` (or the relevant domain reference), re-save the `prismfall-brain` skill, and mirror the update to `gemini_brain/` in the repo.

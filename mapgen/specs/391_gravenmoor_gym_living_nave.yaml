@@ -36,8 +36,11 @@ events:
   - graphic: {tile: 25935}
     trigger: action
     move: fixed
-    commands: [(The High Altar of the Living Nave. Behind the wax tapers glows the carved recess of the Spooky Plate.), '(No stairway opens among the living. Ring
-        any Nave Bell to step into the Dead Nave, where the crypt threshold waits.)']
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 70, 84) rescue nil
+
+        $game_screen.start_flash(Color.new(185, 165, 240, 110), 12) if $game_screen'}
+    - 'Altar Inscription: ''No stair opens among the living. Strike the Nave Bell to enter the Dead Nave.'''
 - type: event
   name: Living Nave Pew Sync
   at: [0, 0]
@@ -127,10 +130,10 @@ events:
     commands:
     - {script: "if defined?(PrismfallPuzzles)\n  h = {}\n  %w[Pew1L Pew1R Pew2L Pew2R Pew3L Pew3R].each do |nm|\n    ev = pfp_ev(nm)\n    h[nm] = [ev.x, ev.y] if\
         \ ev\n  end\n  PrismfallPuzzles.store[:g14_pews] = h\n  pfp_save(:g14_pews_391, %w[Pew1L Pew1R Pew2L Pew2R Pew3L Pew3R])\nend\npbSEPlay(\"Anim/HealBell\"\
-        , 85, 80) rescue nil\npbMessage(_INTL(\"(The bronze nave bell tolls once. Cold fog rushes over the candles as the Dead Nave rises around you...)\")) if !$game_temp.instance_variable_get(:@g14_bell_seen)\n\
-        $game_temp.instance_variable_set(:@g14_bell_seen, true)\n$game_temp.instance_variable_set(:@g14_392_synced, false)\nif defined?(pfp_swap_map)\n  pfp_swap_map(392)\n\
-        else\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 392\n    $game_temp.player_new_x = $game_player.x\n    $game_temp.player_new_y = $game_player.y\n\
-        \    $game_temp.player_new_direction = $game_player.direction\n    $scene.transfer_player(false)\n  end\nend"}
+        , 85, 80) rescue nil\n$game_screen.start_flash(Color.new(165, 180, 255, 145), 14) if $game_screen\n$game_temp.instance_variable_set(:@g14_bell_seen, true)\n\
+        $game_temp.instance_variable_set(:@g14_392_synced, false)\nif defined?(pfp_swap_map)\n  pfp_swap_map(392)\nelse\n  pbFadeOutIn do\n    $game_temp.player_new_map_id\
+        \ = 392\n    $game_temp.player_new_x = $game_player.x\n    $game_temp.player_new_y = $game_player.y\n    $game_temp.player_new_direction = $game_player.direction\n\
+        \    $scene.transfer_player(false)\n  end\nend"}
 - type: event
   name: Nave Bell 2 (to Dead Nave)
   at: [11, 21]
@@ -142,10 +145,10 @@ events:
     commands:
     - {script: "if defined?(PrismfallPuzzles)\n  h = {}\n  %w[Pew1L Pew1R Pew2L Pew2R Pew3L Pew3R].each do |nm|\n    ev = pfp_ev(nm)\n    h[nm] = [ev.x, ev.y] if\
         \ ev\n  end\n  PrismfallPuzzles.store[:g14_pews] = h\n  pfp_save(:g14_pews_391, %w[Pew1L Pew1R Pew2L Pew2R Pew3L Pew3R])\nend\npbSEPlay(\"Anim/HealBell\"\
-        , 85, 80) rescue nil\npbMessage(_INTL(\"(The bronze nave bell tolls once. Cold fog rushes over the candles as the Dead Nave rises around you...)\")) if !$game_temp.instance_variable_get(:@g14_bell_seen)\n\
-        $game_temp.instance_variable_set(:@g14_bell_seen, true)\n$game_temp.instance_variable_set(:@g14_392_synced, false)\nif defined?(pfp_swap_map)\n  pfp_swap_map(392)\n\
-        else\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 392\n    $game_temp.player_new_x = $game_player.x\n    $game_temp.player_new_y = $game_player.y\n\
-        \    $game_temp.player_new_direction = $game_player.direction\n    $scene.transfer_player(false)\n  end\nend"}
+        , 85, 80) rescue nil\n$game_screen.start_flash(Color.new(165, 180, 255, 145), 14) if $game_screen\n$game_temp.instance_variable_set(:@g14_bell_seen, true)\n\
+        $game_temp.instance_variable_set(:@g14_392_synced, false)\nif defined?(pfp_swap_map)\n  pfp_swap_map(392)\nelse\n  pbFadeOutIn do\n    $game_temp.player_new_map_id\
+        \ = 392\n    $game_temp.player_new_x = $game_player.x\n    $game_temp.player_new_y = $game_player.y\n    $game_temp.player_new_direction = $game_player.direction\n\
+        \    $scene.transfer_player(false)\n  end\nend"}
 - type: event
   name: Nave Bell 3 (to Dead Nave)
   at: [18, 14]
@@ -157,10 +160,10 @@ events:
     commands:
     - {script: "if defined?(PrismfallPuzzles)\n  h = {}\n  %w[Pew1L Pew1R Pew2L Pew2R Pew3L Pew3R].each do |nm|\n    ev = pfp_ev(nm)\n    h[nm] = [ev.x, ev.y] if\
         \ ev\n  end\n  PrismfallPuzzles.store[:g14_pews] = h\n  pfp_save(:g14_pews_391, %w[Pew1L Pew1R Pew2L Pew2R Pew3L Pew3R])\nend\npbSEPlay(\"Anim/HealBell\"\
-        , 85, 80) rescue nil\npbMessage(_INTL(\"(The bronze nave bell tolls once. Cold fog rushes over the candles as the Dead Nave rises around you...)\")) if !$game_temp.instance_variable_get(:@g14_bell_seen)\n\
-        $game_temp.instance_variable_set(:@g14_bell_seen, true)\n$game_temp.instance_variable_set(:@g14_392_synced, false)\nif defined?(pfp_swap_map)\n  pfp_swap_map(392)\n\
-        else\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 392\n    $game_temp.player_new_x = $game_player.x\n    $game_temp.player_new_y = $game_player.y\n\
-        \    $game_temp.player_new_direction = $game_player.direction\n    $scene.transfer_player(false)\n  end\nend"}
+        , 85, 80) rescue nil\n$game_screen.start_flash(Color.new(165, 180, 255, 145), 14) if $game_screen\n$game_temp.instance_variable_set(:@g14_bell_seen, true)\n\
+        $game_temp.instance_variable_set(:@g14_392_synced, false)\nif defined?(pfp_swap_map)\n  pfp_swap_map(392)\nelse\n  pbFadeOutIn do\n    $game_temp.player_new_map_id\
+        \ = 392\n    $game_temp.player_new_x = $game_player.x\n    $game_temp.player_new_y = $game_player.y\n    $game_temp.player_new_direction = $game_player.direction\n\
+        \    $scene.transfer_player(false)\n  end\nend"}
 - type: event
   name: Nave Sexton (Reset/Hint)
   at: [18, 21]
@@ -206,7 +209,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A warm beeswax taper burns steadily in the Living Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 45, 132) rescue nil
+
+        $game_screen.start_flash(Color.new(255, 224, 150, 65), 8) if $game_screen'}
 - type: event
   name: Living Candle 4_21
   at: [4, 21]
@@ -215,7 +221,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A warm beeswax taper burns steadily in the Living Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 45, 132) rescue nil
+
+        $game_screen.start_flash(Color.new(255, 224, 150, 65), 8) if $game_screen'}
 - type: event
   name: Living Candle 24_8
   at: [24, 8]
@@ -224,7 +233,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A warm beeswax taper burns steadily in the Living Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 45, 132) rescue nil
+
+        $game_screen.start_flash(Color.new(255, 224, 150, 65), 8) if $game_screen'}
 - type: event
   name: Living Candle 24_21
   at: [24, 21]
@@ -233,7 +245,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A warm beeswax taper burns steadily in the Living Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 45, 132) rescue nil
+
+        $game_screen.start_flash(Color.new(255, 224, 150, 65), 8) if $game_screen'}
 - type: event
   name: Cathedral Echo CE-1 Autorun
   at: [1, 0]

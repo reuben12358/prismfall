@@ -260,43 +260,55 @@ def build_848():
     E = []
     P6A._warp_strip(E, 'South Bleed Portal to The Blindwater', [(x, 28) for x in range(16, 20)], 840, 15, 54, 'up', se='Door enter')
 
-    # Bleed Veil Door Framing Props & Downward-Burning Hospital Lamps (ALL verified in BOTH!)
+    # Bleed Veil Door Framing Props & Downward-Burning Hospital Lamps (tactile SE/flash, ZERO parenthetical narration!)
+    veil_hum_rb = (
+        'pbSEPlay("Anim/HealBell", 55, 62) rescue nil\n'
+        '$game_screen.start_flash(Color.new(170, 195, 255, 95), 12) if $game_screen\n'
+        '$game_screen.start_shake(1, 3, 6) if $game_screen'
+    )
     E.append({
         'type': 'event', 'name': 'Ward Bleed Veil Frame W', 'at': [15, 27],
         'pages': [{'graphic': {'sprite': 'pf_bleed_veil_door', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
-                   'commands': ['(Gravity hums faintly backwards across the threshold. Every chandelier stands rooted to the floor like a brass tree.)']}],
+                   'commands': [{'script': veil_hum_rb}]}],
     })
     E.append({
         'type': 'event', 'name': 'Ward Bleed Veil Frame E', 'at': [20, 27],
         'pages': [{'graphic': {'sprite': 'pf_bleed_veil_door', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
-                   'commands': ['(An abandoned Choir hospital inverted by Underveil\'s thinning Glass. Outside, the Blindwater waits.)']}],
+                   'commands': [{'script': veil_hum_rb}]}],
     })
+    inv_lamp_rb = (
+        'pbSEPlay("Anim/HealBell", 45, 138) rescue nil\n'
+        '$game_screen.start_flash(Color.new(180, 215, 255, 75), 8) if $game_screen'
+    )
     for lx, ly, nm in ((14, 18, 'Inverted Lamp W'), (21, 18, 'Inverted Lamp E'), (14, 5, 'Bed Nine Lamp W'), (21, 5, 'Bed Nine Lamp E')):
         E.append({
             'type': 'event', 'name': nm, 'at': [lx, ly],
             'pages': [{'graphic': {'sprite': 'pf_g14_candle', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
-                       'commands': ['(The pale hospital lamp burns strictly downward, its flame pointing at the tiles beneath your shoes.)']}],
+                       'commands': [{'script': inv_lamp_rb}]}],
         })
 
-    # CHOIR NURSE'S ECHO (`story/37_SCRIPT_CH18.md` L141) walking rounds on the ceiling!
+    # CHOIR NURSE'S ECHO (`story/37_SCRIPT_CH18.md` L141) — ghostly opacity shimmer + verbatim speech!
+    nurse_echo_rb = (
+        'ev = $game_map.events[@event_id]\n'
+        'pbSEPlay("Anim/HealBell", 55, 78) rescue nil\n'
+        'pbMoveRoute(ev, [PBMoveRoute::OPACITY, 90, PBMoveRoute::WAIT, 8, PBMoveRoute::OPACITY, 185]) if ev\n'
+        'pbMessage(_INTL("Choir Nurse\'s Echo: \\"Cantor Ines, bed nine. Throat. She\'ll sing again. They always say that.\\""))'
+    )
     E.append({
         'type': 'event', 'name': "Choir Nurse's Echo", 'at': [17, 19],
         'pages': [{'graphic': {'sprite': 'AMA', 'dir': 'up'}, 'trigger': 'action', 'move': 'fixed',
-                   'commands': [
-                       '(A pale Choir nurse glides silently along the tiled ceiling-floor, holding an upside-down clipboard. Her eyes pass right through you.)',
-                       'Choir Nurse\'s Echo: "Cantor Ines, bed nine. Throat. She\'ll sing again. They always say that."',
-                   ]}],
+                   'commands': [{'script': nurse_echo_rb}]}],
     })
 
     # BED NINE (`story/37_SCRIPT_CH18.md` L146 + `WORLD.md` §6 `TM92` Trick Room, `S921`)!
     bed9_rb = (
         f'if $game_switches[{S_BED_NINE_848}]\n'
-        '  pbMessage(_INTL("(Bed Nine. A brass nameplate bolted upside-down to the iron footboard reads: CANTOR INES — WARD IX — AF 289. You stand quietly under bed nine for as long as you like.)"))\n'
+        '  pbSEPlay("Anim/HealBell", 50, 92) rescue nil\n'
+        '  pbMessage(_INTL("Brass Nameplate — CANTOR INES — WARD IX — AF 289."))\n'
         'else\n'
         '  pbSEPlay("Item get", 90, 100) rescue nil\n'
-        '  pbMessage(_INTL("(Bed Nine. Pinned to the inverted iron rail is a weathered Choir ward-chart from before AF 290:)"))\n'
-        '  pbMessage(_INTL("\\"CANTOR INES — BED IX — THROAT. Refuses silence. Keeps humming the eighteenth bar beneath the Glass. Keep her away from the Mirror.\\""))\n'
-        '  pbMessage(_INTL("(Tucked inside the folded ward-ledger lies a strange inverted Technical Machine!)"))\n'
+        '  $game_screen.start_flash(Color.new(190, 210, 255, 110), 12) if $game_screen\n'
+        '  pbMessage(_INTL("Choir Ward-Chart — CANTOR INES — BED IX — THROAT. Refuses silence. Keeps humming the eighteenth bar beneath the Glass. Keep her away from the Mirror."))\n'
         '  pbReceiveItem(:TM92)\n'
         f'  $game_switches[{S_BED_NINE_848}] = true\n'
         'end'
@@ -309,10 +321,12 @@ def build_848():
     # CH18 GLASSFALL SLIVER #3 (`story/37_SCRIPT_CH18.md` L142, `S920`): "on the ceiling, which is the floor"!
     sliv_848_rb = (
         f'if $game_switches[{S_SLIVER_848}]\n'
-        '  pbMessage(_INTL("The inverted brass chandelier rings with a single quiet note whenever footsteps cross the tiled ceiling-floor."))\n'
+        '  pbSEPlay("Anim/HealBell", 60, 128) rescue nil\n'
+        '  $game_screen.start_flash(Color.new(210, 225, 255, 85), 10) if $game_screen\n'
         'else\n'
         '  pbSEPlay("Item get", 90, 100) rescue nil\n'
-        '  pbMessage(_INTL("Cradled in the upturned brass crown of the floor-planted chandelier — on the ceiling, which is the floor — gleams Gloaming Glassfall Sliver (3/5)!"))\n'
+        '  $game_screen.start_flash(Color.new(220, 235, 255, 160), 16) if $game_screen\n'
+        '  pbMessage(_INTL("Gloaming Glassfall Sliver (3/5) — recovered from the inverted chandelier crown!"))\n'
         '  pbReceiveItem(:STARPIECE)\n'
         f'  $game_switches[{S_SLIVER_848}] = true\n'
         'end'
@@ -334,8 +348,8 @@ def build_848():
     E.append(_trainer_ev(
         'Inverted Reflection', (25, 15), 'trainer_REFLECTION', 'left',
         'REFLECTION', '???',
-        '(Your own mirrored silhouette steps out from beside the curtained cubicle, smiling upside-down without speaking...)',
-        '(The inverted reflection bows slowly, ripples back into the floor tiles, and goes still.)',
+        '...',
+        '...',
         field='INVERSE', sight=3,
     ))
 
@@ -575,12 +589,17 @@ def build_841():
     P6A._warp_strip(E, 'East Gate to Gloaming', [(71, y) for y in range(63, 68)], 440, 2, 39, 'right', se='Door enter')
 
     # AIRTIGHT 6-TILE SOLID WOVEN-THORN BARRIER (`x=32..37, y=44`, proves `GATE ok`!)
+    thorn_fx_rb = (
+        'pbSEPlay("Player bump", 80, 86) rescue nil\n'
+        '$game_screen.start_flash(Color.new(125, 185, 130, 105), 10) if $game_screen\n'
+        '$game_screen.start_shake(2, 4, 7) if $game_screen'
+    )
     for bx in range(32, 38):
         E.append({
             'type': 'event', 'name': f'Thornguard Woven-Thorn Barrier {bx}', 'at': [bx, 44],
             'pages': [
                 {'graphic': {'sprite': 'pf_silk_wall', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
-                 'commands': ['(A living wall of woven briar-thorns seals the Gloamwood road. Speak with Thornguard Captain Rowe just north of the barrier.)']},
+                 'commands': [{'script': thorn_fx_rb}]},
                 {'cond': {'switch': S_THORNGUARD_GLOAMING}, 'trigger': 'action', 'through': True, 'commands': []},
                 {'cond': {'switch': S_PUZZLE_SKIP}, 'trigger': 'action', 'through': True, 'commands': []},
             ],
@@ -588,19 +607,34 @@ def build_841():
 
     # CH18 KEY EVENT (`story/37_SCRIPT_CH18.md`, V139 == 2 -> 3 & S166 THORNGUARD_GLOAMING): CAPTAIN ROWE + CELESTINE!
     rowe_rb = (
+        '$game_screen.start_tone_change(Tone.new(-24, -22, 16, 18), 18) if $game_screen\n'
         'pbMessage(_INTL("Thornguard Captain Rowe: Halt. By royal order of His Highness Prince Caedmon, under the Forest Compact, the Gloamwood is closed to Festival traffic. Turn back."))\n'
-        'pbMessage(_INTL("(It\'s noon. It\'s dusk. The twilight from Gloaming has crept this far west.)"))\n'
         'pbMessage(_INTL("Captain Rowe: I said turn back. Don\'t make me prove it."))\n'
         'setBattleRule("field", :FAIRY_TALE)\n'
         'if TrainerBattle.start(:THORNGUARD, "Captain Rowe")\n'
-        '  pbMessage(_INTL("Captain Rowe: (whistling up a second squad) Fine. Then twelve of us."))\n'
-        '  pbMessage(_INTL("(From the dusk behind the checkpoint, someone walks straight through the woven thorn barrier as if it weren\'t there: a tall woman in a gown of moth-wing grey, crowned with dusk-flowers.)"))\n'
+        '  pbSEPlay("Exclaim", 85, 115) rescue nil\n'
+        '  pbMessage(_INTL("Captain Rowe: Fine. Then twelve of us."))\n'
+        '  cel = $game_map.events.values.find { |e| e.name == "Celestine at the Verge" }\n'
+        '  rowe = $game_map.events[@event_id]\n'
+        '  if cel\n'
+        '    $game_screen.start_flash(Color.new(190, 175, 230, 110), 14) if $game_screen\n'
+        '    pbSEPlay("Anim/HealBell", 65, 108) rescue nil\n'
+        '    pbMoveRoute(cel, [PBMoveRoute::THROUGH_ON, PBMoveRoute::UP, PBMoveRoute::UP, PBMoveRoute::UP, PBMoveRoute::UP, PBMoveRoute::UP, PBMoveRoute::UP, PBMoveRoute::UP, PBMoveRoute::TURN_LEFT], true)\n'
+        '  end\n'
+        '  pbMoveRoute(rowe, [PBMoveRoute::TURN_RIGHT]) if rowe\n'
         '  pbMessage(_INTL("\\\\pf[CELESTINE,neutral]Celestine: Captain. If you stop this child, the forest will remember your name, and it will say it wrong forever."))\n'
-        '  pbMessage(_INTL("(Every Thornguard at the checkpoint knows Celestine cannot lie. They also know what that means. Captain Rowe lowers his writ and steps aside. The woven thorn barrier unweaves itself.)"))\n'
+        '  pbSEPlay("Player bump", 70, 95) rescue nil\n'
+        '  pbMoveRoute(rowe, [PBMoveRoute::TURN_LEFT, PBMoveRoute::LEFT, PBMoveRoute::TURN_RIGHT], true) if rowe\n'
+        f'  $game_switches[{S_THORNGUARD_GLOAMING}] = true\n'
+        '  pbSEPlay("Anim/HealBell", 80, 92) rescue nil\n'
+        '  $game_screen.start_flash(Color.new(180, 220, 195, 140), 16) if $game_screen\n'
+        '  $game_map.need_refresh = true\n'
+        '  pbWait(0.35)\n'
+        '  pbMoveRoute(cel, [PBMoveRoute::TURN_UP]) if cel\n'
         '  pbMessage(_INTL("\\\\pf[CELESTINE,happy]Celestine: We\'ve met. You were very rude about my soup. You were right, it was terrible. Come along."))\n'
         '  pbMessage(_INTL("Celestine: Gloaming\'s waited forty years; it can wait for you to walk."))\n'
         '  pbMessage(_INTL("\\\\pf[CELESTINE,neutral]Celestine: One rule. In Gloaming, always ask what it costs *before* you say yes. Always. Even me."))\n'
-        f'  $game_switches[{S_THORNGUARD_GLOAMING}] = true\n'
+        '  pbMoveRoute(cel, [PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::OPACITY, 0], true) if cel\n'
         f'  $game_variables[{V_CH18_STEP}] = 3 if $game_variables[{V_CH18_STEP}].to_i < 3\n'
         '  $game_map.need_refresh = true\n'
         'end'

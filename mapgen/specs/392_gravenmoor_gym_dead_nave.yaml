@@ -47,7 +47,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(The oak pew stands immovable in the Dead Nave — the dead can't move wood. Ring a Nave Bell to push it among the living.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 85, 76) rescue nil
+
+        $game_screen.start_flash(Color.new(150, 165, 235, 95), 8) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     trigger: touch
     through: true
@@ -60,7 +65,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(The oak pew stands immovable in the Dead Nave — the dead can't move wood. Ring a Nave Bell to push it among the living.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 85, 76) rescue nil
+
+        $game_screen.start_flash(Color.new(150, 165, 235, 95), 8) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     trigger: touch
     through: true
@@ -73,7 +83,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(The oak pew stands immovable in the Dead Nave — the dead can't move wood. Ring a Nave Bell to push it among the living.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 85, 76) rescue nil
+
+        $game_screen.start_flash(Color.new(150, 165, 235, 95), 8) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     trigger: touch
     through: true
@@ -86,7 +101,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(The oak pew stands immovable in the Dead Nave — the dead can't move wood. Ring a Nave Bell to push it among the living.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 85, 76) rescue nil
+
+        $game_screen.start_flash(Color.new(150, 165, 235, 95), 8) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     trigger: touch
     through: true
@@ -99,7 +119,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(The oak pew stands immovable in the Dead Nave — the dead can't move wood. Ring a Nave Bell to push it among the living.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 85, 76) rescue nil
+
+        $game_screen.start_flash(Color.new(150, 165, 235, 95), 8) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     trigger: touch
     through: true
@@ -112,7 +137,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(The oak pew stands immovable in the Dead Nave — the dead can't move wood. Ring a Nave Bell to push it among the living.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 85, 76) rescue nil
+
+        $game_screen.start_flash(Color.new(150, 165, 235, 95), 8) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     trigger: touch
     through: true
@@ -125,7 +155,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A yawning open crypt cuts across the Dead Nave. Push an oak pew over this mark in the Living Nave to bridge it!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     graphic: {sprite: pf_g14_pew, dir: up}
     trigger: touch
@@ -140,7 +173,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A yawning open crypt cuts across the Dead Nave. Push an oak pew over this mark in the Living Nave to bridge it!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     graphic: {sprite: pf_g14_pew, dir: up}
     trigger: touch
@@ -155,7 +191,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A yawning open crypt cuts across the Dead Nave. Push an oak pew over this mark in the Living Nave to bridge it!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     graphic: {sprite: pf_g14_pew, dir: up}
     trigger: touch
@@ -170,7 +209,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A yawning open crypt cuts across the Dead Nave. Push an oak pew over this mark in the Living Nave to bridge it!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     graphic: {sprite: pf_g14_pew, dir: up}
     trigger: touch
@@ -185,7 +227,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A yawning open crypt cuts across the Dead Nave. Push an oak pew over this mark in the Living Nave to bridge it!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     graphic: {sprite: pf_g14_pew, dir: up}
     trigger: touch
@@ -200,7 +245,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A yawning open crypt cuts across the Dead Nave. Push an oak pew over this mark in the Living Nave to bridge it!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     graphic: {sprite: pf_g14_pew, dir: up}
     trigger: touch
@@ -215,7 +263,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A yawning open crypt cuts across the Dead Nave. Push an oak pew over this mark in the Living Nave to bridge it!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     graphic: {sprite: pf_g14_pew, dir: up}
     trigger: touch
@@ -230,7 +281,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A yawning open crypt cuts across the Dead Nave. Push an oak pew over this mark in the Living Nave to bridge it!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     graphic: {sprite: pf_g14_pew, dir: up}
     trigger: touch
@@ -245,7 +299,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A yawning open crypt cuts across the Dead Nave. Push an oak pew over this mark in the Living Nave to bridge it!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     graphic: {sprite: pf_g14_pew, dir: up}
     trigger: touch
@@ -260,7 +317,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A yawning open crypt cuts across the Dead Nave. Push an oak pew over this mark in the Living Nave to bridge it!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     graphic: {sprite: pf_g14_pew, dir: up}
     trigger: touch
@@ -275,7 +335,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A yawning open crypt cuts across the Dead Nave. Push an oak pew over this mark in the Living Nave to bridge it!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     graphic: {sprite: pf_g14_pew, dir: up}
     trigger: touch
@@ -290,7 +353,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A yawning open crypt cuts across the Dead Nave. Push an oak pew over this mark in the Living Nave to bridge it!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     graphic: {sprite: pf_g14_pew, dir: up}
     trigger: touch
@@ -305,7 +371,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A yawning open crypt cuts across the Dead Nave. Push an oak pew over this mark in the Living Nave to bridge it!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     graphic: {sprite: pf_g14_pew, dir: up}
     trigger: touch
@@ -320,7 +389,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A yawning open crypt cuts across the Dead Nave. Push an oak pew over this mark in the Living Nave to bridge it!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     graphic: {sprite: pf_g14_pew, dir: up}
     trigger: touch
@@ -335,7 +407,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A yawning open crypt cuts across the Dead Nave. Push an oak pew over this mark in the Living Nave to bridge it!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     graphic: {sprite: pf_g14_pew, dir: up}
     trigger: touch
@@ -350,7 +425,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A yawning open crypt cuts across the Dead Nave. Push an oak pew over this mark in the Living Nave to bridge it!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     graphic: {sprite: pf_g14_pew, dir: up}
     trigger: touch
@@ -365,7 +443,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A yawning open crypt cuts across the Dead Nave. Push an oak pew over this mark in the Living Nave to bridge it!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     graphic: {sprite: pf_g14_pew, dir: up}
     trigger: touch
@@ -380,7 +461,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A yawning open crypt cuts across the Dead Nave. Push an oak pew over this mark in the Living Nave to bridge it!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     graphic: {sprite: pf_g14_pew, dir: up}
     trigger: touch
@@ -395,7 +479,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A yawning open crypt cuts across the Dead Nave. Push an oak pew over this mark in the Living Nave to bridge it!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     graphic: {sprite: pf_g14_pew, dir: up}
     trigger: touch
@@ -410,7 +497,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A yawning open crypt cuts across the Dead Nave. Push an oak pew over this mark in the Living Nave to bridge it!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     graphic: {sprite: pf_g14_pew, dir: up}
     trigger: touch
@@ -425,7 +515,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A yawning open crypt cuts across the Dead Nave. Push an oak pew over this mark in the Living Nave to bridge it!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     graphic: {sprite: pf_g14_pew, dir: up}
     trigger: touch
@@ -440,7 +533,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A yawning open crypt cuts across the Dead Nave. Push an oak pew over this mark in the Living Nave to bridge it!)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {self: A}
     graphic: {sprite: pf_g14_pew, dir: up}
     trigger: touch
@@ -455,7 +551,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_3_17
   at: [3, 17]
@@ -464,7 +565,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_4_11
   at: [4, 11]
@@ -473,7 +579,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_4_17
   at: [4, 17]
@@ -482,7 +593,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_5_11
   at: [5, 11]
@@ -491,7 +607,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_5_17
   at: [5, 17]
@@ -500,7 +621,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_6_11
   at: [6, 11]
@@ -509,7 +635,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_6_17
   at: [6, 17]
@@ -518,7 +649,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_7_11
   at: [7, 11]
@@ -527,7 +663,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_7_17
   at: [7, 17]
@@ -536,7 +677,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_9_14
   at: [9, 14]
@@ -545,7 +691,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_10_14
   at: [10, 14]
@@ -554,7 +705,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_11_14
   at: [11, 14]
@@ -563,7 +719,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_12_14
   at: [12, 14]
@@ -572,7 +733,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_13_23
   at: [13, 23]
@@ -581,7 +747,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_14_23
   at: [14, 23]
@@ -590,7 +761,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_15_14
   at: [15, 14]
@@ -599,7 +775,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_15_23
   at: [15, 23]
@@ -608,7 +789,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_16_14
   at: [16, 14]
@@ -617,7 +803,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_17_14
   at: [17, 14]
@@ -626,7 +817,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_19_14
   at: [19, 14]
@@ -635,7 +831,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_21_11
   at: [21, 11]
@@ -644,7 +845,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_21_17
   at: [21, 17]
@@ -653,7 +859,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_22_11
   at: [22, 11]
@@ -662,7 +873,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_22_17
   at: [22, 17]
@@ -671,7 +887,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_23_11
   at: [23, 11]
@@ -680,7 +901,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_23_17
   at: [23, 17]
@@ -689,7 +915,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_24_11
   at: [24, 11]
@@ -698,7 +929,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_24_17
   at: [24, 17]
@@ -707,7 +943,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_25_11
   at: [25, 11]
@@ -716,7 +957,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: GhostWall_25_17
   at: [25, 17]
@@ -725,7 +971,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A shimmering wall of pale violet mist seals this passage in the Dead Nave.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: Nave Bell 1 (to Living Nave)
   at: [10, 9]
@@ -800,7 +1051,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A pale-blue spectral flame flickers silently without giving off heat.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 45, 140) rescue nil
+
+        $game_screen.start_flash(Color.new(155, 210, 255, 75), 8) if $game_screen'}
 - type: event
   name: Dead Candle 4_21
   at: [4, 21]
@@ -809,7 +1063,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A pale-blue spectral flame flickers silently without giving off heat.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 45, 140) rescue nil
+
+        $game_screen.start_flash(Color.new(155, 210, 255, 75), 8) if $game_screen'}
 - type: event
   name: Dead Candle 24_8
   at: [24, 8]
@@ -818,7 +1075,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A pale-blue spectral flame flickers silently without giving off heat.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 45, 140) rescue nil
+
+        $game_screen.start_flash(Color.new(155, 210, 255, 75), 8) if $game_screen'}
 - type: event
   name: Dead Candle 24_21
   at: [24, 21]
@@ -827,5 +1087,8 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A pale-blue spectral flame flickers silently without giving off heat.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 45, 140) rescue nil
+
+        $game_screen.start_flash(Color.new(155, 210, 255, 75), 8) if $game_screen'}
 raw: data/raw/392.npy

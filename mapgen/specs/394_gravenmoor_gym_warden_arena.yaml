@@ -94,7 +94,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(Tall altar tapers cast warm amber pools across the obsidian chancel.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 45, 132) rescue nil
+
+        $game_screen.start_flash(Color.new(255, 224, 150, 65), 8) if $game_screen'}
 - type: event
   name: Chancel Candle 19_14
   at: [19, 14]
@@ -103,5 +106,8 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(Tall altar tapers cast warm amber pools across the obsidian chancel.)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 45, 132) rescue nil
+
+        $game_screen.start_flash(Color.new(255, 224, 150, 65), 8) if $game_screen'}
 raw: data/raw/394.npy

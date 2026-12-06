@@ -41,8 +41,11 @@ events:
   - graphic: {tile: 23998}
     trigger: action
     move: fixed
-    commands: ['(Three bronze seals lock the High Chancel gate: hold Plate B with Pew 1, hold Plate C with Morwen''s Echo, bridge the chasm with Pew 2, and stand
-        on Plate A in the Dead Phase!)']
+    commands:
+    - {script: 'pbSEPlay("Player bump", 85, 80) rescue nil
+
+        $game_screen.start_shake(2, 4, 8) if $game_screen'}
+    - 'Bronze Gate Plaque: ''Three seals hold the High Chancel — oak on Plate B, echo on Plate C, bridge the Choir, and stand on Plate A in the Dead Phase.'''
   - cond: {switch: 371}
     graphic: {tile: 23999}
     trigger: touch
@@ -67,13 +70,13 @@ events:
         \ == 14 && p2.y == 11)\npc_ok = (defined?(pf_echo_follow) && pf_echo_follow(:echo_at?, \"Morwen's echo\", 23, 12))\nev_pb = pfp_ev(\"Plate B\"); $game_self_switches[[393,\
         \ ev_pb.id, \"A\"]] = pb_ok if ev_pb\nev_pc = pfp_ev(\"Plate C\"); $game_self_switches[[393, ev_pc.id, \"A\"]] = pc_ok if ev_pc\nev_br = pfp_ev(\"CryptBridge_14_11\"\
         ); $game_self_switches[[393, ev_br.id, \"A\"]] = br_ok if ev_br\nif p2\n  $game_self_switches[[393, p2.id, \"A\"]] = ($game_switches[374] && br_ok)\nend\n\
-        $game_map.need_refresh = true\n  pbMessage(_INTL(\"(DEAD PHASE — The Ghost Wall seals the eastern coffin alcove, and the northern chasm yawns open beneath\
-        \ the Choir!)\"))\nelse\n  pbSEPlay(\"Anim/HealBell\", 85, 112) rescue nil\n  $game_screen.start_tone_change(Tone.new(-14, -18, 10, 14), 16) if $game_screen\n\
-        p1 = pfp_ev(\"CryptPew1\"); p2 = pfp_ev(\"CryptPew2\")\npb_ok = (p1 && p1.x == 6 && p1.y == 12)\nbr_ok = (p2 && p2.x == 14 && p2.y == 11)\npc_ok = (defined?(pf_echo_follow)\
-        \ && pf_echo_follow(:echo_at?, \"Morwen's echo\", 23, 12))\nev_pb = pfp_ev(\"Plate B\"); $game_self_switches[[393, ev_pb.id, \"A\"]] = pb_ok if ev_pb\nev_pc\
-        \ = pfp_ev(\"Plate C\"); $game_self_switches[[393, ev_pc.id, \"A\"]] = pc_ok if ev_pc\nev_br = pfp_ev(\"CryptBridge_14_11\"); $game_self_switches[[393, ev_br.id,\
-        \ \"A\"]] = br_ok if ev_br\nif p2\n  $game_self_switches[[393, p2.id, \"A\"]] = ($game_switches[374] && br_ok)\nend\n$game_map.need_refresh = true\n  pbMessage(_INTL(\"\
-        (LIVING PHASE — The Ghost Wall fades to mist, the crypt floor knits whole, and the oak pews yield to your push.)\"))\nend"}
+        $game_map.need_refresh = true\n  $game_screen.start_flash(Color.new(165, 145, 255, 130), 14) if $game_screen\nelse\n  pbSEPlay(\"Anim/HealBell\", 85, 112)\
+        \ rescue nil\n  $game_screen.start_tone_change(Tone.new(-14, -18, 10, 14), 16) if $game_screen\np1 = pfp_ev(\"CryptPew1\"); p2 = pfp_ev(\"CryptPew2\")\npb_ok\
+        \ = (p1 && p1.x == 6 && p1.y == 12)\nbr_ok = (p2 && p2.x == 14 && p2.y == 11)\npc_ok = (defined?(pf_echo_follow) && pf_echo_follow(:echo_at?, \"Morwen's echo\"\
+        , 23, 12))\nev_pb = pfp_ev(\"Plate B\"); $game_self_switches[[393, ev_pb.id, \"A\"]] = pb_ok if ev_pb\nev_pc = pfp_ev(\"Plate C\"); $game_self_switches[[393,\
+        \ ev_pc.id, \"A\"]] = pc_ok if ev_pc\nev_br = pfp_ev(\"CryptBridge_14_11\"); $game_self_switches[[393, ev_br.id, \"A\"]] = br_ok if ev_br\nif p2\n  $game_self_switches[[393,\
+        \ p2.id, \"A\"]] = ($game_switches[374] && br_ok)\nend\n$game_map.need_refresh = true\n  $game_screen.start_flash(Color.new(255, 230, 185, 110), 14) if $game_screen\n\
+        end"}
   - cond: {switch: 374}
     graphic: {sprite: pf_g14_bell, dir: left}
     trigger: action
@@ -85,13 +88,13 @@ events:
         \ == 14 && p2.y == 11)\npc_ok = (defined?(pf_echo_follow) && pf_echo_follow(:echo_at?, \"Morwen's echo\", 23, 12))\nev_pb = pfp_ev(\"Plate B\"); $game_self_switches[[393,\
         \ ev_pb.id, \"A\"]] = pb_ok if ev_pb\nev_pc = pfp_ev(\"Plate C\"); $game_self_switches[[393, ev_pc.id, \"A\"]] = pc_ok if ev_pc\nev_br = pfp_ev(\"CryptBridge_14_11\"\
         ); $game_self_switches[[393, ev_br.id, \"A\"]] = br_ok if ev_br\nif p2\n  $game_self_switches[[393, p2.id, \"A\"]] = ($game_switches[374] && br_ok)\nend\n\
-        $game_map.need_refresh = true\n  pbMessage(_INTL(\"(DEAD PHASE — The Ghost Wall seals the eastern coffin alcove, and the northern chasm yawns open beneath\
-        \ the Choir!)\"))\nelse\n  pbSEPlay(\"Anim/HealBell\", 85, 112) rescue nil\n  $game_screen.start_tone_change(Tone.new(-14, -18, 10, 14), 16) if $game_screen\n\
-        p1 = pfp_ev(\"CryptPew1\"); p2 = pfp_ev(\"CryptPew2\")\npb_ok = (p1 && p1.x == 6 && p1.y == 12)\nbr_ok = (p2 && p2.x == 14 && p2.y == 11)\npc_ok = (defined?(pf_echo_follow)\
-        \ && pf_echo_follow(:echo_at?, \"Morwen's echo\", 23, 12))\nev_pb = pfp_ev(\"Plate B\"); $game_self_switches[[393, ev_pb.id, \"A\"]] = pb_ok if ev_pb\nev_pc\
-        \ = pfp_ev(\"Plate C\"); $game_self_switches[[393, ev_pc.id, \"A\"]] = pc_ok if ev_pc\nev_br = pfp_ev(\"CryptBridge_14_11\"); $game_self_switches[[393, ev_br.id,\
-        \ \"A\"]] = br_ok if ev_br\nif p2\n  $game_self_switches[[393, p2.id, \"A\"]] = ($game_switches[374] && br_ok)\nend\n$game_map.need_refresh = true\n  pbMessage(_INTL(\"\
-        (LIVING PHASE — The Ghost Wall fades to mist, the crypt floor knits whole, and the oak pews yield to your push.)\"))\nend"}
+        $game_map.need_refresh = true\n  $game_screen.start_flash(Color.new(165, 145, 255, 130), 14) if $game_screen\nelse\n  pbSEPlay(\"Anim/HealBell\", 85, 112)\
+        \ rescue nil\n  $game_screen.start_tone_change(Tone.new(-14, -18, 10, 14), 16) if $game_screen\np1 = pfp_ev(\"CryptPew1\"); p2 = pfp_ev(\"CryptPew2\")\npb_ok\
+        \ = (p1 && p1.x == 6 && p1.y == 12)\nbr_ok = (p2 && p2.x == 14 && p2.y == 11)\npc_ok = (defined?(pf_echo_follow) && pf_echo_follow(:echo_at?, \"Morwen's echo\"\
+        , 23, 12))\nev_pb = pfp_ev(\"Plate B\"); $game_self_switches[[393, ev_pb.id, \"A\"]] = pb_ok if ev_pb\nev_pc = pfp_ev(\"Plate C\"); $game_self_switches[[393,\
+        \ ev_pc.id, \"A\"]] = pc_ok if ev_pc\nev_br = pfp_ev(\"CryptBridge_14_11\"); $game_self_switches[[393, ev_br.id, \"A\"]] = br_ok if ev_br\nif p2\n  $game_self_switches[[393,\
+        \ p2.id, \"A\"]] = ($game_switches[374] && br_ok)\nend\n$game_map.need_refresh = true\n  $game_screen.start_flash(Color.new(255, 230, 185, 110), 14) if $game_screen\n\
+        end"}
 - type: event
   name: CryptPew1
   at: [8, 15]
@@ -101,12 +104,13 @@ events:
     move: fixed
     dir_fix: true
     commands:
-    - {script: "if $game_switches[374]\n  pbMessage(_INTL(\"(The oak pew won't budge in the Dead Phase. Ring the Sanctum Bell to return to the Living Phase.)\"))\n\
-        else\n  if pfp_push(true)\n    pfp_save(:g14_crypt_pews, [\"CryptPew1\", \"CryptPew2\"])\np1 = pfp_ev(\"CryptPew1\"); p2 = pfp_ev(\"CryptPew2\")\npb_ok =\
-        \ (p1 && p1.x == 6 && p1.y == 12)\nbr_ok = (p2 && p2.x == 14 && p2.y == 11)\npc_ok = (defined?(pf_echo_follow) && pf_echo_follow(:echo_at?, \"Morwen's echo\"\
-        , 23, 12))\nev_pb = pfp_ev(\"Plate B\"); $game_self_switches[[393, ev_pb.id, \"A\"]] = pb_ok if ev_pb\nev_pc = pfp_ev(\"Plate C\"); $game_self_switches[[393,\
-        \ ev_pc.id, \"A\"]] = pc_ok if ev_pc\nev_br = pfp_ev(\"CryptBridge_14_11\"); $game_self_switches[[393, ev_br.id, \"A\"]] = br_ok if ev_br\nif p2\n  $game_self_switches[[393,\
-        \ p2.id, \"A\"]] = ($game_switches[374] && br_ok)\nend\n$game_map.need_refresh = true\n  end\nend"}
+    - {script: "if $game_switches[374]\n  pbSEPlay(\"Player bump\", 85, 76) rescue nil\n  $game_screen.start_flash(Color.new(150, 165, 235, 95), 8) if $game_screen\n\
+        \  $game_screen.start_shake(2, 4, 6) if $game_screen\nelse\n  if pfp_push(true)\n    pfp_save(:g14_crypt_pews, [\"CryptPew1\", \"CryptPew2\"])\np1 = pfp_ev(\"\
+        CryptPew1\"); p2 = pfp_ev(\"CryptPew2\")\npb_ok = (p1 && p1.x == 6 && p1.y == 12)\nbr_ok = (p2 && p2.x == 14 && p2.y == 11)\npc_ok = (defined?(pf_echo_follow)\
+        \ && pf_echo_follow(:echo_at?, \"Morwen's echo\", 23, 12))\nev_pb = pfp_ev(\"Plate B\"); $game_self_switches[[393, ev_pb.id, \"A\"]] = pb_ok if ev_pb\nev_pc\
+        \ = pfp_ev(\"Plate C\"); $game_self_switches[[393, ev_pc.id, \"A\"]] = pc_ok if ev_pc\nev_br = pfp_ev(\"CryptBridge_14_11\"); $game_self_switches[[393, ev_br.id,\
+        \ \"A\"]] = br_ok if ev_br\nif p2\n  $game_self_switches[[393, p2.id, \"A\"]] = ($game_switches[374] && br_ok)\nend\n$game_map.need_refresh = true\n  end\n\
+        end"}
 - type: event
   name: CryptPew2
   at: [12, 13]
@@ -116,12 +120,13 @@ events:
     move: fixed
     dir_fix: true
     commands:
-    - {script: "if $game_switches[374]\n  pbMessage(_INTL(\"(The oak pew won't budge in the Dead Phase. Ring the Sanctum Bell to return to the Living Phase.)\"))\n\
-        else\n  if pfp_push(true)\n    pfp_save(:g14_crypt_pews, [\"CryptPew1\", \"CryptPew2\"])\np1 = pfp_ev(\"CryptPew1\"); p2 = pfp_ev(\"CryptPew2\")\npb_ok =\
-        \ (p1 && p1.x == 6 && p1.y == 12)\nbr_ok = (p2 && p2.x == 14 && p2.y == 11)\npc_ok = (defined?(pf_echo_follow) && pf_echo_follow(:echo_at?, \"Morwen's echo\"\
-        , 23, 12))\nev_pb = pfp_ev(\"Plate B\"); $game_self_switches[[393, ev_pb.id, \"A\"]] = pb_ok if ev_pb\nev_pc = pfp_ev(\"Plate C\"); $game_self_switches[[393,\
-        \ ev_pc.id, \"A\"]] = pc_ok if ev_pc\nev_br = pfp_ev(\"CryptBridge_14_11\"); $game_self_switches[[393, ev_br.id, \"A\"]] = br_ok if ev_br\nif p2\n  $game_self_switches[[393,\
-        \ p2.id, \"A\"]] = ($game_switches[374] && br_ok)\nend\n$game_map.need_refresh = true\n  end\nend"}
+    - {script: "if $game_switches[374]\n  pbSEPlay(\"Player bump\", 85, 76) rescue nil\n  $game_screen.start_flash(Color.new(150, 165, 235, 95), 8) if $game_screen\n\
+        \  $game_screen.start_shake(2, 4, 6) if $game_screen\nelse\n  if pfp_push(true)\n    pfp_save(:g14_crypt_pews, [\"CryptPew1\", \"CryptPew2\"])\np1 = pfp_ev(\"\
+        CryptPew1\"); p2 = pfp_ev(\"CryptPew2\")\npb_ok = (p1 && p1.x == 6 && p1.y == 12)\nbr_ok = (p2 && p2.x == 14 && p2.y == 11)\npc_ok = (defined?(pf_echo_follow)\
+        \ && pf_echo_follow(:echo_at?, \"Morwen's echo\", 23, 12))\nev_pb = pfp_ev(\"Plate B\"); $game_self_switches[[393, ev_pb.id, \"A\"]] = pb_ok if ev_pb\nev_pc\
+        \ = pfp_ev(\"Plate C\"); $game_self_switches[[393, ev_pc.id, \"A\"]] = pc_ok if ev_pc\nev_br = pfp_ev(\"CryptBridge_14_11\"); $game_self_switches[[393, ev_br.id,\
+        \ \"A\"]] = br_ok if ev_br\nif p2\n  $game_self_switches[[393, p2.id, \"A\"]] = ($game_switches[374] && br_ok)\nend\n$game_map.need_refresh = true\n  end\n\
+        end"}
   - cond: {self: A}
     trigger: touch
     through: true
@@ -135,15 +140,15 @@ events:
     move: fixed
     dir_fix: true
     commands:
-    - {script: "if $game_switches[374]\n  pbMessage(_INTL(\"(The East Ghost Wall is solid in the Dead Phase. Ring the central Sanctum Bell into the Living Phase before\
-        \ recording Morwen's path!)\"))\nelsif defined?(pf_echo_follow) && pf_echo_follow(:recording?)\n  n = pf_echo_follow(:replay, \"Morwen's echo\", self_switch:\
-        \ \"A\")\np1 = pfp_ev(\"CryptPew1\"); p2 = pfp_ev(\"CryptPew2\")\npb_ok = (p1 && p1.x == 6 && p1.y == 12)\nbr_ok = (p2 && p2.x == 14 && p2.y == 11)\npc_ok\
-        \ = (defined?(pf_echo_follow) && pf_echo_follow(:echo_at?, \"Morwen's echo\", 23, 12))\nev_pb = pfp_ev(\"Plate B\"); $game_self_switches[[393, ev_pb.id, \"\
-        A\"]] = pb_ok if ev_pb\nev_pc = pfp_ev(\"Plate C\"); $game_self_switches[[393, ev_pc.id, \"A\"]] = pc_ok if ev_pc\nev_br = pfp_ev(\"CryptBridge_14_11\");\
-        \ $game_self_switches[[393, ev_br.id, \"A\"]] = br_ok if ev_br\nif p2\n  $game_self_switches[[393, p2.id, \"A\"]] = ($game_switches[374] && br_ok)\nend\n\
-        $game_map.need_refresh = true\n  if pf_echo_follow(:echo_at?, \"Morwen's echo\", 23, 12)\n    pbSEPlay(\"Anim/HealBell\", 85, 118) rescue nil\n    pfm_g14_echo_stays\n\
-        \  else\n    pbMessage(_INTL(\"(Morwen's echo walked \" + n.to_s + \" steps and stopped short of Plate C. Ring the Hand-Bell again to clear her and record\
-        \ a direct path onto Plate C in 12 steps or fewer.)\"))\n  end\nelsif defined?(pf_echo_follow) && pf_echo_follow(:length) > 0\n  if pbConfirmMessage(_INTL(\"\
+    - {script: "if $game_switches[374]\n  pbSEPlay(\"Anim/HealBell\", 65, 72) rescue nil\n  $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen\n\
+        \  $game_screen.start_shake(2, 4, 6) if $game_screen\nelsif defined?(pf_echo_follow) && pf_echo_follow(:recording?)\n  n = pf_echo_follow(:replay, \"Morwen's\
+        \ echo\", self_switch: \"A\")\np1 = pfp_ev(\"CryptPew1\"); p2 = pfp_ev(\"CryptPew2\")\npb_ok = (p1 && p1.x == 6 && p1.y == 12)\nbr_ok = (p2 && p2.x == 14\
+        \ && p2.y == 11)\npc_ok = (defined?(pf_echo_follow) && pf_echo_follow(:echo_at?, \"Morwen's echo\", 23, 12))\nev_pb = pfp_ev(\"Plate B\"); $game_self_switches[[393,\
+        \ ev_pb.id, \"A\"]] = pb_ok if ev_pb\nev_pc = pfp_ev(\"Plate C\"); $game_self_switches[[393, ev_pc.id, \"A\"]] = pc_ok if ev_pc\nev_br = pfp_ev(\"CryptBridge_14_11\"\
+        ); $game_self_switches[[393, ev_br.id, \"A\"]] = br_ok if ev_br\nif p2\n  $game_self_switches[[393, p2.id, \"A\"]] = ($game_switches[374] && br_ok)\nend\n\
+        $game_map.need_refresh = true\n  if pf_echo_follow(:echo_at?, \"Morwen's echo\", 23, 12)\n    pbSEPlay(\"Anim/HealBell\", 85, 118) rescue nil\n    $game_screen.start_flash(Color.new(210,\
+        \ 225, 255, 145), 14) if $game_screen\n  else\n    pbSEPlay(\"Player bump\", 75, 88) rescue nil\n    pbMessage(_INTL(\"Hand-Bell Chime: Echo stopped after\
+        \ \" + n.to_s + \" steps — reach Plate C in 12 steps or fewer.\"))\n  end\nelsif defined?(pf_echo_follow) && pf_echo_follow(:length) > 0\n  if pbConfirmMessage(_INTL(\"\
         Clear Morwen's current echo and record a new path (up to 12 steps)?\"))\n    pf_echo_follow(:clear, \"Morwen's echo\", self_switch: \"A\")\n    pf_echo_follow(:record,\
         \ max: 12, var: 370)\n    pbSEPlay(\"Anim/HealBell\", 80, 125) rescue nil\n    pbMessage(_INTL(\"(A silver chime rings! Walk east into the coffin alcove and\
         \ step onto Plate C in 12 steps or fewer — Morwen's echo will follow your footsteps!)\"))\n    $game_map.need_refresh = true\n  end\nelse\n  if defined?(pf_echo_follow)\n\
@@ -177,8 +182,9 @@ events:
         , 23, 12))\nev_pb = pfp_ev(\"Plate B\"); $game_self_switches[[393, ev_pb.id, \"A\"]] = pb_ok if ev_pb\nev_pc = pfp_ev(\"Plate C\"); $game_self_switches[[393,\
         \ ev_pc.id, \"A\"]] = pc_ok if ev_pc\nev_br = pfp_ev(\"CryptBridge_14_11\"); $game_self_switches[[393, ev_br.id, \"A\"]] = br_ok if ev_br\nif p2\n  $game_self_switches[[393,\
         \ p2.id, \"A\"]] = ($game_switches[374] && br_ok)\nend\n$game_map.need_refresh = true\n    if pf_echo_follow(:echo_at?, \"Morwen's echo\", 23, 12)\n     \
-        \ pbSEPlay(\"Anim/HealBell\", 85, 118) rescue nil\n      pfm_g14_echo_stays\n    else\n      pbMessage(_INTL(\"(You took more than 12 steps, so the echo stopped\
-        \ short of Plate C. Ring the Hand-Bell outside to try a direct path!)\"))\n    end\n  end\nend"}
+        \ pbSEPlay(\"Anim/HealBell\", 85, 118) rescue nil\n      $game_screen.start_flash(Color.new(210, 225, 255, 145), 14) if $game_screen\n    else\n      pbSEPlay(\"\
+        Player bump\", 75, 88) rescue nil\n      pbMessage(_INTL(\"Hand-Bell Chime: Exceeded 12 steps. Ring the Hand-Bell outside to try a shorter path.\"))\n   \
+        \ end\n  end\nend"}
   - cond: {self: A}
     graphic: {sprite: pf_g14_plate, dir: right}
     trigger: touch
@@ -215,11 +221,10 @@ events:
         ); $game_self_switches[[393, ev_br.id, \"A\"]] = br_ok if ev_br\nif p2\n  $game_self_switches[[393, p2.id, \"A\"]] = ($game_switches[374] && br_ok)\nend\n\
         $game_map.need_refresh = true\n  p1 = pfp_ev(\"CryptPew1\")\n  pb_ok = (p1 && p1.x == 6 && p1.y == 12)\n  pc_ok = (defined?(pf_echo_follow) && pf_echo_follow(:echo_at?,\
         \ \"Morwen's echo\", 23, 12))\n  if $game_switches[374] && pb_ok && pc_ok\n    $game_switches[371] = true\n    pbSEPlay(\"Anim/HealBell\", 95, 115) rescue\
-        \ nil\n    $game_screen.start_flash(Color.new(210, 225, 255, 180), 18) if $game_screen\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"(Three bronze\
-        \ chords ring in harmony across the Requiem Crypt! The High Chancel Gate swings wide — rest at the candles ahead before facing Warden Ysolde!)\"))\n  else\n\
-        \    miss = []\n    miss << \"Plate B (push West Pew onto (6,12))\" if !pb_ok\n    miss << \"Plate C (guide Morwen's echo onto East Plate)\" if !pc_ok\n \
-        \   miss << \"Dead Phase (ring the central Sanctum Bell)\" if !$game_switches[374]\n    pbMessage(_INTL(\"(Plate A hums, waiting for: \" + miss.join(\", \"\
-        ) + \".)\"))\n  end\nend"}
+        \ nil\n    $game_screen.start_flash(Color.new(210, 225, 255, 180), 18) if $game_screen\n    $game_map.need_refresh = true\n    $game_screen.start_shake(3,\
+        \ 5, 12) if $game_screen\n  else\n    miss = []\n    miss << \"Plate B (push West Pew onto (6,12))\" if !pb_ok\n    miss << \"Plate C (guide Morwen's echo\
+        \ onto East Plate)\" if !pc_ok\n    miss << \"Dead Phase (ring the central Sanctum Bell)\" if !$game_switches[374]\n    pbSEPlay(\"Player bump\", 75, 84)\
+        \ rescue nil\n    pbMessage(_INTL(\"Plate A Seal — Remaining: \" + miss.join(\", \") + \".\"))\n  end\nend"}
   - cond: {switch: 371}
     graphic: {sprite: pf_g14_plate, dir: left}
     trigger: touch
@@ -240,7 +245,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(The spectral Ghost Wall seals the eastern coffin alcove in the Dead Phase — only Morwen's echo remains inside!)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: CryptGhostWall_19_11
   at: [19, 11]
@@ -255,7 +265,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(The spectral Ghost Wall seals the eastern coffin alcove in the Dead Phase — only Morwen's echo remains inside!)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: CryptGhostWall_19_12
   at: [19, 12]
@@ -270,7 +285,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(The spectral Ghost Wall seals the eastern coffin alcove in the Dead Phase — only Morwen's echo remains inside!)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: CryptGhostWall_19_13
   at: [19, 13]
@@ -285,7 +305,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(The spectral Ghost Wall seals the eastern coffin alcove in the Dead Phase — only Morwen's echo remains inside!)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: CryptGhostWall_19_14
   at: [19, 14]
@@ -300,7 +325,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(The spectral Ghost Wall seals the eastern coffin alcove in the Dead Phase — only Morwen's echo remains inside!)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: CryptGhostWall_19_15
   at: [19, 15]
@@ -315,7 +345,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(The spectral Ghost Wall seals the eastern coffin alcove in the Dead Phase — only Morwen's echo remains inside!)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: CryptGhostWall_19_16
   at: [19, 16]
@@ -330,7 +365,12 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(The spectral Ghost Wall seals the eastern coffin alcove in the Dead Phase — only Morwen's echo remains inside!)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 60, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(175, 130, 255, 125), 10) if $game_screen
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: CryptChasm_11_11
   at: [11, 11]
@@ -343,7 +383,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A dark crypt pit yawns beneath the Choir in the Dead Phase.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: CryptChasm_12_11
   at: [12, 11]
@@ -356,7 +399,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A dark crypt pit yawns beneath the Choir in the Dead Phase.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: CryptChasm_13_11
   at: [13, 11]
@@ -369,7 +415,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A dark crypt pit yawns beneath the Choir in the Dead Phase.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: CryptBridge_14_11
   at: [14, 11]
@@ -384,7 +433,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(An open crypt chasm blocks the Choir! Return to the Living Phase and push the center pew onto this crack to bridge it.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
   - cond: {switch: 374, self: A}
     graphic: {sprite: pf_g14_pew, dir: up}
     trigger: touch
@@ -403,7 +455,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A dark crypt pit yawns beneath the Choir in the Dead Phase.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: CryptChasm_16_11
   at: [16, 11]
@@ -416,7 +471,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A dark crypt pit yawns beneath the Choir in the Dead Phase.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: CryptChasm_17_11
   at: [17, 11]
@@ -429,7 +487,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A dark crypt pit yawns beneath the Choir in the Dead Phase.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: CryptChasm_18_11
   at: [18, 11]
@@ -442,7 +503,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A dark crypt pit yawns beneath the Choir in the Dead Phase.)]
+    commands:
+    - {script: 'pbSEPlay("Player bump", 75, 68) rescue nil
+
+        $game_screen.start_shake(2, 4, 6) if $game_screen'}
 - type: event
   name: Alcove Candle 21_13
   at: [21, 13]
@@ -451,7 +515,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A pale spectral taper stands inside the coffin alcove. Weave past it within 12 steps!)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 45, 140) rescue nil
+
+        $game_screen.start_flash(Color.new(155, 210, 255, 75), 8) if $game_screen'}
 - type: event
   name: Alcove Candle 22_15
   at: [22, 15]
@@ -460,7 +527,10 @@ events:
     trigger: action
     move: fixed
     dir_fix: true
-    commands: [(A pale spectral taper stands inside the coffin alcove. Weave past it within 12 steps!)]
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 45, 140) rescue nil
+
+        $game_screen.start_flash(Color.new(155, 210, 255, 75), 8) if $game_screen'}
 - type: event
   name: Crypt Acolyte (Reset/Hint)
   at: [18, 21]
