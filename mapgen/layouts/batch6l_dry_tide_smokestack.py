@@ -201,6 +201,7 @@ def build_810():
 
     # --- 3. Sculpt Continuous Caravan Highway, Rippled Shell Pavements & Value-Separated Ossaria Tiers! ---
     road = np.zeros((H, W), dtype=bool)
+    road[0:14, 34:39] = True       # North Track to Hindmoor's Edge (`(34..38, 0)` Ch14 transit seam!)
     road[12:19, 34:96] = True      # Upper Caravan Waystation -> East Duneholt Gate (`(40, 15)` & `(95, 15)` spotless!)
     road[9:15, 76:86] = True       # NE Night-Tide Listening Cove Spur (`(82, 9)` secret!)
     road[17:27, 35:42] = True      # Waystation Descent Stair Corridor
@@ -270,6 +271,8 @@ def build_810():
         ('wr_ban_bone', 4, 27), ('wr_ban_bone', 4, 33),
         ('wr_ban_bone', 34, 13), ('wr_ban_bone', 48, 13),
         ('wr_bonecart', 13, 25),
+        ('pf_roadstone', 32, 2),        # North Hindmoor Track West Cairn
+        ('pf_roadstone', 40, 2),        # North Hindmoor Track East Cairn
         ('pf_roadstone', 17, 13),       # NW Signal Cairn Overlook
         ('pf_roadstone', 58, 12),       # Mid-Canyon Milestone Cairn
         ('pf_shrine', 82, 7),           # NE Night-Tide Listening Cove Shell-Hollow (`S908`, base 82,9!)
@@ -321,6 +324,7 @@ def build_810():
     _restore_brazier_flames(Lr, brazier_coords)
 
     avoid = [
+        (36, 0), (36, 1), (36, 2), (34, 0), (38, 0),
         (40, 15), (95, 15), (93, 15), (0, 30), (3, 30),
         (38, 21), (38, 26), (68, 21), (68, 26), (18, 18), (18, 23),
         (71, 43), (71, 44), (82, 9), (82, 10), (26, 38), (37, 17),

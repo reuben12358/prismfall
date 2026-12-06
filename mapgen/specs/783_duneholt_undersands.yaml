@@ -58,31 +58,81 @@ events:
   at: [28, 49]
   to: {map: 204, x: 11, y: 20, dir: down}
   se: Door exit
-- type: warp
-  name: East Collapse Tunnel to Stonesleep 1
+- type: event
+  name: East Collapse Tunnel to Stonesleep 24
   at: [52, 24]
-  to: {map: 788, x: 4, y: 25, dir: right}
-  se: Door enter
-- type: warp
-  name: East Collapse Tunnel to Stonesleep 2
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - Collapsed volcanic slabs seal the eastern fissure tight. The tunnel will not budge until the deeper chamber shifts.
+    - {script: 'pbMoveRoute($game_player, [PBMoveRoute::LEFT], true)'}
+  - cond: {switch: 140}
+    trigger: touch
+    through: true
+    commands:
+    - {se: Door enter}
+    - transfer: {map: 788, x: 4, y: 25, dir: right}
+- type: event
+  name: East Collapse Tunnel to Stonesleep 25
   at: [52, 25]
-  to: {map: 788, x: 4, y: 25, dir: right}
-  se: Door enter
-- type: warp
-  name: East Collapse Tunnel to Stonesleep 3
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - Collapsed volcanic slabs seal the eastern fissure tight. The tunnel will not budge until the deeper chamber shifts.
+    - {script: 'pbMoveRoute($game_player, [PBMoveRoute::LEFT], true)'}
+  - cond: {switch: 140}
+    trigger: touch
+    through: true
+    commands:
+    - {se: Door enter}
+    - transfer: {map: 788, x: 4, y: 25, dir: right}
+- type: event
+  name: East Collapse Tunnel to Stonesleep 26
   at: [52, 26]
-  to: {map: 788, x: 4, y: 25, dir: right}
-  se: Door enter
-- type: warp
-  name: East Collapse Tunnel to Stonesleep 4
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - Collapsed volcanic slabs seal the eastern fissure tight. The tunnel will not budge until the deeper chamber shifts.
+    - {script: 'pbMoveRoute($game_player, [PBMoveRoute::LEFT], true)'}
+  - cond: {switch: 140}
+    trigger: touch
+    through: true
+    commands:
+    - {se: Door enter}
+    - transfer: {map: 788, x: 4, y: 25, dir: right}
+- type: event
+  name: East Collapse Tunnel to Stonesleep 27
   at: [52, 27]
-  to: {map: 788, x: 4, y: 25, dir: right}
-  se: Door enter
-- type: warp
-  name: East Collapse Tunnel to Stonesleep 5
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - Collapsed volcanic slabs seal the eastern fissure tight. The tunnel will not budge until the deeper chamber shifts.
+    - {script: 'pbMoveRoute($game_player, [PBMoveRoute::LEFT], true)'}
+  - cond: {switch: 140}
+    trigger: touch
+    through: true
+    commands:
+    - {se: Door enter}
+    - transfer: {map: 788, x: 4, y: 25, dir: right}
+- type: event
+  name: East Collapse Tunnel to Stonesleep 28
   at: [52, 28]
-  to: {map: 788, x: 4, y: 25, dir: right}
-  se: Door enter
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - Collapsed volcanic slabs seal the eastern fissure tight. The tunnel will not budge until the deeper chamber shifts.
+    - {script: 'pbMoveRoute($game_player, [PBMoveRoute::LEFT], true)'}
+  - cond: {switch: 140}
+    trigger: touch
+    through: true
+    commands:
+    - {se: Door enter}
+    - transfer: {map: 788, x: 4, y: 25, dir: right}
 - type: event
   name: West Telluric Unown Obelisk A
   at: [11, 31]

@@ -117,17 +117,19 @@ events:
     trigger: action
     commands:
     - {script: "if $game_switches[900]\n  pbMessage(_INTL(\"VAULT FUSE BOX — Tripped! The North Darkglass Gallery Vault Door is unlocked.\"))\nelse\n  pbSEPlay(\"\
-        Switch\", 90, 90) rescue pbSEPlay(\"Item get\", 90, 100)\n  $game_screen.start_flash(Color.new(255, 130, 180, 140), 12)\n  $game_switches[900] = true\n  pbMessage(_INTL(\"\
-        You pull the East Vault Fuse Box! Heavy hydraulic locks hiss open along the North Stair — Professor Larch and Director Marchetti are just ahead!\"))\n  $game_map.need_refresh\
-        \ = true\nend"}
+        Switch\", 90, 90) rescue pbSEPlay(\"Item get\", 90, 100)\n  $game_screen.start_flash(Color.new(255, 130, 180, 140), 12)\n  $game_switches[900] = true\n  if\
+        \ $game_variables[135].to_i == 9\n    pbMessage(_INTL(\"You pull the East Vault Fuse Box! Heavy hydraulic locks hiss open along the North Stair — Professor\
+        \ Larch and Director Marchetti are just ahead!\"))\n  else\n    pbMessage(_INTL(\"You pull the East Vault Fuse Box! Heavy hydraulic locks hiss open along\
+        \ the North Stair.\"))\n  end\n  $game_map.need_refresh = true\nend"}
   - cond: {switch: 900}
     graphic: {tile: 26039}
     trigger: action
     commands:
     - {script: "if $game_switches[900]\n  pbMessage(_INTL(\"VAULT FUSE BOX — Tripped! The North Darkglass Gallery Vault Door is unlocked.\"))\nelse\n  pbSEPlay(\"\
-        Switch\", 90, 90) rescue pbSEPlay(\"Item get\", 90, 100)\n  $game_screen.start_flash(Color.new(255, 130, 180, 140), 12)\n  $game_switches[900] = true\n  pbMessage(_INTL(\"\
-        You pull the East Vault Fuse Box! Heavy hydraulic locks hiss open along the North Stair — Professor Larch and Director Marchetti are just ahead!\"))\n  $game_map.need_refresh\
-        \ = true\nend"}
+        Switch\", 90, 90) rescue pbSEPlay(\"Item get\", 90, 100)\n  $game_screen.start_flash(Color.new(255, 130, 180, 140), 12)\n  $game_switches[900] = true\n  if\
+        \ $game_variables[135].to_i == 9\n    pbMessage(_INTL(\"You pull the East Vault Fuse Box! Heavy hydraulic locks hiss open along the North Stair — Professor\
+        \ Larch and Director Marchetti are just ahead!\"))\n  else\n    pbMessage(_INTL(\"You pull the East Vault Fuse Box! Heavy hydraulic locks hiss open along\
+        \ the North Stair.\"))\n  end\n  $game_map.need_refresh = true\nend"}
 - type: event
   name: Darkglass Vault Door B 25
   at: [25, 20]

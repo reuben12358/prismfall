@@ -697,7 +697,30 @@ def build_780():
     P6A._warp_strip(E, 'West Gate to Vigil', [(0, y) for y in range(26, 31)], 770, 73, 34, 'left', se='Door enter')
     P6A._warp_strip(E, 'East Ridge to The Vertebrae', [(95, y) for y in range(26, 31)], 773, 4, 58, 'right', se='Door enter')
     P6A._warp_strip(E, 'Darkglass Mine Headframe Portal', [(47, 14), (48, 14), (49, 14)], 784, 22, 44, 'up', se='Door enter')
-    P6A._warp_strip(E, 'South-East Trail to Stonesleep', [(x, 57) for x in range(76, 81)], 788, 30, 4, 'down', se='Door enter')
+    # Gate 780 -> 788 Stonesleep descent on S140 (CH14_GROUDON_DONE collapse) to prevent pre-collapse sequence breaks!
+    for _sx in range(76, 81):
+        E.append({
+            'type': 'event',
+            'name': f'South-East Trail to Stonesleep {_sx}',
+            'at': [_sx, 57],
+            'pages': [
+                {
+                    'trigger': 'touch', 'through': True,
+                    'commands': [
+                        'Loose red shale and deep sandstone fissures choke the rim trail down to Stonesleep. There is no safe footing until the rock gives way.',
+                        {'script': 'pbMoveRoute($game_player, [PBMoveRoute::UP], true)'},
+                    ],
+                },
+                {
+                    'cond': {'switch': 140},
+                    'trigger': 'touch', 'through': True,
+                    'commands': [
+                        {'se': 'Door enter'},
+                        {'transfer': {'map': 788, 'x': 30, 'y': 4, 'dir': 'down'}},
+                    ],
+                },
+            ],
+        })
 
     # CANON HIDDEN Z-CRYSTAL (`TRIAL_EVENTS.yaml` & `Z_MOVES.md`): BUGINIUMZ (`badges >= 13`, dead tree resin!)
     E.append(P6D._z_crystal_event(
@@ -901,6 +924,7 @@ def build_781():
     road[30:48, 48:54] = True            # East Descent Spur
     road[32:48, 9:15] = True             # West Descent Spur
     road[45:50, 9:54] = True             # Southern Mirror-Moor Highway!
+    road[48:64, 38:43] = True            # South Track to 810 The Dry Tide (`(38..42, 63)` Ch14 transit seam!)
     road[30:47, 32:41] = True            # Central Mirror-Pool Causeway & North Stair Link (`x=34..37`)!
     road[17:24, 13:52] = True            # North Standing-Stone Moor Promenade!
     road[7:19, 13:19] = True             # NW Walk-Backwards Cottage Approach!
@@ -930,12 +954,12 @@ def build_781():
         P6A._paint_bridge_h(m, 16, 26, 53, 55, style='fw'),     # Hindmoor Staithe Timber Jetty (*Dovetail* berth!)
     ]
 
-    # Wild Hindmoor Dark/Ghost Grass (`[781]` Land, `K.SH_TALL`)
+    # Wild Hindmoor Dark/Ghost Grass (`[781]` Land, `K.SH_TALL`) — parted cleanly around South Track `x=38..42`!
     grass_rects = [
         (57, 22, 64, 25), (55, 32, 64, 35),
         (26, 6, 40, 14), (60, 6, 66, 18),
         (16, 36, 20, 44), (42, 36, 46, 44),
-        (32, 52, 44, 59), (50, 52, 64, 58),
+        (31, 52, 36, 59), (44, 52, 64, 58),
     ]
     _paint_grass_patches(m, grass_rects, tile=K.SH_TALL)
     grass_mask = np.zeros((H, W), dtype=bool)
@@ -953,6 +977,8 @@ def build_781():
     for nm, px, py in (
         # Antumbra Border Stones framing the Meridian Airship Flyover Cutscene (`x=51..53`)!
         ('pf_roadstone', 52, 24), ('pf_roadstone', 52, 32),
+        # South Track to 810 The Dry Tide framing roadstones (`(38..42, 63)`!)
+        ('pf_roadstone', 36, 60), ('pf_roadstone', 44, 60),
         # Humming Standing Stone Ring (`PSYCHIUMZ` Z-Crystal at `(42, 19)`!)
         ('pf_shrine', 42, 17),          # Central Humming Standing Stone (base 42,19!)
         ('nt_stonering', 39, 18), ('nt_stonering', 45, 18),
@@ -978,6 +1004,7 @@ def build_781():
     _restore_brazier_flames(Lr, brazier_coords)
 
     avoid = [
+        (40, 61), (40, 62), (40, 63), (38, 63), (42, 63),
         (69, 28), (66, 28), (0, 30), (4, 30), (50, 36), (50, 41), (11, 37), (11, 42),
         (35, 23), (35, 29), (15, 13), (15, 19), (53, 28), (52, 28), (42, 20), (19, 54), (11, 10),
     ]
@@ -1355,7 +1382,30 @@ def build_783():
     E = []
     P6A._warp_strip(E, 'North Dry-Well Rope Ascent to Duneholt', [(19, 3), (20, 3), (21, 3)], 204, 11, 20, 'down', se='Door exit')
     P6A._warp_strip(E, 'Dry-Well Rope Ascent to Duneholt', [(26, 49), (27, 49), (28, 49)], 204, 11, 20, 'down', se='Door exit')
-    P6A._warp_strip(E, 'East Collapse Tunnel to Stonesleep', [(52, y) for y in range(24, 29)], 788, 4, 25, 'right', se='Door enter')
+    # Gate 783 -> 788 Stonesleep Collapse Tunnel on S140 (CH14_GROUDON_DONE) so Stonesleep opens ONLY with the collapse!
+    for _sy in range(24, 29):
+        E.append({
+            'type': 'event',
+            'name': f'East Collapse Tunnel to Stonesleep {_sy}',
+            'at': [52, _sy],
+            'pages': [
+                {
+                    'trigger': 'touch', 'through': True,
+                    'commands': [
+                        'Collapsed volcanic slabs seal the eastern fissure tight. The tunnel will not budge until the deeper chamber shifts.',
+                        {'script': 'pbMoveRoute($game_player, [PBMoveRoute::LEFT], true)'},
+                    ],
+                },
+                {
+                    'cond': {'switch': 140},
+                    'trigger': 'touch', 'through': True,
+                    'commands': [
+                        {'se': 'Door enter'},
+                        {'transfer': {'map': 788, 'x': 4, 'y': 25, 'dir': 'right'}},
+                    ],
+                },
+            ],
+        })
 
     ob_off = int(RC.resolve(np.array([[[P1('cr_grey_c')]]], dtype=np.int32), TID_FORGE)[0, 0, 0])
     ob_on = int(RC.resolve(np.array([[[P1('cr_red_c') if 'cr_red_c' in STAMPS else P1('cr_yellow_c')]]], dtype=np.int32), TID_FORGE)[0, 0, 0]) if 'cr_red_c' in STAMPS else int(RC.resolve(np.array([[[P1('cr_yellow_c')]]], dtype=np.int32), TID_FORGE)[0, 0, 0])

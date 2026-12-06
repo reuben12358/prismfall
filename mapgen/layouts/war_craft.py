@@ -2225,7 +2225,7 @@ def build_930():
         ('wr_tent_w', 35, 8), ('hb_crates4', 34, 11), ('wr_supply', 37, 12), ('wr_sacks', 34, 12),
         ('pf_wagon', 37, 24), ('wr_bonecart', 40, 19), ('nt_deadtree', 38, 22),
         # East Dry-Tide Road Cairn & Desert Corner Framing (dresses SW, SE, NW, NE sand flats richly!)
-        ('sk_rock_big', 41, 11), ('pf_roadstone', 41, 18), ('wr_ban_bone', 42, 13),
+        ('sk_rock_big', 41, 11), ('pf_roadstone', 41, 19), ('wr_ban_bone', 42, 13),
         ('pf_whalebone', 14, 25), ('fw_skull', 36, 25), ('nr_colfall', 17, 25),
         # SW & SE Sandstone Boulder / Deadwood / Scrub Clusters (kills sparse empty tan sand!)
         ('sk_rock_big', 2, 24), ('sk_boulder', 5, 25), ('nt_deadtree', 3, 21), ('pf_whalebone', 11, 25),
@@ -2233,10 +2233,15 @@ def build_930():
         ('sk_rock_big', 33, 26), ('sk_boulder', 36, 26), ('nt_deadtree', 41, 23), ('fw_skull', 41, 25),
         ('wr_sacks', 39, 22), ('sk_pebbles', 29, 26), ('sk_boulder', 20, 25),
     ]
+    # Reserve East Track to 810 The Dry Tide (`x=36..43, y=15..17`) cleanly free of ALL props & boulders!
+    east_track = np.zeros((H, W), dtype=bool)
+    east_track[15:18, 34:W] = True
+    m.taken[15:18, 36:W] = True
     for nm, x, y in props_930:
         r.near(nm, x, y, on='su', r=2)
 
     CK.props(r, ['sk_boulder', 'sk_pebbles', 'nt_deadtree', 'fw_skull', 'ak_rock2'], 26, box=(2, 6, W - 2, H - 5), on='su', clump=2, seed=5)
+    m.taken[15:18, 36:W] = False
 
     # Seal only west non-exit rim cleanly (canyon ridges naturally bound N and S)
     seal_non_exit_edge(r, 'W', palette=('wr_sandbags', 'wr_sacks', 'wr_stakes'))
@@ -2256,7 +2261,7 @@ def build_930():
     paint_auto_patch(r, camp_yard, 'Gravel Spring', sand_base, smooth=2, game='pf')
 
     # Smooth feathered Gen-5 autotile burial-cart caravan road (RJ DirtDark — ZERO jagged square teeth!)
-    paint_auto_patch(r, r.road_mask, 'DirtDark', sand_base, smooth=2)
+    paint_auto_patch(r, (r.road_mask | east_track) & (m.ht == 0), 'DirtDark', sand_base, smooth=2)
 
     # Tight, organic scorched-earth ring right around Sigrun's Dragon Landing Stone (21, 21)
     landing_scorch = blob(W, H, 21.0, 21.0, 2.2, 1.7, 93045, 0.22) & (m.ht == 0)

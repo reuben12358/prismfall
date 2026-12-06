@@ -1202,7 +1202,7 @@ def build_204():
                 'graphic': {'tile': rope_tile},
                 'trigger': 'action',
                 'commands': [
-                    '(Hemp rope is tied across the sandstone coping. Warm, dry air rises out of the empty well-shaft below.)',
+                    'Hemp rope is tied across the sandstone coping. Warm, dry air rises out of the empty well-shaft below.',
                 ],
             },
             {'cond': {'var': [109, 2]}, 'trigger': 'action', 'commands': []},

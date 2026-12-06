@@ -634,12 +634,177 @@ events:
       var: [109, 1]
     graphic: {tile: 18118}
     trigger: action
-    commands: ['(Hemp rope is tied across the sandstone coping. Warm, dry air rises out of the empty well-shaft below.)']
+    commands: ['Hemp rope is tied across the sandstone coping. Warm, dry air rises out of the empty well-shaft below.']
   - cond:
       var: [109, 2]
     trigger: action
     commands: []
   fixed: true
+- type: event
+  name: The Well-head (Ch14)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: pfm_fade_out(1)}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(21, 17)'}
+        - turn_down
+        wait: true
+    - {script: 'pfm_cast({ "Sahar (well-head)" => ["SAHAR", 17, 17, 2], "Pebble child (well-head)" => ["NPC 05", 22, 18, 2], "Crowd 1 (well-head)" => ["NPC 04", 19,
+        17, 2], "Crowd 2 (well-head)" => ["NPC 20", 23, 17, 2], "Crowd 3 (well-head)" => ["NPC 22", 16, 16, 2], "Crowd 4 (well-head)" => ["NPC 10", 25, 16, 2], "Crowd
+        5 (well-head)" => ["NPC 18", 20, 16, 2] })'}
+    - {script: pfm_fade_in(30)}
+    - {wait: 20}
+    - move:
+        who: Pebble child (well-head)
+        route: [step_anime_on, wait 8, step_anime_off]
+        wait: true
+    - {wait: 70}
+    - {script: 'pbSEPlay("Mining ping", 40, 170)'}
+    - {wait: 30}
+    - {script: 'pbSEPlay("Crowd gasp", 60, 100)'}
+    - {wait: 14}
+    - {script: 'pbSEPlay("Crowd cheer", 70, 100)'}
+    - move:
+        who: Crowd 1 (well-head)
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Crowd 4 (well-head)
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Pebble child (well-head)
+        route:
+        - jump: [0, 0]
+        - jump: [0, 0]
+        wait: true
+    - {wait: 30}
+    - move:
+        who: Sahar (well-head)
+        route: [up, turn_left, wait 30]
+        wait: true
+    - '\pf[SAHAR,sad,,Sahar (well-head)]Sahar: The King woke the red one and the blue one.'
+    - 'Sahar: Somebody''s going to bring the blue one here again, you know.'
+    - 'Sahar: The sand remembers the sea. It doesn''t want it back.'
+    - move:
+        who: Sahar (well-head)
+        route: [step_anime_on, wait 12, step_anime_off, down, turn_right]
+        wait: true
+    - '\pf[SAHAR,neutral,,Sahar (well-head)]Sahar: Right. That''s enough feelings for one aquifer.'
+    - 'Sahar: The collapse has opened the old fossil beds east of town. Stonesleep.'
+    - 'Sahar: Bring me anything with teeth.'
+    - selfswitch: [A, true]
+    - {script: pfm_fade_out(16)}
+    - {script: 'pfm_cast({ "Sahar (well-head)" => ["", 0, 0, 2], "Pebble child (well-head)" => ["", 0, 0, 2], "Crowd 1 (well-head)" => ["", 0, 0, 2], "Crowd 2 (well-head)"
+        => ["", 0, 0, 2], "Crowd 3 (well-head)" => ["", 0, 0, 2], "Crowd 4 (well-head)" => ["", 0, 0, 2], "Crowd 5 (well-head)" => ["", 0, 0, 2] })'}
+    - {script: pfm_fade_in(16)}
+    trigger: autorun
+    move: fixed
+    cond:
+      var: [CH14_STEP, 12]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH14_STEP, 12]
+      self: A
+  at: [5, 0]
+  story: ch14
+- type: event
+  name: Down the Dry Well (Ch14)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: 'pbRgssExists?("Data/Map783.rxdata") ? true : false'
+      then:
+      - {se: Door enter}
+      - {script: pfm_fade_out(10)}
+      - transfer: {map: 783, x: 27, y: 48, dir: up}
+      - {script: pfm_fade_in(10)}
+      else:
+      - {script: 'pbSEPlay("Anim/Wind1", 60, 40)
+
+          pfm_glow(50, 20, 0, 10, 10)'}
+      - 'Sahar''s Foreman: Ropes aren''t rigged yet. Nobody goes down till the crew''s ready.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: '', dir: down, tile: 18118}
+    cond:
+      var: [CH14_STEP, 11]
+  at: [21, 18]
+  story: ch14
+- type: event
+  name: Sahar (well-head)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [6, 0]
+  story: ch14
+- type: event
+  name: Pebble child (well-head)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [7, 0]
+  story: ch14
+- type: event
+  name: Crowd 1 (well-head)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [8, 0]
+  story: ch14
+- type: event
+  name: Crowd 2 (well-head)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [9, 0]
+  story: ch14
+- type: event
+  name: Crowd 3 (well-head)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [10, 0]
+  story: ch14
+- type: event
+  name: Crowd 4 (well-head)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [11, 0]
+  story: ch14
+- type: event
+  name: Crowd 5 (well-head)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [12, 0]
+  story: ch14
 - type: event
   name: The Deep-works
   pages:
@@ -1494,168 +1659,3 @@ events:
     through: true
   at: [27, 12]
   story: ch6
-- type: event
-  name: The Well-head (Ch14)
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-  - commands:
-    - {script: pfm_fade_out(1)}
-    - move:
-        who: player
-        route:
-        - {script: 'moveto(21, 17)'}
-        - turn_down
-        wait: true
-    - {script: 'pfm_cast({ "Sahar (well-head)" => ["SAHAR", 17, 17, 2], "Pebble child (well-head)" => ["NPC 05", 22, 18, 2], "Crowd 1 (well-head)" => ["NPC 04", 19,
-        17, 2], "Crowd 2 (well-head)" => ["NPC 20", 23, 17, 2], "Crowd 3 (well-head)" => ["NPC 22", 16, 16, 2], "Crowd 4 (well-head)" => ["NPC 10", 25, 16, 2], "Crowd
-        5 (well-head)" => ["NPC 18", 20, 16, 2] })'}
-    - {script: pfm_fade_in(30)}
-    - {wait: 20}
-    - move:
-        who: Pebble child (well-head)
-        route: [step_anime_on, wait 8, step_anime_off]
-        wait: true
-    - {wait: 70}
-    - {script: 'pbSEPlay("Mining ping", 40, 170)'}
-    - {wait: 30}
-    - {script: 'pbSEPlay("Crowd gasp", 60, 100)'}
-    - {wait: 14}
-    - {script: 'pbSEPlay("Crowd cheer", 70, 100)'}
-    - move:
-        who: Crowd 1 (well-head)
-        route:
-        - jump: [0, 0]
-        wait: false
-    - move:
-        who: Crowd 4 (well-head)
-        route:
-        - jump: [0, 0]
-        wait: false
-    - move:
-        who: Pebble child (well-head)
-        route:
-        - jump: [0, 0]
-        - jump: [0, 0]
-        wait: true
-    - {wait: 30}
-    - move:
-        who: Sahar (well-head)
-        route: [up, turn_left, wait 30]
-        wait: true
-    - '\pf[SAHAR,sad,,Sahar (well-head)]Sahar: The King woke the red one and the blue one.'
-    - 'Sahar: Somebody''s going to bring the blue one here again, you know.'
-    - 'Sahar: The sand remembers the sea. It doesn''t want it back.'
-    - move:
-        who: Sahar (well-head)
-        route: [step_anime_on, wait 12, step_anime_off, down, turn_right]
-        wait: true
-    - '\pf[SAHAR,neutral,,Sahar (well-head)]Sahar: Right. That''s enough feelings for one aquifer.'
-    - 'Sahar: The collapse has opened the old fossil beds east of town. Stonesleep.'
-    - 'Sahar: Bring me anything with teeth.'
-    - selfswitch: [A, true]
-    - {script: pfm_fade_out(16)}
-    - {script: 'pfm_cast({ "Sahar (well-head)" => ["", 0, 0, 2], "Pebble child (well-head)" => ["", 0, 0, 2], "Crowd 1 (well-head)" => ["", 0, 0, 2], "Crowd 2 (well-head)"
-        => ["", 0, 0, 2], "Crowd 3 (well-head)" => ["", 0, 0, 2], "Crowd 4 (well-head)" => ["", 0, 0, 2], "Crowd 5 (well-head)" => ["", 0, 0, 2] })'}
-    - {script: pfm_fade_in(16)}
-    trigger: autorun
-    move: fixed
-    cond:
-      var: [CH14_STEP, 12]
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH14_STEP, 12]
-      self: A
-  at: [5, 0]
-  story: ch14
-- type: event
-  name: Down the Dry Well (Ch14)
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-  - commands:
-    - if: 'pbRgssExists?("Data/Map783.rxdata") ? true : false'
-      then:
-      - {se: Door enter}
-      - {script: pfm_fade_out(10)}
-      - transfer: {map: 783, x: 27, y: 48, dir: up}
-      - {script: pfm_fade_in(10)}
-      else:
-      - {script: 'pbSEPlay("Anim/Wind1", 60, 40)
-
-          pfm_glow(50, 20, 0, 10, 10)'}
-      - 'Sahar''s Foreman: Ropes aren''t rigged yet. Nobody goes down till the crew''s ready.'
-    trigger: action
-    move: fixed
-    graphic: {sprite: '', dir: down, tile: 18118}
-    cond:
-      var: [CH14_STEP, 11]
-  at: [21, 18]
-  story: ch14
-- type: event
-  name: Sahar (well-head)
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  at: [6, 0]
-  story: ch14
-- type: event
-  name: Pebble child (well-head)
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  at: [7, 0]
-  story: ch14
-- type: event
-  name: Crowd 1 (well-head)
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  at: [8, 0]
-  story: ch14
-- type: event
-  name: Crowd 2 (well-head)
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  at: [9, 0]
-  story: ch14
-- type: event
-  name: Crowd 3 (well-head)
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  at: [10, 0]
-  story: ch14
-- type: event
-  name: Crowd 4 (well-head)
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  at: [11, 0]
-  story: ch14
-- type: event
-  name: Crowd 5 (well-head)
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  at: [12, 0]
-  story: ch14

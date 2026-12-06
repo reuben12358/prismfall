@@ -696,6 +696,8 @@ def build_340():
     m.cls[22:27, 0:5] = 'q'; m.ht[22:27, 0:5] = 2
     # East Tribunal Ward Avenue (x=42..45, y=22..26 -> warps at (45, 23..25) -> 343)
     m.cls[22:27, 42:46] = 'q'; m.ht[22:27, 42:46] = 2
+    # South Coachway Avenue to 772 Yesterday's Road (x=21..25, y=40..43 -> Ch14 touch strip on (22..24, 39))
+    m.cls[40:44, 21:26] = 'q'; m.ht[40:44, 21:26] = 2
 
     # Central Reflecting Pool Plaza & Marble Promenades
     m.rect(14, 15, 18, 16, 'q')
@@ -765,8 +767,8 @@ def build_340():
     for y in range(16, 23):
         inlays.add((19, y))
         inlays.add((26, y))
-    for y in range(25, 40):
-        inlays.add((22, y))
+    for y in range(25, 44):
+        inlays.add((23, y))
     for x in range(6, 19):
         inlays.add((x, 16))
     for x in range(27, 37):
@@ -775,13 +777,13 @@ def build_340():
         inlays.add((6, y))
     m.inlay([pt for pt in sorted(inlays) if m.cls[pt[1], pt[0]] in 'pq' and not m.taken[pt[1], pt[0]]])
 
-    # Seal North rim (y=5), West rim (x=3 except y=23..25), East rim (x=42 except y=23..25), South rim (y=40)
+    # Seal North rim (y=5), West rim (x=3 except y=23..25), East rim (x=42 except y=23..25), South rim (y=40 except South Coachway x=22..24)
     for rx in range(3, 43):
         if not m.taken[5, rx] and m.cls[5, rx] != 'x' and not m.cliff[5, rx]:
             m.over.append((1, rx, 5, P1('lm_bollard' if rx % 4 == 0 else 'lm_railing_m')))
             m.taken[5, rx] = True
-        if not m.taken[40, rx] and m.cls[40, rx] != 'x' and not m.cliff[40, rx]:
-            m.over.append((1, rx, 40, P1('lm_bollard' if rx in (18, 22, 26, 33) else 'lm_railing_m')))
+        if rx not in (22, 23, 24) and not m.taken[40, rx] and m.cls[40, rx] != 'x' and not m.cliff[40, rx]:
+            m.over.append((1, rx, 40, P1('lm_bollard' if rx in (18, 21, 25, 33) else 'lm_railing_m')))
             m.taken[40, rx] = True
     for ry in range(5, 41):
         if ry not in (23, 24, 25):
@@ -791,13 +793,16 @@ def build_340():
             if not m.taken[ry, 42] and m.cls[ry, 42] != 'x' and not m.cliff[ry, 42]:
                 m.over.append((1, 42, ry, P1('lm_bollard' if ry in (5, 14, 22, 26, 34, 40) else 'nr_wall_v')))
                 m.taken[ry, 42] = True
-    # Approach corridor cheek rails (West Widdershins Walk x=0..2 & East Tribunal Avenue x=43..45)
+    # Approach corridor cheek rails (West Widdershins Walk, East Tribunal Avenue, South Coachway to 772)
     for rx in (0, 1, 2):
         for ry in (22, 26):
             m.over.append((1, rx, ry, P1('lm_railing_m'))); m.taken[ry, rx] = True
     for rx in (43, 44, 45):
         for ry in (22, 26):
             m.over.append((1, rx, ry, P1('lm_railing_m'))); m.taken[ry, rx] = True
+    for ry in (41, 42, 43):
+        for rx in (21, 25):
+            m.over.append((1, rx, ry, P1('nr_wall_v'))); m.taken[ry, rx] = True
 
     # Solid signposts & plaques directly under sign events (0 over_trigger!)
     _place_arch(m, 'pf_signpost', 18, 14)    # Base (18,15) -> Athenaeum Sign
@@ -1074,7 +1079,7 @@ def build_340():
     Lr = RC.resolve(m.L, TID_OUT).astype(np.int32)
     _fix_autotiles_single_layer(Lr)
     _strip_tag2_grass(Lr, TID_OUT)
-    _seal_doors(Lr, TID_OUT, [(15, 32), (37, 32), (30, 38), (41, 11)])
+    _seal_doors(Lr, TID_OUT, [(15, 32), (37, 32), (30, 38), (41, 11), (22, 40), (23, 40), (24, 40)])
     _assert_braziers_intact(Lr, TID_OUT, braziers_340, 'Map 340 Athenaeum Quarter')
 
     ev_pts = [tuple(e['at']) for e in E] + [(10, 22), (22, 12), (35, 17), (6, 11), (44, 24), (1, 24), (7, 34)]

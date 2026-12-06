@@ -80,31 +80,81 @@ events:
   at: [49, 14]
   to: {map: 784, x: 22, y: 44, dir: up}
   se: Door enter
-- type: warp
-  name: South-East Trail to Stonesleep 1
+- type: event
+  name: South-East Trail to Stonesleep 76
   at: [76, 57]
-  to: {map: 788, x: 30, y: 4, dir: down}
-  se: Door enter
-- type: warp
-  name: South-East Trail to Stonesleep 2
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - Loose red shale and deep sandstone fissures choke the rim trail down to Stonesleep. There is no safe footing until the rock gives way.
+    - {script: 'pbMoveRoute($game_player, [PBMoveRoute::UP], true)'}
+  - cond: {switch: 140}
+    trigger: touch
+    through: true
+    commands:
+    - {se: Door enter}
+    - transfer: {map: 788, x: 30, y: 4, dir: down}
+- type: event
+  name: South-East Trail to Stonesleep 77
   at: [77, 57]
-  to: {map: 788, x: 30, y: 4, dir: down}
-  se: Door enter
-- type: warp
-  name: South-East Trail to Stonesleep 3
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - Loose red shale and deep sandstone fissures choke the rim trail down to Stonesleep. There is no safe footing until the rock gives way.
+    - {script: 'pbMoveRoute($game_player, [PBMoveRoute::UP], true)'}
+  - cond: {switch: 140}
+    trigger: touch
+    through: true
+    commands:
+    - {se: Door enter}
+    - transfer: {map: 788, x: 30, y: 4, dir: down}
+- type: event
+  name: South-East Trail to Stonesleep 78
   at: [78, 57]
-  to: {map: 788, x: 30, y: 4, dir: down}
-  se: Door enter
-- type: warp
-  name: South-East Trail to Stonesleep 4
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - Loose red shale and deep sandstone fissures choke the rim trail down to Stonesleep. There is no safe footing until the rock gives way.
+    - {script: 'pbMoveRoute($game_player, [PBMoveRoute::UP], true)'}
+  - cond: {switch: 140}
+    trigger: touch
+    through: true
+    commands:
+    - {se: Door enter}
+    - transfer: {map: 788, x: 30, y: 4, dir: down}
+- type: event
+  name: South-East Trail to Stonesleep 79
   at: [79, 57]
-  to: {map: 788, x: 30, y: 4, dir: down}
-  se: Door enter
-- type: warp
-  name: South-East Trail to Stonesleep 5
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - Loose red shale and deep sandstone fissures choke the rim trail down to Stonesleep. There is no safe footing until the rock gives way.
+    - {script: 'pbMoveRoute($game_player, [PBMoveRoute::UP], true)'}
+  - cond: {switch: 140}
+    trigger: touch
+    through: true
+    commands:
+    - {se: Door enter}
+    - transfer: {map: 788, x: 30, y: 4, dir: down}
+- type: event
+  name: South-East Trail to Stonesleep 80
   at: [80, 57]
-  to: {map: 788, x: 30, y: 4, dir: down}
-  se: Door enter
+  pages:
+  - trigger: touch
+    through: true
+    commands:
+    - Loose red shale and deep sandstone fissures choke the rim trail down to Stonesleep. There is no safe footing until the rock gives way.
+    - {script: 'pbMoveRoute($game_player, [PBMoveRoute::UP], true)'}
+  - cond: {switch: 140}
+    trigger: touch
+    through: true
+    commands:
+    - {se: Door enter}
+    - transfer: {map: 788, x: 30, y: 4, dir: down}
 - type: event
   name: 'Z-Crystal: BUGINIUMZ'
   at: [13, 32]

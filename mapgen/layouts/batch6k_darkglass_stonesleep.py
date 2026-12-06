@@ -664,7 +664,11 @@ def build_785():
         '  pbSEPlay("Switch", 90, 90) rescue pbSEPlay("Item get", 90, 100)\n'
         '  $game_screen.start_flash(Color.new(255, 130, 180, 140), 12)\n'
         f'  $game_switches[{S_MINEB1_FUSE_B}] = true\n'
-        '  pbMessage(_INTL("You pull the East Vault Fuse Box! Heavy hydraulic locks hiss open along the North Stair — Professor Larch and Director Marchetti are just ahead!"))\n'
+        '  if $game_variables[135].to_i == 9\n'
+        '    pbMessage(_INTL("You pull the East Vault Fuse Box! Heavy hydraulic locks hiss open along the North Stair — Professor Larch and Director Marchetti are just ahead!"))\n'
+        '  else\n'
+        '    pbMessage(_INTL("You pull the East Vault Fuse Box! Heavy hydraulic locks hiss open along the North Stair."))\n'
+        '  end\n'
         '  $game_map.need_refresh = true\n'
         'end'
     )

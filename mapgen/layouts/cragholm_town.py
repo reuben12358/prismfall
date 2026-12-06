@@ -1314,6 +1314,9 @@ def build_360():
                 if wf_raw[z, dy, dx] > 0:
                     m.L[z, 45 + dy, 11 + dx] = int(wf_raw[z, dy, dx])
             m.taken[45 + dy, 11 + dx] = True
+    # Seal all 4 top-lip waterfall tiles `(11..14, 45)` so the player can never stand on the waterfall lip!
+    for dx in range(4):
+        seal_doors.append((11 + dx, 45))
 
     # Paint Heavy Dark-Timber Mining Trestle Bridge (4937/4945/4953, pas=8/0/1, pri=0, tag=0)
     # spanning across the Lower Quarry Waterfall Cistern (x=10..19, y=55..57) — lands cleanly on
