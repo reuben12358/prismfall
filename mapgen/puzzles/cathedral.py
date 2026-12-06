@@ -35,14 +35,14 @@ from . import built as BT
 from .proofcache import cached
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RUBY = os.path.join(HERE, 'ruby', '027_Gravenmoor.rb')
+GRAV_RB = os.path.join(HERE, 'ruby', '027_Gravenmoor.rb')
 VARS = {136: 4}                                    # CH15_STEP while the gym is walked
 S_CRYPT, S_TEACH, S_PHASE = 371, 373, 374
 N4 = ((0, 1), (0, -1), (1, 0), (-1, 0))
 
 
 def tables():
-    src = open(RUBY, encoding='utf-8').read()
+    src = open(GRAV_RB, encoding='utf-8').read()
     zone = tuple(int(v) for v in re.search(r'NAVE_ZONE = \[([\d, ]+)\]', src).group(1).split(','))
     keep = {(int(a), int(b)) for a, b in re.findall(r'\[(\d+), (\d+)\]', re.search(r'NAVE_KEEP_CLEAR = (\[.+\]\])', src).group(1))}
     homes = {n: (int(a), int(b)) for n, a, b in
