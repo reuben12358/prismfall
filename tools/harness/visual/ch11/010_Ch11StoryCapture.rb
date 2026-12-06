@@ -237,6 +237,13 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rimeholt11")
           next
         end
         walk_in = ws.reject { |e| e.trigger == 0 }                # a door you walk into, not a secret you press on
+        if walk_in.empty? && !c11_edge_targets(m).empty?          # only a lift you'd have to mend (Brassfall): take the road
+          ok, f = c11_edge(m)
+          log("RESULT walk #{from} -> #{m} (map edge): ok=#{ok} #{c11_state} battles=#{Ch11Cap.battles.length} frames=#{f}")
+          c11_fail("#{label || 'travel'}: no way from #{from} to #{m}") if $game_map.map_id != m
+          c11_settle(20000)
+          next
+        end
         how = walk_in.empty? ? :use : :touch
         ws = walk_in if !walk_in.empty?
         Ch11Cap.travel = true
