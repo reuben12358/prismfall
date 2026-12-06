@@ -663,3 +663,14 @@ Order after a regenerate: story_places.py, then the three layers, then build.*
 - [ ] Sweet Tooth (220), Thin Ice (300), Weather (309): clip plans' staging out of date; 300/309 have no checkpoint.
 - [ ] Do not record clips while a chapter walk runs: both slots share one save file (.agent_core.md).
 - [ ] Bracketed narration printed as boxes inside Gemini's trigger scripts (443, 425, 440, 826, 963...): stage it.
+
+## 2026-12-06, later: Reuben's three answers
+- [x] Fallmorn card: already dropped; confirmed.
+- [x] Flooded Dunes scrapped; Water Surface over sand carries the Ch19 chain. Harness: run_glass_dunes 8/8, run_all clean.
+- [ ] The two war-legend fights (`106_Boss_WarLegends.rb`) were tuned on the old field: re-run their win rates
+      (Water is x1.5 now, every Fire move is halved on the sea until the glass forms, Ground moves fail on it).
+- [ ] `001_Bridge_Config.rb`: dead `:FLOODED_DUNES` entries; 001 / 008 / 009 still hold uncommitted staged-transition
+      work from an agent that is gone. Needs an owner's decision: commit it or drop it. (Ask Reuben.)
+- [x] Six protagonists wired; picker checked in the engine; Act I's opening walks through it.
+- [ ] Final end-to-end chain run also covers the new opening (the Act I walk picks look 1).
+

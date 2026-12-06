@@ -735,3 +735,20 @@ eight recorded: they reload on their own map and leave the player free. If you r
 that line (or the layer's anchor text), and never put a checkpoint after the fatal answer.
 **425 also had `if !$game_temp.gameover`** (no such method): a script error after the game over AND when the player
 stays back. It is `$game_temp.title_screen_calling` now. Still without a checkpoint: 300 Thin Ice, 309 Weather.
+
+## 2026-12-06, later (Claude): Reuben's three answers, applied
+
+- **The post-game "Fallmorn" card stays dropped.** Nothing more to do. (The word survives as the holiday and as the
+  quest log's name for the post-game.)
+- **Flooded Dunes is scrapped** (a93eab02). The flood-sea over the Bone Sands is `:WATER_SURFACE` itself; it knows when
+  it came in over a Desert or the Glass Dunes (Blue Flare / 2 searing moves -> Glass Dunes, 2 rounds of sun -> Desert
+  Superbloom). For you:
+  - `field_flooded_dunes*` and the `pf_flooded_dunes_*` layers are unused now (left on disk).
+  - The staged `flood_surge` bands (`009_Bridge_Transition_Art.rb`) were cut from the scrapped room. Desert ->
+    Water Surface and Glass Dunes -> Water Surface want bands cut from `field_water_surface` instead.
+  - `001_Bridge_Config.rb` still has the dead `:FLOODED_DUNES` pairs and room entry: that file, 008 and 009 carry
+    someone's uncommitted staged-transition work, so I left all three alone. Whoever settles them: rename the pairs to
+    `:WATER_SURFACE` (drop `[:FLOODED_DUNES, :FROZEN_LAKE]`, it would double an existing key) and delete the room.
+- **Six protagonists are wired** (0e543a52): `Prismfall.choose_look` in the prologue, `pbChangePlayer(1..6)`,
+  `[PLAYER_C..F]` trainer types. A map event whose sprite is `PLAYER_A` now means "the protagonist" and is drawn in the
+  picked look (772's Earlier You). Versus themes: C teal, D red, E violet, F gold.
