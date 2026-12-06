@@ -1570,8 +1570,6 @@ def build_454():
         '    elsif $player && $player.badges\n'
         '      $player.badges[16] = true\n'
         '    end\n'
-        '    pfm_gym_win(:LEADER_CELESTINE) if defined?(pfm_gym_win)\n'
-        '    pbMEPlay("Badge get") rescue nil\n'
         '    pbMessage(_INTL("You received the DUSK BADGE (Badge 17) from Warden Celestine Aubade!"))\n'
         '    pbReceiveItem(:TM21)\n'
         f'    $game_variables[{V_CH18_STEP}] = 6 if $game_variables[{V_CH18_STEP}].to_i < 6\n'

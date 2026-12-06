@@ -56,8 +56,8 @@ events:
         \ && Prismfall.respond_to?(:gym_battle)\n          Prismfall.gym_battle(17, double: true)\n        else\n          setBattleRule(\"field\", :FAIRY_TALE)\n\
         \          setBattleRule(\"double\")\n          TrainerBattle.start(:LEADER_CELESTINE, \"Celestine\")\n        end\n  if win\n    pbMessage(_INTL(\"\\\\pf[CELESTINE,happy]Celestine:\
         \ And they lived. That's the end of the sentence. It's a better ending than most people get.\"))\n    if defined?(Prismfall) && Prismfall.respond_to?(:award_badge)\n\
-        \      Prismfall.award_badge(17)\n    elsif $player && $player.badges\n      $player.badges[16] = true\n    end\n    pfm_gym_win(:LEADER_CELESTINE) if defined?(pfm_gym_win)\n\
-        \    pbMEPlay(\"Badge get\") rescue nil\n    pbMessage(_INTL(\"You received the DUSK BADGE (Badge 17) from Warden Celestine Aubade!\"))\n    pbReceiveItem(:TM21)\n\
+        \      Prismfall.award_badge(17)\n    elsif $player && $player.badges\n      $player.badges[16] = true\n    end\n\
+        \    pbMessage(_INTL(\"You received the DUSK BADGE (Badge 17) from Warden Celestine Aubade!\"))\n    pbReceiveItem(:TM21)\n\
         \    $game_variables[139] = 6 if $game_variables[139].to_i < 6\n    $game_self_switches[[454, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n\
         \    pbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine: Come down into the Great Tree's roots on the northwest terrace when you step outside. The choir\
         \ has waited forty years to sing the whole Hymn for you.\"))\n  end\nend"}

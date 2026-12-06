@@ -580,10 +580,10 @@ def build_145(save=True):
         h.put(NM(393), x, 1, 0)
         h.put(CU('beam_l') if x == ST[0] else CU('beam_r') if x == ST[1] else CU('beam_mid'), x, 1, 1)
     h.block([[CU('crest_0'), CU('crest_1'), CU('crest_2')]], 17, 1, 2)
-    # Rich crimson gathered stage curtains framing left & right proscenium wings
-    for y in range(4, 10):
-        h.put(NM(920) if y == 9 else NM(912), ST[0], y, 2)
-        h.put(NM(922) if y == 9 else NM(914), ST[1], y, 2)
+    # Rich crimson gathered stage curtains framing left & right proscenium wings (leave y=7..8 wing doors open!)
+    for y in range(4, 7):
+        h.put(NM(920) if y == 6 else NM(912), ST[0], y, 2)
+        h.put(NM(922) if y == 6 else NM(914), ST[1], y, 2)
     # Twin gilded proscenium chandeliers illuminating the Saltmere sunset drop!
     h.block([[NM(779)], [NM(787)]], 12, 3, 2)
     h.block([[NM(779)], [NM(787)]], 25, 3, 2)
@@ -661,15 +661,10 @@ def build_145(save=True):
     h.block([[2800, 2801, 2802]], 28, 13, 2)
     h.block([[2800, 2801, 2802]], 33, 13, 2)
 
-    # Golden urns & lush floral opera bouquets framing the side aisles & chamfered rear foyer
+    # Golden urns framing the side aisles & chamfered rear foyer (keep side aisles & rear cross-aisle open!)
     for x in (1, 36):
         h.obj('urn', x, 13)
         h.obj('urn', x, 21)
-    h.block([[NM(518), NM(519)], [NM(526), NM(527)]], 1, 17, 1)
-    h.block([[NM(518), NM(519)], [NM(526), NM(527)]], 35, 17, 1)
-    # Rear foyer bouquets flanking the grand central entry carpet (14..15, 23) & (22..23, 23) — keep all seats clear!
-    h.obj('urn', 16, 22)
-    h.obj('urn', 21, 22)
     h.put(MG(1731), 17, 24, 1); h.put(MG(1732), 18, 24, 1); h.put(MG(1732), 19, 24, 1); h.put(MG(1733), 20, 24, 1)
 
     # ---- 4. Backstage Left: Choir Greenroom for Vesper + Lyra + Eevee's Tender Duet (x=1..8, y=3..9)! ----

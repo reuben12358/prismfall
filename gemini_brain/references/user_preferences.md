@@ -1,0 +1,58 @@
+# Reuben's Taste, Likes, Dislikes & Workflow Rules
+
+Consolidated from direct user feedback across the entire Prismfall build (~356 subagent runs and 60+ studios).
+
+---
+
+## 1. Visual & Aesthetic North Star
+- **Target look:** Clean, bright, expressive **Pokémon Black 2/White 2** + **Pokémon Rejuvenation V14** + **Pokémon Reborn** craft, with **Pokémon Desolation** FaceWindowVX dialogue portraits.
+- **Professional sprite-artist feel:** Natural weight shift, dynamic readable silhouettes, layered clothing/folds, confident personality. **NEVER** "stiff", "wooden", "drawn on Pictionary", or "MS-Paint geometry".
+- **Originality rule:** Prismfall original characters must NEVER look like official/famous characters (e.g., an early Juno portrait was rejected for "looking like Burgh wearing a wig") and must NEVER copy mainline B2W2 poses 1:1.
+
+---
+
+## 2. Explicit Likes / Approvals (Protect & Emulate)
+| Area | What Reuben Approved / Loved |
+| :--- | :--- |
+| **VS Battle Start** | **B2W2 Elite Four (Shauntal) VS sequence** — "the perfect scenario": diagonal split bands, animated crackle bolts, dynamic chest-up bust with prop, 1.6s one-shot intro pose holding final hero stance. |
+| **Player Concepts & Movement** | Reuben's Gemini boy/girl concepts (`PLAYER_A`/`PLAYER_B`: dynamic stance, layered jackets, confident pose); **v4.0 running forward head-tilt parity**; 6 protagonists (`A–F`) option. |
+| **Juno Anchor Art** | Pre-existing `JUNO` portraits & overworld ("looks cool") — **never overwrite**. |
+| **Tamsin Design Concept** | Cream silk moth-wing shawl, indigo weaver's dress, needles in bun, red thread spool. |
+| **Cameos (7/10 Battle Anims)** | **Approved / Love (V4.1 Pixel-Locked B2W2):** `FESTIVAL_VENAM`, `FESTIVAL_SHELLY`, `FESTIVAL_AMARIA`, `FESTIVAL_LIN`, `FESTIVAL_SHIV`, `FESTIVAL_NOVA`, `FESTIVAL_GARRET`. **NEVER touch these.** |
+| **Cameo Portraits** | **Option 1** — untouched 1:1 VS cut-in crops for the 7 non-Desolation cameos + untouched Desolation originals for `SHIV`/`NOVA`/`GARRET`. |
+| **Non-Main Cast Portraits** | **Desolation close-up 3/4 style** (`SHIV`/`NOVA`/`GARRET` benchmark) + **ONE portrait per non-main character**. |
+| **Story CGs** | Full-bleed **single-frame pixel/painted CGs** with locked-palette `_a → _b` beat swaps, verbatim `story/*.md` dialogue context, and nameless narration boxes (specifically loved `cg_ch00_dovetail_letter_a.png` over the ferry rail). |
+| **Title Screens** | Signed-off Dynamic Act-Reactive Title Screens (`223_locked_dynamic_title_screens_proof.png`). |
+| **Dorian Ace** | Locked **Meloetta** ace (`Smeargle, Chatot, Hisuian Zorua, Meloetta`). |
+| **Gilded King** | Path B **Gilded King Aurelius** (personality-driven sovereign, Gilgamesh poise, NO Gate-of-Babylon portals; internal IDs renamed `GILDED_AURELIUS` / `AURELIUS`). |
+| **Music Picks (Locked)** | Corbeau → Nyx; Iris → Festival; `youtu.be/9heoRINbo0o` → Kestrel K1–K7; `youtu.be/AFCUES5rr8I` → Brinecut/Gullcry Caves; Dorian baroque strings; Venam's authentic Rejuvenation theme (`ctEkX2f2eAQ`); Blue Archive *Unwelcome School* for peak comedy chaos; *Out of My Hands*. |
+| **Difficulty Philosophy** | **Hard bosses are hard on purpose** (Groudon, Giratina, Zekrom, Kyogre, Arceus, Valen). Only **Casual** is eased; Standard & Hard remain punishing Reborn/Rejuv-tier puzzles. |
+| **No Main-Story Legendaries** | Zero legendary/mythical/UB/Paradox captures before postgame (S160). Type: Null promised (delivered postgame); Ogerpon stays a story partner, never party. |
+
+---
+
+## 3. Explicit Dislikes / Rejections (NEVER Repeat)
+| Area | What Reuben Rejected & Why |
+| :--- | :--- |
+| **Frantic / Over-Animated Cameos** | *"looks god awful still… it looks so damn fast? can we just stick to basic but cool animations starting from their default pose in the games?"* — **Root cause:** cramming dramatic multi-pose arcs into fast 10fps loops instead of slow, poised, subtle B2W2 idle-to-hero gestures starting from their canonical default stance. (`Melia`, `Titania`, `Alexandra` flagged; `Alexandra` reworked to V4.3 awaiting verdict.) |
+| **Tiny Frontal Side-Cast Portraits** | *"these ones u generated for caedmon are horrible… use ur learnings from desolation"* — **Root cause:** tiny frontal head (~51% opaque fill) floating in empty space + flat median-cut muddy shading + generating 5–6 pointless expressions for side NPCs. Fixed by `prismfall-portrait-standard`. |
+| **Early Cutscene `.ogv` Movies & Slideshows** | AI `.ogv` movies and 0.4s/shot rapid-cut slideshows rejected. **Directive:** 100% **in-engine `mkxp-z` tilemap choreography** (`017_AdvancedAnimations.rb`) + clean single-frame Story CGs. |
+| **Busy / Jittery Dialogue** | v1 expressive dialogue rejected as too busy (bouncing/bobbing portraits, auto-spamming emotes on every line). **Locked v2 rule:** `0px` static portraits, sparse (`<= 3`) earned emotes only. |
+| **Flat Tabletop Maps & Tiny PCs** | Diagnosed and confirmed 100% right: `15×11` broom-closet Pokémon Centers (smaller than one 16×12 screen!), zero cast shadows, flat uniform luminance, 2-row spreadsheet cliffs, starry wallpaper void, boxy grey warehouse interiors. Fixed by `prismfall-map-v2`. |
+| **Painted Rings on Natural Battlebacks** | Fake circular battle pads/rings drawn into natural fields (`Desert`, `Cave`, `Mountain`, `Meadow`, `New Moon`, etc.) clash with EBDX camera zoom. Fixed via **Padless Natural Fields** (`v5.3`). |
+| **MS-Paint Cutscene VFX** | Smooth anti-aliased circles/ovals/zigzags drawn programmatically in Ruby over pixel art look hideous. All cutscene VFX must be crisp `exact2x` pixel-art sprite sheets. |
+| **Playscript Rewordings** | 769 reworded lines in Gemini's playscripts were rejected — canon `story/*.md` wording stays verbatim (only box cuts, `[name:]`, `[emote:]` presentation layer merged). |
+| **Early In-House Character Art** | Juno battle sprite ("choppy, looks weird"), Player redo ("god awful", "stiff"), Dorian ("horrid"), Tamsin pixel art (bad execution, good concept). |
+| **BGS Static / Clicky Placeholders** | Synthesized Rain ("flat static noise") and Machinery ("clicks over hiss") rejected; replaced by real CC0 field recordings in v5. |
+| **Mismatched Anime Battle BGM** | Never swap authentic Pokémon/RPG battle themes for mismatched anime battle songs. |
+
+---
+
+## 4. Workflow & Communication Preferences
+- **Usage-credit / quota discipline (`TODO_QUOTA.md`):** Usage credits are reserved for story progress (new chapter scripts + key-events GIFs); plan-quota work covers backlog items. Always stay in Gemini's lane (items marked `(Gemini)` or art/maps/UI/studios).
+- **Review Studios:** Reuben reviews via offline self-contained HTML studios linked from `prismfall_studio_hub.md`.
+  - Keep Hub `<= 6` active rows; archive settled/older studios to `scratch/archived_studios/`.
+  - Stamp `🟡 WIP / UPDATING` BEFORE editing a studio; flip `🟢 READY` ONLY after visual + Playwright QA passes.
+  - Embed export-markdown feedback buttons so Reuben can paste structured Approved / Needs Changes reports cleanly.
+- **Zero friction:** Never ask Reuben to upload/paste files (source them ourselves); never tell him to open `localhost`; keep chat responses concise with clickable `file://` links; never re-summarize an artifact in chat after creating it.
+- **When Reuben says "ur call":** Make a clean, canon-faithful judgment call, document it in `decisions_log.md` / `TODO_QUOTA.md`, and move forward without blocking.

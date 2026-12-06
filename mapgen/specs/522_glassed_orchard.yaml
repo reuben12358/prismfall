@@ -256,7 +256,6 @@ events:
   - cond: {self: A}
     graphic: {sprite: Followers/WURMPLE, dir: down}
     move: fixed
-    through: true
     commands: ['It''s asleep. Its crystal hums, very quietly, in time with your breathing.']
 - type: event
   name: Wild Carbink

@@ -390,7 +390,7 @@ def build_249():
 
     # (d) NE Upper Tenement Terrace Vignette (coal sacks, barrels, brazier, tools — clean of cliff lip!)
     _place_stamp_over(m, 'wr_sacks', 26, 9, base_z=1, top_z=1, top_rows=0, solid=True)
-    _place_stamp_over(m, 'hb_barrels', 32, 9, base_z=1, top_z=2, top_rows=1, solid=True)
+    # Removed hb_barrels at (32, 9) — pinched off East tenement forecourt & Door plates (34,8)/(37,7)
     _place_stamp_over(m, 'wr_sacks', 37, 9, base_z=1, top_z=1, top_rows=0, solid=True)
     _place_stamp_over(m, 'fw_brazier', 27, 9, base_z=1, top_z=2, top_rows=1, solid=True)
 
@@ -414,7 +414,7 @@ def build_249():
     # (f) SW Slag-Brick Shack Cluster (Coal Wagon, Steaming Well, Cobbler Bench, Sacks, Barrels)
     _place_stamp_over(m, 'pf_wagon', 13, 26, base_z=1, top_z=2, top_rows=1, solid=True)
     _place_stamp_over(m, 'pf_well', 7, 26, base_z=1, top_z=2, top_rows=2, solid=True)
-    _place_stamp_over(m, 'wr_sacks', 9, 26, base_z=1, top_z=1, top_rows=0, solid=True)
+    # Removed wr_sacks at (9, 26) — pinched off West lane & Door plate (6, 24)
     _place_stamp_over(m, 'hb_barrel', 4, 25, base_z=1, top_z=2, top_rows=1, solid=True)
     _place_stamp_over(m, 'lm_cobbler', 9, 28, base_z=1, top_z=1, top_rows=0, solid=True)
     _place_stamp_over(m, 'fw_brazier', 14, 19, base_z=1, top_z=2, top_rows=1, solid=True)

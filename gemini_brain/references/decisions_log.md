@@ -1,0 +1,47 @@
+# Locked Creative, Canon, Balance & Systems Decisions Log
+
+Do NOT re-litigate, undo, or contradict any locked decision below.
+
+---
+
+## 1. Story, Characters & Canon Locks
+- **Gym 1 / Gym 2 Order (SPINE Rev 14):** Saltmere (`Dorian`, Normal, Gym 1) comes **BEFORE** Briarwick (`Tamsin`, Bug, Gym 2).
+- **Geography v2 (SPINE Rev 18):** Ossaria north, Elowen centre, Lumen/Zenith/Nadir south, Isenmar west, Ashkaar east. War fought on land in Ossaria's **Glass Dunes** (not north sea). Zero generic "Route 1/Route 2" names.
+- **Dorian's Ace (Locked 2026-11-23):** **Meloetta** (`Smeargle, Chatot, Hisuian Zorua, Meloetta`; Grand Stage bans Relic Song via `:not_moves => [:RELICSONG]`; Pageant Bout v90 uses Lv 90 Meloetta).
+- **Gilded King Rename & Identity (Locked 2026-11-23/24):** Renamed from Theodric → **Gilded King Aurelius** (`GILDED_AURELIUS` / `AURELIUS`). Personality-driven sovereign (Gilgamesh poise, NO Gate-of-Babylon portals).
+- **Kestrel's Bespoke Class (Locked 2026-11-22):** **"Lone Blade"** (NOT "Fallen Heir", which spoils `KESTREL_FALLEN`).
+- **Juno's Design (SPINE Rev 12):** **Ever-Bloom** (never-wilting blossoms from her aunt's Bride Tree, wreath, veil-train, white dress).
+- **Canon Script Wording (Locked 2026-11-26):** All 769 playscript rewordings rejected; `story/*.md` words are sacred verbatim. Only the presentation layer (box cuts, `[name:]`, `[emote:]`, stage directions) was merged.
+- **No Main-Story Legendary Captures (Locked 2026-11-23):** Zero Legendary/Mythical/UB/Paradox captures before postgame (`S160`, enforced by Core `027_LegendaryGate.rb`). Ch10 Type: Null is promised (`NULL CRADLE KEY`, delivered postgame `PG_TYPENULL`); Ogerpon stays a story partner (`S223`, never in party; enters Juno's J4 team if `OGERPON_TRUSTED`).
+- **Festival of Champions Rule (SPINE Rev 5):** Every entrant met `>= 2` times by Act IV; sister-game cameos strictly optional sidequests (`design/CAMEOS.md`).
+- **Ch5 Shatter Lowlight Cutaway (Locked 2026-11-26):** `SH1_LOWLIGHT_CUTAWAY = false` (matches `story/24` — Dex stays for Map 608).
+- **Act & Chapter Cards (Locked 2026-11-26 & 2026-12-01):** Keep `END OF ACT` closing cards; drop redundant act-opening cards; Chapter Cards have **3 centered lines, NO location subtitle**; no `:CH22` Fallmorn card; `:CH23` Ruin card reads `RUIN ROUTE / — GILDED KING — / Every Type and None`.
+- **Plain-Speaker Portraits (Locked 2026-11-26):** Show portrait where art exists (`Coll`, `Calla`, `Hrothgar`, etc.); plain box where no art exists (`Hallgerd`, `Tavi`).
+- **Auto-Facing in Dialogue (Locked 2026-11-26):** `auto_face = :context` default (NPCs speaking to each other turn to face each other; lines answering PC keep facing PC; PC never auto-turned).
+
+---
+
+## 2. Combat, Fields, Bosses & Economy Locks
+- **`:FLOODED_DUNES` stays canon:** Never scrap it (`DESERT → FLOODED_DUNES → GLASS_DUNES` chain in Ch19).
+- **Mega Evolution & Z-Moves (SPINE Rev 19–23 + 2026-11-26):**
+  - One shared ring (Mega Ring from Bastian after Badge 13 + Z-Power on the same ring).
+  - **One Mega per *trainer*** in tag battles (`PrismfallMega::LIMIT = :trainer`, lore added in Bastian/Trials 114), **one Z-Move per *side***.
+  - Kestrel only Megas after receiving Morwen's Ring.
+- **Boss Difficulty & Tuning (Locked 2026-11-24 & 2026-11-26):**
+  - Multi-bar story bosses (Kyogre, Groudon, Giratina, Zekrom, Valen, Voss, Arceus) are **hard on purpose**; only **Casual** is eased.
+  - Perish Song, Destiny Bond, Endeavor, Pain Split blocked against multi-bar bosses; Leech Seed & Curse stay legal.
+  - Arceus & Valen retuned (2026-11-26/27) so a **prepared** team can win reliably (`Standard 15–40%`, `Hard 9–22%`, `Casual 82–100%`).
+- **Trainer Species Coverage (Reuben Rule 2026-11-25):** All **900/900** non-legendary species and **54/54** regional forms appear on generic trainers at plausible levels (`tools/trainer_gen/coverage.py`).
+- **Economy (Locked 2026-11-22):** Badge-gated stone/evo-item clerk + seeds in Marts + EXP Share at Tidewatch. `RARE_CANDY_EVOLVES_AT_CAP = false` by default (password-only).
+- **Post-Game Registry Rules (Locked 2026-11-26):** Tier 3 opens at 3 Tier-2 clears; T1-8 clears at 8 settled rumours; The Hush (Map 808) mutes battles too (`HUSH_MUTES_BATTLES = true`).
+
+---
+
+## 3. Art, Portraits & Pipeline Locks
+- **Non-Main Cast = ONE Portrait (`ID.png`) in Desolation Close-Up 3/4 Style** (Locked 2026-12-03, `prismfall-portrait-standard`).
+- **Cameo Portraits = Option 1** (untouched 1:1 VS cut-in crops for 7 cameos; untouched originals for `SHIV`/`NOVA`/`GARRET`).
+- **Approved / Untouchable Cameo Battle Anim:** `Nova` (`FESTIVAL_NOVA`). All other 9 cameos upgraded to **V5 True B2W2 Keyframe Pipeline** (2026-12-05 feedback: Melia Karma Files V14 `CharPosterMelia_4` lore lock; Alexandra full 2D overhaul + `CharPosterAlexandra` cut-in Options A/B; Shiv Deso open-arms → seamless VS cut-in pose, NO N; Garret Deso → slow official B2W2 Clay hat-tip; Venam fiery energy; Shelly/Amaria/Titania/Lin elevated B2W2).
+- **In-Engine Cutscenes Only:** Zero `.ogv` movies (`017_AdvancedAnimations.rb` + single-frame Story CGs).
+- **Dynamic Title Screens:** Signed off (`223_locked_dynamic_title_screens_proof.png`); `Scene_Intro` hook still pending Claude wiring.
+- **Playable Protagonists `PLAYER_C`–`PLAYER_F`:** Art suite 100% complete (`3bc44fd8`); wiring deferred pending Reuben's call on the 6-way intro selection UI.
+- **City Identity / Relics Proposal (`2026-12-02`):** Parked for Reuben's decision (new held-item system + Pokémon-only sanctuary).

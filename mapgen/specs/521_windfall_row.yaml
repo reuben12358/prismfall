@@ -165,7 +165,7 @@ events:
     trigger: action
     commands:
     - 'Coll: Want your partner to learn to headbutt trees? Things fall out. Usually Pokémon. Once, a boot.'
-    - &id003 {script: 'pbMoveTutorChoice(:HEADBUTT)'}
+    - &id003 {script: 'pbMoveTutorChoose(:HEADBUTT)'}
   - cond: {switch: CH1_ORCHARD_DONE}
     graphic: *id002
     trigger: action

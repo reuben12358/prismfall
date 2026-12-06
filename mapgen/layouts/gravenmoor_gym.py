@@ -931,10 +931,10 @@ def build_390():
               'pages': [{'trigger': 'action', 'commands': [{'script': lectern_ruby}]}]})
 
     candle_defs = [
-        (0, 'Chapel Candle West', (18, 15), 'I. Keep him.'),
-        (1, 'Chapel Candle North', (19, 14), 'II. Keep the other one.'),
-        (2, 'Chapel Candle East', (20, 15), 'III. Keep the ferryman\'s lamp lit.'),
-        (3, 'Chapel Candle South', (19, 16), 'IV. I will carry the name. — M.'),
+        (0, 'Chapel Candle West', (17, 15), 'I. Keep him.'),
+        (1, 'Chapel Candle North', (19, 13), 'II. Keep the other one.'),
+        (2, 'Chapel Candle East', (21, 15), 'III. Keep the ferryman\'s lamp lit.'),
+        (3, 'Chapel Candle South', (19, 17), 'IV. I will carry the name. — M.'),
     ]
     for idx, cname, cpos, cline in candle_defs:
         c_ruby = (
@@ -2049,10 +2049,9 @@ def build_394():
         '  pbMessage(_INTL("\\\\pf[YSOLDE,sad]Ysolde: I\'m going to fight you, and then he\'s going to do something I can\'t stop."))\n'
         '  pbMessage(_INTL("\\\\pf[YSOLDE,sad]Ysolde: I want you to know I tried. Win, please. It\'ll be easier for you after."))\n'
         '  win = if defined?(Prismfall) && Prismfall.respond_to?(:gym_battle) && defined?(pfm_gym)\n'
-        '          Prismfall.gym_battle(pfm_gym(:LEADER_YSOLDE), double: true)\n'
+        '          Prismfall.gym_battle(pfm_gym(:LEADER_YSOLDE))\n'
         '        else\n'
         '          setBattleRule("field", :HOLLOW_CATHEDRAL)\n'
-        '          setBattleRule("double")\n'
         '          TrainerBattle.start(:LEADER_YSOLDE, "Ysolde")\n'
         '        end\n'
         '  if win\n'
@@ -2062,8 +2061,6 @@ def build_394():
         '    elsif $player && $player.badges\n'
         '      $player.badges[13] = true\n'
         '    end\n'
-        '    pfm_gym_win(:LEADER_YSOLDE) if defined?(pfm_gym_win)\n'
-        '    pbMEPlay("Badge get") rescue nil\n'
         '    pbMessage(_INTL("You received the KNELL BADGE from Warden Ysolde Ashgrave!"))\n'
         '    pbReceiveItem(:TM30)\n'
         '    pbSEPlay("Anim/HealBell", 65, 72) rescue nil\n'

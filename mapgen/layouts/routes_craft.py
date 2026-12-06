@@ -582,8 +582,11 @@ def build_541():
               {'if': 'pfm?(:crab_ring)', 'then': ["Ring Boss: Champion of the mudflat! The bucket's yours. The glory's mine."],
                'else': ['Ring Boss: Crabrawler ring! Three bouts, no biting, best of three, winner gets the bucket!',
                         {'choices': ['Step into the ring.', 'Not now.'], 'cancel': 2, 'branches': [
-                            [{'if': 'WildBattle.start(:CRABRAWLER, 15)', 'then': [
+                            [{'script': 'setBattleRule("cannotRun")'},
+                             {'if': 'WildBattle.start(:CRABRAWLER, 15)', 'then': [
+                                {'script': 'setBattleRule("cannotRun")'},
                                 {'if': 'WildBattle.start(:CRABRAWLER, 15)', 'then': [
+                                    {'script': 'setBattleRule("cannotRun")'},
                                     {'if': 'WildBattle.start(:CRABRAWLER, 16)', 'then': [
                                         "Ring Boss: Champion! Here's the bucket.", '(It contains a KING\'S ROCK.)',
                                         {'script': 'pbReceiveItem(:KINGSROCK)'}, {'script': 'pfm_set(:crab_ring)'}],

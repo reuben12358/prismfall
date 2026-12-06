@@ -617,7 +617,7 @@ def build():
             "FIELD NOTES: THE BLEED - unstable. Borrows effects from other fields. Do not trust the ground.",
             "The Wurmple stops grinding. It looks at you. Then it curls up against your shoe and goes to sleep.",
             "The rest of the swarm settles in the branches, one by one.", setk('SWARM'), {'selfswitch': ['A', True]}]},
-        {'cond': {'self': 'A'}, 'graphic': {'sprite': 'Followers/WURMPLE', 'dir': 'down'}, 'move': 'fixed', 'through': True,
+        {'cond': {'self': 'A'}, 'graphic': {'sprite': 'Followers/WURMPLE', 'dir': 'down'}, 'move': 'fixed',
          'commands': ["It's asleep. Its crystal hums, very quietly, in time with your breathing."]}]})
     E.append({'type': 'event', 'name': 'Wild Carbink', 'at': P['carbink'], 'pages': [
         {'graphic': {'sprite': 'Followers/CARBINK', 'dir': 'left'}, 'commands': [

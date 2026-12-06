@@ -112,7 +112,9 @@ events:
       - Its wings are panes of glass. The eye-spots are the only things on it still moving.
       - {script: 'setBattleRule("field", :BLEED)
 
-          setBattleRule("canLose")'}
+          setBattleRule("canLose")
+
+          setBattleRule("cannotRun")'}
       - if: WildBattle.start(:MASQUERAIN, 19)
         then:
         - The Masquerain folds its glass wings and settles on the water. The ringing stops.
@@ -124,7 +126,6 @@ events:
       else: [A glassed Masquerain hovers over the dew pond. It hasn't noticed you.]
   - cond: {self: A}
     graphic: {sprite: Followers/MASQUERAIN, dir: left}
-    through: true
     commands: ['It rests on the water, calm.']
 - type: trainer
   at: [31, 7]
