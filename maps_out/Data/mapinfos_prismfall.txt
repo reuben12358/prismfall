@@ -112,6 +112,8 @@
 261	260	Ironreach Pokémon Center
 262	260	Ironreach Mart
 263	260	The Iron Pit
+264	263	The Reliquary
+265	260	The Old Aurel Shafts
 270	260	Ironreach Gym - Entrance
 271	270	Ironreach Gym - Puzzle Room 1
 272	270	Ironreach Gym - Puzzle Room 2
@@ -304,6 +306,7 @@
 593	0	The Arc-Lamp Mile
 594	0	Wallshadow Row
 595	0	Coppice Ride
+596	590	Brassfall Union Hall
 600	0	The Brass Dunes
 601	0	The Rib Road
 602	594	Candle Down
@@ -470,9 +473,14 @@
 930	0	The Bone-Carters' Camp
 951	185	Meridian Spire - Service Lifts
 952	185	Meridian Spire - Plate Vault
+953	343	Lucent Athenaeum - The Glass Court
+954	953	Lucent Athenaeum - Court Undercroft
+955	344	The Mindscape - Lower Crownhaven
+956	955	The Mindscape - The Chapel
 959	196	Skyport Customs
 960	483	The Ledger Hall
 961	960	Glassed Orchard - Ruin
 962	960	Aurelia - Gilded Chain Foundry
 963	960	Crownhaven - Ruined Crown
+983	185	Meridian Spire - Voss's Office
 990	0	Prismfall Test Arena

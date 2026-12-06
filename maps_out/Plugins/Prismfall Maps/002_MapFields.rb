@@ -112,6 +112,8 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[261] = :NONE   # Ironreach Pokémon Center
   FieldEffects::MAP_FIELDS[262] = :NONE   # Ironreach Mart
   FieldEffects::MAP_FIELDS[263] = :COLOSSEUM   # The Iron Pit
+  FieldEffects::MAP_FIELDS[264] = :COLOSSEUM   # The Reliquary
+  FieldEffects::MAP_FIELDS[265] = :CAVE   # The Old Aurel Shafts
   FieldEffects::MAP_FIELDS[270] = :COLOSSEUM   # Ironreach Gym - Entrance
   FieldEffects::MAP_FIELDS[271] = :COLOSSEUM   # Ironreach Gym - Puzzle Room 1
   FieldEffects::MAP_FIELDS[272] = :COLOSSEUM   # Ironreach Gym - Puzzle Room 2
@@ -470,6 +472,10 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[930] = :DESERT   # The Bone-Carters' Camp
   FieldEffects::MAP_FIELDS[951] = :NEON_GRID   # Meridian Spire - Service Lifts
   FieldEffects::MAP_FIELDS[952] = :NEON_GRID   # Meridian Spire - Plate Vault
+  FieldEffects::MAP_FIELDS[953] = :MINDSCAPE   # Lucent Athenaeum - The Glass Court
+  FieldEffects::MAP_FIELDS[954] = :MINDSCAPE   # Lucent Athenaeum - Court Undercroft
+  FieldEffects::MAP_FIELDS[955] = :MINDSCAPE   # The Mindscape - Lower Crownhaven
+  FieldEffects::MAP_FIELDS[956] = :MINDSCAPE   # The Mindscape - The Chapel
   FieldEffects::MAP_FIELDS[959] = :NONE   # Skyport Customs
   FieldEffects::MAP_FIELDS[960] = :BLEED   # The Ledger Hall
   FieldEffects::MAP_FIELDS[961] = :BLEED   # Glassed Orchard - Ruin

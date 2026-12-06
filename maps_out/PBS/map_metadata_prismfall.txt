@@ -614,6 +614,12 @@ SnapEdges = true
 MapPosition = 0,16,13
 BattleBack = indoor3
 #-------------------------------
+[264]   # The Reliquary
+Name = The Reliquary
+#-------------------------------
+[265]   # The Old Aurel Shafts
+Name = The Old Aurel Shafts
+#-------------------------------
 [270]   # Ironreach Gym - Entrance
 Name = Ironreach Gym
 SnapEdges = true
@@ -1819,6 +1825,11 @@ Outdoor = true
 ShowArea = true
 MapPosition = 0,10,8
 BattleBack = field
+#-------------------------------
+[596]   # Brassfall Union Hall
+Name = Brassfall
+MapPosition = 0,7,7
+BattleBack = indoor1
 #-------------------------------
 [600]   # The Brass Dunes
 Name = The Brass Dunes
@@ -3067,6 +3078,26 @@ Name = Meridian Spire - Plate Vault
 MapPosition = 0,16,16
 SnapEdges = true
 #-------------------------------
+[953]   # Lucent Athenaeum - The Glass Court
+Name = Lucent
+MapPosition = 0,28,16
+BattleBack = indoor1
+#-------------------------------
+[954]   # Lucent Athenaeum - Court Undercroft
+Name = Lucent
+MapPosition = 0,28,16
+BattleBack = cave1
+#-------------------------------
+[955]   # The Mindscape - Lower Crownhaven
+Name = Lower Crownhaven, AF 290
+MapPosition = 0,14,9
+BattleBack = city1
+#-------------------------------
+[956]   # The Mindscape - The Chapel
+Name = Lower Crownhaven, AF 290
+MapPosition = 0,14,9
+BattleBack = indoor1
+#-------------------------------
 [959]   # Skyport Customs
 Name = Skyport Customs
 MapPosition = 0,19,14
@@ -3091,6 +3122,11 @@ Name = Crownhaven - Ruined Crown
 ShowArea = true
 Outdoor = true
 MapPosition = 0,14,9
+#-------------------------------
+[983]   # Meridian Spire - Voss's Office
+Name = Meridian Spire
+MapPosition = 0,16,16
+BattleBack = indoor1
 #-------------------------------
 [990]   # Prismfall Test Arena
 Name = Test Arena

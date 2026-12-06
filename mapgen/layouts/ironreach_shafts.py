@@ -121,6 +121,9 @@ SPECS = {
 
 
 def main():
+    # SUPERSEDED 2026-12-05: Gemini's layouts/story_places_v2.py owns 264 and 265 now (commit 8d62c7ea; same event
+    # names, exits and walkable cells). Running this would overwrite its dressing. Kept for reference only.
+    raise SystemExit('ironreach_shafts.py is superseded by layouts/story_places_v2.py (264, 265): not run')
     for mid, s in SPECS.items():
         a = s['build']()
         np.save(os.path.join(HERE, 'data', 'raw', '%d.npy' % mid), a)

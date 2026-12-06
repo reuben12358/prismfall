@@ -319,9 +319,18 @@ def build_596():
 BUILDERS = {983: build_983, 953: build_953, 954: build_954, 955: build_955, 956: build_956, 596: build_596}
 
 
+# 2026-12-05: Gemini's layouts/story_places_v2.py took over the visual layout of these five rooms (commit 8d62c7ea),
+# keeping every event name, exit and walkable cell the story layers use. Writing them from here again would overwrite
+# its dressing, so this script now only builds what v2 does not own (596 Brassfall Union Hall).
+V2_OWNED = {983, 953, 954, 955, 956}
+
+
 def main(which=None):
     sel = [int(x) for x in (which or [])] or sorted(BUILDERS)
     for mid in sel:
+        if mid in V2_OWNED:
+            print('skip map %d: owned by layouts/story_places_v2.py (Gemini visual pass)' % mid)
+            continue
         m, head = BUILDERS[mid]()
         m.write(mid, head, comment=TAG)
         if os.environ.get('SP_PREVIEW'):

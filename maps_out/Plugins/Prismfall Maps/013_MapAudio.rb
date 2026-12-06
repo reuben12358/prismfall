@@ -107,6 +107,8 @@ module PrismfallMaps
     261 => { :bgs => "" },   # Ironreach Pokémon Center
     262 => { :bgs => "" },   # Ironreach Mart
     263 => { :bgm => "Route - Nadir", :bgs => "Drip - Nadir", :bgs_volume => 30 },   # The Iron Pit
+    264 => { :bgm => "Route - Nadir", :bgs => "Drip - Nadir", :bgs_volume => 30 },   # The Reliquary
+    265 => { :bgm => "Route - Nadir", :bgs => "Drip - Nadir", :bgs_volume => 30 },   # The Old Aurel Shafts
     270 => { :bgm => "Gym - Warden Hall", :bgs => "Drip - Nadir", :bgs_volume => 25 },   # Ironreach Gym - Entrance
     271 => { :bgm => "Gym - Warden Hall", :bgs => "Drip - Nadir", :bgs_volume => 25 },   # Ironreach Gym - Puzzle Room 1
     272 => { :bgm => "Gym - Warden Hall", :bgs => "Drip - Nadir", :bgs_volume => 25 },   # Ironreach Gym - Puzzle Room 2
@@ -299,6 +301,7 @@ module PrismfallMaps
     593 => { :bgm => "Route - Borderlands", :bgs => "Machinery - Zenith", :bgs_volume => 35, :rain => true },   # The Arc-Lamp Mile
     594 => { :bgm => "Route - Elowen", :bgs => "", :rain => true },   # Wallshadow Row
     595 => { :bgm => "Route - Elowen", :bgs => "Gossamer Deepwood", :bgs_volume => 45, :rain => true },   # Coppice Ride
+    596 => { :bgm => "Town - Isenmar", :bgs => "" },   # Brassfall Union Hall
     600 => { :bgm => "Route - Borderlands", :bgs => "Wind - Isenmar", :bgs_volume => 45 },   # The Brass Dunes
     601 => { :bgm => "Route - Ossaria", :bgs => "Wind - Isenmar", :bgs_volume => 60 },   # The Rib Road
     602 => { :bgm => "Route - Elowen", :bgs => "" },   # Candle Down
@@ -435,6 +438,11 @@ module PrismfallMaps
     930 => { :bgm => "Route - Ossaria", :bgs => "War - Distant Battle", :bgs_volume => 40, :rain => true },   # The Bone-Carters' Camp
     951 => { :bgm => "Route - Nadir", :bgs => "Machinery - Zenith", :bgs_volume => 65 },   # Meridian Spire - Service Lifts
     952 => { :bgm => "Mood - Tension", :bgs => "Glassfall Bleed", :bgs_volume => 55 },   # Meridian Spire - Plate Vault
+    953 => { :bgm => "Theme - Accord", :bgs => "" },   # Lucent Athenaeum - The Glass Court
+    954 => { :bgm => "Mood - Tension", :bgs => "Glassfall Bleed", :bgs_volume => 50 },   # Lucent Athenaeum - Court Undercroft
+    955 => { :bgm => "Town - Crownhaven", :bgm_volume => 45, :bgs => "" },   # The Mindscape - Lower Crownhaven
+    956 => { :bgs => "" },   # The Mindscape - The Chapel
+    983 => { :bgm => "Theme - Meridian", :bgm_volume => 70, :bgs => "Rain", :bgs_volume => 45 },   # Meridian Spire - Voss's Office
     990 => { :bgm => "Town - Crownhaven", :bgs => "" },   # Prismfall Test Arena
   }
   RAIN_BGS         = "Rain"

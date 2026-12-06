@@ -112,6 +112,8 @@ module PrismfallMaps
     261 => [4, 2, -2, 4],   # Ironreach Pokémon Center
     262 => [-4, -4, -2, 6],   # Ironreach Mart
     263 => [-6, -8, -4, 8],   # The Iron Pit
+    264 => [-10, -14, -8, 12],   # The Reliquary
+    265 => [-24, -22, -10, 30],   # The Old Aurel Shafts
     270 => [-4, -6, -4, 6],   # Ironreach Gym - Entrance
     271 => [-4, -6, -4, 6],   # Ironreach Gym - Puzzle Room 1
     272 => [-4, -6, -4, 6],   # Ironreach Gym - Puzzle Room 2
@@ -301,6 +303,7 @@ module PrismfallMaps
     593 => [4, 2, -2, 0],   # The Arc-Lamp Mile
     594 => [0, 2, -2, 0],   # Wallshadow Row
     595 => [2, 4, -2, 0],   # Coppice Ride
+    596 => [10, 2, -8, 6],   # Brassfall Union Hall
     600 => [16, 8, -8, 4],   # The Brass Dunes
     601 => [20, 4, -12, 6],   # The Rib Road
     602 => [8, 4, -4, 0],   # Candle Down
@@ -467,11 +470,16 @@ module PrismfallMaps
     930 => [14, 8, 0, 6],   # The Bone-Carters' Camp
     951 => [-14, -18, 8, 30],   # Meridian Spire - Service Lifts
     952 => [-12, -16, 16, 28],   # Meridian Spire - Plate Vault
+    953 => [-4, -2, 10, 14],   # Lucent Athenaeum - The Glass Court
+    954 => [-96, -84, -40, 70],   # Lucent Athenaeum - Court Undercroft
+    955 => [44, 40, 30, 0],   # The Mindscape - Lower Crownhaven
+    956 => [40, 36, 24, 0],   # The Mindscape - The Chapel
     959 => [-2, 0, 6, 2],   # Skyport Customs
     960 => [-18, -22, 16, 42],   # The Ledger Hall
     961 => [-22, -26, 26, 48],   # Glassed Orchard - Ruin
     962 => [14, -18, -10, 32],   # Aurelia - Gilded Chain Foundry
     963 => [10, -24, 18, 36],   # Crownhaven - Ruined Crown
+    983 => [-34, -30, 6, 20],   # Meridian Spire - Voss's Office
     990 => [4, 2, 6, 0],   # Prismfall Test Arena
   }
 
@@ -634,10 +642,13 @@ module PrismfallMaps
     926 => ["prismfall_seamist", 0, 30, 0, 200, 1, 0],   # The Glass Dunes
     951 => ["prismfall_cave", 0, 32, 1, 100, 1, 0],   # Meridian Spire - Service Lifts
     952 => ["prismfall_glass", 0, 36, 1, 200, 1, 0],   # Meridian Spire - Plate Vault
+    955 => ["prismfall_glass", 0, 40, 1, 200, 0, 0],   # The Mindscape - Lower Crownhaven
+    956 => ["prismfall_glass", 0, 36, 1, 200, 0, 0],   # The Mindscape - The Chapel
     960 => ["prismfall_glass", 0, 52, 1, 200, 1, 1],   # The Ledger Hall
     961 => ["prismfall_glass", 0, 68, 1, 200, 2, 1],   # Glassed Orchard - Ruin
     962 => ["prismfall_glass", 0, 44, 1, 200, 1, -1],   # Aurelia - Gilded Chain Foundry
     963 => ["prismfall_glass", 0, 56, 1, 200, 2, 1],   # Crownhaven - Ruined Crown
+    983 => ["prismfall_glass", 0, 24, 1, 200, 1, 0],   # Meridian Spire - Voss's Office
   }
 
   def self.apply_map_fog
