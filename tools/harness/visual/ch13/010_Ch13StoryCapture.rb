@@ -4,8 +4,8 @@
 # writes on 740): the road by its real exits (c13_travel, no teleport) 740 -> 741 -> 750 (751 the Circular) -> 602 ->
 # 603 -> 756 "The Scar" (0 -> 1) -> 752 -> 742 "Behind, Welcome" (1 -> 2) -> 743 "Don't Look Back" (2 -> 3, S134;
 # "Keep walking.") -> 755 -> 340. Re-tests from a hand-built start (never the verifying run): CH13_FROM=road (740, the
-# road only) | lucent (V134 3 at 340). The tribunal and the Fault still play on the stand-in sets 349 / 355 until the
-# map-building agent's Glass Court / undercroft / Mindscape land (its job, not this plan's).
+# road only) | lucent (V134 3 at 340). The Mindscape (955 / 956), the tribunal (953) and the Fault (953 -> 954) play in
+# their own rooms (story_places.py); the walk ends at dawn on 340 and writes ch13_end.rxdata.
 # Everything else is played on the built maps: 344 "Thinking Loudly" (-> 4) -> 340's gym door -> Gym 12 WALKED with
 # the reflection (350, 351, 352: the key presses of mapgen/puzzles/reflection.py's door-to-door routes, bumps and swaps
 # done by the engine) -> 354 Ilsa (auto-won; Candour Badge, TM29, -> 5) -> 344 the Mindscape (-> 6, S135) -> "Veil"
@@ -512,6 +512,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch13story")
       c13_fail("Act III did not close (V134 #{$game_variables[134]}, V101 #{$game_variables[101]}, V102 #{$game_variables[102]})") \
         if $game_variables[134] < 10 || $game_variables[101] != 4 || $game_variables[102] != 14
       c13_run(90, 90) { true }
+      c13_chain_save("ch13_end") if from == ""
       self.auto = false
       stop
       log("done")
