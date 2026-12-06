@@ -41,19 +41,25 @@ Learned from forensic pixel analysis of official B2W2 APNGs (Lance, Steven, Cher
 3. **Hold → Move → Settle → Hold Rhythm:** Hold `F0` long enough for the silhouette to read cleanly, transition smoothly, then animate ONLY secondary motion (cape hem, scarf, hair, single eye/Poké Ball glint) while the body stays frozen.
 4. **Slow & Poised, Never Frantic:** Especially for cameos — start from the character's **canonical default in-game pose**, keep the motion **basic, cool, and slow**, and preserve `100%` of their original silhouette/palette.
 5. **Eye Iris Check:** Always inspect faces at 1× battle size AND 6× zoom — never leave white eye slits without irises on rest frames (caught on `FESTIVAL_VENAM` frames 0–4 / 10–15).
-6. **Zero Random VFX Pop:** Never spawn cartoon 4-point sparkles, vanishing wings, or smoke clouds that pop out of thin air.
+6. **Zero Random VFX Pop:** Never spawn cartoon 4-point sparkles, vanishing wings, or smoke clouds that pop out of thin air without motivation (subtle, palette-matched glint/aura accents tied to a Poké Ball, steel weapon, or psychic palm are great when restrained).
+7. **V6 GOLDEN LAW — "PRESERVE THE ORIGINAL, THEN START MODIFICATIONS!" (Reuben, 2026-12-05):** **NEVER use `generate_image` (AI image generation) to generate Frames 1–15 of an existing pixel-art sprite!** AI redrawing after Frame 0 destroys the original artist's artstyle, pixel clusters, face likeness, body proportions (e.g. widening Melia, swapping Titania's cyber-arm, turning Amaria/Lin into different people), and line quality. Always build Frames 1–15 via **100% native `1×` (`80×80`) pixel-surgical animation** directly on top of the untouched original sprite, preserving face/torso/legs/outlines/palette 100% and moving ONLY the articulated parts using colors sampled strictly from `F0`.
 
 ---
 
 ## 4. Cameo Art Permanent Locks (NEVER Violate)
 - **10 Forefathers Cameos:** `Venam`, `Melia`, `Alexandra` (Rejuvenation); `Shelly`, `Amaria`, `Titania`, `Lin` (Reborn); `Shiv`, `Nova`, `Garret` (Desolation).
-- **Portraits:** Option 1 = untouched 1:1 VS cut-in crops for the 7 non-Desolation cameos; untouched Desolation originals for `SHIV`/`NOVA`/`GARRET`. **Never regenerate cameo portraits.**
-- **VS Busts:** `EBDX/VS/<NAME>.png` — **never overwrite** (Alexandra uses official Rejuv V14 `vsPlayer198`).
+- **Portraits:**
+  - `ALEXANDRA`: Locked to **Option A Poster portrait** (`CharPosterAlexandra` crop, Reuben 2026-12-05).
+  - `MELIA`: Karma Files V14 (`CharPosterMelia_4` crop).
+  - Other 5 non-Desolation cameos: untouched 1:1 VS cut-in crops; `SHIV`/`NOVA`/`GARRET`: untouched Desolation originals.
+- **VS Busts (`EBDX/VS/<NAME>.png`):**
+  - `ALEXANDRA`: Locked to **restored old `vsPlayer198` cut-in** (Reuben 2026-12-05).
+  - `MELIA`: Karma Files V14 (`CharPosterMelia_4` VS crop).
+  - All other 8 cameos: 100% untouched originals — **never overwrite**.
 - **Overworlds:** All 60 cameo OW sprites — **locked, never touch**.
 - **2D Battle Anims:**
-  - **Approved / Untouchable (7):** `FESTIVAL_VENAM`, `FESTIVAL_SHELLY`, `FESTIVAL_AMARIA`, `FESTIVAL_LIN`, `FESTIVAL_SHIV`, `FESTIVAL_NOVA`, `FESTIVAL_GARRET`.
-  - **Pending Reuben's Verdict:** `FESTIVAL_ALEXANDRA` (reworked to V4.3 Regal Open-Palm Command pose in `ac88bd65`).
-  - **Verify Status:** `FESTIVAL_MELIA` & `FESTIVAL_TITANIA` (reworked in V4.2 `236b_melia_alexandra_titania_v42_fix.gif` — confirm Reuben's sign-off alongside Alexandra V4.3).
+  - **Approved / Untouchable:** `FESTIVAL_NOVA` (100% untouched).
+  - **V6.2 Pixel-Preserving Surgical B2W2 Rebuild (Awaiting Reuben's Review in Studio `v3.8`):** `FESTIVAL_VENAM`, `FESTIVAL_SHELLY`, `FESTIVAL_MELIA`, `FESTIVAL_ALEXANDRA`, `FESTIVAL_AMARIA`, `FESTIVAL_TITANIA`, `FESTIVAL_GARRET`, `FESTIVAL_SHIV`, `FESTIVAL_LIN` — all 9 built at native `80×80` with ZERO AI redraw, exact original pixels preserved on every frame!
 
 ---
 
