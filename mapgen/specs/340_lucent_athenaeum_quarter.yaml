@@ -371,4 +371,41 @@ events:
     through: true
   at: [22, 12]
   story: ch13
+- type: event
+  name: South Coachway to the Grave Road (Ch14) 1
+  pages:
+  - commands: &id001
+    - if: ($game_variables[102].to_i >= 14)
+      then:
+      - {se: Door exit}
+      - transfer: {map: 772, x: 34, y: 61, dir: up}
+      else:
+      - {script: 'pbSEPlay("Player bump", 70, 70)'}
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+    trigger: touch
+    move: fixed
+    through: true
+  at: [22, 39]
+  story: ch14
+- type: event
+  name: South Coachway to the Grave Road (Ch14) 2
+  pages:
+  - commands: *id001
+    trigger: touch
+    move: fixed
+    through: true
+  at: [23, 39]
+  story: ch14
+- type: event
+  name: South Coachway to the Grave Road (Ch14) 3
+  pages:
+  - commands: *id001
+    trigger: touch
+    move: fixed
+    through: true
+  at: [24, 39]
+  story: ch14
 raw: data/raw/340.npy

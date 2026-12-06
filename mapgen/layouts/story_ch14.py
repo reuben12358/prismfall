@@ -13,6 +13,7 @@ narration played (move routes, fades, tones, SEs, pfm_* staging; mapgen/ruby/026
 016_Movies.rb registers no Ch14 scene, so RD-1 "The Ring Sings" is played on the tilemap here.
 
 CH14_STEP (V135, design/FLAGS.md), map by map:
+  340 Lucent             0       the South Coachway out onto the Grave Road (772), open from Chapter 14
   770 the Grave Glass    0 -> 1  (Gemini's Batch 6D) as you step up to the Glass at the north gate: the embalmer, "thin"
   360 "Sit Down"         1 -> 2  as you come up to the top lift-cage: the officer, Bastian, Pip drops in on a rope;
                                  "the long way" (a fade down into 363's top gallery)
@@ -60,7 +61,7 @@ Lv 49-55); they become the script's Gym 13 roster from routes.py (Dolph, Jacinth
 360's gemcutter Arabella (756 Kingsmead) becomes Opaline. Positions, sight and Gemini's hint lines stay.
 
 Run after cragholm_town.py / cragholm_gym.py / the Duneholt layouts (they rewrite these specs from scratch):
-    python3 -I layouts/story_ch14.py && python3 -I build.py 200 201 204 206 209 360 363 370 371 372 373 770 781 783 785 810 930 --no-preview"""
+    python3 -I layouts/story_ch14.py && python3 -I build.py 200 201 204 206 209 340 360 363 370 371 372 373 770 781 783 785 810 930 --no-preview"""
 import copy, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from story_early import P, N, S, IF, CH, MV, SW, page, ev
@@ -78,7 +79,8 @@ FILES = {770: '770_vigil.yaml', 200: '200_duneholt_terrace_bazaar.yaml', 201: '2
          363: '363_cragholm_lift_galleries.yaml', 370: '370_cragholm_gym_lamp_room.yaml',
          371: '371_cragholm_gym_prism_gallery.yaml', 372: '372_cragholm_gym_quarry.yaml',
          373: '373_cragholm_gym_warden_arena.yaml', 930: '930_bone_carters_camp.yaml', 781: '781_hindmoor.yaml',
-         783: '783_duneholt_undersands.yaml', 785: '785_darkglass_mine_b1f.yaml', 810: '810_the_dry_tide.yaml'}
+         783: '783_duneholt_undersands.yaml', 785: '785_darkglass_mine_b1f.yaml', 810: '810_the_dry_tide.yaml',
+         340: '340_lucent_athenaeum_quarter.yaml'}
 GYM13 = 'pfm_gym(:LEADER_BASTIAN)'
 OFFICER = 'trainer_MERIDIAN_DIRECTORATE'
 
@@ -1114,6 +1116,18 @@ TRACK_781 = [(38 + i, 63) for i in range(5)]
 TRACK_810 = [(34 + i, 0) for i in range(5)]
 
 
+# Lucent had no way out onto the Grave Road (772's South Coachway lands at 340 (23, 38); nothing led back): the
+# coachway at the foot of the Athenaeum Quarter, open from Chapter 14 (the Act III road stays shut: no words for it
+# in the script, so the tiles just don't give).
+COACHWAY = [IF('($game_variables[102].to_i >= 14)', [{'se': 'Door exit'}, to(772, 34, 61, 'up')],
+               [S('pbSEPlay("Player bump", 70, 70)'), BACK])]
+
+
+def events_340():
+    return [at(ev('South Coachway to the Grave Road (Ch14) %d' % (i + 1), page(COACHWAY, trigger='touch', through=True)), 22 + i, 39)
+            for i in range(3)]
+
+
 def events_781():
     out = [at(ev(HINDMOOR_EV, page([]), page(HINDMOOR, cond=V(12), trigger='autorun'), page([], cond=V(13))), 3, 0)]
     out += [at(ev('South Track to the Dry Tide (Ch14) %d' % (i + 1),
@@ -1148,6 +1162,7 @@ def main():
     print('map 209: %d events' % SL.patch(FILES[209], 209, events_209(), None, TAG))
     print('map 930: %d events' % SL.patch(FILES[930], 930, events_930(), None, TAG))
     print('map 785: %d events' % SL.patch(FILES[785], 785, events_785(), None, TAG))
+    print('map 340: %d events' % SL.patch(FILES[340], 340, events_340(), None, TAG))
     print('map 781: %d events' % SL.patch(FILES[781], 781, events_781(), None, TAG))
     print('map 810: %d events' % SL.patch(FILES[810], 810, events_810(), None, TAG))
     print('map 770: %d embalmer call(s) dropped' % drop_elector_call())
