@@ -43,11 +43,18 @@ Please remove all remaining Venam, Melia, and Alexandra trainer entries, quests,
 
 ---
 
-## 3. Confirmed Safe (DO NOT Delete) — Tilesets & Autotiles
+## 3. Verified 15-Category Audit (`https://rejuvenationgame.com/asset-usage-permissions`)
 
-Reuben confirmed directly from `https://rejuvenationgame.com/asset-usage-permissions`:
-> **tilesets/autotiles:** *"Fully free to copy and use. We do however highly recommend creating your own assets for these in the long run to give your game more of its own unique identity."*
+Fetched and audited directly against the official permissions page:
+1. **Explicitly ALLOWED (DO NOT Delete — keep credit to Rejuvenation Team in `docs/CREDITS.md`):**
+   - **Tilesets / Autotiles** (`PF Rejuv.png`, `PF Rejuv Halls.png`, `Prismfall Interior.png`, `RJ *.png`, `pfw_fx_flood.png`): *"Fully free to copy and use."*
+   - **Field effects, Fogs, Panoramas, Windowskins, Regular Pokémon sprites/icons, Non-End-of-Night Animations** (incl. `Animations/pfw_fx_*` PRAS FX), **Generic Characters/Trainer Classes** (`pfw_soldier_*`, `pfw_bone_carter`, `pfw_eirik`, `pfw_hrothgar` from `Grunt_1`/`knight`), and **Pokémon/Object Character sheets** (`pfw_kyogre_*`, `pfw_sealeo`, `pfw_houndoom`, `pfw_gyarados`, `pfw_beam_*`): all explicitly **free to copy and use**!
+2. **Restricted Categories Verified 100% CLEAN in `graphics/` & `audio/`:**
+   - **Named NPCs:** All 172 `VENAM`/`MELIA`/`ALEXANDRA` files purged; `0` other Rejuv named NPCs remain.
+   - **Restricted Battlebacks** (Cave, Forest, Zeight, GDC, Beach, Blacksteeple, School, Colosseum): Verified pixel-by-pixel that **ALL 19 corresponding Prismfall battlebacks** (`field_beach`, `field_colosseum*`, `field_grand_stage*`, `field_hollow_cathedral*`, `field_inverse`, `field_neon_grid*`, `field_new_moon*`, `field_silkwood`, `field_wildfire*`, `field_cave*`) are **ALREADY 100% original Gemini art** on BOTH `*_hd.png` (`864×693`) AND base `.png` (`384×308`) (`diff = 0.6–2.4`).
+   - **Custom Rejuv Music (`TRACKLIST.txt`), End of Night animation, Battle UI / Boss HP bars, Cthonic Malady / Petrify / Rejuv moves, Aevian / Rift / Karma Beasts, `Garufan-Regular` font, Crests, Custom CGs/Titles/UI:** All **0** hits in repo & engine.
+3. **Two Small Claude-Owned Follow-Ups for `docs/CREDITS.md` & `plugins/`:**
+   - **`docs/CREDITS.md` lines 137–171:** Please update the stale legacy battleback credit rows (`BEACH`, `COLOSSEUM`, `GRAND_STAGE`, `HOLLOW_CATHEDRAL`, `INVERSE`, `NEON_GRID`, `NEW_MOON`, `SILKWOOD`, `WILDFIRE`) so they accurately reflect that v5.2/v5.3 replaced those backgrounds 100% with original Prismfall art (instead of still listing `battlebgBeach`/`battlebgZeight`/`battlebgBlacksteepleIndoor`/`battlebgGDCCentralSquareNight`/`battlebgForest`/`battlebgColosseum`).
+   - **`plugins/Prismfall Cutscenes/Graphics/Pictures/pfw_glass_dunes.png` (`docs/CREDITS.md` L259):** Rejuv's page forbids copying *maps* (while tilesets are free). Please confirm `pfw_glass_dunes.png` uses only tileset pieces rather than copied map sections from `Map631`/`Map373` (or swap in our own original `926_glass_dunes` render if needed).
 
-- **Keep all tilesets & autotiles intact** (`PF Rejuv.png`, `PF Rejuv Halls.png`, `Prismfall Interior.png`, `RJ *.png` autotiles) — do NOT delete or strip them (and keep proper credit in `docs/CREDITS.md`!).
-- **Battlebacks:** All 54 `*_hd.png` rooms are already original Gemini art; do NOT delete any battlebacks without verifying the exact rule for battlebacks on the permissions page first.
 

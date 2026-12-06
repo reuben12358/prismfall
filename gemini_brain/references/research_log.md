@@ -88,3 +88,25 @@
   - `design/EVENT_POKEMON.md` (52 entries) & `design/TRIALS_QUESTS.md` (111 entries): Zero overlap — Gimmighoul (`AN_GIMMIGHOUL_COINS`), Charcadet, Deino, and G-Yamask already have quests, while `POKEMON_AVAILABILITY.md` L48's bare `Spiritomb` and `Larvesta` statics can be cleanly elevated into full Pokédex-lore quests.
   - `design/warden_gates.json` (SPINE Rev 16): Curated 11-quest *"Myths of Velmora"* roster (`Froslass`, `Spiritomb`, `Mimikyu`, `Basculegion`, `Absol`, `Volcarona`, `Hisuian Zoroark`, `Chandelure`, `Annihilape`, `Aegislash`, `Kingambit`) audited against Warden `b+1`/`b+2` type-answer horizons across all 8 kingdoms.
 
+### 2026-12-06 — Official Pokémon Rejuvenation Asset Usage Permissions (Verbatim 15-Category Audit)
+*Fetched directly from `https://rejuvenationgame.com/asset-usage-permissions` via `curl -A` (Squarespace requires a browser User-Agent; `google:browse` is blocked on this domain). Always credit the Rejuvenation Team when using any permitted assets.*
+
+| Category | Official Rejuvenation Rule (`rejuvenationgame.com/asset-usage-permissions`) | Prismfall Repo Audit (2026-12-06) |
+| :--- | :--- | :--- |
+| **Field effects** | **Fully free to copy and use.** | ✅ Compliant. |
+| **audio/music** | **LIMITED USE:** Custom tracks listed in `TRACKLIST.txt` are **NOT** allowed. Everything else is free. | ✅ `0` Rejuv custom tracks in `audio/` or live engine; unused `rejuv_*` audition clips purged; Claude proposal cleans `AUDIO_SOUNDTRACK_PLAN.md`. |
+| **battlebacks** | **LIMITED USE:** **NOT allowed:** Cave, Forest, Zeight, Grand Dream City, Beach, Blacksteeple, School, Colosseum battle backgrounds. Concert field backgrounds are exempt. Everything else (incl. enemy/player bases) is free. | ✅ **ALREADY 100% COMPLIANT:** All 19 fields across those restricted categories (`Beach`, `Colosseum`, `Grand Stage`, `Hollow Cathedral`, `Inverse`, `Neon Grid`, `New Moon`, `Silkwood`, `Wildfire`, `Cave`) have `diff 0.6–2.4` between base `.png` and our original Gemini `*_hd.png` repaints (zero Rejuv pixels shipped). Only stale legacy rows in `docs/CREDITS.md` need updating by Claude! |
+| **animations** | **End Of Night** animation (in `Characters`) is **NOT** allowed. Everything else is free. | ✅ `0` End of Night files. War cutscene PRAS FX (`pfw_fx_*`) are explicitly free (with credit). |
+| **BATTLE SYSTEM** | **NOT allowed:** Battle UI (incl. boss HP bars; shields/type bar fine), Rejuv-unique moves (in name / Cthonic Malady & petrify effect), Rejuv-exclusive Pokémon (Aevian, Rift, Karma Beasts). Field effects free. | ✅ `0` Rejuv Battle UI (all UI Waves 1–11 original Prismfall), `0` Cthonic Malady/petrify/Arenite Wall/Desert's Mark, `0` Aevian/Rift/Karma Beasts. |
+| **tilesets/autotiles** | **Fully free to copy and use** (recommended to create your own in the long run for unique identity). | ✅ **100% ALLOWED — DO NOT DELETE.** Keep `PF Rejuv.png` (120+ hero buildings already replaced with original Gen 5 art), `PF Rejuv Halls.png`, `Prismfall Interior.png`, `RJ *.png` autotiles, and credit Rejuvenation Team. |
+| **POKÉMON SPRITES/ICONS** | **LIMITED USE:** Rejuv-exclusive custom Pokémon (Aevian, Rift, Karma Beasts) **NOT** allowed. Regular/official Pokémon sprites & icons free (incl. newer gens). | ✅ `0` Aevian/Rift/Karma Beast sprites. |
+| **CHARACTERS / TRAINERS** | **LIMITED USE:** **Named NPC sprites (VS/Battle/Overworld) NOT allowed** to be directly copied (must be mostly unrecognizable if edited as base). **Generic characters & trainer classes (Battle/Overworld)** and **other `Characters/` assets (Pokémon, objects/animations)** are **free to copy and use**. | ✅ **PURGED (`c4cf93e3`):** All 172 `VENAM`, `MELIA`, `ALEXANDRA` files removed; `0` other Rejuv named NPCs in `graphics/`. War cutscene generic soldiers (`Grunt_1`/`knight`) and Pokémon followers (`pkmn_*`) are explicitly free (with credit). |
+| **Fogs** | **Fully free to copy and use.** | ✅ Compliant. |
+| **FONTS** | **LIMITED USE:** Do **NOT** copy `Garufan-Regular`. Everything else is free. | ✅ `0` Garufan font files (only standard Essentials `power *.ttf`). |
+| **ITEMS** | **LIMITED USE:** **Crests** (name/icons/terminology) **NOT** allowed. Everything else is free. | ✅ `0` Crests in `pbs/items.txt` or `graphics/Items/`. |
+| **maps** | **NOT allowed to be copied.** Map your own areas. | ✅ All 485 Velmora maps are 100% original. *(Flagged Claude's `plugins/Prismfall Cutscenes/Graphics/Pictures/pfw_glass_dunes.png` for Claude to confirm it uses only tiles rather than copied map layouts.)* |
+| **panoramas** | **Fully free to copy and use** (recommended not to use location-based panoramas). | ✅ All Prismfall panoramas are original Velmora skyboxes. |
+| **windowskins** | **Fully free to copy and use.** | ✅ Compliant. |
+| **Pictures / Custom UI** | **NOT allowed:** Custom character/CG artwork (incl. title screens), Battle UI, Character select, Intro cutscene, Difficulty select graphics. | ✅ 100% original Prismfall title screens, CGs, UI, and character select. |
+
+
