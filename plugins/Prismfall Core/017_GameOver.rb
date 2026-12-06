@@ -89,22 +89,35 @@ class PrismfallGameOverScene
     end
   end
 
+  # How many lines the epitaph wraps to at this width (the layout below has room for three at its normal height).
+  def epitaph_lines(bmp, epitaph, width)
+    return 0 if epitaph.empty?
+    chars = getFormattedText(bmp, 0, 0, width, -1, "<ac>" + epitaph + "</ac>", 32)
+    return [chars.map { |c| c[2] }.uniq.length, 1].max
+  rescue StandardError
+    return 3
+  end
+
   def draw_text(bmp)
     w = Graphics.width
     gm = Prismfall::GameOver
-    pbSetSmallFont(bmp)
-    pbDrawTextPositions(bmp, [[_INTL("GAME OVER"), w / 2, 70, :center, gm::DIM_COLOR, gm::SHADOW_COLOR]])
-    pbSetSystemFont(bmp)
-    bmp.font.size = 40
-    pbDrawTextPositions(bmp, [[_INTL(@data[:title].to_s), w / 2, 96, :center, gm::TITLE_COLOR, gm::SHADOW_COLOR]])
     pbSetSystemFont(bmp)
     epitaph = _INTL(@data[:epitaph].to_s)
-    drawFormattedTextEx(bmp, 48, 160, w - 96, "<ac>" + epitaph + "</ac>", gm::TEXT_COLOR, gm::SHADOW_COLOR) if !epitaph.empty?
+    # A fourth (or fifth) epitaph line ran into the Ledger note below it (Weather, Somebody Else's Story, Long Live the
+    # King). The heading and epitaph move up by a line for each line past three; the note and the options stay put.
+    up = [[epitaph_lines(bmp, epitaph, w - 96) - 3, 0].max * 30, 60].min
+    pbSetSmallFont(bmp)
+    pbDrawTextPositions(bmp, [[_INTL("GAME OVER"), w / 2, 70 - up, :center, gm::DIM_COLOR, gm::SHADOW_COLOR]])
+    pbSetSystemFont(bmp)
+    bmp.font.size = 40
+    pbDrawTextPositions(bmp, [[_INTL(@data[:title].to_s), w / 2, 96 - up, :center, gm::TITLE_COLOR, gm::SHADOW_COLOR]])
+    pbSetSystemFont(bmp)
+    drawFormattedTextEx(bmp, 48, 160 - up, w - 96, "<ac>" + epitaph + "</ac>", gm::TEXT_COLOR, gm::SHADOW_COLOR) if !epitaph.empty?
     pbSetSmallFont(bmp)
     found, total = Prismfall::Ledger.ruin_progress
     note = (@first_time) ? _INTL("A new entry was written in the Ledger. ({1}/{2})", found, total) :
                            _INTL("Ledger: {1}/{2}", found, total)
-    pbDrawTextPositions(bmp, [[note, w / 2, 262, :center, gm::DIM_COLOR, gm::SHADOW_COLOR]])
+    pbDrawTextPositions(bmp, [[note, w / 2, (up > 0) ? 266 : 262, :center, gm::DIM_COLOR, gm::SHADOW_COLOR]])
   end
 
   def draw_options(bmp, index, options)
