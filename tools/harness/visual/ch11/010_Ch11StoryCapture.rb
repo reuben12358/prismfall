@@ -308,7 +308,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rimeholt11")
     end
 
     def c11_shots_on(name)
-      return if ENV["CH11_SHOTS"] != "1"
+      want = ENV["CH11_SHOTS"].to_s                       # "1" = every beat, or a list of the beats' names
+      return if want != "1" && !want.split(",").include?(name)
       self.every = [(ENV["CH11_EVERY"] || 30).to_i, 30].max
       record(name)
     end
@@ -438,7 +439,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rimeholt11")
       c11_travel([280, 284, 693], "out through the Kingsgate")
       log("RESULT the sergeant: seen=#{pfm?(:ch11_kingsgate).inspect}")
       # --- the Hart Road: 682 -> 700 (speech one) -> 701 (the first snow) -> 704 -> 705 "Those Aren't Caravans" (0 -> 1)
-      c11_travel([682, 700, 701, 704, 705], "the Hart Road")
+      c11_travel([682, 700, 701, 704], "the Hart Road")
+      stop
+      c11_shot("ch11_caravans")
+      c11_travel([705], "up to the summit")
       stop
       c11_wait_step(1, "those aren't caravans", 9000)
       log("RESULT war_warning=#{pf_choice(:war_warning).inspect} speech1=#{pfm?(:ch11_speech1).inspect} snow=#{pfm?(:ch11_first_snow).inspect}")
@@ -536,7 +540,9 @@ if ENV["DEMO_PLAN"].to_s.start_with?("rimeholt11")
       c11_settle(9000)                               # Chapter 12 opens on the mail-ship's arrival (story_ch12.py): let it play out
       log("RESULT after the mail-ship's arrival: CH12_STEP=#{$game_variables[133]} #{c11_state}")
       self.auto = false
-      c11_chain_save("ch11_end") if from == ""
+      resume = (ENV["CH11_RESUME"] == "1")                 # as ch10/010: finishing a cut-off walk from its own mid save
+      log("RESULT resumed from ch11_mid_#{from}, written earlier by this same walk from ch10_end: two sittings, one chain") if resume && from != ""
+      c11_chain_save("ch11_end") if from == "" || resume
       stop
       log("done")
     end

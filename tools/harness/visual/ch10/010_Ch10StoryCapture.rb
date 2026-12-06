@@ -454,7 +454,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch10story")
       c10_fail("the chapter did not close") if $game_variables[131] < 12 || $game_variables[102] != 11
       c10_settle(6000)                                  # on waking, Ch11 opens here ("Walking Papers"): let it finish before saving
       self.auto = false
-      c10_chain_save("ch10_end") if from == ""
+      # CH10_RESUME=1: a walk cut off by the machine is finished from the mid-chapter save that SAME walk wrote
+      resume = (ENV["CH10_RESUME"] == "1")
+      log("RESULT resumed from ch10_mid_#{from}, written earlier by this same walk from ch9_end: two sittings, one chain") if resume && from != ""
+      c10_chain_save("ch10_end") if from == "" || resume
       stop
       log("done")
     end
