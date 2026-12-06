@@ -941,7 +941,10 @@ ZAINAB_930 = [N('Zainab', "There are dead in the steam-glass west of Duneholt. T
 
 
 def events_930():
-    return [at(ev('Zainab (carters\' fire)', page([], through=True), page(ZAINAB_930, 'ZAINAB', 'down', cond=V(10))), 22, 12)]
+    # 810's West Gate lands at the camp's east side (42, 17) and nothing led back: the track out, three tiles wide
+    out = [at(ev('East Track to the Dry Tide (Ch14) %d' % (i + 1), page([to(810, 1, 29, 'right')], trigger='touch', through=True)), 43, 15 + i)
+           for i in range(3)]
+    return out + [at(ev('Zainab (carters\' fire)', page([], through=True), page(ZAINAB_930, 'ZAINAB', 'down', cond=V(10))), 22, 12)]
 
 
 # ============================================================================================ 785 the Darkglass gallery
