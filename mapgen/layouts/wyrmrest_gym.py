@@ -1093,7 +1093,7 @@ def build_470():
     _write_gym_spec(470, Lr, {
         'id': 470, 'name': 'Wyrmrest Gym - Entrance', 'parent': 460,
         'bgm': 'Gym', 'field': FIELD,
-        'map_audio': {'bgm': 'Gym', 'bgs': ''},
+        'map_audio': {'bgm': 'Gym - Warden Hall', 'bgs': ''},
         'tone': [8, -4, -10, 4],
         'metadata': {'Name': 'Wyrmrest Gym - Entrance', 'SnapEdges': True,
                      'MapPosition': WYRMREST_POS, 'BattleBack': 'indoor1'},
@@ -1368,7 +1368,7 @@ def build_471():
     _write_gym_spec(471, Lr, {
         'id': 471, 'name': 'Wyrmrest Gym - Puzzle Room 1', 'parent': 470,
         'bgm': 'Gym', 'field': FIELD,
-        'map_audio': {'bgm': 'Gym', 'bgs': ''},
+        'map_audio': {'bgm': 'Gym - Warden Hall', 'bgs': ''},
         'tone': [12, -4, -12, 4],
         'metadata': {'Name': 'Wyrmrest Gym - Puzzle Room 1', 'SnapEdges': True,
                      'MapPosition': WYRMREST_POS, 'BattleBack': 'indoor1'},
@@ -1557,7 +1557,7 @@ def build_472():
     _write_gym_spec(472, Lr, {
         'id': 472, 'name': 'Wyrmrest Gym - Puzzle Room 2', 'parent': 470,
         'bgm': 'Gym', 'field': FIELD,
-        'map_audio': {'bgm': 'Gym', 'bgs': ''},
+        'map_audio': {'bgm': 'Gym - Warden Hall', 'bgs': ''},
         'tone': [8, -6, -8, 4],
         'metadata': {'Name': 'Wyrmrest Gym - Puzzle Room 2', 'SnapEdges': True,
                      'MapPosition': WYRMREST_POS, 'BattleBack': 'indoor1'},
@@ -1868,7 +1868,7 @@ def build_473():
     _write_gym_spec(473, Lr, {
         'id': 473, 'name': 'Wyrmrest Gym - Puzzle Room 3', 'parent': 470,
         'bgm': 'Gym', 'field': FIELD,
-        'map_audio': {'bgm': 'Gym', 'bgs': ''},
+        'map_audio': {'bgm': 'Gym - Warden Hall', 'bgs': ''},
         'tone': [10, -4, -10, 4],
         'metadata': {'Name': 'Wyrmrest Gym - Puzzle Room 3', 'SnapEdges': True,
                      'MapPosition': WYRMREST_POS, 'BattleBack': 'indoor1'},
@@ -2009,7 +2009,7 @@ def build_474():
     _write_gym_spec(474, Lr, {
         'id': 474, 'name': 'Wyrmrest Gym - Warden Arena', 'parent': 470,
         'bgm': 'Gym', 'field': FIELD,
-        'map_audio': {'bgm': 'Gym', 'bgs': ''},
+        'map_audio': {'bgm': 'Gym - Warden Hall', 'bgs': ''},
         'tone': [12, -6, -12, 4],
         'metadata': {'Name': 'Wyrmrest Gym - Warden Arena', 'SnapEdges': True,
                      'MapPosition': WYRMREST_POS, 'BattleBack': 'indoor1'},

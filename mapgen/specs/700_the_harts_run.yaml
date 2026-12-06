@@ -19,27 +19,27 @@ events:
 - type: warp
   name: East Royal Gate to Verdance 1
   at: [139, 32]
-  to: {map: 280, x: 37, y: 74, dir: up}
+  to: {map: 280, x: 2, y: 46, dir: right}
   se: Door exit
 - type: warp
   name: East Royal Gate to Verdance 2
   at: [139, 33]
-  to: {map: 280, x: 37, y: 74, dir: up}
+  to: {map: 280, x: 2, y: 46, dir: right}
   se: Door exit
 - type: warp
   name: East Royal Gate to Verdance 3
   at: [139, 34]
-  to: {map: 280, x: 37, y: 74, dir: up}
+  to: {map: 280, x: 2, y: 46, dir: right}
   se: Door exit
 - type: warp
   name: East Royal Gate to Verdance 4
   at: [139, 35]
-  to: {map: 280, x: 37, y: 74, dir: up}
+  to: {map: 280, x: 2, y: 46, dir: right}
   se: Door exit
 - type: warp
   name: East Royal Gate to Verdance 5
   at: [139, 36]
-  to: {map: 280, x: 37, y: 74, dir: up}
+  to: {map: 280, x: 2, y: 46, dir: right}
   se: Door exit
 - type: warp
   name: West Downs Exit to The Hoarwood 1

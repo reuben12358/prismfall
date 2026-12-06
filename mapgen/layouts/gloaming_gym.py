@@ -909,7 +909,7 @@ def build_450():
     _write_gym_spec(450, Lr, {
         'id': 450, 'name': 'Gloaming Gym - Entrance', 'parent': 440,
         'bgm': 'Gym', 'field': FIELD,
-        'map_audio': {'bgm': 'Gym', 'bgs': ''},
+        'map_audio': {'bgm': 'Gym - Warden Hall', 'bgs': ''},
         'tone': [-10, -14, 10, 8],
         'metadata': {'Name': 'Gloaming Gym - Entrance', 'SnapEdges': True,
                      'MapPosition': GLOAM_POS, 'BattleBack': 'indoor1'},
@@ -1113,7 +1113,7 @@ def build_451():
     _write_gym_spec(451, Lr, {
         'id': 451, 'name': 'Gloaming Gym - Puzzle Room 1', 'parent': 450,
         'bgm': 'Gym', 'field': FIELD,
-        'map_audio': {'bgm': 'Gym', 'bgs': ''},
+        'map_audio': {'bgm': 'Gym - Warden Hall', 'bgs': ''},
         'tone': [-12, -16, 12, 10],
         'metadata': {'Name': 'Gloaming Gym - Puzzle Room 1', 'SnapEdges': True,
                      'MapPosition': GLOAM_POS, 'BattleBack': 'indoor1'},
@@ -1305,7 +1305,7 @@ def build_452():
     _write_gym_spec(452, Lr, {
         'id': 452, 'name': 'Gloaming Gym - Puzzle Room 2', 'parent': 450,
         'bgm': 'Gym', 'field': FIELD,
-        'map_audio': {'bgm': 'Gym', 'bgs': ''},
+        'map_audio': {'bgm': 'Gym - Warden Hall', 'bgs': ''},
         'tone': [-14, -18, 16, 12],
         'metadata': {'Name': 'Gloaming Gym - Puzzle Room 2', 'SnapEdges': True,
                      'MapPosition': GLOAM_POS, 'BattleBack': 'indoor1'},
@@ -1466,7 +1466,7 @@ def build_453():
     _write_gym_spec(453, Lr, {
         'id': 453, 'name': 'Gloaming Gym - Puzzle Room 3', 'parent': 450,
         'bgm': 'Gym', 'field': FIELD,
-        'map_audio': {'bgm': 'Gym', 'bgs': ''},
+        'map_audio': {'bgm': 'Gym - Warden Hall', 'bgs': ''},
         'tone': [-10, -14, 12, 8],
         'metadata': {'Name': 'Gloaming Gym - Puzzle Room 3', 'SnapEdges': True,
                      'MapPosition': GLOAM_POS, 'BattleBack': 'indoor1'},
@@ -1596,7 +1596,7 @@ def build_454():
     _write_gym_spec(454, Lr, {
         'id': 454, 'name': 'Gloaming Gym - Warden Arena', 'parent': 450,
         'bgm': 'Gym', 'field': FIELD,
-        'map_audio': {'bgm': 'Gym', 'bgs': ''},
+        'map_audio': {'bgm': 'Gym - Warden Hall', 'bgs': ''},
         'tone': [-14, -18, 18, 12],
         'metadata': {'Name': 'Gloaming Gym - Warden Arena', 'SnapEdges': True,
                      'MapPosition': GLOAM_POS, 'BattleBack': 'indoor1'},

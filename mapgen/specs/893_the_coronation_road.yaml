@@ -3,7 +3,7 @@ id: 893
 name: The Coronation Road
 bgm: Route 3
 field: GRAND_STAGE
-map_audio: {bgm: Route 3, bgs: ''}
+map_audio: {bgm: Route - Ashkaar, bgs: ''}
 tone: [8, 4, -2, 0]
 metadata:
   Name: The Coronation Road

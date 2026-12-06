@@ -647,7 +647,7 @@ def build_892():
         'name': "Dominar's Toll",
         'bgm': 'Route 3',
         'field': 'MOUNTAIN',
-        'map_audio': {'bgm': 'Route 3', 'bgs': ''},
+        'map_audio': {'bgm': 'Route - Ashkaar', 'bgs': ''},
         'tone': [10, 2, -6, 0],   # Sun-baked Ashkaar red-ochre mountain canyon glow
         'metadata': {
             'Name': "Dominar's Toll",
@@ -1065,7 +1065,7 @@ def build_880():
         'name': 'The Pilgrim Pass',
         'bgm': 'Ingido Plateau',
         'field': 'MOUNTAIN',
-        'map_audio': {'bgm': 'Ingido Plateau', 'bgs': ''},
+        'map_audio': {'bgm': 'Town - Crownhaven', 'bgs': ''},
         'tone': [4, 2, -4, 0],   # Crisp high-altitude golden alpine sunlight
         'metadata': {
             'Name': 'The Pilgrim Pass',
@@ -1383,7 +1383,7 @@ def build_890():
         'name': "Pilgrim's Rest",
         'bgm': 'Lerucean Town',
         'field': 'MOUNTAIN',
-        'map_audio': {'bgm': 'Lerucean Town', 'bgs': ''},
+        'map_audio': {'bgm': 'Town - Elowen', 'bgs': ''},
         'tone': [6, 2, -4, 0],
         'metadata': {
             'Name': "Pilgrim's Rest",

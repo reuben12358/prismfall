@@ -4,7 +4,7 @@ name: Gloaming Gym - Puzzle Room 1
 parent: 450
 bgm: Gym
 field: FAIRY_TALE
-map_audio: {bgm: Gym, bgs: ''}
+map_audio: {bgm: Gym - Warden Hall, bgs: ''}
 tone: [-12, -16, 12, 10]
 metadata:
   Name: Gloaming Gym - Puzzle Room 1

@@ -4,7 +4,7 @@ name: Wyrmrest Gym - Entrance
 parent: 460
 bgm: Gym
 field: DRAGONS_DEN
-map_audio: {bgm: Gym, bgs: ''}
+map_audio: {bgm: Gym - Warden Hall, bgs: ''}
 tone: [8, -4, -10, 4]
 metadata:
   Name: Wyrmrest Gym - Entrance

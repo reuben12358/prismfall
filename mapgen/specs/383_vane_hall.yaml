@@ -4,7 +4,7 @@ name: Vane Hall
 parent: 380
 bgm: Radio - Lullaby
 field: HOLLOW_CATHEDRAL
-map_audio: {bgm: Mood - Haunted, bgs: ''}
+map_audio: {bgm: Dungeon - Manor, bgs: ''}
 tone: [-24, -26, 12, 28]
 metadata:
   ShowArea: true

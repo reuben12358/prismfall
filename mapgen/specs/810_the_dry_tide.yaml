@@ -3,7 +3,7 @@ id: 810
 name: The Dry Tide
 parent: 200
 bgm: Route 3
-map_audio: {bgm: Route - Ossaria, bgs: Wind - Dry, bgs_volume: 55}
+map_audio: {bgm: Route - Ossaria, bgs: Wind - Isenmar, bgs_volume: 55}
 field: DESERT
 tone: [16, 8, -4, 6]
 metadata:

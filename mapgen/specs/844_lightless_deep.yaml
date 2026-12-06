@@ -3,7 +3,7 @@ id: 844
 name: Lightless Deep
 parent: 840
 bgm: Cave
-map_audio: {bgm: Cave, bgs: Drip - Nadir, bgs_volume: 45}
+map_audio: {bgm: Dungeon - Cave, bgs: Drip - Nadir, bgs_volume: 45}
 field: DARK_CRYSTAL
 tone: [24, -18, 22, 14]
 fog: {name: prismfall_spores, opacity: 38, blend: 1, zoom: 200, sx: 1, sy: 0}

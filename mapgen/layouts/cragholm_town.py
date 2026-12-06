@@ -2425,7 +2425,7 @@ def build_363():
         'parent': 360,
         'bgm': 'Cave - Deep',
         'field': 'CAVE',
-        'map_audio': {'bgm': 'Cave - Deep', 'bgs': ''},
+        'map_audio': {'bgm': 'Dungeon - Deep', 'bgs': ''},
         'tone': [-12, -14, -8, 6],
         'metadata': {
             'Name': 'Cragholm - Lift Galleries',

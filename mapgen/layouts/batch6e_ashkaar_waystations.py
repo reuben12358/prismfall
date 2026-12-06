@@ -1510,7 +1510,7 @@ def build_668():
         'name': 'Emberfall',
         'parent': 660,
         'bgm': 'Radio - Lullaby',
-        'map_audio': {'bgm': 'Radio - Lullaby', 'bgs': ''},
+        'map_audio': {'bgm': 'Mood - Mystery', 'bgs': ''},
         'field': 'BLEED',
         'tone': [-12, -4, 20, 18],
         'fog': {'name': 'prismfall_spores', 'opacity': 30, 'blend': 1, 'zoom': 180, 'sx': 1, 'sy': 0},

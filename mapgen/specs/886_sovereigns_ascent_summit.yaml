@@ -3,7 +3,7 @@ id: 886
 name: Sovereign's Ascent Summit
 bgm: Ingido Plateau
 field: MOUNTAIN
-map_audio: {bgm: Ingido Plateau, bgs: ''}
+map_audio: {bgm: Town - Crownhaven, bgs: ''}
 tone: [8, 6, 4, 0]
 metadata:
   Name: Sovereign's Ascent Summit

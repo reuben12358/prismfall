@@ -4,7 +4,7 @@ name: Cragholm Gym - Lamp Room
 parent: 360
 bgm: Gym
 field: CRYSTAL_CAVERN
-map_audio: {bgm: Gym, bgs: ''}
+map_audio: {bgm: Gym - Warden Hall, bgs: ''}
 tone: [-10, -12, 6, 8]
 metadata:
   Name: Cragholm Gym - Lamp Room

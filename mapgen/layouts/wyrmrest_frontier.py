@@ -436,7 +436,7 @@ def build_872():
         'name': 'The Wyrmspine',
         'bgm': 'Route 3',
         'field': 'DRAGONS_DEN',
-        'map_audio': {'bgm': 'Route 3', 'bgs': ''},
+        'map_audio': {'bgm': 'Route - Ashkaar', 'bgs': ''},
         'tone': [12, -2, -10, 4],   # Warm ember-red volcanic dragon-ridge sunlight!
         'metadata': {
             'Name': 'The Wyrmspine',
@@ -644,7 +644,7 @@ def build_864():
         'name': 'Wyrmscar Rift',
         'bgm': 'Cave',
         'field': 'CAVE',
-        'map_audio': {'bgm': 'Cave', 'bgs': ''},
+        'map_audio': {'bgm': 'Dungeon - Cave', 'bgs': ''},
         'tone': [8, -8, -12, 6],
         'fog': {'name': 'prismfall_cave', 'opacity': 36, 'blend': 0, 'zoom': 200, 'sx': 1, 'sy': 0},
         'metadata': {
@@ -963,7 +963,7 @@ def build_865():
         'name': 'Wyrmscar Depths',
         'bgm': 'Cave',
         'field': 'DRAGONS_DEN',
-        'map_audio': {'bgm': 'Cave', 'bgs': ''},
+        'map_audio': {'bgm': 'Dungeon - Cave', 'bgs': ''},
         'tone': [14, 4, -6, 2],   # Luminous white-gold & ember cathedral glow!
         'fog': {'name': 'prismfall_cave', 'opacity': 28, 'blend': 1, 'zoom': 200, 'sx': 0, 'sy': -1},
         'metadata': {
@@ -1223,7 +1223,7 @@ def build_868():
         'name': 'The Rainbow Scar',
         'bgm': 'Radio - Lullaby',
         'field': 'RAINBOW',
-        'map_audio': {'bgm': 'Radio - Lullaby', 'bgs': ''},
+        'map_audio': {'bgm': 'Mood - Mystery', 'bgs': ''},
         'tone': [10, 6, 16, 4],   # Luminous prismatic pastel-violet Bleed twilight!
         'fog': {'name': 'prismfall_glass', 'opacity': 42, 'blend': 1, 'zoom': 200, 'sx': 1, 'sy': -1},
         'metadata': {

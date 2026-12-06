@@ -3,7 +3,7 @@ id: 708
 name: The Bride Grove
 parent: 294
 bgm: Radio - Lullaby
-map_audio: {bgm: Bleed - Grove, bgs: Gossamer Deepwood, bgs_volume: 45}
+map_audio: {bgm: Mood - Mystery, bgs: Gossamer Deepwood, bgs_volume: 45}
 field: BLEED
 tone: [-10, 4, -4, 18]
 fog: {name: prismfall_spores, opacity: 30, blend: 1, zoom: 140, sx: 1, sy: 0}

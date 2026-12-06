@@ -1001,7 +1001,7 @@ def build_390():
     _write_gym_spec(390, Lr, {
         'id': 390, 'name': 'Gravenmoor Gym - Entrance', 'parent': 380,
         'bgm': 'Gym', 'field': FIELD,
-        'map_audio': {'bgm': 'Gym', 'bgs': ''},
+        'map_audio': {'bgm': 'Gym - Warden Hall', 'bgs': ''},
         'tone': [-16, -20, 12, 18],
         'metadata': {'Name': 'Gravenmoor Gym - Entrance', 'ShowArea': True, 'SnapEdges': True,
                      'MapPosition': GRAV_POS, 'BattleBack': 'indoor1'},
@@ -1389,7 +1389,7 @@ def build_391():
     _write_gym_spec(391, Lr, {
         'id': 391, 'name': 'Gravenmoor Gym - Puzzle Room 1', 'parent': 390,
         'bgm': 'Gym', 'field': FIELD,
-        'map_audio': {'bgm': 'Gym', 'bgs': ''},
+        'map_audio': {'bgm': 'Gym - Warden Hall', 'bgs': ''},
         'tone': [-12, -16, 4, 10],
         'metadata': {'Name': 'Gravenmoor Gym - Puzzle Room 1', 'SnapEdges': True,
                      'MapPosition': GRAV_POS, 'BattleBack': 'indoor1'},
@@ -1553,7 +1553,7 @@ def build_392():
     _write_gym_spec(392, Lr, {
         'id': 392, 'name': 'Gravenmoor Gym - Puzzle Room 2', 'parent': 390,
         'bgm': 'Gym', 'field': FIELD,
-        'map_audio': {'bgm': 'Gym', 'bgs': ''},
+        'map_audio': {'bgm': 'Gym - Warden Hall', 'bgs': ''},
         'tone': [-30, -26, 28, 34],
         'metadata': {'Name': 'Gravenmoor Gym - Puzzle Room 2', 'SnapEdges': True,
                      'MapPosition': GRAV_POS, 'BattleBack': 'indoor1'},
@@ -1911,7 +1911,7 @@ def build_393():
     _write_gym_spec(393, Lr, {
         'id': 393, 'name': 'Gravenmoor Gym - Puzzle Room 3', 'parent': 390,
         'bgm': 'Gym', 'field': FIELD,
-        'map_audio': {'bgm': 'Gym', 'bgs': ''},
+        'map_audio': {'bgm': 'Gym - Warden Hall', 'bgs': ''},
         'tone': [-14, -18, 10, 14],
         'metadata': {'Name': 'Gravenmoor Gym - Puzzle Room 3', 'SnapEdges': True,
                      'MapPosition': GRAV_POS, 'BattleBack': 'indoor1'},
@@ -2122,7 +2122,7 @@ def build_394():
     _write_gym_spec(394, Lr, {
         'id': 394, 'name': 'Gravenmoor Gym - Warden Arena', 'parent': 390,
         'bgm': 'Gym', 'field': FIELD,
-        'map_audio': {'bgm': 'Gym', 'bgs': ''},
+        'map_audio': {'bgm': 'Gym - Warden Hall', 'bgs': ''},
         'tone': [-18, -22, 14, 18],
         'metadata': {'Name': 'Gravenmoor Gym - Warden Arena', 'ShowArea': True, 'SnapEdges': True,
                      'MapPosition': GRAV_POS, 'BattleBack': 'indoor1'},

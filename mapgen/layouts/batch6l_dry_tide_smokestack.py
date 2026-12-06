@@ -485,7 +485,7 @@ def build_810():
         'name': 'The Dry Tide',
         'parent': 200,
         'bgm': 'Route 3',
-        'map_audio': {'bgm': 'Route - Ossaria', 'bgs': 'Wind - Dry', 'bgs_volume': 55},
+        'map_audio': {'bgm': 'Route - Ossaria', 'bgs': 'Wind - Isenmar', 'bgs_volume': 55},
         'field': 'DESERT',
         'tone': [16, 8, -4, 6],
         'metadata': {
@@ -851,7 +851,7 @@ def build_811():
         'name': 'The Smokestack Parade',
         'parent': 400,
         'bgm': 'Route 3',
-        'map_audio': {'bgm': 'Route - Zenith', 'bgs': 'Wind - Dry', 'bgs_volume': 45},
+        'map_audio': {'bgm': 'Route - Zenith', 'bgs': 'Wind - Isenmar', 'bgs_volume': 45},
         'field': 'FACTORY',
         'tone': [8, 2, -8, 10],
         'fog': {'name': 'prismfall_cave', 'opacity': 20, 'blend': 0, 'zoom': 200, 'sx': 1, 'sy': 0},

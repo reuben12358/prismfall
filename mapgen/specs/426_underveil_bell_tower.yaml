@@ -4,7 +4,7 @@ name: Underveil - Bell Tower of Aurel
 parent: 420
 bgm: Cave
 field: CAVE
-map_audio: {bgm: Cave, bgs: Drip - Nadir, bgs_volume: 30, rain: false}
+map_audio: {bgm: Dungeon - Cave, bgs: Drip - Nadir, bgs_volume: 30, rain: false}
 tone: [-24, -20, 10, 12]
 metadata:
   Name: Underveil - Bell Tower of Aurel

@@ -3,7 +3,7 @@ id: 811
 name: The Smokestack Parade
 parent: 400
 bgm: Route 3
-map_audio: {bgm: Route - Zenith, bgs: Wind - Dry, bgs_volume: 45}
+map_audio: {bgm: Route - Zenith, bgs: Wind - Isenmar, bgs_volume: 45}
 field: FACTORY
 tone: [8, 2, -8, 10]
 fog: {name: prismfall_cave, opacity: 20, blend: 0, zoom: 200, sx: 1, sy: 0}

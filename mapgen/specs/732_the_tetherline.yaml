@@ -3,7 +3,7 @@ id: 732
 name: The Tetherline
 parent: 323
 bgm: Route 3
-map_audio: {bgm: Route - Zenith, bgs: Wind - Cold, bgs_volume: 65}
+map_audio: {bgm: Route - Zenith, bgs: Wind - Isenmar, bgs_volume: 65}
 field: STORMFRONT
 tone: [-10, -6, 16, 10]
 fog: {name: prismfall_seamist, opacity: 30, blend: 0, zoom: 200, sx: 3, sy: 0}

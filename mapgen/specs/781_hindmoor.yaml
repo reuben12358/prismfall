@@ -3,7 +3,7 @@ id: 781
 name: Hindmoor
 parent: 770
 bgm: Radio - Lullaby
-map_audio: {bgm: Route - Antumbra, bgs: Wind - Cold, bgs_volume: 55}
+map_audio: {bgm: Route - Antumbra, bgs: Wind - Isenmar, bgs_volume: 55}
 field: INVERSE
 tone: [-22, -16, 18, 28]
 fog: {name: prismfall_glass, opacity: 30, blend: 0, zoom: 200, sx: -1, sy: 0}

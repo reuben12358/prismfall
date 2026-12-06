@@ -3,7 +3,7 @@ id: 380
 name: Gravenmoor
 bgm: Radio - Lullaby
 field: HOLLOW_CATHEDRAL
-map_audio: {bgm: Town - Gravenmoor, bgs: Moor Fog, bgs_volume: 35}
+map_audio: {bgm: Town - Antumbra, bgs: Glassfall Bleed, bgs_volume: 35}
 tone: [-20, -24, 14, 24]
 metadata:
   Outdoor: true

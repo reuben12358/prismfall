@@ -4,7 +4,7 @@ name: Gravenmoor Gym - Puzzle Room 3
 parent: 390
 bgm: Gym
 field: HOLLOW_CATHEDRAL
-map_audio: {bgm: Gym, bgs: ''}
+map_audio: {bgm: Gym - Warden Hall, bgs: ''}
 tone: [-14, -18, 10, 14]
 metadata:
   Name: Gravenmoor Gym - Puzzle Room 3

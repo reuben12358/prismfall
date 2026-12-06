@@ -3,7 +3,7 @@ id: 741
 name: The Wired Wood
 parent: 750
 bgm: Route 2
-map_audio: {bgm: Route - Zenith, bgs: Forest, bgs_volume: 40}
+map_audio: {bgm: Route - Zenith, bgs: Gossamer Deepwood, bgs_volume: 40}
 field: SILKWOOD
 tone: [-4, 4, 2, 0]
 fog: {name: prismfall_spores, opacity: 20, blend: 0, zoom: 200, sx: 1, sy: 0}

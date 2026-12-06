@@ -3,7 +3,7 @@ id: 780
 name: The Jawbone Ridge
 parent: 360
 bgm: Route 2
-map_audio: {bgm: Route - Ossaria, bgs: Wind - Dry, bgs_volume: 55}
+map_audio: {bgm: Route - Ossaria, bgs: Wind - Isenmar, bgs_volume: 55}
 field: MOUNTAIN
 tone: [10, 4, -8, 10]
 metadata:

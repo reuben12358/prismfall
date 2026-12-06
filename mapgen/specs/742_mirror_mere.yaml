@@ -3,7 +3,7 @@ id: 742
 name: Mirror Mere
 parent: 753
 bgm: Radio - Lullaby
-map_audio: {bgm: Route - Antumbra, bgs: Water - Calm, bgs_volume: 35}
+map_audio: {bgm: Route - Antumbra, bgs: Saltmere Harbor, bgs_volume: 35}
 field: MINDSCAPE
 tone: [-12, -6, 18, 14]
 fog: {name: prismfall_glass, opacity: 28, blend: 0, zoom: 200, sx: 1, sy: 0}

@@ -3,7 +3,7 @@ id: 788
 name: Stonesleep
 parent: 360
 bgm: Radio - Lullaby
-map_audio: {bgm: Bleed - Quiet, bgs: Bleed - Hum, bgs_volume: 50}
+map_audio: {bgm: Mood - Mystery, bgs: Glassfall Bleed, bgs_volume: 50}
 field: BLEED
 tone: [-14, -6, 14, 26]
 fog: {name: prismfall_seamist, opacity: 26, blend: 0, zoom: 200, sx: 1, sy: 0}

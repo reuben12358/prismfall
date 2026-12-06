@@ -3,7 +3,7 @@ id: 864
 name: Wyrmscar Rift
 bgm: Cave
 field: CAVE
-map_audio: {bgm: Cave, bgs: ''}
+map_audio: {bgm: Dungeon - Cave, bgs: ''}
 tone: [8, -8, -12, 6]
 fog: {name: prismfall_cave, opacity: 36, blend: 0, zoom: 200, sx: 1, sy: 0}
 metadata:

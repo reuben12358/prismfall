@@ -3,7 +3,7 @@ id: 730
 name: Anchorhold
 parent: 721
 bgm: Lerucean Town
-map_audio: {bgm: Town - Isenmar, bgs: Wind - Cold, bgs_volume: 45}
+map_audio: {bgm: Town - Isenmar, bgs: Wind - Isenmar, bgs_volume: 45}
 field: SNOWY_MOUNTAIN
 tone: [-4, 0, 10, 4]
 fog: {name: prismfall_seamist, opacity: 20, blend: 1, zoom: 200, sx: -1, sy: 0}

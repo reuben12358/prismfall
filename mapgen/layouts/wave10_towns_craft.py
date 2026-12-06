@@ -1783,10 +1783,13 @@ def build_verdance_280():
             if m.cls[y, x] != '.':
                 continue
             outer = (x < 4 or x > W - 5 or y < 3 or y > H - 5)
-            # Keep Kingsgate approach (x=33..40, y=79..87) and Briar Hall crown (x=52..94, y=0..12) clear of border forest
+            # Keep Kingsgate approach (x=33..40, y=79..87), Briar Hall crown (x=52..94, y=0..12),
+            # and West Bridleway Gate to 700 The Hart's Run (x<=5, y=45..47) clear of border forest!
             if 32 <= x <= 41 and y >= 78:
                 outer = False
             if 51 <= x <= 95 and y <= 14:
+                outer = False
+            if x <= 5 and 45 <= y <= 47:
                 outer = False
             if outer:
                 m.cls[y, x] = 'T'
@@ -1816,9 +1819,10 @@ def build_verdance_280():
     m.rect(9, 25, 16, 6, 'f', only='.tTc')
     m.blob(18, 29, 10.5, 3.6, 'f', seed=5, rough=0.25, only='.tTc')
     m.lane([(21, 30), (30, 36), (39, 43), (44.5, 47)], c='f', w=3.6, seed=6, only='.tT', wobble=0.15)
-    # West Burgher Lanes
+    # West Burgher Lanes + Open West Bridleway Gate Mouth (`x=0..6, y=45..47` <-> `700 The Hart's Run`!)
     m.lane([(6, 39), (18, 39), (30, 39)], c='c', w=2.6, seed=7, only='.tT', wobble=0.1)
-    m.lane([(6, 46), (20, 46), (34, 46), (43, 46)], c='c', w=2.8, seed=8, only='.tT', wobble=0.1)
+    m.lane([(0, 46), (20, 46), (34, 46), (43, 46)], c='c', w=2.8, seed=8, only='.tT', wobble=0.1)
+    m.rect(0, 45, 7, 3, 'c', only='.tTc')
     m.lane([(17, 39), (17, 46)], c='c', w=2.4, seed=21, only='.tT', wobble=0.1)
 
     # Grand Market Terraces Plaza (SE: Poke Center (50,65), Mart (70,60), Flower seller (58,70)!)
@@ -1841,6 +1845,8 @@ def build_verdance_280():
 
     for c in 'cf':
         m.smooth(c, into='.', passes=1, only='.tT')
+    # Keep West Bridleway Gate mouth (`x=0..5, y=45..47`) full 3-tiles-wide cobblestone right to the west border!
+    m.rect(0, 45, 6, 3, 'c')
 
     # Re-assert Briarwater river so streets NEVER ford the river outside the two grand bridges!
     for x in range(W):
@@ -1894,6 +1900,15 @@ def build_verdance_280():
         {'type': 'npc', 'name': 'Bridge warden', 'at': [45, 48], 'sprite': 'NPC 12', 'dir': 'down',
          'text': 'Bridge warden: Low town south of the Briarwater, high town north. Know which you belong to. [TODO story]'},
         {'type': 'warp', 'at': [71, 9], 'to': {'map': 285, 'x': 24, 'y': 60, 'dir': 'up'}},
+        # REFINE_QUEUE L600: Clean two-way West Bridleway Gate <-> 700 The Hart's Run (138, 32..34, left)!
+        {'type': 'sign', 'name': 'West Bridleway Sign', 'at': [5, 44], 'post': False,
+         'text': "WEST BRIDLEWAY — ← The Hart's Run (700) & The Hoarwood.\nRoyal Hunt Road toward Isenmar."},
+        {'type': 'warp', 'name': "West Bridleway to The Hart's Run 45", 'at': [0, 45],
+         'to': {'map': 700, 'x': 138, 'y': 32, 'dir': 'left'}, 'se': 'Door exit'},
+        {'type': 'warp', 'name': "West Bridleway to The Hart's Run 46", 'at': [0, 46],
+         'to': {'map': 700, 'x': 138, 'y': 33, 'dir': 'left'}, 'se': 'Door exit'},
+        {'type': 'warp', 'name': "West Bridleway to The Hart's Run 47", 'at': [0, 47],
+         'to': {'map': 700, 'x': 138, 'y': 34, 'dir': 'left'}, 'se': 'Door exit'},
     ]
     for e in E:
         x, y = e['at']
@@ -1902,11 +1917,13 @@ def build_verdance_280():
             m.tile(4847, x, y, 1)
     m.events += E
 
-    # Protect ALL 11 event coords, return warp (71, 11), HealingSpot (50, 66), doors & main avenues!
+    # Protect ALL 11 event coords, return warp (71, 11), HealingSpot (50, 66), doors, West Bridleway & main avenues!
     key_pts = [tuple(e['at']) for e in m.events] + [
         (71, 10), (71, 11), (50, 66), (16, 26), (70, 61), (36, 79), (37, 79),
         (59, 39), (59, 40), (59, 41), (59, 42), (76, 24), (76, 25), (76, 26), (76, 27),
         (44, 48), (44, 49), (44, 55), (62, 48), (62, 56),
+        (1, 45), (1, 46), (1, 47), (2, 45), (2, 46), (2, 47),
+        (3, 45), (3, 46), (3, 47), (4, 45), (4, 46), (4, 47), (5, 45), (5, 46), (5, 47),
     ]
     prot_wide = reserve_mask(m, key_pts, pad=1)
     for x, y in key_pts:
@@ -1997,7 +2014,8 @@ def build_verdance_280():
     for x, y in ((34, 77), (39, 77), (36, 71), (41, 63), (42, 57), (47, 57), (42, 47), (47, 47),
                  (60, 57), (65, 57), (60, 47), (65, 47), (56, 42), (62, 42), (56, 36), (62, 36),
                  (73, 27), (79, 27), (73, 21), (79, 21), (63, 12), (79, 12), (56, 14), (86, 14),
-                 (14, 29), (24, 29), (33, 39), (51, 68), (64, 63), (75, 65), (84, 66), (14, 67), (26, 67)):
+                 (14, 29), (24, 29), (33, 39), (51, 68), (64, 63), (75, 65), (84, 66), (14, 67), (26, 67),
+                 (2, 44)):
         if can_put_clean(m, 'pf_lantern', x, y - 2, on='.fc', prot=prot_wide):
             m.stamp('pf_lantern', x, y - 2)
             lamp_pts.append((x, y - 1))

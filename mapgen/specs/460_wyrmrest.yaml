@@ -3,7 +3,7 @@ id: 460
 name: Wyrmrest
 bgm: Ingido Plateau
 field: ASHEN_WASTE
-map_audio: {bgm: Ingido Plateau, bgs: ''}
+map_audio: {bgm: Town - Crownhaven, bgs: ''}
 tone: [8, 0, -6, 2]
 metadata:
   Name: Wyrmrest

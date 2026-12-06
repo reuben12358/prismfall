@@ -3,7 +3,7 @@ id: 868
 name: The Rainbow Scar
 bgm: Radio - Lullaby
 field: RAINBOW
-map_audio: {bgm: Radio - Lullaby, bgs: ''}
+map_audio: {bgm: Mood - Mystery, bgs: ''}
 tone: [10, 6, 16, 4]
 fog: {name: prismfall_glass, opacity: 42, blend: 1, zoom: 200, sx: 1, sy: -1}
 metadata:

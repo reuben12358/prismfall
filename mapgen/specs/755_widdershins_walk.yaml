@@ -3,7 +3,7 @@ id: 755
 name: Widdershins Walk
 parent: 340
 bgm: Radio - Lullaby
-map_audio: {bgm: Route - Antumbra, bgs: Wind - Cold, bgs_volume: 45}
+map_audio: {bgm: Route - Antumbra, bgs: Wind - Isenmar, bgs_volume: 45}
 field: INVERSE
 tone: [-22, -16, 18, 24]
 fog: {name: prismfall_glass, opacity: 26, blend: 0, zoom: 200, sx: -2, sy: 0}

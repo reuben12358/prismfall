@@ -3,7 +3,7 @@ id: 860
 name: The Gloamwood
 bgm: Natural Park
 field: FAIRY_TALE
-map_audio: {bgm: Natural Park, bgs: ''}
+map_audio: {bgm: Town - Elowen, bgs: ''}
 tone: [-16, -24, 14, 10]
 metadata:
   Name: The Gloamwood

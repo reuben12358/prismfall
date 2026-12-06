@@ -3,7 +3,7 @@ id: 701
 name: The Hoarwood
 parent: 710
 bgm: Route 1
-map_audio: {bgm: Route - Isenmar, bgs: Wind - Cold}
+map_audio: {bgm: Route - Isenmar, bgs: Wind - Isenmar}
 field: SNOWY_MOUNTAIN
 tone: [-8, -2, 14, 4]
 fog: {name: prismfall_seamist, opacity: 26, blend: 1, zoom: 195, sx: -1, sy: 1}

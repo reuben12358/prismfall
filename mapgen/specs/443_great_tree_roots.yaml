@@ -4,7 +4,7 @@ name: Great Tree Roots
 parent: 440
 bgm: Natural Park
 field: SILKWOOD
-map_audio: {bgm: Natural Park, bgs: ''}
+map_audio: {bgm: Town - Elowen, bgs: ''}
 tone: [-18, -22, 16, 16]
 metadata:
   Name: Great Tree Roots

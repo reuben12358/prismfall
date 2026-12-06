@@ -3,7 +3,7 @@ id: 892
 name: Dominar's Toll
 bgm: Route 3
 field: MOUNTAIN
-map_audio: {bgm: Route 3, bgs: ''}
+map_audio: {bgm: Route - Ashkaar, bgs: ''}
 tone: [10, 2, -6, 0]
 metadata:
   Name: Dominar's Toll

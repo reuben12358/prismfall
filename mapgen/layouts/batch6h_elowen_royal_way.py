@@ -589,7 +589,7 @@ def build_681():
         'name': 'Prism Falls',
         'parent': 690,
         'bgm': 'Route 1',
-        'map_audio': {'bgm': 'Route - Elowen', 'bgs': 'Waterfall'},
+        'map_audio': {'bgm': 'Route - Elowen', 'bgs': 'Saltmere Harbor'},
         'field': 'RAINBOW',
         'tone': [6, 4, 8, 0],
         'fog': {'name': 'prismfall_seamist', 'opacity': 34, 'blend': 1, 'zoom': 190, 'sx': 1, 'sy': 0},
@@ -1022,13 +1022,18 @@ def build_682():
     P6A._stamp_into(m, W, H, 'sh_arch', 39, 3, solid=True, top_rows=2, record_bldg=bldgs)
 
     # Reserve Details: Warm Stones (Doris), Hayrick (Bramwell), Crown Stand (Gerald), Lanterns & Benches!
+    # REFINE_QUEUE L601: NW Queen's Garden (Maelis sits at 22,20) — stone bench at (20..21,20),
+    # sundial pedestal centerpiece at (25,21..22), and manicured flowering planters framing the terrace!
     for nm, px, py in (
         ('pf_hayrick', 69, 13),       # Scatterbug #3 Bramwell hides by the Back-Fence Hayrick!
         ('nt_stonering', 15, 47),     # Warm Stones on SW Knoll (Scatterbug #1 Doris!)
         ('pf_stonebench', 42, 34),    # Melia's Fishpond Copse Bench!
+        ('pf_stonebench', 20, 20),    # Queen Maelis's Private Garden Bench (20..21, 20) beside Maelis (22, 20)!
+        ('pf_planter0', 16, 23),      # Queen's Garden west flowering border planter
+        ('pf_planter2', 26, 23),      # Queen's Garden east flowering border planter
         ('pf_lantern', 77, 29), ('pf_lantern', 77, 35),
         ('pf_lantern', 40, 26), ('pf_lantern', 45, 26),
-        ('pf_lantern', 18, 20), ('pf_lantern', 26, 20),
+        ('pf_lantern', 18, 20), ('pf_lantern', 27, 20),
         ('pf_signpost', 76, 34),      # Royal Chase Welcome Sign (base 76,35)
         ('pf_signpost', 39, 8),       # North Hart's Run Bridleway Sign (base 39,9)
         ('fw_brazier', 68, 29),       # Keeper's Warm Brazier (base 68,30)
@@ -1036,6 +1041,8 @@ def build_682():
         ('pf_well', 35, 25),
     ):
         P6A._stamp_into(m, W, H, nm, px, py, solid=True, top_rows=max(1, STAMPS[nm]['h'] - 1))
+    # Sundial-on-Pedestal Centerpiece at (25, 21..22): cohesive carved limestone plinth + bronze-rimmed dial top!
+    P6A._stamp_into(m, W, H, 'lm_cradle_cold', 25, 21, solid=True, top_rows=1)
 
     # Dense 3-4 Row Overlapping Royal Hunting-Wood Perimeter Canopy
     canopy_mask = np.zeros((H, W), dtype=bool)
@@ -1061,21 +1068,26 @@ def build_682():
 
     tex = [P1('gr_clover0'), P1('gr_clover1'), P1('gr_tuft0'), P1('gr_tuft1'), P1('nt_fern0'), P1('nt_fern1')]
     _dress_ground_natural(m, W, H, tex, rng, road_mask, prob=0.60,
-                          exclude_rects=[(75, 29, 83, 35), (75, 11, 83, 17), (39, 0, 45, 8), (39, 34, 49, 41)])
+                          exclude_rects=[(75, 29, 83, 35), (75, 11, 83, 17), (39, 0, 45, 8), (39, 34, 49, 41), (19, 19, 27, 25)])
 
     Lr = RC.resolve(m.L, TID_WILD).astype(np.int32)
     P6A._fix_autotiles_single_layer(Lr)
     _seal_cutoff_protected(Lr, TID_WILD, (81, 32), rng)
 
-    key_pads = [(81, 32), (83, 32), (81, 14), (83, 14), (42, 3), (42, 0), (44, 37), (19, 20), (24, 20)]
+    key_pads = [(81, 32), (83, 32), (81, 14), (83, 14), (42, 3), (42, 0), (44, 37)]
     _clear_pads_safe(Lr, W, H, key_pads, m=m, radius=1)
+    garden_walk = (
+        [(17, 20), (19, 20), (22, 20), (22, 21), (23, 20), (23, 21), (24, 20)]
+        + [(x, y) for x in range(20, 25) for y in range(22, 26)]
+    )
+    _clear_pads_safe(Lr, W, H, garden_walk, m=m, radius=0)
 
     Lr, sh_stats = DK.apply_cast_shadows(
         Lr, TID_WILD,
         building_rects=bldgs,
         cliff_base_rows=DK.extract_cliff_base_cells(m),
         bridge_rects=bridges,
-        avoid_pts=key_pads,
+        avoid_pts=key_pads + garden_walk,
         auto_detect=False,
         ao_tile=DK.SHAD_AO_SOFT,
         wall_ao_tile=DK.SHAD_AO_DEEP,
@@ -1194,7 +1206,7 @@ def build_682():
     P6A._verify_map_strict(
         Lr, TID_WILD, E, start=(81, 32), label='682 The Royal Chase',
         check_rubric=True, outdoor=True,
-        must_be_clear=[(81, 32), (83, 32), (81, 14), (83, 14), (42, 3), (42, 0), (44, 37), (17, 20), (24, 20)],
+        must_be_clear=[(81, 32), (83, 32), (81, 14), (83, 14), (42, 3), (42, 0), (44, 37)] + garden_walk,
     )
 
     spec = {

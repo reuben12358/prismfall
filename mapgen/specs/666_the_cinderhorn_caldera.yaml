@@ -3,7 +3,7 @@ id: 666
 name: The Cinderhorn Caldera
 parent: 665
 bgm: Cave
-map_audio: {bgm: Dungeon - The Cinderhorn, bgs: Lava - Ashkaar, bgs_volume: 55}
+map_audio: {bgm: Route - Ashkaar, bgs: Lava - Ashkaar, bgs_volume: 55}
 field: VOLCANIC
 tone: [20, 2, -16, 8]
 fog: {name: prismfall_cave, opacity: 18, blend: 1, zoom: 180, sx: 1, sy: 0}

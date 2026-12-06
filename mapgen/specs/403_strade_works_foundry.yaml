@@ -4,7 +4,7 @@ name: Strade Works - Foundry Floor
 parent: 400
 bgm: Cedolan City
 field: FACTORY
-map_audio: {bgm: Cedolan City, bgs: ''}
+map_audio: {bgm: Town - Zenith, bgs: ''}
 tone: [-4, -4, -2, 8]
 metadata:
   Name: Strade Works - Foundry Floor

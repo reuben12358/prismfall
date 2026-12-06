@@ -3,7 +3,7 @@ id: 712
 name: The Whalebone Road
 parent: 303
 bgm: Route 3
-map_audio: {bgm: Route - Isenmar, bgs: Wind - Cold, bgs_volume: 55}
+map_audio: {bgm: Route - Isenmar, bgs: Wind - Isenmar, bgs_volume: 55}
 field: SNOWY_MOUNTAIN
 tone: [-6, -2, 12, 4]
 fog: {name: prismfall_seamist, opacity: 24, blend: 1, zoom: 200, sx: -2, sy: 0}

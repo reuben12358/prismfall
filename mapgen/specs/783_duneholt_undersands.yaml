@@ -3,7 +3,7 @@ id: 783
 name: Duneholt Undersands
 parent: 204
 bgm: Cave
-map_audio: {bgm: Dungeon - Ruins, bgs: Cave - Rumble, bgs_volume: 55}
+map_audio: {bgm: Dungeon - Ruins, bgs: Lava - Ashkaar, bgs_volume: 55}
 field: DESERT
 tone: [26, -8, -24, 10]
 fog: {name: prismfall_cave, opacity: 24, blend: 0, zoom: 200, sx: 1, sy: 0}

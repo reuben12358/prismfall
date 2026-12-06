@@ -3,7 +3,7 @@ id: 658
 name: Lantern Isle
 parent: 641
 bgm: Route 3
-map_audio: {bgm: Route - Shore, bgs: Waves - Saltmere, bgs_volume: 45}
+map_audio: {bgm: Route - Elowen, bgs: Saltmere Harbor, bgs_volume: 45}
 field: BEACH
 tone: [18, 12, -4, 0]
 metadata:

@@ -1309,7 +1309,7 @@ def build_440():
         'name': 'Gloaming',
         'bgm': 'Natural Park',
         'field': 'FAIRY_TALE',
-        'map_audio': {'bgm': 'Natural Park', 'bgs': ''},
+        'map_audio': {'bgm': 'Town - Elowen', 'bgs': ''},
         'tone': [-18, -26, 16, 12],   # Permanent dusk: Pt Eterna violet, rose, firefly-gold!
         'metadata': {
             'Name': 'Gloaming',
@@ -1966,7 +1966,7 @@ def build_443():
         'parent': 440,
         'bgm': 'Natural Park',
         'field': 'SILKWOOD',
-        'map_audio': {'bgm': 'Natural Park', 'bgs': ''},
+        'map_audio': {'bgm': 'Town - Elowen', 'bgs': ''},
         'tone': [-18, -22, 16, 16],
         'metadata': {
             'Name': 'Great Tree Roots',
