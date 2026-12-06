@@ -424,13 +424,17 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch12story")
       return c12_second_half(t0, letter) if %w[midnight raid].include?(from)
       return c12_causeway(t0) if from == "causeway"
       c12_shots(true)
-      # --- the seam: Ch11's last step boards the mail-ship at Anchorhold (730); the mail-ship plays on 732 (0 -> 1)
-      if c12_step == 0 && $game_map.map_id == 730
+      # --- the seam: Ch11's close on 730 ("LARCH SPEAKS TONIGHT", story_ch11.py) boards the mail-ship and lands on 732,
+      #     where the mail-ship scene (0 -> 1) plays. The Ch11 walk saves ch11_end AFTER that arrival, so from the chain
+      #     save the step is already 1 here: it was played, by events, in the Ch11 walk's tail (its log: "after the
+      #     mail-ship's arrival: CH12_STEP=1"). CH12_FROM=ship re-tests it from 730.
+      if c12_step >= 1
+        log("RESULT the mail-ship (0 -> 1): already played on 732 at the end of the Ch11 walk, before ch11_end was saved " \
+            "(nothing set by hand; see the Ch11 walk's log and CH12_FROM=ship). #{c12_state}")
+      else
         Ch12Cap.choices = [0]
-        ld = c12_ev("Gale Post Loader (Airship to 732)")
-        c12_fail("no loader on 730") if !ld
-        ok, f = c12_go([[ld.x, ld.y]], :use, 6000)
-        log("RESULT 730 boarding: ok=#{ok} V132=#{$game_variables[132]} #{c12_state}")
+        c12_run(20000) { c12_step >= 1 && $game_map.map_id == 732 && c12_idle? }
+        log("RESULT 730 boarding -> 732: V132=#{$game_variables[132]} #{c12_state}")
       end
       c12_wait_step(1, 9000, "the mail-ship (732)")
       log("RESULT 732 loader faces you: #{c12_state} S867=#{$game_switches[867]}")
