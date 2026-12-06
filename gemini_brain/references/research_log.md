@@ -63,4 +63,16 @@
 ---
 
 ## 4. Future Research Entries (Append Chronologically Below)
-*(Add dated `### YYYY-MM-DD — <Topic>` subsections here whenever Reuben asks for new research!)*
+
+### 2026-12-05 — Pokémon Rejuvenation Melia Forms & Alexandra Cut-In Lore/Asset Audit
+*Triggered by Reuben's cameo review: "melia is a weird case coz she has so many 'forms' that we need to find a good one which thematically/lore wise fits our need" + Alexandra's animated cut-in art.*
+- **Melia's 5 Official Rejuvenation V13.5/V14 Forms (verified in `scratch/official_rejuv_v14_cameos/`):**
+  1. `CharPosterMelia` / `trainer009` / `vsTrainer9` — Early Act 1 Gearen (short bob, white off-shoulder sunflower sweater). *Too early in her arc.*
+  2. `CharPosterMelia_1` / `trainer165` / `vsTrainer165` — Terajuma / Mid-Story (blonde ponytail, white blouse, dark suspender skirt).
+  3. `CharPosterMelia_2` — Late GDC mature (loose side-swept blonde hair, white shirt, tie, suspender skirt).
+  4. `CharPosterMelia_3` / `trainer231` / `vsTrainer231` (`MELIA_AWAKEN`) — Awakened Archetype celestial form (white-and-gold robe, floating sigils). *Violates `design/CAMEOS.md` Rule of the Glass ("anything bound to their home world's gods stays behind").*
+  5. **`CharPosterMelia_4` — Post-Ch15 / `.Karma Files` / V14 Melia** (long flowing golden hair, charcoal sunflower-buckle overalls over dark grey tee, brown leather wristband).
+- **Locked Lore Choice ("your call", 2026-12-05):** **`CharPosterMelia_4` (Karma Files / V14 Melia)** — exact match for Prismfall's timeline (Ch7 Venam already recalls being petrified & restored by the Spring of Rejuvenation in Ch14/15; Ch10 Melia looks for *that* Venam and asks *"Everyone keeps telling you what you're for. Have you decided yet?"*, reflecting her post-Archetype identity reclamation while obeying Rule of the Glass).
+- **Alexandra (`FESTIVAL_ALEXANDRA`):** Rejuvenation V14 has `CharPosterAlexandra.png` (high-res anime bust art — finger at chin, dark skin, long black hair, plum coat with scalloped purple claw-cuffs & twin lavender V-stripes), `vsPlayer198.png` (side profile), and `trback198.png`, with no native front `trainer*.png`. Built V5 front animation + crisp exact-2× cropped VS cut-in directly from `CharPosterAlexandra.png` (showing both Option A poster-portrait and Option B vs198-portrait in Review Studio).
+- **Garret (`FESTIVAL_GARRET`) & Shiv (`FESTIVAL_SHIV`) Directives:** Garret starts from his exact Desolation pose (keeping his short waist-length brown jacket, NEVER a long trench coat) and slowly performs official B2W2 Clay's hat-tip sequence. Shiv never uses N's pose — starts from his exact Desolation open-arms pose and seamlessly transposes into his Desolation VS cut-in cheeky wave/smirk pose.
+

@@ -40,7 +40,7 @@ Do NOT re-litigate, undo, or contradict any locked decision below.
 ## 3. Art, Portraits & Pipeline Locks
 - **Non-Main Cast = ONE Portrait (`ID.png`) in Desolation Close-Up 3/4 Style** (Locked 2026-12-03, `prismfall-portrait-standard`).
 - **Cameo Portraits = Option 1** (untouched 1:1 VS cut-in crops for 7 cameos; untouched originals for `SHIV`/`NOVA`/`GARRET`).
-- **Approved Cameo Battle Anims (Untouchable):** `Venam`, `Shelly`, `Amaria`, `Lin`, `Shiv`, `Nova`, `Garret`.
+- **Approved / Untouchable Cameo Battle Anim:** `Nova` (`FESTIVAL_NOVA`). All other 9 cameos upgraded to **V5 True B2W2 Keyframe Pipeline** (2026-12-05 feedback: Melia Karma Files V14 `CharPosterMelia_4` lore lock; Alexandra full 2D overhaul + `CharPosterAlexandra` cut-in Options A/B; Shiv Deso open-arms → seamless VS cut-in pose, NO N; Garret Deso → slow official B2W2 Clay hat-tip; Venam fiery energy; Shelly/Amaria/Titania/Lin elevated B2W2).
 - **In-Engine Cutscenes Only:** Zero `.ogv` movies (`017_AdvancedAnimations.rb` + single-frame Story CGs).
 - **Dynamic Title Screens:** Signed off (`223_locked_dynamic_title_screens_proof.png`); `Scene_Intro` hook still pending Claude wiring.
 - **Playable Protagonists `PLAYER_C`–`PLAYER_F`:** Art suite 100% complete (`3bc44fd8`); wiring deferred pending Reuben's call on the 6-way intro selection UI.
