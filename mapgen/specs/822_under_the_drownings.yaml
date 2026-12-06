@@ -113,8 +113,8 @@ events:
     - script: "if $game_switches[724]\n  pbMessage(_INTL(\"Only swaying kelp and salt-bleached timber remain by the sunken\
         \ barge.\"))\nelse\n  pbMessage(_INTL(\"Half-wedged under the rotted ribs of a sunken Aurelian cargo barge, a colourless\
         \ prism splinter shines through the kelp.\"))\n  pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall Sliver\") if defined?(pfm_item)\n\
-        \  pbReceiveItem(:STARPIECE)\n  $game_switches[724] = true\n  pbMessage(_INTL(\"Recovered Glassfall Sliver #4 (plus\
-        \ a Star Piece) beside the sunken barge!\"))\nend"
+        \  pbReceiveItem(:STARPIECE)\n  $game_switches[724] = true\n  pbMessage(_INTL(\"Recovered Nadir Glassfall Sliver (4/5)\
+        \ (plus a Star Piece) beside the sunken barge!\"))\nend"
   - if:
       switch: 724
     trigger: action

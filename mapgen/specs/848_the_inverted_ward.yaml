@@ -105,7 +105,7 @@ events:
         \ silence. Keeps humming the eighteenth bar beneath the Glass. Keep her away from the Mirror.\\\"\"))\n  pbMessage(_INTL(\"(Tucked inside the folded ward-ledger\
         \ lies a strange inverted Technical Machine!)\"))\n  pbReceiveItem(:TM92)\n  $game_switches[921] = true\nend"}
 - type: event
-  name: 'Inverted Heart Glassfall Sliver #3'
+  name: Inverted Heart Gloaming Sliver (3/5)
   at: [17, 15]
   pages:
   - graphic: {sprite: pf_hush_ripple, dir: down}
@@ -113,8 +113,8 @@ events:
     move: fixed
     commands:
     - {script: "if $game_switches[920]\n  pbMessage(_INTL(\"The inverted brass chandelier rings with a single quiet note whenever footsteps cross the tiled ceiling-floor.\"\
-        ))\nelse\n  pbSEPlay(\"Item get\", 90, 100) rescue nil\n  pbMessage(_INTL(\"(Cradled in the upturned brass crown of the floor-planted chandelier — on the\
-        \ ceiling, which is the floor — gleams Ch18 Glassfall Sliver #3!)\"))\n  pbReceiveItem(:STARPIECE)\n  $game_switches[920] = true\nend"}
+        ))\nelse\n  pbSEPlay(\"Item get\", 90, 100) rescue nil\n  pbMessage(_INTL(\"Cradled in the upturned brass crown of the floor-planted chandelier — on the ceiling,\
+        \ which is the floor — gleams Gloaming Glassfall Sliver (3/5)!\"))\n  pbReceiveItem(:STARPIECE)\n  $game_switches[920] = true\nend"}
 - type: trainer
   name: Ward Cantor Anselm
   at: [10, 15]

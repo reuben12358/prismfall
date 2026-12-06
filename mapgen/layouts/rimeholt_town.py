@@ -405,7 +405,7 @@ def _assert_zero_border_leaks(Lr, tid, events, label):
     assert not leaks, f'{label}: {len(leaks)} unguarded walkable border leak(s), e.g. {leaks[:8]}'
 
 
-def _verify_map(Lr, tid, events, start, label, outdoor=False, targets=None, require_water=False):
+def _verify_map(Lr, tid, events, start, label, outdoor=False, targets=None, require_water=False, allow_ice=()):
     import build as B
     ts = R.tilesets()[tid]
     H, W = Lr.shape[1:]
@@ -448,11 +448,14 @@ def _verify_map(Lr, tid, events, start, label, outdoor=False, targets=None, requ
             ix, iy = e['at']
             assert int(Lr[2, iy, ix]) == 0, f'{label}: HiddenItem {e.get("name")} at ({ix},{iy}) obscured by overhead L2 tile {int(Lr[2, iy, ix])}!'
 
-    # Enforce ZERO walkable tag==12 (:Ice) slippery slide tiles across all Batch 3H maps
+    # Enforce ZERO accidental walkable tag==12 (:Ice) slippery slide tiles across Batch 3H maps (except whitelisted allow_ice)
+    allow_ice_set = set(allow_ice)
     tt = ts['terrain_tags']
     walk_ice = []
     for y in range(H):
         for x in range(W):
+            if (x, y) in allow_ice_set:
+                continue
             if B.cell_passable(Lr, ts, x, y):
                 for z in (2, 1, 0):
                     t = int(Lr[z, y, x])
@@ -523,7 +526,8 @@ def _verify_map(Lr, tid, events, start, label, outdoor=False, targets=None, requ
 
     check_list = targets if targets is not None else [
         (e.get('name', e.get('type', 'ev')), tuple(e['at']), e.get('type') not in ('warp', 'exit'))
-        for e in events if e.get('at')
+        for e in events
+        if e.get('at') and not (e.get('type') == 'event' and not any(p.get('commands') for p in (e.get('pages') or [])))
     ]
     missing = []
     for nm, (tx, ty), adj in check_list:

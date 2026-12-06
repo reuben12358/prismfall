@@ -2488,8 +2488,6 @@ def build_489():
         '      pbMessage(_INTL("\\\\pf[TEO,neutral]Teo: (Holding up his glassed fingers.) I could hear everything while it had me. Everyone who sat with me."))\n'
         '      pbMessage(_INTL("\\\\pf[TEO,neutral]Teo: (To Rowan.) You sat with me. Every night. I heard you."))\n'
         '      pbMessage(_INTL("Rowan sinks onto the grass and cries. Juno takes his good hand — the first time they\'ve touched since Ironreach."))\n'
-        '    elsif $game_switches[182]\n'
-        '      pbMessage(_INTL("You play Venam\'s Testimony softly between them. Rowan listens to it twice, then sinks onto the grass. Juno takes his good hand."))\n'
         '    else\n'
         '      pbMessage(_INTL("\\\\pf[JUNO,sad]Juno: Corvin says they dream. I\'m going to believe him."))\n'
         '      pbMessage(_INTL("She reaches across the bench and takes Rowan\'s hand herself, slowly, as if either of them might break."))\n'

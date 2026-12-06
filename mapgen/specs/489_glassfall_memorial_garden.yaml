@@ -90,13 +90,12 @@ events:
         \ sit on the stone bench beneath the blossoms, exactly one person's width apart.\"))\n    if $game_switches[221]\n      pbMessage(_INTL(\"\\\\pf[TEO,neutral]Teo:\
         \ (Holding up his glassed fingers.) I could hear everything while it had me. Everyone who sat with me.\"))\n      pbMessage(_INTL(\"\\\\pf[TEO,neutral]Teo:\
         \ (To Rowan.) You sat with me. Every night. I heard you.\"))\n      pbMessage(_INTL(\"Rowan sinks onto the grass and cries. Juno takes his good hand — the\
-        \ first time they've touched since Ironreach.\"))\n    elsif $game_switches[182]\n      pbMessage(_INTL(\"You play Venam's Testimony softly between them.\
-        \ Rowan listens to it twice, then sinks onto the grass. Juno takes his good hand.\"))\n    else\n      pbMessage(_INTL(\"\\\\pf[JUNO,sad]Juno: Corvin says\
-        \ they dream. I'm going to believe him.\"))\n      pbMessage(_INTL(\"She reaches across the bench and takes Rowan's hand herself, slowly, as if either of\
-        \ them might break.\"))\n    end\n  else\n    pbMessage(_INTL(\"Juno sits alone on the stone bench, holding a pressed lily from the Bride Tree. She doesn't\
-        \ say anything — she just makes room beside her.\"))\n  end\n  $game_variables[141] = 4\nelsif $game_switches[160]\n  pbMessage(_INTL(\"\\\\pf[JUNO,happy]Juno:\
-        \ Look at the blossoms, \\\\PN. No Bleed at the edges anymore — just plain spring wind.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[JUNO,neutral]Juno: Whenever\
-        \ the noise in the arena gets too loud, I come out here to the pool. The blossoms don't care who wins the Boon.\"))\nend"}
+        \ first time they've touched since Ironreach.\"))\n    else\n      pbMessage(_INTL(\"\\\\pf[JUNO,sad]Juno: Corvin says they dream. I'm going to believe him.\"\
+        ))\n      pbMessage(_INTL(\"She reaches across the bench and takes Rowan's hand herself, slowly, as if either of them might break.\"))\n    end\n  else\n\
+        \    pbMessage(_INTL(\"Juno sits alone on the stone bench, holding a pressed lily from the Bride Tree. She doesn't say anything — she just makes room beside\
+        \ her.\"))\n  end\n  $game_variables[141] = 4\nelsif $game_switches[160]\n  pbMessage(_INTL(\"\\\\pf[JUNO,happy]Juno: Look at the blossoms, \\\\PN. No Bleed\
+        \ at the edges anymore — just plain spring wind.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[JUNO,neutral]Juno: Whenever the noise in the arena gets too loud, I\
+        \ come out here to the pool. The blossoms don't care who wins the Boon.\"))\nend"}
 - type: event
   name: Rowan
   at: [11, 24]

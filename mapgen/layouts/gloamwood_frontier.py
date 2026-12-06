@@ -462,7 +462,7 @@ def build_860():
                 'script': _sliver_script(
                     S_860_SLIVER,
                     "The last lantern of Gloaming swings gently on its hawthorn post, right where dusk thins into mountain daylight.",
-                    "Tucked behind the glass pane shines a singing shard of AF 290 light — Glassfall Sliver #1!",
+                    "Tucked behind the glass pane shines a singing shard of AF 290 light — Wyrmrest Glassfall Sliver (1/5)!",
                     "The last Gloaming lantern burns steadily at the edge of the trees, lighting travellers toward the Thornwar Marches.",
                     bonus_item='MAGICALSEED',
                 )
@@ -1047,7 +1047,7 @@ def build_870():
                 'script': _sliver_script(
                     S_870_SLIVER,
                     "You peer behind the cracked bronze rim of the Thornwatch Truce Bell in its hawthorn tower.",
-                    "Wedged in the bell-frame vibrates a clear musical shard — Glassfall Sliver #2!",
+                    "Wedged in the bell-frame vibrates a clear musical shard — Wyrmrest Glassfall Sliver (2/5)!",
                     "The Thornwatch Truce Bell hangs quiet above the border fort, humming softly in the mountain wind.",
                 )
             }],

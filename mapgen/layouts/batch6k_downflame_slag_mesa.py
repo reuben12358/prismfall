@@ -547,7 +547,7 @@ def build_800():
         'end'
     )
     E.append({
-        'type': 'event', 'name': 'NOON 1 MILE Milestone (Glassfall Sliver #4)', 'at': [41, 34],
+        'type': 'event', 'name': 'NOON 1 MILE Milestone (Ossaria Sliver 4/5)', 'at': [41, 34],
         'pages': [{'trigger': 'action', 'commands': [{'script': noon_rb}]}],
     })
 
@@ -887,7 +887,7 @@ def build_801():
         'end'
     )
     E.append({
-        'type': 'event', 'name': 'Slagglass Bubble (Glassfall Sliver #1)', 'at': [61, 10],
+        'type': 'event', 'name': 'Slagglass Bubble (Ossaria Sliver 1/5)', 'at': [61, 10],
         'pages': [{'trigger': 'action', 'commands': [{'script': sliv_801_rb}]}],
     })
 

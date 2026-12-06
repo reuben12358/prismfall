@@ -108,8 +108,8 @@ events:
     commands:
     - {script: "if $game_switches[707]\n  pbMessage(_INTL('Volcanic steam drifts peacefully across the hot-spring cairn.'))\nelse\n  pbSEPlay(\"Ring Glass Harmonic\"\
         , 85, 110)\n  pbMessage(_INTL('A warm thermal stone cairn overlooks the steaming hot spring where dragons soak their wings.'))\n  pbMessage(_INTL('Resting\
-        \ in the warm mineral basin gleams a bright white-hot shard — Glassfall Sliver #3!'))\n  pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall Sliver\") if defined?(pfm_item)\n\
-        \  pfm_add(:glassfall_slivers, 1) if defined?(pfm_add)\n  pbReceiveItem(:HEATROCK)\n  $game_switches[707] = true\nend"}
+        \ in the warm mineral basin gleams a bright white-hot shard — Wyrmrest Glassfall Sliver (3/5)!'))\n  pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall Sliver\")\
+        \ if defined?(pfm_item)\n  pfm_add(:glassfall_slivers, 1) if defined?(pfm_add)\n  pbReceiveItem(:HEATROCK)\n  $game_switches[707] = true\nend"}
 - type: event
   name: Rib-Cave Calm Mother Dragon
   at: [89, 44]

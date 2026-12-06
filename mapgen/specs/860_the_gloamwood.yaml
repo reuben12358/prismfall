@@ -91,9 +91,9 @@ events:
     commands:
     - {script: "if $game_switches[700]\n  pbMessage(_INTL('The last Gloaming lantern burns steadily at the edge of the trees, lighting travellers toward the Thornwar\
         \ Marches.'))\nelse\n  pbSEPlay(\"Ring Glass Harmonic\", 85, 110)\n  pbMessage(_INTL('The last lantern of Gloaming swings gently on its hawthorn post, right\
-        \ where dusk thins into mountain daylight.'))\n  pbMessage(_INTL('Tucked behind the glass pane shines a singing shard of AF 290 light — Glassfall Sliver #1!'))\n\
-        \  pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall Sliver\") if defined?(pfm_item)\n  pfm_add(:glassfall_slivers, 1) if defined?(pfm_add)\n  pbReceiveItem(:MAGICALSEED)\n\
-        \  $game_switches[700] = true\nend"}
+        \ where dusk thins into mountain daylight.'))\n  pbMessage(_INTL('Tucked behind the glass pane shines a singing shard of AF 290 light — Wyrmrest Glassfall\
+        \ Sliver (1/5)!'))\n  pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall Sliver\") if defined?(pfm_item)\n  pfm_add(:glassfall_slivers, 1) if defined?(pfm_add)\n\
+        \  pbReceiveItem(:MAGICALSEED)\n  $game_switches[700] = true\nend"}
 - type: event
   name: Twilight Lantern-Keeper
   at: [51, 54]

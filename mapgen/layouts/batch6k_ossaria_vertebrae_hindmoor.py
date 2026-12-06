@@ -1547,7 +1547,7 @@ def build_783():
         'end'
     )
     E.append({
-        'type': 'event', 'name': 'Unown Glyph Sliver #5', 'at': [15, 12],
+        'type': 'event', 'name': 'Unown Glyph (Ossaria Sliver 5/5)', 'at': [15, 12],
         'pages': [{'trigger': 'action', 'commands': [{'script': sliv_783_rb}]}],
     })
 

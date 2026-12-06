@@ -335,6 +335,28 @@ events:
   at: [6, 11]
   post: false
   text: A brass short-wave radio tuned to the Cragholm hospital band. Through faint marsh static, a crackle of clean mountain wind whispers over the speaker.
+- type: warp
+  name: Roof Ladder
+  at: [14, 10]
+  to: {map: 223, x: 36, y: 7, dir: down}
+  se: Door enter
+  fade: true
+- type: warp
+  name: Roof Hatch Down
+  at: [36, 6]
+  to: {map: 223, x: 14, y: 11, dir: down}
+  se: Door exit
+  fade: true
+- type: sign
+  name: Two Tin Mugs, size(2,1)
+  at: [39, 9]
+  post: false
+  text: Two tin mugs of bog coffee, still warm from the kettle downstairs. Beside them, a brass storm-lamp gutters in the marsh wind.
+- type: sign
+  name: Roof Overlook Rail, size(3,1)
+  at: [38, 13]
+  post: false
+  text: Beyond the damp timber parapet, the Mire glows faint blue under the cloud-deck. Out in the dark, a ferry bell tolls once.
 - type: event
   name: The Quiet Ward
   pages:

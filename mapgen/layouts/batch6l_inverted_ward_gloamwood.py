@@ -312,13 +312,13 @@ def build_848():
         '  pbMessage(_INTL("The inverted brass chandelier rings with a single quiet note whenever footsteps cross the tiled ceiling-floor."))\n'
         'else\n'
         '  pbSEPlay("Item get", 90, 100) rescue nil\n'
-        '  pbMessage(_INTL("(Cradled in the upturned brass crown of the floor-planted chandelier — on the ceiling, which is the floor — gleams Ch18 Glassfall Sliver #3!)"))\n'
+        '  pbMessage(_INTL("Cradled in the upturned brass crown of the floor-planted chandelier — on the ceiling, which is the floor — gleams Gloaming Glassfall Sliver (3/5)!"))\n'
         '  pbReceiveItem(:STARPIECE)\n'
         f'  $game_switches[{S_SLIVER_848}] = true\n'
         'end'
     )
     E.append({
-        'type': 'event', 'name': 'Inverted Heart Glassfall Sliver #3', 'at': [17, 15],
+        'type': 'event', 'name': 'Inverted Heart Gloaming Sliver (3/5)', 'at': [17, 15],
         'pages': [{'graphic': {'sprite': 'pf_hush_ripple', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
                    'commands': [{'script': sliv_848_rb}]}],
     })

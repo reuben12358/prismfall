@@ -333,7 +333,7 @@ def build_872():
                 'script': GF._sliver_script(
                     S_872_SLIVER,
                     "A warm thermal stone cairn overlooks the steaming hot spring where dragons soak their wings.",
-                    "Resting in the warm mineral basin gleams a bright white-hot shard — Glassfall Sliver #3!",
+                    "Resting in the warm mineral basin gleams a bright white-hot shard — Wyrmrest Glassfall Sliver (3/5)!",
                     "Volcanic steam drifts peacefully across the hot-spring cairn.",
                     bonus_item='HEATROCK',
                 )
@@ -601,7 +601,7 @@ def build_864():
                 'script': GF._sliver_script(
                     S_864_SLIVER,
                     "A dragon's hoard of ancient gold coins and shed fangs glitters beneath the basalt roof.",
-                    "\"Take it. Dragons don't count glass.\" Nestled among the gold shines Glassfall Sliver #4!",
+                    "\"Take it. Dragons don't count glass.\" Nestled among the gold shines Wyrmrest Glassfall Sliver (4/5)!",
                     "Gold coins and shed dragon fangs rest quietly in the ancient roost hoard.",
                 )
             }],
@@ -1133,7 +1133,7 @@ def build_868():
         '  pbSEPlay("Ring Glass Harmonic", 95, 115) rescue nil\n'
         '  $game_screen.start_flash(Color.new(255, 190, 255, 200), 14) rescue nil\n'
         '  pbMessage(_INTL("(At the heart of the Rainbow Scar, all eighteen Imprints bleed together into blinding, singing light — crimson, gold, emerald, azure, violet, and pure white!)"))\n'
-        '  pbMessage(_INTL("(Suspended in the brightest prism ray gleams the fifth and final shard of this road — Glassfall Sliver #5!)"))\n'
+        '  pbMessage(_INTL("Suspended in the brightest prism ray gleams the fifth and final shard of this road — Wyrmrest Glassfall Sliver (5/5)!"))\n'
         '  pfm_item(:GLASSFALL_SLIVER, 1, "Glassfall Sliver") if defined?(pfm_item)\n'
         '  pfm_add(:glassfall_slivers, 1) if defined?(pfm_add)\n'
         '  pbReceiveItem(:FAIRYFEATHER)\n'

@@ -506,7 +506,7 @@ events:
     through: true
     story: ch14
 - type: event
-  name: 'Unown Glyph Sliver #5'
+  name: Unown Glyph (Ossaria Sliver 5/5)
   at: [15, 12]
   pages:
   - trigger: action

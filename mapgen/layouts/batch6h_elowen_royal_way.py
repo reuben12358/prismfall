@@ -1096,44 +1096,8 @@ def build_682():
         msg_locked='A deep emerald Mega Stone sits on the ruined hunting lodge mantel... (Requires 8 Warden Seals.)',
     ))
 
-    # CANON CAMEO #4: "What Are You For?" — MELIA (Rejuvenation) at the Fishpond Copse (`CAMEOS.md` §4, `S184`!)
-    melia_rb = (
-        f'if $game_switches[{S_POSTGAME}] && $game_switches[{S_CAMEO_MELIA}]\n'
-        '  pbMessage(_INTL("Melia: Champion of the Accord! Hapi has been twitching her wings ever since we heard — care for an all-out post-game rematch?"))\n'
-        '  if pbConfirmMessage(_INTL("Challenge Melia (Rematch)?"))\n'
-        '    if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n'
-        '      Prismfall.cameo_battle(:FESTIVAL_MELIA, "Melia", 2)\n'
-        '    else\n'
-        '      TrainerBattle.start(:FESTIVAL_MELIA, "Melia", 2)\n'
-        '    end\n'
-        '  end\n'
-        f'elsif $game_switches[{S_CAMEO_MELIA}]\n'
-        '  pbMessage(_INTL("Melia: Don\'t forget what I asked, alright? Everyone keeps telling you what you\'re FOR. Make sure the answer is yours."))\n'
-        'else\n'
-        '  pbMessage(_INTL("Melia: Hey! Sorry — the Queen\'s huntsmen thought I was poaching, just because Hapi flew down to look at the pond!"))\n'
-        f'  if $game_switches[{S_CAMEO_VENAM}]\n'
-        '    pbMessage(_INTL("Melia: Wait — you MET Venam?! Down in some toxic caverns, and she made it home safe?! Oh, thank goodness... that sounds SO like her."))\n'
-        '  else\n'
-        '    pbMessage(_INTL("Melia: I\'m looking for a friend of mine who fell through a sewer back home. Purple hair, terrible temper, big heart — let me know if you spot her."))\n'
-        '  end\n'
-        '  pbMessage(_INTL("Melia: I saw Juno\'s confirmation in Verdance from the crowd. Everyone keeps telling you what you\'re FOR. Have you decided yet? Let\'s find out in a battle!"))\n'
-        '  if pbConfirmMessage(_INTL("Battle Melia by the fishpond?"))\n'
-        '    won = (defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)) ? Prismfall.cameo_battle(:FESTIVAL_MELIA, "Melia", 1) : TrainerBattle.start(:FESTIVAL_MELIA, "Melia", 1)\n'
-        '    if won\n'
-        f'      $game_switches[{S_CAMEO_MELIA}] = true\n'
-        '      pbMessage(_INTL("Melia: Haha — yeah, I think you DO know who you are! Take this Fairy Feather from Hapi and me!"))\n'
-        '      pbReceiveItem(:FAIRYFEATHER)\n'
-        '    end\n'
-        '  end\n'
-        'end'
-    )
-    E.append({
-        'type': 'event', 'name': 'Melia', 'at': [44, 36],
-        'pages': [{'graphic': {'sprite': 'MELIA', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
-                   'commands': [{'script': melia_rb}]}],
-    })
-    E.append(P6A._follower('Hapi (Togekiss)', [45, 36], 'TOGEKISS', 'down',
-                           'Hapi the Togekiss trills brightly at your badge case and flutters round Melia\'s shoulder!'))
+    # (Rejuvenation cameos scrapped per Rejuv asset usage permissions; keep Fairy Feather reward by the fishpond!)
+    E.append({'type': 'item', 'name': 'Item (Fairy Feather)', 'at': [44, 36], 'item': 'FAIRYFEATHER', 'hidden': False})
 
     # CANON QUEST: "GERALD" (`EL_GERALD`) + "THE ROYAL WE" COMEDY BEAT (`S828`)!
     keeper_rb = (

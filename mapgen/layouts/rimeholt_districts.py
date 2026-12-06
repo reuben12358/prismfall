@@ -125,7 +125,8 @@ def build_309():
     # Lower Harbour Ice Shelf (y=11..31): unified outer frozen fjord ('o'/'W') + thin harbour ice ('I')
     for y in range(11, H):
         for x in range(0, W):
-            if y >= 28 or x <= 2 or (x >= 36 and y >= 21):
+            south_lim = 29 if 10 <= x <= 20 else (27 if 28 <= x <= 35 else 28)
+            if y >= south_lim or x <= 2 or (x >= 36 and y >= 21):
                 m.cls[y, x] = 'o'
             else:
                 m.cls[y, x] = 'I'
@@ -164,6 +165,8 @@ def build_309():
     m.rect(29, 17, 6, 8, 'd', only='.TI')          # East Tower Four quay road
     m.rect(10, 23, 12, 4, 'd', only='.TI')         # Lower Sinking Quarter south street (past the fracture!)
     m.rect(4, 21, 7, 6, '.', only='IT')            # West lower cottage snow-shelf pad
+    m.rect(3, 17, 6, 4, '.', only='IT')            # Asymmetric west snow-drift berm breaking L/R mirror symmetry
+    m.rect(6, 26, 5, 2, '.', only='IT')            # Asymmetric SW drift tongue along the harbour edge
     _smooth_cls(m, 'd', into='.', passes=1, only='.T')
 
     # Re-assert exact open edge strips (East x=39 y=14..17, North x=18..21 y=0)
@@ -241,16 +244,15 @@ def build_309():
         ],
     ))
 
-    # Cameo #5: Alexandra ("Crystal Sleep", story/30_SCRIPT_CH11.md:529 — verified ALEXANDRA.png sprite!)
+    # (Rejuvenation cameos scrapped per Rejuv asset usage permissions — temporary neutral harbour-watcher stub kept so
+    # Claude's story_ch11.py `alexandra_pages` does not StopIteration until Claude deletes the hook.)
     E.append(_thaw_npc(
-        'Alexandra', (15, 24), 'ALEXANDRA', 'down',
+        'Alexandra', (15, 24), 'NPC 24', 'down',
         [
-            "Alexandra: Look closely at the stillness beneath this cracked ice... some folk in this harbour barely stir when the cold bites.",
-            "Alexandra: I travel listening for the Fixed — those caught between waking and crystal sleep. Even in Isenmar's chill, I think the sleepers may be dreaming.",
+            "Harbour Watcher: Look closely at the stillness beneath this cracked ice... the harbour's too quiet before a break.",
         ],
         [
-            "Alexandra: When the harbour broke, the half-Fixed fishers didn't flee the water until I called their names one by one.",
-            "Alexandra: Remember what you saw tonight — the crystal sleep isn't empty. They can hear us through the frost.",
+            "Harbour Watcher: When the ice gave way, half the lower quay had to be pulled off the roofs by skiff.",
         ],
     ))
 
@@ -269,7 +271,7 @@ def build_309():
     ]))
 
     # Solid Signposts (ALL backed by pas=0xf pf_signpost -> 0 over_trigger?!)
-    E.append(_sign('Sinking Quarter Sign', (36, 17),
+    E.append(_sign('Sinking Quarter Sign', (36, 13),
                    "RIMEHOLT — THE SINKING QUARTER\n← Heat Towers & Lower Harbour · ↑ Sled Market · → Thane's Harbour"))
     E.append(_sign('Harbour Bell Plaque', (17, 14),
                    "RIMEHOLT HARBOUR WARNING BELL — Three rings: fresh seam. Continuous toll: run to the steel tower pilings."))
@@ -281,31 +283,97 @@ def build_309():
     E.append({'type': 'item', 'name': 'Item (Hyper Potion)', 'at': [32, 25], 'item': 'HYPERPOTION', 'hidden': False})
     E.append({'type': 'item', 'name': 'HiddenItem (Big Pearl)', 'at': [9, 17], 'item': 'BIGPEARL', 'hidden': True})
 
+    # ---- V107 >= 1 SUNKEN VISUAL OVERLAY (Post-Thaw: Cold Towers, Flooded Water Lip, Half-Sunk Roofs & Rescue Skiffs!) ----
+    def _thaw_tile_ev(name, x, y, tid, through=True, on_top=False):
+        p1 = {'cond': {'var': [107, 1]}, 'graphic': {'tile': tid}, 'trigger': 'action', 'commands': []}
+        if through:
+            p1['through'] = True
+        if on_top:
+            p1['on_top'] = True
+        return {'type': 'event', 'name': name, 'at': [x, y], 'pages': [{'trigger': 'action', 'through': True, 'commands': []}, p1]}
+
+    # (a) Cold/dark Meridian Heat Towers (lm_pylon_off L2 overlay when V107 >= 1 -> towers visibly power down!)
+    _off_rows = [(0, 25768, 25769), (1, 25770, 25771), (2, 25764, 25772)]
+    for ti, (tx, ty) in enumerate(((12, 12), (28, 12)), start=1):
+        for dy, tl, tr in _off_rows:
+            E.append(_thaw_tile_ev(f'Cold Heat Tower {ti} L{dy}', tx, ty + dy, tl, through=True, on_top=True))
+            E.append(_thaw_tile_ev(f'Cold Heat Tower {ti} R{dy}', tx + 1, ty + dy, tr, through=True, on_top=True))
+
+    # (b) Flooded harbour water expansion along lower fracture margins (safe of all bridges, Alexandra, Fisher & items!)
+    _flood_cells = (
+        [(10, 20), (11, 20), (10, 21), (11, 21), (10, 22), (11, 22)] +
+        [(22, 24), (23, 24), (24, 24), (25, 24), (26, 24), (23, 25), (24, 25), (25, 25)] +
+        [(30, 26), (31, 26), (32, 26), (33, 26), (34, 26)]
+    )
+    for fi, (fx, fy) in enumerate(_flood_cells):
+        E.append(_thaw_tile_ev(f'Thaw Flood Water {fi}', fx, fy, 144 if (fx + fy) % 2 == 0 else 336, through=False))
+
+    # (c) Half-sunk timber wreckage obstacle on flooded SE margin (wr_tower_wreck 4x2 at (31..34, 27..28))
+    _wreck_t = [[23244, 23245, 23246, 23247], [23248, 23249, 23250, 23251]]
+    for dy in range(2):
+        for dx in range(4):
+            E.append(_thaw_tile_ev(f'Sunken Roof Wreck {dx}_{dy}', 31 + dx, 27 + dy, _wreck_t[dy][dx], through=False))
+
+    # (d) Moored rescue skiffs + post-thaw Harbour Boatmen along the flooded fracture shore!
+    _boat_t = [[19322, 19323, 19324], [19325, 19326, 19327]]
+    for dy in range(2):
+        for dx in range(3):
+            E.append(_thaw_tile_ev(f'Rescue Skiff W {dx}_{dy}', 16 + dx, 20 + dy, _boat_t[dy][dx], through=False))
+            E.append(_thaw_tile_ev(f'Rescue Skiff E {dx}_{dy}', 23 + dx, 21 + dy, _boat_t[dy][dx], through=False))
+    E.append({
+        'type': 'event', 'name': 'Post-Thaw Rescue Boatman W', 'at': [16, 22],
+        'pages': [
+            {'trigger': 'action', 'through': True, 'commands': []},
+            {
+                'cond': {'var': [107, 1]},
+                'graphic': {'sprite': 'NPC 17', 'dir': 'up'},
+                'trigger': 'action', 'move': 'fixed',
+                'commands': [
+                    "Boatman: Half the lower quarter is under black lake water now. We're rowing blankets and dry charcoal to every roof still above the tide.",
+                ],
+            },
+        ],
+    })
+    E.append({
+        'type': 'event', 'name': 'Post-Thaw Rescue Boatman E', 'at': [30, 23],
+        'pages': [
+            {'trigger': 'action', 'through': True, 'commands': []},
+            {
+                'cond': {'var': [107, 1]},
+                'graphic': {'sprite': 'NPC 11', 'dir': 'left'},
+                'trigger': 'action', 'move': 'fixed',
+                'commands': [
+                    "Boatman: Keep to the timber bridges if you're crossing south — the old ice shelf under the east quay dropped six feet when the lake breathed.",
+                ],
+            },
+        ],
+    })
+
     ev_mask = _reserve_mask(m, E, extra=[
         (38, 16), (20, 2), (20, 1), (38, 15), (38, 17),
         (12, 7), (13, 7), (14, 7), (12, 11), (13, 11), (14, 11),
         (18, 7), (19, 7), (20, 7), (18, 11), (19, 11), (20, 11),
         (9, 7), (9, 8), (10, 7), (28, 7),
-        (17, 13), (36, 16), (17, 4),
+        (17, 13), (36, 12), (17, 4),
         (12, 18), (13, 18), (14, 18), (12, 22), (13, 22), (14, 22),
         (27, 18), (28, 18), (29, 18), (27, 24), (28, 24), (29, 24),
-    ], pad=1)
+    ] + [(x, 17) for x in range(21, 39)], pad=1)
 
     # ---- 4. Steel-Piled Meridian Heat Towers, Harbour Bellpost, Signposts, Docks & Nordic Props ----
-    m.stamp('pf_signpost', 36, 16)   # base (36, 17)
+    m.stamp('pf_signpost', 36, 12)   # base (36, 13) — cleanly north of y=17 Ice crack-run strip!
     m.stamp('pf_signpost', 17, 13)   # base (17, 14)
     m.stamp('pf_signpost', 17, 4)    # base (17, 5)
     m.stamp('pf_bellpost', 19, 11)   # Towering Harbour Warning Bellpost! (1x3 -> base (19, 13))
 
-    # TWO Towering Steel-Piled Meridian Heat Towers (lm_pylon 2x4 + steam plumes!)
-    for tx, ty in ((12, 12), (28, 14)):
+    # TWO Towering Steel-Piled Meridian Heat Towers (lm_pylon 2x4 + steam plumes; shifted east tower to (28,12) so y=17 is clear!)
+    for tx, ty in ((12, 12), (28, 12)):
         m.stamp('lm_pylon', tx, ty, mark='B')
         if m.inb(tx, ty - 1):
             m.over.append((2, tx, ty - 1, P1('lm_steam0')))
         if m.inb(tx + 1, ty - 1):
             m.over.append((2, tx + 1, ty - 1, P1('lm_steam1')))
 
-    # Crisp Nordic Quarter Props (ALL on flat snow/ice yards — ZERO cliff-edge woodpiles!)
+    # Crisp Nordic Quarter Props (ALL on flat snow/ice yards — ZERO blockers on y=17 Ice sprint strip!)
     for nm, x, y in (
         ('fw_brazier', 17, 2), ('fw_brazier', 22, 2),
         ('fw_brazier', 16, 12), ('fw_brazier', 22, 12),
@@ -315,7 +383,7 @@ def build_309():
         ('wr_ban_ise', 16, 1), ('wr_ban_ise', 23, 1),
         ('fw_ban_i', 24, 12), ('fw_ban_i', 12, 16),
         ('fw_rack', 4, 17), ('fw_rack', 25, 11), ('fw_rack', 10, 26), ('fw_rack', 32, 12),
-        ('pf_p_net', 22, 17), ('pf_p_net', 6, 18),
+        ('pf_p_net', 23, 13), ('pf_p_net', 6, 18),
         ('hb_barrels', 12, 5), ('hb_barrels', 24, 6), ('hb_barrels', 30, 19),
         ('sh_crates', 15, 5), ('sh_crates', 26, 13), ('sh_crates', 34, 24),
         ('fw_wood', 23, 5), ('fw_wood', 33, 12), ('fw_wood', 4, 26), ('fw_wood', 22, 25),
@@ -325,7 +393,7 @@ def build_309():
         ('pf_logbench', 20, 16), ('pf_stonebench', 12, 23),
         ('pf_lantern', 17, 7), ('pf_lantern', 22, 7),
         ('pf_lantern', 16, 16), ('pf_lantern', 25, 16),
-        ('pf_lantern', 32, 16), ('pf_lantern', 11, 24), ('pf_lantern', 21, 24), ('pf_lantern', 31, 24),
+        ('pf_lantern', 32, 15), ('pf_lantern', 11, 24), ('pf_lantern', 21, 24), ('pf_lantern', 31, 24),
     ):
         s = STAMPS[nm]
         if m.inb(x, y) and m.free(x, y, s['w'], s['h'], on='.deI') and not ev_mask[y:y + s['h'], x:x + s['w']].any():
@@ -382,6 +450,12 @@ def build_309():
     _seal_unconnected_edges(m, open_cells=open_309)
 
     Lr = RC.resolve(m.L, TID_SNOW).astype(np.int32)
+    # Paint genuine TS 52 Ice-tagged (tag==12) crack-run sprint strip from (21, 17) east to (38, 17)!
+    # Keeps y=14..16 dry packed snow (so 300 arrival at (38,16) never slides) while enabling Gym 10 ice physics on y=17!
+    for ix in range(21, 39):
+        Lr[0, 17, ix] = 240  # PF Frozen Pond (AT 4, pas=0, pri=0, tag=12 Ice!)
+        Lr[1, 17, ix] = 0
+        Lr[2, 17, ix] = 0
     # Seamlessly replace brown-moss roof tiles baked into wb_long2 (18861/18862) & wb_smoke (19104) with clean snow eaves!
     Lr[2, Lr[2] == 18861] = 18859
     Lr[2, Lr[2] == 18862] = 18859
@@ -389,7 +463,10 @@ def build_309():
     ev_pts = [tuple(e['at']) for e in E]
     PG.guard(Lr, TID_SNOW, ev_pts, 'Map 309')
     assert not PG.hits(Lr, R.tilesets()[TID_SNOW], ev_pts), 'Map 309 passguard hits!'
-    _verify_map(Lr, TID_SNOW, E, (38, 16), 'Map 309 Rimeholt - Sinking Quarter', outdoor=True, require_water=True)
+    _verify_map(
+        Lr, TID_SNOW, E, (38, 16), 'Map 309 Rimeholt - Sinking Quarter',
+        outdoor=True, require_water=True, allow_ice={(x, 17) for x in range(21, 39)},
+    )
 
     os.makedirs(RAW_DIR, exist_ok=True)
     np.save(os.path.join(RAW_DIR, '309.npy'), Lr.astype(np.int16))

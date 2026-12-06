@@ -770,7 +770,7 @@ def build_832():
     E.append(_sliver_event(
         S_SLIVER_BRINK, 1, [66, 36],
         'Wedged inside the weathered travellers\' cairn on the Brink lip, a needle of colourless glass rings softly against the gale.',
-        'Recovered Glassfall Sliver #1 (plus a Star Piece) from the Brink\'s cliff-edge cairn!',
+        'Recovered Nadir Glassfall Sliver (1/5) (plus a Star Piece) from the Brink\'s cliff-edge cairn!',
         'Only wind-polished stones remain in the cliff-edge cairn.',
         name='Glassfall Sliver 1 (Brink Cairn)',
     ))
@@ -1051,7 +1051,7 @@ def build_820():
     E.append(_sliver_event(
         S_SLIVER_STAIR, 2, [14, 18],
         'Balanced beside the rusted winch-hook at the summit of the scrap-tower, a colourless prism splinter hums in the updraft.',
-        'Recovered Glassfall Sliver #2 (plus a Star Piece) atop the Hanging Stair scrap-tower!',
+        'Recovered Nadir Glassfall Sliver (2/5) (plus a Star Piece) atop the Hanging Stair scrap-tower!',
         'Only rusted cable drums remain atop the scrap-tower.',
         name='Glassfall Sliver 2 (Scrap-Tower)',
     ))
@@ -1756,7 +1756,7 @@ def build_828():
     E.append(_sliver_event(
         S_SLIVER_IRONBLOOM, 5, [46, 26],
         'At the pulsing heart of the largest forged-iron blossom, hammered petals curl gently around a singing splinter of Glassfall crystal.',
-        'Recovered Glassfall Sliver #5 (plus a Star Piece) from the heart of Ironbloom!',
+        'Recovered Nadir Glassfall Sliver (5/5) (plus a Star Piece) from the heart of Ironbloom!',
         'The giant rust-flower\'s iron petals sway quietly in the Bleed.',
         name='Glassfall Sliver 5 (Ironbloom Heart)',
     ))

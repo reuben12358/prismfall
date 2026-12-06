@@ -72,7 +72,7 @@ events:
   to: {map: 801, x: 4, y: 28, dir: right}
   se: Door enter
 - type: event
-  name: 'NOON 1 MILE Milestone (Glassfall Sliver #4)'
+  name: NOON 1 MILE Milestone (Ossaria Sliver 4/5)
   at: [41, 34]
   pages:
   - trigger: action

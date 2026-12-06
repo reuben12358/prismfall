@@ -496,7 +496,7 @@ def build_822(Lr_821=None):
     E.append(P6A._sliver_event(
         S_SLIVER_SEABED, 4, [13, 14],
         'Half-wedged under the rotted ribs of a sunken Aurelian cargo barge, a colourless prism splinter shines through the kelp.',
-        'Recovered Glassfall Sliver #4 (plus a Star Piece) beside the sunken barge!',
+        'Recovered Nadir Glassfall Sliver (4/5) (plus a Star Piece) beside the sunken barge!',
         'Only swaying kelp and salt-bleached timber remain by the sunken barge.',
         name='Glassfall Sliver 4 (Sunken Barge)',
     ))

@@ -154,7 +154,7 @@ events:
     through: true
     commands: [The mesa's warning-cairn stands quietly over the slag lip.]
 - type: event
-  name: 'Slagglass Bubble (Glassfall Sliver #1)'
+  name: Slagglass Bubble (Ossaria Sliver 1/5)
   at: [61, 10]
   pages:
   - trigger: action

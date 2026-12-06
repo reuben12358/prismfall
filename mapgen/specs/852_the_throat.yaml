@@ -108,14 +108,14 @@ events:
     - if: '!$game_switches[911]'
       then: ['(Step... pause... STEP. From the dark ledge ahead, an echo answers your footsteps exactly one beat late.)']
 - type: event
-  name: 'Echo-Ledge Glassfall Sliver #1'
+  name: Echo-Ledge Gloaming Sliver (1/5)
   at: [10, 33]
   pages:
   - trigger: action
     commands:
     - {script: "if $game_switches[911]\n  pbMessage(_INTL(\"The echo-ledge answers your breath a single heartbeat late, clear and cold in the dark.\"))\nelse\n  pbSEPlay(\"\
-        Item get\", 90, 100) rescue nil\n  pbMessage(_INTL(\"(Behind the echoing violet crystal where your footsteps answer one beat late glitters Ch18 Glassfall\
-        \ Sliver #1!)\"))\n  pbReceiveItem(:STARPIECE)\n  $game_switches[911] = true\nend"}
+        Item get\", 90, 100) rescue nil\n  pbMessage(_INTL(\"Behind the echoing violet crystal where your footsteps answer one beat late glitters Gloaming Glassfall\
+        \ Sliver (1/5)!\"))\n  pbReceiveItem(:STARPIECE)\n  $game_switches[911] = true\nend"}
 - type: event
   name: Smugglers' Chapel Altar (Secret)
   at: [52, 57]

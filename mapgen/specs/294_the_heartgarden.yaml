@@ -75,13 +75,11 @@ events:
     commands:
     - {script: "if (pf_trial_ready?(:JUNO_BRIDE_TREE) rescue false)\n  pf_trial_talk(:JUNO_BRIDE_TREE)\nelsif (pf_trial_ready?(:PG_JUNO_BRIDE_TREE) rescue false)\n\
         \  pf_trial_talk(:PG_JUNO_BRIDE_TREE)\nelsif $game_switches[125]\n  pbMessage(_INTL(\"Juno: Look at the blossoms now, \\PN — they're finally resting instead\
-        \ of bursting.\"))\n  if $game_switches[182]\n    pbMessage(_INTL(\"Juno: Ever since you played Venam's recording for me, I sit here every dawn and tell Aunt\
-        \ Elin what happened in the city. The petals fall when I finish.\"))\n  else\n    pbMessage(_INTL(\"Juno: The Quiet Way says the roots carry voices all the\
-        \ way down to the Listening Root. Sometimes I leave a bouquet against the bark just to see if she hums back.\"))\n  end\n  pbMessage(_INTL(\"Juno: Uncle Rowan's\
-        \ postscript said: 'Water Elin at dawn. She likes it before the bees are up.' I haven't missed a morning yet.\"))\nelse\n  pbMessage(_INTL(\"Juno: You've\
-        \ heard about her. Everyone has. This is Aunt Elin — AF 288.\"))\n  pbMessage(_INTL(\"Juno: Uncle Rowan walked me up here every dawn for twelve years and\
-        \ watered her roots. Sometimes I think she's listening. Isn't that stupid?\"))\n  if $game_switches[182]\n    pbMessage(_INTL(\"Juno: ...Wait — that recording\
-        \ from Mirefen? She could hear everything while she was stone? ...Oh. Oh, Aunt Elin.\"))\n  end\nend"}
+        \ of bursting.\"))\n  pbMessage(_INTL(\"Juno: The Quiet Way says the roots carry voices all the way down to the Listening Root. Sometimes I leave a bouquet\
+        \ against the bark just to see if she hums back.\"))\n  pbMessage(_INTL(\"Juno: Uncle Rowan's postscript said: 'Water Elin at dawn. She likes it before the\
+        \ bees are up.' I haven't missed a morning yet.\"))\nelse\n  pbMessage(_INTL(\"Juno: You've heard about her. Everyone has. This is Aunt Elin — AF 288.\"))\n\
+        \  pbMessage(_INTL(\"Juno: Uncle Rowan walked me up here every dawn for twelve years and watered her roots. Sometimes I think she's listening. Isn't that\
+        \ stupid?\"))\nend"}
   - commands: []
     trigger: action
     move: fixed
@@ -165,13 +163,11 @@ events:
     commands:
     - {script: "if (pf_trial_ready?(:JUNO_BRIDE_TREE) rescue false)\n  pf_trial_talk(:JUNO_BRIDE_TREE)\nelsif (pf_trial_ready?(:PG_JUNO_BRIDE_TREE) rescue false)\n\
         \  pf_trial_talk(:PG_JUNO_BRIDE_TREE)\nelsif $game_switches[125]\n  pbMessage(_INTL(\"Juno: Look at the blossoms now, \\PN — they're finally resting instead\
-        \ of bursting.\"))\n  if $game_switches[182]\n    pbMessage(_INTL(\"Juno: Ever since you played Venam's recording for me, I sit here every dawn and tell Aunt\
-        \ Elin what happened in the city. The petals fall when I finish.\"))\n  else\n    pbMessage(_INTL(\"Juno: The Quiet Way says the roots carry voices all the\
-        \ way down to the Listening Root. Sometimes I leave a bouquet against the bark just to see if she hums back.\"))\n  end\n  pbMessage(_INTL(\"Juno: Uncle Rowan's\
-        \ postscript said: 'Water Elin at dawn. She likes it before the bees are up.' I haven't missed a morning yet.\"))\nelse\n  pbMessage(_INTL(\"Juno: You've\
-        \ heard about her. Everyone has. This is Aunt Elin — AF 288.\"))\n  pbMessage(_INTL(\"Juno: Uncle Rowan walked me up here every dawn for twelve years and\
-        \ watered her roots. Sometimes I think she's listening. Isn't that stupid?\"))\n  if $game_switches[182]\n    pbMessage(_INTL(\"Juno: ...Wait — that recording\
-        \ from Mirefen? She could hear everything while she was stone? ...Oh. Oh, Aunt Elin.\"))\n  end\nend"}
+        \ of bursting.\"))\n  pbMessage(_INTL(\"Juno: The Quiet Way says the roots carry voices all the way down to the Listening Root. Sometimes I leave a bouquet\
+        \ against the bark just to see if she hums back.\"))\n  pbMessage(_INTL(\"Juno: Uncle Rowan's postscript said: 'Water Elin at dawn. She likes it before the\
+        \ bees are up.' I haven't missed a morning yet.\"))\nelse\n  pbMessage(_INTL(\"Juno: You've heard about her. Everyone has. This is Aunt Elin — AF 288.\"))\n\
+        \  pbMessage(_INTL(\"Juno: Uncle Rowan walked me up here every dawn for twelve years and watered her roots. Sometimes I think she's listening. Isn't that\
+        \ stupid?\"))\nend"}
     cond:
       var: [CH10_STEP, 8]
     story: ch10
@@ -206,8 +202,8 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    cond: &id001
-      var: &id002 [INTERLUDE_ACTIVE, 2]
+    cond: &id002
+      var: &id003 [INTERLUDE_ACTIVE, 2]
     through: true
     story: ch9
 - type: event
@@ -329,280 +325,6 @@ events:
   name: Item (Max Ether)
   at: [6, 13]
   item: MAXETHER
-- type: event
-  name: Interlude II (dawn)
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-  - commands:
-    - &id003 {script: 'pfm_tone(26, 8, -14, 10, 30)'}
-    - move:
-        who: player
-        route: [turn_down]
-        wait: true
-    - {wait: 24}
-    - {script: 'pbSEPlay("GUI storage pick up", 70, 90)'}
-    - {wait: 10}
-    - selfswitch: [A, true]
-    trigger: autorun
-    move: fixed
-    cond: *id001
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: *id002
-      self: A
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [INTERLUDE_ACTIVE, 3]
-  at: [0, 0]
-  story: ch9
-- type: event
-  name: Bride Tree
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-  - commands:
-    - if: pfm?(:il2_tree)
-      then: ['\pf[ROWAN,neutral,,PLAYER]Rowan: Morning, love.']
-      else:
-      - move:
-          who: player
-          route: [turn_up]
-          wait: true
-      - {script: 'pbSEPlay("Anim/Water1", 60, 100)'}
-      - {wait: 30}
-      - {script: 'pbSEPlay("Anim/Water1", 50, 90)'}
-      - {wait: 20}
-      - '\pf[ROWAN,neutral,,PLAYER]Rowan: Morning, love.'
-      - 'Rowan: The roses are coming in again. By the east wall.'
-      - 'Rowan: They don''t stop, love. They never stop.'
-      - 'Rowan: Neither do you.'
-      - {wait: 30}
-      - {script: 'pbSEPlay("Ring Glass Harmonic", 30, 150)
-
-          pfm_flash(255, 210, 230, 8, 70)'}
-      - A blossom comes down onto the back of his hand, and stays there.
-      - '\pf[ROWAN,shocked,dots,PLAYER]Rowan: ...'
-      - 'Rowan: You''ve never done that before.'
-      - {wait: 50}
-      - {script: 'pfm_set(:il2_tree)'}
-    trigger: action
-    move: fixed
-    cond: *id001
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [INTERLUDE_ACTIVE, 3]
-  at: [19, 20]
-  story: ch9
-- type: event
-  name: Glasswood
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  - commands:
-    - if: pfm?(:il2_trev)
-      then: ['\pf[ROWAN,happy,,PLAYER]Rowan: Look at you.']
-      else:
-      - {script: 'pfm_face(:player, "Glasswood")'}
-      - {script: 'pfm_face("Glasswood", :player)'}
-      - {script: 'pbSEPlay("Cries/TREVENANT", 70, 90)'}
-      - '\pf[ROWAN,happy,,PLAYER]Rowan: Look at you.'
-      - 'Rowan: In the spring you couldn''t die and you couldn''t grow. Now look.'
-      - 'Rowan: You know what I''m going to do today. You''ve always known.'
-      - 'Rowan: You never once said I shouldn''t. Is that loyalty, or are you just a tree?'
-      - {script: 'pfm_face("Glasswood", "Bride Tree")'}
-      - {wait: 24}
-      - move:
-          who: Glasswood
-          route:
-          - jump: [0, 0]
-          wait: true
-      - {script: 'pbSEPlay("GUI storage pick up", 60, 120)'}
-      - {wait: 20}
-      - {script: 'pfm_face("Glasswood", :player)'}
-      - {wait: 24}
-      - '\pf[ROWAN,sad,,PLAYER]Rowan: ...Thank you.'
-      - He tucks the lily into the band of his hat. Then, thinking better of it, into his coat.
-      - {script: 'pfm_set(:il2_trev)'}
-    trigger: action
-    move: fixed
-    graphic: {sprite: Followers/TREVENANT, dir: up}
-    cond: *id001
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [INTERLUDE_ACTIVE, 3]
-    through: true
-  at: [21, 22]
-  story: ch9
-- type: event
-  name: Stairhead (Interlude II) 1
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  - commands: &id004
-    - if: pfm?(:il2_tree) && pfm?(:il2_trev) && pfm?(:il2_shed)
-      then:
-      - move:
-          who: player
-          route: [turn_down]
-          wait: true
-      - {script: 'pbSEPlay("Ring Glass Harmonic", 40, 70)
-
-          pfm_glow(10, 50, 10, 24, 30)'}
-      - {wait: 20}
-      - He takes the mask out of his satchel. Ash-bark, one carved white lily. He doesn't put it on. He folds it into his coat, lily-side in, next to the real one.
-      - '\pf[ROWAN,sad,,PLAYER]Rowan: One more.'
-      - 'Rowan: Then I''ll find the other way. I promise.'
-      - move:
-          who: player
-          route: [turn_up]
-          wait: true
-      - {wait: 24}
-      - 'Rowan: I promise, love.'
-      - move:
-          who: player
-          route: [through_on, left, left, left, left, through_off]
-          wait: true
-      - {script: pfm_fade_out(24)}
-      - move:
-          who: player
-          route:
-          - {opacity: 0}
-          - {script: 'moveto(19, 24)'}
-          - turn_down
-          wait: true
-      - *id003
-      - {script: 'pbSEPlay("Ring Glass Harmonic", 30, 160)
-
-          pfm_flash(255, 220, 235, 10, 60)'}
-      - {wait: 70}
-      - {script: pfm_fade_out(30)}
-      - {script: pf_interlude_end}
-      - {script: 'pfm_card(:PF_ACT2_END, "END OF ACT II")'}
-      - var: [CH9_STEP, 12]
-      - var: [STORY_ACT, 3]
-      - var: [STORY_CHAPTER, 10]
-      - {script: 'pf_chapter_card(10) if defined?(pf_chapter_card)'}
-      - move:
-          who: player
-          route:
-          - {opacity: 255}
-          wait: true
-      - transfer: {map: 261, x: 5, y: 13, dir: down}
-      - {heal: 0}
-      - {script: pfm_fade_in(40)}
-      else:
-      - move:
-          who: player
-          route: [dir_fix_on, backward, dir_fix_off]
-          wait: true
-      - 'Rowan: Not yet.'
-    trigger: touch
-    move: fixed
-    cond: *id001
-    through: true
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [INTERLUDE_ACTIVE, 3]
-    through: true
-  at: [18, 34]
-  story: ch9
-- type: event
-  name: Stairhead (Interlude II) 2
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  - commands: *id004
-    trigger: touch
-    move: fixed
-    cond: *id001
-    through: true
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [INTERLUDE_ACTIVE, 3]
-    through: true
-  at: [19, 34]
-  story: ch9
-- type: event
-  name: Stairhead (Interlude II) 3
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  - commands: *id004
-    trigger: touch
-    move: fixed
-    cond: *id001
-    through: true
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [INTERLUDE_ACTIVE, 3]
-    through: true
-  at: [20, 34]
-  story: ch9
-- type: event
-  name: Stairhead (Interlude II) 4
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  - commands: *id004
-    trigger: touch
-    move: fixed
-    cond: *id001
-    through: true
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [INTERLUDE_ACTIVE, 3]
-    through: true
-  at: [18, 35]
-  story: ch9
-- type: event
-  name: Stairhead (Interlude II) 5
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  - commands: *id004
-    trigger: touch
-    move: fixed
-    cond: *id001
-    through: true
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [INTERLUDE_ACTIVE, 3]
-    through: true
-  at: [21, 35]
-  story: ch9
 - type: event
   name: Three Claimants
   pages:
@@ -928,7 +650,7 @@ events:
         route:
         - {opacity: 0}
         wait: false
-    - &id005 {script: pfm_pan_home(16)}
+    - &id001 {script: pfm_pan_home(16)}
     - {script: pbBGSPlay($game_map.bgs) rescue nil}
     - {script: pfm_fade_in(30)}
     trigger: autorun
@@ -1201,7 +923,7 @@ events:
         route:
         - {opacity: 0}
         wait: false
-    - *id005
+    - *id001
     - {script: pfm_fade_in(24)}
     trigger: autorun
     move: fixed
@@ -1491,3 +1213,277 @@ events:
     through: true
   at: [19, 0]
   story: ch10
+- type: event
+  name: Interlude II (dawn)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - &id004 {script: 'pfm_tone(26, 8, -14, 10, 30)'}
+    - move:
+        who: player
+        route: [turn_down]
+        wait: true
+    - {wait: 24}
+    - {script: 'pbSEPlay("GUI storage pick up", 70, 90)'}
+    - {wait: 10}
+    - selfswitch: [A, true]
+    trigger: autorun
+    move: fixed
+    cond: *id002
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: *id003
+      self: A
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [INTERLUDE_ACTIVE, 3]
+  at: [0, 0]
+  story: ch9
+- type: event
+  name: Bride Tree
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: pfm?(:il2_tree)
+      then: ['\pf[ROWAN,neutral,,PLAYER]Rowan: Morning, love.']
+      else:
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {script: 'pbSEPlay("Anim/Water1", 60, 100)'}
+      - {wait: 30}
+      - {script: 'pbSEPlay("Anim/Water1", 50, 90)'}
+      - {wait: 20}
+      - '\pf[ROWAN,neutral,,PLAYER]Rowan: Morning, love.'
+      - 'Rowan: The roses are coming in again. By the east wall.'
+      - 'Rowan: They don''t stop, love. They never stop.'
+      - 'Rowan: Neither do you.'
+      - {wait: 30}
+      - {script: 'pbSEPlay("Ring Glass Harmonic", 30, 150)
+
+          pfm_flash(255, 210, 230, 8, 70)'}
+      - A blossom comes down onto the back of his hand, and stays there.
+      - '\pf[ROWAN,shocked,dots,PLAYER]Rowan: ...'
+      - 'Rowan: You''ve never done that before.'
+      - {wait: 50}
+      - {script: 'pfm_set(:il2_tree)'}
+    trigger: action
+    move: fixed
+    cond: *id002
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [INTERLUDE_ACTIVE, 3]
+  at: [19, 20]
+  story: ch9
+- type: event
+  name: Glasswood
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - if: pfm?(:il2_trev)
+      then: ['\pf[ROWAN,happy,,PLAYER]Rowan: Look at you.']
+      else:
+      - {script: 'pfm_face(:player, "Glasswood")'}
+      - {script: 'pfm_face("Glasswood", :player)'}
+      - {script: 'pbSEPlay("Cries/TREVENANT", 70, 90)'}
+      - '\pf[ROWAN,happy,,PLAYER]Rowan: Look at you.'
+      - 'Rowan: In the spring you couldn''t die and you couldn''t grow. Now look.'
+      - 'Rowan: You know what I''m going to do today. You''ve always known.'
+      - 'Rowan: You never once said I shouldn''t. Is that loyalty, or are you just a tree?'
+      - {script: 'pfm_face("Glasswood", "Bride Tree")'}
+      - {wait: 24}
+      - move:
+          who: Glasswood
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {script: 'pbSEPlay("GUI storage pick up", 60, 120)'}
+      - {wait: 20}
+      - {script: 'pfm_face("Glasswood", :player)'}
+      - {wait: 24}
+      - '\pf[ROWAN,sad,,PLAYER]Rowan: ...Thank you.'
+      - He tucks the lily into the band of his hat. Then, thinking better of it, into his coat.
+      - {script: 'pfm_set(:il2_trev)'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/TREVENANT, dir: up}
+    cond: *id002
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [INTERLUDE_ACTIVE, 3]
+    through: true
+  at: [21, 22]
+  story: ch9
+- type: event
+  name: Stairhead (Interlude II) 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: &id005
+    - if: pfm?(:il2_tree) && pfm?(:il2_trev) && pfm?(:il2_shed)
+      then:
+      - move:
+          who: player
+          route: [turn_down]
+          wait: true
+      - {script: 'pbSEPlay("Ring Glass Harmonic", 40, 70)
+
+          pfm_glow(10, 50, 10, 24, 30)'}
+      - {wait: 20}
+      - He takes the mask out of his satchel. Ash-bark, one carved white lily. He doesn't put it on. He folds it into his coat, lily-side in, next to the real one.
+      - '\pf[ROWAN,sad,,PLAYER]Rowan: One more.'
+      - 'Rowan: Then I''ll find the other way. I promise.'
+      - move:
+          who: player
+          route: [turn_up]
+          wait: true
+      - {wait: 24}
+      - 'Rowan: I promise, love.'
+      - move:
+          who: player
+          route: [through_on, left, left, left, left, through_off]
+          wait: true
+      - {script: pfm_fade_out(24)}
+      - move:
+          who: player
+          route:
+          - {opacity: 0}
+          - {script: 'moveto(19, 24)'}
+          - turn_down
+          wait: true
+      - *id004
+      - {script: 'pbSEPlay("Ring Glass Harmonic", 30, 160)
+
+          pfm_flash(255, 220, 235, 10, 60)'}
+      - {wait: 70}
+      - {script: pfm_fade_out(30)}
+      - {script: pf_interlude_end}
+      - {script: 'pfm_card(:PF_ACT2_END, "END OF ACT II")'}
+      - var: [CH9_STEP, 12]
+      - var: [STORY_ACT, 3]
+      - var: [STORY_CHAPTER, 10]
+      - {script: 'pf_chapter_card(10) if defined?(pf_chapter_card)'}
+      - move:
+          who: player
+          route:
+          - {opacity: 255}
+          wait: true
+      - transfer: {map: 261, x: 5, y: 13, dir: down}
+      - {heal: 0}
+      - {script: pfm_fade_in(40)}
+      else:
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+      - 'Rowan: Not yet.'
+    trigger: touch
+    move: fixed
+    cond: *id002
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [INTERLUDE_ACTIVE, 3]
+    through: true
+  at: [18, 34]
+  story: ch9
+- type: event
+  name: Stairhead (Interlude II) 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: *id005
+    trigger: touch
+    move: fixed
+    cond: *id002
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [INTERLUDE_ACTIVE, 3]
+    through: true
+  at: [19, 34]
+  story: ch9
+- type: event
+  name: Stairhead (Interlude II) 3
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: *id005
+    trigger: touch
+    move: fixed
+    cond: *id002
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [INTERLUDE_ACTIVE, 3]
+    through: true
+  at: [20, 34]
+  story: ch9
+- type: event
+  name: Stairhead (Interlude II) 4
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: *id005
+    trigger: touch
+    move: fixed
+    cond: *id002
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [INTERLUDE_ACTIVE, 3]
+    through: true
+  at: [18, 35]
+  story: ch9
+- type: event
+  name: Stairhead (Interlude II) 5
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands: *id005
+    trigger: touch
+    move: fixed
+    cond: *id002
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [INTERLUDE_ACTIVE, 3]
+    through: true
+  at: [21, 35]
+  story: ch9

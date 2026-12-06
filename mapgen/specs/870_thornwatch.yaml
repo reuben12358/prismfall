@@ -103,8 +103,8 @@ events:
     commands:
     - {script: "if $game_switches[703]\n  pbMessage(_INTL('The Thornwatch Truce Bell hangs quiet above the border fort, humming softly in the mountain wind.'))\n\
         else\n  pbSEPlay(\"Ring Glass Harmonic\", 85, 110)\n  pbMessage(_INTL('You peer behind the cracked bronze rim of the Thornwatch Truce Bell in its hawthorn\
-        \ tower.'))\n  pbMessage(_INTL('Wedged in the bell-frame vibrates a clear musical shard — Glassfall Sliver #2!'))\n  pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall\
-        \ Sliver\") if defined?(pfm_item)\n  pfm_add(:glassfall_slivers, 1) if defined?(pfm_add)\n  $game_switches[703] = true\nend"}
+        \ tower.'))\n  pbMessage(_INTL('Wedged in the bell-frame vibrates a clear musical shard — Wyrmrest Glassfall Sliver (2/5)!'))\n  pfm_item(:GLASSFALL_SLIVER,\
+        \ 1, \"Glassfall Sliver\") if defined?(pfm_item)\n  pfm_add(:glassfall_slivers, 1) if defined?(pfm_add)\n  $game_switches[703] = true\nend"}
 - type: event
   name: Watch-Captain Brome
   at: [26, 9]

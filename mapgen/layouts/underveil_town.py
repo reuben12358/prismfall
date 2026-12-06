@@ -1773,17 +1773,17 @@ def build_423():
         '  pbMessage(_INTL("Rumour Vendor: Pleasure trading secrets! That prism splinter hummed every time a lantern swung past my stall."))\n'
         'else\n'
         '  pbMessage(_INTL("Rumour Vendor: Found a singing glass sliver wedged under my stall beam after the Fault shook the Sump. Money\'s useless today — trade me a rumour from topside for it?"))\n'
-        '  if pbConfirmMessage(_INTL("Share a rumour from Cogsworth & Lumen City in exchange for Glassfall Sliver #3?"))\n'
+        '  if pbConfirmMessage(_INTL("Share a rumour from Cogsworth & Lumen City in exchange for Nadir Glassfall Sliver (3/5)?"))\n'
         '    pbMessage(_INTL("Rumour Vendor: Strade Works building an eighteen-lock ring?! Worth ten slivers! Here — take it, and keep it dry!"))\n'
         '    pfm_item(:GLASSFALL_SLIVER, 1, "Glassfall Sliver") if defined?(pfm_item)\n'
         '    pbReceiveItem(:STARPIECE)\n'
         f'    $game_switches[{S_MARKET_SLIVER}] = true\n'
-        '    pbMessage(_INTL("Recovered Glassfall Sliver #3 (plus a Star Piece) from beneath the Moon Market stall!"))\n'
+        '    pbMessage(_INTL("Recovered Nadir Glassfall Sliver (3/5) (plus a Star Piece) from beneath the Moon Market stall!"))\n'
         '  end\n'
         'end'
     )
     E.append({
-        'type': 'event', 'name': 'Rumour Vendor (Sliver #3)', 'at': [17, 30],
+        'type': 'event', 'name': 'Rumour Vendor (Nadir Sliver 3/5)', 'at': [17, 30],
         'pages': [{'graphic': {'sprite': 'NPC 28', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
                    'commands': [{'script': sliver_ruby}]}],
     })

@@ -121,14 +121,14 @@ events:
     move: fixed
     commands: ['(Through the thinning Glass, you smell hospital bleach and hear a faint choir note humming upside-down.)']
 - type: event
-  name: 'Dry Island Glassfall Sliver #2'
+  name: Dry Island Gloaming Sliver (2/5)
   at: [36, 32]
   pages:
   - trigger: action
     commands:
     - {script: "if $game_switches[913]\n  pbMessage(_INTL(\"The lone lantern on the Blindwater's dry island throws long pale ripples over the sightless black lake.\"\
-        ))\nelse\n  pbSEPlay(\"Item get\", 90, 100) rescue nil\n  pbMessage(_INTL(\"(At the dry island's stone lantern in the heart of the pitch-black Blindwater\
-        \ glints Ch18 Glassfall Sliver #2!)\"))\n  pbReceiveItem(:STARPIECE)\n  $game_switches[913] = true\nend"}
+        ))\nelse\n  pbSEPlay(\"Item get\", 90, 100) rescue nil\n  pbMessage(_INTL(\"At the dry island's stone lantern in the heart of the pitch-black Blindwater glints\
+        \ Gloaming Glassfall Sliver (2/5)!\"))\n  pbReceiveItem(:STARPIECE)\n  $game_switches[913] = true\nend"}
 - type: event
   name: Lumen Foundations Side-Channel (Secret)
   at: [59, 50]

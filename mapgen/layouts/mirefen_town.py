@@ -142,7 +142,7 @@ def _event_footprint(e):
     return [(ax + dx, ay - dy) for dx in range(w) for dy in range(h)]
 
 
-def _verify_map_strict(Lr, tid, events, start, label, check_rubric=False, take_events=None):
+def _verify_map_strict(Lr, tid, events, start, label, check_rubric=False, take_events=None, extra_starts=()):
     """Strict verification suite enforcing:
       - 0 void L[0] tiles, 0 OOB tile IDs, 0 passguard hits
       - 0 over_trigger? == true traps (every tile of every trigger:action without a blocking sprite MUST be solid!)
@@ -215,10 +215,11 @@ def _verify_map_strict(Lr, tid, events, start, label, check_rubric=False, take_e
                 return True
         return True
 
-    sx, sy = start
-    assert ok[sy, sx], f'{label}: BFS start {start} is NOT walkable!'
-    seen = {start}
-    q = deque([start])
+    seeds = [start] + list(extra_starts)
+    for sx, sy in seeds:
+        assert ok[sy, sx], f'{label}: BFS start {(sx, sy)} is NOT walkable!'
+    seen = set(seeds)
+    q = deque(seeds)
     while q:
         cx, cy = q.popleft()
         for dx, dy, d in ((0, 1, 2), (0, -1, 8), (1, 0, 6), (-1, 0, 4)):
@@ -1532,13 +1533,13 @@ def build_222():
 
 
 # =================================================================================================
-# 4. MAP 223 — CORVIN MOTT'S INFIRMARY (25x19, TS 34 — Front Ward, Dispensary & Quiet Ward!)
+# 4. MAP 223 — CORVIN MOTT'S INFIRMARY (47x19, TS 34 — Front Ward, Dispensary, Quiet Ward & East Roof Terrace!)
 # =================================================================================================
 def build_223():
-    W, H = 25, 19
+    W, H = 47, 19
     L = np.zeros((3, H, W), dtype=np.int32)
     floor = np.zeros((H, W), dtype=bool)
-    # North Wing: The Quiet Ward (x=1..23, y=2..7)
+    # North Wing: The Quiet Ward (x=1..23, y=2..7) — ZERO shift to x=0..24!
     floor[2:8, 1:24] = True
     # Central Archway Partition Wall at y=8..9 (wide 3-tile central doorway x=11..13 open!)
     floor[8:10, 11:14] = True
@@ -1640,6 +1641,36 @@ def build_223():
     _put_tf34(L, 'crate_i2', 22, 15)                       # Sealed medicine crate (22..23, 15..16)
     L[2, 16, 17] = 2271; L[1, 17, 17] = 2279               # Warm brass study lamp cleanly clear of aisles!
     L[1, 17, 21] = 4077                                    # Dispensary stool
+
+    # ---- ROOF LADDER ACCESS AT (14, 10) & EAST ROOF TERRACE ANNEX (x=33..45, y=2..16; 8-tile VOID buffer x=25..32!) ----
+    # Ascending wooden stair/ladder flush against partition wall at (14, 9..10): (14, 10) walkable touch warp to Roof!
+    L[1, 9, 14] = 5683
+    L[1, 10, 14] = 5691
+    # Moody dark roof-eaves apron (MIRE_SLATE) framing the elevated stilt-house rooftop against the night sky (VOID34)
+    _put_9slice34(L, MIRE_SLATE, 34, 4, 44, 14, z=0)
+    # Elevated weathered-timber roof deck (x=35..43, y=5..13; inner walkable deck x=36..42, y=6..12)
+    _put_9slice34(L, DARK_WOOD, 35, 5, 43, 13, z=0)
+    # Solid mahogany parapet railing enclosing the entire roof deck (pas=0xf -> separates player cleanly from water 48!)
+    L[1, 5, 35] = 3483
+    L[1, 5, 43] = 3487
+    for rx in range(36, 43):
+        L[1, 5, rx] = 3500
+        L[1, 13, rx] = 3500
+    for ry in range(6, 13):
+        L[1, ry, 35] = 3476
+        L[1, ry, 43] = 3478
+    L[1, 13, 35] = 3499
+    L[1, 13, 43] = 3503
+    # Roof hatch / descending wooden stairs at NW deck corner (36, 6) -> returns to (14, 11) in Front Ward
+    L[1, 6, 36] = 5691
+    # Canon Ch7 Ward Night staging: low dark-timber table (39..40, 9) with TWO steaming tin mugs of bog coffee (4541),
+    # wooden stools (38, 9) & (41, 9), warm brass roof storm-lamps (42, 8) & (42, 11), and wide open deck around y=10..12!
+    L[1, 9, 39] = 4082; L[1, 9, 40] = 4084
+    L[2, 9, 39] = 4541; L[2, 9, 40] = 4541
+    L[1, 9, 38] = 4077; L[1, 9, 41] = 4077
+    L[2, 7, 42] = 2271; L[1, 8, 42] = 2279
+    L[2, 10, 42] = 2271; L[1, 11, 42] = 2279
+    L[1, 12, 36] = 4101                                    # Rainwater catch-bucket by west roof rail
 
     # ---- Canonical Events & Verified Live Prismfall Trials Hooks! ----
     # 1. Wenlow (3-page Act IV continuity: visible Ch7-Act III; absent after S146 CH16_PURGE_BEGUN unless S179 WENLOW_ALIVE!)
@@ -1788,11 +1819,26 @@ pbMessage(_INTL("Your party was gently restored to full health!"))'''
               "CORVIN'S DISPENSARY LEDGER — Entries in crisp, impatient ink: 'Peat-still brew #14: wormwood + Ossarian bone-char. Keep clear of Wenlow's tea tray. Invoice total: ₽0.'"),
         _sign('Infirmary Short-Wave Radio, size(2,1)', (6, 11),
               "A brass short-wave radio tuned to the Cragholm hospital band. Through faint marsh static, a crackle of clean mountain wind whispers over the speaker."),
+        # Roof Ladder <-> East Roof Terrace Annex (canon Ch7 Ward Night rooftop staging!)
+        {'type': 'warp', 'name': 'Roof Ladder', 'at': [14, 10],
+         'to': {'map': 223, 'x': 36, 'y': 7, 'dir': 'down'}, 'se': 'Door enter', 'fade': True},
+        {'type': 'warp', 'name': 'Roof Hatch Down', 'at': [36, 6],
+         'to': {'map': 223, 'x': 14, 'y': 11, 'dir': 'down'}, 'se': 'Door exit', 'fade': True},
+        _sign('Two Tin Mugs, size(2,1)', (39, 9),
+              "Two tin mugs of bog coffee, still warm from the kettle downstairs. Beside them, a brass storm-lamp gutters in the marsh wind."),
+        _sign('Roof Overlook Rail, size(3,1)', (38, 13),
+              "Beyond the damp timber parapet, the Mire glows faint blue under the cloud-deck. Out in the dark, a ferry bell tolls once."),
     ]
 
-    ev_pts = [tuple(e['at']) for e in events] + [(11, 18), (12, 18), (13, 18), (12, 17), (12, 9), (8, 10)]
+    ev_pts = [tuple(e['at']) for e in events] + [
+        (11, 18), (12, 18), (13, 18), (12, 17), (12, 9), (8, 10),
+        (14, 10), (14, 11), (36, 6), (36, 7), (38, 10), (39, 10), (40, 10),
+    ]
     PG.guard(L, TID_INT, ev_pts, 'Map 223')
-    _verify_map_strict(L, TID_INT, events, start=(12, 17), label="Map 223 Corvin Mott's Infirmary")
+    _verify_map_strict(
+        L, TID_INT, events, start=(12, 17), extra_starts=[(36, 7)],
+        label="Map 223 Corvin Mott's Infirmary",
+    )
 
     os.makedirs(RAW_DIR, exist_ok=True)
     np.save(os.path.join(RAW_DIR, '223.npy'), L.astype(np.int16))

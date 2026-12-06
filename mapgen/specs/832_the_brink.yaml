@@ -235,8 +235,8 @@ events:
     - script: "if $game_switches[722]\n  pbMessage(_INTL(\"Only wind-polished stones remain in the cliff-edge cairn.\"))\n\
         else\n  pbMessage(_INTL(\"Wedged inside the weathered travellers' cairn on the Brink lip, a needle of colourless glass\
         \ rings softly against the gale.\"))\n  pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall Sliver\") if defined?(pfm_item)\n\
-        \  pbReceiveItem(:STARPIECE)\n  $game_switches[722] = true\n  pbMessage(_INTL(\"Recovered Glassfall Sliver #1 (plus\
-        \ a Star Piece) from the Brink's cliff-edge cairn!\"))\nend"
+        \  pbReceiveItem(:STARPIECE)\n  $game_switches[722] = true\n  pbMessage(_INTL(\"Recovered Nadir Glassfall Sliver (1/5)\
+        \ (plus a Star Piece) from the Brink's cliff-edge cairn!\"))\nend"
   - if:
       switch: 722
     trigger: action

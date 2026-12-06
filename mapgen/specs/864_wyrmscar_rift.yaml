@@ -76,8 +76,8 @@ events:
     commands:
     - {script: "if $game_switches[708]\n  pbMessage(_INTL('Gold coins and shed dragon fangs rest quietly in the ancient roost hoard.'))\nelse\n  pbSEPlay(\"Ring Glass\
         \ Harmonic\", 85, 110)\n  pbMessage(_INTL(\"A dragon's hoard of ancient gold coins and shed fangs glitters beneath the basalt roof.\"))\n  pbMessage(_INTL('\"\
-        Take it. Dragons don\\'t count glass.\" Nestled among the gold shines Glassfall Sliver #4!'))\n  pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall Sliver\") if defined?(pfm_item)\n\
-        \  pfm_add(:glassfall_slivers, 1) if defined?(pfm_add)\n  $game_switches[708] = true\nend"}
+        Take it. Dragons don\\'t count glass.\" Nestled among the gold shines Wyrmrest Glassfall Sliver (4/5)!'))\n  pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall Sliver\"\
+        ) if defined?(pfm_item)\n  pfm_add(:glassfall_slivers, 1) if defined?(pfm_add)\n  $game_switches[708] = true\nend"}
 - type: trainer
   name: Trainer(3)
   at: [25, 30]

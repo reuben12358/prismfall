@@ -419,13 +419,13 @@ def build_852():
         '  pbMessage(_INTL("The echo-ledge answers your breath a single heartbeat late, clear and cold in the dark."))\n'
         'else\n'
         '  pbSEPlay("Item get", 90, 100) rescue nil\n'
-        '  pbMessage(_INTL("(Behind the echoing violet crystal where your footsteps answer one beat late glitters Ch18 Glassfall Sliver #1!)"))\n'
+        '  pbMessage(_INTL("Behind the echoing violet crystal where your footsteps answer one beat late glitters Gloaming Glassfall Sliver (1/5)!"))\n'
         '  pbReceiveItem(:STARPIECE)\n'
         f'  $game_switches[{S_SLIVER_852}] = true\n'
         'end'
     )
     E.append({
-        'type': 'event', 'name': 'Echo-Ledge Glassfall Sliver #1', 'at': [10, 33],
+        'type': 'event', 'name': 'Echo-Ledge Gloaming Sliver (1/5)', 'at': [10, 33],
         'pages': [{'trigger': 'action', 'commands': [{'script': sliv_852_rb}]}],
     })
 
@@ -691,13 +691,13 @@ def build_840():
         '  pbMessage(_INTL("The lone lantern on the Blindwater\'s dry island throws long pale ripples over the sightless black lake."))\n'
         'else\n'
         '  pbSEPlay("Item get", 90, 100) rescue nil\n'
-        '  pbMessage(_INTL("(At the dry island\'s stone lantern in the heart of the pitch-black Blindwater glints Ch18 Glassfall Sliver #2!)"))\n'
+        '  pbMessage(_INTL("At the dry island\'s stone lantern in the heart of the pitch-black Blindwater glints Gloaming Glassfall Sliver (2/5)!"))\n'
         '  pbReceiveItem(:STARPIECE)\n'
         f'  $game_switches[{S_SLIVER_840}] = true\n'
         'end'
     )
     E.append({
-        'type': 'event', 'name': 'Dry Island Glassfall Sliver #2', 'at': [36, 32],
+        'type': 'event', 'name': 'Dry Island Gloaming Sliver (2/5)', 'at': [36, 32],
         'pages': [{'trigger': 'action', 'commands': [{'script': sliv_840_rb}]}],
     })
 

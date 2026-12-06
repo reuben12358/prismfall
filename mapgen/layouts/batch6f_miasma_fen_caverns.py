@@ -1238,48 +1238,8 @@ def build_644():
         'A warm bone-char brazier burns cleanly by the cavern mouth, scrubbing the damp mire air.',
     ))
 
-    # CANON CAMEO #2: "SEWER ROYALTY" — VENAM (Rejuvenation) + SEVIPER on East Filter Terrace!
-    venam_rb = (
-        f'if $game_switches[{S_CAMEO_VENAM}]\n'
-        f'  if $game_switches[{S_POSTGAME}]\n'
-        '    pbMessage(_INTL("\\\\pf[VENAM,happy]Venam: Back in the sumps, Champ?! Me and Seviper have been itching for a full-power rematch — Aevium Poison Heart style!"))\n'
-        '    if pbConfirmMessage(_INTL("Accept Venam\'s Postgame Rematch (Lv 100)?"))\n'
-        '      if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n'
-        '        Prismfall.cameo_battle(:FESTIVAL_VENAM, "Venam", 2, field: :CORROSIVE_MIRE)\n'
-        '      else\n'
-        '        setBattleRule("field", :CORROSIVE_MIRE) rescue nil\n'
-        '        TrainerBattle.start(:FESTIVAL_VENAM, "Venam", 2)\n'
-        '      end\n'
-        '    end\n'
-        '  else\n'
-        '    pbMessage(_INTL("\\\\pf[VENAM,happy]Venam: Better graffiti than East Gearen, way worse air! Tell Doctor Corvin and Wenlow I\'m keeping the Sweet Market rats out of these tunnels!"))\n'
-        '  end\n'
-        'else\n'
-        '  pbMessage(_INTL("\\\\pf[VENAM,happy]Venam: Yo! Fell straight through a sewer-grate reflection back in East Gearen and landed right here in Nadir!"))\n'
-        '  pbMessage(_INTL("Venam: Somebody called Six-Fingers Ottoline told me to stop charging tolls — hey, I\'m only chasing those creepy Sweetrot pushers out of the sumps!"))\n'
-        '  pbMessage(_INTL("Venam: Before I head back up to Corvin\'s Quiet Ward, how about a proper Poison-type throwdown on this Corrosive Mire?"))\n'
-        '  if pbConfirmMessage(_INTL("Battle Venam (Rejuvenation Cameo)?"))\n'
-        '    won = if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n'
-        '            Prismfall.cameo_battle(:FESTIVAL_VENAM, "Venam", 1, field: :CORROSIVE_MIRE)\n'
-        '          else\n'
-        '            setBattleRule("field", :CORROSIVE_MIRE) rescue nil\n'
-        '            TrainerBattle.start(:FESTIVAL_VENAM, "Venam", 1)\n'
-        '          end\n'
-        '    if won\n'
-        f'      $game_switches[{S_CAMEO_VENAM}] = true\n'
-        '      pbMessage(_INTL("\\\\pf[VENAM,happy]Venam: Hah!! Now THAT had some bite! Take this Black Sludge — and tell Doctor Corvin I\'ll record my story about being turned to stone whenever he\'s ready."))\n'
-        '      pbReceiveItem(:BLACKSLUDGE)\n'
-        '    end\n'
-        '  else\n'
-        '    pbMessage(_INTL("Venam: No sweat! Me and Seviper aren\'t going anywhere till this runoff clears."))\n'
-        '  end\n'
-        'end'
-    )
-    E.append({'type': 'event', 'name': 'Venam (Sewer Royalty Cameo)', 'at': [45, 31],
-              'pages': [{'graphic': {'sprite': 'VENAM', 'dir': 'left'}, 'trigger': 'action', 'move': 'fixed',
-                         'commands': [{'script': venam_rb}]}]})
-    E.append(P6A._follower("Venam's Seviper", [46, 31], 'SEVIPER', 'left',
-                           'Seviper coils proudly beside Venam, its bladed tail gleaming purple in the cavern glow!'))
+    # (Rejuvenation cameos scrapped per Rejuv asset usage permissions; keep Black Sludge reward on East Filter Terrace!)
+    E.append({'type': 'item', 'name': 'Item (Black Sludge)', 'at': [45, 31], 'item': 'BLACKSLUDGE', 'hidden': False})
 
     # ALL 2 VERIFIED PBS TRAINERS FOR MAP 644 (`pbs/trainers.txt: # Map 644 Miasma Caverns`)!
     E.append(P6B._trainer_event(

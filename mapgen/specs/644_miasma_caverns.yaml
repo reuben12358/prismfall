@@ -931,51 +931,11 @@ events:
     - {script: "if pbConfirmMessage(_INTL(\"A warm bone-char brazier burns cleanly by the cavern mouth, scrubbing the damp mire air.\\nRest your Pokémon by its warm\
         \ light?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Warmth surges through your team. Your\
         \ Pokémon are completely restored!\"))\nend"}
-- type: event
-  name: Venam (Sewer Royalty Cameo)
+- type: item
+  name: Item (Black Sludge)
   at: [45, 31]
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-    story: ch7
-  - graphic: {sprite: VENAM, dir: left}
-    trigger: action
-    move: fixed
-    commands:
-    - {script: "if $game_switches[182]\n  if $game_switches[160]\n    pbMessage(_INTL(\"\\\\pf[VENAM,happy]Venam: Back in the sumps, Champ?! Me and Seviper have been\
-        \ itching for a full-power rematch — Aevium Poison Heart style!\"))\n    if pbConfirmMessage(_INTL(\"Accept Venam's Postgame Rematch (Lv 100)?\"))\n     \
-        \ if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n        Prismfall.cameo_battle(:FESTIVAL_VENAM, \"Venam\", 2, field: :CORROSIVE_MIRE)\n\
-        \      else\n        setBattleRule(\"field\", :CORROSIVE_MIRE) rescue nil\n        TrainerBattle.start(:FESTIVAL_VENAM, \"Venam\", 2)\n      end\n    end\n\
-        \  else\n    pbMessage(_INTL(\"\\\\pf[VENAM,happy]Venam: Better graffiti than East Gearen, way worse air! Tell Doctor Corvin and Wenlow I'm keeping the Sweet\
-        \ Market rats out of these tunnels!\"))\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[VENAM,happy]Venam: Yo! Fell straight through a sewer-grate reflection back\
-        \ in East Gearen and landed right here in Nadir!\"))\n  pbMessage(_INTL(\"Venam: Somebody called Six-Fingers Ottoline told me to stop charging tolls — hey,\
-        \ I'm only chasing those creepy Sweetrot pushers out of the sumps!\"))\n  pbMessage(_INTL(\"Venam: Before I head back up to Corvin's Quiet Ward, how about\
-        \ a proper Poison-type throwdown on this Corrosive Mire?\"))\n  if pbConfirmMessage(_INTL(\"Battle Venam (Rejuvenation Cameo)?\"))\n    won = if defined?(Prismfall)\
-        \ && Prismfall.respond_to?(:cameo_battle)\n            Prismfall.cameo_battle(:FESTIVAL_VENAM, \"Venam\", 1, field: :CORROSIVE_MIRE)\n          else\n   \
-        \         setBattleRule(\"field\", :CORROSIVE_MIRE) rescue nil\n            TrainerBattle.start(:FESTIVAL_VENAM, \"Venam\", 1)\n          end\n    if won\n\
-        \      $game_switches[182] = true\n      pbMessage(_INTL(\"\\\\pf[VENAM,happy]Venam: Hah!! Now THAT had some bite! Take this Black Sludge — and tell Doctor\
-        \ Corvin I'll record my story about being turned to stone whenever he's ready.\"))\n      pbReceiveItem(:BLACKSLUDGE)\n      if pfm_get(:ch7_ward_night).to_i\
-        \ >= 2\n        pbMessage(_INTL(\"Venam: Moving eyes? Yeah. Mine did that. Nobody believed me either.\"))\n      end\n    end\n  else\n    pbMessage(_INTL(\"\
-        Venam: No sweat! Me and Seviper aren't going anywhere till this runoff clears.\"))\n  end\nend"}
-    cond: {switch: CH7_J2_DONE}
-- type: event
-  name: Venam's Seviper
-  at: [46, 31]
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-    story: ch7
-  - graphic: {sprite: Followers/SEVIPER, dir: left}
-    trigger: action
-    move: fixed
-    commands:
-    - {se: Cries/SEVIPER}
-    - Seviper coils proudly beside Venam, its bladed tail gleaming purple in the cavern glow!
-    cond: {switch: CH7_J2_DONE}
+  item: BLACKSLUDGE
+  hidden: false
 - type: trainer
   name: Hiker Grubb
   at: [10, 29]

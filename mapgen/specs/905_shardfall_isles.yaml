@@ -145,18 +145,6 @@ events:
         \ pbReceiveItem(:MISTYSEED)\n      if $game_switches[671] && $game_switches[672] && $game_switches[673] && $game_switches[674]\n        $game_switches[281]\
         \ = true\n        Prismfall::Trials::Registry.refresh_tiers if defined?(Prismfall::Trials::Registry)\n        pbMessage(_INTL(\"All four Shardfall compass\
         \ monoliths shine in unison! Guardians of the Shardfall (T2-2) cleared!\"))\n      end\n    end\n  end\nend"}
-- type: event
-  name: Melia
-  at: [25, 29]
-  pages:
-  - graphic: {sprite: MELIA, dir: down}
-    trigger: action
-    commands:
-    - {script: "if $game_switches[678]\n  pbMessage(_INTL(\"Melia: Still sparkling out here! Want another Lv. 100 beach rematch whenever you're ready?\"))\nelse\n\
-        \  pbMessage(_INTL(\"Melia: Wait — you're Velmora's Champion! I heard these starfall crystals resonate across worlds. Mind giving me a real full-power exhibition?\"\
-        ))\nend\nif pbConfirmMessage(_INTL(\"Accept Melia's Lv. 100 postgame challenge?\"))\n  setBattleRule(\"field\", :BEACH)\n  setBattleRule(\"canLose\")\n  if\
-        \ TrainerBattle.start(:FESTIVAL_MELIA, \"Melia\", 2)\n    $game_switches[678] = true\n    pbMessage(_INTL(\"Melia: Whoa — you really DID break a god's cage!\
-        \ Best battle I've had in any timeline.\"))\n  end\nend"}
 - type: sign
   name: Star Crater Prism Core
   at: [24, 17]

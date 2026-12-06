@@ -1924,7 +1924,7 @@ def build_443():
         'end'
     )
     E.append({
-        'type': 'event', 'name': 'Great Tree Root-Knot (Glassfall Sliver #5)', 'at': [7, 22],
+        'type': 'event', 'name': 'Great Tree Root-Knot (Gloaming Sliver 5/5)', 'at': [7, 22],
         'pages': [
             {'graphic': {'sprite': 'Object ball', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
              'commands': [{'script': sliver5_rb}]},

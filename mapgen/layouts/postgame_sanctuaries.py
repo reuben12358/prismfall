@@ -1273,26 +1273,7 @@ def build_905():
     E.append(_tapu_event('Tapu Fini Monolith', 'TAPUFINI', 'Tapu Fini', [39, 39], S_TAPU_FINI_DONE, 'MISTYSEED', 'WATER_SURFACE',
                          'Silver sea-mist parts over the Southeastern Tidal Shrine as Tapu Fini emerges in tranquil majesty!'))
 
-    # 6. Postgame Master Challenger: Melia (Lv 100 verified PBS `[FESTIVAL_MELIA, "Melia", 2]`)
-    melia_rb = (
-        'if $game_switches[678]\n'
-        '  pbMessage(_INTL("Melia: Still sparkling out here! Want another Lv. 100 beach rematch whenever you\'re ready?"))\n'
-        'else\n'
-        '  pbMessage(_INTL("Melia: Wait — you\'re Velmora\'s Champion! I heard these starfall crystals resonate across worlds. Mind giving me a real full-power exhibition?"))\n'
-        'end\n'
-        'if pbConfirmMessage(_INTL("Accept Melia\'s Lv. 100 postgame challenge?"))\n'
-        '  setBattleRule("field", :BEACH)\n'
-        '  setBattleRule("canLose")\n'
-        '  if TrainerBattle.start(:FESTIVAL_MELIA, "Melia", 2)\n'
-        '    $game_switches[678] = true\n'
-        '    pbMessage(_INTL("Melia: Whoa — you really DID break a god\'s cage! Best battle I\'ve had in any timeline."))\n'
-        '  end\n'
-        'end'
-    )
-    E.append({
-        'type': 'event', 'name': 'Melia', 'at': [25, 29],
-        'pages': [{'graphic': {'sprite': 'MELIA', 'dir': 'down'}, 'trigger': 'action', 'commands': [{'script': melia_rb}]}],
-    })
+    # (Rejuvenation cameos scrapped per Rejuv asset usage permissions — slot open for original postgame challenger.)
 
     # 7. Monument Plaques & Collectibles (0 over_trigger!)
     E.append(RR._sign('Star Crater Prism Core', [24, 17],
