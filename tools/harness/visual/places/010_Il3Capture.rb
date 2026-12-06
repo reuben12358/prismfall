@@ -386,6 +386,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("il3")
         true
       end
       self.every = [(ENV["IL3_EVERY"] || 60).to_i, 30].max
+      record("ch12_il3") if ENV["IL3_SHOTS"] == "1"          # frames only when asked for (delete them after)
       t0 = System.uptime
       party0 = $player.party.map { |pk| "#{pk.species}#{pk.level}" }.join(",")
       # --- 321: the rest bench at CH12_STEP 8

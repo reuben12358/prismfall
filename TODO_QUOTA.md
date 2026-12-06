@@ -398,8 +398,8 @@ batch6c_zenith_spire.py); proof `mapgen/puzzles/galepost.py`; engine plan `tools
     horn) has no deck map: stage it as the flight's cutscene there (or on 732's arrival) and set 1. 732's Loader, 724's
     porter and 726's searchlight are Gemini's and need the script's words checked (the porter's line is also said by
     323's Off-Duty Porter: one of them should lose it). 726's gate lands on 320 (19, 46), as the arrival expects.
-  - **8 -> 9, Interlude III.** Voss's office (Meridian Spire) still has no map or id. 321's rest bench at V133 8 should
-    start it (`pf_interlude_start(3)` ... `Prismfall.game_over(:GO_FINE_PRINT)` ... `pf_interlude_end`).
+  - **8 -> 9, Interlude III: STAGED (story places agent, d200086b).** Voss's office is map 983; 321's rest benches at
+    V133 8 start it (`story_interlude3.BENCH` in `rest_pages`). Engine: plan `il3` (test start at 321, V133 8), 8 -> 9.
   - **9 -> 10, "Half a Second" on 740.** Gemini's "Lagging-Reflection Rain-Puddle" (36, 38) tells it in its own words
     and sets nothing: it needs the script's staging (the reflection turns 15 frames late), V133 10, V102 13, the quest
     line. 324's exit lands on 740 (2, 65).
@@ -435,9 +435,9 @@ batch6c_zenith_spire.py); proof `mapgen/puzzles/galepost.py`; engine plan `tools
   narration as boxes; the script-worded scene is drafted in `story_ch13.py` (`THRESHOLD`, `apply_743()`, NOT called from
   `main()`, not built, not engine-tested). The plan's log lines still say those maps are "not built".
 - [ ] Not staged / not checked against the script: 740, 741, 750 / 751 (the Circular belongs at 751, Gemini put it on
-  341), 752-754, 755, 748 (townsfolk and road beats; Gemini's text as built). The Glass Court, its undercroft and the
-  Mindscape are still [NEW] and unbuilt: the tribunal / the Fault play on 349 / 355 as stand-in sets and the Mindscape
-  is drawn in code (REFINE_QUEUE, 2026-12-02 Ch13 note). Lower Crownhaven (480) now exists and could host the Mindscape.
+  341), 752-754, 755, 748 (townsfolk and road beats; Gemini's text as built). The Glass Court (953), its undercroft (954)
+  and the Mindscape (955 a window of 480, 956 the chapel) are BUILT and the scenes moved onto them (story places agent,
+  a137d5e8); 349 / 355 have their residents back.
 - [ ] Left: Ilsa's mid-battle line "when the field turns" (no field-change bark hook; Hush's send-out line is in
   `PrismfallSpeech::BARKS`); the engine run covered one choice path (the casing / corridor path, `:not_yet`,
   JUNO_ESTRANGED, condemn / refuse, `:marchetti` and the Kroll-loss restart are built and `check_map_events`-clean but
@@ -544,3 +544,39 @@ batch6c_zenith_spire.py); proof `mapgen/puzzles/galepost.py`; engine plan `tools
 - [ ] Ch10 left: 688 Echo Coliseum (optional), 681 / 693 NPC lines in the script's words, "The Royal We" and Melia's cameo
   (682), the Chase's Safari rules (Chase Balls, step count); 684's rooms need Surf on the way back from 698 (REFINE_QUEUE).
   :CH9_UNMASK and :CH10_BRIDE_GROVE (016 SCENES) are not called: their beats are staged by map events (one scene per beat).
+
+## Status: story places agent (Claude, 2026-12-04 / 12-05) — the places the scripts name that had no map
+*Rooms: `mapgen/layouts/story_places.py` (Claude-owned: geometry + exits). Scenes: layers `story_interlude3.py` (983; its
+`BENCH` is the page `story_ch12.rest_pages` puts on 321's benches at V133 8), `story_ch13.py` (953-956), `story_union_hall.py`
+(590 / 596). Ruby `mapgen/ruby/029_StoryPlaces.rb`. Engine plan `tools/harness/visual/places/010_Il3Capture.rb` (plan `il3`).
+Order after a regenerate: story_places.py, then the three layers, then build.*
+- [x] **983 Meridian Spire - Voss's Office** (c83acb6e) and **Interlude III** on it (d200086b): bench -> checkpoint ->
+  `pf_interlude_start(3)` -> the office in the script's words (walkable: photograph, arena model, pin, drawer) -> Voss's
+  folder and contract -> Sign (the glass wall, the courier on `:send`, the lift, `pf_interlude_end`, V133 9, back on the
+  bench) or the drawer (`GO_FINE_PRINT`; the reload is the bench's checkpoint).
+- [x] **953 the Glass Court, 954 its undercroft, 955 / 956 the Mindscape** (c83acb6e) and the Ch13 scenes moved (a137d5e8):
+  the Mindscape is a window of 480 Lower Crownhaven (tile for tile, over-bright) plus a chapel interior; the crack / the
+  curtain stay picture sequences (the script asks for that), played over the real chapel. 349 / 355: no ch13 event left.
+- [x] **596 Brassfall Union Hall** (d5905782): Ch5's side beat (the boiler, ICE-BOUND SATCHEL -> HEAT CONTRACT, Gunnhild's
+  seven lines) had been put on 590's terrace with the hall as a sign; 590's door now opens.
+- [x] Checks: `build.py --strict`, `reach.py`, `check_map_events.py` clean on 321 341 343 344 349 355 590 596 953-956 983.
+- [x] Real engine, 2026-12-05 (test starts set by hand, then nothing by hand; battles auto-won by the harness):
+  **Interlude III** (plan `il3`, start 321 at V133 8, `:ch12_letter` :send): bench -> 983 (V119 3, charset KESTREL, the K5
+  team) -> photograph / model / pin / drawer -> the folder (Voss out) -> the drawer, "Open it." (`GO_FINE_PRINT` called;
+  intercepted in the harness so the same run goes on) -> Sign -> `step 8 -> 9 on map 983` -> 321, V119 0, own party back.
+  **Ch13** (the Ch13 plan, `CH13_FROM=lucent`, V134 3): 3 -> 4 (344) -> Gym 12 -> 5 (354) -> the Mindscape on 955 and 956
+  -> `5 -> 6 on map 344` -> 7 -> the bench -> the tribunal on 953 (Kroll) -> `7 -> 8 on map 343` -> the doors -> the Fault
+  on 953 -> `8 -> 9 on map 954` -> dawn `9 -> 10 on map 340` (V101 4, V102 14, both cards).
+- [ ] **Not from the chain:** ch11_end did not exist, so neither proof starts from a real previous-chapter save. The
+  Ch12-13 walk chains through both (its bench step at V133 8 drives the office with its own presses: USE at the desk,
+  choice 0 = Sign).
+- [ ] 596 is built and checked but not engine-walked (the Ch0-5 walk does not carry the satchel to Brassfall).
+- [ ] First pass visuals only: REFINE_QUEUE "five story rooms" note (391e7b47) lists what each room wants and the tiles /
+  event names to keep. Art wanted: a child sheet, an Ines sheet, young Valen, a veiled Ghost Warden, a white throne, the
+  orrery ring, a night-Lumen panorama for the office's glass wall.
+- [ ] Other stand-ins found, not places without a map: `016_Movies.rb` still stages Gemini's movie scenes on stand-in
+  maps (`:staged` != `:canon`: CH8_CALDERA 928 for 244, CH9_UNMASK 295 for 264, CH10_BRIDE_GROVE 525 for 708, CH11_RETHINK
+  563 for 309, CH13_FAULT 287 / 174 for 343 (its real place is now 953 / 954), and Ch15+ ones); they are skipped at run
+  time and the story layers stage those beats themselves. Later chapters' places with no map, NOT built: Ch15's caravan
+  well for `:exchange` (script: a small map or 926), Ch16's Cogsworth clock-tower interior (400 has its door as a sign),
+  Ch19's Skaldfast great hall (`:war_terms`). 133 (the Spindle) is in maps.json and not built.
