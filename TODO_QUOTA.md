@@ -388,7 +388,11 @@ batch6c_zenith_spire.py); proof `mapgen/puzzles/galepost.py`; engine plan `tools
   Captain's Mate's words, the Wyrm, the horn, the loader); "Half a Second" 9 -> 10 + V102 13 on 740 (zone round the plaza
   pool, the reflection 15 frames late); 724 porter / 726 searchlight (sweeps) / 323 porter checked. Plan bf: one walk from
   ch11_end with real exits (no teleport); Interlude III logged as a GAP if nothing starts it (map-building agent's).
-- [ ] **(superseded 2026-12-04, see the line above) Still on a hand-set step:**
+- [x] 2026-12-05 re-tests in the real engine (hand-built starts, logged as such; real exits, no teleport): CH12_FROM=ship
+  730 boarding -> 732 mail-ship 0 -> 1 -> the Cloudstair (725's two dampers) -> 320 arrival 2 -> ... -> the broadcast 6;
+  CH12_FROM=raid with :send and with :burn -> the raid 7 -> K5 8 -> Status -> dawn news -> Interlude III on 983 (Sign) 9
+  -> 740 "Half a Second" 10, V102 13. The verifying walk from ch11_end (writes ch12_end) waits on the Ch9-11 chain.
+- [ ] **(superseded 2026-12-04, see the lines above) Still on a hand-set step:**
   - **0 -> 1, the mail-ship.** Nothing sets V133 = 1, so 320's arrival never plays in a real game. 730's "Gale Post
     Loader (Airship to 732)" flies the PC to 732; the Captain's Mate's scene (the Wyrm in the storm wall, the mooring
     horn) has no deck map: stage it as the flight's cutscene there (or on 732's arrival) and set 1. 732's Loader, 724's
@@ -422,6 +426,9 @@ batch6c_zenith_spire.py); proof `mapgen/puzzles/galepost.py`; engine plan `tools
 - [x] 2026-12-04 (a23c2841): 756 "The Scar" 0 -> 1 (Paddock Keeper; zone x <= 41), 742 "Behind, Welcome" 1 -> 2 (Dask; zone
   y <= 13), 743 "Don't Look Back" 2 -> 3 + S134 in the script's words (zone row 22: Gemini's strip could be walked round;
   strip emptied); the Circular moved to 751 (341 keeps the post-Fault post). Plan: from ch12_end, the road walked.
+- [x] 2026-12-05 re-tests (hand-built starts): CH13_FROM=road 740 -> 741 -> 750 / 751 (Circular read) -> 602 -> 603 -> 756
+  0 -> 1 -> 752 -> 742 1 -> 2 -> 743 2 -> 3 + S134 ("Keep walking.") -> 755 -> 340; CH13_FROM=lucent 3 -> 10 through
+  955 / 956 / 953 / 954, END OF ACT III. The verifying walk from ch12_end (writes ch13_end) waits on the chain.
 - [ ] **(superseded 2026-12-04, see above) Still set by hand in the plan:** V134 0 -> 1 on **756
   Kingsmead** ("The Scar": the spec has no CH13 event) and 1 -> 2 on **742 Mirror Mere** ("Behind, Welcome", Dask: no
   CH13 event). 2 -> 3 + S134 on **743** is also set by hand: Gemini's own trigger strip (36-40, 22) plays it with the
