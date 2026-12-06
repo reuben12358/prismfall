@@ -360,6 +360,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("il3")
       PrismfallMaps.define_singleton_method(:apply_start_position) { false } if defined?(PrismfallMaps)
       Game.start_new
       c13_names
+      return p3_mind if ENV["IL3_MODE"] == "mind"
       pbChangePlayer(1)
       $player.name = "Wren"
       Prismfall.record_starter(:CHARMANDER) rescue nil
@@ -417,6 +418,38 @@ if ENV["DEMO_PLAN"].to_s.start_with?("il3")
       ok, f = c13_go([[3, 11]], :use, 3000)                    # the bench again at 9: Gemini's rest, nothing more
       c13_run(600) { c13_idle? }
       log("RESULT the bench at 9: ok=#{ok} #{p3_state}")
+      self.auto = false
+      stop
+      log("done")
+    end
+
+    # IL3_MODE=mind: the Mindscape alone (story_ch13.py on 955 / 956), from a hand-built start at Ilsa's desk with
+    # CH13_STEP 5 (never the verifying run; the Ch13 plan walks it in the chapter). IL3_CHOICES=0 show, 1 scared, 2 not yet.
+    def p3_mind
+      Ch13Cap.choices = (ENV["IL3_CHOICES"] || "0,0").split(",").map(&:to_i)
+      pbChangePlayer(1)
+      $player.name = "Wren"
+      $player.party = [DemoRun.mon(:SWAMPERT, 60, [:SURF, :EARTHQUAKE, :ICEBEAM, :PROTECT])]
+      12.times { |i| $player.badges[i] = true }
+      $game_variables[101] = 3; $game_variables[102] = 13; $game_variables[133] = 10; $game_variables[134] = 5
+      $game_switches[134] = true
+      $game_map.setup(344); $game_player.moveto(20, 11); $game_player.turn_up
+      $scene.disposeSpritesets rescue nil
+      $scene.createSpritesets
+      $game_map.need_refresh = true
+      $PokemonSystem.textspeed = 2
+      self.auto = true
+      Ch13Cap.travel = true
+      c13_run(600, 30) { c13_idle? }
+      log("RESULT TEST START (the Mindscape), set by hand, not the verifying run: V134=#{$game_variables[134]} map=#{$game_map.map_id}")
+      self.every = [(ENV["IL3_EVERY"] || 30).to_i, 15].max
+      record("ch13_mind") if ENV["IL3_SHOTS"] == "1"
+      seen = []
+      ok, f = c13_go([[20, 8]], :use, 200)
+      f2 = c13_run(12000) { seen << $game_map.map_id if seen.last != $game_map.map_id; c13_idle? && $game_variables[134] >= 7 }
+      log("RESULT the Mindscape: maps=#{seen.inspect} V134=#{$game_variables[134]} S135=#{$game_switches[135]} " \
+          "remember=#{(pf_choice(:ch13_remember) rescue '?').inspect} mind=#{pfm_get(:ch13_mind).inspect} map=#{$game_map.map_id} " \
+          "pos=#{$game_player.x},#{$game_player.y} frames=#{f + f2}")
       self.auto = false
       stop
       log("done")

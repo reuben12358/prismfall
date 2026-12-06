@@ -638,19 +638,20 @@ untouched by any layer.
   (the moves are through-on: it may stay water), Rowan (8, 17), Marchetti (24, 17) and Manectric (25, 18), the troopers
   (23, 16) (23, 18), Wick (16, 9), the faithful (15-17, 8), Rowan's last place (16, 10), Juno (16, 26). Art wanted: the
   orrery ring as an object, black water (the pool is the sea autotile under a dark tone).
-- **955 The Mindscape - Lower Crownhaven** (29x25, TS 55; the memory, story/32 "The Mindscape"). It IS your 480: the
-  window x 2-30, y 17-41 copied tile for tile at build time (`Crop`), under an over-bright tone, so the place Ilsa
+- **955 The Mindscape - Lower Crownhaven** (29x30, TS 55; the memory, story/32 "The Mindscape"). It IS your 480: the
+  window x 2-30, y 17-46 copied tile for tile at build time (`Crop`), under an over-bright tone, so the place Ilsa
   "can't place" is the Lower Town the player walks in Act V. If you redraw 480, re-run story_places.py. Wants on top:
   FESTIVAL BANNERS IN EIGHTEEN COLOURS (AF 290), a real chapel front with steps where the Choir hall's door is (10, 16),
   the townsfolk as frosted silhouettes (six `Townsfolk n` events at opacity 96 today), a child sheet (five years old,
   a coat too big, a Choir ribbon in both hands: today the player's own sheet at 0.72 zoom, `pfm_mind_child`). Keep: the
   arrival (17, 23), the walk (17, 18)-(10, 18), the child's step (10, 17), the door (10, 16).
-- **956 The Mindscape - The Chapel** (23x19, TS 59; doors south (10-12, 18) <-> 955 (10, 17)). Wants: a CHOIR LOFT high
+- **956 The Mindscape - The Chapel** (23x24 with five rows of wall under the room, TS 59; doors south (10-12, 18) <-> 955 (10, 17)). Wants: a CHOIR LOFT high
   on the north wall (the choir in white, Ines in the front row: an Ines sheet, "a woman with your eyes"), BRASS
   MACHINES with dials, pipes, floor cables and a small gold SUNBURST plate each, behind the loft in shadow (lm_gen
   stands in), Valen younger in white under the blazing Crown (a young-Valen sheet; the Crown is drawn by
   `pfm_mind_crown`), pews, the aisle. Keep: the loft floor y 3-5 (choir at y 4-5, Ines (11, 5)), Valen (11, 8), the
-  aisle x 9-12, the child (10, 16), the PC (11, 16), the veiled woman's start (9, 16) (MORWEN's sheet: a veiled Ghost
+  aisle x 9-12 (they come in at (10-11, 16) and walk up it), the child (10, 11), the PC (11, 11), the veiled woman's
+  start (9, 11) (MORWEN's sheet: a veiled Ghost
   Warden sheet would be better).
 
 ## For Gemini: Ch12 / Ch13 road beats staged on your maps (Claude, Ch12-13 agent, 2026-12-05)

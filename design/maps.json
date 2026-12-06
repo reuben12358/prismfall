@@ -25553,7 +25553,7 @@
    "kind": "town",
    "size": [
     29,
-    25
+    30
    ],
    "tileset": "Crownhaven (55)",
    "bgm": "Town - Crownhaven",
@@ -25562,7 +25562,7 @@
    "metadata": {
     "parent": 344
    },
-   "layout": "Ch13 the memory (AF 290): a window of 480 Lower Crownhaven (x 2-30, y 17-41) tile for tile, over-bright; the chapel steps. story_places.py; scene story_ch13.py.",
+   "layout": "Ch13 the memory (AF 290): a window of 480 Lower Crownhaven (x 2-30, y 17-46) tile for tile, over-bright; the chapel steps. story_places.py; scene story_ch13.py.",
    "connections": [
     {
      "type": "door",
@@ -25579,7 +25579,7 @@
    "kind": "interior",
    "size": [
     23,
-    19
+    24
    ],
    "tileset": "PF Rejuv Manor",
    "bgm": "",

@@ -157,12 +157,13 @@ TOWN = [   # 955: Lower Crownhaven, AF 290 (the memory's own street)
 CHAPEL = [   # 956: the chapel inside
     S('pfm_mind_child("Child")'), moveto('Child', 10, 16, 'up'), moveto('player', 11, 16, 'up'),
     S('pfm_tone(40, 36, 24, 0, 0)'), S('pfm_fade_in(30)'),
+    MV('Child', ['through_on'] + ['up'] * 5, wait=False), MV('player', ['up'] * 5),      # up the aisle, hand in hand
     # (The chapel. Inside, a choir in white on a high loft, singing one long note in eighteen voices. In the front row a
     #  woman with your eyes, singing with her whole body. Ines.)
-    S('pbSEPlay("Anim/Sing", 60, 64)'), pan(8, 7, 3), MV('Ines', ['step_anime_on'], wait=False), {'wait': 60},
+    S('pbSEPlay("Anim/Sing", 60, 64)'), pan(8, 4, 3), MV('Ines', ['step_anime_on'], wait=False), {'wait': 60},
     # (Behind the choir loft, in the shadow, where nobody in the congregation can see: brass machines. Dials, pipes,
     #  cables running into the floor. On each machine, a small gold plate: a sunburst.)
-    pan(8, 3, 2), S('pbSEPlay("Prism Arena Swell", 40, 50)'), {'wait': 50}, S('pfm_pan_home(24)'),
+    pan(8, 2, 2), S('pbSEPlay("Prism Arena Swell", 40, 50)'), {'wait': 50}, S('pfm_pan_home(24)'),
     # (Below the loft, a white-robed man with a crown on his head. The Crown blazes: eighteen colours and one clear stone
     #  in the middle. Valen, younger, upright, holding up the sky.)
     S('pfm_mind_crown(true)'), {'wait': 50},
@@ -234,7 +235,7 @@ def events_956():
     out = [at(ev('Memory (chapel)', page([]), page([IF('pfm_get(:ch13_mind).to_i == 2', CHAPEL, [{'erase': True}])], cond=V(5), trigger='autorun'),
                  page([], cond=V(6))), 0, 0),
            at(ev('Child', page([], through=True)), 10, 16),
-           at(ev('Veiled woman', page([], through=True)), 9, 16),
+           at(ev('Veiled woman', page([], through=True)), 9, 11),
            at(ev('Valen', page([], 'VALEN', 'down', cond=V(5))), 11, 8),
            at(ev('Ines', page([], 'trainer_CANTOR', 'down', cond=V(5))), 11, 5)]
     for i, x in enumerate((7, 9, 13, 15), 1):                  # the choir in white along the loft's front row

@@ -210,7 +210,8 @@ def build_954():
 
 
 # ================================================================================================ 955 / 956 the Mindscape
-CROP = (2, 17, 29, 25)            # 480's window: x, y, w, h (the white wall's terraces, the Choir hall, the PC)
+CROP = (2, 17, 29, 30)            # 480's window: x, y, w, h (the white wall's terraces, the Choir hall, the PC);
+                                  # 30 rows: the arrival (17, 23) needs six rows under it, or the screen shows the map's edge
 
 
 class Crop:
@@ -236,7 +237,7 @@ class Crop:
 
 
 def build_955():
-    """29x25 of Lower Crownhaven (480 x 2-30, y 17-41), as it was in AF 290: the same stones, over-bright. The Choir
+    """29x30 of Lower Crownhaven (480 x 2-30, y 17-46), as it was in AF 290: the same stones, over-bright. The Choir
     hall's door (480's (12, 33) -> here (10, 16)) is the chapel's; the child sits on its step (10, 17)."""
     m = Crop(480, 55, CROP)
     m.events += [{'type': 'event', 'name': 'Chapel door', 'at': [10, 16], 'pages': [
@@ -250,10 +251,10 @@ def build_955():
 
 
 def build_956():
-    """23x19, the chapel inside: the choir loft along the north wall (the choir in white, Ines in the front row), the
+    """23x24 (the room is 23x19; five rows of wall under it keep the screen inside the map), the chapel inside: the choir loft along the north wall (the choir in white, Ines in the front row), the
     brass machines behind it in the shadow (dials, pipes, a gold sunburst on each), the Crown's place in front of the
     loft (Valen), the pews either side of the aisle, the doors south (back out onto the steps, 955)."""
-    W, H = 23, 19
+    W, H = 23, 24
     m = GlassPalace(W, H, seed=956, wall_pal='F', floor_pal='F', wall_rows=2)
     court_room(m, cut_top=3, cut_bottom=2, x0=2, y0=2, x1=20, y1=16)
     m.box(10, 17, 12, 18, FLOOR, '.')

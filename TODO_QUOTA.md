@@ -567,6 +567,9 @@ Order after a regenerate: story_places.py, then the three layers, then build.*
   **Ch13** (the Ch13 plan, `CH13_FROM=lucent`, V134 3): 3 -> 4 (344) -> Gym 12 -> 5 (354) -> the Mindscape on 955 and 956
   -> `5 -> 6 on map 344` -> 7 -> the bench -> the tribunal on 953 (Kroll) -> `7 -> 8 on map 343` -> the doors -> the Fault
   on 953 -> `8 -> 9 on map 954` -> dawn `9 -> 10 on map 340` (V101 4, V102 14, both cards).
+  Frames looked at (then deleted): the office, the court, the undercroft, the street, the chapel. Two fixes from them
+  (955 six rows taller so the arrival never shows the map's edge; 956 padded, and the PC and the child walk up the
+  aisle so the Crown is on screen), re-proved by `IL3_MODE=mind` (start 344 at V134 5): maps 955 -> 956 -> 344, S135, 7.
 - [ ] **Not from the chain:** ch11_end did not exist, so neither proof starts from a real previous-chapter save. The
   Ch12-13 walk chains through both (its bench step at V133 8 drives the office with its own presses: USE at the desk,
   choice 0 = Sign).

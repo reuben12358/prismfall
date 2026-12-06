@@ -54,10 +54,18 @@ events:
           wait: true
       - {script: 'pfm_tone(40, 36, 24, 0, 0)'}
       - {script: pfm_fade_in(30)}
+      - move:
+          who: Child
+          route: [through_on, up, up, up, up, up]
+          wait: false
+      - move:
+          who: player
+          route: [up, up, up, up, up]
+          wait: true
       - {script: 'pbSEPlay("Anim/Sing", 60, 64)'}
       - raw:
         - 203
-        - [8, 7, 3]
+        - [8, 4, 3]
       - move:
           who: Ines
           route: [step_anime_on]
@@ -65,7 +73,7 @@ events:
       - {wait: 60}
       - raw:
         - 203
-        - [8, 3, 2]
+        - [8, 2, 2]
       - {script: 'pbSEPlay("Prism Arena Swell", 40, 50)'}
       - {wait: 50}
       - {script: pfm_pan_home(24)}
@@ -120,7 +128,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at: [9, 16]
+  at: [9, 11]
   story: ch13
 - type: event
   name: Valen
