@@ -1,0 +1,667 @@
+#===============================================================================
+# The story game overs, one short clip each, in the REAL engine (dev tool; docs/gameovers/).
+# Plan "go_<anything>"; GO_KEYS=homeward,orchard,... picks the clips of this run (one engine run, several clips).
+# Each clip: a start close to the trigger (a chain save with the step set by hand, or a hand-built new game: the
+# manifest says which), then nothing set by hand: the walk, the warning or the offer, the fatal choice made in the
+# real choice box (the cursor is moved with DOWN and confirmed with USE), the game-over screen (Core 017), "Load
+# last save", and the map the reload lands on. The harness's save file is deleted before each clip, so a reload can
+# only land on a checkpoint the map's own events made during the clip. The slot's Ledger is cleared for the run and
+# put back afterwards.
+#   Frames: Captures/tap_go_<key>/f%05d.png, every GO_EVERY-th frame (default 6) on the frame-locked clock, only
+#   inside the clip window. tools/harness/visual/gameovers/make_go_gif.py turns them into docs/gameovers/go_<key>.gif.
+#   RESULT lines in demo.log: "RESULT <key> game over ...", "RESULT <key> ledger ...", "RESULT <key> reload ...".
+#   bash tools/harness/visual/gameovers/run_clips.sh <slot a|b> <key,key,...>
+#===============================================================================
+if ENV["DEMO_PLAN"].to_s.start_with?("go_")
+  module GoCap
+    HOLD    = (ENV["GO_HOLD"] || 100).to_i     # frames a message stays up while recording (60 = 1 s)
+    FAST    = 5                                # ... and while not recording
+    EVERY   = (ENV["GO_EVERY"] || 6).to_i
+    GO_HOLD = 200                              # frames the finished game-over screen stays up
+    CHAIN   = "/home/claude/prismfall_chain"
+    @picks = []; @fallback = :last; @battle = :win; @rec = nil; @shots = 0; @last_press = 0; @downs = 0; @last_down = 0
+    @use_once = false; @in_go = false; @in_cmd = false; @go = nil; @rec_from = nil; @old_scene = nil
+    @reloaded = false; @titled = false; @quiet = true; @key = nil; @log_msgs = true; @after = 0
+    class << self
+      attr_accessor :picks, :fallback, :battle, :rec, :shots, :last_press, :downs, :last_down, :use_once, :in_go,
+                    :in_cmd, :go, :rec_from, :old_scene, :reloaded, :titled, :quiet, :key, :log_msgs, :after
+
+      def recording?; return !@rec.nil?; end
+
+      def reset(key)
+        @key = key; @picks = []; @fallback = :last; @battle = :win; @go = nil; @rec_from = nil
+        @reloaded = false; @titled = false; @downs = 0; @use_once = false; @in_go = false; @in_cmd = false; @after = 0
+      end
+
+      def rec_start
+        return if @rec
+        @rec = "#{DemoRun::ROOT}/tap_go_#{@key}"
+        Dir.mkdir(DemoRun::ROOT) if !Dir.exist?(DemoRun::ROOT)
+        Dir.mkdir(@rec) if !Dir.exist?(@rec)
+        @shots = 0
+        @last_press = DemoRun.frame
+        DemoRun.log("rec on (#{@key}) at frame #{DemoRun.frame}")
+      end
+
+      def rec_stop
+        DemoRun.log("rec off (#{@key}): #{@shots} frames") if @rec
+        @rec = nil
+      end
+
+      # the next planned answer if this box offers it, otherwise the fallback (the last option, or the first)
+      def pick_for(commands)
+        want = @picks.first
+        k = want ? commands.index { |c| c.to_s.include?(want) } : nil
+        if k
+          @picks.shift
+          return k
+        end
+        return (@fallback == :first) ? 0 : commands.length - 1
+      end
+
+      def on_message(text)
+        t = text.to_s.gsub(/\\[a-zA-Z]+\[[^\]]*\]/, "").gsub(/[\r\n]+/, " ")
+        DemoRun.log("  msg: #{t[0, 150]}") if @log_msgs
+        if @go && !@reloaded && !@titled
+          @after += 1
+          raise "event went on after the game-over screen: #{t[0, 80]}" if @after >= 2
+        end
+        rec_start if @rec_from && !@rec && t.include?(@rec_from)
+      end
+    end
+  end
+
+  alias go_pbMessage pbMessage unless defined?(go_pbMessage)
+  def pbMessage(message, commands = nil, cmdIfCancel = 0, skin = nil, defaultCmd = 0, &block)
+    GoCap.on_message(message) if DemoRun.auto
+    return go_pbMessage(message, commands, cmdIfCancel, skin, defaultCmd, &block)
+  end
+  public :pbMessage
+
+  alias go_pbShowCommands pbShowCommands unless defined?(go_pbShowCommands)
+  def pbShowCommands(msgwindow, commands = nil, cmdIfCancel = 0, defaultCmd = 0)
+    if DemoRun.auto && commands && commands.length > 1
+      pick = GoCap.pick_for(commands)
+      DemoRun.log("choice #{pick}: #{commands[pick]} <- #{commands.inspect}")
+      slow = GoCap.recording?
+      GoCap.downs = [pick - defaultCmd, 0].max
+      GoCap.last_down = DemoRun.frame + (slow ? 30 : 0)
+      GoCap.last_press = DemoRun.frame + (slow ? 20 : 0)
+      GoCap.in_cmd = true
+      ret = go_pbShowCommands(msgwindow, commands, cmdIfCancel, defaultCmd)
+      GoCap.in_cmd = false
+      GoCap.downs = 0
+      return ret
+    end
+    return go_pbShowCommands(msgwindow, commands, cmdIfCancel, defaultCmd)
+  end
+  public :pbShowCommands
+
+  alias go_pbEventCanReachPlayer? pbEventCanReachPlayer? unless defined?(go_pbEventCanReachPlayer?)
+  def pbEventCanReachPlayer?(event, player, distance)
+    return false if DemoRun.auto && GoCap.quiet     # showcase clips: no trainer steps in on the way to the trigger
+    return go_pbEventCanReachPlayer?(event, player, distance)
+  end
+
+  class PokemonEncounters
+    alias go_encounter_triggered? encounter_triggered? unless method_defined?(:go_encounter_triggered?)
+    def encounter_triggered?(*args)
+      return false if DemoRun.auto && GoCap.quiet
+      return go_encounter_triggered?(*args)
+    end
+  end
+
+  def pbTrainerName(*_args)
+    $player.name = "Wren"
+    return true
+  end
+
+  class PrismfallGameOverScene
+    alias go_main main unless method_defined?(:go_main)
+    def main
+      GoCap.in_go = true
+      GoCap.go = @id
+      found, total = Prismfall::Ledger.ruin_progress
+      DemoRun.log("RESULT #{GoCap.key} game over: id=#{@id.inspect} title=#{@data[:title].inspect} first=#{@first_time} " \
+                  "load_offered=#{@can_reload} epitaph=#{@data[:epitaph].to_s[0, 50].inspect} map=#{$game_map.map_id} " \
+                  "pos=#{$game_player.x},#{$game_player.y} frame=#{DemoRun.frame}")
+      DemoRun.log("RESULT #{GoCap.key} ledger: recorded=#{Prismfall::Ledger.game_over_found?(@id)} first=#{@first_time} " \
+                  "progress=#{found}/#{total} found=#{Prismfall::Ledger.game_overs_found.inspect}")
+      r = go_main
+      GoCap.in_go = false
+      DemoRun.log("game-over screen answered: #{r.inspect}")
+      return r
+    end
+
+    alias go_draw_options draw_options unless method_defined?(:go_draw_options)
+    def draw_options(bmp, index, options)
+      GoCap.last_press = DemoRun.frame
+      go_draw_options(bmp, index, options)
+    end
+  end
+
+  module Graphics
+    @go_tick = 0
+    class << self
+      alias go_update update unless method_defined?(:go_update)
+      def update
+        go_update
+        @go_tick += 1
+        if GoCap.rec && DemoRun.frame % GoCap::EVERY == 0
+          Graphics.screenshot(format("%s/f%05d.png", GoCap.rec, GoCap.shots))
+          GoCap.shots += 1
+        end
+        return if @go_tick % 1500 != 0 || !DemoRun.started
+        it = $game_system.map_interpreter
+        DemoRun.log("tick #{@go_tick} #{GoCap.key} map=#{$game_map&.map_id} pos=#{$game_player&.x},#{$game_player&.y} run=#{it.running?} " \
+                    "ev=#{it.instance_variable_get(:@event_id)} idx=#{it.instance_variable_get(:@index)} msg=#{$game_temp.message_window_showing} " \
+                    "battle=#{$game_temp.in_battle} forcing=#{$game_player.move_route_forcing} rec=#{GoCap.shots}") rescue nil
+      end
+    end
+  end
+
+  module Input
+    class << self
+      alias go_trigger? trigger? unless method_defined?(:go_trigger?)
+      def trigger?(button)
+        if button == Input::USE && DemoRun.auto
+          if GoCap.use_once
+            GoCap.use_once = false
+            GoCap.last_press = DemoRun.frame
+            return true
+          end
+          talking = GoCap.in_go || GoCap.in_cmd || ($game_temp && ($game_temp.message_window_showing || $game_temp.in_battle))
+          return false if !talking || GoCap.downs > 0
+          gap = GoCap.in_go ? GoCap::GO_HOLD : (GoCap.recording? ? GoCap::HOLD : GoCap::FAST)
+          return false if DemoRun.frame - GoCap.last_press < gap
+          GoCap.last_press = DemoRun.frame
+          return true
+        end
+        return go_trigger?(button)
+      end
+
+      alias go_repeat? repeat? unless method_defined?(:go_repeat?)
+      def repeat?(button)
+        if button == Input::DOWN && DemoRun.auto && GoCap.downs > 0
+          gap = GoCap.recording? ? 26 : 3
+          return false if DemoRun.frame - GoCap.last_down < gap
+          GoCap.downs -= 1
+          GoCap.last_down = DemoRun.frame
+          GoCap.last_press = DemoRun.frame - (GoCap.recording? ? GoCap::HOLD - 50 : 0)   # then about a second on the answer
+          return true
+        end
+        return go_repeat?(button)
+      end
+    end
+  end
+
+  class Battle
+    alias go_pbCommandPhase pbCommandPhase unless method_defined?(:go_pbCommandPhase)
+    def pbCommandPhase
+      if DemoRun.auto && GoCap.battle != :play
+        names = (@opponent || []).map { |t| "#{t.trainer_type}/#{t.name}" }
+        DemoRun.log("battle vs #{names.empty? ? pbParty(1).map(&:species).inspect : names.join(' + ')}: ended by the harness (#{GoCap.battle})")
+        20.times { @scene.pbUpdate rescue Graphics.update }
+        @decision = (GoCap.battle == :lose) ? 2 : 1
+        return
+      end
+      go_pbCommandPhase
+    end
+  end
+
+  class Battle::Scene
+    alias go_pbShowCommands pbShowCommands unless method_defined?(:go_pbShowCommands)
+    def pbShowCommands(msg, commands, defaultValue)
+      if DemoRun.auto && commands && commands.length > 1
+        GoCap.on_message(msg)
+        pick = GoCap.pick_for(commands)
+        DemoRun.log("battle choice #{pick}: #{commands[pick]} <- #{commands.inspect}")
+        GoCap.downs = pick
+        GoCap.last_down = DemoRun.frame + 60
+        GoCap.last_press = DemoRun.frame + 40
+        GoCap.in_cmd = true
+        ret = go_pbShowCommands(msg, commands, defaultValue)
+        GoCap.in_cmd = false
+        GoCap.downs = 0
+        return ret
+      end
+      return go_pbShowCommands(msg, commands, defaultValue)
+    end
+  end
+
+  class << DemoRun
+    G_DIRS = { 2 => [0, 1], 4 => [-1, 0], 6 => [1, 0], 8 => [0, -1] }
+
+    #--- one frame; a game over that closed the map is finished here the way Main would (Core 017's pbCallTitle) ----
+    def g_step
+      Graphics.update; Input.update
+      if $scene.is_a?(Scene_DemoRun)
+        g_closed
+        return
+      end
+      GoCap.old_scene = $scene if $scene.is_a?(Scene_Map)
+      $scene.update
+    end
+
+    def g_closed
+      nxt = demo_autorun_pbCallTitle            # Core 017's: the reload scene after "Load last save", else the title
+      (GoCap.old_scene.dispose if GoCap.old_scene) rescue nil
+      GoCap.old_scene = nil
+      if nxt.is_a?(PrismfallReloadScene)
+        self.auto = false                       # nothing is pressed after the reload: the clip ends on the checkpoint
+        nxt.main
+        g_names
+        $scene.createSpritesets
+        Graphics.transition(20)
+        GoCap.reloaded = true
+      else
+        GoCap.titled = true
+        self.auto = false
+        $scene = Scene_Map.new                  # no save to load: the real game is on its title screen now
+        Graphics.transition(0)
+      end
+    end
+
+    def g_run(limit, min = 30)
+      f = 0
+      loop do
+        g_step
+        f += 1
+        break if f > limit || GoCap.titled
+        break if f > min && yield
+      end
+      return f
+    end
+
+    def g_busy?
+      return $game_system.map_interpreter.running? || $game_temp.player_transferring || $game_player.moving? ||
+             $game_player.move_route_forcing || $game_temp.message_window_showing || $game_temp.in_battle ||
+             $game_map.events.values.any?(&:starting) || $game_player.instance_variable_get(:@bumping)
+    end
+
+    def g_idle?; return !g_busy?; end
+    def g_settle(limit = 20000, min = 20); return g_run(limit, min) { g_idle? }; end
+    def g_ev(name); return $game_map.events.values.find { |e| e.name == name }; end
+    def g_over?; return GoCap.reloaded || GoCap.titled; end
+
+    def g_names
+      @g_ids ||= { "S" => {}, "V" => {} }
+      File.foreach("Data/system_prismfall.txt") do |l|
+        next if l.start_with?("#")
+        kind, id, name = l.chomp.split("\t", 3)
+        next if !name
+        @g_ids[kind][name] = id.to_i
+        list = (kind == "S") ? $data_system.switches : $data_system.variables
+        list[id.to_i] = name if list[id.to_i].to_s.empty?
+      end
+    rescue StandardError => e
+      log("names: #{e.message}")
+    end
+
+    def g_sw(name, on = true); $game_switches[name.is_a?(Integer) ? name : @g_ids["S"].fetch(name)] = on; end
+    def g_var(name, v); $game_variables[name.is_a?(Integer) ? name : @g_ids["V"].fetch(name)] = v; end
+    def g_v(name); return $game_variables[@g_ids["V"].fetch(name)]; end
+
+    #--- starts ------------------------------------------------------------------------------------------------
+    def g_dispose
+      ($scene.dispose if $scene.is_a?(Scene_Map) && $scene.instance_variable_get(:@spritesetGlobal)) rescue nil
+      GoCap.old_scene = nil
+    end
+
+    def g_place(map, x, y, dir)
+      $game_map.setup(map)
+      $game_player.moveto(x, y)
+      $game_player.instance_variable_set(:@direction, dir)
+      $game_map.need_refresh = true
+      $PokemonSystem.textspeed = 3
+      $PokemonSystem.battlescene = 1
+      $scene.createSpritesets
+      Graphics.transition(0)
+      self.auto = true
+    end
+
+    # a new game, the state set by hand in the block, then the map
+    def g_new(map, x, y, dir, level: 40, badges: 0)
+      g_dispose
+      Game.start_new
+      g_names
+      pbChangePlayer(1)
+      $player.name = "Wren"
+      Prismfall.record_starter(:CHARMANDER) rescue nil
+      $player.party = [DemoRun.mon(:SWAMPERT, level, [:SURF, :EARTHQUAKE, :ICEBEAM, :PROTECT]),
+                       DemoRun.mon(:GARDEVOIR, level, [:PSYCHIC, :MOONBLAST, :THUNDERBOLT, :PROTECT])]
+      badges.times { |i| $player.badges[i] = true }
+      yield if block_given?
+      g_place(map, x, y, dir)
+      log("RESULT #{GoCap.key} start: HAND-BUILT new game on #{map} at #{x},#{y}")
+    end
+
+    # a chain save (a real walk's end state), the step set by hand in the block, then the map
+    def g_load(save, map, x, y, dir)
+      path = "#{GoCap::CHAIN}/#{save}.rxdata"
+      raise "no chain save #{path}" if !File.exist?(path)
+      g_dispose
+      SaveData.mark_values_as_unloaded
+      Game.load(SaveData.read_from_file(path))
+      g_names
+      was = "#{$game_map.map_id} #{$game_player.x},#{$game_player.y}"
+      yield if block_given?
+      g_place(map, x, y, dir)
+      log("RESULT #{GoCap.key} start: chain save #{save} (it ends on #{was}; badges #{$player.badge_count}, party " \
+          "#{$player.party.map { |pk| "#{pk.species}#{pk.level}" }.join(',')}), then set by hand: on #{map} at #{x},#{y}")
+    end
+
+    #--- walking ---------------------------------------------------------------------------------------------------
+    def g_blocked(tx, ty)
+      b = {}
+      $game_map.events.each_value do |e|
+        next if e.x == tx && e.y == ty
+        next if e.through && ![1, 2].include?(e.trigger)
+        b[[e.x, e.y]] = true if e.character_name.to_s != "" || [1, 2].include?(e.trigger)
+      end
+      return b
+    end
+
+    # steps to (tx, ty) itself (exact) or to a tile next to it, and the facing there; nil = no way
+    def g_path(tx, ty, exact)
+      blocked = g_blocked(tx, ty)
+      goal = {}
+      if exact
+        goal[[tx, ty]] = 0
+      else
+        G_DIRS.each { |d, (dx, dy)| goal[[tx - dx, ty - dy]] ||= d }
+      end
+      start = [$game_player.x, $game_player.y]
+      return [[], goal[start]] if goal.key?(start)
+      prev = { start => nil }
+      q = [start]
+      until q.empty?
+        c = q.shift
+        G_DIRS.each do |d, (dx, dy)|
+          n = [c[0] + dx, c[1] + dy]
+          next if prev.key?(n) || !$game_map.valid?(n[0], n[1]) || blocked[n]
+          next if !exact && n == [tx, ty]
+          next if !$game_player.can_move_from_coordinate?(c[0], c[1], d)
+          prev[n] = [c, d]
+          next q << n if !goal.key?(n)
+          dirs = []
+          k = n
+          while prev[k]
+            k, dd = prev[k]
+            dirs.unshift(dd)
+          end
+          return [dirs, goal[n]]
+        end
+      end
+      return nil
+    end
+
+    # walk there; how = :use (face it and press USE; an event you can stand on is used from its own tile),
+    # :touch (walk onto it), :stand (walk onto it, nothing expected). -> true when something started (or arrived)
+    def g_go(tx, ty, how = :use, limit = 9000)
+      ev = $game_map.events.values.find { |e| e.x == tx && e.y == ty }
+      exact = (how != :use) || (ev && ev.over_trigger?)
+      map0 = $game_map.map_id
+      f = 0; tries = 0
+      loop do
+        f += g_run(900, 1) { g_idle? }
+        return false if f > limit || g_over?
+        return true if $game_map.map_id != map0
+        plan = g_path(tx, ty, exact)
+        bump = false
+        if plan.nil? && how == :touch            # a touch event on a tile you can't stand on (a rail): walk into it
+          plan = g_path(tx, ty, false)
+          bump = !plan.nil?
+        end
+        if plan.nil?
+          tries += 1
+          if tries > 12
+            log("no way to #{tx},#{ty} from #{$game_player.x},#{$game_player.y} on #{$game_map.map_id}")
+            return false
+          end
+          f += g_run(30, 30) { true }
+          next
+        end
+        dirs, face = plan
+        ok = true
+        dirs.each_with_index do |d, i|
+          x0, y0 = $game_player.x, $game_player.y
+          $game_player.move_generic(d)
+          f += g_run(900, 1) { !$game_player.moving? }
+          last = (i == dirs.length - 1)
+          f += g_run(900, 1) { g_idle? } if !(last && exact && !bump)
+          return true if $game_map.map_id != map0 || g_over?
+          if $game_player.x == x0 && $game_player.y == y0
+            ok = false
+            break
+          end
+          if !last && $game_system.map_interpreter.running?      # something on the way spoke: let it finish, plan again
+            ok = false
+            break
+          end
+        end
+        if !ok
+          tries += 1
+          return false if tries > 12
+          next
+        end
+        if how == :use
+          if exact
+            f += g_run(900, 1) { g_idle? }
+          else
+            $game_player.turn_generic(face)
+            g_run(8, 8) { true }
+          end
+          GoCap.use_once = true
+          f += g_run(90, 3) { $game_system.map_interpreter.running? || $game_temp.message_window_showing }
+          GoCap.use_once = false
+          return $game_system.map_interpreter.running? || $game_temp.message_window_showing
+        end
+        $game_player.move_generic(face) if bump
+        g_run(20, 3) { g_busy? }
+        return true
+      end
+    end
+
+    def g_face_use(dir)
+      $game_player.turn_generic(dir)
+      g_run(8, 8) { true }
+      GoCap.use_once = true
+      g_run(90, 3) { $game_system.map_interpreter.running? || $game_temp.message_window_showing }
+      GoCap.use_once = false
+      return $game_system.map_interpreter.running? || $game_temp.message_window_showing
+    end
+
+    #--- a clip -------------------------------------------------------------------------------------------------
+    def g_clip(key)
+      GoCap.reset(key)
+      File.delete(SaveData::FILE_PATH) if File.exist?(SaveData::FILE_PATH)
+      log("CLIP #{key} begins (save file cleared: #{!SaveData.exists?})")
+      @g_t0 = DemoRun.frame
+      begin
+        send(:"go_#{key}")
+      rescue Exception => e
+        raise if e.is_a?(SystemExit)
+        log("RESULT #{key} EXCEPTION #{e.class}: #{e.message.to_s[0, 300]}\n  " + (e.backtrace || []).first(8).join("\n  "))
+        $game_temp.title_screen_calling = false rescue nil
+        Prismfall::GameOver.pending_reload = false
+        $game_temp.in_battle = false rescue nil
+        $game_temp.message_window_showing = false rescue nil
+        $scene = Scene_Map.new if !$scene.is_a?(Scene_Map)
+        (Graphics.transition(0)) rescue nil
+      end
+      GoCap.rec_stop
+      self.auto = false
+      log("CLIP #{key} ends: #{GoCap.shots} frames, #{DemoRun.frame - @g_t0} engine frames")
+    end
+
+    # after the fatal choice: the screen, the answer, the reload; then the RESULT lines the manifest is written from
+    def g_finish(id, limit = 6000)
+      key = GoCap.key
+      f = g_run(limit, 5) { g_over? }
+      if !GoCap.go
+        log("RESULT #{key} NO GAME OVER after #{f} frames: map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y} " \
+            "run=#{$game_system.map_interpreter.running?} msg=#{$game_temp.message_window_showing}")
+        return false
+      end
+      if GoCap.titled
+        log("RESULT #{key} reload: NONE (no save file: only 'Return to title' was offered) go=#{GoCap.go.inspect}")
+        g_run(40, 40) { false }
+        return false
+      end
+      g_run(110, 110) { false }
+      it = $game_system.map_interpreter
+      log("RESULT #{key} reload: map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y} go=#{GoCap.go.inspect} " \
+          "expected=#{id.inspect} same=#{GoCap.go == Prismfall::Ledger.canonical_game_over(id)} " \
+          "ledger=#{Prismfall::Ledger.game_over_found?(id)} event_running=#{it.running?} " \
+          "(ev #{it.instance_variable_get(:@event_id)} idx #{it.instance_variable_get(:@index)}) " \
+          "msg=#{$game_temp.message_window_showing} saves=#{$game_system.save_count}")
+      return true
+    end
+
+    def g_state(extra = "")
+      "map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y} dir=#{$game_player.direction} " \
+        "run=#{$game_system.map_interpreter.running?} #{extra}"
+    end
+
+    #=== the clips =================================================================================================
+    # Prologue. 109 the Dovetail: the rail (Voss, PRO_FERRY_DONE, the checkpoint), the gangway, 100: Edda asks twice.
+    def go_homeward
+      g_new(109, 12, 7, 8, level: 5) do
+        $player.party = []
+      end
+      intro = g_ev("Prologue intro")
+      $game_self_switches[[109, intro.id, "A"]] = true if intro   # by hand: the Prologue card and the manifest are done
+      pfm_set(:dove_edda)                                        # by hand: Edda's rail scene is done
+      $game_map.need_refresh = true
+      g_settle(600)
+      GoCap.fallback = :first
+      g_go(12, 6, :touch)                                        # the rail: Voss, the Badge Case, docking, the checkpoint
+      g_run(20000) { g_idle? && $game_switches[101] }
+      log("RESULT homeward rail: PRO_FERRY_DONE=#{$game_switches[101]} save=#{SaveData.exists?} #{g_state}")
+      g_go(9, 15, :touch)                                        # the gangway
+      g_run(3000) { $game_map.map_id == 100 }
+      g_run(20000) { g_idle? }                                   # 100: Docking
+      log("RESULT homeward docked: #{g_state}")
+      GoCap.picks = ["I want to go back.", "Take me back."]
+      GoCap.fallback = :first
+      GoCap.rec_start
+      g_run(40, 40) { false }
+      g_go(34, 51, :touch)                                       # Edda's last call
+      g_finish(:GO_HOMEWARD)
+    end
+
+    # Ch1. 522 the Glassed Orchard: the arrival (the Veil), then Juno from inside it.
+    def go_orchard
+      g_new(522, 2, 37, 6, level: 6) do
+        g_sw("PRO_FERRY_DONE"); g_sw(102); g_sw(103); g_sw("CH1_K1_DONE")
+        g_var("STORY_ACT", 1); g_var("STORY_CHAPTER", 1)
+      end
+      GoCap.fallback = :first
+      g_run(20000, 60) { g_idle? }                               # Orchard arrival: Juno at the Veil, you walk through
+      log("RESULT orchard arrival: VEIL=#{$game_self_switches[[522, 0, 'VEIL']]} #{g_state}")
+      j = g_ev("Juno")
+      log("RESULT orchard juno at #{j.x},#{j.y}; counter?(3,35)=#{$game_map.counter?(3, 35) rescue '?'} passable(3,35)=#{$game_map.passable?(3, 35, 0) rescue '?'}")
+      GoCap.picks = ["Take her hand."]
+      GoCap.rec_start
+      g_go(j.x + 2, j.y, :stand)
+      g_settle(3000)
+      ok = g_face_use(4)
+      log("RESULT orchard use from #{$game_player.x},#{$game_player.y} facing Juno: started=#{ok}")
+      g_finish(:GO_ORCHARD, 3000)
+    end
+
+    # Ch3 (optional). 547 Thistledown Manor, the attic: Dame Rosamund's offer after the three scenes.
+    def go_curtain_call
+      g_new(547, 4, 11, 8, level: 16, badges: 2) do
+        g_var("STORY_ACT", 1); g_var("STORY_CHAPTER", 3)
+      end
+      %i[manor_scene_1 manor_scene_2 manor_scene_3].each { |k| pfm_set(k) }   # by hand: the three scenes are played
+      g_settle(3000)
+      GoCap.picks = ["I'd love to."]
+      GoCap.fallback = :last
+      GoCap.rec_from = "Stay. Join the company"
+      r = g_ev("Dame Rosamund")
+      g_go(r.x, r.y, :use)
+      g_finish(:GO_CURTAIN_CALL)
+    end
+
+    # Ch5. 952 the Plate Vault: the Shatter, the Overcharged Electivire, its bar-break prompt.
+    def go_live_wire
+      g_load("act1_saves/ch5c", 952, 12, 17, 8) do
+        g_var("CH5_STEP", 8)                                     # by hand: the Gala and the raid are done
+        $player.party.each { |pk| pk.level = 45; pk.calc_stats; pk.heal }
+      end
+      GoCap.battle = :play
+      GoCap.picks = ["Grab the cracked Plate and run."]
+      GoCap.fallback = :first
+      GoCap.rec_from = "The cracked Plate is spitting light"
+      g_finish(:GO_LIVE_WIRE, 60000)
+    end
+
+    # Ch6 (optional). 628 Sinkfield: the entrance checkpoint, Sahar's third warning, the glint.
+    def go_sinkfield
+      g_load("ch5_end", 628, 18, 28, 8) do
+        g_var("STORY_ACT", 2); g_var("STORY_CHAPTER", 6)
+      end
+      GoCap.fallback = :first
+      GoCap.rec_start
+      g_run(30, 30) { false }
+      g_go(18, 26, :touch)                                       # the checkpoint row: Field Notes
+      g_settle(4000)
+      log("RESULT sinkfield checkpoint: save=#{SaveData.exists?} S581=#{$game_switches[581]} #{g_state}")
+      w = g_ev("Sahar's Third Warning")
+      g_go(w.x, w.y, :use)
+      g_settle(4000)
+      GoCap.picks = ["Yes", "Yes", "Yes"]
+      GoCap.fallback = :last
+      g_go(22, 16, :use)
+      g_finish(:GO_SINKFIELD)
+    end
+
+    # Ch7. 220 Mirefen: the third offer, "the pink", on the Center steps.
+    def go_sweet_tooth
+      g_load("ch6_end", 220, 8, 16, 2) do
+        g_var("CH7_STEP", 4); g_var("SWEETROT_TAKEN", 2); g_sw(118); g_sw(119)   # by hand: offers 1 and 2 taken
+        (pf_choose(:ch7_ledger, :reassure) rescue nil)
+      end
+      g_settle(4000)
+      GoCap.picks = ["Take it.", "Take it."]
+      GoCap.fallback = :last
+      GoCap.rec_start
+      g_run(30, 30) { false }
+      g_go(10, 17, :use)
+      g_finish(:GO_SWEET_TOOTH)
+    end
+
+    def run
+      self.started = true
+      File.write("#{DemoRun::ROOT}/demo.log", "") rescue Dir.mkdir(DemoRun::ROOT)
+      keys = (ENV["GO_KEYS"] || ENV["DEMO_PLAN"].to_s.sub(/\Ago_/, "")).split(",").map(&:strip).reject(&:empty?)
+      log("game-over clips boot ok: #{keys.inspect}")
+      Graphics.transition(0)
+      PrismfallMaps.define_singleton_method(:apply_start_position) { false } if defined?(PrismfallMaps)
+      Game.start_new
+      enable_virtual_clock
+      ledger = Prismfall::Ledger.path
+      kept = File.exist?(ledger) ? File.binread(ledger) : nil
+      Prismfall::Ledger.clear!
+      log("ledger cleared for the run (#{kept ? kept.length : 0} bytes kept aside)")
+      keys.each do |k|
+        if !respond_to?(:"go_#{k}", true)
+          log("RESULT #{k} NO PLAN")
+          next
+        end
+        g_clip(k)
+      end
+      if kept
+        File.binwrite(ledger, kept)
+      elsif File.exist?(ledger)
+        File.delete(ledger)
+      end
+      (Prismfall::Ledger.reload!) rescue nil
+      self.auto = false
+      log("done")
+    end
+  end
+end
