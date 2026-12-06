@@ -849,7 +849,7 @@ SCAR = [   # V134 0 -> 1 (story/32 "The Crown Road"): at the old paddock's north
     N(KEEPER, "The Synod says the Glass is thin under the Scar."),
     N(KEEPER, "Says some folk can hear it."),
     {'var': [STEP, 1]}]
-NEAR_SCAR = '$game_variables[@@CH13_STEP] == 0 && $game_player.x <= 41'   # every way west to 752 crosses x 41
+NEAR_SCAR = '$game_variables[@@CH13_STEP] == 0 && $game_player.x <= 41 && !$PokemonGlobal.surfing'   # every way west to 752 crosses x 41
 
 
 def events_756():
@@ -898,7 +898,7 @@ WELCOME = [   # V134 1 -> 2 (story/32 "Map 742"): at the Mere's edge, under the 
 
 def events_742():
     return [at(ev('Behind, Welcome', page([]),
-                  page([IF('$game_variables[@@CH13_STEP] == 1 && $game_player.y <= 13', [{'selfswitch': ['A', True]}]), {'wait': 3}],
+                  page([IF('$game_variables[@@CH13_STEP] == 1 && $game_player.y <= 13 && !$PokemonGlobal.surfing', [{'selfswitch': ['A', True]}]), {'wait': 3}],
                        cond=V(1), trigger='parallel'),
                   page(WELCOME, cond=V(1, self='A'), trigger='autorun'),
                   page([], cond=V(2))), 0, 0)]
@@ -948,7 +948,7 @@ SE.NAMES.update({'DASK': 'Dask'})
 
 
 DASK_743_PAGES = [page([P('DASK', 'neutral', "Behind, welcome.", '', DASK_743)], 'DASK', 'up')]
-NEAR_THRESHOLD = '$game_variables[@@CH13_STEP] == 2 && $game_player.y <= 22'   # two-thirds across: every lane north crosses row 22
+NEAR_THRESHOLD = '$game_variables[@@CH13_STEP] == 2 && $game_player.y <= 22 && !$PokemonGlobal.surfing'   # two-thirds across: every lane north crosses row 22
 
 
 def apply_743():

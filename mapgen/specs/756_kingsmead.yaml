@@ -240,7 +240,7 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - if: $game_variables[@@CH13_STEP] == 0 && $game_player.x <= 41
+    - if: $game_variables[@@CH13_STEP] == 0 && $game_player.x <= 41 && !$PokemonGlobal.surfing
       then:
       - selfswitch: [A, true]
     - {wait: 3}

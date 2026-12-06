@@ -857,7 +857,7 @@ def events_726():
 # ============================================================================================ 740 "Half a Second"
 POOL = (35, 36)      # Gemini's rain-pool on the causeway's plaza (34-36, 35-37); its "Lagging-Reflection Rain-Puddle" sign at 36, 38
 REFL = 'Reflection (causeway)'
-NEAR_POOL = ('$game_variables[@@CH12_STEP] == 9 && ($game_player.y <= 33 || '
+NEAR_POOL = ('$game_variables[@@CH12_STEP] == 9 && !$PokemonGlobal.surfing && ($game_player.y <= 33 || '
              '($game_player.y <= 40 && $game_player.x >= 29 && $game_player.x <= 41))')
 HALF = [   # V133 9 -> 10, V102 13 (story/31 "Map 740"): the first puddle on the way north
     # (Morning. The Glass Road north out of Zenith: a causeway of pylons and wire over a grey marsh, the Lattice lines

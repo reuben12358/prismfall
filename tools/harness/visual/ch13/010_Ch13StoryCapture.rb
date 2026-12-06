@@ -195,6 +195,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch13story")
           n = [c[0] + dx, c[1] + dy]
           next if prev.key?(n) || !$game_map.valid?(n[0], n[1]) || blocked[n]
           next if !c13_can_step?(c[0], c[1], d)
+          next if !$PokemonGlobal.surfing && ($game_map.terrain_tag(n[0], n[1]).can_surf rescue false)   # on foot: no Surf prompts
           prev[n] = [c, d]
           if goal.key?(n)
             dirs = []

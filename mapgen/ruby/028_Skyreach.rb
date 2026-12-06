@@ -241,28 +241,31 @@ module PrismfallSkyreach
     if on == :off || !on
       return if !@city || @city.disposed?
       s = @city
-      tick(0.8) { |k| s.opacity = (150 * (1 - k)).round }
+      tick(0.8) { |k| s.opacity = (190 * (1 - k)).round }
       s.bitmap.dispose
       s.dispose
       @city = nil
       return
     end
     b = Bitmap.new(W, 70)
-    col = c(236, 244, 255)
+    col = c(104, 128, 176)                                          # a reflection: darker than the ice it lies in
+    far = c(84, 104, 150)
     b.fill_rect(30, 44, 196, 3, col)                                # the far shore, white colonnades
     (34..222).step(10) { |x| b.fill_rect(x, 30, 3, 14, col) }
     b.fill_rect(30, 28, 196, 2, col)
     [[60, 18], [96, 10], [128, 4], [160, 12], [196, 20]].each do |x, h|   # and the city upside down over them
-      b.fill_rect(x - 6, 2, 12, h, c(214, 228, 246))
-      b.fill_rect(x - 2, 2 + h, 4, 4, c(214, 228, 246))
+      b.fill_rect(x - 6, 2, 12, h, far)
+      b.fill_rect(x - 2, 2 + h, 4, 4, far)
+      b.fill_rect(x - 4, 4, 2, 2, c(214, 228, 246))
+      b.fill_rect(x + 2, 8, 2, 2, c(214, 228, 246)) if h > 8
     end
-    b.fill_rect(20, 0, 216, 2, c(214, 228, 246))
+    b.fill_rect(20, 0, 216, 2, far)
     @city = sprite(b, 4)
     @city.y = Graphics.height / 2 - 40
     @city.opacity = 0
     pbSEPlay("Ring Glass Harmonic", 35, 120) rescue nil
     s = @city
-    tick(1.2) { |k| s.opacity = (150 * k).round }
+    tick(1.2) { |k| s.opacity = (190 * k).round }
   end
 end
 
