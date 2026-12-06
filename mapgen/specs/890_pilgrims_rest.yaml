@@ -3,7 +3,7 @@ id: 890
 name: Pilgrim's Rest
 bgm: Lerucean Town
 field: MOUNTAIN
-map_audio: {bgm: Lerucean Town, bgs: ''}
+map_audio: {bgm: Town - Elowen, bgs: ''}
 tone: [6, 2, -4, 0]
 metadata:
   Name: Pilgrim's Rest

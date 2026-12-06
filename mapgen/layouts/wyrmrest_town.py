@@ -1178,7 +1178,7 @@ def build_460():
         'name': 'Wyrmrest',
         'bgm': 'Ingido Plateau',
         'field': 'ASHEN_WASTE',
-        'map_audio': {'bgm': 'Ingido Plateau', 'bgs': ''},
+        'map_audio': {'bgm': 'Town - Crownhaven', 'bgs': ''},
         'tone': [8, 0, -6, 2],   # Crisp alpine twilight-ember glow over snowy dragon-crest peaks!
         'metadata': {
             'Name': 'Wyrmrest',

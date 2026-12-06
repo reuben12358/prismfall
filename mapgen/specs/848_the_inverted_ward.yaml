@@ -3,7 +3,7 @@ id: 848
 name: The Inverted Ward
 parent: 840
 bgm: Radio - Lullaby
-map_audio: {bgm: Radio - Lullaby, bgs: Wind - Cold, bgs_volume: 35}
+map_audio: {bgm: Mood - Mystery, bgs: Wind - Isenmar, bgs_volume: 35}
 field: INVERSE
 tone: [-18, -22, 26, 28]
 fog: {name: prismfall_glass, opacity: 36, blend: 0, zoom: 200, sx: 0, sy: -1}

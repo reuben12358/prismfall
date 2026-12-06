@@ -1559,7 +1559,7 @@ def build_400():
         'name': 'Cogsworth',
         'bgm': 'Cedolan City',
         'field': 'FACTORY',
-        'map_audio': {'bgm': 'Cedolan City', 'bgs': ''},
+        'map_audio': {'bgm': 'Town - Zenith', 'bgs': ''},
         'tone': [4, 0, -6, 6],
         'metadata': {
             'Outdoor': True,
@@ -2235,7 +2235,7 @@ def build_403():
         'parent': 400,
         'bgm': 'Cedolan City',
         'field': 'FACTORY',
-        'map_audio': {'bgm': 'Cedolan City', 'bgs': ''},
+        'map_audio': {'bgm': 'Town - Zenith', 'bgs': ''},
         'tone': [-4, -4, -2, 8],
         'metadata': {
             'Name': 'Strade Works - Foundry Floor',

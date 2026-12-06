@@ -1518,7 +1518,7 @@ def build_380():
         'name': 'Gravenmoor',
         'bgm': 'Radio - Lullaby',
         'field': 'HOLLOW_CATHEDRAL',
-        'map_audio': {'bgm': 'Town - Gravenmoor', 'bgs': 'Moor Fog', 'bgs_volume': 35},
+        'map_audio': {'bgm': 'Town - Antumbra', 'bgs': 'Glassfall Bleed', 'bgs_volume': 35},
         'tone': [-20, -24, 14, 24],
         'metadata': {
             'Outdoor': True,
@@ -2099,7 +2099,7 @@ def build_383():
         'parent': 380,
         'bgm': 'Radio - Lullaby',
         'field': 'HOLLOW_CATHEDRAL',
-        'map_audio': {'bgm': 'Mood - Haunted', 'bgs': ''},
+        'map_audio': {'bgm': 'Dungeon - Manor', 'bgs': ''},
         'tone': [-24, -26, 12, 28],
         'metadata': {
             'ShowArea': True,
@@ -2292,7 +2292,7 @@ def build_384():
         'parent': 380,
         'bgm': 'Radio - Lullaby',
         'field': 'HOLLOW_CATHEDRAL',
-        'map_audio': {'bgm': 'Mood - Quiet', 'bgs': ''},
+        'map_audio': {'bgm': 'Mood - Farewell', 'bgs': ''},
         'tone': [-14, -18, 10, 14],
         'metadata': {
             'ShowArea': True,

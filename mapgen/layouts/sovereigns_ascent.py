@@ -471,7 +471,7 @@ def build_884():
         'name': "Sovereign's Ascent 1F",
         'bgm': 'Cave',
         'field': 'CAVE',
-        'map_audio': {'bgm': 'Cave', 'bgs': ''},
+        'map_audio': {'bgm': 'Dungeon - Cave', 'bgs': ''},
         'tone': [-14, -10, -2, 6],
         'fog': {'name': 'prismfall_cave', 'opacity': 40, 'blend': 0, 'zoom': 200, 'sx': 1, 'sy': 0},
         'metadata': {
@@ -699,7 +699,7 @@ def build_885():
         'name': "Sovereign's Ascent 2F",
         'bgm': 'Cave',
         'field': 'CAVE',
-        'map_audio': {'bgm': 'Cave', 'bgs': ''},
+        'map_audio': {'bgm': 'Dungeon - Cave', 'bgs': ''},
         'tone': [-10, -8, 12, 8],   # Luminous cool sapphire-prism cavern light!
         'fog': {'name': 'prismfall_cave', 'opacity': 36, 'blend': 0, 'zoom': 200, 'sx': -1, 'sy': 0},
         'metadata': {
@@ -881,7 +881,7 @@ def build_886():
         'name': "Sovereign's Ascent Summit",
         'bgm': 'Ingido Plateau',
         'field': 'MOUNTAIN',
-        'map_audio': {'bgm': 'Ingido Plateau', 'bgs': ''},
+        'map_audio': {'bgm': 'Town - Crownhaven', 'bgs': ''},
         'tone': [8, 6, 4, 0],   # Crisp high-altitude sunlit cloud-rim glow!
         'metadata': {
             'Name': "Sovereign's Ascent Summit",
@@ -1109,7 +1109,7 @@ def build_888():
         'name': 'The Glassfall Scar',
         'bgm': 'Radio - Lullaby',
         'field': 'BLEED',
-        'map_audio': {'bgm': 'Radio - Lullaby', 'bgs': ''},
+        'map_audio': {'bgm': 'Mood - Mystery', 'bgs': ''},
         'tone': [8, -16, 18, 26],   # Surreal eerie violet-glass AF 290 Bleed twilight!
         'fog': {'name': 'prismfall_glass', 'opacity': 48, 'blend': 1, 'zoom': 200, 'sx': 1, 'sy': -1},
         'metadata': {
@@ -1451,7 +1451,7 @@ def build_893():
         'name': 'The Coronation Road',
         'bgm': 'Route 3',
         'field': 'GRAND_STAGE',
-        'map_audio': {'bgm': 'Route 3', 'bgs': ''},
+        'map_audio': {'bgm': 'Route - Ashkaar', 'bgs': ''},
         'tone': [8, 4, -2, 0],   # Radiant golden-blossom Imperial Festival daylight!
         'metadata': {
             'Name': 'The Coronation Road',

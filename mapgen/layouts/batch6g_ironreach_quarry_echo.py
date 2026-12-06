@@ -1853,7 +1853,7 @@ def build_688():
         'name': 'Echo Coliseum',
         'parent': 692,
         'bgm': 'Route 3',
-        'map_audio': {'bgm': 'Bleed - Fen', 'bgs': 'Wind - Isenmar', 'bgs_volume': 45},
+        'map_audio': {'bgm': 'Mood - Mystery', 'bgs': 'Wind - Isenmar', 'bgs_volume': 45},
         'field': 'BLEED',
         'tone': [-16, -8, 16, 14],
         'fog': {'name': 'prismfall_glass', 'opacity': 24, 'blend': 1, 'zoom': 160, 'sx': 1, 'sy': 0},

@@ -3,7 +3,7 @@ id: 865
 name: Wyrmscar Depths
 bgm: Cave
 field: DRAGONS_DEN
-map_audio: {bgm: Cave, bgs: ''}
+map_audio: {bgm: Dungeon - Cave, bgs: ''}
 tone: [14, 4, -6, 2]
 fog: {name: prismfall_cave, opacity: 28, blend: 1, zoom: 200, sx: 0, sy: -1}
 metadata:

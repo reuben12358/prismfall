@@ -3,7 +3,7 @@ id: 704
 name: Frostfang Pass
 parent: 701
 bgm: Cave
-map_audio: {bgm: Dungeon - Ice, bgs: Wind - Cold}
+map_audio: {bgm: Route - Isenmar, bgs: Wind - Isenmar}
 field: SNOWY_MOUNTAIN
 tone: [-12, -4, 16, 10]
 fog: {name: prismfall_cave, opacity: 22, blend: 1, zoom: 155, sx: -1, sy: 1}

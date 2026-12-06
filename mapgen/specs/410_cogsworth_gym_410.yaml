@@ -4,7 +4,7 @@ name: Cogsworth Gym - Entrance
 parent: 400
 bgm: Gym
 field: FACTORY
-map_audio: {bgm: Gym, bgs: ''}
+map_audio: {bgm: Gym - Warden Hall, bgs: ''}
 tone: [-4, -4, 0, 6]
 metadata:
   Name: Cogsworth Gym - Entrance

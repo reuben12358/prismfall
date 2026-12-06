@@ -3,7 +3,7 @@ id: 681
 name: Prism Falls
 parent: 690
 bgm: Route 1
-map_audio: {bgm: Route - Elowen, bgs: Waterfall}
+map_audio: {bgm: Route - Elowen, bgs: Saltmere Harbor}
 field: RAINBOW
 tone: [6, 4, 8, 0]
 fog: {name: prismfall_seamist, opacity: 34, blend: 1, zoom: 190, sx: 1, sy: 0}

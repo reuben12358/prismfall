@@ -3,7 +3,7 @@ id: 723
 name: Ebbmouth Sea Grotto
 parent: 160
 bgm: Cave
-map_audio: {bgm: Dungeon - Cave, bgs: Waterfall, bgs_volume: 50}
+map_audio: {bgm: Dungeon - Cave, bgs: Saltmere Harbor, bgs_volume: 50}
 field: CAVE
 tone: [-12, -4, 16, 8]
 fog: {name: prismfall_cave, opacity: 24, blend: 1, zoom: 160, sx: -1, sy: 0}

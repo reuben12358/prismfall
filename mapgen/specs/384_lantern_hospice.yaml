@@ -4,7 +4,7 @@ name: Lantern Hospice
 parent: 380
 bgm: Radio - Lullaby
 field: HOLLOW_CATHEDRAL
-map_audio: {bgm: Mood - Quiet, bgs: ''}
+map_audio: {bgm: Mood - Farewell, bgs: ''}
 tone: [-14, -18, 10, 14]
 metadata:
   ShowArea: true

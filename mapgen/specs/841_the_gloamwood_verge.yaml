@@ -3,7 +3,7 @@ id: 841
 name: The Gloamwood Verge
 parent: 440
 bgm: Natural Park
-map_audio: {bgm: Natural Park, bgs: Wind - Cold, bgs_volume: 30}
+map_audio: {bgm: Town - Elowen, bgs: Wind - Isenmar, bgs_volume: 30}
 field: SILKWOOD
 tone: [-16, -22, 14, 10]
 fog: {name: prismfall_spores, opacity: 28, blend: 1, zoom: 200, sx: 1, sy: 0}

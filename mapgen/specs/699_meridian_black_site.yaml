@@ -3,7 +3,7 @@ id: 699
 name: Meridian Black Site
 parent: 680
 bgm: Cave
-map_audio: {bgm: Dungeon - Factory, bgs: Hum - Meridian}
+map_audio: {bgm: Theme - Meridian, bgs: Machinery - Zenith}
 field: FACTORY
 tone: [-14, -10, 6, 16]
 fog: {name: prismfall_cave, opacity: 18, blend: 1, zoom: 150, sx: 0, sy: 1}

@@ -3,7 +3,7 @@ id: 720
 name: The Thane's Sled-Road
 parent: 304
 bgm: Route 2
-map_audio: {bgm: Route - Isenmar, bgs: Wind - Cold, bgs_volume: 55}
+map_audio: {bgm: Route - Isenmar, bgs: Wind - Isenmar, bgs_volume: 55}
 field: SNOWY_MOUNTAIN
 tone: [-4, -2, 10, 4]
 fog: {name: prismfall_seamist, opacity: 22, blend: 1, zoom: 200, sx: -2, sy: 0}

@@ -3,7 +3,7 @@ id: 721
 name: The Mast Glacier
 parent: 720
 bgm: Route 3
-map_audio: {bgm: Route - Isenmar, bgs: Wind - Cold, bgs_volume: 60}
+map_audio: {bgm: Route - Isenmar, bgs: Wind - Isenmar, bgs_volume: 60}
 field: SNOWY_MOUNTAIN
 tone: [-8, -2, 14, 6]
 fog: {name: prismfall_seamist, opacity: 26, blend: 1, zoom: 200, sx: -2, sy: 1}

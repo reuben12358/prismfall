@@ -795,7 +795,7 @@ def build_430():
         'parent': 420,
         'bgm': 'Gym',
         'field': FIELD,
-        'map_audio': {'bgm': 'Gym', 'bgs': ''},
+        'map_audio': {'bgm': 'Gym - Warden Hall', 'bgs': ''},
         'tone': [-22, -20, 14, 10],
         'metadata': {
             'Name': 'Underveil Gym - Entrance',
@@ -1070,7 +1070,7 @@ def build_431():
         'parent': 420,
         'bgm': 'Gym',
         'field': FIELD,
-        'map_audio': {'bgm': 'Gym', 'bgs': ''},
+        'map_audio': {'bgm': 'Gym - Warden Hall', 'bgs': ''},
         'tone': [-24, -22, 16, 10],
         'metadata': {
             'Name': 'Underveil Gym - Puzzle Room 1',
@@ -1384,7 +1384,7 @@ def build_432():
         'parent': 420,
         'bgm': 'Gym',
         'field': FIELD,
-        'map_audio': {'bgm': 'Gym', 'bgs': ''},
+        'map_audio': {'bgm': 'Gym - Warden Hall', 'bgs': ''},
         'tone': [-24, -22, 16, 10],
         'metadata': {
             'Name': 'Underveil Gym - Puzzle Room 2',
@@ -1540,7 +1540,7 @@ def build_433():
         'parent': 420,
         'bgm': 'Gym',
         'field': FIELD,
-        'map_audio': {'bgm': 'Gym', 'bgs': ''},
+        'map_audio': {'bgm': 'Gym - Warden Hall', 'bgs': ''},
         'tone': [-24, -22, 18, 10],
         'metadata': {
             'Name': 'Underveil Gym - Warden Arena',

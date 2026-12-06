@@ -3,7 +3,7 @@ id: 888
 name: The Glassfall Scar
 bgm: Radio - Lullaby
 field: BLEED
-map_audio: {bgm: Radio - Lullaby, bgs: ''}
+map_audio: {bgm: Mood - Mystery, bgs: ''}
 tone: [8, -16, 18, 26]
 fog: {name: prismfall_glass, opacity: 48, blend: 1, zoom: 200, sx: 1, sy: -1}
 metadata:

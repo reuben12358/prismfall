@@ -3,7 +3,7 @@ id: 724
 name: Cloudstair - Lower
 parent: 732
 bgm: Ingido Plateau
-map_audio: {bgm: Route - Zenith, bgs: Wind - Cold, bgs_volume: 60}
+map_audio: {bgm: Route - Zenith, bgs: Wind - Isenmar, bgs_volume: 60}
 field: MOUNTAIN
 tone: [-6, -4, 12, 8]
 fog: {name: prismfall_seamist, opacity: 26, blend: 0, zoom: 200, sx: 2, sy: 0}

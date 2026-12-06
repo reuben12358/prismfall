@@ -3,7 +3,7 @@ id: 861
 name: The Thornwar Marches
 bgm: Route 3
 field: MOUNTAIN
-map_audio: {bgm: Route 3, bgs: ''}
+map_audio: {bgm: Route - Ashkaar, bgs: ''}
 tone: [6, -4, -10, 4]
 metadata:
   Name: The Thornwar Marches

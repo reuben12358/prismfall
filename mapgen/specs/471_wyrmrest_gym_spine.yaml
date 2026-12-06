@@ -4,7 +4,7 @@ name: Wyrmrest Gym - Puzzle Room 1
 parent: 470
 bgm: Gym
 field: DRAGONS_DEN
-map_audio: {bgm: Gym, bgs: ''}
+map_audio: {bgm: Gym - Warden Hall, bgs: ''}
 tone: [12, -4, -12, 4]
 metadata:
   Name: Wyrmrest Gym - Puzzle Room 1

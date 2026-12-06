@@ -3,7 +3,7 @@ id: 765
 name: Geode Hollow B1F
 parent: 764
 bgm: Cave
-map_audio: {bgm: Dungeon - Cave, bgs: Cave - Drip, bgs_volume: 60}
+map_audio: {bgm: Dungeon - Cave, bgs: Drip - Nadir, bgs_volume: 60}
 field: CRYSTAL_CAVERN
 tone: [-16, -10, 26, 16]
 fog: {name: prismfall_cave, opacity: 30, blend: 0, zoom: 200, sx: -1, sy: 0}

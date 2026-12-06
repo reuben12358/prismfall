@@ -3,7 +3,7 @@ id: 870
 name: Thornwatch
 bgm: Lerucean Town
 field: null
-map_audio: {bgm: Lerucean Town, bgs: ''}
+map_audio: {bgm: Town - Elowen, bgs: ''}
 tone: [8, 2, -6, 0]
 metadata:
   Name: Thornwatch

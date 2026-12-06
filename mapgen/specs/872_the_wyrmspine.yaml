@@ -3,7 +3,7 @@ id: 872
 name: The Wyrmspine
 bgm: Route 3
 field: DRAGONS_DEN
-map_audio: {bgm: Route 3, bgs: ''}
+map_audio: {bgm: Route - Ashkaar, bgs: ''}
 tone: [12, -2, -10, 4]
 metadata:
   Name: The Wyrmspine

@@ -479,7 +479,7 @@ def build_648():
         'name': 'The Weeping Fen',
         'parent': 220,
         'bgm': 'Route 3',
-        'map_audio': {'bgm': 'Bleed - Fen', 'bgs': 'Drip - Nadir', 'bgs_volume': 55},
+        'map_audio': {'bgm': 'Mood - Mystery', 'bgs': 'Drip - Nadir', 'bgs_volume': 55},
         'field': 'BLEED',
         'tone': [-18, -6, 18, 16],
         'fog': {'name': 'prismfall_seamist', 'opacity': 30, 'blend': 0, 'zoom': 160, 'sx': 0, 'sy': -2},
@@ -845,7 +845,7 @@ def build_658():
         'name': 'Lantern Isle',
         'parent': 641,
         'bgm': 'Route 3',
-        'map_audio': {'bgm': 'Route - Shore', 'bgs': 'Waves - Saltmere', 'bgs_volume': 45},
+        'map_audio': {'bgm': 'Route - Elowen', 'bgs': 'Saltmere Harbor', 'bgs_volume': 45},
         'field': 'BEACH',
         'tone': [18, 12, -4, 0],
         'metadata': {

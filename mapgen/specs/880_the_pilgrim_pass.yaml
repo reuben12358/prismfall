@@ -3,7 +3,7 @@ id: 880
 name: The Pilgrim Pass
 bgm: Ingido Plateau
 field: MOUNTAIN
-map_audio: {bgm: Ingido Plateau, bgs: ''}
+map_audio: {bgm: Town - Crownhaven, bgs: ''}
 tone: [4, 2, -4, 0]
 metadata:
   Name: The Pilgrim Pass

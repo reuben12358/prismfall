@@ -4,7 +4,7 @@ name: Cragholm Gym - Prism Gallery
 parent: 370
 bgm: Gym
 field: CRYSTAL_CAVERN
-map_audio: {bgm: Gym, bgs: ''}
+map_audio: {bgm: Gym - Warden Hall, bgs: ''}
 tone: [-12, -12, 10, 8]
 metadata:
   Name: Cragholm Gym - Prism Gallery

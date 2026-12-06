@@ -2574,7 +2574,7 @@ def build_489():
         'name': 'Glassfall Memorial Garden',
         'parent': 480,
         'bgm': 'Natural Park',
-        'map_audio': {'bgm': 'Natural Park', 'bgs': ''},
+        'map_audio': {'bgm': 'Town - Elowen', 'bgs': ''},
         'tone': [4, 6, 10, 4],
         'metadata': {
             'Outdoor': True,

@@ -4,7 +4,7 @@ name: Drowned Cathedral of Aurel
 parent: 420
 bgm: Radio - Lullaby
 field: HOLLOW_CATHEDRAL
-map_audio: {bgm: Town - Gravenmoor, bgs: Drip - Nadir, bgs_volume: 35, rain: false}
+map_audio: {bgm: Town - Antumbra, bgs: Drip - Nadir, bgs_volume: 35, rain: false}
 tone: [-22, -18, 16, 12]
 metadata:
   Name: Drowned Cathedral of Aurel

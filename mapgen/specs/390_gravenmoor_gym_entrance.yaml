@@ -4,7 +4,7 @@ name: Gravenmoor Gym - Entrance
 parent: 380
 bgm: Gym
 field: HOLLOW_CATHEDRAL
-map_audio: {bgm: Gym, bgs: ''}
+map_audio: {bgm: Gym - Warden Hall, bgs: ''}
 tone: [-16, -20, 12, 18]
 metadata:
   Name: Gravenmoor Gym - Entrance

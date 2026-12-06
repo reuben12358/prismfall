@@ -3,7 +3,7 @@ id: 884
 name: Sovereign's Ascent 1F
 bgm: Cave
 field: CAVE
-map_audio: {bgm: Cave, bgs: ''}
+map_audio: {bgm: Dungeon - Cave, bgs: ''}
 tone: [-14, -10, -2, 6]
 fog: {name: prismfall_cave, opacity: 40, blend: 0, zoom: 200, sx: 1, sy: 0}
 metadata:

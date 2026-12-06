@@ -3,7 +3,7 @@ id: 785
 name: Darkglass Mine B1F
 parent: 784
 bgm: Cave
-map_audio: {bgm: Dungeon - Cave, bgs: Cave - Drip, bgs_volume: 55}
+map_audio: {bgm: Dungeon - Cave, bgs: Drip - Nadir, bgs_volume: 55}
 field: DARK_CRYSTAL
 tone: [-32, -28, -4, 30]
 fog: {name: prismfall_cave, opacity: 32, blend: 0, zoom: 200, sx: -1, sy: 0}

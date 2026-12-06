@@ -3,7 +3,7 @@ id: 664
 name: The Cinderhorn 1F
 parent: 660
 bgm: Cave
-map_audio: {bgm: Dungeon - The Cinderhorn, bgs: Lava - Ashkaar, bgs_volume: 45}
+map_audio: {bgm: Route - Ashkaar, bgs: Lava - Ashkaar, bgs_volume: 45}
 field: VOLCANIC
 tone: [14, -4, -14, 6]
 fog: {name: prismfall_cave, opacity: 30, blend: 1, zoom: 180, sx: 1, sy: 0}

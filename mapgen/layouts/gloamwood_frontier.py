@@ -548,7 +548,7 @@ def build_860():
         'name': 'The Gloamwood',
         'bgm': 'Natural Park',
         'field': 'FAIRY_TALE',
-        'map_audio': {'bgm': 'Natural Park', 'bgs': ''},
+        'map_audio': {'bgm': 'Town - Elowen', 'bgs': ''},
         'tone': [-16, -24, 14, 10],   # Permanent fairytale twilight dusk matching 440 Gloaming!
         'metadata': {
             'Name': 'The Gloamwood',
@@ -871,7 +871,7 @@ def build_861():
         'name': 'The Thornwar Marches',
         'bgm': 'Route 3',
         'field': 'MOUNTAIN',
-        'map_audio': {'bgm': 'Route 3', 'bgs': ''},
+        'map_audio': {'bgm': 'Route - Ashkaar', 'bgs': ''},
         'tone': [6, -4, -10, 4],    # Smoky amber-slate highland borderland atmosphere!
         'metadata': {
             'Name': 'The Thornwar Marches',
@@ -1189,7 +1189,7 @@ def build_870():
         'name': 'Thornwatch',
         'bgm': 'Lerucean Town',
         'field': None,
-        'map_audio': {'bgm': 'Lerucean Town', 'bgs': ''},
+        'map_audio': {'bgm': 'Town - Elowen', 'bgs': ''},
         'tone': [8, 2, -6, 0],
         'metadata': {
             'Name': 'Thornwatch',

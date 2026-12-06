@@ -4,7 +4,7 @@ name: Underveil Gym - Puzzle Room 2
 parent: 420
 bgm: Gym
 field: NEW_MOON
-map_audio: {bgm: Gym, bgs: ''}
+map_audio: {bgm: Gym - Warden Hall, bgs: ''}
 tone: [-24, -22, 16, 10]
 metadata:
   Name: Underveil Gym - Puzzle Room 2
