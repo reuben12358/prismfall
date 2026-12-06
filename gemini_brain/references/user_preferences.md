@@ -56,3 +56,5 @@ Consolidated from direct user feedback across the entire Prismfall build (~356 s
   - Embed export-markdown feedback buttons so Reuben can paste structured Approved / Needs Changes reports cleanly.
 - **Zero friction:** Never ask Reuben to upload/paste files (source them ourselves); never tell him to open `localhost`; keep chat responses concise with clickable `file://` links; never re-summarize an artifact in chat after creating it.
 - **When Reuben says "ur call":** Make a clean, canon-faithful judgment call, document it in `decisions_log.md` / `TODO_QUOTA.md`, and move forward without blocking.
+- **24/7 Always-On Previews (2026-12-05):** Because the remote cloud VM (`devbox`) auto-pauses after idle time — making raw `file://` VM paths unreadable until the conversation resumes — ALWAYS push lightweight review GIFs/PNGs to `art/previews/` in `reuben12358/prismfall` and include direct `https://github.com/reuben12358/prismfall/blob/main/art/previews/...` links alongside local Studio links!
+
