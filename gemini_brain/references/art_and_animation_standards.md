@@ -84,3 +84,16 @@ Learned from forensic pixel analysis of official B2W2 APNGs (Lance, Steven, Cher
 - Downsample with **per-cell median RGB (inner 40%)** → **k-means (`k≈30`) on the 48×48 image** (median-cut at full res destroys small gold/metallic details like brooches!).
 - Never run a blanket "remove isolated light pixels" filter — it erases eye whites/catchlights!
 - Avoid heavy wrinkle lines at 48×48 (turns into muddy noise, learned on Bryn v1); use smooth cel shading + clean anime eyes.
+
+---
+
+## 8. Official BW/B2W2 16-Pose Choreography & Crisp Integer Review Studio Law (2026-12-05)
+- **Official BW/B2W2 16-Pose Reference Sheets (Reuben Mandate):** Always reference official Black / White / Black 2 / White 2 animated front trainer sheets (`M/scratch/cameo_b2w2_redo/01_official_b2w2_catalog_p1.png`, `01_official_b2w2_catalog_p2.png`, `M/previews/94a_official_b2w2_front_refs.gif`, `M/scratch/official_b2w2_motion_study.png`) for motion choreography, elbow/shoulder proportions, and timing:
+  - Keep torso/face/legs 100% pixel-locked to `F0 == ORIG`; pair subtle silky secondary motion (hair/coat wave) with ONE crisp, anatomically tight signature gesture (`Caitlin`/`Sabrina` shard summon for Archetype Melia, `Steven`/`Clair` compact armored-knight gauntlet raise for Titania, `Cynthia` tapered coat-sleeve sweep for Alexandra, `Sabrina`/`Steven` natural elbow drop for Lin, `Clay` slow hat-tip for Garret, Deso→cut-in beckon for Shiv).
+  - Never allow straight diagonal stick arms or long floating noodle limbs (`V6.3` tightened Titania, Alexandra, and Lin).
+- **Official Rejuvenation Sprite Cropping Rule:** Rejuv `180×180` (`90×90` native) battle sprites like `trainer231.png` (Archetype Melia, tight content `71×79` native) MUST be **trimmed/cropped 1:1 into `80×80` native (`160×160` `exact2x`)** — NEVER downsampled `90×90 -> 80×80`!
+- **Crisp 1:1 Integer Review Studio Rendering Law:** Never render pixel art in HTML review studios with fractional CSS dimensions (`148px` on `256×136` = `1.088×` stretch, `124px` on `96×96` = `1.292×` stretch — smears every pixel row/column!). Always enforce:
+  1. Exact integer CSS sizes (`256×136` VS, `96×96` Portrait, `160×160` live `<canvas>`, and exact `2×`/`3×` integer zoom in lightboxes).
+  2. Full cross-browser crisp CSS stack: `image-rendering: -webkit-optimize-contrast; image-rendering: crisp-edges; image-rendering: pixelated;`.
+  3. Integer HiDPI `<canvas>` backing store (`DPR = Math.max(1, Math.round(window.devicePixelRatio || 1))`, `canvas.width = cssSize * DPR`, `ctx.imageSmoothingEnabled = false` before every `drawImage`).
+
