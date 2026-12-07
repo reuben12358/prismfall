@@ -1081,7 +1081,9 @@ def build_400():
     lift_ruby = (
         f'if $game_variables[{V_CH16_STEP}].to_i == 9\n'
         '  pbMessage(_INTL("\\\\pf[ROOK,sad]Rook: I heard on the union band. The Mirefen. The Infirmary. A kid."))\n'
-        '  pbMessage(_INTL("Rook holds the iron cage door open. Far below through the grille, smoke rises straight up over the Underveil."))\n'
+        '  pbSEPlay("Door enter", 90, 85) rescue nil\n'
+        '  $game_screen.start_flash(Color.new(180, 170, 160, 110), 12) rescue nil\n'
+        '  pbWait(0.35)\n'
         f'  $game_variables[{V_CH16_STEP}] = 10\n'
         '  $game_variables[102] = 17 if $game_variables[102].to_i < 17\n'
         '  if pbRgssExists?("Data/Map830.rxdata")\n'

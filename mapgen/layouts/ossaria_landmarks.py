@@ -537,7 +537,7 @@ def build_610():
     car9_ruby = (
         'pbMessage(_INTL("RAILWAY CAR No. 9 — Half-buried in drifting ochre sand at the end of the broken brass viaduct."))\n'
         'pbMessage(_INTL("Its manifest says \'MACHINE PARTS — LUMEN\', yet dry incense and ancient Ossarian tomb-seal wax smell sharp through the bolted sliding door."))\n'
-        'pbMessage(_INTL("(Chalked across the brass bumper: \'RIDDLE ANSWER I: THE IRON HORSE THAT STOPPED AT SAND — CAR NINE.\')"))\n'
+        'pbMessage(_INTL("Chalked across the brass bumper: \'RIDDLE ANSWER I: THE IRON HORSE THAT STOPPED AT SAND — CAR NINE.\'"))\n'
         'pfm_set(:cd_riddle_1, true) rescue nil'
     )
     E.append(_fx({
@@ -585,7 +585,7 @@ def build_610():
     _place_prop(r, 'pf_roadstone', 15, 28, solid=True)
     mural_stele_ruby = (
         'pbMessage(_INTL("An ancient sandstone caravan boundary stele worn smooth by blowing grit. Carved across its face is a coiled serpent drinking from a golden sun-well."))\n'
-        'pbMessage(_INTL("(Beneath the carving, a bone-trader has noted: \'RIDDLE ANSWER II: THE SERPENT THAT NEVER SHEDS ITS SKIN — THE MURAL.\')"))\n'
+        'pbMessage(_INTL("Beneath the carving, a bone-trader noted: \'RIDDLE ANSWER II: THE SERPENT THAT NEVER SHEDS ITS SKIN — THE MURAL.\'"))\n'
         'pfm_set(:cd_riddle_2, true) rescue nil'
     )
     E.append(_fx({
@@ -697,8 +697,10 @@ def build_610():
     # ---- 4. Canonical Ch6 NPCs, Noon Oasis Sandile (Riddle #3!), Playable Riddle Trader & Pickups ----
     # Lounging Oasis Sandile (Riddle #3 clue!) placed at (15, 22) facing down — 100% clear of pool coping at x=17!
     sandile_ruby = (
-        'pbMessage(_INTL("Sandile: Krooo... (A dusty desert Sandile sunning itself right beside the oasis cistern rim, half-buried in warm gravel!)"))\n'
-        'pbMessage(_INTL("(It snaps its jaws happily at the midday sun — Riddle Answer III: the Sandile that only surfaces at noon!)"))\n'
+        'Pokemon.play_cry(:SANDILE, 95, 100) rescue nil\n'
+        'pbMoveRoute($game_map.events[@event_id], [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::JUMP, 0, 0]) rescue nil\n'
+        'pbWait(0.3)\n'
+        'pbMessage(_INTL("Sandile: Krooo! It snaps its jaws happily beside the warm oasis rim — Riddle Answer III: the Sandile that only surfaces at noon!"))\n'
         'pfm_set(:cd_riddle_3, true) rescue nil'
     )
     E.append(_fx({

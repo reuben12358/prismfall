@@ -53,7 +53,11 @@ events:
   - graphic: {sprite: VOSS, dir: right}
     trigger: action
     commands:
-    - {script: 'pbMessage(_INTL("(Beside the cold Meridian salvage console kneels a grey echo of Aurelian Voss, briefcase spilled across the basalt floor.)"))
+    - {script: 'pbSEPlay("Ring Glass Harmonic", 75, 90) rescue nil
+
+        $game_screen.start_flash(Color.new(255, 200, 105, 140), 12) rescue nil
+
+        pbWait(0.3)
 
         pbMessage(_INTL("\\pf[VOSS,crying]Voss (echo): He''s alive... Three hundred years, behind the glass, he''s still alive. Your Majesty — House Aurel kept the
         notebooks. I built the Spire on your foundations!"))
@@ -70,9 +74,9 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "pbMessage(_INTL(\"(The Gilded King's rehearsal throne. Its armrests — open hands on the main route — are clenched golden fists now.)\"))\npbMessage(_INTL(\"\
+    - {script: "pbMessage(_INTL(\"The Gilded King's rehearsal throne. Its armrests — open hands on the main route — are clenched golden fists now.\"))\npbMessage(_INTL(\"\
         \\\\pf[REFLECTION,neutral]Reflection: We've done that one. The hands remember closing.\"))\nif pbConfirmMessage(_INTL(\"Sit on the Gilded King's throne anyway?\"\
-        ))\n  pbMessage(_INTL(\"(You sit. Nothing closes. Only a faint, amused scrape echoes from the cracked mirror at the throne's back.)\"))\n  pbMessage(_INTL(\"\
+        ))\n  pbSEPlay(\"Door enter\", 75, 130) rescue nil\n  $game_screen.start_flash(Color.new(255, 225, 140, 120), 10) rescue nil\n  pbWait(0.35)\n  pbMessage(_INTL(\"\
         \\\\pf[AURELIUS,smug]Gilded King Aurelius: ...Oh? Already learned not to put your fingers in a king's seat? Pity. My artificers spent six months on those\
         \ armrests.\"))\nend"}
 - type: event

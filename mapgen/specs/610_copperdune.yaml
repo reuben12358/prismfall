@@ -39,7 +39,7 @@ events:
 
         pbMessage(_INTL("Its manifest says ''MACHINE PARTS — LUMEN'', yet dry incense and ancient Ossarian tomb-seal wax smell sharp through the bolted sliding door."))
 
-        pbMessage(_INTL("(Chalked across the brass bumper: ''RIDDLE ANSWER I: THE IRON HORSE THAT STOPPED AT SAND — CAR NINE.'')"))
+        pbMessage(_INTL("Chalked across the brass bumper: ''RIDDLE ANSWER I: THE IRON HORSE THAT STOPPED AT SAND — CAR NINE.''"))
 
         pfm_set(:cd_riddle_1, true) rescue nil'}
   fixed: true
@@ -77,7 +77,7 @@ events:
     - {script: 'pbMessage(_INTL("An ancient sandstone caravan boundary stele worn smooth by blowing grit. Carved across its face is a coiled serpent drinking from
         a golden sun-well."))
 
-        pbMessage(_INTL("(Beneath the carving, a bone-trader has noted: ''RIDDLE ANSWER II: THE SERPENT THAT NEVER SHEDS ITS SKIN — THE MURAL.'')"))
+        pbMessage(_INTL("Beneath the carving, a bone-trader noted: ''RIDDLE ANSWER II: THE SERPENT THAT NEVER SHEDS ITS SKIN — THE MURAL.''"))
 
         pfm_set(:cd_riddle_2, true) rescue nil'}
   fixed: true
@@ -271,9 +271,13 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: 'pbMessage(_INTL("Sandile: Krooo... (A dusty desert Sandile sunning itself right beside the oasis cistern rim, half-buried in warm gravel!)"))
+    - {script: 'Pokemon.play_cry(:SANDILE, 95, 100) rescue nil
 
-        pbMessage(_INTL("(It snaps its jaws happily at the midday sun — Riddle Answer III: the Sandile that only surfaces at noon!)"))
+        pbMoveRoute($game_map.events[@event_id], [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::JUMP, 0, 0]) rescue nil
+
+        pbWait(0.3)
+
+        pbMessage(_INTL("Sandile: Krooo! It snaps its jaws happily beside the warm oasis rim — Riddle Answer III: the Sandile that only surfaces at noon!"))
 
         pfm_set(:cd_riddle_3, true) rescue nil'}
   fixed: true

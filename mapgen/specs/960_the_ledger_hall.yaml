@@ -111,8 +111,11 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: 'pbMessage(_INTL("(Behind the tall cracked mirror, dry midsummer gold gleams over a frozen Sun Court. Two golden eyes slide sideways and lock onto
-        you.)"))
+    - {script: 'pbSEPlay("Ring Glass Harmonic", 80, 95) rescue nil
+
+        $game_screen.start_flash(Color.new(255, 210, 95, 165), 14) rescue nil
+
+        pbWait(0.35)
 
         pbMessage(_INTL("\\pf[AURELIUS,happy]Gilded King Aurelius: Ha! Twenty-three graves, and you wear your own corpse for a shadow."))
 

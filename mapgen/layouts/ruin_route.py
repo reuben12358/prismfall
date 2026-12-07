@@ -788,7 +788,9 @@ def build_960():
 
     # 8. Aurelius's Mirror Voice on the Left North Mirror (solid mn_mirror base at (14, 6))
     aur_mirror_rb = (
-        'pbMessage(_INTL("(Behind the tall cracked mirror, dry midsummer gold gleams over a frozen Sun Court. Two golden eyes slide sideways and lock onto you.)"))\n'
+        'pbSEPlay("Ring Glass Harmonic", 80, 95) rescue nil\n'
+        '$game_screen.start_flash(Color.new(255, 210, 95, 165), 14) rescue nil\n'
+        'pbWait(0.35)\n'
         'pbMessage(_INTL("\\\\pf[AURELIUS,happy]Gilded King Aurelius: Ha! Twenty-three graves, and you wear your own corpse for a shadow."))\n'
         'pbMessage(_INTL("\\\\pf[AURELIUS,smug]Gilded King Aurelius: Three centuries of drowned fish, and at last something worth looking at. Bring that hollow chest north when you are ready."))\n'
     )
@@ -970,7 +972,9 @@ def build_961():
 
     # 2. Juno's Vitrified Echo (on solid lm_fixed2 base at (10, 27)!)
     juno_echo_rb = (
-        'pbMessage(_INTL("(A translucent figure frozen mid-step, hand outstretched toward the Bleed Veil. Glass apples chime softly in the still air.)"))\n'
+        'pbSEPlay("Ring Glass Harmonic", 80, 120) rescue nil\n'
+        '$game_screen.start_flash(Color.new(235, 195, 225, 145), 14) rescue nil\n'
+        'pbWait(0.35)\n'
         'pbMessage(_INTL("\\\\pf[JUNO,neutral]Juno (echo): Can you pull me through? Just for a second? I only want to grab him..."))\n'
         'pbMessage(_INTL("\\\\pf[JUNO,shocked]Juno (echo): \\\\PN, I can\'t feel my—"))\n'
         'pbMessage(_INTL("\\\\pf[REFLECTION,neutral]Reflection (from your shadow): She trusted you. That was the whole problem. We did that one on day one."))\n'
@@ -1217,7 +1221,9 @@ def build_962():
 
     # 3. Aurelian Voss Kneeling Echo (Canon R3 from `42_SCRIPT_RUIN_KING.md`!)
     voss_r3_rb = (
-        'pbMessage(_INTL("(Beside the cold Meridian salvage console kneels a grey echo of Aurelian Voss, briefcase spilled across the basalt floor.)"))\n'
+        'pbSEPlay("Ring Glass Harmonic", 75, 90) rescue nil\n'
+        '$game_screen.start_flash(Color.new(255, 200, 105, 140), 12) rescue nil\n'
+        'pbWait(0.3)\n'
         'pbMessage(_INTL("\\\\pf[VOSS,crying]Voss (echo): He\'s alive... Three hundred years, behind the glass, he\'s still alive. Your Majesty — House Aurel kept the notebooks. I built the Spire on your foundations!"))\n'
         'pbMessage(_INTL("\\\\pf[AURELIUS,deadpan]Gilded King Aurelius (from the molten glare): ...Stand up, whatever you are. You\'re getting mud on my reflection."))\n'
         'pbMessage(_INTL("\\\\pf[AURELIUS,smug]Gilded King Aurelius: You pitched a shopkeeper\'s tower on my drowned roof, and you expect applause, like a clerk who stole the silverware during a fire."))\n'
@@ -1229,10 +1235,12 @@ def build_962():
 
     # 4. East Clenched-Fist Gilded Throne (`GO_THE_THRONE` Ruin R3 callback!)
     throne_rb = (
-        'pbMessage(_INTL("(The Gilded King\'s rehearsal throne. Its armrests — open hands on the main route — are clenched golden fists now.)"))\n'
+        'pbMessage(_INTL("The Gilded King\'s rehearsal throne. Its armrests — open hands on the main route — are clenched golden fists now."))\n'
         'pbMessage(_INTL("\\\\pf[REFLECTION,neutral]Reflection: We\'ve done that one. The hands remember closing."))\n'
         'if pbConfirmMessage(_INTL("Sit on the Gilded King\'s throne anyway?"))\n'
-        '  pbMessage(_INTL("(You sit. Nothing closes. Only a faint, amused scrape echoes from the cracked mirror at the throne\'s back.)"))\n'
+        '  pbSEPlay("Door enter", 75, 130) rescue nil\n'
+        '  $game_screen.start_flash(Color.new(255, 225, 140, 120), 10) rescue nil\n'
+        '  pbWait(0.35)\n'
         '  pbMessage(_INTL("\\\\pf[AURELIUS,smug]Gilded King Aurelius: ...Oh? Already learned not to put your fingers in a king\'s seat? Pity. My artificers spent six months on those armrests."))\n'
         'end'
     )

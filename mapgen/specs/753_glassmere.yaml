@@ -116,7 +116,13 @@ events:
     - {script: 'pbMessage(_INTL("Lector Saffi Ivarne: Don''t look at my lips — look down into the reading-pool. In Antumbra, mirror-writing always tells the truer
         half."))
 
-        pbMessage(_INTL("(Reflected backwards across the silver water:) TO FREE A THING IN ANTUMBRA, HOLD IT BACKWARDS. WALK EACH CRACK FROM ITS END TO ITS START."))
+        pbSEPlay("Ring Glass Harmonic", 70, 120) rescue nil
+
+        $game_screen.start_flash(Color.new(210, 235, 255, 130), 12) rescue nil
+
+        pbWait(0.3)
+
+        pbMessage(_INTL("Reflected backwards across the silver water: TO FREE A THING IN ANTUMBRA, HOLD IT BACKWARDS. WALK EACH CRACK FROM ITS END TO ITS START."))
 
         pbMessage(_INTL("Lector Saffi Ivarne: Tell Lento on the frozen Mirror Mere west of here that her reflection wasn''t running away — it was waiting to walk
         beside her."))

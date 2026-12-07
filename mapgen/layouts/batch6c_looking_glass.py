@@ -790,7 +790,10 @@ def build_753():
     # Canonical Rite of Reflection: Lector Saffi Ivarne & The Glassmere Reading-Pool (`AN_OCTAVE_STILL_WATER`!)
     saffi_rb = (
         'pbMessage(_INTL("Lector Saffi Ivarne: Don\'t look at my lips — look down into the reading-pool. In Antumbra, mirror-writing always tells the truer half."))\n'
-        'pbMessage(_INTL("(Reflected backwards across the silver water:) TO FREE A THING IN ANTUMBRA, HOLD IT BACKWARDS. WALK EACH CRACK FROM ITS END TO ITS START."))\n'
+        'pbSEPlay("Ring Glass Harmonic", 70, 120) rescue nil\n'
+        '$game_screen.start_flash(Color.new(210, 235, 255, 130), 12) rescue nil\n'
+        'pbWait(0.3)\n'
+        'pbMessage(_INTL("Reflected backwards across the silver water: TO FREE A THING IN ANTUMBRA, HOLD IT BACKWARDS. WALK EACH CRACK FROM ITS END TO ITS START."))\n'
         'pbMessage(_INTL("Lector Saffi Ivarne: Tell Lento on the frozen Mirror Mere west of here that her reflection wasn\'t running away — it was waiting to walk beside her."))\n'
     )
     E.append({

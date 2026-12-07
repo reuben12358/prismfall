@@ -390,14 +390,16 @@ def build_852():
         'pbMessage(_INTL("\\\\pf[CORVIN,neutral]Corvin: I came down from Cragholm on the first lift. I wasn\'t going to stay away. Not now."))\n'
         'pbMessage(_INTL("Corvin: Sweetrot. Twenty years I\'ve been treating it. Today I traced it. It doesn\'t come from the Barons. It comes from under them. Down."))\n'
         'pbMessage(_INTL("Corvin: Wenlow worked it out first, from the ward notes. I didn\'t read them until —"))\n'
-        'pbMessage(_INTL("(He stops behind his plague-mask, clutching the satchel of sample-jars.)"))\n'
-        'pbMessage(_INTL("Corvin: I read them. Follow the Blindwater south-east to the Lightless Deep. I\'ll be right behind you."))\n'
+        'pbMoveRoute($game_map.events[@event_id], [PBMoveRoute::TURN_DOWN]) rescue nil\n'
+        'pbWait(0.45)\n'
+        'pbMoveRoute($game_map.events[@event_id], [PBMoveRoute::TURN_TOWARD_PLAYER]) rescue nil\n'
+        'pbMessage(_INTL("\\\\pf[CORVIN,sad]Corvin: I read them. Follow the Blindwater south-east to the Lightless Deep. I\'ll be right behind you."))\n'
         f'$game_switches[{S_THROAT_GATE_852}] = true'
     )
     wenlow_satchel_rb = (
-        'pbMessage(_INTL("(A canvas medical satchel sits on the Throat\'s gatepost with a note pinned to it in a cheerful, clumsy hand:)"))\n'
-        'pbMessage(_INTL("\\"Dr. C — the Sweetrot ISN\'T from the Barons!!! It comes from UNDER. Down the Throat. I\'ll show you when you\'re back!!! — W.\\""))\n'
-        'pbMessage(_INTL("(Underneath, in a different hand, a Hollow runner\'s neat print: \\"Found in the Infirmary. Thought someone should have it.\\")"))\n'
+        'pbSEPlay("GUI sel decision", 80, 100) rescue nil\n'
+        'pbMessage(_INTL("Pinned to a canvas medical satchel on the Throat\'s gatepost in a cheerful, clumsy hand:\\n\\"Dr. C — the Sweetrot ISN\'T from the Barons!!! It comes from UNDER. Down the Throat. I\'ll show you when you\'re back!!! — W.\\""))\n'
+        'pbMessage(_INTL("Underneath, in a Hollow runner\'s neat print:\\n\\"Found in the Infirmary. Thought someone should have it.\\""))\n'
         f'$game_switches[{S_THROAT_GATE_852}] = true'
     )
     E.append({
