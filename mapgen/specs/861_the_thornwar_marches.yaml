@@ -136,10 +136,10 @@ events:
     commands:
     - {script: "if $game_switches[702]\n  pbMessage(_INTL(\"Old Thornwar Sergeant: Three hundred years on watch, relieved at last. Might walk up to Thornwatch for\
         \ a bowl of hot broth.\"))\nelse\n  pbMessage(_INTL(\"Old Thornwar Sergeant: Halt! Identify your banner — Elowen Crown or Ashkaar Dominion! Fort Emberthorn\
-        \ holds the ridge!\"))\n  pbMessage(_INTL(\"(You show him your Accord Badge Case — seventeen Warden Seals of every kingdom ringing quietly together.)\"))\n\
-        \  pbMessage(_INTL(\"Old Thornwar Sergeant: ...Wait. Elowen AND Ashkaar sealed the Accord? Nobody ever sent a runner up this cliff to tell us to stand down!\"\
-        ))\n  pbMessage(_INTL(\"Old Thornwar Sergeant: Ha... three generations of my family kept this watch-fire lit for nothing. Take our garrison's iron vest —\
-        \ you'll need it more than we do.\"))\n  pbReceiveItem(:ASSAULTVEST)\n  $game_switches[702] = true\nend"}
+        \ holds the ridge!\"))\n  pbSEPlay(\"GUI sel decision\", 75, 120) rescue nil\n  pbMessage(_INTL(\"You hold up your Accord Badge Case — seventeen Warden Seals\
+        \ of every kingdom chiming softly together.\"))\n  pbMessage(_INTL(\"Old Thornwar Sergeant: ...Wait. Elowen AND Ashkaar sealed the Accord? Nobody ever sent\
+        \ a runner up this cliff to tell us to stand down!\"))\n  pbMessage(_INTL(\"Old Thornwar Sergeant: Ha... three generations of my family kept this watch-fire\
+        \ lit for nothing. Take our garrison's iron vest — you'll need it more than we do.\"))\n  pbReceiveItem(:ASSAULTVEST)\n  $game_switches[702] = true\nend"}
 - type: trainer
   name: Trainer(3)
   at: [28, 76]

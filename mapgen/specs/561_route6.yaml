@@ -147,10 +147,12 @@ events:
     trigger: action
     move: fixed
     commands:
-    - (It has swallowed something that is not a fish. It looks very pleased with itself.)
+    - {script: 'Pokemon.play_cry(:CRAMORANT, 0, 85, 100) rescue nil'}
+    - It has swallowed something that is not a fish. It looks very pleased with itself.
     - if: '!pfm?(:gannet_cramorant)'
       then:
-      - (It coughs. Something glints on the rocks.)
+      - {se: Mining ping}
+      - It coughs. Something glints on the rocks.
       - {script: 'pbReceiveItem(:BIGPEARL)'}
       - {script: 'pfm_set(:gannet_cramorant)'}
 - type: event

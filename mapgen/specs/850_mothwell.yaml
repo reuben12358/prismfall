@@ -33,7 +33,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 840\n  $game_temp.player_new_x = 64\n  $game_temp.player_new_y\
           \ = 24\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Root-Boatman: The Blindwater cavern west leads back down toward Underveil and the Lightless Deep (Map 840 pending).'
+      - 'Root-Boatman: The Blindwater cavern west leads back down toward Underveil and the Lightless Deep.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Gate to Blindwater 2
@@ -47,7 +47,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 840\n  $game_temp.player_new_x = 64\n  $game_temp.player_new_y\
           \ = 24\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Root-Boatman: The Blindwater cavern west leads back down toward Underveil and the Lightless Deep (Map 840 pending).'
+      - 'Root-Boatman: The Blindwater cavern west leads back down toward Underveil and the Lightless Deep.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Gate to Blindwater 3
@@ -61,7 +61,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 840\n  $game_temp.player_new_x = 64\n  $game_temp.player_new_y\
           \ = 24\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Root-Boatman: The Blindwater cavern west leads back down toward Underveil and the Lightless Deep (Map 840 pending).'
+      - 'Root-Boatman: The Blindwater cavern west leads back down toward Underveil and the Lightless Deep.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Gate to Blindwater 4
@@ -75,7 +75,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 840\n  $game_temp.player_new_x = 64\n  $game_temp.player_new_y\
           \ = 24\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Root-Boatman: The Blindwater cavern west leads back down toward Underveil and the Lightless Deep (Map 840 pending).'
+      - 'Root-Boatman: The Blindwater cavern west leads back down toward Underveil and the Lightless Deep.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Gate to Blindwater 5
@@ -89,7 +89,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 840\n  $game_temp.player_new_x = 64\n  $game_temp.player_new_y\
           \ = 24\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Root-Boatman: The Blindwater cavern west leads back down toward Underveil and the Lightless Deep (Map 840 pending).'
+      - 'Root-Boatman: The Blindwater cavern west leads back down toward Underveil and the Lightless Deep.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Gate to Gloamwood Verge 1
@@ -103,8 +103,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 841\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
           \ = 24\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Moth-Keeper: East lies the Gloamwood Verge — the dusk has crept all the way down from Gloaming, and Prince Caedmon''s Thornguard have posted a barrier (Map
-        841 pending).'
+      - 'Moth-Keeper: East lies the Gloamwood Verge — the dusk has crept all the way down from Gloaming, and Prince Caedmon''s Thornguard have posted a barrier.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Gate to Gloamwood Verge 2
@@ -118,8 +117,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 841\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
           \ = 24\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Moth-Keeper: East lies the Gloamwood Verge — the dusk has crept all the way down from Gloaming, and Prince Caedmon''s Thornguard have posted a barrier (Map
-        841 pending).'
+      - 'Moth-Keeper: East lies the Gloamwood Verge — the dusk has crept all the way down from Gloaming, and Prince Caedmon''s Thornguard have posted a barrier.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Gate to Gloamwood Verge 3
@@ -133,8 +131,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 841\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
           \ = 24\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Moth-Keeper: East lies the Gloamwood Verge — the dusk has crept all the way down from Gloaming, and Prince Caedmon''s Thornguard have posted a barrier (Map
-        841 pending).'
+      - 'Moth-Keeper: East lies the Gloamwood Verge — the dusk has crept all the way down from Gloaming, and Prince Caedmon''s Thornguard have posted a barrier.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Gate to Gloamwood Verge 4
@@ -148,8 +145,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 841\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
           \ = 24\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Moth-Keeper: East lies the Gloamwood Verge — the dusk has crept all the way down from Gloaming, and Prince Caedmon''s Thornguard have posted a barrier (Map
-        841 pending).'
+      - 'Moth-Keeper: East lies the Gloamwood Verge — the dusk has crept all the way down from Gloaming, and Prince Caedmon''s Thornguard have posted a barrier.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Gate to Gloamwood Verge 5
@@ -163,8 +159,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 841\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
           \ = 24\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Moth-Keeper: East lies the Gloamwood Verge — the dusk has crept all the way down from Gloaming, and Prince Caedmon''s Thornguard have posted a barrier (Map
-        841 pending).'
+      - 'Moth-Keeper: East lies the Gloamwood Verge — the dusk has crept all the way down from Gloaming, and Prince Caedmon''s Thornguard have posted a barrier.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Trail to Rootdeep 1
@@ -178,7 +173,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 680\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
           \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Root-Courier: The root-mine stairs south descend toward Lanternroot and the Rootdeep (Map 680 pending).'
+      - 'Root-Courier: The root-mine stairs south descend toward Lanternroot and the Rootdeep.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Trail to Rootdeep 2
@@ -192,7 +187,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 680\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
           \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Root-Courier: The root-mine stairs south descend toward Lanternroot and the Rootdeep (Map 680 pending).'
+      - 'Root-Courier: The root-mine stairs south descend toward Lanternroot and the Rootdeep.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Trail to Rootdeep 3
@@ -206,7 +201,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 680\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
           \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Root-Courier: The root-mine stairs south descend toward Lanternroot and the Rootdeep (Map 680 pending).'
+      - 'Root-Courier: The root-mine stairs south descend toward Lanternroot and the Rootdeep.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Trail to Rootdeep 4
@@ -220,7 +215,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 680\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
           \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Root-Courier: The root-mine stairs south descend toward Lanternroot and the Rootdeep (Map 680 pending).'
+      - 'Root-Courier: The root-mine stairs south descend toward Lanternroot and the Rootdeep.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Trail to Rootdeep 5
@@ -234,7 +229,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 680\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
           \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Root-Courier: The root-mine stairs south descend toward Lanternroot and the Rootdeep (Map 680 pending).'
+      - 'Root-Courier: The root-mine stairs south descend toward Lanternroot and the Rootdeep.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: 'Z-Crystal: SNORLIUMZ'
@@ -262,7 +257,7 @@ events:
     trigger: action
     commands:
     - {script: "if $game_switches[767]\n  pbMessage(_INTL(\"The Lantern-Pool spring shimmers softly with gentle amber light.\"))\nelse\n  Pokemon.play_cry(:MORELULL)\n\
-        \  pbMessage(_INTL(\"(The Lantern-Pool spring glows from beneath with warm amber-gold spores!)\"))\n  pbMessage(_INTL(\"Hovering brightest of all above the\
+        \  pbMessage(_INTL(\"The Lantern-Pool spring glows from beneath with warm amber-gold spores!\"))\n  pbMessage(_INTL(\"Hovering brightest of all above the\
         \ water's edge is Morelull \\\"Lamp\\\", pulsing like a harbour beacon!\"))\n  if pbConfirmMessage(_INTL(\"Battle wild Lamp (Lv. 74)?\"))\n    setBattleRule(\"\
         field\", :CAVE)\n    setBattleRule(\"canLose\")\n    pk = Pokemon.new(:MORELULL, 74)\n    pk.ability = :EFFECTSPORE\n    pk.name = \"Lamp\"\n    pk.calc_stats\n\
         \    WildBattle.start(pk)\n    if [1, 4].include?($game_variables[1])\n      $game_switches[767] = true\n      pbMessage(_INTL(\"Morelull \\\"Lamp\\\" twirls\
@@ -278,8 +273,8 @@ events:
   - graphic: {sprite: Object ball, dir: down}
     trigger: action
     commands:
-    - {script: "if $game_switches[768]\n  pbMessage(_INTL(\"Warm lantern-pool ripples shimmer over the smooth stones.\"))\nelse\n  pbMessage(_INTL(\"(Directly beneath\
-        \ the brightest glow of the Lantern-Pool spring rests a luminous Glassfall Sliver!)\"))\n  pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall Sliver\") if defined?(pfm_item)\n\
+    - {script: "if $game_switches[768]\n  pbMessage(_INTL(\"Warm lantern-pool ripples shimmer over the smooth stones.\"))\nelse\n  pbMessage(_INTL(\"Directly beneath\
+        \ the brightest glow of the Lantern-Pool spring rests a luminous Glassfall Sliver!\"))\n  pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall Sliver\") if defined?(pfm_item)\n\
         \  pbReceiveItem(:STARPIECE)\n  $game_switches[768] = true\n  pbMessage(_INTL(\"You lift the Glassfall Sliver from the warm amber light — the moths around\
         \ the pool flutter in approval.\"))\nend"}
   - cond: {switch: 768}

@@ -49,9 +49,9 @@ events:
     commands:
     - {script: "if $game_switches[808]\n  pbMessage(_INTL(\"KEEPER'S LOGBOOK — Last entry: 'Lake warm. Lamp oil sweating. Will light tomorrow.'\\nThe brass lighthouse\
         \ lantern overhead stands cool and dark above the steaming cove.\"))\nelse\n  pbMessage(_INTL(\"A salt-stiffened logbook rests beside the unlit lighthouse\
-        \ door. Its last ink entry reads:\\n'Lake warm. Lamp oil sweating. Will light tomorrow.'\"))\n  pbMessage(_INTL(\"(Tucked inside the dry oil-box beside the\
-        \ threshold are Luminous Moss and a shimmering Big Pearl!)\"))\n  pbReceiveItem(:LUMINOUSMOSS)\n  pbReceiveItem(:BIGPEARL)\n  $game_switches[808] = true\n\
-        end"}
+        \ door. Its last ink entry reads:\\n'Lake warm. Lamp oil sweating. Will light tomorrow.'\"))\n  pbSEPlay(\"Mining ping\", 65, 130) rescue nil\n  pbMessage(_INTL(\"\
+        Tucked inside the dry oil-box beside the threshold are Luminous Moss and a shimmering Big Pearl!\"))\n  pbReceiveItem(:LUMINOUSMOSS)\n  pbReceiveItem(:BIGPEARL)\n\
+        \  $game_switches[808] = true\nend"}
 - type: event
   name: Friendly Cove Lapras
   at: [20, 46]
@@ -60,7 +60,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "pbSEPlay(\"Cries/LAPRAS\", 90, 100) rescue nil\nif $game_switches[809]\n  pbMessage(_INTL(\"Lapras hums a low, gentle chord in the warm cove shallows,\
+    - {script: "Pokemon.play_cry(:LAPRAS, 0, 90, 100) rescue nil\nif $game_switches[809]\n  pbMessage(_INTL(\"Lapras hums a low, gentle chord in the warm cove shallows,\
         \ bobbing happily beside your moored skiff.\"))\nelse\n  pbMessage(_INTL(\"The gentle Lapras that followed your boat across Lake Sallow sings softly by the\
         \ jetty! It nudges a gleaming Mystic Water onto the planks.\"))\n  pbReceiveItem(:MYSTICWATER)\n  if pbConfirmMessage(_INTL(\"Challenge this friendly Cove\
         \ Lapras (Lv 36) to a playful battle?\"))\n    setBattleRule(\"field\", :BEACH) rescue nil\n    WildBattle.start(:LAPRAS, 36)\n  else\n    pbMessage(_INTL(\"\

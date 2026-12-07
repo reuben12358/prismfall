@@ -53,7 +53,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 801\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
           \ = 52\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
       else:
-      - (Beyond the treeline, wind and distant iron hammers rise from the Slag Mesa toward Cogsworth — Map 801 pending.)
+      - Beyond the treeline, wind and distant iron hammers rise from the Slag Mesa toward Cogsworth.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: North Trail to Slag Mesa 2
@@ -67,7 +67,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 801\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
           \ = 52\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
       else:
-      - (Beyond the treeline, wind and distant iron hammers rise from the Slag Mesa toward Cogsworth — Map 801 pending.)
+      - Beyond the treeline, wind and distant iron hammers rise from the Slag Mesa toward Cogsworth.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: North Trail to Slag Mesa 3
@@ -81,7 +81,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 801\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
           \ = 52\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
       else:
-      - (Beyond the treeline, wind and distant iron hammers rise from the Slag Mesa toward Cogsworth — Map 801 pending.)
+      - Beyond the treeline, wind and distant iron hammers rise from the Slag Mesa toward Cogsworth.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: North Trail to Slag Mesa 4
@@ -95,7 +95,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 801\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
           \ = 52\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
       else:
-      - (Beyond the treeline, wind and distant iron hammers rise from the Slag Mesa toward Cogsworth — Map 801 pending.)
+      - Beyond the treeline, wind and distant iron hammers rise from the Slag Mesa toward Cogsworth.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: North Trail to Slag Mesa 5
@@ -109,7 +109,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 801\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
           \ = 52\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
       else:
-      - (Beyond the treeline, wind and distant iron hammers rise from the Slag Mesa toward Cogsworth — Map 801 pending.)
+      - Beyond the treeline, wind and distant iron hammers rise from the Slag Mesa toward Cogsworth.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Hush Sound Return Trigger 32
@@ -253,8 +253,8 @@ events:
   - graphic: {sprite: Object ball, dir: down}
     trigger: action
     commands:
-    - {script: "if $game_switches[766]\n  pbMessage(_INTL(\"The silent mirror pond reflects only dark pine crowns overhead.\"))\nelse\n  pbMessage(_INTL(\"(At the\
-        \ edge of the silent pier, one silver ripple in the still water never fades. Reaching beneath it without a splash, your fingers close around a Glassfall Sliver.)\"\
+    - {script: "if $game_switches[766]\n  pbMessage(_INTL(\"The silent mirror pond reflects only dark pine crowns overhead.\"))\nelse\n  pbMessage(_INTL(\"At the\
+        \ edge of the silent pier, one silver ripple in the still water never fades. Reaching beneath it without a splash, your fingers close around a Glassfall Sliver.\"\
         ))\n  pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall Sliver\") if defined?(pfm_item)\n  pbReceiveItem(:STARPIECE)\n  $game_switches[766] = true\n  pbMessage(_INTL(\"\
         The silent ripple smooths into glass as you lift the Glassfall Sliver.\"))\nend"}
   - cond: {switch: 766}
@@ -268,8 +268,10 @@ events:
   - graphic: {sprite: pf_reflection_shade, dir: left, opacity: 135}
     trigger: action
     move: fixed
-    commands: ['(A translucent figure kneels beside the mossy stone altar, lips moving gently without a single sound. It points toward the hidden dusk-stone glinting
-        beside the northern monolith.)']
+    commands:
+    - {script: 'pbSEPlay("Anim/HealBell", 45, 130) rescue nil'}
+    - A translucent figure kneels beside the mossy stone altar, lips moving gently without a single sound. It points toward the hidden dusk-stone glinting beside
+      the northern monolith.
 - type: item
   name: Item 808 SpellTag
   at: [14, 24]

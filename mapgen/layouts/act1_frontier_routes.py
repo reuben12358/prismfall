@@ -957,7 +957,9 @@ def build_580():
         E.append({'type': 'event', 'name': f'Teo on the Channel {ty - 42}', 'at': [55, ty], 'pages': [
             {'trigger': 'touch', 'through': True, 'commands': [
                 {'if': '!pfm?(:ch5_teo_reedholms) && (!defined?(pf_choice) || pf_choice(:ch4_teo) != :report)', 'then': [
-                    '(A reed-cutter\'s punt slides out of the reeds. The punter has a cutter\'s hat pulled low, and a Carvanha noses along beside the hull.)',
+                    {'se': 'Anim/Water1'},
+                    {'script': 'Pokemon.play_cry(:CARVANHA, 0, 75, 100) rescue nil'},
+                    'A reed-cutter\'s punt slides out of the reeds. The punter has a cutter\'s hat pulled low, and a Carvanha noses along beside the hull.',
                     '\\pf[TEO,smug]Teo: Don\'t wave. You\'ll make me look like I\'ve got friends.',
                     {'if': 'defined?(pf_choice) && pf_choice(:ch4_teo) == :confront', 'then': [
                         '\\pf[TEO,smug]Teo: Mari says you sat in the kitchen with her. Nobody sits in the kitchen with her when she\'s like that. Not even me. ...Thanks.'
@@ -965,7 +967,9 @@ def build_580():
                         '\\pf[TEO,smug]Teo: You told the Lattice man you didn\'t see my face. You were a foot from my face. I owe you. The Hollow pay their debts. Eventually. In eels.'
                     ]},
                     '\\pf[TEO,sad]Teo: Tell her I\'m eating. Don\'t tell her where.',
-                    '(The punt slides quietly back into the reeds.)',
+                    {'se': 'Anim/Water1'},
+                    {'wait': 12},
+                    'The punt slides quietly back into the reeds.',
                     {'script': 'pfm_set(:ch5_teo_reedholms)'},
                 ], 'else': []},
             ]},
@@ -1482,7 +1486,8 @@ def build_590():
         E.append({'type': 'event', 'name': f'Brassfall Arrival {ay - 14}', 'at': [16, ay], 'pages': [
             {'trigger': 'touch', 'through': True, 'commands': [
                 {'if': '!pfm?(:brassfall_arrival)', 'then': [
-                    '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone\'s breath smoking in the cold.)',
+                    {'se': 'Anim/Wind1'},
+                    'A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone\'s breath smoking in the cold.',
                     'Lockmaster Garrow: The Locks lift the Ebb\'s boats onto the Crownland. Or they would, if the boats were moving.',
                     'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip\'s only good at Meridian\'s store.',
                     'Lockmaster Garrow: It\'s perfectly good money!',
@@ -2155,16 +2160,18 @@ def build_595():
         E.append({'type': 'event', 'name': f'First View of the Crownwall {cx - 65}', 'at': [cx, 21], 'pages': [
             {'trigger': 'touch', 'through': True, 'commands': [
                 {'if': '!pfm?(:ch5_crownwall_view)', 'then': [
-                    '(The ride climbs out of the hazel coppice onto a bare shoulder of down. A stone shrine stands at the edge with eighteen coloured pebbles and one clear one.)',
+                    {'se': 'Anim/Wind1'},
+                    'The ride climbs out of the hazel coppice onto a bare shoulder of down. A stone shrine stands at the edge with eighteen coloured pebbles and one clear one.',
                     {'raw': [203, [8, 9, 2]]}, {'wait': 42},  # slow dramatic scroll north onto the towering double-tiered white Crownwall!
-                    '(On the north horizon a ring of white peaks stands up out of the green Crownland, sheer as a wall, enormous, snow on its rim. Inside the ring, very small and very far away, the glint of towers.)',
+                    'On the north horizon a ring of white peaks stands up out of the green Crownland, sheer as a wall, enormous, snow on its rim. Inside the ring, very small and very far away, the glint of towers.',
                     'Pilgrim: The Crownwall. Crownhaven\'s inside it.',
                     'Pilgrim: Every road in Velmora goes round it and none of them go in. Not without eighteen badges, or a Sovereign\'s seal.',
-                    '(Something under your ribs aches. Not a pain. Like a bell somebody struck a long way off, and you\'re only hearing it now.)',
+                    {'se': 'Anim/HealBell'},
+                    'Something under your ribs aches. Not a pain. Like a bell somebody struck a long way off, and you\'re only hearing it now.',
                     {'wait': 40},
                     {'choices': ['(Read Mum\'s letter.)', '(Look at the wall.)'], 'cancel': 2, 'branches': [
-                        ['"...Don\'t let anyone scan you. Don\'t go to Crownhaven. I\'m sorry I never told you why..."\n(You read the line twice. You fold the letter away.)'],
-                        ['(You look at it for a long time. It doesn\'t look back. You\'re nearly sure.)'],
+                        ['"...Don\'t let anyone scan you. Don\'t go to Crownhaven. I\'m sorry I never told you why..."\nYou read the line twice. You fold the letter away.'],
+                        ['You look at it for a long time. It doesn\'t look back. You\'re nearly sure.'],
                     ]},
                     'Pilgrim: Ten years ago there was a light in there you could see from here. Festival night. Then it went out and the stories started. You look like you\'ve heard them.',
                     {'raw': [203, [2, 9, 3]]}, {'wait': 20},

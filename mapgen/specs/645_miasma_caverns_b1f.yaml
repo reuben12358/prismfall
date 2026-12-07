@@ -49,11 +49,12 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "Pokemon.play_cry(:TOXTRICITY, 0, 95, 95) rescue nil\npbMessage(_INTL(\"(Electric-violet spores ripple across the luminescent pool as a wild TOXTRICITY\
-        \ strums its chest with a low bass hum!)\"))\nif pbConfirmMessage(_INTL(\"Challenge the glowing Spore-Crystal TOXTRICITY?\"))\n  setBattleRule(\"field\",\
-        \ :CORROSIVE_MIRE) rescue nil\n  setBattleRule(\"cannotRun\")\n  setBattleRule(\"outcomeVar\", 97)\n  WildBattle.start(:TOXTRICITY, 42)\n  if [1, 4].include?($game_variables[97])\n    $game_switches[805] = true\n    pbMessage(_INTL(\"(The luminescent crystal pillars\
-        \ settle to a serene emerald glow across the grotto!)\"))\n  end\nelse\n  pbMessage(_INTL(\"Toxtricity strikes one mellow chord and leans calmly against the\
-        \ purple crystal pillar.\"))\nend"}
+    - {script: "Pokemon.play_cry(:TOXTRICITY, 0, 95, 95) rescue nil\npfm_flash(190, 120, 255, 10, 140)\npbMessage(_INTL(\"Electric-violet spores ripple across the\
+        \ luminescent pool as a wild TOXTRICITY strums its chest with a low bass hum!\"))\nif pbConfirmMessage(_INTL(\"Challenge the glowing Spore-Crystal TOXTRICITY?\"\
+        ))\n  setBattleRule(\"field\", :CORROSIVE_MIRE) rescue nil\n  setBattleRule(\"cannotRun\")\n  setBattleRule(\"outcomeVar\", 97)\n  WildBattle.start(:TOXTRICITY,\
+        \ 42)\n  if [1, 4].include?($game_variables[97])\n    $game_switches[805] = true\n    pfm_flash(120, 235, 170, 12, 140)\n    pbMessage(_INTL(\"The luminescent\
+        \ crystal pillars settle to a serene emerald glow across the grotto!\"))\n  end\nelse\n  pbMessage(_INTL(\"Toxtricity strikes one mellow chord and leans calmly\
+        \ against the purple crystal pillar.\"))\nend"}
   - cond: {switch: 805}
     trigger: action
     through: true
@@ -65,8 +66,9 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[806]\n  pbMessage(_INTL(\"THE SPORE-CRYSTAL ALTAR — Deep heart of the Miasma Caverns. Its luminescent crystals hum gently beneath\
-        \ Nadir.\"))\nelse\n  pbMessage(_INTL(\"(Cradled inside the glowing purple crystal altar rest a pristine TM06 Toxic and a pulsing Toxic Orb!)\"))\n  pbReceiveItem(:TM06)\n\
-        \  pbReceiveItem(:TOXICORB)\n  $game_switches[806] = true\nend"}
+        \ Nadir.\"))\nelse\n  pbSEPlay(\"Mining reveal\", 80, 115) rescue nil\n  pfm_flash(190, 130, 255, 12, 150)\n  pbMessage(_INTL(\"Cradled inside the glowing\
+        \ purple crystal altar rest a pristine TM06 Toxic and a pulsing Toxic Orb!\"))\n  pbReceiveItem(:TM06)\n  pbReceiveItem(:TOXICORB)\n  $game_switches[806]\
+        \ = true\nend"}
 - type: trainer
   name: Burglar Soot
   at: [10, 29]

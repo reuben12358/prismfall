@@ -235,9 +235,9 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[792]\n  pbMessage(_INTL(\"The dew-pond's surface shimmers cool and clear, untouched even by the desert wind blowing off Ossaria.\"\
-        ))\nelse\n  pbMessage(_INTL(\"(At the northern rim of the dew-pond, delicate hoofprints circle a hollow stone brimming with impossibly clear highland dew.)\"\
-        ))\n  pbMessage(_INTL(\"(Something drinks here at night — and left a gleaming Water Stone and Big Pearl at the stone's lip!)\"))\n  pbReceiveItem(:WATERSTONE)\n\
-        \  pbReceiveItem(:BIGPEARL)\n  $game_switches[792] = true\nend"}
+        ))\nelse\n  pbSEPlay(\"Mining ping\", 65, 140) rescue nil\n  pfm_flash(170, 230, 255, 10, 120)\n  pbMessage(_INTL(\"At the northern rim of the dew-pond, delicate\
+        \ hoofprints circle a hollow stone brimming with impossibly clear highland dew.\"))\n  pbMessage(_INTL(\"Something drinks here at night — and left a gleaming\
+        \ Water Stone and Big Pearl at the stone's lip!\"))\n  pbReceiveItem(:WATERSTONE)\n  pbReceiveItem(:BIGPEARL)\n  $game_switches[792] = true\nend"}
 - type: trainer
   name: Tamer Colm
   at: [43, 44]

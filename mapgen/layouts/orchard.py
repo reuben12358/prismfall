@@ -535,16 +535,17 @@ def build():
     E.append(fog_event('prismfall_glass', 58, 1, 200, 2, 1))
     intro = [
         {'script': 'pfm_juno_part'},   # she stops at the gate: the map's own Juno event takes over
-        "(Rows of apple trees turned to clear glass. Glass apples chime in the wind. The air at the gate shimmers like heat.)",
+        {'se': 'Anim/Wind1'},
+        "Rows of apple trees turned to clear glass. Glass apples chime in the wind. The air at the gate shimmers like heat.",
         say('JUNO', 'sad', "There. That was the Pruetts'. It went last winter, in one night."),
         say('JUNO', 'neutral', "It's pretty, isn't it? I hate that it's pretty."),
-        {'se': 'Voltorb Flip tile'}, "(A squeak from inside. A Skwovet is clinging to a glass branch.)",
+        {'se': 'Voltorb Flip tile'}, {'script': 'Pokemon.play_cry(:SKWOVET) rescue nil'},
+        "A squeak from inside. A Skwovet is clinging to a glass branch.",
         say('JUNO', 'panic', "Biscuit! Biscuit, come OUT!"),
         {'move': {'who': 'Juno', 'route': ['right', 'wait 4']}},
         "\\pf[JUNO,panic,shock]Juno: Ow— no. No. My skin's burning. I can't.",
         {'move': {'who': 'Juno', 'route': ['left']}},
         say('JUNO', 'sad', "That's the Veil. Nobody can cross one. You just... can't. Your body won't."),
-        "(You step forward.)",
         {'move': {'who': -1, 'route': ['right', 'right', 'right']}}, {'wait': 40},
         "\\pf[JUNO,shocked,shock]Juno: ...How are you DOING that?",
         {'choices': ["I don't know.", "It doesn't hurt.", "..."], 'cancel': 3, 'branches': [[], [], []]},
@@ -554,7 +555,7 @@ def build():
         {'cond': {'switch': 'CH1_K1_DONE'}, 'trigger': 'autorun', 'commands': intro}, {'cond': {'self': 'A'}}]})
     lecture = [
         show_larch(), {'wait': 20},
-        "(Professor Larch is standing next to Juno with a notebook. She has clearly run the whole way.)",
+        "Professor Larch is standing next to Juno with a notebook. She has clearly run the whole way.",
         say('LARCH', 'neutral', "So. You walked through a Bleed Veil."),
         say('LARCH', 'neutral', "Into a Bleed zone. On your first day. To fetch a Skwovet."),
         {'choices': ["It was stuck."], 'cancel': 1, 'branches': [[]]},
@@ -564,10 +565,12 @@ def build():
         "\\pf[JUNO,panic,sweat]Juno: Shutting up!",
         say('LARCH', 'crying', "Your mother wrote me one instruction. One! \"Keep them out of trouble, Imelda.\" It has been NINE HOURS."),
         say('LARCH', 'crying', "I'm not crying. It's the tea. The tea is very strong."),
-        {'wait': 30}, "(Larch looks at the sleeping swarm in the glass trees, then at you.)",
+        {'wait': 20}, {'move': {'who': 'Professor Larch', 'route': ['turn_up', 'wait 12', 'turn_right']}},
+        "Larch looks at the sleeping swarm in the glass trees, then at you.",
         say('LARCH', 'neutral', "...They calmed down. When you went near them."),
         say('LARCH', 'neutral', "Well. That's that, then."),
-        "(Larch writes something in the notebook.)",
+        {'se': 'GUI sel decision'},
+        "Larch writes something in the notebook.",
         say('LARCH', 'neutral', "Listen to me, both of you. Never take a tinted person past a Veil. Never. It isn't pain that stops them. It's the body knowing."),
         say('LARCH', 'neutral', "And you. This is Lecture One. I'm numbering them. I have a feeling."),
         {'if': 'GameData::Item.exists?(:FIELDNOTES)', 'then': [{'script': 'pbReceiveItem(:FIELDNOTES)'}],
@@ -579,7 +582,7 @@ def build():
         E.append({'type': 'event', 'name': 'Bleed Veil %d' % (i + 1), 'at': [VX, y], 'pages': [
             {'cond': {'switch': 'CH1_K1_DONE'}, 'trigger': 'touch', 'through': True, 'commands': [
                 {'if': key('BISCUIT') + ' && ' + key('SWARM') + ' && !$game_switches[105]', 'then': lecture,
-                 'else': [{'if': key('VEIL') + ' && !' + key('VEILMSG'), 'then': ["(The shimmer slides over you like warm water. Nothing else happens.)", setk('VEILMSG')], 'else': []}]}]},
+                 'else': [{'if': key('VEIL') + ' && !' + key('VEILMSG'), 'then': [{'script': 'pfm_flash(180, 225, 255, 10, 120)'}, "The shimmer slides over you like warm water. Nothing else happens.", setk('VEILMSG')], 'else': []}]}]},
             {'cond': {'switch': 'CH1_ORCHARD_DONE'}, 'through': True}]})
     E.append({'type': 'event', 'name': 'Juno', 'at': P['juno'], 'pages': [
         {'cond': {'switch': 'CH1_K1_DONE'}, 'graphic': {'sprite': 'trainer_RIVAL2', 'dir': 'right'}, 'commands': [
@@ -608,7 +611,7 @@ def build():
         {'graphic': {'sprite': 'Object ball', 'dir': 'down'}, 'commands': [
             {'if': 'GameData::Item.exists?(:GLASSAPPLE)', 'then': [{'script': 'pbReceiveItem(:GLASSAPPLE)'}],
              'else': ["You found a GLASS APPLE.\\nIt rings when you flick it. Don't bite it.", {'script': '$player.money += 500'},
-                      "(You sell it to yourself for ₽500. [item data missing: GLASSAPPLE])"]},
+                      "You tuck the gleaming curiosity safely away — a glassblower in town will pay ₽500 for it."]},
             {'selfswitch': ['A', True]}]}, {'cond': {'self': 'A'}}]})
     E.append({'type': 'event', 'name': 'Glassed Wurmple', 'at': P['wurmple'], 'pages': [
         {'cond': {'switch': 'CH1_K1_DONE'}, 'graphic': {'sprite': 'Followers/WURMPLE', 'dir': 'down'}, 'move': 'fixed', 'commands': [

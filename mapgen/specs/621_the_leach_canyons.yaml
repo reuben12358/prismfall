@@ -136,9 +136,9 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[793]\n  pbMessage(_INTL(\"The hidden side-canyon spring bubbles cold and completely clear — untouched by Lumen's foundry pipes.\"\
-        ))\nelse\n  pbMessage(_INTL(\"(Tucked behind the dry red-sandstone spur lies a crystal-clear desert spring that neither Ossaria nor Nadir has charted!)\"\
-        ))\n  pbMessage(_INTL(\"(Glinting among the washed ochre pebbles rest a Damp Rock and a pouch of Soft Sand!)\"))\n  pbReceiveItem(:DAMPROCK)\n  pbReceiveItem(:SOFTSAND)\n\
-        \  $game_switches[793] = true\nend"}
+        ))\nelse\n  pbSEPlay(\"Mining ping\", 65, 135) rescue nil\n  pfm_flash(160, 225, 255, 10, 120)\n  pbMessage(_INTL(\"Tucked behind the dry red-sandstone spur\
+        \ lies a crystal-clear desert spring that neither Ossaria nor Nadir has charted!\"))\n  pbMessage(_INTL(\"Glinting among the washed ochre pebbles rest a Damp\
+        \ Rock and a pouch of Soft Sand!\"))\n  pbReceiveItem(:DAMPROCK)\n  pbReceiveItem(:SOFTSAND)\n  $game_switches[793] = true\nend"}
 - type: trainer
   name: Burglar Crake
   at: [23, 50]

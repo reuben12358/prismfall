@@ -139,6 +139,7 @@ def _guarded_unbuilt_transfer_stepback(map_id, tx, ty, direction, blocked_text):
         'if': 'pbRgssExists?("Data/Map%03d.rxdata")' % map_id,
         'then': [{'script': ruby}],
         'else': [
+            {'script': 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'},
             blocked_text,
             {'script': 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'},
         ],
@@ -330,7 +331,7 @@ def build_606():
                 'through': True,
                 'commands': _guarded_unbuilt_transfer_stepback(
                     613, 55, 32, 'down',
-                    "(Beyond the sunken sandstone archway, blinding salt-glare and windblown sand sweep across Sunbleach Flats. Rest beneath the temple roof until the squall subsides.)"
+                    "Beyond the sunken sandstone archway, blinding salt-glare and windblown sand sweep across Sunbleach Flats. Rest beneath the temple roof until the squall subsides."
                 ),
             }],
         })
@@ -622,7 +623,7 @@ def build_610():
                 'through': True,
                 'commands': _guarded_unbuilt_transfer_stepback(
                     600, 128, 36, 'left',
-                    "(West along the buried rail embankment lies the Brass Dunes. Sand-drifts have buried the viaduct's approach ramp — wait for the rail gangers to clear the line.)"
+                    "West along the buried rail embankment lies the Brass Dunes. Sand-drifts have buried the viaduct's approach ramp — wait for the rail gangers to clear the line."
                 ),
             }],
         }))
@@ -636,7 +637,7 @@ def build_610():
                 'through': True,
                 'commands': _guarded_unbuilt_transfer_stepback(
                     601, 36, 118, 'up',
-                    "(North between the giant fossil ribs runs the Rib Road toward Duneholt. A wall of red canyon sandstorm is rolling south down the pass.)"
+                    "North between the giant fossil ribs runs the Rib Road toward Duneholt. A wall of red canyon sandstorm is rolling south down the pass."
                 ),
             }],
         }))
@@ -650,7 +651,7 @@ def build_610():
                 'through': True,
                 'commands': _guarded_unbuilt_transfer_stepback(
                     613, 2, 32, 'right',
-                    "(East lies the blinding white salt-pan of Sunbleach Flats. Caravan guides advise waiting until the midday glare cools before crossing.)"
+                    "East lies the blinding white salt-pan of Sunbleach Flats. Caravan guides advise waiting until the midday glare cools before crossing."
                 ),
             }],
         }))
@@ -1066,7 +1067,7 @@ def build_624():
                 'through': True,
                 'commands': _guarded_unbuilt_transfer_stepback(
                     620, 65, 35, 'down',
-                    "(Through the colossal fossil skull-mouth lies the Marrow Road. Sand pours steadily down the brow of the skull — wait for Sahar's diggers to shore the lintel.)"
+                    "Through the colossal fossil skull-mouth lies the Marrow Road. Sand pours steadily down the brow of the skull — wait for Sahar's diggers to shore the lintel."
                 ),
             }],
         })

@@ -65,12 +65,61 @@ HEAD_SPECS_B64 = "eNrtXY1y20hyfpUxK7WyKxDDP0k0UxsXRVEW1xSpkLQVx1KphsCQwAnA4PBjLn
 _HEAD_CACHE = None
 
 
+def _upgrade_wave11_events(mid, events):
+    """Apply Narration Wave 5 SE/flash/cry upgrades to 524 & 525 (exact event names/coords/switches preserved)."""
+    subs = {
+        "(A shimmer hangs between two trees. Beyond it, the trunks are clear crystal.)": [
+            {'script': 'pfm_flash(180, 225, 255, 10, 110)'},
+            "A shimmer hangs between two trees. Beyond it, the trunks are clear crystal.",
+        ],
+        "(She steps into the pond's reflection and is gone. One pink ribbon floats on the water.)": [
+            {'se': 'Anim/Water1'},
+            {'script': 'pfm_flash(210, 235, 255, 12, 150)'},
+            "She steps into the pond's reflection and is gone. One pink ribbon floats on the water.",
+        ],
+        "(A pink-haired girl is crouched in front of a Caterpie, bowing to it.)": [
+            {'script': 'Pokemon.play_cry(:CATERPIE) rescue nil'},
+            "A pink-haired girl is crouched in front of a Caterpie, bowing to it.",
+        ],
+    }
+    def walk_cmds(cmds):
+        out = []
+        for c in cmds or []:
+            if isinstance(c, str) and c in subs:
+                out.extend(copy.deepcopy(subs[c]))
+            elif isinstance(c, dict):
+                c = dict(c)
+                for k in ('then', 'else'):
+                    if k in c:
+                        c[k] = walk_cmds(c[k])
+                if 'branches' in c:
+                    c['branches'] = [walk_cmds(b) for b in c['branches']]
+                out.append(c)
+            else:
+                out.append(c)
+        return out
+    if mid in (524, 525):
+        for ev in events or []:
+            if mid == 525 and ev.get('name') == 'Glassed Masquerain' and len(ev.get('pages') or []) >= 2:
+                ev['pages'][1].pop('through', None)
+            if 'pages' in ev:
+                for p in ev['pages']:
+                    if 'commands' in p:
+                        p['commands'] = walk_cmds(p['commands'])
+            elif 'commands' in ev:
+                ev['commands'] = walk_cmds(ev['commands'])
+    return events
+
+
 def head_spec(mid):
     global _HEAD_CACHE
     if _HEAD_CACHE is None:
         raw = zlib.decompress(base64.b64decode(HEAD_SPECS_B64)).decode('utf-8')
         _HEAD_CACHE = json.loads(raw)
-    return copy.deepcopy(_HEAD_CACHE[str(mid)])
+    d = copy.deepcopy(_HEAD_CACHE[str(mid)])
+    if 'events' in d:
+        _upgrade_wave11_events(mid, d['events'])
+    return d
 
 
 # =============================================================================

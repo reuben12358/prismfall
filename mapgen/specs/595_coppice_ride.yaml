@@ -77,25 +77,27 @@ events:
     commands:
     - if: '!pfm?(:ch5_crownwall_view)'
       then:
-      - (The ride climbs out of the hazel coppice onto a bare shoulder of down. A stone shrine stands at the edge with eighteen coloured pebbles and one
-        clear one.)
+      - {se: Anim/Wind1}
+      - The ride climbs out of the hazel coppice onto a bare shoulder of down. A stone shrine stands at the edge with eighteen coloured pebbles and one
+        clear one.
       - raw:
         - 203
         - [8, 9, 2]
       - {wait: 42}
-      - (On the north horizon a ring of white peaks stands up out of the green Crownland, sheer as a wall, enormous, snow on its rim. Inside the ring, very
-        small and very far away, the glint of towers.)
+      - On the north horizon a ring of white peaks stands up out of the green Crownland, sheer as a wall, enormous, snow on its rim. Inside the ring, very
+        small and very far away, the glint of towers.
       - 'Pilgrim: The Crownwall. Crownhaven''s inside it.'
       - 'Pilgrim: Every road in Velmora goes round it and none of them go in. Not without eighteen badges, or a Sovereign''s seal.'
-      - (Something under your ribs aches. Not a pain. Like a bell somebody struck a long way off, and you're only hearing it now.)
+      - {se: Anim/HealBell}
+      - Something under your ribs aches. Not a pain. Like a bell somebody struck a long way off, and you're only hearing it now.
       - {wait: 40}
       - choices: [(Read Mum's letter.), (Look at the wall.)]
         cancel: 2
         branches:
         - ['"...Don''t let anyone scan you. Don''t go to Crownhaven. I''m sorry I never told you why..."
 
-            (You read the line twice. You fold the letter away.)']
-        - [(You look at it for a long time. It doesn't look back. You're nearly sure.)]
+            You read the line twice. You fold the letter away.']
+        - [You look at it for a long time. It doesn't look back. You're nearly sure.]
       - 'Pilgrim: Ten years ago there was a light in there you could see from here. Festival night. Then it went out and the stories started. You look like
         you''ve heard them.'
       - raw:
@@ -113,25 +115,27 @@ events:
     commands:
     - if: '!pfm?(:ch5_crownwall_view)'
       then:
-      - (The ride climbs out of the hazel coppice onto a bare shoulder of down. A stone shrine stands at the edge with eighteen coloured pebbles and one
-        clear one.)
+      - {se: Anim/Wind1}
+      - The ride climbs out of the hazel coppice onto a bare shoulder of down. A stone shrine stands at the edge with eighteen coloured pebbles and one
+        clear one.
       - raw:
         - 203
         - [8, 9, 2]
       - {wait: 42}
-      - (On the north horizon a ring of white peaks stands up out of the green Crownland, sheer as a wall, enormous, snow on its rim. Inside the ring, very
-        small and very far away, the glint of towers.)
+      - On the north horizon a ring of white peaks stands up out of the green Crownland, sheer as a wall, enormous, snow on its rim. Inside the ring, very
+        small and very far away, the glint of towers.
       - 'Pilgrim: The Crownwall. Crownhaven''s inside it.'
       - 'Pilgrim: Every road in Velmora goes round it and none of them go in. Not without eighteen badges, or a Sovereign''s seal.'
-      - (Something under your ribs aches. Not a pain. Like a bell somebody struck a long way off, and you're only hearing it now.)
+      - {se: Anim/HealBell}
+      - Something under your ribs aches. Not a pain. Like a bell somebody struck a long way off, and you're only hearing it now.
       - {wait: 40}
       - choices: [(Read Mum's letter.), (Look at the wall.)]
         cancel: 2
         branches:
         - ['"...Don''t let anyone scan you. Don''t go to Crownhaven. I''m sorry I never told you why..."
 
-            (You read the line twice. You fold the letter away.)']
-        - [(You look at it for a long time. It doesn't look back. You're nearly sure.)]
+            You read the line twice. You fold the letter away.']
+        - [You look at it for a long time. It doesn't look back. You're nearly sure.]
       - 'Pilgrim: Ten years ago there was a light in there you could see from here. Festival night. Then it went out and the stories started. You look like
         you''ve heard them.'
       - raw:
@@ -149,25 +153,27 @@ events:
     commands:
     - if: '!pfm?(:ch5_crownwall_view)'
       then:
-      - (The ride climbs out of the hazel coppice onto a bare shoulder of down. A stone shrine stands at the edge with eighteen coloured pebbles and one
-        clear one.)
+      - {se: Anim/Wind1}
+      - The ride climbs out of the hazel coppice onto a bare shoulder of down. A stone shrine stands at the edge with eighteen coloured pebbles and one
+        clear one.
       - raw:
         - 203
         - [8, 9, 2]
       - {wait: 42}
-      - (On the north horizon a ring of white peaks stands up out of the green Crownland, sheer as a wall, enormous, snow on its rim. Inside the ring, very
-        small and very far away, the glint of towers.)
+      - On the north horizon a ring of white peaks stands up out of the green Crownland, sheer as a wall, enormous, snow on its rim. Inside the ring, very
+        small and very far away, the glint of towers.
       - 'Pilgrim: The Crownwall. Crownhaven''s inside it.'
       - 'Pilgrim: Every road in Velmora goes round it and none of them go in. Not without eighteen badges, or a Sovereign''s seal.'
-      - (Something under your ribs aches. Not a pain. Like a bell somebody struck a long way off, and you're only hearing it now.)
+      - {se: Anim/HealBell}
+      - Something under your ribs aches. Not a pain. Like a bell somebody struck a long way off, and you're only hearing it now.
       - {wait: 40}
       - choices: [(Read Mum's letter.), (Look at the wall.)]
         cancel: 2
         branches:
         - ['"...Don''t let anyone scan you. Don''t go to Crownhaven. I''m sorry I never told you why..."
 
-            (You read the line twice. You fold the letter away.)']
-        - [(You look at it for a long time. It doesn't look back. You're nearly sure.)]
+            You read the line twice. You fold the letter away.']
+        - [You look at it for a long time. It doesn't look back. You're nearly sure.]
       - 'Pilgrim: Ten years ago there was a light in there you could see from here. Festival night. Then it went out and the stories started. You look like
         you''ve heard them.'
       - raw:

@@ -57,7 +57,9 @@ events:
     commands:
     - {script: pbNoticePlayer(get_self)}
     - 'Ember-Rider Vharn: You want the Dominar''s tent? Through us. That is how it works here.'
-    - '(Boots on the sand behind you, and a Gyarados''s shadow over the earthwork: Marisol.)'
+    - {script: 'Pokemon.play_cry(:GYARADOS, 0, 90, 95) rescue nil'}
+    - {se: Anim/Water1}
+    - 'Boots on the sand behind you, and a Gyarados''s shadow over the earthwork: Marisol.'
     - 'Marisol: Kid. You came. Course you came. Stand on my left; the sea''s on my right.'
     - {script: 'pbRegisterPartner(:LEADER_MARISOL, "Marisol", 19)'}
     - {script: setBattleRule("double")}
@@ -158,7 +160,9 @@ events:
   - graphic: {sprite: Followers/DRAGONITE, dir: down}
     trigger: action
     move: random
-    commands: ['(It is chained to the picket. It looks at the chain, then at you, then sighs.)']
+    commands:
+    - {script: 'Pokemon.play_cry(:DRAGONITE, 0, 75, 95) rescue nil'}
+    - It is chained to the picket. It looks at the chain, then at you, then sighs.
 - type: event
   name: Charizard
   at: [50, 14]
@@ -166,7 +170,9 @@ events:
   - graphic: {sprite: Followers/CHARIZARD, dir: down}
     trigger: action
     move: fixed
-    commands: ['(A war-mount, scarred. It warms the sand where it lies.)']
+    commands:
+    - {script: 'Pokemon.play_cry(:CHARIZARD, 0, 75, 95) rescue nil'}
+    - A war-mount, scarred. It warms the sand where it lies.
 - type: event
   name: Barricade (war road)
   at: [53, 22]

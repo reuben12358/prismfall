@@ -56,6 +56,7 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 602\n  $game_temp.player_new_x = 108\n  $game_temp.player_new_y = 55\n  $game_temp.player_new_direction\
           \ = 4\n  $scene.transfer_player\nend"}
       else:
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
       - &id001 {script: 'pbSEPlay("Player bump", 80, 80)'}
       - 'Rail Ganger: Western trestle''s shut while they look at the signal switch. Candle Down''ll keep.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
@@ -72,6 +73,7 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 602\n  $game_temp.player_new_x = 108\n  $game_temp.player_new_y = 55\n  $game_temp.player_new_direction\
           \ = 4\n  $scene.transfer_player\nend"}
       else:
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
       - *id001
       - 'Rail Ganger: Western trestle''s shut while they look at the signal switch. Candle Down''ll keep.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
@@ -88,6 +90,7 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 602\n  $game_temp.player_new_x = 108\n  $game_temp.player_new_y = 55\n  $game_temp.player_new_direction\
           \ = 4\n  $scene.transfer_player\nend"}
       else:
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
       - *id001
       - 'Rail Ganger: Western trestle''s shut while they look at the signal switch. Candle Down''ll keep.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
@@ -104,6 +107,7 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 602\n  $game_temp.player_new_x = 108\n  $game_temp.player_new_y = 55\n  $game_temp.player_new_direction\
           \ = 4\n  $scene.transfer_player\nend"}
       else:
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
       - *id001
       - 'Rail Ganger: Western trestle''s shut while they look at the signal switch. Candle Down''ll keep.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}

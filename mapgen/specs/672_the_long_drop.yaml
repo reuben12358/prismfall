@@ -136,8 +136,8 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[812]\n  pbMessage(_INTL(\"PIT-FIGHTER'S HANDPRINT ADIT — A deep five-fingered print pressed straight into cold iron by an Ironreach\
-        \ Open champion.\"))\nelse\n  pbMessage(_INTL(\"(Inside the side adit sealed with a pit-fighter's iron handprint rest a seasoned Black Belt and a gleaming\
-        \ Metal Coat!)\"))\n  pbReceiveItem(:BLACKBELT)\n  pbReceiveItem(:METALCOAT)\n  $game_switches[812] = true\nend"}
+        \ Open champion.\"))\nelse\n  pbSEPlay(\"Mining ping\", 75, 115) rescue nil\n  pbMessage(_INTL(\"Inside the side adit sealed with a pit-fighter's iron handprint\
+        \ rest a seasoned Black Belt and a gleaming Metal Coat!\"))\n  pbReceiveItem(:BLACKBELT)\n  pbReceiveItem(:METALCOAT)\n  $game_switches[812] = true\nend"}
 - type: event
   name: Shaft-Road Stoker
   at: [26, 77]

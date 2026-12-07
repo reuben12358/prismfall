@@ -56,7 +56,7 @@ events:
   - graphic: {sprite: NPC 25, dir: down}
     trigger: action
     move: fixed
-    commands: ['Drover: Race you to the fence!', (He wins. He always wins. He has a Ponyta.)]
+    commands: ['Drover: Race you to the fence!', He wins. He always wins. He has a Ponyta.]
 - type: event
   name: Ponyta
   at: [36, 22]
@@ -64,7 +64,9 @@ events:
   - graphic: {sprite: Followers/PONYTA, dir: down}
     trigger: action
     move: random
-    commands: [(It tosses its mane. Show-off.)]
+    commands:
+    - {script: 'Pokemon.play_cry(:PONYTA, 0, 80, 105) rescue nil'}
+    - It tosses its mane. Show-off.
 - type: event
   name: Fisherman on the bridge
   at: [25, 47]
@@ -87,16 +89,20 @@ events:
     commands:
     - 'Mower: Nobody''s mown the Lea in sixty years. You can''t buy land off a dead family. They won''t come to the door.'
     - 'Mower: Sit by the fire a bit. Kettle''s on.'
+    - {se: Anim/HealBell}
+    - {script: 'pfm_flash(255, 245, 210, 10, 120)'}
     - {heal: true}
-    - (The party is rested.)
+    - Your party is rested.
   - cond: {switch: CH2_THISTLE_DONE}
     graphic: {sprite: NPC 03, dir: down}
     trigger: action
     commands:
     - 'Mower: Woman in grey came through at dawn with two others. Shears in her belt. Nodded to me. Mannerly. Went toward the wood.'
     - 'Mower: Kettle''s still on if you need a rest.'
+    - {se: Anim/HealBell}
+    - {script: 'pfm_flash(255, 245, 210, 10, 120)'}
     - {heal: true}
-    - (The party is rested.)
+    - Your party is rested.
 - type: trainer
   at: [52, 38]
   sight: 4
@@ -157,7 +163,9 @@ events:
   - graphic: {sprite: Followers/PANCHAM, dir: down}
     trigger: action
     move: random
-    commands: [(It glares at you over a bamboo shoot. Respect.)]
+    commands:
+    - {script: 'Pokemon.play_cry(:PANCHAM, 0, 80, 100) rescue nil'}
+    - It glares at you over a bamboo shoot. Respect.
 - type: event
   name: Road Stone II-b
   at: [122, 29]
@@ -175,8 +183,8 @@ events:
   at: [85, 3]
   pages:
   - trigger: action
-    commands: ['(The sunken wall''s ditch runs round the back of the hill to an overgrown garden. A cellar door, barred from inside. Something is digging
-        behind it.)']
+    commands: ['The sunken wall''s ditch runs round the back of the hill to an overgrown garden. A cellar door, barred from inside. Something is digging
+        behind it.']
 - type: event
   name: Greavard
   at: [80, 6]
@@ -184,7 +192,9 @@ events:
   - graphic: {sprite: Followers/GREAVARD, dir: down}
     trigger: action
     move: random
-    commands: [(It is digging very seriously. It does not want to be interrupted. It wags anyway.)]
+    commands:
+    - {script: 'Pokemon.play_cry(:GREAVARD, 0, 80, 105) rescue nil'}
+    - It is digging very seriously. It does not want to be interrupted. It wags anyway.
 - type: item
   at: [86, 3]
   item: RAREBONE

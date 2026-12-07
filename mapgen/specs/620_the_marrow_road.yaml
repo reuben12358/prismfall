@@ -102,7 +102,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 632\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 40\n  $game_temp.player_new_direction\
           \ = 6\n  $scene.transfer_player\nend"}
       else:
-      - (East past the fossil bluffs stand the Kneeling Stones and the Leach Road down toward Charwell. A dry dust-squall is sweeping across the eastern crossroads.)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - East past the fossil bluffs stand the Kneeling Stones and the Leach Road down toward Charwell. A dry dust-squall is sweeping across the eastern crossroads.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: event
@@ -117,7 +118,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 632\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 40\n  $game_temp.player_new_direction\
           \ = 6\n  $scene.transfer_player\nend"}
       else:
-      - (East past the fossil bluffs stand the Kneeling Stones and the Leach Road down toward Charwell. A dry dust-squall is sweeping across the eastern crossroads.)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - East past the fossil bluffs stand the Kneeling Stones and the Leach Road down toward Charwell. A dry dust-squall is sweeping across the eastern crossroads.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: event
@@ -132,7 +134,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 632\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 40\n  $game_temp.player_new_direction\
           \ = 6\n  $scene.transfer_player\nend"}
       else:
-      - (East past the fossil bluffs stand the Kneeling Stones and the Leach Road down toward Charwell. A dry dust-squall is sweeping across the eastern crossroads.)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - East past the fossil bluffs stand the Kneeling Stones and the Leach Road down toward Charwell. A dry dust-squall is sweeping across the eastern crossroads.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: event

@@ -111,9 +111,9 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[794]\n  pbMessage(_INTL(\"The ancient carved threshold beneath the north mesa stays sealed tight, its dusk-shadow cache already\
-        \ claimed.\"))\nelse\n  pbMessage(_INTL(\"(All nine bowed stones cast their long shadows directly onto this buried sandstone lintel beneath the north rim!)\"\
-        ))\n  pbMessage(_INTL(\"(Brushing away the red drift uncovers a carved offering niche holding Light Clay and a Rare Bone!)\"))\n  pbReceiveItem(:LIGHTCLAY)\n\
-        \  pbReceiveItem(:RAREBONE)\n  $game_switches[794] = true\nend"}
+        \ claimed.\"))\nelse\n  pbSEPlay(\"Mining reveal\", 75, 110) rescue nil\n  pfm_flash(235, 190, 140, 10, 130)\n  pbMessage(_INTL(\"All nine bowed stones cast\
+        \ their long shadows directly onto this buried sandstone lintel beneath the north rim!\"))\n  pbMessage(_INTL(\"Brushing away the red drift uncovers a carved\
+        \ offering niche holding Light Clay and a Rare Bone!\"))\n  pbReceiveItem(:LIGHTCLAY)\n  pbReceiveItem(:RAREBONE)\n  $game_switches[794] = true\nend"}
 - type: trainer
   name: Psychic Ezra
   at: [36, 24]

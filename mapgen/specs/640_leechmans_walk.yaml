@@ -209,9 +209,9 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[799]\n  pbMessage(_INTL(\"Blue marsh-gas flames lick along the exposed sunken planks, illuminating the peat shelf safely.\"))\n\
-        else\n  pbMessage(_INTL(\"(You strike a spark at the peat-brazier — a ribbon of blue marsh gas burns off cleanly across the dark water, revealing a hidden\
-        \ sunken plank stash!)\"))\n  pbMessage(_INTL(\"(Wedged beneath the dry cedar cleat rest a Poison Barb and a Toxic Orb!)\"))\n  pbReceiveItem(:POISONBARB)\n\
-        \  pbReceiveItem(:TOXICORB)\n  $game_switches[799] = true\nend"}
+        else\n  pbSEPlay(\"Anim/Fire2\", 80, 115) rescue nil\n  pfm_flash(120, 190, 255, 12, 160)\n  pbMessage(_INTL(\"You strike a spark at the peat-brazier — a\
+        \ ribbon of blue marsh gas burns off cleanly across the dark water, revealing a hidden sunken plank stash!\"))\n  pbMessage(_INTL(\"Wedged beneath the dry\
+        \ cedar cleat rest a Poison Barb and a Toxic Orb!\"))\n  pbReceiveItem(:POISONBARB)\n  pbReceiveItem(:TOXICORB)\n  $game_switches[799] = true\nend"}
 - type: trainer
   name: Fisherman Gil
   at: [22, 36]

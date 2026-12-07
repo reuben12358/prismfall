@@ -44,7 +44,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 620\n  $game_temp.player_new_x = 65\n  $game_temp.player_new_y = 35\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - (Through the colossal fossil skull-mouth lies the Marrow Road. Sand pours steadily down the brow of the skull — wait for Sahar's diggers to shore the lintel.)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - Through the colossal fossil skull-mouth lies the Marrow Road. Sand pours steadily down the brow of the skull — wait for Sahar's diggers to shore the lintel.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: 'South to Marrow Road '
@@ -58,7 +59,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 620\n  $game_temp.player_new_x = 65\n  $game_temp.player_new_y = 35\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - (Through the colossal fossil skull-mouth lies the Marrow Road. Sand pours steadily down the brow of the skull — wait for Sahar's diggers to shore the lintel.)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - Through the colossal fossil skull-mouth lies the Marrow Road. Sand pours steadily down the brow of the skull — wait for Sahar's diggers to shore the lintel.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: North to Script Vault (625)

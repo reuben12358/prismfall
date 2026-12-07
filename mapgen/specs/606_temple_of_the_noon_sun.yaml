@@ -28,8 +28,9 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y = 32\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - (Beyond the sunken sandstone archway, blinding salt-glare and windblown sand sweep across Sunbleach Flats. Rest beneath the temple roof until the
-        squall subsides.)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - Beyond the sunken sandstone archway, blinding salt-glare and windblown sand sweep across Sunbleach Flats. Rest beneath the temple roof until the
+        squall subsides.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: 'Exit to Sunbleach Flats '
@@ -43,8 +44,9 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 55\n  $game_temp.player_new_y = 32\n  $game_temp.player_new_direction\
           \ = 2\n  $scene.transfer_player\nend"}
       else:
-      - (Beyond the sunken sandstone archway, blinding salt-glare and windblown sand sweep across Sunbleach Flats. Rest beneath the temple roof until the
-        squall subsides.)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - Beyond the sunken sandstone archway, blinding salt-glare and windblown sand sweep across Sunbleach Flats. Rest beneath the temple roof until the
+        squall subsides.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Sona

@@ -49,10 +49,11 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "Pokemon.play_cry(:SABLEYE, 0, 95, 95) rescue nil\npbMessage(_INTL(\"(A keen-eyed wild SABLEYE turns from the glittering amber gem seam, its crystal\
-        \ eyes flashing in the torchlight!)\"))\nif pbConfirmMessage(_INTL(\"Challenge the Gem-Seam Guardian SABLEYE (Lv 44)?\"))\n  setBattleRule(\"field\", :CAVE)\
-        \ rescue nil\n  setBattleRule(\"cannotRun\")\n  setBattleRule(\"outcomeVar\", 97)\n  WildBattle.start(:SABLEYE, 44)\n  if [1, 4].include?($game_variables[97])\n    $game_switches[818] = true\n    pbMessage(_INTL(\"(Sableye scurries back into the crystal crevices,\
-        \ revealing the untouched gem vein directly behind it!)\"))\n  end\nelse\n  pbMessage(_INTL(\"Sableye chuckles softly and goes back to gnawing on a raw amber\
+    - {script: "Pokemon.play_cry(:SABLEYE, 0, 95, 95) rescue nil\npfm_flash(255, 200, 110, 10, 140)\npbMessage(_INTL(\"A keen-eyed wild SABLEYE turns from the glittering\
+        \ amber gem seam, its crystal eyes flashing in the torchlight!\"))\nif pbConfirmMessage(_INTL(\"Challenge the Gem-Seam Guardian SABLEYE (Lv 44)?\"))\n  setBattleRule(\"\
+        field\", :CAVE) rescue nil\n  setBattleRule(\"cannotRun\")\n  setBattleRule(\"outcomeVar\", 97)\n  WildBattle.start(:SABLEYE, 44)\n  if [1, 4].include?($game_variables[97])\n\
+        \    $game_switches[818] = true\n    pbSEPlay(\"Mining ping\", 75, 130) rescue nil\n    pbMessage(_INTL(\"Sableye scurries back into the crystal crevices,\
+        \ revealing the untouched gem vein directly behind it!\"))\n  end\nelse\n  pbMessage(_INTL(\"Sableye chuckles softly and goes back to gnawing on a raw amber\
         \ crystal.\"))\nend"}
   - cond: {switch: 818}
     trigger: action
@@ -69,8 +70,8 @@ events:
         \ sliver of glass that nothing has dared to bite.\")\n  else\n    pbMessage(_INTL(\"Among the gnawed gems, one sliver of glass that nothing has dared to bite.\"\
         ))\n    pbReceiveItem(:ROCKIUMZ)\n  end\n  if got\n    $game_self_switches[[685, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif\
         \ $bag.has?(:ROCKIUMZ)\n  $game_self_switches[[685, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"The gnawed gem seam glitters\
-        \ faintly where the Rockium Z once rested.\"))\nelse\n  pbMessage(_INTL(\"(Deep among the gnawed gems, an untouched sliver of amber glass rings softly — wait\
-        \ until you hold 8 Warden Seals.)\"))\nend"}
+        \ faintly where the Rockium Z once rested.\"))\nelse\n  pbSEPlay(\"Mining ping\", 65, 130) rescue nil\n  pbMessage(_INTL(\"Deep among the gnawed gems, an\
+        \ untouched sliver of amber glass rings softly — wait until you hold 8 Warden Seals.\"))\nend"}
   - cond: {self: A}
     trigger: action
     through: true
@@ -82,8 +83,8 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[819]\n  pbMessage(_INTL(\"THE GRUDGESTONE ALTAR — Deep beneath Ironreach's tailings, carved by pit-fighters who never forgot a bout.\"\
-        ))\nelse\n  pbMessage(_INTL(\"(Set into the polished quarry pedestal rest the coveted TM60 Drain Punch and a dense Rock Gem!)\"))\n  pbReceiveItem(:TM60)\n\
-        \  pbReceiveItem(:ROCKGEM)\n  $game_switches[819] = true\nend"}
+        ))\nelse\n  pbSEPlay(\"Mining reveal\", 80, 110) rescue nil\n  pfm_flash(255, 200, 130, 10, 140)\n  pbMessage(_INTL(\"Set into the polished quarry pedestal\
+        \ rest the coveted TM60 Drain Punch and a dense Rock Gem!\"))\n  pbReceiveItem(:TM60)\n  pbReceiveItem(:ROCKGEM)\n  $game_switches[819] = true\nend"}
 - type: event
   name: Hanging Root Curtain (Hollow Sanctuary Hook)
   at: [27, 10]

@@ -178,11 +178,11 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "Pokemon.play_cry(:TIMBURR, 0, 95, 100) rescue nil\npbMoveRoute($game_map.events[@event_id], [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::JUMP, 0, 0])\
-        \ rescue nil\npbWait(0.3)\nif pbConfirmMessage(_INTL(\"A Bleed-touched TIMBURR (Lv 42) grips its timber beam tightly by the pit rim. Battle it?\"))\n  setBattleRule(\"\
-        field\", :BLEED) rescue nil\n  setBattleRule(\"cannotRun\")\n  setBattleRule(\"outcomeVar\", 97)\n  WildBattle.start(:TIMBURR, 42)\n  if [1, 4].include?($game_variables[97])\n\
-        \    $game_switches[820] = true\n    $game_screen.start_flash(Color.new(175, 150, 235, 140), 14) rescue nil\n    pbWait(0.35)\n  end\nelse\n  pbMessage(_INTL(\"\
-        Timburr rests its chin on its timber beam and keeps listening to the ringing air.\"))\nend"}
+    - {script: "Pokemon.play_cry(:TIMBURR, 0, 95, 100) rescue nil\npbMoveRoute($game_map.events[@event_id], [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::JUMP, 0,\
+        \ 0]) rescue nil\npbWait(0.3)\nif pbConfirmMessage(_INTL(\"A Bleed-touched TIMBURR (Lv 42) grips its timber beam tightly by the pit rim. Battle it?\"))\n\
+        \  setBattleRule(\"field\", :BLEED) rescue nil\n  setBattleRule(\"cannotRun\")\n  setBattleRule(\"outcomeVar\", 97)\n  WildBattle.start(:TIMBURR, 42)\n  if\
+        \ [1, 4].include?($game_variables[97])\n    $game_switches[820] = true\n    $game_screen.start_flash(Color.new(175, 150, 235, 140), 14) rescue nil\n    pbWait(0.35)\n\
+        \  end\nelse\n  pbMessage(_INTL(\"Timburr rests its chin on its timber beam and keeps listening to the ringing air.\"))\nend"}
   - cond: {switch: 820}
     trigger: action
     through: true

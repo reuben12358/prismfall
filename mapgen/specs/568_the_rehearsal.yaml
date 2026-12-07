@@ -1199,7 +1199,9 @@ events:
     - if: '!pfm?(:bleed_shard_3)'
       then:
       - {script: 'pfm_set(:bleed_shard_3)'}
-      - '(Bleed Shard #3. You pocket it. It keeps humming.)'
+      - {se: Mining item get}
+      - {script: 'pfm_flash(255, 180, 225, 10, 140)'}
+      - 'Bleed Shard #3. You pocket it. It keeps humming.'
       else: [Only the hum is left.]
 - type: item
   at: [29, 4]

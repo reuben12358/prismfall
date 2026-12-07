@@ -93,9 +93,9 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_switches[706]\n  pbMessage(_INTL(\"Warm volcanic steam curls gently from the empty basking plank.\"))\nelse\n  pbSEPlay(\"Cries/TURTONATOR\"\
-        , 90, 100) rescue nil\n  pbMessage(_INTL(\"A massive Turtonator sleeps half-submerged in the steaming hot spring, tendrils of pale steam curling off its armoured\
-        \ shell!\"))\n  if pbConfirmMessage(_INTL(\"Challenge Turtonator \\\"Ember\\\" (Lv. 80) on :DRAGONS_DEN?\"))\n    setBattleRule(\"field\", :DRAGONS_DEN)\n\
+    - {script: "if $game_switches[706]\n  pbMessage(_INTL(\"Warm volcanic steam curls gently from the empty basking plank.\"))\nelse\n  Pokemon.play_cry(:TURTONATOR,\
+        \ 0, 90, 100) rescue nil\n  pbMessage(_INTL(\"A massive Turtonator sleeps half-submerged in the steaming hot spring, tendrils of pale steam curling off its\
+        \ armoured shell!\"))\n  if pbConfirmMessage(_INTL(\"Challenge Turtonator \\\"Ember\\\" (Lv. 80) on :DRAGONS_DEN?\"))\n    setBattleRule(\"field\", :DRAGONS_DEN)\n\
         \    WildBattle.start(:TURTONATOR, 80)\n    $game_switches[706] = true\n    $game_map.need_refresh = true\n  end\nend"}
   - cond: {switch: 706}
     trigger: touch
@@ -118,11 +118,11 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "pbSEPlay(\"Cries/SALAMENCE\", 85, 95) rescue nil\nif $game_self_switches[[@map_id, @event_id, \"A\"]]\n  pbMessage(_INTL(\"The ancient Salamence mother\
-        \ watches peacefully over her warm clutch of dragon eggs inside the rib-cave alcove.\"))\nelse\n  pbMessage(_INTL(\"(Beside the sheltered rib-cave mouth rests\
-        \ a warm nest of speckled dragon eggs — watched over by an extraordinarily calm Salamence mother.)\"))\n  pbMessage(_INTL(\"(She studies your badge case,\
-        \ blinks slowly, and nudges a shed iridescent scale toward your boots.)\"))\n  pbReceiveItem(:DRAGONSCALE)\n  $game_self_switches[[@map_id, @event_id, \"\
-        A\"]] = true\nend"}
+    - {script: "Pokemon.play_cry(:SALAMENCE, 0, 85, 95) rescue nil\nif $game_self_switches[[@map_id, @event_id, \"A\"]]\n  pbMessage(_INTL(\"The ancient Salamence\
+        \ mother watches peacefully over her warm clutch of dragon eggs inside the rib-cave alcove.\"))\nelse\n  Pokemon.play_cry(:SALAMENCE, 0, 75, 95) rescue nil\n\
+        \  pbMessage(_INTL(\"Beside the sheltered rib-cave mouth rests a warm nest of speckled dragon eggs — watched over by an extraordinarily calm Salamence mother.\"\
+        ))\n  pbMessage(_INTL(\"She studies your badge case, blinks slowly, and nudges a shed iridescent scale toward your boots.\"))\n  pbReceiveItem(:DRAGONSCALE)\n\
+        \  $game_self_switches[[@map_id, @event_id, \"A\"]] = true\nend"}
 - type: event
   name: Roost-Keeper Campfire Medic
   at: [54, 33]

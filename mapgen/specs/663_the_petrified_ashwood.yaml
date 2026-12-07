@@ -53,8 +53,9 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[811]\n  pbMessage(_INTL(\"THE LIVING-HEART STONE TREE — Deep inside its petrified bark, a faint ember-green pulse still remembers\
-        \ Elowen's old forest.\"))\nelse\n  pbMessage(_INTL(\"(You press your palm to the warm amber hollow of the great petrified trunk. A Hard Stone and a glowing\
-        \ Fire Stone tumble free!)\"))\n  pbReceiveItem(:HARDSTONE)\n  pbReceiveItem(:FIRESTONE)\n  $game_switches[811] = true\nend"}
+        \ Elowen's old forest.\"))\nelse\n  pbSEPlay(\"Mining reveal\", 75, 110) rescue nil\n  pfm_flash(255, 195, 110, 12, 140)\n  pbMessage(_INTL(\"You press your\
+        \ palm to the warm amber hollow of the great petrified trunk. A Hard Stone and a glowing Fire Stone tumble free!\"))\n  pbReceiveItem(:HARDSTONE)\n  pbReceiveItem(:FIRESTONE)\n\
+        \  $game_switches[811] = true\nend"}
 - type: event
   name: Petrified Sudowoodo
   at: [62, 26]
@@ -63,9 +64,9 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "pbSEPlay(\"Cries/SUDOWOODO\", 90, 100) rescue nil\npbMessage(_INTL(\"This stone tree trunk wobbles slightly... It's a wild Sudowoodo trying its very\
-        \ best to look petrified!\"))\nif pbConfirmMessage(_INTL(\"Poke the suspiciously jittery stone trunk?\"))\n  setBattleRule(\"field\", :DESERT) rescue nil\n\
-        \  WildBattle.start(:SUDOWOODO, 40)\nelse\n  pbMessage(_INTL(\"Sudowoodo freezes again with extreme dignity.\"))\nend"}
+    - {script: "Pokemon.play_cry(:SUDOWOODO, 0, 90, 100) rescue nil\npbMessage(_INTL(\"This stone tree trunk wobbles slightly... It's a wild Sudowoodo trying its\
+        \ very best to look petrified!\"))\nif pbConfirmMessage(_INTL(\"Poke the suspiciously jittery stone trunk?\"))\n  setBattleRule(\"field\", :DESERT) rescue\
+        \ nil\n  WildBattle.start(:SUDOWOODO, 40)\nelse\n  pbMessage(_INTL(\"Sudowoodo freezes again with extreme dignity.\"))\nend"}
 - type: event
   name: Ashwood Botanist
   at: [15, 29]

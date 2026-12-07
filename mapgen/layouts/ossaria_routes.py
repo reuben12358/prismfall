@@ -1193,7 +1193,7 @@ def build_600():
     for nx in (52, 53, 54, 55):
         E.append(_guarded_exit_ev(
             'North to The Highwold' + (' ' * (nx - 52)), (nx, 0), 603, 65, 78, 'up',
-            "(North across the chalk rise lies the Highwold and Elowen's Crown Road. Wind-drifted scree has narrowed the pass above the broken viaduct.)"
+            "North across the chalk rise lies the Highwold and Elowen's Crown Road. Wind-drifted scree has narrowed the pass above the broken viaduct."
         ))
 
     # Half-Buried Engine 'Progress' (lm_tram at (65, 32)) + coupled Buried First-Class Dining Car (lm_tram at (74, 32))!
@@ -1464,13 +1464,13 @@ def build_601():
     for wy in (48, 49, 50, 51):
         E.append(_guarded_exit_ev(
             'West to The Highwold' + (' ' * (wy - 48)), (0, wy), 603, 128, 40, 'left',
-            "(West up the wind-scoured chalk canyon lies the Highwold. Red sandstorm drifts have choked the upper scree switchbacks.)"
+            "West up the wind-scoured chalk canyon lies the Highwold. Red sandstorm drifts have choked the upper scree switchbacks."
         ))
 
     for ey in (76, 77, 78, 79):
         E.append(_guarded_exit_ev(
             'East to The Leach Canyons' + (' ' * (ey - 76)), (71, ey), 621, 2, 50, 'right',
-            "(East beyond the red gorge rim drop the Leach Canyons toward Charwell. Acidic runoff mist hangs thick across the eastern bridge.)"
+            "East beyond the red gorge rim drop the Leach Canyons toward Charwell. Acidic runoff mist hangs thick across the eastern bridge."
         ))
 
     missing_rib_ruby = (
@@ -1988,7 +1988,7 @@ def build_620():
     for ey in (34, 35, 36):
         E.append(_guarded_exit_ev(
             'East to The Kneeling Stones' + (' ' * (ey - 34)), (129, ey), 632, 2, 40, 'right',
-            "(East past the fossil bluffs stand the Kneeling Stones and the Leach Road down toward Charwell. A dry dust-squall is sweeping across the eastern crossroads.)"
+            "East past the fossil bluffs stand the Kneeling Stones and the Leach Road down toward Charwell. A dry dust-squall is sweeping across the eastern crossroads."
         ))
 
     # ---- 3. Canonical Ch6 Story Beats: FIXED Sahar Visibility (V126>=5, stays on S116, departs S117) + UNBYPASSABLE Chokes! ----

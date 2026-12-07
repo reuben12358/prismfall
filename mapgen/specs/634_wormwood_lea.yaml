@@ -197,9 +197,9 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[798]\n  pbMessage(_INTL(\"The warm iron outfall pipe hums faintly in the bank, tinting the clean River Leach with its very first\
-        \ blue ribbon.\"))\nelse\n  pbMessage(_INTL(\"(Where the clear River Leach first turns faintly blue, a hidden iron pipe pokes out of the mossy bank — it's\
-        \ strangely warm to the touch.)\"))\n  pbMessage(_INTL(\"(Tangled around the warm pipe's moss-grown roots rest a Big Root and a Miracle Seed!)\"))\n  pbReceiveItem(:BIGROOT)\n\
-        \  pbReceiveItem(:MIRACLESEED)\n  $game_switches[798] = true\nend"}
+        \ blue ribbon.\"))\nelse\n  pbSEPlay(\"Mining ping\", 65, 125) rescue nil\n  pbMessage(_INTL(\"Where the clear River Leach first turns faintly blue, a hidden\
+        \ iron pipe pokes out of the mossy bank — it's strangely warm to the touch.\"))\n  pbMessage(_INTL(\"Tangled around the warm pipe's moss-grown roots rest\
+        \ a Big Root and a Miracle Seed!\"))\n  pbReceiveItem(:BIGROOT)\n  pbReceiveItem(:MIRACLESEED)\n  $game_switches[798] = true\nend"}
 - type: trainer
   name: Aroma Lady Melisande
   at: [36, 12]

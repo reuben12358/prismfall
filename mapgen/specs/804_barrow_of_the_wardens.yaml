@@ -26,7 +26,7 @@ events:
       - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 800\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
           \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Barrow Watch-Stone: The Noonless Road outside stands forever at a quarter to noon (Map 800 pending). Continue deep into the Barrow Sanctum north!'
+      - 'Barrow Watch-Stone: The Noonless Road outside stands forever at a quarter to noon. Continue deep into the Barrow Sanctum north!'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Exit to Noonless Road 2
@@ -40,7 +40,7 @@ events:
       - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 800\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
           \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Barrow Watch-Stone: The Noonless Road outside stands forever at a quarter to noon (Map 800 pending). Continue deep into the Barrow Sanctum north!'
+      - 'Barrow Watch-Stone: The Noonless Road outside stands forever at a quarter to noon. Continue deep into the Barrow Sanctum north!'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Exit to Noonless Road 3
@@ -54,7 +54,7 @@ events:
       - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 800\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y\
           \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Barrow Watch-Stone: The Noonless Road outside stands forever at a quarter to noon (Map 800 pending). Continue deep into the Barrow Sanctum north!'
+      - 'Barrow Watch-Stone: The Noonless Road outside stands forever at a quarter to noon. Continue deep into the Barrow Sanctum north!'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: North Stair to Barrow Sanctum 23
@@ -63,11 +63,12 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "if $game_switches[762] && $game_switches[763]\n  if !$game_switches[764]\n    $game_switches[764] = true\n    pbSEPlay(\"Mining reveal\", 85, 100)\n\
-        \    pbMessage(_INTL(\"(Both Vigil Braziers resonate across the nave! The ancient Warden seal yields, opening the descent into the Barrow Sanctum!)\"))\n\
-        \  end\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 805\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y\
-        \ = 29\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\nelse\n  pbMessage(_INTL(\"An ancient Warden seal bars the Sanctum stairs.\
-        \ Two unlit Vigil Braziers wait at the southern ends of the West and East Tomb Galleries.\"))\n  pbMoveRoute($game_player, [PBMoveRoute::DOWN], true)\nend"}
+    - {script: "if $game_switches[762] && $game_switches[763]\n  if !$game_switches[764]\n    $game_switches[764] = true\n    pbSEPlay(\"Mining reveal\", 85, 100)\
+        \ rescue nil\n    pfm_shake(3, 8, 12)\n    pfm_flash(190, 220, 255, 12, 160)\n    pbMessage(_INTL(\"Both Vigil Braziers resonate across the nave! The ancient\
+        \ Warden seal yields, opening the descent into the Barrow Sanctum!\"))\n  end\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn do\n    $game_temp.player_new_map_id\
+        \ = 805\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\n\
+        else\n  pbMessage(_INTL(\"An ancient Warden seal bars the Sanctum stairs. Two unlit Vigil Braziers wait at the southern ends of the West and East Tomb Galleries.\"\
+        ))\n  pbMoveRoute($game_player, [PBMoveRoute::DOWN], true)\nend"}
 - type: event
   name: North Stair to Barrow Sanctum 24
   at: [24, 6]
@@ -75,11 +76,12 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "if $game_switches[762] && $game_switches[763]\n  if !$game_switches[764]\n    $game_switches[764] = true\n    pbSEPlay(\"Mining reveal\", 85, 100)\n\
-        \    pbMessage(_INTL(\"(Both Vigil Braziers resonate across the nave! The ancient Warden seal yields, opening the descent into the Barrow Sanctum!)\"))\n\
-        \  end\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 805\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y\
-        \ = 29\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\nelse\n  pbMessage(_INTL(\"An ancient Warden seal bars the Sanctum stairs.\
-        \ Two unlit Vigil Braziers wait at the southern ends of the West and East Tomb Galleries.\"))\n  pbMoveRoute($game_player, [PBMoveRoute::DOWN], true)\nend"}
+    - {script: "if $game_switches[762] && $game_switches[763]\n  if !$game_switches[764]\n    $game_switches[764] = true\n    pbSEPlay(\"Mining reveal\", 85, 100)\
+        \ rescue nil\n    pfm_shake(3, 8, 12)\n    pfm_flash(190, 220, 255, 12, 160)\n    pbMessage(_INTL(\"Both Vigil Braziers resonate across the nave! The ancient\
+        \ Warden seal yields, opening the descent into the Barrow Sanctum!\"))\n  end\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn do\n    $game_temp.player_new_map_id\
+        \ = 805\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\n\
+        else\n  pbMessage(_INTL(\"An ancient Warden seal bars the Sanctum stairs. Two unlit Vigil Braziers wait at the southern ends of the West and East Tomb Galleries.\"\
+        ))\n  pbMoveRoute($game_player, [PBMoveRoute::DOWN], true)\nend"}
 - type: event
   name: North Stair to Barrow Sanctum 25
   at: [25, 6]
@@ -87,11 +89,12 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "if $game_switches[762] && $game_switches[763]\n  if !$game_switches[764]\n    $game_switches[764] = true\n    pbSEPlay(\"Mining reveal\", 85, 100)\n\
-        \    pbMessage(_INTL(\"(Both Vigil Braziers resonate across the nave! The ancient Warden seal yields, opening the descent into the Barrow Sanctum!)\"))\n\
-        \  end\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn do\n    $game_temp.player_new_map_id = 805\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y\
-        \ = 29\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\nelse\n  pbMessage(_INTL(\"An ancient Warden seal bars the Sanctum stairs.\
-        \ Two unlit Vigil Braziers wait at the southern ends of the West and East Tomb Galleries.\"))\n  pbMoveRoute($game_player, [PBMoveRoute::DOWN], true)\nend"}
+    - {script: "if $game_switches[762] && $game_switches[763]\n  if !$game_switches[764]\n    $game_switches[764] = true\n    pbSEPlay(\"Mining reveal\", 85, 100)\
+        \ rescue nil\n    pfm_shake(3, 8, 12)\n    pfm_flash(190, 220, 255, 12, 160)\n    pbMessage(_INTL(\"Both Vigil Braziers resonate across the nave! The ancient\
+        \ Warden seal yields, opening the descent into the Barrow Sanctum!\"))\n  end\n  pbSEPlay(\"Door enter\", 80, 100)\n  pbFadeOutIn do\n    $game_temp.player_new_map_id\
+        \ = 805\n    $game_temp.player_new_x = 19\n    $game_temp.player_new_y = 29\n    $game_temp.player_new_direction = 8\n    $scene.transfer_player\n  end\n\
+        else\n  pbMessage(_INTL(\"An ancient Warden seal bars the Sanctum stairs. Two unlit Vigil Braziers wait at the southern ends of the West and East Tomb Galleries.\"\
+        ))\n  pbMoveRoute($game_player, [PBMoveRoute::DOWN], true)\nend"}
 - type: event
   name: West Vigil Brazier
   at: [10, 35]
@@ -99,9 +102,11 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[762]\n  pbMessage(_INTL(\"The West Vigil Brazier burns with pale indigo flame in honor of the buried Wardens.\"))\nelse\n  $game_switches[762]\
-        \ = true\n  pbSEPlay(\"Switch\", 85, 100)\n  pbMessage(_INTL(\"You kindle the West Vigil Brazier! Cold blue fire leaps up and echoes through the stone vaults.\"\
-        ))\n  if $game_switches[763]\n    pbMessage(_INTL(\"(Far to the north, a heavy stone latch slides open — the Barrow Sanctum stairs are now unsealed!)\"))\n\
-        \  else\n    pbMessage(_INTL(\"(One half of the northern Sanctum seal softens; the opposite gallery's Vigil Brazier still waits dark.)\"))\n  end\nend"}
+        \ = true\n  pbSEPlay(\"Anim/Fire2\", 80, 110) rescue nil\n  pfm_flash(160, 200, 255, 10, 130)\n  pbMessage(_INTL(\"You kindle the West Vigil Brazier! Cold\
+        \ blue fire leaps up and echoes through the stone vaults.\"))\n  if $game_switches[763]\n    pbSEPlay(\"Door slide\", 85, 65) rescue nil\n    pfm_shake(3,\
+        \ 8, 14)\n    pfm_flash(190, 225, 255, 12, 160)\n    pbMessage(_INTL(\"Far to the north, a heavy stone latch slides open — the Barrow Sanctum stairs are now\
+        \ unsealed!\"))\n  else\n    pbSEPlay(\"Mining ping\", 70, 95) rescue nil\n    pbMessage(_INTL(\"One half of the northern Sanctum seal softens; the opposite\
+        \ gallery's Vigil Brazier still waits dark.\"))\n  end\nend"}
 - type: event
   name: East Vigil Brazier
   at: [38, 35]
@@ -109,9 +114,11 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[763]\n  pbMessage(_INTL(\"The East Vigil Brazier burns with pale indigo flame in honor of the buried Wardens.\"))\nelse\n  $game_switches[763]\
-        \ = true\n  pbSEPlay(\"Switch\", 85, 100)\n  pbMessage(_INTL(\"You kindle the East Vigil Brazier! Cold blue fire leaps up and echoes through the stone vaults.\"\
-        ))\n  if $game_switches[762]\n    pbMessage(_INTL(\"(Far to the north, a heavy stone latch slides open — the Barrow Sanctum stairs are now unsealed!)\"))\n\
-        \  else\n    pbMessage(_INTL(\"(One half of the northern Sanctum seal softens; the opposite gallery's Vigil Brazier still waits dark.)\"))\n  end\nend"}
+        \ = true\n  pbSEPlay(\"Anim/Fire2\", 80, 110) rescue nil\n  pfm_flash(160, 200, 255, 10, 130)\n  pbMessage(_INTL(\"You kindle the East Vigil Brazier! Cold\
+        \ blue fire leaps up and echoes through the stone vaults.\"))\n  if $game_switches[762]\n    pbSEPlay(\"Door slide\", 85, 65) rescue nil\n    pfm_shake(3,\
+        \ 8, 14)\n    pfm_flash(190, 225, 255, 12, 160)\n    pbMessage(_INTL(\"Far to the north, a heavy stone latch slides open — the Barrow Sanctum stairs are now\
+        \ unsealed!\"))\n  else\n    pbSEPlay(\"Mining ping\", 70, 95) rescue nil\n    pbMessage(_INTL(\"One half of the northern Sanctum seal softens; the opposite\
+        \ gallery's Vigil Brazier still waits dark.\"))\n  end\nend"}
 - type: sign
   name: Warden Alcove W15
   at: [5, 15]
@@ -240,7 +247,7 @@ events:
   - graphic: {sprite: NPC 14, dir: left, opacity: 150}
     trigger: action
     move: fixed
-    commands: [(A translucent nobleman in a frost-dusted coat bows deeply beside the eastern Warden alcoves.), 'Barrow Steward: Three centuries of Wardens rest beneath
+    commands: [A translucent nobleman in a frost-dusted coat bows deeply beside the eastern Warden alcoves., 'Barrow Steward: Three centuries of Wardens rest beneath
         these grey-glass Plate replicas. Kindle both southern Vigil Braziers, living traveller, and the Sanctum north will receive you.']
 - type: trainer
   name: Channeler Umbra

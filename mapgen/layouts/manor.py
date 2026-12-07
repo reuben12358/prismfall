@@ -445,11 +445,12 @@ def finale():
     distribution pass, POKEMON_AVAILABILITY Ch3)."""
     R = lambda t: 'Dame Rosamund: ' + t
     offer = [R("Stay. Join the company. Forever. The run never closes here, you know. Not ever. Nobody here has ever stopped a show."),
-             "(In the wings, Fenwick the butler mouths a single word, very slowly: don't.)",
+             "In the wings, Fenwick the butler mouths a single word, very slowly: don't.",
              {'choices': ['Thank you, but I have a gym to get to.', "I'd love to."], 'cancel': 1, 'branches': [
                  [R("(sighs) They always do. The good ones always have somewhere to be."), {'selfswitch': ['A', True]}],
                  [R("Wonderful! Wonderful! Places, everyone!"), "Fenwick: (very quietly) Oh, dear.",
-                  "(The candles all go out at once. When they come back up, you are on the attic stage in a ruff, and the dust sheets are an audience.)",
+                  {'se': 'Anim/Wind1'}, {'tone': [-255, -255, -255, 0, 12]}, {'wait': 18}, {'tone': [-22, -26, -2, 28, 16]},
+                  "The candles all go out at once. When they come back up, you are on the attic stage in a ruff, and the dust sheets are an audience.",
                   {'script': 'Prismfall.game_over(:GO_CURTAIN_CALL)'}]]}]
     gfx = {'sprite': 'NPC 28', 'dir': 'down', 'opacity': 180}
     return {'type': 'event', 'name': 'Dame Rosamund', 'at': [17, 5], 'pages': [

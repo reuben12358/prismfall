@@ -317,7 +317,7 @@ def build_808():
     P6A._warp_strip(
         E, 'North Trail to Slag Mesa', [(x, 0) for x in range(32, 37)],
         801, 34, 52, 'up', se='Door enter',
-        blocked='(Beyond the treeline, wind and distant iron hammers rise from the Slag Mesa toward Cogsworth — Map 801 pending.)'
+        blocked='Beyond the treeline, wind and distant iron hammers rise from the Slag Mesa toward Cogsworth.'
     )
 
     # CANON CHAPTER 15 CLOSE TRIGGER at Far North Edge (`V136 == 11 -> 12`, `V102 = 16`, `story/34_SCRIPT_CH15.md` L458-461!)
@@ -338,7 +338,7 @@ def build_808():
     # CANON GLASSFALL SLIVER (Ch15 #5): seated in "a ripple that doesn't fade" at the tip of the silent pond pier!
     E.append(P6D._sliver_event(
         S_SLIVER_808, 5, [34, 29],
-        '(At the edge of the silent pier, one silver ripple in the still water never fades. Reaching beneath it without a splash, your fingers close around a Glassfall Sliver.)',
+        'At the edge of the silent pier, one silver ripple in the still water never fades. Reaching beneath it without a splash, your fingers close around a Glassfall Sliver.',
         'The silent ripple smooths into glass as you lift the Glassfall Sliver.',
         'The silent mirror pond reflects only dark pine crowns overhead.',
         name='Silent Ripple Sliver',
@@ -346,7 +346,8 @@ def build_808():
 
     # Hidden West Exploration Alcove: Silent Translucent Echo + Rare Relic Altar (`SPELLTAG` + hidden `DUSKSTONE`!)
     E.append(P6A._npc('Silent Glade Echo', [15, 25], 'pf_reflection_shade', 'left', [
-        '(A translucent figure kneels beside the mossy stone altar, lips moving gently without a single sound. It points toward the hidden dusk-stone glinting beside the northern monolith.)',
+        {'script': 'pbSEPlay("Anim/HealBell", 45, 130) rescue nil'},
+        'A translucent figure kneels beside the mossy stone altar, lips moving gently without a single sound. It points toward the hidden dusk-stone glinting beside the northern monolith.',
     ], opacity=135))
     E.append(P6A._item_ball([14, 24], 'SPELLTAG', 'Item 808 SpellTag'))
     E.append(P6A._hidden_item([14, 10], 'DUSKSTONE', 'Hidden 808 DuskStone'))
@@ -607,25 +608,25 @@ def build_770():
     P6A._warp_strip(
         E, 'Grave Glass North Portal', [(x, 11) for x in range(36, 40)],
         760, 34, 52, 'up', se='Door enter',
-        blocked='Grave Glass Watcher: Beyond the bone-framed Grave Glass lie the Obsidian Barrows under an upside-down desert sky (Map 760 pending).'
+        blocked='Grave Glass Watcher: Beyond the bone-framed Grave Glass lie the Obsidian Barrows under an upside-down desert sky.'
     )
     # Guarded South Gate -> 772 Yesterday's Road
     P6A._warp_strip(
         E, 'South Gate to Yesterdays Road', [(x, 57) for x in range(36, 41)],
         772, 34, 4, 'down', se='Door enter',
-        blocked='South Gate Watchman: Yesterday\'s Road south counts down to zero and back up again toward Lucent (Map 772 pending).'
+        blocked='South Gate Watchman: Yesterday\'s Road south counts down to zero and back up again toward Lucent.'
     )
     # Guarded West Moor Gate -> 781 Hindmoor
     P6A._warp_strip(
         E, 'West Gate to Hindmoor', [(0, y) for y in range(32, 37)],
         781, 66, 28, 'left', se='Door enter',
-        blocked='Moor-Watchman: Hindmoor\'s fog and standing pools lie west on the road to Gravenmoor (Map 781 pending).'
+        blocked='Moor-Watchman: Hindmoor\'s fog and standing pools lie west on the road to Gravenmoor.'
     )
     # Guarded East Ridge Gate -> 780 The Jawbone Ridge
     P6A._warp_strip(
         E, 'East Gate to Jawbone Ridge', [(75, y) for y in range(32, 37)],
         780, 4, 28, 'right', se='Door enter',
-        blocked='Ridge-Watchman: The white teeth of Jawbone Ridge climb east toward the war-smoke over Skaldfast (Map 780 pending).'
+        blocked='Ridge-Watchman: The white teeth of Jawbone Ridge climb east toward the war-smoke over Skaldfast.'
     )
 
     # CANON CH14 BEAT: Embalmer at the Grave Glass (`V135 == 0 -> 1`, `story/33_SCRIPT_CH14.md` L43-49!)
@@ -669,7 +670,9 @@ def build_770():
         'else\n'
         '  pbMessage(_INTL("Vigil Embalmer: A dead Ossarian Elector keeps walking out of his tomb-mirror to vote! The Veiled Synod claims his reflection, but Vigil says our dead are Vigil\'s."))\n'
         '  if pbConfirmMessage(_INTL("Witness the Unquiet Elector\'s final ballot right here in the House of Echoes courtyard?"))\n'
-        '    pbMessage(_INTL("(The translucent Elector drops a dry clay shard into the bronze urn, nods gravely to you, and dissolves in gold dust — leaving his Galarian Yamask happily rattling beside the rail!)"))\n'
+        '    pbSEPlay("Mining ping", 70, 120) rescue nil\n'
+        '    pfm_flash(255, 225, 130, 12, 160)\n'
+        '    pbMessage(_INTL("The translucent Elector drops a dry clay shard into the bronze urn, nods gravely to you, and dissolves in gold dust — leaving his Galarian Yamask happily rattling beside the rail!"))\n'
         '    Pokemon.play_cry(:YAMASK)\n'
         '    pbReceiveItem(:SPELLTAG)\n'
         f'    $game_switches[{S_ELECTOR_770}] = true\n'
@@ -681,7 +684,7 @@ def build_770():
         'pages': [{'graphic': {'sprite': 'NPC 07', 'dir': 'down'}, 'trigger': 'action', 'commands': [{'script': elector_rb}]}],
     })
     E.append(P6A._npc('Unquiet Elector Echo', [56, 17], 'NPC 14', 'left', [
-        '(A translucent Ossarian nobleman holds a cracked slate ballot in both hands.)',
+        'A translucent Ossarian nobleman holds a cracked slate ballot in both hands.',
         'Unquiet Elector: "I never got to cast the vote that would have stopped Kassan\'s grandfather. One ballot, traveller — then I\'ll sleep."',
     ], opacity=150))
     E.append(P6A._follower('Elector Galarian Yamask', [58, 17], 'YAMASK_1', 'left',
@@ -1161,19 +1164,19 @@ def build_850():
     P6A._warp_strip(
         E, 'West Gate to Blindwater', [(0, y) for y in range(21, 26)],
         840, 64, 24, 'left', se='Door enter',
-        blocked='Root-Boatman: The Blindwater cavern west leads back down toward Underveil and the Lightless Deep (Map 840 pending).'
+        blocked='Root-Boatman: The Blindwater cavern west leads back down toward Underveil and the Lightless Deep.'
     )
     # Guarded East Gloamwood Trail -> 841 The Gloamwood Verge
     P6A._warp_strip(
         E, 'East Gate to Gloamwood Verge', [(73, y) for y in range(21, 26)],
         841, 4, 24, 'right', se='Door enter',
-        blocked='Moth-Keeper: East lies the Gloamwood Verge — the dusk has crept all the way down from Gloaming, and Prince Caedmon\'s Thornguard have posted a barrier (Map 841 pending).'
+        blocked='Moth-Keeper: East lies the Gloamwood Verge — the dusk has crept all the way down from Gloaming, and Prince Caedmon\'s Thornguard have posted a barrier.'
     )
     # Guarded South Trail -> 680 The Rootdeep
     P6A._warp_strip(
         E, 'South Trail to Rootdeep', [(x, 55) for x in range(35, 40)],
         680, 34, 4, 'down', se='Door enter',
-        blocked='Root-Courier: The root-mine stairs south descend toward Lanternroot and the Rootdeep (Map 680 pending).'
+        blocked='Root-Courier: The root-mine stairs south descend toward Lanternroot and the Rootdeep.'
     )
 
     # CANON VISIBLE Z-CRYSTAL: `SNORLIUMZ` in the Hay Barn's Snorlax-sized dent (`TRIAL_EVENTS.yaml` L614!)
@@ -1189,7 +1192,7 @@ def build_850():
     E.append(P6D._static_wild_event(
         'Morelull Lamp', [56, 46], 'MORELULL', 74, S_MORELULL_850,
         [
-            '(The Lantern-Pool spring glows from beneath with warm amber-gold spores!)',
+            'The Lantern-Pool spring glows from beneath with warm amber-gold spores!',
             'Hovering brightest of all above the water\'s edge is Morelull \\"Lamp\\", pulsing like a harbour beacon!',
         ],
         'Morelull \\"Lamp\\" twirls softly, scattering warm golden spores across Mothwell\'s lantern-pool!',
@@ -1200,7 +1203,7 @@ def build_850():
     # CANON GLASSFALL SLIVER (Ch18 #4): under the brightest light beside the SE Lantern-Pool!
     E.append(P6D._sliver_event(
         S_SLIVER_850, 4, [59, 44],
-        '(Directly beneath the brightest glow of the Lantern-Pool spring rests a luminous Glassfall Sliver!)',
+        'Directly beneath the brightest glow of the Lantern-Pool spring rests a luminous Glassfall Sliver!',
         'You lift the Glassfall Sliver from the warm amber light — the moths around the pool flutter in approval.',
         'Warm lantern-pool ripples shimmer over the smooth stones.',
         name='Lantern-Pool Sliver',

@@ -63,11 +63,12 @@ events:
     move: fixed
     commands:
     - {script: "if $game_switches[709]\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: The Draco Brazier waits straight down in the Wyrmscar Depths east of here.\
-        \ Speak only what you mean.\"))\nelse\n  pbMessage(_INTL(\"(Halfway across the glowing Rift, by an old dragon roost, Sigrun pauses without turning round.)\"\
-        ))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: He trained me to be his successor. Valen. Did you know that? I was going to wear it.\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[SIGRUN,sad]Sigrun: Then he told me I'd never survive the Crown. And I was relieved. Do you understand? *Relieved.*\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,sad]Sigrun:\
-        \ And then he went looking for you. For two years I knew, and I let it happen, because it meant it wasn't me.\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun:\
-        \ I wanted you to know that before you swear anything in front of the white fire down in the Depths.\"))\n  $game_switches[709] = true\nend"}
+        \ Speak only what you mean.\"))\nelse\n  pbSEPlay(\"Anim/Wind1\", 55, 90) rescue nil\n  pbWait(0.35)\n  pbMessage(_INTL(\"Halfway across the glowing Rift,\
+        \ by an old dragon roost, Sigrun pauses without turning round.\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: He trained me to be his successor. Valen.\
+        \ Did you know that? I was going to wear it.\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,sad]Sigrun: Then he told me I'd never survive the Crown. And I was relieved.\
+        \ Do you understand? *Relieved.*\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,sad]Sigrun: And then he went looking for you. For two years I knew, and I let it happen,\
+        \ because it meant it wasn't me.\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: I wanted you to know that before you swear anything in front of the\
+        \ white fire down in the Depths.\"))\n  $game_switches[709] = true\nend"}
 - type: event
   name: Dragon Hoard Nest (Sliver 4)
   at: [21, 8]

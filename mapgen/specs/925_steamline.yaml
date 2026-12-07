@@ -159,7 +159,9 @@ events:
     - {script: pbNoticePlayer(get_self)}
     - 'Hirdman Styr: You. The one walking between.'
     - 'Ember-Rider Kessa: For once, the north and I agree.'
-    - (Sigrun comes out of the steam at your shoulder, frost on one side of her face and soot on the other.)
+    - {se: Anim/Wind1}
+    - {script: 'pfm_flash(220, 235, 245, 10, 120)'}
+    - Sigrun comes out of the steam at your shoulder, frost on one side of her face and soot on the other.
     - 'Sigrun: They agree on something. Wonderful. It''s us.'
     - {script: 'pbRegisterPartner(:LEADER_SIGRUN, "Sigrun", 19)'}
     - {script: setBattleRule("double")}

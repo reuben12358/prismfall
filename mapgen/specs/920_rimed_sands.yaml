@@ -83,7 +83,10 @@ events:
     commands:
     - {script: pbNoticePlayer(get_self)}
     - 'Hirdman Hjalmar: Third line. The Thane''s own hird holds it. Nobody has passed the third line.'
-    - '(Wings over the trench: Sigrun''s Salamence drops onto the frozen sand beside you, throwing frost.)'
+    - {script: 'Pokemon.play_cry(:SALAMENCE, 0, 90, 100) rescue nil'}
+    - {se: Anim/Ice1}
+    - {script: 'pfm_flash(200, 235, 255, 10, 140)'}
+    - 'Wings over the trench: Sigrun''s Salamence drops onto the frozen sand beside you, throwing frost.'
     - 'Sigrun: With us, then. The Isenmar line breaks here or nowhere.'
     - {script: 'pbRegisterPartner(:LEADER_SIGRUN, "Sigrun", 19)'}
     - {script: setBattleRule("double")}

@@ -770,7 +770,9 @@ def build_920():
         lines_pair((47, 14), 'WAR_SIDE_ASH', 'Sigrun', ':ISENMAR_HIRDMAN, "Hjalmar", 0, :ISENMAR_HIRDMAN, "Torunn", 0',
                    'FROZEN_LAKE',
                    ["Hirdman Hjalmar: Third line. The Thane's own hird holds it. Nobody has passed the third line.",
-                    "(Wings over the trench: Sigrun's Salamence drops onto the frozen sand beside you, throwing frost.)",
+                    {'script': 'Pokemon.play_cry(:SALAMENCE, 0, 90, 100) rescue nil'},
+                    {'se': 'Anim/Ice1'}, {'script': 'pfm_flash(200, 235, 255, 10, 140)'},
+                    "Wings over the trench: Sigrun's Salamence drops onto the frozen sand beside you, throwing frost.",
                     'Sigrun: With us, then. The Isenmar line breaks here or nowhere.'],
                    ['Sigrun: It broke. Now the sky.', "Sigrun: The crest. South, over the Steamline. Go."],
                    ["Hirdman Hjalmar: The Thane's shield. ...Cracked. Tell him it took two of you."],
@@ -994,7 +996,9 @@ def build_924():
         lines_pair((35, 16), 'WAR_SIDE_ISE', 'Marisol', ':ASHKAAR_EMBER_RIDER, "Vharn", 0, :ASHKAAR_EMBER_RIDER, "Ashild", 0',
                    'DESERT',
                    ["Ember-Rider Vharn: You want the Dominar's tent? Through us. That is how it works here.",
-                    "(Boots on the sand behind you, and a Gyarados's shadow over the earthwork: Marisol.)",
+                    {'script': 'Pokemon.play_cry(:GYARADOS, 0, 90, 95) rescue nil'},
+                    {'se': 'Anim/Water1'},
+                    "Boots on the sand behind you, and a Gyarados's shadow over the earthwork: Marisol.",
                     "Marisol: Kid. You came. Course you came. Stand on my left; the sea's on my right."],
                    ["Marisol: Ha! The Ebb runs both ways, and today it ran ours.",
                     "Marisol: The crest's south of the Steamline. Go on. I'll hold the sea."],
@@ -1010,8 +1014,8 @@ def build_924():
         soldier((40, 22), 'Dragon handler', 'NPC 20', ["Dragon handler: Don't look them in the eye. Don't look them in the tail either. Just walk."], d='left'),
         soldier((47, 31), 'Quartermaster', 'NPC 25', ["Quartermaster: Fire we have. Water we buy. From Ossaria. At Ossarian prices."], d='up'),
         soldier((15, 26), 'Scout', 'NPC 22', ["Scout: The bone-carters walk straight across. Nobody shoots a bone-carter. Not twice."], d='right'),
-        fx(talk('Dragonite', (46, 12), 'Followers/DRAGONITE', ['(It is chained to the picket. It looks at the chain, then at you, then sighs.)'], move='random')),
-        fx(talk('Charizard', (50, 14), 'Followers/CHARIZARD', ['(A war-mount, scarred. It warms the sand where it lies.)'])),
+        fx(talk('Dragonite', (46, 12), 'Followers/DRAGONITE', [{'script': 'Pokemon.play_cry(:DRAGONITE, 0, 75, 95) rescue nil'}, 'It is chained to the picket. It looks at the chain, then at you, then sighs.'], move='random')),
+        fx(talk('Charizard', (50, 14), 'Followers/CHARIZARD', [{'script': 'Pokemon.play_cry(:CHARIZARD, 0, 75, 95) rescue nil'}, 'A war-mount, scarred. It warms the sand where it lies.'])),
         fx(obj('Barricade (war road)', (53, 22), ['The war road east to Glasswake, barricaded and guarded. Supplies come in; nobody goes out.'])),
         fx(item((52, 36), 'CHARCOAL')),
         fx(hidden((30, 5), 'STARDUST', 'HiddenItem (dune)')),
@@ -1422,7 +1426,8 @@ def build_925():
         lst.append(lines_pair((32, 26), 'WAR_SIDE_MID', 'Sigrun', ':ISENMAR_HIRDMAN, "Styr", 0, :ASHKAAR_EMBER_RIDER, "Kessa", 0',
                        None,
                        ["Hirdman Styr: You. The one walking between.", "Ember-Rider Kessa: For once, the north and I agree.",
-                        "(Sigrun comes out of the steam at your shoulder, frost on one side of her face and soot on the other.)",
+                        {'se': 'Anim/Wind1'}, {'script': 'pfm_flash(220, 235, 245, 10, 120)'},
+                        "Sigrun comes out of the steam at your shoulder, frost on one side of her face and soot on the other.",
                         "Sigrun: They agree on something. Wonderful. It's us."],
                        ['Sigrun: Still standing. Both of us. Look up.', 'Sigrun: The crest is just south. Go.'],
                        ["Ember-Rider Kessa: You stood between. So we both had something to aim at."],
@@ -1529,16 +1534,17 @@ def build_926():
     r.finish_plan(border=1)
 
     # 4. ALL 30 HEAD Events pinned at exact HEAD IDs (1..30) & coordinates!
-    legend = [{'if': '!pfm?(:war_partner_done)', 'then': ['(The ground is shaking. Over the sea the clouds are turning the wrong way. Not yet.)',
-                                                          '(The lines first: the side you did not choose is between you and the crest.)'],
-               'else': [{'if': 'pfm?(:war_battle_done)', 'then': ['(The glass hums underfoot, quietly. It is over.)'], 'else': [
+    legend = [{'if': '!pfm?(:war_partner_done)', 'then': [{'script': 'pfm_shake(2, 6, 12)'},
+                                                          'The ground is shaking. Over the sea the clouds are turning the wrong way. Not yet.',
+                                                          'The lines first: the side you did not choose is between you and the crest.'],
+               'else': [{'if': 'pfm?(:war_battle_done)', 'then': ['The glass hums underfoot, quietly. It is over.'], 'else': [
                    {'script': "legend = (pf_choice(:war_legend) rescue nil)\n"
                               "if legend != :neither\n"
                               "  Prismfall::Bosses.wild_battle($game_switches[605] ? :KYOGRE_GLASS_DUNES : :RESHIRAM_GLASS_DUNES)\n"
                               "end"},
                    {'if': "((pf_choice(:war_legend) rescue nil) == :neither) || ((Prismfall::Bosses.last_result || {})[:result] == :turned_back)",
                     'then': [{'script': 'Prismfall::Cutscene.play(:WAR_CLIMAX) rescue nil'}, {'script': 'pfm_set(:war_battle_done)'}],
-                    'else': ['(It wheels away over the flood and comes round again. The crest shakes.)']}]}]}]
+                    'else': [{'script': 'pfm_shake(3, 8, 14)'}, 'It wheels away over the flood and comes round again. The crest shakes.']}]}]}]
     legend_pages = [{'commands': []}] + [{'cond': {'switch': sw}, 'trigger': 'action', 'commands': legend}
                                          for sw in ('WAR_SIDE_MID', 'WAR_SIDE_ASH', 'WAR_SIDE_ISE')]
     E = [

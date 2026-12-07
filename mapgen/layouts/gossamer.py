@@ -147,7 +147,8 @@ def build():
         if c.walkable(43, y):
             E.append({'type': 'event', 'name': 'Juno at the Veil %d' % (i + 1), 'at': [43, y], 'pages': [
                 {'cond': {'switch': 'CH1_ORCHARD_DONE'}, 'trigger': 'touch', 'commands': once(524, 'GLASS', [
-                    "(A shimmer hangs between two trees. Beyond it, the trunks are clear crystal.)",
+                    {'script': 'pfm_flash(180, 225, 255, 10, 110)'},
+                    "A shimmer hangs between two trees. Beyond it, the trunks are clear crystal.",
                     say('JUNO', 'sad', "That's the Glasswood. It was three fields away at midwinter.")])}]})
     E.append({'type': 'npc', 'name': 'Silk-picker', 'at': P['picker'], 'sprite': 'NPC 11', 'dir': 'up', 'move': 'random',
               'text': "Silk-picker: Don't cut the low strands, they're this year's. Cut the high ones. No, higher. No— you know what, I'll do it."})

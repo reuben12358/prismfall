@@ -111,14 +111,18 @@ events:
     commands:
     - if: '!pfm?(:ch5_teo_reedholms) && (!defined?(pf_choice) || pf_choice(:ch4_teo) != :report)'
       then:
-      - (A reed-cutter's punt slides out of the reeds. The punter has a cutter's hat pulled low, and a Carvanha noses along beside the hull.)
+      - {se: Anim/Water1}
+      - {script: 'Pokemon.play_cry(:CARVANHA, 0, 75, 100) rescue nil'}
+      - A reed-cutter's punt slides out of the reeds. The punter has a cutter's hat pulled low, and a Carvanha noses along beside the hull.
       - '\pf[TEO,smug]Teo: Don''t wave. You''ll make me look like I''ve got friends.'
       - if: defined?(pf_choice) && pf_choice(:ch4_teo) == :confront
         then: ['\pf[TEO,smug]Teo: Mari says you sat in the kitchen with her. Nobody sits in the kitchen with her when she''s like that. Not even me. ...Thanks.']
         else: ['\pf[TEO,smug]Teo: You told the Lattice man you didn''t see my face. You were a foot from my face. I owe you. The Hollow pay their debts. Eventually.
             In eels.']
       - '\pf[TEO,sad]Teo: Tell her I''m eating. Don''t tell her where.'
-      - (The punt slides quietly back into the reeds.)
+      - {se: Anim/Water1}
+      - {wait: 12}
+      - The punt slides quietly back into the reeds.
       - {script: 'pfm_set(:ch5_teo_reedholms)'}
       else: []
 - type: event
@@ -130,14 +134,18 @@ events:
     commands:
     - if: '!pfm?(:ch5_teo_reedholms) && (!defined?(pf_choice) || pf_choice(:ch4_teo) != :report)'
       then:
-      - (A reed-cutter's punt slides out of the reeds. The punter has a cutter's hat pulled low, and a Carvanha noses along beside the hull.)
+      - {se: Anim/Water1}
+      - {script: 'Pokemon.play_cry(:CARVANHA, 0, 75, 100) rescue nil'}
+      - A reed-cutter's punt slides out of the reeds. The punter has a cutter's hat pulled low, and a Carvanha noses along beside the hull.
       - '\pf[TEO,smug]Teo: Don''t wave. You''ll make me look like I''ve got friends.'
       - if: defined?(pf_choice) && pf_choice(:ch4_teo) == :confront
         then: ['\pf[TEO,smug]Teo: Mari says you sat in the kitchen with her. Nobody sits in the kitchen with her when she''s like that. Not even me. ...Thanks.']
         else: ['\pf[TEO,smug]Teo: You told the Lattice man you didn''t see my face. You were a foot from my face. I owe you. The Hollow pay their debts. Eventually.
             In eels.']
       - '\pf[TEO,sad]Teo: Tell her I''m eating. Don''t tell her where.'
-      - (The punt slides quietly back into the reeds.)
+      - {se: Anim/Water1}
+      - {wait: 12}
+      - The punt slides quietly back into the reeds.
       - {script: 'pfm_set(:ch5_teo_reedholms)'}
       else: []
 - type: event
@@ -149,14 +157,18 @@ events:
     commands:
     - if: '!pfm?(:ch5_teo_reedholms) && (!defined?(pf_choice) || pf_choice(:ch4_teo) != :report)'
       then:
-      - (A reed-cutter's punt slides out of the reeds. The punter has a cutter's hat pulled low, and a Carvanha noses along beside the hull.)
+      - {se: Anim/Water1}
+      - {script: 'Pokemon.play_cry(:CARVANHA, 0, 75, 100) rescue nil'}
+      - A reed-cutter's punt slides out of the reeds. The punter has a cutter's hat pulled low, and a Carvanha noses along beside the hull.
       - '\pf[TEO,smug]Teo: Don''t wave. You''ll make me look like I''ve got friends.'
       - if: defined?(pf_choice) && pf_choice(:ch4_teo) == :confront
         then: ['\pf[TEO,smug]Teo: Mari says you sat in the kitchen with her. Nobody sits in the kitchen with her when she''s like that. Not even me. ...Thanks.']
         else: ['\pf[TEO,smug]Teo: You told the Lattice man you didn''t see my face. You were a foot from my face. I owe you. The Hollow pay their debts. Eventually.
             In eels.']
       - '\pf[TEO,sad]Teo: Tell her I''m eating. Don''t tell her where.'
-      - (The punt slides quietly back into the reeds.)
+      - {se: Anim/Water1}
+      - {wait: 12}
+      - The punt slides quietly back into the reeds.
       - {script: 'pfm_set(:ch5_teo_reedholms)'}
       else: []
 - type: event

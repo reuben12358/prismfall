@@ -128,7 +128,7 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[788]\n  pbMessage(_INTL(\"The rusted spur brake stands open — the old Nadir ore cart rests snug against the west buffer stop.\"\
-        ))\nelse\n  pbMessage(_INTL(\"(A rusted iron brake lever locks an old Nadir ore cart on the closed upper spur.)\"))\n  if pbConfirmMessage(_INTL(\"Throw the\
+        ))\nelse\n  pbMessage(_INTL(\"A rusted iron brake lever locks an old Nadir ore cart on the closed upper spur.\"))\n  if pbConfirmMessage(_INTL(\"Throw the\
         \ brake lever and send the runaway cart rattling down the closed spur?\"))\n    pbSEPlay(\"Switch\", 90, 90) rescue nil\n    pbMessage(_INTL(\"CLANG-RATTLE-CRASH!\
         \ The ore cart rockets down the closed rail and smashes a rotted bulkhead at the buffer stop!\"))\n    pbMessage(_INTL(\"Spilling out of the old Nadir smuggling\
         \ cache are a gleaming Metal Coat and a heavy Iron Ball!\"))\n    pbReceiveItem(:METALCOAT)\n    pbReceiveItem(:IRONBALL)\n    $game_switches[788] = true\n\

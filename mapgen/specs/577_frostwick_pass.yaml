@@ -878,7 +878,9 @@ events:
   - graphic: {sprite: Followers/SNORUNT, dir: down}
     trigger: action
     move: fixed
-    commands: [(It is pretending very hard to be a snowman.)]
+    commands:
+    - {script: 'Pokemon.play_cry(:SNORUNT, 0, 75, 105) rescue nil'}
+    - It is pretending very hard to be a snowman.
 - type: event
   name: Avalanche fence
   at: [56, 62]
@@ -908,7 +910,7 @@ events:
   at: [58, 18]
   pages:
   - trigger: action
-    commands: ['(Behind the frozen fall, a hollow: carvings of a forester and a huscarl, their hands joined, and a bell on a ribbon.)']
+    commands: ['Behind the frozen fall, a hollow: carvings of a forester and a huscarl, their hands joined, and a bell on a ribbon.']
 - type: item
   at: [59, 20]
   item: SOOTHEBELL

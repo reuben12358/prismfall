@@ -63,7 +63,7 @@ events:
   pages:
   - trigger: touch
     commands:
-    - (Chalk cliffs worn by the sea into arches as fine as lace. The path goes through three of them. Well -- two and a half.)
+    - Chalk cliffs worn by the sea into arches as fine as lace. The path goes through three of them. Well -- two and a half.
     - '\pf[JUNO,happy]Juno: The Briarwick weavers copy these cliffs for their lace. Not the other way round. The sea did it first.'
     - '\pf[JUNO,happy]Juno: The sea does most things first. It''s very annoying of it.'
     - selfswitch: [A, true]
@@ -162,7 +162,9 @@ events:
       cancel: 2
       branches:
       - ['\pf[JUNO,deadpan]Juno: No. But they haven''t fallen in, have they.']
-      - - (You sit. Juno sits. A Wingull lands on the end of the bench. Nobody says anything for a while. The sea does most of the talking.)
+      - - {se: Anim/Wind1}
+        - {script: 'Pokemon.play_cry(:WINGULL, 0, 70, 105) rescue nil'}
+        - You sit. Juno sits. A Wingull lands on the end of the bench. Nobody says anything for a while. The sea does most of the talking.
         - '\pf[JUNO,neutral]Juno: ...This is nice. I don''t get to sit. I''m always going somewhere with a basket.'
         - '\pf[JUNO,happy]Juno: Right! That''s enough nice! Saltmere!'
         - {heal: true}
@@ -171,7 +173,7 @@ events:
   at: [44, 15]
   pages:
   - trigger: action
-    commands: ['(The third arch. Its span fell in a winter storm before anyone alive was born, and took the old way up onto the down with it.)']
+    commands: ['The third arch. Its span fell in a winter storm before anyone alive was born, and took the old way up onto the down with it.']
 - type: item
   at: [44, 10]
   item: PEARL
@@ -182,7 +184,7 @@ events:
   at: [22, 8]
   pages:
   - trigger: action
-    commands: ['(A hollow on the down, hidden by gorse: a whole field of sea-pinks. On clear mornings, they say, the Flabebe come to dance here.)']
+    commands: ['A hollow on the down, hidden by gorse: a whole field of sea-pinks. On clear mornings, they say, the Flabebe come to dance here.']
 - type: item
   at: [121, 41]
   item: POTION

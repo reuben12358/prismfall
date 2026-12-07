@@ -51,8 +51,9 @@ events:
     commands:
     - if: '!pfm?(:brassfall_arrival)'
       then:
-      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
-        cold.)'
+      - {se: Anim/Wind1}
+      - 'A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
+        cold.'
       - 'Lockmaster Garrow: The Locks lift the Ebb''s boats onto the Crownland. Or they would, if the boats were moving.'
       - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s store.'
       - 'Lockmaster Garrow: It''s perfectly good money!'
@@ -70,8 +71,9 @@ events:
     commands:
     - if: '!pfm?(:brassfall_arrival)'
       then:
-      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
-        cold.)'
+      - {se: Anim/Wind1}
+      - 'A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
+        cold.'
       - 'Lockmaster Garrow: The Locks lift the Ebb''s boats onto the Crownland. Or they would, if the boats were moving.'
       - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s store.'
       - 'Lockmaster Garrow: It''s perfectly good money!'
@@ -89,8 +91,9 @@ events:
     commands:
     - if: '!pfm?(:brassfall_arrival)'
       then:
-      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
-        cold.)'
+      - {se: Anim/Wind1}
+      - 'A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
+        cold.'
       - 'Lockmaster Garrow: The Locks lift the Ebb''s boats onto the Crownland. Or they would, if the boats were moving.'
       - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s store.'
       - 'Lockmaster Garrow: It''s perfectly good money!'
@@ -108,8 +111,9 @@ events:
     commands:
     - if: '!pfm?(:brassfall_arrival)'
       then:
-      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
-        cold.)'
+      - {se: Anim/Wind1}
+      - 'A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
+        cold.'
       - 'Lockmaster Garrow: The Locks lift the Ebb''s boats onto the Crownland. Or they would, if the boats were moving.'
       - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s store.'
       - 'Lockmaster Garrow: It''s perfectly good money!'
@@ -127,8 +131,9 @@ events:
     commands:
     - if: '!pfm?(:brassfall_arrival)'
       then:
-      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
-        cold.)'
+      - {se: Anim/Wind1}
+      - 'A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
+        cold.'
       - 'Lockmaster Garrow: The Locks lift the Ebb''s boats onto the Crownland. Or they would, if the boats were moving.'
       - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s store.'
       - 'Lockmaster Garrow: It''s perfectly good money!'
@@ -146,8 +151,9 @@ events:
     commands:
     - if: '!pfm?(:brassfall_arrival)'
       then:
-      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
-        cold.)'
+      - {se: Anim/Wind1}
+      - 'A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
+        cold.'
       - 'Lockmaster Garrow: The Locks lift the Ebb''s boats onto the Crownland. Or they would, if the boats were moving.'
       - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s store.'
       - 'Lockmaster Garrow: It''s perfectly good money!'
@@ -165,8 +171,9 @@ events:
     commands:
     - if: '!pfm?(:brassfall_arrival)'
       then:
-      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
-        cold.)'
+      - {se: Anim/Wind1}
+      - 'A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
+        cold.'
       - 'Lockmaster Garrow: The Locks lift the Ebb''s boats onto the Crownland. Or they would, if the boats were moving.'
       - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s store.'
       - 'Lockmaster Garrow: It''s perfectly good money!'
@@ -184,8 +191,9 @@ events:
     commands:
     - if: '!pfm?(:brassfall_arrival)'
       then:
-      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
-        cold.)'
+      - {se: Anim/Wind1}
+      - 'A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
+        cold.'
       - 'Lockmaster Garrow: The Locks lift the Ebb''s boats onto the Crownland. Or they would, if the boats were moving.'
       - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s store.'
       - 'Lockmaster Garrow: It''s perfectly good money!'
@@ -203,8 +211,9 @@ events:
     commands:
     - if: '!pfm?(:brassfall_arrival)'
       then:
-      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
-        cold.)'
+      - {se: Anim/Wind1}
+      - 'A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
+        cold.'
       - 'Lockmaster Garrow: The Locks lift the Ebb''s boats onto the Crownland. Or they would, if the boats were moving.'
       - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s store.'
       - 'Lockmaster Garrow: It''s perfectly good money!'
@@ -222,8 +231,9 @@ events:
     commands:
     - if: '!pfm?(:brassfall_arrival)'
       then:
-      - '(A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
-        cold.)'
+      - {se: Anim/Wind1}
+      - 'A town built up the face of a frozen waterfall: lock after lock of brass and timber, lift-cages hanging on chains, and everyone''s breath smoking in the
+        cold.'
       - 'Lockmaster Garrow: The Locks lift the Ebb''s boats onto the Crownland. Or they would, if the boats were moving.'
       - 'Union Steward Gunnhild: The Locks lift what we cut. Ice goes up, scrip comes down. Meridian pays us in scrip, and scrip''s only good at Meridian''s store.'
       - 'Lockmaster Garrow: It''s perfectly good money!'

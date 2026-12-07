@@ -160,9 +160,10 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "$game_switches[566] = !$game_switches[566]\npbSEPlay(\"Switch\", 85, 80)\nif $game_switches[566]\n  pbMessage(_INTL(\"(BONG! The Reversal Bell turns\
-        \ the Depths' gravity upside down! Now the Eastern Mirror-Stone gleams bright enough to lock in place.)\"))\nelse\n  pbMessage(_INTL(\"(BONG! The Reversal\
-        \ Bell restores normal gravity! Now the Western Mirror-Stone gleams bright enough to lock in place.)\"))\nend"}
+    - {script: "$game_switches[566] = !$game_switches[566]\npbSEPlay(\"Anim/HealBell\", 85, 70) rescue pbSEPlay(\"Switch\", 85, 80)\npfm_shake(4, 10, 12)\npfm_flash(180,\
+        \ 140, 255, 12, 160)\nif $game_switches[566]\n  pbMessage(_INTL(\"The Reversal Bell tolls, turning the Depths' gravity upside down! Now the Eastern Mirror-Stone\
+        \ gleams bright enough to lock in place.\"))\nelse\n  pbMessage(_INTL(\"The Reversal Bell tolls, restoring normal gravity! Now the Western Mirror-Stone gleams\
+        \ bright enough to lock in place.\"))\nend"}
 - type: event
   name: West Mirror-Stone Plate
   at: [10, 27]
@@ -172,8 +173,8 @@ events:
     - {script: "if $game_switches[567]\n  pbMessage(_INTL(\"The Western Mirror-Stone is already locked cleanly onto its normal-gravity pedestal.\"))\nelsif $game_switches[566]\n\
         \  pbMessage(_INTL(\"Gravity is inverted right now — the Western Mirror-Stone floats stubbornly off its socket! Ring the Central Reversal Bell first.\"))\n\
         else\n  $game_switches[567] = true\n  pbSEPlay(\"Mining reveal\", 85, 100)\n  pbMessage(_INTL(\"You slide the Western Mirror-Stone onto its socket! Its inverted\
-        \ twin clicks above the ceiling.\"))\n  if $game_switches[568]\n    $game_switches[569] = true\n    pbMessage(_INTL(\"(Both Mirror-Stones lock in unison!\
-        \ The NE Distortion Seal on the upper arena shimmers open!)\"))\n  end\nend"}
+        \ twin clicks above the ceiling.\"))\n  if $game_switches[568]\n    $game_switches[569] = true\n    pfm_shake(3, 8, 12)\n    pfm_flash(200, 170, 255, 14,\
+        \ 180)\n    pbMessage(_INTL(\"Both Mirror-Stones lock in unison! The NE Distortion Seal on the upper arena shimmers open!\"))\n  end\nend"}
 - type: event
   name: East Mirror-Stone Plate
   at: [43, 27]
@@ -183,8 +184,8 @@ events:
     - {script: "if $game_switches[568]\n  pbMessage(_INTL(\"The Eastern Mirror-Stone is already locked cleanly onto its inverted-gravity pedestal.\"))\nelsif !$game_switches[566]\n\
         \  pbMessage(_INTL(\"The Eastern Mirror-Stone hangs inverted above its socket! Ring the Central Reversal Bell to flip gravity first.\"))\nelse\n  $game_switches[568]\
         \ = true\n  pbSEPlay(\"Mining reveal\", 85, 100)\n  pbMessage(_INTL(\"Under inverted gravity, the Eastern Mirror-Stone settles flush into its mirror socket!\"\
-        ))\n  if $game_switches[567]\n    $game_switches[569] = true\n    pbMessage(_INTL(\"(Both Mirror-Stones lock in unison! The NE Distortion Seal on the upper\
-        \ arena shimmers open!)\"))\n  end\nend"}
+        ))\n  if $game_switches[567]\n    $game_switches[569] = true\n    pfm_shake(3, 8, 12)\n    pfm_flash(200, 170, 255, 14, 180)\n    pbMessage(_INTL(\"Both Mirror-Stones\
+        \ lock in unison! The NE Distortion Seal on the upper arena shimmers open!\"))\n  end\nend"}
 - type: event
   name: Distortion Seal Mirror
   at: [36, 7]
@@ -193,11 +194,12 @@ events:
     commands:
     - {script: "if !$game_switches[569]\n  pbMessage(_INTL(\"THE DISTORTION SEAL — Locked by two Mirror-Stones across opposite gravities. Seat the West Stone under\
         \ normal gravity, ring the Central Reversal Bell, then seat the East Stone.\"))\nelse\n  if !$bag.has?(:GRISEOUSORB) && GameData::Item.exists?(:GRISEOUSORB)\n\
-        \    pbMessage(_INTL(\"(The unsealed Distortion Mirror yields a pulsing crystalline orb of inverted twilight!)\"))\n    pbReceiveItem(:GRISEOUSORB)\n  end\n\
-        \  if $game_switches[160] && pbRgssExists?(\"Data/Map910.rxdata\")\n    if pbConfirmMessage(_INTL(\"The post-game Distortion Core (910) answers through the\
-        \ mended seal. Step into the Core?\"))\n      pbSEPlay(\"Door enter\", 80, 100)\n      pbFadeOutIn do\n        $game_temp.player_new_map_id = 910\n      \
-        \  $game_temp.player_new_x = 21\n        $game_temp.player_new_y = 38\n        $game_temp.player_new_direction = 8\n        $scene.transfer_player\n     \
-        \ end\n    end\n  else\n    pbMessage(_INTL(\"Through the open Distortion Seal you glimpse an even deeper Core waiting beyond the Festival.\"))\n  end\nend"}
+        \    pbSEPlay(\"Mining reveal\", 85, 110) rescue nil\n    pfm_flash(190, 150, 255, 14, 180)\n    pbMessage(_INTL(\"The unsealed Distortion Mirror yields a\
+        \ pulsing crystalline orb of inverted twilight!\"))\n    pbReceiveItem(:GRISEOUSORB)\n  end\n  if $game_switches[160] && pbRgssExists?(\"Data/Map910.rxdata\"\
+        )\n    if pbConfirmMessage(_INTL(\"The post-game Distortion Core (910) answers through the mended seal. Step into the Core?\"))\n      pbSEPlay(\"Door enter\"\
+        , 80, 100)\n      pbFadeOutIn do\n        $game_temp.player_new_map_id = 910\n        $game_temp.player_new_x = 21\n        $game_temp.player_new_y = 38\n\
+        \        $game_temp.player_new_direction = 8\n        $scene.transfer_player\n      end\n    end\n  else\n    pbMessage(_INTL(\"Through the open Distortion\
+        \ Seal you glimpse an even deeper Core waiting beyond the Festival.\"))\n  end\nend"}
 - type: event
   name: Reverse Depths Reflection
   at: [43, 29]

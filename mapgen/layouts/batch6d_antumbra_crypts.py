@@ -636,10 +636,10 @@ def build_743():
 
     # Six-Winged Shadow Reflections (Giratina foreshadowing at water reflections — `pf_reflection_shade`!)
     E.append(P6A._npc('Watching Shade Reflection W', [32, 31], 'pf_reflection_shade', 'right', [
-        '(In the glossy surface of the uphill stream, six black wings fold once at the edge of your reflection — and vanish the instant you look straight at the water.)',
+        'In the glossy surface of the uphill stream, six black wings fold once at the edge of your reflection — and vanish the instant you look straight at the water.',
     ], opacity=130))
     E.append(P6A._npc('Watching Shade Reflection E', [44, 31], 'pf_reflection_shade', 'left', [
-        '(Across the brass lantern reflection, a silhouette crowned with six shadowy ribs watches from the far side of the Glass.)',
+        'Across the brass lantern reflection, a silhouette crowned with six shadowy ribs watches from the far side of the Glass.',
     ], opacity=130))
 
     # CANON TRIAL QUEST HOOK: `AN_UMBRELLA` ("It Keeps the Rain In" -> `AN_HATENNA`) on East Bluff Pavilion!
@@ -652,8 +652,10 @@ def build_743():
         '  pbMessage(_INTL("Man with Umbrella: My umbrella keeps the rain IN. I tried holding it upside-down and that just kept the rain UP!"))\n'
         '  ch = pbMessage(_INTL("How do you fix an umbrella on the Antumbra Threshold?"), [_INTL("Open it indoors (which is outdoors here)"), _INTL("Turn it inside out")], 1)\n'
         '  if ch == 0\n'
+        '    pbSEPlay("Mining ping", 75, 140) rescue nil\n'
+        '    pfm_flash(210, 235, 255, 8, 120)\n'
         '    Pokemon.play_cry(:HATENNA)\n'
-        '    pbMessage(_INTL("(POP! Opening it under the pavilion eaves makes the miniature raincloud blink — a shy Hatenna hops out of the umbrella spokes, happy for the quiet!)"))\n'
+        '    pbMessage(_INTL("Opening it under the pavilion eaves makes the miniature raincloud blink — a shy Hatenna hops out of the umbrella spokes, happy for the quiet!"))\n'
         '    pbMessage(_INTL("Man with Umbrella: Well I\'ll be! That little Hatenna was hiding from the Threshold\'s echoes inside my ribs! Here, take this Spell Tag for your trouble."))\n'
         '    pbReceiveItem(:SPELLTAG)\n'
         f'    $game_switches[{S_UMBRELLA_743}] = true\n'
@@ -929,24 +931,24 @@ def build_768():
 
     # Canon Dream Mirages of the Fixed Sleepers (`story/33_SCRIPT_CH14.md` L402 — translucent opacity=145!)
     E.append(P6A._npc('Wedding Mirage Bride', [32, 30], 'NPC 08', 'right', [
-        '(A translucent mirage floats silently in the moonlit plaza: a miner\'s wedding from ten summers ago, ribbons drifting without wind.)',
-        '(Nobody in the Dreaming Quarter knows how to wake the Fixed sleepers yet — their dreams simply play on in the Bleed.)',
+        'A translucent mirage floats silently in the moonlit plaza: a miner\'s wedding from ten summers ago, ribbons drifting without wind.',
+        'Nobody in the Dreaming Quarter knows how to wake the Fixed sleepers yet — their dreams simply play on in the Bleed.',
     ], opacity=145))
     E.append(P6A._npc('Wedding Mirage Groom', [34, 30], 'NPC 14', 'left', [
-        '(The translucent groom raises a paper lantern that casts no light, bowing silently toward a bride made of silver mist.)',
+        'The translucent groom raises a paper lantern that casts no light, bowing silently toward a bride made of silver mist.',
     ], opacity=145))
     E.append(P6A._npc('Cave-In Memory Echo', [42, 32], 'NPC 20', 'up', [
-        '(A pale mirage of a foreman braces a fallen timber that isn\'t there, mouthing a warning with no sound.)',
+        'A pale mirage of a foreman braces a fallen timber that isn\'t there, mouthing a warning with no sound.',
     ], opacity=145))
     E.append(P6A._npc('Old Hound Mirage', [24, 30], 'Followers/HOUNDSTONE', 'right', [
-        '(A faint spectral hound sits faithfully on a ruined doorstep, tail wagging slowly for a master who slept through the Glassfall.)',
+        'A faint spectral hound sits faithfully on a ruined doorstep, tail wagging slowly for a master who slept through the Glassfall.',
     ], opacity=150))
 
     # CANON EVENTMON: Static `Komala` (Lv 60, Comatose) in Hammock Nook on West Terrace (`story/33_SCRIPT_CH14.md` L402!)
     E.append(_static_wild_event(
         'Dreaming Komala', [8, 31], 'KOMALA', 60, S_KOMALA_768,
         [
-            '(Swinging lazily in a woven hammock strung between two pit-props: a peacefully snoring Komala.)',
+            'Swinging lazily in a woven hammock strung between two pit-props: a peacefully snoring Komala.',
             'It is the only thing on the entire Dreaming Quarter that is asleep on purpose!',
         ],
         'Komala hugs its log tightly and drifts off into a contented nap.',
@@ -957,7 +959,7 @@ def build_768():
     # CANON COLLECTIBLE: Glassfall Sliver (Ch14 #4) in a Sleeping Miner's Open Hand Mirage on NW Terrace!
     E.append(_sliver_event(
         S_SLIVER_768, 4, [14, 13],
-        '(Before the old mine mouth, a translucent mirage of a sleeping miner holds out an open palm — and the Glassfall Sliver resting in it is warm and solid!)',
+        'Before the old mine mouth, a translucent mirage of a sleeping miner holds out an open palm — and the Glassfall Sliver resting in it is warm and solid!',
         'You gently lift the Glassfall Sliver from the dreaming miner\'s hand; the mirage closes its fingers and smiles.',
         'The faint outline of the sleeping miner rests peacefully beside the quiet mine mouth.',
         name='Dreaming Miner Hand Sliver',
@@ -1133,7 +1135,7 @@ def build_804():
     P6A._warp_strip(
         E, 'South Exit to Noonless Road', [(x, 42) for x in (23, 24, 25)],
         800, 36, 4, 'down', se='Door exit',
-        blocked='Barrow Watch-Stone: The Noonless Road outside stands forever at a quarter to noon (Map 800 pending). Continue deep into the Barrow Sanctum north!'
+        blocked='Barrow Watch-Stone: The Noonless Road outside stands forever at a quarter to noon. Continue deep into the Barrow Sanctum north!'
     )
 
     # LIVE NORTH SANCTUM STAIR -> 805 BARROW SANCTUM `(19, 29, 'up')` (gated by Twin Vigil Braziers!)
@@ -1141,8 +1143,10 @@ def build_804():
         f'if $game_switches[{S_VIGIL_BRAZIER_W}] && $game_switches[{S_VIGIL_BRAZIER_E}]\n'
         f'  if !$game_switches[{S_BARROW_SEAL_OPEN}]\n'
         f'    $game_switches[{S_BARROW_SEAL_OPEN}] = true\n'
-        '    pbSEPlay("Mining reveal", 85, 100)\n'
-        '    pbMessage(_INTL("(Both Vigil Braziers resonate across the nave! The ancient Warden seal yields, opening the descent into the Barrow Sanctum!)"))\n'
+        '    pbSEPlay("Mining reveal", 85, 100) rescue nil\n'
+        '    pfm_shake(3, 8, 12)\n'
+        '    pfm_flash(190, 220, 255, 12, 160)\n'
+        '    pbMessage(_INTL("Both Vigil Braziers resonate across the nave! The ancient Warden seal yields, opening the descent into the Barrow Sanctum!"))\n'
         '  end\n'
         + '  ' + P6A._transfer_rb(805, 19, 29, 'up', se='Door enter').replace('\n', '\n  ') + '\n'
         'else\n'
@@ -1163,12 +1167,17 @@ def build_804():
             f'  pbMessage(_INTL("The {side_lbl} Vigil Brazier burns with pale indigo flame in honor of the buried Wardens."))\n'
             'else\n'
             f'  $game_switches[{sw_self}] = true\n'
-            '  pbSEPlay("Switch", 85, 100)\n'
+            '  pbSEPlay("Anim/Fire2", 80, 110) rescue nil\n'
+            '  pfm_flash(160, 200, 255, 10, 130)\n'
             f'  pbMessage(_INTL("You kindle the {side_lbl} Vigil Brazier! Cold blue fire leaps up and echoes through the stone vaults."))\n'
             f'  if $game_switches[{sw_other}]\n'
-            '    pbMessage(_INTL("(Far to the north, a heavy stone latch slides open — the Barrow Sanctum stairs are now unsealed!)"))\n'
+            '    pbSEPlay("Door slide", 85, 65) rescue nil\n'
+            '    pfm_shake(3, 8, 14)\n'
+            '    pfm_flash(190, 225, 255, 12, 160)\n'
+            '    pbMessage(_INTL("Far to the north, a heavy stone latch slides open — the Barrow Sanctum stairs are now unsealed!"))\n'
             '  else\n'
-            '    pbMessage(_INTL("(One half of the northern Sanctum seal softens; the opposite gallery\'s Vigil Brazier still waits dark.)"))\n'
+            '    pbSEPlay("Mining ping", 70, 95) rescue nil\n'
+            '    pbMessage(_INTL("One half of the northern Sanctum seal softens; the opposite gallery\'s Vigil Brazier still waits dark."))\n'
             '  end\n'
             'end'
         )
@@ -1220,7 +1229,7 @@ def build_804():
     E.append(P6A._sign('Aldous Gravestone', [40, 13],
                        'WEATHERED BARROW STONE — "ALDOUS (AF 211) — who said hello. Every evening at six."'))
     E.append(P6A._npc('Revenant Lord Faraday', [37, 18], 'NPC 14', 'left', [
-        '(A translucent nobleman in a frost-dusted coat bows deeply beside the eastern Warden alcoves.)',
+        'A translucent nobleman in a frost-dusted coat bows deeply beside the eastern Warden alcoves.',
         'Revenant Lord Faraday: Three centuries of Wardens rest beneath these grey-glass Plate replicas. Kindle both southern Vigil Braziers, living traveller, and the Sanctum north will receive you.',
     ], opacity=150))
     E.append(P6B._trainer_event(
@@ -1751,11 +1760,13 @@ def build_806():
     # BFS-PROVEN REVERSAL BELL & TWIN MIRROR-STONE PUZZLE (`S566..S569` -> Postgame Rift to 910!)
     bell_806_rb = (
         f'$game_switches[{S_REV_FLIP}] = !$game_switches[{S_REV_FLIP}]\n'
-        'pbSEPlay("Switch", 85, 80)\n'
+        'pbSEPlay("Anim/HealBell", 85, 70) rescue pbSEPlay("Switch", 85, 80)\n'
+        'pfm_shake(4, 10, 12)\n'
+        'pfm_flash(180, 140, 255, 12, 160)\n'
         f'if $game_switches[{S_REV_FLIP}]\n'
-        '  pbMessage(_INTL("(BONG! The Reversal Bell turns the Depths\' gravity upside down! Now the Eastern Mirror-Stone gleams bright enough to lock in place.)"))\n'
+        '  pbMessage(_INTL("The Reversal Bell tolls, turning the Depths\' gravity upside down! Now the Eastern Mirror-Stone gleams bright enough to lock in place."))\n'
         'else\n'
-        '  pbMessage(_INTL("(BONG! The Reversal Bell restores normal gravity! Now the Western Mirror-Stone gleams bright enough to lock in place.)"))\n'
+        '  pbMessage(_INTL("The Reversal Bell tolls, restoring normal gravity! Now the Western Mirror-Stone gleams bright enough to lock in place."))\n'
         'end'
     )
     E.append({'type': 'event', 'name': 'Reversal Bell', 'at': [27, 27], 'pages': [{'trigger': 'action', 'commands': [{'script': bell_806_rb}]}]})
@@ -1771,7 +1782,9 @@ def build_806():
         '  pbMessage(_INTL("You slide the Western Mirror-Stone onto its socket! Its inverted twin clicks above the ceiling."))\n'
         f'  if $game_switches[{S_REV_PLATE_E}]\n'
         f'    $game_switches[{S_REV_SEAL}] = true\n'
-        '    pbMessage(_INTL("(Both Mirror-Stones lock in unison! The NE Distortion Seal on the upper arena shimmers open!)"))\n'
+        '    pfm_shake(3, 8, 12)\n'
+        '    pfm_flash(200, 170, 255, 14, 180)\n'
+        '    pbMessage(_INTL("Both Mirror-Stones lock in unison! The NE Distortion Seal on the upper arena shimmers open!"))\n'
         '  end\n'
         'end'
     )
@@ -1786,7 +1799,9 @@ def build_806():
         '  pbMessage(_INTL("Under inverted gravity, the Eastern Mirror-Stone settles flush into its mirror socket!"))\n'
         f'  if $game_switches[{S_REV_PLATE_W}]\n'
         f'    $game_switches[{S_REV_SEAL}] = true\n'
-        '    pbMessage(_INTL("(Both Mirror-Stones lock in unison! The NE Distortion Seal on the upper arena shimmers open!)"))\n'
+        '    pfm_shake(3, 8, 12)\n'
+        '    pfm_flash(200, 170, 255, 14, 180)\n'
+        '    pbMessage(_INTL("Both Mirror-Stones lock in unison! The NE Distortion Seal on the upper arena shimmers open!"))\n'
         '  end\n'
         'end'
     )
@@ -1798,7 +1813,9 @@ def build_806():
         '  pbMessage(_INTL("THE DISTORTION SEAL — Locked by two Mirror-Stones across opposite gravities. Seat the West Stone under normal gravity, ring the Central Reversal Bell, then seat the East Stone."))\n'
         'else\n'
         '  if !$bag.has?(:GRISEOUSORB) && GameData::Item.exists?(:GRISEOUSORB)\n'
-        '    pbMessage(_INTL("(The unsealed Distortion Mirror yields a pulsing crystalline orb of inverted twilight!)"))\n'
+        '    pbSEPlay("Mining reveal", 85, 110) rescue nil\n'
+        '    pfm_flash(190, 150, 255, 14, 180)\n'
+        '    pbMessage(_INTL("The unsealed Distortion Mirror yields a pulsing crystalline orb of inverted twilight!"))\n'
         '    pbReceiveItem(:GRISEOUSORB)\n'
         '  end\n'
         f'  if $game_switches[{S_POSTGAME}] && pbRgssExists?("Data/Map910.rxdata")\n'

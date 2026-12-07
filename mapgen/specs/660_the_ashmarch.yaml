@@ -230,9 +230,9 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[787]\n  pbMessage(_INTL(\"The low iron crawl-arch opens onto the legion's hidden ash-sweepers' underpass — empty save for broom\
-        \ racks and soot.\"))\nelse\n  pbMessage(_INTL(\"(Tucked beneath the mile-fort embankment is a narrow sweepers' tunnel the legion uses to march unseen under\
-        \ the Ashmarch!)\"))\n  pbMessage(_INTL(\"Hanging beside a lantern hook inside the arch is a sturdy pair of Safety Goggles!\"))\n  pbReceiveItem(:SAFETYGOGGLES)\n\
-        \  $game_switches[787] = true\nend"}
+        \ racks and soot.\"))\nelse\n  pbSEPlay(\"Door slide\", 75, 85) rescue nil\n  pbMessage(_INTL(\"Tucked beneath the mile-fort embankment is a narrow sweepers'\
+        \ tunnel the legion uses to march unseen under the Ashmarch!\"))\n  pbMessage(_INTL(\"Hanging beside a lantern hook inside the arch is a sturdy pair of Safety\
+        \ Goggles!\"))\n  pbReceiveItem(:SAFETYGOGGLES)\n  $game_switches[787] = true\nend"}
 - type: trainer
   name: Hiker Tuff
   at: [100, 35]
