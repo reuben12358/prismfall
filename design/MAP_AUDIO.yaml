@@ -59,6 +59,7 @@ maps:
   163: {bgm: "Town - Isenmar", bgs: ""}   # Anglers' Guild
   164: {bgm: "Town - Isenmar", bgs: ""}   # Reyes House
   165: {bgm: "Town - Isenmar", bgs: ""}   # Net-mender's House
+  166: {bgm: "Theme - Hollow", bgs: "Drip - Nadir", bgs_volume: 45, rain: false}   # Reyes Cellar (Hollow cell)
   167: {bgm: "Town - Isenmar", bgs: "Saltmere Harbor", bgs_volume: 65}   # Ebbmouth - Mill Quay
   168: {bgm: "Town - Isenmar", bgs: ""}   # The Net Loft
   170: {bgm: "Gym - Warden Hall", bgs: ""}   # Tidelock Gym - Lock Hall
@@ -70,6 +71,7 @@ maps:
   181: {bgm: "Town - Nadir", bgs: "Machinery - Zenith", bgs_volume: 65}   # Lumen City - The Lowlight
   182: {bgs: ""}   # Lumen Pokémon Center
   183: {bgs: ""}   # Lumen Arcade 1F
+  184: {bgs: ""}   # Lumen Arcade Dept. Store 2F
   185: {bgm: "Theme - Meridian", bgs: "Machinery - Zenith", bgs_volume: 40, rain: false}   # Meridian Spire - Lobby
   186: {bgm: "Theme - Meridian", bgs: ""}   # Meridian Spire - Gala Hall
   187: {bgm: "Town - Zenith", bgs: ""}   # Glide Cycles
@@ -79,6 +81,13 @@ maps:
   191: {bgm: "Gym - Warden Hall", bgs: "Machinery - Zenith", bgs_volume: 50, rain: false}   # Circuit Gym - Breadboard Hall
   192: {bgm: "Gym - Warden Hall", bgs: "Machinery - Zenith", bgs_volume: 55, rain: false}   # Circuit Gym - Live Wire Hall
   193: {bgm: "Gym - Warden Hall", bgs: "Machinery - Zenith", bgs_volume: 60, rain: false}   # Circuit Gym - Core
+  194: {bgm: "Town - Zenith", bgs: "Machinery - Zenith", bgs_volume: 50}   # Lumen City - Council Ward
+  195: {bgm: "Town - Zenith", bgs: "Machinery - Zenith", bgs_volume: 55}   # Lumen City - Spire District
+  196: {bgm: "Town - Zenith", bgs: "Wind - Isenmar", bgs_volume: 45}   # Lumen City - Skyport Terrace
+  197: {bgm: "Theme - Accord", bgs: ""}   # Zenith Council Hall - Council Chamber
+  198: {bgm: "Theme - Meridian", bgs: ""}   # Meridian Spire - Executive Gallery
+  199: {bgm: "Theme - Meridian", bgs: "Machinery - Zenith", bgs_volume: 60, rain: false}   # Meridian Spire - Dark Stone Core
+  242: {bgs: ""}   # Cindervault Mart
   255: {bgm: "Route - Ashkaar", bgs: "Lava - Ashkaar", bgs_volume: 75, rain: false}   # Cindervault - Tap Chamber
   280: {bgm: "Town - Elowen", bgs: "Gossamer Deepwood", bgs_volume: 45}   # Verdance - Market Terraces
   281: {bgs: ""}   # Verdance Pokémon Center
@@ -124,10 +133,40 @@ maps:
   579: {bgm: "Route - Isenmar", bgs: "Wind - Isenmar", bgs_volume: 65}   # The Wolfsrime
   582: {bgm: "Town - Zenith", bgs: "Machinery - Zenith", bgs_volume: 40, rain: false}   # Lumen West Gate
   608: {bgm: "Route - Antumbra", bgs: "Glassfall Bleed", bgs_volume: 75}   # The Lowlight (Shattered)
+  743: {bgm: "Route - Antumbra", bgs: "Glassfall Bleed", bgs_volume: 65}   # Antumbra Threshold
+  744: {bgm: "Dungeon - Deep", bgs: "Wind - Isenmar", bgs_volume: 50, rain: false}   # Stormwatch Spire 1F
+  745: {bgm: "Dungeon - Deep", bgs: "Wind - Isenmar", bgs_volume: 60, rain: false}   # Stormwatch Spire 2F
+  746: {bgm: "Mood - Tension", bgs: "Wind - Isenmar", bgs_volume: 75}   # Stormwatch Spire Roof
+  748: {bgm: "Route - Antumbra", bgs: "Glassfall Bleed", bgs_volume: 70}   # The Shattered Sky
+  752: {bgm: "Route - Antumbra", bgs: "Gossamer Deepwood", bgs_volume: 60}   # The Looking-Glass Wood
+  753: {bgm: "Mood - Mystery", bgs: "Glassfall Bleed", bgs_volume: 65}   # Glassmere
+  768: {bgm: "Route - Ossaria", bgs: "Wind - Isenmar", bgs_volume: 45}   # The Dreaming Quarter
+  770: {bgm: "Town - Ossaria", bgs: "Wind - Isenmar", bgs_volume: 45}   # Vigil
+  804: {bgm: "Dungeon - Ruins", bgs: "Drip - Nadir", bgs_volume: 55, rain: false}   # Barrow of the Wardens
+  805: {bgm: "Dungeon - Ruins", bgs: "Glassfall Bleed", bgs_volume: 60, rain: false}   # Barrow Sanctum
+  806: {bgm: "Route - Antumbra", bgs: "Glassfall Bleed", bgs_volume: 75, rain: false}   # Giratina's Reverse Depths
+  820: {bgm: "Route - Nadir", bgs: "Drip - Nadir", bgs_volume: 60, rain: false}   # The Hanging Stair
+  821: {bgm: "Route - Nadir", bgs: "Drip - Nadir", bgs_volume: 70, rain: false}   # The Drownings
+  822: {bgm: "Dungeon - Cave", bgs: "Drip - Nadir", bgs_volume: 75, rain: false}   # Under the Drownings
+  824: {bgm: "Dungeon - Ruins", bgs: "Drip - Nadir", bgs_volume: 65, rain: false}   # Aurelia - Drowned Spires
+  825: {bgm: "Dungeon - Ruins", bgs: "Drip - Nadir", bgs_volume: 55, rain: false}   # Aurelia - Air Halls
+  826: {bgm: "Dungeon - Ruins", bgs: "Glassfall Bleed", bgs_volume: 60, rain: false}   # Aurelia - Gilded Throne Vault
+  828: {bgm: "Route - Nadir", bgs: "Drip - Nadir", bgs_volume: 55, rain: false}   # Ironbloom
+  830: {bgm: "Town - Nadir", bgs: "Drip - Nadir", bgs_volume: 50, rain: false}   # Midstair
+  832: {bgm: "Route - Nadir", bgs: "Glassfall Bleed", bgs_volume: 65, rain: false}   # The Brink
+  838: {bgm: "Mood - Mystery", bgs: ""}   # Accord Archive
+  850: {bgm: "Town - Elowen", bgs: "Gossamer Deepwood", bgs_volume: 55}   # Mothwell
+  900: {bgm: "Route - Isenmar", bgs: "Saltmere Harbor", bgs_volume: 70}   # Hallow Strait
+  901: {bgm: "Dungeon - Cave", bgs: "Drip - Nadir", bgs_volume: 70, rain: false}   # Hallow Strait Seabed
+  905: {bgm: "Route - Borderlands", bgs: "Saltmere Harbor", bgs_volume: 65}   # Shardfall Isles
+  910: {bgm: "Route - Antumbra", bgs: "Glassfall Bleed", bgs_volume: 80, rain: false}   # Antumbra - Distortion Core
   920: {bgm: "War - March", bgs: "War - Distant Battle", bgs_volume: 65}   # The Rimed Sands
+  921: {bgm: "War - March", bgs: "Wind - Isenmar", bgs_volume: 65}   # Skaldfast - Outer Walls
+  922: {bgm: "War - March", bgs: ""}   # Skaldfast - Rime Keep
   924: {bgm: "War - March", bgs: "War - Distant Battle", bgs_volume: 70}   # Ashkaar Siege Camp
   925: {bgm: "War - Battlefield", bgs: "Glassfall Bleed", bgs_volume: 70}   # The Steamline
   926: {bgm: "War - Battlefield", bgs: "War - Distant Battle", bgs_volume: 75}   # The Glass Dunes
+  927: {bgm: "War - March", bgs: "Lava - Ashkaar", bgs_volume: 65}   # Cinder Cape Warfort
   928: {bgm: "War - March", bgs: "War - Distant Battle", bgs_volume: 35, rain: false}   # Ashkaar Siege Camp - Command Pavilion
   929: {bgm: "War - March", bgs: "War - Distant Battle", bgs_volume: 55}   # The Observers' Mesa
   930: {bgm: "Route - Ossaria", bgs: "War - Distant Battle", bgs_volume: 40}   # The Bone-Carters' Camp
@@ -137,5 +176,10 @@ maps:
   954: {bgm: "Mood - Tension", bgs: "Glassfall Bleed", bgs_volume: 50, rain: false}   # Lucent Athenaeum - Court Undercroft (the Fault)
   955: {bgm: "Town - Crownhaven", bgm_volume: 45, bgs: ""}   # The Mindscape - Lower Crownhaven (AF 290)
   956: {bgs: ""}   # The Mindscape - The Chapel (the choir; no music but the note)
+  959: {bgm: "Town - Zenith", bgs: ""}   # Skyport Customs
+  960: {bgm: "Theme - Accord", bgs: ""}   # The Ledger Hall
+  961: {bgm: "Ending - Ruin", bgs: "Glassfall Bleed", bgs_volume: 75}   # Glassed Orchard - Ruin
+  962: {bgm: "Ending - Ruin", bgs: "Lava - Ashkaar", bgs_volume: 65, rain: false}   # Aurelia - Gilded Chain Foundry
+  963: {bgm: "Ending - Ruin", bgs: "Glassfall Bleed", bgs_volume: 80}   # Crownhaven - Ruined Crown
   983: {bgm: "Theme - Meridian", bgm_volume: 70, bgs: "Rain", bgs_volume: 45, rain: false}   # Meridian Spire - Voss's Office (Interlude III)
   990: {bgm: "Town - Crownhaven", bgs: ""}   # Prismfall Test Arena
