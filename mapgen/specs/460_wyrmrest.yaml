@@ -200,18 +200,19 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: 'pbMessage(_INTL("(Wyrmrest. A fortress-city carved into high volcanic cliffs, dragon roosts on every ledge. At the great gate, a line of riders in
-        dragonhide bars the way. Above them on the parapet, beside a coiled Salamence: Sigrun Ashfall.)"))
+    - {script: 'pbSEPlay("Wind", 70, 95) rescue nil
 
         pbMessage(_INTL("Gate-guard: Halt. By the Dominar''s order, the pass is closed to all things Zenith-tainted."))
 
         pbMessage(_INTL("Gate-guard: Meridian''s Fellowship. Meridian''s badge case."))
 
-        pbMessage(_INTL("(He looks closely at your badge case.)"))
+        pbSEPlay("GUI sel cursor", 75, 100) rescue nil
+
+        pbWait(0.45)
 
         pbMessage(_INTL("Gate-guard: Say true or say nothing."))
 
-        pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun (from the parapet, without raising her voice; every rider hears it): Open it."))
+        pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun: Open it."))
 
         pbMessage(_INTL("Gate-guard: My lady, the Dominar —"))
 
@@ -221,16 +222,24 @@ events:
 
         pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun: *I* do the weighing. Not my father. Open it."))
 
-        pbSEPlay("Door open", 85, 85) rescue nil
+        pbSEPlay("Door open", 90, 75) rescue nil
 
-        pbMessage(_INTL("(The heavy iron portcullis grinds upward. Sigrun drops cleanly from the gate to stand before you.)"))
+        $game_screen.start_shake(4, 4, 16) rescue nil
+
+        pbWait(0.5)
+
+        pbSEPlay("Player bump", 85, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(255, 220, 175, 90), 12) rescue nil
+
+        pbWait(0.3)
 
         pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun: You don''t challenge me yet. First you walk the Rift with me, to the Draco Plate, and you say out loud what you
         mean to do at the Festival. Then we''ll see if you''re worth a badge."))
 
         pbMessage(_INTL("\\pf[SIGRUN,deadpan]Sigrun: Tomorrow. Tonight you eat. You look like a dragon''s leftovers."))
 
-        pbMessage(_INTL("(Find Sigrun and her Salamence along the northwest dragon-roost wall tonight before heading east to the Wyrmscar Rift.)"))
+        pbMessage(_INTL("Find Sigrun and her Salamence along the northwest dragon-roost wall tonight before heading east to the Wyrmscar Rift."))
 
         $game_variables[140] = 1 if $game_variables[140].to_i < 1
 
@@ -248,18 +257,19 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: 'pbMessage(_INTL("(Wyrmrest. A fortress-city carved into high volcanic cliffs, dragon roosts on every ledge. At the great gate, a line of riders in
-        dragonhide bars the way. Above them on the parapet, beside a coiled Salamence: Sigrun Ashfall.)"))
+    - {script: 'pbSEPlay("Wind", 70, 95) rescue nil
 
         pbMessage(_INTL("Gate-guard: Halt. By the Dominar''s order, the pass is closed to all things Zenith-tainted."))
 
         pbMessage(_INTL("Gate-guard: Meridian''s Fellowship. Meridian''s badge case."))
 
-        pbMessage(_INTL("(He looks closely at your badge case.)"))
+        pbSEPlay("GUI sel cursor", 75, 100) rescue nil
+
+        pbWait(0.45)
 
         pbMessage(_INTL("Gate-guard: Say true or say nothing."))
 
-        pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun (from the parapet, without raising her voice; every rider hears it): Open it."))
+        pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun: Open it."))
 
         pbMessage(_INTL("Gate-guard: My lady, the Dominar —"))
 
@@ -269,16 +279,24 @@ events:
 
         pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun: *I* do the weighing. Not my father. Open it."))
 
-        pbSEPlay("Door open", 85, 85) rescue nil
+        pbSEPlay("Door open", 90, 75) rescue nil
 
-        pbMessage(_INTL("(The heavy iron portcullis grinds upward. Sigrun drops cleanly from the gate to stand before you.)"))
+        $game_screen.start_shake(4, 4, 16) rescue nil
+
+        pbWait(0.5)
+
+        pbSEPlay("Player bump", 85, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(255, 220, 175, 90), 12) rescue nil
+
+        pbWait(0.3)
 
         pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun: You don''t challenge me yet. First you walk the Rift with me, to the Draco Plate, and you say out loud what you
         mean to do at the Festival. Then we''ll see if you''re worth a badge."))
 
         pbMessage(_INTL("\\pf[SIGRUN,deadpan]Sigrun: Tomorrow. Tonight you eat. You look like a dragon''s leftovers."))
 
-        pbMessage(_INTL("(Find Sigrun and her Salamence along the northwest dragon-roost wall tonight before heading east to the Wyrmscar Rift.)"))
+        pbMessage(_INTL("Find Sigrun and her Salamence along the northwest dragon-roost wall tonight before heading east to the Wyrmscar Rift."))
 
         $game_variables[140] = 1 if $game_variables[140].to_i < 1
 
@@ -296,18 +314,19 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: 'pbMessage(_INTL("(Wyrmrest. A fortress-city carved into high volcanic cliffs, dragon roosts on every ledge. At the great gate, a line of riders in
-        dragonhide bars the way. Above them on the parapet, beside a coiled Salamence: Sigrun Ashfall.)"))
+    - {script: 'pbSEPlay("Wind", 70, 95) rescue nil
 
         pbMessage(_INTL("Gate-guard: Halt. By the Dominar''s order, the pass is closed to all things Zenith-tainted."))
 
         pbMessage(_INTL("Gate-guard: Meridian''s Fellowship. Meridian''s badge case."))
 
-        pbMessage(_INTL("(He looks closely at your badge case.)"))
+        pbSEPlay("GUI sel cursor", 75, 100) rescue nil
+
+        pbWait(0.45)
 
         pbMessage(_INTL("Gate-guard: Say true or say nothing."))
 
-        pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun (from the parapet, without raising her voice; every rider hears it): Open it."))
+        pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun: Open it."))
 
         pbMessage(_INTL("Gate-guard: My lady, the Dominar —"))
 
@@ -317,16 +336,24 @@ events:
 
         pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun: *I* do the weighing. Not my father. Open it."))
 
-        pbSEPlay("Door open", 85, 85) rescue nil
+        pbSEPlay("Door open", 90, 75) rescue nil
 
-        pbMessage(_INTL("(The heavy iron portcullis grinds upward. Sigrun drops cleanly from the gate to stand before you.)"))
+        $game_screen.start_shake(4, 4, 16) rescue nil
+
+        pbWait(0.5)
+
+        pbSEPlay("Player bump", 85, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(255, 220, 175, 90), 12) rescue nil
+
+        pbWait(0.3)
 
         pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun: You don''t challenge me yet. First you walk the Rift with me, to the Draco Plate, and you say out loud what you
         mean to do at the Festival. Then we''ll see if you''re worth a badge."))
 
         pbMessage(_INTL("\\pf[SIGRUN,deadpan]Sigrun: Tomorrow. Tonight you eat. You look like a dragon''s leftovers."))
 
-        pbMessage(_INTL("(Find Sigrun and her Salamence along the northwest dragon-roost wall tonight before heading east to the Wyrmscar Rift.)"))
+        pbMessage(_INTL("Find Sigrun and her Salamence along the northwest dragon-roost wall tonight before heading east to the Wyrmscar Rift."))
 
         $game_variables[140] = 1 if $game_variables[140].to_i < 1
 
@@ -344,18 +371,19 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: 'pbMessage(_INTL("(Wyrmrest. A fortress-city carved into high volcanic cliffs, dragon roosts on every ledge. At the great gate, a line of riders in
-        dragonhide bars the way. Above them on the parapet, beside a coiled Salamence: Sigrun Ashfall.)"))
+    - {script: 'pbSEPlay("Wind", 70, 95) rescue nil
 
         pbMessage(_INTL("Gate-guard: Halt. By the Dominar''s order, the pass is closed to all things Zenith-tainted."))
 
         pbMessage(_INTL("Gate-guard: Meridian''s Fellowship. Meridian''s badge case."))
 
-        pbMessage(_INTL("(He looks closely at your badge case.)"))
+        pbSEPlay("GUI sel cursor", 75, 100) rescue nil
+
+        pbWait(0.45)
 
         pbMessage(_INTL("Gate-guard: Say true or say nothing."))
 
-        pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun (from the parapet, without raising her voice; every rider hears it): Open it."))
+        pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun: Open it."))
 
         pbMessage(_INTL("Gate-guard: My lady, the Dominar —"))
 
@@ -365,16 +393,24 @@ events:
 
         pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun: *I* do the weighing. Not my father. Open it."))
 
-        pbSEPlay("Door open", 85, 85) rescue nil
+        pbSEPlay("Door open", 90, 75) rescue nil
 
-        pbMessage(_INTL("(The heavy iron portcullis grinds upward. Sigrun drops cleanly from the gate to stand before you.)"))
+        $game_screen.start_shake(4, 4, 16) rescue nil
+
+        pbWait(0.5)
+
+        pbSEPlay("Player bump", 85, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(255, 220, 175, 90), 12) rescue nil
+
+        pbWait(0.3)
 
         pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun: You don''t challenge me yet. First you walk the Rift with me, to the Draco Plate, and you say out loud what you
         mean to do at the Festival. Then we''ll see if you''re worth a badge."))
 
         pbMessage(_INTL("\\pf[SIGRUN,deadpan]Sigrun: Tomorrow. Tonight you eat. You look like a dragon''s leftovers."))
 
-        pbMessage(_INTL("(Find Sigrun and her Salamence along the northwest dragon-roost wall tonight before heading east to the Wyrmscar Rift.)"))
+        pbMessage(_INTL("Find Sigrun and her Salamence along the northwest dragon-roost wall tonight before heading east to the Wyrmscar Rift."))
 
         $game_variables[140] = 1 if $game_variables[140].to_i < 1
 
@@ -392,18 +428,19 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: 'pbMessage(_INTL("(Wyrmrest. A fortress-city carved into high volcanic cliffs, dragon roosts on every ledge. At the great gate, a line of riders in
-        dragonhide bars the way. Above them on the parapet, beside a coiled Salamence: Sigrun Ashfall.)"))
+    - {script: 'pbSEPlay("Wind", 70, 95) rescue nil
 
         pbMessage(_INTL("Gate-guard: Halt. By the Dominar''s order, the pass is closed to all things Zenith-tainted."))
 
         pbMessage(_INTL("Gate-guard: Meridian''s Fellowship. Meridian''s badge case."))
 
-        pbMessage(_INTL("(He looks closely at your badge case.)"))
+        pbSEPlay("GUI sel cursor", 75, 100) rescue nil
+
+        pbWait(0.45)
 
         pbMessage(_INTL("Gate-guard: Say true or say nothing."))
 
-        pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun (from the parapet, without raising her voice; every rider hears it): Open it."))
+        pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun: Open it."))
 
         pbMessage(_INTL("Gate-guard: My lady, the Dominar —"))
 
@@ -413,16 +450,24 @@ events:
 
         pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun: *I* do the weighing. Not my father. Open it."))
 
-        pbSEPlay("Door open", 85, 85) rescue nil
+        pbSEPlay("Door open", 90, 75) rescue nil
 
-        pbMessage(_INTL("(The heavy iron portcullis grinds upward. Sigrun drops cleanly from the gate to stand before you.)"))
+        $game_screen.start_shake(4, 4, 16) rescue nil
+
+        pbWait(0.5)
+
+        pbSEPlay("Player bump", 85, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(255, 220, 175, 90), 12) rescue nil
+
+        pbWait(0.3)
 
         pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun: You don''t challenge me yet. First you walk the Rift with me, to the Draco Plate, and you say out loud what you
         mean to do at the Festival. Then we''ll see if you''re worth a badge."))
 
         pbMessage(_INTL("\\pf[SIGRUN,deadpan]Sigrun: Tomorrow. Tonight you eat. You look like a dragon''s leftovers."))
 
-        pbMessage(_INTL("(Find Sigrun and her Salamence along the northwest dragon-roost wall tonight before heading east to the Wyrmscar Rift.)"))
+        pbMessage(_INTL("Find Sigrun and her Salamence along the northwest dragon-roost wall tonight before heading east to the Wyrmscar Rift."))
 
         $game_variables[140] = 1 if $game_variables[140].to_i < 1
 
@@ -440,18 +485,19 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: 'pbMessage(_INTL("(Wyrmrest. A fortress-city carved into high volcanic cliffs, dragon roosts on every ledge. At the great gate, a line of riders in
-        dragonhide bars the way. Above them on the parapet, beside a coiled Salamence: Sigrun Ashfall.)"))
+    - {script: 'pbSEPlay("Wind", 70, 95) rescue nil
 
         pbMessage(_INTL("Gate-guard: Halt. By the Dominar''s order, the pass is closed to all things Zenith-tainted."))
 
         pbMessage(_INTL("Gate-guard: Meridian''s Fellowship. Meridian''s badge case."))
 
-        pbMessage(_INTL("(He looks closely at your badge case.)"))
+        pbSEPlay("GUI sel cursor", 75, 100) rescue nil
+
+        pbWait(0.45)
 
         pbMessage(_INTL("Gate-guard: Say true or say nothing."))
 
-        pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun (from the parapet, without raising her voice; every rider hears it): Open it."))
+        pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun: Open it."))
 
         pbMessage(_INTL("Gate-guard: My lady, the Dominar —"))
 
@@ -461,16 +507,24 @@ events:
 
         pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun: *I* do the weighing. Not my father. Open it."))
 
-        pbSEPlay("Door open", 85, 85) rescue nil
+        pbSEPlay("Door open", 90, 75) rescue nil
 
-        pbMessage(_INTL("(The heavy iron portcullis grinds upward. Sigrun drops cleanly from the gate to stand before you.)"))
+        $game_screen.start_shake(4, 4, 16) rescue nil
+
+        pbWait(0.5)
+
+        pbSEPlay("Player bump", 85, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(255, 220, 175, 90), 12) rescue nil
+
+        pbWait(0.3)
 
         pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun: You don''t challenge me yet. First you walk the Rift with me, to the Draco Plate, and you say out loud what you
         mean to do at the Festival. Then we''ll see if you''re worth a badge."))
 
         pbMessage(_INTL("\\pf[SIGRUN,deadpan]Sigrun: Tomorrow. Tonight you eat. You look like a dragon''s leftovers."))
 
-        pbMessage(_INTL("(Find Sigrun and her Salamence along the northwest dragon-roost wall tonight before heading east to the Wyrmscar Rift.)"))
+        pbMessage(_INTL("Find Sigrun and her Salamence along the northwest dragon-roost wall tonight before heading east to the Wyrmscar Rift."))
 
         $game_variables[140] = 1 if $game_variables[140].to_i < 1
 
@@ -489,18 +543,19 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: 'pbMessage(_INTL("(Wyrmrest. A fortress-city carved into high volcanic cliffs, dragon roosts on every ledge. At the great gate, a line of riders in
-        dragonhide bars the way. Above them on the parapet, beside a coiled Salamence: Sigrun Ashfall.)"))
+    - {script: 'pbSEPlay("Wind", 70, 95) rescue nil
 
         pbMessage(_INTL("Gate-guard: Halt. By the Dominar''s order, the pass is closed to all things Zenith-tainted."))
 
         pbMessage(_INTL("Gate-guard: Meridian''s Fellowship. Meridian''s badge case."))
 
-        pbMessage(_INTL("(He looks closely at your badge case.)"))
+        pbSEPlay("GUI sel cursor", 75, 100) rescue nil
+
+        pbWait(0.45)
 
         pbMessage(_INTL("Gate-guard: Say true or say nothing."))
 
-        pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun (from the parapet, without raising her voice; every rider hears it): Open it."))
+        pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun: Open it."))
 
         pbMessage(_INTL("Gate-guard: My lady, the Dominar —"))
 
@@ -510,16 +565,24 @@ events:
 
         pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun: *I* do the weighing. Not my father. Open it."))
 
-        pbSEPlay("Door open", 85, 85) rescue nil
+        pbSEPlay("Door open", 90, 75) rescue nil
 
-        pbMessage(_INTL("(The heavy iron portcullis grinds upward. Sigrun drops cleanly from the gate to stand before you.)"))
+        $game_screen.start_shake(4, 4, 16) rescue nil
+
+        pbWait(0.5)
+
+        pbSEPlay("Player bump", 85, 72) rescue nil
+
+        $game_screen.start_flash(Color.new(255, 220, 175, 90), 12) rescue nil
+
+        pbWait(0.3)
 
         pbMessage(_INTL("\\pf[SIGRUN,neutral]Sigrun: You don''t challenge me yet. First you walk the Rift with me, to the Draco Plate, and you say out loud what you
         mean to do at the Festival. Then we''ll see if you''re worth a badge."))
 
         pbMessage(_INTL("\\pf[SIGRUN,deadpan]Sigrun: Tomorrow. Tonight you eat. You look like a dragon''s leftovers."))
 
-        pbMessage(_INTL("(Find Sigrun and her Salamence along the northwest dragon-roost wall tonight before heading east to the Wyrmscar Rift.)"))
+        pbMessage(_INTL("Find Sigrun and her Salamence along the northwest dragon-roost wall tonight before heading east to the Wyrmscar Rift."))
 
         $game_variables[140] = 1 if $game_variables[140].to_i < 1
 
@@ -549,18 +612,19 @@ events:
     move: fixed
     commands:
     - {script: "step = $game_variables[140].to_i\nif step <= 1\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: Dragons don't let anything through they haven't\
-        \ weighed.\"))\n  pbSEPlay(\"Cries/SALAMENCE\", 85, 100) rescue nil\n  $game_screen.start_shake(5, 5, 14) rescue nil\n  pbMessage(_INTL(\"(Her Salamence steps\
-        \ up, sniffs you carefully from head to boot — and promptly sits directly on top of you.)\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,deadpan]Sigrun: He's weighing\
-        \ you.\"))\n  c = pbMessage(_INTL(\"(You are currently pinned beneath a very warm, very heavy Salamence.)\"), [_INTL(\"Help.\"), _INTL(\"...\")], 1)\n  if\
-        \ c == 0\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,deadpan]Sigrun: It's a thorough process.\"))\n  end\n  pbMessage(_INTL(\"(Salamence rumbles softly, nudges your\
-        \ shoulder, and rolls back off onto the snow.)\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,smug]Sigrun: He says you're light. He says 'eat something'. He's never\
-        \ said that about anyone. Neither have I. Eat something.\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: Sleep. The Rift doesn't care if you're tired.\"\
-        ))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: I do, a little. Don't tell anyone.\"))\n  pbMessage(_INTL(\"(Tomorrow: meet Sigrun east at the Wyrmscar\
-        \ Rift, or step into the Weighing Hall once your oath is spoken.)\"))\n  $game_variables[140] = 2\n  $game_map.need_refresh = true\nelse\n  opts = [_INTL(\"\
-        Weights and Measures (Hangout)\"), _INTL(\"Ask about the Weighing Hall\")]\n  can_fly = (step >= 3 && pbRgssExists?(\"Data/Map930.rxdata\"))\n  opts.push(_INTL(\"\
-        Fly to the Bone-Carters' Camp (Glass Dunes)\")) if can_fly\n  opts.push(_INTL(\"Leave\"))\n  ch = pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: The mountain\
-        \ wind keeps a clear head. One honest question — and I'll give you one honest answer.\"), opts, opts.length)\n  if ch == 0\n    q = pbMessage(_INTL(\"\\\\\
-        pf[SIGRUN,neutral]Sigrun: Ask.\"), [\n      _INTL(\"Why did you leave the Ashkaar throne?\"),\n      _INTL(\"What did Valen teach you?\"),\n      _INTL(\"\
+        \ weighed.\"))\n  sal = $game_map.events.values.find { |e| e.name.to_s.include?(\"Dreamwing\") } rescue nil\n  Pokemon.play_cry(:SALAMENCE, 90, 100) rescue\
+        \ nil\n  if sal\n    pbMoveRoute(sal, [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::WAIT, 8, PBMoveRoute::JUMP, 0, 0]) rescue nil\n    pbWait(0.45)\n  end\n\
+        \  pbSEPlay(\"Battle damage normal\", 85, 68) rescue nil\n  $game_screen.start_shake(6, 6, 18) rescue nil\n  pbWait(0.45)\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,deadpan]Sigrun:\
+        \ He's weighing you.\"))\n  c = pbMessage(_INTL(\"Pinned beneath a very warm, very heavy Salamence.\"), [_INTL(\"Help.\"), _INTL(\"...\")], 1)\n  if c ==\
+        \ 0\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,deadpan]Sigrun: It's a thorough process.\"))\n  end\n  Pokemon.play_cry(:SALAMENCE, 70, 92) rescue nil\n  if sal\n\
+        \    pbMoveRoute(sal, [PBMoveRoute::JUMP, 0, 0, PBMoveRoute::TURN_DOWN]) rescue nil\n    pbWait(0.4)\n  end\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,smug]Sigrun:\
+        \ He says you're light. He says 'eat something'. He's never said that about anyone. Neither have I. Eat something.\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun:\
+        \ Sleep. The Rift doesn't care if you're tired.\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: I do, a little. Don't tell anyone.\"))\n  pbMessage(_INTL(\"\
+        Tomorrow: meet Sigrun east at the Wyrmscar Rift, or step into the Weighing Hall once your oath is spoken.\"))\n  $game_variables[140] = 2\n  $game_map.need_refresh\
+        \ = true\nelse\n  opts = [_INTL(\"Weights and Measures (Hangout)\"), _INTL(\"Ask about the Weighing Hall\")]\n  can_fly = (step >= 3 && pbRgssExists?(\"Data/Map930.rxdata\"\
+        ))\n  opts.push(_INTL(\"Fly to the Bone-Carters' Camp (Glass Dunes)\")) if can_fly\n  opts.push(_INTL(\"Leave\"))\n  ch = pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun:\
+        \ The mountain wind keeps a clear head. One honest question — and I'll give you one honest answer.\"), opts, opts.length)\n  if ch == 0\n    q = pbMessage(_INTL(\"\
+        \\\\pf[SIGRUN,neutral]Sigrun: Ask.\"), [\n      _INTL(\"Why did you leave the Ashkaar throne?\"),\n      _INTL(\"What did Valen teach you?\"),\n      _INTL(\"\
         How is Salamence today?\"),\n      _INTL(\"Never mind.\")\n    ], 4)\n    if q == 0\n      pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: Father wants an\
         \ empire that burns louder than Zenith's engines. Dragons don't need an empire — they need truth and clean sky. So I took the Warden's oath instead.\"))\n\
         \      pbMessage(_INTL(\"\\\\pf[SIGRUN,sad]Sigrun: He hasn't forgiven me for it. Maybe he never will. I'd still make the same choice.\"))\n    elsif q ==\
@@ -571,7 +635,7 @@ events:
         pf[SIGRUN,neutral]Sigrun: The Weighing Hall stands straight east on the upper crest. Scales, chained statues, and the rising magma tide — nothing passes unweighed.\"\
         ))\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: Inside my arena, the Dragon's Den wakes its Wyrmfire every turn. Bring your sharpest answer.\"))\n\
         \  elsif can_fly && ch == 2\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: Climb on Dreamwing. Hold tight — the wind over the Bone Sands bites.\"))\n\
-        \    pbSEPlay(\"Cries/SALAMENCE\", 85, 100) rescue nil\n    pbFadeOutIn do\n      $game_temp.player_new_map_id = 930\n      $game_temp.player_new_x = 21\n\
+        \    Pokemon.play_cry(:SALAMENCE, 90, 100) rescue nil\n    pbFadeOutIn do\n      $game_temp.player_new_map_id = 930\n      $game_temp.player_new_x = 21\n\
         \      $game_temp.player_new_y = 22\n      $game_temp.player_new_direction = 8\n      $scene.transfer_player\n    end\n  end\nend"}
 - type: event
   name: Sigrun Salamence (Dreamwing)

@@ -181,9 +181,11 @@ if defined?(BattleSceneRoom) && defined?(EliteBattle)
               b[:rv].visible = false
               b[:done] = true
             end
-            c = (s - bin) / cool.to_f                # cooling: white-hot -> orange -> dull red -> gone
-            col = c < 0.45 ? PrismfallEBDX::COOL_MID
-                           : prismfall_tr_mix(PrismfallEBDX::COOL_MID, PrismfallEBDX::COOL_END, (c - 0.45) / 0.55)
+            c = (s - bin) / cool.to_f                # cooling: leading edge -> mid -> end -> gone
+            cmid = tr[:cool_mid] || PrismfallEBDX::COOL_MID
+            cend = tr[:cool_end] || PrismfallEBDX::COOL_END
+            col = c < 0.45 ? cmid
+                           : prismfall_tr_mix(cmid, cend, (c - 0.45) / 0.55)
             b[:glow].color = PrismfallEBDX.to_color(col, (255 * [c / 0.45, 1].min).to_i)
             b[:glow].opacity = 255 * (1 - c)**1.4
           elsif b[:glow].visible

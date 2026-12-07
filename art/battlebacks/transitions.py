@@ -28,10 +28,62 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from PIL import Image
 import scipy.ndimage as ndi
-from skimage.graph import MCP_Geometric
-from bblib import HD, FOE, PLAYER, arr, img, noise, OUT
+try:
+    from skimage.graph import MCP_Geometric
+except ImportError:
+    from scipy.sparse import csr_matrix
+    from scipy.sparse.csgraph import dijkstra as _sp_dijkstra
+
+    class MCP_Geometric:
+        """Exact 8-connected geometric minimum-cost path fallback using SciPy csgraph.dijkstra."""
+        def __init__(self, costs, fully_connected=True):
+            self.costs = np.asarray(costs, dtype=np.float64)
+            self.H, self.W = self.costs.shape
+            self.pred = None
+
+        def find_costs(self, starts):
+            H, W, c = self.H, self.W, self.costs
+            rows, cols, data = [], [], []
+            offsets = [(-1, 0, 1.0), (1, 0, 1.0), (0, -1, 1.0), (0, 1, 1.0),
+                       (-1, -1, math.sqrt(2)), (-1, 1, math.sqrt(2)), (1, -1, math.sqrt(2)), (1, 1, math.sqrt(2))]
+            yy, xx = np.mgrid[0:H, 0:W]
+            idx = (yy * W + xx).ravel()
+            for dy, dx, step in offsets:
+                y0, y1 = max(0, -dy), min(H, H - dy)
+                x0, x1 = max(0, -dx), min(W, W - dx)
+                u_c = c[y0:y1, x0:x1]
+                v_c = c[y0 + dy:y1 + dy, x0 + dx:x1 + dx]
+                ok = np.isfinite(u_c) & np.isfinite(v_c)
+                if not ok.any():
+                    continue
+                u_i = (yy[y0:y1, x0:x1][ok] * W + xx[y0:y1, x0:x1][ok])
+                v_i = ((yy[y0:y1, x0:x1][ok] + dy) * W + (xx[y0:y1, x0:x1][ok] + dx))
+                w = 0.5 * (u_c[ok] + v_c[ok]) * step
+                rows.append(u_i)
+                cols.append(v_i)
+                data.append(w)
+            g = csr_matrix((np.concatenate(data), (np.concatenate(rows), np.concatenate(cols))), shape=(H * W, H * W))
+            s_idx = [int(y) * W + int(x) for (y, x) in starts]
+            dist, pred, _ = _sp_dijkstra(g, directed=True, indices=s_idx, min_only=True, return_predecessors=True)
+            self.pred = pred
+            return dist.reshape(H, W), pred.reshape(H, W)
+
+        def traceback(self, end):
+            W = self.W
+            cur = int(end[0]) * W + int(end[1])
+            path = []
+            while cur >= 0:
+                path.append((cur // W, cur % W))
+                nxt = int(self.pred[cur])
+                if nxt == cur or nxt < 0:
+                    break
+                cur = nxt
+            path.reverse()
+            return path
+from bblib import HD, FOE, PLAYER, arr, img, noise
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+OUT = os.path.join(ROOT, "graphics", "EBDX", "Battlebacks")
 RB_OUT = os.path.join(ROOT, "plugins", "Prismfall EBDX Bridge", "009_Bridge_Transition_Art.rb")
 TR_DIR = os.path.join(OUT, "transitions")
 BANDS = 16
@@ -236,6 +288,65 @@ def build_glass_quench(verbose=True):
     return data, files
 
 
+def build_flood_surge(verbose=True):
+    """Desert / Glass Dunes -> Water Surface staged transition: cut directly from field_water_surface_hd.png."""
+    room_p = os.path.join(OUT, "battlebg", "field_water_surface_hd.png")
+    room = np.asarray(Image.open(room_p).convert("RGBA"))
+    # Horizon mask: water surface horizon sits around y ~ 0.36 * AH; detect bright sky/upper horizon cleanly
+    yy, xx = np.mgrid[0:AH, 0:AW].astype(np.float32)
+    sky_mask = yy < int(AH * 0.34)
+    water_mask = ~sky_mask
+    m_water = {
+        "sky": sky_mask,
+        "water": water_mask,
+        "sand": np.zeros((AH, AW), bool),
+        "rock": np.zeros((AH, AW), bool),
+        "cactus": np.zeros((AH, AW), bool),
+    }
+    base = os.path.join(TR_DIR, "flood_surge")
+    data = {"art": "field_water_surface", "bands": BANDS, "impacts": {}}
+    files = []
+    FOAM_WHITE = (232, 250, 255)
+    for tag, pt, seed in (("foe", FOE, 941), ("player", PLAYER, 951)):
+        T, mcp, land = arrival(m_water, pt, seed, land_share=0.82)
+        band = np.minimum((T * BANDS).astype(int), BANDS - 1)
+        net = crack_network(m_water, mcp, T, land, pt, seed + 1, targets=60)
+        d = os.path.join(base, tag)
+        os.makedirs(d, exist_ok=True)
+        rng = random.Random(seed)
+        steam = []
+        bandhd = _hd(band)
+        nethd = _hd(net)
+        skyhd = _hd(~land)
+        That = _hd(T)
+        rimnoise = _hd(noise((AW, AH), 4, seed + 23, 1))
+        for k in range(BANDS):
+            msk = bandhd == k
+            rv = np.where(msk[..., None], room, 0).astype(np.uint8)
+            rv[..., 3] = np.where(msk, 255, 0)
+            Image.fromarray(rv, "RGBA").save(os.path.join(d, "rv%02d.png" % k), optimize=True)
+            ground = msk & ~skyhd
+            lead = ground & (That >= (k + 1 - RIM) / BANDS) & (rimnoise > 0.22)
+            hk = np.zeros(room.shape, np.uint8)
+            hk[ground] = (90, 200, 250, 105)
+            hk[lead] = FOAM_WHITE + (int(245 * (1 - 0.35 * k / (BANDS - 1))),)
+            Image.fromarray(hk, "RGBA").save(os.path.join(d, "hk%02d.png" % k), optimize=True)
+            lt = np.zeros(room.shape, np.uint8)
+            lt[nethd & msk & ~skyhd] = (200, 245, 255, 235)
+            Image.fromarray(lt, "RGBA").save(os.path.join(d, "lt%02d.png" % k), optimize=True)
+            files += ["transitions/flood_surge/%s/%s%02d.png" % (tag, kind, k) for kind in ("rv", "hk", "lt")]
+            steam.append(steam_points(m_water, band, k, rng, per=4))
+        data["impacts"][tag] = {"point": [round(float(pt[0]) / 2.25, 2), round(float(pt[1]) / 2.25, 2)], "steam": steam}
+        if verbose:
+            share = [int((band == k).sum()) for k in range(BANDS)]
+            print("flood_surge", tag, "band sizes (art px):", share, "caustic px:", int(net.sum()))
+    soft_glow(90, FOAM_WHITE).save(os.path.join(base, "glow.png"), optimize=True)
+    heat_ring(150, 34, (170, 235, 255)).save(os.path.join(base, "ring.png"), optimize=True)
+    puff_sheet(seed=9).save(os.path.join(base, "puff.png"), optimize=True)
+    files += ["transitions/flood_surge/glow.png", "transitions/flood_surge/ring.png", "transitions/flood_surge/puff.png"]
+    return data, files
+
+
 def write_ruby(staged):
     from rubygen import rb, S
     lines = [
@@ -259,23 +370,74 @@ def write_ruby(staged):
     print("wrote", RB_OUT)
 
 
+def _parse_existing_glass_quench():
+    """Preserve existing :glass_quench entry from 009_Bridge_Transition_Art.rb when local ref art is absent."""
+    if not os.path.exists(RB_OUT):
+        return None
+    txt = open(RB_OUT, "r", encoding="utf-8").read()
+    start = txt.find("    :glass_quench => ")
+    if start == -1:
+        return None
+    # Find matching block end (line with '    },')
+    end = txt.find("\n    },", start)
+    if end == -1:
+        return None
+    return txt[start:end + len("\n    },")]
+
+
 def build():
-    data, files = build_glass_quench()
-    write_ruby({"glass_quench": data})
+    fs_data, fs_files = build_flood_surge()
+    gq_raw = None
+    try:
+        gq_data, gq_files = build_glass_quench()
+        write_ruby({"glass_quench": gq_data, "flood_surge": fs_data})
+    except FileNotFoundError:
+        gq_raw = _parse_existing_glass_quench()
+        assert gq_raw is not None, "glass_quench missing from 009_Bridge_Transition_Art.rb"
+        from rubygen import rb, S
+        imp = {S(k): {S("point"): v["point"], S("steam"): v["steam"]} for k, v in fs_data["impacts"].items()}
+        spec = {S("art"): fs_data["art"], S("dir"): "Graphics/EBDX/Battlebacks/transitions/flood_surge/",
+                S("bands"): fs_data["bands"], S("impacts"): imp}
+        lines = [
+            "#===============================================================================",
+            "# Prismfall EBDX Bridge - GENERATED staged-transition data. Do not edit by hand:",
+            "# rebuild with `python3 -I art/battlebacks/transitions.py`.",
+            "# STAGED_ART[:name] = { :art (the new room the bands were cut from), :dir, :bands,",
+            "#   :impacts => { :foe/:player => { :point [room x, y], :steam [per band: [[x, y], ...]] } } }",
+            "# Runtime: 008_Bridge_Transitions.rb. Timing and colours: STAGED_TRANSITIONS (001).",
+            "#===============================================================================",
+            "module PrismfallEBDX",
+            "  STAGED_ART = {",
+            gq_raw,
+            "    :flood_surge => %s," % rb(spec, 2),
+            "  }",
+            "end",
+            "",
+        ]
+        open(RB_OUT, "w", encoding="utf-8").write("\n".join(lines))
+        print("wrote", RB_OUT, "(preserved :glass_quench + built :flood_surge)")
+        gq_files = None
     # credits row (docs/CREDITS.md backdrop table is generated from origins.json)
     import build_backdrops as B
-    ORIG = B.ORIGINS
+    ORIG = os.path.join(ROOT, "art", "battlebacks", "origins.json")
     origins = json.load(open(ORIG)) if os.path.exists(ORIG) else {}
     from fields_a import OWN
-    from fields_f import AVEON
-    origins["TRANSITION_GLASS_QUENCH"] = {
-        "sources": [[AVEON, "the GLASS_DUNES room's own pixels, cut into reveal bands"],
-                    [OWN, "flood/desert -> glass staged transition: arrival-time bands from the impact, white-hot "
-                          "front, crackle of light, steam puffs, impact glow and heat ring"]],
-        "files": sorted(files)}
-    json.dump(origins, open(ORIG, "w"), indent=1, sort_keys=True)
-    B.write_credits(origins)
+    if gq_files is not None:
+        from fields_f import AVEON
+        origins["TRANSITION_GLASS_QUENCH"] = {
+            "sources": [[AVEON, "the GLASS_DUNES room's own pixels, cut into reveal bands"],
+                        [OWN, "water/desert -> glass staged transition: arrival-time bands from the impact, white-hot "
+                              "front, crackle of light, steam puffs, impact glow and heat ring"]],
+            "files": sorted(gq_files)}
+    origins["TRANSITION_FLOOD_SURGE"] = {
+        "sources": [[OWN, "desert/glass -> water_surface staged transition: arrival-time bands cut from "
+                          "field_water_surface_hd.png, sea-foam crest, caustic ripples, spray puffs and wave ring"]],
+        "files": sorted(fs_files)}
+    if os.path.exists(ORIG):
+        json.dump(origins, open(ORIG, "w"), indent=1, sort_keys=True)
 
 
 if __name__ == "__main__":
     build()
+
+

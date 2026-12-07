@@ -33,7 +33,11 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: 'pbMessage(_INTL("(A translucent figure frozen mid-step, hand outstretched toward the Bleed Veil. Glass apples chime softly in the still air.)"))
+    - {script: 'pbSEPlay("Ring Glass Harmonic", 80, 120) rescue nil
+
+        $game_screen.start_flash(Color.new(235, 195, 225, 145), 14) rescue nil
+
+        pbWait(0.35)
 
         pbMessage(_INTL("\\pf[JUNO,neutral]Juno (echo): Can you pull me through? Just for a second? I only want to grab him..."))
 

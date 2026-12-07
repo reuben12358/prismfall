@@ -90,10 +90,11 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[909]\n  pbMessage(_INTL(\"Stack 9's base is stone-cold and completely hollow — no hearth, no slag-chute, only clean draft rising\
-        \ from the Nadir vents beneath Cogsworth.\"))\nelse\n  pbSEPlay(\"Item get\", 90, 100) rescue nil\n  pbMessage(_INTL(\"(You step behind Stack 9 — the ninth\
-        \ founding patent chimney — and feel cold, sootless air. There is no furnace under Stack 9 at all!)\"))\n  pbMessage(_INTL(\"Stamped on the hollow iron hatch\
-        \ inside: 'PATENT IX — RESERVED FOR THE UNFILED ENGINE. DO NOT LIGHT.' Tucked inside the dry alcove are forged foundry supplies!\"))\n  pbReceiveItem(:METALCOAT)\n\
-        \  pbReceiveItem(:MAXELIXIR)\n  $game_switches[909] = true\nend"}
+        \ from the Nadir vents beneath Cogsworth.\"))\nelse\n  pbSEPlay(\"Wind\", 80, 115) rescue nil\n  $game_screen.start_flash(Color.new(175, 220, 245, 110), 16)\
+        \ rescue nil\n  pbWait(0.35)\n  pbSEPlay(\"Item get\", 90, 100) rescue nil\n  pbMessage(_INTL(\"Cold, sootless draft rises from behind Stack 9 — the ninth\
+        \ founding patent chimney has no furnace under it at all.\"))\n  pbMessage(_INTL(\"Stamped on the hollow iron hatch inside: 'PATENT IX — RESERVED FOR THE\
+        \ UNFILED ENGINE. DO NOT LIGHT.' Tucked inside the dry alcove are forged foundry supplies!\"))\n  pbReceiveItem(:METALCOAT)\n  pbReceiveItem(:MAXELIXIR)\n\
+        \  $game_switches[909] = true\nend"}
 - type: event
   name: Shift-Clock I Mandate Arch
   at: [24, 29]
@@ -127,7 +128,7 @@ events:
   name: Stack 5 Founding Plaque
   at: [56, 16]
   post: false
-  text: 'STACK 5 — PATENT V (AF 148): Strade Foundry Steam-Hammer. Listen close and you can feel the strokes in your boots.'
+  text: 'STACK 5 — PATENT V (AF 148): Tallest Crown on the Parade — Service Ladder to the Upper Vent Mouth. Listen close and you can feel the strokes in your boots.'
 - type: event
   name: Union Tea-Steward (Rest Camp)
   at: [55, 50]

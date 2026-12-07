@@ -91,10 +91,10 @@ events:
     move: fixed
     commands:
     - {script: "if $game_switches[908]\n  pbMessage(_INTL(\"Pressing your ear to the white shell-hollow, you hear the ghostly hush of surf rolling across dry salt\
-        \ — the sea that left one evening and never came back.\"))\nelse\n  pbSEPlay(\"Water drop\", 85, 100) rescue pbSEPlay(\"Item get\", 90, 100)\n  pbMessage(_INTL(\"\
-        (You follow the faint rhythmic hush in the dry salt air to a wind-carved shell cove. Even miles from any coast, a ghostly tide sighs out of the white chalk!)\"\
-        ))\n  pbMessage(_INTL(\"Tucked inside the echoing spiral of giant fossil shells lies a luminous tide-relic!\"))\n  pbReceiveItem(:PEARLSTRING)\n  pbReceiveItem(:SOFTSAND)\n\
-        \  $game_switches[908] = true\nend"}
+        \ — the sea that left one evening and never came back.\"))\nelse\n  pbSEPlay(\"Water drop\", 85, 100) rescue pbSEPlay(\"Item get\", 90, 100)\n  $game_screen.start_flash(Color.new(190,\
+        \ 228, 255, 110), 18) rescue nil\n  pbWait(0.35)\n  pbMessage(_INTL(\"From the wind-carved chalk spiral rises the unmistakable hush of surf — a ghostly tide\
+        \ sighing miles from any coast.\"))\n  pbMessage(_INTL(\"Tucked inside the echoing spiral of giant fossil shells lies a luminous tide-relic!\"))\n  pbReceiveItem(:PEARLSTRING)\n\
+        \  pbReceiveItem(:SOFTSAND)\n  $game_switches[908] = true\nend"}
 - type: event
   name: Bone-Carters White Signal Banner
   at: [35, 15]

@@ -370,7 +370,9 @@ def build_810():
         '  pbMessage(_INTL("Pressing your ear to the white shell-hollow, you hear the ghostly hush of surf rolling across dry salt — the sea that left one evening and never came back."))\n'
         'else\n'
         '  pbSEPlay("Water drop", 85, 100) rescue pbSEPlay("Item get", 90, 100)\n'
-        '  pbMessage(_INTL("(You follow the faint rhythmic hush in the dry salt air to a wind-carved shell cove. Even miles from any coast, a ghostly tide sighs out of the white chalk!)"))\n'
+        '  $game_screen.start_flash(Color.new(190, 228, 255, 110), 18) rescue nil\n'
+        '  pbWait(0.35)\n'
+        '  pbMessage(_INTL("From the wind-carved chalk spiral rises the unmistakable hush of surf — a ghostly tide sighing miles from any coast."))\n'
         '  pbMessage(_INTL("Tucked inside the echoing spiral of giant fossil shells lies a luminous tide-relic!"))\n'
         '  pbReceiveItem(:PEARLSTRING)\n'
         '  pbReceiveItem(:SOFTSAND)\n'
@@ -528,10 +530,11 @@ def build_811():
     m.STAIRS = (P1('st_stair_l'), P1('st_stair_m'), P1('st_stair_r'))
     m.SEAL = P1('lm_bollard')
 
-    # --- 1. Monumental 3-Tier Industrial Foundry Boulevard (5-6 Row Brick/Slag Retaining Cliffs!) ---
+    # --- 1. Monumental 4-Tier Industrial Foundry Boulevard (5-6 Row Brick/Slag Retaining Cliffs + Tallest Stack 5 Chimney Crown!) ---
     m.ht[:] = 1
     m.ht[22:44, 0:120] = 2        # Continuous Ceremonial Foundry Boulevard (`(4, 32)` & `(0, 32)` spotless on ht=2!)
     m.ht[0:22, 4:116] = 3         # Northern Founding-Patent Terrace (Stacks 1-9 marching across 112 tiles!)
+    m.ht[1:9, 49:59] = 4          # STACK 5: Tallest Walkable Chimney Crown (`ht=4`, Galarian Weezing "Clear Air" & Sliver #2!)
     # Carve dramatic twin molten/soot quench-channel notches under the boulevard spanned by iron-grate catwalks!
     m.ht[27:44, 30:40] = 1        # West Quench-Trench Chasm (spanned by Iron Catwalk 1!)
     m.ht[27:44, 80:90] = 1        # East Quench-Trench Chasm (spanned by Iron Catwalk 2!)
@@ -539,12 +542,13 @@ def build_811():
     m.ht[53:64, 0:34] = 2
     m.ht[53:64, 86:120] = 2
 
-    # Five Towering 5-6 Row Industrial Foundry Stairways!
+    # Six Towering 5-6 Row Industrial Foundry Stairways + Stack 5 Industrial Service Ladder!
     m.stairs(46, 43, w=5, n=6, c='.')     # SW Boulevard Grand Stair (`ht=2 -> ht=1`, lands y=49!)
     m.stairs(69, 43, w=5, n=6, c='.')     # SE Boulevard Grand Stair (`ht=2 -> ht=1`, lands y=49!)
     m.stairs(18, 21, w=4, n=5, c='.')     # West Patent Terrace Stair (`ht=3 -> ht=2`, lands y=26 -> Stacks 1-3!)
     m.stairs(58, 21, w=4, n=5, c='.')     # Central Patent Terrace Stair (`ht=3 -> ht=2`, lands y=26 -> Stacks 4-6!)
     m.stairs(96, 21, w=4, n=5, c='.')     # East Patent Terrace Stair (`ht=3 -> ht=2`, lands y=26 -> Stacks 7-9!)
+    m.stairs(53, 8,  w=2, n=6, c='.')     # Stack 5 Industrial Service Ladder (`ht=4 -> ht=3`, lands y=14..15 by Stack 5 Plaque!)
 
     m.cls[:] = '.'
     m.cliffs()
@@ -577,7 +581,8 @@ def build_811():
     road[15:28, 17:23] = True             # West Patent Stair Apron
     road[15:28, 57:63] = True             # Central Patent Stair Apron
     road[15:28, 95:101] = True            # East Patent Stair Apron
-    road[15:20, 8:112] = True             # Upper Founding-Patent Inspection Promenade (in front of Stacks 1-9!)
+    road[14:20, 8:112] = True             # Upper Founding-Patent Inspection Promenade (in front of Stacks 1-9 & Stack 5 Ladder!)
+    road[2:8, 50:58] = True               # Stack 5 Tallest Chimney Crown Inspection Deck (`ht=4`!)
     road[9:16, 106:114] = True            # Secret Hollow Chamber Walkway behind Smokeless Stack 9!
 
     t_road = [P1('lm_road0'), P1('lm_road1')]
@@ -590,7 +595,7 @@ def build_811():
             if m.cliff[y, x] or m.ht[y, x] == 0 or m.cls[y, x] in ('w', 'c'):
                 continue
             if road[y, x]:
-                if m.ht[y, x] == 3:
+                if m.ht[y, x] >= 3:
                     m.L[0, y, x] = t_road[(x + y) % 2]
                 elif m.ht[y, x] == 2:
                     m.L[0, y, x] = t_pave[(x * 3 + y * 5) % 8]
@@ -621,18 +626,17 @@ def build_811():
     for x0, y0, x1, y1 in grass_rects:
         grass_mask[y0:y1 + 1, x0:x1 + 1] = True
 
-    # --- 4. 1:2:3 MONUMENTAL INDUSTRIAL FOUNDRY ARCHITECTURE: Stacks 1-9 (ZERO Tudor Cottages!) ---
+    # --- 4. 1:2:3 MONUMENTAL INDUSTRIAL FOUNDRY ARCHITECTURE: Stacks 1-9 (Stack 5 = Walkable Tallest Chimney Crown!) ---
     bldgs = []
     # 9 Monumental Numbered Industrial Foundry Smokestacks across Tier 3 (`y=4..14`):
     # Pure red-brick industrial foundries (`wh_a` 6x9, `wh_e` 8x8) paired with towering steel/stone
     # chimney stacks (`lm_mast` 2x5, `gt_tower` 3x6, `lm_pylon` 2x4, `lm_gen` 2x2 furnace banks, `hb_crane` 3x5)!
-    # Stacks 1-8 billow roaring `fw_smoke_a` / `fw_smoke_w` plumes; STACK 9 stands COLD & SMOKELESS!
+    # Stack 5 (`x=49..58`) rises as a walkable ht=4 Chimney Crown with Service Ladder; STACK 9 stands COLD & SMOKELESS!
     stack_specs = [
         (1, 9,   'wh_a',     'lm_mast', True),
         (2, 20,  'gt_tower', 'lm_mast', True),
         (3, 30,  'wh_e',     'lm_mast', True),
-        (4, 43,  'gt_tower', 'lm_mast', True),
-        (5, 52,  'wh_a',     'lm_mast', True),
+        (4, 41,  'gt_tower', 'lm_mast', True),
         (6, 64,  'gt_tower', 'lm_mast', True),
         (7, 74,  'wh_e',     'lm_mast', True),
         (8, 87,  'gt_tower', 'lm_mast', True),
@@ -653,9 +657,14 @@ def build_811():
             if has_smoke:
                 P6A._stamp_into(m, W, H, 'fw_smoke_a' if num % 2 == 1 else 'fw_smoke_w', sx + 1, 6, solid=False, top_rows=2)
                 P6A._stamp_into(m, W, H, 'fw_smoke_w' if num % 2 == 1 else 'fw_smoke_a', sx + 3, 5, solid=False, top_rows=2)
+    # Stack 5 Tallest Chimney Crown Dressing: clean white "Clear Air" steam wisps on outer rim + corner lamps!
+    P6A._stamp_into(m, W, H, 'fw_smoke_w', 50, 0, solid=False, top_rows=2)
+    P6A._stamp_into(m, W, H, 'fw_smoke_w', 56, 0, solid=False, top_rows=2)
+    P6A._stamp_into(m, W, H, 'lm_arclamp', 50, 5, solid=True, top_rows=2)
+    P6A._stamp_into(m, W, H, 'lm_arclamp', 57, 5, solid=True, top_rows=2)
     # Industrial gantry cranes & red-brick Cogsworth South Archway foundry halls (`wh_a` & `wh_e`, ZERO cottages!)
     P6A._stamp_into(m, W, H, 'hb_crane', 15, 9, solid=True, top_rows=3)
-    P6A._stamp_into(m, W, H, 'hb_crane', 59, 9, solid=True, top_rows=3)
+    P6A._stamp_into(m, W, H, 'hb_crane', 60, 9, solid=True, top_rows=3)
     P6A._stamp_into(m, W, H, 'hb_crane', 93, 9, solid=True, top_rows=3)
     P6A._stamp_into(m, W, H, 'wh_a', 10, 53, solid=True, top_rows=4, record_bldg=bldgs)
     P6A._stamp_into(m, W, H, 'wh_e', 100, 53, solid=True, top_rows=4, record_bldg=bldgs)
@@ -709,6 +718,9 @@ def build_811():
         (4, 32), (0, 32), (60, 62), (60, 63),
         (48, 43), (48, 49), (71, 43), (71, 49),
         (20, 21), (20, 26), (60, 21), (60, 26), (98, 21), (98, 26),
+        # Stack 5 Tallest Chimney Crown & Service Ladder landing pads (Ch16 Clear Air + Sliver #2 + Worker!)
+        (53, 8), (54, 8), (53, 14), (54, 14), (52, 15), (55, 15),
+        (53, 7), (54, 7), (54, 4), (54, 5), (56, 3),
         (46, 36), (46, 37), (109, 11), (109, 12), (56, 50),
     ]
     _clear_pads_safe(Lr, W, H, avoid, m=m, radius=1)
@@ -751,8 +763,11 @@ def build_811():
         f'if $game_switches[{S_STACK9_HOLLOW_811}]\n'
         '  pbMessage(_INTL("Stack 9\'s base is stone-cold and completely hollow — no hearth, no slag-chute, only clean draft rising from the Nadir vents beneath Cogsworth."))\n'
         'else\n'
+        '  pbSEPlay("Wind", 80, 115) rescue nil\n'
+        '  $game_screen.start_flash(Color.new(175, 220, 245, 110), 16) rescue nil\n'
+        '  pbWait(0.35)\n'
         '  pbSEPlay("Item get", 90, 100) rescue nil\n'
-        '  pbMessage(_INTL("(You step behind Stack 9 — the ninth founding patent chimney — and feel cold, sootless air. There is no furnace under Stack 9 at all!)"))\n'
+        '  pbMessage(_INTL("Cold, sootless draft rises from behind Stack 9 — the ninth founding patent chimney has no furnace under it at all."))\n'
         '  pbMessage(_INTL("Stamped on the hollow iron hatch inside: \'PATENT IX — RESERVED FOR THE UNFILED ENGINE. DO NOT LIGHT.\' Tucked inside the dry alcove are forged foundry supplies!"))\n'
         '  pbReceiveItem(:METALCOAT)\n'
         '  pbReceiveItem(:MAXELIXIR)\n'
@@ -785,7 +800,7 @@ def build_811():
     E.append(P6A._sign('Stack 1 Founding Plaque', (12, 16),
                        "STACK 1 — PATENT I (AF 42): The First Bessemer Hearth of Cogsworth. Still burning 250 years without banking."))
     E.append(P6A._sign('Stack 5 Founding Plaque', (56, 16),
-                       "STACK 5 — PATENT V (AF 148): Strade Foundry Steam-Hammer. Listen close and you can feel the strokes in your boots."))
+                       "STACK 5 — PATENT V (AF 148): Tallest Crown on the Parade — Service Ladder to the Upper Vent Mouth. Listen close and you can feel the strokes in your boots."))
 
     # Cogsworth Union Canteen Steward (FREE HEAL near South Grand Archway!)
     steward_rb = (
@@ -843,7 +858,11 @@ def build_811():
     P6A._verify_map_strict(
         Lr, TID_FORGE, E, start=(4, 32), label='811 The Smokestack Parade',
         check_rubric=False, outdoor=True,
-        must_be_clear=[(4, 32), (0, 32), (60, 62), (60, 63), (46, 37), (109, 12), (55, 51)],
+        must_be_clear=[
+            (4, 32), (0, 32), (60, 62), (60, 63), (46, 37), (109, 12), (55, 51),
+            # Stack 5 Tallest Chimney Crown perches (Worker at ladder foot, Weezing Clear Air, Sliver #2!)
+            (52, 15), (55, 15), (53, 7), (54, 7), (54, 4), (54, 5), (56, 3),
+        ],
     )
 
     spec = {

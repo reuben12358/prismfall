@@ -22,7 +22,7 @@
   "ok": true
  },
  "g14_crypt": {
-  "key": "f99eaaa3459728d04b0b9df484733313",
+  "key": "6893aced5adefee9851125b91b0e4e6b",
   "lines": [
    "ok   g14_393 Requiem Crypt (COMBINE) [built map]: 403224 states, no soft-lock (every state can reach the way on or a reset)",
    "  shortest: 11 moves, then Plate A in the Dead Phase: the hand-bell: the echo walks to Plate C > pew 1 to (8, 14) > pew 1 to (8, 13) > pew 1 to (8, 12) > pew 1 to (7, 12) > pew 1 to (6, 12) > pew 2 to (12, 12) > pew 2 to (12, 11) > pew 2 to (13, 11) > pew 2 to (14, 11) > the Sanctum Bell"
@@ -30,7 +30,7 @@
   "ok": true
  },
  "g14_naves_18cbbb8e": {
-  "key": "73b47ec55ac102c866c66d9a20c78c79",
+  "key": "33effdfb7dad56d8285ddba61992efda",
   "lines": [
    "ok   g14_391_392 Twin Naves (TWIST) [built maps]: 153249 states (153249 pew placements inside the nave zone), no soft-lock: in every one the player can walk, ringing bells and pushing nothing, to the Sexton or to the crypt door",
    "  shortest: 0 pushes (Bell 1 at (10, 9) alone: it stands on the altar side of the Living Nave and sets you down north of both crypts)",

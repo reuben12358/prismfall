@@ -145,17 +145,29 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: 'pbSEPlay("Anim/EchoedVoice", 80, 90) rescue nil
+    - {script: 'pbSEPlay("Anim/EchoedVoice", 85, 90) rescue nil
 
-        pbMessage(_INTL("(The empty fighting pit hums with the sound of a distant crowd breathing in...)"))
+        $game_screen.start_flash(Color.new(175, 130, 230, 150), 16) rescue nil
 
-        pbMessage(_INTL("(A man''s voice, doubled through something in a mask:)\n\"Not now — you don''t understand — get back.\""))
+        pbWait(0.45)
 
-        pbMessage(_INTL("(A sharp crack like a branch breaking.)"))
+        pbMessage(_INTL("Masked voice: Not now — you don''t understand — get back."))
 
-        pbMessage(_INTL("(A girl''s voice:)\n\"...Uncle Rowan?\""))
+        pbSEPlay("Anim/Rock Smash", 95, 125) rescue nil
 
-        pbMessage(_INTL("(Silence. Then it starts again, from the crowd breathing in.)"))
+        $game_screen.start_shake(5, 8, 12) rescue nil
+
+        $game_screen.start_flash(Color.new(255, 240, 255, 190), 8) rescue nil
+
+        pbWait(0.4)
+
+        pbMessage(_INTL("Girl''s voice: ...Uncle Rowan?"))
+
+        pbWait(0.55)
+
+        pbSEPlay("Anim/EchoedVoice", 60, 82) rescue nil
+
+        $game_screen.start_flash(Color.new(140, 110, 200, 95), 14) rescue nil
 
         '}
 - type: event
@@ -166,11 +178,11 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "pbSEPlay(\"Cries/TIMBURR\", 95, 100) rescue nil\npbMessage(_INTL(\"(At the pit's glass-flecked edge, a Timburr sits with its timber beam across its\
-        \ knees, listening to the empty arena the way a dog listens at a door.)\"))\nif pbConfirmMessage(_INTL(\"Battle the Bleed-touched TIMBURR (Lv 42)?\"))\n \
-        \ setBattleRule(\"field\", :BLEED) rescue nil\n  if WildBattle.start(:TIMBURR, 42)\n    $game_switches[820] = true\n    pbMessage(_INTL(\"(The glass-flecked\
-        \ shimmer around the pit's rim settles to a calm violet hush.)\"))\n  end\nelse\n  pbMessage(_INTL(\"Timburr rests its chin on its timber beam and keeps listening\
-        \ to the ringing air.\"))\nend"}
+    - {script: "Pokemon.play_cry(:TIMBURR, 95, 100) rescue nil\npbMoveRoute($game_map.events[@event_id], [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::JUMP, 0, 0])\
+        \ rescue nil\npbWait(0.3)\nif pbConfirmMessage(_INTL(\"A Bleed-touched TIMBURR (Lv 42) grips its timber beam tightly by the pit rim. Battle it?\"))\n  setBattleRule(\"\
+        field\", :BLEED) rescue nil\n  setBattleRule(\"cannotRun\")\n  setBattleRule(\"outcomeVar\", 97)\n  WildBattle.start(:TIMBURR, 42)\n  if [1, 4].include?($game_variables[97])\n\
+        \    $game_switches[820] = true\n    $game_screen.start_flash(Color.new(175, 150, 235, 140), 14) rescue nil\n    pbWait(0.35)\n  end\nelse\n  pbMessage(_INTL(\"\
+        Timburr rests its chin on its timber beam and keeps listening to the ringing air.\"))\nend"}
   - cond: {switch: 820}
     trigger: action
     through: true
@@ -182,7 +194,7 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[821]\n  pbMessage(_INTL(\"CHAMPION'S ECHO RELIQUARY — Engraved in Nadir chalk-script: 'Every bout leaves an echo in the stone.'\"\
-        ))\nelse\n  pbMessage(_INTL(\"(Resting upon the Champion's Dais are a pristine Expert Belt and a weathered Muscle Band!)\"))\n  pbReceiveItem(:EXPERTBELT)\n\
+        ))\nelse\n  pbMessage(_INTL(\"Resting upon the Champion's Dais are a pristine Expert Belt and a weathered Muscle Band!\"))\n  pbReceiveItem(:EXPERTBELT)\n\
         \  pbReceiveItem(:MUSCLEBAND)\n  $game_switches[821] = true\nend"}
 - type: event
   name: Bleed-Watcher Monk

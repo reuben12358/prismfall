@@ -150,10 +150,11 @@ events:
         \ 225, 255, 145), 14) if $game_screen\n  else\n    pbSEPlay(\"Player bump\", 75, 88) rescue nil\n    pbMessage(_INTL(\"Hand-Bell Chime: Echo stopped after\
         \ \" + n.to_s + \" steps — reach Plate C in 12 steps or fewer.\"))\n  end\nelsif defined?(pf_echo_follow) && pf_echo_follow(:length) > 0\n  if pbConfirmMessage(_INTL(\"\
         Clear Morwen's current echo and record a new path (up to 12 steps)?\"))\n    pf_echo_follow(:clear, \"Morwen's echo\", self_switch: \"A\")\n    pf_echo_follow(:record,\
-        \ max: 12, var: 370)\n    pbSEPlay(\"Anim/HealBell\", 80, 125) rescue nil\n    pbMessage(_INTL(\"(A silver chime rings! Walk east into the coffin alcove and\
-        \ step onto Plate C in 12 steps or fewer — Morwen's echo will follow your footsteps!)\"))\n    $game_map.need_refresh = true\n  end\nelse\n  if defined?(pf_echo_follow)\n\
-        \    pf_echo_follow(:record, max: 12, var: 370)\n    pbSEPlay(\"Anim/HealBell\", 80, 125) rescue nil\n    pbMessage(_INTL(\"(A silver hand-bell chimes! Step\
-        \ east into the coffin alcove onto Plate C in 12 steps or fewer. When you reach Plate C, Morwen's echo will replay your steps and hold it!)\"))\n    $game_map.need_refresh\
+        \ max: 12, var: 370)\n    pbSEPlay(\"Anim/HealBell\", 80, 125) rescue nil\n    $game_screen.start_flash(Color.new(220, 236, 255, 130), 14) rescue nil\n  \
+        \  pbMessage(_INTL(\"Silver Hand-Bell Chime: Walk east into the coffin alcove and step onto Plate C in 12 steps or fewer — Morwen's echo will follow your\
+        \ footsteps!\"))\n    $game_map.need_refresh = true\n  end\nelse\n  if defined?(pf_echo_follow)\n    pf_echo_follow(:record, max: 12, var: 370)\n    pbSEPlay(\"\
+        Anim/HealBell\", 80, 125) rescue nil\n    $game_screen.start_flash(Color.new(220, 236, 255, 130), 14) rescue nil\n    pbMessage(_INTL(\"Silver Hand-Bell Chime:\
+        \ Step east into the coffin alcove onto Plate C in 12 steps or fewer. When you reach Plate C, Morwen's echo will replay your steps and hold it!\"))\n    $game_map.need_refresh\
         \ = true\n  end\nend"}
 - type: event
   name: Morwen's echo

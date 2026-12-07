@@ -131,12 +131,12 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "if $game_switches[711]\n  pbMessage(_INTL(\"(Eighteen luminous bands of Imprint light ripple softly through the prism sunburst beneath your boots.)\"\
-        ))\nelse\n  pbSEPlay(\"Ring Glass Harmonic\", 95, 115) rescue nil\n  $game_screen.start_flash(Color.new(255, 190, 255, 200), 14) rescue nil\n  pbMessage(_INTL(\"\
-        (At the heart of the Rainbow Scar, all eighteen Imprints bleed together into blinding, singing light — crimson, gold, emerald, azure, violet, and pure white!)\"\
-        ))\n  pbMessage(_INTL(\"Suspended in the brightest prism ray gleams the fifth and final shard of this road — Wyrmrest Glassfall Sliver (5/5)!\"))\n  pfm_item(:GLASSFALL_SLIVER,\
-        \ 1, \"Glassfall Sliver\") if defined?(pfm_item)\n  pfm_add(:glassfall_slivers, 1) if defined?(pfm_add)\n  pbReceiveItem(:FAIRYFEATHER)\n  $game_switches[711]\
-        \ = true\n  $game_variables[140] = 12 if $game_variables[140].to_i == 11\nend"}
+    - {script: "if $game_switches[711]\n  pbSEPlay(\"Ring Glass Harmonic\", 75, 110) rescue nil\n  $game_screen.start_flash(Color.new(255, 220, 255, 120), 12) rescue\
+        \ nil\nelse\n  pbSEPlay(\"Ring Glass Harmonic\", 95, 115) rescue nil\n  $game_screen.start_flash(Color.new(255, 150, 120, 175), 8) rescue nil\n  pbWait(0.2)\n\
+        \  $game_screen.start_flash(Color.new(120, 240, 200, 175), 8) rescue nil\n  pbWait(0.2)\n  $game_screen.start_flash(Color.new(220, 180, 255, 210), 14) rescue\
+        \ nil\n  pbWait(0.35)\n  pbMessage(_INTL(\"Suspended in the brightest prism ray gleams the fifth and final shard of this road — Wyrmrest Glassfall Sliver\
+        \ (5/5)!\"))\n  pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall Sliver\") if defined?(pfm_item)\n  pfm_add(:glassfall_slivers, 1) if defined?(pfm_add)\n  pbReceiveItem(:FAIRYFEATHER)\n\
+        \  $game_switches[711] = true\n  $game_variables[140] = 12 if $game_variables[140].to_i == 11\nend"}
   - cond: {switch: 711}
     trigger: touch
     through: true
@@ -148,12 +148,17 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: 'pbSEPlay("Ring Glass Harmonic", 70, 105) rescue nil
+    - {script: 'pbSEPlay("Ring Glass Harmonic", 75, 108) rescue nil
 
-        $game_screen.start_flash(Color.new(200, 235, 255, 140), 12) rescue nil
+        $game_screen.start_flash(Color.new(255, 180, 130, 120), 8) rescue nil
 
-        pbMessage(_INTL("(As you step into the Rainbow Scar, all eighteen Imprint colours ripple gently across your clothes in sequence — foreshadowing Crownhaven''s
-        Prism Arena ahead.)"))
+        pbWait(0.2)
+
+        $game_screen.start_flash(Color.new(130, 235, 210, 120), 8) rescue nil
+
+        pbWait(0.2)
+
+        $game_screen.start_flash(Color.new(210, 185, 255, 145), 12) rescue nil
 
         $game_self_switches[[@map_id, @event_id, "A"]] = true
 

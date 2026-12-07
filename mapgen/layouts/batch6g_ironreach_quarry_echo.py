@@ -1768,12 +1768,18 @@ def build_688():
 
     # CANON CENTER-OF-THE-PIT ECHO (`story/28_SCRIPT_CH10.md` L66-70)!
     echo_rb = (
-        'pbSEPlay("Anim/EchoedVoice", 80, 90) rescue nil\n'
-        'pbMessage(_INTL("(The empty fighting pit hums with the sound of a distant crowd breathing in...)"))\n'
-        'pbMessage(_INTL("(A man\'s voice, doubled through something in a mask:)\\n\\"Not now — you don\'t understand — get back.\\""))\n'
-        'pbMessage(_INTL("(A sharp crack like a branch breaking.)"))\n'
-        'pbMessage(_INTL("(A girl\'s voice:)\\n\\"...Uncle Rowan?\\""))\n'
-        'pbMessage(_INTL("(Silence. Then it starts again, from the crowd breathing in.)"))\n'
+        'pbSEPlay("Anim/EchoedVoice", 85, 90) rescue nil\n'
+        '$game_screen.start_flash(Color.new(175, 130, 230, 150), 16) rescue nil\n'
+        'pbWait(0.45)\n'
+        'pbMessage(_INTL("Masked voice: Not now — you don\'t understand — get back."))\n'
+        'pbSEPlay("Anim/Rock Smash", 95, 125) rescue nil\n'
+        '$game_screen.start_shake(5, 8, 12) rescue nil\n'
+        '$game_screen.start_flash(Color.new(255, 240, 255, 190), 8) rescue nil\n'
+        'pbWait(0.4)\n'
+        'pbMessage(_INTL("Girl\'s voice: ...Uncle Rowan?"))\n'
+        'pbWait(0.55)\n'
+        'pbSEPlay("Anim/EchoedVoice", 60, 82) rescue nil\n'
+        '$game_screen.start_flash(Color.new(140, 110, 200, 95), 14) rescue nil\n'
     )
     E.append({
         'type': 'event', 'name': 'The Echo (Center of the Pit)', 'at': [37, 34],
@@ -1783,13 +1789,18 @@ def build_688():
 
     # CANON STATIC BLEED-TOUCHED TIMBURR (Lv 42, catchable on `:BLEED` field, `S_TIMBURR_688`!)
     timb_rb = (
-        'pbSEPlay("Cries/TIMBURR", 95, 100) rescue nil\n'
-        'pbMessage(_INTL("(At the pit\'s glass-flecked edge, a Timburr sits with its timber beam across its knees, listening to the empty arena the way a dog listens at a door.)"))\n'
-        'if pbConfirmMessage(_INTL("Battle the Bleed-touched TIMBURR (Lv 42)?"))\n'
+        'Pokemon.play_cry(:TIMBURR, 95, 100) rescue nil\n'
+        'pbMoveRoute($game_map.events[@event_id], [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::JUMP, 0, 0]) rescue nil\n'
+        'pbWait(0.3)\n'
+        'if pbConfirmMessage(_INTL("A Bleed-touched TIMBURR (Lv 42) grips its timber beam tightly by the pit rim. Battle it?"))\n'
         '  setBattleRule("field", :BLEED) rescue nil\n'
-        '  if WildBattle.start(:TIMBURR, 42)\n'
+        '  setBattleRule("cannotRun")\n'
+        '  setBattleRule("outcomeVar", 97)\n'
+        '  WildBattle.start(:TIMBURR, 42)\n'
+        '  if [1, 4].include?($game_variables[97])\n'
         f'    $game_switches[{S_TIMBURR_688}] = true\n'
-        '    pbMessage(_INTL("(The glass-flecked shimmer around the pit\'s rim settles to a calm violet hush.)"))\n'
+        '    $game_screen.start_flash(Color.new(175, 150, 235, 140), 14) rescue nil\n'
+        '    pbWait(0.35)\n'
         '  end\n'
         'else\n'
         '  pbMessage(_INTL("Timburr rests its chin on its timber beam and keeps listening to the ringing air."))\n'
@@ -1810,7 +1821,7 @@ def build_688():
         f'if $game_switches[{S_RELIQ_688}]\n'
         '  pbMessage(_INTL("CHAMPION\'S ECHO RELIQUARY — Engraved in Nadir chalk-script: \'Every bout leaves an echo in the stone.\'"))\n'
         'else\n'
-        '  pbMessage(_INTL("(Resting upon the Champion\'s Dais are a pristine Expert Belt and a weathered Muscle Band!)"))\n'
+        '  pbMessage(_INTL("Resting upon the Champion\'s Dais are a pristine Expert Belt and a weathered Muscle Band!"))\n'
         '  pbReceiveItem(:EXPERTBELT)\n'
         '  pbReceiveItem(:MUSCLEBAND)\n'
         f'  $game_switches[{S_RELIQ_688}] = true\n'

@@ -43,25 +43,24 @@ events:
     move: fixed
     commands:
     - {script: "step = $game_variables[138].to_i\nif step < 5\n  pbMessage(_INTL(\"\\\\pf[SAHAR,happy]Sahar: Checking every brass seal twice! Once you've settled\
-        \ things with Warden Nyx up in the Moon Market, come right back — we're diving into three hundred years of drowned Aurelia!\"))\nelsif step <= 6\n  pbMessage(_INTL(\"\
-        (On the Gale Post barge, Sahar Ostrand checks the brass seals on her diving suit three times while Edda smokes at the tiller.)\"))\n  pbMessage(_INTL(\"\\\
-        \\pf[SAHAR,happy]Sahar: Three hundred years. I've waited my whole LIFE. Bastian sends his love — he said 'eh?' when I asked for a message, so I made one up.\"\
-        ))\n  pbMessage(_INTL(\"\\\\pf[EDDA,neutral]Edda: Rules. You go down, you come up. Anybody who doesn't come up, I don't wait for. That's not cruelty, that's\
-        \ tide tables.\"))\n  pbMessage(_INTL(\"\\\\pf[SAHAR,sad]Sahar: And don't touch anything gold. ANYTHING. I'm serious. The Gilders made gold that WANTS things.\"\
-        ))\n  $game_variables[138] = 7\n  $game_map.need_refresh = true\n  if pbConfirmMessage(_INTL(\"Descend with Sahar into the Drowned Spires of Aurelia (Map\
-        \ 824)?\"))\n    if pbRgssExists?(\"Data/Map824.rxdata\")\n      pbSEPlay(\"Anim/Dive\", 85, 100) rescue nil\n      pbFadeOutIn do\n        $game_temp.player_new_map_id\
-        \ = 824\n        $game_temp.player_new_x = 24\n        $game_temp.player_new_y = 24\n        $game_temp.player_new_direction = 2\n        $scene.transfer_player\n\
-        \      end\n    else\n      pbMessage(_INTL(\"DROWNED SPIRES OF AURELIA (824) — The dive bell winch hums above the green depths; the submerged Aurelian galleries\
-        \ await final charting.\"))\n    end\n  end\nelse\n  cmd = pbMessage(_INTL(\"\\\\pf[SAHAR,happy]Sahar: Brass seals tight and tide tables checked! What's the\
-        \ plan?\"), [\n    _INTL(\"Dive to the Drowned Spires (824)\"),\n    _INTL(\"Hangout: Sahar's Field Notes\"),\n    _INTL(\"Not right now\")\n  ], 3)\n  if\
-        \ cmd == 0\n    if pbRgssExists?(\"Data/Map824.rxdata\")\n      pbSEPlay(\"Anim/Dive\", 85, 100) rescue nil\n      pbFadeOutIn do\n        $game_temp.player_new_map_id\
-        \ = 824\n        $game_temp.player_new_x = 24\n        $game_temp.player_new_y = 24\n        $game_temp.player_new_direction = 2\n        $scene.transfer_player\n\
-        \      end\n    else\n      pbMessage(_INTL(\"DROWNED SPIRES OF AURELIA (824) — The brass dive bell swings gently above the green sump water, ready for the\
-        \ Aurelia expedition.\"))\n    end\n  elsif cmd == 1\n    idx = $game_variables[964].to_i\n    notes = [\n      \"Sahar (Field Note #1): The Gilded King wasn't\
-        \ just a tyrant — his engineers cast chains tuned to the Plates themselves.\",\n      \"Sahar (Field Note #2): Every tower in Underveil is actually the roof\
-        \ of an Aurelian spire. We've been standing on a drowned crown.\",\n      \"Sahar (Field Note #3): Princess Maren didn't steal the Crown to rule — she pulled\
-        \ the splinter free so no king could bind the sky again.\"\n    ]\n    pbMessage(_INTL(\"{1}\", notes[idx % notes.length]))\n    $game_variables[964] = idx\
-        \ + 1\n  end\nend"}
+        \ things with Warden Nyx up in the Moon Market, come right back — we're diving into three hundred years of drowned Aurelia!\"))\nelsif step <= 6\n  pbSEPlay(\"\
+        GUI storage put down\", 75, 115) rescue nil\n  pbMessage(_INTL(\"\\\\pf[SAHAR,happy]Sahar: Three hundred years. I've waited my whole LIFE. Bastian sends his\
+        \ love — he said 'eh?' when I asked for a message, so I made one up.\"))\n  pbMessage(_INTL(\"\\\\pf[EDDA,neutral]Edda: Rules. You go down, you come up. Anybody\
+        \ who doesn't come up, I don't wait for. That's not cruelty, that's tide tables.\"))\n  pbMessage(_INTL(\"\\\\pf[SAHAR,sad]Sahar: And don't touch anything\
+        \ gold. ANYTHING. I'm serious. The Gilders made gold that WANTS things.\"))\n  $game_variables[138] = 7\n  $game_map.need_refresh = true\n  if pbConfirmMessage(_INTL(\"\
+        Descend with Sahar into the Drowned Spires of Aurelia (Map 824)?\"))\n    if pbRgssExists?(\"Data/Map824.rxdata\")\n      pbSEPlay(\"Anim/Dive\", 85, 100)\
+        \ rescue nil\n      pbFadeOutIn do\n        $game_temp.player_new_map_id = 824\n        $game_temp.player_new_x = 24\n        $game_temp.player_new_y = 24\n\
+        \        $game_temp.player_new_direction = 2\n        $scene.transfer_player\n      end\n    else\n      pbMessage(_INTL(\"DROWNED SPIRES OF AURELIA (824)\
+        \ — The dive bell winch hums above the green depths; the submerged Aurelian galleries await final charting.\"))\n    end\n  end\nelse\n  cmd = pbMessage(_INTL(\"\
+        \\\\pf[SAHAR,happy]Sahar: Brass seals tight and tide tables checked! What's the plan?\"), [\n    _INTL(\"Dive to the Drowned Spires (824)\"),\n    _INTL(\"\
+        Hangout: Sahar's Field Notes\"),\n    _INTL(\"Not right now\")\n  ], 3)\n  if cmd == 0\n    if pbRgssExists?(\"Data/Map824.rxdata\")\n      pbSEPlay(\"Anim/Dive\"\
+        , 85, 100) rescue nil\n      pbFadeOutIn do\n        $game_temp.player_new_map_id = 824\n        $game_temp.player_new_x = 24\n        $game_temp.player_new_y\
+        \ = 24\n        $game_temp.player_new_direction = 2\n        $scene.transfer_player\n      end\n    else\n      pbMessage(_INTL(\"DROWNED SPIRES OF AURELIA\
+        \ (824) — The brass dive bell swings gently above the green sump water, ready for the Aurelia expedition.\"))\n    end\n  elsif cmd == 1\n    idx = $game_variables[964].to_i\n\
+        \    notes = [\n      \"Sahar (Field Note #1): The Gilded King wasn't just a tyrant — his engineers cast chains tuned to the Plates themselves.\",\n     \
+        \ \"Sahar (Field Note #2): Every tower in Underveil is actually the roof of an Aurelian spire. We've been standing on a drowned crown.\",\n      \"Sahar (Field\
+        \ Note #3): Princess Maren didn't steal the Crown to rule — she pulled the splinter free so no king could bind the sky again.\"\n    ]\n    pbMessage(_INTL(\"\
+        {1}\", notes[idx % notes.length]))\n    $game_variables[964] = idx + 1\n  end\nend"}
 - type: event
   name: Edda (Sump Docks)
   at: [25, 28]
@@ -70,13 +69,13 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "cmd = pbMessage(_INTL(\"\\\\pf[EDDA,neutral]Edda: (tapping her pipe on a bollard) Tide's still dropping. Need charts, or need supplies that don't\
-        \ show up on Zenith manifests?\"), [\n  _INTL(\"Smuggler's Dive Stock\"),\n  _INTL(\"Hangout: Tide Tables & Rumours\"),\n  _INTL(\"See you later\")\n], 3)\n\
-        if cmd == 0\n  pbPokemonMart([:DIVEBALL, :DUSKBALL, :NETBALL, :FULLRESTORE, :MAXREVIVE, :MAGICALSEED, :ELEMENTALSEED, :BLACKSLUDGE])\nelsif cmd == 1\n  idx\
-        \ = $game_variables[965].to_i\n  lines = [\n    \"Edda: My divers swear they heard singing down in the lower Gilder galleries — a Lapras and two women who\
-        \ don't belong on any Velmora chart. ('Deliverer' cameo!)\",\n    \"Edda: Tide tables don't lie, kid. Kings lie, corporations lie, even bells lie. Water just\
-        \ goes where the rock lets it.\",\n    \"Edda: If you're heading into the Throat tunnel south of Lantern Tiers, pack Antidotes and keep both hands on the\
-        \ oars.\"\n  ]\n  pbMessage(_INTL(\"{1}\", lines[idx % lines.length]))\n  $game_variables[965] = idx + 1\nend"}
+    - {script: "cmd = pbMessage(_INTL(\"\\\\pf[EDDA,neutral]Edda: Tide's still dropping. Need charts, or need supplies that don't show up on Zenith manifests?\"),\
+        \ [\n  _INTL(\"Smuggler's Dive Stock\"),\n  _INTL(\"Hangout: Tide Tables & Rumours\"),\n  _INTL(\"See you later\")\n], 3)\nif cmd == 0\n  pbPokemonMart([:DIVEBALL,\
+        \ :DUSKBALL, :NETBALL, :FULLRESTORE, :MAXREVIVE, :MAGICALSEED, :ELEMENTALSEED, :BLACKSLUDGE])\nelsif cmd == 1\n  idx = $game_variables[965].to_i\n  lines\
+        \ = [\n    \"Edda: My divers swear they heard singing down in the lower Gilder galleries — a Lapras and two women who don't belong on any Velmora chart.\"\
+        ,\n    \"Edda: Tide tables don't lie, kid. Kings lie, corporations lie, even bells lie. Water just goes where the rock lets it.\",\n    \"Edda: If you're\
+        \ heading into the Throat tunnel south of Lantern Tiers, pack Antidotes and keep both hands on the oars.\"\n  ]\n  pbMessage(_INTL(\"{1}\", lines[idx % lines.length]))\n\
+        \  $game_variables[965] = idx + 1\nend"}
 - type: event
   name: Brann Holloway (Bollard)
   at: [11, 26]
@@ -86,16 +85,15 @@ events:
     move: fixed
     commands:
     - {script: "step = $game_variables[138].to_i\nif step < 11\n  pbMessage(_INTL(\"\\\\pf[BRANN,neutral]Brann: Come down from Crownhaven on the night lift. Finish\
-        \ your business up the Market steps first, kid — then sit with me on this pier.\"))\nelsif step == 11\n  pbMessage(_INTL(\"(Brann Holloway sits on an iron\
-        \ bollard, big hands clasped between his knees.)\"))\n  pbMessage(_INTL(\"\\\\pf[BRANN,sad]Brann: I'll tell you the truth. I should have done it in Cindervault.\
-        \ I'm a coward about the truth, it turns out. It's the only thing I'm a coward about.\"))\n  pbMessage(_INTL(\"\\\\pf[BRANN,neutral]Brann: The Tuning is real.\
-        \ Every Festival, the Crown sings the Plates into tune, and it costs the one who wears it. It kills Sovereigns.\"))\n  pbMessage(_INTL(\"\\\\pf[BRANN,sad]Brann:\
-        \ After the Fracture I reset the Crown's stone. I knew it was short. I never asked where the rest went. (He looks at the faint glow beneath your coat.) I\
-        \ don't have to ask now.\"))\n  pbMessage(_INTL(\"\\\\pf[BRANN,sad]Brann: Valen's arm is crystal to the shoulder. He has weeks. Maybe the Festival.\"))\n\
-        \  pbMessage(_INTL(\"\\\\pf[BRANN,neutral]Brann: He sent me with a message. Word for word: \\\"Win your last two badges. Then come to me, and I'll tell you\
-        \ everything.\\\"\"))\n  $game_variables[138] = 12\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Lantern-light gathers around the crates on the central\
-        \ dock quay — Nyx, Sahar, and Edda are waiting for you.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[BRANN,neutral]Brann: Win your last two badges in Gloaming and\
-        \ Wyrmrest. Valen will be waiting in Crownhaven.\"))\nend"}
+        \ your business up the Market steps first, kid — then sit with me on this pier.\"))\nelsif step == 11\n  pbWait(0.35)\n  pbMessage(_INTL(\"\\\\pf[BRANN,sad]Brann:\
+        \ I'll tell you the truth. I should have done it in Cindervault. I'm a coward about the truth, it turns out. It's the only thing I'm a coward about.\"))\n\
+        \  pbMessage(_INTL(\"\\\\pf[BRANN,neutral]Brann: The Tuning is real. Every Festival, the Crown sings the Plates into tune, and it costs the one who wears\
+        \ it. It kills Sovereigns.\"))\n  pbMessage(_INTL(\"\\\\pf[BRANN,sad]Brann: After the Fracture I reset the Crown's stone. I knew it was short. I never asked\
+        \ where the rest went. I don't have to ask now.\"))\n  pbMessage(_INTL(\"\\\\pf[BRANN,sad]Brann: Valen's arm is crystal to the shoulder. He has weeks. Maybe\
+        \ the Festival.\"))\n  pbMessage(_INTL(\"\\\\pf[BRANN,neutral]Brann: He sent me with a message. Word for word: \\\"Win your last two badges. Then come to\
+        \ me, and I'll tell you everything.\\\"\"))\n  $game_variables[138] = 12\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Lantern-light gathers around\
+        \ the crates on the central dock quay — Nyx, Sahar, and Edda are waiting for you.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[BRANN,neutral]Brann: Win your last\
+        \ two badges in Gloaming and Wyrmrest. Valen will be waiting in Crownhaven.\"))\nend"}
 - type: event
   name: Dockside Lantern Crates (Act IV End)
   at: [24, 22]
@@ -103,17 +101,16 @@ events:
   - graphic: {tile: 25932}
     trigger: action
     commands:
-    - {script: "step = $game_variables[138].to_i\nif step == 12\n  pbMessage(_INTL(\"(Night on the Sump Docks. Lantern-light. Crates for chairs. Nyx, Sahar wrapped\
-        \ in a blanket, and Edda with her pipe gather beside the still black water.)\"))\n  pbMessage(_INTL(\"(Far down in the drained Sump, faint: eighteen colours\
-        \ glimmer once, and then nothing.)\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: (counting on her fingers) Meridian wants you in that arena. The Accord\
-        \ wants you in that arena. The Hollow wants you in that arena. Two kings want you as THEIR champion in that arena.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,sad]Nyx:\
-        \ Thirty days, sweetheart. Every power in Velmora is waiting for you to walk into one room.\"))\n  pbMessage(_INTL(\"(Nobody says anything for a while. The\
-        \ lanterns on the Moon Market steps above burn down one by one.)\"))\n  pbMessage(_INTL(\"\\\\pf[EDDA,neutral]Edda: (knocking out her pipe on the crate) Then\
-        \ we'd best make sure you walk in on your own feet.\"))\n  $game_variables[138] = 13\n  $game_variables[101] = 5 if $game_variables[101].to_i < 5\n  $game_variables[102]\
-        \ = 18 if $game_variables[102].to_i < 18\n  pbFadeOutIn { pbWait(0.5) }\n  pbMessage(_INTL(\"◆ END OF ACT IV ◆\\nACT V — SOVEREIGN (Chapter 18: The Gloaming\
-        \ awaits beyond The Throat!)\"))\nelsif step >= 13\n  pbMessage(_INTL(\"The dockside lantern crates sit quiet in the mist. Thirty days until the Festival\
-        \ — Gloaming and Wyrmrest lie ahead.\"))\nelse\n  pbMessage(_INTL(\"Empty shipping crates arranged in a ring beside a warm dock lantern — a meeting spot for\
-        \ Nadir's captains after dark.\"))\nend"}
+    - {script: "step = $game_variables[138].to_i\nif step == 12\n  pbSEPlay(\"Anim/HealBell\", 48, 128) rescue nil\n  $game_screen.start_flash(Color.new(135, 220,\
+        \ 255, 85), 10) rescue nil\n  pbWait(0.28)\n  $game_screen.start_flash(Color.new(210, 155, 255, 85), 10) rescue nil\n  pbWait(0.28)\n  $game_screen.start_flash(Color.new(255,\
+        \ 225, 140, 85), 12) rescue nil\n  pbWait(0.45)\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Meridian wants you in that arena. The Accord wants you in that\
+        \ arena. The Hollow wants you in that arena. Two kings want you as THEIR champion in that arena.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,sad]Nyx: Thirty days,\
+        \ sweetheart. Every power in Velmora is waiting for you to walk into one room.\"))\n  pbWait(0.85)\n  pbSEPlay(\"Player bump\", 60, 110) rescue nil\n  pbMessage(_INTL(\"\
+        \\\\pf[EDDA,neutral]Edda: Then we'd best make sure you walk in on your own feet.\"))\n  $game_variables[138] = 13\n  $game_variables[101] = 5 if $game_variables[101].to_i\
+        \ < 5\n  $game_variables[102] = 18 if $game_variables[102].to_i < 18\n  pbFadeOutIn { pbWait(0.5) }\n  pbMessage(_INTL(\"◆ END OF ACT IV ◆\\nACT V — SOVEREIGN\
+        \ (Chapter 18: The Gloaming awaits beyond The Throat!)\"))\nelsif step >= 13\n  pbMessage(_INTL(\"The dockside lantern crates sit quiet in the mist. Thirty\
+        \ days until the Festival — Gloaming and Wyrmrest lie ahead.\"))\nelse\n  pbMessage(_INTL(\"Empty shipping crates arranged in a ring beside a warm dock lantern\
+        \ — a meeting spot for Nadir's captains after dark.\"))\nend"}
 - type: event
   name: 'Mega Stone: SHARPEDONITE'
   at: [39, 7]
