@@ -755,7 +755,7 @@ def build_658():
 
     # CANON SOUTH COVE FRIENDLY LAPRAS (`Followers/LAPRAS`, `S809`) — followed the boat across Lake Sallow!
     lapras_rb = (
-        'Pokemon.play_cry(:LAPRAS, 90, 100) rescue nil\n'
+        'Pokemon.play_cry(:LAPRAS, 0, 90, 100) rescue nil\n'
         f'if $game_switches[{S_ISLE_LAPRAS_658}]\n'
         '  pbMessage(_INTL("Lapras hums a low, gentle chord in the warm cove shallows, bobbing happily beside your moored skiff."))\n'
         'else\n'
@@ -1359,7 +1359,7 @@ def build_663():
 
     # Interactive Motionless Sudowoodo Gag (matches Hiker Petros: "I leaned on a trunk and it walked off.")!
     sudo_rb = (
-        'Pokemon.play_cry(:SUDOWOODO, 90, 100) rescue nil\n'
+        'Pokemon.play_cry(:SUDOWOODO, 0, 90, 100) rescue nil\n'
         'pbMessage(_INTL("This stone tree trunk wobbles slightly... It\'s a wild Sudowoodo trying its very best to look petrified!"))\n'
         'if pbConfirmMessage(_INTL("Poke the suspiciously jittery stone trunk?"))\n'
         '  setBattleRule("field", :DESERT) rescue nil\n'

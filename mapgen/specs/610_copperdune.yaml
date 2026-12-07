@@ -271,7 +271,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: 'Pokemon.play_cry(:SANDILE, 95, 100) rescue nil
+    - {script: 'Pokemon.play_cry(:SANDILE, 0, 95, 100) rescue nil
 
         pbMoveRoute($game_map.events[@event_id], [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::JUMP, 0, 0]) rescue nil
 

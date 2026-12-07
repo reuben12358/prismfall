@@ -590,7 +590,7 @@ def build_664():
         'Hearthguild Smith: Also watch those iron vent levers up on the basalt terraces — every drain raises Caldera Pressure by 1. Hit 5 and the mountain refills!',
     ]))
     drud_rb = (
-        'Pokemon.play_cry(:DRUDDIGON, 95, 95) rescue nil\n'
+        'Pokemon.play_cry(:DRUDDIGON, 0, 95, 95) rescue nil\n'
         'pbMessage(_INTL("GRRROAAAR! The Lava-Tube Terror — a battle-scarred Druddigon — blocks the glowing obsidian den!"))\n'
         'if pbConfirmMessage(_INTL("Challenge the territorial Druddigon?"))\n'
         '  setBattleRule("field", :VOLCANIC) rescue nil\n'
@@ -1039,7 +1039,7 @@ def build_666():
 
     # SHOWSTOPPER CENTERED SUMMIT BRAZIER ALTAR & ICONIC HEATRAN ENCOUNTER (`(27, 17)` & `(27, 21)`, `cx=27`!)
     heatran_rb = (
-        'Pokemon.play_cry(:HEATRAN, 95, 95) rescue nil\n'
+        'Pokemon.play_cry(:HEATRAN, 0, 95, 95) rescue nil\n'
         f'if ($player && $player.badge_count >= 8) || $game_switches[{S_POSTGAME}]\n'
         '  pbMessage(_INTL("(The molten core of the Cinderhorn surges white-orange! HEATRAN rises from the Summit Brazier Altar in a wave of roaring magma!)"))\n'
         '  if pbConfirmMessage(_INTL("Stand your ground and battle HEATRAN?"))\n'

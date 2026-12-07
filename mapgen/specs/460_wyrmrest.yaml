@@ -612,11 +612,11 @@ events:
     move: fixed
     commands:
     - {script: "step = $game_variables[140].to_i\nif step <= 1\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: Dragons don't let anything through they haven't\
-        \ weighed.\"))\n  sal = $game_map.events.values.find { |e| e.name.to_s.include?(\"Dreamwing\") } rescue nil\n  Pokemon.play_cry(:SALAMENCE, 90, 100) rescue\
+        \ weighed.\"))\n  sal = $game_map.events.values.find { |e| e.name.to_s.include?(\"Dreamwing\") } rescue nil\n  Pokemon.play_cry(:SALAMENCE, 0, 90, 100) rescue\
         \ nil\n  if sal\n    pbMoveRoute(sal, [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::WAIT, 8, PBMoveRoute::JUMP, 0, 0]) rescue nil\n    pbWait(0.45)\n  end\n\
         \  pbSEPlay(\"Battle damage normal\", 85, 68) rescue nil\n  $game_screen.start_shake(6, 6, 18) rescue nil\n  pbWait(0.45)\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,deadpan]Sigrun:\
         \ He's weighing you.\"))\n  c = pbMessage(_INTL(\"Pinned beneath a very warm, very heavy Salamence.\"), [_INTL(\"Help.\"), _INTL(\"...\")], 1)\n  if c ==\
-        \ 0\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,deadpan]Sigrun: It's a thorough process.\"))\n  end\n  Pokemon.play_cry(:SALAMENCE, 70, 92) rescue nil\n  if sal\n\
+        \ 0\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,deadpan]Sigrun: It's a thorough process.\"))\n  end\n  Pokemon.play_cry(:SALAMENCE, 0, 70, 92) rescue nil\n  if sal\n\
         \    pbMoveRoute(sal, [PBMoveRoute::JUMP, 0, 0, PBMoveRoute::TURN_DOWN]) rescue nil\n    pbWait(0.4)\n  end\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,smug]Sigrun:\
         \ He says you're light. He says 'eat something'. He's never said that about anyone. Neither have I. Eat something.\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun:\
         \ Sleep. The Rift doesn't care if you're tired.\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: I do, a little. Don't tell anyone.\"))\n  pbMessage(_INTL(\"\
@@ -635,7 +635,7 @@ events:
         pf[SIGRUN,neutral]Sigrun: The Weighing Hall stands straight east on the upper crest. Scales, chained statues, and the rising magma tide — nothing passes unweighed.\"\
         ))\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: Inside my arena, the Dragon's Den wakes its Wyrmfire every turn. Bring your sharpest answer.\"))\n\
         \  elsif can_fly && ch == 2\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: Climb on Dreamwing. Hold tight — the wind over the Bone Sands bites.\"))\n\
-        \    Pokemon.play_cry(:SALAMENCE, 90, 100) rescue nil\n    pbFadeOutIn do\n      $game_temp.player_new_map_id = 930\n      $game_temp.player_new_x = 21\n\
+        \    Pokemon.play_cry(:SALAMENCE, 0, 90, 100) rescue nil\n    pbFadeOutIn do\n      $game_temp.player_new_map_id = 930\n      $game_temp.player_new_x = 21\n\
         \      $game_temp.player_new_y = 22\n      $game_temp.player_new_direction = 8\n      $scene.transfer_player\n    end\n  end\nend"}
 - type: event
   name: Sigrun Salamence (Dreamwing)

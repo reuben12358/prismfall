@@ -697,7 +697,7 @@ def build_610():
     # ---- 4. Canonical Ch6 NPCs, Noon Oasis Sandile (Riddle #3!), Playable Riddle Trader & Pickups ----
     # Lounging Oasis Sandile (Riddle #3 clue!) placed at (15, 22) facing down — 100% clear of pool coping at x=17!
     sandile_ruby = (
-        'Pokemon.play_cry(:SANDILE, 95, 100) rescue nil\n'
+        'Pokemon.play_cry(:SANDILE, 0, 95, 100) rescue nil\n'
         'pbMoveRoute($game_map.events[@event_id], [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::JUMP, 0, 0]) rescue nil\n'
         'pbWait(0.3)\n'
         'pbMessage(_INTL("Sandile: Krooo! It snaps its jaws happily beside the warm oasis rim — Riddle Answer III: the Sandile that only surfaces at noon!"))\n'

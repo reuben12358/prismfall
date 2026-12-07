@@ -1427,7 +1427,7 @@ def build_645():
 
     # STATIC LUMINESCENT GUARDIAN ENCOUNTER: TOXTRICITY (Low Key Form, Lv 42, `cx=27`, `S_TOXTRICITY_645`!)
     tox_rb = (
-        'Pokemon.play_cry(:TOXTRICITY, 95, 95) rescue nil\n'
+        'Pokemon.play_cry(:TOXTRICITY, 0, 95, 95) rescue nil\n'
         'pbMessage(_INTL("(Electric-violet spores ripple across the luminescent pool as a wild TOXTRICITY strums its chest with a low bass hum!)"))\n'
         'if pbConfirmMessage(_INTL("Challenge the glowing Spore-Crystal TOXTRICITY?"))\n'
         '  setBattleRule("field", :CORROSIVE_MIRE) rescue nil\n'

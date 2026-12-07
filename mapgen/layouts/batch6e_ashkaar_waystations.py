@@ -1426,7 +1426,7 @@ def build_668():
 
     # STATIC COLD-FIRE BLEED ENCOUNTER: Alolan Marowak Lv 42 (`S_MAROWAK_668`, `Followers/MAROWAK`!)
     marowak_rb = (
-        'Pokemon.play_cry(:MAROWAK, 90, 100) rescue nil\n'
+        'Pokemon.play_cry(:MAROWAK, 1, 90, 100) rescue nil\n'
         'pbMessage(_INTL("(A ghostly Marowak twirls a bone lit with pale, freezing fire before the Emberfall Shrine!)"))\n'
         'if pbConfirmMessage(_INTL("Challenge the Cold-Fire Marowak?"))\n'
         '  setBattleRule("field", :BLEED) rescue nil\n'

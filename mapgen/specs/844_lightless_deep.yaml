@@ -89,7 +89,7 @@ events:
 
         pbMessage(_INTL("\\pf[GUTTER,happy]Mother Gutter: It only wanted company. We all only wanted company."))
 
-        Pokemon.play_cry(:PECHARUNT, 65, 92) rescue nil
+        Pokemon.play_cry(:PECHARUNT, 0, 65, 92) rescue nil
 
         $game_screen.start_flash(Color.new(210, 120, 225, 125), 18) if $game_screen
 
@@ -137,8 +137,8 @@ events:
     move: fixed
     commands:
     - {script: "ev = $game_map.events[@event_id]\nif $game_switches[150]\n  pbMoveRoute(ev, [PBMoveRoute::TURN_UP, PBMoveRoute::WAIT, 14, PBMoveRoute::TURN_DOWN,\
-        \ PBMoveRoute::JUMP, 0, 0], true) if ev\n  Pokemon.play_cry(:OGERPON, 85, 108) rescue nil\n  pbSEPlay(\"Exclaim\", 70, 122) rescue nil\nelse\n  pbMoveRoute(ev,\
-        \ [PBMoveRoute::TURN_UP, PBMoveRoute::JUMP, 0, 0], true) if ev\n  Pokemon.play_cry(:OGERPON, 85, 96) rescue nil\n  $game_screen.start_shake(2, 4, 6) if $game_screen\n\
+        \ PBMoveRoute::JUMP, 0, 0], true) if ev\n  Pokemon.play_cry(:OGERPON, 0, 85, 108) rescue nil\n  pbSEPlay(\"Exclaim\", 70, 122) rescue nil\nelse\n  pbMoveRoute(ev,\
+        \ [PBMoveRoute::TURN_UP, PBMoveRoute::JUMP, 0, 0], true) if ev\n  Pokemon.play_cry(:OGERPON, 0, 85, 96) rescue nil\n  $game_screen.start_shake(2, 4, 6) if $game_screen\n\
         end"}
 - type: event
   name: Ancient Crystal Mural (Loyal Three & Ogre)
