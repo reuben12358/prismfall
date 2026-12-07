@@ -285,10 +285,14 @@ other("OCTAVE_VESPER Vesper v1 (double)", 59, {}, &tb(:OCTAVE_VESPER, "Vesper", 
  ["Lyra", 5, { "garden grows on entry" => proc { |r| r[:changes].any? { |c| c[:to] == "FLOWER_GARDEN:4" } } }],
  ["Sona", 6, { "Sona -> Inverse" => proc { |r| changed?(r, "INVERSE") } }],
  ["Noct", 7, { "Abyss on entry" => proc { |r| r[:changes].any? { |c| c[:to] == "NEW_MOON:2" } } }], ["Carol", 8, {}]].each do |nm, v, plays|
-  other("OCTAVE_SINGER #{nm} v#{v}", 90, plays, &tb(:OCTAVE_SINGER, nm, v))
+  # the gauntlet teams are version 60 in pbs/trainers.txt (Trials 012: GAUNTLET_TYPE, HOST); `v` is only the singer's order.
+  # (Until 2026-12-07 this asked for versions 1-8 and Vesper 2, which the PBS has not had since the Trial versions
+  # moved to 50-99: every one of these fights died on Essentials' missing-trainer editor.)
+  # one Eeveelution a bout, on a field the gauntlet runner sets (Trials 012): the old on-entry probes (`plays`) belonged
+  # to a one-trainer design and cannot fire here. The gauntlet itself is run_trials.rb's.
+  other("OCTAVE_SINGER #{nm} (gauntlet, v60; singer #{v})", 90, {}, &tb(:OCTAVE_SINGER, nm, 60))
 end
-other("OCTAVE_VESPER Vesper v2 (finale)", 92,
-      { "field followed 3+ Eeveelutions" => proc { |r| r[:changes].count { |c| c[:by] == :foe_entry } >= 3 } }, &tb(:OCTAVE_VESPER, "Vesper", 2))
+other("OCTAVE_VESPER Vesper (finale, v60)", 92, {}, &tb(:OCTAVE_VESPER, "Vesper", 60))
 other("ASHKAAR_OFFICER Captain", 85, { "re-melt / eruption moves" => proc { |r| used?(r, "Lava Plume") } }) {
   setBattleRule("field", :ASHEN_WASTE); setBattleRule("canLose"); TrainerBattle.start(:ASHKAAR_OFFICER, "Captain", 0) }
 other("ISENMAR_OFFICER Captain", 85, { "Aurora Veil used" => proc { |r| used?(r, "Aurora Veil") } }) {
@@ -390,5 +394,5 @@ File.write(File.join(OUT_DIR, "results_trainers_#{suffix}.json"), JSON.pretty_ge
 puts "errors: #{RESULTS[:errors].size}"
 RESULTS[:errors].uniq { |e| [e[:class], e[:message]] }.first(6).each do |e|
   puts "  [#{e[:name]}] #{e[:class]}: #{e[:message]}"
-  puts "      " + Array(e[:backtrace]).first(6).join("\n      ")
+  puts "      " + Array(e[:backtrace]).first(22).join("\n      ")
 end

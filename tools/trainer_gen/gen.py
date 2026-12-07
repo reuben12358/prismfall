@@ -2396,8 +2396,10 @@ gauntlet("LEADER_TAMSIN", "Tamsin", "Unpicked again! Oh, I do like how you sew."
       casual={"item": "SITRUSBERRY", "moves": "ELECTROWEB,THUNDERBOLT,BUGBUZZ,ENERGYBALL"}),
     P("MASQUERAIN", 97, "INTIMIDATE", "SITRUSBERRY", "MODEST", "AIRSLASH,BUGBUZZ,HYDROPUMP,TAILWIND", "BS",
       hard={"moves": "QUIVERDANCE,AIRSLASH,BUGBUZZ,HYDROPUMP"}),
-    P("VIVILLON", 98, "COMPOUNDEYES", "LEFTOVERS", "TIMID", "HURRICANE,BUGBUZZ,ENERGYBALL,STUNSPORE", "S",
-      hard={"moves": "HURRICANE,BUGBUZZ,SLEEPPOWDER,QUIVERDANCE"}),
+    # Every Warden Megas at Lv 100 (MEGA_EVOLUTION.md 6.3): the four whose gyms are below the Mega line get one here.
+    # Tamsin's is the Heracross of Briarwick's sap tree (it comes in behind the Sticky Web).
+    P("HERACROSS", 98, "GUTS", "SITRUSBERRY", "ADAMANT", "PINMISSILE,ROCKBLAST,CLOSECOMBAT,BULLETSEED", "A", mega="HERACRONITE",
+      hard={"moves": "PINMISSILE,ROCKBLAST,CLOSECOMBAT,SWORDSDANCE"}),
     P("CRUSTLE", 98, "STURDY", "SITRUSBERRY", "ADAMANT", "STONEEDGE,XSCISSOR,EARTHQUAKE,STEALTHROCK", "A",
       hard={"item": "WHITEHERB", "moves": "STONEEDGE,XSCISSOR,EARTHQUAKE,SHELLSMASH"}),
     P("RIBOMBEE", 99, "SHIELDDUST", "SITRUSBERRY", "TIMID", "MOONBLAST,BUGBUZZ,PSYCHIC,STUNSPORE", "S",
@@ -2410,8 +2412,8 @@ gauntlet("LEADER_MARISOL", "Marisol", "Ha! Tide's out. Buy me a drink and I'll c
 gauntlet("LEADER_ROOK", "Rook", "And CUT. No retakes. ...Okay, one retake. Tomorrow.", [
     P("LUXRAY", 96, "INTIMIDATE", "MAGNET", "ADAMANT", "WILDCHARGE,CRUNCH,ICEFANG,VOLTSWITCH", "A",
       hard={"ab": "GUTS", "item": "FLAMEORB", "moves": "FACADE,WILDCHARGE,CRUNCH,PLAYROUGH"}),
-    P("BOLTUND", 97, "STRONGJAW", "SITRUSBERRY", "JOLLY", "THUNDERFANG,PSYCHICFANGS,CRUNCH,PLAYROUGH", "A",
-      hard={"item": "LIFEORB", "moves": "THUNDERFANG,PSYCHICFANGS,FIREFANG,PLAYROUGH"}),
+    P("MANECTRIC", 97, "LIGHTNINGROD", "MAGNET", "TIMID", "THUNDERBOLT,FLAMETHROWER,VOLTSWITCH,SNARL", "S", mega="MANECTITE",
+      hard={"moves": "THUNDERBOLT,OVERHEAT,VOLTSWITCH,SNARL"}),
     P("HELIOLISK", 98, "DRYSKIN", "LIFEORB", "TIMID", "THUNDERBOLT,HYPERVOICE,GRASSKNOT,VOLTSWITCH", "S",
       hard={"moves": "THUNDERBOLT,HYPERVOICE,GRASSKNOT,FOCUSBLAST"}),
     P("ELECTIVIRE", 98, "MOTORDRIVE", "EXPERTBELT", "JOLLY", "WILDCHARGE,ICEPUNCH,CROSSCHOP,EARTHQUAKE", "A"),
@@ -2423,8 +2425,8 @@ gauntlet("LEADER_ROOK", "Rook", "And CUT. No retakes. ...Okay, one retake. Tomor
 gauntlet("LEADER_SAHAR", "Sahar", "The sand keeps this one too. Under a better heading.", [
     P("HIPPOWDON", 96, "SANDSTREAM", "SMOOTHROCK", "IMPISH", "EARTHQUAKE,CRUNCH,SLACKOFF,STEALTHROCK", "PD",
       hard={"moves": "EARTHQUAKE,STONEEDGE,SLACKOFF,YAWN"}, casual={"moves": "HIGHHORSEPOWER,CRUNCH,SLACKOFF,STEALTHROCK"}),
-    P("DUGTRIO", 97, "SANDFORCE", "FOCUSSASH", "JOLLY", "EARTHQUAKE,SUCKERPUNCH,STONEEDGE,MEMENTO", "A",
-      hard={"ab": "ARENATRAP"}, casual={"item": "SITRUSBERRY", "moves": "EARTHQUAKE,SUCKERPUNCH,ROCKSLIDE,NIGHTSLASH"}),
+    P("GARCHOMP", 97, "ROUGHSKIN", "SITRUSBERRY", "JOLLY", "EARTHQUAKE,DRAGONCLAW,STONEEDGE,FIREFANG", "A", mega="GARCHOMPITE",
+      hard={"moves": "EARTHQUAKE,OUTRAGE,STONEEDGE,SWORDSDANCE"}),
     P("SANDACONDA", 98, "SANDSPIT", "LEFTOVERS", "IMPISH", "HIGHHORSEPOWER,STONEEDGE,GLARE,BRUTALSWING", "BPD",
       hard={"moves": "EARTHQUAKE,STONEEDGE,GLARE,COIL"}),
     P("KROOKODILE", 98, "INTIMIDATE", "SITRUSBERRY", "JOLLY", "CRUNCH,EARTHQUAKE,ROCKSLIDE,FIREFANG", "A",
@@ -2448,7 +2450,12 @@ for _nm, _lose in (
         ("Nyx", "Lights on, sweetheart. You're still real. Two more."),
         ("Celestine", "And the tale turns its page again. I do like the ones that don't end."),
         ("Sigrun", "All eighteen, in order. That's what we taught you. Go and rest, Champion.")):
-    gauntlet("LEADER_" + _nm.upper(), _nm, _lose, gauntlet_from_gym(_nm))
+    _mons = gauntlet_from_gym(_nm)
+    if _nm == "Corvin":
+        _i = next(k for k, m in enumerate(_mons) if m["sp"] == "SALAZZLE")
+        _mons[_i] = P("BEEDRILL", _mons[_i]["lv"], "SWARM", "BLACKSLUDGE", "JOLLY", "POISONJAB,XSCISSOR,DRILLRUN,UTURN", "A",
+                      mega="BEEDRILLITE", hard={"moves": "POISONJAB,UTURN,DRILLRUN,KNOCKOFF"})
+    gauntlet("LEADER_" + _nm.upper(), _nm, _lose, _mons)
 _j4 = [r for r in RIVALS if r[0] == "RIVAL_JUNO" and r[2] == 4][0][5]
 for _s in (0, 1, 2):
     gauntlet("LEADER_JUNO", "Juno", "Ninth on the bill and crying again. Happy crying! Go, go, go.",

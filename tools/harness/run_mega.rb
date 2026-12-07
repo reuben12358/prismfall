@@ -359,11 +359,17 @@ check("...on Volcanic, and its Mega primes the eruption as designed (Brann's fig
 # every mode, unless the story gives the fighter no ring (MEGA_EVOLUTION.md 6.3; the user: story and theme win over the
 # rule); below it only the designed weak Mega (Brann) on Standard and Hard; nobody holds a stone and a Z-crystal.
 # Partners on the player's side and one trainer of a pair that shares a side are exceptions too.
-important = /\A(LEADER_|RIVAL_|CHAMPION_|MERIDIAN_|HOLLOW_MOURNER|ECHO_MORWEN|GILDED_AURELIUS|ARCHSEER_DASK|ASHKAAR_OFFICER|ISENMAR_OFFICER)/
+# Meridian's rank and file (agents; the Directorate's Mandate Officers of the Ch14-18 rosters and the barricades) are
+# ordinary trainers: the rule is for its named officers (Voss, Kroll, Quent, Marchetti, Ashe, the Directors).
+important = /\A(LEADER_|RIVAL_|CHAMPION_|MERIDIAN_(?!AGENT|DIRECTORATE)|HOLLOW_MOURNER|ECHO_MORWEN|GILDED_AURELIUS|ARCHSEER_DASK|ASHKAAR_OFFICER|ISENMAR_OFFICER)/
 no_mega_ok = { [:LEADER_SIGRUN, 19] => "war partner (the player's side)", [:LEADER_MARISOL, 19] => "war partner",
                [:RIVAL_JUNO, 70] => "Ch21 partner", [:RIVAL_JUNO, 71] => "Ch21 partner", [:RIVAL_JUNO, 72] => "Ch21 partner",
                [:MERIDIAN_QUENT, 1] => "shares a side with Marchetti v2 (Mega Houndoom)",
-               [:LEADER_ROOK, 90] => "shares a side with Dorian v90 (Mega Lopunny)" }
+               [:LEADER_ROOK, 90] => "shares a side with Dorian v90 (Mega Lopunny)",
+               # partners added with the Ch11 and Ch16 chapters (pbRegisterPartner: the player's side)
+               [:LEADER_ROOK, 16] => "Ch16 tag partner", [:LEADER_ANJA, 1] => "Ch11 partner (the Thaw)",
+               [:LEADER_MARISOL, 1] => "Ch11 partner (the strike line)", [:RIVAL_JUNO, 50] => "Ch11 partner (the Thaw)",
+               [:RIVAL_JUNO, 51] => "Ch11 partner", [:RIVAL_JUNO, 52] => "Ch11 partner" }
 # No ring in the story (MEGA_EVOLUTION.md 6.3). Kestrel's K8 gets one at battle start only with Morwen's Ring.
 no_ring = [:RIVAL_KESTREL, :LEADER_ROWAN, :ARCHSEER_DASK, :ECHO_MORWEN, :GILDED_AURELIUS, :ASHKAAR_OFFICER, :ISENMAR_OFFICER]
 weak_ok = { :LEADER_BRANN => [0] }
@@ -405,7 +411,8 @@ end
 check("trainers.txt: every important fight from ace #{pm::MEGA_FULL_LEVEL} Megas in all modes (#{counted[0]} Std / #{counted[1]} Hard / " \
       "#{counted[2]} Casual) or uses a designed Z (#{counted[10]} / #{counted[11]} / #{counted[12]}); below it only designed weak Megas; " \
       "one stone, a ring, no Z-crystal beside it", rule_errors.empty?,
-      rule_errors.first(5).join("; "))
+      rule_errors.first(5).join("; ") + ((rule_errors.length > 5) ? " (+#{rule_errors.length - 5} more: transcript.txt)" : ""))
+TRANSCRIPT << "-- trainers.txt Mega rule, every finding (#{rule_errors.length})\n" + rule_errors.map { |e| "    #{e}" }.join("\n") if !rule_errors.empty?
 
 # Kestrel's K8: no ring of his own; with Morwen's Ring (Ch18) the ring and the Scizorite at battle start.
 k8 = pbLoadTrainer(:RIVAL_KESTREL, "Kestrel", 80)

@@ -25,9 +25,9 @@ checked against its own evolution. Galarian Darmanitan's Zen Mode is a battle fo
 | Eligible species | 900 |
 | Covered by a generic trainer | **900** (100.0%) |
 | Missing | 0 |
-| Generic trainers (Standard versions) | 496 |
+| Generic trainers (Standard versions) | 516 |
 | Legendary/Mythical/UB/Paradox on a generic trainer (must be 0) | 0 |
-| Level-plausibility flags | 0 |
+| Level-plausibility flags | 1 |
 
 ## By generation
 
@@ -68,7 +68,7 @@ Counted from the `# Map NNN` note above each block and that map's `segment` (bad
 | 15 | 17 | 16 | 430, 431, 432, 820, 821, 822, 828, 832 |
 | 16 | 18 | 21 | 450, 452, 453, 840, 841, 848, 850, 852 |
 | 17 | 19 | 2 | 861, 864 |
-| — | — | 53 | no map note (story-placed grunts, soldiers, Trials) |
+| — | — | 73 | no map note (story-placed grunts, soldiers, Trials) |
 
 ## Missing species
 
@@ -82,4 +82,6 @@ None: every eligible species is on a generic trainer.
 
 ## Level-plausibility flags
 
-None.
+| Trainer | Pokémon | Lv | Plausible from | Plausible to |
+|---|---|---|---|---|
+| HOLLOW_GRUNT_M,Bereaved,7 | NICKIT | 30 | 1 | 23 |

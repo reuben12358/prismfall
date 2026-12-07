@@ -11,9 +11,12 @@ Mega: the player's Camerupt (AI-controlled) on the Volcanic field
   field: VOLCANIC | weather: None | terrain: None
   Oh! A wild Chansey appeared!
   Go! Camerupt!
-    >> sent out (player): Camerupt Lv.60 @CAMERUPTITE [SOLIDROCK]
+    >> sent out (player): Camerupt Lv.60 @CAMERUPTITE [MAGMAARMOR]
 ## FIELD CHANGE: NONE -> VOLCANIC
   Magma churns across the battlefield!
+  Camerupt's armor hardened in the magma!
+    (anim: StatUp)
+  Camerupt's Defense rose!
 
 --- Turn 1 ---
   [Camerupt 172/172 | Chansey 388/388]
@@ -26,22 +29,22 @@ Mega: the player's Camerupt (AI-controlled) on the Volcanic field
   But nothing happened!
   Camerupt used Earth Power!
   Magma erupted from below!
-    HP Chansey (foe): 388 -> 225 / 388
+    HP Chansey (foe): 388 -> 242 / 388
   (end of round)
   The volcano erupted!
-    HP Chansey (foe): 225 -> 176 / 388
+    HP Chansey (foe): 242 -> 193 / 388
   Lava rained down around the wild Chansey!
   Camerupt rode the eruption!
     (anim: StatUp)
   Camerupt's Special Attack rose!
 
 --- Turn 2 ---
-  [Camerupt 172/172 | Chansey 176/388]
+  [Camerupt 172/172 | Chansey 193/388]
   The wild Chansey used Splash!
   But nothing happened!
   Camerupt used Flamethrower!
   Camerupt drew fire up from the magma!
-    HP Chansey (foe): 176 -> 0 / 388
+    HP Chansey (foe): 193 -> 0 / 388
   The wild Chansey fainted!
     xx fainted: Chansey (foe)
   Camerupt got 4741 Exp. Points!
@@ -75,6 +78,7 @@ AI: Anja's gym battle (Standard, v0) through Prismfall.gym_battle(10)
   A critical hit!
   It's super effective!
   The lake ice groaned and cracked! (2 more)
+  Anja: Hear that? That's the lake learning you.
   The opposing Ninetales fainted!
     xx fainted: Ninetales (foe)
   Togekiss got 923 Exp. Points!
@@ -143,6 +147,7 @@ AI: Anja's gym battle (Standard, v0) through Prismfall.gym_battle(10)
     (anim: MegaEvolution)
     (anim: MegaEvolution2)
   The opposing Glalie has Mega Evolved into Mega Glalie!
+  Anja: The old ones knew how to close a crack. So does he.
   The opposing Glalie used Ice Shard!
   The frozen lake lent its cold to Ice Shard!
     HP Togekiss (player): 89 -> 30 / 250
@@ -278,6 +283,7 @@ AI: Anja's gym battle (Standard, v0) through Prismfall.gym_battle(10)
   The opposing Matriarch's Elemental Seed sent it skating at full speed - straight across the jagged ice!
     (anim: StatUp)
   The opposing Matriarch's Speed rose sharply!
+  Anja: Matriarch. Show them what's under the ice.
 
 --- Turn 12 ---
   [Slowbro 266/266 | Matriarch 171/195]
@@ -558,6 +564,7 @@ Per side (LIMIT :trainer, the shipped rule): two foe trainers, each with a Mega 
   Go! Blissey and Snorlax!
     >> sent out (player): Blissey Lv.100 @LEFTOVERS [NATURALCURE]
     >> sent out (player): Snorlax Lv.100 @LEFTOVERS [IMMUNITY]
+  Kaito: Memory. It remembers for me.
 
 --- Turn 1 ---
   [Blissey 651/651 | Lucario 199/199 | Snorlax 461/461 | Metagross 213/213]
@@ -660,6 +667,7 @@ Per side (LIMIT :side, the old SPINE Rev 20 rule): two foe trainers, each with a
   Go! Blissey and Snorlax!
     >> sent out (player): Blissey Lv.100 @LEFTOVERS [SERENEGRACE]
     >> sent out (player): Snorlax Lv.100 @LEFTOVERS [IMMUNITY]
+  Kaito: Memory. It remembers for me.
 
 --- Turn 1 ---
   [Blissey 651/651 | Lucario 199/199 | Snorlax 461/461 | Metagross 213/213]
@@ -1039,6 +1047,7 @@ Per side: one foe trainer's Mega and the other's Z-move are both allowed
   Go! Blissey and Snorlax!
     >> sent out (player): Blissey Lv.100 @LEFTOVERS [NATURALCURE]
     >> sent out (player): Snorlax Lv.100 @LEFTOVERS [IMMUNITY]
+  Kaito: Memory. It remembers for me.
 
 --- Turn 1 ---
   [Blissey 651/651 | Lucario 199/199 | Snorlax 461/461 | Vaporeon 283/283]
@@ -1470,7 +1479,7 @@ Field BLEED: Mega Ampharos
     >> sent out (player): Ampharos Lv.60 @AMPHAROSITE [STATIC]
 ## FIELD CHANGE: NONE -> BLEED
   Reality frays at the edges... The Bleed is spreading!
-  The Bleed convulses... echoes of the Neon Grid tear through the battlefield!
+  The Bleed convulses... echoes of the Crystal Cavern tear through the battlefield!
 
 --- Turn 1 ---
   [Ampharos 196/196 | Chansey 388/388]
@@ -1692,8 +1701,8 @@ RESULT: player won after 0 turn(s)
   Bastian: You'll have seen a few of those by now. Anja's Glalie. Odessa's bird. That Directorate woman's dog. My old Amber, just now. Nobody's told you properly what it is, I'd wager. Every Warden's seat has a ring. 'Mega Ring', the Accord calls it. The Hearthguild's cut one for every seat since the Concordance.
   Bastian: A gold band, and a chip of the Crown's own stone. No colour of its own, so it takes any colour you put to it. That's how it opens a heartstone.
   Bastian: Heartstones. 'Mega Stones', if you're Accord. Leave an Imprint in one kind of Pokemon long enough and it pearls. Your partner holds the stone, you wear the ring, and for one fight it carries its whole Imprint.
-  Bastian: One heart at a time, mind. Two rings on the same side ring against each other. One Mega to a side, always. Remember it in a double.
-  Bastian: And if you come by a Choir crystal, a sliver of Glassfall glass, it'll answer that too. The chip's grind off the Crown's stone, and the glass came out of the night it cracked. Same crown, one way or another. One Z-move a fight, and one to a side, same as the hearts.
+  Bastian: One heart to a ring, mind. A ring opens one heartstone a fight, and only for the hand that wears it. Two rings across the floor means two hearts coming at you. Remember it in a double.
+  Bastian: And if you come by a Choir crystal, a sliver of Glassfall glass, it'll answer that too. The chip's grind off the Crown's stone, and the glass came out of the night it cracked. Same crown, one way or another. Glass is jealous, though, where hearts aren't. One Z-move a fight, and one to a side, however many rings stand on it.
   He unwraps an oilcloth: a plain gold band, and set in it a chip of stone with no colour at all.
   Bastian: Holloway cut this one. The forge-man in Cindervault. Ten years back. He sent it to me in a sock, with a note: 'It sulks. Keep it where nobody asks questions.' So it's been under my mountain.
   Bastian: Two old men who don't ask each other things. That's how you get to seventy-four.
