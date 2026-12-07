@@ -92,7 +92,8 @@ events:
   pages:
   - commands:
     - {script: 'pfm_audience(:fisherman)'}
-    - 'Fisherman: Ordinary fish. Ordinary sea. Fifty years and never seen a thing out of the way. I find that very restful.'
+    - 'Fisherman: Ordinary fish. Ordinary sea.'
+    - 'Fisherman: Fifty years and never seen a thing out of the way. I find that very restful.'
     trigger: action
     move: fixed
     graphic: {sprite: trainer_FISHERMAN, dir: down}
@@ -102,7 +103,8 @@ events:
   pages:
   - commands:
     - {script: 'pfm_audience(:old_sailor)'}
-    - 'Old Sailor: Saltmere won''t wilt you, they say. Born here, live anywhere. It''s the one Plate that doesn''t hold on. Kindest Plate there is.'
+    - 'Old Sailor: Saltmere won''t wilt you, they say. Born here, live anywhere.'
+    - 'Old Sailor: It''s the one Plate that doesn''t hold on. Kindest Plate there is.'
     trigger: action
     move: fixed
     graphic: {sprite: trainer_SAILOR, dir: down}
@@ -112,7 +114,8 @@ events:
   pages:
   - commands:
     - &id001 {script: 'pfm_audience(:smoke_stagehand)'}
-    - 'Stagehand on a smoke break: Opening night''s tonight. The Accord sends an inspector to make sure we say every line of the official text.'
+    - 'Stagehand on a smoke break: Opening night''s tonight.'
+    - 'Stagehand on a smoke break: The Accord sends an inspector to make sure we say every line of the official text.'
     - selfswitch: [A, true]
     trigger: action
     move: fixed
@@ -149,7 +152,7 @@ events:
     - if: pfm?(:met_dorian)
       then: ['\pf[DORIAN,happy]Dorian: The Playhouse, darling. The Old Town. The curtain waits for no one, except me.']
       else:
-      - (At the end of the breakwater, a man in a velvet coat lowers a silver-topped cane he very clearly does not need. He was conducting the booing.)
+      - At the end of the breakwater, a man in a velvet coat lowers a silver-topped cane he very clearly does not need.
       - '\pf[DORIAN,happy]Dorian: *Enter, stage left, a stranger!* No -- a challenger. That''s a Badge Case. On booing day! The gods of theater are kind.'
       - '\pf[DORIAN,smug]Dorian: Dorian Pell. Warden of Saltmere, Pageant-Master to the Accord, and for thirty-one consecutive years, Saltmere''s Most Eligible
         Something.'
@@ -181,7 +184,7 @@ events:
     commands:
     - if: pf_choice(:ch3_juno_talk).nil?
       then:
-      - (Sunset. You and Juno sit on the end of the breakwater with your feet over the lagoon, sharing a paper cone of salt-caramel.)
+      - At sunset, you and Juno sit along the end of the breakwater with your feet over the lagoon, sharing a paper cone of salt-caramel.
       - '\pf[JUNO,happy]Juno: It''s mostly salt. Is that the point? I think that''s the point.'
       - '\pf[JUNO,neutral]Juno: Your first badge. And it HUMMED. I''m writing that down. I''m writing everything down.'
       - '\pf[JUNO,neutral]Juno: ...Can I tell you something boring?'
@@ -210,7 +213,7 @@ events:
           - '\pf[JUNO,neutral]Juno: If it''s ever not nothing, I''m here. I''m very easy to find. I''m the one wearing a tree.'
         - - {script: 'pf_choose(:ch3_juno_talk, :silent)'}
           - '\pf[JUNO,neutral]Juno: That''s fine. Sitting''s fine. Sitting is underrated.'
-          - (She hands you the last caramel.)
+          - She hands you the last caramel.
       - {se: Bell1}
       - '\pf[JUNO,happy]Juno: Opening night! Come ON! If we''re late Dorian will make us sit in the Ogre''s row!'
       - {script: 'pfm_set(:sm_caramel)'}
@@ -229,77 +232,77 @@ events:
   sprite: NPC 08
   dir: down
   move: fixed
-  text: Don't stand under the gulls by the fish stalls.
+  text: My cousin's in the Hound chorus. He says 'GRR' professionally.
   at: [45, 30]
 - type: npc
   name: Townsfolk 2
   sprite: NPC 06
   dir: right
   move: fixed
-  text: Lamplighter's late. He's always late. The lamps forgive him.
+  text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps have tenure.
   at: [48, 22]
 - type: npc
   name: Townsfolk 3
   sprite: NPC 14
   dir: left
   move: random
-  text: Mind your purse. Not because of thieves. Because of the caramel.
+  text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps have tenure.
   at: [30, 30]
 - type: npc
   name: Townsfolk 4
   sprite: NPC 15
   dir: down
   move: random
-  text: My cousin's in the Hound chorus. He says 'GRR' professionally.
+  text: My grandmother booed a Queen's barge in AF 92. She still has the voice for it.
   at: [52, 32]
 - type: npc
   name: Townsfolk 5
   sprite: NPC 15
   dir: right
   move: random
-  text: You can tell an outlander by the way they look up at the roofs.
+  text: If you get lost, walk downhill. Everything in Saltmere ends at the water.
   at: [43, 22]
 - type: npc
   name: Townsfolk 6
   sprite: NPC 09
   dir: up
   move: random
-  text: You can tell an outlander by the way they look up at the roofs.
+  text: Lamplighter's late. He's always late. The lamps forgive him.
   at: [54, 29]
 - type: npc
   name: Townsfolk 7
   sprite: NPC 06
   dir: down
   move: random
-  text: Mind your purse. Not because of thieves. Because of the caramel.
+  text: If you get lost, walk downhill. Everything in Saltmere ends at the water.
   at: [58, 31]
 - type: npc
   name: Townsfolk 8
   sprite: NPC 03
   dir: left
   move: random
-  text: The free port's free. The rent isn't.
+  text: Three plays tonight and I've tickets to two. Choices!
   at: [32, 32]
 - type: npc
   name: Townsfolk 1
   sprite: NPC 09
   dir: up
   move: random
-  text: Salt's up a copper a sack. Blame the weather. Everyone does.
+  text: My cousin's in the Hound chorus. He says 'GRR' professionally.
   at: [56, 35]
 - type: npc
   name: Townsfolk 2
   sprite: NPC 15
   dir: down
   move: random
-  text: Three plays tonight and I've tickets to two. Choices!
+  text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps have tenure.
   at: [39, 35]
 - type: npc
   name: Townsfolk 3
   sprite: NPC 21
   dir: left
   move: fixed
-  text: If you get lost, walk downhill. Everything in Saltmere ends at the water.
+  text: Meridian wants to put glowing glass in the lamps. The Warden said the lamps have tenure.
   at: [42, 34]
 - type: npc
   name: Townsfolk 4

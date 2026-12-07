@@ -1563,6 +1563,66 @@ def build_910():
         'pages': [{'graphic': {'sprite': 'pf_reflection_pc', 'dir': 'right'}, 'trigger': 'action', 'commands': [{'script': refl_910_rb}]}],
     })
 
+    # 3b. Optional Cameo #8 (Part 2): Lin ("the meteor champion", CAMEOS.md §8, S160 POSTGAME -> S188, Lv 100 superboss!)
+    lin_910_rb = (
+        'if $game_switches[188]\n'
+        '  pbMessage(_INTL("\\\\pf[LIN,smug]lin: see you in the next one."))\n'
+        '  if pbConfirmMessage(_INTL("lin: bored already? want another round?"))\n'
+        '    won = if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n'
+        '            Prismfall.cameo_battle(:FESTIVAL_LIN, "Lin", 1)\n'
+        '          else\n'
+        '            setBattleRule("canLose")\n'
+        '            TrainerBattle.start(:FESTIVAL_LIN, "Lin", 1)\n'
+        '          end\n'
+        '    if won\n'
+        '      pbMessage(_INTL("\\\\pf[LIN,smug]lin: still sharp. see you in the next one."))\n'
+        '    else\n'
+        '      $player.heal_party if $player\n'
+        '      pbMessage(_INTL("\\\\pf[LIN,deadpan]lin: sloppy. try again when you remember how to switch."))\n'
+        '    end\n'
+        '  end\n'
+        'else\n'
+        '  pbMessage(_INTL("\\\\pf[LIN,neutral]lin: took you long enough. nice hole in the ceiling."))\n'
+        '  if defined?(Prismfall::Ledger) && !Prismfall::Ledger.game_overs_found.empty?\n'
+        '    pbMessage(_INTL("\\\\pf[LIN,smug]lin: you\'ve done this before, haven\'t you. good. i hate fighting amateurs."))\n'
+        '  end\n'
+        '  pbMessage(_INTL("\\\\pf[LIN,neutral]lin: my god stayed behind the glass, so you only get me and togekiss. don\'t blink."))\n'
+        '  if pbConfirmMessage(_INTL("Challenge Lin, the Meteor Champion (Lv. 100 Superboss)?"))\n'
+        '    won = if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n'
+        '            Prismfall.cameo_battle(:FESTIVAL_LIN, "Lin", 1)\n'
+        '          else\n'
+        '            setBattleRule("canLose")\n'
+        '            TrainerBattle.start(:FESTIVAL_LIN, "Lin", 1)\n'
+        '          end\n'
+        '    if won\n'
+        '      pbMessage(_INTL("\\\\pf[LIN,smug]lin: ...huh. not bad. actually not bad."))\n'
+        '      pfm_item(:LEDGER_LENS, 1, "Ledger Lens") if defined?(pfm_item)\n'
+        '      pbReceiveItem(:PPMAX)\n'
+        '      $game_switches[188] = true\n'
+        '      $game_variables[123] = $game_variables[123].to_i + 1\n'
+        '      $game_map.need_refresh = true\n'
+        '      pbMessage(_INTL("\\\\pf[LIN,neutral]lin: keep the lens. read the margins. see you in the next one."))\n'
+        '    else\n'
+        '      $player.heal_party if $player\n'
+        '      pbMessage(_INTL("\\\\pf[LIN,deadpan]lin: cute. get up, heal, and come back when you mean it."))\n'
+        '    end\n'
+        '  end\n'
+        'end'
+    )
+    E.append({
+        'type': 'event', 'name': 'Lin', 'at': [24, 37],
+        'pages': [
+            {'trigger': 'action', 'through': True, 'commands': []},
+            {
+                'cond': {'switch': 160},
+                'graphic': {'sprite': 'LIN', 'dir': 'left'},
+                'trigger': 'action',
+                'move': 'fixed',
+                'commands': [{'script': lin_910_rb}],
+            },
+        ],
+    })
+
     # 4. East Mirror Island: Dream-Walker Nova (`[FESTIVAL_NOVA, "Nova", 1]`, Lv 90 Inverse duel!)
     nova_910_rb = (
         'if $game_switches[677]\n'

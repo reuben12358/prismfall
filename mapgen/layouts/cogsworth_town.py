@@ -840,19 +840,18 @@ def build_400():
     _place_prop(r, 'fw_smoke_a', 39, 3, solid=False)
     _place_prop(r, 'fw_smoke_w', 48, 3, solid=False)
 
-    # (b) NW Clock-Tower Hall (`lb_council` 12x6 with literal clock-face roof at (16, 9) -> door (22, 14)!)
+    # (b) NW Clock-Tower Hall (`lb_council` 12x6 with literal clock-face roof at (16, 9) -> door (22, 14) -> 408!)
     ev_clk, clk_door = _place_bldg(
         r, 'lb_council', 16, 9,
         door_name='Cogsworth Clock-Tower Hall Door',
-        plaque=(
-            "COGSWORTH GRAND CLOCK-TOWER.\n"
-            "Every quarter-hour its brass pendulum strikes in unison with Strade Works' shift whistles. "
-            "A maintenance placard reads: 'Counterweight gallery closed to day shifts — ask Warden Magnus after hours.'"
-        ),
     )
-    if ev_clk:
-        E.append(ev_clk)
-        seal_doors.append(clk_door)
+    E.append({
+        'type': 'warp',
+        'name': 'Cogsworth Clock-Tower Hall Door',
+        'at': list(clk_door) if clk_door else [22, 14],
+        'to': {'map': 408, 'x': 10, 'y': 14, 'dir': 'up'},
+        'se': 'Door enter',
+    })
     # Tall red-brick Clock-Spire Annex (`th_aa` 4x10 at (29, 7) -> door (31, 16)!)
     ev_spire, sp_door = _place_bldg(
         r, 'th_aa', 29, 7,

@@ -1035,8 +1035,19 @@ def build_briarwick_120(preview=None):
     if missing:
         raise SystemExit('briarwick: script events not placed: %s' % missing)
     m.events += E
+    # P2 Story Interior: open the west hall door of sh_big at [58, 42] -> 133 Briarwick - The Spindle!
+    for ev_i, ev_obj in enumerate(m.events):
+        if ev_obj.get('name') == 'Locked door' and ev_obj.get('at') == [58, 42]:
+            m.events[ev_i] = {
+                'type': 'warp',
+                'name': 'The Spindle door',
+                'at': [58, 42],
+                'to': {'map': 133, 'x': 9, 'y': 14, 'dir': 'up'},
+                'se': 'Door enter',
+            }
+            break
 
-    door_steps = [(dx, dy + 1) for dx, dy in list(d.values()) + hd]
+    door_steps = [(dx, dy + 1) for dx, dy in list(d.values()) + hd] + [(58, 43)]
     pc_yard_exit = [(x, y) for x in range(46, 49) for y in range(26, 32)]
     all_ev_pts = [tuple(e['at']) for e in m.events] + BRIARWICK_OVERLAY_COORDS + door_steps + pc_yard_exit
     prot_wide = reserve_mask(m, all_ev_pts, pad=1)

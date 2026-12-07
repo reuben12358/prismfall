@@ -1069,6 +1069,48 @@ def build_961():
         )}]}],
     })
 
+    # 6b. Optional Cameo #9 (Ruin Route R5): Nova (CAMEOS.md §9, S189, Crescent Charm + gentle sleep offer!)
+    nova_961_rb = (
+        'if $game_switches[189]\n'
+        '  pbMessage(_INTL("\\\\pf[NOVA,sad]Nova: Still awake, then. Keep the Crescent Charm close when you reach the glass crown."))\n'
+        'else\n'
+        '  pbMessage(_INTL("\\\\pf[NOVA,neutral]Nova: Your resonance locked at Ruin... I felt it across the Mirrorwalk before you stepped through."))\n'
+        '  pbMessage(_INTL("\\\\pf[NOVA,sad]Nova: You\'ve seen every way this world breaks. Why keep walking into the cold? Let me give everyone a gentler unmaking — asleep and happy, forever."))\n'
+        '  c = pbMessage(_INTL("Accept Nova\'s dream of a gentle sleep?"), [_INTL("Sleep (Accept)"), _INTL("Refuse — stay awake")], 2)\n'
+        '  if c == 0\n'
+        '    pbSEPlay("Anim/Hypnosis", 80, 95) rescue nil\n'
+        '    $game_screen.start_flash(Color.new(190, 150, 255, 160), 18) rescue nil\n'
+        '    pbWait(0.45)\n'
+        '    pbMessage(_INTL("\\\\pf[NOVA,happy]Nova: Good. Close your eyes. Nobody hurts in a dream that never ends..."))\n'
+        '    pbMessage(_INTL("For one quiet heartbeat, the glass softens into warm velvet... then your reflection taps the mirror from the inside, pulling you back awake."))\n'
+        '  else\n'
+        '    pbMessage(_INTL("\\\\pf[NOVA,angry]Nova: Then you\'re determined to break it the hard way. Gothitelle — let\'s see how steady a waking heart really is!"))\n'
+        '    won = if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n'
+        '            Prismfall.cameo_battle(:FESTIVAL_NOVA, "Nova", 1)\n'
+        '          else\n'
+        '            setBattleRule("canLose")\n'
+        '            TrainerBattle.start(:FESTIVAL_NOVA, "Nova", 1)\n'
+        '          end\n'
+        '    if won\n'
+        '      pbMessage(_INTL("\\\\pf[NOVA,sad]Nova: ...Even with nothing left to hope for, you still won\'t sleep. Take this Crescent Charm — my last kindness."))\n'
+        '      pfm_item(:CRESCENT_CHARM, 1, "Crescent Charm") if defined?(pfm_item)\n'
+        '      pbReceiveItem(:MOONSTONE)\n'
+        '      $game_switches[189] = true\n'
+        '      $game_variables[123] = $game_variables[123].to_i + 1\n'
+        '      $game_map.need_refresh = true\n'
+        '    else\n'
+        '      $player.heal_party if $player\n'
+        '      pbMessage(_INTL("\\\\pf[NOVA,sad]Nova: Rest a moment, dream-walker. When you wake again, my offer — and my challenge — will still be waiting."))\n'
+        '    end\n'
+        '  end\n'
+        'end'
+    )
+    E.append({
+        'type': 'event', 'name': 'Nova', 'at': [10, 26],
+        'pages': [{'graphic': {'sprite': 'NOVA', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
+                   'commands': [{'script': nova_961_rb}]}],
+    })
+
     # 7. Items
     E.append(_visible_item([11, 20], 'ICYROCK', 'Item Icy Rock'))
     E.append(_visible_item([31, 12], 'STARPIECE', 'Item Star Piece'))

@@ -1135,17 +1135,21 @@ def _build_923_impl():
     h.rug('R', 13, 13, 23, 17, medallion=False)  # Crimson Armistice Council Carpet under Long Table!
     h.rug('B', 15, 6, 21, 8, medallion=False)    # Sovereign Dais Carpet
 
-    # 6 Intact Roaring Hearth Braziers (`fw_brazier`, verified via `_assert_braziers_intact`!)
-    braziers = [(12, 6), (24, 6), (12, 14), (24, 14), (14, 22), (22, 22)]
+    # 8 Intact Roaring Hearth Braziers framing the Sovereign Dais, Long Armistice Table & Ceremonial Nave (`fw_brazier`)
+    braziers = [(12, 6), (24, 6), (12, 14), (24, 14), (15, 20), (21, 20), (15, 24), (21, 24)]
     for bx, by in braziers:
         h.on('fw_brazier', bx, by)
 
-    # 6 Symmetric Nordic Colonnade Pillars (`nr_col`), Wall Sconces & Hanging Isenmar Banners (`fw_ban_i`)
-    for py in (13, 18, 23):
+    # 8 Symmetric Nordic Colonnade Pillars (`nr_col`), Wall Sconces & Hanging Isenmar + Ashkaar War Banners!
+    for py in (13, 17, 21, 24):
         h.on('nr_col', 11, py)
         h.on('nr_col', 25, py)
-    for bx, by in ((14, 3), (22, 3), (12, 3), (24, 3), (10, 10), (26, 10)):
+    # Isenmar blue standards on West/North dais; Ashkaar crimson war-banners on East council wing (`:war_terms`!)
+    for bx, by in ((12, 3), (14, 3), (22, 3), (24, 3), (10, 10)):
         h.on('fw_ban_i', bx, by)
+    ash_ban = 'fw_ban_e' if 'fw_ban_e' in STAMPS else 'fw_ban_i'
+    for bx, by in ((26, 10), (30, 10)):
+        h.on(ash_ban, bx, by)
     for sx, sy in ((13, 4), (23, 4), (16, 4), (20, 4), (5, 11), (9, 11), (27, 11), (31, 11)):
         h.late.append((2, sx, sy, P1('mn_sconce')))
 
@@ -1155,7 +1159,7 @@ def _build_923_impl():
 
     # Twin Overhead Chandeliers along the central axis (cx=18 -> x=17..19)
     h.on('mn_chandelier', 17, 12, z=2)
-    h.on('mn_chandelier', 17, 20, z=2)
+    h.on('mn_chandelier', 17, 19, z=2)
 
     # CENTER SETPIECE: The Long Armistice Table (x=15..21, y=14..16, dead-center on cx=18!)
     h.table(15, 14, 21, 16)
@@ -1194,6 +1198,24 @@ def _build_923_impl():
 
     h.paint()
     Lr = RC.resolve(h.L, TID_MANOR)
+
+    # Grand Map v2 Depth Pass: Interior Wall-Base AO + Colonnade Pillar & Armistice Table Directional Cast Shadows!
+    import ruin_route as RR
+    RR._apply_interior_wall_ao(Lr, TID_MANOR, skip_pts=[(17, 27), (18, 27), (19, 27), (17, 26), (18, 26), (19, 26)])
+    pillar_boxes = [(11, py, 1, 2) for py in (13, 17, 21, 24)] + [(25, py, 1, 2) for py in (13, 17, 21, 24)] + [(15, 14, 7, 3)]
+    Lr, sh923 = DK.apply_cast_shadows(
+        Lr, TID_MANOR,
+        building_rects=pillar_boxes,
+        avoid_pts=[(17, 27), (18, 27), (19, 27), (18, 25), (18, 17), (18, 6)],
+        auto_detect=False,
+        east_shadows=True,
+        building_south_ao=True,
+        cliff_ao=False,
+        bridge_shadows=False,
+        prop_shadows=False,
+        water_cliff_shadows=False,
+    )
+    print(f'  [923 Grand v2 depthkit] shadows={sh923["total"]} ({sh923})')
     _assert_braziers_intact(Lr, TID_MANOR, braziers, '923 Skaldfast - Great Hall')
 
     # --- Events (Canon War Council, Field Hospital & Ch19 Armistice Table!) ---

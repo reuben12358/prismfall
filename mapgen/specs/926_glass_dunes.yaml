@@ -110,7 +110,14 @@ events:
   at: [36, 33]
   pages:
   - trigger: action
-    commands: ['A caravan well between the lines. A white ribbon on the sweep: the bone-carters'' sign. No blood at a well. Both armies keep that.']
+    commands:
+    - 'A caravan well between the lines. A white ribbon on the sweep: the bone-carters'' sign. No blood at a well. Both armies keep that.'
+    - choices: [Step into the Caravan Well clearing, Stay on the dunes]
+      cancel: 1
+      branches:
+      - - {se: Door enter}
+        - transfer: {map: 931, x: 10, y: 14, dir: up}
+      - []
 - type: event
   name: 'Caravan well '
   at: [18, 26]

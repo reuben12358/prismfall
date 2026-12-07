@@ -112,7 +112,7 @@ events:
     - if: '!pfm_gym_won?(:LEADER_DORIAN)'
       then: ['Stage manager: Rehearsals, rehearsals. Opening night is after the Warden''s own show - come back with his badge!']
       else:
-      - if: '(pfm_cutscene(:CH2_PAGEANT) rescue false)'
+      - if: (pfm_cutscene(:CH2_PAGEANT) rescue false)
         then:
         - Hollow banners drop from the flies. The crowd panics - two grunts block the aisle!
         - if: TrainerBattle.start(:HOLLOW_GRUNT_M, "Grunt", :HOLLOW_GRUNT_F, "Grunt")
@@ -194,11 +194,11 @@ events:
     graphic: {sprite: NPC 14, dir: down}
     trigger: action
     commands:
-    - (Chorus singers in Prism Choir white sit on prop crates with blankets round them. A young woman in the same white kneels on the boards - not to you. To Understudy.)
+    - Chorus singers in Prism Choir white sit on prop crates with blankets round them. A young woman in the same white kneels on the boards beside Understudy.
     - 'Vesper: Oh. Hello, little one. You''re new.'
     - 'Vesper: I''m Vesper. Vesper Lindqvist. We''re the Octave: eight singers, eight Eevee. I just conduct. The Choir lends us to the Pageant for the hymns.'
-    - 'Vesper: (to Understudy) It hasn''t decided which Imprint it belongs to yet.'
-    - 'Vesper: (to you, after a long look) Neither have you, I think.'
+    - 'Vesper: It hasn''t decided which Imprint it belongs to yet.'
+    - 'Vesper: Neither have you, I think.'
     - choices: ['What does that mean?', '...']
       cancel: 1
       branches:
@@ -207,9 +207,9 @@ events:
     - 'Vesper: We all lost our homes in the Glassfall. The Choir raised us, and when the others were grown it sent each of them to live beside a Plate, one each.
       They say an Eevee becomes what it lives beside.'
     - 'Vesper: Would you sing a duet with us before we go? It helps, after a fright. Lyra, come here.'
-    - '(A girl in Choir grey, humming, with an Eevee at her heels: the Octave''s Elowen singer, going home to Briarwick.)'
+    - A girl in Choir grey steps forward, humming, with an Eevee at her heels — the Octave's Elowen singer, going home to Briarwick.
     - choices: [Sing., Not tonight.]
-      cancel: 2
+      cancel: 1
       branches:
       - - {script: setBattleRule("double")}
         - {script: setBattleRule("canLose")}
@@ -232,7 +232,7 @@ events:
   - cond: {switch: CH3_PAGEANT_DONE}
     graphic: {sprite: NPC 16, dir: left}
     trigger: action
-    commands: ['Lyra: (humming) Sorry - it''s the Briarwick tune. The Wood hums it back if you sing it right. My Eevee thinks so, anyway.']
+    commands: ['Lyra: Sorry — it''s the Briarwick tune. The Wood hums it back if you sing it right. My Eevee thinks so, anyway.']
 - type: event
   name: Eevee (Lyra)
   at: [7, 6]
@@ -241,7 +241,7 @@ events:
   - cond: {switch: CH3_PAGEANT_DONE}
     graphic: {sprite: Followers/EEVEE, dir: left}
     trigger: action
-    commands: ['(The Eevee sniffs at Understudy, then sits very straight, as if it has been told to.)']
+    commands: ['The Eevee sniffs at Understudy, then sits very straight, as if it has been told to.']
 - type: event
   name: Audience
   at: [34, 20]
@@ -276,7 +276,7 @@ events:
   pages:
   - graphic: {sprite: NPC 10, dir: up}
     trigger: action
-    commands: [(whispering) The chandelier is new. The rope isn't.]
+    commands: [Psst — the chandelier is new. The rope isn't.]
 - type: event
   name: Audience 6
   at: [22, 16]
@@ -311,7 +311,7 @@ events:
   pages:
   - graphic: {sprite: NPC 21, dir: up}
     trigger: action
-    commands: [(whispering) The chandelier is new. The rope isn't.]
+    commands: [Psst — the chandelier is new. The rope isn't.]
 - type: event
   name: Audience 11
   at: [22, 14]
@@ -346,7 +346,7 @@ events:
   pages:
   - graphic: {sprite: NPC 06, dir: up}
     trigger: action
-    commands: [(whispering) The chandelier is new. The rope isn't.]
+    commands: [Psst — the chandelier is new. The rope isn't.]
 - type: event
   name: Audience 16
   at: [15, 16]

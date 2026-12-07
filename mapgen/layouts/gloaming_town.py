@@ -941,19 +941,25 @@ def build_440():
                    'commands': [{'script': abbess_rb}]}],
     })
 
-    # --- D. OPTIONAL CAMEO: SHIV ("DREAMWALKER", CAMEOS §7, S187, after Gym 17!) ---
+    # --- D. OPTIONAL CAMEO: SHIV ("DREAMWALKER", CAMEOS §7, S187, after Gym 17 / badges >= 17!) ---
     shiv_rb = (
         f'if $game_switches[{S_SHIV_DONE}]\n'
         '  pbMessage(_INTL("\\\\pf[SHIV,happy]Shiv: Careful what you dream in permanent dusk, lighthouse. I might drop by for a rematch once the Festival\'s over."))\n'
         '  if $game_switches[160] && pbConfirmMessage(_INTL("Challenge Champion Shiv to a Lv. 100 post-game Dreamwalker rematch?"))\n'
-        '    if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n'
-        '      Prismfall.cameo_battle(:FESTIVAL_SHIV, "Shiv", 2)\n'
+        '    won2 = if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n'
+        '             Prismfall.cameo_battle(:FESTIVAL_SHIV, "Shiv", 2)\n'
+        '           else\n'
+        '             setBattleRule("canLose")\n'
+        '             TrainerBattle.start(:FESTIVAL_SHIV, "Shiv", 2)\n'
+        '           end\n'
+        '    if won2\n'
+        '      pbMessage(_INTL("\\\\pf[SHIV,happy]Shiv: Wide awake even at full throttle. Ayrith\'s Champion tips his hat, lighthouse."))\n'
         '    else\n'
-        '      setBattleRule("canLose")\n'
-        '      TrainerBattle.start(:FESTIVAL_SHIV, "Shiv", 2)\n'
+        '      $player.heal_party if $player\n'
+        '      pbMessage(_INTL("\\\\pf[SHIV,happy]Shiv: Caught you nodding off! Shake the dust out — I\'ll be right here by the dusk-chapel lantern."))\n'
         '    end\n'
         '  end\n'
-        'else\n'
+        f'elsif ($player && $player.badge_count >= 17) || $game_variables[{V_CH18_STEP}].to_i >= 6\n'
         '  pbMessage(_INTL("\\\\pf[SHIV,happy]Shiv: Met you already. You were standing on a ferry, glowing like a lighthouse."))\n'
         '  if defined?(Prismfall::Ledger) && !Prismfall::Ledger.game_overs_found.empty?\n'
         '    pbMessage(_INTL("\\\\pf[SHIV,neutral]Shiv: ...You\'ve done this before, haven\'t you. I can smell the other nights on you."))\n'
@@ -972,21 +978,23 @@ def build_440():
         '      pbReceiveItem(:DUSKSTONE)\n'
         '      pfm_item(:DREAM_MIST, 1, "Dream Mist") if defined?(pfm_item)\n'
         f'      $game_switches[{S_SHIV_DONE}] = true\n'
-        f'      $game_variables[{V_CAMEOS_DONE}] += 1\n'
+        f'      $game_variables[{V_CAMEOS_DONE}] = $game_variables[{V_CAMEOS_DONE}].to_i + 1\n'
         '      $game_map.need_refresh = true\n'
         '    else\n'
         '      $player.heal_party if $player\n'
         '      pbMessage(_INTL("\\\\pf[SHIV,happy]Shiv: Slept right through that trick, didn\'t you? Shake it off — I\'m not going anywhere till dusk lifts. Which here is never."))\n'
         '    end\n'
         '  end\n'
+        'else\n'
+        '  pbMessage(_INTL("\\\\pf[SHIV,happy]Shiv: Met you already, lighthouse — on a ferry that hasn\'t docked in your dreams yet."))\n'
+        '  pbMessage(_INTL("\\\\pf[SHIV,neutral]Shiv: Go let Lady Celestine weigh your story at the Cloister first. Once you carry seventeen badges, meet me back by this dusk-chapel lantern."))\n'
         'end'
     )
     E.append({
         'type': 'event', 'name': 'Shiv', 'at': [50, 12],
         'pages': [
-            {'trigger': 'touch', 'commands': []},
-            {'cond': {'var': [V_CH18_STEP, 6]}, 'graphic': {'sprite': 'SHIV', 'dir': 'down'},
-             'trigger': 'action', 'move': 'fixed', 'commands': [{'script': shiv_rb}]},
+            {'graphic': {'sprite': 'SHIV', 'dir': 'down'}, 'trigger': 'action', 'move': 'fixed',
+             'commands': [{'script': shiv_rb}]},
         ],
     })
 
@@ -1247,9 +1255,12 @@ def build_440():
         m.taken[sy, sx] = True
 
     # Glowing Moth-Lantern Posts, Rose Planters & Benches across all 3 tiers!
+    # (Hand-Off A7: enriched Lantern-Moth Market lantern ring + Dusk-Chapel Alcove framing around Shiv [50, 12]!)
     lantern_pts = [
         (18, 18), (27, 18), (36, 17), (51, 17), (56, 18), (66, 18),
+        (37, 12), (47, 12), (52, 12),  # Dusk-chapel alcove & Shiv's lantern-lit shrine
         (9, 37), (17, 37), (25, 36), (32, 36), (43, 36), (56, 36), (64, 37),
+        (26, 41), (31, 41), (38, 41), (43, 41), (49, 41), (55, 41), (63, 41),  # Lantern-Moth Market stall lanterns
         (26, 44), (37, 44), (47, 44), (58, 44),
         (14, 55), (26, 55), (37, 55), (45, 55), (37, 62), (45, 62), (57, 54), (67, 54),
     ]
@@ -1263,8 +1274,13 @@ def build_440():
                         m.over.append((z, lx, ly - 2 + dy, t))
             m.taken[ly, lx] = True
 
-    # Lush Dusk-Rose Planters & Wooden Benches
-    for px, py in ((14, 59), (24, 59), (14, 62), (24, 62), (35, 19), (51, 19), (44, 31), (47, 31)):
+    # Extra Dusk-Market Craft Stall (`pf_stall0` at (39, 39)) between Moth-Vendor (33,39) & Silk-Weaver (45,39)!
+    if can_put_clean(m, 'pf_stall0', 39, 39, on='.cfgd', prot=prot):
+        m.stamp('pf_stall0', 39, 39)
+
+    # Lush Dusk-Rose Planters & Wooden Benches (including Dusk-Chapel Alcove & Market Courtyard!)
+    for px, py in ((14, 59), (24, 59), (14, 62), (24, 62), (35, 19), (51, 19), (44, 31), (47, 31),
+                   (30, 40), (36, 40), (42, 40), (48, 40), (54, 40)):
         if can_put_clean(m, 'pf_planter0', px, py, on='.cfgd', prot=prot):
             m.stamp('pf_planter0', px, py)
     for bx, by in ((31, 18), (47, 18), (41, 36), (48, 36), (29, 44), (53, 44), (17, 62), (23, 62)):
@@ -1281,10 +1297,12 @@ def build_440():
     for gi, (gx, gy, cnt, rad) in enumerate(groves):
         place_canopy_grove(m, gx, gy, GLOAM_CANOPY, count=cnt, radius=rad, on='.tT', seed=440 + gi, prot=prot)
 
-    # Festive Amber Lantern-Moth Festoon Strings strung across the Market Plaza & Upper Cloister!
+    # Festive Amber Lantern-Moth Festoon Garlands strung across the Market Plaza & Dusk-Chapel Alcove!
     add_festoon_strings(m, [
         (26, 37, 37, 37), (44, 37, 56, 37), (26, 42, 56, 42),
-        (36, 15, 51, 15), (18, 19, 28, 19), (56, 19, 66, 19),
+        (27, 39, 55, 39), (30, 44, 52, 44),  # Rich Lantern-Moth Market overhead garlands!
+        (36, 15, 51, 15), (46, 11, 53, 11),  # Dusk-Chapel & Shiv alcove garland!
+        (18, 19, 28, 19), (56, 19, 66, 19),
     ])
 
     # Paint map & dress water glints + scattered dusk-rose petals!
@@ -1314,10 +1332,30 @@ def build_440():
     open_edges = [(0, gy) for gy in (38, 39, 40)] + [(gx, 67) for gx in (39, 40, 41, 42, 43)]
     seal_unconnected_edges(m, open_cells=open_edges)
 
-    # Resolve to real TS 55 tile IDs (ZERO outdoor depthkit.py shadow strips!)
+    # Resolve to real TS 55 tile IDs + Crisp Hand-Off A7 depthkit Cast Shadows on Market Stalls, Dusk-Chapels & Civic Halls!
     Lr = RC.resolve(m.L, TID_OUT).astype(np.int32)
     _fix_autotiles(Lr)
     _strip_tag2_grass(Lr, TID_OUT)
+
+    import depthkit as DK
+    market_boxes = [
+        (38, 9, 2, 3), (48, 9, 2, 3),             # Twin Dusk-Chapels
+        (27, 39, 3, 2), (33, 39, 3, 2), (39, 39, 3, 2), (45, 39, 3, 2), (51, 39, 3, 2), (66, 39, 3, 2),  # Market Stalls
+        (35, 29, 8, 7),                           # Dusk-Honey Bakery
+    ]
+    Lr, sh440 = DK.apply_cast_shadows(
+        Lr, TID_OUT,
+        building_rects=market_boxes,
+        avoid_pts=keep_pts + [(13, 37), (50, 12), (50, 13)],
+        auto_detect=False,
+        east_shadows=True,
+        building_south_ao=True,
+        cliff_ao=False,
+        bridge_shadows=False,
+        prop_shadows=False,
+        water_cliff_shadows=False,
+    )
+    print(f'  [440 depthkit] market+chapel shadows={sh440["total"]}')
 
     # Guard HealingSpot (13, 37) completely clean of L1/L2 decor
     Lr[1, 37, 13] = 0

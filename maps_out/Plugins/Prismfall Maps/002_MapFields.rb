@@ -21,7 +21,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[130] = :SILKWOOD   # Loomhouse Gym - Lobby
   FieldEffects::MAP_FIELDS[131] = :SILKWOOD   # Loomhouse Gym - The Canopy
   FieldEffects::MAP_FIELDS[132] = :SILKWOOD   # Loomhouse Upper Lofts - Canopy Lofts
-  FieldEffects::MAP_FIELDS[133] = :SILKWOOD   # Loomhouse Gym - The Spindle
+  FieldEffects::MAP_FIELDS[133] = :SILKWOOD   # Briarwick - The Spindle
   FieldEffects::MAP_FIELDS[134] = :SILKWOOD   # Loomhouse Upper Lofts - Granny's Knot
   FieldEffects::MAP_FIELDS[140] = :BEACH   # Saltmere
   FieldEffects::MAP_FIELDS[141] = :NONE   # Saltmere Pokémon Center
@@ -208,6 +208,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[405] = :FACTORY   # Strade Works - Drafting Vault
   FieldEffects::MAP_FIELDS[406] = :FACTORY   # Strade Works - Engine Core Chamber
   FieldEffects::MAP_FIELDS[407] = :FACTORY   # Cogsworth - Workers' Canteen
+  FieldEffects::MAP_FIELDS[408] = :FACTORY   # Cogsworth Clock-Tower
   FieldEffects::MAP_FIELDS[410] = :FACTORY   # Cogsworth Gym - Entrance
   FieldEffects::MAP_FIELDS[411] = :FACTORY   # Cogsworth Gym - Puzzle Room 1
   FieldEffects::MAP_FIELDS[412] = :FACTORY   # Cogsworth Gym - Puzzle Room 2
@@ -475,6 +476,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[928] = :NONE   # Ashkaar Siege Camp - Command Pavilion
   FieldEffects::MAP_FIELDS[929] = :DESERT   # The Observers' Mesa
   FieldEffects::MAP_FIELDS[930] = :DESERT   # The Bone-Carters' Camp
+  FieldEffects::MAP_FIELDS[931] = :DESERT   # The Caravan Well
   FieldEffects::MAP_FIELDS[951] = :NEON_GRID   # Meridian Spire - Service Lifts
   FieldEffects::MAP_FIELDS[952] = :NEON_GRID   # Meridian Spire - Plate Vault
   FieldEffects::MAP_FIELDS[953] = :MINDSCAPE   # Lucent Athenaeum - The Glass Court

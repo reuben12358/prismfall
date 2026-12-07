@@ -2549,6 +2549,28 @@ events:
     through: true
   at: [4, 7]
   story: interlude1
+- type: event
+  name: Lin
+  at: [8, 7]
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: {switch: 160}
+    graphic: {sprite: LIN, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "if !(defined?(PBDayNight) && PBDayNight.isNight?)\n  pbMessage(_INTL(\"\\\\pf[LIN,deadpan]lin: too bright. come back at night.\"))\nelsif $game_switches[188]\n\
+        \  pbMessage(_INTL(\"\\\\pf[LIN,neutral]a folded note lies on the brass rail, written entirely in neat lowercase:\"))\n  pbMessage(_INTL(\"\\\\pf[LIN,smug]lin:\
+        \ see you in the next one.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[LIN,neutral]lin: came through the glass the night your god came down. felt it from my side.\
+        \ mine wouldn't follow.\"))\n  if defined?(Prismfall::Ledger) && Prismfall::Ledger.ending_seen?(:END_HOMECOMING)\n    pbMessage(_INTL(\"\\\\pf[LIN,neutral]lin:\
+        \ you gave it back. good. i couldn't.\"))\n  elsif defined?(Prismfall::Ledger) && Prismfall::Ledger.ending_seen?(:END_LONG_VIGIL)\n    pbMessage(_INTL(\"\\\
+        \\pf[LIN,smug]lin: you kept it. i kept mine too. look at us.\"))\n  elsif defined?(Prismfall::Ledger) && Prismfall::Ledger.ending_seen?(:END_CONCORD_DAWN)\n\
+        \    pbMessage(_INTL(\"\\\\pf[LIN,deadpan]lin: it's quiet, isn't it. for a while.\"))\n  else\n    pbMessage(_INTL(\"\\\\pf[LIN,neutral]lin: quiet up here.\
+        \ nice lamp. terrible stairs.\"))\n  end\n  if defined?(Prismfall::Ledger) && !Prismfall::Ledger.game_overs_found.empty?\n    pbMessage(_INTL(\"\\\\pf[LIN,smug]lin:\
+        \ you've done this before, haven't you.\"))\n  end\n  pbMessage(_INTL(\"\\\\pf[LIN,neutral]lin: if you want to see what a real champion looks like, meet me\
+        \ in the distortion core antechamber. don't bring an umbrella.\"))\nend"}
 ---
 id: 107
 name: Dockmaster's House

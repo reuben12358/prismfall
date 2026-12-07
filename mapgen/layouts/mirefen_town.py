@@ -761,27 +761,31 @@ end'''
 
     # 7f. Riot Punk Zara (Optional Ch7 Nadir Street Rival — canonical [PUNK_ZARA, Zara], badges >= 6, :CORROSIVE_MIRE!)
     zara_ruby = '''if $game_self_switches[[220, @event_id, "A"]]
-  pbMessage(_INTL("Zara: Still got paint under my nails and sparks in my boots. Next time we throw down, it's gonna shake the whole Undercity!"))
-elsif (Prismfall.badge_count >= 6 rescue false)
-  pbMessage(_INTL("Zara: Yo! You're the trainer who took down Doctor Mott on his own turf, yeah? Riot Punk Zara — best muralist below the plateau!"))
+  pbMessage(_INTL("\\\\pf[ZARA,happy]Zara: Still got paint under my nails and sparks in my boots. Next time we throw down, it's gonna shake the whole Moon Market!"))
+elsif ($player && $player.badge_count >= 6)
+  pbMessage(_INTL("\\\\pf[ZARA,smug]Zara: Yo! You're the trainer who took down Doctor Mott on his own turf, yeah? Riot Punk Zara — best muralist below the plateau!"))
   if pbConfirmMessage(_INTL("Zara: Wanna test that Remedy Badge against my crew right here on the stilt-walks?"))
-    pbMessage(_INTL("Zara: That's what I'm talking about! Stencil, Voltage — crank it up!"))
+    pbMessage(_INTL("\\\\pf[ZARA,happy]Zara: That's what I'm talking about! Stencil, Voltage — crank it up!"))
+    setBattleRule("canLose")
     setBattleRule("field", :CORROSIVE_MIRE) if defined?(FieldEffects)
     if TrainerBattle.start(:PUNK_ZARA, "Zara")
-      pbMessage(_INTL("Zara: Whoa — alright, null-kid, you've got serious bite! Here, take this spare Black Sludge for the road."))
+      pbMessage(_INTL("\\\\pf[ZARA,happy]Zara: Whoa — alright, null-kid, you've got serious bite! Here, take this spare Black Sludge for the road."))
       pbReceiveItem(:BLACKSLUDGE)
       $game_self_switches[[220, @event_id, "A"]] = true
+    else
+      $player.heal_party if $player
+      pbMessage(_INTL("\\\\pf[ZARA,smug]Zara: Ha! Paint's still wet — shake it off and come back for a rematch whenever you're ready!"))
     end
   else
-    pbMessage(_INTL("Zara: No sweat. I'll be right here touching up the Ogre mural when you want a real scrap!"))
+    pbMessage(_INTL("\\\\pf[ZARA,neutral]Zara: No sweat. I'll be right here touching up the Ogre mural when you want a real scrap!"))
   end
 else
-  pbMessage(_INTL("Zara: Riot Punk Zara, tagging Zenith's dirty laundry one boardwalk at a time!"))
-  pbMessage(_INTL("Zara: Go grab Corvin's Remedy Badge first — then come back here and I'll give you a real Nadir street battle!"))
+  pbMessage(_INTL("\\\\pf[ZARA,smug]Zara: Riot Punk Zara, tagging Zenith's dirty laundry one boardwalk at a time!"))
+  pbMessage(_INTL("\\\\pf[ZARA,neutral]Zara: Go grab Corvin's Remedy Badge first — then come back here and I'll give you a real Nadir street battle!"))
 end'''
     E.append({
         'type': 'event',
-        'name': 'Riot Punk Zara',
+        'name': 'Zara',
         'at': [22, 19],
         'pages': [{
             'graphic': {'sprite': 'ZARA', 'dir': 'down'},

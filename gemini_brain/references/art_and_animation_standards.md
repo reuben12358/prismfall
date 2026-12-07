@@ -98,3 +98,76 @@ Learned from forensic pixel analysis of official B2W2 APNGs (Lance, Steven, Cher
 - **Official Rejuvenation Sprite Cropping Rule:** Rejuv `180×180` (`90×90` native) battle sprites (`trainer179.png` Updated Venam, `trainer165.png` Classic Melia) MUST be **trimmed/cropped 1:1 into `80×80` native (`160×160` `exact2x`)** — NEVER downsampled `90×90 -> 80×80`!
 - **Crisp 1:1 Integer Review Studio Rendering Law:** Never render pixel art in HTML review studios with fractional CSS dimensions (`148px` on `256×136` = `1.088×`, `124px` on `96×96` = `1.292×`). Always enforce exact integer CSS sizes (`256×136` VS, `96×96` Portrait, `160×160` live `<canvas>`, exact `2×`/`3×` lightbox zoom), `-webkit-optimize-contrast; crisp-edges; pixelated`, and integer HiDPI `<canvas>` backing stores (`DPR = Math.max(1, Math.round(devicePixelRatio))`, `imageSmoothingEnabled = false`).
 
+---
+
+## 9. Official B/W & B2/W2 Animation Craft Standard (249-Sprite Forensic Study, 2026-12-06)
+
+*Distilled from full programmatic forensic analysis (`M/scratch/analyze_bw_b2w2_anims.py`, `bw_b2w2_forensics.csv`, `prismfall_forensics.csv`, `forensic_summary.json`) and visual keyframe/heatmap inspection (`M/previews/292a_bw_b2w2_archetypes_keyframes.png`, `M/previews/292b_bw_b2w2_vs_prismfall_forensics.png`) across all **249 official Gen 5 trainer PNGs** in `M/bw_refs/` (`150` animated human B/W & B2/W2 trainers + `9` animated Pokéstar props + `1` transparent-rest fog + `89` static BW base sprites) vs **12 target / 91 total** current Prismfall strips.*
+
+### A. Quantitative Benchmarks: Official Gen 5 vs Current Prismfall Strips
+
+| Forensic Metric | Official B2W2 Human (`n=150`) | Official All Anim (`n=159`) | Prismfall 12 Targets | Prismfall All 91 | Takeaway for Prismfall |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Canvas `80×80`** | `74.7%` (taller/wider for capes/leaps, e.g. Elesa `93×80`, Roxie `80×91`) | `70.4%` | `100.0%` | `100.0%` | Keep `80×80` native (`160×160` `exact2x`) and compose arcs cleanly inside `80×80`. |
+| **Visible / Unique Frames (Median)** | **`27.5` vis / `17.0` uniq** *(IQR `12–20`, max `35`)* | `28.0` / `17.0` | **`16.0` / `4.0`** | `16.0` / `4.0` | **#1 Gap:** B2W2 draws **`4.25×` more unique cel frames** (`17` vs `4`)! |
+| **Frame Timing & Rhythm** | **`50ms` (20 fps) motion bursts** + **`1000ms` rest hold** (`3.79s` loop) | `50ms` / `1000ms` (`3.80s`) | Flat `100ms` (10 fps), `1.60s` | Flat `100ms`, `1.60s` | Variable rhythm (hold → fast snap → slow settle → long hold) creates weight. |
+| **Rest-Pose Hold % / Total Held Time %** | **`60.6%` rest** / **`78.5%` total held** | `60.5%` / `77.5%` | `31.2%` / `56.2%` | `31.2%` / `56.2%` | B2W2 spends **`>=60%`** of its loop poised on a crisp hero silhouette. |
+| **Palette Colors (Opaque, Whole Anim)** | **Med `15` (Max `15`, `100.0% <= 16`)** *(DS 4bpp)* | Med `15` (`100% <= 16`) | **Med `27` (`0.0% <= 16`)** *(20–32)* | Med `28` (`0.0% <= 16`) | Strict `<=15`–`16` colors eliminates sub-tone shimmer & outline chatter. |
+| **Foot Ground Anchor (`y_bot` range)** | **Med `0.0px`** (`58.7% == 0px`, `76.7% <= 1px`) | Med `0.0px` (`73.6% <= 1px`) | Med `0.0px` (`100% == 0px`) | Med `0.0px` (`98.9% == 0px`) | Only explicit athletic leaps (`Roxie 34px`, `Bianca 12px`) ever lift feet. |
+| **Step Diff Median % (Active Steps)** | `30.6%` *(grounded icons: Colress `6.5%`, Grimsley `10.5%`, Drayden `11.9%`, Cynthia `16.3%`)* | `31.4%` | **`46.2%`** *(NYX `81.2%`, KESTREL `80.1%`, QUENT `74.1%`)* | `24.0%` | Grounded B2W2 moves in silky `6–25%` steps; buggy PF jumps `51–92%` per frame! |
+| **Choppiness Index (`StepDiff / Uniq`)** | **Med `1.8`** *(Colress `0.4`, Cynthia `0.5`, Alder `0.5`, Drayden `0.6`)* | `1.8` | **Up to `37.0`** *(QUENT `37.0`, NYX `20.3`, KESTREL `20.0`, SIGRUN `17.6`)* | `6.0` | **Exact mathematical signature of choppiness:** `< 4.5` = fluid; `> 10` = jarring teleport! |
+| **Eye-Blink Micro-Animation** | `34.0%` (`Colress` has 8 micro-blinks before moving!) | `33.3%` | `41.7%` | `35.2%` | Subtle `1–3%` localized blinks keep rest holds alive without body boil. |
+| **Pixel Hygiene (`semi=0`, `orphans=0`)** | `100.0%` clean (`0.00` orphans/frame) | `100.0%` clean | `100.0%` clean (`exact2x=True`) | `100.0%` clean | Hygiene is already solved; motion craft is the real differentiator. |
+
+> **Crucial Nuance Discovered Across All 150 Official Sprites:** Game Freak actually uses **two distinct animation disciplines**, and BOTH look buttery-smooth for exact mathematical reasons:
+> 1. **Grounded Surgical / Isolated-Part Anchors (`~77%` of cast, `foot_y <= 1px`):** e.g. `Colress` (`33%` 100%-locked, `72%` lower-body lock, `6.5%` median step diff), `Scientist_M` (`98.9%` locked), `Liza` (`76%` never-change), `Cynthia` (`0px` foot drift, 25-frame hair deceleration), `Caitlin` (`0px` foot drift, `58%` lower lock), `N` (`0px` foot drift, `70%` lower lock).
+> 2. **Full-Body Theatrical Choreography (`~23%`, `foot_y >= 2px`):** e.g. `Roxie` (`25` unique frames, `250ms` crouch → parabolic bass jump → `+2px` squash landing), `Elesa` (`17` unique frames, `900ms` crouch anticipation → explosive fur-coat throw → 8-frame settle), `Bianca` (`35` unique frames), `Skyla` (`26` unique frames). These NEVER feel jittery because they run **17–35 hand-drawn unique frames** with strict 15-color palette consistency, Disney timing curves, and `100%` rock-solid freeze on arrival!
+
+### B. Game Freak's 7 Core Animation Archetypes (Mapped to Prismfall Roles)
+
+| # | Archetype | Official `M/bw_refs/` Benchmarks | Motion Grammar | Best Prismfall Cast Fit |
+| :---: | :--- | :--- | :--- | :--- |
+| **1** | **Stoic Micro-Flourish / Surgical Anchor** | `Colress`, `Scientist_M`, `Giovanni`, `Gentleman`, `Rich_Boy`, `Liza`, `Norman` | `60–99%` body pixel-locked, `0px` foot drift, micro eye-blinks + ONE sharp hand/visor/lapel beat + long `1–2s` lock. | Meridian scientists (`QUENT`), strategists (`AURELIUS`), Professors, stoic Wardens, Civilians. |
+| **2** | **Signature Hero / Rival Turn or Lunge** | `N`, `Hugh`, `Cheren`, `Bianca`, `Blue`, `Benga` | Poised starting stance → 1 crisp turn, step-in point, or glasses-push (`10–19` unique frames) → confident battle hold. | Rivals (`KESTREL`, `JUNO`), Protagonists (`PLAYER_A–F`). |
+| **3** | **Champion / Boss Regal Authority** | `Cynthia`, `Alder`, `Ghetsis`, `Iris`, `Lance`, `Steven`, `Drayden` | Slow deliberate anticipation → 1 sweeping signature command (staff raise, cape fling, hair toss, arm unfold) → long cloth/hair settle. | Act Bosses, Sovereigns (`THEODRIC`, `VEXA`, `AURELIUS`), late-game Wardens. |
+| **4** | **Fashion / Cape / Hair Secondary Motion** | `Elesa`, `Caitlin`, `Grimsley`, `Skyla`, `Wallace`, `Fantina` | Body locks early while cape hem, fur coat, scarf, or long hair lags 1–3 frames behind and decelerates smoothly (`30% → 15% → 6% → 0%`). | Caped/cloaked/long-haired Wardens (`SIGRUN`, `NYX`, `MARISOL`, `CORVIN`, `JUNO`). |
+| **5** | **Prop / Tool / Poké Ball Flourish** | `Ace_Trainer_F`, `Ace_Trainer_M`, `Fisherman`, `Baker`, `Artist`, `Doctor` | Torso & legs stay grounded (`0–1px` foot drift) while a clear prop arc (Poké Ball toss/spin, brush, rod, tray) carries 80% of the visual energy. | Protagonists, Ace/Elite classes, Field Specialists, tool-wielding Wardens. |
+| **6** | **Athletic / Musical / Combat Beat** | `Roxie`, `Marshal`, `Black_Belt`, `Battle_Girl`, `Chuck`, `Brawly`, `Crasher_Wake` | Explicit crouch/wind-up anticipation hold → fast burst leap/punch/strum → landing squash (`+1–2px`) → grounded rebound hold. | High-energy physical Wardens (`ROOK`, `ANJA`), Fighter/Athletic classes. |
+| **7** | **Arcane / Psychic / Floating-Aura Isolation** | `Caitlin`, `Psychic_F`, `Sabrina`, `Shauntal`, `Morty` | Lower body & feet frozen (`0px`), eyes open or palm lifts while floating hair/orbs/palette-matched aura pulses slowly. | Psychic/Ghost/Glassfall Wardens, Rift-touched bosses & cultists. |
+
+### C. Root-Cause Diagnosis: Why Current Prismfall Strips Look Jittery / Buggy
+
+Forensic inspection of the 12 Prismfall strips (`292b_bw_b2w2_vs_prismfall_forensics.png`) exposed **5 exact failure modes**:
+1. **The 2–4 Frame "Ping-Pong Teleport" Anti-Pattern:** `LEADER_NYX`, `RIVAL_KESTREL`, `LEADER_SIGRUN`, `LEADER_CORVIN`, and `LEADER_ANJA` all share the identical broken sequence `seq=[0,0,0, 1,1, 2,2,2,2, 3,3, 2, 1,1, 0,0]` (`3–4` unique frames, with `uid 3` just a `0.2–0.4%` blink), while `MERIDIAN_QUENT` has only **`2` unique frames** (`[0,0,0,0, 1×8, 0,0,0,0]`). Playing a giant pose jump backward (`0 → 1 → 2 → 1 → 0`) looks robotic, choppy, and weightless (`Choppiness Index = 14.1–37.0` vs B2W2's `1.8`!).
+2. **Whole-Body Per-Frame AI Redraw Drift ("Body Boil"):** On `RIVAL_KESTREL` (`90.9%` max step diff, **`0.0%` outline lock**, `61.3%` lower-body boil), `LEADER_NYX` (`92.2%` max diff, `58.9%` lower boil), and `LEADER_SIGRUN` (`89.3%` max diff, `47.5%` lower boil), every keyframe re-generates the face, torso, legs, boots, and silhouette outline from scratch — turning the entire heatmap solid crimson boil.
+3. **Mid-Action Strobing & Flat Monotonous Timing:** `LEADER_JUNO` (`seq=[0,0,0,1,1,2,2, 3,4,3,4,3, 5,5,6,6]`) flashes `3 ↔ 4` (`29.3%` diff) back-and-forth 4 times in 500ms, creating a distracting jitter strobe; flat `100ms` spacing with zero anticipation hold or asymmetric follow-through removes all physical weight.
+4. **Bloated Unindexed Palettes (`20–32` colors):** `0/91` Prismfall strips meet Game Freak's `<=16`-color discipline. Extra stray mid-tone shades cause pixel shimmer across consecutive frames even when shapes barely move.
+5. **The Opposite Extreme — "Static Blink Statue":** `PLAYER_D` (`99.9%` pixel-locked, `0.5%` max diff) only blinks its eyes with zero arm, hair, or clothing gesture — lifeless next to `PLAYER_A` (`7` unique frames, `98.4%` lower lock, `9.7%` median step diff, `Choppiness = 1.4` — our cleanest current Prismfall reference!).
+
+### D. Mandatory Prismfall Production & Numeric QA Pipeline for B2W2-Caliber Animations
+
+1. **Production Architecture (Zero-Boil Layered or Cel-Anchored Pipeline):**
+   - **Preferred Method (Grounded Archetypes 1, 2, 4, 5, 7):** Start from untouched native `80×80` `F0` as a **100% pixel-locked base layer** (legs, boots, core torso, face, and static outlines frozen!). Animate **isolated articulated sub-part layers** (single arm/hand/prop arc, eye-blink + subtle 1px brow/chin cue, cape/scarf/hair secondary wave lagging **1–2 frames behind** the primary gesture stop) using colors sampled strictly from `F0`'s quantized palette.
+   - **Cel-Anchored Method (Full-Body Archetypes 2, 3, 6):** When a character executes a full turn, lunge, or leap, author **`>= 8–12` unique cel frames** aligned to `F0`'s exact boot baseline and head-crown scale, strictly quantized to `F0`'s `<=16`-color ramp, with explicit **anticipation → fast peak → asymmetric settle** (NEVER `0→1→2→1→0` ping-pong reversal!).
+   - **Mandatory 16-Frame Strip Rhythm Template:**
+     - `F00–F01` (**Hold `F0`** — silhouette reads cleanly)
+     - `F02–F03` (**Anticipation** — coil, crouch, hand lift, or micro-blink)
+     - `F04–F06` (**Crisp Transition Arc** — `2–3` incremental in-betweens, `10–30%` diff/step)
+     - `F07–F08` (**Peak Flourish** — clear readable climax)
+     - `F09–F11` (**Asymmetric Cloth/Hair Follow-Through & Settle** — body already locked, ONLY cape/hair/prop decelerates `20% → 10% → 4%`)
+     - `F12–F15` (**Locked Rest Hold** — `100%` frozen on final battle stance, with optional single `1–2%` eye-blink or ball glint!)
+
+2. **Hard Automated Pass/Fail QA Gates (Run Before Any Strip Enters Review Studio or `graphics/Trainers/`):**
+
+| QA Gate | Hard Pass Threshold | Fails Immediately If... |
+| :--- | :--- | :--- |
+| **Pixel Hygiene** | `exact2x == True`, `semi_alpha == 0`, `orphans_mean == 0.0` | Any fractional pixel, anti-aliased fringe, or stray dot. |
+| **Palette Discipline** | **`<= 16` opaque colors** *(hard ceiling `<= 20` for multi-prop heroes; `0` new stray colors on `F1–F15`)* | Bloated `26–32` color shimmer ramps. |
+| **Foot Ground Anchor** | **`foot_y_range_px == 0`** (`<= 1px` for subtle weight-shift; `>1px` ONLY for Archetype 6 leaps/steps) | Unintentional vertical foot bobbing or floating boots. |
+| **Unique Frame Floor** | **`n_unique_frames >= 7`** *(target `8–14` unique frames across 16 cells)* | `2–4` frame choppy slideshows (`QUENT`, `KESTREL`, `NYX`, `SIGRUN`). |
+| **Choppiness Index** | **`step_diff_median / n_unique_frames <= 4.5`** AND **`step_diff_max <= 45%`** *(grounded)* | `> 10` choppiness or `> 70%` single-frame full-body teleports. |
+| **Zero Body Boil (Grounded)** | **`lower_lock80_pct >= 65%`**, **`outline_lock80_pct >= 55%`**, **`head_cy_range_px <= 1.2px`**, **`lower_boil_pct <= 5%`** | Whole-body AI redraw boil or `A↔B↔A↔B` mid-strip strobing (`JUNO`). |
+| **Minimum Life (Anti-Statue)** | **`peak_vs_rest_pct >= 8%`** | Blink-only static statues (`PLAYER_D` `0.5%`). |
+| **Visual Heatmap Sign-Off** | Render **Pixel-Lock / Churn Heatmap** (`292b` format) & inspect via `view_file` | Red/crimson boil visible on static legs, face, or core torso! |
+
+

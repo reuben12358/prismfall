@@ -409,8 +409,50 @@ def build_106_layers():
     L[1, 4, 2] = 4077
     L[1, 4, 10] = 3391
 
-    PG.guard(L, TID, [(4, 9), (4, 8), (6, 7), (3, 8), (5, 8), (4, 7)], 'map 106')
+    PG.guard(L, TID, [(4, 9), (4, 8), (6, 7), (3, 8), (5, 8), (4, 7), (8, 7)], 'map 106')
     return L
+
+
+def _lin_106_event():
+    """Optional Cameo #8 (Part 1): Lin at 106 Ferrow Lighthouse Lamp Room (S160 POSTGAME + night, lowercase!)."""
+    lin_rb = (
+        'if !(defined?(PBDayNight) && PBDayNight.isNight?)\n'
+        '  pbMessage(_INTL("\\\\pf[LIN,deadpan]lin: too bright. come back at night."))\n'
+        'elsif $game_switches[188]\n'
+        '  pbMessage(_INTL("\\\\pf[LIN,neutral]a folded note lies on the brass rail, written entirely in neat lowercase:"))\n'
+        '  pbMessage(_INTL("\\\\pf[LIN,smug]lin: see you in the next one."))\n'
+        'else\n'
+        '  pbMessage(_INTL("\\\\pf[LIN,neutral]lin: came through the glass the night your god came down. felt it from my side. mine wouldn\'t follow."))\n'
+        '  if defined?(Prismfall::Ledger) && Prismfall::Ledger.ending_seen?(:END_HOMECOMING)\n'
+        '    pbMessage(_INTL("\\\\pf[LIN,neutral]lin: you gave it back. good. i couldn\'t."))\n'
+        '  elsif defined?(Prismfall::Ledger) && Prismfall::Ledger.ending_seen?(:END_LONG_VIGIL)\n'
+        '    pbMessage(_INTL("\\\\pf[LIN,smug]lin: you kept it. i kept mine too. look at us."))\n'
+        '  elsif defined?(Prismfall::Ledger) && Prismfall::Ledger.ending_seen?(:END_CONCORD_DAWN)\n'
+        '    pbMessage(_INTL("\\\\pf[LIN,deadpan]lin: it\'s quiet, isn\'t it. for a while."))\n'
+        '  else\n'
+        '    pbMessage(_INTL("\\\\pf[LIN,neutral]lin: quiet up here. nice lamp. terrible stairs."))\n'
+        '  end\n'
+        '  if defined?(Prismfall::Ledger) && !Prismfall::Ledger.game_overs_found.empty?\n'
+        '    pbMessage(_INTL("\\\\pf[LIN,smug]lin: you\'ve done this before, haven\'t you."))\n'
+        '  end\n'
+        '  pbMessage(_INTL("\\\\pf[LIN,neutral]lin: if you want to see what a real champion looks like, meet me in the distortion core antechamber. don\'t bring an umbrella."))\n'
+        'end'
+    )
+    return {
+        'type': 'event',
+        'name': 'Lin',
+        'at': [8, 7],
+        'pages': [
+            {'trigger': 'action', 'through': True, 'commands': []},
+            {
+                'cond': {'switch': 160},
+                'graphic': {'sprite': 'LIN', 'dir': 'left'},
+                'trigger': 'action',
+                'move': 'fixed',
+                'commands': [{'script': lin_rb}],
+            },
+        ],
+    }
 
 
 def update_yaml_105_106():
@@ -425,6 +467,10 @@ def update_yaml_105_106():
         doc = yaml.safe_load(chunk)
         if doc and doc.get('id') in (105, 106):
             mid = doc['id']
+            evs = list(doc['events'])
+            if mid == 106:
+                evs = [e for e in evs if e.get('name') != 'Lin']
+                evs.append(_lin_106_event())
             new_doc = {
                 'id': mid,
                 'name': doc['name'],
@@ -435,7 +481,7 @@ def update_yaml_105_106():
                 'metadata': doc['metadata'],
                 'raw': f'data/raw/{mid}.npy',
                 'tileset': TID,
-                'events': doc['events'],
+                'events': evs,
             }
             dumped = yaml.safe_dump(new_doc, sort_keys=False, default_flow_style=None, width=160, allow_unicode=True).rstrip()
             out_docs.append(dumped)

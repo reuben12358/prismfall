@@ -179,17 +179,17 @@ def pageant_hall(old145):
     ev.append({'type': 'event', 'name': 'Vesper', 'at': [5, 5], 'pages': [
         {'commands': []},
         {'cond': {'switch': 'CH3_PAGEANT_DONE'}, 'graphic': {'sprite': 'NPC 14', 'dir': 'down'}, 'trigger': 'action', 'commands': [
-            '(Chorus singers in Prism Choir white sit on prop crates with blankets round them. A young woman in the same white kneels on the boards - not to you. To Understudy.)',
+            'Chorus singers in Prism Choir white sit on prop crates with blankets round them. A young woman in the same white kneels on the boards beside Understudy.',
             "Vesper: Oh. Hello, little one. You're new.",
             "Vesper: I'm Vesper. Vesper Lindqvist. We're the Octave: eight singers, eight Eevee. I just conduct. The Choir lends us to the Pageant for the hymns.",
-            "Vesper: (to Understudy) It hasn't decided which Imprint it belongs to yet.",
-            'Vesper: (to you, after a long look) Neither have you, I think.',
+            "Vesper: It hasn't decided which Imprint it belongs to yet.",
+            'Vesper: Neither have you, I think.',
             {'choices': ['What does that mean?', '...'], 'cancel': 1, 'branches': [
                 ["Vesper: Only what it says. I sing; I don't explain. The Hierophant says I'd make a terrible priest."],
                 ["Vesper: You don't have to answer. Nobody answers me. It's restful."]]},
             'Vesper: We all lost our homes in the Glassfall. The Choir raised us, and when the others were grown it sent each of them to live beside a Plate, one each. They say an Eevee becomes what it lives beside.',
             'Vesper: Would you sing a duet with us before we go? It helps, after a fright. Lyra, come here.',
-            "(A girl in Choir grey, humming, with an Eevee at her heels: the Octave's Elowen singer, going home to Briarwick.)",
+            "A girl in Choir grey steps forward, humming, with an Eevee at her heels — the Octave's Elowen singer, going home to Briarwick.",
             {'choices': ['Sing.', 'Not tonight.'], 'cancel': 1, 'branches': [
                 duet, ["Vesper: Then at the Festival. We'll all be there. We always are."]]},
             "Vesper: Look after it. Whatever it becomes, it'll become it because of you.",
@@ -200,18 +200,18 @@ def pageant_hall(old145):
     ev.append({'type': 'event', 'name': 'Lyra', 'at': [6, 5], 'pages': [
         {'commands': []},
         {'cond': {'switch': 'CH3_PAGEANT_DONE'}, 'graphic': {'sprite': 'NPC 16', 'dir': 'left'}, 'trigger': 'action', 'commands': [
-            "Lyra: (humming) Sorry - it's the Briarwick tune. The Wood hums it back if you sing it right. My Eevee thinks so, anyway."]}]})
+            "Lyra: Sorry — it's the Briarwick tune. The Wood hums it back if you sing it right. My Eevee thinks so, anyway."]}]})
     ev.append({'type': 'event', 'name': 'Eevee (Lyra)', 'at': [7, 6], 'pages': [
         {'commands': []},
         {'cond': {'switch': 'CH3_PAGEANT_DONE'}, 'graphic': {'sprite': 'Followers/EEVEE', 'dir': 'left'}, 'trigger': 'action',
-         'commands': ['(The Eevee sniffs at Understudy, then sits very straight, as if it has been told to.)']}]})
+         'commands': ['The Eevee sniffs at Understudy, then sits very straight, as if it has been told to.']}]})
     # the audience before the show (sit facing the stage)
     seats = [(x, y) for y in (14, 15, 16, 17, 19, 20, 21, 22) for x in (3, 4, 6, 9, 11, 14, 15, 22, 23, 26, 28, 31, 33, 34)
              if x in (3, 15, 22, 34) or y == 22]
     rnd.shuffle(seats)
     SP = ['NPC 02', 'NPC 04', 'NPC 06', 'NPC 09', 'NPC 10', 'NPC 13', 'trainer_LADY', 'trainer_GENTLEMAN', 'trainer_BEAUTY', 'NPC 21', 'NPC 24', 'NPC 26']
     LINES = ['Shh! It\'s starting!', 'The Loyal Three piece is my favourite.', "Is that the real Dorian Pell? Of course it is. Who else would wear that coat.",
-             'I come every year. The Plates fall a little differently every time.', "(whispering) The chandelier is new. The rope isn't."]
+             'I come every year. The Plates fall a little differently every time.', "Psst — the chandelier is new. The rope isn't."]
     for i, (x, y) in enumerate(seats[:18]):
         talkable = rows[y][x - 1] == ',' or rows[y][x + 1] == ',' or rows[y - 1][x] == ',' or rows[y + 1][x] == ','
         e = {'type': 'event', 'name': 'Audience' if i == 0 else 'Audience %d' % (i + 1), 'at': [x, y],

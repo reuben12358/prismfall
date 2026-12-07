@@ -1284,6 +1284,32 @@ def build_480():
         "\\pf[EDDA,neutral]Edda: My boats are moored down at the lake jetty just in case the weather turns interesting. Remember — I've got long odds riding on you walking out on your own feet.",
     ]))
 
+    # Optional Switchable Spire Lamp (Red) — Hand-Off A7 for Claude's "Somebody Else's Story" (prominent non-blocking Sunburst Plaza tile!)
+    E.append({
+        'type': 'event',
+        'name': 'Spire Lamp (Red)',
+        'at': [49, 41],
+        'pages': [
+            {
+                'graphic': {'sprite': 'pf_suncourt_lamp', 'dir': 'down'},
+                'trigger': 'action',
+                'move': 'fixed',
+                'commands': [
+                    'A brass Concordance Spire signal-lamp stands beside the Sunburst Fountain. Its prism globe glows clear Festival white.',
+                ],
+            },
+            {
+                'cond': {'selfswitch': 'A'},
+                'graphic': {'sprite': 'pf_suncourt_lamp', 'dir': 'up'},
+                'trigger': 'action',
+                'move': 'fixed',
+                'commands': [
+                    'The Spire signal-lamp burns deep crimson — the Accord\'s warning glow across Lower Crownhaven.',
+                ],
+            },
+        ],
+    })
+
     # Visible & Hidden Collectibles (verified passable / L2==0!)
     E.append(_visible_item((14, 17), 'MAXREVIVE', name='Item MaxRevive'))
     E.append(_visible_item((78, 17), 'PPMAX', name='Item PPMax'))
