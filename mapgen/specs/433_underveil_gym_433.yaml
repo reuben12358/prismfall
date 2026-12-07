@@ -33,24 +33,39 @@ events:
   name: Warden Nyx
   at: [11, 5]
   pages:
-  - graphic: {sprite: NYX, dir: down}
+  - commands:
+    - {script: 'pfm_face("Warden Nyx", :player)'}
+    - '\pf[NYX,smug,,Warden Nyx]Nyx: Everything has a price, sweetheart. Yours just went up.'
+    - '\pf[NYX,neutral,,Warden Nyx]Nyx: Nothing on my field is what it looks like.'
+    - 'Nyx: Neither am I. Neither are you, I suspect.'
+    - 'Nyx: Let''s find out which of us is better at it.'
+    - if: '(Prismfall.gym_battle(pfm_gym(:LEADER_NYX), double: true) ? true : false)'
+      then:
+      - move:
+          who: Warden Nyx
+          route: [turn_left, wait 16, turn_down]
+          wait: true
+      - {wait: 10}
+      - '\pf[NYX,neutral,,Warden Nyx]Nyx: Paid in full.'
+      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_NYX))'}
+      - \PN received the VEIL BADGE.
+      - {script: 'pbReceiveItem(:TM79)'}
+      - {script: pfm_fade_out(12)}
+      - if: ($game_variables[@@CH17_STEP] < 4)
+        then:
+        - var: [CH17_STEP, 4]
+      - {wait: 12}
+      - {script: pfm_fade_in(12)}
     trigger: action
     move: fixed
-    commands:
-    - {script: "won = (defined?(Prismfall) && Prismfall.respond_to?(:has_badge?) && Prismfall.has_badge?(16)) || ($player && $player.badges.is_a?(Array) && $player.badges[15])\n\
-        if won\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Paid in full, sweetheart. Meet me back at my Moon Market stall — we have business to trade.\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[NYX,smug]Nyx: And if you kept those three dossiers from the Vault, my Ledger sits behind the east arch on this dais. One dossier buys one strongbox.\"\
-        ))\n  pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx: Otherwise feel free to take the fast-return shadow lift pad by the east steps.\"))\nelse\n  pbMessage(_INTL(\"\
-        \\\\pf[NYX,smug]Nyx: Everything has a price, sweetheart. Yours just went up.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Nothing on my field is what\
-        \ it looks like.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Neither am I. Neither are you, I suspect. Let's find out which of us is better at it.\"\
-        ))\n  win = if defined?(Prismfall) && Prismfall.respond_to?(:gym_battle)\n          Prismfall.gym_battle(16, double: true)\n        else\n          setBattleRule(\"\
-        field\", :NEW_MOON)\n          setBattleRule(\"double\")\n          TrainerBattle.start(:LEADER_NYX, \"Nyx\")\n        end\n  if win\n    pbMessage(_INTL(\"\
-        \\\\pf[NYX,neutral]Nyx: (laughing, tired, a hand over her eyes) Paid in full.\"))\n    if defined?(Prismfall) && Prismfall.respond_to?(:award_badge)\n   \
-        \   Prismfall.award_badge(16)\n    elsif $player && $player.badges.is_a?(Array)\n      $player.badges[15] = true\n    end\n    pbMessage(_INTL(\"You received\
-        \ the VEIL BADGE from Warden Nyx!\"))\n    pbReceiveItem(:TM79) if !$bag.has?(:TM79)\n    $game_variables[138] = 4 if $game_variables[138].to_i < 4\n    pbMessage(_INTL(\"\
-        \\\\pf[NYX,neutral]Nyx: Take TM79 Dark Pulse too. And come find me at my empty stall in the Moon Market — I have Meridian's plans for the Festival arena,\
-        \ if you're willing to pay my price.\"))\n    pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx: Oh — and the east arch on this dais opens onto my Ledger room. One Vault\
-        \ dossier buys one strongbox, if you can slip past the two guards.\"))\n  end\nend"}
+    graphic: {sprite: NYX, dir: down}
+    story: ch17
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH17_STEP, 4]
+    story: ch17
 - type: event
   name: Nyx Zoroark
   at: [9, 5]
@@ -69,4 +84,80 @@ events:
     move: fixed
     step_anime: true
     commands: ['Grimmsnarl: Grraoom! (Coiled hair-tendrils flex beneath the lantern-light.)']
+- type: event
+  name: Nyx (the Ledger door)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - {script: 'pfm_face("Nyx (the Ledger door)", :player)'}
+    - '\pf[NYX,neutral,,Nyx (the Ledger door)]Nyx: Business. I have something you want.'
+    - 'Nyx: Meridian''s install plans for the new Festival arena.'
+    - 'Nyx: Every cable, every lock, every room under the stands.'
+    - 'Nyx: Somebody at Strade sold them to me last month, which tells you what Strade thinks of its future.'
+    - '\pf[NYX,smug,,Nyx (the Ledger door)]Nyx: The price is a secret. Yours. The real one.'
+    - 'Nyx: The one you don''t know yet, sweetheart, but you will by tonight. I want to know it first.'
+    - choices: [Trade your secret., Refuse.]
+      branches:
+      - - {script: 'pf_choose(:ch17_nyx, :trade)'}
+        - '\pf[NYX,happy,,Nyx (the Ledger door)]Nyx: Lovely. I''ll collect when you have it. You''ll know when.'
+        - move:
+            who: Nyx (the Ledger door)
+            route:
+            - jump: [0, 0]
+            wait: true
+        - {script: 'pbSEPlay("GUI storage put down", 70, 110) rescue nil'}
+        - {script: 'pfm_item(:ARENASCHEMATICS, 1, "the Arena Schematics")'}
+        - '\pf[NYX,neutral,,Nyx (the Ledger door)]Nyx: Don''t look so worried.'
+        - 'Nyx: I only sell secrets to people who deserve them.'
+        - 'Nyx: I''ve never once sold one to someone who didn''t.'
+        - {wait: 40}
+        - 'Nyx: I''ve never once NOT sold one.'
+      - - {script: 'pf_choose(:ch17_nyx, :refuse)'}
+        - move:
+            who: Nyx (the Ledger door)
+            route: [turn_left, wait 12]
+            wait: true
+        - {script: 'pfm_face("Nyx (the Ledger door)", :player)'}
+        - '\pf[NYX,deadpan,,Nyx (the Ledger door)]Nyx: Then I''ll help anyway, badly, at the worst possible moment, and it''ll cost me something.'
+        - 'Nyx: That''s how it goes with people I like.'
+        - 'Nyx: Off you go.'
+      cancel: 0
+    - move:
+        who: player
+        route: [turn_down, wait 10]
+        wait: true
+    - move:
+        who: Nyx (the Ledger door)
+        route: [turn_up]
+        wait: true
+    - {wait: 30}
+    - '\pf[NYX,sad,,Nyx (the Ledger door)]Nyx: Two years ago I sold Voss the way into the Sun Court.'
+    - 'Nyx: It''s my family''s door.'
+    - 'Nyx: The Calloways have kept that door shut for three hundred years.'
+    - 'Nyx: Not a lock. Just us, not telling.'
+    - 'Nyx: I told myself it was just a door.'
+    - 'Nyx: Everything''s just a door, if you''re selling it.'
+    - {wait: 50}
+    - 'Nyx: I''m the one who opened it.'
+    - var: [CH17_STEP, 5]
+    trigger: action
+    move: fixed
+    graphic: {sprite: NYX, dir: left}
+    cond:
+      var: [CH17_STEP, 4]
+  - commands: ['Nyx: Everything''s just a door, if you''re selling it.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NYX, dir: up}
+    cond:
+      var: [CH17_STEP, 5]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH17_STEP, 7]
+  at: [17, 5]
+  story: ch17
 raw: data/raw/433.npy

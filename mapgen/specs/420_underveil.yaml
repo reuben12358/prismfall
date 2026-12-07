@@ -556,7 +556,8 @@ events:
   pages:
   - commands:
     - 'Barricade Fighter: Not that way! They''re coming up THIS stair first!'
-    - move:
+    - &id001
+      move:
         who: player
         route: [dir_fix_on, backward, dir_fix_off]
         wait: true
@@ -587,5 +588,23 @@ events:
     move: fixed
     through: true
   at: [62, 46]
+  story: ch17
+- type: event
+  name: Citadel door (the Warden is out)
+  pages:
+  - commands:
+    - {script: 'pbSEPlay("GUI sel buzzer", 60, 80) rescue nil'}
+    - *id001
+    - THE HALL OF WHISPERS. SHUT. THE WARDEN IS OUT.
+    trigger: touch
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH17_STEP, 3]
+    through: true
+  at: [44, 17]
   story: ch17
 raw: data/raw/420.npy

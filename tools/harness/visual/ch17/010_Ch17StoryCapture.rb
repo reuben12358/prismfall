@@ -466,13 +466,21 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch17story")
       c17_names
       t0 = System.uptime
       self.every = (ENV["CH17_EVERY"] || "120").to_i
-      c17_fail("no save ch16_end in #{Ch17Cap::CHAIN_DIR} (the Ch16 walk writes it)") if !c17_chain_load("ch16_end")
-      c17_fail("ch16_end is not Chapter 17's start: #{c17_state}") if $game_variables[102] != 17 || $game_variables[138] != 0
+      resumed = 0
+      if ENV["CH17_RESUME"].to_s == "1" && c17_chain_load("ch17_mid_independence")
+        # a second sitting: the save this same walk wrote on the Moon Market steps (CH17_STEP 3), from ch16_end
+        resumed = 1
+        log("RESULT resumed from ch17_mid_independence, written earlier by this same walk from ch16_end")
+      else
+        c17_fail("no save ch16_end in #{Ch17Cap::CHAIN_DIR} (the Ch16 walk writes it)") if !c17_chain_load("ch16_end")
+        c17_fail("ch16_end is not Chapter 17's start: #{c17_state}") if $game_variables[102] != 17 || $game_variables[138] != 0
+      end
       $PokemonSystem.textspeed = 2
       $PokemonSystem.battlescene = 1
       self.auto = true
       c17_shots_on
       c17_run(40, 40) { true }
+      if resumed < 1
       # --- 830 Midstair: Rook's goodbye plays by itself as you arrive; he rides the cage up and is gone
       c17_scene("Rook Calder (Midstair Goodbye)", "Rook's goodbye (by itself, on arrival)")
       rook = $game_map.events.values.find { |e| e.name == "Rook Calder (Midstair Goodbye)" }
@@ -509,6 +517,33 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch17story")
       log("RESULT stretch A close: #{c17_state} secs=#{(System.uptime - t0).round(1)} battles=#{Ch17Cap.battles.length} " \
           "party=#{$player.party.map { |pk| "#{pk.species}#{pk.level}" }.join(',')}")
       c17_chain_save("ch17_mid_independence")
+      end
+      # ===== STRETCH B: Gym 16 on Gemini's rooms (its own proofs' order), Nyx's bargain and confession
+      c17_travel([420, 430], "to the Hall of Whispers")
+      c17_poke("430 the teach lantern", 430, "Teach Shuttered Lantern")
+      c17_travel([431], "the vestibule gate")
+      lantern = { 1 => "Lantern 1 (South Entry)", 2 => "Lantern 2 (West Cloister)", 3 => "Lantern 3 (Central Alcove)", 4 => "Lantern 4 (East Gallery)" }
+      [1, 2, 1, 3, 4, 2].each_with_index do |n, i|          # prove_431_bfs: L1 on, L2 on, L1 off, L3 on, L4 on, L2 off
+        c17_poke("431 move #{i + 1}: lantern #{n}", 431, lantern[n])
+        log("RESULT 431 lanterns: #{(380..383).map { |sw| $game_switches[sw] ? 1 : 0 }.join}")
+      end
+      c17_travel([432], "the Gallery of Shadows")
+      ["Dossier B (East Vault)", "Dossier A (West Vault)", "Dossier C (Central Vault)"].each do |d|   # prove_432_bfs: B, A, C
+        c17_poke("432 #{d}", 432, d)
+        log("RESULT 432 doors: #{(480..484).map { |sw| $game_switches[sw] ? 1 : 0 }.join}")
+      end
+      c17_travel([433], "the Vault")
+      n0 = Ch17Cap.battles.length
+      c17_poke("Warden Nyx", 433, "Warden Nyx")
+      c17_until("Gym 16 (-> 4)", 90000) { $game_variables[138] >= 4 }
+      log("RESULT Gym 16: badges=#{$player.badge_count} badge16=#{$player.badges[15].inspect} TM79=#{$bag.has?(:TM79)} battles=#{Ch17Cap.battles[n0..-1].inspect} " \
+          "arena_nyx=#{$game_map.events.values.find { |e| e.name == "Warden Nyx" }.character_name.inspect} said=#{Ch17Cap.said.last(2).inspect}")
+      c17_fail("Gym 16: no sixteenth badge") if !$player.badges[15]
+      c17_poke("Nyx at the Ledger door", 433, "Nyx (the Ledger door)", picks: [ENV["CH17_NYX"] == "refuse" ? "Refuse." : "Trade your secret."])
+      c17_until("the bargain and the confession (-> 5)", 60000) { $game_variables[138] >= 5 }
+      log("RESULT the bargain: :ch17_nyx=#{pf_choice(:ch17_nyx).inspect} schematics=#{(pfm_has?(:ARENASCHEMATICS) rescue nil).inspect} said=#{Ch17Cap.said.last(3).inspect}")
+      log("RESULT stretch B close: #{c17_state} secs=#{(System.uptime - t0).round(1)} battles=#{Ch17Cap.battles.length}")
+      c17_chain_save("ch17_mid_bargain")
       c17_run(60, 60) { true }
       self.auto = false
       stop

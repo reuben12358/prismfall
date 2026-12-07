@@ -12,13 +12,16 @@ V138 CH17_STEP (design/FLAGS.md). Built so far (stretch A, 0 -> 3):
 
 Gemini's own stand-in versions of these scenes (one script per event, the cast standing there at every step) are
 replaced page by page; its events keep their names and places. Stage directions are played, never printed.
-Still to build: Gym 16 (430-434), Nyx's bargain, the Archive branch (838), the dive (424, 824-826), the Sun Court,
-Voss, Kroll or Quent, Ysolde's lanterns, Brann, the END OF ACT IV card.
+  430-432 Gym 16          Gemini's rooms and puzzles, untouched
+  433 the Warden Arena    Nyx: the double (Prismfall.gym_battle, double), the Veil Badge, TM79 (3 -> 4); then Nyx at the
+                          Ledger door: the bargain (:ch17_nyx; the ARENA SCHEMATICS on :trade) and the confession (4 -> 5)
+Still to build: the Archive branch (838), the dive (424, 824-826), the Sun Court, Voss, Kroll or Quent, Ysolde's
+lanterns, Brann, the END OF ACT IV card.
 """
 import os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from story_early import P, N, S, IF, CH, MV, SW, page, ev
+from story_early import P, N, S, IF, CH, MV, SW, ITEM, page, ev
 import story_early as SE
 import storylayer as SL
 import yaml
@@ -28,7 +31,9 @@ TAG = 'ch17'
 STEP = 'CH17_STEP'
 SE.NAMES.update({'NYX': 'Nyx', 'GUTTER': 'Mother Gutter', 'ROOK': 'Rook', 'SAHAR': 'Sahar', 'EDDA': 'Edda', 'VOSS': 'Voss',
                  'YSOLDE': 'Ysolde', 'BRANN': 'Brann'})
-FILES = {830: '830_midstair.yaml', 420: '420_underveil.yaml', 423: '423_underveil_moon_market.yaml'}
+FILES = {830: '830_midstair.yaml', 420: '420_underveil.yaml', 423: '423_underveil_moon_market.yaml',
+         433: '433_underveil_gym_433.yaml'}
+GYM16 = 'pfm_gym(:LEADER_NYX)'
 
 
 def V(n, **kw): return dict({'var': [STEP, n]}, **kw)
@@ -100,7 +105,11 @@ def events_420():
                    BARRICADE, CHAPTER(), {'switch': 'UV_GUTTER_BARRICADE'}, 60)
     gate = at(ev('Gatehouse (first barricade)', page(GATEHOUSE, trigger='touch', through=True),
                  page([], cond={'switch': 'UV_GUTTER_BARRICADE'}, through=True)), 68, 36)
-    return [first, gate, walk_on(D1, 61, 46), walk_on(D2, 62, 46)]
+    # the Hall of Whispers keeps its door shut while its Warden is out carrying bodies and declaring independence
+    hall = at(ev('Citadel door (the Warden is out)',
+                 page([se('GUI sel buzzer', 60, 80), BACK, 'THE HALL OF WHISPERS. SHUT. THE WARDEN IS OUT.'], trigger='touch', through=True),
+                 page([], cond=V(3), through=True)), 44, 17)
+    return [first, gate, hall, walk_on(D1, 61, 46), walk_on(D2, 62, 46)]
 
 
 # ============================================================================================ 423 the Moon Market
@@ -169,6 +178,72 @@ def events_423():
     return [walk_on(NYX_STEPS, 24, 12)] + [walk_on(n, x, y) for n, _, x, y in BARONS + CROWD]
 
 
+# ============================================================================================ 433 the Warden Arena
+ARENA_NYX, DOOR_NYX = 'Warden Nyx', 'Nyx (the Ledger door)'
+NYX_WIN = [
+    MV(ARENA_NYX, ['turn_left', 'wait 16', 'turn_down']), {'wait': 10},               # laughing, tired, a hand over her eyes
+    P('NYX', 'neutral', 'Paid in full.', '', ARENA_NYX),
+    S('Prismfall.award_badge(%s)' % GYM16),
+    "\\PN received the VEIL BADGE.",
+    S('pbReceiveItem(:TM79)'),
+    S('pfm_fade_out(12)'),                                                            # she is at the Ledger door when you look up
+    IF('($game_variables[@@%s] < 4)' % STEP, [{'var': [STEP, 4]}]),
+    {'wait': 12}, S('pfm_fade_in(12)')]
+ARENA_PAGES = [
+    page([
+        S('pfm_face("%s", :player)' % ARENA_NYX),
+        P('NYX', 'smug', 'Everything has a price, sweetheart. Yours just went up.', '', ARENA_NYX),
+        P('NYX', 'neutral', 'Nothing on my field is what it looks like.', '', ARENA_NYX),
+        N('Nyx', 'Neither am I. Neither are you, I suspect.'),
+        N('Nyx', "Let's find out which of us is better at it."),
+        IF('(Prismfall.gym_battle(%s, double: true) ? true : false)' % GYM16, NYX_WIN)],   # LOSE: whiteout to the Pokemon Center
+        'NYX', 'down'),
+    page([], cond=V(4))]                                                              # off the dais: at the Ledger door
+BARGAIN = [
+    S('pfm_face("%s", :player)' % DOOR_NYX),
+    P('NYX', 'neutral', 'Business. I have something you want.', '', DOOR_NYX),
+    N('Nyx', "Meridian's install plans for the new Festival arena."),
+    N('Nyx', 'Every cable, every lock, every room under the stands.'),
+    N('Nyx', 'Somebody at Strade sold them to me last month, which tells you what Strade thinks of its future.'),
+    P('NYX', 'smug', 'The price is a secret. Yours. The real one.', '', DOOR_NYX),
+    N('Nyx', "The one you don't know yet, sweetheart, but you will by tonight. I want to know it first."),
+    CH(['Trade your secret.', 'Refuse.'], [
+        [S('pf_choose(:ch17_nyx, :trade)'),
+         P('NYX', 'happy', "Lovely. I'll collect when you have it. You'll know when.", '', DOOR_NYX),
+         MV(DOOR_NYX, [{'jump': [0, 0]}]), se('GUI storage put down', 70, 110),       # a roll of oilcloth
+         ITEM('ARENASCHEMATICS', 1, 'the Arena Schematics'),
+         P('NYX', 'neutral', "Don't look so worried.", '', DOOR_NYX),
+         N('Nyx', 'I only sell secrets to people who deserve them.'),
+         N('Nyx', "I've never once sold one to someone who didn't."),
+         {'wait': 40},
+         N('Nyx', "I've never once NOT sold one.")],
+        [S('pf_choose(:ch17_nyx, :refuse)'),
+         MV(DOOR_NYX, ['turn_left', 'wait 12']), S('pfm_face("%s", :player)' % DOOR_NYX),   # a shrug
+         P('NYX', 'deadpan', "Then I'll help anyway, badly, at the worst possible moment, and it'll cost me something.", '', DOOR_NYX),
+         N('Nyx', "That's how it goes with people I like."),
+         N('Nyx', 'Off you go.')]], cancel=0),
+    # as you turn to go, she says it, not to you: to the Ledger door
+    MV('player', ['turn_down', 'wait 10']), MV(DOOR_NYX, ['turn_up']), {'wait': 30},
+    P('NYX', 'sad', 'Two years ago I sold Voss the way into the Sun Court.', '', DOOR_NYX),
+    N('Nyx', "It's my family's door."),
+    N('Nyx', 'The Calloways have kept that door shut for three hundred years.'),
+    N('Nyx', 'Not a lock. Just us, not telling.'),
+    N('Nyx', 'I told myself it was just a door.'),
+    N('Nyx', "Everything's just a door, if you're selling it."),
+    {'wait': 50},
+    N('Nyx', "I'm the one who opened it."),
+    {'var': [STEP, 5]}]
+DOOR_PAGES = [
+    page([]),
+    page(BARGAIN, 'NYX', 'left', cond=V(4)),
+    page([N('Nyx', "Everything's just a door, if you're selling it.")], 'NYX', 'up', cond=V(5)),
+    page([], cond=V(7))]                                                              # gone once you dive
+
+
+def events_433():
+    return [at(ev(DOOR_NYX, *DOOR_PAGES), 17, 5)]
+
+
 def main():
     def spec_events(mid):
         return next(d for d in yaml.safe_load_all(open(os.path.join(SL.HERE, 'specs', FILES[mid]), encoding='utf-8')) if d and d.get('id') == mid)['events']
@@ -178,11 +253,12 @@ def main():
             if not n and not any(e.get('name') == name for e in spec_events(mid)):
                 raise SystemExit('story_ch17: no event %r on map %d' % (name, mid))
             print('map %d: %-36s %d changed' % (mid, name, n))
-    for mid, evs in ((420, events_420()), (423, events_423())):
+    for mid, evs in ((420, events_420()), (423, events_423()), (433, events_433())):
         print('map %d: %d events' % (mid, SL.patch(FILES[mid], mid, evs, None, TAG)))
     sets(830, {ROOK: ROOK_PAGES})
     sets(420, {GUTTER: GUTTER_PAGES})
     sets(423, dict({NYX: NYX_PAGES}, **{'Independence Steps Trigger %d' % x: STEPS_PAGES for x in (22, 23, 24, 25)}))
+    sets(433, {ARENA_NYX: ARENA_PAGES})
 
 
 if __name__ == '__main__':
