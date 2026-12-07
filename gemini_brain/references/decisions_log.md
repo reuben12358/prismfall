@@ -5,16 +5,25 @@ Do NOT re-litigate, undo, or contradict any locked decision below.
 ---
 
 ## 1. Story, Characters & Canon Locks
-- **Gym 1 / Gym 2 Order (SPINE Rev 14):** Saltmere (`Dorian`, Normal, Gym 1) comes **BEFORE** Briarwick (`Tamsin`, Bug, Gym 2).
+- **2026-12-07 GROUND-UP STORY REBOOT LOCKS (SUPERSEDES OLD GYM 1–2 ORDER & OLD DIFFICULTY SPLIT!):**
+  - **100% Pokémon-World Soul & Pokédex Lore:** Zero Earth firearms, rifles, bullets, knife-fights, or mundane war tropes. All policing, war, WMD tech, tragedies, and character arcs run through **Pokémon, Moves, Fields, Plates, and canonical Pokédex myths/rumors/biology**.
+  - **Standard Story Mode ONLY** for now (defer Hard/Classic split); **every major trainer fields a full 6-Pokémon team**; **from Act II onward, key story trainers/bosses CAN and SHOULD have Pokémon leveled PAST the player's level cap** (level cap restricts the player only!).
+  - **New 18-Gym Progression & Exact Level Caps:**
+    - **Gym 1 (Cap `20`, simple, neutral into all 3 starters):** **Kaito Ren (Fighting)** — features an **in-engine advanced animation** where Kaito sees your `0` badges, recalls his 5 veteran Pokémon, and swaps in 5 rookie Dojo trainees **while his veteran ace `Sawk` (`Sturdy`) stays out unaffected**! **Locked Gym 1 6-Mon Team:** `Tyrogue, Mankey, Riolu, Pawmo (Iron Fist), Combusken (Speed Boost), Ace: Sawk (Sturdy)` (zero early Lucario; Riolu evolves by Festival!).
+    - **Gym 2 (Cap `30`):** **Dorian Pell (Normal)** with his full 6-Pokémon Greatest Showman team + **Meloetta (Relic Song)** intact.
+    - **Gyms 3–4:** Caps **`35`** (Tamsin) and **`40`** (Marisol). **Rook** shifts to **Gym 5 (Act II opener)** after the Act I Lumen Zap-Plate Shatter!
+    - **Gyms 5–18:** Scale cleanly (`44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 83, 86, 88, 90`) so **Gym 18 (Sigrun) is fought AT Cap `90` → beating Badge 18 unlocks Cap `95`**.
+    - **Festival of Champions:** Player Cap **`95`**, all Festival opponents **Lv `95`**, **Grand Final opponent Lv `100`**!
+    - **Post-Game (Champion):** Unlocks Cap **`100`**.
+  - **Main Story FIRST (100% complete before Ruin Route):** Ruin Route will later be rebuilt as an ulterior-motive "bring all 7 kingdoms to ruin" path diverging majorly *before* the Act V War.
+  - **~200-Hour Non-Episodic Architecture:** Rotating traveling ensemble, braided multi-chapter threads, immediate + delayed long-term consequences, and deep human relationship webs (family ties, blossoming friendships/romances, found families).
 - **Geography v2 (SPINE Rev 18):** Ossaria north, Elowen centre, Lumen/Zenith/Nadir south, Isenmar west, Ashkaar east. War fought on land in Ossaria's **Glass Dunes** (not north sea). Zero generic "Route 1/Route 2" names.
-- **Dorian's Ace (Locked 2026-11-23):** **Meloetta** (`Smeargle, Chatot, Hisuian Zorua, Meloetta`; Grand Stage bans Relic Song via `:not_moves => [:RELICSONG]`; Pageant Bout v90 uses Lv 90 Meloetta).
+- **Dorian's Ace (Locked 2026-11-23, updated 2026-12-07):** **Meloetta** (now Gym 2 at Cap `30` with full 6-mon artist team + Relic Song fair at Cap 30; Pageant Bout v90/Festival Lv 95).
 - **Gilded King Rename & Identity (Locked 2026-11-23/24):** Renamed from Theodric → **Gilded King Aurelius** (`GILDED_AURELIUS` / `AURELIUS`). Personality-driven sovereign (Gilgamesh poise, NO Gate-of-Babylon portals).
 - **Kestrel's Bespoke Class (Locked 2026-11-22):** **"Lone Blade"** (NOT "Fallen Heir", which spoils `KESTREL_FALLEN`).
 - **Juno's Design (SPINE Rev 12):** **Ever-Bloom** (never-wilting blossoms from her aunt's Bride Tree, wreath, veil-train, white dress).
-- **Canon Script Wording (Locked 2026-11-26):** All 769 playscript rewordings rejected; `story/*.md` words are sacred verbatim. Only the presentation layer (box cuts, `[name:]`, `[emote:]`, stage directions) was merged.
 - **No Main-Story Legendary Captures (Locked 2026-11-23):** Zero Legendary/Mythical/UB/Paradox captures before postgame (`S160`, enforced by Core `027_LegendaryGate.rb`). Ch10 Type: Null is promised (`NULL CRADLE KEY`, delivered postgame `PG_TYPENULL`); Ogerpon stays a story partner (`S223`, never in party; enters Juno's J4 team if `OGERPON_TRUSTED`).
 - **Festival of Champions Rule (SPINE Rev 5):** Every entrant met `>= 2` times by Act IV; sister-game cameos strictly optional sidequests (`design/CAMEOS.md`).
-- **Ch5 Shatter Lowlight Cutaway (Locked 2026-11-26):** `SH1_LOWLIGHT_CUTAWAY = false` (matches `story/24` — Dex stays for Map 608).
 - **Act & Chapter Cards (Locked 2026-11-26 & 2026-12-01):** Keep `END OF ACT` closing cards; drop redundant act-opening cards; Chapter Cards have **3 centered lines, NO location subtitle**; no `:CH22` Fallmorn card; `:CH23` Ruin card reads `RUIN ROUTE / — GILDED KING — / Every Type and None`.
 - **Plain-Speaker Portraits (Locked 2026-11-26):** Show portrait where art exists (`Coll`, `Calla`, `Hrothgar`, etc.); plain box where no art exists (`Hallgerd`, `Tavi`).
 - **Auto-Facing in Dialogue (Locked 2026-11-26):** `auto_face = :context` default (NPCs speaking to each other turn to face each other; lines answering PC keep facing PC; PC never auto-turned).

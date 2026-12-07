@@ -1015,6 +1015,9 @@ Per Reuben's direct call (`2026-12-07`, `P(-1)` priority): **please pause stagin
 4. **Main Story FIRST (100% complete before Ruin Route):** Ruin Route will later be rebuilt as an ulterior-motive "bring all 7 kingdoms to ruin" path diverging *before* the Act V War.
 5. **Non-episodic ~200h architecture:** Rotating traveling ensemble, multi-chapter braided crises, delayed long-term consequences, and deep human relationship webs.
 
-*(Existing engine plugins, UI, battle systems, packaging, and reusable map/art assets remain 100% valuable — only hold off on scripting old-canon chapter events until the new Story Bible lands!)*
+*(Existing engine plugins, UI, battle systems, packaging, and reusable map/art assets remain 100% valuable — only hold off on scripting old-canon chapter events until Reuben signs off on the new Story Reboot Master Bible!)*
+
+**Update (`01:56`):** Complete 6-document **Story Reboot Master Bible** (Master Spine + Acts I–V + Cap 100 Post-Game, locked Kaito Gym 1 `Sturdy Sawk` team + 5-ball Veteran-Swap Animation, Dorian Gym 2 `Meloetta` Cap 30, Act II+ past-cap story bosses, 100% Pokémon-world / Pokédex lore overhaul) is now ready for review in `gemini_recommends/2026-12-07_story_reboot_master_bible/00..05_*.md`!
+
 
 
