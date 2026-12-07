@@ -90,7 +90,7 @@ events:
         \    pbMessage(_INTL(\"Corvin: Sit. Tongue out. Follow the finger. Lovely.\"))\n    pbMessage(_INTL(\"Corvin: My Quiet Ward's stable tonight. If you're heading\
         \ east past Lake Sallow into Ashkaar, keep your head down.\"))\n  else\n    pbMessage(_INTL(\"Corvin: Your friend's in the dispensary, doing something devastatingly\
         \ cheerful to my filing.\"))\n    pbMessage(_INTL(\"Corvin: Go and stop her. Or don't.\"))\n  end\nend"}
-    story: ch16
+    story: ch7
   - commands: []
     trigger: action
     move: fixed
@@ -289,7 +289,7 @@ events:
       - if: $game_variables[@@CH7_STEP] >= 3
         then: ['Juno: I''m putting them in order. He hates it. He hasn''t stopped me.']
         else: ['Juno: Dr Mott keeps every patient in these.', 'Juno: Every burn, every Fixing, every Sweetrot. In no order at ALL.']
-    story: ch16
+    story: ch7
   - commands: []
     trigger: action
     move: fixed

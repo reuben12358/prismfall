@@ -478,7 +478,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch16story")
       resumed = false
       at_vault = false
       if ENV["CH16_RESUME"].to_s == "2" && c16_chain_load("ch16_mid_vault")
-        # a third sitting: the save this same walk wrote outside Strade Works (CH16_STEP 7); the log says so
+        # a third sitting: the save this same walk wrote in the wrecked vault (CH16_STEP 7); the log says so
         resumed = true
         at_vault = true
         log("RESULT resumed from ch16_mid_vault, written earlier by this same walk (ch15_end -> ch16_mid_gym -> here)")
@@ -613,17 +613,16 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch16story")
       log("RESULT the core: battles=#{Ch16Cap.battles[n0..-1].inspect} :ch16_zekrom=#{pf_choice(:ch16_zekrom).inspect} S145=#{$game_switches[145]} " \
           "caught=#{$player.party.any? { |pk| pk.species == :ZEKROM }} timed answers left=#{Prismfall::TimedPrompt.answers.inspect} " \
           "ledger=#{Prismfall::Ledger.game_overs_found.inspect} :ch16_magnus=#{pf_choice(:ch16_magnus).inspect}")
-      if pf_choice(:ch16_magnus) == :expose
-        c16_until("Sallow's dock, before dawn") { pfm?(:c16_sallow_done) }
-      else
-        c16_travel([404, 403, 400], "out of Strade Works")
-      end
-      c16_settle
       log("RESULT part 2 close: #{c16_state} weather=#{$game_screen.weather_type.inspect} secs=#{(System.uptime - t0).round(1)} battles=#{Ch16Cap.battles.length}")
-      c16_chain_save("ch16_mid_vault")
+      c16_chain_save("ch16_mid_vault") if pf_choice(:ch16_magnus) != :expose   # in the vault (on :expose the scene has already left for the dock)
       end
       # --- PART 3. Operation Clear Air by itself on the plaza; the black, the card, Wenlow
       own = $player.party.map { |pk| "#{pk.species}#{pk.level}" }
+      if pf_choice(:ch16_magnus) == :expose
+        c16_until("Sallow's dock, before dawn") { pfm?(:c16_sallow_done) }
+      else
+        c16_travel([404, 403, 400], "out of Strade Works")      # Clear Air starts by itself the moment you are outside
+      end
       c16_until("Operation Clear Air (-> 8), the swap", 90000) { $game_variables[137] >= 8 && $game_map.map_id == 223 && pf_interlude?(4) }
       c16_until("Wenlow's rounds, the radio") { c16_selfsw("Clear Air (rounds)") }
       c16_settle

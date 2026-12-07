@@ -596,6 +596,7 @@ def hide_for_interlude(spec_events, names):
     out = {}
     for n in names:
         e = next(e for e in spec_events if e.get('name') == n)
+        if any(p.get('cond') == IL for p in e['pages']): continue          # already there (the other pages are Ch7's layer's)
         keep = [{k: v for k, v in p.items() if k != 'story'} for p in e['pages'] if p.get('cond') != IL]
         out[n] = keep + [page([], cond=IL, through=True)]
     return out

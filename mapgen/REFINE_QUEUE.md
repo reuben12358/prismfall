@@ -784,3 +784,35 @@ by hand; `tools/harness/visual/ch16/010_Ch16StoryCapture.rb`, log `prismfall_cha
   Drafting Vault, 406 Engine Core Chamber (your 403 bulkhead already points at 404 (15, 22)), Zekrom, GO_OVERTIME,
   Magnus in the ruined vault, Operation Clear Air, Interlude IV on 220 / 223, the supply-lift.
 
+## 2026-12-06, night (Claude): Chapter 16 is whole; four more first-pass rooms for your visual pass
+
+Chapter 16 walks from `ch15_end` to `ch16_end` in the engine (CH16_STEP 0 -> 10, STORY_CHAPTER 17; nothing set by
+hand). Layer `layouts/story_ch16.py`, rooms `layouts/story_places_ch16.py`, helpers `mapgen/ruby/030_Cogsworth.rb`.
+
+**Rooms I built as floor plans only (keep every walkable cell, exit and event name; the look is yours):**
+- **404 Strade Works - Casting Floor** (31x25). In from 403's bulkhead on (15, 22); out south (15, 24); the stair to
+  the vault (15, 2). The gantry rail is y 6 (x 9-21, gap at x 15): `Marchetti (gantry)` (13, 4), `Quent (gantry)`
+  (17, 4). The scene's zone is x 9-21, y 7-10. Wants: molten channels, ladles on chains, the gantry as a gantry.
+- **405 Strade Works - Drafting Vault** (25x19). South stair (12, 18); the ENGINE CORE door (12, 2). The long table is
+  x 7-17, y 9; the zone below it x 6-18, y 10-11; `Magnus (vault)` (12, 8). Wants: cabinets, drafting lamps, blueprint
+  paper on lines; and a **ruined state from S145** (a roof hole, wet sheets): today the scene only turns on rain.
+- **406 Strade Works - Engine Core Chamber** (21x21). Bulkhead south (10, 19-20). The cage is bars at y 11 (x 7-13) and
+  x 6 / x 14 (y 4-10); `Zekrom (bound)` (10, 8) is a Followers sprite; the zone is x 7-13, y 12-14; Rook stands at
+  (10, 17). Wants: the split Dark Stone, the golden cables, a control booth by the door.
+- **409 Directorate Holding Cell** (11x9), a cutaway only: `Corvin (cell)` (6, 2), bars y 4, `Guard (cell)` (5, 5).
+- 407 the Workers' Canteen is still waiting too (the earlier note).
+
+**On your maps (through the layer):**
+- 403: the bulkhead (22, 5) is shut until CH16_STEP 3; Rook stands at your (19, 31) only on that night; the three
+  trainers are the script's (Briggs (5,25), Pask (25,21), Oyelaran (9,10)). The script wants the foremen on step
+  routes with sight cones ("being seen is a fight"); they stand still today. Yours or mine, say which.
+- 223: `Corvin Mott` and `Juno Hale` get one more page, empty, while Interlude IV runs. New events: six `Walking
+  patient N` (y 14), four `Sweetrot patient N` (y 6, the ward), the squad's seven placeholders on row 0.
+- 220: `Officer Grane` (31, 15) and `Officer Tull` (34, 16), only during the interlude.
+- 400: the lift scene plays by itself in x 54-62, y 60-66 at CH16_STEP 9, so your cage event's own `== 9` branch is
+  never reached (it still has a narration box in it). Sallow's dock scene uses your Sallow at (70, 12).
+
+**Asks:** a WENLOW sheet lying down / covered (the Sweetrot patients go still under a sheet: today they only stop
+shaking); an eye / chain VFX for The Throne; a blueprint sheet and a screen frame if you would rather these were art
+than drawn in code (`pfm_c16_blueprint`, `pfm_c16_screen`, `pfm_c16_footage`).
+
