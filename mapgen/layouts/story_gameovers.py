@@ -608,14 +608,16 @@ def before_card(mid):
 
 def pull_the_nail(old):
     """265 the Old Aurel Shafts, GO_PULL_THE_NAIL: you take the Splitter up the Wardens' stair, and the shafts see what
-    it does from underneath (Sable: "don't be standing under the gallery"). Teo is the one left standing there."""
+    it does from underneath (Sable: "don't be standing under the gallery"). Teo, back from where he ran, is under it."""
     return [
         se('GUI storage pick up', 80, 80),
         "Sable: Good. Up the gallery stair, sweetling. I'll be somewhere else.",
         MV('Sable (shafts)', ['through_on', 'right', 'right', 'right', {'opacity': 128}, 'right', {'opacity': 0}]),
         MV('player', ['through_on', {'speed': 3}, 'up', 'up', {'opacity': 170}, 'up', {'opacity': 80}, 'up', {'opacity': 0}]),
         {'wait': 30},
-        MV('Teo (shafts)', ['turn_up', {'jump': [0, 0]}]),
+        # Teo ran off before Sable came; he comes back up the shaft in time to see where you went
+        S('pfm_cast({ "Teo (shafts)" => ["TEO", $game_player.x, $game_player.y + 7, 8] })'),
+        MV('Teo (shafts)', ['through_on', {'speed': 5}, 'up', 'up', 'up', 'up', 'wait 8', {'jump': [0, 0]}]),
         "Teo: \\PN? That's the Wardens' stair. \\PN!",
         {'wait': 40},
         se('Mining ping', 90, 150), {'wait': 24}, se('Mining ping', 90, 170), {'wait': 30},      # far above: the Splitter, singing

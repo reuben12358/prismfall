@@ -964,7 +964,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
 
     # Ch7. 220 Mirefen: the third offer, "the pink", on the Center steps.
     def go_sweet_tooth
-      g_load("ch6_end", 220, 8, 16, 2) do
+      # A hand-built new game, not the chain save ch6_end: that save was written inside Chapter 6's last scene (the
+      # interpreter mid-message), and loaded onto another map its interpreter never starts another event.
+      g_new(220, 8, 16, 2, level: 36, badges: 5) do
+        g_var("STORY_ACT", 2); g_var("STORY_CHAPTER", 7)
         g_var("CH7_STEP", 4); g_var("SWEETROT_TAKEN", 2); g_sw(118); g_sw(119)   # by hand: offers 1 and 2 taken
         (pf_choose(:ch7_ledger, :reassure) rescue nil)
         # by hand, with the two offers: offer 2's own walkway scene has played (its self switch). Without it that scene
@@ -973,10 +976,6 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       end
       o2 = g_ev("Offer 2 (walkway)")
       raise "220's 'Offer 2 (walkway)' is event #{o2 ? o2.id : 'nil'}, not 42: fix the self switch above" if !o2 || o2.id != 42
-      # by hand: the chain save was written inside Chapter 6's last scene, and loading it away from that map leaves the
-      # "a message is showing" flag set with no message (nothing on Mirefen answers USE). Cleared here; logged.
-      log("RESULT sweet_tooth start flags: message_window_showing=#{$game_temp.message_window_showing} run=#{$game_system.map_interpreter.running?}")
-      $game_temp.message_window_showing = false if !$game_system.map_interpreter.running?
       g_settle(4000)
       GoCap.picks = ["Take it.", "Take it."]
       GoCap.fallback = :last

@@ -15,7 +15,7 @@
    "at": {
     "map": 100,
     "x": 34,
-    "y": 51
+    "y": 54
    },
    "load_offered": true,
    "ledger": true,
@@ -25,6 +25,7 @@
     "y": 6
    },
    "after_reload": "free",
+   "note": "You are seen going: down the pier and aboard, Edda after you, the horn, and the camera goes south with the boat until the Landing's lamps are gone.",
    "clip": "go_homeward.gif"
   },
   {
@@ -81,6 +82,12 @@
     "x": 17,
     "y": 6
    },
+   "after_reload": "free",
+   "choice_after_reload": [
+    "Thank you, but I have a gym to get to.",
+    "I'd love to."
+   ],
+   "note": "A spotlight, the mask coming down, and the red curtain from both sides (Gemini's sprite).",
    "clip": "go_curtain_call.gif"
   },
   {
@@ -140,6 +147,7 @@
     "y": 26
    },
    "after_reload": "free",
+   "note": "The sand takes you in four steps and only the hat is left bobbing (Gemini's sprite).",
    "clip": "go_sinkfield.gif"
   },
   {
@@ -152,11 +160,27 @@
     "Take it.",
     "Take it."
    ],
-   "start": "chain save ch6_end (it ends on 620 65,35; badges 5, party BULBASAUR5,EEVEE10), then set by hand: on 220 at 8,16",
-   "fired": false,
-   "problem": "the clip did not reach the game over: after 6001 frames: map=220 pos=9,17 run=false msg=true",
-   "note": "Not recorded yet: the clip's hand-built start leaves a message flag set on Mirefen and the vendor cannot be spoken to. The trigger itself is untested.",
-   "clip": null
+   "start": "HAND-BUILT new game on 220 at 8,16",
+   "fired": true,
+   "at": {
+    "map": 220,
+    "x": 6,
+    "y": 17
+   },
+   "load_offered": true,
+   "ledger": true,
+   "reload": {
+    "map": 220,
+    "x": 9,
+    "y": 17
+   },
+   "after_reload": "free",
+   "choice_after_reload": [
+    "Take it.",
+    "No."
+   ],
+   "note": "The third sweet is played now: the world goes pink, Mother Gutter and her Muk come up from the barge to collect, and you walk to them.",
+   "clip": "go_sweet_tooth.gif"
   },
   {
    "id": "GO_LET_THEM_LISTEN",
@@ -206,7 +230,7 @@
    "at": {
     "map": 265,
     "x": 15,
-    "y": 13
+    "y": 9
    },
    "load_offered": true,
    "ledger": true,
@@ -220,6 +244,7 @@
     "Take it.",
     "No."
    ],
+   "note": "The Splitter is played from underneath: you go up the Wardens' stair, and Teo is standing in the shafts when the gallery comes down.",
    "clip": "go_pull_the_nail.gif"
   },
   {
@@ -247,6 +272,7 @@
     "y": 3
    },
    "after_reload": "free",
+   "note": "A fight nobody wins: standing with the Three means fighting the Ogre for them (no catching, it may be lost), and then the chain goes round you as well.",
    "clip": "go_loyal.gif"
   },
   {
@@ -262,8 +288,26 @@
     "Fight it."
    ],
    "start": "chain save ch11_mid_rimeholt (it ends on 303 17,19; badges 10, party BULBASAUR5,EEVEE10), then set by hand: on 301 at 7,8",
-   "note": "Not recorded yet: same route as Thin Ice.",
-   "clip": null
+   "fired": true,
+   "at": {
+    "map": 300,
+    "x": 29,
+    "y": 26
+   },
+   "load_offered": true,
+   "ledger": true,
+   "reload": {
+    "map": 301,
+    "x": 3,
+    "y": 12
+   },
+   "after_reload": "free (the probe played on, chose badly again and reached :GO_THIN_ICE: a different game over)",
+   "choice_after_reload": [
+    "Go back for it.",
+    "Pull Tage off the platform. Leave it."
+   ],
+   "note": "First recorded on 2026-12-06 (same start as Thin Ice). The fight on the way is won; the one against the lake is played and lost.",
+   "clip": "go_weather.gif"
   },
   {
    "id": "GO_THIN_ICE",
@@ -277,10 +321,26 @@
     "Go in."
    ],
    "start": "chain save ch11_mid_rimeholt (it ends on 303 17,19; badges 10, party BULBASAUR5,EEVEE10), then set by hand: on 301 at 7,8",
-   "fired": false,
-   "problem": "the clip did not reach the game over: after 60001 frames: map=301 pos=3,10 run=false msg=false",
-   "note": "Not recorded yet: the clip's route from the Rimeholt Center to the Lattice is out of date.",
-   "clip": null
+   "fired": true,
+   "at": {
+    "map": 309,
+    "x": 21,
+    "y": 18
+   },
+   "load_offered": true,
+   "ledger": true,
+   "reload": {
+    "map": 301,
+    "x": 3,
+    "y": 12
+   },
+   "after_reload": "free (the probe played on, chose badly again and reached :GO_WEATHER: a different game over)",
+   "choice_after_reload": [
+    "Go back for it.",
+    "Pull Tage off the platform. Leave it."
+   ],
+   "note": "First recorded on 2026-12-06. The clip recorder's key press used to last one call, and a lounge event in the Rimeholt Center took it before the rest bench could; the press lasts a whole frame now.",
+   "clip": "go_thin_ice.gif"
   },
   {
    "id": "GO_FINE_PRINT",
@@ -514,6 +574,7 @@
     "y": 42
    },
    "after_reload": "free",
+   "note": "The lantern-moths gather on the jar and lift you off the cobbles (Gemini's sprite).",
    "clip": "go_fair_bargain.gif"
   },
   {
@@ -595,6 +656,7 @@
     "y": 17
    },
    "after_reload": "free",
+   "note": "Gilded chains grow round you as the Crown is set, and the clasp shuts (Gemini's sprite).",
    "clip": "go_early_crown.gif"
   },
   {
@@ -620,7 +682,7 @@
    "at": {
     "map": 960,
     "x": 13,
-    "y": 28
+    "y": 25
    },
    "load_offered": true,
    "ledger": true,
@@ -630,6 +692,7 @@
     "y": 28
    },
    "after_reload": "free",
+   "note": "You walk in behind the Glass; your Reflection stays outside, turns its back, and goes.",
    "clip": "go_r_welcome_behind.gif"
   },
   {
@@ -656,6 +719,7 @@
     "y": 14
    },
    "after_reload": "free",
+   "note": "You go down on one knee, the Crown is set on the flagstones, and the gilded chains close (Gemini's sprite).",
    "clip": "go_r_kneel.gif"
   }
  ]

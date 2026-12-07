@@ -161,10 +161,17 @@ events:
                   - {opacity: 0}
                   wait: true
               - {wait: 30}
+              - {script: 'pfm_cast({ "Teo (shafts)" => ["TEO", $game_player.x, $game_player.y + 7, 8] })'}
               - move:
                   who: Teo (shafts)
                   route:
-                  - turn_up
+                  - through_on
+                  - {speed: 5}
+                  - up
+                  - up
+                  - up
+                  - up
+                  - wait 8
                   - jump: [0, 0]
                   wait: true
               - 'Teo: \PN? That''s the Wardens'' stair. \PN!'
