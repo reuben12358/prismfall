@@ -109,25 +109,6 @@ events:
         \\\\pf[CELESTINE,neutral]Celestine: Come down into the Great Tree's roots\
         \ on the northwest terrace when you step outside. The choir has waited forty\
         \ years to sing the whole Hymn for you.\"))\n  end\nend"
-- name: 'Ch18: Celestine Story Checkpoint'
-  pages:
-  - graphic:
-      sprite: CELESTINE
-      dir: down
-    trigger: action
-    move: fixed
-    commands:
-    - '\pf[CELESTINE,neutral,,Celestine Aubade]Celestine: Seventeen seals weigh heavy
-      in your pocket. Step into the Story and earn the Dusk Seal.'
-    - if: Prismfall.gym_battle(17)
-      then:
-      - '\pf[CELESTINE,happy,,Celestine Aubade]Celestine: Well played — not a single
-        false line. Meet me beneath the Great Tree''s roots for the Hymn of Return.'
-      - script: $game_variables[139] = 6 if $game_variables[139] < 6
-  type: event
-  at:
-  - 12
-  - 11
 - name: 'Ruin R4: Celestine (Inverted Fairy Tale)'
   pages:
   - trigger: action
@@ -149,4 +130,23 @@ events:
   at:
   - 11
   - 10
+- name: 'Ch18: Celestine Story Checkpoint'
+  pages:
+  - graphic:
+      sprite: CELESTINE
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - '\pf[CELESTINE,neutral,,Celestine Aubade]Celestine: Seventeen seals weigh heavy
+      in your pocket. Step into the Story and earn the Dusk Seal.'
+    - if: Prismfall.gym_battle(17)
+      then:
+      - '\pf[CELESTINE,happy,,Celestine Aubade]Celestine: Well played — not a single
+        false line. Meet me beneath the Great Tree''s roots for the Hymn of Return.'
+      - script: $game_variables[139] = 6 if $game_variables[139] < 6
+  type: event
+  at:
+  - 12
+  - 11
 raw: data/raw/454.npy

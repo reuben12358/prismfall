@@ -681,16 +681,16 @@ events:
     - 'Festival Steward: Every contender flies a kingdom''s colors on Opening Day.
       Which banner will you walk under?'
     - choices:
-      - Ferrow's Landing (Unaligned / Blue-Gold)
+      - Unsworn (Ferrow's Landing Blue-Gold)
       - Elowen (Silver & Dusk)
       - Zenith (Cobalt & Gold)
-      - All Seven Kingdoms (Prism Ribbon)
-      cancel: 4
+      - Nadir (Lantern-Amber)
+      cancel: 1
       branches:
-      - - script: pf_choose(:ch20_colors, :ferrow)
+      - - script: pf_choose(:ch20_colors, :unsworn)
       - - script: pf_choose(:ch20_colors, :elowen)
       - - script: pf_choose(:ch20_colors, :zenith)
-      - - script: pf_choose(:ch20_colors, :prism)
+      - - script: pf_choose(:ch20_colors, :nadir)
     - script: $game_variables[141] = 1 if $game_variables[141] < 1
     - 'Festival Steward: Your colors are logged! Report to the Festival Grounds tomorrow
       for Day 1''s Opening Ceremony.'

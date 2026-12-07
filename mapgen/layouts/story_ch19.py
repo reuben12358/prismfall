@@ -174,10 +174,11 @@ def apply():
                 'move': 'fixed',
                 'commands': [
                     '\\pf[ANJA,angry,,Anja Lindqvist]Anja: Both hosts are drawn up across the glass! Where do you stand when the horns blow?',
-                    {'choices': ['Walk straight between both lines to stop the firing.', 'Hold the flank with Sigrun and Anja\'s Wardens.'], 'cancel': 1,
+                    {'choices': ['Stand between both lines to stop the firing.', 'Back Ashkaar\'s vanguard.', 'Back Isenmar\'s shield-wall.'], 'cancel': 1,
                      'branches': [
-                         [{'script': 'pf_choose(:war_climax, :between)'}, '\\pf[SIGRUN,neutral,,Sigrun Ashfall]Sigrun: Mad courage. We\'ll hold your wings.'],
-                         [{'script': 'pf_choose(:war_climax, :flank)'}, '\\pf[ANJA,neutral,,Anja Lindqvist]Anja: Good. Keep the vanguard from breaking into the civilians.'],
+                         [{'script': 'pf_choose(:war_climax, :stand_between)'}, '\\pf[SIGRUN,neutral,,Sigrun Ashfall]Sigrun: Mad courage. We\'ll hold your wings.'],
+                         [{'script': 'pf_choose(:war_climax, :back_ashkaar)'}, '\\pf[SIGRUN,angry,,Sigrun Ashfall]Sigrun: Then march with the flame, and answer for it.'],
+                         [{'script': 'pf_choose(:war_climax, :back_isenmar)'}, '\\pf[ANJA,neutral,,Anja Lindqvist]Anja: Hold the frost line — don\'t let them reach the civilians.'],
                      ]},
                     {'script': '$game_variables[140] = 6 if $game_variables[140] < 6'},
                 ],
@@ -229,12 +230,14 @@ def apply():
                 'move': 'fixed',
                 'commands': [
                     'Dominar: Eighteen seals on a single coat, and you stepped between two kingdoms\' legends. Name your terms for the armistice.',
-                    {'choices': ['Mutual disarmament on the Dunes and free passage to Crownhaven.', 'Demand both armies withdraw behind their border forts immediately.'], 'cancel': 1,
+                    {'choices': ['Mercy: mutual disarmament and free passage.', 'Reparations: rebuild what the war burned.', 'Occupation: hold the border forts under guard.'], 'cancel': 1,
                      'branches': [
-                         [{'script': 'pf_choose(:ch19_dominar, :swayed); pf_choose(:war_terms, :truce)'},
+                         [{'script': 'pf_choose(:ch19_dominar, :swayed); pf_choose(:war_terms, :mercy)'},
                           'Dominar: Fair terms. Ashkaar and Isenmar sign. The Pilgrim Road to Crownhaven is open.'],
-                         [{'script': 'pf_choose(:ch19_dominar, :swayed); pf_choose(:war_terms, :withdraw)'},
-                          'Dominar: Steep — yet after today, no soldier argues. The Pilgrim Road is yours.'],
+                         [{'script': 'pf_choose(:ch19_dominar, :swayed); pf_choose(:war_terms, :reparations)'},
+                          'Dominar: Steep — yet honest. Both crowns sign the ledger. The Pilgrim Road is yours.'],
+                         [{'script': 'pf_choose(:ch19_dominar, :swayed); pf_choose(:war_terms, :occupation)'},
+                          'Dominar: Iron terms. Neither side smiles, yet neither draws steel. The Pilgrim Road opens.'],
                      ]},
                     {'script': '$game_variables[140] = 12 if $game_variables[140] < 12'},
                 ],

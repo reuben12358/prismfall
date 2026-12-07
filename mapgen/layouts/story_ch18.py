@@ -137,16 +137,16 @@ def apply():
         {
             'name': 'Ch18: War Envoys (Chapel Steps)',
             'pages': [{
-                'graphic': {'sprite': 'ASHKAAR_OFFICER', 'dir': 'down'},
+                'graphic': {'sprite': 'trainer_ASHKAAR_OFFICER', 'dir': 'down'},
                 'trigger': 'action',
                 'move': 'fixed',
                 'commands': [
-                    'Ashkaar Envoy: Reshiram wakes in the east, traveler! Speak for truth — stand with Ashkaar on the Glass Dunes!',
-                    'Isenmar Envoy: Zekrom answers the sea-horns! Stand with Isenmar\'s ideals before the Dry Tide breaks!',
-                    {'choices': ['Stand with Ashkaar (Reshiram / Truth)', 'Stand with Isenmar (Zekrom / Ideals)', 'Answer neither — walk between both armies'], 'cancel': 3,
+                    'Ashkaar Envoy: Reshiram wakes in the east, traveler! Speak for truth — bring the Flame to the Glass Dunes!',
+                    'Isenmar Envoy: Kyogre answers the northern tide! Help us calm the storm before the Dry Tide breaks!',
+                    {'choices': ['Answer Ashkaar (Wake Reshiram)', 'Answer Isenmar (Calm Kyogre)', 'Answer neither — walk between both armies'], 'cancel': 3,
                      'branches': [
-                         [{'script': 'pf_choose(:war_legend, :reshiram)'}, 'Ashkaar Envoy: Then we meet on the Glass Dunes.'],
-                         [{'script': 'pf_choose(:war_legend, :zekrom)'}, 'Isenmar Envoy: Then Isenmar\'s horns will greet you on the Dry Tide.'],
+                         [{'script': 'pf_choose(:war_legend, :wake_reshiram)'}, 'Ashkaar Envoy: Then we meet on the Glass Dunes.'],
+                         [{'script': 'pf_choose(:war_legend, :calm_kyogre)'}, 'Isenmar Envoy: Then Isenmar\'s horns will greet you on the Dry Tide.'],
                          [{'script': 'pf_choose(:war_legend, :neither)'}, 'Both envoys fall silent. Celestine smiles faintly from the chapel arch.'],
                      ]},
                     {'script': '$game_variables[139] = 5 if $game_variables[139] < 5'},

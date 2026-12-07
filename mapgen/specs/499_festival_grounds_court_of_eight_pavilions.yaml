@@ -788,14 +788,14 @@ events:
     - 'Envoy Delphine Okoro: Foreign delegations are watching Velmora''s Festival
       closely. Tell me honestly — is the Accord united or fracturing?'
     - choices:
-      - Share the full truth so foreign eyes watch Voss.
-      - Keep Velmora's fractures private until the Final ends.
+      - Show Envoy Okoro the proof so foreign eyes watch Voss.
+      - Make a personal plea to watch the Finals closely.
       cancel: 1
       branches:
-      - - script: pf_choose(:ch20_envoy, :truth)
+      - - script: pf_choose(:ch20_envoy, :proof)
         - 'Envoy Okoro: Then my dispatches go out tonight. Voss won''t act in the
           dark.'
-      - - script: pf_choose(:ch20_envoy, :private)
+      - - script: pf_choose(:ch20_envoy, :plea)
         - 'Envoy Okoro: Diplomatic — I''ll watch the Finals closely myself.'
     - script: $game_variables[141] = 5 if $game_variables[141] < 5
   type: event

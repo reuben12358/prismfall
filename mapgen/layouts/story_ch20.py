@@ -119,12 +119,12 @@ def apply():
                 'move': 'fixed',
                 'commands': [
                     'Festival Steward: Every contender flies a kingdom\'s colors on Opening Day. Which banner will you walk under?',
-                    {'choices': ['Ferrow\'s Landing (Unaligned / Blue-Gold)', 'Elowen (Silver & Dusk)', 'Zenith (Cobalt & Gold)', 'All Seven Kingdoms (Prism Ribbon)'], 'cancel': 4,
+                    {'choices': ['Unsworn (Ferrow\'s Landing Blue-Gold)', 'Elowen (Silver & Dusk)', 'Zenith (Cobalt & Gold)', 'Nadir (Lantern-Amber)'], 'cancel': 1,
                      'branches': [
-                         [{'script': 'pf_choose(:ch20_colors, :ferrow)'}],
+                         [{'script': 'pf_choose(:ch20_colors, :unsworn)'}],
                          [{'script': 'pf_choose(:ch20_colors, :elowen)'}],
                          [{'script': 'pf_choose(:ch20_colors, :zenith)'}],
-                         [{'script': 'pf_choose(:ch20_colors, :prism)'}],
+                         [{'script': 'pf_choose(:ch20_colors, :nadir)'}],
                      ]},
                     {'script': '$game_variables[141] = 1 if $game_variables[141] < 1'},
                     'Festival Steward: Your colors are logged! Report to the Festival Grounds tomorrow for Day 1\'s Opening Ceremony.',
@@ -204,10 +204,10 @@ def apply():
                 'commands': [
                     '\\pf[CORVIN,sad,,Corvin Mott]Corvin: I left the chair beside me empty, with Wenlow\'s tin on the sill. He\'d have loved the pavilions.',
                     'Envoy Delphine Okoro: Foreign delegations are watching Velmora\'s Festival closely. Tell me honestly — is the Accord united or fracturing?',
-                    {'choices': ['Share the full truth so foreign eyes watch Voss.', 'Keep Velmora\'s fractures private until the Final ends.'], 'cancel': 1,
+                    {'choices': ['Show Envoy Okoro the proof so foreign eyes watch Voss.', 'Make a personal plea to watch the Finals closely.'], 'cancel': 1,
                      'branches': [
-                         [{'script': 'pf_choose(:ch20_envoy, :truth)'}, 'Envoy Okoro: Then my dispatches go out tonight. Voss won\'t act in the dark.'],
-                         [{'script': 'pf_choose(:ch20_envoy, :private)'}, 'Envoy Okoro: Diplomatic — I\'ll watch the Finals closely myself.'],
+                         [{'script': 'pf_choose(:ch20_envoy, :proof)'}, 'Envoy Okoro: Then my dispatches go out tonight. Voss won\'t act in the dark.'],
+                         [{'script': 'pf_choose(:ch20_envoy, :plea)'}, 'Envoy Okoro: Diplomatic — I\'ll watch the Finals closely myself.'],
                      ]},
                     {'script': '$game_variables[141] = 5 if $game_variables[141] < 5'},
                 ],
@@ -271,10 +271,14 @@ def apply():
                 'commands': [
                     {'script': 'pf_story_cg(:CH20_VALEN) if defined?(Prismfall::StoryCG)'},
                     '\\pf[VALEN,neutral,,Sovereign Valen]Valen: Tomorrow you fight me at full strength — Level 100, no holding back. Before dawn, tell me: if I hand you the Crown tonight without a battle, would you take it?',
-                    {'choices': ['Refuse — earn it on the Ring tomorrow at dawn.', 'Take the Crown tonight.'], 'cancel': 1,
+                    {'choices': ['Earn it tomorrow — and return the Crown to Velmora.', 'Earn it tomorrow — and keep the Crown steady.', 'Refuse the Crown altogether.', 'Take the Crown tonight without a fight.'], 'cancel': 1,
                      'branches': [
-                         [{'script': 'pf_choose(:ch20_audience, :earn)'},
+                         [{'script': 'pf_choose(:ch20_audience, :return)'},
                           '\\pf[VALEN,happy,,Sovereign Valen]Valen: Good. Velmora doesn\'t need another handed-down throne.'],
+                         [{'script': 'pf_choose(:ch20_audience, :keep)'},
+                          '\\pf[VALEN,neutral,,Sovereign Valen]Valen: Then prove at dawn you can carry its weight.'],
+                         [{'script': 'pf_choose(:ch20_audience, :refuse)'},
+                          '\\pf[VALEN,sad,,Sovereign Valen]Valen: A hard answer. Meet me on the Ring anyway.'],
                          [{'script': 'Prismfall.game_over(:GO_EARLY_CROWN)'}],
                      ]},
                     {'script': '$game_switches[158] = true; $game_variables[141] = 10 if $game_variables[141] < 10'},
@@ -289,10 +293,10 @@ def apply():
                 'move': 'fixed',
                 'commands': [
                     '\\pf[ILSA,sad,,Ilsa Corrigan]Ilsa: He still calls me Little Owl when he thinks nobody is listening. Promise me you\'ll save him if the Ring cracks.',
-                    {'choices': ['Promise Ilsa you will fight to free both Arceus and Valen.', 'Tell her honestly you cannot guarantee what the Plates will do.'], 'cancel': 1,
+                    {'choices': ['Promise Ilsa you will fight to free both Arceus and Valen.', 'Refuse — you cannot promise what the Plates will do.'], 'cancel': 1,
                      'branches': [
-                         [{'script': 'pf_choose(:sq_little_owl, :promise)'}, '\\pf[ILSA,happy,,Ilsa Corrigan]Ilsa: Thank you. I\'ll hold my Mind Plate steady for you tomorrow.'],
-                         [{'script': 'pf_choose(:sq_little_owl, :honest)'}, '\\pf[ILSA,neutral,,Ilsa Corrigan]Ilsa: Honest to the last. That\'s why my father trusts you.'],
+                         [{'script': 'pf_choose(:sq_little_owl, :reconciled)'}, '\\pf[ILSA,happy,,Ilsa Corrigan]Ilsa: Thank you. I\'ll hold my Mind Plate steady for you tomorrow.'],
+                         [{'script': 'pf_choose(:sq_little_owl, :refused)'}, '\\pf[ILSA,neutral,,Ilsa Corrigan]Ilsa: Honest to the last. That\'s why my father trusts you.'],
                      ]},
                     {'script': '$game_variables[141] = 12 if $game_variables[141] < 12'},
                 ],

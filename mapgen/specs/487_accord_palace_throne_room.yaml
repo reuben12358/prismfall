@@ -266,13 +266,21 @@ events:
       — Level 100, no holding back. Before dawn, tell me: if I hand you the Crown
       tonight without a battle, would you take it?'
     - choices:
-      - Refuse — earn it on the Ring tomorrow at dawn.
-      - Take the Crown tonight.
+      - Earn it tomorrow — and return the Crown to Velmora.
+      - Earn it tomorrow — and keep the Crown steady.
+      - Refuse the Crown altogether.
+      - Take the Crown tonight without a fight.
       cancel: 1
       branches:
-      - - script: pf_choose(:ch20_audience, :earn)
+      - - script: pf_choose(:ch20_audience, :return)
         - '\pf[VALEN,happy,,Sovereign Valen]Valen: Good. Velmora doesn''t need another
           handed-down throne.'
+      - - script: pf_choose(:ch20_audience, :keep)
+        - '\pf[VALEN,neutral,,Sovereign Valen]Valen: Then prove at dawn you can carry
+          its weight.'
+      - - script: pf_choose(:ch20_audience, :refuse)
+        - '\pf[VALEN,sad,,Sovereign Valen]Valen: A hard answer. Meet me on the Ring
+          anyway.'
       - - script: Prismfall.game_over(:GO_EARLY_CROWN)
     - script: $game_switches[158] = true; $game_variables[141] = 10 if $game_variables[141]
         < 10
@@ -292,13 +300,13 @@ events:
       nobody is listening. Promise me you''ll save him if the Ring cracks.'
     - choices:
       - Promise Ilsa you will fight to free both Arceus and Valen.
-      - Tell her honestly you cannot guarantee what the Plates will do.
+      - Refuse — you cannot promise what the Plates will do.
       cancel: 1
       branches:
-      - - script: pf_choose(:sq_little_owl, :promise)
+      - - script: pf_choose(:sq_little_owl, :reconciled)
         - '\pf[ILSA,happy,,Ilsa Corrigan]Ilsa: Thank you. I''ll hold my Mind Plate
           steady for you tomorrow.'
-      - - script: pf_choose(:sq_little_owl, :honest)
+      - - script: pf_choose(:sq_little_owl, :refused)
         - '\pf[ILSA,neutral,,Ilsa Corrigan]Ilsa: Honest to the last. That''s why my
           father trusts you.'
     - script: $game_variables[141] = 12 if $game_variables[141] < 12
