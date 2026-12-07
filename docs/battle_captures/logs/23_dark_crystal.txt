@@ -85,11 +85,11 @@ Dark Crystal Cavern [DARK_CRYSTAL] - Hollow Keeper Teo vs challenger (Lv.21)
   Mareep used Charge Beam!
     HP Arrokuda (foe): 50 -> 0 / 50
   It's super effective!
+  A faint glow stirs within the crystals... (1 more)
   The opposing Arrokuda fainted!
     xx fainted: Arrokuda (foe)
     (anim: StatUp)
   Mareep's Special Attack rose!
-  A faint glow stirs within the crystals... (1 more)
   Mareep is at the level cap (Lv. 21) and can't gain Exp. Points.
   (end of round)
   Hollow Keeper Teo is about to send out Snapper. Will you switch your Pokémon?  [auto: No]
@@ -104,13 +104,13 @@ Dark Crystal Cavern [DARK_CRYSTAL] - Hollow Keeper Teo vs challenger (Lv.21)
   Mareep used Charge Beam!
     HP Snapper (foe): 55 -> 0 / 55
   It's super effective!
+## FIELD CHANGE: DARK_CRYSTAL -> CRYSTAL_CAVERN
+  Light flooded the crystals! The cavern glitters once more!
+  The crystals glow a vivid green.
   The opposing Snapper fainted!
     xx fainted: Snapper (foe)
     (anim: StatUp)
   Mareep's Special Attack rose!
-## FIELD CHANGE: DARK_CRYSTAL -> CRYSTAL_CAVERN
-  Light flooded the crystals! The cavern glitters once more!
-  The crystals glow amethyst.
   You defeated Hollow Keeper Teo!
   Tell my sister— no. Don't tell her anything.
   You got $1,680 for winning!

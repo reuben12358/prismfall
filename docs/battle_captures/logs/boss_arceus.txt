@@ -57,7 +57,7 @@ BOSS Arceus (ARCEUS_FINALE on PRISM_ARENA) vs Lv.100 party
   (end of round)
   Use next Pokémon?  [auto: Yes]
   Go for it, Lucario!
-    >> sent out (player): Lucario Lv.100 [INNERFOCUS]
+    >> sent out (player): Lucario Lv.100 [STEADFAST]
 
 --- Turn 5 ---
   [Lucario 281/281 | Arceus 204/382]
@@ -108,7 +108,7 @@ BOSS Arceus (ARCEUS_FINALE on PRISM_ARENA) vs Lv.100 party
   (end of round)
   Use next Pokémon?  [auto: Yes]
   Just a little more! Hang in there, Starmie!
-    >> sent out (player): Starmie Lv.100 [NATURALCURE]
+    >> sent out (player): Starmie Lv.100 [ILLUMINATE]
 
 --- Turn 8 ---
   [Starmie 261/261 | Arceus 130/382]
@@ -123,7 +123,7 @@ BOSS Arceus (ARCEUS_FINALE on PRISM_ARENA) vs Lv.100 party
   The Meadow Plate begins to glow... After the next turn, the arena becomes the Flower Garden!
   Use next Pokémon?  [auto: Yes]
   Just a little more! Hang in there, Togekiss!
-    >> sent out (player): Togekiss Lv.100 [SERENEGRACE]
+    >> sent out (player): Togekiss Lv.100 [HUSTLE]
 
 --- Turn 9 ---
   [Togekiss 311/311 | Arceus 130/382]

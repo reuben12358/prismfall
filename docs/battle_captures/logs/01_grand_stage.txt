@@ -1,0 +1,166 @@
+LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 battle code + Prismfall plugins).
+Not a game screenshot: no EBDX visuals were rendered.
+
+Grand Stage [GRAND_STAGE] - Gym 1 Warden Dorian vs challenger (Lv.15)
+=====================================================================
+
+--- Battle start ---
+  field: GRAND_STAGE | weather: None | terrain: None
+  You are challenged by Warden Dorian!
+  Warden Dorian sent out Chatot!
+    >> sent out (foe): Chatot Lv.17 @ORANBERRY [BIGPECKS]
+  Go! Growlithe!
+    >> sent out (player): Growlithe Lv.15 @SYNTHETICSEED [FLASHFIRE]
+## FIELD CHANGE: NONE -> GRAND_STAGE
+  The curtain rises! The spotlight blazes over the stage!
+    (anim: UseItem)
+  Growlithe's Synthetic Seed put it in the spotlight! It's here to perform!
+    (anim: StatUp)
+  Growlithe's Speed rose!
+
+--- Turn 1 ---
+  [Growlithe 46/46 | Chatot 55/55]
+  Growlithe used Flame Wheel!
+    HP Chatot (foe): 55 -> 24 / 55
+  A critical hit!
+    (anim: EatBerry)
+    HP Chatot (foe): 24 -> 34 / 55
+  The opposing Chatot restored a little HP using its Oran Berry!
+## FIELD STAGE: GRAND_STAGE is now stage 2
+  What a hit! The audience leaps to its feet!
+  The opposing Chatot used Round!
+  The crowd roared for the opposing Chatot!
+  Round rang through the opera house!
+    HP Growlithe (player): 46 -> 0 / 46
+  Growlithe fainted!
+    xx fainted: Growlithe (player)
+  (end of round)
+  Go for it, Roggenrola!
+    >> sent out (player): Roggenrola Lv.15 [STURDY]
+
+--- Turn 2 ---
+  [Roggenrola 46/46 | Chatot 34/55]
+  The opposing Chatot used Chatter!
+  Chatter rang through the opera house!
+    HP Roggenrola (player): 46 -> 21 / 46
+  It's not very effective...
+## FIELD STAGE: GRAND_STAGE is now stage 3
+  Standing ovation! The whole house is on its feet!
+    (anim: Confusion)
+  Roggenrola became confused!
+    (anim: Confusion)
+  Roggenrola is confused!
+  Roggenrola used Smack Down!
+    HP Chatot (foe): 34 -> 0 / 55
+  It's super effective!
+  The opposing Chatot fainted!
+    xx fainted: Chatot (foe)
+  Roggenrola is at the level cap (Lv. 15) and can't gain Exp. Points.
+  (end of round)
+  Warden Dorian is about to send out Kecleon. Will you switch your Pokémon?  [auto: No]
+  Warden Dorian sent out Kecleon!
+    >> sent out (foe): Kecleon Lv.19 @SITRUSBERRY [COLORCHANGE]
+
+--- Turn 3 ---
+  [Roggenrola 21/46 | Kecleon 55/55]
+  The opposing Kecleon used Thief!
+    HP Roggenrola (player): 21 -> 6 / 46
+  Roggenrola snapped out of its confusion.
+  Roggenrola used Rock Blast!
+    HP Kecleon (foe): 55 -> 48 / 55
+    HP Kecleon (foe): 48 -> 42 / 55
+    HP Kecleon (foe): 42 -> 35 / 55
+    HP Kecleon (foe): 35 -> 28 / 55
+  Hit 4 times!
+    [ability: Kecleon (foe)'s Color Change]
+  The opposing Kecleon's type changed to Rock because of its Color Change!
+  (end of round)
+
+--- Turn 4 ---
+  [Roggenrola 6/46 | Kecleon 28/55]
+  The opposing Kecleon used Shadow Sneak!
+    HP Roggenrola (player): 6 -> 0 / 46
+  A critical hit!
+  Roggenrola fainted!
+    xx fainted: Roggenrola (player)
+  (end of round)
+  Go for it, Machop!
+    >> sent out (player): Machop Lv.15 [NOGUARD]
+
+--- Turn 5 ---
+  [Machop 50/50 | Kecleon 28/55]
+  The opposing Kecleon used Psybeam!
+    HP Machop (player): 50 -> 18 / 50
+  It's super effective!
+    (anim: Confusion)
+  Machop became confused!
+    (anim: Confusion)
+  Machop is confused!
+  Machop used Low Sweep!
+    HP Kecleon (foe): 28 -> 0 / 55
+  It's super effective!
+  The opposing Kecleon fainted!
+    xx fainted: Kecleon (foe)
+  Machop is at the level cap (Lv. 15) and can't gain Exp. Points.
+  (end of round)
+  Warden Dorian is about to send out Loudred. Will you switch your Pokémon?  [auto: No]
+  Warden Dorian sent out Loudred!
+    >> sent out (foe): Loudred Lv.18 @SITRUSBERRY [SCRAPPY]
+
+--- Turn 6 ---
+  [Machop 18/50 | Loudred 61/61]
+  The opposing Loudred used Echoed Voice!
+  The crowd roared for the opposing Loudred!
+  Echoed Voice rang through the opera house!
+    HP Machop (player): 18 -> 0 / 50
+  Machop fainted!
+    xx fainted: Machop (player)
+  (end of round)
+  You're in charge, Mareep!
+    >> sent out (player): Mareep Lv.15 [STATIC]
+
+--- Turn 7 ---
+  [Mareep 46/46 | Loudred 61/61]
+  The opposing Loudred used Echoed Voice!
+  The crowd roared for the opposing Loudred!
+  Echoed Voice rang through the opera house!
+    HP Mareep (player): 46 -> 0 / 46
+  Mareep fainted!
+    xx fainted: Mareep (player)
+  (end of round)
+  You're in charge, Staravia!
+    >> sent out (player): Staravia Lv.15 [INTIMIDATE]
+    [ability: Staravia (player)'s Intimidate]
+    [ability: Loudred (foe)'s Scrappy]
+  The opposing Loudred's Attack cannot be lowered!
+
+--- Turn 8 ---
+  [Staravia 46/46 | Loudred 61/61]
+  Staravia used Wing Attack!
+    HP Loudred (foe): 61 -> 41 / 61
+  The opposing Loudred used Echoed Voice!
+  The crowd roared for the opposing Loudred!
+  Echoed Voice rang through the opera house!
+    HP Staravia (player): 46 -> 0 / 46
+  Staravia fainted!
+    xx fainted: Staravia (player)
+  (end of round)
+  The opposing Loudred basked in the applause.
+    HP Loudred (foe): 41 -> 45 / 61
+  Go for it, Lombre!
+    >> sent out (player): Lombre Lv.15 [SWIFTSWIM]
+
+--- Turn 9 ---
+  [Lombre 47/47 | Loudred 45/61]
+  The opposing Loudred used Echoed Voice!
+  The crowd roared for the opposing Loudred!
+  Echoed Voice rang through the opera house!
+    HP Lombre (player): 47 -> 0 / 47
+  Lombre fainted!
+    xx fainted: Lombre (player)
+  You have no more Pokémon that can fight!
+  You lost against Warden Dorian!
+  You gave $120 to the winner...
+  battle result code: 2
+  
+RESULT: player lost after 8 turn(s)

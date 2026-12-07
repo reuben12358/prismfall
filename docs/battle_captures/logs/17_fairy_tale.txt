@@ -7,10 +7,12 @@ Fairy Tale [FAIRY_TALE] - Gym 17 Warden Celestine vs challenger (Lv.80)
 --- Battle start ---
   field: FAIRY_TALE | weather: None | terrain: None
   You are challenged by Warden Celestine!
-  Warden Celestine sent out Alcremie!
+  Warden Celestine sent out Alcremie and Mimikyu!
     >> sent out (foe): Alcremie Lv.78 @LEFTOVERS [AROMAVEIL]
-  Go! Garchomp!
+    >> sent out (foe): Mimikyu Lv.78 @LIFEORB [DISGUISE]
+  Go! Garchomp and Togekiss!
     >> sent out (player): Garchomp Lv.80 @MAGICALSEED [SANDVEIL]
+    >> sent out (player): Togekiss Lv.80 [SERENEGRACE]
 ## FIELD CHANGE: NONE -> FAIRY_TALE
   Once upon a time, in a castle deep in the forest... the story begins!
     (anim: UseItem)
@@ -20,199 +22,133 @@ Fairy Tale [FAIRY_TALE] - Gym 17 Warden Celestine vs challenger (Lv.80)
   Garchomp's Special Defense rose!
 
 --- Turn 1 ---
-  [Garchomp 287/287 | Alcremie 229/229]
-  Garchomp used Fire Fang!
-  Garchomp breathed searing dragonfire!
-    HP Alcremie (foe): 229 -> 176 / 229
-  The opposing Alcremie used Dazzling Gleam!
-  The storybook's magic sparkled through Dazzling Gleam!
-    HP Garchomp (player): 287 -> 80 / 287
-  It's super effective!
-  (end of round)
-    (anim: UseItem)
-    HP Alcremie (foe): 176 -> 190 / 229
-  The opposing Alcremie restored a little HP using its Leftovers!
-
---- Turn 2 ---
-  [Garchomp 80/287 | Alcremie 190/229]
-  Garchomp used Fire Fang!
-  Garchomp breathed searing dragonfire!
-    HP Alcremie (foe): 190 -> 131 / 229
-  The opposing Alcremie flinched and couldn't move!
-  (end of round)
-    (anim: UseItem)
-    HP Alcremie (foe): 131 -> 145 / 229
-  The opposing Alcremie restored a little HP using its Leftovers!
-
---- Turn 3 ---
-  [Garchomp 80/287 | Alcremie 145/229]
-  Garchomp used Fire Fang!
-  Garchomp breathed searing dragonfire!
-    HP Alcremie (foe): 145 -> 87 / 229
-  The opposing Alcremie used Dazzling Gleam!
-  The storybook's magic sparkled through Dazzling Gleam!
-    HP Garchomp (player): 80 -> 0 / 287
+  [Garchomp 287/287 | Alcremie 229/229 | Togekiss 250/250 | Mimikyu 214/214]
+  The opposing Mimikyu used Play Rough!
+  The storybook's magic sparkled through Play Rough!
+    HP Garchomp (player): 287 -> 0 / 287
+  A critical hit!
   It's super effective!
   Garchomp fainted!
     xx fainted: Garchomp (player)
+    HP Mimikyu (foe): 214 -> 193 / 214
+  The opposing Mimikyu lost some of its HP!
+  Togekiss used Flamethrower!
+    [ability: Mimikyu (foe)'s Disguise]
+  Its disguise served it as a decoy!
+  The opposing Mimikyu's disguise was busted!
+    HP Mimikyu (foe): 193 -> 167 / 214
+  The opposing Alcremie used Dazzling Gleam!
+  The storybook's magic sparkled through Dazzling Gleam!
+    HP Togekiss (player): 250 -> 142 / 250
   (end of round)
-    (anim: UseItem)
-    HP Alcremie (foe): 87 -> 101 / 229
-  The opposing Alcremie restored a little HP using its Leftovers!
-  Just a little more! Hang in there, Magnezone!
+  Go for it, Magnezone!
     >> sent out (player): Magnezone Lv.80 [MAGNETPULL]
 
---- Turn 4 ---
-  [Magnezone 226/226 | Alcremie 101/229]
+--- Turn 2 ---
+  [Magnezone 226/226 | Alcremie 229/229 | Togekiss 142/250 | Mimikyu 167/214]
+  The opposing Mimikyu used Play Rough!
+  The storybook's magic sparkled through Play Rough!
+    HP Togekiss (player): 142 -> 0 / 250
+  Togekiss fainted!
+    xx fainted: Togekiss (player)
+    HP Mimikyu (foe): 167 -> 146 / 214
+  The opposing Mimikyu lost some of its HP!
   The opposing Alcremie used Mystical Fire!
   The opposing Alcremie breathed searing dragonfire!
-    HP Magnezone (player): 226 -> 132 / 226
+    HP Magnezone (player): 226 -> 142 / 226
     (anim: StatDown)
   Magnezone's Special Attack fell!
-  Magnezone used Thunderbolt!
-    HP Alcremie (foe): 101 -> 41 / 229
+  Magnezone used Flash Cannon!
+  Magnezone charged in like a knight in shining armor!
+    HP Mimikyu (foe): 146 -> 0 / 214
+  It's super effective!
+  The opposing Mimikyu fainted!
+    xx fainted: Mimikyu (foe)
+  Magnezone is at the level cap (Lv. 80) and can't gain Exp. Points.
   (end of round)
-    (anim: UseItem)
-    HP Alcremie (foe): 41 -> 55 / 229
-  The opposing Alcremie restored a little HP using its Leftovers!
-
---- Turn 5 ---
-  [Magnezone 132/226 | Alcremie 55/229]
-  Warden Celestine used a Full Restore.
-    HP Alcremie (foe): 55 -> 229 / 229
-  The opposing Alcremie's HP was restored.
-  Magnezone used Thunderbolt!
-    HP Alcremie (foe): 229 -> 167 / 229
-  (end of round)
-    (anim: UseItem)
-    HP Alcremie (foe): 167 -> 181 / 229
-  The opposing Alcremie restored a little HP using its Leftovers!
-
---- Turn 6 ---
-  [Magnezone 132/226 | Alcremie 181/229]
-  The opposing Alcremie used Mystical Fire!
-  The opposing Alcremie breathed searing dragonfire!
-    HP Magnezone (player): 132 -> 46 / 226
-    (anim: StatDown)
-  Magnezone's Special Attack fell!
-  Magnezone used Thunderbolt!
-    HP Alcremie (foe): 181 -> 134 / 229
-  (end of round)
-    (anim: UseItem)
-    HP Alcremie (foe): 134 -> 148 / 229
-  The opposing Alcremie restored a little HP using its Leftovers!
-
---- Turn 7 ---
-  [Magnezone 46/226 | Alcremie 148/229]
-  The opposing Alcremie used Dazzling Gleam!
-  The storybook's magic sparkled through Dazzling Gleam!
-    HP Magnezone (player): 46 -> 0 / 226
-  It's not very effective...
-  Magnezone fainted!
-    xx fainted: Magnezone (player)
-  (end of round)
-    (anim: UseItem)
-    HP Alcremie (foe): 148 -> 162 / 229
-  The opposing Alcremie restored a little HP using its Leftovers!
-  Go for it, Starmie!
-    >> sent out (player): Starmie Lv.80 [ILLUMINATE]
-
---- Turn 8 ---
-  [Starmie 210/210 | Alcremie 162/229]
-  Starmie used Psychic!
-    HP Alcremie (foe): 162 -> 91 / 229
-  The opposing Alcremie used Dazzling Gleam!
-  The storybook's magic sparkled through Dazzling Gleam!
-    HP Starmie (player): 210 -> 53 / 210
-  (end of round)
-    (anim: UseItem)
-    HP Alcremie (foe): 91 -> 105 / 229
-  The opposing Alcremie restored a little HP using its Leftovers!
-
---- Turn 9 ---
-  [Starmie 53/210 | Alcremie 105/229]
-  Starmie used Thunderbolt!
-    HP Alcremie (foe): 105 -> 56 / 229
-  The opposing Alcremie used Dazzling Gleam!
-  The storybook's magic sparkled through Dazzling Gleam!
-    HP Starmie (player): 53 -> 0 / 210
-  Starmie fainted!
-    xx fainted: Starmie (player)
-  (end of round)
-    (anim: UseItem)
-    HP Alcremie (foe): 56 -> 70 / 229
-  The opposing Alcremie restored a little HP using its Leftovers!
-  Just a little more! Hang in there, Charizard!
-    >> sent out (player): Charizard Lv.80 [BLAZE]
-
---- Turn 10 ---
-  [Charizard 239/239 | Alcremie 70/229]
-  Charizard used Air Slash!
-  Charizard wielded Air Slash like a true knight!
-    HP Alcremie (foe): 70 -> 0 / 229
-  The opposing Alcremie fainted!
-    xx fainted: Alcremie (foe)
-  Charizard is at the level cap (Lv. 80) and can't gain Exp. Points.
-  (end of round)
-  Warden Celestine is about to send out Azumarill. Will you switch your Pokémon?  [auto: No]
+  You're in charge, Starmie!
+    >> sent out (player): Starmie Lv.80 [NATURALCURE]
   Warden Celestine sent out Azumarill!
     >> sent out (foe): Azumarill Lv.79 @SITRUSBERRY [HUGEPOWER]
 
---- Turn 11 ---
-  [Charizard 239/239 | Azumarill 288/288]
-  Charizard used Flamethrower!
-  Charizard breathed searing dragonfire!
-    HP Azumarill (foe): 288 -> 236 / 288
-  It's not very effective...
+--- Turn 3 ---
+  [Magnezone 142/226 | Alcremie 229/229 | Starmie 210/210 | Azumarill 288/288]
+  Starmie used Psychic!
+    HP Azumarill (foe): 288 -> 184 / 288
+  The opposing Alcremie used Dazzling Gleam!
+  The storybook's magic sparkled through Dazzling Gleam!
+    HP Magnezone (player): 142 -> 93 / 226
+    HP Starmie (player): 210 -> 100 / 210
+  It's not very effective on Magnezone...
   The opposing Azumarill used Liquidation!
-    HP Charizard (player): 239 -> 0 / 239
-  It's super effective!
-  Charizard fainted!
-    xx fainted: Charizard (player)
+    HP Magnezone (player): 93 -> 0 / 226
+  Magnezone fainted!
+    xx fainted: Magnezone (player)
   (end of round)
   Go for it, Lucario!
-    >> sent out (player): Lucario Lv.80 [INNERFOCUS]
+    >> sent out (player): Lucario Lv.80 [STEADFAST]
 
---- Turn 12 ---
-  [Lucario 226/226 | Azumarill 236/288]
+--- Turn 4 ---
+  [Lucario 226/226 | Alcremie 229/229 | Starmie 100/210 | Azumarill 184/288]
+  Starmie used Psychic!
+    HP Azumarill (foe): 184 -> 90 / 288
+    (anim: EatBerry)
+    HP Azumarill (foe): 90 -> 162 / 288
+  The opposing Azumarill restored its health using its Sitrus Berry!
   Lucario used Flash Cannon!
   Lucario charged in like a knight in shining armor!
-    HP Azumarill (foe): 236 -> 121 / 288
-    (anim: EatBerry)
-    HP Azumarill (foe): 121 -> 193 / 288
-  The opposing Azumarill restored its health using its Sitrus Berry!
+    HP Azumarill (foe): 162 -> 45 / 288
+  The opposing Alcremie used Dazzling Gleam!
+  The storybook's magic sparkled through Dazzling Gleam!
+    HP Lucario (player): 226 -> 108 / 226
+    HP Starmie (player): 100 -> 0 / 210
+  Starmie fainted!
+    xx fainted: Starmie (player)
   The opposing Azumarill used Play Rough!
   The storybook's magic sparkled through Play Rough!
-    HP Lucario (player): 226 -> 0 / 226
+    HP Lucario (player): 108 -> 0 / 226
   Lucario fainted!
     xx fainted: Lucario (player)
   (end of round)
-  Go for it, Togekiss!
-    >> sent out (player): Togekiss Lv.80 [SERENEGRACE]
+  Your opponent's weak! Get 'em, Charizard!
+    >> sent out (player): Charizard Lv.80 [BLAZE]
 
---- Turn 13 ---
-  [Togekiss 250/250 | Azumarill 193/288]
-  Togekiss used Flamethrower!
-  Togekiss breathed searing dragonfire!
-    HP Azumarill (foe): 193 -> 159 / 288
+--- Turn 5 ---
+  [Charizard 239/239 | Alcremie 229/229 | Azumarill 45/288]
+  Warden Celestine used a Full Restore.
+    HP Azumarill (foe): 45 -> 288 / 288
+  The opposing Azumarill's HP was restored.
+  Charizard used Flamethrower!
+  Charizard breathed searing dragonfire!
+    HP Azumarill (foe): 288 -> 240 / 288
   It's not very effective...
-  The opposing Azumarill used Liquidation!
-    HP Togekiss (player): 250 -> 136 / 250
+  The opposing Alcremie used Mystical Fire!
+  The opposing Alcremie breathed searing dragonfire!
+    HP Charizard (player): 239 -> 195 / 239
+  It's not very effective...
+    (anim: StatDown)
+  Charizard's Special Attack fell!
   (end of round)
 
---- Turn 14 ---
-  [Togekiss 136/250 | Azumarill 159/288]
-  Togekiss used Flamethrower!
-  Togekiss breathed searing dragonfire!
-    HP Azumarill (foe): 159 -> 124 / 288
+--- Turn 6 ---
+  [Charizard 195/239 | Alcremie 229/229 | Azumarill 240/288]
+  Charizard used Flamethrower!
+  Charizard breathed searing dragonfire!
+    HP Azumarill (foe): 240 -> 203 / 288
   It's not very effective...
-  The opposing Azumarill used Play Rough!
-  The storybook's magic sparkled through Play Rough!
-    HP Togekiss (player): 136 -> 0 / 250
-  Togekiss fainted!
-    xx fainted: Togekiss (player)
+  The opposing Alcremie used Mystical Fire!
+  The opposing Alcremie breathed searing dragonfire!
+    HP Charizard (player): 195 -> 146 / 239
+  It's not very effective...
+    (anim: StatDown)
+  Charizard's Special Attack fell!
+  The opposing Azumarill used Liquidation!
+    HP Charizard (player): 146 -> 0 / 239
+  It's super effective!
+  Charizard fainted!
+    xx fainted: Charizard (player)
   You have no more Pokémon that can fight!
   You lost against Warden Celestine!
   battle result code: 2
   
-RESULT: player lost after 13 turn(s)
+RESULT: player lost after 5 turn(s)

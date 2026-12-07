@@ -256,7 +256,7 @@ Water Surface [WATER_SURFACE] - Gym 3 Warden Marisol vs challenger (Lv.23)
     xx fainted: Lombre (player)
   (end of round)
   Go for it, Machop!
-    >> sent out (player): Machop Lv.23 [NOGUARD]
+    >> sent out (player): Machop Lv.23 [GUTS]
 
 --- Turn 15 ---
   [Machop 72/72 | Lanturn 75/91]
@@ -265,103 +265,83 @@ Water Surface [WATER_SURFACE] - Gym 3 Warden Marisol vs challenger (Lv.23)
   Machop became confused!
     (anim: Confusion)
   Machop is confused!
-  Machop used Knock Off!
-    HP Lanturn (foe): 75 -> 43 / 91
-    (anim: EatBerry)
-    HP Lanturn (foe): 43 -> 53 / 91
-  The opposing Lanturn restored a little HP using its Oran Berry!
-  (end of round)
-
---- Turn 16 ---
-  [Machop 72/72 | Lanturn 53/91]
-  The opposing Lanturn used Spark!
-  The current raced across the water!
-    HP Machop (player): 72 -> 46 / 72
-    (anim: Confusion)
-  Machop is confused!
-    HP Machop (player): 46 -> 32 / 72
+    HP Machop (player): 72 -> 58 / 72
   It hurt itself in its confusion!
   (end of round)
 
---- Turn 17 ---
-  [Machop 32/72 | Lanturn 53/91]
+--- Turn 16 ---
+  [Machop 58/72 | Lanturn 75/91]
   The opposing Lanturn used Bubble Beam!
   The opposing Lanturn rode the waves into the attack!
-    HP Machop (player): 32 -> 0 / 72
+    HP Machop (player): 58 -> 8 / 72
+    (anim: Confusion)
+  Machop is confused!
+  Machop used Revenge!
+    HP Lanturn (foe): 75 -> 23 / 91
+    (anim: EatBerry)
+    HP Lanturn (foe): 23 -> 33 / 91
+  The opposing Lanturn restored a little HP using its Oran Berry!
+  (end of round)
+
+--- Turn 17 ---
+  [Machop 8/72 | Lanturn 33/91]
+  The opposing Lanturn used Spark!
+  The current raced across the water!
+    HP Machop (player): 8 -> 0 / 72
   Machop fainted!
     xx fainted: Machop (player)
   (end of round)
-  Go for it, Staravia!
+  Just a little more! Hang in there, Roggenrola!
+    >> sent out (player): Roggenrola Lv.23 [WEAKARMOR]
+
+--- Turn 18 ---
+  [Roggenrola 65/65 | Lanturn 33/91]
+  The opposing Lanturn used Confuse Ray!
+    (anim: Confusion)
+  Roggenrola became confused!
+    (anim: Confusion)
+  Roggenrola is confused!
+    HP Roggenrola (player): 65 -> 56 / 65
+  It hurt itself in its confusion!
+  (end of round)
+
+--- Turn 19 ---
+  [Roggenrola 56/65 | Lanturn 33/91]
+  The opposing Lanturn used Bubble Beam!
+  The opposing Lanturn rode the waves into the attack!
+    HP Roggenrola (player): 56 -> 0 / 65
+  It's super effective!
+  Roggenrola fainted!
+    xx fainted: Roggenrola (player)
+  (end of round)
+  Just a little more! Hang in there, Staravia!
     >> sent out (player): Staravia Lv.23 [INTIMIDATE]
     [ability: Staravia (player)'s Intimidate]
     (anim: StatDown)
   The opposing Lanturn's Attack fell!
 
---- Turn 18 ---
-  [Staravia 65/65 | Lanturn 53/91]
-  Staravia used Aerial Ace!
-    HP Lanturn (foe): 53 -> 39 / 91
-  It's not very effective...
-  The opposing Lanturn used Spark!
-    HP Staravia (player): 65 -> 39 / 65
-  It's super effective!
-  (end of round)
-
---- Turn 19 ---
-  [Staravia 39/65 | Lanturn 39/91]
-  Staravia used Aerial Ace!
-    HP Lanturn (foe): 39 -> 25 / 91
-  It's not very effective...
-  The opposing Lanturn used Spark!
-    HP Staravia (player): 39 -> 12 / 65
-  It's super effective!
-  (end of round)
-
 --- Turn 20 ---
-  [Staravia 12/65 | Lanturn 25/91]
-  Staravia used Aerial Ace!
-    HP Lanturn (foe): 25 -> 6 / 91
-  A critical hit!
+  [Staravia 65/65 | Lanturn 33/91]
+  Staravia used Wing Attack!
+    HP Lanturn (foe): 33 -> 20 / 91
   It's not very effective...
   The opposing Lanturn used Spark!
-    HP Staravia (player): 12 -> 0 / 65
+    HP Staravia (player): 65 -> 42 / 65
   It's super effective!
-  Staravia fainted!
-    xx fainted: Staravia (player)
   (end of round)
-  Your opponent's weak! Get 'em, Roggenrola!
-    >> sent out (player): Roggenrola Lv.23 [STURDY]
 
 --- Turn 21 ---
-  [Roggenrola 65/65 | Lanturn 6/91]
+  [Staravia 42/65 | Lanturn 20/91]
+  Staravia used Quick Attack!
+    HP Lanturn (foe): 20 -> 3 / 91
   The opposing Lanturn used Bubble Beam!
   The opposing Lanturn rode the waves into the attack!
-    HP Roggenrola (player): 65 -> 1 / 65
-  It's super effective!
-    [ability: Roggenrola (player)'s Sturdy]
-  Roggenrola endured the hit!
-  Roggenrola used Smack Down!
-    HP Lanturn (foe): 6 -> 0 / 91
-  The opposing Lanturn fainted!
-    xx fainted: Lanturn (foe)
-  Roggenrola is at the level cap (Lv. 23) and can't gain Exp. Points.
-  (end of round)
-  Warden Marisol sent out Lucky!
-    >> sent out (foe): Lucky Lv.23 @SITRUSBERRY [INTIMIDATE]
-    [ability: Lucky (foe)'s Intimidate]
-    (anim: StatDown)
-  Roggenrola's Attack fell!
-
---- Turn 22 ---
-  [Roggenrola 1/65 | Lucky 81/81]
-  The opposing Lucky used Ice Fang!
-    HP Roggenrola (player): 1 -> 0 / 65
-  A critical hit!
-  Roggenrola fainted!
-    xx fainted: Roggenrola (player)
+    HP Staravia (player): 42 -> 0 / 65
+  Staravia fainted!
+    xx fainted: Staravia (player)
   You have no more Pokémon that can fight!
   You lost against Warden Marisol!
   You gave $552 to the winner...
   battle result code: 2
   
-RESULT: player lost after 21 turn(s)
+RESULT: player lost after 20 turn(s)

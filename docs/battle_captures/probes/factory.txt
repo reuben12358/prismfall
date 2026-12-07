@@ -70,10 +70,10 @@ FACTORY probe: transition [stage 1: moves EXPLOSION/SELFDESTRUCT/MISTYEXPLOSION.
     HP Mew (player): 341 -> 0 / 341
   Mew fainted!
     xx fainted: Mew (player)
-  The wild Snorlax fainted!
-    xx fainted: Snorlax (foe)
 ## FIELD CHANGE: FACTORY -> SCRAPYARD
   The blast tore the foundry apart! Only scrap remains.
+  The wild Snorlax fainted!
+    xx fainted: Snorlax (foe)
   You have no more Pokémon that can fight!
   battle result code: 5
   

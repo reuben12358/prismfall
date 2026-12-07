@@ -29,10 +29,10 @@ Flower Garden [FLOWER_GARDEN] - Gym 9 Warden Juno vs challenger (Lv.47)
   Magmar used Lava Plume!
     HP Whimsicott (foe): 127 -> 0 / 127
   It's super effective!
-  The opposing Whimsicott fainted!
-    xx fainted: Whimsicott (foe)
 ## FIELD STAGE: FLOWER_GARDEN is now stage 2
   The flames scorched the garden back!
+  The opposing Whimsicott fainted!
+    xx fainted: Whimsicott (foe)
   Magmar is at the level cap (Lv. 47) and can't gain Exp. Points.
   (end of round)
   Warden Juno is about to send out Venusaur. Will you switch your Pokémon?  [auto: No]
@@ -44,13 +44,13 @@ Flower Garden [FLOWER_GARDEN] - Gym 9 Warden Juno vs challenger (Lv.47)
   Magmar used Lava Plume!
     HP Venusaur (foe): 148 -> 53 / 148
   It's super effective!
+## FIELD STAGE: FLOWER_GARDEN is now stage 1
+  The flames scorched the garden back!
     (anim: EatBerry)
     HP Venusaur (foe): 53 -> 90 / 148
   The opposing Venusaur restored its health using its Sitrus Berry!
     (anim: Burn)
   The opposing Venusaur was burned!
-## FIELD STAGE: FLOWER_GARDEN is now stage 1
-  The flames scorched the garden back!
   The opposing Venusaur used Growth!
     (anim: StatUp)
   The opposing Venusaur's Attack rose!
@@ -73,236 +73,244 @@ Flower Garden [FLOWER_GARDEN] - Gym 9 Warden Juno vs challenger (Lv.47)
   It's super effective!
 ## FIELD STAGE: FLOWER_GARDEN is now stage 1
   The flames scorched the garden back!
-  The opposing Venusaur used Sludge Bomb!
-    HP Magmar (player): 116 -> 53 / 132
-    (anim: Poison)
-  Magmar was poisoned!
+  The opposing Venusaur used Growth!
+    (anim: StatUp)
+  The opposing Venusaur's Attack rose!
+  The opposing Venusaur's Special Attack rose!
+## FIELD STAGE: FLOWER_GARDEN is now stage 2
+  Sprouts pushed up through the soil!
   (end of round)
-    HP Magmar (player): 53 -> 61 / 132
+    HP Magmar (player): 116 -> 124 / 132
   Magmar absorbed nutrients with its roots!
     (anim: LeechSeed)
-    HP Magmar (player): 61 -> 45 / 132
+    HP Magmar (player): 124 -> 108 / 132
   Magmar's health is sapped by Leech Seed!
     HP Venusaur (foe): 1 -> 17 / 148
-    (anim: Poison)
-    HP Magmar (player): 45 -> 29 / 132
-  Magmar was hurt by poison!
     (anim: Burn)
     HP Venusaur (foe): 17 -> 8 / 148
   The opposing Venusaur was hurt by its burn!
 
 --- Turn 4 ---
-  [Magmar 29/132 POISON | Venusaur 8/148 BURN]
+  [Magmar 108/132 | Venusaur 8/148 BURN]
   Warden Juno used a Hyper Potion.
     HP Venusaur (foe): 8 -> 128 / 148
   The opposing Venusaur's HP was restored.
-  Magmar used Fire Punch!
-    HP Venusaur (foe): 128 -> 35 / 148
+  Magmar used Lava Plume!
+    HP Venusaur (foe): 128 -> 33 / 148
   It's super effective!
+## FIELD STAGE: FLOWER_GARDEN is now stage 1
+  The flames scorched the garden back!
   (end of round)
-    HP Magmar (player): 29 -> 37 / 132
+    HP Magmar (player): 108 -> 116 / 132
   Magmar absorbed nutrients with its roots!
     (anim: LeechSeed)
-    HP Magmar (player): 37 -> 21 / 132
+    HP Magmar (player): 116 -> 100 / 132
   Magmar's health is sapped by Leech Seed!
-    HP Venusaur (foe): 35 -> 51 / 148
-    (anim: Poison)
-    HP Magmar (player): 21 -> 5 / 132
-  Magmar was hurt by poison!
+    HP Venusaur (foe): 33 -> 49 / 148
     (anim: Burn)
-    HP Venusaur (foe): 51 -> 42 / 148
+    HP Venusaur (foe): 49 -> 40 / 148
   The opposing Venusaur was hurt by its burn!
 
 --- Turn 5 ---
-  [Magmar 5/132 POISON | Venusaur 42/148 BURN]
+  [Magmar 100/132 | Venusaur 40/148 BURN]
+  Warden Juno used a Hyper Potion.
+    HP Venusaur (foe): 40 -> 148 / 148
+  The opposing Venusaur's HP was restored.
   Magmar used Fire Punch!
-    HP Venusaur (foe): 42 -> 0 / 148
+    HP Venusaur (foe): 148 -> 58 / 148
+  It's super effective!
+  (end of round)
+    HP Magmar (player): 100 -> 108 / 132
+  Magmar absorbed nutrients with its roots!
+    (anim: LeechSeed)
+    HP Magmar (player): 108 -> 92 / 132
+  Magmar's health is sapped by Leech Seed!
+    HP Venusaur (foe): 58 -> 74 / 148
+    (anim: Burn)
+    HP Venusaur (foe): 74 -> 65 / 148
+  The opposing Venusaur was hurt by its burn!
+
+--- Turn 6 ---
+  [Magmar 92/132 | Venusaur 65/148 BURN]
+  Magmar used Fire Punch!
+    HP Venusaur (foe): 65 -> 0 / 148
   It's super effective!
   The opposing Venusaur fainted!
     xx fainted: Venusaur (foe)
   (end of round)
-    HP Magmar (player): 5 -> 13 / 132
+    HP Magmar (player): 92 -> 100 / 132
   Magmar absorbed nutrients with its roots!
-    (anim: Poison)
-    HP Magmar (player): 13 -> 0 / 132
-  Magmar was hurt by poison!
-  Magmar fainted!
-    xx fainted: Magmar (player)
-  You're in charge, Pidgeot!
-    >> sent out (player): Pidgeot Lv.47 [TANGLEDFEET]
-  Warden Juno sent out Shiinotic!
-    >> sent out (foe): Shiinotic Lv.45 @SITRUSBERRY [EFFECTSPORE]
-
---- Turn 6 ---
-  [Pidgeot 149/149 | Shiinotic 127/127]
-  Pidgeot used Air Slash!
-    HP Shiinotic (foe): 127 -> 61 / 127
-  It's super effective!
-    (anim: EatBerry)
-    HP Shiinotic (foe): 61 -> 92 / 127
-  The opposing Shiinotic restored its health using its Sitrus Berry!
-  The opposing Shiinotic used Moonblast!
-    HP Pidgeot (player): 149 -> 84 / 149
-  (end of round)
-
---- Turn 7 ---
-  [Pidgeot 84/149 | Shiinotic 92/127]
-  Pidgeot used Aerial Ace!
-    HP Shiinotic (foe): 92 -> 21 / 127
-  It's super effective!
-    [ability: Shiinotic (foe)'s Effect Spore]
-    (anim: Poison)
-  Pidgeot was poisoned!
-  The opposing Shiinotic used Moonblast!
-    HP Pidgeot (player): 84 -> 22 / 149
-  (end of round)
-    (anim: Poison)
-    HP Pidgeot (player): 22 -> 4 / 149
-  Pidgeot was hurt by poison!
-
---- Turn 8 ---
-  [Pidgeot 4/149 POISON | Shiinotic 21/127]
-  Good job, Pidgeot! Come back!
-    << recalled: Pidgeot (player)
-  Your opponent's weak! Get 'em, Vaporeon!
-    >> sent out (player): Vaporeon Lv.47 [WATERABSORB]
-  Warden Juno used a Hyper Potion.
-    HP Shiinotic (foe): 21 -> 127 / 127
-  The opposing Shiinotic's HP was restored.
-  (end of round)
-
---- Turn 9 ---
-  [Vaporeon 193/193 | Shiinotic 127/127]
-  Vaporeon used Water Pulse!
-    HP Shiinotic (foe): 127 -> 109 / 127
-  It's not very effective...
-  The opposing Shiinotic used Moonblast!
-    HP Vaporeon (player): 193 -> 143 / 193
-  (end of round)
-
---- Turn 10 ---
-  [Vaporeon 143/193 | Shiinotic 109/127]
-  Vaporeon used Scald!
-    HP Shiinotic (foe): 109 -> 87 / 127
-  It's not very effective...
-  The opposing Shiinotic used Moonblast!
-    HP Vaporeon (player): 143 -> 89 / 193
-  (end of round)
-
---- Turn 11 ---
-  [Vaporeon 89/193 | Shiinotic 87/127]
-  Vaporeon used Water Pulse!
-    HP Shiinotic (foe): 87 -> 69 / 127
-  It's not very effective...
-  The opposing Shiinotic used Giga Drain!
-    HP Vaporeon (player): 89 -> 0 / 193
-  It's super effective!
-  Vaporeon fainted!
-    xx fainted: Vaporeon (player)
-  Vaporeon had its energy drained!
-    HP Shiinotic (foe): 69 -> 114 / 127
-  (end of round)
-  Go for it, Pidgeot!
-    >> sent out (player): Pidgeot Lv.47 [TANGLEDFEET]
-
---- Turn 12 ---
-  [Pidgeot 4/149 POISON | Shiinotic 114/127]
-  Good job, Pidgeot! Come back!
-    << recalled: Pidgeot (player)
-  Go for it, Ampharos!
-    >> sent out (player): Ampharos Lv.47 [STATIC]
-  The opposing Shiinotic used Moonblast!
-    HP Ampharos (player): 156 -> 105 / 156
-  (end of round)
-
---- Turn 13 ---
-  [Ampharos 105/156 | Shiinotic 114/127]
-  Ampharos used Signal Beam!
-    HP Shiinotic (foe): 114 -> 85 / 127
-  The opposing Shiinotic used Moonblast!
-    HP Ampharos (player): 105 -> 47 / 156
-  (end of round)
-
---- Turn 14 ---
-  [Ampharos 47/156 | Shiinotic 85/127]
-  Ampharos used Signal Beam!
-    HP Shiinotic (foe): 85 -> 56 / 127
-  The opposing Shiinotic used Moonblast!
-    HP Ampharos (player): 47 -> 0 / 156
-  Ampharos fainted!
-    xx fainted: Ampharos (player)
-  (end of round)
-  Just a little more! Hang in there, Pidgeot!
-    >> sent out (player): Pidgeot Lv.47 [TANGLEDFEET]
-
---- Turn 15 ---
-  [Pidgeot 4/149 POISON | Shiinotic 56/127]
-  Good job, Pidgeot! Come back!
-    << recalled: Pidgeot (player)
-  Just a little more! Hang in there, Graveler!
-    >> sent out (player): Graveler Lv.47 [ROCKHEAD]
-  The opposing Shiinotic used Giga Drain!
-    HP Graveler (player): 123 -> 0 / 123
-  It's super effective!
-  Graveler fainted!
-    xx fainted: Graveler (player)
-  Graveler had its energy drained!
-    HP Shiinotic (foe): 56 -> 118 / 127
-## FIELD STAGE: FLOWER_GARDEN is now stage 2
-  Sprouts pushed up through the soil!
-  (end of round)
-  Go for it, Pidgeot!
-    >> sent out (player): Pidgeot Lv.47 [TANGLEDFEET]
-
---- Turn 16 ---
-  [Pidgeot 4/149 POISON | Shiinotic 118/127]
-  Pidgeot used Air Slash!
-    HP Shiinotic (foe): 118 -> 57 / 127
-  It's super effective!
-## FIELD STAGE: FLOWER_GARDEN is now stage 1
-  The garden was cut back!
-  The opposing Shiinotic flinched and couldn't move!
-  (end of round)
-    (anim: Poison)
-    HP Pidgeot (player): 4 -> 0 / 149
-  Pidgeot was hurt by poison!
-  Pidgeot fainted!
-    xx fainted: Pidgeot (player)
-  Just a little more! Hang in there, Hariyama!
-    >> sent out (player): Hariyama Lv.47 [GUTS]
-
---- Turn 17 ---
-  [Hariyama 206/206 | Shiinotic 57/127]
-  Hariyama used Bullet Punch!
-    HP Shiinotic (foe): 57 -> 15 / 127
-  It's super effective!
-  The opposing Shiinotic used Moonblast!
-    HP Hariyama (player): 206 -> 47 / 206
-  It's super effective!
-  (end of round)
-
---- Turn 18 ---
-  [Hariyama 47/206 | Shiinotic 15/127]
-  Hariyama used Force Palm!
-    HP Shiinotic (foe): 15 -> 0 / 127
-  It's not very effective...
-  The opposing Shiinotic fainted!
-    xx fainted: Shiinotic (foe)
-  Hariyama is at the level cap (Lv. 47) and can't gain Exp. Points.
-  (end of round)
+  Warden Juno is about to send out Lilligant. Will you switch your Pokémon?  [auto: No]
   Warden Juno sent out Lilligant!
     >> sent out (foe): Lilligant Lv.46 @MIRACLESEED [OWNTEMPO]
 
---- Turn 19 ---
-  [Hariyama 47/206 | Lilligant 139/139]
-  The opposing Lilligant used Giga Drain!
-    HP Hariyama (player): 47 -> 0 / 206
-  Hariyama fainted!
-    xx fainted: Hariyama (player)
-  Hariyama had its energy drained!
-  You have no more Pokémon that can fight!
-  You lost against Warden Juno!
-  You gave $5,640 to the winner...
-  battle result code: 2
+--- Turn 7 ---
+  [Magmar 100/132 | Lilligant 139/139]
+  Magmar used Fire Punch!
+    HP Lilligant (foe): 139 -> 28 / 139
+  It's super effective!
+  The opposing Lilligant used Quiver Dance!
+    (anim: StatUp)
+  The opposing Lilligant's Special Attack rose!
+  The opposing Lilligant's Special Defense rose!
+  The opposing Lilligant's Speed rose!
+  (end of round)
+    HP Magmar (player): 100 -> 108 / 132
+  Magmar absorbed nutrients with its roots!
+    (anim: LeechSeed)
+    HP Magmar (player): 108 -> 92 / 132
+  Magmar's health is sapped by Leech Seed!
+    HP Lilligant (foe): 28 -> 44 / 139
+
+--- Turn 8 ---
+  [Magmar 92/132 | Lilligant 44/139]
+  The opposing Lilligant used Petal Dance!
+    HP Magmar (player): 92 -> 35 / 132
+  It's not very effective...
+    [ability: Magmar (player)'s Flame Body]
+    (anim: Burn)
+  The opposing Lilligant was burned!
+  Magmar used Fire Punch!
+    HP Lilligant (foe): 44 -> 0 / 139
+  It's super effective!
+  The opposing Lilligant fainted!
+    xx fainted: Lilligant (foe)
+  (end of round)
+    HP Magmar (player): 35 -> 43 / 132
+  Magmar absorbed nutrients with its roots!
+  Warden Juno is about to send out Shiinotic. Will you switch your Pokémon?  [auto: No]
+  Warden Juno sent out Shiinotic!
+    >> sent out (foe): Shiinotic Lv.45 @SITRUSBERRY [EFFECTSPORE]
+
+--- Turn 9 ---
+  [Magmar 43/132 | Shiinotic 127/127]
+  Magmar used Lava Plume!
+    HP Shiinotic (foe): 127 -> 41 / 127
+  It's super effective!
+    (anim: EatBerry)
+    HP Shiinotic (foe): 41 -> 72 / 127
+  The opposing Shiinotic restored its health using its Sitrus Berry!
+  The opposing Shiinotic used Giga Drain!
+    HP Magmar (player): 43 -> 24 / 132
+  It's not very effective...
+## FIELD STAGE: FLOWER_GARDEN is now stage 2
+  Sprouts pushed up through the soil!
+  Magmar had its energy drained!
+    HP Shiinotic (foe): 72 -> 82 / 127
+  (end of round)
+    HP Magmar (player): 24 -> 32 / 132
+  Magmar absorbed nutrients with its roots!
+    (anim: LeechSeed)
+    HP Magmar (player): 32 -> 16 / 132
+  Magmar's health is sapped by Leech Seed!
+    HP Shiinotic (foe): 82 -> 98 / 127
+
+--- Turn 10 ---
+  [Magmar 16/132 | Shiinotic 98/127]
+  Magmar used Fire Punch!
+    HP Shiinotic (foe): 98 -> 2 / 127
+  It's super effective!
+## FIELD STAGE: FLOWER_GARDEN is now stage 1
+  The flames scorched the garden back!
+  The opposing Shiinotic used Giga Drain!
+    HP Magmar (player): 16 -> 0 / 132
+  It's not very effective...
+  Magmar fainted!
+    xx fainted: Magmar (player)
+  Magmar had its energy drained!
+    HP Shiinotic (foe): 2 -> 10 / 127
+  (end of round)
+  Your opponent's weak! Get 'em, Pidgeot!
+    >> sent out (player): Pidgeot Lv.47 [TANGLEDFEET]
+
+--- Turn 11 ---
+  [Pidgeot 149/149 | Shiinotic 10/127]
+  Pidgeot used U-turn!
+    HP Shiinotic (foe): 10 -> 0 / 127
+  The opposing Shiinotic fainted!
+    xx fainted: Shiinotic (foe)
+  Pidgeot went back to Tester!
+    << recalled: Pidgeot (player)
+  You're in charge, Graveler!
+    >> sent out (player): Graveler Lv.47 [ROCKHEAD]
+  Pidgeot is at the level cap (Lv. 47) and can't gain Exp. Points.
+  (end of round)
+  Warden Juno is about to send out Sweetpea. Will you switch your Pokémon?  [auto: No]
+  Warden Juno sent out Sweetpea!
+    >> sent out (foe): Sweetpea Lv.47 @SITRUSBERRY [QUEENLYMAJESTY]
+
+--- Turn 12 ---
+  [Graveler 123/123 | Sweetpea 143/143]
+  The opposing Sweetpea used Trop Kick!
+    HP Graveler (player): 123 -> 0 / 123
+  It's super effective!
+## FIELD STAGE: FLOWER_GARDEN is now stage 2
+  Sprouts pushed up through the soil!
+  Graveler fainted!
+    xx fainted: Graveler (player)
+  (end of round)
+  You're in charge, Pidgeot!
+    >> sent out (player): Pidgeot Lv.47 [TANGLEDFEET]
+
+--- Turn 13 ---
+  [Pidgeot 149/149 | Sweetpea 143/143]
+  Pidgeot used Air Slash!
+    HP Sweetpea (foe): 143 -> 75 / 143
+  It's super effective!
+## FIELD STAGE: FLOWER_GARDEN is now stage 1
+  The garden was cut back!
+  The opposing Sweetpea used Trop Kick!
+    HP Pidgeot (player): 149 -> 113 / 149
+  It's not very effective...
+    (anim: StatDown)
+  Pidgeot's Attack fell!
+  (end of round)
+
+--- Turn 14 ---
+  [Pidgeot 113/149 | Sweetpea 75/143]
+  Pidgeot used U-turn!
+    HP Sweetpea (foe): 75 -> 43 / 143
+  It's super effective!
+    (anim: EatBerry)
+    HP Sweetpea (foe): 43 -> 78 / 143
+  The opposing Sweetpea restored its health using its Sitrus Berry!
+  Pidgeot went back to Tester!
+    << recalled: Pidgeot (player)
+  Go for it, Ampharos!
+    >> sent out (player): Ampharos Lv.47 [STATIC]
+  The opposing Sweetpea used Trop Kick!
+    HP Ampharos (player): 156 -> 92 / 156
+## FIELD STAGE: FLOWER_GARDEN is now stage 2
+  Sprouts pushed up through the soil!
+    [ability: Ampharos (player)'s Static]
+    (anim: Paralysis)
+  The opposing Sweetpea is paralyzed! It may be unable to move!
+    (anim: StatDown)
+  Ampharos's Attack fell!
+  (end of round)
+
+--- Turn 15 ---
+  [Ampharos 92/156 | Sweetpea 78/143 PARALYSIS]
+  Ampharos used Signal Beam!
+    HP Sweetpea (foe): 78 -> 12 / 143
+  It's super effective!
+  The opposing Sweetpea used Trop Kick!
+    HP Ampharos (player): 92 -> 20 / 156
+    (anim: StatDown)
+  Ampharos's Attack fell!
+  (end of round)
+
+--- Turn 16 ---
+  [Ampharos 20/156 | Sweetpea 12/143 PARALYSIS]
+  Ampharos used Signal Beam!
+    HP Sweetpea (foe): 12 -> 0 / 143
+  It's super effective!
+  The opposing Sweetpea fainted!
+    xx fainted: Sweetpea (foe)
+  Ampharos is at the level cap (Lv. 47) and can't gain Exp. Points.
+  You defeated Warden Juno!
+  I'm crying. I said I would. ...Take it. The Meadow badge is yours.
+  You got $4,700 for winning!
+  battle result code: 1
   
-RESULT: player lost after 18 turn(s)
+RESULT: player won after 15 turn(s)

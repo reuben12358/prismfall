@@ -1,0 +1,83 @@
+LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 battle code + Prismfall plugins).
+Not a game screenshot: no EBDX visuals were rendered.
+
+Silkwood [SILKWOOD] - Gym 2 Warden Tamsin vs challenger (Lv.19)
+===============================================================
+
+--- Battle start ---
+  field: SILKWOOD | weather: None | terrain: None
+  You are challenged by Warden Tamsin!
+  Warden Tamsin sent out Joltik and Surskit!
+    >> sent out (foe): Joltik Lv.13 @ORANBERRY [COMPOUNDEYES]
+    >> sent out (foe): Surskit Lv.13 @ORANBERRY [SWIFTSWIM]
+  Go! Growlithe and Staravia!
+    >> sent out (player): Growlithe Lv.19 @TELLURICSEED [FLASHFIRE]
+    >> sent out (player): Staravia Lv.19 [INTIMIDATE]
+## FIELD CHANGE: NONE -> SILKWOOD
+  Giant webs glisten between the ancient trees...
+    [ability: Staravia (player)'s Intimidate]
+    (anim: StatDown)
+  The opposing Joltik's Attack fell!
+    (anim: StatDown)
+  The opposing Surskit's Attack fell!
+  Growlithe stepped into a curtain of sticky silk!
+    (anim: StatDown)
+  Growlithe's Speed fell!
+    (anim: UseItem)
+  Growlithe's Telluric Seed spun a silk cocoon around it!
+    (anim: StatUp)
+  Growlithe's Defense rose!
+  Growlithe's Special Defense rose!
+  Growlithe's Speed fell!
+
+--- Turn 1 ---
+  [Growlithe 55/55 | Joltik 38/38 | Staravia 55/55 | Surskit 35/35]
+  Staravia used Aerial Ace!
+  Staravia had to weave between the strands...
+    HP Surskit (foe): 35 -> 0 / 35
+  It's super effective!
+  The opposing Surskit fainted!
+    xx fainted: Surskit (foe)
+  Growlithe is at the level cap (Lv. 19) and can't gain Exp. Points.
+  Staravia is at the level cap (Lv. 19) and can't gain Exp. Points.
+  The opposing Joltik used Electroweb!
+  The current raced along the silk threads!
+    HP Growlithe (player): 55 -> 47 / 55
+    HP Staravia (player): 55 -> 31 / 55
+  It's super effective on Staravia!
+    (anim: Paralysis)
+  The charged threads locked Staravia in place!
+    (anim: StatDown)
+  Growlithe's Speed fell!
+    (anim: StatDown)
+  Staravia's Speed fell!
+  Growlithe used Flame Wheel!
+  The flames raced along the silk!
+    HP Joltik (foe): 38 -> 0 / 38
+  A critical hit!
+  It's super effective!
+  Embers are catching in the silk... (2 more)
+  The opposing Joltik fainted!
+    xx fainted: Joltik (foe)
+  (end of round)
+  Warden Tamsin sent out Bobbin!
+    >> sent out (foe): Bobbin Lv.15 @EVIOLITE [OVERCOAT]
+
+--- Turn 2 ---
+  [Growlithe 47/55 | Bobbin 44/44 | Staravia 31/55 PARALYSIS]
+  The opposing Bobbin used Bug Bite!
+  The whole canopy thrummed with the opposing Bobbin's swarm!
+    HP Growlithe (player): 47 -> 39 / 55
+  It's not very effective...
+  Staravia used Aerial Ace!
+  Staravia had to weave between the strands...
+    HP Bobbin (foe): 44 -> 0 / 44
+  It's super effective!
+  The opposing Bobbin fainted!
+    xx fainted: Bobbin (foe)
+  You defeated Warden Tamsin!
+  Oh! You've unpicked every stitch. Well sewn, challenger.
+  You got $1,500 for winning!
+  battle result code: 1
+  
+RESULT: player won after 1 turn(s)

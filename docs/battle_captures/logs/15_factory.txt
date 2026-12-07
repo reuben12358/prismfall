@@ -68,9 +68,9 @@ Factory [FACTORY] - Gym 15 Warden Magnus vs challenger (Lv.71)
   Garchomp used Earthquake!
     HP Kingambit (foe): 109 -> 0 / 254
   It's super effective!
+  The gantries groan and buckle... (2 more)
   The opposing Kingambit fainted!
     xx fainted: Kingambit (foe)
-  The gantries groan and buckle... (2 more)
   (end of round)
   Warden Magnus is about to send out Scizor. Will you switch your Pokémon?  [auto: No]
   Warden Magnus sent out Scizor!
@@ -235,14 +235,43 @@ Factory [FACTORY] - Gym 15 Warden Magnus vs challenger (Lv.71)
 
 --- Turn 16 ---
   [Magnezone 104/202 | Engine 229/229]
-  The opposing Engine used Earthquake!
-    HP Magnezone (player): 104 -> 0 / 202
-  It's super effective!
+  The opposing Engine used Zen Headbutt!
+    HP Magnezone (player): 104 -> 62 / 202
+  It's not very effective...
+  Magnezone used Tri Attack!
+    HP Engine (foe): 229 -> 210 / 229
+  It's not very effective...
+  (end of round)
+
+--- Turn 17 ---
+  [Magnezone 62/202 | Engine 210/229]
+  The opposing Engine used Zen Headbutt!
+    HP Magnezone (player): 62 -> 18 / 202
+  It's not very effective...
+  Magnezone used Thunderbolt!
+    HP Engine (foe): 210 -> 126 / 229
+  (end of round)
+
+--- Turn 18 ---
+  [Magnezone 18/202 | Engine 126/229]
+  The opposing Engine used Zen Headbutt!
+  The opposing Engine's attack missed!
+  Magnezone used Thunderbolt!
+    HP Engine (foe): 126 -> 53 / 229
+    (anim: Paralysis)
+  The opposing Engine is paralyzed! It may be unable to move!
+  (end of round)
+
+--- Turn 19 ---
+  [Magnezone 18/202 | Engine 53/229 PARALYSIS]
+  The opposing Engine used Bullet Punch!
+  The opposing Engine meshed with the foundry's machinery!
+    HP Magnezone (player): 18 -> 0 / 202
+  It's not very effective...
   Magnezone fainted!
     xx fainted: Magnezone (player)
-  The gantries groan and buckle... (1 more)
   You have no more Pokémon that can fight!
   You lost against Warden Magnus!
   battle result code: 2
   
-RESULT: player lost after 15 turn(s)
+RESULT: player lost after 18 turn(s)

@@ -1,0 +1,88 @@
+LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 battle code + Prismfall plugins).
+Not a game screenshot: no EBDX visuals were rendered.
+
+CHECK Glass Dunes: in the rain the broken glass falls into the flood
+====================================================================
+
+--- Battle start ---
+  field: GLASS_DUNES | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLASS_DUNES
+  The dunes have fused into glass! Steam rises from every hollow!
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Rain Dance!
+  It started to rain!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: Rain)
+  Rain continues to fall.
+  The steam is thinning... the glass is starting to cool.
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Bulldoze!
+    HP Snorlax (foe): 461 -> 393 / 461
+  The glass cracked! (2 more and it breaks apart)
+    (anim: StatDown)
+  The wild Snorlax's Speed fell!
+  Shards flew up around Mew's foes!
+    HP Snorlax (foe): 393 -> 364 / 461
+  Flying glass caught the wild Snorlax!
+  Broken glass lies scattered on the ground around the opposing team!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: Rain)
+  Rain continues to fall.
+## FIELD STAGE: GLASS_DUNES is now stage 2
+  The glass dunes have cooled! The steam has cleared, and the whole sky shines in the glass!
+
+--- Turn 3 ---
+  [Mew 341/341 | Snorlax 364/461]
+  Mew used Bulldoze!
+    HP Snorlax (foe): 364 -> 296 / 461
+  The glass cracked! (1 more and it breaks apart)
+    (anim: StatDown)
+  The wild Snorlax's Speed fell!
+  Shards flew up around Mew's foes!
+    HP Snorlax (foe): 296 -> 267 / 461
+  Flying glass caught the wild Snorlax!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: Rain)
+  Rain continues to fall.
+
+--- Turn 4 ---
+  [Mew 341/341 | Snorlax 267/461]
+  Mew used Bulldoze!
+    HP Snorlax (foe): 267 -> 179 / 461
+## FIELD CHANGE: GLASS_DUNES -> FLOODED_DUNES
+  The glass dunes shattered into a thousand pieces and sank back into the dunes!
+    (anim: StatDown)
+  The wild Snorlax's Speed fell!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: Rain)
+  Rain continues to fall.
+
+--- Turn 5 ---
+  [Mew 341/341 | Snorlax 179/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The rain stopped.
+
+--- Turn 6 ---
+  [Mew 341/341 | Snorlax 179/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 5 turn(s)

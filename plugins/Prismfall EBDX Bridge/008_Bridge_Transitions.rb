@@ -8,36 +8,42 @@
 # A staged transition plays the change inside the room instead, as room layers
 # (so EBDX's camera moves it with the room and the battlers stay on top):
 #
-#   0.00 s  impact      white-hot glow and a perspective heat ring at the base
-#                       opposite the last move's user (the foe's base if no move)
+#   0.00 s  impact      a glow and a perspective ring at the base opposite the
+#                       last move's user (the foe's base if no move), and the
+#                       motif's burst (spray, flames, steam)
 #   0.2 s   front       the new room is revealed band by band (STAGED_ART bands,
-#                       cut from an arrival-time map: fastest along water, then
-#                       sand, rock; the sky last, as rising haze). Each band:
-#                       a shimmer just ahead (preheat), then the glass under a
-#                       white-hot leading edge and an amber body (ground only:
-#                       the sky just turns), cooling through orange; steam puffs
-#                       rise where the front crosses water. The old room's own
-#                       animated layers and particles fade out as it is covered.
-#   1.5 s   swap        the room is rebuilt under the finished reveal (identical
+#                       cut from an arrival-time map per motif). Each band: the
+#                       ground just ahead reacts (preheat: heat shimmer, or a
+#                       shade: wet sand, scorched grass), then the band appears
+#                       under its front (hkNN: white-hot glass edge, foam crest,
+#                       flame line...) which cools or fades; particles spawn
+#                       where the front passes (steam, spray, flames, smoke).
+#                       "Hold" fronts (ash quench) are the OLD room's own lava,
+#                       kept over the reveal until their band, then cooled dark.
+#                       The old room's own animated layers and particles fade
+#                       out as it is covered.
+#   ~1.5 s  swap        the room is rebuilt under the finished reveal (identical
 #                       pixels, so nothing pops); the new room's layers and
 #                       particles fade in while the reveal layer fades away
-#   0.5-1.8 s crackle   light runs out through the new glass, band by band
+#   after   detail      ltNN flashes through each band after its front (glass
+#                       crackle, glints on the water, embers, flaring seams)
 #   ~2.2 s  done        (the field's own message follows, as before)
 #
 # Times are at 60 fps and scale with Graphics.frame_rate. Any error falls back to
 # an instant rebuild (logged), so a bad asset can never stall a battle.
 #===============================================================================
 module PrismfallEBDX
+  # Default timing (frames at 60 fps); a STAGED_TRANSITIONS entry may override any key with :timing.
   STAGED_TIMING = {
     :band0      => 12,    # first band starts revealing (after the impact reads)
     :step       => 5.0,   # frames between bands
     :band_in    => 6,     # a band's fade-in
-    :preheat    => 9,     # shimmer ahead of the band
-    :cool       => 20,    # white-hot -> orange -> gone
-    :crack_lag  => 16,    # crackle after the band
+    :preheat    => 9,     # the ground ahead of the band reacts
+    :cool       => 20,    # the front's colour cools / fades
+    :crack_lag  => 16,    # detail layer after the band
     :crack_life => 20,
     :glow       => 34,    # impact glow life
-    :ring       => 30,    # heat ring life
+    :ring       => 30,    # impact ring life
     :old_out    => [10, 80],
     :swap_after => 7,     # frames after the last band starts
     :new_in     => [6, 40],   # after the swap
@@ -81,8 +87,9 @@ if defined?(BattleSceneRoom) && defined?(EliteBattle)
       imp = set[:impacts][impact] || set[:impacts][:foe]
       impact = set[:impacts][impact] ? impact : :foe
       dir = set[:dir] + impact.to_s + "/"
-      return false if !imp || !pbResolveBitmap(dir + "rv00") || !pbResolveBitmap(set[:dir] + "puff")
-      @pftr = { :tr => tr, :set => set, :imp => imp, :dir => dir, :data => data, :swapped => false }
+      return false if !imp || !pbResolveBitmap(dir + "rv00") || !pbResolveBitmap(set[:dir] + "glow")
+      return false if (set[:sheets] || {}).any? { |_k, (f, _n)| !pbResolveBitmap(set[:dir] + f) }
+      @pftr = { :tr => tr, :set => set, :imp => imp, :dir => dir, :data => data, :swapped => false, :sheets => {} }
       begin
         prismfall_staged_run
       rescue StandardError => e
@@ -96,7 +103,8 @@ if defined?(BattleSceneRoom) && defined?(EliteBattle)
 
     #---------------------------------------------------------------------------
     def prismfall_staged_run
-      t_ = PrismfallEBDX::STAGED_TIMING
+      tr = @pftr[:tr]
+      t_ = PrismfallEBDX::STAGED_TIMING.merge(tr[:timing] || {})
       k = Graphics.frame_rate / 60.0
       f = ->(v) { (v * k).round }
       n = @pftr[:set][:bands]
@@ -105,17 +113,34 @@ if defined?(BattleSceneRoom) && defined?(EliteBattle)
       inv = 1.0 / PrismfallEBDX.room_scale
       @pftr_zoff = (@sprites["bg"] && @sprites["bg"].z < 0) ? -100 : 0
       @pftr_keys = []
+      @pftr_n = 0
       # the reveal layer: finished bands are blitted into one HD-canvas bitmap
       acc = prismfall_tr_canvas("pfimg_trA", Bitmap.new(864, 693), 5, inv)
       bands = Array.new(n)          # { :bmp, :rv, :glow, :lt, :done... }
-      puffs = []
-      tr = @pftr[:tr]
+      parts = []
       imp = @pftr[:imp]
-      steam = (tr[:steam] || 0).to_f
-      # impact glow and heat ring (room-space, uniform zoom)
-      glow = prismfall_tr_sprite("pftr_glow", @pftr[:set][:dir] + "glow", 6, imp[:point], 1)
-      ring = prismfall_tr_sprite("pftr_ring", @pftr[:set][:dir] + "ring", 6, imp[:point], 1)
-      puffbmp = pbBitmap(@pftr[:set][:dir] + "puff")
+      set_dir = @pftr[:set][:dir]
+      (@pftr[:set][:sheets] || {}).each do |kind, (file, cells)|
+        @pftr[:sheets][kind] = [Bitmap.new(pbResolveBitmap(set_dir + file)), cells]   # own copies, freed at cleanup
+      end
+      points = imp[:points] || {}
+      rates = tr[:particles] || {}
+      front_blend = (tr[:front] == :normal) ? 0 : 1
+      pre_mode = tr[:preheat_mode] || :shimmer
+      hold = (pre_mode == :hold)
+      cool = tr[:cool] || [PrismfallEBDX::COOL_MID, PrismfallEBDX::COOL_END]
+      pre = f.call(t_[:preheat])
+      bin = f.call(t_[:band_in])
+      coolf = f.call(t_[:cool])
+      # impact glow and ring (room-space, uniform zoom), and the motif's burst
+      glow = prismfall_tr_sprite("pftr_glow", set_dir + "glow", 6, imp[:point], tr[:glow_blend] || 1)
+      ring = prismfall_tr_sprite("pftr_ring", set_dir + "ring", 6, imp[:point], tr[:ring_blend] || 1)
+      glow_peak = tr[:glow_peak] || 255
+      if tr[:burst]
+        kind, count = tr[:burst]
+        count.times { |j| parts.push(prismfall_tr_particle(kind, imp[:point], inv, rand(3) + j / 4, true)) }
+      end
+      flakes = []
       old_fx = prismfall_tr_fx_keys
       old_imgs = prismfall_tr_img_levels
       new_fx = nil
@@ -127,7 +152,7 @@ if defined?(BattleSceneRoom) && defined?(EliteBattle)
         g = frame / f.call(t_[:glow]).to_f
         if g <= 1
           glow.param = inv * (0.3 + 1.2 * Math.sqrt(g))
-          glow.opacity = g < 0.25 ? 255 : 255 * (1 - (g - 0.25) / 0.75)
+          glow.opacity = g < 0.25 ? glow_peak : glow_peak * (1 - (g - 0.25) / 0.75)
         else
           glow.visible = false
         end
@@ -142,72 +167,102 @@ if defined?(BattleSceneRoom) && defined?(EliteBattle)
         n.times do |i|
           s = frame - starts[i]
           b = bands[i]
-          if !b && s >= -f.call(t_[:preheat]) - 2
-            bmp = Bitmap.new(pbResolveBitmap(@pftr[:dir] + format("rv%02d", i)))
-            b = bands[i] = { :bmp => bmp, :done => false }
-            b[:rv] = prismfall_tr_canvas(format("pfimg_trR%02d", i), bmp, 5, inv)
-            b[:rv].opacity = 0
+          if !b && (hold || s >= -pre - 2)         # held fronts (the old lava) are up from the start
+            b = bands[i] = { :done => false }
             hk = Bitmap.new(pbResolveBitmap(@pftr[:dir] + format("hk%02d", i)))
             b[:glow] = prismfall_tr_canvas(format("pfimg_trG%02d", i), hk, 6, inv)
-            b[:glow].blend_type = 1
-            b[:glow].opacity = 0
+            b[:glow].blend_type = hold ? 0 : front_blend
+            b[:glow].opacity = hold ? 255 : 0
           end
           next if !b
-          pre = f.call(t_[:preheat])
-          bin = f.call(t_[:band_in])
-          cool = f.call(t_[:cool])
-          if s < 0                                   # preheat: the ground just ahead of the front shimmers
+          if !b[:rv] && s >= -pre - 2
+            b[:bmp] = Bitmap.new(pbResolveBitmap(@pftr[:dir] + format("rv%02d", i)))
+            b[:rv] = prismfall_tr_canvas(format("pfimg_trR%02d", i), b[:bmp], 5, inv)
+            b[:rv].opacity = 0
+          end
+          next if !b[:rv]
+          if s < 0                                   # preheat: the ground just ahead of the front reacts
             p = (s + pre) / pre.to_f
-            if p > 0
+            if pre_mode == :shimmer && p > 0           # heat shimmer
               b[:glow].color = PrismfallEBDX.to_color(tr[:preheat] || PrismfallEBDX::WHITE_HOT, 255)
               b[:glow].opacity = 70 * p
-              b[:glow].ex = (rand(3) - 1) * 0.45       # heat shimmer
+              b[:glow].ex = (rand(3) - 1) * 0.45
+            elsif pre_mode == :shade && p > 0          # a shade runs ahead (wet sand, scorched grass)
+              b[:glow].color = PrismfallEBDX.to_color(tr[:preheat] || [0, 0, 0], 255)
+              b[:glow].opacity = (tr[:preheat_peak] || 110) * p
             end
-          elsif s < bin                              # the band turns to glass under its white-hot leading edge
+          elsif s < bin                              # the band appears under its front
             b[:glow].ex = 0
             b[:rv].opacity = 255 * (s + 1) / bin.to_f
-            b[:glow].color = Color.new(0, 0, 0, 0)    # the heat image's own colours: white rim, amber body
-            b[:glow].opacity = 255 * (s + 1) / bin.to_f
-            if s == 0 && steam > 0
-              (imp[:steam][i] || []).each do |pt|
-                c = (steam * (1 + rand(2))).round
-                c = 1 if c == 0 && rand < steam
-                c.times { puffs.push(prismfall_tr_puff(puffbmp, pt, inv, frame + rand(4), puffs.length)) }
+            if hold                                    # the held lava flashes as the quench hits it
+              b[:glow].color = PrismfallEBDX.to_color(tr[:flash] || [255, 250, 236], (170 * (1 - s / bin.to_f)).to_i)
+            else
+              b[:glow].color = Color.new(0, 0, 0, 0)    # the front image's own colours
+              b[:glow].opacity = 255 * (s + 1) / bin.to_f
+            end
+            if s == 0
+              rates.each do |kind, rate|
+                ((points[kind] || [])[i] || []).each do |pt|
+                  c = (rate * (1 + rand(2))).round
+                  c = 1 if c == 0 && rand < rate
+                  c.times { parts.push(prismfall_tr_particle(kind, pt, inv, frame + rand(4) + (kind == :smoke ? 8 + rand(10) : 0))) }
+                end
               end
             end
-          elsif s < bin + cool                       # cooling: white -> orange -> dark glass
+          elsif s < bin + coolf                      # cooling / fading
             if !b[:done]
               acc.bitmap.blt(0, 0, b[:bmp], b[:bmp].rect)
-              b[:rv].visible = false
+              prismfall_tr_drop(format("pfimg_trR%02d", i))
+              b[:bmp] = nil
               b[:done] = true
             end
-            c = (s - bin) / cool.to_f                # cooling: white-hot -> orange -> dull red -> gone
-            col = c < 0.45 ? PrismfallEBDX::COOL_MID
-                           : prismfall_tr_mix(PrismfallEBDX::COOL_MID, PrismfallEBDX::COOL_END, (c - 0.45) / 0.55)
-            b[:glow].color = PrismfallEBDX.to_color(col, (255 * [c / 0.45, 1].min).to_i)
-            b[:glow].opacity = 255 * (1 - c)**1.4
-          elsif b[:glow].visible
-            b[:glow].visible = false
+            c = (s - bin) / coolf.to_f
+            if hold                                    # held lava: red-hot -> dull red -> dark, then gone
+              col = prismfall_tr_mix(cool[0], cool[1], c / 0.7)
+              b[:glow].color = PrismfallEBDX.to_color(col, (255 * [c / 0.3, 1].min).to_i)
+              b[:glow].opacity = c < 0.6 ? 255 : 255 * (1 - c) / 0.4
+            elsif cool == :fade
+              b[:glow].color = Color.new(0, 0, 0, 0)
+              b[:glow].opacity = 255 * (1 - c)**1.4
+            else                                       # white-hot -> orange -> dull red -> gone
+              col = c < 0.45 ? cool[0] : prismfall_tr_mix(cool[0], cool[1], (c - 0.45) / 0.55)
+              b[:glow].color = PrismfallEBDX.to_color(col, (255 * [c / 0.45, 1].min).to_i)
+              b[:glow].opacity = 255 * (1 - c)**1.4
+            end
+          elsif !b[:gone]
+            prismfall_tr_drop(format("pfimg_trG%02d", i))
+            b[:gone] = true
           end
-          # crackle of light through the new glass
+          # detail through the new room, after the front
           cs = s - f.call(t_[:crack_lag])
           if cs >= 0 && !b[:lt]
             lbmp = Bitmap.new(pbResolveBitmap(@pftr[:dir] + format("lt%02d", i)))
             b[:lt] = prismfall_tr_canvas(format("pfimg_trL%02d", i), lbmp, 7, inv)
             b[:lt].blend_type = 1
           end
-          if b[:lt] && b[:lt].visible
+          if b[:lt] && !b[:lt_gone]
             life = f.call(t_[:crack_life])
             if cs >= life
-              b[:lt].visible = false
+              prismfall_tr_drop(format("pfimg_trL%02d", i))
+              b[:lt_gone] = true
             else
               q = cs / life.to_f
-              b[:lt].opacity = (q < 0.15 ? 255 : 255 * (1 - q)**1.3) * (0.75 + rand * 0.25)
+              b[:lt].opacity = case tr[:detail]
+                               when :glint  then (rand < 0.35 ? 255 : 60) * [(1 - q) / 0.5, 1].min
+                               when :embers then 255 * (1 - q)**0.8 * (0.55 + rand * 0.45)
+                               when :flare  then q < 0.2 ? 255 : 255 * ((1 - q) / 0.8)**1.5
+                               else (q < 0.15 ? 255 : 255 * (1 - q)**1.3) * (0.75 + rand * 0.25)
+                               end
             end
           end
         end
-        # ---- steam puffs
-        puffs.each { |p| prismfall_tr_update_puff(p, frame, inv, f.call(t_[:puff_life])) }
+        # ---- particles
+        parts.each { |p| prismfall_tr_update_particle(p, frame, inv, t_) }
+        if tr[:ash_fall]                             # ash keeps falling until the swap, then thins out
+          want = (tr[:ash_fall] * [frame / f.call(30).to_f, 1].min).to_i
+          flakes.push(prismfall_tr_flake(frame)) while frame < swap_at && flakes.length < want
+          flakes.each { |p| prismfall_tr_update_flake(p, frame, inv) }
+        end
         # ---- the old room's own animated layers and particles fade as it is covered
         o0, o1 = t_[:old_out].map { |v| f.call(v) }
         if !@pftr[:swapped] && frame >= o0
@@ -216,7 +271,13 @@ if defined?(BattleSceneRoom) && defined?(EliteBattle)
         end
         # ---- swap under the finished reveal
         if frame == swap_at && !@pftr[:swapped]
-          bands.each { |b| next if !b || b[:done]; acc.bitmap.blt(0, 0, b[:bmp], b[:bmp].rect); b[:rv].visible = false; b[:done] = true }
+          bands.each_with_index do |b, i|
+            next if !b || b[:done] || !b[:bmp]
+            acc.bitmap.blt(0, 0, b[:bmp], b[:bmp].rect)
+            prismfall_tr_drop(format("pfimg_trR%02d", i))
+            b[:bmp] = nil
+            b[:done] = true
+          end
           prismfall_staged_swap
           new_fx = prismfall_tr_fx_keys
           new_imgs = prismfall_tr_img_levels
@@ -230,8 +291,9 @@ if defined?(BattleSceneRoom) && defined?(EliteBattle)
           acc.opacity = 255 * (1 - [[(a - a0) / (a1 - a0).to_f, 0].max, 1].min)
         end
         frame += 1
-        busy = !@pftr[:swapped] || acc.opacity > 0 || puffs.any? { |p| p[:spr].visible } ||
-               bands.any? { |b| b && ((b[:glow] && b[:glow].visible) || !b[:lt] || b[:lt].visible) }
+        busy = !@pftr[:swapped] || acc.opacity > 0 || parts.any? { |p| p[:spr].visible } ||
+               flakes.any? { |p| p[:spr].visible } ||
+               bands.any? { |b| b && (!b[:gone] || !b[:lt] || !b[:lt_gone]) }
         break if !busy || frame > last
         @scene.wait
       end
@@ -257,9 +319,10 @@ if defined?(BattleSceneRoom) && defined?(EliteBattle)
         s = @sprites.delete(k)
         @data.delete(k) if @data
         next if !s || s.disposed?
-        s.bitmap.dispose if s.bitmap && !s.bitmap.disposed? && !k.start_with?("pftr_p")   # puffs share one bitmap
+        s.bitmap.dispose if s.bitmap && !s.bitmap.disposed? && !k.start_with?("pftr_p")   # particles share sheets
         s.dispose
       end
+      (@pftr && @pftr[:sheets] || {}).each_value { |bmp, _c| bmp.dispose if bmp && !bmp.disposed? }
       @pf_fade = nil
       @pftr = nil
     end
@@ -280,6 +343,15 @@ if defined?(BattleSceneRoom) && defined?(EliteBattle)
       return spr
     end
 
+    # A finished transition layer leaves the room (and frees its bitmap) at once.
+    def prismfall_tr_drop(key)
+      s = @sprites.delete(key)
+      @data.delete(key) if @data
+      return if !s || s.disposed?
+      s.bitmap.dispose if s.bitmap && !s.bitmap.disposed?
+      s.dispose
+    end
+
     def prismfall_tr_sprite(key, path, z, pt, blend)
       spr = Sprite.new(@viewport)
       spr.default!
@@ -294,38 +366,108 @@ if defined?(BattleSceneRoom) && defined?(EliteBattle)
       return spr
     end
 
-    def prismfall_tr_puff(bmp, pt, inv, born, i)
+    # Particle behaviours (room units per frame): :steam (rises and swells), :smoke (darker, slower, bigger),
+    # :spray (thrown up, falls back), :flame (licks up in place, animated, dies down).
+    PFTR_PARTICLES = {
+      :steam => { :life => 56, :vy => [0.22, 0.25], :s0 => [1.0, 0.6], :grow => 1.3, :peak => [150, 95] },
+      :smoke => { :life => 74, :vy => [0.28, 0.3], :s0 => [1.0, 0.7], :grow => 1.9, :peak => [150, 100] },
+      :spray => { :life => 26, :vy => [-2.4, -1.4], :s0 => [0.8, 0.5], :grow => 0.2, :peak => [230, 170] },
+      :flame => { :life => 34, :vy => [0.1, 0.08], :s0 => [0.85, 0.45], :grow => 0, :peak => [255, 235] }
+    }
+
+    def prismfall_tr_particle(kind, pt, inv, born, burst = false)
+      spec = PFTR_PARTICLES[kind] || PFTR_PARTICLES[:steam]
+      bmp, cells = @pftr[:sheets][kind] || @pftr[:sheets][:steam] || @pftr[:sheets].values.first
       spr = Sprite.new(@viewport)
       spr.default!
       spr.bitmap = bmp
-      cw = bmp.width / 3
-      spr.src_rect.set(cw * rand(3), 0, cw, bmp.height)
+      cw = bmp.width / cells
+      spr.src_rect.set(kind == :flame ? 0 : cw * rand(cells), 0, cw, bmp.height)
       spr.ox = cw / 2
-      spr.oy = bmp.height - 4
-      spr.ex = pt[0] + rand(15) - 7
-      spr.ey = pt[1] + rand(5) - 2
+      spr.oy = (kind == :spray) ? bmp.height / 2 : bmp.height - 4
+      jitter = burst ? 26 : 15
+      spr.ex = pt[0] + rand(jitter) - jitter / 2
+      spr.ey = pt[1] + rand(burst ? 9 : 5) - (burst ? 4 : 2)
       front = spr.ey > 250                       # nearer than the player's base: in front of the player, fainter
       spr.z = (front ? 24 : 8) + @pftr_zoff
       spr.opacity = 0
       spr.mirror = rand(2) == 0
-      @sprites["pftr_p#{i}"] = spr
-      return { :spr => spr, :born => born, :y0 => spr.ey, :vy => 0.22 + rand * 0.25,
-               :peak => front ? 95 : 150, :s0 => 1.0 + rand * 0.6 }
+      @sprites["pftr_p#{@pftr_n}"] = spr
+      @pftr_n += 1
+      vy = spec[:vy][0] + rand * spec[:vy][1]
+      vy *= 1.25 if burst && kind == :spray
+      return { :spr => spr, :kind => kind, :born => born, :x0 => spr.ex, :y0 => spr.ey, :vy => vy,
+               :vx => (kind == :spray) ? (rand - 0.5) * (burst ? 2.4 : 1.4) : 0,
+               :life => (spec[:life] * (0.85 + rand * 0.3)).round, :peak => spec[:peak][front ? 1 : 0],
+               :s0 => spec[:s0][0] + rand * spec[:s0][1], :grow => spec[:grow], :cw => cw, :cells => cells,
+               :phase => rand(cells) }
     end
 
-    def prismfall_tr_update_puff(p, frame, inv, life)
+    def prismfall_tr_update_particle(p, frame, inv, t_)
       spr = p[:spr]
       return if !spr.visible
       a = frame - p[:born]
       return if a < 0
+      life = (p[:kind] == :steam) ? t_[:puff_life] : p[:life]
       if a >= life
         spr.visible = false
         return
       end
       q = a / life.to_f
-      spr.ey = p[:y0] - p[:vy] * a
-      spr.param = inv * p[:s0] * (1 + 1.3 * q)
-      spr.opacity = q < 0.15 ? p[:peak] * q / 0.15 : p[:peak] * [(1 - q) / 0.6, 1].min
+      case p[:kind]
+      when :spray
+        spr.ex = p[:x0] + p[:vx] * a
+        spr.ey = p[:y0] + p[:vy] * a + 0.09 * a * a
+        spr.param = inv * p[:s0]
+        spr.opacity = a < 3 ? p[:peak] * (a + 1) / 4.0 : p[:peak] * [(1 - q) / 0.5, 1].min
+      when :flame
+        spr.ey = p[:y0] - p[:vy] * a
+        spr.src_rect.x = ((a / 3 + p[:phase]) % p[:cells]) * p[:cw]
+        sc = q < 0.2 ? 0.45 + 2.75 * q : 1.0 - 0.85 * ((q - 0.2) / 0.8)**1.5
+        spr.param = inv * p[:s0] * sc
+        spr.opacity = p[:peak] * (q < 0.08 ? q / 0.08 : 1) * (q > 0.75 ? (1 - q) / 0.25 : 1)
+      else                                       # steam, smoke
+        spr.ey = p[:y0] - p[:vy] * a
+        spr.param = inv * p[:s0] * (1 + p[:grow] * q)
+        spr.opacity = q < 0.15 ? p[:peak] * q / 0.15 : p[:peak] * [(1 - q) / 0.6, 1].min
+      end
+    end
+
+    # Ash flakes drifting down over the whole view (STAGED_TRANSITIONS :ash_fall).
+    def prismfall_tr_flake(frame)
+      bmp, cells = @pftr[:sheets][:ash]
+      spr = Sprite.new(@viewport)
+      spr.default!
+      spr.bitmap = bmp
+      cw = bmp.width / cells
+      spr.src_rect.set(cw * rand(cells), 0, cw, bmp.height)
+      spr.ox = cw / 2
+      spr.oy = bmp.height / 2
+      spr.ex = 60 + rand(270)
+      spr.ey = 40 + rand(120)
+      front = rand < 0.35
+      spr.z = (front ? 24 : 8) + @pftr_zoff
+      spr.opacity = 0
+      @sprites["pftr_p#{@pftr_n}"] = spr
+      @pftr_n += 1
+      return { :spr => spr, :born => frame, :x0 => spr.ex, :y0 => spr.ey, :vy => 0.3 + rand * 0.45,
+               :w => 0.04 + rand * 0.05, :ph => rand * 6.3, :life => 80 + rand(60), :peak => front ? 200 : 235,
+               :s => front ? 1.6 : 1.0 }
+    end
+
+    def prismfall_tr_update_flake(p, frame, inv)
+      spr = p[:spr]
+      return if !spr.visible
+      a = frame - p[:born]
+      if a >= p[:life]
+        spr.visible = false
+        return
+      end
+      q = a / p[:life].to_f
+      spr.ey = p[:y0] + p[:vy] * a
+      spr.ex = p[:x0] + 3.0 * Math.sin(p[:ph] + a * p[:w])
+      spr.param = inv * p[:s]
+      spr.opacity = q < 0.12 ? p[:peak] * q / 0.12 : p[:peak] * [(1 - q) / 0.35, 1].min
     end
 
     def prismfall_tr_mix(a, b, t)

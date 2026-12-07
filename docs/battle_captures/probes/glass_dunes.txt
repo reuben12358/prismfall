@@ -1,0 +1,572 @@
+LOGIC-TEST OUTPUT (headless harness). Scripted probes for GLASS_DUNES: the player's moves are scripted,
+the foe only uses Splash. Not a game screenshot.
+
+GLASS_DUNES probe: boosted move FLAMETHROWER (on field)
+=======================================================
+
+--- Battle start ---
+  field: GLASS_DUNES | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLASS_DUNES
+  The dunes have fused into glass! Steam rises from every hollow!
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Flamethrower!
+  The heat locked in the glass flared up with Flamethrower!
+    HP Snorlax (foe): 461 -> 382 / 461
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 382/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+GLASS_DUNES probe: boosted move FLAMETHROWER (baseline, no field)
+=================================================================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Flamethrower!
+    HP Snorlax (foe): 461 -> 395 / 461
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 395/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+GLASS_DUNES probe: transition [stage 1: weather HeavyRain -> FLOODED_DUNES] using SPLASH
+========================================================================================
+
+--- Battle start ---
+  field: GLASS_DUNES | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [PRIMORDIALSEA]
+## FIELD CHANGE: NONE -> GLASS_DUNES
+  The dunes have fused into glass! Steam rises from every hollow!
+    [ability: Mew (player)'s Primordial Sea]
+    (anim: HeavyRain)
+  A heavy rain began to fall!
+## FIELD CHANGE: GLASS_DUNES -> FLOODED_DUNES
+  The flood-sea broke back in over the glass dunes!
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: HeavyRain)
+  It is raining heavily.
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: HeavyRain)
+  It is raining heavily.
+
+--- Turn 3 ---
+  [Mew 341/341 | Snorlax 461/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 2 turn(s)
+
+
+GLASS_DUNES probe: transition [stage 1: moves ORIGINPULSE x2 -> FLOODED_DUNES] using ORIGINPULSE, ORIGINPULSE
+=============================================================================================================
+
+--- Battle start ---
+  field: GLASS_DUNES | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLASS_DUNES
+  The dunes have fused into glass! Steam rises from every hollow!
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Origin Pulse!
+    HP Snorlax (foe): 461 -> 382 / 461
+  The sea is rising against the glass... (1 more)
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 382/461]
+  Mew used Origin Pulse!
+    HP Snorlax (foe): 382 -> 272 / 461
+## FIELD CHANGE: GLASS_DUNES -> FLOODED_DUNES
+  The flood-sea broke back in over the glass dunes!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 341/341 | Snorlax 272/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 341/341 | Snorlax 272/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 3 turn(s)
+
+
+GLASS_DUNES probe: transition [stage 1: moves SURF/MUDDYWATER/HYDROPUMP... x3 -> FLOODED_DUNES] using SURF, SURF, SURF
+======================================================================================================================
+
+--- Battle start ---
+  field: GLASS_DUNES | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLASS_DUNES
+  The dunes have fused into glass! Steam rises from every hollow!
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Surf!
+    HP Snorlax (foe): 461 -> 396 / 461
+  Water is pooling between the glass dunes... (2 more)
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 396/461]
+  Mew used Surf!
+    HP Snorlax (foe): 396 -> 326 / 461
+  Water is pooling between the glass dunes... (1 more)
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The steam is thinning... the glass is starting to cool.
+
+--- Turn 3 ---
+  [Mew 341/341 | Snorlax 326/461]
+  Mew used Surf!
+    HP Snorlax (foe): 326 -> 236 / 461
+## FIELD CHANGE: GLASS_DUNES -> FLOODED_DUNES
+  The flood-sea broke back in over the glass dunes!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 341/341 | Snorlax 236/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 341/341 | Snorlax 236/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 4 turn(s)
+
+
+GLASS_DUNES probe: transition [stage 1: condition proc x3 -> (proc)] using EARTHQUAKE, EARTHQUAKE, EARTHQUAKE
+=============================================================================================================
+
+--- Battle start ---
+  field: GLASS_DUNES | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLASS_DUNES
+  The dunes have fused into glass! Steam rises from every hollow!
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Earthquake!
+    HP Snorlax (foe): 461 -> 351 / 461
+  The glass cracked! (2 more and it breaks apart)
+  Shards flew up around Mew's foes!
+    HP Snorlax (foe): 351 -> 322 / 461
+  Flying glass caught the wild Snorlax!
+  Broken glass lies scattered on the ground around the opposing team!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 322/461]
+  Mew used Earthquake!
+    HP Snorlax (foe): 322 -> 206 / 461
+  The glass cracked! (1 more and it breaks apart)
+  Shards flew up around Mew's foes!
+    HP Snorlax (foe): 206 -> 177 / 461
+  Flying glass caught the wild Snorlax!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The steam is thinning... the glass is starting to cool.
+
+--- Turn 3 ---
+  [Mew 341/341 | Snorlax 177/461]
+  Mew used Earthquake!
+    HP Snorlax (foe): 177 -> 31 / 461
+## FIELD CHANGE: GLASS_DUNES -> DESERT
+  The glass dunes shattered into a thousand pieces and sank back into the dunes!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 341/341 | Snorlax 31/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 341/341 | Snorlax 31/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 4 turn(s)
+
+
+GLASS_DUNES probe: transition [stage 1: check proc x2 -> BLEED] using GROWL, SPLASH, SPLASH, SPLASH, SPLASH, SPLASH, SPLASH, SPLASH, SPLASH
+===========================================================================================================================================
+
+--- Battle start ---
+  field: GLASS_DUNES | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLASS_DUNES
+  The dunes have fused into glass! Steam rises from every hollow!
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Growl!
+    (anim: StatDown)
+  The wild Snorlax's Attack fell!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The steam is thinning... the glass is starting to cool.
+
+--- Turn 3 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The glass has almost cooled. The sky is beginning to shine in it...
+
+--- Turn 4 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+## FIELD STAGE: GLASS_DUNES is now stage 2
+  The glass dunes have cooled! The steam has cleared, and the whole sky shines in the glass!
+
+--- Turn 5 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 6 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 7 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 8 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 9 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 10 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 11 ---
+  [Mew 341/341 | Snorlax 461/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 10 turn(s)
+
+
+GLASS_DUNES probe: transition [stage 2: condition proc x3 -> (proc)] using EARTHQUAKE, EARTHQUAKE, EARTHQUAKE
+=============================================================================================================
+
+--- Battle start ---
+  field: GLASS_DUNES (stage 2) | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLASS_DUNES
+  The glass has cooled into a vast mirror! The whole sky shines in the dunes!
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Earthquake!
+    HP Snorlax (foe): 461 -> 351 / 461
+  The glass cracked! (2 more and it breaks apart)
+  Shards flew up around Mew's foes!
+    HP Snorlax (foe): 351 -> 322 / 461
+  Flying glass caught the wild Snorlax!
+  Broken glass lies scattered on the ground around the opposing team!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 322/461]
+  Mew used Earthquake!
+    HP Snorlax (foe): 322 -> 206 / 461
+  The glass cracked! (1 more and it breaks apart)
+  Shards flew up around Mew's foes!
+    HP Snorlax (foe): 206 -> 177 / 461
+  Flying glass caught the wild Snorlax!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 341/341 | Snorlax 177/461]
+  Mew used Earthquake!
+    HP Snorlax (foe): 177 -> 31 / 461
+## FIELD CHANGE: GLASS_DUNES -> DESERT
+  The glass dunes shattered into a thousand pieces and sank back into the dunes!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 341/341 | Snorlax 31/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 341/341 | Snorlax 31/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 4 turn(s)
+
+
+GLASS_DUNES probe: Telluric Seed held on entry
+==============================================
+
+--- Battle start ---
+  field: GLASS_DUNES | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 @TELLURICSEED [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLASS_DUNES
+  The dunes have fused into glass! Steam rises from every hollow!
+    (anim: UseItem)
+  Mew's Telluric Seed cased it in glass - hard against blows, but light passes straight through!
+    (anim: StatUp)
+  Mew's Defense rose sharply!
+  Mew's Special Defense fell!
+
+--- Turn 1 ---
+  [Mew 170/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 170/341 | Snorlax 461/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+GLASS_DUNES probe: end-of-round rule 1: heal on {:types=>[:FIRE], :grounded=>true} [subject Arcanine]
+=====================================================================================================
+
+--- Battle start ---
+  field: GLASS_DUNES | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Arcanine!
+    >> sent out (player): Arcanine Lv.100 [INTIMIDATE]
+## FIELD CHANGE: NONE -> GLASS_DUNES
+  The dunes have fused into glass! Steam rises from every hollow!
+    [ability: Arcanine (player)'s Intimidate]
+    (anim: StatDown)
+  The wild Snorlax's Attack fell!
+
+--- Turn 1 ---
+  [Arcanine 160/321 | Snorlax 230/461]
+  Arcanine used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  Arcanine drew warmth from the hot glass.
+    HP Arcanine (player): 160 -> 180 / 321
+
+--- Turn 2 ---
+  [Arcanine 180/321 | Snorlax 230/461]
+  Arcanine used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  Arcanine drew warmth from the hot glass.
+    HP Arcanine (player): 180 -> 200 / 321
+  The steam is thinning... the glass is starting to cool.
+
+--- Turn 3 ---
+  [Arcanine 200/321 | Snorlax 230/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 2 turn(s)
+
+
+GLASS_DUNES probe: :end_of_round hook over 7 rounds
+===================================================
+
+--- Battle start ---
+  field: GLASS_DUNES | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLASS_DUNES
+  The dunes have fused into glass! Steam rises from every hollow!
+
+--- Turn 1 ---
+  [Mew 170/341 | Snorlax 230/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 170/341 | Snorlax 230/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The steam is thinning... the glass is starting to cool.
+
+--- Turn 3 ---
+  [Mew 170/341 | Snorlax 230/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The glass has almost cooled. The sky is beginning to shine in it...
+
+--- Turn 4 ---
+  [Mew 170/341 | Snorlax 230/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+## FIELD STAGE: GLASS_DUNES is now stage 2
+  The glass dunes have cooled! The steam has cleared, and the whole sky shines in the glass!
+
+--- Turn 5 ---
+  [Mew 170/341 | Snorlax 230/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 6 ---
+  [Mew 170/341 | Snorlax 230/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 7 ---
+  [Mew 170/341 | Snorlax 230/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 8 ---
+  [Mew 170/341 | Snorlax 230/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 7 turn(s)

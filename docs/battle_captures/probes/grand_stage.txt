@@ -84,11 +84,11 @@ GRAND_STAGE probe: transition [stage 1: flags Dance x2 -> stage +1] using QUIVER
   Mew's Special Attack rose!
   Mew's Special Defense rose!
   Mew's Speed rose!
+## FIELD STAGE: GRAND_STAGE is now stage 2
+  The audience is warming up! Encore!
   The audience cheered Mew's performance!
     (anim: StatUp)
   Mew's Speed rose!
-## FIELD STAGE: GRAND_STAGE is now stage 2
-  The audience is warming up! Encore!
   The wild Snorlax used Splash!
   But nothing happened!
 ## FIELD STAGE: GRAND_STAGE is now stage 1
@@ -188,6 +188,8 @@ GRAND_STAGE probe: transition [stage 1: moves CELEBRATE/ENCORE/FAKEOUT... x2 -> 
   [Mew 341/341 | Snorlax 461/461]
   Mew used Celebrate!
   Congratulations, Tester!
+## FIELD STAGE: GRAND_STAGE is now stage 2
+  The audience is warming up! Encore!
   A standing ovation for Mew!
     (anim: StatUp)
   Mew's Attack rose!
@@ -195,8 +197,6 @@ GRAND_STAGE probe: transition [stage 1: moves CELEBRATE/ENCORE/FAKEOUT... x2 -> 
   Mew's Special Attack rose!
   Mew's Special Defense rose!
   Mew's Speed rose!
-## FIELD STAGE: GRAND_STAGE is now stage 2
-  The audience is warming up! Encore!
   The wild Snorlax used Splash!
   But nothing happened!
 ## FIELD STAGE: GRAND_STAGE is now stage 1

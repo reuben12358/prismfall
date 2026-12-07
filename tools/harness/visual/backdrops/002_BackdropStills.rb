@@ -13,6 +13,10 @@
 #   BD_CAMLOG=1                    log the room camera (bg x/y/zoom) per frame to Captures/camlog_<shot>.tsv
 #   BD_IMPACT=player               BD_TRANSITIONS: pretend the foe used the last move (staged transitions then
 #                                  start at the player's base instead of the foe's)
+#   BD_NOSTAGE=1                   staged transitions play their fallback colour fade instead (the old look: BEFORE
+#                                  footage for before/after captures)
+# Every field change is logged to demo.log with the dump index it starts at ("field change A -> B at dump N");
+# with BD_MOVES, so is every battle message ("@N text").
 # Output: Captures/backdrops/<field>[_s<stage>][_<time>].png (+ _clean = no databoxes)
 #===============================================================================
 module BackdropStills
@@ -237,6 +241,24 @@ if ENV["DEMO_PLAN"].to_s.start_with?("backdrops")
     end
   end
 
+  if defined?(PrismfallEBDX)
+    class << PrismfallEBDX
+      alias bd_on_field_changed on_field_changed unless method_defined?(:bd_on_field_changed)
+      def on_field_changed(battle, old_id, new_id)
+        if old_id != new_id || ENV["BD_LOGSTAGE"] == "1"
+          DemoRun.log("  field change #{old_id} -> #{new_id} at dump #{DemoRun.instance_variable_get(:@shots)}")
+        end
+        bd_on_field_changed(battle, old_id, new_id)
+      end
+      if ENV["BD_NOSTAGE"] == "1"
+        alias bd_transition_for transition_for unless method_defined?(:bd_transition_for)
+        def transition_for(old_id, new_id)
+          return PrismfallEBDX.staged_fallback(bd_transition_for(old_id, new_id))
+        end
+      end
+    end
+  end
+
   if ENV["BD_OUTDOOR"] == "1" && defined?(PrismfallEBDX)
     PrismfallEBDX.define_singleton_method(:ebdx_outdoor_now?) { true }
   end
@@ -252,6 +274,19 @@ if ENV["DEMO_PLAN"].to_s.start_with?("backdrops")
   end
 
   class Battle
+    # BD_MOVES: every battle message is logged with the dump index it appears at ("@N text"), to caption the GIFs.
+    alias bd_pbDisplay pbDisplay unless method_defined?(:bd_pbDisplay)
+    def pbDisplay(msg, &block)
+      DemoRun.log("  @#{DemoRun.instance_variable_get(:@shots)} #{msg}") if BackdropStills.moves_mode?
+      bd_pbDisplay(msg, &block)
+    end
+
+    alias bd_pbDisplayBrief pbDisplayBrief unless method_defined?(:bd_pbDisplayBrief)
+    def pbDisplayBrief(msg)
+      DemoRun.log("  @#{DemoRun.instance_variable_get(:@shots)} #{msg}") if BackdropStills.moves_mode?
+      bd_pbDisplayBrief(msg)
+    end
+
     alias bd_pbCommandPhase pbCommandPhase unless method_defined?(:bd_pbCommandPhase)
     def pbCommandPhase
       if DemoRun.auto && BackdropStills.moves_mode?

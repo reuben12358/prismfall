@@ -11,8 +11,8 @@ BLEED probe: boosted move JUDGMENT (on field)
     >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
 ## FIELD CHANGE: NONE -> BLEED
   Reality frays at the edges... The Bleed is spreading!
-  The Bleed convulses... echoes of the Crystal Cavern tear through the battlefield!
-## FIELD OVERLAY: BLEED now borrows [:CRYSTAL_CAVERN] (was [])
+  The Bleed convulses... echoes of the Dark Crystal Cavern tear through the battlefield!
+## FIELD OVERLAY: BLEED now borrows [:DARK_CRYSTAL] (was [])
 
 --- Turn 1 ---
   [Mew 341/341 | Snorlax 461/461]
@@ -23,7 +23,6 @@ BLEED probe: boosted move JUDGMENT (on field)
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)
-  The crystals shifted to ocean blue!
 
 --- Turn 2 ---
   [Mew 341/341 | Snorlax 348/461]
@@ -66,11 +65,11 @@ BLEED probe: Magical Seed held on entry
     >> sent out (player): Mew Lv.100 @MAGICALSEED [SYNCHRONIZE]
 ## FIELD CHANGE: NONE -> BLEED
   Reality frays at the edges... The Bleed is spreading!
-  The Bleed convulses... echoes of the Mindscape tear through the battlefield!
-## FIELD OVERLAY: BLEED now borrows [:MINDSCAPE] (was [])
+  The Bleed convulses... echoes of the Stormfront tear through the battlefield!
+## FIELD OVERLAY: BLEED now borrows [:STORMFRONT] (was [])
     (anim: UseItem)
     (anim: StatUp)
-  Mew's Defense rose sharply!
+  Mew's Special Attack rose sharply!
   Mew's Magical Seed drank from the Bleed!
 
 --- Turn 1 ---
@@ -80,6 +79,14 @@ BLEED probe: Magical Seed held on entry
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)
+  The Bleed warped Mew's power!
+    (anim: StatUp)
+  Mew's Special Defense rose!
+  Mew's Defense fell!
+  The Bleed warped the wild Snorlax's power!
+    (anim: StatUp)
+  The wild Snorlax's Attack rose!
+  The wild Snorlax's Defense fell!
 
 --- Turn 2 ---
   [Mew 170/341 | Snorlax 461/461]
@@ -98,8 +105,8 @@ BLEED probe: Synthetic Seed held on entry
     >> sent out (player): Mew Lv.100 @SYNTHETICSEED [SYNCHRONIZE]
 ## FIELD CHANGE: NONE -> BLEED
   Reality frays at the edges... The Bleed is spreading!
-  The Bleed convulses... echoes of the Mindscape tear through the battlefield!
-## FIELD OVERLAY: BLEED now borrows [:MINDSCAPE] (was [])
+  The Bleed convulses... echoes of the Stormfront tear through the battlefield!
+## FIELD OVERLAY: BLEED now borrows [:STORMFRONT] (was [])
     (anim: UseItem)
   Mew's Synthetic Seed insulated it against the Bleed!
     (anim: StatUp)
@@ -113,14 +120,6 @@ BLEED probe: Synthetic Seed held on entry
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)
-  The Bleed warped Mew's power!
-    (anim: StatUp)
-  Mew's Special Attack rose!
-  Mew's Attack fell!
-  The Bleed warped the wild Snorlax's power!
-    (anim: StatUp)
-  The wild Snorlax's Special Defense rose!
-  The wild Snorlax's Defense fell!
 
 --- Turn 2 ---
   [Mew 170/341 | Snorlax 461/461]

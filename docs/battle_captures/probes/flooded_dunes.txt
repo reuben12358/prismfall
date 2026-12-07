@@ -1,0 +1,393 @@
+LOGIC-TEST OUTPUT (headless harness). Scripted probes for FLOODED_DUNES: the player's moves are scripted,
+the foe only uses Splash. Not a game screenshot.
+
+FLOODED_DUNES probe: boosted move WATERPULSE (on field)
+=======================================================
+
+--- Battle start ---
+  field: FLOODED_DUNES | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> FLOODED_DUNES
+  The sea has come to the sand! Floodwater pours in between the dunes!
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Water Pulse!
+  Mew rode the flood-sea into the attack!
+    HP Snorlax (foe): 461 -> 403 / 461
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 403/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+FLOODED_DUNES probe: boosted move WATERPULSE (baseline, no field)
+=================================================================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Water Pulse!
+    HP Snorlax (foe): 461 -> 416 / 461
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 416/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+FLOODED_DUNES probe: transition [stage 1: moves BLUEFLARE/FUSIONFLARE -> GLASS_DUNES] using BLUEFLARE
+=====================================================================================================
+
+--- Battle start ---
+  field: FLOODED_DUNES | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> FLOODED_DUNES
+  The sea has come to the sand! Floodwater pours in between the dunes!
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Blue Flare!
+    HP Snorlax (foe): 461 -> 341 / 461
+## FIELD CHANGE: FLOODED_DUNES -> GLASS_DUNES
+  The white fire flashed the flood to steam and fused the drowned sand into glass!
+  The white fire flashed the floodwater into scalding steam!
+    (anim: StatDown)
+  The wild Snorlax's accuracy fell!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 341/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The steam is thinning... the glass is starting to cool.
+
+--- Turn 3 ---
+  [Mew 341/341 | Snorlax 341/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 2 turn(s)
+
+
+FLOODED_DUNES probe: transition [stage 1: moves ERUPTION/BLASTBURN/MAGMASTORM... x2 -> GLASS_DUNES] using ERUPTION, ERUPTION
+============================================================================================================================
+
+--- Battle start ---
+  field: FLOODED_DUNES | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> FLOODED_DUNES
+  The sea has come to the sand! Floodwater pours in between the dunes!
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Eruption!
+    HP Snorlax (foe): 461 -> 354 / 461
+  Steam roars up as the wet sand starts to glaze... (1 more)
+  The white fire flashed the floodwater into scalding steam!
+    (anim: StatDown)
+  The wild Snorlax's accuracy fell!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 354/461]
+  Mew used Eruption!
+    HP Snorlax (foe): 354 -> 207 / 461
+## FIELD CHANGE: FLOODED_DUNES -> GLASS_DUNES
+  The heat fused the flooded dunes into steaming glass!
+  The white fire flashed the floodwater into scalding steam!
+    (anim: StatDown)
+  The wild Snorlax's accuracy fell!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 341/341 | Snorlax 207/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The steam is thinning... the glass is starting to cool.
+
+--- Turn 4 ---
+  [Mew 341/341 | Snorlax 207/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 3 turn(s)
+
+
+FLOODED_DUNES probe: transition [stage 1: moves BLIZZARD/SHEERCOLD/GLACIATE... x3 -> FROZEN_LAKE] using GLACIATE, GLACIATE, GLACIATE
+====================================================================================================================================
+
+--- Battle start ---
+  field: FLOODED_DUNES | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> FLOODED_DUNES
+  The sea has come to the sand! Floodwater pours in between the dunes!
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Glaciate!
+  Mew drew the sea-cold of the flood into Glaciate!
+    HP Snorlax (foe): 461 -> 405 / 461
+  Ice is creeping across the floodwater... (2 more)
+    (anim: StatDown)
+  The wild Snorlax's Speed fell!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 405/461]
+  Mew used Glaciate!
+  Mew drew the sea-cold of the flood into Glaciate!
+    HP Snorlax (foe): 405 -> 344 / 461
+  Ice is creeping across the floodwater... (1 more)
+    (anim: StatDown)
+  The wild Snorlax's Speed fell!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 341/341 | Snorlax 344/461]
+  Mew used Glaciate!
+  Mew drew the sea-cold of the flood into Glaciate!
+    HP Snorlax (foe): 344 -> 266 / 461
+## FIELD CHANGE: FLOODED_DUNES -> FROZEN_LAKE
+  The flood-sea froze solid across the dunes!
+    (anim: StatDown)
+  The wild Snorlax's Speed fell!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 341/341 | Snorlax 266/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 341/341 | Snorlax 266/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 4 turn(s)
+
+
+FLOODED_DUNES probe: Elemental Seed held on entry
+=================================================
+
+--- Battle start ---
+  field: FLOODED_DUNES | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 @ELEMENTALSEED [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> FLOODED_DUNES
+  The sea has come to the sand! Floodwater pours in between the dunes!
+    (anim: UseItem)
+  Mew's Elemental Seed soaked it through - it rides the flood like a swimmer!
+    (anim: StatUp)
+  Mew's Speed rose!
+
+--- Turn 1 ---
+  [Mew 170/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 170/341 | Snorlax 461/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+FLOODED_DUNES probe: end-of-round rule 1: cure_status on {:grounded=>true, :status=>[:BURN]} [subject Florges]
+==============================================================================================================
+
+--- Battle start ---
+  field: FLOODED_DUNES | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Florges!
+    >> sent out (player): Florges Lv.100 [FLOWERVEIL]
+## FIELD CHANGE: NONE -> FLOODED_DUNES
+  The sea has come to the sand! Floodwater pours in between the dunes!
+
+--- Turn 1 ---
+  [Florges 148/297 BURN | Snorlax 230/461]
+  Florges used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: Burn)
+    HP Florges (player): 148 -> 130 / 297
+  Florges was hurt by its burn!
+  The cold floodwater soothed Florges's burn!
+  Florges's burn was healed.
+
+--- Turn 2 ---
+  [Florges 130/297 | Snorlax 230/461]
+  Florges used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Florges 130/297 | Snorlax 230/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 2 turn(s)
+
+
+FLOODED_DUNES probe: end-of-round rule 2: heal on {:abilities=>[:WATERABSORB, :STORMDRAIN]} [subject Florges]
+=============================================================================================================
+
+--- Battle start ---
+  field: FLOODED_DUNES | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Florges!
+    >> sent out (player): Florges Lv.100 [WATERABSORB]
+## FIELD CHANGE: NONE -> FLOODED_DUNES
+  The sea has come to the sand! Floodwater pours in between the dunes!
+
+--- Turn 1 ---
+  [Florges 148/297 | Snorlax 230/461]
+  Florges used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  Florges drank in the flood-sea.
+    HP Florges (player): 148 -> 167 / 297
+
+--- Turn 2 ---
+  [Florges 167/297 | Snorlax 230/461]
+  Florges used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  Florges drank in the flood-sea.
+    HP Florges (player): 167 -> 186 / 297
+
+--- Turn 3 ---
+  [Florges 186/297 | Snorlax 230/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 2 turn(s)
+
+
+FLOODED_DUNES probe: :end_of_round hook over 7 rounds
+=====================================================
+
+--- Battle start ---
+  field: FLOODED_DUNES | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> FLOODED_DUNES
+  The sea has come to the sand! Floodwater pours in between the dunes!
+
+--- Turn 1 ---
+  [Mew 170/341 | Snorlax 230/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 170/341 | Snorlax 230/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 170/341 | Snorlax 230/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The floodwater is sinking into the sand...
+
+--- Turn 4 ---
+  [Mew 170/341 | Snorlax 230/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The floodwater is sinking into the sand...
+
+--- Turn 5 ---
+  [Mew 170/341 | Snorlax 230/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+## FIELD CHANGE: FLOODED_DUNES -> DESERT
+  The flood-sea drained away into the sand... and the soaked dunes burst into a superbloom!
+## FIELD STAGE: DESERT is now stage 2
+
+--- Turn 6 ---
+  [Mew 170/341 | Snorlax 230/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 7 ---
+  [Mew 170/341 | Snorlax 230/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 8 ---
+  [Mew 170/341 | Snorlax 230/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 7 turn(s)

@@ -42,7 +42,7 @@ assemble() {
   K="$RUN/playtest_kit/Prismfall_DevKit"
   for d in Plugins PBS Data Graphics; do cp -r "$K/$d/." "$GAME/$d/"; done   # README step 2 (merge folders)
   mkdir -p "$GAME/Plugins/ZZ Playtest Bot"
-  cp "$HERE/meta.txt" "$HERE/001_PlaytestBot.rb" "$GAME/Plugins/ZZ Playtest Bot/"
+  cp "$HERE/meta.txt" "$HERE/001_PlaytestBot.rb" "$HERE/002_PuzzleBot.rb" "$GAME/Plugins/ZZ Playtest Bot/"   # 002: :ride/:use_from/:shot
   python3 - "$GAME/mkxp.json" "$RUBY_HOME" "$APP" <<'PY'
 import sys
 p, r, app = sys.argv[1], sys.argv[2], sys.argv[3]; s = open(p, encoding='utf-8').read(); i = s.index('"windowTitle"')
@@ -61,7 +61,7 @@ update() {
   (cd "$RUN/playtest_kit" && unzip -q "$KIT/dist/Prismfall_DevKit.zip")
   K="$RUN/playtest_kit/Prismfall_DevKit"
   for d in Plugins PBS Data Graphics; do cp -r "$K/$d/." "$GAME/$d/"; done
-  cp "$HERE/meta.txt" "$HERE/001_PlaytestBot.rb" "$GAME/Plugins/ZZ Playtest Bot/"
+  cp "$HERE/meta.txt" "$HERE/001_PlaytestBot.rb" "$HERE/002_PuzzleBot.rb" "$GAME/Plugins/ZZ Playtest Bot/"
   echo "updated $GAME"
 }
 
@@ -82,9 +82,31 @@ session() {
   local sess="$1"; [[ "$1" == reinstall ]] && sess=resume
   (cd "$GAME" && PLAYBOT_SESSION="$sess" PLAYBOT_REINSTALL="$([[ "$1" == reinstall ]] && echo 1 || echo 0)" TZ="${PLAY_TZ:-$(midday_tz)}" ALSOFT_DRIVERS=null timeout "${TIMEOUT:-2400}" \
      xvfb-run -n "${PLAY_DISPLAY:-147}" -s "-screen 0 1024x768x24" ./mkxp-z.x86_64 debug > "$RUN/playtest_$1_stdout.txt" 2>&1) || true
-  o="$1"; [[ "$1" == resume || "$1" == reinstall ]] && o=play; rm -rf "$RUN/playtest_out/$o"; cp -r "$GAME/Playtest" "$RUN/playtest_out/$o" 2>/dev/null || true
-  [[ -f "$SAVE_DIR/errorlog.txt" ]] && cp "$SAVE_DIR/errorlog.txt" "$RUN/playtest_out/$o/" || true
+  o="$1"; [[ "$1" == resume || "$1" == reinstall ]] && o=play; rm -rf "$RUN/playtest_out/$o"
+  ln -sfn "$GAME/Playtest" "$RUN/playtest_out/$o"                  # a link, not a copy (frames are big; disk is limited)
+  [[ -f "$SAVE_DIR/errorlog.txt" ]] && cp "$SAVE_DIR/errorlog.txt" "$RUN/playtest_out/$o/errorlog_$(date +%H%M%S).txt" && rm -f "$SAVE_DIR/errorlog.txt" || true
   grep -E "FATAL|STUCK|bot error|installer|plan done|finished|END OF RUN" "$RUN/playtest_out/$o/bot.log" || true
+}
+
+# Round 4: resume again and again until the plan is done (host restarts, the session TIMEOUT, bot fixes). A [:restore, map,
+# label] step quits with restore_request.txt: put that branch's save (made at [:mark, map, label]) back and resume after it.
+chain() {
+  local n=0
+  while (( n < ${CHAIN_MAX:-40} )); do
+    n=$((n + 1))
+    local req="$RUN/restore_request.txt"
+    if [[ -f "$req" ]]; then
+      local b="$RUN/branch_$(cat "$req")"
+      cp "$b/Game.rxdata" "$SAVE_DIR/Game.rxdata"; cp "$b/state.txt" "$RUN/playtest_resume_state.txt"; rm -f "$req"
+      echo "chain: restored branch $(basename "$b") (state $(cat "$RUN/playtest_resume_state.txt"))" | tee -a "$RUN/chain.log"
+    fi
+    echo "chain: session $n at $(date +%H:%M:%S), state $(cat "$RUN/playtest_resume_state.txt" 2>/dev/null)" | tee -a "$RUN/chain.log"
+    session resume | tee -a "$RUN/chain.log"
+    local log="$GAME/Playtest/bot.log"
+    [[ -f "$RUN/restore_request.txt" ]] && continue
+    tail -40 "$log" | grep -qE "plan done|STOPPING|exit after fatal" && { echo "chain: finished: $(tail -40 "$log" | grep -E 'plan done|STOPPING|FATAL' | tail -1)" | tee -a "$RUN/chain.log"; return; }
+    [[ -f "$RUN/chain.stop" ]] && { echo "chain: stopped by chain.stop" | tee -a "$RUN/chain.log"; return; }
+  done
 }
 
 # Stop only this test copy's engine (other engine runs may share the machine)
@@ -97,6 +119,7 @@ stop() {
 case "${1:-}" in
   assemble) assemble ;;
   update) update ;;
+  chain) chain ;;
   stop) stop ;;
   install|play|route1|checks|ch1|resume|reinstall|narrative) session "$1" ;;
   *) echo "usage: $0 assemble | update | install | play | route1 | checks | ch1 | narrative | resume | reinstall | stop"; exit 1 ;;

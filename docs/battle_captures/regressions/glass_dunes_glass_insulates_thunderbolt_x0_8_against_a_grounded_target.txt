@@ -1,0 +1,28 @@
+LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 battle code + Prismfall plugins).
+Not a game screenshot: no EBDX visuals were rendered.
+
+CHECK Glass Dunes: THUNDERBOLT on GLASS_DUNES
+=============================================
+
+--- Battle start ---
+  field: GLASS_DUNES | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLASS_DUNES
+  The dunes have fused into glass! Steam rises from every hollow!
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Thunderbolt!
+  The glass wouldn't carry the current...
+    HP Snorlax (foe): 461 -> 408 / 461
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 408/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)

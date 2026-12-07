@@ -54,7 +54,7 @@ BOSS Zekrom (ZEKROM_ENGINE, 3 bars, FACTORY -> SCRAPYARD) vs over-levelled Lv.10
   (end of round)
   Use next Pokémon?  [auto: Yes]
   You're in charge, Togekiss!
-    >> sent out (player): Togekiss Lv.100 [HUSTLE]
+    >> sent out (player): Togekiss Lv.100 [SERENEGRACE]
 
 --- Turn 3 ---
   [Togekiss 311/311 | Zekrom 249/249]
@@ -79,32 +79,17 @@ BOSS Zekrom (ZEKROM_ENGINE, 3 bars, FACTORY -> SCRAPYARD) vs over-levelled Lv.10
   (end of round)
   Use next Pokémon?  [auto: Yes]
   Just a little more! Hang in there, Magnezone!
-    >> sent out (player): Magnezone Lv.100 [MAGNETPULL]
-  Magnezone pulled a coat of scrap armor onto itself!
-    (anim: StatUp)
-  Magnezone's Defense rose!
+    >> sent out (player): Magnezone Lv.100 [STURDY]
 
 --- Turn 5 ---
   [Magnezone 281/281 | Zekrom 104/249]
-  The wild Zekrom used Crunch!
-    HP Magnezone (player): 281 -> 190 / 281
+  The wild Zekrom used Bolt Strike!
+    HP Magnezone (player): 281 -> 113 / 281
+  It's not very effective...
   Magnezone used Tri Attack!
     HP Zekrom (foe): 104 -> 1 / 249
-  (end of round)
-
---- Turn 6 ---
-  [Magnezone 190/281 | Zekrom 1/249]
-  The wild Zekrom used Bolt Strike!
-    HP Magnezone (player): 190 -> 77 / 281
-  It's not very effective...
-  Magnezone used Volt Switch!
-  It's not very effective...
-  Magnezone went back to Tester!
-    << recalled: Magnezone (player)
-  Your opponent's weak! Get 'em, Charizard!
-    >> sent out (player): Charizard Lv.100 [BLAZE]
   The last cable tore loose!
   The wild Zekrom broke free of the Engine core and burst through the roof!
   battle result code: 1
   
-RESULT: player won after 5 turn(s)
+RESULT: player won after 4 turn(s)

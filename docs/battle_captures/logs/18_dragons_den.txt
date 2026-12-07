@@ -25,9 +25,9 @@ Dragon's Den [DRAGONS_DEN] - Gym 18 Warden Sigrun vs challenger (Lv.85)
   The ancient wyrms roared in answer to the opposing Flygon!
     HP Garchomp (player): 304 -> 0 / 304
   It's super effective!
+  The wyrm statues' eyes begin to glow... (3 more)
   Garchomp fainted!
     xx fainted: Garchomp (player)
-  The wyrm statues' eyes begin to glow... (3 more)
   (end of round)
   You're in charge, Togekiss!
     >> sent out (player): Togekiss Lv.85 [SERENEGRACE]
@@ -162,7 +162,7 @@ Dragon's Den [DRAGONS_DEN] - Gym 18 Warden Sigrun vs challenger (Lv.85)
     xx fainted: Charizard (player)
   (end of round)
   Go for it, Starmie!
-    >> sent out (player): Starmie Lv.85 [ILLUMINATE]
+    >> sent out (player): Starmie Lv.85 [NATURALCURE]
 
 --- Turn 14 ---
   [Starmie 223/223 | Goodra 217/288]

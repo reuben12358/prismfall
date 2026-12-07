@@ -125,12 +125,12 @@ ASHEN_WASTE probe: transition [stage 1: moves SURF/MUDDYWATER/HYDROPUMP... x3 ->
   [Mew 341/341 | Snorlax 461/461]
   Mew used Surf!
     HP Snorlax (foe): 461 -> 396 / 461
+  Hot water is pooling in the caldera... (2 more)
   The water flashed into steam on the hot glass!
     (anim: StatDown)
   Mew's accuracy fell!
     (anim: StatDown)
   The wild Snorlax's accuracy fell!
-  Hot water is pooling in the caldera... (2 more)
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)
@@ -149,13 +149,13 @@ ASHEN_WASTE probe: transition [stage 1: moves SURF/MUDDYWATER/HYDROPUMP... x3 ->
   [Mew 341/341 | Snorlax 396/461]
   Mew used Surf!
     HP Snorlax (foe): 396 -> 310 / 461
+## FIELD CHANGE: ASHEN_WASTE -> WATER_SURFACE
+  The caldera flooded into a steaming hot-spring lake!
   The water flashed into steam on the hot glass!
     (anim: StatDown)
   Mew's accuracy fell!
     (anim: StatDown)
   The wild Snorlax's accuracy fell!
-## FIELD CHANGE: ASHEN_WASTE -> WATER_SURFACE
-  The caldera flooded into a steaming hot-spring lake!
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)

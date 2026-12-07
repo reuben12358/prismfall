@@ -154,10 +154,10 @@ CORROSIVE_MIRE probe: transition [stage 1: types FIRE, category damaging x2 -> W
   Mew used Flamethrower!
   The marsh gas flared up with the flames!
     HP Snorlax (foe): 461 -> 377 / 461
+  The marsh gas is burning off... (1 more)
   Mew ignited the marsh gas around its foes!
     HP Snorlax (foe): 377 -> 320 / 461
   Flames burst up around the wild Snorlax!
-  The marsh gas is burning off... (1 more)
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)
@@ -167,11 +167,11 @@ CORROSIVE_MIRE probe: transition [stage 1: types FIRE, category damaging x2 -> W
   Mew used Flamethrower!
   The marsh gas flared up with the flames!
     HP Snorlax (foe): 320 -> 203 / 461
+## FIELD CHANGE: CORROSIVE_MIRE -> WASTELAND
+  The marsh gas burned off in one roaring flare! Scorched slag is all that's left!
   Mew ignited the marsh gas around its foes!
     HP Snorlax (foe): 203 -> 146 / 461
   Flames burst up around the wild Snorlax!
-## FIELD CHANGE: CORROSIVE_MIRE -> WASTELAND
-  The marsh gas burned off in one roaring flare! Scorched slag is all that's left!
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)

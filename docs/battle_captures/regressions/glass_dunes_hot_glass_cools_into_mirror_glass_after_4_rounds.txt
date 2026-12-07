@@ -1,0 +1,83 @@
+LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 battle code + Prismfall plugins).
+Not a game screenshot: no EBDX visuals were rendered.
+
+CHECK Glass Dunes: Hot Glass cools after 4 rounds without Fire
+==============================================================
+
+--- Battle start ---
+  field: GLASS_DUNES | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLASS_DUNES
+  The dunes have fused into glass! Steam rises from every hollow!
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Calm Mind!
+    (anim: StatUp)
+  Mew's Special Attack rose!
+  Mew's Special Defense rose!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Calm Mind!
+    (anim: StatUp)
+  Mew's Special Attack rose!
+  Mew's Special Defense rose!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The steam is thinning... the glass is starting to cool.
+
+--- Turn 3 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Calm Mind!
+    (anim: StatUp)
+  Mew's Special Attack rose!
+  Mew's Special Defense rose!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The glass has almost cooled. The sky is beginning to shine in it...
+
+--- Turn 4 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Calm Mind!
+    (anim: StatUp)
+  Mew's Special Attack rose!
+  Mew's Special Defense rose!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+## FIELD STAGE: GLASS_DUNES is now stage 2
+  The glass dunes have cooled! The steam has cleared, and the whole sky shines in the glass!
+
+--- Turn 5 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Calm Mind!
+    (anim: StatUp)
+  Mew's Special Attack rose!
+  Mew's Special Defense rose!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 6 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Calm Mind!
+    (anim: StatUp)
+  Mew's Special Attack rose!
+  Mew's Special Defense rose!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 7 ---
+  [Mew 341/341 | Snorlax 461/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 6 turn(s)

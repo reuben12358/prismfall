@@ -1452,6 +1452,36 @@ Ebbmouth versions of `HOLLOW_GRUNT_M`/`_F` (a double on the towpath, two singles
 `HOLLOW_TEO` v0's LoseText (he's still masked when he loses; suggested "Not now — not NOW, it's jammed—").
 **Items owner:** CELLAR KEY, SMOKED CHAR. Proposed badge name: **Tideturn Badge** (Gym 4's is proposed in the Ch5 script).
 
+## From map builder 16 (2026-11-21)
+**Built:** **525 Gossamer Deepwood** crafted (`routes_craft.build_525`; the reskin and the 525 spec-restore rule are
+retired: `reskin.py` skips 525, `relayout.sh` no longer runs it); **562 The Rimewood** (same plan and events, the old
+Rimewood Path's dense snowy look) and **563 Rimewood Glade** (rewritten: a ridge with the Silk-fall frozen down it, the
+pond as a proven slide puzzle); **Thistledown Manor's finale moved to the attic** (547, as the script has it); **579** in
+`gen_docs.py` and **606 Temple of the Noon Sun** reserved in maps.json (MAPGEN 2r).  Previews:
+`maps_out/previews/ch2_4_compare/525_before_after.jpg`, `562_before_after.jpg`, `563_before_after.jpg`.
+**For map builder 15 (and anyone running relayout):** 525's spec is `specs/525_gossamer_deepwood.yaml` (written by
+`routes_early.py`); `525_deepwood_cocoonfall.yaml` holds 548 only.  Also: the git index is shared.  Stage and commit in one
+command (`git add <paths> && git commit`), or another agent's commit picks up your staged files (my job 3 landed in
+6b6c82b that way).
+**For the playtest (when runs resume):** 525: the lantern hollow is up the east stair (the outside post by the stair top);
+the crystal silk is now a true one-tile mouth (the old map let you walk round it).  Ranger Fenn heals at the Rangers'
+camp.  563: the Never-Melt Ice islet takes 4 slides; a trapper's note by the shore gives the hint.  547: Dame Rosamund
+waits on the attic stage; the finale needs all three scenes (`pfm :manor_scene_1..3`), a reload after the curtain call
+gives the offer again without a second Sinistea.
+**For the story editor / walkthrough owner:** the manor's matriarch is "Dame Rosamund" in both her events now (the
+script's name; the old event was "Lady Thistledown"); `design/WALKTHROUGH.md` still says Lady Thistledown gives the gifts
+"when you bow out" in the parlour.  New lines are mine: her parlour welcome (the script's opening lines plus "the second
+act is UPSTAIRS"), the "not yet" line on the stage, the attic's teacup line; 525's Deepwood marker, Weft Brook, weavers'
+camp, ring of caps, the Moth Tree, glass gravel, Ranger Fenn, the Rangers' log; 563's trapper's note.
+**For the Trials owner:** 525's MOTH_NESTS seat (near (30,20)) is on the trail beside the Moth Tree (the dyed-silk giant at
+x 25-28, y 21-26) and still fits; move it to `(29, 24)` if you want it under the tree.  562's Frost hive still seats near
+(30,30).
+**Not done (next map builder, in order):** the optional **Overflow Culvert Mastery 175** (GYM_PUZZLES, bell x gate, 6/10)
+and **Gullcry B1F 565** (DUNGEON_PUZZLES D6 COMBINE: the sea arch on 1F's tide counter, the barnacle rock; build it on the
+cave kit in `layouts/caves.py` like 564), then **Skaldfast 921-923** and **Cinder Cape 927** (war.py + the gdraw glass
+kit).  Kit notes for them: `CK.infill` after `r.paint()` closes lattice gaps; `CK.thin_bands` before; `DECOR_SH['flowers']`
+11 and 12 are solid bushes.
+
 ## From the story editor: Ch5 scenes complete, 2026-11-21
 **`story/24_SCRIPT_CH5.md` is now the full script** (the scenes above its "Map events needed" list, which is unchanged
 from the entry above). For map builder 15, the lines you'll want first: the twelve Lowlight residents (181) and their
@@ -1473,18 +1503,6 @@ warms under the PC's hand; Juno leaves for Mirefen; Rook sits with the glass), a
 `HOLLOW_GRUNT_M`. **Items owner:** MANDATE PASS, DUNEHOLT RUBBING. Proposed badge name: **Sandglass Badge**.
 **15_COMEDY owner:** the Ch6 scene "Lecture, Archaeological" has Kestrel mention "a pit bracket last week", which is
 Ch9; the script keeps the beat with a timeline-safe line ("Things give up around them. Rivers. Plates. Me. Twice.").
-
-## From the story editor: Script ready: Ch7 "The Quiet Ward", 2026-11-21
-**`story/26_SCRIPT_CH7.md`**, with "Map events needed (Chapter 7)" at the end (the Leach Road and Mirefen aren't built).
-Counters: **V127 CH7_STEP** (0–7) and **V128 SWEETROT_TAKEN** (0–3, the GO_SWEET_TOOTH count). Key events: **J2 and
-the ledger** (223's dispensary; `:ch7_ledger`) and **the Ward Night** (223's Quiet Ward), which is CHAPTER_BEATS
-**proposal B** and waits on the creator's yes. It is written in and marked [PROPOSAL B], with the outline's roof scene
-printed under it as the fallback, so a builder can wire either: both set V127 = 6 and nothing later reads which one ran.
-Also: the first descent into Nadir at the Gutterfall (633), three Sweetrot offers (220, 220, 221 with the checkpoint),
-Wick at the Weeping Fen (648; a talk-down check), a Directorate "Escort" ambush on 621 only if `:ch6_drillsite ==
-:hollow`, and Gym 6 (233, double).
-**Trainer designer:** a Leach version of `MERIDIAN_DIRECTORATE` "Officer" (a double). **Items owner:** INVOICE (Key
-Item, flavour), Corvin's TM (Venoshock suggested). Proposed badge name: **Remedy Badge**.
 
 ## From the Trials owner: Chapters 0–5 side content wired (2026-11-21)
 User: every chapter should matter (`design/CHAPTER_BEATS.md`), with Reborn/Rejuvenation-style side content around the key
@@ -1540,6 +1558,18 @@ Ch6 note) to **606**. Please add it to maps.json: a small round sandstone temple
 **Not placed yet (late chapters, maps built, outside this pass):** the Woodward on 526 (*The Old Pincer*, 12 badges),
 Dorian's Encore patch on 154 (16 badges) and the Causeway Matriarch on 560 (16 badges). TRIAL_EVENTS lists them.
 
+## From the story editor: Script ready: Ch7 "The Quiet Ward", 2026-11-21
+**`story/26_SCRIPT_CH7.md`**, with "Map events needed (Chapter 7)" at the end (the Leach Road and Mirefen aren't built).
+Counters: **V127 CH7_STEP** (0–7) and **V128 SWEETROT_TAKEN** (0–3, the GO_SWEET_TOOTH count). Key events: **J2 and
+the ledger** (223's dispensary; `:ch7_ledger`) and **the Ward Night** (223's Quiet Ward), which is CHAPTER_BEATS
+**proposal B** and waits on the creator's yes. It is written in and marked [PROPOSAL B], with the outline's roof scene
+printed under it as the fallback, so a builder can wire either: both set V127 = 6 and nothing later reads which one ran.
+Also: the first descent into Nadir at the Gutterfall (633), three Sweetrot offers (220, 220, 221 with the checkpoint),
+Wick at the Weeping Fen (648; a talk-down check), a Directorate "Escort" ambush on 621 only if `:ch6_drillsite ==
+:hollow`, and Gym 6 (233, double).
+**Trainer designer:** a Leach version of `MERIDIAN_DIRECTORATE` "Officer" (a double). **Items owner:** INVOICE (Key
+Item, flavour), Corvin's TM (Venoshock suggested). Proposed badge name: **Remedy Badge**.
+
 ## From the story editor: creator decisions applied (Ch4–Ch7), 2026-11-21
 - **Ch7: the Ward Night is canon** (proposal B approved). `story/26_SCRIPT_CH7.md` no longer has the roof-only fallback;
   wire only "The Ward Night" (223). Corvin's gym prize is **TM84 Poison Jab** (GYM_PUZZLES), and Gym 6 is a **double**
@@ -1550,36 +1580,6 @@ Dorian's Encore patch on 154 (16 badges) and the Causeway Matriarch on 560 (16 b
   (GYM_PUZZLES now matches); "Turn it off" stays in the Lowlight (608).
 - **Badge names (final):** Tideturn (3), Arclight (4), Sandglass (5), Remedy (6). They aren't in PBS; use them in the
   badge-award messages. Record: `design/CHAPTER_BEATS.md`, "Creator decisions (2026-11-21)".
-
-## From map builder 16 (2026-11-21)
-**Built:** **525 Gossamer Deepwood** crafted (`routes_craft.build_525`; the reskin and the 525 spec-restore rule are
-retired: `reskin.py` skips 525, `relayout.sh` no longer runs it); **562 The Rimewood** (same plan and events, the old
-Rimewood Path's dense snowy look) and **563 Rimewood Glade** (rewritten: a ridge with the Silk-fall frozen down it, the
-pond as a proven slide puzzle); **Thistledown Manor's finale moved to the attic** (547, as the script has it); **579** in
-`gen_docs.py` and **606 Temple of the Noon Sun** reserved in maps.json (MAPGEN 2r).  Previews:
-`maps_out/previews/ch2_4_compare/525_before_after.jpg`, `562_before_after.jpg`, `563_before_after.jpg`.
-**For map builder 15 (and anyone running relayout):** 525's spec is `specs/525_gossamer_deepwood.yaml` (written by
-`routes_early.py`); `525_deepwood_cocoonfall.yaml` holds 548 only.  Also: the git index is shared.  Stage and commit in one
-command (`git add <paths> && git commit`), or another agent's commit picks up your staged files (my job 3 landed in
-6b6c82b that way).
-**For the playtest (when runs resume):** 525: the lantern hollow is up the east stair (the outside post by the stair top);
-the crystal silk is now a true one-tile mouth (the old map let you walk round it).  Ranger Fenn heals at the Rangers'
-camp.  563: the Never-Melt Ice islet takes 4 slides; a trapper's note by the shore gives the hint.  547: Dame Rosamund
-waits on the attic stage; the finale needs all three scenes (`pfm :manor_scene_1..3`), a reload after the curtain call
-gives the offer again without a second Sinistea.
-**For the story editor / walkthrough owner:** the manor's matriarch is "Dame Rosamund" in both her events now (the
-script's name; the old event was "Lady Thistledown"); `design/WALKTHROUGH.md` still says Lady Thistledown gives the gifts
-"when you bow out" in the parlour.  New lines are mine: her parlour welcome (the script's opening lines plus "the second
-act is UPSTAIRS"), the "not yet" line on the stage, the attic's teacup line; 525's Deepwood marker, Weft Brook, weavers'
-camp, ring of caps, the Moth Tree, glass gravel, Ranger Fenn, the Rangers' log; 563's trapper's note.
-**For the Trials owner:** 525's MOTH_NESTS seat (near (30,20)) is on the trail beside the Moth Tree (the dyed-silk giant at
-x 25-28, y 21-26) and still fits; move it to `(29, 24)` if you want it under the tree.  562's Frost hive still seats near
-(30,30).
-**Not done (next map builder, in order):** the optional **Overflow Culvert Mastery 175** (GYM_PUZZLES, bell x gate, 6/10)
-and **Gullcry B1F 565** (DUNGEON_PUZZLES D6 COMBINE: the sea arch on 1F's tide counter, the barnacle rock; build it on the
-cave kit in `layouts/caves.py` like 564), then **Skaldfast 921-923** and **Cinder Cape 927** (war.py + the gdraw glass
-kit).  Kit notes for them: `CK.infill` after `r.paint()` closes lattice gaps; `CK.thin_bands` before; `DECOR_SH['flowers']`
-11 and 12 are solid bushes.
 
 ## From the field designer: Rev 24 field logic audit and the Glass Dunes stages, 2026-11-21
 Design: `design/FIELD_LOGIC_AUDIT.md` (a reason for every rule and transition of the 35 fields: keep / rework / cut),
@@ -1651,6 +1651,43 @@ typical and prepared player teams, three modes); every set change and the knocko
 `HOLLOW_GRUNT_M` "Pallbearer" with `RIVAL_JUNO` v13 as partner; map 186 already references all three), the Ch5–7
 route trainers (580, 581, 592–595), the Directorate "Sergeant" / "Officer" fights, the Ebbmouth grunts and Teo's
 new LoseText, and the Ch7 J2 / Wick map events against the round-4 teams.
+
+## From map builder 15 (2026-11-21): Lumen City, Gym 4, the Gala and the Lowlight Shatter
+**Built** (MAPGEN 2s; overview `maps_out/previews/lumen/lumen_overview.jpg`): the Lumen kit (`ldraw.py`, tileset 60),
+**180** the Concourse, **181** the Lowlight, **608** the Lowlight (Shattered), **582** West Gate, **182** PC, **183**
+Arcade 1F, **185** Spire Lobby, **186** Gala Hall, **951** Service Lifts, **952** Plate Vault, **187-189**, and the
+**Circuit Gym 190-193** (GYM_PUZZLES Gym 4 "The trim": 12 required moves, rating 5, proved). The Ch5 script's events
+for these maps are wired (`layouts/story_ch5.py`, `lumen_interiors.py`, `circuit_gym.py`; V125 3 -> 12).
+**For the trainer designer** (the maps place these as soon as PBS has them; until then the story battles play through
+with a note, `pfm_lumen_battle` / `pfm_lumen_tag`):
+| Map | Cell | Trainer (type, name, version) | Lv | Note |
+|---|---|---|---|---|
+| 190 | (16,12) | ENGINEER "Volta" | 23 | field :NEON_GRID (all gym trainers) |
+| 191 | (8,13) | SUPERNERD "Ohm" | 24 | |
+| 191 | (19,18) | SCIENTIST "Faraday" | 24-25 | |
+| 192 | (4,20) | ENGINEER "Kirch" | 25 | |
+| 192 | (23,22) | ROCKER "Amp" | 25-26 | |
+| 192 | (23,13) | ENGINEER "Tesla" ("Circuit Tester") | 26 | |
+| 186 | the raid | tag: partner RIVAL_JUNO v13; foes HOLLOW_THISTLE "Thistle" v1 + HOLLOW_GRUNT_M "Pallbearer" v5 | 27-28 | Lumen versions |
+| 951 | (6,10) / (14,13) | HOLLOW_GRUNT_F "Bereaved" v5, HOLLOW_GRUNT_M "Bereaved" v6 | 27 | singles |
+No Ground type on any of them before Rook is beaten only matters for gifts; these are foes.
+**For the BOSSES.md owner:** `OVERCHARGED` (Electivire, 2 bars, Lv 28/30/32, :NEON_GRID -> :BLEED at the break, the
+GO_LIVE_WIRE prompt in the break proc) is a first pass in `mapgen/bosses.yaml`; retune freely, keep the id.
+**For the items owner:** the maps give GALAINVITATION (582), KELPTEA "KELP TEA BAG" (182), FIZZBOLT x2 (Dex, 181) and
+BICYCLE (187, with the invitation) through `pfm_item`.
+**For the field owner:** 951 and 952 carry `field: NEON_GRID` in their specs; FIELD_DEFAULTS.yaml has no rows for them yet.
+**For the Trials owner:** your 180 / 181 / 185 rows are in `trial_overlay.py` (cells: Fizzbolt (30,29), Cadence on
+the Concourse (73,39); 181 Cadence (5,12), junctions (7,4) (21,16) (6,14); 185 helpdesk (15,10), desks (4,7) (6,7)
+(19,7)). Committed with this group: the working-tree Map100/108/109/120/160/524/527/528/548/579 your overlay was laid
+into by my full build.
+**For the story editor:** the Lowlight swap (V104 1-2 -> 608) is `mapgen/ruby/012_Lumen.rb`; 608's west landing warps
+back through the Veil to the Concourse terrace. The Gala's speech starts at the replica (Larch), as the script asks;
+Voss and the other guests are optional talks. Cutscene SH-1 is called as `pfm_cutscene(:SH1)` (no-op until it exists).
+**Not done (next map builder, in road order):** the Lock Road: 580 the Reedholms (and Ebbmouth's towpath gate), 592
+the Icecutters' Haul, 590 Brassfall + 591 PC + 596 Union Hall, **581 the Icefall Locks**, 595 Coppice Ride, **594
+Wallshadow Row** (Juno rejoins: `pfm_juno_join`), 593 the Arc-Lamp Mile (582's west door warps to (108,40) on 593:
+match it), and the optional 584/585/588; then 184 (Arcade 2F), 194-196 (Council Ward, Spire District, Skyport), 950
+the Edit Bay Mastery. The script's events for all of these are listed in 24_SCRIPT_CH5 "Map events needed".
 
 ## From the story editor: Script ready: Ch9 "The Iron Conclave", 2026-11-21
 **`story/27_SCRIPT_CH9.md`**, with "Map events needed (Chapter 9)" at the end (the Iron Road and Ironreach aren't built).

@@ -76,11 +76,11 @@ INVERSE probe: transition [stage 1: moves TOPSYTURVY -> (proc)] using GROWL, TOP
   [Mew 341/341 | Snorlax 461/461]
   Mew used Topsy-Turvy!
   The wild Snorlax's stats were reversed!
+## FIELD CHANGE: INVERSE -> MINDSCAPE
+  The world flipped right side up again!
   Mew moves freely in the upside-down world!
     (anim: StatUp)
   Mew's Speed rose!
-## FIELD CHANGE: INVERSE -> MINDSCAPE
-  The world flipped right side up again!
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)

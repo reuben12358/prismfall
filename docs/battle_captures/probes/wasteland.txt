@@ -52,8 +52,8 @@ WASTELAND probe: boosted move SLUDGEBOMB (baseline, no field)
 RESULT: fled/forfeit after 1 turn(s)
 
 
-WASTELAND probe: transition [stage 1: terrain Grassy -> FLOWER_GARDEN] using GRASSYTERRAIN
-==========================================================================================
+WASTELAND probe: transition [stage 1: terrain Grassy -> MEADOW] using GRASSYTERRAIN
+===================================================================================
 
 --- Battle start ---
   field: WASTELAND | weather: None | terrain: None
@@ -68,8 +68,8 @@ WASTELAND probe: transition [stage 1: terrain Grassy -> FLOWER_GARDEN] using GRA
   Mew used Grassy Terrain!
     (anim: GrassyTerrain)
   Grass grew to cover the battlefield!
-## FIELD CHANGE: WASTELAND -> FLOWER_GARDEN
-  Life took root in the blighted soil! Buds push up through the slag!
+## FIELD CHANGE: WASTELAND -> MEADOW
+  Grass took root in the blighted soil and spread across the slag! Life returns!
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)

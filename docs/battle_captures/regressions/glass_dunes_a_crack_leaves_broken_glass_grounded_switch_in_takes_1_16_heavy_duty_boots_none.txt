@@ -1,0 +1,63 @@
+LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 battle code + Prismfall plugins).
+Not a game screenshot: no EBDX visuals were rendered.
+
+CHECK Glass Dunes: broken glass is an entry hazard
+==================================================
+
+--- Battle start ---
+  field: GLASS_DUNES (stage 2) | weather: None | terrain: None
+  Oh! A wild Exploud appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLASS_DUNES
+  The glass has cooled into a vast mirror! The whole sky shines in the dunes!
+
+--- Turn 1 ---
+  [Mew 341/341 | Exploud 213/213]
+  Mew used Splash!
+  But nothing happened!
+  The wild Exploud used Hyper Voice!
+  Hyper Voice set the glass ringing!
+    HP Mew (player): 341 -> 302 / 341
+  The glass cracked! (2 more and it breaks apart)
+  Shards flew up around the wild Exploud's foes!
+    HP Mew (player): 302 -> 281 / 341
+  Flying glass caught Mew!
+  Broken glass lies scattered on the ground around your team!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 281/341 | Exploud 213/213]
+  Mew, come back!
+    << recalled: Mew (player)
+  You're in charge, Snorlax!
+    >> sent out (player): Snorlax Lv.50 [IMMUNITY]
+    HP Snorlax (player): 235 -> 220 / 235
+  Snorlax stepped on the broken glass!
+  The wild Exploud used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Snorlax 220/235 | Exploud 213/213]
+  Snorlax, switch out! Come back!
+    << recalled: Snorlax (player)
+  You're in charge, Golem!
+    >> sent out (player): Golem Lv.50 @HEAVYDUTYBOOTS [ROCKHEAD]
+  The wild Exploud used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Golem 155/155 | Exploud 213/213]
+  The wild Exploud used Splash!
+  But nothing happened!
+  Golem used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Golem 155/155 | Exploud 213/213]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 4 turn(s)

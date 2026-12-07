@@ -114,7 +114,7 @@ Mindscape [MINDSCAPE] - Gym 12 Warden Ilsa vs challenger (Lv.59)
   (end of round)
   The twisted dimensions returned to normal!
   Go for it, Lucario!
-    >> sent out (player): Lucario Lv.59 [STEADFAST]
+    >> sent out (player): Lucario Lv.59 [INNERFOCUS]
     HP Lucario (player): 169 -> 164 / 169
   Pointed stones dug into Lucario!
 
@@ -124,6 +124,7 @@ Mindscape [MINDSCAPE] - Gym 12 Warden Ilsa vs challenger (Lv.59)
     HP Reuniclus (foe): 141 -> 73 / 224
   The opposing Reuniclus used Psychic!
   The Mindscape gave the opposing Reuniclus's thoughts real shape!
+  The disciplined mind resisted the intrusion!
     HP Lucario (player): 164 -> 0 / 169
   Lucario fainted!
     xx fainted: Lucario (player)
@@ -175,6 +176,7 @@ Mindscape [MINDSCAPE] - Gym 12 Warden Ilsa vs challenger (Lv.59)
     xx fainted: Charizard (player)
   You have no more Pokémon that can fight!
   You lost against Warden Ilsa!
+  You gave $7,080 to the winner...
   battle result code: 2
   
 RESULT: player lost after 12 turn(s)

@@ -13,8 +13,8 @@ The Bleed [BLEED] - Hollow Keeper Thistle vs challenger (Lv.15)
     >> sent out (player): Growlithe Lv.15 @MAGICALSEED [FLASHFIRE]
 ## FIELD CHANGE: NONE -> BLEED
   Reality frays at the edges... The Bleed is spreading!
-  The Bleed convulses... echoes of the Underwater tear through the battlefield!
-## FIELD OVERLAY: BLEED now borrows [:UNDERWATER] (was [])
+  The Bleed convulses... echoes of the Flooded Dunes tear through the battlefield!
+## FIELD OVERLAY: BLEED now borrows [:FLOODED_DUNES] (was [])
     (anim: UseItem)
     (anim: StatUp)
   Growlithe's Special Defense rose sharply!
@@ -22,14 +22,16 @@ The Bleed [BLEED] - Hollow Keeper Thistle vs challenger (Lv.15)
 
 --- Turn 1 ---
   [Growlithe 46/46 | Morelull 35/35]
-  Growlithe used Bite!
-  The Bleed warped Bite into something stronger!
-  The water slowed Growlithe's strike...
-    HP Morelull (foe): 35 -> 31 / 35
-  It's not very effective...
+  Growlithe used Flame Wheel!
+  The flood hissed the flames down to steam...
+    HP Morelull (foe): 35 -> 14 / 35
+  It's super effective!
     [ability: Morelull (foe)'s Effect Spore]
     (anim: Poison)
   Growlithe was poisoned!
+    (anim: EatBerry)
+    HP Morelull (foe): 14 -> 24 / 35
+  The opposing Morelull restored a little HP using its Oran Berry!
   The opposing Morelull used Confuse Ray!
     (anim: Confusion)
   Growlithe became confused!
@@ -39,97 +41,95 @@ The Bleed [BLEED] - Hollow Keeper Thistle vs challenger (Lv.15)
   Growlithe was hurt by poison!
 
 --- Turn 2 ---
-  [Growlithe 41/46 POISON | Morelull 31/35]
+  [Growlithe 41/46 POISON | Morelull 24/35]
     (anim: Confusion)
   Growlithe is confused!
-  The water slowed Growlithe's strike...
-    HP Growlithe (player): 41 -> 35 / 46
+    HP Growlithe (player): 41 -> 31 / 46
   It hurt itself in its confusion!
   The opposing Morelull used Ingrain!
   The opposing Morelull planted its roots!
   (end of round)
-    HP Morelull (foe): 31 -> 33 / 35
+    HP Morelull (foe): 24 -> 26 / 35
   The opposing Morelull absorbed nutrients with its roots!
     (anim: Poison)
-    HP Growlithe (player): 35 -> 30 / 46
+    HP Growlithe (player): 31 -> 26 / 46
   Growlithe was hurt by poison!
 
 --- Turn 3 ---
-  [Growlithe 30/46 POISON | Morelull 33/35]
+  [Growlithe 26/46 POISON | Morelull 26/35]
     (anim: Confusion)
   Growlithe is confused!
   Growlithe used Bite!
   The Bleed warped Bite into something stronger!
-  The water slowed Growlithe's strike...
-    HP Morelull (foe): 33 -> 28 / 35
+    HP Morelull (foe): 26 -> 17 / 35
   It's not very effective...
   The opposing Morelull flinched and couldn't move!
   (end of round)
-    HP Morelull (foe): 28 -> 30 / 35
+    HP Morelull (foe): 17 -> 19 / 35
   The opposing Morelull absorbed nutrients with its roots!
     (anim: Poison)
-    HP Growlithe (player): 30 -> 25 / 46
+    HP Growlithe (player): 26 -> 21 / 46
   Growlithe was hurt by poison!
-  The Bleed convulses... echoes of the Cave tear through the battlefield!
-## FIELD OVERLAY: BLEED now borrows [:CAVE] (was [:UNDERWATER])
+  The Bleed convulses... echoes of the Dragon's Den tear through the battlefield!
+## FIELD OVERLAY: BLEED now borrows [:DRAGONS_DEN] (was [:FLOODED_DUNES])
+  The power of Growlithe's Fire-type moves rose!
 
 --- Turn 4 ---
-  [Growlithe 25/46 POISON | Morelull 30/35]
+  [Growlithe 21/46 POISON | Morelull 19/35]
     (anim: Confusion)
   Growlithe is confused!
-    HP Growlithe (player): 25 -> 15 / 46
+    HP Growlithe (player): 21 -> 11 / 46
   It hurt itself in its confusion!
   The opposing Morelull used Astonish!
   The Bleed warped Astonish into something stronger!
-    HP Growlithe (player): 15 -> 8 / 46
+    HP Growlithe (player): 11 -> 4 / 46
   A critical hit!
   (end of round)
-    HP Morelull (foe): 30 -> 32 / 35
+    HP Morelull (foe): 19 -> 21 / 35
   The opposing Morelull absorbed nutrients with its roots!
     (anim: Poison)
-    HP Growlithe (player): 8 -> 3 / 46
+    HP Growlithe (player): 4 -> 0 / 46
   Growlithe was hurt by poison!
-
---- Turn 5 ---
-  [Growlithe 3/46 POISON | Morelull 32/35]
-  Good job, Growlithe! Come back!
-    << recalled: Growlithe (player)
+  Growlithe fainted!
+    xx fainted: Growlithe (player)
   Go for it, Staravia!
     >> sent out (player): Staravia Lv.15 [INTIMIDATE]
     [ability: Staravia (player)'s Intimidate]
     (anim: StatDown)
   The opposing Morelull's Attack fell!
-  The opposing Morelull used Astonish!
-  It doesn't affect Staravia...
-  (end of round)
-    HP Morelull (foe): 32 -> 34 / 35
-  The opposing Morelull absorbed nutrients with its roots!
 
---- Turn 6 ---
-  [Staravia 46/46 | Morelull 34/35]
-  Staravia used Aerial Ace!
-    HP Morelull (foe): 34 -> 0 / 35
-  A critical hit!
+--- Turn 5 ---
+  [Staravia 46/46 | Morelull 21/35]
+  Staravia used Wing Attack!
+    HP Morelull (foe): 21 -> 0 / 35
   It's super effective!
+    [ability: Morelull (foe)'s Effect Spore]
+    (anim: Sleep)
+  Staravia fell asleep!
   The opposing Morelull fainted!
     xx fainted: Morelull (foe)
-  Growlithe is at the level cap (Lv. 15) and can't gain Exp. Points.
   Staravia is at the level cap (Lv. 15) and can't gain Exp. Points.
   (end of round)
-  The Bleed convulses... echoes of the Dark Crystal Cavern tear through the battlefield!
-## FIELD OVERLAY: BLEED now borrows [:DARK_CRYSTAL] (was [:CAVE])
   Hollow Keeper Thistle is about to send out Foongus. Will you switch your Pokémon?  [auto: No]
   Hollow Keeper Thistle sent out Foongus!
     >> sent out (foe): Foongus Lv.14 @ORANBERRY [EFFECTSPORE]
 
+--- Turn 6 ---
+  [Staravia 46/46 SLEEP | Foongus 45/45]
+    (anim: Sleep)
+  Staravia is fast asleep.
+  The opposing Foongus used Growth!
+    (anim: StatUp)
+  The opposing Foongus's Attack rose!
+  The opposing Foongus's Special Attack rose!
+  (end of round)
+  The Bleed convulses... echoes of the Volcanic Field tear through the battlefield!
+## FIELD OVERLAY: BLEED now borrows [:VOLCANIC] (was [:DRAGONS_DEN])
+
 --- Turn 7 ---
-  [Staravia 46/46 | Foongus 45/45]
-  Staravia used Wing Attack!
-    HP Foongus (foe): 45 -> 1 / 45
-  It's super effective!
-    (anim: EatBerry)
-    HP Foongus (foe): 1 -> 11 / 45
-  The opposing Foongus restored a little HP using its Oran Berry!
+  [Staravia 46/46 SLEEP | Foongus 45/45]
+    (anim: Sleep)
+  Staravia is fast asleep.
   The opposing Foongus used Growth!
     (anim: StatUp)
   The opposing Foongus's Attack rose!
@@ -137,57 +137,246 @@ The Bleed [BLEED] - Hollow Keeper Thistle vs challenger (Lv.15)
   (end of round)
 
 --- Turn 8 ---
-  [Staravia 46/46 | Foongus 11/45]
-  Hollow Keeper Thistle used a Super Potion.
-    HP Foongus (foe): 11 -> 45 / 45
-  The opposing Foongus's HP was restored.
-  Staravia used Aerial Ace!
-    HP Foongus (foe): 45 -> 0 / 45
+  [Staravia 46/46 SLEEP | Foongus 45/45]
+    (anim: Sleep)
+  Staravia is fast asleep.
+  The opposing Foongus used Mega Drain!
+    HP Staravia (player): 46 -> 38 / 46
+  It's not very effective...
+  Staravia had its energy drained!
+  (end of round)
+  The Bleed warped Staravia's power!
+    (anim: StatUp)
+  Staravia's Defense rose!
+  Staravia's Attack fell!
+
+--- Turn 9 ---
+  [Staravia 38/46 SLEEP | Foongus 45/45]
+  Staravia woke up!
+  Staravia used Wing Attack!
+    HP Foongus (foe): 45 -> 14 / 45
   It's super effective!
     [ability: Foongus (foe)'s Effect Spore]
-    (anim: Poison)
-  Staravia was poisoned!
+    (anim: Paralysis)
+  Staravia is paralyzed! It may be unable to move!
+    (anim: EatBerry)
+    HP Foongus (foe): 14 -> 24 / 45
+  The opposing Foongus restored a little HP using its Oran Berry!
+  The opposing Foongus used Mega Drain!
+    HP Staravia (player): 38 -> 29 / 46
+  It's not very effective...
+  Staravia had its energy drained!
+    HP Foongus (foe): 24 -> 29 / 45
+  (end of round)
+  The Bleed warped Staravia's power!
+    (anim: StatUp)
+  Staravia's Attack rose!
+  Staravia's Defense fell!
+  The Bleed convulses... echoes of the Underwater tear through the battlefield!
+## FIELD OVERLAY: BLEED now borrows [:UNDERWATER] (was [:VOLCANIC])
+
+--- Turn 10 ---
+  [Staravia 29/46 PARALYSIS | Foongus 29/45]
+  Staravia used Quick Attack!
+  The water slowed Staravia's strike...
+    HP Foongus (foe): 29 -> 18 / 45
+  The opposing Foongus used Mega Drain!
+    HP Staravia (player): 29 -> 21 / 46
+  It's not very effective...
+  Staravia had its energy drained!
+    HP Foongus (foe): 18 -> 22 / 45
+  (end of round)
+  The Bleed warped Staravia's power!
+    (anim: StatUp)
+  Staravia's Speed rose!
+  Staravia's Defense fell!
+
+--- Turn 11 ---
+  [Staravia 21/46 PARALYSIS | Foongus 22/45]
+  Staravia used Quick Attack!
+  The water slowed Staravia's strike...
+    HP Foongus (foe): 22 -> 13 / 45
+  The opposing Foongus used Mega Drain!
+    HP Staravia (player): 21 -> 11 / 46
+  It's not very effective...
+  Staravia had its energy drained!
+    HP Foongus (foe): 13 -> 18 / 45
+  (end of round)
+  The Bleed warped Staravia's power!
+    (anim: StatUp)
+  Staravia's Speed rose!
+  Staravia's Defense fell!
+  The Bleed warped the opposing Foongus's power!
+    (anim: StatUp)
+  The opposing Foongus's Defense rose!
+  The opposing Foongus's Special Attack fell!
+
+--- Turn 12 ---
+  [Staravia 11/46 PARALYSIS | Foongus 18/45]
+    (anim: Paralysis)
+  Staravia is paralyzed! It can't move!
+  The opposing Foongus used Mega Drain!
+    HP Staravia (player): 11 -> 4 / 46
+  It's not very effective...
+  Staravia had its energy drained!
+    HP Foongus (foe): 18 -> 22 / 45
+  (end of round)
+  The Bleed convulses... echoes of the Desert tear through the battlefield!
+## FIELD OVERLAY: BLEED now borrows [:DESERT] (was [:UNDERWATER])
+
+--- Turn 13 ---
+  [Staravia 4/46 PARALYSIS | Foongus 22/45]
+    (anim: Paralysis)
+  Staravia is paralyzed! It can't move!
+  The opposing Foongus used Mega Drain!
+    HP Staravia (player): 4 -> 0 / 46
+  It's not very effective...
+  Staravia fainted!
+    xx fainted: Staravia (player)
+  Staravia had its energy drained!
+    HP Foongus (foe): 22 -> 24 / 45
+  (end of round)
+  Go for it, Machop!
+    >> sent out (player): Machop Lv.15 [NOGUARD]
+
+--- Turn 14 ---
+  [Machop 50/50 | Foongus 24/45]
+  Machop used Knock Off!
+  The Bleed warped Knock Off into something stronger!
+    HP Foongus (foe): 24 -> 10 / 45
+    [ability: Foongus (foe)'s Effect Spore]
+    (anim: Sleep)
+  Machop fell asleep!
+  The opposing Foongus used Stun Spore!
+  It doesn't affect Machop...
+  (end of round)
+  The Bleed warped Machop's power!
+    (anim: StatUp)
+  Machop's Attack rose!
+  Machop's Special Defense fell!
+
+--- Turn 15 ---
+  [Machop 50/50 SLEEP | Foongus 10/45]
+  Machop, come back!
+    << recalled: Machop (player)
+  Your opponent's weak! Get 'em, Roggenrola!
+    >> sent out (player): Roggenrola Lv.15 [STURDY]
+  Hollow Keeper Thistle used a Super Potion.
+    HP Foongus (foe): 10 -> 45 / 45
+  The opposing Foongus's HP was restored.
+  (end of round)
+  The Bleed warped the opposing Foongus's power!
+    (anim: StatUp)
+  The opposing Foongus's Special Defense rose!
+  The opposing Foongus's Special Attack fell!
+  The Bleed convulses... echoes of the Stormfront tear through the battlefield!
+## FIELD OVERLAY: BLEED now borrows [:STORMFRONT] (was [:DESERT])
+
+--- Turn 16 ---
+  [Roggenrola 46/46 | Foongus 45/45]
+  Roggenrola used Headbutt!
+  The Bleed warped Headbutt into something stronger!
+    HP Foongus (foe): 45 -> 31 / 45
+  The opposing Foongus flinched and couldn't move!
+  (end of round)
+
+--- Turn 17 ---
+  [Roggenrola 46/46 | Foongus 31/45]
+  Roggenrola used Rock Blast!
+    HP Foongus (foe): 31 -> 22 / 45
+    HP Foongus (foe): 22 -> 13 / 45
+    HP Foongus (foe): 13 -> 4 / 45
+  Hit 3 times!
+  The opposing Foongus used Stun Spore!
+    (anim: Paralysis)
+  Roggenrola is paralyzed! It may be unable to move!
+  (end of round)
+
+--- Turn 18 ---
+  [Roggenrola 46/46 PARALYSIS | Foongus 4/45]
+  The opposing Foongus used Astonish!
+  The Bleed warped Astonish into something stronger!
+    HP Roggenrola (player): 46 -> 38 / 46
+  Roggenrola used Rock Blast!
+    HP Foongus (foe): 4 -> 0 / 45
   The opposing Foongus fainted!
     xx fainted: Foongus (foe)
+  Hit 1 time!
+  Roggenrola is at the level cap (Lv. 15) and can't gain Exp. Points.
+  Machop is at the level cap (Lv. 15) and can't gain Exp. Points.
   (end of round)
-    (anim: Poison)
-    HP Staravia (player): 46 -> 41 / 46
-  Staravia was hurt by poison!
+  The Bleed convulses... echoes of the Colosseum tear through the battlefield!
+## FIELD OVERLAY: BLEED now borrows [:COLOSSEUM] (was [:STORMFRONT])
   Hollow Keeper Thistle is about to send out Lowmarsh. Will you switch your Pokémon?  [auto: No]
   Hollow Keeper Thistle sent out Lowmarsh!
     >> sent out (foe): Lowmarsh Lv.15 @SITRUSBERRY [NATURALCURE]
 
---- Turn 9 ---
-  [Staravia 41/46 POISON | Lowmarsh 40/40]
-  Staravia used Aerial Ace!
-    HP Lowmarsh (foe): 40 -> 4 / 40
-  It's super effective!
+--- Turn 19 ---
+  [Roggenrola 38/46 PARALYSIS | Lowmarsh 40/40]
+  The opposing Lowmarsh used Confuse Ray!
+    (anim: Confusion)
+  Roggenrola became confused!
+    (anim: Confusion)
+  Roggenrola is confused!
+  Roggenrola used Rock Blast!
+    HP Lowmarsh (foe): 40 -> 29 / 40
+    HP Lowmarsh (foe): 29 -> 17 / 40
     (anim: EatBerry)
-    HP Lowmarsh (foe): 4 -> 14 / 40
+    HP Lowmarsh (foe): 17 -> 27 / 40
   The opposing Lowmarsh restored its health using its Sitrus Berry!
-  The opposing Lowmarsh used Leech Seed!
-  Staravia was seeded!
+  Hit 2 times!
   (end of round)
-    (anim: LeechSeed)
-    HP Staravia (player): 41 -> 36 / 46
-  Staravia's health is sapped by Leech Seed!
-    HP Lowmarsh (foe): 14 -> 19 / 40
-    (anim: Poison)
-    HP Staravia (player): 36 -> 31 / 46
-  Staravia was hurt by poison!
-  The Bleed convulses... echoes of the Mindscape tear through the battlefield!
-## FIELD OVERLAY: BLEED now borrows [:MINDSCAPE] (was [:DARK_CRYSTAL])
 
---- Turn 10 ---
-  [Staravia 31/46 POISON | Lowmarsh 19/40]
-  Staravia used Aerial Ace!
-    HP Lowmarsh (foe): 19 -> 0 / 40
-  It's super effective!
+--- Turn 20 ---
+  [Roggenrola 38/46 PARALYSIS | Lowmarsh 27/40]
+  The opposing Lowmarsh used Astonish!
+    HP Roggenrola (player): 38 -> 30 / 46
+  Roggenrola flinched and couldn't move!
+  (end of round)
+
+--- Turn 21 ---
+  [Roggenrola 30/46 PARALYSIS | Lowmarsh 27/40]
+  The opposing Lowmarsh used Astonish!
+    HP Roggenrola (player): 30 -> 22 / 46
+    (anim: Confusion)
+  Roggenrola is confused!
+  Roggenrola used Rock Blast!
+    HP Lowmarsh (foe): 27 -> 16 / 40
+    HP Lowmarsh (foe): 16 -> 4 / 40
+  Hit 2 times!
+  (end of round)
+  The Bleed warped the opposing Lowmarsh's power!
+    (anim: StatUp)
+  The opposing Lowmarsh's Special Defense rose!
+  The opposing Lowmarsh's Defense fell!
+  The Bleed convulses... echoes of the Wildfire tear through the battlefield!
+## FIELD OVERLAY: BLEED now borrows [:WILDFIRE] (was [:COLOSSEUM])
+
+--- Turn 22 ---
+  [Roggenrola 22/46 PARALYSIS | Lowmarsh 4/40]
+  The opposing Lowmarsh used Astonish!
+    HP Roggenrola (player): 22 -> 14 / 46
+  Roggenrola snapped out of its confusion.
+  Roggenrola used Rock Blast!
+  Roggenrola's attack missed!
+  (end of round)
+  The Bleed warped Roggenrola's power!
+    (anim: StatUp)
+  Roggenrola's Defense rose!
+  Roggenrola's Special Defense fell!
+
+--- Turn 23 ---
+  [Roggenrola 14/46 PARALYSIS | Lowmarsh 4/40]
+  The opposing Lowmarsh used Astonish!
+    HP Roggenrola (player): 14 -> 9 / 46
+  Roggenrola used Rock Blast!
+    HP Lowmarsh (foe): 4 -> 0 / 40
   The opposing Lowmarsh fainted!
     xx fainted: Lowmarsh (foe)
+  Hit 1 time!
   You defeated Hollow Keeper Thistle!
   Lowmarsh is glass now. Remember that when you sleep.
   You got $1,200 for winning!
   battle result code: 1
   
-RESULT: player won after 9 turn(s)
+RESULT: player won after 22 turn(s)

@@ -7,10 +7,12 @@ Corrosive Mire [CORROSIVE_MIRE] - Gym 6 Warden Corvin vs challenger (Lv.35)
 --- Battle start ---
   field: CORROSIVE_MIRE | weather: None | terrain: None
   You are challenged by Warden Corvin!
-  Warden Corvin sent out Weezing!
+  Warden Corvin sent out Weezing and Crobat!
     >> sent out (foe): Weezing Lv.33 @BLACKSLUDGE [LEVITATE]
-  Go! Magmar!
+    >> sent out (foe): Crobat Lv.33 @SITRUSBERRY [INNERFOCUS]
+  Go! Magmar and Pidgeot!
     >> sent out (player): Magmar Lv.35 @SYNTHETICSEED [FLAMEBODY]
+    >> sent out (player): Pidgeot Lv.35 [KEENEYE]
 ## FIELD CHANGE: NONE -> CORROSIVE_MIRE
   Toxic sludge bubbles underfoot... the air reeks of corrosion.
     (anim: UseItem)
@@ -21,283 +23,199 @@ Corrosive Mire [CORROSIVE_MIRE] - Gym 6 Warden Corvin vs challenger (Lv.35)
   Magmar's Special Attack rose!
 
 --- Turn 1 ---
-  [Magmar 101/101 POISON | Weezing 95/95]
-  Magmar used Lava Plume!
+  [Magmar 101/101 POISON | Weezing 95/95 | Pidgeot 113/113 | Crobat 109/109]
+  The opposing Crobat used Cross Poison!
+  The opposing Crobat drew the mire's poison into the attack!
+    HP Pidgeot (player): 113 -> 63 / 113
+  Pidgeot used Air Slash!
+    HP Weezing (foe): 95 -> 60 / 95
+  Magmar used Fire Punch!
   The marsh gas flared up with the flames!
-    HP Weezing (foe): 95 -> 3 / 95
+    HP Crobat (foe): 109 -> 22 / 109
   The marsh gas is burning off... (1 more)
-  The opposing Weezing used Toxic Spikes!
-  Poison spikes were scattered all around your team's feet!
+    (anim: EatBerry)
+    HP Crobat (foe): 22 -> 49 / 109
+  The opposing Crobat restored its health using its Sitrus Berry!
+  The opposing Weezing used Sludge!
+  The opposing Weezing drew the mire's poison into the attack!
+    HP Pidgeot (player): 63 -> 0 / 113
+  Pidgeot fainted!
+    xx fainted: Pidgeot (player)
   (end of round)
     (anim: UseItem)
-    HP Weezing (foe): 3 -> 8 / 95
+    HP Weezing (foe): 60 -> 65 / 95
   The opposing Weezing restored a little HP using its Black Sludge!
     (anim: Poison)
     HP Magmar (player): 101 -> 89 / 101
   Magmar was hurt by poison!
+  The mire nourished the opposing Crobat.
+    HP Crobat (foe): 49 -> 56 / 109
   The mire nourished the opposing Weezing.
-    HP Weezing (foe): 8 -> 14 / 95
+    HP Weezing (foe): 65 -> 71 / 95
+  Go for it, Graveler!
+    >> sent out (player): Graveler Lv.35 [ROCKHEAD]
 
 --- Turn 2 ---
-  [Magmar 89/101 POISON | Weezing 14/95]
-  Warden Corvin used a Hyper Potion.
-    HP Weezing (foe): 14 -> 95 / 95
-  The opposing Weezing's HP was restored.
-  Magmar used Thunder Punch!
-    HP Weezing (foe): 95 -> 69 / 95
+  [Magmar 89/101 POISON | Weezing 71/95 | Graveler 94/94 | Crobat 56/109]
+  The opposing Crobat used Cross Poison!
+  The opposing Crobat drew the mire's poison into the attack!
+    HP Graveler (player): 94 -> 85 / 94
+  It's not very effective...
+  Magmar used Fire Punch!
+  The marsh gas flared up with the flames!
+    HP Crobat (foe): 56 -> 0 / 109
+## FIELD CHANGE: CORROSIVE_MIRE -> WASTELAND
+  The marsh gas burned off in one roaring flare! Scorched slag is all that's left!
+  The opposing Crobat fainted!
+    xx fainted: Crobat (foe)
+  Magmar is at the level cap (Lv. 35) and can't gain Exp. Points.
+  Graveler is at the level cap (Lv. 35) and can't gain Exp. Points.
+  The opposing Weezing used Strange Steam!
+    HP Graveler (player): 85 -> 24 / 94
+  Graveler used Fire Punch!
+    HP Weezing (foe): 71 -> 51 / 95
   (end of round)
     (anim: UseItem)
-    HP Weezing (foe): 69 -> 74 / 95
+    HP Weezing (foe): 51 -> 56 / 95
   The opposing Weezing restored a little HP using its Black Sludge!
     (anim: Poison)
     HP Magmar (player): 89 -> 77 / 101
   Magmar was hurt by poison!
-  The mire nourished the opposing Weezing.
-    HP Weezing (foe): 74 -> 80 / 95
-
---- Turn 3 ---
-  [Magmar 77/101 POISON | Weezing 80/95]
-  Magmar used Lava Plume!
-  The marsh gas flared up with the flames!
-    HP Weezing (foe): 80 -> 0 / 95
-  The opposing Weezing fainted!
-    xx fainted: Weezing (foe)
-## FIELD CHANGE: CORROSIVE_MIRE -> WASTELAND
-  The marsh gas burned off in one roaring flare! Scorched slag is all that's left!
-  Magmar is at the level cap (Lv. 35) and can't gain Exp. Points.
-  (end of round)
-    (anim: Poison)
-    HP Magmar (player): 77 -> 65 / 101
-  Magmar was hurt by poison!
-  Warden Corvin is about to send out Drapion. Will you switch your Pokémon?  [auto: No]
   Warden Corvin sent out Drapion!
     >> sent out (foe): Drapion Lv.34 @SCOPELENS [SNIPER]
 
+--- Turn 3 ---
+  [Magmar 77/101 POISON | Weezing 56/95 | Graveler 24/94 | Drapion 101/101]
+  Magmar used Fire Punch!
+    HP Drapion (foe): 101 -> 55 / 101
+    (anim: Burn)
+  The opposing Drapion was burned!
+  The opposing Drapion used Crunch!
+    HP Graveler (player): 24 -> 8 / 94
+    (anim: StatDown)
+  Graveler's Defense fell!
+  The opposing Weezing used Strange Steam!
+    HP Graveler (player): 8 -> 0 / 94
+  Graveler fainted!
+    xx fainted: Graveler (player)
+  (end of round)
+    (anim: UseItem)
+    HP Weezing (foe): 56 -> 61 / 95
+  The opposing Weezing restored a little HP using its Black Sludge!
+    (anim: Poison)
+    HP Magmar (player): 77 -> 65 / 101
+  Magmar was hurt by poison!
+    (anim: Burn)
+    HP Drapion (foe): 55 -> 49 / 101
+  The opposing Drapion was hurt by its burn!
+  Go for it, Vaporeon!
+    >> sent out (player): Vaporeon Lv.35 [WATERABSORB]
+
 --- Turn 4 ---
-  [Magmar 65/101 POISON | Drapion 101/101]
+  [Magmar 65/101 POISON | Weezing 61/95 | Vaporeon 146/146 | Drapion 49/101 BURN]
+  Warden Corvin used a Hyper Potion.
+    HP Drapion (foe): 49 -> 101 / 101
+  The opposing Drapion's HP was restored.
   Magmar used Lava Plume!
-    HP Drapion (foe): 101 -> 0 / 101
-  A critical hit!
-  The opposing Drapion fainted!
-    xx fainted: Drapion (foe)
+    HP Vaporeon (player): 146 -> 125 / 146
+    HP Weezing (foe): 61 -> 7 / 95
+    HP Drapion (foe): 101 -> 49 / 101
+  It's not very effective on Vaporeon...
+  Vaporeon used Scald!
+    HP Weezing (foe): 7 -> 0 / 95
+  The opposing Weezing fainted!
+    xx fainted: Weezing (foe)
+  Vaporeon is at the level cap (Lv. 35) and can't gain Exp. Points.
   (end of round)
     (anim: Poison)
     HP Magmar (player): 65 -> 53 / 101
   Magmar was hurt by poison!
-  Warden Corvin is about to send out Crobat. Will you switch your Pokémon?  [auto: No]
-  Warden Corvin sent out Crobat!
-    >> sent out (foe): Crobat Lv.33 @SITRUSBERRY [INNERFOCUS]
-
---- Turn 5 ---
-  [Magmar 53/101 POISON | Crobat 109/109]
-  The opposing Crobat used Bite!
-    HP Magmar (player): 53 -> 30 / 101
-  Magmar used Fire Punch!
-    HP Crobat (foe): 109 -> 42 / 109
-    (anim: EatBerry)
-    HP Crobat (foe): 42 -> 69 / 109
-  The opposing Crobat restored its health using its Sitrus Berry!
-  (end of round)
-    (anim: Poison)
-    HP Magmar (player): 30 -> 18 / 101
-  Magmar was hurt by poison!
-
---- Turn 6 ---
-  [Magmar 18/101 POISON | Crobat 69/109]
-  The opposing Crobat used Bite!
-    HP Magmar (player): 18 -> 0 / 101
-  Magmar fainted!
-    xx fainted: Magmar (player)
-  (end of round)
-  Go for it, Ampharos!
-    >> sent out (player): Ampharos Lv.35 [STATIC]
-    (anim: Poison)
-  Ampharos was poisoned by the poison spikes!
-    HP Ampharos (player): 118 -> 111 / 118
-  The corroded spikes ate into Ampharos!
-
---- Turn 7 ---
-  [Ampharos 111/118 POISON | Crobat 69/109]
-  The opposing Crobat used Supersonic!
-    (anim: Confusion)
-  Ampharos became confused!
-    (anim: Confusion)
-  Ampharos is confused!
-    HP Ampharos (player): 111 -> 98 / 118
-  It hurt itself in its confusion!
-  (end of round)
-    (anim: Poison)
-    HP Ampharos (player): 98 -> 84 / 118
-  Ampharos was hurt by poison!
-
---- Turn 8 ---
-  [Ampharos 84/118 POISON | Crobat 69/109]
-  The opposing Crobat used Bite!
-    HP Ampharos (player): 84 -> 68 / 118
-    (anim: Confusion)
-  Ampharos is confused!
-    HP Ampharos (player): 68 -> 55 / 118
-  It hurt itself in its confusion!
-  (end of round)
-    (anim: Poison)
-    HP Ampharos (player): 55 -> 41 / 118
-  Ampharos was hurt by poison!
-
---- Turn 9 ---
-  [Ampharos 41/118 POISON | Crobat 69/109]
-  The opposing Crobat used Bite!
-    HP Ampharos (player): 41 -> 23 / 118
-    (anim: Confusion)
-  Ampharos is confused!
-    HP Ampharos (player): 23 -> 10 / 118
-  It hurt itself in its confusion!
-  (end of round)
-    (anim: Poison)
-    HP Ampharos (player): 10 -> 0 / 118
-  Ampharos was hurt by poison!
-  Ampharos fainted!
-    xx fainted: Ampharos (player)
-  Go for it, Pidgeot!
-    >> sent out (player): Pidgeot Lv.35 [KEENEYE]
-
---- Turn 10 ---
-  [Pidgeot 113/113 | Crobat 69/109]
-  The opposing Crobat used Cross Poison!
-  Toxic slag bubbled up with Cross Poison!
-    HP Pidgeot (player): 113 -> 73 / 113
-  Pidgeot used Facade!
-    HP Crobat (foe): 69 -> 37 / 109
-  (end of round)
-
---- Turn 11 ---
-  [Pidgeot 73/113 | Crobat 37/109]
-  The opposing Crobat used Cross Poison!
-  Toxic slag bubbled up with Cross Poison!
-    HP Pidgeot (player): 73 -> 31 / 113
-  Pidgeot used Aerial Ace!
-    HP Crobat (foe): 37 -> 8 / 109
-  (end of round)
-
---- Turn 12 ---
-  [Pidgeot 31/113 | Crobat 8/109]
-  Warden Corvin used a Hyper Potion.
-    HP Crobat (foe): 8 -> 109 / 109
-  The opposing Crobat's HP was restored.
-  Pidgeot used Aerial Ace!
-    HP Crobat (foe): 109 -> 76 / 109
-  (end of round)
-
---- Turn 13 ---
-  [Pidgeot 31/113 | Crobat 76/109]
-  The opposing Crobat used Cross Poison!
-  Toxic slag bubbled up with Cross Poison!
-    HP Pidgeot (player): 31 -> 0 / 113
-  Pidgeot fainted!
-    xx fainted: Pidgeot (player)
-  (end of round)
-  Go for it, Vaporeon!
-    >> sent out (player): Vaporeon Lv.35 [WATERABSORB]
-    (anim: Poison)
-  Vaporeon was poisoned by the poison spikes!
-    HP Vaporeon (player): 146 -> 137 / 146
-  The corroded spikes ate into Vaporeon!
-
---- Turn 14 ---
-  [Vaporeon 137/146 POISON | Crobat 76/109]
-  The opposing Crobat used Bite!
-    HP Vaporeon (player): 137 -> 112 / 146
-  Vaporeon used Water Pulse!
-    HP Crobat (foe): 76 -> 36 / 109
-  (end of round)
-    (anim: Poison)
-    HP Vaporeon (player): 112 -> 94 / 146
-  Vaporeon was hurt by poison!
-
---- Turn 15 ---
-  [Vaporeon 94/146 POISON | Crobat 36/109]
-  The opposing Crobat used Bite!
-    HP Vaporeon (player): 94 -> 72 / 146
-  Vaporeon used Scald!
-    HP Crobat (foe): 36 -> 0 / 109
-  The opposing Crobat fainted!
-    xx fainted: Crobat (foe)
-  Vaporeon is at the level cap (Lv. 35) and can't gain Exp. Points.
-  (end of round)
-    (anim: Poison)
-    HP Vaporeon (player): 72 -> 54 / 146
-  Vaporeon was hurt by poison!
-  Warden Corvin is about to send out Amoonguss. Will you switch your Pokémon?  [auto: No]
+    (anim: Burn)
+    HP Drapion (foe): 49 -> 43 / 101
+  The opposing Drapion was hurt by its burn!
   Warden Corvin sent out Amoonguss!
     >> sent out (foe): Amoonguss Lv.34 @BLACKSLUDGE [EFFECTSPORE]
 
---- Turn 16 ---
-  [Vaporeon 54/146 POISON | Amoonguss 131/131]
-  Vaporeon used Scald!
-    HP Amoonguss (foe): 131 -> 104 / 131
-  It's not very effective...
-  The opposing Amoonguss used Venoshock!
-  Toxic slag bubbled up with Venoshock!
-    HP Vaporeon (player): 54 -> 0 / 146
-  Vaporeon fainted!
-    xx fainted: Vaporeon (player)
-  (end of round)
-    (anim: UseItem)
-    HP Amoonguss (foe): 104 -> 112 / 131
-  The opposing Amoonguss restored a little HP using its Black Sludge!
-  Go for it, Graveler!
-    >> sent out (player): Graveler Lv.35 [ROCKHEAD]
-    (anim: Poison)
-  Graveler was poisoned by the poison spikes!
-    HP Graveler (player): 94 -> 93 / 94
-  The corroded spikes ate into Graveler!
-
---- Turn 17 ---
-  [Graveler 93/94 POISON | Amoonguss 112/131]
-  Graveler used Rock Slide!
-    HP Amoonguss (foe): 112 -> 67 / 131
-  The opposing Amoonguss used Giga Drain!
-    HP Graveler (player): 93 -> 0 / 94
+--- Turn 5 ---
+  [Magmar 53/101 POISON | Amoonguss 131/131 | Vaporeon 125/146 | Drapion 43/101 BURN]
+  Magmar used Fire Punch!
+    HP Amoonguss (foe): 131 -> 0 / 131
   It's super effective!
-  Graveler fainted!
-    xx fainted: Graveler (player)
-  Graveler had its energy drained!
-    HP Amoonguss (foe): 67 -> 114 / 131
+  The opposing Amoonguss fainted!
+    xx fainted: Amoonguss (foe)
+  The opposing Drapion used Poison Fang!
+  Toxic slag bubbled up with Poison Fang!
+    HP Vaporeon (player): 125 -> 104 / 146
+  Vaporeon used Water Pulse!
+    HP Drapion (foe): 43 -> 1 / 101
+  (end of round)
+    (anim: Poison)
+    HP Magmar (player): 53 -> 41 / 101
+  Magmar was hurt by poison!
+    (anim: Burn)
+    HP Drapion (foe): 1 -> 0 / 101
+  The opposing Drapion was hurt by its burn!
+  The opposing Drapion fainted!
+    xx fainted: Drapion (foe)
+  Warden Corvin sent out Ward!
+    >> sent out (foe): Ward Lv.35 @BLACKSLUDGE [MERCILESS]
+
+--- Turn 6 ---
+  [Magmar 41/101 POISON | Ward 90/90 | Vaporeon 104/146]
+  Magmar used Fire Punch!
+    HP Ward (foe): 90 -> 72 / 90
+  It's not very effective...
+  Vaporeon used Scald!
+    HP Ward (foe): 72 -> 56 / 90
+  It's not very effective...
+  The opposing Ward used Liquidation!
+    HP Magmar (player): 41 -> 0 / 101
+  A critical hit!
+  It's super effective!
+  Magmar fainted!
+    xx fainted: Magmar (player)
   (end of round)
     (anim: UseItem)
-    HP Amoonguss (foe): 114 -> 122 / 131
-  The opposing Amoonguss restored a little HP using its Black Sludge!
-  Go for it, Hariyama!
-    >> sent out (player): Hariyama Lv.35 [THICKFAT]
-    (anim: Poison)
-  Hariyama was poisoned by the poison spikes!
-    HP Hariyama (player): 156 -> 146 / 156
-  The corroded spikes ate into Hariyama!
+    HP Ward (foe): 56 -> 61 / 90
+  The opposing Ward restored a little HP using its Black Sludge!
+  You're in charge, Ampharos!
+    >> sent out (player): Ampharos Lv.35 [STATIC]
 
---- Turn 18 ---
-  [Hariyama 146/156 POISON | Amoonguss 122/131]
-  Hariyama used Knock Off!
-    HP Amoonguss (foe): 122 -> 81 / 131
-  The opposing Amoonguss dropped its Black Sludge!
-  The opposing Amoonguss used Venoshock!
-  Toxic slag bubbled up with Venoshock!
-    HP Hariyama (player): 146 -> 59 / 156
+--- Turn 7 ---
+  [Ampharos 118/118 | Ward 61/90 | Vaporeon 104/146]
+  Vaporeon used Scald!
+    HP Ward (foe): 61 -> 46 / 90
+  It's not very effective...
+  Ampharos used Signal Beam!
+    HP Ward (foe): 46 -> 36 / 90
+  It's not very effective...
+    (anim: Confusion)
+  The opposing Ward became confused!
+    (anim: Confusion)
+  The opposing Ward is confused!
+  The opposing Ward used Toxic!
+    (anim: Toxic)
+  Ampharos was badly poisoned!
   (end of round)
-    (anim: Poison)
-    HP Hariyama (player): 59 -> 40 / 156
-  Hariyama was hurt by poison!
+    (anim: UseItem)
+    HP Ward (foe): 36 -> 41 / 90
+  The opposing Ward restored a little HP using its Black Sludge!
+    (anim: Toxic)
+    HP Ampharos (player): 118 -> 111 / 118
+  Ampharos was hurt by poison!
 
---- Turn 19 ---
-  [Hariyama 40/156 POISON | Amoonguss 81/131]
-  Hariyama used Knock Off!
-    HP Amoonguss (foe): 81 -> 51 / 131
-  The opposing Amoonguss used Venoshock!
-  Toxic slag bubbled up with Venoshock!
-    HP Hariyama (player): 40 -> 0 / 156
-  Hariyama fainted!
-    xx fainted: Hariyama (player)
-  You have no more Pokémon that can fight!
-  You lost against Warden Corvin!
-  You gave $2,240 to the winner...
-  battle result code: 2
+--- Turn 8 ---
+  [Ampharos 111/118 POISON | Ward 41/90 | Vaporeon 104/146]
+  Vaporeon used Shadow Ball!
+    HP Ward (foe): 41 -> 21 / 90
+  Ampharos used Power Gem!
+    HP Ward (foe): 21 -> 0 / 90
+  The opposing Ward fainted!
+    xx fainted: Ward (foe)
+  Ampharos is at the level cap (Lv. 35) and can't gain Exp. Points.
+  You defeated Warden Corvin!
+  Hmph. Clean work. The mire doesn't give that compliment often.
+  You got $3,500 for winning!
+  battle result code: 1
   
-RESULT: player lost after 18 turn(s)
+RESULT: player won after 7 turn(s)

@@ -100,49 +100,6 @@ DARK_CRYSTAL probe: transition [stage 1: moves AURORABEAM/SIGNALBEAM/FLASHCANNON
 RESULT: fled/forfeit after 3 turn(s)
 
 
-DARK_CRYSTAL probe: transition [stage 1: weather Sun/HarshSun -> CRYSTAL_CAVERN] using SUNNYDAY
-===============================================================================================
-
---- Battle start ---
-  field: DARK_CRYSTAL | weather: None | terrain: None
-  Oh! A wild Snorlax appeared!
-  Go! Mew!
-    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
-## FIELD CHANGE: NONE -> DARK_CRYSTAL
-  Darkness fills the cavern. The crystals have gone black...
-
---- Turn 1 ---
-  [Mew 341/341 | Snorlax 461/461]
-  Mew used Sunny Day!
-  The sunlight turned harsh!
-## FIELD CHANGE: DARK_CRYSTAL -> CRYSTAL_CAVERN
-  Sunlight rekindled the crystals!
-  The crystals glow a deep ocean blue.
-  The wild Snorlax used Splash!
-  But nothing happened!
-  (end of round)
-    (anim: Sun)
-  The sunlight is strong.
-  The crystals shifted to vivid green!
-
---- Turn 2 ---
-  [Mew 341/341 | Snorlax 461/461]
-  Mew used Splash!
-  But nothing happened!
-  The wild Snorlax used Splash!
-  But nothing happened!
-  (end of round)
-    (anim: Sun)
-  The sunlight is strong.
-  The crystals shifted to amethyst!
-
---- Turn 3 ---
-  [Mew 341/341 | Snorlax 461/461]
-  battle result code: 3
-  
-RESULT: fled/forfeit after 2 turn(s)
-
-
 DARK_CRYSTAL probe: transition [stage 1: moves EXPLOSION/SELFDESTRUCT/MISTYEXPLOSION -> CAVE] using EXPLOSION
 =============================================================================================================
 

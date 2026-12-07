@@ -53,8 +53,8 @@ UNDERWATER probe: boosted move WATERPULSE (baseline, no field)
 RESULT: fled/forfeit after 1 turn(s)
 
 
-UNDERWATER probe: transition [stage 1: moves DIVE/BOUNCE/FLY... -> WATER_SURFACE] using DIVE
-============================================================================================
+UNDERWATER probe: transition [stage 1: moves DIVE -> WATER_SURFACE] using DIVE
+==============================================================================
 
 --- Battle start ---
   field: UNDERWATER | weather: None | terrain: None
@@ -68,8 +68,6 @@ UNDERWATER probe: transition [stage 1: moves DIVE/BOUNCE/FLY... -> WATER_SURFACE
   [Mew 341/341 | Snorlax 461/461]
   Mew used Dive!
   Mew hid underwater!
-## FIELD CHANGE: UNDERWATER -> WATER_SURFACE
-  The battle burst back up to the surface!
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)
@@ -77,17 +75,16 @@ UNDERWATER probe: transition [stage 1: moves DIVE/BOUNCE/FLY... -> WATER_SURFACE
 --- Turn 2 ---
   [Mew 341/341 | Snorlax 461/461]
   Mew used Dive!
-  Mew rode the waves into the attack!
-  Mew burst up from the deep!
-    HP Snorlax (foe): 461 -> 249 / 461
-## FIELD CHANGE: WATER_SURFACE -> UNDERWATER
-  The battle plunged beneath the waves!
+  Mew surged through the deep!
+    HP Snorlax (foe): 461 -> 273 / 461
+## FIELD CHANGE: UNDERWATER -> WATER_SURFACE
+  The battle burst back up to the surface!
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)
 
 --- Turn 3 ---
-  [Mew 341/341 | Snorlax 249/461]
+  [Mew 341/341 | Snorlax 273/461]
   Mew used Splash!
   But nothing happened!
   The wild Snorlax used Splash!
@@ -95,14 +92,14 @@ UNDERWATER probe: transition [stage 1: moves DIVE/BOUNCE/FLY... -> WATER_SURFACE
   (end of round)
 
 --- Turn 4 ---
-  [Mew 341/341 | Snorlax 249/461]
+  [Mew 341/341 | Snorlax 273/461]
   battle result code: 3
   
 RESULT: fled/forfeit after 3 turn(s)
 
 
-UNDERWATER probe: transition [stage 1: moves SLUDGEWAVE x2 -> CORROSIVE_MIRE] using SLUDGEWAVE, SLUDGEWAVE
-==========================================================================================================
+UNDERWATER probe: transition [stage 1: moves BOUNCE/FLY -> WATER_SURFACE] using BOUNCE
+======================================================================================
 
 --- Battle start ---
   field: UNDERWATER | weather: None | terrain: None
@@ -114,25 +111,24 @@ UNDERWATER probe: transition [stage 1: moves SLUDGEWAVE x2 -> CORROSIVE_MIRE] us
 
 --- Turn 1 ---
   [Mew 341/341 | Snorlax 461/461]
-  Mew used Sludge Wave!
-    HP Snorlax (foe): 461 -> 393 / 461
-  A toxic cloud is spreading through the water... (1 more)
+  Mew used Bounce!
+  Mew sprang up!
+## FIELD CHANGE: UNDERWATER -> WATER_SURFACE
+  The battle burst back up to the surface!
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)
 
 --- Turn 2 ---
-  [Mew 341/341 | Snorlax 393/461]
-  Mew used Sludge Wave!
-    HP Snorlax (foe): 393 -> 297 / 461
-## FIELD CHANGE: UNDERWATER -> CORROSIVE_MIRE
-  The water turned black with toxins! The battle surfaced into a bubbling mire!
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Bounce!
+    HP Snorlax (foe): 461 -> 371 / 461
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)
 
 --- Turn 3 ---
-  [Mew 341/341 | Snorlax 297/461]
+  [Mew 341/341 | Snorlax 371/461]
   Mew used Splash!
   But nothing happened!
   The wild Snorlax used Splash!
@@ -140,7 +136,7 @@ UNDERWATER probe: transition [stage 1: moves SLUDGEWAVE x2 -> CORROSIVE_MIRE] us
   (end of round)
 
 --- Turn 4 ---
-  [Mew 341/341 | Snorlax 297/461]
+  [Mew 341/341 | Snorlax 371/461]
   battle result code: 3
   
 RESULT: fled/forfeit after 3 turn(s)

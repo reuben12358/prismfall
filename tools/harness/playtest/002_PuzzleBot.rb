@@ -163,7 +163,7 @@ module PlayBot
     alias puz_drive_plan drive_plan unless method_defined?(:puz_drive_plan)
     def drive_plan
       step = plan[@step]
-      return puz_drive_plan if !step || ![:use_from, :ride, :shot].include?(step[0])
+      return puz_drive_plan if @rewind || @reinstall || !step || ![:use_from, :ride, :shot].include?(step[0])   # blackouts first
       kind, map = step
       if @step_start == 0
         @step_start = @frame

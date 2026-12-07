@@ -1,0 +1,98 @@
+LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 battle code + Prismfall plugins).
+Not a game screenshot: no EBDX visuals were rendered.
+
+CHECK Glass Dunes: a crack survives the cooling
+===============================================
+
+--- Battle start ---
+  field: GLASS_DUNES | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.50 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLASS_DUNES
+  The dunes have fused into glass! Steam rises from every hollow!
+
+--- Turn 1 ---
+  [Mew 175/175 | Snorlax 461/461]
+  Mew used Earthquake!
+    HP Snorlax (foe): 461 -> 430 / 461
+  The glass cracked! (2 more and it breaks apart)
+  Shards flew up around Mew's foes!
+    HP Snorlax (foe): 430 -> 401 / 461
+  Flying glass caught the wild Snorlax!
+  Broken glass lies scattered on the ground around the opposing team!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 175/175 | Snorlax 401/461]
+  Mew used Calm Mind!
+    (anim: StatUp)
+  Mew's Special Attack rose!
+  Mew's Special Defense rose!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The steam is thinning... the glass is starting to cool.
+
+--- Turn 3 ---
+  [Mew 175/175 | Snorlax 401/461]
+  Mew used Calm Mind!
+    (anim: StatUp)
+  Mew's Special Attack rose!
+  Mew's Special Defense rose!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The glass has almost cooled. The sky is beginning to shine in it...
+
+--- Turn 4 ---
+  [Mew 175/175 | Snorlax 401/461]
+  Mew used Calm Mind!
+    (anim: StatUp)
+  Mew's Special Attack rose!
+  Mew's Special Defense rose!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+## FIELD STAGE: GLASS_DUNES is now stage 2
+  The glass dunes have cooled! The steam has cleared, and the whole sky shines in the glass!
+
+--- Turn 5 ---
+  [Mew 175/175 | Snorlax 401/461]
+  Mew used Boomburst!
+  Boomburst set the glass ringing!
+    HP Snorlax (foe): 401 -> 332 / 461
+  The glass cracked! (1 more and it breaks apart)
+  Shards flew up around Mew's foes!
+    HP Snorlax (foe): 332 -> 303 / 461
+  Flying glass caught the wild Snorlax!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 6 ---
+  [Mew 175/175 | Snorlax 303/461]
+  Mew used Boomburst!
+  Boomburst set the glass ringing!
+    HP Snorlax (foe): 303 -> 215 / 461
+## FIELD CHANGE: GLASS_DUNES -> DESERT
+  The glass dunes shattered into a thousand pieces and sank back into the dunes!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 7 ---
+  [Mew 175/175 | Snorlax 215/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 8 ---
+  [Mew 175/175 | Snorlax 215/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 7 turn(s)

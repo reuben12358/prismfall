@@ -153,9 +153,9 @@ Crystal Cavern [CRYSTAL_CAVERN] - Gym 13 Warden Bastian vs challenger (Lv.63)
   The opposing Golem used Earthquake!
     HP Magnezone (player): 163 -> 0 / 180
   It's super effective!
+  The crystals are cracking! (2 more)
   Magnezone fainted!
     xx fainted: Magnezone (player)
-  The crystals are cracking! (2 more)
   (end of round)
   The crystals flared a fiery red!
   Just a little more! Hang in there, Charizard!
@@ -221,9 +221,9 @@ Crystal Cavern [CRYSTAL_CAVERN] - Gym 13 Warden Bastian vs challenger (Lv.63)
   The opposing Rhyperior used Earthquake!
     HP Lucario (player): 163 -> 0 / 180
   It's super effective!
+  The crystals are cracking! (1 more)
   Lucario fainted!
     xx fainted: Lucario (player)
-  The crystals are cracking! (1 more)
   (end of round)
   The crystals flared a fiery red!
   Just a little more! Hang in there, Starmie!
@@ -268,26 +268,16 @@ Crystal Cavern [CRYSTAL_CAVERN] - Gym 13 Warden Bastian vs challenger (Lv.63)
 --- Turn 17 ---
   [Togekiss 143/199 | Lycanroc 176/195]
   The opposing Lycanroc used Stone Edge!
-  The opposing Lycanroc's attack missed!
-  Togekiss used Flamethrower!
-    HP Lycanroc (foe): 176 -> 142 / 195
-  It's not very effective...
-  (end of round)
-  The crystals shifted to amethyst!
-
---- Turn 18 ---
-  [Togekiss 143/199 | Lycanroc 142/195]
-  The opposing Lycanroc used Accelerock!
-  The amethyst crystals charged the rock with psychic power!
-  The crystals resonated with Accelerock!
+  The green crystals wreathed the rock in vines!
+  The crystals resonated with Stone Edge!
     HP Togekiss (player): 143 -> 0 / 199
-  It's super effective!
   Togekiss fainted!
     xx fainted: Togekiss (player)
-    HP Lycanroc (foe): 142 -> 123 / 195
+    HP Lycanroc (foe): 176 -> 157 / 195
   The opposing Lycanroc lost some of its HP!
   You have no more Pokémon that can fight!
   You lost against Warden Bastian!
+  You gave $1,640 to the winner...
   battle result code: 2
   
-RESULT: player lost after 17 turn(s)
+RESULT: player lost after 16 turn(s)

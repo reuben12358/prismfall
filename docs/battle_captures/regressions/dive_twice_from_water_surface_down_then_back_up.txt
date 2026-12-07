@@ -1,0 +1,66 @@
+LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 battle code + Prismfall plugins).
+Not a game screenshot: no EBDX visuals were rendered.
+
+REGRESSION Dive twice from WATER_SURFACE
+========================================
+
+--- Battle start ---
+  field: WATER_SURFACE | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Milotic!
+    >> sent out (player): Milotic Lv.50 [MARVELSCALE]
+## FIELD CHANGE: NONE -> WATER_SURFACE
+  The battle is taking place on the open water!
+
+--- Turn 1 ---
+  [Milotic 170/170 | Snorlax 461/461]
+  Milotic used Dive!
+  Milotic hid underwater!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Milotic 170/170 | Snorlax 461/461]
+  Milotic used Dive!
+  Milotic rode the waves into the attack!
+  Milotic burst up from the deep!
+    HP Snorlax (foe): 461 -> 398 / 461
+## FIELD CHANGE: WATER_SURFACE -> UNDERWATER
+  The battle plunged beneath the waves!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Milotic 170/170 | Snorlax 398/461]
+  Milotic used Dive!
+  Milotic hid underwater!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Milotic 170/170 | Snorlax 398/461]
+  Milotic used Dive!
+  Milotic surged through the deep!
+    HP Snorlax (foe): 398 -> 342 / 461
+## FIELD CHANGE: UNDERWATER -> WATER_SURFACE
+  The battle burst back up to the surface!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Milotic 170/170 | Snorlax 342/461]
+  Milotic used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 6 ---
+  [Milotic 170/170 | Snorlax 342/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 5 turn(s)

@@ -1,0 +1,110 @@
+[
+  {
+    "mode": "CASUAL",
+    "fight": "G1",
+    "label": "Gym 1 Dorian (Grand Stage, single)",
+    "starter": "Grass",
+    "runs": 20,
+    "wins": 0,
+    "avg_turns": 6.7,
+    "avg_foe_left_on_loss": 2.95,
+    "avg_mine_left_on_win": 0,
+    "errors": 0
+  },
+  {
+    "mode": "CASUAL",
+    "fight": "G1",
+    "label": "Gym 1 Dorian (Grand Stage, single)",
+    "starter": "Fire",
+    "runs": 20,
+    "wins": 0,
+    "avg_turns": 6.7,
+    "avg_foe_left_on_loss": 2.9,
+    "avg_mine_left_on_win": 0,
+    "errors": 0
+  },
+  {
+    "mode": "CASUAL",
+    "fight": "G1",
+    "label": "Gym 1 Dorian (Grand Stage, single)",
+    "starter": "Water",
+    "runs": 20,
+    "wins": 0,
+    "avg_turns": 9.1,
+    "avg_foe_left_on_loss": 2.6,
+    "avg_mine_left_on_win": 0,
+    "errors": 0
+  },
+  {
+    "mode": "STANDARD",
+    "fight": "G1",
+    "label": "Gym 1 Dorian (Grand Stage, single)",
+    "starter": "Grass",
+    "runs": 20,
+    "wins": 0,
+    "avg_turns": 5.7,
+    "avg_foe_left_on_loss": 4.0,
+    "avg_mine_left_on_win": 0,
+    "errors": 0
+  },
+  {
+    "mode": "STANDARD",
+    "fight": "G1",
+    "label": "Gym 1 Dorian (Grand Stage, single)",
+    "starter": "Fire",
+    "runs": 20,
+    "wins": 0,
+    "avg_turns": 6.6,
+    "avg_foe_left_on_loss": 3.9,
+    "avg_mine_left_on_win": 0,
+    "errors": 0
+  },
+  {
+    "mode": "STANDARD",
+    "fight": "G1",
+    "label": "Gym 1 Dorian (Grand Stage, single)",
+    "starter": "Water",
+    "runs": 20,
+    "wins": 0,
+    "avg_turns": 6.8,
+    "avg_foe_left_on_loss": 4.0,
+    "avg_mine_left_on_win": 0,
+    "errors": 0
+  },
+  {
+    "mode": "HARD",
+    "fight": "G1",
+    "label": "Gym 1 Dorian (Grand Stage, single)",
+    "starter": "Grass",
+    "runs": 20,
+    "wins": 0,
+    "avg_turns": 5.1,
+    "avg_foe_left_on_loss": 5.0,
+    "avg_mine_left_on_win": 0,
+    "errors": 0
+  },
+  {
+    "mode": "HARD",
+    "fight": "G1",
+    "label": "Gym 1 Dorian (Grand Stage, single)",
+    "starter": "Fire",
+    "runs": 20,
+    "wins": 0,
+    "avg_turns": 5.2,
+    "avg_foe_left_on_loss": 5.0,
+    "avg_mine_left_on_win": 0,
+    "errors": 0
+  },
+  {
+    "mode": "HARD",
+    "fight": "G1",
+    "label": "Gym 1 Dorian (Grand Stage, single)",
+    "starter": "Water",
+    "runs": 20,
+    "wins": 0,
+    "avg_turns": 5.2,
+    "avg_foe_left_on_loss": 5.0,
+    "avg_mine_left_on_win": 0,
+    "errors": 0
+  }
+]

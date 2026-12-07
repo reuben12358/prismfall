@@ -52,8 +52,88 @@ DESERT probe: boosted move EARTHPOWER (baseline, no field)
 RESULT: fled/forfeit after 1 turn(s)
 
 
-DESERT probe: transition [stage 1: weather Rain/HeavyRain -> stage 2] using RAINDANCE
-=====================================================================================
+DESERT probe: transition [stage 1: weather HeavyRain -> FLOODED_DUNES] using SPLASH
+===================================================================================
+
+--- Battle start ---
+  field: DESERT | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [PRIMORDIALSEA]
+## FIELD CHANGE: NONE -> DESERT
+  Heat shimmers over the endless dunes...
+    [ability: Mew (player)'s Primordial Sea]
+    (anim: HeavyRain)
+  A heavy rain began to fall!
+## FIELD CHANGE: DESERT -> FLOODED_DUNES
+  A sea-storm broke over the desert! The flood-sea is pouring in over the dunes!
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: HeavyRain)
+  It is raining heavily.
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: HeavyRain)
+  It is raining heavily.
+
+--- Turn 3 ---
+  [Mew 341/341 | Snorlax 461/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 2 turn(s)
+
+
+DESERT probe: transition [stage 1: moves ORIGINPULSE -> FLOODED_DUNES] using ORIGINPULSE
+========================================================================================
+
+--- Battle start ---
+  field: DESERT | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> DESERT
+  Heat shimmers over the endless dunes...
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Origin Pulse!
+  The thirsty dunes drank up some of the water...
+    HP Snorlax (foe): 461 -> 379 / 461
+## FIELD CHANGE: DESERT -> FLOODED_DUNES
+  The sea answered the pulse and poured in over the dunes!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 379/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 341/341 | Snorlax 379/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 2 turn(s)
+
+
+DESERT probe: transition [stage 1: weather Rain -> stage 2] using RAINDANCE
+===========================================================================
 
 --- Battle start ---
   field: DESERT | weather: None | terrain: None
@@ -149,7 +229,7 @@ DESERT probe: transition [stage 1: moves SURF/MUDDYWATER/WATERSPOUT... x3 -> sta
 RESULT: fled/forfeit after 4 turn(s)
 
 
-DESERT probe: transition [stage 1: moves ERUPTION/BLASTBURN/FUSIONFLARE... x2 -> ASHEN_WASTE] using ERUPTION, ERUPTION
+DESERT probe: transition [stage 1: moves ERUPTION/BLASTBURN/FUSIONFLARE... x2 -> GLASS_DUNES] using ERUPTION, ERUPTION
 ======================================================================================================================
 
 --- Battle start ---
@@ -173,8 +253,8 @@ DESERT probe: transition [stage 1: moves ERUPTION/BLASTBURN/FUSIONFLARE... x2 ->
   [Mew 341/341 | Snorlax 333/461]
   Mew used Eruption!
     HP Snorlax (foe): 333 -> 157 / 461
-## FIELD CHANGE: DESERT -> ASHEN_WASTE
-  The heat fused the dunes into black glass!
+## FIELD CHANGE: DESERT -> GLASS_DUNES
+  The heat fused the dunes into glass!
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)
@@ -186,13 +266,146 @@ DESERT probe: transition [stage 1: moves ERUPTION/BLASTBURN/FUSIONFLARE... x2 ->
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)
-  The ground hisses... the geysers will blow next turn!
+  The steam is thinning... the glass is starting to cool.
 
 --- Turn 4 ---
   [Mew 341/341 | Snorlax 157/461]
   battle result code: 3
   
 RESULT: fled/forfeit after 3 turn(s)
+
+
+DESERT probe: transition [stage 2: weather HeavyRain -> FLOODED_DUNES] using SPLASH
+===================================================================================
+
+--- Battle start ---
+  field: DESERT (stage 2) | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [PRIMORDIALSEA]
+## FIELD CHANGE: NONE -> DESERT
+  The desert is in bloom!
+    [ability: Mew (player)'s Primordial Sea]
+    (anim: HeavyRain)
+  A heavy rain began to fall!
+## FIELD CHANGE: DESERT -> FLOODED_DUNES
+  A sea-storm broke over the bloom! The flood-sea is pouring in over the dunes!
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: HeavyRain)
+  It is raining heavily.
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: HeavyRain)
+  It is raining heavily.
+
+--- Turn 3 ---
+  [Mew 341/341 | Snorlax 461/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 2 turn(s)
+
+
+DESERT probe: transition [stage 2: moves ORIGINPULSE -> FLOODED_DUNES] using ORIGINPULSE
+========================================================================================
+
+--- Battle start ---
+  field: DESERT (stage 2) | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> DESERT
+  The desert is in bloom!
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Origin Pulse!
+    HP Snorlax (foe): 461 -> 359 / 461
+## FIELD CHANGE: DESERT -> FLOODED_DUNES
+  The sea answered the pulse and poured in over the blooming dunes!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 359/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 341/341 | Snorlax 359/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 2 turn(s)
+
+
+DESERT probe: transition [stage 2: moves SURF/MUDDYWATER/WATERSPOUT... x3 -> FLOODED_DUNES] using SURF, SURF, SURF
+==================================================================================================================
+
+--- Battle start ---
+  field: DESERT (stage 2) | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> DESERT
+  The desert is in bloom!
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Surf!
+    HP Snorlax (foe): 461 -> 396 / 461
+  The water is rising through the bloom... (2 more)
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 396/461]
+  Mew used Surf!
+    HP Snorlax (foe): 396 -> 328 / 461
+  The water is rising through the bloom... (1 more)
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 341/341 | Snorlax 328/461]
+  Mew used Surf!
+    HP Snorlax (foe): 328 -> 242 / 461
+## FIELD CHANGE: DESERT -> FLOODED_DUNES
+  The water kept rising until the sea came in over the dunes!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 341/341 | Snorlax 242/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 341/341 | Snorlax 242/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 4 turn(s)
 
 
 DESERT probe: transition [stage 2: weather Sun/HarshSun/Sandstorm -> stage 1] using SUNNYDAY

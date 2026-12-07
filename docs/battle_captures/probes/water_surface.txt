@@ -67,8 +67,6 @@ WATER_SURFACE probe: transition [stage 1: moves DIVE -> UNDERWATER] using DIVE
   [Mew 341/341 | Snorlax 461/461]
   Mew used Dive!
   Mew hid underwater!
-## FIELD CHANGE: WATER_SURFACE -> UNDERWATER
-  The battle plunged beneath the waves!
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)
@@ -76,16 +74,17 @@ WATER_SURFACE probe: transition [stage 1: moves DIVE -> UNDERWATER] using DIVE
 --- Turn 2 ---
   [Mew 341/341 | Snorlax 461/461]
   Mew used Dive!
-  Mew surged through the deep!
-    HP Snorlax (foe): 461 -> 217 / 461
-## FIELD CHANGE: UNDERWATER -> WATER_SURFACE
-  The battle burst back up to the surface!
+  Mew rode the waves into the attack!
+  Mew burst up from the deep!
+    HP Snorlax (foe): 461 -> 249 / 461
+## FIELD CHANGE: WATER_SURFACE -> UNDERWATER
+  The battle plunged beneath the waves!
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)
 
 --- Turn 3 ---
-  [Mew 341/341 | Snorlax 217/461]
+  [Mew 341/341 | Snorlax 249/461]
   Mew used Splash!
   But nothing happened!
   The wild Snorlax used Splash!
@@ -93,7 +92,7 @@ WATER_SURFACE probe: transition [stage 1: moves DIVE -> UNDERWATER] using DIVE
   (end of round)
 
 --- Turn 4 ---
-  [Mew 341/341 | Snorlax 217/461]
+  [Mew 341/341 | Snorlax 249/461]
   battle result code: 3
   
 RESULT: fled/forfeit after 3 turn(s)
@@ -145,9 +144,9 @@ WATER_SURFACE probe: transition [stage 1: moves BLIZZARD/SHEERCOLD/GLACIATE... x
   [Mew 341/341 | Snorlax 461/461]
   Mew used Glaciate!
     HP Snorlax (foe): 461 -> 414 / 461
+  Ice is spreading across the water... (2 more)
     (anim: StatDown)
   The wild Snorlax's Speed fell!
-  Ice is spreading across the water... (2 more)
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)
@@ -156,9 +155,9 @@ WATER_SURFACE probe: transition [stage 1: moves BLIZZARD/SHEERCOLD/GLACIATE... x
   [Mew 341/341 | Snorlax 414/461]
   Mew used Glaciate!
     HP Snorlax (foe): 414 -> 363 / 461
+  Ice is spreading across the water... (1 more)
     (anim: StatDown)
   The wild Snorlax's Speed fell!
-  Ice is spreading across the water... (1 more)
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)
@@ -167,10 +166,10 @@ WATER_SURFACE probe: transition [stage 1: moves BLIZZARD/SHEERCOLD/GLACIATE... x
   [Mew 341/341 | Snorlax 363/461]
   Mew used Glaciate!
     HP Snorlax (foe): 363 -> 297 / 461
-    (anim: StatDown)
-  The wild Snorlax's Speed fell!
 ## FIELD CHANGE: WATER_SURFACE -> FROZEN_LAKE
   The water froze solid! The battle is on the ice now!
+    (anim: StatDown)
+  The wild Snorlax's Speed fell!
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)
@@ -190,8 +189,8 @@ WATER_SURFACE probe: transition [stage 1: moves BLIZZARD/SHEERCOLD/GLACIATE... x
 RESULT: fled/forfeit after 4 turn(s)
 
 
-WATER_SURFACE probe: transition [stage 1: moves SLUDGEWAVE/TOXIC/ACIDSPRAY x2 -> CORROSIVE_MIRE] using SLUDGEWAVE, SLUDGEWAVE
-=============================================================================================================================
+WATER_SURFACE probe: transition [stage 1: moves SLUDGEWAVE/ACIDSPRAY x2 -> CORROSIVE_MIRE] using SLUDGEWAVE, SLUDGEWAVE
+=======================================================================================================================
 
 --- Battle start ---
   field: WATER_SURFACE | weather: None | terrain: None

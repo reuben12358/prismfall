@@ -1,0 +1,37 @@
+LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 battle code + Prismfall plugins).
+Not a game screenshot: no EBDX visuals were rendered.
+
+CHECK Glass Dunes: Fire reheats Mirror Glass
+============================================
+
+--- Battle start ---
+  field: GLASS_DUNES (stage 2) | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLASS_DUNES
+  The glass has cooled into a vast mirror! The whole sky shines in the dunes!
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Ember!
+    HP Snorlax (foe): 461 -> 431 / 461
+## FIELD STAGE: GLASS_DUNES is now stage 1
+  Mew's fire flooded back into the glass! Steam is rising off the dunes again!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 431/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 341/341 | Snorlax 431/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 2 turn(s)

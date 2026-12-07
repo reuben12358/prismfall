@@ -1,0 +1,65 @@
+LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 battle code + Prismfall plugins).
+Not a game screenshot: no EBDX visuals were rendered.
+
+CHECK Glass Dunes: three sound moves shatter Mirror Glass
+=========================================================
+
+--- Battle start ---
+  field: GLASS_DUNES (stage 2) | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLASS_DUNES
+  The glass has cooled into a vast mirror! The whole sky shines in the dunes!
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Hyper Voice!
+  Hyper Voice set the glass ringing!
+    HP Snorlax (foe): 461 -> 395 / 461
+  The glass cracked! (2 more and it breaks apart)
+  Shards flew up around Mew's foes!
+    HP Snorlax (foe): 395 -> 366 / 461
+  Flying glass caught the wild Snorlax!
+  Broken glass lies scattered on the ground around the opposing team!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 366/461]
+  Mew used Hyper Voice!
+  Hyper Voice set the glass ringing!
+    HP Snorlax (foe): 366 -> 300 / 461
+  The glass cracked! (1 more and it breaks apart)
+  Shards flew up around Mew's foes!
+    HP Snorlax (foe): 300 -> 271 / 461
+  Flying glass caught the wild Snorlax!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 341/341 | Snorlax 271/461]
+  Mew used Hyper Voice!
+  Hyper Voice set the glass ringing!
+    HP Snorlax (foe): 271 -> 185 / 461
+## FIELD CHANGE: GLASS_DUNES -> DESERT
+  The glass dunes shattered into a thousand pieces and sank back into the dunes!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 341/341 | Snorlax 185/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 341/341 | Snorlax 185/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 4 turn(s)

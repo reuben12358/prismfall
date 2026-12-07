@@ -91,9 +91,9 @@ Neon Grid [NEON_GRID] - Gym 4 Warden Rook vs challenger (Lv.27)
   Graveler used Bulldoze!
     HP Electabuzz (foe): 74 -> 26 / 74
   It's super effective!
+  The grid flickers and sparks... (1 more)
     (anim: StatDown)
   The opposing Electabuzz's Speed fell!
-  The grid flickers and sparks... (1 more)
   (end of round)
 
 --- Turn 7 ---
@@ -106,10 +106,10 @@ Neon Grid [NEON_GRID] - Gym 4 Warden Rook vs challenger (Lv.27)
   Graveler used Bulldoze!
     HP Electabuzz (foe): 26 -> 0 / 74
   It's super effective!
-  The opposing Electabuzz fainted!
-    xx fainted: Electabuzz (foe)
 ## FIELD STAGE: NEON_GRID is now stage 2
   The grid shorted out! The neon lights died - only sparks light the dark!
+  The opposing Electabuzz fainted!
+    xx fainted: Electabuzz (foe)
   Graveler is at the level cap (Lv. 27) and can't gain Exp. Points.
   (end of round)
   Warden Rook is about to send out Camera. Will you switch your Pokémon?  [auto: No]

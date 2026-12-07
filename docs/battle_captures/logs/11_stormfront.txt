@@ -7,10 +7,12 @@ Stormfront [STORMFRONT] - Gym 11 Warden Odessa vs challenger (Lv.55)
 --- Battle start ---
   field: STORMFRONT | weather: None | terrain: None
   You are challenged by Warden Odessa!
-  Warden Odessa sent out Pelipper!
+  Warden Odessa sent out Pelipper and Swanna!
     >> sent out (foe): Pelipper Lv.53 @DAMPROCK [DRIZZLE]
-  Go! Garchomp!
+    >> sent out (foe): Swanna Lv.53 @LEFTOVERS [HYDRATION]
+  Go! Garchomp and Togekiss!
     >> sent out (player): Garchomp Lv.55 @ELEMENTALSEED [SANDVEIL]
+    >> sent out (player): Togekiss Lv.55 [HUSTLE]
 ## FIELD CHANGE: NONE -> STORMFRONT
   Gale-force winds howl across the airship deck!
     (anim: UseItem)
@@ -22,95 +24,84 @@ Stormfront [STORMFRONT] - Gym 11 Warden Odessa vs challenger (Lv.55)
   It started to rain!
 
 --- Turn 1 ---
-  [Garchomp 200/200 | Pelipper 151/151]
+  [Garchomp 200/200 | Pelipper 151/151 | Togekiss 175/175 | Swanna 167/167]
   Garchomp used Fire Fang!
     HP Pelipper (foe): 151 -> 142 / 151
   It's not very effective...
+  The opposing Swanna used Hurricane!
+  The opposing Swanna rode the gale into the attack!
+  The gale whipped Hurricane into a frenzy!
+    HP Garchomp (player): 200 -> 90 / 200
+  Togekiss used Air Slash!
+  Togekiss rode the gale into the attack!
+    HP Pelipper (foe): 142 -> 53 / 151
   The opposing Pelipper used Hurricane!
   The opposing Pelipper rode the gale into the attack!
   The gale whipped Hurricane into a frenzy!
-    HP Garchomp (player): 200 -> 81 / 200
-  (end of round)
-    (anim: Rain)
-  Rain continues to fall.
-
---- Turn 2 ---
-  [Garchomp 81/200 | Pelipper 142/151]
-  Garchomp used Fire Fang!
-    HP Pelipper (foe): 142 -> 133 / 151
-  It's not very effective...
-    (anim: Burn)
-  The opposing Pelipper was burned!
-  The opposing Pelipper used Scald!
-    HP Garchomp (player): 81 -> 0 / 200
+    HP Garchomp (player): 90 -> 0 / 200
   Garchomp fainted!
     xx fainted: Garchomp (player)
   (end of round)
     (anim: Rain)
   Rain continues to fall.
-    (anim: Burn)
-    HP Pelipper (foe): 133 -> 124 / 151
-  The opposing Pelipper was hurt by its burn!
-  Go for it, Magnezone!
-    >> sent out (player): Magnezone Lv.55 [STURDY]
+  You're in charge, Magnezone!
+    >> sent out (player): Magnezone Lv.55 [MAGNETPULL]
 
---- Turn 3 ---
-  [Magnezone 159/159 | Pelipper 124/151 BURN]
-  The opposing Pelipper used Hurricane!
-  The opposing Pelipper rode the gale into the attack!
+--- Turn 2 ---
+  [Magnezone 159/159 | Pelipper 53/151 | Togekiss 175/175 | Swanna 167/167]
+  The opposing Swanna used Hurricane!
+  The opposing Swanna rode the gale into the attack!
   The gale whipped Hurricane into a frenzy!
-    HP Magnezone (player): 159 -> 129 / 159
-  It's not very effective...
-    (anim: Confusion)
-  Magnezone became confused!
-    (anim: Confusion)
-  Magnezone is confused!
-    HP Magnezone (player): 129 -> 115 / 159
-  It hurt itself in its confusion!
-  (end of round)
-    (anim: Rain)
-  Rain continues to fall.
-    (anim: Burn)
-    HP Pelipper (foe): 124 -> 115 / 151
-  The opposing Pelipper was hurt by its burn!
-
---- Turn 4 ---
-  [Magnezone 115/159 | Pelipper 115/151 BURN]
-  The opposing Pelipper used Scald!
-    HP Magnezone (player): 115 -> 18 / 159
-    (anim: Confusion)
-  Magnezone is confused!
-  Magnezone used Thunderbolt!
-  The storm supercharged Thunderbolt!
-    HP Pelipper (foe): 115 -> 0 / 151
-  It's super effective!
+    HP Togekiss (player): 175 -> 91 / 175
+  Togekiss used Air Slash!
+  Togekiss rode the gale into the attack!
+    HP Pelipper (foe): 53 -> 0 / 151
   The opposing Pelipper fainted!
     xx fainted: Pelipper (foe)
+  Togekiss is at the level cap (Lv. 55) and can't gain Exp. Points.
   Magnezone is at the level cap (Lv. 55) and can't gain Exp. Points.
+  Magnezone used Tri Attack!
+    HP Swanna (foe): 167 -> 108 / 167
   (end of round)
     (anim: Rain)
   Rain continues to fall.
-  Warden Odessa is about to send out Noivern. Will you switch your Pokémon?  [auto: No]
+    (anim: UseItem)
+    HP Swanna (foe): 108 -> 118 / 167
+  The opposing Swanna restored a little HP using its Leftovers!
+    (anim: Paralysis)
+    HP Swanna (foe): 118 -> 34 / 167
+  Lightning arced down at the opposing Swanna!
   Warden Odessa sent out Noivern!
     >> sent out (foe): Noivern Lv.54 @LIFEORB [INFILTRATOR]
 
---- Turn 5 ---
-  [Magnezone 18/159 | Noivern 181/181]
-  The opposing Noivern used Flamethrower!
-    HP Magnezone (player): 18 -> 0 / 159
-  It's super effective!
-  Magnezone fainted!
-    xx fainted: Magnezone (player)
+--- Turn 3 ---
+  [Magnezone 159/159 | Noivern 181/181 | Togekiss 91/175 | Swanna 34/167]
+  Warden Odessa used a Full Restore.
+    HP Swanna (foe): 34 -> 167 / 167
+  The opposing Swanna's HP was restored.
+  The opposing Noivern used Hurricane!
+  The opposing Noivern rode the gale into the attack!
+  The gale whipped Hurricane into a frenzy!
+    HP Togekiss (player): 91 -> 0 / 175
+  Togekiss fainted!
+    xx fainted: Togekiss (player)
     HP Noivern (foe): 181 -> 163 / 181
   The opposing Noivern lost some of its HP!
+  Magnezone used Flash Cannon!
+    HP Swanna (foe): 167 -> 102 / 167
+  A critical hit!
+  It's not very effective...
   (end of round)
     (anim: Rain)
   Rain continues to fall.
+    (anim: UseItem)
+    HP Swanna (foe): 102 -> 112 / 167
+  The opposing Swanna restored a little HP using its Leftovers!
   Go for it, Starmie!
     >> sent out (player): Starmie Lv.55 [NATURALCURE]
 
---- Turn 6 ---
-  [Starmie 148/148 | Noivern 163/181]
+--- Turn 4 ---
+  [Magnezone 159/159 | Noivern 163/181 | Starmie 148/148 | Swanna 112/167]
   The opposing Noivern used Hurricane!
   The opposing Noivern rode the gale into the attack!
   The gale whipped Hurricane into a frenzy!
@@ -119,119 +110,149 @@ Stormfront [STORMFRONT] - Gym 11 Warden Odessa vs challenger (Lv.55)
     xx fainted: Starmie (player)
     HP Noivern (foe): 163 -> 145 / 181
   The opposing Noivern lost some of its HP!
+  The opposing Swanna used Hurricane!
+  The opposing Swanna rode the gale into the attack!
+  The gale whipped Hurricane into a frenzy!
+    HP Magnezone (player): 159 -> 133 / 159
+  It's not very effective...
+  Magnezone used Flash Cannon!
+    HP Noivern (foe): 145 -> 69 / 181
   (end of round)
     (anim: Rain)
   Rain continues to fall.
-  Go for it, Togekiss!
-    >> sent out (player): Togekiss Lv.55 [HUSTLE]
-
---- Turn 7 ---
-  [Togekiss 175/175 | Noivern 145/181]
-  The opposing Noivern used Hurricane!
-  The opposing Noivern rode the gale into the attack!
-  The gale whipped Hurricane into a frenzy!
-    HP Togekiss (player): 175 -> 48 / 175
-    (anim: Confusion)
-  Togekiss became confused!
-    HP Noivern (foe): 145 -> 127 / 181
-  The opposing Noivern lost some of its HP!
-    (anim: Confusion)
-  Togekiss is confused!
-  Togekiss used Air Slash!
-  Togekiss rode the gale into the attack!
-    HP Noivern (foe): 127 -> 50 / 181
-  (end of round)
-    (anim: Rain)
-  Rain continues to fall.
-
---- Turn 8 ---
-  [Togekiss 48/175 | Noivern 50/181]
-  The opposing Noivern used Hurricane!
-  The opposing Noivern rode the gale into the attack!
-  The gale whipped Hurricane into a frenzy!
-    HP Togekiss (player): 48 -> 0 / 175
-  Togekiss fainted!
-    xx fainted: Togekiss (player)
-    HP Noivern (foe): 50 -> 32 / 181
-  The opposing Noivern lost some of its HP!
-  (end of round)
-  The rain stopped.
-  Your opponent's weak! Get 'em, Charizard!
+    (anim: UseItem)
+    HP Swanna (foe): 112 -> 122 / 167
+  The opposing Swanna restored a little HP using its Leftovers!
+  Just a little more! Hang in there, Charizard!
     >> sent out (player): Charizard Lv.55 [BLAZE]
 
---- Turn 9 ---
-  [Charizard 167/167 | Noivern 32/181]
-  Warden Odessa used a Full Restore.
-    HP Noivern (foe): 32 -> 181 / 181
-  The opposing Noivern's HP was restored.
-  Charizard used Flamethrower!
-    HP Noivern (foe): 181 -> 147 / 181
-  It's not very effective...
-    (anim: Burn)
-  The opposing Noivern was burned!
-  (end of round)
-    (anim: Burn)
-    HP Noivern (foe): 147 -> 136 / 181
-  The opposing Noivern was hurt by its burn!
-
---- Turn 10 ---
-  [Charizard 167/167 | Noivern 136/181 BURN]
+--- Turn 5 ---
+  [Magnezone 133/159 | Noivern 69/181 | Charizard 167/167 | Swanna 122/167]
   The opposing Noivern used Hurricane!
   The opposing Noivern rode the gale into the attack!
   The gale whipped Hurricane into a frenzy!
-    HP Charizard (player): 167 -> 4 / 167
-    (anim: Confusion)
-  Charizard became confused!
-    HP Noivern (foe): 136 -> 118 / 181
+    HP Charizard (player): 167 -> 18 / 167
+    HP Noivern (foe): 69 -> 51 / 181
   The opposing Noivern lost some of its HP!
-    (anim: Confusion)
-  Charizard is confused!
-  Charizard used Air Slash!
-  Charizard rode the gale into the attack!
-    HP Noivern (foe): 118 -> 47 / 181
-  (end of round)
-    (anim: Burn)
-    HP Noivern (foe): 47 -> 36 / 181
-  The opposing Noivern was hurt by its burn!
-
---- Turn 11 ---
-  [Charizard 4/167 | Noivern 36/181 BURN]
-  Warden Odessa used a Full Restore.
-    HP Noivern (foe): 36 -> 181 / 181
-  The opposing Noivern's HP was restored.
-    (anim: Confusion)
-  Charizard is confused!
-  Charizard used Air Slash!
-  Charizard rode the gale into the attack!
-    HP Noivern (foe): 181 -> 106 / 181
-  (end of round)
-
---- Turn 12 ---
-  [Charizard 4/167 | Noivern 106/181]
-  The opposing Noivern used Hurricane!
-  The opposing Noivern rode the gale into the attack!
+  The opposing Swanna used Hurricane!
+  The opposing Swanna rode the gale into the attack!
   The gale whipped Hurricane into a frenzy!
-    HP Charizard (player): 4 -> 0 / 167
+    HP Charizard (player): 18 -> 0 / 167
   Charizard fainted!
     xx fainted: Charizard (player)
-    HP Noivern (foe): 106 -> 88 / 181
-  The opposing Noivern lost some of its HP!
+  Magnezone used Thunderbolt!
+  The storm supercharged Thunderbolt!
+    HP Noivern (foe): 51 -> 0 / 181
+  The opposing Noivern fainted!
+    xx fainted: Noivern (foe)
   (end of round)
-  Just a little more! Hang in there, Lucario!
-    >> sent out (player): Lucario Lv.55 [STEADFAST]
+    (anim: Rain)
+  Rain continues to fall.
+    (anim: UseItem)
+    HP Swanna (foe): 122 -> 132 / 167
+  The opposing Swanna restored a little HP using its Leftovers!
+    (anim: Paralysis)
+    HP Swanna (foe): 132 -> 48 / 167
+  Lightning arced down at the opposing Swanna!
+  Warden Odessa sent out Talonflame!
+    >> sent out (foe): Talonflame Lv.54 @SHARPBEAK [GALEWINGS]
+  You're in charge, Lucario!
+    >> sent out (player): Lucario Lv.55 [INNERFOCUS]
 
---- Turn 13 ---
-  [Lucario 159/159 | Noivern 88/181]
-  The opposing Noivern used Hurricane!
-  The opposing Noivern rode the gale into the attack!
+--- Turn 6 ---
+  [Magnezone 133/159 | Talonflame 174/174 | Lucario 159/159 | Swanna 48/167]
+  Warden Odessa withdrew Swanna!
+    << recalled: Swanna (foe)
+  Warden Odessa sent out Oricorio!
+    >> sent out (foe): Oricorio Lv.54 @SITRUSBERRY [DANCER]
+  Lucario used Extreme Speed!
+    HP Oricorio (foe): 170 -> 124 / 170
+  The opposing Talonflame used Flare Blitz!
+    HP Lucario (player): 159 -> 52 / 159
+  It's super effective!
+    HP Talonflame (foe): 174 -> 138 / 174
+  The opposing Talonflame is damaged by recoil!
+  Magnezone used Thunderbolt!
+  The storm supercharged Thunderbolt!
+    HP Talonflame (foe): 138 -> 0 / 174
+  It's super effective!
+  The opposing Talonflame fainted!
+    xx fainted: Talonflame (foe)
+  Lucario is at the level cap (Lv. 55) and can't gain Exp. Points.
+  (end of round)
+    (anim: Rain)
+  Rain continues to fall.
+  Warden Odessa sent out Swanna!
+    >> sent out (foe): Swanna Lv.53 @LEFTOVERS [HYDRATION]
+
+--- Turn 7 ---
+  [Magnezone 133/159 | Swanna 48/167 | Lucario 52/159 | Oricorio 124/170]
+  Lucario used Extreme Speed!
+    HP Swanna (foe): 48 -> 0 / 167
+  The opposing Swanna fainted!
+    xx fainted: Swanna (foe)
+  The opposing Oricorio used Hurricane!
+  The opposing Oricorio rode the gale into the attack!
   The gale whipped Hurricane into a frenzy!
-    HP Lucario (player): 159 -> 0 / 159
+    HP Lucario (player): 52 -> 0 / 159
   Lucario fainted!
     xx fainted: Lucario (player)
-    HP Noivern (foe): 88 -> 70 / 181
-  The opposing Noivern lost some of its HP!
+  Magnezone used Flash Cannon!
+    HP Oricorio (foe): 124 -> 60 / 170
+  A critical hit!
+  It's not very effective...
+    (anim: EatBerry)
+    HP Oricorio (foe): 60 -> 102 / 170
+  The opposing Oricorio restored its health using its Sitrus Berry!
+  (end of round)
+    (anim: Rain)
+  Rain continues to fall.
+  Warden Odessa sent out Taxi!
+    >> sent out (foe): Taxi Lv.55 @LEFTOVERS [MIRRORARMOR]
+
+--- Turn 8 ---
+  [Magnezone 133/159 | Taxi 199/199 | Oricorio 102/170]
+  The opposing Oricorio used Hurricane!
+  The opposing Oricorio rode the gale into the attack!
+  The gale whipped Hurricane into a frenzy!
+    HP Magnezone (player): 133 -> 105 / 159
+  It's not very effective...
+    (anim: Confusion)
+  Magnezone became confused!
+  The opposing Taxi used Iron Head!
+    HP Magnezone (player): 105 -> 92 / 159
+  It's not very effective...
+  Magnezone flinched and couldn't move!
+  (end of round)
+  The rain stopped.
+
+--- Turn 9 ---
+  [Magnezone 92/159 | Taxi 199/199 | Oricorio 102/170]
+  The opposing Oricorio used Revelation Dance!
+  The storm supercharged Revelation Dance!
+    HP Magnezone (player): 92 -> 48 / 159
+  It's not very effective...
+  The opposing Taxi used Iron Head!
+    HP Magnezone (player): 48 -> 37 / 159
+  It's not very effective...
+    (anim: Confusion)
+  Magnezone is confused!
+    HP Magnezone (player): 37 -> 23 / 159
+  It hurt itself in its confusion!
+  (end of round)
+
+--- Turn 10 ---
+  [Magnezone 23/159 | Taxi 199/199 | Oricorio 102/170]
+  The opposing Oricorio used Hurricane!
+  The opposing Oricorio rode the gale into the attack!
+  The gale whipped Hurricane into a frenzy!
+    HP Magnezone (player): 23 -> 0 / 159
+  It's not very effective...
+  Magnezone fainted!
+    xx fainted: Magnezone (player)
   You have no more Pokémon that can fight!
   You lost against Warden Odessa!
+  You gave $6,600 to the winner...
   battle result code: 2
   
-RESULT: player lost after 12 turn(s)
+RESULT: player lost after 9 turn(s)

@@ -66,7 +66,7 @@ STORMFRONT probe: transition [stage 1: moves SUNNYDAY x2 -> RAINBOW] using SUNNY
 --- Turn 1 ---
   [Mew 341/341 | Snorlax 461/461]
   Mew used Sunny Day!
-  The storm clouds swallowed the sunlight!
+  A shaft of sun pries at the storm clouds!
   A shaft of sunlight pierces the storm wall... (1 more)
   The wild Snorlax used Splash!
   But nothing happened!
@@ -75,7 +75,7 @@ STORMFRONT probe: transition [stage 1: moves SUNNYDAY x2 -> RAINBOW] using SUNNY
 --- Turn 2 ---
   [Mew 341/341 | Snorlax 461/461]
   Mew used Sunny Day!
-  The storm clouds swallowed the sunlight!
+  A shaft of sun pries at the storm clouds!
 ## FIELD CHANGE: STORMFRONT -> RAINBOW
   The sun tore the storm open! A rainbow arcs over the airship deck!
   The wild Snorlax used Splash!
@@ -166,7 +166,7 @@ STORMFRONT probe: end-of-round rule 1: damage on {:grounded=>false, :in_weather=
   Tornadus fainted!
     xx fainted: Tornadus (player)
   You have no more Pokémon that can fight!
-  You panicked and dropped $1,216...
+  You panicked and dropped $2,432...
   battle result code: 2
   
 RESULT: player lost after 1 turn(s)

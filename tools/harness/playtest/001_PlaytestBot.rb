@@ -16,6 +16,7 @@ module PlayBot
   NAME     = "Wren"
   REC_EVERY = (ENV["PLAYBOT_REC_EVERY"] || 6).to_i
   MAX_FRAMES = (ENV["PLAYBOT_MAX_FRAMES"] || 60_000).to_i
+  SESSION_TAG = Time.now.strftime("%d%H%M")   # shot names: sessions restart the counter, so they get a time prefix
   B = Input   # button constants
 
   # [kind, map, x, y, extra]; :goto walks onto a tile, :bump walks into a blocking
@@ -40,23 +41,109 @@ module PlayBot
     [:to, 520, 521], [:spot_all, 521],
     [:to, 521, 522], [:talk, 522, "Glassed Wurmple"], [:talk, 522, "Lost Skwovet"], [:goto, 522, "Bleed Veil 2"],
     [:to, 522, 521],                               # "Juno flags 1" moved to the Dyers' Ford (552) in Rev 14
-    [:to, 521, 523], [:talk, 523, "Wenna"],
-    [:talk, 523, "Bed"],                           # rest: the end-of-Chapter-1 night cutscene (S105 -> V102 = 2)
-    [:to, 523, 521],
-    [:to, 521, 520], [:goto, 520, "Stile send-off 2"],   # the stile send-off closes Chapter 1
-    # Chapter 2 (SPINE Rev 14, design/SWAP_GYM1_GYM2.md 1A): the Strand Road 520 W -> 527 -> 528 -> Saltmere 140 East
-    # Gate, then Gym 1 (147 -> 150 -> 154). The forest road 521 -> 524 is corded until after Gym 2. Until map builder 9's
-    # rewiring is installed, :need_map ends the run here, at the end of Chapter 1.
-    [:need_map, 527],
+    [:to, 521, 523], [:talk, 523, "Wenna"],        # "Biscuit comes home": berries, quest complete, Wenna offers the night
+    [:state, 523, "after Wenna"],
+    # Round 4: the Hale Bell must stay shut until the night (REQUESTS 15-16). Walk there, prove there is no way west,
+    # read the barrier and the guard, then go back and sleep.
+    [:to, 523, 521], [:to, 521, 520],
+    [:blocked, 520, 527],                          # no path to Lacecliff Walk; then Use on the barrier
+    [:talk, 520, "Accord guard"],                  # the S105 page: "go and get some sleep"
+    [:to, 520, 521], [:to, 521, 523],
+    [:talk, 523, "Bed"],                           # Sleep. -> Juno's goodnight, the night cutscene, breakfast, the send-off
+    [:state, 523, "after the night"],              # V102 = 2, :ch2_sendoff, Town Map, "Eighteen Roads"
+    [:to, 523, 521], [:to, 521, 520],
+    [:talk, 520, "Accord guard"], [:talk, 520, "Accord guard (aside)"],
+    # Chapter 2 (SPINE Rev 14): the Strand Road 520 W -> 527 -> 528 -> Saltmere 140 East Gate
     [:to, 520, 527], [:spot_all, 527], [:to, 527, 528], [:spot_all, 528], [:to, 528, 140], [:arrive, 140],
     [:to, 140, 141], [:talk, 141, "Nurse"], [:to, 141, 140],
     [:talk, 140, "Juno J1"],                       # J1 on the promenade green, before the gym
-    [:to, 140, 147], [:arrive, 147],               # Old Town, outside the Pell Playhouse
-    # Gym 1 (147 -> 150 -> 154: [:spot_all, 154], [:talk, 154, "Curtain rope"], [:talk, 154, "Dorian"]) is held back:
-    # the puzzle engineer is adding crowd logic (2026-11-19), so no gym is attempted until they report.
+    [:to, 140, 141], [:talk, 141, "Nurse"], [:to, 141, 140],
+    # The Saltmere audience (V313). Part 1: four townsfolk -> a sparse house (stage 1)
+    [:talk, 140, "Busker"], [:talk, 140, "Eevee breeder"], [:talk, 140, "Fishwife"], [:talk, 140, "Woman from the ferry"],
+    [:state, 140, "audience part 1"],
+    [:to, 140, 147], [:to, 147, 150], [:to, 150, 154],
+    [:spot_all, 154], [:talk, 154, "Curtain rope"],
+    [:to, 154, 150], [:to, 150, 147], [:to, 147, 140], [:to, 140, 141], [:talk, 141, "Nurse"], [:to, 141, 140],
+    [:to, 140, 147], [:to, 147, 150], [:to, 150, 154],
+    [:rec, 154, true], [:state, 154, "before Dorian, stage 1"],
+    [:mark, 154, "stage1"], [:fight_once, 154, "Dorian"], [:state, 154, "after Dorian, stage 1"], [:restore, 154, "stage1"],
+    # Part 2 (from the stage-1 save): five more -> a good house (stage 2)
+    [:rec, 154, false],
+    [:to, 154, 150], [:to, 150, 147], [:talk, 147, "Costumier"], [:talk, 147, "Street player"], [:to, 147, 140],
+    [:talk, 140, "Caramel Seller"], [:talk, 140, "Child with an Ogre puppet"], [:talk, 140, "Retired Actor on a bench"],
+    [:state, 140, "audience part 2"],
+    [:to, 140, 147], [:to, 147, 150], [:to, 150, 154],
+    [:rec, 154, true], [:state, 154, "before Dorian, stage 2"],
+    [:mark, 154, "stage2"], [:fight_once, 154, "Dorian"], [:state, 154, "after Dorian, stage 2"], [:restore, 154, "stage2"],
+    # Part 3 (from the stage-2 save): everyone else -> a full house (stage 3), and the fight that counts
+    [:rec, 154, false],
+    [:to, 154, 150], [:to, 150, 147], [:to, 147, 140],
+    [:talk, 140, "Hound Number Two"], [:talk, 140, "Salt raker"],
+    [:to, 140, 144], [:talk, 144, "Saltwife"], [:to, 144, 140],
+    [:to, 140, 146], [:talk, 146, "Stagehand on a smoke break"], [:talk, 146, "Stevedore"], [:talk, 146, "Old angler"],
+    [:talk, 146, "Fisherman"], [:talk, 146, "Old Sailor"],
+    [:to, 146, 143], [:talk, 143, "Harbourmaster"], [:to, 143, 146], [:to, 146, 140],
+    [:state, 140, "audience part 3"],
+    [:to, 140, 147], [:to, 147, 150], [:to, 150, 154],
+    [:rec, 154, true], [:state, 154, "before Dorian, stage 3"],
+    # Added mid-run after two full-house losses: a sensible player stocks up (the realistic team of BALANCE.md section 9
+    # has "an Oran Berry and a few Potions"); the AI uses Bag medicine in trainer battles from here on.
+    [:rec, 154, false], [:to, 154, 150], [:to, 150, 147], [:to, 147, 140],
+    [:to, 140, 142], [:buy, 142, :POTION, 10], [:buy, 142, :SUPERPOTION, 4], [:to, 142, 140],
+    [:to, 140, 147], [:to, 147, 150], [:to, 150, 154], [:rec, 154, true],
+    # Added after three more full-house losses with Potions: a realistic team (BALANCE.md section 9 assumes more than a
+    # starter at the cap). Poke Balls at the Mart, three catches of Lv 10+ on Marram Down, a nurse, then Dorian.
+    [:rec, 154, false], [:to, 154, 150], [:to, 150, 147], [:to, 147, 140],
+    [:to, 140, 142], [:buy, 142, :POKEBALL, 12], [:to, 142, 140],
+    [:to, 140, 528], [:catch, 528, 6, 10], [:to, 528, 140],
+    [:to, 140, 141], [:talk, 141, "Nurse"], [:to, 141, 140], [:state, 140, "the team for Dorian"],
+    [:to, 140, 147], [:to, 147, 150], [:to, 150, 154], [:rec, 154, false],   # (the earlier attempts are on film)
+    # Added after two 34-38-turn losses with five: level the new members on Marram Down first (BALANCE.md section 9's
+    # realistic team has them 1-3 under the cap)
+    [:to, 154, 150], [:to, 150, 147], [:to, 147, 140], [:to, 140, 528], [:train, 528, 14, 10], [:to, 528, 140],
+    [:to, 140, 141], [:talk, 141, "Nurse"], [:to, 141, 140], [:state, 140, "the trained team for Dorian"],
+    [:to, 140, 147], [:to, 147, 150], [:to, 150, 154], [:rec, 154, true],
+    [:talk, 154, "Dorian"], [:state, 154, "Gym 1"], [:rec, 154, false],
+    # Chapter 2 close: the Pageant (grunt double, S108), Kestrel, the notice (V102 = 3), the North Gate
+    [:to, 154, 150], [:to, 150, 147], [:to, 147, 140],
+    [:to, 140, 141], [:talk, 141, "Nurse"], [:to, 141, 140],
+    [:to, 140, 145], [:talk, 145, "Pageant"], [:to, 145, 140],
+    [:talk, 140, "Kestrel"], [:talk, 140, "Royal notice"],
+    [:to, 140, 141], [:talk, 141, "Nurse"], [:to, 141, 140],
+    [:state, 140, "Chapter 3 start"],
+    # Chapter 3: the Weavers' Road 140 N -> 541 -> 552 -> 540 -> 524 -> Briarwick 120
+    [:to, 140, 541], [:spot_all, 541], [:to, 541, 552], [:spot_all, 552], [:to, 552, 540],
+    # Round 4, mid-run: the Lea's and the Wood's trainers are optional; with the nearest Poke Center in Briarwick, every
+    # heal trip from the Lea crossed the Wood's trainers with a tired team (two blackouts). Only those in the way fight.
+    [:state, 540, "the Lea: optional trainers skipped (time)"],
+    [:to, 540, 524], [:state, 524, "the Wood: optional trainers skipped (time)"], [:to, 524, 120], [:arrive, 120],
+    [:to, 120, 121], [:talk, 121, "Nurse"], [:to, 121, 120],
+    [:talk, 120, "Tamsin (square)"], [:goto, 120, "Pylon watch 2"],    # Tamsin in the square; Thistle at the pylon (S106)
+    [:to, 120, 121], [:talk, 121, "Nurse"], [:to, 121, 120],
+    [:state, 120, "before Gym 2"],
+    # Gym 2 (SPINE Rev 19): the Loomhouse lobby, then the Canopy (mapgen/puzzles/canopy.py). A fall or a blackout
+    # inside the section starts it again from the floor; the Joltik are zapped only while their web is unzapped.
+    [:to, 120, 130], [:to, 130, 131],
+    [:rec, 131, true], [:section, 131, "canopy"],
+    [:shot, 131, "g2_canopy_floor"],
+    [:ride, 131, 12, 29, 8], [:shot, 131, "g2_thrown_to_ledge_one"],          # web (12,28) -> ledge 1
+    [:ride, 131, 18, 24, 8], [:shot, 131, "g2_web_onto_web_ledge_two"],       # (18,23) -> (18,20) -> ledge 2
+    [:ride, 131, 6, 17, 8], [:shot, 131, "g2_held_by_a_sticky_web"],          # (6,16) -> sticky (6,13)
+    [:ride, 131, 6, 13, 6], [:shot, 131, "g2_thrown_sideways"],               # (7,13) -> sticky (10,13)
+    [:goto, 131, 10, 11], [:shot, 131, "g2_ledge_three"],
+    [:zap, 131, "Joltik 1", 305], [:shot, 131, "g2_joltik_one"],
+    [:ride, 131, 2, 10, 8], [:zap, 131, "Joltik 2", 307], [:shot, 131, "g2_joltik_two"],   # (2,9) -> the perch
+    [:ride, 131, 2, 6, 2],                                                    # (2,7) -> back to ledge 3
+    [:ride, 131, 12, 10, 8], [:shot, 131, "g2_up_onto_b"],                   # A (12,9) -> B (12,6), sticky
+    [:ride, 131, 12, 6, 6], [:shot, 131, "g2_across_to_tamsin"],             # C (13,6) -> Tamsin's ledge
+    [:end_section, 131, "canopy"],
+    [:goto, 131, 16, 5],
+    [:talk, 131, "Tamsin"], [:state, 131, "Gym 2"], [:rec, 131, false],
     [:done]
   ]
   MAX_BLACKOUTS = (ENV["PLAYBOT_MAX_BLACKOUTS"] || 5).to_i
+  BAG_IN_BATTLE = (ENV["PLAYBOT_BAG"] || "1") == "1"
+  ANIM_MAPS = [154, 131, 145, 120, 140]   # battle animations on here (and for every leader, rival and Hollow fight)
   # PLAYBOT_SESSION=route1: start on Route 1 after K1 (dev shortcut) to re-check the Route 1 trainers quickly
   ROUTE1_PLAN = [[:goto, 520, "Juno tutorial 4"], [:spot_all, 520], [:done]]
   # PLAYBOT_SESSION=checks: real map lines with glyphs the fonts lack, a quest-log line, then every trainer added on
@@ -98,7 +185,7 @@ module PlayBot
     def shot(name)
       ["#{ROOT}", "#{ROOT}/shots"].each { |d| Dir.mkdir(d) if !Dir.exist?(d) }
       @nshot += 1
-      file = format("%s/shots/%03d_%s.png", ROOT, @nshot, name.to_s.gsub(/[^\w\-]+/, "_")[0, 60])
+      file = format("%s/shots/%s_%03d_%s.png", ROOT, SESSION_TAG, @nshot, name.to_s.gsub(/[^\w\-]+/, "_")[0, 60])
       Graphics.screenshot(file)
       log("shot #{file}")
     rescue StandardError => e
@@ -114,7 +201,7 @@ module PlayBot
     # Like a key press: armed now, live from the next Input.update until the one after (so the Input.update
     # that pbMessageDisplay calls on closing clears it, and a press never leaks into the next screen)
     def press(button);  @armed[button] = true; end
-    def pressed?(b);    return !@planning && @live.has_key?(b); end
+    def pressed?(b);    return !@planning && @live.key?(b); end
     def input_updated;  @live = @armed; @armed = {}; end
     def dir;            return @dir; end
     def last_text=(t);  @last_text = t.to_s; end
@@ -199,6 +286,10 @@ module PlayBot
         drive_entry
       elsif cmd_live
         drive_cmd
+      elsif @mart
+        drive_mart
+      elsif @in_mart && !msg_live
+        return                 # the Mart's scenes fading in/out: no stray Use (it would buy the first item)
       elsif $game_temp && $game_temp.in_battle
         drive_battle
       elsif msg_live
@@ -206,7 +297,7 @@ module PlayBot
       elsif map_ready?
         @ready += 1
         @idle = ($game_player.moving? || $game_player.jumping?) ? 0 : @idle + 1
-        drive_plan if @ready >= 12
+        (handle_section_restart || drive_plan) if @ready >= 12
         return
       else
         # Boot messages, load screen, cutscenes, scripted waits: Use every 30 frames is harmless here
@@ -245,11 +336,15 @@ module PlayBot
     #---------------------------------------------------------------------------
     def drive_msg
       w = @msgwin
-      if w.respond_to?(:pausing?) && w.pausing?
+      # A page waiting for Use: pausing? on a page break; on the last page the text is done (!busy?) and pbMessage waits
+      # for Use (pausing? is false there, so before round 4 the bot waited for the 300-frame nudge on every message)
+      if (w.respond_to?(:pausing?) && w.pausing?) || (w.respond_to?(:busy?) && !w.busy?)
         @msg_wait = 0
         @msg_pause += 1
         bubble_shot if @msg_pause == 10
         shot("msg_" + @last_text.to_s.gsub(/\\\w+\[[^\]]*\]/, "")[0, 24]) if @msg_pause == 10 && SESSION == "checks"
+        (shot(@msg_shot); @msg_shot = nil) if @msg_pause == 10 && @msg_shot
+        text_shot if @msg_pause == 10
         if @msg_pause >= 24
           press(B::USE)
           @msg_pause = 0
@@ -271,6 +366,12 @@ module PlayBot
       who = spec[:id] || "unknown"
       @bubbles ||= Hash.new(0)
       @bubbles[who] += 1
+      @bubble_maps ||= {}
+      key = [who, $game_map ? $game_map.map_id : 0]
+      if !@bubble_maps[key]      # every speaker who gets a portrait, once per map (the cast-only rule, round 4)
+        @bubble_maps[key] = true
+        log("PORTRAIT #{who} (#{spec[:expression]}) on map #{key[1]}: #{@last_text.to_s.gsub(/\s+/, ' ')[0, 90].inspect}")
+      end
       shot("bubble_#{who}_#{spec[:expression]}") if @bubbles[who] <= 2
     end
 
@@ -295,7 +396,13 @@ module PlayBot
       rules = [/^New Game$/, /Style A/, /^Standard$/, /^That's right\.$/, /^Nerve\.$/, /^Thank you\.$/,
                /^I'm staying\.$/, /^Drink it\.$/, /^It said NULL\.$/, /^Generation 3$/, /^Water: /,
                /^I was born here\.$/, /^Why not\?$/, /^I'm fine\.$/, /^Who\?$/,
-               /^No\. Stay there\.$/, /^It was stuck\.$/]   # never "Take her hand" (Game Over GO_ORCHARD)
+               /^No\. Stay there\.$/, /^It was stuck\.$/,   # never "Take her hand" (Game Over GO_ORCHARD)
+               /^Sleep\.$/, /^Let's go\.$/, /^Not tonight\.$/]  # round 4: the Hale bed; J1; Vesper's duet is optional
+      if @mart_item                       # a [:buy] step: buy once, then leave
+        return find.call(/^I'm here to buy$/) if !@mart_done && find.call(/^I'm here to buy$/)
+        return find.call(/^No, thanks$/) if find.call(/^No, thanks$/)
+        return 0 if @mart && @mart_phase == :confirm && c.length == 2 && c[0] =~ /^Yes$/
+      end
       rules.each { |re| i = find.call(re); return i if i }
       if c.length == 2 && c[0] =~ /^Yes$/i && c[1] =~ /^No$/i
         return 0 if t =~ /Play on|install them now|give up|stop trying|stop learning|heal your|rest your|take a rest/i
@@ -342,6 +449,7 @@ module PlayBot
       @entry_start ||= @frame
       age = @frame - @entry_start
       return if age < 40
+      @typed = NAME.length if @entry_nick     # a nickname prompt: keep the species name (round 4; it used to type "Wren")
       if @typed < NAME.length
         return if age % 12 != 0
         mode = sc.instance_variable_get(:@mode)
@@ -368,8 +476,9 @@ module PlayBot
       end
     end
 
-    def entry=(e)
+    def entry=(e, nick = false)
       @entry = e
+      @entry_nick = nick
       @entry_start = nil; @typed = 0; @entry_ok = nil; @entry_done = false
     end
 
@@ -418,6 +527,7 @@ module PlayBot
         debug_install if @idle >= 12 || @debug_phase
         return
       end
+      return heal_detour if @heal
       step = plan[@step]
       return if !step
       kind, map = step
@@ -427,8 +537,8 @@ module PlayBot
         log("step #{@step}: #{step.inspect}")
       end
       @step_frames += 1 if $game_map.map_id == map || !map.is_a?(Integer)   # map free, on the step's map (not walking back)
-      return wait_for_map if ![:done, :debug_install, :run_checks, :arrive, :need_map, :eval_conditions].include?(kind) &&
-                             $game_map.map_id != map
+      return wait_for_map if ![:done, :debug_install, :run_checks, :arrive, :need_map, :eval_conditions,
+                               :state, :rec, :restore].include?(kind) && $game_map.map_id != map
       @routing = false
       if @step_frames > 5400 && !(kind == :spot_all && @grind_target.to_i > 0)   # grinding has its own cap
         log("STUCK on step #{@step} #{step.inspect} at map #{$game_map.map_id} (#{$game_player.x},#{$game_player.y})")
@@ -457,6 +567,19 @@ module PlayBot
       when :eval_conditions
         eval_conditions
         next_step
+      when :state
+        return if @idle < 20
+        log_state(step[2])
+        next_step
+      when :rec, :section, :end_section
+        next_step
+      when :mark
+        return if @idle < 30
+        mark_branch(step[2])
+        next_step
+      when :restore
+        return if @idle < 30
+        restore_branch(step[2])
       when :arrive
         return wait_for_map if $game_map.map_id != map
         if @idle >= 60
@@ -471,7 +594,29 @@ module PlayBot
         return grind_step if kind == :spot_all && grinding?
         return spot_all if kind == :spot_all
         return catch_step if kind == :catch
+        return train_step if kind == :train
         return to_map(step[2]) if kind == :to
+        if kind == :zap && $game_variables[step[3]].to_i.odd?   # its web is already zapped (a restart after a fall)
+          log("zap: #{x} skipped, V#{step[3]} = #{$game_variables[step[3]]} already")
+          return next_step
+        end
+        if kind == :blocked            # a story gate: prove there is no way to map `dest`, then read the barrier
+          gate_check(step[2]) if !@gate_checked
+          @gate_checked = true
+          bar = $game_map.events.values.select { |e| e.name =~ /barrier/i }
+                         .min_by { |e| (e.x - $game_player.x).abs + (e.y - $game_player.y).abs }
+          return stuck("no barrier event on map #{map}") if !bar
+          x, y = bar.x, bar.y
+          @msg_shot ||= "gate_barrier_text"
+        end
+        if kind == :buy                # [:buy, map, item, qty]: talk to the "Mart" clerk; drive_mart does the buy screen
+          if @mart_item != step[2] || @mart_step != @step
+            @mart_item, @mart_want, @mart_step, @mart_done = step[2], step[3], @step, false
+            log("buy: #{@mart_want} x #{@mart_item} at the counter on map #{map} ($#{$player.money}, bag #{$bag.quantity(@mart_item)})")
+          end
+          x = "Mart"
+        end
+        kind = :talk if [:fight_once, :zap, :blocked, :buy].include?(kind)
         if x.is_a?(String)             # an event by name (it may wander)
           ev = $game_map.events.values.find { |e| e.name == x }
           return stuck("no event named #{x}") if !ev
@@ -558,9 +703,9 @@ module PlayBot
       until queue.empty?
         m = queue.shift
         break if m == dest
-        @graph[m].each { |n| next if prev.has_key?(n); prev[n] = m; queue.push(n) }
+        @graph[m].each { |n| next if prev.key?(n); prev[n] = m; queue.push(n) }
       end
-      return nil if !prev.has_key?(dest)
+      return nil if !prev.key?(dest)
       m = dest
       m = prev[m] while prev[m] != from
       return m
@@ -575,8 +720,242 @@ module PlayBot
       @talk_n = 0
       @spot_i = 0; @spot_wait = 0; @map_wait = 0
       @path = nil
+      @gate_checked = false
+      @mart_item = nil
+      update_recording
       autosave
       @nopath = 0
+    end
+
+    #---------------------------------------------------------------------------
+    # Round 4 (2026-11-20): recording segments, state lines, save branches, story-gate proof, sections
+    #---------------------------------------------------------------------------
+    # Frames are recorded only between [:rec, map, true] and [:rec, map, false] (GIF segments; disk is limited)
+    def update_recording
+      on = false
+      plan[0...[@step, plan.length].min].each { |s| on = s[2] if s[0] == :rec }
+      on = true if plan[@step] && plan[@step][0] == :rec && plan[@step][2]
+      log("recording #{on ? 'on' : 'off'} (frame #{@nframe})") if on != @recording
+      @recording = on
+    end
+
+    def log_state(label)
+      sw = [105, 106, 108, 109, 110].map { |i| "S#{i}=#{$game_switches[i] ? 1 : 0}" }.join(" ")
+      vars = "V102=#{$game_variables[102]} V105=#{$game_variables[105]} V311=#{$game_variables[311]} V313=#{$game_variables[313]}"
+      house = (defined?(pf_house_stage) ? "house: #{(pf_house_name rescue '?')}, Grand Stage opens at stage #{(pf_house_stage rescue '?')}" : "")
+      fl = %i[ch2_sendoff sm_arrived met_tamsin].map { |k| "#{k}=#{(pfm?(k) rescue '?')}" }.join(" ")
+      met = (PrismfallPuzzles::AUDIENCE_PEOPLE.keys.select { |k| (PrismfallMaps.flags[("aud_" + k.to_s).to_sym] rescue false) } rescue [])
+      q = ((($PokemonGlobal.pf_quests rescue nil) || {}).map { |k, h| "#{k}#{(h.is_a?(Hash) && h[:done]) ? '(done)' : ''}" }).join(",")
+      badges = $player.badges.each_with_index.select { |b, _| b }.map { |_, i| i + 1 }
+      cap = (Prismfall::LevelCap.current rescue "?")
+      diff = (Prismfall::Difficulty.current rescue "?")
+      log("STATE [#{label}] map #{$game_map.map_id} (#{$game_player.x},#{$game_player.y}) | #{vars} | #{sw} | #{house} | #{fl} | " \
+          "met #{met.length}: #{met.join(',')} | quests #{q} | TOWNMAP #{($bag.quantity(:TOWNMAP) rescue '?')} | " \
+          "badges #{badges.inspect} | cap L#{cap} (#{diff}) | $#{$player.money} | party #{party_text} | blackouts #{@blackouts.to_i} | " \
+          "medicine #{bag_medicine.tally.inspect}")
+      shot("state_#{label}")
+    end
+
+    def branch_dir(label)
+      return File.join(File.dirname(ENV["PLAYBOT_STATE"]), "branch_#{label}")
+    end
+
+    # [:mark, map, label]: save a branch point (a copy of the save) that [:restore, map, label] goes back to
+    def mark_branch(label)
+      return log("mark #{label}: no PLAYBOT_STATE (not a play/resume session)") if !ENV["PLAYBOT_STATE"]
+      dir = branch_dir(label)
+      Dir.mkdir(dir) if !Dir.exist?(dir)
+      ok = Game.save(File.join(dir, "Game.rxdata"))
+      log("MARK #{label}: branch save #{ok ? 'written' : 'FAILED'} at step #{@step} on map #{$game_map.map_id}; V313 = #{$game_variables[313]}")
+    end
+
+    # [:restore, map, label]: quit; the runner (run_playtest.sh chain) puts the branch save back and resumes after this step
+    def restore_branch(label)
+      dir = branch_dir(label)
+      File.write(File.join(dir, "state.txt"), "#{@step + 1} #{@nframe} #{@blackouts.to_i} 0")
+      File.write(File.join(File.dirname(ENV["PLAYBOT_STATE"]), "restore_request.txt"), label)
+      log("RESTORE #{label}: quitting; the runner reloads the save made at the mark and resumes at step #{@step + 1} " \
+          "#{plan[@step + 1].inspect}")
+      finish
+    end
+
+    # Is there any way from here to map `dest` (its edge tiles or a transfer event)? A shut story gate says no.
+    def gate_check(dest)
+      px, py = $game_player.x, $game_player.y
+      w, h = $game_map.width, $game_map.height
+      edge = (0...w).flat_map { |ex| [[ex, 0, 8], [ex, h - 1, 2]] } + (0...h).flat_map { |ey| [[0, ey, 4], [w - 1, ey, 6]] }
+      edge = edge.select do |ex, ey, d|
+        dx, dy = DIRS[d]
+        nm = $map_factory.getNewMap(ex + dx, ey + dy)
+        nm && nm[0].map_id == dest
+      end
+      evs = $game_map.events.values.select { |e| e.list && e.list.any? { |c| c.code == 201 && c.parameters[1] == dest } }
+      open = edge.select { |ex, ey, d| $game_player.passable?(ex, ey, d) && ([ex, ey] == [px, py] || path_dirs(ex, ey)) }
+      open += evs.select { |e| path_dirs(e.x, e.y) }.map { |e| [e.x, e.y, :warp] }
+      if open.empty?
+        log("GATE SHUT: from (#{px},#{py}) on map #{$game_map.map_id} no path reaches any of #{edge.length} edge tiles " \
+            "or #{evs.length} warps to map #{dest} (V102 = #{$game_variables[102]}, S105 = #{$game_switches[105]})")
+      else
+        log("GATE LEAK: from (#{px},#{py}) on map #{$game_map.map_id} the player can reach map #{dest} via #{open.first(4).inspect}")
+        shot("GATE_LEAK_map#{$game_map.map_id}")
+      end
+    end
+
+    # Text that reads wrong on screen: a markup code that was not consumed, or a design-note parenthetical
+    def text_shot
+      t = @last_text.to_s
+      bad = t =~ /\\\\[a-z]{1,3}\[|\b(TODO|TBD|FIXME|placeholder)\b|\{\d\}/i   # \\pf[ = a tag that was escaped, so it shows
+      return if !bad || (@text_shots ||= {})[t]
+      @text_shots[t] = true
+      log("TEXT? map #{$game_map ? $game_map.map_id : '?'}: #{t.gsub(/\s+/, ' ')[0, 160].inspect}")
+      shot("TEXT_map#{$game_map ? $game_map.map_id : 0}")
+    end
+
+    # A sensible player heals between trainers (round 4; before, the AI team entered every fight at whatever HP the
+    # last one left). Below half HP, walk to the nearest Poke Center over the plan's map links (at most 4 maps away),
+    # talk to the nurse, and walk back to the step.
+    PCS = [101, 141, 121]
+    def needs_heal?
+      able = $player.party.select { |pk| !pk.egg? }
+      return false if able.empty?
+      hp = able.sum(&:hp).to_f / able.sum(&:totalhp)
+      return hp < 0.5 || able[0].hp < able[0].totalhp * 0.35
+    end
+
+    def hops(from, dest)
+      return 0 if from == dest
+      n = 0
+      m = from
+      while m != dest && n < 12
+        m = next_hop(m, dest) or return nil
+        n += 1
+      end
+      return n
+    end
+
+    def start_heal(why)
+      here = $game_map.map_id
+      pc = PCS.map { |c| [hops(here, c), c] }.select { |h, _| h && h <= 4 }.min_by { |h, _| h }
+      if !pc
+        log("heal: no Poke Center within 4 maps of #{here}; fighting on (#{party_text})") if !@heal_none_logged
+        @heal_none_logged = true
+        return false
+      end
+      @heal = { :pc => pc[1], :back => here }
+      @heal_n = @heal_n.to_i + 1
+      log("HEAL ##{@heal_n} #{why}: walking to Poke Center #{pc[1]} (#{pc[0]} maps); party #{party_text}")
+      @path = nil; @to = nil; @talk_at = nil
+      return true
+    end
+
+    def heal_detour
+      return if @idle < 12 && !$game_player.moving?
+      here = $game_map.map_id
+      pc = @heal[:pc]
+      if here != pc
+        hop = next_hop(here, pc)
+        return (log("heal: lost the way to #{pc} from #{here}"); @heal = nil) if !hop
+        return to_map(hop)
+      end
+      ev = $game_map.events.values.find { |e| e.name == "Nurse" }
+      return (log("heal: no Nurse on map #{pc}"); @heal = nil) if !ev
+      if @heal[:asked] && @went_busy && @went_busy > @heal[:asked]
+        log("heal: done; party #{party_text}; back to step #{@step} #{plan[@step].inspect}")
+        @heal = nil; @talk_at = nil; @path = nil; @to = nil
+        @routing = true        # walk back to the step: never skip ahead to a later step on the Poke Center's map
+        return
+      end
+      ax, ay = ev.x, ev.y + 2                     # across the counter
+      return walk_to(ax, ay) if [$game_player.x, $game_player.y] != [ax, ay]
+      return (@dir = 8) if $game_player.direction != 8
+      if !@heal[:asked] || @frame - @heal[:asked] > 150
+        @heal[:asked] = @frame
+        press(B::USE)
+      end
+    end
+
+    # The Poke Mart buy screen with real input (round 4): Down/Up to the item, Use; Up to the quantity, Use; Yes; Use on
+    # "Here you are!"; then Back out of the list. The phases come from hooks on PokemonMart_Scene below.
+    attr_accessor :mart_phase, :in_mart
+    def mart=(sc)
+      @mart = sc
+      @mart_phase = sc ? :list : nil
+      @mart_t = 0
+    end
+
+    def mart_qty(maximum)
+      @mart_qty = [[@mart_want.to_i, maximum].min, 1].max
+      @mart_qty_pressed = 0
+      @mart_phase = :qty
+    end
+
+    def mart_bought(msg)
+      @mart_done = true if msg.to_s =~ /Here you are|Thank you/i
+      log("buy: #{msg.to_s[0, 60].inspect}; bag #{@mart_item} #{($bag.quantity(@mart_item) rescue '?')}, $#{$player.money}") if @mart_done
+    end
+
+    def drive_mart
+      sc = @mart
+      @mart_t = @mart_t.to_i + 1
+      return if @mart_t < 30 || @mart_t % 10 != 0
+      case @mart_phase
+      when :list
+        w = sc.instance_variable_get(:@sprites)["itemwindow"]
+        stock = sc.instance_variable_get(:@stock) || []
+        target = stock.index(@mart_item)
+        if @mart_done || !@mart_item || !target
+          if !@mart_done && @mart_item && !target   # e.g. Super Potions before the badge that stocks them: give up
+            log("buy: #{@mart_item} is not in this Mart's stock #{stock.inspect}")
+            @mart_done = true
+          end
+          return press(B::BACK)
+        end
+        if w.index < target then press(B::DOWN)
+        elsif w.index > target then press(B::UP)
+        else press(B::USE)
+        end
+      when :qty
+        if @mart_qty_pressed < @mart_qty - 1
+          press(B::UP)
+          @mart_qty_pressed += 1
+        else
+          press(B::USE)
+          @mart_phase = :wait
+        end
+      when :msg
+        press(B::USE)
+      end
+    end
+
+    def section_start(i)
+      st = plan[0..i].rindex { |s| s[0] == :section }
+      return nil if !st
+      en = plan[st..].index { |s| s[0] == :end_section }
+      return (en && i <= st + en) ? st : nil
+    end
+
+    def fell!
+      @fell = true if section_start(@step)
+    end
+
+    # A fall into the net (or a blackout) inside a section starts the section again from its first step
+    def handle_section_restart
+      return false if !@fell
+      @fell = false
+      st = section_start(@step)
+      return false if !st
+      @falls = @falls.to_i + 1
+      log("SECTION RESTART #{plan[st][2]} ##{@falls}: from step #{@step} #{plan[@step].inspect} back to step #{st} " \
+          "(V305-307 #{(305..307).map { |i| $game_variables[i] }.inspect})")
+      shot("section_restart_#{@falls}")
+      @step = st
+      @step_start = 0
+      @path = nil; @ride_from = nil; @talk_at = nil; @talk_n = 0; @bumps = 0
+      if @falls > 6
+        log("STOPPING: #{@falls} restarts of the section (a softlock?)")
+        finish
+      end
+      return true
     end
 
     def stuck(why)
@@ -588,12 +967,46 @@ module PlayBot
     DIRS = { 2 => [0, 1], 4 => [-1, 0], 6 => [1, 0], 8 => [0, -1] }
 
     # Tile to stand on to face (x, y): from below first (doors), then the sides, then above
+    # Round 4: one BFS for all four sides, and the answer is kept for the step while the target stays put (it used to
+    # run up to four full BFS every frame; with a side that can't be reached, a frame took about a second).
     def approach(x, y)
-      [[x, y + 1, 8], [x - 1, y, 6], [x + 1, y, 4], [x, y - 1, 2]].each do |ax, ay, d|
-        next if !$game_map.valid?(ax, ay)
-        return ax, ay, d if (ax == $game_player.x && ay == $game_player.y) || path_dirs(ax, ay)
+      key = [$game_map.map_id, x, y, @step]
+      if @appr && @appr[0] == key && (@appr[1] || @frame - @appr[2] < 60)
+        return @appr[1]
       end
-      return nil
+      cands = [[x, y + 1, 8], [x - 1, y, 6], [x + 1, y, 4], [x, y - 1, 2]].select { |ax, ay, _| $game_map.valid?(ax, ay) }
+      reach = reachable_among(cands.map { |ax, ay, _| [ax, ay] })
+      res = cands.find { |ax, ay, _| reach[[ax, ay]] }
+      @appr = [key, res, @frame]
+      return res
+    end
+
+    # Which of these tiles can the player walk to? One BFS (the player's own passability, door mats avoided).
+    def reachable_among(tiles)
+      px, py = $game_player.x, $game_player.y
+      want = {}
+      tiles.each { |t| want[t] = true }
+      found = {}
+      found[[px, py]] = true if want[[px, py]]
+      avoid = transfer_tiles
+      w = $game_map.width
+      seen = { (py * w) + px => true }
+      queue = [[px, py]]
+      until queue.empty? || found.length == want.length
+        cx, cy = queue.shift
+        DIRS.each do |d, (dx, dy)|
+          nx, ny = cx + dx, cy + dy
+          next if !$game_map.valid?(nx, ny)
+          k = (ny * w) + nx
+          next if seen.key?(k)
+          next if !$game_player.passable?(cx, cy, d)
+          seen[k] = true
+          found[[nx, ny]] = true if want[[nx, ny]]
+          next if avoid[[nx, ny]]
+          queue.push([nx, ny])
+        end
+      end
+      return found
     end
 
     # Tiles of touch events that transfer the player (door mats): a walking player steps around them
@@ -606,7 +1019,8 @@ module PlayBot
       return ret
     end
 
-    # BFS on the current map with the player's own passability
+    # BFS on the current map with the player's own passability. Hash#key?, never has_key?: Luka's Scripting Utilities
+    # redefines has_key? as keys.include? (O(n)), which made one BFS on a 120x70 map run for minutes (round 4).
     def path_dirs(tx, ty, sx = $game_player.x, sy = $game_player.y)
       return [] if sx == tx && sy == ty
       avoid = transfer_tiles
@@ -619,7 +1033,7 @@ module PlayBot
           nx, ny = cx + dx, cy + dy
           next if !$game_map.valid?(nx, ny)
           k = (ny * w) + nx
-          next if prev.has_key?(k)
+          next if prev.key?(k)
           next if avoid[[nx, ny]] && [nx, ny] != [tx, ty]
           next if !$game_player.passable?(cx, cy, d)
           prev[k] = [(cy * w) + cx, d]
@@ -675,7 +1089,11 @@ module PlayBot
       d = [2, 1, 3][@spot_i]
       tx, ty = ev.x + (dx * d), ev.y + (dy * d)
       here = [tx, ty] == [$game_player.x, $game_player.y]
-      if !$game_map.valid?(tx, ty) || (!here && !path_dirs(tx, ty))
+      key = [$game_map.map_id, id, @spot_i]     # one BFS per spot, not one per frame (walk_to keeps its own path)
+      @spot_reach = {} if !@spot_reach || @spot_reach_map != $game_map.map_id
+      @spot_reach_map = $game_map.map_id
+      @spot_reach[key] = (here || !path_dirs(tx, ty).nil?) if !@spot_reach.key?(key) && $game_map.valid?(tx, ty)
+      if !$game_map.valid?(tx, ty) || (!here && !@spot_reach[key])
         @spot_i += 1
         return false
       end
@@ -695,9 +1113,13 @@ module PlayBot
       list = $game_map.events.values.select { |e| e.name =~ /^Trainer\(/ && !$game_self_switches[[mid, e.id, "A"]] && !@spot_skip[[mid, e.id]] }
       return next_step if list.empty?
       if @spot_cur && !list.any? { |e| e.id == @spot_cur }
-        autosave if $game_self_switches[[mid, @spot_cur, "A"]]   # beaten: checkpoint
+        if $game_self_switches[[mid, @spot_cur, "A"]]   # beaten: checkpoint, and the step's time budget starts again
+          autosave
+          @step_frames = 0
+        end
         @spot_cur = nil
       end
+      return if !@spot_cur && needs_heal? && start_heal("before the next trainer on map #{mid}")
       @spot_cur ||= list.min_by { |e| (e.x - $game_player.x).abs + (e.y - $game_player.y).abs }.id
       if spot(@spot_cur)
         if !$game_self_switches[[mid, @spot_cur, "A"]]
@@ -711,14 +1133,49 @@ module PlayBot
     end
 
     # Tall grass until a second Pokemon joins (or the balls run out, or it takes too long)
+    # [:catch, map] one catch (the tutorial); [:catch, map, size, min_level] catch until the party has `size` members,
+    # each at least min_level (round 4: the realistic Gym 1 team of BALANCE.md section 9 has more than a starter)
     def catch_step
-      return next_step if !want_catch?
+      step = plan[@step]
+      if step[2] && @catch_goal.nil?
+        @catch_goal = [step[2], step[3] || 1]
+        @catch_frames = 0
+        log("catch: until the party has #{step[2]} (Lv #{step[3] || 1}+); party #{party_text}, balls #{$bag.quantity(:POKEBALL)}")
+      end
+      return (@catch_goal = nil; next_step) if !want_catch?
       @catch_frames = @catch_frames.to_i + 1
-      if @catch_frames > 5400
-        log("catch: no catch after 90 s of grass (party #{party_text}, balls #{$bag.quantity(:POKEBALL)})")
+      if @catch_frames > (@catch_goal ? 36_000 : 5400)
+        log("catch: gave up (party #{party_text}, balls #{$bag.quantity(:POKEBALL)})")
+        @catch_goal = nil
         return next_step
       end
-      return next_step if !walk_grass("catch")
+      return if needs_heal? && start_heal("while catching on map #{$game_map.map_id}")
+      return (@catch_goal = nil; next_step) if !walk_grass("catch")
+    end
+
+    # [:train, map, level, min]: a sensible player levels the team, not only the starter (round 4). Each member below
+    # `level` (and at least `min`, so it can take this grass) leads in turn (the party screen's Switch) and walks the
+    # grass until it gets there; then the strongest leads again.
+    def train_step
+      step = plan[@step]
+      target, min = step[2], step[3] || 1
+      cands = $player.party.select { |pk| !pk.egg? && pk.level < target && pk.level >= min }
+      @train_frames = @train_frames.to_i + 1
+      if cands.empty? || @train_frames > 40_000
+        $player.party.sort_by! { |pk| -pk.level }
+        log("train: #{cands.empty? ? 'done' : 'out of time'} (#{@train_frames} frames); party #{party_text}")
+        @train_frames = 0
+        @grass = nil
+        return next_step
+      end
+      pk = cands.min_by(&:level)
+      if $player.party[0] != pk
+        $player.party.delete(pk)
+        $player.party.unshift(pk)
+        log("train: #{pk.name} L#{pk.level} leads now (party screen: Switch); party #{party_text}")
+      end
+      return if needs_heal? && start_heal("while training on map #{$game_map.map_id}")
+      return next_step if !walk_grass("train")
     end
 
     # Walk between the nearest tall-grass tiles (wild battles come to the player). false = no grass here.
@@ -759,6 +1216,7 @@ module PlayBot
     def grind_step
       @grind_frames = @grind_frames.to_i + 1
       log("grind: training in #{$game_map.map_id}'s grass to L#{@grind_target} before the next trainer; party #{party_text}") if @grind_frames == 1
+      return if needs_heal? && start_heal("while training on map #{$game_map.map_id}")
       return if walk_grass("grind")
       log("grind: no grass on map #{$game_map.map_id}")
       @grind_target = nil
@@ -768,7 +1226,7 @@ module PlayBot
     def open_arrival?(map, sx, sy)
       @arrival_ok ||= {}
       key = [map.map_id, sx, sy]
-      return @arrival_ok[key] if @arrival_ok.has_key?(key)
+      return @arrival_ok[key] if @arrival_ok.key?(key)
       seen = { [sx, sy] => true }
       queue = [[sx, sy]]
       until queue.empty? || seen.length >= 40
@@ -830,13 +1288,20 @@ module PlayBot
       end
     end
 
+    MEDICINE = %i[POTION SUPERPOTION HYPERPOTION FRESHWATER SODAPOP LEMONADE MOOMOOMILK BERRYJUICE ORANBERRY SITRUSBERRY
+                  FULLHEAL ANTIDOTE PARALYZEHEAL AWAKENING BURNHEAL ICEHEAL]
+    def bag_medicine
+      return [] if !$bag
+      return MEDICINE.flat_map { |it| [it] * [($bag.quantity(it) rescue 0), 3].min }
+    end
+
     def party_text
       return $player.party.map { |p| "#{p.species} L#{p.level} #{p.hp}/#{p.totalhp}" }.join(", ")
     end
 
     def map_installed?(id)
       infos = (pbLoadMapInfos rescue nil) || {}
-      return infos.has_key?(id) && pbRgssExists?(sprintf("Data/Map%03d.rxdata", id))
+      return infos.key?(id) && pbRgssExists?(sprintf("Data/Map%03d.rxdata", id))
     end
 
     # Every condition NarrativeCheck walks, evaluated against the live save (the static check only parses them)
@@ -885,6 +1350,8 @@ module PlayBot
       st = (File.read(ENV["PLAYBOT_STATE"]).split.map(&:to_i) rescue nil)
       return if !st
       @step, @nframe, @blackouts, @grind_target = st
+      last = Dir["#{ROOT}/frames/f*.png"].map { |f| f[/f(\d+)\.png/, 1].to_i }.max   # never film over earlier frames
+      @nframe = [@nframe, last + 1].max if last
       @step_start = 0
       @spot_i = 0; @spot_wait = 0; @map_wait = 0; @talk_n = 0; @bumps = 0; @nopath = 0   # what next_step resets
       @reinstall = (ENV["PLAYBOT_REINSTALL"] == "1")
@@ -896,7 +1363,8 @@ module PlayBot
       @blackouts = @blackouts.to_i + 1
       log("BLACKOUT ##{@blackouts} at step #{@step} #{plan[@step].inspect} on map #{$game_map.map_id}; party #{party_text}")
       shot("blackout_#{@blackouts}")
-      if GRIND_LEVELS > 0 && @battle_tag.to_s !~ /_wild /   # lost to a trainer
+      once = plan[@step] && plan[@step][0] == :fight_once
+      if GRIND_LEVELS > 0 && @battle_tag.to_s !~ /_wild / && !once   # lost to a trainer
         top = $player.party.map { |pk| pk.level }.max
         cap = (defined?(Prismfall::LevelCap) ? (Prismfall::LevelCap.current rescue 100) : 100)
         target = [[@grind_target.to_i, top + GRIND_LEVELS].max, cap].min
@@ -915,11 +1383,28 @@ module PlayBot
       end
       @step_start = 0
       @spot_i = 0; @spot_wait = 0; @map_wait = 0; @talk_n = 0; @bumps = 0; @nopath = 0; @path = nil; @to = nil
+      @ride_from = nil; @talk_at = nil
+      if plan[@step] && plan[@step][0] == :fight_once   # a one-off fight (a branch test): lost, so go on to the next step
+        log("after blackout: #{plan[@step].inspect} was a one-off fight; going on")
+        return next_step
+      end
+      if (st = section_start(@step))
+        log("after blackout: inside section #{plan[st][2]}; it starts again at step #{st}")
+        @step = st
+      end
       log("after blackout: on map #{$game_map.map_id}, walking back to step #{@step} #{plan[@step].inspect}")
     end
 
-    def want_catch?
-      return $player.party.length < 2 && $bag && $bag.has?(:POKEBALL)
+    # A first catch (any), then one bird for the Grass trainers of Chapter 1 (the balance pass's "sensible player",
+    # BALANCE.md section 9: Picnicker Ada is a wall only for a team that never heals or catches a bird). Round 4.
+    def want_catch?(foe = nil)
+      return false if !$bag || !$bag.has?(:POKEBALL)
+      return true if $player.party.length < 2
+      if @catch_goal && $player.party.length < @catch_goal[0]
+        return foe.nil? || foe.level >= @catch_goal[1]
+      end
+      return false if !foe || $player.party.length >= 3 || $player.party.any? { |pk| pk.hasType?(:FLYING) }
+      return foe.pbHasType?(:FLYING)
     end
 
     def boxed_in?(px, py)
@@ -1057,6 +1542,7 @@ alias playbot_pbMessageDisplay pbMessageDisplay unless defined?(playbot_pbMessag
 def pbMessageDisplay(msgwindow, message, *args, &block)
   PlayBot.last_text = message
   PlayBot.log("msg: #{message.to_s.gsub(/\s+/, ' ')[0, 140]}")
+  PlayBot.fell! if message.to_s =~ /safety net/i      # the Canopy: a web threw the player into the net
   return playbot_pbMessageDisplay(msgwindow, message, *args, &block)
 end
 
@@ -1064,7 +1550,7 @@ class PokemonEntryScene2
   alias playbot_pbStartScene pbStartScene unless method_defined?(:playbot_pbStartScene)
   def pbStartScene(*args)
     playbot_pbStartScene(*args)
-    PlayBot.entry = self
+    PlayBot.send(:entry=, self, !args[5].nil? || args[4] == 2)   # subject 2 / a Pokemon = a nickname
   end
 
   alias playbot_pbEndScene pbEndScene unless method_defined?(:playbot_pbEndScene)
@@ -1091,7 +1577,7 @@ module Game
     alias playbot_start_new start_new unless method_defined?(:playbot_start_new)
     def start_new
       PlayBot.log("New Game (session #{PlayBot::SESSION}); plugins: #{PluginManager.plugins.inspect}")
-      PlayBot.recording = ["play", "ch1"].include?(PlayBot::SESSION)
+      PlayBot.recording = (PlayBot::SESSION == "ch1")   # play: only the plan's [:rec] segments record (round 4)
       if ["route1", "checks", "ch1", "narrative"].include?(PlayBot::SESSION)   # dev shortcut: begin on Route 1's south edge, as after K1
         PrismfallMaps.define_singleton_method(:apply_start_position) do
           $data_system.start_map_id, $data_system.start_x, $data_system.start_y = 520, 16, 67
@@ -1115,7 +1601,7 @@ module Game
         $game_switches[103] = $game_switches[104] = true
         $game_map.need_refresh = true
       end
-      $PokemonSystem.textspeed = 2 if $PokemonSystem   # Fast
+      $PokemonSystem.textspeed = 3 if $PokemonSystem   # Instant (Options menu; round 4, was Fast)
       $PokemonSystem.runstyle = 1 if $PokemonSystem    # run without holding Back
       PlayBot.log("started on map #{$game_map.map_id} (#{$game_player.x},#{$game_player.y}); respawn #{$PokemonGlobal.pokecenterMapId.inspect},#{$PokemonGlobal.pokecenterX.inspect},#{$PokemonGlobal.pokecenterY.inspect}; map 100 HealingSpot #{(GameData::MapMetadata.try_get(100)&.teleport_destination).inspect}")
     end
@@ -1145,7 +1631,7 @@ end
 class Battle::AI
   alias playbot_pbDefaultChooseEnemyCommand pbDefaultChooseEnemyCommand unless method_defined?(:playbot_pbDefaultChooseEnemyCommand)
   def pbDefaultChooseEnemyCommand(idxBattler)
-    if @battle.wildBattle? && !@battle.opposes?(idxBattler) && !@battle.disablePokeBalls && PlayBot.want_catch? &&
+    if @battle.wildBattle? && !@battle.opposes?(idxBattler) && !@battle.disablePokeBalls && PlayBot.want_catch?(@battle.battlers[1]) &&
        @battle.pbRegisterItem(idxBattler, :POKEBALL, 1)
       PlayBot.log("  bot throws a Poke Ball")
       return
@@ -1160,12 +1646,74 @@ module Game
     def load(save_data)
       playbot_load(save_data)
       if PlayBot::SESSION == "resume"
-        PlayBot.recording = true
         PlayBot.resume_state
-        $PokemonSystem.textspeed = 2
+        PlayBot.update_recording
+        $PokemonSystem.textspeed = 3
         $PokemonSystem.runstyle = 1
       end
     end
+  end
+end
+
+alias playbot_pbPokemonMart pbPokemonMart unless defined?(playbot_pbPokemonMart)
+def pbPokemonMart(*args)
+  PlayBot.in_mart = true
+  return playbot_pbPokemonMart(*args)
+ensure
+  PlayBot.in_mart = false
+end
+
+if defined?(PokemonMart_Scene)
+  class PokemonMart_Scene
+    alias playbot_pbStartBuyOrSellScene pbStartBuyOrSellScene unless method_defined?(:playbot_pbStartBuyOrSellScene)
+    def pbStartBuyOrSellScene(*args)
+      playbot_pbStartBuyOrSellScene(*args)
+      PlayBot.mart = self
+    end
+
+    alias playbot_pbEndBuyScene pbEndBuyScene unless method_defined?(:playbot_pbEndBuyScene)
+    def pbEndBuyScene
+      PlayBot.mart = nil
+      playbot_pbEndBuyScene
+    end
+
+    alias playbot_pbChooseBuyItem pbChooseBuyItem unless method_defined?(:playbot_pbChooseBuyItem)
+    def pbChooseBuyItem
+      PlayBot.mart_phase = :list
+      return playbot_pbChooseBuyItem
+    end
+
+    alias playbot_pbChooseNumber pbChooseNumber unless method_defined?(:playbot_pbChooseNumber)
+    def pbChooseNumber(helptext, item, maximum)
+      PlayBot.mart_qty(maximum)
+      return playbot_pbChooseNumber(helptext, item, maximum)
+    end
+
+    alias playbot_pbConfirm pbConfirm unless method_defined?(:playbot_pbConfirm)
+    def pbConfirm(msg)
+      PlayBot.mart_phase = :confirm
+      PlayBot.log("  mart: #{msg.to_s.gsub(/\s+/, ' ')[0, 80]}")
+      return playbot_pbConfirm(msg)
+    end
+
+    alias playbot_mart_pbDisplayPaused pbDisplayPaused unless method_defined?(:playbot_mart_pbDisplayPaused)
+    def pbDisplayPaused(msg, &block)
+      PlayBot.mart_phase = :msg
+      PlayBot.mart_bought(msg)
+      ret = playbot_mart_pbDisplayPaused(msg, &block)
+      PlayBot.mart_phase = :list
+      return ret
+    end
+  end
+end
+
+# A sensible player heals in trainer battles (round 4): the AI picks from the Bag's medicine with its own rules (HP at a
+# quarter, or at half 30% of the time), exactly as it does for a trainer's items. Standard allows the Bag there.
+class Battle
+  alias playbot_pbGetOwnerItems pbGetOwnerItems unless method_defined?(:playbot_pbGetOwnerItems)
+  def pbGetOwnerItems(idxBattler)
+    return PlayBot.bag_medicine if @controlPlayer && !wildBattle? && pbOwnedByPlayer?(idxBattler) && PlayBot::BAG_IN_BATTLE
+    return playbot_pbGetOwnerItems(idxBattler)
   end
 end
 
@@ -1176,6 +1724,9 @@ module BattleCreationHelperMethods
     def prepare_battle(battle)
       playbot_prepare_battle(battle)
       battle.controlPlayer = true
+      # Options > Battle Effects: on for the story fights and gyms (to see their visuals), off on the roads (time)
+      $PokemonSystem.battlescene = (PlayBot::ANIM_MAPS.include?($game_map.map_id) || battle.opponent.to_a.any? { |t| t.trainer_type.to_s =~ /LEADER|RIVAL|HOLLOW/ }) ? 0 : 1
+      battle.showAnims = ($PokemonSystem.battlescene == 0)   # prepare_battle has already read the option
       who = battle.opponent ? battle.opponent.map { |t| t.full_name }.join(" + ") : "wild #{battle.pbParty(1).map { |p| "#{p.species} L#{p.level}" }.join(', ')}"
       fld = (battle.respond_to?(:field_effect) ? (battle.field_effect rescue "?") : "-")
       PlayBot.battle_tag = "#{fld}_#{who}"
@@ -1196,6 +1747,13 @@ end
 class Battle
   alias playbot_pbCommandPhase pbCommandPhase unless method_defined?(:playbot_pbCommandPhase)
   def pbCommandPhase
+    if !@playbot_started
+      @playbot_started = true
+      @playbot_crowd = Hash.new(0)
+      st = (FieldEffects.stage(self) rescue "?")
+      PlayBot.log("  battle start: field #{(field_effect rescue '?')} stage #{st}; home crowd #{($game_temp.pf_home_crowd rescue nil).inspect}; " \
+                  "cap L#{(Prismfall::LevelCap.current rescue '?')}; bag medicine #{PlayBot.bag_medicine.tally.inspect}")
+    end
     if PlayBot::SESSION == "checks" && @turnCount >= 2
       PlayBot.log("  checks: ending the battle after 2 turns")
       @decision = 3
@@ -1208,13 +1766,23 @@ class Battle
   def pbEndOfBattle
     ret = playbot_pbEndOfBattle
     outcome = { 1 => "won", 2 => "lost", 3 => "ran/ended", 4 => "caught", 5 => "draw" }[@decision] || @decision.to_s
-    PlayBot.log("BATTLE END: #{outcome} | party #{PlayBot.party_text rescue '?'}")
+    crowd = (@playbot_crowd && !@playbot_crowd.empty?) ? " | crowd #{@playbot_crowd.to_a.inspect}" : ""
+    PlayBot.log("BATTLE END: #{outcome} after #{@turnCount} turns | field stage at the end #{(FieldEffects.stage(self) rescue '?')}" \
+                "#{crowd} | party #{PlayBot.party_text rescue '?'} | foe #{(pbParty(1).map { |pk| "#{pk.species} #{pk.hp}/#{pk.totalhp}" }.join(', ') rescue '?')}" \
+                " | bag Potions #{($bag.quantity(:POTION) rescue '?')} Oran #{($bag.quantity(:ORANBERRY) rescue '?')}")
     return ret
   end
 
   alias playbot_pbDisplay pbDisplay unless method_defined?(:playbot_pbDisplay)
   def pbDisplay(msg, &block)
-    PlayBot.log("  battle: #{msg}")
+    PlayBot.log("  battle: [t#{@turnCount}] #{msg}")
+    if @playbot_crowd     # the Saltmere house: who the crowd healed, and the stage changes
+      if msg =~ /friends in the stalls cheer (.+) on/ then @playbot_crowd["fans cheer #{$1}"] += 1
+      elsif msg =~ /(.+) basked in the applause/ then @playbot_crowd["bask #{$1}"] += 1
+      elsif msg =~ /Encore!|Standing ovation|What a hit|on its feet|warming up|getting bored|restless|boo/i
+        @playbot_crowd["stage msg t#{@turnCount}: #{msg[0, 50]}"] += 1
+      end
+    end
     playbot_pbDisplay(msg, &block)
   end
 end

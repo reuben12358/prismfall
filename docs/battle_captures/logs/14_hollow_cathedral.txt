@@ -56,7 +56,7 @@ Hollow Cathedral [HOLLOW_CATHEDRAL] - Gym 14 Warden Ysolde vs challenger (Lv.67)
   Good job, Garchomp! Come back!
     << recalled: Garchomp (player)
   Go for it, Togekiss!
-    >> sent out (player): Togekiss Lv.67 [HUSTLE]
+    >> sent out (player): Togekiss Lv.67 [SERENEGRACE]
   The opposing Sableye used Shadow Sneak!
   The restless spirits rose up behind the opposing Sableye!
     HP Togekiss (player): 211 -> 168 / 211
@@ -74,9 +74,9 @@ Hollow Cathedral [HOLLOW_CATHEDRAL] - Gym 14 Warden Ysolde vs challenger (Lv.67)
   Light streamed through the stained glass!
     HP Sableye (foe): 140 -> 0 / 171
   It's super effective!
+  The cathedral bell stirs... (2 more)
   The opposing Sableye fainted!
     xx fainted: Sableye (foe)
-  The cathedral bell stirs... (2 more)
   Garchomp is at the level cap (Lv. 67) and can't gain Exp. Points.
   Togekiss is at the level cap (Lv. 67) and can't gain Exp. Points.
   (end of round)
@@ -108,7 +108,7 @@ Hollow Cathedral [HOLLOW_CATHEDRAL] - Gym 14 Warden Ysolde vs challenger (Lv.67)
   Good job, Garchomp! Come back!
     << recalled: Garchomp (player)
   Go for it, Starmie!
-    >> sent out (player): Starmie Lv.67 [NATURALCURE]
+    >> sent out (player): Starmie Lv.67 [ILLUMINATE]
   The opposing Gengar used Shadow Ball!
   The restless spirits rose up behind the opposing Gengar!
     HP Starmie (player): 178 -> 0 / 178
@@ -161,7 +161,7 @@ Hollow Cathedral [HOLLOW_CATHEDRAL] - Gym 14 Warden Ysolde vs challenger (Lv.67)
     xx fainted: Garchomp (player)
   (end of round)
   You're in charge, Magnezone!
-    >> sent out (player): Magnezone Lv.67 [STURDY]
+    >> sent out (player): Magnezone Lv.67 [MAGNETPULL]
 
 --- Turn 10 ---
   [Magnezone 191/191 | Dusknoir 167/167]

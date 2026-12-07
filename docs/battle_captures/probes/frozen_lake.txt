@@ -106,8 +106,8 @@ FROZEN_LAKE probe: transition [stage 1: condition proc x3 -> WATER_SURFACE] usin
 RESULT: fled/forfeit after 4 turn(s)
 
 
-FROZEN_LAKE probe: transition [stage 1: types ICE, category damaging rewinds {:crack=>1}] using FLAMETHROWER, ICEBEAM
-=====================================================================================================================
+FROZEN_LAKE probe: transition [stage 1: types ICE, category damaging rewinds {:crack=>1, :thaw=>1}] using FLAMETHROWER, ICEBEAM
+===============================================================================================================================
 
 --- Battle start ---
   field: FROZEN_LAKE | weather: None | terrain: None
@@ -151,8 +151,8 @@ FROZEN_LAKE probe: transition [stage 1: types ICE, category damaging rewinds {:c
 RESULT: fled/forfeit after 3 turn(s)
 
 
-FROZEN_LAKE probe: transition [stage 1: weather Sun/HarshSun -> WATER_SURFACE] using SUNNYDAY
-=============================================================================================
+FROZEN_LAKE probe: transition [stage 1: check proc x3 -> WATER_SURFACE] using GROWL, SPLASH, SPLASH, SPLASH, SPLASH, SPLASH, SPLASH, SPLASH, SPLASH
+===================================================================================================================================================
 
 --- Battle start ---
   field: FROZEN_LAKE | weather: None | terrain: None
@@ -164,15 +164,12 @@ FROZEN_LAKE probe: transition [stage 1: weather Sun/HarshSun -> WATER_SURFACE] u
 
 --- Turn 1 ---
   [Mew 341/341 | Snorlax 461/461]
-  Mew used Sunny Day!
-  The sunlight turned harsh!
-## FIELD CHANGE: FROZEN_LAKE -> WATER_SURFACE
-  The sunlight melted the lake ice into open water!
+  Mew used Growl!
+    (anim: StatDown)
+  The wild Snorlax's Attack fell!
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)
-    (anim: Sun)
-  The sunlight is strong.
 
 --- Turn 2 ---
   [Mew 341/341 | Snorlax 461/461]
@@ -181,8 +178,113 @@ FROZEN_LAKE probe: transition [stage 1: weather Sun/HarshSun -> WATER_SURFACE] u
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)
-    (anim: Sun)
-  The sunlight is strong.
+
+--- Turn 3 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 6 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 7 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 8 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 9 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 10 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 11 ---
+  [Mew 341/341 | Snorlax 461/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 10 turn(s)
+
+
+FROZEN_LAKE probe: transition [stage 1: weather HarshSun -> WATER_SURFACE] using SPLASH
+=======================================================================================
+
+--- Battle start ---
+  field: FROZEN_LAKE | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [DESOLATELAND]
+## FIELD CHANGE: NONE -> FROZEN_LAKE
+  The battle is taking place on a frozen lake!
+    [ability: Mew (player)'s Desolate Land]
+    (anim: HarshSun)
+  The sunlight turned extremely harsh!
+## FIELD CHANGE: FROZEN_LAKE -> WATER_SURFACE
+  The blazing sun melted the lake ice into open water!
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: HarshSun)
+  The sunlight is extremely harsh.
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: HarshSun)
+  The sunlight is extremely harsh.
 
 --- Turn 3 ---
   [Mew 341/341 | Snorlax 461/461]

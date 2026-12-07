@@ -127,9 +127,9 @@ SCRAPYARD probe: transition [stage 1: moves ACIDSPRAY/SLUDGEWAVE/CORROSIVEGAS...
   Mew used Acid Spray!
   Chemicals leaking from the scrap fed Acid Spray!
     HP Snorlax (foe): 461 -> 426 / 461
+  Chemicals are seeping into the ground... (1 more)
     (anim: StatDown)
   The wild Snorlax's Special Defense harshly fell!
-  Chemicals are seeping into the ground... (1 more)
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)
@@ -139,10 +139,10 @@ SCRAPYARD probe: transition [stage 1: moves ACIDSPRAY/SLUDGEWAVE/CORROSIVEGAS...
   Mew used Acid Spray!
   Chemicals leaking from the scrap fed Acid Spray!
     HP Snorlax (foe): 426 -> 330 / 461
-    (anim: StatDown)
-  The wild Snorlax's Special Defense harshly fell!
 ## FIELD CHANGE: SCRAPYARD -> WASTELAND
   The chemicals leached into the ground! The yard became a blighted wasteland!
+    (anim: StatDown)
+  The wild Snorlax's Special Defense harshly fell!
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)

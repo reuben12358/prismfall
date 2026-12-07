@@ -11,48 +11,16 @@
     "species": 1420,
     "moves": 832,
     "trainers": 496,
-    "fields": 33
+    "fields": 35
   },
   "battles": [
     {
-      "field": "SILKWOOD",
-      "label": "Gym 1 Warden Tamsin",
-      "level": 15,
-      "outcome": 1,
-      "outcome_text": "player won",
-      "turns": 4,
-      "errors": 0,
-      "field_changes": [
-        [
-          "NONE",
-          "SILKWOOD",
-          1
-        ],
-        [
-          "SILKWOOD",
-          "WILDFIRE",
-          1
-        ]
-      ],
-      "field_messages": [
-        "Giant webs glisten between the ancient trees...",
-        "The flames raced along the silk!",
-        "{1} stepped into a curtain of sticky silk!",
-        "{1} sipped nectar from the silk-hung blossoms.",
-        "Embers are catching in the silk... ({1} more)",
-        "The silk caught! Flames leap from web to web - the Silkwood is ablaze!",
-        "{1}'s {2} spun a silk cocoon around it!",
-        "{1} drew the wildfire into its attack!"
-      ],
-      "log": "logs/01_silkwood.txt"
-    },
-    {
       "field": "GRAND_STAGE",
-      "label": "Gym 2 Warden Dorian",
-      "level": 19,
+      "label": "Gym 1 Warden Dorian",
+      "level": 15,
       "outcome": 2,
       "outcome_text": "player lost",
-      "turns": 13,
+      "turns": 8,
       "errors": 0,
       "field_changes": [
         [
@@ -75,11 +43,39 @@
         "The curtain rises! The spotlight blazes over the stage!",
         "The crowd roared for {1}!",
         "{2} rang through the opera house!",
-        "{1} was dazzled by the roar of the crowd!",
         "{1}'s {2} put it in the spotlight! It's here to perform!",
+        "Standing ovation! The whole house is on its feet!",
         "{1} basked in the applause."
       ],
-      "log": "logs/02_grand_stage.txt"
+      "log": "logs/01_grand_stage.txt"
+    },
+    {
+      "field": "SILKWOOD",
+      "label": "Gym 2 Warden Tamsin",
+      "level": 19,
+      "outcome": 1,
+      "outcome_text": "player won",
+      "turns": 1,
+      "errors": 0,
+      "field_changes": [
+        [
+          "NONE",
+          "SILKWOOD",
+          1
+        ]
+      ],
+      "field_messages": [
+        "Giant webs glisten between the ancient trees...",
+        "The whole canopy thrummed with {1}'s swarm!",
+        "The flames raced along the silk!",
+        "The current raced along the silk threads!",
+        "{1} had to weave between the strands...",
+        "The charged threads locked {1} in place!",
+        "{1} stepped into a curtain of sticky silk!",
+        "Embers are catching in the silk... ({1} more)",
+        "{1}'s {2} spun a silk cocoon around it!"
+      ],
+      "log": "logs/02_silkwood.txt"
     },
     {
       "field": "WATER_SURFACE",
@@ -87,7 +83,7 @@
       "level": 23,
       "outcome": 2,
       "outcome_text": "player lost",
-      "turns": 21,
+      "turns": 20,
       "errors": 0,
       "field_changes": [
         [
@@ -164,9 +160,9 @@
       "field": "CORROSIVE_MIRE",
       "label": "Gym 6 Warden Corvin",
       "level": 35,
-      "outcome": 2,
-      "outcome_text": "player lost",
-      "turns": 18,
+      "outcome": 1,
+      "outcome_text": "player won",
+      "turns": 7,
       "errors": 0,
       "field_changes": [
         [
@@ -182,13 +178,13 @@
       ],
       "field_messages": [
         "Toxic sludge bubbles underfoot... the air reeks of corrosion.",
+        "{1} drew the mire's poison into the attack!",
         "The marsh gas flared up with the flames!",
         "The mire nourished {1}.",
         "The marsh gas is burning off... ({1} more)",
         "The marsh gas burned off in one roaring flare! Scorched slag is all that's left!",
         "{1}'s {2} filled it with corrosive vigor!",
-        "Toxic slag bubbled up with {2}!",
-        "The corroded spikes ate into {1}!"
+        "Toxic slag bubbled up with {2}!"
       ],
       "log": "logs/06_corrosive_mire.txt"
     },
@@ -253,9 +249,9 @@
       "field": "FLOWER_GARDEN",
       "label": "Gym 9 Warden Juno",
       "level": 47,
-      "outcome": 2,
-      "outcome_text": "player lost",
-      "turns": 18,
+      "outcome": 1,
+      "outcome_text": "player won",
+      "turns": 15,
       "errors": 0,
       "field_changes": [
         [
@@ -302,6 +298,31 @@
           "FLOWER_GARDEN",
           "FLOWER_GARDEN",
           1
+        ],
+        [
+          "FLOWER_GARDEN",
+          "FLOWER_GARDEN",
+          2
+        ],
+        [
+          "FLOWER_GARDEN",
+          "FLOWER_GARDEN",
+          1
+        ],
+        [
+          "FLOWER_GARDEN",
+          "FLOWER_GARDEN",
+          2
+        ],
+        [
+          "FLOWER_GARDEN",
+          "FLOWER_GARDEN",
+          1
+        ],
+        [
+          "FLOWER_GARDEN",
+          "FLOWER_GARDEN",
+          2
         ]
       ],
       "field_messages": [
@@ -320,7 +341,7 @@
       "level": 51,
       "outcome": 2,
       "outcome_text": "player lost",
-      "turns": 14,
+      "turns": 16,
       "errors": 0,
       "field_changes": [
         [
@@ -346,7 +367,7 @@
       "level": 55,
       "outcome": 2,
       "outcome_text": "player lost",
-      "turns": 12,
+      "turns": 9,
       "errors": 0,
       "field_changes": [
         [
@@ -360,6 +381,7 @@
         "The storm supercharged {2}!",
         "{1} rode the gale into the attack!",
         "The gale whipped {2} into a frenzy!",
+        "Lightning arced down at {1}!",
         "{1}'s {2} crackled with storm energy!"
       ],
       "log": "logs/11_stormfront.txt"
@@ -382,6 +404,7 @@
       "field_messages": [
         "The world dissolves into a sea of drifting thoughts...",
         "The Mindscape gave {1}'s thoughts real shape!",
+        "The disciplined mind resisted the intrusion!",
         "{1}'s {2} flooded its mind with thoughts!"
       ],
       "log": "logs/12_mindscape.txt"
@@ -392,7 +415,7 @@
       "level": 63,
       "outcome": 2,
       "outcome_text": "player lost",
-      "turns": 17,
+      "turns": 16,
       "errors": 0,
       "field_changes": [
         [
@@ -405,7 +428,7 @@
         "Prismatic crystals glitter all around!",
         "The crystals resonated with {2}!",
         "The crystals refracted the light into a dazzling beam!",
-        "The amethyst crystals charged the rock with psychic power!",
+        "The green crystals wreathed the rock in vines!",
         "The crystals are cracking! ({1} more)",
         "{1}'s {2} refracted the crystals' light around it!"
       ],
@@ -443,7 +466,7 @@
       "level": 71,
       "outcome": 2,
       "outcome_text": "player lost",
-      "turns": 15,
+      "turns": 18,
       "errors": 0,
       "field_changes": [
         [
@@ -469,7 +492,7 @@
       "level": 75,
       "outcome": 2,
       "outcome_text": "player lost",
-      "turns": 19,
+      "turns": 5,
       "errors": 0,
       "field_changes": [
         [
@@ -481,25 +504,14 @@
           "NEW_MOON",
           "NEW_MOON",
           2
-        ],
-        [
-          "NEW_MOON",
-          "NEW_MOON",
-          1
         ]
       ],
       "field_messages": [
         "The moon has gone dark over Underveil... Something moves in the shadows.",
-        "{1} struck from the depths of the new moon!",
-        "The shadows gathered around {2}!",
-        "{2} pierced the darkness!",
         "{1}'s glow lit up the darkness!",
-        "The shadows grow... ({1} more)",
-        "Light pierces the darkness... ({1} more)",
         "{1}'s {2} sharpened its night vision!",
-        "The abyss swallowed most of the light...",
-        "A single ray of light makes its way... ({1} more)",
-        "The shadows retreat! The stars glimmer over Underveil again."
+        "{1} struck from inside the abyss!",
+        "The abyss poured into {2}!"
       ],
       "log": "logs/16_new_moon.txt"
     },
@@ -509,7 +521,7 @@
       "level": 80,
       "outcome": 2,
       "outcome_text": "player lost",
-      "turns": 13,
+      "turns": 5,
       "errors": 0,
       "field_changes": [
         [
@@ -523,7 +535,6 @@
         "The storybook's magic sparkled through {2}!",
         "{1} charged in like a knight in shining armor!",
         "{1} breathed searing dragonfire!",
-        "{1} wielded {2} like a true knight!",
         "{1}'s {2} granted it a fairy godmother's blessing!"
       ],
       "log": "logs/17_fairy_tale.txt"
@@ -626,7 +637,7 @@
       "level": 15,
       "outcome": 1,
       "outcome_text": "player won",
-      "turns": 9,
+      "turns": 22,
       "errors": 0,
       "field_changes": [
         [
@@ -890,6 +901,51 @@
         "{1}'s {2} let it vanish into the tall grass!"
       ],
       "log": "logs/33_meadow.txt"
+    },
+    {
+      "field": "FLOODED_DUNES",
+      "label": "Hiker Ford",
+      "level": 19,
+      "outcome": 1,
+      "outcome_text": "player won",
+      "turns": 2,
+      "errors": 0,
+      "field_changes": [
+        [
+          "NONE",
+          "FLOODED_DUNES",
+          1
+        ]
+      ],
+      "field_messages": [
+        "The sea has come to the sand! Floodwater pours in between the dunes!",
+        "The flood hissed the flames down to steam...",
+        "{1}'s {2} soaked it through - it rides the flood like a swimmer!"
+      ],
+      "log": "logs/34_flooded_dunes.txt"
+    },
+    {
+      "field": "GLASS_DUNES",
+      "label": "Hiker Ford",
+      "level": 19,
+      "outcome": 1,
+      "outcome_text": "player won",
+      "turns": 2,
+      "errors": 0,
+      "field_changes": [
+        [
+          "NONE",
+          "GLASS_DUNES",
+          1
+        ]
+      ],
+      "field_messages": [
+        "The dunes have fused into glass! Steam rises from every hollow!",
+        "The heat locked in the glass flared up with {2}!",
+        "{1} drew warmth from the hot glass.",
+        "{1}'s {2} cased it in glass - hard against blows, but light passes straight through!"
+      ],
+      "log": "logs/35_glass_dunes.txt"
     }
   ],
   "probes": {
@@ -1048,7 +1104,7 @@
           "detail": "fired with Glaciate, Glaciate, Glaciate"
         },
         {
-          "desc": "stage 1: moves SLUDGEWAVE/TOXIC/ACIDSPRAY x2 -> CORROSIVE_MIRE",
+          "desc": "stage 1: moves SLUDGEWAVE/ACIDSPRAY x2 -> CORROSIVE_MIRE",
           "ok": true,
           "forced": true,
           "move": "SLUDGEWAVE",
@@ -1087,7 +1143,7 @@
       },
       "transitions": [
         {
-          "desc": "stage 1: moves DIVE/BOUNCE/FLY... -> WATER_SURFACE",
+          "desc": "stage 1: moves DIVE -> WATER_SURFACE",
           "ok": true,
           "forced": true,
           "move": "DIVE",
@@ -1095,12 +1151,12 @@
           "detail": "fired with Dive"
         },
         {
-          "desc": "stage 1: moves SLUDGEWAVE x2 -> CORROSIVE_MIRE",
+          "desc": "stage 1: moves BOUNCE/FLY -> WATER_SURFACE",
           "ok": true,
           "forced": true,
-          "move": "SLUDGEWAVE",
+          "move": "BOUNCE",
           "rule_id": null,
-          "detail": "fired with Sludge Wave, Sludge Wave"
+          "detail": "fired with Bounce"
         }
       ],
       "seeds": [
@@ -1200,7 +1256,23 @@
       },
       "transitions": [
         {
-          "desc": "stage 1: weather Rain/HeavyRain -> stage 2",
+          "desc": "stage 1: weather HeavyRain -> FLOODED_DUNES",
+          "ok": true,
+          "forced": true,
+          "move": "SPLASH",
+          "rule_id": null,
+          "detail": "fired with Splash"
+        },
+        {
+          "desc": "stage 1: moves ORIGINPULSE -> FLOODED_DUNES",
+          "ok": true,
+          "forced": true,
+          "move": "ORIGINPULSE",
+          "rule_id": null,
+          "detail": "fired with Origin Pulse"
+        },
+        {
+          "desc": "stage 1: weather Rain -> stage 2",
           "ok": true,
           "forced": true,
           "move": "RAINDANCE",
@@ -1216,12 +1288,36 @@
           "detail": "fired with Surf, Surf, Surf"
         },
         {
-          "desc": "stage 1: moves ERUPTION/BLASTBURN/FUSIONFLARE... x2 -> ASHEN_WASTE",
+          "desc": "stage 1: moves ERUPTION/BLASTBURN/FUSIONFLARE... x2 -> GLASS_DUNES",
           "ok": true,
           "forced": true,
           "move": "ERUPTION",
           "rule_id": null,
           "detail": "fired with Eruption, Eruption"
+        },
+        {
+          "desc": "stage 2: weather HeavyRain -> FLOODED_DUNES",
+          "ok": true,
+          "forced": true,
+          "move": "SPLASH",
+          "rule_id": null,
+          "detail": "fired with Splash"
+        },
+        {
+          "desc": "stage 2: moves ORIGINPULSE -> FLOODED_DUNES",
+          "ok": true,
+          "forced": true,
+          "move": "ORIGINPULSE",
+          "rule_id": null,
+          "detail": "fired with Origin Pulse"
+        },
+        {
+          "desc": "stage 2: moves SURF/MUDDYWATER/WATERSPOUT... x3 -> FLOODED_DUNES",
+          "ok": true,
+          "forced": true,
+          "move": "SURF",
+          "rule_id": null,
+          "detail": "fired with Surf, Surf, Surf"
         },
         {
           "desc": "stage 2: weather Sun/HarshSun/Sandstorm -> stage 1",
@@ -1747,7 +1843,7 @@
           "detail": "fired with Flamethrower, Flamethrower, Flamethrower"
         },
         {
-          "desc": "stage 1: types ICE, category damaging rewinds {:crack=>1}",
+          "desc": "stage 1: types ICE, category damaging rewinds {:crack=>1, :thaw=>1}",
           "ok": true,
           "forced": true,
           "move": "ICEBEAM",
@@ -1755,12 +1851,20 @@
           "detail": "fired with Flamethrower, Ice Beam"
         },
         {
-          "desc": "stage 1: weather Sun/HarshSun -> WATER_SURFACE",
+          "desc": "stage 1: check proc x3 -> WATER_SURFACE",
+          "ok": false,
+          "forced": true,
+          "move": "SPLASH",
+          "rule_id": "thaw",
+          "detail": "did NOT fire with GROWL, SPLASH, SPLASH, SPLASH, SPLASH, SPLASH, SPLASH, SPLASH, SPLASH"
+        },
+        {
+          "desc": "stage 1: weather HarshSun -> WATER_SURFACE",
           "ok": true,
           "forced": true,
-          "move": "SUNNYDAY",
+          "move": "SPLASH",
           "rule_id": null,
-          "detail": "fired with Sunny Day"
+          "detail": "fired with Splash"
         }
       ],
       "seeds": [
@@ -1969,14 +2073,6 @@
           "move": "AURORABEAM",
           "rule_id": null,
           "detail": "fired with Aurora Beam, Aurora Beam"
-        },
-        {
-          "desc": "stage 1: weather Sun/HarshSun -> CRYSTAL_CAVERN",
-          "ok": true,
-          "forced": true,
-          "move": "SUNNYDAY",
-          "rule_id": null,
-          "detail": "fired with Sunny Day"
         },
         {
           "desc": "stage 1: moves EXPLOSION/SELFDESTRUCT/MISTYEXPLOSION -> CAVE",
@@ -2553,7 +2649,7 @@
       },
       "transitions": [
         {
-          "desc": "stage 1: terrain Grassy -> FLOWER_GARDEN",
+          "desc": "stage 1: terrain Grassy -> MEADOW",
           "ok": true,
           "forced": true,
           "move": "GRASSYTERRAIN",
@@ -2641,14 +2737,6 @@
           "move": "SURF",
           "rule_id": null,
           "detail": "fired with Surf, Surf"
-        },
-        {
-          "desc": "stage 1: moves DEFOG/WHIRLWIND/TAILWIND -> stage 2",
-          "ok": true,
-          "forced": true,
-          "move": "DEFOG",
-          "rule_id": null,
-          "detail": "fired with Defog"
         },
         {
           "desc": "stage 1: weather Rain/HeavyRain/Sandstorm -> stage 2",
@@ -2771,6 +2859,145 @@
           "detail": "Florges: \"Florges grazed on the meadow.\""
         }
       ]
+    },
+    "FLOODED_DUNES": {
+      "boost": {
+        "ok": true,
+        "move": "WATERPULSE",
+        "with": 58,
+        "without": 45,
+        "ratio": 1.29,
+        "detail": "Water Pulse: 58 dmg on field vs 45 without (WATER-type moves x1.3)"
+      },
+      "transitions": [
+        {
+          "desc": "stage 1: moves BLUEFLARE/FUSIONFLARE -> GLASS_DUNES",
+          "ok": true,
+          "forced": true,
+          "move": "BLUEFLARE",
+          "rule_id": "white_fire",
+          "detail": "fired with Blue Flare"
+        },
+        {
+          "desc": "stage 1: moves ERUPTION/BLASTBURN/MAGMASTORM... x2 -> GLASS_DUNES",
+          "ok": true,
+          "forced": true,
+          "move": "ERUPTION",
+          "rule_id": "glassing",
+          "detail": "fired with Eruption, Eruption"
+        },
+        {
+          "desc": "stage 1: moves BLIZZARD/SHEERCOLD/GLACIATE... x3 -> FROZEN_LAKE",
+          "ok": true,
+          "forced": true,
+          "move": "GLACIATE",
+          "rule_id": "freeze",
+          "detail": "fired with Glaciate, Glaciate, Glaciate"
+        }
+      ],
+      "seeds": [
+        {
+          "desc": "ELEMENTALSEED",
+          "ok": true,
+          "detail": "consumed; \"Mew's Elemental Seed soaked it through - it rides the flood like a swimmer!\""
+        }
+      ],
+      "eor": [
+        {
+          "desc": "rule 1: cure_status on {:grounded=>true, :status=>[:BURN]}",
+          "ok": true,
+          "detail": "Florges: \"The cold floodwater soothed Florges's burn!\""
+        },
+        {
+          "desc": "rule 2: heal on {:abilities=>[:WATERABSORB, :STORMDRAIN]}",
+          "ok": true,
+          "detail": "Florges: \"Florges drank in the flood-sea.\""
+        },
+        {
+          "desc": "end_of_round hook",
+          "ok": true,
+          "detail": "\"The floodwater is sinking into the sand... / ## FIELD CHANGE: FLOODED_DUNES -> DESERT\""
+        }
+      ]
+    },
+    "GLASS_DUNES": {
+      "boost": {
+        "ok": true,
+        "move": "FLAMETHROWER",
+        "with": 79,
+        "without": 66,
+        "ratio": 1.2,
+        "detail": "Flamethrower: 79 dmg on field vs 66 without (FIRE-type moves x1.2)"
+      },
+      "transitions": [
+        {
+          "desc": "stage 1: weather HeavyRain -> FLOODED_DUNES",
+          "ok": true,
+          "forced": true,
+          "move": "SPLASH",
+          "rule_id": null,
+          "detail": "fired with Splash"
+        },
+        {
+          "desc": "stage 1: moves ORIGINPULSE x2 -> FLOODED_DUNES",
+          "ok": true,
+          "forced": true,
+          "move": "ORIGINPULSE",
+          "rule_id": "pulse",
+          "detail": "fired with Origin Pulse, Origin Pulse"
+        },
+        {
+          "desc": "stage 1: moves SURF/MUDDYWATER/HYDROPUMP... x3 -> FLOODED_DUNES",
+          "ok": true,
+          "forced": true,
+          "move": "SURF",
+          "rule_id": "reflood",
+          "detail": "fired with Surf, Surf, Surf"
+        },
+        {
+          "desc": "stage 1: condition proc x3 -> (proc)",
+          "ok": true,
+          "forced": true,
+          "move": "EARTHQUAKE",
+          "rule_id": "shatter",
+          "detail": "fired with Earthquake, Earthquake, Earthquake"
+        },
+        {
+          "desc": "stage 1: check proc x2 -> BLEED",
+          "ok": false,
+          "forced": true,
+          "move": "SPLASH",
+          "rule_id": "clash",
+          "detail": "did NOT fire with GROWL, SPLASH, SPLASH, SPLASH, SPLASH, SPLASH, SPLASH, SPLASH, SPLASH"
+        },
+        {
+          "desc": "stage 2: condition proc x3 -> (proc)",
+          "ok": true,
+          "forced": true,
+          "move": "EARTHQUAKE",
+          "rule_id": "shatter",
+          "detail": "fired with Earthquake, Earthquake, Earthquake"
+        }
+      ],
+      "seeds": [
+        {
+          "desc": "TELLURICSEED",
+          "ok": true,
+          "detail": "consumed; \"Mew's Telluric Seed cased it in glass - hard against blows, but light passes straight through!\""
+        }
+      ],
+      "eor": [
+        {
+          "desc": "rule 1: heal on {:types=>[:FIRE], :grounded=>true}",
+          "ok": true,
+          "detail": "Arcanine: \"Arcanine drew warmth from the hot glass.\""
+        },
+        {
+          "desc": "end_of_round hook",
+          "ok": true,
+          "detail": "\"The steam is thinning... the glass is starting to cool. / The glass has almost cooled. The sky is beginning to shine in it...\""
+        }
+      ]
     }
   },
   "bosses": [
@@ -2778,7 +3005,7 @@
       "name": "BOSS Zekrom (ZEKROM_ENGINE, 3 bars, FACTORY -> SCRAPYARD) vs over-levelled Lv.100 party",
       "outcome": 1,
       "outcome_text": "player won",
-      "turns": 5,
+      "turns": 4,
       "bar_breaks": [
         [
           "ZEKROM_ENGINE",
@@ -2810,7 +3037,7 @@
       "name": "BOSS Kyogre (KYOGRE_ISENMAR, 3 bars, FROZEN_LAKE -> WATER_SURFACE) vs over-levelled Lv.100 party",
       "outcome": 1,
       "outcome_text": "player won",
-      "turns": 7,
+      "turns": 3,
       "bar_breaks": [
         [
           "KYOGRE_ISENMAR",
@@ -2832,11 +3059,6 @@
         [
           "FROZEN_LAKE",
           "WATER_SURFACE",
-          1
-        ],
-        [
-          "WATER_SURFACE",
-          "FROZEN_LAKE",
           1
         ]
       ],
@@ -2946,6 +3168,170 @@
         "FIGHTING"
       ],
       "log": "logs/prism_arena_rotation.txt"
+    }
+  ],
+  "regressions": [
+    {
+      "name": "Psycho Shift with BURN",
+      "ok": true,
+      "detail": "user BURN -> NONE, target NONE -> BURN",
+      "log": "regressions/psycho_shift_with_burn.txt"
+    },
+    {
+      "name": "Psycho Shift with PARALYSIS",
+      "ok": true,
+      "detail": "user PARALYSIS -> NONE, target NONE -> PARALYSIS",
+      "log": "regressions/psycho_shift_with_paralysis.txt"
+    },
+    {
+      "name": "Psycho Shift without a status",
+      "ok": true,
+      "detail": "no status to pass: \"But it failed!\", target NONE",
+      "log": "regressions/psycho_shift_without_a_status.txt"
+    },
+    {
+      "name": "Dive from WATER_SURFACE: one change, a transform strike",
+      "ok": true,
+      "detail": "field changes WATER_SURFACE->UNDERWATER; damage 63 (x1.3 strike on) vs 49 (off)",
+      "log": "regressions/dive_from_water_surface_one_change_a_transform_strike.txt"
+    },
+    {
+      "name": "Dive from UNDERWATER: one change, not a transform strike",
+      "ok": true,
+      "detail": "field changes UNDERWATER->WATER_SURFACE; damage 56 (x1.3 strike on) vs 56 (off)",
+      "log": "regressions/dive_from_underwater_one_change_not_a_transform_strike.txt"
+    },
+    {
+      "name": "Dive twice from WATER_SURFACE: down, then back up",
+      "ok": true,
+      "detail": "2 hits, field changes WATER_SURFACE->UNDERWATER, UNDERWATER->WATER_SURFACE",
+      "log": "regressions/dive_twice_from_water_surface_down_then_back_up.txt"
+    },
+    {
+      "name": "Glass Dunes: Hot Glass cools into Mirror Glass after 4 rounds",
+      "ok": true,
+      "detail": "stage 2 from turn 4 (want 4); changes GLASS_DUNES stage 2",
+      "log": "regressions/glass_dunes_hot_glass_cools_into_mirror_glass_after_4_rounds.txt"
+    },
+    {
+      "name": "Glass Dunes: sunlight holds the heat (6 rounds, still Hot Glass)",
+      "ok": true,
+      "detail": "changes none",
+      "log": "regressions/glass_dunes_sunlight_holds_the_heat_6_rounds_still_hot_glass.txt"
+    },
+    {
+      "name": "Glass Dunes: rain cools it in 2 rounds",
+      "ok": true,
+      "detail": "stage 2 from turn 2 (want 2)",
+      "log": "regressions/glass_dunes_rain_cools_it_in_2_rounds.txt"
+    },
+    {
+      "name": "Glass Dunes: Ember on round 4 resets the cooling",
+      "ok": true,
+      "detail": "changes none after 7 rounds",
+      "log": "regressions/glass_dunes_ember_on_round_4_resets_the_cooling.txt"
+    },
+    {
+      "name": "Glass Dunes: a damaging Fire move reheats Mirror Glass",
+      "ok": true,
+      "detail": "changes GLASS_DUNES stage 1",
+      "log": "regressions/glass_dunes_a_damaging_fire_move_reheats_mirror_glass.txt"
+    },
+    {
+      "name": "Glass Dunes: 3 damaging sound moves shatter Mirror Glass to the Desert",
+      "ok": true,
+      "detail": "changes GLASS_DUNES->DESERT",
+      "log": "regressions/glass_dunes_3_damaging_sound_moves_shatter_mirror_glass_to_the_desert.txt"
+    },
+    {
+      "name": "Glass Dunes: Earthquake on Hot Glass + 2 Boombursts on Mirror Glass = 3 cracks",
+      "ok": true,
+      "detail": "changes GLASS_DUNES stage 2, GLASS_DUNES->DESERT; Desert from turn 6 (want 6)",
+      "log": "regressions/glass_dunes_earthquake_on_hot_glass_2_boombursts_on_mirror_glass_3_cracks.txt"
+    },
+    {
+      "name": "Glass Dunes: Ember after 2 cracks reheats and anneals one (the 5th move breaks it)",
+      "ok": true,
+      "detail": "changes GLASS_DUNES stage 1, GLASS_DUNES->DESERT; Desert from turn 5 (want 5)",
+      "log": "regressions/glass_dunes_ember_after_2_cracks_reheats_and_anneals_one_the_5th_move_breaks_it.txt"
+    },
+    {
+      "name": "Glass Dunes: 3 cracks in the rain -> Flooded Dunes",
+      "ok": true,
+      "detail": "changes GLASS_DUNES stage 2, GLASS_DUNES->FLOODED_DUNES",
+      "log": "regressions/glass_dunes_3_cracks_in_the_rain_flooded_dunes.txt"
+    },
+    {
+      "name": "Glass Dunes: a crack leaves broken glass; grounded switch-in takes 1/16, Heavy-Duty Boots none",
+      "ok": true,
+      "detail": "1 step(s) (Snorlax stepped on the broken glass!); Snorlax lost 15 (want 15)",
+      "log": "regressions/glass_dunes_a_crack_leaves_broken_glass_grounded_switch_in_takes_1_16_heavy_duty_boots_none.txt"
+    },
+    {
+      "name": "Glass Dunes: Rapid Spin clears the broken glass",
+      "ok": true,
+      "detail": "swept; no step after",
+      "log": "regressions/glass_dunes_rapid_spin_clears_the_broken_glass.txt"
+    },
+    {
+      "name": "Glass Dunes: glass insulates (Thunderbolt x0.8 against a grounded target)",
+      "ok": true,
+      "detail": "53 on glass vs 66 with no field (x0.8)",
+      "log": "regressions/glass_dunes_glass_insulates_thunderbolt_x0_8_against_a_grounded_target.txt"
+    },
+    {
+      "name": "Glass Dunes: Electric Terrain fails on the glass",
+      "ok": true,
+      "detail": "blocked",
+      "log": "regressions/glass_dunes_electric_terrain_fails_on_the_glass.txt"
+    },
+    {
+      "name": "Glass Dunes: Flash Cannon x1.3 on Hot Glass, x1.5 ricocheting on Mirror Glass",
+      "ok": true,
+      "detail": "hot x1.29, mirror x1.47 (76 / 87 vs 59)",
+      "log": "regressions/glass_dunes_flash_cannon_x1_3_on_hot_glass_x1_5_ricocheting_on_mirror_glass.txt"
+    },
+    {
+      "name": "Glass Dunes: Double Team is normal strength on Mirror Glass (+1, no amplification)",
+      "ok": true,
+      "detail": "evasion stage 1 after one Double Team",
+      "log": "regressions/glass_dunes_double_team_is_normal_strength_on_mirror_glass_1_no_amplification.txt"
+    },
+    {
+      "name": "Frozen Lake: sunlight thaws it over 3 rounds (not at once)",
+      "ok": true,
+      "detail": "Water Surface from turn 3 (want 3: sun on rounds 1-3)",
+      "log": "regressions/frozen_lake_sunlight_thaws_it_over_3_rounds_not_at_once.txt"
+    },
+    {
+      "name": "Frozen Lake: Ice Beam during the thaw sets it back a round",
+      "ok": true,
+      "detail": "Water Surface from turn 4 (want 4)",
+      "log": "regressions/frozen_lake_ice_beam_during_the_thaw_sets_it_back_a_round.txt"
+    },
+    {
+      "name": "Underwater: Sky Drop fails and no longer surfaces the battle",
+      "ok": true,
+      "detail": "changes none",
+      "log": "regressions/underwater_sky_drop_fails_and_no_longer_surfaces_the_battle.txt"
+    },
+    {
+      "name": "Wildfire: Tailwind no longer turns it to Embers",
+      "ok": true,
+      "detail": "changes none",
+      "log": "regressions/wildfire_tailwind_no_longer_turns_it_to_embers.txt"
+    },
+    {
+      "name": "Dark Crystal Cavern: Sunny Day fails underground (no longer relights it)",
+      "ok": true,
+      "detail": "changes none",
+      "log": "regressions/dark_crystal_cavern_sunny_day_fails_underground_no_longer_relights_it.txt"
+    },
+    {
+      "name": "Scripted field change (fieldChange rule): Volcanic -> Ashen Waste after round 3",
+      "ok": true,
+      "detail": "changes VOLCANIC->ASHEN_WASTE, Ashen Waste from turn 3 (want 3)",
+      "log": "regressions/scripted_field_change_fieldchange_rule_volcanic_ashen_waste_after_round_3.txt"
     }
   ],
   "errors": [

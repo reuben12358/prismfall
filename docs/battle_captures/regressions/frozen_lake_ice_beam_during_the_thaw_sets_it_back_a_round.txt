@@ -1,0 +1,79 @@
+LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 battle code + Prismfall plugins).
+Not a game screenshot: no EBDX visuals were rendered.
+
+CHECK Frozen Lake: an Ice move in the sun refreezes the thaw
+============================================================
+
+--- Battle start ---
+  field: FROZEN_LAKE | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> FROZEN_LAKE
+  The battle is taking place on a frozen lake!
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Sunny Day!
+  The sunlight turned harsh!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: Sun)
+  The sunlight is strong.
+  The sun is softening the lake ice... (2 more)
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Calm Mind!
+    (anim: StatUp)
+  Mew's Special Attack rose!
+  Mew's Special Defense rose!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: Sun)
+  The sunlight is strong.
+  The sun is softening the lake ice... (1 more)
+
+--- Turn 3 ---
+  [Mew 341/341 | Snorlax 461/461]
+  Mew used Ice Beam!
+  The frozen lake lent its cold to Ice Beam!
+    HP Snorlax (foe): 461 -> 314 / 461
+  The cold sealed the cracks in the ice!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: Sun)
+  The sunlight is strong.
+  The sun is softening the lake ice... (1 more)
+
+--- Turn 4 ---
+  [Mew 341/341 | Snorlax 314/461]
+  Mew used Calm Mind!
+    (anim: StatUp)
+  Mew's Special Attack rose!
+  Mew's Special Defense rose!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: Sun)
+  The sunlight is strong.
+## FIELD CHANGE: FROZEN_LAKE -> WATER_SURFACE
+  The sunlight melted the lake ice into open water!
+
+--- Turn 5 ---
+  [Mew 341/341 | Snorlax 314/461]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The sunlight faded.
+
+--- Turn 6 ---
+  [Mew 341/341 | Snorlax 314/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 5 turn(s)

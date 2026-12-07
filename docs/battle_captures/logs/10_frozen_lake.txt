@@ -32,13 +32,13 @@ Frozen Lake [FROZEN_LAKE] - Gym 10 Warden Anja vs challenger (Lv.51)
   The frozen lake lent its cold to Freeze-Dry!
     HP Garchomp (player): 163 -> 0 / 186
   It's super effective!
+  The cold sealed the cracks in the ice!
   Garchomp fainted!
     xx fainted: Garchomp (player)
-  The cold sealed the cracks in the ice!
   (end of round)
     (anim: Hail)
   Go for it, Lucario!
-    >> sent out (player): Lucario Lv.51 [INNERFOCUS]
+    >> sent out (player): Lucario Lv.51 [STEADFAST]
 
 --- Turn 2 ---
   [Lucario 148/148 | Ninetales 92/151]
@@ -60,9 +60,10 @@ Frozen Lake [FROZEN_LAKE] - Gym 10 Warden Anja vs challenger (Lv.51)
 
 --- Turn 3 ---
   [Lucario 95/148 | Beartic 176/176]
-  The opposing Beartic used Swords Dance!
-    (anim: StatUp)
-  The opposing Beartic's Attack rose sharply!
+  The opposing Beartic used Icicle Crash!
+  The frozen lake lent its cold to Icicle Crash!
+    HP Lucario (player): 95 -> 4 / 148
+  It's not very effective...
   Lucario used Close Combat!
     HP Beartic (foe): 176 -> 44 / 176
   It's super effective!
@@ -73,60 +74,86 @@ Frozen Lake [FROZEN_LAKE] - Gym 10 Warden Anja vs challenger (Lv.51)
     (anim: Hail)
 
 --- Turn 4 ---
-  [Lucario 95/148 | Beartic 44/176]
+  [Lucario 4/148 | Beartic 44/176]
   Warden Anja used a Full Restore.
     HP Beartic (foe): 44 -> 176 / 176
   The opposing Beartic's HP was restored.
-  Lucario used Close Combat!
-    HP Beartic (foe): 176 -> 0 / 176
-  A critical hit!
+  Lucario used Aura Sphere!
+    HP Beartic (foe): 176 -> 45 / 176
+  It's super effective!
+  (end of round)
+    (anim: Hail)
+
+--- Turn 5 ---
+  [Lucario 4/148 | Beartic 45/176]
+  The opposing Beartic used Icicle Crash!
+  The frozen lake lent its cold to Icicle Crash!
+    HP Lucario (player): 4 -> 0 / 148
+  It's not very effective...
+  Lucario fainted!
+    xx fainted: Lucario (player)
+  (end of round)
+    (anim: Hail)
+  Just a little more! Hang in there, Magnezone!
+    >> sent out (player): Magnezone Lv.51 [STURDY]
+
+--- Turn 6 ---
+  [Magnezone 148/148 | Beartic 45/176]
+  The opposing Beartic used Superpower!
+    HP Magnezone (player): 148 -> 33 / 148
   It's super effective!
     (anim: StatDown)
-  Lucario's Defense fell!
-  Lucario's Special Defense fell!
+  The opposing Beartic's Attack fell!
+  The opposing Beartic's Defense fell!
+  Magnezone used Thunderbolt!
+    HP Beartic (foe): 45 -> 0 / 176
   The opposing Beartic fainted!
     xx fainted: Beartic (foe)
+  Magnezone is at the level cap (Lv. 51) and can't gain Exp. Points.
   (end of round)
     (anim: Hail)
   Warden Anja is about to send out Avalugg. Will you switch your Pokémon?  [auto: No]
   Warden Anja sent out Avalugg!
     >> sent out (foe): Avalugg Lv.50 @ROCKYHELMET [STURDY]
 
---- Turn 5 ---
-  [Lucario 95/148 | Avalugg 176/176]
-  Lucario used Aura Sphere!
+--- Turn 7 ---
+  [Magnezone 33/148 | Avalugg 176/176]
+  Magnezone used Flash Cannon!
     HP Avalugg (foe): 176 -> 1 / 176
   It's super effective!
     [ability: Avalugg (foe)'s Sturdy]
   The opposing Avalugg endured the hit!
-  The opposing Avalugg used Iron Defense!
-    (anim: StatUp)
-  The opposing Avalugg's Defense rose sharply!
+  The opposing Avalugg used Body Press!
+    HP Magnezone (player): 33 -> 0 / 148
+  It's super effective!
+  The lake ice groaned and cracked! (2 more)
+  Magnezone fainted!
+    xx fainted: Magnezone (player)
   (end of round)
     (anim: Hail)
+  Your opponent's weak! Get 'em, Togekiss!
+    >> sent out (player): Togekiss Lv.51 [SERENEGRACE]
 
---- Turn 6 ---
-  [Lucario 95/148 | Avalugg 1/176]
+--- Turn 8 ---
+  [Togekiss 163/163 | Avalugg 1/176]
   Warden Anja used a Full Restore.
     HP Avalugg (foe): 1 -> 176 / 176
   The opposing Avalugg's HP was restored.
-  Lucario used Flash Cannon!
-    HP Avalugg (foe): 176 -> 1 / 176
-  It's super effective!
-    [ability: Avalugg (foe)'s Sturdy]
-  The opposing Avalugg endured the hit!
+  Togekiss used Air Slash!
+    HP Avalugg (foe): 176 -> 75 / 176
   (end of round)
-    (anim: Hail)
+  The snow stopped.
 
---- Turn 7 ---
-  [Lucario 95/148 | Avalugg 1/176]
-  Lucario used Flash Cannon!
-    HP Avalugg (foe): 1 -> 0 / 176
+--- Turn 9 ---
+  [Togekiss 163/163 | Avalugg 75/176]
+  Togekiss used Flamethrower!
+    HP Avalugg (foe): 75 -> 0 / 176
   It's super effective!
+  The lake ice groaned and cracked! (1 more)
   The opposing Avalugg fainted!
     xx fainted: Avalugg (foe)
+  Togekiss is at the level cap (Lv. 51) and can't gain Exp. Points.
   (end of round)
-    (anim: Hail)
   Warden Anja is about to send out Walrein. Will you switch your Pokémon?  [auto: No]
   Warden Anja sent out Walrein!
     >> sent out (foe): Walrein Lv.50 @SITRUSBERRY [THICKFAT]
@@ -134,122 +161,108 @@ Frozen Lake [FROZEN_LAKE] - Gym 10 Warden Anja vs challenger (Lv.51)
     (anim: StatUp)
   The opposing Walrein's Defense rose!
 
---- Turn 8 ---
-  [Lucario 95/148 | Walrein 191/191]
-  Lucario used Flash Cannon!
-    HP Walrein (foe): 191 -> 136 / 191
-  The opposing Walrein used Blizzard!
-  The frozen lake lent its cold to Blizzard!
-    HP Lucario (player): 95 -> 0 / 148
-  It's not very effective...
-  Lucario fainted!
-    xx fainted: Lucario (player)
+--- Turn 10 ---
+  [Togekiss 163/163 | Walrein 191/191]
+  Togekiss used Air Slash!
+    HP Walrein (foe): 191 -> 135 / 191
+  The opposing Walrein flinched and couldn't move!
   (end of round)
-  The snow stopped.
-  Go for it, Magnezone!
-    >> sent out (player): Magnezone Lv.51 [STURDY]
 
---- Turn 9 ---
-  [Magnezone 148/148 | Walrein 136/191]
+--- Turn 11 ---
+  [Togekiss 163/163 | Walrein 135/191]
+  Togekiss used Aura Sphere!
+    HP Walrein (foe): 135 -> 57 / 191
+  It's super effective!
+    (anim: EatBerry)
+    HP Walrein (foe): 57 -> 104 / 191
+  The opposing Walrein restored its health using its Sitrus Berry!
   The opposing Walrein used Blizzard!
   The frozen lake lent its cold to Blizzard!
-    HP Magnezone (player): 148 -> 89 / 148
-  It's not very effective...
-  Magnezone used Thunderbolt!
-    HP Walrein (foe): 136 -> 0 / 191
+    HP Togekiss (player): 163 -> 0 / 163
   It's super effective!
+  The cold sealed the cracks in the ice!
+  Togekiss fainted!
+    xx fainted: Togekiss (player)
+  (end of round)
+  Go for it, Starmie!
+    >> sent out (player): Starmie Lv.51 [NATURALCURE]
+
+--- Turn 12 ---
+  [Starmie 138/138 | Walrein 104/191]
+  Starmie used Psychic!
+    HP Walrein (foe): 104 -> 22 / 191
+  A critical hit!
+  The opposing Walrein used Blizzard!
+  The frozen lake lent its cold to Blizzard!
+    HP Starmie (player): 138 -> 79 / 138
+  It's not very effective...
+  The cold sealed the cracks in the ice!
+    (anim: Frozen)
+  Starmie was frozen solid!
+  (end of round)
+
+--- Turn 13 ---
+  [Starmie 79/138 FROZEN | Walrein 22/191]
+    (anim: Frozen)
+  Starmie is frozen solid!
+  The opposing Walrein used Blizzard!
+  The frozen lake lent its cold to Blizzard!
+    HP Starmie (player): 79 -> 15 / 138
+  It's not very effective...
+  (end of round)
+
+--- Turn 14 ---
+  [Starmie 15/138 FROZEN | Walrein 22/191]
+  Good job, Starmie! Come back!
+    << recalled: Starmie (player)
+  Your opponent's weak! Get 'em, Charizard!
+    >> sent out (player): Charizard Lv.51 [BLAZE]
+  The opposing Walrein used Surf!
+    HP Charizard (player): 156 -> 15 / 156
+  It's super effective!
+  (end of round)
+
+--- Turn 15 ---
+  [Charizard 15/156 | Walrein 22/191]
+  Charizard used Air Slash!
+    HP Walrein (foe): 22 -> 0 / 191
   The opposing Walrein fainted!
     xx fainted: Walrein (foe)
-  Magnezone is at the level cap (Lv. 51) and can't gain Exp. Points.
+  Starmie is at the level cap (Lv. 51) and can't gain Exp. Points.
+  Charizard is at the level cap (Lv. 51) and can't gain Exp. Points.
   (end of round)
   Warden Anja is about to send out Cloyster. Will you switch your Pokémon?  [auto: No]
   Warden Anja sent out Cloyster!
     >> sent out (foe): Cloyster Lv.49 @WHITEHERB [SKILLLINK]
 
---- Turn 10 ---
-  [Magnezone 89/148 | Cloyster 128/128]
-  The opposing Cloyster used Icicle Spear!
-  The frozen lake lent its cold to Icicle Spear!
-    HP Magnezone (player): 89 -> 78 / 148
-    HP Magnezone (player): 78 -> 68 / 148
-    HP Magnezone (player): 68 -> 57 / 148
-    HP Magnezone (player): 57 -> 45 / 148
-    HP Magnezone (player): 45 -> 34 / 148
-  It's not very effective...
-  Hit 5 times!
-  Magnezone used Thunderbolt!
-    HP Cloyster (foe): 128 -> 0 / 128
-  It's super effective!
-  The opposing Cloyster fainted!
-    xx fainted: Cloyster (foe)
-  (end of round)
-  Warden Anja is about to send out Matriarch. Will you switch your Pokémon?  [auto: No]
-  Warden Anja sent out Matriarch!
-    >> sent out (foe): Matriarch Lv.51 @NEVERMELTICE [THICKFAT]
-  The opposing Matriarch settled comfortably onto the ice!
+--- Turn 16 ---
+  [Charizard 15/156 | Cloyster 128/128]
+  The opposing Cloyster used Ice Shard!
+  The frozen lake lent its cold to Ice Shard!
+    HP Charizard (player): 15 -> 0 / 156
+  Charizard fainted!
+    xx fainted: Charizard (player)
+  The opposing Cloyster slid across the ice!
     (anim: StatUp)
-  The opposing Matriarch's Defense rose!
-
---- Turn 11 ---
-  [Magnezone 34/148 | Matriarch 195/195]
-  The opposing Matriarch used Icicle Crash!
-  The frozen lake lent its cold to Icicle Crash!
-    HP Magnezone (player): 34 -> 0 / 148
-  It's not very effective...
-  Magnezone fainted!
-    xx fainted: Magnezone (player)
+  The opposing Cloyster's Speed rose!
   (end of round)
   You're in charge, Starmie!
-    >> sent out (player): Starmie Lv.51 [ILLUMINATE]
+    >> sent out (player): Starmie Lv.51 [NATURALCURE]
 
---- Turn 12 ---
-  [Starmie 138/138 | Matriarch 195/195]
-  Starmie used Psychic!
-    HP Matriarch (foe): 195 -> 118 / 195
-  The opposing Matriarch used Earthquake!
-    HP Starmie (player): 138 -> 30 / 138
-  The quake splintered the ice into jagged spikes!
-  The lake ice groaned and cracked! (2 more)
-  (end of round)
-
---- Turn 13 ---
-  [Starmie 30/138 | Matriarch 118/195]
-  The opposing Matriarch used Ice Shard!
+--- Turn 17 ---
+  [Starmie 15/138 | Cloyster 128/128]
+  The opposing Cloyster used Ice Shard!
   The frozen lake lent its cold to Ice Shard!
-    HP Starmie (player): 30 -> 0 / 138
+    HP Starmie (player): 15 -> 0 / 138
   It's not very effective...
   Starmie fainted!
     xx fainted: Starmie (player)
-  The opposing Matriarch slid across the ice!
+  The opposing Cloyster slid across the ice!
     (anim: StatUp)
-  The opposing Matriarch's Speed rose!
-  The cold sealed the cracks in the ice!
-  (end of round)
-  Go for it, Charizard!
-    >> sent out (player): Charizard Lv.51 [BLAZE]
-
---- Turn 14 ---
-  [Charizard 156/156 | Matriarch 118/195]
-  The opposing Matriarch used Icicle Crash!
-  The frozen lake lent its cold to Icicle Crash!
-    HP Charizard (player): 156 -> 0 / 156
-  Charizard fainted!
-    xx fainted: Charizard (player)
-  (end of round)
-  Go for it, Togekiss!
-    >> sent out (player): Togekiss Lv.51 [SERENEGRACE]
-
---- Turn 15 ---
-  [Togekiss 163/163 | Matriarch 118/195]
-  The opposing Matriarch used Icicle Crash!
-  The frozen lake lent its cold to Icicle Crash!
-    HP Togekiss (player): 163 -> 0 / 163
-  It's super effective!
-  Togekiss fainted!
-    xx fainted: Togekiss (player)
+  The opposing Cloyster's Speed rose!
   You have no more Pokémon that can fight!
   You lost against Warden Anja!
-  You gave $5,176 to the winner...
+  You gave $6,120 to the winner...
   battle result code: 2
   
-RESULT: player lost after 14 turn(s)
+RESULT: player lost after 16 turn(s)

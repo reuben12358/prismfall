@@ -191,43 +191,6 @@ WILDFIRE probe: transition [stage 1: moves SURF/MUDDYWATER/HYDROPUMP... x2 -> st
 RESULT: fled/forfeit after 3 turn(s)
 
 
-WILDFIRE probe: transition [stage 1: moves DEFOG/WHIRLWIND/TAILWIND -> stage 2] using DEFOG
-===========================================================================================
-
---- Battle start ---
-  field: WILDFIRE | weather: None | terrain: None
-  Oh! A wild Snorlax appeared!
-  Go! Mew!
-    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
-## FIELD CHANGE: NONE -> WILDFIRE
-  The battlefield is ablaze! Flames leap from tree to tree!
-
---- Turn 1 ---
-  [Mew 341/341 | Snorlax 461/461]
-  Mew used Defog!
-    (anim: StatDown)
-  The wild Snorlax's evasiveness fell!
-## FIELD STAGE: WILDFIRE is now stage 2
-  The gale blew the flames down to embers!
-  The wild Snorlax used Splash!
-  But nothing happened!
-  (end of round)
-
---- Turn 2 ---
-  [Mew 341/341 | Snorlax 461/461]
-  Mew used Splash!
-  But nothing happened!
-  The wild Snorlax used Splash!
-  But nothing happened!
-  (end of round)
-
---- Turn 3 ---
-  [Mew 341/341 | Snorlax 461/461]
-  battle result code: 3
-  
-RESULT: fled/forfeit after 2 turn(s)
-
-
 WILDFIRE probe: transition [stage 1: weather Rain/HeavyRain/Sandstorm -> stage 2] using RAINDANCE
 =================================================================================================
 
@@ -453,10 +416,10 @@ WILDFIRE probe: transition [stage 2: moves GROWTH/INGRAIN/GRASSPLEDGE... x2 -> M
     (anim: StatUp)
   Mew's Attack rose!
   Mew's Special Attack rose!
+  Green shoots are pushing up through the ash... (1 more)
   Mew drew strength from the fertile ash!
     (anim: StatUp)
   Mew's Special Attack rose!
-  Green shoots are pushing up through the ash... (1 more)
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)
@@ -467,11 +430,11 @@ WILDFIRE probe: transition [stage 2: moves GROWTH/INGRAIN/GRASSPLEDGE... x2 -> M
     (anim: StatUp)
   Mew's Attack rose!
   Mew's Special Attack rose!
+## FIELD CHANGE: WILDFIRE -> MEADOW
+  The ash bloomed into a sea of new grass! Life returns!
   Mew drew strength from the fertile ash!
     (anim: StatUp)
   Mew's Special Attack rose!
-## FIELD CHANGE: WILDFIRE -> MEADOW
-  The ash bloomed into a sea of new grass! Life returns!
   The wild Snorlax used Splash!
   But nothing happened!
   (end of round)

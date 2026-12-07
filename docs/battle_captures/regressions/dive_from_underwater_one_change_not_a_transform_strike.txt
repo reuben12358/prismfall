@@ -1,0 +1,46 @@
+LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 battle code + Prismfall plugins).
+Not a game screenshot: no EBDX visuals were rendered.
+
+REGRESSION Dive from UNDERWATER (TRANSFORM_BOOST 1.3)
+=====================================================
+
+--- Battle start ---
+  field: UNDERWATER | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Milotic!
+    >> sent out (player): Milotic Lv.50 [MARVELSCALE]
+## FIELD CHANGE: NONE -> UNDERWATER
+  Blue silence presses in from every side... The battle is underwater!
+
+--- Turn 1 ---
+  [Milotic 170/170 | Snorlax 461/461]
+  Milotic used Dive!
+  Milotic hid underwater!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Milotic 170/170 | Snorlax 461/461]
+  Milotic used Dive!
+  Milotic surged through the deep!
+    HP Snorlax (foe): 461 -> 405 / 461
+## FIELD CHANGE: UNDERWATER -> WATER_SURFACE
+  The battle burst back up to the surface!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Milotic 170/170 | Snorlax 405/461]
+  Milotic used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Milotic 170/170 | Snorlax 405/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 3 turn(s)
