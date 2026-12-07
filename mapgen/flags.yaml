@@ -104,6 +104,7 @@ variables:
   UV_NYX_SECRET: 963      # 423 Nyx's stall: which secret she tells next
   UV_SAHAR_NOTE: 964      # 424 Sahar's field notes: which note comes next
   UV_EDDA_LINE: 965       # 424 Edda at the Sump Docks: which line comes next
+  UV_LEDGER_PICK: 966     # 434 The Ledger: which entry of Nyx's ledger the player chose (0 none yet)
 
 switches:
   G7_POURED_K1: 335   # Gym 7: crucible K1..K3 spent
@@ -521,3 +522,6 @@ switches:
   UV_AUREL_BELL: 961        # 426 the Great Bronze Bell of Aurel has been rung
   UV_MORPEKO_GIFT: 962      # 423 the Burned-Stall Vendor's Morpeko taken
   UV_MARKET_SLIVER: 963     # 423 the Rumour Vendor's Glassfall Sliver (Nadir 3/5) taken
+  UV_LEDGER_LAMP_W: 964     # 434 The Ledger: the west brass lantern is open
+  UV_LEDGER_LAMP_E: 965     # 434 The Ledger: the east brass lantern is open
+  UV_LEDGER_LIT: 966        # 434 The Ledger: both lanterns open (the desk can be read)
