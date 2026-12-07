@@ -60,6 +60,19 @@ end
 File.delete("Data/PluginScripts.rxdata") if File.exist?("Data/PluginScripts.rxdata")   # always recompile plugins
 PluginManager.runPlugins
 Harness::BOOT[:plugins] = PluginManager.plugins.dup
+
+# Re-assert headless battle intro shims AFTER plugins (e.g. Elite Battle DX) finish loading,
+# because EBDX overrides pbBattleAnimation with visual viewport transitions.
+def pbBattleAnimation(_bgm = nil, _battletype = 0, _foe = nil)
+  $game_temp.in_battle = true
+  yield if block_given?
+  $game_temp.in_battle = false
+end
+
+def pbSceneStandby
+  yield if block_given?
+end
+
 if ENV["PRISM_COMPILE"] == "1" || !File.exist?("Data/species.dat")
   Compiler.compile_pbs_files
 end

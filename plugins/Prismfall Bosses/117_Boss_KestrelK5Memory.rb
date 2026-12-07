@@ -22,6 +22,7 @@
 #===============================================================================
 class PokemonGlobalMetadata
   attr_accessor :pf_kestrel_k1_snapshot
+  attr_accessor :pf_kestrel_lost_bout
 end
 
 module Prismfall
@@ -54,6 +55,7 @@ module Prismfall
 
     @active_overdrive = false
     @boss_defs_registered = false
+    @last_loaded_kestrel_ver = nil
 
     def self.register_boss_defs!
       return if @boss_defs_registered || !defined?(Prismfall::Bosses)
@@ -97,12 +99,27 @@ module Prismfall
       return true
     end
 
+    def self.note_kestrel_loaded!(ver)
+      @last_loaded_kestrel_ver = ver
+    end
+
+    def self.note_battle_ended!(decision)
+      return if @last_loaded_kestrel_ver.nil?
+      ver = @last_loaded_kestrel_ver
+      @last_loaded_kestrel_ver = nil
+      # Track defeats in prior Kestrel bouts (K1..K4: versions 0, 10..49)
+      if decision != 1 && $PokemonGlobal && ver < 50
+        $PokemonGlobal.pf_kestrel_lost_bout = true
+      end
+    end
+
     def self.eligible_for_secret_k5?
       return false if !$PokemonGlobal || !$game_switches
       snap = $PokemonGlobal.pf_kestrel_k1_snapshot
       return false if !snap || snap[:player].length != 6 || snap[:kestrel].length != 6
       return false if !$game_switches[SW_K1_WON_6V6]
-      # Max Kestrel Relationship check (Bond >= 8 Devoted or max Ch12 threshold >= 6)
+      return false if $PokemonGlobal.pf_kestrel_lost_bout
+      # Max Kestrel Relationship check (Bond >= 6 max Ch12 threshold)
       if defined?(Prismfall::Narrative) && Prismfall.respond_to?(:state)
         bonds = (Prismfall.state.narrative[:bonds] rescue nil)
         return false if bonds && bonds[:KESTREL].to_i < 6
@@ -232,12 +249,13 @@ module Prismfall
   end
 end
 
-# Automatic K1 6v6 Snapshot Capture Hook
+# Automatic K1 6v6 Snapshot Capture & K1-K4 Win-Streak Hook
 EventHandlers.add(:on_trainer_load, :prismfall_kestrel_k1_snapshot,
   proc { |trainer|
     next if !trainer || trainer.trainer_type != :RIVAL_KESTREL
-    # K1 uses rival battle 1 (versions 10..12 or 0)
     ver = trainer.respond_to?(:version) ? trainer.version.to_i : 0
+    Prismfall::KestrelMemoryGauntlet.note_kestrel_loaded!(ver)
+    # K1 uses rival battle 1 (versions 10..12 or 0)
     if [0, 10, 11, 12].include?(ver) && $player && $player.party
       Prismfall::KestrelMemoryGauntlet.capture_k1_snapshot!($player.party, trainer.party)
     end
@@ -246,6 +264,7 @@ EventHandlers.add(:on_trainer_load, :prismfall_kestrel_k1_snapshot,
 
 EventHandlers.add(:on_end_battle, :prismfall_kestrel_k1_victory_flag,
   proc { |decision, _canLose|
+    Prismfall::KestrelMemoryGauntlet.note_battle_ended!(decision)
     next if decision != 1 || !$game_switches
     if !$game_switches[Prismfall::KestrelMemoryGauntlet::SW_K1_WON_6V6] &&
        $PokemonGlobal && $PokemonGlobal.pf_kestrel_k1_snapshot

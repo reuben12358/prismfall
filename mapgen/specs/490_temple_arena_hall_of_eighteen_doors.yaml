@@ -271,7 +271,7 @@ events:
     move: fixed
     step_anime: false
     commands: ['Tunnel Herald: Beyond this archway lies the Altar Stage and the Concordance Ring. Forty thousand voices fill the galleries above.', 'Tunnel Herald:
-        Every badge plinth ringing this hall honours one of Velmora''s eighteen Wardens, in order from Saltmere to Wyrmrest.']
+        Every badge plinth ringing this hall honours one of Velmora''s eighteen Wardens, in order from Ferrow''s Landing to Wyrmrest.']
 - type: event
   name: Edda
   at: [9, 14]

@@ -616,10 +616,14 @@ def events_223():
         cover = [se('GUI storage put down', 50, 70), {'wait': 20}, count('il4_hidden'), {'selfswitch': ['A', True]},
                  IF('(pfm_count(:il4_hidden) >= 4)', [                               # laying the last sheet
                      W('neutral', "They won't search the glass ones."), N('Wenlow', 'Nobody ever looks at the glass ones.')])]
-        sweet.append(at(ev(n, page([], through=True), page(cover, 'NPC 20', 'right', cond=IL, step=True),
-                           page([], 'NPC 20', 'down', cond=dict(IL, self='A'))), x, y))
+        sweet.append(at(ev(n, page([], through=True), page(cover, 'pf_sweetrot_cot', 'down', cond=IL, step=False),
+                           page([], 'pf_sweetrot_cot', 'left', cond=dict(IL, self='A'))), x, y))
+    wenlow_bed = at(ev("Wenlow's Empty Cot",
+                       page([], through=True),
+                       page(['An iron cot with folded linen and a brass medicine tin. Wenlow always kept a spare corner ready.'],
+                            'pf_wenlow_bed', 'down', cond=V(9))), 10, 6)
     door = staged('The Ward doorway', '(%s && pfm_in?(1, 10, 22, 18))' % TASKS_DONE, DOORWAY, IL, {'var': [STEP, 9]}, 6)   # the door's own tile too
-    return [rounds, door] + walkers + sweet + [walk_on(n, 7 + i, 0) for i, (n, _, _) in enumerate(SQUAD)]
+    return [rounds, door, wenlow_bed] + walkers + sweet + [walk_on(n, 7 + i, 0) for i, (n, _, _) in enumerate(SQUAD)]
 
 
 def events_220():

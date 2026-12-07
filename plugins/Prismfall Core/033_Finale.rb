@@ -40,14 +40,14 @@ module Prismfall
 
     # story/11_FINALE_LINES.md sections 1-3, gym order (index = gym - 1). Stage directions are in the comments.
     RELEASE_LINES = [
-      "Three hundred years of pageants, and this is the only true scene I ever staged. Exit, pursued by nothing. Lights down.",   # 1 Dorian
-      "Granny wove a whole village around this. I think she'd want me to finish the pattern. Cut the thread.",   # 2 Tamsin
-      "The Ebb ran both ways because of this. It'll run one way now, like any honest river. Go on, tides take you.",   # 3 Marisol
-      "First time I've ever held it. Kinda thought it'd be heavier. ...Stay charged, wherever you're going.",   # 4 Rook
-      "The desert keeps everything. I'm asking it, just this once, to give something back.",   # 5 Sahar
-      "Dose makes the cure. Three hundred years is rather over the dose. Off you go, dear.",   # 6 Corvin
-      "Forge it to break right, lad. Forge it to break right.",   # 7 Brann (He's weeping.)
-      "A fist is a promise. So is an open hand.",   # 8 Kaito (He opens it.)
+      "A fist is a promise. So is an open hand.",   # 1 Kaito (He opens it.)
+      "Three hundred years of pageants, and this is the only true scene I ever staged. Exit, pursued by nothing. Lights down.",   # 2 Dorian
+      "Granny wove a whole village around this. I think she'd want me to finish the pattern. Cut the thread.",   # 3 Tamsin
+      "The Ebb ran both ways because of this. It'll run one way now, like any honest river. Go on, tides take you.",   # 4 Marisol
+      "First time I've ever held it. Kinda thought it'd be heavier. ...Stay charged, wherever you're going.",   # 5 Rook
+      "The desert keeps everything. I'm asking it, just this once, to give something back.",   # 6 Sahar
+      "Dose makes the cure. Three hundred years is rather over the dose. Off you go, dear.",   # 7 Corvin
+      "Forge it to break right, lad. Forge it to break right.",   # 8 Brann (He's weeping.)
       "Verdance has never had an autumn. I'd like to see one.",   # 9 Juno (She is always the first to let go in her bar.)
       "We'll move south. We've hauled heavier things than a city. Take it before I count my grandchildren's toes again.",   # 10 Anja
       "The wind doesn't care who owns it. Never did. Fly home.",   # 11 Odessa
@@ -60,14 +60,14 @@ module Prismfall
       "Dragons don't let anything through they haven't weighed. I've weighed this. It's too heavy for anyone. Go.",   # 18 Sigrun
     ].freeze
     REFUSAL_LINES = [
-      "You told them the pageant version, darling. So did I, for thirty years. I find I can't stop on cue.",   # 1 Dorian
-      "I can't. I can't. The contract's still running and there's nothing left in the village but this. I'm sorry — sorry —",   # 2 Tamsin
-      "My brother's in the river mud because of what this thing started. It owes Ebbmouth. It stays.",   # 3 Marisol
-      "It's not mine to give! It never was! It's in their cradle, I can't even — chat, I can't reach it.",   # 4 Rook
-      "I buried the truth once because someone with a badge asked me to. You stood with the badge. I'll keep what the sand gave me.",   # 5 Sahar
-      "I — I'm not him. I don't know how. Nobody told me how.",   # 6 Corvin [spoken by the Porter]
-      "You gave my guild's Light away to a king, and now you'd have me give the fire too? No, lad. Not for you.",   # 7 Brann
-      "I never said it out loud. Marrowgate. A man who can't open his mouth can't open his hand.",   # 8 Kaito
+      "I never said it out loud. Marrowgate. A man who can't open his mouth can't open his hand.",   # 1 Kaito
+      "You told them the pageant version, darling. So did I, for thirty years. I find I can't stop on cue.",   # 2 Dorian
+      "I can't. I can't. The contract's still running and there's nothing left in the village but this. I'm sorry — sorry —",   # 3 Tamsin
+      "My brother's in the river mud because of what this thing started. It owes Ebbmouth. It stays.",   # 4 Marisol
+      "It's not mine to give! It never was! It's in their cradle, I can't even — chat, I can't reach it.",   # 5 Rook
+      "I buried the truth once because someone with a badge asked me to. You stood with the badge. I'll keep what the sand gave me.",   # 6 Sahar
+      "I — I'm not him. I don't know how. Nobody told me how.",   # 7 Corvin [spoken by the Porter]
+      "You gave my guild's Light away to a king, and now you'd have me give the fire too? No, lad. Not for you.",   # 8 Brann
       "I let go of him. I let go of the dock we started on. I'm not letting go of the last thing that's mine because you asked.",   # 9 Juno
       "Rimeholt drowns without it. You threw me to the court for less. Ice remembers.",   # 10 Anja
       "Dead letters are the last thing some people ever said. You burned one. I don't hand things to people who burn them.",   # 11 Odessa
@@ -80,6 +80,7 @@ module Prismfall
       "You swore over my fire you'd keep them, or end them. I believed you. So I'm keeping mine from you.",   # 18 Sigrun
     ].freeze
     SHATTER_SLIDES = [
+      ["Ironreach", "The shafts fell in on the Pit. Kaito dug for nine days."],
       ["Saltmere", "The one city the Bleed never touched has a glass promenade. The Lantern Theatre plays to it."],
       ["Briarwick", "The looms went still in one night. Tamsin weaves by hand now."],
       ["Ebbmouth", "The Ebb stopped, then ran out to sea and didn't come back. The mills are museums."],
@@ -87,7 +88,6 @@ module Prismfall
       ["Duneholt", "The well never refilled. The caravans left by the east gate, in order of age."],
       ["Mirefen", "The mire went clear and killed everything that had learned to live in it. Corvin's Ward was empty by then."],
       ["Cindervault", "The Cinderhorn went cold with its forges full. Brann's last blade is still in the stone."],
-      ["Ironreach", "The shafts fell in on the Pit. Kaito dug for nine days."],
       ["Verdance", "Autumn came all at once, and winter the same week. Juno planted anyway."],
       ["Rimeholt", "The lake let go. The Holdfast is an island now, and Anja lights its beacon for nobody."],
       ["Skyreach", "The Stormfront fell on the masts. The Gale Post flies from Ebbmouth, when it flies."],
@@ -350,8 +350,8 @@ module Prismfall
     # story/11_FINALE_LINES.md section 1's bracketed directions, staged as narration (2026-11-26, Bosses agent):
     # gym => [[:before / :after, text, condition or nil], ...]; release lines only.
     RELEASE_DIRECTIONS = {
-      7  => [[:after, "Brann is weeping.", nil]],
-      8  => [[:after, "Kaito opens his hand.", nil]],
+      1  => [[:after, "Kaito opens his hand.", nil]],
+      8  => [[:after, "Brann is weeping.", nil]],
       12 => [[:before, "Ilsa keeps one hand on her father's shoulder.", "flag(:ILSA_RECONCILED)"]],
       14 => [[:after, "The echoes in the stands fade.", nil],
              [:after, "Kestrel puts his hand over hers on the pylon.", "!flag(:KESTREL_LOST)"]],
@@ -401,7 +401,7 @@ module Prismfall
 
     # Who speaks a Warden's line: Corvin's refusal is the Choir porter in his mask.
     def self.speaker(gym, released)
-      return _INTL("Porter") if gym == 6 && !released
+      return _INTL("Porter") if gym == 7 && !released
       return _INTL(warden(gym))
     end
 
@@ -434,7 +434,7 @@ module Prismfall
         if released
           show(battle, _INTL("The golden lock opens, and the {1} rises into Arceus's wheel.", plate_name(gym)))
         else
-          show(battle, _INTL("{1} grips the pylon. The lock stays shut.", (gym == 6) ? _INTL("The porter") : _INTL(warden(gym))))
+          show(battle, _INTL("{1} grips the pylon. The lock stays shut.", (gym == 7) ? _INTL("The porter") : _INTL(warden(gym))))
         end
       end
       $game_variables[VAR_RELEASED] = released_count if $game_variables

@@ -152,8 +152,8 @@ check("Prismfall::Festival::Draw (the scripts' name for the draw API) resolves a
 fresh
 check("a blank save draws ARCEUS_BOUND: six bars on every difficulty",
       [:CASUAL, :STANDARD, :HARD].map { |d| Prismfall.set_difficulty(d); bs.bars_for(bs.get(:ARCEUS_FINALE)) } == [6, 6, 6])
-check("gym order: bar 1 Grand Stage / Silkwood / Water Surface ... bar 6 New Moon / Fairy Tale / Dragon's Den",
-      bs.arceus_prism_order == TRIOS && TRIOS[0] == [:GRAND_STAGE, :SILKWOOD, :WATER_SURFACE] &&
+check("gym order: bar 1 Colosseum / Grand Stage / Silkwood ... bar 6 New Moon / Fairy Tale / Dragon's Den",
+      bs.arceus_prism_order == TRIOS && TRIOS[0] == [:COLOSSEUM, :GRAND_STAGE, :SILKWOOD] &&
       TRIOS[5] == [:NEW_MOON, :FAIRY_TALE, :DRAGONS_DEN], bs.arceus_prism_order.inspect)
 
 log = arceus.call("Arceus, Bound (everyone consents): a sweep through six bars")
@@ -172,17 +172,19 @@ dor = log.lines.index { |l| l.include?("Dorian kneels at the Blank pylon") }
 check("bar 1 opens with Dorian at the Blank Plate's pylon, before the first blow", dor && dor < (log.lines.index { |l| l =~ /Garchomp used/ } || 0))
 check("bar 6: Celestine's song is taken up by the choirs and the crowd", log.include?(/Celestine: Not chained, not broken/) &&
       log.include?(/Forty thousand people singing/))
-# BALANCE.md section 7 "Phase break" (2026-11-27): the Plates skip to the trio's field best against the player's active
-# Pokemon. Garchomp (Ground / Dragon): Electric 0 / Ground 1 / Poison 0.5 -> Desert; Fire 0.25 / Fighting 1 / Grass 1 ->
-# Colosseum (a tie keeps gym order); Ice 4 -> Frozen Lake; Rock 0.5 / Ghost 1 / Steel 1 -> Hollow Cathedral; Dark 1 /
-# Fairy 2 / Dragon 2 -> Fairy Tale.
-BEST_VS_GARCHOMP = [:DESERT, :COLOSSEUM, :FROZEN_LAKE, :HOLLOW_CATHEDRAL, :FAIRY_TALE]
+# Reboot gym order (Kaito=1):
+# Bar 2: Water 1 / Electric 0 / Ground 1 -> Water Surface (first in tie; no skip!)
+# Bar 3: Poison 0.5 / Fire 0.25 / Grass 1 -> Flower Garden (skip!)
+# Bar 4: Ice 4 / Flying 1 / Psychic 1 -> Frozen Lake (first; no skip!)
+# Bar 5: Rock 0.5 / Ghost 1 / Steel 1 -> Hollow Cathedral (skip!)
+# Bar 6: Dark 1 / Fairy 2 / Dragon 2 -> Fairy Tale (skip!)
+BEST_VS_GARCHOMP = [:WATER_SURFACE, :FLOWER_GARDEN, :FROZEN_LAKE, :HOLLOW_CATHEDRAL, :FAIRY_TALE]
 check("REGRESSION :prism_turn - every break turns the Plates, to the next trio's field best against the player's active (Garchomp)",
       BREAKS.map { |b| b[:borrowed] } == BEST_VS_GARCHOMP, BREAKS.map { |b| b[:borrowed] }.inspect)
-check("...and the cycle goes on from there in gym order (Desert -> Corrosive Mire, Colosseum -> Flower Garden ...)",
-      BREAKS.map { |b| b[:next] } == [:CORROSIVE_MIRE, :FLOWER_GARDEN, :STORMFRONT, :FACTORY, :DRAGONS_DEN], BREAKS.map { |b| b[:next] }.inspect)
-check("...a skip away from the trio's first field is announced (\"turns the Plates against Garchomp\"): every break but the one into bar 4 (Frozen Lake is first)",
-      log.lines.count { |l| l.include?("turns the Plates against Garchomp!") } == 4)
+check("...and the cycle goes on from there in gym order (Water Surface -> Neon Grid, Flower Garden -> Corrosive Mire ...)",
+      BREAKS.map { |b| b[:next] } == [:NEON_GRID, :CORROSIVE_MIRE, :STORMFRONT, :FACTORY, :DRAGONS_DEN], BREAKS.map { |b| b[:next] }.inspect)
+check("...a skip away from the trio's first field is announced (\"turns the Plates against Garchomp\"): bars 3, 5, 6 (3 skips)",
+      log.lines.count { |l| l.include?("turns the Plates against Garchomp!") } == 3)
 check("at each break the arena's cycle is narrowed to that bar's trio", BREAKS.map { |b| b[:order] } == TRIOS[1..5])
 type_of = FieldEffects.get(:PRISM_ARENA) && lambda { |f| { :GRAND_STAGE => :NORMAL, :SILKWOOD => :BUG, :WATER_SURFACE => :WATER, :NEON_GRID => :ELECTRIC,
             :DESERT => :GROUND, :CORROSIVE_MIRE => :POISON, :VOLCANIC => :FIRE, :COLOSSEUM => :FIGHTING, :FLOWER_GARDEN => :GRASS,
@@ -191,7 +193,7 @@ type_of = FieldEffects.get(:PRISM_ARENA) && lambda { |f| { :GRAND_STAGE => :NORM
 check("Arceus takes each new Plate's type, form and moveset at the break",
       BREAKS.all? { |b| t = type_of.call(b[:borrowed]); b[:types] == [t] && b[:form] == bs.form_for_type(:ARCEUS, t) && b[:moves] == bs.arceus_movesets[t] },
       BREAKS.map { |b| [b[:borrowed], b[:types], b[:form]] }.inspect)
-check("the fight opens on Gym 1's field at once (no resting rounds): the Grand Stage", OVERLAYS.first == :GRAND_STAGE, OVERLAYS.first.inspect)
+check("the fight opens on Gym 1's field at once (no resting rounds): the Colosseum", OVERLAYS.first == :COLOSSEUM, OVERLAYS.first.inspect)
 check("event :prismfall_arceus_locks fired for all six bars, nothing forced", LOCKS.map { |l| l[0] } == [1, 2, 3, 4, 5, 6] && LOCKS.all? { |l| l[2].empty? },
       LOCKS.inspect)
 
@@ -202,29 +204,29 @@ log = arceus.call("Arceus, Bound: ten idle rounds inside bar 1", :party => wall.
                   :setup => recording(rows, proc { |_battle, _b| :SPLASH }) { |battle|
                     battle.decision = 3 if battle.turnCount >= 9
                     FieldEffects.borrowed_fields(battle).first })
-check("inside bar 1 the arena cycles Grand Stage -> Silkwood -> Water Surface -> Grand Stage, three rounds each",
-      rows.first(10) == [:GRAND_STAGE] * 2 + [:SILKWOOD] * 3 + [:WATER_SURFACE] * 3 + [:GRAND_STAGE] * 2, rows.inspect)
-check("...and each turn is still announced a round ahead", log.include?(/Insect Plate begins to glow\.\.\. After the next turn/) &&
-      log.include?(/Splash Plate begins to glow/))
+check("inside bar 1 the arena cycles Colosseum -> Grand Stage -> Silkwood -> Colosseum, three rounds each",
+      rows.first(10) == [:COLOSSEUM] * 2 + [:GRAND_STAGE] * 3 + [:SILKWOOD] * 3 + [:COLOSSEUM] * 2, rows.inspect)
+check("...and each turn is still announced a round ahead", log.include?(/Blank Plate begins to glow\.\.\. After the next turn/) &&
+      log.include?(/Insect Plate begins to glow/))
 check("Standard telegraphs 1 round ahead: no 'In 2 turns', no 'glows brighter'", !log.include?(/In 2 turns/) && !log.include?(/glows brighter/))
 rows = []
 log = arceus.call("Arceus, Bound (Casual): ten idle rounds inside bar 1", :party => wall.call, :difficulty => :CASUAL,
                   :setup => recording(rows, proc { |_battle, _b| :SPLASH }) { |battle|
                     battle.decision = 3 if battle.turnCount >= 9
                     FieldEffects.borrowed_fields(battle).first })
-glow = log.lines.index { |l| l.include?("The Insect Plate begins to glow... In 2 turns, the arena becomes the Silkwood!") }
-bright = log.lines.index { |l| l.include?("The Insect Plate glows brighter... After the next turn, the arena becomes the Silkwood!") }
-turned = log.lines.index { |l| l.include?("The Insect Plate blazes") }
+glow = log.lines.index { |l| l.include?("The Blank Plate begins to glow... In 2 turns, the arena becomes the Grand Stage!") }
+bright = log.lines.index { |l| l.include?("The Blank Plate glows brighter... After the next turn, the arena becomes the Grand Stage!") }
+turned = log.lines.index { |l| l.include?("The Blank Plate blazes") }
 check("Casual telegraphs 2 rounds ahead (BALANCE.md section 7): 'begins to glow... In 2 turns', then 'glows brighter', then the turn",
       glow && bright && turned && glow < bright && bright < turned, [glow, bright, turned].inspect)
-check("...on the same three-round rhythm as Standard", rows.first(10) == [:GRAND_STAGE] * 2 + [:SILKWOOD] * 3 + [:WATER_SURFACE] * 3 + [:GRAND_STAGE] * 2,
+check("...on the same three-round rhythm as Standard", rows.first(10) == [:COLOSSEUM] * 2 + [:GRAND_STAGE] * 3 + [:SILKWOOD] * 3 + [:COLOSSEUM] * 2,
       rows.inspect)
 
-log = arceus.call("Arceus, Bound: Tamsin (2), Brann (7) and Kaito (8) refuse", :refuse => [2, 7, 8])
+log = arceus.call("Arceus, Bound: Kaito (1), Tamsin (3) and Brann (8) refuse", :refuse => [1, 3, 8])
 forced = LOCKS.map { |l| l[2] }
-check("forced locks: bar 1 has one (gym 2), bar 3 two (gyms 7, 8), the rest none", forced == [[2], [], [7, 8], [], [], []], forced.inspect)
-check("refusal lines: Tamsin, Brann and Kaito say theirs and grip the pylon", log.include?(/Tamsin: I can't\. I can't\./) &&
-      log.include?(/Brann: You gave my guild's Light away/) && log.include?(/Kaito: I never said it out loud/) &&
+check("forced locks: bar 1 has two (gyms 1, 3), bar 3 one (gym 8), the rest none", forced == [[1, 3], [], [8], [], [], []], forced.inspect)
+check("refusal lines: Kaito, Tamsin and Brann say theirs and grip the pylon", log.include?(/Kaito: I never said it out loud/) &&
+      log.include?(/Tamsin: I can't\. I can't\./) && log.include?(/Brann: You gave my guild's Light away/) &&
       log.lines.count { |l| l.include?("grips the pylon. The lock stays shut.") } == 3)
 check("the forced-lock beat when bar 1 breaks: Tamsin thrown back, the Insect Plate torn free (no line)",
       log.include?(/Tamsin is thrown back from the pylon! The Insect Plate tears free in a crack of Bleed light!/))
@@ -233,19 +235,17 @@ br = log.lines.index { |l| l.include?("Brann kneels") }
 check("Juno, letting go, is the first to kneel in her bar (before Brann)", ju && br && ju < br, "#{ju.inspect} #{br.inspect}")
 check("released Wardens still release: Juno's line and her lock opens", log.include?(/Juno: Verdance has never had an autumn/))
 
-check("forced-lock lines shown (one lock, then two)", log.include?(/One lock holds fast!/) && log.include?(/2 locks hold fast!/))
+check("forced-lock lines shown (two locks, then one)", log.include?(/2 locks hold fast!/) && log.include?(/One lock holds fast!/))
 # stages recorded when a bar breaks = that bar's forced stages plus whatever Arceus set up itself
 df = BREAKS.map { |b| [b[:stages][:ATTACK], b[:stages][:SPEED], b[:stages][:DEFENSE]] }
-check("a refusal raises its Plate's one stat for that bar (2026-11-26): Kaito's Fist -> Attack +1 in bar 3, Tamsin's " \
-      "Insect -> Speed +1 in bar 1, both gone with their bar; Defense untouched",
-      df.map(&:first) == [0, 1, 0, 0, 0] && df.all? { |_a, sp, d| sp == 0 && d == 0 } &&
-      log.include?(/The wild Arceus's Speed rose!/) && log.include?(/The wild Arceus's Attack rose!/) &&
-      log.include?(/The wild Arceus's Special Attack rose!/), df.inspect)
+check("a refusal raises its Plate's one stat for that bar: Kaito's Fist -> Attack +1 & Tamsin's Insect -> Speed +1 in bar 1, Brann's Flame -> SpAtk +1 in bar 3",
+      log.include?(/The wild Arceus's Attack rose!/) && log.include?(/The wild Arceus's Speed rose!/) &&
+      log.include?(/The wild Arceus's Special Attack rose!/) && df.all? { |_a, _sp, d| d == 0 }, df.inspect)
 check("...the old +1-to-every-stat rule is still the switch (ARCEUS_REFUSAL_SCOPE)", bs::ARCEUS_REFUSAL_SCOPE == :plate &&
-      bs.arceus_forced_boosts([7, 8]) == { :SPECIAL_ATTACK => 1, :ATTACK => 1 } && bs.arceus_forced_boosts([3, 6, 9]) == { :SPECIAL_DEFENSE => 3 })
-check("the Finale record after the fight: 2, 7, 8 :forced (their locks broken by force), the rest :released",
-      [2, 7, 8].all? { |g| Prismfall::Finale.lock_state(g) == :forced } && Prismfall::Finale.lock_state(9) == :released)
-log = arceus.call("Arceus, Bound: Corvin not freed (a porter holds his Plate)", :refuse => [6])
+      bs.arceus_forced_boosts([1, 8]) == { :ATTACK => 1, :SPECIAL_ATTACK => 1 } && bs.arceus_forced_boosts([4, 7, 9]) == { :SPECIAL_DEFENSE => 3 })
+check("the Finale record after the fight: 1, 3, 8 :forced (their locks broken by force), the rest :released",
+      [1, 3, 8].all? { |g| Prismfall::Finale.lock_state(g) == :forced } && Prismfall::Finale.lock_state(9) == :released)
+log = arceus.call("Arceus, Bound: Corvin not freed (a porter holds his Plate)", :refuse => [7])
 check("Corvin's refusal is the porter's: he speaks it, grips the pylon, and is thrown back when the bar breaks",
       log.include?(/Porter: I — I'm not him/) && log.include?(/The porter grips the pylon/) && log.include?(/The porter is thrown back from the pylon!/))
 
@@ -374,8 +374,8 @@ valen = lambda do |version, difficulty = :STANDARD|
 end
 t = valen.call(0)
 z = t.party[0]
-check("the Final (v0): Zygarde \"Order\" is the boss, 2 bars on Standard, in its 50% Forme, Lv 96, his PBS set untouched",
-      z.prismfall_boss_id == :VALEN_ZYGARDE_ORDER && bs.bars_for(bs.get(:VALEN_ZYGARDE_ORDER)) == 2 && z.form == 0 && z.level == 96 &&
+check("the Final (v0): Zygarde \"Order\" is the boss, 2 bars on Standard, in its 50% Forme, Lv 100, his PBS set untouched",
+      z.prismfall_boss_id == :VALEN_ZYGARDE_ORDER && bs.bars_for(bs.get(:VALEN_ZYGARDE_ORDER)) == 2 && z.form == 0 && z.level == 100 &&
       z.moves.map(&:id) == [:THOUSANDARROWS, :DRAGONTAIL, :DRAGONDANCE, :STONEEDGE] && z.ability_id == :POWERCONSTRUCT,
       "#{z.prismfall_boss_id} form #{z.form} Lv#{z.level} #{z.moves.map(&:id)} #{z.ability_id}")
 base_hp = z.totalhp

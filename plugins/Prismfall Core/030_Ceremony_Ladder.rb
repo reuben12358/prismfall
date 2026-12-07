@@ -35,6 +35,7 @@ module Prismfall
   module Ceremony
     # Gym order. :plate is the Plate's short name in the script's table; :color is its pylon light.
     PLATES = [
+      [:KAITO,     "Fist",   :FIGHTING, [192, 48, 40],   nil],
       [:DORIAN,    "Blank",  :NORMAL,   [220, 220, 200], "bowing to all four sides"],
       [:TAMSIN,    "Insect", :BUG,      [168, 200, 48],  "pins still in her sleeve"],
       [:MARISOL,   "Splash", :WATER,    [64, 144, 240],  nil],
@@ -42,7 +43,6 @@ module Prismfall
       [:SAHAR,     "Earth",  :GROUND,   [224, 192, 104], nil],
       [:CORVIN,    "Toxic",  :POISON,   [160, 64, 160],  nil],
       [:BRANN,     "Flame",  :FIRE,     [240, 128, 48],  nil],
-      [:KAITO,     "Fist",   :FIGHTING, [192, 48, 40],   nil],
       [:JUNO,      "Meadow", :GRASS,    [120, 200, 80],  nil],
       [:ANJA,      "Icicle", :ICE,      [152, 216, 216], nil],
       [:ODESSA,    "Sky",    :FLYING,   [168, 144, 240], nil],
@@ -57,6 +57,7 @@ module Prismfall
 
     # Why a banner hangs grey: Tamsin's reading of her colleagues (story/11_FINALE_LINES.md section 2, the causes).
     GREY_REASONS = [
+      "He never said it out loud. Marrowgate.",
       "You told the pageant version, on record. So did he, for thirty years.",
       "The contract's still running. There's nothing left in the village but this.",
       "Her brother's in the river mud because of what this thing started.",
@@ -64,7 +65,6 @@ module Prismfall
       "She buried the truth once because a badge asked. You stood with the badge.",
       "A porter wears his mask. Nobody told the porter how.",
       "You gave his guild's Light away to a king.",
-      "He never said it out loud. Marrowgate.",
       "She let go of the dock you both started on. She won't let go of this.",
       "Rimeholt drowns without it. Ice remembers.",
       "You burned a dead letter. She doesn't hand things to people who burn them.",

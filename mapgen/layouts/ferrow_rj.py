@@ -109,18 +109,23 @@ def build(preview=None):
     d['lab'] = m.stamp('gl_hall', 48, 0, 'FL_LAB', 'Lab door')
     d['customs'] = m.stamp('gl_flat1', 19, 40, 'FL_CUSTOMS', 'Customs door')
     d['dock'] = m.stamp('gl_shed', 43, 39, 'FL_DOCK', 'Dockmaster door')
+    d['dojo'] = m.stamp('gl_emblem', 52, 33, 'FL_DOJO', 'Accord Proving Ring door')
     m.stamp('lighthouse', 3, 25)
     light_door = (5, 40)
     m.cls[light_door[1], light_door[0]] = 'B'
-    # Differentiated village architecture: vine-draped sh_small cottages, Sheridan sh_cot, flat coastal workshops, unique gl_cot & gl_emblem!
+    # Differentiated village architecture: vine-draped sh_small cottages, Sheridan sh_cot, flat coastal workshops & unique gl_cot!
     houses = (('sh_small', 11, 10), ('gl_shed', 31, 12), ('sh_small', 19, 25), ('sh_cot', 52, 21), ('gl_flat1', 60, 23),
-              ('gl_emblem', 52, 33), ('gl_cot', 11, 34), ('gl_flat2', 36, 1))
+              ('gl_cot', 11, 34), ('gl_flat2', 36, 1))
     hd = []
     for nm, x, y in houses:
         m.stamp(nm, x, y)
         dd = STAMPS[nm].get('door') or (1, 5)
         hd.append((x + dd[0], y + dd[1]))
     for dx, dy in list(d.values()) + hd: m.doorpath((dx, dy), depth=3 if (dx, dy) == (32, 16) else 6)
+    dojo_sign_pt = m.snap(54, 38, '.gd', r=2)
+    E.append({'type': 'sign', 'name': 'Accord Proving Ring Sign', 'at': list(dojo_sign_pt),
+              'text': "Accord Proving Ring — Gym 1 · Warden Kaito Ren (Fighting)."})
+    m.taken[dojo_sign_pt[1], dojo_sign_pt[0]] = True
     # ---------------------------------------------------------------- events (seated by name)
     for i, x in enumerate(range(PIER[0], PIER[1] + 1)): P('Customs gate %d' % (i + 1), (x, SHORE - 1))
     for i, x in enumerate(range(PIER[0], PIER[1] + 1)): P("Edda's last call %d" % (i + 1), (x, SHORE + 3))

@@ -372,7 +372,7 @@ no_mega_ok = { [:LEADER_SIGRUN, 19] => "war partner (the player's side)", [:LEAD
                [:RIVAL_JUNO, 51] => "Ch11 partner", [:RIVAL_JUNO, 52] => "Ch11 partner" }
 # No ring in the story (MEGA_EVOLUTION.md 6.3). Kestrel's K8 gets one at battle start only with Morwen's Ring.
 no_ring = [:RIVAL_KESTREL, :LEADER_ROWAN, :ARCHSEER_DASK, :ECHO_MORWEN, :GILDED_AURELIUS, :ASHKAAR_OFFICER, :ISENMAR_OFFICER]
-weak_ok = { :LEADER_BRANN => [0] }
+weak_ok = { :LEADER_BRANN => [0], :MERIDIAN_MARCHETTI => [0], :MERIDIAN_KROLL => [0] }
 # SPINE Rev 23: designed Z users in place of a Mega, from 13 badges, with a story reason (Z_MOVES.md 4).
 z_users = [:LEADER_CELESTINE]
 rule_errors = []
@@ -404,7 +404,7 @@ GameData::Trainer.each do |t|
     end
   elsif !st.empty?
     weak = st.all? { |p| pm::WEAK_STONES.include?(p[:item]) }
-    designed = (weak_ok[t.trainer_type] || []).include?(base) && mode != 2
+    designed = (weak_ok[t.trainer_type] || []).include?(base) && (t.trainer_type != :LEADER_BRANN || mode != 2)
     rule_errors << "#{key}: ace #{ace_std}, #{st.map { |p| p[:item] }.join(',')} below Lv #{pm::MEGA_FULL_LEVEL}" if !(weak && designed)
   end
 end

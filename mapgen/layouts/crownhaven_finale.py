@@ -447,7 +447,7 @@ def build_490():
     # Waiting Room Champion Attendant & Visiting Delegate
     E.append(CC._make_npc('Tunnel Herald', (15, 7), 'NPC 14', 'left', [
         "Tunnel Herald: Beyond this archway lies the Altar Stage and the Concordance Ring. Forty thousand voices fill the galleries above.",
-        "Tunnel Herald: Every badge plinth ringing this hall honours one of Velmora's eighteen Wardens, in order from Saltmere to Wyrmrest.",
+        "Tunnel Herald: Every badge plinth ringing this hall honours one of Velmora's eighteen Wardens, in order from Ferrow's Landing to Wyrmrest.",
     ]))
     E.append(CC._make_npc('Edda', (9, 14), 'EDDA', 'up', [
         "\\pf[EDDA,neutral]Edda: Told you I had a bet on, sprog. I bet on you walking out of that arena on your own two feet. Long odds are the only ones worth taking.",
@@ -531,7 +531,7 @@ def _finale_stage_controller_rb():
         '  if pbConfirmMessage(_INTL("Begin the Opening Ceremony of the Festival of Champions?"))\n'
         '    (Prismfall::Festival.start(force: true) if defined?(Prismfall::Festival) && !Prismfall::Festival.started?) rescue nil\n'
         '    (Prismfall::Festival.set_day(1) if defined?(Prismfall::Festival)) rescue nil\n'
-        '    pbMessage(_INTL("One by one, in gym order from Saltmere to Wyrmrest, eighteen Wardens descend the Sovereign\'s Stair and seat their Plates inside the Concordance Ring."))\n'
+        '    pbMessage(_INTL("One by one, in gym order from Ferrow\'s Landing to Wyrmrest, eighteen Wardens descend the Sovereign\'s Stair and seat their Plates inside the Concordance Ring."))\n'
         '    pf_ring_light if defined?(pf_ring_light)\n'
         '    pbMessage(_INTL("At the Ring\'s centre stands Sovereign Valen in white, the cracked Crown on his brow. Slowly, he pulls off his grey glove."))\n'
         '    pbMessage(_INTL("His arm is clear crystal all the way to the shoulder, catching eighteen colours at once. A hush ripples through forty thousand people."))\n'
@@ -560,7 +560,7 @@ def _finale_stage_controller_rb():
         '    sid = (st ? st[:id] : nil)\n'
         '    if sid == :R16\n'
         '      opp = Prismfall::Festival.current_opponent_name\n'
-        '      pbMessage(_INTL("Altar Stage Herald: DAY 2 — ROUND OF 16! Scheduled opponent: {1} (Level Cap 90, no Bag items).", opp))\n'
+        '      pbMessage(_INTL("Altar Stage Herald: DAY 2 — ROUND OF 16! Scheduled opponent: {1} (Level Cap 95, no Bag items).", opp))\n'
         '      if pbConfirmMessage(_INTL("Step onto the Concordance Ring for your Round of 16 match?"))\n'
         '        Prismfall::Festival.set_day(2)\n'
         '        if Prismfall::Festival.next_match\n'
@@ -570,7 +570,7 @@ def _finale_stage_controller_rb():
         '      end\n'
         '    elsif sid == :QF\n'
         '      opp = Prismfall::Festival.current_opponent_name\n'
-        '      pbMessage(_INTL("Altar Stage Herald: DAY 4 — QUARTERFINAL! Scheduled opponent: {1} (Level Cap 92, no Bag items).", opp))\n'
+        '      pbMessage(_INTL("Altar Stage Herald: DAY 4 — QUARTERFINAL! Scheduled opponent: {1} (Level Cap 95, no Bag items).", opp))\n'
         '      if pbConfirmMessage(_INTL("Step onto the Concordance Ring for your Quarterfinal match?"))\n'
         '        Prismfall::Festival.set_day(4)\n'
         '        if Prismfall::Festival.next_match\n'
@@ -580,7 +580,7 @@ def _finale_stage_controller_rb():
         '      end\n'
         '    elsif sid == :SF\n'
         '      opp = Prismfall::Festival.current_opponent_name\n'
-        '      pbMessage(_INTL("Altar Stage Herald: DAY 6 — SEMIFINAL! Scheduled opponent: {1} (Level Cap 94, no Bag items).", opp))\n'
+        '      pbMessage(_INTL("Altar Stage Herald: DAY 6 — SEMIFINAL! Scheduled opponent: {1} (Level Cap 95, no Bag items).", opp))\n'
         '      if pbConfirmMessage(_INTL("Step onto the Concordance Ring for the Semifinal against {1}?", opp))\n'
         '        Prismfall::Festival.set_day(6)\n'
         '        if Prismfall::Festival.next_match\n'
@@ -601,7 +601,7 @@ def _finale_stage_controller_rb():
         '      end\n'
         '    elsif sid == :FINAL\n'
         '      opp = Prismfall::Festival.current_opponent_name\n'
-        '      pbMessage(_INTL("Altar Stage Herald: DAY 7 — THE CHAMPIONSHIP FINAL! {1} awaits inside the Concordance Ring (Level Cap 96, :PRISM_ARENA).", opp))\n'
+        '      pbMessage(_INTL("Altar Stage Herald: DAY 7 — THE CHAMPIONSHIP FINAL! {1} awaits inside the Concordance Ring (Player Cap 95 vs. Champion Lv 100, :PRISM_ARENA).", opp))\n'
         '      if pbConfirmMessage(_INTL("Begin the Festival Final against {1}?", opp))\n'
         '        $game_variables[102] = 21\n'
         '        Prismfall::Festival.set_day(7)\n'

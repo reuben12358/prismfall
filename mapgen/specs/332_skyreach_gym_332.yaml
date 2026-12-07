@@ -510,7 +510,8 @@ events:
         pfm_glow(10, 14, 30, 8, 8)'}
     - 'Kestrel: And he gave me this, so nobody stops me.'
     - 'Kestrel: Want to see what it does?'
-    - if: 'Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 5, field: :STORMFRONT)'
+    - if: '(defined?(Prismfall::KestrelMemoryGauntlet) && Prismfall::KestrelMemoryGauntlet.eligible_for_secret_k5? ? Prismfall::KestrelMemoryGauntlet.run : Prismfall.rival_battle(:RIVAL_KESTREL,
+        "Kestrel", 5, field: :STORMFRONT))'
       then:
       - {script: 'pbSEPlay("Glitch Tear Static", 40, 140)'}
       - '\pf[KESTREL,panic,,Kestrel (archive)]Kestrel: No— no, that''s— it''s supposed to—'

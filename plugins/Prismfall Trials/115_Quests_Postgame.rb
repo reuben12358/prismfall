@@ -253,7 +253,17 @@ tr.quest(:PG_ROAMERS, {
   :summary => "Eighteen columns of rumours, one legend or mythical tied to each Warden's kingdom. Settle eight and Larch will call the column filled.",
   :steps => { :rumours => "Follow the Wardens' rumours (each legend's place is on its pin).", :report => "Tell Larch." },
   :reward => { :items => [[:MASTERBALL, 1]] },
-  :touches => "S278 PG_T1_ROAMERS; map events call pf_registry_roamer(:SPECIES); clears at 8 settled (Registry::ROAMERS_NEEDED)"
+  :touches => "S278 PG_T1_ROAMERS; map events call pf_registry_roamer(:SPECIES); clears at 8 settled (Registry::ROAMERS_NEEDED)",
+  :scenes => {
+    :offer => [
+      [:LARCH, :neutral, "Eighteen columns of rumours pinned by every Warden in Velmora. Settle eight of the roaming legends and I'll sign off the Master Ball grant."],
+      { :accept => true }, { :step => :rumours }],
+    :check => [
+      { :if => "flag(:PG_T1_ROAMERS)",
+        :then => [[:LARCH, :happy, "Eight columns settled — and the field notes are immaculate. Take the Master Ball."], { :complete => true }],
+        :else => [[:LARCH, :neutral, "Follow the pinned pins across the kingdoms. Any eight roaming legends settled will fill the ledger."]] }],
+    :after => [[:LARCH, :happy, "The roaming ledger is complete. Velmora's legends know your footsteps now."]]
+  }
 })
 
 #--- Tier 2 and Tier 3: designed, shown on the Registry when their tier opens, not yet takeable -----

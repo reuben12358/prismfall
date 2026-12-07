@@ -241,14 +241,14 @@ module Prismfall
     # Wardens' Consent, gym order (index = gym - 1). A Warden who doesn't consent refuses to release their Plate in the Arceus fight.
     # SPINE Revision 14: rows 1-2 follow GYMS (001_Config.rb): Dorian is Gym 1, Tamsin Gym 2.
     WARDEN_CONSENT = [
-      "choice(:ch5_lowlight_testimony) != :mourner",                  #  1 Dorian  - you told the official story on record; he keeps the lie he knows
-      "choice(:ch2_tamsin) != :keep_secret",                          #  2 Tamsin  - the pylon still drains Briarwick; she can't afford to let go
-      "(flag(:TEO_SAVED) || bond(:MARISOL) >= 3) && !flag(:ISENMAR_EMBITTERED)",                    #  3 Marisol
-      "flag(:ROOK_CUTS_GRID) || flag(:MARCHETTI_TURNED)",             #  4 Rook    - the Zap Plate is in Meridian's vault; he can only release what he can reach
-      "choice(:ch6_drillsite) != :directorate",                       #  5 Sahar
-      "flag(:CORVIN_FREED)",                                          #  6 Corvin  - otherwise a Choir porter carries his Plate and can't release it
-      "choice(:ch8_lightstone) != :dominar && !flag(:ASHKAAR_EMBITTERED)",                      #  7 Brann
-      "flag(:KAITO_TESTIFIED)",                                       #  8 Kaito   - a man who never confessed can't let go
+      "flag(:KAITO_TESTIFIED)",                                       #  1 Kaito   - a man who never confessed can't let go
+      "choice(:ch5_lowlight_testimony) != :mourner",                  #  2 Dorian  - you told the official story on record; he keeps the lie he knows
+      "choice(:ch2_tamsin) != :keep_secret",                          #  3 Tamsin  - the pylon still drains Briarwick; she can't afford to let go
+      "(flag(:TEO_SAVED) || bond(:MARISOL) >= 3) && !flag(:ISENMAR_EMBITTERED)",                    #  4 Marisol
+      "flag(:ROOK_CUTS_GRID) || flag(:MARCHETTI_TURNED)",             #  5 Rook    - the Zap Plate is in Meridian's vault; he can only release what he can reach
+      "choice(:ch6_drillsite) != :directorate",                       #  6 Sahar
+      "flag(:CORVIN_FREED)",                                          #  7 Corvin  - otherwise a Choir porter carries his Plate and can't release it
+      "choice(:ch8_lightstone) != :dominar && !flag(:ASHKAAR_EMBITTERED)",                      #  8 Brann
       "bond(:JUNO) >= 0",                                             #  9 Juno
       "choice(:ch11_anja) == :let_confess && !flag(:ISENMAR_EMBITTERED)",                      # 10 Anja    - "Rimeholt drowns without it."
       "choice(:ch12_letter) != :burn",                                # 11 Odessa  - you burned a dead letter
@@ -287,7 +287,7 @@ module Prismfall
     #---------------------------------------------------------------------------
     CHOICES.merge!({
       :war_warning   => { :values => [:warn_isenmar, :warn_ashkaar, :warn_both, :silent], :once => true, :description => "War 1: from Frostfang Pass the PC sees the Dominar's legions massing on Ossaria's western dunes before anyone else knows" },
-      :war_convoy    => { :values => [:relief, :arms, :refuse], :once => true, :description => "War 2: Marisol's siege-runners ask the Unimprinted to walk a sledge convoy from Duneholt through the Steamline into besieged Skaldfast: food, or harpoon-guns" },
+      :war_convoy    => { :values => [:relief, :arms, :refuse], :once => true, :description => "War 2: Marisol's siege-runners ask the Unimprinted to walk a sledge convoy from Duneholt through the Steamline into besieged Skaldfast: food, or Frost-Plate siege gear" },
       :war_prisoner  => { :values => [:free, :exchange, :leave], :once => true, :description => "War 3: a captured Warden (Anja, held in the Ashkaar Siege Camp) and the Dominar's nephew (held by the Thane in Skaldfast)" },
       :war_legend    => { :values => [:calm_kyogre, :wake_reshiram, :neither], :once => true, :description => "War 4: each side begs the PC to bring its legend to the front" },
       :war_climax    => { :values => [:stand_between, :back_ashkaar, :back_isenmar], :once => true, :description => "War 5 (MAJOR): the beam clash on the Glass Dunes" },

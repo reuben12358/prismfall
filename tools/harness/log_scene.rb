@@ -39,7 +39,7 @@ module Harness
 
   def self.clean(msg)
     s = msg.to_s.dup
-    s.gsub!(/\\(wtnp|wt|se|me|ts|c|f|ff|b|r|w|op|cl|g|l)\[[^\]]*\]/i, "")
+    s.gsub!(/\\(pf|wtnp|wt|se|me|ts|c|f|ff|b|r|w|op|cl|g|l)\[[^\]]*\]/i, "")
     s.gsub!(/\\[lnrp1!.|^]/, " ")
     s.gsub!(/<\/?[a-z0-9]+(=[^>]*)?>/i, "")
     s.gsub!(/\s+/, " ")
@@ -51,10 +51,63 @@ module Harness
     "#{battler.name} (#{side})"
   end
 
+  class DummySprite
+    attr_accessor :hidden, :visible, :x, :y, :z, :opacity, :zoom_x, :zoom_y, :bitmap
+    def initialize
+      @hidden = false
+      @visible = true
+      @x = 0; @y = 0; @z = 0; @opacity = 255; @zoom_x = 1.0; @zoom_y = 1.0
+    end
+    def disposed?; false; end
+    def dispose; end
+    def method_missing(_m, *_a, &_b); nil; end
+    def respond_to_missing?(_m, _p = false); true; end
+  end
+
   class LogScene < Battle::DebugSceneNoVisuals
+    attr_accessor :sendingOut, :inparty, :viewport, :sprites, :vector, :briefmessage,
+                  :smTrainerSequence, :smSpeciesSequence, :firstsendout, :introdone,
+                  :idleTimer, :afterAnim
+
     def initialize(log)
       super(false)
       @log = log
+      @sendingOut = false
+      @inparty = false
+      @briefmessage = false
+      @smTrainerSequence = nil
+      @smSpeciesSequence = nil
+      @firstsendout = false
+      @introdone = true
+      @idleTimer = -1
+      @afterAnim = false
+      @sprites = Hash.new { |h, k| h[k] = DummySprite.new }
+    end
+
+    def raiseSpeciesStats(*_args); end
+
+    def pbDisplayPaused(msg, &blk)
+      pbDisplay(msg, &blk)
+    end
+
+    def pbTrainerSpeak(msgs, _unused = nil, idx = 0)
+      speaker = (@battle && @battle.opponent && @battle.opponent[idx]) ? @battle.opponent[idx].name : nil
+      Array(msgs).each do |m|
+        next if !m || m.to_s.empty?
+        s = m.to_s
+        s = "#{speaker}: #{s}" if speaker && !s.include?("#{speaker}:")
+        pbDisplayMessage(s)
+      end
+    end
+
+    def method_missing(m, *args, &blk)
+      return nil if m.to_s.start_with?("pb", "set", "wait", "update", "clear", "move", "show", "hide", "draw", "animate", "toggle", "dispose", "vector", "ebdx", "sm")
+      super
+    end
+
+    def respond_to_missing?(m, include_private = false)
+      return true if m.to_s.start_with?("pb", "set", "wait", "update", "clear", "move", "show", "hide", "draw", "animate", "toggle", "dispose", "vector", "ebdx", "sm")
+      super
     end
 
     def pbStartBattle(battle)

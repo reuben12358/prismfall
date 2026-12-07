@@ -1,172 +1,335 @@
-# Saltmere - The Upper Town (140). WRITTEN BY layouts/wave12_saltmere_routes_craft.py (Wave 12 Rejuv V14 Craft).
 id: 140
 name: Saltmere
 bgm: Lerucean Town
 parent: 0
 rubric: true
-tone: [8, 4, -12, 0]
+tone:
+- 8
+- 4
+- -12
+- 0
 yards_ok: true
 metadata:
   Name: Saltmere
   Outdoor: true
   ShowArea: true
-  MapPosition: [0, 10, 25]
+  MapPosition:
+  - 0
+  - 10
+  - 25
   BattleBack: field
-  Weather: [Rain, 10]
+  Weather:
+  - Rain
+  - 10
 connections:
-- {dir: N, offset: 43, to: 541, to_offset: 30}
-- {dir: W, offset: 31, to: 560, to_offset: 12}
-- {dir: E, offset: 44, to: 528, to_offset: 38}
+- dir: N
+  offset: 43
+  to: 541
+  to_offset: 30
+- dir: W
+  offset: 31
+  to: 560
+  to_offset: 12
+- dir: E
+  offset: 44
+  to: 528
+  to_offset: 38
 biome: harbour
-fog: {name: prismfall_seamist, opacity: 30, blend: 0, zoom: 100, sx: 2, sy: 0}
+fog:
+  name: prismfall_seamist
+  opacity: 30
+  blend: 0
+  zoom: 100
+  sx: 2
+  sy: 0
 raw: data/raw/140.npy
 tileset: 55
 events:
 - type: door
-  at: [34, 24]
-  gfx: ['', 0, 2]
+  at:
+  - 34
+  - 24
+  gfx:
+  - ''
+  - 0
+  - 2
   name: Pageant Hall door
   link: SM_PAGEANT
 - type: door
-  at: [25, 24]
-  gfx: ['', 0, 2]
+  at:
+  - 25
+  - 24
+  gfx:
+  - ''
+  - 0
+  - 2
   name: Lantern House door
   link: SM_LANTERN
 - type: door
-  at: [54, 24]
-  gfx: ['', 0, 2]
+  at:
+  - 54
+  - 24
+  gfx:
+  - ''
+  - 0
+  - 2
   name: Poke Center door
   link: SM_PC
 - type: door
-  at: [60, 24]
-  gfx: ['', 0, 2]
+  at:
+  - 60
+  - 24
+  gfx:
+  - ''
+  - 0
+  - 2
   name: Mart door
   link: SM_MART
 - type: door
-  at: [23, 49]
-  gfx: ['', 0, 2]
+  at:
+  - 23
+  - 49
+  gfx:
+  - ''
+  - 0
+  - 2
   name: House door
   link: SM_HOUSE1
 - type: warp
-  at: [9, 71]
-  to: {map: 147, x: 40, y: 1, dir: retain}
+  at:
+  - 9
+  - 71
+  to:
+    map: 147
+    x: 40
+    y: 1
+    dir: retain
 - type: warp
-  at: [10, 71]
-  to: {map: 147, x: 41, y: 1, dir: retain}
+  at:
+  - 10
+  - 71
+  to:
+    map: 147
+    x: 41
+    y: 1
+    dir: retain
 - type: warp
-  at: [11, 71]
-  to: {map: 147, x: 42, y: 1, dir: retain}
+  at:
+  - 11
+  - 71
+  to:
+    map: 147
+    x: 42
+    y: 1
+    dir: retain
 - type: warp
-  at: [12, 71]
-  to: {map: 147, x: 43, y: 1, dir: retain}
+  at:
+  - 12
+  - 71
+  to:
+    map: 147
+    x: 43
+    y: 1
+    dir: retain
 - type: warp
-  at: [13, 71]
-  to: {map: 147, x: 44, y: 1, dir: retain}
+  at:
+  - 13
+  - 71
+  to:
+    map: 147
+    x: 44
+    y: 1
+    dir: retain
 - type: warp
-  at: [14, 71]
-  to: {map: 147, x: 45, y: 1, dir: retain}
+  at:
+  - 14
+  - 71
+  to:
+    map: 147
+    x: 45
+    y: 1
+    dir: retain
 - type: warp
-  at: [56, 71]
-  to: {map: 146, x: 42, y: 1, dir: retain}
+  at:
+  - 56
+  - 71
+  to:
+    map: 146
+    x: 42
+    y: 1
+    dir: retain
 - type: warp
-  at: [57, 71]
-  to: {map: 146, x: 43, y: 1, dir: retain}
+  at:
+  - 57
+  - 71
+  to:
+    map: 146
+    x: 43
+    y: 1
+    dir: retain
 - type: warp
-  at: [58, 71]
-  to: {map: 146, x: 44, y: 1, dir: retain}
+  at:
+  - 58
+  - 71
+  to:
+    map: 146
+    x: 44
+    y: 1
+    dir: retain
 - type: warp
-  at: [59, 71]
-  to: {map: 146, x: 45, y: 1, dir: retain}
+  at:
+  - 59
+  - 71
+  to:
+    map: 146
+    x: 45
+    y: 1
+    dir: retain
 - type: warp
-  at: [60, 71]
-  to: {map: 146, x: 46, y: 1, dir: retain}
+  at:
+  - 60
+  - 71
+  to:
+    map: 146
+    x: 46
+    y: 1
+    dir: retain
 - type: warp
-  at: [61, 71]
-  to: {map: 146, x: 47, y: 1, dir: retain}
+  at:
+  - 61
+  - 71
+  to:
+    map: 146
+    x: 47
+    y: 1
+    dir: retain
 - type: sign
   name: Town sign
   text: 'SALTMERE - The Free Port.
 
     Answers to the Accord and to No Crown. (Booing Tuesdays.)'
-  at: [80, 43]
+  at:
+  - 80
+  - 43
   post: false
 - type: sign
   name: North Gate sign
   text: NORTH GATE - The Grey Saltings, the Dyers' Ford and the weaving country.
-  at: [42, 9]
+  at:
+  - 42
+  - 9
   post: false
 - type: sign
   name: West Gate sign
-  text: WEST GATE - The Frostflat Causeway. (Chained at the Border Stones by order of Isenmar customs.)
-  at: [3, 30]
+  text: WEST GATE - The Frostflat Causeway. (Chained at the Border Stones by order
+    of Isenmar customs.)
+  at:
+  - 3
+  - 30
   post: false
 - type: sign
   name: Harbour causeway sign
   text: THE HARBOUR CAUSEWAY - Quays, the Harbour Office and the breakwater.
-  at: [55, 56]
+  at:
+  - 55
+  - 56
   post: false
 - type: sign
   name: Old Town causeway sign
   text: THE PLAYERS' CAUSEWAY - The Old Town, the Pell Playhouse and the Little Lantern.
-  at: [15, 56]
+  at:
+  - 15
+  - 56
   post: false
 - type: sign
   name: Pageant poster
-  text: '"THE PAGEANT OF THE PRISMFALL - a Gift of Love from the Original One. Festival Year: Opening Night! With the companion piece THE LOYAL THREE. By leave of
-    the Accord."'
-  at: [38, 26]
+  text: '"THE PAGEANT OF THE PRISMFALL - a Gift of Love from the Original One. Festival
+    Year: Opening Night! With the companion piece THE LOYAL THREE. By leave of the
+    Accord."'
+  at:
+  - 38
+  - 26
   post: false
 - type: sign
   name: Festival poster
-  text: The same poster as the Landing's. The painted Crown's stone has the same tiny dark fleck. Nobody here has bothered to circle it.
-  at: [50, 26]
+  text: The same poster as the Landing's. The painted Crown's stone has the same tiny
+    dark fleck. Nobody here has bothered to circle it.
+  at:
+  - 50
+  - 26
   post: false
 - type: sign
   name: Promenade lamps
   text: Oil lamps on iron posts. Each has a number, and a playbill pasted to it.
-  at: [66, 52]
+  at:
+  - 66
+  - 52
   post: false
 - type: sign
   name: Bell tower
-  text: THE SALT BELL. Rung for the tax-barge, for fire, and for curtain-up. Mostly for curtain-up.
-  at: [42, 25]
+  text: THE SALT BELL. Rung for the tax-barge, for fire, and for curtain-up. Mostly
+    for curtain-up.
+  at:
+  - 42
+  - 25
   post: false
 - type: event
   name: Juno J1
   pages:
   - commands: []
-  - cond: {switch: CH1_ORCHARD_DONE}
-    graphic: {sprite: trainer_RIVAL2, dir: down}
+  - cond:
+      switch: CH1_ORCHARD_DONE
+    graphic:
+      sprite: trainer_RIVAL2
+      dir: down
     trigger: action
     commands:
     - if: pfm?(:sm_arrived)
       then:
       - '\pf[JUNO,happy]Juno: There you are! Tarts delivered! Forty! I ate one. Thirty-nine!'
       - '\pf[JUNO,neutral]Juno: Before you go in there... fight me?'
-      - '\pf[JUNO,happy]Juno: Not a FIGHT fight. A spar. I want to know if I''m any good before you go off and get good without me.'
-      - '\pf[JUNO,neutral]Juno: And I want to know if YOU are. I''m going to be in the audience. I''d like to know what I''m cheering for.'
-      - choices: [Let's go., 'Are you sure?']
+      - '\pf[JUNO,happy]Juno: Not a FIGHT fight. A spar. I want to know if I''m any
+        good before you go off and get good without me.'
+      - '\pf[JUNO,neutral]Juno: And I want to know if YOU are. I''m going to be in
+        the audience. I''d like to know what I''m cheering for.'
+      - choices:
+        - Let's go.
+        - Are you sure?
         cancel: 0
         branches:
         - - &id001
             if: 'Prismfall.rival_battle(:RIVAL_JUNO, "Juno", 1, can_lose: true)'
-            then: ['\pf[JUNO,happy]Juno: You''re good. You''re REALLY good. That''s so annoying. I''m so happy.']
-            else: ['\pf[JUNO,surprised,shock]Juno: I WON? ...Did you let me win? Don''t tell me. I''m keeping it.']
+            then:
+            - '\pf[JUNO,happy]Juno: You''re good. You''re REALLY good. That''s so
+              annoying. I''m so happy.'
+            else:
+            - '\pf[JUNO,surprised,shock]Juno: I WON? ...Did you let me win? Don''t
+              tell me. I''m keeping it.'
           - '\pf[JUNO,happy]Juno: Here, for your partner. They''re from the farm.'
-          - &id002 {script: 'pbReceiveItem(:ORANBERRY, 2)'}
-          - '\pf[JUNO,happy]Juno: Go on, then. The Playhouse is in the Old Town. I''ll be in the cheap seats. I''ll be LOUD.'
+          - &id002
+            script: pbReceiveItem(:ORANBERRY, 2)
+          - '\pf[JUNO,happy]Juno: Go on, then. The Playhouse is in the Old Town. I''ll
+            be in the cheap seats. I''ll be LOUD.'
           - &id003
-            switch: [CH3_J1_DONE, true]
-        - - '\pf[JUNO,deadpan]Juno: My partner''s weak to yours and I chose it on purpose. I''ve never been less sure of anything. Let''s go!'
+            switch:
+            - CH3_J1_DONE
+            - true
+        - - '\pf[JUNO,deadpan]Juno: My partner''s weak to yours and I chose it on
+            purpose. I''ve never been less sure of anything. Let''s go!'
           - *id001
           - '\pf[JUNO,happy]Juno: Here, for your partner. They''re from the farm.'
           - *id002
-          - '\pf[JUNO,happy]Juno: Go on, then. The Playhouse is in the Old Town. I''ll be in the cheap seats. I''ll be LOUD.'
+          - '\pf[JUNO,happy]Juno: Go on, then. The Playhouse is in the Old Town. I''ll
+            be in the cheap seats. I''ll be LOUD.'
           - *id003
-      else: ['\pf[JUNO,happy]Juno: Tarts first! Then the green! Then the GYM!']
-  - cond: {switch: CH3_J1_DONE}
+      else:
+      - '\pf[JUNO,happy]Juno: Tarts first! Then the green! Then the GYM!'
+  - cond:
+      switch: CH3_J1_DONE
     commands: []
-  at: [37, 53]
+  at:
+  - 37
+  - 53
 - type: event
   name: Royal notice
   pages:
@@ -174,140 +337,226 @@ events:
     story: act1_walk
   - cond:
       switch: CH3_PAGEANT_DONE
-      var: [KESTREL_STAGE, 1]
+      var:
+      - KESTREL_STAGE
+      - 1
     trigger: autorun
     commands:
     - if: pfm?(:ch2_closed)
       then:
-      - selfswitch: [A, true]
+      - selfswitch:
+        - A
+        - true
       else:
-      - Next morning, a herald in Elowen green pastes a notice to the charter stone while a small crowd watches without booing.
-      - 'NOTICE: "HER MAJESTY QUEEN MAELIS notes with grief the Hollow outrage in HER free port of Saltmere, where the Crown''s protection was refused. The Crown''s
-        protection remains available. -- By Order, Briar Keep."'
+      - Next morning, a herald in Elowen green pastes a notice to the charter stone
+        while a small crowd watches without booing.
+      - 'NOTICE: "HER MAJESTY QUEEN MAELIS notes with grief the Hollow outrage in
+        HER free port of Saltmere, where the Crown''s protection was refused. The
+        Crown''s protection remains available. -- By Order, Briar Keep."'
       - Dorian walks up, reads the notice, and tears it down in one long rip.
       - '\pf[DORIAN,angry,anger]Dorian: "HER" free port.'
-      - '\pf[DORIAN,neutral]Dorian: Somebody fetch the paste. We''ll put the charter back up where it belongs.'
-      - '\pf[DORIAN,smug]Dorian: And tell the breakwater to warm up. It''s booing day on a Thursday this week.'
-      - '\pf[JUNO,neutral]Juno: Uncle Rowan wants silk-moth eggs from Briarwick. Forty. I was going to send for them.'
-      - '\pf[JUNO,neutral]Juno: I''m not sending for them. I''m not letting you walk into the Gossamer by yourself after last night.'
+      - '\pf[DORIAN,neutral]Dorian: Somebody fetch the paste. We''ll put the charter
+        back up where it belongs.'
+      - '\pf[DORIAN,smug]Dorian: And tell the breakwater to warm up. It''s booing
+        day on a Thursday this week.'
+      - '\pf[JUNO,neutral]Juno: Uncle Rowan wants silk-moth eggs from Briarwick. Forty.
+        I was going to send for them.'
+      - '\pf[JUNO,neutral]Juno: I''m not sending for them. I''m not letting you walk
+        into the Gossamer by yourself after last night.'
       - '\pf[JUNO,happy]Juno: Also I''ve never seen a gym puzzle from the INSIDE.'
-      - {script: 'pfm_juno_join(:weavers)'}
-      - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the second badge in Briarwick, up the Weavers'' Road.")'}
-      - var: [STORY_CHAPTER, 3]
-      - {script: 'pfm_set(:ch2_closed)'}
-      - selfswitch: [A, true]
+      - script: pfm_juno_join(:weavers)
+      - script: pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the second badge
+          in Briarwick, up the Weavers' Road.")
+      - var:
+        - STORY_CHAPTER
+        - 3
+      - script: pfm_set(:ch2_closed)
+      - selfswitch:
+        - A
+        - true
     story: act1_walk
-  - cond: {self: A}
+  - cond:
+      self: A
     trigger: action
-    commands: ['The charter is back up on the stone. Someone has pasted it on twice, for emphasis.']
+    commands:
+    - The charter is back up on the stone. Someone has pasted it on twice, for emphasis.
     story: act1_walk
-  at: [47, 41]
+  at:
+  - 47
+  - 41
 - type: event
   name: Kestrel
   pages:
   - commands: []
     story: act1_walk
-  - cond: {switch: CH3_PAGEANT_DONE}
-    graphic: {sprite: trainer_RIVAL1, dir: left}
+  - cond:
+      switch: CH3_PAGEANT_DONE
+    graphic:
+      sprite: trainer_RIVAL1
+      dir: left
     trigger: autorun
     commands:
-    - The crowd thins around the stage door. Against the wall, a boy in a too-big black coat is breathing very fast.
+    - The crowd thins around the stage door. Against the wall, a boy in a too-big
+      black coat is breathing very fast.
     - '\pf[KESTREL,surprised]Kestrel: You were in there. You heard him.'
     - '\pf[KESTREL,angry,anger]Kestrel: Did you hear his VOICE?'
-    - choices: [I heard him., 'Kestrel? What are you doing here?', '...']
+    - choices:
+      - I heard him.
+      - Kestrel? What are you doing here?
+      - '...'
       cancel: 2
       branches:
       - []
-      - ['\pf[KESTREL,angry]Kestrel: Following a rumor. Shut up. That''s not the point.']
+      - - '\pf[KESTREL,angry]Kestrel: Following a rumor. Shut up. That''s not the
+          point.'
       - []
-    - '\pf[KESTREL,neutral]Kestrel: Under the doubling. Under the second voice. The way he said "grieve". Like it had two syllables.'
+    - '\pf[KESTREL,neutral]Kestrel: Under the doubling. Under the second voice. The
+      way he said "grieve". Like it had two syllables.'
     - '\pf[KESTREL,surprised]Kestrel: That''s -- the way she talks -- no.'
     - '\pf[KESTREL,angry]Kestrel: No.'
     - Kestrel shoves through the thinning crowd and runs north toward the North Gate.
     - '\pf[JUNO,sad]Juno: ...Who talks like that?'
-    - var: [KESTREL_STAGE, 1]
-    - selfswitch: [A, true]
+    - var:
+      - KESTREL_STAGE
+      - 1
+    - selfswitch:
+      - A
+      - true
     story: act1_walk
-  - cond: {self: A}
+  - cond:
+      self: A
     commands: []
     story: act1_walk
-  at: [36, 27]
+  at:
+  - 36
+  - 27
 - type: npc
   name: Eevee breeder
   sprite: NPC 25
   dir: down
-  at: [58, 38]
+  at:
+  - 58
+  - 38
   commands:
-  - {script: 'pfm_audience(:eevee_breeder)'}
-  - 'Breeder: Dorian''s troupe raised an Eevee for forty auditions. Never cast. Win your badge and maybe it finds its stage.'
+  - script: pfm_audience(:eevee_breeder)
+  - 'Breeder: Dorian''s troupe raised an Eevee for forty auditions. Never cast. Win
+    your badge and maybe it finds its stage.'
 - type: event
   name: Gate Warden
   pages:
-  - graphic: {sprite: trainer_GENTLEMAN, dir: down}
-    commands: ['Gate Warden: The North Gate is shut while the Pageant runs. Accord orders: nobody leaves with a full purse or an empty seat.', 'Gate Warden: Come
-        back when the curtain''s down. The Saltings road isn''t going anywhere. It never does.']
-  - cond: {switch: CH3_PAGEANT_DONE}
-    graphic: {sprite: trainer_GENTLEMAN, dir: left}
-    commands: ['Gate Warden: The gate''s open. After last night... mind the Grey Saltings. And mind who you talk to.']
-  at: [46, 9]
+  - graphic:
+      sprite: trainer_GENTLEMAN
+      dir: down
+    commands:
+    - 'Gate Warden: The North Gate is shut while the Pageant runs. Accord orders:
+      nobody leaves with a full purse or an empty seat.'
+    - 'Gate Warden: Come back when the curtain''s down. The Saltings road isn''t going
+      anywhere. It never does.'
+  - cond:
+      switch: CH3_PAGEANT_DONE
+    graphic:
+      sprite: trainer_GENTLEMAN
+      dir: left
+    commands:
+    - 'Gate Warden: The gate''s open. After last night... mind the Grey Saltings.
+      And mind who you talk to.'
+  at:
+  - 46
+  - 9
 - type: event
   name: North Gate bar 1
-  at: [43, 6]
+  at:
+  - 43
+  - 6
   pages:
-  - graphic: {tile: 18119}
+  - graphic:
+      tile: 18119
     trigger: action
-    commands: ['The North Gate is barred. A card on the bar: "CLOSED FOR THE PAGEANT. By order of the Warden (and the Accord, who agreed)."']
-  - cond: {switch: CH3_PAGEANT_DONE}
+    commands:
+    - 'The North Gate is barred. A card on the bar: "CLOSED FOR THE PAGEANT. By order
+      of the Warden (and the Accord, who agreed)."'
+  - cond:
+      switch: CH3_PAGEANT_DONE
     through: true
     commands: []
 - type: event
   name: North Gate bar 2
-  at: [44, 6]
+  at:
+  - 44
+  - 6
   pages:
-  - graphic: {tile: 18119}
+  - graphic:
+      tile: 18119
     trigger: action
-    commands: ['The North Gate is barred. A card on the bar: "CLOSED FOR THE PAGEANT. By order of the Warden (and the Accord, who agreed)."']
-  - cond: {switch: CH3_PAGEANT_DONE}
+    commands:
+    - 'The North Gate is barred. A card on the bar: "CLOSED FOR THE PAGEANT. By order
+      of the Warden (and the Accord, who agreed)."'
+  - cond:
+      switch: CH3_PAGEANT_DONE
     through: true
     commands: []
 - type: event
   name: North Gate bar 3
-  at: [45, 6]
+  at:
+  - 45
+  - 6
   pages:
-  - graphic: {tile: 18119}
+  - graphic:
+      tile: 18119
     trigger: action
-    commands: ['The North Gate is barred. A card on the bar: "CLOSED FOR THE PAGEANT. By order of the Warden (and the Accord, who agreed)."']
-  - cond: {switch: CH3_PAGEANT_DONE}
+    commands:
+    - 'The North Gate is barred. A card on the bar: "CLOSED FOR THE PAGEANT. By order
+      of the Warden (and the Accord, who agreed)."'
+  - cond:
+      switch: CH3_PAGEANT_DONE
     through: true
     commands: []
 - type: event
   name: North Gate bar 4
-  at: [46, 6]
+  at:
+  - 46
+  - 6
   pages:
-  - graphic: {tile: 18119}
+  - graphic:
+      tile: 18119
     trigger: action
-    commands: ['The North Gate is barred. A card on the bar: "CLOSED FOR THE PAGEANT. By order of the Warden (and the Accord, who agreed)."']
-  - cond: {switch: CH3_PAGEANT_DONE}
+    commands:
+    - 'The North Gate is barred. A card on the bar: "CLOSED FOR THE PAGEANT. By order
+      of the Warden (and the Accord, who agreed)."'
+  - cond:
+      switch: CH3_PAGEANT_DONE
     through: true
     commands: []
 - type: event
   name: North Gate bar 5
-  at: [47, 6]
+  at:
+  - 47
+  - 6
   pages:
-  - graphic: {tile: 18119}
+  - graphic:
+      tile: 18119
     trigger: action
-    commands: ['The North Gate is barred. A card on the bar: "CLOSED FOR THE PAGEANT. By order of the Warden (and the Accord, who agreed)."']
-  - cond: {switch: CH3_PAGEANT_DONE}
+    commands:
+    - 'The North Gate is barred. A card on the bar: "CLOSED FOR THE PAGEANT. By order
+      of the Warden (and the Accord, who agreed)."'
+  - cond:
+      switch: CH3_PAGEANT_DONE
     through: true
     commands: []
 - type: event
   name: North Gate bar 6
-  at: [48, 6]
+  at:
+  - 48
+  - 6
   pages:
-  - graphic: {tile: 18119}
+  - graphic:
+      tile: 18119
     trigger: action
-    commands: ['The North Gate is barred. A card on the bar: "CLOSED FOR THE PAGEANT. By order of the Warden (and the Accord, who agreed)."']
-  - cond: {switch: CH3_PAGEANT_DONE}
+    commands:
+    - 'The North Gate is barred. A card on the bar: "CLOSED FOR THE PAGEANT. By order
+      of the Warden (and the Accord, who agreed)."'
+  - cond:
+      switch: CH3_PAGEANT_DONE
     through: true
     commands: []
 - type: event
@@ -318,22 +567,31 @@ events:
     commands:
     - if: '!pfm?(:sm_arrived) && $game_player.x >= 80'
       then:
-      - {se: Horse}
-      - 'Through the East Gate the whole port opens out below you: oil lamps along the promenade, striped awnings, the white salt lake beyond, and the smell of burnt
-        sugar on the wind.'
-      - Out on the lake, a long green barge flying Elowen's briar crown is rowing for the harbour mouth.
-      - {se: Applause}
+      - se: Horse
+      - 'Through the East Gate the whole port opens out below you: oil lamps along
+        the promenade, striped awnings, the white salt lake beyond, and the smell
+        of burnt sugar on the wind.'
+      - Out on the lake, a long green barge flying Elowen's briar crown is rowing
+        for the harbour mouth.
+      - se: Applause
       - 'The Breakwater: BOOOOOOOOOOOO.'
       - The green barge turns slowly and rows back out across the salt lake.
-      - '\pf[JUNO,deadpan]Juno: That''s the Queen''s tax-barge. They do that every week. It''s tradition. The barge comes, everyone boos, the barge goes.'
-      - '\pf[JUNO,neutral]Juno: Mum says it''s the only time in history a tax has been defeated by noise.'
-      - '\pf[JUNO,happy]Juno: I''m taking the tarts to the Lantern Theatre! Find me on the green after. Don''t go into the gym without me! I need to be AUDIENCE!'
-      - {script: pfm_juno_part("Juno (arrival)")}
+      - '\pf[JUNO,deadpan]Juno: That''s the Queen''s tax-barge. They do that every
+        week. It''s tradition. The barge comes, everyone boos, the barge goes.'
+      - '\pf[JUNO,neutral]Juno: Mum says it''s the only time in history a tax has
+        been defeated by noise.'
+      - '\pf[JUNO,happy]Juno: I''m taking the tarts to the Lantern Theatre! Find me
+        on the green after. Don''t go into the gym without me! I need to be AUDIENCE!'
+      - script: pfm_juno_part("Juno (arrival)")
       - move:
           who: Juno (arrival)
           route:
-          - graphic: [JUNO, 0, 4, 0]
-          - {opacity: 255}
+          - graphic:
+            - JUNO
+            - 0
+            - 4
+            - 0
+          - opacity: 255
           - through_on
           - left
           - left
@@ -342,153 +600,238 @@ events:
           - left
           - left
           - left
-          - {opacity: 0}
+          - opacity: 0
           wait: true
-      - {script: 'pfm_set(:sm_arrived)'}
-      - selfswitch: [A, true]
+      - script: pfm_set(:sm_arrived)
+      - selfswitch:
+        - A
+        - true
       else:
-      - selfswitch: [A, true]
-  - cond: {self: A}
+      - selfswitch:
+        - A
+        - true
+  - cond:
+      self: A
     commands: []
-  at: [85, 46]
+  at:
+  - 85
+  - 46
 - type: event
   name: Juno (arrival)
   pages:
   - through: true
     commands: []
-  at: [84, 46]
+  at:
+  - 84
+  - 46
 - type: event
   name: Caramel Seller
   pages:
   - commands:
-    - &id004 {script: 'pfm_audience(:caramel_seller)'}
+    - &id004
+      script: pfm_audience(:caramel_seller)
     - 'Caramel Seller: Salt-caramel! Fresh salt-caramel!'
     - 'Caramel Seller: Pageant tonight — the Loyal Three companion piece!'
-    - selfswitch: [A, true]
+    - selfswitch:
+      - A
+      - true
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 29, dir: down}
+    graphic:
+      sprite: NPC 29
+      dir: down
   - commands:
     - *id004
-    - 'Caramel Seller: It''s mostly salt. That''s the secret. Don''t tell anyone. Everyone knows.'
+    - 'Caramel Seller: It''s mostly salt. That''s the secret. Don''t tell anyone.
+      Everyone knows.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 29, dir: down}
-    cond: {self: A}
-  at: [30, 38]
+    graphic:
+      sprite: NPC 29
+      dir: down
+    cond:
+      self: A
+  at:
+  - 30
+  - 38
 - type: event
   name: Busker
   pages:
   - commands:
-    - &id005 {script: 'pfm_audience(:busker)'}
+    - &id005
+      script: pfm_audience(:busker)
     - 'Busker: Saltmere''s Plate makes everything ordinary — no Bleed, no miracles.'
     - 'Busker: So we make our own, on stage!'
-    - selfswitch: [A, true]
+    - selfswitch:
+      - A
+      - true
     trigger: action
     move: random
-    graphic: {sprite: NPC 27, dir: down}
+    graphic:
+      sprite: NPC 27
+      dir: down
   - commands:
     - *id005
-    - 'Busker: I''ve played this corner twenty years. Not one strange thing has happened to me. I find it very hard to write songs.'
+    - 'Busker: I''ve played this corner twenty years. Not one strange thing has happened
+      to me. I find it very hard to write songs.'
     trigger: action
     move: random
-    graphic: {sprite: NPC 27, dir: down}
-    cond: {self: A}
-  at: [54, 33]
+    graphic:
+      sprite: NPC 27
+      dir: down
+    cond:
+      self: A
+  at:
+  - 54
+  - 33
 - type: event
   name: Lamplighter
   pages:
-  - commands: ['Lamplighter: No Meridian lamps on the promenade. The Warden says these lamps are part of the set. Meridian can light the rest of Velmora; the set
-        stays oil.']
+  - commands:
+    - 'Lamplighter: No Meridian lamps on the promenade. The Warden says these lamps
+      are part of the set. Meridian can light the rest of Velmora; the set stays oil.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 26, dir: down}
-  at: [72, 53]
+    graphic:
+      sprite: NPC 26
+      dir: down
+  at:
+  - 72
+  - 53
 - type: event
   name: Child with an Ogre puppet
   pages:
   - commands:
-    - &id006 {script: 'pfm_audience(:ogre_child)'}
+    - &id006
+      script: pfm_audience(:ogre_child)
     - 'Child with an Ogre puppet: The Ogre steals the Plates and the Three bite him!'
     - 'Child with an Ogre puppet: Then everyone claps! Then there''s caramel!'
-    - selfswitch: [A, true]
+    - selfswitch:
+      - A
+      - true
     trigger: action
     move: random
-    graphic: {sprite: NPC 17, dir: down}
+    graphic:
+      sprite: NPC 17
+      dir: down
   - commands:
     - *id006
-    - 'Child with an Ogre puppet: I like the Ogre. Don''t tell anyone. He''s got a nice face.'
+    - 'Child with an Ogre puppet: I like the Ogre. Don''t tell anyone. He''s got a
+      nice face.'
     trigger: action
     move: random
-    graphic: {sprite: NPC 17, dir: down}
-    cond: {self: A}
-  at: [36, 34]
+    graphic:
+      sprite: NPC 17
+      dir: down
+    cond:
+      self: A
+  at:
+  - 36
+  - 34
 - type: event
   name: Retired Actor on a bench
   pages:
   - commands:
-    - &id007 {script: 'pfm_audience(:retired_actor)'}
-    - 'Retired Actor on a bench: I played a king once. In a play they closed before the dress.'
+    - &id007
+      script: pfm_audience(:retired_actor)
+    - 'Retired Actor on a bench: I played a king once. In a play they closed before
+      the dress.'
     - 'Retired Actor on a bench: I''m not allowed to say which.'
-    - selfswitch: [A, true]
+    - selfswitch:
+      - A
+      - true
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 24, dir: down}
+    graphic:
+      sprite: NPC 24
+      dir: down
   - commands:
     - *id007
-    - 'Retired Actor on a bench: Better part than Ogre, I''ll tell you that. The Ogre never gets a speech.'
+    - 'Retired Actor on a bench: Better part than Ogre, I''ll tell you that. The Ogre
+      never gets a speech.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 24, dir: down}
-    cond: {self: A}
-  at: [28, 55]
+    graphic:
+      sprite: NPC 24
+      dir: down
+    cond:
+      self: A
+  at:
+  - 28
+  - 55
 - type: event
   name: Hound Number Two
   pages:
   - commands:
-    - {script: 'pfm_audience(:hound_two)'}
+    - script: pfm_audience(:hound_two)
     - 'Hound Number Two: I''m Hound Number Two! I bite on the beat!'
-    - 'Hound Number Two: The beat is "GRR". I have to wait for Hound Number One''s "GRR" and then I go "GRR".'
+    - 'Hound Number Two: The beat is "GRR". I have to wait for Hound Number One''s
+      "GRR" and then I go "GRR".'
     trigger: action
     move: random
-    graphic: {sprite: NPC 23, dir: down}
-  at: [49, 52]
+    graphic:
+      sprite: NPC 23
+      dir: down
+  at:
+  - 49
+  - 52
 - type: event
   name: Grey Pilgrim
   pages:
-  - commands: ['Grey Pilgrim: Lovely night for a play.', 'Grey Pilgrim: Sit near the back, child. You''ll see more from the back.']
+  - commands:
+    - 'Grey Pilgrim: Lovely night for a play.'
+    - 'Grey Pilgrim: Sit near the back, child. You''ll see more from the back.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 24, dir: down}
-  at: [60, 55]
+    graphic:
+      sprite: NPC 24
+      dir: down
+  at:
+  - 60
+  - 55
 - type: event
   name: Accord Inspector
   pages:
-  - commands: ['Accord Inspector: I have a copy of the official text. Every word approved.', 'Accord Inspector: I will be following along. Closely. Until the second
-        act.']
+  - commands:
+    - 'Accord Inspector: I have a copy of the official text. Every word approved.'
+    - 'Accord Inspector: I will be following along. Closely. Until the second act.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 06, dir: down}
-  at: [37, 29]
+    graphic:
+      sprite: NPC 06
+      dir: down
+  at:
+  - 37
+  - 29
 - type: event
   name: Meridian Clerk
   pages:
-  - commands: ['Meridian Clerk: We''re not trying to light Saltmere.', 'Meridian Clerk: We''re just asking. Every week. Politely.']
+  - commands:
+    - 'Meridian Clerk: We''re not trying to light Saltmere.'
+    - 'Meridian Clerk: We''re just asking. Every week. Politely.'
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_SCIENTIST, dir: down}
-  at: [55, 27]
+    graphic:
+      sprite: trainer_SCIENTIST
+      dir: down
+  at:
+  - 55
+  - 27
 - type: event
   name: Fishwife
   pages:
   - commands:
-    - {script: 'pfm_audience(:fishwife)'}
+    - script: pfm_audience(:fishwife)
     - 'Fishwife: You''ve no tint at all? In Saltmere that''s barely worth gossip.'
     - 'Fishwife: We''re all Blank here. You''re just Blanker.'
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_FISHERMAN, dir: down}
-  at: [66, 46]
+    graphic:
+      sprite: trainer_FISHERMAN
+      dir: down
+  at:
+  - 66
+  - 46
 - type: event
   name: HiddenItem lemonade
   pages:
@@ -496,22 +839,30 @@ events:
     - if: pbItemBall(:LEMONADE)
       then:
       - Someone was saving it for the interval.
-      - selfswitch: [A, true]
+      - selfswitch:
+        - A
+        - true
     trigger: action
     move: fixed
   - commands: []
     trigger: action
     move: fixed
-    cond: {self: A}
-  at: [31, 39]
+    cond:
+      self: A
+  at:
+  - 31
+  - 39
 - type: npc
   name: Woman from the ferry
   sprite: NPC 13
   dir: down
-  at: [76, 46]
+  at:
+  - 76
+  - 46
   commands:
-  - {script: 'pfm_audience(:ferry_woman)'}
-  - 'Woman from the ferry: You! From the Dovetail! I''m home! I''m not grey anymore. Look at me. I''m BEIGE.
+  - script: pfm_audience(:ferry_woman)
+  - 'Woman from the ferry: You! From the Dovetail! I''m home! I''m not grey anymore.
+    Look at me. I''m BEIGE.
 
     Woman from the ferry: Blank tint. Saltmere. The gate said so. My sister cried.'
 - type: npc
@@ -519,203 +870,331 @@ events:
   sprite: NPC 19
   dir: up
   move: random
-  at: [40, 66]
+  at:
+  - 40
+  - 66
   commands:
-  - {script: 'pfm_audience(:salt_raker)'}
-  - 'Salt raker: Rake it white, stack it high, sell it to people who think it tastes of something.'
+  - script: pfm_audience(:salt_raker)
+  - 'Salt raker: Rake it white, stack it high, sell it to people who think it tastes
+    of something.'
 - type: npc
   name: Pan warden
   sprite: NPC 25
   dir: left
   move: fixed
-  text: 'Pan warden: Pink pans are the old ones. The colour''s a little life that loves salt more than we do. White means ready. Blue means wait.'
-  at: [80, 66]
+  text: 'Pan warden: Pink pans are the old ones. The colour''s a little life that
+    loves salt more than we do. White means ready. Blue means wait.'
+  at:
+  - 80
+  - 66
 - type: npc
   name: Raker boy
   sprite: NPC 05
   dir: down
   move: random
-  text: 'Raker boy: Walk the planks! If you walk the crust it cracks and Gran knows. Gran always knows.'
-  at: [24, 68]
+  text: 'Raker boy: Walk the planks! If you walk the crust it cracks and Gran knows.
+    Gran always knows.'
+  at:
+  - 24
+  - 68
 - type: npc
   name: Townsfolk 1
   sprite: NPC 17
   dir: up
   move: fixed
   text: You can tell an outlander by the way they look up at the roofs.
-  at: [45, 26]
+  at:
+  - 45
+  - 26
 - type: npc
   name: Townsfolk 2
   sprite: NPC 04
   dir: up
   move: fixed
   text: If you get lost, walk downhill. Everything in Saltmere ends at the water.
-  at: [49, 39]
+  at:
+  - 49
+  - 39
 - type: npc
   name: Townsfolk 3
   sprite: NPC 23
   dir: up
   move: fixed
   text: Don't stand under the gulls by the fish stalls.
-  at: [33, 36]
+  at:
+  - 33
+  - 36
 - type: npc
   name: Townsfolk 4
   sprite: NPC 04
   dir: up
   move: random
   text: Three plays tonight and I've tickets to two. Choices!
-  at: [52, 32]
+  at:
+  - 52
+  - 32
 - type: npc
   name: Townsfolk 5
   sprite: NPC 23
   dir: right
   move: fixed
   text: Fresh mackerel! Ordinary mackerel! Very ordinary!
-  at: [29, 32]
+  at:
+  - 29
+  - 32
 - type: npc
   name: Townsfolk 6
   sprite: NPC 15
   dir: down
   move: random
-  text: The gate shuts at the Pageant. Tradition. Nobody remembers why. Probably a play.
-  at: [44, 28]
+  text: The gate shuts at the Pageant. Tradition. Nobody remembers why. Probably a
+    play.
+  at:
+  - 44
+  - 28
 - type: npc
   name: Townsfolk 7
   sprite: NPC 03
   dir: up
   move: random
   text: You can tell an outlander by the way they look up at the roofs.
-  at: [57, 34]
+  at:
+  - 57
+  - 34
 - type: npc
   name: Townsfolk 8
   sprite: NPC 23
   dir: left
   move: random
   text: My cousin's in the Hound chorus. He says 'GRR' professionally.
-  at: [49, 34]
+  at:
+  - 49
+  - 34
 - type: npc
   name: Townsfolk 9
   sprite: NPC 22
   dir: down
   move: fixed
   text: You can tell an outlander by the way they look up at the roofs.
-  at: [29, 40]
+  at:
+  - 29
+  - 40
 - type: npc
   name: Townsfolk 10
   sprite: NPC 03
   dir: down
   move: random
   text: Dorian waved at me once. From a balcony. I think it was at me.
-  at: [39, 33]
+  at:
+  - 39
+  - 33
 - type: npc
   name: Townsfolk 11
   sprite: NPC 11
   dir: right
   move: fixed
   text: Lamplighter's late. He's always late. The lamps forgive him.
-  at: [23, 32]
+  at:
+  - 23
+  - 32
 - type: npc
   name: Townsfolk 12
   sprite: NPC 01
   dir: up
   move: random
   text: Mind your purse. Not because of thieves. Because of the caramel.
-  at: [47, 31]
+  at:
+  - 47
+  - 31
 - type: npc
   name: Townsfolk 1
   sprite: NPC 18
   dir: up
   move: fixed
   text: You can tell an outlander by the way they look up at the roofs.
-  at: [26, 54]
+  at:
+  - 26
+  - 54
 - type: npc
   name: Townsfolk 2
   sprite: NPC 04
   dir: left
   move: random
   text: If you get lost, walk downhill. Everything in Saltmere ends at the water.
-  at: [58, 53]
+  at:
+  - 58
+  - 53
 - type: npc
   name: Townsfolk 3
   sprite: NPC 04
   dir: down
   move: fixed
   text: Don't stand under the gulls by the fish stalls.
-  at: [35, 56]
+  at:
+  - 35
+  - 56
 - type: npc
   name: Townsfolk 4
   sprite: NPC 20
   dir: down
   move: random
   text: Three plays tonight and I've tickets to two. Choices!
-  at: [12, 56]
+  at:
+  - 12
+  - 56
 - type: npc
   name: Townsfolk 5
   sprite: NPC 03
   dir: down
   move: fixed
   text: Fresh mackerel! Ordinary mackerel! Very ordinary!
-  at: [64, 56]
+  at:
+  - 64
+  - 56
 - type: npc
   name: Townsfolk 6
   sprite: NPC 11
   dir: right
   move: fixed
-  text: The gate shuts at the Pageant. Tradition. Nobody remembers why. Probably a play.
-  at: [76, 55]
+  text: The gate shuts at the Pageant. Tradition. Nobody remembers why. Probably a
+    play.
+  at:
+  - 76
+  - 55
 - type: npc
   name: Townsfolk 7
   sprite: NPC 14
   dir: up
   move: random
   text: You can tell an outlander by the way they look up at the roofs.
-  at: [62, 56]
+  at:
+  - 62
+  - 56
 - type: npc
   name: Townsfolk 8
   sprite: NPC 06
   dir: down
   move: random
   text: My cousin's in the Hound chorus. He says 'GRR' professionally.
-  at: [39, 51]
+  at:
+  - 39
+  - 51
 - type: npc
   name: Townsfolk 9
   sprite: NPC 09
   dir: down
   move: fixed
   text: You can tell an outlander by the way they look up at the roofs.
-  at: [64, 51]
+  at:
+  - 64
+  - 51
 - type: npc
   name: Townsfolk 10
   sprite: NPC 05
   dir: down
   move: fixed
   text: Dorian waved at me once. From a balcony. I think it was at me.
-  at: [68, 54]
+  at:
+  - 68
+  - 54
 - type: npc
   name: Townsfolk 1
   sprite: NPC 04
   dir: up
   move: random
   text: You can tell an outlander by the way they look up at the roofs.
-  at: [68, 9]
+  at:
+  - 68
+  - 9
 - type: npc
   name: Townsfolk 2
   sprite: NPC 03
   dir: down
   move: fixed
   text: If you get lost, walk downhill. Everything in Saltmere ends at the water.
-  at: [66, 9]
+  at:
+  - 66
+  - 9
 - type: npc
   name: Townsfolk 3
   sprite: NPC 03
   dir: down
   move: random
   text: Don't stand under the gulls by the fish stalls.
-  at: [36, 9]
+  at:
+  - 36
+  - 9
 - type: npc
   name: Townsfolk 4
   sprite: NPC 14
   dir: up
   move: fixed
   text: Three plays tonight and I've tickets to two. Choices!
-  at: [71, 9]
+  at:
+  - 71
+  - 9
+- type: event
+  name: 'Quest: Two Seats on the Breakwater'
+  at:
+  - 45
+  - 36
+  pages:
+  - graphic:
+      sprite: JUNO
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_trial_talk(:TRIAL_CB_JUNO_KESTREL_1)
+- type: event
+  name: 'Quest: The Velvet Rag'
+  at:
+  - 43
+  - 37
+  pages:
+  - graphic:
+      sprite: NPC 14
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_trial_talk(:TRIAL_PD_MIMIKYU_CURTAIN)
+- type: event
+  name: Vesper (Saltmere)
+  at:
+  - 42
+  - 36
+  pages:
+  - graphic:
+      sprite: VESPER
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_trial_talk(:VESPER_SALTMERE)
+- type: event
+  name: Warden Dorian (Encore)
+  at:
+  - 46
+  - 37
+  pages:
+  - graphic:
+      sprite: DORIAN
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_trial_talk(:PG_DORIAN)
+- type: event
+  name: Grand Opera Stage
+  at:
+  - 42
+  - 38
+  pages:
+  - graphic:
+      sprite: Followers/MELOETTA
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_trial_talk(:PG_OPERA_STAGE)

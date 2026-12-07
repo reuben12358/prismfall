@@ -5,12 +5,14 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/dist/Prismfall_DevKit"
+PY="/usr/bin/python3"
+[ -x "$PY" ] || PY="python3"
 
 # Gate: the Tilesets file must already match the tileset registry (export_tilesets_rxdata.py --check), or nothing is
 # packaged and the last dist/ stays as it was. A stale one crashed every map on tilesets 59-61 (Wednesday audit).
-if [[ -f "$ROOT/maps_out/tilesets_prismfall.json" ]] && ! python3 -I "$ROOT/mapgen/export_tilesets_rxdata.py" --check; then
+if [[ -f "$ROOT/maps_out/tilesets_prismfall.json" ]] && ! "$PY" -I "$ROOT/mapgen/export_tilesets_rxdata.py" --check; then
   echo "package.sh: maps_out/Data/Tilesets_prismfall.rxdata does not match the registry; run" \
-       "python3 -I mapgen/export_tilesets_rxdata.py, commit it, then package again. Nothing was packaged." >&2
+       "$PY -I mapgen/export_tilesets_rxdata.py, commit it, then package again. Nothing was packaged." >&2
   exit 1
 fi
 
@@ -42,7 +44,7 @@ done
 cp "$ROOT"/maps_out/Data/Map*.rxdata "$OUT/Data/" 2>/dev/null || true
 [[ -f "$ROOT/maps_out/Data/mapinfos_prismfall.txt" ]] && cp "$ROOT/maps_out/Data/mapinfos_prismfall.txt" "$OUT/Data/"
 if [[ -f "$ROOT/maps_out/tilesets_prismfall.json" ]]; then
-  python3 -I "$ROOT/mapgen/export_tilesets_rxdata.py"     # refresh from the registry (needs numpy here only)
+  "$PY" -I "$ROOT/mapgen/export_tilesets_rxdata.py"     # refresh from the registry (needs numpy here only)
   cp "$ROOT/maps_out/Data/Tilesets_prismfall.rxdata" "$ROOT/maps_out/Data/system_prismfall.txt" "$OUT/Data/"
 fi
 
@@ -60,7 +62,7 @@ fi
 # Gen 5 tileset/autotile reskin (graphics/Tilesets, graphics/Autotiles; mapgen/gen5_reskin.py): the copy above already put
 # it over the mapgen sheets of the same name. This checks each one against its mapgen source and puts the mapgen sheet
 # back where the reskin is stale (tiles added since), so a new tile never ships blank. PF_NO_GEN5=1 ships the mapgen look.
-python3 -I "$ROOT/tools/overlay_reskin.py" "$OUT/Graphics"
+"$PY" -I "$ROOT/tools/overlay_reskin.py" "$OUT/Graphics"
 # Installed dialogue portraits (SPINE Rev 22 face window). Only Portraits/: the other art/out folders wait on approvals.
 if [[ -d "$ROOT/art/out/Graphics/Portraits" ]]; then
   mkdir -p "$OUT/Graphics/Portraits" && cp "$ROOT"/art/out/Graphics/Portraits/*.png "$OUT/Graphics/Portraits/"
@@ -68,7 +70,7 @@ fi
 
 # Audio: bundle all staged Prismfall BGM / SE / BGS / ME tracks via audio/install_audio.py
 if [[ -f "$ROOT/audio/install_audio.py" ]]; then
-  python3 -I "$ROOT/audio/install_audio.py" "$OUT"
+  "$PY" -I "$ROOT/audio/install_audio.py" "$OUT"
 fi
 
 # Docs

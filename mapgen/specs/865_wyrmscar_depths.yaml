@@ -49,33 +49,38 @@ events:
         \  pbMessage(_INTL(\"The Draco Brazier burns pure, blinding white over the ancient niche of the Draco Plate.\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun:\
         \ Here. Say what you intend to do at Crownhaven's Festival. The fire hears. In Ashkaar, the fire is the court.\"))\n  opts = [\n    _INTL(\"I'm going to give\
         \ them back.\"),\n    _INTL(\"I'm going to keep them safe. Whatever it costs me.\"),\n    _INTL(\"I don't know yet. I'm going to find out with my eyes open.\"\
-        ),\n    _INTL(\"Whatever you want to hear.\")\n  ]\n  low_res = defined?(pf_resonance) && pf_resonance <= -2\n  opts.insert(3, _INTL(\"I'm going to end it.\
-        \ All of it.\")) if low_res\n  ch = pbMessage(_INTL(\"(The white fire leans forward, waiting for your oath.)\"), opts, opts.length)\n  liar_idx = low_res\
-        \ ? 4 : 3\n  if ch == liar_idx\n    pbSEPlay(\"Anim/Fire4\", 95, 85) rescue nil\n    $game_screen.start_flash(Color.new(255, 255, 255, 230), 20) rescue nil\n\
-        \    if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n      Prismfall.game_over(:GO_LIARS_PYRE)\n    else\n      pbMessage(_INTL(\"Ashkaar burns\
-        \ liars. It is the oldest law, and the dragons remember it even when men forget.\"))\n    end\n  else\n    if ch == 0\n      pf_choose(:ch19_oath, :return)\
-        \ if defined?(pf_choose)\n      pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]I'm going to give them back.\"))\n    elsif ch == 1\n      pf_choose(:ch19_oath, :keep)\
-        \ if defined?(pf_choose)\n      pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]I'm going to keep them safe. Whatever it costs me.\"))\n    elsif ch == 2\n      pf_choose(:ch19_oath,\
-        \ :open) if defined?(pf_choose)\n      pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]I don't know yet. I'm going to find out with my eyes open.\"))\n    else\n\
-        \      pf_choose(:ch19_oath, :ruin) if defined?(pf_choose)\n      pbMessage(_INTL(\"\\\\pf[PLAYER,angry]I'm going to end it. All of it.\"))\n      pbMessage(_INTL(\"\
-        \\\\pf[SIGRUN,shocked]Sigrun: ...The fire didn't burn you. You meant it. God help us both.\"))\n    end\n    pbSEPlay(\"Anim/Fire2\", 90, 110) rescue nil\n\
-        \    $game_screen.start_flash(Color.new(255, 250, 240, 200), 18) rescue nil\n    $game_screen.start_shake(4, 7, 14) rescue nil\n    Pokemon.play_cry(:RESHIRAM,\
-        \ 0, 70, 95) rescue nil\n    pbMessage(_INTL(\"The white fire leans toward you, and then flares straight up toward the Rift roof. Deep within the sanctum,\
-        \ something vast answers it!\"))\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: ...It heard. Good. Speak to the White Flame — or to Reshiram itself\
-        \ — when you are ready to be weighed.\"))\n    $game_switches[153] = true\n    $game_variables[140] = 3 if $game_variables[140].to_i < 3\n    $game_map.need_refresh\
-        \ = true\n  end\nelsif !$game_switches[154]\n  pbSEPlay(\"Anim/Fire2\", 85, 105) rescue nil\n  $game_screen.start_flash(Color.new(255, 252, 245, 180), 16)\
-        \ rescue nil\n  pbMessage(_INTL(\"Pure white fire surges around the altar — Reshiram unfolds its radiant wings above the Draco Brazier, weighing the truth\
-        \ of your oath!\"))\n  if pbConfirmMessage(_INTL(\"Face Reshiram's White-Flame Trial on :DRAGONS_DEN?\"))\n    Pokemon.play_cry(:RESHIRAM, 0, 100, 100) rescue\
-        \ nil\n    $game_screen.start_shake(6, 6, 18) rescue nil\n    if defined?(Prismfall::Bosses) && Prismfall::Bosses.respond_to?(:wild_battle)\n      Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)\n\
-        \    else\n      setBattleRule(\"field\", :DRAGONS_DEN)\n      WildBattle.start(:RESHIRAM, 85)\n    end\n    $game_screen.start_flash(Color.new(255, 255,\
-        \ 255, 180), 20) rescue nil\n    pbMessage(_INTL(\"White flame settles like snow across the caldera. Reshiram lands calmly before Sigrun and lowers its great\
-        \ white brow to touch her dragonhide shoulder.\"))\n    pbSEPlay(\"Anim/Wind1\", 90, 80) rescue nil\n    $game_screen.start_shake(4, 8, 16) rescue nil\n \
-        \   pbMessage(_INTL(\"Then, with a single thunderous wingbeat, the Vast White Dragon rises out of the Rift and turns north toward Crownhaven.\"))\n    pbMessage(_INTL(\"\
-        \\\\pf[SIGRUN,shocked]Sigrun: ...It chose the one who finally said it out loud. Not me. You. I've been saying nothing for two years.\"))\n    pbMessage(_INTL(\"\
-        \\\\pf[SIGRUN,neutral]Sigrun: Come to the Weighing Hall in Wyrmrest. Let's see if you can beat me for the eighteenth Seal.\"))\n    pbReceiveItem(:DRACOPLATE)\n\
-        \    $game_switches[154] = true\n    $game_variables[140] = 10 if $game_variables[140].to_i < 10\n    $game_map.need_refresh = true\n  end\nelse\n  if pbConfirmMessage(_INTL(\"\
-        The White-Flame Draco Brazier hums quietly with the truth of your oath. Restore your Pokémon in its warmth?\"))\n    pbSEPlay(\"Heal party\", 80, 100)\n \
-        \   pbFadeOutIn { $player.heal_party if $player }\n    pbMessage(_INTL(\"White truth-fire restores your team completely!\"))\n  end\nend"}
+        )\n  ]\n  low_res = defined?(pf_resonance) && pf_resonance <= -2\n  opts.insert(3, _INTL(\"I'm going to end it. All of it.\")) if low_res\n  opts << _INTL(\"\
+        Whatever you want to hear.\")      # GO_LIARS_PYRE, rebuilt 2026-12-06: two steps and a WARNING\n  Prismfall.checkpoint(false)\n  ch = 0\n  lied = false\n\
+        \  loop do\n    ch = pbMessage(_INTL(\"(The white fire leans forward, waiting for your oath.)\"), opts, 0)\n    break if ch != opts.length - 1\n    pbMessage(_INTL(\"\
+        \\\\pf[PLAYER,neutral]Whatever you want to hear.\"))\n    pbSEPlay(\"Anim/Fire4\", 95, 70) rescue nil\n    pfm_tone(120, -70, -90, 0, 16)\n    $game_screen.start_shake(4,\
+        \ 8, 14) rescue nil\n    pbWait(0.7)\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,shocked]Sigrun: Take that back. Now. It heard you.\"))\n    pf_warn(\"The white\
+        \ fire has turned red. Ashkaar burns liars.\")\n    again = pbMessage(_INTL(\"\\\\pf[SIGRUN,angry]Sigrun: Say true, or say nothing!\"), [_INTL(\"Take it back.\"\
+        ), _INTL(\"I said what I said.\")], 1)\n    if again == 1\n      pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]I said what I said.\"))\n      pfm_liars_pyre\n \
+        \     Prismfall.game_over(:GO_LIARS_PYRE)\n      lied = true\n      break\n    end\n    pbSEPlay(\"Anim/Fire2\", 80, 120) rescue nil\n    pfm_tone(0, 0, 0,\
+        \ 0, 20)\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: ...Good. Again. As if it could hear you, because it can.\"))\n  end\n  if !lied\n    if ch ==\
+        \ 0\n      pf_choose(:ch19_oath, :return) if defined?(pf_choose)\n      pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]I'm going to give them back.\"))\n    elsif\
+        \ ch == 1\n      pf_choose(:ch19_oath, :keep) if defined?(pf_choose)\n      pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]I'm going to keep them safe. Whatever\
+        \ it costs me.\"))\n    elsif ch == 2\n      pf_choose(:ch19_oath, :open) if defined?(pf_choose)\n      pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]I don't know\
+        \ yet. I'm going to find out with my eyes open.\"))\n    else\n      pf_choose(:ch19_oath, :ruin) if defined?(pf_choose)\n      pbMessage(_INTL(\"\\\\pf[PLAYER,angry]I'm\
+        \ going to end it. All of it.\"))\n      pbMessage(_INTL(\"\\\\pf[SIGRUN,shocked]Sigrun: ...The fire didn't burn you. You meant it. God help us both.\"))\n\
+        \    end\n    pbSEPlay(\"Anim/Fire2\", 90, 110) rescue nil\n    $game_screen.start_flash(Color.new(255, 250, 240, 200), 18) rescue nil\n    $game_screen.start_shake(4,\
+        \ 7, 14) rescue nil\n    Pokemon.play_cry(:RESHIRAM, 0, 70, 95) rescue nil\n    pbMessage(_INTL(\"The white fire leans toward you, and then flares straight\
+        \ up toward the Rift roof. Deep within the sanctum, something vast answers it!\"))\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: ...It heard. Good.\
+        \ Speak to the White Flame — or to Reshiram itself — when you are ready to be weighed.\"))\n    $game_switches[153] = true\n    $game_variables[140] = 3 if\
+        \ $game_variables[140].to_i < 3\n    $game_map.need_refresh = true\n  end\nelsif !$game_switches[154]\n  pbSEPlay(\"Anim/Fire2\", 85, 105) rescue nil\n  $game_screen.start_flash(Color.new(255,\
+        \ 252, 245, 180), 16) rescue nil\n  pbMessage(_INTL(\"Pure white fire surges around the altar — Reshiram unfolds its radiant wings above the Draco Brazier,\
+        \ weighing the truth of your oath!\"))\n  if pbConfirmMessage(_INTL(\"Face Reshiram's White-Flame Trial on :DRAGONS_DEN?\"))\n    Pokemon.play_cry(:RESHIRAM,\
+        \ 0, 100, 100) rescue nil\n    $game_screen.start_shake(6, 6, 18) rescue nil\n    if defined?(Prismfall::Bosses) && Prismfall::Bosses.respond_to?(:wild_battle)\n\
+        \      Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)\n    else\n      setBattleRule(\"field\", :DRAGONS_DEN)\n      WildBattle.start(:RESHIRAM, 85)\n\
+        \    end\n    $game_screen.start_flash(Color.new(255, 255, 255, 180), 20) rescue nil\n    pbMessage(_INTL(\"White flame settles like snow across the caldera.\
+        \ Reshiram lands calmly before Sigrun and lowers its great white brow to touch her dragonhide shoulder.\"))\n    pbSEPlay(\"Anim/Wind1\", 90, 80) rescue nil\n\
+        \    $game_screen.start_shake(4, 8, 16) rescue nil\n    pbMessage(_INTL(\"Then, with a single thunderous wingbeat, the Vast White Dragon rises out of the\
+        \ Rift and turns north toward Crownhaven.\"))\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,shocked]Sigrun: ...It chose the one who finally said it out loud. Not me.\
+        \ You. I've been saying nothing for two years.\"))\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: Come to the Weighing Hall in Wyrmrest. Let's see if\
+        \ you can beat me for the eighteenth Seal.\"))\n    pbReceiveItem(:DRACOPLATE)\n    $game_switches[154] = true\n    $game_variables[140] = 10 if $game_variables[140].to_i\
+        \ < 10\n    $game_map.need_refresh = true\n  end\nelse\n  if pbConfirmMessage(_INTL(\"The White-Flame Draco Brazier hums quietly with the truth of your oath.\
+        \ Restore your Pokémon in its warmth?\"))\n    pbSEPlay(\"Heal party\", 80, 100)\n    pbFadeOutIn { $player.heal_party if $player }\n    pbMessage(_INTL(\"\
+        White truth-fire restores your team completely!\"))\n  end\nend"}
 - type: event
   name: Reshiram of the White Flame
   at: [19, 8]
@@ -88,33 +93,38 @@ events:
         \  pbMessage(_INTL(\"The Draco Brazier burns pure, blinding white over the ancient niche of the Draco Plate.\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun:\
         \ Here. Say what you intend to do at Crownhaven's Festival. The fire hears. In Ashkaar, the fire is the court.\"))\n  opts = [\n    _INTL(\"I'm going to give\
         \ them back.\"),\n    _INTL(\"I'm going to keep them safe. Whatever it costs me.\"),\n    _INTL(\"I don't know yet. I'm going to find out with my eyes open.\"\
-        ),\n    _INTL(\"Whatever you want to hear.\")\n  ]\n  low_res = defined?(pf_resonance) && pf_resonance <= -2\n  opts.insert(3, _INTL(\"I'm going to end it.\
-        \ All of it.\")) if low_res\n  ch = pbMessage(_INTL(\"(The white fire leans forward, waiting for your oath.)\"), opts, opts.length)\n  liar_idx = low_res\
-        \ ? 4 : 3\n  if ch == liar_idx\n    pbSEPlay(\"Anim/Fire4\", 95, 85) rescue nil\n    $game_screen.start_flash(Color.new(255, 255, 255, 230), 20) rescue nil\n\
-        \    if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n      Prismfall.game_over(:GO_LIARS_PYRE)\n    else\n      pbMessage(_INTL(\"Ashkaar burns\
-        \ liars. It is the oldest law, and the dragons remember it even when men forget.\"))\n    end\n  else\n    if ch == 0\n      pf_choose(:ch19_oath, :return)\
-        \ if defined?(pf_choose)\n      pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]I'm going to give them back.\"))\n    elsif ch == 1\n      pf_choose(:ch19_oath, :keep)\
-        \ if defined?(pf_choose)\n      pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]I'm going to keep them safe. Whatever it costs me.\"))\n    elsif ch == 2\n      pf_choose(:ch19_oath,\
-        \ :open) if defined?(pf_choose)\n      pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]I don't know yet. I'm going to find out with my eyes open.\"))\n    else\n\
-        \      pf_choose(:ch19_oath, :ruin) if defined?(pf_choose)\n      pbMessage(_INTL(\"\\\\pf[PLAYER,angry]I'm going to end it. All of it.\"))\n      pbMessage(_INTL(\"\
-        \\\\pf[SIGRUN,shocked]Sigrun: ...The fire didn't burn you. You meant it. God help us both.\"))\n    end\n    pbSEPlay(\"Anim/Fire2\", 90, 110) rescue nil\n\
-        \    $game_screen.start_flash(Color.new(255, 250, 240, 200), 18) rescue nil\n    $game_screen.start_shake(4, 7, 14) rescue nil\n    Pokemon.play_cry(:RESHIRAM,\
-        \ 0, 70, 95) rescue nil\n    pbMessage(_INTL(\"The white fire leans toward you, and then flares straight up toward the Rift roof. Deep within the sanctum,\
-        \ something vast answers it!\"))\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: ...It heard. Good. Speak to the White Flame — or to Reshiram itself\
-        \ — when you are ready to be weighed.\"))\n    $game_switches[153] = true\n    $game_variables[140] = 3 if $game_variables[140].to_i < 3\n    $game_map.need_refresh\
-        \ = true\n  end\nelsif !$game_switches[154]\n  pbSEPlay(\"Anim/Fire2\", 85, 105) rescue nil\n  $game_screen.start_flash(Color.new(255, 252, 245, 180), 16)\
-        \ rescue nil\n  pbMessage(_INTL(\"Pure white fire surges around the altar — Reshiram unfolds its radiant wings above the Draco Brazier, weighing the truth\
-        \ of your oath!\"))\n  if pbConfirmMessage(_INTL(\"Face Reshiram's White-Flame Trial on :DRAGONS_DEN?\"))\n    Pokemon.play_cry(:RESHIRAM, 0, 100, 100) rescue\
-        \ nil\n    $game_screen.start_shake(6, 6, 18) rescue nil\n    if defined?(Prismfall::Bosses) && Prismfall::Bosses.respond_to?(:wild_battle)\n      Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)\n\
-        \    else\n      setBattleRule(\"field\", :DRAGONS_DEN)\n      WildBattle.start(:RESHIRAM, 85)\n    end\n    $game_screen.start_flash(Color.new(255, 255,\
-        \ 255, 180), 20) rescue nil\n    pbMessage(_INTL(\"White flame settles like snow across the caldera. Reshiram lands calmly before Sigrun and lowers its great\
-        \ white brow to touch her dragonhide shoulder.\"))\n    pbSEPlay(\"Anim/Wind1\", 90, 80) rescue nil\n    $game_screen.start_shake(4, 8, 16) rescue nil\n \
-        \   pbMessage(_INTL(\"Then, with a single thunderous wingbeat, the Vast White Dragon rises out of the Rift and turns north toward Crownhaven.\"))\n    pbMessage(_INTL(\"\
-        \\\\pf[SIGRUN,shocked]Sigrun: ...It chose the one who finally said it out loud. Not me. You. I've been saying nothing for two years.\"))\n    pbMessage(_INTL(\"\
-        \\\\pf[SIGRUN,neutral]Sigrun: Come to the Weighing Hall in Wyrmrest. Let's see if you can beat me for the eighteenth Seal.\"))\n    pbReceiveItem(:DRACOPLATE)\n\
-        \    $game_switches[154] = true\n    $game_variables[140] = 10 if $game_variables[140].to_i < 10\n    $game_map.need_refresh = true\n  end\nelse\n  if pbConfirmMessage(_INTL(\"\
-        The White-Flame Draco Brazier hums quietly with the truth of your oath. Restore your Pokémon in its warmth?\"))\n    pbSEPlay(\"Heal party\", 80, 100)\n \
-        \   pbFadeOutIn { $player.heal_party if $player }\n    pbMessage(_INTL(\"White truth-fire restores your team completely!\"))\n  end\nend"}
+        )\n  ]\n  low_res = defined?(pf_resonance) && pf_resonance <= -2\n  opts.insert(3, _INTL(\"I'm going to end it. All of it.\")) if low_res\n  opts << _INTL(\"\
+        Whatever you want to hear.\")      # GO_LIARS_PYRE, rebuilt 2026-12-06: two steps and a WARNING\n  Prismfall.checkpoint(false)\n  ch = 0\n  lied = false\n\
+        \  loop do\n    ch = pbMessage(_INTL(\"(The white fire leans forward, waiting for your oath.)\"), opts, 0)\n    break if ch != opts.length - 1\n    pbMessage(_INTL(\"\
+        \\\\pf[PLAYER,neutral]Whatever you want to hear.\"))\n    pbSEPlay(\"Anim/Fire4\", 95, 70) rescue nil\n    pfm_tone(120, -70, -90, 0, 16)\n    $game_screen.start_shake(4,\
+        \ 8, 14) rescue nil\n    pbWait(0.7)\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,shocked]Sigrun: Take that back. Now. It heard you.\"))\n    pf_warn(\"The white\
+        \ fire has turned red. Ashkaar burns liars.\")\n    again = pbMessage(_INTL(\"\\\\pf[SIGRUN,angry]Sigrun: Say true, or say nothing!\"), [_INTL(\"Take it back.\"\
+        ), _INTL(\"I said what I said.\")], 1)\n    if again == 1\n      pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]I said what I said.\"))\n      pfm_liars_pyre\n \
+        \     Prismfall.game_over(:GO_LIARS_PYRE)\n      lied = true\n      break\n    end\n    pbSEPlay(\"Anim/Fire2\", 80, 120) rescue nil\n    pfm_tone(0, 0, 0,\
+        \ 0, 20)\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: ...Good. Again. As if it could hear you, because it can.\"))\n  end\n  if !lied\n    if ch ==\
+        \ 0\n      pf_choose(:ch19_oath, :return) if defined?(pf_choose)\n      pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]I'm going to give them back.\"))\n    elsif\
+        \ ch == 1\n      pf_choose(:ch19_oath, :keep) if defined?(pf_choose)\n      pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]I'm going to keep them safe. Whatever\
+        \ it costs me.\"))\n    elsif ch == 2\n      pf_choose(:ch19_oath, :open) if defined?(pf_choose)\n      pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]I don't know\
+        \ yet. I'm going to find out with my eyes open.\"))\n    else\n      pf_choose(:ch19_oath, :ruin) if defined?(pf_choose)\n      pbMessage(_INTL(\"\\\\pf[PLAYER,angry]I'm\
+        \ going to end it. All of it.\"))\n      pbMessage(_INTL(\"\\\\pf[SIGRUN,shocked]Sigrun: ...The fire didn't burn you. You meant it. God help us both.\"))\n\
+        \    end\n    pbSEPlay(\"Anim/Fire2\", 90, 110) rescue nil\n    $game_screen.start_flash(Color.new(255, 250, 240, 200), 18) rescue nil\n    $game_screen.start_shake(4,\
+        \ 7, 14) rescue nil\n    Pokemon.play_cry(:RESHIRAM, 0, 70, 95) rescue nil\n    pbMessage(_INTL(\"The white fire leans toward you, and then flares straight\
+        \ up toward the Rift roof. Deep within the sanctum, something vast answers it!\"))\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: ...It heard. Good.\
+        \ Speak to the White Flame — or to Reshiram itself — when you are ready to be weighed.\"))\n    $game_switches[153] = true\n    $game_variables[140] = 3 if\
+        \ $game_variables[140].to_i < 3\n    $game_map.need_refresh = true\n  end\nelsif !$game_switches[154]\n  pbSEPlay(\"Anim/Fire2\", 85, 105) rescue nil\n  $game_screen.start_flash(Color.new(255,\
+        \ 252, 245, 180), 16) rescue nil\n  pbMessage(_INTL(\"Pure white fire surges around the altar — Reshiram unfolds its radiant wings above the Draco Brazier,\
+        \ weighing the truth of your oath!\"))\n  if pbConfirmMessage(_INTL(\"Face Reshiram's White-Flame Trial on :DRAGONS_DEN?\"))\n    Pokemon.play_cry(:RESHIRAM,\
+        \ 0, 100, 100) rescue nil\n    $game_screen.start_shake(6, 6, 18) rescue nil\n    if defined?(Prismfall::Bosses) && Prismfall::Bosses.respond_to?(:wild_battle)\n\
+        \      Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)\n    else\n      setBattleRule(\"field\", :DRAGONS_DEN)\n      WildBattle.start(:RESHIRAM, 85)\n\
+        \    end\n    $game_screen.start_flash(Color.new(255, 255, 255, 180), 20) rescue nil\n    pbMessage(_INTL(\"White flame settles like snow across the caldera.\
+        \ Reshiram lands calmly before Sigrun and lowers its great white brow to touch her dragonhide shoulder.\"))\n    pbSEPlay(\"Anim/Wind1\", 90, 80) rescue nil\n\
+        \    $game_screen.start_shake(4, 8, 16) rescue nil\n    pbMessage(_INTL(\"Then, with a single thunderous wingbeat, the Vast White Dragon rises out of the\
+        \ Rift and turns north toward Crownhaven.\"))\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,shocked]Sigrun: ...It chose the one who finally said it out loud. Not me.\
+        \ You. I've been saying nothing for two years.\"))\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: Come to the Weighing Hall in Wyrmrest. Let's see if\
+        \ you can beat me for the eighteenth Seal.\"))\n    pbReceiveItem(:DRACOPLATE)\n    $game_switches[154] = true\n    $game_variables[140] = 10 if $game_variables[140].to_i\
+        \ < 10\n    $game_map.need_refresh = true\n  end\nelse\n  if pbConfirmMessage(_INTL(\"The White-Flame Draco Brazier hums quietly with the truth of your oath.\
+        \ Restore your Pokémon in its warmth?\"))\n    pbSEPlay(\"Heal party\", 80, 100)\n    pbFadeOutIn { $player.heal_party if $player }\n    pbMessage(_INTL(\"\
+        White truth-fire restores your team completely!\"))\n  end\nend"}
   - cond: {switch: 154}
     trigger: touch
     commands: []

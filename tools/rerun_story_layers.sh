@@ -6,13 +6,15 @@ set -u
 cd "$(dirname "$0")/../mapgen" || exit 1
 SKIP="story_places.py story_places_v2.py story_places_ch16.py"
 rc_all=0
+PY="/usr/bin/python3"
+[ -x "$PY" ] || PY="python3"
 for l in layouts/story_*.py; do
   b=$(basename "$l")
   case " $SKIP " in *" $b "*) continue;; esac
   if [ "$b" = story_early.py ]; then
-    out=$(timeout 300 python3 -I -c "import sys,runpy; sys.path.insert(0,'layouts'); sys.argv=['$l']; runpy.run_path('$l', run_name='__main__')" 2>&1)
+    out=$(timeout 300 "$PY" -I -c "import sys,runpy; sys.path.insert(0,'layouts'); sys.argv=['$l']; runpy.run_path('$l', run_name='__main__')" 2>&1)
   else
-    out=$(timeout 300 python3 -I "$l" 2>&1)
+    out=$(timeout 300 "$PY" -I "$l" 2>&1)
   fi
   rc=$?
   if [ $rc -ne 0 ]; then echo "LAYER FAILED: $b (rc=$rc)"; echo "$out" | tail -3; rc_all=1; fi

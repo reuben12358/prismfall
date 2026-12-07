@@ -1,4 +1,3 @@
-# Ferrow's Landing (100). WRITTEN BY layouts/ferrow_rj.py (PF Rejuv) - edit that script.
 id: 100
 biome: village
 name: Ferrow's Landing
@@ -9,86 +8,164 @@ yards_ok: true
 metadata:
   Outdoor: true
   ShowArea: true
-  MapPosition: [0, 14, 26]
+  MapPosition:
+  - 0
+  - 14
+  - 26
   BattleBack: field
-tone: [6, 2, -10, 0]
-fog: {name: prismfall_seamist, opacity: 34, blend: 0, zoom: 100, sx: 2, sy: 0}
+tone:
+- 6
+- 2
+- -10
+- 0
+fog:
+  name: prismfall_seamist
+  opacity: 34
+  blend: 0
+  zoom: 100
+  sx: 2
+  sy: 0
 connections:
-- {dir: N, offset: 28, to: 520, to_offset: 11}
+- dir: N
+  offset: 28
+  to: 520
+  to_offset: 11
 raw: data/raw/100.npy
 tileset: 51
 events:
 - type: door
-  at: [24, 14]
-  gfx: ['', 0, 2]
+  at:
+  - 24
+  - 14
+  gfx:
+  - ''
+  - 0
+  - 2
   name: Poke Center door
   link: FL_PC
 - type: door
-  at: [11, 30]
-  gfx: ['', 0, 2]
+  at:
+  - 11
+  - 30
+  gfx:
+  - ''
+  - 0
+  - 2
   name: Inn door
   link: FL_INN
 - type: door
-  at: [46, 28]
-  gfx: ['', 0, 2]
+  at:
+  - 46
+  - 28
+  gfx:
+  - ''
+  - 0
+  - 2
   name: Mart door
   link: FL_MART
 - type: door
-  at: [53, 11]
-  gfx: ['', 0, 2]
+  at:
+  - 53
+  - 11
+  gfx:
+  - ''
+  - 0
+  - 2
   name: Lab door
   link: FL_LAB
 - type: door
-  at: [22, 44]
-  gfx: ['', 0, 2]
+  at:
+  - 22
+  - 44
+  gfx:
+  - ''
+  - 0
+  - 2
   name: Customs door
   link: FL_CUSTOMS
 - type: door
-  at: [44, 43]
-  gfx: ['', 0, 2]
+  at:
+  - 44
+  - 43
+  gfx:
+  - ''
+  - 0
+  - 2
   name: Dockmaster door
   link: FL_DOCK
+- type: door
+  at:
+  - 56
+  - 37
+  gfx:
+  - ''
+  - 0
+  - 2
+  name: Accord Proving Ring door
+  link: FL_DOJO
+- type: sign
+  name: Accord Proving Ring Sign
+  at:
+  - 54
+  - 38
+  text: Accord Proving Ring — Gym 1 · Warden Kaito Ren (Fighting).
+  post: false
 - type: event
   name: Customs gate 1
   pages:
   - commands:
     - '\pf[CALLA,neutral,,Calla]Calla: Next, please. Hold still.'
-    - {se: Pkmn exp full}
-    - {wait: 20}
+    - se: Pkmn exp full
+    - wait: 20
     - The bar stays dark.
-    - {wait: 40}
+    - wait: 40
     - '\pf[CALLA,neutral,,Calla]Calla: One moment.'
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - 'The bar flickers, and a word scrolls across it: NULL.'
     - '\pf[CALLA,shocked,question,Calla]Calla: ...That''s not a tint.'
     - '\pf[CALLA,neutral,,Calla]Calla: I''m sorry, could you step out and in again?'
     - move:
         who: player
-        route: [backward, forward]
+        route:
+        - backward
+        - forward
         wait: true
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - NULL.
     - 'Boy: Mum, that one''s got no color!'
     - 'Boy''s Mother: Don''t point.'
     - The queue behind you murmurs.
     - move:
         who: Aurelian Voss (dock)
-        route: [through_on, up, up, up, turn_up, through_off]
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - turn_up
+        - through_off
         wait: true
-    - '\pf[VOSS,happy,,Aurelian Voss (dock)]Voss: Faulty unit. These things hate sea air.'
+    - '\pf[VOSS,happy,,Aurelian Voss (dock)]Voss: Faulty unit. These things hate sea
+      air.'
     - '\pf[VOSS,neutral,,Aurelian Voss (dock)]Voss: Let them through, Calla.'
     - '\pf[CALLA,neutral,,Calla]Calla: Sir, the protocol says—'
-    - '\pf[VOSS,neutral,,Aurelian Voss (dock)]Voss: The protocol was written by me, on a train. Let them through.'
+    - '\pf[VOSS,neutral,,Aurelian Voss (dock)]Voss: The protocol was written by me,
+      on a train. Let them through.'
     - '\pf[CALLA,neutral,,Calla]Calla: ...Yes, sir. Welcome to Velmora.'
     - move:
         who: player
-        route: [up]
+        route:
+        - up
         wait: true
     - move:
         who: Aurelian Voss (dock)
-        route: [through_on, up, turn_left]
+        route:
+        - through_on
+        - up
+        - turn_left
         wait: true
-    - '\pf[VOSS,happy,,Aurelian Voss (dock)]Voss: There. Ordinary as anyone. Enjoy the Landing. Try the bramble tarts.'
+    - '\pf[VOSS,happy,,Aurelian Voss (dock)]Voss: There. Ordinary as anyone. Enjoy
+      the Landing. Try the bramble tarts.'
     - move:
         who: Aurelian Voss (dock)
         route:
@@ -101,70 +178,100 @@ events:
         - up
         - up
         - up
-        - {opacity: 0}
+        - opacity: 0
         wait: true
     - move:
         who: Calla
-        route: [turn_right, wait 10]
+        route:
+        - turn_right
+        - wait 10
         wait: true
-    - {se: Voltorb Flip tile}
-    - {wait: 20}
-    - switch: [PRO_SCANNED_NULL, true]
-    - The ship's horn sounds, long. Behind you the Dovetail pulls back from the pier and stops. A chain is drawn across the harbor mouth.
-    - 'Harbor Crier: By order of the Concert of Regions, the Hallow Strait is closed! The Hallow Strait is closed!'
-    - var: [STORY_ACT, 1]
-    - var: [STORY_CHAPTER, 1]
-    - {script: 'pf_chapter_card(1) if defined?(pf_chapter_card)'}
-    - {script: 'pfm_quest(:mums_letter, "Mum''s Letter", "Find Imelda Larch at the research station on the headland.")'}
+    - se: Voltorb Flip tile
+    - wait: 20
+    - switch:
+      - PRO_SCANNED_NULL
+      - true
+    - The ship's horn sounds, long. Behind you the Dovetail pulls back from the pier
+      and stops. A chain is drawn across the harbor mouth.
+    - 'Harbor Crier: By order of the Concert of Regions, the Hallow Strait is closed!
+      The Hallow Strait is closed!'
+    - var:
+      - STORY_ACT
+      - 1
+    - var:
+      - STORY_CHAPTER
+      - 1
+    - script: pf_chapter_card(1) if defined?(pf_chapter_card)
+    - script: pfm_quest(:mums_letter, "Mum's Letter", "Find Imelda Larch at the research
+        station on the headland.")
     trigger: touch
     move: fixed
-    cond: {switch: PRO_FERRY_DONE}
+    cond:
+      switch: PRO_FERRY_DONE
   - commands: []
     trigger: action
     move: fixed
-    cond: {switch: PRO_SCANNED_NULL}
-  at: [33, 47]
+    cond:
+      switch: PRO_SCANNED_NULL
+  at:
+  - 33
+  - 47
 - type: event
   name: Customs gate 2
   pages:
   - commands:
     - '\pf[CALLA,neutral,,Calla]Calla: Next, please. Hold still.'
-    - {se: Pkmn exp full}
-    - {wait: 20}
+    - se: Pkmn exp full
+    - wait: 20
     - The bar stays dark.
-    - {wait: 40}
+    - wait: 40
     - '\pf[CALLA,neutral,,Calla]Calla: One moment.'
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - 'The bar flickers, and a word scrolls across it: NULL.'
     - '\pf[CALLA,shocked,question,Calla]Calla: ...That''s not a tint.'
     - '\pf[CALLA,neutral,,Calla]Calla: I''m sorry, could you step out and in again?'
     - move:
         who: player
-        route: [backward, forward]
+        route:
+        - backward
+        - forward
         wait: true
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - NULL.
     - 'Boy: Mum, that one''s got no color!'
     - 'Boy''s Mother: Don''t point.'
     - The queue behind you murmurs.
     - move:
         who: Aurelian Voss (dock)
-        route: [through_on, up, up, up, turn_up, through_off]
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - turn_up
+        - through_off
         wait: true
-    - '\pf[VOSS,happy,,Aurelian Voss (dock)]Voss: Faulty unit. These things hate sea air.'
+    - '\pf[VOSS,happy,,Aurelian Voss (dock)]Voss: Faulty unit. These things hate sea
+      air.'
     - '\pf[VOSS,neutral,,Aurelian Voss (dock)]Voss: Let them through, Calla.'
     - '\pf[CALLA,neutral,,Calla]Calla: Sir, the protocol says—'
-    - '\pf[VOSS,neutral,,Aurelian Voss (dock)]Voss: The protocol was written by me, on a train. Let them through.'
+    - '\pf[VOSS,neutral,,Aurelian Voss (dock)]Voss: The protocol was written by me,
+      on a train. Let them through.'
     - '\pf[CALLA,neutral,,Calla]Calla: ...Yes, sir. Welcome to Velmora.'
     - move:
         who: player
-        route: [up]
+        route:
+        - up
         wait: true
     - move:
         who: Aurelian Voss (dock)
-        route: [through_on, up, turn_left]
+        route:
+        - through_on
+        - up
+        - turn_left
         wait: true
-    - '\pf[VOSS,happy,,Aurelian Voss (dock)]Voss: There. Ordinary as anyone. Enjoy the Landing. Try the bramble tarts.'
+    - '\pf[VOSS,happy,,Aurelian Voss (dock)]Voss: There. Ordinary as anyone. Enjoy
+      the Landing. Try the bramble tarts.'
     - move:
         who: Aurelian Voss (dock)
         route:
@@ -177,70 +284,100 @@ events:
         - up
         - up
         - up
-        - {opacity: 0}
+        - opacity: 0
         wait: true
     - move:
         who: Calla
-        route: [turn_right, wait 10]
+        route:
+        - turn_right
+        - wait 10
         wait: true
-    - {se: Voltorb Flip tile}
-    - {wait: 20}
-    - switch: [PRO_SCANNED_NULL, true]
-    - The ship's horn sounds, long. Behind you the Dovetail pulls back from the pier and stops. A chain is drawn across the harbor mouth.
-    - 'Harbor Crier: By order of the Concert of Regions, the Hallow Strait is closed! The Hallow Strait is closed!'
-    - var: [STORY_ACT, 1]
-    - var: [STORY_CHAPTER, 1]
-    - {script: 'pf_chapter_card(1) if defined?(pf_chapter_card)'}
-    - {script: 'pfm_quest(:mums_letter, "Mum''s Letter", "Find Imelda Larch at the research station on the headland.")'}
+    - se: Voltorb Flip tile
+    - wait: 20
+    - switch:
+      - PRO_SCANNED_NULL
+      - true
+    - The ship's horn sounds, long. Behind you the Dovetail pulls back from the pier
+      and stops. A chain is drawn across the harbor mouth.
+    - 'Harbor Crier: By order of the Concert of Regions, the Hallow Strait is closed!
+      The Hallow Strait is closed!'
+    - var:
+      - STORY_ACT
+      - 1
+    - var:
+      - STORY_CHAPTER
+      - 1
+    - script: pf_chapter_card(1) if defined?(pf_chapter_card)
+    - script: pfm_quest(:mums_letter, "Mum's Letter", "Find Imelda Larch at the research
+        station on the headland.")
     trigger: touch
     move: fixed
-    cond: {switch: PRO_FERRY_DONE}
+    cond:
+      switch: PRO_FERRY_DONE
   - commands: []
     trigger: action
     move: fixed
-    cond: {switch: PRO_SCANNED_NULL}
-  at: [34, 47]
+    cond:
+      switch: PRO_SCANNED_NULL
+  at:
+  - 34
+  - 47
 - type: event
   name: Customs gate 3
   pages:
   - commands:
     - '\pf[CALLA,neutral,,Calla]Calla: Next, please. Hold still.'
-    - {se: Pkmn exp full}
-    - {wait: 20}
+    - se: Pkmn exp full
+    - wait: 20
     - The bar stays dark.
-    - {wait: 40}
+    - wait: 40
     - '\pf[CALLA,neutral,,Calla]Calla: One moment.'
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - 'The bar flickers, and a word scrolls across it: NULL.'
     - '\pf[CALLA,shocked,question,Calla]Calla: ...That''s not a tint.'
     - '\pf[CALLA,neutral,,Calla]Calla: I''m sorry, could you step out and in again?'
     - move:
         who: player
-        route: [backward, forward]
+        route:
+        - backward
+        - forward
         wait: true
-    - {se: GUI sel buzzer}
+    - se: GUI sel buzzer
     - NULL.
     - 'Boy: Mum, that one''s got no color!'
     - 'Boy''s Mother: Don''t point.'
     - The queue behind you murmurs.
     - move:
         who: Aurelian Voss (dock)
-        route: [through_on, up, up, up, turn_up, through_off]
+        route:
+        - through_on
+        - up
+        - up
+        - up
+        - turn_up
+        - through_off
         wait: true
-    - '\pf[VOSS,happy,,Aurelian Voss (dock)]Voss: Faulty unit. These things hate sea air.'
+    - '\pf[VOSS,happy,,Aurelian Voss (dock)]Voss: Faulty unit. These things hate sea
+      air.'
     - '\pf[VOSS,neutral,,Aurelian Voss (dock)]Voss: Let them through, Calla.'
     - '\pf[CALLA,neutral,,Calla]Calla: Sir, the protocol says—'
-    - '\pf[VOSS,neutral,,Aurelian Voss (dock)]Voss: The protocol was written by me, on a train. Let them through.'
+    - '\pf[VOSS,neutral,,Aurelian Voss (dock)]Voss: The protocol was written by me,
+      on a train. Let them through.'
     - '\pf[CALLA,neutral,,Calla]Calla: ...Yes, sir. Welcome to Velmora.'
     - move:
         who: player
-        route: [up]
+        route:
+        - up
         wait: true
     - move:
         who: Aurelian Voss (dock)
-        route: [through_on, up, turn_left]
+        route:
+        - through_on
+        - up
+        - turn_left
         wait: true
-    - '\pf[VOSS,happy,,Aurelian Voss (dock)]Voss: There. Ordinary as anyone. Enjoy the Landing. Try the bramble tarts.'
+    - '\pf[VOSS,happy,,Aurelian Voss (dock)]Voss: There. Ordinary as anyone. Enjoy
+      the Landing. Try the bramble tarts.'
     - move:
         who: Aurelian Voss (dock)
         route:
@@ -253,325 +390,380 @@ events:
         - up
         - up
         - up
-        - {opacity: 0}
+        - opacity: 0
         wait: true
     - move:
         who: Calla
-        route: [turn_right, wait 10]
+        route:
+        - turn_right
+        - wait 10
         wait: true
-    - {se: Voltorb Flip tile}
-    - {wait: 20}
-    - switch: [PRO_SCANNED_NULL, true]
-    - The ship's horn sounds, long. Behind you the Dovetail pulls back from the pier and stops. A chain is drawn across the harbor mouth.
-    - 'Harbor Crier: By order of the Concert of Regions, the Hallow Strait is closed! The Hallow Strait is closed!'
-    - var: [STORY_ACT, 1]
-    - var: [STORY_CHAPTER, 1]
-    - {script: 'pf_chapter_card(1) if defined?(pf_chapter_card)'}
-    - {script: 'pfm_quest(:mums_letter, "Mum''s Letter", "Find Imelda Larch at the research station on the headland.")'}
+    - se: Voltorb Flip tile
+    - wait: 20
+    - switch:
+      - PRO_SCANNED_NULL
+      - true
+    - The ship's horn sounds, long. Behind you the Dovetail pulls back from the pier
+      and stops. A chain is drawn across the harbor mouth.
+    - 'Harbor Crier: By order of the Concert of Regions, the Hallow Strait is closed!
+      The Hallow Strait is closed!'
+    - var:
+      - STORY_ACT
+      - 1
+    - var:
+      - STORY_CHAPTER
+      - 1
+    - script: pf_chapter_card(1) if defined?(pf_chapter_card)
+    - script: pfm_quest(:mums_letter, "Mum's Letter", "Find Imelda Larch at the research
+        station on the headland.")
     trigger: touch
     move: fixed
-    cond: {switch: PRO_FERRY_DONE}
+    cond:
+      switch: PRO_FERRY_DONE
   - commands: []
     trigger: action
     move: fixed
-    cond: {switch: PRO_SCANNED_NULL}
-  at: [35, 47]
+    cond:
+      switch: PRO_SCANNED_NULL
+  at:
+  - 35
+  - 47
 - type: event
   name: Edda's last call 1
   pages:
   - commands:
     - if: '!pfm?(:edda_lastcall)'
       then:
-      - '\pf[EDDA,neutral,,Captain Edda]Edda: That''s it, then. Once I cast off the Concert''s cutters won''t let me back across.'
-      - '\pf[EDDA,neutral,,Captain Edda]Edda: Last chance, sprog. Anyone who wants off this rock rides with me now.'
-      - choices: [I'm staying., I want to go back.]
+      - '\pf[EDDA,neutral,,Captain Edda]Edda: That''s it, then. Once I cast off the
+        Concert''s cutters won''t let me back across.'
+      - '\pf[EDDA,neutral,,Captain Edda]Edda: Last chance, sprog. Anyone who wants
+        off this rock rides with me now.'
+      - choices:
+        - I'm staying.
+        - I want to go back.
         branches:
-        - ['\pf[EDDA,happy,,Captain Edda]Edda: Thought so. Go on. Mind the gap.']
-        - - {script: pf_warn("The Dovetail is casting off. No other ferry crosses before the Festival.")}
-          - '\pf[EDDA,neutral,,Captain Edda]Edda: ...You sure? I''ll ask once more, because nobody asked her. Once I cast off, that''s it.'
-          - choices: [I'm staying., Take me back.]
+        - - '\pf[EDDA,happy,,Captain Edda]Edda: Thought so. Go on. Mind the gap.'
+        - - '\pf[EDDA,neutral,,Captain Edda]Edda: ...You sure? I''ll ask once more,
+            because nobody asked her. Once I cast off, that''s it.'
+          - choices:
+            - I'm staying.
+            - Take me back.
             branches:
-            - ['\pf[EDDA,happy,,Captain Edda]Edda: Good. Stars. Don''t frighten an old woman.']
+            - - '\pf[EDDA,happy,,Captain Edda]Edda: Good. Stars. Don''t frighten an
+                old woman.'
             - - '\pf[EDDA,sad,,Captain Edda]Edda: Right. Get aboard, then.'
-              - move:
-                  who: player
-                  route:
-                  - through_on
-                  - {speed: 3}
-                  - down
-                  - down
-                  - down
-                  - {opacity: 0}
-                  wait: true
-              - move:
-                  who: Captain Edda
-                  route:
-                  - through_on
-                  - turn_left
-                  - wait 10
-                  - {speed: 3}
-                  - down
-                  - {opacity: 0}
-                  wait: true
-              - {script: 'pbSEPlay("Ferry Foghorn", 90, 100) rescue nil'}
-              - {wait: 50}
-              - raw:
-                - 203
-                - [2, 5, 2]
-              - {wait: 70}
-              - tone: [-255, -255, -255, 0, 60]
-              - {wait: 70}
-              - {script: $game_player.opacity = 255; $game_player.through = false}
-              - {script: 'Prismfall.game_over(:GO_HOMEWARD)'}
+              - tone:
+                - -255
+                - -255
+                - -255
+                - 0
+                - 30
+              - The horn. The eighteen lights recede.
+              - script: Prismfall.game_over(:GO_HOMEWARD)
             cancel: 0
         cancel: 0
-      - {script: 'pfm_set(:edda_lastcall)'}
+      - script: pfm_set(:edda_lastcall)
     trigger: touch
     move: fixed
-    cond: {switch: PRO_FERRY_DONE}
-  at: [33, 51]
+    cond:
+      switch: PRO_FERRY_DONE
+  at:
+  - 33
+  - 51
 - type: event
   name: Edda's last call 2
   pages:
   - commands:
     - if: '!pfm?(:edda_lastcall)'
       then:
-      - '\pf[EDDA,neutral,,Captain Edda]Edda: That''s it, then. Once I cast off the Concert''s cutters won''t let me back across.'
-      - '\pf[EDDA,neutral,,Captain Edda]Edda: Last chance, sprog. Anyone who wants off this rock rides with me now.'
-      - choices: [I'm staying., I want to go back.]
+      - '\pf[EDDA,neutral,,Captain Edda]Edda: That''s it, then. Once I cast off the
+        Concert''s cutters won''t let me back across.'
+      - '\pf[EDDA,neutral,,Captain Edda]Edda: Last chance, sprog. Anyone who wants
+        off this rock rides with me now.'
+      - choices:
+        - I'm staying.
+        - I want to go back.
         branches:
-        - ['\pf[EDDA,happy,,Captain Edda]Edda: Thought so. Go on. Mind the gap.']
-        - - {script: pf_warn("The Dovetail is casting off. No other ferry crosses before the Festival.")}
-          - '\pf[EDDA,neutral,,Captain Edda]Edda: ...You sure? I''ll ask once more, because nobody asked her. Once I cast off, that''s it.'
-          - choices: [I'm staying., Take me back.]
+        - - '\pf[EDDA,happy,,Captain Edda]Edda: Thought so. Go on. Mind the gap.'
+        - - '\pf[EDDA,neutral,,Captain Edda]Edda: ...You sure? I''ll ask once more,
+            because nobody asked her. Once I cast off, that''s it.'
+          - choices:
+            - I'm staying.
+            - Take me back.
             branches:
-            - ['\pf[EDDA,happy,,Captain Edda]Edda: Good. Stars. Don''t frighten an old woman.']
+            - - '\pf[EDDA,happy,,Captain Edda]Edda: Good. Stars. Don''t frighten an
+                old woman.'
             - - '\pf[EDDA,sad,,Captain Edda]Edda: Right. Get aboard, then.'
-              - move:
-                  who: player
-                  route:
-                  - through_on
-                  - {speed: 3}
-                  - down
-                  - down
-                  - down
-                  - {opacity: 0}
-                  wait: true
-              - move:
-                  who: Captain Edda
-                  route:
-                  - through_on
-                  - turn_left
-                  - wait 10
-                  - {speed: 3}
-                  - down
-                  - {opacity: 0}
-                  wait: true
-              - {script: 'pbSEPlay("Ferry Foghorn", 90, 100) rescue nil'}
-              - {wait: 50}
-              - raw:
-                - 203
-                - [2, 5, 2]
-              - {wait: 70}
-              - tone: [-255, -255, -255, 0, 60]
-              - {wait: 70}
-              - {script: $game_player.opacity = 255; $game_player.through = false}
-              - {script: 'Prismfall.game_over(:GO_HOMEWARD)'}
+              - tone:
+                - -255
+                - -255
+                - -255
+                - 0
+                - 30
+              - The horn. The eighteen lights recede.
+              - script: Prismfall.game_over(:GO_HOMEWARD)
             cancel: 0
         cancel: 0
-      - {script: 'pfm_set(:edda_lastcall)'}
+      - script: pfm_set(:edda_lastcall)
     trigger: touch
     move: fixed
-    cond: {switch: PRO_FERRY_DONE}
-  at: [34, 51]
+    cond:
+      switch: PRO_FERRY_DONE
+  at:
+  - 34
+  - 51
 - type: event
   name: Edda's last call 3
   pages:
   - commands:
     - if: '!pfm?(:edda_lastcall)'
       then:
-      - '\pf[EDDA,neutral,,Captain Edda]Edda: That''s it, then. Once I cast off the Concert''s cutters won''t let me back across.'
-      - '\pf[EDDA,neutral,,Captain Edda]Edda: Last chance, sprog. Anyone who wants off this rock rides with me now.'
-      - choices: [I'm staying., I want to go back.]
+      - '\pf[EDDA,neutral,,Captain Edda]Edda: That''s it, then. Once I cast off the
+        Concert''s cutters won''t let me back across.'
+      - '\pf[EDDA,neutral,,Captain Edda]Edda: Last chance, sprog. Anyone who wants
+        off this rock rides with me now.'
+      - choices:
+        - I'm staying.
+        - I want to go back.
         branches:
-        - ['\pf[EDDA,happy,,Captain Edda]Edda: Thought so. Go on. Mind the gap.']
-        - - {script: pf_warn("The Dovetail is casting off. No other ferry crosses before the Festival.")}
-          - '\pf[EDDA,neutral,,Captain Edda]Edda: ...You sure? I''ll ask once more, because nobody asked her. Once I cast off, that''s it.'
-          - choices: [I'm staying., Take me back.]
+        - - '\pf[EDDA,happy,,Captain Edda]Edda: Thought so. Go on. Mind the gap.'
+        - - '\pf[EDDA,neutral,,Captain Edda]Edda: ...You sure? I''ll ask once more,
+            because nobody asked her. Once I cast off, that''s it.'
+          - choices:
+            - I'm staying.
+            - Take me back.
             branches:
-            - ['\pf[EDDA,happy,,Captain Edda]Edda: Good. Stars. Don''t frighten an old woman.']
+            - - '\pf[EDDA,happy,,Captain Edda]Edda: Good. Stars. Don''t frighten an
+                old woman.'
             - - '\pf[EDDA,sad,,Captain Edda]Edda: Right. Get aboard, then.'
-              - move:
-                  who: player
-                  route:
-                  - through_on
-                  - {speed: 3}
-                  - down
-                  - down
-                  - down
-                  - {opacity: 0}
-                  wait: true
-              - move:
-                  who: Captain Edda
-                  route:
-                  - through_on
-                  - turn_left
-                  - wait 10
-                  - {speed: 3}
-                  - down
-                  - {opacity: 0}
-                  wait: true
-              - {script: 'pbSEPlay("Ferry Foghorn", 90, 100) rescue nil'}
-              - {wait: 50}
-              - raw:
-                - 203
-                - [2, 5, 2]
-              - {wait: 70}
-              - tone: [-255, -255, -255, 0, 60]
-              - {wait: 70}
-              - {script: $game_player.opacity = 255; $game_player.through = false}
-              - {script: 'Prismfall.game_over(:GO_HOMEWARD)'}
+              - tone:
+                - -255
+                - -255
+                - -255
+                - 0
+                - 30
+              - The horn. The eighteen lights recede.
+              - script: Prismfall.game_over(:GO_HOMEWARD)
             cancel: 0
         cancel: 0
-      - {script: 'pfm_set(:edda_lastcall)'}
+      - script: pfm_set(:edda_lastcall)
     trigger: touch
     move: fixed
-    cond: {switch: PRO_FERRY_DONE}
-  at: [35, 51]
+    cond:
+      switch: PRO_FERRY_DONE
+  at:
+  - 35
+  - 51
 - type: event
   name: Docking
   pages:
   - commands:
-    - The gangway is down. Passengers queue toward a brass-and-glass gate bolted to the old stone pier. Beside it stands a green bronze plaque.
-    - '\pf[CALLA,neutral,,Calla]Calla: Welcome to Velmora. Step through one at a time, please. Hold still. It doesn''t hurt.'
+    - The gangway is down. Passengers queue toward a brass-and-glass gate bolted to
+      the old stone pier. Beside it stands a green bronze plaque.
+    - '\pf[CALLA,neutral,,Calla]Calla: Welcome to Velmora. Step through one at a time,
+      please. Hold still. It doesn''t hurt.'
     - move:
         who: Boy (pier)
-        route: [up, up]
+        route:
+        - up
+        - up
         wait: true
-    - {se: Pkmn exp full}
+    - se: Pkmn exp full
     - A bar on the gate glows green.
     - '\pf[CALLA,neutral,,Calla]Calla: Insect tint. Briarwick. Thank you.'
     - move:
         who: Boy (pier)
-        route: [up, turn_down]
+        route:
+        - up
+        - turn_down
         wait: false
     - 'Boy: MUM. I''M GREEN.'
     - 'Boy''s Mother: I know, love.'
     - move:
         who: Boy's Mother (pier)
-        route: [up, up, up]
+        route:
+        - up
+        - up
+        - up
         wait: true
     - move:
         who: Woman with crate (pier)
-        route: [up, up]
+        route:
+        - up
+        - up
         wait: true
-    - {se: Pkmn exp full}
+    - se: Pkmn exp full
     - The bar glows white.
     - '\pf[CALLA,neutral,,Calla]Calla: Blank tint. Saltmere. Welcome home.'
     - move:
         who: Woman with crate (pier)
-        route: [up, up, up]
+        route:
+        - up
+        - up
+        - up
         wait: true
-    - selfswitch: [A, true]
+    - selfswitch:
+      - A
+      - true
     trigger: autorun
     move: fixed
-    cond: {switch: PRO_FERRY_DONE}
+    cond:
+      switch: PRO_FERRY_DONE
   - commands: []
     trigger: action
     move: fixed
-    cond: {self: A}
-  at: [33, 58]
+    cond:
+      self: A
+  at:
+  - 33
+  - 58
 - type: event
   name: Calla
   pages:
-  - commands: ['\pf[CALLA,neutral]Calla: One at a time, please. Hold still.']
+  - commands:
+    - '\pf[CALLA,neutral]Calla: One at a time, please. Hold still.'
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_SCIENTIST, dir: down}
+    graphic:
+      sprite: trainer_SCIENTIST
+      dir: down
   - commands:
-    - '\pf[CALLA,neutral]Calla: The unit''s been logged as faulty. Please don''t worry about it.'
+    - '\pf[CALLA,neutral]Calla: The unit''s been logged as faulty. Please don''t worry
+      about it.'
     - '\pf[CALLA,neutral]Calla: ...Are you feeling well? No fatigue? No pallor?'
-    - choices: [I'm fine., 'Why?']
+    - choices:
+      - I'm fine.
+      - Why?
       branches:
-      - ['\pf[CALLA,neutral]Calla: Good. That''s good. Welcome to Velmora.']
-      - ['\pf[CALLA,panic,sweat]Calla: No reason! It''s a standard question. It''s on the form.']
+      - - '\pf[CALLA,neutral]Calla: Good. That''s good. Welcome to Velmora.'
+      - - '\pf[CALLA,panic,sweat]Calla: No reason! It''s a standard question. It''s
+          on the form.'
       cancel: 1
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_SCIENTIST, dir: down}
-    cond: {switch: PRO_SCANNED_NULL}
-  at: [31, 47]
+    graphic:
+      sprite: trainer_SCIENTIST
+      dir: down
+    cond:
+      switch: PRO_SCANNED_NULL
+  at:
+  - 31
+  - 47
 - type: event
   name: Captain Edda
   pages:
-  - commands: ['\pf[EDDA,neutral]Edda: Go on, sprog. Through the gate. I''ll be here till they chain her.']
+  - commands:
+    - '\pf[EDDA,neutral]Edda: Go on, sprog. Through the gate. I''ll be here till they
+      chain her.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 14, dir: left}
-    cond: {switch: PRO_FERRY_DONE}
-  - commands: ['\pf[EDDA,angry,anger]Edda: Impounded! Thirty-one years and they chain her up like a stray Growlithe!', '\pf[EDDA,deadpan]Edda: I''m told I may apply
-        for compensation. In writing. To the people who did it.', '\pf[EDDA,neutral]Edda: ...You''ve somewhere to go, sprog? Larch? Good. Up the headland. She''ll
-        feed you something terrible.', '\pf[EDDA,sad]Edda: You stand at the rail like somebody I used to know. That''s all. Go on.']
+    graphic:
+      sprite: NPC 14
+      dir: left
+    cond:
+      switch: PRO_FERRY_DONE
+  - commands:
+    - '\pf[EDDA,angry,anger]Edda: Impounded! Thirty-one years and they chain her up
+      like a stray Growlithe!'
+    - '\pf[EDDA,deadpan]Edda: I''m told I may apply for compensation. In writing.
+      To the people who did it.'
+    - '\pf[EDDA,neutral]Edda: ...You''ve somewhere to go, sprog? Larch? Good. Up the
+      headland. She''ll feed you something terrible.'
+    - '\pf[EDDA,sad]Edda: You stand at the rail like somebody I used to know. That''s
+      all. Go on.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 14, dir: left}
-    cond: {switch: PRO_SCANNED_NULL}
-  at: [35, 53]
+    graphic:
+      sprite: NPC 14
+      dir: left
+    cond:
+      switch: PRO_SCANNED_NULL
+  at:
+  - 35
+  - 53
 - type: event
   name: Aurelian Voss (dock)
   pages:
-  - commands: ['A man in a good coat waits at the back of the queue, mug in hand.']
+  - commands:
+    - A man in a good coat waits at the back of the queue, mug in hand.
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_GENTLEMAN, dir: up}
-    cond: {switch: PRO_FERRY_DONE}
+    graphic:
+      sprite: trainer_GENTLEMAN
+      dir: up
+    cond:
+      switch: PRO_FERRY_DONE
   - commands: []
     trigger: action
     move: fixed
-    cond: {switch: PRO_SCANNED_NULL}
-  at: [33, 54]
+    cond:
+      switch: PRO_SCANNED_NULL
+  at:
+  - 33
+  - 54
 - type: event
   name: Boy (pier)
   pages:
-  - commands: ['Boy: I''m going to be red. I''ve decided.']
+  - commands:
+    - 'Boy: I''m going to be red. I''ve decided.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 02, dir: up}
-    cond: {switch: PRO_FERRY_DONE}
+    graphic:
+      sprite: NPC 02
+      dir: up
+    cond:
+      switch: PRO_FERRY_DONE
     through: true
   - commands: []
     trigger: action
     move: fixed
-    cond: {switch: PRO_SCANNED_NULL}
-  at: [34, 48]
+    cond:
+      switch: PRO_SCANNED_NULL
+  at:
+  - 34
+  - 48
 - type: event
   name: Boy's Mother (pier)
   pages:
-  - commands: ['Boy''s Mother: Stay in the queue, love.']
+  - commands:
+    - 'Boy''s Mother: Stay in the queue, love.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 04, dir: up}
-    cond: {switch: PRO_FERRY_DONE}
+    graphic:
+      sprite: NPC 04
+      dir: up
+    cond:
+      switch: PRO_FERRY_DONE
     through: true
   - commands: []
     trigger: action
     move: fixed
-    cond: {switch: PRO_SCANNED_NULL}
-  at: [33, 49]
+    cond:
+      switch: PRO_SCANNED_NULL
+  at:
+  - 33
+  - 49
 - type: event
   name: Woman with crate (pier)
   pages:
-  - commands: ['Woman with crate: Home. Already I feel less grey.']
+  - commands:
+    - 'Woman with crate: Home. Already I feel less grey.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 22, dir: up}
-    cond: {switch: PRO_FERRY_DONE}
+    graphic:
+      sprite: NPC 22
+      dir: up
+    cond:
+      switch: PRO_FERRY_DONE
     through: true
   - commands: []
     trigger: action
     move: fixed
-    cond: {switch: PRO_SCANNED_NULL}
-  at: [35, 49]
+    cond:
+      switch: PRO_SCANNED_NULL
+  at:
+  - 35
+  - 49
 - type: sign
   name: Accord plaque
   post: false
@@ -582,7 +774,9 @@ events:
     — The Accord of Velmora, AF 4
 
     Someone has bolted a Meridian sunburst to the post beside it. The bolts are new.'
-  at: [37, 47]
+  at:
+  - 37
+  - 47
 - type: event
   name: Odo
   pages:
@@ -590,70 +784,119 @@ events:
     - if: '!pfm?(:odo_rod)'
       then:
       - 'Odo: You fish? No? Everybody fishes. You just haven''t yet.'
-      - {script: 'pfm_item(:OLDROD, 1)'}
+      - script: pfm_item(:OLDROD, 1)
       - 'Odo: Catch a Magikarp, throw it back, feel superior. That''s the whole sport.'
-      - {script: 'pfm_set(:odo_rod)'}
-      else: ['Odo: Catch a Magikarp, throw it back, feel superior. That''s the whole sport.']
+      - script: pfm_set(:odo_rod)
+      else:
+      - 'Odo: Catch a Magikarp, throw it back, feel superior. That''s the whole sport.'
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_FISHERMAN, dir: left}
+    graphic:
+      sprite: trainer_FISHERMAN
+      dir: left
   - commands:
     - if: '!pfm?(:odo_rod)'
       then:
       - 'Odo: You fish? No? Everybody fishes. You just haven''t yet.'
-      - {script: 'pfm_item(:OLDROD, 1)'}
-      - {script: 'pfm_set(:odo_rod)'}
-    - 'Odo: Heard the gate went quiet on you. My rod goes quiet on me all the time. Doesn''t mean there''s nothing there.'
+      - script: pfm_item(:OLDROD, 1)
+      - script: pfm_set(:odo_rod)
+    - 'Odo: Heard the gate went quiet on you. My rod goes quiet on me all the time.
+      Doesn''t mean there''s nothing there.'
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_FISHERMAN, dir: left}
-    cond: {switch: PRO_SCANNED_NULL}
-  at: [34, 58]
+    graphic:
+      sprite: trainer_FISHERMAN
+      dir: left
+    cond:
+      switch: PRO_SCANNED_NULL
+  at:
+  - 34
+  - 58
 - type: door
   name: Lighthouse door
   link: FL_LIGHT
-  locked: {until: CH1_ORCHARD_DONE, text: 'Locked. A note: "KESTREL. NO."'}
-  at: [5, 40]
+  locked:
+    until: CH1_ORCHARD_DONE
+    text: 'Locked. A note: "KESTREL. NO."'
+  at:
+  - 5
+  - 40
 - type: event
   name: Kestrel K1
   pages:
-  - commands:
+  - commands: &id001
     - move:
         who: Kestrel K1
-        route: [face_player]
+        route:
+        - face_player
         wait: true
-    - '\pf[KESTREL,neutral,,Kestrel K1]Kestrel: You came in on the last ferry? Great. Velmora''s sinking and they''re still letting tourists on.'
-    - choices: [I was born here., I'm not a tourist., '...']
+    - '\pf[KESTREL,neutral,,Kestrel K1]Kestrel: You came in on the last ferry? Great.
+      Velmora''s sinking and they''re still letting tourists on.'
+    - choices:
+      - I was born here.
+      - I'm not a tourist.
+      - '...'
       branches:
-      - ['\pf[KESTREL,shocked,question,Kestrel K1]Kestrel: ...Then you left, and came BACK? That''s worse.']
-      - ['\pf[KESTREL,smug,,Kestrel K1]Kestrel: Prove it.']
-      - ['\pf[KESTREL,angry,anger,Kestrel K1]Kestrel: Say something! Gran does that. The staring. I hate the staring.']
+      - - '\pf[KESTREL,shocked,question,Kestrel K1]Kestrel: ...Then you left, and
+          came BACK? That''s worse.'
+      - - '\pf[KESTREL,smug,,Kestrel K1]Kestrel: Prove it.'
+      - - '\pf[KESTREL,angry,anger,Kestrel K1]Kestrel: Say something! Gran does that.
+          The staring. I hate the staring.'
       cancel: 3
+    - if: $player.party.count { |p| p && !p.egg? } < 6 && !pfm?(:k1_deferred)
+      then:
+      - '\pf[KESTREL,smug,,Kestrel K1]Kestrel: I brought a full team of six. Want
+        to fight right now, or do you need time in the grass first?'
+      - choices:
+        - Let's battle now!
+        - Wait — let me catch a full team of six first.
+        branches:
+        - - '\pf[KESTREL,smug,,Kestrel K1]Kestrel: Suit yourself. Don''t cry about
+            the numbers.'
+        - - '\pf[KESTREL,neutral,,Kestrel K1]Kestrel: Smart. There''s wild Pokémon
+            north up the lane. Come talk to me when you''ve got six.'
+          - script: pfm_set(:k1_deferred)
+          - selfswitch:
+            - A
+            - true
+          - exit: true
+        cancel: 0
     - if: 'Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 1, can_lose: true)'
       then:
       - '\pf[KESTREL,shocked,shock,Kestrel K1]Kestrel: ...With the type disadvantage.'
-      - '\pf[KESTREL,angry,,Kestrel K1]Kestrel: Fine. You''re not a tourist. You''re a problem.'
-      - {script: 'pf_bond_add(:KESTREL, 1)'}
-      else: ['\pf[KESTREL,smug,,Kestrel K1]Kestrel: Boat fare: wasted.', '\pf[KESTREL,neutral,,Kestrel K1]Kestrel: ...Your partner didn''t quit, though. Mine would''ve
-          bitten me. Huh.']
-    - {heal: true}
+      - '\pf[KESTREL,angry,,Kestrel K1]Kestrel: Fine. You''re not a tourist. You''re
+        a problem.'
+      - script: pf_bond_add(:KESTREL, 1)
+      else:
+      - '\pf[KESTREL,smug,,Kestrel K1]Kestrel: Boat fare: wasted.'
+      - '\pf[KESTREL,neutral,,Kestrel K1]Kestrel: ...Your partner didn''t quit, though.
+        Mine would''ve bitten me. Huh.'
+    - heal: true
     - move:
         who: Juno (lab yard)
         route:
-        - graphic: [JUNO, 0, 2, 0]
-        - {opacity: 255}
+        - graphic:
+          - JUNO
+          - 0
+          - 2
+          - 0
+        - opacity: 255
         - through_on
         - down
         - down
         - through_off
         - face_player
         wait: true
-    - '\pf[JUNO,happy,sparkle,Juno (lab yard)]Juno: That was amazing! Both of you! We should have a team name!'
+    - '\pf[JUNO,happy,sparkle,Juno (lab yard)]Juno: That was amazing! Both of you!
+      We should have a team name!'
     - '\pf[KESTREL,deadpan,,Kestrel K1]Kestrel: There''s no team.'
-    - '\pf[JUNO,happy,,Juno (lab yard)]Juno: Team Compost! Because we break things down and make them better!'
+    - '\pf[JUNO,happy,,Juno (lab yard)]Juno: Team Compost! Because we break things
+      down and make them better!'
     - '\pf[KESTREL,deadpan,,Kestrel K1]Kestrel: I''m not in it.'
     - '\pf[JUNO,happy,,Juno (lab yard)]Juno: He''s in it.'
-    - anim: [Kestrel K1, 3]
+    - anim:
+      - Kestrel K1
+      - 3
     - move:
         who: Kestrel K1
         route:
@@ -664,265 +907,408 @@ events:
         - left
         - left
         - left
-        - {opacity: 0}
+        - opacity: 0
         wait: true
-    - switch: [CH1_K1_DONE, true]
+    - switch:
+      - CH1_K1_DONE
+      - true
     trigger: autorun
     move: fixed
-    graphic: {sprite: trainer_RIVAL1, dir: up}
-    cond: {switch: CH1_STARTER_GOT}
+    graphic:
+      sprite: trainer_RIVAL1
+      dir: up
+    cond:
+      switch: CH1_STARTER_GOT
+  - commands: *id001
+    trigger: action
+    move: fixed
+    graphic:
+      sprite: trainer_RIVAL1
+      dir: down
+    cond:
+      switch: CH1_STARTER_GOT
+      self: A
   - commands: []
     trigger: action
     move: fixed
-    cond: {switch: CH1_K1_DONE}
-  at: [51, 13]
+    cond:
+      switch: CH1_K1_DONE
+  at:
+  - 51
+  - 13
 - type: event
   name: Juno (lab yard)
   pages:
   - commands: []
     trigger: action
     move: fixed
-    cond: {switch: CH1_STARTER_GOT}
+    cond:
+      switch: CH1_STARTER_GOT
     through: true
   - commands:
     - if: '!pfm?(:juno_errand)'
       then:
-      - '\pf[JUNO,panic,,Juno (lab yard)]Juno: \PN! Mum''s Skwovet''s got out again. Biscuit. He''s gone to the Pruett orchard and I''m not— nobody''s supposed to
-        go in there.'
-      - '\pf[JUNO,neutral,,Juno (lab yard)]Juno: Will you come and look? Just LOOK. From the outside. I''ll show you the way.'
-      - {script: 'pfm_quest(:biscuit, "Biscuit", "Go with Juno to the old orchard on Windfall Row.")'}
-      - '\pf[JUNO,happy,,Juno (lab yard)]Juno: Up the lane, past the stile! I''ll be right behind you. Probably in front of you.'
-      - {script: 'pfm_set(:juno_errand)'}
-      - {script: 'pfm_juno_join(:errand, "Juno (lab yard)")'}
-      else: ['\pf[JUNO,happy]Juno: Up the lane, past the stile! Biscuit won''t wait. Biscuit never waits.']
+      - '\pf[JUNO,panic,,Juno (lab yard)]Juno: \PN! Mum''s Skwovet''s got out again.
+        Biscuit. He''s gone to the Pruett orchard and I''m not— nobody''s supposed
+        to go in there.'
+      - '\pf[JUNO,neutral,,Juno (lab yard)]Juno: Will you come and look? Just LOOK.
+        From the outside. I''ll show you the way.'
+      - script: pfm_quest(:biscuit, "Biscuit", "Go with Juno to the old orchard on
+          Windfall Row.")
+      - '\pf[JUNO,happy,,Juno (lab yard)]Juno: Up the lane, past the stile! I''ll
+        be right behind you. Probably in front of you.'
+      - script: pfm_set(:juno_errand)
+      - script: pfm_juno_join(:errand, "Juno (lab yard)")
+      else:
+      - '\pf[JUNO,happy]Juno: Up the lane, past the stile! Biscuit won''t wait. Biscuit
+        never waits.'
     trigger: action
     move: fixed
-    graphic: {sprite: JUNO, dir: down}
-    cond: {switch: CH1_K1_DONE}
+    graphic:
+      sprite: JUNO
+      dir: down
+    cond:
+      switch: CH1_K1_DONE
   - commands: []
     trigger: action
     move: fixed
-    cond: {switch: CH1_ORCHARD_DONE}
+    cond:
+      switch: CH1_ORCHARD_DONE
   - commands: []
     trigger: action
     move: fixed
-    cond: {self: B}
-  at: [53, 12]
+    cond:
+      self: B
+  at:
+  - 53
+  - 12
 - type: event
   name: Sendoff 1
   pages:
   - commands:
     - if: '!pfm?(:ch2_sendoff)'
       then:
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked across
-        it -- so you go round by the coast.'
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call you "darling"
-        and mean it about a third of the time.'
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two by post.'
-      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: I''m coming as far as Saltmere! Mum''s promised forty tarts to the Pageant crowd and I''m the cart!'
-      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Eighteen gyms. Start right here
+        in the Landing — Kaito Ren''s Accord Proving Ring is down on the east lane.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Fighting-type, fair into every
+        starter, level cap twenty. Earn Kaito''s seal first, then take the coastal
+        road to Saltmere.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Dorian Pell''s Playhouse is Gym
+        Two — six Pokémon, Meloetta and all. He''ll call you "darling" and mean it
+        about a third of the time.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Write to me. I mean it. Gale Post,
+        every town. If I don''t hear from you in a week I start Lecture Two by post.'
+      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: I''m coming as far as Saltmere! Mum''s
+        promised forty tarts to the Pageant crowd and I''m the cart!'
+      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: And I''ve wanted to see the Pageant
+        since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
       - '\pf[LARCH,deadpan,,Larch (sendoff)]Larch: They use salt.'
       - '\pf[JUNO,shocked,shock,Juno (sendoff)]Juno: ...Why would you tell me that.'
-      - {script: 'pfm_item(:TOWNMAP, 1)'}
-      - Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.
-      - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
-      - {script: 'pfm_set(:ch2_sendoff)'}
-      - {script: 'pbSetSelfSwitch(%EV[Larch (sendoff)]%, "A", true)'}
-      - {script: 'pbSetSelfSwitch(%EV[Juno (sendoff)]%, "A", true)'}
-      - {script: 'pfm_juno_join(:saltmere)'}
+      - script: pfm_item(:TOWNMAP, 1)
+      - Larch has drawn a skull on the Glassed Orchard, a skull on the forest road,
+        and a smaller skull on her own kettle.
+      - script: pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge
+          in Saltmere, west along the coast.")
+      - script: pfm_set(:ch2_sendoff)
+      - script: pbSetSelfSwitch(%EV[Larch (sendoff)]%, "A", true)
+      - script: pbSetSelfSwitch(%EV[Juno (sendoff)]%, "A", true)
+      - script: pfm_juno_join(:saltmere)
     trigger: touch
     move: fixed
     cond:
-      var: [STORY_CHAPTER, 2]
-  at: [32, 4]
+      var:
+      - STORY_CHAPTER
+      - 2
+  at:
+  - 32
+  - 4
 - type: event
   name: Sendoff 2
   pages:
   - commands:
     - if: '!pfm?(:ch2_sendoff)'
       then:
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked across
-        it -- so you go round by the coast.'
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call you "darling"
-        and mean it about a third of the time.'
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two by post.'
-      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: I''m coming as far as Saltmere! Mum''s promised forty tarts to the Pageant crowd and I''m the cart!'
-      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Eighteen gyms. Start right here
+        in the Landing — Kaito Ren''s Accord Proving Ring is down on the east lane.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Fighting-type, fair into every
+        starter, level cap twenty. Earn Kaito''s seal first, then take the coastal
+        road to Saltmere.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Dorian Pell''s Playhouse is Gym
+        Two — six Pokémon, Meloetta and all. He''ll call you "darling" and mean it
+        about a third of the time.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Write to me. I mean it. Gale Post,
+        every town. If I don''t hear from you in a week I start Lecture Two by post.'
+      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: I''m coming as far as Saltmere! Mum''s
+        promised forty tarts to the Pageant crowd and I''m the cart!'
+      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: And I''ve wanted to see the Pageant
+        since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
       - '\pf[LARCH,deadpan,,Larch (sendoff)]Larch: They use salt.'
       - '\pf[JUNO,shocked,shock,Juno (sendoff)]Juno: ...Why would you tell me that.'
-      - {script: 'pfm_item(:TOWNMAP, 1)'}
-      - Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.
-      - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
-      - {script: 'pfm_set(:ch2_sendoff)'}
-      - {script: 'pbSetSelfSwitch(%EV[Larch (sendoff)]%, "A", true)'}
-      - {script: 'pbSetSelfSwitch(%EV[Juno (sendoff)]%, "A", true)'}
-      - {script: 'pfm_juno_join(:saltmere)'}
+      - script: pfm_item(:TOWNMAP, 1)
+      - Larch has drawn a skull on the Glassed Orchard, a skull on the forest road,
+        and a smaller skull on her own kettle.
+      - script: pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge
+          in Saltmere, west along the coast.")
+      - script: pfm_set(:ch2_sendoff)
+      - script: pbSetSelfSwitch(%EV[Larch (sendoff)]%, "A", true)
+      - script: pbSetSelfSwitch(%EV[Juno (sendoff)]%, "A", true)
+      - script: pfm_juno_join(:saltmere)
     trigger: touch
     move: fixed
     cond:
-      var: [STORY_CHAPTER, 2]
-  at: [33, 4]
+      var:
+      - STORY_CHAPTER
+      - 2
+  at:
+  - 33
+  - 4
 - type: event
   name: Sendoff 3
   pages:
   - commands:
     - if: '!pfm?(:ch2_sendoff)'
       then:
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked across
-        it -- so you go round by the coast.'
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call you "darling"
-        and mean it about a third of the time.'
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two by post.'
-      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: I''m coming as far as Saltmere! Mum''s promised forty tarts to the Pageant crowd and I''m the cart!'
-      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Eighteen gyms. Start right here
+        in the Landing — Kaito Ren''s Accord Proving Ring is down on the east lane.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Fighting-type, fair into every
+        starter, level cap twenty. Earn Kaito''s seal first, then take the coastal
+        road to Saltmere.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Dorian Pell''s Playhouse is Gym
+        Two — six Pokémon, Meloetta and all. He''ll call you "darling" and mean it
+        about a third of the time.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Write to me. I mean it. Gale Post,
+        every town. If I don''t hear from you in a week I start Lecture Two by post.'
+      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: I''m coming as far as Saltmere! Mum''s
+        promised forty tarts to the Pageant crowd and I''m the cart!'
+      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: And I''ve wanted to see the Pageant
+        since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
       - '\pf[LARCH,deadpan,,Larch (sendoff)]Larch: They use salt.'
       - '\pf[JUNO,shocked,shock,Juno (sendoff)]Juno: ...Why would you tell me that.'
-      - {script: 'pfm_item(:TOWNMAP, 1)'}
-      - Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.
-      - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
-      - {script: 'pfm_set(:ch2_sendoff)'}
-      - {script: 'pbSetSelfSwitch(%EV[Larch (sendoff)]%, "A", true)'}
-      - {script: 'pbSetSelfSwitch(%EV[Juno (sendoff)]%, "A", true)'}
-      - {script: 'pfm_juno_join(:saltmere)'}
+      - script: pfm_item(:TOWNMAP, 1)
+      - Larch has drawn a skull on the Glassed Orchard, a skull on the forest road,
+        and a smaller skull on her own kettle.
+      - script: pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge
+          in Saltmere, west along the coast.")
+      - script: pfm_set(:ch2_sendoff)
+      - script: pbSetSelfSwitch(%EV[Larch (sendoff)]%, "A", true)
+      - script: pbSetSelfSwitch(%EV[Juno (sendoff)]%, "A", true)
+      - script: pfm_juno_join(:saltmere)
     trigger: touch
     move: fixed
     cond:
-      var: [STORY_CHAPTER, 2]
-  at: [34, 4]
+      var:
+      - STORY_CHAPTER
+      - 2
+  at:
+  - 34
+  - 4
 - type: event
   name: Sendoff 4
   pages:
   - commands:
     - if: '!pfm?(:ch2_sendoff)'
       then:
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked across
-        it -- so you go round by the coast.'
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call you "darling"
-        and mean it about a third of the time.'
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two by post.'
-      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: I''m coming as far as Saltmere! Mum''s promised forty tarts to the Pageant crowd and I''m the cart!'
-      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Eighteen gyms. Start right here
+        in the Landing — Kaito Ren''s Accord Proving Ring is down on the east lane.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Fighting-type, fair into every
+        starter, level cap twenty. Earn Kaito''s seal first, then take the coastal
+        road to Saltmere.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Dorian Pell''s Playhouse is Gym
+        Two — six Pokémon, Meloetta and all. He''ll call you "darling" and mean it
+        about a third of the time.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Write to me. I mean it. Gale Post,
+        every town. If I don''t hear from you in a week I start Lecture Two by post.'
+      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: I''m coming as far as Saltmere! Mum''s
+        promised forty tarts to the Pageant crowd and I''m the cart!'
+      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: And I''ve wanted to see the Pageant
+        since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
       - '\pf[LARCH,deadpan,,Larch (sendoff)]Larch: They use salt.'
       - '\pf[JUNO,shocked,shock,Juno (sendoff)]Juno: ...Why would you tell me that.'
-      - {script: 'pfm_item(:TOWNMAP, 1)'}
-      - Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.
-      - {script: 'pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge in Saltmere, west along the coast.")'}
-      - {script: 'pfm_set(:ch2_sendoff)'}
-      - {script: 'pbSetSelfSwitch(%EV[Larch (sendoff)]%, "A", true)'}
-      - {script: 'pbSetSelfSwitch(%EV[Juno (sendoff)]%, "A", true)'}
-      - {script: 'pfm_juno_join(:saltmere)'}
+      - script: pfm_item(:TOWNMAP, 1)
+      - Larch has drawn a skull on the Glassed Orchard, a skull on the forest road,
+        and a smaller skull on her own kettle.
+      - script: pfm_quest(:eighteen_roads, "Eighteen Roads", "Earn the first badge
+          in Saltmere, west along the coast.")
+      - script: pfm_set(:ch2_sendoff)
+      - script: pbSetSelfSwitch(%EV[Larch (sendoff)]%, "A", true)
+      - script: pbSetSelfSwitch(%EV[Juno (sendoff)]%, "A", true)
+      - script: pfm_juno_join(:saltmere)
     trigger: touch
     move: fixed
     cond:
-      var: [STORY_CHAPTER, 2]
-  at: [35, 4]
+      var:
+      - STORY_CHAPTER
+      - 2
+  at:
+  - 35
+  - 4
 - type: event
   name: Larch (sendoff)
   pages:
   - commands: []
     trigger: action
     move: fixed
-  - commands: ['\pf[LARCH,neutral]Larch: Off you go. Lecture Two is already drafted.']
+  - commands:
+    - '\pf[LARCH,neutral]Larch: Off you go. Lecture Two is already drafted.'
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_PROFESSOR, dir: down}
+    graphic:
+      sprite: trainer_PROFESSOR
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 2]
+      var:
+      - STORY_CHAPTER
+      - 2
   - commands: []
     trigger: action
     move: fixed
-    cond: {self: A}
-  at: [38, 6]
+    cond:
+      self: A
+  at:
+  - 38
+  - 6
 - type: event
   name: Juno (sendoff)
   pages:
   - commands: []
     trigger: action
     move: fixed
-  - commands: ['\pf[JUNO,happy]Juno: Saltmere! Forty tarts! A PAGEANT!']
+  - commands:
+    - '\pf[JUNO,happy]Juno: Saltmere! Forty tarts! A PAGEANT!'
     trigger: action
     move: fixed
-    graphic: {sprite: JUNO, dir: down}
+    graphic:
+      sprite: JUNO
+      dir: down
     cond:
-      var: [STORY_CHAPTER, 2]
+      var:
+      - STORY_CHAPTER
+      - 2
   - commands: []
     trigger: action
     move: fixed
-    cond: {self: A}
-  at: [31, 3]
+    cond:
+      self: A
+  at:
+  - 31
+  - 3
 - type: event
   name: Wenna Hale
   pages:
   - commands:
     - if: '!pfm?(:wenna_tart)'
-      then: &id001
-      - '\pf[WENNA,happy]Wenna: Tarts! Bramble tarts! Last of the— oh. You came off the ferry.'
-      - '\pf[WENNA,shocked]Wenna: You''re the one Imelda''s been pacing about. Look at you. You''re a coat hanger with a bag.'
-      - '\pf[WENNA,happy]Wenna: Eat this. No, don''t pay me. Eat it where I can see you.'
-      - {script: 'pfm_item(:BRAMBLETART, 1, "Bramble Tart")'}
+      then: &id002
+      - '\pf[WENNA,happy]Wenna: Tarts! Bramble tarts! Last of the— oh. You came off
+        the ferry.'
+      - '\pf[WENNA,shocked]Wenna: You''re the one Imelda''s been pacing about. Look
+        at you. You''re a coat hanger with a bag.'
+      - '\pf[WENNA,happy]Wenna: Eat this. No, don''t pay me. Eat it where I can see
+        you.'
+      - script: pfm_item(:BRAMBLETART, 1, "Bramble Tart")
       - Restores 30 HP. Still warm. Tastes like somebody's kitchen.
-      - '\pf[WENNA,neutral]Wenna: My Juno works up at the station. Talks like a kettle. You''ll like her. Everyone does, it''s exhausting.'
-      - '\pf[WENNA,neutral]Wenna: And take Juno''s old Pokégear. She''s upgraded. You''ll want a map and a phone in this place.'
-      - {script: $player.has_pokegear = true}
+      - '\pf[WENNA,neutral]Wenna: My Juno works up at the station. Talks like a kettle.
+        You''ll like her. Everyone does, it''s exhausting.'
+      - '\pf[WENNA,neutral]Wenna: And take Juno''s old Pokégear. She''s upgraded.
+        You''ll want a map and a phone in this place.'
+      - script: $player.has_pokegear = true
       - \PN received a Pokégear!
-      - {script: 'pfm_set(:wenna_tart)'}
-      else: ['\pf[WENNA,neutral]Wenna: My Juno works up at the station. Talks like a kettle. You''ll like her. Everyone does, it''s exhausting.']
+      - script: pfm_set(:wenna_tart)
+      else:
+      - '\pf[WENNA,neutral]Wenna: My Juno works up at the station. Talks like a kettle.
+        You''ll like her. Everyone does, it''s exhausting.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 19, dir: down}
+    graphic:
+      sprite: NPC 19
+      dir: down
   - commands:
     - if: '!pfm?(:wenna_tart)'
-      then: *id001
-      else: ['\pf[WENNA,happy]Wenna: She named your little group? Of course she did. She named the kettle.']
+      then: *id002
+      else:
+      - '\pf[WENNA,happy]Wenna: She named your little group? Of course she did. She
+        named the kettle.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 19, dir: down}
-    cond: {switch: CH1_STARTER_GOT}
+    graphic:
+      sprite: NPC 19
+      dir: down
+    cond:
+      switch: CH1_STARTER_GOT
   - commands:
     - if: '!pfm?(:wenna_tart)'
-      then: *id001
+      then: *id002
     - if: '!$game_self_switches[[523, 0, ''BISCUIT'']]'
       then:
       - (Biscuit hops off your head and into Wenna's apron pocket. He rattles.)
-      - '\pf[WENNA,happy]Wenna: Oh, you wretched animal. Thank you. Both of you. Here. And another tart, for the nerves. Mine.'
-      - {script: 'pfm_item(:ORANBERRY, 3)'}
-      - {script: 'pfm_quest_done(:biscuit)'}
-      - {script: '$game_self_switches[[523, 0, ''BISCUIT'']] = true'}
-      - '\pf[WENNA,neutral]Wenna: Now. It''s getting dark, you''ve glass in your hair, and the inn''s full of people with nowhere to be.'
-      - 'Wenna: You''re sleeping here tonight. That wasn''t a question. I don''t do questions after sundown.'
-      - '\pf[JUNO,happy]Juno: You can have my bed! I''ll take the hayloft. I always take the hayloft when we have guests.'
+      - '\pf[WENNA,happy]Wenna: Oh, you wretched animal. Thank you. Both of you. Here.
+        And another tart, for the nerves. Mine.'
+      - script: pfm_item(:ORANBERRY, 3)
+      - script: pfm_quest_done(:biscuit)
+      - script: $game_self_switches[[523, 0, 'BISCUIT']] = true
+      - '\pf[WENNA,neutral]Wenna: Now. It''s getting dark, you''ve glass in your hair,
+        and the inn''s full of people with nowhere to be.'
+      - 'Wenna: You''re sleeping here tonight. That wasn''t a question. I don''t do
+        questions after sundown.'
+      - '\pf[JUNO,happy]Juno: You can have my bed! I''ll take the hayloft. I always
+        take the hayloft when we have guests.'
       - 'Juno: We''ve never had guests. I''m very excited about the hayloft.'
       - '\pf[COLL,deadpan,,Coll Hale]Coll: Hayloft''s got a Skiddo in it.'
       - 'Juno: I''m excited about the Skiddo.'
-      - '\pf[WENNA,happy]Wenna: Supper''s whenever you come in. Coll made the bed, so it''s made badly. But it''s made.'
-      - 'OBJECTIVE: Sleep at the Hale Farmhouse. (Nobody takes the Strand Road west after dark.)'
-      - {script: 'pfm_set(:biscuit_reward)'}
+      - '\pf[WENNA,happy]Wenna: Supper''s whenever you come in. Coll made the bed,
+        so it''s made badly. But it''s made.'
+      - 'OBJECTIVE: Sleep at the Hale Farmhouse. (Nobody takes the Strand Road west
+        after dark.)'
+      - script: pfm_set(:biscuit_reward)
       else:
       - if: $game_variables[102] < 2
-        then: ['\pf[WENNA,neutral]Wenna: Going up to the lighthouse? Give Hesper my love, and don''t let her give you any back. Bed''s yours whenever.']
-        else: ['\pf[WENNA,sad]Wenna: She told me about the orchard. That was the Pruetts'' place. They had apples when I was a girl.']
+        then:
+        - '\pf[WENNA,neutral]Wenna: Going up to the lighthouse? Give Hesper my love,
+          and don''t let her give you any back. Bed''s yours whenever.'
+        else:
+        - '\pf[WENNA,sad]Wenna: She told me about the orchard. That was the Pruetts''
+          place. They had apples when I was a girl.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 19, dir: down}
-    cond: {switch: CH1_ORCHARD_DONE}
-  at: [39, 44]
+    graphic:
+      sprite: NPC 19
+      dir: down
+    cond:
+      switch: CH1_ORCHARD_DONE
+  at:
+  - 39
+  - 44
 - type: event
   name: Coll Hale
   pages:
-  - commands: ['\pf[COLL,neutral]Coll: Mm. Ferry child.', '\pf[COLL,neutral]Coll: Farm''s up the lane if you need a bed. Wenna''ll say the same but with more words.',
-      '\pf[COLL,deadpan]Coll: ...Did she give you a tart? Then you''re family. That''s how it works. I didn''t make the rules.']
+  - commands:
+    - '\pf[COLL,neutral]Coll: Mm. Ferry child.'
+    - '\pf[COLL,neutral]Coll: Farm''s up the lane if you need a bed. Wenna''ll say
+      the same but with more words.'
+    - '\pf[COLL,deadpan]Coll: ...Did she give you a tart? Then you''re family. That''s
+      how it works. I didn''t make the rules.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 03, dir: down}
+    graphic:
+      sprite: NPC 03
+      dir: down
   - commands:
     - if: $game_self_switches[[523, 0, 'BISCUIT']] && $game_variables[102] < 2
-      then: ['\pf[COLL,neutral]Coll: Skiddo''s called Parsnip. Second Parsnip. First one was a Mudbray. Juno doesn''t hold with new names.']
-      else: ['\pf[COLL,neutral]Coll: Orchard went glass the same week my hens stopped laying. Don''t know that it''s connected. Don''t know that it isn''t.']
+      then:
+      - '\pf[COLL,neutral]Coll: Skiddo''s called Parsnip. Second Parsnip. First one
+        was a Mudbray. Juno doesn''t hold with new names.'
+      else:
+      - '\pf[COLL,neutral]Coll: Orchard went glass the same week my hens stopped laying.
+        Don''t know that it''s connected. Don''t know that it isn''t.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 03, dir: down}
-    cond: {switch: CH1_ORCHARD_DONE}
-  at: [41, 45]
+    graphic:
+      sprite: NPC 03
+      dir: down
+    cond:
+      switch: CH1_ORCHARD_DONE
+  at:
+  - 41
+  - 45
 - type: event
   name: HiddenItem tart stall
   pages:
@@ -930,14 +1316,19 @@ events:
     - if: pbItemBall(:ORANBERRY)
       then:
       - It rolled off the stall. Finders keepers is an old harbor law.
-      - selfswitch: [A, true]
+      - selfswitch:
+        - A
+        - true
     trigger: action
     move: fixed
   - commands: []
     trigger: action
     move: fixed
-    cond: {self: A}
-  at: [37, 43]
+    cond:
+      self: A
+  at:
+  - 37
+  - 43
 - type: event
   name: HiddenItem breakwater
   pages:
@@ -945,14 +1336,19 @@ events:
     - if: pbItemBall(:PEARL)
       then:
       - Stuck in a mooring ring. The sea was saving it.
-      - selfswitch: [A, true]
+      - selfswitch:
+        - A
+        - true
     trigger: action
     move: fixed
   - commands: []
     trigger: action
     move: fixed
-    cond: {self: A}
-  at: [52, 46]
+    cond:
+      self: A
+  at:
+  - 52
+  - 46
 - type: event
   name: Wingull (rocks)
   pages:
@@ -961,23 +1357,33 @@ events:
     move: fixed
   - commands:
     - The Wingull eyes you. It has a bottle cap in its beak and is very proud of it.
-    - choices: [Hold out a Bramble Tart crumb., Just pick it up.]
+    - choices:
+      - Hold out a Bramble Tart crumb.
+      - Just pick it up.
       branches:
-      - [It hops onto your arm. It keeps the bottle cap.]
-      - [It bites you. Then it hops onto your arm anyway.]
+      - - It hops onto your arm. It keeps the bottle cap.
+      - - It bites you. Then it hops onto your arm anyway.
       cancel: 0
-    - {script: 'pfm_set(:wingull_found)'}
-    - selfswitch: [B, true]
+    - script: pfm_set(:wingull_found)
+    - selfswitch:
+      - B
+      - true
     trigger: action
     move: fixed
-    graphic: {sprite: Followers/WINGULL, dir: down}
-    cond: {self: A}
+    graphic:
+      sprite: Followers/WINGULL
+      dir: down
+    cond:
+      self: A
     step_anime: true
   - commands: []
     trigger: action
     move: fixed
-    cond: {self: B}
-  at: [19, 47]
+    cond:
+      self: B
+  at:
+  - 19
+  - 47
 - type: event
   name: Quay lamp 1
   pages:
@@ -985,20 +1391,31 @@ events:
     - if: pfm_has?(:LAMPTAPER) && !pfm?(:lamps_done)
       then:
       - You light it. The flame is small and yellow and smells of whale oil.
-      - selfswitch: [A, true]
-      - {script: 'n = pfm_add(:lamps)
+      - selfswitch:
+        - A
+        - true
+      - script: 'n = pfm_add(:lamps)
 
-          pbMessage(_INTL("({1} of 6 lit.)", n))'}
-      else: [An old oil lamp on an iron post. Cold. The new Meridian pole beside it hums.]
+          pbMessage(_INTL("({1} of 6 lit.)", n))'
+      else:
+      - An old oil lamp on an iron post. Cold. The new Meridian pole beside it hums.
     trigger: action
     move: fixed
-    graphic: {tile: 17911, dir: down}
-  - commands: ['The old lamp burns, small and yellow.']
+    graphic:
+      tile: 17911
+      dir: down
+  - commands:
+    - The old lamp burns, small and yellow.
     trigger: action
     move: fixed
-    cond: {self: A}
-    graphic: {tile: 17912, dir: down}
-  at: [22, 46]
+    cond:
+      self: A
+    graphic:
+      tile: 17912
+      dir: down
+  at:
+  - 22
+  - 46
 - type: event
   name: Quay lamp 2
   pages:
@@ -1006,20 +1423,31 @@ events:
     - if: pfm_has?(:LAMPTAPER) && !pfm?(:lamps_done)
       then:
       - You light it. The flame is small and yellow and smells of whale oil.
-      - selfswitch: [A, true]
-      - {script: 'n = pfm_add(:lamps)
+      - selfswitch:
+        - A
+        - true
+      - script: 'n = pfm_add(:lamps)
 
-          pbMessage(_INTL("({1} of 6 lit.)", n))'}
-      else: [An old oil lamp on an iron post. Cold. The new Meridian pole beside it hums.]
+          pbMessage(_INTL("({1} of 6 lit.)", n))'
+      else:
+      - An old oil lamp on an iron post. Cold. The new Meridian pole beside it hums.
     trigger: action
     move: fixed
-    graphic: {tile: 17911, dir: down}
-  - commands: ['The old lamp burns, small and yellow.']
+    graphic:
+      tile: 17911
+      dir: down
+  - commands:
+    - The old lamp burns, small and yellow.
     trigger: action
     move: fixed
-    cond: {self: A}
-    graphic: {tile: 17912, dir: down}
-  at: [29, 41]
+    cond:
+      self: A
+    graphic:
+      tile: 17912
+      dir: down
+  at:
+  - 29
+  - 41
 - type: event
   name: Quay lamp 3
   pages:
@@ -1027,20 +1455,31 @@ events:
     - if: pfm_has?(:LAMPTAPER) && !pfm?(:lamps_done)
       then:
       - You light it. The flame is small and yellow and smells of whale oil.
-      - selfswitch: [A, true]
-      - {script: 'n = pfm_add(:lamps)
+      - selfswitch:
+        - A
+        - true
+      - script: 'n = pfm_add(:lamps)
 
-          pbMessage(_INTL("({1} of 6 lit.)", n))'}
-      else: [An old oil lamp on an iron post. Cold. The new Meridian pole beside it hums.]
+          pbMessage(_INTL("({1} of 6 lit.)", n))'
+      else:
+      - An old oil lamp on an iron post. Cold. The new Meridian pole beside it hums.
     trigger: action
     move: fixed
-    graphic: {tile: 17911, dir: down}
-  - commands: ['The old lamp burns, small and yellow.']
+    graphic:
+      tile: 17911
+      dir: down
+  - commands:
+    - The old lamp burns, small and yellow.
     trigger: action
     move: fixed
-    cond: {self: A}
-    graphic: {tile: 17912, dir: down}
-  at: [37, 40]
+    cond:
+      self: A
+    graphic:
+      tile: 17912
+      dir: down
+  at:
+  - 37
+  - 40
 - type: event
   name: Quay lamp 4
   pages:
@@ -1048,20 +1487,31 @@ events:
     - if: pfm_has?(:LAMPTAPER) && !pfm?(:lamps_done)
       then:
       - You light it. The flame is small and yellow and smells of whale oil.
-      - selfswitch: [A, true]
-      - {script: 'n = pfm_add(:lamps)
+      - selfswitch:
+        - A
+        - true
+      - script: 'n = pfm_add(:lamps)
 
-          pbMessage(_INTL("({1} of 6 lit.)", n))'}
-      else: [An old oil lamp on an iron post. Cold. The new Meridian pole beside it hums.]
+          pbMessage(_INTL("({1} of 6 lit.)", n))'
+      else:
+      - An old oil lamp on an iron post. Cold. The new Meridian pole beside it hums.
     trigger: action
     move: fixed
-    graphic: {tile: 17911, dir: down}
-  - commands: ['The old lamp burns, small and yellow.']
+    graphic:
+      tile: 17911
+      dir: down
+  - commands:
+    - The old lamp burns, small and yellow.
     trigger: action
     move: fixed
-    cond: {self: A}
-    graphic: {tile: 17912, dir: down}
-  at: [46, 46]
+    cond:
+      self: A
+    graphic:
+      tile: 17912
+      dir: down
+  at:
+  - 46
+  - 46
 - type: event
   name: Quay lamp 5
   pages:
@@ -1069,20 +1519,31 @@ events:
     - if: pfm_has?(:LAMPTAPER) && !pfm?(:lamps_done)
       then:
       - You light it. The flame is small and yellow and smells of whale oil.
-      - selfswitch: [A, true]
-      - {script: 'n = pfm_add(:lamps)
+      - selfswitch:
+        - A
+        - true
+      - script: 'n = pfm_add(:lamps)
 
-          pbMessage(_INTL("({1} of 6 lit.)", n))'}
-      else: [An old oil lamp on an iron post. Cold. The new Meridian pole beside it hums.]
+          pbMessage(_INTL("({1} of 6 lit.)", n))'
+      else:
+      - An old oil lamp on an iron post. Cold. The new Meridian pole beside it hums.
     trigger: action
     move: fixed
-    graphic: {tile: 17911, dir: down}
-  - commands: ['The old lamp burns, small and yellow.']
+    graphic:
+      tile: 17911
+      dir: down
+  - commands:
+    - The old lamp burns, small and yellow.
     trigger: action
     move: fixed
-    cond: {self: A}
-    graphic: {tile: 17912, dir: down}
-  at: [51, 41]
+    cond:
+      self: A
+    graphic:
+      tile: 17912
+      dir: down
+  at:
+  - 51
+  - 41
 - type: event
   name: Quay lamp 6
   pages:
@@ -1090,137 +1551,197 @@ events:
     - if: pfm_has?(:LAMPTAPER) && !pfm?(:lamps_done)
       then:
       - You light it. The flame is small and yellow and smells of whale oil.
-      - selfswitch: [A, true]
-      - {script: 'n = pfm_add(:lamps)
+      - selfswitch:
+        - A
+        - true
+      - script: 'n = pfm_add(:lamps)
 
-          pbMessage(_INTL("({1} of 6 lit.)", n))'}
-      else: [An old oil lamp on an iron post. Cold. The new Meridian pole beside it hums.]
+          pbMessage(_INTL("({1} of 6 lit.)", n))'
+      else:
+      - An old oil lamp on an iron post. Cold. The new Meridian pole beside it hums.
     trigger: action
     move: fixed
-    graphic: {tile: 17911, dir: down}
-  - commands: ['The old lamp burns, small and yellow.']
+    graphic:
+      tile: 17911
+      dir: down
+  - commands:
+    - The old lamp burns, small and yellow.
     trigger: action
     move: fixed
-    cond: {self: A}
-    graphic: {tile: 17912, dir: down}
-  at: [30, 46]
+    cond:
+      self: A
+    graphic:
+      tile: 17912
+      dir: down
+  at:
+  - 30
+  - 46
 - type: event
   name: Girl with Wingull
   pages:
   - commands:
     - if: pfm?(:wingull_back)
-      then: ['Girl: Captain Edda''s grounded. She doesn''t know what that means. Neither do I.']
+      then:
+      - 'Girl: Captain Edda''s grounded. She doesn''t know what that means. Neither
+        do I.'
       else:
       - if: pfm?(:wingull_found)
         then:
-        - 'Girl: CAPTAIN! You''re in so much trouble. Here, ferry person, she wants you to have this.'
-        - The Wingull drops the bottle cap at your feet, then changes its mind and takes it back.
-        - {script: 'pfm_item(:SHARPBEAK, 1)'}
+        - 'Girl: CAPTAIN! You''re in so much trouble. Here, ferry person, she wants
+          you to have this.'
+        - The Wingull drops the bottle cap at your feet, then changes its mind and
+          takes it back.
+        - script: pfm_item(:SHARPBEAK, 1)
         - A Wingull's idea of a fair trade.
         - '\pf[EDDA,deadpan,,Captain Edda]Edda: ...What did she call that bird?'
-        - {script: 'pfm_set(:wingull_back)'}
-        - {script: 'pfm_quest_done(:wingull)'}
-        - {script: 'pbSetSelfSwitch(%EV[Wingull (with girl)]%, "A", true)'}
+        - script: pfm_set(:wingull_back)
+        - script: pfm_quest_done(:wingull)
+        - script: pbSetSelfSwitch(%EV[Wingull (with girl)]%, "A", true)
         else:
         - if: pfm_quest?(:wingull)
-          then: ['Girl: She''s on the lighthouse rocks! I''m not allowed there! You''re allowed everywhere, you''re a ferry person!']
+          then:
+          - 'Girl: She''s on the lighthouse rocks! I''m not allowed there! You''re
+            allowed everywhere, you''re a ferry person!'
           else:
           - if: $game_switches[@@PRO_SCANNED_NULL] && pfm?(:wingull_talked)
             then:
-            - 'Girl: Captain Edda flew off! The gate went BING and she got scared! She''s on the lighthouse rocks and I''m not allowed there!'
-            - {script: 'pfm_quest(:wingull, "Captain Edda", "Find the Wingull on the lighthouse rocks.")'}
-            - {script: 'pbSetSelfSwitch(%EV[Wingull (rocks)]%, "A", true)'}
+            - 'Girl: Captain Edda flew off! The gate went BING and she got scared!
+              She''s on the lighthouse rocks and I''m not allowed there!'
+            - script: pfm_quest(:wingull, "Captain Edda", "Find the Wingull on the
+                lighthouse rocks.")
+            - script: pbSetSelfSwitch(%EV[Wingull (rocks)]%, "A", true)
             else:
-            - 'Girl: She''s called Captain Edda. The real Captain Edda doesn''t know. Don''t tell her.'
-            - {script: 'pfm_set(:wingull_talked)'}
+            - 'Girl: She''s called Captain Edda. The real Captain Edda doesn''t know.
+              Don''t tell her.'
+            - script: pfm_set(:wingull_talked)
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 16, dir: down}
-  at: [27, 45]
+    graphic:
+      sprite: NPC 16
+      dir: down
+  at:
+  - 27
+  - 45
 - type: event
   name: Wingull (with girl)
   pages:
   - commands: []
     trigger: action
     move: fixed
-  - commands: [The Wingull has a bottle cap. It is not sharing.]
+  - commands:
+    - The Wingull has a bottle cap. It is not sharing.
     trigger: action
     move: fixed
-    graphic: {sprite: Followers/WINGULL, dir: left}
-    cond: {self: A}
+    graphic:
+      sprite: Followers/WINGULL
+      dir: left
+    cond:
+      self: A
     step_anime: true
-  at: [28, 45]
+  at:
+  - 28
+  - 45
 - type: event
   name: Lamplighter
   pages:
   - commands:
     - if: pfm?(:lamps_done)
-      then: ['Lamplighter: Forty years. And the gulls came to mine. That''ll do.']
+      then:
+      - 'Lamplighter: Forty years. And the gulls came to mine. That''ll do.'
       else:
       - if: pfm_count(:lamps) >= 6
         then:
-        - {script: pfm_dusk(30)}
-        - Dusk. Above the six small yellow flames, the Meridian lamps switch on, white and humming.
+        - script: pfm_dusk(30)
+        - Dusk. Above the six small yellow flames, the Meridian lamps switch on, white
+          and humming.
         - 'Lamplighter: There. Look at that. You can hardly see mine under theirs.'
-        - 'Lamplighter: ...But the gulls came to mine. Did you see? Here. I won''t need it.'
-        - {script: 'pfm_item(:CHARCOAL, 1)'}
+        - 'Lamplighter: ...But the gulls came to mine. Did you see? Here. I won''t
+          need it.'
+        - script: pfm_item(:CHARCOAL, 1)
         - It kept a harbor lit for forty years.
-        - {script: pfm_day(30)}
-        - {script: 'pfm_set(:lamps_done)'}
-        - {script: 'pfm_quest_done(:last_round)'}
+        - script: pfm_day(30)
+        - script: pfm_set(:lamps_done)
+        - script: pfm_quest_done(:last_round)
         else:
         - if: pfm_quest?(:last_round)
           then:
           - 'Lamplighter: Six lamps on the quay. The proper way. Off you go.'
-          - {script: 'pbMessage(_INTL("({1} of 6 lit.)", pfm_count(:lamps)))'}
+          - script: pbMessage(_INTL("({1} of 6 lit.)", pfm_count(:lamps)))
           else:
           - if: pfm?(:lamp_talked)
             then:
-            - 'Lamplighter: The pole lights itself tonight. Do an old man a kindness? Light the six quay lamps by hand, the proper way. Last time anyone will.'
-            - {script: 'pfm_item(:LAMPTAPER, 1, "Lamplighter''s Taper")'}
-            - {script: 'pfm_quest(:last_round, "The Last Round", "Light the six old lamps along the quay (0/6).")'}
+            - 'Lamplighter: The pole lights itself tonight. Do an old man a kindness?
+              Light the six quay lamps by hand, the proper way. Last time anyone will.'
+            - script: pfm_item(:LAMPTAPER, 1, "Lamplighter's Taper")
+            - script: pfm_quest(:last_round, "The Last Round", "Light the six old
+                lamps along the quay (0/6).")
             else:
-            - 'Lamplighter: Forty years I''ve lit this quay. Now a pole does it. The pole doesn''t know the fishwives'' names.'
-            - {script: 'pfm_set(:lamp_talked)'}
+            - 'Lamplighter: Forty years I''ve lit this quay. Now a pole does it. The
+              pole doesn''t know the fishwives'' names.'
+            - script: pfm_set(:lamp_talked)
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 10, dir: down}
-  at: [30, 43]
+    graphic:
+      sprite: NPC 10
+      dir: down
+  at:
+  - 30
+  - 43
 - type: event
   name: Harbor Crier
   pages:
-  - commands: ['Crier: Hear ye! The Strait is closed! The Festival of Champions proceeds as planned, in the autumn, by grace of the Sovereign!', 'Crier: ...I don''t
-        know how both of those are true either. I just read the card.']
+  - commands:
+    - 'Crier: Hear ye! The Strait is closed! The Festival of Champions proceeds as
+      planned, in the autumn, by grace of the Sovereign!'
+    - 'Crier: ...I don''t know how both of those are true either. I just read the
+      card.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 01, dir: down}
-  at: [30, 28]
+    graphic:
+      sprite: NPC 01
+      dir: down
+  at:
+  - 30
+  - 28
 - type: sign
   name: Town sign
   post: false
   text: FERROW'S LANDING — Elowen's Door on the Sea. Pop. 212 and one lighthouse.
-  at: [35, 9]
+  at:
+  - 35
+  - 9
 - type: sign
   name: Lane sign
   post: false
-  text: ↑ Tidewatch Station (Prof. I. Larch) · → Hale's Bramble · ← Lighthouse (KEEP OUT. THIS MEANS YOU, KESTREL.)
-  at: [28, 34]
+  text: ↑ Tidewatch Station (Prof. I. Larch) · → Hale's Bramble · ← Lighthouse (KEEP
+    OUT. THIS MEANS YOU, KESTREL.)
+  at:
+  - 28
+  - 34
 - type: sign
   name: Notice board
   post: false
-  text: '"LOST: one Skwovet, answers to Biscuit. Last seen heading for the old Pruett orchard. Do NOT follow it in. — W. Hale"'
-  at: [27, 27]
+  text: '"LOST: one Skwovet, answers to Biscuit. Last seen heading for the old Pruett
+    orchard. Do NOT follow it in. — W. Hale"'
+  at:
+  - 27
+  - 27
 - type: sign
   name: Festival poster
   post: false
-  text: '"THE FESTIVAL OF CHAMPIONS, AF 300. All Kingdoms. One Blessing." A painted crown floats over eighteen colored banners. The stone in the crown has a tiny
+  text: '"THE FESTIVAL OF CHAMPIONS, AF 300. All Kingdoms. One Blessing." A painted
+    crown floats over eighteen colored banners. The stone in the crown has a tiny
     dark fleck. Probably a printing fault.'
-  at: [38, 27]
+  at:
+  - 38
+  - 27
 - type: sign
   name: Fish barrels
   post: false
   text: Magikarp. They look resigned.
-  at: [47, 44]
+  at:
+  - 47
+  - 44
 - type: event
   name: Rope-skipping Girl 1
   pages:
@@ -1229,16 +1750,28 @@ events:
     - 'Rope-skipping Girl 2: three for the river that won''t take its leave!'
     - 'Rope-skipping Girl 1: Four for the lantern, five for the dune,'
     - 'Rope-skipping Girl 2: six for the fen and its poison-blue moon!'
-    - selfswitch: [A, true]
+    - selfswitch:
+      - A
+      - true
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 29, dir: down}
-  - commands: ['Rope-skipping Girl 1: ...and none for the cage, and none for the king! You''re out!', 'Rope-skipping Girl 2: I''m NOT out, you said "king" too fast!']
+    graphic:
+      sprite: NPC 29
+      dir: down
+  - commands:
+    - 'Rope-skipping Girl 1: ...and none for the cage, and none for the king! You''re
+      out!'
+    - 'Rope-skipping Girl 2: I''m NOT out, you said "king" too fast!'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 29, dir: down}
-    cond: {self: A}
-  at: [34, 27]
+    graphic:
+      sprite: NPC 29
+      dir: down
+    cond:
+      self: A
+  at:
+  - 34
+  - 27
 - type: event
   name: Rope-skipping Girl 2
   pages:
@@ -1247,164 +1780,325 @@ events:
     - 'Rope-skipping Girl 2: three for the river that won''t take its leave!'
     - 'Rope-skipping Girl 1: Four for the lantern, five for the dune,'
     - 'Rope-skipping Girl 2: six for the fen and its poison-blue moon!'
-    - selfswitch: [A, true]
+    - selfswitch:
+      - A
+      - true
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 29, dir: down}
-  - commands: ['Rope-skipping Girl 1: ...and none for the cage, and none for the king! You''re out!', 'Rope-skipping Girl 2: I''m NOT out, you said "king" too fast!']
+    graphic:
+      sprite: NPC 29
+      dir: down
+  - commands:
+    - 'Rope-skipping Girl 1: ...and none for the cage, and none for the king! You''re
+      out!'
+    - 'Rope-skipping Girl 2: I''m NOT out, you said "king" too fast!'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 29, dir: down}
-    cond: {self: A}
-  at: [35, 27]
+    graphic:
+      sprite: NPC 29
+      dir: down
+    cond:
+      self: A
+  at:
+  - 35
+  - 27
 - type: event
   name: Kelp-drier
   pages:
-  - commands: ['Kelp-drier: Kelp for the Professor''s tea.', 'Kelp-drier: I''ve offered to stop. She says no. I''ve offered to pay HER.']
+  - commands:
+    - 'Kelp-drier: Kelp for the Professor''s tea.'
+    - 'Kelp-drier: I''ve offered to stop. She says no. I''ve offered to pay HER.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 22, dir: down}
-  at: [27, 42]
+    graphic:
+      sprite: NPC 22
+      dir: down
+  at:
+  - 27
+  - 42
 - type: event
   name: Old Sailor
   pages:
-  - commands: ['Old Sailor: That chain across the harbor? My grandfather forged the links.', 'Old Sailor: He''d be proud and furious.']
+  - commands:
+    - 'Old Sailor: That chain across the harbor? My grandfather forged the links.'
+    - 'Old Sailor: He''d be proud and furious.'
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_SAILOR, dir: down}
-  at: [36, 45]
+    graphic:
+      sprite: trainer_SAILOR
+      dir: down
+  at:
+  - 36
+  - 45
 - type: event
   name: Meridian Linesman
   pages:
   - commands:
     - 'Meridian Linesman: Don''t mind the gate, it''s just for counting.'
-    - 'Meridian Linesman: We''re putting lamps along the quay next month. Free light. You''ll like it.'
-    - selfswitch: [A, true]
+    - 'Meridian Linesman: We''re putting lamps along the quay next month. Free light.
+      You''ll like it.'
+    - selfswitch:
+      - A
+      - true
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_SCIENTIST, dir: down}
-  - commands: ['Meridian Linesman: The old lamplighter? He''s got a pension. ...I think he''s got a pension.']
+    graphic:
+      sprite: trainer_SCIENTIST
+      dir: down
+  - commands:
+    - 'Meridian Linesman: The old lamplighter? He''s got a pension. ...I think he''s
+      got a pension.'
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_SCIENTIST, dir: down}
-    cond: {self: A}
-  at: [29, 47]
+    graphic:
+      sprite: trainer_SCIENTIST
+      dir: down
+    cond:
+      self: A
+  at:
+  - 29
+  - 47
 - type: event
   name: Fishwife
   pages:
-  - commands: ['Fishwife: The ferry child! Is it true you''ve no tint at all?', 'Fishwife: Let me see your eyes. ...Huh. Like rain.']
+  - commands:
+    - 'Fishwife: The ferry child! Is it true you''ve no tint at all?'
+    - 'Fishwife: Let me see your eyes. ...Huh. Like rain.'
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_FISHERMAN, dir: down}
-  at: [48, 45]
+    graphic:
+      sprite: trainer_FISHERMAN
+      dir: down
+  at:
+  - 48
+  - 45
 - type: event
   name: Woman hanging washing
   pages:
-  - commands: ['Woman hanging washing: I went to my cousin''s wedding across the strait. Nine days.', 'Woman hanging washing: Came back grey. Never again. I''ll send
-        a card.']
+  - commands:
+    - 'Woman hanging washing: I went to my cousin''s wedding across the strait. Nine
+      days.'
+    - 'Woman hanging washing: Came back grey. Never again. I''ll send a card.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 14, dir: down}
-  at: [14, 43]
+    graphic:
+      sprite: NPC 14
+      dir: down
+  at:
+  - 14
+  - 43
 - type: event
   name: Boy with toy boat
   pages:
-  - commands: ['Boy with toy boat: When I''m big I''m getting all eighteen badges.', 'Boy with toy boat: Then I''ll be Sovereign and make it illegal to have baths.']
+  - commands:
+    - 'Boy with toy boat: When I''m big I''m getting all eighteen badges.'
+    - 'Boy with toy boat: Then I''ll be Sovereign and make it illegal to have baths.'
     trigger: action
     move: random
-    graphic: {sprite: NPC 22, dir: down}
-  at: [31, 45]
+    graphic:
+      sprite: NPC 22
+      dir: down
+  at:
+  - 31
+  - 45
 - type: event
   name: Accord Clerk
   pages:
-  - commands: ['Accord Clerk: Quarantine notices, form nine.', 'Accord Clerk: You don''t need one. Nobody needs one. I have four hundred.']
+  - commands:
+    - 'Accord Clerk: Quarantine notices, form nine.'
+    - 'Accord Clerk: You don''t need one. Nobody needs one. I have four hundred.'
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_GENTLEMAN, dir: down}
-  at: [25, 45]
+    graphic:
+      sprite: trainer_GENTLEMAN
+      dir: down
+  at:
+  - 25
+  - 45
 - type: event
   name: Drunk on the steps
   pages:
-  - commands: ['Drunk on the steps: They closed the sea. You can''t close the sea.', 'Drunk on the steps: I''ve seen it. It''s enormous.']
+  - commands:
+    - 'Drunk on the steps: They closed the sea. You can''t close the sea.'
+    - 'Drunk on the steps: I''ve seen it. It''s enormous.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 02, dir: down}
-  at: [27, 35]
+    graphic:
+      sprite: NPC 02
+      dir: down
+  at:
+  - 27
+  - 35
 - type: event
   name: Old Woman on bench
   pages:
-  - commands: ['Old Woman on bench: The Festival poster''s up already.', 'Old Woman on bench: They always paint the Sovereign''s Crown a bit wrong these days. Fewer
-        sparkles.']
+  - commands:
+    - 'Old Woman on bench: The Festival poster''s up already.'
+    - 'Old Woman on bench: They always paint the Sovereign''s Crown a bit wrong these
+      days. Fewer sparkles.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 17, dir: down}
-  at: [38, 32]
+    graphic:
+      sprite: NPC 17
+      dir: down
+  at:
+  - 38
+  - 32
 - type: event
   name: Net-mender
   pages:
-  - commands: ['Net-mender: Two ferry-loads of folk came home this month who swore they''d never.', 'Net-mender: You can run from Velmora. You just can''t stay run.']
+  - commands:
+    - 'Net-mender: Two ferry-loads of folk came home this month who swore they''d
+      never.'
+    - 'Net-mender: You can run from Velmora. You just can''t stay run.'
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_FISHERMAN, dir: down}
-  at: [51, 44]
+    graphic:
+      sprite: trainer_FISHERMAN
+      dir: down
+  at:
+  - 51
+  - 44
 - type: event
   name: Twin 1
   pages:
-  - commands: ['Twin 1: We''re the same tint!', 'Twin 2: We''re the same EVERYTHING.', 'Twin 1: I''m taller.', 'Twin 2: By a HAT.']
+  - commands:
+    - 'Twin 1: We''re the same tint!'
+    - 'Twin 2: We''re the same EVERYTHING.'
+    - 'Twin 1: I''m taller.'
+    - 'Twin 2: By a HAT.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 18, dir: down}
-  at: [55, 30]
+    graphic:
+      sprite: NPC 18
+      dir: down
+  at:
+  - 55
+  - 30
 - type: event
   name: Twin 2
   pages:
-  - commands: ['Twin 1: We''re the same tint!', 'Twin 2: We''re the same EVERYTHING.', 'Twin 1: I''m taller.', 'Twin 2: By a HAT.']
+  - commands:
+    - 'Twin 1: We''re the same tint!'
+    - 'Twin 2: We''re the same EVERYTHING.'
+    - 'Twin 1: I''m taller.'
+    - 'Twin 2: By a HAT.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 18, dir: down}
-  at: [56, 30]
+    graphic:
+      sprite: NPC 18
+      dir: down
+  at:
+  - 56
+  - 30
 - type: event
   name: Meridian Recruiter
   pages:
-  - commands: ['Meridian Recruiter: Fellowship cards for promising trainers!', 'Meridian Recruiter: Oh, you have one. From whom?', 'Meridian Recruiter: [emote: exclaim]
-        ...HIM? Personally?  Excuse me, I need to sit down.']
+  - commands:
+    - 'Meridian Recruiter: Fellowship cards for promising trainers!'
+    - 'Meridian Recruiter: Oh, you have one. From whom?'
+    - 'Meridian Recruiter: [emote: exclaim] ...HIM? Personally?  Excuse me, I need
+      to sit down.'
     trigger: action
     move: fixed
-    graphic: {sprite: trainer_SCIENTIST, dir: down}
-  at: [35, 22]
+    graphic:
+      sprite: trainer_SCIENTIST
+      dir: down
+  at:
+  - 35
+  - 22
 - type: event
   name: Boy (town)
   pages:
   - commands: []
     trigger: action
     move: fixed
-  - commands: ['Boy: I''M GREEN. Did you see? Mum says I can''t be red as well. I''m going to be red on Saturdays.']
+  - commands:
+    - 'Boy: I''M GREEN. Did you see? Mum says I can''t be red as well. I''m going
+      to be red on Saturdays.'
     trigger: action
     move: random
-    graphic: {sprite: NPC 02, dir: down}
-    cond: {switch: PRO_SCANNED_NULL}
-  at: [37, 12]
+    graphic:
+      sprite: NPC 02
+      dir: down
+    cond:
+      switch: PRO_SCANNED_NULL
+  at:
+  - 37
+  - 12
 - type: event
   name: Boy's Mother (town)
   pages:
   - commands: []
     trigger: action
     move: fixed
-  - commands: ['Boy''s Mother: Two more hours on the road to Briarwick. He''ll be green the whole way, and loud about it.']
+  - commands:
+    - 'Boy''s Mother: Two more hours on the road to Briarwick. He''ll be green the
+      whole way, and loud about it.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 04, dir: down}
-    cond: {switch: PRO_SCANNED_NULL}
-  at: [35, 8]
+    graphic:
+      sprite: NPC 04
+      dir: down
+    cond:
+      switch: PRO_SCANNED_NULL
+  at:
+  - 35
+  - 8
 - type: event
   name: Woman with crate (town)
   pages:
   - commands: []
     trigger: action
     move: fixed
-  - commands: ['Woman with crate: Home. Already I feel less grey. Don''t tell my sister.']
+  - commands:
+    - 'Woman with crate: Home. Already I feel less grey. Don''t tell my sister.'
     trigger: action
     move: fixed
-    graphic: {sprite: NPC 22, dir: left}
-    cond: {switch: PRO_SCANNED_NULL}
-  at: [42, 31]
+    graphic:
+      sprite: NPC 22
+      dir: left
+    cond:
+      switch: PRO_SCANNED_NULL
+  at:
+  - 42
+  - 31
+- type: event
+  name: 'Quest: The Meteor Champion'
+  at:
+  - 33
+  - 29
+  pages:
+  - graphic:
+      sprite: NPC 14
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_trial_talk(:TRIAL_CR_LIN)
+- type: event
+  name: 'Quest: Song of the Hallow Strait'
+  at:
+  - 35
+  - 29
+  pages:
+  - graphic:
+      sprite: EDDA
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_trial_talk(:TRIAL_SQ_LAPRAS_SONG)
+- type: event
+  name: 'Quest: Ines''s Travel Trunk'
+  at:
+  - 36
+  - 28
+  pages:
+  - graphic:
+      sprite: LARCH
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_trial_talk(:TRIAL_SQ_INES_TRUNK)

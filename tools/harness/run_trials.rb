@@ -1371,9 +1371,10 @@ force_catch.call { otalk(:PG_UNDERSANDS); otalk(:PG_SKYREACH_SUMMIT) }
 check("the Groudon and Rayquaza rows close the card once their maps exist (rows played headless)", tr.done?(:PG_WEATHER_TRIO), tr.state(:PG_WEATHER_TRIO))
 # --- T2-5 Crown of the Hoarwood (306) --------------------------------------------------------------
 $game_switches[279] = true
+mb_orig = Prismfall::Conditions::FUNCTIONS["map_built"]
+Prismfall::Conditions::FUNCTIONS["map_built"] = [1, proc { |_id| false }]
 check("Crown of the Hoarwood stays locked while the Hoarwood (701) and the Obsidian Barrows (760) are unbuilt",
       tr.state(:PG_CALYREX) == :locked && !tr.talk_ready?(:ANJA_TALLY))
-mb_orig = Prismfall::Conditions::FUNCTIONS["map_built"]
 Prismfall::Conditions::FUNCTIONS["map_built"] = [1, proc { |_id| true }]
 check("with both maps built Anja offers it at the Great Tally", tr.state(:PG_CALYREX) == :available && tr.talk_ready?(:ANJA_TALLY))
 otalk(:ANJA_TALLY, ["I'll find the steeds."])

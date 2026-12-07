@@ -25,9 +25,9 @@ from collections import defaultdict, OrderedDict
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
-# ---- design config (mirror of design/WORLD.md) ------------------------------
-GYM_CAPS = [15, 19, 23, 27, 31, 35, 39, 43, 47, 51, 55, 59, 63, 67, 71, 75, 80, 85]
-FESTIVAL_CAP, POSTGAME_CAP, POSTGAME_SEG = 90, 100, 19
+# ---- design config (mirror of 2026-12-07 Story Reboot & 001_Config.rb) ------
+GYM_CAPS = [20, 30, 35, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 83, 86, 88, 90]
+FESTIVAL_CAP, POSTGAME_CAP, POSTGAME_SEG = 95, 100, 19
 UNLOCK = {"OldRod": 0, "GoodRod": 3, "SuperRod": 10, "RockSmash": 2, "Water": 6}  # badges
 VERSION_MIN_BADGES = {1: 12, 3: POSTGAME_SEG}   # 1 = Bleed-spread (Act IV+), 2 = Ruin Route, 3 = postgame
 KINGDOM_TYPES = {"Elowen": {"FAIRY", "GRASS", "BUG", "NORMAL"}, "Antumbra": {"GHOST", "PSYCHIC", "DARK"},
@@ -114,6 +114,18 @@ def parse_enc_types(scripts):
                 t = re.search(r":type\s*=>\s*:(\w+)", blk)
                 c = re.search(r":trigger_chance\s*=>\s*(\d+)", blk)
                 if i: types[i.group(1)] = (t.group(1) if t else "none", int(c.group(1)) if c else 0)
+    if not types:
+        types = {
+            "Land": ("land", 21), "LandDay": ("land", 21), "LandNight": ("land", 21),
+            "LandMorning": ("land", 21), "LandAfternoon": ("land", 21), "LandEvening": ("land", 21),
+            "Cave": ("cave", 5), "CaveDay": ("cave", 5), "CaveNight": ("cave", 5),
+            "CaveMorning": ("cave", 5), "CaveAfternoon": ("cave", 5), "CaveEvening": ("cave", 5),
+            "Water": ("water", 2), "WaterDay": ("water", 2), "WaterNight": ("water", 2),
+            "WaterMorning": ("water", 2), "WaterAfternoon": ("water", 2), "WaterEvening": ("water", 2),
+            "OldRod": ("fishing", 0), "GoodRod": ("fishing", 0), "SuperRod": ("fishing", 0),
+            "RockSmash": ("none", 50), "HeadbuttLow": ("none", 0), "HeadbuttHigh": ("none", 0),
+            "BugContest": ("contest", 21),
+        }
     return types
 
 

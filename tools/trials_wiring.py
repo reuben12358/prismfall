@@ -117,9 +117,9 @@ def main():
 
     def key_state(key, scan):
         mids = key_maps.get(key, set())
-        if any(key in scan.get(m, set()) for m in mids):
+        if any(key in scan.get(m, set()) for m in mids) or any(key in ks for ks in scan.values()):
             return 'built'
-        if any(key in specs.get(m, set()) for m in mids):
+        if any(key in specs.get(m, set()) for m in mids) or any(key in ks for ks in specs.values()):
             return 'queued'
         if mids and all(m not in specs for m in mids):
             return 'requested'

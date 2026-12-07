@@ -284,6 +284,12 @@ K1 = [
         [P('KESTREL', 'shocked', "...Then you left, and came BACK? That's worse.", 'question', 'Kestrel K1')],
         [P('KESTREL', 'smug', 'Prove it.', '', 'Kestrel K1')],
         [P('KESTREL', 'angry', 'Say something! Gran does that. The staring. I hate the staring.', 'anger', 'Kestrel K1')]], cancel=3),
+    IF('$player.party.count { |p| p && !p.egg? } < 6 && !pfm?(:k1_deferred)', [
+        P('KESTREL', 'smug', "I brought a full team of six. Want to fight right now, or do you need time in the grass first?", '', 'Kestrel K1'),
+        CH(["Let's battle now!", "Wait — let me catch a full team of six first."], [
+            [P('KESTREL', 'smug', "Suit yourself. Don't cry about the numbers.", '', 'Kestrel K1')],
+            [P('KESTREL', 'neutral', "Smart. There's wild Pokémon north up the lane. Come talk to me when you've got six.", '', 'Kestrel K1'),
+             S('pfm_set(:k1_deferred)'), {'selfswitch': ['A', True]}, {'exit': True}]], cancel=0)]),
     IF('Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 1, can_lose: true)',
        [P('KESTREL', 'shocked', '...With the type disadvantage.', 'shock', 'Kestrel K1'),
         P('KESTREL', 'angry', "Fine. You're not a tourist. You're a problem.", '', 'Kestrel K1'), S('pf_bond_add(:KESTREL, 1)')],
@@ -307,9 +313,10 @@ ERRAND = [
     P('JUNO', 'happy', "Up the lane, past the stile! I'll be right behind you. Probably in front of you.", '', 'Juno (lab yard)'),
     S('pfm_set(:juno_errand)'), S('pfm_juno_join(:errand, "Juno (lab yard)")')]   # (Juno becomes a follower.)
 
-SENDOFF = [   # story/20_SCRIPT_CH0-2.md, Chapter 2 "Chapter start" (Revision 14: Saltmere is first; map builder 9 re-pour)
-    P('LARCH', 'neutral', "Eighteen gyms. Saltmere's first. The forest road to Briarwick's corded off -- the Glasswood's walked across it -- so you go round by the coast.", '', 'Larch (sendoff)'),
-    P('LARCH', 'neutral', 'Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden\'s Dorian Pell. He\'ll call you "darling" and mean it about a third of the time.', '', 'Larch (sendoff)'),
+SENDOFF = [   # 2026-12-07 Reboot Order: Gym 1 Kaito Ren (Ferrow's Landing, Cap 20) -> Gym 2 Dorian Pell (Saltmere, Cap 30)
+    P('LARCH', 'neutral', "Eighteen gyms. Start right here in the Landing — Kaito Ren's Accord Proving Ring is down on the east lane.", '', 'Larch (sendoff)'),
+    P('LARCH', 'neutral', "Fighting-type, fair into every starter, level cap twenty. Earn Kaito's seal first, then take the coastal road to Saltmere.", '', 'Larch (sendoff)'),
+    P('LARCH', 'neutral', 'Dorian Pell\'s Playhouse is Gym Two — six Pokémon, Meloetta and all. He\'ll call you "darling" and mean it about a third of the time.', '', 'Larch (sendoff)'),
     P('LARCH', 'neutral', "Write to me. I mean it. Gale Post, every town. If I don't hear from you in a week I start Lecture Two by post.", '', 'Larch (sendoff)'),
     P('JUNO', 'happy', "I'm coming as far as Saltmere! Mum's promised forty tarts to the Pageant crowd and I'm the cart!", '', 'Juno (sendoff)'),
     P('JUNO', 'happy', "And I've wanted to see the Pageant since I was six. There's a bit where the Plates fall and they use REAL glitter.", '', 'Juno (sendoff)'),
@@ -442,6 +449,7 @@ add(100,
                                             N('Crier', "...I don't know how both of those are true either. I just read the card.")]),
     # ---- the station yard: K1, Juno, the send-off
     ev('Kestrel K1', page(K1, SPR['KESTREL'], 'up', cond={'switch': 'CH1_STARTER_GOT'}, trigger='autorun'),
+       page(K1, SPR['KESTREL'], 'down', cond={'switch': 'CH1_STARTER_GOT', 'self': 'A'}, trigger='action'),
        page([], cond={'switch': 'CH1_K1_DONE'})),
     ev('Juno (lab yard)', page([], cond={'switch': 'CH1_STARTER_GOT'}, through=True),
        page([IF('!pfm?(:juno_errand)', ERRAND, [P('JUNO', 'happy', "Up the lane, past the stile! Biscuit won't wait. Biscuit never waits.")])],
@@ -560,6 +568,8 @@ STARTER_SCENE = [IF('!pfm?(:sanctuary_speech)', [S('pfm_set(:sanctuary_speech)')
     P('LARCH', 'happy', 'Good. It liked you before you chose it. I was watching.', '', 'Professor Larch'),
     S('$player.has_pokedex = true'), '\\me[Key item get]\\PN received the Pokédex!',
     'Fitted with a Meridian Imprint Reader. Larch has put tape over half of it.',
+    ITEM('POKEBALL', 10),
+    P('LARCH', 'neutral', "And ten Poké Balls. Fill out a full team of six in the tall grass north of the lane whenever you're ready.", '', 'Professor Larch'),
     P('JUNO', 'happy', 'My turn! Um. Um um um.', '', 'Juno'),
     MV('Juno', ['right', 'right', 'turn_up', 'wait 10', 'right', 'turn_up']),
     S('sp = GameData::Species.get(Prismfall::Rival.rival_starter_species(:JUNO)).name\n'

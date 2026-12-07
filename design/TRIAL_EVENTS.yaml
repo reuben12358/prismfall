@@ -1,795 +1,2266 @@
-# TRIAL_EVENTS.yaml - map events for the wired Trial quests and event Pokemon (Chapters 0-5), and the Eevee Octave
-# (SPINE Rev 19, Chapters 2-20: maps 145, 120, 524, 160, 167, 181, 606, 220, 240, 340, 742, 489; design/EEVEE_OCTAVE.md)
-# and Mega Evolution and Z-crystals (SPINE Revs 20-21, 23; design/MEGA_EVOLUTION.md 4-5, design/Z_MOVES.md: the Ring-Day in Cragholm at 13 badges, 44 stones, 20 crystals)
-# Owner: Prismfall Trials (design/TRIALS.md). Consumer: the map builder (design/MAPGEN.md section 4 event DSL).
-# No map file was edited; place these where `near:` says and fill `at:`.
-#
-# How every event works
-#   * Commands are ONE call: {script: 'pf_trial_talk(:KEY)'}. The plugin's TALK table (150_Trials_Talk.rb) picks the
-#     quest scene; all dialogue lives in the plugin (printed in design/TRIALS_QUESTS.md), so maps never need re-pouring
-#     when lines change.
-#   * Objects that come and go (the Nickit, lanterns, a Ralts...) carry their visibility as the FIRST command, a comment:
-#     {comment: 'Condition: <Prismfall::Conditions string>'} (010_Trials_PageConditions.rb). Give such an event a second,
-#     empty page FIRST in the list (no graphic, no commands) so it is "nothing" while the condition is false.
-#   * Existing story NPCs get a branch, not a new event (`patch:`):
-#       {if: 'pf_trial_ready?(:KEY)', then: [{script: 'pf_trial_talk(:KEY)'}], else: [<their existing lines>]}
-#   * Trial halls/boards: a keeper NPC whose TALK entry has a board falls through to pf_trial_board(:TRIAL) when no quest
-#     scene is due. A separate board object can just call pf_trial_board(:TRIAL).
-#   * Story switches used in page conds: CH1_STARTER_GOT (S103), PRO_FERRY_DONE (S101), CH3_PAGEANT_DONE (S108),
-#     CH20_VEIL_GATE_OPEN (S155).
-#   * Sprites are descriptions; use whatever the cast/NPC sheets provide.
 maps:
   100:
     name: Ferrow's Landing
     events:
-    - {name: Brother Teasel, key: TEASEL, near: "the wayshrine beside the Accord plaque; a rope of paper lanterns strung over it",
-       sprite: "young monk, grey robe", trigger: action, cond: {switch: CH1_STARTER_GOT},
-       note: "Keeper of the Ferrow's wayshrine (Elowen, the Quiet Way). Falls through to the Elowen board."}
-    - {name: Lantern rope, key: WAYSHRINE_ROPE, near: "over the wayshrine", sprite: "tile: paper lanterns on a rope", trigger: action,
-       cond: {switch: CH1_STARTER_GOT}, commands: ["{script: 'pf_trial_board(:ELOWEN)'}"]}
-    - {name: Wenna Hale, key: WENNA, patch: "existing event 'Wenna Hale' (tart stall)"}
-    - {name: Tart stall (thief), key: TART_STALL, near: "under Wenna's tart stall", sprite: "Nickit, half hidden",
-       trigger: player_touch, condition: "quest_step(:EL_TART_THIEF) == :ask",
-       move_after: "jump away toward the kelp racks, then erase"}
-    - {name: Nickit (kelp racks), key: NICKIT_SIGHTING, near: "the kelp racks", sprite: Nickit, trigger: player_touch,
-       condition: "quest_step(:EL_TART_THIEF) == :chase && chase(:EL_TART_THIEF) == 1", move_after: "dash under the pier, erase"}
-    - {name: Nickit (under the pier), key: NICKIT_SIGHTING, near: "under the pier at the low-tide steps", sprite: Nickit, trigger: player_touch,
-       condition: "quest_step(:EL_TART_THIEF) == :chase && chase(:EL_TART_THIEF) == 2", move_after: "run for the lighthouse, erase"}
-    - {name: Nickit (lighthouse steps), key: NICKIT_SIGHTING, near: "the lighthouse steps; Hesper's geraniums", sprite: Nickit, trigger: player_touch,
-       condition: "quest_step(:EL_TART_THIEF) == :chase && chase(:EL_TART_THIEF) == 3", move_after: "leap the wall toward Tidewatch Station, erase"}
-    - {name: Washing line, key: DEED_WASHING, near: "beside the 'Woman hanging washing'; a shirt wrapped round a kelp rack", trigger: action,
-       condition: "!deed(:fl_washing)"}
-    - {name: Rope-skipping Girl 1, key: DEED_ROPE, patch: "existing event 'Rope-skipping Girl 1': add the branch; it offers the loose rope end"}
-    - {name: Old Sailor, key: DEED_SAILOR, patch: "existing event 'Old Sailor' (faces the empty berth)"}
-    - {name: Tipped kelp basket, key: DEED_KELP, near: "the far end of the kelp racks, away from the Kelp-drier", trigger: action,
-       condition: "!deed(:fl_kelp)"}
-    - {name: Timburr (berth), key: BERTH_TIMBURR, near: "the empty ferry berth", sprite: "Timburr carrying a plank", trigger: action,
-       condition: "!quest_done(:EL_LAST_PLANK)", cond: {switch: CH1_STARTER_GOT}}
-    - {name: Loose plank 1, key: BOATYARD_PLANK, near: "the boatyard by the Dockmaster's House", sprite: "tile: plank", trigger: action,
-       condition: "quest_step(:EL_LAST_PLANK) == :planks", after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
-    - {name: Loose plank 2, key: BOATYARD_PLANK, near: "the boatyard, against the slipway", same_as: "Loose plank 1"}
-    - {name: Loose plank 3, key: BOATYARD_PLANK, near: "the boatyard, under the upturned skiff", same_as: "Loose plank 1"}
-    - {name: Woman with crate (town), key: CRATE_WOMAN, patch: "existing event 'Woman with crate (town)' (the Ch0 stowaways: :landed after S103, then :return; 116_Quests_Early.rb)"}
+    - name: Brother Teasel
+      key: TEASEL
+      near: the wayshrine beside the Accord plaque; a rope of paper lanterns strung
+        over it
+      sprite: young monk, grey robe
+      trigger: action
+      cond:
+        switch: CH1_STARTER_GOT
+      note: Keeper of the Ferrow's wayshrine (Elowen, the Quiet Way). Falls through
+        to the Elowen board.
+    - name: Lantern rope
+      key: WAYSHRINE_ROPE
+      near: over the wayshrine
+      sprite: 'tile: paper lanterns on a rope'
+      trigger: action
+      cond:
+        switch: CH1_STARTER_GOT
+      commands:
+      - '{script: ''pf_trial_board(:ELOWEN)''}'
+    - name: Wenna Hale
+      key: WENNA
+      patch: existing event 'Wenna Hale' (tart stall)
+    - name: Tart stall (thief)
+      key: TART_STALL
+      near: under Wenna's tart stall
+      sprite: Nickit, half hidden
+      trigger: player_touch
+      condition: quest_step(:EL_TART_THIEF) == :ask
+      move_after: jump away toward the kelp racks, then erase
+    - name: Nickit (kelp racks)
+      key: NICKIT_SIGHTING
+      near: the kelp racks
+      sprite: Nickit
+      trigger: player_touch
+      condition: quest_step(:EL_TART_THIEF) == :chase && chase(:EL_TART_THIEF) ==
+        1
+      move_after: dash under the pier, erase
+    - name: Nickit (under the pier)
+      key: NICKIT_SIGHTING
+      near: under the pier at the low-tide steps
+      sprite: Nickit
+      trigger: player_touch
+      condition: quest_step(:EL_TART_THIEF) == :chase && chase(:EL_TART_THIEF) ==
+        2
+      move_after: run for the lighthouse, erase
+    - name: Nickit (lighthouse steps)
+      key: NICKIT_SIGHTING
+      near: the lighthouse steps; Hesper's geraniums
+      sprite: Nickit
+      trigger: player_touch
+      condition: quest_step(:EL_TART_THIEF) == :chase && chase(:EL_TART_THIEF) ==
+        3
+      move_after: leap the wall toward Tidewatch Station, erase
+    - name: Washing line
+      key: DEED_WASHING
+      near: beside the 'Woman hanging washing'; a shirt wrapped round a kelp rack
+      trigger: action
+      condition: '!deed(:fl_washing)'
+    - name: Rope-skipping Girl 1
+      key: DEED_ROPE
+      patch: 'existing event ''Rope-skipping Girl 1'': add the branch; it offers the
+        loose rope end'
+    - name: Old Sailor
+      key: DEED_SAILOR
+      patch: existing event 'Old Sailor' (faces the empty berth)
+    - name: Tipped kelp basket
+      key: DEED_KELP
+      near: the far end of the kelp racks, away from the Kelp-drier
+      trigger: action
+      condition: '!deed(:fl_kelp)'
+    - name: Timburr (berth)
+      key: BERTH_TIMBURR
+      near: the empty ferry berth
+      sprite: Timburr carrying a plank
+      trigger: action
+      condition: '!quest_done(:EL_LAST_PLANK)'
+      cond:
+        switch: CH1_STARTER_GOT
+    - name: Loose plank 1
+      key: BOATYARD_PLANK
+      near: the boatyard by the Dockmaster's House
+      sprite: 'tile: plank'
+      trigger: action
+      condition: quest_step(:EL_LAST_PLANK) == :planks
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
+    - name: Loose plank 2
+      key: BOATYARD_PLANK
+      near: the boatyard, against the slipway
+      same_as: Loose plank 1
+    - name: Loose plank 3
+      key: BOATYARD_PLANK
+      near: the boatyard, under the upturned skiff
+      same_as: Loose plank 1
+    - name: Woman with crate (town)
+      key: CRATE_WOMAN
+      patch: 'existing event ''Woman with crate (town)'' (the Ch0 stowaways: :landed
+        after S103, then :return; 116_Quests_Early.rb)'
+    - name: 'Quest: The Meteor Champion'
+      key: TRIAL_CR_LIN
+      sprite: NPC 14
+      trigger: action
+    - name: 'Quest: Song of the Hallow Strait'
+      key: TRIAL_SQ_LAPRAS_SONG
+      sprite: EDDA
+      trigger: action
+    - name: 'Quest: Ines''s Travel Trunk'
+      key: TRIAL_SQ_INES_TRUNK
+      sprite: LARCH
+      trigger: action
   103:
     name: Larch Research Station (Tidewatch Station)
     events:
-    - {name: Nickit (loft), key: LOFT_NICKIT, near: "the Sanctuary loft, beside 'Kestrel (loft)'", sprite: "Nickit on a hay bale",
-       trigger: action, condition: "quest_step(:EL_TART_THIEF) == :loft",
-       note: "Kestrel's loft event should not also talk while this runs; it can stay as is (the scene speaks for him)."}
-    - {name: Professor Larch, key: LARCH, patch: "existing event 'Professor Larch': the Form 7-C research stamp"}
+    - name: Nickit (loft)
+      key: LOFT_NICKIT
+      near: the Sanctuary loft, beside 'Kestrel (loft)'
+      sprite: Nickit on a hay bale
+      trigger: action
+      condition: quest_step(:EL_TART_THIEF) == :loft
+      note: Kestrel's loft event should not also talk while this runs; it can stay
+        as is (the scene speaks for him).
+    - name: Professor Larch
+      key: LARCH
+      patch: 'existing event ''Professor Larch'': the Form 7-C research stamp'
   106:
     name: Ferrow Lighthouse Lamp Room
     events:
-    - {name: Hesper Vane, key: HESPER, patch: "existing event 'Hesper Vane': the crate by the lamp (ZE_FORM_7B :warm)"}
+    - name: Hesper Vane
+      key: HESPER
+      patch: 'existing event ''Hesper Vane'': the crate by the lamp (ZE_FORM_7B :warm)'
   107:
     name: Dockmaster's House
     events:
-    - {name: Dockmaster, key: DOCKMASTER, patch: "existing event 'Dockmaster' (Master of Nothing; Form 7-C livestock stamp)"}
+    - name: Dockmaster
+      key: DOCKMASTER
+      patch: existing event 'Dockmaster' (Master of Nothing; Form 7-C livestock stamp)
   108:
     name: Quarantine Customs Hall
     events:
-    - {name: Grant Kiosk P-3NNY, key: KIOSK_PENNY, near: "by the scanner gates", sprite: "tile: brass ticket kiosk with a Rotom face in the glass",
-       trigger: action, cond: {switch: CH1_STARTER_GOT}, note: "Zenith's Prize Exchange before Lumen; falls through to the Zenith board"}
-    - {name: Crate 7-B, near: "under the kiosk", sprite: "tile: stencilled crate, two small flames between the slats", trigger: action,
-       condition: "!quest_done(:ZE_FORM_7B)", commands: ["'Two small flames flicker between the slats. They are very low.'"]}
-    - {name: Customs officer, key: CUSTOMS_OFFICER, patch: "existing event 'Customs officer' (Form 7-C customs stamp)"}
-    - {name: Two mice, key: STOWAWAY_MICE, near: "curled against Crate 7-B under the kiosk", sprite: "Followers/TANDEMAUS", trigger: action,
-       condition: "quest_step(:EL_STOWAWAYS) == :find", note: "Two Unlisted (Ch0-1): the stowaways from the last ferry, warming their paws on the Charcadet's crate"}
+    - name: Grant Kiosk P-3NNY
+      key: KIOSK_PENNY
+      near: by the scanner gates
+      sprite: 'tile: brass ticket kiosk with a Rotom face in the glass'
+      trigger: action
+      cond:
+        switch: CH1_STARTER_GOT
+      note: Zenith's Prize Exchange before Lumen; falls through to the Zenith board
+    - name: Crate 7-B
+      near: under the kiosk
+      sprite: 'tile: stencilled crate, two small flames between the slats'
+      trigger: action
+      condition: '!quest_done(:ZE_FORM_7B)'
+      commands:
+      - '''Two small flames flicker between the slats. They are very low.'''
+    - name: Customs officer
+      key: CUSTOMS_OFFICER
+      patch: existing event 'Customs officer' (Form 7-C customs stamp)
+    - name: Two mice
+      key: STOWAWAY_MICE
+      near: curled against Crate 7-B under the kiosk
+      sprite: Followers/TANDEMAUS
+      trigger: action
+      condition: quest_step(:EL_STOWAWAYS) == :find
+      note: 'Two Unlisted (Ch0-1): the stowaways from the last ferry, warming their
+        paws on the Charcadet''s crate'
   109:
     name: The Dovetail - Deck
     events:
-    - {name: Wattrel nest, key: DOVETAIL_NEST, near: "under the furled mainsail", sprite: "Wattrel in a rope-fibre nest", trigger: action,
-       condition: "quest_step(:EL_MASTER_OF_NOTHING) == :ask || (quest_done(:EL_MASTER_OF_NOTHING) && badges < 3)",
-       request: "the laid-up Dovetail must be boardable after Ch1 (gangplank event at the berth on 100 -> 109)"}
-    - {name: Woman with crate, key: CRATE_WOMAN, patch: "existing event 'Woman with crate' on the deck (Two Unlisted, Ch0: the crate squeaks; the offer expires at the dock scan, S102)"}
+    - name: Wattrel nest
+      key: DOVETAIL_NEST
+      near: under the furled mainsail
+      sprite: Wattrel in a rope-fibre nest
+      trigger: action
+      condition: quest_step(:EL_MASTER_OF_NOTHING) == :ask || (quest_done(:EL_MASTER_OF_NOTHING)
+        && badges < 3)
+      request: the laid-up Dovetail must be boardable after Ch1 (gangplank event at
+        the berth on 100 -> 109)
+    - name: Woman with crate
+      key: CRATE_WOMAN
+      patch: 'existing event ''Woman with crate'' on the deck (Two Unlisted, Ch0:
+        the crate squeaks; the offer expires at the dock scan, S102)'
   521:
     name: Windfall Row
     events:
-    - {name: Scarecrow, key: SCARECROW, near: "the plum rows of the Hale orchard (move it between three rows by day of the week if you like)",
-       sprite: "Sudowoodo standing very still", trigger: action, condition: "event_mon(:EL_SUDOWOODO) != :caught"}
+    - name: Scarecrow
+      key: SCARECROW
+      near: the plum rows of the Hale orchard (move it between three rows by day of
+        the week if you like)
+      sprite: Sudowoodo standing very still
+      trigger: action
+      condition: event_mon(:EL_SUDOWOODO) != :caught
+    - name: 'Quest: Orchard Troop'
+      key: TRIAL_PD_MANKEY_ORCHARD
+      sprite: NPC 14
+      trigger: action
   523:
     name: Hale Farmhouse
     events:
-    - {name: Farmer Hale (Coll), key: COLL, patch: "existing event 'Farmer Hale'"}
+    - name: Farmer Hale (Coll)
+      key: COLL
+      patch: existing event 'Farmer Hale'
   522:
     name: The Glassed Orchard
     events:
-    - {name: Glass hoofprints 1, key: ORCHARD_HOOFPRINT, near: "just past the Bleed Veil", sprite: "tile: glinting hoofprints", trigger: player_touch,
-       condition: "quest_active(:EL_GLASS_FOAL) && chase(:EL_GLASS_FOAL) == 0"}
-    - {name: Glass hoofprints 2, key: ORCHARD_HOOFPRINT, near: "the glass hedge maze", trigger: player_touch,
-       condition: "quest_active(:EL_GLASS_FOAL) && chase(:EL_GLASS_FOAL) == 1", note: "show a pale foal sprite trotting off through the hedge"}
-    - {name: Glass hoofprints 3, key: ORCHARD_HOOFPRINT, near: "the ring of prints round the oldest tree", trigger: player_touch,
-       condition: "quest_active(:EL_GLASS_FOAL) && chase(:EL_GLASS_FOAL) == 2"}
-    - {name: Glass foal, key: GLASS_FOAL, near: "under the oldest glassed tree", sprite: "Galarian Ponyta", trigger: action,
-       condition: "quest_step(:EL_GLASS_FOAL) == :foal"}
+    - name: Glass hoofprints 1
+      key: ORCHARD_HOOFPRINT
+      near: just past the Bleed Veil
+      sprite: 'tile: glinting hoofprints'
+      trigger: player_touch
+      condition: quest_active(:EL_GLASS_FOAL) && chase(:EL_GLASS_FOAL) == 0
+    - name: Glass hoofprints 2
+      key: ORCHARD_HOOFPRINT
+      near: the glass hedge maze
+      trigger: player_touch
+      condition: quest_active(:EL_GLASS_FOAL) && chase(:EL_GLASS_FOAL) == 1
+      note: show a pale foal sprite trotting off through the hedge
+    - name: Glass hoofprints 3
+      key: ORCHARD_HOOFPRINT
+      near: the ring of prints round the oldest tree
+      trigger: player_touch
+      condition: quest_active(:EL_GLASS_FOAL) && chase(:EL_GLASS_FOAL) == 2
+    - name: Glass foal
+      key: GLASS_FOAL
+      near: under the oldest glassed tree
+      sprite: Galarian Ponyta
+      trigger: action
+      condition: quest_step(:EL_GLASS_FOAL) == :foal
   527:
     name: Lacecliff Walk (the Strand Road)
     events:
-    - {name: Dobbs the shell-gatherer, key: DOBBS, near: "the shell-gatherers' steps down to the rock pools", sprite: "old woman with a basket", trigger: action}
-    - {name: Tide-pool feud, key: TIDE_POOL, near: "the big flat rock in the largest pool", sprite: "Crabrawler and Clobbopus facing off",
-       trigger: action, condition: "!quest_done(:EL_TIDE_POOL_FEUD)"}
-    - {name: Sea-cave mouth, near: "the cliff behind the flat rock", trigger: player_touch,
-       condition: "quest_flag(:EL_TIDE_POOL_FEUD, :sea_cave)",
-       request: "a small sea-cave (2-3 item balls: Pearl, Big Pearl, Super Potion) or just items in the opened cliff hollow"}
+    - name: Dobbs the shell-gatherer
+      key: DOBBS
+      near: the shell-gatherers' steps down to the rock pools
+      sprite: old woman with a basket
+      trigger: action
+    - name: Tide-pool feud
+      key: TIDE_POOL
+      near: the big flat rock in the largest pool
+      sprite: Crabrawler and Clobbopus facing off
+      trigger: action
+      condition: '!quest_done(:EL_TIDE_POOL_FEUD)'
+    - name: Sea-cave mouth
+      near: the cliff behind the flat rock
+      trigger: player_touch
+      condition: quest_flag(:EL_TIDE_POOL_FEUD, :sea_cave)
+      request: 'a small sea-cave (2-3 item balls: Pearl, Big Pearl, Super Potion)
+        or just items in the opened cliff hollow'
   140:
     name: Saltmere - Promenade & Market
     events:
-    - {name: Lantern House door, request: "a small interior 'Saltmere Lantern House' (suggest map 148), sharing a wall with the Lantern Theatre"}
-    - {name: Caramel seller, key: CARAMEL_SELLER, patch: "existing event 'Caramel seller' (the borrowed display lamp; the shuttered-stall silence at night)"}
+    - name: Lantern House door
+      request: a small interior 'Saltmere Lantern House' (suggest map 148), sharing
+        a wall with the Lantern Theatre
+    - name: Caramel seller
+      key: CARAMEL_SELLER
+      patch: existing event 'Caramel seller' (the borrowed display lamp; the shuttered-stall
+        silence at night)
+    - name: 'Quest: Two Seats on the Breakwater'
+      key: TRIAL_CB_JUNO_KESTREL_1
+      sprite: JUNO
+      trigger: action
+    - name: 'Quest: The Velvet Rag'
+      key: TRIAL_PD_MIMIKYU_CURTAIN
+      sprite: NPC 14
+      trigger: action
   148:
     name: Saltmere Lantern House (new interior; suggested ID)
     events:
-    - {name: Sister Hollin, key: HOLLIN, near: "at a slate by the lantern rope, earplugs in", sprite: "nun in grey with a slate", trigger: action,
-       note: "Saltmere keeper of the Quiet Way; falls through to the Elowen board"}
+    - name: Sister Hollin
+      key: HOLLIN
+      near: at a slate by the lantern rope, earplugs in
+      sprite: nun in grey with a slate
+      trigger: action
+      note: Saltmere keeper of the Quiet Way; falls through to the Elowen board
   143:
     name: Saltmere Harbour Office
     events:
-    - {name: Grant Kiosk P-3NNY/1, key: KIOSK_PENNY_SALTMERE, near: "by the harbourmaster's counter", sprite: "tile: brass kiosk", trigger: action}
+    - name: Grant Kiosk P-3NNY/1
+      key: KIOSK_PENNY_SALTMERE
+      near: by the harbourmaster's counter
+      sprite: 'tile: brass kiosk'
+      trigger: action
   145:
     name: Lantern Theatre
     events:
-    - {name: Prop lantern, key: PROP_LANTERN, near: "the prop room shelf", sprite: "a paper lantern (Kecleon)", trigger: action,
-       condition: "quest_step(:EL_LANTERNS) == :search && !quest_flag(:EL_LANTERNS, :prop_room)"}
-    - {name: Ottilie, key: STAGEHAND, near: "centre stage, after hours", sprite: "young stagehand with a lantern at her feet", trigger: action,
-       condition: "!quest_flag(:EL_LANTERNS, :stagehand) || quest_done(:EL_LANTERNS)"}
-    - {name: Empty stage (silence), key: SILENCE_STAGE, near: "the front row of the empty stalls", trigger: action,
-       condition: "quest_step(:EL_SOUND_OF_SALTMERE) == :ask && !quest_flag(:EL_SOUND_OF_SALTMERE, :stage)"}
-    - {name: Marguerite Fane, key: FANE, near: "the paint loft, under the torn backdrop", sprite: "scene-painter in a smock, Smeargle beside her",
-       trigger: action, cond: {switch: CH3_PAGEANT_DONE}, condition: "quest_state(:EL_PAINT_LOFT) != :done"}
-    - {name: Vesper, key: VESPER_SALTMERE, patch: "existing backstage event 'Vesper' (S190): after her duet lines, add {script: 'pf_trial_talk(:VESPER_SALTMERE)'}; she asks you to look in on the Octave (CR_OCTAVE). Her duet partner is now Lyra (OCTAVE_SINGER Lyra 0), not Carol: see mapgen/REQUESTS.md"}
+    - name: Prop lantern
+      key: PROP_LANTERN
+      near: the prop room shelf
+      sprite: a paper lantern (Kecleon)
+      trigger: action
+      condition: quest_step(:EL_LANTERNS) == :search && !quest_flag(:EL_LANTERNS,
+        :prop_room)
+    - name: Ottilie
+      key: STAGEHAND
+      near: centre stage, after hours
+      sprite: young stagehand with a lantern at her feet
+      trigger: action
+      condition: '!quest_flag(:EL_LANTERNS, :stagehand) || quest_done(:EL_LANTERNS)'
+    - name: Empty stage (silence)
+      key: SILENCE_STAGE
+      near: the front row of the empty stalls
+      trigger: action
+      condition: quest_step(:EL_SOUND_OF_SALTMERE) == :ask && !quest_flag(:EL_SOUND_OF_SALTMERE,
+        :stage)
+    - name: Marguerite Fane
+      key: FANE
+      near: the paint loft, under the torn backdrop
+      sprite: scene-painter in a smock, Smeargle beside her
+      trigger: action
+      cond:
+        switch: CH3_PAGEANT_DONE
+      condition: quest_state(:EL_PAINT_LOFT) != :done
+    - name: Vesper
+      key: VESPER_SALTMERE
+      patch: 'existing backstage event ''Vesper'' (S190): after her duet lines, add
+        {script: ''pf_trial_talk(:VESPER_SALTMERE)''}; she asks you to look in on
+        the Octave (CR_OCTAVE). Her duet partner is now Lyra (OCTAVE_SINGER Lyra 0),
+        not Carol: see mapgen/REQUESTS.md'
   146:
     name: Saltmere - Harbour & Breakwater
     events:
-    - {name: Boat lantern, key: BOAT_LANTERN, near: "a fishing boat's bow at the harbour wall", sprite: "tile: lantern on a bow", trigger: action,
-       condition: "quest_step(:EL_LANTERNS) == :search && !quest_flag(:EL_LANTERNS, :boat)"}
-    - {name: Breakwater end, key: BREAKWATER_END, near: "the very end of the breakwater", trigger: action,
-       condition: "quest_active(:EL_SOUND_OF_SALTMERE)", note: "show a Ralts sprite only while quest_step == :breakwater"}
-    - {name: Legion recruiting barge, request: "a black-hulled barge moored at the free harbour; deck with a rope ring and fire pit (can be part of 146)"}
-    - {name: Sergeant Brakka, key: BRAKKA, near: "the barge gangplank", sprite: "Ashkaar legion sergeant, ember-red armour", trigger: action,
-       note: "Ashkaar's Trial by Flames outpost; falls through to the Ashkaar board"}
-    - {name: Barge herald, near: "beside the gong", sprite: "herald with a gong", trigger: action,
-       commands: ["'Barge herald: Brand up with the Sergeant. The gong does not ring itself. Well. Once. There was a storm.'"]}
+    - name: Boat lantern
+      key: BOAT_LANTERN
+      near: a fishing boat's bow at the harbour wall
+      sprite: 'tile: lantern on a bow'
+      trigger: action
+      condition: quest_step(:EL_LANTERNS) == :search && !quest_flag(:EL_LANTERNS,
+        :boat)
+    - name: Breakwater end
+      key: BREAKWATER_END
+      near: the very end of the breakwater
+      trigger: action
+      condition: quest_active(:EL_SOUND_OF_SALTMERE)
+      note: show a Ralts sprite only while quest_step == :breakwater
+    - name: Legion recruiting barge
+      request: a black-hulled barge moored at the free harbour; deck with a rope ring
+        and fire pit (can be part of 146)
+    - name: Sergeant Brakka
+      key: BRAKKA
+      near: the barge gangplank
+      sprite: Ashkaar legion sergeant, ember-red armour
+      trigger: action
+      note: Ashkaar's Trial by Flames outpost; falls through to the Ashkaar board
+    - name: Barge herald
+      near: beside the gong
+      sprite: herald with a gong
+      trigger: action
+      commands:
+      - '''Barge herald: Brand up with the Sergeant. The gong does not ring itself.
+        Well. Once. There was a storm.'''
   147:
     name: Saltmere - Old Town
     events:
-    - {name: Ropewalk lantern, key: ROPEWALK_LANTERN, near: "halfway down the ropewalk, on a hook", trigger: action,
-       condition: "quest_step(:EL_LANTERNS) == :search && !quest_flag(:EL_LANTERNS, :ropewalk)"}
-    - {name: Empty ropewalk (silence), key: SILENCE_ROPEWALK, near: "the far end of the ropewalk", trigger: action,
-       condition: "quest_step(:EL_SOUND_OF_SALTMERE) == :ask && !quest_flag(:EL_SOUND_OF_SALTMERE, :ropewalk)"}
+    - name: Ropewalk lantern
+      key: ROPEWALK_LANTERN
+      near: halfway down the ropewalk, on a hook
+      trigger: action
+      condition: quest_step(:EL_LANTERNS) == :search && !quest_flag(:EL_LANTERNS,
+        :ropewalk)
+    - name: Empty ropewalk (silence)
+      key: SILENCE_ROPEWALK
+      near: the far end of the ropewalk
+      trigger: action
+      condition: quest_step(:EL_SOUND_OF_SALTMERE) == :ask && !quest_flag(:EL_SOUND_OF_SALTMERE,
+        :ropewalk)
   552:
     name: The Dyers' Ford (the Weavers' Road)
     events:
-    - {name: Hound shrine, key: SHRINE_FORD, near: "the stone shrine by the ford, stained blue by the dye runoff", trigger: action}
+    - name: Hound shrine
+      key: SHRINE_FORD
+      near: the stone shrine by the ford, stained blue by the dye runoff
+      trigger: action
   524:
     name: Gossamer Wood
     events:
-    - {name: Monkey shrine, key: SHRINE_WOOD, near: "a shrine in a hollow of silk", trigger: action}
-    - {name: Sap tree duel, key: SAP_TREE, near: "the weeping sap tree on the old trail", sprite: "Heracross and Pinsir locked together",
-       trigger: action, condition: "badges >= 2 && !quest_done(:EL_HORN_AND_PINCER)",
-       note: "Revision 16: the duel appears after Tamsin's badge; before that the trail is just blocked by the two silk/log obstacles"}
-    - {name: Silk wall, near: "a shortcut toward Briarwick", condition: "quest_flag(:EL_HORN_AND_PINCER, :helper) != :heracross",
-       note: "impassable silk wall; gone once Heracross tears it down"}
-    - {name: Fallen log, near: "a second shortcut", condition: "quest_flag(:EL_HORN_AND_PINCER, :helper) != :pinsir",
-       note: "impassable log; gone once Pinsir crushes it"}
-    - {name: Moss-stone, key: MOSS_STONE, near: "a big moss-furred boulder past the silk walls, on the north side of the wood", sprite: "Eevee curled on top of a mossy boulder", trigger: action,
-       note: "Show Lyra (Choir grey) standing beside it on a page with condition quest_step(:EL_OCTAVE_MOSS) == :stone; the Eevee is gone once the quest is done."}
-    - {name: "Mega Stone: HERACRONITE", near: "in the bark of the old weeping sap tree, after the Horn-and-Pincer duel", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 16 && !has_item(:HERACRONITE)",
-       commands: ["{script: 'pf_mega_stone(:HERACRONITE, \"A blue stone is grown into the bark, where two horns once locked.\")'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: Monkey shrine
+      key: SHRINE_WOOD
+      near: a shrine in a hollow of silk
+      trigger: action
+    - name: Sap tree duel
+      key: SAP_TREE
+      near: the weeping sap tree on the old trail
+      sprite: Heracross and Pinsir locked together
+      trigger: action
+      condition: badges >= 2 && !quest_done(:EL_HORN_AND_PINCER)
+      note: 'Revision 16: the duel appears after Tamsin''s badge; before that the
+        trail is just blocked by the two silk/log obstacles'
+    - name: Silk wall
+      near: a shortcut toward Briarwick
+      condition: quest_flag(:EL_HORN_AND_PINCER, :helper) != :heracross
+      note: impassable silk wall; gone once Heracross tears it down
+    - name: Fallen log
+      near: a second shortcut
+      condition: quest_flag(:EL_HORN_AND_PINCER, :helper) != :pinsir
+      note: impassable log; gone once Pinsir crushes it
+    - name: Moss-stone
+      key: MOSS_STONE
+      near: a big moss-furred boulder past the silk walls, on the north side of the
+        wood
+      sprite: Eevee curled on top of a mossy boulder
+      trigger: action
+      note: Show Lyra (Choir grey) standing beside it on a page with condition quest_step(:EL_OCTAVE_MOSS)
+        == :stone; the Eevee is gone once the quest is done.
+    - name: 'Mega Stone: HERACRONITE'
+      near: in the bark of the old weeping sap tree, after the Horn-and-Pincer duel
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 16 && !has_item(:HERACRONITE)
+      commands:
+      - '{script: ''pf_mega_stone(:HERACRONITE, "A blue stone is grown into the bark,
+        where two horns once locked.")''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
+    - name: 'Quest: Frost-Dew Cluster'
+      key: TRIAL_PD_SNOM_FROSTLOOM
+      sprite: NPC 14
+      trigger: action
   120:
     name: Briarwick
     events:
-    - {name: Lantern House, request: "the Briarwick Lantern House, a hollow-tree interior (suggest map 126)"}
-    - {name: Loyal Three shrine, key: SHRINE_SQUARE, patch: "existing event 'Loyal Three shrine'"}
-    - {name: Lyra, key: OCTAVE_LYRA, near: "under the Lantern House tree", sprite: "girl in Choir grey, humming; an Eevee at her feet (a Leafeon once EL_OCTAVE_MOSS is done)", trigger: action,
-       condition: "quest_step(:EL_OCTAVE_MOSS) != :stone", note: "Eevee Octave 1/8 (Elowen). While the step is :stone she is at the moss-stone in 524 instead."}
+    - name: Lantern House
+      request: the Briarwick Lantern House, a hollow-tree interior (suggest map 126)
+    - name: Loyal Three shrine
+      key: SHRINE_SQUARE
+      patch: existing event 'Loyal Three shrine'
+    - name: Lyra
+      key: OCTAVE_LYRA
+      near: under the Lantern House tree
+      sprite: girl in Choir grey, humming; an Eevee at her feet (a Leafeon once EL_OCTAVE_MOSS
+        is done)
+      trigger: action
+      condition: quest_step(:EL_OCTAVE_MOSS) != :stone
+      note: Eevee Octave 1/8 (Elowen). While the step is :stone she is at the moss-stone
+        in 524 instead.
+    - name: 'Quest: The Moth''s Weight'
+      key: TRIAL_CB_TAMSIN_1
+      sprite: TAMSIN
+      trigger: action
   126:
     name: Briarwick Lantern House (new interior; suggested ID)
     events:
-    - {name: Mother Aldreth, key: ALDRETH, near: "at a lantern-loom", sprite: "very old blind woman weaving", trigger: action,
-       note: "the oldest Quiet Way house in the south; falls through to the Elowen board"}
+    - name: Mother Aldreth
+      key: ALDRETH
+      near: at a lantern-loom
+      sprite: very old blind woman weaving
+      trigger: action
+      note: the oldest Quiet Way house in the south; falls through to the Elowen board
   123:
     name: Weavers' Guildhall
     events:
-    - {name: Hett, key: HETT, patch: "existing event 'Hett' (after the locked-ledger lines)"}
+    - name: Hett
+      key: HETT
+      patch: existing event 'Hett' (after the locked-ledger lines)
   525:
     name: Gossamer Deepwood
     events:
-    - {name: Moth nests, key: MOTH_NESTS, near: "the old silk-moth nests, wrapped in dyed silk", trigger: action,
-       note: "after the outcome :guardian, show a Spidops sitting over the nests"}
+    - name: Moth nests
+      key: MOTH_NESTS
+      near: the old silk-moth nests, wrapped in dyed silk
+      trigger: action
+      note: after the outcome :guardian, show a Spidops sitting over the nests
   573:
     name: The Two Hearths (Frostwick)
     events:
-    - {name: Ingrith, key: INGRITH, near: "the Half-Tally board, Isenmar side (runes)", sprite: "rune-carver with an adze", trigger: action}
-    - {name: Sister Maelon, key: MAELON, near: "the Half-Tally board, Elowen side (lanterns)", sprite: "lantern-sister in grey", trigger: action}
-    - {name: Brenna and Sigvald, key: BRENNA_SIGVALD, near: "between the two hearths (one event; both portraits speak)", trigger: action}
+    - name: Ingrith
+      key: INGRITH
+      near: the Half-Tally board, Isenmar side (runes)
+      sprite: rune-carver with an adze
+      trigger: action
+    - name: Sister Maelon
+      key: MAELON
+      near: the Half-Tally board, Elowen side (lanterns)
+      sprite: lantern-sister in grey
+      trigger: action
+    - name: Brenna and Sigvald
+      key: BRENNA_SIGVALD
+      near: between the two hearths (one event; both portraits speak)
+      trigger: action
   562:
     name: The Rimewood
     events:
-    - {name: Frost hive, key: RIMEWOOD_HIVE, near: "a frost-glazed oak", sprite: "tile: hive", trigger: action}
+    - name: Frost hive
+      key: RIMEWOOD_HIVE
+      near: a frost-glazed oak
+      sprite: 'tile: hive'
+      trigger: action
   576:
     name: Halvard's Smokehouse
     events:
-    - {name: Halvard, key: HALVARD, patch: "existing smokehouse NPC"}
+    - name: Halvard
+      key: HALVARD
+      patch: existing smokehouse NPC
   561:
     name: Gullcry Cliffs
     events:
-    - {name: Parcel rattle, key: PARCEL_RATTLE, near: "the cliff path, first bend", trigger: player_touch,
-       condition: "quest_step(:IS_OATH_PARCEL) == :carry && !quest_flag(:IS_OATH_PARCEL, :rattled)"}
-    - {name: Old Asta, key: ASTA, near: "the egg-gatherers' hut", sprite: "old woman with an egg basket", trigger: action}
-    - {name: Egg ledge, key: EGG_LEDGE, near: "the highest ledge (needs the high path)", sprite: Bombirdier, trigger: action,
-       condition: "quest_step(:IS_EGG_THIEF) == :ask"}
+    - name: Parcel rattle
+      key: PARCEL_RATTLE
+      near: the cliff path, first bend
+      trigger: player_touch
+      condition: quest_step(:IS_OATH_PARCEL) == :carry && !quest_flag(:IS_OATH_PARCEL,
+        :rattled)
+    - name: Old Asta
+      key: ASTA
+      near: the egg-gatherers' hut
+      sprite: old woman with an egg basket
+      trigger: action
+    - name: Egg ledge
+      key: EGG_LEDGE
+      near: the highest ledge (needs the high path)
+      sprite: Bombirdier
+      trigger: action
+      condition: quest_step(:IS_EGG_THIEF) == :ask
   160:
     name: Ebbmouth
     events:
-    - {name: Net Loft door, request: "an interior 'the Net Loft' for skald Bersi Gullsong (suggest map 168); tally mast, nets, a feast table"}
-    - {name: Gorm, key: GORM, near: "his crates on the quay", sprite: "stocky sailor", trigger: action}
-    - {name: Harbour mast Wattrel, key: EBB_MAST, near: "the harbour mast by the Gale Post jetty", sprite: "Wattrel perched on a mast",
-       trigger: action, condition: "quest_done(:EL_MASTER_OF_NOTHING) && badges >= 3 && event_mon(:EL_WATTREL) != :gifted",
-       note: "Revision 16: the Dovetail's Wattrel (Master of Nothing) waits here after Badge 3"}
-    - {name: Grant Kiosk P-3NNY/2, key: KIOSK_PENNY_EBB, near: "the tidal Lattice station gate", sprite: "tile: brass kiosk", trigger: action}
-    - {name: Upper mill-wheel, key: WHEEL_UPPER, near: "the upper wheel on the Ebb", trigger: action, condition: "quest_step(:ZE_LATTICE_HUM) == :ask && !quest_flag(:ZE_LATTICE_HUM, :upper)"}
-    - {name: Guild mill-wheel, key: WHEEL_GUILD, near: "the wheel by the Guild hall", trigger: action, condition: "quest_step(:ZE_LATTICE_HUM) == :ask && !quest_flag(:ZE_LATTICE_HUM, :guild)"}
-    - {name: Aria, key: OCTAVE_ARIA, near: "the river steps", sprite: "young woman in a wet Choir robe sitting in the shallows (a Vaporeon beside her once IS_OCTAVE_DROWNED_NOTE is past :wheel)", trigger: action,
-       note: "Eevee Octave 2/8 (Isenmar)."}
-    - {name: River note (steps), key: EBB_NOTE, near: "the bottom step of the river steps, at the waterline", sprite: "tile: rings on the water", trigger: action,
-       condition: "quest_step(:IS_OCTAVE_DROWNED_NOTE) == :listen", after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
-    - {name: River note (fish market), key: EBB_NOTE, near: "the fish-market slip", same_as: "River note (steps)"}
+    - name: Net Loft door
+      request: an interior 'the Net Loft' for skald Bersi Gullsong (suggest map 168);
+        tally mast, nets, a feast table
+    - name: Gorm
+      key: GORM
+      near: his crates on the quay
+      sprite: stocky sailor
+      trigger: action
+    - name: Harbour mast Wattrel
+      key: EBB_MAST
+      near: the harbour mast by the Gale Post jetty
+      sprite: Wattrel perched on a mast
+      trigger: action
+      condition: quest_done(:EL_MASTER_OF_NOTHING) && badges >= 3 && event_mon(:EL_WATTREL)
+        != :gifted
+      note: 'Revision 16: the Dovetail''s Wattrel (Master of Nothing) waits here after
+        Badge 3'
+    - name: Grant Kiosk P-3NNY/2
+      key: KIOSK_PENNY_EBB
+      near: the tidal Lattice station gate
+      sprite: 'tile: brass kiosk'
+      trigger: action
+    - name: Upper mill-wheel
+      key: WHEEL_UPPER
+      near: the upper wheel on the Ebb
+      trigger: action
+      condition: quest_step(:ZE_LATTICE_HUM) == :ask && !quest_flag(:ZE_LATTICE_HUM,
+        :upper)
+    - name: Guild mill-wheel
+      key: WHEEL_GUILD
+      near: the wheel by the Guild hall
+      trigger: action
+      condition: quest_step(:ZE_LATTICE_HUM) == :ask && !quest_flag(:ZE_LATTICE_HUM,
+        :guild)
+    - name: Aria
+      key: OCTAVE_ARIA
+      near: the river steps
+      sprite: young woman in a wet Choir robe sitting in the shallows (a Vaporeon
+        beside her once IS_OCTAVE_DROWNED_NOTE is past :wheel)
+      trigger: action
+      note: Eevee Octave 2/8 (Isenmar).
+    - name: River note (steps)
+      key: EBB_NOTE
+      near: the bottom step of the river steps, at the waterline
+      sprite: 'tile: rings on the water'
+      trigger: action
+      condition: quest_step(:IS_OCTAVE_DROWNED_NOTE) == :listen
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
+    - name: River note (fish market)
+      key: EBB_NOTE
+      near: the fish-market slip
+      same_as: River note (steps)
+    - name: 'Quest: The Bandage Tin'
+      key: TRIAL_CB_WENLOW_DOCKS
+      sprite: WENLOW
+      trigger: action
+    - name: 'Quest: The Stalled Pod'
+      key: TRIAL_PD_WAILMER_TIDE
+      sprite: NPC 14
+      trigger: action
   167:
     name: Ebbmouth - Mill Quay
     events:
-    - {name: Mill Quay wheel, key: WHEEL_QUAY, near: "the Mill Quay wheel", trigger: action, condition: "quest_step(:ZE_LATTICE_HUM) == :ask && !quest_flag(:ZE_LATTICE_HUM, :quay)"}
-    - {name: River note (Mill Quay steps), key: EBB_NOTE, near: "the Mill Quay steps", same_as: "River note (steps) on 160"}
-    - {name: Under the wheel, key: MILL_WHEEL, near: "the black water under the Mill Quay wheel, beside 'Mill Quay wheel'", trigger: action,
-       condition: "quest_step(:IS_OCTAVE_DROWNED_NOTE) == :wheel"}
+    - name: Mill Quay wheel
+      key: WHEEL_QUAY
+      near: the Mill Quay wheel
+      trigger: action
+      condition: quest_step(:ZE_LATTICE_HUM) == :ask && !quest_flag(:ZE_LATTICE_HUM,
+        :quay)
+    - name: River note (Mill Quay steps)
+      key: EBB_NOTE
+      near: the Mill Quay steps
+      same_as: River note (steps) on 160
+    - name: Under the wheel
+      key: MILL_WHEEL
+      near: the black water under the Mill Quay wheel, beside 'Mill Quay wheel'
+      trigger: action
+      condition: quest_step(:IS_OCTAVE_DROWNED_NOTE) == :wheel
   168:
     name: The Net Loft (new interior; suggested ID)
     events:
-    - {name: Bersi Gullsong, key: BERSI, near: "by the Tally Mast", sprite: "skald with a drum", trigger: action,
-       note: "keeper of the Ebbmouth Tally; falls through to the Isenmar board. The feast scene uses the same room (Marisol at a table)"}
+    - name: Bersi Gullsong
+      key: BERSI
+      near: by the Tally Mast
+      sprite: skald with a drum
+      trigger: action
+      note: keeper of the Ebbmouth Tally; falls through to the Isenmar board. The
+        feast scene uses the same room (Marisol at a table)
   568:
     name: The Rehearsal
     events:
-    - {name: The loop, key: REHEARSAL_LOOP, near: "the wheel-rut where the wagon tips", sprite: "wagon, horse and girl (one pink edge)", trigger: action,
-       condition: "!quest_done(:EL_REHEARSAL)"}
-    - {name: The girl in the road, key: REHEARSAL_GIRL, near: "in the road", trigger: action, condition: "quest_step(:EL_REHEARSAL) == :finish"}
+    - name: The loop
+      key: REHEARSAL_LOOP
+      near: the wheel-rut where the wagon tips
+      sprite: wagon, horse and girl (one pink edge)
+      trigger: action
+      condition: '!quest_done(:EL_REHEARSAL)'
+    - name: The girl in the road
+      key: REHEARSAL_GIRL
+      near: in the road
+      trigger: action
+      condition: quest_step(:EL_REHEARSAL) == :finish
   181:
     name: Lumen City - Lowlight
     events:
-    - {name: Cadence, key: OCTAVE_CADENCE, near: "the Lowlight steps, under a streetlamp", sprite: "woman in a cut-down Choir robe drumming on paint tins; a Jolteon", trigger: action,
-       note: "Eevee Octave 3/8 (Zenith). The Call for Proposals is on the Prize Exchange board (ZE_OCTAVE_OFF_BEAT)."}
-    - {name: Lattice junction 1, key: LATTICE_JUNCTION, near: "a brass Lattice junction box at the top of the steps", sprite: "tile: brass box with a dial", trigger: action,
-       condition: "quest_step(:ZE_OCTAVE_OFF_BEAT) == :junctions", after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
-    - {name: Lattice junction 2, key: LATTICE_JUNCTION, near: "a junction box by the noodle bar", same_as: "Lattice junction 1"}
-    - {name: Lattice junction 3, key: LATTICE_JUNCTION, near: "a junction box at the bottom of the steps", same_as: "Lattice junction 1"}
+    - name: Cadence
+      key: OCTAVE_CADENCE
+      near: the Lowlight steps, under a streetlamp
+      sprite: woman in a cut-down Choir robe drumming on paint tins; a Jolteon
+      trigger: action
+      note: Eevee Octave 3/8 (Zenith). The Call for Proposals is on the Prize Exchange
+        board (ZE_OCTAVE_OFF_BEAT).
+    - name: Lattice junction 1
+      key: LATTICE_JUNCTION
+      near: a brass Lattice junction box at the top of the steps
+      sprite: 'tile: brass box with a dial'
+      trigger: action
+      condition: quest_step(:ZE_OCTAVE_OFF_BEAT) == :junctions
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
+    - name: Lattice junction 2
+      key: LATTICE_JUNCTION
+      near: a junction box by the noodle bar
+      same_as: Lattice junction 1
+    - name: Lattice junction 3
+      key: LATTICE_JUNCTION
+      near: a junction box at the bottom of the steps
+      same_as: Lattice junction 1
   606:
-    name: Temple of the Noon Sun (new interior; ID 606, was 215 which GYM_PUZZLES uses for the Gym 5 Mastery)
+    name: Temple of the Noon Sun (new interior; ID 606, was 215 which GYM_PUZZLES
+      uses for the Gym 5 Mastery)
     events:
-    - {name: Temple door, request: "a small round sandstone temple half under a dune, off Sunbleach Flats (613) or Duneholt's Sandgate (203): one room, a light-shaft in the roof that drops a circle of light on the floor at noon, a bronze bell"}
-    - {name: Sona, key: OCTAVE_SONA, near: "beside the sleeping Espeon in the middle of the floor", sprite: "woman in Choir grey, eyes half shut; an Espeon asleep", trigger: action,
-       note: "Eevee Octave 4/8 (Ossaria). The clay tablet is on the Rolls of Unearthing rack (OS_OCTAVE_NOON_BELL)."}
-    - {name: Sand drift 1, key: SUN_DRIFT, near: "sand packed into the light-shaft, left side", sprite: "tile: sand drift", trigger: action,
-       condition: "quest_step(:OS_OCTAVE_NOON_BELL) == :dig", after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
-    - {name: Sand drift 2, key: SUN_DRIFT, near: "the light-shaft, back wall", same_as: "Sand drift 1"}
-    - {name: Sand drift 3, key: SUN_DRIFT, near: "the light-shaft, right side", same_as: "Sand drift 1"}
+    - name: Temple door
+      request: 'a small round sandstone temple half under a dune, off Sunbleach Flats
+        (613) or Duneholt''s Sandgate (203): one room, a light-shaft in the roof that
+        drops a circle of light on the floor at noon, a bronze bell'
+    - name: Sona
+      key: OCTAVE_SONA
+      near: beside the sleeping Espeon in the middle of the floor
+      sprite: woman in Choir grey, eyes half shut; an Espeon asleep
+      trigger: action
+      note: Eevee Octave 4/8 (Ossaria). The clay tablet is on the Rolls of Unearthing
+        rack (OS_OCTAVE_NOON_BELL).
+    - name: Sand drift 1
+      key: SUN_DRIFT
+      near: sand packed into the light-shaft, left side
+      sprite: 'tile: sand drift'
+      trigger: action
+      condition: quest_step(:OS_OCTAVE_NOON_BELL) == :dig
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
+    - name: Sand drift 2
+      key: SUN_DRIFT
+      near: the light-shaft, back wall
+      same_as: Sand drift 1
+    - name: Sand drift 3
+      key: SUN_DRIFT
+      near: the light-shaft, right side
+      same_as: Sand drift 1
   220:
     name: Mirefen
     events:
-    - {name: Marsh ferryman, key: FERRYMAN_MIREFEN, near: "the ferry steps onto the runoff marsh, under the Gutter Book chalk board", sprite: "ferryman with a pole", trigger: action,
-       note: "Gives NA_OCTAVE_LAMPS_OUT (Ottoline's chalk job); falls through to the Nadir board."}
-    - {name: Ferry lamp 1, key: FERRY_LAMP, near: "a lamp post on the boardwalk over the marsh", sprite: "lamp post, lit", trigger: action,
-       condition: "quest_step(:NA_OCTAVE_LAMPS_OUT) == :lamps && night", after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
-    - {name: Ferry lamp 2, key: FERRY_LAMP, near: "a lamp post halfway along the crossing", same_as: "Ferry lamp 1"}
-    - {name: Ferry lamp 3, key: FERRY_LAMP, near: "the last lamp post, by the reeds", same_as: "Ferry lamp 1"}
-    - {name: Noct, key: OCTAVE_NOCT, near: "the old lamplighter's hut at the end of the ferry steps (four children asleep under a sail inside)", sprite: "young man in a soot-black Choir robe with a lamp-hook; an Umbreon", trigger: action,
-       condition: "quest_step(:NA_OCTAVE_LAMPS_OUT) == :noct || quest_step(:NA_OCTAVE_LAMPS_OUT) == :duel || quest_done(:NA_OCTAVE_LAMPS_OUT)",
-       note: "Eevee Octave 5/8 (Nadir)."}
+    - name: Marsh ferryman
+      key: FERRYMAN_MIREFEN
+      near: the ferry steps onto the runoff marsh, under the Gutter Book chalk board
+      sprite: ferryman with a pole
+      trigger: action
+      note: Gives NA_OCTAVE_LAMPS_OUT (Ottoline's chalk job); falls through to the
+        Nadir board.
+    - name: Ferry lamp 1
+      key: FERRY_LAMP
+      near: a lamp post on the boardwalk over the marsh
+      sprite: lamp post, lit
+      trigger: action
+      condition: quest_step(:NA_OCTAVE_LAMPS_OUT) == :lamps && night
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
+    - name: Ferry lamp 2
+      key: FERRY_LAMP
+      near: a lamp post halfway along the crossing
+      same_as: Ferry lamp 1
+    - name: Ferry lamp 3
+      key: FERRY_LAMP
+      near: the last lamp post, by the reeds
+      same_as: Ferry lamp 1
+    - name: Noct
+      key: OCTAVE_NOCT
+      near: the old lamplighter's hut at the end of the ferry steps (four children
+        asleep under a sail inside)
+      sprite: young man in a soot-black Choir robe with a lamp-hook; an Umbreon
+      trigger: action
+      condition: quest_step(:NA_OCTAVE_LAMPS_OUT) == :noct || quest_step(:NA_OCTAVE_LAMPS_OUT)
+        == :duel || quest_done(:NA_OCTAVE_LAMPS_OUT)
+      note: Eevee Octave 5/8 (Nadir).
+    - name: 'Quest: A Five Out of Ten'
+      key: TRIAL_NA_NOODLE_SCORE
+      sprite: NPC 14
+      trigger: action
   240:
     name: Cindervault - Forge Terraces
     events:
-    - {name: Forte, key: OCTAVE_FORTE, near: "outside the Crucible's gate on the caldera rim", sprite: "young woman in a scorched Choir robe; a Flareon", trigger: action,
-       note: "Eevee Octave 6/8 (Ashkaar)."}
-    - {name: Legate Varra Kosk, key: CRUCIBLE_LEGATE, near: "on the Crucible's steps, ledger on her knee", sprite: "legion officer, grey-haired", trigger: action,
-       note: "Keeper of the Crucible (Trial by Flames): Too Loud for the Choir (Forte's second), Seven Bouts, the Brazier Writ (15 badges). Placed 2026-11-27 as a patch of Gemini's 'Legate Varra Kosk' (mapgen/trial_overlay.py); Forte likewise."}
-    - {name: Adequate Swords Owner, key: ADEQUATE_OWNER, patch: "Gemini's 'Adequate Swords Owner' outside his shop: {if: pf_trial_ready?(:ADEQUATE_OWNER), then: talk, else: his own lines}",
-       note: "Adequate Swords (Ch8, badges >= 6): the offer, the court's verdict and the after line."}
-    - {name: "Honest Sign: Adequate Swords", key: ADEQUATE_SIGN, patch: "Gemini's sign: reads ADEQUATE SWORDS (STILL.) once the quest is done"}
-    - {name: Kessa (Excellent Swords), key: EXCELLENT_SMITH, near: "beside the EXCELLENT SWORDS sign across the lane", sprite: trainer_CRUSHGIRL, trigger: action,
-       note: "The blade-test ([CRUSHGIRL,Kessa,50], :VOLCANIC) at step :test; idle line otherwise."}
+    - name: Forte
+      key: OCTAVE_FORTE
+      near: outside the Crucible's gate on the caldera rim
+      sprite: young woman in a scorched Choir robe; a Flareon
+      trigger: action
+      note: Eevee Octave 6/8 (Ashkaar).
+    - name: Legate Varra Kosk
+      key: CRUCIBLE_LEGATE
+      near: on the Crucible's steps, ledger on her knee
+      sprite: legion officer, grey-haired
+      trigger: action
+      note: 'Keeper of the Crucible (Trial by Flames): Too Loud for the Choir (Forte''s
+        second), Seven Bouts, the Brazier Writ (15 badges). Placed 2026-11-27 as a
+        patch of Gemini''s ''Legate Varra Kosk'' (mapgen/trial_overlay.py); Forte
+        likewise.'
+    - name: Adequate Swords Owner
+      key: ADEQUATE_OWNER
+      patch: 'Gemini''s ''Adequate Swords Owner'' outside his shop: {if: pf_trial_ready?(:ADEQUATE_OWNER),
+        then: talk, else: his own lines}'
+      note: 'Adequate Swords (Ch8, badges >= 6): the offer, the court''s verdict and
+        the after line.'
+    - name: 'Honest Sign: Adequate Swords'
+      key: ADEQUATE_SIGN
+      patch: 'Gemini''s sign: reads ADEQUATE SWORDS (STILL.) once the quest is done'
+    - name: Kessa (Excellent Swords)
+      key: EXCELLENT_SMITH
+      near: beside the EXCELLENT SWORDS sign across the lane
+      sprite: trainer_CRUSHGIRL
+      trigger: action
+      note: The blade-test ([CRUSHGIRL,Kessa,50], :VOLCANIC) at step :test; idle line
+        otherwise.
   340:
     name: Lucent - Athenaeum Quarter
     events:
-    - {name: Vesper (Ch13), key: VESPER_LUCENT, patch: "existing Ch13 event 'Vesper' in the Athenaeum cloister (S191; on whichever Lucent map holds the cloister): after her sparring double, add {script: 'pf_trial_talk(:VESPER_LUCENT)'} (news of the Octave, a nudge toward Lento)"}
+    - name: Vesper (Ch13)
+      key: VESPER_LUCENT
+      patch: 'existing Ch13 event ''Vesper'' in the Athenaeum cloister (S191; on whichever
+        Lucent map holds the cloister): after her sparring double, add {script: ''pf_trial_talk(:VESPER_LUCENT)''}
+        (news of the Octave, a nudge toward Lento)'
   742:
     name: Mirror Mere
     events:
-    - {name: Lento, key: OCTAVE_LENTO, near: "the middle of the frozen mere", sprite: "woman in Choir grey standing very still; a Glaceon. Her reflection under the ice (upside down) until the cracks are walked", trigger: action,
-       note: "Eevee Octave 7/8 (Antumbra). The Rite's mirror-writing is read at the Glassmere reading-pool (753). The mere is frozen (ice tiles) until AN_OCTAVE_STILL_WATER is done, then open water."}
-    - {name: Crack 1, key: MERE_CRACK, near: "the end of a long crack in the ice, west side", sprite: "tile: crack in ice", trigger: action,
-       condition: "quest_step(:AN_OCTAVE_STILL_WATER) == :cracks", after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
-    - {name: Crack 2, key: MERE_CRACK, near: "the end of a crack, north side", same_as: "Crack 1"}
-    - {name: Crack 3, key: MERE_CRACK, near: "the end of a crack, east side", same_as: "Crack 1"}
+    - name: Lento
+      key: OCTAVE_LENTO
+      near: the middle of the frozen mere
+      sprite: woman in Choir grey standing very still; a Glaceon. Her reflection under
+        the ice (upside down) until the cracks are walked
+      trigger: action
+      note: Eevee Octave 7/8 (Antumbra). The Rite's mirror-writing is read at the
+        Glassmere reading-pool (753). The mere is frozen (ice tiles) until AN_OCTAVE_STILL_WATER
+        is done, then open water.
+    - name: Crack 1
+      key: MERE_CRACK
+      near: the end of a long crack in the ice, west side
+      sprite: 'tile: crack in ice'
+      trigger: action
+      condition: quest_step(:AN_OCTAVE_STILL_WATER) == :cracks
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
+    - name: Crack 2
+      key: MERE_CRACK
+      near: the end of a crack, north side
+      same_as: Crack 1
+    - name: Crack 3
+      key: MERE_CRACK
+      near: the end of a crack, east side
+      same_as: Crack 1
   489:
     name: Glassfall Memorial Garden
     events:
-    - {name: Carol, key: OCTAVE_CAROL, near: "among the glass figures, on a bench with a slate", sprite: "young woman in Choir white; a Sylveon with its ribbons round her wrist", trigger: action,
-       cond: {switch: CH20_VEIL_GATE_OPEN}, note: "Eevee Octave 8/8 (Crownhaven), always last: her quest opens once the other seven are helped."}
-    - {name: Vesper (the gauntlet), key: VESPER_GARDEN, near: "the head of the garden; the other seven singers in a half-circle behind her once she appears", sprite: "Vesper Lindqvist in Choir white; an Eevee (Amen)", trigger: action,
-       condition: "octave_ready", note: "Appears when all eight singers have been helped (the user's 'a trainer spawns in Crownhaven'). Starts the 9-bout gauntlet."}
-  # ---- Mega Evolution and Z-crystals (SPINE Revs 20-21, 23; design/MEGA_EVOLUTION.md, design/Z_MOVES.md). Rev 21 moved the Ring to 13 badges (Cragholm, 363)
-  # ---- Rev 23: the same ring wakes Z-crystals; world crystals call pf_z_crystal(:ITEM[, "line"]) (12 events).
-  # ---- and re-gated or moved 11 stones (MEGA_EVOLUTION.md 5.3). Quests: plugins/Prismfall Trials/114_Quests_Megas.rb,
-  # ---- talk rows 152_Talk_Megas.rb. Stones lying in the world call pf_mega_stone(:ITEM[, "line"]) (plugins/Prismfall Mega).
+    - name: Carol
+      key: OCTAVE_CAROL
+      near: among the glass figures, on a bench with a slate
+      sprite: young woman in Choir white; a Sylveon with its ribbons round her wrist
+      trigger: action
+      cond:
+        switch: CH20_VEIL_GATE_OPEN
+      note: 'Eevee Octave 8/8 (Crownhaven), always last: her quest opens once the
+        other seven are helped.'
+    - name: Vesper (the gauntlet)
+      key: VESPER_GARDEN
+      near: the head of the garden; the other seven singers in a half-circle behind
+        her once she appears
+      sprite: Vesper Lindqvist in Choir white; an Eevee (Amen)
+      trigger: action
+      condition: octave_ready
+      note: Appears when all eight singers have been helped (the user's 'a trainer
+        spawns in Crownhaven'). Starts the 9-bout gauntlet.
+    - name: 'Quest: An Old Man''s Errand'
+      key: TRIAL_CR_VALENS_ERRAND
+      sprite: NPC 14
+      trigger: action
   154:
     name: Pell Playhouse - The Grand Stage
     events:
-    - {name: Dorian, key: DORIAN_ENCORE, patch: "existing event 'Dorian' on the Grand Stage: add the branch (EL_ENCORE, 16 badges: Lopunnite)",
-       note: "Placed 2026-11-27 (mapgen/trial_overlay.py PATCHES[154])."}
-    # post-game Registry (story/41_SCRIPT_POSTGAME.md): each of these needs a first empty page and cond {switch: POSTGAME}
-    - {name: Dorian (playbill), key: PG_DORIAN, near: "the stage door, in his best coat", sprite: DORIAN, trigger: action,
-       condition: "switch(160) && switch(270) && !quest_done(:PG_MELOETTA)"}
-    - {name: Opera stage, key: PG_OPERA_STAGE, near: "centre stage (move to the Crownhaven Opera Hall when it is built)", trigger: action,
-       condition: "quest_step(:PG_MELOETTA) == :encore"}
+    - name: Dorian
+      key: DORIAN_ENCORE
+      patch: 'existing event ''Dorian'' on the Grand Stage: add the branch (EL_ENCORE,
+        16 badges: Lopunnite)'
+      note: Placed 2026-11-27 (mapgen/trial_overlay.py PATCHES[154]).
+    - name: Dorian (playbill)
+      key: PG_DORIAN
+      near: the stage door, in his best coat
+      sprite: DORIAN
+      trigger: action
+      condition: switch(160) && switch(270) && !quest_done(:PG_MELOETTA)
+    - name: Opera stage
+      key: PG_OPERA_STAGE
+      near: centre stage (move to the Crownhaven Opera Hall when it is built)
+      trigger: action
+      condition: quest_step(:PG_MELOETTA) == :encore
   209:
     name: Sahar's Dig Lab
     events:
-    - {name: Sahar, key: SAHAR_DIGLAB, patch: "existing event 'Sahar' in the Dig Lab: add the branch (OS_AMBER_AGAIN, 12 badges: Aerodactylite)"}
+    - name: Sahar
+      key: SAHAR_DIGLAB
+      patch: 'existing event ''Sahar'' in the Dig Lab: add the branch (OS_AMBER_AGAIN,
+        12 badges: Aerodactylite)'
+    - name: 'Quest: Kevin'
+      key: TRIAL_OS_KEVIN
+      sprite: NPC 14
+      trigger: action
   223:
     name: Corvin Mott's Infirmary
     events:
-    - {name: Wenlow, key: WENLOW_INFIRMARY, near: "between the Quiet Ward's beds", sprite: "Wenlow (apprentice, apron)", trigger: action, cond: {switch: WENLOW_ALIVE},
-       note: "Bedside Manner (post-game, 18 badges; SPINE Rev 21 moved it from 8): Audinite. If the story map has a Wenlow event, patch it instead."}
-    - {name: Corvin (Wenlow's gift), key: CORVIN_INFIRMARY, near: "at Wenlow's old desk", sprite: "Corvin Mott (plague-doctor half-mask)", trigger: action, condition: "badges >= 18 && !switch(179) && !quest_done(:NA_BEDSIDE_MANNER)",
-       note: "Only after the Sump Purge (S179 WENLOW_ALIVE off): Corvin hands over Wenlow's gift."}
-    - {name: Ward bed 1, key: WARD_BED, near: "the bed by the window (Missus Pell)", sprite: "none (bed tile)", trigger: action,
-       condition: "quest_step(:NA_BEDSIDE_MANNER) == :beds", after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
-    - {name: Ward bed 2, key: WARD_BED, near: "a bed in the middle row", same_as: "Ward bed 1"}
-    - {name: Ward bed 3, key: WARD_BED, near: "the bed nearest the stove (Mister Coyle)", same_as: "Ward bed 1"}
+    - name: Wenlow
+      key: WENLOW_INFIRMARY
+      near: between the Quiet Ward's beds
+      sprite: Wenlow (apprentice, apron)
+      trigger: action
+      cond:
+        switch: WENLOW_ALIVE
+      note: 'Bedside Manner (post-game, 18 badges; SPINE Rev 21 moved it from 8):
+        Audinite. If the story map has a Wenlow event, patch it instead.'
+    - name: Corvin (Wenlow's gift)
+      key: CORVIN_INFIRMARY
+      near: at Wenlow's old desk
+      sprite: Corvin Mott (plague-doctor half-mask)
+      trigger: action
+      condition: badges >= 18 && !switch(179) && !quest_done(:NA_BEDSIDE_MANNER)
+      note: 'Only after the Sump Purge (S179 WENLOW_ALIVE off): Corvin hands over
+        Wenlow''s gift.'
+    - name: Ward bed 1
+      key: WARD_BED
+      near: the bed by the window (Missus Pell)
+      sprite: none (bed tile)
+      trigger: action
+      condition: quest_step(:NA_BEDSIDE_MANNER) == :beds
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
+    - name: Ward bed 2
+      key: WARD_BED
+      near: a bed in the middle row
+      same_as: Ward bed 1
+    - name: Ward bed 3
+      key: WARD_BED
+      near: the bed nearest the stove (Mister Coyle)
+      same_as: Ward bed 1
+    - name: 'Quest: Hot Soup on the Desk'
+      key: TRIAL_CB_CORVIN_WENLOW_1
+      sprite: WENLOW
+      trigger: action
+    - name: 'Quest: The Gem It Won''t Eat'
+      key: TRIAL_PD_SABLEYE_WARD
+      sprite: NPC 14
+      trigger: action
   244:
     name: Hearthguild Hall
     events:
-    - {name: Brann, key: BRANN_HEARTHGUILD, near: "at the great anvil of the Hearthguild Hall", sprite: "Brann Holloway (forge apron)", trigger: action,
-       note: "His spare heartstone (AS_FORGE_REMEMBERS, Cameruptite) at 15 badges, after the Ring-Day. The Ring-Day itself no longer plays here (SPINE Rev 21: it is Bastian's, map 363). Placed 2026-11-27 as 'Brann (Hearthguild)' by the Warden Chair, condition badges >= 15 (244's other Brann events are Ch8 cutscene actors)."}
+    - name: Brann
+      key: BRANN_HEARTHGUILD
+      near: at the great anvil of the Hearthguild Hall
+      sprite: Brann Holloway (forge apron)
+      trigger: action
+      note: 'His spare heartstone (AS_FORGE_REMEMBERS, Cameruptite) at 15 badges,
+        after the Ring-Day. The Ring-Day itself no longer plays here (SPINE Rev 21:
+        it is Bastian''s, map 363). Placed 2026-11-27 as ''Brann (Hearthguild)'' by
+        the Warden Chair, condition badges >= 15 (244''s other Brann events are Ch8
+        cutscene actors).'
   247:
     name: Pyre Keep - Hall of Oaths
     events:
-    - {name: Herald Pyke, key: HERALD_PYKE, patch: "Gemini's 'Herald Pyke' (his own lines still offer the Ashkaar board): {if: pf_trial_ready?(:HERALD_PYKE), then: talk, else: his own script}",
-       note: "The Trial of Truth (Ch8, badges >= 6, S120, CH8_STEP >= 7)."}
-    - {name: Oath-Scribe, key: HONEST_COURT, patch: "Gemini's 'Oath-Scribe': the Honest Court for Adequate Swords (step :court)"}
-    - {name: Tribune Halden, key: HALDEN, near: "at the Great Oath-Brazier", sprite: trainer_ASHKAAR_OFFICER, trigger: action,
-       condition: "quest_active(:AS_TRIAL_OF_TRUTH)", note: "[ASHKAAR_OFFICER,Halden,50] under oath rules (:VOLCANIC)."}
+    - name: Herald Pyke
+      key: HERALD_PYKE
+      patch: 'Gemini''s ''Herald Pyke'' (his own lines still offer the Ashkaar board):
+        {if: pf_trial_ready?(:HERALD_PYKE), then: talk, else: his own script}'
+      note: The Trial of Truth (Ch8, badges >= 6, S120, CH8_STEP >= 7).
+    - name: Oath-Scribe
+      key: HONEST_COURT
+      patch: 'Gemini''s ''Oath-Scribe'': the Honest Court for Adequate Swords (step
+        :court)'
+    - name: Tribune Halden
+      key: HALDEN
+      near: at the Great Oath-Brazier
+      sprite: trainer_ASHKAAR_OFFICER
+      trigger: action
+      condition: quest_active(:AS_TRIAL_OF_TRUTH)
+      note: '[ASHKAAR_OFFICER,Halden,50] under oath rules (:VOLCANIC).'
   248:
     name: Pyre Keep - Dragon Roosts
     events:
-    - {name: Roost-keeper Tarn, key: ROOST_KEEPER, near: "at the foot of the high roost ladder", sprite: "dragon-roost keeper, burn-scarred gloves", trigger: action,
-       note: "Old Cinder (15 badges; was 11); falls through to the Ashkaar board."}
-    - {name: Old Cinder, key: OLD_CINDER, near: "on the high roost, curled round an empty saddle", sprite: "Followers/CHARIZARD", trigger: action, condition: "!quest_done(:AS_OLD_CINDER)",
-       note: "Boss (AS_OLD_CINDER, Lv 72): Charizardite X. The Legate's brazier writ (15 badges) is on CRUCIBLE_LEGATE (240), already placed."}
-    - {name: Recruit Tamm, key: TAMM, patch: "Gemini's 'Recruit Tamm' beside his Trapinch: {if: pf_trial_ready?(:TAMM), then: talk, else: his own lines}",
-       note: "Afraid of Heights (Ch8, badges >= 6): three spars with his Trapinch 'Grit' ([ASHKAAR_SOLDIER_M,Tamm,50/51/52], :DRAGONS_DEN), then the Noibat (AS_NOIBAT). Placed 2026-11-27."}
+    - name: Roost-keeper Tarn
+      key: ROOST_KEEPER
+      near: at the foot of the high roost ladder
+      sprite: dragon-roost keeper, burn-scarred gloves
+      trigger: action
+      note: Old Cinder (15 badges; was 11); falls through to the Ashkaar board.
+    - name: Old Cinder
+      key: OLD_CINDER
+      near: on the high roost, curled round an empty saddle
+      sprite: Followers/CHARIZARD
+      trigger: action
+      condition: '!quest_done(:AS_OLD_CINDER)'
+      note: 'Boss (AS_OLD_CINDER, Lv 72): Charizardite X. The Legate''s brazier writ
+        (15 badges) is on CRUCIBLE_LEGATE (240), already placed.'
+    - name: Recruit Tamm
+      key: TAMM
+      patch: 'Gemini''s ''Recruit Tamm'' beside his Trapinch: {if: pf_trial_ready?(:TAMM),
+        then: talk, else: his own lines}'
+      note: 'Afraid of Heights (Ch8, badges >= 6): three spars with his Trapinch ''Grit''
+        ([ASHKAAR_SOLDIER_M,Tamm,50/51/52], :DRAGONS_DEN), then the Noibat (AS_NOIBAT).
+        Placed 2026-11-27.'
+    - name: 'Quest: The Egg Run'
+      key: TRIAL_AS_EGG_RUN
+      sprite: NPC 14
+      trigger: action
   260:
     name: Ironreach
     events:
-    - {name: Ottoline (Last Rung), key: OTTOLINE_LAST_RUNG, near: "behind the Last Rung's bar, under the pawn shelf", sprite: "Six-Fingers Ottoline", trigger: action,
-       note: "Gutter Book keeper at Ironreach; The Memory Kata (17 badges): Lucarionite. Kaito sits at the bar during the scene (a page with the same condition is enough)."}
+    - name: Ottoline (Last Rung)
+      key: OTTOLINE_LAST_RUNG
+      near: behind the Last Rung's bar, under the pawn shelf
+      sprite: Six-Fingers Ottoline
+      trigger: action
+      note: 'Gutter Book keeper at Ironreach; The Memory Kata (17 badges): Lucarionite.
+        Kaito sits at the bar during the scene (a page with the same condition is
+        enough).'
+    - name: 'Quest: Lamplighter Kids'
+      key: TRIAL_NA_LAMPLIGHTER_KIDS
+      sprite: NPC 14
+      trigger: action
+    - name: 'Quest: The Heavy Latch'
+      key: TRIAL_CB_KAITO_2
+      sprite: KAITO
+      trigger: action
   263:
     name: The Iron Pit
     events:
-    - {name: "Mega Stone: MEDICHAMITE", near: "the meditation shelf above the Pit's top tier (Rock Climb)", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 16 && !has_item(:MEDICHAMITE)",
-       commands: ["{script: 'pf_mega_stone(:MEDICHAMITE, \"Someone has left a stone on a folded mat, as if mid-breath.\")'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
-    # post-game Registry (story/41_SCRIPT_POSTGAME.md): each of these needs a first empty page and cond {switch: POSTGAME}
-    - {name: Kaito (the Pit), key: PG_KAITO_PIT, near: "the pit rail", sprite: KAITO, trigger: action,
-       condition: "switch(160) && switch(270) && !quest_done(:PG_KUBFU)"}
+    - name: 'Mega Stone: MEDICHAMITE'
+      near: the meditation shelf above the Pit's top tier (Rock Climb)
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 16 && !has_item(:MEDICHAMITE)
+      commands:
+      - '{script: ''pf_mega_stone(:MEDICHAMITE, "Someone has left a stone on a folded
+        mat, as if mid-breath.")''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
+    - name: Kaito (the Pit)
+      key: PG_KAITO_PIT
+      near: the pit rail
+      sprite: KAITO
+      trigger: action
+      condition: switch(160) && switch(270) && !quest_done(:PG_KUBFU)
+    - name: 'Quest: Pit Ringer'
+      key: TRIAL_NA_PIT_RINGER
+      sprite: NPC 14
+      trigger: action
+    - name: 'Quest: Two Lucarios'
+      key: TRIAL_NA_GARRET
+      sprite: LIN
+      trigger: action
   294:
     name: The Heartgarden
     events:
-    - {name: Juno (Bride Tree), key: JUNO_BRIDE_TREE, near: "under the Bride Tree", sprite: "Juno Hale (Ever-Bloom)", trigger: action, condition: "badges >= 9 && !quest_done(:EL_BRIDE_TREE_HEART)",
-       note: "After J3: the Venusaurite. If the Ch10/Ch11 story already places Juno here, patch that event instead."}
+    - name: Juno (Bride Tree)
+      key: JUNO_BRIDE_TREE
+      near: under the Bride Tree
+      sprite: Juno Hale (Ever-Bloom)
+      trigger: action
+      condition: badges >= 9 && !quest_done(:EL_BRIDE_TREE_HEART)
+      note: 'After J3: the Venusaurite. If the Ch10/Ch11 story already places Juno
+        here, patch that event instead.'
+    - name: 'Quest: What the Bride Tree Hears'
+      key: TRIAL_EL_EVER_BLOOM
+      sprite: JUNO
+      trigger: action
   300:
     name: Rimeholt - Thane's Harbour
     events:
-    - {name: Old Torstein, key: TORSTEIN, patch: "Gemini's 'Old Torstein' (his pages are layouts/story_ch11.py's: fish talk before the Thaw, gone from Gym 10 to the court): {if: pf_trial_ready?(:TORSTEIN), then: talk, else: his own lines}",
-       note: "Eleven Years at One Hole (Ch11, badges >= 9, CH11_STEP >= 7). Needs the Super Rod (the harbour ice-fisher's, CH11_STEP >= 7). Placed 2026-11-27."}
-    - {name: Rite-Harpooner Skeggi, key: OLD_BULL, near: "beside the ice-hole at Tower Two's foot (29, 27)", sprite: trainer_HARPOONER, trigger: action,
-       condition: "quest_step(:IS_HARPOON_RITE) == :ask", note: "The Harpoon Rite: at dusk (evening or night) the Old Bull (IS_OLD_BULL, Cetitan Lv 52, 3 bars, :FROZEN_LAKE -> :WATER_SURFACE); its calf IS_CETODDLE joins. Placed at (30, 28)."}
-    - {name: "Torstein's Avalugg", near: "beside Old Torstein", sprite: Followers/AVALUGG, trigger: action, condition: "quest_done(:IS_ELEVEN_YEARS)",
-       note: "His 'seat', standing up at last (no talk row; one line). Placed at (9, 27)."}
+    - name: Old Torstein
+      key: TORSTEIN
+      patch: 'Gemini''s ''Old Torstein'' (his pages are layouts/story_ch11.py''s:
+        fish talk before the Thaw, gone from Gym 10 to the court): {if: pf_trial_ready?(:TORSTEIN),
+        then: talk, else: his own lines}'
+      note: Eleven Years at One Hole (Ch11, badges >= 9, CH11_STEP >= 7). Needs the
+        Super Rod (the harbour ice-fisher's, CH11_STEP >= 7). Placed 2026-11-27.
+    - name: Rite-Harpooner Skeggi
+      key: OLD_BULL
+      near: beside the ice-hole at Tower Two's foot (29, 27)
+      sprite: trainer_HARPOONER
+      trigger: action
+      condition: quest_step(:IS_HARPOON_RITE) == :ask
+      note: 'The Harpoon Rite: at dusk (evening or night) the Old Bull (IS_OLD_BULL,
+        Cetitan Lv 52, 3 bars, :FROZEN_LAKE -> :WATER_SURFACE); its calf IS_CETODDLE
+        joins. Placed at (30, 28).'
+    - name: Torstein's Avalugg
+      near: beside Old Torstein
+      sprite: Followers/AVALUGG
+      trigger: action
+      condition: quest_done(:IS_ELEVEN_YEARS)
+      note: His 'seat', standing up at last (no talk row; one line). Placed at (9,
+        27).
+    - name: 'Quest: The Hearth in the Whiteout'
+      key: TRIAL_IS_YUKI_HEARTH
+      sprite: NPC 14
+      trigger: action
   306:
     name: Whalebone Keep - Mead Hall
     events:
-    - {name: Old Halla Brinesdottir, key: HALLA, patch: "Gemini's 'Old Halla Brinesdottir' (her own lines still open the Isenmar keeper): {if: pf_trial_ready?(:HALLA), then: talk, else: her own script}",
-       note: "The Harpoon Rite (Ch11, badges >= 9, CH11_STEP >= 7): the offer and the notch. Placed 2026-11-27."}
-    - {name: Anja (Great Tally), key: ANJA_TALLY, near: "at the Great Tally Board", sprite: ANJA, trigger: action,
-       condition: "switch(160) && switch(270) && !quest_done(:PG_CALYREX)",
-       note: "T2-5 Crown of the Hoarwood (Anja and Ysolde): unlocks on S279 once 701 and 760 are built (map_built). Placed at (27, 12)."}
+    - name: Old Halla Brinesdottir
+      key: HALLA
+      patch: 'Gemini''s ''Old Halla Brinesdottir'' (her own lines still open the Isenmar
+        keeper): {if: pf_trial_ready?(:HALLA), then: talk, else: her own script}'
+      note: 'The Harpoon Rite (Ch11, badges >= 9, CH11_STEP >= 7): the offer and the
+        notch. Placed 2026-11-27.'
+    - name: Anja (Great Tally)
+      key: ANJA_TALLY
+      near: at the Great Tally Board
+      sprite: ANJA
+      trigger: action
+      condition: switch(160) && switch(270) && !quest_done(:PG_CALYREX)
+      note: 'T2-5 Crown of the Hoarwood (Anja and Ysolde): unlocks on S279 once 701
+        and 760 are built (map_built). Placed at (27, 12).'
   308:
     name: Whalebone Keep - Ice Vault
     events:
-    - {name: Anja (Ice Vault), key: ANJA_VAULT, near: "at the foot of the vault stair", sprite: ANJA, trigger: action,
-       condition: "switch(160) && switch(285) && !quest_done(:PG_WEATHER_TRIO)", note: "T3-1 The Thawed Sea and the Deep Seams. Placed at (17, 7)."}
+    - name: Anja (Ice Vault)
+      key: ANJA_VAULT
+      near: at the foot of the vault stair
+      sprite: ANJA
+      trigger: action
+      condition: switch(160) && switch(285) && !quest_done(:PG_WEATHER_TRIO)
+      note: T3-1 The Thawed Sea and the Deep Seams. Placed at (17, 7).
   318:
     name: Whalebone Keep - Ice Vault Depths
     events:
-    - {name: Kyogre (Abyssal Basin), key: PG_VAULT_KYOGRE, near: "the Abyssal Basin, by the Lore Monolith (16, 27)", sprite: Followers/KYOGRE, trigger: action,
-       condition: "quest_step(:PG_WEATHER_TRIO) == :sea", note: "PG_KYOGRE (Lv 95, 3 bars, caught on the last). Kyogre sleeps here after the Thaw (story/30); moved from 308 on 2026-12-02."}
+    - name: Kyogre (Abyssal Basin)
+      key: PG_VAULT_KYOGRE
+      near: the Abyssal Basin, by the Lore Monolith (16, 27)
+      sprite: Followers/KYOGRE
+      trigger: action
+      condition: quest_step(:PG_WEATHER_TRIO) == :sea
+      note: PG_KYOGRE (Lv 95, 3 bars, caught on the last). Kyogre sleeps here after
+        the Thaw (story/30); moved from 308 on 2026-12-02.
   320:
     name: Skyreach - Mast Ward
     events:
-    - {name: Dead letter door, key: DEAD_LETTER_DOOR, near: "a blue door on the Mast Ward", sprite: "none (door tile)", trigger: action,
-       condition: "quest_step(:ZE_RETURN_TO_SENDER) == :letters", after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: Dead letter door
+      key: DEAD_LETTER_DOOR
+      near: a blue door on the Mast Ward
+      sprite: none (door tile)
+      trigger: action
+      condition: quest_step(:ZE_RETURN_TO_SENDER) == :letters
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   323:
     name: Skyreach - Lower Gantries
     events:
-    - {name: Dead letter door, key: DEAD_LETTER_DOOR, near: "a hatch on the Lower Gantries", sprite: "none (door tile)", trigger: action,
-       condition: "quest_step(:ZE_RETURN_TO_SENDER) == :letters", after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: Dead letter door
+      key: DEAD_LETTER_DOOR
+      near: a hatch on the Lower Gantries
+      sprite: none (door tile)
+      trigger: action
+      condition: quest_step(:ZE_RETURN_TO_SENDER) == :letters
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   324:
     name: Skyreach - Skybridge Ward
     events:
-    - {name: Dead letter door, key: DEAD_LETTER_DOOR, near: "a door halfway along the Skybridge Ward", sprite: "none (door tile)", trigger: action,
-       condition: "quest_step(:ZE_RETURN_TO_SENDER) == :letters", after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: Dead letter door
+      key: DEAD_LETTER_DOOR
+      near: a door halfway along the Skybridge Ward
+      sprite: none (door tile)
+      trigger: action
+      condition: quest_step(:ZE_RETURN_TO_SENDER) == :letters
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   325:
     name: Gale Post Hall
     events:
-    - {name: Postmaster Halloran, key: GALE_POSTMASTER, near: "behind the sorting counter", sprite: "postmaster in a Gale Post coat", trigger: action,
-       note: "Return to Sender (14 badges; was 10): Pidgeotite. Falls through to the Zenith board."}
+    - name: Postmaster Halloran
+      key: GALE_POSTMASTER
+      near: behind the sorting counter
+      sprite: postmaster in a Gale Post coat
+      trigger: action
+      note: 'Return to Sender (14 badges; was 10): Pidgeotite. Falls through to the
+        Zenith board.'
   345:
     name: Lucent Athenaeum - Sealed Stacks
     events:
-    - {name: "Mega Stone: ALAKAZITE", near: "the Unread Shelf in the Sealed Stacks", sprite: "Object ball", trigger: action, condition: "badges >= 12 && !has_item(:ALAKAZITE)",
-       commands: ["{script: 'pf_mega_stone(:ALAKAZITE, \"Behind the last book nobody ever read, a stone that seems to read you.\")'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A",
-       note: "Puzzle reward (puzzle team): the Unread Shelf - shelve the stacks' books so every title is read once; this event is behind the shelf that opens."}
+    - name: 'Mega Stone: ALAKAZITE'
+      near: the Unread Shelf in the Sealed Stacks
+      sprite: Object ball
+      trigger: action
+      condition: badges >= 12 && !has_item(:ALAKAZITE)
+      commands:
+      - '{script: ''pf_mega_stone(:ALAKAZITE, "Behind the last book nobody ever read,
+        a stone that seems to read you.")''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
+      note: 'Puzzle reward (puzzle team): the Unread Shelf - shelve the stacks'' books
+        so every title is read once; this event is behind the shelf that opens.'
   346:
     name: The Speculum - Mirror City
     events:
-    - {name: Lector Saffi, key: SAFFI_SPECULUM, near: "before the great Speculum", sprite: "Lector Saffi Ivarne", trigger: action,
-       note: "Rite of Reflection keeper at Lucent; the smile behind the glass (13 badges, rank 2): Mawilite."}
-    - {name: Third pane, key: THIRD_PANE, near: "the third pane of the Speculum", sprite: "none (mirror tile)", trigger: action,
-       condition: "quest_step(:AN_SMILE_BEHIND_GLASS) == :ask"}
-    # post-game Registry (story/41_SCRIPT_POSTGAME.md): each of these needs a first empty page and cond {switch: POSTGAME}
-    - {name: Dask and Ilsa, key: PG_DASK_ILSA, near: "the Speculum Glass", sprite: "DASK, with ILSA beside him", trigger: action,
-       condition: "switch(160) && switch(270) && !quest_done(:PG_LAKES)"}
-    - {name: Ripple (Knowledge), key: PG_LAKE_UXIE, near: "Mirror Mere", trigger: action, condition: "quest_step(:PG_LAKES) == :lakes"}
-    - {name: Ripple (Emotion), key: PG_LAKE_MESPRIT, near: "Lake Rime (300)", trigger: action, condition: "quest_step(:PG_LAKES) == :lakes"}
-    - {name: Ripple (Will), key: PG_LAKE_AZELF, near: "Lake Sallow (650)", trigger: action, condition: "quest_step(:PG_LAKES) == :lakes"}
+    - name: Lector Saffi
+      key: SAFFI_SPECULUM
+      near: before the great Speculum
+      sprite: Lector Saffi Ivarne
+      trigger: action
+      note: 'Rite of Reflection keeper at Lucent; the smile behind the glass (13 badges,
+        rank 2): Mawilite.'
+    - name: Third pane
+      key: THIRD_PANE
+      near: the third pane of the Speculum
+      sprite: none (mirror tile)
+      trigger: action
+      condition: quest_step(:AN_SMILE_BEHIND_GLASS) == :ask
+    - name: Dask and Ilsa
+      key: PG_DASK_ILSA
+      near: the Speculum Glass
+      sprite: DASK, with ILSA beside him
+      trigger: action
+      condition: switch(160) && switch(270) && !quest_done(:PG_LAKES)
+    - name: Ripple (Knowledge)
+      key: PG_LAKE_UXIE
+      near: Mirror Mere
+      trigger: action
+      condition: quest_step(:PG_LAKES) == :lakes
+    - name: Ripple (Emotion)
+      key: PG_LAKE_MESPRIT
+      near: Lake Rime (300)
+      trigger: action
+      condition: quest_step(:PG_LAKES) == :lakes
+    - name: Ripple (Will)
+      key: PG_LAKE_AZELF
+      near: Lake Sallow (650)
+      trigger: action
+      condition: quest_step(:PG_LAKES) == :lakes
+    - name: 'Quest: The Echo That Answers First'
+      key: TRIAL_AN_ECHO_HALL
+      sprite: NPC 14
+      trigger: action
   360:
     name: Cragholm
     events:
-    - {name: Curator-Elect Nasrin, key: NASRIN_CRAGHOLM, near: "at the lift-house tablet rack", sprite: "curator in dust-pale robes", trigger: action,
-       note: "Rolls of Unearthing keeper at Cragholm; the tyrant's heart (15 badges, rank 2): Tyranitarite."}
+    - name: Curator-Elect Nasrin
+      key: NASRIN_CRAGHOLM
+      near: at the lift-house tablet rack
+      sprite: curator in dust-pale robes
+      trigger: action
+      note: 'Rolls of Unearthing keeper at Cragholm; the tyrant''s heart (15 badges,
+        rank 2): Tyranitarite.'
+    - name: 'Quest: The Bonewright''s Rite'
+      key: TRIAL_OS_BONEWRIGHT
+      sprite: NPC 14
+      trigger: action
   363:
     name: Cragholm - Lift Galleries
     events:
-    - {name: Bastian (lamp-room), key: BASTIAN_LAMPROOM, near: "in his lamp-room at the bottom of the lowest gallery (the deep seams)", sprite: "Bastian Ore (miner's lamp, clay pipe)", trigger: action,
-       condition: "badges >= 13 && !quest_done(:OS_RING_DAY)",
-       note: "The Ring-Day (SPINE Rev 21): the Mega Ring + Aggronite, right after Gym 13 and before Larch takes the badge case apart and the raid. Pip sits on a crate and Larch by the door during the scene (pages with the same condition). If the story map already has a Bastian event here, patch it with the pf_trial_ready? branch instead."}
+    - name: Bastian (lamp-room)
+      key: BASTIAN_LAMPROOM
+      near: in his lamp-room at the bottom of the lowest gallery (the deep seams)
+      sprite: Bastian Ore (miner's lamp, clay pipe)
+      trigger: action
+      condition: badges >= 13 && !quest_done(:OS_RING_DAY)
+      note: 'The Ring-Day (SPINE Rev 21): the Mega Ring + Aggronite, right after Gym
+        13 and before Larch takes the badge case apart and the raid. Pip sits on a
+        crate and Larch by the door during the scene (pages with the same condition).
+        If the story map already has a Bastian event here, patch it with the pf_trial_ready?
+        branch instead.'
   383:
     name: Vane Hall
     events:
-    - {name: "Mega Stone: SCIZORITE", near: "Morwen Vane's trophy case in the long gallery", sprite: "Object ball", trigger: action, condition: "badges >= 13 && !has_item(:SCIZORITE)",
-       commands: ["{script: 'pf_mega_stone(:SCIZORITE, \"A red stone on a velvet stand. The card under it is in big childish capitals: MUMS. DONT TOUCH. - K.\")'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Mega Stone: SCIZORITE'
+      near: Morwen Vane's trophy case in the long gallery
+      sprite: Object ball
+      trigger: action
+      condition: badges >= 13 && !has_item(:SCIZORITE)
+      commands:
+      - '{script: ''pf_mega_stone(:SCIZORITE, "A red stone on a velvet stand. The
+        card under it is in big childish capitals: MUMS. DONT TOUCH. - K.")''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   384:
     name: Lantern Hospice
     events:
-    - {name: "Z-Crystal: MIMIKIUMZ", near: "a Pikachu-shaped rag doll on an empty cot", sprite: "Object ball", trigger: action, condition: "badges >= 13 && !has_item(:MIMIKIUMZ)",
-       commands: ["{script: 'pf_z_crystal(:MIMIKIUMZ, \"Sewn into the belly of the rag doll, where its heart would be: a sliver of glass.\")'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Z-Crystal: MIMIKIUMZ'
+      near: a Pikachu-shaped rag doll on an empty cot
+      sprite: Object ball
+      trigger: action
+      condition: badges >= 13 && !has_item(:MIMIKIUMZ)
+      commands:
+      - '{script: ''pf_z_crystal(:MIMIKIUMZ, "Sewn into the belly of the rag doll,
+        where its heart would be: a sliver of glass.")''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   403:
     name: Strade Works - Foundry Floor
     events:
-    - {name: "Mega Stone: METAGROSSITE", near: "at the end of the sorting line", sprite: "Object ball", trigger: action, condition: "badges >= 14 && !has_item(:METAGROSSITE)",
-       commands: ["{script: 'pf_mega_stone(:METAGROSSITE)'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A",
-       note: "Puzzle reward (puzzle team): route the foundry's sorting line so the crate reaches the end; the stone rides out on it."}
+    - name: 'Mega Stone: METAGROSSITE'
+      near: at the end of the sorting line
+      sprite: Object ball
+      trigger: action
+      condition: badges >= 14 && !has_item(:METAGROSSITE)
+      commands:
+      - '{script: ''pf_mega_stone(:METAGROSSITE)''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
+      note: 'Puzzle reward (puzzle team): route the foundry''s sorting line so the
+        crate reaches the end; the stone rides out on it.'
   423:
     name: Underveil - Moon Market
     events:
-    - {name: Ottoline (Moon Market), key: OTTOLINE_MOON_MARKET, near: "at her stall under the moon lantern", sprite: "Six-Fingers Ottoline", trigger: action,
-       note: "Gutter Book keeper at Underveil; Dogs of the Moon Market (15 badges): Houndoominite."}
-    - {name: Kennel cage 1, key: KENNEL_CAGE, near: "behind the market, the Barons' kennel row", sprite: "tile: iron cage with a thin Houndoom", trigger: action,
-       condition: "quest_step(:NA_MOON_MARKET_DOGS) == :cages", after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
-    - {name: Kennel cage 2, key: KENNEL_CAGE, near: "the kennel row, middle cage", same_as: "Kennel cage 1"}
-    - {name: Kennel cage 3, key: KENNEL_CAGE, near: "the kennel row, end cage by the kennel-master's stool", same_as: "Kennel cage 1"}
-    # post-game Registry (story/41_SCRIPT_POSTGAME.md): each of these needs a first empty page and cond {switch: POSTGAME}
-    - {name: Sweetrot echo (giver), key: PG_MOON_MARKET_ECHO, near: "the stall over the old Sweetrot vendor's grate", sprite: "Corvin if CORVIN_FREED (S222), else Mother Gutter",
-       trigger: action, condition: "switch(160) && switch(270) && !quest_done(:PG_PECHARUNT)"}
-    - {name: Dormant shell, key: PG_MOCHI_SHELL, near: "the Lightless Deep B1F (unbuilt: place under the Market)", sprite: "a peach-shaped shell", trigger: action,
-       condition: "quest_step(:PG_PECHARUNT) == :seal"}
+    - name: Ottoline (Moon Market)
+      key: OTTOLINE_MOON_MARKET
+      near: at her stall under the moon lantern
+      sprite: Six-Fingers Ottoline
+      trigger: action
+      note: 'Gutter Book keeper at Underveil; Dogs of the Moon Market (15 badges):
+        Houndoominite.'
+    - name: Kennel cage 1
+      key: KENNEL_CAGE
+      near: behind the market, the Barons' kennel row
+      sprite: 'tile: iron cage with a thin Houndoom'
+      trigger: action
+      condition: quest_step(:NA_MOON_MARKET_DOGS) == :cages
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
+    - name: Kennel cage 2
+      key: KENNEL_CAGE
+      near: the kennel row, middle cage
+      same_as: Kennel cage 1
+    - name: Kennel cage 3
+      key: KENNEL_CAGE
+      near: the kennel row, end cage by the kennel-master's stool
+      same_as: Kennel cage 1
+    - name: Sweetrot echo (giver)
+      key: PG_MOON_MARKET_ECHO
+      near: the stall over the old Sweetrot vendor's grate
+      sprite: Corvin if CORVIN_FREED (S222), else Mother Gutter
+      trigger: action
+      condition: switch(160) && switch(270) && !quest_done(:PG_PECHARUNT)
+    - name: Dormant shell
+      key: PG_MOCHI_SHELL
+      near: 'the Lightless Deep B1F (unbuilt: place under the Market)'
+      sprite: a peach-shaped shell
+      trigger: action
+      condition: quest_step(:PG_PECHARUNT) == :seal
+    - name: 'Quest: Sweetrot'
+      key: TRIAL_NA_SWEETROT
+      sprite: NPC 14
+      trigger: action
   424:
     name: Underveil - Sump Docks
     events:
-    - {name: "Mega Stone: SHARPEDONITE", near: "the net-loft above the Sump Docks, in a harpooned Sharpedo jaw", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 15 && !has_item(:SHARPEDONITE)",
-       commands: ["{script: 'pf_mega_stone(:SHARPEDONITE, \"Wedged in an old jaw full of teeth: a stone with a fin in it.\")'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Mega Stone: SHARPEDONITE'
+      near: the net-loft above the Sump Docks, in a harpooned Sharpedo jaw
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 15 && !has_item(:SHARPEDONITE)
+      commands:
+      - '{script: ''pf_mega_stone(:SHARPEDONITE, "Wedged in an old jaw full of teeth:
+        a stone with a fin in it.")''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   526:
     name: Woodward's Hut
     events:
-    - {name: The Woodward, key: WOODWARD_PINCER, near: "inside the hut, by the stove", sprite: "old woodsman", trigger: action,
-       note: "Keeper for the Old Pincer quest (12 badges); falls through to the Elowen board."}
+    - name: The Woodward
+      key: WOODWARD_PINCER
+      near: inside the hut, by the stove
+      sprite: old woodsman
+      trigger: action
+      note: Keeper for the Old Pincer quest (12 badges); falls through to the Elowen
+        board.
   546:
     name: Thistledown Manor
     events:
-    - {name: Doll button 1, key: DOLL_BUTTON, near: "under the dining-room table", sprite: "tile: small black button", trigger: action,
-       condition: "quest_step(:EL_DOLL_WHO_WAITED) == :buttons", after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
-    - {name: Doll button 2, key: DOLL_BUTTON, near: "in the cold fireplace of the parlour", same_as: "Doll button 1"}
-    - {name: Doll button 3, key: DOLL_BUTTON, near: "on the landing, beside the grandfather clock", same_as: "Doll button 1"}
+    - name: Doll button 1
+      key: DOLL_BUTTON
+      near: under the dining-room table
+      sprite: 'tile: small black button'
+      trigger: action
+      condition: quest_step(:EL_DOLL_WHO_WAITED) == :buttons
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
+    - name: Doll button 2
+      key: DOLL_BUTTON
+      near: in the cold fireplace of the parlour
+      same_as: Doll button 1
+    - name: Doll button 3
+      key: DOLL_BUTTON
+      near: on the landing, beside the grandfather clock
+      same_as: Doll button 1
   547:
     name: Thistledown Manor - Attic
     events:
-    - {name: Rag doll, key: ATTIC_DOLL, near: "in the sunlit corner of the attic", sprite: "rag doll with a zipped mouth (Shuppet-like)", trigger: action,
-       note: "The Doll Who Waited (14 badges; was 9): Banettite."}
+    - name: Rag doll
+      key: ATTIC_DOLL
+      near: in the sunlit corner of the attic
+      sprite: rag doll with a zipped mouth (Shuppet-like)
+      trigger: action
+      note: 'The Doll Who Waited (14 badges; was 9): Banettite.'
   560:
     name: Frostflat Causeway
     events:
-    - {name: The Matriarch, key: CAUSEWAY_MATRIARCH, near: "on the causeway's crown by the old cairn (blocks the road at low tide)", sprite: "Followers/KANGASKHAN (large)", trigger: action, condition: "badges >= 16 && !quest_done(:IS_CAUSEWAY_MATRIARCH)",
-       note: "Boss (Lv 78, 3 bars): Kangaskhanite. Placed 2026-11-27 at the causeway's crown (mapgen/trial_overlay.py, near 50,12; the road is four tiles wide). The 'young ones' decor is still to do (REFINE_QUEUE)."}
+    - name: The Matriarch
+      key: CAUSEWAY_MATRIARCH
+      near: on the causeway's crown by the old cairn (blocks the road at low tide)
+      sprite: Followers/KANGASKHAN (large)
+      trigger: action
+      condition: badges >= 16 && !quest_done(:IS_CAUSEWAY_MATRIARCH)
+      note: 'Boss (Lv 78, 3 bars): Kangaskhanite. Placed 2026-11-27 at the causeway''s
+        crown (mapgen/trial_overlay.py, near 50,12; the road is four tiles wide).
+        The ''young ones'' decor is still to do (REFINE_QUEUE).'
   577:
     name: Frostwick Pass
     events:
-    - {name: "Z-Crystal: ICIUMZ", near: "the avalanche gully below the pass, behind a Rock Smash boulder", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 2 && !has_item(:ICIUMZ)",
-       commands: ["{script: 'pf_z_crystal(:ICIUMZ, \"Under the packed snow, a sliver of glass so clear you only see it by its frost.\")'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Z-Crystal: ICIUMZ'
+      near: the avalanche gully below the pass, behind a Rock Smash boulder
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 2 && !has_item(:ICIUMZ)
+      commands:
+      - '{script: ''pf_z_crystal(:ICIUMZ, "Under the packed snow, a sliver of glass
+        so clear you only see it by its frost.")''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   605:
     name: Static Tunnels Depths
     events:
-    - {name: "Z-Crystal: STEELIUMZ", near: "the magnetite seam in the deepest gallery (Flash)", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 4 && !has_item(:STEELIUMZ)",
-       commands: ["{script: 'pf_z_crystal(:STEELIUMZ, \"Iron filings have grown round a sliver of grey glass like fur.\")'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Z-Crystal: STEELIUMZ'
+      near: the magnetite seam in the deepest gallery (Flash)
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 4 && !has_item(:STEELIUMZ)
+      commands:
+      - '{script: ''pf_z_crystal(:STEELIUMZ, "Iron filings have grown round a sliver
+        of grey glass like fur.")''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   680:
     name: The Rootdeep
     events:
-    - {name: "Z-Crystal: GRASSIUMZ", near: "a root-wrapped ledge on the underground river (Surf)", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 8 && !has_item(:GRASSIUMZ)",
-       commands: ["{script: 'pf_z_crystal(:GRASSIUMZ, \"A root has grown right round a sliver of green glass, as if to keep it.\")'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Z-Crystal: GRASSIUMZ'
+      near: a root-wrapped ledge on the underground river (Surf)
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 8 && !has_item(:GRASSIUMZ)
+      commands:
+      - '{script: ''pf_z_crystal(:GRASSIUMZ, "A root has grown right round a sliver
+        of green glass, as if to keep it.")''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   681:
     name: Prism Falls
     events:
-    - {name: "Mega Stone: BLASTOISINITE", near: "behind the falls (Surf)", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 8 && !has_item(:BLASTOISINITE)",
-       commands: ["{script: 'pf_mega_stone(:BLASTOISINITE)'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Mega Stone: BLASTOISINITE'
+      near: behind the falls (Surf)
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 8 && !has_item(:BLASTOISINITE)
+      commands:
+      - '{script: ''pf_mega_stone(:BLASTOISINITE)''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   682:
     name: The Royal Chase
     events:
-    - {name: "Mega Stone: SCEPTILITE", near: "the mantel of the ruined hunting lodge", sprite: "Object ball", trigger: action, condition: "badges >= 8 && !has_item(:SCEPTILITE)",
-       commands: ["{script: 'pf_mega_stone(:SCEPTILITE)'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Mega Stone: SCEPTILITE'
+      near: the mantel of the ruined hunting lodge
+      sprite: Object ball
+      trigger: action
+      condition: badges >= 8 && !has_item(:SCEPTILITE)
+      commands:
+      - '{script: ''pf_mega_stone(:SCEPTILITE)''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
+    - name: 'Quest: Gerald'
+      key: TRIAL_EL_GERALD
+      sprite: NPC 14
+      trigger: action
   685:
     name: Grudgestone Quarry B1F
     events:
-    - {name: "Z-Crystal: ROCKIUMZ", near: "the gem seam the wild Sableye feed on", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 8 && !has_item(:ROCKIUMZ)",
-       commands: ["{script: 'pf_z_crystal(:ROCKIUMZ, \"Among the gnawed gems, one sliver of glass that nothing has dared to bite.\")'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Z-Crystal: ROCKIUMZ'
+      near: the gem seam the wild Sableye feed on
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 8 && !has_item(:ROCKIUMZ)
+      commands:
+      - '{script: ''pf_z_crystal(:ROCKIUMZ, "Among the gnawed gems, one sliver of
+        glass that nothing has dared to bite.")''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   701:
     name: The Hoarwood
     events:
-    - {name: "Mega Stone: ABOMASITE", near: "under the frost-giant pine", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 13 && !has_item(:ABOMASITE)",
-       commands: ["{script: 'pf_mega_stone(:ABOMASITE)'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
-    - {name: Glastrier's ground, key: PG_GLASTRIER_GROUND, near: "a straight line of frost across a clearing", sprite: Followers/GLASTRIER, trigger: action,
-       condition: "quest_step(:PG_CALYREX) == :steeds && !quest_flag(:PG_CALYREX, :white)", note: "T2-5 (post-game): PG_GLASTRIER Lv 93, :FROZEN_LAKE."}
-    - {name: The Harvest King, key: PG_HARVEST_KING, near: "a stone in the old harvest field, under the snow", sprite: Followers/CALYREX, trigger: action,
-       condition: "quest_step(:PG_CALYREX) == :king", note: "T2-5: PG_CALYREX Lv 93, :MEADOW; the Reins of Unity."}
+    - name: 'Mega Stone: ABOMASITE'
+      near: under the frost-giant pine
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 13 && !has_item(:ABOMASITE)
+      commands:
+      - '{script: ''pf_mega_stone(:ABOMASITE)''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
+    - name: Glastrier's ground
+      key: PG_GLASTRIER_GROUND
+      near: a straight line of frost across a clearing
+      sprite: Followers/GLASTRIER
+      trigger: action
+      condition: quest_step(:PG_CALYREX) == :steeds && !quest_flag(:PG_CALYREX, :white)
+      note: 'T2-5 (post-game): PG_GLASTRIER Lv 93, :FROZEN_LAKE.'
+    - name: The Harvest King
+      key: PG_HARVEST_KING
+      near: a stone in the old harvest field, under the snow
+      sprite: Followers/CALYREX
+      trigger: action
+      condition: quest_step(:PG_CALYREX) == :king
+      note: 'T2-5: PG_CALYREX Lv 93, :MEADOW; the Reins of Unity.'
   703:
     name: Gossamer Heartwood
     events:
-    - {name: Old Pincer, key: OLD_PINCER, near: "wrapped round the great sap tree", sprite: "Followers/PINSIR", trigger: action, condition: "!quest_done(:EL_OLD_PINCER)",
-       note: "Boss (EL_OLD_PINCER, Lv 62): Pinsirite."}
-    - {name: "Mega Stone: BEEDRILLITE", near: "inside the hollow of the old hive tree", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 9 && !has_item(:BEEDRILLITE)",
-       commands: ["{script: 'pf_mega_stone(:BEEDRILLITE)'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: Old Pincer
+      key: OLD_PINCER
+      near: wrapped round the great sap tree
+      sprite: Followers/PINSIR
+      trigger: action
+      condition: '!quest_done(:EL_OLD_PINCER)'
+      note: 'Boss (EL_OLD_PINCER, Lv 62): Pinsirite.'
+    - name: 'Mega Stone: BEEDRILLITE'
+      near: inside the hollow of the old hive tree
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 9 && !has_item(:BEEDRILLITE)
+      commands:
+      - '{script: ''pf_mega_stone(:BEEDRILLITE)''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   723:
     name: Ebbmouth Sea Grotto
     events:
-    - {name: "Mega Stone: SLOWBRONITE", near: "a tide-pool shelf at the back of the grotto", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 10 && !has_item(:SLOWBRONITE)",
-       commands: ["{script: 'pf_mega_stone(:SLOWBRONITE)'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Mega Stone: SLOWBRONITE'
+      near: a tide-pool shelf at the back of the grotto
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 10 && !has_item(:SLOWBRONITE)
+      commands:
+      - '{script: ''pf_mega_stone(:SLOWBRONITE)''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   726:
     name: Cloudstair - Summit
     events:
-    - {name: "Z-Crystal: FLYINIUMZ", near: "the wind-scoured ledge at the summit", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 10 && !has_item(:FLYINIUMZ)",
-       commands: ["{script: 'pf_z_crystal(:FLYINIUMZ)'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
-    - {name: Rayquaza (summit), key: PG_SKYREACH_SUMMIT, near: "the summit's open sky", sprite: Followers/RAYQUAZA, trigger: action,
-       condition: "quest_step(:PG_WEATHER_TRIO) == :sky", note: "T3-1's last leg: PG_RAYQUAZA Lv 98, :STORMFRONT ('the Skyreach summit')."}
+    - name: 'Z-Crystal: FLYINIUMZ'
+      near: the wind-scoured ledge at the summit
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 10 && !has_item(:FLYINIUMZ)
+      commands:
+      - '{script: ''pf_z_crystal(:FLYINIUMZ)''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
+    - name: Rayquaza (summit)
+      key: PG_SKYREACH_SUMMIT
+      near: the summit's open sky
+      sprite: Followers/RAYQUAZA
+      trigger: action
+      condition: quest_step(:PG_WEATHER_TRIO) == :sky
+      note: 'T3-1''s last leg: PG_RAYQUAZA Lv 98, :STORMFRONT (''the Skyreach summit'').'
   732:
     name: The Tetherline
     events:
-    - {name: "Mega Stone: ALTARIANITE", near: "a cloud-nest of down on a tether pylon", sprite: "Object ball", trigger: action, condition: "badges >= 10 && !has_item(:ALTARIANITE)",
-       commands: ["{script: 'pf_mega_stone(:ALTARIANITE, \"A nest like a small cloud. Something blue is tucked inside.\")'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Mega Stone: ALTARIANITE'
+      near: a cloud-nest of down on a tether pylon
+      sprite: Object ball
+      trigger: action
+      condition: badges >= 10 && !has_item(:ALTARIANITE)
+      commands:
+      - '{script: ''pf_mega_stone(:ALTARIANITE, "A nest like a small cloud. Something
+        blue is tucked inside.")''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   752:
     name: The Looking-Glass Wood
     events:
-    - {name: "Mega Stone: GARDEVOIRITE", near: "the heart of the mirror maze", sprite: "Object ball", trigger: action, condition: "badges >= 13 && !has_item(:GARDEVOIRITE)",
-       commands: ["{script: 'pf_mega_stone(:GARDEVOIRITE)'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A",
-       note: "Puzzle reward (puzzle team): the Looking-Glass Wood's mirror maze, solved."}
+    - name: 'Mega Stone: GARDEVOIRITE'
+      near: the heart of the mirror maze
+      sprite: Object ball
+      trigger: action
+      condition: badges >= 13 && !has_item(:GARDEVOIRITE)
+      commands:
+      - '{script: ''pf_mega_stone(:GARDEVOIRITE)''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
+      note: 'Puzzle reward (puzzle team): the Looking-Glass Wood''s mirror maze, solved.'
   760:
     name: The Obsidian Barrows
     events:
-    - {name: Spectrier's ground, key: PG_SPECTRIER_GROUND, near: "between the barrow-stones", sprite: Followers/SPECTRIER, trigger: action,
-       condition: "quest_step(:PG_CALYREX) == :steeds && !quest_flag(:PG_CALYREX, :black)", note: "T2-5 (post-game): PG_SPECTRIER Lv 93, :HOLLOW_CATHEDRAL (Ysolde's half of the song)."}
+    - name: Spectrier's ground
+      key: PG_SPECTRIER_GROUND
+      near: between the barrow-stones
+      sprite: Followers/SPECTRIER
+      trigger: action
+      condition: quest_step(:PG_CALYREX) == :steeds && !quest_flag(:PG_CALYREX, :black)
+      note: 'T2-5 (post-game): PG_SPECTRIER Lv 93, :HOLLOW_CATHEDRAL (Ysolde''s half
+        of the song).'
+    - name: 'Quest: Shadows Fall Upward'
+      key: TRIAL_AN_SHADOWS_UP
+      sprite: NPC 14
+      trigger: action
   773:
     name: The Vertebrae
     events:
-    - {name: Third vertebra, key: THIRD_VERTEBRA, near: "under the third vertebra-arch of the ridge", sprite: "none (rock tile)", trigger: action,
-       condition: "quest_step(:OS_TYRANT_HEART) == :ask"}
+    - name: Third vertebra
+      key: THIRD_VERTEBRA
+      near: under the third vertebra-arch of the ridge
+      sprite: none (rock tile)
+      trigger: action
+      condition: quest_step(:OS_TYRANT_HEART) == :ask
   780:
     name: The Jawbone Ridge
     events:
-    - {name: "Z-Crystal: BUGINIUMZ", near: "in the resin of a dead tree on the ridge", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 13 && !has_item(:BUGINIUMZ)",
-       commands: ["{script: 'pf_z_crystal(:BUGINIUMZ)'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Z-Crystal: BUGINIUMZ'
+      near: in the resin of a dead tree on the ridge
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 13 && !has_item(:BUGINIUMZ)
+      commands:
+      - '{script: ''pf_z_crystal(:BUGINIUMZ)''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   781:
     name: Hindmoor
     events:
-    - {name: "Z-Crystal: PSYCHIUMZ", near: "the humming standing stone on the moor", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 13 && !has_item(:PSYCHIUMZ)",
-       commands: ["{script: 'pf_z_crystal(:PSYCHIUMZ, \"Wedged in a crack of the standing stone: a sliver of violet glass. The humming stops when you take it.\")'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Z-Crystal: PSYCHIUMZ'
+      near: the humming standing stone on the moor
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 13 && !has_item(:PSYCHIUMZ)
+      commands:
+      - '{script: ''pf_z_crystal(:PSYCHIUMZ, "Wedged in a crack of the standing stone:
+        a sliver of violet glass. The humming stops when you take it.")''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   783:
     name: Duneholt Undersands
     events:
-    - {name: Sahar (Undersands), key: PG_UNDERSANDS, near: "where the sand is hot", sprite: SAHAR, trigger: action,
-       condition: "quest_step(:PG_WEATHER_TRIO) == :seams", note: "T3-1: Sahar, then PG_GROUDON Lv 95, :DESERT."}
+    - name: Sahar (Undersands)
+      key: PG_UNDERSANDS
+      near: where the sand is hot
+      sprite: SAHAR
+      trigger: action
+      condition: quest_step(:PG_WEATHER_TRIO) == :seams
+      note: 'T3-1: Sahar, then PG_GROUDON Lv 95, :DESERT.'
+    - name: 'Quest: Where the Well Went'
+      key: TRIAL_OS_UNDERSANDS
+      sprite: SAHAR
+      trigger: action
   785:
     name: Darkglass Mine B1F
     events:
-    - {name: "Z-Crystal: FAIRIUMZ", near: "a pink glint under the shot-out lamps", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 13 && !has_item(:FAIRIUMZ)",
-       commands: ["{script: 'pf_z_crystal(:FAIRIUMZ)'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Z-Crystal: FAIRIUMZ'
+      near: a pink glint under the shot-out lamps
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 13 && !has_item(:FAIRIUMZ)
+      commands:
+      - '{script: ''pf_z_crystal(:FAIRIUMZ)''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   801:
     name: The Slag Mesa
     events:
-    - {name: "Mega Stone: ABSOLITE", near: "under the warning-cairn on the mesa's lip", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 14 && !has_item(:ABSOLITE)",
-       commands: ["{script: 'pf_mega_stone(:ABSOLITE, \"Under the cairn, a black stone with a white streak, like a horn.\")'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Mega Stone: ABSOLITE'
+      near: under the warning-cairn on the mesa's lip
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 14 && !has_item(:ABSOLITE)
+      commands:
+      - '{script: ''pf_mega_stone(:ABSOLITE, "Under the cairn, a black stone with
+        a white streak, like a horn.")''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   804:
     name: Barrow of the Wardens
     events:
-    - {name: "Mega Stone: SABLENITE", near: "a looted grave-niche the wild Sableye mine for its gems", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 14 && !has_item(:SABLENITE)",
-       commands: ["{script: 'pf_mega_stone(:SABLENITE, \"Among the gnawed gems, one stone nobody has dared to bite.\")'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Mega Stone: SABLENITE'
+      near: a looted grave-niche the wild Sableye mine for its gems
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 14 && !has_item(:SABLENITE)
+      commands:
+      - '{script: ''pf_mega_stone(:SABLENITE, "Among the gnawed gems, one stone nobody
+        has dared to bite.")''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   805:
     name: Barrow Sanctum
     events:
-    - {name: "Mega Stone: GENGARITE", near: "the altar of the nameless Warden", sprite: "Object ball", trigger: action, condition: "badges >= 14 && !has_item(:GENGARITE)",
-       commands: ["{script: 'pf_mega_stone(:GENGARITE, \"On the altar, a stone with a grin in it.\")'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Mega Stone: GENGARITE'
+      near: the altar of the nameless Warden
+      sprite: Object ball
+      trigger: action
+      condition: badges >= 14 && !has_item(:GENGARITE)
+      commands:
+      - '{script: ''pf_mega_stone(:GENGARITE, "On the altar, a stone with a grin in
+        it.")''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   810:
     name: The Dry Tide
     events:
-    - {name: "Mega Stone: GARCHOMPITE", near: "a sand-sunk caravan", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 15 && !has_item(:GARCHOMPITE)",
-       commands: ["{script: 'pf_mega_stone(:GARCHOMPITE)'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Mega Stone: GARCHOMPITE'
+      near: a sand-sunk caravan
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 15 && !has_item(:GARCHOMPITE)
+      commands:
+      - '{script: ''pf_mega_stone(:GARCHOMPITE)''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   811:
     name: The Smokestack Parade
     events:
-    - {name: "Z-Crystal: POISONIUMZ", near: "a soot-black vent on the parade", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 14 && !has_item(:POISONIUMZ)",
-       commands: ["{script: 'pf_z_crystal(:POISONIUMZ)'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Z-Crystal: POISONIUMZ'
+      near: a soot-black vent on the parade
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 14 && !has_item(:POISONIUMZ)
+      commands:
+      - '{script: ''pf_z_crystal(:POISONIUMZ)''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   821:
     name: The Drownings
     events:
-    - {name: "Mega Stone: SWAMPERTITE", near: "a mud-bank islet in the flooded fields (Surf)", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 15 && !has_item(:SWAMPERTITE)",
-       commands: ["{script: 'pf_mega_stone(:SWAMPERTITE)'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Mega Stone: SWAMPERTITE'
+      near: a mud-bank islet in the flooded fields (Surf)
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 15 && !has_item(:SWAMPERTITE)
+      commands:
+      - '{script: ''pf_mega_stone(:SWAMPERTITE)''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   822:
     name: Under the Drownings
     events:
-    - {name: "Z-Crystal: WATERIUMZ", near: "a drowned wayside shrine (Dive)", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 15 && !has_item(:WATERIUMZ)",
-       commands: ["{script: 'pf_z_crystal(:WATERIUMZ)'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Z-Crystal: WATERIUMZ'
+      near: a drowned wayside shrine (Dive)
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 15 && !has_item(:WATERIUMZ)
+      commands:
+      - '{script: ''pf_z_crystal(:WATERIUMZ)''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   824:
     name: Aurelia - Drowned Spires
     events:
-    - {name: "Mega Stone: GYARADOSITE", near: "the flooded bell tower (Dive)", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 15 && !has_item(:GYARADOSITE)",
-       commands: ["{script: 'pf_mega_stone(:GYARADOSITE)'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Mega Stone: GYARADOSITE'
+      near: the flooded bell tower (Dive)
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 15 && !has_item(:GYARADOSITE)
+      commands:
+      - '{script: ''pf_mega_stone(:GYARADOSITE)''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   832:
     name: The Brink
     events:
-    - {name: "Mega Stone: CHARIZARDITEY", near: "the wind-scoured ledge above the drop", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 15 && !has_item(:CHARIZARDITEY)",
-       commands: ["{script: 'pf_mega_stone(:CHARIZARDITEY)'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Mega Stone: CHARIZARDITEY'
+      near: the wind-scoured ledge above the drop
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 15 && !has_item(:CHARIZARDITEY)
+      commands:
+      - '{script: ''pf_mega_stone(:CHARIZARDITEY)''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   841:
     name: The Gloamwood Verge
     events:
-    - {name: "Mega Stone: GALLADITE", near: "the knight's barrow", sprite: "Object ball", trigger: action, condition: "badges >= 16 && !has_item(:GALLADITE)",
-       commands: ["{script: 'pf_mega_stone(:GALLADITE, \"In the knight's stone hands, where a sword should be, a stone.\")'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Mega Stone: GALLADITE'
+      near: the knight's barrow
+      sprite: Object ball
+      trigger: action
+      condition: badges >= 16 && !has_item(:GALLADITE)
+      commands:
+      - '{script: ''pf_mega_stone(:GALLADITE, "In the knight''s stone hands, where
+        a sword should be, a stone.")''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   850:
     name: Mothwell
     events:
-    - {name: "Z-Crystal: SNORLIUMZ", near: "the hay barn with a Snorlax-sized dent in the bales", sprite: "Object ball", trigger: action, condition: "badges >= 16 && !has_item(:SNORLIUMZ)",
-       commands: ["{script: 'pf_z_crystal(:SNORLIUMZ, \"In the dent in the hay, warm, as if something huge had just got up: a sliver of glass.\")'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Z-Crystal: SNORLIUMZ'
+      near: the hay barn with a Snorlax-sized dent in the bales
+      sprite: Object ball
+      trigger: action
+      condition: badges >= 16 && !has_item(:SNORLIUMZ)
+      commands:
+      - '{script: ''pf_z_crystal(:SNORLIUMZ, "In the dent in the hay, warm, as if
+        something huge had just got up: a sliver of glass.")''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   864:
     name: Wyrmscar Rift
     events:
-    - {name: "Mega Stone: STEELIXITE", near: "an iron-snake's shed skin in the rift wall", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 17 && !has_item(:STEELIXITE)",
-       commands: ["{script: 'pf_mega_stone(:STEELIXITE, \"Iron filings have grown round a grey stone like fur.\")'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Mega Stone: STEELIXITE'
+      near: an iron-snake's shed skin in the rift wall
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 17 && !has_item(:STEELIXITE)
+      commands:
+      - '{script: ''pf_mega_stone(:STEELIXITE, "Iron filings have grown round a grey
+        stone like fur.")''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   870:
     name: Thornwatch
     events:
-    - {name: "Mega Stone: BLAZIKENITE", near: "the war-brazier on the gate tower", sprite: "none (hidden item; Itemfinder target)", trigger: action, condition: "badges >= 17 && !has_item(:BLAZIKENITE)",
-       commands: ["{script: 'pf_mega_stone(:BLAZIKENITE)'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
+    - name: 'Mega Stone: BLAZIKENITE'
+      near: the war-brazier on the gate tower
+      sprite: none (hidden item; Itemfinder target)
+      trigger: action
+      condition: badges >= 17 && !has_item(:BLAZIKENITE)
+      commands:
+      - '{script: ''pf_mega_stone(:BLAZIKENITE)''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
   905:
     name: Shardfall Isles
     events:
-    - {name: "Mega Stone: LATIASITE", near: "the eon nest on the highest isle (post-game)", sprite: "Object ball", trigger: action, condition: "badges >= 18 && !has_item(:LATIASITE)",
-       commands: ["{script: 'pf_mega_stone(:LATIASITE)'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
-    - {name: "Mega Stone: LATIOSITE", near: "the eon nest on the highest isle (post-game)", sprite: "Object ball", trigger: action, condition: "badges >= 18 && !has_item(:LATIOSITE)",
-       commands: ["{script: 'pf_mega_stone(:LATIOSITE)'}"], after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
-  # ---- Early side content, Chapters 0-5 (116_Quests_Early.rb, talk rows 153_Talk_Early.rb; 2026-11-21) -------------------
-  # 528/548/579 are built: mapgen/trial_overlay.py lays these events. 580/588/180/185 are map builder 15's (mapgen/REQUESTS.md).
+    - name: 'Mega Stone: LATIASITE'
+      near: the eon nest on the highest isle (post-game)
+      sprite: Object ball
+      trigger: action
+      condition: badges >= 18 && !has_item(:LATIASITE)
+      commands:
+      - '{script: ''pf_mega_stone(:LATIASITE)''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
+    - name: 'Mega Stone: LATIOSITE'
+      near: the eon nest on the highest isle (post-game)
+      sprite: Object ball
+      trigger: action
+      condition: badges >= 18 && !has_item(:LATIOSITE)
+      commands:
+      - '{script: ''pf_mega_stone(:LATIOSITE)''}'
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
+    - name: 'Quest: Guardians of the Shardfall'
+      key: TRIAL_PG_TAPUS
+      sprite: EDDA
+      trigger: action
+    - name: 'Quest: Prism Echoes'
+      key: TRIAL_PG_PARADOX
+      sprite: LARCH
+      trigger: action
   528:
     name: Marram Down
     events:
-    - {name: Sand-sculptor, key: SCULPTOR, patch: "existing event 'Sand-sculptor' (The Crown in the Sand, Ch2: offer after S108 and Badge 1; report)"}
-    - {name: Sand Crown, key: SAND_CROWN, near: "beside the Sand-sculptor: her sand Crown", trigger: action,
-       note: "page 1 always (a sand crown; idle line); page 2 'Condition: quest_step(:EL_SAND_CROWN) == :ask && night' shows Followers/SANDYGAST. The scene itself checks night"}
+    - name: Sand-sculptor
+      key: SCULPTOR
+      patch: 'existing event ''Sand-sculptor'' (The Crown in the Sand, Ch2: offer
+        after S108 and Badge 1; report)'
+    - name: Sand Crown
+      key: SAND_CROWN
+      near: 'beside the Sand-sculptor: her sand Crown'
+      trigger: action
+      note: 'page 1 always (a sand crown; idle line); page 2 ''Condition: quest_step(:EL_SAND_CROWN)
+        == :ask && night'' shows Followers/SANDYGAST. The scene itself checks night'
   548:
     name: Cocoonfall Hollow
     events:
-    - {name: Humming cocoon, key: GLASS_COCOON, near: "among the Matriarch's glass cocoons, south of the ravine (by 'Glass cocoons')", sprite: "Followers/JOLTIK (a small glass cocoon)", trigger: action,
-       condition: "quest_active(:EL_MATRIARCH_HUM)", note: "The Note Under the Glass (Ch3, after S107): hatches with Badge 3"}
+    - name: Humming cocoon
+      key: GLASS_COCOON
+      near: among the Matriarch's glass cocoons, south of the ravine (by 'Glass cocoons')
+      sprite: Followers/JOLTIK (a small glass cocoon)
+      trigger: action
+      condition: quest_active(:EL_MATRIARCH_HUM)
+      note: 'The Note Under the Glass (Ch3, after S107): hatches with Badge 3'
   579:
     name: The Wolfsrime
     events:
-    - {name: Old drover, key: DROVER, patch: "existing event 'Old drover' by the cold kiln (Bracken Comes In, Ch4)"}
-    - {name: Bracken (the den), key: WOLF_DEN, near: "in the hollow under the fallen giant, by 'The old den'", sprite: "Followers/GREAVARD", trigger: action,
-       condition: "quest_step(:EL_DROVERS_BELL) == :ask", note: "the drover's dog; 'The hanging bell' (42,34) keeps its own lines: its 'something answers' is the hint"}
+    - name: Old drover
+      key: DROVER
+      patch: existing event 'Old drover' by the cold kiln (Bracken Comes In, Ch4)
+    - name: Bracken (the den)
+      key: WOLF_DEN
+      near: in the hollow under the fallen giant, by 'The old den'
+      sprite: Followers/GREAVARD
+      trigger: action
+      condition: quest_step(:EL_DROVERS_BELL) == :ask
+      note: 'the drover''s dog; ''The hanging bell'' (42,34) keeps its own lines:
+        its ''something answers'' is the hint'
   580:
     name: The Reedholms
     events:
-    - {name: Fisher at the Veil, key: VEIL_FISHER, patch: "the script's 'Fisher at the Veil' beside the Bleed Veil warp to 588 (24_SCRIPT_CH5 580 item 6): {if: pf_trial_ready?(:VEIL_FISHER), then: talk, else: his own lines}",
-       note: "The Names in Holmsby (Ch5, Badge 3)"}
+    - name: Fisher at the Veil
+      key: VEIL_FISHER
+      patch: 'the script''s ''Fisher at the Veil'' beside the Bleed Veil warp to 588
+        (24_SCRIPT_CH5 580 item 6): {if: pf_trial_ready?(:VEIL_FISHER), then: talk,
+        else: his own lines}'
+      note: The Names in Holmsby (Ch5, Badge 3)
   588:
     name: Ebb Hollow (Holmsby)
     events:
-    - {name: Boundary stone 1, key: HOLLOW_STONE, near: "a boundary stone at the edge of the lane, under a hanging drop of river", sprite: "tile: carved stone", trigger: action,
-       condition: "quest_step(:IS_EBB_HOLLOW) == :ask", after: "{selfswitch: [A, true]} with an empty page 2 on self switch A"}
-    - {name: Boundary stone 2, key: HOLLOW_STONE, near: "a boundary stone by house number 9", same_as: "Boundary stone 1"}
-    - {name: White coral, key: HOLLOW_CORAL, near: "the last boundary stone, by the old eel-weir", sprite: "Followers/CORSOLA_1", trigger: action,
-       condition: "quest_step(:IS_EBB_HOLLOW) == :coral", note: "keep clear of the TM49 and Bleed Shard #4 balls and the 4 inspect lines"}
+    - name: Boundary stone 1
+      key: HOLLOW_STONE
+      near: a boundary stone at the edge of the lane, under a hanging drop of river
+      sprite: 'tile: carved stone'
+      trigger: action
+      condition: quest_step(:IS_EBB_HOLLOW) == :ask
+      after: '{selfswitch: [A, true]} with an empty page 2 on self switch A'
+    - name: Boundary stone 2
+      key: HOLLOW_STONE
+      near: a boundary stone by house number 9
+      same_as: Boundary stone 1
+    - name: White coral
+      key: HOLLOW_CORAL
+      near: the last boundary stone, by the old eel-weir
+      sprite: Followers/CORSOLA_1
+      trigger: action
+      condition: quest_step(:IS_EBB_HOLLOW) == :coral
+      note: 'keep clear of the TM49 and Bleed Shard #4 balls and the 4 inspect lines'
   180:
     name: Lumen City - the Concourse
     events:
-    - {name: Fizzbolt machine, key: FIZZBOLT_MACHINE, near: "on the Concourse (the script's 'P-3NNY kiosk and the Fizzbolt machine (Trials hooks)')", sprite: "tile: brass-and-glass vending machine with a dent", trigger: action,
-       note: "The Machine Wants Compliments (Ch5, Badge 3); its rows stay shut while V125 CH5_STEP is 7-12 (the Gala to the Interlude)"}
-    - {name: Cadence (Concourse), key: OCTAVE_CADENCE, near: "by the Nadir lift-grilles, on an upturned paint tin", sprite: "woman in a cut-down Choir robe; a Jolteon at her feet", trigger: action,
-       condition: "switch(114) && var(125) >= 13 && !quest_done(:ZE_OCTAVE_OFF_BEAT)",
-       note: "Off the Beat after the Shatter: 181 becomes 608, so Cadence waits here from Act II and the quest goes straight to the duel"}
+    - name: Fizzbolt machine
+      key: FIZZBOLT_MACHINE
+      near: on the Concourse (the script's 'P-3NNY kiosk and the Fizzbolt machine
+        (Trials hooks)')
+      sprite: 'tile: brass-and-glass vending machine with a dent'
+      trigger: action
+      note: The Machine Wants Compliments (Ch5, Badge 3); its rows stay shut while
+        V125 CH5_STEP is 7-12 (the Gala to the Interlude)
+    - name: Cadence (Concourse)
+      key: OCTAVE_CADENCE
+      near: by the Nadir lift-grilles, on an upturned paint tin
+      sprite: woman in a cut-down Choir robe; a Jolteon at her feet
+      trigger: action
+      condition: switch(114) && var(125) >= 13 && !quest_done(:ZE_OCTAVE_OFF_BEAT)
+      note: 'Off the Beat after the Shatter: 181 becomes 608, so Cadence waits here
+        from Act II and the quest goes straight to the duel'
+    - name: 'Quest: Product Recall'
+      key: TRIAL_ZE_ROTOM_RECALL
+      sprite: NPC 14
+      trigger: action
+    - name: 'Quest: Tape & Lens'
+      key: TRIAL_CB_ROOK_TAMSIN_1
+      sprite: ROOK
+      trigger: action
+    - name: 'Quest: Static Fetch'
+      key: TRIAL_PD_DEX_YAMPER_SPARK
+      sprite: NPC 05
+      trigger: action
+    - name: 'Quest: Off the Air'
+      key: TRIAL_CB_ROOK_TAMSIN_2
+      sprite: ROOK
+      trigger: action
+    - name: 'Quest: Living Lighthouses'
+      key: TRIAL_SQ_GRID_AMPHAROS
+      sprite: NPC 14
+      trigger: action
+    - name: 'Quest: Tangled Polarity'
+      key: TRIAL_PD_MAGNEMITE_OUTAGE
+      sprite: NPC 14
+      trigger: action
   185:
     name: Meridian Spire - Lobby
     events:
-    - {name: Helpdesk Rotom, key: HELPDESK_ROTOM, near: "the helpdesk console (the script's 'helpdesk Rotom (Trials ZE_CUSTOMER_SUPPORT)')", sprite: "tile: brass console with a Rotom in the screen", trigger: action,
-       note: "Customer Support (Ch5, Badge 3): Porygon. Rows shut while V125 is 7-12"}
-    - {name: Records desk, key: DESK_RECORDS, near: "a lobby desk, west", sprite: "clerk at a desk", trigger: action}
-    - {name: Approvals desk, key: DESK_APPROVALS, near: "a lobby desk, middle", sprite: "clerk at a desk", trigger: action}
-    - {name: Compliance desk, key: DESK_COMPLIANCE, near: "the end desk with two windows (COMPLIANCE / CANCELLATIONS OF CANCELLATIONS)", sprite: "clerk between two windows", trigger: action}
-  # --- Post-game Registry (story/41_SCRIPT_POSTGAME.md P1; plugins/Prismfall Trials 013 / 115 / 134 / 154) ---
-  # Every event below exists only in the post-game: give each a first empty page and a second page with
-  # cond {switch: POSTGAME} (S160). Unbuilt maps are named for the builder; the keys are the contract.
+    - name: Helpdesk Rotom
+      key: HELPDESK_ROTOM
+      near: the helpdesk console (the script's 'helpdesk Rotom (Trials ZE_CUSTOMER_SUPPORT)')
+      sprite: 'tile: brass console with a Rotom in the screen'
+      trigger: action
+      note: 'Customer Support (Ch5, Badge 3): Porygon. Rows shut while V125 is 7-12'
+    - name: Records desk
+      key: DESK_RECORDS
+      near: a lobby desk, west
+      sprite: clerk at a desk
+      trigger: action
+    - name: Approvals desk
+      key: DESK_APPROVALS
+      near: a lobby desk, middle
+      sprite: clerk at a desk
+      trigger: action
+    - name: Compliance desk
+      key: DESK_COMPLIANCE
+      near: the end desk with two windows (COMPLIANCE / CANCELLATIONS OF CANCELLATIONS)
+      sprite: clerk between two windows
+      trigger: action
   493:
     name: Concordance Spire - Lobby (Battle Tower)
     events:
-    - {name: Larch (Registry), near: "in front of the easel, with a mug", sprite: LARCH, trigger: action, cond: {switch: POSTGAME},
-       commands: ["{script: 'pf_registry_larch'}"],
-       note: "P1 on the first talk (S270 on, V143 = 1), then the black card once S267 is on (S269, V143 = 5), then the board"}
-    - {name: Registry board, near: "an easel covered in pinned notes, eighteen columns", sprite: "tile: easel with pinned cards", trigger: action,
-       cond: {switch: POSTGAME}, commands: ["{script: 'pf_registry_board'}"]}
-    - {name: Larch (kelp tea), key: PG_LARCH_TEA, patch: "event 'Larch (Registry)': branch first on pf_trial_ready?(:PG_LARCH_TEA)"}
+    - name: Larch (Registry)
+      near: in front of the easel, with a mug
+      sprite: LARCH
+      trigger: action
+      cond:
+        switch: POSTGAME
+      commands:
+      - '{script: ''pf_registry_larch''}'
+      note: P1 on the first talk (S270 on, V143 = 1), then the black card once S267
+        is on (S269, V143 = 5), then the board
+    - name: Registry board
+      near: an easel covered in pinned notes, eighteen columns
+      sprite: 'tile: easel with pinned cards'
+      trigger: action
+      cond:
+        switch: POSTGAME
+      commands:
+      - '{script: ''pf_registry_board''}'
+    - name: Larch (kelp tea)
+      key: PG_LARCH_TEA
+      patch: 'event ''Larch (Registry)'': branch first on pf_trial_ready?(:PG_LARCH_TEA)'
+    - name: 'Quest: Echoes of Distant Worlds'
+      key: TRIAL_PG_BOX_LEGENDS
+      sprite: LARCH
+      trigger: action
+    - name: 'Quest: Roamers, Guardians and Encores'
+      key: TRIAL_PG_ROAMERS
+      sprite: LARCH
+      trigger: action
   708:
     name: The Bride Grove
     events:
-    - {name: Juno (Bride Tree), key: PG_JUNO_BRIDE_TREE, near: "under the Bride Tree", sprite: JUNO, trigger: action,
-       condition: "switch(160) && switch(270) && !quest_done(:PG_OGERPON)"}
-    - {name: Border stone (north), key: PG_STONE_NORTH, near: "Elowen's north border stone (unbuilt: place on the Gloamwood Verge)", trigger: action,
-       condition: "quest_step(:PG_OGERPON) == :stones"}
-    - {name: Border stone (east), key: PG_STONE_EAST, near: "Elowen's east border stone", trigger: action, condition: "quest_step(:PG_OGERPON) == :stones"}
-    - {name: Border stone (south), key: PG_STONE_SOUTH, near: "Elowen's south border stone", trigger: action, condition: "quest_step(:PG_OGERPON) == :stones"}
-    - {name: The little ogre, key: PG_BRIDE_TREE_OGRE, near: "a branch of the Bride Tree", sprite: Ogerpon, trigger: action,
-       condition: "quest_step(:PG_OGERPON) == :ogre"}
+    - name: Juno (Bride Tree)
+      key: PG_JUNO_BRIDE_TREE
+      near: under the Bride Tree
+      sprite: JUNO
+      trigger: action
+      condition: switch(160) && switch(270) && !quest_done(:PG_OGERPON)
+    - name: Border stone (north)
+      key: PG_STONE_NORTH
+      near: 'Elowen''s north border stone (unbuilt: place on the Gloamwood Verge)'
+      trigger: action
+      condition: quest_step(:PG_OGERPON) == :stones
+    - name: Border stone (east)
+      key: PG_STONE_EAST
+      near: Elowen's east border stone
+      trigger: action
+      condition: quest_step(:PG_OGERPON) == :stones
+    - name: Border stone (south)
+      key: PG_STONE_SOUTH
+      near: Elowen's south border stone
+      trigger: action
+      condition: quest_step(:PG_OGERPON) == :stones
+    - name: The little ogre
+      key: PG_BRIDE_TREE_OGRE
+      near: a branch of the Bride Tree
+      sprite: Ogerpon
+      trigger: action
+      condition: quest_step(:PG_OGERPON) == :ogre
   788:
     name: Stonesleep
     events:
-    - {name: Sahar (monolith), key: PG_SAHAR_MONOLITH, near: "the braille monolith", sprite: SAHAR, trigger: action,
-       condition: "switch(160) && switch(270) && !quest_done(:PG_REGIS)"}
-    - {name: Rock chamber, key: PG_REGI_ROCK, near: "the west chamber", trigger: action, condition: "quest_step(:PG_REGIS) == :three"}
-    - {name: Ice chamber, key: PG_REGI_ICE, near: "the Whalebone Vault (308)", trigger: action, condition: "quest_step(:PG_REGIS) == :three"}
-    - {name: Steel chamber, key: PG_REGI_STEEL, near: "the Cogsworth core", trigger: action, condition: "quest_step(:PG_REGIS) == :three"}
-    - {name: Electromagnet chamber, key: PG_REGI_ELEKI, near: "the Static Tunnels", trigger: action, condition: "quest_step(:PG_REGIS) == :twins"}
-    - {name: Dragon-fang chamber, key: PG_REGI_DRAGO, near: "the Wyrmscar", trigger: action, condition: "quest_step(:PG_REGIS) == :twins"}
-    - {name: Sixth door, key: PG_REGI_GIGAS, near: "the Aurelia Ruin Vault", trigger: action, condition: "quest_step(:PG_REGIS) == :gigas"}
+    - name: Sahar (monolith)
+      key: PG_SAHAR_MONOLITH
+      near: the braille monolith
+      sprite: SAHAR
+      trigger: action
+      condition: switch(160) && switch(270) && !quest_done(:PG_REGIS)
+    - name: Rock chamber
+      key: PG_REGI_ROCK
+      near: the west chamber
+      trigger: action
+      condition: quest_step(:PG_REGIS) == :three
+    - name: Ice chamber
+      key: PG_REGI_ICE
+      near: the Whalebone Vault (308)
+      trigger: action
+      condition: quest_step(:PG_REGIS) == :three
+    - name: Steel chamber
+      key: PG_REGI_STEEL
+      near: the Cogsworth core
+      trigger: action
+      condition: quest_step(:PG_REGIS) == :three
+    - name: Electromagnet chamber
+      key: PG_REGI_ELEKI
+      near: the Static Tunnels
+      trigger: action
+      condition: quest_step(:PG_REGIS) == :twins
+    - name: Dragon-fang chamber
+      key: PG_REGI_DRAGO
+      near: the Wyrmscar
+      trigger: action
+      condition: quest_step(:PG_REGIS) == :twins
+    - name: Sixth door
+      key: PG_REGI_GIGAS
+      near: the Aurelia Ruin Vault
+      trigger: action
+      condition: quest_step(:PG_REGIS) == :gigas
   699:
     name: Meridian Black Site
     events:
-    - {name: Black Site door, key: PG_BLACK_SITE_DOOR, near: "the blast door", sprite: "Calla beside it if CALLA_ALIVE", trigger: action,
-       condition: "switch(160) && switch(270)"}
-    - {name: Cradle, key: PG_NULL_CRADLE, near: "the cradle room", trigger: action, condition: "quest_step(:PG_TYPENULL) == :null"}
-    - {name: Prototype bay, key: PG_NULL_ARCHIVE, near: "the archive", trigger: action, condition: "quest_step(:PG_TYPENULL) == :genesect"}
+    - name: Black Site door
+      key: PG_BLACK_SITE_DOOR
+      near: the blast door
+      sprite: Calla beside it if CALLA_ALIVE
+      trigger: action
+      condition: switch(160) && switch(270)
+    - name: Cradle
+      key: PG_NULL_CRADLE
+      near: the cradle room
+      trigger: action
+      condition: quest_step(:PG_TYPENULL) == :null
+    - name: Prototype bay
+      key: PG_NULL_ARCHIVE
+      near: the archive
+      trigger: action
+      condition: quest_step(:PG_TYPENULL) == :genesect
   743:
     name: Antumbra Threshold
     events:
-    - {name: Man with Inverted Umbrella, key: AN_UMBRELLA, near: "by the pavilion eaves (65, 16), Gemini's event", sprite: "NPC 14", trigger: action,
-       note: "It Keeps the Rain In (11 badges): the Hatenna. Built: Gemini's event calls the key itself when Talk.exists?; its own lines were the stand-in."}
+    - name: Man with Inverted Umbrella
+      key: AN_UMBRELLA
+      near: by the pavilion eaves (65, 16), Gemini's event
+      sprite: NPC 14
+      trigger: action
+      note: 'It Keeps the Rain In (11 badges): the Hatenna. Built: Gemini''s event
+        calls the key itself when Talk.exists?; its own lines were the stand-in.'
   380:
     name: Gravenmoor
     events:
-    - {name: Synod Lantern-Priest, key: AN_GIMMIGHOUL_COINS, near: "by the collection plates (72, 20), Gemini's event", sprite: "trainer_CHANNELER", trigger: action,
-       note: "Nine Hundred and Ninety-Nine is still a stub (needs the coin trail and the chest on maps): the key has no rows, so he says Gemini's lines."}
+    - name: Synod Lantern-Priest
+      key: AN_GIMMIGHOUL_COINS
+      near: by the collection plates (72, 20), Gemini's event
+      sprite: trainer_CHANNELER
+      trigger: action
+      note: 'Nine Hundred and Ninety-Nine is still a stub (needs the coin trail and
+        the chest on maps): the key has no rows, so he says Gemini''s lines.'
+    - name: 'Quest: The Eleven Bleed Rifts'
+      key: TRIAL_PG_UBS
+      sprite: YSOLDE
+      trigger: action
   440:
     name: Gloaming
     events:
-    - {name: Abbess of the Twilight Cloister, key: ABBESS, near: "at the Twilight Cloister (44, 12), Gemini's event", sprite: "NPC 22", trigger: action,
-       note: "The Twilight Cloister (EL_TWILIGHT_CLOISTER) is still a stub (needs seven chapels to walk): the key has no rows, so Gemini's short walk plays."}
+    - name: Abbess of the Twilight Cloister
+      key: ABBESS
+      near: at the Twilight Cloister (44, 12), Gemini's event
+      sprite: NPC 22
+      trigger: action
+      note: 'The Twilight Cloister (EL_TWILIGHT_CLOISTER) is still a stub (needs seven
+        chapels to walk): the key has no rows, so Gemini''s short walk plays.'
+    - name: 'Quest: Dreamwalker'
+      key: TRIAL_AN_SHIV
+      sprite: NPC 14
+      trigger: action
+  111:
+    name: Accord Proving Ring
+    events:
+    - name: 'Quest: Stance of the Belt'
+      key: TRIAL_CB_KAITO_1
+      sprite: KAITO
+      trigger: action
+  194:
+    name: Lumen City - Council Ward
+    events:
+    - name: 'Quest: The Laureate''s Prize'
+      key: TRIAL_ZE_LAUREATE
+      sprite: NPC 14
+      trigger: action
+  200:
+    name: Duneholt - Terrace Bazaar
+    events:
+    - name: 'Quest: The Four Cursed Stakes of Aurelius'
+      key: TRIAL_PG_RUIN_QUARTET
+      sprite: SAHAR
+      trigger: action
+    - name: 'Quest: Two Ghosts in the Sand'
+      key: TRIAL_CB_JUNO_KESTREL_2
+      sprite: JUNO
+      trigger: action
+    - name: 'Quest: The Painted Slab'
+      key: TRIAL_PD_RUNERIGUS_SLAB
+      sprite: NPC 17
+      trigger: action
+  207:
+    name: Elector's Palace - Mural Gallery
+    events:
+    - name: 'Quest: The Mural Gallery''s Missing Letter'
+      key: TRIAL_OS_UNOWN_MURALS
+      sprite: NPC 14
+      trigger: action
+  296:
+    name: Verdance - Rootward
+    events:
+    - name: 'Quest: The Rootward Wake'
+      key: TRIAL_EL_ROOTWARD_WAKE
+      sprite: NPC 14
+      trigger: action
+  309:
+    name: Rimeholt - Sinking Quarter
+    events:
+    - name: 'Quest: The Sinking Quarter'
+      key: TRIAL_IS_SINKING_QUARTER
+      sprite: NPC 14
+      trigger: action
+  344:
+    name: Lucent Athenaeum - Great Reading Hall
+    events:
+    - name: 'Quest: Better Marks'
+      key: TRIAL_AN_STUDENT
+      sprite: NPC 14
+      trigger: action
+  347:
+    name: Palace of Glass - Gate of Veils
+    events:
+    - name: 'Quest: Behind the Glass'
+      key: TRIAL_AN_BEHIND_THE_GLASS
+      sprite: NPC 14
+      trigger: action
+  460:
+    name: Wyrmrest
+    events:
+    - name: 'Quest: Dragonsworn'
+      key: TRIAL_AS_DRAGONSWORN
+      sprite: NPC 14
+      trigger: action
+  483:
+    name: Upper Crownhaven - Basilica Close
+    events:
+    - name: 'Quest: Valen''s Order'
+      key: TRIAL_PG_ZYGARDE
+      sprite: ILSA
+      trigger: action
+    - name: 'Quest: Invitations to the Masque'
+      key: TRIAL_CR_MASQUE_INVITES
+      sprite: NPC 14
+      trigger: action
+  486:
+    name: Accord Palace - Court of Wardens
+    events:
+    - name: 'Quest: The Chancellor''s Other Ledger'
+      key: TRIAL_CR_HOLLIS_LEDGER
+      sprite: NPC 14
+      trigger: action
+  491:
+    name: Temple-Arena of the Blessing - Altar Stage
+    events:
+    - name: 'Quest: The 18-Plate Convergence'
+      key: TRIAL_PG_ARCEUS
+      sprite: NPC 14
+      trigger: action
+  496:
+    name: Lower Crownhaven - Market Ring
+    events:
+    - name: 'Quest: Hand of the Accord'
+      key: TRIAL_CR_ACCORD_CHAMPIONS
+      sprite: NPC 14
+      trigger: action
+  499:
+    name: Festival Grounds - Court of Eight Pavilions
+    events:
+    - name: 'Quest: Lost Property'
+      key: TRIAL_CR_LOST_PROPERTY
+      sprite: NPC 14
+      trigger: action
+    - name: 'Quest: The Pavilion Line'
+      key: TRIAL_CR_DELEGATION_DISPUTE
+      sprite: NPC 14
+      trigger: action
+  608:
+    name: The Lowlight (Shattered)
+    events:
+    - name: 'Quest: Ten Years of Light'
+      key: TRIAL_ZE_LOWLIGHT_LAMPS
+      sprite: NPC 14
+      trigger: action
+    - name: 'Quest: The Rainproof Awning'
+      key: TRIAL_SQ_DEX_AWNING
+      sprite: NPC 14
+      trigger: action
+  610:
+    name: Copperdune
+    events:
+    - name: 'Quest: The Riddle Trader'
+      key: TRIAL_OS_RIDDLE_CARAVAN
+      sprite: NPC 14
+      trigger: action
+    - name: 'Quest: Tomb Freight'
+      key: TRIAL_OS_TOMB_FREIGHT
+      sprite: NPC 14
+      trigger: action
+  628:
+    name: Sinkfield
+    events:
+    - name: 'Quest: Something in the Sinkholes'
+      key: TRIAL_OS_SINKFIELD
+      sprite: NPC 14
+      trigger: action
+  630:
+    name: Charwell
+    events:
+    - name: 'Quest: Clean Water'
+      key: TRIAL_NA_CLEAN_WATER
+      sprite: NPC 14
+      trigger: action
+  650:
+    name: Scaldwater
+    events:
+    - name: 'Quest: Ashes Home'
+      key: TRIAL_AS_ASHES
+      sprite: NPC 14
+      trigger: action
+  664:
+    name: The Cinderhorn 1F
+    events:
+    - name: 'Quest: The Lava-Tube Terror'
+      key: TRIAL_AS_DRUDDIGON
+      sprite: NPC 14
+      trigger: action
+  710:
+    name: Snowbriar
+    events:
+    - name: 'Quest: The White Stag'
+      key: TRIAL_IS_WHITE_STAG
+      sprite: NPC 14
+      trigger: action
+  730:
+    name: Anchorhold
+    events:
+    - name: 'Quest: Cut Loose'
+      key: TRIAL_ZE_COURIER
+      sprite: NPC 14
+      trigger: action
+  746:
+    name: Stormwatch Spire Roof
+    events:
+    - name: 'Quest: Ideals, Truth and the Husk'
+      key: TRIAL_PG_TAO_TRIO
+      sprite: ROOK
+      trigger: action
+  753:
+    name: Glassmere
+    events:
+    - name: 'Quest: Your Other Half'
+      key: TRIAL_AN_OTHER_HALF
+      sprite: NPC 14
+      trigger: action
+  770:
+    name: Vigil
+    events:
+    - name: 'Quest: The Unquiet Elector'
+      key: TRIAL_OS_UNQUIET_ELECTOR
+      sprite: NPC 14
+      trigger: action
+  830:
+    name: Midstair
+    events:
+    - name: 'Quest: The Lift Strike'
+      key: TRIAL_NA_LIFT_STRIKE
+      sprite: NPC 14
+      trigger: action
+  890:
+    name: Pilgrim's Rest
+    events:
+    - name: 'Quest: Eighteen Shrines'
+      key: TRIAL_CR_EIGHTEEN_SHRINES
+      sprite: NPC 14
+      trigger: action
+  910:
+    name: Antumbra - Distortion Core
+    events:
+    - name: 'Quest: The Distortion Core'
+      key: TRIAL_PG_GIRATINA
+      sprite: NPC 14
+      trigger: action
+  921:
+    name: Skaldfast - Outer Walls
+    events:
+    - name: 'Quest: The Saga of the Glass Dunes'
+      key: TRIAL_IS_SAGA_OF_THE_ICE
+      sprite: NPC 14
+      trigger: action

@@ -2339,7 +2339,7 @@ def build_425():
         'pages': [{'graphic': {'sprite': 'NPC 28', 'dir': 'up'}, 'trigger': 'action', 'move': 'fixed',
                    'commands': [{'script': line_ruby}]}],
     })
-    for gx in (15, 16, 18, 19, 20):
+    for gx in range(9, 25):
         E.append({
             'type': 'event', 'name': f'Barricade Standoff Trigger {gx}', 'at': [gx, 26],
             'pages': [

@@ -87,13 +87,14 @@ def build_111():
     print(f'  [111 Grand v2 depthkit] shadows={sh111["total"]}')
 
     E = []
-    # South exit warps back to Ferrow's Landing (100)
+    # South exit warps paired cleanly with Ferrow's Landing (100) Accord Proving Ring door via FL_DOJO
     for i, x in enumerate((9, 10, 11)):
         E.append({
-            'type': 'warp',
+            'type': 'exit',
             'name': f'Dojo Exit {i + 1}',
             'at': [x, 15],
-            'to': {'map': 100, 'x': 24, 'y': 15, 'dir': 'down'},
+            'link': 'FL_DOJO',
+            'arrive': [10, 14, 'up'],
             'se': 'Door exit',
         })
 

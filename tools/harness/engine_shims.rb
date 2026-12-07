@@ -6,10 +6,18 @@
 #===============================================================================
 module Harness
   # A map stand-in: just enough for pbGetEnvironment / prepare_battle.
+  class FakeMapMeta
+    def has_cave_encounters?; false; end
+    def outdoor_map; false; end
+    def battle_environment; :None; end
+    def method_missing(_m, *_a); nil; end
+    def respond_to_missing?(_m, _p = false); true; end
+  end
+
   class FakeMap
     attr_accessor :map_id, :need_refresh
     def initialize(id); @map_id = id; end
-    def metadata; nil; end
+    def metadata; @meta ||= FakeMapMeta.new; end
     def name; "Harness Arena"; end
     def events; {}; end
     def update; end

@@ -40,7 +40,7 @@ module Prismfall
 
     # Who stands at a refused pylon: the Warden, or Corvin's Choir porter.
     def self.arceus_pylon_holder(gym)
-      return _INTL("The porter") if gym == 6
+      return _INTL("The porter") if gym == 7
       g = Prismfall.gym(gym)
       return (g) ? g[:trainer_name] : _INTL("The Warden")
     end

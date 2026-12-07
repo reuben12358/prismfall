@@ -38,7 +38,7 @@ module PrismfallMega
   # if the story gives that fighter a ring (Wardens, Valen, Meridian, Juno; MEGA_EVOLUTION.md 1.2 and 6.3). Below that a
   # fight may use one only if its design calls for it, and only a WEAK Mega (6.1): Brann's Camerupt, kept as designed.
   # tools/trainer_gen/gen.py applies the same two constants; tools/harness/run_mega.rb checks pbs/trainers.txt for them.
-  MEGA_FULL_LEVEL = 50
+  MEGA_FULL_LEVEL = 61
   WEAK_STONES = [:CAMERUPTITE, :GLALITITE, :ABOMASITE, :BANETTITE, :AUDINITE, :STEELIXITE, :PIDGEOTITE, :BEEDRILLITE,
                  :SABLENITE, :AMPHAROSITE, :MANECTITE, :HOUNDOOMINITE, :ABSOLITE, :SHARPEDONITE].freeze
 

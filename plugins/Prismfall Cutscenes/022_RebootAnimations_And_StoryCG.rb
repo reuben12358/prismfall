@@ -187,5 +187,69 @@ module Prismfall
         vp.dispose
       end
     end
+
+    CHAPTER_CGS = {
+      0  => "cg_ch00_dovetail_letter",
+      1  => "cg_ch01_glassed_orchard",
+      2  => "cg_ch02_saltmere_breakwater",
+      3  => "cg_ch03_loomhouse_confession",
+      4  => "cg_ch04_ebb_stopped",
+      5  => "cg_ch05_valen_glove_off",
+      6  => "cg_ch06_ossuary_skull_door",
+      7  => "cg_ch07_quiet_ward_cots",
+      8  => "cg_ch08_hearthguild_chestnuts",
+      9  => "cg_ch09_rowan_unmasked",
+      10 => "cg_ch10_bride_tree_plate",
+      11 => "cg_ch11_kyogre_harbour",
+      12 => "cg_ch12_larch_broadcast",
+      13 => "cg_ch13_five_year_old_self",
+      14 => "cg_ch14_badge_case_lining",
+      15 => "cg_ch15_morwen_nursery_echo",
+      16 => "cg_ch16_wenlow_doorway",
+      17 => "cg_ch17_aurelia_sun_court",
+      18 => "cg_ch18_hymn_of_return",
+      19 => "cg_ch19_draco_brazier_oath",
+      20 => "cg_ch20_valen_audience",
+      21 => "cg_ch21_arceus_eighteen_plates",
+      22 => "cg_pg_zygarde_memorial"
+    }.freeze
+
+    def self.play_for_chapter(ch, hold_frames: 85)
+      key = CHAPTER_CGS[ch.to_i]
+      return false if !key
+      return play(key, hold_frames: hold_frames)
+    end
   end
 end
+
+def pf_story_cg(key, caption: nil, se: nil, hold_frames: 90)
+  return Prismfall::StoryCG.play(key, caption: caption, se: se, hold_frames: hold_frames)
+end
+
+# Hook pf_chapter_card to show the matching Story CG plate seamlessly once per chapter
+if defined?(pf_chapter_card)
+  alias pf_orig_chapter_card_for_cg pf_chapter_card unless defined?(pf_orig_chapter_card_for_cg)
+  def pf_chapter_card(ch, *args)
+    res = pf_orig_chapter_card_for_cg(ch, *args)
+    if Prismfall::StoryCG::CHAPTER_CGS.key?(ch.to_i)
+      Prismfall::StoryCG.play_for_chapter(ch.to_i, hold_frames: 85) rescue nil
+    end
+    return res
+  end
+end
+
+# GO_LIVE_WIRE In-Battle Warning Hook (Ch5 Rook Live-Wire Substation Hazard)
+# When fighting Rook during Ch5/Ch6 substation outage, warns the player before an overcharged busbar discharge.
+if defined?(EventHandlers)
+  EventHandlers.add(:on_start_battle, :prismfall_go_live_wire_warning,
+    proc {
+      next if !$game_map || !defined?(Prismfall)
+      # Triggers only inside the Lumen Substation live-wire maps when Rook's live-wire switch/flag is active
+      if defined?(pfm?) && (pfm?(:ch5_live_wire_armed) rescue false) && !(pfm?(:ch5_live_wire_warned) rescue false)
+        pfm_set(:ch5_live_wire_warned) if defined?(pfm_set)
+        pbMessage(_INTL("\\pf[ROOK,panic]Rook: HANDS OFF THE BUSBAR! The capacitor bank's live — let your Pokémon ground it, NOT your bare hand!")) if defined?(pbMessage)
+      end
+    }
+  )
+end
+

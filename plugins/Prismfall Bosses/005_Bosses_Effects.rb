@@ -20,7 +20,11 @@ module Prismfall
           next if !b || battle.decision > 0
           st = battle.prismfall_boss_states[b.pokemon]
           next if !st || !st.pending
-          (st.pending == :break) ? break_bar(battle, b, st) : run_defeat(battle, b, st, st.pending_defeat)
+          guard = 0
+          while st.pending && battle.decision == 0 && guard < 12
+            guard += 1
+            (st.pending == :break) ? break_bar(battle, b, st) : run_defeat(battle, b, st, st.pending_defeat)
+          end
         end
         apply_prism_interval(battle)
         apply_prism_order_once(battle)

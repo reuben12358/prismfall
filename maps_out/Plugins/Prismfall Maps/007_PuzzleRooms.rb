@@ -476,4 +476,84 @@ if defined?(PrismfallPuzzles)
     :solved => { :vars => { 338 => 1, 435 => 0, 436 => 2, 437 => 0 }, :switches => { 335 => true, 336 => true, 337 => true, 435 => true, 436 => false, 437 => true }, :at => [14, 3, 8] },
     :hints => ["Brann never wastes a pour. Whatever's still molten when you drop down a chute casts the mould below it.", "You only get one quench up here. M1 and M3 can carry you below; M2 only leads to the vault. So which channel must be quenched upstairs?", "Pour K1 into X1 and K2 into X2. Quench X2 only. Aim K3 at X3 and pour. Drop down Chute C1, cross M1, climb Ladder H, cross X2, drop down Chute C2, cross M3 and climb the north ladder."],
   })
+  PrismfallPuzzles.room(:g15_gear_bridge, {
+    :name => "Cogsworth Gym: Gear-Bridge Assembly",
+    :map => 411,
+    :start => [14, 22, 8],
+    :reset => { :vars => { 375 => 0 }, :switches => { 375 => false, 376 => false, 377 => false } },
+    :solved => { :switches => { 378 => true } },
+    :hints => ["Watch how the hydraulic steam valves pair opposite bridges across the foundry chasm.", "Valves A and B must feed the east catwalk before you can flip Valve C for the north arch.", "Open Valve A on the south deck, cross west to flip Valve B, then route across to Valve C and lock the north gear-bridge."],
+  })
+  PrismfallPuzzles.room(:g15_crane_bay, {
+    :name => "Cogsworth Gym: Crane & Press Bay",
+    :map => 412,
+    :start => [14, 22, 8],
+    :reset => { :vars => { 376 => 0 }, :switches => { 475 => false, 476 => false } },
+    :solved => { :switches => { 379 => true, 477 => true } },
+    :hints => ["Hydraulic presses cycle on the bay clock unless you jam them open with heavy iron crates.", "Reverse Conveyor Valves X and Y so each crate rides directly under Presses P2 and P4.", "Jam Press P2 first with Crate 1 via Lane 2, then switch Lane 3 to jam Press P4 with Crate 2 to clear the north Foundry Gate."],
+  })
+  PrismfallPuzzles.room(:g16_shadow_gallery, {
+    :name => "Underveil Gym: Gallery of Shadows",
+    :map => 431,
+    :start => [14, 22, 8],
+    :reset => { :switches => { 380 => false, 381 => false, 382 => false, 383 => false } },
+    :solved => { :switches => { 384 => true } },
+    :hints => ["Shadow bridges solidify in darkness and dissolve in bright lantern light.", "You must open Lanterns L1 and L2 to reach the mid-alcoves, then close them again to solidify the north shadow span.", "Toggle L1 -> reach West Cloister -> toggle L2 -> reach Central Alcove -> toggle L3 & L4, then shutter L1 and L2 behind you."],
+  })
+  PrismfallPuzzles.room(:g16_vault, {
+    :name => "Underveil Gym: The Vault",
+    :map => 432,
+    :start => [14, 22, 8],
+    :reset => { :switches => { 485 => false, 486 => false, 487 => false, 488 => false } },
+    :solved => { :switches => { 485 => true, 486 => true, 487 => true, 483 => true } },
+    :hints => ["Every dossier you lift shifts which vault bulkheads remain open.", "Taking Dossier A first seals Room R1 behind you — read the wall ledger and start from Room R2 or R3.", "Collect Dossier B, Dossier C, and Dossier A in sequence so bulkheads d1..d5 stay linked to Exit X in 12 actions."],
+  })
+  PrismfallPuzzles.room(:g17_red_path, {
+    :name => "Gloaming Gym: The Red Path",
+    :map => 451,
+    :start => [14, 21, 8],
+    :reset => { :switches => { 385 => false } },
+    :solved => { :switches => { 385 => true } },
+    :hints => ["Follow the storybook cues along the velvet hedges — straying onto false thorns loops you back.", "Inspect the three fairy-tale lecterns to claim the Role Key before approaching the northern rose archway.", "Claim the Role Key on the west terrace to unlock the Role Gate, then take the unobstructed central Red Path north."],
+  })
+  PrismfallPuzzles.room(:g17_ballroom, {
+    :name => "Gloaming Gym: Midnight Ballroom",
+    :map => 452,
+    :start => [14, 21, 8],
+    :reset => { :vars => { 385 => 0 }, :switches => { 386 => false } },
+    :solved => { :switches => { 386 => true } },
+    :hints => ["Reach the exit stair before the Midnight Clock strikes 40 steps — bumping dancers costs extra chimes.", "The gilded east stair is a painted illusion; look behind the western marble pillar.", "Weave cleanly around the waltzing pairs toward the West Silver Stair behind the pillar (optimal route: 26 steps)."],
+  })
+  PrismfallPuzzles.room(:g17_princesses, {
+    :name => "Gloaming Gym: The Eight Princesses",
+    :map => 453,
+    :start => [14, 21, 8],
+    :reset => { :switches => { 387 => false } },
+    :solved => { :switches => { 387 => true, 177 => true } },
+    :hints => ["Eight Eeveelution alcoves hold one true harmony clue each — match every ribbon to its sister.", "Sylveon holds the final key only once the other seven ribbons are deduced from the court plaques.", "Resolve the eight-way Eeveelution deduction chain and present the Sylveon Key at the northern dais."],
+  })
+  PrismfallPuzzles.room(:g18_wyrm_spine, {
+    :name => "Wyrmrest Gym: Wyrm's Spine",
+    :map => 471,
+    :start => [14, 22, 8],
+    :reset => { :vars => { 390 => 0 }, :switches => { 394 => false } },
+    :solved => { :vars => { 390 => 0 }, :switches => { 394 => true } },
+    :hints => ["The magma tide rises and falls on a fixed cadence — step onto the iron grate crust only during low tide.", "Rest on the obsidian spine vertebrae between surges to reset your rhythm.", "Cross each grate span while Tide == 0 (low tide), pausing on each raised basalt island until the surge recedes."],
+  })
+  PrismfallPuzzles.room(:g18_statue_court, {
+    :name => "Wyrmrest Gym: Statue Court",
+    :map => 472,
+    :start => [14, 22, 8],
+    :reset => { :switches => { 390 => false } },
+    :solved => { :switches => { 390 => true } },
+    :hints => ["Turning any chained dragon statue also turns its two linked neighbours one quarter-turn.", "Face all five guardian statues inward toward the central altar: S1 South, S2 West, S3 North, S4 East, S5 North.", "Because the 5-cycle turn matrix is invertible mod 4, there is a unique 9-turn solution aligning S1..S5 inward."],
+  })
+  PrismfallPuzzles.room(:g18_hoard_scales, {
+    :name => "Wyrmrest Gym: Hoard Scales",
+    :map => 473,
+    :start => [14, 22, 8],
+    :reset => { :vars => { 391 => 0, 392 => 0 }, :switches => { 391 => false } },
+    :solved => { :switches => { 391 => true } },
+    :hints => ["Balance Scale Pan A and Scale Pan B to the exact target tonnage carved on Sigrun's lintel.", "Use the smaller ingot weights to offset the heavy dragon-gold bars across both pans.", "Match both pans to the exact required sum to drop the final basalt bridge into Sigrun's Dragon's Den."],
+  })
 end

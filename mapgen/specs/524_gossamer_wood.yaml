@@ -1,420 +1,676 @@
-# Gossamer Wood (524). WRITTEN BY layouts/wave11_wilds_craft.py (Wave 11 Rejuv V14 Craft).
 id: 524
 name: Gossamer Wood
 parent: 0
 bgm: Route 3
-metadata: {Outdoor: true, ShowArea: true, BattleBack: forest}
+metadata:
+  Outdoor: true
+  ShowArea: true
+  BattleBack: forest
 rubric: true
 yards_ok: true
 biome: forest
 field: SILKWOOD
-tone: [-28, -8, -30, 25]
-fog: {name: prismfall_spores, opacity: 40, blend: 1, zoom: 100, sx: 1, sy: -1}
+tone:
+- -28
+- -8
+- -30
+- 25
+fog:
+  name: prismfall_spores
+  opacity: 40
+  blend: 1
+  zoom: 100
+  sx: 1
+  sy: -1
 walk_from:
-- [78, 86]
-- [1, 52]
+- - 78
+  - 86
+- - 1
+  - 52
 connections:
-- {dir: W, offset: 50, to: 540, to_offset: 30}
+- dir: W
+  offset: 50
+  to: 540
+  to_offset: 30
 raw: data/raw/524.npy
 tileset: 53
 events:
 - type: event
   name: Wood entry 1
-  at: [4, 50]
+  at:
+  - 4
+  - 50
   pages:
-  - cond: {switch: CH1_ORCHARD_DONE}
+  - cond:
+      switch: CH1_ORCHARD_DONE
     trigger: touch
     commands:
     - if: $game_self_switches[[524, 0, 'ENTRY']]
       then: []
       else:
-      - '\pf[JUNO,happy]Juno: Silk-moths! The Insect Plate''s somewhere under Briarwick, and it makes the silk never tangle. Ever! You could knot it for
-        a week!'
-      - 'FIELD NOTES: SILKWOOD - Bug moves bite deeper. Webs slow the careless. Fire here is rude and effective.'
-      - {script: '$game_self_switches[[524, 0, ''ENTRY'']] = true'}
+      - '\pf[JUNO,happy]Juno: Silk-moths! The Insect Plate''s somewhere under Briarwick,
+        and it makes the silk never tangle. Ever! You could knot it for a week!'
+      - 'FIELD NOTES: SILKWOOD - Bug moves bite deeper. Webs slow the careless. Fire
+        here is rude and effective.'
+      - script: $game_self_switches[[524, 0, 'ENTRY']] = true
 - type: event
   name: Wood entry 2
-  at: [4, 51]
+  at:
+  - 4
+  - 51
   pages:
-  - cond: {switch: CH1_ORCHARD_DONE}
+  - cond:
+      switch: CH1_ORCHARD_DONE
     trigger: touch
     commands:
     - if: $game_self_switches[[524, 0, 'ENTRY']]
       then: []
       else:
-      - '\pf[JUNO,happy]Juno: Silk-moths! The Insect Plate''s somewhere under Briarwick, and it makes the silk never tangle. Ever! You could knot it for
-        a week!'
-      - 'FIELD NOTES: SILKWOOD - Bug moves bite deeper. Webs slow the careless. Fire here is rude and effective.'
-      - {script: '$game_self_switches[[524, 0, ''ENTRY'']] = true'}
+      - '\pf[JUNO,happy]Juno: Silk-moths! The Insect Plate''s somewhere under Briarwick,
+        and it makes the silk never tangle. Ever! You could knot it for a week!'
+      - 'FIELD NOTES: SILKWOOD - Bug moves bite deeper. Webs slow the careless. Fire
+        here is rude and effective.'
+      - script: $game_self_switches[[524, 0, 'ENTRY']] = true
 - type: event
   name: Wood entry 3
-  at: [4, 52]
+  at:
+  - 4
+  - 52
   pages:
-  - cond: {switch: CH1_ORCHARD_DONE}
+  - cond:
+      switch: CH1_ORCHARD_DONE
     trigger: touch
     commands:
     - if: $game_self_switches[[524, 0, 'ENTRY']]
       then: []
       else:
-      - '\pf[JUNO,happy]Juno: Silk-moths! The Insect Plate''s somewhere under Briarwick, and it makes the silk never tangle. Ever! You could knot it for
-        a week!'
-      - 'FIELD NOTES: SILKWOOD - Bug moves bite deeper. Webs slow the careless. Fire here is rude and effective.'
-      - {script: '$game_self_switches[[524, 0, ''ENTRY'']] = true'}
+      - '\pf[JUNO,happy]Juno: Silk-moths! The Insect Plate''s somewhere under Briarwick,
+        and it makes the silk never tangle. Ever! You could knot it for a week!'
+      - 'FIELD NOTES: SILKWOOD - Bug moves bite deeper. Webs slow the careless. Fire
+        here is rude and effective.'
+      - script: $game_self_switches[[524, 0, 'ENTRY']] = true
 - type: event
   name: Wood entry 4
-  at: [4, 53]
+  at:
+  - 4
+  - 53
   pages:
-  - cond: {switch: CH1_ORCHARD_DONE}
+  - cond:
+      switch: CH1_ORCHARD_DONE
     trigger: touch
     commands:
     - if: $game_self_switches[[524, 0, 'ENTRY']]
       then: []
       else:
-      - '\pf[JUNO,happy]Juno: Silk-moths! The Insect Plate''s somewhere under Briarwick, and it makes the silk never tangle. Ever! You could knot it for
-        a week!'
-      - 'FIELD NOTES: SILKWOOD - Bug moves bite deeper. Webs slow the careless. Fire here is rude and effective.'
-      - {script: '$game_self_switches[[524, 0, ''ENTRY'']] = true'}
+      - '\pf[JUNO,happy]Juno: Silk-moths! The Insect Plate''s somewhere under Briarwick,
+        and it makes the silk never tangle. Ever! You could knot it for a week!'
+      - 'FIELD NOTES: SILKWOOD - Bug moves bite deeper. Webs slow the careless. Fire
+        here is rude and effective.'
+      - script: $game_self_switches[[524, 0, 'ENTRY']] = true
 - type: event
   name: Accord cordon 1
-  at: [40, 104]
+  at:
+  - 40
+  - 104
   pages:
-  - graphic: {tile: 18119}
+  - graphic:
+      tile: 18119
     trigger: action
-    commands: ['ACCORD CORDON: The forest road back to Windfall Row and the Landing, taped off. A sign faces the farms: CLOSED BY ORDER OF THE ACCORD.',
-      '\pf[JUNO,sad]Juno: That''s the way I used to come. Four hours with Parsnip. Now it''s two days and a pageant.']
+    commands:
+    - 'ACCORD CORDON: The forest road back to Windfall Row and the Landing, taped
+      off. A sign faces the farms: CLOSED BY ORDER OF THE ACCORD.'
+    - '\pf[JUNO,sad]Juno: That''s the way I used to come. Four hours with Parsnip.
+      Now it''s two days and a pageant.'
   - cond:
-      var: [BRIARWICK_GLASSWOOD, 1]
+      var:
+      - BRIARWICK_GLASSWOOD
+      - 1
     through: true
     commands: []
 - type: event
   name: Accord cordon 2
-  at: [41, 104]
+  at:
+  - 41
+  - 104
   pages:
-  - graphic: {tile: 18119}
+  - graphic:
+      tile: 18119
     trigger: action
-    commands: ['ACCORD CORDON: The forest road back to Windfall Row and the Landing, taped off. A sign faces the farms: CLOSED BY ORDER OF THE ACCORD.',
-      '\pf[JUNO,sad]Juno: That''s the way I used to come. Four hours with Parsnip. Now it''s two days and a pageant.']
+    commands:
+    - 'ACCORD CORDON: The forest road back to Windfall Row and the Landing, taped
+      off. A sign faces the farms: CLOSED BY ORDER OF THE ACCORD.'
+    - '\pf[JUNO,sad]Juno: That''s the way I used to come. Four hours with Parsnip.
+      Now it''s two days and a pageant.'
   - cond:
-      var: [BRIARWICK_GLASSWOOD, 1]
+      var:
+      - BRIARWICK_GLASSWOOD
+      - 1
     through: true
     commands: []
 - type: event
   name: Accord cordon 3
-  at: [42, 104]
+  at:
+  - 42
+  - 104
   pages:
-  - graphic: {tile: 18119}
+  - graphic:
+      tile: 18119
     trigger: action
-    commands: ['ACCORD CORDON: The forest road back to Windfall Row and the Landing, taped off. A sign faces the farms: CLOSED BY ORDER OF THE ACCORD.',
-      '\pf[JUNO,sad]Juno: That''s the way I used to come. Four hours with Parsnip. Now it''s two days and a pageant.']
+    commands:
+    - 'ACCORD CORDON: The forest road back to Windfall Row and the Landing, taped
+      off. A sign faces the farms: CLOSED BY ORDER OF THE ACCORD.'
+    - '\pf[JUNO,sad]Juno: That''s the way I used to come. Four hours with Parsnip.
+      Now it''s two days and a pageant.'
   - cond:
-      var: [BRIARWICK_GLASSWOOD, 1]
+      var:
+      - BRIARWICK_GLASSWOOD
+      - 1
     through: true
     commands: []
 - type: warp
   name: To Windfall Row
-  at: [41, 109]
-  to: {map: 521, x: 1, y: 10, dir: left}
+  at:
+  - 41
+  - 109
+  to:
+    map: 521
+    x: 1
+    y: 10
+    dir: left
 - type: warp
   name: To Windfall Row b
-  at: [40, 109]
-  to: {map: 521, x: 1, y: 9, dir: left}
+  at:
+  - 40
+  - 109
+  to:
+    map: 521
+    x: 1
+    y: 9
+    dir: left
 - type: warp
   name: To Windfall Row c
-  at: [42, 109]
-  to: {map: 521, x: 1, y: 11, dir: left}
+  at:
+  - 42
+  - 109
+  to:
+    map: 521
+    x: 1
+    y: 11
+    dir: left
 - type: warp
   name: To Briarwick
-  at: [44, 0]
+  at:
+  - 44
+  - 0
   link: WOOD_BRIAR
-  arrive: [44, 1, down]
+  arrive:
+  - 44
+  - 1
+  - down
 - type: warp
   name: To Briarwick b
-  at: [45, 0]
-  to: {map: 120, x: 36, y: 62, dir: up}
+  at:
+  - 45
+  - 0
+  to:
+    map: 120
+    x: 36
+    y: 62
+    dir: up
 - type: warp
   name: To Briarwick c
-  at: [46, 0]
-  to: {map: 120, x: 36, y: 62, dir: up}
+  at:
+  - 46
+  - 0
+  to:
+    map: 120
+    x: 36
+    y: 62
+    dir: up
 - type: cut_tree
-  at: [82, 48]
+  at:
+  - 82
+  - 48
   name: CutTree
 - type: warp
   name: To Deepwood
-  at: [89, 48]
+  at:
+  - 89
+  - 48
   link: WOOD_DEEP
-  arrive: [88, 48, left]
+  arrive:
+  - 88
+  - 48
+  - left
 - type: event
   name: Silk seam
-  at: [74, 80]
+  at:
+  - 74
+  - 80
   pages:
-  - graphic: {tile: 17758}
+  - graphic:
+      tile: 17758
     trigger: action
     commands:
     - if: PBDayNight.isNight?
       then:
       - The silk wall has loosened in the dark. It parts like a curtain.
-      - selfswitch: [A, true]
-      else: ['A wall of silk, tight as a drum. At night, the weavers say, the seams unpick themselves.']
-  - cond: {self: A}
+      - selfswitch:
+        - A
+        - true
+      else:
+      - A wall of silk, tight as a drum. At night, the weavers say, the seams unpick
+        themselves.
+  - cond:
+      self: A
     through: true
     commands: []
 - type: event
   name: Silk wall
-  at: [31, 25]
+  at:
+  - 31
+  - 25
   pages:
   - commands: []
-  - graphic: {tile: 17758}
+  - graphic:
+      tile: 17758
     trigger: action
     commands:
-    - {comment: 'Condition: quest_flag(:EL_HORN_AND_PINCER, :helper) != :heracross'}
+    - comment: 'Condition: quest_flag(:EL_HORN_AND_PINCER, :helper) != :heracross'
     - A wall of silk, tight as a drum. Something with a horn could tear it.
 - type: event
   name: Fallen log
-  at: [20, 87]
+  at:
+  - 20
+  - 87
   pages:
   - commands: []
-  - graphic: {tile: 19313}
+  - graphic:
+      tile: 19313
     trigger: action
     commands:
-    - {comment: 'Condition: quest_flag(:EL_HORN_AND_PINCER, :helper) != :pinsir'}
+    - comment: 'Condition: quest_flag(:EL_HORN_AND_PINCER, :helper) != :pinsir'
     - A fallen log across the path. Something with pincers could crush it.
 - type: event
   name: Juno at the Veil 1
-  at: [79, 47]
+  at:
+  - 79
+  - 47
   pages:
-  - cond: {switch: CH1_ORCHARD_DONE}
+  - cond:
+      switch: CH1_ORCHARD_DONE
     trigger: touch
     commands:
     - if: $game_self_switches[[524, 0, 'GLASS']]
       then: []
       else:
-      - {script: 'pfm_flash(180, 225, 255, 10, 110)'}
+      - script: pfm_flash(180, 225, 255, 10, 110)
       - A shimmer hangs between two trees. Beyond it, the trunks are clear crystal.
       - '\pf[JUNO,sad]Juno: That''s the Glasswood. It was three fields away at midwinter.'
-      - {script: '$game_self_switches[[524, 0, ''GLASS'']] = true'}
+      - script: $game_self_switches[[524, 0, 'GLASS']] = true
 - type: event
   name: Juno at the Veil 2
-  at: [79, 48]
+  at:
+  - 79
+  - 48
   pages:
-  - cond: {switch: CH1_ORCHARD_DONE}
+  - cond:
+      switch: CH1_ORCHARD_DONE
     trigger: touch
     commands:
     - if: $game_self_switches[[524, 0, 'GLASS']]
       then: []
       else:
-      - {script: 'pfm_flash(180, 225, 255, 10, 110)'}
+      - script: pfm_flash(180, 225, 255, 10, 110)
       - A shimmer hangs between two trees. Beyond it, the trunks are clear crystal.
       - '\pf[JUNO,sad]Juno: That''s the Glasswood. It was three fields away at midwinter.'
-      - {script: '$game_self_switches[[524, 0, ''GLASS'']] = true'}
+      - script: $game_self_switches[[524, 0, 'GLASS']] = true
 - type: event
   name: Juno at the Veil 3
-  at: [79, 49]
+  at:
+  - 79
+  - 49
   pages:
-  - cond: {switch: CH1_ORCHARD_DONE}
+  - cond:
+      switch: CH1_ORCHARD_DONE
     trigger: touch
     commands:
     - if: $game_self_switches[[524, 0, 'GLASS']]
       then: []
       else:
-      - {script: 'pfm_flash(180, 225, 255, 10, 110)'}
+      - script: pfm_flash(180, 225, 255, 10, 110)
       - A shimmer hangs between two trees. Beyond it, the trunks are clear crystal.
       - '\pf[JUNO,sad]Juno: That''s the Glasswood. It was three fields away at midwinter.'
-      - {script: '$game_self_switches[[524, 0, ''GLASS'']] = true'}
+      - script: $game_self_switches[[524, 0, 'GLASS']] = true
 - type: sign
   name: Cordon notice
-  at: [43, 103]
-  text: CLOSED BY ORDER OF THE ACCORD. From this side you can see the glass across the lane, a mile on.
+  at:
+  - 43
+  - 103
+  text: CLOSED BY ORDER OF THE ACCORD. From this side you can see the glass across
+    the lane, a mile on.
   post: false
 - type: npc
   name: Silk-picker
-  at: [66, 48]
+  at:
+  - 66
+  - 48
   sprite: NPC 11
   dir: up
   move: random
-  text: 'Silk-picker: Don''t cut the low strands, they''re this year''s. Cut the high ones. No, higher. No— you know what, I''ll do it.'
+  text: 'Silk-picker: Don''t cut the low strands, they''re this year''s. Cut the high
+    ones. No, higher. No— you know what, I''ll do it.'
 - type: npc
   name: Old Weaver
-  at: [18, 64]
+  at:
+  - 18
+  - 64
   sprite: NPC 13
   dir: down
-  text: 'Old Weaver: Sixty years I''ve walked this wood. This spring it rings. Hear it? East. Like someone tapping a glass.'
+  text: 'Old Weaver: Sixty years I''ve walked this wood. This spring it rings. Hear
+    it? East. Like someone tapping a glass.'
 - type: event
   name: Shrine stone
-  at: [12, 8]
+  at:
+  - 12
+  - 8
   pages:
   - trigger: action
-    commands: ['A small mossy shrine stone. A carving of three beasts chasing a masked figure. Someone has left a honey bun in front of the masked one,
-        not the three.', '\pf[JUNO,neutral]Juno: That''s the Pageant. That''s the play we saw. ...Somebody likes the Ogre better.']
+    commands:
+    - A small mossy shrine stone. A carving of three beasts chasing a masked figure.
+      Someone has left a honey bun in front of the masked one, not the three.
+    - '\pf[JUNO,neutral]Juno: That''s the Pageant. That''s the play we saw. ...Somebody
+      likes the Ogre better.'
 - type: event
   name: Kestrel
-  at: [44, 6]
+  at:
+  - 44
+  - 6
   pages:
-  - graphic: {sprite: trainer_RIVAL1, dir: down}
+  - graphic:
+      sprite: trainer_RIVAL1
+      dir: down
     trigger: action
     move: fixed
-    commands: ['Kestrel: Briarwick''s just ahead. Try not to get lost in the webs. ...Not that I''d come looking.']
+    commands:
+    - 'Kestrel: Briarwick''s just ahead. Try not to get lost in the webs. ...Not that
+      I''d come looking.'
 - type: trainer
-  at: [35, 32]
+  at:
+  - 35
+  - 32
   sight: 4
   dir: right
   sprite: trainer_TWINS
-  trainer: [TWINS, Mo & Jo]
+  trainer:
+  - TWINS
+  - Mo & Jo
   intro: We battle together!
   after: We lose together.
-  rules: [setBattleRule("double")]
+  rules:
+  - setBattleRule("double")
 - type: trainer
-  at: [26, 68]
+  at:
+  - 26
+  - 68
   sight: 4
   dir: down
   sprite: trainer_BUGCATCHER
-  trainer: [BUGCATCHER, Tobin]
+  trainer:
+  - BUGCATCHER
+  - Tobin
   intro: My bugs love the silk here!
   after: Careful in the webs past here!
 - type: trainer
-  at: [46, 45]
+  at:
+  - 46
+  - 45
   sight: 4
   dir: left
   sprite: trainer_BUGCATCHER
-  trainer: [BUGCATCHER, Reed]
+  trainer:
+  - BUGCATCHER
+  - Reed
   intro: You walked right into my web!
   after: The wood's full of better bugs than mine, huh.
 - type: trainer
-  at: [40, 16]
+  at:
+  - 40
+  - 16
   sight: 4
   dir: down
   sprite: trainer_AROMALADY
-  trainer: [AROMALADY, Petra]
+  trainer:
+  - AROMALADY
+  - Petra
   intro: Smell that? Night-blooming gossamer.
   after: What a lovely, fierce scent you have.
 - type: trainer
-  at: [14, 52]
+  at:
+  - 14
+  - 52
   sight: 4
   dir: down
   sprite: trainer_CAMPER
-  trainer: [CAMPER, Bram]
+  trainer:
+  - CAMPER
+  - Bram
   intro: Camping in Gossamer? Battle first, questions later!
   after: Lost to a tourist. Don't tell anyone.
 - type: item
-  at: [78, 14]
+  at:
+  - 78
+  - 14
   item: MIRACLESEED
 - type: item
-  at: [8, 82]
+  at:
+  - 8
+  - 82
   item: REPEL
 - type: item
-  at: [74, 50]
+  at:
+  - 74
+  - 50
   item: POTION
 - type: item
-  at: [33, 36]
+  at:
+  - 33
+  - 36
   item: ETHER
 - type: event
   name: HiddenItem
-  at: [18, 12]
+  at:
+  - 18
+  - 12
   pages:
   - commands:
     - if: pbItemBall(:NETBALL, 2)
       then:
       - The web gave them up without a fight.
-      - selfswitch: [A, true]
+      - selfswitch:
+        - A
+        - true
       else: []
-  - cond: {self: A}
+  - cond:
+      self: A
 - type: event
   name: Cocoon grove
-  at: [12, 77]
+  at:
+  - 12
+  - 77
   pages:
   - trigger: action
-    commands: ['A grove of silk cocoons the size of lanterns, hung in rows. Each has a weaver''s knot-mark tied to it.']
+    commands:
+    - A grove of silk cocoons the size of lanterns, hung in rows. Each has a weaver's
+      knot-mark tied to it.
 - type: event
   name: Weaver (harvest)
-  at: [16, 81]
+  at:
+  - 16
+  - 81
   pages:
-  - graphic: {sprite: NPC 13, dir: down}
+  - graphic:
+      sprite: NPC 13
+      dir: down
     trigger: action
     move: fixed
-    commands: ['Weaver: One cocoon in three. Always leave two. The wood counts.']
+    commands:
+    - 'Weaver: One cocoon in three. Always leave two. The wood counts.'
 - type: event
   name: Weaver (racks)
-  at: [8, 83]
+  at:
+  - 8
+  - 83
   pages:
-  - graphic: {sprite: NPC 27, dir: down}
+  - graphic:
+      sprite: NPC 27
+      dir: down
     trigger: action
     move: fixed
-    commands: ['Weaver: The racks dry the silk in the dark. Sun makes it brittle. Like Kestrel.']
+    commands:
+    - 'Weaver: The racks dry the silk in the dark. Sun makes it brittle. Like Kestrel.'
 - type: event
   name: Weaver (spool)
-  at: [66, 56]
+  at:
+  - 66
+  - 56
   pages:
-  - graphic: {sprite: NPC 18, dir: down}
+  - graphic:
+      sprite: NPC 18
+      dir: down
     trigger: action
     move: fixed
-    commands: ['Weaver: The Weft Bridge? Spun in my great-grandmother''s day. Every guild in Briarwick gave a thread. It''s stronger than stone. It''s ruder
-        than stone, too. Mind the bounce.']
+    commands:
+    - 'Weaver: The Weft Bridge? Spun in my great-grandmother''s day. Every guild in
+      Briarwick gave a thread. It''s stronger than stone. It''s ruder than stone,
+      too. Mind the bounce.'
 - type: event
   name: Mushroom ring
-  at: [14, 11]
+  at:
+  - 14
+  - 11
   pages:
   - trigger: action
-    commands: ['A ring of pale mushrooms. At night, they say, it glows, and the Morelull dance.']
+    commands:
+    - A ring of pale mushrooms. At night, they say, it glows, and the Morelull dance.
 - type: event
   name: Monkey shrine
-  at: [19, 9]
+  at:
+  - 19
+  - 9
   pages:
   - trigger: action
     commands:
-    - {script: 'pf_trial_talk(:SHRINE_WOOD)'}
+    - script: pf_trial_talk(:SHRINE_WOOD)
 - type: event
   name: The Weft Bridge
-  at: [54, 47]
+  at:
+  - 54
+  - 47
   pages:
   - trigger: action
-    commands: ['THE WEFT BRIDGE. A rope of spun silk as thick as a road, woven by every guild in Briarwick. It hums when you walk on it.']
+    commands:
+    - THE WEFT BRIDGE. A rope of spun silk as thick as a road, woven by every guild
+      in Briarwick. It hums when you walk on it.
 - type: event
   name: Fallen giant
-  at: [41, 76]
+  at:
+  - 41
+  - 76
   pages:
   - trigger: action
-    commands: ['A fallen giant tree, hollow end to end, lying across the stream. The weavers use it as a bridge. The Venonat use it as a hotel.']
+    commands:
+    - A fallen giant tree, hollow end to end, lying across the stream. The weavers
+      use it as a bridge. The Venonat use it as a hotel.
 - type: event
   name: Sap tree duel
-  at: [78, 86]
+  at:
+  - 78
+  - 86
   pages:
   - commands: []
-  - graphic: {sprite: Followers/HERACROSS, dir: left}
+  - graphic:
+      sprite: Followers/HERACROSS
+      dir: left
     trigger: action
     commands:
-    - {comment: 'Condition: badges >= 2 && !quest_done(:EL_HORN_AND_PINCER)'}
-    - {script: 'pf_trial_talk(:SAP_TREE)'}
+    - comment: 'Condition: badges >= 2 && !quest_done(:EL_HORN_AND_PINCER)'
+    - script: pf_trial_talk(:SAP_TREE)
 - type: event
   name: Sap tree
-  at: [80, 85]
+  at:
+  - 80
+  - 85
   pages:
   - trigger: action
-    commands: [A weeping sap tree. Two very large beetles are disputing ownership of it.]
+    commands:
+    - A weeping sap tree. Two very large beetles are disputing ownership of it.
 - type: door
-  at: [70, 51]
-  gfx: ['', 0, 2]
+  at:
+  - 70
+  - 51
+  gfx:
+  - ''
+  - 0
+  - 2
   name: Woodward's Hut door
   link: WOOD_HUT
 - type: event
   name: HeadbuttTree
-  at: [47, 42]
+  at:
+  - 47
+  - 42
   pages:
-  - graphic: {tile: 6881}
+  - graphic:
+      tile: 6881
     trigger: action
     commands:
-    - {script: pbHeadbutt}
+    - script: pbHeadbutt
 - type: event
   name: HeadbuttTree
-  at: [63, 55]
+  at:
+  - 63
+  - 55
   pages:
-  - graphic: {tile: 6881}
+  - graphic:
+      tile: 6881
     trigger: action
     commands:
-    - {script: pbHeadbutt}
+    - script: pbHeadbutt
 - type: event
   name: HeadbuttTree
-  at: [30, 72]
+  at:
+  - 30
+  - 72
   pages:
-  - graphic: {tile: 6881}
+  - graphic:
+      tile: 6881
     trigger: action
     commands:
-    - {script: pbHeadbutt}
+    - script: pbHeadbutt
+- type: event
+  name: 'Quest: Frost-Dew Cluster'
+  at:
+  - 50
+  - 47
+  pages:
+  - graphic:
+      sprite: NPC 14
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_trial_talk(:TRIAL_PD_SNOM_FROSTLOOM)
+- type: event
+  name: Woodward (Old Pincer)
+  at:
+  - 52
+  - 47
+  pages:
+  - graphic:
+      sprite: NPC 01
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_trial_talk(:WOODWARD_PINCER)
