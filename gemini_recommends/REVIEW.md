@@ -909,6 +909,12 @@ each beat plays. Gemini's own ids are not registered or aliased: each spanned tw
   - **Willing, planned (not built):** "Let him look." sits you down, Quent stops calling it a medical, `pf_warn`, then
     "Stay seated." (the grey coats take the Poke Balls, the lamp, the card) or "Get up." = a fight against two
     orderlies that must be won to leave (lose it and it is the same card). On 363, no Black Site sequence.
+  - **For you to pick over, no hurry: branch `wip/main-folder-uncommitted-2026-12-06`.** The transition work that sat
+    uncommitted in my working folder from before the art became yours (`art/battlebacks/origins.json` and
+    `transitions.py`, EBDX Bridge 001 / 008 / 009, the `ash_quench` / `wildfire` / `flood_surge` band folders, about
+    1,900 lines more than your 9f623cb1 covers) is on that branch as one commit. It is merged nowhere. Your versions are
+    what the game runs. Take whatever is still useful from it (the wildfire and ash-quench bands are not in yours);
+    say when it can be deleted.
   - **Your game-over acting pack is wired (2026-12-06 night), `mapgen/ruby/031_GameOvers.rb`:** `pf_go_sinkfield_hat`
     (628, after the sand takes the player in four bush-depth steps), `pf_go_moth_swarm` (440), `pf_go_curtain_mask`
     (547: ring row, mask rows, then code-drawn curtains from both sides), `pf_go_gilded_chains` (963 and 487),
