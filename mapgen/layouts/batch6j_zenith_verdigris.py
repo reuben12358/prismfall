@@ -325,7 +325,7 @@ def build_740():
     # CANON CH12 CLIFFHANGER (`WALKTHROUGH.md` L2081): Lagging Reflection in the Rain-Puddle (`S870`)!
     puddle_rb = (
         'pbMessage(_INTL("Rainwater has pooled cleanly between the brass rail plates. You glance down at your reflection."))\n'
-        'pbWait(10)\n'
+        'pbWait(0.5)\n'
         'pbMessage(_INTL("You step back — and half a second later, your reflection steps back too."))\n'
         f'if !$game_switches[{S_PUDDLE_REFLECT_740}]\n'
         '  pbMessage(_INTL("The glass road north toward Antumbra is already leaking through the rain..."))\n'

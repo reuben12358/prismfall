@@ -625,9 +625,9 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "pbSEPlay(\"Cries/HEATRAN\", 95, 95) rescue nil\nif ($player && $player.badge_count >= 8) || $game_switches[160]\n  pbMessage(_INTL(\"(The molten core\
+    - {script: "Pokemon.play_cry(:HEATRAN, 95, 95) rescue nil\nif ($player && $player.badge_count >= 8) || $game_switches[160]\n  pbMessage(_INTL(\"(The molten core\
         \ of the Cinderhorn surges white-orange! HEATRAN rises from the Summit Brazier Altar in a wave of roaring magma!)\"))\n  if pbConfirmMessage(_INTL(\"Stand\
-        \ your ground and battle HEATRAN?\"))\n    setBattleRule(\"field\", :VOLCANIC) rescue nil\n    if WildBattle.start(:HEATRAN, 70)\n      $game_switches[783]\
+        \ your ground and battle HEATRAN?\"))\n    setBattleRule(\"field\", :VOLCANIC) rescue nil\n    setBattleRule(\"cannotRun\")\n    setBattleRule(\"outcomeVar\", 97)\n    WildBattle.start(:HEATRAN, 70)\n    if [1, 4].include?($game_variables[97])\n      $game_switches[783]\
         \ = true\n      pbMessage(_INTL(\"(The caldera's roar settles to a deep, steady heartbeat beneath your boots. You claim a Heat Rock and a Fire Stone from\
         \ the altar!)\"))\n      pbReceiveItem(:HEATROCK)\n      pbReceiveItem(:FIRESTONE)\n    end\n  else\n    pbMessage(_INTL(\"Heatran settles back behind the\
         \ blazing Summit Brazier, iron claws glowing against obsidian.\"))\n  end\nelse\n  pbMessage(_INTL(\"(Deep inside the Summit Brazier Altar, an ancient iron-and-magma\

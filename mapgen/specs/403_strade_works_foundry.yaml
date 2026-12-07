@@ -221,10 +221,10 @@ events:
     trigger: action
     commands:
     - {script: "if $game_self_switches[[403, @event_id, \"A\"]]\n  pbMessage(_INTL(\"The alloy sorting crate sits open and empty at the end of the conveyor line.\"\
-        ))\nelsif $player && $player.badge_count >= 14 && !pbHasItem?(:METAGROSSITE)\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:METAGROSSITE, \"Riding\
+        ))\nelsif $player && $player.badge_count >= 14 && !$bag.has?(:METAGROSSITE)\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:METAGROSSITE, \"Riding\
         \ out on the calibrated alloy crate at the end of Strade Works' sorting line: a cold chrome-and-sapphire Mega Stone!\")\n  else\n    pbMessage(_INTL(\"Riding\
         \ out on the calibrated alloy crate at the end of Strade Works' sorting line: a cold chrome-and-sapphire Mega Stone!\"))\n    pbReceiveItem(:METAGROSSITE)\n\
-        \  end\n  if got\n    $game_self_switches[[403, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif pbHasItem?(:METAGROSSITE)\n  $game_self_switches[[403,\
+        \  end\n  if got\n    $game_self_switches[[403, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif $bag.has?(:METAGROSSITE)\n  $game_self_switches[[403,\
         \ @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"You already recovered the Metagrossite from this sorting crate.\"))\nelse\n\
         \  pbMessage(_INTL(\"A heavy magnetic seal locks the crate's Mega Stone compartment — requires 14 Warden Badges to unlock.\"))\nend"}
   - cond: {self: A}

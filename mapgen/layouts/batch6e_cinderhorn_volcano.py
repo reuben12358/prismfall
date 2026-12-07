@@ -590,11 +590,14 @@ def build_664():
         'Hearthguild Smith: Also watch those iron vent levers up on the basalt terraces — every drain raises Caldera Pressure by 1. Hit 5 and the mountain refills!',
     ]))
     drud_rb = (
-        'pbSEPlay("Cries/DRUDDIGON", 95, 95) rescue nil\n'
+        'Pokemon.play_cry(:DRUDDIGON, 95, 95) rescue nil\n'
         'pbMessage(_INTL("GRRROAAAR! The Lava-Tube Terror — a battle-scarred Druddigon — blocks the glowing obsidian den!"))\n'
         'if pbConfirmMessage(_INTL("Challenge the territorial Druddigon?"))\n'
         '  setBattleRule("field", :VOLCANIC) rescue nil\n'
-        '  if WildBattle.start(:DRUDDIGON, 40)\n'
+        '  setBattleRule("cannotRun")\n'
+        '  setBattleRule("outcomeVar", 97)\n'
+        '  WildBattle.start(:DRUDDIGON, 40)\n'
+        '  if [1, 4].include?($game_variables[97])\n'
         f'    $game_switches[{S_DRUDDIGON_664}] = true\n'
         '    pbMessage(_INTL("Druddigon lowers its crimson head in grudging respect and drops a gleaming Dragon Fang!"))\n'
         '    pbReceiveItem(:DRAGONFANG)\n'
@@ -1036,12 +1039,15 @@ def build_666():
 
     # SHOWSTOPPER CENTERED SUMMIT BRAZIER ALTAR & ICONIC HEATRAN ENCOUNTER (`(27, 17)` & `(27, 21)`, `cx=27`!)
     heatran_rb = (
-        'pbSEPlay("Cries/HEATRAN", 95, 95) rescue nil\n'
+        'Pokemon.play_cry(:HEATRAN, 95, 95) rescue nil\n'
         f'if ($player && $player.badge_count >= 8) || $game_switches[{S_POSTGAME}]\n'
         '  pbMessage(_INTL("(The molten core of the Cinderhorn surges white-orange! HEATRAN rises from the Summit Brazier Altar in a wave of roaring magma!)"))\n'
         '  if pbConfirmMessage(_INTL("Stand your ground and battle HEATRAN?"))\n'
         '    setBattleRule("field", :VOLCANIC) rescue nil\n'
-        '    if WildBattle.start(:HEATRAN, 70)\n'
+        '    setBattleRule("cannotRun")\n'
+        '    setBattleRule("outcomeVar", 97)\n'
+        '    WildBattle.start(:HEATRAN, 70)\n'
+        '    if [1, 4].include?($game_variables[97])\n'
         f'      $game_switches[{S_HEATRAN_666}] = true\n'
         '      pbMessage(_INTL("(The caldera\'s roar settles to a deep, steady heartbeat beneath your boots. You claim a Heat Rock and a Fire Stone from the altar!)"))\n'
         '      pbReceiveItem(:HEATROCK)\n'

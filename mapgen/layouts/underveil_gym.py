@@ -1461,7 +1461,7 @@ def build_433():
         '      $player.badges[15] = true\n'
         '    end\n'
         '    pbMessage(_INTL("You received the VEIL BADGE from Warden Nyx!"))\n'
-        '    pbReceiveItem(:TM79) if !pbHasItem?(:TM79)\n'
+        '    pbReceiveItem(:TM79) if !$bag.has?(:TM79)\n'
         f'    $game_variables[{V_CH17_STEP}] = 4 if $game_variables[{V_CH17_STEP}].to_i < 4\n'
         '    pbMessage(_INTL("\\\\pf[NYX,neutral]Nyx: Take TM79 Dark Pulse too. And come find me at my empty stall in the Moon Market — I have Meridian\'s plans for the Festival arena, if you\'re willing to pay my price."))\n'
         '  end\n'

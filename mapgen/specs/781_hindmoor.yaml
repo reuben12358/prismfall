@@ -151,10 +151,10 @@ events:
     trigger: action
     commands:
     - {script: "if $game_self_switches[[781, @event_id, \"A\"]]\n  pbMessage(_INTL(\"The standing stone is silent now, cool twilight slate beneath your hand.\"))\n\
-        elsif $player && $player.badge_count >= 13 && !pbHasItem?(:PSYCHIUMZ)\n  got = if defined?(pf_z_crystal)\n    pf_z_crystal(:PSYCHIUMZ, \"Wedged in a crack\
+        elsif $player && $player.badge_count >= 13 && !$bag.has?(:PSYCHIUMZ)\n  got = if defined?(pf_z_crystal)\n    pf_z_crystal(:PSYCHIUMZ, \"Wedged in a crack\
         \ of the standing stone: a sliver of violet glass. The humming stops when you take it.\")\n  else\n    pbMessage(_INTL(\"Wedged in a crack of the standing\
         \ stone: a sliver of violet glass. The humming stops when you take it.\"))\n    pbReceiveItem(:PSYCHIUMZ)\n  end\n  if got\n    $game_self_switches[[781,\
-        \ @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif pbHasItem?(:PSYCHIUMZ)\n  $game_self_switches[[781, @event_id, \"A\"]] = true\n\
+        \ @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif $bag.has?(:PSYCHIUMZ)\n  $game_self_switches[[781, @event_id, \"A\"]] = true\n\
         \  $game_map.need_refresh = true\n  pbMessage(_INTL(\"The standing stone is silent now, cool twilight slate beneath your hand.\"))\nelse\n  pbMessage(_INTL(\"\
         This standing stone hums with a low violet note you can feel in your teeth. (Wait until you hold 13 Badges and your ring.)\"))\nend"}
   - cond: {self: A}

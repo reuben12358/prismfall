@@ -685,7 +685,7 @@ def build_841():
     galladite_rb = (
         'if $game_self_switches[[841, @event_id, "A"]]\n'
         '  pbMessage(_INTL("The moss-grown stone knight clasps its empty carved hands peacefully over the barrow."))\n'
-        'elsif $player && $player.badge_count >= 16 && !pbHasItem?(:GALLADITE)\n'
+        'elsif $player && $player.badge_count >= 16 && !$bag.has?(:GALLADITE)\n'
         '  got = if defined?(pf_mega_stone)\n'
         '    pf_mega_stone(:GALLADITE, "In the knight\'s stone hands, where a sword should be, a stone.")\n'
         '  else\n'
@@ -696,7 +696,7 @@ def build_841():
         '    $game_self_switches[[841, @event_id, "A"]] = true\n'
         '    $game_map.need_refresh = true\n'
         '  end\n'
-        'elsif pbHasItem?(:GALLADITE)\n'
+        'elsif $bag.has?(:GALLADITE)\n'
         '  $game_self_switches[[841, @event_id, "A"]] = true\n'
         '  $game_map.need_refresh = true\n'
         '  pbMessage(_INTL("The moss-grown stone knight clasps its empty carved hands peacefully over the barrow."))\n'

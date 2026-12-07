@@ -106,7 +106,7 @@ events:
         \ once in the predawn stillness. Slow gold dawn rises across the caldera rim.\"))\n  pf_interlude_end if defined?(pf_interlude_end)\n  $game_variables[119]\
         \ = 0\n  $game_variables[141] = 12 if $game_variables[141].to_i < 12\n  pbMessage(_INTL(\"INTERLUDE V COMPLETE — Day 6 dawns over Crownhaven. The Semifinal\
         \ awaits.\"))\nelsif !$game_switches[624] && ($game_variables[141].to_i >= 12 || $game_switches[160])\n  pbMessage(_INTL(\"Catching the morning sun on the\
-        \ eastern Sanctum sill where the Zygarde Cell rested: a luminous Glassfall Sliver!\"))\n  pbReceiveItem(:STARPIECE) if !pbHasItem?(:STARPIECE)\n  $game_switches[624]\
+        \ eastern Sanctum sill where the Zygarde Cell rested: a luminous Glassfall Sliver!\"))\n  pbReceiveItem(:STARPIECE) if !$bag.has?(:STARPIECE)\n  $game_switches[624]\
         \ = true\n  pbMessage(_INTL(\"You quietly tuck the Sanctum Window Glassfall Sliver away.\"))\nelse\n  pbMessage(_INTL(\"From the tall eastern window, the\
         \ Prism Arena's eighteen glass ribs shine over the cloud-filled caldera.\"))\nend"}
 - type: event

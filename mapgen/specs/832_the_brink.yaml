@@ -253,11 +253,11 @@ events:
     through: true
     commands:
     - script: "if $game_self_switches[[832, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Only the wind-carved hollow remains on\
-        \ the lower cliff ledge.\"))\nelsif $player && $player.badge_count >= 15 && !pbHasItem?(:CHARIZARDITEY)\n  got = if\
+        \ the lower cliff ledge.\"))\nelsif $player && $player.badge_count >= 15 && !$bag.has?(:CHARIZARDITEY)\n  got = if\
         \ defined?(pf_mega_stone)\n    pf_mega_stone(:CHARIZARDITEY, \"Caught in the wind-scoured ledge above Zenith's drop:\
         \ a warm ember-veined Mega Stone!\")\n  else\n    pbMessage(_INTL(\"Caught in the wind-scoured ledge above Zenith's\
         \ drop: a warm ember-veined Mega Stone!\"))\n    pbReceiveItem(:CHARIZARDITEY)\n  end\n  if got\n    $game_self_switches[[832,\
-        \ @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif pbHasItem?(:CHARIZARDITEY)\n  $game_self_switches[[832,\
+        \ @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif $bag.has?(:CHARIZARDITEY)\n  $game_self_switches[[832,\
         \ @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Only the wind-carved hollow remains\
         \ on the lower cliff ledge.\"))\nelse\n  pbMessage(_INTL(\"A scorched prism-stone glints inside a wind-scoured hollow\
         \ above the sheer drop — requires 15 Warden Badges to claim.\"))\nend"

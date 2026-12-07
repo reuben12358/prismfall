@@ -104,7 +104,7 @@ def _z_crystal_event(map_id, at, z_sym, hint_text, found_text, done_text, req_ba
     sc = (
         f'if $game_self_switches[[{map_id}, @event_id, "A"]]\n'
         f'  pbMessage(_INTL("{done_text}"))\n'
-        f'elsif $player && $player.badge_count >= {req_badges} && !pbHasItem?(:{z_sym})\n'
+        f'elsif $player && $player.badge_count >= {req_badges} && !$bag.has?(:{z_sym})\n'
         '  got = if defined?(pf_z_crystal)\n'
         f'    pf_z_crystal(:{z_sym}, "{found_text}")\n'
         '  else\n'
@@ -115,7 +115,7 @@ def _z_crystal_event(map_id, at, z_sym, hint_text, found_text, done_text, req_ba
         f'    $game_self_switches[[{map_id}, @event_id, "A"]] = true\n'
         '    $game_map.need_refresh = true\n'
         '  end\n'
-        f'elsif pbHasItem?(:{z_sym})\n'
+        f'elsif $bag.has?(:{z_sym})\n'
         f'  $game_self_switches[[{map_id}, @event_id, "A"]] = true\n'
         '  $game_map.need_refresh = true\n'
         f'  pbMessage(_INTL("{done_text}"))\n'

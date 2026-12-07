@@ -924,7 +924,7 @@ def build_248():
 
     # LIVE TRIALS HOOK #2: Old Cinder — Grieving War-Charizard on the High Roost! (:OLD_CINDER -> Charizardite X!)
     old_cinder_ruby = (
-        'pbSEPlay("Cries/CHARIZARD", 95, 95)\n'
+        'Pokemon.play_cry(:CHARIZARD, 95, 95)\n'
         'if (pf_trial_ready?(:OLD_CINDER) rescue false)\n'
         '  pf_trial_talk(:OLD_CINDER)\n'
         'else\n'

@@ -1150,7 +1150,7 @@ def build_487():
         '  pbMessage(_INTL("INTERLUDE V COMPLETE — Day 6 dawns over Crownhaven. The Semifinal awaits."))\n'
         'elsif !$game_switches[624] && ($game_variables[141].to_i >= 12 || $game_switches[160])\n'
         '  pbMessage(_INTL("Catching the morning sun on the eastern Sanctum sill where the Zygarde Cell rested: a luminous Glassfall Sliver!"))\n'
-        '  pbReceiveItem(:STARPIECE) if !pbHasItem?(:STARPIECE)\n'
+        '  pbReceiveItem(:STARPIECE) if !$bag.has?(:STARPIECE)\n'
         '  $game_switches[624] = true\n'
         '  pbMessage(_INTL("You quietly tuck the Sanctum Window Glassfall Sliver away."))\n'
         'else\n'

@@ -1228,7 +1228,7 @@ def build_400():
 
     # (g) Bathysphere Master (HM06 Dive Suit after Gym 15!) & Shimmering Canal Dive Spot!
     bath_ruby = (
-        'if pbHasItem?(:HM06)\n'
+        'if $bag.has?(:HM06)\n'
         '  pbMessage(_INTL("Bathysphere Master: Your brass diving suit is pressurized and signed off! Inspect the deep trench in the Foundry Canal — or the Drownings below Nadir — whenever you\'re ready."))\n'
         'elsif (defined?(pfm_gym_won?) && pfm_gym_won?(:LEADER_MAGNUS)) || (defined?(Prismfall) && Prismfall.has_badge?(15))\n'
         '  pbMessage(_INTL("Bathysphere Master: Warden Magnus\'s Tolerance Badge! That clears you for deep-pressure certification right away."))\n'
@@ -1249,7 +1249,7 @@ def build_400():
     canal_diver_ruby = (
         'if $game_self_switches[[400, @event_id, "A"]]\n'
         '  pbMessage(_INTL("Canal Salvager: Still can\'t believe there was an intact Glassfall Sliver resting in the silt under that bathysphere mooring!"))\n'
-        'elsif pbHasItem?(:HM06)\n'
+        'elsif $bag.has?(:HM06)\n'
         '  pbMessage(_INTL("Canal Salvager: You\'ve got a certified Dive suit! Want me to lower the winch over that deep canal pocket right beside the pier?"))\n'
         '  if pbConfirmMessage(_INTL("Dive down to the Foundry Canal floor?"))\n'
         '    pbSEPlay("Anim/Dive", 85, 100) rescue nil\n'
@@ -2024,7 +2024,7 @@ def build_403():
     mega_ruby = (
         'if $game_self_switches[[403, @event_id, "A"]]\n'
         '  pbMessage(_INTL("The alloy sorting crate sits open and empty at the end of the conveyor line."))\n'
-        'elsif $player && $player.badge_count >= 14 && !pbHasItem?(:METAGROSSITE)\n'
+        'elsif $player && $player.badge_count >= 14 && !$bag.has?(:METAGROSSITE)\n'
         '  got = if defined?(pf_mega_stone)\n'
         '    pf_mega_stone(:METAGROSSITE, "Riding out on the calibrated alloy crate at the end of Strade Works\' sorting line: a cold chrome-and-sapphire Mega Stone!")\n'
         '  else\n'
@@ -2035,7 +2035,7 @@ def build_403():
         '    $game_self_switches[[403, @event_id, "A"]] = true\n'
         '    $game_map.need_refresh = true\n'
         '  end\n'
-        'elsif pbHasItem?(:METAGROSSITE)\n'
+        'elsif $bag.has?(:METAGROSSITE)\n'
         '  $game_self_switches[[403, @event_id, "A"]] = true\n'
         '  $game_map.need_refresh = true\n'
         '  pbMessage(_INTL("You already recovered the Metagrossite from this sorting crate."))\n'

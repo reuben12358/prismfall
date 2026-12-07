@@ -144,9 +144,9 @@ events:
     trigger: action
     commands:
     - {script: "if $game_self_switches[[801, @event_id, \"A\"]]\n  pbMessage(_INTL(\"The mesa's warning-cairn stands quietly over the slag lip.\"))\nelsif $player\
-        \ && $player.badge_count >= 14 && !pbHasItem?(:ABSOLITE)\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:ABSOLITE, \"Under the cairn, a black stone\
+        \ && $player.badge_count >= 14 && !$bag.has?(:ABSOLITE)\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:ABSOLITE, \"Under the cairn, a black stone\
         \ with a white streak, like a horn.\")\n  else\n    pbMessage(_INTL(\"Under the cairn, a black stone with a white streak, like a horn.\"))\n    pbReceiveItem(:ABSOLITE)\n\
-        \  end\n  if got\n    $game_self_switches[[801, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif pbHasItem?(:ABSOLITE)\n  $game_self_switches[[801,\
+        \  end\n  if got\n    $game_self_switches[[801, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif $bag.has?(:ABSOLITE)\n  $game_self_switches[[801,\
         \ @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"The mesa's warning-cairn stands quietly over the slag lip.\"))\nelse\n \
         \ pbMessage(_INTL(\"A black stone with a pale white streak glints beneath the mesa's warning-cairn. (Wait until you hold 14 Badges.)\"))\nend"}
   - if: {selfswitch: A}
@@ -167,9 +167,9 @@ events:
   at: [68, 12]
   pages:
   - commands:
-    - {script: 'pbSEPlay("Cries/DURANT", 70, 120) rescue nil'}
+    - {script: 'Pokemon.play_cry(:DURANT, 70, 120) rescue nil'}
     - {wait: 14}
-    - {script: 'pbSEPlay("Cries/DURANT", 50, 135) rescue nil'}
+    - {script: 'Pokemon.play_cry(:DURANT, 50, 135) rescue nil'}
     - {wait: 20}
     - move:
         who: Heatmor "Torch" (Slagglass Static)
@@ -178,7 +178,7 @@ events:
         - wait 6
         wait: true
     - {script: 'pfm_face(''Heatmor "Torch" (Slagglass Static)'', :player)'}
-    - {script: 'pbSEPlay("Cries/HEATMOR", 80, 100) rescue nil'}
+    - {script: 'Pokemon.play_cry(:HEATMOR, 80, 100) rescue nil'}
     - {wait: 16}
     - {script: 'r = pf_event_battle(:CH16_TORCH)
 
@@ -190,7 +190,7 @@ events:
     graphic: {sprite: Followers/HEATMOR, dir: right}
     story: ch16
   - commands:
-    - {script: 'pbSEPlay("Cries/DURANT", 40, 130) rescue nil'}
+    - {script: 'Pokemon.play_cry(:DURANT, 40, 130) rescue nil'}
     trigger: action
     move: fixed
     cond: {switch: 906}

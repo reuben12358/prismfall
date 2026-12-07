@@ -673,7 +673,7 @@ else
     it, sp, nm = found[choice]
     pbMessage(_INTL("Fossil Tech: Initializing the sandstone resonance tank for your {1}...", nm))
     pbSEPlay("Mining reveal")
-    pbWait(18)
+    pbWait(0.9)
     $bag.remove(it, 1)
     pbAddPokemon(sp, 20)
     pbMessage(_INTL("Fossil Tech: Alive and kicking! The desert keeps everything — and we help give it back."))

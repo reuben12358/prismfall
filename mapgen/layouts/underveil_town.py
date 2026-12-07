@@ -2080,7 +2080,7 @@ def build_424():
     sharpedo_ruby = (
         'if $game_self_switches[[424, @event_id, "A"]]\n'
         '  pbMessage(_INTL("Only the bleached Sharpedo jaw hangs over the dock nets now."))\n'
-        'elsif $player && $player.badge_count >= 15 && !pbHasItem?(:SHARPEDONITE)\n'
+        'elsif $player && $player.badge_count >= 15 && !$bag.has?(:SHARPEDONITE)\n'
         '  got = if defined?(pf_mega_stone)\n'
         '    pf_mega_stone(:SHARPEDONITE, "Wedged in an old jaw full of teeth: a stone with a fin in it.")\n'
         '  else\n'
@@ -2091,7 +2091,7 @@ def build_424():
         '    $game_self_switches[[424, @event_id, "A"]] = true\n'
         '    $game_map.need_refresh = true\n'
         '  end\n'
-        'elsif pbHasItem?(:SHARPEDONITE)\n'
+        'elsif $bag.has?(:SHARPEDONITE)\n'
         '  $game_self_switches[[424, @event_id, "A"]] = true\n'
         '  $game_map.need_refresh = true\n'
         '  pbMessage(_INTL("You already recovered the Sharpedonite from the net-loft jaw."))\n'

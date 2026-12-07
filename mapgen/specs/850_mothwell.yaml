@@ -244,10 +244,10 @@ events:
     trigger: action
     commands:
     - {script: "if $game_self_switches[[850, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Only a warm, Snorlax-sized hollow in the golden hay bales remains.\"))\nelsif\
-        \ $player && $player.badge_count >= 16 && !pbHasItem?(:SNORLIUMZ)\n  got = if defined?(pf_z_crystal)\n    pf_z_crystal(:SNORLIUMZ, \"In the dent in the hay,\
+        \ $player && $player.badge_count >= 16 && !$bag.has?(:SNORLIUMZ)\n  got = if defined?(pf_z_crystal)\n    pf_z_crystal(:SNORLIUMZ, \"In the dent in the hay,\
         \ warm, as if something huge had just got up: a sliver of glass.\")\n  else\n    pbMessage(_INTL(\"In the dent in the hay, warm, as if something huge had\
         \ just got up: a sliver of glass.\"))\n    pbReceiveItem(:SNORLIUMZ)\n  end\n  if got\n    $game_self_switches[[850, @event_id, \"A\"]] = true\n    $game_map.need_refresh\
-        \ = true\n  end\nelsif pbHasItem?(:SNORLIUMZ)\n  $game_self_switches[[850, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"\
+        \ = true\n  end\nelsif $bag.has?(:SNORLIUMZ)\n  $game_self_switches[[850, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"\
         Only a warm, Snorlax-sized hollow in the golden hay bales remains.\"))\nelse\n  pbMessage(_INTL(\"A warm crystal sliver gleams inside a huge Snorlax-sized\
         \ dent in the hay bales — requires 16 Warden Badges to claim.\"))\nend"}
   - cond: {self: A}

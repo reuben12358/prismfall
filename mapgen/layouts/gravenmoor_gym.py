@@ -1127,7 +1127,7 @@ def build_391():
                 '  $game_temp.instance_variable_set(:@g14_391_synced, true)\n'
                 + restore_391_rb +
                 'end\n'
-                'pbWait(20)\n'
+                'pbWait(1.0)\n'
             )}],
         }],
     })
@@ -1254,7 +1254,7 @@ def build_391():
         '  pbMessage(_INTL("\\\\pf[KESTREL,angry]Kestrel: Ten years, Ysolde. \'When he\'s ready.\' I\'m ready. Watch me be ready."))\n'
         '  pbMessage(_INTL("(He closes his fist. The Gauntlet screams like a tuning fork. Every candle in the Cathedral leans toward the altar.)"))\n'
         '  $game_screen.start_tone_change(Tone.new(-35, -45, -10, 170), 24) if $game_screen\n'
-        '  pbWait(24)\n'
+        '  pbWait(1.2)\n'
         '  if defined?(pf_choice) && (pf_choice(:ch13_remember) == :not_yet rescue false)\n'
         '    pbMessage(_INTL("(You said \'not yet\'. The Cathedral doesn\'t ask.)"))\n'
         '  end\n'
@@ -1263,22 +1263,22 @@ def build_391():
         '  pbMessage(_INTL("(The Crown on Valen\'s head, eighteen Plates around it, begins to glow. The Choir\'s note rises. The dials climb.)"))\n'
         '  $game_screen.start_flash(Color.new(255, 255, 255, 235), 20) if $game_screen\n'
         '  pbSEPlay("Battle damage super", 90, 65) rescue nil\n'
-        '  pbWait(20)\n'
+        '  pbWait(1.0)\n'
         '  pbMessage(_INTL("(A sound like a bell breaking. A splinter of colourless light flies out of the Crown across the whole arena and goes straight into the chest of a child of five in the front of the Choir. The child just stands there, glowing.)"))\n'
         '  pbMessage(_INTL("(The Glassfall rolls down the lower stands like a white wave — forty people stop mid-movement and turn to glass. The eyes run down the stairs against the crowd. She throws herself over the child under a Warden\'s coat, and the light goes over.)"))\n'
         '  pbMessage(_INTL("Valen (on his knees on the dais, the Crown cracked): Find the child. Whatever it costs. Find the child."))\n'
         '  $game_screen.start_tone_change(Tone.new(-55, -60, -25, 200), 18) if $game_screen\n'
-        '  pbWait(18)\n'
+        '  pbWait(0.9)\n'
         '  pbMessage(_INTL("(A small stone vestry. A woman in a Warden\'s coat kneeling by the sleeping, faintly glowing child. Ines at the door, shaking.)"))\n'
         '  pbMessage(_INTL("\\\\pf[MORWEN,neutral]Morwen: Take them. Edda\'s boat is at the Landing at midnight. I\'ll carry the name. Go."))\n'
         '  pbMessage(_INTL("\\\\pf[MORWEN,sad]Morwen: Go."))\n'
         '  pbMessage(_INTL("(A Mismagius rises out of the dark, gently, and lays a hand over the sleeping child\'s eyes the way you\'d close a curtain. Ines takes the child. The door closes.)"))\n'
         '  pbMessage(_INTL("Morwen (alone in the vestry, kneeling, to no one): Kestrel. I\'m sorry."))\n'
-        '  pbWait(40)\n'
+        '  pbWait(2.0)\n'
         '  pbMessage(_INTL("(And then, impossibly, the echo turns her head. Across the nave. Across ten years. She looks straight at you.)"))\n'
         '  pbMessage(_INTL("\\\\pf[MORWEN,neutral]Morwen: Little one. You came back. I told her not to let you."))\n'
         '  $game_screen.start_tone_change(Tone.new(-12, -16, 4, 10), 24) if $game_screen\n'
-        '  pbWait(24)\n'
+        '  pbWait(1.2)\n'
         f'  $game_switches[{S_CH15_ECHO}] = true\n'
         f'  $game_variables[{V_CH15_STEP}] = 6\n'
         '  pbMessage(_INTL("(The echo fades. From the north-west Choir Loft drifts a single pure voice singing... while Kestrel stands motionless by the altar step, his Gauntlet smoking.)"))\n'
@@ -1434,7 +1434,7 @@ def build_392():
         '  end\n'
         '  $game_map.need_refresh = true\n'
         'end\n'
-        'pbWait(15)'
+        'pbWait(0.75)'
     )
     E.append({
         'type': 'event', 'name': 'Dead Nave Twin Sync', 'at': [0, 0],

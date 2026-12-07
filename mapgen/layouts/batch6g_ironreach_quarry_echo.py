@@ -1412,11 +1412,14 @@ def build_685():
 
     # STATIC GEM-SEAM GUARDIAN ENCOUNTER: SABLEYE (Lv 44, `cx=27`, `S_SABLEYE_685`!)
     sab_rb = (
-        'pbSEPlay("Cries/SABLEYE", 95, 95) rescue nil\n'
+        'Pokemon.play_cry(:SABLEYE, 95, 95) rescue nil\n'
         'pbMessage(_INTL("(A keen-eyed wild SABLEYE turns from the glittering amber gem seam, its crystal eyes flashing in the torchlight!)"))\n'
         'if pbConfirmMessage(_INTL("Challenge the Gem-Seam Guardian SABLEYE (Lv 44)?"))\n'
         '  setBattleRule("field", :CAVE) rescue nil\n'
-        '  if WildBattle.start(:SABLEYE, 44)\n'
+        '  setBattleRule("cannotRun")\n'
+        '  setBattleRule("outcomeVar", 97)\n'
+        '  WildBattle.start(:SABLEYE, 44)\n'
+        '  if [1, 4].include?($game_variables[97])\n'
         f'    $game_switches[{S_SABLEYE_685}] = true\n'
         '    pbMessage(_INTL("(Sableye scurries back into the crystal crevices, revealing the untouched gem vein directly behind it!)"))\n'
         '  end\n'
@@ -1438,7 +1441,7 @@ def build_685():
     rockz_rb = (
         'if $game_self_switches[[685, @event_id, "A"]]\n'
         '  pbMessage(_INTL("The gnawed gem seam glitters faintly where the Rockium Z once rested."))\n'
-        'elsif $player && $player.badge_count >= 8 && !pbHasItem?(:ROCKIUMZ)\n'
+        'elsif $player && $player.badge_count >= 8 && !$bag.has?(:ROCKIUMZ)\n'
         '  got = if defined?(pf_z_crystal)\n'
         '    pf_z_crystal(:ROCKIUMZ, "Among the gnawed gems, one sliver of glass that nothing has dared to bite.")\n'
         '  else\n'
@@ -1449,7 +1452,7 @@ def build_685():
         '    $game_self_switches[[685, @event_id, "A"]] = true\n'
         '    $game_map.need_refresh = true\n'
         '  end\n'
-        'elsif pbHasItem?(:ROCKIUMZ)\n'
+        'elsif $bag.has?(:ROCKIUMZ)\n'
         '  $game_self_switches[[685, @event_id, "A"]] = true\n'
         '  $game_map.need_refresh = true\n'
         '  pbMessage(_INTL("The gnawed gem seam glitters faintly where the Rockium Z once rested."))\n'

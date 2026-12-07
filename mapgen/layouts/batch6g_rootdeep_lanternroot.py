@@ -322,7 +322,7 @@ def build_680():
     grassz_rb = (
         'if $game_self_switches[[680, @event_id, "A"]]\n'
         '  pbMessage(_INTL("The damp pale root curls peacefully around an empty hollow where Grassium Z once shone."))\n'
-        'elsif $player && $player.badge_count >= 8 && !pbHasItem?(:GRASSIUMZ)\n'
+        'elsif $player && $player.badge_count >= 8 && !$bag.has?(:GRASSIUMZ)\n'
         '  got = if defined?(pf_z_crystal)\n'
         '    pf_z_crystal(:GRASSIUMZ, "A root has grown right round a sliver of green glass, as if to keep it.")\n'
         '  else\n'
@@ -333,7 +333,7 @@ def build_680():
         '    $game_self_switches[[680, @event_id, "A"]] = true\n'
         '    $game_map.need_refresh = true\n'
         '  end\n'
-        'elsif pbHasItem?(:GRASSIUMZ)\n'
+        'elsif $bag.has?(:GRASSIUMZ)\n'
         '  $game_self_switches[[680, @event_id, "A"]] = true\n'
         '  $game_map.need_refresh = true\n'
         '  pbMessage(_INTL("The damp pale root curls peacefully around an empty hollow where Grassium Z once shone."))\n'

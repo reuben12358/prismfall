@@ -40,7 +40,7 @@ events:
         \          Prismfall.gym_battle(16, double: true)\n        else\n          setBattleRule(\"field\", :NEW_MOON)\n          setBattleRule(\"double\")\n    \
         \      TrainerBattle.start(:LEADER_NYX, \"Nyx\")\n        end\n  if win\n    pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: (laughing, tired, a hand over her eyes)\
         \ Paid in full.\"))\n    if defined?(Prismfall) && Prismfall.respond_to?(:award_badge)\n      Prismfall.award_badge(16)\n    elsif $player && $player.badges.is_a?(Array)\n\
-        \      $player.badges[15] = true\n    end\n    pbMessage(_INTL(\"You received the VEIL BADGE from Warden Nyx!\"))\n    pbReceiveItem(:TM79) if !pbHasItem?(:TM79)\n\
+        \      $player.badges[15] = true\n    end\n    pbMessage(_INTL(\"You received the VEIL BADGE from Warden Nyx!\"))\n    pbReceiveItem(:TM79) if !$bag.has?(:TM79)\n\
         \    $game_variables[138] = 4 if $game_variables[138].to_i < 4\n    pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Take TM79 Dark Pulse too. And come find me at\
         \ my empty stall in the Moon Market — I have Meridian's plans for the Festival arena, if you're willing to pay my price.\"))\n  end\nend"}
 - type: event
