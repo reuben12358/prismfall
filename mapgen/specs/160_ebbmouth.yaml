@@ -41,307 +41,181 @@ raw: data/raw/160.npy
 tileset: 52
 events:
 - type: door
-  at:
-  - 6
-  - 8
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [6, 8]
+  gfx: ['', 0, 2]
   name: Reyes House door
   link: EB_REYES
 - type: door
-  at:
-  - 14
-  - 8
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [14, 8]
+  gfx: ['', 0, 2]
   name: Net-mender's House door
   link: EB_HOUSE
 - type: door
-  at:
-  - 7
-  - 20
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [7, 20]
+  gfx: ['', 0, 2]
   name: Poke Center door
   link: EB_PC
 - type: door
-  at:
-  - 14
-  - 21
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [14, 21]
+  gfx: ['', 0, 2]
   name: Mart door
   link: EB_MART
 - type: door
-  at:
-  - 9
-  - 35
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [9, 35]
+  gfx: ['', 0, 2]
   name: Anglers' Guild door
   link: EB_ANGLER
 - type: door
-  at:
-  - 46
-  - 13
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [46, 13]
+  gfx: ['', 0, 2]
   name: Tidelock Gym door
   link: EB_GYM
 - type: door
-  at:
-  - 52
-  - 26
-  gfx:
-  - ''
-  - 0
-  - 2
+  at: [52, 26]
+  gfx: ['', 0, 2]
   name: Net Loft door
   link: EB_NETLOFT
 - type: warp
   name: East Lock Road to Reedholms 35
-  at:
-  - 59
-  - 35
-  to:
-    map: 580
-    x: 1
-    y: 44
-    dir: right
+  at: [59, 35]
+  to: {map: 580, x: 1, y: 44, dir: right}
   se: Door enter
 - type: warp
   name: East Lock Road to Reedholms 36
-  at:
-  - 59
-  - 36
-  to:
-    map: 580
-    x: 1
-    y: 44
-    dir: right
+  at: [59, 36]
+  to: {map: 580, x: 1, y: 44, dir: right}
   se: Door enter
 - type: sign
   name: Gym sign
-  at:
-  - 22
-  - 17
+  at: [22, 17]
   text: 'TIDELOCK GYM
 
     Warden: Marisol Reyes - The Ebb runs both ways.'
   post: false
 - type: sign
   name: Town sign
-  at:
-  - 24
-  - 46
+  at: [24, 46]
   text: 'EBBMOUTH
 
     Where the Ebb meets the sea. Southern port of Isenmar.'
   post: false
 - type: sign
   name: Lattice sign
-  at:
-  - 27
-  - 40
+  at: [27, 40]
   text: 'MERIDIAN TIDAL LATTICE - UNIT 2
 
     Powering Isenmar''s future. Keep off the intake.'
   post: false
 - type: sign
   name: Towpath sign
-  at:
-  - 30
-  - 2
-  text: 'THE TOWPATH - up the Ebb to the Mill Quay. Mind the ropes: the river pulls
-    both ways.'
+  at: [30, 2]
+  text: 'THE TOWPATH - up the Ebb to the Mill Quay. Mind the ropes: the river pulls both ways.'
   post: false
 - type: sign
   name: PC sign
-  at:
-  - 9
-  - 22
+  at: [9, 22]
   text: POKEMON CENTER
   post: false
 - type: event
   name: Upper mill
-  at:
-  - 31
-  - 3
+  at: [31, 3]
   pages:
   - trigger: action
-    commands:
-    - 'The Upper Mill''s wheel turns, stops dead, and turns again. The miller''s boy
-      counts under his breath: ''nine... ten... go on, go on...'''
+    commands: ['The Upper Mill''s wheel turns, stops dead, and turns again. The miller''s boy counts under his breath: ''nine... ten... go on, go on...''']
 - type: event
   name: Guild mill
-  at:
-  - 29
-  - 37
+  at: [29, 37]
   pages:
   - trigger: action
-    commands:
-    - The Guild Mill. Its race runs past Meridian's brass intake. When the river stutters
-      the wheel freezes mid-turn and the whole quay holds its breath.
+    commands: [The Guild Mill. Its race runs past Meridian's brass intake. When the river stutters the wheel freezes mid-turn and the whole quay holds its breath.]
 - type: event
   name: Harbour mast
-  at:
-  - 52
-  - 37
+  at: [52, 37]
   pages:
   - trigger: action
-    commands:
-    - A whaler's mast at the quay, its yard hung with nets. Gulls have opinions about
-      it.
+    commands: ['A whaler''s mast at the quay, its yard hung with nets. Gulls have opinions about it.']
 - type: event
   name: Ice-fisher
-  at:
-  - 13
-  - 33
+  at: [13, 33]
   pages:
-  - graphic:
-      sprite: trainer_FISHERMAN
-      dir: up
+  - graphic: {sprite: trainer_FISHERMAN, dir: up}
     trigger: action
     move: fixed
-    commands:
-    - ♪ Sleep, old whale, under the ice... When the whale wakes, the sea remembers
-      it's a sea. ♪
+    commands: ['♪ Sleep, old whale, under the ice... When the whale wakes, the sea remembers it''s a sea. ♪']
 - type: event
   name: Guild striker
-  at:
-  - 8
-  - 26
+  at: [8, 26]
   pages:
-  - graphic:
-      sprite: NPC 03
-      dir: down
+  - graphic: {sprite: NPC 03, dir: down}
     trigger: action
     move: random
-    commands:
-    - 'Ebb Guild: Thane Eirik taxes our catch, Meridian lays us off. And the river
-      stops dead for minutes now!'
+    commands: ['Ebb Guild: Thane Eirik taxes our catch, Meridian lays us off. And the river stops dead for minutes now!']
 - type: event
   name: Dockworker
-  at:
-  - 49
-  - 36
+  at: [49, 36]
   pages:
-  - graphic:
-      sprite: trainer_SAILOR
-      dir: left
+  - graphic: {sprite: trainer_SAILOR, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - Watch the mill-wheels. When the Ebb stutters they freeze mid-turn and we all
-      hold our breath.
+    commands: [Watch the mill-wheels. When the Ebb stutters they freeze mid-turn and we all hold our breath.]
 - type: event
   name: Guild organiser
-  at:
-  - 22
-  - 30
+  at: [22, 30]
   pages:
   - commands:
-    - 'Guild organiser: Strike vote''s at the bell. Marisol says she''s ''neutral''.
-      Marisol has never been neutral about anything in her life.'
-    - selfswitch:
-      - A
-      - true
+    - 'Guild organiser: Strike vote''s at the bell. Marisol says she''s ''neutral''. Marisol has never been neutral about anything in her life.'
+    - selfswitch: [A, true]
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 27
-      dir: down
+    graphic: {sprite: NPC 27, dir: down}
     story: ch4
-  - commands:
-    - 'Guild Organiser: And the Thane''s raising a war-levy on the catch. "Just in
-      case."'
-    - 'Guild Organiser: In case of what? He won''t say. Everyone knows.'
+  - commands: ['Guild Organiser: And the Thane''s raising a war-levy on the catch. "Just in case."', 'Guild Organiser: In case of what? He won''t say. Everyone knows.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 27
-      dir: down
-    cond:
-      self: A
+    graphic: {sprite: NPC 27, dir: down}
+    cond: {self: A}
     story: ch4
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 3
+      var: [CH4_STEP, 3]
     story: ch4
-  - commands:
-    - 'Guild Organiser: And the Thane''s raising a war-levy on the catch. "Just in
-      case."'
-    - 'Guild Organiser: In case of what? He won''t say. Everyone knows.'
+  - commands: ['Guild Organiser: And the Thane''s raising a war-levy on the catch. "Just in case."', 'Guild Organiser: In case of what? He won''t say. Everyone knows.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 27
-      dir: down
+    graphic: {sprite: NPC 27, dir: down}
     cond:
-      var:
-      - CH4_STEP
-      - 4
+      var: [CH4_STEP, 4]
       self: A
     story: ch4
 - type: event
   name: Eel-smoker
-  at:
-  - 13
-  - 29
+  at: [13, 29]
   pages:
-  - commands:
-    - Smoked eel! Smoked char! Smoked anything you hold still long enough!
-    - The Warden buys two every night after a gym fight. Win or lose. Mostly win.
+  - commands: [Smoked eel! Smoked char! Smoked anything you hold still long enough!, The Warden buys two every night after a gym fight. Win or lose. Mostly win.]
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 20
-      dir: down
+    graphic: {sprite: NPC 20, dir: down}
     story: ch4
   - commands:
     - if: $game_variables[@@CH4_STEP] == 1
       then:
       - move:
           who: player
-          route:
-          - turn_up
+          route: [turn_up]
           wait: true
       - move:
           who: Kestrel (eel stall)
-          route:
-          - turn_left
-          - wait 12
-          - turn_right
-          - wait 12
-          - turn_down
+          route: [turn_left, wait 12, turn_right, wait 12, turn_down]
           wait: true
       - 'Eel-smoker: Smoked eel! Smoked char!'
       - 'Eel-smoker: Smoked anything you hold still long enough!'
       - move:
           who: Marisol (eel stall)
           route:
-          - graphic:
-            - MARISOL
-            - 0
-            - 4
-            - 0
-          - opacity: 255
+          - graphic: [MARISOL, 0, 4, 0]
+          - {opacity: 255}
           - through_on
           - left
           - left
@@ -355,57 +229,47 @@ events:
       - move:
           who: Kestrel (eel stall)
           route:
-          - jump:
-            - 0
-            - 0
+          - jump: [0, 0]
           wait: false
-      - script: 'pbSEPlay("Player bump", 90, 110)
+      - {script: 'pbSEPlay("Player bump", 90, 110)
 
-          pfm_shake(2, 18, 4)'
-      - '\pf[KESTREL,shocked,exclaim,Kestrel (eel stall)]Kestrel: I was conducting
-        SURVEILLANCE!'
+          pfm_shake(2, 18, 4)'}
+      - '\pf[KESTREL,shocked,exclaim,Kestrel (eel stall)]Kestrel: I was conducting SURVEILLANCE!'
       - 'Marisol: You bought four eels.'
       - '\pf[KESTREL,blush,,Kestrel (eel stall)]Kestrel: ...They''re good eels.'
-      - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Tides take it, he''s adorable.
-        Does he bite?'
-      - choices:
-        - Yes.
-        - Only Juno.
-        - '...'
+      - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Tides take it, he''s adorable. Does he bite?'
+      - choices: [Yes., Only Juno., '...']
         branches:
-        - - '\pf[KESTREL,angry,,Kestrel (eel stall)]Kestrel: I do NOT—'
-        - - '\pf[KESTREL,panic,sweat,Kestrel (eel stall)]Kestrel: That was ONE TIME
-            and she was HUGGING me!'
-        - - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Silent type. And a biter.'
-          - 'Marisol: I''ve hired worse. I''ve hired worse this week.'
+        - ['\pf[KESTREL,angry,,Kestrel (eel stall)]Kestrel: I do NOT—']
+        - ['\pf[KESTREL,panic,sweat,Kestrel (eel stall)]Kestrel: That was ONE TIME and she was HUGGING me!']
+        - ['\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Silent type. And a biter.', 'Marisol: I''ve hired worse. I''ve hired worse this week.']
         cancel: 3
-      - '\pf[KESTREL,angry,,Kestrel (eel stall)]Kestrel: Stay out of my way. Both
-        of you. I work alone.'
+      - '\pf[KESTREL,angry,,Kestrel (eel stall)]Kestrel: Stay out of my way. Both of you. I work alone.'
       - move:
           who: Kestrel (eel stall)
           route:
           - through_on
-          - speed: 4
+          - {speed: 4}
           - right
           - right
           - up
           - right
           - right
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - wait: 30
+      - {wait: 30}
       - move:
           who: Kestrel (eel stall)
           route:
-          - opacity: 255
+          - {opacity: 255}
           - left
           - left
           - down
           - left
           - turn_left
           wait: true
-      - script: pbSEPlay("Mart buy item", 80, 100)
-      - wait: 10
+      - {script: 'pbSEPlay("Mart buy item", 80, 100)'}
+      - {wait: 10}
       - move:
           who: Kestrel (eel stall)
           route:
@@ -414,18 +278,15 @@ events:
           - right
           - right
           - right
-          - opacity: 0
+          - {opacity: 0}
           wait: true
       - move:
           who: Marisol (eel stall)
-          route:
-          - turn_left
+          route: [turn_left]
           wait: true
-      - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Marisol Reyes. I keep the
-        Tidelock, and the Guild keeps me.'
+      - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Marisol Reyes. I keep the Tidelock, and the Guild keeps me.'
       - 'Marisol: You''ll want a badge.'
-      - '\pf[MARISOL,neutral,,Marisol (eel stall)]Marisol: Not today. Today the Guild
-        votes on whether we strike, and the Warden''s got to be on the quay when it
+      - '\pf[MARISOL,neutral,,Marisol (eel stall)]Marisol: Not today. Today the Guild votes on whether we strike, and the Warden''s got to be on the quay when it
         does.'
       - 'Marisol: That''s the job here. They elected me. They can un-elect me.'
       - 'Marisol: Mill Quay, up the towpath, at the bell.'
@@ -440,210 +301,127 @@ events:
           - up
           - up
           - up
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - var:
-        - CH4_STEP
-        - 2
+      - var: [CH4_STEP, 2]
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 20
-      dir: down
+    graphic: {sprite: NPC 20, dir: down}
     cond:
-      var:
-      - CH4_STEP
-      - 1
+      var: [CH4_STEP, 1]
     story: ch4
-  - commands:
-    - 'Eel-smoker: I keep a ledger. "THE BOY: four eels, daily." It''s day one and
-      I''ve had to start a second page.'
+  - commands: ['Eel-smoker: I keep a ledger. "THE BOY: four eels, daily." It''s day one and I''ve had to start a second page.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 20
-      dir: down
+    graphic: {sprite: NPC 20, dir: down}
     cond:
-      var:
-      - CH4_STEP
-      - 2
+      var: [CH4_STEP, 2]
     story: ch4
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 3
+      var: [CH4_STEP, 3]
     story: ch4
-  - commands:
-    - 'Eel-smoker: I keep a ledger. "THE BOY: four eels, daily." It''s day one and
-      I''ve had to start a second page.'
+  - commands: ['Eel-smoker: I keep a ledger. "THE BOY: four eels, daily." It''s day one and I''ve had to start a second page.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 20
-      dir: down
+    graphic: {sprite: NPC 20, dir: down}
     cond:
-      var:
-      - CH4_STEP
-      - 4
+      var: [CH4_STEP, 4]
     story: ch4
 - type: event
   name: Lock-keeper
-  at:
-  - 43
-  - 20
+  at: [43, 20]
   pages:
-  - commands:
-    - 'Lock-keeper: Tidelock''s shut today.'
-    - 'Lock-keeper: The Warden''s at the Guild vote on the Mill Quay, up the towpath.
-      North.'
-    - 'Lock-keeper: She''s the Guild''s Warden, see. Elected.'
-    - 'Lock-keeper: When the Guild calls, she goes, and the gym waits.'
-    - 'Lock-keeper: You can go and watch. Everybody watches.'
+  - commands: ['Lock-keeper: Tidelock''s shut today.', 'Lock-keeper: The Warden''s at the Guild vote on the Mill Quay, up the towpath. North.', 'Lock-keeper: She''s
+        the Guild''s Warden, see. Elected.', 'Lock-keeper: When the Guild calls, she goes, and the gym waits.', 'Lock-keeper: You can go and watch. Everybody watches.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 25
-      dir: down
+    graphic: {sprite: NPC 25, dir: down}
     story: ch4
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 3
+      var: [CH4_STEP, 3]
     story: ch4
-  - commands:
-    - 'Lock-keeper: Tidelock''s shut today.'
-    - 'Lock-keeper: The Warden''s at the Guild vote on the Mill Quay, up the towpath.
-      North.'
-    - 'Lock-keeper: She''s the Guild''s Warden, see. Elected.'
-    - 'Lock-keeper: When the Guild calls, she goes, and the gym waits.'
-    - 'Lock-keeper: You can go and watch. Everybody watches.'
+  - commands: ['Lock-keeper: Tidelock''s shut today.', 'Lock-keeper: The Warden''s at the Guild vote on the Mill Quay, up the towpath. North.', 'Lock-keeper: She''s
+        the Guild''s Warden, see. Elected.', 'Lock-keeper: When the Guild calls, she goes, and the gym waits.', 'Lock-keeper: You can go and watch. Everybody watches.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 25
-      dir: down
+    graphic: {sprite: NPC 25, dir: down}
     cond:
-      var:
-      - CH4_STEP
-      - 4
+      var: [CH4_STEP, 4]
     story: ch4
-  - commands:
-    - 'Lock-keeper: Tidelock''s open. Vote went seven halls to six: no strike, for
-      now.'
-    - 'Lock-keeper: The Warden didn''t vote. She says a Warden doesn''t.'
-    - 'Lock-keeper: She went to the gym at five and she hasn''t come out.'
+  - commands: ['Lock-keeper: Tidelock''s open. Vote went seven halls to six: no strike, for now.', 'Lock-keeper: The Warden didn''t vote. She says a Warden doesn''t.',
+      'Lock-keeper: She went to the gym at five and she hasn''t come out.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 25
-      dir: down
+    graphic: {sprite: NPC 25, dir: down}
     cond:
-      var:
-      - CH4_STEP
-      - 5
+      var: [CH4_STEP, 5]
     story: ch4
 - type: event
   name: Meridian surveyor
-  at:
-  - 36
-  - 36
+  at: [36, 36]
   pages:
-  - graphic:
-      sprite: NPC 12
-      dir: left
+  - graphic: {sprite: NPC 12, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - 'Meridian surveyor: The stutters are within tolerance. Everything is within
-      tolerance. Please stop asking.'
+    commands: ['Meridian surveyor: The stutters are within tolerance. Everything is within tolerance. Please stop asking.']
 - type: event
   name: Child with a toy boat
-  at:
-  - 17
-  - 41
+  at: [17, 41]
   pages:
   - commands:
     - 'Pella: I race my boat down the race!'
     - 'Pella: When the river stops, it stops too. Then it''s a draw.'
-    - selfswitch:
-      - A
-      - true
+    - selfswitch: [A, true]
     trigger: action
     move: random
-    graphic:
-      sprite: NPC 07
-      dir: down
+    graphic: {sprite: NPC 07, dir: down}
     story: ch4
-  - commands:
-    - 'Pella: My da says never go on the water when it''s stopped.'
-    - 'Pella: It''s stopped all the time now.'
-    - 'Pella: What''s the point of a rule that''s on all the time?'
+  - commands: ['Pella: My da says never go on the water when it''s stopped.', 'Pella: It''s stopped all the time now.', 'Pella: What''s the point of a rule that''s
+        on all the time?']
     trigger: action
     move: random
-    graphic:
-      sprite: NPC 07
-      dir: down
-    cond:
-      self: A
+    graphic: {sprite: NPC 07, dir: down}
+    cond: {self: A}
     story: ch4
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 3
+      var: [CH4_STEP, 3]
     story: ch4
-  - commands:
-    - 'Pella: I''m not allowed on the water any more.'
-    - 'Pella: Not even when it''s stopped. ESPECIALLY not when it''s stopped.'
+  - commands: ['Pella: I''m not allowed on the water any more.', 'Pella: Not even when it''s stopped. ESPECIALLY not when it''s stopped.']
     trigger: action
     move: random
-    graphic:
-      sprite: NPC 07
-      dir: down
-    cond:
-      switch: CH4_TEO_MET
+    graphic: {sprite: NPC 07, dir: down}
+    cond: {switch: CH4_TEO_MET}
     story: ch4
 - type: event
   name: Old whaler
-  at:
-  - 55
-  - 34
+  at: [55, 34]
   pages:
-  - graphic:
-      sprite: NPC 28
-      dir: down
+  - graphic: {sprite: NPC 28, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - Forty winters on the ice. You don't hear the sea under it. You FEEL it. Lately
-      it's been turning over in its sleep.
+    commands: [Forty winters on the ice. You don't hear the sea under it. You FEEL it. Lately it's been turning over in its sleep.]
 - type: npc
   name: Gull
-  at:
-  - 46
-  - 36
+  at: [46, 36]
   sprite: Followers/WINGULL
   dir: left
   move: random
   text: (Kyaa! It eyes your bag.)
 - type: item
-  at:
-  - 57
-  - 43
+  at: [57, 43]
   item: NETBALL
   hidden: true
 - type: item
-  at:
-  - 6
-  - 48
+  at: [6, 48]
   item: FRESHWATER
 - type: event
   name: Teo
@@ -651,9 +429,7 @@ events:
   - commands: []
     trigger: action
     move: fixed
-  at:
-  - 29
-  - 31
+  at: [29, 31]
   story: ch4
 - type: event
   name: Ebbmouth arrival
@@ -665,61 +441,46 @@ events:
     - if: pfm_cutscene(:CH4_EBBMOUTH_ARRIVAL)
       then: []
       else:
-      - script: pfm_tone(-12, -10, 2, 34, 0)
+      - {script: 'pfm_tone(-12, -10, 2, 34, 0)'}
       - raw:
         - 203
-        - - 6
-          - 10
-          - 4
+        - [6, 10, 4]
       - raw:
         - 203
-        - - 2
-          - 8
-          - 4
-      - wait: 20
-      - script: 'pbBGMFade(0.3)
+        - [2, 8, 4]
+      - {wait: 20}
+      - {script: 'pbBGMFade(0.3)
 
           pbBGSFade(0.3)
 
-          pbSEPlay("Ring Glass Harmonic", 60, 82)'
-      - script: pfm_tone(-20, -14, 12, 40, 20)
-      - wait: 90
-      - script: 'pbSEPlay("Anim/Water5", 85, 94)
+          pbSEPlay("Ring Glass Harmonic", 60, 82)'}
+      - {script: 'pfm_tone(-20, -14, 12, 40, 20)'}
+      - {wait: 90}
+      - {script: 'pbSEPlay("Anim/Water5", 85, 94)
 
-          pfm_shake(4, 16, 8)'
-      - script: pfm_tone(-6, -4, 4, 8, 20)
-      - wait: 20
+          pfm_shake(4, 16, 8)'}
+      - {script: 'pfm_tone(-6, -4, 4, 8, 20)'}
+      - {wait: 20}
       - 'Dockworker: Forty seconds. That''s the longest this week.'
       - 'Dockworker: Welcome to Ebbmouth. The river runs both ways.'
       - 'Dockworker: Lately it can''t decide.'
-      - script: pfm_pan_home(30)
-      - script: pfm_tone(0, 0, 0, 0, 20)
-    - var:
-      - EBB_STATE
-      - 1
-    - script: $PokemonGlobal.pf_quests.delete(:ch4_eighteen_roads) rescue nil
-    - script: pfm_quest(:ch4_eighteen_roads, "Eighteen Roads", "Earn the third badge
-        at the Tidelock Gym. (The gym is on the river, east.)")
-    - selfswitch:
-      - A
-      - true
+      - {script: pfm_pan_home(30)}
+      - {script: 'pfm_tone(0, 0, 0, 0, 20)'}
+    - var: [EBB_STATE, 1]
+    - {script: '$PokemonGlobal.pf_quests.delete(:ch4_eighteen_roads) rescue nil'}
+    - {script: 'pfm_quest(:ch4_eighteen_roads, "Eighteen Roads", "Earn the third badge at the Tidelock Gym. (The gym is on the river, east.)")'}
+    - selfswitch: [A, true]
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 1
+      var: [CH4_STEP, 1]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 1
+      var: [CH4_STEP, 1]
       self: A
-  at:
-  - 1
-  - 1
+  at: [1, 1]
   story: ch4
 - type: event
   name: Kestrel (eel stall)
@@ -731,25 +492,17 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: KESTREL
-      dir: down
+    graphic: {sprite: KESTREL, dir: down}
     cond:
-      var:
-      - CH4_STEP
-      - 1
+      var: [CH4_STEP, 1]
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 2
+      var: [CH4_STEP, 2]
     through: true
-  at:
-  - 13
-  - 28
+  at: [13, 28]
   story: ch4
 - type: event
   name: Marisol (eel stall)
@@ -763,29 +516,19 @@ events:
       then:
       - move:
           who: player
-          route:
-          - turn_up
+          route: [turn_up]
           wait: true
       - move:
           who: Kestrel (eel stall)
-          route:
-          - turn_left
-          - wait 12
-          - turn_right
-          - wait 12
-          - turn_down
+          route: [turn_left, wait 12, turn_right, wait 12, turn_down]
           wait: true
       - 'Eel-smoker: Smoked eel! Smoked char!'
       - 'Eel-smoker: Smoked anything you hold still long enough!'
       - move:
           who: Marisol (eel stall)
           route:
-          - graphic:
-            - MARISOL
-            - 0
-            - 4
-            - 0
-          - opacity: 255
+          - graphic: [MARISOL, 0, 4, 0]
+          - {opacity: 255}
           - through_on
           - left
           - left
@@ -799,57 +542,47 @@ events:
       - move:
           who: Kestrel (eel stall)
           route:
-          - jump:
-            - 0
-            - 0
+          - jump: [0, 0]
           wait: false
-      - script: 'pbSEPlay("Player bump", 90, 110)
+      - {script: 'pbSEPlay("Player bump", 90, 110)
 
-          pfm_shake(2, 18, 4)'
-      - '\pf[KESTREL,shocked,exclaim,Kestrel (eel stall)]Kestrel: I was conducting
-        SURVEILLANCE!'
+          pfm_shake(2, 18, 4)'}
+      - '\pf[KESTREL,shocked,exclaim,Kestrel (eel stall)]Kestrel: I was conducting SURVEILLANCE!'
       - 'Marisol: You bought four eels.'
       - '\pf[KESTREL,blush,,Kestrel (eel stall)]Kestrel: ...They''re good eels.'
-      - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Tides take it, he''s adorable.
-        Does he bite?'
-      - choices:
-        - Yes.
-        - Only Juno.
-        - '...'
+      - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Tides take it, he''s adorable. Does he bite?'
+      - choices: [Yes., Only Juno., '...']
         branches:
-        - - '\pf[KESTREL,angry,,Kestrel (eel stall)]Kestrel: I do NOT—'
-        - - '\pf[KESTREL,panic,sweat,Kestrel (eel stall)]Kestrel: That was ONE TIME
-            and she was HUGGING me!'
-        - - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Silent type. And a biter.'
-          - 'Marisol: I''ve hired worse. I''ve hired worse this week.'
+        - ['\pf[KESTREL,angry,,Kestrel (eel stall)]Kestrel: I do NOT—']
+        - ['\pf[KESTREL,panic,sweat,Kestrel (eel stall)]Kestrel: That was ONE TIME and she was HUGGING me!']
+        - ['\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Silent type. And a biter.', 'Marisol: I''ve hired worse. I''ve hired worse this week.']
         cancel: 3
-      - '\pf[KESTREL,angry,,Kestrel (eel stall)]Kestrel: Stay out of my way. Both
-        of you. I work alone.'
+      - '\pf[KESTREL,angry,,Kestrel (eel stall)]Kestrel: Stay out of my way. Both of you. I work alone.'
       - move:
           who: Kestrel (eel stall)
           route:
           - through_on
-          - speed: 4
+          - {speed: 4}
           - right
           - right
           - up
           - right
           - right
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - wait: 30
+      - {wait: 30}
       - move:
           who: Kestrel (eel stall)
           route:
-          - opacity: 255
+          - {opacity: 255}
           - left
           - left
           - down
           - left
           - turn_left
           wait: true
-      - script: pbSEPlay("Mart buy item", 80, 100)
-      - wait: 10
+      - {script: 'pbSEPlay("Mart buy item", 80, 100)'}
+      - {wait: 10}
       - move:
           who: Kestrel (eel stall)
           route:
@@ -858,18 +591,15 @@ events:
           - right
           - right
           - right
-          - opacity: 0
+          - {opacity: 0}
           wait: true
       - move:
           who: Marisol (eel stall)
-          route:
-          - turn_left
+          route: [turn_left]
           wait: true
-      - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Marisol Reyes. I keep the
-        Tidelock, and the Guild keeps me.'
+      - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Marisol Reyes. I keep the Tidelock, and the Guild keeps me.'
       - 'Marisol: You''ll want a badge.'
-      - '\pf[MARISOL,neutral,,Marisol (eel stall)]Marisol: Not today. Today the Guild
-        votes on whether we strike, and the Warden''s got to be on the quay when it
+      - '\pf[MARISOL,neutral,,Marisol (eel stall)]Marisol: Not today. Today the Guild votes on whether we strike, and the Warden''s got to be on the quay when it
         does.'
       - 'Marisol: That''s the job here. They elected me. They can un-elect me.'
       - 'Marisol: Mill Quay, up the towpath, at the bell.'
@@ -884,31 +614,21 @@ events:
           - up
           - up
           - up
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - var:
-        - CH4_STEP
-        - 2
+      - var: [CH4_STEP, 2]
     trigger: action
     move: fixed
-    graphic:
-      sprite: MARISOL
-      dir: left
+    graphic: {sprite: MARISOL, dir: left}
     cond:
-      var:
-      - CH4_STEP
-      - 1
+      var: [CH4_STEP, 1]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 2
+      var: [CH4_STEP, 2]
     through: true
-  at:
-  - 18
-  - 30
+  at: [18, 30]
   story: ch4
 - type: event
   name: Eel stall 1
@@ -922,29 +642,19 @@ events:
       then:
       - move:
           who: player
-          route:
-          - turn_up
+          route: [turn_up]
           wait: true
       - move:
           who: Kestrel (eel stall)
-          route:
-          - turn_left
-          - wait 12
-          - turn_right
-          - wait 12
-          - turn_down
+          route: [turn_left, wait 12, turn_right, wait 12, turn_down]
           wait: true
       - 'Eel-smoker: Smoked eel! Smoked char!'
       - 'Eel-smoker: Smoked anything you hold still long enough!'
       - move:
           who: Marisol (eel stall)
           route:
-          - graphic:
-            - MARISOL
-            - 0
-            - 4
-            - 0
-          - opacity: 255
+          - graphic: [MARISOL, 0, 4, 0]
+          - {opacity: 255}
           - through_on
           - left
           - left
@@ -958,57 +668,47 @@ events:
       - move:
           who: Kestrel (eel stall)
           route:
-          - jump:
-            - 0
-            - 0
+          - jump: [0, 0]
           wait: false
-      - script: 'pbSEPlay("Player bump", 90, 110)
+      - {script: 'pbSEPlay("Player bump", 90, 110)
 
-          pfm_shake(2, 18, 4)'
-      - '\pf[KESTREL,shocked,exclaim,Kestrel (eel stall)]Kestrel: I was conducting
-        SURVEILLANCE!'
+          pfm_shake(2, 18, 4)'}
+      - '\pf[KESTREL,shocked,exclaim,Kestrel (eel stall)]Kestrel: I was conducting SURVEILLANCE!'
       - 'Marisol: You bought four eels.'
       - '\pf[KESTREL,blush,,Kestrel (eel stall)]Kestrel: ...They''re good eels.'
-      - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Tides take it, he''s adorable.
-        Does he bite?'
-      - choices:
-        - Yes.
-        - Only Juno.
-        - '...'
+      - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Tides take it, he''s adorable. Does he bite?'
+      - choices: [Yes., Only Juno., '...']
         branches:
-        - - '\pf[KESTREL,angry,,Kestrel (eel stall)]Kestrel: I do NOT—'
-        - - '\pf[KESTREL,panic,sweat,Kestrel (eel stall)]Kestrel: That was ONE TIME
-            and she was HUGGING me!'
-        - - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Silent type. And a biter.'
-          - 'Marisol: I''ve hired worse. I''ve hired worse this week.'
+        - ['\pf[KESTREL,angry,,Kestrel (eel stall)]Kestrel: I do NOT—']
+        - ['\pf[KESTREL,panic,sweat,Kestrel (eel stall)]Kestrel: That was ONE TIME and she was HUGGING me!']
+        - ['\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Silent type. And a biter.', 'Marisol: I''ve hired worse. I''ve hired worse this week.']
         cancel: 3
-      - '\pf[KESTREL,angry,,Kestrel (eel stall)]Kestrel: Stay out of my way. Both
-        of you. I work alone.'
+      - '\pf[KESTREL,angry,,Kestrel (eel stall)]Kestrel: Stay out of my way. Both of you. I work alone.'
       - move:
           who: Kestrel (eel stall)
           route:
           - through_on
-          - speed: 4
+          - {speed: 4}
           - right
           - right
           - up
           - right
           - right
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - wait: 30
+      - {wait: 30}
       - move:
           who: Kestrel (eel stall)
           route:
-          - opacity: 255
+          - {opacity: 255}
           - left
           - left
           - down
           - left
           - turn_left
           wait: true
-      - script: pbSEPlay("Mart buy item", 80, 100)
-      - wait: 10
+      - {script: 'pbSEPlay("Mart buy item", 80, 100)'}
+      - {wait: 10}
       - move:
           who: Kestrel (eel stall)
           route:
@@ -1017,18 +717,15 @@ events:
           - right
           - right
           - right
-          - opacity: 0
+          - {opacity: 0}
           wait: true
       - move:
           who: Marisol (eel stall)
-          route:
-          - turn_left
+          route: [turn_left]
           wait: true
-      - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Marisol Reyes. I keep the
-        Tidelock, and the Guild keeps me.'
+      - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Marisol Reyes. I keep the Tidelock, and the Guild keeps me.'
       - 'Marisol: You''ll want a badge.'
-      - '\pf[MARISOL,neutral,,Marisol (eel stall)]Marisol: Not today. Today the Guild
-        votes on whether we strike, and the Warden''s got to be on the quay when it
+      - '\pf[MARISOL,neutral,,Marisol (eel stall)]Marisol: Not today. Today the Guild votes on whether we strike, and the Warden''s got to be on the quay when it
         does.'
       - 'Marisol: That''s the job here. They elected me. They can un-elect me.'
       - 'Marisol: Mill Quay, up the towpath, at the bell.'
@@ -1043,29 +740,21 @@ events:
           - up
           - up
           - up
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - var:
-        - CH4_STEP
-        - 2
+      - var: [CH4_STEP, 2]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 1
+      var: [CH4_STEP, 1]
     through: true
   - commands: []
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 2
+      var: [CH4_STEP, 2]
     through: true
-  at:
-  - 12
-  - 30
+  at: [12, 30]
   story: ch4
 - type: event
   name: Eel stall 2
@@ -1079,29 +768,19 @@ events:
       then:
       - move:
           who: player
-          route:
-          - turn_up
+          route: [turn_up]
           wait: true
       - move:
           who: Kestrel (eel stall)
-          route:
-          - turn_left
-          - wait 12
-          - turn_right
-          - wait 12
-          - turn_down
+          route: [turn_left, wait 12, turn_right, wait 12, turn_down]
           wait: true
       - 'Eel-smoker: Smoked eel! Smoked char!'
       - 'Eel-smoker: Smoked anything you hold still long enough!'
       - move:
           who: Marisol (eel stall)
           route:
-          - graphic:
-            - MARISOL
-            - 0
-            - 4
-            - 0
-          - opacity: 255
+          - graphic: [MARISOL, 0, 4, 0]
+          - {opacity: 255}
           - through_on
           - left
           - left
@@ -1115,57 +794,47 @@ events:
       - move:
           who: Kestrel (eel stall)
           route:
-          - jump:
-            - 0
-            - 0
+          - jump: [0, 0]
           wait: false
-      - script: 'pbSEPlay("Player bump", 90, 110)
+      - {script: 'pbSEPlay("Player bump", 90, 110)
 
-          pfm_shake(2, 18, 4)'
-      - '\pf[KESTREL,shocked,exclaim,Kestrel (eel stall)]Kestrel: I was conducting
-        SURVEILLANCE!'
+          pfm_shake(2, 18, 4)'}
+      - '\pf[KESTREL,shocked,exclaim,Kestrel (eel stall)]Kestrel: I was conducting SURVEILLANCE!'
       - 'Marisol: You bought four eels.'
       - '\pf[KESTREL,blush,,Kestrel (eel stall)]Kestrel: ...They''re good eels.'
-      - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Tides take it, he''s adorable.
-        Does he bite?'
-      - choices:
-        - Yes.
-        - Only Juno.
-        - '...'
+      - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Tides take it, he''s adorable. Does he bite?'
+      - choices: [Yes., Only Juno., '...']
         branches:
-        - - '\pf[KESTREL,angry,,Kestrel (eel stall)]Kestrel: I do NOT—'
-        - - '\pf[KESTREL,panic,sweat,Kestrel (eel stall)]Kestrel: That was ONE TIME
-            and she was HUGGING me!'
-        - - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Silent type. And a biter.'
-          - 'Marisol: I''ve hired worse. I''ve hired worse this week.'
+        - ['\pf[KESTREL,angry,,Kestrel (eel stall)]Kestrel: I do NOT—']
+        - ['\pf[KESTREL,panic,sweat,Kestrel (eel stall)]Kestrel: That was ONE TIME and she was HUGGING me!']
+        - ['\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Silent type. And a biter.', 'Marisol: I''ve hired worse. I''ve hired worse this week.']
         cancel: 3
-      - '\pf[KESTREL,angry,,Kestrel (eel stall)]Kestrel: Stay out of my way. Both
-        of you. I work alone.'
+      - '\pf[KESTREL,angry,,Kestrel (eel stall)]Kestrel: Stay out of my way. Both of you. I work alone.'
       - move:
           who: Kestrel (eel stall)
           route:
           - through_on
-          - speed: 4
+          - {speed: 4}
           - right
           - right
           - up
           - right
           - right
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - wait: 30
+      - {wait: 30}
       - move:
           who: Kestrel (eel stall)
           route:
-          - opacity: 255
+          - {opacity: 255}
           - left
           - left
           - down
           - left
           - turn_left
           wait: true
-      - script: pbSEPlay("Mart buy item", 80, 100)
-      - wait: 10
+      - {script: 'pbSEPlay("Mart buy item", 80, 100)'}
+      - {wait: 10}
       - move:
           who: Kestrel (eel stall)
           route:
@@ -1174,18 +843,15 @@ events:
           - right
           - right
           - right
-          - opacity: 0
+          - {opacity: 0}
           wait: true
       - move:
           who: Marisol (eel stall)
-          route:
-          - turn_left
+          route: [turn_left]
           wait: true
-      - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Marisol Reyes. I keep the
-        Tidelock, and the Guild keeps me.'
+      - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Marisol Reyes. I keep the Tidelock, and the Guild keeps me.'
       - 'Marisol: You''ll want a badge.'
-      - '\pf[MARISOL,neutral,,Marisol (eel stall)]Marisol: Not today. Today the Guild
-        votes on whether we strike, and the Warden''s got to be on the quay when it
+      - '\pf[MARISOL,neutral,,Marisol (eel stall)]Marisol: Not today. Today the Guild votes on whether we strike, and the Warden''s got to be on the quay when it
         does.'
       - 'Marisol: That''s the job here. They elected me. They can un-elect me.'
       - 'Marisol: Mill Quay, up the towpath, at the bell.'
@@ -1200,29 +866,21 @@ events:
           - up
           - up
           - up
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - var:
-        - CH4_STEP
-        - 2
+      - var: [CH4_STEP, 2]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 1
+      var: [CH4_STEP, 1]
     through: true
   - commands: []
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 2
+      var: [CH4_STEP, 2]
     through: true
-  at:
-  - 13
-  - 30
+  at: [13, 30]
   story: ch4
 - type: event
   name: Eel stall 3
@@ -1236,29 +894,19 @@ events:
       then:
       - move:
           who: player
-          route:
-          - turn_up
+          route: [turn_up]
           wait: true
       - move:
           who: Kestrel (eel stall)
-          route:
-          - turn_left
-          - wait 12
-          - turn_right
-          - wait 12
-          - turn_down
+          route: [turn_left, wait 12, turn_right, wait 12, turn_down]
           wait: true
       - 'Eel-smoker: Smoked eel! Smoked char!'
       - 'Eel-smoker: Smoked anything you hold still long enough!'
       - move:
           who: Marisol (eel stall)
           route:
-          - graphic:
-            - MARISOL
-            - 0
-            - 4
-            - 0
-          - opacity: 255
+          - graphic: [MARISOL, 0, 4, 0]
+          - {opacity: 255}
           - through_on
           - left
           - left
@@ -1272,57 +920,47 @@ events:
       - move:
           who: Kestrel (eel stall)
           route:
-          - jump:
-            - 0
-            - 0
+          - jump: [0, 0]
           wait: false
-      - script: 'pbSEPlay("Player bump", 90, 110)
+      - {script: 'pbSEPlay("Player bump", 90, 110)
 
-          pfm_shake(2, 18, 4)'
-      - '\pf[KESTREL,shocked,exclaim,Kestrel (eel stall)]Kestrel: I was conducting
-        SURVEILLANCE!'
+          pfm_shake(2, 18, 4)'}
+      - '\pf[KESTREL,shocked,exclaim,Kestrel (eel stall)]Kestrel: I was conducting SURVEILLANCE!'
       - 'Marisol: You bought four eels.'
       - '\pf[KESTREL,blush,,Kestrel (eel stall)]Kestrel: ...They''re good eels.'
-      - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Tides take it, he''s adorable.
-        Does he bite?'
-      - choices:
-        - Yes.
-        - Only Juno.
-        - '...'
+      - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Tides take it, he''s adorable. Does he bite?'
+      - choices: [Yes., Only Juno., '...']
         branches:
-        - - '\pf[KESTREL,angry,,Kestrel (eel stall)]Kestrel: I do NOT—'
-        - - '\pf[KESTREL,panic,sweat,Kestrel (eel stall)]Kestrel: That was ONE TIME
-            and she was HUGGING me!'
-        - - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Silent type. And a biter.'
-          - 'Marisol: I''ve hired worse. I''ve hired worse this week.'
+        - ['\pf[KESTREL,angry,,Kestrel (eel stall)]Kestrel: I do NOT—']
+        - ['\pf[KESTREL,panic,sweat,Kestrel (eel stall)]Kestrel: That was ONE TIME and she was HUGGING me!']
+        - ['\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Silent type. And a biter.', 'Marisol: I''ve hired worse. I''ve hired worse this week.']
         cancel: 3
-      - '\pf[KESTREL,angry,,Kestrel (eel stall)]Kestrel: Stay out of my way. Both
-        of you. I work alone.'
+      - '\pf[KESTREL,angry,,Kestrel (eel stall)]Kestrel: Stay out of my way. Both of you. I work alone.'
       - move:
           who: Kestrel (eel stall)
           route:
           - through_on
-          - speed: 4
+          - {speed: 4}
           - right
           - right
           - up
           - right
           - right
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - wait: 30
+      - {wait: 30}
       - move:
           who: Kestrel (eel stall)
           route:
-          - opacity: 255
+          - {opacity: 255}
           - left
           - left
           - down
           - left
           - turn_left
           wait: true
-      - script: pbSEPlay("Mart buy item", 80, 100)
-      - wait: 10
+      - {script: 'pbSEPlay("Mart buy item", 80, 100)'}
+      - {wait: 10}
       - move:
           who: Kestrel (eel stall)
           route:
@@ -1331,18 +969,15 @@ events:
           - right
           - right
           - right
-          - opacity: 0
+          - {opacity: 0}
           wait: true
       - move:
           who: Marisol (eel stall)
-          route:
-          - turn_left
+          route: [turn_left]
           wait: true
-      - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Marisol Reyes. I keep the
-        Tidelock, and the Guild keeps me.'
+      - '\pf[MARISOL,smug,,Marisol (eel stall)]Marisol: Marisol Reyes. I keep the Tidelock, and the Guild keeps me.'
       - 'Marisol: You''ll want a badge.'
-      - '\pf[MARISOL,neutral,,Marisol (eel stall)]Marisol: Not today. Today the Guild
-        votes on whether we strike, and the Warden''s got to be on the quay when it
+      - '\pf[MARISOL,neutral,,Marisol (eel stall)]Marisol: Not today. Today the Guild votes on whether we strike, and the Warden''s got to be on the quay when it
         does.'
       - 'Marisol: That''s the job here. They elected me. They can un-elect me.'
       - 'Marisol: Mill Quay, up the towpath, at the bell.'
@@ -1357,143 +992,92 @@ events:
           - up
           - up
           - up
-          - opacity: 0
+          - {opacity: 0}
           wait: true
-      - var:
-        - CH4_STEP
-        - 2
+      - var: [CH4_STEP, 2]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 1
+      var: [CH4_STEP, 1]
     through: true
   - commands: []
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 2
+      var: [CH4_STEP, 2]
     through: true
-  at:
-  - 14
-  - 30
+  at: [14, 30]
   story: ch4
 - type: event
   name: Teamster
   pages:
-  - commands:
-    - 'Teamster: Ashkaar rider burned a sled-caravan on the dune road west of Duneholt.'
-    - 'Teamster: Isenmar sleds, Isenmar furs, Isenmar men.'
-    - 'Teamster: Ossaria says it''s none of their business. It happened on their sand.'
+  - commands: ['Teamster: Ashkaar rider burned a sled-caravan on the dune road west of Duneholt.', 'Teamster: Isenmar sleds, Isenmar furs, Isenmar men.', 'Teamster:
+        Ossaria says it''s none of their business. It happened on their sand.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 21
-      dir: left
+    graphic: {sprite: NPC 21, dir: left}
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 3
-  - commands:
-    - 'Teamster: Ossaria says it''s none of their business. It happened on their sand.'
+      var: [CH4_STEP, 3]
+  - commands: ['Teamster: Ossaria says it''s none of their business. It happened on their sand.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 21
-      dir: left
+    graphic: {sprite: NPC 21, dir: left}
     cond:
-      var:
-      - CH4_STEP
-      - 4
-  at:
-  - 50
-  - 38
+      var: [CH4_STEP, 4]
+  at: [50, 38]
   story: ch4
 - type: event
   name: Meridian recruiter
   pages:
-  - commands:
-    - 'Meridian Recruiter: Heat contracts! Meridian Contract Seven!'
-    - 'Meridian Recruiter: Warm for life, and your grandchildren''s lives!'
+  - commands: ['Meridian Recruiter: Heat contracts! Meridian Contract Seven!', 'Meridian Recruiter: Warm for life, and your grandchildren''s lives!']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 12
-      dir: down
+    graphic: {sprite: NPC 12, dir: down}
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 3
-  - commands:
-    - 'Meridian Recruiter: Heat contracts! Meridian Contract Seven!'
+      var: [CH4_STEP, 3]
+  - commands: ['Meridian Recruiter: Heat contracts! Meridian Contract Seven!']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 12
-      dir: down
+    graphic: {sprite: NPC 12, dir: down}
     cond:
-      var:
-      - CH4_STEP
-      - 4
-  at:
-  - 25
-  - 41
+      var: [CH4_STEP, 4]
+  at: [25, 41]
   story: ch4
 - type: event
   name: Heat poster
   pages:
-  - commands:
-    - 'POSTER: "HEAT FOR ISENMAR — Meridian Concord." The picture is of great forges
-      glowing in a crater. They''re in Ashkaar.'
-    - 'Somebody has written under it: "THEIRS."'
+  - commands: ['POSTER: "HEAT FOR ISENMAR — Meridian Concord." The picture is of great forges glowing in a crater. They''re in Ashkaar.', 'Somebody has written under
+        it: "THEIRS."']
     trigger: action
     move: fixed
-  at:
-  - 26
-  - 38
+  at: [26, 38]
   story: ch4
 - type: event
   name: Fishwife
   pages:
-  - commands:
-    - 'Fishwife: The Professor? Larch? The one with the tea?'
-    - 'Fishwife: She gets letters from the Meridian Spire. Sunburst seal and everything.'
-    - 'Fishwife: I''ve seen the postman''s face.'
+  - commands: ['Fishwife: The Professor? Larch? The one with the tea?', 'Fishwife: She gets letters from the Meridian Spire. Sunburst seal and everything.', 'Fishwife:
+        I''ve seen the postman''s face.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 11
-      dir: down
+    graphic: {sprite: NPC 11, dir: down}
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 3
-  - commands:
-    - 'Fishwife: She gets letters from the Meridian Spire. Sunburst seal and everything.'
+      var: [CH4_STEP, 3]
+  - commands: ['Fishwife: She gets letters from the Meridian Spire. Sunburst seal and everything.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 11
-      dir: down
+    graphic: {sprite: NPC 11, dir: down}
     cond:
-      var:
-      - CH4_STEP
-      - 4
-  at:
-  - 14
-  - 29
+      var: [CH4_STEP, 4]
+  at: [14, 29]
   story: ch4
 - type: event
   name: Tidelock (shut)
@@ -1502,10 +1086,7 @@ events:
     - 'Lock-keeper: Tidelock''s shut today.'
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
     trigger: touch
     move: fixed
@@ -1514,13 +1095,9 @@ events:
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 5
+      var: [CH4_STEP, 5]
     through: true
-  at:
-  - 46
-  - 14
+  at: [46, 14]
   story: ch4
 - type: event
   name: The Night the Ebb Stopped
@@ -1531,158 +1108,114 @@ events:
   - commands:
     - if: pfm?(:ch4_night_double)
       then:
-      - script: pbBGMFade(1.0)
-      - script: pfm_fade_out(16)
+      - {script: pbBGMFade(1.0)}
+      - {script: pfm_fade_out(16)}
       - move:
           who: player
           route:
-          - script: moveto(29, 39)
+          - {script: 'moveto(29, 39)'}
           - turn_up
           wait: true
-      - script: '["Aria", "Gorm", "Grant Kiosk P-3NNY/2", "River note (steps)", "Guild
-          mill-wheel", "Guild organiser", "Meridian surveyor", "Gull", "Eel-smoker",
-          "Ice-fisher", "Guild striker", "Dockworker", "Old whaler", "Lock-keeper",
-          "Meridian recruiter", "Teamster", "Fishwife", "Child with a toy boat"].each
-          { |n| e = pfm_event(n); e.erase if e.is_a?(Game_Event) }'
-      - script: '$game_screen.weather(:Rain, 5, 0) rescue nil
+      - {script: '["Aria", "Gorm", "Grant Kiosk P-3NNY/2", "River note (steps)", "Guild mill-wheel", "Guild organiser", "Meridian surveyor", "Gull", "Eel-smoker",
+          "Ice-fisher", "Guild striker", "Dockworker", "Old whaler", "Lock-keeper", "Meridian recruiter", "Teamster", "Fishwife", "Child with a toy boat"].each {
+          |n| e = pfm_event(n); e.erase if e.is_a?(Game_Event) }'}
+      - {script: '$game_screen.weather(:Rain, 5, 0) rescue nil
 
-          pbBGSPlay("Rain", 70)'
-      - script: pfm_tone(-110, -105, -40, 110, 30)
+          pbBGSPlay("Rain", 70)'}
+      - {script: 'pfm_tone(-110, -105, -40, 110, 30)'}
       - move:
           who: Pella (punt)
           route:
-          - graphic:
-            - NPC 07
-            - 0
-            - 8
-            - 0
-          - opacity: 255
+          - graphic: [NPC 07, 0, 8, 0]
+          - {opacity: 255}
           - step_anime_on
           wait: true
       - move:
           who: Marisol (night)
           route:
-          - graphic:
-            - MARISOL
-            - 0
-            - 8
-            - 0
-          - opacity: 255
-          - script: moveto(32, 33)
+          - graphic: [MARISOL, 0, 8, 0]
+          - {opacity: 255}
+          - {script: 'moveto(32, 33)'}
           wait: true
       - move:
           who: Floatzel
           route:
-          - graphic:
-            - Followers/FLOATZEL
-            - 0
-            - 8
-            - 0
-          - opacity: 255
-          - script: moveto(32, 32)
+          - graphic: [Followers/FLOATZEL, 0, 8, 0]
+          - {opacity: 255}
+          - {script: 'moveto(32, 32)'}
           - step_anime_on
           wait: true
       - move:
           who: Masked Boy
           route:
-          - graphic:
-            - trainer_HOLLOW_TEO
-            - 0
-            - 6
-            - 0
-          - opacity: 255
+          - graphic: [trainer_HOLLOW_TEO, 0, 6, 0]
+          - {opacity: 255}
           wait: true
-      - wait: 20
+      - {wait: 20}
       - move:
           who: Masked Boy
-          route:
-          - turn_down
+          route: [turn_down]
           wait: true
       else:
-      - script: pbBGMFade(1.0)
-      - script: pfm_fade_out(16)
+      - {script: pbBGMFade(1.0)}
+      - {script: pfm_fade_out(16)}
       - move:
           who: player
           route:
-          - script: moveto(25, 38)
+          - {script: 'moveto(25, 38)'}
           - turn_right
           wait: true
-      - script: '["Aria", "Gorm", "Grant Kiosk P-3NNY/2", "River note (steps)", "Guild
-          mill-wheel", "Guild organiser", "Meridian surveyor", "Gull", "Eel-smoker",
-          "Ice-fisher", "Guild striker", "Dockworker", "Old whaler", "Lock-keeper",
-          "Meridian recruiter", "Teamster", "Fishwife", "Child with a toy boat"].each
-          { |n| e = pfm_event(n); e.erase if e.is_a?(Game_Event) }'
-      - script: '$game_screen.weather(:Rain, 5, 0) rescue nil
+      - {script: '["Aria", "Gorm", "Grant Kiosk P-3NNY/2", "River note (steps)", "Guild mill-wheel", "Guild organiser", "Meridian surveyor", "Gull", "Eel-smoker",
+          "Ice-fisher", "Guild striker", "Dockworker", "Old whaler", "Lock-keeper", "Meridian recruiter", "Teamster", "Fishwife", "Child with a toy boat"].each {
+          |n| e = pfm_event(n); e.erase if e.is_a?(Game_Event) }'}
+      - {script: '$game_screen.weather(:Rain, 5, 0) rescue nil
 
-          pbBGSPlay("Rain", 70)'
-      - script: pfm_tone(-100, -95, -45, 60, 30)
-      - wait: 30
+          pbBGSPlay("Rain", 70)'}
+      - {script: 'pfm_tone(-100, -95, -45, 60, 30)'}
+      - {wait: 30}
       - raw:
         - 203
-        - - 8
-          - 4
-          - 3
-      - wait: 24
+        - [8, 4, 3]
+      - {wait: 24}
       - raw:
         - 203
-        - - 2
-          - 4
-          - 3
-      - wait: 16
-      - script: pbSEPlay("Void Eat Bass Implosion", 70, 70)
-      - script: pfm_tone(-110, -105, -40, 110, 30)
-      - var:
-        - EBB_STATE
-        - 2
-      - wait: 120
+        - [2, 4, 3]
+      - {wait: 16}
+      - {script: 'pbSEPlay("Void Eat Bass Implosion", 70, 70)'}
+      - {script: 'pfm_tone(-110, -105, -40, 110, 30)'}
+      - var: [EBB_STATE, 2]
+      - {wait: 120}
       - 'Dockworker (from a window): That''s not a stutter.'
       - 'Dockworker (from a window): That''s... it''s not coming back.'
-      - script: pbSEPlay("Door exit", 60, 90)
+      - {script: 'pbSEPlay("Door exit", 60, 90)'}
       - move:
           who: Townsfolk (night) 1
           route:
-          - graphic:
-            - NPC 03
-            - 0
-            - 2
-            - 0
-          - opacity: 255
+          - graphic: [NPC 03, 0, 2, 0]
+          - {opacity: 255}
           wait: true
-      - wait: 8
-      - script: pbSEPlay("Door exit", 50, 80)
+      - {wait: 8}
+      - {script: 'pbSEPlay("Door exit", 50, 80)'}
       - move:
           who: Townsfolk (night) 2
           route:
-          - graphic:
-            - NPC 19
-            - 0
-            - 2
-            - 0
-          - opacity: 255
+          - graphic: [NPC 19, 0, 2, 0]
+          - {opacity: 255}
           wait: true
-      - wait: 12
-      - script: 4.times { |i| pbSEPlay("Ring Glass Harmonic", 40 + i * 10, 120 + i
-          * 14); pbWait(0.45) }
+      - {wait: 12}
+      - {script: '4.times { |i| pbSEPlay("Ring Glass Harmonic", 40 + i * 10, 120 + i * 14); pbWait(0.45) }'}
       - move:
           who: Pella's Father (night)
           route:
-          - graphic:
-            - NPC 20
-            - 0
-            - 2
-            - 0
-          - opacity: 255
+          - graphic: [NPC 20, 0, 2, 0]
+          - {opacity: 255}
           wait: true
       - 'Pella''s Father: PELLA! Pella, come back here!'
       - move:
           who: Pella (punt)
           route:
-          - graphic:
-            - NPC 07
-            - 0
-            - 8
-            - 0
-          - opacity: 255
+          - graphic: [NPC 07, 0, 8, 0]
+          - {opacity: 255}
           - step_anime_on
           - wait 20
           wait: true
@@ -1690,62 +1223,40 @@ events:
       - move:
           who: Cowl with shears
           route:
-          - graphic:
-            - THISTLE
-            - 0
-            - 4
-            - 0
-          - opacity: 255
+          - graphic: [THISTLE, 0, 4, 0]
+          - {opacity: 255}
           wait: true
       - move:
           who: Bereaved (night) 1
           route:
-          - graphic:
-            - trainer_HOLLOW_GRUNT_M
-            - 0
-            - 4
-            - 0
-          - opacity: 255
+          - graphic: [trainer_HOLLOW_GRUNT_M, 0, 4, 0]
+          - {opacity: 255}
           wait: true
       - move:
           who: Bereaved (night) 2
           route:
-          - graphic:
-            - trainer_HOLLOW_GRUNT_F
-            - 0
-            - 4
-            - 0
-          - opacity: 255
+          - graphic: [trainer_HOLLOW_GRUNT_F, 0, 4, 0]
+          - {opacity: 255}
           wait: true
-      - wait: 16
-      - script: pbSEPlay("Anim/Slash", 70, 120)
+      - {wait: 16}
+      - {script: 'pbSEPlay("Anim/Slash", 70, 120)'}
       - move:
           who: Cowl with shears
-          route:
-          - turn_up
-          - wait 6
-          - turn_left
+          route: [turn_up, wait 6, turn_left]
           wait: true
-      - wait: 14
-      - script: pbSEPlay("Anim/Slash", 70, 110)
+      - {wait: 14}
+      - {script: 'pbSEPlay("Anim/Slash", 70, 110)'}
       - move:
           who: Cowl with shears
-          route:
-          - turn_up
-          - wait 6
-          - turn_left
+          route: [turn_up, wait 6, turn_left]
           wait: true
       - move:
           who: Marisol (night)
           route:
-          - graphic:
-            - MARISOL
-            - 0
-            - 6
-            - 0
-          - opacity: 255
+          - graphic: [MARISOL, 0, 6, 0]
+          - {opacity: 255}
           - through_on
-          - speed: 5
+          - {speed: 5}
           - right
           - right
           - right
@@ -1757,17 +1268,15 @@ events:
           - turn_right
           - through_off
           wait: true
-      - '\pf[MARISOL,angry,,Marisol (night)]Marisol: Who''s on the water? Who''s —
-        oh, tides take it. Pella.'
-      - script: pfm_face("Marisol (night)", :player)
-      - 'Marisol: Kid. Whoever''s at that intake is about to let the whole river go
-        at once.'
+      - '\pf[MARISOL,angry,,Marisol (night)]Marisol: Who''s on the water? Who''s — oh, tides take it. Pella.'
+      - {script: 'pfm_face("Marisol (night)", :player)'}
+      - 'Marisol: Kid. Whoever''s at that intake is about to let the whole river go at once.'
       - 'Marisol: Stop them. I''m getting Pella off the water before they do.'
       - move:
           who: Marisol (night)
           route:
           - through_on
-          - speed: 5
+          - {speed: 5}
           - up
           - right
           - right
@@ -1775,54 +1284,37 @@ events:
           - right
           - turn_right
           wait: true
-      - script: pbSEPlay("Battle throw", 80, 100)
-      - wait: 10
+      - {script: 'pbSEPlay("Battle throw", 80, 100)'}
+      - {wait: 10}
       - move:
           who: Floatzel
           route:
-          - graphic:
-            - Followers/FLOATZEL
-            - 0
-            - 8
-            - 0
-          - opacity: 255
+          - graphic: [Followers/FLOATZEL, 0, 8, 0]
+          - {opacity: 255}
           - step_anime_on
           wait: true
-      - script: 'pbSEPlay("Anim/Water1", 80, 100)
+      - {script: 'pbSEPlay("Anim/Water1", 80, 100)
 
-          pbSEPlay("Cries/FLOATZEL", 70, 100)'
+          pbSEPlay("Cries/FLOATZEL", 70, 100)'}
       - move:
           who: Marisol (night)
           route:
-          - jump:
-            - 2
-            - 0
+          - jump: [2, 0]
           wait: true
-      - script: pbSEPlay("Anim/Water2", 80, 90)
+      - {script: 'pbSEPlay("Anim/Water2", 80, 90)'}
       - move:
           who: Floatzel
-          route:
-          - through_on
-          - up
-          - up
-          - right
-          - up
+          route: [through_on, up, up, right, up]
           wait: false
       - move:
           who: Marisol (night)
-          route:
-          - through_on
-          - up
-          - up
-          - right
-          - up
-          - up
+          route: [through_on, up, up, right, up, up]
           wait: true
       - move:
           who: Bereaved (night) 1
           route:
           - through_on
-          - speed: 5
+          - {speed: 5}
           - left
           - left
           - up
@@ -1832,7 +1324,7 @@ events:
           who: Bereaved (night) 2
           route:
           - through_on
-          - speed: 5
+          - {speed: 5}
           - left
           - left
           - left
@@ -1841,49 +1333,48 @@ events:
           - turn_up
           wait: true
       - 'Bereaved: Out of the way!'
-      - script: setBattleRule("field", :WATER_SURFACE)
-      - if: TrainerBattle.start(:HOLLOW_GRUNT_M, "Bereaved", 1, :HOLLOW_GRUNT_F, "Bereaved",
-          1)
+      - {script: 'setBattleRule("field", :WATER_SURFACE)'}
+      - if: TrainerBattle.start(:HOLLOW_GRUNT_M, "Bereaved", 1, :HOLLOW_GRUNT_F, "Bereaved", 1)
         then:
-        - script: pfm_set(:ch4_night_double)
+        - {script: 'pfm_set(:ch4_night_double)'}
         - move:
             who: Bereaved (night) 1
             route:
             - through_on
-            - speed: 5
+            - {speed: 5}
             - down
             - down
             - right
             - right
             - right
-            - opacity: 0
+            - {opacity: 0}
             wait: false
         - move:
             who: Bereaved (night) 2
             route:
             - through_on
-            - speed: 5
+            - {speed: 5}
             - down
             - down
             - down
             - right
             - right
             - right
-            - opacity: 0
+            - {opacity: 0}
             wait: false
         - move:
             who: Cowl with shears
             route:
             - through_on
-            - speed: 5
+            - {speed: 5}
             - down
             - down
             - right
             - turn_up
             - wait 30
             wait: true
-        - script: pfm_vanish("Cowl with shears", 20)
-      - wait: 1
+        - {script: 'pfm_vanish("Cowl with shears", 20)'}
+      - {wait: 1}
     - if: pfm?(:ch4_night_double)
       then:
       - if: '!pfm_get(:ch4_night_teo_seen)'
@@ -1891,64 +1382,46 @@ events:
         - move:
             who: Masked Boy
             route:
-            - graphic:
-              - trainer_HOLLOW_TEO
-              - 0
-              - 6
-              - 0
-            - opacity: 255
+            - graphic: [trainer_HOLLOW_TEO, 0, 6, 0]
+            - {opacity: 255}
             wait: true
-        - script: 3.times { pbSEPlay("Mining hammer", 80, 80); pfm_shake(1, 20, 4);
-            pbWait(0.4) }
+        - {script: '3.times { pbSEPlay("Mining hammer", 80, 80); pfm_shake(1, 20, 4); pbWait(0.4) }'}
         - move:
             who: player
-            route:
-            - through_on
-            - down
-            - right
-            - right
-            - right
-            - right
-            - turn_up
-            - through_off
+            route: [through_on, down, right, right, right, right, turn_up, through_off]
             wait: true
         - move:
             who: Masked Boy
             route:
             - turn_down
-            - jump:
-              - 0
-              - 0
+            - jump: [0, 0]
             wait: true
         - 'Masked Boy: Meridian? You''re not dropping this gate on us. Not tonight.'
         - 'Masked Boy: Get back! GET BACK—'
-        - script: pfm_set(:ch4_night_teo_seen)
-        else:
-        - 'Masked Boy: Get back! GET BACK—'
-      - script: setBattleRule("field", :WATER_SURFACE)
+        - {script: 'pfm_set(:ch4_night_teo_seen)'}
+        else: ['Masked Boy: Get back! GET BACK—']
+      - {script: 'setBattleRule("field", :WATER_SURFACE)'}
       - if: TrainerBattle.start(:HOLLOW_TEO, "Teo")
         then:
         - 'Masked Boy: You''re not — you''re a kid. You''re just a—'
-        - script: 'pbSEPlay("Anim/Explosion", 100, 80)
+        - {script: 'pbSEPlay("Anim/Explosion", 100, 80)
 
             pfm_flash(255, 190, 110, 8, 220)
 
-            pfm_shake(6, 22, 14)'
-        - wait: 20
-        - script: 'pbSEPlay("Anim/Water5", 100, 70)
+            pfm_shake(6, 22, 14)'}
+        - {wait: 20}
+        - {script: 'pbSEPlay("Anim/Water5", 100, 70)
 
             pbSEPlay("Impact Hitstop Boom", 90, 80)
 
-            pfm_shake(5, 18, 20)'
-        - script: pfm_tone(-100, -95, -45, 60, 10)
-        - var:
-          - EBB_STATE
-          - 1
+            pfm_shake(5, 18, 20)'}
+        - {script: 'pfm_tone(-100, -95, -45, 60, 10)'}
+        - var: [EBB_STATE, 1]
         - move:
             who: Pella (punt)
             route:
             - through_on
-            - speed: 5
+            - {speed: 5}
             - down
             - down
             - down
@@ -1959,7 +1432,7 @@ events:
             who: Floatzel
             route:
             - through_on
-            - speed: 4
+            - {speed: 4}
             - down
             - down
             - down
@@ -1969,7 +1442,7 @@ events:
             who: Marisol (night)
             route:
             - through_on
-            - speed: 4
+            - {speed: 4}
             - down
             - down
             - down
@@ -1978,84 +1451,69 @@ events:
         - '\pf[MARISOL,shocked,,Marisol (night)]Marisol: The race! The RACE!'
         - 'Marisol: She''ll go under the wheel! The GATE!'
         - 'Masked Boy: ...No. No, no, no.'
-        - 'Masked Boy: There wasn''t anyone on the water — there wasn''t anyone on
-          the WATER—'
+        - 'Masked Boy: There wasn''t anyone on the water — there wasn''t anyone on the WATER—'
         - move:
             who: Masked Boy
-            route:
-            - turn_right
+            route: [turn_right]
             wait: true
-        - script: 2.times { pbSEPlay("Mining iron", 90, 70); pfm_shake(2, 20, 4);
-            pbWait(0.35) }
+        - {script: '2.times { pbSEPlay("Mining iron", 90, 70); pfm_shake(2, 20, 4); pbWait(0.35) }'}
         - move:
             who: Masked Boy
-            route:
-            - turn_down
+            route: [turn_down]
             wait: true
         - 'Masked Boy: Help me. HELP me. It''s jammed at the pawl, it takes two!'
-        - choices:
-          - (Haul the chain with him.)
+        - choices: [(Haul the chain with him.)]
           branches:
           - []
           cancel: 0
         - move:
             who: player
-            route:
-            - turn_right
+            route: [turn_right]
             wait: true
         - move:
             who: Masked Boy
-            route:
-            - turn_right
+            route: [turn_right]
             wait: true
-        - script: 'pbSEPlay("Strength push", 90, 70)
+        - {script: 'pbSEPlay("Strength push", 90, 70)
 
-            pbSEPlay("Mining iron", 80, 60)'
-        - wait: 24
-        - script: 'pbSEPlay("Impact Hitstop Boom", 100, 70)
+            pbSEPlay("Mining iron", 80, 60)'}
+        - {wait: 24}
+        - {script: 'pbSEPlay("Impact Hitstop Boom", 100, 70)
 
             pbSEPlay("Rock Smash", 90, 70)
 
-            pfm_shake(7, 24, 12)'
-        - wait: 10
+            pfm_shake(7, 24, 12)'}
+        - {wait: 10}
         - move:
             who: Pella (punt)
-            route:
-            - down
+            route: [down]
             wait: true
-        - script: pbSEPlay("Anim/Blow1", 80, 70)
+        - {script: 'pbSEPlay("Anim/Blow1", 80, 70)'}
         - move:
             who: Floatzel
-            route:
-            - down
-            - turn_left
+            route: [down, turn_left]
             wait: true
         - move:
             who: Marisol (night)
-            route:
-            - turn_up
+            route: [turn_up]
             wait: true
-        - wait: 16
-        - script: pbSEPlay("Anim/Water3", 90, 100)
-        - wait: 16
+        - {wait: 16}
+        - {script: 'pbSEPlay("Anim/Water3", 90, 100)'}
+        - {wait: 16}
         - move:
             who: Masked Boy
             route:
-            - graphic:
-              - TEO
-              - 0
-              - 2
-              - 0
+            - graphic: [TEO, 0, 2, 0]
             wait: true
-        - script: pfm_glow(255, 200, 120, 14, 24)
-        - script: pfm_tone(-100, -95, -45, 60, 10)
-        - wait: 20
-        - script: pfm_vanish("Pella (punt)", 8)
-        - script: pfm_vanish("Floatzel", 8)
+        - {script: 'pfm_glow(255, 200, 120, 14, 24)'}
+        - {script: 'pfm_tone(-100, -95, -45, 60, 10)'}
+        - {wait: 20}
+        - {script: 'pfm_vanish("Pella (punt)", 8)'}
+        - {script: 'pfm_vanish("Floatzel", 8)'}
         - move:
             who: Marisol (night)
             route:
-            - script: moveto(31, 40)
+            - {script: 'moveto(31, 40)'}
             - turn_left
             - through_on
             - left
@@ -2064,17 +1522,13 @@ events:
         - move:
             who: Pella (held)
             route:
-            - graphic:
-              - NPC 07
-              - 0
-              - 4
-              - 0
-            - opacity: 255
+            - graphic: [NPC 07, 0, 4, 0]
+            - {opacity: 255}
             wait: true
         - '\pf[MARISOL,shocked,,Marisol (night)]Marisol: ...Teo?'
         - '\pf[TEO,sad,,Masked Boy]Teo: Mari. I didn''t know she was out there.'
         - 'Teo: I swear on Da. I swear on Da, I didn''t know.'
-        - script: pbBGSFade(1.0)
+        - {script: pbBGSFade(1.0)}
         - '\pf[MARISOL,sad,,Marisol (night)]Marisol: Same race. Same race, Teo.'
         - 'Teo: They take it every night. Every night, Mari. Somebody had to—'
         - '\pf[MARISOL,angry,,Marisol (night)]Marisol: Go.'
@@ -2083,36 +1537,26 @@ events:
         - move:
             who: Masked Boy
             route:
-            - graphic:
-              - trainer_HOLLOW_TEO
-              - 0
-              - 6
-              - 0
+            - graphic: [trainer_HOLLOW_TEO, 0, 6, 0]
             - through_on
-            - jump:
-              - 1
-              - 0
+            - jump: [1, 0]
             - right
             wait: true
-        - script: pbSEPlay("Anim/Water1", 90, 80)
+        - {script: 'pbSEPlay("Anim/Water1", 90, 80)'}
         - move:
             who: Carvanha
             route:
-            - graphic:
-              - Followers/CARVANHA
-              - 0
-              - 2
-              - 0
-            - opacity: 255
+            - graphic: [Followers/CARVANHA, 0, 2, 0]
+            - {opacity: 255}
             - step_anime_on
             wait: true
-        - script: pbSEPlay("Cries/CARVANHA", 70, 100)
+        - {script: 'pbSEPlay("Cries/CARVANHA", 70, 100)'}
         - move:
             who: Masked Boy
             route:
             - right
             - down
-            - opacity: 0
+            - {opacity: 0}
             wait: false
         - move:
             who: Carvanha
@@ -2121,27 +1565,22 @@ events:
             - right
             - right
             - down
-            - opacity: 0
+            - {opacity: 0}
             wait: true
-        - script: pbBGSPlay("Rain", 60)
-        - script: pfm_face("Marisol (night)", :player)
+        - {script: 'pbBGSPlay("Rain", 60)'}
+        - {script: 'pfm_face("Marisol (night)", :player)'}
         - move:
             who: player
-            route:
-            - turn_down
+            route: [turn_down]
             wait: true
-        - wait: 60
+        - {wait: 60}
         - move:
             who: Meridian Guard (night)
             route:
-            - graphic:
-              - trainer_SCIENTIST
-              - 0
-              - 6
-              - 0
-            - opacity: 255
+            - graphic: [trainer_SCIENTIST, 0, 6, 0]
+            - {opacity: 255}
             - through_on
-            - speed: 5
+            - {speed: 5}
             - right
             - right
             - right
@@ -2151,19 +1590,15 @@ events:
             wait: true
         - 'Meridian Guard: The intake! They''ve blown the intake!'
         - 'Meridian Guard: Warden, are you hurt? Is the child—'
-        - script: pfm_face("Meridian Guard (night)", :player)
+        - {script: 'pfm_face("Meridian Guard (night)", :player)'}
         - 'Meridian Guard: Who was it? You, challenger. You were on the platform.'
         - 'Meridian Guard: Did you see a face?'
-        - wait: 50
-        - choices:
-          - '"It was Teo Reyes."'
-          - '"I didn''t see his face."'
-          - Say nothing to him. Find Marisol after.
+        - {wait: 50}
+        - choices: ['"It was Teo Reyes."', '"I didn''t see his face."', Say nothing to him. Find Marisol after.]
           branches:
-          - - script: pf_choose(:ch4_teo, :report)
+          - - {script: 'pf_choose(:ch4_teo, :report)'}
             - 'Meridian Guard: Reyes? The Warden''s—'
-            - '\pf[MARISOL,neutral,,Marisol (night)]Marisol: My brother. Write it
-              down properly. R-E-Y-E-S.'
+            - '\pf[MARISOL,neutral,,Marisol (night)]Marisol: My brother. Write it down properly. R-E-Y-E-S.'
             - move:
                 who: Marisol (night)
                 route:
@@ -2173,24 +1608,20 @@ events:
                 - up
                 - up
                 - left
-                - opacity: 0
+                - {opacity: 0}
                 wait: false
-            - script: pfm_vanish("Pella (held)", 30)
+            - {script: 'pfm_vanish("Pella (held)", 30)'}
             - 'Meridian Guard: ...Thank you. Meridian appreciates it. Really.'
             - 'Meridian Guard: There''ll be a reward.'
-          - - script: pf_choose(:ch4_teo, :keep_secret)
+          - - {script: 'pf_choose(:ch4_teo, :keep_secret)'}
             - 'Meridian Guard: Didn''t see his — you were standing next to him!'
             - 'Meridian Guard: Useless. Every one of you, useless.'
             - move:
                 who: Marisol (night)
-                route:
-                - through_on
-                - left
-                - turn_left
+                route: [through_on, left, turn_left]
                 wait: false
-            - script: pfm_vanish("Pella (held)", 20)
-            - '\pf[MARISOL,neutral,,Marisol (night)]Marisol: I owe you. I won''t forget
-              it.'
+            - {script: 'pfm_vanish("Pella (held)", 20)'}
+            - '\pf[MARISOL,neutral,,Marisol (night)]Marisol: I owe you. I won''t forget it.'
             - move:
                 who: Marisol (night)
                 route:
@@ -2198,26 +1629,17 @@ events:
                 - up
                 - up
                 - left
-                - opacity: 0
+                - {opacity: 0}
                 wait: true
-          - - script: pf_choose(:ch4_teo, :confront)
+          - - {script: 'pf_choose(:ch4_teo, :confront)'}
             - 'Meridian Guard: Well? Nothing? Tides, you people.'
             - move:
                 who: Marisol (night)
-                route:
-                - through_on
-                - left
-                - left
-                - up
-                - turn_right
-                - wait 16
-                - turn_up
-                - wait 6
-                - turn_right
+                route: [through_on, left, left, up, turn_right, wait 16, turn_up, wait 6, turn_right]
                 wait: true
-            - script: pfm_vanish("Pella (held)", 20)
-            - wait: 20
-            - script: pfm_vanish("Marisol (night)", 20)
+            - {script: 'pfm_vanish("Pella (held)", 20)'}
+            - {wait: 20}
+            - {script: 'pfm_vanish("Marisol (night)", 20)'}
           cancel: 0
         - move:
             who: Meridian Guard (night)
@@ -2227,19 +1649,15 @@ events:
             - left
             - left
             - left
-            - opacity: 0
+            - {opacity: 0}
             wait: false
         - move:
             who: Kestrel (night)
             route:
-            - graphic:
-              - KESTREL
-              - 0
-              - 2
-              - 0
-            - opacity: 255
+            - graphic: [KESTREL, 0, 2, 0]
+            - {opacity: 255}
             - through_on
-            - speed: 5
+            - {speed: 5}
             - down
             - down
             - down
@@ -2260,77 +1678,54 @@ events:
             - right
             - turn_up
             - wait 10
-            - jump:
-              - 0
-              - 0
+            - jump: [0, 0]
             - turn_down
             wait: true
-        - script: pbSEPlay("Anim/Water1", 60, 120)
-        - '\pf[KESTREL,neutral,,Kestrel (night)]Kestrel: One cut. Clean as a ribbon.
-          Shears.'
+        - {script: 'pbSEPlay("Anim/Water1", 60, 120)'}
+        - '\pf[KESTREL,neutral,,Kestrel (night)]Kestrel: One cut. Clean as a ribbon. Shears.'
         - '\pf[KESTREL,sad,,Kestrel (night)]Kestrel: It''s her. The one from Saltmere.'
         - 'Kestrel: One of them talks to the Mourner, and she was right HERE—'
         - move:
             who: Kestrel (night)
             route:
             - through_on
-            - speed: 5
+            - {speed: 5}
             - down
             - down
             - right
             - right
             - right
             - right
-            - opacity: 0
+            - {opacity: 0}
             wait: true
-        - switch:
-          - CH4_TEO_MET
-          - true
-        - var:
-          - EBB_STATE
-          - 1
-        - var:
-          - CH4_STEP
-          - 4
-        - script: pfm_fade_out(40)
-        - wait: 20
-        - script: '$game_screen.weather(:None, 0, 0) rescue nil
+        - switch: [CH4_TEO_MET, true]
+        - var: [EBB_STATE, 1]
+        - var: [CH4_STEP, 4]
+        - {script: pfm_fade_out(40)}
+        - {wait: 20}
+        - {script: '$game_screen.weather(:None, 0, 0) rescue nil
 
-            pbBGSFade(1.0)'
+            pbBGSFade(1.0)'}
         - if: pf_chose?(:ch4_teo, :report)
           then:
-          - heal: true
-          - transfer:
-              map: 161
-              x: 7
-              y: 8
-              dir: up
-          - wait: 10
-          - script: pfm_tone(0, 0, 0, 0, 40)
+          - {heal: true}
+          - transfer: {map: 161, x: 7, y: 8, dir: up}
+          - {wait: 10}
+          - {script: 'pfm_tone(0, 0, 0, 0, 40)'}
           else:
-          - transfer:
-              map: 164
-              x: 6
-              y: 7
-              dir: up
-          - wait: 10
-          - script: pfm_tone(-100, -95, -45, 60, 30)
+          - transfer: {map: 164, x: 6, y: 7, dir: up}
+          - {wait: 10}
+          - {script: 'pfm_tone(-100, -95, -45, 60, 30)'}
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 3
+      var: [CH4_STEP, 3]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 4
-  at:
-  - 2
-  - 1
+      var: [CH4_STEP, 4]
+  at: [2, 1]
   story: ch4
 - type: event
   name: The morning after
@@ -2339,48 +1734,43 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - script: pfm_fade_out(0)
-    - heal: true
-    - script: $game_screen.weather(:None, 0, 0) rescue nil
+    - {script: pfm_fade_out(0)}
+    - {heal: true}
+    - {script: '$game_screen.weather(:None, 0, 0) rescue nil'}
     - move:
         who: player
         route:
-        - script: moveto(6, 10)
+        - {script: 'moveto(6, 10)'}
         - turn_up
         wait: true
-    - script: pfm_fade_in(30)
-    - wait: 20
-    - script: 'pbSEPlay("Anim/Water3", 50, 110)
+    - {script: pfm_fade_in(30)}
+    - {wait: 20}
+    - {script: 'pbSEPlay("Anim/Water3", 50, 110)
 
-        pbSEPlay("Cries/WINGULL", 50, 110)'
-    - wait: 30
+        pbSEPlay("Cries/WINGULL", 50, 110)'}
+    - {wait: 30}
     - if: pf_chose?(:ch4_teo, :report)
       then:
       - move:
           who: Guild Striker (morning)
           route:
-          - graphic:
-            - NPC 03
-            - 0
-            - 6
-            - 0
-          - opacity: 255
+          - graphic: [NPC 03, 0, 6, 0]
+          - {opacity: 255}
           - through_on
           - right
           - right
           - turn_up
           wait: true
       - '"TEO REYES — WANTED — SABOTAGE OF THE MERIDIAN TIDAL LATTICE — REWARD ₽5000."'
-      - script: pbSEPlay("Cut", 80, 90)
+      - {script: 'pbSEPlay("Cut", 80, 90)'}
       - move:
           who: Guild Striker (morning)
-          route:
-          - turn_right
+          route: [turn_right]
           wait: true
       - 'Guild Striker: He pulled Pella out of the race. Everybody knows.'
       - 'Guild Striker: And somebody gave Meridian his name.'
-      - script: pfm_face("Guild Striker (morning)", :player)
-      - wait: 20
+      - {script: 'pfm_face("Guild Striker (morning)", :player)'}
+      - {wait: 20}
       - 'Guild Striker: ...Everybody knows that too.'
       - move:
           who: Guild Striker (morning)
@@ -2390,48 +1780,38 @@ events:
           - right
           - right
           - right
-          - opacity: 0
+          - {opacity: 0}
           wait: false
       - move:
           who: Mrs Reyes (step)
           route:
-          - graphic:
-            - NPC 28
-            - 0
-            - 2
-            - 0
-          - opacity: 255
+          - graphic: [NPC 28, 0, 2, 0]
+          - {opacity: 255}
           wait: true
       - move:
           who: player
-          route:
-          - turn_up
+          route: [turn_up]
           wait: true
       - 'Mrs Reyes: The door''s shut. It''ll stay shut.'
       - move:
           who: Mrs Reyes (step)
           route:
           - turn_up
-          - opacity: 0
+          - {opacity: 0}
           wait: true
       else:
       - move:
           who: Mrs Reyes (step)
           route:
-          - graphic:
-            - NPC 28
-            - 0
-            - 2
-            - 0
-          - opacity: 255
+          - graphic: [NPC 28, 0, 2, 0]
+          - {opacity: 255}
           wait: true
       - move:
           who: player
-          route:
-          - turn_up
+          route: [turn_up]
           wait: true
       - 'Mrs Reyes: You. Ferry child. Here.'
-      - script: pfm_item(:SMOKEDCHAR, 1, "Smoked Char")
+      - {script: 'pfm_item(:SMOKEDCHAR, 1, "Smoked Char")'}
       - Wrapped in yesterday's Gale Post. Still warm.
       - 'Mrs Reyes: From Marisol. She won''t say it, so I''m saying it.'
       - 'Mrs Reyes: Go and beat her. She needs to lose at something she can lose at.'
@@ -2439,17 +1819,13 @@ events:
           who: Mrs Reyes (step)
           route:
           - turn_up
-          - opacity: 0
+          - {opacity: 0}
           wait: true
     - move:
         who: Pella's Father (morning)
         route:
-        - graphic:
-          - NPC 20
-          - 0
-          - 4
-          - 0
-        - opacity: 255
+        - graphic: [NPC 20, 0, 4, 0]
+        - {opacity: 255}
         - through_on
         - left
         - left
@@ -2462,12 +1838,8 @@ events:
     - move:
         who: Pella (morning)
         route:
-        - graphic:
-          - NPC 07
-          - 0
-          - 4
-          - 0
-        - opacity: 255
+        - graphic: [NPC 07, 0, 4, 0]
+        - {opacity: 255}
         - through_on
         - left
         - left
@@ -2479,14 +1851,13 @@ events:
         wait: true
     - move:
         who: player
-        route:
-        - turn_down
+        route: [turn_down]
         wait: true
     - 'Pella''s Father: You dropped the gate. I saw.'
     - 'Pella''s Father: I saw you and— whoever it was.'
     - 'Pella''s Father: There''s no reward from me, I''ve nothing. Take this.'
     - 'Pella''s Father: It''s the only thing on the boat that''s worth anything.'
-    - script: pbReceiveItem(:BIGPEARL)
+    - {script: 'pbReceiveItem(:BIGPEARL)'}
     - 'Pella: I''m not allowed on the water any more.'
     - 'Pella: Not even when it''s stopped. ESPECIALLY not when it''s stopped.'
     - move:
@@ -2496,7 +1867,7 @@ events:
         - right
         - right
         - right
-        - opacity: 0
+        - {opacity: 0}
         wait: false
     - move:
         who: Pella (morning)
@@ -2505,17 +1876,13 @@ events:
         - right
         - right
         - right
-        - opacity: 0
+        - {opacity: 0}
         wait: false
     - move:
         who: Lock-keeper (morning)
         route:
-        - graphic:
-          - NPC 25
-          - 0
-          - 4
-          - 0
-        - opacity: 255
+        - graphic: [NPC 25, 0, 4, 0]
+        - {opacity: 255}
         - through_on
         - left
         - left
@@ -2526,11 +1893,9 @@ events:
         wait: true
     - move:
         who: player
-        route:
-        - turn_right
+        route: [turn_right]
         wait: true
-    - 'Lock-keeper: Tidelock''s open. Vote went seven halls to six: no strike, for
-      now.'
+    - 'Lock-keeper: Tidelock''s open. Vote went seven halls to six: no strike, for now.'
     - 'Lock-keeper: The Warden didn''t vote. She says a Warden doesn''t.'
     - 'Lock-keeper: She went to the gym at five and she hasn''t come out.'
     - move:
@@ -2539,31 +1904,21 @@ events:
         - right
         - right
         - right
-        - opacity: 0
+        - {opacity: 0}
         wait: true
-    - var:
-      - CH4_STEP
-      - 5
-    - selfswitch:
-      - A
-      - true
+    - var: [CH4_STEP, 5]
+    - selfswitch: [A, true]
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 4
+      var: [CH4_STEP, 4]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 4
+      var: [CH4_STEP, 4]
       self: A
-  at:
-  - 3
-  - 1
+  at: [3, 1]
   story: ch4
 - type: event
   name: Pick One
@@ -2572,104 +1927,73 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - script: pfm_fade_out(16)
+    - {script: pfm_fade_out(16)}
     - move:
         who: player
         route:
-        - script: moveto(30, 41)
+        - {script: 'moveto(30, 41)'}
         - turn_right
         wait: true
     - move:
         who: Marisol (quay)
         route:
-        - graphic:
-          - MARISOL
-          - 0
-          - 6
-          - 0
-        - opacity: 255
+        - graphic: [MARISOL, 0, 6, 0]
+        - {opacity: 255}
         wait: true
-    - script: pfm_tone(-20, -32, -46, 10, 0)
-    - script: pfm_fade_in(24)
-    - wait: 30
-    - script: pbSEPlay("Anim/Water3", 40, 120)
-    - wait: 30
-    - '\pf[MARISOL,neutral,,Marisol (quay)]Marisol: Half this quay draws a Meridian
-      wage.'
+    - {script: 'pfm_tone(-20, -32, -46, 10, 0)'}
+    - {script: pfm_fade_in(24)}
+    - {wait: 30}
+    - {script: 'pbSEPlay("Anim/Water3", 40, 120)'}
+    - {wait: 30}
+    - '\pf[MARISOL,neutral,,Marisol (quay)]Marisol: Half this quay draws a Meridian wage.'
     - 'Marisol: The other half fishes a river Meridian''s drinking dry.'
     - 'Marisol: Same families. Same kitchens.'
     - 'Marisol: Meridian pays my people. Meridian''s killing my river.'
-    - script: pfm_face("Marisol (quay)", :player)
+    - {script: 'pfm_face("Marisol (quay)", :player)'}
     - 'Marisol: Pick one, kid. I dare you.'
-    - choices:
-      - The river.
-      - Your people.
-      - I can't.
+    - choices: [The river., Your people., I can't.]
       branches:
-      - - '\pf[MARISOL,neutral,,Marisol (quay)]Marisol: Easy to say when it''s not
-          your people''s wages.'
-      - - '\pf[MARISOL,neutral,,Marisol (quay)]Marisol: Easy to say when it''s not
-          your river.'
-      - - '\pf[MARISOL,sad,,Marisol (quay)]Marisol: No. Neither can I. That''s the
-          whole problem.'
-        - 'Marisol: That''s why I swear so much.'
+      - ['\pf[MARISOL,neutral,,Marisol (quay)]Marisol: Easy to say when it''s not your people''s wages.']
+      - ['\pf[MARISOL,neutral,,Marisol (quay)]Marisol: Easy to say when it''s not your river.']
+      - ['\pf[MARISOL,sad,,Marisol (quay)]Marisol: No. Neither can I. That''s the whole problem.', 'Marisol: That''s why I swear so much.']
       cancel: 0
     - if: pf_chose?(:ch2_tamsin, :expose)
-      then:
-      - '\pf[MARISOL,neutral,,Marisol (quay)]Marisol: Briarwick''s Warden signed with
-        them, I hear.'
-      - 'Marisol: Then tore it up in front of her whole guild. Poor lamb.'
-      - 'Marisol: I''m not signing anything.'
-      - 'Marisol: I''m going to stand on this quay and swear till one of them blinks.'
+      then: ['\pf[MARISOL,neutral,,Marisol (quay)]Marisol: Briarwick''s Warden signed with them, I hear.', 'Marisol: Then tore it up in front of her whole guild.
+          Poor lamb.', 'Marisol: I''m not signing anything.', 'Marisol: I''m going to stand on this quay and swear till one of them blinks.']
     - if: pf_chose?(:ch2_tamsin, :help_confess)
-      then:
-      - '\pf[MARISOL,neutral,,Marisol (quay)]Marisol: Briarwick''s Warden signed with
-        them, I hear. Then walked into her guildhall, owned up to it, and made them
-        rewrite the whole thing. Poor lamb.'
-      - 'Marisol: I''m not signing anything. I''m going to stand on this quay and
-        swear till one of them blinks.'
+      then: ['\pf[MARISOL,neutral,,Marisol (quay)]Marisol: Briarwick''s Warden signed with them, I hear. Then walked into her guildhall, owned up to it, and made
+          them rewrite the whole thing. Poor lamb.', 'Marisol: I''m not signing anything. I''m going to stand on this quay and swear till one of them blinks.']
     - if: pf_chose?(:ch4_teo, :confront)
-      then:
-      - '\pf[MARISOL,sad,,Marisol (quay)]Marisol: And I''d tell my little brother
-        where the guards walk again. Every night.'
-      - 'Marisol: Don''t look at me like that. You''d do it too.'
+      then: ['\pf[MARISOL,sad,,Marisol (quay)]Marisol: And I''d tell my little brother where the guards walk again. Every night.', 'Marisol: Don''t look at me like
+          that. You''d do it too.']
     - '\pf[MARISOL,happy,,Marisol (quay)]Marisol: Finish your eel.'
-    - 'Marisol: There''s a woman at the Center with a box of papers asking for you,
-      and she looks like she bites.'
-    - script: pfm_fade_out(16)
+    - 'Marisol: There''s a woman at the Center with a box of papers asking for you, and she looks like she bites.'
+    - {script: pfm_fade_out(16)}
     - move:
         who: Marisol (quay)
         route:
-        - opacity: 0
+        - {opacity: 0}
         wait: true
     - move:
         who: player
         route:
-        - script: moveto(7, 21)
+        - {script: 'moveto(7, 21)'}
         - turn_up
         wait: true
-    - script: pfm_tone(0, 0, 0, 0, 0)
-    - script: pfm_fade_in(20)
-    - selfswitch:
-      - A
-      - true
+    - {script: 'pfm_tone(0, 0, 0, 0, 0)'}
+    - {script: pfm_fade_in(20)}
+    - selfswitch: [A, true]
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 6
+      var: [CH4_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 6
+      var: [CH4_STEP, 6]
       self: A
-  at:
-  - 4
-  - 1
+  at: [4, 1]
   story: ch4
 - type: event
   name: Townsfolk (night) 1
@@ -2678,9 +2002,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 20
-  - 36
+  at: [20, 36]
   story: ch4
 - type: event
   name: Townsfolk (night) 2
@@ -2689,9 +2011,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 23
-  - 36
+  at: [23, 36]
   story: ch4
 - type: event
   name: Pella's Father (night)
@@ -2700,9 +2020,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 27
-  - 32
+  at: [27, 32]
   story: ch4
 - type: event
   name: Pella (punt)
@@ -2711,9 +2029,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 33
-  - 32
+  at: [33, 32]
   story: ch4
 - type: event
   name: Cowl with shears
@@ -2722,9 +2038,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 29
-  - 40
+  at: [29, 40]
   story: ch4
 - type: event
   name: Bereaved (night) 1
@@ -2733,9 +2047,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 28
-  - 40
+  at: [28, 40]
   story: ch4
 - type: event
   name: Bereaved (night) 2
@@ -2744,9 +2056,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 28
-  - 41
+  at: [28, 41]
   story: ch4
 - type: event
   name: Marisol (night)
@@ -2755,9 +2065,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 18
-  - 36
+  at: [18, 36]
   story: ch4
 - type: event
   name: Floatzel
@@ -2766,9 +2074,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 30
-  - 36
+  at: [30, 36]
   story: ch4
 - type: event
   name: Masked Boy
@@ -2777,9 +2083,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 29
-  - 38
+  at: [29, 38]
   story: ch4
 - type: event
   name: Carvanha
@@ -2788,9 +2092,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 30
-  - 39
+  at: [30, 39]
   story: ch4
 - type: event
   name: Pella (held)
@@ -2799,9 +2101,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 31
-  - 40
+  at: [31, 40]
   story: ch4
 - type: event
   name: Meridian Guard (night)
@@ -2810,9 +2110,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 23
-  - 40
+  at: [23, 40]
   story: ch4
 - type: event
   name: Kestrel (night)
@@ -2821,9 +2119,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 24
-  - 35
+  at: [24, 35]
   story: ch4
 - type: event
   name: Mrs Reyes (step)
@@ -2832,9 +2128,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 6
-  - 9
+  at: [6, 9]
   story: ch4
 - type: event
   name: Guild Striker (morning)
@@ -2843,9 +2137,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 3
-  - 10
+  at: [3, 10]
   story: ch4
 - type: event
   name: Pella's Father (morning)
@@ -2854,9 +2146,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 12
-  - 11
+  at: [12, 11]
   story: ch4
 - type: event
   name: Pella (morning)
@@ -2865,9 +2155,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 13
-  - 11
+  at: [13, 11]
   story: ch4
 - type: event
   name: Lock-keeper (morning)
@@ -2876,9 +2164,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 11
-  - 9
+  at: [11, 9]
   story: ch4
 - type: event
   name: Marisol (quay)
@@ -2887,36 +2173,23 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 30
-  - 40
+  at: [30, 40]
   story: ch4
 - type: event
   name: Towpath Gatekeeper
   pages:
-  - commands:
-    - 'Towpath Gatekeeper: Gate''s shut.'
+  - commands: ['Towpath Gatekeeper: Gate''s shut.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 03
-      dir: up
-  - commands:
-    - 'Towpath Gatekeeper: The towpath east. The Reedholms, the Icecutters'' Haul,
-      the Locks, and up onto the Crownland. Lumen''s four days on foot.'
-    - 'Towpath Gatekeeper: Or one by airship, if you''re rich. You''re not rich.'
+    graphic: {sprite: NPC 03, dir: up}
+  - commands: ['Towpath Gatekeeper: The towpath east. The Reedholms, the Icecutters'' Haul, the Locks, and up onto the Crownland. Lumen''s four days on foot.', 'Towpath
+        Gatekeeper: Or one by airship, if you''re rich. You''re not rich.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 03
-      dir: up
+    graphic: {sprite: NPC 03, dir: up}
     cond:
-      var:
-      - CH4_STEP
-      - 7
-  at:
-  - 58
-  - 37
+      var: [CH4_STEP, 7]
+  at: [58, 37]
   story: ch4
 - type: event
   name: Towpath gate 1
@@ -2925,30 +2198,19 @@ events:
     - 'Towpath Gatekeeper: Gate''s shut.'
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
     trigger: touch
     move: fixed
     through: true
   - commands:
-    - transfer:
-        map: 580
-        x: 1
-        y: 44
-        dir: right
+    - transfer: {map: 580, x: 1, y: 44, dir: right}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 7
+      var: [CH4_STEP, 7]
     through: true
-  at:
-  - 58
-  - 35
+  at: [58, 35]
   story: ch4
 - type: event
   name: Towpath gate 2
@@ -2957,66 +2219,43 @@ events:
     - 'Towpath Gatekeeper: Gate''s shut.'
     - move:
         who: player
-        route:
-        - dir_fix_on
-        - backward
-        - dir_fix_off
+        route: [dir_fix_on, backward, dir_fix_off]
         wait: true
     trigger: touch
     move: fixed
     through: true
   - commands:
-    - transfer:
-        map: 580
-        x: 1
-        y: 44
-        dir: right
+    - transfer: {map: 580, x: 1, y: 44, dir: right}
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH4_STEP
-      - 7
+      var: [CH4_STEP, 7]
     through: true
-  at:
-  - 58
-  - 36
+  at: [58, 36]
   story: ch4
 - type: event
   name: Towpath east sign
   pages:
-  - commands:
-    - 'SIGN: THE TOWPATH EAST — The Lock Road. The Reedholms · the Icecutters'' Haul
-      · Brassfall · the Icefall Locks · LUMEN CITY.'
+  - commands: ['SIGN: THE TOWPATH EAST — The Lock Road. The Reedholms · the Icecutters'' Haul · Brassfall · the Icefall Locks · LUMEN CITY.']
     trigger: action
     move: fixed
-  at:
-  - 57
-  - 35
+  at: [57, 35]
   story: ch4
 - type: event
   name: 'Quest: The Bandage Tin'
-  at:
-  - 28
-  - 29
+  at: [28, 29]
   pages:
-  - graphic:
-      sprite: WENLOW
-      dir: down
+  - graphic: {sprite: WENLOW, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:TRIAL_CB_WENLOW_DOCKS)
+    - {script: 'pf_trial_talk(:TRIAL_CB_WENLOW_DOCKS)'}
 - type: event
   name: 'Quest: The Stalled Pod'
-  at:
-  - 30
-  - 29
+  at: [30, 29]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
+  - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:TRIAL_PD_WAILMER_TIDE)
+    - {script: 'pf_trial_talk(:TRIAL_PD_WAILMER_TIDE)'}

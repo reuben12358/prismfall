@@ -326,6 +326,111 @@ pf_reboot_simple_quest(tr, :IS_YUKI_HEARTH, {
   [:ANJA_SQ, :happy, "Look — the Froslass bowed once in the flurries and left a Dawn Stone and Icy Rock on the cairn. Not every ghost means harm."]
 ], [:ANJA_SQ, :happy, "The ridge cairn glows warm above Lake Rime's safe crossing."])
 
+#--- Upgrade ALL 9 Post-Game Tier 2 & Tier 3 Quests into REAL Multi-Bar Legendary Boss Chains! ---
+pg_boss_chain = lambda do |qid, battles, intro_line, win_line, reward_override = nil|
+  q = tr.get(qid)
+  next if !q
+  giver_name = (q[:giver] || "Warden").to_s
+  giver_name = giver_name[0].upcase + giver_name[1..-1] if !giver_name.empty?
+  spk = :"SQ_GIVER_#{qid}"
+  tr::SPEAKERS[spk] = giver_name
+  resolve_seq = []
+  battles.each do |em_id, field_id, lead_line|
+    resolve_seq << [spk, :neutral, lead_line] if lead_line
+    resolve_seq << { :script => proc { |_ctx| Prismfall::Trials.set_field(field_id) } } if field_id
+    resolve_seq << {
+      :event_battle => em_id,
+      :caught => ["The seal settles — #{em_id.to_s.sub(/^PG_/, '')} chose to walk beside you!"],
+      :won    => ["The resonance calms as the battle concludes."],
+      :lost   => ["It withdraws into the rift — regroup and challenge again whenever you're ready.",
+                  { :script => proc { |ctx| ctx[:result] = :bout_lost; raise Prismfall::Trials::Script::Halt } }]
+    }
+  end
+  resolve_seq << [spk, :happy, win_line]
+  resolve_seq << { :complete => true }
+  updated = q.dup
+  updated.delete(:id)
+  updated[:stub] = false
+  updated[:board] = true
+  updated[:reward] = reward_override if reward_override
+  updated[:scenes] = {
+    :offer => [
+      [spk, :neutral, intro_line],
+      { :accept => true },
+      { :run => :resolve }
+    ],
+    :resolve => resolve_seq,
+    :after => [[spk, :happy, win_line]]
+  }
+  tr.quest(qid, updated)
+end
+
+pg_boss_chain.call(:PG_UBS,
+  [[:PG_NIHILEGO, :BLEED, "Ysolde: The Bleed rifts are trembling across the kingdoms — hold fast as Nihilego breaks through!"],
+   [:PG_POIPOLE,  :BLEED, "Ysolde: One final rift remains — a bright, curious Ultra Beast peeks through the mending glass!"]],
+  "Ysolde: The Glass is mending slowly, and things from beyond are slipping through while it does. Help me seal the Bleed Rifts?",
+  "Ysolde: All eleven rifts are quiet. The Glass holds steady tonight.",
+  { :items => [[:BEASTBALL, 5], [:EXPCANDYXL, 3]] })
+
+pg_boss_chain.call(:PG_TAPUS,
+  [[:PG_TAPUKOKO, :NEON_GRID,     "Edda: East Monolith first — hear that thunder across the reef? Tapu Koko!"],
+   [:PG_TAPULELE, :MINDSCAPE,     "Edda: North Monolith — Tapu Lele's scales are lighting up the cliffside!"],
+   [:PG_TAPUBULU, :FLOWER_GARDEN, "Edda: South Monolith — Tapu Bulu's wooden bell shakes the whole island!"],
+   [:PG_TAPUFINI, :WATER_SURFACE, "Edda: West Monolith — Tapu Fini rises out of the silver mist!"]],
+  "Edda: My ferry runs out to the Shardfall Isles now. Four island guardians wait at the compass monoliths — ready to meet them?",
+  "Edda: All four guardians answered the bell. The Shardfall Isles are at peace.",
+  { :items => [[:TERRAINEXTENDER, 1], [:PPMAX, 1]] })
+
+pg_boss_chain.call(:PG_RUIN_QUARTET,
+  [[:PG_WOCHIEN,  :SILKWOOD,    "Sahar: First shrine — Elowen's tablets stir. Wo-Chien awakens!"],
+   [:PG_CHIENPAO, :FROZEN_LAKE, "Celestine: Second shrine — Isenmar's broken glacier fang leaps forth! Chien-Pao!"],
+   [:PG_TINGLU,   :DESERT,      "Sahar: Third shrine — Ossaria's buried bronze vessel groans! Ting-Lu!"],
+   [:PG_CHIYU,    :VOLCANIC,    "Celestine: Fourth shrine — Ashkaar's beads blaze blue! Chi-Yu!"]],
+  "Sahar: Sixteen stakes across four kingdoms, holding the Gilded King's four old curses. Let's settle them properly.",
+  "Sahar: Four shrines unsealed, four curses laid to rest. Aurelius's shadow is finally gone from the dunes.",
+  { :items => [[:ABILITYPATCH, 1], [:EXPCANDYXL, 3]] })
+
+pg_boss_chain.call(:PG_PARADOX,
+  [[:PG_WALKINGWAKE, :WATER_SURFACE, "Larch: Look into the crater's ancient reflection — Walking Wake!"],
+   [:PG_IRONLEAVES,  :NEON_GRID,     "Larch: And answering from the far future — Iron Leaves!"]],
+  "Larch: Deep inside the Shardfall crater, the Bleed left living echoes of the distant past and future. Shall we record them?",
+  "Larch: Extraordinary field notes! Past and future reconciled in a single afternoon.",
+  { :items => [[:BOOSTERENERGY, 2], [:EXPCANDYXL, 3]] })
+
+pg_boss_chain.call(:PG_TAO_TRIO,
+  [[:PG_ZEKROM,   :STORMFRONT,  "Rook: Stormwatch Spire roof — Zekrom is calling down the thunder!"],
+   [:PG_RESHIRAM, :DRAGONS_DEN, "Sigrun: Truth answers ideals — Reshiram spreads its white wings!"],
+   [:PG_KYUREM,   :FROZEN_LAKE, "Sigrun: And in the Frostfang core, the husk that waited for both — Kyurem!"]],
+  "Rook & Sigrun: Zekrom, Reshiram, and Kyurem are awake across Velmora. Face all three and claim the DNA Splicers!",
+  "Sigrun: Truth, ideals, and the frozen husk — weighed and found worthy. Take the DNA Splicers.",
+  { :items => [[:DNASPLICERS, 1], [:PPMAX, 2]] })
+
+pg_boss_chain.call(:PG_GIRATINA,
+  [[:PG_GIRATINA, :INVERSE, "Dask: Step into the inverted core without looking back — Giratina guards the last wound!"]],
+  "Dask: The wound in its side never closed. Walk Vigil's Grave Glass and face Giratina Origin.",
+  "Dask: The distortion closes softly behind you. No more Bleed rifts will open in Velmora.",
+  { :items => [[:GRISEOUSCORE, 1], [:ABILITYPATCH, 1]] })
+
+pg_boss_chain.call(:PG_ZYGARDE,
+  [[:PG_ZYGARDE, :PRISM_ARENA, "Ilsa: Every Cell across all seven kingdoms answered Valen's plinth — Zygarde Complete rises!"]],
+  "Ilsa: The Cells from all seven kingdoms are gathering at my father's memorial. Will you answer Zygarde's call?",
+  "Ilsa: Order without chains. My father would have smiled to see it choose you.",
+  { :items => [[:ABILITYPATCH, 1], [:EXPCANDYXL, 4]] })
+
+pg_boss_chain.call(:PG_BOX_LEGENDS,
+  [[:PG_DIALGA,   :CRYSTAL_CAVERN, "Larch: First anomaly — time stands still before Dialga!"],
+   [:PG_PALKIA,   :WATER_SURFACE,  "Larch: Second anomaly — space ripples around Palkia!"],
+   [:PG_NECROZMA, :PRISM_ARENA,    "Larch: Final anomaly — Necrozma drinks the Prism light!"]],
+  "Larch: Three echoes of distant worlds have lingered since the Convergence. Help me stabilize them?",
+  "Larch: Time, space, and prism light — all three logged and calmed. Take these Master resources!",
+  { :items => [[:ADAMANTCRYSTAL, 1], [:LUSTROUSGLOBE, 1], [:PPMAX, 2]] })
+
+pg_boss_chain.call(:PG_ARCEUS,
+  [[:PG_ARCEUS, :PRISM_ARENA, "All eighteen Wardens kneel empty-handed at the pylons — Arceus descends upon the Prism Arena!"]],
+  "The eighteen Wardens: Stand once more on the Ring where Valen held the sky. No chains this time — only a Champion's challenge.",
+  "All eighteen chords ring out in harmony. Arceus bows its head and joins your journey.",
+  { :items => [[:MASTERBALL, 1], [:ABILITYPATCH, 2]] })
+
 #--- Auto-promote ALL remaining :stub => true quests from 120_Quests_Catalogue.rb ---
 # Gives every designed quest a live giver scene, step resolution, and real reward payout!
 promoted = 0

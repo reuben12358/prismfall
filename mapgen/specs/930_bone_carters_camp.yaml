@@ -1,4 +1,3 @@
-# The Bone-Carters' Camp (930). WRITTEN BY layouts/war_craft.py (Wave 9) - edit that script.
 id: 930
 name: The Bone-Carters' Camp
 parent: 0
@@ -7,87 +6,139 @@ metadata:
   Outdoor: true
   ShowArea: true
   BattleBack: field
-  MapPosition: [0, 14, 3]
+  MapPosition:
+  - 0
+  - 14
+  - 3
 rubric: true
 yards_ok: true
 biome: desert
 field: DESERT
-tone: [14, 8, 0, 6]
+tone:
+- 14
+- 8
+- 0
+- 6
 connections:
-- {dir: W, offset: 15, to: 926, to_offset: 30}
+- dir: W
+  offset: 15
+  to: 926
+  to_offset: 30
 walk_from:
-- [1, 17]
-- [42, 17]
+- - 1
+  - 17
+- - 42
+  - 17
 raw: data/raw/930.npy
 tileset: 56
 events:
 - type: event
   name: War front
-  at: [0, 0]
+  at:
+  - 0
+  - 0
   pages:
   - trigger: parallel
     commands:
-    - {script: 'c = (pf_choice(:war_climax) rescue nil)
+    - script: 'c = (pf_choice(:war_climax) rescue nil)
 
         $game_switches[605] = (c == :back_ashkaar)
 
         $game_switches[606] = (c == :back_isenmar)
 
-        $game_switches[607] = (c == :stand_between)'}
-    - {wait: 60}
+        $game_switches[607] = (c == :stand_between)'
+    - wait: 60
 - type: sign
   name: Road sign
-  at: [40, 13]
-  text: 'THE BONE-CARTERS'' CAMP. E: the Dry Tide to Duneholt. W: the front. (Bone-carters walk where they like.)'
+  at:
+  - 40
+  - 13
+  text: 'THE BONE-CARTERS'' CAMP. E: the Dry Tide to Duneholt. W: the front. (Bone-carters
+    walk where they like.)'
   post: false
 - type: event
   name: Elder Ossa
-  at: [24, 11]
+  at:
+  - 24
+  - 11
   pages:
-  - graphic: {sprite: NPC 28, dir: down}
+  - graphic:
+      sprite: NPC 28
+      dir: down
     trigger: action
     move: fixed
-    commands: ['Elder Ossa: We carry out the dead the armies leave. Ours by tomb-law, whoever they were.', 'Elder Ossa: The carts can''t reach the glass. If you walk
-        where we can''t, bring them home. One tally-stick each. We''ll do the rest.']
+    commands:
+    - 'Elder Ossa: We carry out the dead the armies leave. Ours by tomb-law, whoever
+      they were.'
+    - 'Elder Ossa: The carts can''t reach the glass. If you walk where we can''t,
+      bring them home. One tally-stick each. We''ll do the rest.'
 - type: event
   name: Embalmer
-  at: [33, 22]
+  at:
+  - 33
+  - 22
   pages:
-  - graphic: {sprite: NPC 20, dir: left}
+  - graphic:
+      sprite: NPC 20
+      dir: left
     trigger: action
     move: fixed
-    commands: ['Embalmer: Salt, resin and a song. The song matters most. Nobody believes that until they hear it.']
+    commands:
+    - 'Embalmer: Salt, resin and a song. The song matters most. Nobody believes that
+      until they hear it.'
 - type: event
   name: Carter
-  at: [12, 21]
+  at:
+  - 12
+  - 21
   pages:
-  - graphic: {sprite: NPC 25, dir: right}
+  - graphic:
+      sprite: NPC 25
+      dir: right
     trigger: action
     move: fixed
-    commands: ['Carter: Isenmar boy, Ashkaar girl, same cart this morning. The sand doesn''t sort them. Neither do we.']
+    commands:
+    - 'Carter: Isenmar boy, Ashkaar girl, same cart this morning. The sand doesn''t
+      sort them. Neither do we.'
 - type: event
   name: 'Carter '
-  at: [16, 12]
+  at:
+  - 16
+  - 12
   pages:
-  - graphic: {sprite: NPC 03, dir: down}
+  - graphic:
+      sprite: NPC 03
+      dir: down
     trigger: action
     move: fixed
-    commands: ['Carter: White banner, white cloth, white bones. Both armies hold fire when they see white. Mostly.']
+    commands:
+    - 'Carter: White banner, white cloth, white bones. Both armies hold fire when
+      they see white. Mostly.'
 - type: sign
   name: Tally-wall
-  at: [28, 9]
+  at:
+  - 28
+  - 9
   post: false
-  text: 'The tally-wall: names in charcoal, rows on rows, Isenmar and Ashkaar mixed together in the order they were carried in. The newest row is still wet.'
+  text: 'The tally-wall: names in charcoal, rows on rows, Isenmar and Ashkaar mixed
+    together in the order they were carried in. The newest row is still wet.'
 - type: sign
   name: Landing stone
-  at: [21, 21]
+  at:
+  - 21
+  - 21
   post: false
-  text: A flat stone scorched in a ring, where Sigrun's dragon sets down. Somebody has left a waterskin on it, for whoever comes next.
+  text: A flat stone scorched in a ring, where Sigrun's dragon sets down. Somebody
+    has left a waterskin on it, for whoever comes next.
 - type: item
-  at: [40, 28]
+  at:
+  - 40
+  - 28
   item: FULLRESTORE
 - type: item
-  at: [6, 5]
+  at:
+  - 6
+  - 5
   item: STARDUST
   hidden: true
   name: HiddenItem (dune)
@@ -95,31 +146,49 @@ events:
   name: East Track to the Dry Tide (Ch14) 1
   pages:
   - commands:
-    - transfer: {map: 810, x: 1, y: 29, dir: right}
+    - transfer:
+        map: 810
+        x: 1
+        y: 29
+        dir: right
     trigger: touch
     move: fixed
     through: true
-  at: [43, 15]
+  at:
+  - 43
+  - 15
   story: ch14
 - type: event
   name: East Track to the Dry Tide (Ch14) 2
   pages:
   - commands:
-    - transfer: {map: 810, x: 1, y: 29, dir: right}
+    - transfer:
+        map: 810
+        x: 1
+        y: 29
+        dir: right
     trigger: touch
     move: fixed
     through: true
-  at: [43, 16]
+  at:
+  - 43
+  - 16
   story: ch14
 - type: event
   name: East Track to the Dry Tide (Ch14) 3
   pages:
   - commands:
-    - transfer: {map: 810, x: 1, y: 29, dir: right}
+    - transfer:
+        map: 810
+        x: 1
+        y: 29
+        dir: right
     trigger: touch
     move: fixed
     through: true
-  at: [43, 17]
+  at:
+  - 43
+  - 17
   story: ch14
 - type: event
   name: Zainab (carters' fire)
@@ -128,14 +197,22 @@ events:
     trigger: action
     move: fixed
     through: true
-  - commands: ['Zainab: There are dead in the steam-glass west of Duneholt. The glass is too hot for wheels.', 'Zainab: You walk in the Glass. We don''t care whose
-        they were.']
+  - commands:
+    - 'Zainab: There are dead in the steam-glass west of Duneholt. The glass is too
+      hot for wheels.'
+    - 'Zainab: You walk in the Glass. We don''t care whose they were.'
     trigger: action
     move: fixed
-    graphic: {sprite: ZAINAB, dir: down}
+    graphic:
+      sprite: ZAINAB
+      dir: down
     cond:
-      var: [CH14_STEP, 10]
-  at: [22, 12]
+      var:
+      - CH14_STEP
+      - 10
+  at:
+  - 22
+  - 12
   story: ch14
 - type: event
   name: The convoy passes (Ch15)
@@ -144,66 +221,133 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - if: '((pfm_get(:ch15_convoy) == :walk && $game_variables[@@CH15_STEP] == 0) ? true : false)'
+    - if: '((pfm_get(:ch15_convoy) == :walk && $game_variables[@@CH15_STEP] == 0)
+        ? true : false)'
       then:
-      - selfswitch: [A, true]
+      - selfswitch:
+        - A
+        - true
       else:
-      - {wait: 10}
+      - wait: 10
     trigger: parallel
     move: fixed
     through: true
     cond:
-      var: [STORY_CHAPTER, 15]
+      var:
+      - STORY_CHAPTER
+      - 15
   - commands:
-    - selfswitch: [A, false]
-    - {script: 'pfm_cast({ "Caravan-mother (camp)" => ["NPC 04", 37, 16, 4], "Camp sledge 1" => ["pf_minecart", 41, 16, 4], "Camp sledge 2" => ["pf_minecart", 42,
-        16, 4], "Camp sledge 3" => ["pf_minecart", 43, 16, 4] })'}
+    - selfswitch:
+      - A
+      - false
+    - script: pfm_cast({ "Caravan-mother (camp)" => ["NPC 04", 37, 16, 4], "Camp sledge
+        1" => ["pf_minecart", 41, 16, 4], "Camp sledge 2" => ["pf_minecart", 42, 16,
+        4], "Camp sledge 3" => ["pf_minecart", 43, 16, 4] })
     - move:
         who: player
         route:
-        - {script: 'moveto(39, 16)'}
+        - script: moveto(39, 16)
         - turn_left
         wait: true
-    - {script: pfm_fade_in(20)}
+    - script: pfm_fade_in(20)
     - move:
         who: Caravan-mother (camp)
-        route: [left, left, left, left, left, left, left, left, left]
+        route:
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
         wait: false
     - move:
         who: Camp sledge 1
-        route: [wait 4, left, left, left, left, left, left, left, left, left]
+        route:
+        - wait 4
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
         wait: false
     - move:
         who: Camp sledge 2
-        route: [wait 8, left, left, left, left, left, left, left, left, left]
+        route:
+        - wait 8
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
         wait: false
     - move:
         who: Camp sledge 3
-        route: [wait 12, left, left, left, left, left, left, left, left, left]
+        route:
+        - wait 12
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
         wait: false
     - move:
         who: player
-        route: [left, left, left, left, left, left, left, left, left]
+        route:
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
         wait: true
-    - {waitmove: true}
-    - {script: 'pfm_set(:ch15_convoy, :dunes)'}
-    - {script: pfm_fade_out(16)}
-    - {script: 'pfm_cast({ "Caravan-mother (camp)" => ["", 0, 0, 2], "Camp sledge 1" => ["", 0, 0, 2], "Camp sledge 2" => ["", 0, 0, 2], "Camp sledge 3" => ["", 0,
-        0, 2] })'}
-    - transfer: {map: 926, x: 57, y: 30, dir: left}
+    - waitmove: true
+    - script: pfm_set(:ch15_convoy, :dunes)
+    - script: pfm_fade_out(16)
+    - script: pfm_cast({ "Caravan-mother (camp)" => ["", 0, 0, 2], "Camp sledge 1"
+        => ["", 0, 0, 2], "Camp sledge 2" => ["", 0, 0, 2], "Camp sledge 3" => ["",
+        0, 0, 2] })
+    - transfer:
+        map: 926
+        x: 57
+        y: 30
+        dir: left
     trigger: autorun
     move: fixed
-    cond: {self: A}
-  - commands: []
-    trigger: action
-    move: fixed
-    cond: {self: B}
+    cond:
+      self: A
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var: [CH15_STEP, 1]
-  at: [2, 0]
+      self: B
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - CH15_STEP
+      - 1
+  at:
+  - 2
+  - 0
   story: ch15
 - type: event
   name: Caravan-mother (camp)
@@ -212,7 +356,9 @@ events:
     trigger: action
     move: fixed
     through: true
-  at: [3, 0]
+  at:
+  - 3
+  - 0
   story: ch15
 - type: event
   name: Camp sledge 1
@@ -221,7 +367,9 @@ events:
     trigger: action
     move: fixed
     through: true
-  at: [4, 0]
+  at:
+  - 4
+  - 0
   story: ch15
 - type: event
   name: Camp sledge 2
@@ -230,7 +378,9 @@ events:
     trigger: action
     move: fixed
     through: true
-  at: [5, 0]
+  at:
+  - 5
+  - 0
   story: ch15
 - type: event
   name: Camp sledge 3
@@ -239,5 +389,33 @@ events:
     trigger: action
     move: fixed
     through: true
-  at: [6, 0]
+  at:
+  - 6
+  - 0
   story: ch15
+- name: 'Ch19: Dry Tide War Council'
+  pages:
+  - graphic:
+      sprite: ANJA
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - '\pf[ANJA,angry,,Anja Lindqvist]Anja: Both hosts are drawn up across the glass!
+      Where do you stand when the horns blow?'
+    - choices:
+      - Walk straight between both lines to stop the firing.
+      - Hold the flank with Sigrun and Anja's Wardens.
+      cancel: 1
+      branches:
+      - - script: pf_choose(:war_climax, :between)
+        - '\pf[SIGRUN,neutral,,Sigrun Ashfall]Sigrun: Mad courage. We''ll hold your
+          wings.'
+      - - script: pf_choose(:war_climax, :flank)
+        - '\pf[ANJA,neutral,,Anja Lindqvist]Anja: Good. Keep the vanguard from breaking
+          into the civilians.'
+    - script: $game_variables[140] = 6 if $game_variables[140] < 6
+  type: event
+  at:
+  - 22
+  - 16

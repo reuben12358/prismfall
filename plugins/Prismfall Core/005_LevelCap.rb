@@ -35,6 +35,7 @@ module Prismfall
     end
 
     def self.finale_unlocked?
+      return true if defined?($game_switches) && $game_switches && $game_switches[160]
       return Prismfall.state.finale_cap_unlocked ? true : false
     end
 

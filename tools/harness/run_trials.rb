@@ -743,7 +743,7 @@ PBDayNight.define_singleton_method(:isNight?) { |*_a| NIGHT[0] }
 # A strong Lv 100 test team (a logic test of the chain, not a balance test: see BALANCE.md / REQUESTS.md).
 gauntlet_team = lambda do
   [[:SNORLAX, [:BODYSLAM, :HEAVYSLAM, :CRUNCH, :EARTHQUAKE], :LEFTOVERS, [:HP, :ATTACK]],
-   [:GARCHOMP, [:EARTHQUAKE, :DRAGONCLAW, :STONEEDGE, :FIREFANG], :LIFEORB, [:ATTACK, :SPEED]],
+   [:GARCHOMP, [:EARTHQUAKE, :DRAGONCLAW, :STONEEDGE, :FIREFANG], :LEFTOVERS, [:ATTACK, :SPEED]],
    [:METAGROSS, [:METEORMASH, :ZENHEADBUTT, :EARTHQUAKE, :BULLETPUNCH], :LEFTOVERS, [:HP, :ATTACK]],
    [:TYRANITAR, [:STONEEDGE, :CRUNCH, :EARTHQUAKE, :ICEPUNCH], :LEFTOVERS, [:HP, :ATTACK]],
    [:VOLCARONA, [:FIERYDANCE, :BUGBUZZ, :QUIVERDANCE, :GIGADRAIN], :LEFTOVERS, [:SPECIAL_ATTACK, :SPEED]],
@@ -1184,10 +1184,12 @@ PBDayNight.define_singleton_method(:isNight?) { |*a| __harness_isNight?(*a) }
 section("10. Cindervault, Chapter 8 (121_Quests_Cindervault.rb): Adequate Swords, Seven Bouts, the Trial of Truth")
 #-------------------------------------------------------------------------------
 # Driven through the TALK rows the Cindervault map events call (mapgen/trial_overlay.py 240 / 247), real battles.
-$player.party = [mk(:SWAMPERT, 50, [:SURF, :EARTHQUAKE, :ICEBEAM, :PROTECT]),
-                 mk(:GARCHOMP, 50, [:EARTHQUAKE, :DRAGONCLAW, :CRUNCH, :SWORDSDANCE]),
-                 mk(:GYARADOS, 50, [:WATERFALL, :CRUNCH, :ICEFANG, :DRAGONDANCE]),
-                 mk(:LUCARIO, 50, [:AURASPHERE, :FLASHCANNON, :EXTREMESPEED, :NASTYPLOT])]
+$player.party = [mk(:SWAMPERT, 56, [:SURF, :EARTHQUAKE, :ICEBEAM, :PROTECT]),
+                 mk(:GARCHOMP, 56, [:EARTHQUAKE, :DRAGONCLAW, :CRUNCH, :SWORDSDANCE]),
+                 mk(:GYARADOS, 56, [:WATERFALL, :CRUNCH, :ICEFANG, :DRAGONDANCE]),
+                 mk(:LUCARIO, 56, [:AURASPHERE, :FLASHCANNON, :EXTREMESPEED, :NASTYPLOT]),
+                 mk(:MILOTIC, 56, [:SURF, :ICEBEAM, :RECOVER, :TOXIC]),
+                 mk(:GASTRODON, 56, [:SURF, :EARTHPOWER, :RECOVER, :ICEBEAM])].each { |p| p.item = :LEFTOVERS }
 fought10 = []
 tb_orig = tr.method(:trainer_battle)
 tr.define_singleton_method(:trainer_battle) do |spec, **kw|

@@ -2206,7 +2206,7 @@ events:
         \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
     story: ch11
   - commands:
-    - if: pfm_get(:ch11_night) || $game_switches[@@CH11_THAW]
+    - if: '!!(pfm_get(:ch11_night) || $game_switches[@@CH11_THAW])'
       then:
       - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
           \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
@@ -2308,7 +2308,7 @@ events:
         \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}
     story: ch11
   - commands:
-    - if: pfm_get(:ch11_night) || $game_switches[@@CH11_THAW]
+    - if: '!!(pfm_get(:ch11_night) || $game_switches[@@CH11_THAW])'
       then:
       - {script: "if pbConfirmMessage(_INTL(\"A quiet cushioned alcove beside the lounge. Take a short breather here?\"))\n  pbFadeOutIn { $player.heal_party if $player\
           \ }\n  pbMessage(_INTL(\"You and your Pokémon feel refreshed and calm.\"))\nend"}

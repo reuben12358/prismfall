@@ -243,4 +243,19 @@ events:
     move: fixed
     commands:
     - script: pf_trial_talk(:TRIAL_CR_VALENS_ERRAND)
+- name: 'Ch20: Garden Court Gathering'
+  pages:
+  - graphic:
+      sprite: JUNO
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - '\pf[JUNO,neutral,,Juno Hale]Juno: Look around — everyone we helped across all
+      seven kingdoms showed up for the exhibitions.'
+    - script: $game_variables[141] = 4 if $game_variables[141] < 4
+  type: event
+  at:
+  - 19
+  - 22
 raw: data/raw/489.npy

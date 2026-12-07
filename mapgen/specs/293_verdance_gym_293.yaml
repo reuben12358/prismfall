@@ -99,7 +99,7 @@ events:
       - {script: pfm_fade_in(30)}
       - {script: 'pbReceiveItem(:TM53)'}
       - '\pf[JUNO,neutral,,Warden Juno Hale]Juno: Energy Ball. It''s the first move I ever taught anything.'
-      - 'Juno: And that badge means Pokémon up to level fifty-one will listen to you.'
+      - 'Juno: And that badge means Pokémon up to level sixty-four will listen to you.'
       - 'Juno: I checked. Twice. I''m very nervous about getting the numbers wrong.'
       - {script: '$game_variables[@@CH10_STEP] = 9 if $game_variables[@@CH10_STEP] < 9'}
       - selfswitch: [A, true]

@@ -480,7 +480,7 @@ J3 = [
         S('pfm_fade_in(30)'),                                                        # like a pilot light, back to the room's light
         S('pbReceiveItem(:TM53)'),
         P('JUNO', 'neutral', "Energy Ball. It's the first move I ever taught anything.", '', JE),
-        N('Juno', "And that badge means Pokémon up to level fifty-one will listen to you."),
+        N('Juno', "And that badge means Pokémon up to level sixty-four will listen to you."),
         N('Juno', "I checked. Twice. I'm very nervous about getting the numbers wrong."),
         S('$game_variables[@@CH10_STEP] = 9 if $game_variables[@@CH10_STEP] < 9'),
         {'selfswitch': ['A', True]}], [S('pfm_set(:ch10_j3_lost)')])]

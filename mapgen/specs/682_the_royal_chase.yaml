@@ -26,440 +26,259 @@ tileset: 53
 events:
 - type: warp
   name: East Main Gate to The Briarway 1
-  at:
-  - 83
-  - 30
-  to:
-    map: 693
-    x: 2
-    y: 58
-    dir: right
+  at: [83, 30]
+  to: {map: 693, x: 2, y: 58, dir: right}
   se: Door exit
 - type: warp
   name: East Main Gate to The Briarway 2
-  at:
-  - 83
-  - 31
-  to:
-    map: 693
-    x: 2
-    y: 58
-    dir: right
+  at: [83, 31]
+  to: {map: 693, x: 2, y: 58, dir: right}
   se: Door exit
 - type: warp
   name: East Main Gate to The Briarway 3
-  at:
-  - 83
-  - 32
-  to:
-    map: 693
-    x: 2
-    y: 58
-    dir: right
+  at: [83, 32]
+  to: {map: 693, x: 2, y: 58, dir: right}
   se: Door exit
 - type: warp
   name: East Main Gate to The Briarway 4
-  at:
-  - 83
-  - 33
-  to:
-    map: 693
-    x: 2
-    y: 58
-    dir: right
+  at: [83, 33]
+  to: {map: 693, x: 2, y: 58, dir: right}
   se: Door exit
 - type: warp
   name: East Main Gate to The Briarway 5
-  at:
-  - 83
-  - 34
-  to:
-    map: 693
-    x: 2
-    y: 58
-    dir: right
+  at: [83, 34]
+  to: {map: 693, x: 2, y: 58, dir: right}
   se: Door exit
 - type: warp
   name: East Back-Fence Gate to Briarway Hedge 1
-  at:
-  - 83
-  - 12
-  to:
-    map: 693
-    x: 12
-    y: 25
-    dir: right
+  at: [83, 12]
+  to: {map: 693, x: 12, y: 25, dir: right}
   se: Door exit
 - type: warp
   name: East Back-Fence Gate to Briarway Hedge 2
-  at:
-  - 83
-  - 13
-  to:
-    map: 693
-    x: 12
-    y: 25
-    dir: right
+  at: [83, 13]
+  to: {map: 693, x: 12, y: 25, dir: right}
   se: Door exit
 - type: warp
   name: East Back-Fence Gate to Briarway Hedge 3
-  at:
-  - 83
-  - 14
-  to:
-    map: 693
-    x: 12
-    y: 25
-    dir: right
+  at: [83, 14]
+  to: {map: 693, x: 12, y: 25, dir: right}
   se: Door exit
 - type: warp
   name: East Back-Fence Gate to Briarway Hedge 4
-  at:
-  - 83
-  - 15
-  to:
-    map: 693
-    x: 12
-    y: 25
-    dir: right
+  at: [83, 15]
+  to: {map: 693, x: 12, y: 25, dir: right}
   se: Door exit
 - type: warp
   name: North Bridleway to The Hart's Run 1
-  at:
-  - 40
-  - 0
-  to:
-    map: 700
-    x: 16
-    y: 67
-    dir: up
+  at: [40, 0]
+  to: {map: 700, x: 16, y: 67, dir: up}
   se: Door exit
 - type: warp
   name: North Bridleway to The Hart's Run 2
-  at:
-  - 41
-  - 0
-  to:
-    map: 700
-    x: 16
-    y: 67
-    dir: up
+  at: [41, 0]
+  to: {map: 700, x: 16, y: 67, dir: up}
   se: Door exit
 - type: warp
   name: North Bridleway to The Hart's Run 3
-  at:
-  - 42
-  - 0
-  to:
-    map: 700
-    x: 16
-    y: 67
-    dir: up
+  at: [42, 0]
+  to: {map: 700, x: 16, y: 67, dir: up}
   se: Door exit
 - type: warp
   name: North Bridleway to The Hart's Run 4
-  at:
-  - 43
-  - 0
-  to:
-    map: 700
-    x: 16
-    y: 67
-    dir: up
+  at: [43, 0]
+  to: {map: 700, x: 16, y: 67, dir: up}
   se: Door exit
 - type: warp
   name: North Bridleway to The Hart's Run 5
-  at:
-  - 44
-  - 0
-  to:
-    map: 700
-    x: 16
-    y: 67
-    dir: up
+  at: [44, 0]
+  to: {map: 700, x: 16, y: 67, dir: up}
   se: Door exit
 - type: event
   name: 'Mega Stone: SCEPTILITE'
-  at:
-  - 16
-  - 20
+  at: [16, 20]
   pages:
   - trigger: action
     commands:
-    - script: "if $player && $player.badge_count >= 8\n  if defined?(pf_mega_stone)\n\
-        \    pf_mega_stone(:SCEPTILITE)\n  else\n    pbReceiveItem(:SCEPTILITE)\n\
-        \  end\n  $game_self_switches[[$game_map.map_id, @event_id, \"A\"]] = true\n\
-        \  $game_map.need_refresh = true\nelse\n  pbMessage(_INTL(\"A deep emerald\
-        \ Mega Stone sits on the ruined hunting lodge mantel... (Requires 8 Warden\
-        \ Seals.)\"))\nend"
-    graphic:
-      sprite: Object ball
-      dir: down
+    - {script: "if $player && $player.badge_count >= 8\n  if defined?(pf_mega_stone)\n    pf_mega_stone(:SCEPTILITE)\n  else\n    pbReceiveItem(:SCEPTILITE)\n  end\n\
+        \  $game_self_switches[[$game_map.map_id, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nelse\n  pbMessage(_INTL(\"A deep emerald Mega Stone\
+        \ sits on the ruined hunting lodge mantel... (Requires 8 Warden Seals.)\"))\nend"}
+    graphic: {sprite: Object ball, dir: down}
     move: fixed
-  - cond:
-      self_switch: A
+  - cond: {self_switch: A}
     trigger: action
     through: true
     commands: []
 - type: item
   name: Item (Fairy Feather)
-  at:
-  - 44
-  - 36
+  at: [44, 36]
   item: FAIRYFEATHER
   hidden: false
 - type: event
   name: Queen's Keeper of Small Creatures
-  at:
-  - 72
-  - 30
+  at: [72, 30]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
+  - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_switches[828]\n  pbMessage(_INTL(\"Keeper of Small Creatures:\
-        \ Gerald's four-page file has been dispatched to your satchel — do read page\
-        \ three regarding warm stones!\"))\nelse\n  pbMessage(_INTL(\"Keeper of Small\
-        \ Creatures: Disaster! Queen Maelis's six named Scatterbugs have escaped into\
-        \ the Royal Chase — and Gerald's personality file is FOUR PAGES LONG!\"))\n\
-        \  pbMessage(_INTL(\"Keeper: Doris likes warm stones on the south-west knoll;\
-        \ Percival despises blue flowers; Bramwell nests by the north-east hayrick;\
-        \ Milly likes honey-bushes; Barnaby watches the fishpond.\"))\n  pbMessage(_INTL(\"\
-        Keeper: As for Gerald himself... check the Queen's spare crown-stand up on\
-        \ the ruined hunting lodge porch!\"))\nend"
+    - {script: "if $game_switches[828]\n  pbMessage(_INTL(\"Keeper of Small Creatures: Gerald's four-page file has been dispatched to your satchel — do read page\
+        \ three regarding warm stones!\"))\nelse\n  pbMessage(_INTL(\"Keeper of Small Creatures: Disaster! Queen Maelis's six named Scatterbugs have escaped into\
+        \ the Royal Chase — and Gerald's personality file is FOUR PAGES LONG!\"))\n  pbMessage(_INTL(\"Keeper: Doris likes warm stones on the south-west knoll; Percival\
+        \ despises blue flowers; Bramwell nests by the north-east hayrick; Milly likes honey-bushes; Barnaby watches the fishpond.\"))\n  pbMessage(_INTL(\"Keeper:\
+        \ As for Gerald himself... check the Queen's spare crown-stand up on the ruined hunting lodge porch!\"))\nend"}
 - type: event
   name: Scatterbug Doris
-  at:
-  - 16
-  - 49
+  at: [16, 49]
   pages:
-  - graphic:
-      sprite: Followers/SCATTERBUG
-      dir: down
+  - graphic: {sprite: Followers/SCATTERBUG, dir: down}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/SCATTERBUG
-    - Doris the Scatterbug is sunbathing blissfully on the warm stones! She gives
-      a tiny royal nod and flutters back toward the Keeper.
+    - {se: Cries/SCATTERBUG}
+    - Doris the Scatterbug is sunbathing blissfully on the warm stones! She gives a tiny royal nod and flutters back toward the Keeper.
 - type: event
   name: Scatterbug Percival
-  at:
-  - 57
-  - 29
+  at: [57, 29]
   pages:
-  - graphic:
-      sprite: Followers/SCATTERBUG
-      dir: down
+  - graphic: {sprite: Followers/SCATTERBUG, dir: down}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/SCATTERBUG
-    - Percival the Scatterbug sits defiantly beside a yellow azalea, glaring at every
-      blue flower in sight!
+    - {se: Cries/SCATTERBUG}
+    - Percival the Scatterbug sits defiantly beside a yellow azalea, glaring at every blue flower in sight!
 - type: event
   name: Scatterbug Bramwell
-  at:
-  - 70
-  - 15
+  at: [70, 15]
   pages:
-  - graphic:
-      sprite: Followers/SCATTERBUG
-      dir: down
+  - graphic: {sprite: Followers/SCATTERBUG, dir: down}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/SCATTERBUG
-    - Bramwell the Scatterbug pops out of the dry hayrick with a piece of straw balanced
-      like a sceptre!
+    - {se: Cries/SCATTERBUG}
+    - Bramwell the Scatterbug pops out of the dry hayrick with a piece of straw balanced like a sceptre!
 - type: event
   name: Scatterbug Milly
-  at:
-  - 31
-  - 49
+  at: [31, 49]
   pages:
-  - graphic:
-      sprite: Followers/SCATTERBUG
-      dir: down
+  - graphic: {sprite: Followers/SCATTERBUG, dir: down}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/SCATTERBUG
+    - {se: Cries/SCATTERBUG}
     - Milly the Scatterbug is humming softly in a honey-clover clump!
 - type: event
   name: Scatterbug Barnaby
-  at:
-  - 41
-  - 40
+  at: [41, 40]
   pages:
-  - graphic:
-      sprite: Followers/SCATTERBUG
-      dir: down
+  - graphic: {sprite: Followers/SCATTERBUG, dir: down}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/SCATTERBUG
+    - {se: Cries/SCATTERBUG}
     - Barnaby the Scatterbug watches the ripples on the fishpond with immense dignity.
 - type: event
   name: Gerald (Queen's Crown Stand)
-  at:
-  - 24
-  - 19
+  at: [24, 19]
   pages:
-  - graphic:
-      sprite: Followers/SCATTERBUG
-      dir: down
+  - graphic: {sprite: Followers/SCATTERBUG, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_switches[828]\n  pbMessage(_INTL(\"The Queen's gilded crown-stand\
-        \ sits empty on the hunting lodge porch. Page three of Gerald's file reads:\
-        \ 'Prefers warm limestone and polite company.'\"))\nelse\n  pbMessage(_INTL(\"\
-        Peeking out from inside Queen Maelis's ceremonial hunting crown on its porch\
-        \ stand is a single profoundly dignified Scatterbug — GERALD!\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[MAELIS,neutral]Queen Maelis (passing on horseback): Ah. Gerald. And\
-        \ you have found all six of Our small creatures.\"))\n  if pbConfirmMessage(_INTL(\"\
-        Return Gerald to Queen Maelis? (No = Keep Gerald's favour)\"))\n    pbMessage(_INTL(\"\
-        \\\\pf[MAELIS,neutral]Maelis: ...Hm. Well. Thank you. We shall remember this.\
-        \ Take this Shiny Stone and Nugget with the Crown's thanks.\"))\n    pbReceiveItem(:SHINYSTONE)\n\
-        \    pbReceiveItem(:NUGGET)\n  else\n    pbMessage(_INTL(\"\\\\pf[MAELIS,neutral]Maelis:\
-        \ Then Gerald has chosen. We shall have his file sent on. All four pages.\
-        \ You'll want to read page three in particular — it concerns warm stones.\"\
-        ))\n    pbReceiveItem(:SHINYSTONE)\n    pbReceiveItem(:SILVERPOWDER)\n  end\n\
-        \  $game_switches[828] = true\nend"
+    - {script: "if $game_switches[828]\n  pbMessage(_INTL(\"The Queen's gilded crown-stand sits empty on the hunting lodge porch. Page three of Gerald's file reads:\
+        \ 'Prefers warm limestone and polite company.'\"))\nelse\n  pbMessage(_INTL(\"Peeking out from inside Queen Maelis's ceremonial hunting crown on its porch\
+        \ stand is a single profoundly dignified Scatterbug — GERALD!\"))\n  pbMessage(_INTL(\"\\\\pf[MAELIS,neutral]Queen Maelis (passing on horseback): Ah. Gerald.\
+        \ And you have found all six of Our small creatures.\"))\n  if pbConfirmMessage(_INTL(\"Return Gerald to Queen Maelis? (No = Keep Gerald's favour)\"))\n \
+        \   pbMessage(_INTL(\"\\\\pf[MAELIS,neutral]Maelis: ...Hm. Well. Thank you. We shall remember this. Take this Shiny Stone and Nugget with the Crown's thanks.\"\
+        ))\n    pbReceiveItem(:SHINYSTONE)\n    pbReceiveItem(:NUGGET)\n  else\n    pbMessage(_INTL(\"\\\\pf[MAELIS,neutral]Maelis: Then Gerald has chosen. We shall\
+        \ have his file sent on. All four pages. You'll want to read page three in particular — it concerns warm stones.\"))\n    pbReceiveItem(:SHINYSTONE)\n   \
+        \ pbReceiveItem(:SILVERPOWDER)\n  end\n  $game_switches[828] = true\nend"}
 - type: trainer
   name: Tamer Gawain
-  at:
-  - 28
-  - 34
+  at: [28, 34]
   sprite: trainer_TAMER
   dir: right
   sight: 4
-  trainer:
-  - TAMER
-  - Gawain
-  intro: 'Gawain: For three centuries only the Crown rode the Chase. Now it''s open
-    — let''s test your mettle on its turf!'
+  trainer: [TAMER, Gawain]
+  intro: 'Gawain: For three centuries only the Crown rode the Chase. Now it''s open — let''s test your mettle on its turf!'
   after: 'Gawain: The Chase was a king''s hunting ground. Today I was the quarry.'
   field: MEADOW
 - type: trainer
   name: Ranger Roderick
-  at:
-  - 56
-  - 48
+  at: [56, 48]
   sprite: trainer_POKEMONRANGER_M
   dir: up
   sight: 4
-  trainer:
-  - POKEMONRANGER_M
-  - Roderick
-  intro: 'Roderick: Ranger check! No snares, no nets — only fair Pokémon battles inside
-    the Royal Chase!'
+  trainer: [POKEMONRANGER_M, Roderick]
+  intro: 'Roderick: Ranger check! No snares, no nets — only fair Pokémon battles inside the Royal Chase!'
   after: 'Roderick: No snares in the reserve. No mercy either, I see.'
   field: MEADOW
 - type: trainer
   name: Breeder Odila
-  at:
-  - 62
-  - 16
+  at: [62, 16]
   sprite: trainer_POKEMONBREEDER
   dir: right
   sight: 4
-  trainer:
-  - POKEMONBREEDER
-  - Odila
-  intro: 'Odila: Came through the gardeners'' back fence? Splendid! My meadow team
-    loves a surprise visitor!'
+  trainer: [POKEMONBREEDER, Odila]
+  intro: 'Odila: Came through the gardeners'' back fence? Splendid! My meadow team loves a surprise visitor!'
   after: 'Odila: They''re all the Queen''s, on paper. They''ve never read the paper.'
   field: MEADOW
 - type: event
   name: Chase Game-Warden
-  at:
-  - 67
-  - 30
+  at: [67, 30]
   pages:
-  - graphic:
-      sprite: NPC 06
-      dir: down
+  - graphic: {sprite: NPC 06, dir: down}
     trigger: action
-    commands:
-    - 'Chase Warden: Thirty Chase Balls, five hundred steps.'
-    - 'Chase Warden: Don''t feed the Scatterbug. Don''t name the Scatterbug.'
-    - 'Chase Warden: They''ve all got names already. Every one. It''s a whole thing.'
+    commands: ['Chase Warden: Thirty Chase Balls, five hundred steps.', 'Chase Warden: Don''t feed the Scatterbug. Don''t name the Scatterbug.', 'Chase Warden: They''ve
+        all got names already. Every one. It''s a whole thing.']
     story: ch10
 - type: event
   name: Chase Stantler
-  at:
-  - 36
-  - 48
+  at: [36, 48]
   pages:
-  - graphic:
-      sprite: Followers/STANTLER
-      dir: right
+  - graphic: {sprite: Followers/STANTLER, dir: right}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/STANTLER
+    - {se: Cries/STANTLER}
     - A proud Stantler raises its antlers in the dappled hunting-wood sunlight.
 - type: event
   name: Chase Sawsbuck
-  at:
-  - 52
-  - 24
+  at: [52, 24]
   pages:
-  - graphic:
-      sprite: Followers/SAWSBUCK
-      dir: left
+  - graphic: {sprite: Followers/SAWSBUCK, dir: left}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/SAWSBUCK
-    - Sawsbuck grazes calmly along the mossy royal glade, blossoms woven through its
-      antlers.
+    - {se: Cries/SAWSBUCK}
+    - Sawsbuck grazes calmly along the mossy royal glade, blossoms woven through its antlers.
 - type: item
   name: Item 682 LeafStone
-  at:
-  - 12
-  - 22
+  at: [12, 22]
   item: LEAFSTONE
 - type: item
   name: Item 682 SilkScarf
-  at:
-  - 20
-  - 51
+  at: [20, 51]
   item: SILKSCARF
 - type: item
   name: Item 682 UltraBall
-  at:
-  - 73
-  - 49
+  at: [73, 49]
   item: ULTRABALL
 - type: item
   name: Hidden 682 BigRoot
-  at:
-  - 46
-  - 39
+  at: [46, 39]
   item: BIGROOT
   hidden: true
 - type: sign
   name: Royal Chase Welcome Sign
-  at:
-  - 76
-  - 35
+  at: [76, 35]
   post: false
-  text: THE ROYAL CHASE — Queen Maelis's Reserve (Opened by Royal Charter). ↑ The
-    Hart's Run · → The Briarway · ↖ Old Hunting Lodge.
+  text: THE ROYAL CHASE — Queen Maelis's Reserve (Opened by Royal Charter). ↑ The Hart's Run · → The Briarway · ↖ Old Hunting Lodge.
 - type: sign
   name: North Bridleway Sign
-  at:
-  - 39
-  - 9
+  at: [39, 9]
   post: false
-  text: ↑ THE HART'S RUN — Royal Hunt Bridleway (North-West toward The Hoarwood &
-    Isenmar).
+  text: ↑ THE HART'S RUN — Royal Hunt Bridleway (North-West toward The Hoarwood & Isenmar).
 - type: event
   name: Queen Maelis (garden)
   pages:
@@ -470,24 +289,16 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: MAELIS
-      dir: down
+    graphic: {sprite: MAELIS, dir: down}
     cond:
-      var:
-      - CH10_STEP
-      - 10
+      var: [CH10_STEP, 10]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH10_STEP
-      - 11
+      var: [CH10_STEP, 11]
     through: true
-  at:
-  - 22
-  - 20
+  at: [22, 20]
   story: ch10
 - type: event
   name: The Queen's garden 20
@@ -497,63 +308,47 @@ events:
     move: fixed
     through: true
   - commands:
-    - wait: 10
-    - script: pfm_walk_to(:player, 22, 22)
+    - {wait: 10}
+    - {script: 'pfm_walk_to(:player, 22, 22)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - wait: 30
-    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: Sit, child. I don''t bite.
-      I used to. My teeth aren''t what they were.'
+    - {wait: 30}
+    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: Sit, child. I don''t bite. I used to. My teeth aren''t what they were.'
     - move:
         who: player
-        route:
-        - up
-        - turn_left
+        route: [up, turn_left]
         wait: true
-    - wait: 20
+    - {wait: 20}
     - 'Maelis: You stood in that grove with her. The null child.'
-    - 'Maelis: Everyone in Velmora''s heard of you, and everyone wants you to say
-      something for them.'
+    - 'Maelis: Everyone in Velmora''s heard of you, and everyone wants you to say something for them.'
     - 'Maelis: I find I don''t. I find I''d like to say something to you.'
     - 'Maelis: I''ve sat on the Thorn Throne sixty-one years. I''ve buried four Sovereigns.'
     - 'Maelis: Did you know that? Wyndham, and the three before her.'
     - 'Maelis: Every one of them died tired.'
     - 'Maelis: Every Sovereign since Maren has died tired.'
-    - 'Maelis: They come to the Festival young and strong, and ten years later they''re
-      old men at fifty, and nobody asks why, because the Accord says it''s the weight
+    - 'Maelis: They come to the Festival young and strong, and ten years later they''re old men at fifty, and nobody asks why, because the Accord says it''s the weight
       of the office.'
-    - '\pf[MAELIS,smug,,Queen Maelis (garden)]Maelis: It''s a very heavy office, apparently.
-      Heavier than mine.'
+    - '\pf[MAELIS,smug,,Queen Maelis (garden)]Maelis: It''s a very heavy office, apparently. Heavier than mine.'
     - 'Maelis: I''m eighty-two and I can still climb my own stairs.'
-    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: So ask yourself, little colourless
-      thing, why the Accord needs a new champion so badly this year.'
+    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: So ask yourself, little colourless thing, why the Accord needs a new champion so badly this year.'
     - 'Maelis: And why its Sovereign looks at you the way he did on my chapel steps.'
     - 'Maelis: Then come and tell me what you find out. I''ll pay well.'
     - 'Maelis: I always pay well. It''s how I''ve outlived everyone who didn''t.'
-    - var:
-      - CH10_STEP
-      - 11
+    - var: [CH10_STEP, 11]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH10_STEP
-      - 10
+      var: [CH10_STEP, 10]
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH10_STEP
-      - 11
+      var: [CH10_STEP, 11]
     through: true
-  at:
-  - 20
-  - 25
+  at: [20, 25]
   story: ch10
 - type: event
   name: The Queen's garden 21
@@ -563,63 +358,47 @@ events:
     move: fixed
     through: true
   - commands:
-    - wait: 10
-    - script: pfm_walk_to(:player, 22, 22)
+    - {wait: 10}
+    - {script: 'pfm_walk_to(:player, 22, 22)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - wait: 30
-    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: Sit, child. I don''t bite.
-      I used to. My teeth aren''t what they were.'
+    - {wait: 30}
+    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: Sit, child. I don''t bite. I used to. My teeth aren''t what they were.'
     - move:
         who: player
-        route:
-        - up
-        - turn_left
+        route: [up, turn_left]
         wait: true
-    - wait: 20
+    - {wait: 20}
     - 'Maelis: You stood in that grove with her. The null child.'
-    - 'Maelis: Everyone in Velmora''s heard of you, and everyone wants you to say
-      something for them.'
+    - 'Maelis: Everyone in Velmora''s heard of you, and everyone wants you to say something for them.'
     - 'Maelis: I find I don''t. I find I''d like to say something to you.'
     - 'Maelis: I''ve sat on the Thorn Throne sixty-one years. I''ve buried four Sovereigns.'
     - 'Maelis: Did you know that? Wyndham, and the three before her.'
     - 'Maelis: Every one of them died tired.'
     - 'Maelis: Every Sovereign since Maren has died tired.'
-    - 'Maelis: They come to the Festival young and strong, and ten years later they''re
-      old men at fifty, and nobody asks why, because the Accord says it''s the weight
+    - 'Maelis: They come to the Festival young and strong, and ten years later they''re old men at fifty, and nobody asks why, because the Accord says it''s the weight
       of the office.'
-    - '\pf[MAELIS,smug,,Queen Maelis (garden)]Maelis: It''s a very heavy office, apparently.
-      Heavier than mine.'
+    - '\pf[MAELIS,smug,,Queen Maelis (garden)]Maelis: It''s a very heavy office, apparently. Heavier than mine.'
     - 'Maelis: I''m eighty-two and I can still climb my own stairs.'
-    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: So ask yourself, little colourless
-      thing, why the Accord needs a new champion so badly this year.'
+    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: So ask yourself, little colourless thing, why the Accord needs a new champion so badly this year.'
     - 'Maelis: And why its Sovereign looks at you the way he did on my chapel steps.'
     - 'Maelis: Then come and tell me what you find out. I''ll pay well.'
     - 'Maelis: I always pay well. It''s how I''ve outlived everyone who didn''t.'
-    - var:
-      - CH10_STEP
-      - 11
+    - var: [CH10_STEP, 11]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH10_STEP
-      - 10
+      var: [CH10_STEP, 10]
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH10_STEP
-      - 11
+      var: [CH10_STEP, 11]
     through: true
-  at:
-  - 21
-  - 25
+  at: [21, 25]
   story: ch10
 - type: event
   name: The Queen's garden 22
@@ -629,63 +408,47 @@ events:
     move: fixed
     through: true
   - commands:
-    - wait: 10
-    - script: pfm_walk_to(:player, 22, 22)
+    - {wait: 10}
+    - {script: 'pfm_walk_to(:player, 22, 22)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - wait: 30
-    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: Sit, child. I don''t bite.
-      I used to. My teeth aren''t what they were.'
+    - {wait: 30}
+    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: Sit, child. I don''t bite. I used to. My teeth aren''t what they were.'
     - move:
         who: player
-        route:
-        - up
-        - turn_left
+        route: [up, turn_left]
         wait: true
-    - wait: 20
+    - {wait: 20}
     - 'Maelis: You stood in that grove with her. The null child.'
-    - 'Maelis: Everyone in Velmora''s heard of you, and everyone wants you to say
-      something for them.'
+    - 'Maelis: Everyone in Velmora''s heard of you, and everyone wants you to say something for them.'
     - 'Maelis: I find I don''t. I find I''d like to say something to you.'
     - 'Maelis: I''ve sat on the Thorn Throne sixty-one years. I''ve buried four Sovereigns.'
     - 'Maelis: Did you know that? Wyndham, and the three before her.'
     - 'Maelis: Every one of them died tired.'
     - 'Maelis: Every Sovereign since Maren has died tired.'
-    - 'Maelis: They come to the Festival young and strong, and ten years later they''re
-      old men at fifty, and nobody asks why, because the Accord says it''s the weight
+    - 'Maelis: They come to the Festival young and strong, and ten years later they''re old men at fifty, and nobody asks why, because the Accord says it''s the weight
       of the office.'
-    - '\pf[MAELIS,smug,,Queen Maelis (garden)]Maelis: It''s a very heavy office, apparently.
-      Heavier than mine.'
+    - '\pf[MAELIS,smug,,Queen Maelis (garden)]Maelis: It''s a very heavy office, apparently. Heavier than mine.'
     - 'Maelis: I''m eighty-two and I can still climb my own stairs.'
-    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: So ask yourself, little colourless
-      thing, why the Accord needs a new champion so badly this year.'
+    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: So ask yourself, little colourless thing, why the Accord needs a new champion so badly this year.'
     - 'Maelis: And why its Sovereign looks at you the way he did on my chapel steps.'
     - 'Maelis: Then come and tell me what you find out. I''ll pay well.'
     - 'Maelis: I always pay well. It''s how I''ve outlived everyone who didn''t.'
-    - var:
-      - CH10_STEP
-      - 11
+    - var: [CH10_STEP, 11]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH10_STEP
-      - 10
+      var: [CH10_STEP, 10]
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH10_STEP
-      - 11
+      var: [CH10_STEP, 11]
     through: true
-  at:
-  - 22
-  - 25
+  at: [22, 25]
   story: ch10
 - type: event
   name: The Queen's garden 23
@@ -695,63 +458,47 @@ events:
     move: fixed
     through: true
   - commands:
-    - wait: 10
-    - script: pfm_walk_to(:player, 22, 22)
+    - {wait: 10}
+    - {script: 'pfm_walk_to(:player, 22, 22)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - wait: 30
-    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: Sit, child. I don''t bite.
-      I used to. My teeth aren''t what they were.'
+    - {wait: 30}
+    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: Sit, child. I don''t bite. I used to. My teeth aren''t what they were.'
     - move:
         who: player
-        route:
-        - up
-        - turn_left
+        route: [up, turn_left]
         wait: true
-    - wait: 20
+    - {wait: 20}
     - 'Maelis: You stood in that grove with her. The null child.'
-    - 'Maelis: Everyone in Velmora''s heard of you, and everyone wants you to say
-      something for them.'
+    - 'Maelis: Everyone in Velmora''s heard of you, and everyone wants you to say something for them.'
     - 'Maelis: I find I don''t. I find I''d like to say something to you.'
     - 'Maelis: I''ve sat on the Thorn Throne sixty-one years. I''ve buried four Sovereigns.'
     - 'Maelis: Did you know that? Wyndham, and the three before her.'
     - 'Maelis: Every one of them died tired.'
     - 'Maelis: Every Sovereign since Maren has died tired.'
-    - 'Maelis: They come to the Festival young and strong, and ten years later they''re
-      old men at fifty, and nobody asks why, because the Accord says it''s the weight
+    - 'Maelis: They come to the Festival young and strong, and ten years later they''re old men at fifty, and nobody asks why, because the Accord says it''s the weight
       of the office.'
-    - '\pf[MAELIS,smug,,Queen Maelis (garden)]Maelis: It''s a very heavy office, apparently.
-      Heavier than mine.'
+    - '\pf[MAELIS,smug,,Queen Maelis (garden)]Maelis: It''s a very heavy office, apparently. Heavier than mine.'
     - 'Maelis: I''m eighty-two and I can still climb my own stairs.'
-    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: So ask yourself, little colourless
-      thing, why the Accord needs a new champion so badly this year.'
+    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: So ask yourself, little colourless thing, why the Accord needs a new champion so badly this year.'
     - 'Maelis: And why its Sovereign looks at you the way he did on my chapel steps.'
     - 'Maelis: Then come and tell me what you find out. I''ll pay well.'
     - 'Maelis: I always pay well. It''s how I''ve outlived everyone who didn''t.'
-    - var:
-      - CH10_STEP
-      - 11
+    - var: [CH10_STEP, 11]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH10_STEP
-      - 10
+      var: [CH10_STEP, 10]
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH10_STEP
-      - 11
+      var: [CH10_STEP, 11]
     through: true
-  at:
-  - 23
-  - 25
+  at: [23, 25]
   story: ch10
 - type: event
   name: The Queen's garden 24
@@ -761,75 +508,55 @@ events:
     move: fixed
     through: true
   - commands:
-    - wait: 10
-    - script: pfm_walk_to(:player, 22, 22)
+    - {wait: 10}
+    - {script: 'pfm_walk_to(:player, 22, 22)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
-    - wait: 30
-    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: Sit, child. I don''t bite.
-      I used to. My teeth aren''t what they were.'
+    - {wait: 30}
+    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: Sit, child. I don''t bite. I used to. My teeth aren''t what they were.'
     - move:
         who: player
-        route:
-        - up
-        - turn_left
+        route: [up, turn_left]
         wait: true
-    - wait: 20
+    - {wait: 20}
     - 'Maelis: You stood in that grove with her. The null child.'
-    - 'Maelis: Everyone in Velmora''s heard of you, and everyone wants you to say
-      something for them.'
+    - 'Maelis: Everyone in Velmora''s heard of you, and everyone wants you to say something for them.'
     - 'Maelis: I find I don''t. I find I''d like to say something to you.'
     - 'Maelis: I''ve sat on the Thorn Throne sixty-one years. I''ve buried four Sovereigns.'
     - 'Maelis: Did you know that? Wyndham, and the three before her.'
     - 'Maelis: Every one of them died tired.'
     - 'Maelis: Every Sovereign since Maren has died tired.'
-    - 'Maelis: They come to the Festival young and strong, and ten years later they''re
-      old men at fifty, and nobody asks why, because the Accord says it''s the weight
+    - 'Maelis: They come to the Festival young and strong, and ten years later they''re old men at fifty, and nobody asks why, because the Accord says it''s the weight
       of the office.'
-    - '\pf[MAELIS,smug,,Queen Maelis (garden)]Maelis: It''s a very heavy office, apparently.
-      Heavier than mine.'
+    - '\pf[MAELIS,smug,,Queen Maelis (garden)]Maelis: It''s a very heavy office, apparently. Heavier than mine.'
     - 'Maelis: I''m eighty-two and I can still climb my own stairs.'
-    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: So ask yourself, little colourless
-      thing, why the Accord needs a new champion so badly this year.'
+    - '\pf[MAELIS,neutral,,Queen Maelis (garden)]Maelis: So ask yourself, little colourless thing, why the Accord needs a new champion so badly this year.'
     - 'Maelis: And why its Sovereign looks at you the way he did on my chapel steps.'
     - 'Maelis: Then come and tell me what you find out. I''ll pay well.'
     - 'Maelis: I always pay well. It''s how I''ve outlived everyone who didn''t.'
-    - var:
-      - CH10_STEP
-      - 11
+    - var: [CH10_STEP, 11]
     trigger: touch
     move: fixed
     cond:
-      var:
-      - CH10_STEP
-      - 10
+      var: [CH10_STEP, 10]
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH10_STEP
-      - 11
+      var: [CH10_STEP, 11]
     through: true
-  at:
-  - 24
-  - 25
+  at: [24, 25]
   story: ch10
 - type: event
   name: 'Quest: Gerald'
-  at:
-  - 39
-  - 29
+  at: [39, 29]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
+  - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:TRIAL_EL_GERALD)
+    - {script: 'pf_trial_talk(:TRIAL_EL_GERALD)'}
 raw: data/raw/682.npy

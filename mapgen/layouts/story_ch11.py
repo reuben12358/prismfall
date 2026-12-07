@@ -228,7 +228,7 @@ def events_301():
 def bench_pages(spec_events, name):
     e = next(e for e in spec_events if e.get('name') == name)
     own = {k: v for k, v in e['pages'][0].items() if k != 'story'}
-    sleep = page([IF('pfm_get(:ch11_night) || $game_switches[@@CH11_THAW]', own['commands'],
+    sleep = page([IF('!!(pfm_get(:ch11_night) || $game_switches[@@CH11_THAW])', own['commands'],
                      [{'choices': ['Rest here tonight.', 'Not yet.'], 'cancel': 2,
                        'branches': [RED_AND_CLIMBING, []]}])])
     return [dict(copy.deepcopy(own)), dict(sleep, cond=V(4)), dict(copy.deepcopy(own), cond=V(5))]

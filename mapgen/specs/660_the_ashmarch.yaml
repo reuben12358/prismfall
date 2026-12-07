@@ -387,10 +387,10 @@ events:
     - {waitmove: true}
     - {wait: 20}
     - var: [CH9_STEP, 1]
-    - {script: "$PokemonGlobal.pf_quests.delete(:ch6_eighteen_roads) rescue nil\nif !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"Earn the eighth badge in Ironreach,\
-        \ down the Long Drop into Nadir.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"Earn the eighth badge in Ironreach, down the Long Drop into Nadir.\"\
-        \n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — Earn the eighth badge in Ironreach, down the Long Drop into Nadir.\"\
-        ))\nend"}
+    - {script: "$PokemonGlobal.pf_quests.delete(:ch6_eighteen_roads) rescue nil\nif !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"Attend the Iron Conclave in\
+        \ Ironreach and reunite with Warden Kaito, down the Long Drop into Nadir.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"Attend the Iron Conclave\
+        \ in Ironreach and reunite with Warden Kaito, down the Long Drop into Nadir.\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen\
+        \ Roads\\\" — Attend the Iron Conclave in Ironreach and reunite with Warden Kaito, down the Long Drop into Nadir.\"))\nend"}
     - selfswitch: [A, true]
     trigger: autorun
     move: fixed

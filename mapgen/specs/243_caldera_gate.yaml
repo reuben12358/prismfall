@@ -387,10 +387,11 @@ events:
           - {opacity: 255}
           wait: true
       - 'Hearthguild Smith: The Warden''s put a second grille on the Stone. And a third. He''s making a fourth. We''ve told him that''s enough grilles.'
-    - {script: "$PokemonGlobal.pf_quests.delete(:ch6_eighteen_roads) rescue nil\nif !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"Earn the eighth badge in Ironreach.\
-        \ West out of Ashkaar, along the Ashmarch and down the Long Drop.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text] = \"Earn the eighth badge in Ironreach.\
-        \ West out of Ashkaar, along the Ashmarch and down the Long Drop.\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" —\
-        \ Earn the eighth badge in Ironreach. West out of Ashkaar, along the Ashmarch and down the Long Drop.\"))\nend"}
+    - {script: "$PokemonGlobal.pf_quests.delete(:ch6_eighteen_roads) rescue nil\nif !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"Attend the Iron Conclave in\
+        \ Ironreach and reunite with Warden Kaito. West out of Ashkaar, along the Ashmarch and down the Long Drop.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text]\
+        \ = \"Attend the Iron Conclave in Ironreach and reunite with Warden Kaito. West out of Ashkaar, along the Ashmarch and down the Long Drop.\"\n  pbMessage(\"\
+        \\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — Attend the Iron Conclave in Ironreach and reunite with Warden Kaito. West out of Ashkaar,\
+        \ along the Ashmarch and down the Long Drop.\"))\nend"}
     - var: [CH8_STEP, 10]
     - var: [STORY_CHAPTER, 9]
     trigger: autorun

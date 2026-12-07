@@ -202,7 +202,7 @@ tr.quest(:PG_TYPENULL, {
         :else => ["The NULL CRADLE KEY turns in the Black Site door. It has been waiting to."] },
       { :accept => true }, { :step => :raid }],
     :raid => [
-      { :map => "Quent's automated security: the corridor fights are the map's own trainers (PBS pending). Kestrel walks in beside you unless KESTREL_LOST." },
+      { :script => pg_bout.call([[:MERIDIAN_AGENT_M, "Cipher", 22], [:MERIDIAN_AGENT_F, "Vex", 22]], field: :FACTORY) },
       "The last shutter grinds up. The cradle room is exactly as cold as you remember.",
       { :step => :null }],
     :cradle => [

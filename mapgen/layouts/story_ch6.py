@@ -502,7 +502,7 @@ ARENA_WIN = [
     N('Sahar', "It sings. ...Of course it does."),
     N('Sahar', "Everything you carry is strange, isn't it."),
     S('pbReceiveItem(:TM83)'),
-    N('Sahar', "Bulldoze. Shake the ground, slow whatever's standing on it. And that badge means Pokémon up to level thirty-five will heed you."),
+    N('Sahar', "Bulldoze. Shake the ground, slow whatever's standing on it. And that badge means Pokémon up to level fifty-two will heed you."),
     N('Sahar', "My excavators will teach yours Strength."),
     N('Sahar', "They've been waiting for an excuse."),
     IF('$game_switches[325]', [say('SAHAR', "I buried that. The sand dug it up. I'd rather not argue with sand twice.", 'Warden Sahar')]),

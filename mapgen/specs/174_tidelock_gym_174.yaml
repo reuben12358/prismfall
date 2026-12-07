@@ -61,7 +61,7 @@ events:
         - 'Marisol: Never went to chapel in his life.'
         - {script: 'pbReceiveItem(:TM03)'}
         - '\pf[MARISOL,happy,,Marisol]Marisol: Water Pulse. Hits like a wave, leaves ''em seasick.'
-        - 'Marisol: And that badge is the Guild''s word, and the Accord''s, that Pokémon up to level twenty-seven will heed you.'
+        - 'Marisol: And that badge is the Guild''s word, and the Accord''s, that Pokémon up to level forty-four will heed you.'
         - 'Marisol: Come up on the quay. I''m buying you an eel.'
         - 'Marisol: I''m buying the whole quay an eel.'
         - var: [CH4_STEP, 6]

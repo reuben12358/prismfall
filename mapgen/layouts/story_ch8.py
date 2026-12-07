@@ -417,7 +417,7 @@ LEAVING = [   # 243, CH8_STEP 9 -> 10
     IF('pf_choice(:ch8_lightstone) == :hearthguild', [
         MV('Gate rider', show('NPC 25', 2)),
         N('Hearthguild Smith', "The Warden's put a second grille on the Stone. And a third. He's making a fourth. We've told him that's enough grilles.")]),
-    QUEST('Earn the eighth badge in Ironreach. West out of Ashkaar, along the Ashmarch and down the Long Drop.'),
+    QUEST('Attend the Iron Conclave in Ironreach and reunite with Warden Kaito. West out of Ashkaar, along the Ashmarch and down the Long Drop.'),
     {'var': [STEP, 10]}, {'var': ['STORY_CHAPTER', 9]}]
 
 

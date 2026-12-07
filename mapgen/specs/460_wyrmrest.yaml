@@ -1236,4 +1236,39 @@ events:
     move: fixed
     commands:
     - script: pf_trial_talk(:TRIAL_AS_DRAGONSWORN)
+- name: 'Ch19: Sigrun on the Wall (Weighed)'
+  pages:
+  - graphic:
+      sprite: SIGRUN
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - '\pf[SIGRUN,neutral,,Sigrun Ashfall]Sigrun: My Salamence weighs every newcomer
+      on the pass by how fast they flinch. You didn''t blink.'
+    - '\pf[SIGRUN,happy,,Sigrun Ashfall]Sigrun: Meet me by the Draco Brazier in the
+      Wyrmscar Rift. Speak your oath plainly — fire knows a lie.'
+    - script: $game_variables[140] = 2 if $game_variables[140] < 2; $game_variables[102]
+        = 19 if $game_variables[102] < 19
+  type: event
+  at:
+  - 43
+  - 35
+- name: 'Ch19: Front Courier (Night Flight to Dry Tide)'
+  pages:
+  - graphic:
+      sprite: NPC 25
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - 'Ashkaar Courier: Warden Sigrun! The Dry Tide broke an hour ago — both armies
+      are marching onto the Glass Dunes at dawn!'
+    - '\pf[SIGRUN,angry,,Sigrun Ashfall]Sigrun: Then we fly tonight. Meet me at the
+      Bone-Carters'' Camp on the Dry Tide before the first horn blows!'
+    - script: $game_variables[140] = 5 if $game_variables[140] < 5
+  type: event
+  at:
+  - 40
+  - 34
 raw: data/raw/460.npy

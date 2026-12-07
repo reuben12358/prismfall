@@ -740,4 +740,103 @@ events:
     move: fixed
     commands:
     - script: pf_trial_talk(:TRIAL_CR_DELEGATION_DISPUTE)
+- name: 'Ch20: Day 1 Opening Ceremony Herald'
+  pages:
+  - graphic:
+      sprite: NPC 17
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - 'Ceremony Herald: Eighteen Wardens, eighteen Plates, and sixteen contenders
+      under one sky! The Festival of Champions is open!'
+    - script: $game_switches[156] = true; $game_variables[141] = 2 if $game_variables[141]
+        < 2
+  type: event
+  at:
+  - 31
+  - 21
+- name: 'Ch20: Day 2 Round of 16 (Juno J4 / Dynamic Draw)'
+  pages:
+  - graphic:
+      sprite: JUNO
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - '\pf[JUNO,happy,,Juno Hale]Juno: Round of Sixteen! Level 95 — no holding back,
+      just like we promised on the dock!'
+    - if: 'Prismfall.rival_battle(:RIVAL_JUNO, "Juno", 4, field: :PRISM_ARENA)'
+      then:
+      - '\pf[JUNO,happy,,Juno Hale]Juno: You''re through to the Quarterfinals! Meet
+        me in the Memorial Garden Court when you catch your breath.'
+      - script: $game_variables[141] = 3 if $game_variables[141] < 3
+  type: event
+  at:
+  - 28
+  - 20
+- name: 'Ch20: Day 3 Envoy Okoro & Wenlows Empty Seat'
+  pages:
+  - graphic:
+      sprite: CORVIN
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - '\pf[CORVIN,sad,,Corvin Mott]Corvin: I left the chair beside me empty, with
+      Wenlow''s tin on the sill. He''d have loved the pavilions.'
+    - 'Envoy Delphine Okoro: Foreign delegations are watching Velmora''s Festival
+      closely. Tell me honestly — is the Accord united or fracturing?'
+    - choices:
+      - Share the full truth so foreign eyes watch Voss.
+      - Keep Velmora's fractures private until the Final ends.
+      cancel: 1
+      branches:
+      - - script: pf_choose(:ch20_envoy, :truth)
+        - 'Envoy Okoro: Then my dispatches go out tonight. Voss won''t act in the
+          dark.'
+      - - script: pf_choose(:ch20_envoy, :private)
+        - 'Envoy Okoro: Diplomatic — I''ll watch the Finals closely myself.'
+    - script: $game_variables[141] = 5 if $game_variables[141] < 5
+  type: event
+  at:
+  - 30
+  - 20
+- name: 'Ch20: Day 5 Corvin Warning (The Good Tea)'
+  pages:
+  - graphic:
+      sprite: CORVIN
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - '\pf[CORVIN,sad,,Corvin Mott]Corvin: Listen carefully. I just examined Sovereign
+      Valen — the crystal has already passed his collarbone.'
+    - '\pf[CORVIN,angry,,Corvin Mott]Corvin: Whatever happens in the Final, he is
+      burning himself to hold the Plates steady. Go to the Night of Masques, then
+      answer his summons.'
+    - script: $game_variables[141] = 7 if $game_variables[141] < 7
+  type: event
+  at:
+  - 32
+  - 20
+- name: 'Ch20: Day 6 Semifinal (Kestrel K8)'
+  pages:
+  - graphic:
+      sprite: KESTREL
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - '\pf[KESTREL,neutral,,Kestrel Vane]Kestrel: Day Six. Semifinal. Everything from
+      Ferrow''s Landing to the Archive led right here — show me everything!'
+    - if: 'Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 8, field: :PRISM_ARENA)'
+      then:
+      - '\pf[KESTREL,happy,,Kestrel Vane]Kestrel: ...You beat me fair. Take Morwen''s
+        letter — and win tomorrow for both of us.'
+      - script: $game_variables[141] = 14 if $game_variables[141] < 14
+  type: event
+  at:
+  - 28
+  - 22
 raw: data/raw/499.npy

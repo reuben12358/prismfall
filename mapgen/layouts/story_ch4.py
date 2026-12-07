@@ -1037,7 +1037,7 @@ MARISOL_GYM = [
         N('Marisol', "Never went to chapel in his life."),
         S('pbReceiveItem(:TM03)'),
         P('MARISOL', 'happy', "Water Pulse. Hits like a wave, leaves 'em seasick.", '', 'Marisol'),
-        N('Marisol', "And that badge is the Guild's word, and the Accord's, that Pokémon up to level twenty-seven will heed you."),
+        N('Marisol', "And that badge is the Guild's word, and the Accord's, that Pokémon up to level forty-four will heed you."),
         N('Marisol', "Come up on the quay. I'm buying you an eel."),
         N('Marisol', "I'm buying the whole quay an eel."),
         {'var': [STEP, 6]}, {'selfswitch': ['A', True]},

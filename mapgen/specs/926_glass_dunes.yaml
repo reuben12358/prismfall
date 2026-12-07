@@ -1,4 +1,3 @@
-# The Glass Dunes (926). WRITTEN BY layouts/war_craft.py (Wave 9) - edit that script.
 id: 926
 name: The Glass Dunes
 parent: 0
@@ -7,207 +6,333 @@ metadata:
   Outdoor: true
   ShowArea: true
   BattleBack: field
-  MapPosition: [0, 13, 15]
+  MapPosition:
+  - 0
+  - 13
+  - 15
 rubric: true
 yards_ok: true
 biome: desert
 field: DESERT
-tone: [6, 10, 4, 14]
-fog: {name: prismfall_seamist, opacity: 30, blend: 0, zoom: 200, sx: 1, sy: 0}
+tone:
+- 6
+- 10
+- 4
+- 14
+fog:
+  name: prismfall_seamist
+  opacity: 30
+  blend: 0
+  zoom: 200
+  sx: 1
+  sy: 0
 gates:
 - name: The crest (only from the Steamline)
   from:
-  - [56, 31]
-  - [7, 3]
-  - [51, 3]
+  - - 56
+    - 31
+  - - 7
+    - 3
+  - - 51
+    - 3
   sealed:
-  - [30, 4]
-  - [30, 6]
+  - - 30
+    - 4
+  - - 30
+    - 6
 connections:
-- {dir: N, offset: 0, to: 925, to_offset: 2}
-- {dir: E, offset: 30, to: 930, to_offset: 15}
+- dir: N
+  offset: 0
+  to: 925
+  to_offset: 2
+- dir: E
+  offset: 30
+  to: 930
+  to_offset: 15
 walk_from:
-- [30, 1]
-- [58, 32]
+- - 30
+  - 1
+- - 58
+  - 32
 raw: data/raw/926.npy
 tileset: 56
 events:
 - type: warp
   name: To the Rimed Sands
-  at: [7, 1]
+  at:
+  - 7
+  - 1
   link: WAR_RIMED_DUNES
-  arrive: [7, 2, down]
+  arrive:
+  - 7
+  - 2
+  - down
 - type: warp
   name: To the Siege Camp
-  at: [51, 1]
+  at:
+  - 51
+  - 1
   link: WAR_CAMP_DUNES
-  arrive: [51, 2, down]
+  arrive:
+  - 51
+  - 2
+  - down
 - type: event
   name: The legend
-  at: [30, 2]
+  at:
+  - 30
+  - 2
   pages:
   - commands: []
-  - cond: {switch: WAR_SIDE_MID}
+  - cond:
+      switch: WAR_SIDE_MID
     trigger: action
     commands: &id001
     - if: '!pfm?(:war_partner_done)'
       then:
-      - {script: 'pfm_shake(2, 6, 12)'}
-      - The ground is shaking. Over the sea the clouds are turning the wrong way. Not yet.
+      - script: pfm_shake(2, 6, 12)
+      - The ground is shaking. Over the sea the clouds are turning the wrong way.
+        Not yet.
       - 'The lines first: the side you did not choose is between you and the crest.'
       else:
       - if: pfm?(:war_battle_done)
-        then: ['The glass hums underfoot, quietly. It is over.']
+        then:
+        - The glass hums underfoot, quietly. It is over.
         else:
-        - {script: "legend = (pf_choice(:war_legend) rescue nil)\nif legend != :neither\n  Prismfall::Bosses.wild_battle($game_switches[605] ? :KYOGRE_GLASS_DUNES\
-            \ : :RESHIRAM_GLASS_DUNES)\nend"}
-        - if: ((pf_choice(:war_legend) rescue nil) == :neither) || ((Prismfall::Bosses.last_result || {})[:result] == :turned_back)
+        - script: "legend = (pf_choice(:war_legend) rescue nil)\nif legend != :neither\n\
+            \  Prismfall::Bosses.wild_battle($game_switches[605] ? :KYOGRE_GLASS_DUNES\
+            \ : :RESHIRAM_GLASS_DUNES)\nend"
+        - if: ((pf_choice(:war_legend) rescue nil) == :neither) || ((Prismfall::Bosses.last_result
+            || {})[:result] == :turned_back)
           then:
-          - {script: 'Prismfall::Cutscene.play(:WAR_CLIMAX) rescue nil'}
-          - {script: 'pfm_set(:war_battle_done)'}
+          - script: Prismfall::Cutscene.play(:WAR_CLIMAX) rescue nil
+          - script: pfm_set(:war_battle_done)
           else:
-          - {script: 'pfm_shake(3, 8, 14)'}
+          - script: pfm_shake(3, 8, 14)
           - It wheels away over the flood and comes round again. The crest shakes.
-  - cond: {switch: WAR_SIDE_ASH}
+  - cond:
+      switch: WAR_SIDE_ASH
     trigger: action
     commands: *id001
-  - cond: {switch: WAR_SIDE_ISE}
+  - cond:
+      switch: WAR_SIDE_ISE
     trigger: action
     commands: *id001
 - type: event
   name: Goat-path
-  at: [30, 46]
+  at:
+  - 30
+  - 46
   pages:
   - trigger: action
     commands:
     - if: pfm?(:war_battle_done)
       then:
       - A goat-path up the sandstone to the mesa, where Meridian's white tents stand.
-      - {se: Door exit}
-      - transfer: {map: 929, x: 17, y: 26, dir: up}
-      else: ['A goat-path up the sandstone mesa. Meridian guards in white at the top, with brass glasses on everything. "Observers only."']
+      - se: Door exit
+      - transfer:
+          map: 929
+          x: 17
+          y: 26
+          dir: up
+      else:
+      - A goat-path up the sandstone mesa. Meridian guards in white at the top, with
+        brass glasses on everything. "Observers only."
 - type: event
   name: War front
-  at: [0, 0]
+  at:
+  - 0
+  - 0
   pages:
   - trigger: parallel
     commands:
-    - {script: 'c = (pf_choice(:war_climax) rescue nil)
+    - script: 'c = (pf_choice(:war_climax) rescue nil)
 
         $game_switches[605] = (c == :back_ashkaar)
 
         $game_switches[606] = (c == :back_isenmar)
 
-        $game_switches[607] = (c == :stand_between)'}
-    - {wait: 60}
+        $game_switches[607] = (c == :stand_between)'
+    - wait: 60
 - type: sign
   name: Field marker
-  at: [27, 1]
-  text: THE CREST. Below it, the caravan road and the wells. Above it, everything else.
+  at:
+  - 27
+  - 1
+  text: THE CREST. Below it, the caravan road and the wells. Above it, everything
+    else.
   post: false
 - type: event
   name: Caravan well
-  at: [36, 33]
+  at:
+  - 36
+  - 33
   pages:
   - trigger: action
     commands:
-    - 'A caravan well between the lines. A white ribbon on the sweep: the bone-carters'' sign. No blood at a well. Both armies keep that.'
-    - choices: [Step into the Caravan Well clearing, Stay on the dunes]
+    - 'A caravan well between the lines. A white ribbon on the sweep: the bone-carters''
+      sign. No blood at a well. Both armies keep that.'
+    - choices:
+      - Step into the Caravan Well clearing
+      - Stay on the dunes
       cancel: 1
       branches:
-      - - {se: Door enter}
-        - transfer: {map: 931, x: 10, y: 14, dir: up}
+      - - se: Door enter
+        - transfer:
+            map: 931
+            x: 10
+            y: 14
+            dir: up
       - []
 - type: event
   name: 'Caravan well '
-  at: [18, 26]
+  at:
+  - 18
+  - 26
   pages:
   - trigger: action
-    commands: ['The second well, its bucket gone, its rope cut. Someone has left a full waterskin on the rim for whoever comes next.']
+    commands:
+    - The second well, its bucket gone, its rope cut. Someone has left a full waterskin
+      on the rim for whoever comes next.
 - type: event
   name: Bone-carters' banner
-  at: [40, 9]
+  at:
+  - 40
+  - 9
   pages:
   - trigger: action
-    commands: ['The bone-carters'' white banner on the crest''s east shoulder. Under it, a tally-stick for every soldier carried off the sand. Both armies'' names.']
+    commands:
+    - The bone-carters' white banner on the crest's east shoulder. Under it, a tally-stick
+      for every soldier carried off the sand. Both armies' names.
 - type: event
   name: Wrecked sled
-  at: [10, 18]
+  at:
+  - 10
+  - 18
   pages:
   - trigger: action
-    commands: ['An Isenmar sled-fort, overturned, its runners in the air, burnt to the iron on the eastern side.']
+    commands:
+    - An Isenmar sled-fort, overturned, its runners in the air, burnt to the iron
+      on the eastern side.
 - type: event
   name: The frozen wave
-  at: [7, 9]
+  at:
+  - 7
+  - 9
   pages:
   - trigger: action
-    commands: ['A wave, taller than a house, standing on dry sand. It broke over the dunes at noon and the ice caught it before it landed.', 'Inside the curl the
-        light is green. Something small and silver is frozen in it, mid-leap. A Feebas, maybe.']
+    commands:
+    - A wave, taller than a house, standing on dry sand. It broke over the dunes at
+      noon and the ice caught it before it landed.
+    - Inside the curl the light is green. Something small and silver is frozen in
+      it, mid-leap. A Feebas, maybe.
 - type: event
   name: The causeway
-  at: [13, 22]
+  at:
+  - 13
+  - 22
   pages:
   - trigger: action
-    commands: ['Where the caravan road crosses the flood the sand has run to glass a yard thick: the only dry way over the water for a mile.']
+    commands:
+    - 'Where the caravan road crosses the flood the sand has run to glass a yard thick:
+      the only dry way over the water for a mile.'
 - type: event
   name: Steaming pool
-  at: [24, 21]
+  at:
+  - 24
+  - 21
   pages:
   - trigger: action
-    commands: ['Flood water in a basin of glass, still too hot to touch. It hisses where the edge is thinnest.']
+    commands:
+    - Flood water in a basin of glass, still too hot to touch. It hisses where the
+      edge is thinnest.
 - type: event
   name: Broken trebuchet
-  at: [38, 18]
+  at:
+  - 38
+  - 18
   pages:
   - trigger: action
-    commands: ['An Ashkaar trebuchet, its arm snapped clean. The far side of it has run like candle wax and set hard as green glass.']
+    commands:
+    - An Ashkaar trebuchet, its arm snapped clean. The far side of it has run like
+      candle wax and set hard as green glass.
 - type: event
   name: Bone-carter
-  at: [31, 35]
+  at:
+  - 31
+  - 35
   pages:
-  - graphic: {sprite: NPC 27, dir: left}
+  - graphic:
+      sprite: NPC 27
+      dir: left
     trigger: action
     move: fixed
-    commands: ['Bone-carter: We carry them out. Whose they were doesn''t matter. Whose they are now does: Ossaria''s. Tomb-law.']
+    commands:
+    - 'Bone-carter: We carry them out. Whose they were doesn''t matter. Whose they
+      are now does: Ossaria''s. Tomb-law.'
 - type: event
   name: Ashkaar straggler
-  at: [54, 27]
+  at:
+  - 54
+  - 27
   pages:
-  - graphic: {sprite: NPC 21, dir: left}
+  - graphic:
+      sprite: NPC 21
+      dir: left
     trigger: action
     move: fixed
-    commands: ['Ashkaar straggler: The palisade burnt from the inside. Our own fire. Reshiram doesn''t take sides; it takes everything.']
+    commands:
+    - 'Ashkaar straggler: The palisade burnt from the inside. Our own fire. Reshiram
+      doesn''t take sides; it takes everything.'
 - type: event
   name: Isenmar straggler
-  at: [6, 40]
+  at:
+  - 6
+  - 40
   pages:
-  - graphic: {sprite: NPC 11, dir: right}
+  - graphic:
+      sprite: NPC 11
+      dir: right
     trigger: action
     move: fixed
-    commands: ['Isenmar straggler: The sea came over the dunes like it had somewhere to be. We built the trench to keep fire out. Not water.']
+    commands:
+    - 'Isenmar straggler: The sea came over the dunes like it had somewhere to be.
+      We built the trench to keep fire out. Not water.'
 - type: item
-  at: [22, 35]
+  at:
+  - 22
+  - 35
   item: FULLRESTORE
 - type: item
-  at: [2, 43]
+  at:
+  - 2
+  - 43
   item: STARDUST
   hidden: true
   name: HiddenItem (dunes)
 - type: item
-  at: [38, 4]
+  at:
+  - 38
+  - 4
   item: BIGNUGGET
   hidden: true
   name: HiddenItem (the crest)
 - type: item
-  at: [55, 18]
+  at:
+  - 55
+  - 18
   item: HYPERPOTION
 - type: item
-  at: [7, 14]
+  at:
+  - 7
+  - 14
   item: NEVERMELTICE
   hidden: true
   name: HiddenItem (behind the wave)
 - type: item
-  at: [58, 46]
+  at:
+  - 58
+  - 46
   item: MAXREVIVE
 - type: event
   name: The line across the dunes (Ch15)
@@ -216,67 +341,149 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - if: '((pfm_get(:ch15_convoy) == :dunes && $game_variables[@@CH15_STEP] == 0) ? true : false)'
+    - if: '((pfm_get(:ch15_convoy) == :dunes && $game_variables[@@CH15_STEP] == 0)
+        ? true : false)'
       then:
-      - selfswitch: [A, true]
+      - selfswitch:
+        - A
+        - true
       else:
-      - {wait: 10}
+      - wait: 10
     trigger: parallel
     move: fixed
     through: true
     cond:
-      var: [STORY_CHAPTER, 15]
+      var:
+      - STORY_CHAPTER
+      - 15
   - commands:
-    - selfswitch: [A, false]
-    - {script: 'pfm_cast({ "Caravan-mother (dunes)" => ["NPC 04", 55, 30, 4], "Dunes sledge 1" => ["pf_minecart", 58, 30, 4], "Dunes sledge 2" => ["pf_minecart",
-        59, 30, 4], "Dunes sledge 3" => ["pf_minecart", 60, 30, 4] })'}
+    - selfswitch:
+      - A
+      - false
+    - script: pfm_cast({ "Caravan-mother (dunes)" => ["NPC 04", 55, 30, 4], "Dunes
+        sledge 1" => ["pf_minecart", 58, 30, 4], "Dunes sledge 2" => ["pf_minecart",
+        59, 30, 4], "Dunes sledge 3" => ["pf_minecart", 60, 30, 4] })
     - move:
         who: player
         route:
-        - {script: 'moveto(57, 30)'}
+        - script: moveto(57, 30)
         - turn_left
         wait: true
-    - {script: pfm_fade_in(20)}
-    - {script: 'pbSEPlay("Anim/Wind1", 50, 80) rescue nil'}
+    - script: pfm_fade_in(20)
+    - script: pbSEPlay("Anim/Wind1", 50, 80) rescue nil
     - move:
         who: Caravan-mother (dunes)
-        route: [left, left, left, left, left, left, left, left, left, left, left, left]
+        route:
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
         wait: false
     - move:
         who: Dunes sledge 1
-        route: [wait 4, left, left, left, left, left, left, left, left, left, left, left, left]
+        route:
+        - wait 4
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
         wait: false
     - move:
         who: Dunes sledge 2
-        route: [wait 8, left, left, left, left, left, left, left, left, left, left, left, left]
+        route:
+        - wait 8
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
         wait: false
     - move:
         who: Dunes sledge 3
-        route: [wait 12, left, left, left, left, left, left, left, left, left, left, left, left]
+        route:
+        - wait 12
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
         wait: false
     - move:
         who: player
-        route: [left, left, left, left, left, left, left, left, left, left, left, left]
+        route:
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
+        - left
         wait: true
-    - {waitmove: true}
-    - {script: 'pfm_set(:ch15_convoy, :marker)'}
-    - {script: pfm_fade_out(16)}
-    - {script: 'pfm_cast({ "Caravan-mother (dunes)" => ["", 0, 0, 2], "Dunes sledge 1" => ["", 0, 0, 2], "Dunes sledge 2" => ["", 0, 0, 2], "Dunes sledge 3" => ["",
-        0, 0, 2] })'}
-    - transfer: {map: 925, x: 22, y: 15, dir: left}
+    - waitmove: true
+    - script: pfm_set(:ch15_convoy, :marker)
+    - script: pfm_fade_out(16)
+    - script: pfm_cast({ "Caravan-mother (dunes)" => ["", 0, 0, 2], "Dunes sledge
+        1" => ["", 0, 0, 2], "Dunes sledge 2" => ["", 0, 0, 2], "Dunes sledge 3" =>
+        ["", 0, 0, 2] })
+    - transfer:
+        map: 925
+        x: 22
+        y: 15
+        dir: left
     trigger: autorun
     move: fixed
-    cond: {self: A}
-  - commands: []
-    trigger: action
-    move: fixed
-    cond: {self: B}
+    cond:
+      self: A
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var: [CH15_STEP, 1]
-  at: [2, 0]
+      self: B
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - CH15_STEP
+      - 1
+  at:
+  - 2
+  - 0
   story: ch15
 - type: event
   name: The caravan well (exchange)
@@ -287,36 +494,45 @@ events:
   - commands:
     - if: '((pfm_get(:ch15_taken) == :exchange) ? true : false)'
       then:
-      - selfswitch: [A, true]
+      - selfswitch:
+        - A
+        - true
       else:
-      - {wait: 10}
+      - wait: 10
     trigger: parallel
     move: fixed
     through: true
     cond:
-      var: [CH15_STEP, 9]
+      var:
+      - CH15_STEP
+      - 9
   - commands:
-    - selfswitch: [B, true]
-    - {script: 'pfm_set(:ch15_taken, :done)'}
+    - selfswitch:
+      - B
+      - true
+    - script: pfm_set(:ch15_taken, :done)
     - move:
         who: player
         route:
-        - {script: 'moveto(36, 35)'}
+        - script: moveto(36, 35)
         - turn_up
         wait: true
-    - {script: 'pfm_cast({ "Elder Ossa (well)" => ["NPC 10", 34, 32, 2], "Zainab (well)" => ["NPC 23", 37, 32, 2], "The Dominar''s nephew" => ["trainer_ASHKAAR_SOLDIER_M",
-        31, 33, 6], "Isenmar rider (well)" => ["trainer_ISENMAR_SOLDIER_M", 30, 33, 6], "Anja (well)" => ["ANJA", 41, 33, 4], "Ashkaar rider (well)" => ["trainer_ASHKAAR_OFFICER",
-        42, 33, 4] })'}
-    - {script: 'pfm_tone(40, 10, -20, 30, 0)'}
-    - {script: pfm_fade_in(30)}
-    - {script: 'pfm_tone(40, 10, -20, 30, 20)'}
-    - 'Zainab: No blood at a well. That''s the oldest law in the sand, older than both your crowns. Walk them across. Slowly.'
+    - script: pfm_cast({ "Elder Ossa (well)" => ["NPC 10", 34, 32, 2], "Zainab (well)"
+        => ["NPC 23", 37, 32, 2], "The Dominar's nephew" => ["trainer_ASHKAAR_SOLDIER_M",
+        31, 33, 6], "Isenmar rider (well)" => ["trainer_ISENMAR_SOLDIER_M", 30, 33,
+        6], "Anja (well)" => ["ANJA", 41, 33, 4], "Ashkaar rider (well)" => ["trainer_ASHKAAR_OFFICER",
+        42, 33, 4] })
+    - script: pfm_tone(40, 10, -20, 30, 0)
+    - script: pfm_fade_in(30)
+    - script: pfm_tone(40, 10, -20, 30, 20)
+    - 'Zainab: No blood at a well. That''s the oldest law in the sand, older than
+      both your crowns. Walk them across. Slowly.'
     - 'Zainab: I''m writing this down.'
     - move:
         who: The Dominar's nephew
         route:
         - through_on
-        - {speed: 2}
+        - speed: 2
         - right
         - right
         - right
@@ -326,44 +542,67 @@ events:
         who: Anja (well)
         route:
         - through_on
-        - {speed: 2}
+        - speed: 2
         - left
         - left
         - left
         - left
         wait: true
-    - {waitmove: true}
-    - {wait: 40}
+    - waitmove: true
+    - wait: 40
     - move:
         who: The Dominar's nephew
-        route: [right, right, right, right, right]
+        route:
+        - right
+        - right
+        - right
+        - right
+        - right
         wait: false
-    - {wait: 10}
-    - {script: 'pfm_face("Anja (well)", :player)'}
-    - '\pf[ANJA,neutral,,Anja (well)]Anja: That''s the first time those two crowns have agreed on anything since AF 290.'
+    - wait: 10
+    - script: pfm_face("Anja (well)", :player)
+    - '\pf[ANJA,neutral,,Anja (well)]Anja: That''s the first time those two crowns
+      have agreed on anything since AF 290.'
     - 'Anja: Write that down too.'
     - move:
         who: Anja (well)
-        route: [left, left, left, left, left]
+        route:
+        - left
+        - left
+        - left
+        - left
+        - left
         wait: true
-    - {script: pfm_fade_out(20)}
-    - {script: 'pfm_cast({ "Elder Ossa (well)" => ["", 0, 0, 2], "Zainab (well)" => ["", 0, 0, 2], "The Dominar''s nephew" => ["", 0, 0, 2], "Anja (well)" => ["",
-        0, 0, 2], "Isenmar rider (well)" => ["", 0, 0, 2], "Ashkaar rider (well)" => ["", 0, 0, 2] })'}
+    - script: pfm_fade_out(20)
+    - script: pfm_cast({ "Elder Ossa (well)" => ["", 0, 0, 2], "Zainab (well)" =>
+        ["", 0, 0, 2], "The Dominar's nephew" => ["", 0, 0, 2], "Anja (well)" => ["",
+        0, 0, 2], "Isenmar rider (well)" => ["", 0, 0, 2], "Ashkaar rider (well)"
+        => ["", 0, 0, 2] })
     - '\pf[ODESSA,neutral]Odessa: Mail''s mail. People are mail too, if you squint.'
-    - transfer: {map: 380, x: 68, y: 57, dir: right}
+    - transfer:
+        map: 380
+        x: 68
+        y: 57
+        dir: right
     trigger: autorun
     move: fixed
-    cond: {self: A}
-  - commands: []
-    trigger: action
-    move: fixed
-    cond: {self: B}
+    cond:
+      self: A
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var: [CH15_STEP, 10]
-  at: [3, 0]
+      self: B
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var:
+      - CH15_STEP
+      - 10
+  at:
+  - 3
+  - 0
   story: ch15
 - type: event
   name: Caravan-mother (dunes)
@@ -372,7 +611,9 @@ events:
     trigger: action
     move: fixed
     through: true
-  at: [4, 0]
+  at:
+  - 4
+  - 0
   story: ch15
 - type: event
   name: Dunes sledge 1
@@ -381,7 +622,9 @@ events:
     trigger: action
     move: fixed
     through: true
-  at: [5, 0]
+  at:
+  - 5
+  - 0
   story: ch15
 - type: event
   name: Dunes sledge 2
@@ -390,7 +633,9 @@ events:
     trigger: action
     move: fixed
     through: true
-  at: [6, 0]
+  at:
+  - 6
+  - 0
   story: ch15
 - type: event
   name: Dunes sledge 3
@@ -399,7 +644,9 @@ events:
     trigger: action
     move: fixed
     through: true
-  at: [7, 0]
+  at:
+  - 7
+  - 0
   story: ch15
 - type: event
   name: Elder Ossa (well)
@@ -408,7 +655,9 @@ events:
     trigger: action
     move: fixed
     through: true
-  at: [8, 0]
+  at:
+  - 8
+  - 0
   story: ch15
 - type: event
   name: Zainab (well)
@@ -417,7 +666,9 @@ events:
     trigger: action
     move: fixed
     through: true
-  at: [9, 0]
+  at:
+  - 9
+  - 0
   story: ch15
 - type: event
   name: The Dominar's nephew
@@ -426,7 +677,9 @@ events:
     trigger: action
     move: fixed
     through: true
-  at: [10, 0]
+  at:
+  - 10
+  - 0
   story: ch15
 - type: event
   name: Anja (well)
@@ -435,7 +688,9 @@ events:
     trigger: action
     move: fixed
     through: true
-  at: [11, 0]
+  at:
+  - 11
+  - 0
   story: ch15
 - type: event
   name: Isenmar rider (well)
@@ -444,7 +699,9 @@ events:
     trigger: action
     move: fixed
     through: true
-  at: [12, 0]
+  at:
+  - 12
+  - 0
   story: ch15
 - type: event
   name: Ashkaar rider (well)
@@ -453,5 +710,27 @@ events:
     trigger: action
     move: fixed
     through: true
-  at: [13, 0]
+  at:
+  - 13
+  - 0
   story: ch15
+- name: 'Ch19: Glass Dunes WAR-1 Climax'
+  pages:
+  - graphic:
+      sprite: SIGRUN
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - '\pf[SIGRUN,angry,,Sigrun Ashfall]Sigrun: Up on the ridge — the beams are locking!
+      Hold your ground!'
+    - script: pfm_cutscene(:WAR_CLIMAX) if defined?(pfm_cutscene)
+    - script: $game_switches[154] = true; $game_variables[140] = 9 if $game_variables[140]
+        < 9
+    - '\pf[SIGRUN,sad,,Sigrun Ashfall]Sigrun: Both lines lowered their banners. The
+      truce holds — meet the Dominar at Dominar''s Toll before Meridian spins the
+      story.'
+  type: event
+  at:
+  - 30
+  - 24

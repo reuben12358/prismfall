@@ -30,369 +30,216 @@ tileset: 60
 events:
 - type: door
   name: Charwell Pokémon Center Door
-  at:
-  - 22
-  - 15
+  at: [22, 15]
   link: T630_PC
-  arrive:
-  - 22
-  - 16
-  - down
+  arrive: [22, 16, down]
 - type: warp
   name: North to The Leach Canyons 1
-  at:
-  - 35
-  - 0
-  to:
-    map: 621
-    x: 58
-    y: 53
-    dir: up
+  at: [35, 0]
+  to: {map: 621, x: 58, y: 53, dir: up}
   se: Door exit
 - type: warp
   name: North to The Leach Canyons 2
-  at:
-  - 36
-  - 0
-  to:
-    map: 621
-    x: 58
-    y: 53
-    dir: up
+  at: [36, 0]
+  to: {map: 621, x: 58, y: 53, dir: up}
   se: Door exit
 - type: warp
   name: North to The Leach Canyons 3
-  at:
-  - 37
-  - 0
-  to:
-    map: 621
-    x: 58
-    y: 53
-    dir: up
+  at: [37, 0]
+  to: {map: 621, x: 58, y: 53, dir: up}
   se: Door exit
 - type: warp
   name: North to The Leach Canyons 4
-  at:
-  - 38
-  - 0
-  to:
-    map: 621
-    x: 58
-    y: 53
-    dir: up
+  at: [38, 0]
+  to: {map: 621, x: 58, y: 53, dir: up}
   se: Door exit
 - type: warp
   name: North to The Leach Canyons 5
-  at:
-  - 39
-  - 0
-  to:
-    map: 621
-    x: 58
-    y: 53
-    dir: up
+  at: [39, 0]
+  to: {map: 621, x: 58, y: 53, dir: up}
   se: Door exit
 - type: warp
   name: South to Wormwood Lea 1
-  at:
-  - 35
-  - 55
-  to:
-    map: 634
-    x: 38
-    y: 2
-    dir: down
+  at: [35, 55]
+  to: {map: 634, x: 38, y: 2, dir: down}
   se: Door exit
 - type: warp
   name: South to Wormwood Lea 2
-  at:
-  - 36
-  - 55
-  to:
-    map: 634
-    x: 38
-    y: 2
-    dir: down
+  at: [36, 55]
+  to: {map: 634, x: 38, y: 2, dir: down}
   se: Door exit
 - type: warp
   name: South to Wormwood Lea 3
-  at:
-  - 37
-  - 55
-  to:
-    map: 634
-    x: 38
-    y: 2
-    dir: down
+  at: [37, 55]
+  to: {map: 634, x: 38, y: 2, dir: down}
   se: Door exit
 - type: warp
   name: South to Wormwood Lea 4
-  at:
-  - 38
-  - 55
-  to:
-    map: 634
-    x: 38
-    y: 2
-    dir: down
+  at: [38, 55]
+  to: {map: 634, x: 38, y: 2, dir: down}
   se: Door exit
 - type: warp
   name: South to Wormwood Lea 5
-  at:
-  - 39
-  - 55
-  to:
-    map: 634
-    x: 38
-    y: 2
-    dir: down
+  at: [39, 55]
+  to: {map: 634, x: 38, y: 2, dir: down}
   se: Door exit
 - type: event
   name: Charwell Chalk Wall (Trials Board)
-  at:
-  - 32
-  - 37
+  at: [32, 37]
   pages:
   - trigger: action
     commands:
-    - script: "if defined?(pf_trial_board)\n  pf_trial_board(:NADIR)\nelse\n  pbMessage(_INTL(\"\
-        CHARWELL CHALK WALL — Nadir & Leach Borderland Contracts:\\n• CLEAN WATER:\
-        \ Investigate skimmed bone-char filter carts & pack the failing central weir.\"\
-        ))\nend"
+    - {script: "if defined?(pf_trial_board)\n  pf_trial_board(:NADIR)\nelse\n  pbMessage(_INTL(\"CHARWELL CHALK WALL — Nadir & Leach Borderland Contracts:\\n• CLEAN\
+        \ WATER: Investigate skimmed bone-char filter carts & pack the failing central weir.\"))\nend"}
 - type: event
   name: Master Char-Burner (Clean Water)
-  at:
-  - 39
-  - 34
+  at: [39, 34]
   pages:
-  - graphic:
-      sprite: NPC 25
-      dir: down
+  - graphic: {sprite: NPC 25, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_switches[796]\n  pbMessage(_INTL(\"Master Char-Burner: The\
-        \ central filter weir's running clear again — and with the new split chute,\
-        \ even the lower sump families get clean cistern water. Thank you!\"))\nelsif\
-        \ $game_switches[795]\n  pbMessage(_INTL(\"Master Char-Burner: Wait — it was\
-        \ Granny Mara skimming the bone-char carts? For families the Meridian schedule\
-        \ skipped?!\"))\n  ch = pbMessage(_INTL(\"Master Char-Burner: What do we do\
-        \ with the fresh bone-char sack you brought?\"), [\n    _INTL(\"Reroute the\
-        \ weir sluice to share clean water with both!\"),\n    _INTL(\"Pack the main\
-        \ town weir and report the leak.\")\n  ], 1)\n  if ch == 0\n    pbMessage(_INTL(\"\
-        Master Char-Burner: ...Hah! Splitting the weir chute so nobody's skipped.\
-        \ Corvin Mott himself would applaud that!\"))\n  else\n    pbMessage(_INTL(\"\
-        Master Char-Burner: Fair enough — main weir's packed tight, and I'll see Mara's\
-        \ household gets an official barrel ration every week.\"))\n  end\n  pbSEPlay(\"\
-        Mining reveal\", 80, 100) rescue nil\n  pbMessage(_INTL(\"Master Char-Burner:\
-        \ Take this Expert Belt and Full Heal for keeping Charwell's well clean!\"\
-        ))\n  pbReceiveItem(:EXPERTBELT)\n  pbReceiveItem(:FULLHEAL)\n  $game_switches[796]\
-        \ = true\nelse\n  pbMessage(_INTL(\"Master Char-Burner: Ossarian bone-char\
-        \ keeps the River Leach drinkable before it drops toward Elowen and Nadir.\"\
-        ))\n  pbMessage(_INTL(\"Master Char-Burner: Problem is, someone's been skimming\
-        \ our bone-char filter carts over on the east rails! Check the east cart and\
-        \ bring back a spare sack if you can.\"))\nend"
+    - {script: "if $game_switches[796]\n  pbMessage(_INTL(\"Master Char-Burner: The central filter weir's running clear again — and with the new split chute, even\
+        \ the lower sump families get clean cistern water. Thank you!\"))\nelsif $game_switches[795]\n  pbMessage(_INTL(\"Master Char-Burner: Wait — it was Granny\
+        \ Mara skimming the bone-char carts? For families the Meridian schedule skipped?!\"))\n  ch = pbMessage(_INTL(\"Master Char-Burner: What do we do with the\
+        \ fresh bone-char sack you brought?\"), [\n    _INTL(\"Reroute the weir sluice to share clean water with both!\"),\n    _INTL(\"Pack the main town weir and\
+        \ report the leak.\")\n  ], 1)\n  if ch == 0\n    pbMessage(_INTL(\"Master Char-Burner: ...Hah! Splitting the weir chute so nobody's skipped. Corvin Mott\
+        \ himself would applaud that!\"))\n  else\n    pbMessage(_INTL(\"Master Char-Burner: Fair enough — main weir's packed tight, and I'll see Mara's household\
+        \ gets an official barrel ration every week.\"))\n  end\n  pbSEPlay(\"Mining reveal\", 80, 100) rescue nil\n  pbMessage(_INTL(\"Master Char-Burner: Take this\
+        \ Expert Belt and Full Heal for keeping Charwell's well clean!\"))\n  pbReceiveItem(:EXPERTBELT)\n  pbReceiveItem(:FULLHEAL)\n  $game_switches[796] = true\n\
+        else\n  pbMessage(_INTL(\"Master Char-Burner: Ossarian bone-char keeps the River Leach drinkable before it drops toward Elowen and Nadir.\"))\n  pbMessage(_INTL(\"\
+        Master Char-Burner: Problem is, someone's been skimming our bone-char filter carts over on the east rails! Check the east cart and bring back a spare sack\
+        \ if you can.\"))\nend"}
 - type: event
   name: East Bone-Char Filter Cart
-  at:
-  - 60
-  - 34
+  at: [60, 34]
   pages:
   - trigger: action
     commands:
-    - script: "if $game_switches[795]\n  pbMessage(_INTL(\"The east filter cart still\
-        \ smells sharply of kiln-baked bone-char and clean sulfur ash.\"))\nelse\n\
-        \  pbMessage(_INTL(\"You inspect the skimmed east rail cart — fresh charcoal\
-        \ dust leads right to a quiet sump-folk grandmother filling canvas filter\
-        \ bags!\"))\n  pbMessage(_INTL(\"Granny Mara: Don't tell the Meridian water-clerk,\
-        \ dearie... The main cart skips six sump families down by the lower sluice.\
-        \ Here — take a full spare sack of bone-char back to the Master Char-Burner!\"\
-        ))\n  pbSEPlay(\"Item get\", 80, 100) rescue nil\n  pbMessage(_INTL(\"Obtained\
-        \ a fresh sack of Ossarian Bone-Char! Bring it to the Master Char-Burner by\
-        \ the central weir!\"))\n  $game_switches[795] = true\nend"
+    - {script: "if $game_switches[795]\n  pbMessage(_INTL(\"The east filter cart still smells sharply of kiln-baked bone-char and clean sulfur ash.\"))\nelse\n  pbMessage(_INTL(\"\
+        You inspect the skimmed east rail cart — fresh charcoal dust leads right to a quiet sump-folk grandmother filling canvas filter bags!\"))\n  pbMessage(_INTL(\"\
+        Granny Mara: Don't tell the Meridian water-clerk, dearie... The main cart skips six sump families down by the lower sluice. Here — take a full spare sack\
+        \ of bone-char back to the Master Char-Burner!\"))\n  pbSEPlay(\"Item get\", 80, 100) rescue nil\n  pbMessage(_INTL(\"Obtained a fresh sack of Ossarian Bone-Char!\
+        \ Bring it to the Master Char-Burner by the central weir!\"))\n  $game_switches[795] = true\nend"}
 - type: event
   name: Sump-Folk Woman
-  at:
-  - 33
-  - 40
+  at: [33, 40]
   pages:
-  - graphic:
-      sprite: NPC 08
-      dir: right
+  - graphic: {sprite: NPC 08, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - 'Sump-folk Woman: Up top they say Nadir''s dirty.'
-    - 'Sump-folk Woman: Up top''s where the dirt comes FROM, love.'
-    - 'Sump-folk Woman: We just live under the tap.'
+    commands: ['Sump-folk Woman: Up top they say Nadir''s dirty.', 'Sump-folk Woman: Up top''s where the dirt comes FROM, love.', 'Sump-folk Woman: We just live under
+        the tap.']
     story: ch7
 - type: event
   name: Sump-Folk Grandmother (Mara)
-  at:
-  - 62
-  - 35
+  at: [62, 35]
   pages:
-  - graphic:
-      sprite: NPC 17
-      dir: left
+  - graphic: {sprite: NPC 17, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - 'Granny Mara: Clean water shouldn''t belong only to whoever holds a Zenith tariff
-      stamp. Good bone-char belongs to everyone along the Leach.'
+    commands: ['Granny Mara: Clean water shouldn''t belong only to whoever holds a Zenith tariff stamp. Good bone-char belongs to everyone along the Leach.']
 - type: event
   name: Meridian Water Inspector
-  at:
-  - 52
-  - 17
+  at: [52, 17]
   pages:
-  - graphic:
-      sprite: trainer_SCIENTIST
-      dir: down
+  - graphic: {sprite: trainer_SCIENTIST, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - 'Water Inspector: Effluent trace readings from Lumen''s foundry line are up
-      twelve percent this quarter. Charwell''s kilns will need double bone-char batches.'
+    commands: ['Water Inspector: Effluent trace readings from Lumen''s foundry line are up twelve percent this quarter. Charwell''s kilns will need double bone-char
+        batches.']
 - type: event
   name: Kiln Apprentice
-  at:
-  - 49
-  - 17
+  at: [49, 17]
   pages:
-  - graphic:
-      sprite: NPC 21
-      dir: down
+  - graphic: {sprite: NPC 21, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - 'Kiln Apprentice: That towering sulfur-brick hall behind me is the Grand Bone-Char
-      Kiln! You can smell the charred fossils from half a league up the canyon.'
+    commands: ['Kiln Apprentice: That towering sulfur-brick hall behind me is the Grand Bone-Char Kiln! You can smell the charred fossils from half a league up the
+        canyon.']
 - type: event
   name: River-Folk Merchant
-  at:
-  - 30
-  - 43
+  at: [30, 43]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: up
+  - graphic: {sprite: NPC 14, dir: up}
     trigger: action
     move: fixed
-    commands:
-    - 'River Merchant: Trade''s simple in Charwell: Ossaria sends bone-char, Nadir
-      sends scrap iron, and Elowen sends wormwood bitters up from the south meadows!'
+    commands: ['River Merchant: Trade''s simple in Charwell: Ossaria sends bone-char, Nadir sends scrap iron, and Elowen sends wormwood bitters up from the south
+        meadows!']
 - type: event
   name: Kiln Trapinch
-  at:
-  - 47
-  - 17
+  at: [47, 17]
   pages:
-  - graphic:
-      sprite: Followers/TRAPINCH
-      dir: down
+  - graphic: {sprite: Followers/TRAPINCH, dir: down}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/TRAPINCH
+    - {se: Cries/TRAPINCH}
     - Trapinch crunches happily on a cool clinker beside the Grand Bone-Char Kiln.
 - type: event
   name: Filter-Basin Grimer
-  at:
-  - 29
-  - 32
+  at: [29, 32]
   pages:
-  - graphic:
-      sprite: Followers/GRIMER_1
-      dir: right
+  - graphic: {sprite: Followers/GRIMER_1, dir: right}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/GRIMER_1
-    - Alolan Grimer happily laps iridescent sludge off the intake grate before it
-      hits the char-bed!
+    - {se: Cries/GRIMER_1}
+    - Alolan Grimer happily laps iridescent sludge off the intake grate before it hits the char-bed!
 - type: event
   name: Market Skiddo
-  at:
-  - 42
-  - 43
+  at: [42, 43]
   pages:
-  - graphic:
-      sprite: Followers/SKIDDO
-      dir: left
+  - graphic: {sprite: Followers/SKIDDO, dir: left}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/SKIDDO
+    - {se: Cries/SKIDDO}
     - Skiddo watches travellers cross Lantern Square toward the Pokémon Center.
 - type: sign
   name: Charwell North Sign
-  at:
-  - 33
-  - 5
+  at: [33, 5]
   post: false
-  text: CHARWELL — The Bone-Char Filter Town. ↑ The Leach Canyons (621) · ↓ Lantern
-    Square & Wormwood Lea (634).
+  text: CHARWELL — The Bone-Char Filter Town. ↑ The Leach Canyons (621) · ↓ Lantern Square & Wormwood Lea (634).
 - type: sign
   name: Charwell South Sign
-  at:
-  - 33
-  - 52
+  at: [33, 52]
   post: false
-  text: SOUTH TO WORMWOOD LEA (634) — Elowen's bitter water-meadows & the road to
-    the Gutterfall.
+  text: SOUTH TO WORMWOOD LEA (634) — Elowen's bitter water-meadows & the road to the Gutterfall.
 - type: sign
   name: Charwell PC Sign
-  at:
-  - 26
-  - 16
+  at: [26, 16]
   post: false
   text: CHARWELL POKÉMON CENTER — Heal your team & warm up by the Frontier Kiln Hearth!
 - type: sign
   name: The Char-Well Plaque
-  at:
-  - 36
-  - 40
+  at: [36, 40]
   post: false
-  text: THE CHAR-WELL — "Bone-char keeps the well clean, and clean water keeps the
-    border at peace."
+  text: THE CHAR-WELL — "Bone-char keeps the well clean, and clean water keeps the border at peace."
 - type: item
   name: Item 630 Charcoal
-  at:
-  - 63
-  - 45
+  at: [63, 45]
   item: CHARCOAL
 - type: item
   name: Item 630 BlackSludge
-  at:
-  - 10
-  - 44
+  at: [10, 44]
   item: BLACKSLUDGE
 - type: item
   name: Item 630 Revive
-  at:
-  - 12
-  - 13
+  at: [12, 13]
   item: REVIVE
 - type: item
   name: Hidden 630 RareBone
-  at:
-  - 56
-  - 37
+  at: [56, 37]
   item: RAREBONE
   hidden: true
 - type: event
   name: 'Quest: Clean Water'
-  at:
-  - 33
-  - 32
+  at: [33, 32]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
+  - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:TRIAL_NA_CLEAN_WATER)
+    - {script: 'pf_trial_talk(:TRIAL_NA_CLEAN_WATER)'}
 raw: data/raw/630.npy

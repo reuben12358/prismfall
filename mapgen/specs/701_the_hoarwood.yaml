@@ -33,481 +33,292 @@ tileset: 52
 events:
 - type: warp
   name: SE Trail to The Hart's Run 1
-  at:
-  - 79
-  - 112
-  to:
-    map: 700
-    x: 3
-    y: 34
-    dir: right
+  at: [79, 112]
+  to: {map: 700, x: 3, y: 34, dir: right}
   se: Door exit
 - type: warp
   name: SE Trail to The Hart's Run 2
-  at:
-  - 79
-  - 113
-  to:
-    map: 700
-    x: 3
-    y: 34
-    dir: right
+  at: [79, 113]
+  to: {map: 700, x: 3, y: 34, dir: right}
   se: Door exit
 - type: warp
   name: SE Trail to The Hart's Run 3
-  at:
-  - 79
-  - 114
-  to:
-    map: 700
-    x: 3
-    y: 34
-    dir: right
+  at: [79, 114]
+  to: {map: 700, x: 3, y: 34, dir: right}
   se: Door exit
 - type: warp
   name: SE Trail to The Hart's Run 4
-  at:
-  - 79
-  - 115
-  to:
-    map: 700
-    x: 3
-    y: 34
-    dir: right
+  at: [79, 115]
+  to: {map: 700, x: 3, y: 34, dir: right}
   se: Door exit
 - type: warp
   name: SE Trail to The Hart's Run 5
-  at:
-  - 79
-  - 116
-  to:
-    map: 700
-    x: 3
-    y: 34
-    dir: right
+  at: [79, 116]
+  to: {map: 700, x: 3, y: 34, dir: right}
   se: Door exit
 - type: warp
   name: West Road to Snowbriar 1
-  at:
-  - 0
-  - 60
-  to:
-    map: 710
-    x: 73
-    y: 30
-    dir: left
+  at: [0, 60]
+  to: {map: 710, x: 73, y: 30, dir: left}
   se: Door exit
 - type: warp
   name: West Road to Snowbriar 2
-  at:
-  - 0
-  - 61
-  to:
-    map: 710
-    x: 73
-    y: 30
-    dir: left
+  at: [0, 61]
+  to: {map: 710, x: 73, y: 30, dir: left}
   se: Door exit
 - type: warp
   name: West Road to Snowbriar 3
-  at:
-  - 0
-  - 62
-  to:
-    map: 710
-    x: 73
-    y: 30
-    dir: left
+  at: [0, 62]
+  to: {map: 710, x: 73, y: 30, dir: left}
   se: Door exit
 - type: warp
   name: West Road to Snowbriar 4
-  at:
-  - 0
-  - 63
-  to:
-    map: 710
-    x: 73
-    y: 30
-    dir: left
+  at: [0, 63]
+  to: {map: 710, x: 73, y: 30, dir: left}
   se: Door exit
 - type: warp
   name: West Road to Snowbriar 5
-  at:
-  - 0
-  - 64
-  to:
-    map: 710
-    x: 73
-    y: 30
-    dir: left
+  at: [0, 64]
+  to: {map: 710, x: 73, y: 30, dir: left}
   se: Door exit
 - type: warp
   name: North Gorge to Frostfang Pass 1
-  at:
-  - 38
-  - 0
-  to:
-    map: 704
-    x: 32
-    y: 61
-    dir: up
+  at: [38, 0]
+  to: {map: 704, x: 32, y: 61, dir: up}
   se: Door enter
 - type: warp
   name: North Gorge to Frostfang Pass 2
-  at:
-  - 39
-  - 0
-  to:
-    map: 704
-    x: 32
-    y: 61
-    dir: up
+  at: [39, 0]
+  to: {map: 704, x: 32, y: 61, dir: up}
   se: Door enter
 - type: warp
   name: North Gorge to Frostfang Pass 3
-  at:
-  - 40
-  - 0
-  to:
-    map: 704
-    x: 32
-    y: 61
-    dir: up
+  at: [40, 0]
+  to: {map: 704, x: 32, y: 61, dir: up}
   se: Door enter
 - type: warp
   name: North Gorge to Frostfang Pass 4
-  at:
-  - 41
-  - 0
-  to:
-    map: 704
-    x: 32
-    y: 61
-    dir: up
+  at: [41, 0]
+  to: {map: 704, x: 32, y: 61, dir: up}
   se: Door enter
 - type: warp
   name: North Gorge to Frostfang Pass 5
-  at:
-  - 42
-  - 0
-  to:
-    map: 704
-    x: 32
-    y: 61
-    dir: up
+  at: [42, 0]
+  to: {map: 704, x: 32, y: 61, dir: up}
   se: Door enter
 - type: event
   name: SW Track to Sawyer's Cross (Icecutters' Haul) 1
-  at:
-  - 22
-  - 129
+  at: [22, 129]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map592.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 592\n  $game_temp.player_new_x = 68\n  $game_temp.player_new_y = 52\n\
-          \  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 592\n  $game_temp.player_new_x = 68\n  $game_temp.player_new_y\
+          \ = 52\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Sawyer''s Cross Gate: Timber-haul barricades hold the lower southern track
-        toward the Icecutters'' Haul.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Sawyer''s Cross Gate: Timber-haul barricades hold the lower southern track toward the Icecutters'' Haul.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: SW Track to Sawyer's Cross (Icecutters' Haul) 2
-  at:
-  - 23
-  - 129
+  at: [23, 129]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map592.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 592\n  $game_temp.player_new_x = 68\n  $game_temp.player_new_y = 52\n\
-          \  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 592\n  $game_temp.player_new_x = 68\n  $game_temp.player_new_y\
+          \ = 52\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Sawyer''s Cross Gate: Timber-haul barricades hold the lower southern track
-        toward the Icecutters'' Haul.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Sawyer''s Cross Gate: Timber-haul barricades hold the lower southern track toward the Icecutters'' Haul.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: SW Track to Sawyer's Cross (Icecutters' Haul) 3
-  at:
-  - 24
-  - 129
+  at: [24, 129]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map592.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 592\n  $game_temp.player_new_x = 68\n  $game_temp.player_new_y = 52\n\
-          \  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 592\n  $game_temp.player_new_x = 68\n  $game_temp.player_new_y\
+          \ = 52\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Sawyer''s Cross Gate: Timber-haul barricades hold the lower southern track
-        toward the Icecutters'' Haul.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Sawyer''s Cross Gate: Timber-haul barricades hold the lower southern track toward the Icecutters'' Haul.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: SW Track to Sawyer's Cross (Icecutters' Haul) 4
-  at:
-  - 25
-  - 129
+  at: [25, 129]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map592.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 592\n  $game_temp.player_new_x = 68\n  $game_temp.player_new_y = 52\n\
-          \  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 592\n  $game_temp.player_new_x = 68\n  $game_temp.player_new_y\
+          \ = 52\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Sawyer''s Cross Gate: Timber-haul barricades hold the lower southern track
-        toward the Icecutters'' Haul.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Sawyer''s Cross Gate: Timber-haul barricades hold the lower southern track toward the Icecutters'' Haul.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: SW Track to Sawyer's Cross (Icecutters' Haul) 5
-  at:
-  - 26
-  - 129
+  at: [26, 129]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map592.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 592\n  $game_temp.player_new_x = 68\n  $game_temp.player_new_y = 52\n\
-          \  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 592\n  $game_temp.player_new_x = 68\n  $game_temp.player_new_y\
+          \ = 52\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'Sawyer''s Cross Gate: Timber-haul barricades hold the lower southern track
-        toward the Icecutters'' Haul.'
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - 'Sawyer''s Cross Gate: Timber-haul barricades hold the lower southern track toward the Icecutters'' Haul.'
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: 'Mega Stone: ABOMASITE'
-  at:
-  - 56
-  - 22
+  at: [56, 22]
   pages:
   - trigger: action
     commands:
-    - script: "if $player && $player.badge_count >= 13\n  if defined?(pf_mega_stone)\n\
-        \    pf_mega_stone(:ABOMASITE)\n  else\n    pbReceiveItem(:ABOMASITE)\n  end\n\
-        \  $game_self_switches[[$game_map.map_id, @event_id, \"A\"]] = true\n  $game_map.need_refresh\
-        \ = true\nelse\n  pbMessage(_INTL(\"Buried beneath the snow-heavy roots of\
-        \ the Frost-Giant Pine glints a glacier-green Mega Stone... (Requires 13 Warden\
-        \ Seals.)\"))\nend"
-  - cond:
-      self_switch: A
+    - {script: "if $player && $player.badge_count >= 13\n  if defined?(pf_mega_stone)\n    pf_mega_stone(:ABOMASITE)\n  else\n    pbReceiveItem(:ABOMASITE)\n  end\n\
+        \  $game_self_switches[[$game_map.map_id, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nelse\n  pbMessage(_INTL(\"Buried beneath the snow-heavy\
+        \ roots of the Frost-Giant Pine glints a glacier-green Mega Stone... (Requires 13 Warden Seals.)\"))\nend"}
+  - cond: {self_switch: A}
     trigger: action
     through: true
     commands: []
 - type: event
   name: Warm-Room Royal Hunting Lodge (Secret)
-  at:
-  - 59
-  - 52
+  at: [59, 52]
   pages:
   - trigger: action
     commands:
-    - script: "if $game_switches[840]\n  pbMessage(_INTL(\"Behind the frost-caked\
-        \ shutters of the old royal hunting lodge, one hearth-room still glows amber-warm\
-        \ with fresh birch embers. Rest your team by the fire?\"))\n  if pbConfirmMessage(_INTL(\"\
-        Restore your party's HP and PP?\"))\n    pbSEPlay(\"Heal party\", 80, 100)\n\
-        \    pbFadeOutIn { $player.heal_party if $player }\n    pbMessage(_INTL(\"\
-        Your Pokémon feel completely thawed and rested!\"))\n  end\nelse\n  pbMessage(_INTL(\"\
-        Though the rest of the royal hunting lodge is drifted shut with snow, the\
-        \ east door opens onto ONE room whose hearth still burns bright and warm!\"\
-        ))\n  pbMessage(_INTL(\"Beside a steaming kettle on the mantel sit a Never-Melt\
-        \ Ice and an Icy Rock — left for storm-bound travellers.\"))\n  pbReceiveItem(:NEVERMELTICE)\n\
-        \  pbReceiveItem(:ICYROCK)\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn\
-        \ { $player.heal_party if $player }\n  $game_switches[840] = true\nend"
+    - {script: "if $game_switches[840]\n  pbMessage(_INTL(\"Behind the frost-caked shutters of the old royal hunting lodge, one hearth-room still glows amber-warm\
+        \ with fresh birch embers. Rest your team by the fire?\"))\n  if pbConfirmMessage(_INTL(\"Restore your party's HP and PP?\"))\n    pbSEPlay(\"Heal party\"\
+        , 80, 100)\n    pbFadeOutIn { $player.heal_party if $player }\n    pbMessage(_INTL(\"Your Pokémon feel completely thawed and rested!\"))\n  end\nelse\n  pbMessage(_INTL(\"\
+        Though the rest of the royal hunting lodge is drifted shut with snow, the east door opens onto ONE room whose hearth still burns bright and warm!\"))\n  pbMessage(_INTL(\"\
+        Beside a steaming kettle on the mantel sit a Never-Melt Ice and an Icy Rock — left for storm-bound travellers.\"))\n  pbReceiveItem(:NEVERMELTICE)\n  pbReceiveItem(:ICYROCK)\n\
+        \  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn { $player.heal_party if $player }\n  $game_switches[840] = true\nend"}
 - type: event
   name: The White Stag (IS_WHITE_STAG)
-  at:
-  - 23
-  - 21
+  at: [23, 21]
   pages:
-  - graphic:
-      sprite: Followers/SAWSBUCK_3
-      dir: down
+  - graphic: {sprite: Followers/SAWSBUCK_3, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_switches[842]\n  pbMessage(_INTL(\"Deep hoofprints lead out\
-        \ of the frosted pine glade into the high Hoarwood drifts. The White Stag\
-        \ runs free.\"))\nelse\n  pbMessage(_INTL(\"Standing motionless in a shaft\
-        \ of pale dawn light stands THE WHITE STAG — a snow-antlered winter Sawsbuck\
-        \ watching you with calm, ancient eyes!\"))\n  pbMessage(_INTL(\"Elowen law\
-        \ claims it for Queen Maelis's lodge; the Isenmar trappers' children in Snowbriar\
-        \ only wanted to see it once.\"))\n  cmd = pbMessage(_INTL(\"How will you\
-        \ answer the White Stag?\"), [_INTL(\"Challenge & try to catch it\"), _INTL(\"\
-        Report its sighting to Snowbriar Lodge\"), _INTL(\"Let the trappers' children\
-        \ glimpse it & let it go\")], 3)\n  if cmd == 0\n    setBattleRule(\"field\"\
-        , :SNOWY_MOUNTAIN) if defined?(setBattleRule)\n    WildBattle.start(:SAWSBUCK,\
-        \ 48)\n    pbMessage(_INTL(\"Whether caught or released, the Hoarwood grows\
-        \ quiet in respect. You found a gleaming Ice Stone in the snow where it stood!\"\
-        ))\n    pbReceiveItem(:ICESTONE)\n  elsif cmd == 1\n    pbMessage(_INTL(\"\
-        You mark the sighting cleanly for the Snowbriar Lodge-Keeper. A royal huntsman's\
-        \ pouch ($4000 worth of silver) awaits your name!\"))\n    $player.money +=\
-        \ 4000 if $player\n    pbReceiveItem(:BIGPEARL)\n  else\n    pbMessage(_INTL(\"\
-        You lower your Poké Ball and step quietly aside. Two muffled children peek\
-        \ from the spruce-line, gasp in wonder, and the White Stag bows its pale antlers\
-        \ before vanishing into the mist!\"))\n    $player.money += 4000 if $player\n\
-        \    pbReceiveItem(:SOOTHEBELL)\n  end\n  $game_switches[842] = true\n  $game_map.need_refresh\
-        \ = true\nend"
-  - cond:
-      switch: 842
+    - {script: "if $game_switches[842]\n  pbMessage(_INTL(\"Deep hoofprints lead out of the frosted pine glade into the high Hoarwood drifts. The White Stag runs\
+        \ free.\"))\nelse\n  pbMessage(_INTL(\"Standing motionless in a shaft of pale dawn light stands THE WHITE STAG — a snow-antlered winter Sawsbuck watching\
+        \ you with calm, ancient eyes!\"))\n  pbMessage(_INTL(\"Elowen law claims it for Queen Maelis's lodge; the Isenmar trappers' children in Snowbriar only wanted\
+        \ to see it once.\"))\n  cmd = pbMessage(_INTL(\"How will you answer the White Stag?\"), [_INTL(\"Challenge & try to catch it\"), _INTL(\"Report its sighting\
+        \ to Snowbriar Lodge\"), _INTL(\"Let the trappers' children glimpse it & let it go\")], 3)\n  if cmd == 0\n    setBattleRule(\"field\", :SNOWY_MOUNTAIN) if\
+        \ defined?(setBattleRule)\n    WildBattle.start(:SAWSBUCK, 48)\n    pbMessage(_INTL(\"Whether caught or released, the Hoarwood grows quiet in respect. You\
+        \ found a gleaming Ice Stone in the snow where it stood!\"))\n    pbReceiveItem(:ICESTONE)\n  elsif cmd == 1\n    pbMessage(_INTL(\"You mark the sighting\
+        \ cleanly for the Snowbriar Lodge-Keeper. A royal huntsman's pouch ($4000 worth of silver) awaits your name!\"))\n    $player.money += 4000 if $player\n \
+        \   pbReceiveItem(:BIGPEARL)\n  else\n    pbMessage(_INTL(\"You lower your Poké Ball and step quietly aside. Two muffled children peek from the spruce-line,\
+        \ gasp in wonder, and the White Stag bows its pale antlers before vanishing into the mist!\"))\n    $player.money += 4000 if $player\n    pbReceiveItem(:SOOTHEBELL)\n\
+        \  end\n  $game_switches[842] = true\n  $game_map.need_refresh = true\nend"}
+  - cond: {switch: 842}
     trigger: action
     through: true
     commands: []
 - type: event
   name: Juno (First Snow)
-  at:
-  - 69
-  - 114
+  at: [69, 114]
   pages:
-  - graphic:
-      sprite: JUNO
-      dir: left
+  - graphic: {sprite: JUNO, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - '\pf[JUNO,happy]Juno: Oh! Oh, it''s— I''ve never— Verdance doesn''t ever get
-      snow like this!'
-    - '\pf[JUNO,neutral]Juno: Wait— it''s COLD. Why didn''t anyone tell me it was
-      this cold? ...Okay, you told me twice. I know.'
-    - '\pf[JUNO,happy]Juno: Let''s stop in Snowbriar west along the main sled-road
-      before we climb Frostfang Pass!'
+    commands: ['\pf[JUNO,happy]Juno: Oh! Oh, it''s— I''ve never— Verdance doesn''t ever get snow like this!', '\pf[JUNO,neutral]Juno: Wait— it''s COLD. Why didn''t
+        anyone tell me it was this cold? ...Okay, you told me twice. I know.', '\pf[JUNO,happy]Juno: Let''s stop in Snowbriar west along the main sled-road before
+        we climb Frostfang Pass!']
 - type: trainer
   name: Camper Stig
-  at:
-  - 56
-  - 80
+  at: [56, 80]
   sprite: trainer_CAMPER
   dir: down
   sight: 4
-  trainer:
-  - CAMPER
-  - Stig
-  intro: 'Stig: Trapper''s territory north of the Hart''s Run! Let''s see if you know
-    Hoarwood rules!'
+  trainer: [CAMPER, Stig]
+  intro: 'Stig: Trapper''s territory north of the Hart''s Run! Let''s see if you know Hoarwood rules!'
   after: 'Stig: Trapper''s law: what you can''t catch, you salute.'
   field: SNOWY_MOUNTAIN
 - type: trainer
   name: Picnicker Frida
-  at:
-  - 30
-  - 74
+  at: [30, 74]
   sprite: trainer_PICNICKER
   dir: right
   sight: 4
-  trainer:
-  - PICNICKER
-  - Frida
-  intro: 'Frida: Tried to boil rosehip tea out in the Hoarwood drifts — it froze solid!
-    Warm us up with a battle!'
+  trainer: [PICNICKER, Frida]
+  intro: 'Frida: Tried to boil rosehip tea out in the Hoarwood drifts — it froze solid! Warm us up with a battle!'
   after: 'Frida: The tea froze in the cup. Then you happened.'
   field: SNOWY_MOUNTAIN
 - type: trainer
   name: Ranger Halvar
-  at:
-  - 39
-  - 31
+  at: [39, 31]
   sprite: trainer_POKEMONRANGER_M
   dir: down
   sight: 4
-  trainer:
-  - POKEMONRANGER_M
-  - Halvar
-  intro: 'Halvar: Frostfang Pass climbs straight north from here, and the Thane''s
-    watch is tight! Show me you''re ready for the altitude!'
+  trainer: [POKEMONRANGER_M, Halvar]
+  intro: 'Halvar: Frostfang Pass climbs straight north from here, and the Thane''s watch is tight! Show me you''re ready for the altitude!'
   after: 'Halvar: The white stag''s nobody''s. Same as this win isn''t mine.'
   field: SNOWY_MOUNTAIN
 - type: event
   name: Hoarwood Abomasnow
-  at:
-  - 51
-  - 22
+  at: [51, 22]
   pages:
-  - graphic:
-      sprite: Followers/ABOMASNOW
-      dir: down
+  - graphic: {sprite: Followers/ABOMASNOW, dir: down}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/ABOMASNOW
+    - {se: Cries/ABOMASNOW}
     - A towering Abomasnow stands silent sentry beside the ancient Frost-Giant Pine!
 - type: event
   name: Lodge Beartic
-  at:
-  - 62
-  - 53
+  at: [62, 53]
   pages:
-  - graphic:
-      sprite: Followers/BEARTIC
-      dir: left
+  - graphic: {sprite: Followers/BEARTIC, dir: left}
     trigger: action
     move: fixed
     commands:
-    - se: Cries/BEARTIC
-    - Beartic snoozes near the warm hunting lodge woodpile, steam curling from its
-      frozen breath.
+    - {se: Cries/BEARTIC}
+    - Beartic snoozes near the warm hunting lodge woodpile, steam curling from its frozen breath.
 - type: item
   name: Item 701 IceStone
-  at:
-  - 65
-  - 19
+  at: [65, 19]
   item: ICESTONE
 - type: item
   name: Item 701 FullRestore
-  at:
-  - 17
-  - 46
+  at: [17, 46]
   item: FULLRESTORE
 - type: item
   name: Item 701 Snowball
-  at:
-  - 41
-  - 93
+  at: [41, 93]
   item: SNOWBALL
 - type: item
   name: Hidden 701 RareCandy
-  at:
-  - 46
-  - 75
+  at: [46, 75]
   item: RARECANDY
   hidden: true
 - type: sign
   name: Hoarwood SE Sign
-  at:
-  - 71
-  - 113
+  at: [71, 113]
   post: false
-  text: THE HOARWOOD — Borderland A2 (Elowen / Isenmar). ← Snowbriar Lodge · ↑ Frostfang
-    Pass · → The Hart's Run.
+  text: THE HOARWOOD — Borderland A2 (Elowen / Isenmar). ← Snowbriar Lodge · ↑ Frostfang Pass · → The Hart's Run.
 - type: sign
   name: Snowbriar Turning Sign
-  at:
-  - 8
-  - 61
+  at: [8, 61]
   post: false
   text: ← SNOWBRIAR — Royal Alpine Hearth-Lodge Waystation & Pokémon Center.
 - type: sign
   name: Frostfang Pass Approach Sign
-  at:
-  - 35
-  - 9
+  at: [35, 9]
   post: false
   text: ↑ FROSTFANG PASS (1F / 2F) — Mountain Pass over the Spine to Rimeholt.
 - type: sign
   name: Sawyer's Cross Track Sign
-  at:
-  - 21
-  - 124
+  at: [21, 124]
   post: false
   text: ↓ SAWYER'S CROSS (The Icecutters' Haul) — Timber-haul road south.
 - type: event
@@ -520,67 +331,50 @@ events:
   - commands:
     - if: '!pfm?(:ch11_first_snow)'
       then:
-      - script: pfm_set(:ch11_first_snow)
+      - {script: 'pfm_set(:ch11_first_snow)'}
       - if: '!(pf_flag(:JUNO_ESTRANGED))'
         then:
-        - script: pfm_tone(-10, -6, 10, 20, 40)
-        - wait: 30
+        - {script: 'pfm_tone(-10, -6, 10, 20, 40)'}
+        - {wait: 30}
         - '\pf[JUNO,happy,,Juno]Juno: Oh. Oh, it''s— I''ve never— Verdance doesn''t—'
         - 'Juno: It''s COLD. Why didn''t anyone tell me it was this cold?'
         - 'Juno: You told me. You told me twice. I know.'
-        - script: pfm_tone(0, 0, 0, 0, 40)
-    - selfswitch:
-      - A
-      - true
+        - {script: 'pfm_tone(0, 0, 0, 0, 40)'}
+    - selfswitch: [A, true]
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - STORY_CHAPTER
-      - 11
+      var: [STORY_CHAPTER, 11]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      self: A
+      var: [CH11_STEP, 1]
     through: true
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var:
-      - CH11_STEP
-      - 1
-    through: true
-  at:
-  - 1
-  - 1
+  at: [1, 1]
   story: ch11
 - type: event
   name: Glastrier Frost Cairn
-  at:
-  - 40
-  - 65
+  at: [40, 65]
   pages:
-  - graphic:
-      sprite: NPC 20
-      dir: down
+  - graphic: {sprite: NPC 20, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:PG_GLASTRIER_GROUND)
+    - {script: 'pf_trial_talk(:PG_GLASTRIER_GROUND)'}
 - type: event
   name: Harvest King Shrine
-  at:
-  - 39
-  - 64
+  at: [39, 64]
   pages:
-  - graphic:
-      sprite: NPC 20
-      dir: down
+  - graphic: {sprite: NPC 20, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:PG_HARVEST_KING)
+    - {script: 'pf_trial_talk(:PG_HARVEST_KING)'}
 raw: data/raw/701.npy

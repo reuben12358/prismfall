@@ -651,4 +651,95 @@ events:
     move: fixed
     commands:
     - script: pf_trial_talk(:TRIAL_CR_MASQUE_INVITES)
+- name: 'Ruin R6: Gilded King Mask Echo'
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond:
+      switch: RUIN_ROUTE_ACTIVE
+    graphic:
+      sprite: AURELIUS
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - '\pf[AURELIUS,smug,,Gilded King Aurelius]Aurelius: Dorian''s little play ends
+      at the third act. Tomorrow, you and I write the fourth in living gold.'
+  type: event
+  at:
+  - 34
+  - 26
+- name: 'Ch20: Festival Draw Steward (Day 0)'
+  pages:
+  - graphic:
+      sprite: NPC 17
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - 'Festival Steward: Every contender flies a kingdom''s colors on Opening Day.
+      Which banner will you walk under?'
+    - choices:
+      - Ferrow's Landing (Unaligned / Blue-Gold)
+      - Elowen (Silver & Dusk)
+      - Zenith (Cobalt & Gold)
+      - All Seven Kingdoms (Prism Ribbon)
+      cancel: 4
+      branches:
+      - - script: pf_choose(:ch20_colors, :ferrow)
+      - - script: pf_choose(:ch20_colors, :elowen)
+      - - script: pf_choose(:ch20_colors, :zenith)
+      - - script: pf_choose(:ch20_colors, :prism)
+    - script: $game_variables[141] = 1 if $game_variables[141] < 1
+    - 'Festival Steward: Your colors are logged! Report to the Festival Grounds tomorrow
+      for Day 1''s Opening Ceremony.'
+  type: event
+  at:
+  - 37
+  - 27
+- name: 'Ch20: Dorian (Night of Masques - The Gilded King)'
+  pages:
+  - graphic:
+      sprite: DORIAN
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - '\pf[DORIAN,happy,,Dorian Pell]Dorian: A banned play, a silver mask, and forty
+      thousand listeners. Tonight we stage *The Gilded King* as it really ended.'
+    - The curtain rises in Basilica Square — gilded masks turn toward the Spire as
+      Dorian speaks the forbidden closing stanza.
+    - script: $game_switches[157] = true; $game_variables[141] = 8 if $game_variables[141]
+        < 8
+  type: event
+  at:
+  - 35
+  - 29
+- name: 'Ch20: Calla Wren (Crowd Edge)'
+  pages:
+  - graphic:
+      sprite: NPC 14
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - 'Calla Wren: I scanned you on the Ferrow dock months ago. Voss is moving the
+      Cradle beneath the Arena tonight — I have the override keys!'
+    - choices:
+      - Shelter Calla with the Wardens tonight.
+      - Send Calla back inside to sabotage the telemetry.
+      cancel: 1
+      branches:
+      - - script: pf_choose(:ch20_calla, :shelter)
+        - 'Calla Wren: Thank you. I''ll hand the blueprints straight to Corvin and
+          Rook.'
+      - - script: pf_choose(:ch20_calla, :send_back)
+        - 'Calla Wren: Understood. If the lamps flicker tomorrow, you''ll know I reached
+          the relay.'
+    - script: $game_variables[141] = 9 if $game_variables[141] < 9
+  type: event
+  at:
+  - 37
+  - 29
 raw: data/raw/483.npy

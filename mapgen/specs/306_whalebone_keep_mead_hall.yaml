@@ -24,271 +24,156 @@ raw: data/raw/306.npy
 events:
 - type: warp
   name: South to Bailey L
-  at:
-  - 14
-  - 19
-  to:
-    map: 305
-    x: 16
-    y: 8
-    dir: down
+  at: [14, 19]
+  to: {map: 305, x: 16, y: 8, dir: down}
   se: Door exit
 - type: warp
   name: South to Bailey C
-  at:
-  - 15
-  - 19
-  to:
-    map: 305
-    x: 16
-    y: 8
-    dir: down
+  at: [15, 19]
+  to: {map: 305, x: 16, y: 8, dir: down}
   se: Door exit
 - type: warp
   name: South to Bailey R
-  at:
-  - 16
-  - 19
-  to:
-    map: 305
-    x: 16
-    y: 8
-    dir: down
+  at: [16, 19]
+  to: {map: 305, x: 16, y: 8, dir: down}
   se: Door exit
 - type: warp
   name: North to Thanes Seat L
-  at:
-  - 14
-  - 5
-  to:
-    map: 307
-    x: 12
-    y: 20
-    dir: up
+  at: [14, 5]
+  to: {map: 307, x: 12, y: 20, dir: up}
   se: Door enter
 - type: warp
   name: North to Thanes Seat C
-  at:
-  - 15
-  - 5
-  to:
-    map: 307
-    x: 12
-    y: 20
-    dir: up
+  at: [15, 5]
+  to: {map: 307, x: 12, y: 20, dir: up}
   se: Door enter
 - type: warp
   name: North to Thanes Seat R
-  at:
-  - 16
-  - 5
-  to:
-    map: 307
-    x: 12
-    y: 20
-    dir: up
+  at: [16, 5]
+  to: {map: 307, x: 12, y: 20, dir: up}
   se: Door enter
 - type: warp
   name: West to Ice Vault N
-  at:
-  - 3
-  - 11
-  to:
-    map: 308
-    x: 16
-    y: 5
-    dir: down
+  at: [3, 11]
+  to: {map: 308, x: 16, y: 5, dir: down}
   se: Door enter
 - type: warp
   name: West to Ice Vault S
-  at:
-  - 3
-  - 12
-  to:
-    map: 308
-    x: 16
-    y: 5
-    dir: down
+  at: [3, 12]
+  to: {map: 308, x: 16, y: 5, dir: down}
   se: Door enter
 - type: event
   name: Old Halla Brinesdottir
-  at:
-  - 25
-  - 11
+  at: [25, 11]
   pages:
-  - graphic:
-      sprite: NPC 11
-      dir: left
+  - graphic: {sprite: NPC 11, dir: left}
     trigger: action
     move: fixed
     commands:
-    - script: "pbMessage(_INTL(\"Old Halla Brinesdottir: Welcome beneath the whale-ribs,\
-        \ young Warden-hunter. I keep the Great Tally of Isenmar.\"))\npbMessage(_INTL(\"\
-        Old Halla Brinesdottir: Every deed on the ice is notched into these timbers\
-        \ — and every Harpooner's rank earns its due from our hoard.\"))\nif defined?(pf_trial_keeper)\n\
-        \  pf_trial_keeper(:ISENMAR)\nelsif defined?(pf_trial_board)\n  pf_trial_board(:ISENMAR)\n\
-        end"
+    - {script: "pbMessage(_INTL(\"Old Halla Brinesdottir: Welcome beneath the whale-ribs, young Warden-hunter. I keep the Great Tally of Isenmar.\"))\npbMessage(_INTL(\"\
+        Old Halla Brinesdottir: Every deed on the ice is notched into these timbers — and every Harpooner's rank earns its due from our hoard.\"))\nif defined?(pf_trial_keeper)\n\
+        \  pf_trial_keeper(:ISENMAR)\nelsif defined?(pf_trial_board)\n  pf_trial_board(:ISENMAR)\nend"}
 - type: event
   name: Great Tally Board
-  at:
-  - 26
-  - 11
+  at: [26, 11]
   pages:
   - trigger: action
     commands:
-    - script: "pbMessage(_INTL(\"THE GREAT TALLY OF ISENMAR — Notched rows of harpoon-marks,\
-        \ winter oaths, and harbour deeds.\"))\nif defined?(pf_trial_board)\n  if\
-        \ pbConfirmMessage(_INTL(\"Inspect the Great Tally board?\"))\n    pf_trial_board(:ISENMAR)\n\
-        \  end\nend"
+    - {script: "pbMessage(_INTL(\"THE GREAT TALLY OF ISENMAR — Notched rows of harpoon-marks, winter oaths, and harbour deeds.\"))\nif defined?(pf_trial_board)\n\
+        \  if pbConfirmMessage(_INTL(\"Inspect the Great Tally board?\"))\n    pf_trial_board(:ISENMAR)\n  end\nend"}
 - type: event
   name: Mead-Hall Steward
-  at:
-  - 17
-  - 6
+  at: [17, 6]
   pages:
-  - graphic:
-      sprite: NPC 12
-      dir: down
+  - graphic: {sprite: NPC 12, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - 'Steward: Thane Eirik holds court straight beyond the north doors. Eat something
-      warm before you go in — everyone wants a thing from him and nobody eats.'
-    - 'Steward: These walls carry three centuries of Isenmar''s debt-tallies. Half
-      the new notches are Meridian heat ledgers.'
+    commands: ['Steward: Thane Eirik holds court straight beyond the north doors. Eat something warm before you go in — everyone wants a thing from him and nobody
+        eats.', 'Steward: These walls carry three centuries of Isenmar''s debt-tallies. Half the new notches are Meridian heat ledgers.']
 - type: event
   name: Vault Stair Hirdman
-  at:
-  - 5
-  - 11
+  at: [5, 11]
   pages:
-  - graphic:
-      sprite: trainer_ISENMAR_HIRDMAN
-      dir: right
+  - graphic: {sprite: trainer_ISENMAR_HIRDMAN, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - 'Vault Hirdman: Those western steps drop straight down into the Ice Vault beneath
-      the lake ice.'
-    - 'Vault Hirdman: Keep your footing down there — old skalds swear the ice carries
-      the sound of something huge breathing below the cistern.'
+    commands: ['Vault Hirdman: Those western steps drop straight down into the Ice Vault beneath the lake ice.', 'Vault Hirdman: Keep your footing down there — old
+        skalds swear the ice carries the sound of something huge breathing below the cistern.']
 - type: event
   name: Feasting Skald
-  at:
-  - 9
-  - 14
+  at: [9, 14]
   pages:
-  - graphic:
-      sprite: NPC 22
-      dir: left
+  - graphic: {sprite: NPC 22, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - 'Feasting Skald: Whale-rib rafters overhead, roaring hearth fires at each end,
-      and spiced cider in the barrel — that''s an Isenmar winter done right.'
+    commands: ['Feasting Skald: Whale-rib rafters overhead, roaring hearth fires at each end, and spiced cider in the barrel — that''s an Isenmar winter done right.']
 - type: event
   name: Harbour Captain
-  at:
-  - 21
-  - 14
+  at: [21, 14]
   pages:
-  - graphic:
-      sprite: NPC 20
-      dir: right
+  - graphic: {sprite: NPC 20, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - 'Harbour Captain: Ashkaar shut the southern passes and cut the forge-heat pipes
-      from Cindervault. Now the city''s towers draw straight from the lake.'
+    commands: ['Harbour Captain: Ashkaar shut the southern passes and cut the forge-heat pipes from Cindervault. Now the city''s towers draw straight from the lake.']
 - type: sign
   name: Vault Descent Sign
-  at:
-  - 4
-  - 10
+  at: [4, 10]
   post: false
-  text: WEST VAULT STAIR — ↓ WHALEBONE KEEP ICE VAULT. Ancient glacial crypts beneath
-    Lake Rime.
+  text: WEST VAULT STAIR — ↓ WHALEBONE KEEP ICE VAULT. Ancient glacial crypts beneath Lake Rime.
 - type: sign
   name: Debt-Tally Wall West
-  at:
-  - 10
-  - 10
+  at: [10, 10]
   post: false
-  text: DEBT-TALLY LEDGER I — Carved notches mark winter grain loans, sled-wright
-    shares, and ten winters of Meridian Heat Services invoices.
+  text: DEBT-TALLY LEDGER I — Carved notches mark winter grain loans, sled-wright shares, and ten winters of Meridian Heat Services invoices.
 - type: sign
   name: Debt-Tally Wall East
-  at:
-  - 20
-  - 10
+  at: [20, 10]
   post: false
-  text: 'DEBT-TALLY LEDGER II — ''AF 290: Four hundred lost to the Long Freeze. AF
-    292–300: Zero lost to cold. Signed, Eirik Sorrel, Thane of Isenmar.'''
+  text: 'DEBT-TALLY LEDGER II — ''AF 290: Four hundred lost to the Long Freeze. AF 292–300: Zero lost to cold. Signed, Eirik Sorrel, Thane of Isenmar.'''
 - type: item
   name: Item (Exp. Candy L)
-  at:
-  - 26
-  - 15
+  at: [26, 15]
   item: EXPCANDYL
   hidden: false
 - type: event
   name: Thane Eirik (Mead Hall)
   pages:
   - commands:
-    - script: 3.times { pbSEPlay("GUI storage put down", 50, 120); pbWait(0.5) }
-    - script: pfm_face("Thane Eirik (Mead Hall)", :player)
-    - '\pf[EIRIK,neutral,,Thane Eirik (Mead Hall)]Eirik: Warden Hale''s friend. Sit.
-      Eat something.'
+    - {script: '3.times { pbSEPlay("GUI storage put down", 50, 120); pbWait(0.5) }'}
+    - {script: 'pfm_face("Thane Eirik (Mead Hall)", :player)'}
+    - '\pf[EIRIK,neutral,,Thane Eirik (Mead Hall)]Eirik: Warden Hale''s friend. Sit. Eat something.'
     - 'Eirik: Everyone who comes in here wants a thing and nobody eats.'
     - 'Eirik: I''ll tell you what I tell all the southerners.'
     - 'Eirik: Ten years ago a winter killed four hundred people in this city.'
     - 'Eirik: Old people. Babies.'
     - 'Eirik: I buried them on the ice because the ground was too hard to dig.'
-    - 'Eirik: Then Meridian came with the towers, and nobody has died of cold in Rimeholt
-      in eight years. You can say what you like about Meridian. I will sign whatever
+    - 'Eirik: Then Meridian came with the towers, and nobody has died of cold in Rimeholt in eight years. You can say what you like about Meridian. I will sign whatever
       they put in front of me, as long as nobody dies of cold.'
     - move:
         who: Thane Eirik (Mead Hall)
-        route:
-        - turn_down
-        - wait 20
+        route: [turn_down, wait 20]
         wait: true
-    - script: pbSEPlay("GUI storage put down", 50, 120)
-    - '\pf[EIRIK,sad,,Thane Eirik (Mead Hall)]Eirik: And now Ashkaar has closed the
-      passes, and the forge-heat doesn''t come up the pipe from Cindervault any more,
+    - {script: 'pbSEPlay("GUI storage put down", 50, 120)'}
+    - '\pf[EIRIK,sad,,Thane Eirik (Mead Hall)]Eirik: And now Ashkaar has closed the passes, and the forge-heat doesn''t come up the pipe from Cindervault any more,
       so my towers run on the lake. Meridian says the lake can take it.'
     - 'Eirik: My sister says the lake can take it. So the lake can take it.'
     - if: pf_choice(:ch8_caldera) == :shutdown
-      then:
-      - 'Eirik: And Cindervault shut its tap anyway. Somebody down there decided my
-        city could do without. They were right, it turns out. We did without, by drinking
-        the lake.'
-    - selfswitch:
-      - A
-      - true
+      then: ['Eirik: And Cindervault shut its tap anyway. Somebody down there decided my city could do without. They were right, it turns out. We did without, by
+          drinking the lake.']
+    - selfswitch: [A, true]
     trigger: touch
     move: fixed
-    graphic:
-      sprite: EIRIK
-      dir: down
-  - commands:
-    - 'Eirik: Sit. Eat something. Everyone who comes in here wants a thing and nobody
-      eats.'
+    graphic: {sprite: EIRIK, dir: down}
+  - commands: ['Eirik: Sit. Eat something. Everyone who comes in here wants a thing and nobody eats.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: EIRIK
-      dir: down
-    cond:
-      self: A
+    graphic: {sprite: EIRIK, dir: down}
+    cond: {self: A}
   - commands: []
     trigger: action
     move: fixed
-    cond:
-      switch: CH11_THAW
-  at:
-  - 13
-  - 9
+    cond: {switch: CH11_THAW}
+  at: [13, 9]
   story: ch11
 - type: event
   name: Refugee 1
@@ -299,16 +184,10 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 11
-      dir: right
+    graphic: {sprite: NPC 11, dir: right}
     cond:
-      var:
-      - CH11_STEP
-      - 6
-  at:
-  - 8
-  - 16
+      var: [CH11_STEP, 6]
+  at: [8, 16]
   story: ch11
 - type: event
   name: Refugee 2
@@ -319,16 +198,10 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 03
-      dir: left
+    graphic: {sprite: NPC 03, dir: left}
     cond:
-      var:
-      - CH11_STEP
-      - 6
-  at:
-  - 22
-  - 16
+      var: [CH11_STEP, 6]
+  at: [22, 16]
   story: ch11
 - type: event
   name: Refugee 3
@@ -339,16 +212,10 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 02
-      dir: left
+    graphic: {sprite: NPC 02, dir: left}
     cond:
-      var:
-      - CH11_STEP
-      - 6
-  at:
-  - 24
-  - 12
+      var: [CH11_STEP, 6]
+  at: [24, 12]
   story: ch11
 - type: event
   name: Refugee 4
@@ -359,40 +226,26 @@ events:
   - commands: []
     trigger: action
     move: fixed
-    graphic:
-      sprite: NPC 17
-      dir: right
+    graphic: {sprite: NPC 17, dir: right}
     cond:
-      var:
-      - CH11_STEP
-      - 6
-  at:
-  - 6
-  - 12
+      var: [CH11_STEP, 6]
+  at: [6, 12]
   story: ch11
 - type: event
   name: 'Quest: The Harpoon Rite'
-  at:
-  - 15
-  - 10
+  at: [15, 10]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
+  - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:TRIAL_IS_HARPOON_RITE)
+    - {script: 'pf_trial_talk(:TRIAL_IS_HARPOON_RITE)'}
 - type: event
   name: Warden Anja (Tally)
-  at:
-  - 16
-  - 9
+  at: [16, 9]
   pages:
-  - graphic:
-      sprite: ANJA
-      dir: down
+  - graphic: {sprite: ANJA, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:ANJA_TALLY)
+    - {script: 'pf_trial_talk(:ANJA_TALLY)'}

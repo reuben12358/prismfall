@@ -56,1336 +56,887 @@ tileset: 60
 events:
 - type: warp
   name: South Blast-Door Airlock to The Rootdeep 1
-  at:
-  - 28
-  - 51
-  to:
-    map: 680
-    x: 36
-    y: 22
-    dir: down
+  at: [28, 51]
+  to: {map: 680, x: 36, y: 22, dir: down}
   se: Door exit
 - type: warp
   name: South Blast-Door Airlock to The Rootdeep 2
-  at:
-  - 29
-  - 51
-  to:
-    map: 680
-    x: 36
-    y: 22
-    dir: down
+  at: [29, 51]
+  to: {map: 680, x: 36, y: 22, dir: down}
   se: Door exit
 - type: warp
   name: South Blast-Door Airlock to The Rootdeep 3
-  at:
-  - 30
-  - 51
-  to:
-    map: 680
-    x: 36
-    y: 22
-    dir: down
+  at: [30, 51]
+  to: {map: 680, x: 36, y: 22, dir: down}
   se: Door exit
 - type: event
   name: Bridge Catwalk A 1
-  at:
-  - 16
-  - 32
+  at: [16, 32]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 833
-    graphic:
-      tile: 24393
+  - cond: {switch: 833}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk A 2
-  at:
-  - 17
-  - 32
+  at: [17, 32]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 833
-    graphic:
-      tile: 24393
+  - cond: {switch: 833}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk A 3
-  at:
-  - 18
-  - 32
+  at: [18, 32]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 833
-    graphic:
-      tile: 24393
+  - cond: {switch: 833}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk A 4
-  at:
-  - 16
-  - 33
+  at: [16, 33]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 833
-    graphic:
-      tile: 24393
+  - cond: {switch: 833}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk A 5
-  at:
-  - 17
-  - 33
+  at: [17, 33]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 833
-    graphic:
-      tile: 24393
+  - cond: {switch: 833}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk A 6
-  at:
-  - 18
-  - 33
+  at: [18, 33]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 833
-    graphic:
-      tile: 24393
+  - cond: {switch: 833}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk A 7
-  at:
-  - 16
-  - 34
+  at: [16, 34]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 833
-    graphic:
-      tile: 24393
+  - cond: {switch: 833}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk A 8
-  at:
-  - 17
-  - 34
+  at: [17, 34]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 833
-    graphic:
-      tile: 24393
+  - cond: {switch: 833}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk A 9
-  at:
-  - 18
-  - 34
+  at: [18, 34]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 833
-    graphic:
-      tile: 24393
+  - cond: {switch: 833}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk B 1
-  at:
-  - 40
-  - 32
+  at: [40, 32]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 834
-    graphic:
-      tile: 24393
+  - cond: {switch: 834}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk B 2
-  at:
-  - 41
-  - 32
+  at: [41, 32]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 834
-    graphic:
-      tile: 24393
+  - cond: {switch: 834}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk B 3
-  at:
-  - 42
-  - 32
+  at: [42, 32]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 834
-    graphic:
-      tile: 24393
+  - cond: {switch: 834}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk B 4
-  at:
-  - 40
-  - 33
+  at: [40, 33]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 834
-    graphic:
-      tile: 24393
+  - cond: {switch: 834}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk B 5
-  at:
-  - 41
-  - 33
+  at: [41, 33]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 834
-    graphic:
-      tile: 24393
+  - cond: {switch: 834}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk B 6
-  at:
-  - 42
-  - 33
+  at: [42, 33]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 834
-    graphic:
-      tile: 24393
+  - cond: {switch: 834}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk B 7
-  at:
-  - 40
-  - 34
+  at: [40, 34]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 834
-    graphic:
-      tile: 24393
+  - cond: {switch: 834}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk B 8
-  at:
-  - 41
-  - 34
+  at: [41, 34]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 834
-    graphic:
-      tile: 24393
+  - cond: {switch: 834}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk B 9
-  at:
-  - 42
-  - 34
+  at: [42, 34]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 834
-    graphic:
-      tile: 24393
+  - cond: {switch: 834}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk C 1
-  at:
-  - 9
-  - 17
+  at: [9, 17]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk C 2
-  at:
-  - 10
-  - 17
+  at: [10, 17]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk C 3
-  at:
-  - 11
-  - 17
+  at: [11, 17]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk C 4
-  at:
-  - 9
-  - 18
+  at: [9, 18]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk C 5
-  at:
-  - 10
-  - 18
+  at: [10, 18]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk C 6
-  at:
-  - 11
-  - 18
+  at: [11, 18]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk C 7
-  at:
-  - 9
-  - 19
+  at: [9, 19]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk C 8
-  at:
-  - 10
-  - 19
+  at: [10, 19]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk C 9
-  at:
-  - 11
-  - 19
+  at: [11, 19]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk C 10
-  at:
-  - 9
-  - 20
+  at: [9, 20]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk C 11
-  at:
-  - 10
-  - 20
+  at: [10, 20]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk C 12
-  at:
-  - 11
-  - 20
+  at: [11, 20]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk C 13
-  at:
-  - 9
-  - 21
+  at: [9, 21]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk C 14
-  at:
-  - 10
-  - 21
+  at: [10, 21]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge Catwalk C 15
-  at:
-  - 11
-  - 21
+  at: [11, 21]
   pages:
   - trigger: touch
     commands: []
-  - cond:
-      switch: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge North Bulkhead 1
-  at:
-  - 28
-  - 20
+  at: [28, 20]
   pages:
-  - graphic:
-      tile: 22895
+  - graphic: {tile: 22895}
     trigger: action
     commands: []
-  - cond:
-      switch: 836
-      switch2: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 836, switch2: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge North Bulkhead 2
-  at:
-  - 29
-  - 20
+  at: [29, 20]
   pages:
-  - graphic:
-      tile: 22895
+  - graphic: {tile: 22895}
     trigger: action
     commands: []
-  - cond:
-      switch: 836
-      switch2: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 836, switch2: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge North Bulkhead 3
-  at:
-  - 30
-  - 20
+  at: [30, 20]
   pages:
-  - graphic:
-      tile: 22895
+  - graphic: {tile: 22895}
     trigger: action
     commands: []
-  - cond:
-      switch: 836
-      switch2: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 836, switch2: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge North Bulkhead 4
-  at:
-  - 28
-  - 21
+  at: [28, 21]
   pages:
-  - graphic:
-      tile: 22895
+  - graphic: {tile: 22895}
     trigger: action
     commands: []
-  - cond:
-      switch: 836
-      switch2: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 836, switch2: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge North Bulkhead 5
-  at:
-  - 29
-  - 21
+  at: [29, 21]
   pages:
-  - graphic:
-      tile: 22895
+  - graphic: {tile: 22895}
     trigger: action
     commands: []
-  - cond:
-      switch: 836
-      switch2: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 836, switch2: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge North Bulkhead 6
-  at:
-  - 30
-  - 21
+  at: [30, 21]
   pages:
-  - graphic:
-      tile: 22895
+  - graphic: {tile: 22895}
     trigger: action
     commands: []
-  - cond:
-      switch: 836
-      switch2: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 836, switch2: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge North Bulkhead 7
-  at:
-  - 28
-  - 22
+  at: [28, 22]
   pages:
-  - graphic:
-      tile: 22895
+  - graphic: {tile: 22895}
     trigger: action
     commands: []
-  - cond:
-      switch: 836
-      switch2: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 836, switch2: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge North Bulkhead 8
-  at:
-  - 29
-  - 22
+  at: [29, 22]
   pages:
-  - graphic:
-      tile: 22895
+  - graphic: {tile: 22895}
     trigger: action
     commands: []
-  - cond:
-      switch: 836
-      switch2: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 836, switch2: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge North Bulkhead 9
-  at:
-  - 30
-  - 22
+  at: [30, 22]
   pages:
-  - graphic:
-      tile: 22895
+  - graphic: {tile: 22895}
     trigger: action
     commands: []
-  - cond:
-      switch: 836
-      switch2: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 836, switch2: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge North Bulkhead 10
-  at:
-  - 28
-  - 23
+  at: [28, 23]
   pages:
-  - graphic:
-      tile: 22895
+  - graphic: {tile: 22895}
     trigger: action
     commands: []
-  - cond:
-      switch: 836
-      switch2: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 836, switch2: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge North Bulkhead 11
-  at:
-  - 29
-  - 23
+  at: [29, 23]
   pages:
-  - graphic:
-      tile: 22895
+  - graphic: {tile: 22895}
     trigger: action
     commands: []
-  - cond:
-      switch: 836
-      switch2: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 836, switch2: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge North Bulkhead 12
-  at:
-  - 30
-  - 23
+  at: [30, 23]
   pages:
-  - graphic:
-      tile: 22895
+  - graphic: {tile: 22895}
     trigger: action
     commands: []
-  - cond:
-      switch: 836
-      switch2: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 836, switch2: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge North Bulkhead 13
-  at:
-  - 28
-  - 24
+  at: [28, 24]
   pages:
-  - graphic:
-      tile: 22895
+  - graphic: {tile: 22895}
     trigger: action
     commands: []
-  - cond:
-      switch: 836
-      switch2: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 836, switch2: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge North Bulkhead 14
-  at:
-  - 29
-  - 24
+  at: [29, 24]
   pages:
-  - graphic:
-      tile: 22895
+  - graphic: {tile: 22895}
     trigger: action
     commands: []
-  - cond:
-      switch: 836
-      switch2: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 836, switch2: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge North Bulkhead 15
-  at:
-  - 30
-  - 24
+  at: [30, 24]
   pages:
-  - graphic:
-      tile: 22895
+  - graphic: {tile: 22895}
     trigger: action
     commands: []
-  - cond:
-      switch: 836
-      switch2: 835
-    graphic:
-      tile: 24393
+  - cond: {switch: 836, switch2: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge North Bulkhead 16
-  at:
-  - 28
-  - 25
+  at: [28, 25]
   pages:
-  - graphic:
-      tile: 22895
+  - graphic: {tile: 22895}
     trigger: action
     commands:
-    - script: pbMessage(_INTL("CONTAINMENT BULKHEAD SEALED — Power Bus C (North Conduit)
-        AND authorize the Central Mainframe Override (requires A=OFF, B=ON, C=ON)
-        to retract the laser barrier!"))
-  - cond:
-      switch: 836
-      switch2: 835
-    graphic:
-      tile: 24393
+    - {script: 'pbMessage(_INTL("CONTAINMENT BULKHEAD SEALED — Power Bus C (North Conduit) AND authorize the Central Mainframe Override (requires A=OFF, B=ON, C=ON)
+        to retract the laser barrier!"))'}
+  - cond: {switch: 836, switch2: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge North Bulkhead 17
-  at:
-  - 29
-  - 25
+  at: [29, 25]
   pages:
-  - graphic:
-      tile: 22895
+  - graphic: {tile: 22895}
     trigger: action
     commands:
-    - script: pbMessage(_INTL("CONTAINMENT BULKHEAD SEALED — Power Bus C (North Conduit)
-        AND authorize the Central Mainframe Override (requires A=OFF, B=ON, C=ON)
-        to retract the laser barrier!"))
-  - cond:
-      switch: 836
-      switch2: 835
-    graphic:
-      tile: 24393
+    - {script: 'pbMessage(_INTL("CONTAINMENT BULKHEAD SEALED — Power Bus C (North Conduit) AND authorize the Central Mainframe Override (requires A=OFF, B=ON, C=ON)
+        to retract the laser barrier!"))'}
+  - cond: {switch: 836, switch2: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Bridge North Bulkhead 18
-  at:
-  - 30
-  - 25
+  at: [30, 25]
   pages:
-  - graphic:
-      tile: 22895
+  - graphic: {tile: 22895}
     trigger: action
     commands:
-    - script: pbMessage(_INTL("CONTAINMENT BULKHEAD SEALED — Power Bus C (North Conduit)
-        AND authorize the Central Mainframe Override (requires A=OFF, B=ON, C=ON)
-        to retract the laser barrier!"))
-  - cond:
-      switch: 836
-      switch2: 835
-    graphic:
-      tile: 24393
+    - {script: 'pbMessage(_INTL("CONTAINMENT BULKHEAD SEALED — Power Bus C (North Conduit) AND authorize the Central Mainframe Override (requires A=OFF, B=ON, C=ON)
+        to retract the laser barrier!"))'}
+  - cond: {switch: 836, switch2: 835}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
-  - cond:
-      switch: 301
-    graphic:
-      tile: 24393
+  - cond: {switch: 301}
+    graphic: {tile: 24393}
     trigger: touch
     commands: []
 - type: event
   name: Terminal T1 (Bus A+B)
-  at:
-  - 25
-  - 31
+  at: [25, 31]
   pages:
   - trigger: action
     commands:
-    - script: "sa = $game_switches[833] ? \"ONLINE\" : \"LOCKED\"\nsb = $game_switches[834]\
-        \ ? \"ONLINE\" : \"LOCKED\"\nsc = $game_switches[835] ? \"ONLINE\" : \"LOCKED\"\
-        \nov = $game_switches[836] ? \"CLEARED\" : \"SEALED\"\npbMessage(_INTL(\"\
-        SECURITY TERMINAL T1 (Main Hub) — Couples Bus A (West Cryo) & Bus B (East\
-        \ Telemetry).\\nStatus: Bus A={1} · Bus B={2} · Bus C={3} | Override={4}\"\
-        , sa, sb, sc, ov))\nif pbConfirmMessage(_INTL(\"Toggle Bus A and Bus B together?\"\
-        ))\n  pbSEPlay(\"PC access\", 80, 100) rescue nil\n  $game_switches[833] =\
-        \ !$game_switches[833]\n  $game_switches[834] = !$game_switches[834]\n  $game_map.need_refresh\
-        \ = true\nsa = $game_switches[833] ? \"ONLINE\" : \"LOCKED\"\nsb = $game_switches[834]\
-        \ ? \"ONLINE\" : \"LOCKED\"\nsc = $game_switches[835] ? \"ONLINE\" : \"LOCKED\"\
-        \nov = $game_switches[836] ? \"CLEARED\" : \"SEALED\"\n  pbMessage(_INTL(\"\
-        Security catwalks cycle! Bus A={1} · Bus B={2} · Bus C={3}\", sa, sb, sc))\n\
-        end"
+    - {script: "sa = $game_switches[833] ? \"ONLINE\" : \"LOCKED\"\nsb = $game_switches[834] ? \"ONLINE\" : \"LOCKED\"\nsc = $game_switches[835] ? \"ONLINE\" : \"\
+        LOCKED\"\nov = $game_switches[836] ? \"CLEARED\" : \"SEALED\"\npbMessage(_INTL(\"SECURITY TERMINAL T1 (Main Hub) — Couples Bus A (West Cryo) & Bus B (East\
+        \ Telemetry).\\nStatus: Bus A={1} · Bus B={2} · Bus C={3} | Override={4}\", sa, sb, sc, ov))\nif pbConfirmMessage(_INTL(\"Toggle Bus A and Bus B together?\"\
+        ))\n  pbSEPlay(\"PC access\", 80, 100) rescue nil\n  $game_switches[833] = !$game_switches[833]\n  $game_switches[834] = !$game_switches[834]\n  $game_map.need_refresh\
+        \ = true\nsa = $game_switches[833] ? \"ONLINE\" : \"LOCKED\"\nsb = $game_switches[834] ? \"ONLINE\" : \"LOCKED\"\nsc = $game_switches[835] ? \"ONLINE\" :\
+        \ \"LOCKED\"\nov = $game_switches[836] ? \"CLEARED\" : \"SEALED\"\n  pbMessage(_INTL(\"Security catwalks cycle! Bus A={1} · Bus B={2} · Bus C={3}\", sa, sb,\
+        \ sc))\nend"}
 - type: event
   name: Terminal T2 (Bus B+C)
-  at:
-  - 10
-  - 28
+  at: [10, 28]
   pages:
   - trigger: action
     commands:
-    - script: "sa = $game_switches[833] ? \"ONLINE\" : \"LOCKED\"\nsb = $game_switches[834]\
-        \ ? \"ONLINE\" : \"LOCKED\"\nsc = $game_switches[835] ? \"ONLINE\" : \"LOCKED\"\
-        \nov = $game_switches[836] ? \"CLEARED\" : \"SEALED\"\npbMessage(_INTL(\"\
-        SECURITY TERMINAL T2 (West Cryo-Reactor) — Couples Bus B (East) & Bus C (North/NW).\\\
-        nStatus: Bus A={1} · Bus B={2} · Bus C={3} | Override={4}\", sa, sb, sc, ov))\n\
-        if pbConfirmMessage(_INTL(\"Toggle Bus B and Bus C together?\"))\n  pbSEPlay(\"\
-        PC access\", 80, 100) rescue nil\n  $game_switches[834] = !$game_switches[834]\n\
-        \  $game_switches[835] = !$game_switches[835]\n  $game_map.need_refresh =\
-        \ true\nsa = $game_switches[833] ? \"ONLINE\" : \"LOCKED\"\nsb = $game_switches[834]\
-        \ ? \"ONLINE\" : \"LOCKED\"\nsc = $game_switches[835] ? \"ONLINE\" : \"LOCKED\"\
-        \nov = $game_switches[836] ? \"CLEARED\" : \"SEALED\"\n  pbMessage(_INTL(\"\
-        Cryo bus relays hum! Bus A={1} · Bus B={2} · Bus C={3}\", sa, sb, sc))\nend"
+    - {script: "sa = $game_switches[833] ? \"ONLINE\" : \"LOCKED\"\nsb = $game_switches[834] ? \"ONLINE\" : \"LOCKED\"\nsc = $game_switches[835] ? \"ONLINE\" : \"\
+        LOCKED\"\nov = $game_switches[836] ? \"CLEARED\" : \"SEALED\"\npbMessage(_INTL(\"SECURITY TERMINAL T2 (West Cryo-Reactor) — Couples Bus B (East) & Bus C (North/NW).\\\
+        nStatus: Bus A={1} · Bus B={2} · Bus C={3} | Override={4}\", sa, sb, sc, ov))\nif pbConfirmMessage(_INTL(\"Toggle Bus B and Bus C together?\"))\n  pbSEPlay(\"\
+        PC access\", 80, 100) rescue nil\n  $game_switches[834] = !$game_switches[834]\n  $game_switches[835] = !$game_switches[835]\n  $game_map.need_refresh = true\n\
+        sa = $game_switches[833] ? \"ONLINE\" : \"LOCKED\"\nsb = $game_switches[834] ? \"ONLINE\" : \"LOCKED\"\nsc = $game_switches[835] ? \"ONLINE\" : \"LOCKED\"\
+        \nov = $game_switches[836] ? \"CLEARED\" : \"SEALED\"\n  pbMessage(_INTL(\"Cryo bus relays hum! Bus A={1} · Bus B={2} · Bus C={3}\", sa, sb, sc))\nend"}
 - type: event
   name: Terminal T3 (Bus A+C)
-  at:
-  - 49
-  - 28
+  at: [49, 28]
   pages:
   - trigger: action
     commands:
-    - script: "sa = $game_switches[833] ? \"ONLINE\" : \"LOCKED\"\nsb = $game_switches[834]\
-        \ ? \"ONLINE\" : \"LOCKED\"\nsc = $game_switches[835] ? \"ONLINE\" : \"LOCKED\"\
-        \nov = $game_switches[836] ? \"CLEARED\" : \"SEALED\"\npbMessage(_INTL(\"\
-        SECURITY TERMINAL T3 (East Telemetry) — Couples Bus A (West) & Bus C (North/NW).\\\
-        nStatus: Bus A={1} · Bus B={2} · Bus C={3} | Override={4}\", sa, sb, sc, ov))\n\
-        if pbConfirmMessage(_INTL(\"Toggle Bus A and Bus C together?\"))\n  pbSEPlay(\"\
-        PC access\", 80, 100) rescue nil\n  $game_switches[833] = !$game_switches[833]\n\
-        \  $game_switches[835] = !$game_switches[835]\n  $game_map.need_refresh =\
-        \ true\nsa = $game_switches[833] ? \"ONLINE\" : \"LOCKED\"\nsb = $game_switches[834]\
-        \ ? \"ONLINE\" : \"LOCKED\"\nsc = $game_switches[835] ? \"ONLINE\" : \"LOCKED\"\
-        \nov = $game_switches[836] ? \"CLEARED\" : \"SEALED\"\n  pbMessage(_INTL(\"\
-        Telemetry relays lock in! Bus A={1} · Bus B={2} · Bus C={3}\", sa, sb, sc))\n\
-        end"
+    - {script: "sa = $game_switches[833] ? \"ONLINE\" : \"LOCKED\"\nsb = $game_switches[834] ? \"ONLINE\" : \"LOCKED\"\nsc = $game_switches[835] ? \"ONLINE\" : \"\
+        LOCKED\"\nov = $game_switches[836] ? \"CLEARED\" : \"SEALED\"\npbMessage(_INTL(\"SECURITY TERMINAL T3 (East Telemetry) — Couples Bus A (West) & Bus C (North/NW).\\\
+        nStatus: Bus A={1} · Bus B={2} · Bus C={3} | Override={4}\", sa, sb, sc, ov))\nif pbConfirmMessage(_INTL(\"Toggle Bus A and Bus C together?\"))\n  pbSEPlay(\"\
+        PC access\", 80, 100) rescue nil\n  $game_switches[833] = !$game_switches[833]\n  $game_switches[835] = !$game_switches[835]\n  $game_map.need_refresh = true\n\
+        sa = $game_switches[833] ? \"ONLINE\" : \"LOCKED\"\nsb = $game_switches[834] ? \"ONLINE\" : \"LOCKED\"\nsc = $game_switches[835] ? \"ONLINE\" : \"LOCKED\"\
+        \nov = $game_switches[836] ? \"CLEARED\" : \"SEALED\"\n  pbMessage(_INTL(\"Telemetry relays lock in! Bus A={1} · Bus B={2} · Bus C={3}\", sa, sb, sc))\nend"}
 - type: event
   name: Mainframe Override Console
-  at:
-  - 29
-  - 29
+  at: [29, 29]
   pages:
   - trigger: action
     commands:
-    - script: "sa = $game_switches[833] ? \"ONLINE\" : \"LOCKED\"\nsb = $game_switches[834]\
-        \ ? \"ONLINE\" : \"LOCKED\"\nsc = $game_switches[835] ? \"ONLINE\" : \"LOCKED\"\
-        \nov = $game_switches[836] ? \"CLEARED\" : \"SEALED\"\nif $game_switches[836]\n\
-        \  pbMessage(_INTL(\"MAINFRAME OVERRIDE — CLEARED! Whenever Bus C is ONLINE,\
-        \ the North Type: Null Cradle Bulkhead stands open.\"))\nelsif !$game_switches[833]\
-        \ && $game_switches[834] && $game_switches[835]\n  pbMessage(_INTL(\"East-North\
-        \ security parity verified (Bus A=LOCKED, Bus B=ONLINE, Bus C=ONLINE)!\"))\n\
-        \  if pbConfirmMessage(_INTL(\"Authorize Mainframe Override to retract the\
-        \ North Containment Cradle Bulkhead?\"))\n    pbSEPlay(\"Door open\", 85,\
-        \ 100) rescue nil\n    $game_switches[836] = true\n    $game_map.need_refresh\
-        \ = true\n    pbMessage(_INTL(\"OVERRIDE ACCEPTED — North Type: Null Containment\
-        \ Bulkhead retracted!\"))\n  end\nelse\n  pbMessage(_INTL(\"MAINFRAME OVERRIDE\
-        \ — Parity mismatch.\\nRequired: Bus A=LOCKED, Bus B=ONLINE, Bus C=ONLINE.\\\
-        nCurrent: Bus A={1} · Bus B={2} · Bus C={3}\", sa, sb, sc))\n  pbMessage(_INTL(\"\
-        Calla's Note: Only TWO buses can draw load at once! Toggle T1, cross East\
-        \ to T3, then authorize here. (Or cross West to T2 to open the NW Prototype\
-        \ Bay!)\"))\nend"
+    - {script: "sa = $game_switches[833] ? \"ONLINE\" : \"LOCKED\"\nsb = $game_switches[834] ? \"ONLINE\" : \"LOCKED\"\nsc = $game_switches[835] ? \"ONLINE\" : \"\
+        LOCKED\"\nov = $game_switches[836] ? \"CLEARED\" : \"SEALED\"\nif $game_switches[836]\n  pbMessage(_INTL(\"MAINFRAME OVERRIDE — CLEARED! Whenever Bus C is\
+        \ ONLINE, the North Type: Null Cradle Bulkhead stands open.\"))\nelsif !$game_switches[833] && $game_switches[834] && $game_switches[835]\n  pbMessage(_INTL(\"\
+        East-North security parity verified (Bus A=LOCKED, Bus B=ONLINE, Bus C=ONLINE)!\"))\n  if pbConfirmMessage(_INTL(\"Authorize Mainframe Override to retract\
+        \ the North Containment Cradle Bulkhead?\"))\n    pbSEPlay(\"Door open\", 85, 100) rescue nil\n    $game_switches[836] = true\n    $game_map.need_refresh\
+        \ = true\n    pbMessage(_INTL(\"OVERRIDE ACCEPTED — North Type: Null Containment Bulkhead retracted!\"))\n  end\nelse\n  pbMessage(_INTL(\"MAINFRAME OVERRIDE\
+        \ — Parity mismatch.\\nRequired: Bus A=LOCKED, Bus B=ONLINE, Bus C=ONLINE.\\nCurrent: Bus A={1} · Bus B={2} · Bus C={3}\", sa, sb, sc))\n  pbMessage(_INTL(\"\
+        Calla's Note: Only TWO buses can draw load at once! Toggle T1, cross East to T3, then authorize here. (Or cross West to T2 to open the NW Prototype Bay!)\"\
+        ))\nend"}
 - type: event
   name: Circuit Breaker Reset
-  at:
-  - 34
-  - 31
+  at: [34, 31]
   pages:
   - trigger: action
     commands:
-    - script: "sa = $game_switches[833] ? \"ONLINE\" : \"LOCKED\"\nsb = $game_switches[834]\
-        \ ? \"ONLINE\" : \"LOCKED\"\nsc = $game_switches[835] ? \"ONLINE\" : \"LOCKED\"\
-        \nov = $game_switches[836] ? \"CLEARED\" : \"SEALED\"\npbMessage(_INTL(\"\
-        CIRCUIT BREAKER RESET — Bus A={1} · Bus B={2} · Bus C={3} | Override={4}\"\
-        , sa, sb, sc, ov))\nif pbConfirmMessage(_INTL(\"Reset all three power buses\
-        \ back to LOCKED?\"))\n  pbSEPlay(\"PC close\", 80, 95) rescue nil\n  [833,\
-        \ 834, 835].each { |s| $game_switches[s] = false }\n  $game_map.need_refresh\
-        \ = true\n  pbMessage(_INTL(\"All three security buses reset to LOCKED.\"\
-        ))\nend"
+    - {script: "sa = $game_switches[833] ? \"ONLINE\" : \"LOCKED\"\nsb = $game_switches[834] ? \"ONLINE\" : \"LOCKED\"\nsc = $game_switches[835] ? \"ONLINE\" : \"\
+        LOCKED\"\nov = $game_switches[836] ? \"CLEARED\" : \"SEALED\"\npbMessage(_INTL(\"CIRCUIT BREAKER RESET — Bus A={1} · Bus B={2} · Bus C={3} | Override={4}\"\
+        , sa, sb, sc, ov))\nif pbConfirmMessage(_INTL(\"Reset all three power buses back to LOCKED?\"))\n  pbSEPlay(\"PC close\", 80, 95) rescue nil\n  [833, 834,\
+        \ 835].each { |s| $game_switches[s] = false }\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"All three security buses reset to LOCKED.\"))\nend"}
 - type: event
   name: Black Site door
-  at:
-  - 27
-  - 46
+  at: [27, 46]
   pages:
-  - graphic:
-      sprite: CALLA
-      dir: right
+  - graphic: {sprite: CALLA, dir: right}
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_switches[160] && $game_switches[270]\n  pbMessage(_INTL(\"\
-        \\\\pf[CALLA,neutral]Calla: I know the Black Site's codes. I wrote half of\
-        \ them before I realised what Quent was keeping behind the north bulkhead.\"\
-        ))\n  pbMessage(_INTL(\"\\\\pf[CALLA,neutral]Calla: Balance Bus B and Bus\
-        \ C while isolating Bus A to clear the Mainframe Override for Type: Null's\
-        \ cradle. Or route Bus A + Bus C from West Cryo to open the NW Prototype Bay.\"\
-        ))\nelse\n  pbMessage(_INTL(\"\\\\pf[CALLA,neutral]Calla: Keep your voice\
-        \ down. You're inside Meridian's off-ledger facility beneath the Rootdeep.\"\
-        ))\n  pbMessage(_INTL(\"\\\\pf[CALLA,neutral]Calla: Quent wired the catwalks\
-        \ on a two-bus conservation lock — only TWO bridges stay powered at once.\
-        \ Start with Terminal T1 ahead on the left.\"))\nend"
+    - {script: "if $game_switches[160] && $game_switches[270]\n  pbMessage(_INTL(\"\\\\pf[CALLA,neutral]Calla: I know the Black Site's codes. I wrote half of them\
+        \ before I realised what Quent was keeping behind the north bulkhead.\"))\n  pbMessage(_INTL(\"\\\\pf[CALLA,neutral]Calla: Balance Bus B and Bus C while isolating\
+        \ Bus A to clear the Mainframe Override for Type: Null's cradle. Or route Bus A + Bus C from West Cryo to open the NW Prototype Bay.\"))\nelse\n  pbMessage(_INTL(\"\
+        \\\\pf[CALLA,neutral]Calla: Keep your voice down. You're inside Meridian's off-ledger facility beneath the Rootdeep.\"))\n  pbMessage(_INTL(\"\\\\pf[CALLA,neutral]Calla:\
+        \ Quent wired the catwalks on a two-bus conservation lock — only TWO bridges stay powered at once. Start with Terminal T1 ahead on the left.\"))\nend"}
 - type: event
   name: Cradle
-  at:
-  - 29
-  - 12
+  at: [29, 12]
   pages:
-  - graphic:
-      sprite: Followers/TYPENULL
-      dir: down
+  - graphic: {sprite: Followers/TYPENULL, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_switches[837]\n  pbMessage(_INTL(\"TYPE: NULL CONTAINMENT\
-        \ CRADLE — Empty harness clasps hang warm and quiet. Engraved inside the steel\
-        \ rim: 'PROJECT CHIMERA — RKS COMPATIBLE.'\"))\nelse\n  pbMessage(_INTL(\"\
-        Inside the humming cryo-cradle stands TYPE: NULL, its bronze mask tilting\
-        \ carefully toward the clink of your badge case...\"))\n  pbMessage(_INTL(\"\
-        A sealed Meridian Memory-Drive case clicks open beside the cradle console!\"\
-        ))\n  pbReceiveItem(:UPGRADE)\n  pbReceiveItem(:SACHET)\n  pbReceiveItem(:MAXREVIVE)\n\
-        \  $game_switches[837] = true\n  $game_switches[180] = true\nend"
+    - {script: "if $game_switches[837]\n  pbMessage(_INTL(\"TYPE: NULL CONTAINMENT CRADLE — Empty harness clasps hang warm and quiet. Engraved inside the steel rim:\
+        \ 'PROJECT CHIMERA — RKS COMPATIBLE.'\"))\nelse\n  pbMessage(_INTL(\"Inside the humming cryo-cradle stands TYPE: NULL, its bronze mask tilting carefully toward\
+        \ the clink of your badge case...\"))\n  pbMessage(_INTL(\"A sealed Meridian Memory-Drive case clicks open beside the cradle console!\"))\n  pbReceiveItem(:UPGRADE)\n\
+        \  pbReceiveItem(:SACHET)\n  pbReceiveItem(:MAXREVIVE)\n  $game_switches[837] = true\n  $game_switches[180] = true\nend"}
 - type: event
   name: Prototype bay
-  at:
-  - 11
-  - 11
+  at: [11, 11]
   pages:
-  - graphic:
-      sprite: Followers/GENESECT
-      dir: down
+  - graphic: {sprite: Followers/GENESECT, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_switches[838]\n  pbMessage(_INTL(\"PROTOTYPE ARCHIVE BAY —\
-        \ Stasis logs read: 'Specimen G-01. Cannon calibrator decoupled on Dr. Calla's\
-        \ authority. Do not reactivate without Accord seal.'\"))\nelse\n  pbMessage(_INTL(\"\
-        Behind the frost-rimed stasis glass rests an ancient armored insectoid prototype\
-        \ — GENESECT — dormant in deep purple stasis!\"))\n  pbMessage(_INTL(\"On\
-        \ the archive bench beside the stasis bay lie Quent's encrypted hardware modules!\"\
-        ))\n  pbReceiveItem(:DUBIOUSDISC)\n  pbReceiveItem(:METALCOAT)\n  $game_switches[838]\
-        \ = true\nend"
+    - {script: "if $game_switches[838]\n  pbMessage(_INTL(\"PROTOTYPE ARCHIVE BAY — Stasis logs read: 'Specimen G-01. Cannon calibrator decoupled on Dr. Calla's authority.\
+        \ Do not reactivate without Accord seal.'\"))\nelse\n  pbMessage(_INTL(\"Behind the frost-rimed stasis glass rests an ancient armored insectoid prototype\
+        \ — GENESECT — dormant in deep purple stasis!\"))\n  pbMessage(_INTL(\"On the archive bench beside the stasis bay lie Quent's encrypted hardware modules!\"\
+        ))\n  pbReceiveItem(:DUBIOUSDISC)\n  pbReceiveItem(:METALCOAT)\n  $game_switches[838] = true\nend"}
 - type: event
   name: Black Site Med-Unit
-  at:
-  - 23
-  - 45
+  at: [23, 45]
   pages:
-  - graphic:
-      sprite: NPC 21
-      dir: right
+  - graphic: {sprite: NPC 21, dir: right}
     trigger: action
     commands:
-    - script: "pbMessage(_INTL(\"Med-Tech (whispering): Calla let you in? Keep quiet\
-        \ and let me run your Pokémon through the field auto-healer.\"))\nif pbConfirmMessage(_INTL(\"\
-        Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n\
-        \  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"\
-        Med-Tech: Full charge! Watch the neon floor strips — they show which bus powers\
-        \ each catwalk.\"))\nend"
+    - {script: "pbMessage(_INTL(\"Med-Tech (whispering): Calla let you in? Keep quiet and let me run your Pokémon through the field auto-healer.\"))\nif pbConfirmMessage(_INTL(\"\
+        Restore your party's HP and PP?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn do\n    $player.heal_party if $player\n  end\n  pbMessage(_INTL(\"\
+        Med-Tech: Full charge! Watch the neon floor strips — they show which bus powers each catwalk.\"))\nend"}
 - type: sign
   name: Black Site Airlock Plaque
-  at:
-  - 26
-  - 50
+  at: [26, 50]
   post: false
-  text: 'MERIDIAN BLACK SITE (SECTOR NULL) — Two-Bus Security Conservation Active:
-    Only TWO laser catwalks hold power at once. T1 (Hub) toggles A+B · T2 (West) toggles
+  text: 'MERIDIAN BLACK SITE (SECTOR NULL) — Two-Bus Security Conservation Active: Only TWO laser catwalks hold power at once. T1 (Hub) toggles A+B · T2 (West) toggles
     B+C · T3 (East) toggles A+C.'
 - type: item
   name: Item 699 ThunderStone
-  at:
-  - 8
-  - 37
+  at: [8, 37]
   item: THUNDERSTONE
 - type: item
   name: Item 699 Magnet
-  at:
-  - 50
-  - 38
+  at: [50, 38]
   item: MAGNET
 - type: item
   name: Item 699 HyperPotion
-  at:
-  - 22
-  - 17
+  at: [22, 17]
   item: HYPERPOTION
 - type: item
   name: Hidden 699 PPMax
-  at:
-  - 36
-  - 17
+  at: [36, 17]
   item: PPMAX
   hidden: true
 - type: event
@@ -1395,9 +946,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 31
-  - 13
+  at: [31, 13]
   story: ch10
 - type: event
   name: Calla (Black Site)
@@ -1406,9 +955,7 @@ events:
     trigger: action
     move: fixed
     through: true
-  at:
-  - 27
-  - 16
+  at: [27, 16]
   story: ch10
 - type: event
   name: Project NULL
@@ -1418,141 +965,99 @@ events:
     move: fixed
     through: true
   - commands:
-    - script: pfm_fade_in(20)
-    - script: pfm_walk_to(:player, 29, 15)
+    - {script: pfm_fade_in(20)}
+    - {script: 'pfm_walk_to(:player, 29, 15)'}
     - move:
         who: player
-        route:
-        - turn_up
+        route: [turn_up]
         wait: true
     - move:
         who: Calla (Black Site)
         route:
-        - graphic:
-          - CALLA
-          - 0
-          - 8
-          - 0
-        - opacity: 255
+        - graphic: [CALLA, 0, 8, 0]
+        - {opacity: 255}
         wait: true
     - move:
         who: Quent (Project NULL)
         route:
-        - graphic:
-          - QUENT
-          - 0
-          - 4
-          - 0
-        - opacity: 255
+        - graphic: [QUENT, 0, 4, 0]
+        - {opacity: 255}
         wait: true
-    - script: pfm_face("Quent (Project NULL)", :player)
+    - {script: 'pfm_face("Quent (Project NULL)", :player)'}
     - '\pf[QUENT,smug,,Quent (Project NULL)]Quent: Oh, it''s YOU. The null reading!'
-    - 'Quent: I''ve still only got one probe, you know. You broke the other one at
-      the caldera.'
+    - 'Quent: I''ve still only got one probe, you know. You broke the other one at the caldera.'
     - 'Quent: This is Project NULL. Well. The first one. It''s a Type: Null.'
     - 'Quent: Look at the helmet. That''s to keep its strength in.'
-    - '\pf[QUENT,happy,,Quent (Project NULL)]Quent: And look what it does when you
-      come in.'
-    - script: 8.times { |i| pbSEPlay("Anim/HealBell", 50, 50 + i * 3); pbWait(0.25)
-        }
-    - wait: 30
+    - '\pf[QUENT,happy,,Quent (Project NULL)]Quent: And look what it does when you come in.'
+    - {script: '8.times { |i| pbSEPlay("Anim/HealBell", 50, 50 + i * 3); pbWait(0.25) }'}
+    - {wait: 30}
     - '\pf[QUENT,smug,,Quent (Project NULL)]Quent: Just like that. Every time.'
     - 'Quent: It''s modelled on something, you see. We''re not allowed to say what.'
     - '\pf[CALLA,sad,,Calla (Black Site)]Calla: Doctor.'
-    - '\pf[QUENT,happy,,Quent (Project NULL)]Quent: Not allowed! I said not allowed.
-      Calla, I''m a model of discretion.'
+    - '\pf[QUENT,happy,,Quent (Project NULL)]Quent: Not allowed! I said not allowed. Calla, I''m a model of discretion.'
     - 'Quent: The Chairman says it''s yours, if you like.'
     - 'Quent: Not today: it can''t leave the site uncalibrated before the Festival.'
     - 'Quent: But it''s yours. It likes you. Or it likes something about you.'
     - 'Quent: It''s very hard to tell with the helmet.'
-    - choices:
-      - Accept it.
-      - Leave it.
+    - choices: [Accept it., Leave it.]
       branches:
-      - - script: pf_choose(:ch10_null, :take)
+      - - {script: 'pf_choose(:ch10_null, :take)'}
         - move:
             who: Calla (Black Site)
-            route:
-            - face_player
+            route: [face_player]
             wait: true
-        - script: pfm_item(:NULLCRADLEKEY, 1, "Null Cradle Key")
-        - switch:
-          - TYPE_NULL_GIFT
-          - true
+        - {script: 'pfm_item(:NULLCRADLEKEY, 1, "Null Cradle Key")'}
+        - switch: [TYPE_NULL_GIFT, true]
         - move:
             who: player
-            route:
-            - up
+            route: [up]
             wait: true
-        - script: pbSEPlay("Anim/HealBell", 30, 40)
-        - wait: 40
-        - '\pf[QUENT,happy,,Quent (Project NULL)]Quent: After the Festival, then.
-          Do come back. We''d love the detail.'
-      - - script: pf_choose(:ch10_null, :leave)
-        - '\pf[QUENT,sad,,Quent (Project NULL)]Quent: Oh. Well. It''ll be here. It''s
-          always here.'
+        - {script: 'pbSEPlay("Anim/HealBell", 30, 40)'}
+        - {wait: 40}
+        - '\pf[QUENT,happy,,Quent (Project NULL)]Quent: After the Festival, then. Do come back. We''d love the detail.'
+      - - {script: 'pf_choose(:ch10_null, :leave)'}
+        - '\pf[QUENT,sad,,Quent (Project NULL)]Quent: Oh. Well. It''ll be here. It''s always here.'
       cancel: 0
-    - script: pfm_walk_to(:player, 29, 48)
-    - script: pfm_fade_out(20)
-    - transfer:
-        map: 680
-        x: 36
-        y: 22
-        dir: down
+    - {script: 'pfm_walk_to(:player, 29, 48)'}
+    - {script: pfm_fade_out(20)}
+    - transfer: {map: 680, x: 36, y: 22, dir: down}
     trigger: autorun
     move: fixed
-    cond:
-      switch: BLACK_SITE_OPEN
+    cond: {switch: BLACK_SITE_OPEN}
     through: true
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH10_STEP
-      - 1
+      var: [CH10_STEP, 1]
     through: true
-  at:
-  - 1
-  - 1
+  at: [1, 1]
   story: ch10
 - type: event
   name: Black Site Security Door
-  at:
-  - 29
-  - 27
+  at: [29, 27]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
+  - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:PG_BLACK_SITE_DOOR)
+    - {script: 'pf_trial_talk(:PG_BLACK_SITE_DOOR)'}
 - type: event
   name: Project NULL Archive Console
-  at:
-  - 28
-  - 28
+  at: [28, 28]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
+  - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:PG_NULL_ARCHIVE)
+    - {script: 'pf_trial_talk(:PG_NULL_ARCHIVE)'}
 - type: event
   name: 'Type: Null Resonance Cradle'
-  at:
-  - 30
-  - 28
+  at: [30, 28]
   pages:
-  - graphic:
-      sprite: NPC 20
-      dir: down
+  - graphic: {sprite: NPC 20, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:PG_NULL_CRADLE)
+    - {script: 'pf_trial_talk(:PG_NULL_CRADLE)'}
 raw: data/raw/699.npy

@@ -50,9 +50,20 @@ module PrismfallSpeech
     [:RIVAL_KESTREL, "Kestrel", 240]  => { :sendout => { :SCIZOR => "Cracked blade. Still cuts.", :DOUBLADE => "Both blades, Morwen. She's watching. I don't know who. Somebody." } },
     [:RIVAL_KESTREL, "Kestrel", 241]  => { :sendout => { :SCIZOR => "Cracked blade. Still cuts.", :DOUBLADE => "Both blades, Morwen. She's watching. I don't know who. Somebody." } },
     [:RIVAL_KESTREL, "Kestrel", 242]  => { :sendout => { :SCIZOR => "Cracked blade. Still cuts.", :DOUBLADE => "Both blades, Morwen. She's watching. I don't know who. Somebody." } },
-    [:LEADER_KAITO, "Kaito", 0]    => { :sendout => { :LUCARIO => "Memory. It remembers for me." } },
-    [:LEADER_KAITO, "Kaito", 100]  => { :sendout => { :LUCARIO => "Memory. It remembers for me." } },
-    [:LEADER_KAITO, "Kaito", 200]  => { :sendout => { :LUCARIO => "Memory. It remembers for me." } },
+    [:LEADER_KAITO, "Kaito", 0]    => { :sendout => { :SAWK => "Steady breath. Show me how you answer a fist.", :LUCARIO => "Memory. It remembers for me." } },
+    [:LEADER_KAITO, "Kaito", 100]  => { :sendout => { :SAWK => "Steady breath. Show me how you answer a fist.", :LUCARIO => "Memory. It remembers for me." } },
+    [:LEADER_KAITO, "Kaito", 200]  => { :sendout => { :SAWK => "Steady breath. Show me how you answer a fist.", :LUCARIO => "Memory. It remembers for me." } },
+    [:LEADER_KAITO, "Kaito", 92]   => { :sendout => { :LUCARIO => "Memory. It remembers for me — all the way from Ferrow's Landing." } },
+    # Chapter 9/10: Juno J3 mid-battle barks.
+    [:RIVAL_JUNO, "Juno", 30]  => { :sendout => { :LILLIGANT => "I kept the petals from the road. Watch them bloom!" }, :ace_low => "Hold on — just one more turn! I'm not done!" },
+    [:RIVAL_JUNO, "Juno", 31]  => { :sendout => { :LILLIGANT => "I kept the petals from the road. Watch them bloom!" }, :ace_low => "Hold on — just one more turn! I'm not done!" },
+    [:RIVAL_JUNO, "Juno", 32]  => { :sendout => { :LILLIGANT => "I kept the petals from the road. Watch them bloom!" }, :ace_low => "Hold on — just one more turn! I'm not done!" },
+    [:RIVAL_JUNO, "Juno", 130] => { :sendout => { :LILLIGANT => "I kept the petals from the road. Watch them bloom!" }, :ace_low => "Hold on — just one more turn! I'm not done!" },
+    [:RIVAL_JUNO, "Juno", 131] => { :sendout => { :LILLIGANT => "I kept the petals from the road. Watch them bloom!" }, :ace_low => "Hold on — just one more turn! I'm not done!" },
+    [:RIVAL_JUNO, "Juno", 132] => { :sendout => { :LILLIGANT => "I kept the petals from the road. Watch them bloom!" }, :ace_low => "Hold on — just one more turn! I'm not done!" },
+    [:RIVAL_JUNO, "Juno", 230] => { :sendout => { :LILLIGANT => "I kept the petals from the road. Watch them bloom!" }, :ace_low => "Hold on — just one more turn! I'm not done!" },
+    [:RIVAL_JUNO, "Juno", 231] => { :sendout => { :LILLIGANT => "I kept the petals from the road. Watch them bloom!" }, :ace_low => "Hold on — just one more turn! I'm not done!" },
+    [:RIVAL_JUNO, "Juno", 232] => { :sendout => { :LILLIGANT => "I kept the petals from the road. Watch them bloom!" }, :ace_low => "Hold on — just one more turn! I'm not done!" },
     # Chapter 12 (story/31_SCRIPT_CH12.md): Gym 11, "(Her last Pokemon, Corviknight 'Taxi':)", and K5 in the Dead-Letter
     # Archive, "(Mid-battle, Aegislash 'Morwen':)" (versions 50-52, Hard 150-152, Casual 250-252).
     [:LEADER_ODESSA, "Odessa", 0]   => { :sendout => { :CORVIKNIGHT => "Taxi. Take us home." } },
@@ -67,10 +78,10 @@ module PrismfallSpeech
     [:RIVAL_KESTREL, "Kestrel", 250] => { :sendout => { :AEGISLASH => "I named her after the only person who never lied to me." } },
     [:RIVAL_KESTREL, "Kestrel", 251] => { :sendout => { :AEGISLASH => "I named her after the only person who never lied to me." } },
     [:RIVAL_KESTREL, "Kestrel", 252] => { :sendout => { :AEGISLASH => "I named her after the only person who never lied to me." } },
-    # Chapter 13 (story/32_SCRIPT_CH13.md): Gym 12, "(Her last Pokemon, Hatterene 'Hush':)".
-    [:LEADER_ILSA, "Ilsa", 0]   => { :sendout => { :HATTERENE => "Hush. They're loud. Quiet them." } },
-    [:LEADER_ILSA, "Ilsa", 100] => { :sendout => { :HATTERENE => "Hush. They're loud. Quiet them." } },
-    [:LEADER_ILSA, "Ilsa", 200] => { :sendout => { :HATTERENE => "Hush. They're loud. Quiet them." } },
+    # Chapter 13 (story/32_SCRIPT_CH13.md): Gym 12, "(Her last Pokemon, Hatterene 'Hush':)" + field-change bark.
+    [:LEADER_ILSA, "Ilsa", 0]   => { :sendout => { :HATTERENE => "Hush. They're loud. Quiet them." }, :field_change => "The glass slipped. Good — now I can hear myself think." },
+    [:LEADER_ILSA, "Ilsa", 100] => { :sendout => { :HATTERENE => "Hush. They're loud. Quiet them." }, :field_change => "The glass slipped. Good — now I can hear myself think." },
+    [:LEADER_ILSA, "Ilsa", 200] => { :sendout => { :HATTERENE => "Hush. They're loud. Quiet them." }, :field_change => "The glass slipped. Good — now I can hear myself think." },
     # Ruin Route R7, the Hijack: Gilded King Aurelius (story/42_SCRIPT_RUIN_KING.md). Gilgamesh's personality only
     # (Reuben 2026-11-24: no portals, no summoned weapons). "Mongrel" turns to delighted respect on Gilt's send-out and
     # is gone for good once Gilt is cornered (:ace_low), in his LoseText and after the battle.
@@ -137,6 +148,17 @@ module PrismfallSpeech
     end
   end
 
+  def on_field_change(battle, old_id, new_id)
+    return if !battle || !battle.opponent || old_id == new_id || old_id == :NONE
+    battle.allOtherSideBattlers(0).each do |b|
+      next if !b || b.fainted?
+      t, _idx = owner(battle, b)
+      row = bark_row(t)
+      next if !row || !row[:field_change]
+      bark(battle, b, :field_change, row[:field_change])
+    end
+  end
+
   def on_round_end(battle)
     return if !battle.opponent
     battle.allOtherSideBattlers(0).each do |b|
@@ -152,6 +174,10 @@ module PrismfallSpeech
     end
   end
 end
+
+EventHandlers.add(:prismfall_field_changed, :prismfall_barks_field_change,
+  proc { |battle, old_id, new_id| PrismfallSpeech.on_field_change(battle, old_id, new_id) }
+)
 
 class Battle
   alias prismfall_barks_pbOnBattlerEnteringBattle pbOnBattlerEnteringBattle unless method_defined?(:prismfall_barks_pbOnBattlerEnteringBattle)

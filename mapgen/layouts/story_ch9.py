@@ -101,11 +101,18 @@ PIT_DOOR = [S('pbSEPlay("Door slide", 70, 50)'), BACK,
 PIT_ARCH_X = (32, 33, 34, 35)
 
 
+PIT_SHAFTS_GUARD = [IF('!pfm_get(:ch9_teo_shafts)', [
+    S('pbSEPlay("Door slide", 70, 50)'), BACK,
+    "Low voices echo from the Old Aurel Shafts below the Proving Hall. Better take the service stairs up from the Gym first."])]
+
+
 def events_260():
     return [at(ev('Ironreach Arrival', page([]), page(ARRIVAL, cond=V(2), trigger='autorun'),
                   page([], cond={'self': 'A'}), page([], cond=V(3))), 0, 0),
             ] + [at(ev('Pit door (shut) %d' % x, page(PIT_DOOR, trigger='touch', through=True),
-                       page([], cond=V(5), through=True)), x, 12) for x in PIT_ARCH_X]
+                       page([], cond=V(5), through=True),
+                       page(PIT_SHAFTS_GUARD, cond=V(6), trigger='touch', through=True),
+                       page([], cond=V(7), through=True)), x, 12) for x in PIT_ARCH_X]
 
 
 def pages_260(spec_events):
@@ -774,7 +781,7 @@ KAITO = [
         N('Kaito', "Sometimes what's alive in a room is more than the people in it."),
         S('pbReceiveItem(:TM31)'),
         N('Kaito', "Brick Break. It goes through walls."),
-        N('Kaito', "And that badge says Pokémon up to level forty-seven will heed you."),
+        N('Kaito', "You've come a long way since Ferrow's Landing. And that seal says Pokémon up to level sixty will heed you."),
         *MARROWGATE,
         MV('player', ['turn_down']), {'wait': 20},                                       # as you turn to go
         P('KAITO', 'sad', "A fist is a promise.", '', KAITO_EV),
@@ -1055,7 +1062,7 @@ EIGHT_YEARS = [
                   'right', 'right', 'right', 'right', 'right', {'opacity': 0}], wait=False),
     {'wait': 40}, S('pfm_face(:player, "%s")' % LARCH660), {'waitmove': True}, {'wait': 20},
     {'var': [STEP, 1]},
-    QUEST9("Earn the eighth badge in Ironreach, down the Long Drop into Nadir."),
+    QUEST9("Attend the Iron Conclave in Ironreach and reunite with Warden Kaito, down the Long Drop into Nadir."),
     {'selfswitch': ['A', True]}]
 
 
@@ -1213,7 +1220,7 @@ SOMEWHERE_USEFUL = SOMEWHERE_USEFUL[:-1] + [IF('pf_cond("standing(:HOLLOW) >= 4"
 
 def events_265():
     return [
-        at(ev('Somewhere Useful', page([], through=True), page(SOMEWHERE_USEFUL, cond=V(6), trigger='autorun', through=True),
+        at(ev('Somewhere Useful', page([], through=True), page([S('pfm_set(:ch9_teo_shafts)')] + SOMEWHERE_USEFUL, cond=V(6), trigger='autorun', through=True),
               page([], cond={'self': 'A'}, through=True), page([], cond=V(7), through=True)), 1, 2),
         at(ev(TEO265, page([], through=True)), 16, 8),
         at(ev('Ore cart 1', page([], 'pf_minecart', 'down')), 8, 11),

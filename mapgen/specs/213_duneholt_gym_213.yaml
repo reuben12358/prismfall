@@ -87,7 +87,7 @@ events:
       - 'Sahar: It sings. ...Of course it does.'
       - 'Sahar: Everything you carry is strange, isn''t it.'
       - {script: 'pbReceiveItem(:TM83)'}
-      - 'Sahar: Bulldoze. Shake the ground, slow whatever''s standing on it. And that badge means Pokémon up to level thirty-five will heed you.'
+      - 'Sahar: Bulldoze. Shake the ground, slow whatever''s standing on it. And that badge means Pokémon up to level fifty-two will heed you.'
       - 'Sahar: My excavators will teach yours Strength.'
       - 'Sahar: They''ve been waiting for an excuse.'
       - if: $game_switches[325]

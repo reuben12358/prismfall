@@ -109,7 +109,7 @@ events:
       - 'Kaito: Sometimes what''s alive in a room is more than the people in it.'
       - {script: 'pbReceiveItem(:TM31)'}
       - 'Kaito: Brick Break. It goes through walls.'
-      - 'Kaito: And that badge says Pokémon up to level forty-seven will heed you.'
+      - 'Kaito: You''ve come a long way since Ferrow''s Landing. And that seal says Pokémon up to level sixty will heed you.'
       - if: $game_switches[343]
         then: &id001 ['\pf[KAITO,sad,,Warden Kaito Ren]Kaito: You opened it. It was empty, wasn''t it.', 'Kaito: ...I always hoped it would be.']
       - move:

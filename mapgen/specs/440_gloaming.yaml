@@ -1135,4 +1135,72 @@ events:
     move: fixed
     commands:
     - script: pf_trial_talk(:TRIAL_AN_SHIV)
+- name: 'Ch18: Bakery Booth (Phrasing)'
+  pages:
+  - graphic:
+      sprite: JUNO
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - '\pf[JUNO,happy,,Juno Hale]Juno: Try the dusk-honey cakes! The baker swore they
+      were "fairly baked" and Celestine glared at him for five solid minutes.'
+    - '\pf[CELESTINE,neutral,,Celestine Aubade]Celestine: In Elowen, one does not
+      throw around the word "fair" lightly over pastries.'
+    - script: $game_variables[139] = 4 if $game_variables[139] < 4
+  type: event
+  at:
+  - 45
+  - 33
+- name: 'Ch18: Lantern-Moth Peddler (Fair Bargain)'
+  pages:
+  - graphic:
+      sprite: NPC 24
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - 'Lantern-Moth Peddler: A fair bargain for a weary traveler? Give me just your
+      shadow for one night, and every lantern in Gloaming will light your way.'
+    - choices:
+      - Refuse — ask what it costs first.
+      - Accept the bargain blindly.
+      cancel: 1
+      branches:
+      - - 'Lantern-Moth Peddler: Wise child. Celestine taught you well. Keep your
+          shadow.'
+      - - script: Prismfall.game_over(:GO_FAIR_BARGAIN)
+  type: event
+  at:
+  - 45
+  - 35
+- name: 'Ch18: War Envoys (Chapel Steps)'
+  pages:
+  - graphic:
+      sprite: ASHKAAR_OFFICER
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - 'Ashkaar Envoy: Reshiram wakes in the east, traveler! Speak for truth — stand
+      with Ashkaar on the Glass Dunes!'
+    - 'Isenmar Envoy: Zekrom answers the sea-horns! Stand with Isenmar''s ideals before
+      the Dry Tide breaks!'
+    - choices:
+      - Stand with Ashkaar (Reshiram / Truth)
+      - Stand with Isenmar (Zekrom / Ideals)
+      - Answer neither — walk between both armies
+      cancel: 3
+      branches:
+      - - script: pf_choose(:war_legend, :reshiram)
+        - 'Ashkaar Envoy: Then we meet on the Glass Dunes.'
+      - - script: pf_choose(:war_legend, :zekrom)
+        - 'Isenmar Envoy: Then Isenmar''s horns will greet you on the Dry Tide.'
+      - - script: pf_choose(:war_legend, :neither)
+        - Both envoys fall silent. Celestine smiles faintly from the chapel arch.
+    - script: $game_variables[139] = 5 if $game_variables[139] < 5
+  type: event
+  at:
+  - 39
+  - 37
 raw: data/raw/440.npy

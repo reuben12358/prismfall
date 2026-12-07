@@ -2229,4 +2229,32 @@ events:
     move: fixed
     commands:
     - script: pf_trial_talk(:TRIAL_PG_ARCEUS)
+- name: 'Ruin R7: Gilded King & Judgment Arceus'
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond:
+      switch: RUIN_ROUTE_ACTIVE
+    graphic:
+      sprite: AURELIUS
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - '\pf[AURELIUS,happy,,Gilded King Aurelius]Aurelius: Eighteen pylons flaring
+      Aureate gold! Face the original monarch — and then look heaven itself in the
+      eye!'
+    - if: setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:GILDED_AURELIUS,
+        "Aurelius", 0)
+      then:
+      - The Distortion tears open beside you — Giratina Origin rises at your shoulder!
+      - script: $game_switches[265] = true; Prismfall::Bosses.arceus_variant_override
+          = :ARCEUS_JUDGMENT; Prismfall::Bosses.wild_battle(:ARCEUS_FINALE); Prismfall::Bosses.arceus_variant_override
+          = nil
+      - script: Prismfall.trigger_ending(:END_RUIN) if defined?(Prismfall.trigger_ending)
+  type: event
+  at:
+  - 13
+  - 8
 raw: data/raw/491.npy
