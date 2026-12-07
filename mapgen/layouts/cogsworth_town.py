@@ -1848,9 +1848,9 @@ def build_403():
     # NW Turbine & Meridian Security Gallery (x=2..15, y=3..13)
     m.box(2, 3, 15, 13, FLOOR, '.')
 
-    # Elevated North Casting-Floor Bulkhead Terrace (TER: x=15..29, y=2..10 -> 3-row stairs up from Central Concourse!)
+    # Elevated North Casting-Floor Bulkhead Terrace (TER: x=15..29, y=2..10 -> 4-row stairs clearing the 3-row cliff + y=13 curb!)
     m.box(15, 2, 29, 10, TER, '.')
-    m.stairs(20, 10, w=5, n=3, c='.')
+    m.stairs(20, 10, w=5, n=4, c='.')
 
     # Internal steel structural piers creating authentic patrol corridors (not a flat empty box!)
     m.mass_at(
