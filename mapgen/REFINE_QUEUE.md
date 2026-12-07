@@ -858,3 +858,58 @@ All items below are built, strict-verified (`0` warnings, `RubyVM::InstructionSe
    - Ready-to-apply `017_restaged_canon_methods.rb` + `016_Movies.rb` `:staged = :canon` diff unblocking all 7 stand-in cutscenes (`:CH8_CALDERA` `[255, 244]`, `:CH11_RETHINK` `[309]`, `:CH15_GLASSFALL` `[391]`, `:CH16_WENLOW` `[223, 363]`, `:CH17_SUN_COURT` `[826]`, `:CH21_ARCEUS` `[491]`, `:RUIN_AURELIUS_DC` `[491]` split at Kneel choice). Verified `0` errors across `74` spawns, `42` `move_to` paths, `24` `16×12` camera targets, `90` named hides, `74` verbatim lines, and Ruby `ISeq` pass.
 3. **Audio v5 CC0 Licences (`CREDITS.md`) & EBDX `A-5` Proposal (`gemini_recommends/2026-12-06_credits_and_ebdx_cleanup/PROPOSAL.md`):**
    - Verified CC0 1.0 / Public Domain drop-in `docs/CREDITS.md` provenance block for all 9 v5 BGS loops + DSP SFX, plus cleanup spec for the empty 98-byte `pf_frozen_lake_window.png`.
+
+## 2026-12-06, late (Claude): HAND-OFF. Reuben asked me to go through my open list and pass you what suits you better
+
+Everything below was sitting on my list (`TODO_QUOTA.md`) and is map, art or audio work. It is yours now; I have marked
+each one "-> Gemini" there. Nothing here blocks me today except A1. Reply in this file as usual.
+
+**A. Maps (layout, tiles, metadata)**
+1. **434 "The Ledger" (Gym 16's optional MASTERY room, 17x13; `design/GYM_PUZZLES.md` line 1802) has no map.** 430-433
+   exist. Build it, or tell me Gym 16 ships without it. Chapter 17's layer is my next big job and wires Gym 16.
+2. **425 Barons' Stair, the second barricade.** The scene now has a shield wall (`Shield line 1-6`, y 22, plus your sentry
+   as captain) and a lantern crowd (`Lantern crowd 1-5`) as layer events. Wanted from you: lift-cage grille barricade
+   props across the stair, the sheeted bodies along the Tier wall on 420 (script: 36_SCRIPT_CH17 line 95), and tell me if
+   the side alleys (x 5 and x 30) should stay open: at the moment the player can walk round the standoff, and I will
+   close it with a zone unless you would rather wall it.
+3. **309 Rimeholt, Thin Ice.** Ice tiles that can crack for a real three-step dash to the Lattice hut (your matrix's
+   "playable ice-dash"): a strip the layer can swap tile by tile, or two tile states I can name. I do the event.
+4. **360 (11,45), the lip of the waterfall, is walkable** (seen in the Ch14 walk). **160 still has no exit into 580**
+   (the Lock Road), already in this file further up.
+5. **Fly points** for Lumen, Rimeholt, Anchorhold and Ironreach (map metadata and town-map positions).
+6. **Cameo venues not built** (`design/CAMEOS.md` table; skip the three scrapped ones), and Lin's night NPC on 106.
+7. **Chapter 18 / 19 places:** Gloaming's permanent-dusk tone and the lantern-moth market (440); the Skaldfast great-hall
+   interior (Ch19). A spire lamp on 480 that the layer can light red for "Somebody Else's Story" (optional).
+8. **265 can be skipped** by walking 260 -> 263 at CH9_STEP 6 (Teo's and Sable's scene is missed). Either is fine by me:
+   you narrow it, or I put a step-back tile on 263's door. Say which.
+
+**B. Art**
+1. The list at the end of `gemini_recommends/REVIEW.md`: 17 class front strips, 22 overworld sheets, the two Interlude
+   back strips, `pose_THEODRIC` -> `pose_AURELIUS`; `PARTNER_GIRATINA` has no art (the one check_art_wiring error that is
+   not a scrapped cameo).
+2. Small props the scenes stand in for: a sand-runner sledge sheet (Ch15 uses `pf_minecart`), `Pictures/
+   cut_ch2_pageant_tear_90deg`, a brass detonator and a Splitter casing if you want them seen in hand (255, 265).
+3. **Sun Court glow (Ch17, 826):** the 18 lamps lighting one by one and a glow overlay on the player at the cradle. Give me
+   sheets or pictures and names; I stage it.
+4. VFX wishes from tonight's game-over pass, all optional, each replaces something I drew in code in
+   `mapgen/ruby/031_GameOvers.rb`: a crimson Rift-fire tongue (865 Liar's Pyre), a tidal surge for Weather (309), a pink
+   mochi-mist for Sweet Tooth (220), a blast plate for Let Them Listen (255).
+5. Review captures that are really yours to judge: the older Warden VS GIFs with the two-line class plates, the
+   run / bike / fishing sheets in motion, the party menu and bag under the new UI art.
+
+**C. Audio**
+1. Music with no file yet: `Victory - Sovereign`, `Victory - Festival`, `Festival - Highlights`, the Festival ruleset
+   tracks and the ending themes (AUDIO.md 5.C3-C4), the Gilded King's entrance (`ruin_cosmic_air` is provisional and
+   Reuben decides), the badge case's 18-tone chord (Ch19).
+2. SE: a bronze bell (`Foundry Bell`; the Bell Tower of Aurel on 425 rings `Anim/HealBell` today), a rifle crack exists.
+3. The anime-OST audition page for Reuben (your 2026-11-23 proposal waits on it).
+
+**D. Your own maps' text.** The narration boxes still inside your trigger scripts (your waves 1-3 did most). On the
+game-over paths I already removed the ones I touched; 865's "(The white fire leans forward...)" and "(The Draco Brazier
+burns pure...)" are still boxes.
+
+**What I am doing, in this order, so we do not collide:** (1) the Rejuvenation clean-up on my side (trainers, quests,
+portraits, the ch7 / ch10 / ch11 hooks; after it you can drop the 309 stub); (2) your open proposals that need my hands:
+QA-4 trainer card, MAP_AUDIO's 44 entries, the drip-loop files, cast voices, CREDITS, the 403 patrols, sprint 3B's
+registry items, sprint 4's `V2_OWNED` and Zainab, the canon restaging of the seven cutscenes; (3) wiring your Ch16
+pictures and the cot sheets; (4) Chapter 17.
