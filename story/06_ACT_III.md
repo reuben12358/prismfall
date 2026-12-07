@@ -38,7 +38,7 @@
 **The Bride Tree.**
 - In the Heartgarden stands the **Bride Tree**, a flowering tree in a woman's shape, arms raised, in permanent blossom. Juno tells the PC the truth: it's her Aunt Elin, Fixed in AF 288. Rowan watered her every dawn.
 - Juno: "Sometimes I think she's listening. Isn't that stupid?"
-- If the PC carries **Venam's Testimony** (cameo sidequest, Ch7), they can play it for her under the tree: *"I could hear everything. Everyone who sat with me."* Juno sits down in the petals and talks to her aunt for the first time in years. (This sets up the Good ending's waking. Without it, Corvin's Ch7 line carries the same idea, more quietly.)
+- If the PC saw Ama's eyes move in the Quiet Ward (Ch7's Ward night), they can tell her so under the tree. Juno sits down in the petals and talks to her aunt for the first time in years. (This sets up the Good ending's waking. Without it, Corvin's Ch7 line carries the same idea, more quietly.)
 
 **Juno's Warden trial (set piece).** A Warden is confirmed when the Plate *accepts* them. Juno must walk to the Meadow Plate at the Bride Tree's roots, in the **Bride Grove** (708), the sunken grove at the foot of the stone stair under the Bride Tree, where the Plate lies in the roots in plain sight. Since Rowan fell it is choked with bloom and Bleed-adjacent, so the PC must clear the way inside the Veil, then guide Juno along the one safe path.
 - **Ogerpon:** in the Grove the PC meets the "**Gossamer Ogre**", Ogerpon in its mask. It has been **guarding the Bride Tree** since AF 288, which is why nothing ever got close enough to harm Elin.
@@ -59,7 +59,6 @@ Her ace is **Tsareena**. If `:ch7_ledger` was "said his name", her mid-battle li
 - **Queen Maelis** throws open the **Royal Chase** (Safari-style reserve) to the public "as a gift to the people in troubled times" (PR, but it's a fun area). Here, in her private garden, she speaks to the PC and is shrewder than she looks: "Every Sovereign since Maren has died tired. Did you know? I've buried four. Ask yourself why the Accord needs a *new* champion so badly this year."
 - **CHOICE `:ch10_succession_stance`** (asked by the press on the Heartgarden steps): "Should the Plates belong to the kingdoms, the Accord or Meridian?" Answer **Wardens/Accord**, **the kingdoms** or **nobody**. This is the first explicit "nobody" option, and it sets a key the Return path checks.
 
-**Optional thread: cameo sidequest "What Are You For?" (Melia).** See `design/CAMEOS.md`. In the newly opened Royal Chase, a blonde girl with a Togekiss is looking for a friend who "fell through a sewer". The quest pays off extra if the Venam quest is done.
 
 **Cliffhanger:** Juno, alone that night, writes a letter: "Dear Uncle Rowan." She can't finish it. The pages she throws away bloom where they land.
 
@@ -112,7 +111,6 @@ Her ace is **Tsareena**. If `:ch7_ledger` was "said his name", her mid-battle li
 
 **Then the Mast Road (Road 11).** Isenmar and Zenith share no border, so the road to Skyreach has an air leg. Back north through Rimeholt and east along **the Thane's Sled-Road** (720), past ice-fishing camps and war-sleds going east, up **the Mast Glacier** (721, borderland B2: tundra and permafrost dunes) to **Anchorhold** (730), where Skyreach's airships are anchored in the ice. **Stillwater** (728), just outside Rimeholt, is an optional Bleed zone where a waterfall hangs frozen in mid-fall without being ice.
 
-**Optional thread: cameo sidequest "Crystal Sleep" (Alexandra).** See `design/CAMEOS.md`. In the Thaw's aftermath, a tall woman with a Latias is sitting among Rimeholt's half-Fixed fishers, asking whether they can hear her. Her mother sleeps in crystal in another world.
 
 **Cliffhanger:** At Anchorhold's moorings a Gale Post mail-ship is loading in a hurry, trailing a banner from Skyreach: **"LARCH SPEAKS TONIGHT."** The PC goes aboard. As it climbs off the glacier they can see Isenmar's host strung east across the sands toward Skaldfast, and the smoke of the Dominar's camps beyond it. Then the ship turns south over Ossaria's dunes and Elowen's forest, and the Crownwall passes under the keel: a white ring with a city inside.
 

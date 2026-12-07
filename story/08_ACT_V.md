@@ -174,7 +174,7 @@ Story staging for each R16 candidate (draw rules: NS §3.2):
 - **Juno (J4, fallback).** Joyful and nervous under the arena's lights: "We started on the same dock. Let's see who's grown more." The fields cycle on `:PRISM_ARENA`. Her ace is Tsareena, with **Ogerpon** in her party if `OGERPON_TRUSTED`. **Rowan's ring answers her at last.** The first time she fights at the Festival (J4, or her match in another seed), her Gardevoir **Veil**, the Ralts from Lucent (Ch13), Mega Evolves. *"...Oh. There you are."* As the Ch21 partner (J7) she doesn't Mega, because the side's one Mega is the player's. If she's displaced by Marisol or Anja, she plays on in their seed (Isenmar's: against Nadir's second delegate, or against Ashkaar's), and her **Garden Match** exhibition opens when she's out. If she gave her invitation to Rowan, she watches from the Wardens' box.
 
 **After the match: the garden court.**
-- If Rowan lives, the PC finds Juno and Rowan in the arena's garden court, sitting apart on the same bench. If **Teo** lived, he says it himself, holding up his glassed fingers: *"I could hear everything while it had me. Everyone who sat with me."* (If the PC carries Venam's Testimony from her optional sidequest, it can be played here instead.) Rowan sits down on the grass and cries, and Juno takes his good hand. It's the first time they've touched since Ironreach.
+- If Rowan lives, the PC finds Juno and Rowan in the arena's garden court, sitting apart on the same bench. If **Teo** lived, he says it himself, holding up his glassed fingers: *"I could hear everything while it had me. Everyone who sat with me."* Rowan sits down on the grass and cries, and Juno takes his good hand. It's the first time they've touched since Ironreach.
 - Without the testimony, Juno does it herself, more slowly: "Corvin says they dream. I'm going to believe him."
 - If Rowan drowned, Juno sits alone with Elin's pressed lily from the Bride Tree.
 
@@ -192,7 +192,7 @@ Story staging for each R16 candidate (draw rules: NS §3.2):
   - **The Ebb Guild match** with Marisol while Teo heckles from the stands, if Teo was saved and Marisol is close.
 - **Festival grounds side content:** the **Concordance Spire** (Battle Tower) under construction, a teaser; street food from every kingdom; Dorian rehearsing in secret with Celestine.
 - **Diplomacy with Envoy Okoro (`:ch20_envoy`).**
-  - **Proof** needs **two of three**: the **Larch Papers**, the **Arbiter Blueprints**, and **testimony that the Fixed still dream** (any one of: Teo's, if he lived; Corvin's Quiet Ward records, if he's free; Venam's Testimony from her optional sidequest). Together they show the Bleed is *caused* and so curable, not contagious. Okoro recommends against Severance (`ENVOY_PERSUADED`).
+  - **Proof** needs **two of three**: the **Larch Papers**, the **Arbiter Blueprints**, and **testimony that the Fixed still dream** (any one of: Teo's, if he lived; Corvin's Quiet Ward records, if he's free). Together they show the Bleed is *caused* and so curable, not contagious. Okoro recommends against Severance (`ENVOY_PERSUADED`).
   - **Plea:** she listens and drafts Severance anyway, "with regret".
 
 ### Day 4: Quarterfinal ("the honest view")

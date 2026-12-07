@@ -156,7 +156,7 @@ CHOICES = {
 | `:ch14_marchetti` `:show_evidence` | holds the Splitter Casing (always found in Ch12) or the comm-device (`chose(:ch9_teo_sable, :chase_sable)`). |
 | `:ch15_look_back` | only if `ruin_unlocked`. `:yes` calls `Prismfall.start_ruin_route` (§11). |
 | `:ch19_oath` `:ruin` | only if `resonance <= -2`. The extra "Whatever you want to hear." is `GO_LIARS_PYRE` (always offered; two steps, see §10). |
-| `:ch20_envoy` `:proof` | the PC holds at least two of: Larch Papers (Ch12), Arbiter Blueprints (Ch16), testimony that the Fixed still dream (any one of: Teo's, if `TEO_SAVED`; Corvin's Quiet Ward records, if `CORVIN_FREED`; Venam's Testimony from her optional sidequest). |
+| `:ch20_envoy` `:proof` | the PC holds at least two of: Larch Papers (Ch12), Arbiter Blueprints (Ch16), testimony that the Fixed still dream (any one of: Teo's, if `TEO_SAVED`; Corvin's Quiet Ward records, if `CORVIN_FREED`). |
 | `:ch20_calla` | only if `choice(:ch16_rook) == :hold` OR `choice(:ch16_magnus) == :conscience` (Calla only defects if someone inside is already moving). |
 | `:sq_little_owl` | the quest's earlier steps need `bond(:ILSA) >= 3` by Ch18. `:reconciled` needs `bond(:ILSA) >= 4` at the final step, else the event records `:refused`. |
 | `:ch21_hand` | only if `flag(:VOSS_ACCEPTED)`. Without it, taking the hand is `GO_HIS_HAND`. |
@@ -619,8 +619,8 @@ and resolve by `MATCH_RULES`.
 **Retired team IDs (no longer Festival teams):**
 - Rev 4 outsiders, withdrawn before anyone built them: `[FESTIVAL_ISAURA, Isaura, 2]`, `[FESTIVAL_DREY, Matthias, 1]`, `[FESTIVAL_MIREILLE, Mireille, 2]`,
   `[FESTIVAL_THORNE, Ivo, 1]`, `[LEADER_BASTIAN, Bastian, 90]`, `[LEADER_SIGRUN, Sigrun, 96]`. The trainer types `FESTIVAL_ISAURA/DREY/MIREILLE/THORNE` are not needed.
-- Rev 3 draws: `[FESTIVAL_MELIA, Melia, 2]`, `[FESTIVAL_TITANIA, Titania, 2]`, `[FESTIVAL_ALEXANDRA, Alexandra, 2]`, `[FESTIVAL_GARRET, Garret, 2]`, `[FESTIVAL_NOVA, Nova, 2]`.
-- Every cameo Festival team: `FESTIVAL_LIN`, `_AMARIA`, `_SHELLY`, `_ALEXANDRA`, `_VENAM`, `_SHIV`, `_GARRET`, `_MELIA`, `_TITANIA`, `_NOVA` at versions 1, 2 and 3.
+- Rev 3 draws: `[FESTIVAL_TITANIA, Titania, 2]`, `[FESTIVAL_GARRET, Garret, 2]`, `[FESTIVAL_NOVA, Nova, 2]`.
+- Every cameo Festival team: `FESTIVAL_LIN`, `_AMARIA`, `_SHELLY`, `_SHIV`, `_GARRET`, `_TITANIA`, `_NOVA` at versions 1, 2 and 3.
   They belong to the story lead's optional sidequests now, at whatever levels those set.
 
 **Non-Festival teams this spec adds** (story battles):

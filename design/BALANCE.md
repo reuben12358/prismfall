@@ -234,7 +234,7 @@ script first said "version 21", but 20–22 are K2. Juno's Ch21 partner is still
   Bastian v90, Sigrun v96. List matches NARRATIVE_KEYS §7 (Revision 5/6).
 - **Sister-game cameos = optional sidequests** (`Prismfall.cameo_battle`, design/CAMEOS.md): **v1** at the placement level,
   **v2** post-game at 100, each +100/+200. Shelly v1 21 (after Gym 2 since Rev 14; double; roster: Masquerain, Joltik, Larvesta, Scyther, Hard
-  +Araquanid) · Venam 38 · Garret 46 (Mega Lucario on Standard too) · Melia 50 · Alexandra 56 · Amaria + Titania 78 (tag
+  +Araquanid) · Garret 46 (Mega Lucario on Standard too) · Amaria + Titania 78 (tag
   double, 4 each; full 6 at v2) · Shiv 84 (Core ×2 HP on Ambipom) · Lin v1 only, superboss with all six at 100 · Nova v1
   only, 90. Cameo visitors may run ahead of the level-up curve (the validator doesn't warn for `FESTIVAL_*`).
   Festival cameo versions 0/1/2/3/9 are gone.

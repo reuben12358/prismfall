@@ -13,13 +13,13 @@ The Festival once invited champions through Antumbra's **Veil Gate**, but the Sy
 
 ## Placement overview (one or two per act before post-game)
 
+> **2026-12-06:** the three Rejuvenation cameos (Venam "Sewer Royalty", Melia "What Are You For?", Alexandra "Crystal Sleep")
+> were removed from the game: art, trainers, quests and story hooks. The numbers below keep their gaps (2, 4, 5).
+
 | # | Cameo (source) | Act / Ch | Kingdom, area | Unlock | Fight (lv) | ID / version |
 |---|---|---|---|---|---|---|
 | 1 | Shelly (Reborn) | I / Ch3 | Elowen, Gossamer Deepwood | after Gym 2 | double, ~21 | `FESTIVAL_SHELLY` 1 (2 = PG) |
-| 2 | Venam (Rejuvenation) | II / Ch7 | Nadir, Miasma Caverns under Mirefen | after Gym 6 and J2 | ~38 | `FESTIVAL_VENAM` 1 (2) |
 | 3 | Garret (Desolation) | II / Ch9 | Nadir, Ironreach's lower shafts | after the Conclave (Gym 8) | ~46 | `FESTIVAL_GARRET` 1 (2) |
-| 4 | Melia (Rejuvenation) | III / Ch10 | Elowen, the Royal Chase | after J3 (Gym 9) | ~50 | `FESTIVAL_MELIA` 1 (2) |
-| 5 | Alexandra (Rejuvenation) | III / Ch11 | Isenmar, Rimeholt's sunken lower town | after the Thaw and Gym 10 | ~56 | `FESTIVAL_ALEXANDRA` 1 (2) |
 | 6 | Amaria + Titania (Reborn) | IV / Ch17 | Nadir, drowned Aurelia's lower galleries | after Gym 16, Dive | double, ~78 | `FESTIVAL_AMARIA` 1, `FESTIVAL_TITANIA` 1 (2) |
 | 7 | Shiv (Desolation) | V / Ch18 | Elowen, Gloaming's dusk-chapels | after Gym 17 | ~84 | `FESTIVAL_SHIV` 1 (2) |
 | 8 | Lin (Reborn) | Post-game | Ferrow's Landing lighthouse, then the Antumbra Distortion Core antechamber | any ending with a post-game | **superboss, 100** | `FESTIVAL_LIN` 1 |
@@ -40,24 +40,6 @@ The Festival once invited champions through Antumbra's **Veil Gate**, but the Sy
 - **Reward:** **Silver Powder** and a TM (Struggle Bug). Lore: "Your forest sounds like home used to, before the city got sick."
 - **Post-game (v2):** she comes back through the same pond, at lv 100 in doubles.
 
-## 2. "Sewer Royalty" — Venam (Rejuvenation)
-- **Source ✔:** Veronica "Venam" Vasile, 17, a Punk Girl and Aevium's **Poison** Gym Leader (Poison Heart Badge).
-  - ✔ She leads East Gearen's teen trainers out of the **Abandoned Sewers**.
-  - ✔ **Ace: Seviper**, and ✔ her signature move is **Venam's Kiss** (a Poison move super-effective against Steel).
-  - ✔ She was **petrified** and restored by the Spring of Rejuvenation.
-- **Where/when:** Act II, Ch7, the **Miasma Caverns** runoff tunnels under Mirefen (`:CORROSIVE_MIRE`), after Gym 6 and J2.
-- **Premise:**
-  - Wenlow mentions "a loud girl with a snake" helping drag Sweetrot addicts to the Infirmary from the deep tunnels. She fell through a sewer-grate's reflection.
-  - Venam loves Nadir within five minutes ("better graffiti than mine, worse air") and hates the Sweet Market vendors on sight.
-  - The quest is a tunnel crawl with her as a temporary partner: a partner battle against Mother Gutter's vendors.
-  - At the Quiet Ward, she sits with the half-Fixed patients and goes quiet. Then she tells Corvin and the PC about being stone: *"I could hear everything. Everyone who sat with me."* Corvin asks if he can record it.
-- **Fight:** the farewell fight at the grate she came through, lv ~38, on `:CORROSIVE_MIRE`. Ace Seviper with a custom Venam's Kiss (if the move team adds it; otherwise a strong Poison move).
-- **Reward:** **Venam's Testimony** (Key Item, Corvin's recording).
-  - It can be played for Juno at the Bride Tree (Ch10) or in Ch20.
-  - It is one of the **three proofs** for Envoy Okoro (`:ch20_envoy`).
-  - Also **Black Sludge**.
-- **Post-game (v2):** lv 100.
-
 ## 3. "Two Lucarios" — Garret (Desolation)
 - **Source ✔:** Ayrith's **Fighting** Gym Leader (Cellia South). Gruff, blunt and loyal, and ✔ searching for his kidnapped sister **Eden**. ✔ **Mega Lucario**.
 - **Where/when:** Act II, Ch9, Ironreach's lower shafts below the Iron Pit, after the Conclave.
@@ -69,31 +51,6 @@ The Festival once invited champions through Antumbra's **Veil Gate**, but the Sy
 - **Fight:** lv ~46 on `:COLOSSEUM`, with Mega Lucario (if Megas are enabled; otherwise Lucario with an item build). Kaito watches.
 - **Reward:** **Lucarionite** if Megas are enabled, otherwise a **Riolu** egg. Also Black Belt. Lore: "Talk less. Fight more. Then we'll talk."
 - **Post-game (v2):** lv 100, plus the **Marrowgate rumor**: a girl matching Eden's description seen near the Quiet Towns. It's a deliberate dead end and a kindness. We never resolve another game's plot.
-
-## 4. "What Are You For?" — Melia (Rejuvenation)
-- **Source ✔:** The heart of Rejuvenation. Adoptive daughter of Professor Jenner and a reserve **Normal** Gym Leader. ✔ **Hapi** (a Togekiss raised from her treasured Togepi), Zoroark, Mimikyu, Snorlax. ✔ She is Venam's close friend and ex.
-- **Where/when:** Act III, Ch10, the **Royal Chase** (Safari-style reserve) outside Verdance, after J3.
-- **Premise:**
-  - A blonde girl with a Togekiss is searching the reserve for "a friend who fell through a sewer". If the Venam quest is done, the PC can tell her Venam got home safely.
-  - The Queen's huntsmen think she's a poacher. The PC vouches for her.
-  - She watched Juno's confirmation from the crowd and asks the PC the question nobody else does: *"Everyone keeps telling you what you're* for*. Have you decided yet?"*
-  - Her way home is the reflection in the Chase's royal fishpond.
-- **Fight:** lv ~50, with **Hapi (Togekiss)** as ace.
-- **Reward:** a **Togepi** egg and a Soothe Bell.
-  - Bonus if Venam's quest is done: a Gale Post letter from Venam, routed through the Glass ("u owe me a rematch, null kid").
-- **Post-game (v2):** lv 100.
-
-## 5. "Crystal Sleep" — Alexandra (Rejuvenation)
-- **Source ✔:** Elite 8 member and **Acting Champion** of Aevium. ✔ Her known Pokémon lean Dragon/Psychic: Latias, Dragonite, Altaria, Starmie, Lapras, Sigilyph, Garchomp. ✔ Her mother **Celine**, Aevium's Champion, sleeps **encased in crystal**, recovering from wounds inflicted by Madame X.
-- **Where/when:** Act III, Ch11, Rimeholt's **sunken lower town** after the Thaw and Gym 10.
-- **Premise:**
-  - Among the half-Fixed fishers on the broken ice sits a tall woman with a Latias, asking each one whether they can hear her. She came through the Thaw's black water.
-  - Velmora's Fixing looks horribly like her mother's crystal. She has questions for Anja (blunt) and Corvin (by Gale Post).
-  - The PC helps her move three Fixing fishers to the heat-tower shelters before the next freeze. She is quietly devastated by how many there are.
-  - She leaves through a frozen mirror in the Thane's hall: "My mother has been asleep in crystal for a long time. I'd like to know if yours wake up."
-- **Fight:** lv ~56, on a Dragon/Psychic champion team. **Ace: Latias.**
-- **Reward:** a **Draco Meteor** tutor and **Celine's Notes** (lore Key Item: an otherworld physician's notes on crystal stasis). Field Notes then adds a line: "the sleepers may be dreaming".
-- **Post-game (v2):** lv 100.
 
 ## 6. "Deliverer" — Amaria and Titania (Reborn)
 - **Source ✔:** **Amaria**, Reborn's late-game **Water** Gym Leader, famous for her nicknamed team, including **Lapras "Deliverer"** (ace, per ruling), Starmie "Twinkle", Ludicolo "Indiana" and Kingdra "Atlantica". ✔ Her gym is an underwater maze. **Titania**, Reborn's **Steel** Gym Leader: ✔ her battle is on the **Fairy Tale field** in a sky castle, and her chapter is paired with Amaria's (badges 15–16). Her team concept is knightly (Aegislash, Mawile).
@@ -150,9 +107,8 @@ The Festival once invited champions through Antumbra's **Veil Gate**, but the Sy
 
 **Permanent cameo art rule (Reuben, 2026-11-24):** a cameo wears their **home-game look**, never a redesign. Gemini's cameo
 waves 1–3 ship all ten in that look (16-frame battle strip, 5-frame back, VS bust, 12 portraits, overworld + pose sheet
-each). The punk redesign first drawn for Venam now belongs to an original character, **Riot Punk Zara** (`PUNK_ZARA`, see
-below); Venam is back in her classic Rejuvenation look. Three early art notes (the first cameo table in Gemini's Venam
-proposal) guessed looks wrongly and are corrected by the shipped art: **Alexandra** has dark skin and long black hair (plum coat), **Lin** has green hair in a high
+each). **Riot Punk Zara** (`PUNK_ZARA`, see
+below) is an original character in Gemini's own punk design. Art notes the shipped art corrects: **Lin** has green hair in a high
 ponytail (teal and charcoal), **Nova** has red twin pigtails (black top). Don't describe them otherwise in dialogue.
 
 Every row is wired: trainer type in `pbs/trainer_types.txt`, teams in `pbs/trainers.txt` (source
@@ -163,17 +119,14 @@ built with a stock stand-in). `python3 -I tools/check_art_wiring.py` checks all 
 | Cameo | Type · version | Art id (VS / portrait / charset) | Event goes on | Condition | Battle call | Done flag |
 |---|---|---|---|---|---|---|
 | Shelly | `FESTIVAL_SHELLY` 1 | `SHELLY` | **525 Gossamer Deepwood, event "Shelly" (built)** | after Gym 2; the pond's Masquerain calmed | `Prismfall.cameo_battle(:FESTIVAL_SHELLY, "Shelly", 1, double: true, field: :SILKWOOD)` | S181 |
-| Venam | `FESTIVAL_VENAM` 1 | `VENAM` | 644 Miasma Caverns (farewell at the grate, 645) — unbuilt | badges ≥ 6 and S118; quest `NA_VENAM` | `Prismfall.cameo_battle(:FESTIVAL_VENAM, "Venam", 1, field: :CORROSIVE_MIRE)` | S182 |
 | Garret | `FESTIVAL_GARRET` 1 | `GARRET` | 263 Ironreach lower shafts — unbuilt | S123; quest `NA_GARRET` | `…(:FESTIVAL_GARRET, "Garret", 1, field: :COLOSSEUM)` | S183 |
-| Melia | `FESTIVAL_MELIA` 1 | `MELIA` | 682 Royal Chase, the fishpond copse — unbuilt | S125 (J3) | `…(:FESTIVAL_MELIA, "Melia", 1)` | S184 |
-| Alexandra | `FESTIVAL_ALEXANDRA` 1 | `ALEXANDRA` | 309 Rimeholt sunken lower town — unbuilt | badges ≥ 10 and S128 | `…(:FESTIVAL_ALEXANDRA, "Alexandra", 1, field: :WATER_SURFACE)` | S185 |
 | Amaria + Titania | `FESTIVAL_AMARIA` 1 + `FESTIVAL_TITANIA` 1 | `AMARIA`, `TITANIA` | 824–826 drowned Aurelia, a flooded Gilder hall — unbuilt | badges ≥ 16, Dive | two trainers: `TrainerBattle.start(:FESTIVAL_AMARIA, "Amaria", 1, :FESTIVAL_TITANIA, "Titania", 1)` with `canLose` (`cameo_battle` takes one trainer; record both in the Ledger); `:WATER_SURFACE` comes from FIELD_DEFAULTS `exceptions.trainers` (v1 / 101 / 201, either trainer first; diving still wins, so fight surfaced). Two foes, so no VS screen. | S186 |
 | Shiv | `FESTIVAL_SHIV` 1 | `SHIV` | 440 Gloaming, the dusk-chapels — unbuilt | badges ≥ 17 | `…(:FESTIVAL_SHIV, "Shiv", 1)` | S187 |
 | Lin | `FESTIVAL_LIN` 1 | `LIN` | first seen: 106 Ferrow Lighthouse Lamp Room at night (built; an NPC page only); the fight: 910 Distortion Core antechamber — unbuilt | S160 POSTGAME | `…(:FESTIVAL_LIN, "Lin", 1)` | S188 |
 | Nova | `FESTIVAL_NOVA` 1 | `NOVA` | the Mirrorwalk dream-road out of Gloaming (Ruin R5) — unbuilt | Ruin Route | `…(:FESTIVAL_NOVA, "Nova", 1)` | S189 |
 
 Post-game rematches (version 2, Lv 100) reuse the same event with an S160 page. Name each event exactly after the cameo
-("Venam", "Lin"…): that is what the charset alias and the portrait tail look for.
+("Shelly", "Lin"…): that is what the charset alias and the portrait tail look for.
 
 **Riot Punk Zara** (Zara Rourke, 19; original, not a cameo): a Nadir muralist who tags Meridian checkpoints with her
 Grafaiai "Stencil" and Toxtricity "Voltage". Type `PUNK_ZARA` ("Riot Punk"), art id `ZARA`. Two optional fights from
@@ -184,8 +137,6 @@ purple-haired lunatic with a Seviper" beating her graffiti record in the runoff 
 ## Sources (checked 2026-11-15)
 - TV Tropes, *Pokémon Desolation* characters: https://tvtropes.org/pmwiki/pmwiki.php/Characters/PokemonDesolation
 - TV Tropes, *Pokémon Reborn* "Others" and "Postgame Characters": https://tvtropes.org/pmwiki/pmwiki.php/Characters/PokemonRebornOthers · https://tvtropes.org/pmwiki/pmwiki.php/Characters/PokemonRebornPostgameCharacters
-- TV Tropes, *Pokémon Rejuvenation*: https://tvtropes.org/pmwiki/pmwiki.php/VideoGame/PokemonRejuvenation · https://www.tvtropes.org/pmwiki/pmwiki.php/Characters/PokemonRejuvenationPastCharacters
-- Rejuvenation Wiki: https://rejuvenation.wiki.gg/wiki/Venam · /Melia · /Alexandra · /Celine
 - Reborn Rebalance walkthrough (modded teams; used only for identity, field and nickname cross-checks): https://reborn-rebalance-out.pages.dev/walkthroughs/21_titania_amaria · /27_elite_4.html
 
 **Note for the trainer agent:** NARRATIVE_KEYS §7 no longer lists any `FESTIVAL_<cameo>` team as a Festival team. Build the versions in this file instead.

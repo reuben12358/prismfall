@@ -355,7 +355,7 @@ The Wardens answer to the Accord, but their cities sit inside kingdoms whose rul
 
 ## SISTER-GAME CAMEOS (optional sidequests, Revision 4)
 
-Lin, Amaria, Shelly, Alexandra, Venam, Shiv, Garret, Melia and Titania (and Nova, on the Ruin Route only) appear in small optional sidequests across the kingdoms, as Rejuvenation handles Reborn's Aya and Adrienn. **None appear in the Festival or the finale. **Revision 5:** every Festival opponent is a character the player has met at least twice by Act IV.** Antumbra's Glass is leaking, and that is the in-universe reason they're here. The full roster is in **`design/CAMEOS.md`**.
+Lin, Amaria, Shelly, Shiv, Garret and Titania (and Nova, on the Ruin Route only) appear in small optional sidequests across the kingdoms, as Rejuvenation handles Reborn's Aya and Adrienn. **None appear in the Festival or the finale. **Revision 5:** every Festival opponent is a character the player has met at least twice by Act IV.** Antumbra's Glass is leaking, and that is the in-universe reason they're here. The full roster is in **`design/CAMEOS.md`**.
 
 ## HISTORICAL FIGURES
 

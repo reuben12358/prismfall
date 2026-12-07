@@ -129,7 +129,7 @@ its final (rank-5) trial. Counts are total / wired now.
 - **Quest flavour.** Pit fights (*Pit Ringer*: six bouts and a boss Falinks troop), clean water and who owns it, debt
   collecting for Mother Gutter (pay one, forgive one, fight one), lift strikes, lamp-runner children lost in the sumps, a
   noodle cart that has never given anyone above a four, and the Sweetrot vendors' craving for terrible tea (the payoff of
-  running gag 1). Venam's and Garret's cameo quests are posted here.
+  running gag 1). Garret's cameo quest is posted here.
 - **Final trial.** Mother Gutter's ledger: whatever you did, do it on purpose.
 
 ### Ashkaar — **The Trial by Flames** (10 / 2) · *Noxus: strength*
@@ -248,7 +248,7 @@ obtained and fails on any type answer to the next two Wardens (`design/warden_ga
 with Badge 1.
 
 **Sister-game cameos** stay where `CAMEOS.md` puts them, but each now has a board entry so players can find it: Shelly
-(Elowen, Deepwood, after Gym 2 since Rev 14), Venam and Garret (Nadir), Alexandra (Isenmar), Shiv (Antumbra board,
+(Elowen, Deepwood, after Gym 2 since Rev 14), Garret (Nadir), Shiv (Antumbra board,
 Gloaming), Lin (Crownhaven, postgame). The cameo event calls `pf_quest_complete(:ID)` after its fight.
 
 ---

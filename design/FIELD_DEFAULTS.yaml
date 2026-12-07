@@ -538,7 +538,7 @@ maps:
   673: {name: "The Wyrmtongue", kind: route, field: VOLCANIC, battles: [trainer], encounters: [Land], source: hand, why: "ROUTES.yaml: The forked spit and the Warfort's beacon."}
   680: {name: "The Rootdeep", kind: route, field: CAVE, battles: [], encounters: [Cave], source: spec, why: "world spec"}
   681: {name: "Prism Falls", kind: route, field: RAINBOW, battles: [], encounters: [GoodRod, Land, OldRod, SuperRod, Water], source: spec, why: "world spec"}
-  682: {name: "The Royal Chase", kind: route, field: MEADOW, battles: [], encounters: [Land], source: hand, why: "the Royal Chase: a Safari-style reserve (Safari encounters ignore fields; trainer battles here, e.g. the Melia cameo, are on the meadow)"}
+  682: {name: "The Royal Chase", kind: route, field: MEADOW, battles: [], encounters: [Land], source: hand, why: "the Royal Chase: a Safari-style reserve (Safari encounters ignore fields; trainer battles here are on the meadow)"}
   684: {name: "Grudgestone Quarry", kind: dungeon, field: CAVE, battles: [], encounters: [Cave], source: spec, why: "world spec"}
   685: {name: "Grudgestone Quarry B1F", kind: dungeon, field: CAVE, battles: [], encounters: [Cave], source: spec, why: "world spec"}
   688: {name: "Echo Coliseum", kind: bleed_zone, field: BLEED, battles: [], encounters: [Land], source: spec, why: "world spec"}

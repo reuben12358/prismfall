@@ -2,11 +2,11 @@
 
 > **Final playable script** for Chapter 7. It covers the Leach Road (620 the Marrow Road's east end, 632 the Kneeling Stones, 621 the Leach Canyons with 630 Charwell, 634 Wormwood Lea, 633 the Gutterfall) down into Nadir, then Mirefen (220–223; the Sweet Market), the Weeping Fen 648 (Wick), and the Infirmary gym (230–233, Gym 6). None of these maps is built; the list at the end is what to build from.
 > Follows `story/25_SCRIPT_CH6.md`; conventions of `story/20_SCRIPT_CH0-2.md`.
-> Sources: 05_ACT_II Ch7, 03_CAST (Corvin, Wenlow, Juno, Wick, Sable), 09_MYSTERIES (#2, #19, #20, #21, #26), NARRATIVE_KEYS (`:ch7_ledger`, GO_SWEET_TOOTH), 15_COMEDY (Ch7 "Invoice"; running gag 7; the Nadir bits), GYM_PUZZLES Gym 6, TRIALS_QUESTS (the Gutter Book, Ch7), CAMEOS (Venam), BALANCE (J2, Corvin), `design/CHAPTER_BEATS.md` (proposal B, approved by the creator 2026-11-21).
+> Sources: 05_ACT_II Ch7, 03_CAST (Corvin, Wenlow, Juno, Wick, Sable), 09_MYSTERIES (#2, #19, #20, #21, #26), NARRATIVE_KEYS (`:ch7_ledger`, GO_SWEET_TOOTH), 15_COMEDY (Ch7 "Invoice"; running gag 7; the Nadir bits), GYM_PUZZLES Gym 6, TRIALS_QUESTS (the Gutter Book, Ch7), BALANCE (J2, Corvin), `design/CHAPTER_BEATS.md` (proposal B, approved by the creator 2026-11-21).
 > **The Ward Night is canon** (CHAPTER_BEATS proposal B, approved by the creator 2026-11-21). It replaces 05_ACT_II's old roof scene, where Sable's broadcast was only a cliffhanger.
 
 ## Conventions
-As in the earlier scripts. **Portrait cast here:** Juno, Corvin, Wenlow, Wick, Sable (on screen), Mother Gutter (`GUTTER`, one line). **Plain:** Noct and the Octave, Six-Fingers Ottoline, Venam (cameo), the Ward's patients, the Sweetrot vendors, every townsperson and trainer. Events call `Prismfall.gym_battle(pfm_gym(:LEADER_CORVIN), double: true)`.
+As in the earlier scripts. **Portrait cast here:** Juno, Corvin, Wenlow, Wick, Sable (on screen), Mother Gutter (`GUTTER`, one line). **Plain:** Noct and the Octave, Six-Fingers Ottoline, the Ward's patients, the Sweetrot vendors, every townsperson and trainer. Events call `Prismfall.gym_battle(pfm_gym(:LEADER_CORVIN), double: true)`.
 **Counter:** V127 **CH7_STEP** (design/FLAGS.md): 0 east on the Marrow Road · 1 down the Gutterfall (the first descent into Nadir) · 2 the Infirmary and the Ward (Corvin, Wenlow, the patients by name) · 3 J2 and the ledger (S118) · 4 Wick at the Weeping Fen (S119) · 5 Gym 6 won · 6 the Ward Night · 7 chapter closed (V102 = 8).
 **Sweetrot counter:** V128 **SWEETROT_TAKEN** (0–3). Every vendor offer adds 1 when accepted; the third acceptance is GO_SWEET_TOOTH.
 
@@ -440,7 +440,6 @@ V127 = 7. V102 STORY_CHAPTER = 8.
 ```
 *(Juno stays in Mirefen with Corvin until the Conclave (Ch9). Sable's "Cindervault's next" is the Ch8 hook: the Hammer's bomber at the caldera.)*
 
-**Optional: "Sewer Royalty"** (Venam's cameo; CAMEOS.md #2; NA_VENAM on the Gutter Book, `badges >= 6 && S118`): Venam's Testimony ("I could hear everything") is the Envoy's proof in Ch20 and can be played for Juno in Ch10. The PC, who has seen Ama's eyes move, gets one extra line from Venam: `[name: Venam] Moving eyes? Yeah. Mine did that. Nobody believed me either.`
 
 ---
 
@@ -458,6 +457,5 @@ None of these maps is built. V127 = **CH7_STEP**, V128 = **SWEETROT_TAKEN** (des
 **223 Corvin Mott's Infirmary** — the front ward (NPC patients); **the Quiet Ward** top floor: forty beds (decor), named patients as events (Mister Garrod, Old Fen, the Tull twins, **Ama** by the window); **"The Quiet Ward"** (first entry; Wenlow's introductions; Corvin; V127 = 2); **the dispensary** with Juno and the ledgers: **"R.A."** → J2 (`RIVAL_JUNO` version 20 + slot) → `:ch7_ledger` (S118, V127 = 3); "Invoice" on returning from the Fen; **the roof**; **"The Ward Night"**: a lights-out tone, a Bleed Veil event across the Quiet Ward's door, Ama's bed by the window (the PC carries her out: the PC's sprite with a carried-child pose, or a fade), the stills-to-coils SE, the Veil's fade, Old Fen's wink. Sets V127 = 6.
 **648 The Weeping Fen** — Field Notes; upward rain (fog/particle); the drowned chapel; Wick with four Bereaved on straw; the talk-down check (`standing(:HOLLOW) >= 4 || choice(:ch5_lowlight_testimony) == :someone_else`) or `HOLLOW_WICK` v0 on `:HOLLOW_CATHEDRAL`. S119, V127 = 4.
 **230–233 the Infirmary gym (Gym 6)** — as GYM_PUZZLES; Corvin's sign; the gym guide; Wenlow's hint lines; Corvin (233) double battle, the ace line, the REMEDY BADGE, the TM; the ferrymen teach Surf. V127 = 5.
-**644/645 Miasma Caverns** — Venam's cameo (CAMEOS.md), NA_VENAM.
 
 **Trainer designer:** a Leach-canyon version of `MERIDIAN_DIRECTORATE` "Officer" (a double, Lv 31–33). **Items owner:** INVOICE (Key Item, flavour; the text changes each time), Corvin's TM is TM84 Poison Jab (GYM_PUZZLES). **Badge name:** the Remedy Badge (creator, 2026-11-21).

@@ -372,6 +372,6 @@ Larch · Juno · Kestrel · Voss · Valen · Rowan (plus masked Mourner: neutral
 
 **Generic:** Directorate Officer, Bereaved grunt, Linesman, Wardguard, Choir porter (neutral, angry, shocked, deadpan each).
 
-**Cameos** (neutral, happy, angry, sad, plus one signature): Shelly (panic) · Venam (smug) · Garret (deadpan) · Melia (sad) · Alexandra (sad) · Amaria (sad) · Titania (angry) · Shiv (smug) · Lin (deadpan) · Nova (happy).
+**Cameos** (neutral, happy, angry, sad, plus one signature): Shelly (panic) · Garret (deadpan) · Amaria (sad) · Titania (angry) · Shiv (smug) · Lin (deadpan) · Nova (happy).
 
 **Emote bubbles needed:** sweat drop, shock lines, anger vein, "...", music note, heart, question mark.

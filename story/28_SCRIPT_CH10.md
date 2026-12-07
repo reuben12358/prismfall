@@ -1,10 +1,10 @@
 # Script: Chapter 10 — "The Seat That Blooms" (the Root Road, Verdance, the Bride Grove, Gym 9; J3)
 
 > **Final playable script** for Chapter 10, the first chapter of Act III. It covers the Act III opener and the Root Road (692 the Tailings, 680 the Rootdeep and its Lift Road, 690 Lanternroot, 681 Prism Falls, 693 the Briarway; optional 684/685 Grudgestone Quarry, 688 Echo Coliseum), the Standing branch (698 the Hollow Sanctuary or 699 the Meridian Black Site), Verdance (280–289, 294–296), the Bride Grove 708 (Juno's trial, Ogerpon, the Loyal Three), the Heartgarden Gym (290–293, 297; Gym 9, J3) and the Royal Chase 682. None of these maps is built; the list at the end is what to build from.
-> Follows `story/27_SCRIPT_CH9.md`. Sources: 06_ACT_III Ch10, 03_CAST (Juno, Rowan, Valen, Maelis, Caedmon, Tamsin, Wick, Quent, Calla), 09_MYSTERIES (#4, #14, #16, #19, #20, #21, #26), NARRATIVE_KEYS (`:ch10_null`, `:ch10_ogre`, `:ch10_succession_stance`, GO_LOYAL), 15_COMEDY (Ch10 "The Royal We"; the Wardens' Circular; the Elowen bits), GYM_PUZZLES Gym 9, TRIALS_QUESTS (`EL_GERALD`, `EL_ROOTWARD_WAKE`, `EL_EVER_BLOOM`, `EL_BRIDE_TREE_HEART`), CAMEOS (Melia; Venam's Testimony), BALANCE (J3), `design/CHAPTER_BEATS.md`.
+> Follows `story/27_SCRIPT_CH9.md`. Sources: 06_ACT_III Ch10, 03_CAST (Juno, Rowan, Valen, Maelis, Caedmon, Tamsin, Wick, Quent, Calla), 09_MYSTERIES (#4, #14, #16, #19, #20, #21, #26), NARRATIVE_KEYS (`:ch10_null`, `:ch10_ogre`, `:ch10_succession_stance`, GO_LOYAL), 15_COMEDY (Ch10 "The Royal We"; the Wardens' Circular; the Elowen bits), GYM_PUZZLES Gym 9, TRIALS_QUESTS (`EL_GERALD`, `EL_ROOTWARD_WAKE`, `EL_EVER_BLOOM`, `EL_BRIDE_TREE_HEART`), BALANCE (J3), `design/CHAPTER_BEATS.md`.
 
 ## Conventions
-As in the earlier scripts. **Portrait cast here:** Juno, Valen, Maelis, Tamsin, Wick, Calla, Quent, Kestrel, Corvin (one line by letter), Celestine (one line). **Plain:** Prince Caedmon (not in `Prismfall::Portrait::CAST`), the Meridian delegate, the Thornguard, the press, Bram, the Lowmarsh weavers, Lanternroot's growers, the refugees, Melia (cameo), every townsperson and trainer. Ogerpon and the Loyal Three are Pokémon: staging only, no portraits. Events call `Prismfall.gym_battle(pfm_gym(:LEADER_JUNO), double: false)`: J3 is a **single** battle (Core `GYMS`, BALANCE §5; GYM_PUZZLES 293 said double and is corrected).
+As in the earlier scripts. **Portrait cast here:** Juno, Valen, Maelis, Tamsin, Wick, Calla, Quent, Kestrel, Corvin (one line by letter), Celestine (one line). **Plain:** Prince Caedmon (not in `Prismfall::Portrait::CAST`), the Meridian delegate, the Thornguard, the press, Bram, the Lowmarsh weavers, Lanternroot's growers, the refugees, every townsperson and trainer. Ogerpon and the Loyal Three are Pokémon: staging only, no portraits. Events call `Prismfall.gym_battle(pfm_gym(:LEADER_JUNO), double: false)`: J3 is a **single** battle (Core `GYMS`, BALANCE §5; GYM_PUZZLES 293 said double and is corrected).
 **Counter:** V131 **CH10_STEP** (design/FLAGS.md): 0 the Act III opener · 1 the Lift Road branch · 2 Kestrel at the Lift's top station · 3 arrived in Verdance (the bloom) · 4 the testament (Juno named; the ring) · 5 the Bride Tree with Juno · 6 into the Bride Grove · 7 the Loyal Three done (S127) · 8 the Plate accepts Juno (S125; V106 = 2) · 9 Gym 9 won (J3) · 10 Juno's first act, and `:ch10_succession_stance` · 11 the Royal Chase opened (S126) and the Queen's garden · 12 "Dear Uncle Rowan" (chapter closed; V102 = 11).
 
 ## The chapter's key events (design/CHAPTER_BEATS.md)
@@ -350,12 +350,11 @@ V131 = 4.
 [name: Juno] Every dawn. Twelve years. He never missed one.
 [name: Juno] Not even for Ironreach. He must have gone the morning he left.
 [name: Juno] Sometimes I think she's listening. Isn't that stupid?
-[if switch(182)]   # S182 CAMEO_VENAM_DONE: the PC carries VENAM'S TESTIMONY
-  > Play her Venam's Testimony.
+[if pfm_get(:ch7_ward_night) >= 2]   # the PC saw Ama's eyes move in the Quiet Ward (Ch7)
+  > Tell her about Ama's eyes.
     (The little recording crackles. A girl's voice, loud, a bit rough, Mirefen-sewer-echoey.)
-    [name: Venam (recording)] I was stone for— I don't know how long. And I could hear everything.
-    [name: Venam (recording)] Everyone who sat with me. Every stupid joke.
-    [name: Venam (recording)] I could hear all of it.
+    [portrait: JUNO, sad] In the Ward? Her eyes MOVED? You saw that?
+    [name: Juno] Then they're in there. They're awake in there.
     (Juno is very still.)
     [portrait: JUNO, crying] [emote: dots] ...Everything?
     (She turns round on the roots and puts both hands flat on the bark.)
@@ -379,7 +378,7 @@ V131 = 4.
 [portrait: JUNO, sad] I'll be RIGHT behind you.
 V131 = 5.
 ```
-*(09 #21. Venam's Testimony is the strong version; Corvin's line carries the idea without it. The falling petals echo Interlude II and nobody remarks on them.)*
+*(09 #21. Telling her what you saw is the strong version; Corvin's line carries the idea without it. A cameo's recording stood here until 2026-12-06. The falling petals echo Interlude II and nobody remarks on them.)*
 
 ## Map 708 — The Bride Grove: **Juno's trial** — key events 1 and 2
 *(The sunken grove under the Bride Tree, reached by the stair from 294. `:BLEED` until the Plate accepts Juno, then `:FLOWER_GARDEN` stage 1.)*
@@ -687,7 +686,6 @@ V131 = 11.
   [name: Maelis] It concerns warm stones.
 ```
 *(15_COMEDY Ch10 "The Royal We", adapted so it works whether the PC caught one Scatterbug or forty. The Trials quest "Gerald" (EL_GERALD) is the long version.)*
-*Optional: "What Are You For?" (Melia's cameo, CAMEOS #4) in the Chase's copse: a blonde girl with a Togekiss looking for a friend who "fell through a sewer". Extra payoff if S182 (Venam) is set.*
 
 ## Map 294 — Chapter 10 close: **"Dear Uncle Rowan"** (autorun on sleeping at 281 with V131 == 11)
 ```
@@ -724,10 +722,10 @@ None of these maps is built. **[NEW]** = an event or map not in maps.json. V131 
 **693 The Briarway** — road sign; overgrown briar across the road (decor, passable); abandoned clipping ladders; the royal gardener; the Thornguard at a milestone. The gardeners' door in the hedge to 682 (opens after S126).
 **284 Kingsgate Barbican** — arrival autorun (V131 == 2): the gate clerk (gives a pollen mask, flavour), the woman with a trowel and the unrotted leaf; S165 on, V106 = 1. The city's bloom state (V106 1 → 2) changes tiles or overlays on 280–296: roses through cobbles, vines on roofs, pollen fog.
 **280 Market Terraces / 281 PC / 282 Mart** — florist, Rootward boy, Thornguard at the Heartgarden stair (lets the PC up); **281 the Wardens' Circular** board (post one); the Gazette board (headlines after V131 >= 10); the royal herald (V131 == 10, S126).
-**294 The Heartgarden** — the Bride Tree (big event sprite) at the head of the stair to 708; the Veil across the stairhead (V131 5–7); the chapel steps; **"Three Claimants"** (autorun at the garden gate, V131 == 3): Valen, Maelis, Caedmon, the Meridian delegate, 4 Thornguard, Juno, the press clerk; the testament and the ring (V131 = 4); Tamsin's arrival; **"You Knew"** (only if `:ch2_tamsin == :keep_secret`: three Lowmarsh weavers); **"She's Listening"** (Juno at the tree; the Venam branch on S182; V131 = 5); **"Little Gardener"** (autorun after Gym 9, V131 == 9: the delegate, the Queen, the Thornguard filing out; then `:ch10_succession_stance` with the press clerk and Celestine's disguise in the crowd; V131 = 10); the potting shed (**"Dear Uncle Rowan"** at night; the paper-flower path; V131 = 12, V102 = 11); the Ogre by the shed door if S223. Trials: EL_EVER_BLOOM, EL_BRIDE_TREE_HEART at the tree (after S125 / Gym 9).
+**294 The Heartgarden** — the Bride Tree (big event sprite) at the head of the stair to 708; the Veil across the stairhead (V131 5–7); the chapel steps; **"Three Claimants"** (autorun at the garden gate, V131 == 3): Valen, Maelis, Caedmon, the Meridian delegate, 4 Thornguard, Juno, the press clerk; the testament and the ring (V131 = 4); Tamsin's arrival; **"You Knew"** (only if `:ch2_tamsin == :keep_secret`: three Lowmarsh weavers); **"She's Listening"** (Juno at the tree; the long speech if the PC saw Ama's eyes move, `:ch7_ward_night >= 2`; V131 = 5); **"Little Gardener"** (autorun after Gym 9, V131 == 9: the delegate, the Queen, the Thornguard filing out; then `:ch10_succession_stance` with the press clerk and Celestine's disguise in the crowd; V131 = 10); the potting shed (**"Dear Uncle Rowan"** at night; the paper-flower path; V131 = 12, V102 = 11); the Ogre by the shed door if S223. Trials: EL_EVER_BLOOM, EL_BRIDE_TREE_HEART at the tree (after S125 / Gym 9).
 **708 The Bride Grove** — `:BLEED` until S125, then `:FLOWER_GARDEN` stage 1. The stairhead Veil (touch: `Prismfall.checkpoint`, Field Notes; V131 = 6); **the safe-path puzzle** (six root-nodes; a quiet-corridor state on walked tiles that closes after N steps unless pinned; the puzzle engineer owns it; DUNGEON_PUZZLES); Bleed-maddened Grass Pokémon that wander off near the PC, plus a few wild battles; **the Ogre** in the root-hollow (Ogerpon sprite with club; its ring of broken bloom); Juno as a follower along the corridor; **the Loyal Three** (three event sprites with glowing collars; the kneel; `:ch10_ogre`; the GO_LOYAL chain; the boss sequence `:LOYAL_THREE` with `PARTNER_OGRE` on `:ogre`; S127, V131 = 7); **the Plate** in the roots (glow event; the bloom-lies-down effect up the stair; S125, V106 = 2, S165 off, V131 = 8); Valen and Tamsin at the stairhead.
 **290–293, 297 the Heartgarden Gym (Gym 9)** — doors open at V131 >= 8; as GYM_PUZZLES Gym 9; Juno's sign; the gym guide; Bram's hints (291, 292); **Juno (293), single**, field stage `1 + min(V345, 4)`, the stage-4 opener (V345 >= 3), the mid-battle lines by `:ch7_ledger`, MEADOW BADGE, TM53; V131 = 9. Mastery 297 as GYM_PUZZLES.
 **285–289 Briar Hall** — flavour only this chapter (the Queen's court is in the Chase; Thornguard at the doors). **296 Rootward** — EL_ROOTWARD_WAKE (Trials, after V131 >= 8). **283 Glasshouse Ward** — townsfolk.
-**682 The Royal Chase** — opens at S126: the Chase warden (Safari rules); **the Queen's garden** (Maelis alone on the bench; touch once; V131 = 11); **"The Royal We"** at the gate (condition: any Scatterbug caught in the Chase, or EL_GERALD done; the Keeper with the ledger; one bubble line; NUGGET on returning Gerald); Melia's cameo in the copse (CAMEOS #4); EL_GERALD (Trials).
+**682 The Royal Chase** — opens at S126: the Chase warden (Safari rules); **the Queen's garden** (Maelis alone on the bench; touch once; V131 = 11); **"The Royal We"** at the gate (condition: any Scatterbug caught in the Chase, or EL_GERALD done; the Keeper with the ledger; one bubble line; NUGGET on returning Gerald); EL_GERALD (Trials).
 
 **Trainer designer:** `PARTNER_OGRE` [NEW] (a partner with one Pokémon: Ogerpon, Teal Mask, Lv 48, Ivy Cudgel, Horn Leech, Spiky Shield, Follow Me); Lowmarsh weavers aren't battles. **BOSSES.md:** `:LOYAL_THREE` (built: Prismfall Bosses `112_Boss_LoyalThree.rb`, `Prismfall::Bosses.loyal_three`) — Okidogi, Munkidori, Fezandipiti in sequence, Lv 48–50, 1 / 2 / 3 bars (Casual / Standard / Hard; `:hesitate` loses the partner, not adds bars), field Bleed; Fezandipiti's last bar uses the Sweetrot smell (a Confuse-or-Attract-style "you'd agree with anyone" message once); no catch (they flee; caught in Ch18). **Items owner:** HYMN FRAGMENT (Key Item; completes in Ch18), WICK'S LETTER (Key Item; delivered in Ch13), pollen mask (flavour, no item needed). **Puzzle engineer:** the Bride Grove's safe-path room (708). **Badge name (proposed):** the **Meadow Badge** (already in `LEADER_JUNO`'s LoseText).

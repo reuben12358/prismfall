@@ -5,18 +5,19 @@
 > Map IDs are current `maps.json` IDs (names change; IDs don't). Chapters and order follow SPINE Revision 14.
 > **Status:** *wired* = scenes written and testable (map events in `design/TRIAL_EVENTS.yaml`); *designed* = `:stub`, off the boards until wired.
 
-**111 quests** (56 wired, 55 designed) across 8 Trials.
+**128 quests** (72 wired, 56 designed) across 9 Trials.
 
 | Trial | Quests | Wired |
 |---|---|---|
 | The Quiet Way (Elowen) | 29 | 25 |
-| The Tally (Isenmar) | 13 | 7 |
+| The Tally (Isenmar) | 12 | 9 |
 | The Prize Exchange (Zenith) | 11 | 7 |
-| The Gutter Book (Nadir) | 13 | 4 |
-| The Trial by Flames (Ashkaar) | 13 | 5 |
+| The Gutter Book (Nadir) | 12 | 4 |
+| The Trial by Flames (Ashkaar) | 13 | 9 |
 | The Rolls of Unearthing (Ossaria) | 12 | 4 |
 | The Rite of Reflection (Antumbra) | 10 | 2 |
 | The Hall of Petitions (Crownhaven) | 10 | 2 |
+| The Registry (Velmora) | 19 | 10 |
 
 ## Part 1. Catalogue
 
@@ -65,10 +66,9 @@
 | **The Drowned Note** `IS_OCTAVE_DROWNED_NOTE` | 4 | `badges >= 2` | Aria of the Octave · the river steps, Ebbmouth; the Mill Quay wheel (167) (160) | ★ · 22 | A singer's Vaporeon melted into the Ebb when the river stuttered and hasn't come out. She can still hear it, sometimes. | $1200, SHELLBELL; +3 pts | The Octave: Aria (2 of 8 in gym order); a verse on the Tally Mast | wired |
 | **The Names in Holmsby** `IS_EBB_HOLLOW` | 5 | `badges >= 3` | the fisher at the Veil · the Bleed Veil on the Reedholms' south bank (580) | ★ · 25 | In AF 296 the Ebb lifted itself off its bed over Holmsby and never put itself down. Everyone walked out under it. Their names are still cut on the village's boundary stones, under the Bleed, and the Tally has never counted them. | EXPCANDYM x2, BIGPEARL; +3 pts | the Bleed's reach (Ch5's key event is the Lowlight's wound; this is an old scar of the same kind); the Tally Mast at Ebbmouth | wired |
 | **The White Stag** `IS_WHITE_STAG` | 11 | `badges >= 9` | the lodge-keeper · Snowbriar (710) | ★★ · 48 | A white stag has been seen in the royal hunting woods. Elowen law says it's the Crown's. The trappers say it's nobody's. **Twist:** Four-sighting chase in deep snow; it only appears at dawn. At the end: battle and catch (EVENT IS_WHITE_STAG), report it to the Crown's lodge (Elowen points), or let the trappers' children see it once and let it go (Harmony). | $4000; +3 pts | Elowen vs Isenmar clan rights (WORLD.md 'The White Stag'); Thane's standing flavour | designed |
-| **The Harpoon Rite** `IS_HARPOON_RITE` | 11 | `badges >= 9` | Old Halla Brinesdottir · the Great Tally, Rimeholt (306) | ★★★ · 50 | Every Harpooner earns the rank by facing the Old Bull on the ice. The Old Bull is a Cetitan. It has never once been harpooned. **Twist:** Boss Cetitan (3 bars) on :FROZEN_LAKE; the field cracks to :WATER_SURFACE at bar 2. Nobody harpoons it: the rite is to stand your ground. Win and it slaps the ice twice and swims under you (no catch). The calf that follows it out joins you (EVENT IS_CETODDLE). | NEVERMELTICE; +4 pts | Before the Thaw only (expires on S128 CH11_THAW) | designed |
-| **Eleven Years at One Hole** `IS_ELEVEN_YEARS` | 11 | `badges >= 9` | Old Torstein · the ice-fishing flats, Rimeholt (300) | ★ · 47 | Old Torstein has fished one ice-hole for eleven years waiting for a single bite. He has not noticed he is sitting on an Avalugg. **Twist:** You fish his hole; a Tatsugiri has been nibbling the bait for eleven years without ever taking the hook. When Torstein stands up to cheer, his 'seat' stands up too. 'How long has that been there?' 'About eleven years, sir.' Reward: the Tatsugiri. | Tatsugiri Lv 48 (COMMANDER); +2 pts | 15_COMEDY Isenmar bit | designed |
+| **The Harpoon Rite** `IS_HARPOON_RITE` | 11 | `badges >= 9 && var(132) >= 7` | Old Halla Brinesdottir · the Great Tally, Rimeholt (306) | ★★★ · 50 | Every Harpooner earns the rank by facing the Old Bull on the ice. The Old Bull is a Cetitan. It has never once been harpooned. **Twist:** Boss Cetitan (3 bars) on :FROZEN_LAKE; the field cracks to :WATER_SURFACE at bar 2. Nobody harpoons it: the rite is to stand your ground. Win and it slaps the ice twice and swims under you (no catch). The calf that follows it out joins you (EVENT IS_CETODDLE). | NEVERMELTICE; +4 pts | Opens after the court (story/30_SCRIPT_CH11.md, the Tally board); the calf joins you (EVENT IS_CETODDLE) | wired |
+| **Eleven Years at One Hole** `IS_ELEVEN_YEARS` | 11 | `badges >= 9 && var(132) >= 7` | Old Torstein · the ice-fishing flats, Rimeholt (300) | ★ · 47 | Old Torstein has fished one ice-hole for eleven years waiting for a single bite. He has not noticed he is sitting on an Avalugg. **Twist:** You fish his hole; a Tatsugiri has been nibbling the bait for eleven years without ever taking the hook. When Torstein stands up to cheer, his 'seat' stands up too. Reward: the Tatsugiri. | Tatsugiri Lv 48 (COMMANDER); +2 pts | 15_COMEDY Isenmar bit; opens after the court (story/30_SCRIPT_CH11.md) | wired |
 | **The Sinking Quarter** `IS_SINKING_QUARTER` | 11 | `switch(128)` | a net-mender of Net Row · the Sinking Quarter, Rimeholt (309) | ★★★ · 52 | After the Thaw, the lower town is going under. Three families won't leave without their boat, their grandmother and their Lapras, in that order. **Twist:** Timed escort over breaking ice (floes sink after N steps); at the gate the checkpoint officer is an ISENMAR_OFFICER battle or a bribe or Anja's word if her bond is good. | EXPCANDYL x2; +4 pts | Refugee arc (S168 ISENMAR_MARTIAL_LAW); Thane / Anja politics | designed |
-| **Crystal Sleep** `IS_ALEXANDRA` | 11 | `badges >= 10 && switch(128)` | Old Halla Brinesdottir · the sunken lower town, Rimeholt (309) | ★★★ · 56 | Something sleeps in a block of ice in the sunken quarter: a woman, very much alive, very annoyed about it. **Twist:** Board pointer for the Alexandra cameo; her event completes the quest. | ICYROCK; +3 pts | CAMEOS.md #5 'Crystal Sleep' (FESTIVAL_ALEXANDRA) | designed |
 | **The Saga of the Glass Dunes** `IS_SAGA_OF_THE_ICE` | 15 | `badges >= 13` | Bersi Gullsong · Skaldfast (921) | ★★★★★ · 70 | Bersi wants to sing the war. Truthfully, for once. He needs a witness who stood on the glass. **Twist:** Bersi sings the war straight, no exaggeration, and it's the first time the hall goes silent for him: Skaldfast on the sand, the flood, the glass, the bone-carters. His verses use the war choice keys, so the saga is different on every war outcome. | Lapras "Saga" Lv 45 (WATERABSORB); +5 pts | War choices (war_climax / war_terms): the saga's words follow what you chose | designed |
 | **The Causeway Matriarch** `IS_CAUSEWAY_MATRIARCH` | 18 | `badges >= 16` | the Matriarch · the Frostflat Causeway at low tide (560) | ★ · 78 | A Kangaskhan the size of a hut has taken the Frostflat Causeway. | KANGASKHANITE; +3 pts |  | wired |
 
@@ -95,7 +95,6 @@
 | **Lamps Out** `NA_OCTAVE_LAMPS_OUT` | 7 | `badges >= 5` | Six-Fingers Ottoline (chalk job) / the marsh ferryman · the ferry steps on the runoff marsh, Mirefen (at night) (220) | ★ · 34 | Chalk job: someone keeps putting out the night-ferry lamps on the marsh. The ferrymen pay a cut to whoever stops it. | $1000, DUSKBALL x5; truth: $1000; covered: HOLLOW+1; +3 pts | The Octave: Noct (5 of 8 in gym order); the Gutter Book takes its cut either way | wired |
 | **Clean Water** `NA_CLEAN_WATER` | 7 | `badges >= 5` | a char-burner · Charwell (630) | ★ · 32 | Ossarian bone-char filters clean Nadir's poison. Someone is skimming the filter carts. Find who, then decide who you tell. **Twist:** The skimmer is a sump-folk grandmother selling filters to families the cart route skips. Tell Meridian (MERIDIAN+1), tell the Hollow (HOLLOW+1), or reroute the carts yourself (a puzzle on the canal locks; Harmony). | $3000; +3 pts | Hollow vs Meridian standing (WORLD 'Clean Water') | designed |
 | **A Five Out of Ten** `NA_NOODLE_SCORE` | 7 | `badges >= 5` | the noodle-cart cook · Mirefen (220) | ★ · 32 | Mirefen's noodle cart rates its customers out of ten. Nobody has scored above a four. Corvin has a two and comes daily. **Twist:** The score isn't about manners: it's about whether you notice the cook's Alolan Grimer cleaning the pots. Thank the Grimer and you get a five (the first ever). The cook, overcome, gives you one of its babies. Corvin demands a recount. | Alolan Grimer Lv 30 (POISONTOUCH); +2 pts | 15_COMEDY Nadir bit; Corvin (Ch7) | designed |
-| **Sewer Royalty** `NA_VENAM` | 7 | `badges >= 6 && switch(118)` | Six-Fingers Ottoline · the Miasma Caverns under Mirefen (644) | ★★ · 38 | Somebody has crowned herself queen of the Miasma Caverns. Ottoline wants to know who's charging tolls on her sumps. **Twist:** Board pointer for the Venam cameo; her event completes the quest. | BLACKSLUDGE; +3 pts | CAMEOS.md #2 'Sewer Royalty' (FESTIVAL_VENAM) | designed |
 | **Pit Ringer** `NA_PIT_RINGER` | 9 | `badges >= 7` | the Iron Pit announcer · the Iron Pit, Ironreach (263) | ★★ · 41 | An unlicensed pit in the old mine shafts: six fights, no breaks, and the house brings a brass formation for the last one. **Twist:** Gauntlet on :COLOSSEUM with crowd-mood effects; the last bout is a boss Falinks whose break summons the rest of the troop. Win and the troop's runt follows you out. | Falinks Lv 38 (DEFIANT); +4 pts | Kaito / Ironreach Open foreshadowing; the announcer narrates everything (15_COMEDY) | designed |
 | **Lamplighter Kids** `NA_LAMPLIGHTER_KIDS` | 9 | `badges >= 7` | Pip's friend from the lamp-runners · Ironreach (260) | ★★ · 40 | Three lamp-runner children went into the old sumps after a rumour of treasure. Their lamps are running out. **Twist:** Darkness puzzle: each found child carries a lamp that lights a radius; you choose the route by which shafts their lamps can reach. The 'treasure' is a Sableye's gem hoard, which the Sableye would like back. | EXPCANDYM x3; +3 pts | none | designed |
 | **Two Lucarios** `NA_GARRET` | 9 | `switch(123)` | Six-Fingers Ottoline · Ironreach's lower shafts (263) | ★★★ · 46 | A foreign trainer is asking every pit-fighter in Ironreach the same question about his Lucario. **Twist:** Board pointer for the Garret cameo; his event completes the quest. | BLACKBELT; +3 pts | CAMEOS.md #3 'Two Lucarios' (FESTIVAL_GARRET) | designed |
@@ -104,7 +103,7 @@
 | **Mother Gutter's Ledger** `NA_GUTTER_DEBTS` | 17 | `badges >= 15` | Mother Gutter · the Moon Market, Underveil (423) | ★★★ · 72 | Collect five debts for the oldest sump-baron in Nadir. Or don't collect them. She'll know either way. **Twist:** Each debtor has a reason (a sick Pokemon, a Mandate fine, a lie). You can pay one debt yourself, forgive one, fight one. Mother Gutter rewards whatever you did, as long as you did it on purpose. Her Muk is the size of a cart and attends the meeting. | $8000; +4 pts | Nadir independence arc (S149); Nyx bond flavour | designed |
 | **Sweetrot** `NA_SWEETROT` | 18 | `switch(150)` | a Sweetrot vendor · the Moon Market, Underveil (423) | ★★★★ · 76 | The Sweetrot vendors woke from Pecharunt's spell craving tea. Terrible tea. One cup in particular. **Twist:** The only tea bitter enough is Larch's kelp tea. Bring a cup (mailed from Tidewatch at your request, with a furious note). A Poltchageist climbs into the cup and refuses to leave. | Poltchageist Lv 72 (HOSPITALITY); +4 pts | Running gag 1 (Larch's kelp tea) | designed |
 | **The Memory Kata** `NA_MEMORY_KATA` | 19 | `badges >= 17` | Six-Fingers Ottoline · the Last Rung, Ironreach (260) | ★★ · 82 | CHALK: PAWN SHELF, TOP ROW. A WARDGUARD STONE. THE OWNER WANTS IT GONE TO SOMEONE WHO'LL USE IT. | LUCARIONITE, FIGHTINIUMZ; +4 pts |  | wired |
-| **Bedside Manner** `NA_BEDSIDE_MANNER` | 21 | `badges >= 18` | Wenlow · Corvin Mott's Infirmary, Mirefen (223) | ★ · 86 | CHALK: INFIRMARY NEEDS VISITORS. NOT DOCTORS. JUST VISITORS. - W. | AUDINITE; +2 pts |  | wired |
+| **Bedside Manner** `NA_BEDSIDE_MANNER` | 21 | `badges >= 18` | Corvin · Corvin Mott's Infirmary, Mirefen (223) | ★ · 86 | CHALK, IN A ROUND HAND THAT NOBODY HAS RUBBED OUT: INFIRMARY NEEDS VISITORS. NOT DOCTORS. JUST VISITORS. - W. | AUDINITE; +2 pts |  | wired |
 
 ### The Trial by Flames — Ashkaar
 
@@ -112,12 +111,12 @@
 |---|---|---|---|---|---|---|---|---|
 | **The Little Crucible** `AS_LITTLE_CRUCIBLE` | 4 | `badges >= 2` | Sergeant Brakka Emberhide · the Legion recruiting barge, Saltmere harbour (146) | ★ · 21 | WRIT OF FLAME: three bouts, back to back, no healing. Then the barge's mascot. Win and the Legion respects you. Lose and the Legion respects you less. | $1200, QUICKCLAW; +3 pts | Ashkaar flavour: honesty is law; signing up (flag :recruited) changes how later Legion NPCs greet you | wired |
 | **Too Loud for the Choir** `AS_OCTAVE_TOO_LOUD` | 8 | `badges >= 6` | Forte of the Octave · the Crucible on the caldera rim, Cindervault (240) | ★ · 38 | Writ of Flame: a Choir singer wants a Writ. The Crucible will hear her if she brings a second. | $2000, HEATROCK; +3 pts | The Octave: Forte (6 of 8 in gym order); Ashkaar honesty (she must say who she is) | wired |
-| **Seven Bouts** `AS_SEVEN_BOUTS` | 8 | `badges >= 6` | Legate Varra Kosk · the Crucible, Cindervault (240) | ★ · 38 | The Crucible's entry rite: seven legion fighters, back to back, on the caldera floor. No items. No healing. No complaining. **Twist:** Volcanic field; each bout raises the field's heat stage. Bout 4 is a double. Bout 7 is the Legate's adjutant on a Dragon's Den preview. The Herald introduces you with whatever the Saltmere barge called you. | CHARCOAL, FIRESTONE; +4 pts | Ashkaar recruitment flag from the Saltmere barge is honoured here (skip bout 1) | designed |
+| **Seven Bouts** `AS_SEVEN_BOUTS` | 8 | `badges >= 6` | Legate Varra Kosk · the Crucible, Cindervault (240) | ★ · 38 | The Crucible's entry rite: seven legion fighters, back to back, on the caldera floor. No items. No healing. No complaining. **Twist:** Volcanic field; bout 4 is a double; bout 7 is the Legate's adjutant on a Dragon's Den preview. The Herald introduces you with whatever the Saltmere barge called you. | CHARCOAL, FIRESTONE; +4 pts | Ashkaar recruitment flag from the Saltmere barge is honoured here (skip bout 1) | wired |
 | **The Lava-Tube Terror** `AS_DRUDDIGON` | 8 | `badges >= 6` | a Hearthguild smith · The Cinderhorn (664) | ★★ · 40 | A Druddigon has made the Cinderhorn lava tubes its own. Three smiths' Pokemon came back scorched. The Legion wants it beaten, not killed. **Twist:** Boss Druddigon (Rough Skin, 2 bars) on :VOLCANIC; it joins after. Back at the Crucible the Herald asks how it went. Exaggerate (Isenmar-style) and you're fined for lying. | Druddigon Lv 37 (ROUGHSKIN); +4 pts | Honesty law: report how the fight really went (lying costs the reward) | designed |
-| **Adequate Swords** `AS_ADEQUATE_SWORDS` | 8 | `badges >= 6` | the owner of ADEQUATE SWORDS · Cindervault market (240) | ★ · 38 | A rival shop has opened across the street: EXCELLENT SWORDS. The owner of ADEQUATE SWORDS suspects a lie. Lying is a crime. **Twist:** You test the swords (a battle against the rival smith's Honedge on a 'sharpness' rule). The swords are excellent. ADEQUATE SWORDS loses the case, renames itself ADEQUATE SWORDS (STILL), and is happier. | METALCOAT; +2 pts | 15_COMEDY Ashkaar honest-signs bit | designed |
-| **Afraid of Heights** `AS_AFRAID_OF_HEIGHTS` | 8 | `badges >= 6` | Recruit Tamm · the Dragon Roosts, Cindervault (248) | ★★ · 40 | A dragon-rider recruit is afraid of heights and has been assigned a Trapinch 'until he's ready'. He has been not-ready for two years. **Twist:** Three training battles with Tamm's Trapinch in your party as a guest. When it becomes a Vibrava it takes Tamm three feet off the ground and he screams with joy. He gives you the Noibat he was also assigned, because 'it looks at me like it knows'. | Noibat Lv 36 (INFILTRATOR); +3 pts | 15_COMEDY Ashkaar bit | designed |
+| **Adequate Swords** `AS_ADEQUATE_SWORDS` | 8 | `badges >= 6` | the owner of ADEQUATE SWORDS · Cindervault market, the Forge Terraces (240) | ★ · 38 | A rival shop has opened across the lane: EXCELLENT SWORDS. The owner of ADEQUATE SWORDS suspects a lie. Lying is a crime. **Twist:** You test the swords (a battle against Kessa's Honedge line on the caldera floor). The swords are excellent. ADEQUATE SWORDS loses the case, renames itself ADEQUATE SWORDS (STILL), and is happier. | METALCOAT; +2 pts | 15_COMEDY Ashkaar honest-signs bit; the Oath-Scribe's 'Excellent' cases (247) | wired |
+| **Afraid of Heights** `AS_AFRAID_OF_HEIGHTS` | 8 | `badges >= 6` | Recruit Tamm · the Dragon Roosts, Pyre Keep (248) | ★★ · 40 | A dragon-rider recruit is afraid of heights and has been assigned a Trapinch 'until he's ready'. He has been not-ready for two years. **Twist:** Three spars with Tamm's Trapinch (Lv 34, 35, then a Vibrava at 36). When it becomes a Vibrava it takes Tamm three feet off the ground and he screams with joy. He gives you the Noibat he was also assigned, because 'it looks at me like it knows'. | Noibat Lv 36 (INFILTRATOR); +3 pts | 15_COMEDY Ashkaar bit; story/29 line 98 ('I'm afraid of heights. They don't know.') | wired |
 | **Ashes Home** `AS_ASHES` | 8 | `badges >= 6` | the Legion quartermaster · Scaldwater (650) | ★★ · 37 | A Nadir-born legionnaire died at the caldera. His Houndour won't leave his urn. Somebody has to carry both of them home to Scaldwater. **Twist:** No battles unless you take the short road (Legion deserters who want the urn's silver). At the door the mother takes the urn and tells the Houndour to go and keep marching, with someone who will come back. | Houndour Lv 34 (FLASHFIRE); +4 pts | War arc: Ashkaar recruiting Nadir youths (WORLD border E); Harmony | designed |
-| **The Trial of Truth** `AS_TRIAL_OF_TRUTH` | 8 | `badges >= 6 && switch(120)` | Herald Pyke · the Hall of Oaths, Cindervault (247) | ★★★ · 41 | Ashkaar judges a lie by combat. A Hearthguild officer swears the caldera crisis wasn't the Legion's fault. You were there. **Twist:** Whatever you say is a choice with consequences; contradicting the officer starts an ASHKAAR_OFFICER duel on :VOLCANIC under 'oath rules' (if you switch, you concede). Win and the Legion admits fault publicly, which nobody in the hall has seen before. | FLAMEORB; +4 pts | Caldera result (V110) and Brann's bond flavour; Ashkaar war politics (S121) | designed |
+| **The Trial of Truth** `AS_TRIAL_OF_TRUTH` | 8 | `badges >= 6 && switch(120) && var(129) >= 7` | Herald Pyke · the Hall of Oaths, Pyre Keep (247) | ★★★ · 41 | Ashkaar judges a lie by combat. A Legion officer swears that on the night of the caldera crisis the Dominion's hands were clean. You were there. **Twist:** Whatever you say is a choice with consequences; contradicting the officer starts an ASHKAAR_OFFICER duel on :VOLCANIC under 'oath rules'. Win and the Legion admits the Dominar's order publicly, which nobody in the hall has seen before. | FLAMEORB; silent: ; +4 pts | Caldera result (V110) and the Light Stone (:ch8_lightstone); Ashkaar war politics (S121) | wired |
 | **The Egg Run** `AS_EGG_RUN` | 9 | `badges >= 7` | the Roost-mistress · the Dragon Roosts, Cindervault (248) | ★★★ · 42 | Carry a warm dragon egg across the Cinderhorn to the far roost. Egg-hunters know the route. The egg must not get cold. **Twist:** A warmth meter (steps since the last vent) instead of a timer; egg-hunter ambushes (trainer battles) at the vents. At the far roost the egg hatches early in your hands. It decides you're its roost. | Axew Lv 1; +4 pts | none; earliest Axew (wild only from Badge 17) | designed |
 | **The Forge Remembers** `AS_FORGE_REMEMBERS` | 17 | `badges >= 15 && quest_done(:OS_RING_DAY); after OS_RING_DAY` | Brann Holloway · the Hearthguild Hall, Cindervault (after the Ring) (244) | ★ ·  | Brann found something in the slag. | CAMERUPTITE; +0 pts |  | wired |
 | **Old Cinder** `AS_OLD_CINDER` | 17 | `badges >= 15` | Roost-keeper Tarn · Pyre Keep, the Dragon Roosts (248) | ★ · 72 | WRIT: The war-Charizard Old Cinder will not leave the high roost. Its rider fell at the front. Bring it down, honourably. | CHARIZARDITEX, DRAGONIUMZ; +3 pts |  | wired |
@@ -170,6 +169,30 @@
 | **An Old Man's Errand** `CR_VALENS_ERRAND` | 20 | `switch(158)` | Valen Corrigan · the Memorial Garden (489) | ★★★ · 90 | Valen asks you, not as Sovereign, to fetch something from the Memorial Garden that he can't bend down to pick up any more. **Twist:** The stone is the AF 290 marker; the name on it is the PC's mother's. He doesn't explain. He says thank you twice. | PPMAX, VALEN+2; +4 pts | Valen bond (+2) before the Final | designed |
 | **Hand of the Accord** `CR_ACCORD_CHAMPIONS` | 21 | `switch(160)` | Clerk-Superior Amadeus Fenwright · the Hall of Petitions (496) | ★★★★★ · 95 | Answer one petition from every kingdom in a single day. Each is a battle. Each Warden who still speaks to you sends one. **Twist:** Requires rank 4+ in at least five Trials. The gauntlet's order is the eight Trials' halls; between bouts, each Trial's keeper says one line about what you did in their kingdom. | MASTERBALL; +5 pts | Postgame Warden's Gauntlet (S160); every Trial's rank 5 counts | designed |
 | **The Meteor Champion** `CR_LIN` | 22 | `switch(160)` | a petition in a hand nobody recognises · Ferrow Lighthouse (105) | ★★★★ · 100 | A petition arrives from nowhere: 'Come back to where you landed.' **Twist:** Board pointer for the Lin postgame cameo; her event completes the quest. | ABILITYPATCH; +5 pts | CAMEOS.md #8 (FESTIVAL_LIN superboss) | designed |
+
+### The Registry — Velmora
+
+| Quest | Ch | Unlock | Giver · where (map) | Rank · Rec Lv | What happens | Reward | Touches | Status |
+|---|---|---|---|---|---|---|---|---|
+| **Crownhaven Encore** `PG_MELOETTA` | 22 | `switch(160) && switch(270)` | Dorian Pell · the Pell Playhouse stage door (Saltmere) (154) | ★ · 85 | A gold playbill, in Dorian's hand: "She held back in Act One so you could shine, darling. Opening Night is hers." | MAGICALSEED x3; +3 pts | S271 PG_T1_MELOETTA; Gym 1's Meloetta, caught on her last bar | wired |
+| **The Masks of Gloamwood** `PG_OGERPON` | 22 | `switch(160) && switch(270)` | Juno · the Bride Tree (the Bride Grove) (708) | ★ · 88 | Juno, at the Bride Tree: three shapes at the border stones, and a small one that still watches the road. | PPMAX, JUNO+1; +3 pts | S272 PG_T1_OGERPON; Ogerpon joins the party only here (continuity fix 3) | wired |
+| **The Bitter Mochi Seal** `PG_PECHARUNT` | 22 | `switch(160) && switch(270)` | Corvin (or Mother Gutter) · the Moon Market (Underveil) (423) | ★ · 86 | A Sweetrot echo under the Moon Market. Wenlow's notes are the lead: his handwriting, all the way down the margin. | BLACKSLUDGE, EXPCANDYXL x2; +3 pts | S273 PG_T1_PECHARUNT; not Wenlow (he died in Interlude IV): Corvin if CORVIN_FREED, else Mother Gutter | wired |
+| **The Stonesleep Braille** `PG_REGIS` | 22 | `switch(160) && switch(270)` | Sahar · the Stonesleep monolith (788) | ★ · 90 | Sahar has read the whole monolith under Stonesleep. It isn't a warning. | ABILITYPATCH; +4 pts | S274 PG_T1_REGIS; six legends across Ossaria, Isenmar and Zenith | wired |
+| **The Three Mirror Lakes** `PG_LAKES` | 22 | `switch(160) && switch(270)` | Archseer Dask and Ilsa · the Speculum (Lucent) (346) | ★ · 84 | Three ripples on three lakes, with nothing under them. Dask and Ilsa heard them the same night. | ELEMENTALSEED x3, ILSA+1; +3 pts | S275 PG_T1_LAKES | wired |
+| **Project NULL, Unmasked** `PG_TYPENULL` | 22 | `switch(160) && switch(270) && (switch(180) // flag(:CALLA_ALIVE))` | Calla Wren (or the NULL CRADLE KEY) · the Meridian Black Site (699) | ★ · 88 | The Black Site's cradle is still sealed, and still powered. Something in it has been waiting since Chapter 10. | ABILITYCAPSULE; +4 pts | S276 PG_T1_TYPENULL; the Ch10 promise (S180) kept; Calla only if CALLA_ALIVE, Kestrel only if not KESTREL_LOST (continuity fix 2) | wired |
+| **The Pit-Dojo Scrolls** `PG_KUBFU` | 22 | `switch(160) && switch(270)` | Kaito · the Iron Pit (Ironreach) (263) | ★ · 90 | Kaito: "Five rounds. No items. You're the Champion; you can afford to lose." | PPMAX; +3 pts | S277 PG_T1_KUBFU; Kubfu (gift) and both scroll towers | wired |
+| **Roamers, Guardians and Encores** `PG_ROAMERS` | 22 | `switch(160) && switch(270)` | the Wardens' pinned rumours · the Registry board (493) | ★ · 86 | Eighteen columns of rumours, one legend or mythical tied to each Warden's kingdom. Settle eight and Larch will call the column filled. | MASTERBALL; +4 pts | S278 PG_T1_ROAMERS; map events call pf_registry_roamer(:SPECIES); clears at 8 settled (Registry::ROAMERS_NEEDED) | wired |
+| **The Eleven Bleed Rifts** `PG_UBS` | 22 | `switch(279)` | Ysolde · Gravenmoor (380) | ★ · 92 | Ysolde: "The Glass is mending. Slowly. Things are getting through while it does." **Twist:** Giratina's wound (Ch15) is still open; ten kingdom-matched rifts, Poipole from the last. S280. | +4 pts |  | designed |
+| **Guardians of the Shardfall** `PG_TAPUS` | 22 | `switch(279)` | Edda · the Shardfall Isles ferry (905) | ★ · 92 | The quarantine's first islands. Edda's ferry runs there now. **Twist:** Four Tapus, each guarding a monolith; the terrain changes on bar breaks. S281. | +4 pts |  | designed |
+| **The Four Cursed Stakes of Aurelius** `PG_RUIN_QUARTET` | 22 | `switch(279)` | Sahar and Celestine · the Hall of Unearthing (Duneholt) (200) | ★ · 93 | The Gilded King's four curses, buried in four kingdoms' shrines under sixteen stakes. **Twist:** Wo-Chien, Chien-Pao, Ting-Lu, Chi-Yu; stakes tracked in the quest log. S282. | +4 pts |  | designed |
+| **Prism Echoes** `PG_PARADOX` | 22 | `switch(279)` | Larch · the Shardfall deep crater (905) | ★ · 94 | Where the Bleed made echoes of the past and the future. **Twist:** Two three-legend Paradox anomalies as 2-bar bosses. S283. | +4 pts |  | designed |
+| **Crown of the Hoarwood** `PG_CALYREX` | 22 | `switch(279) && map_built(701) && map_built(760)` | Anja and Ysolde · the Great Tally (Rimeholt) (306) | ★ · 93 | Anja and Ysolde's winter legend: two steeds and a king who lost his harvest. **Twist:** Glastrier (the Hoarwood, :FROZEN_LAKE) and Spectrier (the Obsidian Barrows, :HOLLOW_CATHEDRAL), Lv 93 bar bosses caught on their last bar; then Calyrex at the Hoarwood's harvest field and the Reins of Unity. | REINSOFUNITY; +4 pts | S284 PG_T2_CALYREX; the card waits until the Hoarwood (701) and the Obsidian Barrows (760) are built | wired |
+| **The Thawed Sea and the Deep Seams** `PG_WEATHER_TRIO` | 22 | `switch(160) && switch(285)` | Anja and Sahar · the Whalebone Keep ice vault (308) | ★ · 98 | Kyogre and Groudon, awake and unbound. Anja and Sahar were there the first time. **Twist:** 3-bar rematches, :catch => :last_bar; both open Rayquaza. | +5 pts | S286 PG_T3_WEATHER; Kyogre in the Vault Depths (318); Groudon (783) and the summit wait on their maps | wired |
+| **Ideals, Truth and the Husk** `PG_TAO_TRIO` | 22 | `switch(285)` | Rook and Sigrun · the Stormwatch Spire roof (746) | ★ · 98 | Zekrom over Zenith. Reshiram chose Sigrun, so Sigrun tests you first. **Twist:** Zekrom and Reshiram rematches, then Kyurem and the DNA Splicers. S287. | +5 pts |  | designed |
+| **The Distortion Core** `PG_GIRATINA` | 22 | `switch(285) && switch(268)` | Archseer Dask · Vigil's Grave Glass (910) | ★ · 98 | Dask: "The wound in its side. It never closed. Go and see it. Don't look back on the way in." **Twist:** Giratina Origin Lv 98 with the Griseous Core, :catch => :last_bar; the rifts stop opening after. S288. | +5 pts |  | designed |
+| **Valen's Order** `PG_ZYGARDE` | 22 | `switch(285)` | Ilsa · Valen's memorial (the Basilica garden) (483) | ★ · 98 | The Cell on the plinth, and every other Cell in Velmora. **Twist:** Zygarde Complete; already the PC's if ZYGARDE_CHOOSES (P3), then this is its 100% form. S289. | +5 pts |  | designed |
+| **Echoes of Distant Worlds** `PG_BOX_LEGENDS` | 22 | `switch(285)` | Larch · the Registry board (493) | ★ · 98 | Three sets of things that were never Velmora's: Creation and Life, Light and Crown, Tera and Apex. **Twist:** The box legends in three anomaly sets, each with a cameo or Warden guide. S290-S292. | +5 pts |  | designed |
+| **The 18-Plate Convergence** `PG_ARCEUS` | 22 | `switch(285) && switch(267) && !switch(265); after PG_WEATHER_TRIO, PG_TAO_TRIO, PG_GIRATINA, PG_ZYGARDE` | the eighteen Wardens · the Prism Arena (491) | ★ · 100 | On the Ring where Valen held it, the eighteen Wardens kneel at the pylons again, empty-handed this time, because they want to see. **Twist:** Arceus Lv 100 with the Legend Plate, 4 bars, :catch => :last_bar. Never on the Ruin Route (S265), never after the Gilded Chain. S294. | +5 pts |  | designed |
 
 ## Part 2. Full scripts of the wired quests (Chapters 1–4, and the Eevee Octave across the game)
 
@@ -2005,6 +2028,106 @@ In AF 296 the Ebb lifted itself off its bed over Holmsby and never put itself do
 - **Fisher at the Veil** _(happy)_: He'll make it rhyme. He'll make the river forty feet high and give it teeth. Let him. As long as the names are right.
 - [quest complete]
 
+#### The Harpoon Rite (`IS_HARPOON_RITE`)
+
+*Chapter 11 · Old Halla Brinesdottir, the Great Tally, Rimeholt (map 306) · rank 3 · 4 points · unlock `badges >= 9 && var(132) >= 7`*
+
+Every Harpooner earns the rank by facing the Old Bull on the ice. The Old Bull is a Cetitan. It has never once been harpooned.
+
+**Quest log steps:** `ask`: Walk out onto Lake Rime at dusk and face the Old Bull at the ice-hole by Tower Two. · `tally`: Tell Old Halla at the Great Tally that you stood your ground.
+
+**Reward:** NEVERMELTICE; +4 pts. **Touches:** Opens after the court (story/30_SCRIPT_CH11.md, the Tally board); the calf joins you (EVENT IS_CETODDLE).
+
+**Scene `offer`** (event: `pf_quest_run(:IS_HARPOON_RITE, :offer)`)
+
+- **Old Halla** _(neutral)_: Every notch on these timbers is somebody who stood on the ice when it would have been easier to run.
+- **Old Halla** _(neutral)_: A Harpooner earns the rank one way. At dusk, at the hole by the second tower, the Old Bull comes up to look at you.
+- **Old Halla** _(neutral)_: He's a Cetitan. Older than me. Nobody has ever harpooned him, and nobody is meant to.
+- **Old Halla** _(neutral)_: The rite is to stand your ground. That's all. It's harder than it sounds.
+- **CHOICE:** Take the Harpoon Rite?
+  - > I'll face the Old Bull.
+    - [quest accepted]
+    - **Old Halla** _(neutral)_: Skeggi keeps the hole. Go at dusk. Come back and tell me, and I'll cut your notch.
+  - > Not tonight.
+    - **Old Halla** _(neutral)_: He'll come up tomorrow. He always has.
+
+**Scene `wait_dusk`** (event: `pf_quest_run(:IS_HARPOON_RITE, :wait_dusk)`)
+
+- **Rite-Harpooner Skeggi** _(neutral)_: Not yet. He comes up at dusk, when the light goes the colour of the ice.
+- **Rite-Harpooner Skeggi** _(neutral)_: Come back then. I'll be here. I'm always here.
+
+**Scene `bull`** (event: `pf_quest_run(:IS_HARPOON_RITE, :bull)`)
+
+- **Rite-Harpooner Skeggi** _(neutral)_: Dusk. Stand on the mark. Don't throw anything. Don't run.
+- [stage] The black water in the hole goes still. Then it rises, and a white back the size of a sled comes up through it, and an eye opens and looks at you.
+- [battle] Cetitan "the Old Bull" Lv 52 (THICKFAT)
+  - on won:
+    - [stage] The Old Bull lifts a flipper and slaps the ice twice, so hard the whole flat rings, and rolls under you and away.
+    - [se]
+    - **Rite-Harpooner Skeggi** _(happy)_: Twice! He slapped it twice. He does that for the ones he likes.
+    - [stage] Something small and round climbs out of the hole after him and doesn't follow him down. It sits on your boot.
+    - [receive Cetoddle Lv 46 (THICKFAT)]
+    - **Rite-Harpooner Skeggi** _(neutral)_: His calf. They do that sometimes. It's decided you're the ice now. Go and tell Halla.
+    - [quest step: tally]
+  - on lost:
+    - **Rite-Harpooner Skeggi** _(neutral)_: You went down. Everybody does, the first time. He'll come up again tomorrow at dusk.
+
+**Scene `tally`** (event: `pf_quest_run(:IS_HARPOON_RITE, :tally)`)
+
+- **Old Halla** _(happy)_: He slapped the ice twice? Twice!
+- [stage] Halla takes a knife from her belt and cuts a new notch in the timber, low down, beside her own.
+- **Old Halla** _(neutral)_: There. Harpooner. You'll never hold a harpoon in my hall, and you'll never need to.
+- **Old Halla** _(neutral)_: Take this. It's ice that won't melt. We give it to the ones who didn't.
+- [quest complete]
+
+#### Eleven Years at One Hole (`IS_ELEVEN_YEARS`)
+
+*Chapter 11 · Old Torstein, the ice-fishing flats, Rimeholt (map 300) · rank 1 · 2 points · unlock `badges >= 9 && var(132) >= 7`*
+
+Old Torstein has fished one ice-hole for eleven years waiting for a single bite. He has not noticed he is sitting on an Avalugg.
+
+**Quest log steps:** `catch`: Fish Old Torstein's hole with the Super Rod.
+
+**Reward:** Tatsugiri Lv 48 (COMMANDER); +2 pts. **Touches:** 15_COMEDY Isenmar bit; opens after the court (story/30_SCRIPT_CH11.md).
+
+**Scene `offer`** (event: `pf_quest_run(:IS_ELEVEN_YEARS, :offer)`)
+
+- **Old Torstein** _(neutral)_: Something's moving under me. Fish, I expect.
+- **Old Torstein** _(neutral)_: Eleven years at this hole. Something's had my bait every morning of them, and never once the hook.
+- **Old Torstein** _(sad)_: My rod's older than the hole. Yours looks younger. You'd not lend an old man a go with it? Or take one yourself, and I'll watch.
+- **CHOICE:** Fish Old Torstein's hole?
+  - > I'll fish it.
+    - [quest accepted]
+    - **Old Torstein** _(happy)_: Good. Drop it straight down. It likes the dark side of the hole. Don't ask me how I know.
+  - > Not now.
+    - **Old Torstein** _(neutral)_: It's waited eleven years. It'll wait for you.
+
+**Scene `catch`** (event: `pf_quest_run(:IS_ELEVEN_YEARS, :catch)`)
+
+- *You drop the Super Rod's line into the old hole, on the dark side.*
+- [pause]
+- *Something takes the hook at once, as if it had been waiting for a better rod.*
+- [se]
+- *A Tatsugiri comes up out of the hole, very offended, holding the bait in its mouth like a bone.*
+- **Old Torstein** _(shocked, bubble)_: THAT'S HIM! Eleven years! ELEVEN!
+- [stage] Torstein stands up to cheer. His seat stands up too: a great grey Avalugg, frost in its seams, blinking at the light.
+- [se]
+- **Old Torstein** _(shocked)_: ...How long has that been there?
+- **Ice-Fisher** _(neutral)_: About eleven years, sir.
+- **Old Torstein** _(neutral)_: Huh. I thought the ice had got lumpy.
+- **Old Torstein** _(happy)_: Take the little one. He's yours. He's eaten enough of my bait to be anybody's.
+- [quest complete]
+- **Old Torstein** _(neutral)_: I'll keep the big one. It's warm. I'd been wondering why the ice was warm.
+
+**Scene `no_rod`** (event: `pf_quest_run(:IS_ELEVEN_YEARS, :no_rod)`)
+
+- **Old Torstein** _(neutral)_: Not with that rod. It's had that rod's bait for eleven years. It wants to see something new.
+- **Old Torstein** _(neutral)_: Ask the fisher by the wharves. She's been handing out the good rods since the water opened.
+
+**Scene `after`** (event: `pf_quest_run(:IS_ELEVEN_YEARS, :after)`)
+
+- **Old Torstein** _(happy)_: Eleven years. And now I sit on a Pokémon. I'm a Harpooner's tale now, they tell me.
+
 ### The Prize Exchange
 
 #### Form 7-B (`ZE_FORM_7B`)
@@ -2521,11 +2644,11 @@ Chalk job: someone keeps putting out the night-ferry lamps on the marsh. The fer
 
 #### Bedside Manner (`NA_BEDSIDE_MANNER`)
 
-*Chapter 21 · Wenlow, Corvin Mott's Infirmary, Mirefen (map 223) · rank 1 · 2 points · unlock `badges >= 18`*
+*Chapter 21 · Corvin, Corvin Mott's Infirmary, Mirefen (map 223) · rank 1 · 2 points · unlock `badges >= 18`*
 
-CHALK: INFIRMARY NEEDS VISITORS. NOT DOCTORS. JUST VISITORS. - W.
+CHALK, IN A ROUND HAND THAT NOBODY HAS RUBBED OUT: INFIRMARY NEEDS VISITORS. NOT DOCTORS. JUST VISITORS. - W.
 
-**Quest log steps:** `ask`: Wenlow wants someone to sit with the Quiet Ward's patients. · `beds`: Sit with three of the Quiet Ward's patients. · `return`: Tell Wenlow how the visits went.
+**Quest log steps:** `ask`: Corvin asks you to do what Wenlow did: sit with the Quiet Ward's patients. · `beds`: Sit with three of the Quiet Ward's patients. · `return`: Tell Corvin how the visits went.
 
 **Reward:** AUDINITE; +2 pts. **Touches:** .
 
@@ -2554,9 +2677,22 @@ CHALK: INFIRMARY NEEDS VISITORS. NOT DOCTORS. JUST VISITORS. - W.
 - **Wenlow** _(happy)_: Bring it back and show her sometime! She'd like that.
 - [quest complete]
 
+**Scene `corvin_offer`** (event: `pf_quest_run(:NA_BEDSIDE_MANNER, :corvin_offer)`)
+
+- **Corvin** _(sad)_: You read the board. He chalked that up the week he started. I've not had the heart to rub it out.
+- **Corvin** _(neutral)_: He talked to them. Every one. Said their eyes moved. ...They do. I checked. I'm a doctor.
+- **CHOICE:** Sit with the patients?
+  - > I'll sit with them.
+    - [quest accepted]
+    - [quest step: beds]
+    - **Corvin** _(deadpan)_: Missus Garrow, by the window, first. She likes the weather. So he said.
+  - > Not now.
+    - **Corvin** _(neutral)_: They'll keep. That's the problem with them.
+
 **Scene `corvin`** (event: `pf_quest_run(:NA_BEDSIDE_MANNER, :corvin)`)
 
-- **Corvin** _(sad)_: Ah. You. He left something for you. Labelled, of course. He labelled everything.
+- **Corvin** _(neutral)_: Mister Coyle's hand twitched, the night nurse says. That's practically a party. His words.
+- **Corvin** _(sad)_: He left something for you. Labelled, of course. He labelled everything.
 - *A pink stone on a loop of bandage, and a tag in round handwriting: FOR THE ONE WITH THE SINGING RING. SHOW MATRON SOMETIME!*
 - **Corvin** _(deadpan)_: Matron's heartstone. She's too old for fighting. I'm too old for most things. Take it before I get sentimental. It's bad for the patients.
 - [quest complete]
@@ -2847,6 +2983,353 @@ WRIT OF THE BRAZIER: the Crucible keeps one heartstone for one who earns it with
 - *She takes a blue stone with a red heart from a niche above the brazier. It is hot enough that she hands it over in tongs.*
 - **Legate Varra Kosk** _(neutral)_: And the brazier's own sliver. The Choir tuned it to our fire after the Glassfall. Your Warden's ring will hear it.
 - [quest complete]
+
+#### Seven Bouts (`AS_SEVEN_BOUTS`)
+
+*Chapter 8 · Legate Varra Kosk, the Crucible, Cindervault (map 240) · rank 1 · 4 points · unlock `badges >= 6`*
+
+The Crucible's entry rite: seven legion fighters, back to back, on the caldera floor. No items. No healing. No complaining.
+
+**Quest log steps:** `bouts`: Win seven bouts in a row on the Crucible floor (no healing, no bag). · `brand`: Receive your brand from the Legate.
+
+**Reward:** CHARCOAL, FIRESTONE; +4 pts. **Touches:** Ashkaar recruitment flag from the Saltmere barge is honoured here (skip bout 1).
+
+**Scene `offer`** (event: `pf_quest_run(:AS_SEVEN_BOUTS, :offer)`)
+
+- **Legate Varra Kosk** _(neutral)_: The Crucible's rite is seven bouts. Seven of the Legion, one after another, on the caldera floor.
+- **Legate Varra Kosk** _(neutral)_: No potions. No healing between. Nobody complains, because complaining is a statement and statements here are under oath.
+- [if `quest_flag(:AS_LITTLE_CRUCIBLE, :recruited)`]
+  - **Legate Varra Kosk** _(smug)_: You signed Brakka's paper on the Saltmere barge. Ember-recruit. That's one bout fought already, in my book.
+- **CHOICE:** Take the Crucible's rite?
+  - > Seven bouts. Now.
+    - [quest accepted]
+    - **Legate Varra Kosk** _(neutral)_: Herald. Ring the sand.
+    - [continue: start]
+  - > Not yet.
+    - **Legate Varra Kosk** _(neutral)_: An honest 'not yet'. The sand will keep.
+
+**Scene `again`** (event: `pf_quest_run(:AS_SEVEN_BOUTS, :again)`)
+
+- **Legate Varra Kosk** _(neutral)_: Back for the rite. From the first bout, then. The sand doesn't remember who it nearly beat.
+- **CHOICE:** Fight the seven bouts?
+  - > Ring the sand.
+    - [continue: start]
+  - > Not yet.
+    - **Legate Varra Kosk** _(neutral)_: Then rest. Honestly.
+
+**Scene `start`** (event: `pf_quest_run(:AS_SEVEN_BOUTS, :start)`)
+
+- [if `quest_flag(:AS_LITTLE_CRUCIBLE, :recruited)`]
+  - **Crucible Herald** _(happy)_: ON THE SAND! SIGNED ON THE SALTMERE BARGE, BRANDED BY SERGEANT BRAKKA HERSELF: EMBER-RECRUIT \PN!
+  - **Crucible Herald** _(neutral)_: The barge's paper is honoured. Bout one is FOUGHT. To bout two!
+  - [continue: bout2]
+- [else]
+  - **Crucible Herald** _(happy)_: ON THE SAND! FROM ELOWEN, WITH A WARDEN'S BADGES AND NOBODY'S PAPERS: CHALLENGER \PN!
+  - [continue: bout1]
+
+**Scene `bout1`** (event: `pf_quest_run(:AS_SEVEN_BOUTS, :bout1)`)
+
+- **Crucible Herald** _(happy)_: BOUT ONE! Recruit Orrin! He's been waiting all morning and he's said so, under oath, four times!
+- [script]
+- [trainer battle] ASHKAAR_SOLDIER_M Orrin (v50) on `:VOLCANIC`
+  - on won:
+    - [continue: bout2]
+  - on lost:
+    - [continue: fell]
+
+**Scene `bout2`** (event: `pf_quest_run(:AS_SEVEN_BOUTS, :bout2)`)
+
+- **Crucible Herald** _(happy)_: BOUT TWO! Legionnaire Tavi! Three years on the Pyre Road, and she's never once said she enjoyed it!
+- [script]
+- [trainer battle] ASHKAAR_SOLDIER_F Tavi (v50) on `:VOLCANIC`
+  - on won:
+    - [continue: bout3]
+  - on lost:
+    - [continue: fell]
+
+**Scene `bout3`** (event: `pf_quest_run(:AS_SEVEN_BOUTS, :bout3)`)
+
+- **Crucible Herald** _(happy)_: BOUT THREE! Hollen of the Slag Ward! The sand's warm now! Hollen's warmer!
+- [script]
+- [trainer battle] ASHKAAR_SOLDIER_M Hollen (v50) on `:VOLCANIC`
+  - on won:
+    - [continue: bout4]
+  - on lost:
+    - [continue: fell]
+
+**Scene `bout4`** (event: `pf_quest_run(:AS_SEVEN_BOUTS, :bout4)`)
+
+- **Crucible Herald** _(happy)_: BOUT FOUR, AND IT'S A DOUBLE! Ember-rider Ilka brings two at once! She says it's fair! It is, technically!
+- [script]
+- [trainer battle] ASHKAAR_EMBER_RIDER Ilka (v50) on `:VOLCANIC`
+  - on won:
+    - [continue: bout5]
+  - on lost:
+    - [continue: fell]
+
+**Scene `bout5`** (event: `pf_quest_run(:AS_SEVEN_BOUTS, :bout5)`)
+
+- **Crucible Herald** _(happy)_: BOUT FIVE! Legionnaire Senna! She asked to be fifth! She says the fifth bout is where people start lying to themselves!
+- [script]
+- [trainer battle] ASHKAAR_SOLDIER_F Senna (v50) on `:VOLCANIC`
+  - on won:
+    - [continue: bout6]
+  - on lost:
+    - [continue: fell]
+
+**Scene `bout6`** (event: `pf_quest_run(:AS_SEVEN_BOUTS, :bout6)`)
+
+- **Crucible Herald** _(happy)_: BOUT SIX! Rusk the Quiet! He hasn't said a word since the Pyre Road! Nobody's sure if that's an oath or a cold!
+- [script]
+- [trainer battle] ASHKAAR_SOLDIER_M Rusk (v50) on `:VOLCANIC`
+  - on won:
+    - [continue: bout7]
+  - on lost:
+    - [continue: fell]
+
+**Scene `bout7`** (event: `pf_quest_run(:AS_SEVEN_BOUTS, :bout7)`)
+
+- [stage] The Herald lowers the brazier-screens. The sand ring's heat changes: dry and old, like the inside of a dragon's den.
+- **Crucible Herald** _(neutral)_: BOUT SEVEN. The Legate's adjutant, Captain Corran. On the Den's own ground.
+- **Legate Varra Kosk** _(neutral)_: Corran fights the way Wyrmrest fights. Consider it a preview. Consider it a courtesy.
+- [script]
+- [trainer battle] ASHKAAR_OFFICER Corran (v50) on `:DRAGONS_DEN`
+  - on won:
+    - [quest step: brand]
+    - [continue: brand]
+  - on lost:
+    - [continue: fell]
+
+**Scene `fell`** (event: `pf_quest_run(:AS_SEVEN_BOUTS, :fell)`)
+
+- **Crucible Herald** _(neutral)_: DOWN! On the sand, honestly! The Crucible thanks the challenger!
+- **Legate Varra Kosk** _(neutral)_: No shame in it. Some shame in it. The rite starts again from the first bout whenever you're ready.
+
+**Scene `brand`** (event: `pf_quest_run(:AS_SEVEN_BOUTS, :brand)`)
+
+- **Crucible Herald** _(happy)_: SEVEN! SEVEN FOR SEVEN! RING THE SAND!
+- **Legate Varra Kosk** _(neutral)_: Seven bouts. No bag, no rest. And you didn't complain once, which I'm told is rarer than the winning.
+- [stage] The Legate heats a small iron in the brazier and presses it, briefly, to the leather of your bag strap. It smells of hot leather and something like pride.
+- **Legate Varra Kosk** _(neutral)_: The Crucible's brand. Legion fighters will step aside for it on the Pyre Road. Some of them will want to fight you for it. Let them.
+- [heal]
+- [quest complete]
+
+**Scene `after`** (event: `pf_quest_run(:AS_SEVEN_BOUTS, :after)`)
+
+- **Legate Varra Kosk** _(neutral)_: Branded on my sand. If you ever want the higher writs, they're on the Herald's board in the Hall of Oaths.
+
+#### Adequate Swords (`AS_ADEQUATE_SWORDS`)
+
+*Chapter 8 · the owner of ADEQUATE SWORDS, Cindervault market, the Forge Terraces (map 240) · rank 1 · 2 points · unlock `badges >= 6`*
+
+A rival shop has opened across the lane: EXCELLENT SWORDS. The owner of ADEQUATE SWORDS suspects a lie. Lying is a crime.
+
+**Quest log steps:** `test`: Test the blades at EXCELLENT SWORDS, across the lane. · `court`: Take the result to the Honest Court: the Oath-Scribe in the Hall of Oaths, Pyre Keep. · `home`: Tell ADEQUATE SWORDS what the court said.
+
+**Reward:** METALCOAT; +2 pts. **Touches:** 15_COMEDY Ashkaar honest-signs bit; the Oath-Scribe's 'Excellent' cases (247).
+
+**Scene `offer`** (event: `pf_quest_run(:AS_ADEQUATE_SWORDS, :offer)`)
+
+- **Adequate Swords** _(neutral)_: You've a Warden's badges. Good. I need a witness, and witnesses here have to be able to hit things.
+- **Adequate Swords** _(angry)_: Look across the lane. EXCELLENT SWORDS. Painted last week. In gold.
+- **Adequate Swords** _(neutral)_: Lying's a crime in Ashkaar. If her swords are only adequate, that sign's a lie, and the Honest Court will have it down by supper.
+- **Adequate Swords** _(neutral)_: I can't test them. I'm the other shop. You can. Ask her for a blade-test and see if they're as good as the paint says.
+- **CHOICE:** Test the swords at EXCELLENT SWORDS?
+  - > I'll test them.
+    - [quest accepted]
+    - **Adequate Swords** _(happy)_: Ha! Be honest about it. That's the only rule. Well. That and don't get cut.
+  - > Are your swords any good?
+    - **Adequate Swords** _(neutral)_: They're adequate. It says so on the sign. I'd be arrested otherwise.
+    - **Adequate Swords** _(neutral)_: Ask me again when you'll do the test.
+
+**Scene `test`** (event: `pf_quest_run(:AS_ADEQUATE_SWORDS, :test)`)
+
+- **Kessa of Excellent Swords** _(neutral)_: A blade-test? From HIM? ...Fine. Sharpness rules: my blades against your team. The last edge still standing decides.
+- **Kessa of Excellent Swords** _(smug)_: If my swords are only adequate, I'll paint the sign over myself. In front of everyone. In beige.
+- [trainer battle] CRUSHGIRL Kessa (v50) on `:VOLCANIC`
+  - on won:
+    - **Kessa of Excellent Swords** _(shocked)_: ...You beat my blades. That's not the test, mind. The test is whether they're sharp.
+    - *You look at her Honedge's edge. You look at Doublade's. You have never seen steel this good. You don't know much about steel, and you can still tell.*
+    - **Kessa of Excellent Swords** _(neutral)_: Well? Say true. The Honest Court will ask you the same thing, word for word.
+    - [quest step: court]
+    - **Kessa of Excellent Swords** _(happy)_: Off you go, then. The Hall of Oaths, up at Pyre Keep. The Oath-Scribe hears shop cases. He has a whole plinth for the word 'excellent'.
+  - on lost:
+    - **Kessa of Excellent Swords** _(smug)_: Sharp enough for you? Heal up and test them again. Honest work takes as long as it takes.
+
+**Scene `court`** (event: `pf_quest_run(:AS_ADEQUATE_SWORDS, :court)`)
+
+- **Oath-Scribe** _(neutral)_: A shop case. ADEQUATE against EXCELLENT. My nine hundred and forty-first 'excellent'. Witness, the oath first.
+- **Oath-Scribe** _(neutral)_: Say true or say nothing. Are the swords of EXCELLENT SWORDS excellent?
+- **CHOICE:** What do you swear?
+  - > They're excellent.
+    - **Oath-Scribe** _(neutral)_: Then the sign is true and stays up. EXCELLENT SWORDS is excellent. Recorded.
+    - **Oath-Scribe** _(neutral)_: And ADEQUATE SWORDS? Also true. Two honest shops on one lane. That almost never happens.
+  - > They're adequate.
+    - *The brazier in the middle of the hall spits once, loudly, and everyone in the hall turns to look at you.*
+    - **Oath-Scribe** _(deadpan)_: The flame disagrees. So does my ledger: you beat her blades and you held them up to the light. Try again.
+    - **Oath-Scribe** _(neutral)_: Are they excellent?
+    - **CHOICE:** ...
+      - > They're excellent.
+        - **Oath-Scribe** _(neutral)_: Recorded. The sign stays up. No fine for the first try; everyone flinches once.
+- [quest step: home]
+- **Oath-Scribe** _(neutral)_: Go and tell the plaintiff. Gently. They always take it hard.
+
+**Scene `home`** (event: `pf_quest_run(:AS_ADEQUATE_SWORDS, :home)`)
+
+- **Adequate Swords** _(sad)_: Excellent. Really excellent? ...The court said so?
+- **Adequate Swords** _(neutral)_: Then she's not lying. Then I'm not the only honest shop on the lane. Then I've been glaring at an honest woman for a week.
+- [stage] He takes a chisel off the bench, goes out to his sign, and cuts two new words under the old ones. It takes a while. He looks happier with every stroke.
+- **Adequate Swords** _(happy)_: There. ADEQUATE SWORDS. (STILL.) A sign that's true twice. Take this. Keeps an edge, keeps a promise.
+- [quest complete]
+- **Adequate Swords** _(happy)_: I'm going to buy one of hers. For the shop. To remind me what excellent looks like.
+
+**Scene `after`** (event: `pf_quest_run(:AS_ADEQUATE_SWORDS, :after)`)
+
+- **Adequate Swords** _(happy)_: ADEQUATE SWORDS (STILL). Business is up. People trust a shop that loses honestly.
+
+**Scene `sign`** (event: `pf_quest_run(:AS_ADEQUATE_SWORDS, :sign)`)
+
+- *ADEQUATE SWORDS. And under it, freshly cut: (STILL.)*
+
+**Scene `kessa_after`** (event: `pf_quest_run(:AS_ADEQUATE_SWORDS, :kessa_after)`)
+
+- **Kessa of Excellent Swords** _(happy)_: He bought one of my swords. He's hung it over his counter with a little card: EXCELLENT. (NOT MINE.)
+
+#### Afraid of Heights (`AS_AFRAID_OF_HEIGHTS`)
+
+*Chapter 8 · Recruit Tamm, the Dragon Roosts, Pyre Keep (map 248) · rank 2 · 3 points · unlock `badges >= 6`*
+
+A dragon-rider recruit is afraid of heights and has been assigned a Trapinch 'until he's ready'. He has been not-ready for two years.
+
+**Quest log steps:** `train`: Spar with Tamm's Trapinch on the roost floor until it's ready (three spars). · `flight`: Vibrava wants to fly. Tamm does not.
+
+**Reward:** Noibat Lv 36 (INFILTRATOR); +3 pts. **Touches:** 15_COMEDY Ashkaar bit; story/29 line 98 ('I'm afraid of heights. They don't know.').
+
+**Scene `offer`** (event: `pf_quest_run(:AS_AFRAID_OF_HEIGHTS, :offer)`)
+
+- **Recruit Tamm** _(sad)_: You know. Everyone knows. I told the Roost-mistress myself; I can't lie, it's the law, it's AWFUL.
+- **Recruit Tamm** _(neutral)_: They gave me Grit until I'm 'ready'. Grit's a Trapinch. Trapinch don't fly. Neither do I. It's been two years.
+- **Recruit Tamm** _(neutral)_: The Roost-mistress says a Trapinch gets its wings by fighting. If you spar with Grit... maybe one of us gets ready.
+- **CHOICE:** Spar with Tamm's Trapinch?
+  - > Let's train Grit.
+    - [quest accepted]
+    - **Recruit Tamm** _(happy)_: Really? Grit! Grit, we're TRAINING! ...Oh no. Oh no, that means flying eventually.
+    - [continue: spar]
+  - > Not now.
+    - **Recruit Tamm** _(neutral)_: That's fine. Honestly fine. I'll be here. On the ground.
+
+**Scene `spar`** (event: `pf_quest_run(:AS_AFRAID_OF_HEIGHTS, :spar)`)
+
+- [if `quest_count(:SELF, :spars) >= 2`]
+  - **Recruit Tamm** _(neutral)_: Third spar. Grit's been glowing at the edges since breakfast. I'm choosing not to think about it.
+  - [trainer battle] ASHKAAR_SOLDIER_M Tamm (v52) on `:DRAGONS_DEN`
+    - on won:
+      - [quest step: flight]
+      - [continue: flight]
+    - on lost:
+      - **Recruit Tamm** _(happy)_: We WON? Grit, we won! ...Don't tell anyone. No, wait, I have to. It's the law.
+- [else]
+  - [if `quest_count(:SELF, :spars) == 1`]
+    - **Recruit Tamm** _(neutral)_: Again? Grit's ready. Grit's always ready. It's me that's the problem.
+    - [trainer battle] ASHKAAR_SOLDIER_M Tamm (v51) on `:DRAGONS_DEN`
+      - on won:
+        - **Recruit Tamm** _(happy)_: Did you see that? Grit jumped! Almost a foot! That's practically altitude.
+      - on lost:
+        - **Recruit Tamm** _(shocked)_: Grit won? Grit WON. I'm going to need a minute.
+  - [else]
+    - [trainer battle] ASHKAAR_SOLDIER_M Tamm (v50) on `:DRAGONS_DEN`
+      - on won:
+        - **Recruit Tamm** _(neutral)_: That's one. Grit's not even upset. Grit likes you. Come back when you can; we'll be here. Low down.
+      - on lost:
+        - **Recruit Tamm** _(happy)_: Grit! You did it! ...Sorry. That was a spar. We're supposed to be helping each other.
+
+**Scene `flight`** (event: `pf_quest_run(:AS_AFRAID_OF_HEIGHTS, :flight)`)
+
+- [stage] Grit glows white. When the light goes, a green-winged Vibrava is buzzing in the air, delighted with itself. It grabs Tamm's collar.
+- *The Vibrava lifts Recruit Tamm three feet off the roost floor. He screams. It's the happiest scream you've ever heard.*
+- **Recruit Tamm** _(crying)_: I'M FLYING. I'M THREE FEET UP. THIS IS THE WORST AND BEST DAY OF MY LIFE.
+- [stage] Grit puts him down. He sits on the floor for a while. A Noibat drops off a rafter and lands on his head.
+- **Recruit Tamm** _(neutral)_: They assigned me this one too. For 'when I'm ready'. It keeps looking at me like it knows. It knows I'm not.
+- **Recruit Tamm** _(happy)_: You take it. You're ready. It looks at you like it knows that too.
+- [quest complete]
+
+**Scene `after`** (event: `pf_quest_run(:AS_AFRAID_OF_HEIGHTS, :after)`)
+
+- **Recruit Tamm** _(happy)_: Grit and I go up every morning now. Three feet. Then four. The Roost-mistress says by spring I'll be a rider. I said that's a lie. She said it's a forecast.
+
+#### The Trial of Truth (`AS_TRIAL_OF_TRUTH`)
+
+*Chapter 8 · Herald Pyke, the Hall of Oaths, Pyre Keep (map 247) · rank 3 · 4 points · unlock `badges >= 6 && switch(120) && var(129) >= 7`*
+
+Ashkaar judges a lie by combat. A Legion officer swears that on the night of the caldera crisis the Dominion's hands were clean. You were there.
+
+**Quest log steps:** `testify`: Testify before the Great Oath-Brazier in the Hall of Oaths. · `duel`: Your word contradicts Tribune Halden's. Defend it in the Hall, under oath rules.
+
+**Reward:** FLAMEORB; silent: ; +4 pts. **Touches:** Caldera result (V110) and the Light Stone (:ch8_lightstone); Ashkaar war politics (S121).
+
+**Scene `offer`** (event: `pf_quest_run(:AS_TRIAL_OF_TRUTH, :offer)`)
+
+- **Herald Pyke** _(neutral)_: The Dominion convenes a Trial of Truth. Tribune Halden of the Legion has sworn an oath about the night of the five bells.
+- **Herald Pyke** _(neutral)_: Every witness who was in Cindervault that night may answer it. You were in Cindervault that night.
+- **Herald Pyke** _(neutral)_: Say true, or say nothing. Both are honoured here. Lying is not.
+- **CHOICE:** Testify before the brazier?
+  - > I'll testify.
+    - [quest accepted]
+    - [continue: testify]
+  - > Not today.
+    - **Herald Pyke** _(neutral)_: The Trial waits. Oaths keep in this hall; it's the only place they do.
+
+**Scene `testify`** (event: `pf_quest_run(:AS_TRIAL_OF_TRUTH, :testify)`)
+
+- [stage] The Great Oath-Brazier. Tribune Halden stands at it with one palm on the bronze, in red lacquer, very still. The hall is full and very quiet.
+- **Tribune Halden** _(neutral)_: I swear by the flame: on the night of the five bells, the Dominion's hands were clean.
+- **Tribune Halden** _(neutral)_: The Meridian put a pipe in our fire. The Hollow poured a lake on it. The Envoy guarded the Light Stone while the city burned, as a friend guards a friend's house.
+- [if `var(110) == 1`]
+  - **Tribune Halden** _(neutral)_: Cindervault's forges are cold. That is the Hollow's doing and Zenith's. Not ours.
+- [if `var(110) == 2`]
+  - **Tribune Halden** _(neutral)_: Zenith has bound the Flame with brass and calls it mended. That is Zenith's doing. Not ours.
+- [if `var(110) == 0`]
+  - **Tribune Halden** _(neutral)_: A child shut Zenith's tap with their own hands. The Dominion honours it. The Dominion also had no part in what came before.
+- **Herald Pyke** _(neutral)_: Witness. You were in the Hearthguild Hall that night. Does his oath stand?
+- **CHOICE:** What do you say?
+  - > Haskar said the Dominar told him to take it.
+    - **Herald Pyke** _(neutral)_: ...Say it again, for the scribe. Exactly.
+    - *You say it exactly: 'The Dominar told me to take it while everyone was looking at the mountain.' Envoy Haskar's words, to Sigrun, in front of Brann.*
+    - *The hall makes a sound like a held breath. Tribune Halden takes his palm off the bronze.*
+    - **Tribune Halden** _(angry)_: Then your word and mine can't both stand at this fire. In Ashkaar that's settled the old way.
+    - **Herald Pyke** _(neutral)_: Oath rules. Steel decides which word stands. Lose, and his oath stands. Win, and the Legion answers for it.
+    - [quest step: duel]
+    - [continue: duel]
+  - > I was down at the tap. I'll say nothing.
+    - **Herald Pyke** _(neutral)_: Say true or say nothing. You said nothing. That is honoured in this hall.
+    - **Tribune Halden** _(neutral)_: Then my oath stands.
+    - **Herald Pyke** _(neutral)_: It stands because nobody answered it. That's not the same as true. The Trial is closed.
+    - [quest complete: silent]
+  - > His oath is true.
+    - *The brazier in the middle of the hall roars up and spits a long tongue of fire straight at the vault.*
+    - **Herald Pyke** _(angry)_: The flame says otherwise. You were in that hall. You heard the Envoy.
+    - **Herald Pyke** _(neutral)_: A witness who lies at the fire is struck from the Trial. Go. Your word is worth nothing here today.
+    - [quest failed]
+
+**Scene `duel`** (event: `pf_quest_run(:AS_TRIAL_OF_TRUTH, :duel)`)
+
+- [stage] Tribune Halden steps back from the brazier onto the hall's open floor. The crowd draws back to the plinths.
+- **Tribune Halden** _(neutral)_: Under oath rules. No speeches. Just steel.
+- [trainer battle] ASHKAAR_OFFICER Halden (v50) on `:VOLCANIC`
+  - on won:
+    - *Tribune Halden looks at his last Pokémon for a long moment. Then he walks back to the brazier and puts his palm on the bronze again.*
+    - **Tribune Halden** _(sad)_: I withdraw my oath. The Envoy took the Light Stone because the Dominar ordered it, while the city burned. The Legion knew.
+    - *Nobody in the hall moves. Somewhere in the gallery, an old legionnaire starts to clap, very slowly, and stops because nobody joins in.*
+    - **Herald Pyke** _(neutral)_: Recorded. The Legion has admitted fault before the flame. I have kept this hall for thirty years. I have never written that line.
+    - **Herald Pyke** _(neutral)_: The Dominion thanks the witness. It will not like you for it. Those are different things here.
+    - [quest complete]
+  - on lost:
+    - **Tribune Halden** _(neutral)_: My oath stands. Not because it's true. Because you lost.
+    - **Herald Pyke** _(neutral)_: That is the law, and it's an ugly one today. The Trial stays open. Come back and answer him again.
+
+**Scene `after`** (event: `pf_quest_run(:AS_TRIAL_OF_TRUTH, :after)`)
+
+- **Herald Pyke** _(neutral)_: Halden's withdrawn oath is on the fourth plinth now. People come up from the terraces to read it.
 
 ### The Rolls of Unearthing
 
@@ -3265,3 +3748,525 @@ Petition, sealed in eight waxes: a singer is writing the Octave's Festival song 
 **Scene `after`** (event: `pf_quest_run(:CR_OCTAVE_NINTH_VERSE, :after)`)
 
 - **Carol** _(happy)_: We sing it at dusk. You're in every verse, you know. You're the one who stayed.
+
+### The Registry
+
+#### Crownhaven Encore (`PG_MELOETTA`)
+
+*Chapter 22 · Dorian Pell, the Pell Playhouse stage door (Saltmere) (map 154) · rank 1 · 3 points · unlock `switch(160) && switch(270)`*
+
+A gold playbill, in Dorian's hand: "She held back in Act One so you could shine, darling. Opening Night is hers."
+
+**Quest log steps:** `playbill`: Take the gold playbill to Dorian. · `encore`: The Crownhaven Opera Hall: the Encore. · `bow`: Take a bow with Dorian.
+
+**Reward:** MAGICALSEED x3; +3 pts. **Touches:** S271 PG_T1_MELOETTA; Gym 1's Meloetta, caught on her last bar.
+
+**Scene `offer`** (event: `pf_quest_run(:PG_MELOETTA, :offer)`)
+
+- **Dorian** _(happy)_: She held back in Act One so you could shine, darling. Opening Night is hers.
+- **Dorian** _(neutral)_: The Opera Hall, Crownhaven. My troupe opens, she closes. Do wear something.
+- [quest accepted]
+- [quest step: encore]
+
+**Scene `encore`** (event: `pf_quest_run(:PG_MELOETTA, :encore)`)
+
+- [stage] The Crownhaven Opera Hall. The house is full. Standing Ovation before a note is sung.
+- [script]
+- [script]
+- [battle] Meloetta "Prima Donna" Lv 85
+  - on caught:
+    - [continue: bow]
+  - on won:
+    - [continue: bow]
+  - on lost:
+    - *The curtain comes down early. She'll sing again tomorrow night.*
+
+**Scene `bow`** (event: `pf_quest_run(:PG_MELOETTA, :bow)`)
+
+- [quest step: bow]
+- **Dorian** _(happy)_: Take her on tour, darling. The whole world is a stage now.
+- [quest complete]
+
+#### The Masks of Gloamwood (`PG_OGERPON`)
+
+*Chapter 22 · Juno, the Bride Tree (the Bride Grove) (map 708) · rank 1 · 3 points · unlock `switch(160) && switch(270)`*
+
+Juno, at the Bride Tree: three shapes at the border stones, and a small one that still watches the road.
+
+**Quest log steps:** `ask`: Meet Juno at the Bride Tree. · `stones`: Lay the Loyal Three to rest at Elowen's three border stones. · `ogre`: The Bride Tree: the little ogre and its four masks. · `home`: Tell Juno.
+
+**Reward:** PPMAX, JUNO+1; +3 pts. **Touches:** S272 PG_T1_OGERPON; Ogerpon joins the party only here (continuity fix 3).
+
+**Scene `offer`** (event: `pf_quest_run(:PG_OGERPON, :offer)`)
+
+- **Juno** _(neutral)_: They've been standing at the border stones for three hundred years being ashamed. Somebody should tell them it's over.
+- [if `choice(:ch10_ogre) == :hesitate`]
+  - [stage] Juno's reconciliation beat (Ch10 :hesitate) plays here first; its lines are the story team's.
+- [quest accepted]
+- [quest step: stones]
+
+**Scene `stone_okidogi`** (event: `pf_quest_run(:PG_OGERPON, :stone_okidogi)`)
+
+- [battle] Okidogi Lv 84
+  - on caught:
+    - [continue: stones_check]
+  - on won:
+    - [continue: stones_check]
+  - on lost:
+    - *It stands at the stone again. It isn't going anywhere.*
+
+**Scene `stone_munkidori`** (event: `pf_quest_run(:PG_OGERPON, :stone_munkidori)`)
+
+- [battle] Munkidori Lv 84
+  - on caught:
+    - [continue: stones_check]
+  - on won:
+    - [continue: stones_check]
+  - on lost:
+    - *It stands at the stone again. It isn't going anywhere.*
+
+**Scene `stone_fezandipiti`** (event: `pf_quest_run(:PG_OGERPON, :stone_fezandipiti)`)
+
+- [battle] Fezandipiti Lv 84
+  - on caught:
+    - [continue: stones_check]
+  - on won:
+    - [continue: stones_check]
+  - on lost:
+    - *It stands at the stone again. It isn't going anywhere.*
+
+**Scene `stones_check`** (event: `pf_quest_run(:PG_OGERPON, :stones_check)`)
+
+- [if `quest_flag(:SELF, :okidogi) && quest_flag(:SELF, :munkidori) && quest_flag(:SELF, :fezandipiti)`]
+  - *All three border stones are quiet.*
+  - [quest step: ogre]
+
+**Scene `ogre`** (event: `pf_quest_run(:PG_OGERPON, :ogre)`)
+
+- [script]
+- [battle] Ogerpon Lv 88
+  - on caught:
+    - [quest step: home]
+  - on won:
+    - [quest step: home]
+  - on lost:
+    - *It pulls the mask back down and climbs the Bride Tree. It will come down again.*
+
+**Scene `home`** (event: `pf_quest_run(:PG_OGERPON, :home)`)
+
+- **Juno** _(happy)_: It chose. Good. Somebody in this garden should get to.
+- [quest complete]
+
+#### The Bitter Mochi Seal (`PG_PECHARUNT`)
+
+*Chapter 22 · Corvin (or Mother Gutter), the Moon Market (Underveil) (map 423) · rank 1 · 3 points · unlock `switch(160) && switch(270)`*
+
+A Sweetrot echo under the Moon Market. Wenlow's notes are the lead: his handwriting, all the way down the margin.
+
+**Quest log steps:** `ask`: Ask at the Moon Market about the echo. · `tea`: Larch's kelp tea breaks the dormant shell. Ask Larch. · `seal`: The Lightless Deep: pour the tea. Seal it, or catch it. · `report`: Go back to the Moon Market.
+
+**Reward:** BLACKSLUDGE, EXPCANDYXL x2; +3 pts. **Touches:** S273 PG_T1_PECHARUNT; not Wenlow (he died in Interlude IV): Corvin if CORVIN_FREED, else Mother Gutter.
+
+**Scene `offer`** (event: `pf_quest_run(:PG_PECHARUNT, :offer)`)
+
+- [if `flag(:CORVIN_FREED)`]
+  - **Corvin** _(neutral)_: The boy kept notes. Of course he did. He'd read the book twice. There's an echo of it under the Market, dear, and his notes say what dissolves the shell.
+- [else]
+  - **Mother Gutter** _(neutral)_: The medic's boy left a notebook in my ledger. Says there's something sweet still breathing under my Market. Says what kills the shell. I can't read the last word.
+- *The last word is "kelp".*
+- [quest accepted]
+- [quest step: tea]
+
+**Scene `tea`** (event: `pf_quest_run(:PG_PECHARUNT, :tea)`)
+
+- **Larch** _(smug)_: My tea. You want my tea. As a solvent.
+- **Larch** _(neutral)_: ...It would work. Don't tell anyone it would work.
+- [quest step: seal]
+
+**Scene `seal`** (event: `pf_quest_run(:PG_PECHARUNT, :seal)`)
+
+- *You pour Larch's kelp tea over the shell. It hisses. It smells exactly as it always has.*
+- [battle] Pecharunt Lv 86
+  - on caught:
+    - [quest step: report]
+  - on won:
+    - *The shell closes over it, for good this time.*
+    - [quest step: report]
+  - on lost:
+    - *It pulls the shell shut. There's tea left.*
+
+**Scene `report`** (event: `pf_quest_run(:PG_PECHARUNT, :report)`)
+
+- [if `flag(:CORVIN_FREED)`]
+  - **Corvin** _(sad)_: Somebody has to turn the glass ones. He'd have wanted this one turned, too.
+- [else]
+  - **Mother Gutter** _(neutral)_: Then it's off my books. Leave the notebook. I'll keep it with the others.
+- [quest complete]
+
+#### The Stonesleep Braille (`PG_REGIS`)
+
+*Chapter 22 · Sahar, the Stonesleep monolith (map 788) · rank 1 · 4 points · unlock `switch(160) && switch(270)`*
+
+Sahar has read the whole monolith under Stonesleep. It isn't a warning.
+
+**Quest log steps:** `ask`: Meet Sahar at the Stonesleep monolith. · `three`: Wake the three: rock in Stonesleep, ice in the Whalebone Vault, steel in Cogsworth's core. · `twins`: The twin chambers: the electromagnet in the Static Tunnels, the dragon-fang in the Wyrmscar. · `gigas`: The Aurelia Ruin Vault: the one the five were made to wake. · `report`: Tell Sahar.
+
+**Reward:** ABILITYPATCH; +4 pts. **Touches:** S274 PG_T1_REGIS; six legends across Ossaria, Isenmar and Zenith.
+
+**Scene `offer`** (event: `pf_quest_run(:PG_REGIS, :offer)`)
+
+- **Sahar** _(neutral)_: The braille under Stonesleep. I read it the day the sky closed. It's an invitation.
+- [quest accepted]
+- [quest step: three]
+
+**Scene `regirock`** (event: `pf_quest_run(:PG_REGIS, :regirock)`)
+
+- [battle] Regirock Lv 84
+  - on caught:
+    - [continue: check]
+  - on won:
+    - [continue: check]
+  - on lost:
+    - *The dots go dark. They'll light again.*
+
+**Scene `regice`** (event: `pf_quest_run(:PG_REGIS, :regice)`)
+
+- [battle] Regice Lv 84
+  - on caught:
+    - [continue: check]
+  - on won:
+    - [continue: check]
+  - on lost:
+    - *The dots go dark. They'll light again.*
+
+**Scene `registeel`** (event: `pf_quest_run(:PG_REGIS, :registeel)`)
+
+- [battle] Registeel Lv 84
+  - on caught:
+    - [continue: check]
+  - on won:
+    - [continue: check]
+  - on lost:
+    - *The dots go dark. They'll light again.*
+
+**Scene `regieleki`** (event: `pf_quest_run(:PG_REGIS, :regieleki)`)
+
+- [battle] Regieleki Lv 86
+  - on caught:
+    - [continue: check]
+  - on won:
+    - [continue: check]
+  - on lost:
+    - *The dots go dark. They'll light again.*
+
+**Scene `regidrago`** (event: `pf_quest_run(:PG_REGIS, :regidrago)`)
+
+- [battle] Regidrago Lv 86
+  - on caught:
+    - [continue: check]
+  - on won:
+    - [continue: check]
+  - on lost:
+    - *The dots go dark. They'll light again.*
+
+**Scene `check`** (event: `pf_quest_run(:PG_REGIS, :check)`)
+
+- [if `quest_step(:SELF) == :three && quest_flag(:SELF, :rock) && quest_flag(:SELF, :ice) && quest_flag(:SELF, :steel)`]
+  - *Far off, in two places at once, something answers.*
+  - [quest step: twins]
+- [if `quest_step(:SELF) == :twins && quest_flag(:SELF, :eleki) && quest_flag(:SELF, :drago)`]
+  - *Five lights. Under Aurelia, a sixth door has been waiting for exactly five.*
+  - [quest step: gigas]
+
+**Scene `regigigas`** (event: `pf_quest_run(:PG_REGIS, :regigigas)`)
+
+- [battle] Regigigas Lv 90
+  - on caught:
+    - [quest step: report]
+  - on won:
+    - [quest step: report]
+  - on lost:
+    - *It sits back down. It has waited longer than this.*
+
+**Scene `report`** (event: `pf_quest_run(:PG_REGIS, :report)`)
+
+- **Sahar** _(happy)_: The desert keeps everything. I'm glad it kept this for someone who'd knock first.
+- [quest complete]
+
+#### The Three Mirror Lakes (`PG_LAKES`)
+
+*Chapter 22 · Archseer Dask and Ilsa, the Speculum (Lucent) (map 346) · rank 1 · 3 points · unlock `switch(160) && switch(270)`*
+
+Three ripples on three lakes, with nothing under them. Dask and Ilsa heard them the same night.
+
+**Quest log steps:** `ask`: Ask Dask and Ilsa at the Speculum. · `lakes`: Knowledge in Mirror Mere, Emotion in Lake Rime, Will in Lake Sallow. · `report`: Go back to the Speculum.
+
+**Reward:** ELEMENTALSEED x3, ILSA+1; +3 pts. **Touches:** S275 PG_T1_LAKES.
+
+**Scene `offer`** (event: `pf_quest_run(:PG_LAKES, :offer)`)
+
+- **Dask** _(neutral)_: Three ripples. Knowledge, Emotion, Will. Lucent, Rime, Sallow.
+- **Ilsa** _(neutral)_: They aren't thinking anything. That's how I know they're there.
+- [quest accepted]
+- [quest step: lakes]
+
+**Scene `uxie`** (event: `pf_quest_run(:PG_LAKES, :uxie)`)
+
+- [battle] Uxie Lv 84
+  - on caught:
+    - [continue: check]
+  - on won:
+    - [continue: check]
+  - on lost:
+    - *The lake goes flat. It will ripple again.*
+
+**Scene `mesprit`** (event: `pf_quest_run(:PG_LAKES, :mesprit)`)
+
+- [battle] Mesprit Lv 84
+  - on caught:
+    - [continue: check]
+  - on won:
+    - [continue: check]
+  - on lost:
+    - *The lake goes flat. It will ripple again.*
+
+**Scene `azelf`** (event: `pf_quest_run(:PG_LAKES, :azelf)`)
+
+- [battle] Azelf Lv 84
+  - on caught:
+    - [continue: check]
+  - on won:
+    - [continue: check]
+  - on lost:
+    - *The lake goes flat. It will ripple again.*
+
+**Scene `check`** (event: `pf_quest_run(:PG_LAKES, :check)`)
+
+- [if `quest_flag(:SELF, :uxie) && quest_flag(:SELF, :mesprit) && quest_flag(:SELF, :azelf)`]
+  - *Three lakes, three mirrors, all of them still.*
+  - [quest step: report]
+
+**Scene `report`** (event: `pf_quest_run(:PG_LAKES, :report)`)
+
+- **Ilsa** _(happy)_: Quiet. All three. I'd forgotten what the lakes sound like with nobody in them.
+- [quest complete]
+
+#### Project NULL, Unmasked (`PG_TYPENULL`)
+
+*Chapter 22 · Calla Wren (or the NULL CRADLE KEY), the Meridian Black Site (map 699) · rank 1 · 4 points · unlock `switch(160) && switch(270) && (switch(180) || flag(:CALLA_ALIVE))`*
+
+The Black Site's cradle is still sealed, and still powered. Something in it has been waiting since Chapter 10.
+
+**Quest log steps:** `ask`: Go to the Black Site door. · `raid`: Through Quent's automated security to the cradle. · `null`: Open the cradle. · `genesect`: The archive: Meridian's first prototype is awake. · `out`: Leave the Black Site.
+
+**Reward:** ABILITYCAPSULE; +4 pts. **Touches:** S276 PG_T1_TYPENULL; the Ch10 promise (S180) kept; Calla only if CALLA_ALIVE, Kestrel only if not KESTREL_LOST (continuity fix 2).
+
+**Scene `offer`** (event: `pf_quest_run(:PG_TYPENULL, :offer)`)
+
+- [if `flag(:CALLA_ALIVE)`]
+  - **Calla** _(neutral)_: I know the Black Site's codes. I wrote half of them.
+- [else]
+  - *The NULL CRADLE KEY turns in the Black Site door. It has been waiting to.*
+- [quest accepted]
+- [quest step: raid]
+
+**Scene `raid`** (event: `pf_quest_run(:PG_TYPENULL, :raid)`)
+
+- [stage] Quent's automated security: the corridor fights are the map's own trainers (PBS pending). Kestrel walks in beside you unless KESTREL_LOST.
+- *The last shutter grinds up. The cradle room is exactly as cold as you remember.*
+- [quest step: null]
+
+**Scene `cradle`** (event: `pf_quest_run(:PG_TYPENULL, :cradle)`)
+
+- *The cradle opens. It looks at your badge case first. Then at you.*
+- [receive Typenull "Null" Lv 82]
+- [quest step: genesect]
+
+**Scene `archive`** (event: `pf_quest_run(:PG_TYPENULL, :archive)`)
+
+- [battle] Genesect Lv 88
+  - on caught:
+    - [quest step: out]
+  - on won:
+    - *It powers down, at last, with nobody's hand on the switch.*
+    - [quest step: out]
+  - on lost:
+    - *It resets. It has been resetting for years.*
+
+**Scene `out`** (event: `pf_quest_run(:PG_TYPENULL, :out)`)
+
+- [if `flag(:CALLA_ALIVE)`]
+  - **Calla** _(sad)_: I wrote the line that kept it asleep. You've just deleted it. Thank you.
+- [quest complete]
+
+#### The Pit-Dojo Scrolls (`PG_KUBFU`)
+
+*Chapter 22 · Kaito, the Iron Pit (Ironreach) (map 263) · rank 1 · 3 points · unlock `switch(160) && switch(270)`*
+
+Kaito: "Five rounds. No items. You're the Champion; you can afford to lose."
+
+**Quest log steps:** `ask`: Go down to the Iron Pit. · `pit`: Five rounds in the Iron Pit. No items. · `scrolls`: Kaito has something for whoever is still standing.
+
+**Reward:** PPMAX; +3 pts. **Touches:** S277 PG_T1_KUBFU; Kubfu (gift) and both scroll towers.
+
+**Scene `offer`** (event: `pf_quest_run(:PG_KUBFU, :offer)`)
+
+- **Kaito** _(neutral)_: Five rounds. No items. You're the Champion; you can afford to lose.
+- [quest accepted]
+- [quest step: pit]
+
+**Scene `pit`** (event: `pf_quest_run(:PG_KUBFU, :pit)`)
+
+- [script]
+- [trainer battle] LEADER_KAITO Kaito (v92) on `:COLOSSEUM`
+  - on won:
+    - [continue: scrolls]
+  - on lost:
+    - **Kaito** _(happy)_: Good. Now you know what round five feels like. Again, when you're ready.
+
+**Scene `scrolls`** (event: `pf_quest_run(:PG_KUBFU, :scrolls)`)
+
+- [quest step: scrolls]
+- **Kaito** _(happy)_: A fist is a promise. This one hasn't made any yet. Teach it good ones.
+- [receive Kubfu Lv 80]
+- *Kaito marks two towers on your map: the Tide Tower on the Ebbmouth cliffs, the Shadow Tower in Underveil.*
+- [quest complete]
+
+#### Roamers, Guardians and Encores (`PG_ROAMERS`)
+
+*Chapter 22 · the Wardens' pinned rumours, the Registry board (map 493) · rank 1 · 4 points · unlock `switch(160) && switch(270)`*
+
+Eighteen columns of rumours, one legend or mythical tied to each Warden's kingdom. Settle eight and Larch will call the column filled.
+
+**Quest log steps:** `rumours`: Follow the Wardens' rumours (each legend's place is on its pin). · `report`: Tell Larch.
+
+**Reward:** MASTERBALL; +4 pts. **Touches:** S278 PG_T1_ROAMERS; map events call pf_registry_roamer(:SPECIES); clears at 8 settled (Registry::ROAMERS_NEEDED).
+
+#### Crown of the Hoarwood (`PG_CALYREX`)
+
+*Chapter 22 · Anja and Ysolde, the Great Tally (Rimeholt) (map 306) · rank 1 · 4 points · unlock `switch(279) && map_built(701) && map_built(760)`*
+
+Anja and Ysolde's winter legend: two steeds and a king who lost his harvest.
+
+**Quest log steps:** `steeds`: Tame both steeds: the white in the Hoarwood, the black in the Obsidian Barrows. · `king`: Bring the steeds' trail back to the Hoarwood's old harvest field, and unite the Harvest King.
+
+**Reward:** REINSOFUNITY; +4 pts. **Touches:** S284 PG_T2_CALYREX; the card waits until the Hoarwood (701) and the Obsidian Barrows (760) are built.
+
+**Scene `offer`** (event: `pf_quest_run(:PG_CALYREX, :offer)`)
+
+- **Anja** _(neutral)_: There's a song older than the Whale song. Isenmar children don't learn it any more.
+- **Ysolde** _(neutral)_: Gravenmoor's children do. We sing it at the barrows. It's the same song with the other half.
+- **Anja** _(neutral)_: A king who fed the north, and two horses who carried him. One white as the Hoarwood in January.
+- **Ysolde** _(neutral)_: One black as the inside of a barrow. He lost them, and then he lost the harvest, and then he lost himself.
+- **Anja** _(neutral)_: The Glass is open. Things that went to sleep are waking. If the horses are back, he'll come looking.
+- **CHOICE:** Follow the winter legend?
+  - > I'll find the steeds.
+    - [quest accepted]
+    - **Ysolde** _(neutral)_: The black one is in my barrows. Be kind to it. It's been alone a long time.
+    - **Anja** _(neutral)_: The white one is in the Hoarwood. Be quick with it. It isn't.
+  - > Not yet.
+    - **Anja** _(neutral)_: Legends keep.
+
+**Scene `glastrier`** (event: `pf_quest_run(:PG_CALYREX, :glastrier)`)
+
+- [stage] Frost runs out across the snow in a straight line, and a white horse the size of a sled-team stands at the end of it, breathing ice.
+- [battle] Glastrier Lv 93
+  - on caught:
+    - [continue: steed_done]
+  - on won:
+    - [continue: steed_done]
+  - on lost:
+    - *The white horse turns and walks away into the trees, leaving no prints. It'll be back.*
+
+**Scene `spectrier`** (event: `pf_quest_run(:PG_CALYREX, :spectrier)`)
+
+- [stage] Something black moves between the barrow-stones without touching the ground. Its mane is a cold blue fire.
+- [battle] Spectrier Lv 93
+  - on caught:
+    - [continue: steed_done]
+  - on won:
+    - [continue: steed_done]
+  - on lost:
+    - *The black horse is gone. The barrow-stones hum where it stood.*
+
+**Scene `steed_done`** (event: `pf_quest_run(:PG_CALYREX, :steed_done)`)
+
+- [if `quest_flag(:SELF, :white) && quest_flag(:SELF, :black)`]
+  - *Far off, north, something like a harvest bell rings once in the Hoarwood.*
+  - [quest step: king]
+
+**Scene `king`** (event: `pf_quest_run(:PG_CALYREX, :king)`)
+
+- [stage] In the Hoarwood's old harvest field, under the snow, a small figure with a great head like a turnip-crown sits on a stone and looks at you.
+- [battle] Calyrex Lv 93
+  - on caught:
+    - [continue: crowned]
+  - on won:
+    - [continue: crowned]
+  - on lost:
+    - *The small king closes his eyes. He has waited centuries. He can wait for you.*
+
+**Scene `crowned`** (event: `pf_quest_run(:PG_CALYREX, :crowned)`)
+
+- *Where the king sat, there's a bridle of old braided grass and silver, still warm.*
+- [quest complete]
+
+#### The Thawed Sea and the Deep Seams (`PG_WEATHER_TRIO`)
+
+*Chapter 22 · Anja and Sahar, the Whalebone Keep ice vault (map 308) · rank 1 · 5 points · unlock `switch(160) && switch(285)`*
+
+Kyogre and Groudon, awake and unbound. Anja and Sahar were there the first time.
+
+**Quest log steps:** `sea`: Kyogre, in the Vault Depths below the ice vault. · `seams`: Groudon, in the Undersands. · `sky`: The Skyreach summit.
+
+**Reward:** +5 pts. **Touches:** S286 PG_T3_WEATHER; Kyogre in the Vault Depths (318); Groudon (783) and the summit wait on their maps.
+
+**Scene `offer`** (event: `pf_quest_run(:PG_WEATHER_TRIO, :offer)`)
+
+- **Anja** _(neutral)_: It came back. Not to the harbour. Here, under my brother's floor, in the meltwater.
+- **Anja** _(sad)_: I hear it breathing at night. The whole Keep does. Nobody says so.
+- **Anja** _(neutral)_: It isn't anybody's now. Not the Plate's, not the lake's. If it's going to be anybody's, I'd rather it was yours.
+- **CHOICE:** Go down to the meltwater?
+  - > I'll go down.
+    - [quest accepted]
+    - **Anja** _(neutral)_: Through the south arch, all the way down. Don't walk on the grey.
+  - > Not yet.
+    - **Anja** _(neutral)_: It's not going anywhere. That's rather the problem.
+
+**Scene `sea`** (event: `pf_quest_run(:PG_WEATHER_TRIO, :sea)`)
+
+- [stage] The Abyssal Basin under the Vault Depths is black and warm. Then an eye opens in it, blue and gold, and it knows you.
+- [battle] Kyogre Lv 95
+  - on caught:
+    - [continue: sea_done]
+  - on won:
+    - [continue: sea_done]
+  - on lost:
+    - *The water closes over the eye like a lid. It'll come up again.*
+
+**Scene `sea_done`** (event: `pf_quest_run(:PG_WEATHER_TRIO, :sea_done)`)
+
+- [quest step: seams]
+- **Anja** _(neutral)_: Sahar will want to know. She was in the sand when the other one woke. The Undersands, she said.
+
+**Scene `seams`** (event: `pf_quest_run(:PG_WEATHER_TRIO, :seams)`)
+
+- **Sahar** _(neutral)_: The Undersands are warm again. Not warm. Hot. Something is turning over down there.
+- [battle] Groudon Lv 95
+  - on caught:
+    - [quest step: sky]
+  - on won:
+    - [quest step: sky]
+  - on lost:
+    - *The sand goes still. Sahar says it always does, just before.*
+
+**Scene `sky`** (event: `pf_quest_run(:PG_WEATHER_TRIO, :sky)`)
+
+- [stage] The top of Skyreach. The wind stops, all at once, and something long and green comes down out of a clear sky to see who woke the other two.
+- [battle] Rayquaza Lv 98
+  - on caught:
+    - [quest complete]
+  - on won:
+    - [quest complete]
+  - on lost:
+    - *It goes back up. The wind comes back. It'll come down again.*

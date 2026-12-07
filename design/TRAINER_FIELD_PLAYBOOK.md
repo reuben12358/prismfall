@@ -493,11 +493,10 @@ Clear Smog, Roar, Whirlwind or a Ghost type (Last Resort can't touch it) before 
 
 ## 7. Re-tunes in Round 2
 
-- **Cameos** (`cameos.py`): Venam (Corrosive Mire) Venoshock + Flamethrower Salazzle (Flamethrower ×2 burns the gas
-  to Wasteland), Synthetic Seed Toxicroak; Garret (Colosseum) Steadfast Sirfetch'd (+1 crit here, +2 Leek: every hit
+- **Cameos** (`cameos.py`): Garret (Colosseum) Steadfast Sirfetch'd (+1 crit here, +2 Leek: every hit
   crits); Amaria (Water Surface) Competitive Milotic (the water soothes burns, so Flame Orb + Marvel Scale didn't
-  hold); Alexandra (Rimeholt's sunken town, open water) no Earthquake or Stealth Rock (both fail on Water Surface);
-  Shelly's sidequest is after Gym 2 now (ace 21). Lin, Melia, Shiv, Titania, Nova reviewed, unchanged.
+  hold);
+  Shelly's sidequest is after Gym 2 now (ace 21). Lin, Shiv, Titania, Nova reviewed, unchanged.
 - **Quent 99 (hijack)**: Heatproof Bronzong for the Flame Plate's turn; Magical Seed Magnezone.
 - **Aurelius**: reviewed for the inverted chart (Fighting and Ghost hit what they couldn't before); Gholdengo moved
   from Choice Specs to Magical Seed + Nasty Plot (the chart flips under him, so he must change moves). Hard keeps Specs.

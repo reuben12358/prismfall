@@ -181,10 +181,10 @@ Story-side proposals still waiting on Narrative Systems: `:ch20_colors` (the PC'
 | V122 | WAR_STATE | 0 = tension, 1 = passes closed (Ch8), 2 = war declared (Ch11), 3 = Siege of Skaldfast (Ch15), 4 = Battle of the Glass Dunes fought (Ch19), 5 = Peace of Plates (Festival), 6 = settled (ending) |
 | V123 | CAMEO_QUESTS_DONE | Count of sister-game sidequests completed (0–8) for NPC chatter |
 | S181 | CAMEO_SHELLY_DONE | "Lost in the Gossamer" complete (Ch3, after Gym 2) |
-| S182 | CAMEO_VENAM_DONE | "Sewer Royalty" complete (Venam's Testimony obtained) |
+| S182 | (retired 2026-12-06; was CAMEO_VENAM_DONE) | not set by anything; do not reuse |
 | S183 | CAMEO_GARRET_DONE | "Two Lucarios" complete |
 | S184 | CAMEO_MELIA_DONE | "What Are You For?" complete |
-| S185 | CAMEO_ALEXANDRA_DONE | "Crystal Sleep" complete |
+| S185 | (retired 2026-12-06; was CAMEO_ALEXANDRA_DONE) | not set by anything; do not reuse |
 | S186 | CAMEO_AMARIA_TITANIA_DONE | "Deliverer" complete |
 | S187 | CAMEO_SHIV_DONE | "Dreamwalker" complete |
 | S188 | CAMEO_LIN_DONE | Lin superboss beaten (post-game) |
@@ -229,7 +229,7 @@ From the V122–V140 block reserved for per-chapter scene counters. Events page 
 
 Existing IDs these scripts set: S111 CH4_K2_DONE, S112 CH4_TEO_MET (the night), V108 EBB_STATE (1 stuttering from Ch4 arrival, 2 during the night, back to 1), V114 KESTREL_STAGE = 1 (K2), S113 CH5_GALA_DONE, S114 CH5_SHATTER, S115 CH5_MANDATE, V104 LOWLIGHT_STATE = 1, V119 INTERLUDE_ACTIVE = 1 then 0, S162 EDDA_SMUGGLER (Interlude I), S164 DEX_SHRINE (from Act II), S116 CH6_OSSUARY_DONE, S117 CH6_K3_DONE, S118 CH7_J2_DONE, S119 CH7_WICK_DONE. No new switches: choices stay in Core (`:ch4_kestrel_mourner`, `:ch4_teo`, `:ch5_lowlight_testimony`), and one-off scenes use self switches.
 
-Chapters 9–10 (`27_SCRIPT_CH9.md`, `28_SCRIPT_CH10.md`) set these existing IDs: S122 CH9_K4_DONE, S123 CH9_CONCLAVE_DONE, S124 CH9_MOURNER_UNMASKED, V113 ROWAN_STATUS = 1, V111 NADIR_STATE = 1, V119 INTERLUDE_ACTIVE = 2 then 0 (Interlude II, Rowan), V101 STORY_ACT = 3, S165 THORNGUARD_HEARTGARDEN (on at arrival, off when the Plate accepts Juno), V106 VERDANCE_BLOOM = 1 then 2, S125 CH10_JUNO_WARDEN, S126 CH10_ROYAL_CHASE_OPEN, S127 CH10_LOYAL_THREE_DONE, S171 HOLLOW_SANCTUARY_OPEN or S172 BLACK_SITE_OPEN (the branch), S180 TYPE_NULL_GIFT (`:ch10_null == :take`). They read S182 CAMEO_VENAM_DONE (Venam's Testimony under the Bride Tree) and V345 (Gym 9's hedges, for J3's field stage). No new switches: the choices stay in Core (`:ch9_teo_sable`, `:ch9_rowan_words`, `:ch10_null`, `:ch10_ogre`, `:ch10_succession_stance`), and Ch9 applies the deferred Bond deltas of `:ch6_kestrel_rumor` and `:ch7_ledger` by hand at the unmasking (NARRATIVE_KEYS §4.2).
+Chapters 9–10 (`27_SCRIPT_CH9.md`, `28_SCRIPT_CH10.md`) set these existing IDs: S122 CH9_K4_DONE, S123 CH9_CONCLAVE_DONE, S124 CH9_MOURNER_UNMASKED, V113 ROWAN_STATUS = 1, V111 NADIR_STATE = 1, V119 INTERLUDE_ACTIVE = 2 then 0 (Interlude II, Rowan), V101 STORY_ACT = 3, S165 THORNGUARD_HEARTGARDEN (on at arrival, off when the Plate accepts Juno), V106 VERDANCE_BLOOM = 1 then 2, S125 CH10_JUNO_WARDEN, S126 CH10_ROYAL_CHASE_OPEN, S127 CH10_LOYAL_THREE_DONE, S171 HOLLOW_SANCTUARY_OPEN or S172 BLACK_SITE_OPEN (the branch), S180 TYPE_NULL_GIFT (`:ch10_null == :take`). They read `:ch7_ward_night` (the long speech under the Bride Tree) and V345 (Gym 9's hedges, for J3's field stage). No new switches: the choices stay in Core (`:ch9_teo_sable`, `:ch9_rowan_words`, `:ch10_null`, `:ch10_ogre`, `:ch10_succession_stance`), and Ch9 applies the deferred Bond deltas of `:ch6_kestrel_rumor` and `:ch7_ledger` by hand at the unmasking (NARRATIVE_KEYS §4.2).
 
 ## Pointer rows: puzzle IDs the story touches (outside 101–300)
 

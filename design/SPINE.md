@@ -195,7 +195,7 @@ Dialogue lines carry `[portrait: NAME, expression]` tags; the `Prismfall Cutscen
 **Sister-game cameos are OUT of the Festival.** The Festival of Champions (bracket, exhibitions, draw pools) uses
 **original characters only**: Wardens, rivals, Valen and his successor candidates, faction figures (Mourner/Rowan, Meridian's
 champions, etc.), and new ORIGINAL foreign entrants if needed. The Reborn/Rejuvenation/Desolation cameos (Lin, Amaria, Shelly,
-Alexandra, Venam, Shiv, Garret, Melia, Titania, Nova) become **optional sidequest cameos**, the way Rejuvenation features
+Shiv, Garret, Titania, Nova; the three Rejuvenation ones were removed on 2026-12-06) become **optional sidequest cameos**, the way Rejuvenation features
 Reborn's Aya and Adrienn: each appears in a small optional sidequest somewhere in the world (Antumbra's distortion is the
 in-universe reason), usually ending in **one optional, tough fight** levelled for where it sits (some can be post-game).
 Never required, never in the main finale. The QF "headline cameo" slot is replaced by an original character from the draw.

@@ -215,8 +215,6 @@ V141 = 3.
     [name: Teo] Everyone who sat with me.
     [name: Teo] (To Rowan.) You sat with me. Every night. I heard you.
     (Rowan sits down on the grass, and cries. Juno takes his good hand. It's the first time they've touched since Ironreach.)
-  [elif has VENAM'S TESTIMONY]
-    (You play Venam's Testimony. Rowan listens to it twice. Then he sits down on the grass. Juno takes his good hand.)
   [else]
     [portrait: JUNO, sad] Corvin says they dream.
     [name: Juno] I'm going to believe him.
@@ -267,7 +265,7 @@ V141 = 4.
 **Proof** needs **two of three**:
 - the LARCH PAPERS;
 - the ARBITER BLUEPRINTS;
-- **testimony that the Fixed still dream**: Teo's (`TEO_SAVED`), Corvin's Quiet Ward records (`CORVIN_FREED`), or Venam's Testimony.
+- **testimony that the Fixed still dream**: Teo's (`TEO_SAVED`) or Corvin's Quiet Ward records (`CORVIN_FREED`).
 
 *(The LANCE MANIFESTS (Ch14) can stand in for either document.)*
 ```

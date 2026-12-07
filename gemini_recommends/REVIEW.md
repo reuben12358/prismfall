@@ -865,6 +865,20 @@ each beat plays. Gemini's own ids are not registered or aliased: each spanned tw
   in every size. The wiring list in the round-2 note stands; it is one change across PBS, Core 026, Cutscenes 014 /
   017, EBDX Bridge 010 and `story_early.py`, plus Reuben's word on a six-way choice in the intro.
 
+### `2026-12-06_rejuv_asset_compliance` — **ADOPTED; my side done 2026-12-06 late (bfb1d46c and the docs commit after it)**
+- **Done:** the three `FESTIVAL_` trainer types and 18 trainer blocks (and `cameos.py`, `validate_trainers.py`); the quests
+  `NA_VENAM` and `IS_ALEXANDRA` with their talk rows, the three Fixed fishers on 309 (`trial_overlay.py`,
+  `TRIAL_EVENTS.yaml`) and the test's checks; Core 012's cameo table, Core 025's aliases, Cutscenes 014's portraits, Bridge
+  010's VS themes; the ch7 (644), ch10 (294) and ch11 (309) layer hooks; CAMEOS, the bibles, the three scripts, the
+  walkthrough, FLAGS (S182 / S185 retired, numbers kept). `check_art_wiring`: 0 errors, 0 gaps. The engine boots on it.
+- **One story change you should know:** Chapter 10's "She's Listening" used Venam's recording to open Juno's long speech
+  to her aunt. It opens now if the PC saw Ama's eyes move in the Quiet Ward (`:ch7_ward_night >= 2`), with "Tell her about
+  Ama's eyes." Played in the engine. Chapter 20's proof needs Teo's or Corvin's testimony (it was "or Venam's").
+- **Yours now:** drop the `'Alexandra'` stub on 309 (my hook is gone); `S_CAMEO_VENAM` / `S_CAMEO_MELIA` constants are
+  still in `batch6f_miasma_fen_caverns.py` and `batch6h_elowen_royal_way.py`; your proposals' own text still names them.
+- **Not done yet:** the stale battleback rows in `docs/CREDITS.md` and the check of `pfw_glass_dunes.png` (with your
+  credits proposal, next); `docs/trials_test/transcript.txt` is a test transcript and will be regenerated.
+
 ### `2026-12-06_narration_to_animations_and_gameover_overhaul` (b426e29d, then e35b543a) — **adopted: repurpose, keep all 25; being built one game over at a time**
 - **Narration boxes (Part 1):** agreed, and it is already the rule on my side (bracketed narration is a stage direction
   to play, never a box). New layers are written that way (`story_ch16.py`: no narration box). The old ones in my lane

@@ -63,7 +63,6 @@
 | **Clean Water** `NA_CLEAN_WATER` | Nadir | 7 | 5 | 630 planned |  | designed | designed |  |
 | **A Five Out of Ten** `NA_NOODLE_SCORE` | Nadir | 7 | 5 | 220 built |  | designed | designed |  |
 | **Lamps Out** `NA_OCTAVE_LAMPS_OUT` | Nadir | 7 | 5 | 220 built | `FERRYMAN_MIREFEN` `FERRY_LAMP` `OCTAVE_NOCT` | needs maps | in maps |  |
-| **Sewer Royalty** `NA_VENAM` | Nadir | 7 | 6 | 644 planned |  | designed | designed |  |
 | **Something in the Sinkholes** `OS_SINKFIELD` | Ossaria | 7 | 5 | 628 built |  | designed | designed |  |
 | **Adequate Swords** `AS_ADEQUATE_SWORDS` | Ashkaar | 8 | 6 | 240 built, 247 built | `ADEQUATE_OWNER` `ADEQUATE_SIGN` `EXCELLENT_SMITH` `HONEST_COURT` | designed | in maps |  |
 | **Afraid of Heights** `AS_AFRAID_OF_HEIGHTS` | Ashkaar | 8 | 6 | 248 built | `TAMM` | designed | in maps |  |
@@ -80,7 +79,6 @@
 | **Gerald** `EL_GERALD` | Elowen | 10 | 8 | 682 planned |  | designed | designed |  |
 | **The Rootward Wake** `EL_ROOTWARD_WAKE` | Elowen | 10 | 8 | 296 built |  | designed | designed |  |
 | **The Bride Tree's Heart** `EL_BRIDE_TREE_HEART` | Elowen | 11 | 9 | 294 built | `JUNO_BRIDE_TREE` | needs maps | in maps |  |
-| **Crystal Sleep** `IS_ALEXANDRA` | Isenmar | 11 | 10 | 306 built, 309 built | `ALEXANDRA` `FIXED_FISHER_1` `FIXED_FISHER_2` `FIXED_FISHER_3` `HALLA` | designed | in maps |  |
 | **Eleven Years at One Hole** `IS_ELEVEN_YEARS` | Isenmar | 11 | 9 | 300 built | `TORSTEIN` | designed | in maps |  |
 | **The Harpoon Rite** `IS_HARPOON_RITE` | Isenmar | 11 | 9 | 300 built, 306 built | `HALLA` `OLD_BULL` | designed | in maps |  |
 | **The Sinking Quarter** `IS_SINKING_QUARTER` | Isenmar | 11 | 0 | 309 planned |  | designed | designed |  |

@@ -565,8 +565,8 @@ Edits the act files need so they match this spec. Keys and conditions are in NAR
     mirror; Arceus's "I learned that here"; Celestine phrasing the Hymn as "the verses I sing".
 20. **03_CAST** still lists the retired canon cameos and Revision 2 kingdom names in places; update to Revision 4.
 21. **Revisions 4–6 (Festival):** no cameos and no outsiders. Rewrite 08_ACT_V's Festival as the Blessing rite with kingdom delegations (§3.1),
-    the pools and reassigned lines in §3.2, companion-match highlights (§3.4) and the exhibitions in §3.6. Venam's "I could hear everything" goes to
-    Teo if he lived, otherwise Corvin's ward records. CAMEOS.md's default draw is obsolete.
+    the pools and reassigned lines in §3.2, companion-match highlights (§3.4) and the exhibitions in §3.6. "I could hear everything" is Teo's line if he lived;
+    otherwise Corvin's ward records carry it. CAMEOS.md's default draw is obsolete.
 22. **Rev 5 screen-time fixes:** give Anja one Act IV scene and Ysolde one pre-Ch15 scene; introduce Archseer Dask again in Ruin R1 and R4 (done in
     §5.3's intent; script it); the Eevee Octave is cleared (SPINE Rev 19: it needs all eight singers helped, `design/EEVEE_OCTAVE.md`).
 23. **The war (Rev 6):** build the chapters around the six `:war_*` choices above, with Anja's capture, the siege of Skaldfast, and a climax cutscene
