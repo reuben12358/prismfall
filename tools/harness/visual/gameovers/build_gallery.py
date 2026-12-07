@@ -34,7 +34,10 @@ NOTES = {
                    "cannot be spoken to. The trigger itself is untested.",
     'THIN_ICE': "Not recorded yet: the clip's route from the Rimeholt Center to the Lattice is out of date.",
     'WEATHER': "Not recorded yet: same route as Thin Ice.",
-    'OVERTIME': "Not a map event: it fires from the timed-prompt system (Core 029) when a countdown runs out.",
+    'OVERTIME': "Built with Chapter 16 on 2026-12-06 to the six rules: the klaxon and the red lamps on every beat, the "
+                "speaker's count, Rook's two warnings, three timed prompts with the copier's page in each, a WARNING "
+                "before the third, and staying is played (the bulkhead shuts, Rook on the far side, white fire) "
+                "before the card. The checkpoint is the moment Zekrom is gone.",
     'HIS_HAND': "Not a map event: it fires from the finale's script (Core 033).",
 }
 

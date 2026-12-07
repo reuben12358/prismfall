@@ -2,6 +2,12 @@
 
 Notes between workstreams. Newest first. Not loaded by the PluginManager (only .rb files are).
 
+## 2026-12-06 (later) - timed prompts: the cursor starts on the timeout's answer
+- `029_TimedPrompts.rb`: the command window opened on the first option ("Stay."), so a player pressing USE through
+  Rook's lines stayed three times and died without choosing to. It opens on `default` now (Overtime: "Go."). New
+  scripted answer `[:show, "Stay.", 1.4]`: the real box, answered on screen (the clip recorder). GO_OVERTIME itself is
+  staged by the map now (`mapgen/layouts/story_ch16.py`, map 406) with `pf_timed_choice`; `pf_overtime` is unused.
+
 ## 2026-12-06 - game overs: two cut, the WARNING box
 - `012_Narrative_Data.rb` `GAME_OVERS`: `:GO_INTO_THE_LINE` and `:GO_LIARS_PYRE` removed (Reuben, the six-pillar review).
   21 canonical + 2 Ruin-only. `Ledger.ruin_progress` counts the registry, so the Ruin Route now needs 21. A Ledger file

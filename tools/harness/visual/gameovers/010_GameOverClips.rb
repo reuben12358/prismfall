@@ -47,6 +47,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
         Dir.mkdir(DemoRun::ROOT) if !Dir.exist?(DemoRun::ROOT)
         Dir.mkdir(@rec) if !Dir.exist?(@rec)
         @shots = 0
+        @rec_from = nil                              # once: a reload that replays the same line must not start the clip over
         @last_press = DemoRun.frame
         DemoRun.log("rec on (#{@key}) at frame #{DemoRun.frame}")
       end
@@ -782,6 +783,25 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       ev = g_ev(name)
       g_go(ev.x, ev.y, :use)
       g_finish(id, 9000)
+    end
+
+    # Ch16. 406 the Engine Core Chamber: Zekrom freed (auto-won), then the copier: Stay, Stay, the WARNING, Stay.
+    # The prompts are the real timed boxes; the cursor starts on "Go." (a timeout's answer), so each "Stay." is chosen.
+    def go_overtime
+      g_new(406, 10, 16, 8, level: 75, badges: 15) do
+        g_var("STORY_ACT", 4); g_var("STORY_CHAPTER", 16); g_var("CH16_STEP", 5); g_sw(144)   # by hand: the blueprints are copied
+      end
+      g_settle(2000)
+      Prismfall::TimedPrompt.answers = [[:show, "Stay.", 1.5]] * 3    # the real timed boxes, each answered on screen
+      GoCap.picks = []
+      GoCap.fallback = :first
+      GoCap.rec_from = "CORE BREACH"
+      4.times do
+        break if $game_variables[137] >= 6 || $game_system.map_interpreter.running?
+        $game_player.move_generic(8)
+        g_run(20000, 8) { g_idle? }
+      end
+      g_finish(:GO_OVERTIME, 60000)
     end
 
     #--- the two game overs CUT on 2026-12-06 (the six-pillar review): checks that nothing is fatal there any more ---

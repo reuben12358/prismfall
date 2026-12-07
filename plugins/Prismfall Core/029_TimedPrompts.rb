@@ -17,7 +17,7 @@
 #                                   :game_over after Prismfall.game_over(:GO_OVERTIME)
 #
 # Headless tests and the playtest bots answer through
-#   Prismfall::TimedPrompt.answers = [0, "Stay.", :timeout]
+#   Prismfall::TimedPrompt.answers = [0, "Stay.", :timeout, [:show, "Stay.", 1.4]]
 # (consumed in order; with none left a headless run times out, like a player
 # who puts the controller down).
 #===============================================================================
@@ -58,6 +58,17 @@ module Prismfall
           if ans == :timeout
             @timed_out = true
             ret = default
+          elsif ans.is_a?(Array) && ans[0] == :show
+            # [:show, "Stay.", 1.4]: the real box, the cursor moved onto that answer and confirmed after 1.4 s
+            # (the clip recorder: a scripted answer that is still seen on screen)
+            idx = ans[1].is_a?(Integer) ? ans[1] : labels.index(ans[1].to_s)
+            raise ArgumentError, "Scripted answer #{ans.inspect} not in #{labels.inspect}" if idx.nil? || idx >= labels.length
+            @auto = [idx, (ans[2] || 1.4).to_f]
+            begin
+              ret = show(message, labels, seconds.to_f, default)
+            ensure
+              @auto = nil
+            end
           else
             ret = ans.is_a?(Integer) ? ans : labels.index(ans.to_s)
             raise ArgumentError, "Scripted answer #{ans.inspect} not in #{labels.inspect}" if ret.nil? || ret >= labels.length
@@ -95,7 +106,9 @@ module Prismfall
         cmdwindow.visible = true
         cmdwindow.resizeToFit(cmdwindow.commands)
         pbPositionNearMsgWindow(cmdwindow, msgwindow, :right)
-        cmdwindow.index = 0
+        # The cursor starts on the answer a timeout gives (Overtime: "Go."), so pressing USE through the lines before
+        # it is the same as letting the time run out. The other answer has to be chosen.
+        cmdwindow.index = default
         bar = Sprite.new
         bar.z = 99999
         bar.bitmap = Bitmap.new([cmdwindow.width, 16].max, BAR_HEIGHT)
@@ -122,7 +135,13 @@ module Prismfall
               bar.bitmap.fill_rect(0, 0, w, BAR_HEIGHT, Color.new(*BAR_COLOR))
               last_w = w
             end
-            if Input.trigger?(Input::USE)
+            if @auto && (now - start) >= [@auto[1] - 0.4, 0].max
+              cmdwindow.index = @auto[0]
+              if (now - start) >= @auto[1]
+                command = @auto[0]
+                break
+              end
+            elsif !@auto && Input.trigger?(Input::USE)
               command = cmdwindow.index
               break
             end

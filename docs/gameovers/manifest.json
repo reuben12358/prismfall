@@ -392,8 +392,29 @@
    "title": "Overtime",
    "hint": "Ch16. We go when the whistle goes.",
    "epitaph": "You stayed past the whistle. Strade Works issued a statement about an industrial accident.",
-   "note": "Not a map event: it fires from the timed-prompt system (Core 029) when a countdown runs out.",
-   "clip": null
+   "how": "Ch16. 406 the Engine Core Chamber: Zekrom freed (auto-won), then the copier: Stay, Stay, the WARNING, Stay. The prompts are the real timed boxes; the cursor starts on \"Go.\" (a timeout's answer), so each \"Stay.\" is chosen.",
+   "answers": [],
+   "start": "HAND-BUILT new game on 406 at 10,16",
+   "fired": true,
+   "at": {
+    "map": 406,
+    "x": 10,
+    "y": 14
+   },
+   "load_offered": true,
+   "ledger": true,
+   "reload": {
+    "map": 406,
+    "x": 10,
+    "y": 14
+   },
+   "after_reload": "free",
+   "choice_after_reload": [
+    "Expose him.",
+    "Appeal to his conscience."
+   ],
+   "note": "Built with Chapter 16 on 2026-12-06 to the six rules: the klaxon and the red lamps on every beat, the speaker's count, Rook's two warnings, three timed prompts with the copier's page in each, a WARNING before the third, and staying is played (the bulkhead shuts, Rook on the far side, white fire) before the card. The checkpoint is the moment Zekrom is gone.",
+   "clip": "go_overtime.gif"
   },
   {
    "id": "GO_THE_THRONE",
