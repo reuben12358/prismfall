@@ -150,15 +150,15 @@ events:
     move: fixed
     commands:
     - {script: "if $game_switches[960]\n  pbMessage(_INTL(\"\\\\pf[GUTTER,neutral]Mother Gutter: We held the first stair, topsider. Get up Barons' Stair east of here\
-        \ — there's a second Directorate shield wall advancing on the lantern crowd!\"))\nelse\n  pbMessage(_INTL(\"(Smoke hangs thick over the Lantern Tiers. Broken\
-        \ lanterns litter the gutters. Lift-cage grilles are lashed across the east stair.)\"))\n  pbMessage(_INTL(\"\\\\pf[GUTTER,angry]Mother Gutter: Topsider!\
-        \ You're the ferry one. Good. Get up here. We've got a Directorate line coming and I've got one Muk!\"))\n  if pbConfirmMessage(_INTL(\"Stand on the barricade\
-        \ beside Mother Gutter and her Muk against the Directorate pair?\"))\n    pbRegisterPartner(:SUMP_BARON, \"Mother Gutter\", 17) rescue nil\n    setBattleRule(\"\
-        field\", :CORROSIVE_MIRE)\n    win = TrainerBattle.start(:MERIDIAN_DIRECTORATE, \"Mallory\", :MERIDIAN_DIRECTORATE, \"Kade\")\n    pbDeregisterPartner rescue\
-        \ nil\n    if win\n      $game_switches[960] = true\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"(Collateral the Muk oozes back across the\
-        \ iron grille, smoking where the Directorate's flames hit the mud.)\"))\n      pbMessage(_INTL(\"\\\\pf[GUTTER,neutral]Mother Gutter: Held. For now. They'll\
-        \ come back with the second line on Barons' Stair right behind us — go see to it!\"))\n    end\n  else\n    pbMessage(_INTL(\"\\\\pf[GUTTER,angry]Mother Gutter:\
-        \ Heal at the Poké Center west of here if you need to — Collateral can hold 'em for five minutes!\"))\n  end\nend"}
+        \ — there's a second Directorate shield wall advancing on the lantern crowd!\"))\nelse\n  pbSEPlay(\"Wind\", 75, 85) rescue nil\n  pbMessage(_INTL(\"\\\\\
+        pf[GUTTER,angry]Mother Gutter: Topsider! You're the ferry one. Good. Get up here. We've got a Directorate line coming and I've got one Muk!\"))\n  if pbConfirmMessage(_INTL(\"\
+        Stand on the barricade beside Mother Gutter and her Muk against the Directorate pair?\"))\n    pbRegisterPartner(:SUMP_BARON, \"Mother Gutter\", 17) rescue\
+        \ nil\n    setBattleRule(\"field\", :CORROSIVE_MIRE)\n    win = TrainerBattle.start(:MERIDIAN_DIRECTORATE, \"Mallory\", :MERIDIAN_DIRECTORATE, \"Kade\")\n\
+        \    pbDeregisterPartner rescue nil\n    if win\n      $game_switches[960] = true\n      $game_map.need_refresh = true\n      muk = $game_map.events.values.find\
+        \ { |e| e.name.to_s.include?(\"Collateral\") } rescue nil\n      Pokemon.play_cry(:MUK, 85, 92) rescue nil\n      pbMoveRoute(muk, [PBMoveRoute::JUMP, 0,\
+        \ 0]) rescue nil if muk\n      pbWait(0.45)\n      pbMessage(_INTL(\"\\\\pf[GUTTER,neutral]Mother Gutter: Held. For now. They'll come back with the second\
+        \ line on Barons' Stair right behind us — go see to it!\"))\n    end\n  else\n    pbMessage(_INTL(\"\\\\pf[GUTTER,angry]Mother Gutter: Heal at the Poké Center\
+        \ west of here if you need to — Collateral can hold 'em for five minutes!\"))\n  end\nend"}
 - type: event
   name: Collateral the Muk
   at: [62, 40]
@@ -167,7 +167,7 @@ events:
     trigger: action
     move: fixed
     step_anime: true
-    commands: ['Collateral (Muk): Grrl-blorp... (A wall of glistening purple sump-tar blocking half the barricade stair.)']
+    commands: ['Collateral (Muk): Grrl-blorp...']
 - type: event
   name: Grieving Tier Resident
   at: [39, 41]
@@ -176,8 +176,7 @@ events:
     trigger: action
     move: fixed
     step_anime: false
-    commands: [(Sheets lie neatly along the stone retaining wall beside burnt-out lanterns. People sit quietly beside them.), 'Resident: Forty-one since midnight.
-        Nyx carried half of them down herself before sunrise. Nobody from the Accord came.']
+    commands: ['Resident: Forty-one since midnight. Nyx carried half of them down herself before sunrise. Nobody from the Accord came.']
 - type: event
   name: Barricade Fighter
   at: [66, 39]

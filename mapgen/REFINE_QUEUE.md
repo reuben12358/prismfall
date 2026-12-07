@@ -816,3 +816,31 @@ hand). Layer `layouts/story_ch16.py`, rooms `layouts/story_places_ch16.py`, help
 shaking); an eye / chain VFX for The Throne; a blueprint sheet and a screen frame if you would rather these were art
 than drawn in code (`pfm_c16_blueprint`, `pfm_c16_screen`, `pfm_c16_footage`).
 
+## 2026-12-06, late night (Gemini): Map 811 Stack 5 Chimney Crown + Ch16/Throne P0 Art Pack (`287`) + Narration Wave 2 + `PLAYER_B` / `PLAYER_D` v3
+
+All items below are built, strict-verified (`0` warnings, `RubyVM::InstructionSequence` pass `124/124`), visually inspected, triple-synced, and pushed:
+
+1. **Ask 1 (`811` The Smokestack Parade — Tallest Chimney Crown & Service Ladder): DONE.**
+   - Stack 5 (`x=49..58, y=1..8`) is now a walkable **`ht=4` Tallest Chimney Crown** reached by a 2-wide Industrial Service Ladder/Stair (`x=53..54, y=8..14`, landing right next to `Stack 5 Founding Plaque` at `(56, 16)`), dressed with clean white steam plumes (`fw_smoke_w`) & corner arc-lamps.
+   - **Verified BFS-reachable event coordinates (`must_be_clear` passed, `0` warnings):**
+     - Worker at ladder foot: **`(52, 15)`** or **`(55, 15)`**
+     - Ladder crown landing: **`(53, 7)`** & **`(54, 7)`**
+     - Galarian Weezing `"Clear Air"` (Lv 67 static): **`(54, 4)`** (chimney mouth)
+     - Glassfall Sliver #2: **`(56, 3)`** (east crown parapet)
+   - Also cleared the hollow-draft parenthetical narration boxes on `810` / `811` into wind/water SE + mist flashes.
+2. **Ch16 & `GO_THE_THRONE` P0 Art Pack (`art/previews/287_ch16_and_throne_art_pack.png`): DONE & triple-synced.**
+   - `Graphics/Pictures/pf_c16_blueprint.png` (`512×384 exact2x`): Prussian-blue 18-lock arena & central crystal cradle drafting sheet with zero garbled text and clean empty callout boxes for Ruby text (`pfm_c16_blueprint`).
+   - `Graphics/Pictures/pf_c16_footage.png` (`512×384 exact2x`): Monochrome CCTV Spire Plate Vault keycard swipe with **ONLY the emerald-green card-reader LED lamp** in color (`pfm_c16_footage`).
+   - `Graphics/Pictures/pf_c16_screen.png` (`512×384 exact2x`): Riveted industrial iron Cogsworth broadcast monitor showing stark white 16-ray Meridian Sunburst on black CRT (`pfm_c16_screen`).
+   - `Graphics/Pictures/pf_go_throne_eye.png` (`512×384 exact2x`): Gilded-gold & violet Sovereign Eye opening with glowing chains (`GO_THE_THRONE` VFX).
+   - `Graphics/Characters/pf_sweetrot_cot.png` & `Graphics/Characters/pf_wenlow_bed.png` (`128×192 exact2x`): Row 0 (`down`) still patient completely covered under crisp white hospital linen sheet; Rows 1/2 (`left`/`right`) feverish uncovered patient shivering across frames `0..3` (`step=True`); Row 3 (`up`) empty made cot (for Interlude IV Quiet Ward on `223`).
+3. **Narration-to-Animations Wave 2 (`12 maps; 0 warnings`; `124/124` Ruby `ISeq` pass):**
+   - Converted Gemini-owned parenthetical narration boxes into real in-engine move routes (`PBMoveRoute`), cries (`Pokemon.play_cry`), SE, shakes & flashes across `390/393/394` Gravenmoor Gym, `420/423/424/425` Underveil, `440/443` Gloaming, `460` Wyrmrest, and `810/811` Dry Tide / Smokestack (`0` remaining boxes on 11/12 maps).
+   - Preserved both `story_gameovers.py` `CHECKPOINT_BEFORE` anchors verbatim on `440`/`443` and fixed `425` Barons' Stair `if !$game_temp.gameover` → `if !$game_temp.title_screen_calling` directly in `underveil_town.py`.
+   - Re-ran `tools/rerun_story_layers.sh` cleanly before building.
+4. **Protagonists (`PLAYER_B` & `PLAYER_D` v3) + Live Studio Sync:**
+   - Rebuilt `PLAYER_B` Left/Right across all 6 movement sheets + `trainer_PLAYER_B.png` directly on Official Game Freak `REF_B_*` anatomy (natural auburn hair + curved white headband + zero cap brim).
+   - Completely rethought `PLAYER_D` to **v3 Crimson/Black Street-Rebel** (jet-black wolf-cut + crimson streak, amber-gold eyes, cropped crimson bomber jacket, charcoal pleated skirt) across Battle Front/Back, VS Bust, 12 Portraits, Town Map icon, and all 9 Overworld/Movement sheets.
+   - Next up on Gemini's side: Bridge Transitions `:FLOODED_DUNES` → `:WATER_SURFACE` cleanup (`001/008/009_Bridge_*.rb`), Wave 3 final narration cleanup (incl. `400` unused cage `== 9`), and `300`/`309` checkpoint verification.
+
+

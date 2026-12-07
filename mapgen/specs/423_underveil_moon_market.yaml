@@ -42,35 +42,35 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "step = $game_variables[138].to_i\nif step <= 1\n  pbMessage(_INTL(\"(At a market stall with no goods at all, in silk smudged with soot and blood that\
-        \ isn't hers: Nyx Calloway.)\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Sweetheart. You came down. Everyone else went up.\"))\n  pbMessage(_INTL(\"\\\
-        \\pf[NYX,neutral]Nyx: I've been carrying bodies since midnight. Forty-one. I've been counting, the way that ice-woman counts. It doesn't help.\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[NYX,angry]Nyx: Underveil isn't on the Accord's maps, sweetheart. That's the point of Underveil. Apparently it's also why nobody comes when they shoot\
-        \ us.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: This afternoon we're doing something stupid on the Moon Market steps. Come stand at the top of the\
-        \ steps and watch.\"))\n  $game_variables[138] = 2\n  $game_map.need_refresh = true\nelsif step == 2\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Step onto\
-        \ the Moon Market steps in the center, sweetheart. Every Sump Baron in Nadir is waiting.\"))\nelsif step == 3\n  cmd = pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx:\
-        \ The Undercity is independent, and my Gym doors up on the Lantern Tiers are wide open. What are you buying?\"), [\n    _INTL(\"Comedy: Ask about \\\"The\
-        \ Price\\\"\"),\n    _INTL(\"Hangout: Secrets for Sale\"),\n    _INTL(\"Off to Gym 16\")\n  ], 3)\n  if cmd == 0\n    pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx:\
-        \ Three hundred gold for a rumour, five hundred for a truth, and ten thousand for me to forget you asked.\"))\n    pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx:\
-        \ Though since you held Mother Gutter's stair with a Muk, I'll quote you wholesale: one Badge battle, double rules, no refunds.\"))\n  elsif cmd == 1\n  \
-        \  idx = $game_variables[963].to_i\n    rumors = [\n      \"Nyx: Secret #1 — Meridian's Directorate pays its lift-guards late whenever Voss diverts bronze\
-        \ to Aurelia.\",\n      \"Nyx: Secret #2 — Six-Fingers Ottoline has been hiding Houndoom pups behind the kennel stalls since the Purge started.\",\n     \
-        \ \"Nyx: Secret #3 — Three hundred years ago, my family sealed an iron door in the drowned palace with no lock — only our silence.\"\n    ]\n    pbMessage(_INTL(\"\
-        {1}\", rumors[idx % rumors.length]))\n    $game_variables[963] = idx + 1\n  else\n    pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx: See you on the New Moon stage,\
-        \ sweetheart.\"))\n  end\nelsif step == 4\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Business. I have something you want — Meridian's install plans for\
-        \ the new Festival arena. Every cable, every lock, every room under the stands.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx: The price is a secret. Yours.\
-        \ The real one — the one you don't know yet, sweetheart, but you will by tonight. I want to know it first.\"))\n  c = pbMessage(_INTL(\"Accept Nyx's bargain\
-        \ for the Arena Schematics?\"), [_INTL(\"Trade your secret\"), _INTL(\"Refuse\")], 2)\n  if c == 0\n    pf_choose(:ch17_nyx, :trade) if defined?(pf_choose)\n\
-        \    pbMessage(_INTL(\"\\\\pf[NYX,happy]Nyx: Lovely. I'll collect when you have it. You'll know when.\"))\n    pfm_item(:ARENA_SCHEMATICS, 1, \"Arena Schematics\"\
-        ) if defined?(pfm_item)\n    pbMessage(_INTL(\"Received the ARENA SCHEMATICS (oilcloth roll)!\"))\n    pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Don't look\
-        \ so worried. I only sell secrets to people who deserve them. ...I've never once NOT sold one.\"))\n  else\n    pf_choose(:ch17_nyx, :refuse) if defined?(pf_choose)\n\
-        \    pbMessage(_INTL(\"\\\\pf[NYX,deadpan]Nyx: Then I'll help anyway, badly, at the worst possible moment, and it'll cost me something. That's how it goes\
-        \ with people I like.\"))\n  end\n  pbMessage(_INTL(\"\\\\pf[NYX,sad]Nyx: (turning toward the ledger door) Two years ago I sold Voss the way into the Sun\
-        \ Court. It's my family's door. Three hundred years of not telling... I'm the one who opened it.\"))\n  $game_variables[138] = 5\n  $game_map.need_refresh\
-        \ = true\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Go down to the Sump Docks. Sahar Ostrand is fitting her brass dive suit on Edda's barge right now.\"\
-        ))\nelse\n  if $game_switches[148]\n    pbMessage(_INTL(\"\\\\pf[NYX,sad]Nyx: The Legend Plate's missing splinter... I'll keep that secret for you, darling.\
-        \ For once, not for sale.\"))\n  else\n    pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Edda's dive barge is waiting down at the Sump Docks. Don't touch anything\
-        \ gold down in Aurelia.\"))\n  end\nend"}
+    - {script: "step = $game_variables[138].to_i\nif step <= 1\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Sweetheart. You came down. Everyone else went up.\"))\n\
+        \  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: I've been carrying bodies since midnight. Forty-one. I've been counting, the way that ice-woman counts. It doesn't\
+        \ help.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,angry]Nyx: Underveil isn't on the Accord's maps, sweetheart. That's the point of Underveil. Apparently it's also\
+        \ why nobody comes when they shoot us.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: This afternoon we're doing something stupid on the Moon Market steps.\
+        \ Come stand at the top of the steps and watch.\"))\n  $game_variables[138] = 2\n  $game_map.need_refresh = true\nelsif step == 2\n  pbMessage(_INTL(\"\\\\\
+        pf[NYX,neutral]Nyx: Step onto the Moon Market steps in the center, sweetheart. Every Sump Baron in Nadir is waiting.\"))\nelsif step == 3\n  cmd = pbMessage(_INTL(\"\
+        \\\\pf[NYX,smug]Nyx: The Undercity is independent, and my Gym doors up on the Lantern Tiers are wide open. What are you buying?\"), [\n    _INTL(\"Comedy:\
+        \ Ask about \\\"The Price\\\"\"),\n    _INTL(\"Hangout: Secrets for Sale\"),\n    _INTL(\"Off to Gym 16\")\n  ], 3)\n  if cmd == 0\n    pbMessage(_INTL(\"\
+        \\\\pf[NYX,smug]Nyx: Three hundred gold for a rumour, five hundred for a truth, and ten thousand for me to forget you asked.\"))\n    pbMessage(_INTL(\"\\\
+        \\pf[NYX,neutral]Nyx: Though since you held Mother Gutter's stair with a Muk, I'll quote you wholesale: one Badge battle, double rules, no refunds.\"))\n\
+        \  elsif cmd == 1\n    idx = $game_variables[963].to_i\n    rumors = [\n      \"Nyx: Secret #1 — Meridian's Directorate pays its lift-guards late whenever\
+        \ Voss diverts bronze to Aurelia.\",\n      \"Nyx: Secret #2 — Six-Fingers Ottoline has been hiding Houndoom pups behind the kennel stalls since the Purge\
+        \ started.\",\n      \"Nyx: Secret #3 — Three hundred years ago, my family sealed an iron door in the drowned palace with no lock — only our silence.\"\n\
+        \    ]\n    pbMessage(_INTL(\"{1}\", rumors[idx % rumors.length]))\n    $game_variables[963] = idx + 1\n  else\n    pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx:\
+        \ See you on the New Moon stage, sweetheart.\"))\n  end\nelsif step == 4\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Business. I have something you want\
+        \ — Meridian's install plans for the new Festival arena. Every cable, every lock, every room under the stands.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx:\
+        \ The price is a secret. Yours. The real one — the one you don't know yet, sweetheart, but you will by tonight. I want to know it first.\"))\n  c = pbMessage(_INTL(\"\
+        Accept Nyx's bargain for the Arena Schematics?\"), [_INTL(\"Trade your secret\"), _INTL(\"Refuse\")], 2)\n  if c == 0\n    pf_choose(:ch17_nyx, :trade) if\
+        \ defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\pf[NYX,happy]Nyx: Lovely. I'll collect when you have it. You'll know when.\"))\n    pfm_item(:ARENA_SCHEMATICS,\
+        \ 1, \"Arena Schematics\") if defined?(pfm_item)\n    pbMessage(_INTL(\"Received the ARENA SCHEMATICS (oilcloth roll)!\"))\n    pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx:\
+        \ Don't look so worried. I only sell secrets to people who deserve them. ...I've never once NOT sold one.\"))\n  else\n    pf_choose(:ch17_nyx, :refuse) if\
+        \ defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\pf[NYX,deadpan]Nyx: Then I'll help anyway, badly, at the worst possible moment, and it'll cost me something.\
+        \ That's how it goes with people I like.\"))\n  end\n  nyx_ev = $game_map.events[@event_id] rescue nil\n  pbMoveRoute(nyx_ev, [PBMoveRoute::TURN_UP]) rescue\
+        \ nil if nyx_ev\n  pbWait(0.35)\n  pbMessage(_INTL(\"\\\\pf[NYX,sad]Nyx: Two years ago I sold Voss the way into the Sun Court. It's my family's door. Three\
+        \ hundred years of not telling... I'm the one who opened it.\"))\n  pbMoveRoute(nyx_ev, [PBMoveRoute::TURN_TOWARD_PLAYER]) rescue nil if nyx_ev\n  $game_variables[138]\
+        \ = 5\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Go down to the Sump Docks. Sahar Ostrand is fitting her brass dive suit\
+        \ on Edda's barge right now.\"))\nelse\n  if $game_switches[148]\n    pbMessage(_INTL(\"\\\\pf[NYX,sad]Nyx: The Legend Plate's missing splinter... I'll keep\
+        \ that secret for you, darling. For once, not for sale.\"))\n  else\n    pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Edda's dive barge is waiting down at the\
+        \ Sump Docks. Don't touch anything gold down in Aurelia.\"))\n  end\nend"}
 - type: event
   name: Independence Steps Trigger 22
   at: [22, 14]
@@ -78,14 +78,14 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "if $game_variables[138].to_i == 2 && !$game_switches[149]\n  pbMessage(_INTL(\"(Every Sump Baron in Nadir stands along the Moon Market steps in their\
-        \ best coats, bandaged and holding lanterns aloft.)\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Zenith says we're lawless. Fine. Then we'll have our\
-        \ own law.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: From this hour, Nadir is no part of Zenith. Not its Sump, not its slag, not its lifts, not its\
-        \ Directorate.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: We are the Undercity, and the Undercity is independent.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx:\
-        \ It means nothing. No crown will recognise it. The Accord won't read it. We know.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,angry]Nyx: Say it anyway.\"))\n  pbSEPlay(\"\
-        Anim/Roar\", 75, 90) rescue nil\n  pbMessage(_INTL(\"(The cavern says it back. It doesn't mean anything. It's the loudest sound you've ever heard.)\"))\n\
-        \  $game_switches[149] = true\n  $game_variables[111] = 3\n  $game_variables[138] = 3\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Nadir has proclaimed\
-        \ independence! Warden Nyx awaits your Gym 16 challenge up at the Hall of Whispers Citadel.\"))\nend"}
+    - {script: "if $game_variables[138].to_i == 2 && !$game_switches[149]\n  $game_screen.start_flash(Color.new(255, 224, 150, 95), 18) rescue nil\n  pbMessage(_INTL(\"\
+        \\\\pf[NYX,neutral]Nyx: Zenith says we're lawless. Fine. Then we'll have our own law.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: From this hour, Nadir\
+        \ is no part of Zenith. Not its Sump, not its slag, not its lifts, not its Directorate.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: We are the Undercity,\
+        \ and the Undercity is independent.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx: It means nothing. No crown will recognise it. The Accord won't read it.\
+        \ We know.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,angry]Nyx: Say it anyway.\"))\n  pbSEPlay(\"Anim/Roar\", 88, 90) rescue nil\n  $game_screen.start_shake(5,\
+        \ 5, 22) rescue nil\n  $game_screen.start_flash(Color.new(255, 215, 130, 125), 22) rescue nil\n  pbWait(0.75)\n  $game_switches[149] = true\n  $game_variables[111]\
+        \ = 3\n  $game_variables[138] = 3\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Nadir has proclaimed independence! Warden Nyx awaits your Gym 16 challenge\
+        \ up at the Hall of Whispers Citadel.\"))\nend"}
   - cond: {switch: 149}
     trigger: action
     through: true
@@ -97,14 +97,14 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "if $game_variables[138].to_i == 2 && !$game_switches[149]\n  pbMessage(_INTL(\"(Every Sump Baron in Nadir stands along the Moon Market steps in their\
-        \ best coats, bandaged and holding lanterns aloft.)\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Zenith says we're lawless. Fine. Then we'll have our\
-        \ own law.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: From this hour, Nadir is no part of Zenith. Not its Sump, not its slag, not its lifts, not its\
-        \ Directorate.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: We are the Undercity, and the Undercity is independent.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx:\
-        \ It means nothing. No crown will recognise it. The Accord won't read it. We know.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,angry]Nyx: Say it anyway.\"))\n  pbSEPlay(\"\
-        Anim/Roar\", 75, 90) rescue nil\n  pbMessage(_INTL(\"(The cavern says it back. It doesn't mean anything. It's the loudest sound you've ever heard.)\"))\n\
-        \  $game_switches[149] = true\n  $game_variables[111] = 3\n  $game_variables[138] = 3\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Nadir has proclaimed\
-        \ independence! Warden Nyx awaits your Gym 16 challenge up at the Hall of Whispers Citadel.\"))\nend"}
+    - {script: "if $game_variables[138].to_i == 2 && !$game_switches[149]\n  $game_screen.start_flash(Color.new(255, 224, 150, 95), 18) rescue nil\n  pbMessage(_INTL(\"\
+        \\\\pf[NYX,neutral]Nyx: Zenith says we're lawless. Fine. Then we'll have our own law.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: From this hour, Nadir\
+        \ is no part of Zenith. Not its Sump, not its slag, not its lifts, not its Directorate.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: We are the Undercity,\
+        \ and the Undercity is independent.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx: It means nothing. No crown will recognise it. The Accord won't read it.\
+        \ We know.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,angry]Nyx: Say it anyway.\"))\n  pbSEPlay(\"Anim/Roar\", 88, 90) rescue nil\n  $game_screen.start_shake(5,\
+        \ 5, 22) rescue nil\n  $game_screen.start_flash(Color.new(255, 215, 130, 125), 22) rescue nil\n  pbWait(0.75)\n  $game_switches[149] = true\n  $game_variables[111]\
+        \ = 3\n  $game_variables[138] = 3\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Nadir has proclaimed independence! Warden Nyx awaits your Gym 16 challenge\
+        \ up at the Hall of Whispers Citadel.\"))\nend"}
   - cond: {switch: 149}
     trigger: action
     through: true
@@ -116,14 +116,14 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "if $game_variables[138].to_i == 2 && !$game_switches[149]\n  pbMessage(_INTL(\"(Every Sump Baron in Nadir stands along the Moon Market steps in their\
-        \ best coats, bandaged and holding lanterns aloft.)\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Zenith says we're lawless. Fine. Then we'll have our\
-        \ own law.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: From this hour, Nadir is no part of Zenith. Not its Sump, not its slag, not its lifts, not its\
-        \ Directorate.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: We are the Undercity, and the Undercity is independent.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx:\
-        \ It means nothing. No crown will recognise it. The Accord won't read it. We know.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,angry]Nyx: Say it anyway.\"))\n  pbSEPlay(\"\
-        Anim/Roar\", 75, 90) rescue nil\n  pbMessage(_INTL(\"(The cavern says it back. It doesn't mean anything. It's the loudest sound you've ever heard.)\"))\n\
-        \  $game_switches[149] = true\n  $game_variables[111] = 3\n  $game_variables[138] = 3\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Nadir has proclaimed\
-        \ independence! Warden Nyx awaits your Gym 16 challenge up at the Hall of Whispers Citadel.\"))\nend"}
+    - {script: "if $game_variables[138].to_i == 2 && !$game_switches[149]\n  $game_screen.start_flash(Color.new(255, 224, 150, 95), 18) rescue nil\n  pbMessage(_INTL(\"\
+        \\\\pf[NYX,neutral]Nyx: Zenith says we're lawless. Fine. Then we'll have our own law.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: From this hour, Nadir\
+        \ is no part of Zenith. Not its Sump, not its slag, not its lifts, not its Directorate.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: We are the Undercity,\
+        \ and the Undercity is independent.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx: It means nothing. No crown will recognise it. The Accord won't read it.\
+        \ We know.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,angry]Nyx: Say it anyway.\"))\n  pbSEPlay(\"Anim/Roar\", 88, 90) rescue nil\n  $game_screen.start_shake(5,\
+        \ 5, 22) rescue nil\n  $game_screen.start_flash(Color.new(255, 215, 130, 125), 22) rescue nil\n  pbWait(0.75)\n  $game_switches[149] = true\n  $game_variables[111]\
+        \ = 3\n  $game_variables[138] = 3\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Nadir has proclaimed independence! Warden Nyx awaits your Gym 16 challenge\
+        \ up at the Hall of Whispers Citadel.\"))\nend"}
   - cond: {switch: 149}
     trigger: action
     through: true
@@ -135,14 +135,14 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "if $game_variables[138].to_i == 2 && !$game_switches[149]\n  pbMessage(_INTL(\"(Every Sump Baron in Nadir stands along the Moon Market steps in their\
-        \ best coats, bandaged and holding lanterns aloft.)\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Zenith says we're lawless. Fine. Then we'll have our\
-        \ own law.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: From this hour, Nadir is no part of Zenith. Not its Sump, not its slag, not its lifts, not its\
-        \ Directorate.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: We are the Undercity, and the Undercity is independent.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx:\
-        \ It means nothing. No crown will recognise it. The Accord won't read it. We know.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,angry]Nyx: Say it anyway.\"))\n  pbSEPlay(\"\
-        Anim/Roar\", 75, 90) rescue nil\n  pbMessage(_INTL(\"(The cavern says it back. It doesn't mean anything. It's the loudest sound you've ever heard.)\"))\n\
-        \  $game_switches[149] = true\n  $game_variables[111] = 3\n  $game_variables[138] = 3\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Nadir has proclaimed\
-        \ independence! Warden Nyx awaits your Gym 16 challenge up at the Hall of Whispers Citadel.\"))\nend"}
+    - {script: "if $game_variables[138].to_i == 2 && !$game_switches[149]\n  $game_screen.start_flash(Color.new(255, 224, 150, 95), 18) rescue nil\n  pbMessage(_INTL(\"\
+        \\\\pf[NYX,neutral]Nyx: Zenith says we're lawless. Fine. Then we'll have our own law.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: From this hour, Nadir\
+        \ is no part of Zenith. Not its Sump, not its slag, not its lifts, not its Directorate.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: We are the Undercity,\
+        \ and the Undercity is independent.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx: It means nothing. No crown will recognise it. The Accord won't read it.\
+        \ We know.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,angry]Nyx: Say it anyway.\"))\n  pbSEPlay(\"Anim/Roar\", 88, 90) rescue nil\n  $game_screen.start_shake(5,\
+        \ 5, 22) rescue nil\n  $game_screen.start_flash(Color.new(255, 215, 130, 125), 22) rescue nil\n  pbWait(0.75)\n  $game_switches[149] = true\n  $game_variables[111]\
+        \ = 3\n  $game_variables[138] = 3\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Nadir has proclaimed independence! Warden Nyx awaits your Gym 16 challenge\
+        \ up at the Hall of Whispers Citadel.\"))\nend"}
   - cond: {switch: 149}
     trigger: action
     through: true
@@ -155,14 +155,13 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "step = $game_variables[138].to_i\nif step == 10\n  pbMessage(_INTL(\"(All the way up the Moon Market steps, a Gravenmoor lantern burns on every stone.\
-        \ Ysolde Ashgrave lights the forty-first.)\"))\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,neutral]Ysolde: One for each. Forty-one. The Hospice sent them down. We're\
-        \ good at this in Gravenmoor. It's the only thing we're good at.\"))\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,sad]Ysolde: Is he eating? Kestrel. You'd know better\
-        \ than I would.\"))\n  pbMessage(_INTL(\"(You tell her you don't know. She nods, as if that was an answer too.)\"))\n  $game_variables[138] = 11\n  $game_map.need_refresh\
-        \ = true\n  pbMessage(_INTL(\"Down at the Sump Docks, someone from Crownhaven has arrived on the night lift waiting to speak with you.\"))\nelsif step >=\
-        \ 11\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,neutral]Ysolde: Forty-one lanterns on Nadir's steps, and not one guttered in the draft. Stay warm before you head\
-        \ back to the docks.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,neutral]Ysolde: Gravenmoor sent lanterns down the Hanging Stair for Nadir's dead. When you\
-        \ surface from Aurelia, we'll light all forty-one together.\"))\nend"}
+    - {script: "step = $game_variables[138].to_i\nif step == 10\n  $game_screen.start_flash(Color.new(255, 210, 130, 110), 20) rescue nil\n  pbSEPlay(\"Anim/HealBell\"\
+        , 55, 88) rescue nil\n  pbWait(0.4)\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,neutral]Ysolde: One for each. Forty-one. The Hospice sent them down. We're good at\
+        \ this in Gravenmoor. It's the only thing we're good at.\"))\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,sad]Ysolde: Is he eating? Kestrel. You'd know better than\
+        \ I would.\"))\n  pbWait(0.65)\n  $game_variables[138] = 11\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Down at the Sump Docks, someone from Crownhaven\
+        \ has arrived on the night lift waiting to speak with you.\"))\nelsif step >= 11\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,neutral]Ysolde: Forty-one lanterns on\
+        \ Nadir's steps, and not one guttered in the draft. Stay warm before you head back to the docks.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,neutral]Ysolde:\
+        \ Gravenmoor sent lanterns down the Hanging Stair for Nadir's dead. When you surface from Aurelia, we'll light all forty-one together.\"))\nend"}
 - type: event
   name: Burned-Stall Vendor (Morpeko Gift)
   at: [34, 9]
