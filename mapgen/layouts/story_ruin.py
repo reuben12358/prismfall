@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
-"""layouts/story_ruin.py — Dedicated Ruin Route (S193 RUIN_ROUTE_ACTIVE / S265)
-Stages Ruin-branch overworld encounters and divergences across Acts IV-V:
-  - Map 432 (Underveil Gym 16 Ruin): Nyx v1 (:NEW_MOON + Inverse overlay)
-  - Map 454 (Gloaming Gym 17 Ruin): Celestine v1 (:FAIRY_TALE -> :INVERSE)
-  - Map 826 (Drowned Aurelia Mirrorwalk R3): Gilded King Aurelius first audience + GO_R_KNEEL
-  - Map 483 (Basilica Square R6): Ruin Night of Masques King's line
-  - Map 491 (Temple-Arena R7): Gilded King Aurelius v0 (:PRISM_ARENA + Inverse) + Judgment Arceus (Partner Giratina)
+"""layouts/story_ruin.py — P3 Two-Phase Ruin Route ("The Hollow Mask" -> "Seven Crowns, Zero Light")
+Stages:
+  - End of Ch13 (Map 743): Game-Over Ledger + 8-Seed Tier 1 gate -> Altered Act IV (S194 RUIN_ACT4_ACTIVE)
+  - Altered Act IV (S194):
+      * Map 360 (Cragholm):      Gauntlet 1 (:RG1_CRAGHOLM — Miners -> Foremen -> Ruin Bastian -> Groudon)
+      * Map 380 (Gravenmoor):    Gauntlet 2 (:RG2_GRAVENMOOR — Cantors -> Embalmers -> Ruin Ysolde Inverse)
+      * Map 400 (Cogsworth):     Gauntlet 3 (:RG3_CROSSFIRE — Directorate -> Sump Double -> Magnus -> Nyx Inverse)
+      * Map 826 (Drowned Aurelia): Ch17 HARD POINT OF NO RETURN -> Aurelius Mirrorwalk + Drop the Mask (S193)
+  - Full Act V Ruin Route (S193 RUIN_ROUTE_ACTIVE):
+      * Map 443 (Gloaming):      Gauntlet 4 (:RG4_GLOAMWOOD — Thornguard -> Tamsin -> Juno & Ogerpon -> Celestine Inverse)
+      * Map 926 (Glass Dunes):   Gauntlet 5 (:RG5_GLASS_DUNES — Ashkaar -> Isenmar -> Sigrun & Marisol Double -> Primal Kyogre)
+      * Map 482 (18 Gates):      Gauntlet 6 (:RG6_EIGHTEEN_GATES — Wardguard -> Dorian Encore -> Kaito Mega Lucario -> Kestrel Hero Stand)
+      * Map 483 (Basilica):      Night of Masques Aurelius Mirror Interrupt
+      * Map 491 (Temple-Arena):  Gauntlet 7 (:RG7_FINAL_CROWN — Broken Valen -> Aurelius Inverse -> Judgment Arceus -> Endings)
 """
 import glob
 import os
@@ -47,39 +54,46 @@ def _pick_spots(mid, spec, count, used):
                 if len(spots) >= count:
                     break
                 for dx in range(-rad, rad + 1):
-                    if max(abs(dx), abs(dy)) != rad:
+                    if abs(dx) != rad and abs(dy) != rad:
                         continue
                     x, y = cx + dx, cy + dy
                     if not (2 <= x < W - 2 and 2 <= y < H - 2):
                         continue
-                    if not v[y, x] or (x, y) in used:
+                    if (x, y) in used:
                         continue
-                    if any(abs(x - sx) + abs(y - sy) <= 1 for sx, sy in spots):
+                    if v[y, x] != 1:
                         continue
-                    nbrs = [(x + nx, y + ny) for nx, ny in ((1, 0), (-1, 0), (0, 1), (0, -1))]
-                    ok = sum(1 for nx, ny in nbrs if 0 <= nx < W and 0 <= ny < H and v[ny, nx] and (nx, ny) not in used)
-                    if (strict and ok == 4) or (not strict and ok >= 2):
-                        spots.append((x, y))
-                        used.add((x, y))
-                        if len(spots) >= count:
-                            break
+                    if strict and not (v[y + 1, x] == 1 or v[y - 1, x] == 1):
+                        continue
+                    spots.append((x, y))
+                    used.add((x, y))
+                    if len(spots) >= count:
+                        break
     return spots
 
 
-def _upsert(mid, events):
+def _upsert(mid, events, remove_prefixes=()):
     fp = _spec_path(mid)
     if not fp:
         print(f'  [WARN] map {mid} spec missing')
         return
     spec = yaml.safe_load(open(fp, encoding='utf-8'))
     names = {e['name'] for e in events}
-    kept = [e for e in spec.get('events', []) if e.get('name') not in names]
+    kept = [
+        e for e in spec.get('events', [])
+        if e.get('name') not in names and not any(e.get('name', '').startswith(p) for p in remove_prefixes)
+    ]
     used = {tuple(e['at']) for e in kept if 'at' in e}
-    spots = _pick_spots(mid, spec, len(events), used)
-    for ev_def, (x, y) in zip(events, spots):
+    auto_events = [e for e in events if 'at' not in e]
+    spots = _pick_spots(mid, spec, len(auto_events), used)
+    spot_idx = 0
+    for ev_def in events:
         ev_copy = dict(ev_def)
         ev_copy['type'] = 'event'
-        ev_copy['at'] = [x, y]
+        if 'at' not in ev_copy:
+            x, y = spots[spot_idx]
+            spot_idx += 1
+            ev_copy['at'] = [x, y]
         kept.append(ev_copy)
     spec['events'] = kept
     with open(fp, 'w', encoding='utf-8') as f:
@@ -88,32 +102,168 @@ def _upsert(mid, events):
 
 
 def apply():
-    ruin_cond = {'switch': 'RUIN_ROUTE_ACTIVE'}
+    act4_cond = {'switch': 194}                # S194 RUIN_ACT4_ACTIVE ("The Hollow Mask")
+    ruin_cond = {'switch': 'RUIN_ROUTE_ACTIVE'}  # S193 RUIN_ROUTE_ACTIVE ("Seven Crowns, Zero Light")
 
-    # Map 432 — Ruin Gym 16 Nyx v1 (:NEW_MOON + Inverse overlay)
-    _upsert(432, [
+    # 1. End of Ch13 (Map 743 — Antumbra Threshold / Glass Fault): Tier 1 Game-Over & Seed Gate -> Altered Act IV
+    _upsert(743, [
         {
-            'name': 'Ruin R3: Nyx (Inverse New Moon)',
+            'name': 'Ruin Ch13: The Fault Splinter (Altered Act IV Gate)',
+            'pages': [{
+                'graphic': {'sprite': 'DASK', 'dir': 'down'},
+                'trigger': 'action',
+                'move': 'fixed',
+                'commands': [
+                    {'script': (
+                        'if Prismfall.ruin_act4?\n'
+                        '  pbMessage(_INTL("\\\\pf[DASK,neutral,,Archseer Dask]Dask: The Splinter is already inside your coat. Walk north to Cragholm, hollow one."))\n'
+                        'elsif Prismfall::Ledger.act4_ruin_unlocked? && (Prismfall::Ledger.ruin_unlocked? || Prismfall.ruin_seed_count >= Prismfall::Ledger::ACT4_RUIN_SEED_MIN)\n'
+                        '  pbMessage(_INTL("\\\\pf[DASK,shocked,,Archseer Dask]Dask: Wait... I can hear the dead timelines rattling inside your scar! You remember every grave Velmora offered you."))\n'
+                        '  pbMessage(_INTL("\\\\pf[DASK,neutral,,Archseer Dask]Dask: The 19th colorless splinter of the Fault is humming to your hand. Seal it — or keep it and hollow Act IV from within?"))\n'
+                        '  if pbConfirmMessage(_INTL("Keep the Fault\'s Splinter and enter Altered Act IV (The Hollow Mask)?"))\n'
+                        '    pf_choose(:ruin_act4_choice, :widen)\n'
+                        '    Prismfall.start_ruin_act4\n'
+                        '    pbMessage(_INTL("The colorless splinter sinks into your chest scar. Your smile never flickers. Ahead: Cragholm, Gravenmoor, Cogsworth."))\n'
+                        '  else\n'
+                        '    pf_choose(:ruin_act4_choice, :seal)\n'
+                        '    pbMessage(_INTL("\\\\pf[DASK,neutral,,Archseer Dask]Dask: Wise. Let the dead timelines stay behind the Glass."))\n'
+                        '  end\n'
+                        'else\n'
+                        '  found, total = Prismfall::Ledger.ruin_progress\n'
+                        '  pbMessage(_INTL("\\\\pf[DASK,neutral,,Archseer Dask]Dask: The Fault hums quietly. Only one who has walked enough dead ends ({1}/{2} Ledger graves, Looking Back, and 5+ fractured seeds) hears its 19th face.", found, total))\n'
+                        'end'
+                    )},
+                ],
+            }],
+        },
+    ])
+
+    # 2. Altered Act IV — Gauntlet 1 (Map 360 — Cragholm: Deep-Seam Collapse)
+    _upsert(360, [
+        {
+            'name': 'Ruin Act IV: Cragholm Deep-Seam Collapse (Gauntlet 1)',
             'pages': [
                 {'trigger': 'action', 'through': True, 'commands': []},
                 {
-                    'cond': ruin_cond,
-                    'graphic': {'sprite': 'NYX', 'dir': 'down'},
+                    'cond': act4_cond,
+                    'graphic': {'sprite': 'BASTIAN', 'dir': 'down'},
                     'trigger': 'action',
                     'move': 'fixed',
                     'commands': [
-                        '\\pf[NYX,angry,,Nyx Veyra]Nyx: You walked into my dark with seven kingdoms already cracking behind you. Let\'s see how you fight when every law turns inside out!',
-                        {'script': 'setBattleRule("field", :NEW_MOON); setBattleRule("double"); TrainerBattle.start(:LEADER_NYX, "Nyx", 1)'},
+                        {'script': (
+                            'if Prismfall.ruin_gauntlet_done?(:RG1_CRAGHOLM)\n'
+                            '  pbMessage(_INTL("Cragholm\'s seams lie collapsed. Far south in Duneholt, Primordial Groudon walks unchecked."))\n'
+                            'else\n'
+                            '  pf_ruin_gauntlet(:RG1_CRAGHOLM)\n'
+                            'end'
+                        )},
                     ],
                 },
             ],
         },
     ])
 
-    # Map 454 — Ruin Gym 17 Celestine v1 (:FAIRY_TALE -> :INVERSE)
-    _upsert(454, [
+    # 3. Altered Act IV — Gauntlet 2 (Map 380 — Gravenmoor: Requiem Choir)
+    _upsert(380, [
         {
-            'name': 'Ruin R4: Celestine (Inverted Fairy Tale)',
+            'name': 'Ruin Act IV: Gravenmoor Requiem Choir (Gauntlet 2)',
+            'pages': [
+                {'trigger': 'action', 'through': True, 'commands': []},
+                {
+                    'cond': act4_cond,
+                    'graphic': {'sprite': 'YSOLDE', 'dir': 'down'},
+                    'trigger': 'action',
+                    'move': 'fixed',
+                    'commands': [
+                        {'script': (
+                            'if Prismfall.ruin_gauntlet_done?(:RG2_GRAVENMOOR)\n'
+                            '  pbMessage(_INTL("Gravenmoor\'s Requiem Bells hang cracked in silence. Through the torn Veil, Distortion seeps outward."))\n'
+                            'else\n'
+                            '  pf_ruin_gauntlet(:RG2_GRAVENMOOR)\n'
+                            'end'
+                        )},
+                    ],
+                },
+            ],
+        },
+    ])
+
+    # 4. Altered Act IV — Gauntlet 3 (Map 400 — Cogsworth: Zenith-Nadir Crossfire)
+    _upsert(400, [
+        {
+            'name': 'Ruin Act IV: Zenith-Nadir Crossfire (Gauntlet 3)',
+            'pages': [
+                {'trigger': 'action', 'through': True, 'commands': []},
+                {
+                    'cond': act4_cond,
+                    'graphic': {'sprite': 'MAGNUS', 'dir': 'down'},
+                    'trigger': 'action',
+                    'move': 'fixed',
+                    'commands': [
+                        {'script': (
+                            'if Prismfall.ruin_gauntlet_done?(:RG3_CROSSFIRE)\n'
+                            '  pbMessage(_INTL("Meridian drones and Sump Barons burn through Cogsworth and Underveil alike. Ahead lies Drowned Aurelia."))\n'
+                            'else\n'
+                            '  pf_ruin_gauntlet(:RG3_CROSSFIRE)\n'
+                            'end'
+                        )},
+                    ],
+                },
+            ],
+        },
+    ])
+
+    # Clean up legacy standalone R3/R4 pages on 432/454 (folded into Gauntlet 3 & Gauntlet 4!)
+    _upsert(432, [], remove_prefixes=('Ruin R3:',))
+    _upsert(454, [], remove_prefixes=('Ruin R4:',))
+
+    # 5. End of Ch17 (Map 826 — Drowned Aurelia Sun Court): HARD POINT OF NO RETURN -> Act V Ruin Route (S193)
+    _upsert(826, [
+        {
+            'name': 'Ruin Ch17: Gilded King Aurelius & Drop the Mask (Act V Lock)',
+            'pages': [
+                {'trigger': 'action', 'through': True, 'commands': []},
+                {
+                    'cond': act4_cond,
+                    'graphic': {'sprite': 'AURELIUS', 'dir': 'down'},
+                    'trigger': 'action',
+                    'move': 'fixed',
+                    'commands': [
+                        {'script': (
+                            'if Prismfall.ruin_route?\n'
+                            '  pbMessage(_INTL("\\\\pf[AURELIUS,happy,,Gilded King Aurelius]Aurelius: The mask is off! Bring all seven broken crowns to Crownhaven, hollow one!"))\n'
+                            'elsif !Prismfall::RuinGauntlets.act4_all_done?\n'
+                            '  pbMessage(_INTL("\\\\pf[AURELIUS,smug,,Gilded King Aurelius]Aurelius: Not yet. Finish hollowing Cragholm, Gravenmoor, and Cogsworth before you step before my throne."))\n'
+                            'elsif !Prismfall::Ledger.act5_ruin_unlocked?\n'
+                            '  found, total = Prismfall::Ledger.ruin_progress\n'
+                            '  pbMessage(_INTL("\\\\pf[AURELIUS,neutral,,Gilded King Aurelius]Aurelius: Your shadow is still too light ({1}/{2} graves; at least 13 incl. 2 Act IV graves needed). Die a few more of Velmora\'s deaths first.", found, total))\n'
+                            'else\n'
+                            '  pbMessage(_INTL("\\\\pf[AURELIUS,happy,,Gilded King Aurelius]Aurelius: Ha! All those graves, and you wear your own corpse for a shadow. Four kingdoms already burning behind your polite smile!"))\n'
+                            '  pbMessage(_INTL("\\\\pf[JUNO,crying,,Juno Hale]Juno: Wait — from the airlock — you leaked BOTH sides\' codes?! You were never trying to save Velmora!"))\n'
+                            '  pbMessage(_INTL("\\\\pf[KESTREL,angry,,Kestrel Vane]Kestrel: Drop the mask right now, or walk back through that door with us. Last chance!"))\n'
+                            '  cmd = pbMessage(_INTL("Point of No Return — What do you do?"), [_INTL("Drop the Mask — Break All Seven Crowns (Act V Ruin Route)"), _INTL("Kneel to Gilded King Aurelius"), _INTL("Turn back to the Main Route")], 3)\n'
+                            '  if cmd == 0\n'
+                            '    pf_choose(:ruin_act5_choice, :drop_mask)\n'
+                            '    Prismfall.start_ruin_route\n'
+                            '    pbMessage(_INTL("The mask shatters. ACT V RUIN ROUTE LOCKED: Seven Crowns, Zero Light. Next: Gloamwood, Glass Dunes, Crownhaven."))\n'
+                            '  elsif cmd == 1\n'
+                            '    Prismfall.game_over(:GO_R_KNEEL)\n'
+                            '  else\n'
+                            '    pf_choose(:ruin_act5_choice, :turn_back)\n'
+                            '    pbMessage(_INTL("\\\\pf[AURELIUS,deadpan,,Gilded King Aurelius]Aurelius: Coward. Walk back into your little festival then."))\n'
+                            '  end\n'
+                            'end'
+                        )},
+                    ],
+                },
+            ],
+        },
+    ], remove_prefixes=('Ruin R3:',))
+
+    # 6. Act V Ruin Route — Gauntlet 4 (Map 443 — Gloaming / Great Tree Roots: The Dying Fairy Tale)
+    _upsert(443, [
+        {
+            'name': 'Ruin Ch18: The Dying Fairy Tale (Gauntlet 4)',
             'pages': [
                 {'trigger': 'action', 'through': True, 'commands': []},
                 {
@@ -122,42 +272,74 @@ def apply():
                     'trigger': 'action',
                     'move': 'fixed',
                     'commands': [
-                        '\\pf[CELESTINE,sad,,Celestine Aubade]Celestine: I cannot lie, so hear it plainly: you have turned this story inside out. Step forward.',
-                        {'script': 'setBattleRule("field", :FAIRY_TALE); TrainerBattle.start(:LEADER_CELESTINE, "Celestine", 1)'},
+                        {'script': (
+                            'if Prismfall.ruin_gauntlet_done?(:RG4_GLOAMWOOD)\n'
+                            '  pbMessage(_INTL("Elowen\'s Evergreen Crown lies broken in gray ash. Eastward, the Glass Dunes are already burning."))\n'
+                            'else\n'
+                            '  pf_ruin_gauntlet(:RG4_GLOAMWOOD)\n'
+                            'end'
+                        )},
                     ],
                 },
             ],
         },
     ])
 
-    # Map 826 — Drowned Aurelia Mirrorwalk R3 (Gilded King Aurelius)
-    _upsert(826, [
+    # 7. Act V Ruin Route — Gauntlet 5 (Map 926 — The Glass Dunes: Dry Tide Collision)
+    _upsert(926, [
         {
-            'name': 'Ruin R3: Gilded King Aurelius (Mirrorwalk)',
+            'name': 'Ruin Ch19: Dry Tide Collision (Gauntlet 5)',
             'pages': [
                 {'trigger': 'action', 'through': True, 'commands': []},
                 {
                     'cond': ruin_cond,
-                    'graphic': {'sprite': 'AURELIUS', 'dir': 'down'},
+                    'graphic': {'sprite': 'SIGRUN', 'dir': 'down'},
                     'trigger': 'action',
                     'move': 'fixed',
                     'commands': [
-                        '\\pf[AURELIUS,smug,,Gilded King Aurelius]Aurelius: At last — an heir who didn\'t flinch at the price of a crown. Kneel to the original throne, or walk on and challenge me at the Ring.',
-                        {'choices': ['Refuse to kneel — meet Aurelius on the Prism Arena.', 'Kneel to the Gilded King.'], 'cancel': 1,
-                         'branches': [
-                             ['\\pf[AURELIUS,happy,,Gilded King Aurelius]Aurelius: Hahaha! Magnificent! Then bring all eighteen broken seals to Crownhaven!'],
-                             [{'script': 'Prismfall.game_over(:GO_R_KNEEL)'}],
-                         ]},
+                        {'script': (
+                            'if Prismfall.ruin_gauntlet_done?(:RG5_GLASS_DUNES)\n'
+                            '  pbMessage(_INTL("The Glass Dunes shimmer with permanent Bleed. Both Ashkaar and Isenmar broke on the sand."))\n'
+                            'else\n'
+                            '  pf_ruin_gauntlet(:RG5_GLASS_DUNES)\n'
+                            'end'
+                        )},
                     ],
                 },
             ],
         },
     ])
 
-    # Map 483 — Ruin Night of Masques R6
+    # 8. Act V Ruin Route — Gauntlet 6 (Map 482 — Crownhaven Eighteen Gates: The Gate of Heroes)
+    _upsert(482, [
+        {
+            'name': 'Ruin Ch20: The Gate of Heroes (Gauntlet 6)',
+            'at': [30, 27],
+            'pages': [
+                {'trigger': 'action', 'through': True, 'commands': []},
+                {
+                    'cond': ruin_cond,
+                    'graphic': {'sprite': 'KESTREL', 'dir': 'down'},
+                    'trigger': 'action',
+                    'move': 'fixed',
+                    'commands': [
+                        {'script': (
+                            'if Prismfall.ruin_gauntlet_done?(:RG6_EIGHTEEN_GATES)\n'
+                            '  pbMessage(_INTL("The Eighteen Gates stand silent. Only the Temple-Arena and Sovereign Valen remain."))\n'
+                            'else\n'
+                            '  pf_ruin_gauntlet(:RG6_EIGHTEEN_GATES)\n'
+                            'end'
+                        )},
+                    ],
+                },
+            ],
+        },
+    ])
+
+    # 9. Act V Ruin Route — Night of Masques Aurelius Mirror Interrupt (Map 483)
     _upsert(483, [
         {
-            'name': 'Ruin R6: Gilded King Mask Echo',
+            'name': 'Ruin Ch20: Gilded King Mask Echo',
             'pages': [
                 {'trigger': 'action', 'through': True, 'commands': []},
                 {
@@ -166,37 +348,37 @@ def apply():
                     'trigger': 'action',
                     'move': 'fixed',
                     'commands': [
-                        '\\pf[AURELIUS,smug,,Gilded King Aurelius]Aurelius: Dorian\'s little play ends at the third act. Tomorrow, you and I write the fourth in living gold.',
+                        '\\pf[AURELIUS,smug,,Gilded King Aurelius]Aurelius: Dorian\'s little play ends at the third act. Tomorrow, on the Temple-Arena, you and I write the fourth in living gold.',
                     ],
                 },
             ],
         },
-    ])
+    ], remove_prefixes=('Ruin R6:',))
 
-    # Map 491 — Ruin Hijack R7: Gilded King Aurelius v0 (:PRISM_ARENA + Inverse) + Judgment Arceus (Partner Giratina)
+    # 10. Act V Ruin Route Climax — Gauntlet 7 (Map 491 — Temple-Arena: Throne of Zero Light & Both Ruin Endings)
     _upsert(491, [
         {
-            'name': 'Ruin R7: Gilded King & Judgment Arceus',
+            'name': 'Ruin Ch21: Throne of Zero Light (Gauntlet 7 & Endings)',
             'pages': [
                 {'trigger': 'action', 'through': True, 'commands': []},
                 {
                     'cond': ruin_cond,
-                    'graphic': {'sprite': 'AURELIUS', 'dir': 'down'},
+                    'graphic': {'sprite': 'VALEN', 'dir': 'down'},
                     'trigger': 'action',
                     'move': 'fixed',
                     'commands': [
-                        '\\pf[AURELIUS,happy,,Gilded King Aurelius]Aurelius: Eighteen pylons flaring Aureate gold! Face the original monarch — and then look heaven itself in the eye!',
-                        {'if': 'setBattleRule("field", :PRISM_ARENA); TrainerBattle.start(:GILDED_AURELIUS, "Aurelius", 0)',
-                         'then': [
-                             'The Distortion tears open beside you — Giratina Origin rises at your shoulder!',
-                             {'script': '$game_switches[265] = true; Prismfall::Bosses.arceus_variant_override = :ARCEUS_JUDGMENT; Prismfall::Bosses.wild_battle(:ARCEUS_FINALE); Prismfall::Bosses.arceus_variant_override = nil'},
-                             {'script': 'Prismfall.trigger_ending(:END_RUIN) if defined?(Prismfall.trigger_ending)'},
-                         ]},
+                        {'script': (
+                            'cmd = pbMessage(_INTL("Throne of Zero Light — When the Crown falls, what will you choose?"), [_INTL("Zero Light: Refuse Even Aurelius & Shatter All 18 Plates"), _INTL("The Gilded Throne: Accept Aurelius\'s Mirror Pact")], 1)\n'
+                            'pf_choose(:ruin_walk, cmd == 1 ? :reflection : :me)\n'
+                            'if pf_ruin_gauntlet(:RG7_FINAL_CROWN)\n'
+                            '  Prismfall.trigger_ending\n'
+                            'end'
+                        )},
                     ],
                 },
             ],
         },
-    ])
+    ], remove_prefixes=('Ruin R7:',))
 
 
 if __name__ == '__main__':

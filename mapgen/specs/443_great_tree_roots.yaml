@@ -783,4 +783,24 @@ events:
   at:
   - 21
   - 17
+- name: 'Ruin Ch18: The Dying Fairy Tale (Gauntlet 4)'
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond:
+      switch: RUIN_ROUTE_ACTIVE
+    graphic:
+      sprite: CELESTINE
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: "if Prismfall.ruin_gauntlet_done?(:RG4_GLOAMWOOD)\n  pbMessage(_INTL(\"\
+        Elowen's Evergreen Crown lies broken in gray ash. Eastward, the Glass Dunes\
+        \ are already burning.\"))\nelse\n  pf_ruin_gauntlet(:RG4_GLOAMWOOD)\nend"
+  type: event
+  at:
+  - 20
+  - 18
 raw: data/raw/443.npy

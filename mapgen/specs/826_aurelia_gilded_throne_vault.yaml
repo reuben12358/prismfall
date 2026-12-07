@@ -478,30 +478,45 @@ events:
   - 35
   item: MAXREVIVE
   hidden: true
-- name: 'Ruin R3: Gilded King Aurelius (Mirrorwalk)'
+- name: 'Ruin Ch17: Gilded King Aurelius & Drop the Mask (Act V Lock)'
   pages:
   - trigger: action
     through: true
     commands: []
   - cond:
-      switch: RUIN_ROUTE_ACTIVE
+      switch: 194
     graphic:
       sprite: AURELIUS
       dir: down
     trigger: action
     move: fixed
     commands:
-    - '\pf[AURELIUS,smug,,Gilded King Aurelius]Aurelius: At last — an heir who didn''t
-      flinch at the price of a crown. Kneel to the original throne, or walk on and
-      challenge me at the Ring.'
-    - choices:
-      - Refuse to kneel — meet Aurelius on the Prism Arena.
-      - Kneel to the Gilded King.
-      cancel: 1
-      branches:
-      - - '\pf[AURELIUS,happy,,Gilded King Aurelius]Aurelius: Hahaha! Magnificent!
-          Then bring all eighteen broken seals to Crownhaven!'
-      - - script: Prismfall.game_over(:GO_R_KNEEL)
+    - script: "if Prismfall.ruin_route?\n  pbMessage(_INTL(\"\\\\pf[AURELIUS,happy,,Gilded\
+        \ King Aurelius]Aurelius: The mask is off! Bring all seven broken crowns to\
+        \ Crownhaven, hollow one!\"))\nelsif !Prismfall::RuinGauntlets.act4_all_done?\n\
+        \  pbMessage(_INTL(\"\\\\pf[AURELIUS,smug,,Gilded King Aurelius]Aurelius:\
+        \ Not yet. Finish hollowing Cragholm, Gravenmoor, and Cogsworth before you\
+        \ step before my throne.\"))\nelsif !Prismfall::Ledger.act5_ruin_unlocked?\n\
+        \  found, total = Prismfall::Ledger.ruin_progress\n  pbMessage(_INTL(\"\\\\\
+        pf[AURELIUS,neutral,,Gilded King Aurelius]Aurelius: Your shadow is still too\
+        \ light ({1}/{2} graves; at least 13 incl. 2 Act IV graves needed). Die a\
+        \ few more of Velmora's deaths first.\", found, total))\nelse\n  pbMessage(_INTL(\"\
+        \\\\pf[AURELIUS,happy,,Gilded King Aurelius]Aurelius: Ha! All those graves,\
+        \ and you wear your own corpse for a shadow. Four kingdoms already burning\
+        \ behind your polite smile!\"))\n  pbMessage(_INTL(\"\\\\pf[JUNO,crying,,Juno\
+        \ Hale]Juno: Wait — from the airlock — you leaked BOTH sides' codes?! You\
+        \ were never trying to save Velmora!\"))\n  pbMessage(_INTL(\"\\\\pf[KESTREL,angry,,Kestrel\
+        \ Vane]Kestrel: Drop the mask right now, or walk back through that door with\
+        \ us. Last chance!\"))\n  cmd = pbMessage(_INTL(\"Point of No Return — What\
+        \ do you do?\"), [_INTL(\"Drop the Mask — Break All Seven Crowns (Act V Ruin\
+        \ Route)\"), _INTL(\"Kneel to Gilded King Aurelius\"), _INTL(\"Turn back to\
+        \ the Main Route\")], 3)\n  if cmd == 0\n    pf_choose(:ruin_act5_choice,\
+        \ :drop_mask)\n    Prismfall.start_ruin_route\n    pbMessage(_INTL(\"The mask\
+        \ shatters. ACT V RUIN ROUTE LOCKED: Seven Crowns, Zero Light. Next: Gloamwood,\
+        \ Glass Dunes, Crownhaven.\"))\n  elsif cmd == 1\n    Prismfall.game_over(:GO_R_KNEEL)\n\
+        \  else\n    pf_choose(:ruin_act5_choice, :turn_back)\n    pbMessage(_INTL(\"\
+        \\\\pf[AURELIUS,deadpan,,Gilded King Aurelius]Aurelius: Coward. Walk back\
+        \ into your little festival then.\"))\n  end\nend"
   type: event
   at:
   - 22

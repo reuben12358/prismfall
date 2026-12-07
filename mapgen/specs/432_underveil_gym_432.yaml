@@ -420,25 +420,4 @@ events:
   - 5
   item: FULLRESTORE
   hidden: false
-- name: 'Ruin R3: Nyx (Inverse New Moon)'
-  pages:
-  - trigger: action
-    through: true
-    commands: []
-  - cond:
-      switch: RUIN_ROUTE_ACTIVE
-    graphic:
-      sprite: NYX
-      dir: down
-    trigger: action
-    move: fixed
-    commands:
-    - '\pf[NYX,angry,,Nyx Veyra]Nyx: You walked into my dark with seven kingdoms already
-      cracking behind you. Let''s see how you fight when every law turns inside out!'
-    - script: setBattleRule("field", :NEW_MOON); setBattleRule("double"); TrainerBattle.start(:LEADER_NYX,
-        "Nyx", 1)
-  type: event
-  at:
-  - 13
-  - 12
 raw: data/raw/432.npy

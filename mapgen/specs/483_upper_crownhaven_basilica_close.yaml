@@ -651,25 +651,6 @@ events:
     move: fixed
     commands:
     - script: pf_trial_talk(:TRIAL_CR_MASQUE_INVITES)
-- name: 'Ruin R6: Gilded King Mask Echo'
-  pages:
-  - trigger: action
-    through: true
-    commands: []
-  - cond:
-      switch: RUIN_ROUTE_ACTIVE
-    graphic:
-      sprite: AURELIUS
-      dir: down
-    trigger: action
-    move: fixed
-    commands:
-    - '\pf[AURELIUS,smug,,Gilded King Aurelius]Aurelius: Dorian''s little play ends
-      at the third act. Tomorrow, you and I write the fourth in living gold.'
-  type: event
-  at:
-  - 34
-  - 26
 - name: 'Ch20: Festival Draw Steward (Day 0)'
   pages:
   - graphic:
@@ -742,4 +723,24 @@ events:
   at:
   - 37
   - 29
+- name: 'Ruin Ch20: Gilded King Mask Echo'
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond:
+      switch: RUIN_ROUTE_ACTIVE
+    graphic:
+      sprite: AURELIUS
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - '\pf[AURELIUS,smug,,Gilded King Aurelius]Aurelius: Dorian''s little play ends
+      at the third act. Tomorrow, on the Temple-Arena, you and I write the fourth
+      in living gold.'
+  type: event
+  at:
+  - 36
+  - 27
 raw: data/raw/483.npy

@@ -192,13 +192,14 @@ Story-side proposals still waiting on Narrative Systems: `:ch20_colors` (the PC'
 | S190 | VESPER_MET_SALTMERE | Eevee Octave first meeting (Ch2) |
 | S191 | VESPER_MET_LUCENT | Eevee Octave second meeting (Ch13). SPINE Rev 19: the gauntlet no longer needs S190/S191; it opens when all eight singers are helped (Trials state `octave_ready`) |
 | S192 | WAR_CUTSCENE_SEEN | WAR-1 has played (enables skip and theater replay) |
-| S193 | RUIN_ROUTE_ACTIVE | Event-page mirror of Core's `ruin_route` (Core-written, read-only) |
+| S193 | RUIN_ROUTE_ACTIVE | Event-page mirror of Core's `ruin_route` (Full Act V Ruin Route, Core-written, read-only) |
+| S194 | RUIN_ACT4_ACTIVE | Event-page mirror of Core's `ruin_act4` (Altered Act IV: The Hollow Mask, Core-written, read-only) |
 | S229 | Mirror: Rowan alive (`ROWAN_ALIVE`) | Rowan vs Teo/Thistle NPC pages in Acts IV–V (Core-written) |
 | S230 | Mirror: war outcome is a victory for Ashkaar | Banner events at Skaldfast and the Festival pavilions (Core-written) |
 | S231 | Mirror: war outcome is a victory for Isenmar | Banner events over the Ashkaar Siege Camp (924) and the Festival pavilions (Core-written) |
 | S232 | Mirror: `WAR_BOTH_BROKEN` | Empty pavilions for both kingdoms |
 
-S181–S193 use part of the block previously reserved for per-Warden side-arc steps; S194–S220 remain reserved for those. V122–V123 use two of the reserved chapter counters.
+S181–S194 use part of the block previously reserved for per-Warden side-arc steps; S195–S220 remain reserved for those. V122–V123 use two of the reserved chapter counters.
 
 ## Chapter step counters (story editor, 2026-11-21; scripts `23_SCRIPT_CH4.md` to `26_SCRIPT_CH7.md`)
 

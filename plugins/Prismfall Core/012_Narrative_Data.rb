@@ -333,10 +333,32 @@ module Prismfall
       :ISENMAR_KEEPS_ANJA   => "flag(:ANJA_EXPOSED) && (flag(:TEO_SAVED) || bond(:MARISOL) > 2)"   # the one with the open account with you stays
     })
 
-    # Core-written mirror switches (design/FLAGS.md S193 and S221-S232), refreshed on every
+    # 6.2 P3 Ruin Route — 8 silent Act I-III seed flags & Act IV/V divergence choices (story/12_RUIN_ROUTE.md)
+    CHOICES.merge!({
+      :ruin_act4_choice => { :values => [:widen, :seal],          :once => true, :description => "Ch13 (Lucent Fault, if act4_ruin_unlocked): keep the Fault's Splinter to enter Altered Act IV ('The Hollow Mask')" },
+      :ruin_act5_choice => { :values => [:drop_mask, :turn_back], :once => true, :description => "Ch17 (Drowned Aurelia Sun Court): drop the mask to lock into Full Act V Ruin Route ('Seven Crowns, Zero Light')" }
+    })
+    RUIN_SEED_FLAGS = [
+      :RUIN_SEED_BRIARWICK, :RUIN_SEED_EBBMOUTH, :RUIN_SEED_LUMEN, :RUIN_SEED_MIREFEN,
+      :RUIN_SEED_CALDERA, :RUIN_SEED_THAW, :RUIN_SEED_WAR_SPARK, :RUIN_SEED_TRIBUNAL
+    ]
+    DERIVED_FLAGS.merge!({
+      :RUIN_SEED_BRIARWICK => "choice(:ch2_matriarch) == :silence && choice(:ch2_tamsin) == :keep_secret",
+      :RUIN_SEED_EBBMOUTH  => "choice(:ch4_teo) == :report || !flag(:TEO_SAVED)",
+      :RUIN_SEED_LUMEN     => "choice(:ch5_lowlight_testimony) == :mourner",
+      :RUIN_SEED_MIREFEN   => "choice(:ch7_ledger) == :name_him || !flag(:CORVIN_FREED)",
+      :RUIN_SEED_CALDERA   => "choice(:ch8_caldera) == :dampers && choice(:ch8_lightstone) == :dominar",
+      :RUIN_SEED_THAW      => "choice(:ch11_anja) == :expose",
+      :RUIN_SEED_WAR_SPARK => "choice(:war_warning) == :silent",
+      :RUIN_SEED_TRIBUNAL  => "choice(:ch13_rowan_testimony) == :condemn && choice(:ch13_kaito) == :spare"
+    })
+    TALLIES[:RUIN_SEEDS] = RUIN_SEED_FLAGS.map { |f| "flag(:#{f})" }
+
+    # Core-written mirror switches (design/FLAGS.md S193-S194 and S221-S232), refreshed on every
     # narrative change. Events read them, never write them.
     MIRROR_SWITCHES = {
-      193 => "ruin_route",                   # RUIN_ROUTE_ACTIVE (Gemini audit 2026-11-22 §1.1)
+      193 => "ruin_route",                   # RUIN_ROUTE_ACTIVE (Full Act V Ruin Route)
+      194 => "ruin_act4",                    # RUIN_ACT4_ACTIVE (Altered Act IV: The Hollow Mask)
       221 => "flag(:TEO_SAVED)",
       222 => "flag(:CORVIN_FREED)",
       223 => "flag(:OGERPON_TRUSTED)",

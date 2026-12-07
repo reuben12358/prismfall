@@ -734,3 +734,23 @@ events:
   at:
   - 30
   - 24
+- name: 'Ruin Ch19: Dry Tide Collision (Gauntlet 5)'
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond:
+      switch: RUIN_ROUTE_ACTIVE
+    graphic:
+      sprite: SIGRUN
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: "if Prismfall.ruin_gauntlet_done?(:RG5_GLASS_DUNES)\n  pbMessage(_INTL(\"\
+        The Glass Dunes shimmer with permanent Bleed. Both Ashkaar and Isenmar broke\
+        \ on the sand.\"))\nelse\n  pf_ruin_gauntlet(:RG5_GLASS_DUNES)\nend"
+  type: event
+  at:
+  - 29
+  - 23

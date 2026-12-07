@@ -20,7 +20,9 @@ class Prismfall::SaveState
     n[:endings]    ||= []   # endings reached in THIS save
     n[:ending]     = nil if !n.has_key?(:ending)
     n[:postgame]   = false if !n.has_key?(:postgame)
-    n[:ruin_route] = false if !n.has_key?(:ruin_route)
+    n[:ruin_route]     = false if !n.has_key?(:ruin_route)
+    n[:ruin_act4]      = false if !n.has_key?(:ruin_act4)
+    n[:ruin_gauntlets] ||= {}
     return n
   end
 end

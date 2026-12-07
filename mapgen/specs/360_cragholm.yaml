@@ -858,4 +858,24 @@ events:
     move: fixed
     commands:
     - script: pf_trial_talk(:TRIAL_OS_BONEWRIGHT)
+- name: 'Ruin Act IV: Cragholm Deep-Seam Collapse (Gauntlet 1)'
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond:
+      switch: 194
+    graphic:
+      sprite: BASTIAN
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: "if Prismfall.ruin_gauntlet_done?(:RG1_CRAGHOLM)\n  pbMessage(_INTL(\"\
+        Cragholm's seams lie collapsed. Far south in Duneholt, Primordial Groudon\
+        \ walks unchecked.\"))\nelse\n  pf_ruin_gauntlet(:RG1_CRAGHOLM)\nend"
+  type: event
+  at:
+  - 43
+  - 36
 raw: data/raw/360.npy

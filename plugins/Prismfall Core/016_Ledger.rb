@@ -108,6 +108,18 @@ module Prismfall
     def self.game_overs_found;     return data[:game_overs].keys;                 end
     def self.endings_seen;         return data[:endings].keys;                    end
 
+    ACT1_TO_3_GAME_OVERS = [
+      :GO_HOMEWARD, :GO_ORCHARD, :GO_CURTAIN_CALL, :GO_LIVE_WIRE,
+      :GO_SINKFIELD, :GO_SWEET_TOOTH, :GO_LET_THEM_LISTEN, :GO_PULL_THE_NAIL,
+      :GO_LOYAL, :GO_WEATHER, :GO_THIN_ICE, :GO_FINE_PRINT, :GO_LOOKING_BACK
+    ]
+    ACT4_GAME_OVERS = [
+      :GO_WILLING, :GO_ECHO, :GO_OVERTIME, :GO_INTO_THE_LINE, :GO_THE_THRONE
+    ]
+    ACT4_RUIN_GO_MIN   = 8   # canonical Game Overs (including GO_LOOKING_BACK) to arm Altered Act IV
+    ACT4_RUIN_SEED_MIN = 5   # silent Act I-III Ruin seeds (of 8) to arm Altered Act IV
+    ACT5_RUIN_GO_MIN   = 13  # canonical Game Overs (including GO_LOOKING_BACK + >= 2 Act IV GOs) to lock Act V Ruin
+
     # Registered game overs that count toward the Ruin Route.
     def self.ruin_requirements
       reg = Prismfall::Narrative::GAME_OVERS
@@ -124,23 +136,72 @@ module Prismfall
       return total > 0 && found >= total
     end
 
+    # Tier 1 (End of Ch13 Lucent Fault): unlocks Altered Act IV ("The Hollow Mask").
+    def self.act4_ruin_unlocked?
+      return true if ruin_unlocked?
+      found, _total = ruin_progress
+      return found >= ACT4_RUIN_GO_MIN && game_over_found?(:GO_LOOKING_BACK)
+    end
+
+    # Tier 2 (End of Ch17 Drowned Aurelia): unlocks Full Act V Ruin Route ("Seven Crowns, Zero Light").
+    def self.act5_ruin_unlocked?
+      return true if ruin_unlocked?
+      found, _total = ruin_progress
+      act4_found = ACT4_GAME_OVERS.count { |id| game_over_found?(id) }
+      return found >= ACT5_RUIN_GO_MIN && game_over_found?(:GO_LOOKING_BACK) && act4_found >= 2
+    end
+
     def self.clear!   # debug
       @data = blank
       write
     end
   end
 
-  # Ruin Route in THIS save (story starts it once Ledger.ruin_unlocked?).
+  def self.ruin_seed_count
+    return Prismfall::Narrative.tally(:RUIN_SEEDS) rescue 0
+  end
+
+  def self.ruin_act4?
+    return Prismfall.state.narrative[:ruin_act4] ? true : false
+  end
+
+  def self.ruin_gauntlet_done?(id)
+    return Prismfall.state.narrative[:ruin_gauntlets][id.to_sym] ? true : false
+  end
+
+  def self.mark_ruin_gauntlet_done!(id)
+    Prismfall.state.narrative[:ruin_gauntlets][id.to_sym] = true
+    Prismfall::Narrative.refresh_mirrors rescue nil
+    return true
+  end
+
+  # Tier 1 entry (Ch13 Lucent Fault -> Altered Act IV "The Hollow Mask").
+  def self.start_ruin_act4(force = false)
+    if !force
+      return false if !Ledger.act4_ruin_unlocked?
+      return false if !Ledger.ruin_unlocked? && ruin_seed_count < Ledger::ACT4_RUIN_SEED_MIN
+    end
+    Prismfall.state.narrative[:ruin_act4] = true
+    Prismfall::Narrative.refresh_mirrors rescue nil   # S194 RUIN_ACT4_ACTIVE
+    EventHandlers.trigger(:prismfall_ruin_act4_started)
+    return true
+  end
+
+  # Ruin Route in THIS save (Full Act V Ruin Route: "Seven Crowns, Zero Light").
   def self.ruin_route?
     return Prismfall.state.narrative[:ruin_route] ? true : false
   end
 
   # Event usage: Conditional Branch > Script: Prismfall.start_ruin_route
-  # Returns false if the Ledger hasn't unlocked it.
+  # Accepts either full 23-GO Ledger unlock OR Altered Act IV + Tier 2 Game Over unlock (13+ GOs incl. Act IV GOs).
   def self.start_ruin_route(force = false)
-    return false if !force && !Ledger.ruin_unlocked?
+    if !force
+      ok = Ledger.ruin_unlocked? || (ruin_act4? && Ledger.act5_ruin_unlocked?)
+      return false if !ok
+    end
+    Prismfall.state.narrative[:ruin_act4]  = true
     Prismfall.state.narrative[:ruin_route] = true
-    Prismfall::Narrative.refresh_mirrors rescue nil   # S193 RUIN_ROUTE_ACTIVE for event pages
+    Prismfall::Narrative.refresh_mirrors rescue nil   # S193 RUIN_ROUTE_ACTIVE & S194
     EventHandlers.trigger(:prismfall_ruin_route_started)
     return true
   end

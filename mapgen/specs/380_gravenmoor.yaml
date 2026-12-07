@@ -1172,4 +1172,25 @@ events:
     move: fixed
     commands:
     - script: pf_trial_talk(:TRIAL_PG_UBS)
+- name: 'Ruin Act IV: Gravenmoor Requiem Choir (Gauntlet 2)'
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond:
+      switch: 194
+    graphic:
+      sprite: YSOLDE
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: "if Prismfall.ruin_gauntlet_done?(:RG2_GRAVENMOOR)\n  pbMessage(_INTL(\"\
+        Gravenmoor's Requiem Bells hang cracked in silence. Through the torn Veil,\
+        \ Distortion seeps outward.\"))\nelse\n  pf_ruin_gauntlet(:RG2_GRAVENMOOR)\n\
+        end"
+  type: event
+  at:
+  - 41
+  - 33
 raw: data/raw/380.npy

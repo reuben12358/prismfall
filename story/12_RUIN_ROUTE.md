@@ -1,53 +1,87 @@
-# Story Bible 12: The Ruin Route *(PARKED ARCHITECTURAL SPEC)*
+# Story Bible 12: The Ruin Route — "Seven Crowns, Zero Light" *(P3 ACTIVE PRODUCTION SPEC)*
 
-> [!CAUTION]
-> **STRICTLY PARKED PER REBOOT RULE #10 (2026-12-07).**
-> **DO NOT script, map, balance, or stage Ruin Route content until the Main Story (Prologue → 18 Gyms → Festival of Champions → Cap 100 Post-Game) is 100% complete and playable.**
-> This document replaces the obsolete pre-reboot "23-Game-Over / Ch15 Giratina Look-Back / R1–R7" draft with a clean architectural placeholder so early-game engineers know *only* which silent Act I–III seed flags to preserve.
-
----
-
-## 1. New Core Premise (Post-Main-Story Future Phase)
-
-Instead of an alternate-universe death-ledger loop, the rebooted **Ruin Route** follows a protagonist pursuing a chilling, deliberate **ulterior motive**: **systematically bringing all seven kingdoms of Velmora to ruin from within.**
-
-- **Tone:** Cold, strategic, psychologically devastating — *not* cartoonish destruction. The protagonist weaponizes every kingdom's existing fault lines (royal resentment of the Accord, Meridian's greed, Hollow grief, Isenmar's heating debt, Ashkaar's war pride, Ossaria's venality, Zenith's contempt for Nadir, and Antumbra's thinning Veil) while smiling politely to their traveling companions.
-- **100% Pokémon-Native:** Every act of ruin uses **Pokémon, Plates, Imprints, Synchro-Collars, Plate Splitters, and Legendary awakenings** — zero Earth firearms or mundane weaponry.
-- **Mastermind Arc Across All Seven Kingdoms:**
-  - **Elowen:** Turn Queen Maelis, Briarwick, and Verdance against each other until the Evergreen Crown fractures under runaway Bleed.
-  - **Isenmar & Ashkaar:** Deliberately pour fuel on the Thaw, the Light Stone dispute, and the Ossarian frontier so their Pokémon War escalates past any hope of a Glass Dunes truce.
-  - **Ossaria:** Exploit Prince-Elector Kassan's greed and wake **Groudon** unchecked to swallow the caravan roads.
-  - **Zenith & Nadir:** Play Voss's Directorate and Nadir's Hollow/Sump Barons directly into mutual devastation.
-  - **Antumbra & Crownhaven:** Weaponize the Legend Plate splinter's **Ruin (*none*)** face as the seven kingdoms collapse into the final Act IV–V divergence.
+> [!IMPORTANT]
+> **UN-PARKED & LOCKED FOR P3 PRODUCTION (2026-12-07).**
+> Replaces the parked placeholder with the complete two-phase **Altered Act IV ("The Hollow Mask") → Full Act V Ruin Route ("Seven Crowns, Zero Light")** architecture:
+> - **Game-Over Ledger Gated:** Triggering canonical Story Game Overs (`Prismfall_Ledger.txt`) is required to unlock both tiers — because the protagonist *remembers* Velmora's dead timelines through their colorless Glassfall scar.
+> - **Gauntlet-Driven:** Seven signature multi-battle, no-mercy **Ruin Gauntlets** (3 in Altered Act IV, 4 in Act V Ruin Route) replace polite League duels as the seven kingdoms fight back together.
+> - **100% Pokémon-Native:** Strictly Pokémon, Plates, Imprints, Synchro-Collars, Plate Splitters, and Legendary awakenings — zero Earth firearms.
 
 ---
 
-## 2. Locked Divergence Point (End of Act III / Chapter 13)
+## 1. Core Premise & Ulterior Motive
 
-- **Exact Point of No Return:** **End of Act III — Chapter 13 (Lucent Athenaeum, immediately before The Fault & *before* the Act V War erupts).**
-- **Why Here:** By the end of Chapter 13, the player has visited every early-to-mid kingdom, met every core Warden and faction leader, watched Rowan unmasked, seen Kyogre wake at Rimeholt, witnessed Kaito's Marrowgate secret break open, and established all seven kingdoms' fault lines. Diverging violently at the close of Act III allows the entire second half of the game (Acts IV–V) to transform into an irreversible collapse of all seven realms *before* the war reaches the Glass Dunes.
-- **Pre-Reboot Note:** All legacy pre-reboot references to "23 Ledger deaths", "Ch15 `:ch15_look_back`", "Mirrorwalk R1–R7", and "Aurelius reflection hijacker" are **retired** pending full Ruin Route design after Main Story completion.
+Across Acts I–III, the Unimprinted protagonist witnesses the rot beneath every banner in Velmora — Elowen's royal privilege, Meridian's Lattice debt traps, Nadir's flooded sump, Ashkaar's war pride, Isenmar's failing heat-debt, Ossaria's sold bedrock, and Crownhaven's caged god — **and** through the cross-save **Game Over Ledger**, experiences firsthand how every road Velmora offers ends in a grave (`GO_HOMEWARD`, `GO_ORCHARD`, `GO_CURTAIN_CALL`, `GO_LOYAL`, `GO_LOOKING_BACK`, `GO_WILLING`, `GO_THE_THRONE`).
 
----
-
-## 3. Silent Act I–III Seed Flags Reserved in `10_CHOICES_ENDINGS.md`
-
-Only these **eight lightweight, silent Act I–III flags** are reserved during Main Story implementation so the future Ruin Route can read them without rewriting Acts I–III:
-
-| Seed Flag | Chapter | Silent Condition Recorded During Acts I–III |
-| :--- | :-: | :--- |
-| **`:ruin_seed_briarwick`** | Ch3 | PC silences the Glass-Struck Vespiquen (`:ch3_matriarch = silence`) AND exploits Tamsin's debt (`:tamsin_contract = quiet`) to erode Elowen's Warden unity. |
-| **`:ruin_seed_ebbmouth`** | Ch4 | PC lets Marchetti arrest Teo (`:ebb_teo = stand_back`) to intentionally trigger the Ebbmouth dock strike against Isenmar & Meridian alike. |
-| **`:ruin_seed_lumen`** | Ch5 | PC gives false Lowlight testimony (`:ch5_lowlight_testimony = mourner`) to maximize fear and push Valen toward the Mandate. |
-| **`:ruin_seed_mirefen`** | Ch8 | PC leaks Corvin's Hollow ledger (`:mirefen_ledger = report_larch`) specifically to spark a crackdown between Zenith and Nadir. |
-| **`:ruin_seed_caldera`** | Ch9A | PC overrides Cindervault's dampers (`:ch9_caldera = dampers`) AND backs Hrothgar's claim to the Light Stone (`:ch9_lightstone = dominar`) to prime Ashkaar for war. |
-| **`:ruin_seed_thaw`** | Ch11 | PC publicly humiliates Anja (`:anja_exposed = expose`) to fracture Isenmar's leadership and harden Thane Eirik. |
-| **`:ruin_seed_war_spark`** | Ch11 | PC withholds border warnings (`:war_warning = silent`) as Ashkaar's legions mass on Ossaria's dunes. |
-| **`:ruin_seed_tribunal`** | Ch13 | PC condemns Rowan (`:ch13_rowan_testimony = condemn`), suppresses Kaito's Marrowgate confession (`:kaito_marrowgate = protect`), and exploits the Lucent chaos — arming the future **End-of-Act-III Point of No Return** once Ruin Route enters production. |
+- **Main Route PC:** *"The Plates are cracked because people are afraid. I'll earn all 18 Seals, bridge the kingdoms, and free Arceus so Velmora can heal."*
+- **Ruin Route PC:** *"Every path Velmora permits ends in a cage or a grave. Patch one kingdom and two others bleed to pay for it. All seven crowns have to fall simultaneously so nobody can ever rebuild the Chain."*
+- **Tone:** Cold, strategic, psychologically devastating — *never* cartoonish cruelty. Your Pokémon are fiercely loyal, and until the end of Act IV you stay polite and hyper-competent while quietly nudging every kingdom's existing fault line two degrees past collapse.
 
 ---
 
-## 4. Production Gate
+## 2. Two-Tier Unlock Rules (Game Over Ledger + Silent Seeds)
 
-1. **Now:** Implement only the Main Story (`00_OVERVIEW` – `11_FINALE_LINES`) and quietly record the eight boolean seed flags above in Core state.
-2. **Later (After Main Story & Cap 100 Post-Game Ship):** Expand this document into the full Act IV–V Ruin Route chapter bible, custom maps, and bespoke seven-kingdom collapse endings.
+### The 8 Silent Act I–III Ruin Seeds (`012_Narrative_Data.rb`)
+Tracked silently from existing Acts I–III choices (`Prismfall.ruin_seed_count`, 0–8):
+
+| # | Derived Flag | Ch | Condition (Existing Core Choices) | Early / Midpoint Tell |
+| :-: | :--- | :-: | :--- | :--- |
+| 1 | `:RUIN_SEED_BRIARWICK` | Ch3 | `choice(:ch2_tamsin) == :keep_secret` | Tamsin's banners stop fluttering; Juno asks why camp feels colder. |
+| 2 | `:RUIN_SEED_EBBMOUTH` | Ch4 | `!flag(:TEO_SAVED)` | Ebbmouth strike cripples Isenmar salt; Kestrel watches you silently. |
+| 3 | `:RUIN_SEED_LUMEN` | Ch5 | `choice(:ch5_lowlight_testimony) == :mourner` | Valen's Mandate passes early; Wenlow stops pouring tea for you. |
+| 4 | `:RUIN_SEED_MIREFEN` | Ch8 | `choice(:ch7_corvin) == :turn_in \|\| !flag(:CORVIN_FREED)` | Mirefen infirmary empties underground; UI gold dims toward slate. |
+| 5 | `:RUIN_SEED_CALDERA` | Ch9A | `choice(:ch8_caldera) == :dampers \|\| choice(:ch8_lightstone) == :dominar` | Cindervault sky turns ash-amber; Kaito warns about unrestrained blades. |
+| 6 | `:RUIN_SEED_THAW` | Ch11 | `flag(:ANJA_EXPOSED)` | Rimeholt ice never stabilizes; Marisol goes cold on the Circular. |
+| 7 | `:RUIN_SEED_WAR_SPARK` | Ch11 | `choice(:war_warning) == :silent` | Larch pulls you aside in Skyreach: *"Both sides hate each other twice as much the morning after."* |
+| 8 | `:RUIN_SEED_TRIBUNAL` | Ch13 | `choice(:ch13_rowan_testimony) == :condemn && !flag(:KAITO_TESTIFIED)` | Mirror Mere puddles show your reflection smiling half a beat early. |
+
+### Tier 1 — Altered Act IV Unlock (`S194 RUIN_ACT4_ACTIVE`, End of Ch13 Lucent Fault)
+- **Game Over Ledger Gate (`Ledger.act4_ruin_unlocked?`):**
+  - **`>= 8` canonical Game Overs** recorded in `Prismfall_Ledger.txt` **including `:GO_LOOKING_BACK`** (Ch13 Mirror Mere — you literally met the Glass), **OR** full `Ledger.ruin_unlocked?` (`23/23` across saves).
+- **Seed Gate:** `ruin_seed_count >= 5` (or full `Ledger.ruin_unlocked?` on NG+ replay).
+- **Trigger Choice (`Map 743` / Lucent Fault, Ch13):** Choose **"Keep the Fault's Splinter (Walk Behind the Mask)"** → sets `ruin_act4_active = true` (`S194`). You keep your polite traveler cover in public while Act IV transforms behind closed doors.
+
+### Tier 2 — Full Act V Ruin Route Hard Point of No Return (`S193 RUIN_ROUTE_ACTIVE`, End of Ch17 Drowned Aurelia)
+- **Game Over Ledger Gate (`Ledger.act5_ruin_unlocked?`):**
+  - **`>= 13` canonical Game Overs** in `Prismfall_Ledger.txt` **including at least 2 Act IV Game Overs** (`GO_WILLING`, `GO_ECHO`, `GO_OVERTIME`, `GO_INTO_THE_LINE`, `GO_THE_THRONE`), **OR** full `Ledger.ruin_unlocked?`.
+- **Act IV Prerequisite:** `ruin_act4_active == true` AND all 3 Altered Act IV Gauntlets cleared (`:RG1_CRAGHOLM`, `:RG2_GRAVENMOOR`, `:RG3_CROSSFIRE`).
+- **Hard Point of No Return (`Map 826` — Drowned Aurelia Sun Court):**
+  - Voss realizes too late you leaked both Zenith and Nadir codes; **Gilded King Aurelius** speaks through the AF 0 mirror, mocking Voss and naming your dead timelines; **Juno & Kestrel** catch you red-handed at the airlock.
+  - Choose **"Drop the Mask — Break All Seven Crowns"** → `Prismfall.start_ruin_route` (`S193 = true`, `title_ruin.png`, Quest Log rewrites to *"Seven Crowns, Zero Light"*). **All of Act V (Ch 18–21) becomes the Full Ruin Route.**
+
+---
+
+## 3. Altered Act IV — "The Hollow Mask" (Chapters 14–17, `S194`)
+
+You still wear the rising-contender mask in public, while systematically detonating Ossaria, Antumbra, Zenith, and Nadir behind the scenes — surviving **3 multi-bout gauntlets**:
+
+| Chapter | Kingdom | Altered Act IV Plot Shift | Ruin Gauntlet |
+| :--- | :--- | :--- | :--- |
+| **Ch14** | **Ossaria** (Maps `360, 783`) | Cut a shadow pact with Kassan & Marchetti; collapse Cragholm's seams and wake **Primordial Groudon unchecked** (`:DESERT → :VOLCANIC`), scorching Duneholt's caravan roads. | **Gauntlet 1 — Cragholm Collapse (`:RG1_CRAGHOLM`, 4 bouts, no heal):** Miners' Vanguard → Foreman Squad → **Ruin Bastian (`v96`, `:DARK_CRYSTAL`, Lv 78–80)** → **Unleashed Groudon (`:GROUDON_UNDERSANDS`, 3 bars)**. |
+| **Ch15** | **Antumbra** (Map `380`) | Shatter Gravenmoor's Requiem Bells to rip the Dead Phase open, spilling **Giratina's Distortion** into Antumbra; Aurelius first notices you through the thinning Veil. | **Gauntlet 2 — Gravenmoor Requiem (`:RG2_GRAVENMOOR`, 3 bouts, no heal):** Synod Bell-Ringers → Mourner's Choir → **Ruin Ysolde (`v96`, `:HOLLOW_CATHEDRAL → :INVERSE`, Lv 82–84)**. |
+| **Ch16–17** | **Zenith & Nadir** (Maps `400, 432, 826`) | Feed Meridian telemetry to the Sump Barons *and* Hollow safe-houses to Voss, igniting open Pokémon war between Cogsworth and Underveil — culminating at Drowned Aurelia (`Map 826`). | **Gauntlet 3 — Zenith–Nadir Crossfire (`:RG3_CROSSFIRE`, 4 bouts, partial heal after Bout 2):** Directorate Strike Squad → Sump Baron Double → **Ruin Magnus (`v1`, `:FACTORY`, Lv 83–86)** → **Ruin Nyx (`v1`, `:NEW_MOON + INVERSE`, Lv 85–88)**. |
+
+---
+
+## 4. Full Act V Ruin Route — "Seven Crowns, Zero Light" (Chapters 18–21, `S193`)
+
+**The Festival of Champions is CANCELLED.** Martial law locks Crownhaven. All seven kingdoms know what you are and throw **4 desperate, multi-stage gauntlets** to stop you:
+
+| Chapter | Kingdom | Act V Ruin Route Plot | Ruin Gauntlet |
+| :--- | :--- | :--- | :--- |
+| **Ch18** | **Elowen** (Maps `443, 454`) | With the Lattice dead and Bleed flooding out of Lucent's Fault, Gloamwood fractures. **Juno** ambushes you in heartbreak at the Bride Grove; **Celestine** — unable to lie — fights a losing war in truth. | **Gauntlet 4 — The Dying Fairy Tale (`:RG4_GLOAMWOOD`, 4 bouts, no full heal):** Thornguard Phalanx (Double) → Tamsin & Elowen Remnant → **Ruin Juno (`v96`, w/ Ogerpon, `:FLOWER_GARDEN → :WASTELAND`, Lv 87–90)** → **Ruin Celestine (`v1`, `:FAIRY_TALE → :INVERSE`, Lv 88–92)**. |
+| **Ch19** | **Ashkaar & Isenmar** (Map `926`) | No armistice. You leak stolen hydro-charts to Hrothgar and fire-seals to Eirik so **Reshiram & Primal Kyogre** collide head-on, shattering the Dunes into `:BLEED`. **Sigrun & Marisol** ally against *you*. | **Gauntlet 5 — Dry Tide Collision (`:RG5_GLASS_DUNES`, 4 bouts, partial heal after Bout 2):** Ashkaar Pyre Vanguard (`:VOLCANIC`) → Isenmar Frost Wall (`:FROZEN_LAKE`) → **Sigrun (`v1`) & Marisol (`v96`) Emergency Alliance (Double Warden Boss on `:GLASS_DUNES`, Lv 90–94)** → **Dual-Legend Bleed Clash (`:KYOGRE_GLASS_DUNES`, 3 bars, `:BLEED`)**. |
+| **Ch20** | **Crownhaven** (Maps `482, 483, 490`) | **Siege of the Eighteen Gates.** Refugees choke the Pilgrim Road. Dorian stages one defiant Night of Masques before Aurelius cracks the mirror. At the Hall of Eighteen Doors, **Kestrel** leads the surviving heroes' last stand. | **Gauntlet 6 — The Gate of Heroes (`:RG6_EIGHTEEN_GATES`, 4 bouts, partial heal after Bout 2):** Wardguard Line (Double) → **Ruin Dorian Encore (`v96`, `:GRAND_STAGE`, Lv 92–95)** → **Ruin Kaito (`v96`, Mega Lucario, `:COLOSSEUM`, Lv 93–96)** → **Kestrel Vane — Hero's Last Stand (`v96`, Full 6-Mon Mega+Z, `:PRISM_ARENA`, Lv 94–97; bonus heartbreak dialogue if Acts I–III bond maxed!)**. |
+| **Ch21** | **Temple-Arena** (Map `491`) | **Throne of Zero Light.** Broken Sovereign Valen defends the last Plate alone. When the Crown hits the floor, **Gilded King Aurelius** steps out of the mirror — and you decide whether to take his pact or shatter *even him*. | **Gauntlet 7 — The Final Crown (`:RG7_FINAL_CROWN`, 3-Stage Boss Gauntlet, heal before Aurelius):** **Broken Sovereign Valen (`v1`, Lv 96–100, `:PRISM_ARENA`)** → **Gilded King Aurelius (`v0`, Lv 96–100, `:PRISM_ARENA + INVERSE`)** → **Judgment Arceus (`:ARCEUS_JUDGMENT`, 7-bar Boss with Giratina Origin partner)**. |
+
+---
+
+## 5. The Two Ruin Endings & Post-Game Consequence
+
+1. **`END_REFLECTION` — *"The Gilded Throne"* (`choice(:ruin_walk) == :reflection`):**
+   - Accept the Mirror Pact with Gilded King Aurelius (or step aside as your Reflection claims the seat), break Judgment Arceus alongside Giratina (Origin), and lock Velmora in eternal glass peace — no more wars because no kingdom can ever move again.
+2. **`END_UNMAKING` — *"Zero Light / The Unimprinted World"* (Default Ruin Mastermind Ending — Refuse Even Aurelius):**
+   - Defeat Valen, Gilded King Aurelius, **and** Judgment Arceus. Shatter all 18 Plates simultaneously into colorless dust, **erasing Imprints from Velmora forever**. The seven crowns fall; Kestrel and Juno stand across the ruined Ring in a silent, terrifyingly *equal* world — free of gods, unable to forgive what you burned to give them that freedom.
+3. **Post-Game Fallout (`S265 RUIN_WORLD`, `R.scope == :ruin`):**
+   - `PG_ARCEUS` (The Convergence) is permanently sealed on Ruin saves — you broke the Ring, so you live in the world you built.
+   - `title_ruin.png` remains permanently active on the title screen.

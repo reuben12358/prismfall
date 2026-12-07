@@ -109,27 +109,6 @@ events:
         \\\\pf[CELESTINE,neutral]Celestine: Come down into the Great Tree's roots\
         \ on the northwest terrace when you step outside. The choir has waited forty\
         \ years to sing the whole Hymn for you.\"))\n  end\nend"
-- name: 'Ruin R4: Celestine (Inverted Fairy Tale)'
-  pages:
-  - trigger: action
-    through: true
-    commands: []
-  - cond:
-      switch: RUIN_ROUTE_ACTIVE
-    graphic:
-      sprite: CELESTINE
-      dir: down
-    trigger: action
-    move: fixed
-    commands:
-    - '\pf[CELESTINE,sad,,Celestine Aubade]Celestine: I cannot lie, so hear it plainly:
-      you have turned this story inside out. Step forward.'
-    - script: setBattleRule("field", :FAIRY_TALE); TrainerBattle.start(:LEADER_CELESTINE,
-        "Celestine", 1)
-  type: event
-  at:
-  - 11
-  - 10
 - name: 'Ch18: Celestine Story Checkpoint'
   pages:
   - graphic:
