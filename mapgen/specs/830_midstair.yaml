@@ -33,207 +33,163 @@ tileset: 60
 events:
 - type: door
   name: Midstair Pokemon Center
-  at:
-  - 32
-  - 22
+  at: [32, 22]
   link: T830_PC
   se: Door enter
 - type: warp
   name: Catwalk to Hanging Stair 1
-  at:
-  - 0
-  - 23
-  to:
-    map: 820
-    x: 69
-    y: 37
-    dir: left
+  at: [0, 23]
+  to: {map: 820, x: 69, y: 37, dir: left}
   se: Door enter
 - type: warp
   name: Catwalk to Hanging Stair 2
-  at:
-  - 0
-  - 24
-  to:
-    map: 820
-    x: 69
-    y: 37
-    dir: left
+  at: [0, 24]
+  to: {map: 820, x: 69, y: 37, dir: left}
   se: Door enter
 - type: warp
   name: Catwalk to Hanging Stair 3
-  at:
-  - 0
-  - 25
-  to:
-    map: 820
-    x: 69
-    y: 37
-    dir: left
+  at: [0, 25]
+  to: {map: 820, x: 69, y: 37, dir: left}
   se: Door enter
 - type: warp
   name: Catwalk to Hanging Stair 4
-  at:
-  - 0
-  - 26
-  to:
-    map: 820
-    x: 69
-    y: 37
-    dir: left
+  at: [0, 26]
+  to: {map: 820, x: 69, y: 37, dir: left}
   se: Door enter
 - type: warp
   name: Catwalk to Hanging Stair 5
-  at:
-  - 0
-  - 27
-  to:
-    map: 820
-    x: 69
-    y: 37
-    dir: left
+  at: [0, 27]
+  to: {map: 820, x: 69, y: 37, dir: left}
   se: Door enter
 - type: event
   name: Cogsworth Supply-Lift Cage
-  at:
-  - 15
-  - 3
+  at: [15, 3]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: "pbMessage(_INTL(\"COGSWORTH SUPPLY-LIFT HEAD — Cables groan upward toward Zenith's foundry rim.\"))\nif pbConfirmMessage(_INTL(\"\
-        Ride the cable cage back up to Cogsworth (400)?\"))\npbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-        \ = 400\n  $game_temp.player_new_x = 58\n  $game_temp.player_new_y = 62\n  $game_temp.player_new_direction = 2\n \
-        \ $scene.transfer_player\nend\nend"
+    - {script: "pbMessage(_INTL(\"COGSWORTH SUPPLY-LIFT HEAD — Cables groan upward toward Zenith's foundry rim.\"))\nif pbConfirmMessage(_INTL(\"Ride the cable cage\
+        \ back up to Cogsworth (400)?\"))\npbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 400\n  $game_temp.player_new_x = 58\n\
+        \  $game_temp.player_new_y = 62\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend\nend"}
 - type: event
   name: Underveil Descent Lift Cage
-  at:
-  - 20
-  - 36
+  at: [20, 36]
   pages:
   - trigger: action
     through: true
     commands:
-    - script: "pbMessage(_INTL(\"UNDERVEILED LOWER LIFT — Lantern glow and coal smoke drift up from the Lantern Tiers below.\"\
-        ))\nif pbConfirmMessage(_INTL(\"Descend the lift shaft to Underveil - Lantern Tiers (420)?\"))\npbSEPlay(\"Door enter\"\
-        , 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 420\n  $game_temp.player_new_x = 11\n  $game_temp.player_new_y\
-        \ = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend\nend"
+    - {script: "pbMessage(_INTL(\"UNDERVEILED LOWER LIFT — Lantern glow and coal smoke drift up from the Lantern Tiers below.\"))\nif pbConfirmMessage(_INTL(\"Descend\
+        \ the lift shaft to Underveil - Lantern Tiers (420)?\"))\npbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 420\n  $game_temp.player_new_x\
+        \ = 11\n  $game_temp.player_new_y = 2\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend\nend"}
 - type: event
   name: Rook Calder (Midstair Goodbye)
-  at:
-  - 17
-  - 5
+  at: [17, 5]
   pages:
-  - graphic:
-      sprite: ROOK
-      dir: left
+  - commands: []
     trigger: action
-    commands:
-    - script: "if $game_switches[720]\n  pbMessage(_INTL(\"\\\\pf[ROOK,neutral]Rook: I'm heading back up on the next winch\
-        \ cycle. Keep your head down in Underveil — we'll see each other at the Festival.\"))\nelse\n  pbMessage(_INTL(\"\\\
-        \\pf[ROOK,neutral]Rook: The union's strike banner is in shreds. Directorate traffic only now.\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[ROOK,sad]Rook: I'm going back up. If I'm holding the footage I've got to be smiling on a screen by nine. If\
-        \ I leaked it — I've got nowhere to be.\"))\n  pbMessage(_INTL(\"\\\\pf[ROOK,neutral]Rook: I'll go anyway. Somebody\
-        \ should be up there who saw this. Good luck down in the Lantern Tiers.\"))\n  $game_switches[720] = true\nend"
+    move: fixed
+    story: ch17
+  - commands:
+    - {script: 'pfm_face("Rook Calder (Midstair Goodbye)", :player)'}
+    - {script: 'pfm_face(:player, "Rook Calder (Midstair Goodbye)")'}
+    - {wait: 16}
+    - '\pf[ROOK,neutral,,Rook Calder (Midstair Goodbye)]Rook: I''m going back up.'
+    - if: (pf_choice(:ch16_rook) == :leak_now)
+      then: ['Rook: I leaked it. I''ve got nowhere to be.', 'Rook: I''ll go anyway.']
+      else: ['Rook: I''m holding the footage. I''ve got to be smiling on a screen by nine.']
+    - '\pf[ROOK,sad,,Rook Calder (Midstair Goodbye)]Rook: Somebody should be up there who saw this.'
+    - move:
+        who: Rook Calder (Midstair Goodbye)
+        route:
+        - through_on
+        - up
+        - up
+        - left
+        - {opacity: 150}
+        - left
+        - {opacity: 0}
+        wait: true
+    - {script: 'pbSEPlay("Door enter", 80, 90) rescue nil'}
+    - {script: 'pbSEPlay("Anim/Earth4", 45, 140) rescue nil
+
+        pfm_shake(1, 6, 24)'}
+    - {wait: 30}
+    - selfswitch: [A, true]
+    trigger: autorun
+    move: fixed
+    graphic: {sprite: ROOK, dir: left}
+    cond:
+      var: [STORY_CHAPTER, 17]
+    story: ch17
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    story: ch17
 - type: event
   name: Lift-Workers Union Steward
-  at:
-  - 48
-  - 25
+  at: [48, 25]
   pages:
-  - graphic:
-      sprite: NPC 18
-      dir: down
+  - graphic: {sprite: NPC 18, dir: down}
     trigger: action
     commands:
-    - script: "if $game_switches[146]\n  pbMessage(_INTL(\"Union Steward: They broke it. With the lifts still full. Directorate\
-        \ cables only until Nyx takes the tiers back.\"))\nelsif $game_switches[721]\n  pbMessage(_INTL(\"Union Steward: Thanks\
-        \ for arbitrating the hazard-pay ledger! Nadir commuters and Zenith servants both ride safe tonight.\"))\nelse\n \
-        \ pbMessage(_INTL(\"Union Steward: Welcome to Midstair — tolls on everything going up or down, and Meridian just doubled\
-        \ the shift quota (`NA_LIFT_STRIKE`).\"))\n  if pbConfirmMessage(_INTL(\"Help mediate the lift-operators' strike ledger\
-        \ between the Zenith clerks and Nadir riggers?\"))\n    pbMessage(_INTL(\"You witness both manifests and sign the\
-        \ Accord fair-haulage charter. Cheers break out along the gantry!\"))\n    pbReceiveItem(:FULLRESTORE)\n    pbReceiveItem(:METALCOAT)\n\
-        \    $game_switches[721] = true\n    pbMessage(_INTL(\"Union Steward: Take this spare Metal Coat and Full Restore\
-        \ from the winch locker. The cages are yours anytime!\"))\n  end\nend"
+    - {script: "if $game_switches[146]\n  pbMessage(_INTL(\"Union Steward: They broke it. With the lifts still full. Directorate cables only until Nyx takes the tiers\
+        \ back.\"))\nelsif $game_switches[721]\n  pbMessage(_INTL(\"Union Steward: Thanks for arbitrating the hazard-pay ledger! Nadir commuters and Zenith servants\
+        \ both ride safe tonight.\"))\nelse\n  pbMessage(_INTL(\"Union Steward: Welcome to Midstair — tolls on everything going up or down, and Meridian just doubled\
+        \ the shift quota (`NA_LIFT_STRIKE`).\"))\n  if pbConfirmMessage(_INTL(\"Help mediate the lift-operators' strike ledger between the Zenith clerks and Nadir\
+        \ riggers?\"))\n    pbMessage(_INTL(\"You witness both manifests and sign the Accord fair-haulage charter. Cheers break out along the gantry!\"))\n    pbReceiveItem(:FULLRESTORE)\n\
+        \    pbReceiveItem(:METALCOAT)\n    $game_switches[721] = true\n    pbMessage(_INTL(\"Union Steward: Take this spare Metal Coat and Full Restore from the\
+        \ winch locker. The cages are yours anytime!\"))\n  end\nend"}
 - type: event
   name: Commuting Servant
-  at:
-  - 24
-  - 24
+  at: [24, 24]
   pages:
-  - graphic:
-      sprite: NPC 03
-      dir: right
+  - graphic: {sprite: NPC 03, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - 'Zenith Servant: Half of us live down in Midstair and commute up to Lumen; half commute down to the Sump workshops.
-      Everybody meets at the Pokémon Center for hot tea.'
+    commands: ['Zenith Servant: Half of us live down in Midstair and commute up to Lumen; half commute down to the Sump workshops. Everybody meets at the Pokémon
+        Center for hot tea.']
 - type: event
   name: Toll Clerk
-  at:
-  - 12
-  - 20
+  at: [12, 20]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
+  - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - 'Toll Clerk: Directorate curfew means no cargo barges up or down — just refugees and stubborn trainers.'
+    commands: ['Toll Clerk: Directorate curfew means no cargo barges up or down — just refugees and stubborn trainers.']
 - type: event
   name: Crane Rigger
-  at:
-  - 46
-  - 37
+  at: [46, 37]
   pages:
-  - graphic:
-      sprite: NPC 20
-      dir: left
+  - graphic: {sprite: NPC 20, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - 'Crane Rigger: If you''re heading to the Drownings, take the west catwalk back onto the Hanging Stair and climb all
-      the way down — or take our lower lift straight into Underveil!'
+    commands: ['Crane Rigger: If you''re heading to the Drownings, take the west catwalk back onto the Hanging Stair and climb all the way down — or take our lower
+        lift straight into Underveil!']
 - type: event
   name: Midstair Overlook Telescope
-  at:
-  - 34
-  - 43
+  at: [34, 43]
   pages:
   - trigger: action
     through: true
-    commands:
-    - From Midstair's hanging promontory, you can look UP at Cogsworth's brass smokestacks and DOWN into Underveil's lantern-lit
-      spires simultaneously.
+    commands: ['From Midstair''s hanging promontory, you can look UP at Cogsworth''s brass smokestacks and DOWN into Underveil''s lantern-lit spires simultaneously.']
 - type: sign
   name: Midstair Town Sign
-  at:
-  - 29
-  - 24
+  at: [29, 24]
   post: false
-  text: 'MIDSTAIR — Borderland Waystation (Zenith / Nadir). Upper Lift: Cogsworth (400). West Catwalk: Hanging Stair (820).
-    Lower Lift: Underveil (420).'
+  text: 'MIDSTAIR — Borderland Waystation (Zenith / Nadir). Upper Lift: Cogsworth (400). West Catwalk: Hanging Stair (820). Lower Lift: Underveil (420).'
 - type: sign
   name: Strike Notice Board
-  at:
-  - 44
-  - 24
+  at: [44, 24]
   post: false
   text: LIFT-WORKERS' UNION HALL — "Tolls on every crate, fair cable-pay for every rigger."
 - type: item
   name: Item 830 DuskBall
-  at:
-  - 39
-  - 7
+  at: [39, 7]
   item: DUSKBALL
 - type: item
   name: Hidden 830 MaxPotion
-  at:
-  - 39
-  - 42
+  at: [39, 42]
   item: MAXPOTION
   hidden: true
 raw: data/raw/830.npy

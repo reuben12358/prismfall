@@ -932,6 +932,29 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       log("RESULT check_pit_door: shut_before_K4=#{shut} [#{tries.join(' ')}] after_K4=#{$game_map.map_id}@#{$game_player.x},#{$game_player.y} #{g_state}")
     end
 
+    # Not a game over: 420's Barons' Stair gatehouse in Chapter 17 (GO_KEYS=check_gatehouse). Reached along the top
+    # row from the east, outside the first barricade's reach: it turns you back until the stair is held (S960).
+    def go_check_gatehouse
+      g_new(420, 74, 36, 4, level: 72, badges: 15) do
+        g_var("STORY_ACT", 4); g_var("STORY_CHAPTER", 17); g_var("CH17_STEP", 0)
+      end
+      g_settle(1500)
+      g_go(69, 36, :walk, 4000)
+      $game_player.move_generic(4)
+      g_run(900, 8) { g_idle? }
+      g_run(3000, 5) { g_idle? }
+      before = "#{$game_map.map_id}@#{$game_player.x},#{$game_player.y}"
+      g_sw(960)
+      $game_map.need_refresh = true
+      g_settle(600)
+      g_go(68, 36, :walk, 4000)
+      $game_player.move_generic(8)
+      g_run(900, 8) { g_idle? }
+      g_run(4000, 5) { g_idle? }
+      log("RESULT check_gatehouse: before_the_barricade=#{before} (turned back: #{before.start_with?('420@') && !before.end_with?('@68,36')}) " \
+          "after_S960=#{$game_map.map_id}@#{$game_player.x},#{$game_player.y} #{g_state}")
+    end
+
     # Not a game over: "It Keeps the Rain In" on 743 (GO_KEYS=check_umbrella). Talk to the man: a wrong answer, then
     # the right one. The Hatenna event beside him must be hidden before, shown while he talks, gone once it is yours.
     def go_check_umbrella

@@ -145,20 +145,25 @@ events:
   name: Mother Gutter (First Barricade)
   at: [61, 40]
   pages:
-  - graphic: {sprite: GUTTER, dir: down}
+  - commands: ['\pf[GUTTER,angry,,Mother Gutter (First Barricade)]Mother Gutter: Get up here, topsider!']
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_switches[960]\n  pbMessage(_INTL(\"\\\\pf[GUTTER,neutral]Mother Gutter: We held the first stair, topsider. Get up Barons' Stair east of here\
-        \ — there's a second Directorate shield wall advancing on the lantern crowd!\"))\nelse\n  pbSEPlay(\"Wind\", 75, 85) rescue nil\n  pbMessage(_INTL(\"\\\\\
-        pf[GUTTER,angry]Mother Gutter: Topsider! You're the ferry one. Good. Get up here. We've got a Directorate line coming and I've got one Muk!\"))\n  if pbConfirmMessage(_INTL(\"\
-        Stand on the barricade beside Mother Gutter and her Muk against the Directorate pair?\"))\n    pbRegisterPartner(:SUMP_BARON, \"Mother Gutter\", 17) rescue\
-        \ nil\n    setBattleRule(\"field\", :CORROSIVE_MIRE)\n    win = TrainerBattle.start(:MERIDIAN_DIRECTORATE, \"Mallory\", :MERIDIAN_DIRECTORATE, \"Kade\")\n\
-        \    pbDeregisterPartner rescue nil\n    if win\n      $game_switches[960] = true\n      $game_map.need_refresh = true\n      muk = $game_map.events.values.find\
-        \ { |e| e.name.to_s.include?(\"Collateral\") } rescue nil\n      Pokemon.play_cry(:MUK, 0, 85, 92) rescue nil\n      pbMoveRoute(muk, [PBMoveRoute::JUMP, 0,\
-        \ 0]) rescue nil if muk\n      pbWait(0.45)\n      pbMessage(_INTL(\"\\\\pf[GUTTER,neutral]Mother Gutter: Held. For now. They'll come back with the second\
-        \ line on Barons' Stair right behind us — go see to it!\"))\n    end\n  else\n    pbMessage(_INTL(\"\\\\pf[GUTTER,angry]Mother Gutter: Heal at the Poké Center\
-        \ west of here if you need to — Collateral can hold 'em for five minutes!\"))\n  end\nend"}
+    graphic: {sprite: GUTTER, dir: down}
+    story: ch17
+  - commands: ['\pf[GUTTER,neutral,,Mother Gutter (First Barricade)]Mother Gutter: Held. For now.', 'Mother Gutter: They''ll come back with the line. It''s on the
+        Barons'' Stair. East gatehouse.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: GUTTER, dir: down}
+    cond: {switch: UV_GUTTER_BARRICADE}
+    story: ch17
+  - commands: ['\pf[GUTTER,neutral,,Mother Gutter (First Barricade)]Mother Gutter: Held. For now.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: GUTTER, dir: down}
+    cond:
+      var: [CH17_STEP, 1]
+    story: ch17
 - type: event
   name: Collateral the Muk
   at: [62, 40]
@@ -433,4 +438,154 @@ events:
   at: [22, 60]
   item: MAGICALSEED
   hidden: true
+- type: event
+  name: The first barricade
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '(((!$game_switches[960] && $game_variables[@@STORY_CHAPTER] >= 17 && ($game_variables[@@CH17_STEP] == 0) && pfm_in?(56, 36, 67, 43))) ? true : false)'
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 10}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [STORY_CHAPTER, 17]
+  - commands:
+    - {script: 'pfm_face("Mother Gutter (First Barricade)", :player)'}
+    - '\pf[GUTTER,angry,,Mother Gutter (First Barricade)]Mother Gutter: Topsider! You''re the ferry one. Good. Get up here.'
+    - 'Mother Gutter: We''ve got a line coming and I''ve got one Muk.'
+    - {script: pfm_fade_out(12)}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(60, 40)'}
+        - turn_down
+        wait: true
+    - move:
+        who: Mother Gutter (First Barricade)
+        route: [turn_down]
+        wait: true
+    - {script: pfm_fade_in(12)}
+    - {script: 'pfm_cast({ "Directorate pair 1" => ["trainer_MERIDIAN_DIRECTORATE", 61, 46, 8], "Directorate pair 2" => ["trainer_MERIDIAN_DIRECTORATE", 62, 46, 8]
+        })'}
+    - {script: 'pbSEPlay("Player bump", 80, 70) rescue nil'}
+    - {wait: 10}
+    - {script: 'pbSEPlay("Player bump", 80, 70) rescue nil'}
+    - move:
+        who: Directorate pair 1
+        route:
+        - {speed: 3}
+        - up
+        - up
+        - up
+        wait: false
+    - move:
+        who: Directorate pair 2
+        route:
+        - {speed: 3}
+        - up
+        - up
+        - up
+        wait: true
+    - {script: 'pbRegisterPartner(:SUMP_BARON, "Mother Gutter", 17)'}
+    - {script: 'setBattleRule("field", :CORROSIVE_MIRE)'}
+    - if: '(TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Mallory", :MERIDIAN_DIRECTORATE, "Kade") ? true : false)'
+      then:
+      - {script: pbDeregisterPartner rescue nil}
+      - move:
+          who: Directorate pair 1
+          route:
+          - through_on
+          - turn_down
+          - {speed: 4}
+          - down
+          - {opacity: 120}
+          - down
+          - {opacity: 0}
+          wait: false
+      - move:
+          who: Directorate pair 2
+          route:
+          - through_on
+          - turn_down
+          - {speed: 4}
+          - down
+          - {opacity: 120}
+          - down
+          - {opacity: 0}
+          wait: true
+      - {script: 'pfm_cast({ "Directorate pair 1" => ["", 0, 0, 2], "Directorate pair 2" => ["", 0, 0, 2] })'}
+      - move:
+          who: Collateral the Muk
+          route:
+          - step_anime_on
+          - jump: [0, 0]
+          - wait 12
+          - step_anime_off
+          wait: true
+      - {script: 'pbSEPlay("Anim/Poison", 60, 60) rescue nil'}
+      - {wait: 20}
+      - '\pf[GUTTER,neutral,,Mother Gutter (First Barricade)]Mother Gutter: Held. For now.'
+      - 'Mother Gutter: They''ll come back with the line.'
+      - switch: [UV_GUTTER_BARRICADE, true]
+      - selfswitch: [B, true]
+      else:
+      - {script: pbDeregisterPartner rescue nil}
+      - {script: 'pfm_cast({ "Directorate pair 1" => ["", 0, 0, 2], "Directorate pair 2" => ["", 0, 0, 2] })'}
+      - selfswitch: [A, false]
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: UV_GUTTER_BARRICADE}
+  at: [60, 0]
+  story: ch17
+- type: event
+  name: Gatehouse (first barricade)
+  pages:
+  - commands:
+    - 'Barricade Fighter: Not that way! They''re coming up THIS stair first!'
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
+    trigger: touch
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: UV_GUTTER_BARRICADE}
+    through: true
+  at: [68, 36]
+  story: ch17
+- type: event
+  name: Directorate pair 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [61, 46]
+  story: ch17
+- type: event
+  name: Directorate pair 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [62, 46]
+  story: ch17
 raw: data/raw/420.npy

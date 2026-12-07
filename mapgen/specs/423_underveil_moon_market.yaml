@@ -38,115 +38,1090 @@ events:
   name: Nyx (Stall With No Goods)
   at: [15, 9]
   pages:
-  - graphic: {sprite: NYX, dir: down}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: "step = $game_variables[138].to_i\nif step <= 1\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Sweetheart. You came down. Everyone else went up.\"))\n\
-        \  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: I've been carrying bodies since midnight. Forty-one. I've been counting, the way that ice-woman counts. It doesn't\
-        \ help.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,angry]Nyx: Underveil isn't on the Accord's maps, sweetheart. That's the point of Underveil. Apparently it's also\
-        \ why nobody comes when they shoot us.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: This afternoon we're doing something stupid on the Moon Market steps.\
-        \ Come stand at the top of the steps and watch.\"))\n  $game_variables[138] = 2\n  $game_map.need_refresh = true\nelsif step == 2\n  pbMessage(_INTL(\"\\\\\
-        pf[NYX,neutral]Nyx: Step onto the Moon Market steps in the center, sweetheart. Every Sump Baron in Nadir is waiting.\"))\nelsif step == 3\n  cmd = pbMessage(_INTL(\"\
-        \\\\pf[NYX,smug]Nyx: The Undercity is independent, and my Gym doors up on the Lantern Tiers are wide open. What are you buying?\"), [\n    _INTL(\"Comedy:\
-        \ Ask about \\\"The Price\\\"\"),\n    _INTL(\"Hangout: Secrets for Sale\"),\n    _INTL(\"Off to Gym 16\")\n  ], 3)\n  if cmd == 0\n    pbMessage(_INTL(\"\
-        \\\\pf[NYX,smug]Nyx: Three hundred gold for a rumour, five hundred for a truth, and ten thousand for me to forget you asked.\"))\n    pbMessage(_INTL(\"\\\
-        \\pf[NYX,neutral]Nyx: Though since you held Mother Gutter's stair with a Muk, I'll quote you wholesale: one Badge battle, double rules, no refunds.\"))\n\
-        \  elsif cmd == 1\n    idx = $game_variables[963].to_i\n    rumors = [\n      \"Nyx: Secret #1 — Meridian's Directorate pays its lift-guards late whenever\
-        \ Voss diverts bronze to Aurelia.\",\n      \"Nyx: Secret #2 — Six-Fingers Ottoline has been hiding Houndoom pups behind the kennel stalls since the Purge\
-        \ started.\",\n      \"Nyx: Secret #3 — Three hundred years ago, my family sealed an iron door in the drowned palace with no lock — only our silence.\"\n\
-        \    ]\n    pbMessage(_INTL(\"{1}\", rumors[idx % rumors.length]))\n    $game_variables[963] = idx + 1\n  else\n    pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx:\
-        \ See you on the New Moon stage, sweetheart.\"))\n  end\nelsif step == 4\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Business. I have something you want\
-        \ — Meridian's install plans for the new Festival arena. Every cable, every lock, every room under the stands.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx:\
-        \ The price is a secret. Yours. The real one — the one you don't know yet, sweetheart, but you will by tonight. I want to know it first.\"))\n  c = pbMessage(_INTL(\"\
-        Accept Nyx's bargain for the Arena Schematics?\"), [_INTL(\"Trade your secret\"), _INTL(\"Refuse\")], 2)\n  if c == 0\n    pf_choose(:ch17_nyx, :trade) if\
-        \ defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\pf[NYX,happy]Nyx: Lovely. I'll collect when you have it. You'll know when.\"))\n    pfm_item(:ARENA_SCHEMATICS,\
-        \ 1, \"Arena Schematics\") if defined?(pfm_item)\n    pbMessage(_INTL(\"Received the ARENA SCHEMATICS (oilcloth roll)!\"))\n    pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx:\
-        \ Don't look so worried. I only sell secrets to people who deserve them. ...I've never once NOT sold one.\"))\n  else\n    pf_choose(:ch17_nyx, :refuse) if\
-        \ defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\pf[NYX,deadpan]Nyx: Then I'll help anyway, badly, at the worst possible moment, and it'll cost me something.\
-        \ That's how it goes with people I like.\"))\n  end\n  nyx_ev = $game_map.events[@event_id] rescue nil\n  pbMoveRoute(nyx_ev, [PBMoveRoute::TURN_UP]) rescue\
-        \ nil if nyx_ev\n  pbWait(0.35)\n  pbMessage(_INTL(\"\\\\pf[NYX,sad]Nyx: Two years ago I sold Voss the way into the Sun Court. It's my family's door. Three\
-        \ hundred years of not telling... I'm the one who opened it.\"))\n  pbMoveRoute(nyx_ev, [PBMoveRoute::TURN_TOWARD_PLAYER]) rescue nil if nyx_ev\n  $game_variables[138]\
-        \ = 5\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Go down to the Sump Docks. Sahar Ostrand is fitting her brass dive suit\
-        \ on Edda's barge right now.\"))\nelse\n  if $game_switches[148]\n    pbMessage(_INTL(\"\\\\pf[NYX,sad]Nyx: The Legend Plate's missing splinter... I'll keep\
-        \ that secret for you, darling. For once, not for sale.\"))\n  else\n    pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: Edda's dive barge is waiting down at the\
-        \ Sump Docks. Don't touch anything gold down in Aurelia.\"))\n  end\nend"}
+    story: ch17
+  - commands:
+    - {script: 'pfm_face("Nyx (Stall With No Goods)", :player)'}
+    - '\pf[NYX,neutral,,Nyx (Stall With No Goods)]Nyx: Sweetheart. You came down. Everyone else went up.'
+    - 'Nyx: I''ve been carrying bodies since midnight. Forty-one.'
+    - 'Nyx: I''ve been counting, the way that ice-woman counts.'
+    - 'Nyx: It doesn''t help. I thought it might.'
+    - '\pf[NYX,angry,,Nyx (Stall With No Goods)]Nyx: Underveil isn''t on the Accord''s maps, sweetheart.'
+    - 'Nyx: That''s the point of Underveil.'
+    - 'Nyx: Apparently it''s also why nobody comes when they shoot us.'
+    - move:
+        who: Nyx (Stall With No Goods)
+        route: [turn_left, wait 24, turn_right, wait 24]
+        wait: true
+    - {script: 'pfm_face("Nyx (Stall With No Goods)", :player)'}
+    - {wait: 20}
+    - '\pf[NYX,neutral,,Nyx (Stall With No Goods)]Nyx: This afternoon we''re doing something stupid. Come and watch.'
+    - 'Nyx: You''ll like it. Everyone likes stupid when it''s brave.'
+    - var: [CH17_STEP, 2]
+    trigger: action
+    move: fixed
+    graphic: {sprite: NYX, dir: down}
+    cond:
+      var: [CH17_STEP, 1]
+    story: ch17
+  - commands:
+    - {script: 'pfm_face("Nyx (Stall With No Goods)", :player)'}
+    - '\pf[NYX,neutral,,Nyx (Stall With No Goods)]Nyx: This afternoon we''re doing something stupid. Come and watch.'
+    - 'Nyx: The steps, sweetheart.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: NYX, dir: down}
+    cond:
+      var: [CH17_STEP, 2]
+    story: ch17
+  - commands:
+    - {script: 'pfm_face("Nyx (Stall With No Goods)", :player)'}
+    - '\pf[NYX,smug,,Nyx (Stall With No Goods)]Nyx: It means nothing. No crown will recognise it.'
+    - 'Nyx: We said it anyway.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: NYX, dir: down}
+    cond:
+      var: [CH17_STEP, 3]
+    story: ch17
 - type: event
   name: Independence Steps Trigger 22
   at: [22, 14]
   pages:
-  - trigger: touch
-    through: true
-    commands:
-    - {script: "if $game_variables[138].to_i == 2 && !$game_switches[149]\n  $game_screen.start_flash(Color.new(255, 224, 150, 95), 18) rescue nil\n  pbMessage(_INTL(\"\
-        \\\\pf[NYX,neutral]Nyx: Zenith says we're lawless. Fine. Then we'll have our own law.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: From this hour, Nadir\
-        \ is no part of Zenith. Not its Sump, not its slag, not its lifts, not its Directorate.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: We are the Undercity,\
-        \ and the Undercity is independent.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx: It means nothing. No crown will recognise it. The Accord won't read it.\
-        \ We know.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,angry]Nyx: Say it anyway.\"))\n  pbSEPlay(\"Anim/Roar\", 88, 90) rescue nil\n  $game_screen.start_shake(5,\
-        \ 5, 22) rescue nil\n  $game_screen.start_flash(Color.new(255, 215, 130, 125), 22) rescue nil\n  pbWait(0.75)\n  $game_switches[149] = true\n  $game_variables[111]\
-        \ = 3\n  $game_variables[138] = 3\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Nadir has proclaimed independence! Warden Nyx awaits your Gym 16 challenge\
-        \ up at the Hall of Whispers Citadel.\"))\nend"}
-  - cond: {switch: 149}
+  - commands: []
     trigger: action
+    move: fixed
     through: true
-    commands: []
+    story: ch17
+  - commands:
+    - {script: pfm_fade_out(24)}
+    - {wait: 30}
+    - move:
+        who: Nyx (Stall With No Goods)
+        route:
+        - {opacity: 0}
+        wait: true
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(27, 12)'}
+        - turn_left
+        wait: true
+    - {script: 'pfm_cast({ "Nyx (the steps)" => ["NYX", 24, 14, 2], "Baron 1" => ["trainer_SUMP_BARON", 21, 14, 2], "Baron 2" => ["GUTTER", 22, 13, 2], "Baron 3"
+        => ["trainer_SUMP_BARON", 25, 13, 2], "Baron 4" => ["trainer_SUMP_BARON", 26, 14, 2], "Lantern 1" => ["NPC 04", 21, 16, 8], "Lantern 2" => ["NPC 14", 23,
+        16, 8], "Lantern 3" => ["NPC 20", 25, 16, 8], "Lantern 4" => ["NPC 15", 22, 17, 8], "Lantern 5" => ["NPC 28", 24, 17, 8], "Lantern 6" => ["NPC 11", 26, 17,
+        8], "Lantern 7" => ["NPC 18", 21, 18, 8], "Lantern 8" => ["NPC 03", 23, 18, 8], "Lantern 9" => ["NPC 04", 25, 18, 8], "Lantern 10" => ["NPC 20", 19, 19, 8],
+        "Lantern 11" => ["NPC 14", 22, 19, 8], "Lantern 12" => ["NPC 15", 24, 19, 8], "Lantern 13" => ["NPC 28", 27, 19, 8], "Lantern 14" => ["NPC 11", 20, 20, 8],
+        "Lantern 15" => ["NPC 18", 23, 20, 8], "Lantern 16" => ["NPC 03", 26, 20, 8] })'}
+    - {script: 'pfm_tone(30, 14, -28, 0, 0)'}
+    - {script: pfm_fade_in(24)}
+    - {wait: 20}
+    - '\pf[NYX,neutral,,Nyx (the steps)]Nyx: Zenith says we''re lawless. Fine. Then we''ll have our own law.'
+    - 'Nyx: From this hour, Nadir is no part of Zenith.'
+    - 'Nyx: Not its Sump, not its slag, not its lifts, not its Directorate.'
+    - 'Nyx: We are the Undercity, and the Undercity is independent.'
+    - {wait: 30}
+    - '\pf[NYX,smug,,Nyx (the steps)]Nyx: It means nothing. No crown will recognise it.'
+    - 'Nyx: The Accord won''t read it. We know.'
+    - move:
+        who: Nyx (the steps)
+        route:
+        - jump: [0, 0]
+        wait: true
+    - '\pf[NYX,angry,,Nyx (the steps)]Nyx: Say it anyway.'
+    - move:
+        who: Lantern 1
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 2
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 3
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 4
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 5
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 6
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 7
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 8
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 9
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 10
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 11
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 12
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 13
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 14
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 15
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 16
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Baron 1
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Baron 2
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Baron 3
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Baron 4
+        route:
+        - jump: [0, 0]
+        wait: false
+    - {script: 'pbSEPlay("Anim/Earth4", 100, 60) rescue nil
+
+        pbSEPlay("Crowd cheer", 100, 80) rescue nil
+
+        pfm_shake(5, 10, 60)
+
+        pfm_glow(90, 50, -20, 16, 50)'}
+    - {wait: 36}
+    - move:
+        who: Lantern 1
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 2
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 3
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 4
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 5
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 6
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 7
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 8
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 9
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 10
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 11
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 12
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 13
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 14
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 15
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 16
+        route:
+        - jump: [0, 0]
+        wait: false
+    - {wait: 50}
+    - switch: [CH17_NADIR_INDEPENDENT, true]
+    - var: [NADIR_STATE, 3]
+    - var: [CH17_STEP, 3]
+    - {script: pfm_fade_out(24)}
+    - {script: 'pfm_cast({ "Nyx (the steps)" => ["", 0, 0, 2], "Baron 1" => ["", 0, 0, 2], "Baron 2" => ["", 0, 0, 2], "Baron 3" => ["", 0, 0, 2], "Baron 4" => ["",
+        0, 0, 2], "Lantern 1" => ["", 0, 0, 2], "Lantern 2" => ["", 0, 0, 2], "Lantern 3" => ["", 0, 0, 2], "Lantern 4" => ["", 0, 0, 2], "Lantern 5" => ["", 0, 0,
+        2], "Lantern 6" => ["", 0, 0, 2], "Lantern 7" => ["", 0, 0, 2], "Lantern 8" => ["", 0, 0, 2], "Lantern 9" => ["", 0, 0, 2], "Lantern 10" => ["", 0, 0, 2],
+        "Lantern 11" => ["", 0, 0, 2], "Lantern 12" => ["", 0, 0, 2], "Lantern 13" => ["", 0, 0, 2], "Lantern 14" => ["", 0, 0, 2], "Lantern 15" => ["", 0, 0, 2],
+        "Lantern 16" => ["", 0, 0, 2] })'}
+    - {script: 'pfm_tone(0, 0, 0, 0, 0)'}
+    - {wait: 20}
+    - {script: pfm_fade_in(24)}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH17_STEP, 2]
+    through: true
+    story: ch17
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH17_STEP, 3]
+    through: true
+    story: ch17
 - type: event
   name: Independence Steps Trigger 23
   at: [23, 14]
   pages:
-  - trigger: touch
-    through: true
-    commands:
-    - {script: "if $game_variables[138].to_i == 2 && !$game_switches[149]\n  $game_screen.start_flash(Color.new(255, 224, 150, 95), 18) rescue nil\n  pbMessage(_INTL(\"\
-        \\\\pf[NYX,neutral]Nyx: Zenith says we're lawless. Fine. Then we'll have our own law.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: From this hour, Nadir\
-        \ is no part of Zenith. Not its Sump, not its slag, not its lifts, not its Directorate.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: We are the Undercity,\
-        \ and the Undercity is independent.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx: It means nothing. No crown will recognise it. The Accord won't read it.\
-        \ We know.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,angry]Nyx: Say it anyway.\"))\n  pbSEPlay(\"Anim/Roar\", 88, 90) rescue nil\n  $game_screen.start_shake(5,\
-        \ 5, 22) rescue nil\n  $game_screen.start_flash(Color.new(255, 215, 130, 125), 22) rescue nil\n  pbWait(0.75)\n  $game_switches[149] = true\n  $game_variables[111]\
-        \ = 3\n  $game_variables[138] = 3\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Nadir has proclaimed independence! Warden Nyx awaits your Gym 16 challenge\
-        \ up at the Hall of Whispers Citadel.\"))\nend"}
-  - cond: {switch: 149}
+  - commands: []
     trigger: action
+    move: fixed
     through: true
-    commands: []
+    story: ch17
+  - commands:
+    - {script: pfm_fade_out(24)}
+    - {wait: 30}
+    - move:
+        who: Nyx (Stall With No Goods)
+        route:
+        - {opacity: 0}
+        wait: true
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(27, 12)'}
+        - turn_left
+        wait: true
+    - {script: 'pfm_cast({ "Nyx (the steps)" => ["NYX", 24, 14, 2], "Baron 1" => ["trainer_SUMP_BARON", 21, 14, 2], "Baron 2" => ["GUTTER", 22, 13, 2], "Baron 3"
+        => ["trainer_SUMP_BARON", 25, 13, 2], "Baron 4" => ["trainer_SUMP_BARON", 26, 14, 2], "Lantern 1" => ["NPC 04", 21, 16, 8], "Lantern 2" => ["NPC 14", 23,
+        16, 8], "Lantern 3" => ["NPC 20", 25, 16, 8], "Lantern 4" => ["NPC 15", 22, 17, 8], "Lantern 5" => ["NPC 28", 24, 17, 8], "Lantern 6" => ["NPC 11", 26, 17,
+        8], "Lantern 7" => ["NPC 18", 21, 18, 8], "Lantern 8" => ["NPC 03", 23, 18, 8], "Lantern 9" => ["NPC 04", 25, 18, 8], "Lantern 10" => ["NPC 20", 19, 19, 8],
+        "Lantern 11" => ["NPC 14", 22, 19, 8], "Lantern 12" => ["NPC 15", 24, 19, 8], "Lantern 13" => ["NPC 28", 27, 19, 8], "Lantern 14" => ["NPC 11", 20, 20, 8],
+        "Lantern 15" => ["NPC 18", 23, 20, 8], "Lantern 16" => ["NPC 03", 26, 20, 8] })'}
+    - {script: 'pfm_tone(30, 14, -28, 0, 0)'}
+    - {script: pfm_fade_in(24)}
+    - {wait: 20}
+    - '\pf[NYX,neutral,,Nyx (the steps)]Nyx: Zenith says we''re lawless. Fine. Then we''ll have our own law.'
+    - 'Nyx: From this hour, Nadir is no part of Zenith.'
+    - 'Nyx: Not its Sump, not its slag, not its lifts, not its Directorate.'
+    - 'Nyx: We are the Undercity, and the Undercity is independent.'
+    - {wait: 30}
+    - '\pf[NYX,smug,,Nyx (the steps)]Nyx: It means nothing. No crown will recognise it.'
+    - 'Nyx: The Accord won''t read it. We know.'
+    - move:
+        who: Nyx (the steps)
+        route:
+        - jump: [0, 0]
+        wait: true
+    - '\pf[NYX,angry,,Nyx (the steps)]Nyx: Say it anyway.'
+    - move:
+        who: Lantern 1
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 2
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 3
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 4
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 5
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 6
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 7
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 8
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 9
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 10
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 11
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 12
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 13
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 14
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 15
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 16
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Baron 1
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Baron 2
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Baron 3
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Baron 4
+        route:
+        - jump: [0, 0]
+        wait: false
+    - {script: 'pbSEPlay("Anim/Earth4", 100, 60) rescue nil
+
+        pbSEPlay("Crowd cheer", 100, 80) rescue nil
+
+        pfm_shake(5, 10, 60)
+
+        pfm_glow(90, 50, -20, 16, 50)'}
+    - {wait: 36}
+    - move:
+        who: Lantern 1
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 2
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 3
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 4
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 5
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 6
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 7
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 8
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 9
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 10
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 11
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 12
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 13
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 14
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 15
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 16
+        route:
+        - jump: [0, 0]
+        wait: false
+    - {wait: 50}
+    - switch: [CH17_NADIR_INDEPENDENT, true]
+    - var: [NADIR_STATE, 3]
+    - var: [CH17_STEP, 3]
+    - {script: pfm_fade_out(24)}
+    - {script: 'pfm_cast({ "Nyx (the steps)" => ["", 0, 0, 2], "Baron 1" => ["", 0, 0, 2], "Baron 2" => ["", 0, 0, 2], "Baron 3" => ["", 0, 0, 2], "Baron 4" => ["",
+        0, 0, 2], "Lantern 1" => ["", 0, 0, 2], "Lantern 2" => ["", 0, 0, 2], "Lantern 3" => ["", 0, 0, 2], "Lantern 4" => ["", 0, 0, 2], "Lantern 5" => ["", 0, 0,
+        2], "Lantern 6" => ["", 0, 0, 2], "Lantern 7" => ["", 0, 0, 2], "Lantern 8" => ["", 0, 0, 2], "Lantern 9" => ["", 0, 0, 2], "Lantern 10" => ["", 0, 0, 2],
+        "Lantern 11" => ["", 0, 0, 2], "Lantern 12" => ["", 0, 0, 2], "Lantern 13" => ["", 0, 0, 2], "Lantern 14" => ["", 0, 0, 2], "Lantern 15" => ["", 0, 0, 2],
+        "Lantern 16" => ["", 0, 0, 2] })'}
+    - {script: 'pfm_tone(0, 0, 0, 0, 0)'}
+    - {wait: 20}
+    - {script: pfm_fade_in(24)}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH17_STEP, 2]
+    through: true
+    story: ch17
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH17_STEP, 3]
+    through: true
+    story: ch17
 - type: event
   name: Independence Steps Trigger 24
   at: [24, 14]
   pages:
-  - trigger: touch
-    through: true
-    commands:
-    - {script: "if $game_variables[138].to_i == 2 && !$game_switches[149]\n  $game_screen.start_flash(Color.new(255, 224, 150, 95), 18) rescue nil\n  pbMessage(_INTL(\"\
-        \\\\pf[NYX,neutral]Nyx: Zenith says we're lawless. Fine. Then we'll have our own law.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: From this hour, Nadir\
-        \ is no part of Zenith. Not its Sump, not its slag, not its lifts, not its Directorate.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: We are the Undercity,\
-        \ and the Undercity is independent.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx: It means nothing. No crown will recognise it. The Accord won't read it.\
-        \ We know.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,angry]Nyx: Say it anyway.\"))\n  pbSEPlay(\"Anim/Roar\", 88, 90) rescue nil\n  $game_screen.start_shake(5,\
-        \ 5, 22) rescue nil\n  $game_screen.start_flash(Color.new(255, 215, 130, 125), 22) rescue nil\n  pbWait(0.75)\n  $game_switches[149] = true\n  $game_variables[111]\
-        \ = 3\n  $game_variables[138] = 3\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Nadir has proclaimed independence! Warden Nyx awaits your Gym 16 challenge\
-        \ up at the Hall of Whispers Citadel.\"))\nend"}
-  - cond: {switch: 149}
+  - commands: []
     trigger: action
+    move: fixed
     through: true
-    commands: []
+    story: ch17
+  - commands:
+    - {script: pfm_fade_out(24)}
+    - {wait: 30}
+    - move:
+        who: Nyx (Stall With No Goods)
+        route:
+        - {opacity: 0}
+        wait: true
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(27, 12)'}
+        - turn_left
+        wait: true
+    - {script: 'pfm_cast({ "Nyx (the steps)" => ["NYX", 24, 14, 2], "Baron 1" => ["trainer_SUMP_BARON", 21, 14, 2], "Baron 2" => ["GUTTER", 22, 13, 2], "Baron 3"
+        => ["trainer_SUMP_BARON", 25, 13, 2], "Baron 4" => ["trainer_SUMP_BARON", 26, 14, 2], "Lantern 1" => ["NPC 04", 21, 16, 8], "Lantern 2" => ["NPC 14", 23,
+        16, 8], "Lantern 3" => ["NPC 20", 25, 16, 8], "Lantern 4" => ["NPC 15", 22, 17, 8], "Lantern 5" => ["NPC 28", 24, 17, 8], "Lantern 6" => ["NPC 11", 26, 17,
+        8], "Lantern 7" => ["NPC 18", 21, 18, 8], "Lantern 8" => ["NPC 03", 23, 18, 8], "Lantern 9" => ["NPC 04", 25, 18, 8], "Lantern 10" => ["NPC 20", 19, 19, 8],
+        "Lantern 11" => ["NPC 14", 22, 19, 8], "Lantern 12" => ["NPC 15", 24, 19, 8], "Lantern 13" => ["NPC 28", 27, 19, 8], "Lantern 14" => ["NPC 11", 20, 20, 8],
+        "Lantern 15" => ["NPC 18", 23, 20, 8], "Lantern 16" => ["NPC 03", 26, 20, 8] })'}
+    - {script: 'pfm_tone(30, 14, -28, 0, 0)'}
+    - {script: pfm_fade_in(24)}
+    - {wait: 20}
+    - '\pf[NYX,neutral,,Nyx (the steps)]Nyx: Zenith says we''re lawless. Fine. Then we''ll have our own law.'
+    - 'Nyx: From this hour, Nadir is no part of Zenith.'
+    - 'Nyx: Not its Sump, not its slag, not its lifts, not its Directorate.'
+    - 'Nyx: We are the Undercity, and the Undercity is independent.'
+    - {wait: 30}
+    - '\pf[NYX,smug,,Nyx (the steps)]Nyx: It means nothing. No crown will recognise it.'
+    - 'Nyx: The Accord won''t read it. We know.'
+    - move:
+        who: Nyx (the steps)
+        route:
+        - jump: [0, 0]
+        wait: true
+    - '\pf[NYX,angry,,Nyx (the steps)]Nyx: Say it anyway.'
+    - move:
+        who: Lantern 1
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 2
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 3
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 4
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 5
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 6
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 7
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 8
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 9
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 10
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 11
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 12
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 13
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 14
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 15
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 16
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Baron 1
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Baron 2
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Baron 3
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Baron 4
+        route:
+        - jump: [0, 0]
+        wait: false
+    - {script: 'pbSEPlay("Anim/Earth4", 100, 60) rescue nil
+
+        pbSEPlay("Crowd cheer", 100, 80) rescue nil
+
+        pfm_shake(5, 10, 60)
+
+        pfm_glow(90, 50, -20, 16, 50)'}
+    - {wait: 36}
+    - move:
+        who: Lantern 1
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 2
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 3
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 4
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 5
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 6
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 7
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 8
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 9
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 10
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 11
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 12
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 13
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 14
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 15
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 16
+        route:
+        - jump: [0, 0]
+        wait: false
+    - {wait: 50}
+    - switch: [CH17_NADIR_INDEPENDENT, true]
+    - var: [NADIR_STATE, 3]
+    - var: [CH17_STEP, 3]
+    - {script: pfm_fade_out(24)}
+    - {script: 'pfm_cast({ "Nyx (the steps)" => ["", 0, 0, 2], "Baron 1" => ["", 0, 0, 2], "Baron 2" => ["", 0, 0, 2], "Baron 3" => ["", 0, 0, 2], "Baron 4" => ["",
+        0, 0, 2], "Lantern 1" => ["", 0, 0, 2], "Lantern 2" => ["", 0, 0, 2], "Lantern 3" => ["", 0, 0, 2], "Lantern 4" => ["", 0, 0, 2], "Lantern 5" => ["", 0, 0,
+        2], "Lantern 6" => ["", 0, 0, 2], "Lantern 7" => ["", 0, 0, 2], "Lantern 8" => ["", 0, 0, 2], "Lantern 9" => ["", 0, 0, 2], "Lantern 10" => ["", 0, 0, 2],
+        "Lantern 11" => ["", 0, 0, 2], "Lantern 12" => ["", 0, 0, 2], "Lantern 13" => ["", 0, 0, 2], "Lantern 14" => ["", 0, 0, 2], "Lantern 15" => ["", 0, 0, 2],
+        "Lantern 16" => ["", 0, 0, 2] })'}
+    - {script: 'pfm_tone(0, 0, 0, 0, 0)'}
+    - {wait: 20}
+    - {script: pfm_fade_in(24)}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH17_STEP, 2]
+    through: true
+    story: ch17
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH17_STEP, 3]
+    through: true
+    story: ch17
 - type: event
   name: Independence Steps Trigger 25
   at: [25, 14]
   pages:
-  - trigger: touch
-    through: true
-    commands:
-    - {script: "if $game_variables[138].to_i == 2 && !$game_switches[149]\n  $game_screen.start_flash(Color.new(255, 224, 150, 95), 18) rescue nil\n  pbMessage(_INTL(\"\
-        \\\\pf[NYX,neutral]Nyx: Zenith says we're lawless. Fine. Then we'll have our own law.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: From this hour, Nadir\
-        \ is no part of Zenith. Not its Sump, not its slag, not its lifts, not its Directorate.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,neutral]Nyx: We are the Undercity,\
-        \ and the Undercity is independent.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,smug]Nyx: It means nothing. No crown will recognise it. The Accord won't read it.\
-        \ We know.\"))\n  pbMessage(_INTL(\"\\\\pf[NYX,angry]Nyx: Say it anyway.\"))\n  pbSEPlay(\"Anim/Roar\", 88, 90) rescue nil\n  $game_screen.start_shake(5,\
-        \ 5, 22) rescue nil\n  $game_screen.start_flash(Color.new(255, 215, 130, 125), 22) rescue nil\n  pbWait(0.75)\n  $game_switches[149] = true\n  $game_variables[111]\
-        \ = 3\n  $game_variables[138] = 3\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Nadir has proclaimed independence! Warden Nyx awaits your Gym 16 challenge\
-        \ up at the Hall of Whispers Citadel.\"))\nend"}
-  - cond: {switch: 149}
+  - commands: []
     trigger: action
+    move: fixed
     through: true
-    commands: []
+    story: ch17
+  - commands:
+    - {script: pfm_fade_out(24)}
+    - {wait: 30}
+    - move:
+        who: Nyx (Stall With No Goods)
+        route:
+        - {opacity: 0}
+        wait: true
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(27, 12)'}
+        - turn_left
+        wait: true
+    - {script: 'pfm_cast({ "Nyx (the steps)" => ["NYX", 24, 14, 2], "Baron 1" => ["trainer_SUMP_BARON", 21, 14, 2], "Baron 2" => ["GUTTER", 22, 13, 2], "Baron 3"
+        => ["trainer_SUMP_BARON", 25, 13, 2], "Baron 4" => ["trainer_SUMP_BARON", 26, 14, 2], "Lantern 1" => ["NPC 04", 21, 16, 8], "Lantern 2" => ["NPC 14", 23,
+        16, 8], "Lantern 3" => ["NPC 20", 25, 16, 8], "Lantern 4" => ["NPC 15", 22, 17, 8], "Lantern 5" => ["NPC 28", 24, 17, 8], "Lantern 6" => ["NPC 11", 26, 17,
+        8], "Lantern 7" => ["NPC 18", 21, 18, 8], "Lantern 8" => ["NPC 03", 23, 18, 8], "Lantern 9" => ["NPC 04", 25, 18, 8], "Lantern 10" => ["NPC 20", 19, 19, 8],
+        "Lantern 11" => ["NPC 14", 22, 19, 8], "Lantern 12" => ["NPC 15", 24, 19, 8], "Lantern 13" => ["NPC 28", 27, 19, 8], "Lantern 14" => ["NPC 11", 20, 20, 8],
+        "Lantern 15" => ["NPC 18", 23, 20, 8], "Lantern 16" => ["NPC 03", 26, 20, 8] })'}
+    - {script: 'pfm_tone(30, 14, -28, 0, 0)'}
+    - {script: pfm_fade_in(24)}
+    - {wait: 20}
+    - '\pf[NYX,neutral,,Nyx (the steps)]Nyx: Zenith says we''re lawless. Fine. Then we''ll have our own law.'
+    - 'Nyx: From this hour, Nadir is no part of Zenith.'
+    - 'Nyx: Not its Sump, not its slag, not its lifts, not its Directorate.'
+    - 'Nyx: We are the Undercity, and the Undercity is independent.'
+    - {wait: 30}
+    - '\pf[NYX,smug,,Nyx (the steps)]Nyx: It means nothing. No crown will recognise it.'
+    - 'Nyx: The Accord won''t read it. We know.'
+    - move:
+        who: Nyx (the steps)
+        route:
+        - jump: [0, 0]
+        wait: true
+    - '\pf[NYX,angry,,Nyx (the steps)]Nyx: Say it anyway.'
+    - move:
+        who: Lantern 1
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 2
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 3
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 4
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 5
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 6
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 7
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 8
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 9
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 10
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 11
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 12
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 13
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 14
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 15
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 16
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Baron 1
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Baron 2
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Baron 3
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Baron 4
+        route:
+        - jump: [0, 0]
+        wait: false
+    - {script: 'pbSEPlay("Anim/Earth4", 100, 60) rescue nil
+
+        pbSEPlay("Crowd cheer", 100, 80) rescue nil
+
+        pfm_shake(5, 10, 60)
+
+        pfm_glow(90, 50, -20, 16, 50)'}
+    - {wait: 36}
+    - move:
+        who: Lantern 1
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 2
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 3
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 4
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 5
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 6
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 7
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 8
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 9
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 10
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 11
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 12
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 13
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 14
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 15
+        route:
+        - jump: [0, 0]
+        wait: false
+    - move:
+        who: Lantern 16
+        route:
+        - jump: [0, 0]
+        wait: false
+    - {wait: 50}
+    - switch: [CH17_NADIR_INDEPENDENT, true]
+    - var: [NADIR_STATE, 3]
+    - var: [CH17_STEP, 3]
+    - {script: pfm_fade_out(24)}
+    - {script: 'pfm_cast({ "Nyx (the steps)" => ["", 0, 0, 2], "Baron 1" => ["", 0, 0, 2], "Baron 2" => ["", 0, 0, 2], "Baron 3" => ["", 0, 0, 2], "Baron 4" => ["",
+        0, 0, 2], "Lantern 1" => ["", 0, 0, 2], "Lantern 2" => ["", 0, 0, 2], "Lantern 3" => ["", 0, 0, 2], "Lantern 4" => ["", 0, 0, 2], "Lantern 5" => ["", 0, 0,
+        2], "Lantern 6" => ["", 0, 0, 2], "Lantern 7" => ["", 0, 0, 2], "Lantern 8" => ["", 0, 0, 2], "Lantern 9" => ["", 0, 0, 2], "Lantern 10" => ["", 0, 0, 2],
+        "Lantern 11" => ["", 0, 0, 2], "Lantern 12" => ["", 0, 0, 2], "Lantern 13" => ["", 0, 0, 2], "Lantern 14" => ["", 0, 0, 2], "Lantern 15" => ["", 0, 0, 2],
+        "Lantern 16" => ["", 0, 0, 2] })'}
+    - {script: 'pfm_tone(0, 0, 0, 0, 0)'}
+    - {wait: 20}
+    - {script: pfm_fade_in(24)}
+    trigger: touch
+    move: fixed
+    cond:
+      var: [CH17_STEP, 2]
+    through: true
+    story: ch17
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH17_STEP, 3]
+    through: true
+    story: ch17
 - type: event
   name: Ysolde (41 Lanterns)
   at: [24, 10]
@@ -358,4 +1333,193 @@ events:
   at: [20, 34]
   post: false
   text: 'THE MOON MARKET — Stalls of secrets, bandages, and unpaid ledgers. North Steps: Nyx''s Empty Stall & Proclamation Terrace.'
+- type: event
+  name: Nyx (the steps)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [24, 12]
+  story: ch17
+- type: event
+  name: Baron 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [21, 14]
+  story: ch17
+- type: event
+  name: Baron 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [22, 13]
+  story: ch17
+- type: event
+  name: Baron 3
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [25, 13]
+  story: ch17
+- type: event
+  name: Baron 4
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [26, 14]
+  story: ch17
+- type: event
+  name: Lantern 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [21, 16]
+  story: ch17
+- type: event
+  name: Lantern 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [23, 16]
+  story: ch17
+- type: event
+  name: Lantern 3
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [25, 16]
+  story: ch17
+- type: event
+  name: Lantern 4
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [22, 17]
+  story: ch17
+- type: event
+  name: Lantern 5
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [24, 17]
+  story: ch17
+- type: event
+  name: Lantern 6
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [26, 17]
+  story: ch17
+- type: event
+  name: Lantern 7
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [21, 18]
+  story: ch17
+- type: event
+  name: Lantern 8
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [23, 18]
+  story: ch17
+- type: event
+  name: Lantern 9
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [25, 18]
+  story: ch17
+- type: event
+  name: Lantern 10
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [19, 19]
+  story: ch17
+- type: event
+  name: Lantern 11
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [22, 19]
+  story: ch17
+- type: event
+  name: Lantern 12
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [24, 19]
+  story: ch17
+- type: event
+  name: Lantern 13
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [27, 19]
+  story: ch17
+- type: event
+  name: Lantern 14
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [20, 20]
+  story: ch17
+- type: event
+  name: Lantern 15
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [23, 20]
+  story: ch17
+- type: event
+  name: Lantern 16
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [26, 20]
+  story: ch17
 raw: data/raw/423.npy
