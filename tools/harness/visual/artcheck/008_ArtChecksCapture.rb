@@ -232,7 +232,6 @@ if ENV["DEMO_PLAN"].to_s.start_with?("artcheck")
         $game_player.through = false
         $game_player.moveto(shore ? shore[0] - 2 : 10, shore ? shore[1] : 10)
         ac_run(10)
-        ac_battle_intro("venam") { TrainerBattle.start(:FESTIVAL_VENAM, "Venam", 1) }
         ac_battle_intro("tova") { TrainerBattle.start(:WYRM_RIDER, "Tova") }
       end
       log("done")

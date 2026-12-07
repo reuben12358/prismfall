@@ -97,17 +97,14 @@ events:
     - 'Juno: Every dawn. Twelve years. He never missed one.'
     - 'Juno: Not even for Ironreach. He must have gone the morning he left.'
     - 'Juno: Sometimes I think she''s listening. Isn''t that stupid?'
-    - if: $game_switches[@@CAMEO_VENAM_DONE]
+    - if: (pfm_get(:ch7_ward_night).to_i >= 2)
       then:
-      - choices: [Play her Venam's Testimony., Not now.]
+      - choices: [Tell her about Ama's eyes., Not now.]
         branches:
-        - - {script: 'pbSEPlay("Glitch Tear Static", 50, 120)'}
-          - {wait: 10}
-          - 'Venam (recording): I was stone for— I don''t know how long. And I could hear everything.'
-          - 'Venam (recording): Everyone who sat with me. Every stupid joke.'
-          - 'Venam (recording): I could hear all of it.'
+        - - '\pf[JUNO,sad,exclaim,Juno Hale]Juno: In the Ward? Her eyes MOVED? You saw that?'
+          - 'Juno: Then they''re in there. They''re awake in there.'
           - {wait: 40}
-          - '\pf[JUNO,crying,dots,Juno Hale]Juno: ...Everything?'
+          - '\pf[JUNO,crying,dots,Juno Hale]Juno: ...Everything? She''s heard everything?'
           - move:
               who: Juno Hale
               route: [turn_up]

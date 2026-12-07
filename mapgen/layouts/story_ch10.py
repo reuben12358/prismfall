@@ -12,7 +12,7 @@ interiors 281/282 from the wave crafts) and the Ironreach Pokémon Center 261. A
   283 Glasshouse Ward    the Thornguard at the Heartgarden way; the gym's doors shut until the Plate (8); "on leaving
                          the gym" (9) -> the Heartgarden
   294 The Heartgarden    "Three Claimants" (3 -> 4: the testament, the ring, Tamsin and the Greenward, "You Knew" on
-                         :ch2_tamsin == :keep_secret), "She's Listening" (4 -> 5, Venam's Testimony on S182), "Little
+                         :ch2_tamsin == :keep_secret), "She's Listening" (4 -> 5, the long speech if the PC saw Ama's eyes move in Ch7), "Little
                          Gardener" (9 -> 10, :ch10_succession_stance), "Dear Uncle Rowan" (11 -> 12, STORY_CHAPTER 11)
   290 / 293 Gym 9        the guide's lines; Juno's J3 with the script's words (Prismfall.gym_battle(pfm_gym(:LEADER_JUNO)):
                          GYMS rival_battle 3 = LEADER_JUNO 30 + the starter slot; field stage 1 + min(V345, 4)), the
@@ -293,12 +293,12 @@ TESTAMENT = [
 
 # ---------------------------------------------------------------------------------- "She's Listening" (4 -> 5)
 J = 'Juno Hale'
-VENAM = [S('pbSEPlay("Glitch Tear Static", 50, 120)'), {'wait': 10},             # the little recording crackles
-         N('Venam (recording)', "I was stone for— I don't know how long. And I could hear everything."),
-         N('Venam (recording)', "Everyone who sat with me. Every stupid joke."),
-         N('Venam (recording)', "I could hear all of it."),
-         {'wait': 40},                                                               # Juno is very still
-         P('JUNO', 'crying', "...Everything?", 'dots', J),
+# The long speech used to hang on a cameo's recording (removed 2026-12-06 with the Rejuvenation characters). It hangs on
+# the PC's own evidence now: the night in the Quiet Ward when Ama's eyes moved (Ch7, :ch7_ward_night >= 2).
+EYES = [P('JUNO', 'sad', "In the Ward? Her eyes MOVED? You saw that?", 'exclaim', J),
+        N('Juno', "Then they're in there. They're awake in there."),
+        {'wait': 40},                                                                # Juno is very still
+        P('JUNO', 'crying', "...Everything? She's heard everything?", 'dots', J),
          MV(J, ['turn_up']), {'wait': 20},                                          # both hands flat on the bark
          N('Juno', "Aunt Elin. It's Juno. I'm fifteen."),
          N('Juno', "I've got a satchel of seeds and a friend who walks into things."),
@@ -318,8 +318,8 @@ LISTENING = [
     N('Juno', "Every dawn. Twelve years. He never missed one."),
     N('Juno', "Not even for Ironreach. He must have gone the morning he left."),
     N('Juno', "Sometimes I think she's listening. Isn't that stupid?"),
-    IF('$game_switches[@@CAMEO_VENAM_DONE]',
-       [CH(["Play her Venam's Testimony.", "Not now."], [VENAM, []], cancel=2)],
+    IF('(pfm_get(:ch7_ward_night).to_i >= 2)',
+       [CH(["Tell her about Ama's eyes.", "Not now."], [EYES, []], cancel=2)],
        [CH(["It isn't stupid.", "..."], [
            [P('JUNO', 'sad', "Dr Mott said they dream. In the Ward.", '', J),
             N('Juno', "He said he'd never said it out loud before. He said it to you."),

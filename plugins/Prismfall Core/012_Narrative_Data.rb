@@ -479,11 +479,8 @@ module Prismfall
       :FESTIVAL_LIN       => "Lin",
       :FESTIVAL_AMARIA    => "Amaria",
       :FESTIVAL_SHELLY    => "Shelly",
-      :FESTIVAL_ALEXANDRA => "Alexandra",
-      :FESTIVAL_VENAM     => "Venam",
       :FESTIVAL_SHIV      => "Shiv",
       :FESTIVAL_GARRET    => "Garret",
-      :FESTIVAL_MELIA     => "Melia",
       :FESTIVAL_TITANIA   => "Titania",
       :FESTIVAL_NOVA      => "Nova"
     }

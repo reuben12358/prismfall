@@ -406,15 +406,6 @@ maps:
     events:
     - {name: Anja (Ice Vault), key: ANJA_VAULT, near: "at the foot of the vault stair", sprite: ANJA, trigger: action,
        condition: "switch(160) && switch(285) && !quest_done(:PG_WEATHER_TRIO)", note: "T3-1 The Thawed Sea and the Deep Seams. Placed at (17, 7)."}
-  309:
-    name: Rimeholt - Sinking Quarter
-    events:
-    - {name: Alexandra, key: ALEXANDRA, patch: "Gemini's 'Alexandra' (her pages are layouts/story_ch11.py's: from CH11_STEP 7, gone on S185): {if: pf_trial_ready?(:ALEXANDRA), then: talk, else: her own lines}",
-       note: "Crystal Sleep (CAMEOS #5): meet her (or take Old Halla's pointer), three fishers, her fight (cameo_battle FESTIVAL_ALEXANDRA v1, :WATER_SURFACE), Draco Meteor tutor, Celine's Notes. Placed 2026-12-02."}
-    - {name: Fixed fisher 1, key: FIXED_FISHER_1, near: "the broken ice by the open water (12, 17)", sprite: "a half-Fixed fisher, frost in the coat", trigger: action,
-       condition: "switch(128) && var(132) >= 7 && !quest_done(:IS_ALEXANDRA) && !quest_flag(:IS_ALEXANDRA, :f1)"}
-    - {name: Fixed fisher 2, key: FIXED_FISHER_2, near: "the broken ice (18, 17)", same_as: "Fixed fisher 1 (flag :f2)"}
-    - {name: Fixed fisher 3, key: FIXED_FISHER_3, near: "the broken ice (26, 17)", same_as: "Fixed fisher 1 (flag :f3)"}
   318:
     name: Whalebone Keep - Ice Vault Depths
     events:

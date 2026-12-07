@@ -1290,7 +1290,7 @@ section("11. Rimeholt, Chapter 11, and two post-game cards on Whalebone Keep (12
 #-------------------------------------------------------------------------------
 # Through the TALK rows the Rimeholt map events call (mapgen/trial_overlay.py 300 / 306 / 308); the Old Bull is a
 # real boss battle; the post-game legends are forced catches (their own fights are the Bosses harness's).
-rq = [:IS_ELEVEN_YEARS, :IS_HARPOON_RITE, :IS_ALEXANDRA, :PG_CALYREX, :PG_WEATHER_TRIO]
+rq = [:IS_ELEVEN_YEARS, :IS_HARPOON_RITE, :PG_CALYREX, :PG_WEATHER_TRIO]
 check("the four Rimeholt / Keep cards are wired (no stubs) and every event Pokemon they name is registered and not a stub",
       rq.all? { |q| tr.get(q) && !tr.get(q)[:stub] } &&
       [:IS_TATSUGIRI, :IS_CETODDLE, :IS_OLD_BULL, :PG_KYOGRE, :PG_GROUDON, :PG_RAYQUAZA, :PG_GLASTRIER, :PG_SPECTRIER, :PG_CALYREX].all? { |m| em.exists?(m) && !em.get(m)[:stub] },
@@ -1352,26 +1352,7 @@ cameo_won = true; cameo_calls = []
 Prismfall.define_singleton_method(:cameo_battle) { |tt, name, v = 0, **kw| cameo_calls << [tt, name, v, kw[:field]]; cameo_won }
 tutor_calls = []
 Object.send(:define_method, :pbMoveTutorChoose) { |move, *_a| tutor_calls << move; true }
-badges9.call(9)
-check("Crystal Sleep waits for Badge 10 and the court", tr.state(:IS_ALEXANDRA) == :locked, tr.state(:IS_ALEXANDRA))
-badges9.call(10); $game_switches[128] = true
-check("offered after the Thaw with 10 badges (CH11_STEP 7): Halla points to her, and Alexandra herself can start it",
-      tr.state(:IS_ALEXANDRA) == :available && tr.talk_ready?(:ALEXANDRA), tr.state(:IS_ALEXANDRA))
-otalk(:ALEXANDRA)
-check("meeting her starts it: step :fishers", tr.at?(:IS_ALEXANDRA, :fishers), tr.step(:IS_ALEXANDRA))
-otalk(:FIXED_FISHER_1); otalk(:FIXED_FISHER_1)
-check("one fisher counts once", tr.count(:IS_ALEXANDRA, :fishers) == 1 && !tr.talk_ready?(:FIXED_FISHER_1), tr.count(:IS_ALEXANDRA, :fishers))
-otalk(:FIXED_FISHER_2); otalk(:FIXED_FISHER_3)
-check("three fishers to the shelters: step :fight", tr.at?(:IS_ALEXANDRA, :fight), tr.step(:IS_ALEXANDRA))
-cameo_won = false
-otalk(:ALEXANDRA)
-check("losing her fight keeps the step (talk to her again)", tr.at?(:IS_ALEXANDRA, :fight) && !$game_switches[185], tr.step(:IS_ALEXANDRA))
-cameo_won = true
-otalk(:ALEXANDRA)
-check("her fight (cameo_battle FESTIVAL_ALEXANDRA v1 on :WATER_SURFACE) won: done, S185, the Draco Meteor tutor, Celine's Notes",
-      tr.done?(:IS_ALEXANDRA) && $game_switches[185] && tutor_calls == [:DRACOMETEOR] &&
-      cameo_calls.last == [:FESTIVAL_ALEXANDRA, "Alexandra", 1, :WATER_SURFACE],
-      "#{tr.state(:IS_ALEXANDRA)} #{cameo_calls.inspect} #{tutor_calls.inspect}")
+badges9.call(10); $game_switches[128] = true   # the state the removed Crystal Sleep checks left for the cards below
 Prismfall.define_singleton_method(:cameo_battle, cb_orig)
 $game_switches[185] = false
 # --- T3-1 The Thawed Sea and the Deep Seams (308) -------------------------------------------------

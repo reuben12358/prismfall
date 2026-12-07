@@ -1,17 +1,13 @@
 # Festival cameo champions (design/CAMEOS.md). Levels are offsets from the ace (0).
 # Art ids (VS bust / portraits / overworld sheet) are the cameo's name in capitals: FESTIVAL_SHELLY -> SHELLY. Their looks are
 # the home-game ones (Reuben's cameo art rule, 2026-11-24); the wiring and the event placement table are in
-# design/CAMEOS.md "Art, wiring and event placement". Signature species only; no legendary except Alexandra's Latias,
-# which CAMEOS.md names as her ace.
+# design/CAMEOS.md "Art, wiring and event placement". Signature species only; no legendaries.
 # Sidequest cameos (design/CAMEOS.md, SPINE Rev 4): version 1 = the sidequest fight at its placement level,
 # version 2 = post-game rematch at 100. Levels in team lists are offsets from the ace (0).
 # versions: {version: (ace_level, mode)}; mode None = full team, "last4" = last four (tag-double halves), "flat" = all at ace.
 PLACEMENT = {
     "FESTIVAL_SHELLY":    {1: (21, None), 2: (100, None)},   # Act I Gossamer Deepwood after Gym 2 (SPINE Rev 14), DOUBLE (v1 uses V1_TEAMS)
-    "FESTIVAL_VENAM":     {1: (38, None), 2: (100, None)},   # Act II Miasma Caverns, :CORROSIVE_MIRE
     "FESTIVAL_GARRET":    {1: (46, None), 2: (100, None)},   # Act II Ironreach lower shafts, :COLOSSEUM
-    "FESTIVAL_MELIA":     {1: (50, None), 2: (100, None)},   # Act III Royal Chase
-    "FESTIVAL_ALEXANDRA": {1: (56, None), 2: (100, None)},   # Act III Rimeholt sunken town
     "FESTIVAL_AMARIA":    {1: (78, "last4"), 2: (100, None)},  # Act IV Aurelia, tag DOUBLE with Titania, :WATER_SURFACE
     "FESTIVAL_TITANIA":   {1: (78, "last4"), 2: (100, None)},
     "FESTIVAL_SHIV":      {1: (84, None), 2: (100, None)},   # Act V Gloaming dusk-chapels
@@ -62,31 +58,6 @@ def CAMEOS(P):
         P("VOLCARONA", 0, "FLAMEBODY", "HEAVYDUTYBOOTS", "MODEST", "HEATWAVE,BUGBUZZ,QUIVERDANCE,PROTECT", "S",
           hard={"moves": "HEATWAVE,BUGBUZZ,QUIVERDANCE,GIGADRAIN"}),
     ])
-    c("FESTIVAL_ALEXANDRA", "Alexandra", 95, "Thank you. ...If yours wake up, will you write to me?", [
-        P("SIGILYPH", -4, "MAGICGUARD", "LIFEORB", "TIMID", "PSYCHIC,AIRSLASH,HEATWAVE,COSMICPOWER", "S"),
-        P("STARMIE", -3, "ANALYTIC", "LIFEORB", "TIMID", "HYDROPUMP,PSYCHIC,ICEBEAM,RECOVER", "S", casual={"item": "SITRUSBERRY"}),
-        # Her sidequest fight is in Rimeholt's sunken lower town (open water after the Thaw): Earthquake and Stealth Rock
-        # fail on Water Surface, so the dragons carry moves that work there.
-        P("ALTARIA", -2, "NATURALCURE", "LEFTOVERS", "JOLLY", "DRAGONDANCE,DRAGONCLAW,IRONTAIL,ROOST", "A"),
-        P("GARCHOMP", -2, "ROUGHSKIN", "ROCKYHELMET", "JOLLY", "DRAGONCLAW,STONEEDGE,IRONHEAD,SWORDSDANCE", "A"),
-        P("DRAGONITE", -1, "MULTISCALE", "LUMBERRY", "ADAMANT", "DRAGONDANCE,EXTREMESPEED,DRAGONCLAW,FIREPUNCH", "A"),
-        P("LATIAS", 0, "LEVITATE", "SOULDEW", "TIMID", "DRACOMETEOR,PSYCHIC,CALMMIND,RECOVER", "S",
-          hard={"item": "LATIASITE", "moves": "DRACOMETEOR,PSYSHOCK,MISTBALL,RECOVER"},
-          casual={"item": "SITRUSBERRY"}),
-    ])
-    c("FESTIVAL_VENAM", "Venam", 93, "Okay, OKAY, you're good! Don't let it go to your head, glass-boy-or-girl!", [
-        P("TOXTRICITY", -3, "PUNKROCK", "THROATSPRAY", "MODEST", "OVERDRIVE,SLUDGEBOMB,BOOMBURST,VOLTSWITCH", "S"),
-        P("GARBODOR", -3, "AFTERMATH", "ROCKYHELMET", "ADAMANT", "GUNKSHOT,DRAINPUNCH,TOXICSPIKES,STOMPINGTANTRUM", "BA"),
-        P("MUK", -2, "POISONTOUCH", "ASSAULTVEST", "ADAMANT", "POISONJAB,KNOCKOFF,FIREPUNCH,SHADOWSNEAK", "BA", form=1),
-        # Corrosive Mire (v1): Venoshock is always doubled against grounded targets; Corrosion is +1 Attack on entry;
-        # two Flamethrowers burn the marsh gas off (-> Wasteland) and scorch grounded foes on the way.
-        P("SALAZZLE", -2, "CORROSION", "BLACKSLUDGE", "TIMID", "VENOSHOCK,SLUDGEBOMB,FLAMETHROWER,NASTYPLOT", "S", gender="female"),
-        # Synthetic Seed on the Mire: +1 Atk, +1 Sp. Atk and a poisoning a Poison type shrugs off.
-        P("TOXICROAK", -1, "DRYSKIN", "SYNTHETICSEED", "JOLLY", "GUNKSHOT,DRAINPUNCH,SUCKERPUNCH,SWORDSDANCE", "A",
-          casual={"item": "BLACKSLUDGE"}),
-        P("SEVIPER", 0, "INFILTRATOR", "LIFEORB", "NAIVE", "POISONJAB,FLAMETHROWER,EARTHQUAKE,SUCKERPUNCH", "MX",
-          casual={"item": "BLACKSLUDGE", "ab": "SHEDSKIN"}),
-    ])
     c("FESTIVAL_SHIV", "Shiv", 94, "Huh. In the dream, you lost. Dreams lie. Most of them, anyway.", [
         P("SABLEYE", -4, "PRANKSTER", "LEFTOVERS", "CAREFUL", "WILLOWISP,FOULPLAY,RECOVER,TAUNT", "SD"),
         P("LIEPARD", -3, "PRANKSTER", "FOCUSSASH", "JOLLY", "FAKEOUT,FOULPLAY,ENCORE,THUNDERWAVE", "A"),
@@ -109,17 +80,6 @@ def CAMEOS(P):
         # rematch (v2, ace 100) Megas on every difficulty (gen.py MEGA_FROM).
         P("LUCARIO", 0, "JUSTIFIED", "LIFEORB", "JOLLY", "SWORDSDANCE,CLOSECOMBAT,METEORMASH,EXTREMESPEED", "A",
           mega="LUCARIONITE"),
-    ])
-    c("FESTIVAL_MELIA", "Melia", 92, "You decided. I can see it. ...I'm glad.", [
-        P("SNORLAX", -3, "THICKFAT", "LEFTOVERS", "CAREFUL", "BODYSLAM,CURSE,REST,EARTHQUAKE", "SPD"),
-        P("LOPUNNY", -2, "LIMBER", "LIFEORB", "JOLLY", "FAKEOUT,HIGHJUMPKICK,RETURN,ICEPUNCH", "A", casual={"item": "SITRUSBERRY"}),
-        P("MIMIKYU", -2, "DISGUISE", "LIFEORB", "JOLLY", "PLAYROUGH,SHADOWCLAW,SHADOWSNEAK,SWORDSDANCE", "A",
-          casual={"item": "SITRUSBERRY"}),
-        P("DUDUNSPARCE", -1, "SERENEGRACE", "LEFTOVERS", "CALM", "HYPERDRILL,AIRSLASH,GLARE,ROOST", "SD"),
-        P("ZOROARK", -1, "ILLUSION", "LIFEORB", "TIMID", "NIGHTDAZE,FLAMETHROWER,FOCUSBLAST,NASTYPLOT", "S",
-          casual={"item": "SITRUSBERRY"}),
-        P("TOGEKISS", 0, "SERENEGRACE", "LEFTOVERS", "BOLD", "AIRSLASH,DAZZLINGGLEAM,WISH,PROTECT", "BS", nick="Hapi",
-          hard={"moves": "AIRSLASH,DAZZLINGGLEAM,NASTYPLOT,ROOST"}),
     ])
     c("FESTIVAL_TITANIA", "Titania", 94, "Hmph. A worthy blade. Amaria, we're leaving— no, fine, ONE photo.", [
         P("KLEFKI", -4, "PRANKSTER", "LIGHTCLAY", "BOLD", "REFLECT,LIGHTSCREEN,SPIKES,PLAYROUGH", "PD"),

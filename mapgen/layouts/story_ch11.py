@@ -776,13 +776,6 @@ def events_309():
             *[walk_on(n, 3 + i, 0) for i, n in enumerate(LAMPS + GREYS)],
             *[walk_on(r[0], 10 + i, 0) for i, r in enumerate(RESCUES)]]
 
-# Alexandra (CAMEOS #5, "Crystal Sleep") is in the Sinking Quarter from the morning after the court (side content
-# opens at CH11_STEP 7); Gemini's pre-Thaw page is taken off, its post-Thaw lines kept.
-def alexandra_pages(spec_events):
-    e = next(e for e in spec_events if e.get('name') == 'Alexandra')
-    own = {k: v for k, v in next(pg for pg in e['pages'] if pg.get('graphic')).items() if k not in ('story', 'cond')}
-    return [page([]), dict(copy.deepcopy(own), cond=V(7)), page([], cond={'switch': 'CAMEO_ALEXANDRA_DONE'})]   # gone after Crystal Sleep
-
 
 # ============================================================================================ 314 Net Row: dawn (V132 6)
 ANJA_ROOF, JUNO_BABY = 'Anja (roof)', 'Juno (baby)'
@@ -1310,9 +1303,8 @@ def main():
     for name in ('Guest Rest Bench', 'Guest Rest Bench East'):
         print('map 301: %-32s %d changed' % (name, SL.set_pages(FILES[301], 301, name, bench_pages(s301, name), TAG)))
     print('map 301: %d events (screen)' % SL.patch(FILES[301], 301, events_301(), SCREEN_301, TAG))
-    # 309 the Thaw night; Alexandra after the court
+    # 309 the Thaw night
     print('map 309: %d events' % SL.patch(FILES[309], 309, events_309(), None, TAG))
-    print('map 309: Alexandra %d changed' % SL.set_pages(FILES[309], 309, 'Alexandra', alexandra_pages(spec_events(309)), TAG))
     # 314 dawn
     print('map 314: %d events' % SL.patch(FILES[314], 314, events_314(), None, TAG))
     for x in (15, 16, 17):

@@ -296,10 +296,3 @@ EVENTS[308] = EVENTS.get(308, []) + [
 # post-game Kyogre waits in its Abyssal Basin, by the Lore Monolith.
 EVENTS[318] = EVENTS.get(318, []) + [
     ev('Kyogre (Abyssal Basin)', (16, 30), 'PG_VAULT_KYOGRE', 'Followers/KYOGRE', condition='quest_step(:PG_WEATHER_TRIO) == :sea')]
-# Crystal Sleep (Ch11, CAMEOS #5, 2026-12-02): Alexandra's pages are layouts/story_ch11.py's (from CH11_STEP 7, gone on
-# S185); three half-Fixed fishers sit on the broken ice by the open water until she and you move them.
-PATCHES[309] = dict(PATCHES.get(309, {}), **{'Alexandra': 'ALEXANDRA'})
-EVENTS[309] = EVENTS.get(309, []) + [
-    ev('Fixed fisher %d' % i, xy, 'FIXED_FISHER_%d' % i, sp, d='down',
-       condition='switch(128) && var(132) >= 7 && !quest_done(:IS_ALEXANDRA) && !quest_flag(:IS_ALEXANDRA, :f%d)' % i)
-    for i, xy, sp in ((1, (12, 17), 'NPC 20'), (2, (18, 17), 'NPC 21'), (3, (26, 17), 'NPC 11'))]

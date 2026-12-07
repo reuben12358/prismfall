@@ -83,14 +83,6 @@ stub.call(:IS_SINKING_QUARTER, {
   :reward => { :items => [[:EXPCANDYL, 2]] }, :touches => "Refugee arc (S168 ISENMAR_MARTIAL_LAW); Thane / Anja politics",
   :design => "Timed escort over breaking ice (floes sink after N steps); at the gate the checkpoint officer is an ISENMAR_OFFICER battle or a bribe or Anja's word if her bond is good."
 })
-stub.call(:IS_ALEXANDRA, {
-  :trial => :ISENMAR, :title => "Crystal Sleep", :giver => "Old Halla Brinesdottir", :map => 309, :where => "the sunken lower town, Rimeholt",
-  :rank => 3, :points => 3, :rec_level => 56, :chapter => 11, :unlock => "badges >= 10 && switch(128)", :tags => [:cameo, :battle],
-  :summary => "Something sleeps in a block of ice in the sunken quarter: a woman, very much alive, very annoyed about it.",
-  :steps => { :ask => "Thaw the sleeper in the sunken lower town.", :fight => "She wants to know whether this world is worth waking up in." },
-  :reward => { :items => [[:ICYROCK, 1]] }, :touches => "CAMEOS.md #5 'Crystal Sleep' (FESTIVAL_ALEXANDRA)",
-  :design => "Board pointer for the Alexandra cameo; her event completes the quest."
-})
 stub.call(:IS_SAGA_OF_THE_ICE, {
   :trial => :ISENMAR, :title => "The Saga of the Glass Dunes", :giver => "Bersi Gullsong", :map => 921, :where => "Skaldfast",
   :rank => 5, :points => 5, :rec_level => 70, :chapter => 15, :unlock => "badges >= 13", :tags => [:war, :final_trial],
@@ -196,14 +188,6 @@ stub.call(:NA_SWEETROT, {
   :steps => { :ask => "Find the tea the vendors keep asking for.", :cup => "Brew it." },
   :reward => { :pokemon => :NA_POLTCHAGEIST }, :touches => "Running gag 1 (Larch's kelp tea)",
   :design => "The only tea bitter enough is Larch's kelp tea. Bring a cup (mailed from Tidewatch at your request, with a furious note). A Poltchageist climbs into the cup and refuses to leave."
-})
-stub.call(:NA_VENAM, {
-  :trial => :NADIR, :title => "Sewer Royalty", :giver => "Six-Fingers Ottoline", :map => 644, :where => "the Miasma Caverns under Mirefen",
-  :rank => 2, :points => 3, :rec_level => 38, :chapter => 7, :unlock => "badges >= 6 && switch(118)", :tags => [:cameo, :battle],
-  :summary => "Somebody has crowned herself queen of the Miasma Caverns. Ottoline wants to know who's charging tolls on her sumps.",
-  :steps => { :ask => "Find the 'queen' of the Miasma Caverns.", :fight => "She settles disputes the usual way." },
-  :reward => { :items => [[:BLACKSLUDGE, 1]] }, :touches => "CAMEOS.md #2 'Sewer Royalty' (FESTIVAL_VENAM)",
-  :design => "Board pointer for the Venam cameo; her event completes the quest."
 })
 stub.call(:NA_GARRET, {
   :trial => :NADIR, :title => "Two Lucarios", :giver => "Six-Fingers Ottoline", :map => 263, :where => "Ironreach's lower shafts",

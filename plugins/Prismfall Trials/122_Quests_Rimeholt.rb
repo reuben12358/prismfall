@@ -11,11 +11,7 @@
 #                              Tower Two (300), at dusk: the Old Bull -> back to the Tally. The script puts
 #                              it on the Tally after the court too; the catalogue's "before the Thaw only"
 #                              predates it (the upper harbour ice still holds after the Thaw).
-#   Crystal Sleep              Alexandra's cameo (CAMEOS #5) in the Sinking Quarter (309), after the court:
-#                              Old Halla's board points to her; three half-Fixed fishers to the tower shelters,
-#                              then her fight (cameo_battle, FESTIVAL_ALEXANDRA v1, :WATER_SURFACE), a Draco
-#                              Meteor tutor, Celine's Notes, S185. story/30 re-points the stub's "asleep in a
-#                              block of ice" to CAMEOS's staging: she is awake, among the Fixed.
+#   (Crystal Sleep, the Alexandra cameo, was removed on 2026-12-06 with the other Rejuvenation characters.)
 #   Crown of the Hoarwood      (T2-5) Anja and Ysolde at the Great Tally (306). The steeds' grounds are the
 #                              Hoarwood (701) and the Obsidian Barrows (760), and the king comes back to the
 #                              Hoarwood: none built yet, so the card stays locked until both maps exist
@@ -28,8 +24,7 @@
 #===============================================================================
 tr = Prismfall::Trials
 tr::SPEAKERS.merge!({
-  :TORSTEIN => "Old Torstein", :HALLA => "Old Halla", :ICE_FISHER => "Ice-Fisher", :SKEGGI => "Rite-Harpooner Skeggi",
-  :ALEXANDRA => "Alexandra", :FIXED_FISHER => "Fisher"
+  :TORSTEIN => "Old Torstein", :HALLA => "Old Halla", :ICE_FISHER => "Ice-Fisher", :SKEGGI => "Rite-Harpooner Skeggi"
 })
 
 # Two read-only condition functions for these cards (Core 014's whitelist; absent in tools/trials_docs.rb's stubs).
@@ -142,77 +137,6 @@ tr.quest(:IS_HARPOON_RITE, {
       [:HALLA, :neutral, "Take this. It's ice that won't melt. We give it to the ones who didn't."],
       { :complete => true }
     ]
-  }
-})
-
-#===============================================================================
-# Crystal Sleep (Ch11, the Sinking Quarter on 309; CAMEOS #5)
-#===============================================================================
-alexandra_fight = proc do |ctx|
-  won = Prismfall.cameo_battle(:FESTIVAL_ALEXANDRA, "Alexandra", 1, field: :WATER_SURFACE)
-  $player.heal_party if $player && !won
-  next if won
-  ctx[:result] = :lost
-  raise Prismfall::Trials::Script::Halt          # the step stays; talk to her again
-end
-alexandra_rewards = proc do |_ctx|
-  $game_switches[185] = true if $game_switches                  # S185 CAMEO_ALEXANDRA_DONE
-  pfm_item(:CELINESNOTES, 1, "Celine's Notes") if defined?(pfm_item)
-  pbMoveTutorChoose(:DRACOMETEOR) if defined?(pbMoveTutorChoose)
-end
-tr.quest(:IS_ALEXANDRA, {
-  :trial => :ISENMAR, :title => "Crystal Sleep", :giver => "Old Halla Brinesdottir", :map => 309,
-  :where => "the Sinking Quarter, Rimeholt", :rank => 3, :points => 3, :rec_level => 56, :chapter => 11,
-  :unlock => "badges >= 10 && switch(128) && var(132) >= 7", :board => true, :tags => [:cameo, :battle],
-  :summary => "A tall woman with a Latias is walking among the half-Fixed fishers on the broken ice, asking each one whether they can hear her.",
-  :steps => { :find => "Find the woman with the Latias in the Sinking Quarter.",
-              :fishers => "Help Alexandra move three Fixed fishers to the tower shelters before the next freeze.",
-              :fight => "Alexandra wants to know whether this world is worth waking up in." },
-  :reward => {},
-  :touches => "CAMEOS.md #5 (FESTIVAL_ALEXANDRA v1, S185); Draco Meteor tutor; CELINE'S NOTES; Field Notes 'the sleepers may be dreaming'",
-  :design => "Awake among the Fixed (story/30 reconciles the stub to CAMEOS). Three fishers to the shelters, her fight on Water Surface, the tutor and the notes; she goes after it (her page ends on S185).",
-  :scenes => {
-    :offer => [
-      [:HALLA, :neutral, "There's a woman on the broken ice in the lower town. Tall. A red dragon with her, like a kite with a heart in it."],
-      [:HALLA, :neutral, "She came up out of the black water the night of the Thaw, and she's been talking to the frozen fishers ever since. Asking if they can hear her."],
-      [:HALLA, :sad, "Nobody's told her they can't. Go and help her, or go and tell her."],
-      { :choice => "Go to the Sinking Quarter?", :options => [
-          ["I'll find her.", [{ :accept => true }]],
-          ["Not now.", [[:HALLA, :neutral, "She's not going anywhere. None of them are."]]]] }
-    ],
-    :meet => [
-      { :if => "quest_state(:SELF) == :available", :then => [{ :accept => true }] },
-      [:ALEXANDRA, :neutral, "Can you hear me? ...No. Not this one either."],
-      [:ALEXANDRA, :neutral, "You're the one who was on the platform. They say you ran when you were told to. That's rarer than it sounds."],
-      [:ALEXANDRA, :sad, "My mother has been asleep in crystal for a long time. These people look like her. Halfway between here and somewhere else."],
-      [:ALEXANDRA, :neutral, "Three of them are still out on the ice, and it freezes again tonight. Help me get them to the towers' shelters."],
-      { :step => :fishers }
-    ],
-    :fisher => [
-      { :map => "A fisher sits on the broken ice with frost in the creases of their coat, glassy at the fingertips, eyes open." },
-      [:ALEXANDRA, :neutral, "Can you hear me? Take my friend's arm. That's it. One step, then another."],
-      { :count => [:fishers, 1] },
-      { :if => "quest_count(:SELF, :fishers) >= 3", :then => [
-          [:ALEXANDRA, :sad, "Three. And how many more in this city alone? ...Don't answer that."],
-          { :step => :fight }] }
-    ],
-    :waiting => [
-      [:ALEXANDRA, :neutral, "There are still fishers out on the ice. The towers' shelters, before the freeze."]
-    ],
-    :fight => [
-      [:ALEXANDRA, :neutral, "Where I come from, I'm the one they call when a world needs deciding about."],
-      [:ALEXANDRA, :smug, "Show me whether this one is worth waking up in."],
-      { :script => alexandra_fight },
-      [:ALEXANDRA, :happy, "It is. Or you are. That will do for now."],
-      [:ALEXANDRA, :neutral, "These are my mother's notes. Crystal stasis, from a doctor who didn't believe in giving up. Show them to your Mirefen Warden."],
-      { :script => alexandra_rewards },
-      "FIELD NOTES: \"Alexandra thinks the Fixed can hear us. The sleepers may be dreaming.\"",
-      [:ALEXANDRA, :sad, "My mother has been asleep in crystal for a long time. I'd like to know if yours wake up."],
-      { :complete => true }
-    ],
-    :fisher1 => [{ :flag => [:f1, true] }, { :run => :fisher }],
-    :fisher2 => [{ :flag => [:f2, true] }, { :run => :fisher }],
-    :fisher3 => [{ :flag => [:f3, true] }, { :run => :fisher }]
   }
 })
 

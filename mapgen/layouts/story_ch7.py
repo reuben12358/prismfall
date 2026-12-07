@@ -754,30 +754,6 @@ WICK_SCENE = [
 WICK_PAGE = [IF('$game_variables[@@CH7_STEP] == 3 && $game_switches[@@CH7_WICK_DONE] != true', WICK_SCENE, WICK_MURMUR)]
 
 
-VENAM = 'Venam (Sewer Royalty Cameo)'
-VENAM_EYES = ('\n      if pfm_get(:ch7_ward_night).to_i >= 2\n'
-              '        pbMessage(_INTL("Venam: Moving eyes? Yeah. Mine did that. Nobody believed me either."))\n'
-              '      end')
-
-
-def venam(evs):
-    """644: Venam's cameo after J2 (CAMEOS.md: "after Gym 6 and J2"; the board's unlock is badges >= 6 && S118), and the
-    script's one extra line for a PC who has seen Ama's eyes move, right after she speaks of being stone"""
-    for name in (VENAM, "Venam's Seviper"):
-        e = next((e for e in evs if e.get('name') == name), None)
-        if e is None: continue
-        real = [p for p in e['pages'] if p.get('commands')]
-        if not real: continue
-        pg = real[-1]
-        pg['cond'] = {'switch': 'CH7_J2_DONE'}
-        c = pg['commands'][0]
-        if name == VENAM and isinstance(c, dict) and 'Moving eyes?' not in c.get('script', ''):
-            key = 'pbReceiveItem(:BLACKSLUDGE)'
-            assert key in c['script']
-            c['script'] = c['script'].replace(key, key + VENAM_EYES, 1)
-        e['pages'] = [dict(page([], through=True), story=TAG), pg]
-
-
 def road_main():
     for mid, talks in ROAD_TALK.items():
         edit(FILES[mid], mid, [first_page(n, c) for n, c in talks.items()])
@@ -794,8 +770,6 @@ def road_main():
     for k in range(1, 6):
         SL.set_pages(FILES[648], 648, 'Weeping Fen Field Notes %d' % k, [page(FEN_NOTES, trigger='touch', through=True)], TAG)
     print('map 648: Brother Wick (%d)' % SL.set_pages(FILES[648], 648, WICK, [page(WICK_PAGE, 'WICK', 'left')], TAG))
-    edit(FILES[644], 644, [venam])
-    print('map 644: Venam after J2, the moving-eyes line')
 
 
 def edit(spec_file, mid, fns):

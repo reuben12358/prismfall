@@ -47,10 +47,10 @@ module Prismfall
     # Art Drops 15-16: rulers and the Council
     "Eirik" => "EIRIK", "Hrothgar" => "HROTHGAR", "Kassan" => "KASSAN", "Okoro" => "OKORO",
     "Gutter" => "GUTTER", "Renata" => "RENATA", "Sallow" => "RENATA",
-    # Riot Punk Zara (the old punk "Venam" art, moved to an original character 2026-11-24)
+    # Riot Punk Zara (an original character; Gemini's own punk design)
     "Zara" => "ZARA",
     # Sister-game cameos in their home-game looks (design/CAMEOS.md; Gemini cameo waves 1-3)
-    "Venam" => "VENAM", "Shelly" => "SHELLY", "Melia" => "MELIA", "Alexandra" => "ALEXANDRA",
+    "Shelly" => "SHELLY",
     "Amaria" => "AMARIA", "Titania" => "TITANIA", "Garret" => "GARRET", "Shiv" => "SHIV",
     "Lin" => "LIN", "Nova" => "NOVA"
   }

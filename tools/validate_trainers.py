@@ -123,8 +123,8 @@ SINGLE_BOSSES = [  # (type, name, min ace level, max ace level) - Standard/Hard
 # ace in this range (Standard/Hard).
 # design/CAMEOS.md placements: {type: {version: ace level}}
 CAMEO_PLACEMENT = {
-    "FESTIVAL_SHELLY": {1: 21, 2: 100}, "FESTIVAL_VENAM": {1: 38, 2: 100}, "FESTIVAL_GARRET": {1: 46, 2: 100},
-    "FESTIVAL_MELIA": {1: 50, 2: 100}, "FESTIVAL_ALEXANDRA": {1: 56, 2: 100}, "FESTIVAL_AMARIA": {1: 78, 2: 100},
+    "FESTIVAL_SHELLY": {1: 21, 2: 100}, "FESTIVAL_GARRET": {1: 46, 2: 100},
+    "FESTIVAL_AMARIA": {1: 78, 2: 100},
     "FESTIVAL_TITANIA": {1: 78, 2: 100}, "FESTIVAL_SHIV": {1: 84, 2: 100}, "FESTIVAL_LIN": {1: 100},
     "FESTIVAL_NOVA": {1: 90},
 }

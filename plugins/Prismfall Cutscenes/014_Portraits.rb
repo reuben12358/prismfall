@@ -96,7 +96,7 @@ module Prismfall
       MAELIS DASK EIRIK HROTHGAR KASSAN RENATA SALLOW GUTTER OKORO DELPHINE
       VESPER WENNA MARTIN WENLOW
       AURELIUS COLL REFLECTION ZARA
-      VENAM SHELLY GARRET MELIA ALEXANDRA AMARIA TITANIA SHIV LIN NOVA
+      SHELLY GARRET AMARIA TITANIA SHIV LIN NOVA
       ASHE ASHKAAR_OFFICER ISENMAR_OFFICER MERIDIAN_ADMIN MERIDIAN_ASHE OCTAVE_SINGER
     ]
 
@@ -885,8 +885,8 @@ Prismfall::Portrait.register(:KASSAN,   name: "Prince-Elector Kassan", cast: tru
 Prismfall::Portrait.register(:REFLECTION, name: "Reflection",       trainer: :REFLECTION, cast: true)
 Prismfall::Portrait.register(:ZARA,     name: "Zara",               trainer: :PUNK_ZARA, cast: true)
 # Sister-game cameos (design/CAMEOS.md): home-game looks, 12 expressions each
-{ :VENAM => :FESTIVAL_VENAM, :SHELLY => :FESTIVAL_SHELLY, :GARRET => :FESTIVAL_GARRET, :MELIA => :FESTIVAL_MELIA,
-  :ALEXANDRA => :FESTIVAL_ALEXANDRA, :AMARIA => :FESTIVAL_AMARIA, :TITANIA => :FESTIVAL_TITANIA,
+{ :SHELLY => :FESTIVAL_SHELLY, :GARRET => :FESTIVAL_GARRET,
+  :AMARIA => :FESTIVAL_AMARIA, :TITANIA => :FESTIVAL_TITANIA,
   :SHIV => :FESTIVAL_SHIV, :LIN => :FESTIVAL_LIN, :NOVA => :FESTIVAL_NOVA }.each do |id, type|
   Prismfall::Portrait.register(id, trainer: type, cast: true)
 end

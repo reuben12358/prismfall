@@ -7,8 +7,7 @@
 #       while the Harpoon Rite is open), Torstein's Avalugg beside him once the quest is done (new, no talk)
 #   306 the Mead Hall: "Old Halla Brinesdottir" (patch HALLA: the Harpoon Rite, Crystal Sleep's pointer; her own
 #       lines still open the Isenmar keeper)
-#   309 the Sinking Quarter: "Alexandra" (patch ALEXANDRA; her pages are the Ch11 layer's, from CH11_STEP 7) and
-#       three half-Fixed fishers on the broken ice (new, FIXED_FISHER_1..3, while Crystal Sleep is on :fishers), Anja at the Great Tally in the post-game (new, ANJA_TALLY: Crown of the Hoarwood)
+#   306: Anja at the Great Tally in the post-game (new, ANJA_TALLY: Crown of the Hoarwood)
 #   308 the Ice Vault: Anja by the vault stair in the post-game (new, ANJA_VAULT); 318 the Vault Depths: Kyogre in
 #       the Abyssal Basin while T3-1 is on its first step (new, PG_VAULT_KYOGRE)
 #   Not built: the steeds and the king (701 the Hoarwood, 760 the Obsidian Barrows: PG_GLASTRIER_GROUND,
@@ -29,19 +28,7 @@ Prismfall::Trials::TALK.merge!({
   #--- Whalebone Keep, the Mead Hall (306) -----------------------------------------------------------
   :HALLA => { :rows => [
     [:IS_HARPOON_RITE, "quest_state(:SELF) == :available", :offer],
-    [:IS_HARPOON_RITE, "quest_step(:SELF) == :tally", :tally],
-    [:IS_ALEXANDRA, "quest_state(:SELF) == :available", :offer]] },
-  #--- the Sinking Quarter (309): Crystal Sleep ---------------------------------------------------------
-  :ALEXANDRA => { :rows => [
-    [:IS_ALEXANDRA, "quest_state(:SELF) == :available || quest_step(:SELF) == :find", :meet],
-    [:IS_ALEXANDRA, "quest_step(:SELF) == :fishers", :waiting],
-    [:IS_ALEXANDRA, "quest_step(:SELF) == :fight", :fight]] },
-  :FIXED_FISHER_1 => { :rows => [[:IS_ALEXANDRA, "quest_step(:SELF) == :fishers && !quest_flag(:SELF, :f1)", :fisher1]],
-                       :idle => "The fisher sits very still, frost in the creases of their coat." },
-  :FIXED_FISHER_2 => { :rows => [[:IS_ALEXANDRA, "quest_step(:SELF) == :fishers && !quest_flag(:SELF, :f2)", :fisher2]],
-                       :idle => "The fisher sits very still, frost in the creases of their coat." },
-  :FIXED_FISHER_3 => { :rows => [[:IS_ALEXANDRA, "quest_step(:SELF) == :fishers && !quest_flag(:SELF, :f3)", :fisher3]],
-                       :idle => "The fisher sits very still, frost in the creases of their coat." },
+    [:IS_HARPOON_RITE, "quest_step(:SELF) == :tally", :tally]] },
   :ANJA_TALLY => { :rows => [
     [:PG_CALYREX, "quest_state(:SELF) == :available", :offer]],
     :idle => "Anja: Legends keep. So do I." },

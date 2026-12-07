@@ -878,6 +878,25 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
     end
 
 
+    # Not a game over: "She's Listening" on 294 (Ch10, 4 -> 5) with the long speech, which hangs on the PC having seen
+    # Ama's eyes move in Ch7 since the cameo's recording was removed (GO_KEYS=check_listening).
+    def go_check_listening
+      g_new(294, "Juno Hale", 2, 8, level: 50, badges: 8) do
+        g_var("STORY_ACT", 2); g_var("STORY_CHAPTER", 10); g_var("CH10_STEP", 4)
+      end
+      pfm_set(:ch7_ward_night, 2)                                # by hand: the Quiet Ward night of Ch7
+      $game_map.need_refresh = true
+      g_settle(1500)
+      GoCap.picks = ["Tell her about Ama's eyes."]
+      GoCap.fallback = :last
+      GoCap.log_msgs = true
+      j = g_ev("Juno Hale")
+      ok = g_go(j.x, j.y, :use, 6000)
+      g_run(20000, 5) { g_idle? && g_v("CH10_STEP") >= 5 }
+      GoCap.log_msgs = false
+      log("RESULT check_listening: started=#{ok} CH10_STEP=#{g_v('CH10_STEP')} picks left=#{GoCap.picks.inspect} #{g_state}")
+    end
+
     # Not a game over: the Galarian Weezing in the chimney mouth on 811 (GO_KEYS=check_clear_air). Up the ladder, USE.
     def go_check_clear_air
       g_new(811, 54, 13, 8, level: 70, badges: 15)

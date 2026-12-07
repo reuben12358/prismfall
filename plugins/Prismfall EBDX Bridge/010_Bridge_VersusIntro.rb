@@ -56,10 +56,10 @@ module PrismfallVS
     :LEADER_ODESSA => "ODESSA", :LEADER_ILSA => "ILSA", :LEADER_BASTIAN => "BASTIAN", :LEADER_YSOLDE => "YSOLDE",
     :LEADER_MAGNUS => "MAGNUS", :LEADER_NYX => "NYX", :LEADER_CELESTINE => "CELESTINE", :LEADER_SIGRUN => "SIGRUN",
     # Sister-game cameos, in their home-game looks (design/CAMEOS.md; Gemini cameo waves 1-3, 2026-11-24/25)
-    :FESTIVAL_VENAM => "VENAM", :FESTIVAL_SHELLY => "SHELLY", :FESTIVAL_GARRET => "GARRET",
-    :FESTIVAL_MELIA => "MELIA", :FESTIVAL_ALEXANDRA => "ALEXANDRA", :FESTIVAL_AMARIA => "AMARIA",
+    :FESTIVAL_SHELLY => "SHELLY", :FESTIVAL_GARRET => "GARRET",
+    :FESTIVAL_AMARIA => "AMARIA",
     :FESTIVAL_TITANIA => "TITANIA", :FESTIVAL_SHIV => "SHIV", :FESTIVAL_LIN => "LIN", :FESTIVAL_NOVA => "NOVA",
-    :PUNK_ZARA      => "ZARA",       # Riot Punk Zara (the punk art that used to be Venam's)
+    :PUNK_ZARA      => "ZARA",       # Riot Punk Zara (an original character)
     :REFLECTION     => "REFLECTION", # PBS name "???"
     :WENLOW         => "WENLOW",     # Interlude IV's player side (no bust yet: his portrait at 1.5x)
     # Class busts: every trainer of the class shares one (Art Drop 17 / commit 5edcbd9)
@@ -80,9 +80,9 @@ module PrismfallVS
     # Art Drop 13
     "VESPER" => :gold, "THISTLE" => :green, "QUENT" => :teal, "SABLE" => :teal,
     # 2026-11-23: the Gilded King's imperial gold (was falling back to violet), and the rest of the cast busts
-    "AURELIUS" => :gold, "TEO" => :teal, "WICK" => :green, "MORWEN" => :violet, "DASK" => :grey, "VENAM" => :violet,
+    "AURELIUS" => :gold, "TEO" => :teal, "WICK" => :green, "MORWEN" => :violet, "DASK" => :grey,
     # 2026-11-25: cameos, Zara, the Reflection, Wenlow and the class busts
-    "SHELLY" => :green, "GARRET" => :gold, "MELIA" => :gold, "ALEXANDRA" => :violet, "AMARIA" => :teal,
+    "SHELLY" => :green, "GARRET" => :gold, "AMARIA" => :teal,
     "TITANIA" => :red, "SHIV" => :grey, "LIN" => :green, "NOVA" => :red,
     "ZARA" => :rose, "REFLECTION" => :grey, "WENLOW" => :teal,
     "ASHKAAR_OFFICER" => :red, "ISENMAR_OFFICER" => :blue, "MERIDIAN_ADMIN" => :grey, "MERIDIAN_ASHE" => :grey,
