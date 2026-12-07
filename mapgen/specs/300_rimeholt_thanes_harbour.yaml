@@ -1057,7 +1057,7 @@ events:
         setBattleRule("fieldChange", [2, :WATER_SURFACE, "The ice under the battlefield gives way!"])'}
     - if: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Ostrander", 11, :MERIDIAN_DIRECTORATE, "Vell", 11)
       then:
-      - &id001 {script: pbDeregisterPartner rescue ($PokemonGlobal.partner = nil)}
+      - {script: pbDeregisterPartner rescue ($PokemonGlobal.partner = nil)}
       - move:
           who: Lattice handcart
           route:
@@ -1088,7 +1088,7 @@ events:
       - var: [CH11_STEP, 5]
       - {jump_label: proof}
       else:
-      - *id001
+      - {script: pbDeregisterPartner rescue ($PokemonGlobal.partner = nil)}
       - {exit: true}
     - {label: proof}
     - {script: 'pbSEPlay("Anim/Earth3", 80, 60)
@@ -1121,7 +1121,8 @@ events:
     - {label: proof_choice}
     - choices: [Go back for it., Pull Tage off the platform. Leave it.]
       branches:
-      - - The hut's on the grey ice. Go in anyway?
+      - - {script: pf_warn("The hut is on the grey ice. Grey ice does not hold a second weight.")}
+        - Go in anyway?
         - choices: [Go in., No.]
           branches:
           - - move:

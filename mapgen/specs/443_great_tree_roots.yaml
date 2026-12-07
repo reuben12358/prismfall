@@ -216,14 +216,14 @@ events:
         \\\\pf[PLAYER,neutral]Edda kept it. Ten years. She said give it to you when you'd not throw it in the sea.\"))\n    pbMessage(_INTL(\"(He looks at it for\
         \ a long time. He doesn't say thank you. He puts it on. It fits. He turns his hand over and looks at the chip. It doesn't sing. Not yet.)\"))\n  else\n  \
         \  pf_choose(:ch18_kestrel_ring, :keep) if defined?(pf_choose)\n    pbMessage(_INTL(\"(You keep your hand in your pocket, round the ring. Not yet. Not here.)\"\
-        ))\n  end\nend\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel (standing): Last chance. Stay out of Crownhaven?\"))\nPrismfall.checkpoint(false)\nstay =\
-        \ pbMessage(_INTL(\"Stay out of Crownhaven?\"), [_INTL(\"Yes.\"), _INTL(\"No.\")], 2)\nif stay == 0\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel (as if\
-        \ he can't believe it worked): ...Okay. Okay. Good. Thank you.\"))\n  pbMessage(_INTL(\"(He walks away into the dusk. You let him.)\"))\n  if defined?(Prismfall)\
-        \ && Prismfall.respond_to?(:game_over)\n    Prismfall.game_over(:GO_STAY_OUT)\n  else\n    pbMessage(_INTL(\"GAME OVER — Somebody Else's Story. You stayed\
-        \ out of Crownhaven, and the Engine took Kestrel instead.\"))\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: Don't come. I mean it.\"))\n\
-        \  pbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel (a long breath): ...You're going to come. Fine. Then don't lose before you reach me.\"))\n  $game_switches[152]\
-        \ = true\n  $game_variables[114] = 4\n  $game_variables[139] = 8\n  $game_self_switches[[443, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n\
-        end"}
+        ))\n  end\nend\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel (standing): Last chance. Stay out of Crownhaven?\"))\nPrismfall.checkpoint(false)\npf_warn(\"\
+        Kestrel is not asking for himself. Whoever stays out, the Engine still needs someone.\")\nstay = pbMessage(_INTL(\"Stay out of Crownhaven?\"), [_INTL(\"Yes.\"\
+        ), _INTL(\"No.\")], 2)\nif stay == 0\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel (as if he can't believe it worked): ...Okay. Okay. Good. Thank you.\"\
+        ))\n  pbMessage(_INTL(\"(He walks away into the dusk. You let him.)\"))\n  if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n    Prismfall.game_over(:GO_STAY_OUT)\n\
+        \  else\n    pbMessage(_INTL(\"GAME OVER — Somebody Else's Story. You stayed out of Crownhaven, and the Engine took Kestrel instead.\"))\n  end\nelse\n  pbMessage(_INTL(\"\
+        \\\\pf[KESTREL,angry]Kestrel: Don't come. I mean it.\"))\n  pbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel (a long breath): ...You're going to come. Fine.\
+        \ Then don't lose before you reach me.\"))\n  $game_switches[152] = true\n  $game_variables[114] = 4\n  $game_variables[139] = 8\n  $game_self_switches[[443,\
+        \ @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nend"}
   - cond:
       var: [139, 8]
     trigger: touch
@@ -254,14 +254,14 @@ events:
         \\\\pf[PLAYER,neutral]Edda kept it. Ten years. She said give it to you when you'd not throw it in the sea.\"))\n    pbMessage(_INTL(\"(He looks at it for\
         \ a long time. He doesn't say thank you. He puts it on. It fits. He turns his hand over and looks at the chip. It doesn't sing. Not yet.)\"))\n  else\n  \
         \  pf_choose(:ch18_kestrel_ring, :keep) if defined?(pf_choose)\n    pbMessage(_INTL(\"(You keep your hand in your pocket, round the ring. Not yet. Not here.)\"\
-        ))\n  end\nend\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel (standing): Last chance. Stay out of Crownhaven?\"))\nPrismfall.checkpoint(false)\nstay =\
-        \ pbMessage(_INTL(\"Stay out of Crownhaven?\"), [_INTL(\"Yes.\"), _INTL(\"No.\")], 2)\nif stay == 0\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel (as if\
-        \ he can't believe it worked): ...Okay. Okay. Good. Thank you.\"))\n  pbMessage(_INTL(\"(He walks away into the dusk. You let him.)\"))\n  if defined?(Prismfall)\
-        \ && Prismfall.respond_to?(:game_over)\n    Prismfall.game_over(:GO_STAY_OUT)\n  else\n    pbMessage(_INTL(\"GAME OVER — Somebody Else's Story. You stayed\
-        \ out of Crownhaven, and the Engine took Kestrel instead.\"))\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: Don't come. I mean it.\"))\n\
-        \  pbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel (a long breath): ...You're going to come. Fine. Then don't lose before you reach me.\"))\n  $game_switches[152]\
-        \ = true\n  $game_variables[114] = 4\n  $game_variables[139] = 8\n  $game_self_switches[[443, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n\
-        end"}
+        ))\n  end\nend\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel (standing): Last chance. Stay out of Crownhaven?\"))\nPrismfall.checkpoint(false)\npf_warn(\"\
+        Kestrel is not asking for himself. Whoever stays out, the Engine still needs someone.\")\nstay = pbMessage(_INTL(\"Stay out of Crownhaven?\"), [_INTL(\"Yes.\"\
+        ), _INTL(\"No.\")], 2)\nif stay == 0\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel (as if he can't believe it worked): ...Okay. Okay. Good. Thank you.\"\
+        ))\n  pbMessage(_INTL(\"(He walks away into the dusk. You let him.)\"))\n  if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n    Prismfall.game_over(:GO_STAY_OUT)\n\
+        \  else\n    pbMessage(_INTL(\"GAME OVER — Somebody Else's Story. You stayed out of Crownhaven, and the Engine took Kestrel instead.\"))\n  end\nelse\n  pbMessage(_INTL(\"\
+        \\\\pf[KESTREL,angry]Kestrel: Don't come. I mean it.\"))\n  pbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel (a long breath): ...You're going to come. Fine.\
+        \ Then don't lose before you reach me.\"))\n  $game_switches[152] = true\n  $game_variables[114] = 4\n  $game_variables[139] = 8\n  $game_self_switches[[443,\
+        \ @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nend"}
   - cond:
       var: [139, 8]
     trigger: touch
@@ -292,14 +292,14 @@ events:
         \\\\pf[PLAYER,neutral]Edda kept it. Ten years. She said give it to you when you'd not throw it in the sea.\"))\n    pbMessage(_INTL(\"(He looks at it for\
         \ a long time. He doesn't say thank you. He puts it on. It fits. He turns his hand over and looks at the chip. It doesn't sing. Not yet.)\"))\n  else\n  \
         \  pf_choose(:ch18_kestrel_ring, :keep) if defined?(pf_choose)\n    pbMessage(_INTL(\"(You keep your hand in your pocket, round the ring. Not yet. Not here.)\"\
-        ))\n  end\nend\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel (standing): Last chance. Stay out of Crownhaven?\"))\nPrismfall.checkpoint(false)\nstay =\
-        \ pbMessage(_INTL(\"Stay out of Crownhaven?\"), [_INTL(\"Yes.\"), _INTL(\"No.\")], 2)\nif stay == 0\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel (as if\
-        \ he can't believe it worked): ...Okay. Okay. Good. Thank you.\"))\n  pbMessage(_INTL(\"(He walks away into the dusk. You let him.)\"))\n  if defined?(Prismfall)\
-        \ && Prismfall.respond_to?(:game_over)\n    Prismfall.game_over(:GO_STAY_OUT)\n  else\n    pbMessage(_INTL(\"GAME OVER — Somebody Else's Story. You stayed\
-        \ out of Crownhaven, and the Engine took Kestrel instead.\"))\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: Don't come. I mean it.\"))\n\
-        \  pbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel (a long breath): ...You're going to come. Fine. Then don't lose before you reach me.\"))\n  $game_switches[152]\
-        \ = true\n  $game_variables[114] = 4\n  $game_variables[139] = 8\n  $game_self_switches[[443, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n\
-        end"}
+        ))\n  end\nend\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel (standing): Last chance. Stay out of Crownhaven?\"))\nPrismfall.checkpoint(false)\npf_warn(\"\
+        Kestrel is not asking for himself. Whoever stays out, the Engine still needs someone.\")\nstay = pbMessage(_INTL(\"Stay out of Crownhaven?\"), [_INTL(\"Yes.\"\
+        ), _INTL(\"No.\")], 2)\nif stay == 0\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel (as if he can't believe it worked): ...Okay. Okay. Good. Thank you.\"\
+        ))\n  pbMessage(_INTL(\"(He walks away into the dusk. You let him.)\"))\n  if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n    Prismfall.game_over(:GO_STAY_OUT)\n\
+        \  else\n    pbMessage(_INTL(\"GAME OVER — Somebody Else's Story. You stayed out of Crownhaven, and the Engine took Kestrel instead.\"))\n  end\nelse\n  pbMessage(_INTL(\"\
+        \\\\pf[KESTREL,angry]Kestrel: Don't come. I mean it.\"))\n  pbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel (a long breath): ...You're going to come. Fine.\
+        \ Then don't lose before you reach me.\"))\n  $game_switches[152] = true\n  $game_variables[114] = 4\n  $game_variables[139] = 8\n  $game_self_switches[[443,\
+        \ @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nend"}
   - cond:
       var: [139, 8]
     trigger: touch
@@ -330,14 +330,14 @@ events:
         \\\\pf[PLAYER,neutral]Edda kept it. Ten years. She said give it to you when you'd not throw it in the sea.\"))\n    pbMessage(_INTL(\"(He looks at it for\
         \ a long time. He doesn't say thank you. He puts it on. It fits. He turns his hand over and looks at the chip. It doesn't sing. Not yet.)\"))\n  else\n  \
         \  pf_choose(:ch18_kestrel_ring, :keep) if defined?(pf_choose)\n    pbMessage(_INTL(\"(You keep your hand in your pocket, round the ring. Not yet. Not here.)\"\
-        ))\n  end\nend\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel (standing): Last chance. Stay out of Crownhaven?\"))\nPrismfall.checkpoint(false)\nstay =\
-        \ pbMessage(_INTL(\"Stay out of Crownhaven?\"), [_INTL(\"Yes.\"), _INTL(\"No.\")], 2)\nif stay == 0\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel (as if\
-        \ he can't believe it worked): ...Okay. Okay. Good. Thank you.\"))\n  pbMessage(_INTL(\"(He walks away into the dusk. You let him.)\"))\n  if defined?(Prismfall)\
-        \ && Prismfall.respond_to?(:game_over)\n    Prismfall.game_over(:GO_STAY_OUT)\n  else\n    pbMessage(_INTL(\"GAME OVER — Somebody Else's Story. You stayed\
-        \ out of Crownhaven, and the Engine took Kestrel instead.\"))\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: Don't come. I mean it.\"))\n\
-        \  pbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel (a long breath): ...You're going to come. Fine. Then don't lose before you reach me.\"))\n  $game_switches[152]\
-        \ = true\n  $game_variables[114] = 4\n  $game_variables[139] = 8\n  $game_self_switches[[443, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n\
-        end"}
+        ))\n  end\nend\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel (standing): Last chance. Stay out of Crownhaven?\"))\nPrismfall.checkpoint(false)\npf_warn(\"\
+        Kestrel is not asking for himself. Whoever stays out, the Engine still needs someone.\")\nstay = pbMessage(_INTL(\"Stay out of Crownhaven?\"), [_INTL(\"Yes.\"\
+        ), _INTL(\"No.\")], 2)\nif stay == 0\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel (as if he can't believe it worked): ...Okay. Okay. Good. Thank you.\"\
+        ))\n  pbMessage(_INTL(\"(He walks away into the dusk. You let him.)\"))\n  if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n    Prismfall.game_over(:GO_STAY_OUT)\n\
+        \  else\n    pbMessage(_INTL(\"GAME OVER — Somebody Else's Story. You stayed out of Crownhaven, and the Engine took Kestrel instead.\"))\n  end\nelse\n  pbMessage(_INTL(\"\
+        \\\\pf[KESTREL,angry]Kestrel: Don't come. I mean it.\"))\n  pbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel (a long breath): ...You're going to come. Fine.\
+        \ Then don't lose before you reach me.\"))\n  $game_switches[152] = true\n  $game_variables[114] = 4\n  $game_variables[139] = 8\n  $game_self_switches[[443,\
+        \ @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nend"}
   - cond:
       var: [139, 8]
     trigger: touch
@@ -368,14 +368,14 @@ events:
         \\\\pf[PLAYER,neutral]Edda kept it. Ten years. She said give it to you when you'd not throw it in the sea.\"))\n    pbMessage(_INTL(\"(He looks at it for\
         \ a long time. He doesn't say thank you. He puts it on. It fits. He turns his hand over and looks at the chip. It doesn't sing. Not yet.)\"))\n  else\n  \
         \  pf_choose(:ch18_kestrel_ring, :keep) if defined?(pf_choose)\n    pbMessage(_INTL(\"(You keep your hand in your pocket, round the ring. Not yet. Not here.)\"\
-        ))\n  end\nend\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel (standing): Last chance. Stay out of Crownhaven?\"))\nPrismfall.checkpoint(false)\nstay =\
-        \ pbMessage(_INTL(\"Stay out of Crownhaven?\"), [_INTL(\"Yes.\"), _INTL(\"No.\")], 2)\nif stay == 0\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel (as if\
-        \ he can't believe it worked): ...Okay. Okay. Good. Thank you.\"))\n  pbMessage(_INTL(\"(He walks away into the dusk. You let him.)\"))\n  if defined?(Prismfall)\
-        \ && Prismfall.respond_to?(:game_over)\n    Prismfall.game_over(:GO_STAY_OUT)\n  else\n    pbMessage(_INTL(\"GAME OVER — Somebody Else's Story. You stayed\
-        \ out of Crownhaven, and the Engine took Kestrel instead.\"))\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: Don't come. I mean it.\"))\n\
-        \  pbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel (a long breath): ...You're going to come. Fine. Then don't lose before you reach me.\"))\n  $game_switches[152]\
-        \ = true\n  $game_variables[114] = 4\n  $game_variables[139] = 8\n  $game_self_switches[[443, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n\
-        end"}
+        ))\n  end\nend\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel (standing): Last chance. Stay out of Crownhaven?\"))\nPrismfall.checkpoint(false)\npf_warn(\"\
+        Kestrel is not asking for himself. Whoever stays out, the Engine still needs someone.\")\nstay = pbMessage(_INTL(\"Stay out of Crownhaven?\"), [_INTL(\"Yes.\"\
+        ), _INTL(\"No.\")], 2)\nif stay == 0\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel (as if he can't believe it worked): ...Okay. Okay. Good. Thank you.\"\
+        ))\n  pbMessage(_INTL(\"(He walks away into the dusk. You let him.)\"))\n  if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n    Prismfall.game_over(:GO_STAY_OUT)\n\
+        \  else\n    pbMessage(_INTL(\"GAME OVER — Somebody Else's Story. You stayed out of Crownhaven, and the Engine took Kestrel instead.\"))\n  end\nelse\n  pbMessage(_INTL(\"\
+        \\\\pf[KESTREL,angry]Kestrel: Don't come. I mean it.\"))\n  pbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel (a long breath): ...You're going to come. Fine.\
+        \ Then don't lose before you reach me.\"))\n  $game_switches[152] = true\n  $game_variables[114] = 4\n  $game_variables[139] = 8\n  $game_self_switches[[443,\
+        \ @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nend"}
   - cond:
       var: [139, 8]
     trigger: touch

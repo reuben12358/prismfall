@@ -15,7 +15,7 @@ OUT = os.path.join(ROOT, 'docs', 'gameovers')
 ACTS = [('Act I', ['HOMEWARD', 'ORCHARD', 'CURTAIN_CALL', 'LIVE_WIRE']),
         ('Act II', ['SINKFIELD', 'SWEET_TOOTH', 'LET_THEM_LISTEN', 'PULL_THE_NAIL', 'LOYAL', 'WEATHER', 'THIN_ICE']),
         ('Act III', ['FINE_PRINT', 'LOOKING_BACK', 'WILLING', 'ECHO', 'OVERTIME']),
-        ('Acts IV and V', ['THE_THRONE', 'FAIR_BARGAIN', 'STAY_OUT', 'EARLY_CROWN', 'HIS_HAND']),   # Into the Line and Liar's Pyre: cut 2026-12-06
+        ('Acts IV and V', ['INTO_THE_LINE', 'THE_THRONE', 'FAIR_BARGAIN', 'STAY_OUT', 'LIARS_PYRE', 'EARLY_CROWN', 'HIS_HAND']),
         ('Ruin Route', ['R_WELCOME_BEHIND', 'R_KNEEL'])]
 # what a clip found and what was done about it (by hand: the only prose here that is not read from the game)
 NOTES = {
@@ -25,6 +25,19 @@ NOTES = {
     'LIVE_WIRE': "Recording it found that after “Load last save” the vault scene started again by itself, with the "
                  "party as the lost fight left it, and saved over the save before the reload happened. Fixed in the "
                  "engine (Core 017): nothing starts once a game over has called the title.",
+    'INTO_THE_LINE': "Rebuilt on 2026-12-06 (it was cut for a few hours by mistake and put back). The shield wall and the "
+                     "lantern crowd stand on the stair and the wall advances as you watch. Walking into the gap is the "
+                     "first step; then the courier, “Pull free.”, a WARNING, “Stand between them.”, a fight against two "
+                     "officers ordered to take you alive, and the rifle in the second rank whether you win it or not.",
+    'LIARS_PYRE': "Rebuilt on 2026-12-06 (cut for a few hours by mistake and put back). The false oath no longer burns "
+                  "at once: the white fire turns red, Sigrun tells you to take it back, a WARNING, and only “I said what "
+                  "I said.” burns. Taking it back returns you to the oath.",
+    'LET_THEM_LISTEN': "Rebuilt on 2026-12-06: it was one answer and the card. Taking the detonator is the first step; "
+                       "Larch and Wick ask for it back; a WARNING; turning the key is the second. Then the tap's hum stops "
+                       "and three charges go off, each nearer, before the card.",
+    'WILLING': "Rebuilt on 2026-12-06: it was “Let him look.” and the card. Now you sit, Quent stops calling it a medical, "
+               "two orderlies fill the seam behind you, a WARNING, and you either stay seated (this clip) or get up, "
+               "which is a fight you have to win to walk away.",
     'THE_THRONE': "Rebuilt on 2026-12-06 to the six rules for game overs: two steps instead of three bare prompts, a "
                   "WARNING box after Sahar speaks, and what the throne does to you is played before the card (the hands "
                   "close, the Gilded King's eyes open over the murals, the court seals).",
@@ -212,7 +225,7 @@ def main():
             '<p>Prismfall has %d written game overs. Each one is a choice the story warns you about, not a lost battle. '
             'Each clip is the real game running: the lead-up, the fatal answer, the screen, and what “Load last save” gives you back.</p>'
             '<p>Reviewed on 6 December 2026 against six rules (a chain of choices, the consequence shown, no filler, doomed paths, a few jokes, a warning first): '
-            '“Into the Line” and “Liar’s Pyre” were cut, “The Throne” was rebuilt, and the rest are being reworked one at a time.</p>'
+            '“Into the Line”, “Liar’s Pyre” and “The Throne” were rebuilt, every game over that is not a joke now shows a WARNING box before its last choice, and the rest are being reworked one at a time.</p>'
             '<p>Clips begin from a hand-placed start next to the trigger (the card says which save or new game). '
             'What is checked is the trigger, the screen, the Ledger entry and the reload.</p>'
             '<div class="tally"><span><b>%d / %d</b>fire in the engine</span><span><b>%d</b>clips</span>'

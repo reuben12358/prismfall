@@ -74,39 +74,7 @@ events:
   name: Nyx's Courier (Second Barricade)
   at: [17, 27]
   pages:
-  - commands:
-    - if: ($game_variables[@@CH17_STEP] < 1)
-      then:
-      - {script: '3.times { |i| pbSEPlay("Player bump", 60 + (i * 10), 60); pbWait(0.5) }'}
-      - {script: 'pfm_shake(2, 8, 12)'}
-      - {wait: 16}
-      - move:
-          who: player
-          route: [turn_up, wait 10, up]
-          wait: true
-      - {script: 'pfm_face("Nyx''s Courier (Second Barricade)", :player)'}
-      - move:
-          who: Nyx's Courier (Second Barricade)
-          route:
-          - jump: [0, 0]
-          wait: true
-      - {script: 'pbSEPlay("Player bump", 70, 120) rescue nil'}
-      - move:
-          who: player
-          route: [dir_fix_on, backward, dir_fix_off]
-          wait: true
-      - 'Courier: Not you. You''re the one thing they want alive.'
-      - 'Courier: Don''t make them choose.'
-      - {script: 'pbSEPlay("Player bump", 80, 50) rescue nil'}
-      - {wait: 70}
-      - {script: 'pbSEPlay("Anim/HealBell", 90, 75) rescue nil'}
-      - {wait: 70}
-      - {script: 'pbSEPlay("Player bump", 50, 45) rescue nil'}
-      - {script: 'pfm_shake(1, 6, 10)'}
-      - {wait: 30}
-      - var: [CH17_STEP, 1]
-    - if: ($game_variables[@@CH17_STEP] >= 1)
-      then: []
+  - commands: ['Courier: Stay with the lanterns. Nyx said to keep you behind me.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 28, dir: up}
@@ -125,13 +93,56 @@ events:
   - commands:
     - if: ($game_variables[@@CH17_STEP] < 1)
       then:
-      - {script: '3.times { |i| pbSEPlay("Player bump", 60 + (i * 10), 60); pbWait(0.5) }'}
-      - {script: 'pfm_shake(2, 8, 12)'}
-      - {wait: 16}
+      - {script: Prismfall.checkpoint(false)}
       - move:
           who: player
-          route: [turn_up, wait 10, up]
+          route: [turn_up]
           wait: true
+      - {script: '3.times { |i| pbSEPlay("Player bump", 60 + (i * 10), 60); pbWait(0.4) }'}
+      - {script: 'pfm_shake(2, 8, 12)'}
+      - move:
+          who: Shield line 1
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 2
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 3
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 4
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 5
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 6
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Directorate Shield Sentry
+          route:
+          - {speed: 2}
+          - down
+          wait: true
+      - {wait: 10}
       - {script: 'pfm_face("Nyx''s Courier (Second Barricade)", :player)'}
       - move:
           who: Nyx's Courier (Second Barricade)
@@ -139,20 +150,235 @@ events:
           - jump: [0, 0]
           wait: true
       - {script: 'pbSEPlay("Player bump", 70, 120) rescue nil'}
-      - move:
-          who: player
-          route: [dir_fix_on, backward, dir_fix_off]
-          wait: true
       - 'Courier: Not you. You''re the one thing they want alive.'
       - 'Courier: Don''t make them choose.'
-      - {script: 'pbSEPlay("Player bump", 80, 50) rescue nil'}
-      - {wait: 70}
-      - {script: 'pbSEPlay("Anim/HealBell", 90, 75) rescue nil'}
-      - {wait: 70}
-      - {script: 'pbSEPlay("Player bump", 50, 45) rescue nil'}
-      - {script: 'pfm_shake(1, 6, 10)'}
-      - {wait: 30}
-      - var: [CH17_STEP, 1]
+      - choices: [Stay back., Pull free.]
+        branches:
+        - - move:
+              who: player
+              route: [dir_fix_on, backward, dir_fix_off]
+              wait: true
+          - {script: 'pbSEPlay("Player bump", 80, 50) rescue nil'}
+          - {wait: 70}
+          - {script: 'pbSEPlay("Anim/HealBell", 90, 75) rescue nil'}
+          - {wait: 70}
+          - {script: 'pbSEPlay("Player bump", 50, 45) rescue nil'}
+          - {script: 'pfm_shake(1, 6, 10)'}
+          - move:
+              who: Shield line 1
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 2
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 3
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 4
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 5
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 6
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Directorate Shield Sentry
+              route:
+              - {speed: 2}
+              - backward
+              wait: true
+          - {wait: 30}
+          - var: [CH17_STEP, 1]
+        - - move:
+              who: player
+              route:
+              - {speed: 3}
+              - up
+              wait: true
+          - move:
+              who: Nyx's Courier (Second Barricade)
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {script: 'pbSEPlay("Player bump", 70, 120) rescue nil'}
+          - {script: '3.times { |i| pbSEPlay("Player bump", 60 + (i * 10), 60); pbWait(0.4) }'}
+          - {script: 'pfm_shake(2, 8, 12)'}
+          - move:
+              who: Shield line 1
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 2
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 3
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 4
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 5
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 6
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - {wait: 24}
+          - {script: pf_warn("There are rifles behind the shield wall. They are pointed at the gap you are standing in.")}
+          - 'Courier: NOT YOU! Nyx said!'
+          - choices: [Go back., Stand between them.]
+            branches:
+            - - move:
+                  who: player
+                  route: [dir_fix_on, backward, backward, dir_fix_off]
+                  wait: true
+              - {script: 'pbSEPlay("Player bump", 80, 50) rescue nil'}
+              - {wait: 70}
+              - {script: 'pbSEPlay("Anim/HealBell", 90, 75) rescue nil'}
+              - {wait: 70}
+              - {script: 'pbSEPlay("Player bump", 50, 45) rescue nil'}
+              - {script: 'pfm_shake(1, 6, 10)'}
+              - move:
+                  who: Shield line 1
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 2
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 3
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 4
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 5
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 6
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Directorate Shield Sentry
+                  route:
+                  - {speed: 2}
+                  - backward
+                  wait: true
+              - {wait: 30}
+              - var: [CH17_STEP, 1]
+            - - {script: 'pfm_face("Directorate Shield Sentry", :player)'}
+              - 'Shield-Captain: Hold! ...That''s the asset. Shields only. Take it alive.'
+              - {script: setBattleRule("canLose")}
+              - {script: 'TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Renn", :MERIDIAN_DIRECTORATE, "Bray")'}
+              - {script: 'pbSEPlay("Player bump", 90, 60) rescue nil'}
+              - {script: 'pfm_shake(4, 10, 16)'}
+              - move:
+                  who: Lantern crowd 1
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern crowd 2
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern crowd 3
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern crowd 4
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern crowd 5
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern Protestor
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - {wait: 16}
+              - 'Shield-Captain: Hold fire! Second rank, HOLD—'
+              - tone: [-255, -255, -255, 0, 2]
+              - {wait: 2}
+              - {script: pfm_c16_shot}
+              - {script: 'Prismfall.game_over(:GO_INTO_THE_LINE)'}
+            cancel: 1
+        cancel: 1
     trigger: touch
     move: fixed
     through: true
@@ -171,13 +397,56 @@ events:
   - commands:
     - if: ($game_variables[@@CH17_STEP] < 1)
       then:
-      - {script: '3.times { |i| pbSEPlay("Player bump", 60 + (i * 10), 60); pbWait(0.5) }'}
-      - {script: 'pfm_shake(2, 8, 12)'}
-      - {wait: 16}
+      - {script: Prismfall.checkpoint(false)}
       - move:
           who: player
-          route: [turn_up, wait 10, up]
+          route: [turn_up]
           wait: true
+      - {script: '3.times { |i| pbSEPlay("Player bump", 60 + (i * 10), 60); pbWait(0.4) }'}
+      - {script: 'pfm_shake(2, 8, 12)'}
+      - move:
+          who: Shield line 1
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 2
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 3
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 4
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 5
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 6
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Directorate Shield Sentry
+          route:
+          - {speed: 2}
+          - down
+          wait: true
+      - {wait: 10}
       - {script: 'pfm_face("Nyx''s Courier (Second Barricade)", :player)'}
       - move:
           who: Nyx's Courier (Second Barricade)
@@ -185,20 +454,235 @@ events:
           - jump: [0, 0]
           wait: true
       - {script: 'pbSEPlay("Player bump", 70, 120) rescue nil'}
-      - move:
-          who: player
-          route: [dir_fix_on, backward, dir_fix_off]
-          wait: true
       - 'Courier: Not you. You''re the one thing they want alive.'
       - 'Courier: Don''t make them choose.'
-      - {script: 'pbSEPlay("Player bump", 80, 50) rescue nil'}
-      - {wait: 70}
-      - {script: 'pbSEPlay("Anim/HealBell", 90, 75) rescue nil'}
-      - {wait: 70}
-      - {script: 'pbSEPlay("Player bump", 50, 45) rescue nil'}
-      - {script: 'pfm_shake(1, 6, 10)'}
-      - {wait: 30}
-      - var: [CH17_STEP, 1]
+      - choices: [Stay back., Pull free.]
+        branches:
+        - - move:
+              who: player
+              route: [dir_fix_on, backward, dir_fix_off]
+              wait: true
+          - {script: 'pbSEPlay("Player bump", 80, 50) rescue nil'}
+          - {wait: 70}
+          - {script: 'pbSEPlay("Anim/HealBell", 90, 75) rescue nil'}
+          - {wait: 70}
+          - {script: 'pbSEPlay("Player bump", 50, 45) rescue nil'}
+          - {script: 'pfm_shake(1, 6, 10)'}
+          - move:
+              who: Shield line 1
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 2
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 3
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 4
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 5
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 6
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Directorate Shield Sentry
+              route:
+              - {speed: 2}
+              - backward
+              wait: true
+          - {wait: 30}
+          - var: [CH17_STEP, 1]
+        - - move:
+              who: player
+              route:
+              - {speed: 3}
+              - up
+              wait: true
+          - move:
+              who: Nyx's Courier (Second Barricade)
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {script: 'pbSEPlay("Player bump", 70, 120) rescue nil'}
+          - {script: '3.times { |i| pbSEPlay("Player bump", 60 + (i * 10), 60); pbWait(0.4) }'}
+          - {script: 'pfm_shake(2, 8, 12)'}
+          - move:
+              who: Shield line 1
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 2
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 3
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 4
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 5
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 6
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - {wait: 24}
+          - {script: pf_warn("There are rifles behind the shield wall. They are pointed at the gap you are standing in.")}
+          - 'Courier: NOT YOU! Nyx said!'
+          - choices: [Go back., Stand between them.]
+            branches:
+            - - move:
+                  who: player
+                  route: [dir_fix_on, backward, backward, dir_fix_off]
+                  wait: true
+              - {script: 'pbSEPlay("Player bump", 80, 50) rescue nil'}
+              - {wait: 70}
+              - {script: 'pbSEPlay("Anim/HealBell", 90, 75) rescue nil'}
+              - {wait: 70}
+              - {script: 'pbSEPlay("Player bump", 50, 45) rescue nil'}
+              - {script: 'pfm_shake(1, 6, 10)'}
+              - move:
+                  who: Shield line 1
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 2
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 3
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 4
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 5
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 6
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Directorate Shield Sentry
+                  route:
+                  - {speed: 2}
+                  - backward
+                  wait: true
+              - {wait: 30}
+              - var: [CH17_STEP, 1]
+            - - {script: 'pfm_face("Directorate Shield Sentry", :player)'}
+              - 'Shield-Captain: Hold! ...That''s the asset. Shields only. Take it alive.'
+              - {script: setBattleRule("canLose")}
+              - {script: 'TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Renn", :MERIDIAN_DIRECTORATE, "Bray")'}
+              - {script: 'pbSEPlay("Player bump", 90, 60) rescue nil'}
+              - {script: 'pfm_shake(4, 10, 16)'}
+              - move:
+                  who: Lantern crowd 1
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern crowd 2
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern crowd 3
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern crowd 4
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern crowd 5
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern Protestor
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - {wait: 16}
+              - 'Shield-Captain: Hold fire! Second rank, HOLD—'
+              - tone: [-255, -255, -255, 0, 2]
+              - {wait: 2}
+              - {script: pfm_c16_shot}
+              - {script: 'Prismfall.game_over(:GO_INTO_THE_LINE)'}
+            cancel: 1
+        cancel: 1
     trigger: touch
     move: fixed
     through: true
@@ -217,13 +701,56 @@ events:
   - commands:
     - if: ($game_variables[@@CH17_STEP] < 1)
       then:
-      - {script: '3.times { |i| pbSEPlay("Player bump", 60 + (i * 10), 60); pbWait(0.5) }'}
-      - {script: 'pfm_shake(2, 8, 12)'}
-      - {wait: 16}
+      - {script: Prismfall.checkpoint(false)}
       - move:
           who: player
-          route: [turn_up, wait 10, up]
+          route: [turn_up]
           wait: true
+      - {script: '3.times { |i| pbSEPlay("Player bump", 60 + (i * 10), 60); pbWait(0.4) }'}
+      - {script: 'pfm_shake(2, 8, 12)'}
+      - move:
+          who: Shield line 1
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 2
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 3
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 4
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 5
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 6
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Directorate Shield Sentry
+          route:
+          - {speed: 2}
+          - down
+          wait: true
+      - {wait: 10}
       - {script: 'pfm_face("Nyx''s Courier (Second Barricade)", :player)'}
       - move:
           who: Nyx's Courier (Second Barricade)
@@ -231,20 +758,235 @@ events:
           - jump: [0, 0]
           wait: true
       - {script: 'pbSEPlay("Player bump", 70, 120) rescue nil'}
-      - move:
-          who: player
-          route: [dir_fix_on, backward, dir_fix_off]
-          wait: true
       - 'Courier: Not you. You''re the one thing they want alive.'
       - 'Courier: Don''t make them choose.'
-      - {script: 'pbSEPlay("Player bump", 80, 50) rescue nil'}
-      - {wait: 70}
-      - {script: 'pbSEPlay("Anim/HealBell", 90, 75) rescue nil'}
-      - {wait: 70}
-      - {script: 'pbSEPlay("Player bump", 50, 45) rescue nil'}
-      - {script: 'pfm_shake(1, 6, 10)'}
-      - {wait: 30}
-      - var: [CH17_STEP, 1]
+      - choices: [Stay back., Pull free.]
+        branches:
+        - - move:
+              who: player
+              route: [dir_fix_on, backward, dir_fix_off]
+              wait: true
+          - {script: 'pbSEPlay("Player bump", 80, 50) rescue nil'}
+          - {wait: 70}
+          - {script: 'pbSEPlay("Anim/HealBell", 90, 75) rescue nil'}
+          - {wait: 70}
+          - {script: 'pbSEPlay("Player bump", 50, 45) rescue nil'}
+          - {script: 'pfm_shake(1, 6, 10)'}
+          - move:
+              who: Shield line 1
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 2
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 3
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 4
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 5
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 6
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Directorate Shield Sentry
+              route:
+              - {speed: 2}
+              - backward
+              wait: true
+          - {wait: 30}
+          - var: [CH17_STEP, 1]
+        - - move:
+              who: player
+              route:
+              - {speed: 3}
+              - up
+              wait: true
+          - move:
+              who: Nyx's Courier (Second Barricade)
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {script: 'pbSEPlay("Player bump", 70, 120) rescue nil'}
+          - {script: '3.times { |i| pbSEPlay("Player bump", 60 + (i * 10), 60); pbWait(0.4) }'}
+          - {script: 'pfm_shake(2, 8, 12)'}
+          - move:
+              who: Shield line 1
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 2
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 3
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 4
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 5
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 6
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - {wait: 24}
+          - {script: pf_warn("There are rifles behind the shield wall. They are pointed at the gap you are standing in.")}
+          - 'Courier: NOT YOU! Nyx said!'
+          - choices: [Go back., Stand between them.]
+            branches:
+            - - move:
+                  who: player
+                  route: [dir_fix_on, backward, backward, dir_fix_off]
+                  wait: true
+              - {script: 'pbSEPlay("Player bump", 80, 50) rescue nil'}
+              - {wait: 70}
+              - {script: 'pbSEPlay("Anim/HealBell", 90, 75) rescue nil'}
+              - {wait: 70}
+              - {script: 'pbSEPlay("Player bump", 50, 45) rescue nil'}
+              - {script: 'pfm_shake(1, 6, 10)'}
+              - move:
+                  who: Shield line 1
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 2
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 3
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 4
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 5
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 6
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Directorate Shield Sentry
+                  route:
+                  - {speed: 2}
+                  - backward
+                  wait: true
+              - {wait: 30}
+              - var: [CH17_STEP, 1]
+            - - {script: 'pfm_face("Directorate Shield Sentry", :player)'}
+              - 'Shield-Captain: Hold! ...That''s the asset. Shields only. Take it alive.'
+              - {script: setBattleRule("canLose")}
+              - {script: 'TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Renn", :MERIDIAN_DIRECTORATE, "Bray")'}
+              - {script: 'pbSEPlay("Player bump", 90, 60) rescue nil'}
+              - {script: 'pfm_shake(4, 10, 16)'}
+              - move:
+                  who: Lantern crowd 1
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern crowd 2
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern crowd 3
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern crowd 4
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern crowd 5
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern Protestor
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - {wait: 16}
+              - 'Shield-Captain: Hold fire! Second rank, HOLD—'
+              - tone: [-255, -255, -255, 0, 2]
+              - {wait: 2}
+              - {script: pfm_c16_shot}
+              - {script: 'Prismfall.game_over(:GO_INTO_THE_LINE)'}
+            cancel: 1
+        cancel: 1
     trigger: touch
     move: fixed
     through: true
@@ -263,13 +1005,56 @@ events:
   - commands:
     - if: ($game_variables[@@CH17_STEP] < 1)
       then:
-      - {script: '3.times { |i| pbSEPlay("Player bump", 60 + (i * 10), 60); pbWait(0.5) }'}
-      - {script: 'pfm_shake(2, 8, 12)'}
-      - {wait: 16}
+      - {script: Prismfall.checkpoint(false)}
       - move:
           who: player
-          route: [turn_up, wait 10, up]
+          route: [turn_up]
           wait: true
+      - {script: '3.times { |i| pbSEPlay("Player bump", 60 + (i * 10), 60); pbWait(0.4) }'}
+      - {script: 'pfm_shake(2, 8, 12)'}
+      - move:
+          who: Shield line 1
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 2
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 3
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 4
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 5
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 6
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Directorate Shield Sentry
+          route:
+          - {speed: 2}
+          - down
+          wait: true
+      - {wait: 10}
       - {script: 'pfm_face("Nyx''s Courier (Second Barricade)", :player)'}
       - move:
           who: Nyx's Courier (Second Barricade)
@@ -277,20 +1062,235 @@ events:
           - jump: [0, 0]
           wait: true
       - {script: 'pbSEPlay("Player bump", 70, 120) rescue nil'}
-      - move:
-          who: player
-          route: [dir_fix_on, backward, dir_fix_off]
-          wait: true
       - 'Courier: Not you. You''re the one thing they want alive.'
       - 'Courier: Don''t make them choose.'
-      - {script: 'pbSEPlay("Player bump", 80, 50) rescue nil'}
-      - {wait: 70}
-      - {script: 'pbSEPlay("Anim/HealBell", 90, 75) rescue nil'}
-      - {wait: 70}
-      - {script: 'pbSEPlay("Player bump", 50, 45) rescue nil'}
-      - {script: 'pfm_shake(1, 6, 10)'}
-      - {wait: 30}
-      - var: [CH17_STEP, 1]
+      - choices: [Stay back., Pull free.]
+        branches:
+        - - move:
+              who: player
+              route: [dir_fix_on, backward, dir_fix_off]
+              wait: true
+          - {script: 'pbSEPlay("Player bump", 80, 50) rescue nil'}
+          - {wait: 70}
+          - {script: 'pbSEPlay("Anim/HealBell", 90, 75) rescue nil'}
+          - {wait: 70}
+          - {script: 'pbSEPlay("Player bump", 50, 45) rescue nil'}
+          - {script: 'pfm_shake(1, 6, 10)'}
+          - move:
+              who: Shield line 1
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 2
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 3
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 4
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 5
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 6
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Directorate Shield Sentry
+              route:
+              - {speed: 2}
+              - backward
+              wait: true
+          - {wait: 30}
+          - var: [CH17_STEP, 1]
+        - - move:
+              who: player
+              route:
+              - {speed: 3}
+              - up
+              wait: true
+          - move:
+              who: Nyx's Courier (Second Barricade)
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {script: 'pbSEPlay("Player bump", 70, 120) rescue nil'}
+          - {script: '3.times { |i| pbSEPlay("Player bump", 60 + (i * 10), 60); pbWait(0.4) }'}
+          - {script: 'pfm_shake(2, 8, 12)'}
+          - move:
+              who: Shield line 1
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 2
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 3
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 4
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 5
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 6
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - {wait: 24}
+          - {script: pf_warn("There are rifles behind the shield wall. They are pointed at the gap you are standing in.")}
+          - 'Courier: NOT YOU! Nyx said!'
+          - choices: [Go back., Stand between them.]
+            branches:
+            - - move:
+                  who: player
+                  route: [dir_fix_on, backward, backward, dir_fix_off]
+                  wait: true
+              - {script: 'pbSEPlay("Player bump", 80, 50) rescue nil'}
+              - {wait: 70}
+              - {script: 'pbSEPlay("Anim/HealBell", 90, 75) rescue nil'}
+              - {wait: 70}
+              - {script: 'pbSEPlay("Player bump", 50, 45) rescue nil'}
+              - {script: 'pfm_shake(1, 6, 10)'}
+              - move:
+                  who: Shield line 1
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 2
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 3
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 4
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 5
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 6
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Directorate Shield Sentry
+                  route:
+                  - {speed: 2}
+                  - backward
+                  wait: true
+              - {wait: 30}
+              - var: [CH17_STEP, 1]
+            - - {script: 'pfm_face("Directorate Shield Sentry", :player)'}
+              - 'Shield-Captain: Hold! ...That''s the asset. Shields only. Take it alive.'
+              - {script: setBattleRule("canLose")}
+              - {script: 'TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Renn", :MERIDIAN_DIRECTORATE, "Bray")'}
+              - {script: 'pbSEPlay("Player bump", 90, 60) rescue nil'}
+              - {script: 'pfm_shake(4, 10, 16)'}
+              - move:
+                  who: Lantern crowd 1
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern crowd 2
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern crowd 3
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern crowd 4
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern crowd 5
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern Protestor
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - {wait: 16}
+              - 'Shield-Captain: Hold fire! Second rank, HOLD—'
+              - tone: [-255, -255, -255, 0, 2]
+              - {wait: 2}
+              - {script: pfm_c16_shot}
+              - {script: 'Prismfall.game_over(:GO_INTO_THE_LINE)'}
+            cancel: 1
+        cancel: 1
     trigger: touch
     move: fixed
     through: true
@@ -309,13 +1309,56 @@ events:
   - commands:
     - if: ($game_variables[@@CH17_STEP] < 1)
       then:
-      - {script: '3.times { |i| pbSEPlay("Player bump", 60 + (i * 10), 60); pbWait(0.5) }'}
-      - {script: 'pfm_shake(2, 8, 12)'}
-      - {wait: 16}
+      - {script: Prismfall.checkpoint(false)}
       - move:
           who: player
-          route: [turn_up, wait 10, up]
+          route: [turn_up]
           wait: true
+      - {script: '3.times { |i| pbSEPlay("Player bump", 60 + (i * 10), 60); pbWait(0.4) }'}
+      - {script: 'pfm_shake(2, 8, 12)'}
+      - move:
+          who: Shield line 1
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 2
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 3
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 4
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 5
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Shield line 6
+          route:
+          - {speed: 2}
+          - down
+          wait: false
+      - move:
+          who: Directorate Shield Sentry
+          route:
+          - {speed: 2}
+          - down
+          wait: true
+      - {wait: 10}
       - {script: 'pfm_face("Nyx''s Courier (Second Barricade)", :player)'}
       - move:
           who: Nyx's Courier (Second Barricade)
@@ -323,20 +1366,235 @@ events:
           - jump: [0, 0]
           wait: true
       - {script: 'pbSEPlay("Player bump", 70, 120) rescue nil'}
-      - move:
-          who: player
-          route: [dir_fix_on, backward, dir_fix_off]
-          wait: true
       - 'Courier: Not you. You''re the one thing they want alive.'
       - 'Courier: Don''t make them choose.'
-      - {script: 'pbSEPlay("Player bump", 80, 50) rescue nil'}
-      - {wait: 70}
-      - {script: 'pbSEPlay("Anim/HealBell", 90, 75) rescue nil'}
-      - {wait: 70}
-      - {script: 'pbSEPlay("Player bump", 50, 45) rescue nil'}
-      - {script: 'pfm_shake(1, 6, 10)'}
-      - {wait: 30}
-      - var: [CH17_STEP, 1]
+      - choices: [Stay back., Pull free.]
+        branches:
+        - - move:
+              who: player
+              route: [dir_fix_on, backward, dir_fix_off]
+              wait: true
+          - {script: 'pbSEPlay("Player bump", 80, 50) rescue nil'}
+          - {wait: 70}
+          - {script: 'pbSEPlay("Anim/HealBell", 90, 75) rescue nil'}
+          - {wait: 70}
+          - {script: 'pbSEPlay("Player bump", 50, 45) rescue nil'}
+          - {script: 'pfm_shake(1, 6, 10)'}
+          - move:
+              who: Shield line 1
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 2
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 3
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 4
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 5
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Shield line 6
+              route:
+              - {speed: 2}
+              - backward
+              wait: false
+          - move:
+              who: Directorate Shield Sentry
+              route:
+              - {speed: 2}
+              - backward
+              wait: true
+          - {wait: 30}
+          - var: [CH17_STEP, 1]
+        - - move:
+              who: player
+              route:
+              - {speed: 3}
+              - up
+              wait: true
+          - move:
+              who: Nyx's Courier (Second Barricade)
+              route:
+              - jump: [0, 0]
+              wait: true
+          - {script: 'pbSEPlay("Player bump", 70, 120) rescue nil'}
+          - {script: '3.times { |i| pbSEPlay("Player bump", 60 + (i * 10), 60); pbWait(0.4) }'}
+          - {script: 'pfm_shake(2, 8, 12)'}
+          - move:
+              who: Shield line 1
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 2
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 3
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 4
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 5
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - move:
+              who: Shield line 6
+              route:
+              - {speed: 2}
+              - down
+              wait: false
+          - {wait: 24}
+          - {script: pf_warn("There are rifles behind the shield wall. They are pointed at the gap you are standing in.")}
+          - 'Courier: NOT YOU! Nyx said!'
+          - choices: [Go back., Stand between them.]
+            branches:
+            - - move:
+                  who: player
+                  route: [dir_fix_on, backward, backward, dir_fix_off]
+                  wait: true
+              - {script: 'pbSEPlay("Player bump", 80, 50) rescue nil'}
+              - {wait: 70}
+              - {script: 'pbSEPlay("Anim/HealBell", 90, 75) rescue nil'}
+              - {wait: 70}
+              - {script: 'pbSEPlay("Player bump", 50, 45) rescue nil'}
+              - {script: 'pfm_shake(1, 6, 10)'}
+              - move:
+                  who: Shield line 1
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 2
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 3
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 4
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 5
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Shield line 6
+                  route:
+                  - {speed: 2}
+                  - backward
+                  - backward
+                  wait: false
+              - move:
+                  who: Directorate Shield Sentry
+                  route:
+                  - {speed: 2}
+                  - backward
+                  wait: true
+              - {wait: 30}
+              - var: [CH17_STEP, 1]
+            - - {script: 'pfm_face("Directorate Shield Sentry", :player)'}
+              - 'Shield-Captain: Hold! ...That''s the asset. Shields only. Take it alive.'
+              - {script: setBattleRule("canLose")}
+              - {script: 'TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Renn", :MERIDIAN_DIRECTORATE, "Bray")'}
+              - {script: 'pbSEPlay("Player bump", 90, 60) rescue nil'}
+              - {script: 'pfm_shake(4, 10, 16)'}
+              - move:
+                  who: Lantern crowd 1
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern crowd 2
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern crowd 3
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern crowd 4
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern crowd 5
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - move:
+                  who: Lantern Protestor
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - up
+                  wait: false
+              - {wait: 16}
+              - 'Shield-Captain: Hold fire! Second rank, HOLD—'
+              - tone: [-255, -255, -255, 0, 2]
+              - {wait: 2}
+              - {script: pfm_c16_shot}
+              - {script: 'Prismfall.game_over(:GO_INTO_THE_LINE)'}
+            cancel: 1
+        cancel: 1
     trigger: touch
     move: fixed
     through: true
@@ -406,4 +1664,159 @@ events:
   at: [14, 47]
   post: false
   text: BARONS' STAIR — Vertical Ascent to the Bell Tower of Aurel (426). Watch your step on the wet iron treads.
+- type: event
+  name: Shield line 1
+  pages:
+  - commands: ['Mandate Officer: Curfew. Disperse.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: down}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: &id001
+      var: [CH17_STEP, 3]
+    through: true
+  at: [14, 22]
+  story: gameovers
+- type: event
+  name: Shield line 2
+  pages:
+  - commands: ['Mandate Officer: Curfew. Disperse.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: down}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: *id001
+    through: true
+  at: [15, 22]
+  story: gameovers
+- type: event
+  name: Shield line 3
+  pages:
+  - commands: ['Mandate Officer: Curfew. Disperse.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: down}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: *id001
+    through: true
+  at: [17, 22]
+  story: gameovers
+- type: event
+  name: Shield line 4
+  pages:
+  - commands: ['Mandate Officer: Curfew. Disperse.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: down}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: *id001
+    through: true
+  at: [18, 22]
+  story: gameovers
+- type: event
+  name: Shield line 5
+  pages:
+  - commands: ['Mandate Officer: Curfew. Disperse.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: down}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: *id001
+    through: true
+  at: [19, 22]
+  story: gameovers
+- type: event
+  name: Shield line 6
+  pages:
+  - commands: ['Mandate Officer: Curfew. Disperse.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: down}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: *id001
+    through: true
+  at: [20, 22]
+  story: gameovers
+- type: event
+  name: Lantern crowd 1
+  pages:
+  - commands: ['Lantern-bearer: They can read, can''t they? Forty-one names.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 04, dir: up}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: *id001
+    through: true
+  at: [13, 27]
+  story: gameovers
+- type: event
+  name: Lantern crowd 2
+  pages:
+  - commands: ['Lantern-bearer: My brother walked out of the Ward. That''s the whole crime.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: up}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: *id001
+    through: true
+  at: [12, 28]
+  story: gameovers
+- type: event
+  name: Lantern crowd 3
+  pages:
+  - commands: ['Lantern-bearer: Hold your lantern up. Let them see who they''re pushing.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 22, dir: up}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: *id001
+    through: true
+  at: [21, 28]
+  story: gameovers
+- type: event
+  name: Lantern crowd 4
+  pages:
+  - commands: ['Lantern-bearer: Nobody here has so much as a Rattata out. Look at us.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 09, dir: up}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: *id001
+    through: true
+  at: [22, 27]
+  story: gameovers
+- type: event
+  name: Lantern crowd 5
+  pages:
+  - commands: ['Lantern-bearer: If they come on, we sit down. That''s the plan. That''s all of it.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 16, dir: up}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: *id001
+    through: true
+  at: [23, 28]
+  story: gameovers
 raw: data/raw/425.npy

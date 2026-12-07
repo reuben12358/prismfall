@@ -385,8 +385,9 @@ events:
         - {wait: 20}
         - choices: [Stay., Go.]
           branches:
-          - - Stay and listen?
-            - {script: pfm_translucent(70)}
+          - - {script: pfm_translucent(70)}
+            - {script: pf_warn("You can see the choir loft through your own hands.")}
+            - Stay and listen?
             - choices: [Stay., Go.]
               branches:
               - - {script: pfm_translucent(20)}

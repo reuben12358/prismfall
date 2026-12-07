@@ -461,7 +461,8 @@ events:
               - turn_down
               wait: true
           - {script: 'pfm_flash(255, 120, 170, 16, 200)'}
-        - - '...They''re the heroes of the story. Stand with them?'
+        - - {script: 'pf_warn("Everything anyone knows about the Loyal Three, they learned from a pageant.")'}
+          - Stand with them?
           - choices: [Stand with them., No.]
             branches:
             - - move:

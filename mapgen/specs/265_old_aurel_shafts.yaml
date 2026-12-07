@@ -130,7 +130,8 @@ events:
       - 'Sable: One little nail. Pull it. Let them listen.'
       - choices: [Take it., No.]
         branches:
-        - - '...It''s a Splitter. It''ll Shatter the Plate. Take it?'
+        - - {script: 'pf_warn("It is a Splitter. It will Shatter the Plate, and everything the Plate holds up.")'}
+          - Take it?
           - choices: [Take it., No.]
             branches:
             - - {script: pfm_fade_out(30)}

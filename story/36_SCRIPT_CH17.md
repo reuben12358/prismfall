@@ -6,7 +6,7 @@
 > - **Order:** follows `story/35_SCRIPT_CH16.md`. Act V's Chapter 18 ("The Gloaming") follows.
 > - **Sources:**
 >   - Story: 07_ACT_IV Ch17; 03_CAST (Nyx, Sahar, Edda, Rook, Voss, Kroll, Quent, Ysolde, Brann, Mother Gutter, Valen); 09_MYSTERIES (#1, #5, #6, #11, #15, #20, #24); 10_CHOICES_ENDINGS; 15_COMEDY Ch17 "The Price".
->   - Keys: NARRATIVE_KEYS (`:ch17_nyx`, `:ch17_voss_offer`, `NYX_BARGAIN_TAKEN`, `VOSS_FEIGNED`/`VOSS_ACCEPTED`, `CONCORD_OPEN`, `KROLL_EXPOSED_CH13`, `GO_THE_THRONE`).
+>   - Keys: NARRATIVE_KEYS (`:ch17_nyx`, `:ch17_voss_offer`, `NYX_BARGAIN_TAKEN`, `VOSS_FEIGNED`/`VOSS_ACCEPTED`, `CONCORD_OPEN`, `KROLL_EXPOSED_CH13`, `GO_INTO_THE_LINE`, `GO_THE_THRONE`).
 >   - Design: GYM_PUZZLES Gym 16; WALKTHROUGH Ch17; CAMEOS §6 "Deliverer"; `design/CHAPTER_BEATS.md`; `design/DENSITY_STANDARD.md`; `design/POKEMON_AVAILABILITY.md` §4 (the no-legendaries rule).
 >   - Quests: the Trials quests `NA_DOGS_OF_THE_MOON_MARKET` and `NA_MOTHER_GUTTERS_LEDGER` (titles as catalogued), and `ZE_LETTERS_DOWN` (delivery).
 
@@ -40,7 +40,7 @@ As in the earlier scripts.
 - **Switches:** S147 CH17_AURELIA_DONE, S148 CH17_SHARD_NAMED, S149 CH17_NADIR_INDEPENDENT.
 - **Variables:** V111 NADIR_STATE = 3 (independent).
 - **Keys:** `:ch17_nyx`, `:ch17_voss_offer`.
-- **Game over:** `GO_THE_THRONE`.
+- **Game overs:** `GO_INTO_THE_LINE`, `GO_THE_THRONE`.
 - **Key Items:** ARENA SCHEMATICS (on `:trade`), MAREN'S HYMN PAGE (Archive branch).
 
 ## The chapter's key events (design/CHAPTER_BEATS.md)
@@ -105,16 +105,29 @@ BATTLE: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Mallory", :MERIDIAN_DIRECTOR
 (LOSE: whiteout to 421; the barricade restarts.)
 [portrait: GUTTER, neutral] (the Muk oozing back over the stair) Held. For now. They'll come back with the line.
 ```
-### The second barricade (425, after the fight; V138 0 → 1)
+### ☠ **`GO_INTO_THE_LINE` "Into the Line"** (at the second barricade, 425, after the fight; V138 0 → 1)
 ```
 (Down the Barons' Stair: a Directorate line, shields locked, advancing on a crowd of unarmed Nadir protestors with lanterns and bedsheets painted with the names of the dead.)
-(There's a gap between them. A few yards. Getting smaller. You start forward.)
+(Played, not printed: the shield wall and the lantern crowd stand on the stair, an aisle between the lanterns. Walking to the front of the crowd is the first step. Three shield-bangs; the wall comes on a pace.)
 [name: Courier] (Nyx's, a boy with a moon earring, grabbing your sleeve) Not you. You're the one thing they want alive.
 [name: Courier] Don't make them choose.
-(The line stops a yard short of the lanterns. Nobody knows why. Then a bell rings from the Bell Tower of Aurel, once, and the line steps back. Somebody up there has a lot of people with lanterns.)
+> Stay back.
+> Pull free.
+  (You step into the gap. The wall closes up on its captain.)
+  WARNING: There are rifles behind the shield wall. They are pointed at the gap you are standing in.
+  [name: Courier] NOT YOU! Nyx said!
+  > Go back.
+  > Stand between them.
+    [name: Shield-Captain] Hold! ...That's the asset. Shields only. Take it alive.
+    Battle (it may be lost): TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Renn", :MERIDIAN_DIRECTORATE, "Bray")
+    (Win or lose: the crowd surges up behind you. The wall has nowhere to go.)
+    [name: Shield-Captain] Hold fire! Second rank, HOLD—
+    (Black. One rifle. Two seconds of nothing.)
+    Script: Prismfall.game_over(:GO_INTO_THE_LINE)
+(Stay back / Go back:) (The line stops a yard short of the lanterns. Nobody knows why. Then a bell rings from the Bell Tower of Aurel, once, and the line steps back. Somebody up there has a lot of people with lanterns.)
 V138 = 1.
 ```
-*(The game over "Into the Line" stood here, three prompts, until 2026-12-06. Cut: Chapter 17 keeps The Throne. The courier's two lines stay, said while he holds you back.)*
+*(NARRATIVE_KEYS §9 epitaph: "They didn't choose. The bullet did. Meridian called it a tragic accident, and meant it." Rebuilt on 2026-12-06 to the six pillars: it was three bare prompts. The fight is against the line only: the lantern crowd is unarmed.)*
 
 ## The Moon Market: **Nyx** (touch, the stall with no goods, 423, V138 == 1 → 2)
 ```
@@ -515,7 +528,7 @@ None of this chapter's maps is built. **[NEW]** = an event or map not in maps.js
 
 **425 Barons' Stair:**
 - **the second barricade**: the Directorate line advancing (shield-wall events stepping forward on a timer), the protestors with lantern-sheets;
-- the courier holding the PC back (two lines, no prompt);
+- **`GO_INTO_THE_LINE`** (the courier, two choices, a WARNING, the doomed fight against Renn and Bray, the rifle);
 - the bell (Bell Tower 426: an SE plus the line stepping back).
 
 **430–434 Gym 16:** as GYM_PUZZLES; 6 trainers; Nyx double (433); V138 = 4.

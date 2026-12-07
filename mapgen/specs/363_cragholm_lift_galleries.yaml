@@ -1357,6 +1357,7 @@ events:
   - commands: []
     trigger: action
     move: fixed
+    story: gameovers
   - commands:
     - {script: pfm_fade_out(1)}
     - move:
@@ -1451,7 +1452,108 @@ events:
     - choices: [Let him look., No.]
       branches:
       - - '\pf[QUENT,happy,,Doctor Percival Quent]Quent: Sensible. Sit. This won''t hurt at all.'
-        - {script: 'Prismfall.game_over(:GO_WILLING)'}
+        - move:
+            who: player
+            route: [turn_down, wait 20]
+            wait: true
+        - {script: 'pbSEPlay("Mining ping", 80, 120) rescue nil'}
+        - {script: 'pfm_flash(255, 255, 255, 8, 120)'}
+        - {wait: 24}
+        - move:
+            who: Doctor Percival Quent
+            route:
+            - jump: [0, 0]
+            wait: true
+        - '\pf[QUENT,neutral,,Doctor Percival Quent]Quent: Oh. ...Oh, that isn''t a reading. That''s all eighteen. And none of them.'
+        - '\pf[QUENT,happy,,Doctor Percival Quent]Quent: I''ll want the proper instruments for this. And your Poké Balls on the table, please. Procedure.'
+        - {script: 'pfm_cast({ "Grey coat a" => ["trainer_MERIDIAN_DIRECTORATE", $game_player.x - 1, $game_player.y + 3, 8], "Grey coat b" => ["trainer_MERIDIAN_DIRECTORATE",
+            $game_player.x + 1, $game_player.y + 3, 8] })'}
+        - move:
+            who: Grey coat a
+            route:
+            - {speed: 3}
+            - up
+            - up
+            wait: false
+        - move:
+            who: Grey coat b
+            route:
+            - {speed: 3}
+            - up
+            - up
+            wait: true
+        - {script: pf_warn("He has stopped calling it a medical. Two grey coats are standing in the seam behind you.")}
+        - '\pf[QUENT,happy,,Doctor Percival Quent]Quent: It''s only a formality.'
+        - choices: [Get up., Stay seated.]
+          branches:
+          - - move:
+                who: player
+                route:
+                - turn_up
+                - jump: [0, 0]
+                wait: true
+            - '\pf[QUENT,neutral,,Doctor Percival Quent]Quent: Oh dear. Then I''m afraid it becomes a detention. Gentlemen.'
+            - {script: setBattleRule("canLose")}
+            - if: '(TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Kemp", :MERIDIAN_DIRECTORATE, "Sayle") ? true : false)'
+              then:
+              - move:
+                  who: Grey coat a
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - down
+                  - down
+                  - {opacity: 0}
+                  wait: false
+              - move:
+                  who: Grey coat b
+                  route:
+                  - through_on
+                  - {speed: 4}
+                  - down
+                  - down
+                  - {opacity: 0}
+                  wait: true
+              - {script: 'pfm_cast({ "Grey coat a" => ["", 0, 0, 2], "Grey coat b" => ["", 0, 0, 2] })'}
+              - move:
+                  who: Doctor Percival Quent
+                  route: [turn_down, wait 10]
+                  wait: true
+              - '\pf[QUENT,neutral,,Doctor Percival Quent]Quent: Of course. The offer stands.'
+              - 'Quent: It always stands.'
+              - move:
+                  who: Doctor Percival Quent
+                  route:
+                  - through_on
+                  - right
+                  - right
+                  - up
+                  - up
+                  - up
+                  - {opacity: 0}
+                  wait: true
+              else:
+              - 'Orderly: It''s down, Doctor. Table''s ready.'
+              - &id002 {script: 'pfm_tone(120, 120, 130, 0, 30)'}
+              - &id003 {script: 'pbSEPlay("Mining ping", 80, 60) rescue nil'}
+              - &id004 {wait: 40}
+              - &id005 {script: 'pfm_tone(255, 255, 255, 0, 40)'}
+              - &id006 {wait: 60}
+              - &id007 {script: 'Prismfall.game_over(:GO_WILLING)'}
+          - - {script: 'pbSEPlay("Battle ball drop", 80, 90) rescue nil'}
+            - {wait: 14}
+            - {script: 'pbSEPlay("Battle ball drop", 80, 100) rescue nil'}
+            - {wait: 14}
+            - {script: 'pbSEPlay("Battle ball drop", 80, 110) rescue nil'}
+            - {wait: 20}
+            - '\pf[QUENT,happy,,Doctor Percival Quent]Quent: There. Painless, as promised.'
+            - *id002
+            - *id003
+            - *id004
+            - *id005
+            - *id006
+            - *id007
+          cancel: 1
       - - move:
             who: Doctor Percival Quent
             route: [turn_down, wait 10]
@@ -1474,12 +1576,14 @@ events:
     move: fixed
     cond:
       var: [CH14_STEP, 9]
+    story: gameovers
   - commands: []
     trigger: action
     move: fixed
     cond:
       var: [CH14_STEP, 9]
       self: A
+    story: gameovers
   at: [3, 0]
   story: ch14
 - type: event
@@ -1894,4 +1998,22 @@ events:
     through: true
   at: [33, 0]
   story: ch16
+- type: event
+  name: Grey coat a
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [9, 33]
+  story: gameovers
+- type: event
+  name: Grey coat b
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [11, 33]
+  story: gameovers
 raw: data/raw/363.npy

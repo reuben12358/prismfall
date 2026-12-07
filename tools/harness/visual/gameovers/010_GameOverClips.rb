@@ -26,6 +26,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
     @probing = false; @second_go = false; @probe_box = nil; @probe_pick = nil; @all_picks = []; @press_running = false
     class << self
       attr_accessor :went_on
+      attr_accessor :warned                          # the WARNING boxes (pf_warn) seen before this game over
       attr_accessor :cmd_open
       attr_accessor :probing, :second_go, :probe_box, :probe_pick, :all_picks, :press_running
       attr_accessor :picks, :fallback, :battle, :rec, :shots, :last_press, :downs, :last_down, :use_once, :in_go,
@@ -34,7 +35,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       def recording?; return !@rec.nil?; end
 
       def reset(key)
-        @key = key; @picks = []; @fallback = :last; @battle = :win; @go = nil; @rec_from = nil
+        @key = key; @picks = []; @fallback = :last; @battle = :win; @go = nil; @rec_from = nil; @warned = []
         @reloaded = false; @titled = false; @downs = 0; @use_once = false; @in_go = false; @in_cmd = false; @after = 0
         @probing = false; @second_go = false; @probe_box = nil; @probe_pick = nil; @all_picks = []; @press_running = false
         @went_on = nil; @cmd_open = nil
@@ -95,6 +96,18 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
     end
   end
 
+  # the WARNING box is not a pbMessage: count it here, and it can open a clip too
+  alias go_pf_warn pf_warn unless defined?(go_pf_warn)
+  def pf_warn(reason, se: "GUI sel buzzer", pulse: true)
+    if DemoRun.auto
+      (GoCap.warned ||= []) << reason.to_s
+      DemoRun.log("  WARNING box: #{reason}")
+      GoCap.rec_start if GoCap.rec_from && !GoCap.rec && reason.to_s.include?(GoCap.rec_from)
+    end
+    return go_pf_warn(reason, se: se, pulse: pulse)
+  end
+  public :pf_warn
+
   alias go_pbMessage pbMessage unless defined?(go_pbMessage)
   def pbMessage(message, commands = nil, cmdIfCancel = 0, skin = nil, defaultCmd = 0, &block)
     GoCap.on_message(message) if DemoRun.auto
@@ -150,6 +163,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       DemoRun.log("RESULT #{GoCap.key} game over: id=#{@id.inspect} title=#{@data[:title].inspect} first=#{@first_time} " \
                   "load_offered=#{@can_reload} epitaph=#{@data[:epitaph].to_s[0, 50].inspect} map=#{$game_map.map_id} " \
                   "pos=#{$game_player.x},#{$game_player.y} frame=#{DemoRun.frame}")
+      DemoRun.log("RESULT #{GoCap.key} warnings before it: #{(GoCap.warned || []).length} #{(GoCap.warned || []).last.to_s[0, 60].inspect}") if !GoCap.probing
       DemoRun.log("RESULT #{GoCap.key} ledger: recorded=#{Prismfall::Ledger.game_over_found?(@id)} first=#{@first_time} " \
                   "progress=#{found}/#{total} found=#{Prismfall::Ledger.game_overs_found.inspect}")
       r = go_main
@@ -402,7 +416,8 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
     # a new game, the state set by hand in the block, then the map
     def g_new(map, x, y, dir, level: 40, badges: 0)
       g_dispose
-      Game.start_new
+      SaveData.mark_values_as_unloaded                            # as Scene_Map does on the way to the title: without it a
+      Game.start_new                                              # new game keeps the last clip's loaded switches and flags
       g_names
       pbChangePlayer(1)
       $player.name = "Wren"
@@ -804,39 +819,61 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       g_finish(:GO_OVERTIME, 60000)
     end
 
-    #--- the two game overs CUT on 2026-12-06 (the six-pillar review): checks that nothing is fatal there any more ---
-    # GO_KEYS=cut_barricade,cut_oath. Hand-built starts, like the clips; RESULT lines, no clip is kept.
-    # 425 the Barons' Stair: onto the standoff's trigger row. The courier holds you back, the bell: CH17_STEP 0 -> 1.
-    def go_cut_barricade
-      g_new(425, "Barricade Standoff Trigger 18", 3, 8, level: 70, badges: 16)
+    # The safe ways through the two rebuilt scenes (GO_KEYS=hold_barricade,true_oath). RESULT lines, no clip.
+    # 425: walk into the gap, "Stay back.": the line stops, the bell, CH17_STEP 0 -> 1, no game over.
+    def go_hold_barricade
+      g_new(425, "Barricade Standoff Trigger 18", 3, 8, level: 75, badges: 16)
       g_settle(2000)
-      GoCap.picks = []
+      GoCap.picks = ["Stay back."]
       GoCap.fallback = :first
-      GoCap.probing = true
       6.times do
         break if $game_variables[138] >= 1
         $game_player.move_generic(8)
         g_run(20000, 8) { g_idle? }
       end
       g_run(9000) { g_idle? && $game_variables[138] >= 1 }
-      log("RESULT cut_barricade: CH17_STEP=#{$game_variables[138]} choices offered=#{GoCap.probe_box.inspect} " \
+      line = (1..6).map { |i| e = g_ev("Shield line #{i}"); e ? "#{e.x},#{e.y}" : "-" }.join(" ")
+      log("RESULT hold_barricade: CH17_STEP=#{$game_variables[138]} warnings=#{(GoCap.warned || []).length} line at #{line} " \
           "title_calling=#{$game_temp.title_screen_calling ? true : false} ledger=#{Prismfall::Ledger.game_overs_found.inspect} #{g_state}")
     end
 
-    # 865 the White-Flame Draco Brazier: three oaths are offered (no fifth); the first is spoken; S153, :ch19_oath.
-    def go_cut_oath
+    # 865: the lie, the red fire, the WARNING, "Take it back.", then a true oath: S153, :ch19_oath, no game over.
+    def go_true_oath
       g_new(865, "White-Flame Draco Brazier", 3, 8, level: 82, badges: 17)
       g_settle(2000)
-      GoCap.picks = []
-      GoCap.probing = true
+      GoCap.picks = ["Whatever you want to hear.", "Take it back.", "I'm going to give them back."]
+      GoCap.fallback = :first
       ev = g_ev("White-Flame Draco Brazier")
       g_go(ev.x, ev.y, :use)
       g_run(20000) { g_idle? && $game_switches[153] }
-      log("RESULT cut_oath: offered=#{GoCap.probe_box.inspect} answered=#{GoCap.probe_pick.inspect} S153=#{$game_switches[153]} " \
-          "oath=#{(pf_choice(:ch19_oath) rescue nil).inspect} title_calling=#{$game_temp.title_screen_calling ? true : false} " \
+      log("RESULT true_oath: S153=#{$game_switches[153]} oath=#{(pf_choice(:ch19_oath) rescue nil).inspect} " \
+          "warnings=#{(GoCap.warned || []).length} picks left=#{GoCap.picks.inspect} title_calling=#{$game_temp.title_screen_calling ? true : false} " \
           "ledger=#{Prismfall::Ledger.game_overs_found.inspect} #{g_state}")
     end
 
+
+    # Ch17. 425 the second barricade, rebuilt (it was cut for a day): walk into the gap; the courier; "Pull free."; the
+    # WARNING; "Stand between them."; Renn and Bray (auto-won: it changes nothing); the surge; the rifle.
+    def go_into_the_line
+      g_new(425, "Barricade Standoff Trigger 18", 3, 8, level: 75, badges: 16)
+      g_settle(2000)
+      GoCap.picks = ["Pull free.", "Stand between them."]
+      GoCap.fallback = :first
+      GoCap.rec_start
+      g_run(40, 40) { false }
+      6.times do
+        break if GoCap.go || $game_system.map_interpreter.running?
+        $game_player.move_generic(8)
+        g_run(600, 8) { g_idle? || $game_system.map_interpreter.running? }
+      end
+      g_finish(:GO_INTO_THE_LINE, 40000)
+    end
+
+    # Ch19. 865 the White-Flame Draco Brazier, rebuilt: the oath you don't mean turns the fire red; Sigrun, the WARNING;
+    # "I said what I said."; the fire leaves the brazier.
+    def go_liars_pyre
+      g_talk_clip(:GO_LIARS_PYRE, 865, "White-Flame Draco Brazier", ["Whatever you want to hear.", "I said what I said."], :first)
+    end
 
     # 826 Aurelia, the Gilded Throne Vault: sit; Sahar, the WARNING; sit anyway; the throne closes, the eyes, the seal.
     def go_the_throne
@@ -913,9 +950,9 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       g_load("ch7_end", 255, 13, 18, 8) do
         g_var("CH8_STEP", 5); g_var("STORY_CHAPTER", 8)          # by hand: the trials and the Hammers' warning are done
       end
-      GoCap.picks = ["(Turn the key.)"]
+      GoCap.picks = ["(Take the detonator.)", "(Turn the key.)"]
       GoCap.fallback = :first
-      GoCap.rec_from = "In his hand, a brass detonator"
+      GoCap.rec_from = "You saw the Lowlight"
       g_finish(:GO_LET_THEM_LISTEN, 40000)
     end
 
@@ -1040,10 +1077,32 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       (pf_choose(:ch14_telemetry, :sabotage) rescue nil)
       (pf_choose(:ch13_fault, :rowan) rescue nil)
       (pfm_item(:SPLITTER_CASING, 1, "Splitter Casing") rescue nil)
-      GoCap.picks = ["Let him look."]
+      GoCap.picks = ["Let him look.", "Stay seated."]
       GoCap.fallback = :last
       GoCap.rec_from = "You must be the young person"
       g_finish(:GO_WILLING, 40000)
+    end
+
+    # the same offer, "Get up.": the fight against Kemp and Sayle. Won (GO_KEYS=willing_up): no game over, Quent leaves.
+    # Lost (GO_KEYS=willing_down): the same card.
+    def go_willing_up;   willing_fight(:win);  end
+    def go_willing_down; willing_fight(:lose); end
+
+    def willing_fight(how)
+      g_new(363, 7, 29, 8, level: 63, badges: 13) do
+        g_var("STORY_ACT", 4); g_var("STORY_CHAPTER", 14); g_var("CH13_STEP", 10); g_var(115, 2)
+        g_var("CH14_STEP", 9); g_sw(138)
+      end
+      (pf_choose(:ch14_telemetry, :sabotage) rescue nil)
+      (pf_choose(:ch13_fault, :rowan) rescue nil)
+      (pfm_item(:SPLITTER_CASING, 1, "Splitter Casing") rescue nil)
+      GoCap.picks = ["Let him look.", "Get up."]
+      GoCap.fallback = :last
+      GoCap.battle = how
+      f = g_run(40000, 5) { g_over? || (g_idle? && GoCap.picks.empty?) }
+      q = g_ev("Doctor Percival Quent")
+      log("RESULT #{GoCap.key}: battle=#{how} game_over=#{GoCap.go.inspect} warnings=#{(GoCap.warned || []).length} picks left=#{GoCap.picks.inspect} " \
+          "quent opacity=#{q ? q.opacity : '?'} frames=#{f} #{g_state}")
     end
 
     # Ch15. 391 the Living Nave: CE-1 (5 -> 6, the checkpoint), then the echo still singing in the Choir loft.

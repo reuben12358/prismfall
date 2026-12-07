@@ -31745,6 +31745,106 @@ Pokemon = CORVIKNIGHT,59
     Nature = IMPISH
     IV = 16
     EV = 0
+# Ch14 - Orderly Kemp, Quent's first orderly (double with Sayle vs the PC alone; GO_WILLING if lost). Magic Guard Reuniclus and a Hypnosis Bronzong: the examination table.
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Kemp]
+LoseText = Doctor, it's off the table. ...Doctor?
+Pokemon = REUNICLUS,62
+    Moves = PSYCHIC,FOCUSBLAST,RECOVER,THUNDERWAVE
+    Ability = MAGICGUARD
+    Item = SITRUSBERRY
+    Nature = BOLD
+    IV = 28
+Pokemon = BRONZONG,63
+    Moves = GYROBALL,PSYCHIC,HYPNOSIS,PROTECT
+    Ability = LEVITATE
+    Item = SITRUSBERRY
+    Nature = RELAXED
+    IV = 28
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Kemp,100]
+LoseText = Doctor, it's off the table. ...Doctor?
+Pokemon = REUNICLUS,63
+    Moves = PSYCHIC,FOCUSBLAST,RECOVER,THUNDERWAVE
+    Ability = MAGICGUARD
+    Item = LIFEORB
+    Nature = BOLD
+    IV = 31
+    EV = 252,0,4,0,252,0
+Pokemon = BRONZONG,64
+    Moves = GYROBALL,PSYCHIC,HYPNOSIS,PROTECT
+    Ability = LEVITATE
+    Item = LEFTOVERS
+    Nature = RELAXED
+    IV = 31
+    EV = 252,0,252,0,0,4
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Kemp,200]
+LoseText = Doctor, it's off the table. ...Doctor?
+Pokemon = REUNICLUS,58
+    Moves = PSYSHOCK,FOCUSBLAST,RECOVER,THUNDERWAVE
+    Ability = MAGICGUARD
+    Item = SITRUSBERRY
+    Nature = BOLD
+    IV = 16
+    EV = 0
+Pokemon = BRONZONG,59
+    Moves = GYROBALL,EXTRASENSORY,CONFUSERAY,PROTECT
+    Ability = LEVITATE
+    Item = SITRUSBERRY
+    Nature = RELAXED
+    IV = 16
+    EV = 0
+# Ch14 - Orderly Sayle, Quent's second orderly (double with Kemp; GO_WILLING if lost). The locks: Prankster Thunder Wave, and a Dusknoir whose Mean Look keeps the patient in the room.
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Sayle]
+LoseText = It signed nothing. We can't hold what signed nothing.
+Pokemon = KLEFKI,62
+    Moves = THUNDERWAVE,FOULPLAY,DAZZLINGGLEAM,REFLECT
+    Ability = PRANKSTER
+    Item = SITRUSBERRY
+    Nature = BOLD
+    IV = 28
+Pokemon = DUSKNOIR,63
+    Moves = SHADOWPUNCH,ICEPUNCH,WILLOWISP,MEANLOOK
+    Ability = PRESSURE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 28
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Sayle,100]
+LoseText = It signed nothing. We can't hold what signed nothing.
+Pokemon = KLEFKI,63
+    Moves = THUNDERWAVE,FOULPLAY,DAZZLINGGLEAM,LIGHTSCREEN
+    Ability = PRANKSTER
+    Item = LIGHTCLAY
+    Nature = BOLD
+    IV = 31
+    EV = 252,4,252,0,0,0
+Pokemon = DUSKNOIR,64
+    Moves = SHADOWPUNCH,ICEPUNCH,WILLOWISP,MEANLOOK
+    Ability = PRESSURE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 31
+    EV = 252,252,0,0,0,4
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Sayle,200]
+LoseText = It signed nothing. We can't hold what signed nothing.
+Pokemon = KLEFKI,58
+    Moves = THUNDERWAVE,FOULPLAY,DAZZLINGGLEAM,REFLECT
+    Ability = PRANKSTER
+    Item = SITRUSBERRY
+    Nature = BOLD
+    IV = 16
+    EV = 0
+Pokemon = DUSKNOIR,59
+    Moves = SHADOWPUNCH,ICEPUNCH,WILLOWISP,PROTECT
+    Ability = PRESSURE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 16
+    EV = 0
 # Ch14 partner - Thistle beside the PC at the Cragholm shaft-head (version 14; field :CAVE). She fights with the field: Sticky Web on the shaft-head slows both cages' hounds; Tsareena's Queenly Majesty stops their Sucker Punch and Extreme Speed; Leavanny's Swords Dance behind the web.
 #-------------------------------
 [HOLLOW_THISTLE,Thistle,14]
@@ -34051,6 +34151,132 @@ Pokemon = MABOSSTIFF,67
     Ability = GUARDDOG
     Item = SITRUSBERRY
     Nature = ADAMANT
+    IV = 20
+    EV = 0
+# Ch17 - Shield-Captain Renn, the second line on the Barons' Stair (double with Bray, the PC alone; GO_INTO_THE_LINE). Shields: Wide Guard, Metal Burst, King's Shield; Magnezone's Thunder Wave to take the PC alive.
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Renn]
+LoseText = Hold the line. ...Hold. Who gave that order?
+Pokemon = BASTIODON,72
+    Moves = IRONHEAD,METALBURST,WIDEGUARD,PROTECT
+    Ability = STURDY
+    Item = SITRUSBERRY
+    Nature = IMPISH
+    IV = 31
+Pokemon = AEGISLASH,72
+    Moves = IRONHEAD,SHADOWSNEAK,SACREDSWORD,KINGSSHIELD
+    Ability = STANCECHANGE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 31
+Pokemon = MAGNEZONE,73
+    Moves = THUNDERBOLT,FLASHCANNON,THUNDERWAVE,PROTECT
+    Ability = STURDY
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 31
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Renn,100]
+LoseText = Hold the line. ...Hold. Who gave that order?
+Pokemon = BASTIODON,73
+    Moves = IRONHEAD,METALBURST,WIDEGUARD,PROTECT
+    Ability = STURDY
+    Item = SITRUSBERRY
+    Nature = IMPISH
+    IV = 31
+    EV = 252,4,252,0,0,0
+Pokemon = AEGISLASH,73
+    Moves = IRONHEAD,SHADOWSNEAK,SACREDSWORD,KINGSSHIELD
+    Ability = STANCECHANGE
+    Item = LEFTOVERS
+    Nature = ADAMANT
+    IV = 31
+    EV = 252,252,0,0,0,4
+Pokemon = MAGNEZONE,74
+    Moves = THUNDERBOLT,FLASHCANNON,THUNDERWAVE,PROTECT
+    Ability = STURDY
+    Item = AIRBALLOON
+    Nature = MODEST
+    IV = 31
+    EV = 252,0,4,0,252,0
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Renn,200]
+LoseText = Hold the line. ...Hold. Who gave that order?
+Pokemon = BASTIODON,67
+    Moves = IRONHEAD,METALBURST,WIDEGUARD,PROTECT
+    Ability = STURDY
+    Item = SITRUSBERRY
+    Nature = IMPISH
+    IV = 20
+    EV = 0
+Pokemon = MAGNEZONE,68
+    Moves = DISCHARGE,FLASHCANNON,THUNDERWAVE,PROTECT
+    Ability = STURDY
+    Item = SITRUSBERRY
+    Nature = MODEST
+    IV = 20
+    EV = 0
+# Ch17 - Shieldman Bray, Renn's partner on the second line (GO_INTO_THE_LINE). False Swipe is the order: alive.
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Bray]
+LoseText = Captain, that's the asset. They said alive!
+Pokemon = ARCANINE,72
+    Moves = FLAREBLITZ,EXTREMESPEED,CRUNCH,PROTECT
+    Ability = INTIMIDATE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 31
+Pokemon = GALLADE,72
+    Moves = FALSESWIPE,PSYCHOCUT,CLOSECOMBAT,THUNDERWAVE
+    Ability = STEADFAST
+    Item = SITRUSBERRY
+    Nature = JOLLY
+    IV = 31
+Pokemon = CORVIKNIGHT,73
+    Moves = DRILLPECK,IRONHEAD,TAILWIND,PROTECT
+    Ability = PRESSURE
+    Item = SITRUSBERRY
+    Nature = IMPISH
+    IV = 31
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Bray,100]
+LoseText = Captain, that's the asset. They said alive!
+Pokemon = ARCANINE,73
+    Moves = FLAREBLITZ,EXTREMESPEED,CRUNCH,PROTECT
+    Ability = INTIMIDATE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 31
+    EV = 4,252,0,252,0,0
+Pokemon = GALLADE,73
+    Moves = FALSESWIPE,PSYCHOCUT,CLOSECOMBAT,THUNDERWAVE
+    Ability = STEADFAST
+    Item = SCOPELENS
+    Nature = JOLLY
+    IV = 31
+    EV = 4,252,0,252,0,0
+Pokemon = CORVIKNIGHT,74
+    Moves = BRAVEBIRD,IRONHEAD,TAILWIND,PROTECT
+    Ability = MIRRORARMOR
+    Item = LEFTOVERS
+    Nature = IMPISH
+    IV = 31
+    EV = 252,4,252,0,0,0
+#-------------------------------
+[MERIDIAN_DIRECTORATE,Bray,200]
+LoseText = Captain, that's the asset. They said alive!
+Pokemon = ARCANINE,67
+    Moves = FIREFANG,EXTREMESPEED,CRUNCH,PROTECT
+    Ability = INTIMIDATE
+    Item = SITRUSBERRY
+    Nature = ADAMANT
+    IV = 20
+    EV = 0
+Pokemon = GALLADE,67
+    Moves = FALSESWIPE,PSYCHOCUT,CLOSECOMBAT,THUNDERWAVE
+    Ability = STEADFAST
+    Item = SITRUSBERRY
+    Nature = JOLLY
     IV = 20
     EV = 0
 # Ch17 - Mother Gutter, "Mother Gutter's Ledger" (NA_GUTTER_DEBTS; single). Poison Touch Muk (+1 Attack on entry on the mire), Regenerator Toxapex; counterplay: Ground and Psychic, and Steel off the mud.

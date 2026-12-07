@@ -165,6 +165,7 @@
    "epitaph": "They listened. There was no one left to tell.",
    "how": "Ch8. 255 the Tap Chamber: the Caldera Crisis; the Hammer's detonator after the double battle.",
    "answers": [
+    "(Take the detonator.)",
     "(Turn the key.)"
    ],
    "start": "chain save ch7_end (it ends on 220 16,8; badges 6, party BULBASAUR5,EEVEE10), then set by hand: on 255 at 13,18",
@@ -179,9 +180,15 @@
    "reload": {
     "map": 255,
     "x": 13,
-    "y": 17
+    "y": 18
    },
-   "after_reload": "still in the event after 2 frames",
+   "after_reload": "still in the event after 2401 frames",
+   "choice_after_reload": [
+    "(Take the detonator.)",
+    "(Throw it into the glow.)",
+    "(Don't take it.)"
+   ],
+   "note": "Rebuilt on 2026-12-06: it was one answer and the card. Taking the detonator is the first step; Larch and Wick ask for it back; a WARNING; turning the key is the second. Then the tap's hum stops and three charges go off, each nearer, before the card.",
    "clip": "go_let_them_listen.gif"
   },
   {
@@ -336,7 +343,8 @@
    "epitaph": "The exam was painless, as promised. You've been asleep since. Meridian sends flowers.",
    "how": "Ch14. 363 the Lift Galleries: the raid; Dr Quent's \"painless\" examination.",
    "answers": [
-    "Let him look."
+    "Let him look.",
+    "Stay seated."
    ],
    "start": "HAND-BUILT new game on 363 at 7,29",
    "fired": true,
@@ -357,6 +365,7 @@
     "Let him look.",
     "No."
    ],
+   "note": "Rebuilt on 2026-12-06: it was “Let him look.” and the card. Now you sit, Quent stops calling it a medical, two orderlies fill the seam behind you, a WARNING, and you either stay seated (this clip) or get up, which is a fight you have to win to walk away.",
    "clip": "go_willing.gif"
   },
   {
@@ -415,6 +424,38 @@
    ],
    "note": "Built with Chapter 16 on 2026-12-06 to the six rules: the klaxon and the red lamps on every beat, the speaker's count, Rook's two warnings, three timed prompts with the copier's page in each, a WARNING before the third, and staying is played (the bulkhead shuts, Rook on the far side, white fire) before the card. The checkpoint is the moment Zekrom is gone.",
    "clip": "go_overtime.gif"
+  },
+  {
+   "id": "GO_INTO_THE_LINE",
+   "title": "Into the Line",
+   "hint": "Ch17. Don't make them choose.",
+   "epitaph": "They didn't choose. The bullet did. Meridian called it a tragic accident, and meant it.",
+   "how": "Ch17. 425 the second barricade, rebuilt (it was cut for a day): walk into the gap; the courier; \"Pull free.\"; the WARNING; \"Stand between them.\"; Renn and Bray (auto-won: it changes nothing); the surge; the rifle.",
+   "answers": [
+    "Pull free.",
+    "Stand between them."
+   ],
+   "start": "HAND-BUILT new game on 425 at 18,29",
+   "fired": true,
+   "at": {
+    "map": 425,
+    "x": 18,
+    "y": 25
+   },
+   "load_offered": true,
+   "ledger": true,
+   "reload": {
+    "map": 425,
+    "x": 18,
+    "y": 26
+   },
+   "after_reload": "free",
+   "choice_after_reload": [
+    "Stay back.",
+    "Pull free."
+   ],
+   "note": "Rebuilt on 2026-12-06 (it was cut for a few hours by mistake and put back). The shield wall and the lantern crowd stand on the stair and the wall advances as you watch. Walking into the gap is the first step; then the courier, “Pull free.”, a WARNING, “Stand between them.”, a fight against two officers ordered to take you alive, and the rifle in the second rank whether you win it or not.",
+   "clip": "go_into_the_line.gif"
   },
   {
    "id": "GO_THE_THRONE",
@@ -500,6 +541,34 @@
    },
    "after_reload": "free",
    "clip": "go_stay_out.gif"
+  },
+  {
+   "id": "GO_LIARS_PYRE",
+   "title": "Liar's Pyre",
+   "hint": "Ch19. Say true or say nothing.",
+   "epitaph": "Ashkaar burns liars. It is the oldest law, and the dragons remember it even when men forget.",
+   "how": "Ch19. 865 the White-Flame Draco Brazier, rebuilt: the oath you don't mean turns the fire red; Sigrun, the WARNING; \"I said what I said.\"; the fire leaves the brazier.",
+   "answers": [
+    "Whatever you want to hear.",
+    "I said what I said."
+   ],
+   "start": "HAND-BUILT new game on 865 at 19,15",
+   "fired": true,
+   "at": {
+    "map": 865,
+    "x": 19,
+    "y": 13
+   },
+   "load_offered": true,
+   "ledger": true,
+   "reload": {
+    "map": 865,
+    "x": 19,
+    "y": 13
+   },
+   "after_reload": "free",
+   "note": "Rebuilt on 2026-12-06 (cut for a few hours by mistake and put back). The false oath no longer burns at once: the white fire turns red, Sigrun tells you to take it back, a WARNING, and only “I said what I said.” burns. Taking it back returns you to the oath.",
+   "clip": "go_liars_pyre.gif"
   },
   {
    "id": "GO_EARLY_CROWN",

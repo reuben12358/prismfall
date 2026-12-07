@@ -72,11 +72,12 @@ events:
         \  pbMessage(_INTL(\"\\\\pf[VALEN,panic]Sovereign Valen: (Standing too fast, lifting the cracked Crown off his own head.) Wait. Tonight. I could do it tonight.\
         \ Skip the Final — so I don't have to hurt you first.\"))\n  Prismfall.checkpoint(false)\n  early = pbMessage(_INTL(\"Valen holds the trembling Crown out\
         \ toward you.\"), [_INTL(\"Don't let him.\"), _INTL(\"Let him set it on your brow tonight.\")], 1)\n  if early == 1\n    pbMessage(_INTL(\"(Ilsa's voice echoes\
-        \ from the colonnade: \\\"Don't let him hand you anything tonight. He's not thinking — he's drowning.\\\")\"))\n    if pbConfirmMessage(_INTL(\"Take the Crown\
-        \ tonight anyway?\"))\n      if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n        Prismfall.game_over(:GO_EARLY_CROWN)\n      else\n     \
-        \   pbMessage(_INTL(\"The Crown was whole for one second. Then it was Meridian's.\"))\n      end\n    else\n      pbMessage(_INTL(\"\\\\pf[VALEN,sad]Sovereign\
-        \ Valen: ...No. You're right. Tomorrow. Properly. Go and sleep.\"))\n    end\n  else\n    pbMessage(_INTL(\"\\\\pf[VALEN,sad]Sovereign Valen: (Lowering the\
-        \ Crown slowly.) ...No. You're right. Tomorrow. Properly. Go and sleep. One of us should.\"))\n  end\nend"}
+        \ from the colonnade: \\\"Don't let him hand you anything tonight. He's not thinking — he's drowning.\\\")\"))\n    pf_warn(\"Ilsa said: nothing from his\
+        \ hands tonight. A Crown taken early can be taken again.\")\n    if pbConfirmMessage(_INTL(\"Take the Crown tonight anyway?\"))\n      if defined?(Prismfall)\
+        \ && Prismfall.respond_to?(:game_over)\n        Prismfall.game_over(:GO_EARLY_CROWN)\n      else\n        pbMessage(_INTL(\"The Crown was whole for one second.\
+        \ Then it was Meridian's.\"))\n      end\n    else\n      pbMessage(_INTL(\"\\\\pf[VALEN,sad]Sovereign Valen: ...No. You're right. Tomorrow. Properly. Go\
+        \ and sleep.\"))\n    end\n  else\n    pbMessage(_INTL(\"\\\\pf[VALEN,sad]Sovereign Valen: (Lowering the Crown slowly.) ...No. You're right. Tomorrow. Properly.\
+        \ Go and sleep. One of us should.\"))\n  end\nend"}
   - cond: {switch: 159}
     commands: []
 - type: event

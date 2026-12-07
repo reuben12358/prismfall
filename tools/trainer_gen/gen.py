@@ -1426,6 +1426,25 @@ S("Ch14 - Officer Vance at the Cragholm shaft-head, second of the lift-cage pair
     P("CORVIKNIGHT", 63, "MIRRORARMOR", "LEFTOVERS", "IMPISH", "BRAVEBIRD,IRONHEAD,BULKUP,ROOST", "BPD",
       casual={"moves": "BRAVEBIRD,IRONHEAD,BULKUP,PROTECT"}),
 ])
+# GO_WILLING, rebuilt 2026-12-06 (363, Quent's "medical"): the PC sat down, then got up. Quent's two orderlies, a double
+# against the PC alone. It must be WON to walk away: a loss is the game over (setBattleRule("canLose")). Containment:
+# paralysis from both sides, Hypnosis, Mean Look. Cap 67, the raid's Lv 62-63.
+S("Ch14 - Orderly Kemp, Quent's first orderly (double with Sayle vs the PC alone; GO_WILLING if lost). Magic Guard "
+  "Reuniclus and a Hypnosis Bronzong: the examination table.",
+  "MERIDIAN_DIRECTORATE", "Kemp", 0, 67, "Doctor, it's off the table. ...Doctor?", [
+    P("REUNICLUS", 62, "MAGICGUARD", "SITRUSBERRY", "BOLD", "PSYCHIC,FOCUSBLAST,RECOVER,THUNDERWAVE", "BS",
+      hard={"item": "LIFEORB"}, casual={"moves": "PSYSHOCK,FOCUSBLAST,RECOVER,THUNDERWAVE"}),
+    P("BRONZONG", 63, "LEVITATE", "SITRUSBERRY", "RELAXED", "GYROBALL,PSYCHIC,HYPNOSIS,PROTECT", "PD",
+      hard={"item": "LEFTOVERS"}, casual={"moves": "GYROBALL,EXTRASENSORY,CONFUSERAY,PROTECT"}),
+], nobag=True)
+S("Ch14 - Orderly Sayle, Quent's second orderly (double with Kemp; GO_WILLING if lost). The locks: Prankster Thunder "
+  "Wave, and a Dusknoir whose Mean Look keeps the patient in the room.",
+  "MERIDIAN_DIRECTORATE", "Sayle", 0, 67, "It signed nothing. We can't hold what signed nothing.", [
+    P("KLEFKI", 62, "PRANKSTER", "SITRUSBERRY", "BOLD", "THUNDERWAVE,FOULPLAY,DAZZLINGGLEAM,REFLECT", "BPD",
+      hard={"item": "LIGHTCLAY", "moves": "THUNDERWAVE,FOULPLAY,DAZZLINGGLEAM,LIGHTSCREEN"}),
+    P("DUSKNOIR", 63, "PRESSURE", "SITRUSBERRY", "ADAMANT", "SHADOWPUNCH,ICEPUNCH,WILLOWISP,MEANLOOK", "HA",
+      casual={"moves": "SHADOWPUNCH,ICEPUNCH,WILLOWISP,PROTECT"}),
+], nobag=True)
 S("Ch14 partner - Thistle beside the PC at the Cragholm shaft-head (version 14; field :CAVE). She fights with the field: "
   "Sticky Web on the shaft-head slows both cages' hounds; Tsareena's Queenly Majesty stops their Sucker Punch and "
   "Extreme Speed; Leavanny's Swords Dance behind the web.",
@@ -1911,6 +1930,28 @@ S("Ch17 - Officer Kade, Mallory's tag partner (field :CORROSIVE_MIRE). Steel is 
     P("KINGAMBIT", 71, "DEFIANT", "BLACKGLASSES", "ADAMANT", "KOWTOWCLEAVE,IRONHEAD,SUCKERPUNCH,PROTECT", "HA", only="hard"),
     P("MABOSSTIFF", 72, "INTIMIDATE", "SITRUSBERRY", "ADAMANT", "CRUNCH,PLAYROUGH,PSYCHICFANGS,PROTECT", "BA",
       hard={"ab": "STAKEOUT", "item": "BLACKGLASSES"}, casual={"ab": "GUARDDOG"}),
+], nobag=True)
+# The second line (425, the Barons' Stair): the fight the PC gets by standing between the shield wall and the lantern
+# crowd (GO_INTO_THE_LINE, rebuilt 2026-12-06). One against two, and their order is "shields only, take it alive":
+# Thunder Wave on both sides, False Swipe, Wide Guard. Winning it does not win anything: the rifle in the second rank
+# ends the scene either way (setBattleRule("canLose")). No field: the stair is dry stone.
+S("Ch17 - Shield-Captain Renn, the second line on the Barons' Stair (double with Bray, the PC alone; "
+  "GO_INTO_THE_LINE). Shields: Wide Guard, Metal Burst, King's Shield; Magnezone's Thunder Wave to take the PC alive.",
+  "MERIDIAN_DIRECTORATE", "Renn", 0, 75, "Hold the line. ...Hold. Who gave that order?", [
+    P("BASTIODON", 72, "STURDY", "SITRUSBERRY", "IMPISH", "IRONHEAD,METALBURST,WIDEGUARD,PROTECT", "BPD"),
+    P("AEGISLASH", 72, "STANCECHANGE", "SITRUSBERRY", "ADAMANT", "IRONHEAD,SHADOWSNEAK,SACREDSWORD,KINGSSHIELD", "HA",
+      only="nocasual", hard={"item": "LEFTOVERS"}),
+    P("MAGNEZONE", 73, "STURDY", "SITRUSBERRY", "MODEST", "THUNDERBOLT,FLASHCANNON,THUNDERWAVE,PROTECT", "BS",
+      hard={"item": "AIRBALLOON"}, casual={"moves": "DISCHARGE,FLASHCANNON,THUNDERWAVE,PROTECT"}),
+], nobag=True)
+S("Ch17 - Shieldman Bray, Renn's partner on the second line (GO_INTO_THE_LINE). False Swipe is the order: alive.",
+  "MERIDIAN_DIRECTORATE", "Bray", 0, 75, "Captain, that's the asset. They said alive!", [
+    P("ARCANINE", 72, "INTIMIDATE", "SITRUSBERRY", "ADAMANT", "FLAREBLITZ,EXTREMESPEED,CRUNCH,PROTECT", "A",
+      casual={"moves": "FIREFANG,EXTREMESPEED,CRUNCH,PROTECT"}),
+    P("GALLADE", 72, "STEADFAST", "SITRUSBERRY", "JOLLY", "FALSESWIPE,PSYCHOCUT,CLOSECOMBAT,THUNDERWAVE", "A",
+      hard={"item": "SCOPELENS"}),
+    P("CORVIKNIGHT", 73, "PRESSURE", "SITRUSBERRY", "IMPISH", "DRILLPECK,IRONHEAD,TAILWIND,PROTECT", "BPD",
+      only="nocasual", hard={"ab": "MIRRORARMOR", "item": "LEFTOVERS", "moves": "BRAVEBIRD,IRONHEAD,TAILWIND,PROTECT"}),
 ], nobag=True)
 # "Mother Gutter's Ledger" (NA_GUTTER_DEBTS, the Moon Market 423): her own fight, Lv 73, "Muk-line". Both Muk, and
 # the Sump's other tenants. Ledger nicknames. Built for the mud (set :CORROSIVE_MIRE in the event if the quest is fought

@@ -12,7 +12,7 @@
 - **Location:** Giratina's Reverse Depths (806, `:INVERSE`), then a new floor beneath it.
 - **Beats:**
   1. The PC steps through the black glass. Juno's reflection steps aside, and it isn't Juno.
-  2. The floor is a field of **twenty-one graves**, each carved with one of the PC's epitaphs from the Ledger. "You have no Imprint in Velmora. In here, you have twenty-one."
+  2. The floor is a field of **twenty-three graves**, each carved with one of the PC's epitaphs from the Ledger. "You have no Imprint in Velmora. In here, you have twenty-three."
   3. **The Reflection** stands up from the last grave: the PC's own sprite, mirrored, the one who remembers dying every time. It speaks in the PC's authored lines, reversed ("Yet not... too scared I'm... me show").
   4. **Mirror battle: the Reflection.** The PC's own party at their levels, on `:INVERSE`.
   5. **Giratina (Origin) tests the Renegade**: a multi-bar trial, not a hunt. It ends when the PC stops attacking for one turn.
@@ -79,10 +79,10 @@
   4. **Hijack: Gilded King Aurelius, the Gilded Reflection** (scene, challenge, barks and aftermath: `42_SCRIPT_RUIN_KING.md` R7). His team is his treasury: Sunguard (Golurk), Regalia (Aegislash), Deluge (Kyogre), Sunder (Groudon), Colossus (Regigigas) and Gilt (Gholdengo), on :PRISM_ARENA running Inverse.
   5. **Arceus descends**, not dragged but *coming*, to finish what it began in AF 0. Valen holds the Ring one last time, to keep the crowd alive while god and Renegade fight. No Warden releases anything; all eighteen locks hold.
   6. **True Finale: Arceus (Judgment)**, seven bars, with **Giratina at the PC's side**. The last bar is on `:INVERSE` as Giratina turns the arena inside out.
-  7. **The Unmaking needs a vessel.** The *none* unmakes the Chain, the Plates, Judgment and finally the Glass, and whoever carries it goes with the Glass. The Reflection offers: "I've done this twenty-one times. Let me do it once on purpose."
+  7. **The Unmaking needs a vessel.** The *none* unmakes the Chain, the Plates, Judgment and finally the Glass, and whoever carries it goes with the Glass. The Reflection offers: "I've done this twenty-three times. Let me do it once on purpose."
   8. **CHOICE `:ruin_walk`:** who walks out of the Glass.
 - **Endings** (10_CHOICES_ENDINGS §5.4):
-  - **`:me` → "The Unmaking".** The Reflection is unmade with the Glass. Every Imprint ends at once. All the Fixed wake, even the long-Fixed, some of them as strangers. Verdance gets its autumn, and Juno won't look at the PC while it falls. Arceus leaves as a light with no color and never returns. The PC is the only person who remembers the old world and twenty-one ways it ended.
+  - **`:me` → "The Unmaking".** The Reflection is unmade with the Glass. Every Imprint ends at once. All the Fixed wake, even the long-Fixed, some of them as strangers. Verdance gets its autumn, and Juno won't look at the PC while it falls. Arceus leaves as a light with no color and never returns. The PC is the only person who remembers the old world and twenty-three ways it ended.
   - **`:reflection` → "The One Who Came Back"** (secret). The PC is unmade, and the Reflection walks out wearing their face. The epilogue is the same world seen slightly wrong: a signature mirrored once and corrected, and Juno saying "You never used to hum." Last image: Hesper's cracked mirror, with nothing behind it.
 - **Post-game:** Mirrorwalk maps stay open as ordinary places, Giratina is catchable, there is no Arceus, and the Blessing is never held again.
 

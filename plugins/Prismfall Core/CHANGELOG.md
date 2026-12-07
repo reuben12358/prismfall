@@ -2,6 +2,11 @@
 
 Notes between workstreams. Newest first. Not loaded by the PluginManager (only .rb files are).
 
+## 2026-12-06 (evening) - game overs: the two cut keys are back
+- `012_Narrative_Data.rb` `GAME_OVERS`: `:GO_INTO_THE_LINE` and `:GO_LIARS_PYRE` restored, same titles, hints and
+  epitaphs. The cut below was my misreading of Gemini's proposal (it said repurpose, keep all 25). 23 canonical + 2
+  Ruin-only; the Ruin Route needs 23 again. Both scenes are rebuilt on their maps (`mapgen/layouts/story_gameovers.py`).
+
 ## 2026-12-06 (later) - timed prompts: the cursor starts on the timeout's answer
 - `029_TimedPrompts.rb`: the command window opened on the first option ("Stay."), so a player pressing USE through
   Rook's lines stayed three times and died without choosing to. It opens on `default` now (Overtime: "Go."). New

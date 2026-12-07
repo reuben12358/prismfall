@@ -287,13 +287,15 @@ events:
       - choices: [I'm staying., I want to go back.]
         branches:
         - ['\pf[EDDA,happy,,Captain Edda]Edda: Thought so. Go on. Mind the gap.']
-        - - '\pf[EDDA,neutral,,Captain Edda]Edda: ...You sure? I''ll ask once more, because nobody asked her. Once I cast off, that''s it.'
+        - - &id001 {script: pf_warn("The Dovetail is casting off. No other ferry crosses before the Festival.")}
+          - '\pf[EDDA,neutral,,Captain Edda]Edda: ...You sure? I''ll ask once more, because nobody asked her. Once I cast off, that''s it.'
           - choices: [I'm staying., Take me back.]
             branches:
             - ['\pf[EDDA,happy,,Captain Edda]Edda: Good. Stars. Don''t frighten an old woman.']
             - - '\pf[EDDA,sad,,Captain Edda]Edda: Right. Get aboard, then.'
               - tone: [-255, -255, -255, 0, 30]
-              - The horn. The eighteen lights recede.
+              - {script: 'pbSEPlay("Ferry Foghorn", 90, 100) rescue nil'}
+              - {wait: 70}
               - {script: 'Prismfall.game_over(:GO_HOMEWARD)'}
             cancel: 0
         cancel: 0
@@ -313,13 +315,15 @@ events:
       - choices: [I'm staying., I want to go back.]
         branches:
         - ['\pf[EDDA,happy,,Captain Edda]Edda: Thought so. Go on. Mind the gap.']
-        - - '\pf[EDDA,neutral,,Captain Edda]Edda: ...You sure? I''ll ask once more, because nobody asked her. Once I cast off, that''s it.'
+        - - *id001
+          - '\pf[EDDA,neutral,,Captain Edda]Edda: ...You sure? I''ll ask once more, because nobody asked her. Once I cast off, that''s it.'
           - choices: [I'm staying., Take me back.]
             branches:
             - ['\pf[EDDA,happy,,Captain Edda]Edda: Good. Stars. Don''t frighten an old woman.']
             - - '\pf[EDDA,sad,,Captain Edda]Edda: Right. Get aboard, then.'
               - tone: [-255, -255, -255, 0, 30]
-              - The horn. The eighteen lights recede.
+              - {script: 'pbSEPlay("Ferry Foghorn", 90, 100) rescue nil'}
+              - {wait: 70}
               - {script: 'Prismfall.game_over(:GO_HOMEWARD)'}
             cancel: 0
         cancel: 0
@@ -339,13 +343,15 @@ events:
       - choices: [I'm staying., I want to go back.]
         branches:
         - ['\pf[EDDA,happy,,Captain Edda]Edda: Thought so. Go on. Mind the gap.']
-        - - '\pf[EDDA,neutral,,Captain Edda]Edda: ...You sure? I''ll ask once more, because nobody asked her. Once I cast off, that''s it.'
+        - - *id001
+          - '\pf[EDDA,neutral,,Captain Edda]Edda: ...You sure? I''ll ask once more, because nobody asked her. Once I cast off, that''s it.'
           - choices: [I'm staying., Take me back.]
             branches:
             - ['\pf[EDDA,happy,,Captain Edda]Edda: Good. Stars. Don''t frighten an old woman.']
             - - '\pf[EDDA,sad,,Captain Edda]Edda: Right. Get aboard, then.'
               - tone: [-255, -255, -255, 0, 30]
-              - The horn. The eighteen lights recede.
+              - {script: 'pbSEPlay("Ferry Foghorn", 90, 100) rescue nil'}
+              - {wait: 70}
               - {script: 'Prismfall.game_over(:GO_HOMEWARD)'}
             cancel: 0
         cancel: 0
@@ -425,9 +431,9 @@ events:
     move: fixed
     graphic: {sprite: NPC 14, dir: left}
     cond: {switch: PRO_FERRY_DONE}
-  - commands: ['\pf[EDDA,angry,anger]Edda: Impounded! Thirty-one years and they chain her up like a stray Growlithe!', '\pf[EDDA,deadpan]Edda: I''m told
-        I may apply for compensation. In writing. To the people who did it.', '\pf[EDDA,neutral]Edda: ...You''ve somewhere to go, sprog? Larch? Good. Up
-        the headland. She''ll feed you something terrible.', '\pf[EDDA,sad]Edda: You stand at the rail like somebody I used to know. That''s all. Go on.']
+  - commands: ['\pf[EDDA,angry,anger]Edda: Impounded! Thirty-one years and they chain her up like a stray Growlithe!', '\pf[EDDA,deadpan]Edda: I''m told I may apply
+        for compensation. In writing. To the people who did it.', '\pf[EDDA,neutral]Edda: ...You''ve somewhere to go, sprog? Larch? Good. Up the headland. She''ll
+        feed you something terrible.', '\pf[EDDA,sad]Edda: You stand at the rail like somebody I used to know. That''s all. Go on.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 14, dir: left}
@@ -550,8 +556,8 @@ events:
       - '\pf[KESTREL,shocked,shock,Kestrel K1]Kestrel: ...With the type disadvantage.'
       - '\pf[KESTREL,angry,,Kestrel K1]Kestrel: Fine. You''re not a tourist. You''re a problem.'
       - {script: 'pf_bond_add(:KESTREL, 1)'}
-      else: ['\pf[KESTREL,smug,,Kestrel K1]Kestrel: Boat fare: wasted.', '\pf[KESTREL,neutral,,Kestrel K1]Kestrel: ...Your partner didn''t quit, though.
-          Mine would''ve bitten me. Huh.']
+      else: ['\pf[KESTREL,smug,,Kestrel K1]Kestrel: Boat fare: wasted.', '\pf[KESTREL,neutral,,Kestrel K1]Kestrel: ...Your partner didn''t quit, though. Mine would''ve
+          bitten me. Huh.']
     - {heal: true}
     - move:
         who: Juno (lab yard)
@@ -603,8 +609,8 @@ events:
   - commands:
     - if: '!pfm?(:juno_errand)'
       then:
-      - '\pf[JUNO,panic,,Juno (lab yard)]Juno: \PN! Mum''s Skwovet''s got out again. Biscuit. He''s gone to the Pruett orchard and I''m not— nobody''s supposed
-        to go in there.'
+      - '\pf[JUNO,panic,,Juno (lab yard)]Juno: \PN! Mum''s Skwovet''s got out again. Biscuit. He''s gone to the Pruett orchard and I''m not— nobody''s supposed to
+        go in there.'
       - '\pf[JUNO,neutral,,Juno (lab yard)]Juno: Will you come and look? Just LOOK. From the outside. I''ll show you the way.'
       - {script: 'pfm_quest(:biscuit, "Biscuit", "Go with Juno to the old orchard on Windfall Row.")'}
       - '\pf[JUNO,happy,,Juno (lab yard)]Juno: Up the lane, past the stile! I''ll be right behind you. Probably in front of you.'
@@ -630,15 +636,13 @@ events:
   - commands:
     - if: '!pfm?(:ch2_sendoff)'
       then:
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked
-        across it -- so you go round by the coast.'
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call
-        you "darling" and mean it about a third of the time.'
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two
-        by post.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked across
+        it -- so you go round by the coast.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call you "darling"
+        and mean it about a third of the time.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two by post.'
       - '\pf[JUNO,happy,,Juno (sendoff)]Juno: I''m coming as far as Saltmere! Mum''s promised forty tarts to the Pageant crowd and I''m the cart!'
-      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL
-        glitter.'
+      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
       - '\pf[LARCH,deadpan,,Larch (sendoff)]Larch: They use salt.'
       - '\pf[JUNO,shocked,shock,Juno (sendoff)]Juno: ...Why would you tell me that.'
       - {script: 'pfm_item(:TOWNMAP, 1)'}
@@ -659,15 +663,13 @@ events:
   - commands:
     - if: '!pfm?(:ch2_sendoff)'
       then:
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked
-        across it -- so you go round by the coast.'
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call
-        you "darling" and mean it about a third of the time.'
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two
-        by post.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked across
+        it -- so you go round by the coast.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call you "darling"
+        and mean it about a third of the time.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two by post.'
       - '\pf[JUNO,happy,,Juno (sendoff)]Juno: I''m coming as far as Saltmere! Mum''s promised forty tarts to the Pageant crowd and I''m the cart!'
-      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL
-        glitter.'
+      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
       - '\pf[LARCH,deadpan,,Larch (sendoff)]Larch: They use salt.'
       - '\pf[JUNO,shocked,shock,Juno (sendoff)]Juno: ...Why would you tell me that.'
       - {script: 'pfm_item(:TOWNMAP, 1)'}
@@ -688,15 +690,13 @@ events:
   - commands:
     - if: '!pfm?(:ch2_sendoff)'
       then:
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked
-        across it -- so you go round by the coast.'
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call
-        you "darling" and mean it about a third of the time.'
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two
-        by post.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked across
+        it -- so you go round by the coast.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call you "darling"
+        and mean it about a third of the time.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two by post.'
       - '\pf[JUNO,happy,,Juno (sendoff)]Juno: I''m coming as far as Saltmere! Mum''s promised forty tarts to the Pageant crowd and I''m the cart!'
-      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL
-        glitter.'
+      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
       - '\pf[LARCH,deadpan,,Larch (sendoff)]Larch: They use salt.'
       - '\pf[JUNO,shocked,shock,Juno (sendoff)]Juno: ...Why would you tell me that.'
       - {script: 'pfm_item(:TOWNMAP, 1)'}
@@ -717,15 +717,13 @@ events:
   - commands:
     - if: '!pfm?(:ch2_sendoff)'
       then:
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked
-        across it -- so you go round by the coast.'
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call
-        you "darling" and mean it about a third of the time.'
-      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two
-        by post.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked across
+        it -- so you go round by the coast.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call you "darling"
+        and mean it about a third of the time.'
+      - '\pf[LARCH,neutral,,Larch (sendoff)]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two by post.'
       - '\pf[JUNO,happy,,Juno (sendoff)]Juno: I''m coming as far as Saltmere! Mum''s promised forty tarts to the Pageant crowd and I''m the cart!'
-      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL
-        glitter.'
+      - '\pf[JUNO,happy,,Juno (sendoff)]Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
       - '\pf[LARCH,deadpan,,Larch (sendoff)]Larch: They use salt.'
       - '\pf[JUNO,shocked,shock,Juno (sendoff)]Juno: ...Why would you tell me that.'
       - {script: 'pfm_item(:TOWNMAP, 1)'}
@@ -779,7 +777,7 @@ events:
   pages:
   - commands:
     - if: '!pfm?(:wenna_tart)'
-      then: &id001
+      then: &id002
       - '\pf[WENNA,happy]Wenna: Tarts! Bramble tarts! Last of the— oh. You came off the ferry.'
       - '\pf[WENNA,shocked]Wenna: You''re the one Imelda''s been pacing about. Look at you. You''re a coat hanger with a bag.'
       - '\pf[WENNA,happy]Wenna: Eat this. No, don''t pay me. Eat it where I can see you.'
@@ -796,7 +794,7 @@ events:
     graphic: {sprite: NPC 19, dir: down}
   - commands:
     - if: '!pfm?(:wenna_tart)'
-      then: *id001
+      then: *id002
       else: ['\pf[WENNA,happy]Wenna: She named your little group? Of course she did. She named the kettle.']
     trigger: action
     move: fixed
@@ -804,7 +802,7 @@ events:
     cond: {switch: CH1_STARTER_GOT}
   - commands:
     - if: '!pfm?(:wenna_tart)'
-      then: *id001
+      then: *id002
     - if: '!$game_self_switches[[523, 0, ''BISCUIT'']]'
       then:
       - (Biscuit hops off your head and into Wenna's apron pocket. He rattles.)
@@ -833,8 +831,8 @@ events:
 - type: event
   name: Coll Hale
   pages:
-  - commands: ['\pf[COLL,neutral]Coll: Mm. Ferry child.', '\pf[COLL,neutral]Coll: Farm''s up the lane if you need a bed. Wenna''ll say the same but with
-        more words.', '\pf[COLL,deadpan]Coll: ...Did she give you a tart? Then you''re family. That''s how it works. I didn''t make the rules.']
+  - commands: ['\pf[COLL,neutral]Coll: Mm. Ferry child.', '\pf[COLL,neutral]Coll: Farm''s up the lane if you need a bed. Wenna''ll say the same but with more words.',
+      '\pf[COLL,deadpan]Coll: ...Did she give you a tart? Then you''re family. That''s how it works. I didn''t make the rules.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 03, dir: down}
@@ -1100,8 +1098,7 @@ events:
           else:
           - if: pfm?(:lamp_talked)
             then:
-            - 'Lamplighter: The pole lights itself tonight. Do an old man a kindness? Light the six quay lamps by hand, the proper way. Last time anyone
-              will.'
+            - 'Lamplighter: The pole lights itself tonight. Do an old man a kindness? Light the six quay lamps by hand, the proper way. Last time anyone will.'
             - {script: 'pfm_item(:LAMPTAPER, 1, "Lamplighter''s Taper")'}
             - {script: 'pfm_quest(:last_round, "The Last Round", "Light the six old lamps along the quay (0/6).")'}
             else:
@@ -1114,8 +1111,8 @@ events:
 - type: event
   name: Harbor Crier
   pages:
-  - commands: ['Crier: Hear ye! The Strait is closed! The Festival of Champions proceeds as planned, in the autumn, by grace of the Sovereign!', 'Crier:
-        ...I don''t know how both of those are true either. I just read the card.']
+  - commands: ['Crier: Hear ye! The Strait is closed! The Festival of Champions proceeds as planned, in the autumn, by grace of the Sovereign!', 'Crier: ...I don''t
+        know how both of those are true either. I just read the card.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 01, dir: down}
@@ -1138,8 +1135,8 @@ events:
 - type: sign
   name: Festival poster
   post: false
-  text: '"THE FESTIVAL OF CHAMPIONS, AF 300. All Kingdoms. One Blessing." A painted crown floats over eighteen colored banners. The stone in the crown has
-    a tiny dark fleck. Probably a printing fault.'
+  text: '"THE FESTIVAL OF CHAMPIONS, AF 300. All Kingdoms. One Blessing." A painted crown floats over eighteen colored banners. The stone in the crown has a tiny
+    dark fleck. Probably a printing fault.'
   at: [38, 27]
 - type: sign
   name: Fish barrels
@@ -1158,8 +1155,7 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: NPC 29, dir: down}
-  - commands: ['Rope-skipping Girl 1: ...and none for the cage, and none for the king! You''re out!', 'Rope-skipping Girl 2: I''m NOT out, you said "king"
-        too fast!']
+  - commands: ['Rope-skipping Girl 1: ...and none for the cage, and none for the king! You''re out!', 'Rope-skipping Girl 2: I''m NOT out, you said "king" too fast!']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 29, dir: down}
@@ -1177,8 +1173,7 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: NPC 29, dir: down}
-  - commands: ['Rope-skipping Girl 1: ...and none for the cage, and none for the king! You''re out!', 'Rope-skipping Girl 2: I''m NOT out, you said "king"
-        too fast!']
+  - commands: ['Rope-skipping Girl 1: ...and none for the cage, and none for the king! You''re out!', 'Rope-skipping Girl 2: I''m NOT out, you said "king" too fast!']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 29, dir: down}
@@ -1227,8 +1222,8 @@ events:
 - type: event
   name: Woman hanging washing
   pages:
-  - commands: ['Woman hanging washing: I went to my cousin''s wedding across the strait. Nine days.', 'Woman hanging washing: Came back grey. Never again.
-        I''ll send a card.']
+  - commands: ['Woman hanging washing: I went to my cousin''s wedding across the strait. Nine days.', 'Woman hanging washing: Came back grey. Never again. I''ll send
+        a card.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 14, dir: down}
@@ -1236,8 +1231,7 @@ events:
 - type: event
   name: Boy with toy boat
   pages:
-  - commands: ['Boy with toy boat: When I''m big I''m getting all eighteen badges.', 'Boy with toy boat: Then I''ll be Sovereign and make it illegal to
-        have baths.']
+  - commands: ['Boy with toy boat: When I''m big I''m getting all eighteen badges.', 'Boy with toy boat: Then I''ll be Sovereign and make it illegal to have baths.']
     trigger: action
     move: random
     graphic: {sprite: NPC 22, dir: down}
@@ -1261,8 +1255,8 @@ events:
 - type: event
   name: Old Woman on bench
   pages:
-  - commands: ['Old Woman on bench: The Festival poster''s up already.', 'Old Woman on bench: They always paint the Sovereign''s Crown a bit wrong these
-        days. Fewer sparkles.']
+  - commands: ['Old Woman on bench: The Festival poster''s up already.', 'Old Woman on bench: They always paint the Sovereign''s Crown a bit wrong these days. Fewer
+        sparkles.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 17, dir: down}
@@ -1270,8 +1264,7 @@ events:
 - type: event
   name: Net-mender
   pages:
-  - commands: ['Net-mender: Two ferry-loads of folk came home this month who swore they''d never.', 'Net-mender: You can run from Velmora. You just can''t
-        stay run.']
+  - commands: ['Net-mender: Two ferry-loads of folk came home this month who swore they''d never.', 'Net-mender: You can run from Velmora. You just can''t stay run.']
     trigger: action
     move: fixed
     graphic: {sprite: trainer_FISHERMAN, dir: down}
@@ -1295,8 +1288,8 @@ events:
 - type: event
   name: Meridian Recruiter
   pages:
-  - commands: ['Meridian Recruiter: Fellowship cards for promising trainers!', 'Meridian Recruiter: Oh, you have one. From whom?', 'Meridian Recruiter:
-        [emote: exclaim] ...HIM? Personally?  Excuse me, I need to sit down.']
+  - commands: ['Meridian Recruiter: Fellowship cards for promising trainers!', 'Meridian Recruiter: Oh, you have one. From whom?', 'Meridian Recruiter: [emote: exclaim]
+        ...HIM? Personally?  Excuse me, I need to sit down.']
     trigger: action
     move: fixed
     graphic: {sprite: trainer_SCIENTIST, dir: down}

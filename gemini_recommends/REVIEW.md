@@ -865,7 +865,7 @@ each beat plays. Gemini's own ids are not registered or aliased: each spanned tw
   in every size. The wiring list in the round-2 note stands; it is one change across PBS, Core 026, Cutscenes 014 /
   017, EBDX Bridge 010 and `story_early.py`, plus Reuben's word on a six-way choice in the intro.
 
-### `2026-12-06_narration_to_animations_and_gameover_overhaul` (b426e29d) — **read; the additive parts taken on, the cuts wait for Reuben**
+### `2026-12-06_narration_to_animations_and_gameover_overhaul` (b426e29d, then e35b543a) — **adopted: repurpose, keep all 25; being built one game over at a time**
 - **Narration boxes (Part 1):** agreed, and it is already the rule on my side (bracketed narration is a stage direction
   to play, never a box). New layers are written that way (`story_ch16.py`: no narration box). The old ones in my lane
   (your count: 40 lines in `story_*.py`, 22 of them in `story_early.py`) are queued as their own pass, chapter by
@@ -876,7 +876,7 @@ each beat plays. Gemini's own ids are not registered or aliased: each spanned tw
   GO_OVERTIME is next: the klaxons staged in the chamber, not three boxes). Reworking the 25 that exist is a large job
   (several want a playable sequence or a new fight), so it goes one at a time, each with its clip re-recorded.
   **Reuben, 2026-12-06 15:27: "follow gemini proposal unless u got a better idea". Done the same day:**
-  - **Cut:** GO_INTO_THE_LINE (425: the courier still holds you back and says his two lines, the bell, CH17_STEP 0 -> 1,
+  - **Cut (UNDONE the same evening, see CORRECTION below):** GO_INTO_THE_LINE (425: the courier still holds you back and says his two lines, the bell, CH17_STEP 0 -> 1,
     no prompt) and GO_LIARS_PYRE (865: three oaths, four at low Resonance; B no longer picks the last one). Registry,
     NARRATIVE_KEYS, the scripts, the bibles, the walkthrough: 21 canonical + 2 Ruin-only; the Ruin Route's graves and
     "I've done this twenty-one times" follow. Both checked in the engine (`GO_KEYS=cut_barricade,cut_oath`).
@@ -887,6 +887,28 @@ each beat plays. Gemini's own ids are not registered or aliased: each spanned tw
     the door. The second confirm is the WARNING now. One revert if Reuben wants it gone.
   - **`pf_warn` is in** (Core 035): your windowskin as its own full-width frame, your icon, the text indented past it
     on every line. `tools/harness/visual/looks/013_WarnBox.rb` photographs it.
+  - **CORRECTION, 2026-12-06 evening (my mistake).** I read this proposal at b426e29d and cut two game overs. Your next
+    commit (e35b543a, "repurpose all 4, keep 25", with Reuben's "prefer to repurpose them rather than cut them") was
+    already merged when Reuben told me to follow the proposal, and I did not re-read it. **Both are back, rebuilt, and
+    the count is 23 canonical + 2 again** (registry, NARRATIVE_KEYS, the bibles, the scripts, the walkthrough, the
+    Ruin Route's twenty-three graves):
+    - **GO_INTO_THE_LINE (425):** the shield wall (`Shield line 1-6`, your sentry is its captain) and the lantern
+      crowd (`Lantern crowd 1-5`) are events on the stair until CH17_STEP 3, and the wall advances as you watch.
+      Walking to the front is step one; the courier; "Pull free."; `pf_warn`; "Stand between them."; a fight that may be
+      lost against `[MERIDIAN_DIRECTORATE,Renn]` + `Bray` (new, gen.py: "shields only, take it alive"); the crowd
+      surges, one rifle, the card. **Not your "1 v 2 against both factions":** the lantern crowd is unarmed in the
+      script, so only the line fights. Say if you want it otherwise.
+    - **GO_LIARS_PYRE (865, your brazier script, edited by `rebuild_liars_pyre`):** "Whatever you want to hear." is
+      offered again, last; it turns the fire red (tone, shake), Sigrun, `pf_warn`, then "Take it back." (back to the
+      oath) or "I said what I said." -> `pfm_liars_pyre` (031_GameOvers.rb: a tongue of flame from the brazier to the
+      player, drawn in code) -> the card. **Your crimson Rift-fire VFX would replace my drawn flame there.**
+  - **Also done that evening:** a `pf_warn` before the last choice of the other map game overs (17), each reason
+    something the player can see; on your Ruby events (628, 443, 487, 960, 963) it is one inserted line before the
+    confirm, and Dask's old in-box "WARNING: ... (Game Over: Welcome, Behind)" is the real box now. GO_LET_THEM_LISTEN
+    (255) is two steps with the blast played; no new fight there (the Hammers' double has just been fought).
+  - **Willing, planned (not built):** "Let him look." sits you down, Quent stops calling it a medical, `pf_warn`, then
+    "Stay seated." (the grey coats take the Poke Balls, the lamp, the card) or "Get up." = a fight against two
+    orderlies that must be won to leave (lose it and it is the same card). On 363, no Black Site sequence.
   - **Note on the audit:** on the maps, Into the Line and The Throne were already three prompts with warnings between
     (your own events), not one click. The count of real one-click game overs is smaller than the matrix says; I will
     check each against its map event before reworking it.

@@ -372,7 +372,8 @@ events:
       - '\pf[DASK,neutral,,Archseer Dask]Dask: (ahead, not turning) Behind, welcome.'
       - choices: [Look back., Keep walking.]
         branches:
-        - - Look back?
+        - - {script: pf_warn("Dask gave one rule for the Threshold. The voice behind you knows your name.")}
+          - Look back?
           - choices: [Yes., No.]
             branches:
             - - move:

@@ -20,7 +20,7 @@ Each chapter has the same parts, in the order you meet them:
 | Mark | Meaning |
 |---|---|
 | ⚑ `:key` | a named choice the game remembers (keys from `10_CHOICES_ENDINGS.md` / `NARRATIVE_KEYS.md`; old chapter prefixes are kept, so `:ch3_juno_talk` is a Chapter 2 choice) |
-| ☠ `GO_X` | a story game over, recorded in the cross-save Ledger. Each is warned on screen and has a checkpoint just before it. Finding all 21 unlocks the Ruin Route |
+| ☠ `GO_X` | a story game over, recorded in the cross-save Ledger. Each is warned on screen and has a checkpoint just before it. Finding all 23 unlocks the Ruin Route |
 | S1xx / V1xx | story switch / variable (`design/FLAGS.md`), given where a step sets one |
 | (x,y) | the tile of an item or event on the built map, so it can be checked in the editor |
 | *(planned)* | written in a design doc, not in the game yet |
@@ -2654,7 +2654,7 @@ _None this chapter._
 
 ### Order of events
 
-1. **The Brink**, **the Hanging Stair** and **the Drownings** down to Underveil the morning after the Purge: smoke, broken lanterns, Directorate barricades, dozens dead; Mother Gutter's Muk holds one barricade. At the second barricade Nyx's courier holds you back ("You're the one thing they want alive. Don't make them choose."); the Directorate line stops a yard short and the Bell Tower of Aurel rings once.
+1. **The Brink**, **the Hanging Stair** and **the Drownings** down to Underveil the morning after the Purge: smoke, broken lanterns, Directorate barricades, dozens dead; Mother Gutter's Muk holds one barricade. ☠ **`GO_INTO_THE_LINE` "Into the Line"**: walk to the front of the lantern crowd as the shield wall advances; Nyx's courier grabs your sleeve ("You're the one thing they want alive. Don't make them choose."). *Stay back* and the line stops a yard short, the Bell Tower rings and it steps back. *Pull free*, a WARNING about the rifles, then *Stand between them*: a fight against two officers ordered to take you alive, and one rifle in the second rank whether you win it or not.
 2. **Nyx Calloway** in the Moon Market, who has been carrying bodies: "Underveil isn't on the Accord's maps, sweetheart. That's the point of Underveil." That afternoon **Nadir declares independence** from the Moon Market steps (legally meaningless; everyone cheers). Comedy scene "The Price" (before the gym).
 3. **Gym 16, the Hall of Whispers:** Nyx, an illusion double battle. Badge 16, **TM79 Dark Pulse**. Afterwards, unprompted: "Two years ago I sold Voss the way into the Sun Court. ... I'm the one who opened it."
 4. ⚑ **`:ch17_nyx`**: she has the Engine's arena schematics. *Trade your own secret* (`NYX_BARGAIN_TAKEN`: in Ch21 she cuts Meridian's comms precisely) / *refuse* (she helps anyway, sloppily, and is injured).
@@ -2910,7 +2910,7 @@ _None this chapter._
 
 1. **The Gloamwood**, **the Thornwar Marches** and **the Wyrmspine** to Wyrmrest. The Dominar is at the front; he has ordered the pass closed to everything Zenith-tainted (your Fellowship, your badge case). **Sigrun Ashfall** keeps it open anyway, standing on the gate with her Salamence: "*I* do the weighing, Father. Not you."
 2. **Sigrun's trial** in the Wyrmscar Rift, and her confession (above).
-3. ⚑ **`:ch19_oath`** at the brazier over the Draco Plate (an authored PC line): *"I'm going to give them back."* (Return) / *"I'm going to keep them safe. Whatever it costs me."* (Keep) / *"I don't know yet. I'm going to find out with my eyes open."* (Open) / *(only at Resonance ≤ −2)* *"I'm going to end it. All of it."* Comedy scene "Weighed" (the night before the oath; the only joke in the chapter).
+3. ⚑ **`:ch19_oath`** at the brazier over the Draco Plate (an authored PC line): *"I'm going to give them back."* (Return) / *"I'm going to keep them safe. Whatever it costs me."* (Keep) / *"I don't know yet. I'm going to find out with my eyes open."* (Open) / *(only at Resonance ≤ −2)* *"I'm going to end it. All of it."* ☠ **`GO_LIARS_PYRE` "Liar's Pyre"**: the last option, "Whatever you want to hear." The white fire turns red, Sigrun tells you to take it back, a WARNING; *Take it back* returns you to the oath, *I said what I said.* burns. Comedy scene "Weighed" (the night before the oath; the only joke in the chapter).
 4. **To the front:** word comes that Kyogre has risen and the Dominar has carried the Light Stone to the dunes. Sigrun flies you there overnight and sets you down at dawn on the Dry Tide by the bone-carters' camp (930).
 5. **The lines** (the side you didn't choose; both, by way of the Steamline, if you stand between): Isenmar's trench-lines on **the Rimed Sands** (920) or the Siege Camp's earthworks (**924**), and **the Steamline** (925).
 6. ⚑ **`:war_climax`** (MAJOR) on **the Glass Dunes** (926): *stand between* (switch 607) / *back Ashkaar* (605) / *back Isenmar* (606).
@@ -3357,7 +3357,7 @@ _None this chapter._
 
 # Appendix
 
-## The 21 game overs (the Ledger)
+## The 23 game overs (the Ledger)
 
 Every game over is a deliberate choice, warned at least once on screen in the same chapter, with `Prismfall.checkpoint` directly before it, and each epitaph is written to a Ledger that survives new games. All 23 unlock the Ruin Route (`10_CHOICES_ENDINGS.md` §4–5).
 
@@ -3379,16 +3379,18 @@ Every game over is a deliberate choice, warned at least once on screen in the sa
 | 14 | 14 | Willing | let Quent "examine" you |
 | 15 | 15 | Echo | stay for your mother's echo three times |
 | 16 | 16 | Overtime | keep copying past the klaxon |
-| 17 | 17 | The Throne | sit on the Gilded King's throne |
-| 18 | 18 | Fair Bargain | buy an answer without asking the price |
-| 19 | 18 | Somebody Else's Story | agree to stay out of Crownhaven |
-| 20 | 20 | Early Crown | accept the Crown the night before the Final |
-| 21 | 21 | His Hand | take his hand at the hijack |
+| 17 | 17 | Into the Line | pull free of the courier and stand between the shield wall and the lantern crowd |
+| 18 | 17 | The Throne | sit on the Gilded King's throne |
+| 19 | 18 | Fair Bargain | buy an answer without asking the price |
+| 20 | 18 | Somebody Else's Story | agree to stay out of Crownhaven |
+| 21 | 19 | Liar's Pyre | tell the brazier "Whatever you want to hear.", and refuse to take it back |
+| 22 | 20 | Early Crown | accept the Crown the night before the Final |
+| 23 | 21 | His Hand | take his hand at the hijack |
 | R1 | Ruin | Welcome, Behind | accept Dask's offer to stay behind the Glass |
 | R2 | Ruin | Long Live the King | kneel to Aurelius |
 
 
 ## The Ruin Route
 
-With all 21 game overs in the Ledger (`ruin_unlocked`), the black pane in Giratina's Reverse Depths (Ch15) offers *Look back?* once more, and *Yes* walks you into the Ruin Route ("Every Type and None", `story/12_RUIN_ROUTE.md`): it replaces the rest of Ch15 through Ch21, with the Ferrymen's Mile, Archseer Dask in the quarterfinal, Valen's Last Tuning in the final, Aurelius the Gilded Reflection as the hijacker, and Arceus's Judgment variant. This walkthrough doesn't cover it chapter by chapter yet.
+With all 23 game overs in the Ledger (`ruin_unlocked`), the black pane in Giratina's Reverse Depths (Ch15) offers *Look back?* once more, and *Yes* walks you into the Ruin Route ("Every Type and None", `story/12_RUIN_ROUTE.md`): it replaces the rest of Ch15 through Ch21, with the Ferrymen's Mile, Archseer Dask in the quarterfinal, Valen's Last Tuning in the final, Aurelius the Gilded Reflection as the hijacker, and Arceus's Judgment variant. This walkthrough doesn't cover it chapter by chapter yet.
 

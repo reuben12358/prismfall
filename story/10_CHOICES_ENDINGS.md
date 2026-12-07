@@ -177,7 +177,7 @@ bracket is decided by it.
   Redeemed, and the one thing that can reach him in the Engine if he isn't). *The safest choice and the most dramatic choice are different.*
   Then the prompt that is `GO_STAY_OUT`.
 - ★ **`:ch19_oath`** — at the Draco brazier, aloud. **Return** / **Keep** (Valen +3; Kaito draws into your QF: "You'd keep them? Marrowgate's still knocking."; Sigrun won't let go of the Draco Plate) / **Open** ("I don't know yet") / **Ruin** (only at Ruin-leaning or lower; Sigrun draws her
-  blade and lets you pass).
+  blade and lets you pass). The hidden "Whatever you want to hear." is `GO_LIARS_PYRE`.
 - **`:ch19_dominar`** — the petition. *swayed* (needs the Light Stone at Wyrmrest plus proof, or Sigrun ≥ 4) / *failed* (the legions march on Zenith across Elowen).
 - **`:ch20_envoy`** — Envoy Okoro. *proof* (needs two of: Larch Papers, Arbiter Blueprints, testimony that the Fixed still dream, from Teo if he lived ("I could hear everything while my hand was glass") or Corvin's ward records if he's free; no Severance) / *plea*.
 - **`:ch20_calla`** *(new, who lives)* — at the Night of Masques Calla Wren finds you, shaking: she can get the arena's power schematics to Larch.
@@ -291,7 +291,7 @@ rule plus 2–4 key moments each). Order: a drawn path opponent wins until they 
 
 ## 4. Game overs: the Ledger
 
-**21 canonical game overs** (the story lead's 22 minus the cut "Encore", plus two new ones, minus "Into the Line" and "Liar's Pyre", cut on 2026-12-06) and 2 Ruin-only extras. Titles, epitaphs, hints,
+**23 canonical game overs** (the story lead's 22 minus the cut "Encore", plus two new ones) and 2 Ruin-only extras. Titles, epitaphs, hints,
 triggers, the foreshadowing that must be on screen first, and checkpoint placement are in NARRATIVE_KEYS §9–10, verbatim. Rules every one of them follows:
 - **Fair.** Each is a deliberate player choice, warned at least once on screen in the same chapter, and most need a confirm or a repeated
   prompt. None fires from a cumulative stat on its own (Pull the Nail is *offered* only at high Hollow trust, but you still have to say yes).
@@ -316,9 +316,11 @@ triggers, the foreshadowing that must be on screen first, and checkpoint placeme
 | IV | 14 | Willing | capture | let Quent "examine" you |
 | IV | 15 | Echo | defy | stay for your mother's echo three times |
 | IV | 16 | Overtime | **timed** | keep copying past the klaxon |
+| IV | 17 | Into the Line | defy (doomed fight) | pull free of the courier and stand between the shield wall and the lantern crowd |
 | IV | 18 | The Throne | capture, darkly funny | sit on the Gilded King's throne |
 | V | 19 | Fair Bargain | darkly funny | buy an answer without asking the price |
 | V | 20 | **Somebody Else's Story** *(new)* | choice-based | agree to stay out of Crownhaven |
+| V | 21 | Liar's Pyre | defy | tell the brazier "Whatever you want to hear.", and refuse to take it back |
 | V | 22 | Early Crown | betrayal (Valen's) | accept the crown the night before the Final |
 | V | 23 | His Hand | betrayal (Voss's) | take his hand at the hijack |
 | Ruin | R1 | Welcome, Behind | Ruin-only | accept Archseer Dask's offer to stay behind the Glass |
@@ -336,8 +338,6 @@ triggers, the foreshadowing that must be on screen first, and checkpoint placeme
 **Cut:** "Encore" (Ch20). It needed four conditions to fire and duplicated Into the Line's lesson ("don't make them choose"). Dorian's ad-lib
 stays as flavor; the PC simply doesn't go up.
 
-**Cut, 2026-12-06** (Reuben, after the six-pillar review of every game over): "Into the Line" (Ch17) and "Liar's Pyre" (Ch19). The barricade keeps the courier's "Don't make them choose" as a line he says while he holds you back, not a prompt; the oath has three options, and Ruin at Resonance ≤ −2. "The Throne" (Ch17) stays, rebuilt: two steps, a WARNING, and the throne closing on you played out.
-
 **Hints.** After the first ending is seen (or with the `ledgerhints` password), unfound Ledger slots show a one-line riddle instead of "???".
 Hesper Vane's lighthouse mirror has one crack per game over found; at 23 the cracks make a door shape (the only diegetic hint that the Ledger means something).
 
@@ -346,7 +346,7 @@ Hesper Vane's lighthouse mirror has one crack per game over found; at 23 the cra
 ## 5. The Ruin Route: "Every Type and None"
 
 ### 5.1 Unlock and branch
-- **Unlock:** all 21 canonical game overs in the Ledger (`ruin_unlocked`).
+- **Unlock:** all 23 canonical game overs in the Ledger (`ruin_unlocked`).
 - **In-story trigger:** Ch15, right after the Giratina boss in the Reverse Depths. A pane of black glass shows Juno on the other side, calling
   the PC's name: the exact image of *Looking Back* (GO 13). On a save with a full Ledger, the prompt appears again: **Look back?** Saying yes no
   longer kills you. The reflection steps aside, and the PC walks *through*. (`:ch15_look_back`; `no` keeps the main story and the door never
@@ -356,8 +356,8 @@ Hesper Vane's lighthouse mirror has one crack per game over found; at 23 the cra
   learns your face from your graves.
 
 ### 5.2 What the Ruin Route reveals (never stated on the main route)
-1. **The Ledger is real.** The Reverse Depths' floor is a field of twenty-one graves, each carved with its epitaph. "You have no Imprint in
-   Velmora. In here, you have twenty-one." The PC's **Reflection** stands up from the last grave: the one who remembers dying every time.
+1. **The Ledger is real.** The Reverse Depths' floor is a field of twenty-three graves, each carved with its epitaph. "You have no Imprint in
+   Velmora. In here, you have twenty-three." The PC's **Reflection** stands up from the last grave: the one who remembers dying every time.
 2. **Antumbra is an unfinished Judgment.** At AF 0, when the Chain closed, Arceus *began to judge Aurelia*: to unmake it. The Prismfall was
    the god choosing to break itself rather than finish. The half-done unmaking is Antumbra. Rivers run uphill there because that's what a world
    looks like halfway to nothing. Giratina, guardian of reverse places, has held the seam shut for three hundred years so the sentence can't finish.
@@ -403,13 +403,13 @@ Hesper Vane's lighthouse mirror has one crack per game over found; at 23 the cra
 ### 5.4 Final boss, endings and cost
 - **Final boss:** Arceus (Judgment), `ARCEUS_JUDGMENT` (NARRATIVE_KEYS §6.6).
 - **The Unmaking needs a vessel.** The *none* unmakes the Chain, the Plates, Judgment and finally the Glass, and whoever carries it goes with the
-  Glass. The Reflection offers to go in the PC's place: "I've done this twenty-one times. Let me do it once on purpose." Then **`:ruin_walk`: who
+  Glass. The Reflection offers to go in the PC's place: "I've done this twenty-three times. Let me do it once on purpose." Then **`:ruin_walk`: who
   walks out of the Glass?**
   - **`:me` → END_UNMAKING "The Unmaking".** The Reflection is unmade with the Glass. Antumbra and Velmora fold into each other. Every Imprint ends at
     once: no fields, no Bleed, no miracles; Rimeholt thaws, Cindervault cools, Verdance gets its first autumn (Juno won't look at the PC while it
     falls). The Fixed wake, *all* of them, even the long-Fixed who had stopped dreaming, and some of them wake as strangers. Arceus, with nothing left
     to judge or be chained by, leaves as a light with no color and never comes back. Giratina, the final witness, closes its eyes. Mirrors are just
-    mirrors. The PC is the only person alive who remembers the old world, and twenty-one ways it ended. The scar is still colorless, by choice.
+    mirrors. The PC is the only person alive who remembers the old world, and twenty-three ways it ended. The scar is still colorless, by choice.
   - **`:reflection` → END_REFLECTION "The One Who Came Back"** (secret). The PC is unmade with the Glass, and the Reflection walks out wearing their
     face, which is GO 13's epitaph come true. The epilogue is the same world as the Unmaking, seen slightly wrong: the Reflection signs its name
     mirrored once and corrects it; Juno, raking the first leaves: "You never used to hum." Last image: Hesper's lighthouse mirror, with nothing behind it.
@@ -549,7 +549,7 @@ Edits the act files need so they match this spec. Keys and conditions are in NAR
    Update the hijack montage line to fire on `ROOK_CUTS_GRID`.
 10. **07 Ch17:** Nyx's refuse branch is fine as written (her blackout happens, but it doesn't count as an Engine break).
 11. **08 Ch18:** after K7, add *Stay out of Crownhaven?* (`GO_STAY_OUT`).
-12. **08 Ch19:** Liar's Pyre is cut (2026-12-06). The *Ruin* oath needs Resonance ≤ −2.
+12. **08 Ch19:** Liar's Pyre's extra option is simply always offered (no lie tracking); it is two steps since 2026-12-06 (the lie, then refusing to take it back). The *Ruin* oath needs Resonance ≤ −2.
 13. **08 Ch20:** add Calla's defection scene at the Night of Masques (`:ch20_calla`); Envoy Okoro's *proof* needs two of the three proofs; cut
     GO-20 Encore; Valen's collapse is `VALEN_COLLAPSED` (no Little Owl, a refusal with a cold Bond, and the telemetry left running).
 14. **08 Ch20 Draw:** stage the Right of Grievance (Marisol), Kaito and Odessa yielding their invitations, Juno giving hers to "the Gardener",

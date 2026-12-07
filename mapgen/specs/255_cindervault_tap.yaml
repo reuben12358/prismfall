@@ -44,6 +44,7 @@ events:
   at: [13, 16]
   pages:
   - commands: []
+    story: gameovers
   - cond:
       var: [CH8_STEP, 5]
     trigger: autorun
@@ -62,7 +63,7 @@ events:
             who: player
             route: [up]
             wait: true
-    - &id007 {script: 'pbSEPlay("Anim/Earth4", 70, 70)
+    - {script: 'pbSEPlay("Anim/Earth4", 70, 70)
 
         pfm_shake(2, 9, 16)
 
@@ -76,8 +77,8 @@ events:
         - jump: [0, 0]
         wait: true
     - '\pf[QUENT,happy]Quent: Oh, it''s YOU! The null reading! Hold still, I''ve only got one probe.'
-    - '\pf[QUENT,neutral]Quent: Dr. Percival Quent, Meridian Applied Sciences. These are dampers. We fit them, the draw evens out, the pressure drops, and
-      Tap Seven keeps running. Everyone keeps their lights. It''s terribly simple.'
+    - '\pf[QUENT,neutral]Quent: Dr. Percival Quent, Meridian Applied Sciences. These are dampers. We fit them, the draw evens out, the pressure drops, and Tap Seven
+      keeps running. Everyone keeps their lights. It''s terribly simple.'
     - move:
         who: Brann
         route:
@@ -108,8 +109,8 @@ events:
       - [4, 3, 4]
     - {wait: 16}
     - '\pf[WICK,neutral]Wick: Hello.'
-    - '\pf[WICK,sad]Wick: We open the old channels and run Lake Sallow down them, onto the Imprint. The fever breaks. The mountain sleeps. And the forges
-      go cold for a season, and the ash comes down on the Ashmarch like snow.'
+    - '\pf[WICK,sad]Wick: We open the old channels and run Lake Sallow down them, onto the Imprint. The fever breaks. The mountain sleeps. And the forges go cold
+      for a season, and the ash comes down on the Ashmarch like snow.'
     - 'Wick: It isn''t kind. It''s only safe.'
     - raw:
       - 203
@@ -119,12 +120,12 @@ events:
         who: player
         route: [turn_up]
         wait: true
-    - &id001 {se: Voltorb Flip mark}
-    - &id002 {wait: 9}
-    - &id003 {se: Voltorb Flip mark}
-    - &id004 {wait: 9}
-    - &id005 {se: Voltorb Flip mark}
-    - &id006 {wait: 9}
+    - {se: Voltorb Flip mark}
+    - {wait: 9}
+    - {se: Voltorb Flip mark}
+    - {wait: 9}
+    - {se: Voltorb Flip mark}
+    - {wait: 9}
     - anim: [player, 3]
     - move:
         who: Hammer Bomber
@@ -133,8 +134,8 @@ events:
         - jump: [0, 0]
         wait: true
     - 'Hammer Bomber: Stay back! All of you! The Hollow, the Meridian, the lot!'
-    - 'Hammer Bomber: They''ll cover up a fever. They''ll cover up a crack. They can''t cover up a mountain. When this goes, every screen in Velmora will
-      show it, and THEN they''ll listen.'
+    - 'Hammer Bomber: They''ll cover up a fever. They''ll cover up a crack. They can''t cover up a mountain. When this goes, every screen in Velmora will show it,
+      and THEN they''ll listen.'
     - '\pf[WICK,angry]Wick: There are families on the stairs, child.'
     - move:
         who: Brann
@@ -153,23 +154,104 @@ events:
         setBattleRule("double")'}
     - if: TrainerBattle.start(:HOLLOW_GRUNT_M, "Hammer", 8, :HOLLOW_GRUNT_F, "Hammer", 8)
       then:
-      - *id001
-      - *id002
-      - *id003
-      - *id004
-      - *id005
-      - *id006
+      - {se: Voltorb Flip mark}
+      - {wait: 9}
+      - {se: Voltorb Flip mark}
+      - {wait: 9}
+      - {se: Voltorb Flip mark}
+      - {wait: 9}
       - move:
           who: Hammer Bomber
           route: [down, wait 10]
           wait: true
-      - In his hand, a brass detonator with one red key.
       - 'Hammer Bomber: You saw the Lowlight. I know you did. You were there.'
       - 'Hammer Bomber: Do it. They''ll finally listen.'
-      - choices: [(Turn the key.), (Throw it into the glow.), (Don't take it.)]
+      - choices: [(Take the detonator.), (Throw it into the glow.), (Don't take it.)]
         cancel: 3
         branches:
-        - - {script: 'Prismfall.game_over(:GO_LET_THEM_LISTEN)'}
+        - - {script: 'pbSEPlay("Battle ball drop", 80, 70) rescue nil'}
+          - move:
+              who: Hammer Bomber
+              route: [dir_fix_on, backward, dir_fix_off]
+              wait: true
+          - {script: 'pfm_face("Larch", :player)'}
+          - move:
+              who: Larch
+              route:
+              - jump: [0, 0]
+              wait: true
+          - 'Larch: \PN. Look at me. Not like this.'
+          - {script: 'pfm_face("Wick", :player)'}
+          - 'Wick: There are families on the stairs, child. Put it in my hand.'
+          - {script: 'pf_warn("Your thumb is on the key. The charges run under the whole caldera, and the stairs above it are full.")'}
+          - 'Hammer Bomber: Turn it. TURN IT! Make them listen!'
+          - choices: [(Give it to Wick.), (Turn the key.)]
+            branches:
+            - - {script: 'pbSEPlay("Battle ball drop", 80, 110) rescue nil'}
+              - {wait: 20}
+              - 'Hammer Bomber: ...Coward.'
+              - 'Wick: No. That was the brave one, child. You''ll understand in about ten years. I''m sorry it takes so long.'
+            - - {script: 'pbSEPlay("Voltorb Flip mark", 100, 60) rescue nil'}
+              - {script: pbBGMFade(0.8) rescue nil}
+              - {wait: 44}
+              - move:
+                  who: Hammer Bomber
+                  route: [turn_up]
+                  wait: true
+              - {script: 'pbSEPlay("Anim/Earth4", 60, 50)
+
+                  pfm_shake(2, 8, 20)'}
+              - {wait: 40}
+              - 'Hammer Bomber: ...Listen.'
+              - {script: 'pbSEPlay("Anim/Earth4", 85, 60)
+
+                  pfm_shake(4, 10, 24)
+
+                  pfm_glow(64, 6, -30, 14, 4)'}
+              - move:
+                  who: Directorate soldier
+                  route:
+                  - through_on
+                  - {speed: 5}
+                  - up
+                  - up
+                  - {opacity: 0}
+                  wait: false
+              - move:
+                  who: Directorate soldier b
+                  route:
+                  - through_on
+                  - {speed: 5}
+                  - up
+                  - up
+                  - {opacity: 0}
+                  wait: false
+              - move:
+                  who: Quent
+                  route:
+                  - jump: [0, 0]
+                  wait: false
+              - move:
+                  who: Larch
+                  route:
+                  - jump: [0, 0]
+                  wait: true
+              - {wait: 24}
+              - 'Wick: Oh, child.'
+              - {script: 'pbSEPlay("Anim/Earth4", 100, 70)
+
+                  pbSEPlay("Glass Shatter Burst", 90, 60) rescue nil
+
+                  pfm_shake(7, 14, 40)
+
+                  pfm_tone(120, 40, -40, 0, 20)'}
+              - {wait: 26}
+              - {script: 'pfm_flash(255, 180, 60, 30, 255)'}
+              - {wait: 10}
+              - {script: 'pfm_tone(255, 200, 120, 0, 24)'}
+              - {wait: 54}
+              - {script: 'Prismfall.game_over(:GO_LET_THEM_LISTEN)'}
+            cancel: 1
         - - {se: Battle throw}
           - move:
               who: Hammer Bomber
@@ -226,7 +308,11 @@ events:
           - {speed: 3}
           wait: true
       - {script: 'pfm_needle("Voltorb Flip mark", 90, 150, 30)'}
-      - *id007
+      - {script: 'pbSEPlay("Anim/Earth4", 70, 70)
+
+          pfm_shake(2, 9, 16)
+
+          pfm_glow(64, 6, -30, 14, 4)'}
       - move:
           who: Larch
           route: [turn_up]
@@ -420,11 +506,9 @@ events:
         - {wait: 50}
         - '\pf[BRANN,sad]Brann: One bell. One bell. I''ve never been so glad to hear one bell.'
         - if: pf_choice(:ch8_caldera) == :vent
-          then: ['\pf[BRANN,sad]Brann: And my forges are out. All of them. For a season. ...Better cold than gone. I''ll grumble about it till spring. Let
-              me.']
+          then: ['\pf[BRANN,sad]Brann: And my forges are out. All of them. For a season. ...Better cold than gone. I''ll grumble about it till spring. Let me.']
         - if: pf_choice(:ch8_caldera) == :dampers
-          then: ['\pf[BRANN,happy]Brann: And my forges are lit! You kept my forges lit!', '\pf[LARCH,neutral]Larch: For now. Ask me in a year how Emberfall''s
-              doing.']
+          then: ['\pf[BRANN,happy]Brann: And my forges are lit! You kept my forges lit!', '\pf[LARCH,neutral]Larch: For now. Ask me in a year how Emberfall''s doing.']
         - if: pf_choice(:ch8_caldera) == :shutdown
           then: ['\pf[BRANN,shocked]Brann: You shut it. You actually shut it. With your hands. Sovereign''s property! HA!']
         - switch: [CH8_CALDERA_DONE, true]
@@ -456,10 +540,13 @@ events:
             pfm_fade_in(40)'}
         else: []
       else: []
+    story: gameovers
   - cond: {self: A}
     commands: []
+    story: gameovers
   - cond: {switch: CH8_CALDERA_DONE}
     commands: []
+    story: gameovers
 - type: event
   name: Quent
   at: [18, 13]

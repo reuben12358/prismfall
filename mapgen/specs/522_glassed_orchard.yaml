@@ -176,6 +176,7 @@ events:
     - if: $game_self_switches[[522, 0, 'VEIL']] && $game_player.x >= 4
       then:
       - {script: Prismfall.checkpoint(false)}
+      - {script: pf_warn("Her hand is on this side of the Veil. The rest of her is not.")}
       - '\pf[JUNO,neutral]Juno: Can you pull me through? Just for a second? I only want to grab him.'
       - choices: [No. Stay there., Take her hand.]
         cancel: 1
