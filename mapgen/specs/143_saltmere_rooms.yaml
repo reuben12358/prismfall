@@ -209,7 +209,7 @@ events:
     - 'Vesper: Would you sing a duet with us before we go? It helps, after a fright. Lyra, come here.'
     - '(A girl in Choir grey, humming, with an Eevee at her heels: the Octave''s Elowen singer, going home to Briarwick.)'
     - choices: [Sing., Not tonight.]
-      cancel: 1
+      cancel: 2
       branches:
       - - {script: setBattleRule("double")}
         - {script: setBattleRule("canLose")}

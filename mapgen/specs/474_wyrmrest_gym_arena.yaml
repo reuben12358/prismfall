@@ -68,13 +68,15 @@ events:
         \      Prismfall.award_badge(18)\n    elsif $player && $player.badges\n      $player.badges[17] = true\n    end\n    pfm_gym_win(:LEADER_SIGRUN) if defined?(pfm_gym_win)\n\
         \    pbMEPlay(\"Badge get\") rescue nil\n    pbMessage(_INTL(\"You received the WYRM BADGE (Badge 18 — The Final Warden Seal) from Warden Sigrun Ashfall!\"\
         ))\n    pbReceiveItem(:TM59)\n    # THE BADGE CASE SINGS — ALL EIGHTEEN TONES TOGETHER (Canon 38_SCRIPT_CH19.md + :ch14_telemetry branches!)\n    pbSEPlay(\"\
-        Mining reveal full\", 95, 115) rescue nil\n    $game_screen.start_flash(Color.new(255, 245, 210, 200), 28) rescue nil\n    pbMessage(_INTL(\"(Your badge case,\
-        \ in your hands, sings. All eighteen tones together — the full chord. Around the hall, every dragon lifts its head.)\"))\n    tel = (pf_choice(:ch14_telemetry)\
-        \ rescue nil)\n    if tel == :leave\n      pbMessage(_INTL(\"(Through the hall's high window, on the distant horizon, a Meridian airship that has been hovering\
-        \ all morning banks within the minute and heads north — toward Crownhaven.)\"))\n    elsif tel == :sabotage\n      pbMessage(_INTL(\"Larch (radio, crackling):\
-        \ ...He bought it. God help us, he bought it.\"))\n      pbMessage(_INTL(\"Larch (radio): A quarter-tone flat, all eighteen. Every lock in that arena is built\
-        \ to a wrong note.\"))\n    elsif tel == :destroy\n      pbMessage(_INTL(\"(The case sings, and nobody is listening but you. It's the first time it's only\
-        \ been yours.)\"))\n    end\n    $game_variables[140] = 11 if $game_variables[140].to_i < 11\n    $game_self_switches[[474, @event_id, \"A\"]] = true\n  \
-        \  $game_map.need_refresh = true\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: The northwest gate above Wyrmrest is open to you now. Walk the Rainbow\
-        \ Scar and the Pilgrim Road — Crownhaven is waiting.\"))\n  end\nend"}
+        Mining reveal full\", 95, 115) rescue nil\n    pbSEPlay(\"Anim/Saint9\", 85, 110) rescue nil\n    $game_screen.start_flash(Color.new(255, 245, 210, 200),\
+        \ 28) rescue nil\n    pbWait(0.45)\n    pbMessage(_INTL(\"Your badge case, in your hands, sings. All eighteen tones together — the full chord. Around the\
+        \ hall, every dragon lifts its head.\"))\n    tel = (pf_choice(:ch14_telemetry) rescue nil)\n    if tel == :leave\n      pbSEPlay(\"Anim/gust\", 75, 85) rescue\
+        \ nil\n      $game_screen.start_shake(2, 4, 12) rescue nil\n      pbWait(0.35)\n      pbMessage(_INTL(\"Through the hall's high window, on the distant horizon,\
+        \ a Meridian airship that has been hovering all morning banks within the minute and heads north — toward Crownhaven.\"))\n    elsif tel == :sabotage\n   \
+        \   pbMessage(_INTL(\"Larch (radio, crackling): ...He bought it. God help us, he bought it.\"))\n      pbMessage(_INTL(\"Larch (radio): A quarter-tone flat,\
+        \ all eighteen. Every lock in that arena is built to a wrong note.\"))\n    elsif tel == :destroy\n      pbSEPlay(\"Anim/HealBell\", 70, 115) rescue nil\n\
+        \      pbWait(0.35)\n      pbMessage(_INTL(\"The case sings, and nobody is listening but you. It's the first time it's only been yours.\"))\n    end\n   \
+        \ $game_variables[140] = 11 if $game_variables[140].to_i < 11\n    $game_self_switches[[474, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n\
+        \    pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: The northwest gate above Wyrmrest is open to you now. Walk the Rainbow Scar and the Pilgrim Road — Crownhaven\
+        \ is waiting.\"))\n  end\nend"}
 raw: data/raw/474.npy

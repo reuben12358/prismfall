@@ -54,15 +54,19 @@ events:
     commands:
     - {script: "if $game_switches[661]\n  pbMessage(_INTL(\"The colossal glass apple tree rings with a single quiet, clear note. Its crystal roots no longer bleed\
         \ crimson.\"))\n  if pbConfirmMessage(_INTL(\"Step back into the glass reflection to relive Giratina's Origin Restraint Trial?\"))\n    Prismfall::Bosses.wild_battle(:GIRATINA_ORIGIN_TRIAL)\
-        \ if defined?(Prismfall::Bosses)\n  end\nelse\n  pbMessage(_INTL(\"(Beneath the twelve-foot canopy of vitrified boughs, crimson-violet fissures pulse like\
-        \ a heartbeat. Inside the glass trunk, six golden ribs coil in shadow.)\"))\n  pbMessage(_INTL(\"\\\\pf[REFLECTION,neutral]Reflection: The Origin Trial remembers\
-        \ how we fought. It watches your hand — whether you can stop striking when the glass cracks.\"))\n  if pbConfirmMessage(_INTL(\"Touch the vitrified trunk\
-        \ and enter Giratina's Restraint Trial (Origin Forme, :INVERSE)?\"))\n    if defined?(Prismfall::Bosses) && Prismfall::Bosses.exists?(:GIRATINA_ORIGIN_TRIAL)\n\
+        \ if defined?(Prismfall::Bosses)\n  end\nelse\n  Pokemon.play_cry(:GIRATINA, 1, 80, 90) rescue nil\n  $game_screen.start_flash(Color.new(195, 70, 145, 160),\
+        \ 16) rescue nil\n  $game_screen.start_shake(3, 6, 14) rescue nil\n  pbWait(0.4)\n  pbMessage(_INTL(\"Beneath the twelve-foot canopy of vitrified boughs,\
+        \ crimson-violet fissures pulse like a heartbeat. Inside the glass trunk, six golden ribs coil in shadow.\"))\n  pbMessage(_INTL(\"\\\\pf[REFLECTION,neutral]Reflection:\
+        \ The Origin Trial remembers how we fought. It watches your hand — whether you can stop striking when the glass cracks.\"))\n  if pbConfirmMessage(_INTL(\"\
+        Touch the vitrified trunk and enter Giratina's Restraint Trial (Origin Forme, :INVERSE)?\"))\n    if defined?(Prismfall::Bosses) && Prismfall::Bosses.exists?(:GIRATINA_ORIGIN_TRIAL)\n\
         \      Prismfall::Bosses.wild_battle(:GIRATINA_ORIGIN_TRIAL)\n      res = (Prismfall::Bosses.last_result[:result] rescue nil)\n      $game_switches[661] =\
-        \ true\n      if res == :restraint\n        pbMessage(_INTL(\"(You held your hand still. The glass boughs stop ringing. A clear crystal apple drops gently\
-        \ into your palm.)\"))\n      else\n        pbMessage(_INTL(\"(You broke every bar without slowing. The glass shatters into quiet frost at your feet.)\"))\n\
-        \      end\n      pbReceiveItem(:REAPERCLOTH)\n    else\n      $game_switches[661] = true\n      pbMessage(_INTL(\"The glass tree falls silent. You recover\
-        \ a cold Reaper Cloth from its roots.\"))\n      pbReceiveItem(:REAPERCLOTH)\n    end\n  end\nend"}
+        \ true\n      if res == :restraint\n        pbSEPlay(\"Anim/Shiny sparkle\", 85, 110) rescue nil\n        $game_screen.start_flash(Color.new(230, 245, 255,\
+        \ 150), 16) rescue nil\n        pbWait(0.4)\n        pbMessage(_INTL(\"You held your hand still. The glass boughs stop ringing, and a clear crystal apple\
+        \ drops gently into your palm.\"))\n      else\n        pbSEPlay(\"Anim/Ice8\", 90, 100) rescue nil\n        $game_screen.start_shake(5, 7, 14) rescue nil\n\
+        \        $game_screen.start_flash(Color.new(210, 235, 255, 175), 14) rescue nil\n        pbWait(0.4)\n        pbMessage(_INTL(\"You broke every bar without\
+        \ slowing. The glass shatters into quiet frost at your feet.\"))\n      end\n      pbReceiveItem(:REAPERCLOTH)\n    else\n      $game_switches[661] = true\n\
+        \      pbMessage(_INTL(\"The glass tree falls silent. You recover a cold Reaper Cloth from its roots.\"))\n      pbReceiveItem(:REAPERCLOTH)\n    end\n  end\n\
+        end"}
 - type: sign
   name: Ruined Farmhouse Hearth
   at: [26, 7]
@@ -79,8 +83,18 @@ events:
   pages:
   - graphic: {sprite: Followers/SKWOVET, dir: down}
     trigger: action
-    commands: ['(A Skwovet sculpted entirely of clear blown glass sits beside the cold hearth, holding a glass acorn.)', '\pf[REFLECTION,neutral]Reflection: It lives
-        in a tree. It was always stuck. That was its entire arrangement with trees.']
+    commands:
+    - {script: 'Pokemon.play_cry(:SKWOVET, 0, 75, 115) rescue nil
+
+        pbSEPlay("Anim/Ice1", 55, 130) rescue nil
+
+        pbMoveRoute($game_map.events[@event_id], [PBMoveRoute::TURN_TOWARD_PLAYER]) rescue nil
+
+        pbWait(0.3)
+
+        '}
+    - A Skwovet sculpted entirely of clear blown glass sits beside the cold hearth, holding a glass acorn.
+    - '\pf[REFLECTION,neutral]Reflection: It lives in a tree. It was always stuck. That was its entire arrangement with trees.'
 - type: event
   name: Hearth Brazier
   at: [24, 13]

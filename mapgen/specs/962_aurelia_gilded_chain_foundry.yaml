@@ -39,13 +39,16 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[662]\n  pbMessage(_INTL(\"The eighteen golden links hum in cold, colourless resonance. On the underside of the master link, Princess\
-        \ Maren's scratch still reads: \\\"The verse of none.\\\"\"))\nelse\n  pbMessage(_INTL(\"(Eighteen massive golden links coil round the molten prism crucible\
-        \ — the original Gilded Chain of AF 0, re-forged inside the Glass.)\"))\n  pbMessage(_INTL(\"\\\\pf[AURELIUS,smug]Gilded King Aurelius (through the golden\
-        \ glow): Every Plate in this realm was mine before your grandparents learned to draw breath.\"))\n  pbMessage(_INTL(\"\\\\pf[REFLECTION,neutral]Reflection:\
-        \ Touch the master link. Not to wear it — to teach it how to break.\"))\n  if pbConfirmMessage(_INTL(\"Lay your bare hand on the glowing Gilded Chain?\"))\n\
-        \    pbSEPlay(\"Anim/Saint7\", 80, 100)\n    $game_switches[662] = true\n    pbMessage(_INTL(\"(Your colourless splinter drinks the white-hot gold without\
-        \ blistering. Along every link, a hairline frost-crack rings upward like a bell.)\"))\n    pbMessage(_INTL(\"\\\\pf[AURELIUS,happy]Gilded King Aurelius: ...Oh?\
-        \ Bare-handed through my Chain without flinching. Bring that nerve north to Crownhaven, hollow one.\"))\n    pbReceiveItem(:METALCOAT)\n  end\nend"}
+        \ Maren's scratch still reads: \\\"The verse of none.\\\"\"))\nelse\n  pbSEPlay(\"Anim/metal\", 80, 85) rescue nil\n  $game_screen.start_flash(Color.new(255,\
+        \ 210, 90, 155), 14) rescue nil\n  pbWait(0.35)\n  pbMessage(_INTL(\"Eighteen massive golden links coil round the molten prism crucible — the original Gilded\
+        \ Chain of AF 0, re-forged inside the Glass.\"))\n  pbMessage(_INTL(\"\\\\pf[AURELIUS,smug]Gilded King Aurelius (through the golden glow): Every Plate in\
+        \ this realm was mine before your grandparents learned to draw breath.\"))\n  pbMessage(_INTL(\"\\\\pf[REFLECTION,neutral]Reflection: Touch the master link.\
+        \ Not to wear it — to teach it how to break.\"))\n  if pbConfirmMessage(_INTL(\"Lay your bare hand on the glowing Gilded Chain?\"))\n    pbSEPlay(\"Anim/Saint7\"\
+        , 80, 100) rescue nil\n    pbSEPlay(\"PF_Mask_Crack\", 85, 115) rescue nil\n    $game_screen.start_flash(Color.new(255, 255, 255, 195), 16) rescue nil\n \
+        \   $game_screen.start_shake(4, 6, 12) rescue nil\n    pbWait(0.4)\n    $game_switches[662] = true\n    pbMessage(_INTL(\"Your colourless splinter drinks\
+        \ the white-hot gold without blistering. Along every link, a hairline frost-crack rings upward like a bell.\"))\n    pbMessage(_INTL(\"\\\\pf[AURELIUS,happy]Gilded\
+        \ King Aurelius: ...Oh? Bare-handed through my Chain without flinching. Bring that nerve north to Crownhaven, hollow one.\"))\n    pbReceiveItem(:METALCOAT)\n\
+        \  end\nend"}
 - type: event
   name: Voss Salvage Echo
   at: [7, 19]

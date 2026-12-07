@@ -22,13 +22,14 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "if $game_player.y < 11\n  pbSEPlay(\"Ring Glass Harmonic\", 85, 100)\n  pname = ($player && $player.name && !$player.name.empty?) ? $player.name :\
-        \ \"THE UNBOUND\"\n  pbMessage(_INTL(\"(You step behind the empty plinth, out of sight of the Festival crowds.)\"))\n  pbMessage(_INTL(\"(Deep in the unpolished\
-        \ white marble back, already chiseled and dusted clean, is a name:)\"))\n  pbMessage(_INTL(\"\\\"XIII. {1} — AF 300. THE ONE THE PLATES COULD NOT COUNT.\\\
-        \"\", pname))\n  if !$game_switches[644]\n    $game_switches[644] = true\n    pbMessage(_INTL(\"(Tucked inside the marble chisel-seam at the base of the plinth\
-        \ lies a gleaming bottle.)\"))\n    pbReceiveItem(:PPMAX)\n  end\nelse\n  pbMessage(_INTL(\"THE FINAL PLINTH — Polished white Crownstone, waiting empty at\
-        \ the crest of the Coronation Road for the next Sovereign's statue.\"))\n  pbMessage(_INTL(\"The front face is completely blank... Wait — faint fresh chisel-marks\
-        \ catch the light around the BACK of the plinth.\"))\nend"}
+    - {script: "if $game_player.y < 11\n  pbSEPlay(\"Anim/Saint7\", 80, 100) rescue nil\n  $game_screen.start_flash(Color.new(245, 240, 255, 130), 14) rescue nil\n\
+        \  pbWait(0.35)\n  pname = ($player && $player.name && !$player.name.empty?) ? $player.name : \"THE UNBOUND\"\n  pbMessage(_INTL(\"Behind the empty plinth,\
+        \ out of sight of the Festival crowds, a name is already chiseled and dusted clean into the unpolished white marble:\"))\n  pbMessage(_INTL(\"\\\"XIII. {1}\
+        \ — AF 300. THE ONE THE PLATES COULD NOT COUNT.\\\"\", pname))\n  if !$game_switches[644]\n    $game_switches[644] = true\n    pbSEPlay(\"Anim/Shiny sparkle\"\
+        , 80, 115) rescue nil\n    pbWait(0.3)\n    pbMessage(_INTL(\"Tucked inside the marble chisel-seam at the base of the plinth lies a gleaming bottle.\"))\n\
+        \    pbReceiveItem(:PPMAX)\n  end\nelse\n  pbMessage(_INTL(\"THE FINAL PLINTH — Polished white Crownstone, waiting empty at the crest of the Coronation Road\
+        \ for the next Sovereign's statue.\"))\n  pbMessage(_INTL(\"The front face is completely blank... Wait — faint fresh chisel-marks catch the light around the\
+        \ BACK of the plinth.\"))\nend"}
 - type: sign
   name: Statue I. Sovereign Aurel
   at: [43, 37]

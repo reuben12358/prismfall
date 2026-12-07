@@ -86,12 +86,14 @@ events:
   - trigger: touch
     through: true
     commands:
-    - {script: "if $game_switches[643]\n  pbMessage(_INTL(\"(You stand once more in the clean, child-sized patch of stone between the glass figures. All eighteen\
-        \ Imprints hum softly around you, and none of them claim you.)\"))\nelse\n  pbSEPlay(\"Ring Glass Harmonic\", 85, 95)\n  pbMessage(_INTL(\"(Between two glass\
-        \ figures lies a little space where nobody is standing. A child-sized space.)\"))\n  pbMessage(_INTL(\"(The stone here is clean — the exact place where a\
-        \ five-year-old stood in AF 290, glowed with all eighteen colours at once, and didn't fall down.)\"))\n  pbMessage(_INTL(\"(You step into it. You fit. You\
-        \ don't anymore; you're much bigger. You stand in it anyway.)\"))\n  pbMessage(_INTL(\"(Beneath the dust at the edge of the clean stone glints a prism-clear\
-        \ capsule left behind by the cataclysm.)\"))\n  pbReceiveItem(:ABILITYCAPSULE)\n  pbReceiveItem(:MAGICALSEED)\n  $game_switches[643] = true\nend"}
+    - {script: "if $game_switches[643]\n  pbSEPlay(\"Anim/Saint7\", 65, 100) rescue nil\n  $game_screen.start_flash(Color.new(235, 230, 255, 110), 14) rescue nil\n\
+        \  pbWait(0.35)\n  pbMessage(_INTL(\"You stand once more in the clean, child-sized patch of stone between the glass figures. All eighteen Imprints hum softly\
+        \ around you, and none of them claim you.\"))\nelse\n  pbSEPlay(\"Anim/Saint7\", 80, 95) rescue nil\n  $game_screen.start_flash(Color.new(240, 235, 255, 155),\
+        \ 16) rescue nil\n  pbWait(0.4)\n  pbMessage(_INTL(\"Between two glass figures lies a little space where nobody is standing. A child-sized space.\"))\n  pbMessage(_INTL(\"\
+        The stone here is clean — the exact place where a five-year-old stood in AF 290, glowed with all eighteen colours at once, and didn't fall down.\"))\n  pbMessage(_INTL(\"\
+        You step into it. You fit. You don't anymore; you're much bigger. You stand in it anyway.\"))\n  pbSEPlay(\"Anim/Shiny sparkle\", 80, 115) rescue nil\n  $game_screen.start_flash(Color.new(255,\
+        \ 255, 255, 140), 12) rescue nil\n  pbWait(0.35)\n  pbMessage(_INTL(\"Beneath the dust at the edge of the clean stone glints a prism-clear capsule left behind\
+        \ by the cataclysm.\"))\n  pbReceiveItem(:ABILITYCAPSULE)\n  pbReceiveItem(:MAGICALSEED)\n  $game_switches[643] = true\nend"}
   - cond: {switch: 643}
     trigger: touch
     through: true
