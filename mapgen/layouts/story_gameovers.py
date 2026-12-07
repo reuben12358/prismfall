@@ -231,7 +231,7 @@ STANDOFF = [IF('($game_variables[@@CH17_STEP] < 1)', [
         [MV('player', [{'speed': 3}, 'up']),                               # into the gap: y 25
          MV(COURIER, [{'jump': [0, 0]}]), se('Player bump', 70, 120),
          *advance(captain=False),                                          # the wall closes up on its captain: y 24
-         S('pf_warn("There are rifles behind the shield wall. They are pointed at the gap you are standing in.")'),
+         S('pf_warn("Synchro-collared Magnezone and Inteleon are locked onto the gap behind the Bastiodon wall.")'),
          N('Courier', 'NOT YOU! Nyx said!'),
          CH(['Go back.', 'Stand between them.'], [
              [MV('player', ['dir_fix_on', 'backward', 'backward', 'dir_fix_off'])] + hold(2),

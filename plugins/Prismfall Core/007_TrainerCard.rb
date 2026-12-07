@@ -71,6 +71,15 @@ class PokemonTrainerCard_Scene
     ensure
       @prismfall_hide_vanilla_badges = false
     end
+    # Fix EBDX 16-frame horizontal battle-front strip (2560x160) bleeding across the Trainer Card:
+    if @sprites["trainer"] && @sprites["trainer"].bitmap && !@sprites["trainer"].bitmap.disposed?
+      bmp = @sprites["trainer"].bitmap
+      if bmp.width > bmp.height && bmp.height > 0
+        @sprites["trainer"].src_rect.set(0, 0, bmp.height, bmp.height)
+        @sprites["trainer"].x = 336 + ((160 - bmp.height) / 2)
+        @sprites["trainer"].y = 112 + ((160 - bmp.height) / 2)
+      end
+    end
     Prismfall::TrainerCard.draw_badges(@sprites["overlay"].bitmap)
   end
 

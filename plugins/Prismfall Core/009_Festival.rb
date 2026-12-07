@@ -278,13 +278,22 @@ module Prismfall
       return false
     end
 
-    def self.apply_battle_rules(rules, field = nil, extra_rules = nil)
+    def self.apply_battle_rules(rules, field = nil, extra_rules = nil, trainer_type = nil)
       setBattleRule("canLose")    if rules[:can_lose]
       setBattleRule("noBagItems") if rules[:bag_items] == false
       setBattleRule("noExp")      if rules[:exp] == false
       setBattleRule("noMoney")    if rules[:money] == false
       Prismfall.set_field_rule(field) if field
       (extra_rules || []).each { |r| setBattleRule(r) }
+      if defined?($PokemonGlobal) && $PokemonGlobal
+        has_custom_bgm = trainer_type && (GameData::TrainerType.try_get(trainer_type)&.battle_BGM rescue nil)
+        if rules[:bgm] && !has_custom_bgm && $PokemonGlobal.nextBattleBGM.nil?
+          $PokemonGlobal.nextBattleBGM = rules[:bgm]
+        end
+        if rules[:victory_bgm] && $PokemonGlobal.nextBattleVictoryBGM.nil?
+          $PokemonGlobal.nextBattleVictoryBGM = rules[:victory_bgm]
+        end
+      end
     end
 
     # Raises the level cap for a Festival stage (never lowers it). Caps between

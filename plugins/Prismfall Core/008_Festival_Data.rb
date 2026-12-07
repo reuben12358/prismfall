@@ -119,20 +119,26 @@ module Prismfall
     #   :exp          false = setBattleRule("noExp")
     #   :money        false = setBattleRule("noMoney")
     RULESETS = {
-      # The cap rises each round to match that round's ace (R16 90 -> QF 92 -> SF 94 -> Final 96).
-      :bracket    => { :level_cap => 90,  :enforce_level => true, :bag_items => false, :can_lose => true,
-                       :heal_before => true, :heal_after => true, :exp => true, :money => false },
-      :bracket_qf => { :level_cap => 92,  :enforce_level => true, :bag_items => false, :can_lose => true,
-                       :heal_before => true, :heal_after => true, :exp => true, :money => false },
-      :bracket_sf => { :level_cap => 94,  :enforce_level => true, :bag_items => false, :can_lose => true,
-                       :heal_before => true, :heal_after => true, :exp => true, :money => false },
-      :bracket_final => { :level_cap => 96, :enforce_level => true, :bag_items => false, :can_lose => true,
-                          :heal_before => true, :heal_after => true, :exp => true, :money => false },
-      :finale     => { :level_cap => 100, :enforce_level => true, :bag_items => false, :can_lose => true,
-                       :heal_before => true, :heal_after => true, :exp => true, :money => false },
+      # 2026-12-07 Story Reboot (LOCKED): Player Cap is 95 across the entire Festival (R16/QF/SF entrants Lv 95; Grand Final Valen & Voss Lv 100 vs Cap 95!). Becoming Champion unlocks Cap 100!
+      :bracket       => { :level_cap => 95, :enforce_level => true, :bag_items => false, :can_lose => true,
+                          :heal_before => true, :heal_after => true, :exp => true, :money => false,
+                          :bgm => "Battle - Festival", :victory_bgm => "Victory - Festival" },
+      :bracket_qf    => { :level_cap => 95, :enforce_level => true, :bag_items => false, :can_lose => true,
+                          :heal_before => true, :heal_after => true, :exp => true, :money => false,
+                          :bgm => "Battle - Festival", :victory_bgm => "Victory - Festival" },
+      :bracket_sf    => { :level_cap => 95, :enforce_level => true, :bag_items => false, :can_lose => true,
+                          :heal_before => true, :heal_after => true, :exp => true, :money => false,
+                          :bgm => "Battle - Festival Final", :victory_bgm => "Victory - Festival" },
+      :bracket_final => { :level_cap => 95, :enforce_level => true, :bag_items => false, :can_lose => true,
+                          :heal_before => true, :heal_after => true, :exp => true, :money => false,
+                          :bgm => "Battle - Festival Final", :victory_bgm => "Victory - Sovereign" },
+      :finale        => { :level_cap => 95, :enforce_level => true, :bag_items => false, :can_lose => true,
+                          :heal_before => true, :heal_after => true, :exp => true, :money => false,
+                          :bgm => nil, :victory_bgm => nil },
       # Exhibitions happen between rounds; no level gate so a party raised for later rounds can still enter.
-      :exhibition => { :level_cap => nil, :enforce_level => false, :bag_items => false, :can_lose => true,
-                       :heal_before => true, :heal_after => true, :exp => true, :money => false }
+      :exhibition    => { :level_cap => nil, :enforce_level => false, :bag_items => false, :can_lose => true,
+                          :heal_before => true, :heal_after => true, :exp => true, :money => false,
+                          :bgm => "Battle - Festival", :victory_bgm => "Victory - Festival" }
     }
 
     #---------------------------------------------------------------------------

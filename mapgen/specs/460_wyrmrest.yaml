@@ -665,7 +665,7 @@ events:
         Legate Varra Kosk: Magnificent! Even Lady Sigrun paused on the parapet to watch that finish.\"))\n        c = pbMessage(_INTL(\"Legate Varra Kosk: By ancient\
         \ custom, the victor is offered the Dragonsworn Oath to the Dominar. Will you kneel?\"), [_INTL(\"Swear to Ashkaar\"), _INTL(\"Refuse to kneel\")], 2)\n \
         \       if c == 0\n          pbMessage(_INTL(\"Legate Varra Kosk: Well sworn. The fire hears an honest oath.\"))\n        else\n          pbMessage(_INTL(\"\
-        Legate Varra Kosk: Strength that won't kneel. Good. The dragons respect that even more.\"))\n        end\n        pbReceiveItem(:LIFEORB)\n        $game_self_switches[[460,\
+        Legate Varra Kosk: Strength that won't kneel. Good. The dragons respect that even more.\"))\n        end\n        pbReceiveItem(:LOADEDDICE)\n        $game_self_switches[[460,\
         \ @event_id, \"A\"]] = true\n        $game_map.need_refresh = true\n      end\n    end\n  end\nend"}
 - type: event
   name: Ashkaar Trial Board

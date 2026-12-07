@@ -174,9 +174,9 @@ events:
   after: 'Vanguard Captain: Magnificent! Walk north — Wyrmrest''s Last Gate awaits you.'
   rules: ['setBattleRule("field", :DRAGONS_DEN)']
 - type: item
-  name: Item Life Orb
+  name: Item Clear Amulet
   at: [94, 46]
-  item: LIFEORB
+  item: CLEARAMULET
   hidden: false
 - type: item
   name: Item Dragon Fang

@@ -622,12 +622,12 @@ events:
     - 'Sled-runner: Captain Reyes says read it before you decide.'
     - 'Sled-runner: Then decide quick. Siege closes tonight.'
     - {script: 'pbSEPlay("GUI storage put down", 60, 130) rescue nil'}
-    - '"Two cargoes in the bazaar. I bought both. Under the left tarps, food: grain, salt-fish, milk powder for the Skaldfast creche. Under the right, harpoon-guns
+    - '"Two cargoes in the bazaar. I bought both. Under the left tarps, food: grain, salt-fish, milk powder for the Skaldfast creche. Under the right, Frost-Plate shards
       from the Ebb yards."'
     - '"Skaldfast''s walls hold three days on either. Not both: the sledges won''t take both through the steam."'
     - '"Whichever you walk in, I''ll stand behind. Whichever you leave, my people sell back to the bazaar, and the caravan-mothers give it to the refugees here."'
-    - '"Nobody shoots the Unimprinted. Prove it. — M."'
-    - choices: [Walk the food in., Walk the guns in., I won't walk a war.]
+    - '"Nobody strikes the Unimprinted. Prove it. — M."'
+    - choices: [Walk the food in., Walk the Frost-Plate shards in., I won't walk a war.]
       branches:
       - - {script: 'pf_choose(:war_convoy, :relief)'}
         - move:

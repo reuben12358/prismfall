@@ -27,6 +27,11 @@ module PrismfallZ
   end
 
   def self.owner_key(battle, idx)
+    if battle.opposes?(idx) && defined?(Prismfall::KestrelMemoryGauntlet) &&
+       Prismfall::KestrelMemoryGauntlet.overdrive_active?
+      b = battle.battlers[idx]
+      return [:k5_overdrive, b.pokemon.personalID] if b && b.pokemon
+    end
     return [idx & 1, battle.pbGetOwnerIndexFromBattlerIndex(idx)]
   end
 

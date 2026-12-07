@@ -482,7 +482,7 @@ def build_496():
     E.append(_vendor_event(
         'Held Item Outfitter', (33, 21), 'trainer_COOLTRAINER_M', 'down',
         "Outfitter: Championship-grade Held Items inspected for the Prism Arena! Outfit your team for victory.",
-        ['CHOICEBAND', 'CHOICESPECS', 'CHOICESCARF', 'LIFEORB', 'LEFTOVERS', 'FOCUSSASH',
+        ['CHOICEBAND', 'CHOICESPECS', 'CHOICESCARF', 'LEFTOVERS', 'FOCUSSASH',
          'ASSAULTVEST', 'HEAVYDUTYBOOTS', 'EVIOLITE', 'EXPERTBELT', 'ROCKYHELMET',
          'WEAKNESSPOLICY', 'LIGHTCLAY', 'AIRBALLOON', 'SAFETYGOGGLES', 'FLAMEORB', 'TOXICORB'],
     ))

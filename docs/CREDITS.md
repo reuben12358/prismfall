@@ -265,3 +265,8 @@ replaced or cleared with their authors before any release.
 | `Characters/pfw_banner_carters.png` | Prismfall mapgen/rdraw.py banner() | own art, 4x scale (64x128): the bone-carters' white banner |
 | `Characters/pfw_sled.png` | Prismfall mapgen/rdraw.py sled() | own art, 2x scale (64x32): an Isenmar ice-sledge |
 | `Characters/pfw_gyarados.png` | Rejuvenation: Graphics/Characters/pkmn_gyarados.png | 4x4 overworld follower sprite (Marisol's Gyarados, no-legend variant) |
+
+---
+
+## Original CC0 Sound Effects & Voice Blips (`audio/gemini_cc0/`)
+- **Prismfall Synthesized CC0 SFX & Jingles** (Public Domain / CC0 1.0): `PF_Badge_Chord_18`, `PF_Foundry_Bell`, `PF_K5_Memory_Fracture`, `Festival highlight start/hit/result`, 8 Character Voice Blips, and 3 re-looped BGS ambiences (`audio/manifest.tsv`).

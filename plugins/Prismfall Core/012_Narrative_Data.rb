@@ -396,7 +396,7 @@ module Prismfall
       :GO_OVERTIME         => { :title => "Overtime",           :hint => "Ch16. We go when the whistle goes.",
                                 :epitaph => "You stayed past the whistle. Strade Works issued a statement about an industrial accident." },
       :GO_INTO_THE_LINE    => { :title => "Into the Line",      :hint => "Ch17. Don't make them choose.",
-                                :epitaph => "They didn't choose. The bullet did. Meridian called it a tragic accident, and meant it." },
+                                :epitaph => "They didn't choose. The collar did. Meridian called it a tragic accident, and meant it." },
       :GO_THE_THRONE       => { :title => "The Throne",         :hint => "Ch17. Don't touch anything gold.",
                                 :epitaph => "You fit perfectly. That was the problem the Gilders were trying to solve." },
       # Act V
@@ -424,19 +424,20 @@ module Prismfall
     }
 
     #---------------------------------------------------------------------------
-    # 12. Endings (1 good, 1 bad, 6 grey, 2 ruin) + rules
+    # 12. Endings (1 true best, 1 good, 1 bad, 6 grey, 2 ruin) + rules
     #---------------------------------------------------------------------------
     ENDINGS = {
-      :END_HOMECOMING       => { :name => "Homecoming",             :kind => :good, :credits => true },
-      :END_GILDED_CHAIN     => { :name => "The Gilded Chain",       :kind => :bad,  :credits => true },
-      :END_UNFINISHED       => { :name => "Homecoming, Unfinished", :kind => :grey, :credits => true },
-      :END_EMPTY_LIGHTHOUSE => { :name => "The Empty Lighthouse",   :kind => :grey, :credits => true },   # NEW
-      :END_LONG_VIGIL       => { :name => "The Long Vigil",         :kind => :grey, :credits => true },
-      :END_BORROWED_CROWN   => { :name => "The Borrowed Crown",     :kind => :grey, :credits => true },
-      :END_HOLLOW_SPRING    => { :name => "The Hollow Spring",      :kind => :grey, :credits => true },
-      :END_CONCORD_DAWN     => { :name => "Concord Dawn",           :kind => :grey, :credits => true },
-      :END_UNMAKING         => { :name => "The Unmaking",           :kind => :ruin, :credits => true },
-      :END_REFLECTION       => { :name => "The One Who Came Back",  :kind => :ruin, :credits => true }    # NEW, secret
+      :END_GOLDEN_DAWN      => { :name => "Golden Dawn (True Homecoming)", :kind => :good, :credits => true, :bgm => "Ending - Homecoming" },
+      :END_HOMECOMING       => { :name => "Homecoming",             :kind => :good, :credits => true, :bgm => "Ending - Homecoming" },
+      :END_GILDED_CHAIN     => { :name => "The Gilded Chain",       :kind => :bad,  :credits => true, :bgm => "Ending - Ruin" },
+      :END_UNFINISHED       => { :name => "Homecoming, Unfinished", :kind => :grey, :credits => true, :bgm => "Ending - Homecoming" },
+      :END_EMPTY_LIGHTHOUSE => { :name => "The Empty Lighthouse",   :kind => :grey, :credits => true, :bgm => "Ending - Homecoming" },
+      :END_LONG_VIGIL       => { :name => "The Long Vigil",         :kind => :grey, :credits => true, :bgm => "Ending - Homecoming" },
+      :END_BORROWED_CROWN   => { :name => "The Borrowed Crown",     :kind => :grey, :credits => true, :bgm => "Ending - Homecoming" },
+      :END_HOLLOW_SPRING    => { :name => "The Hollow Spring",      :kind => :grey, :credits => true, :bgm => "Ending - Homecoming" },
+      :END_CONCORD_DAWN     => { :name => "Concord Dawn",           :kind => :grey, :credits => true, :bgm => "Ending - Homecoming" },
+      :END_UNMAKING         => { :name => "The Unmaking",           :kind => :ruin, :credits => true, :bgm => "Ending - Ruin" },
+      :END_REFLECTION       => { :name => "The One Who Came Back",  :kind => :ruin, :credits => true, :bgm => "Ending - Ruin" }
     }
     ENDING_RULES = [
       [:END_REFLECTION,       "ruin_route && choice(:ruin_walk) == :reflection"],
@@ -448,6 +449,7 @@ module Prismfall
       [:END_LONG_VIGIL,       "choice(:ch21_final) == :keep"],
       [:END_UNFINISHED,       "choice(:ch21_final) == :return && (tally(:CONSENT) < 12 || resonance < 2 || (flag(:WAR_OCCUPATION) && !flag(:BOON_LIFTS_OCCUPATION)))"],
       [:END_EMPTY_LIGHTHOUSE, "choice(:ch21_final) == :return && flag(:KESTREL_LOST)"],
+      [:END_GOLDEN_DAWN,      "choice(:ch21_final) == :return && switch(482) && flag(:ILSA_RECONCILED)"],
       [:END_HOMECOMING,       "choice(:ch21_final) == :return"]
     ]
     DEFAULT_ENDING = :END_UNFINISHED   # unreachable in play; a safe fallback for debug jumps
@@ -456,6 +458,7 @@ module Prismfall
     # 263 HOMECOMING_WORLD, 264 VIGIL_WORLD, 265 RUIN_WORLD, 266 Spire,
     # 267 Gauntlet, 268 Distortion, 269 Concord Zero.
     POSTGAME_SWITCHES = {
+      :END_GOLDEN_DAWN      => [263, 266, 267, 268, 269],
       :END_HOMECOMING       => [263, 266, 267, 268, 269],
       :END_UNFINISHED       => [263, 266, 267, 268, 269],
       :END_EMPTY_LIGHTHOUSE => [263, 266, 267, 268, 269],

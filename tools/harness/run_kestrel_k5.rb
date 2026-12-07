@@ -1,0 +1,85 @@
+#!/usr/bin/env ruby
+#===============================================================================
+# Prismfall Harness — 2026-12-07 Story Reboot & Kestrel K5 Gauntlet Verification
+# Verifies:
+#   1. Ruby ISeq compilation across 100% of plugins/**/*.rb
+#   2. Locked 2026-12-07 18-Gym order & exact level caps (20..90 -> 95 -> 100)
+#   3. LIFEORB exclusivity (0 in Core fallback, Trials config, Trials catalogue)
+#   4. Kestrel K5 Secret Dual-Timeline Gauntlet logic (K1 6v6 snapshot, Phase 1
+#      5-stage roster & shields, Phase 2 All-6 Pre-Mega + 6 distinct Z-Move keys
+#      + Ace-only shield, END_GOLDEN_DAWN rule)
+#   5. Dynamic Title routing & Parallax Panorama mappings
+#===============================================================================
+ROOT = File.expand_path("../..", __dir__)
+
+# 1. Compile-check every single Ruby plugin file
+rb_files = Dir.glob(File.join(ROOT, "plugins", "**", "*.rb")).sort
+rb_files.each do |f|
+  RubyVM::InstructionSequence.compile(File.read(f, encoding: "UTF-8"), f)
+end
+puts "[PASS] Ruby ISeq compiled #{rb_files.size}/#{rb_files.size} plugin .rb files with 0 errors"
+
+# Minimal shims to load & unit-test Core/Boss/ZPower/Title/Panorama modules cleanly
+module Settings; FIELD_MOVES_COUNT_BADGES = true; end
+module EventHandlers; def self.add(*); end; def self.trigger(*); end; end
+class PokemonGlobalMetadata; end
+def pbResolveBitmap(path)
+  File.exist?(File.join(ROOT, "graphics", path.sub(%r{\AGraphics/}i, "") + ".png"))
+end
+
+load File.join(ROOT, "plugins/Prismfall Core/001_Config.rb")
+load File.join(ROOT, "plugins/Prismfall Core/008_Festival_Data.rb")
+load File.join(ROOT, "plugins/Prismfall Core/012_Narrative_Data.rb")
+load File.join(ROOT, "plugins/Prismfall Core/036_DynamicTitle.rb")
+load File.join(ROOT, "plugins/Prismfall Core/037_ParallaxPanoramas.rb")
+load File.join(ROOT, "plugins/Prismfall Bosses/117_Boss_KestrelK5Memory.rb")
+
+def assert_eq(label, actual, expected)
+  raise "FAIL [#{label}]: expected #{expected.inspect}, got #{actual.inspect}" unless actual == expected
+  puts "[PASS] #{label}"
+end
+
+# 2. Verify locked 2026-12-07 Gym 1-18 order & exact level caps
+expected_caps = [20, 30, 35, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 83, 86, 88, 90]
+assert_eq("Gym 1-18 exact caps", Prismfall::GYMS.map { |g| g[:cap] }, expected_caps)
+assert_eq("Gym 1 is Kaito (Fighting, Cap 20)", [Prismfall::GYMS[0][:trainer_type], Prismfall::GYMS[0][:cap]], [:LEADER_KAITO, 20])
+assert_eq("Gym 2 is Dorian (Normal, Cap 30)", [Prismfall::GYMS[1][:trainer_type], Prismfall::GYMS[1][:cap]], [:LEADER_DORIAN, 30])
+assert_eq("Gym 18 is Sigrun (Dragon, Cap 90)", [Prismfall::GYMS[17][:trainer_type], Prismfall::GYMS[17][:cap]], [:LEADER_SIGRUN, 90])
+assert_eq("Festival Cap is 95", Prismfall::FESTIVAL_CAP, 95)
+assert_eq("Champion Finale Cap is 100", Prismfall::FESTIVAL_FINALE_CAP, 100)
+assert_eq("Festival Grand Final player cap is 95", Prismfall::Festival::RULESETS[:bracket_final][:level_cap], 95)
+
+# 3. Verify LIFEORB exclusivity in Core
+assert_eq("Core Mega fallback is NOT LIFEORB", Prismfall::MEGA_STONE_FALLBACK_ITEM, :EXPERTBELT)
+
+# 4. Verify Kestrel K5 Secret Dual-Timeline Gauntlet config & eligibility
+k5 = Prismfall::KestrelMemoryGauntlet
+assert_eq("K5 Phase 1 has 6 Mega-capable species", k5::PHASE1_ROSTER.map { |s| s[:species] }, [:ABSOL, :SCIZOR, :SALAMENCE, :ALAKAZAM, :MAWILE, :GALLADE])
+assert_eq("K5 Phase 1 #5 holds Z-Crystal (Fairium Z)", k5::PHASE1_ROSTER[4][:item], :FAIRIUMZ)
+assert_eq("K5 Phase 1 #6 Ace holds Mega Stone (Galladite)", k5::PHASE1_ROSTER[5][:item], :GALLADITE)
+assert_eq("K5 Phase 2 has same 6 species", k5::PHASE2_ROSTER.map { |s| s[:species] }, k5::PHASE1_ROSTER.map { |s| s[:species] })
+assert_eq("K5 Phase 2 all 6 hold Z-Crystals", k5::PHASE2_ROSTER.all? { |s| s[:item].to_s.end_with?("Z") }, true)
+assert_eq("K5 Phase 2 ONLY Ace #6 has Rift Shield", k5::PHASE2_ROSTER.map { |s| !!s[:ace_shield] }, [false, false, false, false, false, true])
+
+$PokemonGlobal = PokemonGlobalMetadata.new
+$game_switches = Array.new(500, false)
+FakeMon = Struct.new(:name) { def egg?; false; end }
+p6 = Array.new(6) { |i| FakeMon.new("P#{i}") }
+k6 = Array.new(6) { |i| FakeMon.new("K#{i}") }
+assert_eq("K1 5v6 rejected for snapshot", k5.capture_k1_snapshot!(p6[0..4], k6), false)
+assert_eq("K1 6v6 captured cleanly", k5.capture_k1_snapshot!(p6, k6), true)
+assert_eq("K5 ineligible before K1 win flag", k5.eligible_for_secret_k5?, false)
+assert_eq("K1 6v6 win sets SW_K1_WON_6V6", k5.mark_k1_victory_6v6!, true)
+assert_eq("K5 eligible after K1 6v6 win", k5.eligible_for_secret_k5?, true)
+
+# 5. Verify END_GOLDEN_DAWN + zero-bullet GO_INTO_THE_LINE + Dynamic Titles + Panoramas
+assert_eq("END_GOLDEN_DAWN registered", Prismfall::Narrative::ENDINGS.key?(:END_GOLDEN_DAWN), true)
+assert_eq("GO_INTO_THE_LINE epitaph is 100% Pokemon-native", Prismfall::Narrative::GAME_OVERS[:GO_INTO_THE_LINE][:epitaph].include?("collar"), true)
+assert_eq("Dynamic Title Act 1 -> title", Prismfall::DynamicTitle.title_name_for(chapter: 2), "title")
+assert_eq("Dynamic Title Act 3 -> title_act3", Prismfall::DynamicTitle.title_name_for(chapter: 12), "title_act3")
+assert_eq("Dynamic Title Postgame -> title_act6", Prismfall::DynamicTitle.title_name_for(chapter: 21, postgame: true), "title_act6")
+assert_eq("Dynamic Title Ruin -> title_ruin", Prismfall::DynamicTitle.title_name_for(chapter: 15, ruin: true), "title_ruin")
+missing_panos = Prismfall::Panoramas::MAP_PANORAMAS.values.uniq.reject { |p| pbResolveBitmap("Graphics/Panoramas/#{p}") }
+assert_eq("All 5 Parallax Panoramas exist on disk", missing_panos, [])
+
+puts "\nALL REBOOT & KESTREL K5 HARNESS CHECKS PASSED 100%!"

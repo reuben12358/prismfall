@@ -967,7 +967,7 @@ def build_460():
         '        else\n'
         '          pbMessage(_INTL("Legate Varra Kosk: Strength that won\'t kneel. Good. The dragons respect that even more."))\n'
         '        end\n'
-        '        pbReceiveItem(:LIFEORB)\n'
+        '        pbReceiveItem(:LOADEDDICE)\n'
         '        $game_self_switches[[460, @event_id, "A"]] = true\n'
         '        $game_map.need_refresh = true\n'
         '      end\n'

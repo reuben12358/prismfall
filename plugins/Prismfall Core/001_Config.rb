@@ -28,25 +28,25 @@ module Prismfall
   BADGE_COUNT = 18
 
   GYMS = [
-    # SPINE Revision 14: Saltmere and Briarwick swapped places. Gym 1 is Dorian (Normal, a single battle), Gym 2 Tamsin (double).
-    { index: 1,  type: :NORMAL,   city: "Saltmere",    warden: "Dorian Pell",      trainer_name: "Dorian",    trainer_type: :LEADER_DORIAN,    field: :GRAND_STAGE,      cap: 15, version: 0, double: false },
-    { index: 2,  type: :BUG,      city: "Briarwick",   warden: "Tamsin Loom",      trainer_name: "Tamsin",    trainer_type: :LEADER_TAMSIN,    field: :SILKWOOD,         cap: 19, version: 0, double: true },
-    { index: 3,  type: :WATER,    city: "Ebbmouth",    warden: "Marisol Reyes",    trainer_name: "Marisol",   trainer_type: :LEADER_MARISOL,   field: :WATER_SURFACE,    cap: 23, version: 0 },
-    { index: 4,  type: :ELECTRIC, city: "Lumen City",  warden: "Rook Calder",      trainer_name: "Rook",      trainer_type: :LEADER_ROOK,      field: :NEON_GRID,        cap: 27, version: 0 },
-    { index: 5,  type: :GROUND,   city: "Duneholt",    warden: "Sahar Ostrand",    trainer_name: "Sahar",     trainer_type: :LEADER_SAHAR,     field: :DESERT,           cap: 31, version: 0 },
-    { index: 6,  type: :POISON,   city: "Mirefen",     warden: "Corvin Mott",      trainer_name: "Corvin",    trainer_type: :LEADER_CORVIN,    field: :CORROSIVE_MIRE,   cap: 35, version: 0, double: true },
-    { index: 7,  type: :FIRE,     city: "Cindervault", warden: "Brann Holloway",   trainer_name: "Brann",     trainer_type: :LEADER_BRANN,     field: :VOLCANIC,         cap: 39, version: 0 },
-    { index: 8,  type: :FIGHTING, city: "Ironreach",   warden: "Kaito Ren",        trainer_name: "Kaito",     trainer_type: :LEADER_KAITO,     field: :COLOSSEUM,        cap: 43, version: 0 },
-    { index: 9,  type: :GRASS,    city: "Verdance",    warden: "Juno Hale",        trainer_name: "Juno",      trainer_type: :LEADER_JUNO,      field: :FLOWER_GARDEN,    cap: 47, version: 0, rival_battle: 3 },
-    { index: 10, type: :ICE,      city: "Rimeholt",    warden: "Anja Sorrel",      trainer_name: "Anja",      trainer_type: :LEADER_ANJA,      field: :FROZEN_LAKE,      cap: 51, version: 0 },
-    { index: 11, type: :FLYING,   city: "Skyreach",    warden: "Odessa Gale",      trainer_name: "Odessa",    trainer_type: :LEADER_ODESSA,    field: :STORMFRONT,       cap: 55, version: 0, double: true },
-    { index: 12, type: :PSYCHIC,  city: "Lucent",      warden: "Ilsa Marr",        trainer_name: "Ilsa",      trainer_type: :LEADER_ILSA,      field: :MINDSCAPE,        cap: 59, version: 0 },
-    { index: 13, type: :ROCK,     city: "Cragholm",    warden: "Bastian Ore",      trainer_name: "Bastian",   trainer_type: :LEADER_BASTIAN,   field: :CRYSTAL_CAVERN,   cap: 63, version: 0 },
-    { index: 14, type: :GHOST,    city: "Gravenmoor",  warden: "Ysolde Ashgrave",  trainer_name: "Ysolde",    trainer_type: :LEADER_YSOLDE,    field: :HOLLOW_CATHEDRAL, cap: 67, version: 0 },
-    { index: 15, type: :STEEL,    city: "Cogsworth",   warden: "Magnus Strade",    trainer_name: "Magnus",    trainer_type: :LEADER_MAGNUS,    field: :FACTORY,          cap: 71, version: 0 },
-    { index: 16, type: :DARK,     city: "Underveil",   warden: "Nyx Calloway",     trainer_name: "Nyx",       trainer_type: :LEADER_NYX,       field: :NEW_MOON,         cap: 75, version: 0, double: true },
-    { index: 17, type: :FAIRY,    city: "Gloaming",    warden: "Celestine Aubade", trainer_name: "Celestine", trainer_type: :LEADER_CELESTINE, field: :FAIRY_TALE,       cap: 80, version: 0, double: true },
-    { index: 18, type: :DRAGON,   city: "Wyrmrest",    warden: "Sigrun Ashfall",   trainer_name: "Sigrun",    trainer_type: :LEADER_SIGRUN,    field: :DRAGONS_DEN,      cap: 85, version: 0 }
+    # 2026-12-07 Story Reboot (LOCKED): Gym 1 Kaito (Fighting, Cap 20, neutral into starters, Veteran-Swap), Gym 2 Dorian (Normal, Cap 30, 6-mon Meloetta) -> Gym 18 Sigrun (Cap 90) -> Festival Cap 95 vs Lv 100 -> Champion Cap 100!
+    { index: 1,  type: :FIGHTING, city: "Ferrow's Landing", warden: "Kaito Ren",        trainer_name: "Kaito",     trainer_type: :LEADER_KAITO,     field: :COLOSSEUM,        cap: 20, version: 0, double: false },
+    { index: 2,  type: :NORMAL,   city: "Saltmere",         warden: "Dorian Pell",      trainer_name: "Dorian",    trainer_type: :LEADER_DORIAN,    field: :GRAND_STAGE,      cap: 30, version: 0, double: false },
+    { index: 3,  type: :BUG,      city: "Briarwick",        warden: "Tamsin Loom",      trainer_name: "Tamsin",    trainer_type: :LEADER_TAMSIN,    field: :SILKWOOD,         cap: 35, version: 0, double: true },
+    { index: 4,  type: :WATER,    city: "Ebbmouth",         warden: "Marisol Reyes",    trainer_name: "Marisol",   trainer_type: :LEADER_MARISOL,   field: :WATER_SURFACE,    cap: 40, version: 0 },
+    { index: 5,  type: :ELECTRIC, city: "Lumen City",       warden: "Rook Calder",      trainer_name: "Rook",      trainer_type: :LEADER_ROOK,      field: :NEON_GRID,        cap: 44, version: 0 },
+    { index: 6,  type: :GROUND,   city: "Duneholt",         warden: "Sahar Ostrand",    trainer_name: "Sahar",     trainer_type: :LEADER_SAHAR,     field: :DESERT,           cap: 48, version: 0 },
+    { index: 7,  type: :POISON,   city: "Mirefen",          warden: "Corvin Mott",      trainer_name: "Corvin",    trainer_type: :LEADER_CORVIN,    field: :CORROSIVE_MIRE,   cap: 52, version: 0, double: true },
+    { index: 8,  type: :FIRE,     city: "Cindervault",      warden: "Brann Holloway",   trainer_name: "Brann",     trainer_type: :LEADER_BRANN,     field: :VOLCANIC,         cap: 56, version: 0 },
+    { index: 9,  type: :GRASS,    city: "Verdance",         warden: "Juno Hale",        trainer_name: "Juno",      trainer_type: :LEADER_JUNO,      field: :FLOWER_GARDEN,    cap: 60, version: 0, rival_battle: 3 },
+    { index: 10, type: :ICE,      city: "Rimeholt",         warden: "Anja Sorrel",      trainer_name: "Anja",      trainer_type: :LEADER_ANJA,      field: :FROZEN_LAKE,      cap: 64, version: 0 },
+    { index: 11, type: :FLYING,   city: "Skyreach",         warden: "Odessa Gale",      trainer_name: "Odessa",    trainer_type: :LEADER_ODESSA,    field: :STORMFRONT,       cap: 68, version: 0, double: true },
+    { index: 12, type: :PSYCHIC,  city: "Lucent",           warden: "Ilsa Marr",        trainer_name: "Ilsa",      trainer_type: :LEADER_ILSA,      field: :MINDSCAPE,        cap: 72, version: 0 },
+    { index: 13, type: :ROCK,     city: "Cragholm",         warden: "Bastian Ore",      trainer_name: "Bastian",   trainer_type: :LEADER_BASTIAN,   field: :CRYSTAL_CAVERN,   cap: 76, version: 0 },
+    { index: 14, type: :GHOST,    city: "Gravenmoor",       warden: "Ysolde Ashgrave",  trainer_name: "Ysolde",    trainer_type: :LEADER_YSOLDE,    field: :HOLLOW_CATHEDRAL, cap: 80, version: 0 },
+    { index: 15, type: :STEEL,    city: "Cogsworth",        warden: "Magnus Strade",    trainer_name: "Magnus",    trainer_type: :LEADER_MAGNUS,    field: :FACTORY,          cap: 83, version: 0 },
+    { index: 16, type: :DARK,     city: "Underveil",        warden: "Nyx Calloway",     trainer_name: "Nyx",       trainer_type: :LEADER_NYX,       field: :NEW_MOON,         cap: 86, version: 0, double: true },
+    { index: 17, type: :FAIRY,    city: "Gloaming",         warden: "Celestine Aubade", trainer_name: "Celestine", trainer_type: :LEADER_CELESTINE, field: :FAIRY_TALE,       cap: 88, version: 0, double: true },
+    { index: 18, type: :DRAGON,   city: "Wyrmrest",         warden: "Sigrun Ashfall",   trainer_name: "Sigrun",    trainer_type: :LEADER_SIGRUN,    field: :DRAGONS_DEN,      cap: 90, version: 0 }
   ].each { |g| g.freeze }.freeze
 
   #-----------------------------------------------------------------------------
@@ -56,25 +56,25 @@ module Prismfall
   # false = the number is "gym N's badge specifically" (1-18, NOT 0-based here;
   #         converted to Essentials' 0-based badge index automatically).
   FIELD_MOVES_COUNT_BADGES = true
-  # Values follow design/WORLD.md section 4 (badge counts).
+  # Values follow 2026-12-07 Story Reboot badge counts.
   FIELD_MOVE_BADGES = {
-    :CUT       => 2,    # HM01, Briarwick Cutter's House, after Tamsin's badge (SPINE Rev 14)
-    :ROCKSMASH => 2,    # TM98, Brinecut miner (handed over at Badge 1, usable from Badge 2)
-    :FLASH     => 4,    # TM70, Rook Calder
-    :STRENGTH  => 5,    # HM04, Duneholt excavators
-    :SURF      => 6,    # HM03, Mirefen ferrymen
-    :FLY       => 8,    # HM02, Skyreach courier
-    :ROCKCLIMB => 10,   # TM100, Rimeholt ice-climbers (handler: 022_RockClimb.rb)
-    :WATERFALL => 11,   # HM05, Skyreach sky-river guides
-    :DIVE      => 15    # HM06, Cogsworth bathysphere works
+    :ROCKSMASH => 2,    # TM98, Brinecut miner (usable from Badge 2 Dorian)
+    :CUT       => 3,    # HM01, Briarwick Cutter's House, after Badge 3 Tamsin
+    :FLASH     => 5,    # TM70, Rook Calder (Badge 5 Darkened Lumen)
+    :STRENGTH  => 6,    # HM04, Duneholt excavators (Badge 6 Sahar)
+    :SURF      => 7,    # HM03, Mirefen ferrymen (Badge 7 Corvin)
+    :FLY       => 8,    # HM02, Ironreach Conclave courier (Badge 8 Brann)
+    :ROCKCLIMB => 10,   # TM100, Rimeholt ice-climbers (Badge 10 Anja)
+    :WATERFALL => 11,   # HM05, Skyreach sky-river guides (Badge 11 Odessa)
+    :DIVE      => 15    # HM06, Cogsworth bathysphere works (Badge 15 Magnus)
   }
 
   #-----------------------------------------------------------------------------
   # Level caps
   #-----------------------------------------------------------------------------
   LEVEL_CAPS_ENABLED       = true
-  FESTIVAL_CAP             = 90    # after Badge 18 and during the Festival bracket
-  FESTIVAL_FINALE_CAP      = 100   # after Prismfall::LevelCap.unlock_finale!
+  FESTIVAL_CAP             = 95    # after Badge 18 Sigrun (Cap 90 -> 95) and throughout the Festival bracket (Grand Final Lv 100 vs Cap 95!)
+  FESTIVAL_FINALE_CAP      = 100   # unlocked upon becoming Champion (Post-Game Cap 100!)
   SHOW_CAP_IN_PAUSE_MENU   = true  # info box in the pause menu
   SHOW_CAP_EXP_MESSAGE     = true  # "X is at the level cap" once per battle per Pokémon
   ANNOUNCE_CAP_ON_BADGE    = true  # Prismfall.award_badge shows the new cap
@@ -175,7 +175,7 @@ module Prismfall
   DEFAULT_STARTER_SLOT = 0
   # Replacement for a Mega Stone that has no counterpart for the swapped
   # species (nil = remove the item).
-  MEGA_STONE_FALLBACK_ITEM = :LIFEORB
+  MEGA_STONE_FALLBACK_ITEM = :EXPERTBELT
   # Slot order (SPINE, LOCKED): 0 = Grass, 1 = Fire, 2 = Water
   STARTER_SLOT_TYPES = [:GRASS, :FIRE, :WATER]
   # gen => [grass line, fire line, water line], each line = [stage 0, stage 1, stage 2]

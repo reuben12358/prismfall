@@ -750,3 +750,11 @@ BaseMoney = 60
 Name = Pokémon Trainer
 Gender = Female
 BaseMoney = 60
+
+#-------------------------------
+[RIVAL_KESTREL_YOUNG]
+Name = Wayfarer
+Gender = Male
+BaseMoney = 60
+BattleBGM = Battle - Kestrel
+VictoryBGM = Victory - Festival

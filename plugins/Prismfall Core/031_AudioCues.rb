@@ -29,7 +29,8 @@ module Prismfall
       :field_shatter => ["Field Shatter"],
       :glass_quench  => ["Glass Quench"],
       :prism_swell   => ["Prism Arena Swell"],
-      :vs_lightning  => ["VS Cutin Lightning", "Vs sword"]
+      :vs_lightning  => ["VS Cutin Lightning", "Vs sword"],
+      :k5_fracture   => ["PF_K5_Memory_Fracture", "Flash"]
     }
     # Music (Audio/BGM).
     BGM = {
@@ -54,13 +55,18 @@ module Prismfall
       "Battle - Voss"           => "Battle Champion",
       "Battle - Cameo"          => "Battle Champion",
       "Battle - Ruin"           => "Battle Champion",
+      "Battle - Festival"       => "Battle Elite",
+      "Battle - Festival Final" => "Battle Champion",
       "War - Battlefield"       => "Battle trainer",
       "Battle - Boss"           => "Battle Elite",
       "Battle - Legendary"      => "Battle Elite",
       "Battle - Trainer"        => "Battle trainer",
       "Battle - Wild"           => "Battle wild",
-      "Victory - Sovereign"     => "Battle victory leader",
-      "Victory - Festival"      => "Battle victory leader"
+      "Victory - Sovereign"     => "B2W2 214 PWT Victor!",
+      "Victory - Festival"      => "B2W2 213 Winning in the PWT!",
+      "Festival - Highlights"   => "B2W2 212 PWT Final Round!",
+      "Ending - Homecoming"     => "Hall of Fame",
+      "Ending - Ruin"           => "Cave"
     }
     BGM_PATH_PREFIX = "../../Audio/BGM/"   # how the victory getters hand their file to the ME channel
     SE_VOLUME = 90

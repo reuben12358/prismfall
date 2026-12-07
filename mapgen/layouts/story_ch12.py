@@ -316,7 +316,7 @@ RAID = [   # autorun, the stair down 746 -> 745 -> 325; V133 6 -> 7
     P('MARCHETTI', 'neutral', "Professor Larch. Warden Gale. And our Fellowship guest.", '', 'Marchetti (raid)'),
     N('Marchetti', "Good. Everyone I wanted, in one room."),
     N('Marchetti', "Nobody is under arrest. You're all under protection."),
-    N('Marchetti', "A Hollow bomb has just destroyed public infrastructure, and the Directorate's first duty is your safety."),
+    N('Marchetti', "A Hollow Plate Splitter has just destroyed public infrastructure, and the Directorate's first duty is your safety."),
     P('LARCH', 'angry', "A Hollow— You did that. Your people did that.", '', 'Larch (raid)'),
     P('MARCHETTI', 'neutral', "Professor. You'll want to be careful what you say in front of witnesses.", '', 'Marchetti (raid)'),
     N('Marchetti', "It's all being written down."),

@@ -865,7 +865,7 @@ LETTER = [
     {'wait': 20}, S('pfm_emote("Gale Post Clerk", 3)'), S('pfm_face("Gale Post Clerk", :player)'),
     N('Gale Post Clerk', "\\PN? Letter for you."),
     S('pbSEPlay("GUI menu open", 60, 80)'), {'wait': 16},
-    "\\c[3]My sledges are in the bazaar, under the green awnings. Food or harpoon-guns, I haven't decided what goes on them, and I want you to walk them through the steam-glass into Skaldfast, because nobody shoots the Unimprinted.",
+    "\\c[3]My sledges are in the bazaar, under the green awnings. Food or Frost-Plate battle shards, I haven't decided what goes on them, and I want you to walk them through the steam-glass into Skaldfast, because nobody strikes the Unimprinted.",
     "\\c[3]The caravan-mothers lead us out at first light. Come if you're coming. — M.",
     {'selfswitch': ['A', True]}]
 

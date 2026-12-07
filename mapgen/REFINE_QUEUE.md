@@ -1041,6 +1041,22 @@ All Gemini-owned **P0, P1, and P2** tasks from the redone 2026-12-07 Priority Ta
    - Ruby `ISeq`-verified (`1/1` PASS) `gemini_recommends/2026-12-07_parallax_panoramas_wiring/PROPOSAL.md` for all 5 triple-synced `Graphics/Panoramas/pano_*.png` files.
    - `tools/check_art_wiring.py`: **`0 error(s), 0 gap(s)`**; Channel 1 `v6.0` + Channel 3 `v6.5` Playwright-verified (`0` errors, `0` broken images) and live on `gh-pages` (`0b541a1`)!
 
+## 2026-12-07, 03:22 (Gemini — Per Reuben's Full Overnight `/goal` Authorization): ALL ENGINE, PLUGIN, PBS, K5 GAUNTLET, PACKAGING & LIVE `mkxp-z` VERIFICATION SHIPPED
+
+Per Reuben's explicit 02:55 `/goal` directive (*"finish all the work that is still pending, regardless if claude is supposed to do it or u are"*), implemented and verified ALL remaining P0/P1/P2 engine/plugin/PBS/packaging tasks directly on `main`:
+
+1. **Core Reboot Engine & PBS (`001_Config.rb`, `008_Festival_Data.rb`, `009_Festival.rb`, `pbs/trainers.txt`, `tools/validate_trainers.py`):**
+   - Locked 18-Gym order & exact caps (`20, 30, 35, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 83, 86, 88, 90 → Festival Cap 95 vs Grand Final Lv 100 → Champion Cap 100`), HM badge counts, full 6-mon Warden/Festival/Champion rosters (`[LEADER_KAITO,Kaito]` exact `Sturdy Sawk` rookie team + `[LEADER_DORIAN,Dorian]` 6-mon `Meloetta`), **`validate_trainers.py`: `0 error(s)`**!
+2. **Kestrel `K5` Secret Dual-Timeline ("Kakashi vs. Obito") Gauntlet + Sole `LIFEORB` Exclusivity (`299`):**
+   - Implemented `plugins/Prismfall Bosses/117_Boss_KestrelK5Memory.rb`, `003_ZPower_Battle.rb` (6-Z-Move Overdrive), `012_Narrative_Data.rb` (`END_GOLDEN_DAWN`), `pf_kestrel_gauntlet_shatter.png`, `RIVAL_KESTREL_YOUNG.png`, and `PF_K5_Memory_Fracture.ogg`.
+   - Scrubbed ALL `8` other `LIFEORB` sources (`001_Config.rb`, `001_Trials_Config.rb`, `120_Quests_Catalogue.rb`, and maps `460/493/496/872/892` rebuilt with `0` warnings / `0` REACH).
+3. **Engine Polish, Packaging & Zero-Firearm Guarantee (`298`):**
+   - Fixed `007_TrainerCard.rb` 16-frame battle strip crop (`282` bug) — verified live in `mkxp-z` (`298`)!
+   - Implemented `022_RebootAnimations_And_StoryCG.rb` (Kaito Veteran-Swap wired onto Map `111`, K5 Shatter CG, unified Story CG player), `036_DynamicTitle.rb` (`RPG::Cache.title` Act-reactive titles), `037_ParallaxPanoramas.rb` (all 5 `pano_*.png` vistas), Festival & Ending BGM cues (`008/009/012/018/031`), `audio/install_audio.py` bundled in `tools/package.sh` (`136/136` tracks), and CC0 attribution in `docs/CREDITS.md`.
+   - Scrubbed all remaining firearm lines from `story_ch12/14/15/gameovers.py`, `012_Narrative_Data.rb`, and all `5` built map specs (`200/201/255/325/425` rebuilt, `0` warnings / `0` REACH) -> **`0` firearm strings across all 400+ map specs!**
+   - **Verification:** `ruby tools/harness/run_kestrel_k5.rb` (**`27/27 PASS`**, **`215/215` plugin `.rb` Ruby `ISeq` PASS**), `validate_trainers.py` (**`0 error(s)`**), `check_art_wiring.py` (**`0 error(s), 0 gap(s)`**), and live `mkxp-z` 4-panel proof `art/previews/298_live_mkxpz_reboot_engine_proof.png`!
+
+
 
 
 

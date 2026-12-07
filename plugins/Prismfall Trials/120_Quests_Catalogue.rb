@@ -254,7 +254,7 @@ stub.call(:AS_DRAGONSWORN, {
   :rank => 5, :points => 5, :rec_level => 83, :chapter => 19, :unlock => "badges >= 17", :tags => [:arena, :boss, :final_trial],
   :summary => "The highest brand in Ashkaar. Stand in the Dragon's Den and fight the Legate's own dragon while the legions watch.",
   :steps => { :ask => "Face the Legate on the Dragon's Den.", :sworn => "Take the oath, or refuse it." },
-  :reward => { :items => [[:LIFEORB, 1]] }, :touches => "DOMINAR_SWAYED flavour; Sigrun bond (she watches)",
+  :reward => { :items => [[:MUSCLEBAND, 1]] }, :touches => "DOMINAR_SWAYED flavour; Sigrun bond (she watches)",
   :design => "ASHKAAR_OFFICER Legate team ending in a boss Haxorus. Afterwards you're offered the Dragonsworn oath (to the Dominar). Refusing is also honoured: 'Strength that won't kneel. Good.'"
 })
 

@@ -194,8 +194,8 @@ events:
     trigger: action
     commands:
     - {script: "bp = $game_variables[623].to_i\nprizes = [\n  [:ABILITYPATCH, \"Ability Patch\", 40],\n  [:ABILITYCAPSULE, \"Ability Capsule\", 20],\n  [:PPMAX, \"\
-        PP Max\", 15],\n  [:CHOICEBAND, \"Choice Band\", 20],\n  [:CHOICESPECS, \"Choice Specs\", 20],\n  [:CHOICESCARF, \"Choice Scarf\", 20],\n  [:LIFEORB, \"Life\
-        \ Orb\", 20],\n  [:FOCUSSASH, \"Focus Sash\", 15],\n  [:ASSAULTVEST, \"Assault Vest\", 20],\n  [:HEAVYDUTYBOOTS, \"Heavy-Duty Boots\", 20],\n  [:ADAMANTMINT,\
+        PP Max\", 15],\n  [:CHOICEBAND, \"Choice Band\", 20],\n  [:CHOICESPECS, \"Choice Specs\", 20],\n  [:CHOICESCARF, \"Choice Scarf\", 20],\n  [:EXPERTBELT, \"\
+        Expert Belt\", 20],\n  [:FOCUSSASH, \"Focus Sash\", 15],\n  [:ASSAULTVEST, \"Assault Vest\", 20],\n  [:HEAVYDUTYBOOTS, \"Heavy-Duty Boots\", 20],\n  [:ADAMANTMINT,\
         \ \"Adamant Mint\", 10],\n  [:MODESTMINT, \"Modest Mint\", 10],\n  [:JOLLYMINT, \"Jolly Mint\", 10],\n  [:TIMIDMINT, \"Timid Mint\", 10]\n]\ncmds = prizes.map\
         \ { |_id, nm, cost| _INTL(\"{1} ({2} BP)\", nm, cost) } + [_INTL(\"Leave\")]\nidx = pbMessage(_INTL(\"BP Exchange Clerk: Welcome! You hold {1} Spire BP. Trade\
         \ points for championship gear?\", bp), cmds, cmds.length)\nif idx >= 0 && idx < prizes.length\n  it, nm, cost = prizes[idx]\n  if bp < cost\n    pbMessage(_INTL(\"\
@@ -209,8 +209,8 @@ events:
   - trigger: action
     commands:
     - {script: "bp = $game_variables[623].to_i\nprizes = [\n  [:ABILITYPATCH, \"Ability Patch\", 40],\n  [:ABILITYCAPSULE, \"Ability Capsule\", 20],\n  [:PPMAX, \"\
-        PP Max\", 15],\n  [:CHOICEBAND, \"Choice Band\", 20],\n  [:CHOICESPECS, \"Choice Specs\", 20],\n  [:CHOICESCARF, \"Choice Scarf\", 20],\n  [:LIFEORB, \"Life\
-        \ Orb\", 20],\n  [:FOCUSSASH, \"Focus Sash\", 15],\n  [:ASSAULTVEST, \"Assault Vest\", 20],\n  [:HEAVYDUTYBOOTS, \"Heavy-Duty Boots\", 20],\n  [:ADAMANTMINT,\
+        PP Max\", 15],\n  [:CHOICEBAND, \"Choice Band\", 20],\n  [:CHOICESPECS, \"Choice Specs\", 20],\n  [:CHOICESCARF, \"Choice Scarf\", 20],\n  [:EXPERTBELT, \"\
+        Expert Belt\", 20],\n  [:FOCUSSASH, \"Focus Sash\", 15],\n  [:ASSAULTVEST, \"Assault Vest\", 20],\n  [:HEAVYDUTYBOOTS, \"Heavy-Duty Boots\", 20],\n  [:ADAMANTMINT,\
         \ \"Adamant Mint\", 10],\n  [:MODESTMINT, \"Modest Mint\", 10],\n  [:JOLLYMINT, \"Jolly Mint\", 10],\n  [:TIMIDMINT, \"Timid Mint\", 10]\n]\ncmds = prizes.map\
         \ { |_id, nm, cost| _INTL(\"{1} ({2} BP)\", nm, cost) } + [_INTL(\"Leave\")]\nidx = pbMessage(_INTL(\"BP Exchange Clerk: Welcome! You hold {1} Spire BP. Trade\
         \ points for championship gear?\", bp), cmds, cmds.length)\nif idx >= 0 && idx < prizes.length\n  it, nm, cost = prizes[idx]\n  if bp < cost\n    pbMessage(_INTL(\"\

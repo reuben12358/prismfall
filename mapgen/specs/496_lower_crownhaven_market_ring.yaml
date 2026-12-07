@@ -114,8 +114,8 @@ events:
     commands:
     - {script: 'pbMessage(_INTL(''Outfitter: Championship-grade Held Items inspected for the Prism Arena! Outfit your team for victory.''))
 
-        pbPokemonMart([:CHOICEBAND, :CHOICESPECS, :CHOICESCARF, :LIFEORB, :LEFTOVERS, :FOCUSSASH, :ASSAULTVEST, :HEAVYDUTYBOOTS, :EVIOLITE, :EXPERTBELT, :ROCKYHELMET,
-        :WEAKNESSPOLICY, :LIGHTCLAY, :AIRBALLOON, :SAFETYGOGGLES, :FLAMEORB, :TOXICORB])'}
+        pbPokemonMart([:CHOICEBAND, :CHOICESPECS, :CHOICESCARF, :LEFTOVERS, :FOCUSSASH, :ASSAULTVEST, :HEAVYDUTYBOOTS, :EVIOLITE, :EXPERTBELT, :ROCKYHELMET, :WEAKNESSPOLICY,
+        :LIGHTCLAY, :AIRBALLOON, :SAFETYGOGGLES, :FLAMEORB, :TOXICORB])'}
 - type: event
   name: Vitamin and Mint Clerk
   at: [19, 32]

@@ -66,6 +66,11 @@ if [[ -d "$ROOT/art/out/Graphics/Portraits" ]]; then
   mkdir -p "$OUT/Graphics/Portraits" && cp "$ROOT"/art/out/Graphics/Portraits/*.png "$OUT/Graphics/Portraits/"
 fi
 
+# Audio: bundle all staged Prismfall BGM / SE / BGS / ME tracks via audio/install_audio.py
+if [[ -f "$ROOT/audio/install_audio.py" ]]; then
+  python3 -I "$ROOT/audio/install_audio.py" "$OUT"
+fi
+
 # Docs
 cp "$ROOT"/design/*.md "$OUT/Design/" 2>/dev/null || true
 cp "$ROOT"/design/*.json "$OUT/Design/" 2>/dev/null || true

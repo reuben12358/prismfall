@@ -155,7 +155,7 @@ module Prismfall
       :NADIR   => { 2 => { :items => [[:BLACKSLUDGE, 1]] }, 3 => { :items => [[:TM12, 1]] },
                     4 => { :items => [[:EXPCANDYL, 2]] }, 5 => { :items => [[:EXPCANDYXL, 2]] } },
       :ASHKAAR => { 2 => { :items => [[:CHARCOAL, 1]] }, 3 => { :items => [[:FLAMEORB, 1]] },
-                    4 => { :pokemon => :AS_RANK_DEINO, :badges => 6 }, 5 => { :items => [[:LIFEORB, 1]] } },
+                    4 => { :pokemon => :AS_RANK_DEINO, :badges => 6 }, 5 => { :items => [[:EXPERTBELT, 1]] } },
       :OSSARIA => { 2 => { :items => [[:SOFTSAND, 1]] }, 3 => { :items => [[:TM28, 1]] },
                     4 => { :items => [[:TELLURICSEED, 3]] }, 5 => { :items => [[:ABILITYCAPSULE, 1]] } },
       :ANTUMBRA => { 2 => { :items => [[:SPELLTAG, 1]] }, 3 => { :items => [[:TM48, 1]] },

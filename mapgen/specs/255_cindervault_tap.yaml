@@ -320,7 +320,7 @@ events:
           route: [turn_up]
           wait: true
       - anim: [Larch, 3]
-      - '\pf[LARCH,shocked]Larch: The bomb was never the problem. The tap''s still drawing. It''s still going UP.'
+      - '\pf[LARCH,shocked]Larch: The Splitter was never the problem. The tap''s still drawing. It''s still going UP.'
       - '\pf[QUENT,happy]Quent: Dampers, then! Help me fit them and we''re done by supper!'
       - '\pf[WICK,neutral]Wick: Or help me open the channels and we''re done by supper, and nobody''s done anything to the mountain it didn''t ask for.'
       - raw:

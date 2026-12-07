@@ -394,7 +394,7 @@ def build_872():
     ))
 
     # Spine Collectibles
-    E.append(CC._visible_item((94, 46), 'LIFEORB', 'Item Life Orb'))                 # Rib-Cave Alcove!
+    E.append(CC._visible_item((94, 46), 'CLEARAMULET', 'Item Clear Amulet'))        # Rib-Cave Alcove!
     E.append(CC._visible_item((16, 15), 'DRAGONFANG', 'Item Dragon Fang'))           # NW Spine Crest!
     E.append(CC._visible_item((95, 29), 'MAXREVIVE', 'Item Max Revive'))             # East Roost-Pole Overlook!
     E.append(CC._hidden_item((34, 46), 'ELEMENTALSEED', 'Hidden Elemental Seed'))    # West of Hot Spring!

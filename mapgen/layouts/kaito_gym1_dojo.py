@@ -163,11 +163,16 @@ def build_111():
                    ]}],
     })
 
-    # Warden Kaito Ren (Gym 1 — Fighting, Cap 20, Veteran-Swap Animation hook!)
+    # Warden Kaito Ren (Gym 1 — Fighting, Cap 20, 5-Ball Veteran-Swap Animation + Gym 1 Battle!)
     kaito_rb = (
-        'if $player && $player.badge_count == 0\n'
+        'if $player && !Prismfall.has_badge?(1)\n'
         '  pbMessage(_INTL("\\\\pf[KAITO,neutral]Kaito: Zero seals. You don\'t temper new iron under a master\'s hammer."))\n'
         '  pbMessage(_INTL("\\\\pf[KAITO,neutral]Kaito: Five veterans step back. Five young trainees step in — except Sawk. He wants to see if you stand back up."))\n'
+        '  PrismfallCutscenes.kaito_veteran_swap(@event_id) if defined?(PrismfallCutscenes) && PrismfallCutscenes.respond_to?(:kaito_veteran_swap)\n'
+        '  if Prismfall.gym_battle(1, lose_text: "Good stance! You stood right back up — that\'s what counts.")\n'
+        '    pbMessage(_INTL("\\\\pf[KAITO,happy]Kaito: Well fought, challenger! Even Riolu couldn\'t take its eyes off your Aura."))\n'
+        '    Prismfall.award_badge(1)\n'
+        '  end\n'
         'else\n'
         '  pbMessage(_INTL("\\\\pf[KAITO,neutral]Kaito: Good stance, challenger. Keep standing up — you\'re going to need it on the road north."))\n'
         'end'

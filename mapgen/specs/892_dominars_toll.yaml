@@ -254,9 +254,9 @@ events:
   after: 'Ember-Rider Ashild: Definitely grit. Walk safe across the Leach!'
   rules: ['setBattleRule("field", :MOUNTAIN)']
 - type: item
-  name: Item Life Orb
+  name: Item Expert Belt
   at: [13, 50]
-  item: LIFEORB
+  item: EXPERTBELT
   hidden: false
 - type: item
   name: Item Dragon Fang

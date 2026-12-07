@@ -620,7 +620,7 @@ def build_892():
     ))
 
     # Visible & Hidden Mountain Treasures
-    E.append(CC._visible_item((13, 50), 'LIFEORB', 'Item Life Orb'))          # Reward across SW Gorge Bridge!
+    E.append(CC._visible_item((13, 50), 'EXPERTBELT', 'Item Expert Belt'))    # Reward across SW Gorge Bridge!
     E.append(CC._visible_item((75, 16), 'DRAGONFANG', 'Item Dragon Fang'))    # NE Cavalry Spur treasure!
     E.append(CC._visible_item((82, 36), 'MAXREVIVE', 'Item Max Revive'))      # East Fortress Bastion nook!
     E.append(CC._hidden_item((15, 29), 'ELEMENTALSEED', 'Hidden Elemental Seed'))

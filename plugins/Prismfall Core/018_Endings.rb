@@ -61,6 +61,10 @@ module Prismfall
       pbCommonEvent(data[:common_event]) if data[:common_event]
       roll = (credits.nil?) ? data[:credits] : credits
       no_postgame = Prismfall::Narrative::NO_POSTGAME_ENDINGS.include?(id)
+      if data[:bgm] && defined?(pbBGMPlay)
+        bgm = (defined?(Prismfall::AudioCue) ? Prismfall::AudioCue.bgm_name(data[:bgm]) : data[:bgm]) || data[:bgm]
+        pbBGMPlay(bgm) rescue nil
+      end
       if roll
         self.title_after_credits = no_postgame
         $scene = Scene_Credits.new

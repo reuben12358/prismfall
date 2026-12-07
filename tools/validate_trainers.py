@@ -59,43 +59,43 @@ MANUAL_PREVO = {"KINGAMBIT": "BISHARP", "ANNIHILAPE": "PRIMEAPE", "FARIGIRAF": "
                 "BASCULEGION": "BASCULIN"}
 
 # --- SPINE data (LOCKED) ------------------------------------------------------
-# gym number -> (trainer type, trainer name, level cap)
+# gym number -> (trainer type, trainer name, level cap) — 2026-12-07 Story Reboot LOCKED
 WARDENS = OrderedDict([
-    (1, ("LEADER_DORIAN", "Dorian", 15)),     # SPINE Rev 14: Saltmere / Briarwick swapped
-    (2, ("LEADER_TAMSIN", "Tamsin", 19)),
-    (3, ("LEADER_MARISOL", "Marisol", 23)),
-    (4, ("LEADER_ROOK", "Rook", 27)),
-    (5, ("LEADER_SAHAR", "Sahar", 31)),
-    (6, ("LEADER_CORVIN", "Corvin", 35)),
-    (7, ("LEADER_BRANN", "Brann", 39)),
-    (8, ("LEADER_KAITO", "Kaito", 43)),
-    (9, ("LEADER_JUNO", "Juno", 47)),       # J3: rival-versioned (30/31/32)
-    (10, ("LEADER_ANJA", "Anja", 51)),
-    (11, ("LEADER_ODESSA", "Odessa", 55)),
-    (12, ("LEADER_ILSA", "Ilsa", 59)),
-    (13, ("LEADER_BASTIAN", "Bastian", 63)),
-    (14, ("LEADER_YSOLDE", "Ysolde", 67)),
-    (15, ("LEADER_MAGNUS", "Magnus", 71)),
-    (16, ("LEADER_NYX", "Nyx", 75)),
-    (17, ("LEADER_CELESTINE", "Celestine", 80)),
-    (18, ("LEADER_SIGRUN", "Sigrun", 85)),
+    (1, ("LEADER_KAITO", "Kaito", 20)),
+    (2, ("LEADER_DORIAN", "Dorian", 30)),
+    (3, ("LEADER_TAMSIN", "Tamsin", 35)),
+    (4, ("LEADER_MARISOL", "Marisol", 40)),
+    (5, ("LEADER_ROOK", "Rook", 44)),
+    (6, ("LEADER_SAHAR", "Sahar", 48)),
+    (7, ("LEADER_CORVIN", "Corvin", 52)),
+    (8, ("LEADER_BRANN", "Brann", 56)),
+    (9, ("LEADER_JUNO", "Juno", 60)),       # J3: rival-versioned (30/31/32)
+    (10, ("LEADER_ANJA", "Anja", 64)),
+    (11, ("LEADER_ODESSA", "Odessa", 68)),
+    (12, ("LEADER_ILSA", "Ilsa", 72)),
+    (13, ("LEADER_BASTIAN", "Bastian", 76)),
+    (14, ("LEADER_YSOLDE", "Ysolde", 80)),
+    (15, ("LEADER_MAGNUS", "Magnus", 83)),
+    (16, ("LEADER_NYX", "Nyx", 86)),
+    (17, ("LEADER_CELESTINE", "Celestine", 88)),
+    (18, ("LEADER_SIGRUN", "Sigrun", 90)),
 ])
 # Rival battle -> (trainer type, name, max allowed level on Standard/Hard)
 RIVAL_BATTLES = OrderedDict([
     (("RIVAL_KESTREL", 1), ("Kestrel", 7)),
-    (("RIVAL_KESTREL", 2), ("Kestrel", 23)),
-    (("RIVAL_KESTREL", 3), ("Kestrel", 35)),
-    (("RIVAL_KESTREL", 4), ("Kestrel", 43)),
-    (("RIVAL_KESTREL", 5), ("Kestrel", 55)),
-    (("RIVAL_KESTREL", 6), ("Kestrel", 67)),
-    (("RIVAL_KESTREL", 7), ("Kestrel", 80)),
-    (("RIVAL_KESTREL", 8), ("Kestrel", 94)),
-    (("RIVAL_KESTREL", 9), ("Kestrel", 94)),    # Festival SF variant "Kestrel (Fallen)"
-    (("RIVAL_JUNO", 1), ("Juno", 15)),          # Saltmere, before Gym 1 since SPINE Rev 14
-    (("RIVAL_JUNO", 2), ("Juno", 35)),
-    (("LEADER_JUNO", 3), ("Juno", 47)),     # J3 is the Gym 9 Warden battle
-    (("RIVAL_JUNO", 4), ("Juno", 90)),
-    (("RIVAL_JUNO", 5), ("Juno", 51)),          # Ch11 tag-battle partner (the Thaw)
+    (("RIVAL_KESTREL", 2), ("Kestrel", 40)),
+    (("RIVAL_KESTREL", 3), ("Kestrel", 52)),
+    (("RIVAL_KESTREL", 4), ("Kestrel", 60)),
+    (("RIVAL_KESTREL", 5), ("Kestrel", 72)),
+    (("RIVAL_KESTREL", 6), ("Kestrel", 84)),
+    (("RIVAL_KESTREL", 7), ("Kestrel", 92)),
+    (("RIVAL_KESTREL", 8), ("Kestrel", 95)),
+    (("RIVAL_KESTREL", 9), ("Kestrel", 95)),    # Festival SF variant "Kestrel (Fallen)"
+    (("RIVAL_JUNO", 1), ("Juno", 30)),
+    (("RIVAL_JUNO", 2), ("Juno", 54)),
+    (("LEADER_JUNO", 3), ("Juno", 60)),     # J3 is the Gym 9 Warden battle
+    (("RIVAL_JUNO", 4), ("Juno", 95)),
+    (("RIVAL_JUNO", 5), ("Juno", 64)),          # Ch11 tag-battle partner (the Thaw)
     (("RIVAL_JUNO", 7), ("Juno", 97)),          # Ch21 tag-battle partner (when Kestrel is Fallen)
 ])
 # A rival who fights beside the player (Core 006 Prismfall::Rival.partner_version): version = decade * 10 + 3 + slot,

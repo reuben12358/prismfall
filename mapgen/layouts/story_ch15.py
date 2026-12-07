@@ -122,10 +122,10 @@ CM, RUNNER = 'Caravan-mother (convoy)', 'Sled-runner (convoy)'
 SLEDGES_200 = ['Bazaar sledge %d' % i for i in range(1, 5)]
 LETTER = [
     se('GUI storage put down', 60, 130),                                         # a letter, handed over
-    '"Two cargoes in the bazaar. I bought both. Under the left tarps, food: grain, salt-fish, milk powder for the Skaldfast creche. Under the right, harpoon-guns from the Ebb yards."',
+    '"Two cargoes in the bazaar. I bought both. Under the left tarps, food: grain, salt-fish, milk powder for the Skaldfast creche. Under the right, Frost-Plate shards and Never-Melt Ice from the Ebb yards."',
     '"Skaldfast\'s walls hold three days on either. Not both: the sledges won\'t take both through the steam."',
     '"Whichever you walk in, I\'ll stand behind. Whichever you leave, my people sell back to the bazaar, and the caravan-mothers give it to the refugees here."',
-    '"Nobody shoots the Unimprinted. Prove it. — M."']
+    '"Nobody strikes the Unimprinted. Prove it. — M."']
 TO_THE_WALK = [S('pfm_set(:ch15_convoy, :walk)'), S('pfm_fade_out(20)'), to(930, 40, 16, 'left')]
 CONVOY = [
     IF('(pf_choice(:war_convoy) != nil)', [                                       # after a lost patrol: the convoy waits
@@ -140,7 +140,7 @@ CONVOY = [
     N('Sled-runner', "Captain Reyes says read it before you decide."),
     N('Sled-runner', "Then decide quick. Siege closes tonight."),
     *LETTER,
-    CH(["Walk the food in.", "Walk the guns in.", "I won't walk a war."], [
+    CH(["Walk the food in.", "Walk the Frost-Plate shards in.", "I won't walk a war."], [
         [S('pf_choose(:war_convoy, :relief)'),
          MV(RUNNER, ['turn_down', 'wait 12']), se('Anim/Wind1', 50, 130),         # uncovering the left tarps
          N('Sled-runner', "Milk powder. Fifty sacks of it."),

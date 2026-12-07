@@ -1249,7 +1249,7 @@ def build_493():
         '  [:CHOICEBAND, "Choice Band", 20],\n'
         '  [:CHOICESPECS, "Choice Specs", 20],\n'
         '  [:CHOICESCARF, "Choice Scarf", 20],\n'
-        '  [:LIFEORB, "Life Orb", 20],\n'
+        '  [:EXPERTBELT, "Expert Belt", 20],\n'
         '  [:FOCUSSASH, "Focus Sash", 15],\n'
         '  [:ASSAULTVEST, "Assault Vest", 20],\n'
         '  [:HEAVYDUTYBOOTS, "Heavy-Duty Boots", 20],\n'

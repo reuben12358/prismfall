@@ -259,7 +259,7 @@ events:
               - down
               wait: false
           - {wait: 24}
-          - {script: pf_warn("There are rifles behind the shield wall. They are pointed at the gap you are standing in.")}
+          - {script: pf_warn("Synchro-collared Magnezone and Inteleon are locked onto the gap behind the Bastiodon wall.")}
           - 'Courier: NOT YOU! Nyx said!'
           - choices: [Go back., Stand between them.]
             branches:
@@ -563,7 +563,7 @@ events:
               - down
               wait: false
           - {wait: 24}
-          - {script: pf_warn("There are rifles behind the shield wall. They are pointed at the gap you are standing in.")}
+          - {script: pf_warn("Synchro-collared Magnezone and Inteleon are locked onto the gap behind the Bastiodon wall.")}
           - 'Courier: NOT YOU! Nyx said!'
           - choices: [Go back., Stand between them.]
             branches:
@@ -867,7 +867,7 @@ events:
               - down
               wait: false
           - {wait: 24}
-          - {script: pf_warn("There are rifles behind the shield wall. They are pointed at the gap you are standing in.")}
+          - {script: pf_warn("Synchro-collared Magnezone and Inteleon are locked onto the gap behind the Bastiodon wall.")}
           - 'Courier: NOT YOU! Nyx said!'
           - choices: [Go back., Stand between them.]
             branches:
@@ -1171,7 +1171,7 @@ events:
               - down
               wait: false
           - {wait: 24}
-          - {script: pf_warn("There are rifles behind the shield wall. They are pointed at the gap you are standing in.")}
+          - {script: pf_warn("Synchro-collared Magnezone and Inteleon are locked onto the gap behind the Bastiodon wall.")}
           - 'Courier: NOT YOU! Nyx said!'
           - choices: [Go back., Stand between them.]
             branches:
@@ -1475,7 +1475,7 @@ events:
               - down
               wait: false
           - {wait: 24}
-          - {script: pf_warn("There are rifles behind the shield wall. They are pointed at the gap you are standing in.")}
+          - {script: pf_warn("Synchro-collared Magnezone and Inteleon are locked onto the gap behind the Bastiodon wall.")}
           - 'Courier: NOT YOU! Nyx said!'
           - choices: [Go back., Stand between them.]
             branches:
