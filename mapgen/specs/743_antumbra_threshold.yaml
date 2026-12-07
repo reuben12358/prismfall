@@ -271,12 +271,15 @@ events:
   name: Umbrella Hatenna
   at: [67, 16]
   pages:
+  - commands: []
+    story: trials_late
   - graphic: {sprite: Followers/HATENNA, dir: left}
     trigger: action
     move: fixed
     commands:
+    - {comment: 'Condition: quest_flag(:AN_UMBRELLA, :out) && !quest_done(:AN_UMBRELLA)'}
     - {se: Cries/HATENNA}
-    - Hatenna tucks its brim down to shut out the humming echoes of the Antumbra Threshold.
+    story: trials_late
 - type: trainer
   name: Psychic Thaddeus
   at: [22, 41]

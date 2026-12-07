@@ -1387,6 +1387,38 @@ Prismfall::Conditions::FUNCTIONS["map_built"] = mb_orig
 [160, 270, 279, 285].each { |n| $game_switches[n] = false }
 
 #-------------------------------------------------------------------------------
+section("12. Later quests on Gemini's maps (123_Quests_Late.rb): the umbrella on 743, Mother Gutter's Ledger on 423")
+#-------------------------------------------------------------------------------
+check("both cards are wired (no stubs); the Hatenna is registered; the priest's and the Abbess's keys exist with no rows yet",
+      [:AN_UMBRELLA, :NA_GUTTER_DEBTS].all? { |q| tr.get(q) && !tr.get(q)[:stub] } && em.exists?(:AN_HATENNA) &&
+      [:AN_GIMMIGHOUL_COINS, :ABBESS].all? { |k| Prismfall::Trials::Talk.exists?(k) && !tr.talk_ready?(k) },
+      [tr.get(:AN_GIMMIGHOUL_COINS) && tr.get(:AN_GIMMIGHOUL_COINS)[:stub], tr.get(:EL_TWILIGHT_CLOISTER) && tr.get(:EL_TWILIGHT_CLOISTER)[:stub]].inspect)
+badges9.call(10)
+check("the umbrella waits for 11 badges: his idle line, no scene", tr.state(:AN_UMBRELLA) == :locked && !tr.talk_ready?(:AN_UMBRELLA))
+otalk(:AN_UMBRELLA)
+badges9.call(11)
+$game_switches[773] = false
+otalk(:AN_UMBRELLA, ["Turn it inside out."])
+check("a wrong answer leaves it open (taken, still on :fix, no Hatenna)", tr.at?(:AN_UMBRELLA, :fix) && em.status(:AN_HATENNA) != :gifted, tr.state(:AN_UMBRELLA).to_s)
+otalk(:AN_UMBRELLA, ["Open it indoors."])
+hat = all_mons9.call.find { |pk| pk.isSpecies?(:HATENNA) }
+check("open it indoors: the Hatenna (Magic Bounce) is yours, the quest is done, the map's switch 773 is set",
+      tr.done?(:AN_UMBRELLA) && hat && hat.ability_id == :MAGICBOUNCE && em.status(:AN_HATENNA) == :gifted && $game_switches[773],
+      "#{tr.state(:AN_UMBRELLA)} #{hat ? [hat.level, hat.ability_id].inspect : 'no Hatenna'} S773=#{$game_switches[773].inspect}")
+otalk(:AN_UMBRELLA)
+check("afterwards he only chats (no second Hatenna)", all_mons9.call.count { |pk| pk.isSpecies?(:HATENNA) } == 1)
+# --- Mother Gutter's Ledger: the map's script starts and closes it (the same calls, in the same order) ---------
+badges9.call(15)
+money0 = $player.money
+check("the Ledger is on offer at 15 badges, off the boards", tr.state(:NA_GUTTER_DEBTS) == :available && !tr.get(:NA_GUTTER_DEBTS)[:board])
+pf_quest_start(:NA_GUTTER_DEBTS) if pf_quest_available?(:NA_GUTTER_DEBTS)
+check("pf_quest_start from her first talk: active", pf_quest_active?(:NA_GUTTER_DEBTS))
+pts0 = tr.points(:NADIR)
+pf_quest_complete(:NA_GUTTER_DEBTS) if pf_quest_active?(:NA_GUTTER_DEBTS)
+check("pf_quest_complete after her fight: done, Nadir points, and the card pays nothing itself (the map pays the $8000)",
+      tr.done?(:NA_GUTTER_DEBTS) && tr.points(:NADIR) == pts0 + 4 && $player.money == money0, "#{tr.state(:NA_GUTTER_DEBTS)} +#{tr.points(:NADIR) - pts0} $#{$player.money - money0}")
+
+#-------------------------------------------------------------------------------
 fails = RESULTS.reject { |r| r[1] }
 File.write(File.join(OUT, "transcript.txt"), "LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).\n" + TRANSCRIPT.join("\n") + "\n")
 report = ["# Prismfall Trials - headless test report", "",

@@ -56,6 +56,12 @@ def scan_built():
     return out
 
 
+def script_driven(q):
+    """True if the quest's own map starts and completes it from an event script (no TALK rows needed)."""
+    text = ''.join(open(f, encoding='utf-8').read() for f in glob.glob(os.path.join(MG, 'specs', '%s_*.yaml' % q.get('map'))))
+    return ('pf_quest_start(:%s)' % q['id']) in text and ('pf_quest_complete(:%s' % q['id']) in text
+
+
 def scan_specs():
     """map id -> set of TALK keys in its spec, plus the trial_overlay events and patches laid over it"""
     out = {}
@@ -124,7 +130,8 @@ def main():
             return 'designed'
         ks = (qk if qk is not None else q_keys).get(q['id'], set())
         if not ks:
-            return 'no events'
+            # a quest with no TALK key can still be run by its map's own script (pf_quest_start / pf_quest_complete)
+            return 'in maps (map script)' if script_driven(q) else 'no events'
         st = {k: key_state(k, scan) for k in ks}
         if all(v == 'built' for v in st.values()):
             return 'in maps'

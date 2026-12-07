@@ -908,6 +908,29 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
           "seen=#{$player.seen?(:WEEZING)} party=#{$player.party.map { |p| "#{p.species}#{p.form > 0 ? "_#{p.form}" : ''}" }.join(',')}")
     end
 
+    # Not a game over: "It Keeps the Rain In" on 743 (GO_KEYS=check_umbrella). Talk to the man: a wrong answer, then
+    # the right one. The Hatenna event beside him must be hidden before, shown while he talks, gone once it is yours.
+    def go_check_umbrella
+      g_new(743, 65, 19, 8, level: 60, badges: 11)
+      g_settle(1500)
+      hat = $game_map.events.values.find { |e| e.name == "Umbrella Hatenna" }
+      seen0 = hat ? hat.character_name : "NONE"
+      GoCap.picks = ["Turn it inside out."]
+      GoCap.fallback = :last
+      GoCap.rec_start
+      ok1 = g_go(65, 16, :use, 6000)
+      g_run(6000, 5) { g_idle? }
+      step1 = Prismfall::Trials.step(:AN_UMBRELLA)
+      GoCap.picks = ["Open it indoors."]
+      shown = false
+      ok2 = g_go(65, 16, :use, 6000)
+      g_run(9000, 2) { shown ||= (hat && !hat.character_name.to_s.empty?); g_idle? }
+      party = $player.party.map { |pk| pk.species.to_s }.join(",")
+      log("RESULT check_umbrella: reached=#{ok1}/#{ok2} hatenna_before='#{seen0}' step_after_wrong=#{step1.inspect} " \
+          "shown_during=#{shown} hatenna_after='#{hat ? hat.character_name : 'NONE'}' state=#{Prismfall::Trials.state(:AN_UMBRELLA)} " \
+          "S773=#{$game_switches[773]} party=#{party} boxes=#{$PokemonStorage.boxes.flat_map { |b| b.pokemon.compact }.map { |pk| pk.species.to_s }.join(',')} #{g_state}")
+    end
+
     # Ch17. 425 the second barricade, rebuilt (it was cut for a day): walk into the gap; the courier; "Pull free."; the
     # WARNING; "Stand between them."; Renn and Bray (auto-won: it changes nothing); the surge; the rifle.
     def go_into_the_line

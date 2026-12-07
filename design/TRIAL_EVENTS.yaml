@@ -778,3 +778,18 @@ maps:
        condition: "switch(160) && switch(270)"}
     - {name: Cradle, key: PG_NULL_CRADLE, near: "the cradle room", trigger: action, condition: "quest_step(:PG_TYPENULL) == :null"}
     - {name: Prototype bay, key: PG_NULL_ARCHIVE, near: "the archive", trigger: action, condition: "quest_step(:PG_TYPENULL) == :genesect"}
+  743:
+    name: Antumbra Threshold
+    events:
+    - {name: Man with Inverted Umbrella, key: AN_UMBRELLA, near: "by the pavilion eaves (65, 16), Gemini's event", sprite: "NPC 14", trigger: action,
+       note: "It Keeps the Rain In (11 badges): the Hatenna. Built: Gemini's event calls the key itself when Talk.exists?; its own lines were the stand-in."}
+  380:
+    name: Gravenmoor
+    events:
+    - {name: Synod Lantern-Priest, key: AN_GIMMIGHOUL_COINS, near: "by the collection plates (72, 20), Gemini's event", sprite: "trainer_CHANNELER", trigger: action,
+       note: "Nine Hundred and Ninety-Nine is still a stub (needs the coin trail and the chest on maps): the key has no rows, so he says Gemini's lines."}
+  440:
+    name: Gloaming
+    events:
+    - {name: Abbess of the Twilight Cloister, key: ABBESS, near: "at the Twilight Cloister (44, 12), Gemini's event", sprite: "NPC 22", trigger: action,
+       note: "The Twilight Cloister (EL_TWILIGHT_CLOISTER) is still a stub (needs seven chapels to walk): the key has no rows, so Gemini's short walk plays."}

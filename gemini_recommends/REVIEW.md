@@ -865,6 +865,33 @@ each beat plays. Gemini's own ids are not registered or aliased: each spanned tw
   in every size. The wiring list in the round-2 note stands; it is one change across PBS, Core 026, Cutscenes 014 /
   017, EBDX Bridge 010 and `story_early.py`, plus Reuben's word on a six-way choice in the intro.
 
+### `2026-12-06_map_audio_zero_warnings`, `2026-12-06_drip_nadir_loop_fix` — **ADOPTED 2026-12-06 late**
+- The 44 entries are in `design/MAP_AUDIO.yaml` (ids kept in order); `map_audio.py`: 490 maps, 0 warnings.
+- The three BGS files are in `audio/gemini_cc0/BGS/`. I measured them before copying: the level step across the loop
+  point is under 0.9 dB at 100 ms on all three (it was 3.4 to 4.6 dB), peaks at or under -2.1 dBFS. Your numbers hold.
+
+### `2026-12-06_sprint3b_m5_a3_and_flags` — **§5 DONE (checker: 0 errors, 0 warnings); §1 and §4 still open**
+- **Flags:** S960-S963 and V960-V965 are in `mapgen/flags.yaml` as `UV_*` (names from your events). Keep using the numbers.
+- **`AN_UMBRELLA` (743): wired.** `123_Quests_Late.rb` + `157_Talk_Late.rb`; your event hands over to it by itself. The
+  reward is the Hatenna (Lv 54, Magic Bounce), as designed, not the Spell Tag; the scene sets your switch 773 too.
+  **One change on your map:** "Umbrella Hatenna" at (67, 16) stood there from the start and stayed after it was given
+  away. `mapgen/layouts/story_trials_late.py` lays two pages over it: hidden, then shown from the quest flag `:out`
+  until the quest is done. Played in the engine: hidden before, appears when the umbrella opens, gone once it joins.
+- **`NA_GUTTER_DEBTS` (423): wired, no scenes.** Your script runs the whole quest and pays the reward, so the card has no
+  reward of its own (it would pay twice) and is rank 1 instead of 3: a card's rank is also a gate, and a locked card is
+  never started by `pf_quest_start`, so the player would have done the ledger with nothing in the log.
+- **`AN_GIMMIGHOUL_COINS` (380) and `ABBESS` (440): keys registered with no rows**, so `pf_trial_ready?` is false and your
+  lines keep playing. I did not wire them, because both need map work to be real:
+  - *The Twilight Cloister* is "walk seven dusk-chapels in silence; speaking sends you back to the first". 440 has one
+    chapel step. **Request:** seven chapels the player walks through in order (on 440 or a small map of its own), each
+    with a spot for one scene, and an eighth for Celestine. Tell me the coordinates and I wire `EL_TWILIGHT_CLOISTER`;
+    your three-question version at the Abbess stays until then.
+  - *Nine Hundred and Ninety-Nine* needs a coin trail across Antumbra and a chest. No Gimmighoul Coin is on any map
+    yet. I can lay those through `trial_overlay.py` once we agree where; propose spots if you have them.
+- **309:** my hook is gone, and so are the three pages it left on your "Alexandra" stub (it has your one Harbour Watcher
+  page again). Rename or drop the event whenever you like.
+- **§1 (223 roof terrace)** and **§4 (the 17 sprites)**: not done yet. Next on my list with your Chapter 16 pictures.
+
 ### `2026-12-06_rejuv_asset_compliance` — **ADOPTED; my side done 2026-12-06 late (bfb1d46c and the docs commit after it)**
 - **Done:** the three `FESTIVAL_` trainer types and 18 trainer blocks (and `cameos.py`, `validate_trainers.py`); the quests
   `NA_VENAM` and `IS_ALEXANDRA` with their talk rows, the three Fixed fishers on 309 (`trial_overlay.py`,

@@ -106,18 +106,19 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     | 
     | --- Turn 1 ---
     |   [Machoke 76/76 | Capsakid 52/52]
-    |   Machoke used Knock Off!
-    |     HP Capsakid (foe): 52 -> 4 / 52
-    |   The opposing Capsakid used Growth!
-    |     (anim: StatUp)
-    |   The opposing Capsakid's Attack rose!
-    |   The opposing Capsakid's Special Attack rose!
+    |   The opposing Capsakid used Bite!
+    |     HP Machoke (player): 76 -> 71 / 76
+    |   It's not very effective...
+    |   Machoke used Rock Tomb!
+    |     HP Capsakid (foe): 52 -> 2 / 52
+    |     (anim: StatDown)
+    |   The opposing Capsakid's Speed fell!
     |   (end of round)
     | 
     | --- Turn 2 ---
-    |   [Machoke 76/76 | Capsakid 4/52]
+    |   [Machoke 71/76 | Capsakid 2/52]
     |   Machoke used Knock Off!
-    |     HP Capsakid (foe): 4 -> 0 / 52
+    |     HP Capsakid (foe): 2 -> 0 / 52
     |   The opposing Capsakid fainted!
     |     xx fainted: Capsakid (foe)
     |   The crowd went wild for Machoke!
@@ -130,7 +131,10 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |     >> sent out (foe): Houndour Lv.20 [EARLYBIRD]
     | 
     | --- Turn 3 ---
-    |   [Machoke 76/76 | Houndour 52/52]
+    |   [Machoke 71/76 | Houndour 52/52]
+    |   The opposing Houndour used Bite!
+    |     HP Machoke (player): 71 -> 63 / 76
+    |   It's not very effective...
     |   Machoke used Rock Tomb!
     |     HP Houndour (foe): 52 -> 0 / 52
     |   It's super effective!
@@ -159,13 +163,13 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Machoke's Attack rose!
     | 
     | --- Turn 1 ---
-    |   [Machoke 76/76 | Salandit 54/54]
-    |   The opposing Salandit used Ember!
-    |     HP Machoke (player): 76 -> 63 / 76
-    |   Machoke used Low Sweep!
-    |   The pit erupted as Machoke pressed the attack!
+    |   [Machoke 63/76 | Salandit 54/54]
+    |   The opposing Salandit used Sweet Scent!
+    |     (anim: StatDown)
+    |   Machoke's evasiveness harshly fell!
+    |   Machoke used Rock Tomb!
     |     HP Salandit (foe): 54 -> 0 / 54
-    |   It's not very effective...
+    |   It's super effective!
     |   The opposing Salandit fainted!
     |     xx fainted: Salandit (foe)
     |   The crowd went wild for Machoke!
@@ -180,6 +184,21 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     | --- Turn 2 ---
     |   [Machoke 63/76 | Numel 59/59]
     |   Machoke used Rock Tomb!
+    |     HP Numel (foe): 59 -> 5 / 59
+    |     (anim: StatDown)
+    |   The opposing Numel's Speed fell!
+    |   The opposing Numel used Flame Wheel!
+    |   The crowd rallied behind the opposing Numel!
+    |     HP Machoke (player): 63 -> 43 / 76
+    |   (end of round)
+    | 
+    | --- Turn 3 ---
+    |   [Machoke 43/76 | Numel 5/59]
+    |   Ashkaar Officer Brakka used a Super Potion.
+    |     HP Numel (foe): 5 -> 59 / 59
+    |   The opposing Numel's HP was restored.
+    |   Machoke used Low Sweep!
+    |   The pit erupted as Machoke pressed the attack!
     |     HP Numel (foe): 59 -> 0 / 59
     |   The opposing Numel fainted!
     |     xx fainted: Numel (foe)
@@ -193,18 +212,14 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Ashkaar Officer Brakka sent out Fletchinder!
     |     >> sent out (foe): Fletchinder Lv.21 [FLAMEBODY]
     | 
-    | --- Turn 3 ---
-    |   [Machoke 63/76 | Fletchinder 62/62]
+    | --- Turn 4 ---
+    |   [Machoke 43/76 | Fletchinder 62/62]
     |   The opposing Fletchinder used Ember!
-    |     HP Machoke (player): 63 -> 41 / 76
-    |   A critical hit!
+    |     HP Machoke (player): 43 -> 33 / 76
     |   Machoke used Low Sweep!
     |   The pit erupted as Machoke pressed the attack!
     |     HP Fletchinder (foe): 62 -> 0 / 62
     |   It's not very effective...
-    |     [ability: Fletchinder (foe)'s Flame Body]
-    |     (anim: Burn)
-    |   Machoke was burned!
     |   The opposing Fletchinder fainted!
     |     xx fainted: Fletchinder (foe)
     |   The crowd went wild for Machoke!
@@ -231,13 +246,12 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Machoke's Attack rose!
     | 
     | --- Turn 1 ---
-    |   [Machoke 41/76 BURN | Cinderpaw 68/68]
-    |   The wild Cinderpaw used Work Up!
-    |     (anim: StatUp)
-    |   The wild Cinderpaw's Attack rose!
-    |   The wild Cinderpaw's Special Attack rose!
+    |   [Machoke 33/76 | Cinderpaw 68/68]
+    |   The wild Cinderpaw used Ember!
+    |     HP Machoke (player): 33 -> 19 / 76
     |   Machoke used Low Sweep!
     |   The pit erupted as Machoke pressed the attack!
+    |   The crowd rallied behind Machoke!
     |     HP Cinderpaw (foe): 68 -> 1 / 68
     |   It's super effective!
     |     (anim: StatDown)
@@ -248,22 +262,35 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |     (anim: StatUp)
     |   The wild Cinderpaw's Special Attack rose!
     |   (end of round)
-    |     (anim: Burn)
-    |     HP Machoke (player): 41 -> 37 / 76
-    |   Machoke was hurt by its burn!
     | 
     | --- Turn 2 ---
-    |   [Machoke 37/76 BURN | Cinderpaw 68/68]
-    |   Machoke used Low Sweep!
-    |   The pit erupted as Machoke pressed the attack!
+    |   [Machoke 19/76 | Cinderpaw 68/68]
+    |   The wild Cinderpaw used Ember!
+    |     HP Machoke (player): 19 -> 0 / 76
+    |   Machoke fainted!
+    |     xx fainted: Machoke (player)
+    |   The crowd went wild for the wild Cinderpaw!
+    |     (anim: StatUp)
+    |   The wild Cinderpaw's Special Attack rose!
+    |     [ability: Cinderpaw (foe)'s Moxie]
+    |     (anim: StatUp)
+    |   The wild Cinderpaw's Attack rose!
+    |   (end of round)
+    |   Use next Pokémon?  [auto: Yes]
+    |   You're in charge, Wartortle!
+    |     >> sent out (player): Wartortle Lv.23 [TORRENT]
+    | 
+    | --- Turn 3 ---
+    |   [Wartortle 67/67 | Cinderpaw 68/68]
+    |   Wartortle used Aqua Tail!
     |     HP Cinderpaw (foe): 68 -> 0 / 68
     |   It's super effective!
     |   The wild Cinderpaw fainted!
     |     xx fainted: Cinderpaw (foe)
-    |   The crowd went wild for Machoke!
+    |   The crowd went wild for Wartortle!
     |     (anim: StatUp)
-    |   Machoke's Attack rose!
-    |   Machoke is at the level cap (Lv. 23) and can't gain Exp. Points.
+    |   Wartortle's Attack rose!
+    |   Wartortle is at the level cap (Lv. 23) and can't gain Exp. Points.
     |   battle result code: 1
     |   (overworld message) Tester obtained Litleo!
     |   (overworld message) Cinderpaw shakes its smoking mane, looks at the crew, looks at you... and trots over to sit at your feet.
@@ -2984,23 +3011,19 @@ RESULT: player lost after 5 turn(s)
     |     >> sent out (player): Mightyena Lv.26 [QUICKFEET]
     | ## FIELD CHANGE: NONE -> BLEED
     |   Reality frays at the edges... The Bleed is spreading!
-    |   The Bleed convulses... echoes of the Hollow Cathedral tear through the battlefield!
-    |   The wild Corsola is at home among the restless dead.
-    |     (anim: StatUp)
-    |   The wild Corsola's Special Defense rose!
+    |   The Bleed convulses... echoes of the Flower Garden tear through the battlefield!
     | 
     | --- Turn 1 ---
     |   [Mightyena 80/80 | Corsola 68/68]
     |   Mightyena used Bite!
     |     HP Corsola (foe): 68 -> 19 / 68
     |   It's super effective!
-    |   The wild Corsola used Ancient Power!
-    |   The Bleed warped Ancient Power into something stronger!
-    |     HP Mightyena (player): 80 -> 64 / 80
+    |   The wild Corsola used Spite!
+    |   It reduced the PP of Mightyena's Bite by 4!
     |   (end of round)
     | 
     | --- Turn 2 ---
-    |   [Mightyena 64/80 | Corsola 19/68]
+    |   [Mightyena 80/80 | Corsola 19/68]
     |   Mightyena used Bite!
     |     HP Corsola (foe): 19 -> 0 / 68
     |   It's super effective!
@@ -3277,16 +3300,8 @@ RESULT: player lost after 5 turn(s)
   Crucible Herald: BOUT SIX! Rusk the Quiet! He hasn't said a word since the Pyre Road! Nobody's sure if that's an oath or a cold!
   Crucible Herald: BOUT SEVEN. The Legate's adjutant, Captain Corran. On the Den's own ground.
   Legate Varra Kosk: Corran fights the way Wyrmrest fights. Consider it a preview. Consider it a courtesy.
-  QUEST LOG: "Seven Bouts" Receive your brand from the Legate.
-  Crucible Herald: SEVEN! SEVEN FOR SEVEN! RING THE SAND!
-  Legate Varra Kosk: Seven bouts. No bag, no rest. And you didn't complain once, which I'm told is rarer than the winning.
-  Legate Varra Kosk: The Crucible's brand. Legion fighters will step aside for it on the Pyre Road. Some of them will want to fight you for it. Let them.
-  The Herald strikes the gong. Your brand goes up on the Wall of the Proven.
-  QUEST COMPLETE: "Seven Bouts"
-  You obtained a piece of Charcoal!
-  You put the piece of Charcoal in your Bag's Items pocket.
-  You obtained a Fire Stone!
-  You put the Fire Stone in your Bag's Items pocket.
+  Crucible Herald: DOWN! On the sand, honestly! The Crucible thanks the challenger!
+  Legate Varra Kosk: No shame in it. Some shame in it. The rite starts again from the first bout whenever you're ready.
     | talk CRUCIBLE_LEGATE
     | ====================
     |   (overworld message) Legate Varra Kosk: The Crucible's rite is seven bouts. Seven of the Legion, one after another, on the caldera floor.
@@ -3536,10 +3551,10 @@ RESULT: player lost after 5 turn(s)
     |   [Swampert 40/175 | Growlithe 94/94 | Garchomp 183/183 | Torkoal 104/104]
     |   Garchomp ignored orders!
     |   Garchomp used Crunch!
-    |     HP Growlithe (foe): 94 -> 33 / 94
+    |     HP Growlithe (foe): 94 -> 26 / 94
     |   Swampert used Surf!
-    |     HP Garchomp (player): 183 -> 116 / 183
-    |     HP Growlithe (foe): 33 -> 0 / 94
+    |     HP Garchomp (player): 183 -> 109 / 183
+    |     HP Growlithe (foe): 26 -> 0 / 94
     |     HP Torkoal (foe): 104 -> 0 / 104
     |   It's super effective on the opposing Growlithe!
     |   It's super effective on the opposing Torkoal!
@@ -3555,22 +3570,20 @@ RESULT: player lost after 5 turn(s)
     |     >> sent out (foe): Salazzle Lv.35 [CORROSION]
     | 
     | --- Turn 2 ---
-    |   [Swampert 40/175 | Salazzle 103/103 | Garchomp 116/183]
+    |   [Swampert 40/175 | Salazzle 103/103 | Garchomp 109/183]
     |   Garchomp ignored orders!
     |   Garchomp used Swords Dance!
     |     (anim: StatUp)
     |   Garchomp's Attack rose sharply!
-    |   The opposing Salazzle used Poison Fang!
-    |     HP Garchomp (player): 116 -> 111 / 183
-    |   It's not very effective...
-    |   Swampert is loafing around!
-    |   (end of round)
-    | 
-    | --- Turn 3 ---
-    |   [Swampert 40/175 | Salazzle 103/103 | Garchomp 111/183]
-    |   Garchomp ignored orders!
-    |   Garchomp used Dragon Claw!
+    |   The opposing Salazzle used Nasty Plot!
+    |     (anim: StatUp)
+    |   The opposing Salazzle's Special Attack rose sharply!
+    |   Swampert used Surf!
+    |     HP Garchomp (player): 109 -> 10 / 183
     |     HP Salazzle (foe): 103 -> 0 / 103
+    |   It's super effective on the opposing Salazzle!
+    | ## FIELD CHANGE: VOLCANIC -> ASHEN_WASTE
+    |   The magma was quenched! It set into black glass, and steam roars from every crack!
     |   The opposing Salazzle fainted!
     |     xx fainted: Salazzle (foe)
     |   You defeated Ember-Rider Ilka!
@@ -3591,42 +3604,87 @@ RESULT: player lost after 5 turn(s)
     | 
     | --- Turn 1 ---
     |   [Swampert 40/175 | Gabite 108/108]
-    |   The opposing Gabite used Dragon Breath!
-    |     HP Swampert (player): 40 -> 27 / 175
-    |     (anim: Paralysis)
-    |   Swampert is paralyzed! It may be unable to move!
-    |   Swampert pretended not to notice!
+    |   The opposing Gabite used Bite!
+    |     HP Swampert (player): 40 -> 25 / 175
+    |   Swampert flinched and couldn't move!
     |   (end of round)
     | 
     | --- Turn 2 ---
-    |   [Swampert 27/175 PARALYSIS | Gabite 108/108]
-    |   The opposing Gabite used Bulldoze!
-    |     HP Swampert (player): 27 -> 5 / 175
-    |     (anim: StatDown)
-    |   Swampert's Speed fell!
-    |   The ground heaves... the volcano is about to erupt!
-    |     HP Swampert (player): 5 -> 0 / 175
-    |   Swampert won't obey! It hurt itself in its confusion!
+    |   [Swampert 25/175 | Gabite 108/108]
+    |   The opposing Gabite used Bite!
+    |     HP Swampert (player): 25 -> 11 / 175
+    |   Swampert flinched and couldn't move!
+    |   (end of round)
+    | 
+    | --- Turn 3 ---
+    |   [Swampert 11/175 | Gabite 108/108]
+    |   The opposing Gabite used Dragon Breath!
+    |     HP Swampert (player): 11 -> 0 / 175
     |   Swampert fainted!
     |     xx fainted: Swampert (player)
     |   (end of round)
-    |   The volcano erupted!
-    |     HP Gabite (foe): 108 -> 101 / 108
-    |   Lava rained down around the opposing Gabite!
-    |   Go for it, Gyarados!
+    |   You're in charge, Gyarados!
     |     >> sent out (player): Gyarados Lv.50 [INTIMIDATE]
     |     [ability: Gyarados (player)'s Intimidate]
     |     (anim: StatDown)
     |   The opposing Gabite's Attack fell!
     | 
-    | --- Turn 3 ---
-    |   [Gyarados 170/170 | Gabite 101/108]
+    | --- Turn 4 ---
+    |   [Gyarados 170/170 | Gabite 108/108]
+    |   Gyarados is loafing around!
+    |   The opposing Gabite used Dragon Breath!
+    |     HP Gyarados (player): 170 -> 158 / 170
+    |   (end of round)
+    | 
+    | --- Turn 5 ---
+    |   [Gyarados 158/170 | Gabite 108/108]
+    |   Gyarados won't obey!
+    |   The opposing Gabite used Dragon Breath!
+    |     HP Gyarados (player): 158 -> 145 / 170
+    |     (anim: Paralysis)
+    |   Gyarados is paralyzed! It may be unable to move!
+    |   (end of round)
+    | 
+    | --- Turn 6 ---
+    |   [Gyarados 145/170 PARALYSIS | Gabite 108/108]
+    |   The opposing Gabite used Bite!
+    |     HP Gyarados (player): 145 -> 134 / 170
+    |   Gyarados pretended not to notice!
+    |   (end of round)
+    | 
+    | --- Turn 7 ---
+    |   [Gyarados 134/170 PARALYSIS | Gabite 108/108]
+    |   The opposing Gabite used Bite!
+    |     HP Gyarados (player): 134 -> 122 / 170
+    |   Gyarados flinched and couldn't move!
+    |   (end of round)
+    | 
+    | --- Turn 8 ---
+    |   [Gyarados 122/170 PARALYSIS | Gabite 108/108]
+    |   The opposing Gabite used Bite!
+    |     HP Gyarados (player): 122 -> 111 / 170
+    |   Gyarados won't obey!
+    |   (end of round)
+    | 
+    | --- Turn 9 ---
+    |   [Gyarados 111/170 PARALYSIS | Gabite 108/108]
+    |   The opposing Gabite used Bite!
+    |     HP Gyarados (player): 111 -> 101 / 170
+    |   Gyarados ignored orders!
+    |     (anim: Paralysis)
+    |   Gyarados is paralyzed! It can't move!
+    |   (end of round)
+    | 
+    | --- Turn 10 ---
+    |   [Gyarados 101/170 PARALYSIS | Gabite 108/108]
+    |   The opposing Gabite used Bite!
+    |     HP Gyarados (player): 101 -> 89 / 170
     |   Gyarados used Ice Fang!
     |   The ice melted before it could land...
-    |     HP Gabite (foe): 101 -> 0 / 108
+    |     HP Gabite (foe): 108 -> 0 / 108
     |   It's super effective!
     |     [ability: Gabite (foe)'s Rough Skin]
-    |     HP Gyarados (player): 170 -> 149 / 170
+    |     HP Gyarados (player): 89 -> 68 / 170
     |   Gyarados is hurt!
     |   The opposing Gabite fainted!
     |     xx fainted: Gabite (foe)
@@ -3636,83 +3694,28 @@ RESULT: player lost after 5 turn(s)
     |   Ashkaar Soldier Senna sent out Monferno!
     |     >> sent out (foe): Monferno Lv.36 [IRONFIST]
     | 
-    | --- Turn 4 ---
-    |   [Gyarados 149/170 | Monferno 105/105]
-    |   Gyarados won't obey!
+    | --- Turn 11 ---
+    |   [Gyarados 68/170 PARALYSIS | Monferno 105/105]
     |   The opposing Monferno used Flame Wheel!
     |   The opposing Monferno drew fire up from the magma!
-    |     HP Gyarados (player): 149 -> 134 / 170
+    |     HP Gyarados (player): 68 -> 51 / 170
     |   It's not very effective...
-    |   (end of round)
-    | 
-    | --- Turn 5 ---
-    |   [Gyarados 134/170 | Monferno 105/105]
-    |   Gyarados ignored orders!
-    |   Gyarados used Dragon Dance!
-    |     (anim: StatUp)
-    |   Gyarados's Attack rose!
-    |   Gyarados's Speed rose!
-    |   The opposing Monferno used Flame Wheel!
-    |   The opposing Monferno drew fire up from the magma!
-    |     HP Gyarados (player): 134 -> 117 / 170
-    |   It's not very effective...
-    |   (end of round)
-    | 
-    | --- Turn 6 ---
-    |   [Gyarados 117/170 | Monferno 105/105]
-    |   Gyarados ignored orders!
-    |   Gyarados used Ice Fang!
-    |   Gyarados's attack missed!
-    |   The opposing Monferno used Flame Wheel!
-    |   The opposing Monferno drew fire up from the magma!
-    |     HP Gyarados (player): 117 -> 102 / 170
-    |   It's not very effective...
-    |   (end of round)
-    | 
-    | --- Turn 7 ---
-    |   [Gyarados 102/170 | Monferno 105/105]
-    |   Gyarados turned away!
-    |   The opposing Monferno used Flame Wheel!
-    |   The opposing Monferno drew fire up from the magma!
-    |     HP Gyarados (player): 102 -> 87 / 170
-    |   It's not very effective...
-    |   (end of round)
-    | 
-    | --- Turn 8 ---
-    |   [Gyarados 87/170 | Monferno 105/105]
     |   Gyarados ignored orders!
     |   Gyarados used Ice Fang!
     |   The ice melted before it could land...
-    |     HP Monferno (foe): 105 -> 76 / 105
-    |   It's not very effective...
-    |   The opposing Monferno used Flame Wheel!
-    |   The opposing Monferno drew fire up from the magma!
-    |     HP Gyarados (player): 87 -> 70 / 170
+    |     HP Monferno (foe): 105 -> 83 / 105
     |   It's not very effective...
     |   (end of round)
     | 
-    | --- Turn 9 ---
-    |   [Gyarados 70/170 | Monferno 76/105]
-    |   Gyarados is loafing around!
-    |   The opposing Monferno used Flame Wheel!
-    |   The opposing Monferno drew fire up from the magma!
-    |     HP Gyarados (player): 70 -> 53 / 170
+    | --- Turn 12 ---
+    |   [Gyarados 51/170 PARALYSIS | Monferno 83/105]
+    |   The opposing Monferno used Power-Up Punch!
+    |     HP Gyarados (player): 51 -> 41 / 170
     |   It's not very effective...
-    |   (end of round)
-    | 
-    | --- Turn 10 ---
-    |   [Gyarados 53/170 | Monferno 76/105]
-    |   Gyarados turned away!
-    |   The opposing Monferno used Flame Wheel!
-    |   The opposing Monferno drew fire up from the magma!
-    |     HP Gyarados (player): 53 -> 36 / 170
-    |   It's not very effective...
-    |   (end of round)
-    | 
-    | --- Turn 11 ---
-    |   [Gyarados 36/170 | Monferno 76/105]
+    |     (anim: StatUp)
+    |   The opposing Monferno's Attack rose!
     |   Gyarados used Waterfall!
-    |     HP Monferno (foe): 76 -> 0 / 105
+    |     HP Monferno (foe): 83 -> 0 / 105
     |   It's super effective!
     |   The opposing Monferno fainted!
     |     xx fainted: Monferno (foe)
@@ -3733,19 +3736,1440 @@ RESULT: player lost after 5 turn(s)
     |   Magma churns across the battlefield!
     | 
     | --- Turn 1 ---
-    |   [Garchomp 111/183 | Shelgon 106/106]
+    |   [Garchomp 10/183 | Shelgon 106/106]
+    |   Garchomp used Dragon Claw!
+    |     HP Shelgon (foe): 106 -> 0 / 106
+    |   It's super effective!
+    |   The opposing Shelgon fainted!
+    |     xx fainted: Shelgon (foe)
+    |   Garchomp is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   (end of round)
+    |   Ashkaar Soldier Rusk is about to send out Pignite. Will you switch your Pokémon?  [auto: No]
+    |   Ashkaar Soldier Rusk sent out Pignite!
+    |     >> sent out (foe): Pignite Lv.36 [THICKFAT]
+    | 
+    | --- Turn 2 ---
+    |   [Garchomp 10/183 | Pignite 124/124]
     |   Garchomp ignored orders!
     |   Garchomp used Crunch!
-    |     HP Shelgon (foe): 106 -> 60 / 106
-    |   The opposing Shelgon used Headbutt!
-    |     HP Garchomp (player): 111 -> 95 / 183
+    |     HP Pignite (foe): 124 -> 83 / 124
+    |   It's not very effective...
+    |   The opposing Pignite used Heat Crash!
+    |   The opposing Pignite drew fire up from the magma!
+    |   The opposing Pignite crashed down like a lava bomb!
+    |     HP Garchomp (player): 10 -> 0 / 183
+    |   It's not very effective...
+    |   Garchomp fainted!
+    |     xx fainted: Garchomp (player)
+    |   (end of round)
+    |   Go for it, Gyarados!
+    |     >> sent out (player): Gyarados Lv.50 [INTIMIDATE]
+    |     [ability: Gyarados (player)'s Intimidate]
+    |     (anim: StatDown)
+    |   The opposing Pignite's Attack fell!
+    | 
+    | --- Turn 3 ---
+    |   [Gyarados 41/170 PARALYSIS | Pignite 83/124]
+    |   The opposing Pignite used Assurance!
+    |     HP Gyarados (player): 41 -> 27 / 170
+    |   Gyarados used Waterfall!
+    |     HP Pignite (foe): 83 -> 0 / 124
+    |   It's super effective!
+    |   The opposing Pignite fainted!
+    |     xx fainted: Pignite (foe)
+    |   Gyarados is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   You defeated Ashkaar Soldier Rusk!
+    |   ...
+    |   You got $1,728 for winning!
+    |   battle result code: 1
+    |   (overworld message) Crucible Herald: BOUT SEVEN. The Legate's adjutant, Captain Corran. On the Den's own ground.
+    |   (overworld message) Legate Varra Kosk: Corran fights the way Wyrmrest fights. Consider it a preview. Consider it a courtesy.
+    | 
+    | --- Battle start ---
+    |   field: DRAGONS_DEN | weather: None | terrain: None
+    |   You are challenged by Ashkaar Officer Corran!
+    |   Ashkaar Officer Corran sent out Dragonair!
+    |     >> sent out (foe): Dragonair Lv.37 [MARVELSCALE]
+    |   Go! Gyarados!
+    |     >> sent out (player): Gyarados Lv.50 [INTIMIDATE]
+    | ## FIELD CHANGE: NONE -> DRAGONS_DEN
+    |   Magma glows beneath a dragon's hoard... Ancient wyrms watch from the stone.
+    |     [ability: Gyarados (player)'s Intimidate]
+    |     (anim: StatDown)
+    |   The opposing Dragonair's Attack fell!
+    | 
+    | --- Turn 1 ---
+    |   [Gyarados 27/170 PARALYSIS | Dragonair 105/105]
+    |   Gyarados used Ice Fang!
+    |   The lair's heat sapped the cold...
+    |     HP Dragonair (foe): 105 -> 32 / 105
+    |   It's super effective!
+    |   Steam hisses from the cooling magma... (2 more)
+    |   The opposing Dragonair used Dragon Tail!
+    |   The ancient wyrms roared in answer to the opposing Dragonair!
+    |     HP Gyarados (player): 27 -> 0 / 170
+    |   A critical hit!
+    |   The wyrm statues' eyes begin to glow... (3 more)
+    |   Gyarados fainted!
+    |     xx fainted: Gyarados (player)
+    |   (end of round)
+    |   Just a little more! Hang in there, Lucario!
+    |     >> sent out (player): Lucario Lv.50 [STEADFAST]
+    | 
+    | --- Turn 2 ---
+    |   [Lucario 145/145 | Dragonair 32/105]
+    |   Lucario turned away!
+    |   The opposing Dragonair used Thunder Wave!
+    |     (anim: Paralysis)
+    |   Lucario is paralyzed! It may be unable to move!
+    |   (end of round)
+    | 
+    | --- Turn 3 ---
+    |   [Lucario 145/145 PARALYSIS | Dragonair 32/105]
+    |   Lucario ignored orders!
+    |   Lucario used Extreme Speed!
+    |     HP Dragonair (foe): 32 -> 0 / 105
+    |   The opposing Dragonair fainted!
+    |     xx fainted: Dragonair (foe)
+    |   Lucario is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   (end of round)
+    |   Ashkaar Officer Corran sent out Hakamo-o!
+    |     >> sent out (foe): Hakamo-o Lv.37 [BULLETPROOF]
+    | 
+    | --- Turn 4 ---
+    |   [Lucario 145/145 PARALYSIS | Hakamo-o 101/101]
+    |   The opposing Hakamo-o used Headbutt!
+    |     HP Lucario (player): 145 -> 134 / 145
+    |   It's not very effective...
+    |   Lucario won't obey!
+    |   (end of round)
+    | 
+    | --- Turn 5 ---
+    |   [Lucario 134/145 PARALYSIS | Hakamo-o 101/101]
+    |   The opposing Hakamo-o used Headbutt!
+    |     HP Lucario (player): 134 -> 124 / 145
+    |   It's not very effective...
+    |   Lucario is loafing around!
+    |   (end of round)
+    | 
+    | --- Turn 6 ---
+    |   [Lucario 124/145 PARALYSIS | Hakamo-o 101/101]
+    |   The opposing Hakamo-o used Headbutt!
+    |     HP Lucario (player): 124 -> 114 / 145
+    |   It's not very effective...
+    |     (anim: Paralysis)
+    |   Lucario is paralyzed! It can't move!
+    |   (end of round)
+    | 
+    | --- Turn 7 ---
+    |   [Lucario 114/145 PARALYSIS | Hakamo-o 101/101]
+    |   The opposing Hakamo-o used Headbutt!
+    |     HP Lucario (player): 114 -> 104 / 145
+    |   It's not very effective...
+    |   Lucario pretended not to notice!
+    |   (end of round)
+    | 
+    | --- Turn 8 ---
+    |   [Lucario 104/145 PARALYSIS | Hakamo-o 101/101]
+    |   The opposing Hakamo-o used Headbutt!
+    |     HP Lucario (player): 104 -> 92 / 145
+    |   It's not very effective...
+    |   Lucario ignored orders!
+    |   Lucario used Aura Sphere!
+    |     [ability: Hakamo-o (foe)'s Bulletproof]
+    |   It doesn't affect the opposing Hakamo-o...
+    |   (end of round)
+    | 
+    | --- Turn 9 ---
+    |   [Lucario 92/145 PARALYSIS | Hakamo-o 101/101]
+    |   The opposing Hakamo-o used Headbutt!
+    |     HP Lucario (player): 92 -> 81 / 145
+    |   It's not very effective...
+    |   Lucario used Flash Cannon!
+    |     HP Hakamo-o (foe): 101 -> 17 / 101
+    |   (end of round)
+    | 
+    | --- Turn 10 ---
+    |   [Lucario 81/145 PARALYSIS | Hakamo-o 17/101]
+    |   Lucario used Extreme Speed!
+    |     HP Hakamo-o (foe): 17 -> 0 / 101
+    |   The opposing Hakamo-o fainted!
+    |     xx fainted: Hakamo-o (foe)
+    |   (end of round)
+    |   Ashkaar Officer Corran sent out Magmar!
+    |     >> sent out (foe): Magmar Lv.38 [FLAMEBODY]
+    | 
+    | --- Turn 11 ---
+    |   [Lucario 81/145 PARALYSIS | Magmar 111/111]
+    |   The opposing Magmar used Fire Punch!
+    |   The magma-lit den blazed with Fire Punch!
+    |     HP Lucario (player): 81 -> 0 / 145
+    |   It's super effective!
+    |   Lucario fainted!
+    |     xx fainted: Lucario (player)
+    |   You have no more Pokémon that can fight!
+    |   You lost against Ashkaar Officer Corran!
+    |   You gave $4,000 to the winner...
+    |   battle result code: 2
+    |   (overworld message) Crucible Herald: DOWN! On the sand, honestly! The Crucible thanks the challenger!
+    |   (overworld message) Legate Varra Kosk: No shame in it. Some shame in it. The rite starts again from the first bout whenever you're ready.
+-- talk CRUCIBLE_LEGATE
+  Legate Varra Kosk: Back for the rite. From the first bout, then. The sand doesn't remember who it nearly beat.
+  Fight the seven bouts?
+  Crucible Herald: ON THE SAND! FROM ELOWEN, WITH A WARDEN'S BADGES AND NOBODY'S PAPERS: CHALLENGER \PN!
+  Crucible Herald: BOUT ONE! Recruit Orrin! He's been waiting all morning and he's said so, under oath, four times!
+  Crucible Herald: BOUT TWO! Legionnaire Tavi! Three years on the Pyre Road, and she's never once said she enjoyed it!
+  Crucible Herald: BOUT THREE! Hollen of the Slag Ward! The sand's warm now! Hollen's warmer!
+  Crucible Herald: BOUT FOUR, AND IT'S A DOUBLE! Ember-rider Ilka brings two at once! She says it's fair! It is, technically!
+  Crucible Herald: DOWN! On the sand, honestly! The Crucible thanks the challenger!
+  Legate Varra Kosk: No shame in it. Some shame in it. The rite starts again from the first bout whenever you're ready.
+    | talk CRUCIBLE_LEGATE
+    | ====================
+    |   (overworld message) Legate Varra Kosk: Back for the rite. From the first bout, then. The sand doesn't remember who it nearly beat.
+    |   (overworld message) Fight the seven bouts?
+    |   (overworld message) Crucible Herald: ON THE SAND! FROM ELOWEN, WITH A WARDEN'S BADGES AND NOBODY'S PAPERS: CHALLENGER \PN!
+    |   (overworld message) Crucible Herald: BOUT ONE! Recruit Orrin! He's been waiting all morning and he's said so, under oath, four times!
+    | 
+    | --- Battle start ---
+    |   field: VOLCANIC | weather: None | terrain: None
+    |   You are challenged by Ashkaar Soldier Orrin!
+    |   Ashkaar Soldier Orrin sent out Houndoom!
+    |     >> sent out (foe): Houndoom Lv.33 [FLASHFIRE]
+    |   Go! Swampert!
+    |     >> sent out (player): Swampert Lv.50 [TORRENT]
+    | ## FIELD CHANGE: NONE -> VOLCANIC
+    |   Magma churns across the battlefield!
+    |   The power of the opposing Houndoom's Fire-type moves rose!
+    | 
+    | --- Turn 1 ---
+    |   [Swampert 175/175 | Houndoom 102/102]
+    |   Swampert ignored orders!
+    |   Swampert used Earthquake!
+    |     HP Houndoom (foe): 102 -> 0 / 102
+    |   It's super effective!
+    |   The opposing Houndoom fainted!
+    |     xx fainted: Houndoom (foe)
+    |   The ground heaves... the volcano is about to erupt!
+    |   Swampert is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   (end of round)
+    |   The volcano erupted!
+    |     HP Swampert (player): 175 -> 164 / 175
+    |   Lava rained down around Swampert!
+    |   Ashkaar Soldier Orrin is about to send out Hariyama. Will you switch your Pokémon?  [auto: No]
+    |   Ashkaar Soldier Orrin sent out Hariyama!
+    |     >> sent out (foe): Hariyama Lv.33 [THICKFAT]
+    | 
+    | --- Turn 2 ---
+    |   [Swampert 164/175 | Hariyama 147/147]
+    |   Swampert ignored orders!
+    |   Swampert used Surf!
+    |     HP Hariyama (foe): 147 -> 28 / 147
+    |   Steam roars up from the cooling magma... (1 more)
+    |   The opposing Hariyama used Force Palm!
+    |     HP Swampert (player): 164 -> 138 / 175
+    |     (anim: Paralysis)
+    |   Swampert is paralyzed! It may be unable to move!
+    |   (end of round)
+    | 
+    | --- Turn 3 ---
+    |   [Swampert 138/175 PARALYSIS | Hariyama 28/147]
+    |   Swampert ignored orders!
+    |   Swampert used Ice Beam!
+    |   The ice melted before it could land...
+    |     HP Hariyama (foe): 28 -> 7 / 147
+    |   The opposing Hariyama used Vital Throw!
+    |     HP Swampert (player): 138 -> 107 / 175
+    |   (end of round)
+    | 
+    | --- Turn 4 ---
+    |   [Swampert 107/175 PARALYSIS | Hariyama 7/147]
+    |     (anim: Paralysis)
+    |   Swampert is paralyzed! It can't move!
+    |   The opposing Hariyama used Vital Throw!
+    |     HP Swampert (player): 107 -> 80 / 175
+    |   (end of round)
+    | 
+    | --- Turn 5 ---
+    |   [Swampert 80/175 PARALYSIS | Hariyama 7/147]
+    |   The opposing Hariyama used Knock Off!
+    |     HP Swampert (player): 80 -> 62 / 175
+    |   Swampert used Surf!
+    |     HP Hariyama (foe): 7 -> 0 / 147
+    | ## FIELD CHANGE: VOLCANIC -> ASHEN_WASTE
+    |   The magma was quenched! It set into black glass, and steam roars from every crack!
+    |   The opposing Hariyama fainted!
+    |     xx fainted: Hariyama (foe)
+    |   You defeated Ashkaar Soldier Orrin!
+    |   Waited all morning for that. Worth it. Honestly.
+    |   You got $1,584 for winning!
+    |   battle result code: 1
+    |   (overworld message) Crucible Herald: BOUT TWO! Legionnaire Tavi! Three years on the Pyre Road, and she's never once said she enjoyed it!
+    | 
+    | --- Battle start ---
+    |   field: VOLCANIC | weather: None | terrain: None
+    |   You are challenged by Ashkaar Soldier Tavi!
+    |   Ashkaar Soldier Tavi sent out Ponyta!
+    |     >> sent out (foe): Ponyta Lv.34 [FLASHFIRE]
+    |   Go! Swampert!
+    |     >> sent out (player): Swampert Lv.50 [TORRENT]
+    | ## FIELD CHANGE: NONE -> VOLCANIC
+    |   Magma churns across the battlefield!
+    |   The power of the opposing Ponyta's Fire-type moves rose!
+    | 
+    | --- Turn 1 ---
+    |   [Swampert 63/176 PARALYSIS | Ponyta 88/88]
+    |   The opposing Ponyta used Stomp!
+    |     HP Swampert (player): 63 -> 51 / 176
+    |   Swampert ignored orders!
+    |   Swampert used Protect!
+    |   But it failed!
     |   (end of round)
     | 
     | --- Turn 2 ---
-    |   [Garchomp 95/183 | Shelgon 60/106]
+    |   [Swampert 51/176 PARALYSIS | Ponyta 88/88]
+    |   The opposing Ponyta used Stomp!
+    |     HP Swampert (player): 51 -> 39 / 176
+    |   Swampert won't obey!
+    |   (end of round)
+    | 
+    | --- Turn 3 ---
+    |   [Swampert 39/176 PARALYSIS | Ponyta 88/88]
+    |   The opposing Ponyta used Stomp!
+    |     HP Swampert (player): 39 -> 26 / 176
+    |   Swampert pretended not to notice!
+    |   (end of round)
+    | 
+    | --- Turn 4 ---
+    |   [Swampert 26/176 PARALYSIS | Ponyta 88/88]
+    |   The opposing Ponyta used Flame Wheel!
+    |   The opposing Ponyta drew fire up from the magma!
+    |     HP Swampert (player): 26 -> 8 / 176
+    |   It's not very effective...
+    |     (anim: Paralysis)
+    |   Swampert is paralyzed! It can't move!
+    |   (end of round)
+    | 
+    | --- Turn 5 ---
+    |   [Swampert 8/176 PARALYSIS | Ponyta 88/88]
+    |   The opposing Ponyta used Stomp!
+    |     HP Swampert (player): 8 -> 0 / 176
+    |   Swampert fainted!
+    |     xx fainted: Swampert (player)
+    |   (end of round)
+    |   You're in charge, Garchomp!
+    |     >> sent out (player): Garchomp Lv.50 [SANDVEIL]
+    | 
+    | --- Turn 6 ---
+    |   [Garchomp 183/183 | Ponyta 88/88]
+    |   Garchomp won't obey!
+    |   The opposing Ponyta used Agility!
+    |     (anim: StatUp)
+    |   The opposing Ponyta's Speed rose sharply!
+    |   (end of round)
+    | 
+    | --- Turn 7 ---
+    |   [Garchomp 183/183 | Ponyta 88/88]
+    |   The opposing Ponyta used Flame Wheel!
+    |   The opposing Ponyta drew fire up from the magma!
+    |     HP Garchomp (player): 183 -> 166 / 183
+    |   It's not very effective...
+    |   Garchomp used Crunch!
+    |     HP Ponyta (foe): 88 -> 0 / 88
+    |   The opposing Ponyta fainted!
+    |     xx fainted: Ponyta (foe)
+    |   Garchomp is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   (end of round)
+    |   Ashkaar Soldier Tavi is about to send out Fletchinder. Will you switch your Pokémon?  [auto: No]
+    |   Ashkaar Soldier Tavi sent out Fletchinder!
+    |     >> sent out (foe): Fletchinder Lv.34 [FLAMEBODY]
+    | 
+    | --- Turn 8 ---
+    |   [Garchomp 166/183 | Fletchinder 96/96]
     |   Garchomp used Dragon Claw!
-    |     HP Shelgon (foe): 60 -> 0 / 106
+    |     HP Fletchinder (foe): 96 -> 0 / 96
+    |   The opposing Fletchinder fainted!
+    |     xx fainted: Fletchinder (foe)
+    |   You defeated Ashkaar Soldier Tavi!
+    |   Three years on the Pyre Road. That was the best part. Don't tell anyone.
+    |   You got $1,632 for winning!
+    |   battle result code: 1
+    |   (overworld message) Crucible Herald: BOUT THREE! Hollen of the Slag Ward! The sand's warm now! Hollen's warmer!
+    | 
+    | --- Battle start ---
+    |   field: VOLCANIC | weather: None | terrain: None
+    |   You are challenged by Ashkaar Soldier Hollen!
+    |   Ashkaar Soldier Hollen sent out Camerupt!
+    |     >> sent out (foe): Camerupt Lv.34 [SOLIDROCK]
+    |   Go! Garchomp!
+    |     >> sent out (player): Garchomp Lv.50 [SANDVEIL]
+    | ## FIELD CHANGE: NONE -> VOLCANIC
+    |   Magma churns across the battlefield!
+    | 
+    | --- Turn 1 ---
+    |   [Garchomp 166/183 | Camerupt 101/101]
+    |   Garchomp used Earthquake!
+    |     HP Camerupt (foe): 101 -> 0 / 101
+    |   It's super effective!
+    |   The opposing Camerupt fainted!
+    |     xx fainted: Camerupt (foe)
+    |   The ground heaves... the volcano is about to erupt!
+    |   Garchomp is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   (end of round)
+    |   The volcano erupted!
+    |     HP Garchomp (player): 166 -> 155 / 183
+    |   Lava rained down around Garchomp!
+    |   Ashkaar Soldier Hollen is about to send out Machoke. Will you switch your Pokémon?  [auto: No]
+    |   Ashkaar Soldier Hollen sent out Machoke!
+    |     >> sent out (foe): Machoke Lv.35 [GUTS]
+    | 
+    | --- Turn 2 ---
+    |   [Garchomp 155/183 | Machoke 111/111]
+    |   Garchomp ignored orders!
+    |   Garchomp used Dragon Claw!
+    |     HP Machoke (foe): 111 -> 1 / 111
+    |   The opposing Machoke used Vital Throw!
+    |     HP Garchomp (player): 155 -> 126 / 183
+    |   (end of round)
+    | 
+    | --- Turn 3 ---
+    |   [Garchomp 126/183 | Machoke 1/111]
+    |   Garchomp ignored orders!
+    |   Garchomp used Swords Dance!
+    |     (anim: StatUp)
+    |   Garchomp's Attack rose sharply!
+    |   The opposing Machoke used Vital Throw!
+    |     HP Garchomp (player): 126 -> 101 / 183
+    |   (end of round)
+    | 
+    | --- Turn 4 ---
+    |   [Garchomp 101/183 | Machoke 1/111]
+    |   Garchomp ignored orders!
+    |   Garchomp used Swords Dance!
+    |     (anim: StatUp)
+    |   Garchomp's Attack rose sharply!
+    |   The opposing Machoke used Vital Throw!
+    |     HP Garchomp (player): 101 -> 75 / 183
+    |   (end of round)
+    | 
+    | --- Turn 5 ---
+    |   [Garchomp 75/183 | Machoke 1/111]
+    |   Garchomp won't obey!
+    |   The opposing Machoke used Knock Off!
+    |     HP Garchomp (player): 75 -> 57 / 183
+    |   (end of round)
+    | 
+    | --- Turn 6 ---
+    |   [Garchomp 57/183 | Machoke 1/111]
+    |   Garchomp used Crunch!
+    |     HP Machoke (foe): 1 -> 0 / 111
+    |   It's not very effective...
+    |   The opposing Machoke fainted!
+    |     xx fainted: Machoke (foe)
+    |   You defeated Ashkaar Soldier Hollen!
+    |   The Slag Ward says hello. Loudly.
+    |   You got $1,680 for winning!
+    |   battle result code: 1
+    |   (overworld message) Crucible Herald: BOUT FOUR, AND IT'S A DOUBLE! Ember-rider Ilka brings two at once! She says it's fair! It is, technically!
+    | 
+    | --- Battle start ---
+    |   field: VOLCANIC | weather: None | terrain: None
+    |   You are challenged by Ember-Rider Ilka!
+    |   Ember-Rider Ilka sent out Growlithe and Torkoal!
+    |     >> sent out (foe): Growlithe Lv.35 [INTIMIDATE]
+    |     >> sent out (foe): Torkoal Lv.35 [WHITESMOKE]
+    |   Go! Garchomp and Gyarados!
+    |     >> sent out (player): Garchomp Lv.50 [SANDVEIL]
+    |     >> sent out (player): Gyarados Lv.50 [INTIMIDATE]
+    | ## FIELD CHANGE: NONE -> VOLCANIC
+    |   Magma churns across the battlefield!
+    |     [ability: Gyarados (player)'s Intimidate]
+    |     (anim: StatDown)
+    |   The opposing Growlithe's Attack fell!
+    |     [ability: Torkoal (foe)'s White Smoke]
+    |   The opposing Torkoal's stats cannot be lowered!
+    |     [ability: Growlithe (foe)'s Intimidate]
+    |     (anim: StatDown)
+    |   Garchomp's Attack fell!
+    |     (anim: StatDown)
+    |   Gyarados's Attack fell!
+    | 
+    | --- Turn 1 ---
+    |   [Garchomp 57/183 | Growlithe 94/94 | Gyarados 170/170 | Torkoal 104/104]
+    |   Garchomp used Crunch!
+    |     HP Growlithe (foe): 94 -> 20 / 94
+    |   Gyarados turned away!
+    |   The opposing Growlithe used Fire Fang!
+    |   The opposing Growlithe drew fire up from the magma!
+    |     HP Garchomp (player): 57 -> 47 / 183
+    |   It's not very effective...
+    |   The opposing Torkoal used Lava Plume!
+    |   The opposing Torkoal drew fire up from the magma!
+    |   The lava surged up with the opposing Torkoal!
+    |     HP Growlithe (foe): 20 -> 0 / 94
+    |     HP Garchomp (player): 47 -> 21 / 183
+    |     HP Gyarados (player): 170 -> 151 / 170
+    |   It's not very effective on Garchomp...
+    |   It's not very effective on the opposing Growlithe...
+    |   It's not very effective on Gyarados...
+    |   The opposing Growlithe fainted!
+    |     xx fainted: Growlithe (foe)
+    |     (anim: Burn)
+    |   Gyarados was burned!
+    |   The ground heaves... the volcano is about to erupt!
+    |   Garchomp is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   Gyarados is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   (end of round)
+    |     (anim: Burn)
+    |     HP Gyarados (player): 151 -> 141 / 170
+    |   Gyarados was hurt by its burn!
+    |   The volcano erupted!
+    |     HP Garchomp (player): 21 -> 10 / 183
+    |   Lava rained down around Garchomp!
+    |   The opposing Torkoal rode the eruption!
+    |     (anim: StatUp)
+    |   The opposing Torkoal's Special Attack rose!
+    |   Ember-Rider Ilka sent out Salazzle!
+    |     >> sent out (foe): Salazzle Lv.35 [CORROSION]
+    | 
+    | --- Turn 2 ---
+    |   [Garchomp 10/183 | Salazzle 103/103 | Gyarados 141/170 BURN | Torkoal 104/104]
+    |   Garchomp used Crunch!
+    |     HP Salazzle (foe): 103 -> 44 / 103
+    |   The opposing Salazzle used Poison Fang!
+    |     HP Garchomp (player): 10 -> 4 / 183
+    |   It's not very effective...
+    |   Gyarados ignored orders!
+    |   Gyarados used Ice Fang!
+    |   The ice melted before it could land...
+    |     HP Salazzle (foe): 44 -> 37 / 103
+    |   It's not very effective...
+    |   The opposing Torkoal used Body Slam!
+    |     HP Garchomp (player): 4 -> 0 / 183
+    |   Garchomp fainted!
+    |     xx fainted: Garchomp (player)
+    |   (end of round)
+    |     (anim: Burn)
+    |     HP Gyarados (player): 141 -> 131 / 170
+    |   Gyarados was hurt by its burn!
+    |   You're in charge, Lucario!
+    |     >> sent out (player): Lucario Lv.50 [STEADFAST]
+    | 
+    | --- Turn 3 ---
+    |   [Lucario 145/145 | Salazzle 37/103 | Gyarados 131/170 BURN | Torkoal 104/104]
+    |   Lucario used Aura Sphere!
+    |     HP Salazzle (foe): 37 -> 0 / 103
+    |   It's not very effective...
+    |   The opposing Salazzle fainted!
+    |     xx fainted: Salazzle (foe)
+    |   Lucario is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   Gyarados ignored orders!
+    |   Gyarados used Crunch!
+    |     HP Torkoal (foe): 104 -> 89 / 104
+    |   The opposing Torkoal used Lava Plume!
+    |   The opposing Torkoal drew fire up from the magma!
+    |   The lava surged up with the opposing Torkoal!
+    |     HP Lucario (player): 145 -> 8 / 145
+    |     HP Gyarados (player): 131 -> 105 / 170
+    |   It's super effective on Lucario!
+    |   It's not very effective on Gyarados...
+    |     (anim: Burn)
+    |   Lucario was burned!
+    |   The ground heaves... the volcano is about to erupt!
+    |   (end of round)
+    |     (anim: Burn)
+    |     HP Lucario (player): 8 -> 0 / 145
+    |   Lucario was hurt by its burn!
+    |   Lucario fainted!
+    |     xx fainted: Lucario (player)
+    |     (anim: Burn)
+    |     HP Gyarados (player): 105 -> 95 / 170
+    |   Gyarados was hurt by its burn!
+    |   The volcano erupted!
+    |   The opposing Torkoal rode the eruption!
+    |     (anim: StatUp)
+    |   The opposing Torkoal's Special Attack rose!
+    | 
+    | --- Turn 4 ---
+    |   [Gyarados 95/170 BURN | Torkoal 89/104]
+    |   Gyarados ignored orders!
+    |   Gyarados used Dragon Dance!
+    |     (anim: StatUp)
+    |   Gyarados's Attack rose!
+    |   Gyarados's Speed rose!
+    |   The opposing Torkoal used Lava Plume!
+    |   The opposing Torkoal drew fire up from the magma!
+    |   The lava surged up with the opposing Torkoal!
+    |     HP Gyarados (player): 95 -> 20 / 170
     |   A critical hit!
+    |   It's not very effective...
+    |   The ground heaves... the volcano is about to erupt!
+    |   (end of round)
+    |     (anim: Burn)
+    |     HP Gyarados (player): 20 -> 10 / 170
+    |   Gyarados was hurt by its burn!
+    |   The volcano erupted!
+    |   The opposing Torkoal rode the eruption!
+    |     (anim: StatUp)
+    |   The opposing Torkoal's Special Attack rose!
+    | 
+    | --- Turn 5 ---
+    |   [Gyarados 10/170 BURN | Torkoal 89/104]
+    |   Gyarados used Waterfall!
+    |     HP Torkoal (foe): 89 -> 28 / 104
+    |   It's super effective!
+    |   The opposing Torkoal flinched and couldn't move!
+    |   (end of round)
+    |     (anim: Burn)
+    |     HP Gyarados (player): 10 -> 0 / 170
+    |   Gyarados was hurt by its burn!
+    |   Gyarados fainted!
+    |     xx fainted: Gyarados (player)
+    |   You have no more Pokémon that can fight!
+    |   You lost against Ember-Rider Ilka!
+    |   You gave $4,000 to the winner...
+    |   battle result code: 2
+    |   (overworld message) Crucible Herald: DOWN! On the sand, honestly! The Crucible thanks the challenger!
+    |   (overworld message) Legate Varra Kosk: No shame in it. Some shame in it. The rite starts again from the first bout whenever you're ready.
+-- talk CRUCIBLE_LEGATE
+  Legate Varra Kosk: Back for the rite. From the first bout, then. The sand doesn't remember who it nearly beat.
+  Fight the seven bouts?
+  Crucible Herald: ON THE SAND! FROM ELOWEN, WITH A WARDEN'S BADGES AND NOBODY'S PAPERS: CHALLENGER \PN!
+  Crucible Herald: BOUT ONE! Recruit Orrin! He's been waiting all morning and he's said so, under oath, four times!
+  Crucible Herald: BOUT TWO! Legionnaire Tavi! Three years on the Pyre Road, and she's never once said she enjoyed it!
+  Crucible Herald: BOUT THREE! Hollen of the Slag Ward! The sand's warm now! Hollen's warmer!
+  Crucible Herald: BOUT FOUR, AND IT'S A DOUBLE! Ember-rider Ilka brings two at once! She says it's fair! It is, technically!
+  Crucible Herald: BOUT FIVE! Legionnaire Senna! She asked to be fifth! She says the fifth bout is where people start lying to themselves!
+  Crucible Herald: BOUT SIX! Rusk the Quiet! He hasn't said a word since the Pyre Road! Nobody's sure if that's an oath or a cold!
+  Crucible Herald: BOUT SEVEN. The Legate's adjutant, Captain Corran. On the Den's own ground.
+  Legate Varra Kosk: Corran fights the way Wyrmrest fights. Consider it a preview. Consider it a courtesy.
+  Crucible Herald: DOWN! On the sand, honestly! The Crucible thanks the challenger!
+  Legate Varra Kosk: No shame in it. Some shame in it. The rite starts again from the first bout whenever you're ready.
+    | talk CRUCIBLE_LEGATE
+    | ====================
+    |   (overworld message) Legate Varra Kosk: Back for the rite. From the first bout, then. The sand doesn't remember who it nearly beat.
+    |   (overworld message) Fight the seven bouts?
+    |   (overworld message) Crucible Herald: ON THE SAND! FROM ELOWEN, WITH A WARDEN'S BADGES AND NOBODY'S PAPERS: CHALLENGER \PN!
+    |   (overworld message) Crucible Herald: BOUT ONE! Recruit Orrin! He's been waiting all morning and he's said so, under oath, four times!
+    | 
+    | --- Battle start ---
+    |   field: VOLCANIC | weather: None | terrain: None
+    |   You are challenged by Ashkaar Soldier Orrin!
+    |   Ashkaar Soldier Orrin sent out Houndoom!
+    |     >> sent out (foe): Houndoom Lv.33 [FLASHFIRE]
+    |   Go! Swampert!
+    |     >> sent out (player): Swampert Lv.50 [TORRENT]
+    | ## FIELD CHANGE: NONE -> VOLCANIC
+    |   Magma churns across the battlefield!
+    |   The power of the opposing Houndoom's Fire-type moves rose!
+    | 
+    | --- Turn 1 ---
+    |   [Swampert 176/176 | Houndoom 102/102]
+    |   Swampert turned away!
+    |   The opposing Houndoom used Taunt!
+    |   Swampert fell for the taunt!
+    |   (end of round)
+    | 
+    | --- Turn 2 ---
+    |   [Swampert 176/176 | Houndoom 102/102]
+    |   Swampert turned away!
+    |   The opposing Houndoom used Smog!
+    |   The opposing Houndoom's attack missed!
+    |   (end of round)
+    | 
+    | --- Turn 3 ---
+    |   [Swampert 176/176 | Houndoom 102/102]
+    |   Swampert used Surf!
+    |     HP Houndoom (foe): 102 -> 0 / 102
+    |   It's super effective!
+    |   Steam roars up from the cooling magma... (1 more)
+    |   The opposing Houndoom fainted!
+    |     xx fainted: Houndoom (foe)
+    |   Swampert is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   (end of round)
+    |   Ashkaar Soldier Orrin is about to send out Hariyama. Will you switch your Pokémon?  [auto: No]
+    |   Ashkaar Soldier Orrin sent out Hariyama!
+    |     >> sent out (foe): Hariyama Lv.33 [THICKFAT]
+    | 
+    | --- Turn 4 ---
+    |   [Swampert 176/176 | Hariyama 147/147]
+    |   Swampert used Earthquake!
+    |     HP Hariyama (foe): 147 -> 0 / 147
+    |   The opposing Hariyama fainted!
+    |     xx fainted: Hariyama (foe)
+    |   The ground heaves... the volcano is about to erupt!
+    |   You defeated Ashkaar Soldier Orrin!
+    |   Waited all morning for that. Worth it. Honestly.
+    |   You got $1,584 for winning!
+    |   battle result code: 1
+    |   (overworld message) Crucible Herald: BOUT TWO! Legionnaire Tavi! Three years on the Pyre Road, and she's never once said she enjoyed it!
+    | 
+    | --- Battle start ---
+    |   field: VOLCANIC | weather: None | terrain: None
+    |   You are challenged by Ashkaar Soldier Tavi!
+    |   Ashkaar Soldier Tavi sent out Ponyta!
+    |     >> sent out (foe): Ponyta Lv.34 [FLASHFIRE]
+    |   Go! Swampert!
+    |     >> sent out (player): Swampert Lv.50 [TORRENT]
+    | ## FIELD CHANGE: NONE -> VOLCANIC
+    |   Magma churns across the battlefield!
+    |   The power of the opposing Ponyta's Fire-type moves rose!
+    | 
+    | --- Turn 1 ---
+    |   [Swampert 176/176 | Ponyta 88/88]
+    |   The opposing Ponyta used Flame Wheel!
+    |   The opposing Ponyta drew fire up from the magma!
+    |     HP Swampert (player): 176 -> 158 / 176
+    |   It's not very effective...
+    |   Swampert used Surf!
+    |     HP Ponyta (foe): 88 -> 0 / 88
+    |   It's super effective!
+    |   Steam roars up from the cooling magma... (1 more)
+    |   The opposing Ponyta fainted!
+    |     xx fainted: Ponyta (foe)
+    |   Swampert is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   (end of round)
+    |   Ashkaar Soldier Tavi is about to send out Fletchinder. Will you switch your Pokémon?  [auto: No]
+    |   Ashkaar Soldier Tavi sent out Fletchinder!
+    |     >> sent out (foe): Fletchinder Lv.34 [FLAMEBODY]
+    | 
+    | --- Turn 2 ---
+    |   [Swampert 158/176 | Fletchinder 96/96]
+    |   Swampert used Surf!
+    |     HP Fletchinder (foe): 96 -> 0 / 96
+    |   It's super effective!
+    | ## FIELD CHANGE: VOLCANIC -> ASHEN_WASTE
+    |   The magma was quenched! It set into black glass, and steam roars from every crack!
+    |   The opposing Fletchinder fainted!
+    |     xx fainted: Fletchinder (foe)
+    |   You defeated Ashkaar Soldier Tavi!
+    |   Three years on the Pyre Road. That was the best part. Don't tell anyone.
+    |   You got $1,632 for winning!
+    |   battle result code: 1
+    |   (overworld message) Crucible Herald: BOUT THREE! Hollen of the Slag Ward! The sand's warm now! Hollen's warmer!
+    | 
+    | --- Battle start ---
+    |   field: VOLCANIC | weather: None | terrain: None
+    |   You are challenged by Ashkaar Soldier Hollen!
+    |   Ashkaar Soldier Hollen sent out Camerupt!
+    |     >> sent out (foe): Camerupt Lv.34 [SOLIDROCK]
+    |   Go! Swampert!
+    |     >> sent out (player): Swampert Lv.50 [TORRENT]
+    | ## FIELD CHANGE: NONE -> VOLCANIC
+    |   Magma churns across the battlefield!
+    | 
+    | --- Turn 1 ---
+    |   [Swampert 158/176 | Camerupt 101/101]
+    |   Swampert used Surf!
+    |     HP Camerupt (foe): 101 -> 0 / 101
+    |   It's super effective!
+    |   Steam roars up from the cooling magma... (1 more)
+    |   The opposing Camerupt fainted!
+    |     xx fainted: Camerupt (foe)
+    |   Swampert is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   (end of round)
+    |   Ashkaar Soldier Hollen is about to send out Machoke. Will you switch your Pokémon?  [auto: No]
+    |   Ashkaar Soldier Hollen sent out Machoke!
+    |     >> sent out (foe): Machoke Lv.35 [GUTS]
+    | 
+    | --- Turn 2 ---
+    |   [Swampert 158/176 | Machoke 111/111]
+    |   Swampert used Earthquake!
+    |     HP Machoke (foe): 111 -> 0 / 111
+    |   The opposing Machoke fainted!
+    |     xx fainted: Machoke (foe)
+    |   The ground heaves... the volcano is about to erupt!
+    |   You defeated Ashkaar Soldier Hollen!
+    |   The Slag Ward says hello. Loudly.
+    |   You got $1,680 for winning!
+    |   battle result code: 1
+    |   (overworld message) Crucible Herald: BOUT FOUR, AND IT'S A DOUBLE! Ember-rider Ilka brings two at once! She says it's fair! It is, technically!
+    | 
+    | --- Battle start ---
+    |   field: VOLCANIC | weather: None | terrain: None
+    |   You are challenged by Ember-Rider Ilka!
+    |   Ember-Rider Ilka sent out Growlithe and Torkoal!
+    |     >> sent out (foe): Growlithe Lv.35 [INTIMIDATE]
+    |     >> sent out (foe): Torkoal Lv.35 [WHITESMOKE]
+    |   Go! Swampert and Garchomp!
+    |     >> sent out (player): Swampert Lv.50 [TORRENT]
+    |     >> sent out (player): Garchomp Lv.50 [SANDVEIL]
+    | ## FIELD CHANGE: NONE -> VOLCANIC
+    |   Magma churns across the battlefield!
+    |     [ability: Growlithe (foe)'s Intimidate]
+    |     (anim: StatDown)
+    |   Swampert's Attack fell!
+    |     (anim: StatDown)
+    |   Garchomp's Attack fell!
+    | 
+    | --- Turn 1 ---
+    |   [Swampert 158/176 | Growlithe 94/94 | Garchomp 183/183 | Torkoal 104/104]
+    |   Garchomp ignored orders!
+    |   Garchomp used Dragon Claw!
+    |     HP Growlithe (foe): 94 -> 0 / 94
+    |   The opposing Growlithe fainted!
+    |     xx fainted: Growlithe (foe)
+    |   Swampert is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   Garchomp is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   Swampert used Surf!
+    |     HP Garchomp (player): 183 -> 110 / 183
+    |     HP Torkoal (foe): 104 -> 0 / 104
+    |   A critical hit on Garchomp!
+    |   It's super effective on the opposing Torkoal!
+    |   Steam roars up from the cooling magma... (1 more)
+    |   The opposing Torkoal fainted!
+    |     xx fainted: Torkoal (foe)
+    |   (end of round)
+    |   Ember-Rider Ilka sent out Salazzle!
+    |     >> sent out (foe): Salazzle Lv.35 [CORROSION]
+    | 
+    | --- Turn 2 ---
+    |   [Swampert 158/176 | Salazzle 103/103 | Garchomp 110/183]
+    |   Garchomp used Crunch!
+    |     HP Salazzle (foe): 103 -> 46 / 103
+    |   The opposing Salazzle used Poison Fang!
+    |     HP Swampert (player): 158 -> 151 / 176
+    |   It's not very effective...
+    |     (anim: Toxic)
+    |   Swampert was badly poisoned!
+    |   Swampert ignored orders!
+    |   Swampert used Protect!
+    |   But it failed!
+    |   (end of round)
+    |     (anim: Toxic)
+    |     HP Swampert (player): 151 -> 140 / 176
+    |   Swampert was hurt by poison!
+    | 
+    | --- Turn 3 ---
+    |   [Swampert 140/176 POISON | Salazzle 46/103 | Garchomp 110/183]
+    |   Garchomp won't obey!
+    |   The opposing Salazzle used Poison Fang!
+    |     HP Garchomp (player): 110 -> 103 / 183
+    |   It's not very effective...
+    |   Swampert used Surf!
+    |     HP Garchomp (player): 103 -> 40 / 183
+    |     HP Salazzle (foe): 46 -> 0 / 103
+    |   It's super effective on the opposing Salazzle!
+    | ## FIELD CHANGE: VOLCANIC -> ASHEN_WASTE
+    |   The magma was quenched! It set into black glass, and steam roars from every crack!
+    |   The opposing Salazzle fainted!
+    |     xx fainted: Salazzle (foe)
+    |   You defeated Ember-Rider Ilka!
+    |   Two at once and still not enough. Fair's fair.
+    |   You got $2,800 for winning!
+    |   battle result code: 1
+    |   (overworld message) Crucible Herald: BOUT FIVE! Legionnaire Senna! She asked to be fifth! She says the fifth bout is where people start lying to themselves!
+    | 
+    | --- Battle start ---
+    |   field: VOLCANIC | weather: None | terrain: None
+    |   You are challenged by Ashkaar Soldier Senna!
+    |   Ashkaar Soldier Senna sent out Gabite!
+    |     >> sent out (foe): Gabite Lv.36 [ROUGHSKIN]
+    |   Go! Swampert!
+    |     >> sent out (player): Swampert Lv.50 [TORRENT]
+    | ## FIELD CHANGE: NONE -> VOLCANIC
+    |   Magma churns across the battlefield!
+    | 
+    | --- Turn 1 ---
+    |   [Swampert 140/176 POISON | Gabite 108/108]
+    |   The opposing Gabite used Bite!
+    |     HP Swampert (player): 140 -> 125 / 176
+    |   Swampert ignored orders!
+    |   Swampert used Protect!
+    |   But it failed!
+    |   (end of round)
+    |     (anim: Poison)
+    |     HP Swampert (player): 125 -> 103 / 176
+    |   Swampert was hurt by poison!
+    | 
+    | --- Turn 2 ---
+    |   [Swampert 103/176 POISON | Gabite 108/108]
+    |   The opposing Gabite used Bite!
+    |     HP Swampert (player): 103 -> 88 / 176
+    |   Swampert ignored orders!
+    |   Swampert used Protect!
+    |   But it failed!
+    |   (end of round)
+    |     (anim: Poison)
+    |     HP Swampert (player): 88 -> 66 / 176
+    |   Swampert was hurt by poison!
+    | 
+    | --- Turn 3 ---
+    |   [Swampert 66/176 POISON | Gabite 108/108]
+    |   The opposing Gabite used Bite!
+    |     HP Swampert (player): 66 -> 51 / 176
+    |   Swampert ignored orders!
+    |   Swampert used Surf!
+    |     HP Gabite (foe): 108 -> 0 / 108
+    |   Steam roars up from the cooling magma... (1 more)
+    |   The opposing Gabite fainted!
+    |     xx fainted: Gabite (foe)
+    |   Swampert is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   (end of round)
+    |     (anim: Poison)
+    |     HP Swampert (player): 51 -> 29 / 176
+    |   Swampert was hurt by poison!
+    |   Ashkaar Soldier Senna is about to send out Monferno. Will you switch your Pokémon?  [auto: No]
+    |   Ashkaar Soldier Senna sent out Monferno!
+    |     >> sent out (foe): Monferno Lv.36 [IRONFIST]
+    | 
+    | --- Turn 4 ---
+    |   [Swampert 29/176 POISON | Monferno 105/105]
+    |   Good job, Swampert! Come back!
+    |     << recalled: Swampert (player)
+    |   You're in charge, Garchomp!
+    |     >> sent out (player): Garchomp Lv.50 [SANDVEIL]
+    |   The opposing Monferno used Close Combat!
+    |     HP Garchomp (player): 40 -> 5 / 183
+    |     (anim: StatDown)
+    |   The opposing Monferno's Defense fell!
+    |   The opposing Monferno's Special Defense fell!
+    |   (end of round)
+    | 
+    | --- Turn 5 ---
+    |   [Garchomp 5/183 | Monferno 105/105]
+    |   Garchomp used Earthquake!
+    |     HP Monferno (foe): 105 -> 0 / 105
+    |   It's super effective!
+    |   The opposing Monferno fainted!
+    |     xx fainted: Monferno (foe)
+    |   The ground heaves... the volcano is about to erupt!
+    |   Garchomp is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   You defeated Ashkaar Soldier Senna!
+    |   Fifth bout. Nobody's lying to themselves now.
+    |   You got $1,728 for winning!
+    |   battle result code: 1
+    |   (overworld message) Crucible Herald: BOUT SIX! Rusk the Quiet! He hasn't said a word since the Pyre Road! Nobody's sure if that's an oath or a cold!
+    | 
+    | --- Battle start ---
+    |   field: VOLCANIC | weather: None | terrain: None
+    |   You are challenged by Ashkaar Soldier Rusk!
+    |   Ashkaar Soldier Rusk sent out Shelgon!
+    |     >> sent out (foe): Shelgon Lv.36 [ROCKHEAD]
+    |   Go! Swampert!
+    |     >> sent out (player): Swampert Lv.50 [TORRENT]
+    | ## FIELD CHANGE: NONE -> VOLCANIC
+    |   Magma churns across the battlefield!
+    | 
+    | --- Turn 1 ---
+    |   [Swampert 29/176 POISON | Shelgon 106/106]
+    |   Good job, Swampert! Come back!
+    |     << recalled: Swampert (player)
+    |   You're in charge, Garchomp!
+    |     >> sent out (player): Garchomp Lv.50 [SANDVEIL]
+    |   The opposing Shelgon used Dragon Claw!
+    |     HP Garchomp (player): 5 -> 0 / 183
+    |   A critical hit!
+    |   It's super effective!
+    |   Garchomp fainted!
+    |     xx fainted: Garchomp (player)
+    |   (end of round)
+    |   You're in charge, Swampert!
+    |     >> sent out (player): Swampert Lv.50 [TORRENT]
+    | 
+    | --- Turn 2 ---
+    |   [Swampert 29/176 POISON | Shelgon 106/106]
+    |   Swampert used Surf!
+    |     HP Shelgon (foe): 106 -> 24 / 106
+    |   It's not very effective...
+    |   Steam roars up from the cooling magma... (1 more)
+    |   The opposing Shelgon used Dragon Claw!
+    |     HP Swampert (player): 29 -> 0 / 176
+    |   Swampert fainted!
+    |     xx fainted: Swampert (player)
+    |   (end of round)
+    |   Your opponent's weak! Get 'em, Lucario!
+    |     >> sent out (player): Lucario Lv.50 [STEADFAST]
+    | 
+    | --- Turn 3 ---
+    |   [Lucario 145/145 | Shelgon 24/106]
+    |   Lucario used Extreme Speed!
+    |     HP Shelgon (foe): 24 -> 0 / 106
+    |   The opposing Shelgon fainted!
+    |     xx fainted: Shelgon (foe)
+    |   Lucario is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   (end of round)
+    |   Ashkaar Soldier Rusk is about to send out Pignite. Will you switch your Pokémon?  [auto: No]
+    |   Ashkaar Soldier Rusk sent out Pignite!
+    |     >> sent out (foe): Pignite Lv.36 [THICKFAT]
+    | 
+    | --- Turn 4 ---
+    |   [Lucario 145/145 | Pignite 124/124]
+    |   Lucario used Flash Cannon!
+    |     HP Pignite (foe): 124 -> 63 / 124
+    |   It's not very effective...
+    |   The opposing Pignite used Heat Crash!
+    |   The opposing Pignite drew fire up from the magma!
+    |   The opposing Pignite crashed down like a lava bomb!
+    |     HP Lucario (player): 145 -> 59 / 145
+    |   It's super effective!
+    |   (end of round)
+    | 
+    | --- Turn 5 ---
+    |   [Lucario 59/145 | Pignite 63/124]
+    |   Lucario won't obey!
+    |   The opposing Pignite used Heat Crash!
+    |   The opposing Pignite drew fire up from the magma!
+    |   The opposing Pignite crashed down like a lava bomb!
+    |     HP Lucario (player): 59 -> 0 / 145
+    |   It's super effective!
+    |   Lucario fainted!
+    |     xx fainted: Lucario (player)
+    |   (end of round)
+    |   Go for it, Gyarados!
+    |     >> sent out (player): Gyarados Lv.50 [INTIMIDATE]
+    |     [ability: Gyarados (player)'s Intimidate]
+    |     (anim: StatDown)
+    |   The opposing Pignite's Attack fell!
+    | 
+    | --- Turn 6 ---
+    |   [Gyarados 170/170 | Pignite 63/124]
+    |   Gyarados pretended not to notice!
+    |   The opposing Pignite used Assurance!
+    |     HP Gyarados (player): 170 -> 157 / 170
+    |   (end of round)
+    | 
+    | --- Turn 7 ---
+    |   [Gyarados 157/170 | Pignite 63/124]
+    |   Gyarados used Waterfall!
+    |     HP Pignite (foe): 63 -> 0 / 124
+    |   It's super effective!
+    |   The opposing Pignite fainted!
+    |     xx fainted: Pignite (foe)
+    |   Gyarados is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   You defeated Ashkaar Soldier Rusk!
+    |   ...
+    |   You got $1,728 for winning!
+    |   battle result code: 1
+    |   (overworld message) Crucible Herald: BOUT SEVEN. The Legate's adjutant, Captain Corran. On the Den's own ground.
+    |   (overworld message) Legate Varra Kosk: Corran fights the way Wyrmrest fights. Consider it a preview. Consider it a courtesy.
+    | 
+    | --- Battle start ---
+    |   field: DRAGONS_DEN | weather: None | terrain: None
+    |   You are challenged by Ashkaar Officer Corran!
+    |   Ashkaar Officer Corran sent out Dragonair!
+    |     >> sent out (foe): Dragonair Lv.37 [MARVELSCALE]
+    |   Go! Gyarados!
+    |     >> sent out (player): Gyarados Lv.50 [INTIMIDATE]
+    | ## FIELD CHANGE: NONE -> DRAGONS_DEN
+    |   Magma glows beneath a dragon's hoard... Ancient wyrms watch from the stone.
+    |     [ability: Gyarados (player)'s Intimidate]
+    |     (anim: StatDown)
+    |   The opposing Dragonair's Attack fell!
+    | 
+    | --- Turn 1 ---
+    |   [Gyarados 157/170 | Dragonair 105/105]
+    |   Gyarados used Ice Fang!
+    |   Gyarados's attack missed!
+    |   The opposing Dragonair used Agility!
+    |     (anim: StatUp)
+    |   The opposing Dragonair's Speed rose sharply!
+    |   (end of round)
+    | 
+    | --- Turn 2 ---
+    |   [Gyarados 157/170 | Dragonair 105/105]
+    |   Gyarados turned away!
+    |   The opposing Dragonair used Dragon Tail!
+    |   The ancient wyrms roared in answer to the opposing Dragonair!
+    |     HP Gyarados (player): 157 -> 131 / 170
+    |   The wyrm statues' eyes begin to glow... (3 more)
+    |   (end of round)
+    | 
+    | --- Turn 3 ---
+    |   [Gyarados 131/170 | Dragonair 105/105]
+    |   Gyarados turned away!
+    |   The opposing Dragonair used Dragon Tail!
+    |   The ancient wyrms roared in answer to the opposing Dragonair!
+    |     HP Gyarados (player): 131 -> 104 / 170
+    |   The wyrm statues' eyes begin to glow... (2 more)
+    |   (end of round)
+    | 
+    | --- Turn 4 ---
+    |   [Gyarados 104/170 | Dragonair 105/105]
+    |   Gyarados used Ice Fang!
+    |   The lair's heat sapped the cold...
+    |     HP Dragonair (foe): 105 -> 30 / 105
+    |   It's super effective!
+    |   Steam hisses from the cooling magma... (2 more)
+    |   The opposing Dragonair used Dragon Tail!
+    |   The ancient wyrms roared in answer to the opposing Dragonair!
+    |     HP Gyarados (player): 104 -> 79 / 170
+    |   The wyrm statues' eyes begin to glow... (1 more)
+    |   (end of round)
+    | 
+    | --- Turn 5 ---
+    |   [Gyarados 79/170 | Dragonair 30/105]
+    |   Gyarados used Crunch!
+    |     HP Dragonair (foe): 30 -> 0 / 105
+    |   The opposing Dragonair fainted!
+    |     xx fainted: Dragonair (foe)
+    |   Gyarados is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   (end of round)
+    |   Ashkaar Officer Corran sent out Hakamo-o!
+    |     >> sent out (foe): Hakamo-o Lv.37 [BULLETPROOF]
+    | 
+    | --- Turn 6 ---
+    |   [Gyarados 79/170 | Hakamo-o 101/101]
+    |   Gyarados used Ice Fang!
+    |   The lair's heat sapped the cold...
+    |     HP Hakamo-o (foe): 101 -> 42 / 101
+    |   It's super effective!
+    |   Steam hisses from the cooling magma... (1 more)
+    |   The opposing Hakamo-o used Dragon Claw!
+    |   The ancient wyrms roared in answer to the opposing Hakamo-o!
+    |     HP Gyarados (player): 79 -> 31 / 170
+    | ## FIELD STAGE: DRAGONS_DEN is now stage 2
+    |   The den has awoken! Wyrmfire surges through the lair!
+    |   (end of round)
+    |   The opposing Hakamo-o basked in the wyrmfire.
+    |     HP Hakamo-o (foe): 42 -> 48 / 101
+    | 
+    | --- Turn 7 ---
+    |   [Gyarados 31/170 | Hakamo-o 48/101]
+    |   Gyarados turned away!
+    |   The opposing Hakamo-o used Dragon Claw!
+    |   The awakened wyrms roared as one with the opposing Hakamo-o!
+    |     HP Gyarados (player): 31 -> 0 / 170
+    |   Gyarados fainted!
+    |     xx fainted: Gyarados (player)
+    |   You have no more Pokémon that can fight!
+    |   You lost against Ashkaar Officer Corran!
+    |   You gave $4,000 to the winner...
+    |   battle result code: 2
+    |   (overworld message) Crucible Herald: DOWN! On the sand, honestly! The Crucible thanks the challenger!
+    |   (overworld message) Legate Varra Kosk: No shame in it. Some shame in it. The rite starts again from the first bout whenever you're ready.
+-- talk CRUCIBLE_LEGATE
+  Legate Varra Kosk: Back for the rite. From the first bout, then. The sand doesn't remember who it nearly beat.
+  Fight the seven bouts?
+  Crucible Herald: ON THE SAND! FROM ELOWEN, WITH A WARDEN'S BADGES AND NOBODY'S PAPERS: CHALLENGER \PN!
+  Crucible Herald: BOUT ONE! Recruit Orrin! He's been waiting all morning and he's said so, under oath, four times!
+  Crucible Herald: BOUT TWO! Legionnaire Tavi! Three years on the Pyre Road, and she's never once said she enjoyed it!
+  Crucible Herald: BOUT THREE! Hollen of the Slag Ward! The sand's warm now! Hollen's warmer!
+  Crucible Herald: BOUT FOUR, AND IT'S A DOUBLE! Ember-rider Ilka brings two at once! She says it's fair! It is, technically!
+  Crucible Herald: BOUT FIVE! Legionnaire Senna! She asked to be fifth! She says the fifth bout is where people start lying to themselves!
+  Crucible Herald: BOUT SIX! Rusk the Quiet! He hasn't said a word since the Pyre Road! Nobody's sure if that's an oath or a cold!
+  Crucible Herald: BOUT SEVEN. The Legate's adjutant, Captain Corran. On the Den's own ground.
+  Legate Varra Kosk: Corran fights the way Wyrmrest fights. Consider it a preview. Consider it a courtesy.
+  QUEST LOG: "Seven Bouts" Receive your brand from the Legate.
+  Crucible Herald: SEVEN! SEVEN FOR SEVEN! RING THE SAND!
+  Legate Varra Kosk: Seven bouts. No bag, no rest. And you didn't complain once, which I'm told is rarer than the winning.
+  Legate Varra Kosk: The Crucible's brand. Legion fighters will step aside for it on the Pyre Road. Some of them will want to fight you for it. Let them.
+  The Herald strikes the gong. Your brand goes up on the Wall of the Proven.
+  QUEST COMPLETE: "Seven Bouts"
+  You obtained a piece of Charcoal!
+  You put the piece of Charcoal in your Bag's Items pocket.
+  You obtained a Fire Stone!
+  You put the Fire Stone in your Bag's Items pocket.
+    | talk CRUCIBLE_LEGATE
+    | ====================
+    |   (overworld message) Legate Varra Kosk: Back for the rite. From the first bout, then. The sand doesn't remember who it nearly beat.
+    |   (overworld message) Fight the seven bouts?
+    |   (overworld message) Crucible Herald: ON THE SAND! FROM ELOWEN, WITH A WARDEN'S BADGES AND NOBODY'S PAPERS: CHALLENGER \PN!
+    |   (overworld message) Crucible Herald: BOUT ONE! Recruit Orrin! He's been waiting all morning and he's said so, under oath, four times!
+    | 
+    | --- Battle start ---
+    |   field: VOLCANIC | weather: None | terrain: None
+    |   You are challenged by Ashkaar Soldier Orrin!
+    |   Ashkaar Soldier Orrin sent out Houndoom!
+    |     >> sent out (foe): Houndoom Lv.33 [FLASHFIRE]
+    |   Go! Swampert!
+    |     >> sent out (player): Swampert Lv.50 [TORRENT]
+    | ## FIELD CHANGE: NONE -> VOLCANIC
+    |   Magma churns across the battlefield!
+    |   The power of the opposing Houndoom's Fire-type moves rose!
+    | 
+    | --- Turn 1 ---
+    |   [Swampert 176/176 | Houndoom 102/102]
+    |   Swampert turned away!
+    |   The opposing Houndoom used Taunt!
+    |   Swampert fell for the taunt!
+    |   (end of round)
+    | 
+    | --- Turn 2 ---
+    |   [Swampert 176/176 | Houndoom 102/102]
+    |   Swampert used Earthquake!
+    |     HP Houndoom (foe): 102 -> 0 / 102
+    |   It's super effective!
+    |   The opposing Houndoom fainted!
+    |     xx fainted: Houndoom (foe)
+    |   The ground heaves... the volcano is about to erupt!
+    |   Swampert is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   (end of round)
+    |   The volcano erupted!
+    |     HP Swampert (player): 176 -> 165 / 176
+    |   Lava rained down around Swampert!
+    |   Ashkaar Soldier Orrin is about to send out Hariyama. Will you switch your Pokémon?  [auto: No]
+    |   Ashkaar Soldier Orrin sent out Hariyama!
+    |     >> sent out (foe): Hariyama Lv.33 [THICKFAT]
+    | 
+    | --- Turn 3 ---
+    |   [Swampert 165/176 | Hariyama 147/147]
+    |   Swampert used Earthquake!
+    |     HP Hariyama (foe): 147 -> 0 / 147
+    |   The opposing Hariyama fainted!
+    |     xx fainted: Hariyama (foe)
+    |   The ground heaves... the volcano is about to erupt!
+    |   You defeated Ashkaar Soldier Orrin!
+    |   Waited all morning for that. Worth it. Honestly.
+    |   You got $1,584 for winning!
+    |   battle result code: 1
+    |   (overworld message) Crucible Herald: BOUT TWO! Legionnaire Tavi! Three years on the Pyre Road, and she's never once said she enjoyed it!
+    | 
+    | --- Battle start ---
+    |   field: VOLCANIC | weather: None | terrain: None
+    |   You are challenged by Ashkaar Soldier Tavi!
+    |   Ashkaar Soldier Tavi sent out Ponyta!
+    |     >> sent out (foe): Ponyta Lv.34 [FLASHFIRE]
+    |   Go! Swampert!
+    |     >> sent out (player): Swampert Lv.50 [TORRENT]
+    | ## FIELD CHANGE: NONE -> VOLCANIC
+    |   Magma churns across the battlefield!
+    |   The power of the opposing Ponyta's Fire-type moves rose!
+    | 
+    | --- Turn 1 ---
+    |   [Swampert 165/176 | Ponyta 88/88]
+    |   The opposing Ponyta used Stomp!
+    |     HP Swampert (player): 165 -> 151 / 176
+    |   Swampert used Surf!
+    |     HP Ponyta (foe): 88 -> 0 / 88
+    |   It's super effective!
+    |   Steam roars up from the cooling magma... (1 more)
+    |   The opposing Ponyta fainted!
+    |     xx fainted: Ponyta (foe)
+    |   Swampert is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   (end of round)
+    |   Ashkaar Soldier Tavi is about to send out Fletchinder. Will you switch your Pokémon?  [auto: No]
+    |   Ashkaar Soldier Tavi sent out Fletchinder!
+    |     >> sent out (foe): Fletchinder Lv.34 [FLAMEBODY]
+    | 
+    | --- Turn 2 ---
+    |   [Swampert 151/176 | Fletchinder 96/96]
+    |   Swampert ignored orders!
+    |   Swampert used Earthquake!
+    |   It doesn't affect the opposing Fletchinder...
+    |   The opposing Fletchinder used Agility!
+    |     (anim: StatUp)
+    |   The opposing Fletchinder's Speed rose sharply!
+    |   (end of round)
+    | 
+    | --- Turn 3 ---
+    |   [Swampert 151/176 | Fletchinder 96/96]
+    |   The opposing Fletchinder used Acrobatics!
+    |     HP Swampert (player): 151 -> 120 / 176
+    |   Swampert pretended not to notice!
+    |   (end of round)
+    | 
+    | --- Turn 4 ---
+    |   [Swampert 120/176 | Fletchinder 96/96]
+    |   The opposing Fletchinder used Quick Attack!
+    |     HP Swampert (player): 120 -> 112 / 176
+    |   Swampert used Surf!
+    |     HP Fletchinder (foe): 96 -> 0 / 96
+    |   A critical hit!
+    |   It's super effective!
+    | ## FIELD CHANGE: VOLCANIC -> ASHEN_WASTE
+    |   The magma was quenched! It set into black glass, and steam roars from every crack!
+    |   The opposing Fletchinder fainted!
+    |     xx fainted: Fletchinder (foe)
+    |   You defeated Ashkaar Soldier Tavi!
+    |   Three years on the Pyre Road. That was the best part. Don't tell anyone.
+    |   You got $1,632 for winning!
+    |   battle result code: 1
+    |   (overworld message) Crucible Herald: BOUT THREE! Hollen of the Slag Ward! The sand's warm now! Hollen's warmer!
+    | 
+    | --- Battle start ---
+    |   field: VOLCANIC | weather: None | terrain: None
+    |   You are challenged by Ashkaar Soldier Hollen!
+    |   Ashkaar Soldier Hollen sent out Camerupt!
+    |     >> sent out (foe): Camerupt Lv.34 [SOLIDROCK]
+    |   Go! Swampert!
+    |     >> sent out (player): Swampert Lv.50 [TORRENT]
+    | ## FIELD CHANGE: NONE -> VOLCANIC
+    |   Magma churns across the battlefield!
+    | 
+    | --- Turn 1 ---
+    |   [Swampert 112/176 | Camerupt 101/101]
+    |   Swampert used Surf!
+    |     HP Camerupt (foe): 101 -> 0 / 101
+    |   It's super effective!
+    |   Steam roars up from the cooling magma... (1 more)
+    |   The opposing Camerupt fainted!
+    |     xx fainted: Camerupt (foe)
+    |   Swampert is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   (end of round)
+    |   Ashkaar Soldier Hollen is about to send out Machoke. Will you switch your Pokémon?  [auto: No]
+    |   Ashkaar Soldier Hollen sent out Machoke!
+    |     >> sent out (foe): Machoke Lv.35 [GUTS]
+    | 
+    | --- Turn 2 ---
+    |   [Swampert 112/176 | Machoke 111/111]
+    |   Swampert won't obey!
+    |   The opposing Machoke used Low Sweep!
+    |     HP Swampert (player): 112 -> 84 / 176
+    |     (anim: StatDown)
+    |   Swampert's Speed fell!
+    |   (end of round)
+    | 
+    | --- Turn 3 ---
+    |   [Swampert 84/176 | Machoke 111/111]
+    |   Swampert ignored orders!
+    |   Swampert used Ice Beam!
+    |   The ice melted before it could land...
+    |     HP Machoke (foe): 111 -> 74 / 111
+    |   The opposing Machoke used Vital Throw!
+    |     HP Swampert (player): 84 -> 58 / 176
+    |   (end of round)
+    | 
+    | --- Turn 4 ---
+    |   [Swampert 58/176 | Machoke 74/111]
+    |   Swampert pretended not to notice!
+    |   The opposing Machoke used Low Sweep!
+    |     HP Swampert (player): 58 -> 33 / 176
+    |     (anim: StatDown)
+    |   Swampert's Speed fell!
+    |   (end of round)
+    | 
+    | --- Turn 5 ---
+    |   [Swampert 33/176 | Machoke 74/111]
+    |   The opposing Machoke used Strength!
+    |     HP Swampert (player): 33 -> 13 / 176
+    |   Swampert ignored orders!
+    |   Swampert used Earthquake!
+    |     HP Machoke (foe): 74 -> 0 / 111
+    |   The opposing Machoke fainted!
+    |     xx fainted: Machoke (foe)
+    |   The ground heaves... the volcano is about to erupt!
+    |   You defeated Ashkaar Soldier Hollen!
+    |   The Slag Ward says hello. Loudly.
+    |   You got $1,680 for winning!
+    |   battle result code: 1
+    |   (overworld message) Crucible Herald: BOUT FOUR, AND IT'S A DOUBLE! Ember-rider Ilka brings two at once! She says it's fair! It is, technically!
+    | 
+    | --- Battle start ---
+    |   field: VOLCANIC | weather: None | terrain: None
+    |   You are challenged by Ember-Rider Ilka!
+    |   Ember-Rider Ilka sent out Growlithe and Torkoal!
+    |     >> sent out (foe): Growlithe Lv.35 [INTIMIDATE]
+    |     >> sent out (foe): Torkoal Lv.35 [WHITESMOKE]
+    |   Go! Swampert and Garchomp!
+    |     >> sent out (player): Swampert Lv.50 [TORRENT]
+    |     >> sent out (player): Garchomp Lv.50 [SANDVEIL]
+    | ## FIELD CHANGE: NONE -> VOLCANIC
+    |   Magma churns across the battlefield!
+    |     [ability: Growlithe (foe)'s Intimidate]
+    |     (anim: StatDown)
+    |   Swampert's Attack fell!
+    |     (anim: StatDown)
+    |   Garchomp's Attack fell!
+    | 
+    | --- Turn 1 ---
+    |   [Swampert 13/176 | Growlithe 94/94 | Garchomp 183/183 | Torkoal 104/104]
+    |   Garchomp used Swords Dance!
+    |     (anim: StatUp)
+    |   Garchomp's Attack rose sharply!
+    |   Swampert ignored orders!
+    |   Swampert used Surf!
+    |     HP Garchomp (player): 183 -> 105 / 183
+    |     HP Growlithe (foe): 94 -> 0 / 94
+    |     HP Torkoal (foe): 104 -> 0 / 104
+    |   It's super effective on the opposing Growlithe!
+    |   It's super effective on the opposing Torkoal!
+    |   Steam roars up from the cooling magma... (1 more)
+    |   The opposing Growlithe fainted!
+    |     xx fainted: Growlithe (foe)
+    |   The opposing Torkoal fainted!
+    |     xx fainted: Torkoal (foe)
+    |   Swampert is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   Garchomp is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   (end of round)
+    |   Ember-Rider Ilka sent out Salazzle!
+    |     >> sent out (foe): Salazzle Lv.35 [CORROSION]
+    | 
+    | --- Turn 2 ---
+    |   [Swampert 13/176 | Salazzle 103/103 | Garchomp 105/183]
+    |   Garchomp used Crunch!
+    |     HP Salazzle (foe): 103 -> 0 / 103
+    |   The opposing Salazzle fainted!
+    |     xx fainted: Salazzle (foe)
+    |   You defeated Ember-Rider Ilka!
+    |   Two at once and still not enough. Fair's fair.
+    |   You got $2,800 for winning!
+    |   battle result code: 1
+    |   (overworld message) Crucible Herald: BOUT FIVE! Legionnaire Senna! She asked to be fifth! She says the fifth bout is where people start lying to themselves!
+    | 
+    | --- Battle start ---
+    |   field: VOLCANIC | weather: None | terrain: None
+    |   You are challenged by Ashkaar Soldier Senna!
+    |   Ashkaar Soldier Senna sent out Gabite!
+    |     >> sent out (foe): Gabite Lv.36 [ROUGHSKIN]
+    |   Go! Swampert!
+    |     >> sent out (player): Swampert Lv.50 [TORRENT]
+    | ## FIELD CHANGE: NONE -> VOLCANIC
+    |   Magma churns across the battlefield!
+    | 
+    | --- Turn 1 ---
+    |   [Swampert 13/176 | Gabite 108/108]
+    |   The opposing Gabite used Dragon Breath!
+    |     HP Swampert (player): 13 -> 0 / 176
+    |   Swampert fainted!
+    |     xx fainted: Swampert (player)
+    |   (end of round)
+    |   You're in charge, Gyarados!
+    |     >> sent out (player): Gyarados Lv.50 [INTIMIDATE]
+    |     [ability: Gyarados (player)'s Intimidate]
+    |     (anim: StatDown)
+    |   The opposing Gabite's Attack fell!
+    | 
+    | --- Turn 2 ---
+    |   [Gyarados 170/170 | Gabite 108/108]
+    |   Gyarados used Waterfall!
+    |     HP Gabite (foe): 108 -> 0 / 108
+    |     [ability: Gabite (foe)'s Rough Skin]
+    |     HP Gyarados (player): 170 -> 149 / 170
+    |   Gyarados is hurt!
+    |   The opposing Gabite fainted!
+    |     xx fainted: Gabite (foe)
+    |   Gyarados is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   (end of round)
+    |   Ashkaar Soldier Senna is about to send out Monferno. Will you switch your Pokémon?  [auto: No]
+    |   Ashkaar Soldier Senna sent out Monferno!
+    |     >> sent out (foe): Monferno Lv.36 [IRONFIST]
+    | 
+    | --- Turn 3 ---
+    |   [Gyarados 149/170 | Monferno 105/105]
+    |   Gyarados used Waterfall!
+    |     HP Monferno (foe): 105 -> 0 / 105
+    |   It's super effective!
+    |   The opposing Monferno fainted!
+    |     xx fainted: Monferno (foe)
+    |   You defeated Ashkaar Soldier Senna!
+    |   Fifth bout. Nobody's lying to themselves now.
+    |   You got $1,728 for winning!
+    |   battle result code: 1
+    |   (overworld message) Crucible Herald: BOUT SIX! Rusk the Quiet! He hasn't said a word since the Pyre Road! Nobody's sure if that's an oath or a cold!
+    | 
+    | --- Battle start ---
+    |   field: VOLCANIC | weather: None | terrain: None
+    |   You are challenged by Ashkaar Soldier Rusk!
+    |   Ashkaar Soldier Rusk sent out Shelgon!
+    |     >> sent out (foe): Shelgon Lv.36 [ROCKHEAD]
+    |   Go! Garchomp!
+    |     >> sent out (player): Garchomp Lv.50 [SANDVEIL]
+    | ## FIELD CHANGE: NONE -> VOLCANIC
+    |   Magma churns across the battlefield!
+    | 
+    | --- Turn 1 ---
+    |   [Garchomp 105/183 | Shelgon 106/106]
+    |   The opposing Shelgon used Protect!
+    |   The opposing Shelgon protected itself!
+    |   Garchomp used Dragon Claw!
+    |     (anim: Protect)
+    |   The opposing Shelgon protected itself!
+    |   (end of round)
+    | 
+    | --- Turn 2 ---
+    |   [Garchomp 105/183 | Shelgon 106/106]
+    |   Garchomp used Dragon Claw!
+    |     HP Shelgon (foe): 106 -> 0 / 106
     |   It's super effective!
     |   The opposing Shelgon fainted!
     |     xx fainted: Shelgon (foe)
@@ -3756,20 +5180,11 @@ RESULT: player lost after 5 turn(s)
     |     >> sent out (foe): Pignite Lv.36 [THICKFAT]
     | 
     | --- Turn 3 ---
-    |   [Garchomp 95/183 | Pignite 124/124]
-    |   Garchomp won't obey!
-    |   The opposing Pignite used Assurance!
-    |     HP Garchomp (player): 95 -> 79 / 183
-    |   (end of round)
-    | 
-    | --- Turn 4 ---
-    |   [Garchomp 79/183 | Pignite 124/124]
-    |   Garchomp used Earthquake!
+    |   [Garchomp 105/183 | Pignite 124/124]
+    |   Garchomp used Dragon Claw!
     |     HP Pignite (foe): 124 -> 0 / 124
-    |   It's super effective!
     |   The opposing Pignite fainted!
     |     xx fainted: Pignite (foe)
-    |   The ground heaves... the volcano is about to erupt!
     |   You defeated Ashkaar Soldier Rusk!
     |   ...
     |   You got $1,728 for winning!
@@ -3788,11 +5203,20 @@ RESULT: player lost after 5 turn(s)
     |   Magma glows beneath a dragon's hoard... Ancient wyrms watch from the stone.
     | 
     | --- Turn 1 ---
-    |   [Garchomp 79/183 | Dragonair 105/105]
-    |   Garchomp ignored orders!
-    |   Garchomp used Earthquake!
+    |   [Garchomp 105/183 | Dragonair 105/105]
+    |   Garchomp turned away!
+    |   The opposing Dragonair used Agility!
+    |     (anim: StatUp)
+    |   The opposing Dragonair's Speed rose sharply!
+    |   (end of round)
+    | 
+    | --- Turn 2 ---
+    |   [Garchomp 105/183 | Dragonair 105/105]
+    |   Garchomp used Dragon Claw!
+    |   The ancient wyrms roared in answer to Garchomp!
     |     HP Dragonair (foe): 105 -> 0 / 105
-    |   A critical hit!
+    |   It's super effective!
+    |   The wyrm statues' eyes begin to glow... (3 more)
     |   The opposing Dragonair fainted!
     |     xx fainted: Dragonair (foe)
     |   Garchomp is at the level cap (Lv. 39) and can't gain Exp. Points.
@@ -3801,31 +5225,19 @@ RESULT: player lost after 5 turn(s)
     |   Ashkaar Officer Corran sent out Hakamo-o!
     |     >> sent out (foe): Hakamo-o Lv.37 [BULLETPROOF]
     | 
-    | --- Turn 2 ---
-    |   [Garchomp 79/183 | Hakamo-o 101/101]
+    | --- Turn 3 ---
+    |   [Garchomp 105/183 | Hakamo-o 101/101]
     |   Garchomp pretended not to notice!
     |   The opposing Hakamo-o used Iron Defense!
     |     (anim: StatUp)
     |   The opposing Hakamo-o's Defense rose sharply!
     |   (end of round)
     | 
-    | --- Turn 3 ---
-    |   [Garchomp 79/183 | Hakamo-o 101/101]
-    |   Garchomp ignored orders!
-    |   Garchomp used Earthquake!
-    |     HP Hakamo-o (foe): 101 -> 55 / 101
-    |   The opposing Hakamo-o used Dragon Claw!
-    |   The ancient wyrms roared in answer to the opposing Hakamo-o!
-    |     HP Garchomp (player): 79 -> 16 / 183
-    |   It's super effective!
-    |   The wyrm statues' eyes begin to glow... (3 more)
-    |   (end of round)
-    | 
     | --- Turn 4 ---
-    |   [Garchomp 16/183 | Hakamo-o 55/101]
+    |   [Garchomp 105/183 | Hakamo-o 101/101]
     |   Garchomp used Dragon Claw!
     |   The ancient wyrms roared in answer to Garchomp!
-    |     HP Hakamo-o (foe): 55 -> 0 / 101
+    |     HP Hakamo-o (foe): 101 -> 0 / 101
     |   It's super effective!
     |   The wyrm statues' eyes begin to glow... (2 more)
     |   The opposing Hakamo-o fainted!
@@ -3836,12 +5248,10 @@ RESULT: player lost after 5 turn(s)
     |     >> sent out (foe): Magmar Lv.38 [FLAMEBODY]
     | 
     | --- Turn 5 ---
-    |   [Garchomp 16/183 | Magmar 111/111]
-    |   Garchomp ignored orders!
+    |   [Garchomp 105/183 | Magmar 111/111]
     |   Garchomp used Dragon Claw!
     |   The ancient wyrms roared in answer to Garchomp!
     |     HP Magmar (foe): 111 -> 0 / 111
-    |   A critical hit!
     |   The wyrm statues' eyes begin to glow... (1 more)
     |   The opposing Magmar fainted!
     |     xx fainted: Magmar (foe)
@@ -3901,10 +5311,10 @@ RESULT: player lost after 5 turn(s)
     |   The power of the opposing Ponyta's Fire-type moves rose!
     | 
     | --- Turn 1 ---
-    |   [Swampert 175/175 | Ponyta 88/88]
+    |   [Swampert 176/176 | Ponyta 88/88]
     |   The opposing Ponyta used Flame Wheel!
     |   The opposing Ponyta drew fire up from the magma!
-    |     HP Swampert (player): 175 -> 155 / 175
+    |     HP Swampert (player): 176 -> 156 / 176
     |   It's not very effective...
     |   Swampert used Earthquake!
     |     HP Ponyta (foe): 88 -> 0 / 88
@@ -3915,14 +5325,14 @@ RESULT: player lost after 5 turn(s)
     |   Swampert is at the level cap (Lv. 39) and can't gain Exp. Points.
     |   (end of round)
     |   The volcano erupted!
-    |     HP Swampert (player): 155 -> 144 / 175
+    |     HP Swampert (player): 156 -> 145 / 176
     |   Lava rained down around Swampert!
     |   Ashkaar Soldier Tavi is about to send out Fletchinder. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Soldier Tavi sent out Fletchinder!
     |     >> sent out (foe): Fletchinder Lv.34 [FLAMEBODY]
     | 
     | --- Turn 2 ---
-    |   [Swampert 144/175 | Fletchinder 96/96]
+    |   [Swampert 145/176 | Fletchinder 96/96]
     |   Swampert used Surf!
     |     HP Fletchinder (foe): 96 -> 0 / 96
     |   It's super effective!
@@ -3946,39 +5356,39 @@ RESULT: player lost after 5 turn(s)
     |   Magma churns across the battlefield!
     | 
     | --- Turn 1 ---
-    |   [Swampert 144/175 | Camerupt 101/101]
+    |   [Swampert 145/176 | Camerupt 101/101]
     |   Swampert pretended not to notice!
     |   The opposing Camerupt used Earth Power!
     |   Magma erupted from below!
-    |     HP Swampert (player): 144 -> 98 / 175
+    |     HP Swampert (player): 145 -> 99 / 176
     |     (anim: StatDown)
     |   Swampert's Special Defense fell!
     |   The ground heaves... the volcano is about to erupt!
     |   (end of round)
     |   The volcano erupted!
-    |     HP Swampert (player): 98 -> 87 / 175
+    |     HP Swampert (player): 99 -> 88 / 176
     |   Lava rained down around Swampert!
     |   The opposing Camerupt rode the eruption!
     |     (anim: StatUp)
     |   The opposing Camerupt's Special Attack rose!
     | 
     | --- Turn 2 ---
-    |   [Swampert 87/175 | Camerupt 101/101]
+    |   [Swampert 88/176 | Camerupt 101/101]
     |   Swampert ignored orders!
     |   Swampert used Ice Beam!
     |   The ice melted before it could land...
-    |     HP Camerupt (foe): 101 -> 70 / 101
+    |     HP Camerupt (foe): 101 -> 69 / 101
     |   The opposing Camerupt used Lava Plume!
     |   The opposing Camerupt drew fire up from the magma!
     |   The lava surged up with the opposing Camerupt!
-    |     HP Swampert (player): 87 -> 10 / 175
+    |     HP Swampert (player): 88 -> 11 / 176
     |   It's not very effective...
     |     (anim: Burn)
     |   Swampert was burned!
     |   The ground heaves... the volcano is about to erupt!
     |   (end of round)
     |     (anim: Burn)
-    |     HP Swampert (player): 10 -> 0 / 175
+    |     HP Swampert (player): 11 -> 0 / 176
     |   Swampert was hurt by its burn!
     |   Swampert fainted!
     |     xx fainted: Swampert (player)
@@ -3993,9 +5403,9 @@ RESULT: player lost after 5 turn(s)
     |   The opposing Camerupt's Attack fell!
     | 
     | --- Turn 3 ---
-    |   [Gyarados 170/170 | Camerupt 70/101]
+    |   [Gyarados 170/170 | Camerupt 69/101]
     |   Gyarados used Crunch!
-    |     HP Camerupt (foe): 70 -> 0 / 101
+    |     HP Camerupt (foe): 69 -> 0 / 101
     |   The opposing Camerupt fainted!
     |     xx fainted: Camerupt (foe)
     |   Gyarados is at the level cap (Lv. 39) and can't gain Exp. Points.
@@ -4006,51 +5416,8 @@ RESULT: player lost after 5 turn(s)
     | 
     | --- Turn 4 ---
     |   [Gyarados 170/170 | Machoke 111/111]
-    |   Gyarados used Ice Fang!
-    |   Gyarados's attack missed!
-    |   The opposing Machoke used Low Sweep!
-    |     HP Gyarados (player): 170 -> 155 / 170
-    |   It's not very effective...
-    |     (anim: StatDown)
-    |   Gyarados's Speed fell!
-    |   (end of round)
-    | 
-    | --- Turn 5 ---
-    |   [Gyarados 155/170 | Machoke 111/111]
-    |   Gyarados won't obey!
-    |   The opposing Machoke used Vital Throw!
-    |     HP Gyarados (player): 155 -> 140 / 170
-    |   It's not very effective...
-    |   (end of round)
-    | 
-    | --- Turn 6 ---
-    |   [Gyarados 140/170 | Machoke 111/111]
-    |   Gyarados ignored orders!
-    |   Gyarados used Dragon Dance!
-    |     (anim: StatUp)
-    |   Gyarados's Attack rose!
-    |   Gyarados's Speed rose!
-    |   The opposing Machoke used Vital Throw!
-    |     HP Gyarados (player): 140 -> 124 / 170
-    |   It's not very effective...
-    |   (end of round)
-    | 
-    | --- Turn 7 ---
-    |   [Gyarados 124/170 | Machoke 111/111]
-    |   Gyarados used Ice Fang!
-    |   The ice melted before it could land...
-    |     HP Machoke (foe): 111 -> 61 / 111
-    |   The opposing Machoke used Low Sweep!
-    |     HP Gyarados (player): 124 -> 108 / 170
-    |   It's not very effective...
-    |     (anim: StatDown)
-    |   Gyarados's Speed fell!
-    |   (end of round)
-    | 
-    | --- Turn 8 ---
-    |   [Gyarados 108/170 | Machoke 61/111]
     |   Gyarados used Waterfall!
-    |     HP Machoke (foe): 61 -> 0 / 111
+    |     HP Machoke (foe): 111 -> 0 / 111
     |   The opposing Machoke fainted!
     |     xx fainted: Machoke (foe)
     |   You defeated Ashkaar Soldier Hollen!
@@ -4082,61 +5449,67 @@ RESULT: player lost after 5 turn(s)
     |   Gyarados's Attack fell!
     | 
     | --- Turn 1 ---
-    |   [Garchomp 183/183 | Growlithe 94/94 | Gyarados 108/170 | Torkoal 104/104]
-    |   Garchomp ignored orders!
-    |   Garchomp used Dragon Claw!
-    |     HP Torkoal (foe): 104 -> 70 / 104
-    |     HP Gyarados (player): 108 -> 89 / 170
-    |   Gyarados won't obey! It hurt itself in its confusion!
-    |   The opposing Growlithe used Fire Fang!
-    |   The opposing Growlithe's attack missed!
+    |   [Garchomp 183/183 | Growlithe 94/94 | Gyarados 170/170 | Torkoal 104/104]
+    |   Garchomp used Earthquake!
+    |   It doesn't affect Gyarados...
+    |     HP Growlithe (foe): 94 -> 0 / 94
+    |     HP Torkoal (foe): 104 -> 27 / 104
+    |   It's super effective on the opposing Growlithe!
+    |   It's super effective on the opposing Torkoal!
+    |   The opposing Growlithe fainted!
+    |     xx fainted: Growlithe (foe)
+    |   The ground heaves... the volcano is about to erupt!
+    |   Garchomp is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   Gyarados is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   Gyarados pretended not to notice!
     |   The opposing Torkoal used Lava Plume!
     |   The opposing Torkoal drew fire up from the magma!
     |   The lava surged up with the opposing Torkoal!
-    |     HP Growlithe (foe): 94 -> 52 / 94
-    |     HP Garchomp (player): 183 -> 160 / 183
-    |     HP Gyarados (player): 89 -> 66 / 170
+    |     HP Garchomp (player): 183 -> 158 / 183
+    |     HP Gyarados (player): 170 -> 140 / 170
     |   It's not very effective on Garchomp...
-    |   It's not very effective on the opposing Growlithe...
+    |   A critical hit on Gyarados!
     |   It's not very effective on Gyarados...
-    |   The ground heaves... the volcano is about to erupt!
+    |     (anim: Burn)
+    |   Gyarados was burned!
     |   (end of round)
+    |     (anim: Burn)
+    |     HP Gyarados (player): 140 -> 130 / 170
+    |   Gyarados was hurt by its burn!
     |   The volcano erupted!
-    |     HP Garchomp (player): 160 -> 149 / 183
+    |     HP Garchomp (player): 158 -> 147 / 183
     |   Lava rained down around Garchomp!
-    |   The opposing Growlithe rode the eruption!
-    |     (anim: StatUp)
-    |   The opposing Growlithe's Attack rose!
     |   The opposing Torkoal rode the eruption!
     |     (anim: StatUp)
     |   The opposing Torkoal's Special Attack rose!
+    |   Ember-Rider Ilka sent out Salazzle!
+    |     >> sent out (foe): Salazzle Lv.35 [CORROSION]
     | 
     | --- Turn 2 ---
-    |   [Garchomp 149/183 | Growlithe 52/94 | Gyarados 66/170 | Torkoal 70/104]
-    |   Garchomp ignored orders!
-    |   Garchomp used Crunch!
-    |     HP Growlithe (foe): 52 -> 0 / 94
-    |   The opposing Growlithe fainted!
-    |     xx fainted: Growlithe (foe)
-    |   Garchomp is at the level cap (Lv. 39) and can't gain Exp. Points.
-    |   Gyarados is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   [Garchomp 147/183 | Salazzle 103/103 | Gyarados 130/170 BURN | Torkoal 27/104]
+    |   Garchomp is loafing around!
+    |   The opposing Salazzle used Poison Fang!
+    |     HP Garchomp (player): 147 -> 141 / 183
+    |   It's not very effective...
     |   Gyarados used Waterfall!
-    |     HP Torkoal (foe): 70 -> 0 / 104
+    |     HP Torkoal (foe): 27 -> 0 / 104
     |   It's super effective!
     |   The opposing Torkoal fainted!
     |     xx fainted: Torkoal (foe)
     |   (end of round)
-    |   Ember-Rider Ilka sent out Salazzle!
-    |     >> sent out (foe): Salazzle Lv.35 [CORROSION]
+    |     (anim: Burn)
+    |     HP Gyarados (player): 130 -> 120 / 170
+    |   Gyarados was hurt by its burn!
     | 
     | --- Turn 3 ---
-    |   [Garchomp 149/183 | Salazzle 103/103 | Gyarados 66/170]
-    |   Garchomp is loafing around!
-    |   Gyarados used Waterfall!
+    |   [Garchomp 141/183 | Salazzle 103/103 | Gyarados 120/170 BURN]
+    |   Garchomp used Earthquake!
+    |   It doesn't affect Gyarados...
     |     HP Salazzle (foe): 103 -> 0 / 103
-    |   It's super effective!
+    |   It's super effective on the opposing Salazzle!
     |   The opposing Salazzle fainted!
     |     xx fainted: Salazzle (foe)
+    |   The ground heaves... the volcano is about to erupt!
     |   You defeated Ember-Rider Ilka!
     |   Two at once and still not enough. Fair's fair.
     |   You got $2,800 for winning!
@@ -4154,53 +5527,76 @@ RESULT: player lost after 5 turn(s)
     |   Magma churns across the battlefield!
     | 
     | --- Turn 1 ---
-    |   [Garchomp 149/183 | Gabite 108/108]
-    |   Garchomp ignored orders!
-    |   Garchomp used Swords Dance!
-    |     (anim: StatUp)
-    |   Garchomp's Attack rose sharply!
+    |   [Garchomp 141/183 | Gabite 108/108]
+    |   Garchomp used Crunch!
+    |     HP Gabite (foe): 108 -> 27 / 108
+    |     [ability: Gabite (foe)'s Rough Skin]
+    |     HP Garchomp (player): 141 -> 119 / 183
+    |   Garchomp is hurt!
     |   The opposing Gabite used Dragon Breath!
-    |     HP Garchomp (player): 149 -> 119 / 183
+    |     HP Garchomp (player): 119 -> 90 / 183
     |   It's super effective!
     |     (anim: Paralysis)
     |   Garchomp is paralyzed! It may be unable to move!
     |   (end of round)
     | 
     | --- Turn 2 ---
-    |   [Garchomp 119/183 PARALYSIS | Gabite 108/108]
+    |   [Garchomp 90/183 PARALYSIS | Gabite 27/108]
     |   The opposing Gabite used Bite!
-    |     HP Garchomp (player): 119 -> 106 / 183
-    |   Garchomp pretended not to notice!
+    |     HP Garchomp (player): 90 -> 76 / 183
+    |   Garchomp flinched and couldn't move!
     |   (end of round)
     | 
     | --- Turn 3 ---
-    |   [Garchomp 106/183 PARALYSIS | Gabite 108/108]
+    |   [Garchomp 76/183 PARALYSIS | Gabite 27/108]
+    |   The opposing Gabite used Dragon Breath!
+    |     HP Garchomp (player): 76 -> 46 / 183
+    |   It's super effective!
+    |   Garchomp pretended not to notice!
+    |   (end of round)
+    | 
+    | --- Turn 4 ---
+    |   [Garchomp 46/183 PARALYSIS | Gabite 27/108]
     |   The opposing Gabite used Bite!
-    |     HP Garchomp (player): 106 -> 93 / 183
-    |   Garchomp used Earthquake!
-    |     HP Gabite (foe): 108 -> 0 / 108
+    |     HP Garchomp (player): 46 -> 31 / 183
+    |   Garchomp ignored orders!
+    |   Garchomp used Dragon Claw!
+    |     HP Gabite (foe): 27 -> 0 / 108
+    |   It's super effective!
+    |     [ability: Gabite (foe)'s Rough Skin]
+    |     HP Garchomp (player): 31 -> 9 / 183
+    |   Garchomp is hurt!
     |   The opposing Gabite fainted!
     |     xx fainted: Gabite (foe)
-    |   The ground heaves... the volcano is about to erupt!
     |   Garchomp is at the level cap (Lv. 39) and can't gain Exp. Points.
     |   (end of round)
-    |   The volcano erupted!
-    |     HP Garchomp (player): 93 -> 82 / 183
-    |   Lava rained down around Garchomp!
     |   Ashkaar Soldier Senna is about to send out Monferno. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Soldier Senna sent out Monferno!
     |     >> sent out (foe): Monferno Lv.36 [IRONFIST]
     | 
-    | --- Turn 4 ---
-    |   [Garchomp 82/183 PARALYSIS | Monferno 105/105]
+    | --- Turn 5 ---
+    |   [Garchomp 9/183 PARALYSIS | Monferno 105/105]
     |   The opposing Monferno used Power-Up Punch!
-    |     HP Garchomp (player): 82 -> 67 / 183
+    |     HP Garchomp (player): 9 -> 0 / 183
+    |   Garchomp fainted!
+    |     xx fainted: Garchomp (player)
     |     (anim: StatUp)
     |   The opposing Monferno's Attack rose!
-    |   Garchomp used Dragon Claw!
+    |   (end of round)
+    |   You're in charge, Gyarados!
+    |     >> sent out (player): Gyarados Lv.50 [INTIMIDATE]
+    |     [ability: Gyarados (player)'s Intimidate]
+    |     (anim: StatDown)
+    |   The opposing Monferno's Attack fell!
+    | 
+    | --- Turn 6 ---
+    |   [Gyarados 120/170 BURN | Monferno 105/105]
+    |   Gyarados used Waterfall!
     |     HP Monferno (foe): 105 -> 0 / 105
+    |   It's super effective!
     |   The opposing Monferno fainted!
     |     xx fainted: Monferno (foe)
+    |   Gyarados is at the level cap (Lv. 39) and can't gain Exp. Points.
     |   You defeated Ashkaar Soldier Senna!
     |   Fifth bout. Nobody's lying to themselves now.
     |   You got $1,728 for winning!
@@ -4212,32 +5608,148 @@ RESULT: player lost after 5 turn(s)
     |   You are challenged by Ashkaar Soldier Rusk!
     |   Ashkaar Soldier Rusk sent out Shelgon!
     |     >> sent out (foe): Shelgon Lv.36 [ROCKHEAD]
-    |   Go! Garchomp!
-    |     >> sent out (player): Garchomp Lv.50 [SANDVEIL]
+    |   Go! Gyarados!
+    |     >> sent out (player): Gyarados Lv.50 [INTIMIDATE]
     | ## FIELD CHANGE: NONE -> VOLCANIC
     |   Magma churns across the battlefield!
+    |     [ability: Gyarados (player)'s Intimidate]
+    |     (anim: StatDown)
+    |   The opposing Shelgon's Attack fell!
     | 
     | --- Turn 1 ---
-    |   [Garchomp 67/183 PARALYSIS | Shelgon 106/106]
-    |   Garchomp used Dragon Claw!
-    |     HP Shelgon (foe): 106 -> 0 / 106
+    |   [Gyarados 120/170 BURN | Shelgon 106/106]
+    |   Gyarados ignored orders!
+    |   Gyarados used Dragon Dance!
+    |     (anim: StatUp)
+    |   Gyarados's Attack rose!
+    |   Gyarados's Speed rose!
+    |   The opposing Shelgon used Crunch!
+    |     HP Gyarados (player): 120 -> 106 / 170
+    |   (end of round)
+    |     (anim: Burn)
+    |     HP Gyarados (player): 106 -> 96 / 170
+    |   Gyarados was hurt by its burn!
+    | 
+    | --- Turn 2 ---
+    |   [Gyarados 96/170 BURN | Shelgon 106/106]
+    |   Gyarados turned away!
+    |   The opposing Shelgon used Headbutt!
+    |     HP Gyarados (player): 96 -> 83 / 170
+    |   (end of round)
+    |     (anim: Burn)
+    |     HP Gyarados (player): 83 -> 73 / 170
+    |   Gyarados was hurt by its burn!
+    | 
+    | --- Turn 3 ---
+    |   [Gyarados 73/170 BURN | Shelgon 106/106]
+    |   Gyarados used Ice Fang!
+    |   The ice melted before it could land...
+    |     HP Shelgon (foe): 106 -> 73 / 106
     |   It's super effective!
+    |   The opposing Shelgon used Dragon Claw!
+    |     HP Gyarados (player): 73 -> 52 / 170
+    |   (end of round)
+    |     (anim: Burn)
+    |     HP Gyarados (player): 52 -> 42 / 170
+    |   Gyarados was hurt by its burn!
+    | 
+    | --- Turn 4 ---
+    |   [Gyarados 42/170 BURN | Shelgon 73/106]
+    |   Gyarados ignored orders!
+    |   Gyarados used Ice Fang!
+    |   The ice melted before it could land...
+    |     HP Shelgon (foe): 73 -> 39 / 106
+    |   It's super effective!
+    |   The opposing Shelgon used Dragon Claw!
+    |     HP Gyarados (player): 42 -> 21 / 170
+    |   (end of round)
+    |     (anim: Burn)
+    |     HP Gyarados (player): 21 -> 11 / 170
+    |   Gyarados was hurt by its burn!
+    | 
+    | --- Turn 5 ---
+    |   [Gyarados 11/170 BURN | Shelgon 39/106]
+    |   Gyarados used Ice Fang!
+    |   The ice melted before it could land...
+    |     HP Shelgon (foe): 39 -> 6 / 106
+    |   It's super effective!
+    |   The opposing Shelgon flinched and couldn't move!
+    |   (end of round)
+    |     (anim: Burn)
+    |     HP Gyarados (player): 11 -> 1 / 170
+    |   Gyarados was hurt by its burn!
+    | 
+    | --- Turn 6 ---
+    |   [Gyarados 1/170 BURN | Shelgon 6/106]
+    |   Good job, Gyarados! Come back!
+    |     << recalled: Gyarados (player)
+    |   Your opponent's weak! Get 'em, Lucario!
+    |     >> sent out (player): Lucario Lv.50 [STEADFAST]
+    |   The opposing Shelgon used Crunch!
+    |     HP Lucario (player): 145 -> 136 / 145
+    |   It's not very effective...
+    |   (end of round)
+    | 
+    | --- Turn 7 ---
+    |   [Lucario 136/145 | Shelgon 6/106]
+    |   Lucario used Nasty Plot!
+    |     (anim: StatUp)
+    |   Lucario's Special Attack rose sharply!
+    |   The opposing Shelgon used Crunch!
+    |     HP Lucario (player): 136 -> 127 / 145
+    |   It's not very effective...
+    |   (end of round)
+    | 
+    | --- Turn 8 ---
+    |   [Lucario 127/145 | Shelgon 6/106]
+    |   Lucario used Flash Cannon!
+    |     HP Shelgon (foe): 6 -> 0 / 106
     |   The opposing Shelgon fainted!
     |     xx fainted: Shelgon (foe)
-    |   Garchomp is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   Gyarados is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   Lucario is at the level cap (Lv. 39) and can't gain Exp. Points.
     |   (end of round)
     |   Ashkaar Soldier Rusk is about to send out Pignite. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Soldier Rusk sent out Pignite!
     |     >> sent out (foe): Pignite Lv.36 [THICKFAT]
     | 
-    | --- Turn 2 ---
-    |   [Garchomp 67/183 PARALYSIS | Pignite 124/124]
-    |   Garchomp used Earthquake!
-    |     HP Pignite (foe): 124 -> 0 / 124
+    | --- Turn 9 ---
+    |   [Lucario 127/145 | Pignite 124/124]
+    |   Lucario used Flash Cannon!
+    |     HP Pignite (foe): 124 -> 4 / 124
+    |   It's not very effective...
+    |   The opposing Pignite used Heat Crash!
+    |   The opposing Pignite drew fire up from the magma!
+    |   The opposing Pignite crashed down like a lava bomb!
+    |     HP Lucario (player): 127 -> 46 / 145
+    |   It's super effective!
+    |   (end of round)
+    | 
+    | --- Turn 10 ---
+    |   [Lucario 46/145 | Pignite 4/124]
+    |   Lucario turned away!
+    |   The opposing Pignite used Heat Crash!
+    |   The opposing Pignite drew fire up from the magma!
+    |   The opposing Pignite crashed down like a lava bomb!
+    |     HP Lucario (player): 46 -> 0 / 145
+    |   It's super effective!
+    |   Lucario fainted!
+    |     xx fainted: Lucario (player)
+    |   (end of round)
+    |   Your opponent's weak! Get 'em, Gyarados!
+    |     >> sent out (player): Gyarados Lv.50 [INTIMIDATE]
+    |     [ability: Gyarados (player)'s Intimidate]
+    |     (anim: StatDown)
+    |   The opposing Pignite's Attack fell!
+    | 
+    | --- Turn 11 ---
+    |   [Gyarados 1/170 BURN | Pignite 4/124]
+    |   Gyarados ignored orders!
+    |   Gyarados used Waterfall!
+    |     HP Pignite (foe): 4 -> 0 / 124
     |   It's super effective!
     |   The opposing Pignite fainted!
     |     xx fainted: Pignite (foe)
-    |   The ground heaves... the volcano is about to erupt!
     |   You defeated Ashkaar Soldier Rusk!
     |   ...
     |   You got $1,728 for winning!
@@ -4250,129 +5762,23 @@ RESULT: player lost after 5 turn(s)
     |   You are challenged by Ashkaar Officer Corran!
     |   Ashkaar Officer Corran sent out Dragonair!
     |     >> sent out (foe): Dragonair Lv.37 [MARVELSCALE]
-    |   Go! Garchomp!
-    |     >> sent out (player): Garchomp Lv.50 [SANDVEIL]
+    |   Go! Gyarados!
+    |     >> sent out (player): Gyarados Lv.50 [INTIMIDATE]
     | ## FIELD CHANGE: NONE -> DRAGONS_DEN
     |   Magma glows beneath a dragon's hoard... Ancient wyrms watch from the stone.
-    | 
-    | --- Turn 1 ---
-    |   [Garchomp 67/183 PARALYSIS | Dragonair 105/105]
-    |   Garchomp used Earthquake!
-    |     HP Dragonair (foe): 105 -> 1 / 105
-    |   The opposing Dragonair used Dragon Tail!
-    |   The ancient wyrms roared in answer to the opposing Dragonair!
-    |     HP Garchomp (player): 67 -> 18 / 183
-    |   It's super effective!
-    |   The wyrm statues' eyes begin to glow... (3 more)
-    |     << recalled: Garchomp (player)
-    |     >> sent out (player): Gyarados Lv.50 [INTIMIDATE]
-    |   Gyarados was dragged out!
     |     [ability: Gyarados (player)'s Intimidate]
     |     (anim: StatDown)
     |   The opposing Dragonair's Attack fell!
-    |   (end of round)
     | 
-    | --- Turn 2 ---
-    |   [Gyarados 66/170 | Dragonair 1/105]
-    |   Gyarados is loafing around!
-    |   The opposing Dragonair used Thunder Wave!
-    |     (anim: Paralysis)
-    |   Gyarados is paralyzed! It may be unable to move!
-    |   (end of round)
-    | 
-    | --- Turn 3 ---
-    |   [Gyarados 66/170 PARALYSIS | Dragonair 1/105]
-    |   Gyarados ignored orders!
-    |   Gyarados used Waterfall!
-    |   The lair's heat boiled the water away...
-    |     HP Dragonair (foe): 1 -> 0 / 105
-    |   It's not very effective...
-    |   Steam hisses from the cooling magma... (2 more)
-    |   The opposing Dragonair fainted!
-    |     xx fainted: Dragonair (foe)
-    |   Garchomp is at the level cap (Lv. 39) and can't gain Exp. Points.
-    |   Gyarados is at the level cap (Lv. 39) and can't gain Exp. Points.
-    |   (end of round)
-    |   Ashkaar Officer Corran is about to send out Hakamo-o. Will you switch your Pokémon?  [auto: No]
-    |   Ashkaar Officer Corran sent out Hakamo-o!
-    |     >> sent out (foe): Hakamo-o Lv.37 [BULLETPROOF]
-    | 
-    | --- Turn 4 ---
-    |   [Gyarados 66/170 PARALYSIS | Hakamo-o 101/101]
-    |   The opposing Hakamo-o used Iron Defense!
-    |     (anim: StatUp)
-    |   The opposing Hakamo-o's Defense rose sharply!
-    |     HP Gyarados (player): 66 -> 39 / 170
-    |   Gyarados won't obey! It hurt itself in its confusion!
-    |   (end of round)
-    | 
-    | --- Turn 5 ---
-    |   [Gyarados 39/170 PARALYSIS | Hakamo-o 101/101]
-    |   The opposing Hakamo-o used Dragon Claw!
-    |   The ancient wyrms roared in answer to the opposing Hakamo-o!
-    |     HP Gyarados (player): 39 -> 0 / 170
-    |   The wyrm statues' eyes begin to glow... (2 more)
+    | --- Turn 1 ---
+    |   [Gyarados 1/170 BURN | Dragonair 105/105]
+    |   Gyarados turned away!
+    |   The opposing Dragonair used Dragon Tail!
+    |   The ancient wyrms roared in answer to the opposing Dragonair!
+    |     HP Gyarados (player): 1 -> 0 / 170
+    |   The wyrm statues' eyes begin to glow... (3 more)
     |   Gyarados fainted!
     |     xx fainted: Gyarados (player)
-    |   (end of round)
-    |   You're in charge, Lucario!
-    |     >> sent out (player): Lucario Lv.50 [STEADFAST]
-    | 
-    | --- Turn 6 ---
-    |   [Lucario 145/145 | Hakamo-o 101/101]
-    |   Lucario used Flash Cannon!
-    |     HP Hakamo-o (foe): 101 -> 26 / 101
-    |   The opposing Hakamo-o used Iron Defense!
-    |     (anim: StatUp)
-    |   The opposing Hakamo-o's Defense rose sharply!
-    |   (end of round)
-    | 
-    | --- Turn 7 ---
-    |   [Lucario 145/145 | Hakamo-o 26/101]
-    |   Lucario ignored orders!
-    |   Lucario used Aura Sphere!
-    |     [ability: Hakamo-o (foe)'s Bulletproof]
-    |   It doesn't affect the opposing Hakamo-o...
-    |   The opposing Hakamo-o used Dragon Claw!
-    |   The ancient wyrms roared in answer to the opposing Hakamo-o!
-    |     HP Lucario (player): 145 -> 118 / 145
-    |   It's not very effective...
-    |   The wyrm statues' eyes begin to glow... (1 more)
-    |   (end of round)
-    | 
-    | --- Turn 8 ---
-    |   [Lucario 118/145 | Hakamo-o 26/101]
-    |   Lucario used Flash Cannon!
-    |     HP Hakamo-o (foe): 26 -> 0 / 101
-    |   The opposing Hakamo-o fainted!
-    |     xx fainted: Hakamo-o (foe)
-    |   Lucario is at the level cap (Lv. 39) and can't gain Exp. Points.
-    |   (end of round)
-    |   Ashkaar Officer Corran is about to send out Magmar. Will you switch your Pokémon?  [auto: No]
-    |   Ashkaar Officer Corran sent out Magmar!
-    |     >> sent out (foe): Magmar Lv.38 [FLAMEBODY]
-    | 
-    | --- Turn 9 ---
-    |   [Lucario 118/145 | Magmar 111/111]
-    |   Lucario won't obey!
-    |   The opposing Magmar used Lava Plume!
-    |   The magma-lit den blazed with Lava Plume!
-    |     HP Lucario (player): 118 -> 0 / 145
-    |   It's super effective!
-    |   Lucario fainted!
-    |     xx fainted: Lucario (player)
-    |   (end of round)
-    |   You're in charge, Garchomp!
-    |     >> sent out (player): Garchomp Lv.50 [SANDVEIL]
-    | 
-    | --- Turn 10 ---
-    |   [Garchomp 18/183 PARALYSIS | Magmar 111/111]
-    |   The opposing Magmar used Lava Plume!
-    |   The magma-lit den blazed with Lava Plume!
-    |     HP Garchomp (player): 18 -> 0 / 183
-    |   It's not very effective...
-    |   Garchomp fainted!
-    |     xx fainted: Garchomp (player)
     |   You have no more Pokémon that can fight!
     |   You lost against Ashkaar Officer Corran!
     |   You gave $4,000 to the winner...
@@ -4422,10 +5828,10 @@ RESULT: player lost after 5 turn(s)
     |   The power of the opposing Ponyta's Fire-type moves rose!
     | 
     | --- Turn 1 ---
-    |   [Swampert 175/175 | Ponyta 88/88]
+    |   [Swampert 176/176 | Ponyta 88/88]
     |   The opposing Ponyta used Flame Wheel!
     |   The opposing Ponyta drew fire up from the magma!
-    |     HP Swampert (player): 175 -> 156 / 175
+    |     HP Swampert (player): 176 -> 157 / 176
     |   It's not very effective...
     |   Swampert used Surf!
     |     HP Ponyta (foe): 88 -> 0 / 88
@@ -4440,7 +5846,7 @@ RESULT: player lost after 5 turn(s)
     |     >> sent out (foe): Fletchinder Lv.34 [FLAMEBODY]
     | 
     | --- Turn 2 ---
-    |   [Swampert 156/175 | Fletchinder 96/96]
+    |   [Swampert 157/176 | Fletchinder 96/96]
     |   Swampert turned away!
     |   The opposing Fletchinder used Agility!
     |     (anim: StatUp)
@@ -4448,30 +5854,30 @@ RESULT: player lost after 5 turn(s)
     |   (end of round)
     | 
     | --- Turn 3 ---
-    |   [Swampert 156/175 | Fletchinder 96/96]
+    |   [Swampert 157/176 | Fletchinder 96/96]
     |   The opposing Fletchinder used Flame Charge!
     |   The opposing Fletchinder drew fire up from the magma!
-    |     HP Swampert (player): 156 -> 145 / 175
+    |     HP Swampert (player): 157 -> 146 / 176
     |   It's not very effective...
     |     (anim: StatUp)
     |   The opposing Fletchinder's Speed rose!
     |   Swampert ignored orders!
     |   Swampert used Ice Beam!
     |   The ice melted before it could land...
-    |     HP Fletchinder (foe): 96 -> 59 / 96
+    |     HP Fletchinder (foe): 96 -> 58 / 96
     |   (end of round)
     | 
     | --- Turn 4 ---
-    |   [Swampert 145/175 | Fletchinder 59/96]
+    |   [Swampert 146/176 | Fletchinder 58/96]
     |   The opposing Fletchinder used Flame Charge!
     |   The opposing Fletchinder drew fire up from the magma!
-    |     HP Swampert (player): 145 -> 134 / 175
+    |     HP Swampert (player): 146 -> 135 / 176
     |   It's not very effective...
     |     (anim: StatUp)
     |   The opposing Fletchinder's Speed rose!
     |   Swampert ignored orders!
     |   Swampert used Surf!
-    |     HP Fletchinder (foe): 59 -> 0 / 96
+    |     HP Fletchinder (foe): 58 -> 0 / 96
     |   It's super effective!
     | ## FIELD CHANGE: VOLCANIC -> ASHEN_WASTE
     |   The magma was quenched! It set into black glass, and steam roars from every crack!
@@ -4494,7 +5900,7 @@ RESULT: player lost after 5 turn(s)
     |   Magma churns across the battlefield!
     | 
     | --- Turn 1 ---
-    |   [Swampert 134/175 | Camerupt 101/101]
+    |   [Swampert 135/176 | Camerupt 101/101]
     |   Swampert used Earthquake!
     |     HP Camerupt (foe): 101 -> 0 / 101
     |   It's super effective!
@@ -4504,14 +5910,14 @@ RESULT: player lost after 5 turn(s)
     |   Swampert is at the level cap (Lv. 39) and can't gain Exp. Points.
     |   (end of round)
     |   The volcano erupted!
-    |     HP Swampert (player): 134 -> 123 / 175
+    |     HP Swampert (player): 135 -> 124 / 176
     |   Lava rained down around Swampert!
     |   Ashkaar Soldier Hollen is about to send out Machoke. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Soldier Hollen sent out Machoke!
     |     >> sent out (foe): Machoke Lv.35 [GUTS]
     | 
     | --- Turn 2 ---
-    |   [Swampert 123/175 | Machoke 111/111]
+    |   [Swampert 124/176 | Machoke 111/111]
     |   Swampert ignored orders!
     |   Swampert used Earthquake!
     |     HP Machoke (foe): 111 -> 0 / 111
@@ -4542,42 +5948,92 @@ RESULT: player lost after 5 turn(s)
     |   Garchomp's Attack fell!
     | 
     | --- Turn 1 ---
-    |   [Swampert 123/175 | Growlithe 94/94 | Garchomp 183/183 | Torkoal 104/104]
+    |   [Swampert 124/176 | Growlithe 94/94 | Garchomp 183/183 | Torkoal 104/104]
+    |   Garchomp used Swords Dance!
+    |     (anim: StatUp)
+    |   Garchomp's Attack rose sharply!
+    |   Swampert turned away!
+    |   The opposing Growlithe used Fire Fang!
+    |   The opposing Growlithe drew fire up from the magma!
+    |     HP Garchomp (player): 183 -> 170 / 183
+    |   It's not very effective...
+    |     (anim: Burn)
+    |   Garchomp was burned!
+    |   The opposing Torkoal used Lava Plume!
+    |   The opposing Torkoal drew fire up from the magma!
+    |   The lava surged up with the opposing Torkoal!
+    |     HP Growlithe (foe): 94 -> 50 / 94
+    |     HP Swampert (player): 124 -> 104 / 176
+    |     HP Garchomp (player): 170 -> 146 / 183
+    |   It's not very effective on Swampert...
+    |   It's not very effective on the opposing Growlithe...
+    |   It's not very effective on Garchomp...
+    |     (anim: Burn)
+    |   Swampert was burned!
+    |   The ground heaves... the volcano is about to erupt!
+    |   (end of round)
+    |     (anim: Burn)
+    |     HP Garchomp (player): 146 -> 135 / 183
+    |   Garchomp was hurt by its burn!
+    |     (anim: Burn)
+    |     HP Swampert (player): 104 -> 93 / 176
+    |   Swampert was hurt by its burn!
+    |   The volcano erupted!
+    |     HP Garchomp (player): 135 -> 124 / 183
+    |   Lava rained down around Garchomp!
+    |     HP Swampert (player): 93 -> 82 / 176
+    |   Lava rained down around Swampert!
+    |   The opposing Growlithe rode the eruption!
+    |     (anim: StatUp)
+    |   The opposing Growlithe's Attack rose!
+    |   The opposing Torkoal rode the eruption!
+    |     (anim: StatUp)
+    |   The opposing Torkoal's Special Attack rose!
+    | 
+    | --- Turn 2 ---
+    |   [Swampert 82/176 BURN | Growlithe 50/94 | Garchomp 124/183 BURN | Torkoal 104/104]
+    |   The opposing Torkoal used Protect!
+    |   The opposing Torkoal protected itself!
     |   Garchomp used Crunch!
-    |     HP Growlithe (foe): 94 -> 35 / 94
-    |   Swampert used Surf!
-    |     HP Garchomp (player): 183 -> 142 / 183
-    |     HP Growlithe (foe): 35 -> 0 / 94
-    |     HP Torkoal (foe): 104 -> 0 / 104
-    |   It's super effective on the opposing Growlithe!
-    |   It's super effective on the opposing Torkoal!
-    |   Steam roars up from the cooling magma... (1 more)
+    |     HP Growlithe (foe): 50 -> 0 / 94
     |   The opposing Growlithe fainted!
     |     xx fainted: Growlithe (foe)
-    |   The opposing Torkoal fainted!
-    |     xx fainted: Torkoal (foe)
     |   Swampert is at the level cap (Lv. 39) and can't gain Exp. Points.
     |   Garchomp is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   Swampert used Surf!
+    |     (anim: Protect)
+    |   The opposing Torkoal protected itself!
+    |     HP Garchomp (player): 124 -> 76 / 183
+    |   Steam roars up from the cooling magma... (1 more)
     |   (end of round)
+    |     (anim: Burn)
+    |     HP Garchomp (player): 76 -> 65 / 183
+    |   Garchomp was hurt by its burn!
+    |     (anim: Burn)
+    |     HP Swampert (player): 82 -> 71 / 176
+    |   Swampert was hurt by its burn!
     |   Ember-Rider Ilka sent out Salazzle!
     |     >> sent out (foe): Salazzle Lv.35 [CORROSION]
     | 
-    | --- Turn 2 ---
-    |   [Swampert 123/175 | Salazzle 103/103 | Garchomp 142/183]
+    | --- Turn 3 ---
+    |   [Swampert 71/176 BURN | Salazzle 103/103 | Garchomp 65/183 BURN | Torkoal 104/104]
     |   Garchomp used Crunch!
-    |     HP Salazzle (foe): 103 -> 46 / 103
+    |     HP Salazzle (foe): 103 -> 37 / 103
     |   The opposing Salazzle used Nasty Plot!
     |     (anim: StatUp)
     |   The opposing Salazzle's Special Attack rose sharply!
-    |   Swampert is loafing around!
-    |   (end of round)
-    | 
-    | --- Turn 3 ---
-    |   [Swampert 123/175 | Salazzle 46/103 | Garchomp 142/183]
-    |   Garchomp used Crunch!
-    |     HP Salazzle (foe): 46 -> 0 / 103
+    |   Swampert used Surf!
+    |     HP Garchomp (player): 65 -> 4 / 183
+    |     HP Salazzle (foe): 37 -> 0 / 103
+    |     HP Torkoal (foe): 104 -> 0 / 104
+    |   It's super effective on the opposing Salazzle!
+    |   It's super effective on the opposing Torkoal!
+    | ## FIELD CHANGE: VOLCANIC -> ASHEN_WASTE
+    |   The magma was quenched! It set into black glass, and steam roars from every crack!
     |   The opposing Salazzle fainted!
     |     xx fainted: Salazzle (foe)
+    |   The opposing Torkoal fainted!
+    |     xx fainted: Torkoal (foe)
     |   You defeated Ember-Rider Ilka!
     |   Two at once and still not enough. Fair's fair.
     |   You got $2,800 for winning!
@@ -4595,93 +6051,43 @@ RESULT: player lost after 5 turn(s)
     |   Magma churns across the battlefield!
     | 
     | --- Turn 1 ---
-    |   [Swampert 123/175 | Gabite 108/108]
-    |   The opposing Gabite used Dragon Breath!
-    |     HP Swampert (player): 123 -> 109 / 175
-    |   Swampert ignored orders!
-    |   Swampert used Protect!
-    |   But it failed!
-    |   (end of round)
-    | 
-    | --- Turn 2 ---
-    |   [Swampert 109/175 | Gabite 108/108]
-    |   The opposing Gabite used Bite!
-    |     HP Swampert (player): 109 -> 95 / 175
-    |   Swampert won't obey!
-    |   (end of round)
-    | 
-    | --- Turn 3 ---
-    |   [Swampert 95/175 | Gabite 108/108]
-    |   The opposing Gabite used Dragon Breath!
-    |     HP Swampert (player): 95 -> 82 / 175
-    |   Swampert ignored orders!
-    |   Swampert used Earthquake!
+    |   [Swampert 71/176 BURN | Gabite 108/108]
+    |   The opposing Gabite used Bulldoze!
+    |     HP Swampert (player): 71 -> 48 / 176
+    |     (anim: StatDown)
+    |   Swampert's Speed fell!
+    |   The ground heaves... the volcano is about to erupt!
+    |   Swampert used Ice Beam!
+    |   The ice melted before it could land...
     |     HP Gabite (foe): 108 -> 0 / 108
+    |   It's super effective!
     |   The opposing Gabite fainted!
     |     xx fainted: Gabite (foe)
-    |   The ground heaves... the volcano is about to erupt!
     |   Swampert is at the level cap (Lv. 39) and can't gain Exp. Points.
     |   (end of round)
+    |     (anim: Burn)
+    |     HP Swampert (player): 48 -> 37 / 176
+    |   Swampert was hurt by its burn!
     |   The volcano erupted!
-    |     HP Swampert (player): 82 -> 71 / 175
+    |     HP Swampert (player): 37 -> 26 / 176
     |   Lava rained down around Swampert!
     |   Ashkaar Soldier Senna is about to send out Monferno. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Soldier Senna sent out Monferno!
     |     >> sent out (foe): Monferno Lv.36 [IRONFIST]
     | 
-    | --- Turn 4 ---
-    |   [Swampert 71/175 | Monferno 105/105]
-    |   The opposing Monferno used Flame Wheel!
-    |   The opposing Monferno drew fire up from the magma!
-    |     HP Swampert (player): 71 -> 56 / 175
-    |   It's not very effective...
-    |   Swampert ignored orders!
-    |   Swampert used Protect!
-    |   But it failed!
-    |   (end of round)
-    | 
-    | --- Turn 5 ---
-    |   [Swampert 56/175 | Monferno 105/105]
+    | --- Turn 2 ---
+    |   [Swampert 26/176 BURN | Monferno 105/105]
     |   The opposing Monferno used Power-Up Punch!
-    |     HP Swampert (player): 56 -> 32 / 175
-    |   A critical hit!
+    |     HP Swampert (player): 26 -> 11 / 176
     |     (anim: StatUp)
     |   The opposing Monferno's Attack rose!
-    |   Swampert pretended not to notice!
-    |   (end of round)
-    | 
-    | --- Turn 6 ---
-    |   [Swampert 32/175 | Monferno 105/105]
-    |   The opposing Monferno used Flame Wheel!
-    |   The opposing Monferno drew fire up from the magma!
-    |     HP Swampert (player): 32 -> 12 / 175
-    |   It's not very effective...
     |   Swampert ignored orders!
-    |   Swampert used Protect!
-    |   But it failed!
-    |   (end of round)
-    | 
-    | --- Turn 7 ---
-    |   [Swampert 12/175 | Monferno 105/105]
-    |   The opposing Monferno used Power-Up Punch!
-    |     HP Swampert (player): 12 -> 0 / 175
-    |   Swampert fainted!
-    |     xx fainted: Swampert (player)
-    |     (anim: StatUp)
-    |   The opposing Monferno's Attack rose!
-    |   (end of round)
-    |   You're in charge, Garchomp!
-    |     >> sent out (player): Garchomp Lv.50 [SANDVEIL]
-    | 
-    | --- Turn 8 ---
-    |   [Garchomp 142/183 | Monferno 105/105]
-    |   Garchomp used Earthquake!
+    |   Swampert used Earthquake!
     |     HP Monferno (foe): 105 -> 0 / 105
     |   It's super effective!
     |   The opposing Monferno fainted!
     |     xx fainted: Monferno (foe)
     |   The ground heaves... the volcano is about to erupt!
-    |   Garchomp is at the level cap (Lv. 39) and can't gain Exp. Points.
     |   You defeated Ashkaar Soldier Senna!
     |   Fifth bout. Nobody's lying to themselves now.
     |   You got $1,728 for winning!
@@ -4693,41 +6099,88 @@ RESULT: player lost after 5 turn(s)
     |   You are challenged by Ashkaar Soldier Rusk!
     |   Ashkaar Soldier Rusk sent out Shelgon!
     |     >> sent out (foe): Shelgon Lv.36 [ROCKHEAD]
-    |   Go! Garchomp!
-    |     >> sent out (player): Garchomp Lv.50 [SANDVEIL]
+    |   Go! Swampert!
+    |     >> sent out (player): Swampert Lv.50 [TORRENT]
     | ## FIELD CHANGE: NONE -> VOLCANIC
     |   Magma churns across the battlefield!
     | 
     | --- Turn 1 ---
-    |   [Garchomp 142/183 | Shelgon 106/106]
-    |   Garchomp used Swords Dance!
-    |     (anim: StatUp)
-    |   Garchomp's Attack rose sharply!
-    |   The opposing Shelgon used Headbutt!
-    |     HP Garchomp (player): 142 -> 119 / 183
-    |   A critical hit!
+    |   [Swampert 11/176 BURN | Shelgon 106/106]
+    |   Good job, Swampert! Come back!
+    |     << recalled: Swampert (player)
+    |   You're in charge, Garchomp!
+    |     >> sent out (player): Garchomp Lv.50 [SANDVEIL]
+    |   The opposing Shelgon used Dragon Claw!
+    |     HP Garchomp (player): 4 -> 0 / 183
+    |   It's super effective!
+    |   Garchomp fainted!
+    |     xx fainted: Garchomp (player)
     |   (end of round)
+    |   You're in charge, Swampert!
+    |     >> sent out (player): Swampert Lv.50 [TORRENT]
     | 
     | --- Turn 2 ---
-    |   [Garchomp 119/183 | Shelgon 106/106]
-    |   Garchomp used Earthquake!
-    |     HP Shelgon (foe): 106 -> 0 / 106
+    |   [Swampert 11/176 BURN | Shelgon 106/106]
+    |   Swampert used Surf!
+    |     HP Shelgon (foe): 106 -> 16 / 106
+    |   It's not very effective...
+    |   Steam roars up from the cooling magma... (1 more)
+    |   The opposing Shelgon used Headbutt!
+    |     HP Swampert (player): 11 -> 0 / 176
+    |   Swampert fainted!
+    |     xx fainted: Swampert (player)
+    |   (end of round)
+    |   Your opponent's weak! Get 'em, Lucario!
+    |     >> sent out (player): Lucario Lv.50 [STEADFAST]
+    | 
+    | --- Turn 3 ---
+    |   [Lucario 145/145 | Shelgon 16/106]
+    |   Lucario turned away!
+    |   The opposing Shelgon used Dragon Claw!
+    |     HP Lucario (player): 145 -> 125 / 145
+    |   It's not very effective...
+    |   (end of round)
+    | 
+    | --- Turn 4 ---
+    |   [Lucario 125/145 | Shelgon 16/106]
+    |   Lucario used Flash Cannon!
+    |     HP Shelgon (foe): 16 -> 0 / 106
     |   The opposing Shelgon fainted!
     |     xx fainted: Shelgon (foe)
-    |   The ground heaves... the volcano is about to erupt!
-    |   Garchomp is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   Lucario is at the level cap (Lv. 39) and can't gain Exp. Points.
     |   (end of round)
-    |   The volcano erupted!
-    |     HP Garchomp (player): 119 -> 108 / 183
-    |   Lava rained down around Garchomp!
     |   Ashkaar Soldier Rusk is about to send out Pignite. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Soldier Rusk sent out Pignite!
     |     >> sent out (foe): Pignite Lv.36 [THICKFAT]
     | 
-    | --- Turn 3 ---
-    |   [Garchomp 108/183 | Pignite 124/124]
-    |   Garchomp used Dragon Claw!
-    |     HP Pignite (foe): 124 -> 0 / 124
+    | --- Turn 5 ---
+    |   [Lucario 125/145 | Pignite 124/124]
+    |   Lucario used Aura Sphere!
+    |     HP Pignite (foe): 124 -> 13 / 124
+    |   The opposing Pignite used Heat Crash!
+    |   The opposing Pignite drew fire up from the magma!
+    |   The opposing Pignite crashed down like a lava bomb!
+    |     HP Lucario (player): 125 -> 46 / 145
+    |   It's super effective!
+    |   (end of round)
+    | 
+    | --- Turn 6 ---
+    |   [Lucario 46/145 | Pignite 13/124]
+    |   Lucario ignored orders!
+    |   Lucario used Nasty Plot!
+    |     (anim: StatUp)
+    |   Lucario's Special Attack rose sharply!
+    |   The opposing Pignite used Arm Thrust!
+    |     HP Lucario (player): 46 -> 27 / 145
+    |     HP Lucario (player): 27 -> 8 / 145
+    |   It's super effective!
+    |   Hit 2 times!
+    |   (end of round)
+    | 
+    | --- Turn 7 ---
+    |   [Lucario 8/145 | Pignite 13/124]
+    |   Lucario used Extreme Speed!
+    |     HP Pignite (foe): 13 -> 0 / 124
     |   The opposing Pignite fainted!
     |     xx fainted: Pignite (foe)
     |   You defeated Ashkaar Soldier Rusk!
@@ -4742,31 +6195,110 @@ RESULT: player lost after 5 turn(s)
     |   You are challenged by Ashkaar Officer Corran!
     |   Ashkaar Officer Corran sent out Dragonair!
     |     >> sent out (foe): Dragonair Lv.37 [MARVELSCALE]
-    |   Go! Garchomp!
-    |     >> sent out (player): Garchomp Lv.50 [SANDVEIL]
+    |   Go! Gyarados!
+    |     >> sent out (player): Gyarados Lv.50 [INTIMIDATE]
     | ## FIELD CHANGE: NONE -> DRAGONS_DEN
     |   Magma glows beneath a dragon's hoard... Ancient wyrms watch from the stone.
+    |     [ability: Gyarados (player)'s Intimidate]
+    |     (anim: StatDown)
+    |   The opposing Dragonair's Attack fell!
     | 
     | --- Turn 1 ---
-    |   [Garchomp 108/183 | Dragonair 105/105]
-    |   Garchomp ignored orders!
-    |   Garchomp used Earthquake!
-    |     HP Dragonair (foe): 105 -> 0 / 105
+    |   [Gyarados 170/170 | Dragonair 105/105]
+    |   Gyarados used Ice Fang!
+    |   The lair's heat sapped the cold...
+    |     HP Dragonair (foe): 105 -> 22 / 105
+    |   It's super effective!
+    |   Steam hisses from the cooling magma... (2 more)
+    |   The opposing Dragonair used Agility!
+    |     (anim: StatUp)
+    |   The opposing Dragonair's Speed rose sharply!
+    |   (end of round)
+    | 
+    | --- Turn 2 ---
+    |   [Gyarados 170/170 | Dragonair 22/105]
+    |   The opposing Dragonair used Thunder Wave!
+    |     (anim: Paralysis)
+    |   Gyarados is paralyzed! It may be unable to move!
+    |   Gyarados used Waterfall!
+    |   The lair's heat boiled the water away...
+    |     HP Dragonair (foe): 22 -> 0 / 105
+    |   It's not very effective...
+    |   Steam hisses from the cooling magma... (1 more)
     |   The opposing Dragonair fainted!
     |     xx fainted: Dragonair (foe)
-    |   Garchomp is at the level cap (Lv. 39) and can't gain Exp. Points.
+    |   Gyarados is at the level cap (Lv. 39) and can't gain Exp. Points.
     |   (end of round)
     |   Ashkaar Officer Corran is about to send out Hakamo-o. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Officer Corran sent out Hakamo-o!
     |     >> sent out (foe): Hakamo-o Lv.37 [BULLETPROOF]
     | 
-    | --- Turn 2 ---
-    |   [Garchomp 108/183 | Hakamo-o 101/101]
-    |   Garchomp used Dragon Claw!
-    |   The ancient wyrms roared in answer to Garchomp!
-    |     HP Hakamo-o (foe): 101 -> 0 / 101
+    | --- Turn 3 ---
+    |   [Gyarados 170/170 PARALYSIS | Hakamo-o 101/101]
+    |   The opposing Hakamo-o used Iron Defense!
+    |     (anim: StatUp)
+    |   The opposing Hakamo-o's Defense rose sharply!
+    |   Gyarados ignored orders!
+    |   Gyarados used Waterfall!
+    |   The lair's heat boiled the water away...
+    |     HP Hakamo-o (foe): 101 -> 47 / 101
+    |   A critical hit!
+    |   It's not very effective...
+    | ## FIELD CHANGE: DRAGONS_DEN -> CAVE
+    |   The magma cooled to stone... The den falls cold and silent.
+    |   (end of round)
+    | 
+    | --- Turn 4 ---
+    |   [Gyarados 170/170 PARALYSIS | Hakamo-o 47/101]
+    |   The opposing Hakamo-o used Headbutt!
+    |     HP Gyarados (player): 170 -> 153 / 170
+    |     (anim: Paralysis)
+    |   Gyarados is paralyzed! It can't move!
+    |   (end of round)
+    | 
+    | --- Turn 5 ---
+    |   [Gyarados 153/170 PARALYSIS | Hakamo-o 47/101]
+    |   The opposing Hakamo-o used Headbutt!
+    |     HP Gyarados (player): 153 -> 135 / 170
+    |   Gyarados won't obey!
+    |   (end of round)
+    | 
+    | --- Turn 6 ---
+    |   [Gyarados 135/170 PARALYSIS | Hakamo-o 47/101]
+    |   The opposing Hakamo-o used Headbutt!
+    |     HP Gyarados (player): 135 -> 117 / 170
+    |   Gyarados flinched and couldn't move!
+    |   (end of round)
+    | 
+    | --- Turn 7 ---
+    |   [Gyarados 117/170 PARALYSIS | Hakamo-o 47/101]
+    |   The opposing Hakamo-o used Headbutt!
+    |     HP Gyarados (player): 117 -> 97 / 170
+    |   Gyarados ignored orders!
+    |   Gyarados used Dragon Dance!
+    |     (anim: StatUp)
+    |   Gyarados's Attack rose!
+    |   Gyarados's Speed rose!
+    |   (end of round)
+    | 
+    | --- Turn 8 ---
+    |   [Gyarados 97/170 PARALYSIS | Hakamo-o 47/101]
+    |   Gyarados ignored orders!
+    |   Gyarados used Crunch!
+    |     HP Hakamo-o (foe): 47 -> 24 / 101
+    |   It's not very effective...
+    |     (anim: StatDown)
+    |   The opposing Hakamo-o's Defense fell!
+    |   The opposing Hakamo-o used Iron Defense!
+    |     (anim: StatUp)
+    |   The opposing Hakamo-o's Defense rose sharply!
+    |   (end of round)
+    | 
+    | --- Turn 9 ---
+    |   [Gyarados 97/170 PARALYSIS | Hakamo-o 24/101]
+    |   Gyarados used Ice Fang!
+    |     HP Hakamo-o (foe): 24 -> 0 / 101
     |   It's super effective!
-    |   The wyrm statues' eyes begin to glow... (3 more)
     |   The opposing Hakamo-o fainted!
     |     xx fainted: Hakamo-o (foe)
     |   (end of round)
@@ -4774,25 +6306,26 @@ RESULT: player lost after 5 turn(s)
     |   Ashkaar Officer Corran sent out Magmar!
     |     >> sent out (foe): Magmar Lv.38 [FLAMEBODY]
     | 
-    | --- Turn 3 ---
-    |   [Garchomp 108/183 | Magmar 111/111]
-    |   Garchomp ignored orders!
-    |   Garchomp used Crunch!
-    |     HP Magmar (foe): 111 -> 3 / 111
-    |   A critical hit!
-    |     (anim: StatDown)
-    |   The opposing Magmar's Defense fell!
-    |   The opposing Magmar used Fire Punch!
-    |   The magma-lit den blazed with Fire Punch!
-    |     HP Garchomp (player): 108 -> 94 / 183
-    |   It's not very effective...
+    | --- Turn 10 ---
+    |   [Gyarados 97/170 PARALYSIS | Magmar 111/111]
+    |   The opposing Magmar used Confuse Ray!
+    |     (anim: Confusion)
+    |   Gyarados became confused!
+    |   Gyarados is loafing around!
     |   (end of round)
     | 
-    | --- Turn 4 ---
-    |   [Garchomp 94/183 | Magmar 3/111]
-    |   Garchomp used Earthquake!
-    |     HP Magmar (foe): 3 -> 0 / 111
+    | --- Turn 11 ---
+    |   [Gyarados 97/170 PARALYSIS | Magmar 111/111]
+    |   The opposing Magmar used Clear Smog!
+    |     HP Gyarados (player): 97 -> 81 / 170
+    |   Gyarados's stat changes were removed!
+    |     (anim: Confusion)
+    |   Gyarados is confused!
+    |   Gyarados used Waterfall!
+    |     HP Magmar (foe): 111 -> 0 / 111
     |   It's super effective!
+    |     [ability: Magmar (foe)'s Flame Body]
+    |   It doesn't affect Gyarados...
     |   The opposing Magmar fainted!
     |     xx fainted: Magmar (foe)
     |   You defeated Ashkaar Officer Corran!
@@ -4899,7 +6432,7 @@ RESULT: player lost after 5 turn(s)
     |   Magma churns across the battlefield!
     | 
     | --- Turn 1 ---
-    |   [Swampert 175/175 | Krokorok 110/110]
+    |   [Swampert 176/176 | Krokorok 110/110]
     |   Swampert used Earthquake!
     |     HP Krokorok (foe): 110 -> 0 / 110
     |   The opposing Krokorok fainted!
@@ -4908,7 +6441,7 @@ RESULT: player lost after 5 turn(s)
     |   Swampert is at the level cap (Lv. 39) and can't gain Exp. Points.
     |   (end of round)
     |   The volcano erupted!
-    |     HP Swampert (player): 175 -> 164 / 175
+    |     HP Swampert (player): 176 -> 165 / 176
     |   Lava rained down around Swampert!
     |   Ashkaar Officer Halden is about to send out Arcanine. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Officer Halden sent out Arcanine!
@@ -4918,10 +6451,10 @@ RESULT: player lost after 5 turn(s)
     |   Swampert's Attack fell!
     | 
     | --- Turn 2 ---
-    |   [Swampert 164/175 | Arcanine 137/137]
+    |   [Swampert 165/176 | Arcanine 137/137]
     |   The opposing Arcanine used Flare Blitz!
     |   The opposing Arcanine drew fire up from the magma!
-    |     HP Swampert (player): 164 -> 118 / 175
+    |     HP Swampert (player): 165 -> 119 / 176
     |   It's not very effective...
     |     HP Arcanine (foe): 137 -> 122 / 137
     |   The opposing Arcanine is damaged by recoil!
@@ -4937,30 +6470,29 @@ RESULT: player lost after 5 turn(s)
     |     >> sent out (foe): Druddigon Lv.41 @SITRUSBERRY [ROUGHSKIN]
     | 
     | --- Turn 3 ---
-    |   [Swampert 118/175 | Druddigon 130/130]
+    |   [Swampert 119/176 | Druddigon 130/130]
     |   Swampert ignored orders!
     |   Swampert used Ice Beam!
     |   The ice melted before it could land...
     |     HP Druddigon (foe): 130 -> 88 / 130
     |   It's super effective!
     |   The opposing Druddigon used Crunch!
-    |     HP Swampert (player): 118 -> 86 / 175
+    |     HP Swampert (player): 119 -> 87 / 176
     |   (end of round)
     | 
     | --- Turn 4 ---
-    |   [Swampert 86/175 | Druddigon 88/130]
+    |   [Swampert 87/176 | Druddigon 88/130]
     |   Swampert won't obey!
     |   The opposing Druddigon used Dragon Claw!
-    |     HP Swampert (player): 86 -> 10 / 175
+    |     HP Swampert (player): 87 -> 11 / 176
     |   A critical hit!
     |   (end of round)
     | 
     | --- Turn 5 ---
-    |   [Swampert 10/175 | Druddigon 88/130]
+    |   [Swampert 11/176 | Druddigon 88/130]
     |   Swampert pretended not to notice!
-    |   The opposing Druddigon used Metal Claw!
-    |     HP Swampert (player): 10 -> 0 / 175
-    |   It's not very effective...
+    |   The opposing Druddigon used Crunch!
+    |     HP Swampert (player): 11 -> 0 / 176
     |   Swampert fainted!
     |     xx fainted: Swampert (player)
     |   (end of round)
@@ -4969,26 +6501,11 @@ RESULT: player lost after 5 turn(s)
     | 
     | --- Turn 6 ---
     |   [Garchomp 183/183 | Druddigon 88/130]
-    |   Garchomp used Crunch!
-    |     HP Druddigon (foe): 88 -> 37 / 130
+    |   Garchomp used Dragon Claw!
+    |     HP Druddigon (foe): 88 -> 0 / 130
+    |   It's super effective!
     |     [ability: Druddigon (foe)'s Rough Skin]
     |     HP Garchomp (player): 183 -> 161 / 183
-    |   Garchomp is hurt!
-    |     (anim: EatBerry)
-    |     HP Druddigon (foe): 37 -> 69 / 130
-    |   The opposing Druddigon restored its health using its Sitrus Berry!
-    |   The opposing Druddigon used Dragon Claw!
-    |     HP Garchomp (player): 161 -> 80 / 183
-    |   It's super effective!
-    |   (end of round)
-    | 
-    | --- Turn 7 ---
-    |   [Garchomp 80/183 | Druddigon 69/130]
-    |   Garchomp used Dragon Claw!
-    |     HP Druddigon (foe): 69 -> 0 / 130
-    |   It's super effective!
-    |     [ability: Druddigon (foe)'s Rough Skin]
-    |     HP Garchomp (player): 80 -> 58 / 183
     |   Garchomp is hurt!
     |   The opposing Druddigon fainted!
     |     xx fainted: Druddigon (foe)
@@ -5036,8 +6553,54 @@ RESULT: player lost after 5 turn(s)
     |   Magma glows beneath a dragon's hoard... Ancient wyrms watch from the stone.
     | 
     | --- Turn 1 ---
-    |   [Garchomp 58/183 | Grit 82/82]
-    |   Garchomp used Crunch!
+    |   [Garchomp 161/183 | Grit 82/82]
+    |   Garchomp won't obey!
+    |   The opposing Grit used Sand Tomb!
+    |     HP Garchomp (player): 161 -> 149 / 183
+    |   Garchomp became trapped by Sand Tomb!
+    |   (end of round)
+    |     (anim: SandTomb)
+    |     HP Garchomp (player): 149 -> 127 / 183
+    |   Garchomp is hurt by Sand Tomb!
+    | 
+    | --- Turn 2 ---
+    |   [Garchomp 127/183 | Grit 82/82]
+    |   Garchomp is loafing around!
+    |   The opposing Grit used Bulldoze!
+    |     HP Garchomp (player): 127 -> 108 / 183
+    |     (anim: StatDown)
+    |   Garchomp's Speed fell!
+    |   (end of round)
+    |     (anim: SandTomb)
+    |     HP Garchomp (player): 108 -> 86 / 183
+    |   Garchomp is hurt by Sand Tomb!
+    | 
+    | --- Turn 3 ---
+    |   [Garchomp 86/183 | Grit 82/82]
+    |   Garchomp is loafing around!
+    |   The opposing Grit used Bulldoze!
+    |     HP Garchomp (player): 86 -> 68 / 183
+    |     (anim: StatDown)
+    |   Garchomp's Speed fell!
+    |   (end of round)
+    |     (anim: SandTomb)
+    |     HP Garchomp (player): 68 -> 46 / 183
+    |   Garchomp is hurt by Sand Tomb!
+    | 
+    | --- Turn 4 ---
+    |   [Garchomp 46/183 | Grit 82/82]
+    |   Garchomp won't obey!
+    |   The opposing Grit used Crunch!
+    |     HP Garchomp (player): 46 -> 32 / 183
+    |   (end of round)
+    |     (anim: SandTomb)
+    |     HP Garchomp (player): 32 -> 10 / 183
+    |   Garchomp is hurt by Sand Tomb!
+    | 
+    | --- Turn 5 ---
+    |   [Garchomp 10/183 | Grit 82/82]
+    |   Garchomp ignored orders!
+    |   Garchomp used Earthquake!
     |     HP Grit (foe): 82 -> 0 / 82
     |   The opposing Grit fainted!
     |     xx fainted: Grit (foe)
@@ -5065,7 +6628,7 @@ RESULT: player lost after 5 turn(s)
     |   Magma glows beneath a dragon's hoard... Ancient wyrms watch from the stone.
     | 
     | --- Turn 1 ---
-    |   [Swampert 175/175 | Grit 84/84]
+    |   [Swampert 176/176 | Grit 84/84]
     |   Swampert ignored orders!
     |   Swampert used Earthquake!
     |     HP Grit (foe): 84 -> 0 / 84
@@ -5103,7 +6666,7 @@ RESULT: player lost after 5 turn(s)
     |   Magma glows beneath a dragon's hoard... Ancient wyrms watch from the stone.
     | 
     | --- Turn 1 ---
-    |   [Swampert 175/175 | Grit 95/95]
+    |   [Swampert 176/176 | Grit 95/95]
     |   Swampert ignored orders!
     |   Swampert used Earthquake!
     |     [ability: Grit (foe)'s Levitate]
@@ -5114,7 +6677,7 @@ RESULT: player lost after 5 turn(s)
     |   (end of round)
     | 
     | --- Turn 2 ---
-    |   [Swampert 175/175 | Grit 95/95]
+    |   [Swampert 176/176 | Grit 95/95]
     |   Swampert pretended not to notice!
     |   The opposing Grit used Screech!
     |     (anim: StatDown)
@@ -5122,19 +6685,19 @@ RESULT: player lost after 5 turn(s)
     |   (end of round)
     | 
     | --- Turn 3 ---
-    |   [Swampert 175/175 | Grit 95/95]
+    |   [Swampert 176/176 | Grit 95/95]
     |   Swampert pretended not to notice!
     |   The opposing Grit used Bulldoze!
-    |     HP Swampert (player): 175 -> 96 / 175
+    |     HP Swampert (player): 176 -> 97 / 176
     |   A critical hit!
     |     (anim: StatDown)
     |   Swampert's Speed fell!
     |   (end of round)
     | 
     | --- Turn 4 ---
-    |   [Swampert 96/175 | Grit 95/95]
+    |   [Swampert 97/176 | Grit 95/95]
     |   The opposing Grit used Bug Buzz!
-    |     HP Swampert (player): 96 -> 84 / 175
+    |     HP Swampert (player): 97 -> 85 / 176
     |   Swampert ignored orders!
     |   Swampert used Surf!
     |   The lair's heat boiled the water away...
@@ -5143,9 +6706,9 @@ RESULT: player lost after 5 turn(s)
     |   (end of round)
     | 
     | --- Turn 5 ---
-    |   [Swampert 84/175 | Grit 26/95]
+    |   [Swampert 85/176 | Grit 26/95]
     |   The opposing Grit used Bulldoze!
-    |     HP Swampert (player): 84 -> 28 / 175
+    |     HP Swampert (player): 85 -> 29 / 176
     |     (anim: StatDown)
     |   Swampert's Speed fell!
     |   Swampert used Ice Beam!
@@ -5478,36 +7041,6 @@ RESULT: player lost after 5 turn(s)
   QUEST COMPLETE: "The Harpoon Rite"
   You obtained a piece of Never-Melt Ice!
   You put the piece of Never-Melt Ice in your Bag's Items pocket.
--- talk ALEXANDRA
-  NEW QUEST: "Crystal Sleep" Find the woman with the Latias in the Sinking Quarter.
-  Alexandra: Can you hear me? ...No. Not this one either.
-  Alexandra: You're the one who was on the platform. They say you ran when you were told to. That's rarer than it sounds.
-  Alexandra: My mother has been asleep in crystal for a long time. These people look like her. Halfway between here and somewhere else.
-  Alexandra: Three of them are still out on the ice, and it freezes again tonight. Help me get them to the towers' shelters.
-  QUEST LOG: "Crystal Sleep" Help Alexandra move three Fixed fishers to the tower shelters before the next freeze.
--- talk FIXED_FISHER_1
-  Alexandra: Can you hear me? Take my friend's arm. That's it. One step, then another.
--- talk FIXED_FISHER_1
-  The fisher sits very still, frost in the creases of their coat.
--- talk FIXED_FISHER_2
-  Alexandra: Can you hear me? Take my friend's arm. That's it. One step, then another.
--- talk FIXED_FISHER_3
-  Alexandra: Can you hear me? Take my friend's arm. That's it. One step, then another.
-  Alexandra: Three. And how many more in this city alone? ...Don't answer that.
-  QUEST LOG: "Crystal Sleep" Alexandra wants to know whether this world is worth waking up in.
--- talk ALEXANDRA
-  Alexandra: Where I come from, I'm the one they call when a world needs deciding about.
-  Alexandra: Show me whether this one is worth waking up in.
--- talk ALEXANDRA
-  Alexandra: Where I come from, I'm the one they call when a world needs deciding about.
-  Alexandra: Show me whether this one is worth waking up in.
-  Alexandra: It is. Or you are. That will do for now.
-  Alexandra: These are my mother's notes. Crystal stasis, from a doctor who didn't believe in giving up. Show them to your Mirefen Warden.
-  FIELD NOTES: "Alexandra thinks the Fixed can hear us. The sleepers may be dreaming."
-  Alexandra: My mother has been asleep in crystal for a long time. I'd like to know if yours wake up.
-  A new notch is cut in the Tally Mast, beside your name.
-  QUEST COMPLETE: "Crystal Sleep"
-  Your standing in The Tally rose to Shieldwall!
 -- talk ANJA_VAULT
   Anja: It came back. Not to the harbour. Here, under my brother's floor, in the meltwater.
   Anja: I hear it breathing at night. The whole Keep does. Nobody says so.
@@ -5546,3 +7079,32 @@ RESULT: player lost after 5 turn(s)
   You obtained a set of Reins of Unity!
   You put the set of Reins of Unity in your Bag's Key Items pocket.
   Your standing in The Registry rose to Tracker!
+
+=== 12. Later quests on Gemini's maps (123_Quests_Late.rb): the umbrella on 743, Mother Gutter's Ledger on 423 ===
+-- talk AN_UMBRELLA
+  Man with Umbrella: My umbrella keeps the rain IN. I tried holding it upside down. That kept the rain UP!
+-- talk AN_UMBRELLA
+  Man with Umbrella: My umbrella keeps the rain IN.
+  Man with Umbrella: I tried holding it the other way up. That kept the rain UP.
+  Man with Umbrella: You've the look of someone who has walked through a few backwards places. Any ideas?
+  NEW QUEST: "It Keeps the Rain In" Work out how to fix an umbrella on the Antumbra Threshold.
+  Man with Umbrella: How do you fix an umbrella on the Antumbra Threshold?
+  Man with Umbrella: Now it's raining SIDEWAYS!
+  Man with Umbrella: Think backwards. Everything here is the wrong way round. Even the doors.
+-- talk AN_UMBRELLA
+  Man with Umbrella: How do you fix an umbrella on the Antumbra Threshold?
+  Man with Umbrella: Indoors? There's no indoors. We're standing in the...
+  Man with Umbrella: ...Oh. Out here IS indoors. Hold this.
+  Man with Umbrella: THAT was the weather? It's been sat in my ribs since the Threshold started echoing!
+  Man with Umbrella: It doesn't like noise. I am mostly noise. It had better go with you.
+  Your reflection signs the Speculum. It signs a little late.
+  QUEST COMPLETE: "It Keeps the Rain In"
+  Tester obtained Hatenna!
+  Hatenna has been sent to Box "Box 1"!
+  Man with Umbrella: Dry as a bone. Closed in the rain, open indoors. This place makes sense once you stop trying.
+-- talk AN_UMBRELLA
+  Man with Umbrella: Dry as a bone, now I keep it closed in the rain and open indoors!
+  Man with Umbrella: How's my weather getting on? Keep your voice down around it.
+  NEW QUEST: "Mother Gutter's Ledger" Settle with the Bandage Peddler, the Lantern Smith and the Sump Broker in the Moon Market. Then square up with Mother Gutter.
+  The job's chalked through. Ottoline takes her cut. You get the rest.
+  QUEST COMPLETE: "Mother Gutter's Ledger"

@@ -149,14 +149,6 @@ stub.call(:NA_NOODLE_SCORE, {
   :reward => { :pokemon => :NA_GRIMER }, :touches => "15_COMEDY Nadir bit; Corvin (Ch7)",
   :design => "The score isn't about manners: it's about whether you notice the cook's Alolan Grimer cleaning the pots. Thank the Grimer and you get a five (the first ever). The cook, overcome, gives you one of its babies. Corvin demands a recount."
 })
-stub.call(:NA_GUTTER_DEBTS, {
-  :trial => :NADIR, :title => "Mother Gutter's Ledger", :giver => "Mother Gutter", :map => 423, :where => "the Moon Market, Underveil",
-  :rank => 3, :points => 4, :rec_level => 72, :chapter => 17, :unlock => "badges >= 15", :tags => [:moral, :battle],
-  :summary => "Collect five debts for the oldest sump-baron in Nadir. Or don't collect them. She'll know either way.",
-  :steps => { :ask => "Visit the five debtors on Mother Gutter's list.", :return => "Bring Mother Gutter her money. Or her excuses." },
-  :reward => { :money => 8000 }, :touches => "Nadir independence arc (S149); Nyx bond flavour",
-  :design => "Each debtor has a reason (a sick Pokemon, a Mandate fine, a lie). You can pay one debt yourself, forgive one, fight one. Mother Gutter rewards whatever you did, as long as you did it on purpose. Her Muk is the size of a cart and attends the meeting."
-})
 stub.call(:NA_PIT_RINGER, {
   :trial => :NADIR, :title => "Pit Ringer", :giver => "the Iron Pit announcer", :map => 263, :where => "the Iron Pit, Ironreach",
   :rank => 2, :points => 4, :rec_level => 41, :chapter => 9, :unlock => "badges >= 7", :tags => [:arena, :gauntlet, :event_mon],
@@ -344,14 +336,6 @@ stub.call(:AN_OTHER_HALF, {
   :steps => { :ask => "Find the original husband on the other side of the Mere.", :choose => "Two husbands. One house." },
   :reward => { :pokemon => :AN_INDEEDEE }, :touches => "WORLD 'Your Other Half'; mirror gag (running gag 8)",
   :design => "Swap through the Mere twice; the reflection doesn't want to go back. The fisherwoman chooses (you can influence it). The couple's Indeedee also came back reversed, and stays with you."
-})
-stub.call(:AN_UMBRELLA, {
-  :trial => :ANTUMBRA, :title => "It Keeps the Rain In", :giver => "a man with an umbrella", :map => 743, :where => "the Antumbra Threshold",
-  :rank => 1, :points => 2, :rec_level => 55, :chapter => 13, :unlock => "badges >= 11", :tags => [:comedy, :puzzle, :event_mon],
-  :summary => "His umbrella keeps the rain in. He'd like it to keep the rain out. He's tried holding it the other way up. That keeps the rain up.",
-  :steps => { :ask => "Fix the umbrella using Inverse logic." },
-  :reward => { :pokemon => :AN_HATENNA }, :touches => "15_COMEDY Antumbra bit",
-  :design => "The answer is to open it indoors (which is outdoors here). The tiny storm inside it was a Hatenna that hates noise and was hiding from the Threshold's echoes; it comes with you."
 })
 stub.call(:AN_STUDENT, {
   :trial => :ANTUMBRA, :title => "Better Marks", :giver => "a Lucent student", :map => 344, :where => "the Athenaeum, Lucent",

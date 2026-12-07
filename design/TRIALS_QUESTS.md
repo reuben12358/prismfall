@@ -5,17 +5,17 @@
 > Map IDs are current `maps.json` IDs (names change; IDs don't). Chapters and order follow SPINE Revision 14.
 > **Status:** *wired* = scenes written and testable (map events in `design/TRIAL_EVENTS.yaml`); *designed* = `:stub`, off the boards until wired.
 
-**128 quests** (72 wired, 56 designed) across 9 Trials.
+**128 quests** (74 wired, 54 designed) across 9 Trials.
 
 | Trial | Quests | Wired |
 |---|---|---|
 | The Quiet Way (Elowen) | 29 | 25 |
 | The Tally (Isenmar) | 12 | 9 |
 | The Prize Exchange (Zenith) | 11 | 7 |
-| The Gutter Book (Nadir) | 12 | 4 |
+| The Gutter Book (Nadir) | 12 | 5 |
 | The Trial by Flames (Ashkaar) | 13 | 9 |
 | The Rolls of Unearthing (Ossaria) | 12 | 4 |
-| The Rite of Reflection (Antumbra) | 10 | 2 |
+| The Rite of Reflection (Antumbra) | 10 | 3 |
 | The Hall of Petitions (Crownhaven) | 10 | 2 |
 | The Registry (Velmora) | 19 | 10 |
 
@@ -100,7 +100,7 @@
 | **Two Lucarios** `NA_GARRET` | 9 | `switch(123)` | Six-Fingers Ottoline · Ironreach's lower shafts (263) | ★★★ · 46 | A foreign trainer is asking every pit-fighter in Ironreach the same question about his Lucario. **Twist:** Board pointer for the Garret cameo; his event completes the quest. | BLACKBELT; +3 pts | CAMEOS.md #3 'Two Lucarios' (FESTIVAL_GARRET) | designed |
 | **The Lift Strike** `NA_LIFT_STRIKE` | 16 | `badges >= 14` | the lift-workers' union · Midstair (830) | ★★★ · 70 | The cable-lift workers have stopped every lift between Zenith and Nadir. The Directorate wants them moving by morning. **Twist:** A vertical map of stalled lift cages; you climb between them. The Directorate officer is a MERIDIAN_DIRECTORATE battle if you side with the union. | $6000; +4 pts | Meridian vs Hollow standing; Mandate (S115) state | designed |
 | **Dogs of the Moon Market** `NA_MOON_MARKET_DOGS` | 17 | `badges >= 15` | Six-Fingers Ottoline · the Moon Market, Underveil (423) | ★ · 74 | CHALK: BARONS' KENNEL. THREE CAGES. NOBODY SAW NOTHING. | HOUNDOOMINITE, DARKINIUMZ; +3 pts |  | wired |
-| **Mother Gutter's Ledger** `NA_GUTTER_DEBTS` | 17 | `badges >= 15` | Mother Gutter · the Moon Market, Underveil (423) | ★★★ · 72 | Collect five debts for the oldest sump-baron in Nadir. Or don't collect them. She'll know either way. **Twist:** Each debtor has a reason (a sick Pokemon, a Mandate fine, a lie). You can pay one debt yourself, forgive one, fight one. Mother Gutter rewards whatever you did, as long as you did it on purpose. Her Muk is the size of a cart and attends the meeting. | $8000; +4 pts | Nadir independence arc (S149); Nyx bond flavour | designed |
+| **Mother Gutter's Ledger** `NA_GUTTER_DEBTS` | 17 | `badges >= 15` | Mother Gutter · the Moon Market, Underveil (423) | ★ · 72 | Three debtors in the Moon Market owe the oldest sump-baron in Nadir. Collect, pay it yourself, or forgive it. She'll know either way. **Twist:** Each debtor has a reason (a sick Pokemon, a Mandate fine, a lie). You can pay one debt yourself, forgive one, fight one. Mother Gutter rewards whatever you did, as long as you did it on purpose. Then she fights you (Corrosive Mire). | +4 pts | Nadir independence arc (S149); Nyx bond flavour. Mother Gutter pays in person: $8000 and Black Sludge. | wired |
 | **Sweetrot** `NA_SWEETROT` | 18 | `switch(150)` | a Sweetrot vendor · the Moon Market, Underveil (423) | ★★★★ · 76 | The Sweetrot vendors woke from Pecharunt's spell craving tea. Terrible tea. One cup in particular. **Twist:** The only tea bitter enough is Larch's kelp tea. Bring a cup (mailed from Tidewatch at your request, with a furious note). A Poltchageist climbs into the cup and refuses to leave. | Poltchageist Lv 72 (HOSPITALITY); +4 pts | Running gag 1 (Larch's kelp tea) | designed |
 | **The Memory Kata** `NA_MEMORY_KATA` | 19 | `badges >= 17` | Six-Fingers Ottoline · the Last Rung, Ironreach (260) | ★★ · 82 | CHALK: PAWN SHELF, TOP ROW. A WARDGUARD STONE. THE OWNER WANTS IT GONE TO SOMEONE WHO'LL USE IT. | LUCARIONITE, FIGHTINIUMZ; +4 pts |  | wired |
 | **Bedside Manner** `NA_BEDSIDE_MANNER` | 21 | `badges >= 18` | Corvin · Corvin Mott's Infirmary, Mirefen (223) | ★ · 86 | CHALK, IN A ROUND HAND THAT NOBODY HAS RUBBED OUT: INFIRMARY NEEDS VISITORS. NOT DOCTORS. JUST VISITORS. - W. | AUDINITE; +2 pts |  | wired |
@@ -146,10 +146,10 @@
 |---|---|---|---|---|---|---|---|---|
 | **The Still Water** `AN_OCTAVE_STILL_WATER` | 13 | `badges >= 11` | Lento of the Octave (the Rite, read at Glassmere) · the frozen Mirror Mere, past Glassmere (753) (742) | ★ · 58 | Mirror-writing in the reading-pool: the Mirror Mere froze in summer. Its singer won't leave the ice. Her reflection is under it. | $4000, MIRRORHERB; +4 pts | The Octave: Lento (7 of 8 in gym order); the Rite of Reflection | wired |
 | **Your Other Half** `AN_OTHER_HALF` | 13 | `badges >= 11` | a Glassmere fisherwoman · Glassmere (753) | ★ · 56 | Her husband came back from the Mere reversed: left-handed, kinder, and worse at fishing. She'd like the old one back. Probably. **Twist:** Swap through the Mere twice; the reflection doesn't want to go back. The fisherwoman chooses (you can influence it). The couple's Indeedee also came back reversed, and stays with you. | Indeedee Lv 55 (PSYCHICSURGE); +3 pts | WORLD 'Your Other Half'; mirror gag (running gag 8) | designed |
-| **It Keeps the Rain In** `AN_UMBRELLA` | 13 | `badges >= 11` | a man with an umbrella · the Antumbra Threshold (743) | ★ · 55 | His umbrella keeps the rain in. He'd like it to keep the rain out. He's tried holding it the other way up. That keeps the rain up. **Twist:** The answer is to open it indoors (which is outdoors here). The tiny storm inside it was a Hatenna that hates noise and was hiding from the Threshold's echoes; it comes with you. | Hatenna Lv 54 (MAGICBOUNCE); +2 pts | 15_COMEDY Antumbra bit | designed |
 | **Better Marks** `AN_STUDENT` | 13 | `badges >= 11` | a Lucent student · the Athenaeum, Lucent (344) | ★★ · 58 | Her reflection has been attending lectures for her. It gets better marks. She is furious and wants to sit the final herself. **Twist:** Battle the REFLECTION trainer type (her team, mirrored). She passes with a lower mark than her reflection got, and is prouder of it. | TWISTEDSPOON; +3 pts | 15_COMEDY Antumbra bit | designed |
 | **The Echo That Answers First** `AN_ECHO_HALL` | 13 | `badges >= 12` | Lector Saffi Ivarne · the Speculum, Lucent (346) | ★★★ · 60 | An echo in the Speculum answers questions before they're asked. The Lectors would like to ask it one. **Twist:** A reverse-dialogue puzzle: answers come first and you assemble the question from them. | TM48; +4 pts | Mindscape lore; Ilsa (Ch13) foreshadowing | designed |
 | **Shadows Fall Upward** `AN_SHADOWS_UP` | 13 | `badges >= 12` | a Vigil medium · the Obsidian Barrows (760) | ★★★ · 60 | In the Barrows, shadows fall upward. Somebody's shadow has fallen all the way up and got stuck on the inverted desert in the sky. **Twist:** Light-source puzzle on the Inverse field: move lamps so the stuck shadow is cast back down onto the sand. | ELEMENTALSEED x2; +4 pts | Antumbra / Ossaria borderland I | designed |
+| **It Keeps the Rain In** `AN_UMBRELLA` | 13 | `badges >= 11` | a man with an umbrella · the Antumbra Threshold (743) | ★ · 55 | His umbrella keeps the rain in. He'd like it to keep the rain out. He's tried holding it the other way up. That keeps the rain up. **Twist:** The answer is to open it indoors (which is outdoors here). The tiny storm inside it was a Hatenna that hates noise and was hiding from the Threshold's echoes; it comes with you. | Hatenna Lv 54 (MAGICBOUNCE); +2 pts | 15_COMEDY Antumbra bit | wired |
 | **The Smile Behind the Glass** `AN_SMILE_BEHIND_GLASS` | 15 | `badges >= 13` | Lector Saffi Ivarne · the Speculum, Lucent (346) | ★★ · 64 | MIRROR-WRITING: Somebody's reflection in the Speculum is smiling with too many teeth. | MAWILITE; +3 pts |  | wired |
 | **Nine Hundred and Ninety-Nine** `AN_GIMMIGHOUL_COINS` | 15 | `badges >= 13` | a lantern-priest · Gravenmoor (380) | ★★ · 64 | Gimmighoul coins keep turning up in the Gravenmoor collection plates. The priests want to know where they're coming from. **Twist:** Wraps the existing Gimmighoul coins hunt in a Trial quest; the chest is a Gimmighoul who has been tithing. | RELICGOLD; +3 pts | POKEMON_AVAILABILITY §3 Gimmighoul hunt | designed |
 | **Behind the Glass** `AN_BEHIND_THE_GLASS` | 15 | `badges >= 14 && switch(143)` | Archseer Dask's reflection · the Palace of Glass, Lucent (347) | ★★★★★ · 70 | Antumbra's last rite: spend one night as your own reflection. **Twist:** A short playable stretch as the PC's reflection, which sees everything the PC did and has opinions. No joke after this one is safe in a mirror. | ABILITYPATCH; +5 pts | Mirror gag payoff (running gag 8); Ruin Route seed | designed |
@@ -2766,6 +2766,16 @@ CHALK: PAWN SHELF, TOP ROW. A WARDGUARD STONE. THE OWNER WANTS IT GONE TO SOMEON
 - [quest complete]
 - **Kaito** _(neutral)_: Stand up. Again. That's the whole kata.
 
+#### Mother Gutter's Ledger (`NA_GUTTER_DEBTS`)
+
+*Chapter 17 · Mother Gutter, the Moon Market, Underveil (map 423) · rank 1 · 4 points · unlock `badges >= 15`*
+
+Three debtors in the Moon Market owe the oldest sump-baron in Nadir. Collect, pay it yourself, or forgive it. She'll know either way.
+
+**Quest log steps:** `ask`: Settle with the Bandage Peddler, the Lantern Smith and the Sump Broker in the Moon Market. Then square up with Mother Gutter.
+
+**Reward:** +4 pts. **Touches:** Nadir independence arc (S149); Nyx bond flavour. Mother Gutter pays in person: $8000 and Black Sludge..
+
 ### The Trial by Flames
 
 #### The Little Crucible (`AS_LITTLE_CRUCIBLE`)
@@ -3573,6 +3583,55 @@ MIRROR-WRITING: Somebody's reflection in the Speculum is smiling with too many t
 
 - **Lector Saffi Ivarne** _(happy)_: A Mawile's heart. It was hiding in the glass, eating everyone's smiles. Now it has nothing to hide behind.
 - [quest complete]
+
+#### It Keeps the Rain In (`AN_UMBRELLA`)
+
+*Chapter 13 · a man with an umbrella, the Antumbra Threshold (map 743) · rank 1 · 2 points · unlock `badges >= 11`*
+
+His umbrella keeps the rain in. He'd like it to keep the rain out. He's tried holding it the other way up. That keeps the rain up.
+
+**Quest log steps:** `fix`: Work out how to fix an umbrella on the Antumbra Threshold.
+
+**Reward:** Hatenna Lv 54 (MAGICBOUNCE); +2 pts. **Touches:** 15_COMEDY Antumbra bit.
+
+**Scene `offer`** (event: `pf_quest_run(:AN_UMBRELLA, :offer)`)
+
+- **Man with Umbrella** _(neutral)_: My umbrella keeps the rain IN.
+- **Man with Umbrella** _(sad)_: I tried holding it the other way up. That kept the rain UP.
+- **Man with Umbrella** _(neutral)_: You've the look of someone who has walked through a few backwards places. Any ideas?
+- [quest accepted]
+- [continue: fix]
+
+**Scene `fix`** (event: `pf_quest_run(:AN_UMBRELLA, :fix)`)
+
+- **CHOICE:** **Man with Umbrella**: How do you fix an umbrella on the Antumbra Threshold?
+  - > Open it indoors.
+    - **Man with Umbrella** _(neutral)_: Indoors? There's no indoors. We're standing in the...
+    - **Man with Umbrella** _(shocked, bubble)_: ...Oh. Out here IS indoors. Hold this.
+    - [stage] He steps under the pavilion eaves and opens the umbrella. The little raincloud inside it blinks out.
+    - [se]
+    - [pause]
+    - [script]
+    - [stage] A Hatenna drops out of the spokes and hides behind the player's leg.
+    - **Man with Umbrella** _(shocked)_: THAT was the weather? It's been sat in my ribs since the Threshold started echoing!
+    - **Man with Umbrella** _(happy)_: It doesn't like noise. I am mostly noise. It had better go with you.
+    - [script]
+    - [quest complete]
+    - **Man with Umbrella** _(happy)_: Dry as a bone. Closed in the rain, open indoors. This place makes sense once you stop trying.
+  - > Turn it inside out.
+    - [se]
+    - **Man with Umbrella** _(shocked)_: Now it's raining SIDEWAYS!
+    - **Man with Umbrella** _(neutral)_: Think backwards. Everything here is the wrong way round. Even the doors.
+  - > Close it.
+    - **Man with Umbrella** _(sad)_: Then where does the rain go? Into ME, that's where. I've tried.
+  - > I'll think about it.
+    - **Man with Umbrella** _(neutral)_: Think about it backwards. That's how thinking works here.
+
+**Scene `after`** (event: `pf_quest_run(:AN_UMBRELLA, :after)`)
+
+- **Man with Umbrella** _(happy)_: Dry as a bone, now I keep it closed in the rain and open indoors!
+- [if `event_mon(:AN_HATENNA) == :gifted`]
+  - **Man with Umbrella** _(neutral)_: How's my weather getting on? Keep your voice down around it.
 
 ### The Hall of Petitions
 
