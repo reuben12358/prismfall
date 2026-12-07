@@ -119,9 +119,9 @@ events:
     trigger: action
     commands:
     - {script: "if $game_self_switches[[424, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Only the bleached Sharpedo jaw hangs over the dock nets now.\"))\nelsif $player\
-        \ && $player.badge_count >= 15 && !pbHasItem?(:SHARPEDONITE)\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:SHARPEDONITE, \"Wedged in an old jaw\
+        \ && $player.badge_count >= 15 && !$bag.has?(:SHARPEDONITE)\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:SHARPEDONITE, \"Wedged in an old jaw\
         \ full of teeth: a stone with a fin in it.\")\n  else\n    pbMessage(_INTL(\"Wedged in an old jaw full of teeth: a stone with a fin in it.\"))\n    pbReceiveItem(:SHARPEDONITE)\n\
-        \  end\n  if got\n    $game_self_switches[[424, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif pbHasItem?(:SHARPEDONITE)\n  $game_self_switches[[424,\
+        \  end\n  if got\n    $game_self_switches[[424, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif $bag.has?(:SHARPEDONITE)\n  $game_self_switches[[424,\
         \ @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"You already recovered the Sharpedonite from the net-loft jaw.\"))\nelse\n\
         \  pbMessage(_INTL(\"Something gleams inside a harpooned Sharpedo jaw hung in the net-loft — requires 15 Warden Badges to claim.\"))\nend"}
   - cond: {self: A}

@@ -316,7 +316,7 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[622]\n  pbMessage(_INTL(\"The Great Bronze Bell of Basilica Close hums softly in the mountain wind.\"))\nelse\n  pbMessage(_INTL(\"\
-        Tucked inside the bronze bell's lip, vibrating at the exact pitch of the Hymn: a luminous Glassfall Sliver!\"))\n  pbReceiveItem(:STARPIECE) if !pbHasItem?(:STARPIECE)\n\
+        Tucked inside the bronze bell's lip, vibrating at the exact pitch of the Hymn: a luminous Glassfall Sliver!\"))\n  pbReceiveItem(:STARPIECE) if !$bag.has?(:STARPIECE)\n\
         \  $game_switches[622] = true\n  pbMessage(_INTL(\"You carefully recover the Basilica Bell Glassfall Sliver.\"))\nend"}
 - type: event
   name: Valen Memorial Plinth

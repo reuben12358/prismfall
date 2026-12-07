@@ -37,9 +37,9 @@ events:
     trigger: action
     commands:
     - {script: "if $game_self_switches[[805, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Only pale candle-wax rests upon the Altar of the Nameless Warden.\"))\nelsif\
-        \ $player && $player.badge_count >= 14 && !pbHasItem?(:GENGARITE)\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:GENGARITE, \"On the altar, a stone\
+        \ $player && $player.badge_count >= 14 && !$bag.has?(:GENGARITE)\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:GENGARITE, \"On the altar, a stone\
         \ with a grin in it.\")\n  else\n    pbMessage(_INTL(\"On the altar, a stone with a grin in it.\"))\n    pbReceiveItem(:GENGARITE)\n  end\n  if got\n    $game_self_switches[[805,\
-        \ @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif pbHasItem?(:GENGARITE)\n  $game_self_switches[[805, @event_id, \"A\"]] = true\n\
+        \ @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif $bag.has?(:GENGARITE)\n  $game_self_switches[[805, @event_id, \"A\"]] = true\n\
         \  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Only pale candle-wax rests upon the Altar of the Nameless Warden.\"))\nelse\n  pbMessage(_INTL(\"On\
         \ the Altar of the Nameless Warden, a violet-black Mega Stone gleams behind a quiet seal — requires 14 Warden Badges.\"))\nend"}
   - cond: {self: A}
@@ -56,7 +56,7 @@ events:
       then:
       - {script: 'pbSEPlay("Anim/HealBell", 100, 45) rescue nil'}
       - {wait: 20}
-      - {script: 'pbSEPlay("Cries/BRONZONG", 80, 90) rescue nil'}
+      - {script: 'Pokemon.play_cry(:BRONZONG, 80, 90) rescue nil'}
       - {script: 'r = pf_event_battle(:CH15_SIX_OCLOCK)
 
           $game_switches[765] = true if r == :caught || r == :won
@@ -88,7 +88,7 @@ events:
         - {script: 'pfm_flash(170, 176, 190, 16, 120)'}
         - {script: 'pbSEPlay("Anim/Wind8", 80, 50) rescue nil'}
         - {wait: 30}
-        - {script: 'pbSEPlay("Cries/GIRATINA", 50, 55) rescue nil'}
+        - {script: 'Pokemon.play_cry(:GIRATINA, 50, 55) rescue nil'}
         - {script: 'pfm_shake(2, 4, 30)'}
         - {wait: 30}
         - var: [CH15_STEP, 10]
@@ -124,7 +124,7 @@ events:
         - {script: 'pfm_flash(170, 176, 190, 16, 120)'}
         - {script: 'pbSEPlay("Anim/Wind8", 80, 50) rescue nil'}
         - {wait: 30}
-        - {script: 'pbSEPlay("Cries/GIRATINA", 50, 55) rescue nil'}
+        - {script: 'Pokemon.play_cry(:GIRATINA, 50, 55) rescue nil'}
         - {script: 'pfm_shake(2, 4, 30)'}
         - {wait: 30}
         - var: [CH15_STEP, 10]
@@ -160,7 +160,7 @@ events:
         - {script: 'pfm_flash(170, 176, 190, 16, 120)'}
         - {script: 'pbSEPlay("Anim/Wind8", 80, 50) rescue nil'}
         - {wait: 30}
-        - {script: 'pbSEPlay("Cries/GIRATINA", 50, 55) rescue nil'}
+        - {script: 'Pokemon.play_cry(:GIRATINA, 50, 55) rescue nil'}
         - {script: 'pfm_shake(2, 4, 30)'}
         - {wait: 30}
         - var: [CH15_STEP, 10]

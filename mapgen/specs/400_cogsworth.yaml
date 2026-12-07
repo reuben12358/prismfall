@@ -314,7 +314,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "if pbHasItem?(:HM06)\n  pbMessage(_INTL(\"Bathysphere Master: Your brass diving suit is pressurized and signed off! Inspect the deep trench in the\
+    - {script: "if $bag.has?(:HM06)\n  pbMessage(_INTL(\"Bathysphere Master: Your brass diving suit is pressurized and signed off! Inspect the deep trench in the\
         \ Foundry Canal — or the Drownings below Nadir — whenever you're ready.\"))\nelsif (defined?(pfm_gym_won?) && pfm_gym_won?(:LEADER_MAGNUS)) || (defined?(Prismfall)\
         \ && Prismfall.has_badge?(15))\n  pbMessage(_INTL(\"Bathysphere Master: Warden Magnus's Tolerance Badge! That clears you for deep-pressure certification right\
         \ away.\"))\n  pbMessage(_INTL(\"Bathysphere Master: Take this Dive Module — HM06! Try it on the shimmering deep pocket out in the Foundry Canal.\"))\n  pbReceiveItem(:HM06)\n\
@@ -329,7 +329,7 @@ events:
     move: fixed
     commands:
     - {script: "if $game_self_switches[[400, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Canal Salvager: Still can't believe there was an intact Glassfall Sliver resting\
-        \ in the silt under that bathysphere mooring!\"))\nelsif pbHasItem?(:HM06)\n  pbMessage(_INTL(\"Canal Salvager: You've got a certified Dive suit! Want me\
+        \ in the silt under that bathysphere mooring!\"))\nelsif $bag.has?(:HM06)\n  pbMessage(_INTL(\"Canal Salvager: You've got a certified Dive suit! Want me\
         \ to lower the winch over that deep canal pocket right beside the pier?\"))\n  if pbConfirmMessage(_INTL(\"Dive down to the Foundry Canal floor?\"))\n   \
         \ pbSEPlay(\"Anim/Dive\", 85, 100) rescue nil\n    pbFadeOutIn { pbWait(0.35) }\n    pbMessage(_INTL(\"Down on the silt-dark canal floor, wedged inside a\
         \ brass valve housing, something hums with Bleed-light...\"))\n    pbReceiveItem(:STARPIECE)\n    $game_self_switches[[400, @event_id, \"A\"]] = true\n  \

@@ -627,7 +627,7 @@ def build_756():
         '  if pbConfirmMessage(_INTL("Run the Kingsmead Paddock Exhibition Lap?"))\n'
         '    pbSEPlay("Item get", 85, 100) rescue nil\n'
         '    pbFadeOutIn do\n'
-        '      pbWait(12)\n'
+        '      pbWait(0.6)\n'
         '    end\n'
         '    pbMessage(_INTL("The crowd along the stone wall cheers as you and your lead Pokémon tear cleanly round the clay oval under the banners!"))\n'
         '    pbMessage(_INTL("Fair Steward: Record pace! Take the Meadow Winner\'s Silk Scarf and a bit of Royal Stud Charcoal!"))\n'

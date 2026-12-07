@@ -163,10 +163,10 @@ events:
     trigger: action
     commands:
     - {script: "if $game_self_switches[[780, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Only dry amber sap remains in the split bark of the dead ridge-pine.\"))\nelsif\
-        \ $player && $player.badge_count >= 13 && !pbHasItem?(:BUGINIUMZ)\n  got = if defined?(pf_z_crystal)\n    pf_z_crystal(:BUGINIUMZ, \"Set deep in the golden\
+        \ $player && $player.badge_count >= 13 && !$bag.has?(:BUGINIUMZ)\n  got = if defined?(pf_z_crystal)\n    pf_z_crystal(:BUGINIUMZ, \"Set deep in the golden\
         \ resin of the dead tree: a bright emerald-lime Z-Crystal!\")\n  else\n    pbMessage(_INTL(\"Set deep in the golden resin of the dead tree: a bright emerald-lime\
         \ Z-Crystal!\"))\n    pbReceiveItem(:BUGINIUMZ)\n  end\n  if got\n    $game_self_switches[[780, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n\
-        \  end\nelsif pbHasItem?(:BUGINIUMZ)\n  $game_self_switches[[780, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Only dry\
+        \  end\nelsif $bag.has?(:BUGINIUMZ)\n  $game_self_switches[[780, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Only dry\
         \ amber sap remains in the split bark of the dead ridge-pine.\"))\nelse\n  pbMessage(_INTL(\"Amber resin pools in the split bark of this dead ridge-pine,\
         \ glimmering faintly lime-green. (Wait until you hold 13 Badges and your ring.)\"))\nend"}
   - cond: {self: A}

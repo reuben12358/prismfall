@@ -228,10 +228,10 @@ events:
     trigger: action
     commands:
     - {script: "if $game_self_switches[[752, @event_id, \"A\"]]\n  pbMessage(_INTL(\"The glassy heart pedestal reflects a calm twilight sky.\"))\nelsif $player &&\
-        \ $player.badge_count >= 13 && !pbHasItem?(:GARDEVOIRITE)\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:GARDEVOIRITE, \"At the silent heart of the\
+        \ $player.badge_count >= 13 && !$bag.has?(:GARDEVOIRITE)\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:GARDEVOIRITE, \"At the silent heart of the\
         \ Looking-Glass Wood's mirror maze, your reflection hands you a radiant GARDEVOIRITE!\")\n  else\n    pbMessage(_INTL(\"At the silent heart of the Looking-Glass\
         \ Wood's mirror maze, your reflection hands you a radiant GARDEVOIRITE!\"))\n    pbReceiveItem(:GARDEVOIRITE)\n  end\n  if got\n    $game_self_switches[[752,\
-        \ @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif pbHasItem?(:GARDEVOIRITE)\n  $game_self_switches[[752, @event_id, \"A\"]] = true\n\
+        \ @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif $bag.has?(:GARDEVOIRITE)\n  $game_self_switches[[752, @event_id, \"A\"]] = true\n\
         \  $game_map.need_refresh = true\n  pbMessage(_INTL(\"The glassy heart pedestal reflects a calm twilight sky.\"))\nelse\n  pbMessage(_INTL(\"A pearlescent\
         \ Mega Stone floats above the mirror-glass pedestal — requires 13 Warden Badges to claim.\"))\nend"}
   - if: {selfswitch: A}

@@ -783,7 +783,7 @@ def build_746():
     # HERO LANDMARK: Centered Tempest Beacon & Zekrom Storm Altar (cx=16, y=7!)
     zekrom_rb = (
         f'if $game_switches[{S_POSTGAME}]\n'
-        '  pbSEPlay("Cries/ZEKROM", 90, 100)\n'
+        '  Pokemon.play_cry(:ZEKROM, 90, 100)\n'
         '  $game_screen.start_flash(Color.new(120, 180, 255, 200), 18)\n'
         '  pbMessage(_INTL("STORMWATCH TEMPEST ALTAR — Blue ideal-lightning coils around the brass astrolabe! Zekrom answers the call of the Tao Trio (PG_TAO_TRIO — Rook & Sigrun await your challenge!)."))\n'
         'else\n'
@@ -1013,7 +1013,7 @@ def build_748():
         '  pbMessage(_INTL("A soft emerald hexagon still glows in the fractured marble where you attuned the first Zygarde Core."))\n'
         'else\n'
         f'  $game_switches[{S_ZYGARDE_CORE_1}] = true\n'
-        '  pbSEPlay("Cries/ZYGARDE", 85, 100)\n'
+        '  Pokemon.play_cry(:ZYGARDE, 85, 100)\n'
         '  $game_screen.start_flash(Color.new(100, 255, 160, 190), 18)\n'
         '  pbMessage(_INTL("Resting inside the golden sky-astrolabe is a tiny, pulsing emerald organism — the FIRST ZYGARDE CORE!"))\n'
         '  pbMessage(_INTL("It chimes softly against the splinter in your chest, recording the Fault\'s tremor across every Plate in Velmora, and joins your pack."))\n'

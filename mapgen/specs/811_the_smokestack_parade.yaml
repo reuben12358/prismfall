@@ -73,10 +73,10 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_self_switches[[811, @event_id, \"A\"]]\n  pbMessage(_INTL(\"The soot-black foundry vent hisses faintly into the boulevard air.\"))\nelsif\
-        \ $player && $player.badge_count >= 14 && !pbHasItem?(:POISONIUMZ)\n  got = if defined?(pf_z_crystal)\n    pf_z_crystal(:POISONIUMZ, \"Wedged inside the soot-black\
+        \ $player && $player.badge_count >= 14 && !$bag.has?(:POISONIUMZ)\n  got = if defined?(pf_z_crystal)\n    pf_z_crystal(:POISONIUMZ, \"Wedged inside the soot-black\
         \ vent on the Smokestack Parade: a sharp violet sliver of glass pulsing with acrid heat.\")\n  else\n    pbMessage(_INTL(\"Wedged inside the soot-black vent\
         \ on the Smokestack Parade: a sharp violet sliver of glass pulsing with acrid heat.\"))\n    pbReceiveItem(:POISONIUMZ)\n  end\n  if got\n    $game_self_switches[[811,\
-        \ @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif pbHasItem?(:POISONIUMZ)\n  $game_self_switches[[811, @event_id, \"A\"]] = true\n\
+        \ @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif $bag.has?(:POISONIUMZ)\n  $game_self_switches[[811, @event_id, \"A\"]] = true\n\
         \  $game_map.need_refresh = true\n  pbMessage(_INTL(\"The soot-black foundry vent hisses faintly into the boulevard air.\"))\nelse\n  pbMessage(_INTL(\"A\
         \ violet-black sliver glints inside the soot-choked foundry exhaust vent. (Wait until you hold 14 Badges.)\"))\nend"}
   - if: {selfswitch: A}

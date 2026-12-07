@@ -72,10 +72,10 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_self_switches[[810, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Only dry salt-sand and bleached wagon timbers remain beneath the sunken caravan.\"\
-        ))\nelsif $player && $player.badge_count >= 15 && !pbHasItem?(:GARCHOMPITE)\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:GARCHOMPITE, \"Under the\
+        ))\nelsif $player && $player.badge_count >= 15 && !$bag.has?(:GARCHOMPITE)\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:GARCHOMPITE, \"Under the\
         \ sand-sunk caravan's wheel-hub, a sharp crimson-and-blue stone warms against your palm.\")\n  else\n    pbMessage(_INTL(\"Under the sand-sunk caravan's wheel-hub,\
         \ a sharp crimson-and-blue stone warms against your palm.\"))\n    pbReceiveItem(:GARCHOMPITE)\n  end\n  if got\n    $game_self_switches[[810, @event_id,\
-        \ \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif pbHasItem?(:GARCHOMPITE)\n  $game_self_switches[[810, @event_id, \"A\"]] = true\n  $game_map.need_refresh\
+        \ \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif $bag.has?(:GARCHOMPITE)\n  $game_self_switches[[810, @event_id, \"A\"]] = true\n  $game_map.need_refresh\
         \ = true\n  pbMessage(_INTL(\"Only dry salt-sand and bleached wagon timbers remain beneath the sunken caravan.\"))\nelse\n  pbMessage(_INTL(\"Half-buried\
         \ beneath the sand-sunk caravan's cracked axle glints a fin-ridged stone. (Wait until you hold 15 Badges.)\"))\nend"}
   - if: {selfswitch: A}

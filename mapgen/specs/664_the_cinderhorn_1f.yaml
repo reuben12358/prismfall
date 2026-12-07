@@ -131,9 +131,8 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "pbSEPlay(\"Cries/DRUDDIGON\", 95, 95) rescue nil\npbMessage(_INTL(\"GRRROAAAR! The Lava-Tube Terror — a battle-scarred Druddigon — blocks the glowing\
-        \ obsidian den!\"))\nif pbConfirmMessage(_INTL(\"Challenge the territorial Druddigon?\"))\n  setBattleRule(\"field\", :VOLCANIC) rescue nil\n  if WildBattle.start(:DRUDDIGON,\
-        \ 40)\n    $game_switches[782] = true\n    pbMessage(_INTL(\"Druddigon lowers its crimson head in grudging respect and drops a gleaming Dragon Fang!\"))\n\
+    - {script: "Pokemon.play_cry(:DRUDDIGON, 95, 95) rescue nil\npbMessage(_INTL(\"GRRROAAAR! The Lava-Tube Terror — a battle-scarred Druddigon — blocks the glowing\
+        \ obsidian den!\"))\nif pbConfirmMessage(_INTL(\"Challenge the territorial Druddigon?\"))\n  setBattleRule(\"field\", :VOLCANIC) rescue nil\n  setBattleRule(\"cannotRun\")\n  setBattleRule(\"outcomeVar\", 97)\n  WildBattle.start(:DRUDDIGON, 40)\n  if [1, 4].include?($game_variables[97])\n    $game_switches[782] = true\n    pbMessage(_INTL(\"Druddigon lowers its crimson head in grudging respect and drops a gleaming Dragon Fang!\"))\n\
         \    pbReceiveItem(:DRAGONFANG)\n  end\nelse\n  pbMessage(_INTL(\"Druddigon snorts hot embers across the cavern floor, holding its ground.\"))\nend"}
   - cond: {switch: 782}
     trigger: action

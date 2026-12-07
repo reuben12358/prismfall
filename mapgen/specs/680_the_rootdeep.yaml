@@ -1137,10 +1137,10 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_self_switches[[680, @event_id, \"A\"]]\n  pbMessage(_INTL(\"The damp pale root curls peacefully around an empty hollow where Grassium Z once\
-        \ shone.\"))\nelsif $player && $player.badge_count >= 8 && !pbHasItem?(:GRASSIUMZ)\n  got = if defined?(pf_z_crystal)\n    pf_z_crystal(:GRASSIUMZ, \"A root\
+        \ shone.\"))\nelsif $player && $player.badge_count >= 8 && !$bag.has?(:GRASSIUMZ)\n  got = if defined?(pf_z_crystal)\n    pf_z_crystal(:GRASSIUMZ, \"A root\
         \ has grown right round a sliver of green glass, as if to keep it.\")\n  else\n    pbMessage(_INTL(\"A root has grown right round a sliver of green glass,\
         \ as if to keep it.\"))\n    pbReceiveItem(:GRASSIUMZ)\n  end\n  if got\n    $game_self_switches[[680, @event_id, \"A\"]] = true\n    $game_map.need_refresh\
-        \ = true\n  end\nelsif pbHasItem?(:GRASSIUMZ)\n  $game_self_switches[[680, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"\
+        \ = true\n  end\nelsif $bag.has?(:GRASSIUMZ)\n  $game_self_switches[[680, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"\
         The damp pale root curls peacefully around an empty hollow where Grassium Z once shone.\"))\nelse\n  pbMessage(_INTL(\"(A pale Gossamer root curls protectively\
         \ around a faintly ringing sliver of green glass — return once you hold 8 Warden Seals.)\"))\nend"}
   - cond: {self: A}

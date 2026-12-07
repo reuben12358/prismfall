@@ -170,7 +170,7 @@ def _mega_stone_event(map_id, at, stone_sym, hint_text, found_text, done_text, r
     sc = (
         f'if $game_self_switches[[{map_id}, @event_id, "A"]]\n'
         f'  pbMessage(_INTL("{done_text}"))\n'
-        f'elsif $player && $player.badge_count >= {req_badges} && !pbHasItem?(:{stone_sym})\n'
+        f'elsif $player && $player.badge_count >= {req_badges} && !$bag.has?(:{stone_sym})\n'
         '  got = if defined?(pf_mega_stone)\n'
         f'    pf_mega_stone(:{stone_sym}, "{found_text}")\n'
         '  else\n'
@@ -181,7 +181,7 @@ def _mega_stone_event(map_id, at, stone_sym, hint_text, found_text, done_text, r
         f'    $game_self_switches[[{map_id}, @event_id, "A"]] = true\n'
         '    $game_map.need_refresh = true\n'
         '  end\n'
-        f'elsif pbHasItem?(:{stone_sym})\n'
+        f'elsif $bag.has?(:{stone_sym})\n'
         f'  $game_self_switches[[{map_id}, @event_id, "A"]] = true\n'
         '  $game_map.need_refresh = true\n'
         f'  pbMessage(_INTL("{done_text}"))\n'

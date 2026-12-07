@@ -294,10 +294,10 @@ events:
     trigger: action
     commands:
     - {script: "if $game_self_switches[[785, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Only cold black-crystal dust lies beneath the shot-out work-lamps now.\"))\n\
-        elsif $player && $player.badge_count >= 13 && !pbHasItem?(:FAIRIUMZ)\n  got = if defined?(pf_z_crystal)\n    pf_z_crystal(:FAIRIUMZ, \"Beneath the shattered\
+        elsif $player && $player.badge_count >= 13 && !$bag.has?(:FAIRIUMZ)\n  got = if defined?(pf_z_crystal)\n    pf_z_crystal(:FAIRIUMZ, \"Beneath the shattered\
         \ work-lamps gleams a flawless rose-pink Z-Crystal — Fairium Z!\")\n  else\n    pbMessage(_INTL(\"Beneath the shattered work-lamps gleams a flawless rose-pink\
         \ Z-Crystal — Fairium Z!\"))\n    pbReceiveItem(:FAIRIUMZ)\n  end\n  if got\n    $game_self_switches[[785, @event_id, \"A\"]] = true\n    $game_map.need_refresh\
-        \ = true\n  end\nelsif pbHasItem?(:FAIRIUMZ)\n  $game_self_switches[[785, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"\
+        \ = true\n  end\nelsif $bag.has?(:FAIRIUMZ)\n  $game_self_switches[[785, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"\
         Only cold black-crystal dust lies beneath the shot-out work-lamps now.\"))\nelse\n  pbMessage(_INTL(\"A faint rose-pink glint pulses amid the shattered lamp\
         \ glass. (Wait until you hold 13 Badges and your ring.)\"))\nend"}
   - cond: {self: A}

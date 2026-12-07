@@ -219,9 +219,9 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_self_switches[[804, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Only gnawed quartz splinters remain in the Sableye's grave-niche.\"))\nelsif\
-        \ $player && $player.badge_count >= 14 && !pbHasItem?(:SABLENITE)\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:SABLENITE, \"Among the gnawed gems,\
+        \ $player && $player.badge_count >= 14 && !$bag.has?(:SABLENITE)\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:SABLENITE, \"Among the gnawed gems,\
         \ one stone nobody has dared to bite.\")\n  else\n    pbMessage(_INTL(\"Among the gnawed gems, one stone nobody has dared to bite.\"))\n    pbReceiveItem(:SABLENITE)\n\
-        \  end\n  if got\n    $game_self_switches[[804, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif pbHasItem?(:SABLENITE)\n  $game_self_switches[[804,\
+        \  end\n  if got\n    $game_self_switches[[804, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif $bag.has?(:SABLENITE)\n  $game_self_switches[[804,\
         \ @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Only gnawed quartz splinters remain in the Sableye's grave-niche.\"))\n\
         else\n  pbMessage(_INTL(\"Among the gnawed gems in the looted grave-niche, a dark crystalline Mega Stone hums softly — requires 14 Warden Badges to claim.\"\
         ))\nend"}

@@ -119,7 +119,7 @@ events:
         \ : (($game_variables[1] == 1) ? :won : :lost)\n    end\n    if [:caught, :joined, :won].include?(res)\n      $game_switches[675] = true\n      $game_switches[288]\
         \ = true\n      $game_switches[268] = true\n      Prismfall::Trials::Registry.refresh_tiers if defined?(Prismfall::Trials::Registry)\n      pbMessage(_INTL(\"\
         (The wound along its side, at last, starts to close. Behind it the Glass goes quiet. The rifts stop opening, one by one.)\"))\n      if GameData::Item.exists?(:GRISEOUSCORE)\
-        \ && !pbHasItem?(:GRISEOUSCORE)\n        pbReceiveItem(:GRISEOUSCORE)\n      elsif !pbHasItem?(:GRISEOUSORB)\n        pbReceiveItem(:GRISEOUSORB)\n      end\n\
+        \ && !$bag.has?(:GRISEOUSCORE)\n        pbReceiveItem(:GRISEOUSCORE)\n      elsif !$bag.has?(:GRISEOUSORB)\n        pbReceiveItem(:GRISEOUSORB)\n      end\n\
         \    else\n      pbMessage(_INTL(\"Giratina withdraws gently into the inverted glass. Rest at the southern brazier and step back onto the Core when ready.\"\
         ))\n    end\n  end\nend"}
 - type: event

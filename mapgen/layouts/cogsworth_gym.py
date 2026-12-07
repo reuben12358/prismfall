@@ -1575,7 +1575,7 @@ def build_413():
         '      $player.badges[14] = true\n'
         '    end\n'
         '    pbMessage(_INTL("You received the TOLERANCE BADGE from Warden Magnus!"))\n'
-        '    pbReceiveItem(:TM91) if !pbHasItem?(:TM91)\n'
+        '    pbReceiveItem(:TM91) if !$bag.has?(:TM91)\n'
         f'    $game_variables[{V_CH16_STEP}] = 3 if $game_variables[{V_CH16_STEP}].to_i < 3\n'
         '    pbMessage(_INTL("\\\\pf[MAGNUS,neutral]Magnus: Take TM91 Flash Cannon as well. The Bathysphere Works by the lower canal will now fit you for a Dive suit."))\n'
         '    pbMessage(_INTL("\\\\pf[MAGNUS,neutral]Magnus: The canals here go down further than people think. Most things do."))\n'

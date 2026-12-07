@@ -203,11 +203,11 @@ events:
     through: true
     commands:
     - script: "if $game_self_switches[[824, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Only corroded bronze chains hang inside\
-        \ the flooded bell tower now.\"))\nelsif $player && $player.badge_count >= 15 && !pbHasItem?(:GYARADOSITE)\n  got\
+        \ the flooded bell tower now.\"))\nelsif $player && $player.badge_count >= 15 && !$bag.has?(:GYARADOSITE)\n  got\
         \ = if defined?(pf_mega_stone)\n    pf_mega_stone(:GYARADOSITE, \"Wedged beneath the bronze clapper of Aurelia's flooded\
         \ bell tower: a shimmering Gyaradosite!\")\n  else\n    pbMessage(_INTL(\"Wedged beneath the bronze clapper of Aurelia's\
         \ flooded bell tower: a shimmering Gyaradosite!\"))\n    pbReceiveItem(:GYARADOSITE)\n  end\n  if got\n    $game_self_switches[[824,\
-        \ @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif pbHasItem?(:GYARADOSITE)\n  $game_self_switches[[824,\
+        \ @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif $bag.has?(:GYARADOSITE)\n  $game_self_switches[[824,\
         \ @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Only corroded bronze chains hang\
         \ inside the flooded bell tower now.\"))\nelse\n  pbMessage(_INTL(\"Something crimson-and-indigo gleams inside the\
         \ flooded bell tower's base — requires 15 Warden Badges to claim.\"))\nend"

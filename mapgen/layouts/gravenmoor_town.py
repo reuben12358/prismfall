@@ -1989,7 +1989,7 @@ def build_383():
         'if !$game_self_switches[[383, @event_id, "A"]]\n'
         '  pbMessage(_INTL("(A silver tea service rests beside the dust-sheeted grand piano. One porcelain cup is still warm. Stamped beneath the saucer rim: \'V.H. AF 211.\')"))\n'
         '  if pbConfirmMessage(_INTL("Lift the warm Antique teacup?"))\n'
-        '    pbSEPlay("Cries/SINISTEA", 90, 100) rescue nil\n'
+        '    Pokemon.play_cry(:SINISTEA, 90, 100) rescue nil\n'
         '    pbMessage(_INTL("A swirl of violet tea rises out of the Antique cup — a wild Sinistea attacks!"))\n'
         '    EventHandlers.add(:on_wild_pokemon_created, :pf_vane_sinistea_antique, proc { |pkmn|\n'
         '      if $game_temp && $game_temp.instance_variable_get(:@pf_vane_antique) && pkmn.isSpecies?(:SINISTEA)\n'

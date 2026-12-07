@@ -292,10 +292,10 @@ events:
     move: fixed
     commands:
     - {script: "if $game_self_switches[[841, @event_id, \"A\"]]\n  pbMessage(_INTL(\"The moss-grown stone knight clasps its empty carved hands peacefully over the\
-        \ barrow.\"))\nelsif $player && $player.badge_count >= 16 && !pbHasItem?(:GALLADITE)\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:GALLADITE, \"\
+        \ barrow.\"))\nelsif $player && $player.badge_count >= 16 && !$bag.has?(:GALLADITE)\n  got = if defined?(pf_mega_stone)\n    pf_mega_stone(:GALLADITE, \"\
         In the knight's stone hands, where a sword should be, a stone.\")\n  else\n    pbMessage(_INTL(\"In the knight's stone hands, where a sword should be, a stone.\"\
         ))\n    pbReceiveItem(:GALLADITE)\n  end\n  if got\n    $game_self_switches[[841, @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif\
-        \ pbHasItem?(:GALLADITE)\n  $game_self_switches[[841, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"The moss-grown stone\
+        \ $bag.has?(:GALLADITE)\n  $game_self_switches[[841, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"The moss-grown stone\
         \ knight clasps its empty carved hands peacefully over the barrow.\"))\nelse\n  pbMessage(_INTL(\"A faceted green-white stone rests in the moss-grown stone\
         \ knight's hands. (Wait until you hold 16 Badges.)\"))\nend"}
   - if: {selfswitch: A}

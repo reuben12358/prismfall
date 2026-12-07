@@ -131,11 +131,11 @@ events:
     through: true
     commands:
     - script: "if $game_self_switches[[822, @event_id, \"A\"]]\n  pbMessage(_INTL(\"The drowned wayside shrine rests quietly\
-        \ beneath the blue currents.\"))\nelsif $player && $player.badge_count >= 15 && !pbHasItem?(:WATERIUMZ)\n  got = if\
+        \ beneath the blue currents.\"))\nelsif $player && $player.badge_count >= 15 && !$bag.has?(:WATERIUMZ)\n  got = if\
         \ defined?(pf_z_crystal)\n    pf_z_crystal(:WATERIUMZ, \"Cradled within the barnacle-crusted Aurelian wayside shrine:\
         \ a gleaming Waterium Z!\")\n  else\n    pbMessage(_INTL(\"Cradled within the barnacle-crusted Aurelian wayside shrine:\
         \ a gleaming Waterium Z!\"))\n    pbReceiveItem(:WATERIUMZ)\n  end\n  if got\n    $game_self_switches[[822, @event_id,\
-        \ \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif pbHasItem?(:WATERIUMZ)\n  $game_self_switches[[822,\
+        \ \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif $bag.has?(:WATERIUMZ)\n  $game_self_switches[[822,\
         \ @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"The drowned wayside shrine rests\
         \ quietly beneath the blue currents.\"))\nelse\n  pbMessage(_INTL(\"A sapphire Choir crystal hums softly inside the\
         \ drowned wayside shrine — requires 15 Warden Badges to claim.\"))\nend"
