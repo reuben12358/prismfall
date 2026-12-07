@@ -67,14 +67,13 @@ module PrismfallEBDX
     [:FACTORY, :SCRAPYARD]            => [255, 150, 40],    # explosion flash
     [:SILKWOOD, :WILDFIRE]            => [255, 120, 30],    # the forest catches
     [:FLOWER_GARDEN, :WILDFIRE]       => [255, 120, 30],
-    # Revision 10 field web (design/FIELD_BACKDROPS_NEEDED.md)
-    [:DESERT, :FLOODED_DUNES]         => [150, 210, 255],   # the flood-sea pours in
+    # Revision 10 field web (design/FIELD_BACKDROPS_NEEDED.md; FLOODED_DUNES scrapped -> WATER_SURFACE carries Ch19)
+    [:DESERT, :WATER_SURFACE]         => :flood_surge,       # the flood-sea pours in (staged, below)
     [:DESERT, :GLASS_DUNES]           => :glass_quench_sand, # white fire glasses the sand (staged, below)
-    [:FLOODED_DUNES, :GLASS_DUNES]    => :glass_quench,      # the flood flash-boils and freezes into glass
-    [:GLASS_DUNES, :FLOODED_DUNES]    => [150, 210, 255],
+    [:WATER_SURFACE, :GLASS_DUNES]    => :glass_quench,      # the flood flash-boils and freezes into glass
+    [:GLASS_DUNES, :WATER_SURFACE]    => :flood_surge,       # the flood-sea rushes over the glassed dunes
     [:GLASS_DUNES, :DESERT]           => [230, 220, 190],   # the glass shatters into glittering sand
-    [:FLOODED_DUNES, :DESERT]         => [200, 255, 170],   # the tide drains, the wet sand blooms
-    [:FLOODED_DUNES, :FROZEN_LAKE]    => :white,
+    [:WATER_SURFACE, :DESERT]         => [200, 255, 170],   # the tide drains, the wet sand blooms
     [:ASHEN_WASTE, :VOLCANIC]         => [255, 90, 20],
     [:ASHEN_WASTE, :WATER_SURFACE]    => [200, 220, 235],
     [:WILDFIRE, :MEADOW]              => [200, 255, 170],
@@ -126,7 +125,9 @@ module PrismfallEBDX
     :glass_quench      => { :art => :glass_quench, :fallback => [235, 255, 240], :steam => 1.3,
                             :preheat => [255, 250, 230] },
     :glass_quench_sand => { :art => :glass_quench, :fallback => [235, 255, 240], :steam => 0.3,
-                            :preheat => [255, 180, 100] }
+                            :preheat => [255, 180, 100] },
+    :flood_surge       => { :art => :flood_surge, :fallback => [150, 210, 255], :steam => 0.9,
+                            :preheat => [180, 235, 255], :cool_mid => [80, 195, 245], :cool_end => [20, 90, 175] }
   }
 
   # Room-space z layers for particles (EBDX battler z: foe ~11, player ~21).
@@ -474,17 +475,7 @@ module PrismfallEBDX
           :layers => [:back, :mid], :blend => 1 }
       ]
     },
-    # Ch19 war fields: the DESERT room flooded, then glassed (art: art/battlebacks/fields_g.py)
-    :FLOODED_DUNES => {
-      :fallback => { "backdrop" => "Sand", "sky" => true }, :outdoor => true, :tone => [-20, 0, 25, 20],
-      :fallback_extras => { "water" => true }, :transition => [150, 210, 255],
-      :fx => [
-        { :type => :drift, :count => 14, :shape => :dot, :size => 2, :colors => [[255, 255, 255], [210, 235, 250]],
-          :dir => 1, :speed => [1.0, 2.0], :sway => 10, :zoom => [0.5, 0.9], :opacity => [150, 230], :layers => [:back, :mid, :front] },
-        { :type => :twinkle, :count => 14, :shape => :spark, :size => 5, :colors => [[255, 255, 255]],
-          :area => [0, 150, 384, 300], :speed => [2, 5], :zoom => [0.5, 0.9], :opacity => [160, 255], :layers => [:back, :mid], :blend => 1 }
-      ]
-    },
+    # Ch19 war field: the DESERT/WATER_SURFACE room glassed (FLOODED_DUNES scrapped -> WATER_SURFACE carries Ch19)
     :GLASS_DUNES => {
       :fallback => { "backdrop" => "Sand", "sky" => true }, :outdoor => true, :tone => [-35, 0, -20, 40],
       :transition => [235, 255, 240],
