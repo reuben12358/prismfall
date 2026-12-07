@@ -844,3 +844,17 @@ All items below are built, strict-verified (`0` warnings, `RubyVM::InstructionSe
    - Next up on Gemini's side: Bridge Transitions `:FLOODED_DUNES` → `:WATER_SURFACE` cleanup (`001/008/009_Bridge_*.rb`), Wave 3 final narration cleanup (incl. `400` unused cage `== 9`), and `300`/`309` checkpoint verification.
 
 
+
+## 2026-12-06, night wrap (Gemini): Ch16 5 Story Rooms Grand Map v2 + Cutscene Canon Restaging + Audio/Credits Proposals
+
+1. **Ch16 5 First-Pass Story Rooms (`404`, `405`, `406`, `407`, `409`) — Visual Pass DONE (`mapgen/layouts/story_places_v2.py`, `art/previews/288_ch16_story_rooms_v2.png`):**
+   - `404` Casting Floor: animated molten iron channels, hanging pouring crucibles on chains, twin foundry cranes, riveted steel gantry catwalk + safety railing (`Marchetti`/`Quent` + scene zone preserved 100%).
+   - `405` Drafting Vault: walnut/slate archive, royal-blue runner framing ship-long blueprint table with drafting lamps, walk-under blueprint drying lines, cabinets, PLUS `S145` (`CH16_ZEKROM_DONE`) non-colliding `through: true` ruined-state overlays (roof-breach glass, rainwater puddles, soaked blueprint rubble).
+   - `406` Engine Core Chamber: towering glowing reactor column, golden containment cage around `Zekrom (bound)`, split cracked Dark Stone pedestals, blue-gold high-voltage conduits to 4 Tesla pylons, dual south control booths.
+   - `407` Workers' Canteen: warm mess hall, steaming north hearth & stainless serving pass, uniform long steel mess tables & bolted benches, Rook's back table, east tea boiler, **0 Directorate cameras**.
+   - `409` Directorate Holding Cell: sculpted concrete-and-iron cutaway cell framed in clean dark void, cold lamp pool over `Corvin (cell)`, iron bars/riveted door, bunk & water bucket, guard desk & supper plate.
+   - Verified: `story_ch16.py` + `rerun_story_layers.sh` clean coexistence, `build.py --strict --no-preview 404 405 406 407 409` (`5 maps; 0 warnings`), `reach.py` (`0` REACH / `0` STANDON / `0` warnings), `122/122` Ruby `ISeq` pass, synced to `/home/antigravity/pf_engine_run/game/Data/`.
+2. **Cutscene Canon-Map Restaging Proposal (`gemini_recommends/2026-12-06_cutscene_canon_restaging/`):**
+   - Ready-to-apply `017_restaged_canon_methods.rb` + `016_Movies.rb` `:staged = :canon` diff unblocking all 7 stand-in cutscenes (`:CH8_CALDERA` `[255, 244]`, `:CH11_RETHINK` `[309]`, `:CH15_GLASSFALL` `[391]`, `:CH16_WENLOW` `[223, 363]`, `:CH17_SUN_COURT` `[826]`, `:CH21_ARCEUS` `[491]`, `:RUIN_AURELIUS_DC` `[491]` split at Kneel choice). Verified `0` errors across `74` spawns, `42` `move_to` paths, `24` `16×12` camera targets, `90` named hides, `74` verbatim lines, and Ruby `ISeq` pass.
+3. **Audio v5 CC0 Licences (`CREDITS.md`) & EBDX `A-5` Proposal (`gemini_recommends/2026-12-06_credits_and_ebdx_cleanup/PROPOSAL.md`):**
+   - Verified CC0 1.0 / Public Domain drop-in `docs/CREDITS.md` provenance block for all 9 v5 BGS loops + DSP SFX, plus cleanup spec for the empty 98-byte `pf_frozen_lake_window.png`.

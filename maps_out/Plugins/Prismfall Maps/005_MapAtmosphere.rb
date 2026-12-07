@@ -204,11 +204,11 @@ module PrismfallMaps
     401 => [4, 2, -4, 4],   # Cogsworth Pokémon Center
     402 => [4, 2, -4, 4],   # Cogsworth Mart
     403 => [-4, -4, -2, 8],   # Strade Works - Foundry Floor
-    404 => [14, 2, -12, 6],   # Strade Works - Casting Floor
+    404 => [18, 2, -14, 6],   # Strade Works - Casting Floor
     405 => [-6, -4, 10, 8],   # Strade Works - Drafting Vault
-    406 => [-4, -2, 12, 6],   # Strade Works - Engine Core Chamber
-    407 => [8, 2, -8, 6],   # Cogsworth - Workers' Canteen
-    409 => [-20, -16, -4, 20],   # Directorate Holding Cell
+    406 => [-8, -4, 14, 8],   # Strade Works - Engine Core Chamber
+    407 => [12, 4, -8, 4],   # Cogsworth - Workers' Canteen
+    409 => [-22, -16, -2, 24],   # Directorate Holding Cell
     410 => [-4, -4, 0, 6],   # Cogsworth Gym - Entrance
     411 => [-4, -4, 0, 6],   # Cogsworth Gym - Puzzle Room 1
     412 => [-4, -4, 0, 6],   # Cogsworth Gym - Puzzle Room 2
@@ -318,7 +318,7 @@ module PrismfallMaps
     606 => [16, 10, -8, 4],   # Temple of the Noon Sun
     608 => [-36, -44, 14, 52],   # The Lowlight (Shattered)
     610 => [16, 6, -10, 4],   # Copperdune
-    611 => [12, 6, -8, 0],   # Copperdune Pokémon Center
+    611 => [10, 4, -6, 2],   # Copperdune Pokémon Center
     612 => [6, 4, -2, 4],   # The Meridian Mainline
     613 => [24, 18, 4, 2],   # Sunbleach Flats
     620 => [18, 2, -12, 8],   # The Marrow Road
