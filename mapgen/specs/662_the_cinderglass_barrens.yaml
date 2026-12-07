@@ -113,8 +113,9 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[810]\n  pbMessage(_INTL(\"OBSIDIAN LAVA TUBE — A cooled glass conduit running directly east beneath the dunes into the Petrified\
-        \ Ashwood!\"))\nelse\n  pbMessage(_INTL(\"(Glittering inside a cooled obsidian pocket beside the lava tube mouth rest a Heat Rock and pure Charcoal!)\"))\n\
-        \  pbReceiveItem(:HEATROCK)\n  pbReceiveItem(:CHARCOAL)\n  $game_switches[810] = true\nend"}
+        \ Ashwood!\"))\nelse\n  pbSEPlay(\"Mining ping\", 75, 120) rescue nil\n  pfm_flash(255, 175, 110, 10, 130)\n  pbMessage(_INTL(\"Glittering inside a cooled\
+        \ obsidian pocket beside the lava tube mouth rest a Heat Rock and pure Charcoal!\"))\n  pbReceiveItem(:HEATROCK)\n  pbReceiveItem(:CHARCOAL)\n  $game_switches[810]\
+        \ = true\nend"}
 - type: event
   name: Legion Field Medic
   at: [39, 41]

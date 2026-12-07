@@ -106,10 +106,10 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[795]\n  pbMessage(_INTL(\"The east filter cart still smells sharply of kiln-baked bone-char and clean sulfur ash.\"))\nelse\n  pbMessage(_INTL(\"\
-        (You inspect the skimmed east rail cart — fresh charcoal dust leads right to a quiet sump-folk grandmother filling canvas filter bags!)\"))\n  pbMessage(_INTL(\"\
+        You inspect the skimmed east rail cart — fresh charcoal dust leads right to a quiet sump-folk grandmother filling canvas filter bags!\"))\n  pbMessage(_INTL(\"\
         Granny Mara: Don't tell the Meridian water-clerk, dearie... The main cart skips six sump families down by the lower sluice. Here — take a full spare sack\
-        \ of bone-char back to the Master Char-Burner!\"))\n  pbSEPlay(\"Item get\", 80, 100) rescue nil\n  pbMessage(_INTL(\"(Obtained a fresh sack of Ossarian Bone-Char!\
-        \ Bring it to the Master Char-Burner by the central weir!)\"))\n  $game_switches[795] = true\nend"}
+        \ of bone-char back to the Master Char-Burner!\"))\n  pbSEPlay(\"Item get\", 80, 100) rescue nil\n  pbMessage(_INTL(\"Obtained a fresh sack of Ossarian Bone-Char!\
+        \ Bring it to the Master Char-Burner by the central weir!\"))\n  $game_switches[795] = true\nend"}
 - type: event
   name: Sump-Folk Woman
   at: [33, 40]

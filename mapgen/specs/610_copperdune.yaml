@@ -104,8 +104,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 600\n  $game_temp.player_new_x = 128\n  $game_temp.player_new_y = 36\n  $game_temp.player_new_direction\
           \ = 4\n  $scene.transfer_player\nend"}
       else:
-      - (West along the buried rail embankment lies the Brass Dunes. Sand-drifts have buried the viaduct's approach ramp — wait for the rail gangers to clear the
-        line.)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - West along the buried rail embankment lies the Brass Dunes. Sand-drifts have buried the viaduct's approach ramp — wait for the rail gangers to clear the line.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: event
@@ -120,8 +120,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 600\n  $game_temp.player_new_x = 128\n  $game_temp.player_new_y = 36\n  $game_temp.player_new_direction\
           \ = 4\n  $scene.transfer_player\nend"}
       else:
-      - (West along the buried rail embankment lies the Brass Dunes. Sand-drifts have buried the viaduct's approach ramp — wait for the rail gangers to clear the
-        line.)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - West along the buried rail embankment lies the Brass Dunes. Sand-drifts have buried the viaduct's approach ramp — wait for the rail gangers to clear the line.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: event
@@ -136,8 +136,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 600\n  $game_temp.player_new_x = 128\n  $game_temp.player_new_y = 36\n  $game_temp.player_new_direction\
           \ = 4\n  $scene.transfer_player\nend"}
       else:
-      - (West along the buried rail embankment lies the Brass Dunes. Sand-drifts have buried the viaduct's approach ramp — wait for the rail gangers to clear the
-        line.)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - West along the buried rail embankment lies the Brass Dunes. Sand-drifts have buried the viaduct's approach ramp — wait for the rail gangers to clear the line.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: event
@@ -152,7 +152,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 601\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 118\n  $game_temp.player_new_direction\
           \ = 8\n  $scene.transfer_player\nend"}
       else:
-      - (North between the giant fossil ribs runs the Rib Road toward Duneholt. A wall of red canyon sandstorm is rolling south down the pass.)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - North between the giant fossil ribs runs the Rib Road toward Duneholt. A wall of red canyon sandstorm is rolling south down the pass.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: event
@@ -167,7 +168,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 601\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 118\n  $game_temp.player_new_direction\
           \ = 8\n  $scene.transfer_player\nend"}
       else:
-      - (North between the giant fossil ribs runs the Rib Road toward Duneholt. A wall of red canyon sandstorm is rolling south down the pass.)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - North between the giant fossil ribs runs the Rib Road toward Duneholt. A wall of red canyon sandstorm is rolling south down the pass.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: event
@@ -182,7 +184,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 601\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 118\n  $game_temp.player_new_direction\
           \ = 8\n  $scene.transfer_player\nend"}
       else:
-      - (North between the giant fossil ribs runs the Rib Road toward Duneholt. A wall of red canyon sandstorm is rolling south down the pass.)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - North between the giant fossil ribs runs the Rib Road toward Duneholt. A wall of red canyon sandstorm is rolling south down the pass.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: event
@@ -197,7 +200,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 601\n  $game_temp.player_new_x = 36\n  $game_temp.player_new_y = 118\n  $game_temp.player_new_direction\
           \ = 8\n  $scene.transfer_player\nend"}
       else:
-      - (North between the giant fossil ribs runs the Rib Road toward Duneholt. A wall of red canyon sandstorm is rolling south down the pass.)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - North between the giant fossil ribs runs the Rib Road toward Duneholt. A wall of red canyon sandstorm is rolling south down the pass.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: event
@@ -212,7 +216,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 32\n  $game_temp.player_new_direction\
           \ = 6\n  $scene.transfer_player\nend"}
       else:
-      - (East lies the blinding white salt-pan of Sunbleach Flats. Caravan guides advise waiting until the midday glare cools before crossing.)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - East lies the blinding white salt-pan of Sunbleach Flats. Caravan guides advise waiting until the midday glare cools before crossing.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: event
@@ -227,7 +232,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 32\n  $game_temp.player_new_direction\
           \ = 6\n  $scene.transfer_player\nend"}
       else:
-      - (East lies the blinding white salt-pan of Sunbleach Flats. Caravan guides advise waiting until the midday glare cools before crossing.)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - East lies the blinding white salt-pan of Sunbleach Flats. Caravan guides advise waiting until the midday glare cools before crossing.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: event
@@ -242,7 +248,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 613\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 32\n  $game_temp.player_new_direction\
           \ = 6\n  $scene.transfer_player\nend"}
       else:
-      - (East lies the blinding white salt-pan of Sunbleach Flats. Caravan guides advise waiting until the midday glare cools before crossing.)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - East lies the blinding white salt-pan of Sunbleach Flats. Caravan guides advise waiting until the midday glare cools before crossing.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: sign

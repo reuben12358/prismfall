@@ -188,7 +188,8 @@ events:
     - if: $game_self_switches[[524, 0, 'GLASS']]
       then: []
       else:
-      - (A shimmer hangs between two trees. Beyond it, the trunks are clear crystal.)
+      - {script: 'pfm_flash(180, 225, 255, 10, 110)'}
+      - A shimmer hangs between two trees. Beyond it, the trunks are clear crystal.
       - '\pf[JUNO,sad]Juno: That''s the Glasswood. It was three fields away at midwinter.'
       - {script: '$game_self_switches[[524, 0, ''GLASS'']] = true'}
 - type: event
@@ -201,7 +202,8 @@ events:
     - if: $game_self_switches[[524, 0, 'GLASS']]
       then: []
       else:
-      - (A shimmer hangs between two trees. Beyond it, the trunks are clear crystal.)
+      - {script: 'pfm_flash(180, 225, 255, 10, 110)'}
+      - A shimmer hangs between two trees. Beyond it, the trunks are clear crystal.
       - '\pf[JUNO,sad]Juno: That''s the Glasswood. It was three fields away at midwinter.'
       - {script: '$game_self_switches[[524, 0, ''GLASS'']] = true'}
 - type: event
@@ -214,7 +216,8 @@ events:
     - if: $game_self_switches[[524, 0, 'GLASS']]
       then: []
       else:
-      - (A shimmer hangs between two trees. Beyond it, the trunks are clear crystal.)
+      - {script: 'pfm_flash(180, 225, 255, 10, 110)'}
+      - A shimmer hangs between two trees. Beyond it, the trunks are clear crystal.
       - '\pf[JUNO,sad]Juno: That''s the Glasswood. It was three fields away at midwinter.'
       - {script: '$game_self_switches[[524, 0, ''GLASS'']] = true'}
 - type: sign

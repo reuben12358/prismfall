@@ -77,10 +77,10 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "pbMessage(_INTL(\"(From the mouth of the basalt sea cave on the Wyrmtongue's left tip, you peer far west along the dark volcanic coastline...)\"))\n\
-        pbMessage(_INTL(\"(Across the haze over Ossaria's bone sands, thin grey plumes rise where Ashkaar and Isenmar watch each other across the Steamline.)\"))\n\
-        if !$game_switches[789]\n  pbMessage(_INTL(\"Wedged in a cooled lava shelf inside the sea cave gleams a shed Dragon Fang!\"))\n  pbReceiveItem(:DRAGONFANG)\n\
-        \  $game_switches[789] = true\nend"}
+    - {script: "pbSEPlay(\"Anim/Wind1\", 60, 95) rescue nil\npbMessage(_INTL(\"From the mouth of the basalt sea cave on the Wyrmtongue's left tip, you peer far west\
+        \ along the dark volcanic coastline...\"))\npbMessage(_INTL(\"Across the haze over Ossaria's bone sands, thin grey plumes rise where Ashkaar and Isenmar watch\
+        \ each other across the Steamline.\"))\nif !$game_switches[789]\n  pbMessage(_INTL(\"Wedged in a cooled lava shelf inside the sea cave gleams a shed Dragon\
+        \ Fang!\"))\n  pbReceiveItem(:DRAGONFANG)\n  $game_switches[789] = true\nend"}
 - type: event
   name: Cape Causeway Medic
   at: [25, 42]

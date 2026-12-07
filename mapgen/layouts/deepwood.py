@@ -110,7 +110,8 @@ def deepwood():
                        say('SHELLY', 'happy', "Your forest sounds like home used to, before the city got sick. Look after it?"),
                        {'script': 'pbReceiveItem(:SILVERPOWDER)'}, {'script': struggle},
                        {'switch': ['CAMEO_SHELLY_DONE', True]}, {'script': '$game_variables[123] += 1'},
-                       "(She steps into the pond's reflection and is gone. One pink ribbon floats on the water.)", {'selfswitch': ['A', True]}],
+                       {'se': 'Anim/Water1'}, {'script': 'pfm_flash(210, 235, 255, 12, 150)'},
+                       "She steps into the pond's reflection and is gone. One pink ribbon floats on the water.", {'selfswitch': ['A', True]}],
                    'else': [
                        {'script': '$player.heal_party'},
                        say('SHELLY', 'panic', "Oh! I'm so sorry, I got carried away—here, let me patch your team up! We can try again whenever you're ready.")]}]
@@ -118,7 +119,8 @@ def deepwood():
         {'graphic': {'sprite': 'NPC 11', 'dir': 'left'}, 'commands': [
             {'if': key(525, 'MASQ'), 'then': shelly_end, 'else': [
                 {'if': key(525, 'SHELLY'), 'then': [say('SHELLY', 'sad', "The pond's behind that shimmer. I can't go near it. You can, can't you?")], 'else': [
-                    "(A pink-haired girl is crouched in front of a Caterpie, bowing to it.)",
+                    {'script': 'Pokemon.play_cry(:CATERPIE) rescue nil'},
+                    "A pink-haired girl is crouched in front of a Caterpie, bowing to it.",
                     say('SHELLY', 'panic', "I'm so sorry, was this your leaf? I didn't know it was your leaf."),
                     "\\pf[SHELLY,shocked,sweat]Shelly: Oh! A person! Um. Hello. Is this— this isn't the Rhodochrine Jungle, is it.",
                     say('SHELLY', 'sad', "I looked into a pond at home and then I was looking OUT of this one. That was three days ago. The paths keep re-weaving."),
@@ -136,7 +138,7 @@ def deepwood():
                  'then': ["The Masquerain folds its glass wings and settles on the water. The ringing stops.", setk(525, 'MASQ'), {'selfswitch': ['A', True]}],
                  'else': [{'script': '$player.heal_party'}, "The ringing glass drives you back. You catch your breath by the dew pond."]}],
              'else': ["A glassed Masquerain hovers over the dew pond. It hasn't noticed you."]}]},
-        {'cond': {'self': 'A'}, 'graphic': {'sprite': 'Followers/MASQUERAIN', 'dir': 'left'}, 'through': True,
+        {'cond': {'self': 'A'}, 'graphic': {'sprite': 'Followers/MASQUERAIN', 'dir': 'left'},
          'commands': ["It rests on the water, calm."]}]})
     c.events = E
     head = {'id': 525, 'biome': 'forest', 'name': 'Gossamer Deepwood', 'bgm': 'Route 3', 'parent': 524, 'field': 'SILKWOOD', 'tone': [-40, -24, -30, 40],
@@ -728,7 +730,8 @@ def hollow():
                  say('JUNO', 'happy', "You stayed all night! We could see you through the shimmer, just sitting there! Kestrel would've hated it!")],
               'else': [
                  say('TAMSIN', 'shocked', "It just... stopped. All of it."),
-                 "(The Matriarch walks out through the Veil, past them, into the wood. It doesn't react to anything.)",
+                 {'script': 'Pokemon.play_cry(:GALVANTULA, 0, 75, 90) rescue nil'},
+                 "The Matriarch walks out through the Veil, past them, into the wood. It doesn't react to anything.",
                  say('TAMSIN', 'neutral', "Oh. Oh, that's — thank you. I think."),
                  say('JUNO', 'sad', "...It didn't look at me. They always look at me.")]},
              say('TAMSIN', 'neutral', "The next Warden's Marisol Reyes, in Ebbmouth. North over Spinners' Rise, through the Rimewood and over the border. She'll swear at you. It's a compliment."),
@@ -740,7 +743,8 @@ def hollow():
         E.append({'type': 'event', 'name': 'Veil %d' % (i + 1), 'at': [VX, y], 'pages': [
             {'cond': {'switch': 'CH2_MATRIARCH_DONE'}, 'trigger': 'touch', 'through': True, 'commands': once(548, 'OUTRO', outro)}]})
     boss = [
-        "(At the center, a Galvantula the size of a cart, half crystal, sits on a nest of glass silk wound around something that glows faintly green beneath the roots.)",
+        {'script': 'Pokemon.play_cry(:GALVANTULA) rescue nil'},
+        "At the center, a Galvantula the size of a cart, half crystal, sits on a nest of glass silk wound around something that glows faintly green beneath the roots.",
         "It turns eight eyes on you. Four of them are glass.",
         {'boss': {'id': 'GLASS_MATRIARCH', 'species': 'GALVANTULA', 'level': 21, 'field': 'BLEED'}},   # segment 2 boss: cap 23 - 2
         "The Matriarch collapses onto the nest. The ringing drops by half. It thrashes, shedding slivers of crystal.",
@@ -756,7 +760,8 @@ def hollow():
              "The crystal falls away as dust. The grove stops ringing at once. Not one more tree turns.",
              "The Matriarch stands. It is whole. Its eyes are dull as buttons. It doesn't look at you. It doesn't look at anything."]]},
         {'switch': ['CH2_MATRIARCH_DONE', True]}, {'switch': ['GLOAMING_DISGUISED_CELESTINE', False]}, {'var': ['BRIARWICK_GLASSWOOD', 1]},
-        "(Under the nest, a sliver of green light sinks back into the roots as you watch.)",
+        {'script': 'pfm_flash(150, 240, 180, 14, 150)'},
+        "Under the nest, a sliver of green light sinks back into the roots as you watch.",
         "FIELD NOTES: \"Something under the Hollow is holding the wood together. I think I was standing on it. — note to self: ask Tamsin where the Plate is.\"",
         {'selfswitch': ['A', True]}]
     E.append({'type': 'event', 'name': 'Glass Matriarch', 'at': P['matriarch'], 'pages': [

@@ -85,9 +85,12 @@ events:
         if: pf_choice(:ch2_matriarch) == :soothe
         then: ['\pf[TAMSIN,crying]Tamsin: Half the grove. ...Half. And the moths that are left are *singing*. I''ll take half. I''ll take it.', '\pf[JUNO,happy]Juno:
             You stayed all night! We could see you through the shimmer, just sitting there! Kestrel would''ve hated it!']
-        else: ['\pf[TAMSIN,shocked]Tamsin: It just... stopped. All of it.', '(The Matriarch walks out through the Veil, past them, into the wood. It doesn''t
-            react to anything.)', '\pf[TAMSIN,neutral]Tamsin: Oh. Oh, that''s — thank you. I think.', '\pf[JUNO,sad]Juno: ...It didn''t look at me. They
-            always look at me.']
+        else:
+        - '\pf[TAMSIN,shocked]Tamsin: It just... stopped. All of it.'
+        - {script: 'Pokemon.play_cry(:GALVANTULA, 0, 75, 90) rescue nil'}
+        - The Matriarch walks out through the Veil, past them, into the wood. It doesn't react to anything.
+        - '\pf[TAMSIN,neutral]Tamsin: Oh. Oh, that''s — thank you. I think.'
+        - '\pf[JUNO,sad]Juno: ...It didn''t look at me. They always look at me.'
       - '\pf[TAMSIN,neutral]Tamsin: The next Warden''s Marisol Reyes, in Ebbmouth. North over Spinners'' Rise, through the Rimewood and over the border.
         She''ll swear at you. It''s a compliment.'
       - '\pf[TAMSIN,happy]Tamsin: Come back, will you? I''d like to show you the room when it isn''t tangled.'
@@ -178,8 +181,9 @@ events:
   - graphic: {sprite: Followers/GALVANTULA, dir: down}
     move: fixed
     commands:
-    - (At the center, a Galvantula the size of a cart, half crystal, sits on a nest of glass silk wound around something that glows faintly green beneath
-      the roots.)
+    - {script: 'Pokemon.play_cry(:GALVANTULA) rescue nil'}
+    - At the center, a Galvantula the size of a cart, half crystal, sits on a nest of glass silk wound around something that glows faintly green beneath
+      the roots.
     - It turns eight eyes on you. Four of them are glass.
     - boss: {id: GLASS_MATRIARCH, species: GALVANTULA, level: 21, field: BLEED}
     - The Matriarch collapses onto the nest. The ringing drops by half. It thrashes, shedding slivers of crystal.
@@ -201,7 +205,8 @@ events:
     - switch: [CH2_MATRIARCH_DONE, true]
     - switch: [GLOAMING_DISGUISED_CELESTINE, false]
     - var: [BRIARWICK_GLASSWOOD, 1]
-    - (Under the nest, a sliver of green light sinks back into the roots as you watch.)
+    - {script: 'pfm_flash(150, 240, 180, 14, 150)'}
+    - Under the nest, a sliver of green light sinks back into the roots as you watch.
     - 'FIELD NOTES: "Something under the Hollow is holding the wood together. I think I was standing on it. — note to self: ask Tamsin where the Plate is."'
     - selfswitch: [A, true]
   - cond: {self: A}

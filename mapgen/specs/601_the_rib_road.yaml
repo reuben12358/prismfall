@@ -82,11 +82,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 603\n  $game_temp.player_new_x = 128\n  $game_temp.player_new_y = 40\n  $game_temp.player_new_direction\
           \ = 4\n  $scene.transfer_player\nend"}
       else:
-      - &id001 {script: 'pbSEPlay("Anim/Wind1", 70, 80)
-
-          pfm_shake(1, 10, 6)'}
-      - &id002 {script: 'pbSEPlay("Player bump", 80, 80)'}
-      - 'Caravaneer: Not up the switchbacks. Not in this. The red drifts have choked them.'
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - West up the wind-scoured chalk canyon lies the Highwold. Red sandstorm drifts have choked the upper scree switchbacks.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: event
@@ -101,9 +98,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 603\n  $game_temp.player_new_x = 128\n  $game_temp.player_new_y = 40\n  $game_temp.player_new_direction\
           \ = 4\n  $scene.transfer_player\nend"}
       else:
-      - *id001
-      - *id002
-      - 'Caravaneer: Not up the switchbacks. Not in this. The red drifts have choked them.'
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - West up the wind-scoured chalk canyon lies the Highwold. Red sandstorm drifts have choked the upper scree switchbacks.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: event
@@ -118,9 +114,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 603\n  $game_temp.player_new_x = 128\n  $game_temp.player_new_y = 40\n  $game_temp.player_new_direction\
           \ = 4\n  $scene.transfer_player\nend"}
       else:
-      - *id001
-      - *id002
-      - 'Caravaneer: Not up the switchbacks. Not in this. The red drifts have choked them.'
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - West up the wind-scoured chalk canyon lies the Highwold. Red sandstorm drifts have choked the upper scree switchbacks.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: event
@@ -135,9 +130,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 603\n  $game_temp.player_new_x = 128\n  $game_temp.player_new_y = 40\n  $game_temp.player_new_direction\
           \ = 4\n  $scene.transfer_player\nend"}
       else:
-      - *id001
-      - *id002
-      - 'Caravaneer: Not up the switchbacks. Not in this. The red drifts have choked them.'
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - West up the wind-scoured chalk canyon lies the Highwold. Red sandstorm drifts have choked the upper scree switchbacks.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: event
@@ -152,7 +146,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 621\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 50\n  $game_temp.player_new_direction\
           \ = 6\n  $scene.transfer_player\nend"}
       else:
-      - (East beyond the red gorge rim drop the Leach Canyons toward Charwell. Acidic runoff mist hangs thick across the eastern bridge.)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - East beyond the red gorge rim drop the Leach Canyons toward Charwell. Acidic runoff mist hangs thick across the eastern bridge.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: event
@@ -167,7 +162,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 621\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 50\n  $game_temp.player_new_direction\
           \ = 6\n  $scene.transfer_player\nend"}
       else:
-      - (East beyond the red gorge rim drop the Leach Canyons toward Charwell. Acidic runoff mist hangs thick across the eastern bridge.)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - East beyond the red gorge rim drop the Leach Canyons toward Charwell. Acidic runoff mist hangs thick across the eastern bridge.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: event
@@ -182,7 +178,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 621\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 50\n  $game_temp.player_new_direction\
           \ = 6\n  $scene.transfer_player\nend"}
       else:
-      - (East beyond the red gorge rim drop the Leach Canyons toward Charwell. Acidic runoff mist hangs thick across the eastern bridge.)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - East beyond the red gorge rim drop the Leach Canyons toward Charwell. Acidic runoff mist hangs thick across the eastern bridge.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: event
@@ -197,7 +194,8 @@ events:
       - {script: "pbFadeOutIn do\n  $game_temp.player_new_map_id = 621\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 50\n  $game_temp.player_new_direction\
           \ = 6\n  $scene.transfer_player\nend"}
       else:
-      - (East beyond the red gorge rim drop the Leach Canyons toward Charwell. Acidic runoff mist hangs thick across the eastern bridge.)
+      - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil'}
+      - East beyond the red gorge rim drop the Leach Canyons toward Charwell. Acidic runoff mist hangs thick across the eastern bridge.
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
   fixed: true
 - type: event

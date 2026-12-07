@@ -134,10 +134,11 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[779]\n  pbMessage(_INTL(\"The relit oath-pyre burns a clear, steady amber against the dark basalt overlook.\"))\nelse\n  pbMessage(_INTL(\"\
-        (Unlike every other brazier along the Pyre Road, this lonely stone pyre stands stone-cold and dusted with ash.)\"))\n  if pbConfirmMessage(_INTL(\"Strike\
-        \ a spark and relight the cold oath-pyre?\"))\n    pbSEPlay(\"Anim/Fire2\", 85, 100) rescue nil\n    pbMessage(_INTL(\"(Golden flame leaps up! For a heartbeat,\
-        \ a translucent figure in old Dominion lacquer salutes silently from the ridge...)\"))\n    pbMessage(_INTL(\"(At the base of the warm plinth rest a Spell\
-        \ Tag and a glowing Fire Gem!)\"))\n    pbReceiveItem(:SPELLTAG)\n    pbReceiveItem(:FIREGEM)\n    $game_switches[779] = true\n  end\nend"}
+        Unlike every other brazier along the Pyre Road, this lonely stone pyre stands stone-cold and dusted with ash.\"))\n  if pbConfirmMessage(_INTL(\"Strike a\
+        \ spark and relight the cold oath-pyre?\"))\n    pbSEPlay(\"Anim/Fire2\", 85, 100) rescue nil\n    pfm_flash(255, 215, 120, 14, 180)\n    pbMessage(_INTL(\"\
+        Golden flame leaps up! For a heartbeat, a translucent figure in old Dominion lacquer salutes silently from the ridge...\"))\n    pbMessage(_INTL(\"At the\
+        \ base of the warm plinth rest a Spell Tag and a glowing Fire Gem!\"))\n    pbReceiveItem(:SPELLTAG)\n    pbReceiveItem(:FIREGEM)\n    $game_switches[779]\
+        \ = true\n  end\nend"}
 - type: trainer
   name: Tamer Kael
   at: [22, 46]

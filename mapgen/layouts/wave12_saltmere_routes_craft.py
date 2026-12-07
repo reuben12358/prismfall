@@ -960,6 +960,17 @@ def save_wave12_map(m, mid, header_comment, tone_override=None):
     if tone_override is not None:
         spec['tone'] = list(tone_override)
     events = spec.pop('events', [])
+    if mid in (522, 527, 528, 540, 541) and getattr(m, 'events', None):
+        by_name = {e.get('name'): e for e in m.events if isinstance(e, dict) and e.get('name')}
+        for ev in events:
+            if not isinstance(ev, dict) or ev.get('story') or ev.get('story_fields'):
+                continue
+            src = by_name.get(ev.get('name'))
+            if src is None:
+                continue
+            for k in ('pages', 'commands', 'text'):
+                if k in src:
+                    ev[k] = copy.deepcopy(src[k])
     body = yaml.safe_dump(spec, sort_keys=False, default_flow_style=None, width=150, allow_unicode=True)
     body += yaml.safe_dump({'events': events}, sort_keys=False, default_flow_style=None, width=150, allow_unicode=True)
     out_yaml = os.path.join(MAPGEN, 'specs', SPEC_FILES[mid])

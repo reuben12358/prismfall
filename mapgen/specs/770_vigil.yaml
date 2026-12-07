@@ -33,7 +33,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 760\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
           \ = 52\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
       else:
-      - 'Grave Glass Watcher: Beyond the bone-framed Grave Glass lie the Obsidian Barrows under an upside-down desert sky (Map 760 pending).'
+      - 'Grave Glass Watcher: Beyond the bone-framed Grave Glass lie the Obsidian Barrows under an upside-down desert sky.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Grave Glass North Portal 2
@@ -47,7 +47,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 760\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
           \ = 52\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
       else:
-      - 'Grave Glass Watcher: Beyond the bone-framed Grave Glass lie the Obsidian Barrows under an upside-down desert sky (Map 760 pending).'
+      - 'Grave Glass Watcher: Beyond the bone-framed Grave Glass lie the Obsidian Barrows under an upside-down desert sky.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Grave Glass North Portal 3
@@ -61,7 +61,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 760\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
           \ = 52\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
       else:
-      - 'Grave Glass Watcher: Beyond the bone-framed Grave Glass lie the Obsidian Barrows under an upside-down desert sky (Map 760 pending).'
+      - 'Grave Glass Watcher: Beyond the bone-framed Grave Glass lie the Obsidian Barrows under an upside-down desert sky.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Grave Glass North Portal 4
@@ -75,7 +75,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 760\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
           \ = 52\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
       else:
-      - 'Grave Glass Watcher: Beyond the bone-framed Grave Glass lie the Obsidian Barrows under an upside-down desert sky (Map 760 pending).'
+      - 'Grave Glass Watcher: Beyond the bone-framed Grave Glass lie the Obsidian Barrows under an upside-down desert sky.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Gate to Yesterdays Road 1
@@ -89,7 +89,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 772\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
           \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'South Gate Watchman: Yesterday''s Road south counts down to zero and back up again toward Lucent (Map 772 pending).'
+      - 'South Gate Watchman: Yesterday''s Road south counts down to zero and back up again toward Lucent.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Gate to Yesterdays Road 2
@@ -103,7 +103,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 772\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
           \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'South Gate Watchman: Yesterday''s Road south counts down to zero and back up again toward Lucent (Map 772 pending).'
+      - 'South Gate Watchman: Yesterday''s Road south counts down to zero and back up again toward Lucent.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Gate to Yesterdays Road 3
@@ -117,7 +117,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 772\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
           \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'South Gate Watchman: Yesterday''s Road south counts down to zero and back up again toward Lucent (Map 772 pending).'
+      - 'South Gate Watchman: Yesterday''s Road south counts down to zero and back up again toward Lucent.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Gate to Yesterdays Road 4
@@ -131,7 +131,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 772\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
           \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'South Gate Watchman: Yesterday''s Road south counts down to zero and back up again toward Lucent (Map 772 pending).'
+      - 'South Gate Watchman: Yesterday''s Road south counts down to zero and back up again toward Lucent.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Gate to Yesterdays Road 5
@@ -145,7 +145,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 772\n  $game_temp.player_new_x = 34\n  $game_temp.player_new_y\
           \ = 4\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - 'South Gate Watchman: Yesterday''s Road south counts down to zero and back up again toward Lucent (Map 772 pending).'
+      - 'South Gate Watchman: Yesterday''s Road south counts down to zero and back up again toward Lucent.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Gate to Hindmoor 1
@@ -159,7 +159,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 781\n  $game_temp.player_new_x = 66\n  $game_temp.player_new_y\
           \ = 28\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Moor-Watchman: Hindmoor''s fog and standing pools lie west on the road to Gravenmoor (Map 781 pending).'
+      - 'Moor-Watchman: Hindmoor''s fog and standing pools lie west on the road to Gravenmoor.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Gate to Hindmoor 2
@@ -173,7 +173,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 781\n  $game_temp.player_new_x = 66\n  $game_temp.player_new_y\
           \ = 28\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Moor-Watchman: Hindmoor''s fog and standing pools lie west on the road to Gravenmoor (Map 781 pending).'
+      - 'Moor-Watchman: Hindmoor''s fog and standing pools lie west on the road to Gravenmoor.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Gate to Hindmoor 3
@@ -187,7 +187,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 781\n  $game_temp.player_new_x = 66\n  $game_temp.player_new_y\
           \ = 28\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Moor-Watchman: Hindmoor''s fog and standing pools lie west on the road to Gravenmoor (Map 781 pending).'
+      - 'Moor-Watchman: Hindmoor''s fog and standing pools lie west on the road to Gravenmoor.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Gate to Hindmoor 4
@@ -201,7 +201,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 781\n  $game_temp.player_new_x = 66\n  $game_temp.player_new_y\
           \ = 28\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Moor-Watchman: Hindmoor''s fog and standing pools lie west on the road to Gravenmoor (Map 781 pending).'
+      - 'Moor-Watchman: Hindmoor''s fog and standing pools lie west on the road to Gravenmoor.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Gate to Hindmoor 5
@@ -215,7 +215,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 781\n  $game_temp.player_new_x = 66\n  $game_temp.player_new_y\
           \ = 28\n  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - 'Moor-Watchman: Hindmoor''s fog and standing pools lie west on the road to Gravenmoor (Map 781 pending).'
+      - 'Moor-Watchman: Hindmoor''s fog and standing pools lie west on the road to Gravenmoor.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Gate to Jawbone Ridge 1
@@ -229,7 +229,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 780\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
           \ = 28\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Ridge-Watchman: The white teeth of Jawbone Ridge climb east toward the war-smoke over Skaldfast (Map 780 pending).'
+      - 'Ridge-Watchman: The white teeth of Jawbone Ridge climb east toward the war-smoke over Skaldfast.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Gate to Jawbone Ridge 2
@@ -243,7 +243,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 780\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
           \ = 28\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Ridge-Watchman: The white teeth of Jawbone Ridge climb east toward the war-smoke over Skaldfast (Map 780 pending).'
+      - 'Ridge-Watchman: The white teeth of Jawbone Ridge climb east toward the war-smoke over Skaldfast.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Gate to Jawbone Ridge 3
@@ -257,7 +257,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 780\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
           \ = 28\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Ridge-Watchman: The white teeth of Jawbone Ridge climb east toward the war-smoke over Skaldfast (Map 780 pending).'
+      - 'Ridge-Watchman: The white teeth of Jawbone Ridge climb east toward the war-smoke over Skaldfast.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Gate to Jawbone Ridge 4
@@ -271,7 +271,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 780\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
           \ = 28\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Ridge-Watchman: The white teeth of Jawbone Ridge climb east toward the war-smoke over Skaldfast (Map 780 pending).'
+      - 'Ridge-Watchman: The white teeth of Jawbone Ridge climb east toward the war-smoke over Skaldfast.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Gate to Jawbone Ridge 5
@@ -285,7 +285,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 780\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
           \ = 28\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Ridge-Watchman: The white teeth of Jawbone Ridge climb east toward the war-smoke over Skaldfast (Map 780 pending).'
+      - 'Ridge-Watchman: The white teeth of Jawbone Ridge climb east toward the war-smoke over Skaldfast.'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Grave Glass Embalmer
@@ -352,9 +352,9 @@ events:
     - {script: "if $game_switches[776]\n  pbMessage(_INTL(\"Vigil Embalmer: One clean ballot in the urn, and the old Elector finally tipped his hat and returned behind\
         \ the mirror. Tomb-law wins the day over the Synod!\"))\nelse\n  pbMessage(_INTL(\"Vigil Embalmer: A dead Ossarian Elector keeps walking out of his tomb-mirror\
         \ to vote! The Veiled Synod claims his reflection, but Vigil says our dead are Vigil's.\"))\n  if pbConfirmMessage(_INTL(\"Witness the Unquiet Elector's final\
-        \ ballot right here in the House of Echoes courtyard?\"))\n    pbMessage(_INTL(\"(The translucent Elector drops a dry clay shard into the bronze urn, nods\
-        \ gravely to you, and dissolves in gold dust — leaving his Galarian Yamask happily rattling beside the rail!)\"))\n    Pokemon.play_cry(:YAMASK)\n    pbReceiveItem(:SPELLTAG)\n\
-        \    $game_switches[776] = true\n  end\nend"}
+        \ ballot right here in the House of Echoes courtyard?\"))\n    pbSEPlay(\"Mining ping\", 70, 120) rescue nil\n    pfm_flash(255, 225, 130, 12, 160)\n    pbMessage(_INTL(\"\
+        The translucent Elector drops a dry clay shard into the bronze urn, nods gravely to you, and dissolves in gold dust — leaving his Galarian Yamask happily\
+        \ rattling beside the rail!\"))\n    Pokemon.play_cry(:YAMASK)\n    pbReceiveItem(:SPELLTAG)\n    $game_switches[776] = true\n  end\nend"}
     story: ch14
 - type: event
   name: Unquiet Elector Echo
@@ -363,7 +363,7 @@ events:
   - graphic: {sprite: NPC 14, dir: left, opacity: 150}
     trigger: action
     move: fixed
-    commands: [(A translucent Ossarian nobleman holds a cracked slate ballot in both hands.), 'Unquiet Elector: "I never got to cast the vote that would have stopped
+    commands: [A translucent Ossarian nobleman holds a cracked slate ballot in both hands., 'Unquiet Elector: "I never got to cast the vote that would have stopped
         Kassan''s grandfather. One ballot, traveller — then I''ll sleep."']
 - type: event
   name: Elector Galarian Yamask

@@ -1121,8 +1121,9 @@ def build_588():
                 'A rose-bright shard of river-cool Bleed glass hovering an inch off the mud, humming a steady water-note.',
                 {'if': '!pfm?(:bleed_shard_4)', 'then': [
                     {'se': 'Mining item get'},
+                    {'script': 'pfm_flash(160, 220, 255, 10, 130)'},
                     {'script': 'pfm_set(:bleed_shard_4)'},
-                    '(Bleed Shard #4. You pocket it. A faint ring of droplets settles in the grass where it hung.)'
+                    'Bleed Shard #4. You pocket it. A faint ring of droplets settles in the grass where it hung.'
                 ], 'else': ['Only the hum of suspended water remains.']},
                 {'selfswitch': ['A', True]},
             ]},

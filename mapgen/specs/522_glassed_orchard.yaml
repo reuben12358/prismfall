@@ -48,11 +48,13 @@ events:
     trigger: autorun
     commands:
     - {script: pfm_juno_part}
-    - (Rows of apple trees turned to clear glass. Glass apples chime in the wind. The air at the gate shimmers like heat.)
+    - {se: Anim/Wind1}
+    - Rows of apple trees turned to clear glass. Glass apples chime in the wind. The air at the gate shimmers like heat.
     - '\pf[JUNO,sad]Juno: There. That was the Pruetts''. It went last winter, in one night.'
     - '\pf[JUNO,neutral]Juno: It''s pretty, isn''t it? I hate that it''s pretty.'
     - {se: Voltorb Flip tile}
-    - (A squeak from inside. A Skwovet is clinging to a glass branch.)
+    - {script: 'Pokemon.play_cry(:SKWOVET) rescue nil'}
+    - A squeak from inside. A Skwovet is clinging to a glass branch.
     - '\pf[JUNO,panic]Juno: Biscuit! Biscuit, come OUT!'
     - move:
         who: Juno
@@ -62,7 +64,6 @@ events:
         who: Juno
         route: [left]
     - '\pf[JUNO,sad]Juno: That''s the Veil. Nobody can cross one. You just... can''t. Your body won''t.'
-    - (You step forward.)
     - move:
         who: -1
         route: [right, right, right]
@@ -87,14 +88,14 @@ events:
     through: true
     commands:
     - if: $game_self_switches[[522, 0, 'BISCUIT']] && $game_self_switches[[522, 0, 'SWARM']] && !$game_switches[105]
-      then: &id001
+      then:
       - {script: 'ev = $game_map.events.values.find { |e| e.name == ''Professor Larch'' }
 
           $game_self_switches[[522, ev.id, ''A'']] = true if ev
 
           $game_map.need_refresh = true'}
       - {wait: 20}
-      - (Professor Larch is standing next to Juno with a notebook. She has clearly run the whole way.)
+      - Professor Larch is standing next to Juno with a notebook. She has clearly run the whole way.
       - '\pf[LARCH,neutral]Larch: So. You walked through a Bleed Veil.'
       - '\pf[LARCH,neutral]Larch: Into a Bleed zone. On your first day. To fetch a Skwovet.'
       - choices: [It was stuck.]
@@ -107,12 +108,17 @@ events:
       - '\pf[JUNO,panic,sweat]Juno: Shutting up!'
       - '\pf[LARCH,crying]Larch: Your mother wrote me one instruction. One! "Keep them out of trouble, Imelda." It has been NINE HOURS.'
       - '\pf[LARCH,crying]Larch: I''m not crying. It''s the tea. The tea is very strong.'
-      - {wait: 30}
-      - (Larch looks at the sleeping swarm in the glass trees, then at you.)
+      - {wait: 20}
+      - move:
+          who: Professor Larch
+          route: [turn_up, wait 12, turn_right]
+      - Larch looks at the sleeping swarm in the glass trees, then at you.
       - '\pf[LARCH,neutral]Larch: ...They calmed down. When you went near them.'
       - '\pf[LARCH,neutral]Larch: Well. That''s that, then.'
-      - (Larch writes something in the notebook.)
-      - '\pf[LARCH,neutral]Larch: Listen to me, both of you. Never take a tinted person past a Veil. Never. It isn''t pain that stops them. It''s the body knowing.'
+      - {se: GUI sel decision}
+      - Larch writes something in the notebook.
+      - '\pf[LARCH,neutral]Larch: Listen to me, both of you. Never take a tinted person past a Veil. Never. It isn''t pain that stops them. It''s the body
+        knowing.'
       - '\pf[LARCH,neutral]Larch: And you. This is Lecture One. I''m numbering them. I have a feeling.'
       - if: GameData::Item.exists?(:FIELDNOTES)
         then:
@@ -125,7 +131,8 @@ events:
       else:
       - if: $game_self_switches[[522, 0, 'VEIL']] && !$game_self_switches[[522, 0, 'VEILMSG']]
         then:
-        - (The shimmer slides over you like warm water. Nothing else happens.)
+        - {script: 'pfm_flash(180, 225, 255, 10, 120)'}
+        - The shimmer slides over you like warm water. Nothing else happens.
         - {script: '$game_self_switches[[522, 0, ''VEILMSG'']] = true'}
         else: []
   - cond: {switch: CH1_ORCHARD_DONE}
@@ -139,11 +146,51 @@ events:
     through: true
     commands:
     - if: $game_self_switches[[522, 0, 'BISCUIT']] && $game_self_switches[[522, 0, 'SWARM']] && !$game_switches[105]
-      then: *id001
+      then:
+      - {script: 'ev = $game_map.events.values.find { |e| e.name == ''Professor Larch'' }
+
+          $game_self_switches[[522, ev.id, ''A'']] = true if ev
+
+          $game_map.need_refresh = true'}
+      - {wait: 20}
+      - Professor Larch is standing next to Juno with a notebook. She has clearly run the whole way.
+      - '\pf[LARCH,neutral]Larch: So. You walked through a Bleed Veil.'
+      - '\pf[LARCH,neutral]Larch: Into a Bleed zone. On your first day. To fetch a Skwovet.'
+      - choices: [It was stuck.]
+        cancel: 1
+        branches:
+        - []
+      - '\pfb[LARCH,angry,anger,Professor Larch]Larch: IT LIVES IN A TREE. IT IS ALWAYS STUCK. THAT IS ITS ENTIRE ARRANGEMENT WITH TREES.'
+      - '\pf[JUNO,happy]Juno: Technically Skwovet are scansorial, so—'
+      - '\pf[LARCH,angry]Larch: Juno.'
+      - '\pf[JUNO,panic,sweat]Juno: Shutting up!'
+      - '\pf[LARCH,crying]Larch: Your mother wrote me one instruction. One! "Keep them out of trouble, Imelda." It has been NINE HOURS.'
+      - '\pf[LARCH,crying]Larch: I''m not crying. It''s the tea. The tea is very strong.'
+      - {wait: 20}
+      - move:
+          who: Professor Larch
+          route: [turn_up, wait 12, turn_right]
+      - Larch looks at the sleeping swarm in the glass trees, then at you.
+      - '\pf[LARCH,neutral]Larch: ...They calmed down. When you went near them.'
+      - '\pf[LARCH,neutral]Larch: Well. That''s that, then.'
+      - {se: GUI sel decision}
+      - Larch writes something in the notebook.
+      - '\pf[LARCH,neutral]Larch: Listen to me, both of you. Never take a tinted person past a Veil. Never. It isn''t pain that stops them. It''s the body
+        knowing.'
+      - '\pf[LARCH,neutral]Larch: And you. This is Lecture One. I''m numbering them. I have a feeling.'
+      - if: GameData::Item.exists?(:FIELDNOTES)
+        then:
+        - {script: 'pbReceiveItem(:FIELDNOTES)'}
+        else: ['\me[Key item get]You received the FIELD NOTES!\nProfessor Larch''s field encyclopedia. It fills in as you meet new fields.']
+      - switch: [CH1_ORCHARD_DONE, true]
+      - {script: 'pf_bond_add(:JUNO, 1)'}
+      - {script: 'pfm_juno_join(:errand)'}
+      - 'QUEST: "Biscuit" - bring Biscuit home to Wenna at Hale''s Bramble.'
       else:
       - if: $game_self_switches[[522, 0, 'VEIL']] && !$game_self_switches[[522, 0, 'VEILMSG']]
         then:
-        - (The shimmer slides over you like warm water. Nothing else happens.)
+        - {script: 'pfm_flash(180, 225, 255, 10, 120)'}
+        - The shimmer slides over you like warm water. Nothing else happens.
         - {script: '$game_self_switches[[522, 0, ''VEILMSG'']] = true'}
         else: []
   - cond: {switch: CH1_ORCHARD_DONE}
@@ -157,11 +204,51 @@ events:
     through: true
     commands:
     - if: $game_self_switches[[522, 0, 'BISCUIT']] && $game_self_switches[[522, 0, 'SWARM']] && !$game_switches[105]
-      then: *id001
+      then:
+      - {script: 'ev = $game_map.events.values.find { |e| e.name == ''Professor Larch'' }
+
+          $game_self_switches[[522, ev.id, ''A'']] = true if ev
+
+          $game_map.need_refresh = true'}
+      - {wait: 20}
+      - Professor Larch is standing next to Juno with a notebook. She has clearly run the whole way.
+      - '\pf[LARCH,neutral]Larch: So. You walked through a Bleed Veil.'
+      - '\pf[LARCH,neutral]Larch: Into a Bleed zone. On your first day. To fetch a Skwovet.'
+      - choices: [It was stuck.]
+        cancel: 1
+        branches:
+        - []
+      - '\pfb[LARCH,angry,anger,Professor Larch]Larch: IT LIVES IN A TREE. IT IS ALWAYS STUCK. THAT IS ITS ENTIRE ARRANGEMENT WITH TREES.'
+      - '\pf[JUNO,happy]Juno: Technically Skwovet are scansorial, so—'
+      - '\pf[LARCH,angry]Larch: Juno.'
+      - '\pf[JUNO,panic,sweat]Juno: Shutting up!'
+      - '\pf[LARCH,crying]Larch: Your mother wrote me one instruction. One! "Keep them out of trouble, Imelda." It has been NINE HOURS.'
+      - '\pf[LARCH,crying]Larch: I''m not crying. It''s the tea. The tea is very strong.'
+      - {wait: 20}
+      - move:
+          who: Professor Larch
+          route: [turn_up, wait 12, turn_right]
+      - Larch looks at the sleeping swarm in the glass trees, then at you.
+      - '\pf[LARCH,neutral]Larch: ...They calmed down. When you went near them.'
+      - '\pf[LARCH,neutral]Larch: Well. That''s that, then.'
+      - {se: GUI sel decision}
+      - Larch writes something in the notebook.
+      - '\pf[LARCH,neutral]Larch: Listen to me, both of you. Never take a tinted person past a Veil. Never. It isn''t pain that stops them. It''s the body
+        knowing.'
+      - '\pf[LARCH,neutral]Larch: And you. This is Lecture One. I''m numbering them. I have a feeling.'
+      - if: GameData::Item.exists?(:FIELDNOTES)
+        then:
+        - {script: 'pbReceiveItem(:FIELDNOTES)'}
+        else: ['\me[Key item get]You received the FIELD NOTES!\nProfessor Larch''s field encyclopedia. It fills in as you meet new fields.']
+      - switch: [CH1_ORCHARD_DONE, true]
+      - {script: 'pf_bond_add(:JUNO, 1)'}
+      - {script: 'pfm_juno_join(:errand)'}
+      - 'QUEST: "Biscuit" - bring Biscuit home to Wenna at Hale''s Bramble.'
       else:
       - if: $game_self_switches[[522, 0, 'VEIL']] && !$game_self_switches[[522, 0, 'VEILMSG']]
         then:
-        - (The shimmer slides over you like warm water. Nothing else happens.)
+        - {script: 'pfm_flash(180, 225, 255, 10, 120)'}
+        - The shimmer slides over you like warm water. Nothing else happens.
         - {script: '$game_self_switches[[522, 0, ''VEILMSG'']] = true'}
         else: []
   - cond: {switch: CH1_ORCHARD_DONE}
@@ -248,7 +335,7 @@ events:
       else:
       - You found a GLASS APPLE.\nIt rings when you flick it. Don't bite it.
       - {script: $player.money += 500}
-      - '(You sell it to yourself for ₽500. [item data missing: GLASSAPPLE])'
+      - You tuck the gleaming curiosity safely away — a glassblower in town will pay ₽500 for it.
     - selfswitch: [A, true]
   - cond: {self: A}
 - type: event

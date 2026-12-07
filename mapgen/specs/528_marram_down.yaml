@@ -24,7 +24,7 @@ events:
   pages:
   - trigger: action
     commands:
-    - (A waxed sledge at the top of the run. The sand drops away to the sea.)
+    - A waxed sledge at the top of the run. The sand drops away to the sea.
     - choices: [Ride it down!, Not today.]
       cancel: 2
       branches:
@@ -41,8 +41,8 @@ events:
             - dir_fix_off
         - {se: Slots stop}
         - {script: 'pfm_add(:sledge_runs, 1) rescue nil'}
-        - (Nine seconds, maybe ten. The record is seven, and a broken arm.)
-      - [(You'd need a running start. And a will.)]
+        - Nine seconds, maybe ten. The record is seven, and a broken arm.
+      - [You'd need a running start. And a will.]
 - type: sign
   name: Road sign
   at: [105, 29]
@@ -83,16 +83,20 @@ events:
     trigger: action
     commands:
     - 'Beacon Keeper: Tea? It''s not kelp. I''ve heard about the kelp.'
+    - {se: Anim/HealBell}
+    - {script: 'pfm_flash(255, 245, 210, 10, 120)'}
     - {heal: true}
-    - (The party is rested.)
+    - Your party is rested.
     - selfswitch: [A, true]
   - cond: {self: A}
     graphic: {sprite: NPC 26, dir: down}
     trigger: action
     commands:
     - 'Beacon Keeper: Still warm in the pot. Sit a minute.'
+    - {se: Anim/HealBell}
+    - {script: 'pfm_flash(255, 245, 210, 10, 120)'}
     - {heal: true}
-    - (The party is rested.)
+    - Your party is rested.
 - type: event
   name: Sledge run sign
   at: [54, 14]

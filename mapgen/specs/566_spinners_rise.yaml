@@ -96,7 +96,9 @@ events:
   - trigger: action
     commands:
     - The third cottage. The door is never locked. A fire is laid, a kettle on the hob, and a Lillipup asleep across the threshold, in charge.
-    - (You rest a while. The Lillipup permits it.)
+    - {se: Anim/HealBell}
+    - {script: 'pfm_flash(255, 245, 210, 10, 120)'}
+    - You rest a while. The Lillipup permits it.
     - {heal: true}
 - type: event
   name: Shepherd boy
@@ -115,7 +117,8 @@ events:
         - - {script: '$game_variables[603] = 1
 
               $game_variables[604] = $stats.distance_walked'}
-          - (He is gone in a scatter of gravel. Up the drove road to the cross -- go!)
+          - {se: Player jump}
+          - He is gone in a scatter of gravel. Up the drove road to the cross -- go!
           - selfswitch: [A, true]
         - ['Shepherd boy: Scared of a Skiddo? Fair. He headbutts.']
   - cond: {self: A}
@@ -127,7 +130,9 @@ events:
   - graphic: {sprite: Followers/SKIDDO, dir: down}
     trigger: action
     move: random
-    commands: ['(It bleats, very pleased with itself.)']
+    commands:
+    - {script: 'Pokemon.play_cry(:SKIDDO, 0, 80, 105) rescue nil'}
+    - It bleats, very pleased with itself.
 - type: event
   name: Shepherd boy at the cross
   at: [53, 35]
@@ -177,7 +182,9 @@ events:
   - graphic: {sprite: Followers/WOOLOO, dir: down}
     trigger: action
     move: fixed
-    commands: ['(A Wooloo lamb, hidden in the cave with the best fleece. It looks at you as if you might be its shepherd.)']
+    commands:
+    - {script: 'Pokemon.play_cry(:WOOLOO, 0, 80, 105) rescue nil'}
+    - A Wooloo lamb, hidden in the cave with the best fleece. It looks at you as if you might be its shepherd.
 - type: item
   at: [60, 91]
   item: POTION

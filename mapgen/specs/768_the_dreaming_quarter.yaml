@@ -52,8 +52,8 @@ events:
   - graphic: {sprite: NPC 08, dir: right, opacity: 145}
     trigger: action
     move: fixed
-    commands: ['(A translucent mirage floats silently in the moonlit plaza: a miner''s wedding from ten summers ago, ribbons drifting without wind.)', (Nobody in
-        the Dreaming Quarter knows how to wake the Fixed sleepers yet — their dreams simply play on in the Bleed.)]
+    commands: ['A translucent mirage floats silently in the moonlit plaza: a miner''s wedding from ten summers ago, ribbons drifting without wind.', Nobody in the
+        Dreaming Quarter knows how to wake the Fixed sleepers yet — their dreams simply play on in the Bleed.]
 - type: event
   name: Wedding Mirage Groom
   at: [34, 30]
@@ -61,7 +61,7 @@ events:
   - graphic: {sprite: NPC 14, dir: left, opacity: 145}
     trigger: action
     move: fixed
-    commands: ['(The translucent groom raises a paper lantern that casts no light, bowing silently toward a bride made of silver mist.)']
+    commands: ['The translucent groom raises a paper lantern that casts no light, bowing silently toward a bride made of silver mist.']
 - type: event
   name: Cave-In Memory Echo
   at: [42, 32]
@@ -69,7 +69,7 @@ events:
   - graphic: {sprite: NPC 20, dir: up, opacity: 145}
     trigger: action
     move: fixed
-    commands: ['(A pale mirage of a foreman braces a fallen timber that isn''t there, mouthing a warning with no sound.)']
+    commands: ['A pale mirage of a foreman braces a fallen timber that isn''t there, mouthing a warning with no sound.']
 - type: event
   name: Old Hound Mirage
   at: [24, 30]
@@ -77,7 +77,7 @@ events:
   - graphic: {sprite: Followers/HOUNDSTONE, dir: right, opacity: 150}
     trigger: action
     move: fixed
-    commands: ['(A faint spectral hound sits faithfully on a ruined doorstep, tail wagging slowly for a master who slept through the Glassfall.)']
+    commands: ['A faint spectral hound sits faithfully on a ruined doorstep, tail wagging slowly for a master who slept through the Glassfall.']
 - type: event
   name: Dreaming Komala
   at: [8, 31]
@@ -86,7 +86,7 @@ events:
     trigger: action
     commands:
     - {script: "if $game_switches[760]\n  pbMessage(_INTL(\"The empty rope hammock sways gently in the quiet canyon mist.\"))\nelse\n  Pokemon.play_cry(:KOMALA)\n\
-        \  pbMessage(_INTL(\"(Swinging lazily in a woven hammock strung between two pit-props: a peacefully snoring Komala.)\"))\n  pbMessage(_INTL(\"It is the only\
+        \  pbMessage(_INTL(\"Swinging lazily in a woven hammock strung between two pit-props: a peacefully snoring Komala.\"))\n  pbMessage(_INTL(\"It is the only\
         \ thing on the entire Dreaming Quarter that is asleep on purpose!\"))\n  if pbConfirmMessage(_INTL(\"Battle wild Komala (Lv. 60)?\"))\n    setBattleRule(\"\
         field\", :BLEED)\n    setBattleRule(\"canLose\")\n    pk = Pokemon.new(:KOMALA, 60)\n    pk.ability = :COMATOSE\n    pk.name = \"Komala\"\n    pk.calc_stats\n\
         \    WildBattle.start(pk)\n    if [1, 4].include?($game_variables[1])\n      $game_switches[760] = true\n      pbMessage(_INTL(\"Komala hugs its log tightly\
@@ -103,8 +103,8 @@ events:
     trigger: action
     commands:
     - {script: "if $game_switches[761]\n  pbMessage(_INTL(\"The faint outline of the sleeping miner rests peacefully beside the quiet mine mouth.\"))\nelse\n  pbMessage(_INTL(\"\
-        (Before the old mine mouth, a translucent mirage of a sleeping miner holds out an open palm — and the Glassfall Sliver resting in it is warm and solid!)\"\
-        ))\n  pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall Sliver\") if defined?(pfm_item)\n  pbReceiveItem(:STARPIECE)\n  $game_switches[761] = true\n  pbMessage(_INTL(\"\
+        Before the old mine mouth, a translucent mirage of a sleeping miner holds out an open palm — and the Glassfall Sliver resting in it is warm and solid!\"))\n\
+        \  pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall Sliver\") if defined?(pfm_item)\n  pbReceiveItem(:STARPIECE)\n  $game_switches[761] = true\n  pbMessage(_INTL(\"\
         You gently lift the Glassfall Sliver from the dreaming miner's hand; the mirage closes its fingers and smiles.\"))\nend"}
   - cond: {switch: 761}
     trigger: action

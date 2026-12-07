@@ -99,9 +99,8 @@ events:
   at: [41, 28]
   pages:
   - trigger: action
-    commands: [An orange survey flag on a stake. MERIDIAN LATTICE - LINE 7., '\pf[JUNO,neutral]Juno: These go right toward the Glasswood. That''s...', (She
-        stops. Two nights ago a man in a mask asked a theater why nothing in Verdance ever rots.), '\pf[JUNO,sad]Juno: ...That''s probably fine. Isn''t
-        it?']
+    commands: [An orange survey flag on a stake. MERIDIAN LATTICE - LINE 7., '\pf[JUNO,neutral]Juno: These go right toward the Glasswood. That''s...', She
+        stops. Two nights ago a man in a mask asked a theater why nothing in Verdance ever rots., '\pf[JUNO,sad]Juno: ...That''s probably fine. Isn''t it?']
 - type: event
   name: Survey flag 2
   at: [41, 10]
@@ -143,8 +142,8 @@ events:
     trigger: action
     commands:
     - if: $game_variables[602] >= 4
-      then: ['Dye Foreman: You opened the sluice? In the right order? Which order was it?', (You tell him. He hums it. He hums it wrong.), 'Dye Foreman:
-          Tell the bargee the cloth''s ready. She''ll row you down to Saltmere, she owes me.']
+      then: ['Dye Foreman: You opened the sluice? In the right order? Which order was it?', You tell him. He hums it. He hums it wrong., 'Dye Foreman: Tell
+          the bargee the cloth''s ready. She''ll row you down to Saltmere, she owes me.']
       else: ['Dye Foreman: The sluice stones. Step them in the order I hum. Red, blue, yellow. No -- that''s blue, red, yellow.', 'Dye Foreman: I''ve been
           humming it wrong for thirty years and nobody''s told me. The river knows. Ask the river.']
 - type: event
@@ -163,7 +162,9 @@ events:
   - graphic: {sprite: Followers/SMEARGLE, dir: down}
     trigger: action
     move: random
-    commands: ['(It looks at you, then at its brush, then at you. It puts the brush away.)']
+    commands:
+    - {script: 'Pokemon.play_cry(:SMEARGLE, 0, 75, 100) rescue nil'}
+    - It looks at you, then at its brush, then at you. It puts the brush away.
 - type: event
   name: Boundary stone
   at: [22, 61]
@@ -231,7 +232,8 @@ events:
       - choices: [Ride the barge., Not yet.]
         cancel: 2
         branches:
-        - - (You sit on the bolts of red and blue cloth. The Selvedge carries you down past the Saltings to the salt lake.)
+        - - {se: Anim/Water1}
+          - You sit on the bolts of red and blue cloth. The Selvedge carries you down past the Saltings to the salt lake.
           - tone: [-255, -255, -255, 0, 12]
           - {wait: 14}
           - transfer: {map: 140, x: 40, y: 61, dir: down}
@@ -243,7 +245,7 @@ events:
   at: [60, 3]
   pages:
   - trigger: action
-    commands: ['(Through the culvert: a small meadow where the undyed water spreads out. Every flower is white. The air rings, very faintly.)']
+    commands: ['Through the culvert: a small meadow where the undyed water spreads out. Every flower is white. The air rings, very faintly.']
 - type: item
   at: [57, 3]
   item: TM44

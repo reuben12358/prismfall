@@ -726,9 +726,10 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[797]\n  pbMessage(_INTL(\"Dozens of small oil lanterns burn softly behind the curtain of blue water, left by sump-folk for those\
-        \ Nadir lost.\"))\nelse\n  pbMessage(_INTL(\"(Tucked on a dry stone shelf right beside the roaring blue cascade sits a quiet row of sump-folk memorial lanterns.)\"\
-        ))\n  pbMessage(_INTL(\"(Beside an unlit brass lantern rest a Dusk Stone and a Cleanse Tag — a quiet blessing for travellers descending into Nadir!)\"))\n\
-        \  pbReceiveItem(:DUSKSTONE)\n  pbReceiveItem(:CLEANSETAG)\n  $game_switches[797] = true\nend"}
+        \ Nadir lost.\"))\nelse\n  pbSEPlay(\"Anim/HealBell\", 60, 120) rescue nil\n  pfm_flash(190, 215, 255, 10, 120)\n  pbMessage(_INTL(\"Tucked on a dry stone\
+        \ shelf right beside the roaring blue cascade sits a quiet row of sump-folk memorial lanterns.\"))\n  pbMessage(_INTL(\"Beside an unlit brass lantern rest\
+        \ a Dusk Stone and a Cleanse Tag — a quiet blessing for travellers descending into Nadir!\"))\n  pbReceiveItem(:DUSKSTONE)\n  pbReceiveItem(:CLEANSETAG)\n\
+        \  $game_switches[797] = true\nend"}
 - type: trainer
   name: Biker Rudge
   at: [20, 12]

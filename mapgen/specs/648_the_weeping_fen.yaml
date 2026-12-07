@@ -273,9 +273,10 @@ events:
   pages:
   - trigger: action
     commands:
-    - {script: "if $game_switches[807]\n  pbMessage(_INTL(\"THE SUNK CHAPEL BELL — Its bronze clapper rings softly upward in the rising rain.\"))\nelse\n  pbMessage(_INTL(\"\
-        (Beneath the half-submerged bell-post lies an oilcloth bundle left by the Choir's exiled verger!)\"))\n  pbMessage(_INTL(\"Inside rest a silver Cleanse Tag\
-        \ and a glowing Spell Tag!\"))\n  pbReceiveItem(:CLEANSETAG)\n  pbReceiveItem(:SPELLTAG)\n  $game_switches[807] = true\nend"}
+    - {script: "if $game_switches[807]\n  pbMessage(_INTL(\"THE SUNK CHAPEL BELL — Its bronze clapper rings softly upward in the rising rain.\"))\nelse\n  pbSEPlay(\"\
+        Anim/HealBell\", 60, 115) rescue nil\n  pbMessage(_INTL(\"Beneath the half-submerged bell-post lies an oilcloth bundle left by the Choir's exiled verger!\"\
+        ))\n  pbMessage(_INTL(\"Inside rest a silver Cleanse Tag and a glowing Spell Tag!\"))\n  pbReceiveItem(:CLEANSETAG)\n  pbReceiveItem(:SPELLTAG)\n  $game_switches[807]\
+        \ = true\nend"}
 - type: trainer
   name: Channeler Lenore
   at: [16, 25]

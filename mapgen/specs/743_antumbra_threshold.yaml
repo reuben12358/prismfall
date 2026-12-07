@@ -241,8 +241,8 @@ events:
   - graphic: {sprite: pf_reflection_shade, dir: right, opacity: 130}
     trigger: action
     move: fixed
-    commands: ['(In the glossy surface of the uphill stream, six black wings fold once at the edge of your reflection — and vanish the instant you look straight at
-        the water.)']
+    commands: ['In the glossy surface of the uphill stream, six black wings fold once at the edge of your reflection — and vanish the instant you look straight at
+        the water.']
 - type: event
   name: Watching Shade Reflection E
   at: [44, 31]
@@ -250,7 +250,7 @@ events:
   - graphic: {sprite: pf_reflection_shade, dir: left, opacity: 130}
     trigger: action
     move: fixed
-    commands: ['(Across the brass lantern reflection, a silhouette crowned with six shadowy ribs watches from the far side of the Glass.)']
+    commands: ['Across the brass lantern reflection, a silhouette crowned with six shadowy ribs watches from the far side of the Glass.']
 - type: event
   name: Man with Inverted Umbrella
   at: [65, 16]
@@ -262,11 +262,11 @@ events:
         \  pbMessage(_INTL(\"Man with Umbrella: Dry as a bone now that I keep it closed in the rain and open indoors! Antumbra makes complete sense once you stop\
         \ trying.\"))\nelse\n  pbMessage(_INTL(\"Man with Umbrella: My umbrella keeps the rain IN. I tried holding it upside-down and that just kept the rain UP!\"\
         ))\n  ch = pbMessage(_INTL(\"How do you fix an umbrella on the Antumbra Threshold?\"), [_INTL(\"Open it indoors (which is outdoors here)\"), _INTL(\"Turn\
-        \ it inside out\")], 1)\n  if ch == 0\n    Pokemon.play_cry(:HATENNA)\n    pbMessage(_INTL(\"(POP! Opening it under the pavilion eaves makes the miniature\
-        \ raincloud blink — a shy Hatenna hops out of the umbrella spokes, happy for the quiet!)\"))\n    pbMessage(_INTL(\"Man with Umbrella: Well I'll be! That\
-        \ little Hatenna was hiding from the Threshold's echoes inside my ribs! Here, take this Spell Tag for your trouble.\"))\n    pbReceiveItem(:SPELLTAG)\n  \
-        \  $game_switches[773] = true\n  else\n    pbMessage(_INTL(\"Man with Umbrella: Now it's raining sideways! Try thinking backwards — on :INVERSE, indoors is\
-        \ outdoors!\"))\n  end\nend"}
+        \ it inside out\")], 1)\n  if ch == 0\n    pbSEPlay(\"Mining ping\", 75, 140) rescue nil\n    pfm_flash(210, 235, 255, 8, 120)\n    Pokemon.play_cry(:HATENNA)\n\
+        \    pbMessage(_INTL(\"Opening it under the pavilion eaves makes the miniature raincloud blink — a shy Hatenna hops out of the umbrella spokes, happy for\
+        \ the quiet!\"))\n    pbMessage(_INTL(\"Man with Umbrella: Well I'll be! That little Hatenna was hiding from the Threshold's echoes inside my ribs! Here,\
+        \ take this Spell Tag for your trouble.\"))\n    pbReceiveItem(:SPELLTAG)\n    $game_switches[773] = true\n  else\n    pbMessage(_INTL(\"Man with Umbrella:\
+        \ Now it's raining sideways! Try thinking backwards — on :INVERSE, indoors is outdoors!\"))\n  end\nend"}
 - type: event
   name: Umbrella Hatenna
   at: [67, 16]

@@ -195,9 +195,9 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[800]\n  pbMessage(_INTL(\"A rhythmic warm geyser plume hisses along the high northwest sulfur shelf above Lake Sallow.\"))\nelse\n\
-        \  pbMessage(_INTL(\"(A pressurized thermal geyser vents clear sulfur steam up onto this secluded cliff shelf overlooking the entire yellow lake!)\"))\n \
-        \ pbMessage(_INTL(\"(Cradled in the mineral crust rest a Heat Rock and a chunk of fine Ashkaar Charcoal!)\"))\n  pbReceiveItem(:HEATROCK)\n  pbReceiveItem(:CHARCOAL)\n\
-        \  $game_switches[800] = true\nend"}
+        \  pbSEPlay(\"Anim/Wind1\", 70, 130) rescue nil\n  pfm_flash(255, 210, 150, 10, 120)\n  pbMessage(_INTL(\"A pressurized thermal geyser vents clear sulfur\
+        \ steam up onto this secluded cliff shelf overlooking the entire yellow lake!\"))\n  pbMessage(_INTL(\"Cradled in the mineral crust rest a Heat Rock and a\
+        \ chunk of fine Ashkaar Charcoal!\"))\n  pbReceiveItem(:HEATROCK)\n  pbReceiveItem(:CHARCOAL)\n  $game_switches[800] = true\nend"}
 - type: trainer
   name: Swimmer Dale
   at: [28, 27]

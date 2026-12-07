@@ -107,8 +107,9 @@ events:
     - if: '!pfm?(:bleed_shard_4)'
       then:
       - {se: Mining item get}
+      - {script: 'pfm_flash(160, 220, 255, 10, 130)'}
       - {script: 'pfm_set(:bleed_shard_4)'}
-      - '(Bleed Shard #4. You pocket it. A faint ring of droplets settles in the grass where it hung.)'
+      - 'Bleed Shard #4. You pocket it. A faint ring of droplets settles in the grass where it hung.'
       else: [Only the hum of suspended water remains.]
     - selfswitch: [A, true]
   - cond: {self: A}

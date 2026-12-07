@@ -224,10 +224,10 @@ events:
   - trigger: action
     commands:
     - {script: "if $game_switches[791]\n  pbMessage(_INTL(\"The solitary candle in the eternal cairn burns windless and still above the sealed Crownwall stair.\"\
-        ))\nelse\n  pbMessage(_INTL(\"(Unlike the other cairns with twelve candles, this stone niche holds a single tallow flame that never flickers in the gale.)\"\
-        ))\n  pbMessage(_INTL(\"(Beneath its weathered lintel, a narrow stone stair descends into the white foot of the Crownwall — barred by an old Accord grate.)\"\
-        ))\n  pbMessage(_INTL(\"(Tucked beside the warm wax rest a Spell Tag and a Cleanse Tag left by forgotten pilgrims!)\"))\n  pbReceiveItem(:SPELLTAG)\n  pbReceiveItem(:CLEANSETAG)\n\
-        \  $game_switches[791] = true\nend"}
+        ))\nelse\n  pbSEPlay(\"Anim/Fire1\", 60, 120) rescue nil\n  pfm_flash(255, 220, 140, 10, 120)\n  pbMessage(_INTL(\"Unlike the other cairns with twelve candles,\
+        \ this stone niche holds a single tallow flame that never flickers in the gale.\"))\n  pbMessage(_INTL(\"Beneath its weathered lintel, a narrow stone stair\
+        \ descends into the white foot of the Crownwall — barred by an old Accord grate.\"))\n  pbMessage(_INTL(\"Tucked beside the warm wax rest a Spell Tag and\
+        \ a Cleanse Tag left by forgotten pilgrims!\"))\n  pbReceiveItem(:SPELLTAG)\n  pbReceiveItem(:CLEANSETAG)\n  $game_switches[791] = true\nend"}
 - type: trainer
   name: Gentleman Aldous
   at: [72, 52]

@@ -44,7 +44,7 @@ events:
       - selfswitch: [B, true]
       - {script: Prismfall.checkpoint}
       - 'Dame Rosamund: Stay. Join the company. Forever. The run never closes here, you know. Not ever. Nobody here has ever stopped a show.'
-      - '(In the wings, Fenwick the butler mouths a single word, very slowly: don''t.)'
+      - 'In the wings, Fenwick the butler mouths a single word, very slowly: don''t.'
       - choices: &id002 ['Thank you, but I have a gym to get to.', I'd love to.]
         cancel: 1
         branches:
@@ -52,7 +52,11 @@ events:
           - selfswitch: &id003 [A, true]
         - - 'Dame Rosamund: Wonderful! Wonderful! Places, everyone!'
           - 'Fenwick: (very quietly) Oh, dear.'
-          - (The candles all go out at once. When they come back up, you are on the attic stage in a ruff, and the dust sheets are an audience.)
+          - {se: Anim/Wind1}
+          - tone: &id004 [-255, -255, -255, 0, 12]
+          - {wait: 18}
+          - tone: &id005 [-22, -26, -2, 28, 16]
+          - The candles all go out at once. When they come back up, you are on the attic stage in a ruff, and the dust sheets are an audience.
           - {script: 'pfm_go_curtain
 
               Prismfall.game_over(:GO_CURTAIN_CALL)'}
@@ -61,7 +65,7 @@ events:
     graphic: *id001
     commands:
     - 'Dame Rosamund: Stay. Join the company. Forever. The run never closes here, you know. Not ever. Nobody here has ever stopped a show.'
-    - '(In the wings, Fenwick the butler mouths a single word, very slowly: don''t.)'
+    - 'In the wings, Fenwick the butler mouths a single word, very slowly: don''t.'
     - choices: *id002
       cancel: 1
       branches:
@@ -69,7 +73,11 @@ events:
         - selfswitch: *id003
       - - 'Dame Rosamund: Wonderful! Wonderful! Places, everyone!'
         - 'Fenwick: (very quietly) Oh, dear.'
-        - (The candles all go out at once. When they come back up, you are on the attic stage in a ruff, and the dust sheets are an audience.)
+        - {se: Anim/Wind1}
+        - tone: *id004
+        - {wait: 18}
+        - tone: *id005
+        - The candles all go out at once. When they come back up, you are on the attic stage in a ruff, and the dust sheets are an audience.
         - {script: 'pfm_go_curtain
 
             Prismfall.game_over(:GO_CURTAIN_CALL)'}

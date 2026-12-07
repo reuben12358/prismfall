@@ -65,12 +65,117 @@ SPEC_FILES = {
 }
 
 
+def _upgrade_wave13_events(mid, events):
+    """Apply Narration Wave 5 SE/cry/flash upgrades to Wave 13 routes (exact names/coords/switches/choices preserved)."""
+    subs = {
+        '(She stops. Two nights ago a man in a mask asked a theater why nothing in Verdance ever rots.)': [
+            'She stops. Two nights ago a man in a mask asked a theater why nothing in Verdance ever rots.',
+        ],
+        '(You tell him. He hums it. He hums it wrong.)': [
+            'You tell him. He hums it. He hums it wrong.',
+        ],
+        '(It looks at you, then at its brush, then at you. It puts the brush away.)': [
+            {'script': 'Pokemon.play_cry(:SMEARGLE, 0, 75, 100) rescue nil'},
+            'It looks at you, then at its brush, then at you. It puts the brush away.',
+        ],
+        '(You sit on the bolts of red and blue cloth. The Selvedge carries you down past the Saltings to the salt lake.)': [
+            {'se': 'Anim/Water1'},
+            'You sit on the bolts of red and blue cloth. The Selvedge carries you down past the Saltings to the salt lake.',
+        ],
+        '(Through the culvert: a small meadow where the undyed water spreads out. Every flower is white. The air rings, very faintly.)': [
+            'Through the culvert: a small meadow where the undyed water spreads out. Every flower is white. The air rings, very faintly.',
+        ],
+        '(It has swallowed something that is not a fish. It looks very pleased with itself.)': [
+            {'script': 'Pokemon.play_cry(:CRAMORANT, 0, 85, 100) rescue nil'},
+            'It has swallowed something that is not a fish. It looks very pleased with itself.',
+        ],
+        '(It coughs. Something glints on the rocks.)': [
+            {'se': 'Mining ping'},
+            'It coughs. Something glints on the rocks.',
+        ],
+        '(You rest a while. The Lillipup permits it.)': [
+            {'se': 'Anim/HealBell'},
+            {'script': 'pfm_flash(255, 245, 210, 10, 120)'},
+            'You rest a while. The Lillipup permits it.',
+        ],
+        '(He is gone in a scatter of gravel. Up the drove road to the cross -- go!)': [
+            {'se': 'Player jump'},
+            'He is gone in a scatter of gravel. Up the drove road to the cross -- go!',
+        ],
+        '(It bleats, very pleased with itself.)': [
+            {'script': 'Pokemon.play_cry(:SKIDDO, 0, 80, 105) rescue nil'},
+            'It bleats, very pleased with itself.',
+        ],
+        '(A Wooloo lamb, hidden in the cave with the best fleece. It looks at you as if you might be its shepherd.)': [
+            {'script': 'Pokemon.play_cry(:WOOLOO, 0, 80, 105) rescue nil'},
+            'A Wooloo lamb, hidden in the cave with the best fleece. It looks at you as if you might be its shepherd.',
+        ],
+        '(Bleed Shard #3. You pocket it. It keeps humming.)': [
+            {'se': 'Mining item get'},
+            {'script': 'pfm_flash(255, 180, 225, 10, 140)'},
+            'Bleed Shard #3. You pocket it. It keeps humming.',
+        ],
+        '(It is pretending very hard to be a snowman.)': [
+            {'script': 'Pokemon.play_cry(:SNORUNT, 0, 75, 105) rescue nil'},
+            'It is pretending very hard to be a snowman.',
+        ],
+        '(Behind the frozen fall, a hollow: carvings of a forester and a huscarl, their hands joined, and a bell on a ribbon.)': [
+            'Behind the frozen fall, a hollow: carvings of a forester and a huscarl, their hands joined, and a bell on a ribbon.',
+        ],
+        '(The Hoar Brook comes over the crag here, frozen mid-fall into a column of blue glass.)': [
+            'The Hoar Brook comes over the crag here, frozen mid-fall into a column of blue glass.',
+        ],
+        '(A clearing where the Stantler herd sleeps standing up. The tracks end here, in a hundred others.)': [
+            'A clearing where the Stantler herd sleeps standing up. The tracks end here, in a hundred others.',
+        ],
+        '(The stag lowers its antlers. The herd does not move: this is between you and him.)': [
+            {'script': 'Pokemon.play_cry(:STANTLER, 0, 90, 95) rescue nil'},
+            {'script': 'pfm_shake(3, 8, 10)'},
+            'The stag lowers its antlers. The herd does not move: this is between you and him.',
+        ],
+        '(The stag watches you, unblinking. The herd lets you pass.)': [
+            'The stag watches you, unblinking. The herd lets you pass.',
+        ],
+        '(It is asleep standing up. One ear follows you.)': [
+            'It is asleep standing up. One ear follows you.',
+        ],
+    }
+    def walk_cmds(cmds):
+        out = []
+        for c in cmds or []:
+            if isinstance(c, str) and c in subs:
+                out.extend(copy.deepcopy(subs[c]))
+            elif isinstance(c, dict):
+                c = dict(c)
+                for k in ('then', 'else'):
+                    if k in c:
+                        c[k] = walk_cmds(c[k])
+                if 'branches' in c:
+                    c['branches'] = [walk_cmds(b) for b in c['branches']]
+                out.append(c)
+            else:
+                out.append(c)
+        return out
+    if mid in (552, 561, 566, 568, 577, 578):
+        for ev in events or []:
+            if 'pages' in ev:
+                for p in ev['pages']:
+                    if 'commands' in p:
+                        p['commands'] = walk_cmds(p['commands'])
+            elif 'commands' in ev:
+                ev['commands'] = walk_cmds(ev['commands'])
+    return events
+
+
 def head_spec(mid):
     global _HEAD_CACHE
     if _HEAD_CACHE is None:
         raw = zlib.decompress(base64.b64decode(HEAD_SPECS_B64)).decode('utf-8')
         _HEAD_CACHE = json.loads(raw)
-    return copy.deepcopy(_HEAD_CACHE[str(mid)])
+    d = copy.deepcopy(_HEAD_CACHE[str(mid)])
+    if 'events' in d:
+        _upgrade_wave13_events(mid, d['events'])
+    return d
 
 
 # =============================================================================
