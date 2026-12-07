@@ -56,6 +56,16 @@ events:
   gfx: ['', 0, 2]
   name: Net Loft door
   link: EB_NETLOFT
+- type: warp
+  name: East Lock Road to Reedholms 35
+  at: [59, 35]
+  to: {map: 580, x: 1, y: 44, dir: right}
+  se: Door enter
+- type: warp
+  name: East Lock Road to Reedholms 36
+  at: [59, 36]
+  to: {map: 580, x: 1, y: 44, dir: right}
+  se: Door enter
 - type: sign
   name: Gym sign
   at: [22, 17]
@@ -2163,14 +2173,6 @@ events:
   at: [58, 37]
   story: ch4
 - type: event
-  name: Towpath east sign
-  pages:
-  - commands: ['SIGN: THE TOWPATH EAST — The Lock Road. The Reedholms · the Icecutters'' Haul · Brassfall · the Icefall Locks · LUMEN CITY.']
-    trigger: action
-    move: fixed
-  at: [57, 35]
-  story: ch4
-- type: event
   name: Towpath gate 1
   pages:
   - commands:
@@ -2211,4 +2213,12 @@ events:
       var: [CH4_STEP, 7]
     through: true
   at: [58, 36]
+  story: ch4
+- type: event
+  name: Towpath east sign
+  pages:
+  - commands: ['SIGN: THE TOWPATH EAST — The Lock Road. The Reedholms · the Icecutters'' Haul · Brassfall · the Icefall Locks · LUMEN CITY.']
+    trigger: action
+    move: fixed
+  at: [57, 35]
   story: ch4

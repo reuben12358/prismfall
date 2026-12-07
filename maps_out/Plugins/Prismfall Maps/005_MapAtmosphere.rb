@@ -226,6 +226,7 @@ module PrismfallMaps
     431 => [-24, -22, 16, 10],   # Underveil Gym - Puzzle Room 1
     432 => [-24, -22, 16, 10],   # Underveil Gym - Puzzle Room 2
     433 => [-24, -22, 18, 10],   # Underveil Gym - Warden Arena
+    434 => [-24, -22, 18, 10],   # Underveil Gym - The Ledger
     440 => [-18, -26, 16, 12],   # Gloaming
     441 => [-10, -14, 10, 8],   # Gloaming Pokémon Center
     442 => [-10, -14, 10, 8],   # Gloaming Mart

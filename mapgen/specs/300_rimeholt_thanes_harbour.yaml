@@ -14,6 +14,7 @@ metadata:
   Outdoor: true
   ShowArea: true
   Bicycle: true
+  HealingSpot: [300, 10, 15]
   MapPosition: [0, 3, 2]
   BattleBack: snow
   Weather: [Snow, 20]

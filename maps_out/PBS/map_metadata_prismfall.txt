@@ -257,6 +257,7 @@ SnapEdges = true
 Name = Lumen City
 Outdoor = true
 ShowArea = true
+HealingSpot = 180,25,46
 MapPosition = 0,16,16
 #-------------------------------
 [181]   # Lumen City - The Lowlight
@@ -762,6 +763,7 @@ Name = Rimeholt - Thane's Harbour
 Outdoor = true
 ShowArea = true
 Bicycle = true
+HealingSpot = 300,10,15
 MapPosition = 0,3,2
 BattleBack = snow
 Weather = Snow,20
@@ -1321,6 +1323,12 @@ BattleBack = indoor3
 #-------------------------------
 [433]   # Underveil Gym - Warden Arena
 Name = Underveil Gym - Warden Arena
+SnapEdges = true
+MapPosition = 0,16,18
+BattleBack = indoor3
+#-------------------------------
+[434]   # Underveil Gym - The Ledger
+Name = Underveil Gym - The Ledger
 SnapEdges = true
 MapPosition = 0,16,18
 BattleBack = indoor3

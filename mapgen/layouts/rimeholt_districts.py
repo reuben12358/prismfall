@@ -244,17 +244,7 @@ def build_309():
         ],
     ))
 
-    # (Rejuvenation cameos scrapped per Rejuv asset usage permissions — temporary neutral harbour-watcher stub kept so
-    # Claude's story_ch11.py `alexandra_pages` does not StopIteration until Claude deletes the hook.)
-    E.append(_thaw_npc(
-        'Alexandra', (15, 24), 'NPC 24', 'down',
-        [
-            "Harbour Watcher: Look closely at the stillness beneath this cracked ice... the harbour's too quiet before a break.",
-        ],
-        [
-            "Harbour Watcher: When the ice gave way, half the lower quay had to be pulled off the roofs by skiff.",
-        ],
-    ))
+    # (Rejuvenation cameos purged — obsolete Alexandra stub dropped cleanly.)
 
     E.append(_thaw_npc(
         'Lower-Shelf Fisher', (9, 25), 'NPC 11', 'right',

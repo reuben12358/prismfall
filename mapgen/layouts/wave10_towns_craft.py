@@ -1301,7 +1301,7 @@ def build_ebbmouth_160(prev=False):
                 if m.inb(x + dx, y + dy):
                     m.cls[y + dy, x + dx] = 'd'
     for x in range(55, W):
-        for y in range(36, 39):
+        for y in range(35, 39):
             m.cls[y, x] = 'd'
 
     # ---- 4. Buildings (100% Exact HEAD Coordinates & Doors!) ----
@@ -1325,9 +1325,15 @@ def build_ebbmouth_160(prev=False):
     m.blob(14, 28, 5.5, 2.6, 'e', seed=165, only='d.', rough=0.35)
     m.blob(48, 35, 6.0, 1.8, 'e', seed=166, only='d.', rough=0.35)
 
-    # ---- 5. Exact HEAD Events (ALL 28 spec events + 8 trial_overlay coords locked!) ----
+    # ---- 5. Exact HEAD Events (ALL 28 spec events + 8 trial_overlay coords locked + Lock Road -> 580!) ----
     obj = EB.obj
     E = [
+        # Bidirectional East Lock Road Exit Warps (59, 35..36) <-> 580 The Reedholms (1, 44, right)!
+        # Keeps (58, 35..36) clear for story_ch4 Towpath gate 1/2, (58, 37) for Gatekeeper, and (57, 36) for 580 return!
+        {'type': 'warp', 'name': 'East Lock Road to Reedholms 35', 'at': [59, 35],
+         'to': {'map': 580, 'x': 1, 'y': 44, 'dir': 'right'}, 'se': 'Door enter'},
+        {'type': 'warp', 'name': 'East Lock Road to Reedholms 36', 'at': [59, 36],
+         'to': {'map': 580, 'x': 1, 'y': 44, 'dir': 'right'}, 'se': 'Door enter'},
         sign(EBBMOUTH_HEAD_EVENTS['Gym sign'], 'Gym sign', "TIDELOCK GYM\nWarden: Marisol Reyes - The Ebb runs both ways."),
         sign(EBBMOUTH_HEAD_EVENTS['Town sign'], 'Town sign', "EBBMOUTH\nWhere the Ebb meets the sea. Southern port of Isenmar."),
         sign(EBBMOUTH_HEAD_EVENTS['Lattice sign'], 'Lattice sign', "MERIDIAN TIDAL LATTICE - UNIT 2\nPowering Isenmar's future. Keep off the intake."),
@@ -1361,10 +1367,11 @@ def build_ebbmouth_160(prev=False):
     m.events = [e for e in m.events if e['type'] == 'door'] + E
 
     door_steps = [(dx, dy + 1) for dx, dy in d.values()]
-    all_ev_pts = [tuple(e['at']) for e in m.events] + EBBMOUTH_OVERLAY_COORDS + door_steps
+    lock_road_pts = [(57, 35), (57, 36), (58, 35), (58, 36), (58, 37), (59, 35), (59, 36)]
+    all_ev_pts = [tuple(e['at']) for e in m.events] + EBBMOUTH_OVERLAY_COORDS + door_steps + lock_road_pts
     prot_strict = reserve_mask(m, all_ev_pts, pad=0)
     prot_wide = reserve_mask(m, all_ev_pts, pad=1)
-    for x, y in EBBMOUTH_OVERLAY_COORDS + door_steps:
+    for x, y in EBBMOUTH_OVERLAY_COORDS + door_steps + lock_road_pts:
         if m.inb(x, y):
             m.taken[y, x] = True
             if m.cls[y, x] in 'wWoT':

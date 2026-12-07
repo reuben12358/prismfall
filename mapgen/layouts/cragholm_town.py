@@ -925,8 +925,8 @@ def build_360():
     # Cantilevered Canyon Overlook Balustrades (so player can walk right up to the 5-row cliff edge!)
     _place_rail_row(r, 39, 49, 20, style='rw')   # Tier 3 Central Overlook Balcony peering down onto Tier 2!
     _place_rail_row(r, 37, 51, 46, style='rw')   # Tier 2 Central Overlook Balcony peering down onto Tier 1!
-    _place_rail_row(r, 7, 10, 44, style='qy')    # Tier 2 West Waterfall Overlook rail!
-    _place_rail_row(r, 15, 22, 44, style='qy')   # Tier 2 East-of-Waterfall Overlook rail!
+    _place_rail_row(r, 6, 10, 44, style='qy')    # Tier 2 West Waterfall Overlook rail (seals (6,44)!)
+    _place_rail_row(r, 15, 24, 44, style='qy')   # Tier 2 East-of-Waterfall Overlook rail (seals up to stairs x=25!)
     _place_rail_row(r, 64, 79, 44, style='qy')   # Tier 2 East Foundry Overlook rail!
 
     # Bustling Tier 2 Ossarian Market Square Stalls & Wagons (clear of all paths!)
@@ -1307,16 +1307,24 @@ def build_360():
     _frame_water_coping(r, pool_mask)
 
     # Stamp 4x5 Canyon Spring Waterfall (`fw_fall`) directly down the 5-row Tier 2 -> Tier 1 cliff face!
+    # Put dy=0 foam crest tiles (19290..19293) on L1 so the foam art stays 100% visible while (11..13, 45) are natively
+    # pas=0x0f, and seal (14, 45) + the behind-railing cliff-lip tiles (6..10, 45) & (15..24, 45) so the player can
+    # NEVER walk onto (11, 45) or any adjacent waterfall crest / cliff lip!
     wf_raw = np.array(STAMPS['fw_fall']['layers'], dtype=np.int32)
     for dy in range(5):
         for dx in range(4):
-            for z in (1, 2):
-                if wf_raw[z, dy, dx] > 0:
-                    m.L[z, 45 + dy, 11 + dx] = int(wf_raw[z, dy, dx])
+            if dy == 0:
+                t_crest = int(wf_raw[2, 0, dx]) or int(wf_raw[1, 0, dx])
+                if t_crest > 0:
+                    m.L[1, 45, 11 + dx] = t_crest
+            else:
+                for z in (1, 2):
+                    if wf_raw[z, dy, dx] > 0:
+                        m.L[z, 45 + dy, 11 + dx] = int(wf_raw[z, dy, dx])
             m.taken[45 + dy, 11 + dx] = True
-    # Seal all 4 top-lip waterfall tiles `(11..14, 45)` so the player can never stand on the waterfall lip!
-    for dx in range(4):
-        seal_doors.append((11 + dx, 45))
+    # Seal (14, 45) (19293 pas=0) plus the entire cliff-lip row behind the continuous y=44 railings ((6..10,45) & (15..24,45))
+    for sx in list(range(6, 11)) + [14] + list(range(15, 25)):
+        seal_doors.append((sx, 45))
 
     # Paint Heavy Dark-Timber Mining Trestle Bridge (4937/4945/4953, pas=8/0/1, pri=0, tag=0)
     # spanning across the Lower Quarry Waterfall Cistern (x=10..19, y=55..57) — lands cleanly on

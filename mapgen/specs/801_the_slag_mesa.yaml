@@ -78,7 +78,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 811\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
           \ = 32\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Foundry Flagman: The Smokestack Parade into Cogsworth lies just ahead — chimney maintenance clears in Batch 6L (Map 811 pending)!'
+      - 'Foundry Flagman: The Smokestack Parade into Cogsworth lies just ahead — chimney maintenance crews are clearing the soot vents along the causeway!'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Road to Smokestack Parade 25
@@ -92,7 +92,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 811\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
           \ = 32\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Foundry Flagman: The Smokestack Parade into Cogsworth lies just ahead — chimney maintenance clears in Batch 6L (Map 811 pending)!'
+      - 'Foundry Flagman: The Smokestack Parade into Cogsworth lies just ahead — chimney maintenance crews are clearing the soot vents along the causeway!'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Road to Smokestack Parade 26
@@ -106,7 +106,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 811\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
           \ = 32\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Foundry Flagman: The Smokestack Parade into Cogsworth lies just ahead — chimney maintenance clears in Batch 6L (Map 811 pending)!'
+      - 'Foundry Flagman: The Smokestack Parade into Cogsworth lies just ahead — chimney maintenance crews are clearing the soot vents along the causeway!'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Road to Smokestack Parade 27
@@ -120,7 +120,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 811\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
           \ = 32\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Foundry Flagman: The Smokestack Parade into Cogsworth lies just ahead — chimney maintenance clears in Batch 6L (Map 811 pending)!'
+      - 'Foundry Flagman: The Smokestack Parade into Cogsworth lies just ahead — chimney maintenance crews are clearing the soot vents along the causeway!'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: East Road to Smokestack Parade 28
@@ -134,7 +134,7 @@ events:
       - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 811\n  $game_temp.player_new_x = 4\n  $game_temp.player_new_y\
           \ = 32\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - 'Foundry Flagman: The Smokestack Parade into Cogsworth lies just ahead — chimney maintenance clears in Batch 6L (Map 811 pending)!'
+      - 'Foundry Flagman: The Smokestack Parade into Cogsworth lies just ahead — chimney maintenance crews are clearing the soot vents along the causeway!'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: 'Mega Stone: ABSOLITE'

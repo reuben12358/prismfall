@@ -221,6 +221,7 @@ module PrismfallMaps
     431 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Underveil Gym - Puzzle Room 1
     432 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Underveil Gym - Puzzle Room 2
     433 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Underveil Gym - Warden Arena
+    434 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Underveil Gym - The Ledger
     440 => { :bgm => "Town - Elowen", :bgs => "" },   # Gloaming
     441 => { :bgs => "" },   # Gloaming Pokémon Center
     442 => { :bgs => "" },   # Gloaming Mart

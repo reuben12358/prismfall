@@ -67,7 +67,8 @@ events:
       - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 773\n  $game_temp.player_new_x = 32\n  $game_temp.player_new_y\
           \ = 114\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
       else:
-      - 'Ossaria Drum-Warden: Above Spinefall Gorge rises The Vertebrae — a stone drum-stair climbing straight to Cragholm''s lift towers (Map 773 pending).'
+      - 'Ossaria Drum-Warden: Above Spinefall Gorge rises The Vertebrae — a stone drum-stair climbing straight to Cragholm''s lift towers. Rockslide crews are clearing
+        the upper switchback!'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: North Ascent to The Vertebrae 35
@@ -80,7 +81,8 @@ events:
       - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 773\n  $game_temp.player_new_x = 32\n  $game_temp.player_new_y\
           \ = 114\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
       else:
-      - 'Ossaria Drum-Warden: Above Spinefall Gorge rises The Vertebrae — a stone drum-stair climbing straight to Cragholm''s lift towers (Map 773 pending).'
+      - 'Ossaria Drum-Warden: Above Spinefall Gorge rises The Vertebrae — a stone drum-stair climbing straight to Cragholm''s lift towers. Rockslide crews are clearing
+        the upper switchback!'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: North Ascent to The Vertebrae 36
@@ -93,7 +95,8 @@ events:
       - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 773\n  $game_temp.player_new_x = 32\n  $game_temp.player_new_y\
           \ = 114\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
       else:
-      - 'Ossaria Drum-Warden: Above Spinefall Gorge rises The Vertebrae — a stone drum-stair climbing straight to Cragholm''s lift towers (Map 773 pending).'
+      - 'Ossaria Drum-Warden: Above Spinefall Gorge rises The Vertebrae — a stone drum-stair climbing straight to Cragholm''s lift towers. Rockslide crews are clearing
+        the upper switchback!'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: North Ascent to The Vertebrae 37
@@ -106,7 +109,8 @@ events:
       - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 773\n  $game_temp.player_new_x = 32\n  $game_temp.player_new_y\
           \ = 114\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
       else:
-      - 'Ossaria Drum-Warden: Above Spinefall Gorge rises The Vertebrae — a stone drum-stair climbing straight to Cragholm''s lift towers (Map 773 pending).'
+      - 'Ossaria Drum-Warden: Above Spinefall Gorge rises The Vertebrae — a stone drum-stair climbing straight to Cragholm''s lift towers. Rockslide crews are clearing
+        the upper switchback!'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: North Ascent to The Vertebrae 38
@@ -119,7 +123,8 @@ events:
       - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 773\n  $game_temp.player_new_x = 32\n  $game_temp.player_new_y\
           \ = 114\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
       else:
-      - 'Ossaria Drum-Warden: Above Spinefall Gorge rises The Vertebrae — a stone drum-stair climbing straight to Cragholm''s lift towers (Map 773 pending).'
+      - 'Ossaria Drum-Warden: Above Spinefall Gorge rises The Vertebrae — a stone drum-stair climbing straight to Cragholm''s lift towers. Rockslide crews are clearing
+        the upper switchback!'
       - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Dry Cave Behind the Waterfall
