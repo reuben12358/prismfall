@@ -380,15 +380,15 @@ events:
   at: [0, 0]
   story: ch9
 - type: event
-  name: Pit door (shut)
+  name: Pit door (shut) 32
   pages:
-  - commands:
+  - commands: &id001
     - {script: 'pbSEPlay("Door slide", 70, 50)'}
     - move:
         who: player
         route: [dir_fix_on, backward, dir_fix_off]
         wait: true
-    - 'A chalk note on the Pit''s iron door: GONE TO THE CONCLAVE. OPEN AFTER THE OPEN. — K.'
+    - GONE TO THE CONCLAVE. OPEN AFTER THE OPEN. — K.
     trigger: touch
     move: fixed
     through: true
@@ -398,5 +398,50 @@ events:
     cond:
       var: [CH9_STEP, 5]
     through: true
-  at: [21, 36]
+  at: [32, 12]
+  story: ch9
+- type: event
+  name: Pit door (shut) 33
+  pages:
+  - commands: *id001
+    trigger: touch
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH9_STEP, 5]
+    through: true
+  at: [33, 12]
+  story: ch9
+- type: event
+  name: Pit door (shut) 34
+  pages:
+  - commands: *id001
+    trigger: touch
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH9_STEP, 5]
+    through: true
+  at: [34, 12]
+  story: ch9
+- type: event
+  name: Pit door (shut) 35
+  pages:
+  - commands: *id001
+    trigger: touch
+    move: fixed
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH9_STEP, 5]
+    through: true
+  at: [35, 12]
   story: ch9

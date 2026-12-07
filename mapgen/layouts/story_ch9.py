@@ -92,17 +92,20 @@ ARRIVAL = [   # CH9_STEP 2 (story/27 "Map 260 - Ironreach: arrival", autorun at 
     MV('Old Miner', ['turn_right']),
     {'selfswitch': ['A', True]}]
 
-# the Pit's door (21, 35) is reached only from (21, 36): shut until K4 (CH9_STEP 5), "Kaito sits at a table" up in the Pit
+# the Iron Pit Arch is four tiles wide, (32..35, 11), and is reached only from the row below it: shut until K4
+# (CH9_STEP 5), "Kaito sits at a table" up in the Pit. (Until 2026-12-06 one blocker sat at (21, 36), where the door
+# was before Gemini rebuilt Ironreach: the Pit could be walked into early.) The box is the chalk note's own words.
 BACK = MV('player', ['dir_fix_on', 'backward', 'dir_fix_off'])
 PIT_DOOR = [S('pbSEPlay("Door slide", 70, 50)'), BACK,
-            "A chalk note on the Pit's iron door: GONE TO THE CONCLAVE. OPEN AFTER THE OPEN. — K."]
+            "GONE TO THE CONCLAVE. OPEN AFTER THE OPEN. — K."]
+PIT_ARCH_X = (32, 33, 34, 35)
 
 
 def events_260():
     return [at(ev('Ironreach Arrival', page([]), page(ARRIVAL, cond=V(2), trigger='autorun'),
                   page([], cond={'self': 'A'}), page([], cond=V(3))), 0, 0),
-            at(ev('Pit door (shut)', page(PIT_DOOR, trigger='touch', through=True),
-                  page([], cond=V(5), through=True)), 21, 36)]
+            ] + [at(ev('Pit door (shut) %d' % x, page(PIT_DOOR, trigger='touch', through=True),
+                       page([], cond=V(5), through=True)), x, 12) for x in PIT_ARCH_X]
 
 
 def pages_260(spec_events):

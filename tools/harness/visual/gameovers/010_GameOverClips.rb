@@ -908,6 +908,30 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
           "seen=#{$player.seen?(:WEEZING)} party=#{$player.party.map { |p| "#{p.species}#{p.form > 0 ? "_#{p.form}" : ''}" }.join(',')}")
     end
 
+    # Not a game over: the Iron Pit Arch on 260 (GO_KEYS=check_pit_door). Before K4 (CH9_STEP < 5) every one of its
+    # four tiles turns the player back; from CH9_STEP 5 the arch leads into the Pit (263).
+    def go_check_pit_door
+      g_new(260, 33, 14, 8, level: 45, badges: 7)
+      $game_variables[@g_ids["V"].fetch("CH9_STEP")] = 3
+      $game_map.need_refresh = true
+      g_settle(1500)
+      tries = []
+      [32, 33, 34, 35].each do |x|
+        g_go(x, 13, :walk, 3000)
+        3.times { $game_player.move_generic(8); g_run(900, 8) { g_idle? } }
+        g_run(3000, 5) { g_idle? }
+        tries << "#{x}:#{$game_map.map_id}@#{$game_player.x},#{$game_player.y}"
+      end
+      shut = tries.all? { |t| t.include?(":260@") }
+      $game_variables[@g_ids["V"].fetch("CH9_STEP")] = 5
+      $game_map.need_refresh = true
+      g_settle(600)
+      g_go(33, 13, :walk, 3000)
+      3.times { $game_player.move_generic(8); g_run(900, 8) { g_idle? } }
+      g_run(4000, 5) { g_idle? }
+      log("RESULT check_pit_door: shut_before_K4=#{shut} [#{tries.join(' ')}] after_K4=#{$game_map.map_id}@#{$game_player.x},#{$game_player.y} #{g_state}")
+    end
+
     # Not a game over: "It Keeps the Rain In" on 743 (GO_KEYS=check_umbrella). Talk to the man: a wrong answer, then
     # the right one. The Hatenna event beside him must be hidden before, shown while he talks, gone once it is yours.
     def go_check_umbrella
