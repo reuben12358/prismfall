@@ -103,10 +103,10 @@ events:
     - {script: "if $game_switches[832]\n  pbMessage(_INTL(\"The Great Sap Tree drips clear amber sap undisturbed. Deep pincer-grooves mark the bark where Old Pincer\
         \ stood guard for twenty years.\"))\nelse\n  pbMessage(_INTL(\"Clinging to the Great Sap Tree's scarred trunk is OLD PINCER — a battle-scarred giant Pinsir\
         \ clutching a gleaming Mega Stone between its horns!\"))\n  if pbConfirmMessage(_INTL(\"Challenge Old Pincer (Lv 62) to free the Heartwood's sap tree?\"))\n\
-        \    setBattleRule(\"field\", :SILKWOOD) if defined?(setBattleRule)\n    res = WildBattle.start(:PINSIR, 62)\n    if res == 1 || res == 4\n      pbMessage(_INTL(\"\
-        Old Pincer bows its horned crest in ancient respect, drops the gleaming Mega Stone at your boots, and stalks off into the high canopy!\"))\n      if defined?(pf_mega_stone)\n\
-        \        pf_mega_stone(:PINSIRITE)\n      else\n        pbReceiveItem(:PINSIRITE)\n      end\n      $game_switches[832] = true\n      $game_map.need_refresh\
-        \ = true\n    end\n  end\nend"}
+        \    setBattleRule(\"field\", :SILKWOOD) if defined?(setBattleRule)\n    res = WildBattle.start(:PINSIR, 62)\n    if res && [1, 4].include?($game_variables[1])\n\
+        \      pbMessage(_INTL(\"Old Pincer bows its horned crest in ancient respect, drops the gleaming Mega Stone at your boots, and stalks off into the high canopy!\"\
+        ))\n      if defined?(pf_mega_stone)\n        pf_mega_stone(:PINSIRITE)\n      else\n        pbReceiveItem(:PINSIRITE)\n      end\n      $game_switches[832]\
+        \ = true\n      $game_map.need_refresh = true\n    end\n  end\nend"}
   - cond: {switch: 832}
     trigger: action
     through: true

@@ -141,10 +141,10 @@ events:
     - '\pf[DEX,happy]Dex: Fifty a bottle. Thirty for you, because you said "amazing". Nobody says "amazing" down here. They say "how much".'
     - {script: 'pfm_item(:FIZZBOLT, 2, "FIZZBOLT") rescue nil'}
     - {script: '$player.money = [$player.money - 60, 0].max'}
-    - 'Dex: You want the best airship view in Lumen? Not the Skyport, everyone goes to the Skyport. The laundry roof, there. You get the Spire''s top and
-      the Crownwall and the Dauntless coming in, all at once.'
-    - '\pf[DEX,happy]Dex: My sister Marlo works the night lift down to Nadir, and she says one night the cage didn''t stop at the bottom, it went right
-      on down past it, into the old—'
+    - 'Dex: You want the best airship view in Lumen? Not the Skyport, everyone goes to the Skyport. The laundry roof, there. You get the Spire''s top and the Crownwall
+      and the Dauntless coming in, all at once.'
+    - '\pf[DEX,happy]Dex: My sister Marlo works the night lift down to Nadir, and she says one night the cage didn''t stop at the bottom, it went right on down past
+      it, into the old—'
     - {se: Bell}
     - '\pf[DEX,shocked]Dex: That''s the hour! The crew''ll want their sodas! Rook''s filming down here today, did you know? ROOK CALDER. In the LOWLIGHT.'
     - '\pf[DEX,happy]Dex: Tell you the rest tomorrow!'
@@ -164,8 +164,8 @@ events:
 - type: event
   name: Marta Vell
   pages:
-  - commands: ['Marta Vell: (pegging out washing between two windows) Mind the sheets, love. Everything I own is on this line. Including my husband''s dignity.
-        (A pair of very large long johns.)']
+  - commands: ['Marta Vell: (pegging out washing between two windows) Mind the sheets, love. Everything I own is on this line. Including my husband''s dignity. (A
+        pair of very large long johns.)']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 11, dir: up}
@@ -173,8 +173,8 @@ events:
 - type: event
   name: Old Jory
   pages:
-  - commands: ['Old Jory: (the cobbler, laughing on his step) Hah! Rook Calder in the Lowlight! Ten years that Spire''s been up there and this is the first
-        time it''s sent anybody DOWN. (He laughs till he coughs.)']
+  - commands: ['Old Jory: (the cobbler, laughing on his step) Hah! Rook Calder in the Lowlight! Ten years that Spire''s been up there and this is the first time it''s
+        sent anybody DOWN. (He laughs till he coughs.)']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 03, dir: down}
@@ -190,8 +190,8 @@ events:
 - type: event
   name: Hob Carrow
   pages:
-  - commands: ['Hob Carrow: (the lamp-tender, up a ladder) These are the old gas lamps. The Lattice ones don''t reach the Lowlight; the shadow eats them.
-        So I light ours by hand, every dusk. Ten years of light! Not down here.']
+  - commands: ['Hob Carrow: (the lamp-tender, up a ladder) These are the old gas lamps. The Lattice ones don''t reach the Lowlight; the shadow eats them. So I light
+        ours by hand, every dusk. Ten years of light! Not down here.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 25, dir: down}
@@ -199,8 +199,8 @@ events:
 - type: event
   name: Linesman Aldo Fisk
   pages:
-  - commands: ['Linesman Aldo Fisk: (helmet under his arm) Twelve-hour shift on the Spire feeds. They''ve had the Plate vault running hot all month for
-        the gala. My hands still hum. Listen. (He holds out his hand. It does, faintly.)']
+  - commands: ['Linesman Aldo Fisk: (helmet under his arm) Twelve-hour shift on the Spire feeds. They''ve had the Plate vault running hot all month for the gala.
+        My hands still hum. Listen. (He holds out his hand. It does, faintly.)']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 20, dir: left}
@@ -208,8 +208,8 @@ events:
 - type: event
   name: Sukie
   pages:
-  - commands: ['Sukie: (the lift-girl at the Nadir grille) Lift down''s at six, love, checkpoint or no checkpoint. Tell your friend in the flowers to hold
-        her skirts, the draught''s terrible.']
+  - commands: ['Sukie: (the lift-girl at the Nadir grille) Lift down''s at six, love, checkpoint or no checkpoint. Tell your friend in the flowers to hold her skirts,
+        the draught''s terrible.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 06, dir: right}
@@ -217,8 +217,8 @@ events:
 - type: event
   name: Ilo
   pages:
-  - commands: ['Ilo: We got married Tuesday.', 'Mattie: He keeps telling people.', 'Ilo: I''ll stop telling people when I stop being married.', 'Mattie:
-        ...That''s a very long time.', 'Ilo: That''s the idea.']
+  - commands: ['Ilo: We got married Tuesday.', 'Mattie: He keeps telling people.', 'Ilo: I''ll stop telling people when I stop being married.', 'Mattie: ...That''s
+        a very long time.', 'Ilo: That''s the idea.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 04, dir: right}
@@ -234,8 +234,8 @@ events:
 - type: event
   name: Gran Osk
   pages:
-  - commands: ['Gran Osk: (feeding a Pidove) Forty years I''ve fed the birds in the Spire''s shadow. Same birds, I''m sure of it. Look at that one. He''s
-        got my late husband''s face.']
+  - commands: ['Gran Osk: (feeding a Pidove) Forty years I''ve fed the birds in the Spire''s shadow. Same birds, I''m sure of it. Look at that one. He''s got my late
+        husband''s face.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 27, dir: down}
@@ -243,8 +243,8 @@ events:
 - type: event
   name: Benno
   pages:
-  - commands: ['Benno: (the noodle cart) Slag-fried noodles! Nadir recipe, topside prices! That''s a joke. They''re Nadir prices. Nobody topside buys noodles
-        in the shadow.']
+  - commands: ['Benno: (the noodle cart) Slag-fried noodles! Nadir recipe, topside prices! That''s a joke. They''re Nadir prices. Nobody topside buys noodles in the
+        shadow.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 10, dir: down}
@@ -252,8 +252,8 @@ events:
 - type: event
   name: Mr Imrie
   pages:
-  - commands: ['Mr Imrie: (a schoolteacher on a bench, marking) "What does light mean to you?" For the anniversary. Eleven of my pupils wrote "free". One
-        wrote "my mum''s face when she gets home". Guess which one gets the prize.']
+  - commands: ['Mr Imrie: (a schoolteacher on a bench, marking) "What does light mean to you?" For the anniversary. Eleven of my pupils wrote "free". One wrote "my
+        mum''s face when she gets home". Guess which one gets the prize.']
     trigger: action
     move: fixed
     graphic: {sprite: NPC 23, dir: down}
@@ -291,8 +291,8 @@ events:
     - '\pf[DEX,happy]Dex: Rook! Your sodas! That''s eleven you owe me now. Chat owes me eleven.'
     - '\pf[ROOK,happy]Rook: Chat, pay the man! ...Chat says it''ll pay you in exposure. Chat is a terrible person, Dex.'
     - {script: 'pfm_face("Rook", :player)'}
-    - '\pf[ROOK,neutral]Rook: \pfe[exclaim]Oh. Challengers. Hi. Gym''s shut, sorry. The Spire wanted a "community special", and when the Spire wants a thing,
-      the thing happens.'
+    - '\pf[ROOK,neutral]Rook: \pfe[exclaim]Oh. Challengers. Hi. Gym''s shut, sorry. The Spire wanted a "community special", and when the Spire wants a thing, the
+      thing happens.'
     - '\pf[ROOK,happy]Rook: Chat says you look tired. Chat says—'
     - {se: Anim/Thunder3}
     - tone: [80, 80, 80, 0, 6]
@@ -371,7 +371,7 @@ events:
   - commands:
     - The box glows from inside. Something in it is giggling.
     - {script: 'setBattleRule("field", :NEON_GRID)'}
-    - if: WildBattle.start(:ROTOM, 24)
+    - if: (WildBattle.start(:ROTOM, 24) && [1, 4].include?($game_variables[1]))
       then:
       - The glow goes out. The box hums normally. Somewhere a window comes back on.
       - {script: pfm_lumen_box(1)}
@@ -407,7 +407,7 @@ events:
   - commands:
     - The box glows from inside. Something in it is giggling.
     - {script: 'setBattleRule("field", :NEON_GRID)'}
-    - if: WildBattle.start(:ROTOM, 24)
+    - if: (WildBattle.start(:ROTOM, 24) && [1, 4].include?($game_variables[1]))
       then:
       - The glow goes out. The box hums normally. Somewhere a window comes back on.
       - {script: pfm_lumen_box(2)}
@@ -443,7 +443,7 @@ events:
   - commands:
     - The box glows from inside. Something in it is giggling.
     - {script: 'setBattleRule("field", :NEON_GRID)'}
-    - if: WildBattle.start(:ROTOM, 24)
+    - if: (WildBattle.start(:ROTOM, 24) && [1, 4].include?($game_variables[1]))
       then:
       - The glow goes out. The box hums normally. Somewhere a window comes back on.
       - {script: pfm_lumen_box(3)}
@@ -479,7 +479,7 @@ events:
   - commands:
     - The box glows from inside. Something in it is giggling.
     - {script: 'setBattleRule("field", :NEON_GRID)'}
-    - if: WildBattle.start(:ROTOM, 26)
+    - if: (WildBattle.start(:ROTOM, 26) && [1, 4].include?($game_variables[1]))
       then:
       - The glow goes out. The box hums normally. Somewhere a window comes back on.
       - {script: pfm_lumen_box(4)}
@@ -541,8 +541,8 @@ events:
         - jump: [0, 0]
         wait: true
     - '\pf[ROOK,happy]Rook: We''re back. WE''RE BACK. Chat! Chat, are you— (bzzt) —chat is saying "WHAT HAPPENED". Chat, you would not BELIEVE what happened.'
-    - '\pf[ROOK,neutral]Rook: (quieter, with the drone pointed away) Thanks. Really. I''m not good in the dark. Nobody up there''s good in the dark. That''s
-      kind of the whole problem with up there.'
+    - '\pf[ROOK,neutral]Rook: (quieter, with the drone pointed away) Thanks. Really. I''m not good in the dark. Nobody up there''s good in the dark. That''s kind
+      of the whole problem with up there.'
     - '\pf[ROOK,happy]Rook: Gym''s open! Circuit Gym, west side of the Concourse. Come and lose on camera. It''s the best way to lose!'
     - '\pf[JUNO,happy]Juno: He''s lovely! Is he always like that?'
     - '\pf[ROOK,deadpan]Rook: Chat says yes. Chat says I''m "a lot".'

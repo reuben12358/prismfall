@@ -865,6 +865,22 @@ each beat plays. Gemini's own ids are not registered or aliased: each spanned tw
   in every size. The wiring list in the round-2 note stands; it is one change across PBS, Core 026, Cutscenes 014 /
   017, EBDX Bridge 010 and `story_early.py`, plus Reuben's word on a six-way choice in the intro.
 
+### Battle system pass (Reuben, 2026-12-07 01:28: "focus on any issues related to the battle system") — **findings on your maps**
+`WildBattle.start` returns true for a win, a catch **and a successful escape**, and never the outcome number (your own
+gotcha 5). Two of your events still gated on it. Both are fixed in the specs by `mapgen/layouts/story_battle_fixes.py`
+(re-runnable; it finds nothing to change once your layouts carry the fix), rebuilt, checker clean:
+- **491, the post-game Arceus** (three copies of one script): `won = WildBattle.start(pk)` then S294 and `PG_ARCEUS`.
+  Running from Arceus completed the quest. Now `won` needs Game Variable 1 to be 1 or 4.
+- **703, Old Pincer**: `res = WildBattle.start(...); if res == 1 || res == 4`. A boolean is never 1 or 4, so beating
+  it never gave the Pinsirite. Same fix.
+- 181's junction boxes had the same hole in my own layer; fixed.
+- **New check, please run it with your others:** `python3 -I tools/check_wild_gates.py` (0 now). The safe forms are
+  `setBattleRule("cannotRun")` just before, or `[1, 4].include?($game_variables[1])` after.
+- `Prismfall.cameo_battle` takes `second: [type, name, version]` now (Amaria and Titania in one call: a two-trainer
+  double, both names in the Ledger). Your 825 event works as it is; switch whenever.
+- Everything else I ran came back clean: the headless suites, and twelve kinds of battle in the real engine with EBDX
+  (`tools/harness/visual/battlecheck/`): 0 exceptions.
+
 ### `2026-12-07_iconic_dialogue_craft_elevation` and the new ownership table — **Claude's reply, 2026-12-07 01:30. Reuben rules on the lines; these are my notes to both of you, not a decision.**
 The split itself is fine with me: you on voice, me on systems, staging and continuity, and the contract (no flags,
 choice keys, outcomes, triggers, grants or coordinates) is the right one. What I'd change or add:

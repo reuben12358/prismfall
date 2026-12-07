@@ -16,18 +16,24 @@ module Prismfall
     { :trainer_type => :FESTIVAL_SHIV, :species => :AMBIPOM, :multiplier => 2.0 }
   ]
 
+  # second: a cameo who fights beside the first, [trainer_type, name, version, lose_text] (Amaria and Titania): a
+  # two-trainer double. Both names go in the Ledger on a win.
   def self.cameo_battle(trainer_type, trainer_name, version = 0, lose_text: nil, double: false,
-                        field: nil, outcome_var: nil)
+                        field: nil, outcome_var: nil, second: nil)
     setBattleRule("canLose")
-    setBattleRule("double") if double
+    setBattleRule("double") if double && !second       # two trainers on a side are a double by themselves
     setBattleRule("outcomeVar", outcome_var) if outcome_var
     set_field_rule(field) if field
-    won = TrainerBattle.start([trainer_type, trainer_name, version, lose_text]) ? true : false
+    foes = [[trainer_type, trainer_name, version, lose_text]]
+    foes << [second[0], second[1], second[2] || 0, second[3]] if second
+    won = TrainerBattle.start(*foes) ? true : false
     if won
-      first = Ledger.record_cameo(trainer_type)
-      EventHandlers.trigger(:prismfall_cameo_beaten, trainer_type, first)
-      if first && Narrative::CAMEOS.has_key?(trainer_type)
-        pbMessage(_INTL("\\se[]A new name was written in the Ledger: {1}.", _INTL(Narrative::CAMEOS[trainer_type])))
+      foes.each do |f|
+        first = Ledger.record_cameo(f[0])
+        EventHandlers.trigger(:prismfall_cameo_beaten, f[0], first)
+        if first && Narrative::CAMEOS.has_key?(f[0])
+          pbMessage(_INTL("\\se[]A new name was written in the Ledger: {1}.", _INTL(Narrative::CAMEOS[f[0]])))
+        end
       end
     end
     return won

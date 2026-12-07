@@ -181,7 +181,8 @@ for i in range(4):
                 page(["A junction box on the corner. It hums normally."], tile=P1('lm_junction')),
                 page(["The box glows from inside. Something in it is giggling.",
                       S('setBattleRule("field", :NEON_GRID)'),
-                      {'if': 'WildBattle.start(:ROTOM, %d)' % lv, 'then': [
+                      # WildBattle.start is true for a win, a catch AND for running away: the box is only quiet on 1 or 4
+                      {'if': '(WildBattle.start(:ROTOM, %d) && [1, 4].include?($game_variables[1]))' % lv, 'then': [
                           "The glow goes out. The box hums normally. Somewhere a window comes back on.",
                           S('pfm_lumen_box(%d)' % (i + 1)), {'selfswitch': ['A', True]}], 'else': []}],
                      tile=P1('lm_junction_on'), cond={'var': [STEP, 4], 'switch': S_BLACKOUT}),
