@@ -63,13 +63,15 @@ events:
     trigger: action
     commands:
     - {script: "if $game_switches[670]\n  pbMessage(_INTL(\"The iridescent Star-Crater prism hums quietly. The past and future echoes have calmed.\"))\nelsif !$game_switches[160]\n\
-        \  pbMessage(_INTL(\"A fierce paradox resonance shimmers around the Star-Crater core — it awaits a Champion of Velmora.\"))\nelse\n  pbMessage(_INTL(\"(From\
-        \ opposite sides of the Star-Crater prism, ancient wings and chrome blades flare in simultaneous Bleed distortion!)\"))\n  ch = pbMessage(_INTL(\"Which Paradox\
-        \ Anomaly will you confront?\"), [\n    _INTL(\"Ancient Echo: Roaring Moon (Lv. 94)\"),\n    _INTL(\"Future Echo: Iron Valiant (Lv. 94)\"),\n    _INTL(\"\
-        Step back\")\n  ], 3)\n  if ch == 0 || ch == 1\n    sp = (ch == 0) ? :ROARINGMOON : :IRONVALIANT\n    setBattleRule(\"field\", :CRYSTAL_CAVERN)\n    setBattleRule(\"\
-        canLose\")\n    WildBattle.start(sp, 94)\n    if [1, 4].include?($game_variables[1])\n      $game_switches[670] = true\n      $game_switches[283] = true\n\
-        \      Prismfall::Trials::Registry.refresh_tiers if defined?(Prismfall::Trials::Registry)\n      pbMessage(_INTL(\"The prism distortion eases! Larch's Registry\
-        \ records Prism Echoes (T2-4) cleared.\"))\n    end\n  end\nend"}
+        \  pbMessage(_INTL(\"A fierce paradox resonance shimmers around the Star-Crater core — it awaits a Champion of Velmora.\"))\nelse\n  Pokemon.play_cry(:ROARINGMOON,\
+        \ 0, 80, 95) rescue nil\n  pbWait(0.35)\n  Pokemon.play_cry(:IRONVALIANT, 0, 80, 105) rescue nil\n  $game_screen.start_flash(Color.new(225, 120, 255, 175),\
+        \ 16) rescue nil\n  $game_screen.start_shake(5, 7, 14) rescue nil\n  pbMoveRoute($game_map.events[@event_id], [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::JUMP,\
+        \ 0, 0]) rescue nil\n  pbWait(0.35)\n  pbMessage(_INTL(\"From opposite sides of the Star-Crater prism, ancient wings and chrome blades flare in simultaneous\
+        \ Bleed distortion!\"))\n  ch = pbMessage(_INTL(\"Which Paradox Anomaly will you confront?\"), [\n    _INTL(\"Ancient Echo: Roaring Moon (Lv. 94)\"),\n  \
+        \  _INTL(\"Future Echo: Iron Valiant (Lv. 94)\"),\n    _INTL(\"Step back\")\n  ], 3)\n  if ch == 0 || ch == 1\n    sp = (ch == 0) ? :ROARINGMOON : :IRONVALIANT\n\
+        \    setBattleRule(\"field\", :CRYSTAL_CAVERN)\n    setBattleRule(\"canLose\")\n    WildBattle.start(sp, 94)\n    if [1, 4].include?($game_variables[1])\n\
+        \      $game_switches[670] = true\n      $game_switches[283] = true\n      Prismfall::Trials::Registry.refresh_tiers if defined?(Prismfall::Trials::Registry)\n\
+        \      pbMessage(_INTL(\"The prism distortion eases! Larch's Registry records Prism Echoes (T2-4) cleared.\"))\n    end\n  end\nend"}
 - type: event
   name: Future Paradox Iron Valiant
   at: [28, 20]
@@ -78,13 +80,15 @@ events:
     trigger: action
     commands:
     - {script: "if $game_switches[670]\n  pbMessage(_INTL(\"The iridescent Star-Crater prism hums quietly. The past and future echoes have calmed.\"))\nelsif !$game_switches[160]\n\
-        \  pbMessage(_INTL(\"A fierce paradox resonance shimmers around the Star-Crater core — it awaits a Champion of Velmora.\"))\nelse\n  pbMessage(_INTL(\"(From\
-        \ opposite sides of the Star-Crater prism, ancient wings and chrome blades flare in simultaneous Bleed distortion!)\"))\n  ch = pbMessage(_INTL(\"Which Paradox\
-        \ Anomaly will you confront?\"), [\n    _INTL(\"Ancient Echo: Roaring Moon (Lv. 94)\"),\n    _INTL(\"Future Echo: Iron Valiant (Lv. 94)\"),\n    _INTL(\"\
-        Step back\")\n  ], 3)\n  if ch == 0 || ch == 1\n    sp = (ch == 0) ? :ROARINGMOON : :IRONVALIANT\n    setBattleRule(\"field\", :CRYSTAL_CAVERN)\n    setBattleRule(\"\
-        canLose\")\n    WildBattle.start(sp, 94)\n    if [1, 4].include?($game_variables[1])\n      $game_switches[670] = true\n      $game_switches[283] = true\n\
-        \      Prismfall::Trials::Registry.refresh_tiers if defined?(Prismfall::Trials::Registry)\n      pbMessage(_INTL(\"The prism distortion eases! Larch's Registry\
-        \ records Prism Echoes (T2-4) cleared.\"))\n    end\n  end\nend"}
+        \  pbMessage(_INTL(\"A fierce paradox resonance shimmers around the Star-Crater core — it awaits a Champion of Velmora.\"))\nelse\n  Pokemon.play_cry(:ROARINGMOON,\
+        \ 0, 80, 95) rescue nil\n  pbWait(0.35)\n  Pokemon.play_cry(:IRONVALIANT, 0, 80, 105) rescue nil\n  $game_screen.start_flash(Color.new(225, 120, 255, 175),\
+        \ 16) rescue nil\n  $game_screen.start_shake(5, 7, 14) rescue nil\n  pbMoveRoute($game_map.events[@event_id], [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::JUMP,\
+        \ 0, 0]) rescue nil\n  pbWait(0.35)\n  pbMessage(_INTL(\"From opposite sides of the Star-Crater prism, ancient wings and chrome blades flare in simultaneous\
+        \ Bleed distortion!\"))\n  ch = pbMessage(_INTL(\"Which Paradox Anomaly will you confront?\"), [\n    _INTL(\"Ancient Echo: Roaring Moon (Lv. 94)\"),\n  \
+        \  _INTL(\"Future Echo: Iron Valiant (Lv. 94)\"),\n    _INTL(\"Step back\")\n  ], 3)\n  if ch == 0 || ch == 1\n    sp = (ch == 0) ? :ROARINGMOON : :IRONVALIANT\n\
+        \    setBattleRule(\"field\", :CRYSTAL_CAVERN)\n    setBattleRule(\"canLose\")\n    WildBattle.start(sp, 94)\n    if [1, 4].include?($game_variables[1])\n\
+        \      $game_switches[670] = true\n      $game_switches[283] = true\n      Prismfall::Trials::Registry.refresh_tiers if defined?(Prismfall::Trials::Registry)\n\
+        \      pbMessage(_INTL(\"The prism distortion eases! Larch's Registry records Prism Echoes (T2-4) cleared.\"))\n    end\n  end\nend"}
 - type: event
   name: Tapu Koko Monolith
   at: [24, 7]

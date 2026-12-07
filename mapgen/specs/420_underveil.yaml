@@ -155,7 +155,7 @@ events:
         Stand on the barricade beside Mother Gutter and her Muk against the Directorate pair?\"))\n    pbRegisterPartner(:SUMP_BARON, \"Mother Gutter\", 17) rescue\
         \ nil\n    setBattleRule(\"field\", :CORROSIVE_MIRE)\n    win = TrainerBattle.start(:MERIDIAN_DIRECTORATE, \"Mallory\", :MERIDIAN_DIRECTORATE, \"Kade\")\n\
         \    pbDeregisterPartner rescue nil\n    if win\n      $game_switches[960] = true\n      $game_map.need_refresh = true\n      muk = $game_map.events.values.find\
-        \ { |e| e.name.to_s.include?(\"Collateral\") } rescue nil\n      Pokemon.play_cry(:MUK, 85, 92) rescue nil\n      pbMoveRoute(muk, [PBMoveRoute::JUMP, 0,\
+        \ { |e| e.name.to_s.include?(\"Collateral\") } rescue nil\n      Pokemon.play_cry(:MUK, 0, 85, 92) rescue nil\n      pbMoveRoute(muk, [PBMoveRoute::JUMP, 0,\
         \ 0]) rescue nil if muk\n      pbWait(0.45)\n      pbMessage(_INTL(\"\\\\pf[GUTTER,neutral]Mother Gutter: Held. For now. They'll come back with the second\
         \ line on Barons' Stair right behind us — go see to it!\"))\n    end\n  else\n    pbMessage(_INTL(\"\\\\pf[GUTTER,angry]Mother Gutter: Heal at the Poké Center\
         \ west of here if you need to — Collateral can hold 'em for five minutes!\"))\n  end\nend"}

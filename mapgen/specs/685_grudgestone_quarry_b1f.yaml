@@ -49,7 +49,7 @@ events:
     trigger: action
     move: fixed
     commands:
-    - {script: "Pokemon.play_cry(:SABLEYE, 95, 95) rescue nil\npbMessage(_INTL(\"(A keen-eyed wild SABLEYE turns from the glittering amber gem seam, its crystal\
+    - {script: "Pokemon.play_cry(:SABLEYE, 0, 95, 95) rescue nil\npbMessage(_INTL(\"(A keen-eyed wild SABLEYE turns from the glittering amber gem seam, its crystal\
         \ eyes flashing in the torchlight!)\"))\nif pbConfirmMessage(_INTL(\"Challenge the Gem-Seam Guardian SABLEYE (Lv 44)?\"))\n  setBattleRule(\"field\", :CAVE)\
         \ rescue nil\n  setBattleRule(\"cannotRun\")\n  setBattleRule(\"outcomeVar\", 97)\n  WildBattle.start(:SABLEYE, 44)\n  if [1, 4].include?($game_variables[97])\n    $game_switches[818] = true\n    pbMessage(_INTL(\"(Sableye scurries back into the crystal crevices,\
         \ revealing the untouched gem vein directly behind it!)\"))\n  end\nelse\n  pbMessage(_INTL(\"Sableye chuckles softly and goes back to gnawing on a raw amber\

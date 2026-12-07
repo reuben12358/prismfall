@@ -1412,7 +1412,7 @@ def build_685():
 
     # STATIC GEM-SEAM GUARDIAN ENCOUNTER: SABLEYE (Lv 44, `cx=27`, `S_SABLEYE_685`!)
     sab_rb = (
-        'Pokemon.play_cry(:SABLEYE, 95, 95) rescue nil\n'
+        'Pokemon.play_cry(:SABLEYE, 0, 95, 95) rescue nil\n'
         'pbMessage(_INTL("(A keen-eyed wild SABLEYE turns from the glittering amber gem seam, its crystal eyes flashing in the torchlight!)"))\n'
         'if pbConfirmMessage(_INTL("Challenge the Gem-Seam Guardian SABLEYE (Lv 44)?"))\n'
         '  setBattleRule("field", :CAVE) rescue nil\n'
@@ -1792,7 +1792,7 @@ def build_688():
 
     # CANON STATIC BLEED-TOUCHED TIMBURR (Lv 42, catchable on `:BLEED` field, `S_TIMBURR_688`!)
     timb_rb = (
-        'Pokemon.play_cry(:TIMBURR, 95, 100) rescue nil\n'
+        'Pokemon.play_cry(:TIMBURR, 0, 95, 100) rescue nil\n'
         'pbMoveRoute($game_map.events[@event_id], [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::JUMP, 0, 0]) rescue nil\n'
         'pbWait(0.3)\n'
         'if pbConfirmMessage(_INTL("A Bleed-touched TIMBURR (Lv 42) grips its timber beam tightly by the pit rim. Battle it?"))\n'

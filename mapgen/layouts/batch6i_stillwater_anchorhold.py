@@ -610,7 +610,7 @@ def build_730():
         '  c = pbMessage(_INTL("The sealed key-ring trembles inside your coat! What do you show the inspectors?"), [_INTL("Hide the key-ring in your bag (Cut Loose!)"), _INTL("Hand the key-ring to Meridian")], 0)\n'
         f'  $game_switches[{S_CUT_LOOSE_DONE_730}] = true\n'
         '  if c == 0\n'
-        '    Pokemon.play_cry(:KLEFKI, 90, 100) rescue nil\n'
+        '    Pokemon.play_cry(:KLEFKI, 0, 90, 100) rescue nil\n'
         '    pbMessage(_INTL("You clamp your hand over the coat pocket and flash an empty supply manifest! While the inspectors argue, the Wren\'s Folly hacks its mooring rope and rises into the gale!"))\n'
         '    pbMessage(_INTL("Out of your pocket pops the \'key-ring\' — a bright-eyed KLEFKI! With the Wren\'s Folly gone, it happily hooks its ring onto your bag instead!"))\n'
         '    pkmn = Pokemon.new(:KLEFKI, 50)\n'

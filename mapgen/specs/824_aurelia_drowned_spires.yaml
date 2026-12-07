@@ -203,8 +203,8 @@ events:
     through: true
     commands:
     - script: "if $game_self_switches[[824, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Only corroded bronze chains hang inside\
-        \ the flooded bell tower now.\"))\nelsif $player && $player.badge_count >= 15 && !$bag.has?(:GYARADOSITE)\n  got\
-        \ = if defined?(pf_mega_stone)\n    pf_mega_stone(:GYARADOSITE, \"Wedged beneath the bronze clapper of Aurelia's flooded\
+        \ the flooded bell tower now.\"))\nelsif $player && $player.badge_count >= 15 && !$bag.has?(:GYARADOSITE)\n  got =\
+        \ if defined?(pf_mega_stone)\n    pf_mega_stone(:GYARADOSITE, \"Wedged beneath the bronze clapper of Aurelia's flooded\
         \ bell tower: a shimmering Gyaradosite!\")\n  else\n    pbMessage(_INTL(\"Wedged beneath the bronze clapper of Aurelia's\
         \ flooded bell tower: a shimmering Gyaradosite!\"))\n    pbReceiveItem(:GYARADOSITE)\n  end\n  if got\n    $game_self_switches[[824,\
         \ @event_id, \"A\"]] = true\n    $game_map.need_refresh = true\n  end\nelsif $bag.has?(:GYARADOSITE)\n  $game_self_switches[[824,\
@@ -257,9 +257,11 @@ events:
         \ Gilder automaton just woke up! It's still guarding the palace gate. Three hundred years. Nobody told it.\"))\n \
         \ pbMessage(_INTL(\"The towering gilded Golurk steps forward with a booming metallic chord, bronze joints trailing\
         \ turquoise silt!\"))\n  setBattleRule(\"field\", :UNDERWATER)\n  if TrainerBattle.start(:GILDER_AUTOMATON, \"Terrace\
-        \ Warden\")\n    $game_switches[727] = true\n    $game_map.need_refresh = true\n    pbMessage(_INTL(\"(The Terrace\
-        \ Warden kneels slowly on the drowned marble. Its golden eyes flicker out, one lamp at a time. The portal to Aurelia's\
-        \ Air Halls stands open!)\"))\n  end\nend"
+        \ Warden\")\n    $game_switches[727] = true\n    $game_map.need_refresh = true\n    Pokemon.play_cry(:GOLURK, 0, 80,\
+        \ 75) rescue nil\n    pbSEPlay(\"Anim/Earth4\", 80, 80) rescue nil\n    $game_screen.start_shake(4, 5, 14) rescue\
+        \ nil\n    $game_screen.start_flash(Color.new(255, 210, 110, 140), 16) rescue nil\n    pbWait(0.4)\n    pbMessage(_INTL(\"\
+        The Terrace Warden kneels slowly on the drowned marble. Its golden eyes flicker out, one lamp at a time. The portal\
+        \ to Aurelia's Air Halls stands open!\"))\n  end\nend"
   - if:
       switch: 727
     trigger: action

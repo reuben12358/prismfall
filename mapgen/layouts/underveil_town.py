@@ -1068,7 +1068,7 @@ def build_420():
         f'      $game_switches[{S_BARRICADE1_HELD}] = true\n'
         '      $game_map.need_refresh = true\n'
         '      muk = $game_map.events.values.find { |e| e.name.to_s.include?("Collateral") } rescue nil\n'
-        '      Pokemon.play_cry(:MUK, 85, 92) rescue nil\n'
+        '      Pokemon.play_cry(:MUK, 0, 85, 92) rescue nil\n'
         '      pbMoveRoute(muk, [PBMoveRoute::JUMP, 0, 0]) rescue nil if muk\n'
         '      pbWait(0.45)\n'
         '      pbMessage(_INTL("\\\\pf[GUTTER,neutral]Mother Gutter: Held. For now. They\'ll come back with the second line on Barons\' Stair right behind us — go see to it!"))\n'

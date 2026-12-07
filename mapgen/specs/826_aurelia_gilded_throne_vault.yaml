@@ -168,8 +168,9 @@ events:
         \\\\pf[SAHAR,neutral]Sahar (kneeling at the cradle's base with her lamp): \\\"Here rests the One that is every color and none.\\\"\"))\n  pbMessage(_INTL(\"\
         \\\\pf[SAHAR,sad]Sahar: It's the Legend Plate. The god's heart. The one that held the other eighteen together — and you've got a piece of it in you.\"))\n\
         \  pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]...I know. I think I always knew. I just didn't have the word.\"))\n  $game_switches[148] = true\n  $game_variables[138]\
-        \ = 8 if $game_variables[138].to_i < 8\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"(A white cutting-torch suddenly hisses against the north-east\
-        \ dome wall! Approach Voss on the upper dais!)\"))\nend"}
+        \ = 8 if $game_variables[138].to_i < 8\n  $game_map.need_refresh = true\n  pbSEPlay(\"Anim/Fire5\", 90, 125) rescue nil\n  $game_screen.start_shake(5, 7,\
+        \ 16) rescue nil\n  $game_screen.start_flash(Color.new(240, 250, 255, 200), 16) rescue nil\n  pbWait(0.45)\n  pbMessage(_INTL(\"A white cutting-torch hisses\
+        \ against the north-east dome wall! Approach Voss on the upper dais!\"))\nend"}
 - type: event
   name: The Gilded Throne (GO_THE_THRONE)
   at: [22, 11]
@@ -241,10 +242,12 @@ events:
     commands:
     - {script: "if $game_switches[147]\n  pbMessage(_INTL(\"Only the circular torch-cut hole remains in the dome wall, sealed behind Meridian's pressure bulkhead.\
         \ Return to Underveil's Sump Docks.\"))\nelsif !$game_switches[148]\n  pbMessage(_INTL(\"\\\\pf[SAHAR,neutral]Sahar: Examine the Golden Hand cradle in the\
-        \ center of the Sun Court first — the whole room is waiting to answer it.\"))\nelse\n  pbMessage(_INTL(\"(A white cutting-torch slices open the far wall.\
-        \ Aurelian Voss steps through in a pressure suit, helmet tucked neatly under his arm.)\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,happy]Voss: Oh, look at that.\
-        \ Ten years of telemetry and it's nothing to seeing it in person.\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss: House Aurel. My family. We changed the\
-        \ name and kept the grudge. AF 290? My array. My dials. The Lowlight? I made those twelve *mean* something.\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss:\
+        \ center of the Sun Court first — the whole room is waiting to answer it.\"))\nelse\n  pbSEPlay(\"Anim/Psycho Cut\", 90, 110) rescue nil\n  pbSEPlay(\"Door\
+        \ slide\", 85, 85) rescue nil\n  $game_screen.start_flash(Color.new(240, 250, 255, 190), 16) rescue nil\n  $game_screen.start_shake(5, 7, 14) rescue nil\n\
+        \  pbMoveRoute($game_map.events[@event_id], [PBMoveRoute::TURN_TOWARD_PLAYER]) rescue nil\n  pbWait(0.4)\n  pbMessage(_INTL(\"A white cutting-torch slices\
+        \ open the far wall. Aurelian Voss steps through in a pressure suit, helmet tucked neatly under his arm.\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,happy]Voss:\
+        \ Oh, look at that. Ten years of telemetry and it's nothing to seeing it in person.\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss: House Aurel. My family.\
+        \ We changed the name and kept the grudge. AF 290? My array. My dials. The Lowlight? I made those twelve *mean* something.\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss:\
         \ Gods are absentee landlords. I'm not trying to become a god — I'm trying to make sure we never need one again.\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,sad]Voss\
         \ (holding out his palm, open like the cradle): Stand with me at the Festival. Your mother wilted in exile because of a broken god. I can fix the god.\"))\n\
         \  cmd = pbMessage(_INTL(\"Answer Aurelian Voss's offer:\"), [\n    _INTL(\"Refuse his hand\"),\n    _INTL(\"Feign agreement\"),\n    _INTL(\"Accept — stand\
@@ -258,18 +261,22 @@ events:
         \ right now. Do hold still!\"))\n    TrainerBattle.start(:MERIDIAN_QUENT, \"Percival\", 2)\n  else\n    pbMessage(_INTL(\"\\\\pf[KROLL,smug]Sabine Kroll:\
         \ Still nobody knows. Not really. You'd be amazed what people won't believe, even on tape.\"))\n    TrainerBattle.start(:MERIDIAN_KROLL, \"Sabine\", 1)\n\
         \  end\n  if won\n    $game_switches[147] = true\n    $game_switches[729] = true\n    $game_variables[138] = 10 if $game_variables[138].to_i < 10\n    $game_map.need_refresh\
-        \ = true\n    pbMessage(_INTL(\"(Behind them the golden cradle vanishes through the breach. Outside the glass dome, Meridian submarine lights turn away into\
-        \ the green abyss.)\"))\n    pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss (over suit radio): Win your badges. I'll see you at the coronation.\"))\n  end\nend"}
+        \ = true\n    pbSEPlay(\"Door slide\", 85, 75) rescue nil\n    $game_screen.start_shake(4, 5, 16) rescue nil\n    $game_screen.start_flash(Color.new(90, 195,\
+        \ 165, 150), 18) rescue nil\n    pbWait(0.45)\n    pbMessage(_INTL(\"Behind them the golden cradle vanishes through the breach. Outside the glass dome, Meridian\
+        \ submarine lights turn away into the green abyss.\"))\n    pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss (over suit radio): Win your badges. I'll see you at\
+        \ the coronation.\"))\n  end\nend"}
   - if: {switch: 148}
     graphic: {sprite: VOSS, dir: left}
     trigger: action
     commands:
     - {script: "if $game_switches[147]\n  pbMessage(_INTL(\"Only the circular torch-cut hole remains in the dome wall, sealed behind Meridian's pressure bulkhead.\
         \ Return to Underveil's Sump Docks.\"))\nelsif !$game_switches[148]\n  pbMessage(_INTL(\"\\\\pf[SAHAR,neutral]Sahar: Examine the Golden Hand cradle in the\
-        \ center of the Sun Court first — the whole room is waiting to answer it.\"))\nelse\n  pbMessage(_INTL(\"(A white cutting-torch slices open the far wall.\
-        \ Aurelian Voss steps through in a pressure suit, helmet tucked neatly under his arm.)\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,happy]Voss: Oh, look at that.\
-        \ Ten years of telemetry and it's nothing to seeing it in person.\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss: House Aurel. My family. We changed the\
-        \ name and kept the grudge. AF 290? My array. My dials. The Lowlight? I made those twelve *mean* something.\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss:\
+        \ center of the Sun Court first — the whole room is waiting to answer it.\"))\nelse\n  pbSEPlay(\"Anim/Psycho Cut\", 90, 110) rescue nil\n  pbSEPlay(\"Door\
+        \ slide\", 85, 85) rescue nil\n  $game_screen.start_flash(Color.new(240, 250, 255, 190), 16) rescue nil\n  $game_screen.start_shake(5, 7, 14) rescue nil\n\
+        \  pbMoveRoute($game_map.events[@event_id], [PBMoveRoute::TURN_TOWARD_PLAYER]) rescue nil\n  pbWait(0.4)\n  pbMessage(_INTL(\"A white cutting-torch slices\
+        \ open the far wall. Aurelian Voss steps through in a pressure suit, helmet tucked neatly under his arm.\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,happy]Voss:\
+        \ Oh, look at that. Ten years of telemetry and it's nothing to seeing it in person.\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss: House Aurel. My family.\
+        \ We changed the name and kept the grudge. AF 290? My array. My dials. The Lowlight? I made those twelve *mean* something.\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss:\
         \ Gods are absentee landlords. I'm not trying to become a god — I'm trying to make sure we never need one again.\"))\n  pbMessage(_INTL(\"\\\\pf[VOSS,sad]Voss\
         \ (holding out his palm, open like the cradle): Stand with me at the Festival. Your mother wilted in exile because of a broken god. I can fix the god.\"))\n\
         \  cmd = pbMessage(_INTL(\"Answer Aurelian Voss's offer:\"), [\n    _INTL(\"Refuse his hand\"),\n    _INTL(\"Feign agreement\"),\n    _INTL(\"Accept — stand\
@@ -283,8 +290,10 @@ events:
         \ right now. Do hold still!\"))\n    TrainerBattle.start(:MERIDIAN_QUENT, \"Percival\", 2)\n  else\n    pbMessage(_INTL(\"\\\\pf[KROLL,smug]Sabine Kroll:\
         \ Still nobody knows. Not really. You'd be amazed what people won't believe, even on tape.\"))\n    TrainerBattle.start(:MERIDIAN_KROLL, \"Sabine\", 1)\n\
         \  end\n  if won\n    $game_switches[147] = true\n    $game_switches[729] = true\n    $game_variables[138] = 10 if $game_variables[138].to_i < 10\n    $game_map.need_refresh\
-        \ = true\n    pbMessage(_INTL(\"(Behind them the golden cradle vanishes through the breach. Outside the glass dome, Meridian submarine lights turn away into\
-        \ the green abyss.)\"))\n    pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss (over suit radio): Win your badges. I'll see you at the coronation.\"))\n  end\nend"}
+        \ = true\n    pbSEPlay(\"Door slide\", 85, 75) rescue nil\n    $game_screen.start_shake(4, 5, 16) rescue nil\n    $game_screen.start_flash(Color.new(90, 195,\
+        \ 165, 150), 18) rescue nil\n    pbWait(0.45)\n    pbMessage(_INTL(\"Behind them the golden cradle vanishes through the breach. Outside the glass dome, Meridian\
+        \ submarine lights turn away into the green abyss.\"))\n    pbMessage(_INTL(\"\\\\pf[VOSS,neutral]Voss (over suit radio): Win your badges. I'll see you at\
+        \ the coronation.\"))\n  end\nend"}
   - if: {switch: 147}
     trigger: action
     through: true
