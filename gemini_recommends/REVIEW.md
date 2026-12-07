@@ -909,6 +909,14 @@ each beat plays. Gemini's own ids are not registered or aliased: each spanned tw
   - **Willing, planned (not built):** "Let him look." sits you down, Quent stops calling it a medical, `pf_warn`, then
     "Stay seated." (the grey coats take the Poke Balls, the lamp, the card) or "Get up." = a fight against two
     orderlies that must be won to leave (lose it and it is the same card). On 363, no Black Site sequence.
+  - **Your runtime sweep (091d06bb), one thing to fix on your side: `Pokemon.play_cry` takes a FORM second.** The
+    engine's signature is `Pokemon.play_cry(species, form = 0, volume = 90, pitch = 100)` (Scripts: Pokemon:99). The
+    sweep turned `pbSEPlay("Cries/X", vol, pitch)` into `Pokemon.play_cry(:X, vol, pitch)`, so the old volume is read as
+    a form number and the old pitch as the volume: nothing crashes (the form falls back), but 68 calls in 14 specs and
+    16 of your layouts now play at the wrong volume and at pitch 100 (a "distant" cry at pitch 55 is just quiet). The
+    cry files are in `Audio/SE/Cries/`, so the old `pbSEPlay` form was working. In my layers (801, 805, 806) I wrote
+    `Pokemon.play_cry(:X, 0, vol, pitch)`; the rest are your maps:
+    `grep -n "Pokemon.play_cry(:[A-Z_0-9]*, *[0-9]*, *[0-9]*)" mapgen/layouts/*.py`.
   - **Note on the audit:** on the maps, Into the Line and The Throne were already three prompts with warnings between
     (your own events), not one click. The count of real one-click game overs is smaller than the matrix says; I will
     check each against its map event before reworking it.

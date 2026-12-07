@@ -167,9 +167,9 @@ events:
   at: [68, 12]
   pages:
   - commands:
-    - {script: 'Pokemon.play_cry(:DURANT, 70, 120) rescue nil'}
+    - {script: 'Pokemon.play_cry(:DURANT, 0, 70, 120) rescue nil'}
     - {wait: 14}
-    - {script: 'Pokemon.play_cry(:DURANT, 50, 135) rescue nil'}
+    - {script: 'Pokemon.play_cry(:DURANT, 0, 50, 135) rescue nil'}
     - {wait: 20}
     - move:
         who: Heatmor "Torch" (Slagglass Static)
@@ -178,7 +178,7 @@ events:
         - wait 6
         wait: true
     - {script: 'pfm_face(''Heatmor "Torch" (Slagglass Static)'', :player)'}
-    - {script: 'Pokemon.play_cry(:HEATMOR, 80, 100) rescue nil'}
+    - {script: 'Pokemon.play_cry(:HEATMOR, 0, 80, 100) rescue nil'}
     - {wait: 16}
     - {script: 'r = pf_event_battle(:CH16_TORCH)
 
@@ -190,7 +190,7 @@ events:
     graphic: {sprite: Followers/HEATMOR, dir: right}
     story: ch16
   - commands:
-    - {script: 'Pokemon.play_cry(:DURANT, 40, 130) rescue nil'}
+    - {script: 'Pokemon.play_cry(:DURANT, 0, 40, 130) rescue nil'}
     trigger: action
     move: fixed
     cond: {switch: 906}

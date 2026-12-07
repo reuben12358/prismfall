@@ -56,7 +56,7 @@ events:
       then:
       - {script: 'pbSEPlay("Anim/HealBell", 100, 45) rescue nil'}
       - {wait: 20}
-      - {script: 'Pokemon.play_cry(:BRONZONG, 80, 90) rescue nil'}
+      - {script: 'Pokemon.play_cry(:BRONZONG, 0, 80, 90) rescue nil'}
       - {script: 'r = pf_event_battle(:CH15_SIX_OCLOCK)
 
           $game_switches[765] = true if r == :caught || r == :won
@@ -88,7 +88,7 @@ events:
         - {script: 'pfm_flash(170, 176, 190, 16, 120)'}
         - {script: 'pbSEPlay("Anim/Wind8", 80, 50) rescue nil'}
         - {wait: 30}
-        - {script: 'Pokemon.play_cry(:GIRATINA, 50, 55) rescue nil'}
+        - {script: 'Pokemon.play_cry(:GIRATINA, 0, 50, 55) rescue nil'}
         - {script: 'pfm_shake(2, 4, 30)'}
         - {wait: 30}
         - var: [CH15_STEP, 10]
@@ -124,7 +124,7 @@ events:
         - {script: 'pfm_flash(170, 176, 190, 16, 120)'}
         - {script: 'pbSEPlay("Anim/Wind8", 80, 50) rescue nil'}
         - {wait: 30}
-        - {script: 'Pokemon.play_cry(:GIRATINA, 50, 55) rescue nil'}
+        - {script: 'Pokemon.play_cry(:GIRATINA, 0, 50, 55) rescue nil'}
         - {script: 'pfm_shake(2, 4, 30)'}
         - {wait: 30}
         - var: [CH15_STEP, 10]
@@ -160,7 +160,7 @@ events:
         - {script: 'pfm_flash(170, 176, 190, 16, 120)'}
         - {script: 'pbSEPlay("Anim/Wind8", 80, 50) rescue nil'}
         - {wait: 30}
-        - {script: 'Pokemon.play_cry(:GIRATINA, 50, 55) rescue nil'}
+        - {script: 'Pokemon.play_cry(:GIRATINA, 0, 50, 55) rescue nil'}
         - {script: 'pfm_shake(2, 4, 30)'}
         - {wait: 30}
         - var: [CH15_STEP, 10]

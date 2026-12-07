@@ -942,13 +942,13 @@ SKY_DOOR = [page([IF('($game_variables[@@%s] >= 9)' % STEP,
                           se('Mining collapse', 80, 60), S('pfm_shake(3, 10, 12)'), {'wait': 16},
                           S('pfm_flash(170, 176, 190, 16, 120)'), se('Anim/Wind8', 80, 50), {'wait': 30},
                           # and somewhere in that sky, something enormous is moving
-                          S('pbSEPlay("Cries/GIRATINA", 50, 55) rescue nil'), S('pfm_shake(2, 4, 30)'), {'wait': 30},
+                          S('Pokemon.play_cry(:GIRATINA, 0, 50, 55) rescue nil'), S('pfm_shake(2, 4, 30)'), {'wait': 30},
                           {'var': [STEP, 10]}]),
                       IF('pbConfirmMessage(_INTL("Go down?"))', [S('pfm_fade_out(16)'), to(806, 27, 46, 'up')], [BACK])],
                      [se('Door slide', 70, 50), BACK])], trigger='touch', through=True)]
 BELL = [page(['A bronze bell hung from the barrow roof. Cast AF 211. At six o\'clock it rings itself once.',
               IF('(pbGetTimeNow.hour == 18)',
-                 [se('Anim/HealBell', 100, 45), {'wait': 20}, S('pbSEPlay("Cries/BRONZONG", 80, 90) rescue nil'),   # it opens its eyes
+                 [se('Anim/HealBell', 100, 45), {'wait': 20}, S('Pokemon.play_cry(:BRONZONG, 0, 80, 90) rescue nil'),   # it opens its eyes
                   S('r = pf_event_battle(:CH15_SIX_OCLOCK)\n$game_switches[765] = true if r == :caught || r == :won\n$game_map.need_refresh = true')],
                  [se('Anim/HealBell', 40, 45)])], 'Followers/BRONZONG', 'down'),
         page(['Where the bell hung: a hook, and a ring of clean stone.'], cond={'switch': 765})]
@@ -958,7 +958,7 @@ GIRATINA = [
     # the tear is open; through it, the Cathedral nave, the candles, an altar step; something pulls it wider
     S('pbSEPlay("Mirror Crack", 90, 50) rescue nil'), S('pfm_flash(170, 176, 190, 12, 120)'), S('pfm_shake(3, 8, 20)'), {'wait': 20},
     # a shape like a shadow with a crown of ribs drags itself halfway through and turns its red eyes on you
-    MV(GIRA, [{'jump': [0, 0]}, 'wait 10', 'turn_down']), S('pbSEPlay("Cries/GIRATINA", 90, 90) rescue nil'),
+    MV(GIRA, [{'jump': [0, 0]}, 'wait 10', 'turn_down']), S('Pokemon.play_cry(:GIRATINA, 0, 90, 90) rescue nil'),
     S('pfm_flash(200, 30, 40, 8, 90)'), {'wait': 20},
     IF('(Prismfall::Bosses.wild_battle(:GIRATINA_DEPTHS) ? true : false)', [
         {'wait': 40},                                                             # it doesn't flee

@@ -329,13 +329,13 @@ events:
     move: fixed
     commands:
     - {script: "if $game_self_switches[[400, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Canal Salvager: Still can't believe there was an intact Glassfall Sliver resting\
-        \ in the silt under that bathysphere mooring!\"))\nelsif $bag.has?(:HM06)\n  pbMessage(_INTL(\"Canal Salvager: You've got a certified Dive suit! Want me\
-        \ to lower the winch over that deep canal pocket right beside the pier?\"))\n  if pbConfirmMessage(_INTL(\"Dive down to the Foundry Canal floor?\"))\n   \
-        \ pbSEPlay(\"Anim/Dive\", 85, 100) rescue nil\n    pbFadeOutIn { pbWait(0.35) }\n    pbMessage(_INTL(\"Down on the silt-dark canal floor, wedged inside a\
-        \ brass valve housing, something hums with Bleed-light...\"))\n    pbReceiveItem(:STARPIECE)\n    $game_self_switches[[400, @event_id, \"A\"]] = true\n  \
-        \  pbMessage(_INTL(\"You recovered a glittering Canal Floor Shard (Star Piece) and recorded the Glassfall Sliver reading in your log!\"))\n  end\nelse\n \
-        \ pbMessage(_INTL(\"Canal Salvager: Something glows down in that deep trench of the Foundry Canal, thirty feet under. Nobody can reach it without a Dive suit\
-        \ from the Bathysphere Works!\"))\nend"}
+        \ in the silt under that bathysphere mooring!\"))\nelsif $bag.has?(:HM06)\n  pbMessage(_INTL(\"Canal Salvager: You've got a certified Dive suit! Want me to\
+        \ lower the winch over that deep canal pocket right beside the pier?\"))\n  if pbConfirmMessage(_INTL(\"Dive down to the Foundry Canal floor?\"))\n    pbSEPlay(\"\
+        Anim/Dive\", 85, 100) rescue nil\n    pbFadeOutIn { pbWait(0.35) }\n    pbMessage(_INTL(\"Down on the silt-dark canal floor, wedged inside a brass valve housing,\
+        \ something hums with Bleed-light...\"))\n    pbReceiveItem(:STARPIECE)\n    $game_self_switches[[400, @event_id, \"A\"]] = true\n    pbMessage(_INTL(\"You\
+        \ recovered a glittering Canal Floor Shard (Star Piece) and recorded the Glassfall Sliver reading in your log!\"))\n  end\nelse\n  pbMessage(_INTL(\"Canal\
+        \ Salvager: Something glows down in that deep trench of the Foundry Canal, thirty feet under. Nobody can reach it without a Dive suit from the Bathysphere\
+        \ Works!\"))\nend"}
 - type: event
   name: Councillor Sallow
   at: [70, 12]
