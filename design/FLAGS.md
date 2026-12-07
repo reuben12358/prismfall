@@ -183,7 +183,7 @@ Story-side proposals still waiting on Narrative Systems: `:ch20_colors` (the PC'
 | S181 | CAMEO_SHELLY_DONE | "Lost in the Gossamer" complete (Ch3, after Gym 2) |
 | S182 | (retired 2026-12-06; was CAMEO_VENAM_DONE) | not set by anything; do not reuse |
 | S183 | CAMEO_GARRET_DONE | "Two Lucarios" complete |
-| S184 | CAMEO_MELIA_DONE | "What Are You For?" complete |
+| S184 | (retired 2026-12-06; was CAMEO_MELIA_DONE) | not set by anything; do not reuse |
 | S185 | (retired 2026-12-06; was CAMEO_ALEXANDRA_DONE) | not set by anything; do not reuse |
 | S186 | CAMEO_AMARIA_TITANIA_DONE | "Deliverer" complete |
 | S187 | CAMEO_SHIV_DONE | "Dreamwalker" complete |
