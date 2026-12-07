@@ -102,9 +102,9 @@ events:
         \\\\pf[DASK,neutral]Archseer Dask: This hall is where the Glass keeps its receipts. Every grave along those cloisters is a door you walked through and never\
         \ came back from.\"))\nPrismfall.checkpoint(false)\nif pbConfirmMessage(_INTL(\"Archseer Dask tilts his head. \\\"You could stay here, behind the Glass, where\
         \ nothing breaks anymore. Shall I close the door for you?\\\"\"))\n  pf_warn(\"Behind the Glass nothing breaks, and nothing leaves.\")\n  if pbConfirmMessageSerious(_INTL(\"\
-        Stay anyway?\"))\n    if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n      Prismfall.game_over(:GO_R_WELCOME_BEHIND)\n    else\n      pbMessage(_INTL(\"\
-        You stayed behind the Glass. It remembers those who stay perfectly, and forgets them a little more each day.\"))\n    end\n  else\n    pbMessage(_INTL(\"\\\
-        \\pf[DASK,smug]Archseer Dask: Wise. The Gilded King is watching through the northern glass anyway.\"))\n  end\nend"}
+        Stay anyway?\"))\n    if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n      pfm_go_behind\n      Prismfall.game_over(:GO_R_WELCOME_BEHIND)\n\
+        \    else\n      pbMessage(_INTL(\"You stayed behind the Glass. It remembers those who stay perfectly, and forgets them a little more each day.\"))\n    end\n\
+        \  else\n    pbMessage(_INTL(\"\\\\pf[DASK,smug]Archseer Dask: Wise. The Gilded King is watching through the northern glass anyway.\"))\n  end\nend"}
 - type: event
   name: Aurelius Mirror Window
   at: [14, 6]

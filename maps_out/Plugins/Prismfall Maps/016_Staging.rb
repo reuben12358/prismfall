@@ -104,6 +104,13 @@ EventHandlers.add(:on_enter_map, :prismfall_staging_tone,
   proc { |_old_map_id| PrismfallStaging.enter_map }
 )
 
+# A game over ends whatever scene was holding the screen black. The flag is not part of any save, so without this it
+# outlived the scene: after "Load last save" (or the next New Game) entering the map painted the screen black again,
+# over the save's own tone, and nothing lifted it. Found on 2026-12-06 recording the game-over clips back to back.
+EventHandlers.add(:prismfall_game_over, :prismfall_staging_black,
+  proc { |_id, _first| PrismfallStaging.black = false }
+)
+
 def pfm_flash(r = 255, g = 255, b = 255, dur = 8, alpha = 200); PrismfallStaging.flash(r, g, b, dur, alpha); return true; end
 def pfm_shake(power = 4, speed = 12, dur = 10);                  PrismfallStaging.shake(power, speed, dur);   return true; end
 

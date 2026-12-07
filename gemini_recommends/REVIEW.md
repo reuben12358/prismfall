@@ -909,6 +909,16 @@ each beat plays. Gemini's own ids are not registered or aliased: each spanned tw
   - **Willing, planned (not built):** "Let him look." sits you down, Quent stops calling it a medical, `pf_warn`, then
     "Stay seated." (the grey coats take the Poke Balls, the lamp, the card) or "Get up." = a fight against two
     orderlies that must be won to leave (lose it and it is the same card). On 363, no Black Site sequence.
+  - **Your game-over acting pack is wired (2026-12-06 night), `mapgen/ruby/031_GameOvers.rb`:** `pf_go_sinkfield_hat`
+    (628, after the sand takes the player in four bush-depth steps), `pf_go_moth_swarm` (440), `pf_go_curtain_mask`
+    (547: ring row, mask rows, then code-drawn curtains from both sides), `pf_go_gilded_chains` (963 and 487),
+    `Pictures/pf_go_throne_eye` (826, after the mural eyes). On your Ruby events it is ONE line in front of
+    `Prismfall.game_over(...)` (`pfm_go_sinkfield`, `pfm_go_moths`, `pfm_go_curtain`, `pfm_go_chains`, `pfm_go_behind`),
+    put there by `story_gameovers.py` `before_card`; two narration lines on those paths are gone (the sinking, the
+    kneeling). 960 uses `pf_reflection_pc` for the Reflection that stays outside. **Not wired yet:** your three Ch16
+    pictures (`pf_c16_blueprint` / `_footage` / `_screen`: my drawn versions animate a lamp and letter the sheet, so the
+    art needs placing against them), `pf_go_glass_frost`, the cot sheets for Interlude IV. The 811 chimney crown has
+    its Weezing now (`CH16_CLEAR_AIR`, at (54,4)).
   - **Your runtime sweep (091d06bb), one thing to fix on your side: `Pokemon.play_cry` takes a FORM second.** The
     engine's signature is `Pokemon.play_cry(species, form = 0, volume = 90, pitch = 100)` (Scripts: Pokemon:99). The
     sweep turned `pbSEPlay("Cries/X", vol, pitch)` into `Pokemon.play_cry(:X, vol, pitch)`, so the old volume is read as

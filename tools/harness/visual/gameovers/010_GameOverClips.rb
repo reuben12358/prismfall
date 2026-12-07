@@ -25,7 +25,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
     @reloaded = false; @titled = false; @quiet = true; @key = nil; @log_msgs = true; @after = 0
     @probing = false; @second_go = false; @probe_box = nil; @probe_pick = nil; @all_picks = []; @press_running = false
     class << self
-      attr_accessor :went_on
+      attr_accessor :went_on, :use_frame, :first_go, :battle_on_rec
       attr_accessor :warned                          # the WARNING boxes (pf_warn) seen before this game over
       attr_accessor :cmd_open
       attr_accessor :probing, :second_go, :probe_box, :probe_pick, :all_picks, :press_running
@@ -35,7 +35,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       def recording?; return !@rec.nil?; end
 
       def reset(key)
-        @key = key; @picks = []; @fallback = :last; @battle = :win; @go = nil; @rec_from = nil; @warned = []
+        @key = key; @picks = []; @fallback = :last; @battle = :win; @go = nil; @rec_from = nil; @warned = []; @battle_on_rec = nil
         @reloaded = false; @titled = false; @downs = 0; @use_once = false; @in_go = false; @in_cmd = false; @after = 0
         @probing = false; @second_go = false; @probe_box = nil; @probe_pick = nil; @all_picks = []; @press_running = false
         @went_on = nil; @cmd_open = nil
@@ -49,6 +49,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
         Dir.mkdir(@rec) if !Dir.exist?(@rec)
         @shots = 0
         @rec_from = nil                              # once: a reload that replays the same line must not start the clip over
+        if @battle_on_rec                            # the fights on the way there are won; this one is played
+          @battle = @battle_on_rec
+          @battle_on_rec = nil
+        end
         @last_press = DemoRun.frame
         DemoRun.log("rec on (#{@key}) at frame #{DemoRun.frame}")
       end
@@ -214,9 +218,15 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       def trigger?(button)
         if button == Input::USE && DemoRun.auto
           if GoCap.use_once
+            # the press lasts one whole frame, as a key does: a map's parallel event that polls USE (the Center
+            # lounges) used to take a one-call press before Scene_Map saw it, and the bench never answered
+            GoCap.use_frame ||= Graphics.frame_count
+            if Graphics.frame_count == GoCap.use_frame
+              GoCap.last_press = DemoRun.frame
+              return true
+            end
             GoCap.use_once = false
-            GoCap.last_press = DemoRun.frame
-            return true
+            GoCap.use_frame = nil
           end
           talking = GoCap.in_go || GoCap.in_cmd || ($game_temp && ($game_temp.message_window_showing || $game_temp.in_battle))
           talking ||= GoCap.press_running && $game_system && $game_system.map_interpreter.running?   # a movie's own captions
@@ -560,6 +570,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
           f += g_run(900, 1) { g_idle? } if !(last && exact && !bump)
           return true if $game_map.map_id != map0 || g_over?
           if $game_player.x == x0 && $game_player.y == y0
+            log("g_go #{tx},#{ty}: step #{d} from #{x0},#{y0} did not move (try #{tries + 1}; plan #{dirs.inspect} face #{face.inspect})") if tries < 2
             ok = false
             break
           end
@@ -570,7 +581,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
         end
         if !ok
           tries += 1
-          return false if tries > 12
+          if tries > 12
+            log("g_go #{tx},#{ty}: gave up at #{$game_player.x},#{$game_player.y} on #{$game_map.map_id}")
+            return false
+          end
           next
         end
         if how == :use
@@ -583,6 +597,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
           GoCap.use_once = true
           f += g_run(90, 3) { $game_system.map_interpreter.running? || $game_temp.message_window_showing }
           GoCap.use_once = false
+          GoCap.use_frame = nil
           return $game_system.map_interpreter.running? || $game_temp.message_window_showing
         end
         $game_player.move_generic(face) if bump
@@ -619,6 +634,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       GoCap.use_once = true
       g_run(90, 3) { $game_system.map_interpreter.running? || $game_temp.message_window_showing }
       GoCap.use_once = false
+      GoCap.use_frame = nil
       return $game_system.map_interpreter.running? || $game_temp.message_window_showing
     end
 
@@ -678,17 +694,27 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
     # answer the clip did not plan (so not the fatal one), and say whether the player is free or dies again at once.
     def g_probe(key)
       GoCap.rec_stop
+      GoCap.first_go = GoCap.go
       GoCap.probing = true
       GoCap.fallback = :first
+      GoCap.battle = :win                                        # the probe is not there to lose fights (a played loss whited it out)
       self.auto = true
       # Scene_Map#main clears this after its loop; this harness drives update itself, so the flag from the game over
       # was still set and the first probes were sent to the title on their second frame
       $game_temp.title_screen_calling = false
       f = g_run(2400, 120) { GoCap.second_go || (!$game_system.map_interpreter.running? && !$game_temp.message_window_showing) }
       it = $game_system.map_interpreter
-      verdict = GoCap.second_go ? "DEATH LOOP: the same game over again" : (it.running? ? "still in the event after #{f} frames" : "free")
+      again = GoCap.second_go && GoCap.go == GoCap.first_go
+      verdict = if again then "DEATH LOOP: the same game over again"
+                elsif GoCap.second_go then "free (the probe played on, chose badly again and reached #{GoCap.go.inspect}: a different game over)"
+                else (it.running? ? "still in the event after #{f} frames" : "free")
+                end
+      t = $game_screen.tone
+      dark = (t.red <= -200 && t.green <= -200 && t.blue <= -200)
       log("RESULT #{key} after reload: #{verdict}; first choice offered=#{GoCap.probe_box.inspect} answered=#{GoCap.probe_pick.inspect} " \
-          "map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y} frames=#{f}")
+          "map=#{$game_map.map_id} pos=#{$game_player.x},#{$game_player.y} frames=#{f} " \
+          "screen=#{dark ? 'BLACK' : 'lit'} tone=#{t.red.round},#{t.green.round},#{t.blue.round} held_black=#{PrismfallStaging.black?} " \
+          "player_opacity=#{$game_player.opacity}")
     rescue StandardError => e
       log("RESULT #{key} after reload: probe error #{e.class}: #{e.message[0, 120]}")
     ensure
@@ -852,6 +878,17 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
     end
 
 
+    # Not a game over: the Galarian Weezing in the chimney mouth on 811 (GO_KEYS=check_clear_air). Up the ladder, USE.
+    def go_check_clear_air
+      g_new(811, 54, 13, 8, level: 70, badges: 15)
+      g_settle(1500)
+      ok = g_go(54, 4, :use, 6000)
+      g_run(6000, 5) { g_idle? }
+      w = $game_map.events.values.find { |e| e.x == 54 && e.y == 4 }
+      log("RESULT check_clear_air: reached=#{ok} #{g_state} event=#{w ? w.name : 'NONE'} selfA=#{w ? $game_self_switches[[811, w.id, 'A']] : '?'} " \
+          "seen=#{$player.seen?(:WEEZING)} party=#{$player.party.map { |p| "#{p.species}#{p.form > 0 ? "_#{p.form}" : ''}" }.join(',')}")
+    end
+
     # Ch17. 425 the second barricade, rebuilt (it was cut for a day): walk into the gap; the courier; "Pull free."; the
     # WARNING; "Stand between them."; Renn and Bray (auto-won: it changes nothing); the surge; the rifle.
     def go_into_the_line
@@ -936,6 +973,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       end
       o2 = g_ev("Offer 2 (walkway)")
       raise "220's 'Offer 2 (walkway)' is event #{o2 ? o2.id : 'nil'}, not 42: fix the self switch above" if !o2 || o2.id != 42
+      # by hand: the chain save was written inside Chapter 6's last scene, and loading it away from that map leaves the
+      # "a message is showing" flag set with no message (nothing on Mirefen answers USE). Cleared here; logged.
+      log("RESULT sweet_tooth start flags: message_window_showing=#{$game_temp.message_window_showing} run=#{$game_system.map_interpreter.running?}")
+      $game_temp.message_window_showing = false if !$game_system.map_interpreter.running?
       g_settle(4000)
       GoCap.picks = ["Take it.", "Take it."]
       GoCap.fallback = :last
@@ -1011,6 +1052,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       log("RESULT #{GoCap.key} at the Center: CH11_STEP=#{g_v('CH11_STEP')} #{g_state}")
       GoCap.picks = picks
       g_go(3, 11, :use, 9000)                                    # "Rest here tonight.": the night, the checkpoint
+      log("RESULT #{GoCap.key} at the bench: #{g_state} picks left=#{GoCap.picks.inspect}")
     end
 
     def go_thin_ice
@@ -1023,7 +1065,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
       g_thaw(["Rest here tonight.", "Pull Tage off the platform", "Fight it now.", "Fight it."])
       GoCap.rec_from = "That's not a Pokémon, that's WEATHER"
       GoCap.cut_battles = true
-      GoCap.battle = :play_then_lose
+      GoCap.battle_on_rec = :play_then_lose                      # the Directorate pair on the way is won; Kyogre is not
       g_finish(:GO_WEATHER, 90000)
     end
 

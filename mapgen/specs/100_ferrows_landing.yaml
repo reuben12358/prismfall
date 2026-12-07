@@ -287,15 +287,41 @@ events:
       - choices: [I'm staying., I want to go back.]
         branches:
         - ['\pf[EDDA,happy,,Captain Edda]Edda: Thought so. Go on. Mind the gap.']
-        - - &id001 {script: pf_warn("The Dovetail is casting off. No other ferry crosses before the Festival.")}
+        - - {script: pf_warn("The Dovetail is casting off. No other ferry crosses before the Festival.")}
           - '\pf[EDDA,neutral,,Captain Edda]Edda: ...You sure? I''ll ask once more, because nobody asked her. Once I cast off, that''s it.'
           - choices: [I'm staying., Take me back.]
             branches:
             - ['\pf[EDDA,happy,,Captain Edda]Edda: Good. Stars. Don''t frighten an old woman.']
             - - '\pf[EDDA,sad,,Captain Edda]Edda: Right. Get aboard, then.'
-              - tone: [-255, -255, -255, 0, 30]
+              - move:
+                  who: player
+                  route:
+                  - through_on
+                  - {speed: 3}
+                  - down
+                  - down
+                  - down
+                  - {opacity: 0}
+                  wait: true
+              - move:
+                  who: Captain Edda
+                  route:
+                  - through_on
+                  - turn_left
+                  - wait 10
+                  - {speed: 3}
+                  - down
+                  - {opacity: 0}
+                  wait: true
               - {script: 'pbSEPlay("Ferry Foghorn", 90, 100) rescue nil'}
+              - {wait: 50}
+              - raw:
+                - 203
+                - [2, 5, 2]
               - {wait: 70}
+              - tone: [-255, -255, -255, 0, 60]
+              - {wait: 70}
+              - {script: $game_player.opacity = 255; $game_player.through = false}
               - {script: 'Prismfall.game_over(:GO_HOMEWARD)'}
             cancel: 0
         cancel: 0
@@ -315,15 +341,41 @@ events:
       - choices: [I'm staying., I want to go back.]
         branches:
         - ['\pf[EDDA,happy,,Captain Edda]Edda: Thought so. Go on. Mind the gap.']
-        - - *id001
+        - - {script: pf_warn("The Dovetail is casting off. No other ferry crosses before the Festival.")}
           - '\pf[EDDA,neutral,,Captain Edda]Edda: ...You sure? I''ll ask once more, because nobody asked her. Once I cast off, that''s it.'
           - choices: [I'm staying., Take me back.]
             branches:
             - ['\pf[EDDA,happy,,Captain Edda]Edda: Good. Stars. Don''t frighten an old woman.']
             - - '\pf[EDDA,sad,,Captain Edda]Edda: Right. Get aboard, then.'
-              - tone: [-255, -255, -255, 0, 30]
+              - move:
+                  who: player
+                  route:
+                  - through_on
+                  - {speed: 3}
+                  - down
+                  - down
+                  - down
+                  - {opacity: 0}
+                  wait: true
+              - move:
+                  who: Captain Edda
+                  route:
+                  - through_on
+                  - turn_left
+                  - wait 10
+                  - {speed: 3}
+                  - down
+                  - {opacity: 0}
+                  wait: true
               - {script: 'pbSEPlay("Ferry Foghorn", 90, 100) rescue nil'}
+              - {wait: 50}
+              - raw:
+                - 203
+                - [2, 5, 2]
               - {wait: 70}
+              - tone: [-255, -255, -255, 0, 60]
+              - {wait: 70}
+              - {script: $game_player.opacity = 255; $game_player.through = false}
               - {script: 'Prismfall.game_over(:GO_HOMEWARD)'}
             cancel: 0
         cancel: 0
@@ -343,15 +395,41 @@ events:
       - choices: [I'm staying., I want to go back.]
         branches:
         - ['\pf[EDDA,happy,,Captain Edda]Edda: Thought so. Go on. Mind the gap.']
-        - - *id001
+        - - {script: pf_warn("The Dovetail is casting off. No other ferry crosses before the Festival.")}
           - '\pf[EDDA,neutral,,Captain Edda]Edda: ...You sure? I''ll ask once more, because nobody asked her. Once I cast off, that''s it.'
           - choices: [I'm staying., Take me back.]
             branches:
             - ['\pf[EDDA,happy,,Captain Edda]Edda: Good. Stars. Don''t frighten an old woman.']
             - - '\pf[EDDA,sad,,Captain Edda]Edda: Right. Get aboard, then.'
-              - tone: [-255, -255, -255, 0, 30]
+              - move:
+                  who: player
+                  route:
+                  - through_on
+                  - {speed: 3}
+                  - down
+                  - down
+                  - down
+                  - {opacity: 0}
+                  wait: true
+              - move:
+                  who: Captain Edda
+                  route:
+                  - through_on
+                  - turn_left
+                  - wait 10
+                  - {speed: 3}
+                  - down
+                  - {opacity: 0}
+                  wait: true
               - {script: 'pbSEPlay("Ferry Foghorn", 90, 100) rescue nil'}
+              - {wait: 50}
+              - raw:
+                - 203
+                - [2, 5, 2]
               - {wait: 70}
+              - tone: [-255, -255, -255, 0, 60]
+              - {wait: 70}
+              - {script: $game_player.opacity = 255; $game_player.through = false}
               - {script: 'Prismfall.game_over(:GO_HOMEWARD)'}
             cancel: 0
         cancel: 0
@@ -777,7 +855,7 @@ events:
   pages:
   - commands:
     - if: '!pfm?(:wenna_tart)'
-      then: &id002
+      then: &id001
       - '\pf[WENNA,happy]Wenna: Tarts! Bramble tarts! Last of the— oh. You came off the ferry.'
       - '\pf[WENNA,shocked]Wenna: You''re the one Imelda''s been pacing about. Look at you. You''re a coat hanger with a bag.'
       - '\pf[WENNA,happy]Wenna: Eat this. No, don''t pay me. Eat it where I can see you.'
@@ -794,7 +872,7 @@ events:
     graphic: {sprite: NPC 19, dir: down}
   - commands:
     - if: '!pfm?(:wenna_tart)'
-      then: *id002
+      then: *id001
       else: ['\pf[WENNA,happy]Wenna: She named your little group? Of course she did. She named the kettle.']
     trigger: action
     move: fixed
@@ -802,7 +880,7 @@ events:
     cond: {switch: CH1_STARTER_GOT}
   - commands:
     - if: '!pfm?(:wenna_tart)'
-      then: *id002
+      then: *id001
     - if: '!$game_self_switches[[523, 0, ''BISCUIT'']]'
       then:
       - (Biscuit hops off your head and into Wenna's apron pocket. He rattles.)

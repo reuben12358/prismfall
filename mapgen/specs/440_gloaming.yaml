@@ -420,11 +420,11 @@ events:
         ))\nPrismfall.checkpoint(false)\nc = pbMessage(_INTL(\"What will you do?\"), [_INTL(\"Buy it.\"), _INTL(\"Ask what it costs.\"), _INTL(\"Walk on.\")], 3)\n\
         if c == 0\n  $game_screen.start_flash(Color.new(255, 215, 115, 130), 18) rescue nil\n  pbMessage(_INTL(\"Moth Vendor: Lovely. No need to ask the price. You'll\
         \ pay it either way.\"))\n  c2 = pbMessage(_INTL(\"The glass jar glows warmly in her palm.\"), [_INTL(\"Take the jar.\"), _INTL(\"Ask the price first.\")],\
-        \ 2)\n  if c2 == 0\n    if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n      Prismfall.game_over(:GO_FAIR_BARGAIN)\n    else\n      pbMessage(_INTL(\"\
-        GAME OVER — The price was your name. You are very happy now, as a lantern-moth, and you will glow at every dusk.\"))\n    end\n  else\n    pbMessage(_INTL(\"\
-        Moth Vendor: Oh, you've been talking to HER. Your name, sweetheart. Just your name. ...No? Then no.\"))\n  end\nelsif c == 1\n  pbMessage(_INTL(\"Moth Vendor:\
-        \ Oh, you've been talking to HER. Your name, sweetheart. Just your name. ...No? Then no.\"))\nelse\n  pbMessage(_INTL(\"Moth Vendor: Wise little walker. The\
-        \ jar will keep.\"))\nend"}
+        \ 2)\n  if c2 == 0\n    if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n      pfm_go_moths\n      Prismfall.game_over(:GO_FAIR_BARGAIN)\n   \
+        \ else\n      pbMessage(_INTL(\"GAME OVER — The price was your name. You are very happy now, as a lantern-moth, and you will glow at every dusk.\"))\n   \
+        \ end\n  else\n    pbMessage(_INTL(\"Moth Vendor: Oh, you've been talking to HER. Your name, sweetheart. Just your name. ...No? Then no.\"))\n  end\nelsif\
+        \ c == 1\n  pbMessage(_INTL(\"Moth Vendor: Oh, you've been talking to HER. Your name, sweetheart. Just your name. ...No? Then no.\"))\nelse\n  pbMessage(_INTL(\"\
+        Moth Vendor: Wise little walker. The jar will keep.\"))\nend"}
 - type: event
   name: Dusk-Honey Vendor
   at: [28, 41]

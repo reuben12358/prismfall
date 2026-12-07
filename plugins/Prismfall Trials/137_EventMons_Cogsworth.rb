@@ -4,8 +4,8 @@
 # The map events are mapgen/layouts/story_ch16.py:
 #   CH16_LUGNUT       Varoom "Lugnut", the Nadir mechanic's gift in the Workers' Canteen (407)
 #   CH16_TORCH        Heatmor "Torch", at the Durant mound in the Slagglass (801)
-# Not registered yet: Galarian Weezing "Clear Air" (the tallest chimney of the Smokestack Parade, 811): the map has
-# no chimney-top to stand on; it is asked for in mapgen/REFINE_QUEUE.md.
+#   CH16_CLEAR_AIR    Galarian Weezing "Clear Air", in the mouth of the tallest chimney of the Smokestack Parade
+#                     (811; Gemini built the chimney crown and its service ladder on 2026-12-06)
 #===============================================================================
 em = Prismfall::EventMons
 
@@ -17,3 +17,7 @@ em.register(:CH16_TORCH, { :species => :HEATMOR, :level => 67, :ability => :FLAS
   :nickname => "Torch", :field => :WASTELAND, :can_run => true, :catchable => true,
   :map => 801, :where => "the Slagglass, on the Slag Mesa", :trigger => "Interrupt it at the Durant mound",
   :why => "It is eating the colony one at a time, very politely" })
+em.register(:CH16_CLEAR_AIR, { :species => :WEEZING, :form => 1, :level => 67, :ability => :NEUTRALIZINGGAS, :kind => :battle, :chapter => 16,
+  :nickname => "Clear Air", :can_run => true, :catchable => true,
+  :map => 811, :where => "the tallest chimney of the Smokestack Parade", :trigger => "Climb the service ladder to the chimney's mouth",
+  :why => "It breathes the smoke in and breathes clean air out. Nobody in Cogsworth has noticed" })

@@ -260,6 +260,7 @@ THRONE_END = [
     {'wait': 20},
     se('Door exit', 100, 50), S('pfm_shake(5, 10, 16)'), {'wait': 24},                         # the Sun Court seals
     se('Door exit', 100, 44), S('pfm_shake(6, 10, 20)'), {'wait': 30},
+    S('pfm_throne_eye'),                                            # Gemini's Sovereign Eye, over the whole court
     S('pfm_tone(255, 210, 110, 0, 50)'), {'wait': 60},                                          # gold fills the room
     S('pfm_throne_eyes_off'),
     S('Prismfall.game_over(:GO_THE_THRONE)')]
@@ -493,6 +494,168 @@ def warnings_pass():
     print('map 960: %d scripts: the WARNING is its own box' % edit_scripts(_spec(960), 960, dask))
 
 
+# ================================================================================ the consequence, played
+# Reuben's second rule: the card comes after what the choice did has been SEEN. restage_fatal swaps the commands of the
+# branch that calls Prismfall.game_over(:key) for fn(old branch); the words that were there stay where fn keeps them.
+def restage_fatal(mid, key, fn):
+    fname = _spec(mid)
+    path = os.path.join(SL.HERE, 'specs', fname)
+    chunks = open(path, encoding='utf-8').read().split('\n---\n')
+    def calls(cmds):
+        return any(isinstance(c, dict) and (key in str(c.get('script')) or any(calls(c.get(k)) for k in ('then', 'else')))
+                   for c in cmds or [])
+    def walk(cmds, hits):
+        out = []
+        for c in cmds or []:
+            if isinstance(c, dict):
+                c = dict(c)
+                for k in ('then', 'else'):
+                    if k in c: c[k] = walk(c[k], hits)
+                if 'branches' in c:
+                    bs = []
+                    for b in c['branches']:
+                        if calls(b):
+                            new = fn(copy.deepcopy(b))
+                            if new != b: hits.append(1)
+                            bs.append(new)
+                        else:
+                            bs.append(walk(b, hits))
+                    c['branches'] = bs
+            out.append(c)
+        return out
+    for i, chunk in enumerate(chunks):
+        doc = yaml.safe_load(chunk)
+        if not doc or doc.get('id') != mid: continue
+        evs, hits = doc.get('events') or [], []
+        for e in evs:
+            if 'pages' in e and key in yaml.safe_dump(e['pages'], allow_unicode=True):
+                e['pages'] = [dict(p, commands=walk(p.get('commands'), hits)) if p.get('commands') else p for p in e['pages']]
+        if hits:
+            lines = chunk.split('\n')
+            k = max(j for j, l in enumerate(lines) if l.startswith('events:'))
+            chunks[i] = SL._events_chunk(lines, k, evs, i == len(chunks) - 1)
+            open(path, 'w', encoding='utf-8').write('\n---\n'.join(chunks))
+        return len(hits)
+    raise SystemExit('story_gameovers: no map %d in %s' % (mid, fname))
+
+
+def homeward(old):
+    """100 the pier, GO_HOMEWARD: you walk down the pier and aboard, Edda after you; the horn; the camera goes south
+    with the boat until the Landing's lamps are off the top of the screen"""
+    said = [c for c in old if isinstance(c, str)][:1]                                    # "Right. Get aboard, then."
+    return said + [
+        MV('player', ['through_on', {'speed': 3}, 'down', 'down', 'down', {'opacity': 0}]),
+        MV('Captain Edda', ['through_on', 'turn_left', 'wait 10', {'speed': 3}, 'down', {'opacity': 0}]),
+        se('Ferry Foghorn', 90, 100), {'wait': 50},
+        {'raw': [203, [2, 5, 2]]}, {'wait': 70},                                         # scroll south, slowly
+        {'tone': [-255, -255, -255, 0, 60]}, {'wait': 70},
+        S('$game_player.opacity = 255; $game_player.through = false'),
+        S('Prismfall.game_over(:GO_HOMEWARD)')]
+
+
+def sweet_tooth(old):
+    """220 the Center steps, GO_SWEET_TOOTH: the third sweet. The world goes soft and pink; Mother Gutter and her Muk come
+    up from the barge to collect, as they do when you refuse, and this time you walk to them"""
+    return [
+        S('$game_variables[@@SWEETROT_TAKEN] += 1'),
+        se('GUI storage pick up', 70, 125), S('pf_emote(:player, :heart)'), {'wait': 36},
+        S('pfm_tone(110, 50, 80, 0, 50)'), {'wait': 50},
+        N('Sweet Vendor', "There. Isn't that better? Everybody's so much better."),
+        MV('Mother Gutter', [{'opacity': 255}, 'turn_right'], wait=False),
+        MV('Muk (barge)', [{'opacity': 255}, 'step_anime_on']),
+        MV('Mother Gutter', [{'speed': 2}, 'up'], wait=False), MV('Muk (barge)', [{'speed': 2}, 'up']),
+        N('Mother Gutter', "Three. There's a good dear. Peaches has kept you a seat."),
+        MV('player', ['through_on', 'turn_left', 'wait 12', {'speed': 2}, 'left', {'opacity': 170}, 'left', {'opacity': 90},
+                      'left', {'opacity': 0}]),
+        S('pfm_tone(255, 220, 230, 0, 60)'), {'wait': 64},
+        S('$game_player.opacity = 255; $game_player.through = false'),
+        S('Prismfall.game_over(:GO_SWEET_TOOTH)')]
+
+
+# Gemini's Ruby events: the played consequence is one or two lines put in front of the card, and the narrated sentence
+# that used to stand for it goes ({map: (key, lines before the card, text of a narration line to drop)}).
+BEFORE_CARD = {
+    628: ('GO_SINKFIELD', ['pfm_go_sinkfield'], 'Your foot goes in to the ankle.'),
+    440: ('GO_FAIR_BARGAIN', ['pfm_go_moths'], None),
+    547: ('GO_CURTAIN_CALL', ['pfm_go_curtain'], None),
+    963: ('GO_R_KNEEL', ['pfm_go_chains'], None),
+    487: ('GO_EARLY_CROWN', ['pbSEPlay("Mining ping", 90, 60) rescue nil', 'pfm_flash(255, 240, 200, 10, 200)', 'pfm_go_chains'], None),
+    960: ('GO_R_WELCOME_BEHIND', ['pfm_go_behind'], None)}
+KNEEL_OLD = 'pbMessage(_INTL("(You drop to one knee and lay the Crown on the gold flagstones. His smile widens, neither cruel nor kind: a collector closing a velvet box.)"))'
+KNEEL_NEW = ('$game_player.instance_variable_set(:@bush_depth, 10)   # one knee\n%spbSEPlay("GUI storage put down", 80, 70) rescue nil   # the Crown, on the gold flagstones\n'
+             '%spbWait(0.9)')
+
+
+def before_card(mid):
+    key, lines, drop = BEFORE_CARD[mid]
+    def fn(sc):
+        call = 'Prismfall.game_over(:%s)' % key
+        if call not in sc or lines[-1] in sc: return None
+        out = []
+        for l in sc.split('\n'):
+            if drop and drop in l: continue
+            if call in l:
+                ind = l[:len(l) - len(l.lstrip())]
+                out += [ind + x for x in lines]
+            out.append(l)
+        t = '\n'.join(out)
+        if mid == 963 and KNEEL_OLD in t:
+            i = t.index(KNEEL_OLD); j = t.rfind('\n', 0, i) + 1
+            t = t.replace(KNEEL_OLD, KNEEL_NEW % (t[j:i], t[j:i]))
+        return t
+    return edit_scripts(_spec(mid), mid, fn)
+
+
+def pull_the_nail(old):
+    """265 the Old Aurel Shafts, GO_PULL_THE_NAIL: you take the Splitter up the Wardens' stair, and the shafts see what
+    it does from underneath (Sable: "don't be standing under the gallery"). Teo is the one left standing there."""
+    return [
+        se('GUI storage pick up', 80, 80),
+        "Sable: Good. Up the gallery stair, sweetling. I'll be somewhere else.",
+        MV('Sable (shafts)', ['through_on', 'right', 'right', 'right', {'opacity': 128}, 'right', {'opacity': 0}]),
+        MV('player', ['through_on', {'speed': 3}, 'up', 'up', {'opacity': 170}, 'up', {'opacity': 80}, 'up', {'opacity': 0}]),
+        {'wait': 30},
+        MV('Teo (shafts)', ['turn_up', {'jump': [0, 0]}]),
+        "Teo: \\PN? That's the Wardens' stair. \\PN!",
+        {'wait': 40},
+        se('Mining ping', 90, 150), {'wait': 24}, se('Mining ping', 90, 170), {'wait': 30},      # far above: the Splitter, singing
+        S('pbSEPlay("Glass Shatter Burst", 100, 70)\npfm_flash(255, 255, 255, 20, 255)'), {'wait': 20},
+        S('pbSEPlay("Anim/Earth4", 100, 60)\npfm_shake(7, 14, 50)'),
+        MV('Ore cart 1', [{'jump': [0, 0]}], wait=False), MV('Ore cart 2', [{'jump': [0, 0]}], wait=False),
+        MV('Teo (shafts)', ['turn_up', {'jump': [0, 0]}, 'wait 6', {'jump': [0, 0]}]),
+        S('3.times { pbSEPlay("Rock Smash", 90, 70); pfm_shake(6, 16, 10); pbWait(0.35) }'),
+        S('pfm_tone(-120, -120, -110, 0, 30)'), {'wait': 30},
+        'Teo: The gallery—',
+        S('pfm_fade_out(20)'), {'wait': 30},
+        S('$game_player.opacity = 255; $game_player.through = false'),
+        S('Prismfall.game_over(:GO_PULL_THE_NAIL)')]
+
+
+THREE = ['Okidogi (Sweetrot Collar)', 'Munkidori (Sweetrot Collar)', 'Fezandipiti (Sweetrot Collar)']
+
+
+def loyal(old):
+    """708 the Bride Grove, GO_LOYAL: you take the Three's side, and they let you do the fighting: the Ogre, alone, with
+    no way to catch her (it may be lost). Then the chain goes round you too: the pageant never said what the heroes
+    wanted. Gemini's proposal: a betrayal fight; Juno does not fight you here, she is the one shouting."""
+    return [
+        MV('player', ['left']), {'wait': 20},
+        "Juno: \\PN, no— LOOK at her! She's the one who's frightened!",
+        S('Pokemon.play_cry(:OGERPON) rescue nil'),
+        S('setBattleRule("canLose")\nsetBattleRule("disablePokeBalls")\nWildBattle.start(:OGERPON, 50)'),
+        # she is down, or you are: the heroes of the story do not need either of you now
+        *[MV(n, [{'jump': [0, 0]}], wait=False) for n in THREE], {'wait': 20},
+        S('Pokemon.play_cry(:OKIDOGI, 0, 90, 90) rescue nil'), {'wait': 16},
+        S('Pokemon.play_cry(:FEZANDIPITI, 0, 90, 110) rescue nil'), {'wait': 16},
+        se('Anim/HealBell', 60, 60), S('pfm_tone(80, 20, 60, 0, 50)'), {'wait': 40},            # the chain, pink going violet
+        MV('player', ['dir_fix_on', {'jump': [0, 0]}, 'wait 6', {'jump': [0, 0]}, 'dir_fix_off']),
+        S('pbSEPlay("Crowd gasp", 80, 130)'),
+        'Juno: \\PN! Let go of them! LET GO—',
+        S('pfm_tone(120, -40, 140, 0, 40)'), {'wait': 50},
+        S('pfm_fade_out(30)'), {'wait': 30},
+        S('Prismfall.game_over(:GO_LOYAL)')]
+
+
 def orchard_juno_pages():
     """Juno's pages with the offer re-ordered and the glass staged; the words are untouched."""
     e = next(e for e in spec_events(ORCHARD, 522) if e.get('name') == 'Juno')
@@ -661,6 +824,11 @@ def main():
     print('map 363: %d events changed (GO_WILLING: sit, the WARNING, stay seated or fight your way up)'
           % SL.set_pages(GALLERIES, 363, RAID, willing_pages(), TAG))
     warnings_pass()
+    for mid, key, fn in ((100, 'GO_HOMEWARD', homeward), (220, 'GO_SWEET_TOOTH', sweet_tooth),
+                         (265, 'GO_PULL_THE_NAIL', pull_the_nail), (708, 'GO_LOYAL', loyal)):
+        print('map %d: %d fatal branches restaged (%s)' % (mid, restage_fatal(mid, key, fn), key))
+    for mid in BEFORE_CARD:
+        print('map %d: %d scripts play the consequence before the card (%s)' % (mid, before_card(mid), BEFORE_CARD[mid][0]))
     for mid, anchor in CHECKPOINT_BEFORE:
         f = glob.glob(os.path.join(SL.HERE, 'specs', '%d_*.yaml' % mid))
         if len(f) != 1: raise SystemExit('story_gameovers: %d spec files for map %d' % (len(f), mid))

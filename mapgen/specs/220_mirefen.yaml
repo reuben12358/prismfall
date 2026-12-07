@@ -358,11 +358,54 @@ events:
           - choices: [Take it., No.]
             branches:
             - - {script: '$game_variables[@@SWEETROT_TAKEN] += 1'}
-              - {script: 'pf_emote(:player, :heart)
-
-                  pfm_tone(110, 50, 80, 0, 50)'}
-              - {wait: 40}
+              - {script: 'pbSEPlay("GUI storage pick up", 70, 125) rescue nil'}
+              - {script: 'pf_emote(:player, :heart)'}
+              - {wait: 36}
+              - {script: 'pfm_tone(110, 50, 80, 0, 50)'}
+              - {wait: 50}
+              - 'Sweet Vendor: There. Isn''t that better? Everybody''s so much better.'
+              - move:
+                  who: Mother Gutter
+                  route:
+                  - {opacity: 255}
+                  - turn_right
+                  wait: false
+              - move:
+                  who: Muk (barge)
+                  route:
+                  - {opacity: 255}
+                  - step_anime_on
+                  wait: true
+              - move:
+                  who: Mother Gutter
+                  route:
+                  - {speed: 2}
+                  - up
+                  wait: false
+              - move:
+                  who: Muk (barge)
+                  route:
+                  - {speed: 2}
+                  - up
+                  wait: true
+              - 'Mother Gutter: Three. There''s a good dear. Peaches has kept you a seat.'
+              - move:
+                  who: player
+                  route:
+                  - through_on
+                  - turn_left
+                  - wait 12
+                  - {speed: 2}
+                  - left
+                  - {opacity: 170}
+                  - left
+                  - {opacity: 90}
+                  - left
+                  - {opacity: 0}
+                  wait: true
               - {script: 'pfm_tone(255, 220, 230, 0, 60)'}
+              - {wait: 64}
+              - {script: $game_player.opacity = 255; $game_player.through = false}
               - {script: 'Prismfall.game_over(:GO_SWEET_TOOTH)'}
             - - 'Sweet Vendor: Mother Gutter will be so disappointed.'
               - move: &id001

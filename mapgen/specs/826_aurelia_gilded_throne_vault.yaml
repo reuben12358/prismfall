@@ -219,6 +219,7 @@ events:
             - {script: 'pbSEPlay("Door exit", 100, 44) rescue nil'}
             - {script: 'pfm_shake(6, 10, 20)'}
             - {wait: 30}
+            - {script: pfm_throne_eye}
             - {script: 'pfm_tone(255, 210, 110, 0, 50)'}
             - {wait: 60}
             - {script: pfm_throne_eyes_off}

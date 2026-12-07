@@ -712,6 +712,14 @@ LIFT = [
 # the Slagglass: a Heatmor at a Durant mound, eating the colony one at a time, very politely; Durant cries from inside
 # the mound (Gemini's event printed this as a bracketed box and started a plain wild battle)
 TORCH = 'Heatmor "Torch" (Slagglass Static)'
+# 811, the tallest chimney (Gemini's Stack 5 crown, ladder landing at (53,7) / (54,7)): the Weezing in its mouth
+WEEZING_811 = 'Galarian Weezing "Clear Air" (chimney mouth)'      # (CLEAR_AIR is the broadcast scene's command list)
+def events_811():
+    return [at(ev(WEEZING_811,
+                  page([se('Anim/Wind8', 60, 70), S('Pokemon.play_cry(:WEEZING, 1, 80, 90) rescue nil'), {'wait': 16},
+                        IF('((r = pf_event_battle(:CH16_CLEAR_AIR)) == :caught || r == :won)', [{'selfswitch': ['A', True]}])],
+                       'Followers/WEEZING_1', 'down', step=True),
+                  page([], cond={'self': 'A'}, through=True)), 54, 4)]
 TORCH_PAGES = [
     page([S('Pokemon.play_cry(:DURANT, 0, 70, 120) rescue nil'), {'wait': 14}, S('Pokemon.play_cry(:DURANT, 0, 50, 135) rescue nil'), {'wait': 20},
           MV(TORCH, [{'jump': [0, 0]}, 'wait 6']), S("pfm_face('%s', :player)" % TORCH), S('Pokemon.play_cry(:HEATMOR, 0, 80, 100) rescue nil'), {'wait': 16},
@@ -793,7 +801,7 @@ def main():
                 raise SystemExit('story_ch16: no event %r on map %d' % (name, mid))
             print('map %d: %-36s %d changed' % (mid, name, n))
     for mid, evs in ((400, events_400()), (407, events_407()), (403, events_403()), (404, events_404()), (405, events_405()), (406, events_406()),
-                     (223, events_223()), (220, events_220()), (409, events_409()), (363, events_363())):
+                     (223, events_223()), (220, events_220()), (409, events_409()), (363, events_363()), (811, events_811())):
         print('map %d: %d events' % (mid, SL.patch(FILES[mid], mid, evs, None, TAG)))
     sets(400, dict({'Unity Rally Trigger %d' % x: OFF_STREET for x in (43, 44, 45)},
                    **{'Rook Calder (Canteen)': OFF_STREET, 'Nadir Mechanic (Varoom Gift)': OFF_STREET, 'Varoom Lugnut': OFF_STREET}))

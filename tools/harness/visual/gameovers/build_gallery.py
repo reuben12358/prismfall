@@ -43,10 +43,24 @@ NOTES = {
                   "close, the Gilded King's eyes open over the murals, the court seals).",
     'FINE_PRINT': "Kept in the 2026-12-06 review (it already had Calla's glance, a second confirm, the photograph and "
                   "Voss at the door). The second confirm is the WARNING box now.",
-    'SWEET_TOOTH': "Not recorded yet: the clip's hand-built start leaves a message flag set on Mirefen and the vendor "
-                   "cannot be spoken to. The trigger itself is untested.",
-    'THIN_ICE': "Not recorded yet: the clip's route from the Rimeholt Center to the Lattice is out of date.",
-    'WEATHER': "Not recorded yet: same route as Thin Ice.",
+    'SWEET_TOOTH': "The third sweet is played now: the world goes pink, Mother Gutter and her Muk come up from the barge "
+                   "to collect, and you walk to them.",
+    'THIN_ICE': "First recorded on 2026-12-06. The clip recorder's key press used to last one call, and a lounge event "
+                "in the Rimeholt Center took it before the rest bench could; the press lasts a whole frame now.",
+    'WEATHER': "First recorded on 2026-12-06 (same start as Thin Ice). The fight on the way is won; the one against the "
+               "lake is played and lost.",
+    'HOMEWARD': "You are seen going: down the pier and aboard, Edda after you, the horn, and the camera goes south with "
+                "the boat until the Landing's lamps are gone.",
+    'PULL_THE_NAIL': "The Splitter is played from underneath: you go up the Wardens' stair, and Teo is standing in the "
+                     "shafts when the gallery comes down.",
+    'LOYAL': "A fight nobody wins: standing with the Three means fighting the Ogre for them (no catching, it may be "
+             "lost), and then the chain goes round you as well.",
+    'SINKFIELD': "The sand takes you in four steps and only the hat is left bobbing (Gemini's sprite).",
+    'FAIR_BARGAIN': "The lantern-moths gather on the jar and lift you off the cobbles (Gemini's sprite).",
+    'CURTAIN_CALL': "A spotlight, the mask coming down, and the red curtain from both sides (Gemini's sprite).",
+    'EARLY_CROWN': "Gilded chains grow round you as the Crown is set, and the clasp shuts (Gemini's sprite).",
+    'R_KNEEL': "You go down on one knee, the Crown is set on the flagstones, and the gilded chains close (Gemini's sprite).",
+    'R_WELCOME_BEHIND': "You walk in behind the Glass; your Reflection stays outside, turns its back, and goes.",
     'OVERTIME': "Built with Chapter 16 on 2026-12-06 to the six rules: the klaxon and the red lamps on every beat, the "
                 "speaker's count, Rook's two warnings, three timed prompts with the copier's page in each, a WARNING "
                 "before the third, and staying is played (the bulkhead shuts, Rook on the far side, white fire) "
@@ -225,7 +239,7 @@ def main():
             '<p>Prismfall has %d written game overs. Each one is a choice the story warns you about, not a lost battle. '
             'Each clip is the real game running: the lead-up, the fatal answer, the screen, and what “Load last save” gives you back.</p>'
             '<p>Reviewed on 6 December 2026 against six rules (a chain of choices, the consequence shown, no filler, doomed paths, a few jokes, a warning first): '
-            '“Into the Line”, “Liar’s Pyre” and “The Throne” were rebuilt, every game over that is not a joke now shows a WARNING box before its last choice, and the rest are being reworked one at a time.</p>'
+            'every game over on a map now plays what the choice did before the card comes up, and every one that is not a joke shows a WARNING box before its last choice. Seven were rebuilt as chains (Into the Line, Liar’s Pyre, The Throne, Let Them Listen, Willing, Pull the Nail, Loyal). Still to do: Live Wire and His Hand.</p>'
             '<p>Clips begin from a hand-placed start next to the trigger (the card says which save or new game). '
             'What is checked is the trigger, the screen, the Ledger entry and the reload.</p>'
             '<div class="tally"><span><b>%d / %d</b>fire in the engine</span><span><b>%d</b>clips</span>'

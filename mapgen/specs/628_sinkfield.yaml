@@ -159,10 +159,9 @@ events:
     - {script: "pbMessage(_INTL(\"Something shines out there on the open liquefied sand just off the bone path. A coin? A ring?\"))\nif pbConfirmMessage(_INTL(\"\
         Step off the bones to get it?\"))\n  if pbConfirmMessage(_INTL(\"Really? It's on the open sand. The surface is rippling like dark water.\"))\n    pf_warn(\"\
         The sand between the bones is moving. Nothing that stepped off left a footprint.\")\n    if pbConfirmMessage(_INTL(\"Step off the bone?\"))\n      pbSEPlay(\"\
-        Mining reveal\", 70, 65)\n      pbMessage(_INTL(\"Your foot goes in to the ankle. Then the knee. The sand is warm, and it's very patient.\"))\n      Prismfall.game_over(:GO_SINKFIELD)\
-        \ rescue nil\n    else\n      pbMessage(_INTL(\"You pull your boot back onto the pale fossil rib. The glint slides beneath a slow ripple.\"))\n    end\n \
-        \ else\n    pbMessage(_INTL(\"You keep both boots planted on the bone-stones. Best not to test Sahar's rule.\"))\n  end\nelse\n  pbMessage(_INTL(\"You stay\
-        \ on the bones. The desert keeps whatever is shining out there.\"))\nend"}
+        Mining reveal\", 70, 65)\n      pfm_go_sinkfield\n      Prismfall.game_over(:GO_SINKFIELD) rescue nil\n    else\n      pbMessage(_INTL(\"You pull your boot\
+        \ back onto the pale fossil rib. The glint slides beneath a slow ripple.\"))\n    end\n  else\n    pbMessage(_INTL(\"You keep both boots planted on the bone-stones.\
+        \ Best not to test Sahar's rule.\"))\n  end\nelse\n  pbMessage(_INTL(\"You stay on the bones. The desert keeps whatever is shining out there.\"))\nend"}
   fixed: true
 - type: event
   name: Sinkhole Trap-Jaw (OS_SINKFIELD)

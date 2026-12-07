@@ -206,4 +206,25 @@ events:
   at: [60, 39]
   item: NUGGET
   hidden: true
+- type: event
+  name: Galarian Weezing "Clear Air" (chimney mouth)
+  pages:
+  - commands:
+    - {script: 'pbSEPlay("Anim/Wind8", 60, 70) rescue nil'}
+    - {script: 'Pokemon.play_cry(:WEEZING, 1, 80, 90) rescue nil'}
+    - {wait: 16}
+    - if: ((r = pf_event_battle(:CH16_CLEAR_AIR)) == :caught || r == :won)
+      then:
+      - selfswitch: [A, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/WEEZING_1, dir: down}
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    through: true
+  at: [54, 4]
+  story: ch16
 raw: data/raw/811.npy

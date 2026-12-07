@@ -727,14 +727,14 @@ on the trigger. Every trigger is a deliberate player choice with at least one co
 | GO_LIVE_WIRE | 5 | defy | "Grab the cracked Plate and run" (Electivire interlude prompt) | the Mourner's smoking glove; Rook: "Don't touch it with your hands!" | Plate Vault door |
 | GO_SINKFIELD | 6 | defy | step off the fossil path for the glint (after Sahar's 3 warnings) | sinking sandal; Field Notes | Sinkfield entrance |
 | GO_SWEET_TOOTH | 7 | defy / joke | accept Sweetrot the 3rd time | Wenlow's warning after the 1st | Mirefen Pokémon Center (before the 3rd vendor) |
-| GO_LET_THEM_LISTEN | 8 | betrayal | take the Hammer's detonator | Field Notes on Shatters; the Lowlight's glass | caldera floor (before CH8_CALDERA) |
-| GO_PULL_THE_NAIL | 9 | betrayal (offered only if `standing(:HOLLOW) >= 4`) | agree to plant Sable's charge | Wick's Ch7 line; Sable's broadcast | Ironreach shafts |
-| GO_LOYAL | 10 | choice | `:ch10_ogre` → "Stand with the Three" | the Mourner's Ch2 line; Celestine's Ch3 rhyme; poison collars | Bride Grove gate |
+| GO_LET_THEM_LISTEN | 8 | betrayal | take the Hammer's detonator → Larch and Wick ask for it → `WARNING` → turn the key (the three charges and the caldera are played); "(Give it to Wick.)" is the way back | Field Notes on Shatters; the Lowlight's glass | caldera floor (before CH8_CALDERA) |
+| GO_PULL_THE_NAIL | 9 | betrayal (offered only if `standing(:HOLLOW) >= 4`) | "Take it." → `WARNING` → "Take it." (you go up the Wardens' stair; the shafts see the gallery come down, with Teo under it) | Wick's Ch7 line; Sable's broadcast | Ironreach shafts |
+| GO_LOYAL | 10 | choice (doomed fight) | `:ch10_ogre` → "Stand with the Three" → `WARNING` → "Stand with them." → you fight the Ogre for them (Ogerpon Lv 50, no catching, may be lost) → the chain goes round you too | the Mourner's Ch2 line; Celestine's Ch3 rhyme; poison collars | Bride Grove gate |
 | GO_WEATHER | 11 | fight-when-told-to-flee (NEW) | when the lake breathes: "Fight it now" vs "Get to the towers"; scripted unwinnable Kyogre lv 80 | Anja: "That's not a Pokémon, that's weather. *Towers!*" | start of the Thaw |
 | GO_THIN_ICE | 11 | defy / failed escape | go back for the Lattice data core | Anja's line; the cracking-tile gym tutorial | start of the Thaw (same save) |
 | GO_FINE_PRINT | 12 | defy (Interlude III, as Kestrel) | open Voss's desk drawer | Calla's glance | interlude start |
 | GO_LOOKING_BACK | 13 | defy | "Look back?" → Yes on the Threshold | Dask's rule ×2, signpost in mirror-writing | Mirror Mere |
-| GO_WILLING | 14 | capture | accept Quent's "painless" removal | Larch: "Never, ever let them examine you." | before the raid |
+| GO_WILLING | 14 | capture | "Let him look." (you sit; his two orderlies fill the seam) → `WARNING` → "Stay seated."; or "Get up." = a fight against Kemp and Sayle that must be won to leave (lost: the same card) | Larch: "Never, ever let them examine you." | before the raid |
 | GO_ECHO | 15 | defy | "Stay and listen?" ×3 | Ysolde's warning; translucent hand on the 2nd | Hollow Cathedral nave |
 | GO_OVERTIME | 16 | timed (klaxon 3) | keep copying blueprints past the whistle | Rook ×2: "no heroics" | core-chamber door |
 | GO_INTO_THE_LINE | 17 | defy (doomed fight) | walk into the gap between the shield wall and the lantern crowd → the courier ("Don't make them choose") → Pull free → `WARNING: There are rifles behind the shield wall. They are pointed at the gap you are standing in.` → Stand between them → a fight against Shield-Captain Renn and Shieldman Bray, "shields only, take it alive" (win or lose) → the crowd surges, one rifle | Nyx's courier ×2; Mallory: "There's always a second line." | Underveil, the second barricade (425) |
