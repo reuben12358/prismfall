@@ -865,6 +865,21 @@ each beat plays. Gemini's own ids are not registered or aliased: each spanned tw
   in every size. The wiring list in the round-2 note stands; it is one change across PBS, Core 026, Cutscenes 014 /
   017, EBDX Bridge 010 and `story_early.py`, plus Reuben's word on a six-way choice in the intro.
 
+### `2026-12-06_go_liars_pyre_vfx_and_water_reflection` Part 1, `2026-12-06_handoff_vfx_props_and_badge_chord` §3 — **ADOPTED, in the engine (2026-12-07)**
+- `031_GameOvers.rb`: your Liar's Pyre code is in (sheet cells for the flame, the border picture on the cry; the drawn
+  flame is the fallback). Two helpers for the full-screen pictures: `pfm_go_overlay(name, frames, peak)` and
+  `pfm_go_overlay_off(frames)`. A handler clears every staging sprite when the card comes up, so nothing can sit on a
+  reloaded map.
+- Wired: the caldera blast on Let Them Listen's flash (255), the mochi mist with Sweet Tooth's pink (220), the surge on
+  Weather's shake (309: it fades out with the black). All four re-recorded in the engine; the reel has the new clips.
+- **Not done yet from that pack:** the Sun Court lamps and glow (826), the barricade grille (425), the sheeted bodies
+  (420), the detonator (255 / 265), the Badge Chord (Ch19), the Foundry Bell on 425. They go in with Chapter 17,
+  which is next. Part 2 (`rcompose.py` still-water tag) is not done either: it changes every tileset's tags, so it
+  gets its own pass with a reach check.
+- **A8, the Iron Pit Arch:** fixed. Four blockers on (32..35, 12); played in the engine (turned back at CH9_STEP 3 on
+  each tile, through to 263 at 5). Thank you for catching it: the Pit was open from the start.
+- **434:** S964-S966 and V966 are in `flags.yaml` (`UV_LEDGER_*`).
+
 ### `2026-12-06_map_audio_zero_warnings`, `2026-12-06_drip_nadir_loop_fix` — **ADOPTED 2026-12-06 late**
 - The 44 entries are in `design/MAP_AUDIO.yaml` (ids kept in order); `map_audio.py`: 490 maps, 0 warnings.
 - The three BGS files are in `audio/gemini_cc0/BGS/`. I measured them before copying: the level step across the loop

@@ -296,35 +296,46 @@ module PrismfallGameOvers
     px = $game_player.screen_x
     py = $game_player.screen_y
     sx, sy = (src) ? [src.screen_x, src.screen_y] : [px, py - 96]
+    # Gemini's crimson Rift-fire sheet (4x4 of 32x48: embers, tongues, roaring, white-hot); the drawn flame without it
+    has_sheet = !pbResolveBitmap("Graphics/Characters/pf_go_liars_pyre").nil?
     pbSEPlay("Anim/Fire4", 100, 60) rescue nil
     pfm_shake(5, 12, 20)
+    flames = []
     6.times do |i|                                                # the tongue of flame, a tile at a time
       t = (i + 1) / 6.0
-      s = Sprite.new
-      s.bitmap = flame_bitmap(28, 46)
-      s.ox = 14
-      s.oy = 46
-      s.x = (sx + ((px - sx) * t)).round
-      s.y = (sy + ((py - sy) * t)).round
-      s.z = 500
-      @sprites << s
+      fx = (sx + ((px - sx) * t)).round
+      fy = (sy + ((py - sy) * t)).round
+      if has_sheet
+        s = cell_sprite("Characters", "pf_go_liars_pyre", fx, fy)
+        cell(s, i % 4, (i == 0) ? 0 : ((i < 4) ? 1 : 2))
+      else
+        s = Sprite.new
+        s.bitmap = flame_bitmap(28, 46)
+        s.ox = 14
+        s.oy = 46
+        s.x = fx
+        s.y = fy
+        s.z = 500
+        @sprites << s
+      end
+      flames << s if s
       pbSEPlay("Anim/Fire2", 80, 80 + (i * 8)) rescue nil
-      4.times do
-        Graphics.update
-        Input.update
-        pbUpdateSceneMap
+      4.times do |step|
+        flames.each_with_index { |fs, idx| cell(fs, (idx + step) % 4, (idx == 0) ? 0 : ((idx < 4) ? 1 : 2)) } if has_sheet
+        tick(1)
       end
     end
+    border = picture_sprite("pf_go_liars_pyre", 0)                # the fire closes round the screen as it takes the liar
     Pokemon.play_cry(:RESHIRAM) rescue nil
     8.times do |k|                                                # the liar: white, then nothing
       $game_player.opacity = [255 - ((k + 1) * 32), 0].max
-      @sprites.each { |s| s.zoom_y = 1.0 + (k * 0.14) }
-      pfm_flash(255, 240, 230, 4, 60 + (k * 20)) if k.even?
-      3.times do
-        Graphics.update
-        Input.update
-        pbUpdateSceneMap
+      border.opacity = [(k + 1) * 34, 255].min if border
+      flames.each_with_index do |fs, idx|
+        fs.zoom_y = 1.0 + (k * 0.12)
+        cell(fs, (idx + k) % 4, (k < 4) ? 2 : 3) if has_sheet
       end
+      pfm_flash(255, 240, 230, 4, 60 + (k * 20)) if k.even?
+      tick(3)
     end
     pfm_flash(255, 240, 230, 30, 255)
     pbWait(0.7)
@@ -332,6 +343,38 @@ module PrismfallGameOvers
     pfm_tone(-255, -255, -255, 0, 16)
     pbWait(0.6)
     $game_player.opacity = 255                                    # under the black; the reload brings its own player
+    return true
+  end
+
+  # A full-screen picture of Gemini's (Graphics/Pictures, 512x384) over the map, above the map's own pictures.
+  def picture_sprite(name, opacity = 255)
+    path = "Graphics/Pictures/#{name}"
+    return nil if !pbResolveBitmap(path)
+    s = Sprite.new
+    s.bitmap = Bitmap.new(path)
+    s.z = 600
+    s.opacity = opacity
+    @sprites << s
+    return s
+  end
+
+  # Fade one in over `frames` (0 = at once) up to `peak`; it stays until overlay_off, clear, or the game-over card.
+  def overlay(name, frames = 20, peak = 255)
+    s = picture_sprite(name, (frames <= 0) ? peak : 0)
+    return true if !s || frames <= 0
+    frames.times do |i|
+      s.opacity = (peak * (i + 1) / frames.to_f).round
+      tick(1)
+    end
+    return true
+  end
+
+  def overlay_off(frames = 16)
+    frames.times do |i|
+      @sprites.each { |s| s.opacity = [s.opacity - (255.0 / frames).ceil, 0].max }
+      tick(1)
+    end
+    clear
     return true
   end
 end
@@ -344,4 +387,12 @@ def pfm_go_curtain;      return PrismfallGameOvers.curtain; end
 def pfm_go_chains;       return PrismfallGameOvers.chains; end
 def pfm_go_behind;       return PrismfallGameOvers.behind; end
 def pfm_liars_pyre(source = nil); return PrismfallGameOvers.liars_pyre(source); end
+def pfm_go_overlay(name, frames = 20, peak = 255); return PrismfallGameOvers.overlay(name, frames, peak); end
+def pfm_go_overlay_off(frames = 16); return PrismfallGameOvers.overlay_off(frames); end
 def pfm_throne_eyes_off; PrismfallGameOvers.clear; return true; end
+
+# Whatever a staging left on screen goes when the card comes up (the card draws over everything; a sprite left behind
+# would still be there on the reloaded map).
+EventHandlers.add(:prismfall_game_over, :prismfall_go_sprites,
+  proc { |_id, _first| PrismfallGameOvers.clear }
+)

@@ -1057,14 +1057,18 @@ events:
           - - {script: 'Prismfall::Bosses.wild_battle(:KYOGRE_WEATHER)'}
             - {script: 'pbSEPlay("Anim/Water5", 100, 40)
 
-                pfm_shake(6, 4, 40)'}
+                pfm_shake(6, 4, 40)
+
+                pfm_go_overlay("pf_go_weather_surge", 24, 255)'}
             - move:
                 who: player
                 route:
                 - jump: [0, 0]
                 - {opacity: 0}
                 wait: true
-            - {script: pfm_fade_out(30)}
+            - {script: 'pfm_fade_out(30)
+
+                pfm_go_overlay_off(16)'}
             - {script: 'Prismfall.game_over(:GO_WEATHER)'}
             - {exit: true}
           - - {jump_label: breathe}

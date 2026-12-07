@@ -246,7 +246,9 @@ events:
 
                   pfm_tone(120, 40, -40, 0, 20)'}
               - {wait: 26}
-              - {script: 'pfm_flash(255, 180, 60, 30, 255)'}
+              - {script: 'pfm_go_overlay("pf_go_caldera_blast", 0)
+
+                  pfm_flash(255, 180, 60, 30, 255)'}
               - {wait: 10}
               - {script: 'pfm_tone(255, 200, 120, 0, 24)'}
               - {wait: 54}

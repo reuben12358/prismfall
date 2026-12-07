@@ -361,8 +361,9 @@ events:
               - {script: 'pbSEPlay("GUI storage pick up", 70, 125) rescue nil'}
               - {script: 'pf_emote(:player, :heart)'}
               - {wait: 36}
-              - {script: 'pfm_tone(110, 50, 80, 0, 50)'}
-              - {wait: 50}
+              - {script: 'pfm_tone(110, 50, 80, 0, 50)
+
+                  pfm_go_overlay("pf_go_mochi_mist", 50, 225)'}
               - 'Sweet Vendor: There. Isn''t that better? Everybody''s so much better.'
               - move:
                   who: Mother Gutter

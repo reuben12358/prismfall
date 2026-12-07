@@ -729,8 +729,9 @@ BREATHES = [
              [S('Prismfall::Bosses.wild_battle(:KYOGRE_WEATHER)'),
               # it doesn't fight you; it rolls over like a sleeper turning in bed, the harbour turns with it, your slab
               # stands up on its end, and the lamps go out
-              S('pbSEPlay("Anim/Water5", 100, 40)\npfm_shake(6, 4, 40)'), MV('player', [{'jump': [0, 0]}, {'opacity': 0}]),
-              S('pfm_fade_out(30)'), S('Prismfall.game_over(:GO_WEATHER)'), {'exit': True}],
+              S('pbSEPlay("Anim/Water5", 100, 40)\npfm_shake(6, 4, 40)\npfm_go_overlay("pf_go_weather_surge", 24, 255)'),   # Gemini's surge
+              MV('player', [{'jump': [0, 0]}, {'opacity': 0}]),
+              S('pfm_fade_out(30)\npfm_go_overlay_off(16)'), S('Prismfall.game_over(:GO_WEATHER)'), {'exit': True}],
              [{'jump_label': 'breathe'}]], cancel=2)],
         []], cancel=0),
     S('pfm_vanish("%s", 30)' % EYE)]

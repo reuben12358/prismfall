@@ -559,7 +559,7 @@ def sweet_tooth(old):
     return [
         S('$game_variables[@@SWEETROT_TAKEN] += 1'),
         se('GUI storage pick up', 70, 125), S('pf_emote(:player, :heart)'), {'wait': 36},
-        S('pfm_tone(110, 50, 80, 0, 50)'), {'wait': 50},
+        S('pfm_tone(110, 50, 80, 0, 50)\npfm_go_overlay("pf_go_mochi_mist", 50, 225)'),      # Gemini's mochi mist closes in with the pink
         N('Sweet Vendor', "There. Isn't that better? Everybody's so much better."),
         MV('Mother Gutter', [{'opacity': 255}, 'turn_right'], wait=False),
         MV('Muk (barge)', [{'opacity': 255}, 'step_anime_on']),
@@ -700,7 +700,7 @@ LISTEN_BLAST = [
     'Wick: Oh, child.',
     S('pbSEPlay("Anim/Earth4", 100, 70)\npbSEPlay("Glass Shatter Burst", 90, 60) rescue nil\npfm_shake(7, 14, 40)\n'
       'pfm_tone(120, 40, -40, 0, 20)'), {'wait': 26},                                    # under the floor
-    S('pfm_flash(255, 180, 60, 30, 255)'), {'wait': 10},
+    S('pfm_go_overlay("pf_go_caldera_blast", 0)\npfm_flash(255, 180, 60, 30, 255)'), {'wait': 10},     # Gemini's blast, on the flash
     S('pfm_tone(255, 200, 120, 0, 24)'), {'wait': 54},                                   # the caldera, from the inside
     S('Prismfall.game_over(:GO_LET_THEM_LISTEN)')]
 LISTEN_TAKEN = [
