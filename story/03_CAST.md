@@ -1,365 +1,283 @@
-# Story Bible 03: Cast
+# Story Bible 03: Cast & Relationship Web
 
-> Ace Pokémon are **concepts**. The balance team has final say on species, levels and movesets. Per SPINE Revision 2 the base project includes the Gen 9 pack (1,025 species), so validate species against `/home/claude/ref/ebdx/PBS`. Every character here is original. The sister-fangame cameos are optional sidequests (`design/CAMEOS.md`). Trainer type IDs follow SPINE (`LEADER_<FIRSTNAME>`, `RIVAL_KESTREL`, `RIVAL_JUNO`, `CHAMPION_VALEN`, `HOLLOW_*`, `MERIDIAN_*`, `FESTIVAL_<NAME>`).
+> **Canonical Lock:** 2026-12-07 Story Reboot Master Bible (`00_MASTER_SPINE.md` – `05_ACT_V_SOVEREIGN_AND_POSTGAME.md`).
+> **Team Rules:** Standard Story Mode only. Every Warden, Rival (from first full battle onward), Admin, Festival entrant, and Boss fields **6 Pokémon**. From **Act II onward**, key story trainers, rivals, admins, and bosses field Pokémon **leveled PAST the player's level cap** (`+2` to `+5` above cap; Grand Final Valen **Lv 100** vs. player **Cap 95**).
+> **Trainer IDs:** `LEADER_<FIRSTNAME>`, `RIVAL_KESTREL`, `RIVAL_JUNO`, `CHAMPION_VALEN`, `HOLLOW_*`, `MERIDIAN_*`, `FESTIVAL_<NAME>`. Every character below is 100% original; sister-game cameos are optional post-game rifts (`design/CAMEOS.md`).
 
 ---
 
-## THE PROTAGONIST (PC)
+## 1. The Interlocking Relationship Web
 
-- **Name/gender:** player-chosen. Age 15. Born in Lower Crownhaven, AF 285. Raised abroad in a small fishing town across the Hallow Strait (deliberately left unnamed).
-- **Status:** **Unimprinted.** Meridian scanners read them as `NULL`. They can enter Bleed zones unharmed, and Bleed-maddened Pokémon calm down near them. *Secret:* a splinter of the Legend Plate is lodged beneath their sternum. They have a small, star-shaped, colorless scar there that they've had "since forever".
-- **Mother:** Ines, a former cantor in the Prism Choir. She fled Velmora with the five-year-old PC on the night ferry after the AF 290 Glassfall and wilted for ten years in exile (see 01_WORLD_LORE, "Wilting"). She died last winter. Her final letter, which the player can reread from the Key Items pocket, reads:
+```mermaid
+flowchart LR
+  Valen["Valen Corrigan (Sovereign)"] ---|"Estranged father / daughter"| Ilsa["Ilsa Marr (Gym 12 Psychic)"]
+  Valen ---|"Best friend & AF 280 rival"| Brann["Brann Holloway (Gym 8 Fire)"]
+  Valen ---|"Mentor & chosen heir"| Sigrun["Sigrun Ashfall (Gym 18 Dragon)"]
+  Valen ---|"Gave Marrowgate order (AF 285)"| Kaito["Kaito Ren (Gym 1 Fighting)"]
+  Ilsa ---|"Resentment -> Sisterhood"| Sigrun
+  Hrothgar["Dominar Hrothgar"] ---|"Father / daughter"| Sigrun
+
+  Ines["Ines (PC's late Mother)"] ---|"Prism Choir best friends"| Morwen["Morwen Vane (Late Ghost Warden)"]
+  Morwen ---|"Mother / Son"| Kestrel["Kestrel Vane (Rival)"]
+  Morwen ---|"Partner / Step-mother"| Ysolde["Ysolde Ashgrave (Gym 14 Ghost)"]
+  PC["Protagonist"] ---|"Toddler friends at AF 290!"| Kestrel
+
+  Juno["Juno Hale (Rival -> Gym 9 Grass)"] ---|"Niece / Uncle"| Rowan["Rowan Ashby (The Mourner)"]
+  Juno ---|"Opposites -> Slow-burn bond"| Kestrel
+
+  Voss["Aurelian Voss (Meridian CEO)"] ---|"Former Lattice co-inventors"| Larch["Prof. Imelda Larch"]
+  Voss ---|"Heir of Gilded King vs Sworn Guard"| Nyx["Nyx Calloway (Gym 16 Dark)"]
+  Nyx ---|"Sharp exes / Smuggler allies"| Odessa["Odessa Gale (Gym 11 Flying)"]
+
+  Rook["Rook Calder (Gym 5 Electric)"] ---|"Slow-burn romance / growth"| Tamsin["Tamsin Loom (Gym 3 Bug)"]
+  Marisol["Marisol Reyes (Gym 4 Water)"] ---|"Older sister / Hollow brother"| Teo["Teo Reyes (Hollow)"]
+  Teo ---|"Childhood dock friends"| Wenlow["Wenlow (Corvin's Apprentice)"]
+  Corvin["Corvin Mott (Gym 7 Poison)"] ---|"Found father / son"| Wenlow
+```
+
+### Six Blossoming On-Screen Relationships (Across ~200 Hours)
+1. **Juno ↔ Kestrel (*Opposites to Fierce Protectors*):** Begin Act I trading barbs (plant-fact optimist vs. sharp-tongued loner); crack open during Ch2's Thistledown Manor squall and Ch7's Duneholt truce when both confront losing the people they idealized (Rowan unmasked, Morwen's truth); develop deep slow-burn care that makes Kestrel's Act III–IV Meridian turn hurt Juno personally.
+2. **Rook ↔ Tamsin (*Broken Star & Anxious Weaver*):** Collide in Ch5 when Tamsin's measuring tape tangles Rook's Rotom drone and her zero-glamour honesty punctures his influencer smile; in Ch6's blackout she refuses to let him drown in guilt over Dex, and he hands her his holo-visor and backup Rotom-relay before joining your road crew — growing through Rotom-letters and Act III–V reunions into the game's warmest, funniest slow-burn romance.
+3. **Ilsa ↔ Sigrun (*Two Daughters of Crowns*):** Ilsa resents Sigrun because Valen pushed his real daughter away to protect the Crown, then mentored Sigrun as his heir. Forced together in Acts IV–V, both realize their fathers (Valen & Hrothgar) loved crowns and duty more than their daughters — forging a fierce sisterhood that transforms Crownhaven's finale.
+4. **Corvin ↔ Wenlow ↔ Teo (*Found Father & Son + Dockside Brotherhood*):** Wenlow debuts in Ch4 on Ebbmouth's docks as Teo's sunny, clumsy childhood friend dreaming of studying medicine. Reunited in Mirefen (Ch8), Wenlow refuses to let Corvin hide behind cold medical sarcasm, nagging him to eat and laugh. When Wenlow dies shielding a Quiet Ward stretcher during Meridian's collar-overclocked Sump Raid (Ch16), Corvin's grief becomes the emotional nuclear core of the endgame.
+5. **Aurelian Voss ↔ Professor Imelda Larch (*Broken Dreamers*):** Twenty years ago, young linesman Voss and brilliant engineer Larch co-invented the Lattice together — genuinely fond of each other, convinced they were ending Velmora's winter hunger. When Larch discovered the Bleed acceleration curve in AF 292 and walked away while Voss doubled down, neither ever fully got over the other. Their Ch5 balcony clash and Act IV–V confrontations ache with *Arcane*-grade tragedy.
+6. **Odessa ↔ Nyx (*Sharp Exes & Smuggler Allies*) + PC Companion Bond Arcs:** Odessa and Nyx trade razor-edged insults while quietly risking their lives running covert routes between Skyreach and the drained Sump. Meanwhile, the PC builds multi-stage Quiet Hours hangouts (deep friendships or slow-burn romantic arcs with key age-peer companions, plus rich mentorships with Kaito, Larch, Corvin, Bastian, and Dorian) that unlock tag battles, camp banter, story shifts, and bespoke epilogues.
+
+---
+
+## 2. THE PROTAGONIST (PC)
+
+- **Age 15.** Born in Lower Crownhaven, AF 285; raised in an unnamed coastal fishing village across the Hallow Strait after their mother **Ines** (a Prism Choir cantor and best friend of **Morwen Vane**) fled Velmora on Captain **Edda Morrow's** night ferry in AF 290.
+- **Unimprinted (`NULL`):** Meridian's Porygon-linked dock scanner shrieks static and prints `NULL`. They walk through Bleed Veils untouched, calm Bleed-frenzied Pokémon with a touch, and carry a colorless star-shaped scar beneath their sternum — hiding a **splinter of Arceus's Legend Plate**. In Ch1, **Kaito's Riolu** senses their Aura as *"silence."*
+- **Toddler History (AF 290):** At age five, the PC was **six-year-old Kestrel Vane's** toddler best friend in Crownhaven's Basilica — recovered in Ch13's Mindscape and confirmed by childhood drawings in Ch15's Vane Hall.
+- **Ines's Final Letter (Key Item):**
   > *"Go to Imelda Larch at Ferrow's Landing, before they close the strait. Don't let anyone scan you. Don't go to Crownhaven. I'm sorry I never told you why. I wanted one of us to have an ordinary life. — Mum."*
-  The PC is scanned within five minutes of landing. They go to Crownhaven anyway.
-- **Voice and choices:** The PC is mostly silent, but every major scene offers 2–3 choices, usually a **kind** option, a **blunt** option and a **silent** option. Silence is a real choice that some characters read as strength and others as coldness. Choices move relationship variables (see FLAGS.md). The PC speaks full, authored lines in four places:
-  1. **Ch13, the Mindscape:** their five-year-old self speaks, and the PC answers.
-  2. **Ch15, after K6:** the player picks one of three things to say to Kestrel, and each one is a complete authored line.
-  3. **Ch20, Valen's audience:** the PC answers Valen's confession.
-  4. **Ch21, before Arceus:** the final choice is spoken aloud.
-- **Arc:** The PC goes from object to agent. Every faction treats them as a key, a weapon, a vessel or a vote. The arc completes when they stop being carried and choose what they carry.
+- **Voice & Four Authored Speech Beats:** Mostly silent, shaping relationships through kind / blunt / silent dialogue options, but speaking full authored lines at four turning points:
+  1. **Ch13 (Lucent Mindscape):** Answering their five-year-old self.
+  2. **Ch15 (After Kestrel `K6`):** Choosing what to say to a shattered Kestrel.
+  3. **Ch20 (Valen's Private Audience):** Answering Valen's confession of the Crown.
+  4. **Ch21 (Before Freed Arceus):** Speaking Velmora's fate aloud.
 
 ---
 
-## RIVALS
+## 3. RIVALS
 
 ### Kestrel Vane — `RIVAL_KESTREL`
-- **Age 16.** Lean, sharp-featured, black coat that's a size too big because it was his mother's. He has a habit of tapping two fingers against his sternum when he's angry. (Late echo: the PC's scar is in the same spot.)
-- **Background:** Son of **Morwen Vane**, Ghost Warden of Gravenmoor, who was stripped of her seat in AF 290 for "the negligence that caused the Glassfall" and died in exile in AF 296. Since then he has been raised by his grandmother Hesper in the Ferrow's Landing lighthouse. He was six at the last Festival and has a recurring nightmare about "a kid made of light" that he has never told anyone about.
-- **Personality:** Aggressive, proud, funny in a cutting way, and allergic to pity. He picks the starter with the type advantage because "I don't do fair fights. Fair fights are for people who can afford to lose." Underneath he is desperate to make the name *Vane* mean something other than *disgrace*.
+- **Age 16.** Lean, sharp-featured, wearing his late mother **Morwen Vane's** too-big black coat. Unconsciously taps two fingers over his sternum when angry — the exact spot of the PC's star-shaped scar.
+- **Background:** Son of disgraced Ghost Warden **Morwen Vane** (stripped of her seat in AF 290 for the Glassfall, died AF 296), raised in Ferrow's Landing's lighthouse by sharp-tongued grandmother **Hesper Vane**. Was six at AF 290 and has a recurring dream of *"a kid made of light"* — his forgotten toddler friend, the PC.
+- **Pokédex-Lore Partner Arc (`Honedge → Doublade → Aegislash`):** In Ch4, Hesper gives him a **Honedge** born from Morwen's own Aegislash. Per canonical Pokédex lore (*drains the spirit of unworthy hands; tests true leadership*), Honedge's blue sash literally **flinches away** whenever Kestrel fights out of spite or wears Voss's Meridian Resonance Gauntlet — refusing to accept his hand until **K8** at Crownhaven!
 - **Voice:**
-  - *(K1)* "You came in on the last ferry? Great. Velmora's sinking and they're still letting tourists on."
-  - *(K3)* "Everyone keeps telling me to let it go. My mother had a seat, and a Plate, and a city that loved her. Then one night she had nothing. Let *what* go?"
-  - *(K8, tearing off the gauntlet)* "No. Not like this. If I beat you, I beat *you*."
-- **Motivation:** Clear his mother's name. He spends Acts I–II convinced that the Mourner *is* his mother, alive and hiding. The rumor runs all over Velmora, and Kestrel half hopes and half dreads it's true.
-- **Arc by slot:**
-  - **K1** (Ferrow's Landing, lv 6): crashes the starter ceremony and grabs the counter-starter.
-  - **K2** (before Gym 3, the Ebbmouth causeway): he's hunting Hollow cells and wants the PC out of his way.
-  - **K3** (after Gym 5, Duneholt): reveals the Mourner rumor and why it matters to him.
-  - **K4** (Ironreach Open final): fights the PC for a Colosseum title and then fights alongside them in the Conclave attack. He is crushed when the unmasked Mourner turns out *not* to be his mother.
-  - **K5** (Skyreach): now Meridian-sponsored. Voss has promised him "the full AF 290 file". He steals the Gale Post's dead letters.
-  - **K6** (Gravenmoor): learns the truth in the Hollow Cathedral echo. His mother destroyed her own name to protect the PC. The battle is raw and furious.
-  - **K7** (Gloaming): has registered for the Festival as Meridian's sponsored challenger. He tries to stop the PC from going: "They all want to *use* you. Stay out of Crownhaven and let me end it."
-  - **K8** (Festival semifinal): fights with Meridian's Resonance Gauntlet, then tears it off mid-battle. Afterward he finally reads his mother's letter.
-  - **Finale:** turns on Voss when Voss admits Meridian cracked the Crown. He fights beside the PC in the hijack tag battle.
-- **Team concept:** the counter-starter; **Aegislash** line (a Honedge his grandmother gives him in Ch4: "It was your mother's blade's child"); **Staraptor** (namesake raptor); **Scizor** (his duelist from K4 at Ironreach; it Mega Evolves only through Morwen's Ring, at K8, if the PC gave it to him in Ch18); later **Mismagius** (Morwen's partner, inherited from Ysolde after K6); **Hydreigon** or **Weavile** as a late power pick. **Ace: Aegislash.** The sword-and-shield is the son defending his mother.
-- **Epilogue:** He becomes Ghost Warden of Gravenmoor if `KESTREL_ACCEPTED_SEAT` is set (Ysolde offers it after the Festival); otherwise he becomes a wandering trainer.
+  - *(K1)* *"Fair fights are for people with a safety net."*
+  - *(K8, ripping off the gauntlet)* *"Ten months ago I told you I don't do fair fights. Turns out I lied. If I beat you, I beat YOU!"*
+- **Arc by Rival Slot:**
+  - **K1 (Prologue, Tidewatch):** Grabs the counter-starter; sparks immediate rivalry.
+  - **K2 (Ch4, Ebbmouth Causeway — Full 6-Mon, Lv 36–39):** Debuts Morwen's child **Honedge** (whose sash recoils from his force).
+  - **K3 (Ch7, Duneholt Ossuary — Past-Cap Lv 47–50 vs. Cap 48):** **Doublade** battles furiously; mask slips as he confesses he believes the Mourner is Morwen alive. **Juno** offers gentle empathy — their first true truce.
+  - **K4 (Ch9B, Ironreach Pit — Past-Cap Lv 57–59 vs. Cap 56):** Clashes in the Pit final, then fights beside you in the **PC + Kestrel vs. Sable + Teo** tag battle — only to collapse to his knees when the Mourner's broken mask reveals Rowan, not Morwen.
+  - **K5 (Ch12, Skyreach Dead-Letter Archive — Past-Cap Lv 70–72 vs. Cap 68):** Wearing Voss's Meridian Resonance Gauntlet in exchange for *"the full AF 290 dossier,"* he steals Morwen's dead letters to "I." and breaks the Act I trio in half.
+  - **K6 (Ch15, Gravenmoor Cathedral — Past-Cap Lv 82–84 vs. Cap 80):** Watches Morwen's Chandelure spirit-echo prove she destroyed her own name *to save 5-year-old you*; fights raw and sobbing; Ysolde places Morwen's Mismagius and sealed letter before him.
+  - **K7 (Ch18, Gloaming Road — Past-Cap Lv 90–92 vs. Cap 88):** Blocks your path out of terror for your life (*"Voss wants a battery, Valen wants a prison guard, the Hollow want a wrecking ball! Let ME win the Festival and end it!"*). Pressing Morwen's Keystone Ring into his palm seals his redemption.
+  - **K8 (Ch20, Festival Semifinal — Lv 95):** Tears the Meridian Gauntlet off mid-match; **Aegislash ("Morwen")** chimes gold and settles cleanly into his palm; Mega-evolves **Scizor** with Morwen's Ring! Afterward he finally reads Morwen's letter on the tunnel bench and fights beside you in Ch21's hijack tag battle.
+- **Full 6-Pokémon Peak Team:** Counter-Starter · `Staraptor` · `Mega Scizor` *(via Morwen's Ring)* · `Weavile` · `Mismagius` *(inherited from Morwen/Ysolde)* / `Hydreigon` · **Ace: `Aegislash`**.
 
-### Juno Hale — `RIVAL_JUNO`
-- **Age 15.** Freckled, with frizzy auburn hair under a tilted wreath of white-and-pink blossoms from her aunt's Bride Tree, and a long veil of them trailing behind her to the ground. They're Imprinted, so they never wilt, and she has worn them every day since she was three: the flower girl of a wedding that never ended (SPINE Revision 12, Ever-Bloom). Underneath: an outgrown flower-girl dress with the hem let down, gardening gloves clipped to the sash, and a satchel of seed packets she labels in tiny handwriting. Professor Larch's assistant at Tidewatch Station. The costume carries the sadness. Juno doesn't: she's the warmest, chattiest person in any room.
-- **Background:** Her parents, **Wenna and Coll Hale**, run Hale's Bramble, a berry farm outside Ferrow's Landing. They are warm, ordinary and alive, the homey anchor the PC never had. Wenna's sister **Elin** married **Rowan Ashby**, the Grass Warden, and Juno spent every childhood summer in Verdance. Elin was Fixed in AF 288, when Juno was three. Juno was told Aunt Elin "went away" until AF 293, when Rowan walked her to the Bride Tree and told her the truth. She splits her time between Larch's station and Verdance. "Uncle Rowan" is her hero.
-- **Personality:** Earnest, curious, kind and talkative. She picks the starter weak to the PC's "because somebody should give the underdog a chance. Also it was looking at me." Her anxiety hides under a constant stream of plant facts. She is braver than she knows. Strangers ask which play her flowers are from; she tells them cheerfully that they're her aunt.
-- **Voice:**
-  - *(Ch1)* "Did you know larches are the only conifers that drop their needles? Every winter they look dead. They're not! They're just... letting go so they don't snap. Professor says that's the most sensible thing a tree's ever done."
-  - *(J3, as Warden)* "I didn't want this seat. I wanted *him* in it. But the city's drowning in flowers and nobody else is coming, so. Hi. I'm the Warden of Verdance. Please don't go easy on me — I'll cry either way."
-  - *(J4)* "We started on the same dock. Let's see who's grown more."
-- **Motivation:** Make the people she loves proud, and later, become someone worth the seat she inherited.
-- **Arc by slot:**
-  - **J1** (Ch2, Saltmere, before Gym 1): a cheerful spar on the promenade green, then the loudest seat in the Playhouse, then salt-caramel on the breakwater, where she tells the PC about the blossoms. She walks on with the PC to Briarwick in Ch3 (silk-moth eggs for Rowan) and is there for both of the badge case's first notes.
-  - **J2** (Mirefen): she finds Rowan's name in Corvin's ledger and refuses to believe it.
-  - **Ironreach:** watches the Mourner's mask break.
-  - **J3** (Gym 9): her Warden trial and gym battle, the most emotionally loaded gym in the game.
-  - **Acts III–IV:** an increasingly confident Warden who leads the anti-Meridian "Greenward" bloc. She carries her guilt over visiting Rowan in prison.
-  - **J4** (Festival R16): a joyful, bittersweet battle between equals.
-  - **Finale:** the first Warden to release her Plate. "Verdance has never had an autumn. I'd like to see one."
-- **Team concept:** the starter weak to the PC's; **Bounsweet → Steenee → Tsareena** (grown from a seed-pod in Act I, so it rises from a sweet fruit to a queen); **Whimsicott**; **Lilligant**; **Gardevoir "Veil"** (a Ralts that hid in her blossom veil at Lucent, Ch13; it's her Festival Mega once Rowan's ring answers her); **Shiinotic**. **Ace: Tsareena.**
-- **Epilogue:** In Homecoming, Elin wakes under Juno's first autumn, and the wreath finally wilts.
+### Juno Hale — `RIVAL_JUNO` / `LEADER_JUNO` (Gym 9 — Grass — Cap 60)
+- **Age 15.** Warm, freckled, frizzy auburn hair beneath a tilted wreath of **Ever-Bloom** blossoms from her Aunt Elin's Bride Tree (they never wilt), outgrown flower-girl dress with let-down hem, gardening gloves clipped to her sash, and a satchel of tiny-handwriting seed packets. Professor Larch's assistant at Tidewatch Station.
+- **Background:** Raised on Hale's Bramble berry farm by loving parents **Wenna & Coll Hale**; spent childhood summers in Verdance with **Uncle Rowan Ashby** and **Aunt Elin** (Fixed into the Bride Tree in AF 288). Adopts the starter weak to yours (*"Somebody should give the underdog a chance!"*).
+- **Arc Across Acts I–V:**
+  - **Act I (Ch1–5):** Your sunny anchor on the road; shares Aunt Elin's story over Saltmere salt-caramel (Ch2); bonds with Kestrel through Thistledown's ghost chaos and breakwater arguments; fights beside you in Lumen's vault (Ch5).
+  - **Act II (Ch6–9):** Travels with you and Rook; comforts Kestrel in Duneholt (Ch7); discovers Rowan's Zap-burn in Corvin's Mirefen ledger and challenges you to tearful **`J2` (Past-Cap Lv 51–53 vs. Cap 52)** in panic (Ch8); watches Rowan's mask shatter at Ironreach (Ch9B).
+  - **Act III (`J3` — Gym 9, Verdance Heartgarden, Cap 60):** Steps up against Queen Maelis's Thornguard and Meridian; repels the **Loyal Three** beside **PC + Ogerpon** (who bonds with her as her quiet protector); claims the **Bloom Seal** seat (*"I didn't want this seat. I wanted him in it. Please don't go easy on me — I'll cry either way."*).
+  - **Act IV–V (`J4` — Festival Round of 16, Lv 95):** Confident leader of the Greenward bloc; battles you with joyful tears (`Tsareena, Mega Gardevoir "Veil", Ogerpon` if trusted), and is the **first Warden to release her Plate** (*"Verdance has never had an autumn. I'd like to see one."*). In *Homecoming*, Aunt Elin wakes under Verdance's first autumn as Juno's wreath finally wilts.
+- **Gym 9 Locked 6-Mon Team (Cap 60):** `Starter-Evo (57)` · `Whimsicott (58)` · `Lilligant (58)` · `Shiinotic (59)` · `Roserade / Gardevoir "Veil" (59)` · **Ace: `Tsareena (60)`** *(grown from her Act I Bounsweet seed-pod!)*.
 
 ---
 
-## THE THREE POWERS
+## 4. THE THREE POWERS
 
-### Aurelian Voss — CEO of Meridian Concord (`MERIDIAN_VOSS`; final battle ~lv 98 on `:PRISM_ARENA`)
-- **Age 47.** Tall and silver at the temples. Bespoke charcoal suit with a single gold pin of Meridian's sunburst. He never raises his voice. Warm handshake, perfect memory for names. He drinks tea from a chipped company mug he's had since he was a linesman.
-- **Public story:** Born in Halden's Reach, a Bleed-adjacent Nadir mining town, to a poor branch of a Zenith founding house that lost its Council seat generations ago. He started as a Lattice linesman and built Meridian into the company that "lit Velmora". He won his family's seat back and now **chairs the Zenith Council**, which makes him the city-state's head of government. He still visits job sites in person. Topside loves him, and Nadir remembers he was once one of them, which is the only reason they tolerate him at all.
-- **True story:** The last heir of **House Aurel**, the line of the Gilded King. ("Aurelian" is a family name that hides in plain sight.) His family survived 300 years under the name Voss and helped found Zenith in AF 118, deliberately *on top of* drowned Aurelia. They passed down fragments of the Gilders' science and one belief: *the god owes us.* In AF 290, as Meridian's head of research, he installed the "monitoring array" in the Crownhaven Basilica, which drew on the converged Plates and cracked the Crown. He watched the Glassfall and understood what he was looking at: the power of eighteen Plates in one place.
-- **Philosophy:** "Gods are absentee landlords. Arceus dropped its furniture on our heads three hundred years ago and never came back to collect it. Every generation since has paid the rent in blood. I'm not trying to become a god. I'm trying to make sure we never need one again."
-- **Voice:**
-  - *(Prologue, ferry)* "First crossing? Take the badge case — Meridian makes them for the League anyway. Call it a welcome gift from a fellow traveler. No, I insist. Somebody should be kind to you on a day like this."
-  - *(Ch5, Lumen Gala)* "They'll tell you light is a gift. Light is *work*. Every lamp in this city was lit by someone who was told to be grateful for the dark."
-  - *(Ch17, throne room)* "Twelve people in the Lowlight. I've lost more to the Bleed in a quiet week. I made those twelve *mean* something."
-  - *(Festival, hijack)* "You carried my key through eighteen doors. Let me show you what it opens."
-- **Motivation:** Sincere, terrible conviction, plus inheritance. He genuinely wants to end the Bleed, end Velmora's dependence on Wardens, and give power "to those who make it". The binding of Arceus is his family's unfinished sentence, and he means to finish it.
-- **Arc:** Patron (Act I) → protector (the Mandate, Act II) → embattled reformer (Act III) → revealed heir (Act IV) → hijacker (Act V).
-- **Fate:** Arceus's Judgment strikes him when he tries to command it. If `PC_SPARED_VOSS` is set (the PC chooses to shield him with the shard in the final moment), he survives, crippled and imprisoned. He has one epilogue scene: he asks to see the sunrise. If not, he is Fixed into light at the center of the arena.
-- **Team concept:** "Things men made." **Silvally** (ace; Meridian's "Project NULL", a replica of what the PC is. On the Prism Arena its type follows the active field via Meridian memory discs). **Porygon-Z**, **Golurk** (an Aurel family automaton dredged from Aurelia), **Duraludon**, **Magnezone**, **Klinklang**.
+### Aurelian Voss — CEO of Meridian Concord (`MERIDIAN_VOSS` · Lv 100 Boss)
+- **Age 47.** Silver at the temples, immaculate charcoal suit with a single gold sunburst pin, warm handshake, never raises his voice, drinks tea from a chipped linesman's mug. Chairs both Meridian and the Zenith Council.
+- **True Story & Shared Past with Larch:** Last heir of **House Aurel** (the Gilded King's line). Twenty years ago, young linesman Voss and brilliant engineer **Imelda Larch** co-invented the Lattice together — genuinely fond of each other, dreaming of ending Velmora's poverty. When Larch found the Bleed curve and walked out in AF 292, Voss chose ambition over conscience. In AF 290 his Basilica resonance array cracked Valen's Crown; in the Prologue he gifts you a gleaming **Meridian Badge Case** secretly calibrated to map your Legend shard across all 18 badges.
+- **Voice:** *"Somebody should be kind to you on a day like this."* / *"You do not ask permission from the dark to strike a match."* / *"You carried my key through eighteen doors. Let me show you what it opens."*
+- **Locked Lv 100 Hijack Team (`:PRISM_ARENA`):** `Klinklang (98)` · `Magnezone (98)` · `Porygon-Z (99)` · `Golurk (99)` *(dredged from Aurelia)* · `Archaludon (99)` · **Ace: `Silvally "Project NULL" (100)`** *(RKS System dynamically shifting types via Meridian Memory Discs to match active Plate fields!)*.
+- **Fate:** Struck by Arceus's recoil when he commands the chains; if shielded (`PC_SPARED_VOSS`), he survives crippled in a cell and asks in the post-game to see one un-powered sunrise.
 
-### Valen Corrigan — Sovereign of the Accord (`CHAMPION_VALEN`; Festival final ~lv 96)
-- **Age 58.** Broad-shouldered, close-cropped white hair, a soldier's posture. He wears white Sovereign's robes and **always one grey glove on his left hand**. Under it, the arm is crystal to the shoulder.
-- **History:** Won the AF 270 Festival at 28 and defended it in AF 280 (against Brann) and AF 290. He was briefly married to Lucent scholar Edith Marr. Their daughter **Ilsa** took her mother's name after he chose the Seat over them.
-- **What he knows:** Everything. The Tuning. The Crown. The depleting shard. The Quiet Towns sealed off the maps. Meridian's hand in AF 290 he only suspects, because he never let himself investigate. He scapegoated Morwen Vane so the world wouldn't learn the ceremony could fail, and has spent ten years searching for "the child". Since the Fracture, every Tuning has cost him far more. He will not survive another.
-- **Personality:** Grave, gentle, exhausted, and capable of terrible decisions made calmly. He loves Velmora the way a man loves a house he's holding up with his back. He doesn't defend his lies; he explains them.
-- **Voice:**
-  - *(Ch5, after the Shatter)* "You were in the Lowlight when it went? And you're... standing." *(He looks at them a beat too long.)*
-  - *(Ch9)* "Come to Verdance. There's a seat to fill, and I think you should see what it costs."
-  - *(Ch20, audience)* "Every ten years I bring the Plates home to Crownhaven, and every ten years Velmora *endures*. You noticed I never said 'thrives'. Nobody ever notices."
-  - *(Ch21, holding the ring)* "Go. Free it. I'll hold the door — I've had thirty years of practice."
-- **Arc:** A remote authority (Acts I–II), then a judge (Act III), then exposed as a liar (Act IV), and finally a confessor and sacrifice (Act V). He dies holding the Concordance Ring during the Arceus battle. If `ILSA_RECONCILED`, Ilsa is at his side and he calls her "little owl", a name the player heard in her Mindscape.
-- **Team concept:** **Zygarde** (ace; the Order Pokémon. Lore: Zygarde cells threaded through Velmora's crust have been helping hold the land together, and Zygarde chose Valen in AF 270. "Order, not justice. I chose order."); **Bronzong** (the Crownhaven bells); **Gallade**; **Lapras** (the ferry motif: "she carried me out of a flood once"); **Volcarona**; **Kingdra**.
+### Valen Corrigan — Sovereign of the Accord (`CHAMPION_VALEN` · Lv 100 Grand Final Boss!)
+- **Age 58.** Broad-shouldered, close-cropped white hair, white Sovereign's robes, and a **single grey glove on his left hand** hiding an arm crystallized solid to the shoulder.
+- **History & Relationships:** Won AF 270 alongside **Zygarde**, defended AF 280 against best friend **Brann Holloway**, ordered **Kaito Ren** to seal Marrowgate in AF 285, scapegoated **Morwen Vane** in AF 290, pushed away his own daughter **Ilsa Marr** to shield her from the Crown, and mentored **Sigrun Ashfall** as his heir until he realized she wouldn't survive the cracked Crown either.
+- **Voice:** *"Every ten years Velmora endures. You noticed I never said thrives."* / *"Go. Free it. I'll hold the door — I've had thirty years of practice."*
+- **Locked Lv 100 Grand Final Team (vs. Player Cap `95`!):** `Bronzong (98)` · `Lapras (98)` · `Kingdra (99)` · `Volcarona (99)` · `Mega Gallade (99)` · **Ace: `Zygarde 50% → Complete Forme (100)`**.
+- **Fate:** Burns out into quiet light holding the Concordance Ring open during the Arceus climax — reconciled with **Ilsa** (*"Little owl..."*) and **Sigrun** at his side if earned.
 
-### The Mourner / Rowan Ashby — leader of the Hollow (`HOLLOW_MOURNER`); former Grass Warden of Verdance
-- **Age 52.** Rangy and weathered, with soil permanently under his nails and a soft burr of a voice. As the Mourner he wears a grey cowl and a carved **ash-bark mask with one white lily**. A Chimecho-resonance plate inside the mask doubles his voice.
-- **Background:** Grass Warden for 24 years. His wife **Elin** (Juno's aunt) was Fixed in AF 288 while tending the Heartgarden. The Bleed turned her into a flowering tree that has never stopped blooming. Verdancers call it "the Bride Tree", and Rowan waters it every dawn. He attended three Tunings and asked Valen what they really did. Valen told him to tend his garden.
-- **Why him** (full justification in 02_FACTIONS):
-  - He is the man who loves the land most, and so the one who sees the Imprint as a sickness.
-  - He knows the Accord from the inside.
-  - His unmasking is what makes the SPINE-locked Juno succession happen.
-  - It turns the friendly rival's story into the emotional core of Act III.
-- **Personality:** Gentle, patient, funny with children, devastating when grieving. As the Mourner he is theatrical and liturgical, because grief needs ritual.
-- **Voice:**
-  - *(Rowan, Ch1)* "Everything that grows must be allowed to die, Juno. That's not sad. That's what *makes* room."
-  - *(The Mourner, Ch2, Saltmere stage)* "Three hundred years of pageantry. Ask your Warden why nothing in Verdance ever rots. Ask your Sovereign why the old capital is underwater. Let the land grieve."
-  - *(The Mourner, Ch5, holding the cracked Zap Plate, hand burning)* "No — no — what did you *do*?" *(He is speaking to Sable. The player will assume he means the PC or himself.)*
-  - *(Unmasked, Ch9)* "Juno. Don't look at me like that. Look at the flowers. Look at what they're standing on."
-- **Arc:** Gentle uncle (Act I) → masked zealot (Acts I–II, with fair clues) → unmasked and imprisoned (end of Act II) → tribunal (Ch13), where the PC's testimony matters → escapes in the Fault and leads the reformed "Lantern Hollow" as uneasy allies (Act IV) → in disguise at the Festival → in Homecoming, he is under the Bride Tree when Elin wakes.
-- **Team concept (as the Mourner):** **Trevenant** (ace; as Rowan in Ch1 he shows Juno and the PC a sickly Phantump he rescued from the Glasswood, which is a fair clue); **Shiftry**; **Cacturne**; **Gourgeist**; **Abomasnow**; **Breloom**. As Warden, his public team was gentler: Leavanny, Roserade, Sunflora.
+### Rowan Ashby — The Mourner (`HOLLOW_MOURNER`)
+- **Age 52.** Verdance's beloved Grass Warden for 24 years, Juno's gentle uncle, soil always under his nails. His wife **Elin** was Fixed into the Bride Tree in AF 288. Behind an ash-bark mask modeled on Ogerpon (voice doubled by a Chimecho resonance plate), he leads the Hollow — horrified when Sable's Splitter causes the Lumen Shatter and burns his left palm. Unmasked at Ironreach (Ch9B) shielding spectators with **Trevenant** (grown from his Ch1 rescued **Phantump**). Reforms the maskless **Lantern Hollow** after Ch13's Tribunal and Fault.
+- **Team:** `Shiftry` · `Cacturne` · `Gourgeist` · `Abomasnow` · `Breloom` · **Ace: `Trevenant`**.
 
 ---
 
-## MENTORS & ALLIES
+## 5. MENTORS, TRAVELING ALLIES & HEART ANCHORS
 
-### Professor Imelda Larch — Tidewatch Station, Ferrow's Landing
-- **Age 56.** Wiry, grey braid, oilskin coat, reading glasses on a chain. She constantly drinks a bitter kelp tea nobody else can stand.
-- **Secret:** She was **Meridian's Chief Engineer and invented the Lattice.** She left in AF 292 when her models showed the drain was accelerating the Bleed, and Voss buried the report. She was Ines's friend and knew the child was "hurt at the Fracture" and "different", but not about the Legend Plate.
-- **Why she has every starter:** Tidewatch's **Wayfarer Sanctuary** studies how foreign Pokémon resist Imprinting. For twenty years professors abroad sent her starter-line Pokémon, which explains the Reborn-style any-starter choice.
-- **Voice:** "I lit up this whole region, you know. Eleven cities on my design. And I think I'm killing it. Drink your tea." / "Science is just refusing to be lied to by things that can't talk."
-- **Arc:** Mentor (Act I) → investigator (Act II) → publishes the **Larch Papers** and is framed (Ch12) → hides in Cragholm and explains the badge-case telemetry (Ch14) → at the Festival she reads the Engine's live output (Act V).
+### Professor Imelda Larch — Tidewatch Station (Ferrow's Landing)
+- **Age 56.** Wiry, grey braid, oilskin coat, reading glasses on a chain, bitter kelp-tea addict. Runs the **Wayfarer Sanctuary** (explaining why every foreign starter is available).
+- **Secret & Arc:** Co-invented the Lattice twenty years ago alongside young **Aurelian Voss**, resigned in AF 292 when he buried her Bleed report. Broadcasts the **Larch Papers** from Odessa's Stormwatch Spire (Ch12), is framed by Kroll's Splitter false flag, shelters in Bastian's Cragholm seams (Ch14) where she dismantles your badge case's telemetry, and adjusts your collar in the Crownhaven tunnel (Ch21): *"You're fifteen, carrying a piece of heaven, and you still forgot a warm coat. Go win."*
 
-### Captain Edda Morrow — the ferry *Dovetail*
-- **Age 64.** Squat and weathered, with a gold tooth and a Lapras tattoo. Gruff with a hidden tenderness.
-- **Secret:** In AF 290 she ran the **night ferry** that smuggled Ines and the five-year-old PC out of Velmora on Morwen Vane's coin. Bringing them back on the last ferry is a coincidence that she doesn't believe is one.
-- **Voice:** *(Prologue)* "Don't look down at the strait at night, sprog. The old city's lamps still burn under there." / *(Ch1)* "You stand at the rail like somebody I used to know." / *(Ch15)* "I took you out on the night ferry. Brought you back on the last one. Tide's got a sense of humour."
-- **Role:** After the quarantine impounds the *Dovetail*, she turns smuggler. She runs the PC to the outer islands and to Underveil, and evacuates Crownhaven in the finale.
+### Wenlow — Corvin's Apprentice & Ebbmouth Dock-Boy *(Unpreventable Act IV Sacrifice)*
+- **Age 17.** Clumsy, radiant, band-aids in every pocket, endlessly optimistic.
+- **100-Hour Arc:**
+  - **Ch4 (Ebbmouth Debut):** Introduced early on Mill Quay as **Teo Reyes's** childhood dock-friend, patching up bruised wild Wingull and dreaming of apprenticing under Dr. Corvin Mott in Mirefen.
+  - **Ch8 (Mirefen Reunion):** Joyfully reunited as Corvin's apprentice inside the Quiet Ward, melting Corvin's dark cynicism by dragging him to eat dinner and tripping with MooMoo Milk trays.
+  - **Ch9 (Traveling Companion):** Travels with PC, Juno, and Rook to Cindervault and Ironreach, risking himself to help childhood friend Teo during the Conclave crisis.
+  - **Ch16 (The Sump Raid — 100% Pokémon-Native Tragedy):** During Meridian's collar-overclocked raid on Nadir, Wenlow throws himself and his bruised **Chansey / Audino** in front of a Quiet Ward stretcher carrying a crystallized child, holding up a Protect barrier as a runaway collar-overclocked **Magnezone / Houndoom** unleashes an overloaded **Hyper Beam / Zap Cannon**. Silent white-out — only a cracked Lattice collar and Corvin's shaking hands holding Wenlow's dropped bandage tin.
 
-### Brother Wick — Hollow theologian (`HOLLOW_WICK`)
-- **Age 70.** A defrocked Prism Choir priest, blind in one eye, gentle, who quotes scripture he was excommunicated for reading. He co-founded the Hollow with Rowan and is the source of the "Return" doctrine.
-- **Voice:** "The Choir teaches that the Plates were a gift. Child, nobody bleeds for three hundred years from a *gift*."
-- **Role:** Hollow admin (Ch7). Later he becomes the bridge to Celestine's Hymn of Return.
+### Captain Edda Morrow — *The Dovetail*
+- **Age 64.** Gold tooth, Lapras tattoo, rough voice hiding fierce tenderness. Smuggled Ines and five-year-old PC out on the AF 290 night ferry on Morwen's coin; brings you back on the last ferry in AF 300; later captains the dive barge down into Drowned Aurelia (Ch17) and evacuates Crownhaven (Ch21).
 
-### Calla Wren — Voss's executive assistant
-- **Age 26.** Immaculate and polite. She runs the scanner at the dock in the Prologue.
-- **Arc:** She becomes increasingly uneasy. She leaks Voss's itinerary to Nyx (Ch17) and smuggles Larch the arena's power schematics in Act V. She is a quiet defector, never a fighter.
+### Brother Wick (`HOLLOW_WICK`) & Calla Wren
+- **Brother Wick (70):** Gentle, one-eyed defrocked Prism Choir elder with his blind `Noctowl / Xatu` and Psychic/Ghost squad; co-founded the Hollow with Rowan and bridges to Celestine's Hymn of Return.
+- **Calla Wren (26):** Voss's immaculate executive aide who runs the Prologue dock scanner; quietly defects across Acts III–V, leaking Spire footage to Rook and risking her life to smuggle arena power schematics to Larch at the Night of Masques (`:ch20_calla`).
 
 ---
 
-## THE EIGHTEEN WARDENS
+## 6. THE EIGHTEEN WARDENS (LOCKED 1–18 ORDER)
 
-Format: look/age · personality · voice · motivation · secret · plot role · arc & reappearances · ace concept.
+### 1. Kaito Ren — Fighting — `LEADER_KAITO` — Cap `20` *(Promise Seal)*
+- **Venue & Field:** **Accord Proving Ring (Elowen Coast)** in Act I (`:COLOSSEUM` sunlit rookie dojo) → transfers back to **Nadir's Ironreach Pit** to host Act II's Warden Conclave!
+- **Age 39.** Ex-Wardguard Captain, jaw burn-scar, training wraps always on, laconic and fiercely honorable (`"Stand up. Again."`).
+- **80-Hour Delayed Secret (`Marrowgate`, AF 285):** Sealed a Bleed-struck border town with living survivors inside on Valen's orders while his partner **Lucario** sensed Aura knocking behind the iron gate. **Act I Pokédex Foreshadowing:** His veteran **Sawk** stands silent night-watch outside his door, and his young **Riolu** refuses to sleep in rooms with iron latches and flinches at slamming gates — then whines in startled awe sensing the PC's chest scar as *"silence"*!
+- **Signature 5-Ball Veteran-Swap Animation (Ch1):** Seeing `0` seals, Kaito recalls his five veteran heavyweights (`Machamp, Conkeldurr, Hawlucha, Mienshao, Breloom`) and clips five fresh Poké Balls forward for his rookie dojo squad — while veteran **`Sawk`** snaps its black belt (*Sturdy*) and refuses to leave the ring!
+- **EXACT LOCKED Gym 1 Team (Cap 20, 100% neutral into Grass/Fire/Water):**
+  `Tyrogue (17)` · `Mankey (17)` · `Riolu (18)` · `Pawmo (18, Iron Fist)` · `Combusken (19, Speed Boost)` · **Ace: `Sawk (20, Sturdy)`**.
+- **180-Hour Festival Quarterfinal Payoff (Ch20, Lv 95):** No Veteran-Swap — all six titans unleashed: `Machamp (95)` · `Conkeldurr (95)` · `Hawlucha (95)` · `Mienshao (95)` · `Sawk (95, Sturdy)` · **Ace: `Mega Lucario (95)`** *(evolved directly from his Gym 1 Riolu!)*.
 
-### 1. Dorian Pell — Normal — Saltmere — `LEADER_DORIAN` — `:GRAND_STAGE`
-- **56.** Former matinee idol in a velvet coat with a silver-topped cane he doesn't need. His laugh fills rooms on purpose.
-- **Personality:** Flamboyant, vain, and generous. He speaks in stage directions ("*Enter, stage left, our brave challenger!*") and is a devoted father-figure to his troupe. As the first Warden most challengers meet, he makes them look good on purpose: a first gym "should be an occasion".
-- **Voice:** "Saltmere is the only city in Velmora where nothing is a miracle, darling. So we *built* our own." / "Every pageant is a lie. The trick is choosing which lie to tell." / *(Act V)* "Tonight, for one night only, the truth. Lights, please."
-- **Motivation:** Keep the stage alive in a city with nothing else.
-- **Secret:** As the Accord's Pageant-Master he stages the official *Pageant of the Prismfall* and knows it's propaganda. He owns the last copy of **"The Gilded King"**, a banned play by Ansel Crewe, a playwright executed in AF 52, that tells the true story.
-- **Plot role:** The first Warden (Ch2). His gym is a simple, handsome theater (a walk up the aisle, three actors, one curtain rope) and a **single battle** on the PC's first gym field: the house loves a show. The badge case first hums in his hands, in the one city where nothing strange ever happens. The Mourner hijacks his pageant the same night (Ch2), and he slips the PC the play's prologue page, the first written clue. Saltmere is Elowen's free port, chartered to answer to no king, and Dorian guards that charter jealously against Queen Maelis's tax-collectors (he conducts the weekly booing of her barge himself).
-- **Arc:** His troupe gives the PC the gift Eevee "Understudy" right after Gym 1 (Ch2). In Act III Elowen's crown shuts his Lantern Theatre at Meridian's request for a satire about Meridian. On the Festival's Night of Masques (Act V) he stages "The Gilded King" in Crownhaven in front of Voss, which turns public opinion. He casts **Celestine**, who cannot lie, as the voice of Princess Maren's lament.
-- **Ace:** **Meloetta** (the Prima Donna — Aria the singer, Pirouette the dancer; a wandering muse who joined the Pell Playhouse years ago and draws no salary; she holds back to Act One tempo in Gym 1 and is never catchable there; full power in the post-game Crownhaven Encore and the Festival Pageant Bout); also **Smeargle** (set painter), **Chatot** (diva), **Hisuian Zorua** (phantom understudy), **Ditto** (body double), **Kecleon** (quick-change artist; Color Change is a costume change), and later **Mega Lopunny** / **Exploud**.
+### 2. Dorian Pell — Normal — `LEADER_DORIAN` — Cap `30` *(Spotlight Seal)*
+- **Venue & Field:** **Saltmere Playhouse (Elowen)** · `:GRAND_STAGE`.
+- **Age 56.** Velvet-coated former matinee idol with a silver-topped cane and booming laugh; conducts Saltmere's weekly ceremonial booing of Queen Maelis's tax barges.
+- **Secret & Arc:** Stages the Accord's official Prismfall pageant knowing it is propaganda — and owns the last surviving copy of Ansel Crewe's banned play ***The Gilded King*** (AF 52). Slips you Act I / Prologue after the Mourner hijacks the pageant (Ch2), gifts Eevee *"Understudy"*, and defies Meridian censorship in Ch20 by staging the uncensored play on the Night of Masques with **Celestine** (who cannot lie) as Princess Maren!
+- **EXACT LOCKED Gym 2 Greatest Showman Team (Cap 30):**
+  `Smeargle (27)` *(set painter)* · `Chatot (28)` *(diva)* · `Hisuian Zorua (28)` *(phantom understudy)* · `Ditto (28)` *(body double)* · `Kecleon (29)` *(quick-change artist)* · **Ace: `Meloetta (30, Relic Song)`** *(wandering muse who chose his playhouse because she loved his music; Aria ↔ Pirouette)*.
 
-### 2. Tamsin Loom — Bug — Briarwick — `LEADER_TAMSIN` — `:SILKWOOD`
-- **19.** Ink-stained fingers, a measuring tape around her neck, and a moth-wing shawl woven by her late grandmother. She became Warden last spring when Old Mother Loom died.
-- **Personality:** An anxious perfectionist who apologizes constantly. She thinks in thread and turns ferocious the moment her people are threatened.
-- **Voice:** "Sorry — sorry — the Silkwood's a bit tangled today. Like me." / "A thread holds because it's twisted with others. Alone it's just... string." / *(battle start)* "We spun this whole hollow together, the Bugs and me. Don't you dare tear it."
-- **Motivation:** Keep Briarwick's looms running and live up to a legend.
-- **Secret:** Briarwick is bankrupt. She secretly signed a Meridian Lattice contract alone, and the Lattice is pushing the Glasswood (a crystallizing Bleed) toward the silk-moth groves.
-- **Plot role:** The second Warden (Ch3). After the Mourner's public question in Saltmere ("Ask your Warden"), she is the first Warden the PC sees who has an answer to hide. She gives the PC their first look at Meridian's double edge (the free light works, and so does the glass) and the first Hollow sabotage (Thistle's cut survey flags). Her gym is the first real puzzle and a **double battle**: "a thread holds because it's twisted with others."
-- **Arc:** Confesses after the gym and either tears up the contract publicly (`TAMSIN_PUBLIC_CONFESSION`) or renegotiates it quietly. Reappears in Ch10 at the Verdance succession as the first small-town Warden to join Juno's Greenward bloc, and again in Act V weaving the Festival's eighteen banners. During the hijack, her Galvantula nets catch falling arena debris.
-- **Ace:** **Leavanny** line (the tailor; Swadloon at Gym 2, cap 19), fighting beside a partner in doubles; later **Galvantula**, **Masquerain**.
+### 3. Tamsin Loom — Bug — `LEADER_TAMSIN` — Cap `35` *(Loom Seal)*
+- **Venue & Field:** **Briarwick Loomhouse (Elowen)** · `:SILKWOOD` *(Double Battle)*.
+- **Age 19.** Ink-stained fingers, measuring tape around her neck, late grandmother's moth-wing shawl; anxious perfectionist who turns fierce when her weavers are threatened.
+- **Secret & Traveling Arc:** Secretly signed a Meridian Lattice contract to save bankrupt Briarwick, unwittingly drawing the Glasswood Bleed into the silk-moth groves (Glass-Struck Vespiquen boss, Ch3). **Joins PC + Juno's traveling crew** through Ebbmouth and Lumen City (Ch4–6), where her blunt zero-glamour honesty sparks her slow-burn romance with **Rook Calder**! Returns to Briarwick braver, backs Juno's Greenward bloc (Ch10), and catches falling arena crystal with Galvantula nets in Ch21.
+- **Locked Gym 3 Double-Battle Team (Cap 35):** `Ribombee (32)` + `Masquerain (32)` · `Araquanid (33)` + `Galvantula (33)` · `Scyther (34)` + **Ace: `Leavanny (35)`**.
 
-### 3. Marisol Reyes — Water — Ebbmouth — `LEADER_MARISOL` — `:WATER_SURFACE`
-- **34.** Broad-shouldered dockworker in rolled sleeves and a union pin, with a laugh like a foghorn. Ebbmouth is Isenmar's southern port and the only city whose Warden is **elected** (by the Ebb Guild). The Guild has fought Thane Eirik's harbor taxes for a generation.
-- **Personality:** Brash, warm and profane ("tides take it"). She would die for her crews.
-- **Voice:** "The Ebb runs both ways. Always has. Lately it can't decide." / "Meridian pays my people. Meridian's killing my river. Pick one, kid, I dare you." / *(Ch9 or Ch13, if Teo died)* "He was nineteen. *Nineteen.* Tell me again how the Hollow are the monsters."
-- **Motivation:** Jobs versus the river: she needs both.
-- **Secret:** Her little brother **Teo** runs Ebbmouth's Hollow cell. She has been tipping him off about Meridian patrols.
-- **Plot role:** K2 happens on her causeway. Teo is a recurring Hollow admin.
-- **Arc:** At Ironreach the PC's choice decides whether Teo lives (`TEO_SAVED`). Either way, in Act III she leads the **Ebbmouth strike** and cuts the tidal Lattice. In Act V her fishing fleet evacuates Crownhaven's lower city during the hijack.
-- **Ace:** **Gyarados** (raised from a Magikarp on her first day on the docks: "Everyone laughed at it too."); also **Floatzel**, **Pelipper**, **Lanturn**.
+### 4. Marisol Reyes — Water — `LEADER_MARISOL` — Cap `40` *(Tide Seal)*
+- **Venue & Field:** **Ebbmouth Harbor (Isenmar)** · `:WATER_SURFACE`.
+- **Age 34.** Broad-shouldered elected dock-Warden with rolled sleeves, union pin, and foghorn laugh. Caught between Meridian's paychecks, the stuttering River Ebb, Thane Eirik's taxes, and protecting her 19-year-old Hollow brother **Teo**.
+- **Arc:** Introduces Teo & **Wenlow** in Ch4; leads the Ebbmouth dock strike in Act III; shares Cragholm/Underveil camp in Act IV; commands Isenmar's fleet on the Glass Dunes & evacuates Crownhaven citizens in Ch21.
+- **Locked Gym 4 Team (Cap 40):** `Pelipper (37)` · `Lanturn (37)` · `Gastrodon (38)` · `Floatzel (38)` · `Palafin / Poliwrath (39)` · **Ace: `Gyarados (40)`** *(raised from a laughed-at Magikarp)*.
 
-### 4. Rook Calder — Electric — Lumen City — `LEADER_ROOK` — `:NEON_GRID`
-- **20.** Bleached undercut, holo-jacket and a Rotom camera drone always recording. Lumen's celebrity Warden and the face of every Meridian billboard.
-- **Personality:** Hyper and charismatic, with catchphrases ("Stay *charged*, Lumen!") and deep insecurity. He has never been offline long enough to know who he is.
-- **Voice:** "Chat says you're cute. Chat also says you're gonna lose. Chat's wrong a lot." / *(after the Shatter, off-camera)* "...Turn it off. Rotom. Turn it *off*."
-- **Motivation:** Stay loved.
-- **Secret:** **He doesn't hold the Zap Plate.** It sits in Meridian Spire's Plate Vault. Rook is a contractual figurehead whose family's debts Meridian paid off.
-- **Plot role:** His city is where the Shatter happens. Dex, the soda-seller kid the PC met earlier, is one of the twelve Fixed.
-- **Arc:** The Shatter breaks him open. In Act III he quietly visits the glass victims every night. In Act IV he leaks raw Spire security footage of Sable entering with a Meridian keycard. In Act V he cuts Lumen's grid from the arena feed during the hijack, starving the Engine and blacking out his own city. "First time Lumen's been dark in ten years. Kinda pretty."
-- **Ace:** **Rotom** (his camera drone, in a battle form); later **Toxtricity** (punk idol), **Luxray**, **Electivire**.
+### 5. Rook Calder — Electric — `LEADER_ROOK` — Cap `44` *(Volt Seal)*
+- **Venue & Field:** **Darkened Lumen City (Zenith)** · `:NEON_GRID` *(emergency half-light, Act II Opener Ch6 — AFTER the Ch5 Shatter!)*.
+- **Age 20.** Bleached undercut, holo-jacket, prankster **Rotom** camera-drone. Lumen's livestreaming celebrity Warden whose world collapses when Dex is crystallized in Ch5 (*"...Turn it off. Rotom. Turn it off."*).
+- **Secret & Traveling Arc:** Never held the Zap Plate — Meridian paid his family's debts and locked it inside Spire Vault. In Ch6 he feeds Dex's loyal Yamper at 3 a.m., heals his traumatized Rotom without cameras, hands his holo-visor to **Tamsin**, pulls on a plain hooded jacket, and **joins your traveling crew** across Ossaria, Nadir, and Ashkaar! In Ch16 he infiltrates Cogsworth with you to free Zekrom, and in Ch21 cuts Lumen's power grid from the Arbiter Engine (*"First time Lumen's been dark in ten years. Kinda pretty."*).
+- **Locked Gym 5 Team (Cap 44):** `Kilowattrel (41)` · `Pawmot (42)` · `Heliolisk (42)` · `Luxray (43)` · `Toxtricity (43, Amped)` · **Ace: `Rotom-Wash / Rotom-Heat (44)`**.
 
-### 5. Sahar Ostrand — Ground — Duneholt — `LEADER_SAHAR` — `:DESERT`
-- **58.** Archaeologist-Warden in a sand-colored keffiyeh and wire spectacles. She has a dry cough from forty years in the dunes.
-- **Personality:** Measured and patient. A teacher at heart, with very dry humor.
-- **Voice:** "The desert keeps everything. It just doesn't keep it where you left it." / "I buried the truth once because I was told to. The sand dug it up. I'd rather not argue with sand twice."
-- **Motivation:** Duneholt's aquifer is collapsing under Meridian's deep drills, which Ossaria's **Prince-Elector Idris Kassan** licensed without asking her. She also runs the **Dig Lab**, the game's fossil-revival service.
-- **Secret:** In AF 281 she uncovered the **Aurel murals** beneath the Old Caravanserai, reported them to Valen, and sealed them on his order.
-- **Plot role:** First concrete Prismfall clue. She gives the PC the **Duneholt Rubbing** (key item).
-- **Arc:** Confesses after the gym. In Act IV she reads the Year of Two Weathers in Groudon's glyphs and knows where the war will end ("The sand remembers the sea. It doesn't want it back."), then leads the expedition into the Drowned Crown (Ch17). In Act V she testifies before the Accord Council.
-- **Ace:** **Claydol** (an ancient effigy, the archaeologist's partner); also **Hippowdon**, **Krookodile**, **Sandaconda**.
+### 6. Sahar Ostrand — Ground — `LEADER_SAHAR` — Cap `48` *(Dune Seal)*
+- **Venue & Field:** **Duneholt (Ossaria)** · `:DESERT`.
+- **Age 58.** Dry-humored archaeologist-Warden in a sand-colored keffiyeh and wire spectacles; runs Duneholt's **Fossil Dig Lab**.
+- **Secret & Arc:** Sealed the Aurel **Unown** murals beneath Duneholt ten years ago on Valen's order — watches in awe as living Unown rearrange themselves around your Legend shard (Ch7), hands you the *Duneholt Rubbing*, reads Groudon's ancient glyphs in the Undersands (Ch14), and guides the dive into Drowned Aurelia (Ch17).
+- **Locked Gym 6 Team (Cap 48):** `Hippowdon (45)` · `Runerigus (46)` · `Sandaconda (46)` · `Krookodile (47)` · `Flygon (47)` · **Ace: `Claydol (48)`**.
 
-### 6. Corvin Mott — Poison — Mirefen — `LEADER_CORVIN` — `:CORROSIVE_MIRE`
-- **41.** Gaunt, in a long oilcloth coat and a plague-doctor half-mask he wears "for the smell, mostly". He runs the Mirefen Infirmary in Nadir's runoff marsh, where Zenith's Lattice slag drains into the Toxic Plate's mire. His apprentice **Wenlow** (17) is cheerful, clumsy and doomed: Wenlow is killed in the Sump Purge (Ch16), and the player can't prevent it.
-- **Personality:** Sardonic, morbid and wickedly funny, and he hasn't slept properly since AF 288.
-- **Voice:** "Everything's poison, dear. Dose makes the cure." / "I've a ward of forty patients slowly turning into garden furniture. Forgive me if I don't stand for the Sovereign's anthem." / *(battle)* "Don't worry. I'm a doctor. I know exactly how much this hurts."
-- **Motivation:** Keep his Fixing patients alive.
-- **Secret:** He treats Hollow wounded off the books, and he **treated the Mourner's burned hand** the night of the Lumen Shatter. He knows exactly who Rowan is.
-- **Plot role:** The **Quiet Ward** shows the human cost of the Bleed. His ledger is where Juno finds the clue (J2).
-- **Arc:** In Act III he is arrested under the Mandate for aiding terrorists, and an optional sidequest frees him (`CORVIN_FREED`). In Act IV he runs the field hospital in Cragholm. In Act V he privately treats Valen and is the one who tells the PC, "He has weeks. Maybe."
-- **Ace:** **Toxapex** (the patient defender); also **Amoonguss**, **Drapion**, **Crobat**.
+### 7. Corvin Mott — Poison — `LEADER_CORVIN` — Cap `52` *(Vial Seal)*
+- **Venue & Field:** **Mirefen Infirmary / Quiet Ward (Nadir)** · `:CORROSIVE_MIRE` *(Double Battle)*.
+- **Age 41.** Gaunt apothecary-Warden in oilcloth coat and plague-doctor half-mask; sardonic, wickedly funny, exhausted from tending forty Fixing humans and their loyal Pokémon.
+- **Secret & Found-Family Arc:** Treated the Mourner's Zap-burned left palm on Lumen night (where Juno spots Rowan's lilies in his ledger, Ch8). Fiercely devoted father-figure to apprentice **Wenlow**, whose death in Ch16's Sump Raid breaks Corvin's cynical armor open forever. Runs Cragholm's mobile field ward (Ch14), helps shatter Pecharunt's Sweetrot (Ch18), and privately treats dying Valen in Act V.
+- **Locked Gym 7 Double-Battle Team (Cap 52):** `Amoonguss (49)` + `Crobat (49)` · `Glimmora (50)` + `Drapion (50)` · `Galarian Slowking (51)` + **Ace: `Toxapex (52)`**.
 
-### 7. Brann Holloway — Fire — Cindervault — `LEADER_BRANN` — `:VOLCANIC`
-- **63.** A giant with a braided beard, forge apron and hands like anvils. Valen's oldest friend and his AF 280 Festival final opponent.
-- **Personality:** Booming, jovial and sentimental. He cries at weddings and tells terrible jokes.
-- **Voice:** "Some things you forge to last. Some things you forge to *break* right — that's the harder craft." / "Valen and I nearly killed each other in the Festival of '80. Best day of my life." / *(Act IV)* "Aye. I reset the Crown's stone myself after the Fracture. It was smaller than it should've been. I never asked where the rest went."
-- **Motivation:** Protect his friend and his forge.
-- **Secret:** He is **"the Sovereign's Hand"**, the one Warden who knows about the Tuning and that Valen is dying.
-- **Plot role:** The Caldera Crisis (Ch8). He is a commoner in a feudal kingdom: Ashkaar's Dragon-Lord, **Dominar Hrothgar Ashfall**, treats Cindervault's forges as his armory and demands the **Light Stone** (Reshiram) that Brann's guild has kept for centuries. Brann refuses. He confirms the truth about the Tuning when confronted in Act IV.
-- **Arc:** He stands guard beside Valen through the Festival. After Valen dies, he forges the memorial from the Crown's broken setting.
-- **Ace:** **Coalossal** (a walking forge); also **Arcanine** (loyalty), **Magmortar**, **Camerupt**.
+### 8. Brann Holloway — Fire — `LEADER_BRANN` — Cap `56` *(Anvil Seal)*
+- **Venue & Field:** **Cindervault Forge (Ashkaar)** · `:VOLCANIC`.
+- **Age 63.** Giant, booming forge-master with braided beard and anvil hands; Valen's oldest friend, AF 280 Festival runner-up, and **"the Sovereign's Hand."**
+- **Secret & Arc:** Defies Dominar Hrothgar's demand for **Reshiram's Light Stone** (Ch9A); reset the cracked Crown stone after AF 290 and forged Bastian's odd Prism Keystone Ring; shares an uneasy glance with Kaito at Ironreach (Ch9B); finally confesses Valen's dying crystal arm on the docks at the end of Act IV (Ch17).
+- **Locked Gym 8 Team (Cap 56):** `Torkoal (53)` · `Arcanine (54)` · `Camerupt (54)` · `Ceruledge / Armarouge (55)` · `Magmortar (55)` · **Ace: `Coalossal (56)`**.
 
-### 8. Kaito Ren — Fighting — Ironreach — `LEADER_KAITO` — `:COLOSSEUM`
-- **39.** Ex-Wardguard captain, close-cropped hair, a burn scar along his jaw, training wraps always on. Ironreach is Nadir's pit-fighting quarter, carved into the old Aurel-era mine shafts. Its Warden is whoever wins the **Iron Trial**, and he has held the seat for nine years. He is the only ex-Accord soldier Nadir trusts.
-- **Personality:** Disciplined and laconic. He speaks in short declarative sentences and is fiercely honest about everything except one thing.
-- **Voice:** "Stand up. Again." / "A fist is a promise. Don't make one you won't keep." / *(Act III, testimony)* "Marrowgate. Fifteen years ago. My orders. My unit. I sealed the gate. They were still knocking."
-- **Motivation:** Atone.
-- **Secret:** In AF 285 he led the Wardguard detachment that **sealed Marrowgate**, a Bleed-struck town, with Fixing survivors still inside, on Valen's order. His Lucario could feel them.
-- **Plot role:** Gym 8, and his Colosseum hosts the Conclave attack.
-- **Arc:** In Act III he testifies publicly about Marrowgate if the PC encourages him (`KAITO_TESTIFIED`), which shatters the Accord's credibility and makes him the Wardens' conscience. In Act V he is a Festival entrant (opponents per the Festival draw, NARRATIVE_KEYS §6) and fights with the PC in the hijack.
-- **Ace:** **Lucario** ("It remembers for me."); also **Conkeldurr**, **Hawlucha**, **Machamp**.
+### 9. Juno Hale — Grass — `LEADER_JUNO` — Cap `60` *(Bloom Seal)*
+- **Venue & Field:** **Verdance Heartgarden (Elowen)** · `:FLOWER_GARDEN`. *(See §3 Rivals for full profile and locked 6-mon team!)*
 
-### 9. Juno Hale — Grass — Verdance — `LEADER_JUNO` / `RIVAL_JUNO` — `:FLOWER_GARDEN`
-See Rivals. She succeeds **Rowan Ashby** in Ch10. Her trial ends with bonding to the Meadow Plate at the foot of the Bride Tree. Gym 9 is **J3**. Her Warden-era ace is **Tsareena**, and the `:FLOWER_GARDEN` growth stages track her confidence.
+### 10. Anja Sorrel — Ice — `LEADER_ANJA` — Cap `64` *(Rime Seal)*
+- **Venue & Field:** **Rimeholt Frozen Lake (Isenmar)** · `:FROZEN_LAKE`.
+- **Age 46.** Blunt, dry-witted matriarch in Mamoswine-hide coat; younger sister of **Thane Eirik Sorrel**.
+- **Secret & Arc:** Leading pro-Meridian Warden because heating Lattices kept Rimeholt's children warm; suppressed cracking-ice telemetry out of loyalty until Meridian's overdraw splits Lake Rime and wakes **Kyogre** (Ch11). Leads refugees to Cragholm (Ch14), risks her life at the Skaldfast war front, and casts a crucial Conclave vote in Act V.
+- **Locked Gym 10 Team (Cap 64):** `Walrein (61)` · `Froslass (62)` · `Weavile (62)` · `Avalugg (63)` · `Cetitan (63)` · **Ace: `Mamoswine (64)`**.
 
-### 10. Anja Sorrel — Ice — Rimeholt — `LEADER_ANJA` — `:FROZEN_LAKE`
-- **46.** Ice-fisher matriarch with a Mamoswine-hide coat, rime in her eyebrows, and a pipe she never lights indoors.
-- **Personality:** Blunt and pragmatic, with a sense of humor so dry it squeaks. She is contemptuous of southerners who moralize from warm houses.
-- **Voice:** "You want me to choose between my principles and my grandchildren's toes? Easy choice. Toes." / "Ice remembers. Every crack. Every weight. You walk on my lake, it knows your name by spring." / *(after the Thaw)* "I read the numbers. I *read* them. And I signed anyway, because the heaters were warm."
-- **Motivation:** Rimeholt's people survive an endless winter. Meridian's heat keeps children alive. She is the younger sister of **Thane Eirik Sorrel**, Isenmar's ruler, who signed the kingdom-wide heat contract. She signed Rimeholt's Lattice out of loyalty to him as much as to her people.
-- **Secret:** She knew the Lattice readings showed the lake cracking and suppressed them.
-- **Plot role:** The leading pro-Meridian Warden in Act III's political split.
-- **Arc:** **The Thaw** (Ch11): the Lattice overdraws and the lake breaks, and part of the city sinks (`:FROZEN_LAKE` → `:WATER_SURFACE`). She breaks with Meridian publicly (or the PC exposes her, `ANJA_EXPOSED`). In Act IV she brings a column of Rimeholt's refugees east to Cragholm under the Ossarian bone-carters' banner, then goes to the front at Skaldfast and is taken prisoner by Ashkaar (`:war_prisoner`). In Act V she casts the deciding Conclave vote to strip Meridian of Festival security. The vote fails anyway, because Hollis has bought enough Wardens.
-- **Ace:** **Mamoswine** (matriarch of the herd); also **Avalugg**, **Walrein**, **Weavile**.
+### 11. Odessa Gale — Flying — `LEADER_ODESSA` — Cap `68` *(Gale Seal)*
+- **Venue & Field:** **Skyreach Gale Post (Zenith)** · `:STORMFRONT` *(Double Battle)*.
+- **Age 27.** Aviator goggles, eyebrow scar, reckless grin; Captain of the Corviknight/Noivern courier guild.
+- **Secret & Relationships:** Smuggles refugees through the Stormfront; keeps the Dead-Letter Archive holding Morwen's letters to Ines; razor-sharp ex-lover and covert smuggling partner of **Nyx Calloway**. Broadcasts the **Larch Papers** from Stormwatch Spire (Ch12), evacuates Larch into Antumbra, flies you across Ossaria's siege lines, and airlifts Crownhaven citizens during Ch21's hijack.
+- **Locked Gym 11 Double-Battle Team (Cap 68):** `Pelipper (65)` + `Kilowattrel (65)` · `Swanna (66)` + `Skarmory (66)` · `Noivern (67)` + **Ace: `Corviknight (68)`**.
 
-### 11. Odessa Gale — Flying — Skyreach — `LEADER_ODESSA` — `:STORMFRONT`
-- **27.** Aviator goggles, scarf, a scar through one eyebrow, and a laugh carried off by the wind. Captain of **the Gale Post**, the airship-and-wing courier guild based in Skyreach, Zenith's airship spire. Its mail runs through the permanent storm wall, the Stormfront, to every kingdom and the outer islands.
-- **Personality:** Irreverent, quick, flirtatious, reckless and brave. She hates rules she didn't write.
-- **Voice:** "Skyreach's got one law: the wind doesn't care. Everything else is negotiable." / "I've flown letters through three storms and a Bleed. You want me to hand them to Meridian because a clerk said 'please'?" / *(battle)* "Hold onto something. No, really."
-- **Motivation:** Keep the post flying, and keep people *free*.
-- **Secret:** She smuggles refugees past the quarantine through the Stormfront to the outer islands. She has carried Hollow messages. Her **dead-letter archive** holds undeliverable mail from ten years back, including letters from Morwen Vane to "I." (Ines) abroad.
-- **Plot role:** K5. Larch broadcasts the Larch Papers through her relays.
-- **Arc:** Meridian raids the Post in Act III. In Act IV she flies the PC over the siege lines in Ossaria to the Ashkaar Siege Camp (`:war_prisoner`). In Act V she airlifts civilians during the hijack. She is a Festival entrant (R16 vs Valen, and loses with style).
-- **Ace:** **Corviknight** (the air-taxi); also **Pelipper** (the old mail carrier), **Swanna**, **Noivern**.
+### 12. Ilsa Marr — Psychic — `LEADER_ILSA` — Cap `72` *(Lucid Seal)*
+- **Venue & Field:** **Lucent Athenaeum (Antumbra)** · `:MINDSCAPE`.
+- **Age 31.** Provost of Lucent Athenaeum; silver-blonde hair pinned with a pencil, thick noise-cancelling earmuffs because she involuntarily reads loud surface emotions, guarded by her razor-sharp **Hatterene**.
+- **Secret & Arc:** **Sovereign Valen's estranged daughter**, deeply resentful that he chose the Crown and mentored **Sigrun** over his own child. Guides you through your AF 290 Mindscape memory (Ch13), presides over Rowan's Tribunal, forges a fierce sisterhood with Sigrun backstage in Ch20, removes her earmuffs to reconcile with dying Valen (*"Little owl..."*), and broadcasts Arceus's voice across the Prism Arena in Ch21.
+- **Locked Gym 12 Team (Cap 72):** `Bronzong (69)` · `Espeon (70)` · `Reuniclus (70)` · `Gardevoir / Gallade (71)` · `Indeedee / Slowking (71)` · **Ace: `Hatterene (72)`**.
 
-### 12. Ilsa Marr — Psychic — Lucent — `LEADER_ILSA` — `:MINDSCAPE`
-- **31.** Provost of the Lucent Athenaeum. Silver-blonde hair pinned with a pencil, high-collared academic robes, noise-cancelling earmuffs she wears around anyone emotional.
-- **Personality:** Cool, precise and unnervingly perceptive. She can read surface thoughts involuntarily and finds crowds unbearable. She is wry, lonely and secretly kind.
-- **Voice:** "You're thinking very loudly. Please stop." / "The truth is a weapon. I've kept it sheathed for ten years. Don't mistake that for mercy." / *(Act V, to Valen)* "You chose a country over a daughter. Fine. Then *save the country*, Father. Don't make a child pay for it."
-- **Motivation:** Know everything; risk nothing.
-- **Secret:** She is **Valen's estranged daughter**. She has read the Tuning, his dying and his plan for "the child" out of his mind and kept silent.
-- **Plot role:** Guides the PC through the Mindscape (Ch13), where they recover the AF 290 memory. She hosts Rowan's tribunal at the Athenaeum.
-- **Arc:** In Act IV she sends the PC the **Concordance's Secret Articles**. In Act V, if the player completes her sidequest ("Little Owl"), she reconciles with Valen before the final (`ILSA_RECONCILED`). In the finale she holds the panicking crowd's minds calm and gives Arceus's voice to everyone in the arena.
-- **Ace:** **Hatterene** (it attacks emotions that are too loud); also **Reuniclus**, **Espeon**, **Bronzong**.
+### 13. Bastian Ore — Rock — `LEADER_BASTIAN` — Cap `76` *(Seam Seal)*
+- **Venue & Field:** **Cragholm Deep Seams (Ossaria)** · `:CRYSTAL_CAVERN`.
+- **Age 74.** Oldest Warden alive; stooped, miner's lamp, clay pipe, enormous hands, selectively half-deaf; guided by granddaughter **Pip Ore (14)**.
+- **Secret & Arc:** Shelters Larch, Corvin's field ward, refugees, and Lantern Hollow in Cragholm's seams (Ch14); gives the first eyewitness testimony of young **Voss's** engineers rigging Valen's Crown in AF 290; gifts you Brann's **Prism Mega/Z-Ring** on Ring-Day. In *Homecoming*, passes peacefully *"with nothing in his keeping."*
+- **Locked Gym 13 Team (Cap 76):** `Carbink (73)` · `Golem (74)` · `Rhyperior (74)` · `Garganacl (75)` *(purifying salt mirrors his sanctuary)* · `Gigalith (75)` · **Ace: `Mega Aerodactyl "Amber" (76)`**.
 
-### 13. Bastian Ore — Rock — Cragholm — `LEADER_BASTIAN` — `:CRYSTAL_CAVERN`
-- **74.** The oldest Warden. Stooped, with a miner's lamp on his hat, a clay pipe and enormous hands. He is half-deaf and pretends to be fully deaf when it suits him.
-- **Personality:** Folksy, stubborn and kind. He tells long stories that turn out to be important.
-- **Voice:** "Rock's patient. Rock'll wait for you to make a mistake for a thousand years. I'm only seventy-four, so I'll wait for about ten minutes." / "I've seen three Festivals, two Sovereigns and one crown break. Sit down, I'm telling you about the crown."
-- **Motivation:** Protect the people under his mountain.
-- **Secret:** He shelters fugitives in Cragholm's deep seams (Larch, Hollow, Rimeholt refugees). At the AF 290 Fracture he **saw Meridian technicians at the Crown's mount** and kept silent for ten years after the purge.
-- **Plot role:** The first eyewitness account of the Fracture (Ch14).
-- **Arc:** Defends Cragholm during the Meridian raid. In Act V he is too old to compete but stands at the ceremony carrying the Stone Plate. In Homecoming he dies peacefully in the epilogue, "the first Warden in three hundred years to die with nothing in his keeping".
-- **Ace:** **Gigalith** (crystal); also **Carbink**, **Rhyperior**, **Golem**, and his old **Aerodactyl "Amber"**, his Mega (SPINE Rev 21). He keeps Brann's odd ring under his mountain for ten years and gives it to the PC (the Ring-Day, Ch14).
+### 14. Ysolde Ashgrave — Ghost — `LEADER_YSOLDE` — Cap `80` *(Candle Seal)*
+- **Venue & Field:** **Gravenmoor Hollow Cathedral (Antumbra)** · `:HOLLOW_CATHEDRAL`.
+- **Age 37.** Layered black lace, veil, ever-lit lantern, quiet unbreakable warmth. **Morwen Vane's** apprentice, partner, and Kestrel's step-mother in all but name.
+- **Secret & Arc:** Guarded the Ghost seat for ten lonely years to keep Valen's puppet out while holding Morwen's **Mismagius** and sealed letter until Kestrel could heal. Lights the Chandelure spirit-echo that reveals Morwen's AF 290 sacrifice (Ch15), helps seal Giratina's mirror rift, and offers Kestrel the Ghost seat in Post-Game.
+- **Locked Gym 14 Team (Cap 80):** `Sableye (77)` · `Dusknoir (78)` · `Gengar (78)` · `Mimikyu / Froslass (79)` · `Mismagius (79)` · **Ace: `Chandelure (80)`**.
 
-### 14. Ysolde Ashgrave — Ghost — Gravenmoor — `LEADER_YSOLDE` — `:HOLLOW_CATHEDRAL`
-- **37.** Pale, in layered black lace and a veil, with a lantern always lit. She speaks very softly. She was **Morwen Vane's apprentice and partner**, and Kestrel's step-parent in all but law.
-- **Personality:** Melancholy, tender and quietly unbreakable. She talks to the dead as easily as to the living.
-- **Voice:** "The dead aren't gone here. They're just very bad at conversation." / "Kestrel thinks I stole her seat. I *kept* it — from the man Valen wanted in it. There's a difference, but you can't explain it to a grieving boy." / *(K6 aftermath)* "She made me swear. 'When he's ready.' I don't think anyone is ever ready. I'm sorry I waited."
-- **Motivation:** Keep Morwen's promise and win back Morwen's son.
-- **Secret:** She holds Morwen's sealed letter to Kestrel. She knows Morwen's echo still lingers in the Hollow Cathedral.
-- **Plot role:** Gym 14, K6, and the Fracture echo.
-- **Arc:** At the Festival she watches over Kestrel. If `KESTREL_YSOLDE_RECONCILED`, she offers him the Ghost seat in the epilogue.
-- **Ace:** **Chandelure** (the cathedral candles); also **Gengar**, **Dusknoir**, **Sableye**. Morwen's **Mismagius** lives with her and goes to Kestrel after K6.
+### 15. Magnus Strade — Steel — `LEADER_MAGNUS` — Cap `83` *(Gear Seal)*
+- **Venue & Field:** **Cogsworth Foundry (Zenith)** · `:FACTORY`.
+- **Age 52.** Grey waistcoat, pocket watch, self-engineered steel prosthetic left hand; Meridian board member whose utilitarian engineering code is his religion.
+- **Secret & Arc:** Built the **Arbiter Engine's** core believing it was a Plate stabilizer. When you and Rook expose the Engine blueprints and free **Zekrom** (Ch16), your choice either exposes him to the Accord or appeals to his conscience — letting him sabotage the Engine's safety governor in Ch21 (*"No machine I built will kill a child."*).
+- **Locked Gym 15 Team (Cap 83):** `Klinklang (80)` · `Excadrill (81)` · `Bisharp / Kingambit (81)` · `Corviknight / Scizor (82)` · `Magnezone (82)` · **Ace: `Mega Metagross (83)`**.
 
-### 15. Magnus Strade — Steel — Cogsworth — `LEADER_MAGNUS` — `:FACTORY`
-- **52.** Immaculate grey waistcoat, pocket watch, prosthetic left hand he built himself. A Meridian board member and Cogsworth's Warden.
-- **Personality:** Calm, exact and unflappable. He holds a utilitarian code he will not break: engineering ethics as religion.
-- **Voice:** "Faith gave us three hundred years of the Bleed. Engineering will give us the next three hundred without it." / "I don't build weapons. I build tolerances." / *(Act V, if `MAGNUS_KEPT_FAITH`)* "No machine I have built will kill a child. Governor's off. Go."
-- **Motivation:** Replace miracles with machines.
-- **Secret:** **He built the Arbiter Engine's core.** He believed it was a "Plate stabilizer", but by Act IV he knows exactly what it does.
-- **Plot role:** Gym 15. The PC finds the Arbiter blueprints in his foundry (`:FACTORY` → `:SCRAPYARD` in the infiltration battle).
-- **Arc:** The PC chooses to **expose him** to the Conclave (`MAGNUS_EXPOSED`: he is arrested, and Meridian loses a board vote) or to **appeal to his conscience** (`MAGNUS_KEPT_FAITH`: he stays in place and sabotages the Engine's safety governor at the finale, which weakens Voss's binding).
-- **Ace:** **Metagross** (the supercomputer); also **Klinklang** (his first machine), **Bisharp**, **Excadrill**.
+### 16. Nyx Calloway — Dark — `LEADER_NYX` — Cap `86` *(Umbra Seal)*
+- **Venue & Field:** **Underveil / Drowned Aurelia (Nadir)** · `:NEW_MOON` *(Double Battle)*.
+- **Age 33.** Silky, amused undercity queen of the Moon Market in velvet, smoke, and a crescent-moon earring; sharp ex-partner of **Odessa Gale**.
+- **Secret & Arc:** Her house descends from Princess Maren's Royal Guard sworn to keep Drowned Aurelia sealed — and two years ago she sold Voss the key. After the Sump Raid (Ch17), she counts the forty-one fallen, declares **Nadir independent of Zenith**, guides you down into Aurelia's Sun Court, and cuts Meridian's comms with Umbreon & Weavile in Ch21.
+- **Locked Gym 16 Double-Battle Team (Cap 86):** `Weavile (83)` + `Honchkrow (83)` · `Grimmsnarl (84)` + `Umbreon (84)` · `Bisharp / Tyranitar (85)` + **Ace: `Zoroark (86)`**.
 
-### 16. Nyx Calloway — Dark — Underveil — `LEADER_NYX` — `:NEW_MOON`
-- **33.** Information broker and undercity queen. Velvet and smoke, a crescent-moon earring, eyes that are always amused.
-- **Personality:** Silky, theatrical and dangerous. She treats secrets as currency and mercy as an expensive luxury she occasionally buys.
-- **Voice:** "Underveil isn't on the Accord's maps, sweetheart. That's the *point* of Underveil." / "Everything has a price. Yours just went up." / *(Ch17)* "Oh. Oh, darling. You're the missing piece."
-- **Motivation:** Survive, profit, and keep a promise her family made 300 years ago that she has privately decided is stupid.
-- **Secret:** Her house descends from Princess Maren's guard. They are the **Keepers of the Drowned Truth** and have always known the real Prismfall. She **sold Voss the location of the Gilded Chain's remains** two years ago.
-- **Plot role:** Gym 16. Underveil is Nadir's heart, built in the upper towers of drowned Aurelia beneath Zenith. Zenith claims sovereignty, but Nadir has no recognized government, so Nyx is its de facto queen and the Sump Barons pay her tithes. She guides the PC into drowned Aurelia.
-- **Arc:** Offers the PC a bargain: their secret for the Engine schematics (`NYX_BARGAIN_TAKEN`). After the Sump Purge she declares Nadir independent of Zenith (Ch17). In Act V she cuts Meridian's comms during the hijack. She is a Festival entrant (opponents per the Festival draw).
-- **Ace:** **Zoroark** (illusion); also **Honchkrow**, **Grimmsnarl**, **Weavile**.
+### 17. Celestine Aubade — Fairy — `LEADER_CELESTINE` — Cap `88` *(Oath Seal)*
+- **Venue & Field:** **Gloaming Duskwood (Elowen)** · `:FAIRY_TALE` *(Double Battle)*.
+- **Looks 20, is 61.** Barefoot in moth-silk twilight robes with dusk-blooming flowers; bound by Gloaming's oath so **she cannot lie** (*"I can, however, phrase."*).
+- **Secret & Arc:** Guards the suppressed **Hymn of Return** beneath the Great Tree; her **Mimikyu** (holding **Mimikium Z**) mirrors Velmora wearing Arceus's Plates as a borrowed costume. Voices Princess Maren in Dorian's uncensored Night of Masques play (Ch20), sings the Hymn as Arceus's chains break (Ch21), and sees her first true night sky in sixty years in *Homecoming*.
+- **Locked Gym 17 Double-Battle Team (Cap 88):** `Grimmsnarl (85)` + `Tinkaton (85)` · `Gardevoir (86)` + `Togekiss (86)` · `Mimikyu (87, Mimikium Z)` + **Ace: `Sylveon (88)`**.
 
-### 17. Celestine Aubade — Fairy — Gloaming — `LEADER_CELESTINE` — `:FAIRY_TALE`
-- **Looks 20, is 61.** Gloaming's dusk Imprint slows aging. Gown of moth-silk and twilight, flowers that open only at dusk woven in her hair, barefoot.
-- **Personality:** Whimsical and riddling, speaking in fairy-tale cadence. Gloaming's oath-binding means **she cannot lie**, so she has become an artist of the true-but-misleading.
-- **Voice:** "Once upon a time — which is the only time there ever is, here —" / "I've been waiting for you for forty years, little colorless thing. You took the long way. Everyone does." / "I cannot lie. I can, however, *phrase*."
-- **Motivation:** See the Hymn fulfilled before she dies.
-- **Team note (SPINE Rev 23):** her Mimikyu holds the **Mimikium Z**, tuned by her dusk-chapels' singing ("one true thing in a borrowed costume"). It's a Z-move, not a Mega; her ace stays Sylveon.
-- **Secret:** She keeps the **Hymn of Return**, the Accord's original liturgy, suppressed since AF 140. It says the Plates must go home when "one of no color walks the eighteen roads".
-- **Plot role:** Gym 17 and K7. Gives the PC the Hymn.
-- **Legendary tie:** Gloaming's Great Tree holds the Pixie Plate in its roots. The Ogre's masks in Elowen's folklore (Ogerpon) were carved from its fallen bark. Celestine is the one person who has always told the true version of the Ogre story, in rhyme, to anyone who'd listen.
-- **Arc:** At the Festival she is an entrant (opponents per the Festival draw). She voices Princess Maren in Dorian's Night of Masques. In the finale she sings the Hymn as the chains break. In Homecoming, her dusk ends with her Imprint. She sees her first full night sky in sixty years and ages gracefully in the epilogue.
-- **Ace:** **Sylveon** (ribbons that read intent: a creature of bonds for a woman bound by oaths); also **Mimikyu**, **Togekiss**, **Alcremie**.
-
-### 18. Sigrun Ashfall — Dragon — Wyrmrest — `LEADER_SIGRUN` — `:DRAGONS_DEN`
-- **29.** Tall, with a burn-scarred left cheek and neck, a braided crown of red hair and dragonhide armor. She is the strongest Warden and **Valen's protégé**. She is also the **Dominar's daughter**. She renounced her claim to the Ashkaar throne to take the Warden's oath, and her father has never forgiven her or the Accord.
-- **Personality:** Fierce, proud, blunt and honorable. She has no patience for lies, which makes her guilt unbearable.
-- **Voice:** "Wyrmrest is the last gate. Dragons don't let anything through they haven't weighed." / "He trained me to be his successor. Then he told me I'd never survive the Crown, and I was *relieved*. Do you understand? Relieved. And then he went looking for *you*."
-- **Motivation:** Honor, and atonement for her relief.
-- **Secret:** She knows Valen's plan for the PC, and she let it happen because it meant the Crown wouldn't be hers.
-- **Plot role:** Gym 18 makes the PC prove they choose the Festival with full knowledge. She refuses to give the badge until the PC says aloud what they intend.
-- **Arc:** In Ch19 she defies her father, whose legions are at war in Ossaria's sands and who means to march on Zenith afterward, by keeping Wyrmrest's pass open to the PC. Then she flies the PC to the Glass Dunes. Reshiram wakes for the PC's spoken truth during her trial. At the Festival she fights her way to the semifinal (opponents per the draw). She loses the semifinal to Valen after entering to win the Crown herself and spare the PC. In the hijack, her dragons hold the sky over Crownhaven against Meridian's airships, and if `DOMINAR_SWAYED`, her father's legions fly with her.
-- **Ace:** **Salamence** (it dreamed of wings until it grew them); also **Haxorus**, **Flygon**, **Kommo-o**.
+### 18. Sigrun Ashfall — Dragon — `LEADER_SIGRUN` — Cap `90` *(Drake Seal — Unlocks Cap `95`!)*
+- **Venue & Field:** **Wyrmrest Citadel (Ashkaar)** · `:DRAGON_DEN`.
+- **Age 29.** Burn-scarred left cheek, braided crown of red hair, lacquered dragonhide; **Dominar Hrothgar's** estranged daughter and **Valen's** chosen protégé.
+- **Secret & Arc:** Knew Valen planned to crown the PC and felt shameful *relief* that the dying Crown wouldn't be hers. Defies her father in Ch19, wakes **Reshiram** with you at Wyrmscar Rift, flies you into the **Battle of the Glass Dunes**, forges a fierce sisterhood with **Ilsa** at Crownhaven (Ch20), and holds the skies over the Prism Arena with her dragon wing in Ch21.
+- **Locked Gym 18 Team (Cap 90):** `Flygon (87)` · `Dragapult (88)` · `Haxorus (88)` · `Kommo-o (89)` · `Goodra / Baxcalibur (89)` · **Ace: `Mega Salamence (90)`** *(famously sits on travelers she likes and demands flatbread)*.
 
 ---
 
-## IMPORTANT SIDE CHARACTERS
+## 7. KEY SUPPORTING CAST, RULERS & HISTORICAL FIGURES
 
-- **Hesper Vane** (78): Kestrel's grandmother and keeper of the Ferrow's Landing lighthouse. Bitter, sharp-tongued, and secretly sends the PC care packages after she learns who they are (Act IV). Gives Kestrel the Honedge.
-- **Teo Reyes** (19): Marisol's brother and Ebbmouth Hollow cell leader (`HOLLOW_TEO`). Idealistic, angry and funny. His survival at Ironreach is a player choice. If he lives, he becomes the Lantern Hollow's youngest organizer.
-- **Mara Thistlewood "Thistle"** (40): Hollow Pallbearer (`HOLLOW_THISTLE`), a former Briarwick weaver whose village of Lowmarsh was Fixed. She cuts the Lantern Theatre's curtain ropes during the Mourner's hijack (Ch2) and is the PC's first admin battle at Briarwick's pylon (Ch3). Fierce and grieving, and careful: "I know where a thread will fall." She is captured at Lumen and returns in Act IV on the PC's side.
-- **Sable / Sabine Kroll** (35): the Hollow's "Hammer" (`HOLLOW_SABLE`, later `MERIDIAN_KROLL`), secretly a Meridian Special Accounts operative. Cold, cheerful and professional. She caused the Lumen Shatter and the Ironreach attack. Exposed in Ch13 and fought again in Act V.
-- **Dr. Percival Quent** (44): Meridian Head of R&D and lead on the Arbiter Project (`MERIDIAN_QUENT`). Larch's former protégé. Giggly, brilliant and morally weightless. Fought in Ch8, Ch16 and the Festival tag battle. Post-game villain hook.
-- **Director Helene Marchetti** (50): Meridian Security Directorate, the Mandate's enforcer (`MERIDIAN_MARCHETTI`). Ex-Wardguard. Cold, loyal and competent, with no illusions. Fought in Ch12, Ch14 and the Festival tag battle. If `MARCHETTI_TURNED` (the PC shows her Kroll's file), she stands down in the hijack.
-- **Chancellor Ambrose Hollis** (61): the Accord's chief administrator, a smooth bureaucrat who is quietly on Meridian's payroll. He passes the Mandate and gives Meridian Festival security. He is arrested in the epilogue.
-- **Elin Ashby** (Fixed, AF 288): Rowan's wife and Juno's aunt, the **Bride Tree** in Verdance's Heartgarden. She wakes in Homecoming.
-- **Dex** (11): street kid who sells Fizzbolt soda outside Meridian Spire in Lumen. Talkative and lovely. Fixed in the Lowlight Shatter mid-wave. His glass figure becomes a shrine. He wakes in Homecoming and finishes the sentence he was saying.
-- **Morwen Vane** (deceased AF 296): former Ghost Warden, Kestrel's mother. She appears only as an echo (Ch15) and in her letter (Festival). Her echo's line to the PC: "Little one. You came back. I told her not to let you."
-- **Ines** (deceased): the PC's mother. She appears in the Ch13 memory, singing in the Choir.
-- **Hierophant Maud Ellery** (68): head of the Prism Choir, which performs the Tuning. A true believer who learns in Act V that the hymn she sings is half of a song.
-- **Pip Ore** (14): Bastian's granddaughter and his ears. A fast-talking lamp-runner who guides the PC through the deep seams.
+### Supporting Characters
+- **Dex (12) & His Yamper:** Loud, lovable Lowlight Fizzbolt-soda seller befriended in Ch5; crystallized mid-sentence during the Lowlight Shatter while his little **Yamper** curls tightly against his glass shoes (fed secretly by Rook at 3 a.m. in Ch6). Wakes in *Homecoming* finishing his sentence as Yamper tackles him in tears!
+- **Hesper Vane (78):** Kestrel's sharp-tongued grandmother keeping Ferrow's Landing lighthouse; gives Kestrel Morwen's child **Honedge** (Ch4); visits Morwen's grave in Post-Game.
+- **Teo Reyes (19):** Marisol's Hollow brother & **Wenlow's** childhood dock-friend (`HOLLOW_TEO`). Your Ch4 Ebbmouth choice shapes whether he turns against Sable at Ironreach (Ch9B) and survives to organize the Lantern Hollow.
+- **Mara "Thistle" Thistlewood (40):** Hollow Pallbearer (`HOLLOW_THISTLE`), ex-Briarwick weaver from Fixed village Lowmarsh; cuts Saltmere's theatre ropes (Ch2) and Briarwick's Lattice lines (Ch3); joins the Lantern Hollow in Act IV.
+- **Sabine Kroll / "Sable" (35):** Meridian Special Accounts chief (`HOLLOW_SABLE` → `MERIDIAN_KROLL`); smooth, cheerful saboteur behind the Lumen Shatter, Ironreach Splitter, and Skyreach relay collapse.
+- **Dr. Percival Quent (44):** Meridian Head of R&D (`MERIDIAN_QUENT`); Larch's giggly, amoral former protégé running the Arbiter Engine and **Project NULL** (`Type: Null / Silvally`).
+- **Commander Helene Marchetti (50):** Meridian Security Directorate chief (`MERIDIAN_MARCHETTI`); ex-Wardguard officer commanding Synchro-Collared **Mega Houndoom, Bastiodon, & Magnezone** squads. Can be swayed with Kroll's Splitter proof in Ch14 to stand down in Ch21.
+- **Chancellor Ambrose Hollis (61):** Smooth Accord bureaucrat quietly on Meridian's payroll; passes the Mandate and awards Voss Festival security.
+- **Elin Ashby (Fixed, AF 288):** Rowan's wife & Juno's aunt, the Bride Tree of Verdance; wakes in *Homecoming*.
+- **Morwen Vane (d. AF 296) & Ines (d. AF 299):** Best friends from the Prism Choir; Morwen shielded five-year-old PC at AF 290 and took public disgrace so Ines could smuggle PC abroad and wilt in quiet exile to keep them safe.
+- **Hierophant Maud Ellery (68):** Devout head of the Prism Choir who discovers her lifelong liturgy is only half a song.
+- **Pip Ore (14):** Bastian's fast-talking lamp-runner granddaughter who guides you through Cragholm's deep seams.
+- **Vesper Lindqvist (24) & The Eevee Octave:** Eight Glassfall orphans raised by the Prism Choir — **Lyra** (`Leafeon`, Elowen), **Aria** (`Vaporeon`, Isenmar), **Cadence** (`Jolteon`, Zenith), **Sona** (`Espeon`, Ossaria), **Noct** (`Umbreon`, Nadir), **Forte** (`Flareon`, Ashkaar), **Lento** (`Glaceon`, Antumbra), and **Carol** (`Sylveon`, Crownhaven) — culminating in Vesper's Cap-100 Eevium Z Gauntlet.
 
-## KINGDOM RULERS & POLITICAL FIGURES
+### Kingdom Rulers & Envoys
+- **Queen Maelis Thorne (82) & Prince Caedmon (34) of Elowen:** Cunning fairy-tale monarch in Briar Keep and her smiling, Meridian-aligned heir.
+- **Thane Eirik Sorrel (52) of Isenmar:** Anja's proud older brother drowning in heating debt; leads Isenmar's Ice/Sea Leviathan host into war after the Thaw.
+- **Dominar Hrothgar Ashfall (64) of Ashkaar:** Sigrun's fierce Dragon-Lord father riding a scarred `Hydreigon / Salamence`; demands Reshiram's Light Stone and leads Ashkaar's wings onto Ossaria's dunes.
+- **Prince-Elector Idris Kassan (45) of Ossaria:** Charming, venal ruler who sells Duneholt's aquifer and leases western dunes to both warring armies at once.
+- **Archseer Imre Dask (60s) of Antumbra:** Mirror-speaking head of the Veiled Synod in the Palace of Glass.
+- **Councillor Renata Sallow (Zenith) & Mother Gutter (Nadir):** Voss's old-money airship rival on the Zenith Council, and Nadir's ancient Sump Baron defending Underveil's main stair beside her colossal **Muk**.
+- **Envoy Delphine Okoro (Concert of Regions):** Attends the Festival to decide between lifting Velmora's quarantine or permanent **Severance**.
 
-The Wardens answer to the Accord, but their cities sit inside kingdoms whose rulers resent that. Each ruler wants something from the Plates in their land.
-- **Queen Maelis Thorne of Elowen** (82): an ancient, fairy-tale-cunning monarch who holds court in Briar Keep, the castle crowning Verdance. Her doctrine is "the Plates are the Crown's by right of soil." She claims the Meadow Plate when Rowan falls (Ch10) and later signs a "Forest Compact" with Meridian. Her heir **Prince Caedmon** (34) is a smiling modernizer and quietly Meridian's man. Maelis outlives her usefulness to him in Act V.
-- **Archseer Imre Dask and the Veiled Synod of Antumbra**: Antumbra's rulers are a theocratic council of seers (Lucent) and lantern-priests (Gravenmoor) who mediate with Giratina. Dask (60s, two different-colored eyes, speaks in mirrored sentences) fears the Bleed is thinning the Glass. He refuses to open the Veil Gate for this Festival ("I won't open a door in a wall that's falling down"). On the Ruin Route, Dask is the Synod's champion who claims the Renegade in the QF: "Behind, welcome. Welcome, behind." (Team: Psychic/Ghost on `:INVERSE`.)
-- **Thane Eirik Sorrel of Isenmar** (52): Anja's older brother. Practical and proud, he is drowning in debt to Meridian for heat. He declares martial law after the Thaw (Ch11) and sends Isenmar's refugees south into Elowen, which causes a border crisis. Then he takes his host east over the Mast Glacier to Skaldfast and the war in Ossaria's sands.
-- **Dominar Hrothgar Ashfall of Ashkaar** (64): Dragon-Lord and Sigrun's father. A warlord-king who believes "dragons bow to no Accord." He threatens war after the Cindervault caldera crisis (Ch8), on Isenmar first and Zenith second, and from Act III he masses his legions in the Ashkaar Siege Camp on Ossaria's western dunes. He can be swayed (`DOMINAR_SWAYED`) to fly for Crownhaven instead of marching across Elowen against Zenith.
-- **Prince-Elector Idris Kassan of Ossaria** (45): elected for life by the caravan houses. Charming and venal, he sells Meridian drilling and mining rights (Duneholt's aquifer, Cragholm's seams) and pays the Bone Sands' fossil-hunters to look the other way. When the war comes he declares Ossaria neutral and rents it a battlefield: **the Elector's Lease** leases the western dunes to both crowns and to Meridian at once. "The Bone Sands have buried every army that ever marched into them. I only charge for the plot." The caravan houses that elected him for life can't unseat him, so they stop listening to him (14_WAR_AND_BLESSING Part B).
-- **The Zenith Council**: Zenith's governing council of founding houses, chaired by **Voss**. Notables include **Councillor Renata Sallow** (old-money airship house, Voss's rival, who becomes a reluctant ally in Act IV) and **Magnus Strade** (Cogsworth).
-- **The Sump Barons of Nadir**: the chem-lords and pit-bosses who actually run the City Below, chief among them **Mother Gutter** (an ancient sludge-baron with a Muk the size of a cart). They pay tithes to Nyx and hate Zenith. They are also the Hollow's most reliable source of recruits and money.
-- **Envoy Delphine Okoro of the Concert of Regions**: the neighboring realms across the strait. She attends the Festival to decide whether the quarantine lifts or becomes **Severance**, meaning permanent abandonment. She can be persuaded (`ENVOY_PERSUADED`), which affects the epilogue's international outcome.
-- **Chancellor Ambrose Hollis**: see above. He is the hinge between the kingdoms' grievances and Meridian's money.
-- **Vesper Lindqvist** (24): cantor of **the Eevee Octave**, eight Glassfall orphans raised by the Prism Choir and sent, once grown, to live beside a Plate each, one per kingdom (Carol stays in Crownhaven). Her own Eevee, **Amen**, never decided. Gentle and devout, and a little in love with the idea of the Festival. In Ch2 she asks the PC to look in on the singers; in Ch20 she hosts the gauntlet that thanks and tests the PC (SPINE Rev 19, `design/EEVEE_OCTAVE.md`).
-  - **The singers** (gym order of first meeting): **Lyra** (Elowen, Leafeon "Moss"; hums at plants, stubborn about her patience), **Aria** (Isenmar, Vaporeon "Brine"; loud, swims in ice water at dawn), **Cadence** (Zenith, Jolteon "Snare"; fast-talking drummer on Meridian night shifts), **Sona** (Ossaria, Espeon "Noon"; answers before you ask, keeps a buried sun temple's noon bell), **Noct** (Nadir, Umbreon "Wick"; the marsh's lamplighter, few words, guards the lamp-runner kids), **Forte** (Ashkaar, Flareon "Bellows"; loud and brave, wants the Legion to stop pitying her), **Lento** (Antumbra, Glaceon "Hush"; says everything twice, once for her reflection) and **Carol** (Crownhaven, Sylveon "Ribbon"; the storyteller who never leaves, met last).
-
-## SISTER-GAME CAMEOS (optional sidequests, Revision 4)
-
-Lin, Amaria, Shelly, Shiv, Garret and Titania (and Nova, on the Ruin Route only) appear in small optional sidequests across the kingdoms, as Rejuvenation handles Reborn's Aya and Adrienn. **None appear in the Festival or the finale. **Revision 5:** every Festival opponent is a character the player has met at least twice by Act IV.** Antumbra's Glass is leaking, and that is the in-universe reason they're here. The full roster is in **`design/CAMEOS.md`**.
-
-## HISTORICAL FIGURES
-
-- **King Aurelius Aurel, "the Gilded King"** (d. AF 0; Ruin Route hijacker `[GILDED_AURELIUS,Aurelius]`, Lv 100 on `:PRISM_ARENA` running Inverse; art: Graphics/Trainers/GILDED_AURELIUS, Portraits/AURELIUS_*, EBDX/VS/AURELIUS): First Sovereign of drowned Aurelia and architect of the Gilded Chain. Imperious, proud and effortlessly theatrical: he tried to collar Arceus not out of pious terror but out of royal fury that heaven let blight touch *his* kingdom. Frozen behind Antumbra's Glass at the instant of the Calling, he survives on the Ruin Route as a grinning sovereign who despises counterfeits (his kneeling descendant Voss first of all) and respects only a mortal who looks a god in the eye without flinching. He calls the PC "mongrel" until Gilt falls, and never again. He never says Fate's names; his words are "my treasury", "the Chain", "counterfeit", "know your station". (Gemini rework 2026-11-23.)
-- **Princess, later Sovereign, Maren Aurel**, called "Maren Ilse" after renouncing her house (AF −19 to 61): founded the Accord and set the Legend shard in the Crown.
-- **Ansel Crewe** (executed AF 52): playwright of "The Gilded King".
-- **Sovereign Adela Wyndham** (d. AF 270): Valen's predecessor. She died months after her last Tuning.
+### Historical Figures & Optional Post-Game Cameos
+- **King Aurelius Aurel ("The Gilded King", d. AF 0):** Architect of the Gilded Chain and Voss's ancestor.
+- **Princess / Sovereign Maren Ilse (AF −19 – 61):** Aurelius's daughter who founded the Accord and wrote the Hymn of Return.
+- **Ansel Crewe (executed AF 52):** Playwright of *The Gilded King*.
+- **Optional Sister-Game Cameos (Post-Game Only via Giratina's Hairline Glass Rifts):** `Garret`, `Shelly`, `Amaria & Titania`, `Shiv`, `Lin`, `Nova`, and `Zara` — strictly optional sidequests, never replacing canon Festival delegates (`design/CAMEOS.md`).

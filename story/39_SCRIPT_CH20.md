@@ -1,634 +1,383 @@
-# Script: Chapter 20 — "The Festival of Champions" (Crownhaven, Festival week, Days 0–6)
+# Script: Chapter 20 — "The Festival of Champions" (Crownhaven · Days 0–7 · Player Cap 95 · Entrants Lv 95 · Grand Final Sovereign Valen Lv 100)
 
-> **Final playable script** for Chapter 20: seven days in one city.
->
-> **Maps:** Crownhaven (480–519), including:
-> - the Basilica steps
-> - the Meridian Prism Arena (its stands, the floor and the Wardens' box)
-> - the Glassfall Memorial Garden (489)
-> - the garden court
-> - the Basilica square (the Night of Masques)
-> - the Sovereign's Sanctum
-> - the Concordance Spire (under construction)
-> - the festival grounds
->
-> None of these maps is built; the list at the end is what to build from.
->
-> **Order:** follows `story/38_SCRIPT_CH19.md`. Chapter 21 ("Sovereign") is Day 7.
->
-> **Sources:**
-> - Act and branch files: 08_ACT_V Ch20 (the day-by-day beats, which this script stages); **14_WAR_AND_BLESSING Part A** (the delegations and seats; it wins on conflicts); **10_CHOICES_ENDINGS §3** and **NARRATIVE_KEYS §6** (the draw rules, R16 → SF candidates, exhibitions; the bracket is theirs, this script only stages it).
-> - Characters and lore: 03_CAST; 09_MYSTERIES (#2 Morwen's letter, #11 the Tuning, #17 the Engine); 15_COMEDY Ch20 "The Good Tea"; 13_CUTSCENES (the ceremony, highlights).
-> - Design: `design/EEVEE_OCTAVE.md`; `design/CHAPTER_BEATS.md`.
-> - Plugins: `Prismfall Core` 008/009/010/015 (the Festival manager: `Prismfall::Festival.next_match`, `.exhibition(id)`, `Draw.set_day(n)`).
+> **Final playable script** for Chapter 20 (**Act V — Sovereign**, 2026-12-07 Story Reboot).
+> **Maps:** **Crownhaven** (`480–519`: Basilica Steps, Meridian Prism Arena [floor, stands, Wardens' box, tunnel], Court of Eight Pavilions, Glassfall Memorial Garden `489`, Garden Court, Basilica Square, Sovereign's Sanctum, Concordance Spire scaffold, Festival Grounds, Pilgrim's Rest room, Glassfall Scar `888`).
+> **Level Cap & Underdog Law (LOCKED):** **Player Cap is `95`** throughout the entire Festival! **ALL tournament entrants (`R16 Juno J4`, `QF Kaito Ren`, `SF Kestrel K8`) field full 6-Pokémon teams at `Lv 95`!** **The Grand Final Sovereign Valen Corrigan battles at `Lv 100` against your `Cap 95` party** — earning the Champion title as a true underdog legend before Chapter 21 unlocks Cap `100`!
+> **Festival Integrity Law:** Original Prismfall cast ONLY inside the Festival bracket (zero sister-game cameos in the tournament; cameos live strictly in optional Glass-rift sidequests).
+> **Order:** Follows `story/38_SCRIPT_CH19.md`. Chapter 21 (`40_SCRIPT_CH21.md`, *"The Shattered Crown & The 18-Plate Chord"*) opens immediately on the Coronation Podium!
+> **Sources:** `08_ACT_V.md`, `14_WAR_AND_BLESSING.md` Part A, `10_CHOICES_ENDINGS.md` §3, `13_CUTSCENES.md` (`FH-1`–`FH-6`), `15_COMEDY.md` (Ch20 `"The Good Tea"` + Strict No-Jokes Zone from Corvin's warning onward!), `16_SIDEQUESTS_AND_BONDS.md` (`CR_OCTAVE_NINTH_VERSE`, `CR_EIGHTEEN_SHRINES`, `CR_LOST_PROPERTY`, `CR_DELEGATION_DISPUTE`, `CR_MASQUE_INVITES`, `CR_HOLLIS_LEDGER`, `CR_VALENS_ERRAND`, `CR_ACCORD_CHAMPIONS`, `NA_BEDSIDE_MANNER`, `CB_ILSA_VALEN_OWL`, `CB_ROOK_TAMSIN_RIBBON`).
 
 ## Conventions
-As in the earlier scripts. Festival matches go through the manager:
-- **The PC's match each day:** `Prismfall::Festival.next_match`. The manager picks the opponent from the draw and its ruleset sets the cap: R16 90, QF 92, SF 94.
-- **Exhibitions:** `Prismfall::Festival.exhibition(:id)`.
-- **The day:** `Prismfall::Festival::Draw.set_day(n)`, 0–7.
-- **Healing:** the manager heals between matches.
-
-**Portrait cast:** every Warden; Valen, Voss, Kestrel, Juno, Ilsa, Larch, Calla, Rowan / Teo (by flag), Okoro, Hollis, Tamsin, Carol and Vesper (Octave), Morwen (echo, conditional); and the PC (one authored line, at the audience).
-
-**Plain:** the Hierophant, the crowd, the Choir, and the Saltmere Players.
-
-**Counter:** V141 **CH20_STEP** (new; design/FLAGS.md). It tracks scenes within the days; the Festival day itself lives in `Prismfall::Festival::Draw.day`.
-
-| V141 | Scene |
-|---|---|
-| 0 | Day 0: arrival |
-| 1 | the draw and `:ch20_colors` |
-| 2 | Day 1: the ceremony and the vision (S156) |
-| 3 | Day 2: R16 |
-| 4 | the garden court |
-| 5 | Day 3: exhibitions and Okoro (`:ch20_envoy`) |
-| 6 | Day 4: QF |
-| 7 | Day 5: Corvin's warning |
-| 8 | the Night of Masques (S157) |
-| 9 | Calla (`:ch20_calla`) |
-| 10 | Valen's audience (`:ch20_audience`; S158) |
-| 11 | "Little Owl" |
-| 12 | Interlude V |
-| 13 | Day 6: SF (K8) |
-| 14 | Morwen's letter |
-| 15 | the eve of the Final (chapter closed; V102 = 21) |
-
-**State set here:**
-- **Switches:** S155 CH20_VEIL_GATE_OPEN stays **OFF** (the Gate stays shut, Revision 4/5), S156 CH20_CEREMONY_DONE, S157 CH20_MASQUES_DONE, S158 CH20_AUDIENCE_DONE.
-- **Variables:** V114 KESTREL_STAGE = 5 (K8), V119 INTERLUDE_ACTIVE = 5 then 0.
-- **Keys:** `:ch20_colors`, `:ch20_envoy`, `:ch20_calla`, `:ch20_audience`, `:sq_little_owl`.
-- **Game over:** `GO_EARLY_CROWN`.
-- **Key Item:** MORWEN'S LETTER (Kestrel's, readable after the SF).
-
-## The chapter's key events (design/CHAPTER_BEATS.md)
-1. **The Opening Ceremony and the vision.** Eighteen Wardens carry eighteen Plates into the Ring. Valen's glove comes off, and forty thousand people see the crystal arm. The PC's shard answers: *"...Little light. You have carried me far."*
-2. **Valen's audience.** He explains rather than defends: "I chose a country over a woman's name. I'd do it again. I hate that I'd do it again." The PC answers (`:ch20_audience`).
-3. **K8 and Morwen's letter.** Kestrel either tears off the Gauntlet or keeps it. Ysolde gives him the letter on the arena floor.
-
-## Density (Festival chapter; design/DENSITY_STANDARD.md, adapted)
-The Festival's density comes from the bracket, the exhibitions and the grounds, not from route trainers:
-
-| Item | This chapter |
-|---|---|
-| Story fights (≥4) | **R16**, **QF**, **SF (K8)** (critical, via the manager) · plus exhibitions: the Eevee Octave gauntlet (9 fights), the Pageant Bout, Juno's Garden Match, the Ebb Guild match, Morwen's Echo (conditional) |
-| Trainers | The **Festival grounds** hold 12 open challengers (Day 3, the "Grounds Ladder": original characters from every kingdom, Lv 88–90; roster at the end) |
-| EventMons (≥3) | **Eevee "Amen"** and the Eevium Z (the Octave) · **Indeedee "Usher"** (gift, an arena usher on Day 1) · **Alcremie "Festival"** (gift, the street-food sweets stall on Day 3) |
-| Hangouts | Every Warden in their kingdom's pavilion on Day 3 (one line each; Bonds +1 at most once) |
-| Glassfall Slivers | 6: the last of the 100. Hidden in the arena's stands, the Memorial Garden, the Basilica bell, the Spire scaffold, the Sanctum window, and the Glassfall Scar's child-sized space |
-| Quests | `:sq_little_owl` (Ilsa) · *The Ninth Verse* (Octave) · "The Good Tea" (running gag) · the Sliver exchange's last tier (100 at Larch's stall) |
-
-**No jokes** in these stretches:
-- the ceremony's vision (V141 1 → 2);
-- from Corvin's warning to the end of Interlude V (V141 6 → 12);
-- from Morwen's letter to the end of the chapter.
-
-"The Good Tea" (15_COMEDY) plays on Day 5 before Corvin.
+- **Festival Manager:** `Prismfall::Festival.next_match` runs R16 (`Lv 95`), QF (`Lv 95`), SF (`Lv 95`), and Grand Final (`Lv 100` vs. Player Cap `95`), healing automatically between rounds. `Prismfall::Festival::Draw.set_day(n)` sets Days `0–7`.
+- **Portrait Cast:** All 18 Wardens, Valen (gloveless crystal arm), Voss, Kestrel, Juno, Ilsa (earmuffs off after `:sq_little_owl`), Larch, Calla, Edda, Rowan & Teo (by flag), Morwen (echo), plus 1-portrait side cast: Envoy Okoro (`OKORO`), Chancellor Hollis (`HOLLIS`), Carol & Vesper (`CAROL`, `VESPER`), Queen Maelis (`MAELIS`).
+- **Plain `[name: X]`:** Hierophant, Prism Choir, Saltmere Players, Festival Crowd, Grounds Ladder challengers, Sanctuary Physician.
+- **Counter `V141` (`CH20_STEP`):** `0` Day 0 Arrival · `1` Draw & `:ch20_colors` · `2` Day 1 Ceremony & Vision (`S156`) · `3` Day 2 R16 Juno (`J4`, Lv 95) · `4` Garden Court · `5` Day 3 Exhibitions, Pavilions & Okoro (`:ch20_envoy`) · `6` Day 4 QF Kaito Ren (`FH-5`, Lv 95) · `7` Day 5 `"The Good Tea"` & Corvin's Warning · `8` Night of Masques (`S157`), Ilsa↔Sigrun & Rook↔Tamsin · `9` Calla (`:ch20_calla`) · `10` Valen's Audience (`:ch20_audience`, `S158`) · `11` `"Little Owl"` (`:sq_little_owl`) · `12` Interlude V (Valen) · `13` Day 6 SF Kestrel (`K8`, `FH-6`, Lv 95) · `14` Morwen's Letter & Basilica Roof · `15` Eve of the Final · `16` Day 7 Dawn Tunnel & **GRAND FINAL: Sovereign Valen (`Lv 100` vs. Cap `95`!)** (`V102 = 21`).
+- **State Set Here:** `S155 CH20_VEIL_GATE_OPEN` stays **OFF**; `S156 CH20_CEREMONY_DONE`, `S157 CH20_MASQUES_DONE`, `S158 CH20_AUDIENCE_DONE`, `V114 KESTREL_STAGE = 5`, `V119 INTERLUDE_ACTIVE = 5 → 0`. Keys: `:ch20_colors`, `:ch20_envoy`, `:ch20_calla`, `:ch20_audience`, `:sq_little_owl`. Game Over: `GO_EARLY_CROWN`. Key Item: `MORWEN'S LETTER`.
+- **Strict No-Jokes Zone:** Ceremony Vision (`V141 1 → 2`), and **permanently from Corvin's Day 5 warning (`V141 7`) through the Grand Final and all of Chapter 21!** `"The Good Tea"` (Day 5 morning) is the final laugh before the climax.
 
 ---
 
 # CHAPTER 20 — "The Festival of Champions"
 
-**Chapter start:** V102 = 20, V141 = 0. Crownhaven's gate.
-- `Script: Prismfall::Festival.start`
-- `Script: Prismfall::Festival::Draw.set_day(0)`
-
-## Day 0: Arrival (V141 == 0 → 1)
-```
-(Crownhaven: white stone and bells in a caldera above the clouds. Upper Crownhaven hung with eighteen banners, one per kingdom's Plate, woven, every thread, since Ch10, by one weaver.)
-(And where the old grounds were, the Meridian Prism Arena: eighteen-sided, gold and glass, too new. It shines like something that doesn't know what it's for yet. You know.)
-[portrait: TAMSIN, happy] (under the banners, with a mouthful of pins) You came! Look at them. Look. Eighteen. I finished the Dread one last night.
-[name: Tamsin] My fingers are bleeding. Don't look at my fingers.
-[portrait: TAMSIN, neutral] (lower) Look at the colours tomorrow, though.
-[name: Tamsin] Some of them will change. I wove them that way. You'll see.
-```
-- **The Consent display** (from Day 1): each Warden's banner hangs **white** (they'd let go) or **grey** (they won't), by the Consent conditions (NS §6.2). Tamsin's private reading of her colleagues; the player can walk the row and read it. *(An interact on each banner gives one line per Warden, from NARRATIVE_KEYS' consent list.)*
-- **Every faction is here** (ambient NPCs across the city):
-  - Meridian security in white.
-  - Lantern Hollow disguised as Choir porters (`standing(:HOLLOW) >= 2`: one winks).
-  - The kings in the observers' gallery: Caedmon, Eirik, the Dominar's herald, Kassan, Dask.
-  - **Envoy Delphine Okoro** of the Concert, in a grey coat, taking notes on everything.
-- **The Veil Gate stays shut.** Chancellor Hollis to Archseer Dask, overheard on the Basilica steps: "For prestige, Archseer. One night." Dask: "The Glass is leaking already. I won't open a door in a wall that's falling down." *(S155 stays OFF. No foreign champions come: every entrant is someone the PC met on the road.)*
-- **The Eevee Octave:** **Carol** in the Glassfall Memorial Garden (489). *The Ninth Verse* opens once all seven road singers are helped (EEVEE_OCTAVE.md).
-
-### **The draw** (autorun at the Basilica steps at dusk, V141 == 0 → 1)
-```
-(The Basilica steps. The Hierophant in white with a crystal bowl. The sixteen standing in a crescent below. Your name among them, read out third: "The Unimprinted. Of —" and a pause, because the bowl wants a kingdom.)
-[portrait: MAELIS, neutral] (from the gallery) Elowen's colours. The forest would be pleased.
-[name: Councillor] (Zenith, in white) The Council offers its colours.
-[name: Councillor] Meridian sponsors so many fine young people.
-[portrait: NYX, smug] (from a pillar, not in the gallery) Nadir's. We're independent now.
-[name: Nyx] It means nothing. Wear it anyway.
-[portrait: LARCH, neutral] (from the crowd, not loudly) Or none. There's an old clause.
-[name: Larch] "The Unsworn." Nobody's used it in sixty years.
-[name: Larch] It's still in the book. I checked.
-> Elowen. (elowen)   > Zenith. (zenith)   > Nadir. (nadir)   > The Unsworn. (unsworn)
-  Script: pf_choose(:ch20_colors, <choice>)
-(The Hierophant writes it. The bowl is honest. The lots are drawn.)
-Script: Prismfall::Festival::Draw.resolve_delegations   # 14 Part A: the war decides Isenmar's and Ashkaar's seats
-V141 = 1.
-```
-*(NARRATIVE_KEYS: elowen ACCORD−1 · zenith MERIDIAN+1 · nadir HOLLOW+1 · unsworn RES+1.)*
-
-*(The bowl is honest. The bracket isn't. The Accord's old customs bend it on screen: the Right of Grievance, yielded invitations, a Warden asking for a challenger's quarter, and Dorian, who has never once let the bowl ruin a good story. Each bend is a one-line Hierophant reading (NS §3.1).)*
-
-## Day 1: The Opening Ceremony (autorun at dusk in the arena, V141 == 1 → 2; key event 1)
-`Script: Prismfall::Festival::Draw.set_day(1)`
-```
-(Dusk. The Prism Arena, forty thousand people. The Choir in white in the loft, eighteen of them. You've seen this before, through someone else's eyes.)
-(Down the Sovereign's Stair, one by one, in gym order, to the Choir's counting rhyme: eighteen Wardens, each carrying a Plate in a reliquary.)
-```
-**The procession** (each Warden steps into frame and sets their Plate into a pylon of the **Concordance Ring**; one line of staging each):
-| Warden | Plate | Staging |
-|---|---|---|
-| Dorian | Blank | bowing to all four sides |
-| Tamsin | Insect | pins still in her sleeve |
-| Marisol | Splash | |
-| Rook | Zap (still cracked, in a cradle) | If Rook was fired (`:ch16_rook == :leak_now`), a Meridian officer carries it, and Rook watches from the crowd with his collar up. |
-| Sahar | Earth | |
-| Corvin | Toxic | Carried by a Choir porter in his mask, unless `CORVIN_FREED`. |
-| Brann | Flame | |
-| Kaito | Fist | |
-| Juno | Meadow | |
-| Anja | Icicle | |
-| Odessa | Sky | |
-| Ilsa | Mind | |
-| Bastian | Stone | leaning on Pip |
-| Ysolde | Spooky | |
-| Magnus | Iron | under guard if `MAGNUS_EXPOSED` |
-| Nyx | Dread | |
-| Celestine | Pixie | |
-| Sigrun | Draco | |
-
-```
-(Valen in white at the Ring's centre, the Crown on his brow. He takes off the grey glove.)
-(His arm is glass. Crystal, to the shoulder, catching eighteen colours. A sound goes through forty thousand people that isn't a word.)
-(The Choir sings the half-Hymn. The Ring lights in eighteen colours. The sky over Crownhaven ripples like water.)
-[anim: the PC's sprite glows; screen to white over 60 frames; hold]
-(The world goes white.)
-(In the white: a vast shape of light. A wheel. Eighteen places in the wheel, all empty. One eye, opening.)
-[name: ???] ...Little light.
-[name: ???] You have carried me far.
-[anim: white to black; then the stands, the PC's view from the floor]
-(You're on the floor of the stands. People around you. Someone's hand under your head: Juno's, or Pip's, or a stranger's.)
-(Down on the Ring, Valen is looking straight up at you. Across the arena, in the Warden ranks, Ilsa has taken her earmuffs off, and flinches at what she hears in her father.)
-Switch S156 CH20_CEREMONY_DONE = ON. V141 = 2.
-```
-- **Rook's leak** (if `:ch16_rook == :hold`; straight after the ceremony):
-  ```
-  (Every screen in the arena flickers. The Spire footage: a corridor, a keycard, a figure turning: Sable. Sabine Kroll. Rook's Rotom has the feed.)
-  (The crowd turns, row by row, towards the Meridian box.)
-  [portrait: VOSS, neutral] (not blinking) Rogue contractor.
-  [name: Voss] The inquiry continues.
-  (Okoro writes something down. She underlines it.)
-  ```
-- **Gift: Indeedee "Usher"** (Lv 60, Psychic Surge), from an arena usher who carried you out of the stands: "She found you first. She's been looking at you since. I think she's decided you're hers to look after. Usher's like that."
-
-## Day 2: Round of 16 (V141 == 2 → 3)
-`Script: Prismfall::Festival::Draw.set_day(2)`
-**The PC's R16:** `Script: Prismfall::Festival.next_match`. The candidate comes from NS §3.2: "someone from your past". The staging lines per candidate:
-
-| Candidate | Condition | Opening line |
-|---|---|---|
-| **Marisol**, by Right of Grievance | Isenmar seat, Teo died, `bond(:MARISOL) <= 2` | The Hierophant reads the right out. Marisol: "Let's see you run past *me*." (She and Juno swap seeds.) |
-| **Anja**, by Right of Grievance | Isenmar seat, `ANJA_EXPOSED` | "You threw me to the court. Fine. Ice remembers." |
-| **Rowan, "the Gardener"** | `ROWAN_ALIVE`, mercy pleaded, `standing(:HOLLOW) >= 4` | Masked, under a false name, on Juno's yielded invitation. "One last garden, child. Then I'm done with masks." |
-| **Juno (J4, fallback)** | otherwise | "We started on the same dock. Let's see who's grown more." `:PRISM_ARENA` field cycling. **Her first Festival fight: Gardevoir "Veil" Mega Evolves**: "...Oh. There you are." Her ace is Tsareena; Ogerpon fights for her if `OGERPON_TRUSTED` (on *her* team: a Warden's partner, not the PC's). |
-
-*(LOSE: the manager's retry rule.)*
-
-**The other R16 results** are one-line highlights (13_CUTSCENES; watchable from the Wardens' box):
-- **Kestrel** advances over Zenith's first delegate (Rook or Odessa), Gauntlet blazing.
-- **Valen** advances.
-- **Sigrun** advances.
-
-```
-V141 = 3.
-```
-
-### **The garden court** (touch, the arena's garden court, after the R16, V141 == 3 → 4)
-```
-[if ROWAN_ALIVE]
-  (Juno and Rowan on the same bench, sitting apart. The space between them is exactly one person wide.)
-  [if TEO_SAVED]
-    [portrait: TEO, neutral] (holding up his glassed fingers) I could hear everything while it had me.
-    [name: Teo] Everyone who sat with me.
-    [name: Teo] (To Rowan.) You sat with me. Every night. I heard you.
-    (Rowan sits down on the grass, and cries. Juno takes his good hand. It's the first time they've touched since Ironreach.)
-  [else]
-    [portrait: JUNO, sad] Corvin says they dream.
-    [name: Juno] I'm going to believe him.
-    (She takes his hand herself, slowly, as if he might break, or she might.)
-[else]
-  (Juno alone on the bench, holding a pressed lily from the Bride Tree. She doesn't say anything. She makes room on the bench.)
-V141 = 4.
-```
-
-## Day 3: Exhibitions and the Festival grounds (V141 == 4 → 5)
-`Script: Prismfall::Festival::Draw.set_day(3)`. It's an open day; the exhibition menu is at the arena desk (`Prismfall::Festival.exhibition_menu`).
-
-**The Eevee Octave, *The Ninth Verse*** (EEVEE_OCTAVE.md; the Memorial Garden, 489):
-- Opens once all eight singers have been helped (Carol plus the road seven).
-- **Vesper** waits with all eight:
-  ```
-  [portrait: VESPER, neutral] We all lost everything the year the Crown broke.
-  [name: Vesper] The Choir calls us the lucky ones.
-  [name: Vesper] I think we're just... what was left.
-  ```
-- **The gauntlet:** the eight singers in the order the PC helped them, back to back with no healing. Each has one Eeveelution on its home field using its type's Z-move. Then **Vesper's Eevee "Amen"** with Extreme Evoboost on the Grand Stage.
-- **Reward:** an **Eevee** and the **Eevium Z** (there's no ring: the PC's Warden's ring wakes it).
-  ```
-  [portrait: VESPER, happy] Its chip is off the Crown's stone, and our glass came out of the night the Crown broke.
-  [name: Vesper] They know each other.
-  ```
-  *(If Understudy is still an Eevee, the crystal works for it too; if it evolved, Vesper notes which Imprint "claimed" it.)*
-
-**The other exhibitions** (NS §3.6, original characters only):
-- **The Pageant Bout:** Dorian and Rook in a double, staged as "a duet for the cameras", with Rook's Rotom filming it.
-- **Juno's Garden Match**, if she wasn't the PC's R16.
-- **The Ebb Guild match** with Marisol while Teo heckles from the stands (`TEO_SAVED` and close).
-
-**The Festival grounds:**
-- **The Concordance Spire** (Battle Tower) under construction, as a teaser. On its scaffold: a **Glassfall Sliver**.
-- Street food from every kingdom. **Gift: Alcremie "Festival"** (Lv 60, Sweet Veil), from the sweets stall, as a "thank you for not being glass".
-- Dorian rehearsing in secret with Celestine: one overheard line, "No, darling, you can't *lie*, so *phrase* it like a threat."
-- **The Grounds Ladder:** 12 open challengers in the kingdom pavilions (roster at the end).
-- **Warden hangouts:** every Warden in their pavilion, one line each.
-- **Larch's stall: the Sliver exchange's last tier** (100).
-
-### **Envoy Okoro** (touch, the Concert's tent, V141 == 4 → 5)
-```
-[portrait: OKORO, neutral] The Concert sent me to decide one thing: whether to cut Velmora off from the world.
-[name: Okoro] Severance. Quarantine for ever.
-[name: Okoro] The Bleed is a contagion, they say. Convince me it isn't, or don't.
-```
-**Proof** needs **two of three**:
-- the LARCH PAPERS;
-- the ARBITER BLUEPRINTS;
-- **testimony that the Fixed still dream**: Teo's (`TEO_SAVED`) or Corvin's Quiet Ward records (`CORVIN_FREED`).
-
-*(The LANCE MANIFESTS (Ch14) can stand in for either document.)*
-```
-[if two of three]
-  > Lay it out for her. (proof)
-    Script: pf_choose(:ch20_envoy, :proof)
-    [portrait: OKORO, neutral] [emote: dots] (reading for a long time) ...Caused. Not caught.
-    [name: Okoro] Caused, and so curable.
-    (She closes the folder.)
-    [name: Okoro] I'll recommend against Severance. They may not listen.
-    [name: Okoro] But I'll have said it in writing, and that's what the Concert reads.
-[always]
-  > Plead with her. (plea)
-    Script: pf_choose(:ch20_envoy, :plea)
-    [portrait: OKORO, sad] I believe you.
-    [name: Okoro] I'm drafting it anyway. With regret.
-    [name: Okoro] The Concert doesn't read regret.
-V141 = 5.
-```
-
-## Day 4: Quarterfinal ("the honest view") (V141 == 5 → 6)
-`Script: Prismfall::Festival::Draw.set_day(4)`, then `Script: Prismfall::Festival.next_match` at cap 92.
-
-| Candidate | Condition | Lines |
-|---|---|---|
-| **Celestine (fallback)** | default | "I cannot lie, so listen while we fight." **After the match:** "Give them back. I've waited forty years to say that to someone who could." |
-| **Sigrun** | `resonance <= -3`, or the PC helped Isenmar break her father's legions | "Dragons weigh things. You've gotten heavier." |
-| **Kaito** | the oath was `:keep` | "You'd keep them? Marrowgate's still knocking." |
-| **Ysolde** | `KESTREL_FALLEN` | "If I can't reach him, I'll find out what reached you." |
-| **Odessa** | Odessa holds a seat; five close Bonds; Harmony-leaning | "Everyone keeps telling you what you're *for*. The wind doesn't care. What do *you* want?" |
-| *(Ruin Route: Archseer Dask; 12_RUIN_ROUTE.)* | | |
-
-**The other QF (highlights):**
-- **Kestrel** beats **Kaito**. Kaito's Lucario felt it: "That isn't him fighting."
-- **Valen** advances.
-- **Sigrun** advances, unless she was the PC's QF; then Celestine plays on in Ashkaar's seed.
-
-```
-V141 = 6.
-```
-
-## Day 5: The Good Tea, Corvin, the Masques, the audience, Little Owl (V141 == 6 → 12)
-`Script: Prismfall::Festival::Draw.set_day(5)`
-
-- **Comedy scene Ch20, "The Good Tea"** (15_COMEDY as written; running gag 1 pays off), in the morning. It's the last joke of the chapter.
-
-### Corvin (touch, at the Sanctum colonnade, V141 == 6 → 7; no jokes from here to the end of Interlude V)
-```
-[if CORVIN_FREED]
-  [portrait: CORVIN, neutral] (coming out of the Sanctum, mask down, washing his hands in a basin as if he'll never get them clean) I've been treating Valen. Privately.
-  [name: Corvin] Don't tell the Accord, they think he's resting.
-[else]
-  (A Sanctum physician, not Corvin. Corvin isn't here. He's in a cell, and has been since Ch16. The physician says the same words, worse.)
-[speaker] He has weeks. Maybe. He's holding the Plates quiet *right now*, with his body, every hour since the ceremony. He'll fight you tomorrow on what's left.
-V141 = 7.
-```
-
-### **The Night of Masques: "The Gilded King"** (autorun, the Basilica square at night, V141 == 7 → 8)
-```
-(The Basilica square. A stage of planks and lanterns. The Saltmere Players, in the Hollow's ogre masks, as the chorus. A sign: THE GILDED KING. A PLAY BY ANSEL CREWE. FIRST PERFORMANCE IN 248 YEARS.)
-[portrait: DORIAN, happy] (stepping out before the curtain) Ladies, gentlemen, the Accord, the Concert, assorted kings, and one Chancellor who has sent the Wardguard to stop us: welcome.
-[name: Dorian] Tonight we tell the truth.
-[name: Dorian] It's a novelty. Do try to enjoy it.
-```
-The play, as a staged cutscene on the planks (actors as events; Celestine voices Maren from the wings):
-- the Blight;
-- the chain;
-- the god breaking itself;
-- the city drowning;
-- the daughter's penance.
-```
-[portrait: CELESTINE, sad] (as Maren, from the wings, a voice that can't lie) I broke my father's chain and drowned my father's city.
-[name: Celestine] Both of those are true.
-[name: Celestine] I'd do the first again.
-(The Wardguard arrives at the square's edge, Hollis behind them.)
-(In the way: Kaito, arms folded, his Lucario beside him. [if TEO_SAVED] Teo's strikers, in their work-coats, linking arms.)
-[portrait: KAITO, neutral] It's a play, Chancellor. Sit down.
-[name: Kaito] You might learn something.
-(The Wardguard doesn't push.)
-(On the planks, the actor playing the Gilded King, in crimson-lined velvet and a jagged pasteboard crown, steps to the apron and raises a prop chain of painted wood to the real sky.)
-[name: The Gilded King (actor)] You ask why I do not bow before the eighteen lights, my daughter?
-[name: The Gilded King (actor)] Look down at Aurelia! Look at our aqueducts, our towers, our bread!
-[name: The Gilded King (actor)] The sky hung its splendour above MY kingdom without asking leave, and when the blight came, heaven kept its hands folded!
-[name: The Gilded King (actor)] Let priests measure their gratitude in crumbs.
-[name: The Gilded King (actor)] A king does not beg for what stands beneath his sun.
-[name: The Gilded King (actor)] If heaven will not kneel, we'll build a chain.
-(Every head in the square turns to the Meridian box.)
-(In the box, Aurelian Voss stands up. He applauds. Alone. Warmly. For a long time.)
-[portrait: VOSS, happy] Bravo.
-[name: Voss] They finally cast the king correctly.
-Switch S157 CH20_MASQUES_DONE = ON. V141 = 8.
-```
-
-### **Calla** (`:ch20_calla`; only if `:ch16_rook == :hold` or `MAGNUS_KEPT_FAITH`; touch, a figure in the crowd, V141 == 8 → 9)
-```
-(In the crowd after the play: a young woman still in a Meridian lanyard, shaking: Calla Wren, who scanned you on the dock at the very beginning.)
-[portrait: CALLA, sad] I scanned you on the dock. I photographed the screen.
-[name: Calla] I've been sending him your life for six months.
-[name: Calla] Let me do one thing that isn't that.
-[portrait: CALLA, neutral] I can get the arena's power schematics to Larch.
-[name: Calla] I have some. I can go back for the rest.
-> Shelter her (Edda's boat). (shelter)
-  Script: pf_choose(:ch20_calla, :shelter)
-  (Edda takes her by the elbow without a word and walks her down to the Pilgrim's Rest staithe. The partial schematics go to Larch: one crack in the Engine. She lives.)
-> Send her back for the full set. (send_back)
-  Script: pf_choose(:ch20_calla, :send_back)
-  [portrait: CALLA, neutral] (a breath) Okay. Okay. I can do that.
-  (She goes back towards the Spire.)
-  (At dawn a Gale Post envelope arrives for Larch: the full set, two cracks in the Engine. There's a smear of blood on the envelope. Calla doesn't come back.)
-> Turn her away. (turn_away)
-  Script: pf_choose(:ch20_calla, :turn_away)
-  [portrait: CALLA, sad] Then I'll just — go home, I suppose.
-  (She leaves. Nobody sees her again.)
-V141 = 9.
-```
-*(NARRATIVE_KEYS: `:shelter` RES+1 · `:send_back` RES−2 (Kroll finds her on the Spire stairwell) · `:turn_away` MERIDIAN+1.)*
-
-### **Valen's audience** (touch, the Sanctum door, V141 == 9 → 10; key event 2)
-```
-(The Sovereign's Sanctum. Candlelight. A camp bed, not a throne. Valen sitting on the edge of it with his crystal arm resting on a cushion beside him, like something borrowed that he has to give back.)
-[portrait: VALEN, neutral] Sit.
-[name: Valen] I'm not going to defend myself. I'm going to explain.
-[name: Valen] It's different. Slightly.
-[name: Valen] Every ten years I bring the Plates home to Crownhaven, and every ten years Velmora *endures*.
-[name: Valen] You noticed I never said "thrives". Nobody ever notices.
-[portrait: VALEN, sad] Morwen didn't cause the Glassfall. I let them say she did, because if the world knew the ceremony could fail, the kings would tear the Plates out of the ground and we'd all drown.
-[name: Valen] I chose a country over a woman's name.
-[name: Valen] I'd do it again. I hate that I'd do it again.
-[portrait: VALEN, neutral] When you beat me tomorrow — and you will — I'll put the Crown on you.
-[name: Valen] The splinter in your heart will make it whole.
-[name: Valen] You'll hold the Plates quiet for a hundred years, and you won't age as fast as I did.
-[portrait: VALEN, sad] [emote: dots] You'll be... very lonely.
-[name: Valen] I'm sorry. I have no other door.
-```
-**`:ch20_audience`** (the PC's authored line):
-```
-> "There's another door. The Hymn. We give them back." (return)
-  Script: pf_choose(:ch20_audience, :return)
-  \pf[PLAYER,neutral] There's another door. The Hymn. We give them back.
-  [portrait: VALEN, angry] And let eighteen cities go dark?
-  [name: Valen] Rimeholt drowns. Cindervault freezes. Verdance's fields fail in a year —
-  [if has THE HYMN OF RETURN (complete)]
-    \pf[PLAYER,neutral] "Not chained, not broken, not bought, not crowned: given back, as a gift is found."
-    [portrait: VALEN, shocked] (very quietly) ...Maren wrote that.
-    [name: Valen] I thought it was a poem.
-> "Then I'll wear it. Somebody has to." (keep)
-  Script: pf_choose(:ch20_audience, :keep)
-  \pf[PLAYER,neutral] Then I'll wear it. Somebody has to.
-  (Valen weeps. Once. He doesn't hide it, and he doesn't do it again.)
-> "You don't get to decide that for me. Nobody does." (refuse)
-  Script: pf_choose(:ch20_audience, :refuse)
-  \pf[PLAYER,angry] You don't get to decide that for me. Nobody does.
-  [portrait: VALEN, happy] (and it's the first time you've seen it) Good.
-  [name: Valen] Then decide it yourself, tomorrow.
-  [name: Valen] That's all I ever wanted, and I never had the courage to want it out loud.
-Switch S158 CH20_AUDIENCE_DONE = ON. V141 = 10.
-```
-*(NARRATIVE_KEYS: `:return` VALEN+2 RES+1 · `:keep` VALEN+3 · `:refuse` VALEN+1. `VALEN_COLLAPSED` = `:refuse` with a cold Bond, no Ilsa, and live telemetry: Voss's pre-ignition drains him overnight.)*
-
-### ☠ **`GO_EARLY_CROWN` "Early Crown"** (at the audience's end)
-```
-[portrait: VALEN, panic] (standing too fast, the crystal arm knocking the cushion to the floor) Wait. Tonight. I could do it tonight. Here.
-[name: Valen] Skip the Final. So I don't have to hurt you first.
-(He's lifting the Crown off his own head with his good hand. It's shaking.)
-> Let him.
-  [if made ILSA's warning]
-    (Ilsa's voice, from the colonnade this afternoon: "Don't let him hand you anything tonight. He's not thinking, he's drowning.")
-  > Let him.  Script: Prismfall.game_over(:GO_EARLY_CROWN)
-  > Don't.
-> Don't.
-  [portrait: VALEN, sad] (lowering it) ...No. No. You're right.
-  [name: Valen] Tomorrow. Properly.
-  [name: Valen] Go and sleep. One of us should.
-```
-*(NARRATIVE_KEYS §9 epitaph: "The Crown was whole for one second. Then it was Meridian's." Voss has the cradle, so the half-Tuning Fixes the PC in the Sanctum.)*
-
-### **"Little Owl"** (`:sq_little_owl`; autorun outside the Sanctum, V141 == 10 → 11)
-```
-[if Ilsa's quest steps done]
-  (Ilsa at the Sanctum door, earmuffs in her hands, not on.)
-  [portrait: ILSA, neutral] (to you) Stay. Please. I need someone to have heard it.
-  (She goes in. You stand in the door.)
-  [name: Ilsa] You chose a country over a daughter. Fine.
-  [name: Ilsa] Then save the country, Father. Don't make a child pay for it.
-  [portrait: VALEN, sad] [emote: dots] (a long time) ...Little owl.
-  (She sits down on the camp bed beside him. She stays the night.)
-  Script: pf_choose(:sq_little_owl, :reconciled)
-[else]
-  (Across the colonnade: Ilsa, watching the Sanctum door, earmuffs on. She doesn't go in.)
-  Script: pf_choose(:sq_little_owl, :refused)
-V141 = 11.
-```
-*("Little owl" is the name the player heard in the Mindscape in Ch13.)*
-
-### Conditional: **Morwen's Echo** (exhibition; `KESTREL_YSOLDE_RECONCILED` and `:ch15_kestrel == :resolve`; after midnight, a Crownhaven chapel)
-```
-(Ysolde lights the Hollow Cathedral's lantern in a small Crownhaven chapel. The echo comes through it, in her Warden's coat, translucent, almost smiling.)
-[portrait: MORWEN, neutral] Little one. Let me see what I bought.
-BATTLE: Prismfall::Festival.exhibition(:ECHO_MORWEN) — gentle, once.
-[portrait: MORWEN, happy] (fading) Good value.
-[name: Morwen] Tell him I said so.
-```
-
-### **INTERLUDE V, "The Last Night"** (play as Valen; V119 = 5; the Sanctum before dawn; V141 == 11 → 12)
-```
-(Before dawn. The Sanctum. The player is Valen: slow, one arm, the crystal one held against his chest.)
-```
-**Three letters at the desk** (an interact each; the player writes them by choosing):
-1. **To Ilsa.** If `ILSA_RECONCILED`: "(He looks at Ilsa, asleep on the camp bed under his coat. He tears the letter up. He doesn't need it.)" Otherwise he seals it.
-2. **To Morwen's son.** "Kestrel. I'm not asking you to forgive me. I'm asking you to be better at this than I was. It won't be hard." Sealed.
-3. **To "whoever wears it next".** "It's heavier on the second day. Nobody tells you that. I'm telling you." Sealed.
-
-**The window** (a Zygarde Cell glowing on the sill):
-```
-[portrait: VALEN, neutral] (to the Cell) Order, not justice. I chose order.
-[name: Valen] Was I wrong?
-(The Cell pulses, once.)
-(The player decides what that means. There's no menu. Valen looks at it for as long as the player lets him, and then the dawn comes up.)
-V119 = 0. V141 = 12.
-```
-
-## Day 6: Semifinal: Kestrel (K8) (V141 == 12 → 13; key event 3)
-`Script: Prismfall::Festival::Draw.set_day(6)`, then `Script: Prismfall::Festival.next_match` at cap 94. The manager resolves Kestrel's version (Redeemed or Fallen) from `KESTREL_FALLEN`.
-
-**Kestrel (Redeemed)** (fallback):
-- He fights with the Gauntlet at first. At the first field-cycle, he looks at the Gauntlet's light, **tears it off** and throws it across the arena floor:
-  ```
-  [portrait: KESTREL, angry] No. Not like this.
-  [name: Kestrel] If I beat you, I beat *you*.
-  ```
-  (The battle hook ends the Gauntlet's field control.) He finishes with Morwen's Mismagius and his Aegislash.
-- **If he wears Morwen's Ring** (`:ch18_kestrel_ring == :give_now`): his **Scizor Mega Evolves** (`PrismfallMega::MORWEN_RING`, automatic at battle start when it's sent out).
-  ```
-  [portrait: KESTREL, sad] Mum. Just this once. Answer me.
-  (it does)
-  [portrait: KESTREL, neutral] ...She'd have hated the Gauntlet.
-  ```
-- **If the PC kept the ring:** no Mega (SPINE Rev 21: no borrowed rings).
-
-**Kestrel (Fallen):** the Gauntlet stays on. His Pokémon glow with stolen Imprint, and the field cycles under his command. There's no Mega (a Fallen Kestrel can't have the ring). After the loss, the Gauntlet overloads and burns his hand, and Voss's men carry him off "for medical attention". He reappears in the hijack, harnessed into the Engine (Ch21).
-
-```
-Variable V114 KESTREL_STAGE = 5. V141 = 13.
-```
-
-### **Morwen's letter** (autorun on the arena floor after the SF, V141 == 13 → 14; no jokes from here)
-```
-(Ysolde walks out onto the arena floor. Forty thousand people watch her do it. She holds out a sealed letter.)
-[if !KESTREL_FALLEN]
-  (Kestrel takes it. He opens it there, in front of everyone. The arena screens cut away, tactfully, to the sky.)
-```
-The letter (Key Item, readable later):
-> *"Kestrel. If you're reading this, you're ready, or Ysolde's given up waiting. Both are fine. I didn't fail. I chose. There was a child in the light and I was nearest, and I'd have wanted someone to choose you. They'll call me a disgrace. Let them. Be a Vane anyway — be the kind that's nearest when it matters. I love you more than my seat, more than my name, more than my Plate. That's the whole letter. — Mum."*
-```
-[if !KESTREL_FALLEN]
-  (Kestrel sits down on the arena floor.)
-  [if PC still has MORWEN'S RING]
-    > Give him the ring.
-      (You hold it out. He takes it without looking at you. He puts it on.)
-  [portrait: KESTREL, sad] ...Then you take him.
-  [name: Kestrel] Take him for both of us.
-  [if KESTREL_YSOLDE_RECONCILED] (He moves over, a little, on the arena floor. Ysolde sits down beside him.)
-[if KESTREL_FALLEN]
-  (He's already gone, carried off between Meridian medics, his hand wrapped in white. Ysolde stands on the arena floor with the letter, unread, for a long time. Then she puts it back inside her coat.)
-  [if :ch12_letter == :keep] (You have Morwen's other letter, the dead one, to "I." You'll be able to quote her to him in the Engine.)
-V141 = 14.
-```
-**The other SF** (a one-line result if Sigrun was the PC's QF): **Valen beats Sigrun.** She entered to win the Crown herself and spare the PC, and he beat her *to protect her*. She leaves the arena without a word.
-```
-(The Basilica roof, at dusk. Sigrun, sitting on the ridge with her knees up, dragonhide coat around her.)
-[portrait: SIGRUN, angry] He beat me with an arm made of glass.
-[name: Sigrun] I've never been so angry in my life.
-[portrait: SIGRUN, sad] [emote: dots] (a long pause) He did it so I wouldn't wear it. Didn't he.
-```
-
-## The eve of the Final (chapter close; autorun at the PC's room in Pilgrim's Rest, V141 == 14 → 15)
-```
-(Night. A room above the inn at Pilgrim's Rest. Through the window, the Prism Arena, lit, eighteen colours on its glass, humming faintly. You can feel it humming in your chest.)
-(On the bed: your badge case, eighteen badges. Your mother's letter. The Hymn. The blueprints, folded small. [if MORWEN'S RING still held] Morwen's ring.)
-(Somebody knocks. Edda, with two cups.)
-[portrait: EDDA, neutral] Couldn't sleep either.
-(She sits on the windowsill.)
-[name: Edda] Told you I had a bet on.
-[name: Edda] I bet on you walking out of that arena on your own feet.
-[name: Edda] Long odds. Long odds are the only ones worth taking.
-V141 = 15. Variable V102 STORY_CHAPTER = 21.
-QUEST LOG: "The Festival of Champions" — The Final. Valen. Tomorrow.
-```
-*(Ch21, "Sovereign", is Day 7.)*
+**Chapter start:** `V102 = 20`, `V141 = 0`.
+`Script: Prismfall::Festival.start` · `Script: Prismfall::Festival::Draw.set_day(0)`
 
 ---
 
-## Map events needed (Chapter 20)
-Crownhaven (480–519) isn't built. **[NEW]** = an event or map not in maps.json. V141 = **CH20_STEP** (design/FLAGS.md). Maps go through the three-pass workflow (design/MAPGEN.md, top).
+## Day 0 — Arrival, Consent Banners & The Draw (`V141 == 0 → 1`)
+```
+(Crownhaven above the clouds: white stone, chiming bells, and eighteen tall silk banners rippling down the promenade. At the caldera's center gleams the brand-new Meridian Prism Arena — eighteen-sided gold and crystal.)
+[portrait: TAMSIN, happy] You made it! Look up — all eighteen! I finished Dread last night!
+[name: Tamsin] My fingers are pinched raw. Don't look at my fingers.
+[portrait: TAMSIN, neutral] Watch their colors tomorrow morning, though.
+[name: Tamsin] I wove truth-thread into every hem. You'll see who's ready to let go.
+```
+- **Tamsin's Eighteen Consent Banners (Day 1+):** Each Warden's banner hangs **white** (consents to Return) or **grey** (refuses), letting you inspect the continent's exact readiness before Arceus!
+- **The Veil Gate Stays Shut (`S155 = OFF`):** On the Basilica steps, Chancellor Hollis pleads (*"Just one night, Archseer!"*); Archseer Dask refuses (*"The Glass is leaking already. I won't open a door in a cracking wall."*).
+- **City Sidequests Open (`16_SIDEQUESTS_AND_BONDS.md`):**
+  - **`CR_EIGHTEEN_SHRINES`:** Visit Crownhaven's eighteen Plate shrines to hear the original AF 0 Concordance vows.
+  - **`CR_LOST_PROPERTY`:** Court of Eight Pavilions lost-property tent — every single day its sole logged item is **Kestrel's smoked-eel receipt from Ebbmouth**!
+  - **`CR_DELEGATION_DISPUTE`:** Quiet a heated pavilion clash between Isenmar, Ashkaar, and Ossaria stewards.
+  - **`CR_HOLLIS_LEDGER`:** Uncover Hollis's secret Accord-Meridian financing ledger in the Basilica clerk's office.
+  - **`CR_VALENS_ERRAND`:** Deliver a quiet unsigned bouquet of sea-thrift to the Glassfall Memorial for Sovereign Valen.
 
-**Crownhaven upper city:**
-- the eighteen banners (interact = consent line; white or grey by NS §6.2)
-- Tamsin
-- the faction ambients (Meridian security, disguised Hollow porters, the observers' gallery)
-- Okoro's tent (`:ch20_envoy`, V141 4 → 5)
-- the Basilica steps: **the draw** (V141 0 → 1; `:ch20_colors`; the Hierophant's bowl)
+### Basilica Steps at Dusk — **The Draw (`CHOICE :ch20_colors`, `V141 == 0 → 1`)**
+```
+(Sixteen entrants form a crescent before the Hierophant's crystal bowl. Your name is read third: "The Unimprinted. Of —" — the bowl pauses, waiting for a kingdom's banner.)
+[portrait: MAELIS, neutral] Wear Elowen's green. The forest remembers its friends.
+[name: Zenith Councillor] Zenith offers its white coat. Meridian backs bright talent.
+[portrait: NYX, smug] Nadir's black, sweetheart. Independent now. Wear it anyway.
+[portrait: LARCH, neutral] Or none at all. Check page nine of the Accord Charter.
+[name: Larch] "The Unsworn." Nobody has claimed it in sixty years. Still legal.
+> Wear Elowen's colors. (elowen)     # ACCORD -1
+> Wear Zenith's colors. (zenith)     # MERIDIAN +1
+> Wear Nadir's colors. (nadir)       # HOLLOW +1
+> Enter as "The Unsworn." (unsworn)  # RES +1 (echoes "one of no color"!)
+Script: pf_choose(:ch20_colors, <choice>)
+Script: Prismfall::Festival::Draw.resolve_delegations
+V141 = 1.
+```
 
-**The Prism Arena:**
-- **the ceremony**: the procession of 18 Warden events down the stair, plate-setting animation; Valen's glove; the white vision; the stands; S156; V141 1 → 2
-- Rook's leak (screen picture)
-- the floor for each match (the manager), highlights from the Wardens' box
-- the exhibition desk
-- **the SF** and **Morwen's letter** on the floor (V141 12 → 14)
-- **Sliver** in the stands
+---
 
-**489 Glassfall Memorial Garden:** Carol, then Vesper and the eight (the Octave gauntlet); a **Sliver**.
+## Day 1 — Opening Ceremony: **The 18-Plate Procession** (`V141 == 1 → 2`, `S156` — Key Event 1)
+`Script: Prismfall::Festival::Draw.set_day(1)`
+```
+(Dusk. Forty thousand people pack the Meridian Prism Arena. Eighteen Prism Choir cantors rise in the white loft, singing the counting rhyme as all eighteen Wardens descend the Sovereign's Stair in exact Reboot Gym Order!)
+```
+1. **Kaito Ren** *(Fist)* · 2. **Dorian Pell** *(Blank — sweeping four-side bow)* · 3. **Tamsin Loom** *(Insect — sewing pins still on her cuff)* · 4. **Marisol Reyes** *(Splash)* · 5. **Rook Calder** *(Zap — cracked cradle; Meridian guard carries it if `:ch16_rook == :leak_now`)* · 6. **Sahar Ostrand** *(Earth)* · 7. **Corvin Mott** *(Toxic — carrying Wenlow's bandage tin inside his coat; Choir porter if not `CORVIN_FREED`)* · 8. **Brann Holloway** *(Flame)* · 9. **Juno Hale** *(Meadow)* · 10. **Anja Sorrel** *(Icicle)* · 11. **Odessa Gale** *(Sky)* · 12. **Ilsa Marr** *(Mind)* · 13. **Bastian Ore** *(Stone — leaning on Pip)* · 14. **Ysolde Ashgrave** *(Spooky)* · 15. **Magnus Strade** *(Iron — under guard if `MAGNUS_EXPOSED`)* · 16. **Nyx Calloway** *(Dread)* · 17. **Celestine Aubade** *(Pixie)* · 18. **Sigrun Ashfall** *(Draco)*.
 
-**The garden court:** the bench (Juno, Rowan and Teo by flag; V141 3 → 4).
+```
+(At the Concordance Ring's center stands Sovereign Valen in ceremonial white, Crown on his brow. Slowly, deliberately, he strips off his left grey glove.)
+(Crystal gleams from wrist to shoulder in eighteen prismatic colors. Forty thousand throats make one stunned, wordless sound.)
+(The Ring ignites. The sky ripples like glass water.)
+[anim: PC chest-shard flares bright white; full-screen fade to white; 60f hold]
+(In blinding white hangs an immense eighteen-spoked wheel — every socket empty. One luminous eye opens.)
+[name: ???] ...Little light.
+[name: ???] You have carried me far.
+[anim: snap back to stands floor; Juno steadying your head]
+(Below on the Ring, Valen stares straight up at your seat. Beside the pylons, Ilsa pulls her earmuffs down an inch — and flinches violently at what she hears inside her father's mind.)
+Switch S156 CH20_CEREMONY_DONE = ON. V141 = 2.
+```
+- **Rook's Jumbotron Leak (if `:ch16_rook == :hold`):** Every arena screen hijacks instantly to Spire's vault tape showing **Sabine Kroll** swiping a Meridian keycard! Voss never blinks (*"Rogue contractor. Inquiry ongoing."*), while Envoy Okoro underlines one fierce line in her notebook!
+- **Gift EventMon:** Arena usher gifts **Indeedee "Usher"** (`Lv 65`, Psychic Surge).
 
-**The festival grounds:**
-- kingdom pavilions (Warden hangouts; the Grounds Ladder, 12 trainers)
-- street food (**Alcremie "Festival"**)
-- the Concordance Spire scaffold (a **Sliver**)
-- Larch's stall (Sliver exchange, tier 100)
+---
 
-**The Basilica square:**
-- **the Night of Masques** (stage, Players as events, Celestine's voice from the wings, the Wardguard line, Kaito and Teo's strikers, Voss's box applause; S157; V141 7 → 8)
-- **Calla** (V141 8 → 9)
-- the Basilica bell (a **Sliver**)
+## Day 2 — Round of 16 (`Lv 95`, Cap `95`): **Juno Hale `J4`** (`V141 == 2 → 4`)
+`Script: Prismfall::Festival::Draw.set_day(2)` · `Script: Prismfall::Festival.next_match` *(Player Cap `95` · Full 6-Mon Opponent `Lv 95`!)*
+- **Canonical Default — `Juno Hale` (`J4`, Lv 95):**
+  ```
+  [portrait: JUNO, happy] Look at us, \PN. We started on Ferrow's foggy dock!
+  [name: Juno] Eighteen roads later, let's see who's grown more!
+  # Full 6-Mon Team (Lv 95): Starter-Evo (93), Whimsicott (94), Lilligant (94), Shiinotic (94),
+  #   Mega Gardevoir "Veil" (95 — Rowan's ring answering her!), Ace: Tsareena (95)
+  #   (+ Ogerpon fighting proudly on Juno's squad if OGERPON_TRUSTED!)
+  ```
+  - **Mega Evolution Bark (`Gardevoir "Veil"`):** `[bubble: JUNO, happy, sparkle] "...Oh! There you are, Veil!"`
+- **Dynamic Choice Swaps (`10_CHOICES_ENDINGS.md` §3):** **Marisol** *(Right of Grievance if Teo died & Bond ≤ 2: "Let's see you run past ME.")* · **Anja** *(if `ANJA_EXPOSED`: "Ice remembers.")* · **Rowan "the Gardener"** *(if spared with Mercy + High Hollow; Juno yields her seat: "One last garden, child. Then no more masks.")*.
+- **Other R16 Highlights (`FH-1`, `FH-3`, `FH-4`):** Kestrel advances with his Gauntlet blazing; Valen advances; Kaito advances; Sigrun advances.
 
-**The Sovereign's Sanctum:**
-- Corvin (V141 6 → 7)
-- **the audience** (V141 9 → 10; `GO_EARLY_CROWN`; S158)
-- **Little Owl** (V141 10 → 11)
-- **Interlude V** (Valen playable: the desk letters, the window Cell; V119 5 → 0; V141 11 → 12)
-- the window (a **Sliver**, after the Interlude)
+### Garden Court Beat (`V141 == 3 → 4`)
+```
+[if ROWAN_ALIVE]
+  (Juno and Rowan sit one person's width apart on a quiet garden bench.)
+  [if TEO_SAVED]
+    [portrait: TEO, neutral] (lifting his glassed fingers) I heard everything while Fixed.
+    [name: Teo] (to Rowan) You sat beside me every night. I heard every word.
+    (Rowan drops to the grass weeping; Juno reaches out and takes his hand for the first time since Ironreach.)
+  [else]
+    [portrait: JUNO, sad] Corvin says the Fixed still dream. I'm choosing to believe him.
+    (She takes Rowan's hand slowly, as if either of them might break.)
+[else]
+  (Juno sits alone holding a pressed Bride Tree lily, silently sliding over to leave you room.)
+V141 = 4.
+```
 
-**A Crownhaven chapel:** Morwen's Echo (conditional).
+---
 
-**The Basilica roof:** Sigrun (after the SF).
+## Day 3 — Exhibitions, Pavilions, Wenlow's Empty Seat & Envoy Okoro (`V141 == 4 → 5`)
+`Script: Prismfall::Festival::Draw.set_day(3)`
+- **`CR_OCTAVE_NINTH_VERSE` — The Eevee Octave (`489` Memorial Garden):** After helping Carol and all seven road singers, **Vesper Lindqvist** challenges you to the 8-Eeveelution Z-Move Gauntlet + Eevee **"Amen"** (`Extreme Evoboost`), awarding an **Eevee** and **Eevium Z** (woken by your Cragholm Warden's Ring!).
+- **Exhibitions & Festival Grounds:**
+  - **Pageant Bout** (Dorian & Rook duet for the cameras), **Ebb Guild Exhibition** (Marisol while Teo heckles happily if `TEO_SAVED`), **Juno's Garden Match** (if swapped out of R16).
+  - **`CR_ACCORD_CHAMPIONS` (Grounds Ladder — 12 Challengers, `Lv 91–94`):** One original champion hopeful per kingdom pavilion (Weaver Maud, **Glacier-Scout Sten** `[GLACIER_SCOUT,Sten]`, Streamer Kiri, Foreman Dunmore, Moon Broker Silas, Wyrm Rider Tova, Lamp-Runner Tansy, Well-Keeper Nasim, Lantern Acolyte Osric, Embalmer Thessaly, Wardguard Aldous, Cantor Anselm).
+  - **Gift EventMon:** Sweets stall gifts **Alcremie "Festival"** (`Lv 65`, Sweet Veil).
+  - **Sliver Exchange Tier 100** at Larch's stall (final 6 Glassfall Slivers hidden in Arena Stands, Memorial Garden, Basilica Bell, Spire Scaffold, Sanctum Window, and Glassfall Scar's child-sized space!).
+  - **`CR_MASQUE_INVITES`:** Help Dorian quietly slip secret banned-play invitations to trusted Wardens & guests without alerting Hollis's clerks!
 
-**Pilgrim's Rest room:** the eve (V141 14 → 15; V102 = 21).
+### **`NA_BEDSIDE_MANNER` — Corvin's Pavilion & Wenlow's Empty Seat (`pf_wenlow_tin` Tribute!)**
+```
+(Outside Nadir's black-cloth pavilion, Dr. Corvin Mott treats bruised Festival Pokémon beside a tidy camp table. Placed beside his chair sits one extra empty wooden stool — with Wenlow's dented bandage tin (pf_wenlow_tin) and an untouched mug of warm MooMoo Milk resting neatly upon it.)
+[if CORVIN_FREED]
+  [portrait: CORVIN, neutral] Keep moving, \PN. Don't look so tragic.
+  [portrait: CORVIN, sad] He always wanted to see Crownhaven's lanterns.
+  [name: Corvin] So I saved him the best seat on the terrace.
+  (You gently set a fresh Festival ribbon beside the dented tin. Corvin's gloved hand rests on it one quiet second before he straightens.)
+  [portrait: CORVIN, neutral] Right. Help me bandage this Hawlucha before I bill you ₽0.
+```
 
-**888 Glassfall Scar:** the child-sized space (the last **Sliver**: #100, for players who came by the Ascent).
+### Concert Tent — **Envoy Delphine Okoro (`CHOICE :ch20_envoy`, `V141 == 4 → 5`)**
+```
+[portrait: OKORO, neutral] The Concert sent me to decide Severance — quarantine forever.
+[name: Okoro] They call the Bleed a contagion. Prove otherwise, or I sign the seal.
+# Proof requires 2 of 3: LARCH PAPERS · ARBITER BLUEPRINTS · Dreaming-Fixed proof (TEO_SAVED or CORVIN_FREED)!
+[if 2 of 3 proofs]
+  > Present the evidence. (proof)
+    Script: pf_choose(:ch20_envoy, :proof)   # ENVOY_PERSUADED = true!
+    [portrait: OKORO, neutral] [emote: dots] ...Caused. Not caught. Therefore curable.
+    [name: Okoro] I will write against Severance. The Concert reads what is written.
+[always]
+  > Plead with her. (plea)
+    Script: pf_choose(:ch20_envoy, :plea)
+    [portrait: OKORO, sad] I believe you. I still have to draft Severance.
+V141 = 5.
+```
 
-## Rosters (Ch20)
-- **Bracket and exhibitions:** existing PBS via the Festival manager (`008_Festival_Data.rb`); the draw rules are NS §3.
-- **The Grounds Ladder** (new; 12 open challengers, Lv 88–90; original characters, one or two per kingdom, two Pokémon each, with the kingdom's field in their pavilion):
+---
 
-| Rung | Kingdom (pavilion field) | Challenger | PBS (Std; Hard adds a third) |
-|---|---|---|---|
-| 1 | Elowen (`:SILKWOOD`) | Weaver Maud, a Briarwick weaver | `[WEAVER,Maud]`: Spidops 87, Leavanny 88 |
-| 2 | Isenmar (`:FROZEN_LAKE`) | Harpooner Sten, a Rimeholt harpooner | `[HARPOONER,Sten]`: Dhelmise 87, Overqwil 88 |
-| 3 | Zenith (`:NEON_GRID`) | Streamer Kiri, a Lumen streamer | `[STREAMER,Kiri]`: Bellibolt 87, Pawmot 88 |
-| 4 | Zenith (`:FACTORY`) | Foreman Dunmore, a Cogsworth foreman | `[FOREMAN,Dunmore]`: Revavroom 87, Copperajah 88 |
-| 5 | Nadir (`:NEW_MOON`) | Moon Broker Silas, a Moon Market broker | `[MOON_BROKER,Silas]`: Alolan Persian 88, Gholdengo "Margin" 89 |
-| 6 | Ashkaar (`:DRAGONS_DEN`) | Wyrm Rider Tova, a Wyrmrest rider | `[WYRM_RIDER,Tova]`: Flygon 88, Garchomp 89 |
-| 7 | Ossaria (`:CRYSTAL_CAVERN`) | Lamp-Runner Tansy, a Cragholm lamp-runner (Pip's rival) | `[LAMP_RUNNER,Tansy]`: Ampharos 88, Glimmora 89 |
-| 8 | Ossaria (`:DESERT`) | Well-Keeper Nasim, a Duneholt well-keeper | `[WELL_KEEPER,Nasim]`: Clodsire 88, Palossand 89 |
-| 9 | Antumbra (`:HOLLOW_CATHEDRAL`) | Lantern Acolyte Osric, a Gravenmoor lantern-priest | `[LANTERN_ACOLYTE,Osric]`: Drifblim 88, Houndstone 89 |
-| 10 | Antumbra (`:HOLLOW_CATHEDRAL`) | Embalmer Thessaly, a Vigil embalmer | `[EMBALMER,Thessaly]`: Aromatisse 88 (Trick Room), Runerigus 89 |
-| 11 | Crownhaven (`:GRAND_STAGE`) | Wardguard Aldous | `[WARDGUARD,Aldous]`: Falinks 89, Gallade 90 |
-| 12 | Crownhaven (`:HOLLOW_CATHEDRAL`, consecrated) | Cantor Anselm, a Choir cantor | `[CANTOR,Anselm]`: Wigglytuff 89, Noivern 90 |
+## Day 4 — Quarterfinal (`Lv 95`, Cap `95`): **KAITO REN'S 180-HOUR FULL-CIRCLE REMATCH (`FH-5`, `V141 == 5 → 6`)**
+`Script: Prismfall::Festival::Draw.set_day(4)` · `Script: Prismfall::Festival.next_match`
+*(Cutscene **`FH-5`** from `story/13_CUTSCENES.md` §12 — deliberately mirrors Chapter 1's **`KAI-1`** shot-for-shot, then breaks the pattern!)*
+```
+(Prism Arena shifts to :COLOSSEUM stone! Walking out to the chalk line comes your Gym 1 Cap-20 mentor — Kaito Ren. Standing behind him are ALL his veteran heavyweights: Machamp, Conkeldurr, Hawlucha, Mienshao, veteran Sawk — and towering calmly at Kaito's right hand, evolved from the little Aura-flinching Riolu of Chapter 1, stands LUCARIO! Beside Kaito's ringside bench, his faithful Breloom crosses its arms, cheering!)
+(Kaito looks straight at your hip: all eighteen seals glowing in one harmonic chord. His hand touches the five Poké Balls on his belt — and drops empty. ZERO Veteran-Swap recalls!)
+[portrait: KAITO, happy] Zero seals to eighteen, kid. No trainees today.
+(Veteran Sawk snaps its black belt tight with a resonant Sturdy flash! Beside it, Lucario meets your eyes with steady, fearless cyan Aura.)
+[portrait: KAITO, neutral] After Marrowgate, you're the only one I owe an honest fight.
+[portrait: KAITO, angry] No holding back! Stand up one more time, kid!
+# Full 6-Mon Veteran Squad (Lv 95, Cap 95 — LOCKED):
+#   Machamp (93) · Conkeldurr (94) · Hawlucha (94) · Mienshao (94)
+#   Sawk (95, Sturdy — the exact Ch1 veteran!) · Ace: Mega Lucario (95 — Ch1's Riolu grown up!)
+```
+- **Mega Evolution Bark (`Mega Lucario`):** `[bubble: KAITO, happy, sparkle] "Look at him now! Not afraid of a single locked gate!"`
+- **Post-Match:** Kaito laughs breathlessly, clasping your shoulder: *"A fist is a promise. Go finish what we started."*
+- *(Conditional QF Swaps per `10_CHOICES_ENDINGS.md` §3: **Sigrun** [if Ashkaar broken or deep Ruin], **Ysolde** [if `KESTREL_FALLEN`], **Odessa** [5+ close Bonds Harmony draw], or **Celestine** — with Kaito still spotlighted in the opposite QF highlight!)*
+- `V141 = 6.`
 
-*(All twelve are in PBS, in three versions, no Bag, and `Prismfall::GroundsLadder::ROSTER` (Core 030) calls them; twelve new trainer types. Their lose lines are the PBS LoseText. The class "Lantern Acolyte" keeps Ysolde's "Lantern Priest" hers alone.)*
+---
 
-**EventMons:** Eevee "Amen" + Eevium Z (the Octave), Indeedee "Usher" (gift, Lv 60), Alcremie "Festival" (gift, Lv 60).
+## Day 5 — `"The Good Tea"`, Night of Masques, Ilsa↔Sigrun, Rook↔Tamsin, Valen's Audience & Interlude V (`V141 == 6 → 12`)
+`Script: Prismfall::Festival::Draw.set_day(5)`
 
-**Key Item:** MORWEN'S LETTER (Kestrel's).
+### Morning — **Comedy Scene Ch20: `"The Good Tea"`** (`15_COMEDY.md` §4 — FINAL JOKE UNTIL EPILOGUE!)
+```
+[portrait: LARCH, neutral] Sovereign. I brought — it's foolish — kelp tea.
+[portrait: BRANN, panic] [emote: sweat] (mouthing frantically) Don't.
+(Valen drains the entire steaming cup without blinking.)
+[portrait: VALEN, happy] That's rather good.
+[bubble: LARCH, shocked, shock] ...THIRTY YEARS! THIRTY YEARS I'VE MADE THAT TEA!
+[portrait: BRANN, crying] He's dying, Imelda, his taste buds turned to crystal—
+[portrait: VALEN, deadpan] My tongue is fine, Brann. Tastes like the sea I was born by.
+[portrait: LARCH, crying] I'm not crying, it's the—
+[portrait: VALEN, happy] The tea. Yes. Very strong.
+```
 
-**Portrait requests (art, to Gemini):** **OKORO** (`neutral`, `sad`), **HOLLIS**, **VALEN** without the glove (crystal arm; `neutral`, `sad`, `panic`, `happy`), **CALLA** `sad`, **CAROL** and **VESPER** (Octave), the Hierophant (plain is fine).
+### Sanctum Colonnade — **Corvin's Warning (`V141 == 6 → 7`)**
+*(STRICT NO-JOKES ZONE begins here through the end of Chapter 21!)*
+```
+[if CORVIN_FREED]
+  [portrait: CORVIN, neutral] I've been treating Valen privately. Don't tell the Accord.
+[else]
+  [name: Sanctum Physician] The Accord thinks he's resting. He isn't.
+[speaker] He has weeks, maybe days. He's holding eighteen Plates quiet with his own bones.
+[speaker] He'll fight you in that Grand Final on whatever's left.
+V141 = 7.
+```
+
+### Basilica Square at Night — **The Night of Masques: *The Gilded King*** (`V141 == 7 → 8`, `S157`)
+```
+(Lantern-lit timber planks in Basilica Square beneath a bold banner: THE GILDED KING — BY ANSEL CREWE — FIRST PERFORMANCE IN 248 YEARS. Dorian Pell steps to the apron — and for the very first time in the game, drops every theatrical flourish.)
+[portrait: DORIAN, neutral] Ladies, gentlemen, assorted crowns, and one nervous Chancellor.
+[portrait: DORIAN, happy] Tonight I drop the mask. Tonight we tell the truth.
+(The Saltmere Players enact the Blight, King Aurelius's Gilded Chain, Arceus breaking itself, and Aurelia drowning! In Act II, Understudy toddles proudly onstage as infant Princess Maren — earning a thunderous standing ovation at last!)
+[portrait: CELESTINE, sad] (voicing Maren from the wings, unable to lie)
+[name: Celestine] I broke my father's chain and drowned my father's city.
+[name: Celestine] Both are true. I would break the chain again.
+(Chancellor Hollis marches Wardguard to the steps — Kaito steps calmly across the stair beside Lucario, flanked by Teo's dock-strikers if TEO_SAVED!)
+[portrait: KAITO, neutral] It's a play, Chancellor. Sit down. You might learn something.
+(The Wardguard holds. Onstage, the actor in crimson velvet lifts a painted wooden chain toward the sky!)
+[name: Gilded King (actor)] If heaven will not kneel, then mortals will build a chain!
+(Every face in the square turns toward Meridian's box. Aurelian Voss stands alone and applauds warmly.)
+[portrait: VOSS, happy] Bravo! They finally cast the king correctly.
+Switch S157 CH20_MASQUES_DONE = ON. V141 = 8.
+```
+
+### Backstage & Wardens' Corridor — **Ilsa ↔ Sigrun Truce & Rook ↔ Tamsin Ribbon**
+- **`CB_ILSA_VALEN_OWL` (Part 1 — Ilsa & Sigrun's Backstage Truce):**
+  ```
+  (Behind the painted flats stand Valen's estranged daughter and Valen's chosen dragon-heir, forced into the same narrow alcove.)
+  [portrait: SIGRUN, neutral] You wrote me at Wyrmrest. Sounded like a tax notice.
+  [portrait: ILSA, neutral] You flew into your father's war anyway.
+  [portrait: SIGRUN, sad] Both our fathers loved crowns more than daughters, didn't they?
+  (Ilsa looks at her for one quiet heartbeat — then slips her earmuffs off and lets them hang round her neck.)
+  [portrait: ILSA, sad] ...Walk with me to the Sanctum tonight. Please.
+  [portrait: SIGRUN, neutral] Try and stop me.
+  ```
+- **`CB_ROOK_TAMSIN_RIBBON` (Rook & Tamsin's Slow-Burn Payoff):**
+  ```
+  (Quiet stone hall outside the Wardens' lounge. No Rotom drone. No crowd. Rook wears a plain dark hooded jacket; Tamsin steps close, her fingers trembling only slightly, and pins a hand-woven moth-silk ribbon neatly onto his collar.)
+  [portrait: TAMSIN, blush] There. No sponsor logo. Just silk. Sorry if it's crooked—
+  [portrait: ROOK, happy] Best merch I've ever worn. Not filming it. Just keeping it.
+  [portrait: TAMSIN, happy] Come back after Day Seven, Rook. We're opening a real studio.
+  ```
+
+### Crowd Edge — **Calla Wren (`CHOICE :ch20_calla`, `V141 == 8 → 9`)** *(if `:ch16_rook == :hold` or `MAGNUS_KEPT_FAITH`)*
+```
+[portrait: CALLA, sad] I scanned you on Ferrow's dock. Sent Voss your life for months.
+[name: Calla] Let me do one right thing. I have partial Arena Engine schematics for Larch.
+[name: Calla] I can slip back into Spire for the full set tonight.
+> Shelter her on Edda's boat. (shelter)      # 1 Engine crack, Calla lives! RES +1
+> Send her back for full schematics. (send_back)  # 2 Engine cracks, Kroll catches her on the stairs. RES -2
+> Turn her away. (turn_away)                 # MERIDIAN +1
+Script: pf_choose(:ch20_calla, <choice>)
+V141 = 9.
+```
+
+### Sovereign's Sanctum — **Valen's Private Audience (`CHOICE :ch20_audience`, Authored PC Speech #3, `V141 == 9 → 10`, `S158` — Key Event 2)**
+```
+(Candlelight and a narrow camp bed — no throne. Valen rests his gleaming crystal arm on a cushion.)
+[portrait: VALEN, neutral] Sit. I won't defend myself. I will explain.
+[portrait: VALEN, sad] Morwen didn't cause AF 290. I let them blame her to keep the realm calm.
+[name: Valen] I chose a continent over one woman's name. I hate that I'd do it again.
+[portrait: VALEN, neutral] When you beat me on Day Seven, I will crown you Sovereign.
+[name: Valen] Your Legend shard will mend the Crown and hold the Plates silent a century.
+[portrait: VALEN, sad] [emote: dots] You'll be... very lonely. I'm sorry. I see no other door.
+> "There's another door. The Hymn. We give them back." (return)
+  Script: pf_choose(:ch20_audience, :return)   # VALEN +2, RES +1
+  \pf[PLAYER,neutral] There's another door. The Hymn. We give them back.
+  [portrait: VALEN, angry] Let eighteen cities go dark? Rimeholt drown? Verdance wither?!
+  [if has THE HYMN OF RETURN]
+    \pf[PLAYER,neutral] "Not chained, not broken, not bought: given back, as a gift is found."
+    [portrait: VALEN, shocked] ...Maren wrote that. I thought it was only a poem.
+> "Then I'll wear it. Somebody has to." (keep)
+  Script: pf_choose(:ch20_audience, :keep)     # VALEN +3
+  \pf[PLAYER,neutral] Then I'll wear it. Somebody has to.
+  (Valen weeps once, silently, without hiding his face.)
+> "Nobody decides that for me." (refuse)
+  Script: pf_choose(:ch20_audience, :refuse)   # VALEN +1
+  \pf[PLAYER,angry] Nobody decides that for me.
+  [portrait: VALEN, happy] Good. Decide it yourself on Day Seven.
+Switch S158 CH20_AUDIENCE_DONE = ON. V141 = 10.
+```
+- **☠ `GO_EARLY_CROWN` ("Early Crown"):** Valen stands too fast, trembling, offering to crown you tonight to spare hurting you in the Final. Let him despite Ilsa's warning → `Prismfall.game_over(:GO_EARLY_CROWN)` (*"The Crown was whole for one second. Then it was Meridian's."*). Refuse → Valen lowers it (*"Tomorrow. Properly."*).
+
+### Outside the Sanctum — **`"Little Owl"` (`:sq_little_owl` / `CB_ILSA_VALEN_OWL` Part 2, `V141 == 10 → 11`)**
+```
+[if Ilsa's quest / bond >= 4]
+  (Ilsa stands at the door without her earmuffs, Sigrun steady at her shoulder.)
+  [portrait: ILSA, neutral] You chose a country over a daughter, Father. Fine.
+  [name: Ilsa] Then save it without making another child pay the invoice.
+  [portrait: VALEN, sad] [emote: dots] ...Little owl.
+  (Ilsa sits beside him on the camp bed and takes his warm right hand. Sigrun leans quietly by the hearth. Both daughters stay through his final night.)
+  Script: pf_choose(:sq_little_owl, :reconciled)   # ILSA_RECONCILED = true!
+[else]
+  (Across the hall, Ilsa keeps her earmuffs on and turns away.)
+  Script: pf_choose(:sq_little_owl, :refused)
+V141 = 11.
+```
+- *(Optional Midnight Exhibition: **Morwen's Echo** [`ECHO_MORWEN`] if `KESTREL_YSOLDE_RECONCILED` & `:ch15_kestrel == :resolve`: *"Little one. Let me see what I bought... Good value."*)*
+
+### **INTERLUDE V — "The Last Night" (`V119 = 5 → 0`, Playable as Valen, `V141 == 11 → 12`)**
+Walk slowly across the candlelit Sanctum as one-armed Valen. Inspect the desk to write three letters (**To Ilsa** — torn up peacefully if `ILSA_RECONCILED` as she sleeps under his coat!; **To Kestrel** — *"Be better at this than I was"*; **To Whoever Wears It Next** — *"It's heavier on the second day"*). Then inspect the glowing green **Zygarde Cell** on the sill:
+```
+[portrait: VALEN, neutral] Order, not justice. I chose order. Was I wrong?
+(The single Zygarde Cell pulses quietly once in the dark as dawn breaks.)
+V119 = 0. V141 = 12.
+```
+
+---
+
+## Day 6 — Semifinal (`Lv 95`, Cap `95`): **REDEEMED KESTREL `K8` (`FH-6`) & Morwen's Letter** (`V141 == 12 → 15` — Key Event 3)
+`Script: Prismfall::Festival::Draw.set_day(6)` · `Script: Prismfall::Festival.next_match` *(Player Cap `95` · Kestrel Full 6-Mon `Lv 95`!)*
+- **Redeemed Kestrel `K8` (Cutscene **`FH-6`**, `13_CUTSCENES.md` §12):**
+  ```
+  (Kestrel opens with Voss's glowing Meridian Resonance Gauntlet snapping artificial gold across the field tiles. Beside him, his evolved Aegislash ("Morwen") shudders back two steps — steel rings ringing in sharp protest — refusing his gloved grip!)
+  (Kestrel stares at the glowing metal, then at his mother's blade. His jaw locks. With his bare right hand, he RIPS the latches open, tears the Gauntlet clean off his wrist, and hurls it spinning off the arena floor into the outer moat!)
+  [portrait: KESTREL, angry] Ten months ago I told you I don't do fair fights!
+  [name: Kestrel] Turns out I lied! If I beat you, I beat YOU!
+  (Instantly, Aegislash chimes in pure radiant gold — gliding forward to settle its hilt cleanly into Kestrel's bare palm for the very first time!)
+  (High above, the arena scoreboard flickers — replacing MERIDIAN CONCORD beside Kestrel's name with TEAM COMPOST, submitted quietly by Kestrel himself that morning!)
+  [if :ch18_kestrel_ring == :give_now]
+    (Kestrel raises Morwen's Keystone Ring; Scizor erupts in prismatic Mega light!)
+    [portrait: KESTREL, sad] Mum. Just this once. Answer me.
+    [portrait: KESTREL, neutral] ...She'd have hated that Gauntlet.
+  # Full 6-Mon Team (Lv 95): Staraptor (93), Mismagius (94), Houndoom/Gyarados (94),
+  #   Starter-Evo (94), Mega Scizor (95, if given ring!), Ace: Aegislash "Morwen" (95)!
+  ```
+- **Fallen Kestrel Variant (`KESTREL_FALLEN`):** Keeps the Gauntlet locked on until it overloads and scorches his wrist; Meridian medics haul him off into the Engine beneath the floor for Ch21.
+- **Morwen's Sealed Letter (`V141 == 13 → 14`):** Ysolde walks onto the arena floor before forty thousand silent spectators and hands Redeemed Kestrel Morwen's sealed letter. Sitting on the tunnel bench, he opens it aloud:
+  > *"Kestrel. I didn't fail. I chose. There was a child in the light and I was nearest, and I'd have wanted someone to choose you. Be the kind of Vane that's nearest when it matters. I love you more than my seat, more than my name, more than my Plate. — Mum."*
+  - `[portrait: KESTREL, sad] ...Then you take Valen. Take him for both of us.` *(If PC still held Morwen's Ring, give it to him here!)*
+- **Other SF Highlight (`FH-2`) & Basilica Roof:** Valen defeats Sigrun (*"He beat me with an arm made of glass... He did it so I wouldn't wear it, didn't he."*).
+- **Eve of the Final (`V141 == 14 → 15`):** At Pilgrim's Rest, Edda sits on your sill with two warm cups (*"I bet on you walking out of that arena on your own feet. Long odds are the only ones worth taking."*).
+
+---
+
+## Day 7 — Dawn Tunnel & **GRAND FINAL: SOVEREIGN VALEN CORRIGAN (`Lv 100` vs. Player Cap `95`!)** (`V141 == 15 → 16`)
+`Script: Prismfall::Festival::Draw.set_day(7)`
+```
+(Dawn in the players' tunnel. Forty thousand voices roar beyond the iron arch. Professor Larch stops you gently, clutching her dark 11-lamp Engine board under one arm, and straightens your collar with shaking fingers.)
+[portrait: LARCH, sad] You're fifteen, carrying a piece of heaven, and forgot a warm coat.
+[portrait: LARCH, neutral] Don't let Voss make you a part. He's very good at parts.
+[portrait: LARCH, happy] Go win. I've never seen anyone I love win anything.
+```
+```
+(Center of the Meridian Prism Arena. Eighteen Plates hum around the Concordance Ring. Sovereign Valen waits without his glove — shimmering crystal already climbing past his collarbone.)
+[if !VALEN_COLLAPSED]
+  [portrait: VALEN, neutral] Come on, then.
+  [name: Valen] Show me there is another door.
+[elif bond(:SIGRUN) >= 5]
+  (Valen watches from a stretcher at the Ring's edge; Sigrun steps out in full dragonhide.)
+  [portrait: SIGRUN, neutral] He can't stand anymore. So you fight me for the Crown.
+[else]
+  (Valen watches from his stretcher; Brann steps forward weeping openly beside Coalossal.)
+  [portrait: BRANN, sad] Last thing he asked of me, kid. Give me everything you've got.
+
+WARNING: GRAND FINAL UNDERDOG CLIMAX! Sovereign Valen fields Lv 98–100 Pokémon (Your Cap: 95)!
+Script: Prismfall::Festival.next_match   # Stage :FINAL, :PRISM_ARENA cycling!
+# SOVEREIGN VALEN'S PEAK TEAM (Lv 98–100 vs. Player Cap 95 — LOCKED):
+#   Bronzong (98) · Lapras (98) · Kingdra (99) · Volcarona (99) · Mega Gallade (99)
+#   Ace: Zygarde 50% → Complete Forme (100, Multi-Bar Boss 113_Boss_ValenZygarde.rb!)
+# Every Plate cycle: "The crystal climbs higher up Valen's throat..."
+# Zygarde Complete Forme Bark: [bubble: VALEN, sad] "Order, not justice. I chose order."
+```
+```
+(WIN: Zygarde bows once and withdraws into emerald light. Valen sinks onto one knee, smiling gently, breathing hard as forty thousand spectators erupt to their feet!)
+[portrait: VALEN, happy] Velmora has a new champion.
+V141 = 16. Variable V102 STORY_CHAPTER = 21.
+CHAPTER CARD: Chapter 21, "The Shattered Crown & The 18-Plate Chord".
+QUEST LOG: "Sovereign" — Step onto the Concordance Ring for the Coronation.
+```
+
+---
+
+## Event, Sidequest & Roster Checklist (Chapter 20)
+- **All 11 Ch20–21 Sidequests (`16_SIDEQUESTS_AND_BONDS.md`) Hooked:** `CR_OCTAVE_NINTH_VERSE` (`489`), `CR_EIGHTEEN_SHRINES`, `CR_LOST_PROPERTY` (Kestrel's eel receipt), `CR_DELEGATION_DISPUTE`, `CR_MASQUE_INVITES`, `CR_HOLLIS_LEDGER`, `CR_VALENS_ERRAND`, `CR_ACCORD_CHAMPIONS` (Grounds Ladder 12 trainers `Lv 91–94`), `NA_BEDSIDE_MANNER` (Corvin's clinic + Wenlow's empty stool & `pf_wenlow_tin`!), `CB_ILSA_VALEN_OWL` (`:sq_little_owl` + Ilsa↔Sigrun truce!), `CB_ROOK_TAMSIN_RIBBON`.
+- **Glassfall Slivers (Final 6 — #95–100!):** Arena Stands · Memorial Garden `489` · Basilica Bell · Spire Scaffold · Sanctum Window · Glassfall Scar `888` child-sized space.
+- **EventMons (3):** **Indeedee "Usher"** (`Lv 65`), **Alcremie "Festival"** (`Lv 65`), **Eevee "Amen"** + **Eevium Z** (Octave).
+- **Festival Bracket (Player Cap `95` · Full 6-Mon Teams!):**
+  - R16 (`Lv 95`): **Juno Hale `J4`** (or Marisol / Anja / Rowan)
+  - QF (`Lv 95`): **Kaito Ren Full Veteran Rematch (`FH-5`)** — `Machamp 93, Conkeldurr 94, Hawlucha 94, Mienshao 94, Sawk 95, Mega Lucario 95` (zero Veteran-Swap!)
+  - SF (`Lv 95`): **Redeemed Kestrel `K8` (`FH-6`)** — tears off Gauntlet, `Aegislash` accepts bare hand, `Mega Scizor`, `TEAM COMPOST`!
+  - Grand Final (`Lv 100` vs. Player Cap `95`!): **Sovereign Valen Corrigan** — `Bronzong 98, Lapras 98, Kingdra 99, Volcarona 99, Mega Gallade 99, Zygarde Complete 100`!

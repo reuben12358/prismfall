@@ -1,878 +1,502 @@
-# Script: Chapter 9 — "The Iron Conclave" (the Iron Road, Ironreach, Gym 8; K4; the Conclave; the Mourner unmasked; Interlude II)
+# Script: Chapter 9 — "The Forge & The Broken Mask" (Cindervault Gym 8 Brann Holloway → Ironreach Warden Conclave & Interlude II)
 
-> **Final playable script** for Chapter 9, the end of Act II. It covers the Iron Road (660 the Ashmarch, 661 the Ironway, 602 Candle Down, 672 the Long Drop) down into Nadir, then Ironreach (260–263, two new rooms 264/265), the Ironreach Open and K4 in the Iron Pit (263), Kaito's gym (270–275, Gym 8), the Conclave and the attack (263/264/265), and Interlude II at the Heartgarden (294) as Rowan. None of these maps is built; the list at the end is what to build from.
-> Follows `story/26_SCRIPT_CH7.md`. Chapter 8's script is `story/29_SCRIPT_CH8.md` (it replaced the withdrawn Ring-Day in `22_SCRIPT_CH8.md`); this chapter reads its results for continuity: `:ch8_caldera`, `:ch8_lightstone`, V110, S120/S121, Brann's chestnut slip and the Dominar's herald.
-> Sources: 05_ACT_II Ch9 and Interlude II, 03_CAST (Kaito, Kestrel, Juno, Rowan, the Wardens), 09_MYSTERIES (#2, #2a, #4, #12, #16, #17, #27, #29), NARRATIVE_KEYS (`:ch9_teo_sable`, `:ch9_rowan_words`, GO_PULL_THE_NAIL), 14_WAR_AND_BLESSING (the Ch9 insert), 15_COMEDY (Ch9 "The Bracket"; running gag 3; the pit announcer), GYM_PUZZLES Gym 8, TRIALS_QUESTS (the Gutter Book, Ch9), CAMEOS (Garret), BALANCE and the trainer PBS (K4, Kaito, Sable + Brisk, the Mourner), `design/CHAPTER_BEATS.md`.
+> **Final playable script** for Chapter 9, closing **Act II — Imprints** (2026-12-07 Story Reboot).
+> **Scope — Part A (Ashkaar, Gym 8):** **The Sulfur Road** (`640` Leechman's Walk, `641` Lake Sallow [Surf], `650/651` Scaldwater, `658` Lantern Isle, `652` Pyre Road Oath-Gate), **Cindervault** (`240–249, 254` Forge Terraces, Hearthguild Hall, Slag Ward, `255` Tap Chamber), and **Cindervault Foundry** (`250–253`, **Gym 8 — Brann Holloway**, `:VOLCANIC`).
+> **Scope — Part B (Nadir, NO New Gym — Act II Climax!):** **The Iron Road** (`660` Ashmarch, `661` Ironway, `602` Candle Down, `672` Long Drop), **Ironreach** (`260–265`, **Ironreach Warden Conclave** hosted by Gym 1 mentor **Kaito Ren**!, Ironreach Open `K4`, Sable's Plate Splitter attack, **Rowan Ashby unmasked as the Mourner** in `IRON-1`!), and **Interlude II — "The Bride Tree"** (`294`, playable flashback as Rowan).
+> **Player Level Cap:** **`56`** (beating Gym 8 Brann Holloway unlocks **Act III Cap `60`**!).
+> **Past-Cap Law (Act II+):** **Dr. Quent (`Lv 57–58`)**, **Caldera Multi-Bar Boss (`Lv 58–59`)**, **Kestrel `K4` (`Lv 57–59`)**, **PC + Kestrel vs. Sable + Teo Tag (`Lv 58–60`)**, and **The Mourner Multi-Bar Boss (`Lv 59–60`)** vs. Player Cap `56`!
+> **Traveling Crew:** **PC + Juno + Rook + Wenlow** (joined by **Professor Larch** through Cindervault until her Ashmarch farewell!).
+> **Sources:** `00_OVERVIEW.md`, `03_CAST.md`, `05_ACT_II.md`, `09_MYSTERIES_FORESHADOWING.md`, `10_CHOICES_ENDINGS.md` (`:ch9_caldera`, `:ch9_lightstone`, `:ch9_teo_sable`, `:ch9_rowan_words`, `GO_LET_THEM_LISTEN`, `GO_PULL_THE_NAIL`), `13_CUTSCENES.md` (`IRON-1`), `15_COMEDY.md` (`"The Hug"` & `"The Bracket"` + Strict No-Jokes Zone for Caldera crisis & Conclave attack), `16_SIDEQUESTS_AND_BONDS.md` (`AS_OCTAVE_TOO_LOUD`, `AS_SEVEN_BOUTS`, `AS_DRUDDIGON`, `AS_ADEQUATE_SWORDS`, `AS_AFRAID_OF_HEIGHTS`, `AS_ASHES`, `AS_TRIAL_OF_TRUTH`, `AS_EGG_RUN`, `NA_PIT_RINGER`, `NA_LAMPLIGHTER_KIDS`, `NA_GARRET`, `CB_KAITO_2`).
 
 ## Conventions
-As in the earlier scripts. **Portrait cast here:** Larch, Kestrel, Juno, Kaito, Rowan, the Mourner, Sable, Teo, Marisol, Valen, Hollis, Marchetti, Voss, Calla, Brann, Corvin, Dorian, Tamsin, Rook, Sahar, Sigrun, Anja, Odessa, Ilsa, Bastian, Ysolde, Magnus, Nyx, Celestine. **Plain:** Nell the chalk-girl, the pit announcer, Captain Brisk, the envoys (the Dominar's, Kassan's), the Open's pit-fighters, Six-Fingers Ottoline, Garret (cameo), every townsperson, guard and trainer. Events call `Prismfall.gym_battle(pfm_gym(:LEADER_KAITO), double: false)`: Gym 8 is a **single** battle (Core `GYMS`; BALANCE). Kestrel's tag battle is the Sable + Brisk fight, not the gym.
-**Counter:** V130 **CH9_STEP** (design/FLAGS.md): 0 leaving Cindervault · 1 Larch's goodbye on the Ashmarch · 2 down the Long Drop into Ironreach · 3 the Conclave opens (the roll-call) · 4 the Open sign-up ("The Bracket") · 5 K4 won (S122) · 6 Gym 8 won (Fly) · 7 the vote and the attack (Sable + Brisk) · 8 the Mourner unmasked (S124) · 9 `:ch9_teo_sable` made · 10 the aftermath (Rowan led away; S123) · 11 Valen: "Come to Verdance" · 12 Interlude II done (V101 = 3, V102 = 10).
-
-## The chapter's key events (design/CHAPTER_BEATS.md)
-1. **The Mourner unmasked.** The Hammer rigs the Fist Plate's reliquary; the Mourner is there to *disarm* it; the charge goes off; his Trevenant's roots wall off the glass racing at Juno and the chalk-girl Nell, and his mask takes the burst. "...Uncle Rowan?" Build-up: Juno's ledger (Ch7), Rowan's bandaged right hand and bare ring finger at the roll-call, the Mourner's "get BACK". Payoff: the mask in two halves on the floor. Consequence: Rowan in Meridian custody (V113 = 1), Juno's seat (Ch10), Kestrel's "It's not her".
-2. **`:ch9_teo_sable`.** Teo pinned and Fixing under the scaffolding; Sable running for the lift with the comm-device. One life against one proof. Build-up: Teo glimpsed in the shafts, Marisol at the roll-call not knowing where he is. Consequence: Teo alive with glassed fingers, or dead reaching for his sister; Kroll's public exposure (Ch13).
-**No jokes** from the moment the galleries go dark until Valen leaves the Pit (15_COMEDY §1: Rowan's unmasking). The comedy scene "The Bracket" sits on the sign-up day, well before. Side content: the Open's undercard and the Gutter Book's board close at V130 == 6 (the gym won) until V130 >= 10, so nothing sends the player away between the gym and the vote.
+- **Portrait Cast:** Juno, Rook, Wenlow, Larch, Brann, Hrothgar (`DOMINAR_HROTHGAR`, 1-portrait), Sigrun, Quent, Wick, Kaito, Kestrel, Rowan, Mourner, Sable, Teo, Marisol, Valen, Hollis, Marchetti, Voss, Calla, Dorian, Tamsin, Sahar, Corvin, Anja, Odessa, Ilsa, Bastian, Ysolde, Magnus, Nyx, Celestine.
+- **Plain `[name: X]`:** Oath-Guards, Dominar's Herald, Hammer Zealot, Nell the chalk-girl, Pit Announcer, Pit-Fighters, Envoys, Garret (cameo), all town/route NPCs.
+- **Gym Call (Part A only):** `Prismfall.gym_battle(pfm_gym(:LEADER_BRANN), double: false)`. *(Part B Ironreach has NO new Gym — Kaito Ren was Gym 1!)*
+- **Counter:** `V130` (`CH9_STEP`): `0` Sulfur Road & Larch · `1` Pyre Road Oath-Gate · `2` Cindervault `"The Hug"` & Hrothgar/Sigrun · `3` Caldera Crisis (`Lv 58–59`, `:ch9_caldera`, `:ch9_lightstone`) · `4` Gym 8 Brann won (`Anvil Seal`, Cap `60`) & Chestnut Slip · `5` War Drums Herald & Ashmarch farewell · `6` Ironreach Conclave Roll-Call & Odessa (`HM Fly`) · `7` `"The Bracket"` & `K4` (`Lv 57–59`) · `8` Vote Attack & Tag Battle (`Lv 58–60`, `:ebb_teo` payoff) · `9` Mourner Boss (`Lv 59–60`) & `IRON-1` Unmasking · `10` `:ch9_teo_sable` & `:ch9_rowan_words` · `11` Valen's Summons · `12` Interlude II done (`V101 = 3`, `V102 = 10`).
 
 ---
 
-# CHAPTER 9 — "The Iron Conclave"
+# CHAPTER 9 — "The Forge & The Broken Mask"
 
-**Chapter start:** V102 = 9, V130 = 0 (Ch8 close: the Dominar's herald; S121 CH8_WAR_DRUMS on). The PC leaves Cindervault by the west gate.
+**Chapter start:** `V102 = 9`, `V130 = 0`.
+`CHAPTER CARD: Chapter 9, "The Forge & The Broken Mask".`
 
-## Map 660 — The Ashmarch: **"Eight Years Late"** (autorun at the first mile-fort, V130 == 0 → 1)
+---
+
+## PART A — Cindervault & The Light Stone (`Ashkaar`, Gym 8 · Cap `56`)
+
+### Maps 640, 641, 650/651, 658 — The Sulfur Road & Lake Sallow (`Surf`)
 ```
-ROAD SIGN: THE ASHMARCH — Ashkaar. ← the Ironway (to Elowen and Nadir) · → Cindervault. Sweep your boots at the mile-forts. The Legion will.
-(The legions' marching road, grey with ash. At the mile-fort a recruiting table: a red banner, a brazier, and a queue of young men and women holding their own swords.)
-[name: Legion Recruiter] Say true or say nothing. Do you want to fight for the Dominar?
-[name: Forge Apprentice] ...I want to eat.
-[name: Legion Recruiter] That's true. Sign here.
-(Larch is sitting on the fort's mounting-block with her oilskin buttoned to the chin and a carpet-bag at her feet.)
-[portrait: LARCH, neutral] There you are.
-[name: Larch] I've been sitting on this block for an hour being looked at by soldiers.
-[name: Larch] I'm told it's an honour.
-[name: Larch] I'm not coming to Ironreach.
-[name: Larch] I've a report to finish. I started it in AF 292.
-[name: Larch] It's eight years late, and every time I look at it there's a new chapter.
-[name: Larch] Ebbmouth's river. The Lowlight. Brann's caldera.
-[name: Larch] It's all the same chapter, really.
-[name: Larch] I just keep having to write it again with more people in it.
-> Where are you going?
-  [portrait: LARCH, deadpan] Somewhere with a transmitter and a Warden who doesn't do what she's told.
-  [name: Larch] I'll write.
-> Is it about the Lattice?
-  [portrait: LARCH, sad] It's about the person who built it.
-  [name: Larch] Which is worse, because I can't blame her.
-> ...
-  [portrait: LARCH, deadpan] Yes, I'll miss you too. Don't make it a whole thing.
-[portrait: LARCH, neutral] Kaito Ren keeps the gym at Ironreach.
-[name: Larch] He was Wardguard. He doesn't talk. You'll get on.
-[name: Larch] And the Sovereign's called a Conclave there.
-[name: Larch] Every Warden in the realm in one hole in the ground, and a Hammer loose that's already broken one Plate.
-[portrait: LARCH, angry] So if anything in Ironreach starts to hum, or glow, or go quiet in the wrong way, you will walk AWAY from it.
-[name: Larch] This is Lecture Eleven. I'm delivering it in advance to save postage.
-(Received: KELP TEA BAG. "Six.")
-[portrait: LARCH, sad] Look after Juno.
-[name: Larch] She's going to need somebody who doesn't need anything back.
-MOVE: Larch picks up the carpet-bag and walks east toward Cindervault's coaching-yard, not looking back, which is how she does it.
+(Map 640 — Leechman's Walk. Stilts over black peat marsh. Professor Larch waits on the first landing with her oilskin coat, carpet-bag, and kelp-tea thermos!)
+[portrait: LARCH, happy] Well! Look at this whole expedition — Juno, Rook, and Dr. Mott's apprentice!
+[portrait: WENLOW, happy] Professor Larch! Corvin sent four crates of burn-salve for Cindervault!
+[portrait: LARCH, deadpan] Brann's expecting us. Fair warning: he talks in capital letters, and he hugs.
+[portrait: ROOK, neutral] How hard can a hug be?
+[portrait: LARCH, deadpan] Make your peace with your ribs now, boy.
+
+(Map 641 — Lake Sallow [Surf] & Map 650 — Scaldwater. Green steaming water edged with yellow sulfur. Hooks `AS_ASHES` in Scaldwater and optional `658` Lantern Isle.)
+[name: Bath-Keeper] Springs run hotter every week since Meridian sank Tap Seven into Cindervault's flame.
+[name: Hollow Faithful] (wringing cool cloths) Brother Wick went up the mountain ahead of you.
+[name: Hollow Faithful] He said Cindervault has a fever — and you don't cure a fever by stoking it.
+```
+
+### Map 652 — The Pyre Road: **"Say True"** (`V130 == 0 → 1`)
+```
+(Black basalt switchbacks under red lacquer banners. At the Ashkaar border stands an Oath-Brazier beside a bronze hand-plinth. In Ashkaar, lying to a Dominion guard is a crime.)
+[name: Oath-Guard] Hand on the bronze. Say true or say nothing. Are you here to harm Ashkaar?
+> (Hand on the bronze.) No.
+  [name: Oath-Guard] True. Walk on.
+> (Say nothing.)
+  Script: pfm_set(:ashkaar_watched)
+  [name: Oath-Guard] Nothing is allowed. Nothing is also noted. Walk on, and be watched.
+[name: Oath-Guard] *(to Larch)* And you, Elowen scholar?
+[portrait: LARCH, deadpan] I am here to be hugged against my will. Does that count?
+[name: Oath-Guard] ...True. Walk on.
+[name: Legion Recruit] *(clutching a Trapinch like a baby)* I'm a dragon-rider. I'm terrified of heights.
+[name: Legion Recruit] ...I just told you. I can't lie. It's the law. It's awful.
+*(Hooks sidequest `AS_AFRAID_OF_HEIGHTS` at the Dragon Roosts, 248!)*
 V130 = 1.
-QUEST LOG: "Eighteen Roads" — Earn the eighth badge in Ironreach, down the Long Drop into Nadir.
-```
-*(Larch's report is the Larch Papers, Ch12. "A transmitter and a Warden who doesn't do what she's told" is Odessa. V115 LARCH_STATUS stays 0 until Ch12.)*
-```
-[name: Sweeper] (at the second mile-fort, with a broom taller than she is) Ash falls every day.
-[name: Sweeper] We sweep it every night. The Dominar says it's discipline. I say it's ash.
-[name: Legion Veteran] The passes are shut to Zenith.
-[name: Legion Veteran] You'll be the last thing out of Ashkaar that isn't a soldier. Walk fast.
 ```
 
-## Map 661 — The Ironway (borderland E, `:MOUNTAIN`)
+### Map 243 & 240 — Cindervault: **"The Hug"** & Hearthguild Lore (`V130 == 1 → 2`)
+*(Comedy Scene Ch9A `"The Hug"` from `15_COMEDY.md`!)*
 ```
-ROAD SIGN: THE IRONWAY — the Sulfur Reach. ← Candle Down & the Crown Road (Elowen) · → the Ashmarch (Ashkaar). Ore down, money up. Keep off the incline.
-(The ore-pass out of the Dominion: rails laid by Nadir, paid for by Ashkaar, down through burnt woods to the Leach ford. At the top, a Truce Post: a stone with two carved hands on it, one Ashkaar's, one Elowen's. Someone has chalked a hammer between them.)
-TRUCE POST (inspect): "HERE NO BLADE IS DRAWN. AF 211." Under it, the chalk hammer, and smaller: "UNTIL THEY LISTEN."
-[name: Ore-carter] The Hammer's been through. They chalk everything.
-[name: Ore-carter] They chalked my cart. They chalked my Rhyhorn.
-[name: Ore-carter] He's a peaceful Rhyhorn. He doesn't want to be political.
-[name: Elowen Forester] (at the ford) Ashkaar's closed its passes and Nadir's under the Mandate.
-[name: Elowen Forester] The only people who can cross this ford now are you and the ore.
-[name: Elowen Forester] And the ore needs papers.
+(A colossal smithy-city terraced inside a volcanic crater! Cooperative Coalossal furnace-teams burn mountain coal at 2,700 degrees while Torkoal puff steady steam-bellows down orange quench-channels. Below on the crater floor squats an iron Meridian building: MERIDIAN TAP NO. 7.)
+HONEST SHOP SIGN: "POTIONS (WARM) — WATER (BOILING) — DO NOT COMPLAIN, WE TOLD YOU."
+(A giant forge-master with braided iron beard-rings bounds up the caldera stairs two at a time!)
+[portrait: BRANN, happy] [emote: exclaim] IMELDA! *(lifts Larch clear off the stone in a booming bear-hug!)*
+[portrait: LARCH, panic] Ribs, Brann. Those are my ribs.
+[portrait: BRANN, crying] And THIS is the ferry child! So small! Are you feeding them?!
+[portrait: LARCH, deadpan] I offer kelp tea.
+[portrait: BRANN, smug] Oh, that one? I quenched a forge-blade in it last spring. Best edge I ever got.
+[bubble: LARCH, angry, anger] YOU DID WHAT?!
+[portrait: WENLOW, happy] Mister Holloway! Doctor Mott sent four crates of cooling salve!
+[portrait: BRANN, happy] Bless old Corvin! Put 'em by the Hearthguild door — and brace yourselves.
+[portrait: BRANN, neutral] We've got royal company inside. Loud company.
 ```
-*Trainers on 661 (trainer designer): ore-carters and Legion deserters going the other way.*
 
-## Map 602 — Candle Down (the Crown Road, east; second visit)
+### Map 244 — Hearthguild Hall: **Dominar Hrothgar & Sigrun's Debut**
+*(Cindervault also hooks Ashkaar board quests: **`AS_OCTAVE_TOO_LOUD`** [Forte & Flareon, Octave 6 of 8], **`AS_SEVEN_BOUTS`**, **`AS_DRUDDIGON`** [`664`], **`AS_ADEQUATE_SWORDS`**, **`AS_TRIAL_OF_TRUTH`** [`247`], and **`AS_EGG_RUN`** [`248`].)*
 ```
-CAIRN (any, inspect; V130 >= 1): The twelve candles from the Lowlight are still here, burned to stubs. Somebody has added a thirteenth to every cairn, a fat red Ashkaar candle.
-[name: Pilgrim] The thirteenth's for Cindervault. The caldera.
-[name: Pilgrim] Nobody died, they say. So why does it feel like somebody did?
-[name: Coaching-inn Keeper] Every Warden in Velmora's come through here this week, going down to Ironreach for the Conclave.
-[name: Coaching-inn Keeper] The Grass Warden had a bandage on his hand and the best manners of any of them. He paid for a Lady in Briar Hall's dinner because she'd forgotten her purse.
-[name: Coaching-inn Keeper] She hadn't. She just wanted to see if he would.
-```
-*(09 #2: Rowan's bandage, first mention on the road.)*
-
-## Map 672 — The Long Drop: **"The Cage"** (the winding-tower at the Crown Road's south junction; V130 == 1 → 2)
-```
-ROAD SIGN: THE LONG DROP — Ironreach's front door. ↓ Ironreach (NADIR) · ↑ the Crown Road. One hour down. Two hours up. Nobody knows why it's an extra hour up. Everybody knows.
-(A winding-tower over a shaft under Zenith's west rim. A cage lift clanks on its cable. At the cage gate, a brass barrier, a scanner plate on a post, and two officers in white-and-gold.)
-[name: Directorate Officer] Mandate checkpoint. Nadir lifts are Lattice assets.
-[name: Directorate Officer] Hand on the plate.
-MOVE: the PC's turn. SE: chime... nothing. NULL.
-[name: Directorate Officer] ...You're the null. You're on everybody's list.
-[name: Directorate Officer] "Do not detain." I'd love to know why.
-[name: Directorate Officer] (to her partner, not quietly enough) That's the one who walked in the Lowlight.
-(The barrier goes up. The cage door rattles shut behind you.)
-(The cage drops. The light goes amber, then red, then nothing but the lamp on the cage roof. Rock goes past. More rock. Somebody has scratched a tally on the cage wall: hundreds of little lines, and under them, "COUNT THEM. IT HELPS.")
-WAIT 60.
-(The cage stops with a bang. The gate opens onto noise.)
+(Behind an iron grille glows a serene white orb: RESHIRAM'S LIGHT STONE. Outside the courtyard snorts a battle-scarred Hydreigon. Inside stands massive Dominar Hrothgar Ashfall in crimson lacquer, glaring across the basalt anvil at Brann.)
+[portrait: HROTHGAR, angry] Say true, Holloway! Does Meridian's pipe beneath your floor feed Isenmar's heat-towers?!
+[portrait: BRANN, neutral] Aye, Dominar. Under Concordance trade charter, signed by Crownhaven—
+[portrait: HROTHGAR, angry] Ashkaar's Flame warms our northern enemies while Isenmar sleds raid Ossaria's wells!
+[name: Dominar Hrothgar] Hand over the Light Stone to Pyre Keep! If war comes, Truth flies with Ashkaar!
+[portrait: BRANN, angry] The Light Stone belongs to the Hearthguild and the Accord — NOT a war-banner!
+[name: Brann] Not while I still have two hands to swing a hammer, Hrothgar!
+(A sudden gale sweeps the courtyard doors wide! Red dragon-scales flash outside as a burn-scarred woman with a braided crown of red hair strides cleanly between Hrothgar and Brann — her Salamence folding its crimson wings behind her.)
+[portrait: SIGRUN, neutral] Enough, Father. You don't seize an Accord relic on Warden soil.
+[portrait: HROTHGAR, angry] Sigrun! You wear the Sovereign's collar even in your own father's house?!
+[portrait: SIGRUN, neutral] I wear the Drake Seal, Father. And I remember Ashkaar's oath better than your envoys.
+(Sigrun turns sharp, honest eyes onto you, taking your measure in two calm seconds.)
+[portrait: SIGRUN, neutral] The Unimprinted challenger Valen wrote about. Smaller than I expected.
+[name: Sigrun] Stay out of my father's way today — unless you mean to stand your ground.
+SE: FOUR HARSH CALDERA ALARM BELLS RING TOGETHER!
+[name: Forge Runner] Warden Brann! Meridian Tap Seven just spiked red! The magma conduit's blowing!
+[name: Forge Runner] And there's a Hammer zealot down there clamping a machine onto the main pipe!
+[portrait: BRANN, angry] Meridian's pipe AND a Plate Splitter?! Everybody to the Slag Ward — NOW!
 V130 = 2.
 ```
-*Trainers on 672 (trainer designer): the shaft road's side galleries (miners, scrap-dealers); SCRAPYARD field.*
 
-## Ironreach (260–265; Nadir; the pit-fighting quarter)
+### Maps 249 & 255 — Tap Chamber: **The Caldera Crisis** *(STRICT NO-JOKES ZONE! Past-Cap `Lv 58–59` vs. Cap `56`!)* (`V130 == 2 → 3`)
+```
+Script: Prismfall.checkpoint
+(Deep beneath the Slag Ward, the iron Tap Chamber shakes violently! Orange magma glows behind buckling quartz vents. On the catwalk, giggly Dr. Percival Quent taps a gleaming telemetry tablet beside his hovering Porygon-Z and Magnezone.)
+[portrait: QUENT, happy] Fascinating! Look at the harmonic spike, Professor Larch! Just like your old AF 291 math!
+[portrait: LARCH, angry] Shut the valves down, Percival! You're pulling the Flame Plate dry!
+(At the conduit base, Brother Wick wrestles a wide Lake Sallow sluice hose while a wild-eyed Hammer zealot holds a violet-sparking PLATE SPLITTER clamped straight to the magma pipe!)
+[name: Hammer Zealot] One pulse and Zenith never steals Ashkaar's fire again! Help me trigger it, Unimprinted!
+> Reach for the Plate Splitter trigger. (Game Over trap!)
+  > Really? You'll blow the whole caldera open.
+    > Trigger it.
+      (Violet light tears the magma pipe clean open. Heat swallows the chamber in one white roar.)
+      Script: Prismfall.game_over(:GO_LET_THEM_LISTEN)
+      # Epitaph: "They listened. There was no one left to tell."
+    > Knock it away!
+> Knock the Hammer zealot back from the conduit!
+(Wenlow and Rook dive in to wrench the Splitter clear — but the pressure surge has ALREADY maddened the furnace chamber's guardian Pokémon into a roaring molten frenzy!)
+```
+```
+WARNING: PAST-CAP MULTI-BAR BOSS! Magma-Maddened Caldera Surge (Lv 58–59 vs. Player Cap 56)!
+BOSS BATTLE (Multi-Bar — 2 Bars): Rampaging MAGMORTAR (58) & Magma-Surged COALOSSAL (59) [Heatran-Echo Pressure!]
+Field: :VOLCANIC.
+(WIN: The enraged Coalossal and Magmortar subside, their glowing coals cooling from blinding white back to safe forge-orange!)
+```
+*(The magma pressure gauge still climbs toward red! Three voices shout across the roar:)*
+- `[portrait: WICK, neutral] Open the Lake Sallow sluices with me! Cool the shaft cleanly — it'll chill the forges a season, but nobody burns!`
+- `[portrait: QUENT, happy] Nonsense! Help me sync my Meridian dampers! Keep the tap lit and the profits flowing!`
+- `[portrait: BRANN, angry] To blazes with both! Force the main emergency cutoff — even if Quent's squad tries to stop us!`
 
-### Map 260 — Ironreach: arrival (autorun at the cage-foot, V130 == 2)
+**CHOICE `:ch9_caldera`** *(Compatibility alias `:ch8_caldera`)*
 ```
-(Aurel-era mine shafts, hollowed into a town. Galleries on galleries, lit by lamps on chains. Everywhere you look, chalk circles on the ground, and in every circle two people arguing with their fists, and round every circle a crowd. It's loud, sweaty and honest.)
-[name: Pit Announcer] (from a gantry, through a brass trumpet, to nobody in particular) AND HERE COMES A NEW ARRIVAL OFF THE LONG DROP, FOLKS. FIFTEEN, MAYBE SIXTEEN. GOOD SHOES.
-[name: Pit Announcer] IT'S... THE NULL KID! THE NULL KID IS IN IRONREACH!
-[name: Pit Announcer] AND THE NULL KID IS... LOOKING AT ME, FOLKS.
-[name: Pit Announcer] THE NULL KID HAS A VERY STRAIGHT FACE.
-[name: Miner] He does that. He narrates. He's done it for thirty years.
-[name: Miner] He narrated my wedding. He narrated my divorce. It was the same speech.
-[name: Chalk-circle Woman] Got an argument? Draw a circle. Settle it. Leave.
-[name: Chalk-circle Woman] That's Ironreach. Topside they have courts and it takes three years and nobody's happy.
-[name: Nadir Boy] The Conclave's here! All the Wardens!
-[name: Nadir Boy] I saw the fire one. He's as big as a door.
-[name: Nadir Boy] He picked me up to see better and then forgot to put me down.
-NOTICE (on the cage-foot): "BY MANDATE: A CONCLAVE OF THE ACCORD WILL SIT IN THE IRON PIT. THE IRONREACH OPEN WILL PROCEED AS ENTERTAINMENT. — A. HOLLIS, CHANCELLOR." Under it, chalked: "ENTERTAINMENT FOR WHO."
+> Help Brother Wick flood the cooling sluices with Lake Sallow water. (vent)
+  Script: pf_choose(:ch9_caldera, :vent); V110 = 1
+  (Steam roars across the chamber — :VOLCANIC shifts to :ASHEN_WASTE! The lower Slag Ward is saved cleanly; Cindervault's forges cool for a season. +2 Harmony, +2 Hollow.)
+> Help Dr. Quent engage Meridian's brass dampers to keep the tap running. (dampers)
+  Script: pf_choose(:ch9_caldera, :dampers); V110 = 2
+  (Hammer zealots rush the valves — PC + Quent repel them! Forges stay roaring, but Emberfall's Bleed expands and Hrothgar's fury boils over. +2 Meridian.)
+  BATTLE (Tag w/ Quent): Hammer Zealot Squad (Lv 57–58) on :VOLCANIC.
+> Force Meridian's emergency shutdown lever — right through Dr. Quent! (shutdown)
+  Script: pf_choose(:ch9_caldera, :shutdown); V110 = 0
+  [portrait: QUENT, angry] Oh, Imelda, you taught this one terribly! Magnezone — Porygon-Z — hold the lever!
+  WARNING: PAST-CAP ADMIN CLASH! Dr. Percival Quent fields Lv 57–58 Pokémon (Player Cap: 56)!
+  BATTLE: MERIDIAN_QUENT "Dr. Quent" (Magnezone 57, Klinklang 57, Electrode 57, Rotom-Heat 57, Reuniclus 58, Porygon-Z 58) on :VOLCANIC.
+  (WIN: You slam the red cutoff lever down yourself! The tap dies cleanly. Brann roars with pride — and Dominar Hrothgar marks your courage!)
 ```
-*(15_COMEDY §5, Nadir: the pit announcer narrates everything the PC does in town. Give him three more town lines on a page per V130: "AND THEY'RE OPENING THE DOOR, FOLKS." at the PC's door, "AND THEY'RE BUYING POTIONS. SENSIBLE. VERY SENSIBLE. BORING." at the Mart, "AND THEY'RE ASLEEP, FOLKS. LOOK AT THEM. LIKE A BABY." outside 261 after a heal.)*
-*Trials in 260: the Gutter Book's chalk board (Six-Fingers Ottoline at the Last Rung): "Lamplighter Kids" (NA_LAMPLIGHTER_KIDS), "Pit Ringer" (NA_PIT_RINGER, posted by the announcer). Both close while V130 is 6–9.*
+*(Back in Hearthguild Hall, Hrothgar's envoys move toward the Light Stone in the chaos until Sigrun steps squarely in front of the grille and looks to you.)*
 
-### Map 263 — the Iron Pit: **"The Conclave Opens"** (autorun on first entry, V130 == 2 → 3)
+**CHOICE `:ch9_lightstone`** *(Compatibility alias `:ch8_lightstone`)*
 ```
-(The Iron Pit: a mined-out cavern the size of a cathedral, with a fighting floor of packed red earth at the bottom and tier on tier of galleries cut into the rock all the way up. Tonight the lowest gallery is hung with eighteen banners, one for every Plate. On the floor, under the lamps, a long table. At its head, a broad man in white with a grey glove, and beside him a smaller, smoother man with a ledger.)
-(In the gallery above the Wardens, the observers' gallery: the kings' envoys, in a row, not quite looking at each other.)
-[portrait: HOLLIS, smug] Chancellor Ambrose Hollis, for the Accord.
-[name: Hollis] The Conclave of AF 300 is in session.
-[name: Hollis] The first held in Nadir in a hundred and four years.
-[name: Hollis] I'm told the acoustics are extraordinary.
-[name: Hollis] I'm told a great many things down here. Most of them through a trumpet.
-[name: Pit Announcer] (from the gantry) AND THE CHANCELLOR IS MAKING A JOKE, FOLKS.
-[portrait: HOLLIS, deadpan] ...The roll of the Wardens.
+> Leave Reshiram's Light Stone under Brann's Hearthguild lock. (hearthguild)
+  Script: pf_choose(:ch9_lightstone, :hearthguild)
+  [portrait: BRANN, happy] Right where it's sat for three hundred years. Thank you, kid.
+> Place the Light Stone under neutral custody with Sigrun at Wyrmrest! (wyrmrest)
+  Script: pf_choose(:ch9_lightstone, :wyrmrest)
+  [portrait: SIGRUN, shocked] ...You'd trust me with it?
+  [portrait: BRANN, neutral] ...Aye. If anyone in Ashkaar keeps her oath, it's Sigrun.
+  (+2 Sigrun; seeds DOMINAR_SWAYED for Act V!)
+> Support Dominar Hrothgar's claim to guard Ashkaar's Flame. (dominar)
+  Script: pf_choose(:ch9_lightstone, :dominar)
+  [if :ch9_caldera == :dampers] Script: pfm_set(:ruin_seed_caldera)  # silent Ruin seed
+  [portrait: BRANN, sad] ...So be it. Don't expect my forge to sing for war banners. (-Brann Act V Consent!)
+Switch S120 CH9_CALDERA_DONE = ON. V130 = 3.
 ```
-**The roll-call** (one line each; Hollis reads the seat, the Warden answers. The PC watches from the challengers' bench at the floor's edge.)
-```
-[name: Hollis] Saltmere.
-[portrait: DORIAN, happy] Present, darling, and lit from the left, if anybody's asking.
-[name: Dorian] Nobody ever asks.
-[name: Hollis] Briarwick.
-[if :ch2_tamsin == :expose] [portrait: TAMSIN, neutral] Present. Sorry. Present. ...Briarwick's books are open, if the Conclave wants to read them. Everyone else has.
-[if :ch2_tamsin == :help_confess] [portrait: TAMSIN, panic] Present! Sorry. I renegotiated a contract last spring and I've been apologising to paper ever since.
-[if :ch2_tamsin == :keep_secret] [portrait: TAMSIN, sad] ...Present. *(She doesn't look up from her hands.)*
-[name: Hollis] Ebbmouth.
-[portrait: MARISOL, neutral] Present. For the Guild.
-[name: Marisol] The Guild votes no on anything with "Mandate" in it, and you can write that down before you ask.
-[name: Hollis] Lumen.
-(No drone. A young man in a plain hooded jacket at the end of the table.)
-[portrait: ROOK, sad] Here. Chat's off. Don't ask.
-[name: Hollis] Duneholt.
-[portrait: SAHAR, neutral] Present, with a cough, and a well that's dropped four rungs since spring.
-[name: Sahar] I'd like that in the minutes. Spell it with an H.
-[name: Hollis] Mirefen.
-[portrait: CORVIN, deadpan] Present. I've brought my apprentice's best friend as my plus-one, since my apprentice can't be trusted with stairs.
-[name: Hollis] Cindervault.
-[if :ch8_caldera == :vent] [portrait: BRANN, sad] HERE. With cold forges, a grumble, and a great deal of respect for the person who made them cold.
-[if :ch8_caldera == :dampers] [portrait: BRANN, happy] HERE! Forges lit, all of them. Ask me how. Ask the challenger how.
-[if :ch8_caldera == :shutdown] [portrait: BRANN, happy] HERE. The tap's shut and the Dominar's still talking about who shut it. Look at the bench, Ambrose.
-[name: Hollis] Ironreach.
-[portrait: KAITO, neutral] Here.
-(That's all he says. Hollis waits for more. There isn't any.)
-[name: Hollis] Verdance.
-(A rangy man with soil under his nails, a soft burr of a voice, and a clean white bandage wound round his right hand from the knuckles to the wrist.)
-[portrait: ROWAN, happy] Present. Forgive the hand. Kettle.
-[name: Hollis] Rimeholt.
-[portrait: ANJA, deadpan] Here. It's forty degrees and there's a ceiling.
-[name: Anja] Southerners call this a city.
-[name: Hollis] Skyreach.
-SE: a propeller, very close. A courier skiff drops over the Pit's rim on a rope, hovers, and a woman in goggles and a scarf slides down the rope onto the table.
-[portrait: ODESSA, happy] Present! Courier's privilege.
-[name: Odessa] The cage queue was forty minutes. I'm not queueing for a vote.
-[name: Hollis] Lucent.
-(At the far end of the table a silver-haired woman in high-collared robes sits with noise-cancelling earmuffs on, as far from the Sovereign as the table goes. She lifts one hand and doesn't speak.)
-[name: Hollis] The Provost is present. Cragholm.
-[portrait: BASTIAN, happy] Eh?
-[name: Hollis] Cragholm, Warden Ore.
-[name: Bastian] No, I've had my supper, son. Thank you.
-[name: Hollis] Gravenmoor.
-(High in the lowest gallery a veiled woman with a lit lantern stands up, says "Present" so softly the trumpet doesn't catch it, and sits down. She is looking at the challengers' bench. Not at you. Past you.)
-[name: Hollis] Cogsworth.
-[portrait: MAGNUS, neutral] Present. Strade.
-[name: Magnus] I have the Mandate's technical annex in front of me, Chancellor, and I've corrected the arithmetic on page nine.
-[name: Hollis] Underveil.
-[portrait: NYX, smug] Oh, I'm not on the table, darling. I'm in the gallery.
-[name: Nyx] Underveil isn't seated. It just attends.
-[name: Hollis] Gloaming.
-(A barefoot young woman in moth-silk, with flowers in her hair that are just starting to open, though there's no sky down here to tell them it's dusk.)
-[portrait: CELESTINE, happy] Present. I'm always present. That's rather the problem with me.
-[name: Hollis] Wyrmrest.
-[portrait: SIGRUN, neutral] Here. And my father's envoy is in the gallery, so if the Conclave hears shouting from up there, it isn't me.
-[name: Hollis] Eighteen Wardens present.
-[name: Hollis] Sixteen at the table, which is a quorum, and two who prefer the galleries, which is a tradition.
-[portrait: VALEN, neutral] Thank you, Chancellor.
-[name: Valen] We are here for one question.
-[name: Valen] The Mandate was granted in Lumen, in a night, for Lumen.
-[name: Valen] The Directorate asks for it everywhere, for as long as it takes.
-[name: Valen] We'll hear it, and argue it, and vote on it when the Fist Plate is brought up for the oath.
-[name: Valen] In the meantime, I'm told the Ironreach Open is the best thing in Nadir.
-[name: Valen] Go and watch it. That's not a suggestion from the Accord. It's one from a man who used to fight in it.
-V130 = 3.
-```
-*(09 #2: the bandage and "Kettle"; the bare ring finger is in the free-roam lines below. #17: Ilsa as far from Valen as the table goes; she leaves whenever he stands. #2a: Ysolde looking past the PC at Kestrel. Rev 5: Ysolde, Nyx, Celestine, Anja, Bastian and Magnus are met here, which is the first of their two meetings before the Festival.)*
 
-### Map 263 — the Iron Pit galleries (free roam; V130 >= 3, until V130 == 6)
+### Maps 250–253 — Cindervault Foundry (**Gym 8 — Warden Brann Holloway**, Cap `56`, `:VOLCANIC`) (`V130 == 3 → 4`)
 ```
-JUNO (with Rowan, at the foot of the Wardens' stair; first talk):
-(Juno has her arms round the Grass Warden's middle and hasn't let go.)
-[if :ch7_ledger == :reassure]
-  [portrait: JUNO, happy] \PN! Look who's here!
-  [name: Juno] He came all this way and he didn't even write first!
-  [name: Juno] *(holding his bandaged hand up, very gently)* The kettle. The famous kettle.
-  [name: Juno] You've had forty years of kettles.
-  [portrait: ROWAN, happy] Forty years and one bad morning. Leave it be, love.
-[if :ch7_ledger == :name_him]
-  [portrait: JUNO, neutral] Hello.
-  (She is holding his bandaged hand. She is looking at it. She doesn't look at you.)
-  [portrait: ROWAN, neutral] Juno says you've been to Mirefen.
-  [name: Rowan] She says you were very honest with her there. She didn't say about what.
-[if :ch7_ledger == :ask_corvin]
-  [portrait: JUNO, happy] \PN! He's here!
-  [name: Juno] Uncle Rowan, this is the one I write about!
-  (Across the gallery, Corvin is watching the bandage. When he sees you see him, he looks at the ceiling.)
-[portrait: ROWAN, happy] You've grown. Juno's letters are half seeds and half you, did you know?
-[name: Rowan] I've been reading about your Pokémon for a season.
-[name: Rowan] I feel I could pick them out of a crowd.
-[name: Rowan] You held that Phantump at the station. It's grown too. It still won't go near anyone else.
-[name: Rowan] You're here for the Open. Good. Somebody down here should be here for a game.
-(He lifts his left hand to tuck a blossom back into Juno's wreath. On the third finger there's a pale band of skin where a ring was.)
-[portrait: JUNO, happy] Where's your ring?
-[name: Rowan] Being sized.
+(Giant anvil platforms suspended over magma rivers cooled by Torkoal steam-valves.)
+[portrait: BRANN, happy] You held this mountain together today, \PN!
+[name: Brann] Now let's test your steel at my real anvil — full heat, six against six!
 ```
-*(09 #2: the ring's absence is the Interlude II payoff, where he seals it into his testament.)*
 ```
-CORVIN (the Wardens' gallery):
-[portrait: CORVIN, neutral] I'm a doctor.
-[name: Corvin] I have one professional observation to make about the Grass Warden's hand, and I'm not making it.
-[name: Corvin] Juno's been brilliant all week. She restarted my stills twice. Let her have tonight.
-DORIAN (by the banners):
-[portrait: DORIAN, happy] *Act Two, scene the last: the Wardens descend into the underworld.*
-[name: Dorian] Oh, don't look at me like that.
-[name: Dorian] Somebody has to say these things out loud, or they just happen.
-[if :ch5_lowlight_testimony == :mourner] [portrait: DORIAN, neutral] I had your telegram's reply by heart before I sent it. The pageant version. Well. It sells.
-MARISOL (by the water-butts):
-[if :ch4_teo == :report] [portrait: MARISOL, angry] Kid. You told a Meridian guard my brother's name with me standing there. I'm not going to hit you, because Kaito's watching. Keep walking.
-[else] [portrait: MARISOL, neutral] Teo's not here, before you ask. I don't know where he is. That's the truth, and I hate it. Last letter said "somewhere useful".
-[name: Marisol] Useful. He's nineteen. Nobody's useful at nineteen. You're just loud.
-ANJA AND THE ENVOYS (the observers' gallery):
-[name: Envoy of the Dominar] (a scarred woman in red lacquer, loud) Our fire warms our enemies' beds, Warden. Every ember in Rimeholt's towers was dug out of the Cinderhorn.
-[portrait: ANJA, angry] Then send me a bill, and I'll send you a bill for every child who'd have died this winter without it, and we'll see whose is longer.
-[name: Envoy of the Dominar] You'll get a bill. It won't be written in ink.
-MOVE: Anja stands up. The envoy stands up. Between them, a smiling man in caravan silk with a leather wallet in his lap stays seated.
-[portrait: VALEN, neutral] *(from the floor, not loudly)* Warden Sorrel. Envoy. Sit down.
-(They sit. The man in silk takes two papers out of his wallet and slides one to each of them.)
-[name: Envoy of Ossaria] For your masters, with the Prince-Elector's compliments.
-[name: Envoy of Ossaria] A small matter of land. Sand, really. Nobody's using it.
-(Later, if the PC looks again: both papers are gone, and both envoys' seals are missing from their sashes. The man in silk has left.)
+BATTLE: LEADER_BRANN "Warden Brann" (Single Battle — Cap 56 — LOCKED 6-MON TEAM)
+  Torkoal (53) · Arcanine (54) · Camerupt (54) · Ceruledge (55) · Magmortar (55) · Ace: Coalossal (56)
+Field: :VOLCANIC.
+Ace Line (sending out Coalossal):
+  [portrait: BRANN, happy] Two thousand seven hundred degrees of Ashkaar mountain! Burn bright, Coalossal!
+LoseText: "BWAHAHA! Now THAT'S a tempered edge!"
 ```
-*(14_WAR_AND_BLESSING, the Ch9 insert: the first copies of the Elector's Lease. 09 #29.)*
 ```
-NYX (the observers' gallery, end seat; she waves the PC over):
-[portrait: NYX, smug] There it is. The child everyone's whispering about.
-[name: Nyx] Sit. I've bought you a drink.
-(It's a glass of milk.)
-[name: Nyx] I'm told you're fifteen. I'm told everything about you, sweetheart.
-[name: Nyx] It's very dull for me. Drink up.
-CELESTINE (the lowest gallery, barefoot on the rock):
-[portrait: CELESTINE, happy] We've met. You didn't know it yet.
-> At Briarwick? The old woman at the shrine?
-  [portrait: CELESTINE, smug] I can't lie, so I'll only say:
-  [name: Celestine] she was very old, and she was very fond of you.
-> I don't think so.
-  [portrait: CELESTINE, smug] That's the nicest thing about you. You'll find out anyway.
-BASTIAN (asleep on a bench, or appearing to be):
-[portrait: BASTIAN, happy] *(one eye open)* Hollis can't hear me if I can't hear him.
-[name: Bastian] It's an old Cragholm law. I made it up.
-MAGNUS (with the annex):
-[portrait: MAGNUS, neutral] A null reading.
-[name: Magnus] I've built machines that would give a great deal to be wrong in that particular way.
-[name: Magnus] ...Good luck in the Open.
-SIGRUN (at the rail, watching her father's envoy):
-[portrait: SIGRUN, neutral] You again. Still small. Still standing in the middle of everything.
-[name: Sigrun] Stop it. You'll get trampled.
-ROOK (on the stair, hood up):
-[portrait: ROOK, sad] I go down to the Lowlight every night.
-[name: Rook] Then I came here and I thought, it'll be different underground.
-[name: Rook] It isn't. Everyone's still made of glass if you look long enough.
-SAHAR (by the banners):
-[if :ch6_drillsite == :sanctuary] [portrait: SAHAR, neutral] The child you made me shout for has started digging. Holes, mostly. He says he's looking for the red giant. I've told him to stop when it answers.
-[else] [portrait: SAHAR, neutral] They'll vote the Mandate everywhere tonight. I'll vote no. The sand will vote with me. The sand always loses votes and always wins arguments.
-ODESSA (on the table edge, swinging her boots):
-[portrait: ODESSA, smug] I carry everybody's post, including the Directorate's, and I read none of it, and I can tell you exactly what's in all of it. Ask me after the vote.
-ILSA (far end of the table; if the PC approaches):
-(She flinches, very slightly, before you're close enough to speak. Then she gets up and moves three seats further down. There aren't any further down. She stands at the end of the bench instead.)
-[portrait: ILSA, deadpan] ...Not you. Them. All of them. Excuse me.
-VOSS AND CALLA (the observers' gallery, the Zenith seats):
-[portrait: VOSS, happy] Our ferry passenger.
-[name: Voss] I keep finding you in the middle of history. It's becoming a habit, for both of us.
-[name: Voss] Zenith sits as an observer. Meridian, as a petitioner. I'm both, which means I don't get a vote and I get to watch everyone else's faces while they cast theirs. It's the best seat in the house.
-[portrait: VOSS, neutral] Seven notes now, isn't it? In the case.
-[name: Voss] It must be quite a chord.
-[portrait: CALLA, neutral] *(not looking up from her ledger)* Sir, the Chancellor.
-[name: Voss] Of course. Excuse me. Enjoy the Open.
+(WIN:)
+[portrait: BRANN, happy] Eight seals! You've earned the Anvil Seal — and every ounce of heat behind it!
+(Received: ANVIL SEAL — Badge 8! Player Level Cap raised to 60 for Act III!)
+(Received: TM35 Flamethrower!)
+SE: The Meridian Badge Case rings EIGHT rich harmonic notes — almost a full octave!
 ```
-*(09 #14: Voss knows how many notes the case plays. The PC has seven badges; nobody remarks on how he'd know.)*
-
-### Map 263 — the Open's bracket board: comedy scene Ch9, **"The Bracket"** (sign-up; V130 == 3 → 4)
+**EV "Roasted Chestnuts"** (Hearthguild fireside that evening — Brann's Slip!)
 ```
-(A huge board of black slate at the Pit's floor, chalked in columns. A small girl with chalk to the elbows is standing on a crate writing names. Kaito sits at a table beside it with a form.)
-[name: Nell] (the chalk-girl, to you) I'm Nell. I do the board. I've done it since I was six.
-[name: Nell] I've got the neatest S in Ironreach and I'll fight anyone who says I haven't.
-[portrait: KAITO, neutral] Names for the bracket.
-[portrait: JUNO, happy] [emote: exclaim] *(arriving at a run, wreath askew)* Team Compost!
-(At the far end of the bench, a boy in a black coat a size too big stands up very fast.)
-[portrait: KESTREL, angry] We are NOT— it's a singles bracket!
-[name: Kaito] Team Compost. Two entrants.
-[portrait: KESTREL, panic] Don't write that down. Why are you writing that down.
-[portrait: KAITO, deadpan] A fist is a promise. So is a form.
-(Nell chalks it on the board in her neatest hand: KESTREL VANE (TEAM COMPOST).)
-[bubble: KESTREL, crying, sweat] My mother was a Warden.
-[name: Nell] Is that with one L or two?
-[name: Juno] *(to you)* I'm not entering. I'm the team.
-[name: Juno] Every team needs someone who isn't in it to shout.
-```
-*(Running gag 3: the pit-fight bracket. Juno is happy here, on purpose: it is the last time in Act II.)*
-```
-EV "Kestrel" (after the bracket, by the Pit's wall):
-[portrait: KESTREL, neutral] Don't. Whatever you're going to say about the board.
-[name: Kestrel] I'm not here for a title.
-[name: Kestrel] Word in every inn from Mirefen to here: the Mourner's going to hit the Conclave.
-[name: Kestrel] Every Warden in one hole. He'd never get a better shot.
-[name: Kestrel] So I'm here. Closest seat in the house.
-[if :ch6_kestrel_rumor == :encourage] [portrait: KESTREL, happy] You said go. So I went. All the way down.
-[if :ch6_kestrel_rumor == :warn] [portrait: KESTREL, angry] And before you say it might not be her: I know. I KNOW. I'm still going to be standing there when the mask comes off.
-[if :ch6_kestrel_rumor == :silent] [portrait: KESTREL, deadpan] You're doing the silence. Gran does the silence. I can hear it from here.
-(A Scizor unfolds itself from behind him, red and polished, one pincer chipped across the edge.)
-[portrait: KESTREL, deadpan] Won him off a pit-boss in the undercard on Tuesday.
-[name: Kestrel] He was a Scyther with a cracked blade. Pit-boss said he was finished.
-[name: Kestrel] He wasn't. See you in the final. Don't make me wait.
+(Nightfall. Brann roasts chestnuts on his forge shovel, three mugs of spiced cider deep, chatting with Larch while Juno, Rook, and Wenlow doze near the hearth.)
+[portrait: BRANN, sad] Old Valen... tough as iron at the AF 280 Festival. Still wears that Crown like a yoke.
+[name: Brann] Funny thing, Imelda. After that accident ten years back... he asked me to reset the Crown's stone.
+[name: Brann] Handed me the prongs myself. And I swear on my anvil...
+[name: Brann] The stone was smaller than it should've been. Clean chip missing right out of the heart.
+SE: A sharp, colorless THROB pulses beneath your sternum — making you catch your breath!
+(Larch lowers her mug, eyes locking onto your hand pressed instinctively against your coat.)
+[portrait: LARCH, neutral] *(quietly, at the door)* You flinched when he said "smaller."
+[name: Larch] I have a notebook full of your nothings, \PN. They're starting to rhyme.
 V130 = 4.
 ```
-*(03_CAST: Scizor is "his duelist from K4 at Ironreach". It Megas only with Morwen's Ring, Ch18.)*
 
-### Map 263 — the Ironreach Open (a gauntlet of three, then the final; V130 == 4 → 5)
-*Each round is a single battle on `:COLOSSEUM` (the Pit's default; FIELD_DEFAULTS), with a heal between rounds at Nell's crate. The crowd's chant builds round by round.*
+### Map 240 — Morning War Drums & Ashmarch Farewell (`660`, `661`, `602`, `672`) (`V130 == 4 → 5`)
 ```
-ROUND ONE — Pit Brawler Dunmore (a man with his shirt off, and his Machoke in matching shorts):
-[name: Pit Brawler Dunmore] We're both wearing shorts. That's psychological.
-(LOSE line, his:) [name: Pit Brawler Dunmore] ...I'm going to need a shirt.
-[name: Pit Announcer] AND THE NULL KID TAKES ROUND ONE, FOLKS. DUNMORE WILL BE LOOKING FOR A SHIRT.
-ROUND TWO — Crush Kin Ysa (a girl of twelve with wrapped hands and her grandmother in the front row):
-[name: Crush Kin Ysa] Gran's watching. If I lose, I've got to do the washing for a month.
-(LOSE:) [name: Crush Kin Ysa] GRAN. I did my BEST. ...She's saying "the washing". I can't hear her but I know.
-SEMIFINAL — Old Gristle (a pensioner on a stick, who has fought in every Open since AF 262):
-[name: Old Gristle] I fought Valen Corrigan in this Pit when he was nineteen.
-[name: Old Gristle] He was a good boy. He cried when he won. Don't you cry.
-(LOSE:) [name: Old Gristle] You didn't cry. That's worse. Go on. The boy in the coat's waiting, and he's been staring at you for three rounds.
-(The crowd, all round the Pit, starting low:) NULL. KID. NULL. KID.
-[name: Garret?] (in the undercard pens, a gruff foreign trainer with a Lucario, between rounds) You. Seen a girl, about this tall?
-[name: Garret?] Eden. Brown hair. Never mind. Nobody has.
+(Dawn in Cindervault Square. Massive red war-drums boom up the Pyre Road as Dominar Hrothgar's Herald rides in atop a Rapidash.)
+[name: Dominar's Herald] By the Dominar of Ashkaar! Say true, and hear true!
+[name: Dominar's Herald] From this hour, the eastern passes are shut to Meridian's rails, taps, and soldiers!
+[name: Dominar's Herald] Ashkaar's Flame shall no longer warm Isenmar's beds!
+[name: Dominar's Herald] Say true: this is not war. ...It is the door to it.
+Switch S121 CH9_WAR_DRUMS = ON. V122 WAR_STATE = 1.
+[portrait: BRANN, sad] Valen's summoned all eighteen Wardens to Ironreach. A full Conclave.
+[name: Brann] Head west down the Ashmarch and drop into Nadir. I'll meet you at Kaito's Pit.
 ```
-*(The undercard stranger is the Garret cameo's hook, CAMEOS #3; his quest NA_GARRET opens after S123. Plain name box "Stranger" until then.)*
+```
+(Map 660 — The Ashmarch. At the first mile-fort, Professor Larch stops with her carpet-bag.)
+[portrait: LARCH, neutral] I'm not coming down to Ironreach, kids.
+[name: Larch] I have a report I started in AF 292. Eight years late — and it's time Velmora heard it.
+[name: Larch] Going north to a Warden with a transmitter who never does what she's told.
+[portrait: LARCH, angry] Listen to Lecture Eleven: if Ironreach starts humming wrong, WALK AWAY!
+(Received: KELP TEA BAG.)
+[portrait: LARCH, sad] Look after Juno down there. She's going to need steady friends.
+(Larch walks east without looking back. Across Map 661 Ironway and Map 602 Candle Down — where every cairn now holds a THIRTEENTH red Ashkaar candle, and the innkeeper remarks on the polite Grass Warden with a bandaged LEFT palm — you reach Map 672 The Long Drop and rattle down the iron shaft-cage into Nadir!)
+V130 = 5.
+```
 
-### Map 263 — **K4: the Ironreach Open final** (V130 == 4 → 5)
-```
-(The floor cleared. Nell on her crate with the chalk ready. Every gallery full. In the Wardens' row, Juno on her feet. In the observers' gallery, Voss, applauding politely. High up, in the lowest gallery's shadow, the veiled woman with the lantern.)
-[name: Pit Announcer] FOLKS. THE FINAL.
-[name: Pit Announcer] ON THE LEFT: THE NULL KID. ON THE RIGHT: KESTREL VANE, OF TEAM COMPOST—
-[portrait: KESTREL, angry] *(at the gantry)* I WILL COME UP THERE.
-[name: Kestrel] *(to you)* Every one of those people is here to watch me lose to you.
-[name: Kestrel] Let's disappoint them.
-Script: Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 4)     # K4; version 40 + starter slot; field :COLOSSEUM (263)
-(When Scizor enters:) [portrait: KESTREL, neutral] Cracked blade. Still cuts.
-(When his ace, Doublade, enters:) [portrait: KESTREL, neutral] Both blades, Morwen. She's watching. I don't know who. Somebody.
-(LOSE: whiteout to the Ironreach Pokémon Center. Kestrel on retry: "Again. The crowd's had its warm-up.")
-(WIN:)
-[name: Pit Announcer] THE NULL KID! THE NULL KID TAKES THE IRONREACH OPEN!
-(The crowd comes down the galleries. Nell chalks your name at the top of the board, big, with a crown on it.)
-[name: Kestrel] Keep the title. I told you I'm not here for a title.
-(He looks up at the lowest gallery. The veiled woman with the lantern is gone. There's only a lantern-hook, swinging.)
-[portrait: KESTREL, shocked] [emote: question] ...Who was that?
-[name: Kestrel] Never mind. Doesn't matter. Nothing matters till the vote.
-Switch S122 CH9_K4_DONE = ON. V130 = 5.
-(Received: OPEN CHAMPION'S CHALK. ITEM DESCRIPTION: "A stub of Nell's chalk, wrapped in a strip of red cloth. Ironreach's trophy. It's worth nothing, and nobody in Nadir would sell you one.")
-```
-*(The LoseText of `RIVAL_KESTREL` 40–42 and their Hard/Casual copies was "It wasn't her. It was never her. ...Don't. Just don't.", which gives the unmasking away an hour early. It's now "Keep the title. I'm not here for a title." This file's change list has it.)*
-*(09 #2a: Ysolde watches Kestrel and leaves before he sees her.)*
+---
 
-## Maps 270–275 — Kaito's gym, "the Pit under the Pit" (Gym 8; GYM_PUZZLES Gym 8)
+## PART B — ACT II CLIMAX: The Ironreach Warden Conclave (`Nadir`, NO New Gym!)
+
+### Maps 260 & 263 — Ironreach & The Iron Pit: **Hosted by Gym 1 Mentor Kaito Ren!** (`V130 == 5 → 6`)
 ```
-KAITO'S SIGN (270): "Don't fight the one in front of you. Move it."
-[name: Gym Guide] Kaito's gym! Fighting-types on the Colosseum.
-[name: Gym Guide] Every knockout gets the crowd going, and a roused crowd hits harder.
-[name: Gym Guide] Psychic and Flying go over their heads. Fairies don't care how loud it gets.
-[name: Gym Guide] The sparring partners chase you. Every step you take, they take one.
-[name: Gym Guide] They can't cross a rope. You can.
-[name: Gym Guide] That's the whole lesson, apparently. Kaito says it took him nine years.
-[name: Apprentice Hiro] (273; hints) Discipline over rage. That's on the wall in his office.
-[name: Apprentice Hiro] It's the only thing on the wall. / Push the low boulder first. The partners are greedy.
-[name: Apprentice Hiro] Let them be greedy at a rope. / (the solution)
+(Aurel-era mine shafts carved into roaring amphitheater galleries lit by iron lanterns! Down on the chalk center floor stands your Gym 1 mentor — KAITO REN, transferred back to Nadir to keep Ironreach's peace! Beside him trots his RIOLU — taller now, battle-scarred, eyes bright!)
+SE: `Pokemon.play_cry(:RIOLU)`! Riolu bounds straight over and presses its paw eagerly against your knee, tail wagging hard!
+[portrait: KAITO, happy] Eight seals already. Good stance, \PN. You kept standing back up.
+[name: Kaito] Welcome to Ironreach Pit. No Gym test here — you earned my Promise Seal on the coast.
+[name: Kaito] Today I'm just keeping eighteen Wardens from tearing a mine shaft apart.
 ```
-### 274 — the Pit: Kaito
+*(Optional Companion Bond Quest **`CB_KAITO_2` — "The Heavy Latch"**: speak to Kaito in the lower gallery at night before the vote! During a friendly spar with Riolu, a heavy iron mineshaft gate clangs shut down the corridor — **Riolu instantly freezes, ears pinned flat, letting out a sharp terrified whine!** Kaito's jaw locks; he almost speaks the word "Marrowgate," then wraps his hand tight around his belt: `"A fist is a promise. Never seal a door you can't bear to open again."` Unlocks `+2 Kaito` and bonus Ch13 Tribunal dialogue!)*
+*(Ironreach Gutter Book sidequests **`NA_PIT_RINGER`** and **`NA_LAMPLIGHTER_KIDS`** also open at Map `260` before the vote!)*
+
+**EV "The Conclave Roll-Call"** (`263`, Pit Galleries — Full 18-Warden Reunion!)
 ```
-(A small square floor of red earth, roped, under one lamp. No galleries. No crowd. Just a man in training wraps with a burn scar along his jaw, and a Lucario sitting cross-legged against the far rope with its eyes shut.)
-[portrait: KAITO, neutral] You won the Open.
-[name: Kaito] That was for them. This isn't.
-[name: Kaito] There's nobody watching this one.
-[name: Kaito] Ironreach's Warden is whoever wins the Iron Trial.
-[name: Kaito] I won it nine years ago. Every year somebody tries to take it off me.
-[name: Kaito] Every year I'm still here.
-[name: Kaito] Stand up. Again. That's all I teach. Ready?
-Script: Prismfall.gym_battle(pfm_gym(:LEADER_KAITO), double: false)     # LEADER_KAITO, :COLOSSEUM, cap 43, single
-(When his ace, Lucario "Memory", enters:) [portrait: KAITO, neutral] Memory. It remembers for me.
-(LOSE: whiteout. Kaito on retry: "Stand up. Again.")
-(WIN:)
-[name: Kaito] ...Good. Your Pokémon fight like they remember why.
-(Received: the PROMISE BADGE.)
-(SE: eight notes. The badge case's light runs along its seams and pools in the corners, like water finding the low places.)
-[name: Kaito] It sings.
-[name: Kaito] Memory heard it too. Look.
-(The Lucario's eyes have opened. It's looking at you. Not at the case. At your chest.)
-[name: Kaito] Lucario feel what's alive in a room.
-[name: Kaito] Sometimes what's alive in a room is more than the people in it.
-(Received: TM31 BRICK BREAK.)
-[name: Kaito] Brick Break. It goes through walls.
-[name: Kaito] And that badge says Pokémon up to level forty-seven will heed you.
-[portrait: KAITO, sad] *(quietly, as you turn to go)* A fist is a promise.
-[name: Kaito] Don't make one you won't keep.
+(All eighteen Warden banners hang around the colossal stone Pit! Sovereign Valen Corrigan enters in white robes — grey left glove immaculate — and pauses half a beat. Across the table, KAITO REN and BRANN HOLLOWAY exchange a silent, razor-tense glance.)
+(Chancellor Ambrose Hollis taps the brass gavel; Meridian Chairman Aurelian Voss and aide Calla Wren watch quietly from the observers' box.)
+- [portrait: TAMSIN, blush] *(hurrying over to Rook, squeezing his hand once)* You actually packed a real coat!
+- [portrait: ROOK, happy] *(grinning, holding up his plain sleeve)* No cameras. Still wearing your advice, though.
+- [portrait: DORIAN, happy] Darling! Eight seals! Show me that Duneholt Rubbing before curtain!
+- [portrait: MARISOL, neutral] Good to see you, kid. ...Wenlow? Tides take it, look at you in a medic's bag!
+- [portrait: WENLOW, happy] Captain Marisol! Have you seen Teo? Corvin heard he's down in Nadir!
+- [portrait: MARISOL, sad] Not yet. If you spot my idiot brother, tell him his sister isn't mad. Just scared.
+- (At the Verdance bench, UNCLE ROWAN hugs Juno warmly. His LEFT palm is wrapped in white linen, and his Warden's ring finger is bare!)
+- [portrait: JUNO, neutral] Uncle Rowan! Your hand — and where's your Warden ring?
+- [portrait: ROWAN, happy] Scalded the palm on a stubborn kettle, sweetheart. Ring's just being resized.
+- (In the observers' gallery, ANJA SORREL and Hrothgar's envoy nearly come to blows over Isenmar's frozen lakes — while Prince-Elector Kassan's smooth envoy quietly slips BOTH their waxed signatures into a folder marked THE ELECTOR'S LEASE!)
+- (First sightings across the benches: pale YSOLDE ASHGRAVE beside her lantern, silk-draped NYX CALLOWAY smirking over a milk cup, barefoot CELESTINE AUBADE smiling in riddles, ear-muffed ILSA MARR stepping away when Valen speaks, and selectively half-deaf BASTIAN ORE chewing a ginger biscuit!)
+- (Overhead, a gleaming steel Corviknight skiff swoops straight over the Pit rim! Aviator-goggled ODESSA GALE leaps cleanly onto the rail and tosses a rolled manual straight into your hands!)
+- [portrait: ODESSA, happy] Express delivery from Skyreach! HM Fly — courtesy of a Warden who hates stairs!
+- [name: Odessa] Don't tell Hollis I parked on his skylight. Keep your head down tonight, kid!
+(Received: HM FLY!)
 V130 = 6.
 ```
-*(09 #27: Kaito's promise line; the Mastery door is Marrowgate. Lucario looking at the PC's chest is 09 #1, with nobody saying why.)*
-**After the badge: Fly** (the gym door, 270)
-```
-(Odessa is sitting on the gym's doorstep with a parcel on her knee and her goggles up.)
-[portrait: ODESSA, happy] There you are. Eight badges, says the board.
-[name: Odessa] Fly's allowed at eight, and I don't trust the post to deliver it.
-(Received: HM02 FLY.)
-[portrait: ODESSA, smug] Courier's privilege. I deliver. In person, when I like the address.
-[name: Odessa] Come to Skyreach sometime.
-[name: Odessa] We've got a gym, and a storm, and the best dead-letter office in the realm.
-[name: Odessa] Don't tell anyone I said "best". It's a sad sort of best.
-```
-*(Fly per WORLD.md §4, `BADGE_FOR_FLY = 8`, from the Skyreach courier at the Conclave. The dead-letter office is Ch12's K5.)*
-**275 Marrowgate Door — Mastery (optional; side door in 273)**
-```
-PLAQUE: "MARROWGATE — SEALED AF 285 — BY ORDER."
-(Behind the gate, faintly, knocking. Three knocks. A pause. Three knocks. On the wall, Lucario's blue aura flickers like a candle in a draught.)
-(After the PC clears it:) [portrait: KAITO, sad] You opened it. It was empty, wasn't it.
-[name: Kaito] ...I always hoped it would be.
-```
-*(GYM_PUZZLES Gym 8, 275. Marrowgate is the Quiet Town he sealed (09 #27); the testimony is Ch13. Players who skip the Mastery still get the promise line.)*
 
-## Map 265 — the Old Aurel Shafts [NEW]: **"Somewhere Useful"** (the way back up from the gym to the Conclave galleries; touch, V130 == 6)
+### Map 263 — The Ironreach Open: **"The Bracket"** & Rival Clash **`K4`** (`Lv 57–59` vs. Cap `56`!) (`V130 == 6 → 7`)
+*(Last warm laugh before the STRICT NO-JOKES ZONE — `15_COMEDY.md` Ch9B!)*
 ```
-(The old mine shafts under the Pit: timber props, abandoned ore carts, the Conclave's noise coming down through the rock like weather.)
-(A young man in a Choir porter's grey coat comes round a prop the other way, a bucket in his hand with a Carvanha in it. His face is a face you know.)
-[portrait: TEO, shocked] ...Oh, tides.
-[if :ch4_teo == :report]
-  [portrait: TEO, angry] You. You told them my name once, with Mari standing right there.
-  [name: Teo] Don't do it twice. Not today.
-[else]
-  [portrait: TEO, angry] You didn't see me. Mari can't see me. Not today.
-[portrait: TEO, angry] The Hammer's here. Sable's people. They came down with the Fist Plate's escort, in porters' coats, like me.
-[name: Teo] Somebody I trust says they're going to do the reliquary during the vote.
-[name: Teo] So somebody I trust is going to stop them. And I'm going to help.
-[name: Teo] That's all. That's useful, isn't it?
-[portrait: TEO, smug] Don't tell my sister I was useful. She'll never forgive me.
-MOVE: Teo goes up the shaft stair two at a time, the Carvanha sloshing.
+(Before the evening Conclave vote, Kaito opens the traditional Ironreach Open pit bracket. Chalk-girl Nell holds the giant slate beside Kaito.)
+[portrait: KAITO, neutral] Names for the Open bracket.
+[portrait: JUNO, happy] Team Compost!
+[portrait: KESTREL, angry] [emote: anger] It's a SINGLES bracket!
+[portrait: KAITO, deadpan] Team Compost. Two entrants. A fist is a promise. So is a form.
+(Nell flips the giant Pit scoreboard to read: KESTREL VANE [TEAM COMPOST].)
+[portrait: KESTREL, crying] [emote: sweat] My mother was a Warden.
 ```
-*(The build-up for `:ch9_teo_sable`. "Somebody I trust" is Rowan; the PC doesn't know that yet.)*
-
-**[if `pf_cond("standing(:HOLLOW) >= 4")`] EV "Sable" (the next gallery up; GO_PULL_THE_NAIL)**
+*(Undercard pit-fights: Pit Brawler Dunmore, Crush Kin Ysa, Old Gristle — Lv 54–56 — leading straight to the roaring Pit Final against Kestrel!)*
 ```
-Script: Prismfall.checkpoint     # NARRATIVE_KEYS §10: GO_PULL_THE_NAIL's checkpoint, the Ironreach shafts
-(A woman leans on an ore cart in the lamplight, eating an apple. Hollow grey. The top half of her face behind a half-mask, the bottom half smiling.)
-[portrait: SABLE, happy] There you are. The one who walks in.
-[name: Sable] I've been dying to meet you properly. Last time you were busy standing in my glass.
-[name: Sable] You're a friend of ours. Word gets about.
-[name: Sable] Wick likes you. The Ebbmouth boy owes you.
-[name: Sable] I don't owe anybody anything, so I can be honest.
-[name: Sable] In ten minutes, sixteen Wardens at that table are going to vote to put a leash on Nadir.
-[name: Sable] Unless somebody gives them a reason to look somewhere else.
-[name: Sable] The reliquary's warded. Nobody can get near it but a Warden.
-[name: Sable] And you.
-[name: Sable] You could walk right up to it. You could put something on it where nobody else can reach.
-(She holds out a small brass thing with a sunburst scratched off it, warm in her hand.)
-[name: Sable] One little nail. Pull it. Let them listen.
-> Take it.
-  > ...It's a Splitter. It'll Shatter the Plate. Take it?
-    > Take it.
-      (You go up the stair with it in your pocket. It's warm the whole way. Nobody stops you. Nobody can.)
-      (At the reliquary you lay it on the Fist Plate's case, and the light goes out of everything.)
-      (Afterward, in the glass, at the edge of the gallery, there's a girl in a wreath of blossoms with her arms round a child. Neither of them moves. Neither of them will.)
-      Script: Prismfall.game_over(:GO_PULL_THE_NAIL)
-    > No.
-  > No.
-(If refused:)
-[portrait: SABLE, deadpan] Shame. You'd have been so good at it.
-[name: Sable] Then don't be standing under the gallery, sweetling.
-MOVE: Sable walks into the dark between two props and isn't there any more.
+(Ten thousand spectators roar as you and Kestrel step onto the center chalk ring. Doublade chimes sharply out of its scabbard, twin blades humming!)
+[portrait: KESTREL, neutral] Ten thousand eyes. Every Warden in Velmora watching from the rails.
+[name: Kestrel] Let's show them what Team— I mean, what REAL trainers fight like!
 ```
-*(GO_PULL_THE_NAIL: offered only if `standing(:HOLLOW) >= 4`. Foreshadowing: Wick's Ch7 line and Sable's broadcast. Epitaph in NARRATIVE_KEYS §9. On refusal the PC runs up the stair and arrives as the lights go out: the vote scene below, with no time to warn anyone.)*
-
-## Map 263 — **"The Vote"** (autorun on returning to the galleries, V130 == 6 → 7) — **key event 1, build-up**
 ```
-(The Conclave is in session. On the Pit's upper ring, high above the floor, the Fist Plate stands in its reliquary: a case of iron and glass on a stone plinth, lit from inside, warm red, like a coal held in a fist. Kaito stands below it with his hand on his chest.)
-(The Wardens are seated. The galleries are full. Juno is in the Wardens' row beside Corvin, and in her lap, asleep, Nell the chalk-girl, worn out from the Open.)
-[portrait: HOLLIS, neutral] The question before the Conclave.
-[name: Hollis] That the Mandate granted at Lumen be extended to every land where a Lattice stands, and held by the Meridian Security Directorate until the Sovereign revokes it.
-[portrait: MARCHETTI, neutral] *(standing in the petitioners' box)* The Directorate asks for the leash so it can keep the dog off the children, Chancellor.
-[name: Marchetti] That's all a leash is.
-[portrait: CORVIN, deadpan] *(not standing)* I've treated a great many people who were kept off things with leashes.
-[name: Hollis] The Warden of Mirefen is out of order and correct.
-[name: Hollis] The Conclave will vote. Wardens, by hand.
-[name: Hollis] For the Mandate—
-(Hands start to go up. Magnus's, first and steady. Anja's, slowly. Not Marisol's. Not Sahar's. Not Kaito's. Rook's goes halfway and stops.)
-[if :ch8_caldera == :shutdown]
-  (Brann keeps both fists on the table. He looks at Valen, then at you, and doesn't raise either of them.)
-[else]
-  (Brann's goes up last, after a long look at Valen, like a man lifting something heavy he doesn't want.)
-(And the lights go out.)
+WARNING: PAST-CAP RIVAL CLASH! Kestrel Vane fields Lv 57–59 Pokémon (Player Cap: 56)!
+BATTLE: RIVAL_KESTREL "Kestrel" (K4 — Full 6-Mon Team — Past-Cap Lv 57–59!)
+  Staraptor (57) · Weavile (57) · Scizor (58) · Counter-Starter (58) · Zweilous (58) · Ace: Doublade (59)
+Field: :COLOSSEUM.
+Ace Line (Doublade clashes wildly as Kestrel grips the air):
+  [portrait: KESTREL, angry] Don't hold back now, Doublade! Win this ring!
+LoseText: "Keep the title. I'm not here for a title."
 ```
-*(From here to Valen's exit: no jokes.)*
 ```
-(Every lamp in the Iron Pit at once. Black. The crowd's noise drops to nothing, then comes back as a single sound, the sound of a thousand people breathing in.)
-(Then the Pit's speakers crackle. A voice, cheerful, very close, in every gallery.)
-[portrait: SABLE, happy] *(on the speakers)* Vote yes on the Mandate. Go on. Give them the leash.
-[name: Sable] We'll give you a reason.
-SE: something heavy hits the rock high up. The whole Pit shudders. Dust falls in sheets.
-(Emergency lamps flicker on, red. On the upper ring, grey cowls are swarming the reliquary. On the Pit floor, a squad in porters' coats has thrown them off: Hammer badges on their chests. Two of them come straight for the challengers' bench.)
-[portrait: KESTREL, angry] *(already moving, coat flying)* That's not him. That's NOT the Mourner.
-[name: Kestrel] That's the Hammer.
-[name: Kestrel] With me. Now. Don't argue.
-```
-**Partner battle: PC + Kestrel vs Sable + Captain Brisk**
-```
-(The Pit floor. A woman in a half-mask, and beside her a huge bald man with a hammer tattooed down his forearm.)
-[portrait: SABLE, happy] Oh, it's the walking one, and the Vane boy.
-[name: Sable] This is going to be a lovely story afterward.
-[name: Sable] I'll tell it on every screen in Velmora.
-[name: Captain Brisk] Until they listen.
-BATTLE: tag battle — PC + Kestrel (RIVAL_KESTREL as partner, version 40 + slot's team) vs [HOLLOW_SABLE "Sable", version 0] + [HOLLOW_ADMIN "Brisk", version 0]. Field: Colosseum; the Hammer's quakes drop it into a Cave on the third (TRAINER_FIELD_PLAYBOOK, Ch9).
-(At the field's change to Cave:) [portrait: KESTREL, shocked] The roof's coming DOWN—
-(LOSE: whiteout; the sequence restarts at "The Vote".)
-(WIN:)
-[name: Captain Brisk] Until they listen! ...They're not listening.
-SE: a long, grinding roar. Half the gallery stair comes down between the floor and the upper ring in a slide of rock and timber.
-(When the dust clears, Sable is gone. Kestrel is on the far side of the fall, on his knees, coughing.)
-[portrait: KESTREL, angry] *(through the dust)* Go UP. Go, I'll find a way round. GO.
-(Corvin climbs over the rubble with his bag open.)
-[portrait: CORVIN, deadpan] Hold still. I'm not asking. *(He sprays every Pokémon you have and slaps a field dressing on your arm.)* There. Now go and get hurt somewhere else.
-Script: $player.heal_party
-Script: Prismfall.checkpoint     # losing upstairs restarts at the top of the stair, not at "The Vote" (Gemini review 2026-11-21)
+(WIN: The Pit erupts! Kaito nods in quiet approval and tosses you the OPEN CHAMPION'S CHALK. Up in the shadow of the upper shaft steps, Wenlow suddenly spots a familiar silhouette ducking into the Old Aurel Shafts!)
+[portrait: WENLOW, shocked] Wait — that's TEO! Guys, Teo's heading under the Pit!
 V130 = 7.
 ```
 
-## Map 264 — the Reliquary [NEW] (the Pit's upper ring): **"Get Back"** → the Mourner → the Shatter — **key event 1**
+### Map 265 — The Old Aurel Shafts: **Teo & `GO_PULL_THE_NAIL`** *(STRICT NO-JOKES ZONE BEGINS!)*
 ```
-(The upper ring. The red emergency lamps. The reliquary on its plinth, the Fist Plate inside it glowing too bright, the glass case clamped round with brass: three Splitters, wired together, ticking.)
-(Standing over the reliquary is a figure in a grey cowl and an ash-bark mask with one white lily. Its gloved hands are inside the clamp-wires. It isn't planting them. It's pulling them out, one at a time, very carefully.)
-(Two Hammer grunts lie unconscious at its feet, wrapped in roots.)
-[portrait: MOURNER, shocked] *(the doubled voice)* No. No — not you. Not now.
-[name: The Mourner] Get back.
-> Step away from the Plate.
-  [portrait: MOURNER, angry] I'm trying to SAVE the— you don't understand.
-  [name: The Mourner] Get BACK.
-> What are you doing?
-  [portrait: MOURNER, sad] Taking out what she put in. One wire at a time.
-  [name: The Mourner] If you'd stand still, I'd have one fewer to take out.
-> ...
-  [portrait: MOURNER, neutral] Yes. Stay quiet. Stay there. Don't come closer.
-(Behind him, a Trevenant uncurls out of the rock like a tree standing up.)
-[portrait: MOURNER, angry] I said get BACK.
-Script: Prismfall::Bosses.trainer_battle(:HOLLOW_MOURNER, "Mourner", 0, boss: :MOURNER_TREVENANT, species: :TREVENANT)     # Shiftry, Cacturne, Gourgeist, Trevenant (multi-bar); field :COLOSSEUM; he fights defensively (Protect, Spiky Shield)
-(Turn 2, or the first time the PC's Pokémon hits his:) [portrait: MOURNER, angry] Not now — you don't understand —
-(At Trevenant's first bar break:) [portrait: MOURNER, sad] Please. There isn't time. There isn't TIME.
-(LOSE: whiteout; restart at the top of the stair into 264, from the checkpoint above.)
-(WIN:)
-[portrait: MOURNER, sad] Not now. You don't understand.
-[name: The Mourner] Get back. Get—
+(Below the arena galleries, dusty Aurel-era mine timbers groan. Wenlow catches up to his childhood friend Teo Reyes carrying a cracked Hollow pack.)
+[portrait: WENLOW, panic] Teo! What are you doing down here?! Your sister's upstairs!
+[portrait: TEO, sad] Wenlow?! Get back to the main hall — NOW! Sable says we're just cutting the power lamps—
+[if standing(:HOLLOW) >= 4]
+  Script: Prismfall.checkpoint
+  (From a dark side-tunnel steps SABLE, holding a humming obsidian PLATE SPLITTER.)
+  [portrait: SABLE, smug] Unimprinted! You can walk right into the Fist Plate's Bleed untouched.
+  [name: Sable] Plant this Splitter on the reliquary for us. Pull the nail out of the accord.
+  > Take the Plate Splitter and plant it in the Bleed. (Game Over trap!)
+    > Really? Ten thousand people are seated right above you.
+      > Plant it.
+        (The Fist Plate fractures at your touch. The entire mine roof folds inward in blinding crystal.)
+        Script: Prismfall.game_over(:GO_PULL_THE_NAIL)
+        # Epitaph: "You pulled the nail. The whole house came down."
+      > Refuse!
+  > Refuse and shove past her!
 ```
-```
-SE: a click. Very small.
-(The last Splitter, the one he hadn't reached, lights up white.)
-CUTSCENE IR-1 "The Partial Shatter" (Prismfall Cutscenes; ~8 s; storyboard below).
-(The Fist Plate cracks. Not all the way. A sound like a bell struck once and held. Half of its light goes out through the case in a wave, red going to grey, and where it passes the stone turns to glass. The field in the reliquary chamber goes Bleed.)
-(The glass runs. Down the stair, across the ring, toward the lowest gallery, toward the Wardens' row, fast as frost on a window. In its path, at the gallery's edge, a girl in a wreath of blossoms is on her knees with her arms round a child. Juno. And Nell.)
-[portrait: JUNO, shocked] [emote: exclaim] NELL. Get DOWN—
-(The figure in the cowl moves before you can.)
-(He throws himself down the stair between the glass and the gallery. The Trevenant goes with him, and its roots tear up through the stone floor in front of Juno, a wall of roots, bark, leaf, and the glass hits the roots and climbs them and stops.)
-(The burst catches him full in the face.)
-SE: a crack like a branch breaking.
-(The mask splits down the middle. Two halves of ash-bark, one with the lily, fall onto the glass floor and slide.)
-WAIT 40.
-```
-```
-(The Bleed light is grey and comes from every direction. The man on his knees behind the root-wall has soil under his nails, and a soft, bleeding face, and the right side of his neck and shoulder are glass, clear as water, spreading. His right hand has lost its bandage. The palm is scarred in a pattern like lightning.)
-(Juno is three metres away, behind the roots, with Nell in her arms.)
-[portrait: JUNO, shocked] [emote: dots] ...
-[name: Juno] ...Uncle Rowan?
-[portrait: ROWAN, sad] Juno.
-[name: Rowan] Juno. Don't look at me like that.
-[name: Rowan] Look at the flowers.
-[name: Rowan] Look at what they're standing on.
-(He looks down. The glass under his knees. Then he folds forward onto it, very slowly, like a tree going over.)
-Switch S124 CH9_MOURNER_UNMASKED = ON. V130 = 8.
-```
-*(The Mourner's PBS LoseText was "Not now - you don't understand - ...Juno. Don't look at me like that.", which says Rowan's unmasked line while he's still masked; it is now "Not now - you don't understand - get BACK!" This file's change list has it.)*
-```
-(Nobody moves. All round the ring, people: Wardens, Directorate, Choir porters, the Sovereign. Not one of them can come in. The glass is still creeping, very slowly, up Rowan's shoulder.)
-[portrait: CORVIN, angry] *(at the Bleed's edge, his hand out, snatched back burned)* Someone— someone get him OUT—
-(You walk in.)
-(The chime is everywhere. Your skin doesn't burn. Under your ribs, something is very still. You get your arms under Rowan's and pull. He's heavy the way a sleeping man is heavy, and the glass on his shoulder rings against the floor all the way to the edge.)
-(At the edge, hands take him. Corvin's. Kaito's.)
-(When you look up, everyone is looking at you. The Wardens. The envoys. Marchetti. Voss, very still, at the observers' rail. And the man in white, with one grey glove, who hasn't taken his eyes off you since you stepped in.)
-```
-*(The joke-free rule holds from "The Vote" to Valen's exit. The partial Shatter is smaller than the Lowlight: a ring of glass on the upper ring, no Fixed bystanders unless the choice below makes one.)*
 
-**Cutscene IR-1 storyboard** (for the cutscenes owner; on map 264, `on_map: true`)
-| # | Camera | Action | FX | Text |
-|---|---|---|---|---|
-| 1 | Close on the reliquary (1 s) | The last Splitter lights white | white flare, a click | — |
-| 2 | Hold (2 s) | The Plate cracks half across; a red-to-grey wave leaves the case | ring wave; the stone turns glassy behind it | SE: one bell note, held |
-| 3 | Pan down the stair (2 s) | The glass runs toward the gallery edge, Juno and Nell in its path | frost-spread sheet effect | — |
-| 4 | Wide (2 s) | The Mourner and the Trevenant drop in front of them; roots burst up into a wall; the glass climbs the roots and stops | root particles; screen shake | — |
-| 5 | Close (1 s) | The mask splits; two halves fall | crack SE; shards | — |
-
-## Map 264 — **CHOICE `:ch9_teo_sable`** (MAJOR) — **key event 2**
-*(Straight on from the rescue; the PC is still at the Bleed's edge.)*
+### Maps 263 & 264 — **THE ATTACK, TAG BATTLE (`Lv 58–60`) & UNMASKING (`IRON-1`)** (`V130 == 7 → 10`)
+*(STRICT NO-JOKES ZONE! Zero emotes, zero bubbles!)*
 ```
-(Through the dust and the grey light you see two things at once.)
-(To the left, inside the glass, where the scaffolding on the ring has come down: a young man in a porter's grey coat, pinned under a timber at the waist, one arm out. The glass has his legs. It's at his hip. It's climbing. A Carvanha flops on the glass beside him, gasping.)
-[portrait: TEO, crying] Help— somebody— MARI—
-(To the right, across the ring: a woman in a half-mask, running for a Meridian service lift in the rock wall, a brass box clipped to her belt with a short aerial. She's laughing.)
-[portrait: SABLE, happy] *(over her shoulder)* Lovely work, everyone!
-(The glass on Teo is at his ribs. The service lift's grille is opening for Sable.)
-(There's time for one.)
-> Go to Teo. (save_teo)
-  Script: pf_choose(:ch9_teo_sable, :save_teo)
-  (You turn your back on the lift and walk into the glass.)
-  (The timber is too heavy. Then it isn't: your Pokémon are at the other end of it, all of them, and it lifts, and you pull, and Teo comes out from under it with the glass ringing off his legs like ice off a rope.)
-  (At the edge Marisol is there before anyone. She takes him out of your arms and goes down onto the floor with him.)
-  [portrait: MARISOL, crying] Teo. Teo, you idiot. You IDIOT.
-  [name: Marisol] Look at me.
-  [portrait: TEO, sad] Hi, Mari. ...I was useful.
-  (His left hand is glass from the knuckles to the fingertips. All four fingers. Clear as water. He looks at it like it belongs to someone else.)
-  [name: Marisol] I don't care. I don't care, I don't CARE.
-  (Across the ring, the service lift's grille clangs shut. The lift goes up into the rock. Sable is gone.)
-> Go after Sable. (chase_sable)
-  Script: pf_choose(:ch9_teo_sable, :chase_sable)
-  (You run.)
-  (Across the ring, through the dust, over the fallen stair. The lift grille is closing. You get your arm through it.)
-  [portrait: SABLE, angry] Oh, for— LET GO, you little—
-  BATTLE: HOLLOW_SABLE "Sable", version 1 [NEW] (a rearguard of one: her Drapion, fresh; field :CAVE after the roof-fall). Can't be fled.
-  (LOSE: whiteout to the Ironreach Pokémon Center; the choice holds; the chase restarts at the lift.)
-  (WIN:)
-  (The Drapion goes down in the lift's doorway. Sable kicks the grille, drops the cage, and the lift lurches up. You have the brass box. It came off her belt in your hand.)
-  [portrait: SABLE, deadpan] *(rising out of sight)* Keep it, then. It only plays one song.
-  (The box crackles. Encryption bars scroll on its little screen: a sunburst, and under it, MERIDIAN SPECIAL ACCOUNTS. Then a voice, a man's, calm, very clear.)
-  [name: Voice on the device] Kroll, report.
-  (Received: COMM-DEVICE.) ITEM DESCRIPTION: "A brass radio-box with a sunburst on its screen and MERIDIAN SPECIAL ACCOUNTS under it. A man's voice asked for Kroll. Nobody has answered him."
-  (You turn back.)
-  (Behind you, at the glass's edge, Marisol is kneeling where the scaffolding fell. Inside, under the timber, the young man in the porter's coat is glass to the throat. One arm is still out. His hand is open, reaching toward his sister, and the glass has it too.)
-  [portrait: MARISOL, crying] Teo. Teo. TEO.
-  (She puts her hand on the Veil, and it burns her, and she keeps it there.)
-  WAIT 60.
-  [name: Marisol] *(without turning round)* He was nineteen.
-V130 = 9.
+BGM: cuts dead!
+(Up in the Iron Pit, Chancellor Hollis calls the vote to expand Meridian's Mandate realm-wide — AND EVERY LAMP IN THE PIT SNAPS BLACK!)
+SE: Feedback shriek across the brass horns! SABLE'S voice blasts across ten thousand screaming spectators!
+[portrait: SABLE, smug] Voting to hand Nadir to Meridian?! Allow the Hammer to cast the deciding vote!
+(A red-violet alarm strobe ignites around the central FIST PLATE RELIQUARY on the upper ring — clamped inside a pulsing obsidian PLATE SPLITTER!)
+[portrait: KAITO, angry] Evacuate the lower stands! Wardens — shield the galleries!
+(Sable drops onto the Pit floor flanked by Teo and Hammer operatives to block the reliquary stair! Kestrel darts straight to your left shoulder, Doublade flaring blue!)
+[portrait: KESTREL, angry] That's the woman from the shafts! We break through her NOW!
 ```
-*(NARRATIVE_KEYS §4.2: `:save_teo` MARISOL+4 HOLLOW+1 RES+1; `:chase_sable` MARISOL−4 ACCORD+1 RES−1. TEO_SAVED / IRONREACH_EVIDENCE are derived; Core mirrors S221. Marisol's full "He was nineteen. Nineteen. Tell me again how the Hollow are the monsters." is held for Ch11/13, where she says it to someone; here she can only say the first three words. The COMM-DEVICE is the only proof that exposes Kroll publicly at the Ch13 tribunal.)*
-
-## Map 263 — **"Mandate Jurisdiction"** — the aftermath (autorun on returning to the Pit floor, V130 == 9 → 10)
 ```
-(The emergency lamps. Dust. The Wardens' row is wrecked. On the Pit floor, Rowan lies on a stretcher with the glass on his shoulder wrapped in Corvin's coat, awake, looking at the roof.)
-(A squad in white-and-gold has formed round the stretcher. Director Marchetti steps out of them.)
-[portrait: HOLLIS, neutral] *(on the table, shouting over the noise)* In the matter before the Conclave, under the emergency articles:
-[name: Hollis] the Mandate is carried by acclamation—
-[portrait: SAHAR, angry] By WHOSE acclamation? We were under the—
-[name: Hollis] —by acclamation, and in force from this hour. Director.
-[portrait: MARCHETTI, neutral] Rowan Ashby.
-[name: Marchetti] You're detained under the Mandate for the Lumen Shatter and the attack on this Conclave.
-[portrait: KAITO, angry] He was pulling the wires out. I saw him.
-[name: Marchetti] Then he'll say so, Warden. In custody.
-(She turns to the man in white.)
-[name: Marchetti] Mandate jurisdiction, Sovereign.
-(Valen looks at the stretcher a long time. At the bandage on the floor. At Juno, on the far side of the Pit.)
-[portrait: VALEN, sad] ...Take him.
-(The squad lifts the stretcher.)
-V113 ROWAN_STATUS = 1. V111 NADIR_STATE = 1.
+WARNING: PAST-CAP TAG BATTLE! Sable & Teo/Hammer field Lv 58–60 Pokémon (Player Cap: 56)!
+TAG BATTLE: PC + KESTREL (Scizor 58, Counter-Starter 58, Doublade 59)
+        vs. HOLLOW_SABLE "Sable" (Weavile 58, Toxicroak 59, Drapion 60)
+          + HOLLOW_TEO "Teo" (Sharpedo 58, Crawdaunt 58, Golisopod 59)
+Field: :COLOSSEUM.
 ```
-**Kestrel** (he comes in over the fallen stair, filthy, and pushes through to the stretcher)
+**[DELAYED ACT I CHOICE PAYOFF — `:ebb_teo`!]**
 ```
-(He stares down at Rowan's face for a long time. Rowan looks back at him and doesn't say anything.)
-[portrait: KESTREL, shocked] ...
-[portrait: KESTREL, sad] ...It's not her.
-(He doesn't know what his face is doing. Neither do you.)
-[if :ch6_kestrel_rumor == :encourage]
-  Script: pf_bond_add(:KESTREL, -3)
-  [portrait: KESTREL, angry] *(to you)* You said go. You said "go".
-  [name: Kestrel] I went all the way down a hole for this.
-  [name: Kestrel] It's a GARDENER.
-[if :ch6_kestrel_rumor == :warn]
-  Script: pf_bond_add(:KESTREL, 2)
-  [portrait: KESTREL, angry] You said it might not be.
-  [name: Kestrel] I hate that you were right.
-[if :ch6_kestrel_rumor == :silent]
-  [portrait: KESTREL, angry] Don't. Don't say anything now either.
-MOVE: Kestrel walks away across the Pit, into the shafts, and the dark takes him.
-```
-*(NARRATIVE_KEYS §4.2, the deferred deltas of `:ch6_kestrel_rumor`.)*
-
-**Juno** (on the Pit floor in the glass dust, where the roots came up; Nell has been taken by her mother)
-```
-[if :ch7_ledger == :name_him] Script: pf_bond_add(:JUNO, 2)
-[if :ch7_ledger == :reassure] Script: pf_bond_add(:JUNO, -2)
-(Juno is sitting in the glass dust with her knees up and her veil spread round her. The blossoms of the wreath have glass dust on them, and they're still perfect, and she's looking at them.)
-[if :ch3_juno_talk == :told]
-  [portrait: JUNO, sad] *(not looking up)* You told me a secret once. On the breakwater. About the scanner.
-  [name: Juno] I kept it. I'm good at secrets. I just don't look it.
-  [name: Juno] I didn't know he was keeping one too.
-  [name: Juno] I didn't know everybody was.
+[if :ebb_teo == :cover || :ebb_teo == :talk_down]
+  (Mid-battle, the Splitter's violet whine shakes the upper gallery directly above Juno and Wenlow!)
+  [portrait: TEO, shocked] Wait — Sable! You told us that was a lamp-breaker! That's a PLATE SPLITTER!
+  [name: Teo] My sister's in those stands! Wenlow's right there!
+  [portrait: SABLE, smug] Acceptable margin, dock-boy. Finish them!
+  [portrait: TEO, angry] Like hell! Sharpedo — Golisopod — TURN ON HER!
+  (Teo pivots mid-battle and drives his own Pokémon straight into Sable's flank! Sable curses softly and unleashes her Hammer Lieutenant's Krookodile 58, Skuntank 59, Grimmsnarl 59 to cover her retreat toward the reliquary!)
+  (Wenlow rushes straight through the smoke to pull his bleeding childhood friend clear of falling stone!)
 [else]
-  (For a long while she doesn't look up. Corvin sits down a little way off, with his mask in his hands, and doesn't try to make her talk.)
-(Every player gets Juno's answer to Chapter 7, whether or not she was trusted on the breakwater.)
-[if :ch7_ledger == :name_him]
-  [portrait: JUNO, sad] You said his name in Mirefen and I ran away from you.
-  [name: Juno] I knew then. I knew in the dispensary.
-  [name: Juno] I just wanted one more week of not knowing.
-[if :ch7_ledger == :reassure]
-  [portrait: JUNO, sad] You said there were loads of R.A.s. You were being kind.
-  [name: Juno] I know you were. I wish you hadn't been.
-[if :ch7_ledger == :ask_corvin]
-  [portrait: JUNO, sad] Dr Mott knew. Didn't he.
-  [name: Juno] He treats hands. He doesn't ask whose.
-[portrait: JUNO, crying] Don't go. Don't say anything. Just don't go.
-(You sit down in the glass dust beside her. It doesn't cut you.)
+  (Teo fights bitterly beside Sable until his squad falls back into the collapsing scaffolding!)
+(WIN: Sable leaps back toward the Meridian service tunnel as falling rock seals the lower stair — leaving only you racing up the upper gallery toward the reliquary!)
+V130 = 8.
 ```
-**CHOICE `:ch9_rowan_words`** (the stretcher passes the PC on its way to the cage-lift; Rowan turns his head)
+
+#### Map 264 — The Reliquary Upper Ring: **The Mourner Boss (`Lv 59–60`) & Cutscene `IRON-1`**
 ```
-[portrait: ROWAN, sad] *(the squad stops for him, which surprises everyone, including the squad)*
+(At the pulsing Fist Plate reliquary stands THE MOURNER — ash-bark mask glowing in violet strobe light, tearing desperately with bandaged left fingers at the Splitter's steel clamp! Two Hammer grunts lie bound in thick Trevenant roots beside him!)
+[portrait: MOURNER, angry] Not now — you don't understand! She locked the timer — GET BACK!
+[portrait: MOURNER, sad] Stay off the ring, child! If this blows, I can't hold the wave AND fight you!
+```
+```
+WARNING: PAST-CAP MULTI-BAR BOSS! The Mourner fields Lv 59–60 Pokémon (Player Cap: 56)!
+BOSS BATTLE (Multi-Bar — 2 Bars): HOLLOW_MOURNER "The Mourner"
+  Shiftry (58) · Cacturne (58) · Gourgeist (59) · Abomasnow (59) · Breloom (59) · Ace: Multi-Bar TREVENANT (60)
+Field: :COLOSSEUM. *(Trevenant fights defensively with Protect after Bar 1 — buying seconds to wrench the Splitter!)*
+LoseText: "Not now — you don't understand — get BACK!"
+```
+```
+=== CUTSCENE: IRON-1 — THE BROKEN MASK (In-Engine, ~45 s, NO-JOKES ZONE) ===
+(The Plate Splitter reaches critical pitch and DETONATES HALF THE FIST PLATE'S IMPRINT!)
+SE: Cathedral-loud glass shatter + 7 px shake! Field flips :COLOSSEUM -> :BLEED!
+(A jagged tidal wave of razor crystal races straight across the Pit floor toward the lower front row — where JUNO throws her arms protectively over chalk-girl Nell!)
+[portrait: ROOK, panic] JUNO! GET BACK!
+(THE MOURNER vaults straight off the reliquary step between Juno and the crystal surge! His towering TREVENANT plunges its roots straight through solid stone, raising an interlocking timber wall that takes the full brunt of the blast!)
+(One stray crystal lance ricochets cleanly across the Mourner's ash-bark mask.)
+(In slow motion, a white crack splits the mask down the bridge of the nose — both halves tumble onto the chalk floor beside a single crushed Verdance lily.)
+BGM: ABSOLUTE SILENCE. Ten thousand voices go dead quiet.
+(Revealed beneath the broken mask, bleeding and half-glassed along the shoulder, stands UNCLE ROWAN ASHBY.)
+(Beside you, KESTREL drops straight to his knees — staring at a man who is NOT his mother.)
+[portrait: KESTREL, sad] ...It's not her.
+[if :ch7_kestrel_rumor == :warn]
+  [name: Kestrel] ...You said it might not be. I hate that you were right.
+(Three paces away in the chalk dust, JUNO stares at the broken mask, trembling from head to toe.)
+[portrait: JUNO, crying] ...Uncle Rowan?
+Switch S124 CH9_UNMASKED = ON. V130 = 9.
+```
+
+#### **MAJOR ACT II CHOICE — `:ch9_teo_sable`** (Smoke & Bleed Dust on Upper Ring `264`)
+```
+(Through the swirling crystal dust, two crises unfold ten seconds apart:)
+(LEFT — inside the rising Bleed edge, collapsed scaffolding pins TEO REYES by the leg as Wenlow strains desperately to lift the beam, glass creeping up Teo's fingers!)
+(RIGHT — at the hidden Meridian service lift in the rock wall, SABLE sprints for the closing iron grille, a glowing brass Meridian Special Accounts comm-device clipped openly to her belt!)
+(You only have time to reach ONE.)
+```
+**CHOICE `:ch9_teo_sable`**
+```
+> Rush into the Bleed with Wenlow to pull pinned Teo free! (save_teo)
+  Script: pf_choose(:ch9_teo_sable, :save_teo); pfm_set(:TEO_SAVED, true)
+  (You step untouched into the glowing glass dust, heave the steel beam off Teo's leg beside Wenlow, and drag him out into Marisol's shaking arms! Teo's fingers are faintly frosted with glass, but he breathes!)
+  [portrait: WENLOW, crying] I've got him! Marisol — he's alive!
+  [portrait: MARISOL, crying] Thank you... tides bless you, \PN. (+4 Marisol, +3 Wenlow!)
+  (Across the ring, the Meridian lift grille slams shut behind Sable — she escapes clean without dropping evidence!)
+> Chase Sable to the Meridian lift and take her proof! (chase_sable)
+  Script: pf_choose(:ch9_teo_sable, :chase_sable); pfm_set(:TEO_SAVED, false); pfm_set(:IRONREACH_EVIDENCE, true)
+  (You sprint down the rock tunnel and intercept Sable at the closing grille!)
+  BATTLE: HOLLOW_SABLE "Sable" (Rear-guard — Drapion 60) on :CAVE.
+  (WIN: You wrench the brass comm-device clean off her belt before the lift drops! Static crackles aloud:)
+  SE: Voice over comm-device: "Kroll, report! Is the Conclave locked down?!"
+  (Received: Key Item — MERIDIAN COMM-DEVICE! Instant proof of Meridian's false flag for Ch13's Tribunal!)
+  (When you return to the ring, Wenlow is sobbing over a still crystal figure beneath the beam — Marisol kneeling silently beside her brother's glass hand. Teo is gone. -3 Marisol, -2 Wenlow.)
+```
+
+#### Map 263 — **Mandate Jurisdiction & Sovereign Valen's Summons** (`V130 == 9 → 11`)
+```
+(Meridian Security Directorate squads march down in iron lockstep behind Synchro-Collared Bastiodon and Magnezone. Chancellor Hollis declares realm-wide Mandate jurisdiction by acclamation; Commander Marchetti locks Rowan into an Imprint-dampening stretcher-cage.)
+(Juno sits numb in the chalk dust beside you, clutching the broken half of the ash-bark mask.)
+[portrait: JUNO, crying] Don't say anything. Just... don't go.
+(As the stretcher passes, Rowan turns his bruised face toward you. The Directorate squad halts in surprise.)
+```
+**CHOICE `:ch9_rowan_words`**
+```
 > "Why?" (why)
   Script: pf_choose(:ch9_rowan_words, :why)
   [portrait: ROWAN, neutral] Ask the Drowned Crown.
-> "I'll look after her." (look_after)
+> "I'll look after Juno." (look_after)
   Script: pf_choose(:ch9_rowan_words, :look_after)
-  [portrait: ROWAN, sad] I know.
-  [name: Rowan] That's why I'm not afraid.
+  [portrait: ROWAN, sad] I know. That's why I'm not afraid. (+2 Rowan, +1 Juno!)
 > ... (silent)
   Script: pf_choose(:ch9_rowan_words, :silent)
-  [portrait: ROWAN, neutral] You saw what I saw. In the Lowlight. Didn't you?
-MOVE: the squad carries him to the cage. The gate shuts. The cage goes up into the rock.
-Switch S123 CH9_CONCLAVE_DONE = ON. V130 = 10.
+  [portrait: ROWAN, neutral] You saw what I saw in Lowlight, didn't you? (+1 Rowan!)
 ```
-*(NARRATIVE_KEYS: `:look_after` ROWAN+2 JUNO+1; `:silent` ROWAN+1. Each colours his tribunal, Ch13.)*
-
-## Map 263 — **"A Seat to Fill"** (on the Pit floor after the cage goes up; V130 == 10 → 11)
 ```
-(Valen crosses the ruined Pit to you. He walks slowly, and people get out of his way without being asked.)
-(There is glass dust on your shoulder, from carrying Rowan. It glitters. It isn't hurting you. He looks at it. Then at you.)
+(The lift cage rises into the dark rock with Rowan inside. Switch S123 CH9_CONCLAVE_DONE = ON. V130 = 10.)
+(Slow footsteps crunch across the ruined Pit floor. Sovereign VALEN CORRIGAN descends alone into the glowing Bleed crater — stopping five paces from you.)
+(Glittering crystal dust from the Fist Plate slides harmlessly off your shoulders without marking your skin.)
 [portrait: VALEN, neutral] ...
 [portrait: VALEN, sad] Come to Verdance.
-[name: Valen] There's a seat to fill.
-[name: Valen] And I think you should see what it costs.
-MOVE: Valen walks to the cage-lift. Brann goes after him, then stops at the Pit's edge and looks back.
-(Brann looks at you with an expression you've never seen on him. Not anger. Not fear. Grief, as plain as if someone had died, and it was you.)
-MOVE: Brann follows the Sovereign into the cage.
-(In the observers' gallery Voss has already gone. Calla is the last of his party, gathering papers. She looks down at you once, and then away, fast.)
-[portrait: NYX, neutral] *(from the gallery rail above you, to nobody, or to you)* Everything has a price, sweetheart.
-[name: Nyx] Yours just went up.
+[name: Sovereign Valen] There's a seat to fill — and I think you should see what it costs.
+(Valen turns toward the cage-lift. Brann follows him — then pauses at the Pit's rim and looks back at you with pure, unspoken grief.)
+[portrait: NYX, neutral] *(from the shadowed gallery above)* Everything has a price, sweetheart. Yours just went up.
 V130 = 11.
-QUEST LOG: "Eighteen Roads" — Go to Verdance, as the Sovereign asked. Up the Root Road.
 ```
-*(09 #16: "There's a seat to fill." Brann is the Sovereign's Hand (03_CAST): he knows what Valen means to do with a child who walks in the Bleed. Nyx's line is her 03_CAST voice line, kept for the moment the whole realm watched the PC walk in.)*
-
-## Map 261 — the Ironreach Pokémon Center that night (autorun on the first heal after V130 == 11)
-```
-(Every screen in the Center. The Velmora Gazette's night bulletin, read by a woman with a very steady voice.)
-[name: Gazette Reader] ...unmasked as the Grass Warden, Rowan Ashby of Verdance, who is in Directorate custody.
-[name: Gazette Reader] The Conclave has extended the Mandate to every Lattice in the realm.
-[name: Gazette Reader] In Lumen, Chairman Voss said Meridian "will carry this responsibility with the seriousness it deserves".
-[name: Gazette Reader] One unidentified member of the public was seen to enter the Bleed.
-[name: Gazette Reader] Witnesses report they were unharmed.
-GAZETTE HEADLINES (the board by the door): "MOURNER IS GRASS WARDEN" · and by `:ch9_teo_sable`: "EBBMOUTH BOY PULLED FROM GLASS" (`:save_teo`) or "WARDEN'S BROTHER LOST IN IRONREACH GLASS" (`:chase_sable`); both add "HAMMER BOMBER STILL AT LARGE" underneath
-[name: Nurse] (at the counter, quietly) The one who walked in. That was you.
-[name: Nurse] ...Here. Your Pokémon are fine.
-[name: Nurse] I checked them twice. I don't know why I checked them twice.
-```
-*(10_CHOICES_ENDINGS §1.4: the Gazette, two headlines per chapter.)*
+*(Optional Cameo Hook: **`NA_GARRET` — "Two Lucarios"** opens in the lower Pit shafts `265` after `S123`!)*
+*(At Map `261` Ironreach Pokémon Center that night, the Velmora Gazette broadcasts the Mandate expansion and sightings of an unidentified citizen walking unharmed in the Bleed. Sleeping triggers Interlude II!)*
 
 ---
 
-## Map 294 — the Heartgarden, Verdance, at dawn: **INTERLUDE II — "The Bride Tree"** (playable as Rowan; autorun on sleeping at 261 with V130 == 11)
+## Map 294 — **INTERLUDE II — "The Bride Tree"** *(Playable Flashback as Rowan Ashby!)* (`V130 == 11 → 12`)
 ```
-V119 INTERLUDE_ACTIVE = 2. (The party is swapped for Rowan's Warden team: Trevenant "Glasswood", Leavanny, Roserade, Sunflora, at K4's levels. No battles are scripted; wild encounters are off.)
-TEXT (white on black): Five days earlier. Verdance.
-(Dawn in the Heartgarden. Verdance's walled garden on its terraces, ordinary-beautiful, not drowning in anything yet. Bees. A watering can on the path. In the centre, at the head of a stone stair that goes down into a sunken grove, a tree in the shape of a woman: arms raised, head back, in blossom from root to crown. White and pink. The same blossoms as Juno's wreath.)
-(The player is Rowan. His right hand is bandaged. He picks up the watering can with his left.)
+V119 INTERLUDE_ACTIVE = 2. (Playable as Rowan Ashby! Party swapped to Rowan's 6-mon Warden team: Shiftry, Cacturne, Gourgeist, Abomasnow, Breloom, Trevenant. No scripted battles.)
+TEXT (white on black): Five days earlier. Verdance Heartgarden.
+(Dawn in Verdance's terraced walled garden. Bees hum through sunlit roses. At the center stands a living tree shaped unmistakably like a woman with raised arms in endless pink-and-white blossom — Aunt Elin, the Bride Tree. Rowan's LEFT palm is bandaged in white linen. He lifts the watering can with his right hand.)
 ```
-```
-THE BRIDE TREE (action):
-(He waters the roots, the way he has every dawn for twelve years. He talks while he does it, the way you talk to somebody making breakfast in the next room.)
-[portrait: ROWAN, neutral] Morning, love.
-[name: Rowan] The roses are coming in again. By the east wall.
-[name: Rowan] They don't stop, love. They never stop.
-[name: Rowan] Neither do you.
-(A blossom comes down onto the back of his hand, and stays there. They don't fall, Elin's blossoms. They never fall. This one did.)
-[portrait: ROWAN, shocked] [emote: dots] ...
-[name: Rowan] You've never done that before.
-(He looks at it for a long time. He doesn't brush it off.)
-```
-```
-TREVENANT (following him; action):
-(The Trevenant leans down over him, bark and leaf, one red eye. It used to be a Phantump crying in a glass tree.)
-[portrait: ROWAN, happy] Look at you.
-[name: Rowan] In the spring you couldn't die and you couldn't grow. Now look.
-[name: Rowan] You know what I'm going to do today. You've always known.
-[name: Rowan] You never once said I shouldn't. Is that loyalty, or are you just a tree?
-(The Trevenant reaches up into the Bride Tree's branches, very carefully, and picks one white lily from among the blossoms. It holds it out to him.)
-[portrait: ROWAN, sad] ...Thank you.
-(He tucks the lily into the band of his hat. Then, thinking better of it, into his coat.)
-```
-```
-THE POTTING SHED (action):
-(A bench. A seed-tin labelled NOT SEEDS. An envelope, already addressed in a careful hand: "To the Sovereign of the Accord. From the Warden of Verdance. To be opened if.")
-[portrait: ROWAN, neutral] If.
-(He pulls the ring off his finger. A plain band with a chip of stone in it, no colour at all. It comes off hard, over a knuckle that hasn't been without it for twenty-four years.)
-[name: Rowan] A mask can't hide a Warden's ring.
-[name: Rowan] Everybody in Velmora knows what one looks like.
-[portrait: ROWAN, sad] And if I don't come back, it oughtn't to be on me.
-[name: Rowan] It ought to be on somebody who'll stay.
-(He drops the ring into the envelope with the folded testament. Seals it. Writes, under the address: "She's ready. She doesn't know it.")
-SE: a Pidgey on the shed roof. The Gale Post's morning collection bell, down in the town.
-(He takes the envelope out to the post-box by the Heartgarden gate and holds it over the slot a long time.)
-(He posts it.)
-```
-```
-THE STAIR (action, last):
-(At the head of the stone stair, the sunken grove below: green, ordinary, the Meadow Plate lying in the Bride Tree's roots at the bottom, warm, humming. Anyone could see it from here. Anyone could walk down.)
-(Rowan takes the mask out of his satchel. Ash-bark. One white lily, a carved one. He doesn't put it on. He looks at it. Then he folds it into his coat, lily-side in, next to the real one.)
-[portrait: ROWAN, sad] One more.
-[name: Rowan] Then I'll find the other way. I promise.
-[name: Rowan] *(to the tree)* I promise, love.
-(He goes down the terraces toward the gate, and the road, and the Long Drop, and Ironreach.)
-(Behind him, in the Bride Tree's branches, where the blossom came off, a new bud is already opening.)
-TITLE CARD: END OF ACT II.
-V119 = 0. V130 = 12. V101 STORY_ACT = 3. V102 STORY_CHAPTER = 10.
-CHAPTER CARD: Chapter 10, "The Seat That Blooms" (it names ACT III · FAULT LINES; plays when V102 is set; Cutscenes 020).
-```
-*(05_ACT_II Interlude II. Changed from the outline: Rowan **packs** the mask instead of putting it on, because he walks into the Conclave unmasked as the Grass Warden. "Five days earlier" fits the Root Road to Ironreach. The ring in the testament is how the seat and the ring reach Juno in Ch10, and why the Mourner never Mega Evolves. The falling blossom is a Homecoming seed (09 #21), and nobody comments on it.)*
+- **THE BRIDE TREE (inspect):**
+  ```
+  [portrait: ROWAN, neutral] Morning, love. The roses are coming in again by the east wall.
+  [name: Rowan] They don't stop, love. Never stop. Neither do you.
+  (One pink blossom detaches gently and drifts onto the back of his bandaged hand. Elin's blossoms NEVER fall. This one did.)
+  [portrait: ROWAN, shocked] ...You've never done that before.
+  ```
+- **TREVENANT (inspect — the Ch1 rescued Phantump, fully grown!):**
+  ```
+  [portrait: ROWAN, happy] Look at you. In spring you couldn't die and couldn't grow. Now look.
+  (Trevenant reaches gently into the Bride Tree, plucks one white lily, and lays it in his hand.)
+  [portrait: ROWAN, sad] ...Thank you, old friend.
+  ```
+- **THE POTTING SHED (inspect):**
+  ```
+  (On the bench sits a sealed envelope: "To the Sovereign of the Accord. From the Warden of Verdance.")
+  (Rowan twists his plain Warden's Ring — holding its tiny colorless Crown-chip — hard over his knuckle and drops it inside the testament.)
+  [portrait: ROWAN, sad] A mask can't hide a Warden's ring. And if I don't come back...
+  [name: Rowan] It belongs on somebody who'll stay.
+  (He writes beneath the address: "She's ready. She doesn't know it." — and posts it at the garden gate.)
+  ```
+- **THE SUNKEN GROVE STAIR (inspect, final):**
+  ```
+  (Below shines the Meadow Plate nestled warm inside the Bride Tree's roots. Rowan pulls the ash-bark mask from his satchel — one carved white lily across the cheek — and folds it lily-side inward inside his coat.)
+  [portrait: ROWAN, sad] One more. Then I'll find the other way. I promise.
+  [name: Rowan] *(to the tree)* I promise, love.
+  (Behind him on the Bride Tree's branch, where the single blossom fell, a fresh bud opens.)
+  TITLE CARD: END OF ACT II — IMPRINTS.
+  V119 = 0. V130 = 12. V101 STORY_ACT = 3. V102 STORY_CHAPTER = 10.
+  CHAPTER CARD: Chapter 10, "The Bloom That Won't Die" (ACT III · FAULT LINES — Cap 60!).
+  ```
 
 ---
 
-## Map events needed (Chapter 9)
+## Sidequests & Map Events Checklist (Chapter 9 — `12` Quests)
+1. **`AS_OCTAVE_TOO_LOUD`** (`Map 240` Cindervault Crucible): Eevee Octave 6 of 8 — Forte & `Flareon`.
+2. **`AS_SEVEN_BOUTS`** (`Map 240` Crucible): Seven-round Ashkaar honor gauntlet.
+3. **`AS_DRUDDIGON`** (`Map 664` Cinderhorn Lava Tubes): Calm the territorial Druddigon blocking ore carts.
+4. **`AS_ADEQUATE_SWORDS`** (`Map 240` Market): Ashkaar's painfully honest blacksmith sign quest.
+5. **`AS_AFRAID_OF_HEIGHTS`** (`Map 248` Dragon Roosts): Help the brutally honest Trapinch recruit pass inspection.
+6. **`AS_ASHES`** (`Map 650` Scaldwater): Carry an Ashkaar smith's family urn back to Cindervault.
+7. **`AS_TRIAL_OF_TRUTH`** (`Map 247` Hall of Oaths): Pass the Oath-Brazier's test (`S120`).
+8. **`AS_EGG_RUN`** (`Map 248` Dragon Roosts): Deliver a warm dragon egg across Cindervault's terraces.
+9. **`NA_PIT_RINGER`** (`Map 260` Ironreach): Expose a fixed pit-fight using Synchro-Collar boosts.
+10. **`NA_LAMPLIGHTER_KIDS`** (`Map 260` Ironreach): Escort Nadir's tunnel lamplighters safely past wild Sableye.
+11. **`CB_KAITO_2` (*The Heavy Latch*)** (`Map 263/265` Ironreach Gallery): Late-night spar with Kaito & Riolu; iron mineshaft gate clangs, Riolu flinches (`+2 Kaito`, bonus Ch13 Tribunal dialogue!).
+12. **`NA_GARRET` (*Two Lucarios* — Optional Cameo)** (`Map 265` Lower Pit Shafts, post-`S123`): Optional sister-game cameo battle (`design/CAMEOS.md`).
 
-None of these maps is built. **[NEW]** = a map or event not in maps.json. V130 = **CH9_STEP** (design/FLAGS.md).
-
-**660 The Ashmarch** — road sign; the recruiting table at the first mile-fort (recruiter, apprentice, brazier, banner); **"Eight Years Late"** autorun (Larch on the mounting-block; KELP TEA BAG; V130 0 → 1); the sweeper and the veteran (second mile-fort). Trainers (designer).
-**661 The Ironway** — road sign; the Truce Post (inspect, chalk hammer); the ore-carter and his Rhyhorn; the Elowen forester at the ford. Trainers.
-**602 Candle Down** — a V130 >= 1 page on every cairn (the thirteenth candle); the pilgrim; the coaching-inn keeper's new line (Rowan's bandage).
-**672 The Long Drop** — road sign; the winding-tower; **"The Cage"**: the Mandate checkpoint (barrier, scanner post, two officers; NULL scan), then the descent (a screen-tint fade to black, the tally on the cage wall; V130 1 → 2). Trainers in the side galleries.
-**260 Ironreach** — arrival autorun at the cage-foot (V130 == 2): the pit announcer on a gantry (four extra lines by place, see the script), the miner, the chalk-circle woman, the Nadir boy, the Conclave notice (sign); chalk circles (decor, with pairs of NPCs). The Gutter Book board at the Last Rung (Six-Fingers Ottoline): NA_LAMPLIGHTER_KIDS and NA_PIT_RINGER, **closed while V130 is 6–9**.
-**261 Ironreach Pokémon Center** — the night bulletin (autorun on the first heal after V130 == 11), the Gazette board, the nurse; **Interlude II starts from the bed here** (sleep → 294).
-**262 Ironreach Mart** — the announcer's Mart line at the door.
-**263 The Iron Pit** — the biggest map of the chapter. Needs: the fighting floor, the Wardens' table and benches, eighteen banners on the lowest gallery, the observers' gallery above, the challengers' bench, the announcer's gantry, the bracket slate with Nell's crate, the undercard pens, a stair up to the upper ring (264) that a scripted rockfall blocks after the tag battle, the cage-lift gate. Events: **"The Conclave Opens"** (autorun, first entry; Hollis at the table; the roll-call with eighteen Warden events in their seats, branch lines by `:ch2_tamsin`, `:ch8_caldera`; Odessa's skiff drops over the rim; V130 = 3); **free-roam Warden lines** (V130 3–5: Juno with Rowan, three pages by `:ch7_ledger`, the bare ring finger; Corvin; Dorian (+`:ch5_lowlight_testimony`); Marisol (by `:ch4_teo`); Anja, the Dominar's envoy and Kassan's envoy in the observers' gallery (the Lease papers, then the seals gone); Nyx (milk); Celestine (two options); Bastian; Magnus; Sigrun; Rook; Sahar (`:ch6_drillsite`); Odessa; Ilsa (moves away); Voss and Calla); **"The Bracket"** (comedy, Nell, Kaito with the form, Juno, Kestrel; one bubble line; V130 = 4); Kestrel and his Scizor; **the Open** (three pit-fighters in sequence with heals at Nell's crate: Pit Brawler Dunmore, Crush Kin Ysa, Old Gristle; the crowd-chant SE; the undercard stranger with a Lucario); **K4** (`RIVAL_KESTREL` version 40 + slot; the veiled woman in the gallery, gone after; OPEN CHAMPION'S CHALK; S122; V130 = 5); **"The Vote"** (autorun on returning from 265 with V130 == 6: Hollis, Marchetti in the petitioners' box, the hands, lights out, Sable on the speakers); **the tag battle** on the floor (PC + Kestrel vs `HOLLOW_SABLE` 0 + `HOLLOW_ADMIN,Brisk` 0; the rockfall; V130 = 7); **"Mandate Jurisdiction"** (autorun on returning from 264 with V130 == 9: the stretcher, Marchetti's squad, Hollis's acclamation; V113 = 1, V111 = 1); Kestrel's "It's not her" (three pages by `:ch6_kestrel_rumor`, with the Bond deltas); Juno in the glass dust (pages by `:ch3_juno_talk` and `:ch7_ledger`, with the Bond deltas); the stretcher and `:ch9_rowan_words` (S123, V130 = 10); **"A Seat to Fill"** (Valen, Brann's look, Calla, Nyx; V130 = 11). After V130 >= 10 the Pit shows its damage: the fallen stair, glass on the upper ring, the cut banners.
-**264 The Reliquary [NEW]** (~25×19; the Pit's upper ring, reached by the 263 stair, or by the shafts after the rockfall) — the reliquary on its plinth with the Splitter clamp (event sprite); two root-wrapped Hammer grunts (decor); **the Mourner** (three-option opening; `Prismfall::Bosses.trainer_battle(:HOLLOW_MOURNER, "Mourner", 0, boss: :MOURNER_TREVENANT, species: :TREVENANT)`); **cutscene IR-1** (storyboard above); the field and tint go Bleed; the root-wall (event, after the cutscene); Juno and Nell at the gallery edge; the mask halves on the floor (two events, inspectable later: "Ash-bark. One half has a lily on it."); Rowan (S124, V130 = 8); the walk into the Bleed; **`:ch9_teo_sable`**: Teo under the scaffolding (an event inside the Bleed), Sable at the Meridian service lift in the rock wall, the lift grille, `HOLLOW_SABLE` v1 for the chase branch, COMM-DEVICE, Marisol at the edge; V130 = 9. Field `:COLOSSEUM` for the boss, `:BLEED` after IR-1, `:CAVE` for the chase.
-**265 The Old Aurel Shafts [NEW]** (~40×30; under the Pit, between the gym and the galleries) — timber props, ore carts; **Teo** in a porter's coat with a Carvanha bucket (touch, once, V130 == 6; two pages by `:ch4_teo`); **Sable** (only if `standing(:HOLLOW) >= 4`; `Prismfall.checkpoint` first; the GO_PULL_THE_NAIL chain); the way up to 263 (it starts "The Vote" on arrival). After S123: Garret's cameo (NA_GARRET, CAMEOS #3) in the lower shafts, and the way into 264 round the rockfall.
-**270–275 Kaito's gym (Gym 8)** — as GYM_PUZZLES Gym 8; Kaito's sign (270); the gym guide; Apprentice Hiro's hints (273); **Kaito (274), single battle**, the ace line, the PROMISE BADGE, TM31 Brick Break, the Lucario looking at the PC; V130 = 6; **Odessa at 270's door after the badge** (HM02 Fly); **275 Marrowgate Door** Mastery (plaque, knocking SE loop, Lucario aura) and Kaito's line after it.
-**294 The Heartgarden (Interlude II, dawn)** — V119 = 2; the party swap to Rowan's team; the Bride Tree (action; the falling blossom); the Trevenant (action; the lily); the potting shed (the envelope; the ring; the Gale Post box at the gate); the head of the stair down to 708 (the mask); the title cards (V101 = 3, V102 = 10). The Heartgarden is in its **normal** state here (V106 = 0), before Ch10's runaway bloom.
-
-**Trainer designer:** `HOLLOW_SABLE` **version 1** [NEW] (the chase: one Pokémon, Drapion, Lv 43, Sniper/Battle Armor, on `:CAVE`; LoseText "Keep it, then. It only plays one song."); the Open's three pit-fighters (Pit Brawler Dunmore: Machoke, Hariyama, Lv 39–40; Crush Kin Ysa: Mienfoo, Pancham, Lv 40; Old Gristle: Hitmonlee, Hitmonchan, Sawk, Lv 41, the old style); route trainers on 660, 661, 672. **String fixes made in `pbs/trainers.txt` (LoseText only):** `RIVAL_KESTREL` 40–42 / 140–142 / 240–242 → "Keep the title. I'm not here for a title."; `HOLLOW_MOURNER` 0 / 100 / 200 → "Not now - you don't understand - get BACK!". **BOSSES.md:** `:MOURNER_TREVENANT` still needs its config (PBS comment: "still to be written"); suggested 2 bars on Standard and 3 on Hard, the second bar's break making him use Protect on every turn he's below half ("he fights defensively"). **Items owner:** OPEN CHAMPION'S CHALK (Key Item, flavour), COMM-DEVICE (Key Item; `chose(:ch9_teo_sable, :chase_sable)`), KELP TEA BAG (flavour, "Six"). **Cutscenes owner:** IR-1 "The Partial Shatter" (5 shots, ~8 s). **Badge name (proposed):** the **Promise Badge** ("A fist is a promise").
+## Trainers & Data Required (Chapter 9)
+- **Past-Cap Dr. Quent (`Lv 57–58` vs. Cap `56`):** `MERIDIAN_QUENT` (`Magnezone 57, Klinklang 57, Electrode 57, Rotom-Heat 57, Reuniclus 58, Porygon-Z 58`).
+- **Past-Cap Caldera Multi-Bar Boss (`Lv 58–59` vs. Cap `56`):** Rampaging `Magmortar (58)` & `Coalossal (59)` [2-bar surge].
+- **Gym 8 `LEADER_BRANN` (`Cap 56`, `:VOLCANIC`):** `Torkoal (53), Arcanine (54), Camerupt (54), Ceruledge (55), Magmortar (55), Coalossal (56)` → **Anvil Seal (unlocks Cap `60`!)**.
+- **Past-Cap Rival `K4` `RIVAL_KESTREL` (`Lv 57–59` vs. Cap `56`):** `Staraptor (57), Weavile (57), Scizor (58), Counter-Starter (58), Zweilous (58), Doublade (59)`.
+- **Past-Cap Conclave Tag (`Lv 58–60` vs. Cap `56`):** PC + Kestrel vs. `HOLLOW_SABLE` (`Weavile 58, Toxicroak 59, Drapion 60`) + `HOLLOW_TEO` (`Sharpedo 58, Crawdaunt 58, Golisopod 59`; turns against Sable if `:ebb_teo == :cover || :talk_down`!).
+- **Past-Cap Mourner Boss (`Lv 59–60` vs. Cap `56`):** `HOLLOW_MOURNER` (`Shiftry 58, Cacturne 58, Gourgeist 59, Abomasnow 59, Breloom 59, Multi-Bar Trevenant 60`).
+- **Rewards:** **Anvil Seal** (Badge 8, unlocks Act III Cap `60`), `TM35 Flamethrower`, `HM FLY` (from Odessa), `OPEN CHAMPION'S CHALK`, optional `MERIDIAN COMM-DEVICE`.

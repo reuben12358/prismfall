@@ -1,4 +1,11 @@
-# Pokémon Prismfall — Ruin Route script: the Gilded King (R3, R6, R7)
+> [!CAUTION]
+> **PARKED (P3 — DEFERRED UNTIL MAIN STORY 100% SHIPPED) — REUBEN'S RULE #10 (2026-12-07 STORY REBOOT)**
+> **DO NOT implement, map, balance, or wire this script until the entire Main Story (Prologue → 18 Gyms → Festival of Champions → Cap 100 Post-Game) is 100% shipped and playable.**
+> **New 2026-12-07 Ruin Route Canon Vision (`story/12_RUIN_ROUTE.md`):** Replaces the obsolete pre-reboot "23-Game-Over / Mirrorwalk R1–R7" loop with a chilling, 100% Pokémon-native mastermind route where the **protagonist works deliberately toward the ulterior motive of bringing all seven kingdoms of Velmora to ruin from within**, diverging violently at the **End of Act III / Chapter 13 (before the Act V Glass Dunes War)** via eight silent Act I–III seed flags (`10_CHOICES_ENDINGS.md` §7). The legacy *Gilded King Aurelius* draft below is preserved strictly as archived reference material until P3 production opens.
+
+---
+
+# Pokémon Prismfall — Ruin Route script: the Gilded King (R3, R6, R7) *(ARCHIVED LEGACY DRAFT)*
 
 > The three scenes where **Gilded King Aurelius** (*King Aurelius Aurel*, First Sovereign of drowned Aurelia) speaks.
 > Ruin Route only (`story/12_RUIN_ROUTE.md`). Source: Gemini's rework

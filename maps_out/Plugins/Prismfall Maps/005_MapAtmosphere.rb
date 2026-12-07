@@ -12,6 +12,7 @@ module PrismfallMaps
     108 => [12, 6, -10, 0],   # Quarantine Customs Hall
     109 => [14, -4, -24, 10],   # The Dovetail - Deck
     110 => [12, 4, -12, 0],   # The Dovetail - Cabin
+    111 => [8, 4, -4, 0],   # Accord Proving Ring
     120 => [-10, -22, 2, 4],   # Briarwick
     121 => [8, 6, -8, 0],   # Briarwick Pokémon Center
     122 => [8, 5, -8, 0],   # Briarwick Mart

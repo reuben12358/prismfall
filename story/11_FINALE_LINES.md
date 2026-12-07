@@ -1,76 +1,84 @@
-# Story Bible 11: Finale Lines — the Eighteen Locks
+# Story Bible 11: Finale Lines — The Eighteen Locks
 
-> For the True Finale (08_ACT_V, Ch21): six bars of three locks, in gym order. Between bars, the three Wardens of that bar **release** or **refuse**. Conditions are `WARDEN_CONSENT` in NARRATIVE_KEYS §5. Every refusal has a reason the player caused. A refusal forces the next lock (Arceus +1 all stats for that bar).
-> Staging: the Warden kneels at their pylon; one line; on release the golden lock opens and the Plate rises into Arceus's wheel; on refusal they grip the pylon and the lock stays shut.
-> §3 gives the *Homecoming, Unfinished* slide for each refusing Warden's city.
+> **Canonical Lock:** 2026-12-07 Story Reboot Master Bible — reordered strictly to the **Locked 1–18 Gym Progression**!
+> **True Finale Staging (Ch21, Bound Arceus):** Six multi-bar phases of **three Plate locks each**, unlocking in exact gym order (`Bar 1: 1–3` → `Bar 6: 16–18`). Between each bar, the three Wardens of that phase step to their pylons on the Concordance Ring and either **release** their Plate (golden lock opens cleanly; Plate rises into Arceus's wheel) or **refuse** (Warden grips the pylon; the lock must be broken by force, granting Bound Arceus `+1` to all stat stages for the next bar).
+> Every refusal traces directly to a player choice or broken trust (`WARDEN_CONSENT` in `10_CHOICES_ENDINGS.md`). Section 3 provides the *Homecoming, Unfinished* epilogue slide for every refusing city.
 
-## 1. Release lines
+---
 
-| # | Warden (Plate) | Release line |
-|---|---|---|
-| 1 | Dorian (Blank) | "Three hundred years of pageants, and this is the only true scene I ever staged. Exit, pursued by nothing. Lights down." |
-| 2 | Tamsin (Insect) | "Granny wove a whole village around this. I think she'd want me to finish the pattern. *Cut the thread.*" |
-| 3 | Marisol (Splash) | "The Ebb ran both ways because of this. It'll run one way now, like any honest river. Go on, tides take you." |
-| 4 | Rook (Zap) | "First time I've ever held it. Kinda thought it'd be heavier. ...Stay charged, wherever you're going." |
-| 5 | Sahar (Earth) | "The desert keeps everything. I'm asking it, just this once, to give something back." |
-| 6 | Corvin (Toxic) | "Dose makes the cure. Three hundred years is rather over the dose. Off you go, dear." |
-| 7 | Brann (Flame) | "Forge it to break right, lad. Forge it to break *right*." *(He's weeping.)* |
-| 8 | Kaito (Fist) | "A fist is a promise. So is an open hand." *(He opens it.)* |
-| 9 | Juno (Meadow) | "Verdance has never had an autumn. I'd like to see one." *(She is always the first to let go in her bar.)* |
-| 10 | Anja (Icicle) | "We'll move south. We've hauled heavier things than a city. Take it before I count my grandchildren's toes again." |
-| 11 | Odessa (Sky) | "The wind doesn't care who owns it. Never did. Fly home." |
-| 12 | Ilsa (Mind) | "I've heard everyone's thoughts but yours. I'd like the quiet. Go." *(If reconciled, she says it with one hand still on her father's shoulder.)* |
-| 13 | Bastian (Stone) | "First time in three hundred years a Warden's had nothing in his keeping. Feels like setting down a sack of stone. Go on, then." |
-| 14 | Ysolde (Spooky) | "Go home. All of you. Go home." *(The echoes in the stands fade as she says it. If Kestrel is beside her, he puts his hand over hers on the pylon.)* |
-| 15 | Magnus (Iron) | "Tolerances exceeded. I'm releasing the part." *(A beat.)* "That was a joke. I'm told I should make them." |
-| 16 | Nyx (Dread) | "My family kept one secret for three hundred years. I'm keeping none. It's yours, sweetheart. Take the dark with you." |
-| 17 | Celestine (Pixie) | *(sung)* "Not chained, not broken, not bought, not crowned: given back, as a gift is found." |
-| 18 | Sigrun (Draco) | "Dragons don't let anything through they haven't weighed. I've weighed this. It's too heavy for anyone. Go." |
+## 1. Release Lines (Wardens Letting Go — Bars 1–6)
 
-## 2. Refusal lines (with the cause)
+| Bar | # | Warden (Plate) | Release Line |
+| :-: | :-: | :--- | :--- |
+| **1** | **1** | **Kaito Ren** *(Fist)* | *"Zero seals to eighteen. A fist is a promise — and so is an open hand."* *(He unwraps his knuckles and opens his palm; Lucario & Sawk bow beside him.)* |
+| **1** | **2** | **Dorian Pell** *(Blank)* | *"Three hundred years of pageants, darling, and this is the only true scene I ever staged. Exit, pursued by nothing. Lights down."* |
+| **1** | **3** | **Tamsin Loom** *(Insect)* | *"Granny wove a whole village around this thread. I think she'd want me to finish the pattern. Cut the loom."* |
+| **2** | **4** | **Marisol Reyes** *(Splash)* | *"The Ebb ran both ways because of this rock. It'll run one way now, like an honest river. Go on — tides take you."* |
+| **2** | **5** | **Rook Calder** *(Zap)* | *"First time I've ever actually held it. Kinda thought it'd be heavier... Stay charged, wherever you're going."* *(He glances once toward Tamsin and grins.)* |
+| **2** | **6** | **Sahar Ostrand** *(Earth)* | *"The desert keeps everything. I am asking it, just this once, to give something back."* |
+| **3** | **7** | **Corvin Mott** *(Toxic)* | *"Dose makes the cure. Three hundred years is rather over the dose. Off you go, dear — Wenlow would have clapped."* |
+| **3** | **8** | **Brann Holloway** *(Flame)* | *"Forge it to break right, kid. Forge it to break right."* *(He is weeping openly beside his Coalossal.)* |
+| **3** | **9** | **Juno Hale** *(Meadow)* | *"Verdance has never had an autumn. I'd like to see one."* *(Always the first Warden in her bar to open her hand; Ogerpon nods beside her.)* |
+| **4** | **10** | **Anja Sorrel** *(Icicle)* | *"We'll move south. We've hauled heavier things than a city. Take it before I start counting my grandchildren's toes again."* |
+| **4** | **11** | **Odessa Gale** *(Sky)* | *"The wind doesn't care who owns it. Never did. Fly home."* |
+| **4** | **12** | **Ilsa Marr** *(Mind)* | *"I've heard everyone's thoughts except yours. I'd like the quiet. Go."* *(If reconciled, she keeps one bare hand resting on Valen's crystal shoulder; Sigrun stands beside her.)* |
+| **5** | **13** | **Bastian Ore** *(Stone)* | *"First time in three centuries a Warden's had nothing in his keeping. Feels like setting down a sack of stone. Go on, then."* |
+| **5** | **14** | **Ysolde Ashgrave** *(Spooky)* | *"Go home. All of you. Go home."* *(The whispering echoes in the stadium fade into warmth; if redeemed, Kestrel places his hand over hers on the pylon.)* |
+| **5** | **15** | **Magnus Strade** *(Iron)* | *"Tolerances exceeded. Releasing the component."* *(A beat.)* *"That was a joke. I am told I should make them."* |
+| **6** | **16** | **Nyx Calloway** *(Dread)* | *"My house kept one secret for three hundred years. I'm keeping none. Take the dark with you, sweetheart."* |
+| **6** | **17** | **Celestine Aubade** *(Pixie)* | *(sung clearly)* *"Not chained, not broken, not bought, not crowned — given back, as a gift is found."* |
+| **6** | **18** | **Sigrun Ashfall** *(Draco)* | *"Dragons don't let anything through they haven't weighed. I've weighed this. It's too heavy for anyone. Go."* |
 
-| # | Warden | Condition that fails | Refusal line |
-|---|---|---|---|
-| 1 | Dorian | `:ch5_lowlight_testimony` = mourner (you told the official story on record) | "You told them the pageant version, darling. So did I, for thirty years. I find I can't stop on cue." |
-| 2 | Tamsin | `:ch2_tamsin` = keep_secret (the pylon still drains Briarwick) | "I can't. I *can't*. The contract's still running and there's nothing left in the village but this. I'm sorry — sorry —" |
-| 3 | Marisol | Teo not saved and Bond < 3 | "My brother's in the river mud because of what this thing started. It owes Ebbmouth. It *stays*." |
-| 4 | Rook | neither `ROOK_CUTS_GRID` nor `MARCHETTI_TURNED` (he can't reach his Plate) | "It's not mine to give! It never was! It's in *their* cradle, I can't even — chat, I can't reach it." |
-| 5 | Sahar | `:ch6_drillsite` = directorate | "I buried the truth once because someone with a badge asked me to. You stood with the badge. I'll keep what the sand gave me." |
-| 6 | Corvin | not `CORVIN_FREED` (a Choir porter in his mask holds the Plate) | Porter: "I — I'm not him. I don't know how. Nobody told me how." |
-| 7 | Brann | `:ch8_lightstone` = dominar | "You gave my guild's Light away to a king, and now you'd have me give the fire too? No, lad. Not for you." |
-| 8 | Kaito | not `KAITO_TESTIFIED` | "I never said it out loud. Marrowgate. A man who can't open his mouth can't open his hand." |
-| 9 | Juno | Bond < 0 | "I let go of him. I let go of the dock we started on. I'm not letting go of the last thing that's mine because *you* asked." |
-| 10 | Anja | `:ch11_anja` ≠ let_confess | "Rimeholt drowns without it. You threw me to the court for less. Ice remembers." |
-| 11 | Odessa | `:ch12_letter` = burn | "Dead letters are the last thing some people ever said. You burned one. I don't hand things to people who burn them." |
-| 12 | Ilsa | not reconciled and Bond < 5 | "He's dying on that Ring for a country that never thanked him. Someone in this family is going to keep something." |
-| 13 | Bastian | `:ch14_telemetry` = leave | "You walked a Meridian beacon into my seams, child, and they came for my people by it. I'll keep my stone." |
-| 14 | Ysolde | `KESTREL_FALLEN` and not reached | "She asked me to keep one boy safe and I couldn't. I won't lose the only place I can still hear them both." |
-| 15 | Magnus | not `MAGNUS_KEPT_FAITH` | "I won't hand my city's future to a god. Gods have had three hundred years. Engineers have had ten." |
-| 16 | Nyx | no bargain and Bond < 4 | "Everything has a price, sweetheart, and you never paid mine. The dark stays where it's useful." |
-| 17 | Celestine | Resonance < 2 | "I cannot lie, so hear it plainly: you're singing in the wrong key, and I won't give the dusk to that song." |
-| 18 | Sigrun | `:ch19_oath` = keep or ruin | "You swore over my fire you'd keep them, or end them. I believed you. So I'm keeping mine from you." |
+---
 
-**Forced-lock beat:** when a refused lock is broken by force, the Warden is thrown back from the pylon and the Plate tears free with a crack of Bleed light. No line. The camera holds on their empty hands.
+## 2. Refusal Lines (With Player-Caused Reason)
 
-## 3. *Homecoming, Unfinished* slides (one per refusing Warden, gym order)
+| Bar | # | Warden | Condition That Fails | Refusal Line |
+| :-: | :-: | :--- | :--- | :--- |
+| **1** | **1** | **Kaito** | `:kaito_marrowgate` ≠ `testify` | *"I never said Marrowgate out loud. A man who won't open his mouth doesn't get to open his hand."* |
+| **1** | **2** | **Dorian** | `:ch5_lowlight_testimony` = `mourner` *(backed official cover-up)* | *"You told them the pageant version on record, darling. So did I, for thirty years. I find I can't drop the script on cue."* |
+| **1** | **3** | **Tamsin** | `:tamsin_contract` = `quiet` *(Voss's debt still drains Briarwick)* | *"I can't — I can't! The contract's still running and there's nothing left in the village but this silk! I'm sorry —"* |
+| **2** | **4** | **Marisol** | Teo died at Ironreach AND Bond `< 3` | *"My brother's in the river mud because of what these Plates started. It owes Ebbmouth. It stays."* |
+| **2** | **5** | **Rook** | Neither `ROOK_CUTS_GRID` nor `MARCHETTI_TURNED` *(locked out of Spire Plate)* | *"It's not even mine to hand over! It's in their cradle — I can't reach it — Rotom, I can't reach it!"* |
+| **2** | **6** | **Sahar** | `:ch7_drillsite` = `directorate` | *"I buried the truth once because a badge asked me to. You sided with the badge. I'll keep what the sand gave me."* |
+| **3** | **7** | **Corvin** | Not `CORVIN_FREED` *(arrested; a nervous Choir porter stands at his pylon)* | Porter: *"I — I'm not Doctor Mott. Nobody told me how to let it go!"* |
+| **3** | **8** | **Brann** | `:ch9_lightstone` = `dominar` | *"You handed my guild's Light Stone to a warlord, and now you ask for the flame too? No, kid. Not for you."* |
+| **3** | **9** | **Juno** | Bond `< 0` | *"I let go of Uncle Rowan. I let go of the dock we started on. I'm not giving up the last thing that's mine just because you asked."* |
+| **4** | **10** | **Anja** | `:anja_exposed` = `expose` *(publicly humiliated instead of letting her confess)* | *"Rimeholt drowns without it. You threw me to the court for less. Ice remembers."* |
+| **4** | **11** | **Odessa** | `:ch12_letter` = `burn` | *"Dead letters are the last words some people ever spoke. You burned one. I don't hand the sky to someone who burns them."* |
+| **4** | **12** | **Ilsa** | Not `ILSA_RECONCILED` AND Bond `< 5` | *"He's dying on that Ring for a continent that never thanked him. Somebody in this family gets to keep something."* |
+| **5** | **13** | **Bastian** | `:ch14_telemetry` = `leave` *(walked live Meridian beacon into Cragholm)* | *"You carried Voss's beacon straight into my deep seams, child, and his enforcers followed it to my people. I'll keep my stone."* |
+| **5** | **14** | **Ysolde** | `KESTREL_FALLEN` AND not reached in Ch21 | *"Morwen asked me to keep one boy safe and I couldn't. I won't surrender the only place I can still hear them both."* |
+| **5** | **15** | **Magnus** | `:magnus_choice` ≠ `conscience` | *"I won't hand Cogsworth's future back to an absent god. Gods had three hundred years. Engineers had ten."* |
+| **6** | **16** | **Nyx** | No Aurelia bargain AND Bond `< 4` | *"Everything has a price, sweetheart, and you never paid mine. The dark stays where it's useful."* |
+| **6** | **17** | **Celestine** | Resonance `< 2` *(not Harmony-leaning)* | *"I cannot lie, so hear it plainly: you're singing in the wrong key, and I will not give the dusk to that song."* |
+| **6** | **18** | **Sigrun** | `:ch19_oath` = `keep` | *"You swore over Ashkaar's fire that you'd keep the Plates. I believed you. So I'm keeping mine out of your reach."* |
 
-| # | City | Last Shatter slide |
-|---|---|---|
-| 1 | Saltmere | "The one city the Bleed never touched has a glass promenade. The Lantern Theatre plays to it." |
-| 2 | Briarwick | "The looms went still in one night. Tamsin weaves by hand now." |
-| 3 | Ebbmouth | "The Ebb stopped, then ran out to sea and didn't come back. The mills are museums." |
-| 4 | Lumen City | "The Lowlight's glass took three more streets before the dark came. Rook reads the names on air every year." |
-| 5 | Duneholt | "The well never refilled. The caravans left by the east gate, in order of age." |
-| 6 | Mirefen | "The mire went clear and killed everything that had learned to live in it. Corvin's Ward was empty by then." |
-| 7 | Cindervault | "The Cinderhorn went cold with its forges full. Brann's last blade is still in the stone." |
-| 8 | Ironreach | "The shafts fell in on the Pit. Kaito dug for nine days." |
-| 9 | Verdance | "Autumn came all at once, and winter the same week. Juno planted anyway." |
-| 10 | Rimeholt | "The lake let go. The Holdfast is an island now, and Anja lights its beacon for nobody." |
-| 11 | Skyreach | "The Stormfront fell on the masts. The Gale Post flies from Ebbmouth, when it flies." |
-| 12 | Lucent | "The city in the sky came down on the city below. The Athenaeum's books were found as far as Gloaming." |
-| 13 | Cragholm | "The crystal halls went dark and brittle. Pip carried her grandfather's lamp out." |
-| 14 | Gravenmoor | "Every echo spoke at once, and then none ever did again. Ysolde keeps the candles lit out of habit." |
-| 15 | Cogsworth | "The foundries seized mid-shift. The clock-towers stopped at eleven-forty, all of them." |
-| 16 | Underveil | "The long night ended at noon, and the towers couldn't bear the light. Nadir moved up the lifts, uninvited." |
-| 17 | Gloaming | "Dusk became midnight and stayed. The lantern-moths are the only stars." |
-| 18 | Wyrmrest | "The dragons left the Rift in one flight and didn't choose a new one." |
+> **Forced-Lock Beat:** Whenever a Warden refuses, Arceus's light surges violently against the closed pylon; the Warden is thrown back as the Plate wrenches free in a jagged flash of Bleed light. Zero dialogue — the camera holds for two quiet seconds on their empty hands.
+
+---
+
+## 3. *Homecoming, Unfinished* — Last Shatter Slides (Gym 1–18 Order)
+
+Played in the epilogue only for cities whose Warden refused to release their Plate:
+
+| # | City | Last Shatter Epilogue Slide |
+| :-: | :--- | :--- |
+| **1** | **Elowen Coast / Ironreach** | *"The old mine-shafts fell in on the Pit, and the coastal timber ring split down the middle. Kaito dug for nine days beside his Lucario."* |
+| **2** | **Saltmere** | *"The one city the Bleed never touched now has a promenade of glass. The Lantern Theatre plays to it every dusk."* |
+| **3** | **Briarwick** | *"The silk-looms went still in a single night. Tamsin weaves by hand now, one thread at a time."* |
+| **4** | **Ebbmouth** | *"The River Ebb stopped dead, ran out to sea, and never turned back. The tidal mills are quiet museums."* |
+| **5** | **Lumen City** | *"The Lowlight's glass claimed three more streets before the grid finally went dark. Rook reads the names aloud every autumn, without a camera."* |
+| **6** | **Duneholt** | *"The deep aquifer never refilled. The caravans rode out through the east gate in order of age."* |
+| **7** | **Mirefen** | *"The glowing mire went crystal-clear overnight, taking everything that had learned to live in it. Corvin's Ward stood empty by dawn."* |
+| **8** | **Cindervault** | *"The Cinderhorn cooled with every furnace still full. Brann's final blade remains locked in the stone."* |
+| **9** | **Verdance** | *"Autumn arrived in an hour, and winter by the week's end. Juno knelt in the frost and planted anyway."* |
+| **10** | **Rimeholt** | *"Lake Rime let go for good. The Holdfast stands as a black island now, and Anja lights its harbor beacon for nobody."* |
+| **11** | **Skyreach** | *"The Stormfront collapsed across the docking masts. The Gale Post flies out of Ebbmouth now, whenever the wind allows."* |
+| **12** | **Lucent** | *"The reflected city in the sky came down upon the city below. Pages from the Athenaeum drifted as far south as Gloaming."* |
+| **13** | **Cragholm** | *"The crystal galleries turned dark and brittle. Pip carried her grandfather's miner's lamp out on her shoulder."* |
+| **14** | **Gravenmoor** | *"Every lingering spirit-echo spoke at once, and then none ever spoke again. Ysolde still lights the blue candles out of habit."* |
+| **15** | **Cogsworth** | *"The great foundries seized mid-shift. Every clock-tower on the plateau stopped at eleven-forty."* |
+| **16** | **Underveil** | *"The long night broke at high noon, and the drowned towers could not bear the sun. Nadir climbed the freight lifts uninvited."* |
+| **17** | **Gloaming** | *"Permanent dusk collapsed into starless midnight. Only the lantern-moths keep the forest paths visible."* |
+| **18** | **Wyrmrest** | *"The dragon wings lifted from Wyrmscar Rift in one silent flight and never chose a new aerie."* |

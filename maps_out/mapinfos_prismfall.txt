@@ -10,6 +10,7 @@
 108	100	Quarantine Customs Hall
 109	0	The Dovetail - Deck
 110	109	The Dovetail - Cabin
+111	100	Accord Proving Ring
 120	0	Briarwick
 121	120	Briarwick Pokémon Center
 122	120	Briarwick Mart

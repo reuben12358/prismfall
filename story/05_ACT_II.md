@@ -1,207 +1,172 @@
-# Story Bible 05: Act II — Imprints (Ch6–9, Gyms 5–8)
+# Story Bible 05: Act II — Imprints (Ch6–9, Gyms 5–8 + Ironreach Conclave)
 
-> **Tone:** Reborn-grey. The cost of Velmora's miracles becomes visible: company towns, Fixing wards, a street drug, an act of terror, and an unmasking that hurts someone you like. Humor stays, but it's gallows humor now.
-> Conventions as in 04 (CHOICE / GO / map names per WORLD.md).
-> **Revision 6:** this act carries beats of the Ashkaar–Isenmar War and the Blessing. See `14_WAR_AND_BLESSING.md` (timeline table) for the inserts per chapter; that file wins on conflicts.
-
-
-**Act-opening beat (start of segment 4):** the PC leaves Lumen City through the **Lowlight (Shattered)** (608, `:BLEED`). A shrine of soda cans and candles has grown around Dex's glass figure. If the PC stands with him, the shard *hums* and the glass warms slightly under their hand. (Harmony seed for the Good ending's waking.) Mandate checkpoints with Directorate officers in white-and-gold now stand at every lift down to Nadir.
-
-> **Revision 7 (comedy):** each chapter here has a scripted funny scene in `15_COMEDY.md` §4 (Ch6–9), plus running gags (§3) and optional kingdom bits (§5). Place each scene where its heading says, and never inside the beats §1 lists as joke-free.
+> **Reboot Lock (2026-12-07 Story Reboot):** **Gyms 5–8** (`Rook [44] → Sahar [48] → Corvin [52] → Brann [56]`) + **Gym-less Ironreach Warden Conclave Climax (hosted by Gym 1 mentor Kaito Ren!)** · **Player Level Caps:** `44 → 48 → 52 → 56` (+ `60` unlocked for Act III) · **Target Playtime:** ~40 hours.
+> **ACT II+ PAST-CAP BOSS LAW (LOCKED):** Starting in Chapter 6, **key story trainers, rivals, faction admins, and multi-bar bosses CAN and SHOULD field Pokémon leveled `+2` to `+5` PAST the player's current level cap!** The level cap restricts the *player* only — making every major story clash feel dangerous, tactical, and earned.
+> **Tone:** Warm adventure deepens into shadow (*Pokémon Reborn*-grey meets *ATLA* Book 2). Company towns, Fixing wards, Sweetrot thralls, and found-family bonds that make the Act II unmasking genuinely devastating.
+> **World Soul Law:** 100% Pokémon-native threats, moves, Synchro-Collars, Plate Splitters, and Pokédex lore — strictly no real-world mundane weaponry anywhere in Velmora.
 
 ---
 
-## CHAPTER 6 — "What the Sand Keeps" (the Brass Road: Candle Down → The Highwold → The Brass Dunes → Static Tunnels → Duneholt, Gym 5; Ossuary of Dunes; K3)
+## Act II Traveling Crew & Blossoming Relationships
 
-**Location:** **the Brass Road** north out of Lumen: **the Meridian Mainline** (612, borderland G) off the plateau, then Elowen's Crown Road round the Crownwall's east and north, **Candle Down** (602) and **the Highwold** (603), then **the Brass Dunes** (600, borderland C) with **Copperdune** (610) and **Static Tunnels** (604/605, Flash), **the Rib Road** (601, `:DESERT`) and **Sunbleach Flats** (613) to **Duneholt** (Ossaria). Past the city: **the Marrow Road** (620) with the **Ossuary of Dunes** (Unown ruins, Strength), and **Sinkfield** (628).
-
-**Borderland:** Zenith and Ossaria don't touch, so the road crosses Elowen. The Mainline's cutting drops off the plateau into the Crownlands, and the Crown Road takes the PC round the Crownwall: Candle Down's pilgrim cairns, with a view into the wall's one gap, then the Highwold's chalk and skylarks north of the wall. The downs give way to the Brass Dunes, where the railway ran into the sand, and then to **Ossaria, the Bone Sands**. Fossil ribs as big as houses poke from the dunes. Caravan-houses pitch tents in the lee of them. NPCs quote prices in "bones".
-
-**Arrival.** Duneholt is sandstone terraces around a great **sinking well**. The aquifer the Earth Plate holds in the stone is collapsing under **Meridian's deep drills**, and every week the waterline drops another rung. The Prince-Elector's men post notices: *"By license of His Excellency Idris Kassan, the Concord deep-works are a protected enterprise."* Caravan-mothers curse at them.
-- **Sahar's Dig Lab:** fossil revival opens here. Ossaria is fossil country, so a wide selection is available, and Sahar is delighted by anyone who brings her bones.
-- Under the town, the ground is **warm**. Children say "the sleeping red giant" is turning over in its bed. (A Groudon seed.)
-
-**Conflict.**
-- A drill-site explodes. The **Hollow** freed Pokémon that Meridian had been using as living drill-cores (Excadrill and Drilbur fitted with Lattice collars). The Directorate arrives with the Mandate's new powers and starts arresting caravan kids.
-- **CHOICE `:ch6_drillsite`:**
-  - Help the Hollow get the freed Pokémon into the dunes: Hollow Standing up, Meridian Standing down. Directorate ambushes follow in Ch7.
-  - Help the Directorate secure the site: Meridian Standing up, and you earn a "commendation" (a lightly sinister Key Item: a Mandate Pass that later opens checkpoints).
-  - Get Sahar to invoke the Warden's right of sanctuary over the children: Accord Standing goes up and the Directorate backs off, furious. (Choosing the Directorate here is Sahar's Consent refusal in Act V.)
-
-**Gym 5 (`:DESERT`).** Thematic note: *dig down, because what you need is buried.* Sahar is patient, dry and coughing: "The desert keeps everything. It just doesn't keep it where you left it." Her ace is **Claydol**. She awards the **Sandglass Badge** and gives Strength via her excavators.
-
-**Aftermath and revelation: the Ossuary of Dunes (Unown ruins set piece).**
-- The latest dune-shift has uncovered a doorway in a giant fossil skull on the Marrow Road.
-- Sahar goes pale. She has seen this before. She confesses: in **AF 281** she excavated these ruins, reported them to Valen, and resealed them on his order.
-- Inside, **Unown** drift in the walls. The PC solves Unown-script puzzles (World/puzzle team) and reveals murals:
-  1. A golden king, the Gilded King.
-  2. Two titans, one red and one blue, tearing the land ("the Year of Two Weathers").
-  3. A chain of eighteen golden locks around a radiant beast of eighteen lights.
-  4. The beast **breaking apart**, with lights falling like rain and a city crumbling into the sea.
-- Sahar takes a rubbing: the **Duneholt Rubbing** (Key Item). "I buried the truth once because I was told to. The sand dug it up. I'd rather not argue with sand twice."
-- A boss-grade guardian (a giant Unown-swarm "glyph" formation) defends the deepest chamber. It's an optional multi-bar fight that rewards an Unown and the **Unown Report**.
-
-**K3 (after Gym 5, at the Ossuary exit).** Kestrel has been following the Hollow's trail from Ebbmouth and arrived in time to see the murals over the PC's shoulder.
-- After the battle he finally says it aloud: "Everyone keeps telling me to let it go. My mother had a seat, and a Plate, and a city that loved her. Then one night she had nothing. Let *what* go?" He lays out the rumor running all over Velmora: **the Mourner is Morwen Vane, alive.** "She wasn't killed by the Bleed. She was *made* to disappear."
-- **CHOICE `:ch6_kestrel_rumor`:**
-  - Encourage him to find out (Kestrel Bond up, and his obsession grows).
-  - Warn him it might not be her (Bond down a little now, but it pays off at Ironreach, where he remembers you warned him).
-  - Silence.
-
-**Game over `GO_SINKFIELD` "Sinkfield".** **Sinkfield** (628) is a Bleed zone where the collapsing aquifer and the Earth Imprint have made the sand behave like water. Trigger: ignore Sahar's three warnings ("walk the bones, never the sand") and step off the fossil path to grab a glinting item. Foreshadowing: the Field Notes entry and a caravan-boy's lost sandal sinking slowly. *Epitaph: "The desert kept you. Somewhere else."*
-
-**Cliffhanger:** A Gale Post courier finds the PC with a letter from Juno: *"Uncle Rowan's been 'away on Warden business' every time something happens. I'm being silly. Come to Mirefen? I'm helping Dr. Mott with his seed-medicine. Bring snacks."*
+- **Rotating Traveling Party:**
+  - **Ch6:** **PC + Juno + Tamsin + Rook** (darkened Lumen City). After Gym 5, Tamsin heads home to Briarwick braver & changed (exchanging Rotom-text letters with Rook!), while **Rook leaves his cameras behind and joins PC + Juno on the road!**
+  - **Ch7:** **PC + Juno + Rook** across Ossaria's Bone Sands (with **Kestrel** clashing & opening up at the Ossuary).
+  - **Ch8 – Ch9:** **PC + Juno + Rook + Wenlow** — Corvin sends his bright apprentice **Wenlow** along with your crew to deliver medicine crates to Cindervault and Ironreach, deepening his bond with Juno, Kestrel, and Teo!
+- **Three Relationships Blossoming On-Screen:**
+  1. **Rook ↔ Tamsin:** In Ch6's blackout, Tamsin refuses to let Rook drown in guilt over Dex; before parting, Rook hands her his holo-visor and cracked backup Rotom-relay (*"Hold onto it so I don't put it back on"*) — igniting hilarious, tender letter exchanges through Acts II–V.
+  2. **Juno ↔ Kestrel:** At Duneholt's Ossuary (Ch7), Kestrel's armor cracks when he admits he thinks the Mourner is his mother alive; Juno responds with quiet empathy about watering Aunt Elin's tree every summer — their first real truce.
+  3. **Corvin ↔ Wenlow:** Watching Corvin's cynical plague-doctor armor melt the instant Wenlow trips with a tray of MooMoo Milk and bullies him into eating dinner makes Act IV's Sump Raid emotionally lethal.
 
 ---
 
-## CHAPTER 7 — "The Quiet Ward" (the Leach Road: The Leach Canyons → Wormwood Lea → The Gutterfall → Mirefen, Gym 6; J2)
+## CHAPTER 6 — "Static in the Dark" (`Darkened Lumen City`, Gym 5 · Cap `44`)
 
-**Location:** **the Leach Road** down the River Leach: the Marrow Road (620), **the Kneeling Stones** (632, Ossaria's crossroads), **the Leach Canyons** (621, borderland D) with **Charwell** (630), then Elowen's **Wormwood Lea** (634) east of the Crown, and **the Gutterfall** (633, borderland F) down into Nadir. **Mirefen** (Nadir, `:CORROSIVE_MIRE`), the **Quiet Ward**, the Sump Barons' **Sweet Market**, Leechman's Walk, **Miasma Caverns**, **Weeping Fen** (648), **Lake Sallow** (Surf after the badge).
+**Location:** **Darkened Lumen City** (neon billboards dead, Mandate checkpoints at every Nadir freight-lift), **Shattered Lowlight** (608, `:BLEED`), **Voltaic Sluiceworks** (`:SCRAPYARD`), **Lumen Gym** (`:NEON_GRID` running on dim emergency half-light).
+**Traveling Crew:** **PC + Juno + Tamsin**, rallying around a shaken **Rook Calder**.
 
-**Arrival: first descent into Nadir.**
-- The PC rides a rattling lift-cage down the Gutterfall, beside the blue waterfall where the Leach drops off the Crownland edge and Zenith's outfall pours in from the plateau's north cliff. Under the overhang the sky disappears, and Zenith's underside is a ceiling of pipes dripping slag. The air tastes of pennies. Rebreathers are for sale on every corner.
-- Hollow Ring graffiti is everywhere, often beside a painted **Ogre in the Mask** (Nadir's folk-saint).
-- Mirefen is stilt-houses over a marsh that **glows blue at night**: Zenith's Lattice runoff mixing with the Toxic Plate's mire, the "poison-blue moon" of the rhyme.
-- This is the best street food in Velmora (bog coffee, slag-fried noodles), and people are kinder here than topside.
+### Key Story Beats & Pokédex Lore
+1. **Picking Up Straight From Act I's Wound:**
+   - Lumen's famous skyline is dim; Meridian emergency crews patrol with humming **Magnezone** and **Electrode** battery-carts under Valen's new Mandate.
+   - Inside **Shattered Lowlight (608)**, a makeshift shrine of Fizzbolt cans and weather-tarps surrounds **Dex's** amber-glass statue — **and his little Yamper is STILL curled tightly against his shoes**, secretly fed warm kibble every morning at 3 a.m. by a hooded Rook. If you stand beside Dex, your chest shard hums and the glass warms slightly (*Homecoming waking seed!*).
+2. **Rook's Confession & Traumatized `Rotom` (Pokédex Lore):**
+   - Off-camera and unshaven (Comedy Scene Ch6 `"Off Camera"`, `15_COMEDY.md` — placed *before* the tense raid!), Rook admits the truth he hid from a million subscribers: **he never held the Zap Plate.** Five years ago Meridian paid off his family's crushing debts, locked the Zap Plate inside Spire's vault, and handed him a celebrity visor.
+   - Worse, his prankster **Rotom** (*Pokédex: plasma body lives inside electrical motors and devices*) absorbed the full Zap-Plate Shatter spike mid-stream and now refuses to leave its Poké Ball out of trauma.
+3. **Healing Beat — The Voltaic Sluiceworks:**
+   - Guided by **Larch's** field notes, **PC + Juno + Tamsin + Rook** descend into the flooding Sluiceworks beneath Lumen's grid to calm a static-panicked **Ampharos & Magnemite** nest. Tamsin steadies Rook when he doubts himself (*"Nobody's filming, Rook. Just help them."*). Watching Rook fight bravely without a single camera lens, **Rotom** bursts out of its ball sparking bright cyan and snaps back onto his shoulder!
+4. **First Past-Cap Key Story Clash (`Lv 45–46` vs. Cap `44`!):**
+   - Meridian's impeccably polite **Special Accounts Chief Sabine Kroll** (secretly **Sable**!) arrives at Lowlight with a **Directorate Enforcer Squad (Lv 45–46!)** fielding Synchro-Collared `Luxray, Magnezone, Electivire, Kilowattrel, Pawmot, Heliolisk` to *"seal the Lowlight Memorial for public sanitation."*
+   - **Tag Battle: PC + Rook vs. Kroll's Directorate Enforcers (`Lv 45–46`)** — fighting shoulder-to-shoulder to keep Dex's alley open and Yamper safe!
 
-**Conflict: Corvin and the Ward.**
-- Warden **Corvin Mott** is gaunt, in a plague-doctor half-mask, and wickedly funny. He runs the Infirmary and its **Quiet Ward**: forty patients at Fixing stages 2–3, some humming, some half-glass, one a child whose hair has turned to salt.
-- His apprentice **Wenlow** (17) is cheerful and clumsy, and introduces the PC to every patient by name. (Players should love Wenlow. Wenlow dies in Ch16.)
-- **Sweetrot.** Pastel mochi-like sweets sold in the **Sweet Market** by smiling vendors of the Sump Barons (**Mother Gutter**'s people). Users go docile, loyal and blissful, and they keep coming back. Corvin's other ward is full of Sweetrot addicts. "It's not a drug. It's a *leash*." This is the Pecharunt seed: the sweets have a faint peach-and-poison smell, and a child's rhyme mentions "the peach that keeps you".
-- **Game over `GO_SWEET_TOOTH` "Sweet Tooth".** Trigger: accept Sweetrot from a vendor *three times* across the chapter (each offer gets more insistent; Wenlow's warning comes after the first). *Epitaph: "You were so happy. You never wondered why again."*
-
-**J2.**
-- Juno is in the Infirmary helping Corvin brew seed-medicine from Verdance stock. She is luminous with purpose.
-- Alphabetizing his ledgers, she finds an entry from the **night of the Lumen Shatter**: *"R.A. — 2nd-degree Bleed-burn, right palm and fingers. Lightning pattern. Discretion."* Corvin snatches it back too quickly.
-- Juno laughs it off ("R.A., there's loads of R.A.s") and challenges the PC to a spar on the stilt-walk to shake off the feeling (**J2**). Mid-battle line: "He wouldn't. He *wouldn't*."
-- **CHOICE `:ch7_ledger`:**
-  - Say "Rowan Ashby" out loud: Juno's Bond drops sharply and she storms off. At Ironreach she is *less* shattered, because she already knew. This becomes a branch flavor in J3.
-  - Reassure her: Juno's Bond goes up. The unmasking hits her full-force.
-  - Ask Corvin directly, privately. He says only, "I'm a doctor. I treat hands. I don't ask whose."
-
-**Hollow admin: Brother Wick** (`HOLLOW_WICK`).
-- The PC tracks a Hollow medicine-runner to a drowned chapel on the edge of the **Weeping Fen**, a Bleed zone where rain falls upward and every puddle weeps.
-- Brother Wick is old, half-blind and gentle, and he's here to bless dying Bereaved. He fights only because the PC forces it, or the PC can **talk him down** if Hollow Standing is high enough or they chose kindly in Ch5 (no battle).
-- After the battle (or the talk) he explains the **Wound Doctrine**: "The Choir teaches that the Plates were a gift. Child, nobody bleeds for three hundred years from a *gift*." Then, more quietly, something new: *"The Mourner doesn't want to break them anymore. He wants to carry them home. But you can't carry what you can't hold."* He looks at the PC's chest and doesn't say why.
-
-**Gym 6 (`:CORROSIVE_MIRE`), a double battle.** Thematic note: *poison is a dose; the right amount heals.* Corvin: "Don't worry. I'm a doctor. I know exactly how much this hurts." His ace is **Toxapex**. He awards the **Remedy Badge**, and the Mirefen ferrymen give the PC Surf.
-
-**The Ward Night (key event; creator-approved 2026-11-21, `design/CHAPTER_BEATS.md` proposal B).** After the gym, Corvin and the PC drink bog coffee on the Infirmary roof. Every screen in Nadir flickers: **Sable**, unmasked mouth, cheerful: *"The Mourner's gone soft. The Hammer hasn't. Cindervault's next. Light for everyone, right?"* As she speaks, the Infirmary's lamps die: the Hammer has cut the Gutterfall junction that runs the Quiet Ward's dampers. The ward's Bleed rises into a Veil across its door; Corvin and Wenlow can't go in. The PC can. They carry out **Ama**, the nine-year-old with salt hair Wenlow introduced by name, and under the clear salt her eyes are moving. Juno gets the peat-fired seed-medicine stills onto the damper coils and the Veil sinks back. On the roof afterwards, Corvin: "Do you know why nobody in my Ward is dead? They're not dying. They're *dreaming*. You saw it too. Two's a study." (This seeds the Good ending's waking, and what the PC can tell Juno under the Bride Tree in Ch10; the Hammer is now the Hollow's enemy on screen. Script: `story/26_SCRIPT_CH7.md`.)
-
-
-**Cliffhanger:** Morning. On every wall in Mirefen the Hollow Ring has been painted over with a hammer, and under one of them somebody has chalked: "NOT OURS. — the Hollow". Sable's "Cindervault's next" is Chapter 8's hook.
+### GYM 5 — Warden Rook Calder (`Electric`, `:NEON_GRID` Half-Light · Cap `44`)
+- **Theme:** No cameras. No crowd. Emergency backup lamps buzzing softly as Rook asks you to test whether a real Warden lives underneath the celebrity act.
+- **Full 6-Pokémon Team (Cap `44` — LOCKED):**
+  `Kilowattrel (41)` · `Pawmot (42)` · `Heliolisk (42)` · `Luxray (43)` · `Toxtricity (43, Amped)` · **Ace: `Rotom-Wash / Rotom-Heat (44)`** *(field-synced appliance forms!)*.
+- **Reward:** **Badge 5 — Volt Seal (unlocks Player Cap `48`!)** + HM/Field Move **Flash**. Rook is the first to notice your badge case pulsing brighter on the fifth harmonic note.
+- **Rotating Companion Shift:** Rook unclips his holo-visor and presses it — along with his cracked backup Rotom-relay — into a blushing Tamsin's hands (*"Hold onto it so I don't put it back on."*). Tamsin returns to Briarwick ready to stand up to Queen Maelis, while **Rook pulls on a plain hooded jacket and joins PC + Juno** heading north toward Ossaria!
 
 ---
 
-## CHAPTER 8 — "The Light Stone" (Leechman's Walk → Lake Sallow → Cindervault, Gym 7; the Caldera Crisis)
+## CHAPTER 7 — "What the Sand Kept" (`Brass Road → Duneholt & Ossuary of Dunes`, Gym 6 · Cap `48`)
 
-**Location:** **the Sulfur Road**: Leechman's Walk (640), **Lake Sallow** (641, Surf, borderland E) with **Scaldwater** (650) and **Lantern Isle** (optional, `:BEACH`), then **the Pyre Road** (652) up into **Ashkaar**. **Cindervault** (`:VOLCANIC`), **the Cinderhorn** (664–666), **Emberfall** (668), the Ashmarch (`:ASHEN_WASTE` after the crisis).
+**Location:** **The Brass Road** north out of Lumen: `Meridian Mainline` (612), Crown Road arcs `Candle Down` (602) & `The Highwold` (603), `The Brass Dunes` (600) with `Copperdune` (610) & `Static Tunnels` (604/605, Flash), `The Rib Road` (601, `:DESERT`), `Sunbleach Flats` (613), **Duneholt** (Ossaria), `The Marrow Road` (620) with **Ossuary of Dunes** (Unown ruins, Strength), and **Sinkfield** (628, `:BLEED`).
+**Traveling Crew:** **PC + Juno + Rook** (Rook complaining loudly about sand in his sneakers while Juno enthusiastically lectures on desert Cacturne hydration!).
 
-**Borderland:** past Lake Sallow's sulfur shallows, still Elowen ground, the land climbs into **Ashkaar, the Dragonfire Dominion**: black basalt, red lacquer banners and dragon-riders overhead. Oaths are sworn over braziers at every gate. Lying to a Dominion guard is a crime, and an early NPC teaches this ("Say true or say nothing, stranger").
+### Key Story Beats & Pokédex Lore
+1. **Ossaria's Bone Sands & Sinking Aquifer:**
+   - Fossil ribs big as houses arch over caravan tents; traders quote prices in "bones." War Seed #2 (`14_WAR_AND_BLESSING.md`): caravan-mothers complain the western wells keep changing hands between Ashkaar riders and Isenmar sleds.
+   - **Duneholt** surrounds a great sinking well whose Earth-Plate aquifer drops every week under Meridian's deep drills — licensed secretly by **Prince-Elector Idris Kassan** without consulting Warden **Sahar Ostrand**.
+   - **Sahar's Fossil Dig Lab:** Fossil revival opens here! Sahar notes that bedrock fossils across Ossaria carry **ancient heat-and-salt scarring** from a prehistoric continental clash of sea and land (**Kyogre & Groudon** lore!).
+2. **Drill-Site Crisis (100% Pokémon-Native — Zero Mundane Explosives!):**
+   - Hollow liberators shatter the Lattice-collars binding overworked **Excadrill & Drilbur** living drill-cores, causing a geothermal steam-blowout; Directorate officers move in to arrest caravan teenagers.
+   - **CHOICE `:ch6_drillsite`:** Help the Hollow shepherd the freed Pokémon into the dunes (+Hollow, triggers Directorate ambushes in Ch8) / Help the Directorate stabilize the rig (+Meridian, earns a sinister Mandate Pass, costs Sahar's Act V Consent!) / Have Sahar invoke **Warden's Sanctuary** over the youths (+Accord; Directorate retreats seething).
+3. **The Ossuary of Dunes (`Unown` Pokédex Lore!) & Deep-Drill Tremor:**
+   - Beneath a giant fossil skull on the Marrow Road lies a sunken Aurel temple Sahar excavated in **AF 281** and resealed on Valen's order.
+   - Per *Pokédex lore (Unown resemble ancient glyphs and warp reality when gathered in swarms; intimately tied to Arceus's Plates)*, **living swarms of Unown peel off the sandstone walls and rearrange themselves into glowing murals the moment the Legend Plate shard in your chest steps inside!**
+   - The murals depict: (1) Gilded King Aurelius; (2) Two titans — red and blue — tearing the western coastline (*"The Year of Two Weathers"*); (3) An eighteen-lock golden chain binding a radiant beast; (4) The beast shattering into eighteen lights as a golden city sinks beneath the sea — **matching Act II of Dorian's banned play *The Gilded King* word for word!**
+   - Sahar whispers in awe: *"I buried the truth once because I was told to. The sand dug it up. I won't argue with sand twice."* (Optional multi-bar **Unown Glyph Swarm** boss awards **Unown Report**.)
+   - **Act IV Seed:** A deep volcanic tremor shakes the Ossuary; wild **Trapinch, Sandile, and Hippowdon** bolt past you out of the lower shafts as a crimson heat-pulse ripples through the floor (**Groudon stirring far below!**).
+   - **Game Over `GO_SINKFIELD` ("Sinkfield"):** Step off the fossil path in `Sinkfield` (628) ignoring Sahar's three warnings (*"Walk the bones, never the sand"*). *Epitaph: "The desert kept you. Somewhere else."*
+4. **Rival Clash `K3` (Ossuary Exit — Past-Cap `Lv 47–50` vs. Cap `48`!):**
+   - **Kestrel** ambushes you at the skull gate (his **Honedge** has evolved into **Doublade**, blades clashing with restless pride!).
+   - After the fierce 6-mon clash, Kestrel's composure fractures — he confesses aloud that rumors across Velmora swear **the Mourner is his late mother Morwen Vane**, alive behind the ash-bark mask.
+   - **Juno ↔ Kestrel Truce:** Juno doesn't argue or mock. She says softly: *"I still water a tree every summer hoping my aunt wakes up. You're not crazy for hoping."* For the first time, Kestrel doesn't have a sharp answer. (**CHOICE `:ch6_kestrel_rumor`:** Encourage / Warn him gently it might not be her [pays off at Ironreach!] / Silence.)
 
-**Arrival.** Cindervault is a forge-city inside the Cinderhorn's caldera. Lava-channels for quenching, smithies stacked up the crater walls, the Hearthguild's bells.
-- Warden **Brann Holloway** is a giant, booming and sentimental. He drops his hammer to bear-hug Larch, an old friend, and then the PC for good measure.
-- **Two crises:**
-  1. **Meridian's geothermal tap** at the caldera floor is overdrawing the Flame Plate's Imprint. The magma is rising, and the forges run too hot to work.
-  2. The **Dominar's envoys** are in town demanding the **Light Stone**, the Hearthguild's ancestral relic (Reshiram), "for the throne of Ashkaar, as is right." Brann refuses on Concordance grounds.
-- **First appearance of Sigrun Ashfall**, the Dragon Warden. She arrives on a Salamence to mediate between Brann and her father's envoys. She is fierce and curt, and she treats the PC with frank appraisal: "So you're the ferry child everyone's whispering about. Hm. Smaller than I expected." She calls the Dominar "my father" exactly once, in a tone that ends conversations.
-
-**Gym 7 (`:VOLCANIC`).** Thematic note: *a forge you can stoke or quench, changing the field's heat level as you go.* Brann: "Some things you forge to last. Some things you forge to *break* right — that's the harder craft." His ace is **Coalossal**.
-
-**The Caldera Crisis (set piece).** The tap's pressure spikes, and the caldera will erupt within the hour. Three groups converge on the caldera floor:
-- **Wick's Hollow faithful**, with a plan to *vent* the pressure by quenching the Imprint with Lake Sallow water piped through the old lava-channels. It's safe but drastic: it turns the caldera to ash for a season.
-- **Dr. Percival Quent's** Meridian team, who want to install "dampers" and keep the tap running. **Meridian admin battle: Quent** (`MERIDIAN_QUENT`), giggling: "Oh, it's *you*. The null reading! Hold still, I've only got one probe."
-- **The Hammer:** a Bereaved squad planting a Splitter on the tap to cause an eruption "Meridian can't cover up".
-- **CHOICE `:ch8_caldera`:**
-  - **Help Wick vent.** The battle field transitions `:VOLCANIC` → `:ASHEN_WASTE`. The eruption is averted and the forges go cold for months, and Brann grumbles about it for a season. Hollow Standing goes up, Meridian Standing down. The Ashmarch becomes ash.
-  - **Help Quent's dampers.** The eruption is averted, Meridian Standing goes up and the tap keeps running. The Bleed at Emberfall grows (map state), and Brann's Bond goes up ("You kept my forges lit").
-  - **Shut the tap down by force** (a harder fight vs Quent plus Directorate). The eruption is averted, Accord Standing goes up and the Dominar is impressed (`DOMINAR` respect +1). Meridian Standing drops hard.
-- **Game over `GO_LET_THEM_LISTEN` "Let Them Listen".** Trigger: a Hammer bomber hands the PC the detonator and says "Do it. They'll finally listen." The PC accepts. Foreshadowing: the Field Notes entry on Shatters, and the Lowlight's glass. *Epitaph: "They listened. There was no one left to tell."*
-
-**Aftermath: the Light Stone.**
-- After the crisis, the Dominar's envoys try to seize the Light Stone in the confusion, and Sigrun stops them herself.
-- **CHOICE `:ch8_lightstone`:**
-  - Back Brann in keeping it under the Hearthguild. The Dominar's grudge grows.
-  - Suggest it go to Sigrun at Wyrmrest, neutral ground under a Warden: Sigrun's Bond up, Accord Standing up. This seeds `DOMINAR_SWAYED`, because the Dominar respects his daughter's claim more than Brann's.
-  - Say it should go to the Dominar ("it's his people's"): Ashkaar's favor goes up and Accord Standing drops. Brann is hurt, and in Act V he won't release the Flame Plate "for a man who gave the Light Stone away" (his Consent refusal). Late payoff: Reshiram's trial at Wyrmrest is harder.
-
-**Revelation.** Brann, drunk and maudlin over chestnuts, lets slip one sentence: "I reset the Crown's stone myself, y'know. After the accident. Ten years back. It was smaller than it should've been." Then he catches himself: "Ach, I'm an old fool. Forget it." The PC's shard throbs once. (Larch notices the PC wince.)
-
-**The Ring-Day** *(withdrawn from Ch8 by SPINE Revision 21; it is now in Ch14, Bastian's lamp-room in Cragholm, 07_ACT_IV. What stays in Ch8 is the chestnut slip above, the clue it pays off. The old text below is a record only.)* **(next morning, Hearthguild Hall; SPINE Revision 20).** Sober, Brann gives the PC a **Warden's ring** (the Mega Ring) and an **Aggronite**: Mega Evolution opens. The ring's colourless chip is grind off the Crown's own stone, and this ring is the odd one out: he cut it "ten years back" and it has "sulked on every hand" he's tried it on. In the PC's palm it **sings**, and something under their ribs answers. "They don't sing. Thirty years at this anvil." Larch lowers her book. He lies about it out loud and admits it's a lie. The opening line follows `:ch8_caldera`. Script: `22_SCRIPT_CH8.md`; lore: `design/MEGA_EVOLUTION.md` §1. (Brann names neither the Legend Plate nor the reset: 09_MYSTERIES #5/#6 stay for Ch15–17.)
-
-**Cliffhanger:** The Dominar's herald reads a proclamation in the caldera square: Ashkaar holds Zenith responsible for the "assault on the Flame" and **closes the eastern passes to Meridian**. War-drums. Sigrun, watching her father's banner, says nothing at all.
+### GYM 6 — Warden Sahar Ostrand (`Ground`, Duneholt Sandstone Arena · `:DESERT` · Cap `48`)
+- **Full 6-Pokémon Archaeologist Team (Cap `48` — LOCKED):**
+  `Hippowdon (45)` · `Runerigus (46, Pokédex: ancient clay painting cursed to life!)` · `Sandaconda (46)` · `Krookodile (47)` · `Flygon (47)` · **Ace: `Claydol (48, ancient clay effigy of a lost civilization)`**.
+- **Rewards:** **Badge 6 — Dune Seal (unlocks Player Cap `52`!)** + **Strength** + Key Item **Duneholt Rubbing** (unlocks deep reactions from Dorian, Larch, and Bastian!) + Comedy Scene Ch7 `"Lecture, Archaeological"` (`15_COMEDY.md`).
 
 ---
 
-## CHAPTER 9 — "The Iron Conclave" (the Iron Road: The Ashmarch → The Ironway → Candle Down → The Long Drop → Ironreach, Gym 8; K4; the Conclave; the Mourner unmasked)
+## CHAPTER 8 — "Dose Makes the Cure" (`Leach Road → Mirefen & The Quiet Ward`, Gym 7 · Cap `52`)
 
-**Location:** **the Iron Road** west out of the Dominion: the Ashmarch (660), **the Ironway** (661, `:MOUNTAIN`, borderland E), **Candle Down** (602) on the Crown Road, then **the Long Drop** (672, borderland F), the shaft road down under Zenith's west rim. Optional: the war road north from Cindervault's north gate (the Cinderglass Barrens 662, Glasswake 670, the Wyrmtongue 673 to Cinder Cape Warfort; 14_WAR_AND_BLESSING). **Ironreach** (Nadir, `:COLOSSEUM`), the **Iron Pit**, the Conclave galleries, the old Aurel mine shafts.
+**Location:** **The Leach Road**: `Marrow Road` (620), `Kneeling Stones` (632), `Leach Canyons` (621, `Charwell` 630), `Wormwood Lea` (634), `The Gutterfall` (633 — colossal rust-iron freight lift descending beneath Zenith's cliff overhang!), **Mirefen** (Nadir, `:CORROSIVE_MIRE`), **The Quiet Ward**, **Sweet Market**, `Leechman's Walk` (640), `Miasma Caverns`, `Weeping Fen` (648, `:BLEED` where rain falls upward!), `Lake Sallow`.
+**Traveling Crew:** **PC + Juno + Rook**, joyfully reuniting with **Wenlow** from Chapter 4!
 
-**Arrival.** Ironreach is Nadir's pit-fighting quarter, carved into Aurel-era mine shafts. The Fist Plate makes everyone strong, and arguments are settled in chalk circles. It's loud, sweaty and honest. Warden **Kaito Ren** (ex-Wardguard captain, laconic, wrapped hands) is the only former Accord soldier Nadir trusts.
-- **The Conclave.** Sovereign Valen has called a rare **Accord Conclave** here, the first held in Nadir in a century, to vote on extending the Mandate realm-wide. Every available Warden is present.
-  - **Introductions/reunions:** Dorian, Tamsin, Marisol, Rook, Sahar, Corvin, Brann, Sigrun, Rowan (who embraces Juno; his right hand is bandaged, "Kettle", and his ring finger is bare, "Being sized"), and **Odessa Gale** herself, who delivers **Fly** in person from a skiff she lands on the Pit's rim ("Courier's privilege").
-  - **First sightings** (Revision 5: these Wardens must be met before the Festival):
-    - **Ysolde Ashgrave**, veiled, watches Kestrel across the Pit and leaves before he sees her.
-    - **Nyx Calloway** is "slumming it" in the observers' gallery and buys the PC a drink they're too young for.
-    - **Celestine Aubade**, barefoot and openly herself this time, smiles at the PC: "We've met. You didn't know it yet."
-    - **Anja Sorrel** arrives with her brother's envoy and complains about the heat.
-    - **Bastian Ore** pretends to be deaf to Hollis for the whole session.
-  - Each Warden gets one line. Their full chapters come later.
-  - Chancellor Hollis presides.
-  - Kings' envoys sit in the "observers' gallery", and the Elowen and Ashkaar envoys refuse to sit next to each other.
+### Key Story Beats & Pokédex Lore
+1. **First Descent into Nadir & Wenlow's Reunion:**
+   - Zenith's glowing underside becomes a ceiling of dripping Lattice slag; Mirefen's marsh glows poison-blue at night, yet Nadir's people share the warmest food and kindness in Velmora.
+   - At the Infirmary door, **Wenlow** (whom you befriended on Ebbmouth's docks in Ch4!) nearly drops a tray of MooMoo Milk hugging you — he got his dream apprenticeship under **Warden Dr. Corvin Mott**!
+   - **Corvin ↔ Wenlow Warmth:** Gaunt, plague-mask-wearing Corvin hides behind razor-sharp dark wit (Comedy Scene Ch8 `"Invoice"` — ₽0 medical bills, `15_COMEDY.md`) until Wenlow cheerfully bosses him into sitting down and eating hot broth.
+2. **The Quiet Ward (Pokémon + Human Humanity) & `Sweetrot`:**
+   - Inside the Quiet Ward lie forty Nadir citizens **and their loyal partner Pokémon** in slow crystalline sleep: a crystallized grandmother whose **Growlithe** still curls around her glass ankles every morning to keep her warm; a young miner whose gemstone-eating **Sableye** (*Pokédex: devours jewels*) refuses to nibble a single crystal growing on its trainer's wrist; and nine-year-old **Ama**, whose hair has turned to clear salt.
+   - **Pecharunt Foreshadowing (`Sweetrot`):** In the Sump Barons' Sweet Market, smiling vendors hand out blissful violet mochi (*Pokédex: Pecharunt's Binding Mochi draws out desires and chains minds in violet servitude!*). Corvin: *"It's not a drug. It's a leash."*
+   - **Game Over `GO_SWEET_TOOTH` ("Sweet Tooth"):** Accept Sweetrot three times despite Wenlow's warning. *Epitaph: "You were so happy. You never wondered why again."*
+3. **Brother Wick & Juno's Crack (`J2`, Past-Cap `Lv 51–53` vs. Cap `52`!):**
+   - At the drowned chapel in `Weeping Fen`, gentle half-blind Hollow elder **Brother Wick** (`HOLLOW_WICK`, with his blind **Noctowl / Xatu** — talkable down peacefully at high Hollow Standing!) explains the **Wound Doctrine**: *"Child, nobody bleeds for three hundred years from a gift. The Mourner doesn't want to break the Plates anymore — he wants to carry them home."*
+   - That evening, helping sort Corvin's medicine records, **Juno** spots an off-the-books entry from Lumen's Shatter night: *"R.A. — severe Zap-Plate burn, left palm. Ash-bark mask. Smelled of Verdance lilies."* **Uncle Rowan's lilies.**
+   - Panicked and refusing to believe it, Juno drags you onto the stilt-walk for a tearful, frantic 6-mon battle (**`J2`, Lv 51–53!**) — *"He wouldn't. He WOULDN'T!"* Afterward, **Rook** sits quietly beside her with hot soup and not a single joke.
+   - **Immediate + Delayed Choice (`:mirefen_ledger` / `:ch7_ledger`):**
+     - **Promise Corvin to keep his Hollow patient ledger buried:** Corvin trusts you wholly (Meridian later arrests him only on thin suspicion); Juno is shielded until Ironreach hits full force.
+     - **Say Rowan's name aloud / Share the Zap-Burn clue with Larch:** Accelerates Larch's discovery of Sable's false flag, softens Juno's shock slightly at Ironreach (though bruising her Bond now), and leaks a trace to Meridian.
+4. **The Ward Night (100% Pokémon-Native — Zero Explosives!):**
+   - On the Infirmary roof, **Sable** hijacks every Nadir screen (*"The Mourner's gone soft. The Hammer hasn't. Cindervault's next!"*) while Hammer operatives use **overclocked Discharge / Magnet Rise relays** to blow out the Gutterfall damper coils.
+   - A blinding Bleed Veil swells across the Quiet Ward door. Corvin and Wenlow cannot cross — **you walk straight through** and carry little **Ama** out in your arms, watching her eyes dart rapidly beneath the clear salt crystal. Juno rigs peat-fired seed-medicine stills onto the damper coils to push the Veil back.
+   - Corvin, whispering in awe on the roof: *"They aren't dying. They're **dreaming**. You saw it too. Two's a study."* *(Core Homecoming seed!)*
 
-**The Ironreach Open, K4.** The Iron Pit's open tournament runs during the Conclave as entertainment. Nadir loves it. The PC fights through brackets of pit-fighters (trainer gauntlet) to the **final vs Kestrel (K4)**.
-- Kestrel is here because rumor says the Mourner will strike the Conclave. He wants to be closest when it happens.
-- The crowd chants for "the null kid".
+### GYM 7 — Warden Dr. Corvin Mott (`Poison`, Mirefen Infirmary · `:CORROSIVE_MIRE` Double Battle · Cap `52`)
+- **Full 6-Pokémon Apothecary Team (Cap `52` — LOCKED):**
+  `Amoonguss (49) + Crobat (49)` · `Glimmora (50, toxic crystal petals mirroring the Bleed!) + Drapion (50)` · `Galarian Slowking (51) + Ace: Toxapex (52)`.
+- **Rewards:** **Badge 7 — Vial Seal (unlocks Player Cap `56`!)** + **Surf** from Mirefen's ferrymen.
+- **Rotating Companion:** Corvin sends **Wenlow** along with PC + Juno + Rook to deliver medicine crates up to **Cindervault & Ironreach** (*"Get the boy out of the marsh air for a week!"*).
 
-**Gym 8 (`:COLOSSEUM`).** Thematic note: *the crowd's roar is a stat; earn it.* Kaito: "Stand up. Again." His ace is **Lucario**. After the battle, quietly: "A fist is a promise. Don't make one you won't keep."
+---
 
-**The attack.**
-1. During the Mandate vote, the galleries go dark. **The Hammer** has rigged the Fist Plate's reliquary, which was brought up for the Conclave's oath, with Splitters. Sable's voice on the pit speakers: *"Vote yes on the Mandate. Go on. Give them the leash. We'll give you a reason."*
-2. **Partner battle: PC + Kestrel vs Sable + Hammer Captain Brisk.** Sable escapes into the shafts.
-3. The PC pushes up to the Pit's upper ring and finds **the Mourner** standing over the reliquary. He's not planting the charge; he's trying to *disarm* it. But the player doesn't know that yet.
-4. **The Mourner battle** (`HOLLOW_MOURNER`). **Boss: Trevenant** (multi-bar), with a Shiftry and Cacturne escort. The Mourner fights *defensively*. He keeps saying "Not now — you don't understand — get BACK."
-5. **The partial Shatter.** The charge goes off anyway, and half the Fist Plate's Imprint bursts. The field in the reliquary chamber flips to `:BLEED`. Glass races across the stone toward the gallery, where **Juno** is shielding a child (Nell, the Open's chalk-girl, met at the bracket).
-6. **The Mourner throws himself in the way.** His Trevenant's roots tear up through the floor to wall off the glass, and his mask takes the burst and **cracks in half**.
-7. Juno, three meters away: "...Uncle Rowan?"
-8. Rowan, bleeding and half-glassed at the shoulder: *"Juno. Don't look at me like that. Look at the flowers. Look at what they're standing on."*
-9. The PC is the only one who can walk into the Bleed to pull Rowan out. Everyone, Valen included, watches them do it.
+## CHAPTER 9 — "The Forge & The Broken Mask" (`Cindervault → Ironreach Conclave`, Gym 8 · Cap `56` + Act II Climax!)
 
-**CHOICE `:ch9_teo_sable` (the act's big choice).** Through the smoke the PC sees two things at once:
-- **Teo Reyes** is pinned under fallen scaffolding at the Bleed's edge. He came with Rowan to stop the Hammer, and he is Fixing fast.
-- **Sable** is running for a Meridian service lift with a comm-device in her hand.
+### Part A — Cindervault's Caldera & The Light Stone (`Ashkaar`, Gym 8 · Cap `56`)
+**Location:** **The Sulfur Road**: `Lake Sallow` (641, Surf, `Scaldwater` 650, `Lantern Isle`), `Pyre Road` (652) into **Ashkaar** (where lying to a Dominion guard is a crime!), **Cindervault** (`:VOLCANIC`), `Cinderhorn` (664–666), `Emberfall` (668). *(Optional war-road glimpse north to Cinderglass Barrens 662 & Cinder Cape Warfort.)*
 
-The PC has time for one:
-- **Save Teo** (`TEO_SAVED`). Teo lives, glassed fingers and all, and Marisol's Bond goes way up. Sable escapes clean, and her Meridian link has to be proven later and at higher cost (Ch13 via Ilsa/Nyx).
-- **Chase Sable** (`IRONREACH_EVIDENCE`). A short chase battle through the shafts. The PC tears the comm-device from her belt: Meridian Special Accounts encryption, and a voice on it saying "Kroll, report." **Teo dies** in the Bleed, half-glass, reaching for his sister. Marisol's line in Ch13: *"He was nineteen. Nineteen. Tell me again how the Hollow are the monsters."*
+1. **Booming Hearth & War Escalation:**
+   - Forge-Warden **Brann Holloway** (Valen's best friend & AF 280 Festival rival) greets Larch and the PC with a rib-cracking bear-hug (Comedy Scene Ch9A `"The Hug"`, `15_COMEDY.md`). Cindervault's colossal smithies run on cooperative **Coalossal** furnace-teams (*Pokédex: burns coal at 2,700°F*) and **Torkoal** steam-bellows.
+   - **Dominar Hrothgar Ashfall** (Sigrun's warlord father, riding a scarred **Hydreigon / Salamence**) storms into Hearthguild Hall demanding **Reshiram's Light Stone** — revealing Ashkaar's Flame Plate tap is secretly powering Meridian's heat-towers in enemy **Isenmar** (`14_WAR_AND_BLESSING.md` War Seed #3)! Brann stands like an anvil and refuses him.
+   - **Sigrun Ashfall's Debut:** Dragon Warden Sigrun lands on her Salamence to mediate between Brann and her father's envoys, appraising you with sharp, honest eyes (*"Smaller than I expected"*).
+2. **The Caldera Crisis (100% Pokémon-Native — Past-Cap `Lv 58–59` vs. Cap `56`!):**
+   - Meridian's geothermal tap spikes while Larch's chillingly amoral former student **Dr. Percival Quent (`MERIDIAN_QUENT`, Lv 57–58)** laughs behind his **Porygon-Z & Magnezone** telemetry probes — AND a Hammer radical tries to clamp a **Plate Splitter** onto the magma conduit!
+   - **Multi-Bar Boss Battle (`Lv 58–59` vs. Cap `56`!):** Calming a magma-maddened **Heatran-echo / Rampaging Magmortar & Coalossal** surge threatening to blow the caldera!
+   - **CHOICE `:ch8_caldera`:** **Help Brother Wick vent with Lake Sallow water** (`:VOLCANIC → :ASHEN_WASTE`, saves lower forge cleanly, chills forges a season) / **Help Quent's dampers** (forges stay lit, Emberfall Bleed grows) / **Shut the tap down by force vs. Quent & Directorate** (hardest fight, earns Dominar Hrothgar's respect!).
+   - **Game Over `GO_LET_THEM_LISTEN` ("Let Them Listen"):** Accept the Hammer zealot's Plate Splitter trigger. *Epitaph: "They listened. There was no one left to tell."*
+   - **CHOICE `:ch8_lightstone`:** Back Brann's Hearthguild / Suggest neutral custody under **Sigrun at Wyrmrest** (seeds `DOMINAR_SWAYED`!) / Support Hrothgar (wounds Brann's trust for Act V).
+   - **Brann's Chestnut Slip:** Tipsy over roasted chestnuts, Brann mutters: *"I reset the Crown's stone myself after the accident ten years back. It was smaller than it should've been..."* Your chest scar throbs once.
 
-**Aftermath.**
-- **Meridian Directorate** officers take Rowan into **Meridian custody**, not the Accord's, under the Mandate, which just passed in the chaos. Marchetti: "Mandate jurisdiction, Sovereign." Valen allows it.
-- Kestrel stares at Rowan's face for a long time. "...It's not her." He doesn't know whether he's relieved. He walks away into the shafts.
-  - If the PC warned him in Ch6: "You said it might not be. I hate that you were right."
-- Juno sits on the Pit's floor in the glass dust. She won't speak to anyone except, if `:ch3_juno_talk` was kind, the PC.
-- **CHOICE `:ch9_rowan_words`:** as Rowan is led away, he looks to the PC. Answer:
-  - "Why?": he says, "Ask the Drowned Crown."
-  - "I'll look after her": he says, "I know. That's why I'm not afraid."
-  - Silence: he says, "You saw what I saw. In the Lowlight. Didn't you?"
+#### GYM 8 — Warden Brann Holloway (`Fire`, Cindervault Forge · `:VOLCANIC` · Cap `56`)
+- **Full 6-Pokémon Master-Smith Team (Cap `56` — LOCKED):**
+  `Torkoal (53)` · `Arcanine (54)` · `Camerupt (54)` · `Ceruledge / Armarouge (55)` · `Magmortar (55)` · **Ace: `Coalossal (56)`**.
+- **Reward:** **Badge 8 — Anvil Seal (unlocks Player Cap `60` for Act III!)**.
 
-  Each sets a small Rowan Bond and colors his tribunal in Ch13.
+---
 
-**Optional thread: cameo sidequest "Two Lucarios" (Garret).** See `design/CAMEOS.md`. In the Ironreach Open's undercard, a gruff stranger with a Lucario asks every pit-fighter about a missing girl named Eden. It's available after the Conclave, in the shafts below the Pit.
+### Part B — ACT II CLIMAX: The Ironreach Warden Conclave (`Nadir`, NO New Gym — Full Reunion Payoff!)
+**Location:** **The Iron Road** (`Ashmarch` 660 → `Ironway` 661 → `Candle Down` 602 → `Long Drop` 672) into **Ironreach** (`:COLOSSEUM`, carved into Aurel-era mine shafts).
 
-**Revelation.** Valen crosses the ruined Pit to the PC, whose shoulder is dusted with glass that isn't hurting them. He looks at the glass, then at the PC.
+1. **Hosted by Your Gym 1 Mentor — Kaito Ren!**
+   - Sovereign **Valen** convenes all **18 Wardens** inside Ironreach's Pit Arena to vote on expanding Meridian's Mandate realm-wide — hosted by **Kaito Ren**, who transferred down from the coastal Proving Ring to hold Nadir's peace!
+   - Kaito's **Riolu** is now bigger, battle-scarred, and greets you warmly — **while Kaito and Brann exchange a quiet, uneasy look the instant Valen walks into the Pit** *(Marrowgate & Crown tension!)*.
+   - **Full Ensemble Reunion & First Sightings:** Dorian, Tamsin (exchanging a breathless smile with Rook!), Marisol, Sahar, Corvin, Brann, Sigrun, Uncle Rowan (right palm bandaged — *"Kettle"* — and ring finger bare — *"Being sized"*), **Odessa Gale** landing her Corviknight skiff on the Pit rim to deliver **Fly** in person, plus first sightings of **Ysolde, Nyx, Celestine, Anja, and selectively-deaf Bastian**!
+   - **War Beat:** Anja and Hrothgar's envoy nearly clash in the gallery while Kassan's envoy quietly pockets both their signatures on **the Elector's Lease**.
+2. **The Ironreach Open & Kestrel (`K4`, Past-Cap `Lv 57–59` vs. Cap `56`!):**
+   - Before the vote, Kaito signs your trio into the pit-fighting bracket as **"TEAM COMPOST"** (Comedy Scene Ch9B `"The Bracket"`, `15_COMEDY.md`). You battle through the bracket to face **Kestrel (`K4`, Lv 57–59)** in the roaring Pit final!
+3. **THE ATTACK & THE UNMASKING (`IRON-1`, `13_CUTSCENES.md`):**
+   *(NO-JOKES ZONE begins!)*
+   - Mid-vote, the Pit lamps snap dark. **Sable** hijacks the arena speakers and rigs a stolen **Plate Splitter** onto the **Fist Plate's** central reliquary!
+   - **Game Over `GO_PULL_THE_NAIL` ("Pull the Nail"):** *(High Hollow Standing only)* Agree to Sable's whisper in the shafts to plant the Splitter inside the Bleed yourself. *Epitaph: "You pulled the nail. The whole house came down."*
+   - **Tag Battle (`PC + Kestrel` vs. `Sable + Hammer/Teo`, Past-Cap `Lv 58–60`!):**
+     - **Delayed Act I Choice Payoff (`:ebb_teo`):** If you covered or talked down **Teo** in Ch4, Teo realizes mid-battle that Sable intends to shatter civilians in the stands — **and turns his own Pokémon straight against Sable!** (Wenlow rushes into the smoke to pull his childhood friend Teo clear!)
+   - **The Mourner Boss (`HOLLOW_MOURNER`, Multi-Bar `Trevenant`, Lv 59–60):** On the upper ring, the Mourner desperately fights *defensively* trying to disarm Sable's Splitter — *"Not now — get BACK!"*
+   - **The Shatter & The Broken Mask:** The Splitter detonates half the Fist Plate's Imprint (`:COLOSSEUM → :BLEED`). A jagged crystal wave races straight toward **Juno** shielding a chalk-girl in the front row. **The Mourner** throws himself and his **Trevenant's** roots in front of Juno — and the shockwave **cracks his ash-bark mask cleanly in two!**
+   - Ten thousand voices drop to absolute silence.
+   - **Kestrel** falls to his knees — *it isn't Morwen.* (If you gently warned him in Ch7: *"You said it might not be. I hate that you were right."*)
+   - **Juno** stares three paces away in total devastation: **"...Uncle Rowan?"**
+   - **CHOICE `:ch9_teo_sable` (Major Act II Choice):** Through the smoke you can reach only one:
+     - **Save pinned Teo (`TEO_SAVED`):** Teo lives (glassed fingers, Wenlow & Marisol eternally grateful); Sable escapes clean, making Kroll harder to expose in Ch13.
+     - **Chase Sable (`IRONREACH_EVIDENCE`):** You tear a Meridian Special Accounts comm-device from Sable's belt (*"Kroll, report"*), proving Meridian's false flag early — **but Teo dies in the Bleed**, shattering Marisol and Wenlow!
+   - Meridian's **Bastiodon & Magnezone** squads lock Rowan into an Imprint-dampening cage under Mandate jurisdiction (`:ch9_rowan_words`).
+   - Sovereign **Valen** walks slowly down into the glowing Bleed crater where **you** stand untouched, glass dust sliding harmlessly off your shoulders:
+     > *"Come to Verdance. There's a seat to fill — and I think you should see what it costs."*
+4. **Optional Cameo Hook:** **Garret ("Two Lucarios", `design/CAMEOS.md`)** opens in the lower Pit shafts after the Conclave.
 
-> *"Come to Verdance. There's a seat to fill — and I think you should see what it costs."*
+### INTERLUDE II — "The Bride Tree" (Playable Flashback as Rowan Ashby)
+- Five days before Ironreach, in Verdance's Heartgarden. You walk as Rowan watering the ever-blooming **Bride Tree** (Aunt Elin), talking gently to his healed **Trevenant** (the Ch1 Phantump), twisting off his **Warden's Ring** to seal inside his Warden's testament for Juno, and folding the ash-bark mask lily-side inward: *"One more. Then I'll find the other way. I promise."*
 
-He leaves. Brann, at his elbow, looks back at the PC with an expression of pure grief.
-
-**Game over `GO_PULL_THE_NAIL` "Pull the Nail".** Available only if Hollow Standing is high. Before the attack, Sable approaches the PC in the shafts: "You can walk in the Bleed. You could plant it where no one else can reach." Accepting leads to the Shatter in full, and Juno is Fixed. Foreshadowing: Wick's Ch7 line ("he wants to carry them home") and Sable's broadcast. *Epitaph: "You pulled the nail. The whole house came down."*
-
-**INTERLUDE II — "The Bride Tree"** (playable as **Rowan**, as a flashback that plays *after* the unmasking).
-- Five days before the Conclave (the Root Road takes that long). Verdance's Heartgarden. The player controls Rowan as he waters the **Bride Tree**.
-- Gentle walk-and-talk with the tree, which is Elin: "The roses are coming in again. They don't stop, love. They never stop."
-- Mini-scene: he shows the healed Phantump from Ch1, now a Trevenant, the bark mask, and the lily he picks from her branches every time.
-- Before the mask, he twists off his Warden's ring and seals it into an envelope with his Warden's testament, addressed to the Sovereign, and leaves it for the Gale Post. ("A mask can't hide a Warden's ring.") This is how the ring and the seat reach Juno in Ch10, and why the Mourner never Mega Evolves.
-- It ends with him folding the mask into his coat, lily-side in: "One more. Then I'll find the other way. I promise." (He walks into the Conclave unmasked, as the Grass Warden, and puts the mask on at Ironreach. Script: `story/27_SCRIPT_CH9.md`.)
-
-**END OF ACT II.** Title card: *III — Fault Lines.*
+**END OF ACT II.** (`pfm_card`: *End of Act II — Imprints* → Act III opens with `Cap 60`!)

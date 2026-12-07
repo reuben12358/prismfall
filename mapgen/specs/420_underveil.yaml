@@ -572,24 +572,6 @@ events:
   at: [68, 36]
   story: ch17
 - type: event
-  name: Directorate pair 1
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  at: [61, 46]
-  story: ch17
-- type: event
-  name: Directorate pair 2
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  at: [62, 46]
-  story: ch17
-- type: event
   name: Citadel door (the Warden is out)
   pages:
   - commands:
@@ -606,5 +588,23 @@ events:
       var: [CH17_STEP, 3]
     through: true
   at: [44, 17]
+  story: ch17
+- type: event
+  name: Directorate pair 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [61, 46]
+  story: ch17
+- type: event
+  name: Directorate pair 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [62, 46]
   story: ch17
 raw: data/raw/420.npy

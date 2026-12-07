@@ -1,242 +1,251 @@
 # Story Bible 04: Act I — The Last Ferry (Prologue + Ch1–5, Gyms 1–4)
 
-> **Tone:** Rejuvenation-warm. Cozy, funny and curious, with the Bleed eerie but *beautiful*. The first real wound comes at the very end (the Lowlight Shatter).
+> **Reboot Lock (2026-12-07 Story Reboot):** Standard Story Mode · **Gyms 1–4** (`Kaito [20] → Dorian [30] → Tamsin [35] → Marisol [40]`) → **Act I Climax at Lumen City (NO Gym 5 yet — Zap Plate Shatters first; Cap `44` unlocked for Act II!)** · **Target Playtime:** ~35–40 hours (main story + companion hangouts + Pokédex-lore sidequests).
+> **Tone:** Warm, wondrous Pokémon adventure (*Pokémon Rejuvenation* / *ATLA* Book 1) brimming with living Pokémon ecology, Pokédex lore, and found-family warmth — with hairline cracks of Bleed dread beneath the surface, until the **Lowlight Shatter** breaks Act I wide open.
+> **World Soul Law:** 100% Pokémon-native threats, moves, Fields, Plates, Synchro-Collars, Plate Splitters, and Pokédex biology — strictly no real-world mundane weaponry anywhere in Velmora.
 > **Conventions:**
-> - **CHOICE** = a named decision. Keys and effects are owned by `story/10_CHOICES_ENDINGS.md`. Suggested keys are in `code`, and Bonds/Standing deltas are indicative.
+> - **CHOICE** = a named decision (`story/10_CHOICES_ENDINGS.md`). Legacy switch/choice keys are preserved alongside reboot labels so downstream scripts stay traceable.
 > - **GO** = a proposed story game over (title / trigger / foreshadowing / epitaph) for the Ledger catalog.
-> - Map and road names follow `design/WORLD.md` and the cartographer's `tools/worldmap/world_data.py`.
-> **Revision 6:** this act carries beats of the Ashkaar–Isenmar War and the Blessing. See `14_WAR_AND_BLESSING.md` (timeline table) for the inserts per chapter; that file wins on conflicts.
-
-> **Revision 7 (comedy):** each chapter here has a scripted funny scene in `15_COMEDY.md` §4 (Ch0–5), plus running gags (§3) and optional kingdom bits (§5). Place each scene where its heading says, and never inside the beats §1 lists as joke-free.
-
-> **Revision 14 (gym order):** Gym 1 is Dorian's Normal gym in Saltmere and Gym 2 is Tamsin's Bug gym in Briarwick. The road runs Ferrow's Landing → west along the coast (the Strand Road) → Saltmere → inland up the Weavers' Road → the Gossamer Wood and Briarwick → north over the Hoar Road through the Rimewood and Frostwick → Ebbmouth. The direct forest road north from the Landing is corded off because the Glasswood has crossed it. Choice keys and switch names keep their old chapter prefixes (`:ch2_tamsin` is a Chapter 3 choice, `:ch3_juno_talk` a Chapter 2 one): IDs never renumber. The work other teams must do is listed in `design/SWAP_GYM1_GYM2.md`.
-
-**How Act I escalates.** Each chapter turns the same question one notch tighter: *what is the land paying for its miracles, and who is billing it?*
-- Ch1 shows the price as wonder: a glass orchard, and a child who can walk into it.
-- Ch2 has the Hollow ask the question out loud, on a stage, to a whole city: "Ask your Warden."
-- Ch3 answers it in miniature, quietly, in one village: a Warden signed, the light is real and so is the glass.
-- Ch4 shows that the answer has a family: a brother in the Hollow, a sister with the badge.
-- Ch5 sends the bill: twelve people Fixed in glass.
+> - Map and road names follow `design/WORLD.md` and `tools/worldmap/world_data.py`.
+> - War & Blessing seeds align with `story/14_WAR_AND_BLESSING.md`; scripted humor aligns with `story/15_COMEDY.md` §4 (never inside No-Jokes Zones).
 
 ---
 
-## PROLOGUE — "The Last Ferry" (the Hallow Strait → Ferrow's Landing)
+## Act I Structural Architecture (Smashing the "City A → City B" Formula)
 
-**Open on black.** A ship's horn. Text: *Spring, AF 300. The Concert of Regions has sealed the borders of Velmora. This is the final civilian crossing.*
-
-**Scene 1: the deck of the *Dovetail* at dusk.**
-- The PC stands at the rail with one bag and their mother's letter. The player can read the letter (Key Item).
-- **Captain Edda Morrow** stomps past: "Don't lean on my rail like that, sprog — you'll — huh." She stares a beat too long. "...Never mind. Mind the gap when we dock."
-- On the horizon, **eighteen colored glows** sit low over the sea. A deckhand: "When I was a lad you could only see the Imprints on a clear night. Now you see 'em through fog."
-- **Aurelian Voss** joins the PC at the rail in a plain coat, holding a chipped Meridian mug. He's warm and self-deprecating, a man coming home from a summit where he begged the Concert to keep Velmora's trade open. "First crossing? Everyone gets quiet when they see the lights."
-- He gives the PC a **Meridian badge case**: "We make them for the League anyway. Call it a welcome from a fellow traveler." This is the telemetry device, so the player must receive it. He also offers a **Meridian Fellowship card** (₽ stipend, Mart discount).
-- **CHOICE `:pro_fellowship`:** accept the Fellowship (+Meridian Standing, more money in Act I) / politely decline (+Voss Bond, because he respects it: "Independent. Good.") / say nothing (he leaves the card on the rail anyway).
-
-**Scene 2: Ferrow's Landing dock.**
-- A brand-new Meridian **customs gate** stands beside the old bronze Accord plaque ("Eighteen in Concord, One in Keeping").
-- Every passenger is scanned and gets a colored tint bar. The PC's reads blank: `NULL`.
-- The technician (**Calla Wren**) frowns and rescans. Same result.
-- Voss, smoothly: "Faulty unit. These things hate sea air. Let them through, Calla." He glances back once. (Players who look closely will see Calla photograph the screen.)
-- **Game over `GO_HOMEWARD` "Homeward".** Trigger: at the dock, the PC tells Edda they want to go back. Foreshadowing: Edda asks twice, "Last chance, sprog. Once I cast off, that's it." The ferry leaves. *Epitaph: "You went home. The lights went out one by one, and you watched them from the other shore."* (A Rejuvenation-style joke game over in the first five minutes. It teaches players that GOs exist and are recorded.)
+1. **Rotating Traveling Crew (Never Frozen in One Town):**
+   - **Prologue – Ch2:** **PC + Juno Hale**, with **Kestrel Vane** shadowing and racing ahead on the road, **Professor Imelda Larch** checking in by Gale Post, and **Kaito Ren** acting as your Day-1 Dojo mentor before transferring to Nadir's Ironreach Pit.
+   - **Ch3 – Ch5:** After the Briarwick crisis, **Tamsin Loom** packs her travel satchel and **joins PC + Juno on the road** to Ebbmouth and Lumen City's Gala!
+2. **80-to-180-Hour Delayed Domino Seeds Planted in Act I:**
+   - **Kaito Ren (Gym 1, Cap `20`):** Begins as your warm, honorable Day-1 Fighting mentor — his **Riolu's** Aura-flinch at iron gates and his **Sawk's** silent door-watch plant the **Marrowgate (AF 285)** secret that detonates 80 hours later in Act III (Ch13), AND sets up his **Lv 95 full-veteran Mega Lucario + Sawk** redemption rematch at the Festival of Champions (Ch20)!
+   - **Wenlow (Ch4 Debut):** Corvin's future apprentice debuts 100 hours early on Ebbmouth's docks as **Teo Reyes's** sunny, bandage-carrying childhood friend — so players fall in love with him long before his heartbreaking Act IV Sump Raid sacrifice (Ch16).
+   - **Rook ↔ Tamsin (Ch5 Spark):** Superstar influencer **Rook Calder** and blunt, anxious weaver **Tamsin Loom** collide on camera in Lumen City, igniting the game's warmest Acts II–V slow-burn romance.
+   - **Gym-less Act I Climax (Ch5):** You reach glittering **Lumen City** expecting Gym 5 — instead, the **Zap Plate Shatters first**, **Dex** is crystallized mid-sentence with his **Yamper** curled at his shoes, Rook breaks on live stream, and **Gym 5 waits until Act II (Ch6)** in a darkened city!
+3. **Escalation Spine:**
+   - **Prologue / Ch1:** Wonder & promise — an honest Dojo mentor, a glass orchard, and a child the Bleed cannot burn.
+   - **Ch2:** The challenge goes public — the Hollow step onto Saltmere's stage and shout *"Ask your Warden!"*
+   - **Ch3:** The answer in miniature — a tired nineteen-year-old Warden signed a Meridian contract to save her village, and the glass followed the wire.
+   - **Ch4:** The cost has a family — a Hollow brother, a Warden sister, and a river forced to stop breathing.
+   - **Ch5:** The bill comes due — twelve people Fixed in amber glass, and a city plunged into the dark.
 
 ---
 
-## CHAPTER 1 — "Tidewatch" (Ferrow's Landing, the Ferrymen's Mile, Windfall Row)
+## PROLOGUE — "The Last Ferry" (`Hallow Strait → Ferrow's Landing`, Lv 1–8)
 
-**Beats:**
-1. **Ferrow's Landing.** Tarred stilt-houses, drying kelp, gulls. Juno's parents, Wenna and Coll Hale, run a bramble-tart stall and adopt the PC on sight ("You're the Larch kid? Eat this. You're too thin.").
-   - Children skip rope to the **counting rhyme** (01_WORLD_LORE §10). This is the first time players hear it.
-   - The PC can collect the **Old Rod** from a fisherman.
-   - The Festival poster on the quay shows the Sovereign's Crown with a tiny dark fleck in its stone. "Probably a printing fault." (Crown seed 1 of 3.)
-2. **Tidewatch Station.** Professor **Imelda Larch** reads Ines's letter, sets it down very carefully, and pours two cups of kelp tea. "Your mother was the bravest coward I ever knew. Drink. It's disgusting." She doesn't explain. She takes the PC to the **Wayfarer Sanctuary**.
-3. **Starter selection.** Any Gen 1–9 starter (SPINE). **Juno Hale** bounces in: Larch's assistant, cheerful, chatty, never not mid-plant-fact. She wears a tilted wreath and a long trailing veil of white-and-pink blossoms from her aunt's Bride Tree, which have never once wilted, over an outgrown flower-girl dress with the hem let down, gardening gloves and a satchel of seed packets. (SPINE Revision 12, Ever-Bloom: the costume carries the sadness, and Juno doesn't.) She picks the starter *weak* to the PC's ("It was looking at me. Also, underdogs.").
-4. **Kestrel crashes the ceremony.** He has been sleeping in the Sanctuary's loft because his grandmother kicked him out again. He grabs the counter-starter: "Fair fights are for people who can afford to lose." Larch lets him take it with a look that says she has history with this family.
-   - **K1** (lv 6), at the Sanctuary gate. Afterward, Kestrel: "You came in on the last ferry? Great. Velmora's sinking and they're still letting tourists on."
-5. **Rowan Ashby visits.** Juno's Uncle Rowan, the Grass Warden, has come down from Verdance to collect seed stock. He's gentle and funny, with soil under his nails. He came "round by Saltmere: the forest road's glass now, and they're putting the Pageant on early this year. Lot of fuss over a play." (Fair clue: the Mourner hijacks that Pageant in Ch2.) He shows Juno and the PC a sickly **Phantump** he rescued "from the Glasswood up past Briarwick. It was sitting in a tree that had turned to glass, crying." (Clue: the Mourner's ace is Trevenant.)
-   - He tells Juno about larches: "Everything that grows must be allowed to die, Juno. That's not sad. That's what makes room." He touches one of the blossoms in her wreath as he says it, very lightly, the way you'd touch someone's hand.
-   - Of his wife: "She'd have liked you." He's talking to the PC, and it lands oddly.
-6. **The Ferrymen's Mile → Windfall Row → the Glassed Orchard** (map 522, `:BLEED`, mandatory tutorial).
-   - The Hales' neighbor's apple orchard turned to glass last winter. Glass apples chime in the wind.
-   - Juno stops at the **Bleed Veil**: "My skin's burning. I can't — how are you *doing* that?"
-   - The PC walks through. Inside, a Bleed-maddened Pokémon (a glassed Wurmple swarm leader) calms when the PC approaches. This is the first demonstration of Harmony.
-   - The PC retrieves the farm's lost Skwovet for a reward.
-   - Larch, waiting at the edge with a notebook, says very quietly: "Well. That's that, then." She records the first **Field Notes** entry (`:BLEED`).
-   - **Game over `GO_ORCHARD` "Two in the Orchard".** Trigger: Juno asks "Can you pull me through? Just for a second?" and the PC says yes. Foreshadowing: the burning line, plus Larch's earlier warning, "Never take a tinted person past a Veil. Never." Juno's hand glasses in yours. *Epitaph: "She trusted you. That was the whole problem."*
-   - On Windfall Row the Accord has corded off the old forest road north into the Gossamer Wood: the Glasswood is across it, a mile in. Briarwick, four hours away by that road, is now two days away by the coast. (This sets up why Saltmere comes first.)
-7. **Evening.** Hesper Vane's lighthouse. The old woman shouts at Kestrel from the gallery while the PC passes below. She sees the PC and drops her lamp-rag. Inside the lighthouse door, visible if the PC knocks, hangs a **cracked mirror** Hesper refuses to replace: "Leave it. It shows the truth crooked, same as everything." (A Ruin Route seed: it is the last image of `END_REFLECTION`.)
+**Open on black.** A foghorn rolls across cold water. Text: *Spring, AF 300. The Concert of Regions has sealed the borders of Velmora. This is the final civilian crossing.*
 
-**Cliffhanger:** Larch, at night, writes in her journal (a short cutscene): *"Subject reads NULL. Second such reading in my life. The first was in Crownhaven, AF 290. God help us, Ines."* Fade.
+### Scene 1: Deck of the *Dovetail* at Dusk
+- **Pokédex Ecology:** A pod of wild **Lapras** (*Pokédex: understands human speech and guides ships through heavy fog with gentle song*) swims alongside **Captain Edda Morrow's** hull, humming through the mist as the *Dovetail* approaches Velmora.
+- The PC stands at the rail with one travel bag and their late mother **Ines's Letter** (Key Item): *"Don't let anyone scan you. Don't go to Crownhaven. Find Imelda at Tidewatch."*
+- **Captain Edda Morrow** stomps past (Comedy Scene Ch0 `"Do Not Lean"`, `15_COMEDY.md`): stares a beat too long at the PC's face (*"Don't lean on my rail like that, sprog — you'll — huh. ...Never mind."* — she smuggled five-year-old you *out* of Velmora ten years ago on Morwen Vane's night ferry!).
+- On the horizon, **eighteen colored glows** sit low over the sea. A deckhand murmurs: *"When I was a lad you could only see the Imprints on a clear night. Now you see 'em through fog."*
+- **Aurelian Voss** joins the PC at the rail in a plain wool coat, sipping tea from a chipped linesman's mug. Warm, understated, returning from a Concert summit where he argued to keep Velmora's ports open: *"First crossing? Everyone gets quiet when they see the lights."*
+- He gifts the PC a gleaming **Meridian Badge Case**: *"Somebody should be kind to you on a day like this. We make them for the League anyway."* **(Hidden Hook:** lined with a Lattice-glass telemetry sliver that silently maps your Legend-shard resonance every time a Plate seals a badge — paid off in Ch14 & Ch17!) He also offers a **Meridian Fellowship card** (₽ stipend & Mart discount).
+- **CHOICE `:pro_fellowship`:** Accept the Fellowship (+Meridian Standing, Act I stipend) / Politely decline (+Voss Bond: *"Independent. Good."*) / Say nothing (he leaves the card on the rail).
 
----
+### Scene 2: Ferrow's Landing Dock
+- Beside the weathered bronze Accord plaque (*"Eighteen in Concord, One in Keeping"*) stands a brand-new Meridian **Porygon-linked Imprint Scanner**.
+- Every passenger walks through and displays a soft Plate-tint bar. When the PC steps through, the Porygon relay emits a high-pitched static shriek and prints blank white: **`NULL`**.
+- Technician **Calla Wren** frowns and rescans — identical `NULL` readout.
+- Voss steps smoothly between Calla and the screen: *"Faulty Porygon buffer. Sea salt ruins the calibration. Let them through, Calla."* He glances back once with quiet, razor-sharp interest. *(Observant players catch Calla snapping a discreet photo of the `NULL` screen.)*
+- **Game Over `GO_HOMEWARD` ("Homeward"):** Trigger: tell Edda on the dock you want to turn around and go home. Foreshadowing: Edda asks twice (*"Last chance, sprog. Once I cast off, that's it."*). *Epitaph: "You went home. The lights went out one by one, and you watched them from the other shore."*
 
-## CHAPTER 2 — "Curtain Call" (the Strand Road → Saltmere, Gym 1; J1)
-
-**Location:** **the Strand Road** west along the chalk coast: the Ferrymen's Mile (520), **Lacecliff Walk** (527) and **Marram Down** (528), both `:BEACH`. Then **Saltmere** (Elowen's free port): the promenade (140), the Harbour & Breakwater (146), the Old Town (147), the **Pell Playhouse** (Gym 1, 150/154, `:GRAND_STAGE`) and the **Lantern Theatre** (145).
-
-**Why this chapter comes first.** It is the hook. The player has just learned they're strange (Ch1). Now they learn the realm is arguing about the very thing that makes them strange, and that the argument has a masked face. The Hollow arrive as theater: a voice, a question, a mask. Ch3 turns the question into a person.
-
-**The road.** The PC spends the night at the Hale Farmhouse (Wenna won't hear otherwise, and the Hale Bell guard won't let anyone onto the Strand Road before first light). In the morning Larch walks in to breakfast and sees the PC off: "Saltmere's first. The forest road's corded off, so you go round by the coast. The Warden's Dorian Pell. He'll call you 'darling' and mean it about a third of the time." Juno comes too: her mother has promised forty bramble tarts to the Pageant crowd, and Juno has wanted to see the Pageant since she was six.
-- At the Hale Bell an Accord guard waves the PC through the quarantine line. Challengers pass, which is older law than the quarantine. His partner mutters that "the null one from the dock" is to be let through "whatever happens", by order of a white seal from Crownhaven. (Valen's people are already watching.)
-- A hay-cart driver: "Used to take me four hours to Briarwick. Now the forest road's all glass and I go round by Saltmere. Two days. Glass doesn't pay my horse."
-- On Marram Down, the Pageant's travelling players are camped in their wagons, rehearsing the companion piece in the dunes. A half-buried theater barge hides the **Prompter's Box** (optional): the prompter's script, which hints at how the Grand Stage works, with one page the Accord cut in AF 140 (a seed for the Loyal Three lie).
-- The first view of the free port is from the Saltmere Beacon: a white town on a salt lake, every second building a theater.
-
-**Arrival.** Saltmere is salt-caramel stalls, lamplit promenades and a breakwater where the Queen's tax-barges are turned back by tradition. Show it on arrival: an Elowen barge rows in, the whole breakwater stands up and boos, and the barge rows away. The man conducting the booing with a silver-topped cane is **Dorian Pell**, Warden of Saltmere.
-- The Blank Plate makes Saltmere *ordinary*: nothing strange ever happens here, and the Bleed has never touched it, so the city makes its own miracles on stage. In a Festival year the **Pageant of the Prismfall** (the official myth, "a gift of love from the Original One") opens in spring and plays through Fallmorn. This year's companion piece is **"The Loyal Three"**: three faithful hounds drive the Gossamer Ogre from the wood.
-- Saltmere keeps its own oil lamps along the promenade. They're part of the set, Dorian says, and Meridian may not have them.
-- In the Lantern Theatre's prop room, the Accord's Pageant Office has sent new drawings for the Crown prop. The stone is smaller this year, and nobody says why. (Crown seed 2 of 3, between Ch1's "printing fault" and Ch3's chapel mural.)
-
-**J1.** On the promenade green, before the PC's first gym, Juno challenges them to a cheerful spar (**J1**, on `:MEADOW`): "I want to know if I'm any good before you go in there. I want to know if *you* are." Win or lose, she promises to be the loudest person in the house.
-
-**Gym 1 (`:GRAND_STAGE`), a single battle: "the house loves a show".** The Pell Playhouse is a simple, handsome theater: the lobby, the aisle between the velvet seats, three actors who step out of the rows to battle, and one gentle interaction at the end, the curtain rope that flies the house curtain out (GYM_PUZZLES Gym 1). Grand Stage is the PC's first gym field, and it teaches itself: the audience cheers flashy moves, and the cheer lifts the next one. Juno, in the stalls with a cone of salt-caramel, is part of the audience. **Dorian** in velvet: "Enter, stage left, our brave challenger! Your first Warden, your first field, your first audience." His ace is **Meloetta**, the Playhouse's wandering musical muse: she sings in Aria Forme and leaps into Pirouette Forme mid-curtain-call (holding back to Act One standards for a first-badge challenger), with Smeargle, Chatot, Hisuian Zorua, Ditto and Kecleon (still changing "costume" with each type) in support.
-- On victory he awards the **Footlight Badge**, and the badge case **hums** faintly the first time a badge goes in: one clear note. (Seed.) Juno: "Ooh, is it supposed to do that?" Dorian has lived his whole life in the one city where nothing does anything: "Darling, in Saltmere nothing is supposed to do *anything*. ...Do it again." It doesn't.
-- After the battle, his troupe gives the PC the gift **Eevee "Understudy"** ("forty auditions, never cast — you came off the ferry without a color and this one hasn't picked one either: you two are a matched set"). That afternoon at the Lantern Theatre it is cast in "The Loyal Three" as Tree Number Three and cut for pacing (comedy scene, 15_COMEDY Ch2). At the same rehearsal a costumier asks Juno which play her blossoms are from, and Juno explains, cheerfully, that they're her aunt.
-
-**The breakwater.** At sunset, before opening night, the PC and Juno sit on the end of the breakwater eating salt-caramel. This is a quiet friendship scene, and it should be a breather.
-- Juno tells the PC about her blossoms: Aunt Elin, Fixed into the Bride Tree when Juno was three, in permanent bloom ever since. Juno kept wearing the flowers from the wedding, and they've never wilted. "Uncle Rowan says that's the problem. I don't know what he means." (Three hours later, the Mourner says it to a whole theater.)
-- **CHOICE `:ch3_juno_talk`:** tell Juno about the NULL scan (Juno Bond up. She promises to keep it secret, and she does) / deflect / say nothing.
-
-**The Pageant.** The PC attends opening night with Juno and Dorian.
-- The companion piece plays first. Three actors in hound masks chase a sad-masked, bark-faced Ogre off a painted wood while the children in the gallery boo.
-- Mid-performance, the stage lights go **grey**. A child: "Is that the Ogre? He's early!" The **Mourner** steps out of the painted backdrop of the Plates falling. Ash-bark mask, single white lily, doubled voice:
-  > *"Three hundred years of pageantry. Ask your Warden why nothing in Verdance ever rots. Ask your Sovereign why the old capital is underwater. Ask why the Loyal Three wore poison on their collars. Let the land grieve."*
-- At "nothing in Verdance ever rots", Juno's hand goes to her wreath.
-- Bereaved grunts drop Hollow Ring banners from the flies. One of them, a grey-cowled woman with a weaver's shears, cuts the curtain ropes very neatly, and the curtain comes down on the cast without touching a soul. (Thistle; the PC meets her in Ch3.) The crowd panics, and the PC fights two grunts at once.
-- The Mourner looks straight at the PC across the theater and goes **still**. "...You." Then he's gone in a burst of Cotton Spore.
-- Juno, shaken: "He sounded sad. Isn't that weird? I thought he'd sound evil."
-- **First meeting with the Eevee Octave.** The Prism Choir's touring chorus sings the Pageant's hymns. It includes **the Eevee Octave**, eight Glassfall orphans each partnered with an Eevee-line Pokémon. Their leader **Vesper Lindqvist** (24, gentle, devout) finds the PC backstage after the panic and kneels to Understudy: "It hasn't decided which Imprint it belongs to yet. Neither have you, I think." Optional battle vs Vesper's Eevee and Lyra's Eevee (double; Lyra is the Octave's Elowen singer, going home to Briarwick). Encounter 1 of 3. Afterwards Vesper asks the PC to look in on the eight singers as their road goes through the kingdoms (SPINE Rev 19: the Eevee Octave quest line, `design/EEVEE_OCTAVE.md`). Carol, the eighth, never leaves Crownhaven.
-
-**Aftermath and revelation.**
-- Dorian, rattled and pale, pulls the PC into his dressing room and presses a yellowed page into their hands: the **prologue of "The Gilded King"** (Key Item). "Ansel Crewe wrote that in AF 52. They hanged him for it. I've never staged it. I'm a coward with excellent diction." The page includes the line: *"If heaven will not kneel, we'll build a chain."* Why the PC? "Out of a whole theater, he looked at you. I've been looked at by audiences for forty years, darling. I know when someone's found the person they came for."
-- **Kestrel** is outside the theater, white-faced. He heard the Mourner's voice. "That's — the way she talks — no. *No.*" He runs north, out of the North Gate toward the Gossamer. This sets up the "Mourner = Morwen" rumor, and his hunt (K2, Ch4).
-- Dorian, sending the PC on: "Your next Warden is Tamsin Loom, up the Weavers' Road in Briarwick. She inherited the seat in spring and hasn't slept since. Be kind. She'll apologize to you for losing. Let her." Juno decides she's coming too: Uncle Rowan wants silk-moth eggs, and she's not letting the PC walk into the Gossamer alone "after THAT".
-
-**Cliffhanger:** An Elowen herald posts a royal notice on the free port's charter stone. Queen Maelis "notes with grief" the Hollow outrage in *her* free port, "where the Crown's protection was refused". Dorian rips it down in one long tear. "*Her* free port." The North Gate opens.
+### Scene 3: Tidewatch Station, Hale's Bramble & The First Bleed Miracle
+- **Ferrow's Landing:** Tarred stilt-houses, drying kelp, laughing gulls, children skipping rope to the **Eighteen-Plate Counting Rhyme** (`01_WORLD_LORE`). Old Rod from the pier angler; Festival poster showing the Sovereign's Crown with a tiny dark fleck (*"printing fault"* — Crown Seed 1/3).
+- **Tidewatch Station (`Professor Imelda Larch`):** Larch reads Ines's letter, sets it down with trembling precision, and pours two mugs of infamous kelp tea (*"Your mother was the bravest coward I ever knew. Drink. It's disgusting."*). She leads you into the **Wayfarer Sanctuary**, housing all Gen 1–9 starters sent by overseas professors studying why foreign-born Pokémon resist Velmora's Imprints.
+  - **Juno Hale** bursts in wearing her tilted **Ever-Bloom blossom wreath** and trailing veil from her Aunt Elin's Bride Tree (flowers that have never once wilted), gardening gloves, and seed satchel. She picks the starter weak to yours: *"Somebody should give the underdog a chance!"*
+  - **Kestrel Vane** drops down from the Sanctuary loft wearing his late mother **Morwen's** too-big black coat. He unconsciously taps two fingers over his sternum — the exact spot of your star-shaped scar — and grabs the counter-starter: *"Fair fights are for people with a safety net."*
+  - **Rival Battle `K1` (Lv 5–6, Sanctuary Gate):** Starter spar. Afterward: *"You came in on the last ferry? Great. Velmora's sinking and they're still letting tourists on."*
+- **Dinner at Hale's Bramble & Uncle Rowan:** Juno's warm berry-farmer parents (**Wenna & Coll Hale**) feed you bramble tarts like family. **Uncle Rowan Ashby** (Grass Warden of Verdance) visits with soil under his nails and a shy, shivering **Phantump** (*Pokédex: a stump inhabited by a lost forest spirit* — Act I fair clue to the Mourner's Trevenant!) rescued from the Glasswood. He touches one of Juno's never-wilting blossoms lightly: *"Everything that grows must be allowed to die, Juno. That's not sad. That's what makes room."*
+- **Windfall Row & The Glassed Orchard (Map 522, `:BLEED` Tutorial):**
+  - Outside the orchard, a **Bleed-static pocket** has crystallized the neighbor's apple trees into chiming glass and driven a wild **Shinx / Houndour** (and a Skwovet's branch-nest) into crystalline panic.
+  - Juno recoils at the Bleed Veil (*"My skin's burning — how are you doing that?!"*). **You walk calmly inside**, lay your bare palm against the panicked Pokémon, and its crystalline tremor settles into quiet breathing. Larch stares from the edge in dead silence, logging the first **Field Notes (`:BLEED`)** entry.
+  - **Game Over `GO_ORCHARD` ("Two in the Orchard"):** Trigger: say yes when Juno asks you to pull her through the Veil. Foreshadowing: Larch's explicit warning (*"Never take a tinted person past a Veil. Never."*). *Epitaph: "She trusted you. That was the whole problem."*
+  - **Comedy Beat (Ch1 `"Lecture One"`):** Larch's first scolding & Juno christening the trio **"Team Compost"** (`15_COMEDY.md`).
+- **Hesper Vane's Lighthouse (Evening):** Passing below the cliff, old **Hesper Vane** spots the PC and drops her oil-rag in shock. Inside hangs a **cracked mirror** she refuses to replace (*"Shows the truth crooked, same as everything"*).
+- **Prologue Cliffhanger:** Larch writes by lamplight: *"Subject reads NULL. Second such reading in my life. The first was in Crownhaven, AF 290. God help us, Ines."*
 
 ---
 
-## CHAPTER 3 — "The Weaver's Debt" (the Weavers' Road → Briarwick, Gym 2)
+## CHAPTER 1 — "The Weight of a Seal" (`Ferrow's Coast → Accord Proving Ring`, Gym 1 · Cap `20`)
 
-**Location:** **the Weavers' Road** inland from Saltmere's North Gate: **the Grey Saltings** (541, `:BEACH`, with Brinecut Mine), **the Dyers' Ford** (552), **Thistledown Lea** (540, with Thistledown Manor 546/547, the haunted house), then **Gossamer Wood** (524, `:SILKWOOD`) and **Briarwick**. After the gym: the **Gossamer Deepwood** (525) and the Glasswood's heart, **Cocoonfall Hollow** (548, `:BLEED`).
+**Location:** **Ferrow's Coast** (`Ferrymen's Mile` 520 → `Cliffwatch Steps` → **Accord Proving Ring** coastal Dojo). *(Note: the direct inland road north to Briarwick is corded off by the creeping Glasswood, funneling challengers first to the Accord's coastal Proving Ring and then west along the Strand Road to Saltmere!)*
+**Traveling Crew:** **PC + Juno** (with **Kestrel** racing ahead up the cliff stairs, determined to earn his first seal before you).
 
-**Why this chapter comes second.** Ch2 asked "Ask your Warden" in front of a thousand people. Ch3 is the same question asked of one tired nineteen-year-old in a loft, with no audience at all. The Hollow stop being a voice and become a grieving weaver with a pair of shears, and Meridian shows its double edge for the first time: the free light is real, and so is the glass.
+### Key Story Beats & Pokédex Lore
+1. **Pokémon-World Conflict — The First Synchro-Collar:**
+   - Along the cliff path, a **Meridian Lattice survey crew** tries to clear wild **Mankey** and **Gossifleur** nests using an early **Synchro-Collar** clamped around a visibly distressed **Machoke**, forcing it to shatter rock terraces against its will.
+   - Out of the coastal sea-mist walks **Warden Kaito Ren** — ex-Wardguard Captain, wrapped knuckles, quiet steel. He steps directly between the trembling Machoke and the nests, lays a calm hand on the Machoke's forearm, and shuts the Meridian foreman down in six quiet words: *"Take that iron off him. Now."* The foreman backs off immediately. You see at once why every rookie in Velmora idolizes Kaito.
+2. **80-Hour Delayed Pokédex Lore Seed (`Marrowgate`, Act III Ch13!):**
+   - Around the Proving Ring's tea-porch, young trainees whisper two habits of Kaito's partners:
+     - His veteran **Sawk** (*Pokédex: ties its black belt tightly to focus its spirit; trains alone without rest*) stands motionless watch outside Kaito's bedroom door every single night.
+     - His young **Riolu** (*Pokédex: senses Aura ripples of fear, sorrow, and distress from afar*) refuses to sleep inside any room with an iron latch and **flinches violently** whenever heavy iron gates slam shut. Nobody dares ask Kaito why.
+3. **Sidequest & Bonding Beats:**
+   - **Pokédex Ecology Sidequest — *The Uncollared Fist*:** Help Kaito's Dojo apprentices soothe the displaced Mankey troop and return a fallen Gossifleur pollen-nest to the upper bluff (rewards Black Belt / early Fighting-friendly TMs & deepens Kaito's mentorship bond).
+   - **Juno & Kestrel Spar Tension:** Kestrel exits the Dojo ahead of you with a bruised jaw and a glittering Badge 1, muttering that Kaito *"held back on me and still nearly broke my jaw."* Juno tries to hand him a Pecha tart; he swats the offer aside, then pockets it when he thinks she isn't looking.
 
-**The road in.** This is the road Briarwick's cloth comes down. Salt marsh first, then the dyers' river running red, blue and yellow in three bands below the dye-works, then the dead House Thistledown's unmown meadows, then silk.
-- A line of orange Meridian survey flags follows the road up into the wood: "Survey line for the new Lattice. Straight through to the wood. Trees aren't in the plan, but trees rarely are." Juno, at the first flag, quieter than she was two days ago: "These go right toward the Glasswood. That's... probably fine?"
-- The **Brinecut** salt miner gives the PC TM98 Rock Smash on sight of Dorian's badge. The rocks can be smashed from the second badge on.
-- In the Gossamer Wood, the Bug Catcher twins Mo and Jo fight as a pair: a preview of what Briarwick's Warden will do.
+### GYM 1 — Warden Kaito Ren (`Fighting`, Simple Sunlit Dojo · `:COLOSSEUM` Rookie Ring · Cap `20`)
+- **Design Purpose (100% Starter-Neutral Opener):** Pure Fighting is **100% neutral offensively and defensively** into Grass, Fire, and Water starters — welcoming, honest, and teaching battle tempo (`"Stand up. Again."`).
+- **Signature In-Engine Advanced Animation (`KAI-1`, storyboarded in `13_CUTSCENES.md`):** **"Zero Seals — The 5-Ball Veteran Swap."**
+  1. You step onto the sunlit cedar floor. All **six of Kaito's veteran titans** stand lined behind him (**Machamp, Conkeldurr, Hawlucha, Mienshao, Breloom, Sawk**).
+  2. Kaito glances down at your empty Meridian badge case (`0` badges) and nods with quiet respect: *"Zero seals. You don't temper new iron under a master's hammer."*
+  3. **Choreographed Recall & Swap:** Five crisp crimson recall beams snap `Machamp`, `Conkeldurr`, `Hawlucha`, `Mienshao`, and `Breloom` back into their Poké Balls; Kaito clips them behind his obi and fans five fresh rookie balls forward in one fluid sweep — releasing his **5 young Dojo trainees** onto the mat!
+  4. **The Ace Stays Unaffected:** His veteran **Sawk** refuses to step back. It steps onto the chalk line, yanks its black belt tight with a sharp crack (*Sturdy* aura flaring!), and stares straight at you. Kaito smiles faintly: *"Sawk stays. He wants to see if you stand back up when he hits you."*
+- **Full 6-Pokémon Team (Cap `20` — LOCKED):**
+  `Tyrogue (17)` · `Mankey (17)` · `Riolu (18)` · `Pawmo (18, Iron Fist)` · `Combusken (19, Speed Boost)` · **Ace: `Sawk (20, Sturdy)`**.
+- **Reward:** **Badge 1 — Promise Seal (unlocks Player Cap `30`!)** — the first time a badge clicks into Voss's badge case, it emits **one clear, resonant glass note**.
 
-**Optional set piece: Thistledown Manor** (comic haunted house, on the Lea's hill). The dead **Thistledown Players**, a ghost acting family, are still rehearsing *Hamlet-but-with-Pokémon*. Two days after a pageant that was stopped mid-scene, here is a company that never let anything stop the show. The PC must "play a role" in three scenes (choose lines; wrong choices start ghost battles). Reward: Spell Tag and a Litwick. The Manor's matriarch-ghost wants the PC to stay for the second act.
-- **Game over `GO_CURTAIN_CALL` "Curtain Call".** Trigger: accept her offer to "join the company forever". Foreshadowing: the butler-ghost mouths *don't* behind her. *Epitaph: "Your notices were excellent. The run has not closed. It never will."*
-
-**Arrival.** Briarwick is a weaving village lashed between trees, with looms clacking and silk drying like flags. There is a **shrine to the Loyal Three**, the same story the Pageant told, carved in stone, and someone has left a honey bun in front of the Ogre, not the hounds. Children wear carved **ogre masks** at Fallmorn, and every mask has the same sad face the PC saw step out of a painted backdrop in Saltmere. (Seed for Elowen's legendary arc: the Hollow's masks are the Ogre's.) There is also a Meridian **survey line** of orange flags marching east, toward a half-built Lattice pylon.
-- A youngster: a boy in a too-big black coat came through yesterday asking about masks, bought a honey-silk bun and was rude about it. (Kestrel, a day ahead and hunting.)
-
-**Conflict.**
-- The silk-moths are dying. The Glasswood, a crystallizing Bleed, is creeping toward the groves, and it is creeping fastest along the Lattice line.
-- Warden **Tamsin Loom** (19, anxious, a measuring tape around her neck) is overwhelmed. She is polite, apologetic and lying about something.
-- **The first Hollow sabotage.** Somebody is cutting the survey flags at night, and the cuts are very clean: a weaver's shears. The PC catches the saboteurs at the pylon base. This is the **first admin battle: Pallbearer Thistle** (`HOLLOW_THISTLE`), a grieving ex-weaver, and she is the woman who cut the Lantern Theatre's curtain ropes. In Saltmere the Mourner told a theater to ask its Warden. Thistle tells the PC which question: "Lowmarsh had looms too. Ask your Warden what she signed."
-- On the way out, a wandering old woman at the Loyal Three shrine (actually **Celestine**, in disguise, unnamed) sings: *"Three loyal hounds and an ogre so bold — but who was the thief, when the story was told?"* After the Mourner's "poison on their collars", this is the second voice saying the pageant has it backwards. (A seed for Elowen's legendary arc and for Celestine's Act V reveal.)
-
-**Gym 2 (`:SILKWOOD`), a double battle: "a thread holds because it's twisted with others."** The Loomhouse is the first real puzzle, and still a friendly one (GYM_PUZZLES Gym 2, SPINE Revision 19): above Granny Loom's looms, the gym is the hollow of Briarwick's elder, strung by Tamsin's Bugs with web trampolines. Taut webs throw you, sticky webs hold you, and two Joltik flip whole strands. Tamsin fights two at a time, because a thread on its own is just string. She battles with nervous fury: "We spun this whole hollow together, the Bugs and me. Don't you dare tear it." Her ace is the Leavanny line.
-- On victory she awards the **Weft Badge**, and the badge case answers with a **second note**, in tune with the first. Juno: "It's doing a *chord*." Tamsin: "I don't think they do that. ...Do they do that?" (Each badge adds a tone. Rook films the fourth.)
-
-**Aftermath and revelation.** Thistle's accusation sticks. Tamsin confesses to the PC in the loom-loft: Briarwick is bankrupt, and she signed the Lattice contract alone. The free light works, and the looms ran till midnight for a week. The Lattice is also feeding the Glasswood.
-- **CHOICE `:ch2_tamsin`:**
-  - **Expose her publicly** at the village meeting. Village trust is shaken and the contract is torn up. The Hollow and Accord gain Standing, and Meridian loses some.
-  - **Help her confess herself.** The slow route: she renegotiates the contract, and Meridian keeps a smaller pylon. She never forgets who stood next to her.
-  - **Keep her secret.** Meridian Standing goes up. The pylon keeps draining Briarwick, Thistle's cell comes back angrier in Ch10 ("You *knew*"), and in Act V Tamsin can't afford to release her Plate (her Consent condition).
-  - Every branch leads to the same next beat.
-- **Boss battle, "The Glass Matriarch" (multi-bar, Rejuvenation-style).** The Briarwick Cutter will now give the PC Cut ("Saltmere's badge is a theater ticket. Ours is a badge."). Past a Cut tree in the Gossamer Wood, through the Deepwood, lies **Cocoonfall Hollow**, where a giant glassed **Galvantula** has woven a nest of crystal silk at the Bleed's heart. Tamsin can't cross the Veil, so she gives the PC her grandmother's shuttle "for luck". Defeating the Matriarch slows the Glasswood's spread (map state change: the Hollow's edge recedes on return in Ch10, and the corded forest road back to Windfall Row opens as a shortcut home). The PC's presence calms the nest's Pokémon afterward.
-- **CHOICE `:ch2_matriarch`:** the beaten Matriarch thrashes in the silk-moth grove, shedding crystal.
-  - **Soothe:** stay with it all night. It calms at dawn, but half the grove crystallizes (Harmony).
-  - **Silence:** press your hand to it, and the Imprint drains out of it like water down a drain. The grove is saved, and the Matriarch is left hollow and dull-eyed (Ruin −2). Tamsin, seeing it: "Oh. Oh, that's — thank you. I think."
-  - This is the player's first lesson: the efficient choice is the Ruin one.
-
-**Optional thread: cameo sidequest "Lost in the Gossamer" (Shelly).** See `design/CAMEOS.md`. After Gym 2, a pink-haired stranger is stuck in the Gossamer Deepwood, apologizing to the Bug Pokémon. It's the first cameo, and it teaches players that the Glass leaks.
-
-**Cliffhanger:** A Festival poster in Briarwick's square shows the Crown. Its stone is drawn with a tiny chip missing, and someone has circled it in charcoal. The old mural in the chapel shows it whole: "It's painted *before*," says the chaplain. A child: "Mum says the Crown got hurt once. How do you hurt a crown?" The PC's hand moves, unprompted, to their chest. (Crown seed 3 of 3. The Landing's poster called it a printing fault and Saltmere's prop-maker shrank it. Here it's a wound.) Juno heads home to Verdance with forty silk-moth eggs in a hatbox, and the road goes north out of the Gossamer, where the silk on the last trees is already white with frost.
+### Aftermath & 180-Hour Hook
+- After you win, Kaito's young **Riolu** trots across the cedar mat, pauses in front of your sternum scar, and lets out a low, startled Aura whine. Kaito narrows his eyes thoughtfully: *"He's never read an Aura like silence before..."*
+- Kaito wishes you well on the coast road to Saltmere and mentions he is transferring south-east to **Nadir's Ironreach Pit** within the month because *"trouble's coming to the lower wards, and Nadir only listens to fists that don't lie."* *(Setting up his Act II Conclave host role, his Act III Marrowgate reckoning, and his Act V Lv 95 Mega Lucario + Sawk Festival rematch!)*
 
 ---
 
-## CHAPTER 4 — "Both Ways" (the Hoar Road → Ebbmouth, Gym 3; K2)
+## CHAPTER 2 — "Curtain Up, Masks On" (`Strand Road → Thistledown Manor → Saltmere`, Gym 2 · Cap `30`)
 
-**Location:** **the Hoar Road** north out of Briarwick: **Spinners' Rise** (566), **Frostwick Pass** (577), the borderland village **Frostwick** (570), **Rimewood Path** (578) and **the Rimewood** (562), then **Gullcry Cliffs** (561, K2), **Gullcry Caves**, and **Ebbmouth** (Isenmar's southern port). Side road: the **Frostflat Causeway** (560), the salt road back down the coast to Saltmere, chained at the Border Stones until the PC reaches Frostwick. Off it lies **The Rehearsal** (568, `:BLEED`), an optional zone where a stretch of road replays the same five seconds of a wagon crash forever.
+**Location:** **The Strand Road** west along the chalk coast: `Lacecliff Walk` (527, `:BEACH`), `Marram Down` (528, `:BEACH`, Pageant players' camp & optional **Prompter's Box** with an AF 140 Accord-cut page), coastal detour up to **Thistledown Lea & Thistledown Manor** (540/546/547), then **Saltmere** (Elowen's Free Port: Promenade 140, Harbour & Breakwater 146, Old Town 147, **Pell Playhouse** Gym 2 150/154 `:GRAND_STAGE`, **Lantern Theatre** 145).
+**Why the `+10` Cap Jump (`20 → 30`) Shines Here:** Gives players an expansive, joyous Act I exploration stretch to build and evolve a full 6-Pokémon team before facing Dorian's full Greatest Showman squad!
+**Traveling Crew:** **PC + Juno** (hauling forty of Wenna's bramble tarts for the Pageant!) + **Kestrel** dragged reluctantly into shelter during the coastal squall.
 
-**Borderland.** The PC climbs out of the Gossamer and crosses from Elowen into **Isenmar** through the Rimewood, where the same silk forest froze when the sea did. Mixed wild types, the first fur-coated NPCs, bone toggles. At the Handfast Arch on Frostwick Pass, half whale-jaw and half living briar, someone has bolted a Meridian sunburst over both halves. (Frostwick's Border House stamps the same sunburst over both kingdoms' seals.)
+### Key Story Beats & Pokédex Lore
+1. **Quarantine Order Hint:** At the Hale Bell checkpoint, an Accord guard mutters that *"the null one from the dock"* has passage under a white seal from Crownhaven — **Valen** is already watching.
+2. **Set Piece — Thistledown Manor (Haunted Theatre Comedy Romp — Pure Pokédex Lore!):**
+   - A sudden coastal squall drives PC, Juno, and a glaring Kestrel inside the abandoned hillside estate of the retired **Thistledown Players**.
+   - Mischievous **Shuppet** (*Pokédex: feeds on jealousy and spite*), **Sinistea** (*hides in cracked teacups*), **Gastly**, and a lonely **Mimikyu** (*desperate for applause*) rope the trio into performing three scenes of *Hamlet-with-Pokémon*!
+   - **Juno ↔ Kestrel Bonding Beat:** Mid-comedy chaos, Kestrel accidentally delivers a tragic speech about a missing queen with raw, unguarded grief before snapping his armor back up. Juno doesn't tease him — she quietly hands him a dry cloak.
+   - **Reward:** Spell Tag + friendly Litwick.
+   - **Game Over `GO_CURTAIN_CALL` ("Curtain Call"):** Accept the matriarch-ghost's offer to *"join the company forever"* (after the butler-ghost mouths *don't*). *Epitaph: "Your notices were excellent. The run has not closed. It never will."*
+3. **Saltmere Free Port & Breakwater Heart:**
+   - On arrival at the harbor, an Elowen royal tax barge rows in; the entire breakwater stands up and **boos in four-part harmony**, conducted with a silver-topped cane by **Warden Dorian Pell**!
+   - **Blank Plate Lore:** Saltmere's Blank Plate keeps the town utterly ordinary — never touched by the Bleed — so Saltmere invents its own miracles on stage. In the Lantern Theatre prop room, new Accord drawings show the Sovereign's Crown with a **smaller stone** this year (Crown Seed 2/3).
+   - **Rival Spar `J1` (Promenade Green, `:MEADOW`, Lv 24–26):** Juno tests her growing team before your big spotlight match.
+   - **Breakwater Sunset (Warm Breather + Relationship Spark):** Over salt-caramel at dusk, Juno confides the truth of her never-wilting wreath (**Aunt Elin**, Fixed into Verdance's **Bride Tree** when Juno was three). **CHOICE `:ch3_juno_talk`:** tell Juno about your `NULL` scan (+Juno Bond; she keeps your secret loyally) / deflect / say nothing. Afterward, **Juno & Kestrel** clash sharply on the sea wall — she calls out his walls; he calls out her relentless cheer — locking in their slow-burn rivals-to-protectors arc.
+4. **The Hijacked Pageant (False Legend + The Mourner's Debut):**
+   - Opening night at the Lantern Theatre: Dorian stages Elowen's official folk-play, ***"The Loyal Three & the Gossamer Ogre"*** — painting **Okidogi, Munkidori, and Fezandipiti** as noble heroes driving masked **Ogerpon** out of the forest.
+   - Mid-act, every oil lamp snaps grey. **The Mourner** steps out of the painted Plate-fall backdrop beside a towering, eerie **Trevenant** (*Pokédex: commands forest roots to trap anyone who exploits the woods*), tearing the painted curtain cleanly with **Phantom Force**:
+     > *"Three hundred years of applause! Ask your Warden why nothing in Verdance ever rots! Ask your Sovereign why the old capital is underwater! Ask why the Loyal Three wore poison on their collars! Let the land grieve."*
+   - At *"nothing in Verdance ever rots"*, Juno's hand flies to her wreath. Bereaved Hollow trainer **Thistle** directs her **Scyther** to slice the fly-ropes so the heavy velvet curtain drops safely *between* the cast and the audience without hurting a single person.
+   - PC fights a pair of Bereaved grunts; the Mourner locks eyes with the PC across the theatre, freezes (**`"...You."`**), and vanishes in a swirling cloud of **Cotton Spore**.
+   - **Backstage Beats:**
+     - **Eevee Octave Meeting 1/3:** Choir leader **Vesper Lindqvist** kneels beside the PC and mentions her eight Glassfall orphans touring the kingdoms (`design/EEVEE_OCTAVE.md`; optional double spar vs. Vesper & Lyra).
+     - **Dorian's Secret Gift:** Shaken and pale, Dorian pulls you into his dressing room and presses the **torn Prologue of the banned play *The Gilded King*** (by Ansel Crewe, AF 52: *"If heaven will not kneel, we'll build a chain"*) into your hands — then snaps his cane and grins: *"The curtain STILL rises, darling!"*
+     - Outside the theatre, **Kestrel** stands white-faced — he heard the Mourner's doubled voice and whispers, *"No... she'd never..."* before bolting north up the Weavers' Road.
 
-**K2 (Gullcry Cliffs, before Gym 3).** Kestrel has been hunting a Hollow cell since Saltmere: Thistle's people, running north out of the Gossamer to join the cell in Ebbmouth. He wants the PC out of his way. He is more raw than in K1. He has his new **Honedge** from his grandmother ("It was your mother's blade's child. Don't you dare lose it."). After the battle:
-- **CHOICE `:ch4_kestrel_mourner`:** ask whether he thinks the Mourner is his mother.
-  - Kind: Kestrel Bond up a little. He snaps, but later sends a curt note.
-  - Blunt: Kestrel Bond down. He shoves past.
-  - Silence: neutral. He fills the silence himself: "...She'd never wear a mask. She hated masks."
-
-**Arrival.** Ebbmouth: fog, gulls, smoked-eel stalls and union halls. The **Ebb runs both ways**, but lately it **stutters**, stopping dead for minutes. Mill-wheels freeze mid-turn and dockworkers hold their breath. Meridian's tidal Lattice squats at the river mouth. A strike is brewing: the **Ebb Guild** is squeezed between **Thane Eirik**'s harbor taxes and Meridian's layoffs.
-- Ice-fishers in the tavern sing about "**the Sleeping Whale under the ice**". This is a Kyogre seed. ("When the whale wakes, the sea remembers it's a sea.")
-- Get the **Good Rod** at the Anglers' Guild.
-
-**Conflict.** Warden **Marisol Reyes**, elected and brash, is caught in the middle. At midnight Meridian's tidal Lattice runs its night export draw and the river stops entirely for an hour (the cause). A Hollow cell blows the intake to stop the draw, and the river comes back all at once: recklessly, because nobody looked at the water, where a child has taken a punt out on the dead-still river. The punt is dragged at the Guild Mill's race, the race that killed the Reyes siblings' father in AF 297, and the PC, Marisol and the masked cell leader haul the race gate down together in a battle-and-chase (script: `story/23_SCRIPT_CH4.md`, "The Night the Ebb Stopped"). The cell leader is **Teo Reyes** (`HOLLOW_TEO` admin battle), 19 and furious, and he is Marisol's brother. Marisol lets him run. The PC sees it, and a Meridian guard asks the PC, with Marisol standing there, who it was.
-- **CHOICE `:ch4_teo`:**
-  - Report Teo to the Meridian guard: Meridian Standing up, Marisol's Bond down hard, and Teo is hunted (his Act II arc gets harder).
-  - Keep Marisol's secret: Marisol's Bond up, Hollow Standing up a little.
-  - Confront Marisol privately: Marisol's Bond up. She admits it, crying and swearing.
-
-**Gym 3 (`:WATER_SURFACE`).** Thematic note: *a current that changes direction mid-fight.* Marisol: "The Ebb runs both ways. Always has. Lately it can't decide." Her ace is **Gyarados** (from her first Magikarp on the docks). She awards the **Tideturn Badge**. Afterward she buys the PC smoked eel and says the thing Act I needs said: "Meridian pays my people. Meridian's killing my river. Pick one, kid, I dare you." (Tamsin couldn't pick, and signed. Marisol won't, and swears.)
-
-**Revelation.** Larch arrives by Gale Post with tide data. The stutters line up *exactly* with Meridian's Lattice draw peaks, and the full stop with the night export. The Hollow didn't stop the river; they started it, recklessly. "It's not the Hollow stopping the river. It's us. It's *my* design." She tells the PC she was Meridian's Chief Engineer (not yet why she left). This is the first crack in Larch's guilt, and the start of the red herring that she still works for Meridian.
-
-**Cliffhanger:** Hesper Vane's letter reaches the PC via the post: *"Whoever you are — stay away from my grandson. Everyone who gets close to that boy's mother's ghost gets hurt."* Unsigned, but on lighthouse paper.
+### GYM 2 — Warden Dorian Pell (`Normal`, Pell Playhouse · `:GRAND_STAGE` · Cap `30`)
+- **Signature Entrance (`DOR-1`, `13_CUTSCENES.md`):** Velvet curtains fly open on cue; spotlights snap gold as **Meloetta** floats down from the royal box humming a soft harmonic phrase while Juno cheers from the stalls with salt-caramel!
+- **Full 6-Pokémon Greatest Showman Team (Cap `30` — LOCKED):**
+  `Smeargle (27, Sketch/Spore/Sticky Web)` · `Chatot (28, Chatter/Hyper Voice)` · `Hisuian Zorua (28, phantom understudy echoing the Mourner!)` · `Ditto (28, body double)` · `Kecleon (29, quick-change artist)` · **Ace: `Meloetta (30, Relic Song — Aria ↔ Pirouette Forme!)`**.
+- **Rewards:** **Badge 2 — Spotlight Seal (unlocks Player Cap `35`!)** (the badge case adds a **second harmonic note**, forming an interval that makes Dorian freeze: *"Darling, in Saltmere nothing is supposed to do ANYTHING..."*) + gift **Eevee "Understudy"** (*Velmoran Pokédex lore: Eevee's unstable DNA shifts directly in response to Plate Imprints!*) + Comedy Scene Ch2 `"Tree #3"` (`15_COMEDY.md`).
+- **Cliffhanger:** Queen Maelis's herald nails a royal notice to Saltmere's charter stone blaming the free port for the Hollow outrage. Dorian tears it cleanly in half. North Gate opens.
 
 ---
 
-## CHAPTER 5 — "Ten Years of Light" (the Lock Road: The Icefall Locks → Wallshadow Row → Lumen City, Gym 4; the Lowlight Shatter)
+## CHAPTER 3 — "Tangled Threads" (`Weavers' Road → Briarwick & The Glasswood`, Gym 3 · Cap `35`)
 
-**Location:** **the Lock Road** up the Ebb and round the Crownwall: **the Reedholms** (580), **the Icecutters' Haul** (592), the lock-town **Brassfall** (590) and **the Icefall Locks** (581, borderland B), then Elowen's Crownlands on **Coppice Ride** (595) and **Wallshadow Row** (594, the Crown Road's south-west arc), then **the Arc-Lamp Mile** (593, borderland G) into **Lumen West Gate** (582). Off the road: **Voltaic Sluiceworks** (`:SCRAPYARD`, Rotom) and **Ebb Hollow** (588, `:BLEED`). Then **Lumen City** (Zenith's capital district), the **Lowlight** district (181, replaced by 608 after the Shatter), **Meridian Spire**.
+**Location:** **The Weavers' Road** inland: `Grey Saltings` (541, Brinecut Mine — TM Rock Smash), `Dyers' Ford` (552, three-colored dye river), `Gossamer Wood` (524, `:SILKWOOD`), **Briarwick** & **Briarwick Loomhouse** (Gym 3, `:SILKWOOD`), `Gossamer Deepwood` (525), **Cocoonfall Hollow** (548, `:BLEED`).
+**Traveling Crew:** **PC + Juno** (delivering silk-moth eggs to Briarwick for Uncle Rowan).
 
-**The road.** Isenmar never touches Zenith, so the Lock Road crosses Elowen to get there. The PC climbs the frozen falls of the Icefall Locks, past Meridian's Extraction Lattice No. 4, onto the Crownland downs. At the ride-side shrine on Coppice Ride they see **the Crownwall** for the first time: a ring of white peaks with Crownhaven inside, where nobody goes without eighteen badges. The star-shaped scar on their chest aches, and they don't know why. Wallshadow Row's tithe barns and the Southgate shrine take the Crown Road round the wall's south side, and then the hundred numbered lamps of the Arc-Lamp Mile run out of the orchards to Lumen's West Gate.
+### Key Story Beats & Pokédex Lore
+1. **Seamless Thread Continuation:** The Mourner's challenge (*"Ask your Warden!"*) walks straight into Briarwick, where bright orange **Meridian Lattice survey flags** march straight toward the silk trees.
+2. **Pokémon Ecology Crisis:** Briarwick's looms work in centuries-old symbiosis with wild **Leavanny, Galvantula, Ribombee, and Frosmoth** colonies. Now the adjacent **Glasswood** Bleed-fringe is creeping along Meridian's new Lattice wire, crystallizing wild Bug-types into shimmering, panicked shells.
+3. **Shrine Seed & First Hollow Admin:**
+   - Briarwick's village square holds a stone **Loyal Three Shrine** — someone has left a warm honey-silk bun at the **Ogre's** feet instead of the hounds'. A wandering old woman (disguised **Celestine Aubade**) sings quietly: *"Three loyal hounds and an ogre so bold — but who was the thief, when the story was told?"*
+   - At dusk, you catch Hollow weaver **Pallbearer Thistle (`HOLLOW_THISTLE`)** using her **Ariados** and **Scyther** to cut Meridian's Lattice relay wires cleanly (100% Pokémon-native!): *"Lowmarsh had looms too. Ask your nineteen-year-old Warden what she signed."*
+4. **The Human Secret:** Exhausted, apologetic 19-year-old Warden **Tamsin Loom** (wearing her late grandmother's moth-wing shawl and a measuring tape around her neck; Comedy Scene Ch3 `"The Apology Spiral"`, `15_COMEDY.md`) secretly signed a **Meridian Lattice contract** so Briarwick's starving weavers could run their looms through winter — unaware the Lattice drain is pulling the Glasswood straight into the silk groves.
 
-**Arrival.** The first big-city wow moment: airships, holograms, Rotom delivery drones and a skyline of brass and glass. Everything is free-lit and humming. "Light for Everyone" banners celebrate **Lumen's Tenth Year of Light**, ten years since the first Lattice switched on.
-- The PC meets **Dex** (11), a Fizzbolt soda seller outside the Spire. He's talkative and lovely, and he tells you which roof has the best airship view. He's halfway through a story about his sister when he waves the PC off: "Tell you the rest tomorrow!"
-- Topside versus below. Down every alley there are grilles and lift-shafts into **Nadir**, with grimy air coming up and Hollow Ring graffiti. A Zenith officer moves a Nadir kid along: "Back downstairs."
+### GYM 3 — Warden Tamsin Loom (`Bug`, Briarwick Loomhouse · `:SILKWOOD` Double Battle · Cap `35`)
+- **Puzzle:** Web-canopy trampolines inside Briarwick's elder hollow; two helper Joltik flip tension strands.
+- **Full 6-Pokémon Woven-Pair Team (Cap `35` — LOCKED):**
+  `Ribombee (32) + Masquerain (32)` · `Araquanid (33) + Galvantula (33)` · `Scyther (34) + Ace: Leavanny (35)` (*"A thread holds because it's twisted with others."*).
+- **Reward:** **Badge 3 — Loom Seal (unlocks Player Cap `40`!)** (the badge case rings a **three-note chord**!) + Briarwick Cutter gives Cut.
 
-**Rook's gym is closed** because he's filming. The PC helps **Rook Calder** with a blackout in the Sluiceworks (wild Rotom swarm) and earns his attention. He's hyper, a little lonely, and constantly on camera: "Chat says you're cute. Chat also says you're gonna lose."
+### Aftermath, Boss & Multi-Act Choice
+- **Multi-Bar Boss Battle — *The Glass-Struck Vespiquen* (Cocoonfall Hollow, Map 548, `:BLEED`):**
+  - Past a Cut thicket lies the Bleed heart where a colossal, crystal-winged **Vespiquen** fiercely shields her terrified Combee hive amid shimmering crystal silk. Tamsin hands you her grandmother's shuttle for luck since she cannot cross the Veil.
+  - **CHOICE `:ch2_matriarch`:** **Soothe** (stay beside the Vespiquen until dawn; Harmony rises, half the outer grove crystallizes cleanly) vs. **Silence** (press your palm to drain the Imprint away; grove saved, Vespiquen left hollow-eyed, Ruin −2 — teaching the player that the "efficient" shortcut often costs a soul). Defeating/calming the boss recedes the Glasswood edge and reopens the forest shortcut back to Windfall Row!
+- **Immediate + Delayed Choice (`:tamsin_contract` / `:ch2_tamsin`):**
+  - **Tear up Meridian's contract publicly:** *Immediate:* Villagers cheer; Meridian cuts Briarwick's wire by nightfall, so **Juno & Tamsin jury-rig warm Galvantula bio-lamps** across the looms! *Delayed (Act III Ch10):* Tamsin marches into Verdance as Juno's fiercest small-town Greenward ally against Queen Maelis!
+  - **Help her renegotiate quietly for winter wages:** *Immediate:* Village stays warm and fed; smaller pylon remains. *Delayed (Act III):* Voss holds quiet debt-leverage over Briarwick during the Conclave & Verdance votes, though Tamsin remembers your kindness.
+  - **Keep her secret:** *Immediate:* +Meridian Standing. *Delayed (Act III–V):* Thistle's weavers heckle Tamsin in Ch10, and Tamsin cannot afford to release her Plate in Act V.
+- **Rotating Companion Shift:** Refusing to hide behind her looms anymore, **Tamsin packs her travel satchel and joins PC + Juno** on the road north to Ebbmouth and Lumen's Gala to confront Aurelian Voss face to face!
+- **Optional Sidequest:** **Shelly Cameo ("Lost in the Gossamer", `design/CAMEOS.md`)** opens in Gossamer Deepwood after Gym 3 — first subtle hint that Giratina's Glass leaks.
+- **Cliffhanger:** On Briarwick's chapel square, someone has circled a missing chip in the Crown on a Festival poster in charcoal (Crown Seed 3/3). Your hand moves unprompted to your chest scar.
 
-**Gym 4 (`:NEON_GRID`).** Thematic note: *circuits you complete with your own body.* Rook's ace is **Rotom** (his camera drone, in battle form). He awards the **Arclight Badge** and gives the PC Flash. He's also the first person to notice the badge case pulse brighter on the fourth badge, the fourth note of a chord that started in Saltmere. He films it: "Ooh, special edition?"
+---
 
-**The Gala (main set piece).** Voss invites the PC, Juno, Rook and Larch (Larch refuses at first, then comes to keep an eye on things) to Meridian Spire's **Tenth Year Gala**.
-- Champagne, airships outside the windows and the **Dark Stone core** glowing black in the atrium shaft. (Zekrom seed: guests swear it "breathes".)
-- Voss's speech: *"They'll tell you light is a gift. Light is work. Every lamp in this city was lit by someone who was told to be grateful for the dark."* It's genuinely stirring.
-- **Valen Corrigan** is present. White robes, grey glove, grave and courteous. He speaks briefly with Voss and with nobody else.
-- Larch, murmuring to the PC: "The Zap Plate's not in Rook's gym, you know. It's *here*. In their vault." Rook, overhearing, goes very quiet.
+## CHAPTER 4 — "The Two-Way Tide" (`Hoar Road → Ebbmouth Causeway → Mill Quay`, Gym 4 · Cap `40`)
 
-**The raid.**
-- Lights flicker. The **Hollow** breach the Spire through Nadir's service lifts. **Partner battle: PC + Juno vs two Bereaved Pallbearers' squads**, the first tag battle.
-- The PC pursues them down to the **Plate Vault** and arrives in time to see it go wrong. The **Mourner** reaches the Zap Plate's cradle, but **Sable** (masked, Hollow-grey, cheerful) slaps a **Splitter** charge on the Plate. The Mourner lunges for it.
-- **The Shatter.** A white-violet blast. The Plate cracks. The Mourner catches it barehanded and his glove *smokes*: "No — no — what did you *do*?" (To Sable. The player will read it as aimed at the PC or at himself.) Sable is gone. The Mourner sees the PC, drops the cracked Plate into its cradle, and flees.
-- **Boss battle, "Overcharged" (multi-bar):** a Bleed-maddened **Electivire**, swollen with the Shatter's discharge, blocks the vault door. The field flips mid-battle from `:NEON_GRID` to `:BLEED`, the first scripted any→BLEED transition.
-- **Game over `GO_LIVE_WIRE` "Live Wire".** Trigger: during the Electivire fight's interlude prompt, choose "Grab the cracked Plate and run". Foreshadowing: the Mourner's smoking glove a moment earlier, and Rook's shout, "Don't touch it with your hands!" *Epitaph: "Even you weren't made to hold lightning bare."*
+**Location:** **The Hoar Road** north into Isenmar: `Spinners' Rise` (566), `Frostwick Pass` (577, Handfast Arch bolted with a Meridian sunburst), border town `Frostwick` (570), `Rimewood Path` (578), `The Rimewood` (562), `Gullcry Cliffs` (561, `K2`), `Gullcry Caves`, **Ebbmouth & Mill Quay** (Gym 4, `:WATER_SURFACE`). Optional side zone: `The Rehearsal` (568, `:BLEED` time-loop road).
+**Traveling Crew:** **PC + Juno + Tamsin** (bonding warmly over frost-mittens and silk-patching!).
 
-**Aftermath: the Lowlight.**
-- The Spire's shadow-district has been hit by the Shatter wave. **Twelve people are Fixed in glass mid-motion**: a woman hanging laundry, a man mid-laugh, and **Dex, mid-wave**, soda crate on his hip.
-- The PC can walk through the Lowlight's Veil (map 608, `:BLEED`) when no one else can. They are the only one who can stand among the glass. NPCs watch them do it.
-- Rook, off-camera, shaking: "...Turn it off. Rotom. Turn it *off*."
-- **Voss restores the light.** Meridian crews reroute the grid in under an hour, and Lumen sees Voss on every screen, in shirtsleeves, carrying a glassed child's soda crate out of the Lowlight himself. He's a hero. (He means it, and he did it. Both are true.)
-- **Valen** walks into the Lowlight's edge, removes his glove for a moment to touch the Veil, and the player glimpses crystal. Then he sees the PC standing *inside*. "You were in the Lowlight when it went? And you're... standing." He looks a beat too long, then turns away.
-- Valen's broadcast that night grants Meridian **the Mandate**: security powers wherever Lattices stand. "Velmora endures."
+### Key Story Beats & Pokédex Lore
+1. **Rival Clash `K2` (Gullcry Cliffs / Ebbmouth Causeway — Full 6-Mon Team, Lv 36–39!):**
+   - Kestrel intercepts the trio hunting Hollow runners north out of Briarwick.
+   - **Pokédex Lore Beat (`Kestrel's Honedge`):** Hesper just entrusted Kestrel with a **Honedge** born from his late mother Morwen's **Aegislash**. Per *Pokédex lore (drains the life force of unworthy hands; recognizes true kingship)*, **Honedge's blue sash visibly flinches away whenever Kestrel tries to force it aggressively** — a quiet visual prophecy of his entire Act I–V arc!
+   - **CHOICE `:ch4_kestrel_mourner`:** Ask kindly / bluntly / silently whether he believes the Mourner is Morwen. (Followed by Comedy Scene Ch4 `"He Followed You Here"` — Marisol busting Kestrel for buying four smoked eels behind her stall!)
+2. **Ebbmouth Harbor, Mythic Shanties & War Seeds:**
+   - The tidal river Ebb normally runs both ways — now it **stutters dead for forty seconds**, stalling mill-wheels while confused **Wailmer, Pelipper, and Lanturn** crowd the stone quays.
+   - Old Isenmar ice-fishers in the harbor tavern sing **Sleeping Whale** shanties about a frozen sea-god beneath Lake Rime (**Kyogre**, Act III!) and mutter about Ashkaar dragon-riders burning an Isenmar caravan on Ossaria's dunes (`14_WAR_AND_BLESSING.md` War Seed #1). Good Rod at the Anglers' Guild.
+3. **100-Hour Early Heart-Plant — Wenlow & Teo Reyes!**
+   - On Mill Quay you meet Warden **Marisol Reyes's** furious 19-year-old brother **Teo** (secretly leading Ebbmouth's Hollow cell) AND Teo's cheerful, clumsy 17-year-old childhood dock-friend **Wenlow** — lugging a battered tin of bandages to patch up bruised Wingull and dreaming aloud of apprenticing under **Dr. Corvin Mott** in Mirefen!
+   - **Pokédex-Lore Sidequest — *Bandages for the Breakwater*:** Help Wenlow treat three tide-stranded Spheal and a bruised Pelipper along Mill Quay; Wenlow spills his tea tray laughing and makes you promise to visit him in Mirefen (*locking him into players' hearts 100 hours before the Ch16 Sump Raid!*).
+4. **The Night the Ebb Stopped (100% Pokémon-Native Clash):**
+   - At midnight, Meridian's tidal Lattice runs its export draw and stops the river cold. Teo's Hollow crew uses **Excadrill & Lanturn** to yank the Lattice intake relays — sending a sudden tidal surge down toward a child's drifting punt near the Guild Mill race (the exact race that killed Marisol and Teo's father!).
+   - PC, Marisol, and masked Teo haul the mill-gate shut together in a frantic rescue, then **Commander Marchetti** arrives with her fierce **Houndoom** and iron **Bastiodon** enforcers cornering Teo's squad (`HOLLOW_TEO` admin battle).
+   - **Immediate + Delayed Choice (`:ebb_teo` / `:ch4_teo`):**
+     - **Cover Teo's escape:** *Immediate:* Marisol's fierce loyalty; Meridian flags your file. *Delayed (Act II Ch9):* Teo owes you his life and turns against Sable mid-battle at Ironreach!
+     - **Talk Teo down peacefully:** *Immediate:* Teo yields his relay tools without violence; Wenlow breathes out in tears. *Delayed (Act II Ch9):* Pulls Teo cleanly into Rowan's gentle Lantern Hollow faction!
+     - **Stay back & let Marchetti arrest him:** *Immediate:* Triggers an angry dock strike; Marisol's Bond drops sharply. *Delayed (Act II Ch9):* Changes Teo's fate and hardens Ironreach's street tensions.
 
-**CHOICE `:ch5_lowlight_testimony`:** a Directorate officer asks what the PC saw.
-- **"The Mourner broke the Plate"** (what it looked like): Meridian Standing up, Hollow Standing down, and the Mandate passes with a bigger majority (flavor).
-- **"Someone else was there"** (the masked second figure): Hollow Standing up, Meridian Standing down a little. Marchetti makes a note of the PC's name. Larch quietly says "good".
-- **"I don't know"**: neutral.
-- If the PC said "The Mourner broke the Plate", **Dorian** reads it in the papers in Saltmere: "So you told them the pageant version. I know that one by heart." This seeds his Act V refusal: he keeps the lie he knows, and won't release the Blank Plate. (He was the first Warden who trusted the PC, which is why it stings.)
+### GYM 4 — Warden Marisol Reyes (`Water`, Ebbmouth Mill Quay · `:WATER_SURFACE` · Cap `40`)
+- **Theme:** *A tide that reverses mid-battle.*
+- **Full 6-Pokémon Dock-Crew Team (Cap `40` — LOCKED):**
+  `Pelipper (37)` · `Lanturn (37)` · `Gastrodon (38)` · `Floatzel (38)` · `Palafin / Poliwrath (39)` · **Ace: `Gyarados (40)`** (*"Raised from a Magikarp everybody on Mill Quay laughed at."*).
+- **Reward:** **Badge 4 — Tide Seal (unlocks Player Cap `44`!)**.
+- **Aftermath:** Over smoked eel, Marisol says the line Act I has been building to: *"Meridian pays my people. Meridian's killing my river. Pick one, kid, I dare you."* Professor Larch arrives via Gale Post with tide logs proving **her own Lattice design** is choking the river. Then a Gale Post courier delivers **gold-embossed invitations from Aurelian Voss** summoning **PC, Juno, Tamsin, and Kestrel** to **Lumen City's Luminescence Gala**! (Plus an unsigned lighthouse warning from Hesper Vane: *"Stay away from my grandson."*)
 
-**Revelation.** Larch, in the ruined vault at 3 a.m. with a borrowed scanner: "That wasn't the Hollow's hammer. Look at the stress lines. The Plate was *already* cracking. Something's been drinking from it for ten years." She looks up at the Lattice conduits. "Something I built."
+---
 
-**INTERLUDE I — "Lamplight"** (playable as **Kestrel**).
-- Ferrow's Landing lighthouse, the same night. The player controls Kestrel on the gallery while Hesper sleeps.
-- He finds his mother's old Ghost Warden's veil in a trunk.
-- A short memory plays: Kestrel, age 6, in a crowd, his mother in a veil running toward "a kid made of light". He wakes before he sees the rest.
-- Mini-battle: Kestrel vs a wild Bleed-touched Haunter on the lighthouse stairs. He talks to his Honedge like a person.
-- It ends with him packing a bag. "If you're alive, I'll find you."
+## CHAPTER 5 — "The Night the Light Broke" (`Lock Road → Lumen City & Meridian Spire`, Act I Climax · NO GYM YET!)
 
-**END OF ACT I.** Title card: *II — Imprints.*
+**Location:** **The Lock Road** up the Ebb and round the Crownwall: `The Reedholms` (580), `Icecutters' Haul` (592), `Brassfall` (590), `Icefall Locks` (581), `Coppice Ride` (595 — first awe-inspiring view of the white **Crownwall**, making your chest scar ache!), `Wallshadow Row` (594), `Arc-Lamp Mile` (593), **Lumen City** (Zenith capital), **Lowlight District** (181 → replaced by Shattered Lowlight 608), **Meridian Spire**.
+**Structural Twist:** Players walk into dazzling **Lumen City** expecting Gym 5 — **instead, Ch5 is a gym-less, heart-stopping Act I Climax!** Gym 5 moves to Act II (Ch6) when you return to a darkened, humbled city.
+
+### Scene 1: Warmth & Blossoming Chemistry Before the Blow
+- **Big-City Wonder:** Airships, neon skybridges, Rotom delivery drones, brass-and-glass avenues humming under **"Ten Years of Light"** banners — contrasted sharply with the grated freight-lifts leading down to **Nadir** (*"Back downstairs."*).
+- **Meeting Dex & Yamper:** Outside Meridian Spire you befriend **Dex** (12), a loud, beaming Lowlight Fizzbolt soda-seller, and his endlessly energetic **Yamper**. You play a friendly quick-spar with Dex & Yamper, laugh over cheap fizz, and Dex waves mid-story about his sister: *"Tell you the rest tomorrow!"*
+- **Rook Calder's Debut & The Tamsin Spark (Comedy Scene Ch5, `15_COMEDY.md`):**
+  - Superstar Electric Warden **Rook Calder** bursts onto the plaza trailed by his prankster **Rotom** camera-drone (*Pokédex: plasma body infiltrates motors and electronics*), live-streaming to a million viewers (*"Chat says hi! Chat says drink water!"*).
+  - When Rook swoops his drone in for a close-up on the "ferry prodigy's entourage", **Tamsin** accidentally tangles his drone's lens-ribbon with her measuring tape, panics, and blurts out blunt, zero-glamour honesty about how exhausted his eyes look behind his influencer grin.
+  - For the first time in five years, **Rook goes dead silent on live stream — utterly floored.** *(Seed of their Acts II–V slow-burn romance!)*
+
+### Scene 2: The Luminescence Gala & Voss/Larch's Shared Past
+- Inside **Meridian Spire**, crystal chandeliers shimmer beside a towering obsidian core humming in the central shaft (**Zekrom's Dark Stone** — guests whisper it *"breathes"*).
+- **Aurelian Voss** delivers a genuinely stirring, dangerously reasonable speech: *"They'll tell you light is a gift. Light is work. You do not ask permission from the dark to strike a match."*
+- **Voss ↔ Professor Larch (Balcony Beat):** On the upper balcony, Larch confronts Voss quietly. Without a single expository monologue, one lingering pause between them reveals **twenty years of co-inventing the Lattice together, unspoken affection, and broken faith**.
+- Larch murmurs to you and Rook: *"The Zap Plate isn't in Rook's gym, you know. It's down there. In Meridian's vault."* Rook's smile freezes dead.
+
+### Scene 3: The Lowlight Shatter (`SHAT-1`, `13_CUTSCENES.md` — 100% Pokémon-Native!)
+*(NO-JOKES ZONE begins the instant the gala lights flicker!)*
+1. **The Breach:** The Spire lights shudder. Hollow teams climb Nadir's service lifts. **Tag Battle: PC + Juno vs. Hollow Bereaved Defenders.**
+2. **The Vault Trap:** Racing down to the Plate Vault, you find **The Mourner** trying to expose the Zap Plate's Lattice shackles — when Meridian's undercover mole **Sable** (wearing a Hollow mask!) slams a **Plate Splitter** directly onto the Zap Plate just as the Mourner grabs it!
+3. **The Shatter:** A blinding white-violet arc splits the Zap Plate! The Mourner catches the cracking Plate barehanded, his glove smoking violently as he shouts at Sable — **"No — what did you DO?!"** — before vanishing through Trevenant's shadow.
+4. **Multi-Bar Boss Battle — *Overcharged Electivire* (Cap `40`–`44`):** Swollen with violet Bleed feedback, a vault **Electivire** goes berserk, flipping the arena mid-fight from **`:NEON_GRID` → `:BLEED`** (the first scripted field-Bleed transition!) while a stray lightning arc fries **Rook's Rotom** mid-broadcast!
+   - **Game Over `GO_LIVE_WIRE` ("Live Wire"):** Grab the cracked Zap Plate barehanded during the interlude prompt despite Rook's scream. *Epitaph: "Even you weren't made to hold lightning bare."*
+
+### Scene 4: The Gut-Punch — Lowlight Alley
+- Down in the smoking dark of **Lowlight (Map 608, `:BLEED`)**, twelve ordinary citizens stand **Fixed in amber glass mid-motion**: a mother hanging laundry, an old man mid-laugh — and **Dex**, soda crate on his hip, crystallized mid-sentence.
+- **Curled tightly against Dex's frozen glass shoes lies his little Yamper, whining softly, refusing to move.**
+- You walk effortlessly into the blinding Bleed static where no one else can step.
+- **Rook** reaches the alley edge, stares at Dex and the crying Yamper, and his influencer voice shatters completely:
+  > *"...Turn it off. Rotom. Turn it off."*
+- **Sovereign Valen Corrigan** arrives in white robes, left hand hidden in a grey glove. He touches the Veil's edge — a flash of crystal peeks beneath his cuff — then watches **you** stand completely unharmed among the glass. He stares one beat too long, then turns away and grants Meridian **the Mandate** (emergency security powers).
+- **CHOICE `:ch5_lowlight_testimony`:** Tell the Directorate officer *"The Mourner broke the Plate"* (boosts Meridian, later wounds Dorian's trust in Act V) / *"Someone else in a mask planted a device"* (boosts Hollow, earns Larch's quiet *"good"* and Marchetti's watchful note) / *"I don't know."*
+- Rook closes his gym doors in silence (**Gym 5 opens in Act II, Ch6!**). At 3 a.m. in the ruined vault, Larch whispers over her scanner: *"The Plate was already fracturing. Something I built has been drinking from it for ten years."*
+
+### INTERLUDE I — "Lamplight" (Playable as Kestrel)
+- Same night at Ferrow's Landing lighthouse. While Hesper sleeps, Kestrel discovers his mother's old Ghost Warden veil in a sea-chest.
+- A brief memory flashes: six-year-old Kestrel watching his veiled mother run through blazing light toward *"a little kid carrying a ribbon"* — waking before he sees your face.
+- Mini-battle: Kestrel + **Honedge** (he speaks to it like a person!) vs. a Bleed-touched wild Haunter on the stairs. He packs his coat: *"If you're alive, I'll find you."*
+
+**END OF ACT I.** (`pfm_card`: *End of Act I — The Last Ferry* → Ch6 opens with `Cap 44`!)

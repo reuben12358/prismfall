@@ -1,0 +1,92 @@
+# Map 111 — Accord Proving Ring (Gym 1: Kaito Ren, Cap 20, Grand Map v2)
+id: 111
+name: Accord Proving Ring
+parent: 100
+tileset: 59
+width: 21
+height: 17
+outdoor: false
+show_area: true
+map_position: [0, 7, 14]
+field: COLOSSEUM
+tone: [8, 4, -4, 0]
+bgm: Gym - Warden Hall
+bgs: ''
+raw: data/raw/111.npy
+events:
+- type: warp
+  name: Dojo Exit 1
+  at: [9, 15]
+  to: {map: 100, x: 24, y: 15, dir: down}
+  se: Door exit
+- type: warp
+  name: Dojo Exit 2
+  at: [10, 15]
+  to: {map: 100, x: 24, y: 15, dir: down}
+  se: Door exit
+- type: warp
+  name: Dojo Exit 3
+  at: [11, 15]
+  to: {map: 100, x: 24, y: 15, dir: down}
+  se: Door exit
+- type: event
+  name: Dojo Guide
+  at: [7, 13]
+  pages:
+  - graphic: {sprite: NPC 01, dir: right}
+    trigger: action
+    move: fixed
+    commands: ['Dojo Guide: Welcome to the Accord Proving Ring, challenger!', 'Dojo Guide: Warden Kaito fights Fighting-types — fair and neutral into Grass, Fire,
+        and Water alike.', 'Dojo Guide: If you have zero seals, watch his Poké Ball rack closely. He never breaks a rookie under a master''s hammer!']
+- type: event
+  name: Dojo Pupil Kenji
+  at: [5, 11]
+  pages:
+  - graphic: {sprite: NPC 05, dir: right}
+    trigger: action
+    move: fixed
+    commands: ['Kenji: Kaito taught us one rule first: stand up, breathe, and read your partner''s stance.']
+- type: event
+  name: Dojo Pupil Maren
+  at: [15, 11]
+  pages:
+  - graphic: {sprite: NPC 06, dir: left}
+    trigger: action
+    move: fixed
+    commands: ['Maren: Kaito''s veteran Sawk ties its black belt before every match. Even his young Riolu copies the knot!']
+- type: event
+  name: Kaito Sawk
+  at: [8, 4]
+  pages:
+  - graphic: {sprite: Followers/SAWK, dir: down}
+    trigger: action
+    move: fixed
+    commands: [Sawk tightens its black belt with a sharp snap and bows crisply toward you.]
+- type: event
+  name: Dojo Riolu
+  at: [14, 11]
+  pages:
+  - graphic: {sprite: Followers/RIOLU, dir: left}
+    trigger: action
+    move: fixed
+    commands: ['Riolu tilts its head, its aura sensors twitching softly as it sniffs the air around you.']
+- type: event
+  name: Kaito Ball Rack
+  at: [12, 4]
+  pages:
+  - graphic: {sprite: pf_kaito_ball_rack, dir: down}
+    trigger: action
+    move: fixed
+    commands: [A polished timber rack holding five veteran Poké Balls alongside five blue-trimmed rookie training balls.]
+- type: event
+  name: Warden Kaito Ren
+  at: [10, 4]
+  pages:
+  - graphic: {sprite: trainer_LEADER_KAITO, dir: down}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "if $player && $player.badge_count == 0\n  pbMessage(_INTL(\"\\\\pf[KAITO,neutral]Kaito: Zero seals. You don't temper new iron under a master's hammer.\"\
+        ))\n  pbMessage(_INTL(\"\\\\pf[KAITO,neutral]Kaito: Five veterans step back. Five young trainees step in — except Sawk. He wants to see if you stand back\
+        \ up.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[KAITO,neutral]Kaito: Good stance, challenger. Keep standing up — you're going to need it on the road north.\"\
+        ))\nend"}

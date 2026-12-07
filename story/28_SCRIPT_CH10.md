@@ -1,731 +1,484 @@
-# Script: Chapter 10 — "The Seat That Blooms" (the Root Road, Verdance, the Bride Grove, Gym 9; J3)
+# Script: Chapter 10 — "The Bloom That Won't Die" (Root Road, Verdance, Bride Grove, Gym 9 Juno Hale; J3)
 
-> **Final playable script** for Chapter 10, the first chapter of Act III. It covers the Act III opener and the Root Road (692 the Tailings, 680 the Rootdeep and its Lift Road, 690 Lanternroot, 681 Prism Falls, 693 the Briarway; optional 684/685 Grudgestone Quarry, 688 Echo Coliseum), the Standing branch (698 the Hollow Sanctuary or 699 the Meridian Black Site), Verdance (280–289, 294–296), the Bride Grove 708 (Juno's trial, Ogerpon, the Loyal Three), the Heartgarden Gym (290–293, 297; Gym 9, J3) and the Royal Chase 682. None of these maps is built; the list at the end is what to build from.
-> Follows `story/27_SCRIPT_CH9.md`. Sources: 06_ACT_III Ch10, 03_CAST (Juno, Rowan, Valen, Maelis, Caedmon, Tamsin, Wick, Quent, Calla), 09_MYSTERIES (#4, #14, #16, #19, #20, #21, #26), NARRATIVE_KEYS (`:ch10_null`, `:ch10_ogre`, `:ch10_succession_stance`, GO_LOYAL), 15_COMEDY (Ch10 "The Royal We"; the Wardens' Circular; the Elowen bits), GYM_PUZZLES Gym 9, TRIALS_QUESTS (`EL_GERALD`, `EL_ROOTWARD_WAKE`, `EL_EVER_BLOOM`, `EL_BRIDE_TREE_HEART`), BALANCE (J3), `design/CHAPTER_BEATS.md`.
+> **Final playable script** for Chapter 10 (**Act III — Fault Lines**, 2026-12-07 Story Reboot).
+> **Scope:** Act III Opener, **The Root Road** (`692` The Tailings, `680` The Rootdeep & Lift Road, `690` Lanternroot, `681` Prism Falls, `693` The Briarway; optional `684/685` Grudgestone Quarry, `688` Echo Coliseum), Standing Branch (`698` Hollow Sanctuary or `699` Meridian Black Site), **Verdance** (`280–289, 294–296`), **The Bride Grove** (`708` — Juno's trial, **Ogerpon** & **The Loyal Three**), **Heartgarden Gym** (`290–293, 297` — **Gym 9 Juno Hale**, `:FLOWER_GARDEN`, `J3`), and **The Royal Chase** (`682`).
+> **Player Level Cap:** **`60`** (unlocks **`64`** upon earning **Badge 9 — Bloom Seal**). **Standard Story Mode ONLY.** Every major trainer fields **6 Pokémon**.
+> **Past-Cap Law (Act III):** Multi-bar **Loyal Three (`Okidogi`, `Munkidori`, `Fezandipiti` — Lv `62–64` vs. Cap `60`!)** + optional Thornguard/Directorate encounters (`Lv 61–62`).
+> **Traveling Crew:** **PC + Rook** arriving from Ironreach (while **Wenlow** took the dawn lift down to Mirefen to check on Dr. Corvin, and **Juno** went ahead to Verdance by Sovereign coach). **Rook ↔ Tamsin** reunite on the Heartgarden steps!
+> **Sources:** `03_ACT_III_FAULT_LINES.md`, `06_ACT_III.md`, `09_MYSTERIES_FORESHADOWING.md`, `10_CHOICES_ENDINGS.md` (`:tamsin_contract`, `:ch10_null`, `:ch10_ogre`, `:ch10_succession_stance`, `GO_LOYAL`), `15_COMEDY.md` (Ch10 `"The Royal We"`, Wardens' Circular, No-Jokes Zone inside Bride Grove), `16_SIDEQUESTS_AND_BONDS.md` (`EL_GERALD`, `EL_ROOTWARD_WAKE`, `EL_EVER_BLOOM`, `CB_JUNO_3`, `PD_TREVENANT_GROVE`, `SQ_BRAMBLE_REFUGEES`).
 
 ## Conventions
-As in the earlier scripts. **Portrait cast here:** Juno, Valen, Maelis, Tamsin, Wick, Calla, Quent, Kestrel, Corvin (one line by letter), Celestine (one line). **Plain:** Prince Caedmon (not in `Prismfall::Portrait::CAST`), the Meridian delegate, the Thornguard, the press, Bram, the Lowmarsh weavers, Lanternroot's growers, the refugees, every townsperson and trainer. Ogerpon and the Loyal Three are Pokémon: staging only, no portraits. Events call `Prismfall.gym_battle(pfm_gym(:LEADER_JUNO), double: false)`: J3 is a **single** battle (Core `GYMS`, BALANCE §5; GYM_PUZZLES 293 said double and is corrected).
-**Counter:** V131 **CH10_STEP** (design/FLAGS.md): 0 the Act III opener · 1 the Lift Road branch · 2 Kestrel at the Lift's top station · 3 arrived in Verdance (the bloom) · 4 the testament (Juno named; the ring) · 5 the Bride Tree with Juno · 6 into the Bride Grove · 7 the Loyal Three done (S127) · 8 the Plate accepts Juno (S125; V106 = 2) · 9 Gym 9 won (J3) · 10 Juno's first act, and `:ch10_succession_stance` · 11 the Royal Chase opened (S126) and the Queen's garden · 12 "Dear Uncle Rowan" (chapter closed; V102 = 11).
-
-## The chapter's key events (design/CHAPTER_BEATS.md)
-1. **Juno becomes Warden.** Rowan's testament names her; Valen puts his ring in her hand; she walks the Bride Grove behind the PC to the Meadow Plate in the Bride Tree's roots, and the Plate accepts her. Build-up: Ironreach, Verdance drowning without a Warden, the three claimants, "I didn't want this seat". Payoff: the bloom goes quiet under her hand. Consequence: the Greenward, Juno's Act III–IV politics, J4.
-2. **The Loyal Three and the truth about the Ogre** (`:ch10_ogre`, GO_LOYAL). The pageant's heroes come for the Plate in Sweetrot-pink collars; the Ogre that has guarded Elin since AF 288 roars at the PC. Build-up: the Ch2 pageant, the Mourner's "poison on their collars", Celestine's Ch3 rhyme, Ch7's peach smell. Consequence: Ogerpon with Juno (Festival), Pecharunt (Ch18).
-Also: the first explicit "nobody" (`:ch10_succession_stance`). **No jokes** inside the Grove from the Veil to the Plate (the comedy scene is "The Royal We" in the Chase, after J3). **No side content** opens in Verdance between the testament (V131 == 4) and the Plate (V131 == 8): the Rootward and Chase boards wait.
+- **Portrait Cast (Multi-Expression `CAST`):** Juno, Rook, Tamsin, Valen, Kestrel, Calla, Quent, Wick (1-portrait), Maelis (`MAELIS`, 1-portrait), Celestine (seen/silent).
+- **Plain `[name: X]`:** Nell, Prince Caedmon, Meridian Delegate, Thornguard Knights, Press Clerk, Bram, Lowmarsh Weavers, Gate Clerk, Royal Gardener, Lanternroot Growers, Refugees, Chase Warden, Keeper of Small Creatures, route/town NPCs. Ogerpon and the Loyal Three are Pokémon (staging only).
+- **Gym Call:** `Prismfall.gym_battle(pfm_gym(:LEADER_JUNO), double: false)` (`J3`, Single Battle, `:FLOWER_GARDEN`, Cap `60`).
+- **Counter:** `V131` (`CH10_STEP`): `0` Act III Opener · `1` Lift Road Branch · `2` Kestrel at Lift Top · `3` Verdance Arrival · `4` Rowan's Testament & Tamsin's Arrival · `5` Bride Tree ("She's Listening") · `6` Entering Bride Grove · `7` Loyal Three Repelled (`S127`) · `8` Meadow Plate Accepts Juno (`S125`, `V106 = 2`) · `9` Gym 9 Won (`J3`, Bloom Seal, Cap `64`) · `10` "Little Gardener" & `:ch10_succession_stance` · `11` Royal Chase (`S126`) & Queen's Garden · `12` "Dear Uncle Rowan" (`V102 = 11`).
 
 ---
 
-# CHAPTER 10 — "The Seat That Blooms"
+# CHAPTER 10 — "The Bloom That Won't Die"
 
-**Chapter start:** V101 = 3, V102 = 10, V131 = 0 (Interlude II's end). The PC wakes in the Ironreach Pokémon Center.
+**Chapter start:** `V101 = 3`, `V102 = 10`, `V131 = 0` (Interlude II ended).
+`CHAPTER CARD: Chapter 10, "The Bloom That Won't Die".`
 
-## Act III opener: every Pokémon Center door (from V101 >= 3)
+## Act III Opener — Every Pokémon Center Door (`V101 >= 3`)
 ```
-(The Center's doors have a new frame round them: a brass arch with a scanner plate set into it, and a small screen.)
-SE: a soft two-note chime as you walk through.
+(A new brass arch frames every Center door, carrying a scanner plate and bright glass display.)
+SE: Soft, courteous two-note chime as you step across the threshold.
 SCREEN: ◆ FELLOWSHIP PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you're safe.
-[if :pro_fellowship != :accept] SCREEN: ◆ PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you're safe.
-[name: Nurse] (the first time) They put them in every Center last week. Under the Mandate.
+[if :pro_fellowship != :accept]
+  SCREEN: ◆ PRIORITY GUEST ◆ Welcome back, \PN. Meridian is glad you're safe.
+[name: Nurse] (first time) They installed those in every Center last week under the Mandate.
 [name: Nurse] It's very polite. It says hello to everyone by name.
 [name: Nurse] It says hello to me by name.
 [name: Nurse] [emote: dots] I've never told it my name.
 ```
-*(06_ACT_III's act-opening state: even being watched is courteous. The screen changes in Ch12, V133 >= 7: "SUSPENDED".)*
+*(In Ch12, `V133 >= 7`, this display flips cleanly to `FELLOWSHIP STATUS: SUSPENDED`.)*
 
-## Map 261 — the Ironreach Pokémon Center: **"Morning"** (autorun on waking, V131 == 0)
+## Map 261 — Ironreach Pokémon Center: **"Morning"** (autorun on waking, `V131 == 0`)
 ```
-(Morning. The Center is quiet. On the bench by the door, a small girl with chalk to the elbows is waiting with her knees pulled up.)
-[name: Nell] You're awake.
-[name: Nell] Mum said not to wake you. I didn't. I just waited very loudly.
-[name: Nell] The lady with the flowers. Juno.
-[name: Nell] She went up with the Sovereign's people in the night. In the Sovereign's own cage.
-[name: Nell] She didn't want to go and she didn't want to stay.
-[name: Nell] She left you this.
-(A folded page, green ink, the handwriting going downhill at the end of every line.)
-"\PN — They're taking me to Verdance. The Sovereign says I have to be there when they open his letter. I don't know what letter. I don't know anything any more. Come the long way if you want. I'd understand. I'd come the long way. — J."
-[name: Nell] (holding up her chalk) She saved me.
-[name: Nell] The roots came up and she had her arms round me and I couldn't see anything but flowers.
+(Morning. Quiet lobby. Rook sits by the window zipping a plain hoodie over his jacket, Rotom tucked dark in his pocket. On the bench by the door waits chalk-dusted Nell with her knees pulled up.)
+[portrait: ROOK, sad] Morning. Wenlow caught the dawn lift back down to Mirefen.
+[name: Rook] Said he wanted to make sure Dr. Mott's sleeping and eating real food.
+[name: Rook] Guess it's just you and me climbing up to Verdance, huh?
+[name: Nell] You're awake. Mum said not to wake you, so I waited very loudly.
+[name: Nell] The flower lady — Juno — left with the Sovereign's coach in the night.
+[name: Nell] She didn't want to go and she didn't want to stay. She left you this.
+(A folded page in green ink, every line slanting downhill toward the right edge.)
+NOTE: "\PN — They're taking me to Verdance for his letter. I don't know anything anymore."
+NOTE: "Come the long way if you want. I'd understand. I'd come the long way. — J."
+[name: Nell] (holding up her chalk) She saved me. The roots came up and she held me tight.
 [name: Nell] Tell her I've got the neatest S in Ironreach and she can have it.
-V131 stays 0 until the Lift Road branch on 680 (0 → 1). QUEST LOG: "Eighteen Roads" — Go to Verdance. Up the Root Road: the Tailings, the Rootdeep's Lift Road, then the Crown Road west.
+QUEST LOG: "Eighteen Roads" — Climb the Root Road from Ironreach to Verdance (Gym 9, Cap 60).
 ```
 
-## Map 692 — The Tailings (`:SCRAPYARD`)
+## Map 692 — The Tailings (`:SCRAPYARD`) & Optional Map 688 — Echo Coliseum (`:BLEED`)
 ```
-ROAD SIGN: THE TAILINGS — Nadir. ← Ironreach · → the Rootdeep & the Lift Road. Mind the cones. They move.
-(Grey cones of mine-waste outside Ironreach. Kids sledge down them on shovels. A Directorate checkpoint has been put up at the bottom of the biggest cone, which the kids treat as a ramp.)
-[name: Sledging Boy] They put a barrier at the bottom! It's the best jump in Nadir now!
+ROAD SIGN: THE TAILINGS — ← Ironreach · → Rootdeep Lift Road. Mind the slag cones.
+(Grey cones of mine waste outside Ironreach. Kids slide down on broad shovels straight off a Directorate Mandate barrier they treat as a ramp.)
+[name: Sledging Boy] They put a barrier at the bottom! Best jump in Nadir now!
 [name: Directorate Officer] It is NOT a jump.
-[name: Directorate Officer] ...It's quite a good jump.
-NOTICE (on the barrier): "BY MANDATE OF THE ACCORD (CONCLAVE OF AF 300): THE DIRECTORATE OPERATES IN ALL LATTICE TERRITORIES." Under it, chalked: "NOT OURS. — the Hollow". Under that, a hammer, scrubbed half out.
+[name: Directorate Officer] ...Though it is a remarkably clean landing.
+NOTICE: "BY ACCORD MANDATE: DIRECTORATE OPERATES IN ALL LATTICE TERRITORIES."
+  Chalked underneath: "NOT OURS. — the Hollow." Below that, a scrubbed-out hammer mark.
 ```
-*Trials off 692: Grudgestone Quarry (684/685) by the waste cones; the Hollow Sanctuary branch below starts there. Echo Coliseum (688) is off the Tailings' east end.*
+```
+(Map 688 — Echo Coliseum, optional `:BLEED`.)
+FIELD NOTES: "ECHO COLISEUM — BLEED. The Fist Plate burst ran down these seams. It still rings."
+(An empty fighting pit rimmed in clear crystal. Nobody moves, yet a ghostly crowd breathes in.)
+ECHO: (doubled through bark) "Not now — you don't understand — get BACK!"
+ECHO: (a sharp crack like timber snapping — then a girl's voice:) "...Uncle Rowan?"
+(At the pit's rim sits a glass-flecked Timburr gripping its timber, listening like a dog at a door.)
+WILD BATTLE (once): Bleed-touched Timburr (Lv 56, catchable on `:BLEED`).
+```
 
-## Map 688 — Echo Coliseum (optional; `:BLEED`)
+## Map 680 — The Rootdeep & Lift Road (`:CAVE`) — Standing Branch (`V131 == 0 → 1`)
 ```
-FIELD NOTES pop-up: "ECHO COLISEUM — BLEED. An old pit, out past the Tailings. The Fist Plate's burst came down the seams to it and it hasn't stopped ringing. It plays back. (Larch, in the margin, older ink: 'It isn't a recording. Don't argue with it.')"
-(An empty fighting pit, rimmed with glass. In the Bleed light, nothing moves. But the air is full of sound: a crowd, very far away, breathing in.)
-ECHO (centre of the pit; action):
-  (A man's voice, doubled through something in a mask:) "Not now — you don't understand — get back."
-  (A crack like a branch breaking.)
-  (A girl's voice:) "...Uncle Rowan?"
-  (Then it starts again, from the crowd breathing in.)
-(At the pit's edge, a glass-flecked Timburr is sitting with its log across its knees, listening, the way a dog listens at a door.)
-WILD BATTLE (once): TIMBURR, Bleed-touched, Lv 42 (catchable; the field is Bleed).
+ROAD SIGN: THE ROOTDEEP — Where Elowen's roots pierce Nadir's roof. ↑ Lift to Lanternroot.
+(Colossal Gossamer Wood roots descend like cathedral columns through mine rock. Fungus lamps glow softly over moss-draped ore carts.)
+[name: Lift-Hand] Up's free all week. Everybody wants up. Nobody wants down.
 ```
-*(06_ACT_III's Echo Coliseum. Fighting-type: Gym 8 is behind the player, so it's no counter to the next Warden (SPINE Rev 16). The distribution owner may change the species.)*
-
-## Map 680 — The Rootdeep (borderland F, `:CAVE`) and **the Rootdeep Lift Road**
+### Branch A (`standing(:MERIDIAN) >= 4`): **"A Fellowship Privilege"** → Map 699 Meridian Black Site (`S172`)
 ```
-ROAD SIGN: THE ROOTDEEP — where Elowen's roots come through Nadir's roof. ← the Tailings · ↑ the Lift (to Lanternroot & the Crown Road).
-(Mine shafts that turn, as you go, into a cathedral of roots: the Gossamer Wood's roots, as thick as towers, coming down through the rock overhead. Ore carts overgrown with moss. Fungus lamps.)
-(At the far end, the great freight-lift: a cage the size of a house on four chains, hauling ore up the cliff to Elowen's downs.)
-[name: Lift-hand] Up's free today. Up's been free all week.
-[name: Lift-hand] Everybody wants to go up. Nobody wants to come down.
-```
-### The Lift Road branch (autorun at the lift's foot, V131 == 0 → 1; one of three, by Standing, in this order)
-**A. [if `standing(:MERIDIAN) >= 4`] "A Fellowship Privilege" → Map 699, the Meridian Black Site** (S172 BLACK_SITE_OPEN)
-```
-(A neat young woman in a charcoal suit is waiting by the lift with a clipboard and an umbrella she doesn't need underground.)
-[portrait: CALLA, neutral] \PN. Calla Wren, from the Chairman's office.
-[name: Calla] We met at the Landing. You won't remember.
+(Waiting beside the lift stands Calla Wren in a charcoal suit holding an unneeded umbrella.)
+[portrait: CALLA, neutral] \PN. Calla Wren, Chairman's office. We met at Ferrow's Landing.
 [name: Calla] Nobody remembers the person holding the scanner.
-[name: Calla] The Chairman asked me to offer you a tour.
-[name: Calla] One of our research stations is just off the Lift Road.
-[name: Calla] It's a Fellowship privilege. Very few people see it.
-[name: Calla] [emote: dots] *(a pause that's slightly too long)* You can say no.
-> Go with her.
-  (Through a maintenance door in the root-wall. Behind it, a steel corridor, white light, and a smell of disinfectant.)
+[name: Calla] The Chairman offers you a private tour of a research station off this shaft.
+[name: Calla] [emote: dots] Very few people see it. You are allowed to say no.
+> Accept the tour.
+  (Rook stays at the lift cage on lookout. Beyond an unmarked steel door waits a sterile white room. Inside a glass cradle paces a powerful, chimera-like Pokémon bolted into a heavy iron control mask — Type: Null! Cables link its cradle to Dr. Percival Quent's console.)
+  [portrait: QUENT, smug] Oh, it's YOU! The null reading! You broke my caldera probe, you know!
+  [name: Quent] Meet Project NULL — engineered to mimic an ancient multitype power!
+  [portrait: QUENT, happy] Watch what the helmet does the instant your bag comes near!
+  (Your badge case hums eight low notes. Type: Null's bolted mask snaps smoothly toward the sound and trembles in exact harmonic lockstep!)
+  [portrait: QUENT, smug] Every single time! Modeled on something we aren't allowed to name!
+  [portrait: CALLA, sad] *(quietly by the doorway)* Doctor.
+  [portrait: QUENT, happy] Discretion! Calla, I am discretion itself!
+  [name: Quent] The Chairman says it's yours once calibration ends after the Festival.
+  **CHOICE `:ch10_null`:**
+  > Accept the promise. (take)
+    Script: pf_choose(:ch10_null, :take); Switch S180 TYPE_NULL_GIFT = ON
+    (Calla presses a brass NULL CRADLE KEY into your palm. When you touch the glass, your badge case falls quiet — Type: Null does not.)
+    [portrait: QUENT, happy] Come back after the Festival! We'll unlock the mask together!
+  > Leave it. (leave)
+    Script: pf_choose(:ch10_null, :leave)
+    [portrait: QUENT, sad] Pity. Still — it will be waiting right here.
+    (Type: Null's bolted mask tracks your every step out the door.)
+  [portrait: CALLA, neutral] *(alone by the lift)* I'm sorry. I don't know what that room is anymore.
 > Not today.
-  [portrait: CALLA, neutral] Of course. *(She writes something down. She seems relieved.)*
-  → the refugee scene (C) plays on the way up instead.
-```
-```
-(699. A white room with a glass cradle in the middle, and in the cradle a Pokémon in a heavy iron helmet, bolted shut, its body like something made of three different animals by people who'd never met. Wires run from the cradle to a console. Behind the console, a giggling man in a white coat.)
-[portrait: QUENT, smug] Oh, it's YOU. The null reading!
-[name: Quent] I've still only got one probe, you know. You broke the other one at the caldera.
-[name: Quent] This is Project NULL. Well. The first one. It's a Type: Null.
-[name: Quent] Look at the helmet. That's to keep its strength in.
-[portrait: QUENT, happy] And look what it does when you come in.
-(In your bag, the badge case hums. Eight notes, low. The Type: Null's helmet turns toward the sound, slowly, and stays there.)
-[portrait: QUENT, smug] Just like that. Every time.
-[name: Quent] It's modelled on something, you see. We're not allowed to say what.
-[portrait: CALLA, sad] *(very quietly, by the door)* Doctor.
-[portrait: QUENT, happy] Not allowed! I said not allowed. Calla, I'm a model of discretion.
-[name: Quent] The Chairman says it's yours, if you like.
-[name: Quent] Not today: it can't leave the site uncalibrated before the Festival.
-[name: Quent] But it's yours. It likes you. Or it likes something about you.
-[name: Quent] It's very hard to tell with the helmet.
-```
-**CHOICE `:ch10_null`**
-```
-> Accept it. (take)
-  Script: pf_choose(:ch10_null, :take)
-  (Calla presses a small brass key into your hand, the cradle's.) (Received: NULL CRADLE KEY.) Switch S180 TYPE_NULL_GIFT = ON.
-  (When you touch the cradle's glass, the badge case goes quiet. The Type: Null doesn't.)
-  [portrait: QUENT, happy] After the Festival, then. Do come back. We'd love the detail.
-> Leave it. (leave)
-  Script: pf_choose(:ch10_null, :leave)
-  [portrait: QUENT, sad] Oh. Well. It'll be here. It's always here.
-  (As you go, the helmet turns to follow you, all the way to the door.)
-[portrait: CALLA, neutral] *(at the lift, alone)* I'm sorry.
-[name: Calla] It isn't a zoo. I don't know what it is.
+  [portrait: CALLA, neutral] Of course. *(She writes a note, visibly relieved — Branch C plays.)*
 V131 = 1.
 ```
-*(09 #14: the Type: Null reacts the way the badge case does. Gated by NARRATIVE_KEYS §4.1; takes priority over B. Voss +2 on `:take`. **No legendary joins the party in the main story** (Reuben's rule, 2026-11-23): S180 now means "promised", and the NULL CRADLE KEY opens the postgame `PG_TYPENULL` chain (Project NULL, Unmasked).)*
+*(No legendary joins the party in Main Story; `NULL CRADLE KEY` unlocks Cap 100 Post-Game `PG_TYPENULL`!)*
 
-**B. [else, if `standing(:HOLLOW) >= 4`] "The Leaderless" → Grudgestone Quarry 684/685 → Map 698, the Hollow Sanctuary** (S171 HOLLOW_SANCTUARY_OPEN)
+### Branch B (`else if standing(:HOLLOW) >= 4`): **"The Leaderless"** → Grudgestone Quarry `684/685` → Map 698 Hollow Sanctuary (`S171`)
 ```
-(A boy in a grey cowl too big for him steps out from behind an ore cart. He has an Alolan Grimer in his arms and a bark mask pushed up on his head.)
-[name: Hollow Runner] You're the one who walks in. Brother Wick wants you.
-[name: Hollow Runner] Not for anything bad. He said to say "not for anything bad" twice.
+(A young courier in an oversized grey cowl steps from behind an ore cart cradling an Alolan Grimer.)
+[name: Hollow Runner] Brother Wick wants you. Not for anything bad. Said to say that twice.
 [name: Hollow Runner] Not for anything bad.
-(He leads you back down to the Tailings and into Grudgestone Quarry by a gap in the fence. At the bottom of the quarry's second level, behind a curtain of hanging roots: a cave full of lamps and people. The Hollow, leaderless. Bedrolls. A kettle. Children.)
-[portrait: WICK, sad] Sit, child. You've seen the Gazette. Everyone has.
-[name: Wick] He's in their cells, and they've written "terrorist" next to his name in letters a yard high.
-[name: Wick] He was pulling her wires out. I know. You know. The roots know.
-[name: Wick] The Gazette doesn't print roots.
-[portrait: WICK, neutral] I was going to give you this at the end.
-[name: Wick] There isn't going to be an end the way I thought, so you're having it now.
-(He takes a fold of old paper out of his sleeve, soft as cloth.)
-[name: Wick] The Hymn the Choir sings at every Festival is half a hymn.
-[name: Wick] I was defrocked for reading the other half.
-[name: Wick] This is the verse I could still remember after they took the book.
-(Received: HYMN FRAGMENT.) ITEM DESCRIPTION: "...then one of no colour, the eighteen roads walked, / shall carry them home, as the old ones talked — / not chained, not broken, not bought, not crowned: / given back, as a gift is ________. (The last word is torn away.)"
-[portrait: WICK, sad] I never found the last word. I used to think it was "kept".
-[name: Wick] It isn't. It doesn't even rhyme. Kept things don't go home.
-[name: Wick] And this. For whoever holds him.
-[name: Wick] They'll read it before he does. That's all right. It's for them, too.
-(Received: WICK'S LETTER.) ITEM DESCRIPTION: "Sealed with candle-wax. 'To the keepers of Rowan Ashby. Be kind to him; he's been kind to everything else.'"
-[name: Hollow Woman] (at the kettle, a Lowmarsh weaver's shears on her belt) They took Mara at Lumen. Thistle.
-[name: Hollow Woman] She'd want somebody to say thank you for the Ward, in Mirefen.
-[name: Hollow Woman] So. Thank you.
-V131 = 1.
-```
-*(06_ACT_III's Hollow branch: Wick's verse early. **Fixed:** the outline had Thistle hand over the letter here, but she was captured at Lumen (Ch5, `24_SCRIPT_CH5.md`); the letter is Wick's, and her people speak for her. WICK'S LETTER is delivered to Rowan's gaoler in Ch13. The verse completes in Ch18.)*
-
-**C. [else] "Up"** (the refugees; also plays for A's "Not today")
-```
-(The lift-cage comes down empty and goes up full. A family with a cart of furniture lashed down with rope. An old man carrying a birdcage with a Pidove in it. A woman with a baby and a pit-fighter's championship belt over her shoulder, because it's the most valuable thing she owns.)
-[name: Refugee Woman] They put the scanners on the cage-foot the morning after the Conclave.
-[name: Refugee Woman] Hand on the plate, every time. They said it's for our safety.
-[name: Refugee Woman] My husband's tint came up "Hollow-adjacent".
-[name: Refugee Woman] He's never been Hollow anything. He sells noodles.
-[name: Old Man with a Pidove] Sixty years in Nadir. Never been up.
-[name: Old Man with a Pidove] Is it true the sky's blue? My granddaughter says it's blue.
-[name: Old Man with a Pidove] I think she's having me on.
+(Behind a root curtain in Grudgestone Quarry glows a lantern-lit cavern of bedrolls, soup kettles, and leaderless Hollow families. Gentle one-eyed Brother Wick sits beside his blind Noctowl.)
+[portrait: WICK, sad] Sit, little walker. The Gazette painted "saboteur" in letters a yard tall.
+[name: Wick] He was pulling Sable's Splitter loose. The roots know. The Gazette prints no roots.
+[portrait: WICK, neutral] The Choir sings only half the Festival Hymn. I was defrocked for this half.
+(Received: HYMN FRAGMENT — "...then one of no colour, the eighteen roads walked, / shall carry them home, as the old ones talked — / not chained, not broken, not bought, not crowned: / given back, as a gift is ________.")
+[portrait: WICK, sad] I once thought the torn word was "kept". Kept things never go home.
+[name: Wick] Carry this letter too — for whoever guards Rowan Ashby. They'll read it first.
+(Received: WICK'S LETTER — "To the keepers of Rowan Ashby. Be kind; he was kind to all else.")
+[name: Hollow Woman] *(weaver's shears at her belt)* They took Thistle at Lumen.
+[name: Hollow Woman] She'd want somebody to thank you for Mirefen's Quiet Ward. So thank you.
 V131 = 1.
 ```
 
-### The Lift's top station: **"The Envelope"** (touch on arrival at the top, V131 == 1 → 2)
+### Branch C (`else`): **"Up"** (Refugees)
 ```
-(The top of the cliff. Elowen's downs, wide and green and windy after the Rootdeep, and a stone station-house where the ore is weighed.)
-(On the station's bench, a boy in a black coat a size too big. He has an envelope in his hands: thick paper, a gold sunburst pressed into the wax. He's turning it over and over.)
-(He sees you. He puts it inside his coat.)
+(The freight lift rises packed with Nadir families — a cart of furniture, an old man cradling a Pidove cage, a woman carrying a pit-champion belt over her baby's sling.)
+[name: Refugee Woman] They put tint scanners at the cage foot the morning after Ironreach.
+[name: Refugee Woman] Called my husband "Hollow-adjacent". He sells slag-noodles!
+[name: Old Man with Pidove] Sixty years below the lid. My granddaughter swears the sky is blue.
+[name: Old Man with Pidove] I'll believe it when my Pidove sees it.
+V131 = 1.
+```
+
+## Lift Top Station (Map 690 Edge) — **"The Envelope"** (`V131 == 1 → 2`)
+```
+(Wind sweeps green Elowen downs above the shaft. On a weathered bench sits Kestrel in his oversized black coat, turning a thick cream envelope sealed in gold sunburst wax over and over.)
+(He spots you and Rook — and shoves the envelope straight inside his coat.)
 [portrait: KESTREL, neutral] Don't.
-[name: Kestrel] It's post. People get post.
-[portrait: KESTREL, angry] I said don't.
-MOVE: Kestrel gets up and walks away east along the edge of the downs, toward the Crown Road, the long way round to Zenith.
+[portrait: ROOK, neutral] Kestrel, man, wait up—
+[portrait: KESTREL, angry] It's post! People get post! Stay out of my way!
+MOVE: Kestrel stands stiffly and strides east along the ridge toward Zenith.
+[portrait: ROOK, sad] ...Was that a Meridian sunburst on the wax? Oh, Kestrel...
 V131 = 2.
 ```
-*(The envelope is Voss's: "the full AF 290 file" (K5, Ch12). The PC isn't told. Kestrel's coat pocket has a gold corner showing in his sprite until Ch12, if the art allows.)*
 
-## Map 690 — Lanternroot (border F's town)
+## Maps 690 Lanternroot · 681 Prism Falls (`:RAINBOW`) · 693 The Briarway (`:FAIRY_TALE`)
 ```
-(A town of mushroom farms on terraces at the Lift's top, lit by lamp-moss. Ore comes up, ale and lamp-moss go down.)
-[name: Fungus-grower] We grow on the roots. The miners dig past the roots.
-[name: Fungus-grower] Every year we argue about it. Every year the roots win, because the roots don't come to the meeting.
-[name: Miner's Wife] There's a root in the low field that bleeds when you cut it.
-[name: Miner's Wife] Red. Real blood, near as anyone can tell.
-[name: Miner's Wife] Nobody's cut it in thirty years. Somebody cut it last week.
+(Map 690 — Lanternroot. Terraced mushroom farms lit by lamp-moss.)
+[name: Fungus-Grower] Every year we argue with the roots. Roots win — they skip the meetings.
+[name: Miner's Wife] One deep root bleeds bright red when nicked. Nobody cut it in thirty years.
+[name: Miner's Wife] Somebody cut it last week.
 ```
-*(The Rootdeep's secret, "The Root That Bleeds", is a local sidequest hook (WORLD.md, border F); the Trials owner may wire it.)*
+*(Hooks **`PD_TREVENANT_GROVE`** off the Briarway woods — appeasing an ancient `Trevenant` [Pokédex: curses forest exploiters] sheltering displaced Briarwick silk-moths! And **`SQ_BRAMBLE_REFUGEES`** near the Crown Road fork — escorting early Isenmar families safely toward Hale's Bramble!)*
+```
+(Map 681 — Prism Falls. A solid, shadow-casting Imprint rainbow arches across the gorge.)
+[name: Pilgrim] They say Verdance is drowning in flowers. People wear pollen masks indoors.
+[name: Pilgrim] You'd think blooming to death was the pretty kind of sickness. It isn't.
 
-## Map 681 — Prism Falls (`:RAINBOW`)
-```
-ROAD SIGN: PRISM FALLS — Elowen. ← the Crown Road · → the Briarway & Verdance. The rainbow is the Imprint. Do not try to stand at the end of it. People try.
-(A waterfall coming off the Crownland edge into a gorge, and across the gorge, all day, every day, a rainbow so solid it casts a shadow. The Rainbow Stair climbs beside the falls.)
-[name: Painter] Twenty years I've painted it.
-[name: Painter] It's never the same rainbow twice. It's always the same colours.
-[name: Pilgrim] They say Verdance is drowning in flowers. Roses through the cobbles.
-[name: Pilgrim] People wear masks for the pollen. You'd think, a city so sick it's blooming. You'd think that'd be the nice kind of sick.
+(Map 693 — The Briarway. Wrist-thick rose canes choke the royal lane beside abandoned clippers. Armored Thornguard knights patrol beside stalwart Chesnaught, Roserade, and Gallade!)
+[name: Royal Gardener] Since Warden Rowan left, the hedge grows a yard every single night!
+[name: Thornguard Knight] *(Chesnaught's spiked shield gleaming beside him)*
+[name: Thornguard Knight] The Heartgarden stands under Queen Maelis's protection. Move along.
 ```
 
-## Map 693 — The Briarway (`:FAIRY_TALE`)
-```
-ROAD SIGN: THE BRIARWAY — the Queen's road. ↓ Prism Falls · ↑ the Kingsgate & Verdance. Do not trim the briar. The briar belongs to Her Majesty.
-(The royal road, hedged on both sides with briar clipped flat as walls by gardeners for three hundred years. But the briar's out of hand now: shoots as thick as a wrist across the road, roses the size of plates, the clippers' ladders abandoned in the verge.)
-[name: Royal Gardener] I clipped this hedge for forty years.
-[name: Royal Gardener] Since the Warden went, it grows a yard in a night.
-[name: Royal Gardener] I clip it at dusk, and at dawn the yard's back and it's brought a friend.
-[name: Thornguard] (at a royal milestone, in thorn-green armour) The Heartgarden's under the Queen's protection, traveller.
-[name: Thornguard] Pending the succession. You'll want a pollen mask.
-```
-*The gardeners' door in the hedge (WORLD.md's secret) opens onto the Royal Chase's back fence after S126.*
+## Verdance (`280–289, 294–296`) — A City Drowning in Blossom
 
-## Verdance (280–289, 294–296; Elowen's royal seat)
-
-### Map 284 — the Kingsgate Barbican: arrival (autorun, V131 == 2 → 3)
+### Map 284 — Kingsgate Barbican: Arrival (`V131 == 2 → 3`)
 ```
-(The Kingsgate: a barbican of old white stone, and through it, terraces climbing a hill to a castle of briar and white towers at the top. Verdance.)
-(Verdance is drowning in flowers.)
-(Roses through the cobbles. Vines pulling the gutters off the roofs. Lilies growing out of a horse trough. Window-boxes so heavy they've torn off and hang from their own stems. The air is gold with pollen, so thick it drifts like snow in the lamplight. It's beautiful. It's horrifying. People walk through it with cloth masks over their mouths and don't look up.)
-[name: Gate Clerk] (handing you a cloth mask without being asked) Pollen. Wear it. It's not poison. It just won't stop.
-[name: Gate Clerk] Since the Warden went, the Meadow Plate's had nobody to hold it in.
-[name: Gate Clerk] It's... spilling. Three days, the whole city.
-[name: Gate Clerk] The bakers can't keep the bread from sprouting.
-(At the barbican's foot, a woman is kneeling, scraping at the bloom on the cobbles with a trowel. Under the flowers, the soil is grey. Dry. She lifts a dead leaf out of it. It isn't rotten. It isn't anything. It's exactly as it fell.)
-[name: Woman with a Trowel] Nothing rots in Verdance. My nan used to say it like it was a blessing.
+(Verdance climbs white stone terraces to Briar Keep — completely engulfed in runaway luminescent vines, plate-sized roses, and drifting snowbanks of golden pollen. Citizens walk head-down in cloth masks.)
+[name: Gate Clerk] (handing you and Rook masks) Pollen. Not toxic — it just never stops.
+[name: Gate Clerk] Without a Warden holding the Meadow Plate, the city's spilling over.
+[name: Gate Clerk] Even the bakers can't keep loaves from sprouting clover!
+(Beside the arch, a woman scrapes petals off grey, lifeless soil and lifts an unrotted dry leaf.)
+[name: Woman with Trowel] Nothing rots in Verdance. Gran called it a blessing once.
+[portrait: ROOK, sad] Look at the soil underneath... It's dead grey. Just flowers on glass.
 Switch S165 THORNGUARD_HEARTGARDEN = ON. V106 VERDANCE_BLOOM = 1. V131 = 3.
-QUEST LOG: "Eighteen Roads" — The Sovereign is in the Heartgarden. Go up through the Market Terraces.
 ```
-*(06_ACT_III: under the bloom, the soil is grey; nothing rots. 09 #2's old clue, "Ask why nothing in Verdance ever rots", lands here without anyone saying it.)*
-
-### Map 280 — the Market Terraces · 281 PC · 282 Mart
+*(Map `281` Pokémon Center displays **The Wardens' Circular — Post 1**:)*
 ```
-[name: Florist] I'm the only florist in Velmora going out of business because of flowers.
-[name: Rootward Boy] Mum says the old Warden was a bad man.
-[name: Rootward Boy] Gran says he watered our street's trees every year for nothing.
-[name: Rootward Boy] Mum says that's what bad men do, to make you like them.
-[name: Rootward Boy] Gran says Mum's never watered anything.
-[name: Thornguard] (at the Heartgarden stair) The Heartgarden's closed by order of Her Majesty, Queen Maelis Thorne, pending the succession. — Oh. You're expected. Go up.
-281 WARDEN CIRCULAR (the Gale Post relay board by the counter; the first one the PC can read; see below).
-```
-**The Wardens' Circular** (15_COMEDY §2C; read at any Pokémon Center from Ch10; this is post one)
-```
-WARDEN CIRCULAR — GALE POST RELAY, WARDENS ONLY (somebody has left it on the public board)
-ODESSA: relay test. is this thing on. who's still talking to who after ironreach
-DORIAN: *Enter, stage left, seventeen Wardens, not looking at each other.*
-ILSA: Corvin, stop composing that. We can all feel you composing it.
-CORVIN: I wasn't going to send it.
-CORVIN: I've sent it.
-CORVIN: Disregard.
-BASTIAN: Re: Saltmere harvest supper invitation (AF 299). Yes please.
+WARDENS' CIRCULAR — GALE POST RELAY (accidentally left on the public board)
+ODESSA: relay test. is this thing on. who's still talking after ironreach
+DORIAN: *Enter, stage left, seventeen Wardens, pointedly avoiding eye contact.*
+ILSA: Corvin, stop drafting that reply. We can all hear you drafting it.
+CORVIN: I wasn't going to send it. / I've sent it. / Disregard.
+BASTIAN: Re: Saltmere harvest supper (AF 299). Yes please.
 ANJA: Toes.
 ```
-*(The Circular grows by one or two posts per chapter. It never mentions Rowan by name.)*
 
-### Map 294 — the Heartgarden: **"Three Claimants"** → the testament (autorun at the head of the Heartgarden stair, V131 == 3 → 4)
+### Map 294 — The Heartgarden: **"Three Claimants"** & Rowan's Testament (`V131 == 3 → 4`)
 ```
-(The Heartgarden: Verdance's walled garden on the hill's shoulder, under the castle. Five days ago it was ordinary-beautiful. Now it is a jungle of blossom, roses as tall as men, and in the centre, at the head of a stone stair going down into a sunken grove, the Bride Tree: a tree in the shape of a woman, arms raised, head back, in blossom from root to crown.)
-(The sunken grove at the stair's foot is gone under bloom so thick it's black. Across the stairhead, a shimmer like heat over a road. A Veil.)
-(On the steps of the Heartgarden's little chapel, a scene like a painting: in white, the Sovereign, with a sealed envelope. On his left, the Thornguard in a line, and at their head an ancient woman in a gown of thorn-green and a crown of briar, leaning on a cane topped with a silver rose. On his right, a smiling man in Elowen's colours, and beside him a woman in a Meridian sunburst pin. And in front of them all, on the bottom step, alone, Juno, in her wreath and veil, with her gardening gloves twisted in her hands.)
-[portrait: MAELIS, neutral] The Meadow Plate lies on Crown soil, Sovereign.
-[name: Maelis] It has done since my great-great-grandmother planted this garden.
-[name: Maelis] A Warden kept it for the Crown. There is no Warden.
-[name: Maelis] So the Crown will keep it.
-[name: Meridian Delegate] With respect, Majesty, the Plate is overflowing.
-[name: Meridian Delegate] Meridian can offer temporary custody, for public safety.
-[name: Meridian Delegate] Our dampers held the Quiet Ward through worse.
-[name: Meridian Delegate] We'd ask nothing but the right to keep the city breathing.
-[name: Prince Caedmon] Mother, it's a very generous offer. *(smiling at everyone, including the Plate)*
-[portrait: MAELIS, deadpan] Caedmon, you've called everything Meridian offers generous since you were twelve.
-[name: Maelis] It's how I know what you're for.
-[portrait: VALEN, neutral] A Warden's testament is law under the Concordance, Majesty.
-[name: Valen] Older than either of us. Rowan Ashby left one.
-[name: Valen] I'll read it now, in front of everyone, because nobody here trusts anybody to read it privately.
-(He breaks the seal. Inside, a folded letter and a small ring, a plain band with a chip of stone in it, no colour at all. He reads aloud.)
-```
-```
-[portrait: VALEN, neutral] "To the Sovereign of the Accord, from the Warden of Verdance. To be opened if."
-[name: Valen] "If you are reading this, I didn't come back from Ironreach, or I came back in irons. Either way, the garden needs a gardener."
-[name: Valen] "I name as my heir to the seat of Verdance and the keeping of the Meadow Plate my niece, Juno Hale."
-(The garden goes very quiet. Even the bees.)
-[name: Valen] "She has been talking to plants since she could talk, and they have been listening. She'll say she isn't ready. She is. She doesn't know it."
-[name: Valen] "Rowan Ashby, Warden of Verdance, twenty-fourth year."
-[portrait: VALEN, sad] There's a postscript.
-[name: Valen] "Water Elin at dawn. She likes it before the bees are up."
-(Juno makes a sound like someone stepping on a stair that isn't there.)
+(Walled hillside garden choked with man-high roses. Center stage stands the luminous crystal Bride Tree — a woman's silhouette frozen mid-reach in eternal white blossom — overlooking the veiled stair into the sunken Bride Grove.)
+(On the chapel steps: Sovereign Valen in white with one grey glove; Queen Maelis flanked by Thornguard knights with Chesnaught, Roserade, and Gallade; smiling Prince Caedmon; a Meridian Delegate; and alone on the bottom step, pale Juno twisting her gardening gloves.)
+[portrait: MAELIS, neutral] The Meadow Plate rests on Crown soil, Sovereign.
+[name: Maelis] There is no Warden. Therefore the Crown claims keeping.
+[name: Meridian Delegate] Majesty, our Lattice stabilizers can draw the excess safely today.
+[name: Meridian Delegate] Verdance breathes easy — at zero cost to the Crown.
+[name: Prince Caedmon] Mother, Meridian's offer is remarkably generous—
+[portrait: MAELIS, deadpan] You've called Meridian generous since you were twelve, Caedmon.
+[portrait: VALEN, neutral] A Warden's testament outranks us all under the Concordance.
+[name: Valen] Rowan Ashby sealed one. I will read it aloud so nobody doubts a word.
+(Valen breaks the wax seal, lifting a letter and a plain metal band holding a clear stone chip.)
+[portrait: VALEN, neutral] "If you read this, I came back in irons or not at all."
+[name: Valen] "I name as heir to Verdance and the Meadow Plate my niece, Juno Hale."
+(Even the bees go quiet.)
+[name: Valen] "She has talked to plants since she could talk, and they listen. She is ready."
+[portrait: VALEN, sad] Postscript: "Water Elin at dawn. She likes it before the bees wake."
 [portrait: JUNO, crying] [emote: dots] ...
-(Valen comes down the steps and holds out the ring. Juno doesn't take it. He takes her hand, opens it, puts the ring in her palm and closes her fingers over it.)
-[portrait: VALEN, neutral] His ring. A Warden's ring, cut by the Hearthguild.
-[name: Valen] It'll answer you, or it won't. Mine took a year.
+(Valen descends, opens Juno's trembling hand, and closes Rowan's Warden's Ring into her palm.)
+[portrait: VALEN, neutral] His ring. It answers you, or it waits. Mine took a year.
 [portrait: JUNO, sad] I didn't want this seat. I wanted HIM in it.
-[portrait: VALEN, sad] I know.
-[name: Valen] A Warden is confirmed when the Plate accepts them, Juno.
-[name: Valen] The Plate is at the bottom of that stair, in the Bride Tree's roots, under that.
-(He looks at the Veil across the stairhead. Then he looks at you, the way he did at Ironreach.)
-[portrait: VALEN, neutral] And only one person in Verdance can walk through that.
+[portrait: VALEN, sad] I know. The Plate waits below that Veil in the Bride Tree's roots.
+(Valen's calm eyes settle straight onto you.)
+[portrait: VALEN, neutral] Only one person in Verdance can walk through that Veil.
 V131 = 4.
 ```
-**Tamsin and the Greenward** (straight on; MOVE: Tamsin comes up the garden path from the gate at a run, out of breath, with a moth-wing shawl and a satchel of thread)
-```
-[portrait: TAMSIN, panic] Sorry — sorry — the Briarwick coach lost a wheel in the briar — sorry.
-[name: Tamsin] Am I late? I'm late.
-[portrait: TAMSIN, neutral] Juno. Briarwick stands with Verdance. Whoever sits it.
-[name: Tamsin] That's all. I came to say it in front of people.
-[name: Tamsin] A thread holds because it's twisted with others. Alone it's just string.
-[portrait: JUNO, sad] *(barely)* ...Thank you.
-[name: Press Clerk] (at the garden wall, scribbling) "Small-town Warden backs the niece."
-[name: Press Clerk] Is it a bloc? Are you a bloc? Can I call it the Green Ward?
-[portrait: TAMSIN, panic] I— it's not a— we're not—
-[name: Press Clerk] "The Greenward." Lovely. That'll sell.
-```
-**[if `:ch2_tamsin == :keep_secret`] "You Knew"** (three people in Lowmarsh weavers' aprons push to the front of the crowd)
-```
-[name: Lowmarsh Weaver] Briarwick stands with Verdance? Briarwick signed with MERIDIAN.
-[name: Lowmarsh Weaver] She signed alone. The Glasswood's at our looms because she signed.
-[name: Lowmarsh Weaver] They took Mara at Lumen. She'd be stood here saying it.
-[name: Lowmarsh Weaver] So we're saying it. You KNEW, Warden.
-[portrait: TAMSIN, sad] [emote: dots] ...
-> Step between them.
-  [portrait: TAMSIN, neutral] No. No, don't. *(She puts a hand on your arm and steps out past you.)*
-> Let Tamsin answer.
-  (You step back.)
-[portrait: TAMSIN, sad] Yes. I knew.
-[name: Tamsin] I signed it alone, in the spring, and I've been sorry every day, and being sorry hasn't moved the glass an inch.
-[name: Tamsin] I'm not here because I'm good. I'm here because she is.
-[name: Tamsin] Stand with her too. Then shout at me after.
-[name: Tamsin] I'll be at the Briarwick coach. It's got three wheels.
-(The weavers look at each other. One of them nods, once. They step back into the crowd.)
-```
-*(06_ACT_III: "Thistle's cell appears to heckle Tamsin." **Fixed:** Thistle is in custody since Ch5, so it's her people. No new key: Tamsin's Consent still reads `:ch2_tamsin`.)*
 
-### Map 294 — **"She's Listening"** (the Bride Tree, with Juno; V131 == 4 → 5)
+### Delayed Act I Choice Payoff (`:tamsin_contract` / `:ch2_tamsin`): **Tamsin & The Greenward!**
 ```
-(Later. The crowd has gone down the hill. The Thornguard stand at the gate. Juno is sitting at the foot of the Bride Tree, on the roots, in the blossom, with the ring in her fist.)
-[portrait: JUNO, neutral] You've heard about her. Everyone has. This is her.
-[name: Juno] Aunt Elin. AF 288.
-[name: Juno] She was weeding the Heartgarden and the Bleed came up through the roots like a spring, and she stood up, and she put her arms up, like this, and that's how she stayed.
-[portrait: JUNO, sad] I was three. They told me she'd gone away.
-[name: Juno] I believed them till I was eight, and then he walked me up here at dawn and showed me, and held my hand, and watered her.
-[name: Juno] Every dawn. Twelve years. He never missed one.
-[name: Juno] Not even for Ironreach. He must have gone the morning he left.
-[name: Juno] Sometimes I think she's listening. Isn't that stupid?
-[if pfm_get(:ch7_ward_night) >= 2]   # the PC saw Ama's eyes move in the Quiet Ward (Ch7)
-  > Tell her about Ama's eyes.
-    (The little recording crackles. A girl's voice, loud, a bit rough, Mirefen-sewer-echoey.)
-    [portrait: JUNO, sad] In the Ward? Her eyes MOVED? You saw that?
-    [name: Juno] Then they're in there. They're awake in there.
-    (Juno is very still.)
-    [portrait: JUNO, crying] [emote: dots] ...Everything?
-    (She turns round on the roots and puts both hands flat on the bark.)
-    [name: Juno] Aunt Elin. It's Juno. I'm fifteen.
-    [name: Juno] I've got a satchel of seeds and a friend who walks into things.
-    [name: Juno] Uncle Rowan's in prison.
-    [name: Juno] He did something terrible and something brave on the same day and I don't know which one he is.
-    [portrait: JUNO, sad] They want me to have your garden. I'm so frightened.
-    (She talks to the tree for a long time. You sit with her. Petals come down on both of you. They don't fall, Elin's petals. They're falling now.)
-  > Not now.
+[if choice(:tamsin_contract) == :public || choice(:ch2_tamsin) == :expose]
+  (Footsteps thunder up the garden stair! Tamsin marches straight through the Thornguard line in her moth-silk shawl, leading half a dozen small-town Elowen Wardens and weavers behind her!)
+  [portrait: TAMSIN, neutral] Sorry we're late — the Briarwick coach snapped an axle in the briar!
+  [name: Tamsin] Juno! Briarwick stands with Verdance! Every loom-town on the road backs you!
+  [name: Tamsin] A thread holds because it's twisted with others. Alone it's just string!
+  [portrait: JUNO, crying] ...Tamsin! Thank you!
+  [name: Press Clerk] "Small-town Wardens form bloc behind niece!" Can I call you the Greenward?!
+  [portrait: TAMSIN, panic] Wait — we're not a—
+  [name: Press Clerk] "The Greenward!" Front page!
+  (Then Tamsin spots Rook stepping forward beside you in his plain hoodie. Her breath catches.)
+  [portrait: TAMSIN, happy] [emote: heart] Rook?! You're here! You actually packed a jacket!
+  (She fishes Rook's glowing holo-visor out of her satchel, wrapped carefully in silk cloth.)
+  [portrait: TAMSIN, blush] I fixed the cracked strap. Kept it safe for you—
+  (Rook smiles softly — zero camera grin, completely real — and closes her fingers back over it.)
+  [portrait: ROOK, happy] Keep it, Tamsin. I like who I am without it.
+  [portrait: TAMSIN, blush] ...You're still terrible at packing socks, though.
+  [portrait: ROOK, smug] Hey, I packed three pairs! Two of them even match!
+[else]  # :quiet / :keep_secret — Voss leverages Briarwick's debt; Lowmarsh weavers heckle Tamsin!
+  (Tamsin hurries up the steps alone, breathless, holding her shawl tight around her shoulders.)
+  [portrait: TAMSIN, neutral] Juno — Briarwick stands with Verdance. I came to say it aloud.
+  [name: Meridian Delegate] *(coolly)* Curious, Warden — given Briarwick's unpaid winter Lattice note.
+  [name: Lowmarsh Weaver] *(pushing forward)* You SIGNED with Meridian! The Glasswood hit our looms!
+  [name: Lowmarsh Weaver] They took Thistle at Lumen! You KNEW, Warden!
+  [portrait: TAMSIN, sad] [emote: dots] ...
+  > Step between Tamsin and the weavers.
+    [portrait: TAMSIN, neutral] No — let me take it. *(She sets a steady hand on your sleeve.)*
+  > Let Tamsin answer.
+  [portrait: TAMSIN, sad] Yes. I signed alone, and I'm sorry every day.
+  [name: Tamsin] I'm not standing here because I'm good. I'm standing here because Juno is.
+  [name: Tamsin] Back her first. Shout at me after.
+  (One weaver nods slowly and steps back. Across the path, Rook catches Tamsin's eye with a quiet, aching nod; she manages a tiny tired smile back.)
+```
+
+### Map 294 — **"She's Listening"** (`V131 == 4 → 5`)
+*(Hooks companion bond quest **`CB_JUNO_3`** — sitting beside Warden Juno under the Bride Tree!)*
+```
+(Later. Quiet dusk under the luminous Bride Tree. Juno sits on the roots clutching Rowan's ring while Rook keeps polite watch down by the chapel gate.)
+[portrait: JUNO, neutral] Aunt Elin. AF 288. Weeding when the Bleed rose through the roots.
+[portrait: JUNO, sad] He walked me up here every dawn for twelve years to water her.
+[name: Juno] Sometimes I think she listens. Isn't that stupid?
+[if pfm_get(:ch8_ward_night) >= 2 || pfm_get(:ch7_ward_night) >= 2]  # Saw Ama's eyes move in Ch8!
+  > Tell her about Ama's eyes moving beneath the salt in Mirefen.
+    [portrait: JUNO, shocked] Her eyes MOVED? Under the crystal?! You saw that?!
+    [portrait: JUNO, crying] Then she's in there... She's dreaming in there!
+    (Juno turns and presses both bare palms flat against Elin's crystal bark.)
+    [name: Juno] Aunt Elin. It's Juno. I'm fifteen. Uncle Rowan's in prison.
+    [name: Juno] He did something awful and something brave on the same day.
+    [portrait: JUNO, sad] They want me to hold your garden, and I'm terrified.
+    (For the first time in twelve years, two white petals detach from Elin's crown and drift gently onto Juno's shoulders.)
+  > Not right now.
 [else]
-  > It isn't stupid.
-    [portrait: JUNO, sad] Dr Mott said they dream. In the Ward.
-    [name: Juno] He said he'd never said it out loud before. He said it to you.
-    [portrait: JUNO, neutral] So maybe she's dreaming. Maybe it's a nice one.
-    [name: Juno] I hope I'm in it, a bit.
+  > It isn't stupid. Dr. Mott said the Fixed dream.
+    [portrait: JUNO, sad] Maybe she's having a nice dream. I hope I'm in it a bit.
   > ...
-    [portrait: JUNO, neutral] Yes. That's what I think too, mostly.
-[portrait: JUNO, neutral] *(standing up, wiping her face with a gardening glove, which makes it worse)* Right. Right. Down the stairs. Into the horrible black flowers.
-[name: Juno] You first, please. I'll be right behind you.
-[portrait: JUNO, sad] I'll be RIGHT behind you.
+    [portrait: JUNO, neutral] Yeah. Quiet's better.
+[portrait: JUNO, neutral] *(wiping her face with a dusty glove)* Right. Down into the black vines.
+[name: Juno] You first, please. I'll be RIGHT behind you.
 V131 = 5.
 ```
-*(09 #21. Telling her what you saw is the strong version; Corvin's line carries the idea without it. A cameo's recording stood here until 2026-12-06. The falling petals echo Interlude II and nobody remarks on them.)*
-
-## Map 708 — The Bride Grove: **Juno's trial** — key events 1 and 2
-*(The sunken grove under the Bride Tree, reached by the stair from 294. `:BLEED` until the Plate accepts Juno, then `:FLOWER_GARDEN` stage 1.)*
-### The Veil (touch at the stairhead, V131 == 5 → 6)
-```
-Script: Prismfall.checkpoint     # NARRATIVE_KEYS §10: GO_LOYAL's checkpoint, the Bride Grove gate
-(You walk into the Veil. On the other side, the grove: blossom so thick it's black, petals in drifts to the knee, vines like cables, and the light grey and wrong from every direction.)
-FIELD NOTES pop-up: "THE BRIDE GROVE — BLEED. A garden with nobody holding it. It grows into the space where a person should be. (Larch, in the margin: 'So does grief. Write that down somewhere else.')"
-(Behind you, at the stairhead, Juno puts her hand to the shimmer and snatches it back.)
-[portrait: JUNO, shocked] It burns. It — of course it burns.
-[name: Juno] Sorry. I knew it would. I just hoped I'd be special.
-[portrait: JUNO, neutral] Go on. Find the way. I'll come when it's quiet.
-[name: Juno] Uncle Rowan says the garden always goes quiet for somebody who knows where they're going.
-V131 = 6.
-```
-### The path (DUNGEON_PUZZLES: a "safe path" puzzle; the puzzle engineer owns the layout)
-*Intent: the bloom parts round the PC as they walk, and where they've walked, the petals lie flat and pale and the Veil thins to nothing: a corridor of quiet. It closes again behind them after a set number of steps unless it reaches a **root-node** (six of them, glowing faintly in the bloom), which pins it open. The PC has to walk a route from the stair to the Plate through all the root-nodes needed, then go back to the stair for Juno, who follows the quiet corridor step for step as a follower event. Bleed-maddened Grass Pokémon (Bramblin, Shiinotic, Bellossom) calm near the PC and wander off; a few that don't are wild battles. Verify a unique shortest route with the puzzle BFS.*
-```
-ROOT-NODE (each, on reaching it): The root under your feet is warm. The bloom round it lies down, the way grass lies down for wind. It stays down.
-(Halfway down, on the third node, the bloom ahead is torn, trampled, broken in a wide circle round the Bride Tree's deepest roots. In the middle of the circle, something is standing in the dark.)
-```
-### **"The Ogre"** (the root-hollow under the Bride Tree; touch, once)
-```
-(A Pokémon, small and fierce, in a mask carved out of bark: a face with a scowl and two horns. It has a club made of a branch. It stands between you and the roots, where a warm green light pulses under the soil. The Meadow Plate.)
-(Round it, the bloom is broken in a ring. Nothing grows inside the ring. It's been standing here so long it's worn a circle.)
-(It sees you, and it roars.)
-SE: Ogerpon's cry.
-(It doesn't charge. It plants the club and stays exactly where it is.)
-FIELD NOTES pop-up: "The Ogre in the Mask. I've seen that mask. On every Hollow cowl in Nadir. On the shrine at Briarwick. It's been here the whole time. It's been guarding her."
-(You come no closer. After a long time, it lowers the club an inch.)
-```
-*(09 #20: Ogerpon has guarded the Bride Tree since AF 288, which is why nothing got close enough to harm Elin.)*
-### Juno comes down (the PC returns to the stairhead and leads her; V131 stays 6)
-```
-(At the stairhead, the quiet corridor runs all the way down, pale and flat. Juno looks at it.)
-[portrait: JUNO, neutral] Oh. Oh, it's a path. You made a path.
-(She steps onto it, and the Veil doesn't burn her. She lets out a breath she's been holding since Ironreach.)
-[name: Juno] Step where you step. Right. Right. I can do that.
-[name: Juno] I've done that my whole life, a bit.
-MOVE: Juno follows the PC down the corridor, step for step.
-(At the root-hollow the Ogre sees Juno, and something in it changes. It lowers the club all the way. It takes one step toward her, and stops.)
-[portrait: JUNO, shocked] [emote: dots] ...It knows me. How does it know me?
-[portrait: JUNO, sad] I used to leave biscuits by the stair when I was little. For the fairies.
-[name: Juno] They were always gone in the morning. Uncle Rowan said it was the badgers.
-```
-### **The Loyal Three** → **CHOICE `:ch10_ogre`** (key event 2)
-```
-(A sweet smell comes down the grove. Peaches. Peaches and something under the peaches.)
-(Out of the bloom on the far side of the hollow step three Pokémon. A great hulking dog with a chain round its middle. A monkey with a sly painted face. A pheasant with a fan of tail feathers like a court lady's. Every one of them wears a collar that glows pink, Sweetrot pink, and their eyes are the same blissful blank as the vendors in the Sweet Market.)
-(They don't attack. They kneel. All three, in a row, heads bowed, in front of Juno. Exactly the way the painted actors knelt in the pageant at Saltmere: the dog, the monkey and the bird, the loyal companions of the old story, who killed the wicked Ogre and saved the people's treasure.)
-[portrait: JUNO, shocked] [emote: exclaim] It's them. It's the Loyal Three.
-[name: Juno] From the shrine. From the pageant—
-[portrait: JUNO, happy] They're the heroes! They've come to help!
-(The Ogre roars. Not at the Three. At you, and at Juno, and at the Plate between them, a terrible, pleading sound, and it brings its club down on the roots so hard the whole grove shakes.)
-(The Three raise their heads. In the pink light, the dog's chain clinks. The monkey's eyes slide past Juno to the green light under the soil.)
-[portrait: JUNO, panic] \PN— which— who do we—
-```
-```
-> Stand with the Ogre. (ogre)
-  Script: pf_choose(:ch10_ogre, :ogre)
-  (You step across the hollow and stand beside it, between the Plate and the Three.)
-  (The Ogre looks up at you through its mask. Then it turns to face the Three, shoulder to your knee.)
-  (The Three stand up. The kneeling is over. Their collars blaze.)
-> Stand with the Three.
-  > ...They're the heroes of the story. Stand with them?
-    > Stand with them.
-      (You step aside. The Three rise. The dog walks past you to the roots, almost gently, and puts its paw on the green light.)
-      (The pink spreads out of its collar into the soil like ink into water. Down into the roots. Up into the Bride Tree. Somewhere above you, very faintly, every blossom on the tree turns the colour of a peach.)
-      (Juno screams. The Ogre, alone, throws itself at three, and goes down under them.)
-      Script: Prismfall.game_over(:GO_LOYAL)
-    > No.
-> Hesitate. (hesitate)
-  Script: pf_choose(:ch10_ogre, :hesitate)
-  (You don't move. You can't tell. The Ogre looks at you, once, and then it turns its back on you and faces the Three alone.)
-```
-*(GO_LOYAL epitaph: NARRATIVE_KEYS §9. Foreshadowing: the Ch2 pageant and the Mourner's line about the collars, Celestine's Ch3 rhyme, Ch7's peach smell.)*
-```
-(The Three come for the Plate.)
-[if :ch10_ogre == :ogre]
-  BATTLE (boss sequence): Prismfall::Bosses, `:LOYAL_THREE` (`Script: Prismfall::Bosses.loyal_three`) — three battles in a row, each a multi-bar boss: Okidogi, then Munkidori, then Fezandipiti. A partner battle: PC + the Ogre (`PARTNER_OGRE`, "Gossamer Ogre": Ogerpon, Teal Mask, Lv 48, one Pokémon, AI-controlled). Field: Bleed.
-[if :ch10_ogre == :hesitate]
-  BATTLE (boss sequence): the same `:LOYAL_THREE`, the PC alone. Standard: the same bars as the partner fight; Hard: each boss +1 bar and a second Pokémon at its side. The party is healed between bosses (the Ogre drops a fistful of grove berries at your feet each time, without looking at you). The Ogre fights the other two in the background between battles (cutscene beats). *(Losing Ogerpon as a partner is the penalty; the fight stays hard, not tedious: Gemini review 2026-11-21.)*
-(Between battles, if the Ogre is your partner:) (It looks back at you each time, to check you're still there.)
-(At the third boss's last bar:) (Fezandipiti spreads its tail, and the peach smell comes off it so thick you can taste it. For a second you'd agree with anyone about anything. Then the Ogre's club comes down, and the smell breaks.)
-(LOSE: whiteout to the Verdance Pokémon Center; the trial restarts at the stairhead, with the path still open.)
-(WIN:)
-(The three collars crack. All at once. The pink goes out of them like a lamp blown out.)
-(The Three stand blinking in the bloom. The blank is gone out of their eyes, and what's in them instead is worse: confusion, and fear, and something that might be shame. Then they turn and run, the dog and the monkey and the bird, back up through the bloom and out of the grove, and nobody follows them.)
-Switch S127 CH10_LOYAL_THREE_DONE = ON. V131 = 7.
-```
-*(The Three are thralls of something in the Lightless Deep (the Pecharunt seed, 09 #26); they're freed in Ch18. Their eyes match Corvin's Sweetrot addicts.)*
-```
-[if :ch10_ogre == :ogre]
-  (The Ogre sits down hard in the petals, breathing like a bellows, and takes its mask off.)
-  (Under it, a small, tired, ordinary face. It wipes its eyes with the back of a paw. It puts the mask back on.)
-  (Then it walks to Juno, and stands beside her, and doesn't leave.)
-  [portrait: JUNO, crying] You. You were down here the whole time.
-  [name: Juno] Every biscuit. Every single biscuit.
-  [portrait: JUNO, sad] You kept everything away from her. Twelve years. By yourself.
-  [name: Juno] Because nobody would believe you weren't the monster.
-[if :ch10_ogre == :hesitate]
-  (The Ogre stands in the broken bloom, bleeding sap from a dozen cuts. It looks at you a long time.)
-  (Then it walks past you, past Juno, and up the stair, and out of the grove, and you don't see where it goes.)
-  [portrait: JUNO, sad] It saved her.
-  [name: Juno] It saved her for twelve years, and we didn't know whose side to be on.
-```
-*(`:ogre` OGERPON_TRUSTED: Ogerpon stays with Juno, appears at the Festival; Core mirrors S223. `:hesitate`: it leaves, distrustful.)*
-
-### **"The Plate Accepts Her"** (the root-hollow; key event 1, payoff; V131 == 7 → 8)
-```
-(The green light under the roots. Juno kneels in front of it and pulls the soil back with her gloved hands. The Meadow Plate is lying in the roots of the Bride Tree like an egg in a nest: a tablet of green stone, warm, humming, too bright to look at for long.)
-[portrait: JUNO, sad] I don't know how. Nobody told me how.
-[name: Juno] Is there a — do I say something?
-> Just hold it.
-  [portrait: JUNO, neutral] Just hold it. Right.
-> Say what you'd say to a plant.
-  [portrait: JUNO, happy] *(a wet laugh)* Hello, you. Aren't you lovely.
-  [name: Juno] ...That's all I've got. That's all I've ever said to a plant.
-> ...
-  [portrait: JUNO, happy] Yes. Quiet's better. Plants like quiet.
-(She takes off one glove. She lays her bare hand on the Plate.)
-(For a moment, nothing.)
-(Then the grove breathes out. All of it. Every vine and rose and petal-drift. The bloom lies down, the way grass lies down for wind, all the way up the stair and out across the Heartgarden and on down the hill. The Veil goes. The light goes from grey to gold. Up above, in the city, a sound comes down the terraces like a crowd sighing.)
-(Juno's hair is full of pollen. Her hand is still on the Plate. She looks down at it as if it belongs to someone else, and then as if it doesn't.)
-[portrait: JUNO, shocked] [emote: dots] ...Oh.
-[portrait: JUNO, crying] Oh, it's heavy. Nobody said it was heavy.
-[name: Juno] It's so heavy. It's like holding the whole hill.
-[portrait: JUNO, sad] He held this for twenty-four years. And watered her every morning.
-[name: Juno] And came down here and talked to it.
-[name: Juno] And I never once asked him if it hurt.
-(On her finger, Rowan's ring. She put it on at some point; she doesn't remember when. It stays dull. No colour. It doesn't answer.)
-Switch S125 CH10_JUNO_WARDEN = ON. V106 VERDANCE_BLOOM = 2. Switch S165 THORNGUARD_HEARTGARDEN = OFF. V131 = 8.
-```
-```
-(At the head of the stair, the Sovereign. Tamsin beside him with both hands over her mouth.)
-[portrait: VALEN, neutral] Warden Hale.
-(Juno looks up at him. She doesn't get up. She can't, quite, yet.)
-[name: Valen] *(to you, quietly, while Tamsin goes down to her)* Remember how she looked, just now, when it took her.
-[name: Valen] Every seat looks like that from the inside.
-[name: Valen] It takes the person who sits in it a little at a time, and it gives back a city. Most days it's a fair trade.
-[portrait: VALEN, sad] I asked you to come and see what it costs. Now you've seen.
-(He doesn't say why he wanted you to see. He pulls his glove tighter, though it's warm, and goes up into the garden.)
-```
-*(09 #16: Valen's plan for the PC; "a seat to fill" pays here as a lesson, and he doesn't say whose seat. #4: the glove.)*
-**After S125: the Bride Grove** is `:FLOWER_GARDEN` stage 1, quiet, with wild Grass Pokémon at Gym 9's level. If OGERPON_TRUSTED, the Ogre sits by the Plate whenever Juno is in the Heartgarden.
-
-## Maps 290–293, 297 — the Heartgarden Gym (Gym 9; GYM_PUZZLES Gym 9)
-*(The gym doors open at V131 >= 8. Juno opens it the next morning: "I've watered every bed in it. That was a mistake. You'll see.")*
-```
-JUNO'S SIGN (290): "Gardens are gossips. Water one and the neighbours hear about it. — J.H., Warden (it still feels weird to write that)."
-[name: Gym Guide] The Heartgarden Gym. Grass-types on a Flower Garden that grows while you fight.
-[name: Gym Guide] Fire, Ice, Flying, Poison and Bug go straight through them.
-[name: Gym Guide] Be honest with yourself about Fire: you'll burn the garden down at full bloom, and that's a strategy.
-[name: Gym Guide] Every hedge you leave in the beds, the Warden's garden starts one stage taller.
-[name: Gym Guide] Fewer waterings, harder fight. Your call.
-[name: Gym Guide] She told me to say "your call". She feels very strongly about it being your call.
-[name: Apprentice Bram] (Juno's cousin, 291; hints) Water the plot NEXT to the one you want. / P6 is nearly overgrown already. Watering it collapses it, but it feeds P1 too. / (both solutions)
-[name: Apprentice Bram] (292) She's my cousin. She used to make me be the bee in games.
-[name: Apprentice Bram] I'm still the bee.
-```
-### 293 — the Warden Arena: Juno (J3)
-```
-(A round lawn under a glass roof, with beds round the edge that are already starting to grow. Juno stands in the middle with pollen in her hair, the ring on her finger, a Tsareena at her shoulder and her gloves clipped to her sash.)
-[if V345 >= 3]   # three or more hedges left (stage 4+)
-  [portrait: JUNO, shocked] You let it grow? For me?
-  [name: Juno] ...That's either kind or tactical and I'm too nervous to ask which.
-[portrait: JUNO, sad] I didn't want this seat. I wanted him in it.
-[portrait: JUNO, neutral] But the city's drowning in flowers and nobody else is coming, so.
-[portrait: JUNO, happy] Hi. I'm the Warden of Verdance.
-[name: Juno] Please don't go easy on me. I'll cry either way.
-Script: setBattleRule("fieldStage", 1 + [$game_variables[345], 4].min)
-Script: Prismfall.gym_battle(pfm_gym(:LEADER_JUNO), double: false)     # J3: LEADER_JUNO version 30 + starter slot; :FLOWER_GARDEN; cap 47; single
-(At her second Pokémon:)
-[if :ch7_ledger == :name_him] [portrait: JUNO, angry] You knew before me. You KNEW.
-[else] [portrait: JUNO, angry] He lied to me. Every summer.
-(When the garden reaches stage 4:) [portrait: JUNO, neutral] There. Look. That's what it does when somebody's holding it properly. It's not drowning. It's growing.
-(When her ace, Tsareena, enters:) [portrait: JUNO, neutral] You were a seed in a tin when I met \PN. Look at you now. Queen of the garden.
-(LOSE: whiteout. Juno on retry: "Again! Sorry. That came out bossy. I'm practising being in charge.")
-(WIN:)
-[portrait: JUNO, crying] I'm crying. I said I would.
-[portrait: JUNO, happy] ...Take it. The Meadow badge is yours.
-(Received: the MEADOW BADGE.)
-(SE: nine notes. The case's light runs along its seams and doesn't fade at the end. It just stays, softly, like a pilot light.)
-[portrait: JUNO, neutral] It's singing. Mine never sang.
-[name: Juno] I wrote to Uncle Rowan after Briarwick, about your case doing a chord.
-[name: Juno] He wrote back: "That one'll sing in every gym in the realm, Juno, mark me."
-[name: Juno] I didn't know what he meant.
-[portrait: JUNO, sad] I still don't.
-(Received: TM53 ENERGY BALL.)
-[portrait: JUNO, neutral] Energy Ball. It's the first move I ever taught anything.
-[name: Juno] And that badge means Pokémon up to level fifty-one will listen to you.
-[name: Juno] I checked. Twice. I'm very nervous about getting the numbers wrong.
-V131 = 9.
-```
-*(J3 per 03_CAST and BALANCE §5. Field stage per GYM_PUZZLES 293 (V345 hedges). The badge name "Meadow Badge" is already in `LEADER_JUNO`'s LoseText; it's proposed as final.)*
-*Trials after J3: "The Bride Tree's Heart" (EL_BRIDE_TREE_HEART: Juno under the tree with the Venusaurite; the ring won't answer), "What the Bride Tree Hears" (EL_EVER_BLOOM; S125). The Mastery 297 (the Bride Bower) opens after S346.*
-
-## Map 294 — **"Little Gardener"** (Juno's first act; autorun on leaving the gym, V131 == 9 → 10)
-```
-(The Heartgarden, tamed: still full of flowers, but flowers that know where they're meant to be. On the chapel steps, the Queen with her Thornguard, the Prince, the Meridian delegate with a folder, and half of Verdance's press.)
-[name: Meridian Delegate] Warden Hale. Congratulations.
-[name: Meridian Delegate] Meridian's offer stands: a Lattice for Verdance, to draw the excess from the Plate.
-[name: Meridian Delegate] Verdance would never drown again. Free light for every terrace.
-(Juno looks at the folder. She looks at the delegate. She looks at the ring on her finger.)
-[portrait: JUNO, neutral] No, thank you.
-[name: Meridian Delegate] I'm sorry?
-[portrait: JUNO, neutral] I've been to Mirefen, where the Lattice runoff makes the marsh glow.
-[name: Juno] I've been to Lumen, where it cracked the Plate.
-[name: Juno] I've been to Briarwick, where it fed the Glasswood.
-[name: Juno] I'm fifteen and I've seen three.
-[portrait: JUNO, angry] Verdance doesn't need a Lattice to stop it drowning.
-[name: Juno] It needed a Warden. It's got one. No, thank you.
-(The delegate closes the folder. Prince Caedmon smiles at her, and at the delegate, and at his mother, warmly, at all of them.)
-[portrait: JUNO, neutral] And Majesty. Your Thornguard are standing in my garden.
-[portrait: MAELIS, neutral] Our garden, child. The Heartgarden is on Crown soil.
-[portrait: JUNO, neutral] Then your soil's in my garden. Please take your men off it.
-[name: Juno] They're standing on the tulips.
-(A very long pause. The whole Heartgarden waits.)
-[portrait: MAELIS, smug] *(and the Queen laughs, a dry little sound like a seed-pod)* Thornguard. Off the tulips.
-(The Thornguard file out of the gate.)
-[portrait: MAELIS, neutral] Little gardener. We'll see how long you bloom.
-MOVE: the Queen goes down the hill on her cane, very slowly, with her son at her elbow. She doesn't lean on him.
-```
-**CHOICE `:ch10_succession_stance`** (the press, on the Heartgarden steps; they've been waiting for you)
-```
-[name: Press Clerk] You! You're the one from Ironreach. The one who walked into the glass. You were in the grove with her.
-[name: Press Clerk] Everyone's asking. The Queen says the Plates are the Crown's. Meridian says they're everybody's, under Meridian. The Accord says they're the Wardens'. Who should own the Plates?
-> The Wardens. The Accord. (accord)
-  Script: pf_choose(:ch10_succession_stance, :accord)
-  [name: Press Clerk] "Null Witness Backs Sovereign." Good. Solid. Boring. Thank you.
-> The kingdoms. The land they're in. (kingdoms)
-  Script: pf_choose(:ch10_succession_stance, :kingdoms)
-  [name: Press Clerk] "Null Witness: Give Them to the Crowns."
-  [name: Press Clerk] Oh, the Queen'll like that. The Thane'll like that.
-  [name: Press Clerk] The Dominar'll LOVE that.
-> Nobody. (nobody)
-  Script: pf_choose(:ch10_succession_stance, :nobody)
-  [name: Press Clerk] [emote: question] ...Nobody?
-  [name: Press Clerk] You mean... nobody should HAVE them? Then who keeps them?
-  (You don't answer. The clerk writes for a long time.)
-  [name: Press Clerk] "Nobody," says the null. Well. That's a headline.
-  [name: Press Clerk] I don't know what it means. I don't think I'm supposed to.
-  (At the back of the crowd, an old woman in a moth-silk shawl with flowers in her hair is smiling at you as if you've said something she's been waiting a long time to hear. When you look again, she's gone.)
-V131 = 10.
-```
-*(The first explicit "nobody" (NARRATIVE_KEYS §4.2: HOLLOW+1 VALEN−1 RES+1); the Return path reads it. The old woman is Celestine in her Ch3 disguise, seen and not heard.)*
-```
-GAZETTE HEADLINES (Verdance PC board, after V131 >= 10): "JUNO HALE CONFIRMED: PLATE ACCEPTS 15-YEAR-OLD" · and by the stance: "NULL WITNESS BACKS SOVEREIGN" / "NULL WITNESS: GIVE THEM TO THE CROWNS" / "'NOBODY', SAYS THE NULL"
-```
-
-## Map 682 — the Royal Chase (Safari-style reserve): **"The Gates"** and the Queen's garden (V131 == 10 → 11)
-```
-(The next morning, a royal herald on the Market Terraces, reading from a scroll with a lot of ribbon on it.)
-[name: Royal Herald] Her Majesty Queen Maelis Thorne, in these troubled times, of Her great love for Her people, throws open to them the Royal Chase, Her Majesty's own hunting reserve, for their recreation and the catching of game.
-[name: Royal Herald] God save the Queen.
-[name: Florist] (beside you) That's for the papers. It's still a lovely park.
-Switch S126 CH10_ROYAL_CHASE_OPEN = ON.
-(The Chase: a walled reserve of meadow, copse and ornamental lake beyond Briar Hall. Safari rules: Chase Balls, a step count, no battles of your own.)
-[name: Chase Warden] Thirty Chase Balls, five hundred steps.
-[name: Chase Warden] Don't feed the Scatterbug. Don't name the Scatterbug.
-[name: Chase Warden] They've all got names already. Every one. It's a whole thing.
-```
-**The Queen's garden** (a gate in the Chase's inner wall, the first time the PC passes it; touch, once)
-```
-(A small private garden in the Chase's heart: a sundial, a bench, an old woman alone on it with her crown off in her lap. No Thornguard. Nobody at all.)
-[portrait: MAELIS, neutral] Sit, child. I don't bite. I used to. My teeth aren't what they were.
-[name: Maelis] You stood in that grove with her. The null child.
-[name: Maelis] Everyone in Velmora's heard of you, and everyone wants you to say something for them.
-[name: Maelis] I find I don't. I find I'd like to say something to you.
-[name: Maelis] I've sat on the Thorn Throne sixty-one years. I've buried four Sovereigns.
-[name: Maelis] Did you know that? Wyndham, and the three before her.
-[name: Maelis] Every one of them died tired.
-[name: Maelis] Every Sovereign since Maren has died tired.
-[name: Maelis] They come to the Festival young and strong, and ten years later they're old men at fifty, and nobody asks why, because the Accord says it's the weight of the office.
-[portrait: MAELIS, smug] It's a very heavy office, apparently. Heavier than mine.
-[name: Maelis] I'm eighty-two and I can still climb my own stairs.
-[portrait: MAELIS, neutral] So ask yourself, little colourless thing, why the Accord needs a new champion so badly this year.
-[name: Maelis] And why its Sovereign looks at you the way he did on my chapel steps.
-[name: Maelis] Then come and tell me what you find out. I'll pay well.
-[name: Maelis] I always pay well. It's how I've outlived everyone who didn't.
-V131 = 11.
-```
-*(09 #4 and #16: "Every Sovereign since Maren has died tired"; "why the Accord needs a new champion". The Queen is shrewd here, not comic.)*
-
-### Map 682 — comedy scene Ch10, **"The Royal We"** (on leaving the Chase with at least one Scatterbug caught there; or at the end of EL_GERALD)
-```
-(At the Chase gate, the Queen again, crown back on, Thornguard back round her, and a man in a tabard holding an enormous ledger.)
-[portrait: MAELIS, smug] We are told you caught a number of Our Scatterbug.
-> A few.
-  [portrait: MAELIS, deadpan] We counted them every spring for sixty years, child.
-  [name: Maelis] "A few" is not a number.
-> They were all the same.
-  [portrait: MAELIS, shocked] [emote: exclaim] All the—
-  [name: Maelis] Each has a UNIQUE WING PATTERN. Keeper!
-[name: Keeper of Small Creatures] (reading from the ledger) The challenger's party includes: Doris. Percival.
-[name: Keeper of Small Creatures] And... oh dear. Gerald.
-[portrait: MAELIS, angry] You have Gerald in a BALL?
-[bubble: MAELIS, angry, anger] GERALD has a FOUR-PAGE FILE.
-> Give Gerald back.
-  [portrait: MAELIS, neutral] ...Hm. Well. Thank you. We shall remember this.
-  (Received: NUGGET. And, the Keeper whispers, the Queen's undying suspicion.)
-> Keep Gerald.
-  [portrait: MAELIS, deadpan] Then Gerald has chosen. We shall have his file sent on.
-  [name: Maelis] All four pages. You'll want to read page three in particular.
-  [name: Maelis] It concerns warm stones.
-```
-*(15_COMEDY Ch10 "The Royal We", adapted so it works whether the PC caught one Scatterbug or forty. The Trials quest "Gerald" (EL_GERALD) is the long version.)*
-
-## Map 294 — Chapter 10 close: **"Dear Uncle Rowan"** (autorun on sleeping at 281 with V131 == 11)
-```
-(Night. The Heartgarden. The flowers closed for the night, the way flowers are supposed to. The Bride Tree in moonlight. In the potting shed, a lamp is lit.)
-(Juno is at the shed bench, in her nightdress and her wreath, with a pen. The same bench, though she doesn't know it. A seed-tin on the shelf above her says NOT SEEDS.)
-(She writes three words. Stops. Crosses them out. Starts again.)
-PAPER (shown on screen, in green ink): "Dear Uncle Rowan,"
-(Under it, crossed out: "How could you" — "Are you hurt" — "I took your seat, I'm sorry" — "I watered her this morning. Before the bees.")
-(She tears the page off, balls it up, and throws it into the dark outside the shed door. Then the next one. Then the next.)
-(Where each page lands in the garden, a flower comes up through it. Pale, white, small. By morning there will be a little path of them from the shed door into the dark.)
-(Juno puts her head down on the bench beside the lamp and stays there.)
-(Under the Bride Tree, in the dark, if the Ogre is with her, a small masked shape sits down by the shed door, facing out, and keeps watch.)
-V131 = 12. V102 STORY_CHAPTER = 11.
-QUEST LOG: "Eighteen Roads" — Earn the tenth badge in Rimeholt, up the Hart Road through the Hoarwood into Isenmar. Juno wants to come.
-```
-*(06_ACT_III's cliffhanger. Juno travels with the PC in Ch11 to lobby the northern Wardens, unless `bond(:JUNO) <= -5`, when she goes ahead alone; `30_SCRIPT_CH11.md` has both.)*
 
 ---
 
-## Map events needed (Chapter 10)
+## Map 708 — The Bride Grove: **Ogerpon & The Loyal Three** *(STRICT NO-JOKES ZONE! `V131 == 5 → 8`)*
+*(Zero speech-bubble pops, zero comic emotes from the stairhead Veil until the Plate accepts Juno!)*
+```
+Script: Prismfall.checkpoint   # Checkpoint for GO_LOYAL!
+(You step through the heat-shimmer Veil into knee-deep black-tinted petals and cable-thick vines.)
+FIELD NOTES: "BRIDE GROVE — BLEED. An untended garden fills the shape of whoever left it."
+(Behind you at the stair, Juno flinches back from the Veil, rubbing her wrist.)
+[portrait: JUNO, shocked] It burns... Of course it burns. Go make a quiet path — I'll follow.
+V131 = 6.
+```
+*(Safe-path root-node puzzle: walking parts the bloom into a quiet corridor pinned open by 6 glowing root-nodes; return to lead Juno step-for-step down into the root hollow beneath the Bride Tree.)*
+```
+(In the central root-hollow, a small, fierce Pokémon wearing a horned bark mask plants a knotted wooden club between you and the glowing green Meadow Plate nestled in Aunt Elin's roots!)
+SE: Ogerpon's sharp, ringing cry!
+FIELD NOTES: "The masked Ogre from Briarwick's shrine and Saltmere's pageant — guarding Elin since AF 288!"
+(When Juno steps out behind you, Ogerpon freezes — lowers its club — and takes one gentle step forward.)
+[portrait: JUNO, shocked] ...It knows me? I used to leave biscuits at the stair for fairies!
+[portrait: JUNO, sad] Uncle Rowan told me it was badgers...
+```
+### **The False Legend Unraveled** → **CHOICE `:ch10_ogre`**
+```
+(A cloying, unmistakable scent of sweet peaches rolls across the grove — Nadir's Sweetrot!)
+(Out of the black petals step three imposing figures: a chained hound, a sly monkey, and a proud pheasant — Okidogi, Munkidori, and Fezandipiti! Violet Sweetrot chains glow tight around their necks; their eyes wear the exact empty, blissful stare of Mirefen's Sweet Market!)
+(All three drop gracefully to one knee before Juno — mirroring Dorian's Ch2 Saltmere pageant!)
+[portrait: JUNO, shocked] The Loyal Three?! From the pageant — the heroes came to help!
+(Ogerpon roars in desperate warning, slamming its club onto Elin's roots! The monkey's blank eyes slide straight past Juno toward the green Meadow Plate while Okidogi's violet chain flares toxic bright!)
+[portrait: JUNO, panic] \PN! Look at their collars — that's Mirefen's poison! Who do we back?!
+```
+**CHOICE `:ch10_ogre`**
+```
+> Stand with Ogerpon! (ogre)
+  Script: pf_choose(:ch10_ogre, :ogre)
+  (You step firmly beside the masked Ogre between the Plate and the Three. Ogerpon glances up through its wooden mask, grips its cudgel, and plants itself at your knee!)
+  (The Three rise. Their kneeling act drops dead. Violet Sweetrot chains blaze!)
+> Hesitate. (hesitate)
+  Script: pf_choose(:ch10_ogre, :hesitate)
+  (You freeze half a step back. Ogerpon looks once at your silence, then turns its back to face all three invaders alone.)
+> Stand with the Loyal Three.
+  > The pageant called them heroes. Step aside for them?
+    > Stand with them.
+      (You step back. Okidogi pads forward and presses a glowing violet paw onto the Meadow Plate. Toxic peach-violet light surges up Aunt Elin's roots; above, every white blossom turns sickly violet as Ogerpon falls beneath three chains.)
+      Script: Prismfall.game_over(:GO_LOYAL)
+      # Epitaph: "You believed the story everyone told. So did the people who wrote it."
+    > No.
+```
+```
+WARNING: PAST-CAP MULTI-BAR BOSS! The Loyal Three strike at Lv 62–64 (Player Cap: 60)!
+[if :ch10_ogre == :ogre]
+  BATTLE (Partner Multi-Bar Boss Sequence — `:LOYAL_THREE` on `:BLEED`):
+    Allies: PC + Juno + Ogerpon (`PARTNER_OGRE`, Teal Mask Lv 60: Ivy Cudgel, Horn Leech, Spiky Shield, Follow Me)
+    Wave 1: Okidogi (Lv 62, 2-Bar Boss — Toxic Chain / Drain Punch / Gunk Shot)
+    Wave 2: Munkidori (Lv 63, 2-Bar Boss — Toxic Chain / Psychic / Sludge Wave)
+    Wave 3: Fezandipiti (Lv 64, 2-Bar Boss — Toxic Chain / Moonblast / Sweetrot Haze)
+[if :ch10_ogre == :hesitate]
+  BATTLE (Multi-Bar Boss Sequence — `:LOYAL_THREE` on `:BLEED`, without Ogerpon's partner shield):
+    PC + Juno battle Okidogi (62) → Munkidori (63) → Fezandipiti (64) while Ogerpon holds off the other two solo between waves, dropping grove berries at your feet without looking at you.
+(At Fezandipiti's final bar, sweet peach mist blankets the hollow — then Ogerpon's Ivy Cudgel shatters the haze!)
+(WIN: All three violet chains crack simultaneously! The blissful trance vanishes from their eyes, replaced by stunned terror and shame. The Three bolt up the stairs and vanish into the wilds.)
+Switch S127 CH10_LOYAL_THREE_DONE = ON. V131 = 7.
+```
+```
+[if :ch10_ogre == :ogre]
+  (Ogerpon drops into the petals panting, lifts its bark mask for one heartbeat — showing a small, tired, gentle face — wipes its eyes, and sets the mask back on. It walks quietly to Juno's side and stays.)
+  [portrait: JUNO, crying] Twelve years... You guarded Aunt Elin by yourself. Every single biscuit.
+  [name: Juno] Because Elowen's whole story was a lie.
+  (Switch S223 OGERPON_TRUSTED = ON — Ogerpon bonds with Juno as her quiet protector!)
+[if :ch10_ogre == :hesitate]
+  (Sap-streaked and bruised, Ogerpon stares at you once, then climbs past you out of the grove alone.)
+  [portrait: JUNO, sad] It guarded her for twelve years, and we couldn't even trust it...
+```
 
-None of these maps is built. **[NEW]** = an event or map not in maps.json. V131 = **CH10_STEP** (design/FLAGS.md).
+### **"The Plate Accepts Her"** (`V131 == 7 → 8`)
+```
+(Juno kneels before the humming green Meadow Plate nestled inside Elin's roots, tugging off one glove.)
+[portrait: JUNO, sad] Nobody told me what to say to a Plate.
+> Say what you'd say to a plant.
+  [portrait: JUNO, happy] *(a wet laugh)* Hello, you. Aren't you lovely.
+> Just hold it.
+  [portrait: JUNO, neutral] Just hold it. Right.
+(She lays her bare palm onto the green stone.)
+(Every vine, rose, and runaway stem across Verdance exhales at once and lies softly flat. The grey Bleed Veil lifts into warm golden sunlight! Across the terraces above, a whole city sighs in relief.)
+[portrait: JUNO, crying] Oh... it's heavy. Like holding the entire hill.
+[name: Juno] He held this twenty-four years, and I never once asked if it hurt.
+(On her finger, Rowan's ring stays dull and silent — not yet ready to answer.)
+Switch S125 CH10_JUNO_WARDEN = ON. V106 VERDANCE_BLOOM = 2. S165 = OFF. V131 = 8.
+(At the stairhead, Valen watches beside Tamsin and Rook, tightening his grey left glove.)
+[portrait: VALEN, neutral] Warden Hale. *(quietly, to you)* Every seat looks like that from inside.
+[name: Valen] It spends whoever holds it a piece at a time, and gives back a city.
+[portrait: VALEN, sad] I wanted you to see what it costs. Now you've seen.
+```
 
-**Every Pokémon Center (from V101 >= 3)** — the Mandate scanner arch over the door (decor event) with the two-note SE and the "PRIORITY GUEST" screen (two texts by `:pro_fellowship`); the nurse's line the first time. From V133 >= 7 (Ch12) it says SUSPENDED.
-**261 Ironreach Pokémon Center** — **"Morning"** autorun (Nell on the bench; Juno's note).
-**692 The Tailings** — road sign; the sledging boy and the officer at the barrier (a sledge-on-shovel decor event); the Mandate notice (sign, two chalk lines). Trainers. The fence gap to 684.
-**688 Echo Coliseum** (optional) — Field Notes; the echo (action, loops the three lines); the Bleed-touched Timburr (wild, once).
-**680 The Rootdeep / the Lift Road** — road sign; root-cathedral decor; the lift-hand; **the branch autorun at the lift foot** (V131 == 0): **A** Calla (if `standing(:MERIDIAN) >= 4`; a maintenance door in the root-wall to 699, S172), **B** the Hollow runner (else if `standing(:HOLLOW) >= 4`; leads to 684, S171), **C** the refugees on the lift (else; three NPCs with a cart, a birdcage, a championship belt). All set V131 = 1. The lift ride up (fade).
-**699 Meridian Black Site** — the white room; the glass cradle with Type: Null (event sprite, the helmet turns to face the PC on a move route); Quent at the console; Calla at the door; `:ch10_null` (TYPE: NULL Lv 45 on `:take`, S180).
-**684/685 Grudgestone Quarry → 698 Hollow Sanctuary** — the gap in the fence; the second level; the root-curtain; the Sanctuary (bedrolls, kettle, lamps, 4–6 Hollow NPCs and children); Wick (HYMN FRAGMENT, WICK'S LETTER); the Lowmarsh woman at the kettle.
-**The Lift's top station (on 690's edge)** — **"The Envelope"**: Kestrel on the bench with the sunburst envelope (touch on arrival; V131 = 2).
-**690 Lanternroot** — the fungus-grower; the miner's wife (the bleeding root hook).
-**681 Prism Falls** — road sign; the rainbow (an overlay/fog event that casts a shadow, if the art allows); the painter; the pilgrim.
-**693 The Briarway** — road sign; overgrown briar across the road (decor, passable); abandoned clipping ladders; the royal gardener; the Thornguard at a milestone. The gardeners' door in the hedge to 682 (opens after S126).
-**284 Kingsgate Barbican** — arrival autorun (V131 == 2): the gate clerk (gives a pollen mask, flavour), the woman with a trowel and the unrotted leaf; S165 on, V106 = 1. The city's bloom state (V106 1 → 2) changes tiles or overlays on 280–296: roses through cobbles, vines on roofs, pollen fog.
-**280 Market Terraces / 281 PC / 282 Mart** — florist, Rootward boy, Thornguard at the Heartgarden stair (lets the PC up); **281 the Wardens' Circular** board (post one); the Gazette board (headlines after V131 >= 10); the royal herald (V131 == 10, S126).
-**294 The Heartgarden** — the Bride Tree (big event sprite) at the head of the stair to 708; the Veil across the stairhead (V131 5–7); the chapel steps; **"Three Claimants"** (autorun at the garden gate, V131 == 3): Valen, Maelis, Caedmon, the Meridian delegate, 4 Thornguard, Juno, the press clerk; the testament and the ring (V131 = 4); Tamsin's arrival; **"You Knew"** (only if `:ch2_tamsin == :keep_secret`: three Lowmarsh weavers); **"She's Listening"** (Juno at the tree; the long speech if the PC saw Ama's eyes move, `:ch7_ward_night >= 2`; V131 = 5); **"Little Gardener"** (autorun after Gym 9, V131 == 9: the delegate, the Queen, the Thornguard filing out; then `:ch10_succession_stance` with the press clerk and Celestine's disguise in the crowd; V131 = 10); the potting shed (**"Dear Uncle Rowan"** at night; the paper-flower path; V131 = 12, V102 = 11); the Ogre by the shed door if S223. Trials: EL_EVER_BLOOM, EL_BRIDE_TREE_HEART at the tree (after S125 / Gym 9).
-**708 The Bride Grove** — `:BLEED` until S125, then `:FLOWER_GARDEN` stage 1. The stairhead Veil (touch: `Prismfall.checkpoint`, Field Notes; V131 = 6); **the safe-path puzzle** (six root-nodes; a quiet-corridor state on walked tiles that closes after N steps unless pinned; the puzzle engineer owns it; DUNGEON_PUZZLES); Bleed-maddened Grass Pokémon that wander off near the PC, plus a few wild battles; **the Ogre** in the root-hollow (Ogerpon sprite with club; its ring of broken bloom); Juno as a follower along the corridor; **the Loyal Three** (three event sprites with glowing collars; the kneel; `:ch10_ogre`; the GO_LOYAL chain; the boss sequence `:LOYAL_THREE` with `PARTNER_OGRE` on `:ogre`; S127, V131 = 7); **the Plate** in the roots (glow event; the bloom-lies-down effect up the stair; S125, V106 = 2, S165 off, V131 = 8); Valen and Tamsin at the stairhead.
-**290–293, 297 the Heartgarden Gym (Gym 9)** — doors open at V131 >= 8; as GYM_PUZZLES Gym 9; Juno's sign; the gym guide; Bram's hints (291, 292); **Juno (293), single**, field stage `1 + min(V345, 4)`, the stage-4 opener (V345 >= 3), the mid-battle lines by `:ch7_ledger`, MEADOW BADGE, TM53; V131 = 9. Mastery 297 as GYM_PUZZLES.
-**285–289 Briar Hall** — flavour only this chapter (the Queen's court is in the Chase; Thornguard at the doors). **296 Rootward** — EL_ROOTWARD_WAKE (Trials, after V131 >= 8). **283 Glasshouse Ward** — townsfolk.
-**682 The Royal Chase** — opens at S126: the Chase warden (Safari rules); **the Queen's garden** (Maelis alone on the bench; touch once; V131 = 11); **"The Royal We"** at the gate (condition: any Scatterbug caught in the Chase, or EL_GERALD done; the Keeper with the ledger; one bubble line; NUGGET on returning Gerald); EL_GERALD (Trials).
+---
 
-**Trainer designer:** `PARTNER_OGRE` [NEW] (a partner with one Pokémon: Ogerpon, Teal Mask, Lv 48, Ivy Cudgel, Horn Leech, Spiky Shield, Follow Me); Lowmarsh weavers aren't battles. **BOSSES.md:** `:LOYAL_THREE` (built: Prismfall Bosses `112_Boss_LoyalThree.rb`, `Prismfall::Bosses.loyal_three`) — Okidogi, Munkidori, Fezandipiti in sequence, Lv 48–50, 1 / 2 / 3 bars (Casual / Standard / Hard; `:hesitate` loses the partner, not adds bars), field Bleed; Fezandipiti's last bar uses the Sweetrot smell (a Confuse-or-Attract-style "you'd agree with anyone" message once); no catch (they flee; caught in Ch18). **Items owner:** HYMN FRAGMENT (Key Item; completes in Ch18), WICK'S LETTER (Key Item; delivered in Ch13), pollen mask (flavour, no item needed). **Puzzle engineer:** the Bride Grove's safe-path room (708). **Badge name (proposed):** the **Meadow Badge** (already in `LEADER_JUNO`'s LoseText).
+## Maps 290–293, 297 — Heartgarden Gym (**Gym 9 — Warden Juno Hale**, `:FLOWER_GARDEN`, Cap `60` — `J3`!)
+*(Opens at `V131 >= 8`. Watering puzzle: every hedge left intact raises the arena's starting `:FLOWER_GARDEN` stage by 1, up to Stage 5!)*
+```
+JUNO'S SIGN (290): "Gardens gossip. Water one bed and the neighbors hear. — J.H., Warden (weird!)"
+[name: Apprentice Bram] (Juno's cousin) She made me play the bee as kids. I'm still the bee.
+```
+### Map 293 — Warden Arena: **Warden Juno Hale (`J3`)** (`V131 == 8 → 9`)
+```
+(Sunlight streams through glass arches onto blooming beds. Pollen dusts Juno's hair; Rowan's ring sits on her hand; her Tsareena stands proud at her shoulder.)
+[if V345 >= 3]
+  [portrait: JUNO, shocked] You left the garden tall for me? Kind or tactical — I won't ask!
+[portrait: JUNO, sad] I didn't want this seat. I wanted him in it.
+[portrait: JUNO, neutral] But the city's drowning in flowers and nobody else is coming.
+[portrait: JUNO, happy] Hi. I'm Warden Juno Hale of Verdance.
+[name: Juno] Please don't go easy on me — I'll cry either way.
+```
+```
+Script: setBattleRule("fieldStage", 1 + [$game_variables[345], 4].min)
+BATTLE: LEADER_JUNO "Warden Juno" (J3 — Single Battle — Cap 60 — LOCKED 6-MON TEAM)
+  Starter-Evo (57) · Whimsicott (58) · Lilligant (58) · Shiinotic (59) · Roserade (59) · Ace: Tsareena (60)
+  (Note: Juno catches Ralts "Veil" in Ch13 Lucent, evolving it into Mega Gardevoir for Ch20 J4!)
+Field: :FLOWER_GARDEN (5 growth stages).
+Mid-Battle (2nd mon):
+  [if choice(:mirefen_ledger) == :report_larch]
+    [portrait: JUNO, angry] You knew before me! You wrote his name down!
+  [else]
+    [portrait: JUNO, angry] He lied to me every summer — and he still saved me!
+Field Stage 4 Line:
+  [portrait: JUNO, neutral] Look! It isn't drowning anymore. It's growing!
+Ace Line (sending out Tsareena):
+  [portrait: JUNO, happy] You were a seed in my coat pocket when we met! Show \PN how tall we grew!
+LoseText: "I'm crying. I told you I would."
+```
+```
+(WIN:)
+[portrait: JUNO, crying] I'm crying! I warned you!
+[portrait: JUNO, happy] Take it, \PN — the Bloom Seal is yours!
+(Received: BLOOM SEAL — Badge 9! Player Level Cap raised to 64!)
+(Received: TM53 Energy Ball!)
+SE: Your Badge Case chimes NINE radiant notes — and its seams stay softly lit like a pilot light!
+[portrait: JUNO, neutral] It's singing! Uncle Rowan once wrote me your case would sing in every gym.
+[portrait: JUNO, sad] I still don't know what he meant.
+V131 = 9.
+```
+*(Post-Gym 9 sidequests now open across Verdance & Elowen: `EL_GERALD`, `EL_ROOTWARD_WAKE`, `EL_EVER_BLOOM`, `CB_JUNO_3`, `PD_TREVENANT_GROVE`, `SQ_BRAMBLE_REFUGEES`!)*
+
+## Map 294 — **"Little Gardener"** & CHOICE `:ch10_succession_stance` (`V131 == 9 → 10`)
+```
+(Outside the gym, Queen Maelis, Thornguard knights, Meridian's Delegate, and the press crowd the steps.)
+[name: Meridian Delegate] Warden Hale, our Lattice stabilization offer remains open—
+[portrait: JUNO, neutral] No, thank you. I've seen Mirefen, Lumen, and Briarwick.
+[portrait: JUNO, angry] Verdance didn't need a Lattice. It needed a Warden. It has one.
+[portrait: JUNO, neutral] And Majesty? Your Thornguard are standing on my tulips.
+[portrait: MAELIS, smug] *(dry laugh like a seed-pod)* Thornguard — Chesnaughts — off the tulips.
+[name: Maelis] Little gardener. Let's see how long you bloom.
+```
+**CHOICE `:ch10_succession_stance`** *(Press Clerk corners you on the steps)*
+```
+[name: Press Clerk] You walked into the Veil! Tell the Gazette: who should own Velmora's Plates?
+> The Wardens and the Accord. (accord)
+  Script: pf_choose(:ch10_succession_stance, :accord)
+  [name: Press Clerk] "Null Witness Backs Sovereign." Solid headline.
+> The Seven Crowns. (kingdoms)
+  Script: pf_choose(:ch10_succession_stance, :kingdoms)
+  [name: Press Clerk] "Give Plates to the Crowns!" Oh, the Dominar will love that.
+> Nobody. (nobody)
+  Script: pf_choose(:ch10_succession_stance, :nobody)
+  [name: Press Clerk] [emote: question] ...Nobody? Who keeps them then?!
+  (In the back row, an old woman in moth-silk smiles brightly — disguised Celestine — and vanishes!)
+V131 = 10.
+```
+
+## Map 682 — The Royal Chase (`S126`) & Comedy Scene Ch10 **"The Royal We"** (`V131 == 10 → 11`)
+*(Next morning Queen Maelis opens the Royal Chase Safari reserve. Inside her private sundial garden:)*
+```
+[portrait: MAELIS, neutral] Sit, child. I've sat the Thorn Throne sixty-one years.
+[name: Maelis] I've buried four Sovereigns. Every single one since Maren died tired at fifty.
+[portrait: MAELIS, smug] I'm eighty-two and still climb my own stairs.
+[portrait: MAELIS, neutral] Ask yourself why the Accord needs a new champion so badly this year.
+V131 = 11.
+```
+### Comedy Scene Ch10 — **"The Royal We"** *(Gate exit with Scatterbug caught / `EL_GERALD`)*
+```
+[portrait: MAELIS, smug] We are told you caught forty of Our Scatterbug.
+> Thirty-eight.
+[portrait: MAELIS, shocked] [emote: exclaim] Each has a UNIQUE WING PATTERN! Keeper!
+[name: Keeper of Small Creatures] The challenger holds Doris, Percival... and oh dear. Gerald.
+[bubble: MAELIS, angry, anger] You have GERALD in a Poké Ball?! GERALD HAS A FOUR-PAGE FILE!
+> Return Gerald.
+  [portrait: MAELIS, neutral] Wise. *(Received: NUGGET — plus the Queen's undying suspicion!)*
+> Keep Gerald.
+  [portrait: MAELIS, deadpan] Then Gerald chose. We shall forward his file. Read page three.
+```
+
+## Map 294 — Chapter 10 Close: **"Dear Uncle Rowan"** (`V131 == 11 → 12`, `V102 = 11`)
+```
+(Midnight. A single lamp glows in the Heartgarden potting shed. Juno sits in her nightdress at Rowan's old bench beneath a tin labeled NOT SEEDS.)
+PAPER: "Dear Uncle Rowan,"
+(Crossed out underneath: "How could you" — "Are you hurt" — "I watered her before the bees.")
+(She crumples page after page and tosses them out the open doorway into the dark. Wherever each balled page touches soil, a tiny pale white flower blooms straight through the ink.)
+(Juno rests her forehead gently on the bench beside the lamp. If OGERPON_TRUSTED, a small masked shape sits quietly outside the shed door facing the night, keeping watch.)
+V131 = 12. V102 STORY_CHAPTER = 11.
+QUEST LOG: "Eighteen Roads" — Travel north up the Hart Road with Juno & Rook to Rimeholt (Gym 10 Anja Sorrel, Cap 64).
+```

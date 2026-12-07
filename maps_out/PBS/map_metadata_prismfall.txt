@@ -48,6 +48,9 @@ MapPosition = 0,12,19
 Name = The Dovetail
 MapPosition = 0,12,19
 #-------------------------------
+[111]   # Accord Proving Ring
+Name = Accord Proving Ring
+#-------------------------------
 [120]   # Briarwick
 Name = Briarwick
 Outdoor = true

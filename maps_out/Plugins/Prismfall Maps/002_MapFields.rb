@@ -12,6 +12,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[108] = :NONE   # Quarantine Customs Hall
   FieldEffects::MAP_FIELDS[109] = :WATER_SURFACE   # The Dovetail - Deck
   FieldEffects::MAP_FIELDS[110] = :NONE   # The Dovetail - Cabin
+  FieldEffects::MAP_FIELDS[111] = :COLOSSEUM   # Accord Proving Ring
   FieldEffects::MAP_FIELDS[120] = :SILKWOOD   # Briarwick
   FieldEffects::MAP_FIELDS[121] = :NONE   # Briarwick Pokémon Center
   FieldEffects::MAP_FIELDS[122] = :NONE   # Briarwick Mart

@@ -1,1579 +1,700 @@
-# Script: Prologue, Chapter 1, Chapter 2 (Saltmere, through Gym 1 and the Pageant)
+# Script: Prologue, Chapter 1 & Chapter 2 (The Last Ferry → Kaito Ren → Dorian Pell)
 
-> **Final playable script** for the game's first hour (SPINE Revisions 8 and 14). It covers maps 109–110, 100–108, 520, 523, 522, 521 (Chapter 1), then the Strand Road 520 → 527 → 528 and Saltmere 140–147, the Pell Playhouse 150/154 (Gym 1) and the Lantern Theatre 145 (Chapter 2). Structure follows the built events in `mapgen/specs`; where this file adds an event, it is marked **[NEW]**. Maps 527 and 528 are new (cartographer, `tools/worldmap/world_data.py`), so all of their events are new.
-> **Chapter 3** (the Weavers' Road, Briarwick, Gym 2) moved to **`story/21_SCRIPT_CH3.md`** when Revision 14 swapped the first two gyms.
-> Sources: 04_ACT_I (outline), 15_COMEDY (scenes Ch0–Ch2, inlined), NARRATIVE_KEYS (choice keys), FLAGS (switches), SYSTEMS (script calls), GYM_PUZZLES (Gym 1), BALANCE 4b (versions).
-> **Keys and switches keep their old names.** `:ch3_juno_talk`, `CH3_PAGEANT_DONE`, `CH3_J1_DONE` and `CH3_UNDERSTUDY_GOT` are all Chapter 2 now; IDs never renumber (FLAGS.md).
+> **Canonical Lock:** 2026-12-07 Story Reboot Master Bible (`00_MASTER_SPINE.md`, `01_ACT_I_THE_LAST_FERRY.md`, `story/04_ACT_I.md`, `story/03_CAST.md`, `story/10_CHOICES_ENDINGS.md`, `story/16_SIDEQUESTS_AND_BONDS.md`).
+> **Scope:** Prologue (*The Last Ferry*, Lv 1–8), Chapter 1 (*The Weight of a Seal* — **Gym 1: Kaito Ren**, Fighting, Cap `20` → `30`), and Chapter 2 (*Curtain Up, Masks On* — **Gym 2: Dorian Pell**, Normal, Cap `30` → `35`).
+> **World Soul Law:** 100% Pokémon-native threats, Moves, Fields, Plates, Synchro-Collars, and canonical Pokédex biology/folklore.
 
 ## Conventions
-- **Portrait use** (SPINE Rev 22; `story/13_CUTSCENES.md`): `[portrait: NAME, expression]` = the cast's Desolation-style face window, tagged on a speaker's first line in a conversation and on expression changes. Their later lines are `[name: Name]`, and the face stays. `[bubble: NAME, expression, emote]` = the rare speech bubble, for a marked comic or dramatic beat. Only `Prismfall::Portrait::CAST` gets either. Everyone else is `[name: X]` (generic NPCs, trainers, Coll). No tag = plain message box (narration, signs).
-- *(italics)* = staging. An emote only shows on a `[bubble: ...]` line (SPINE Rev 22). `MOVE:` = movement route. `SE:` / `BGM:` = audio. `WAIT n` = frames.
-- `> option` = a choice. `→` = what follows. `PC` = the player; `\PN` = player name.
-- **Script calls:** `pf_choose(:key, :value)`, `pf_bond_add(:ID, n)`, `pf_standing_add(:FACTION, n)`, `pf_resonance_add(n)`, `Prismfall.rival_battle(...)`, `Prismfall.gym_battle(n)`, `Prismfall.game_over(:GO_X)`, `Prismfall.record_starter(...)`. Choice effects in NARRATIVE_KEYS §4.2 apply automatically on `pf_choose`; extra deltas are written out.
-- **Gym numbers:** events look a Warden's number up instead of hard-coding it (`Prismfall.gym_battle(pfm_gym(:LEADER_DORIAN))`, `pfm_gym_won?(:LEADER_TAMSIN)`, from `mapgen/ruby/008_GymOrder.rb`). The script writes the number for readability: Dorian is 1, Tamsin is 2.
-- **Switches/variables:** names from `design/FLAGS.md` (S101 = `PRO_FERRY_DONE`, etc.).
-- **Reactive lines:** `[after X]` variants replace the default once switch X is on.
+- `[portrait: NAME, expr]` = Desolation-style face window (tagged on a cast member's first line and on expression changes; later lines use `[name: Name]`).
+- `[bubble: NAME, expr, emote]` = rare speech bubble for marked comic or dramatic beats (`<= 3` emotes per conversation; zero in No-Jokes zones).
+- `[emote: kind]` = small overworld balloon (`exclaim`, `question`, `dots`, `anger`, `sweat`, `music`, `jolt`).
+- `> option` = player choice prompt; `→` / indented block = branch outcome.
+- `BATTLE:` = structured battle block with exact trainer ID, Field, format, cap, and full team.
+- Every spoken RPG dialogue box stays crisp (`1–2` lines, `<= 105` characters per line).
 
 ---
 
 # PROLOGUE — "The Last Ferry"
 
-**Set at start:** V101 STORY_ACT = 0, V102 STORY_CHAPTER = 0.
+**Chapter State:** `V101 STORY_ACT = 0`, `V102 STORY_CHAPTER = 0`, `Player Cap = 20`.
 
-## Map 109 — The Dovetail, Deck (dusk; BGM: sea wind, low strings)
+## Map 109 — The *Dovetail*, Deck (Dusk · BGM: Sea Wind & Low Strings)
 
-### EV "Prologue intro" (autorun)
+### EV "Prologue Intro" (Autorun)
 ```
 (Black screen.)
-SE: ship's horn, long.
+SE: ship_horn_long
 TEXT (center, white on black): Spring, AF 300.
 TEXT: The Concert of Regions has sealed the borders of Velmora.
 TEXT: This is the final civilian crossing.
-(Fade in: the deck. The PC stands at the port rail, one bag at their feet. Gulls. On the horizon, a low line of eighteen colored glows.)
-[name: Deckhand] Twenty minutes to the Landing!
-[name: Deckhand] Mind your bags, mind your feet, mind the Captain!
+(Fade in: the port rail of the Dovetail. Salt spray drifts across worn planks. On the horizon, eighteen colored glows sit low above the fog.)
+(Below the rail, three wild Lapras glide through the grey swell, humming a low chord that parts the mist.)
+SE: cry_lapras_soft
+[name: Deckhand] Twenty minutes to Ferrow's Landing!
+[name: Deckhand] Mind your bags, mind your boots, and stay off the Captain's rail!
 MOVE: Deckhand walks aft.
-(Control to player. The PC can walk the deck. The gangway aft is roped off until S101.)
+(Control returns to player. Gangway aft stays roped off until S101 PRO_FERRY_DONE.)
 ```
 
-### Key Item (start inventory): Mum's Letter
+### Key Item (Starting Bag): Mum's Letter
 ```
-ITEM DESCRIPTION: A letter in your mother's handwriting. The ink runs where the sea got at it.
+ITEM DESCRIPTION: A folded letter in your mother's neat hand. Salt mist blurred the bottom corner.
 USE →
-"Go to Imelda Larch at Ferrow's Landing, before they close the strait.
-Don't let anyone scan you. Don't go to Crownhaven.
-I'm sorry I never told you why. I wanted one of us to have an ordinary life.
-— Mum."
+"Go to Imelda Larch at Ferrow's Landing, before they close the strait."
+"Don't let anyone scan you. Don't go to Crownhaven."
+"I'm sorry I never told you why. I wanted one of us to have an ordinary life. — Mum."
 ```
 
-### EV "Rail sign" (action)
+### EV "Port Rail & Lapras Pod" (Action at the rail)
 ```
 SIGN: DO NOT LEAN ON RAIL. — Capt. E. Morrow
-(If the PC is facing the rail tile next to it:) You are leaning on it.
+(You lean your elbows straight onto the timber. Beneath the bow, a wild Lapras tilts its head and sings a gentle rising fifth.)
+(Pokédex Note: Lapras understands human speech and guides vessels safely through heavy fog with song.)
 ```
 
-### EV "Captain Edda" (touch trigger at the rail; comedy scene Ch0, "Do Not Lean")
+### EV "Captain Edda — Do Not Lean" (Touch trigger at the rail)
 ```
-MOVE: Edda stomps in from the wheelhouse. *(anger vein)*
-[portrait: EDDA, angry] Oi! Sprog!
-[name: Edda] Can you read?
+MOVE: Captain Edda Morrow stomps down from the wheelhouse.
+[bubble: EDDA, angry, anger] Oi! Sprog! Can you read?
 > Yes.
-  [portrait: EDDA, deadpan] Then you're doing it on purpose.
-  [name: Edda] That's worse.
+  [portrait: EDDA, deadpan] Then you're doing it on purpose. That's worse.
 > No.
-  [portrait: EDDA, surprised] [emote: sweat] ...Oh. Oh, stars.
-  [name: Edda] Right. That's a D. That one's an O. *(sweat drop)*
+  [portrait: EDDA, shocked] [emote: sweat] ...Oh. Oh, stars. Right.
+  [name: Edda] That's a D. That one's an O. We'll work on it.
 > ...
   [portrait: EDDA, deadpan] Strong silent type. Wonderful.
-  [name: Edda] I'll just talk to the rail, shall I?
   [name: Edda] Rail! Tell the sprog to get off you!
-(All branches continue:)
-MOVE: Edda steps closer, then stops dead. *("..." bubble)* WAIT 40.
+(A soft chuckle rises from two paces down the deck. A silver-templed man in a plain wool coat holds a chipped tin mug.)
+[portrait: VOSS, happy] I believe the rail has no objection, Captain.
+[portrait: EDDA, angry] Nobody asked the passengers in the nice coats!
+MOVE: Edda steps closer to the PC—then stops dead.
+[emote: dots, Edda]
+WAIT 40
 [portrait: EDDA, shocked] Don't lean on my rail like that, you'll— huh.
 [portrait: EDDA, neutral] ...Never mind. You stand how you like.
-[name: Edda] Mind the gap when we dock.
-[name: Edda] And don't look down at the water after dark.
+[name: Edda] Mind the gap when we dock. And don't stare at the water after dark.
 > Why not?
   [portrait: EDDA, neutral] Because I said, and it's my boat.
 > ...
-  [portrait: EDDA, sad] ...Good.
-  [name: Edda] Somebody used to ask me that every crossing.
-MOVE: Edda returns to the wheelhouse door and stays there, watching the PC.
-```
-*Reactive (talk to Edda at the wheelhouse):*
-```
-[portrait: EDDA, neutral] Thirty-one years on this strait.
-[name: Edda] Never thought I'd see them close it.
-[portrait: EDDA, deadpan] Don't touch the wheel. Don't touch the rail.
-[name: Edda] Touch the horizon if you like, it's free.
+  [portrait: EDDA, sad] ...Good. Somebody used to ask me that every crossing.
+MOVE: Edda returns to the wheelhouse door, glancing back once.
 ```
 
-### Flavor passengers (deck)
+### EV "Aurelian Voss at the Rail" (Action / Auto-approach aft)
 ```
-[name: Old Man] See the colors on the skyline? Eighteen of 'em. That's Velmora.
-[name: Old Man] When I was a lad you only saw the Imprints on a clear night.
-[name: Old Man] Now you see 'em through fog.
-
-[name: Woman with crate] I'm going home to Saltmere. My sister says don't. I said, where else would I go? I get ill anywhere else.
-[name: Woman with crate] Three weeks abroad and I was grey as dishwater.
-[name: Woman with crate] They call it wilting. You'll see.
-
-[name: Boy] Mum says when we land a machine tells you what color you are!
-[name: Boy] I want to be red.
-[name: Boy's Mother] You'll be green like the rest of us, love. We're Briarwick.
-[name: Boy] ...Can I be green AND red?
-
-[name: Sailor] Last crossing.
-[name: Sailor] After tonight the Concert's cutters turn back anything bigger than a gull.
-[name: Sailor] Captain says she'll tie up at the Landing and learn to knit.
-[name: Sailor] She won't.
-
-[name: Seasick Man] Don't talk to me.
-[name: Seasick Man] If I open my mouth, more than words come out.
-```
-
-### EV "Horizon" (action at the bow)
-```
-Eighteen lights sit low over the sea, each a different color.
-One of them, far to the north, flickers.
-(Hidden item on the coiled rope beside the bow: POTION. "Someone's seasick remedy. It's just a Potion with a lemon drawn on it.")
-```
-
-### EV "Aurelian Voss" (starts when the PC returns to the rail after talking to Edda)
-```
-MOVE: Voss walks up beside the PC and leans on the rail, right next to the sign. He holds a chipped white mug with a faded sunburst.
+(Aurelian Voss leans beside you, steam curling from a chipped linesman's mug. A small gold sunburst pin sits on his lapel.)
 [portrait: VOSS, neutral] First crossing?
-[name: Voss] Everyone goes quiet when they see the lights.
-[portrait: EDDA, angry] *(from the wheelhouse)* RAIL! *(anger vein)*
-[name: Voss] I believe the rail has no objection, Captain.
-[name: Edda] Nobody asked the passengers in the nice coats!
-[name: Voss] She's been shouting at me since I was a linesman.
-[name: Voss] It's how I know I'm home.
-[name: Voss] I've spent a month in a marble room asking the Concert not to do this.
-[name: Voss] They did it anyway. Politely.
-[name: Voss] So. You're coming *in* on the day everyone else wishes they could get out.
-[name: Voss] That takes nerve or bad luck.
-> Nerve.
-  [portrait: VOSS, happy] Good. Velmora runs on it.
-> Bad luck.
-  [portrait: VOSS, happy] Then you'll fit right in.
-> ...
-  [portrait: VOSS, happy] Or grief.
-  [name: Voss] Forgive me. I shouldn't guess.
-[portrait: VOSS, neutral] Are you challenging the gyms? You've got the look.
-[name: Voss] Eighteen Wardens, eighteen badges.
-[name: Voss] Nobody's done all eighteen in ten years.
-[name: Voss] Here. You'll want one of these.
-(Received: BADGE CASE.)
-ITEM DESCRIPTION: A slim brass case with eighteen empty settings. Stamped on the hinge: MERIDIAN CONCORD.
-[name: Voss] We make them for the League anyway.
-[name: Voss] Call it a welcome from a fellow traveler.
-[name: Voss] And this, if you'll take it. A Meridian Fellowship.
-[name: Voss] A little money each month, a discount at any Mart.
-[name: Voss] We give them to young trainers with promise.
-```
-**CHOICE `:pro_fellowship`**
-```
-> Thank you. (accept)
-  Script: pf_choose(:pro_fellowship, :accept)
-  (Received: FELLOWSHIP CARD. ₽3000.)
-  [portrait: VOSS, happy] No, I insist.
-  [name: Voss] Somebody should be kind to you on a day like this.
-> No, thank you. (decline)
-  Script: pf_choose(:pro_fellowship, :decline)
-  [portrait: VOSS, happy] Independent. Good.
-  [name: Voss] Keep that. It's worth more than the card.
-> ... (silent)
-  Script: pf_choose(:pro_fellowship, :silent)
-  [portrait: VOSS, happy] Think about it.
-  (He sets the card on the rail. Received: FELLOWSHIP CARD. It is not activated; a Mart clerk can activate it later for the ₽3000.)
-```
-```
-SE: ship's horn.
-[portrait: VOSS, neutral] That's the Landing.
-[name: Voss] Aurelian Voss.
-[name: Voss] If you ever need anything in Lumen City, ask for me by name.
-[name: Voss] They'll laugh, and then they'll fetch me.
-MOVE: Voss walks aft. At the gangway he looks back once.
-Switch S101 PRO_FERRY_DONE = ON. (Gangway rope removed.)
-```
-*If the PC inspects the mug mark he left on the rail:* `A ring of cold tea. He drank it black.`
-
-## Map 110 — The Dovetail, Cabin (optional before docking)
-```
-BUNK: Your bunk. You didn't sleep in it.
-PORTHOLE: Dark water. Far down, for a moment, something glows. Then it doesn't.
-[name: Cook] Last bowl of chowder on the last ferry.
-[name: Cook] Historic chowder. Eat it slow.
-  (Received: OLD CHOWDER. "Restores 20 HP. Tastes like the end of an era.")
-BOOKSHELF: "Passenger Notice: Persons of Velmoran birth are advised that prolonged absence from one's home Imprint may cause fatigue, pallor and low spirits. The line accepts no liability for wilting."
-LOCKED TRUNK (Edda's): It's locked. Scratched into the lid, very small: I.A. + child, night crossing, 290. Paid in full.
-```
-*(The trunk is the first Edda clue. No reaction is scripted.)*
-
-## Map 100 — Ferrow's Landing, the dock (arrival; BGM: harbor morning, accordion)
-
-### EV "Docking" (autorun on transfer)
-```
-(The gangway is down. Passengers queue toward a brass-and-glass gate bolted to the old stone pier. Beside it stands a green bronze plaque.)
-[name: Calla] Welcome to Velmora.
-[name: Calla] Step through one at a time, please. Hold still. It doesn't hurt.
-MOVE: The Boy runs through the gate. SE: chime. A bar on the gate glows green.
-[name: Calla] Insect tint. Briarwick. Thank you.
-[name: Boy] MUM. I'M GREEN.
-[name: Boy's Mother] I know, love.
-MOVE: Woman with crate steps through. SE: chime. The bar glows white.
-[name: Calla] Blank tint. Saltmere. Welcome home.
-```
-
-### EV "Edda's last call" (touch, at the foot of the gangway) — **Game over `GO_HOMEWARD`**
-```
-[portrait: EDDA, neutral] That's it, then.
-[name: Edda] Once I cast off the Concert's cutters won't let me back across.
-[name: Edda] Last chance, sprog.
-[name: Edda] Anyone who wants off this rock rides with me now.
-> I'm staying.
-  [portrait: EDDA, happy] Thought so. Go on. Mind the gap.
-> I want to go back.
-  [portrait: EDDA, happy] ...You sure?
-  [name: Edda] I'll ask once more, because nobody asked her.
-  [name: Edda] Once I cast off, that's it.
-  > I'm staying.
-    [portrait: EDDA, happy] Good. Stars. Don't frighten an old woman.
-  > Take me back.
-    [portrait: EDDA, sad] Right. Get aboard, then.
-    (Fade. SE: horn. The eighteen lights recede.)
-    Script: Prismfall.game_over(:GO_HOMEWARD)
-```
-
-### EV "Accord plaque" (action)
-```
-A bronze plaque, green with age.
-"EIGHTEEN IN CONCORD, ONE IN KEEPING."
-— The Accord of Velmora, AF 4
-Someone has bolted a Meridian sunburst to the post beside it. The bolts are new.
-```
-
-### EV "Customs scan" (touch, at the gate)
-```
-[portrait: CALLA, neutral] Next, please. Hold still.
-MOVE: PC steps into the gate.
-SE: chime... then nothing. The bar stays dark. WAIT 60.
-[name: Calla] One moment.
-SE: chime. The bar flickers, and a word scrolls across it: NULL.
-[portrait: CALLA, surprised] [emote: question] *(question mark)* ...That's not a tint.
-[name: Calla] I'm sorry, could you step out and in again?
-MOVE: PC steps out, steps in. SE: chime. NULL.
-[name: Boy] Mum, that one's got no color!
-[name: Boy's Mother] Don't point.
-(The queue behind murmurs. *("..." bubbles)* over three passengers.)
-MOVE: Voss walks up from behind the queue.
-[portrait: VOSS, happy] Faulty unit. These things hate sea air.
-[portrait: VOSS, neutral] Let them through, Calla.
-[name: Calla] Sir, the protocol says—
-[name: Voss] The protocol was written by me, on a train.
-[name: Voss] Let them through.
-[portrait: CALLA, neutral] ...Yes, sir.
-[name: Calla] Welcome to Velmora.
-MOVE: PC walks through. Voss follows, pauses beside the PC.
-[name: Voss] There. Ordinary as anyone.
-[name: Voss] Enjoy the Landing. Try the bramble tarts.
-MOVE: Voss exits north toward a waiting Meridian carriage. He glances back at the gate's dark bar. WAIT 30. He leaves.
-(Background: Calla raises a small brass camera to the gate's screen. SE: quiet shutter. No text.)
-Switch S102 PRO_SCANNED_NULL = ON.
-SE: ship's horn, long. MOVE: the Dovetail sprite pulls back from the pier one tile and stops. A chain is drawn across the harbor mouth.
-[name: Harbor Crier] By order of the Concert of Regions, the Hallow Strait is closed!
-[name: Harbor Crier] The Hallow Strait is closed!
-V101 STORY_ACT = 1. V102 STORY_CHAPTER = 1.
-CHAPTER CARD: Chapter 1, "Tidewatch" (it names ACT I · THE LAST FERRY; plays when V102 is set; Cutscenes 020).
-```
-
-*Calla, after the scan (action):*
-```
-[portrait: CALLA, neutral] The unit's been logged as faulty. Please don't worry about it.
-[name: Calla] ...Are you feeling well?
-[name: Calla] No fatigue? No pallor?
-> I'm fine.
-  [portrait: CALLA, neutral] Good. That's good. Welcome to Velmora.
-> Why?
-  [portrait: CALLA, panic] [emote: sweat] No reason!
-  [name: Calla] It's a standard question. It's on the form. *(sweat drop)*
-```
-*Edda, after the chain goes up (she stands on the pier with her arms crossed):*
-```
-[portrait: EDDA, angry] Impounded!
-[name: Edda] Thirty-one years and they chain her up like a stray Growlithe!
-[portrait: EDDA, deadpan] I'm told I may apply for compensation. In writing.
-[name: Edda] To the people who did it.
-[portrait: EDDA, neutral] ...You've somewhere to go, sprog? Larch?
-[name: Edda] Good. Up the headland. She'll feed you something terrible.
-[portrait: EDDA, sad] You stand at the rail like somebody I used to know.
-[name: Edda] That's all. Go on.
+[name: Voss] Everyone goes quiet when they see the eighteen lights through the fog.
+[portrait: VOSS, happy] Aurelian Voss. I run Meridian Concord's grids—though today I was just arguing with the Concert.
+[name: Voss] They think locking the strait keeps Velmora safe. Locking a door never fixed a house.
+(He studies your single travel bag, then draws a gleaming brass-and-glass case from his coat.)
+[portrait: VOSS, neutral] Here. Take this.
+SE: item_get
+(Received: MERIDIAN BADGE CASE! Its inner velvet gleams with a hairline thread of clear glass.)
+[portrait: VOSS, happy] Somebody should be kind to you on a day like this.
+[name: Voss] We make them for Accord challengers anyway. Consider it a welcome home.
+[portrait: VOSS, neutral] And if you need a stipend on the road, Meridian offers a rookie Fellowship.
+[name: Voss] Mart discounts, lodging at our halls. No strings—just bright trainers doing good work.
+> Accept the Fellowship.
+  pf_choose(:pro_fellowship, :accept)
+  pf_standing_add(:MERIDIAN, +2)
+  [portrait: VOSS, happy] Practical. I like practical. Show that card at any Meridian counter.
+> Politely decline.
+  pf_choose(:pro_fellowship, :decline)
+  pf_bond_add(:VOSS, +2)
+  [portrait: VOSS, smug] Independent. Good. Velmora needs more spines than favors.
+> Say nothing.
+  pf_choose(:pro_fellowship, :silent)
+  [portrait: VOSS, neutral] Fair enough. I'll leave it on the rail. Keep it or let the gulls have it.
+(The ferry bell clangs twice. Ferrow's Landing rises out of the mist ahead.)
+SE: ship_bell
+[name: Deckhand] Lines out! Ferrow's Landing, starboard side!
+(Set S101 PRO_FERRY_DONE. Gangway opens.)
 ```
 
 ---
-*(Chapter 1 continues below.)*
 
-# CHAPTER 1 — "Tidewatch"
+## Map 100 — Ferrow's Landing, Dock & Town (Evening · BGM: Harbor Strings)
 
-## Map 100 — Ferrow's Landing (town; BGM: harbor morning)
-
-### Objective marker
+### EV "The Dock Scanner" (Autorun on stepping off gangplank)
 ```
-QUEST LOG: "Mum's Letter" — Find Imelda Larch at the research station on the headland.
-```
-
-### Named residents
-
-**Wenna Hale** (bramble-tart stall, quay)
-```
-[portrait: WENNA, happy] Tarts! Bramble tarts! Last of the—
-[portrait: WENNA, surprised] oh. You came off the ferry.
-[name: Wenna] You're the one Imelda's been pacing about.
-[name: Wenna] Look at you. You're a coat hanger with a bag.
-[portrait: WENNA, happy] Eat this. No, don't pay me.
-[name: Wenna] Eat it where I can see you.
-(Received: BRAMBLE TART. "Restores 30 HP. Still warm. Tastes like somebody's kitchen.")
-[name: Wenna] My Juno works up at the station. Talks like a kettle.
-[name: Wenna] You'll like her. Everyone does, it's exhausting.
-[name: Wenna] You'll know her by the flowers.
-[name: Wenna] She's worn her aunt's blossoms since she was three.
-[name: Wenna] They've never wilted. We stopped asking.
-```
-*[after S103]* `[portrait: WENNA, happy] She named your little group? Of course she did. She named the kettle.`
-*[after S105]* `[portrait: WENNA, sad] She told me about the orchard. That was the Pruetts' place. They had apples when I was a girl.`
-
-**Coll Hale** (mending nets beside the stall)
-```
-[portrait: COLL, neutral] Mm. Ferry child.
-[name: Coll] Farm's up the lane if you need a bed.
-[name: Coll] Wenna'll say the same but with more words.
-[name: Coll] ...Did she give you a tart?
-[name: Coll] Then you're family. That's how it works. I didn't make the rules.
-```
-*[after S105]* `[name: Coll] Orchard went glass the same week my hens stopped laying. Don't know that it's connected. Don't know that it isn't.`
-
-**Fisherman Odo** (pier end; gives the Old Rod)
-```
-[name: Odo] You fish? No?
-[name: Odo] Everybody fishes. You just haven't yet.
-(Received: OLD ROD.)
-[name: Odo] Catch a Magikarp, throw it back, feel superior.
-[name: Odo] That's the whole sport.
-```
-*[after S102]* `[name: Odo] Heard the gate went quiet on you. My rod goes quiet on me all the time. Doesn't mean there's nothing there.`
-
-**The Harbor Crier**
-```
-[name: Crier] Hear ye! The Strait is closed!
-[name: Crier] The Festival of Champions proceeds as planned, in the autumn, by grace of the Sovereign!
-[name: Crier] ...I don't know how both of those are true either.
-[name: Crier] I just read the card.
+(Stilt-houses smell of tar and kelp. Beside a weathered bronze Accord plaque—"Eighteen in Concord, One in Keeping"—hums a sleek brass arch wired to a hovering Porygon.)
+[name: Tech Calla] Step through the arch, please. Routine Imprint logging for the quarantine ledger.
+(Ahead of you, a fisherman walks through. The Porygon chimes soft blue: "WATER — 14%". A berry farmer chimes soft green: "GRASS — 22%".)
+(You step under the arch.)
+SE: porygon_shriek_static
+(The Porygon jolts backward, polygons flashing jagged white! The brass screen flickers blank and prints four stark letters: NULL.)
+[portrait: CALLA, shocked] [emote: exclaim] What—? Hold still. That buffer can't be right.
+(Calla taps the dial. The Porygon scans you a second time. Same shriek. Same white readout: NULL.)
+(Quiet footsteps. Aurelian Voss steps smoothly between Calla and the screen, resting one calm hand on the brass frame.)
+[portrait: VOSS, neutral] Sea salt ruins the Porygon buffer, Calla. I told Engineering to shield these arches.
+[portrait: CALLA, panic] Sir, the telemetry isn't corrupted—it's reading absolute zero—
+[portrait: VOSS, happy] Let our young traveler through. They've had a long crossing.
+(Voss steps aside and smiles warmly. His eyes linger on your sternum for one quiet heartbeat.)
+[portrait: VOSS, neutral] Mind the cobbles, \PN. I have a feeling Velmora will remember your name.
+MOVE: Voss walks up the harbor ramp. Calla hesitates, then discreetly snaps a photo of the NULL readout before hurrying after him.
 ```
 
-### Flavor townsfolk (each a separate event)
+### EV "Edda at the Gangplank" (Optional — `GO_HOMEWARD` Warning)
 ```
-[name: Rope-skipping Girl 1] One for the stage and two for the weave,
-[name: Rope-skipping Girl 2] three for the river that won't take its leave!
-[name: Rope-skipping Girl 1] Four for the lantern, five for the dune,
-[name: Rope-skipping Girl 2] six for the fen and its poison-blue moon!
-(Talk again:)
-[name: Rope-skipping Girl 1] ...and none for the cage, and none for the king! You're out!
-[name: Rope-skipping Girl 2] I'm NOT out, you said "king" too fast!
-
-[name: Kelp-drier] Kelp for the Professor's tea.
-[name: Kelp-drier] I've offered to stop. She says no. I've offered to pay HER.
-
-[name: Old Sailor] That chain across the harbor? My grandfather forged the links.
-[name: Old Sailor] He'd be proud and furious.
-
-[name: Meridian Linesman] Don't mind the gate, it's just for counting.
-[name: Meridian Linesman] We're putting lamps along the quay next month. Free light. You'll like it.
-[name: Meridian Linesman] (again) The old lamplighter? He's got a pension. ...I think he's got a pension.
-
-[name: Lamplighter] Forty years I've lit this quay. Now a pole does it.
-[name: Lamplighter] The pole doesn't know the fishwives' names.
-
-[name: Fishwife] The ferry child! Is it true you've no tint at all?
-[name: Fishwife] Let me see your eyes. ...Huh. Like rain.
-
-[name: Woman hanging washing] I went to my cousin's wedding across the strait. Nine days.
-[name: Woman hanging washing] Came back grey. Never again. I'll send a card.
-
-[name: Boy with toy boat] When I'm big I'm getting all eighteen badges.
-[name: Boy with toy boat] Then I'll be Sovereign and make it illegal to have baths.
-
-[name: Girl with Wingull] She's called Captain Edda.
-[name: Girl with Wingull] The real Captain Edda doesn't know. Don't tell her.
-
-[name: Accord Clerk] Quarantine notices, form nine.
-[name: Accord Clerk] You don't need one. Nobody needs one. I have four hundred.
-
-[name: Drunk on the steps] They closed the sea. You can't close the sea.
-[name: Drunk on the steps] I've seen it. It's enormous.
-
-[name: Old Woman on bench] The Festival poster's up already.
-[name: Old Woman on bench] They always paint the Sovereign's Crown a bit wrong these days. Fewer sparkles.
-
-[name: Net-mender] Two ferry-loads of folk came home this month who swore they'd never.
-[name: Net-mender] You can run from Velmora. You just can't stay run.
-
-[name: Twin 1] We're the same tint!  [name: Twin 2] We're the same EVERYTHING.  [name: Twin 1] I'm taller.  [name: Twin 2] By a HAT.
-
-[name: Meridian Recruiter] Fellowship cards for promising trainers!
-[name: Meridian Recruiter] Oh, you have one. From whom?
-[name: Meridian Recruiter] [emote: exclaim] ...HIM? Personally? *(shock lines)* Excuse me, I need to sit down.
+[portrait: EDDA, neutral] Still got your sea legs, sprog?
+[name: Edda] Last chance before I cast off for the outer strait. You sure you're staying?
+> I'm staying.
+  [portrait: EDDA, happy] Good. Tell Imelda her kelp tea still tastes like anchor rope.
+> Take me back across the strait.
+  [portrait: EDDA, shocked] Hold on. Once I cast off, the Concert shuts the chain. There's no coming back.
+  > Turn around anyway.
+    Prismfall.game_over(:GO_HOMEWARD)
+    (Epitaph: "You went home. The lights went out one by one, and you watched them from the other shore.")
+  > Never mind. I'm staying.
+    [portrait: EDDA, deadpan] Thought so. Off my planks, then.
 ```
 
-### Signs and objects
+### EV "Town Flavor & Foreshadowing Seeds" (Ferrow's Landing Square)
 ```
-TOWN SIGN: FERROW'S LANDING — Elowen's Door on the Sea. Pop. 212 and one lighthouse.
-FESTIVAL POSTER: "THE FESTIVAL OF CHAMPIONS, AF 300. All Kingdoms. One Blessing." A painted crown floats over eighteen colored banners. The stone in the crown has a tiny dark fleck. Probably a printing fault.
-LANE SIGN: ↑ Tidewatch Station (Prof. I. Larch) · → Hale's Bramble · ← Lighthouse (KEEP OUT. THIS MEANS YOU, KESTREL.)
-ROAD SIGN [NEW] (north gate): ↑ THE FERRYMEN'S MILE — Hale's Bramble, Windfall Row, and at the Hale Bell the Strand Road west to Saltmere. Briarwick by the forest road: CLOSED BY ORDER OF THE ACCORD.
-NOTICE BOARD: "LOST: one Skwovet, answers to Biscuit. Last seen heading for the old Pruett orchard. Do NOT follow it in. — W. Hale"
-FISH BARRELS: Magikarp. They look resigned.
-HIDDEN ITEM (behind the tart stall): ORAN BERRY. "It rolled off the stall. Finders keepers is an old harbor law."
-HIDDEN ITEM (end of the breakwater): PEARL. "Stuck in a mooring ring. The sea was saving it."
-```
-
-### Sidequest A — "Captain Edda (the Wingull)"
-```
-(Girl with Wingull, second talk, after S102:)
-[name: Girl] Captain Edda flew off!
-[name: Girl] The gate went BING and she got scared!
-[name: Girl] She's on the lighthouse rocks and I'm not allowed there!
-QUEST LOG: "Captain Edda" — Find the Wingull on the lighthouse rocks.
-(Lighthouse rocks, west shore: a Wingull event.)
-The Wingull eyes you. It has a bottle cap in its beak and is very proud of it.
-> Hold out a Bramble Tart crumb.
-  It hops onto your arm. It keeps the bottle cap.
-> Just pick it up.
-  It bites you. Then it hops onto your arm anyway.
-(Return to the girl:)
-[name: Girl] CAPTAIN! You're in so much trouble.
-[name: Girl] Here, ferry person, she wants you to have this.
-(The Wingull drops the bottle cap at your feet, then changes its mind and takes it back.)
-(Received: SHARP BEAK. "A Wingull's idea of a fair trade.")
-(The real Edda, nearby, [portrait: EDDA, deadpan]: "...What did she call that bird?")
+(Three children skip rope under drying kelp lanterns, chanting the Eighteen-Plate Counting Rhyme:)
+[name: Skip-Rope Kids] One for the Fist and two for the Stage, three for the Silk in a silver cage!
+[name: Skip-Rope Kids] ...Seventeen Oaths and eighteen Flame—none for the Chain, and none for the King!
+(FESTIVAL POSTER on the pier wall: "THE DECENNIAL FESTIVAL OF CHAMPIONS — CROWNHAVEN, AUTUMN EQUINOX." The painted Sovereign's Crown has a tiny dark fleck missing from its center stone.)
+[name: Pier Angler] Printing fault on the Crown, they say. Funny how the same fault's on every poster since AF 290.
+[name: Pier Angler] New in town? Take my spare Old Rod. Half the fish here are smarter than the taxes.
+(Received: OLD ROD!)
 ```
 
-### Sidequest B — "The Lamplighter's Last Round"
-```
-(Lamplighter, second talk:)
-[name: Lamplighter] The pole lights itself tonight.
-[name: Lamplighter] Do an old man a kindness?
-[name: Lamplighter] Light the six quay lamps by hand, the proper way.
-[name: Lamplighter] Last time anyone will.
-(Received: LAMPLIGHTER'S TAPER.)
-QUEST LOG: "The Last Round" — Light the six old lamps along the quay (0/6).
-(Each lamp, action: "You light it. The flame is small and yellow and smells of whale oil.")
-(After six, at dusk the Meridian lamps switch on above them, white and humming.)
-[name: Lamplighter] There. Look at that.
-[name: Lamplighter] You can hardly see mine under theirs.
-[name: Lamplighter] ...But the gulls came to mine. Did you see?
-[name: Lamplighter] Here. I won't need it.
-(Received: CHARCOAL. "It kept a harbor lit for forty years.")
-```
+---
 
-## Map 101 — Pokémon Center / Map 102 — Mart / Map 104 — Tidewater Inn / Map 107 — Dockmaster's House
+## Map 101 — Tidewatch Station & Wayfarer Sanctuary (Prof. Imelda Larch)
+
+### EV "Meeting Professor Larch" (Autorun)
 ```
-[name: Nurse] Welcome! We heal Pokémon for free.
-[name: Nurse] We can't do anything about feelings, but there's tea.
-[name: Nurse] (no Pokémon yet) Oh, you don't have one yet! Come back when you do. I'll act surprised.
-[name: Trainer at PC] They put a scanner on our door last week too.
-[name: Trainer at PC] Mine says "Insect, Briarwick" every time I come in. I KNOW, door.
-
-[name: Mart Clerk] Potions, Poké Balls, Synthetic Seeds.
-[name: Mart Clerk] The Seeds are new. Meridian grows them in a lab.
-[name: Mart Clerk] Don't plant one. A man planted one. We don't talk about his garden.
-[name: Mart Clerk] (with an unactivated Fellowship Card) Want me to switch that card on? ...Signed by WHO? *(shock lines)* (Received: ₽3000.)
-
-[name: Innkeeper] Rooms are full of people who came home on the last boat with nowhere to be.
-[name: Innkeeper] First time I've been full since the wedding of '91.
-[name: Innkeeper] *[after S105, before the night]* And Wenna Hale's been in. Said if I find you so much as a cot, she stops selling me tarts. I'm not risking the tarts. Farm's up the lane.
-[name: Inn Guest] I left Velmora nine years ago to be a famous painter. I'm back to be a tired one.
-[name: Inn Guest 2] The Concert says we carry the Bleed.
-[name: Inn Guest 2] We don't carry it. It's not a cold. It's the ground.
-
-[name: Dockmaster] Thirty ferries a month, then one, then none.
-[name: Dockmaster] I'm the Dockmaster of a dock that's master of nothing.
-DOCKMASTER'S LEDGER (bookshelf): "AF 290, night crossing, unscheduled. Capt. Morrow. Two passengers, one a child. Fare: paid in kind." The entry has been crossed out twice. You can still read it.
-```
-
-## Map 103 — Tidewatch Station (Larch Research Station)
-
-### EV "Professor Larch" (first entry, autorun)
-```
-(A cluttered station: tide charts, brass instruments, a stove with a blackened kettle. Juno is at a bench, labeling seed packets, back turned. A wreath of white-and-pink blossoms sits crooked on her auburn hair, and a veil of them trails off the stool and across the floor, where it has collected some straw and one bewildered Wooper.)
-[portrait: LARCH, neutral] If that's the kelp man, the answer is still yes, and I don't care what he's offering.
-MOVE: Larch turns. Sees the PC. WAIT 40.
-[portrait: LARCH, surprised] ...Oh.
-[portrait: LARCH, neutral] You've got her chin. Give me the letter.
-(The PC hands over Mum's Letter. Larch reads it. WAIT 90. She folds it very carefully and puts it on the bench.)
-[portrait: LARCH, sad] Last winter.
-[name: Larch] And nobody told me until you were already on a boat.
-[name: Larch] Your mother was the bravest coward I ever knew.
-[portrait: LARCH, neutral] Sit.
-MOVE: Larch pours two cups from the kettle. The liquid is dark green.
-[name: Larch] Drink. It's disgusting.
-> Drink it.
-  It tastes like a harbor at low tide. You keep it down. Barely.
-  [portrait: LARCH, happy] Ha! Nobody finishes the first one. Ines didn't.
-> Pretend to drink it.
-  [portrait: LARCH, deadpan] I've watched forty people pretend. You're the worst at it.
-> ...
-  [portrait: LARCH, deadpan] It doesn't get better if you stare at it. I've tried.
-[portrait: LARCH, neutral] She told you nothing, I take it.
-[name: Larch] "Go to Imelda." That's Ines.
-[name: Larch] Hand me a child and a mystery and die before I can shout at her.
-[name: Larch] Did they scan you at the dock?
-> Yes.
-  [portrait: LARCH, angry] She wrote ONE instruction about that. *(anger vein)*
-  [portrait: LARCH, neutral] ...Not your fault. What did it say?
-> It said NULL.
-  [portrait: LARCH, neutral] [emote: dots] ...
-(Both continue:)
-[portrait: LARCH, neutral] Null. Right. Well.
-[name: Larch] That's that, then.
-MOVE: Juno has turned around and is staring. A seed packet slides off the bench.
-[portrait: JUNO, surprised] Professor, is this— are they—
-[name: Juno] is this the ferry person?!
-MOVE: Juno stands up. The veil does not; the Wooper is still on it.
-[portrait: LARCH, deadpan] This is \PN.
-[name: Larch] \PN, this is Juno Hale, my assistant.
-[name: Larch] She'll tell you about larches now. I can't stop her. Nobody can.
-> (Look at the flowers.)
-  [portrait: JUNO, happy] Oh! They're my aunt's. Aunt Elin's tree, in Verdance.
-  [name: Juno] They never wilt. Not once in twelve years.
-  [name: Juno] You can touch one. Gently. They're older than the Wooper.
-> ...
-  [portrait: JUNO, happy] You're looking at the flowers. Everyone does.
-  [name: Juno] They're my aunt's. I'll tell you about it some time when I'm not about to tell you about larches.
-[portrait: JUNO, happy] Did you know larches are the only conifers that drop their needles?
-[name: Juno] Every winter they look dead. They're not!
-[name: Juno] They're just letting go so they don't snap.
-[name: Juno] Professor says it's the most sensible thing a tree's ever done.
-[portrait: LARCH, deadpan] I said it once. In 296.
-[portrait: LARCH, neutral] Right. You can't walk Velmora with empty pockets.
-[name: Larch] Come through to the Sanctuary. Both of you.
-```
-
-### EV "Starter table" (the Wayfarer Sanctuary annex)
-```
-(A glasshouse full of small Pokémon from every corner of the world, in pens and on perches.)
-[portrait: LARCH, neutral] The Wayfarer Sanctuary.
-[name: Larch] Twenty years of colleagues abroad sending me Pokémon that weren't born here, so I could watch how the Imprints take hold of them.
-[name: Larch] They all pick up a tint in a few weeks. Every one.
-[name: Larch] I've never had one that didn't.
-[portrait: LARCH, neutral] *(a look at the PC)* ...Never had one.
-[name: Larch] Pick a partner. Any of them.
-[name: Larch] Take your time, it's the only decision today I trust you with.
-(STARTER SELECTION UI: any Gen 1–9 starter, grouped Grass / Fire / Water.)
-[portrait: LARCH, happy] (on confirm) Good. It liked you before you chose it. I was watching.
-Script: Prismfall.record_starter($player.party[0])
-Switch S103 CH1_STARTER_GOT = ON.
-(Received: POKÉDEX — "Fitted with a Meridian Imprint Reader. Larch has put tape over half of it.")
-[portrait: JUNO, happy] My turn! Um. Um um um.
-MOVE: Juno walks the pens, stops at the starter weak to the PC's.
-[name: Juno] This one. It was looking at me.
-[portrait: LARCH, deadpan] That one's at a disadvantage against \PN's, Juno.
+(A timber lighthouse-lab packed with tide charts, glass jars of colored sand, and sea-worn books. Professor Imelda Larch—grey braid, oilskin coat, spectacles on a chain—turns from a kettle.)
+[portrait: LARCH, neutral] Door sticks. Kick it at the bottom, not the—
+(She stops as you hold out Mum's Letter. Her hands go completely still. She breaks the seal, reads every line twice, and sets the paper down with trembling care.)
+[portrait: LARCH, sad] ...Ines.
+[portrait: LARCH, neutral] Sit down. Both hands on the mug.
+(She pours thick dark-green liquid into two cracked cups.)
+[portrait: LARCH, deadpan] Your mother was the bravest coward I ever knew. Drink. It's disgusting.
+> (Sip the kelp tea.)
+  [portrait: LARCH, smug] Ha! Didn't even spit it out. You're definitely hers.
+> (Politely set it down.)
+  [portrait: LARCH, deadpan] Smart. Most people only make that mistake once.
+[portrait: LARCH, neutral] Listen closely, \PN. Velmora's eighteen Plates bend the land—and the Pokémon born here.
+[name: Larch] Overseas professors send me foreign starter eggs to study why outside Pokémon resist the Bleed.
+[portrait: LARCH, happy] Come on. If you're walking these roads, you don't walk them alone.
+(Larch opens the rear sunroom into the Wayfarer Sanctuary—warm cedar terrariums humming with Gen 1–9 starter Pokémon!)
+(The door bangs open behind you. A freckled girl with frizzy auburn hair and a tilted wreath of never-wilting white blossoms skids in, nearly spilling a tray of Oran Berries.)
+[bubble: JUNO, panic, sweat] I'm not late! The gate latch froze—oh! Oh, you're the ferry kid!
+[portrait: JUNO, happy] Hi! I'm Juno! I help Professor Larch—and look, my wreath didn't even fall off!
+[portrait: LARCH, deadpan] Juno, breathe. Let \PN choose a partner before you explain photosynthesis.
+(PC inspects the Sanctuary table and selects their Starter Pokémon! `Prismfall.record_starter(...)`)
+SE: fanfare_starter
+[portrait: JUNO, happy] Aww, it already likes you! Wait—let me pick the one that's weak to yours!
 [name: Juno] Somebody should give the underdog a chance!
-[name: Juno] Also it was LOOKING at me.
-SE: a crash from the loft. Hay falls. *(shock lines)* on everyone.
-MOVE: Kestrel drops from the loft ladder, brushing straw off a black coat that's too big for him.
-[portrait: LARCH, angry] Kestrel Vane.
-[name: Larch] How long have you been sleeping in my hayloft?
-[portrait: KESTREL, deadpan] Since Gran changed the lighthouse lock. So, Tuesday.
-[name: Kestrel] You're handing out partners to ferry tourists now?
-[name: Kestrel] I've asked you for one for two years.
-[portrait: LARCH, neutral] You asked me twice, and both times you'd just set something on fire.
-[portrait: KESTREL, smug] One of those was an accident.
-MOVE: Kestrel walks straight to the starter strong against the PC's and picks it up.
-[name: Kestrel] This one.
-[portrait: JUNO, angry] You only picked that because it beats theirs!
-[portrait: KESTREL, deadpan] Yes.
-[name: Kestrel] Fair fights are for people who can afford to lose.
-(Larch looks at him for a long moment. *("..." bubble)*)
-[portrait: LARCH, sad] [emote: dots] ...Take it.
-[name: Larch] Your mother would've done the same thing, with the same face.
-[portrait: KESTREL, angry] Don't talk about her. *(anger vein)*
-MOVE: Kestrel exits. At the door: 
-[name: Kestrel] Ferry kid. Outside.
-[name: Kestrel] Let's see if you're worth the boat fare.
+(A shadow drops lightly from the wooden loft rafters. A lean sixteen-year-old in a too-big black coat lands with zero sound, unconsciously tapping two fingers over the center of his sternum.)
+[portrait: KESTREL, deadpan] Underdogs lose, Hale.
+[portrait: JUNO, angry] Kestrel! You've been sitting in the rafters for twenty minutes?!
+[portrait: KESTREL, smug] Better view. Better air.
+(He walks past you, picks the Poké Ball holding the counter-starter, and weighs it once.)
+[portrait: KESTREL, neutral] Fair fights are for people with a safety net.
+[name: Kestrel] Step outside, ferry kid. Let's see if you can keep up.
 ```
 
-## Map 100 — outside the station: **EV "Kestrel K1"**
+### EV "Rival Battle K1 — Sanctuary Gate" (Autorun outside Tidewatch)
 ```
+[portrait: KESTREL, smug] One partner each. No whining if the type chart hurts.
+BATTLE: RIVAL_KESTREL (K1) | Field: :MEADOW | Singles | Lv 5–6
+  Team: Counter-Starter (5) · Starly (5, Quick Attack) [or Starter-only Lv 5 spar per engine]
+(After battle:)
+[portrait: KESTREL, angry] ...Tch. Beginner's luck.
 [portrait: KESTREL, neutral] You came in on the last ferry? Great.
 [name: Kestrel] Velmora's sinking and they're still letting tourists on.
-> I was born here.
-  [portrait: KESTREL, surprised] [emote: question] ...Then you left, and came BACK?
-  [name: Kestrel] That's worse. *(question mark)*
-> I'm not a tourist.
-  [portrait: KESTREL, smug] Prove it.
-> ...
-  [portrait: KESTREL, angry] Say something!
-  [name: Kestrel] Gran does that. The staring. I hate the staring. *(anger vein)*
-Script: Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 1, can_lose: true)
-(WIN:)
-  [portrait: KESTREL, shocked] ...With the type disadvantage. *(shock lines)*
-  [portrait: KESTREL, angry] Fine. You're not a tourist. You're a problem.
-  Script: pf_bond_add(:KESTREL, 1)
-(LOSE:)
-  [portrait: KESTREL, smug] Boat fare: wasted.
-  [portrait: KESTREL, neutral] ...Your partner didn't quit, though.
-  [name: Kestrel] Mine would've bitten me. Huh.
-(Both:)
-MOVE: Juno runs out of the station.
-[portrait: JUNO, happy] That was amazing! Both of you!
-[name: Juno] We should have a team name!
-[portrait: KESTREL, deadpan] There's no team.
-[name: Juno] Team Compost! Because we break things down and make them better!
-[name: Kestrel] I'm not in it.
-[name: Juno] He's in it.
-MOVE: Kestrel leaves west, toward the lighthouse. *(anger vein)*
-Switch S104 CH1_K1_DONE = ON.
+(He taps two fingers over his sternum again, turns his collar up, and stalks toward the coast road.)
+[portrait: JUNO, neutral] Don't mind him! He's Kestrel Vane. His grandma keeps the lighthouse.
+[portrait: JUNO, happy] Come on—Mum made bramble tarts, and Uncle Rowan's visiting from Verdance!
 ```
 
-## Map 103 — **EV "Rowan Ashby"** (appears in the station after S104)
-```
-(A tall, weathered man is sorting seed trays with Juno. Soil under his nails. A small, sickly Phantump sits on his shoulder.)
-[portrait: JUNO, happy] Uncle Rowan! This is \PN!
-[name: Juno] They came on the ferry and they beat Kestrel — or nearly — and we're a team now!
-[portrait: ROWAN, happy] Are you, now.
-[name: Rowan] Rowan Ashby. I keep the garden at Verdance, and this one's aunt kept me.
-[portrait: ROWAN, neutral] I came down for seed stock. And to check on the Professor's tea plants.
-[name: Rowan] They're thriving. I can't account for it.
-[portrait: LARCH, deadpan] Spite.
-[name: Rowan] Came the long way, too.
-[name: Rowan] The forest road's glass past Briarwick, so it's round by the coast and Saltmere now.
-[name: Rowan] They're putting the Pageant on early this year. Whole town's in rehearsal.
-[name: Rowan] Lot of fuss over a play.
-[name: Rowan] This is a Phantump. I found it up past Briarwick, in a wood that's gone to glass.
-[name: Rowan] It was sitting in a glass tree, crying.
-[portrait: ROWAN, sad] Its tree couldn't die properly, you see.
-[name: Rowan] So it couldn't either.
-[portrait: JUNO, sad] That's so sad...
-[portrait: ROWAN, neutral] It's not sad that things die, Juno.
-[name: Rowan] Everything that grows must be allowed to. That's what makes room.
-MOVE: Rowan reaches out and touches one of the blossoms in Juno's wreath, very lightly, the way you'd touch someone's hand.
-[name: Rowan] What's sad is when they're not let.
-(The Phantump drifts off his shoulder and hovers in front of the PC. It stops shivering.)
-[portrait: ROWAN, surprised] ...Well.
-[name: Rowan] It hasn't gone near anyone but me in a month.
-[portrait: ROWAN, neutral] *(to the PC)* She'd have liked you.
-> Who?
-  [portrait: ROWAN, sad] My wife. Elin.
-  [name: Rowan] ...She's still in the garden. Come and see it someday.
-> ...
-  [portrait: ROWAN, sad] Hm. You're a good listener. It's rarer than badges.
-(Received: MIRACLE SEED. "From the Warden of Verdance's own stock.")
-```
-*Rowan, later lines:* `[portrait: ROWAN, neutral] The gate at the dock gave me green, same as every year. Twenty-four years of green. A man could get tired of a color.`
+---
 
-## Map 100 — Juno's errand hook
+## Map 104 / 522 — Hale's Bramble & The Glassed Orchard (`:BLEED` Tutorial)
+
+### EV "Dinner at Hale's Bramble" (Autorun)
 ```
-[portrait: JUNO, panic] \PN! Mum's Skwovet's got out again. Biscuit. He's gone to the Pruett orchard and I'm not— nobody's supposed to go in there.
-[portrait: JUNO, neutral] Will you come and look? Just LOOK. From the outside.
-[name: Juno] I'll show you the way.
-QUEST LOG: "Biscuit" — Go with Juno to the old orchard on Windfall Row.
-(Juno becomes a follower.)
+(A warm berry-farm kitchen smelling of cinnamon and warm bramble jam. Wenna and Coll Hale pile tarts onto your plate. Across the table sits a gentle, weathered man with rich soil under his nails—and a shy, shivering Phantump perched beside his teacup.)
+[name: Wenna Hale] Eat up, love! You've got sea-wind in your bones.
+[portrait: ROWAN, happy] So this is Imelda's guest from across the strait. Rowan Ashby.
+[name: Rowan] Forgive my little friend here—found him shivering near the Glasswood fringe last week.
+(The Phantump peeks out from behind Rowan's sleeve, whispering a soft, hollow chime.)
+(Pokédex Note: According to old tales, Phantump is a tree stump inhabited by the spirit of someone lost in the woods.)
+[portrait: JUNO, happy] Uncle Rowan's the Grass Warden of Verdance! He brought me these Ever-Blooms!
+(Rowan's smile softens into something quiet and aching as he brushes one white petal on Juno's wreath.)
+[portrait: ROWAN, sad] Everything that grows must be allowed to die, Juno.
+[name: Rowan] That's not sad. That's what makes room.
+(Suddenly, a sharp crystalline chime rattles the orchard windowpanes! Outside, a terrified cry cuts across Windfall Row.)
+SE: crystal_chime_bleed
+[name: Coll Hale] Stars above—the Bleed pocket crept past the south hedge! That's a wild Shinx trapped inside!
 ```
 
-## Map 520 — The Ferrymen's Mile (coastal farm lane; BGM: route theme, light)
+### EV "The Glassed Orchard — First Bleed Miracle" (Map 522, `:BLEED`)
 ```
-ROUTE SIGN: THE FERRYMEN'S MILE — Ferrow's Landing ↔ Hale's Bramble ↔ Windfall Row. Mind the hedges. The hedges mind you.
-[name: Youngster Pim] A trainer! With a real partner!
-[name: Youngster Pim] Fight me, I've got a Bidoof and a dream!
-  (Trainer battle. After:) [name: Pim] The dream's fine. The Bidoof needs a minute.
-[name: Lass Dory] My Fletchling only knows Tackle and judgment. (Trainer battle. After:) It's judging me now.
-[name: Farmhand] Tall grass is where the wild ones are.
-[name: Farmhand] Juno'll tell you their Latin names. Nobody asked her to learn those.
-(First tall grass step, Juno:) [portrait: JUNO, happy] Catching tutorial! Weaken it, then throw. Don't throw the Ball AT it, throw it NEAR it. I learned that the hard way. Sorry, Biscuit.
-  (Received: POKÉ BALL ×5.)
-HIDDEN ITEM (under the stile): POTION. "Left by a farmhand with a guilty conscience."
-SCARECROW (action): It's wearing a Meridian linesman's cap. Somebody has a sense of humor.
-```
-
-## Map 523 — Hale Farmhouse (Hale's Bramble)
-```
-KITCHEN TABLE: Six chairs. One has "JUNO" carved in it. One newer carving beside it says "\PN". The knife is still on the table.
-[portrait: WENNA, happy] (if home) I had Coll carve it. Don't make it strange. Sit when you like.
-BOOKSHELF: "Berries of the South Coast", annotated in tiny handwriting: "WRONG." "ALSO WRONG." "Ask Uncle Rowan."
-JUNO'S ROOM: Seed packets pinned to the wall like butterflies. One is labeled "MYSTERY (do not eat) (I ate one) (do NOT eat)".
-BED (action, before S105): You could rest here. (Heals the party.)
-HEADBUTT TUTOR (farmhand in the yard): Want your partner to learn to headbutt trees? Things fall out. Usually Pokémon. Once, a boot.
+(Three apple trees stand frozen in clear, chiming rainbow glass. Behind a shimmering prismatic Veil, a wild Shinx—its fur bristling with pale crystal sparks—backs against a glass trunk while a panicked Skwovet clings above.)
+[portrait: LARCH, panic] Stop right there! Nobody crosses a Bleed Veil!
+[portrait: JUNO, panic] [emote: jolt] Ow—just getting close makes my skin feel like frostbite!
+(Optional branch if Juno asks to come with you:)
+[portrait: JUNO, sad] Wait—if you go in, hold my hand so I don't get lost?
+[portrait: LARCH, angry] Never take a tinted person past a Veil, \PN! Never!
+> Pull Juno across the Veil anyway.
+  Prismfall.game_over(:GO_ORCHARD)
+  (Epitaph: "She trusted you. That was the whole problem.")
+> Tell Juno to stay behind the line—step inside alone.
+(You step straight through the prismatic curtain. Zero sting. Zero glass-itch. The shimmer bends around your coat like water around a smooth stone.)
+[portrait: JUNO, shocked] What—?! How are you doing that?!
+(Professor Larch goes utterly motionless at the edge of the orchard.)
+(The Bleed-panicked Shinx snarls—sparks crackling violet!)
+BATTLE: WILD BLEED-PANICKED SHINX (Lv 6) | Field: :BLEED | Tutorial (Calm / Catch / Defeat)
+(After battle, you kneel and lay your bare palm gently against the Shinx's forehead. Its crystalline tremor melts away into quiet, steady breathing. The Skwovet hops down safely onto your shoulder.)
+SE: calm_chime
+(Field Notes updated: :BLEED — "Overlapping Plate energy that crystallizes land and nerves alike.")
 ```
 
-### EV "Biscuit comes home" [NEW lines] (Wenna, first talk after S105; the same scene plays at her quay stall on 100 if the PC finds her there first; the two share the Biscuit self switch)
+### EV "Lecture One — Team Compost" (Comedy Scene Ch1, back at Tidewatch Porch)
 ```
-(Biscuit hops off your head and into Wenna's apron pocket. He rattles.)
-[portrait: WENNA, happy] Oh, you wretched animal. Thank you. Both of you.
-[name: Wenna] Here. And another tart, for the nerves. Mine.
-(Received: ORAN BERRY ×3.) QUEST COMPLETE: "Biscuit".
-[portrait: WENNA, neutral] Now. It's getting dark, you've glass in your hair, and the inn's full of people with nowhere to be.
-[name: Wenna] You're sleeping here tonight.
-[name: Wenna] That wasn't a question. I don't do questions after sundown.
-[portrait: JUNO, happy] You can have my bed! I'll take the hayloft.
-[name: Juno] I always take the hayloft when we have guests.
-[name: Juno] We've never had guests. I'm very excited about the hayloft.
-[portrait: COLL, neutral] *(from the yard)* Hayloft's got a Skiddo in it.
-[name: Juno] I'm excited about the Skiddo.
-[portrait: WENNA, happy] Supper's whenever you come in.
-[name: Wenna] Coll made the bed, so it's made badly. But it's made.
-OBJECTIVE: Sleep at the Hale Farmhouse. (Nobody takes the Strand Road west after dark.)
-```
-*Wenna, again (after S105, before the night):* `[portrait: WENNA, neutral] Going up to the lighthouse? Give Hesper my love, and don't let her give you any back. Bed's yours whenever.`
-*Coll, in the yard (after S105, before the night):* `[name: Coll] Skiddo's called Parsnip. Second Parsnip. First one was a Mudbray. Juno doesn't hold with new names.`
-
-### BED (action, after S105 and V102 < 2) [NEW lines]
-```
-Juno's bed. The pillow smells of crushed mint and seed packets. Sleep here tonight?
-> Sleep.
-  (Fade out. Crickets. A Skiddo bleats, briefly.)
-  [portrait: JUNO, happy] *(from the hayloft across the yard)* \PN? You awake?
-  [name: Juno] You can see all eighteen from up here tonight.
-  [portrait: JUNO, neutral] Usually it's only the near ones. Fourteen. Fifteen if Dad's not snoring.
-  [name: Juno] They're brighter every year. Nobody says why.
-  [portrait: JUNO, happy] ...Night! Parsnip says night too. That was Parsnip.
-  (Heals the party. → End of Chapter 1 cutscene, below.)
-> Not yet.
-  (The bed will keep.)
-```
-
-## Map 522 — The Glassed Orchard (`:BLEED`; BGM cuts to wind chimes)
-
-### EV "Bleed Veil" (touch, at the orchard gate)
-```
-(Rows of apple trees turned to clear glass. Glass apples chime in the wind. The air at the gate shimmers like heat.)
-[portrait: JUNO, sad] There. That was the Pruetts'.
-[name: Juno] It went last winter, in one night.
-[name: Juno] It's pretty, isn't it? I hate that it's pretty.
-SE: a squeak from inside. A Skwovet is visible on a glass branch.
-[portrait: JUNO, panic] Biscuit! Biscuit, come OUT!
-MOVE: Juno steps toward the shimmer and stops hard. *(shock lines)*
-[name: Juno] Ow— no. No. My skin's burning. I can't.
-[portrait: JUNO, sad] That's the Veil. Nobody can cross one.
-[name: Juno] You just... can't. Your body won't.
-(The PC is prompted to step forward. MOVE: PC walks through the shimmer. Nothing happens. WAIT 40.)
-[portrait: JUNO, shocked] [emote: double_exclaim] *(shock lines)* ...How are you DOING that?
-> I don't know.
-> It doesn't hurt.
-> ...
-[portrait: JUNO, shocked] Doesn't it— aren't you—
-[name: Juno] your HAIR isn't even standing up!
-```
-**Game over `GO_ORCHARD`** (prompt appears once the PC is inside and talks to Juno across the Veil)
-```
-[portrait: JUNO, neutral] Can you pull me through? Just for a second?
-[name: Juno] I only want to grab him.
-> No. Stay there.
-  [portrait: JUNO, sad] ...Right. Yes. The Professor did say never.
-  [name: Juno] Sorry. Go on, I'll shout directions.
-> Take her hand.
-  [portrait: JUNO, happy] On three. One, two—
-  (SE: glass ringing. Juno's sprite turns clear from the fingertips up. WAIT 60.)
-  [portrait: JUNO, shocked] \PN, I can't feel my—
-  Script: Prismfall.game_over(:GO_ORCHARD)
-```
-*(Foreshadowing already delivered: her "My skin's burning", and Larch's line in the station bookshelf below.)*
-
-### Inside the orchard
-```
-EV "Glass farmhand": A man made of glass, mid-step, a glass basket on his arm. His mouth is open. He was calling someone.
-  (Inspect again:) Inside the glass, very faintly, his eyes are moving.
-EV "Glass apple" (item): GLASS APPLE. "It rings when you flick it. Don't bite it. (Sells for ₽500.)"
-EV "Glassed Wurmple" (blocks the path; a swarm leader, half crystal):
-  It hisses. Its body grinds like a jar of marbles.
-  (Wild battle, Lv 6, field `:BLEED`. First FIELD NOTES pop-up: "THE BLEED — unstable. Borrows effects from other fields. Do not trust the ground.")
-  (After the battle, win or flee:) The Wurmple stops grinding. It looks at you. Then it curls up against your shoe and goes to sleep.
-  The rest of the swarm settles in the branches, one by one.
-EV "Wild Carbink" (optional, back row): It is licking a glass tree. It seems very happy about the whole situation. (Catchable.)
-EV "Lost Skwovet":
-  Biscuit has stuffed his cheeks with glass apple seeds. He rattles when he moves.
-  He climbs onto your head. This is apparently how this works.
-```
-
-### EV "Professor Larch" (at the gate, on exit) — comedy scene Ch1, "Lecture One"
-```
-(Larch is standing next to Juno with a notebook. She has clearly run the whole way.)
-MOVE: PC walks out through the Veil with Biscuit on their head.
 [portrait: LARCH, neutral] So. You walked through a Bleed Veil.
-[name: Larch] Into a Bleed zone. On your first day.
-[name: Larch] To fetch a Skwovet.
+[name: Larch] Into a Bleed zone. On your first day. To fetch a Skwovet.
 > It was stuck.
-[bubble: LARCH, angry, anger] IT LIVES IN A TREE. IT IS ALWAYS STUCK. THAT IS ITS ENTIRE ARRANGEMENT WITH TREES.
+  [bubble: LARCH, angry, anger] IT LIVES IN A TREE! IT IS ALWAYS STUCK!
+  [name: Larch] THAT IS ITS ENTIRE ARRANGEMENT WITH TREES!
 [portrait: JUNO, happy] Technically Skwovet are scansorial, so—
 [portrait: LARCH, angry] Juno.
-[portrait: JUNO, panic] [emote: sweat] Shutting up! *(sweat drop)*
-[portrait: LARCH, crying] Your mother wrote me one instruction. One!
-[name: Larch] "Keep them out of trouble, Imelda."
+[bubble: JUNO, panic, sweat] Shutting up!
+[portrait: LARCH, crying] Your mother wrote me one instruction. One! "Keep them out of trouble, Imelda."
 [name: Larch] It has been NINE HOURS.
 [name: Larch] I'm not crying. It's the tea. The tea is very strong.
-(WAIT 30. Larch looks at the sleeping swarm in the glass trees, then at the PC.)
-[portrait: LARCH, neutral] ...They calmed down. When you went near them.
-[name: Larch] Well. That's that, then.
-MOVE: Larch writes in the notebook. 
-[name: Larch] Listen to me, both of you. Never take a tinted person past a Veil.
-[name: Larch] Never. It isn't pain that stops them. It's the body knowing.
-[name: Larch] And you. This is Lecture One.
-[name: Larch] I'm numbering them. I have a feeling.
-(Received: FIELD NOTES — "Professor Larch's field encyclopedia. It fills in as you meet new fields.")
-Switch S105 CH1_ORCHARD_DONE = ON. Biscuit rides home on the PC's head: the quest completes at Wenna (EV "Biscuit comes home", map 523, or her quay stall on 100), where she offers the night.
-Script: pf_bond_add(:JUNO, 1)
-```
-*Station bookshelf (map 103), readable any time:* `"Field safety, rule one, underlined three times: NEVER TAKE A TINTED PERSON PAST A VEIL."`
-
-## Map 105 / 106 — Ferrow Lighthouse (evening; optional but signposted)
-```
-DOOR (before S105): Locked. A note: "KESTREL. NO."
-DOOR (after S105): Ajar.
-1F: Coils of rope, a cot with a boy's coat on it, a cracked mirror by the door.
-CRACKED MIRROR (action): Your reflection, split down the middle by an old crack.
-  (Talk to Hesper about it:) [portrait: HESPER, angry] Leave it. It shows the truth crooked, same as everything.
-TRUNK: Locked. A black lace veil is caught in the lid.
-```
-**EV "Hesper Vane"** (lamp room)
-```
-(An old woman is polishing the great lamp with a rag. She is shouting down the stairwell.)
-[portrait: HESPER, angry] —and if I find straw in my good boots AGAIN, Kestrel Vane, I'll—
-MOVE: Hesper turns and sees the PC. The rag drops. *(shock lines)* WAIT 60.
-[portrait: HESPER, shocked] [emote: exclaim] ...
-[portrait: HESPER, angry] Who let you up here? Get out.
-[name: Hesper] Lighthouse is closed. Sea's closed. Everything's closed.
-> Do you know me?
-  [portrait: HESPER, angry] I don't know anybody. I'm seventy-eight.
-  [name: Hesper] I've forgotten more people than you've met.
-> I'm sorry.
-  [portrait: HESPER, sad] ...Don't be sorry. Sorry's no use to a lamp.
-> ...
-  [portrait: HESPER, sad] Stars. You even stand like— no.
-[portrait: HESPER, neutral] You're the one the boy fought on the quay.
-[name: Hesper] He came home swearing. That means he liked it.
-[name: Hesper] Keep away from him.
-[name: Hesper] Everyone who gets near that boy's mother's ghost gets hurt.
-MOVE: Hesper picks up the rag and turns her back.
+[portrait: JUNO, happy] We should have a team name! For next time!
+[bubble: LARCH, shocked, shock] Next—?!
+[portrait: JUNO, happy] Team Compost! Because we break things down and make them better!
+[portrait: KESTREL, deadpan] (from the loft doorway) I'm not in it.
+[portrait: JUNO, happy] He's in it.
 ```
 
-## End of Chapter 1 — cutscene (plays when the PC sleeps in the Hale Farmhouse bed after S105, right after Juno's goodnight)
+### EV "Hesper's Lighthouse & Prologue Close" (Map 105, Dusk)
 ```
-(Night. Tidewatch Station, one lamp. Larch alone at the bench with a cold cup and the notebook.)
-TEXT (handwriting): "Subject reads NULL. Calms Bleed-struck fauna on approach. No tint after one day; I do not expect one after a hundred."
-TEXT: "Second such reading in my life."
-TEXT: "The first was in Crownhaven, AF 290."
-TEXT: "God help us, Ines."
-(She closes the notebook. Outside the window, far across the harbor, the lighthouse lamp turns. In its beam, for one frame, a figure in a too-big coat is standing on the gallery, looking at the station.)
-V102 STORY_CHAPTER = 2.
+(Passing beneath the lighthouse cliff, white-haired Hesper Vane steps out wiping a brass lamp. She catches sight of your face in the lantern glow—and drops her oil-rag straight into the dirt.)
+[name: Hesper Vane] ...No. No, Ines swore she'd keep you across the water.
+(Inside her doorway hangs a cracked wall-mirror splitting the lamplight in two.)
+[name: Hesper Vane] Don't stare at the mirror. Shows the truth crooked, same as everything else in Velmora.
+[name: Hesper Vane] Stay clear of my grandson, child. He's got enough ghosts already.
+(Cut to Tidewatch Station, midnight. Rain ticks on the glass. Larch writes in a locked leather journal by lamplight:)
+[portrait: LARCH, sad] "Subject reads NULL. Second such reading in my life."
+[name: Larch] "The first was in Crownhaven, AF 290. God help us, Ines."
 ```
+
+### Prologue Sidequest Hooks (`story/16_SIDEQUESTS_AND_BONDS.md`)
+- **`EL_STOWAWAYS`:** Pier crates at Ferrow's Landing dock — soothe two mischievous stowaway Zigzagoon/Wingull before the harbormaster impounds Edda's cargo.
+- **`SQ_LAPRAS_SONG`:** Listen beside Captain Edda at the *Dovetail* rail (or pier dusk revisit) to the fog-singing Lapras pod — unlocks Velmora sea-shanty lore + `MYSTICWATER` shard / `PEARL`.
+- **`SQ_INES_TRUNK`:** Unpack your mother's travel trunk in Tidewatch's spare bunk — find a faded AF 289 Prism Choir concert ticket bearing both *Ines* and *Morwen Vane's* signatures!
 
 ---
-*(Chapter 2 continues below.)*
+---
 
-# CHAPTER 2 — "Curtain Call"
+# CHAPTER 1 — "The Weight of a Seal"
 
-**Chapter start:** the morning after (V102 = 2), at the Hale Farmhouse (523). The send-off autoruns when the night cutscene ends; it replaces the old send-off at the stile on 520. The Hale Bell barrier opens after it.
+**Chapter Start:** `V101 = 1`, `V102 = 1`, `Player Cap = 20` · `CHAPTER CARD: Chapter 1, "The Weight of a Seal"`
+**Traveling Crew:** **PC + Juno** (Kestrel racing ahead on the coastal cliff path).
+**Geography:** Direct inland road north to Briarwick is corded off by creeping Glasswood vines; challengers follow **Ferrymen's Mile (520)** → **Cliffwatch Steps** → **Accord Proving Ring** (Gym 1 — Kaito Ren).
 
-### EV "The send-off" (523, autorun after the night cutscene; V102 = 2)
-```
-(Morning. Bramble tea, too many tarts, and Parsnip the Skiddo in the doorway, chewing the doormat. Wenna is packing a basket that keeps getting bigger. Coll is reading yesterday's Gale Post upside down. Juno has straw in her blossoms.)
-[portrait: JUNO, happy] Morning!
-[name: Juno] Parsnip and I have reached an understanding. *(straw falls out of her wreath)*
-[portrait: WENNA, neutral] Eat. You've two days of cliff ahead of you, and Saltmere charges for air.
-[portrait: WENNA, sad] Rowan was off before the cock crowed. Didn't even take a tart.
-[name: Wenna] Twenty years I've known that man and he's never not taken a tart.
-[portrait: JUNO, neutral] Warden business. It's always Warden business.
-[name: Juno] He'll turn up in Saltmere, though. He never misses the Pageant.
-MOVE: The door opens. Larch, in yesterday's coat, holding yesterday's cup. She has not slept.
-[portrait: LARCH, deadpan] Don't get up. Nobody ever does.
-[portrait: WENNA, happy] Imelda! Tart?
-[portrait: LARCH, neutral] Two. ...Three.
-[name: Larch] I've been up all night writing about your guest.
-[name: Larch] Eighteen gyms. Saltmere's first. The forest road to Briarwick's corded off — the Glasswood's walked across it — so you go round by the coast.
-[name: Larch] Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden's Dorian Pell. He'll call you "darling" and mean it about a third of the time.
-[name: Larch] Write to me. I mean it. Gale Post, every town. If I don't hear from you in a week I start Lecture Two by post.
-[portrait: JUNO, happy] I'm coming as far as Saltmere!
-[name: Juno] Mum's promised forty tarts to the Pageant crowd and I'm the cart!
-[portrait: WENNA, deadpan] Forty-one. One's for the cart.
-[name: Juno] And I've wanted to see the Pageant since I was six. There's a bit where the Plates fall and they use REAL glitter.
-[portrait: LARCH, deadpan] They use salt.
-[portrait: JUNO, shocked] [emote: exclaim] ...Why would you tell me that. *(shock lines)*
-(Received: TOWN MAP. "Larch has drawn a skull on the Glassed Orchard, a skull on the forest road, and a smaller skull on her own kettle.")
-[portrait: COLL, neutral] Bell's on your way. At the fork. I tied the clapper the night they shut the strait. Nothing left to ring for.
-[name: Coll] You come back with all eighteen, I'll untie it.
-[name: Coll] Don't make it strange.
-[bubble: WENNA, shocked, shock] That's MY line.
-[name: Coll] It's a good line.
-QUEST LOG: "Eighteen Roads" — Earn the first badge in Saltmere, west along the coast.
-(Juno becomes a follower.)
-```
-*(Rowan gone before dawn, and Juno's "He never misses the Pageant", are fair Mourner clues for the Pageant hijack, 09_MYSTERIES #2. Coll's "all eighteen" is the first plain echo of "carry them home", #19.)*
+## Map 520 — Ferrymen's Mile & Cliffwatch Steps (`:MEADOW` / `:MOUNTAIN`)
 
-## Map 520 — The Ferrymen's Mile: the Hale Bell and the quarantine line
-**EV "Accord guard"** (roadblock at the Hale Bell, where the Strand Road turns west; it stays shut until the send-off, V102 ≥ 2)
-*Before the send-off (V102 < 2) [NEW lines]:*
+### EV "Road Cordoned & Team Roll-Out" (Autorun leaving Ferrow's Landing)
 ```
-[name: Accord Guard] Hold. Quarantine order: nobody west of the Bell without papers.
-[name: Accord Guard] ...A Badge Case. A challenger.
-[name: Accord Guard] Challengers pass, that's older law than the quarantine.
-[name: Accord Guard] But they pass at first light, with the cliff patrol. Not a minute before.
-[name: Accord Guard] Go and get some sleep. The cliffs'll still be there in the morning.
-[name: Accord Guard] Mostly. They're chalk.
-```
-*[after S105, before the send-off, adds]* `[name: Accord Guard] You're the one stopping at the Hales'? Then eat whatever Wenna puts in front of you. That's an order. Hers, not mine.`
-
-*After the send-off (V102 ≥ 2), first time; the barrier lifts:*
-```
-[name: Accord Guard] Hold. Quarantine order: nobody leaves the Landing without papers.
-[name: Accord Guard] ...You've got a Badge Case. A challenger.
-[name: Accord Guard] Right. Challengers pass, that's older law than the quarantine.
-[name: Accord Guard] "Eighteen in Concord, One in Keeping." On you go.
-[name: Accord Guard] Saltmere's two days west. Mind the cliff path in wind.
-```
-**EV "Accord guard (aside)"**
-```
-[name: Second Guard] *(low)* That's the null one from the dock.
-[name: Second Guard] Captain said let them through, whatever happens.
-[name: Accord Guard] Which captain?
-[name: Second Guard] Didn't say. Came down from Crownhaven with a white seal on it.
-(They notice the PC listening. *(sweat drop)* ×2.)
-[name: Accord Guard] [emote: sweat] Lovely weather.
-```
-```
-THE HALE BELL (action): A ship's bell on a post above the sea cliff. The ferrymen rang it once the last boat was in. A cloth has been tied round the clapper.
-[portrait: JUNO, sad] Dad tied that. The night they closed the strait.
-[portrait: JUNO, happy] He's never untied a knot in his life. He cuts them.
-[name: Juno] So if he says he'll untie it, he's been practising.
-[name: Hay-cart Driver] Used to take me four hours to Briarwick and back by the forest road.
-[name: Hay-cart Driver] Now it's all glass and I go round by Saltmere. Two days.
-[name: Hay-cart Driver] Glass doesn't pay my horse.
+[portrait: JUNO, happy] Look! The inland road to Briarwick's sealed off by Glasswood frost-vines!
+[name: Juno] So every challenger starts at the Accord Proving Ring up on the cliffs!
+[portrait: JUNO, smug] Warden Kaito Ren's stationed there this season! Everybody says he's the finest teacher in Velmora!
+[name: Juno] Kestrel already sprinted past the gate twenty minutes ago. Let's catch him!
 ```
 
-## Map 521 — Windfall Row: the forest-road cordon (Chapter 2 lines)
-```
-ROAD SIGN [NEW]: WINDFALL ROW — ← Gossamer Wood & Briarwick (ROAD CLOSED BY ORDER OF THE ACCORD). Orchard law: keep what has fallen, and nothing else.
-```
-**EV "Forest-road cordon"** (Accord tape across the lane into the Gossamer; opens from the wood's side once the Glass Matriarch is beaten, V105 ≥ 1)
-```
-(Tape across the forest lane. Beyond it, a mile into the trees, something catches the light the wrong way.)
-[name: Cordon Warden] Forest road's shut. The Glasswood's across it.
-[name: Cordon Warden] Nobody walks it till the Warden in Briarwick says so.
-[name: Cordon Warden] Go round by the coast like everyone else. Saltmere, then the Weavers' Road up the river.
-[name: Cordon Warden] It's two days. It's a nice two days.
-[portrait: JUNO, sad] It used to be four hours.
-[name: Juno] Uncle Rowan and I walked it every summer with a donkey called Parsnip.
-[portrait: JUNO, neutral] Parsnip hated the forest. Parsnip was right, as it turns out.
-```
-*[after V105 ≥ 1, from the Gossamer side]* `[name: Cordon Warden] The glass went back a mile overnight. Road's open. Don't ask me how. I just roll up tape.`
-
-## Map 527 — Lacecliff Walk [NEW map] (`:BEACH`; BGM: route theme with sea)
-```
-ROAD SIGN: LACECLIFF WALK — The Strand Road. → The Ferrymen's Mile · ← Marram Down & Saltmere. The arches are older than the Accord. Please do not improve them.
-(Chalk cliffs worn by the sea into arches as fine as lace. The path goes through three of them.)
-[portrait: JUNO, happy] The Briarwick weavers copy these cliffs for their lace.
-[name: Juno] Not the other way round. The sea did it first.
-[name: Juno] The sea does most things first. It's very annoying of it.
-```
-Route trainers and flavor (levels per BALANCE 4b, Gym 1 stretch):
-```
-[name: Fisher Bryn] The strait's closed and the fish haven't been told. (Battle. After:) The fish win again.
-[name: Beachcomber Moll] I found a bottle with a letter in it!
-[name: Beachcomber Moll] It's from my sister. She lives forty yards that way. (Battle.) [after] She writes every week. She's never once walked over.
-[name: Painter at an easel] Hold still. No — you're in the light. No — you ARE the light.
-[name: Painter at an easel] Hm. You don't really show up on the canvas, do you? Odd.
-[name: Hiker Dunstan] Cliff path in a gale's a fine way to die.
-[name: Hiker Dunstan] Cliff path in sun's a fine way to live. (Battle.) [after] Today's a sun day. Lucky you.
-[name: Hermit at the Wrecker's Lamp] It's for the gulls. The lamp. Not for ships.
-[name: Hermit at the Wrecker's Lamp] I don't know anything about ships. Who said ships?
-[name: Birder] Wingull nest on that stack. Two hundred of them.
-[name: Birder] I've named eleven. The rest won't hold still.
-```
-**Comedy beat: "The Lacemakers' Bench"** (a carved stone seat at the second arch; touch)
-```
-[portrait: JUNO, happy] Sit! You have to sit! It's the Lacemakers' Bench.
-[name: Juno] Everyone who walks the Strand sits here or the cliffs fall in.
-> Is that true?
-  [portrait: JUNO, deadpan] No. But they haven't fallen in, have they.
-> (Sit.)
-(The PC sits. Juno sits. A Wingull lands on the end of the bench. Nobody says anything for a while. The sea does most of the talking.)
-[portrait: JUNO, neutral] ...This is nice.
-[name: Juno] I don't get to sit. I'm always going somewhere with a basket.
-[portrait: JUNO, happy] Right! That's enough nice! Saltmere!
-(The party is healed.)
-```
-```
-SMUGGLERS' SIGNAL POLE (action): A tall pole with a lantern hook. From here you can see the Ferrow lighthouse. Its beam sweeps past, then stops on you for a second longer than it should, then moves on.
-HIDDEN ITEM (under the third arch): PEARL. "The tide left it. The tide will want it back."
-```
-
-## Map 528 — Marram Down [NEW map] (`:BEACH`; BGM: route theme with sea)
-```
-ROAD SIGN: MARRAM DOWN — Free Port of Saltmere, 1 mile. Pulling up the marram grass is fined. Yes, even that one.
-FREE PORT CHARTER STONE (by the stile): "By grant of Sovereign Maren, AF 41: SALTMERE ANSWERS TO THE ACCORD AND TO NO CROWN." Someone has carved underneath, smaller: "AND BOOS THE REST."
-```
-**EV "The Saltmere Beacon"** (the highest dune; the keeper heals once)
-```
-(From the top of the dune, the free port opens below: a white town on a salt lake, striped awnings, lantern masts, and a theater on every second corner.)
-[portrait: JUNO, happy] Saltmere! Look at it!
-[name: Juno] Everything's ordinary! Isn't it WONDERFUL?
-[name: Juno] The Blank Plate's under there somewhere.
-[name: Juno] Nothing strange ever happens in Saltmere. No Bleed, no glowing rivers, nothing.
-[name: Juno] So they make it all up instead. Every night. On purpose.
-[name: Beacon Keeper] Tea? It's not kelp. I've heard about the kelp.
-```
-**EV "The players' camp"** (the Pageant's travelling company, rehearsing the companion piece among their wagons)
-```
-(Three actors in hound masks are chasing a fourth, in a sad bark mask, around a wagon. A fifth is holding a script and despairing.)
-[name: Hound Number One] And SO the Loyal Three drove the Gossamer Ogre from the wood—
-[name: Ogre] *(muffled)* Can I take the mask off? It's very hot in the Ogre.
-[name: Director with script] The Ogre does NOT take the mask off.
-[name: Director with script] The Ogre has never taken the mask off. It's in the text.
-[name: Ogre] *(muffled)* Why does he look so sad, though? He's the villain.
-[name: Director with script] Because the carver was having a bad week in AF 140! Places!
-[portrait: JUNO, happy] *(whispering)* I'm going to cry at this. I know I am.
-[name: Juno] I cry at the Ogre every time and I've never even SEEN it.
-[name: Actor (costume double] A rehearsal audience! Quick, a scene! (Double battle vs two actors in hound masks.) [after] Notes: we were bitten. Again.
-```
-**Optional: "The Prompter's Box"** (the half-buried theater barge; dig with the camp's sand-shovel)
-```
-(A theater barge lies half-buried in the dune, its name board reading THE WANDERING CHORUS. Costume hampers. A prop throne with three legs.)
-[name: Prop-mistress at the camp] If you're digging in the old barge, there's a shovel by the wagon.
-[name: Prop-mistress at the camp] The prompter's box went down with it in '71. Nobody's had the heart.
-(Dig at the stern: a sealed prompter's box.)
-(Received: PROMPTER'S SCRIPT. Key Item. "The company's prompt-book for the Pageant, every cue in red. In the margin by the Grand Stage scenes: 'House loves a song. House loves a dance. House HATES a long face — keep them moving.'")
-(Received: NORMAL GEM.)
-PROMPTER'S SCRIPT (read): A page near the back is a different paper, older, folded in. It's the last scene of "The Loyal Three", and it doesn't match the one the actors are rehearsing.
-  "OGRE: I only kept the wood. They wanted the stones.
-   HOUND: Lies! Bite him, brothers!
-   OGRE: Then bite. The wood will remember which of us bled."
-  Across the top, in a clerk's hand: "Struck by order of the Reform, AF 140. Do not perform."
-```
-Route trainers and flavor:
-```
-[name: Kite Flier] Wind off the lake's the best in Elowen. (Battle.) [after] My kite won. You beat the kite-flier, which is different.
-[name: Sand-sculptor] It's the Sovereign's Crown! In sand!
-[name: Sand-sculptor] ...Don't look at the stone. I ran out of the good sand.
-[name: Dune Guard] Free port starts at the stile.
-[name: Dune Guard] Past that, the Queen's writ doesn't run, and neither do I. (Battle.) [after] I'm going to sit down now. That's allowed in a free port.
-HIDDEN ITEM (in the sand-sledge run's end): SOFT SAND. "Yes. Very."
-```
-
-## Map 140 — Saltmere, the Promenade & Market (BGM: harbour waltz, accordion and glockenspiel)
-
-### Arrival (autorun, first entry by the East Gate)
-```
-(Lamplit promenades along a white salt lagoon, striped awnings, salt-caramel smoke. On the lagoon, a long green barge flying Elowen's briar crown is rowing toward the harbour mouth.)
-SE: a horn from the breakwater. Along the whole breakwater, a hundred people stand up at once.
-[name: The Breakwater] BOOOOOOOOOOOO.
-MOVE: the green barge turns, slowly, and rows away.
-[portrait: JUNO, deadpan] That's the Queen's tax-barge. They do that every week.
-[name: Juno] It's tradition. The barge comes, everyone boos, the barge goes.
-[name: Juno] Mum says it's the only time in history a tax has been defeated by noise.
-[portrait: JUNO, happy] I'm taking the tarts to the Lantern Theatre!
-[name: Juno] Find me on the green after.
-[name: Juno] Don't go into the gym without me! I need to be AUDIENCE!
-MOVE: Juno runs off east toward the Lantern Theatre. (She stops following.)
-```
-### EV "Dorian at the breakwater" (first meeting; the end of the breakwater, map 146)
-```
-(At the end of the breakwater, a man in a velvet coat lowers a silver-topped cane he very clearly does not need. He was conducting the booing.)
-[portrait: DORIAN, happy] *Enter, stage left, a stranger!*
-[name: Dorian] No — a challenger. That's a Badge Case.
-[name: Dorian] On booing day! The gods of theater are kind.
-[portrait: DORIAN, smug] Dorian Pell. Warden of Saltmere, Pageant-Master to the Accord, and for thirty-one consecutive years, Saltmere's Most Eligible Something.
-[portrait: DORIAN, neutral] You saw the barge? The Queen sends it every week.
-[name: Dorian] Our charter says we answer to no crown.
-[name: Dorian] Every week we remind her, in the only language a crown understands.
-> Booing?
-  [portrait: DORIAN, happy] Volume, darling. Volume.
-> Isn't that rude?
-  [portrait: DORIAN, smug] Profoundly. That's what makes it diplomacy.
-> ...
-  [portrait: DORIAN, smug] Ah. A critic. We get a few. We feed them to the Ogre.
-[portrait: DORIAN, neutral] Saltmere is the only city in Velmora where nothing is a miracle, darling.
-[name: Dorian] So we built our own. Every night, at eight.
-[name: Dorian] The Playhouse is in the Old Town. Come when you're ready, not before.
-[name: Dorian] A first gym should be an occasion.
-[portrait: DORIAN, happy] And the Pageant opens tonight at the Lantern Theatre.
-[name: Dorian] I wrote none of it and I'm in all of it.
-```
-*Reactive (after S108):* `[portrait: DORIAN, sad] I've stood on this breakwater for thirty years telling a queen she can't have us. Last night someone walked onto my stage and took us anyway.`
-
-### Named residents
-**The Woman from the ferry** (Prologue's "Woman with crate"; promenade)
-```
-[name: Woman from the ferry] You! From the Dovetail! I'm home!
-[name: Woman from the ferry] I'm not grey anymore. Look at me. I'm BEIGE.
-[name: Woman from the ferry] Blank tint. Saltmere. The gate said so. My sister cried.
-```
-**Sella the Saltwife** (Saltwife's House, map 144)
-```
-[name: Sella] Saltmere salt tastes of nothing. That's how you know it's ours.
-[name: Sella] Everyone else's salt tastes of where it's from.
-[name: Sella] Take a pinch for your road. Put it on anything.
-[name: Sella] It'll taste of whatever it was already.
-[name: Sella] That's the Blank Plate for you: it never changes your mind.
-(Received: a pinch of SALTMERE SALT. Flavor item. "It tastes of nothing at all.")
-```
-**Harbourmaster Quill** (Harbour Office, map 143)
-```
-[name: Quill] Free port means free.
-[name: Quill] Meridian's ships pay the same dues as a fishing smack.
-[name: Quill] Mr. Voss is very gracious about it.
-[name: Quill] He has a lawyer who is less gracious. She's been in my office four times this spring.
-[name: Quill] She brings biscuits. I don't trust the biscuits.
-```
-*[after S108]* `[name: Quill] The Queen's herald came by boat this morning. First time a Crown boat's tied up here in eighty years. Nobody booed. That's how frightened everyone is.`
-
-### Flavor townsfolk (Saltmere promenade, harbour and Old Town)
-```
-[name: Caramel Seller] Salt-caramel! Fresh salt-caramel!
-[name: Caramel Seller] Pageant tonight — the Loyal Three companion piece!
-[name: Caramel Seller] (again) It's mostly salt. That's the secret. Don't tell anyone. Everyone knows.
-
-[name: Busker] Saltmere's Plate makes everything ordinary — no Bleed, no miracles.
-[name: Busker] So we make our own, on stage!
-[name: Busker] (again) I've played this corner twenty years. Not one strange thing has happened to me. I find it very hard to write songs.
-
-[name: Lamplighter] No Meridian lamps on the promenade. The Warden says these lamps are part of the set. Meridian can light the rest of Velmora; the set stays oil.
-
-[name: Stagehand on a smoke break] Opening night's tonight.
-[name: Stagehand on a smoke break] The Accord sends an inspector to make sure we say every line of the official text.
-[name: Stagehand on a smoke break] (again) He sleeps through the second act. We've timed it. Eleven minutes in, every year.
-
-[name: Fisherman] Ordinary fish. Ordinary sea.
-[name: Fisherman] Fifty years and never seen a thing out of the way. I find that very restful.
-
-[name: Child with an Ogre puppet] The Ogre steals the Plates and the Three bite him!
-[name: Child with an Ogre puppet] Then everyone claps! Then there's caramel!
-[name: Child with an Ogre puppet] (again) I like the Ogre. Don't tell anyone. He's got a nice face.
-
-[name: Retired Actor on a bench] I played a king once. In a play they closed before the dress.
-[name: Retired Actor on a bench] I'm not allowed to say which.
-[name: Retired Actor on a bench] (again) Better part than Ogre, I'll tell you that. The Ogre never gets a speech.
-
-[name: Hound Number Two] I'm Hound Number Two! I bite on the beat!
-[name: Hound Number Two] The beat is "GRR". I have to wait for Hound Number One's "GRR" and then I go "GRR".
-
-[name: Grey Pilgrim] Lovely night for a play.
-[name: Grey Pilgrim] Sit near the back, child. You'll see more from the back.
-
-[name: Rival Theatre Barker] TONIGHT at the Little Lantern: "THE PAGEANT OF THE PAGEANT", a play about a man who stages a pageant! Starring nobody you'd know!
-[name: Rival Theatre Barker] (again) Dorian's seen it nine times. He says it's "to gather evidence". He laughs at all the right parts.
-
-[name: Fishwife] You've no tint at all? In Saltmere that's barely worth gossip.
-[name: Fishwife] We're all Blank here. You're just Blanker.
-
-[name: Accord Inspector] I have a copy of the official text. Every word approved.
-[name: Accord Inspector] I will be following along. Closely. Until the second act.
-
-[name: Meridian Clerk] We're not trying to light Saltmere.
-[name: Meridian Clerk] We're just asking. Every week. Politely.
-
-[name: Old Sailor] Saltmere won't wilt you, they say. Born here, live anywhere.
-[name: Old Sailor] It's the one Plate that doesn't hold on. Kindest Plate there is.
-```
-*[after S108, town-wide variants]*
-```
-[name: Caramel Seller] Nobody's buying. Nobody wants anything sweet this morning.
-[name: Busker] Strange thing happened to me last night. First time in twenty years.
-[name: Busker] I'd like it back the way it was, please.
-[name: Child with an Ogre puppet] The real Ogre came. He didn't steal anything. He just talked.
-[name: Child with an Ogre puppet] Mum says don't talk about it.
-[name: Grey Pilgrim] (gone. A grey cloak lies folded on the bench, with a lily on it.)
-```
-
-### Signs and objects
-```
-TOWN SIGN: SALTMERE — The Free Port. Answers to the Accord and to No Crown. (Booing Tuesdays.)
-PAGEANT POSTER: "THE PAGEANT OF THE PRISMFALL — a Gift of Love from the Original One. Festival Year: Opening Night! With the companion piece THE LOYAL THREE. By leave of the Accord."
-FESTIVAL POSTER: The same poster as the Landing. The painted Crown's stone has the same tiny dark fleck. Nobody here has bothered to circle it.
-KESTREL AT THE POSTER (event, once, from the promenade): A boy in a too-big black coat is reading the Pageant poster very closely. When you look again, he's gone.
-PROMENADE LAMPS: Oil lamps on iron posts. Each has a number, and a playbill pasted to it.
-HIDDEN ITEM (under the caramel stall): LEMONADE. "Someone was saving it for the interval."
-HIDDEN ITEM (end of the breakwater): STARDUST. "It blew in on the salt."
-```
-
-### Sidequest A — "Hound Number Three"
-```
-(Hound Number Two, second talk:)
-[name: Hound Number Two] Hound Number THREE has run off!
-[name: Hound Number Two] Not the actor, the actor's Lillipup! It does the real barking!
-[name: Hound Number Two] We can't do the Loyal Three with two hounds!
-[name: Hound Number Two] It'd be the Loyal Two! That's a different play!
-QUEST LOG: "Hound Number Three" — Find the Lillipup that does the barking.
-(The Lillipup is in the Old Town (147), sitting outside the Little Lantern, watching "The Pageant of the Pageant" through the door.)
-[name: Lillipup] Rrrf.
-> Bring it back.
-  It comes. It looks back at the Little Lantern once, longingly.
-[name: Hound Number Two] You found it! You're a hero!
-[name: Hound Number Two] Here, this is from the costume trunk. Nobody's missed it in forty years.
-(Received: SOOTHE BELL. "Off a costume called 'Shepherdess (Comic)'. It rings very sincerely.")
-```
-
-### Sidequest B — "The Inspector's Text"
-```
-(Accord Inspector, after S108, on the promenade with his copy of the official text open, staring at nothing:)
-[name: Accord Inspector] Every word approved. I've followed every word for nineteen years.
-[name: Accord Inspector] Last night a man said four sentences and none of them are in here.
-[name: Accord Inspector] I've been asked to report what was said. Word for word.
-[name: Accord Inspector] I didn't write it down. I was... I was listening.
-> Tell him what the Mourner said.
-  [name: Accord Inspector] *(writing)* "...ever rots." "...underwater." "...collars."
-  [name: Accord Inspector] Collars. Yes. Thank you.
-  [name: Accord Inspector] I'm going to send this to Crownhaven, and then I am going to take a very long walk.
-> Tell him you don't remember.
-  [name: Accord Inspector] No. Nor do I. Nor does anyone.
-  [name: Accord Inspector] That's what I'll write. "Nobody remembers."
-  [name: Accord Inspector] It's the safest sentence in the language.
-(Either way, received: ₽1500, "from the Accord's discretionary fund for cooperative citizens".)
-```
-
-## Map 141 — Pokémon Center / Map 142 — Mart / Map 147 — the Old Town
-```
-POKÉMON CENTER:
-[name: Nurse] We heal for free.
-[name: Nurse] The scanner at the door says "Blank, Saltmere" for everyone. It's had a very dull spring.
-[name: Trainer] The Playhouse is all aisle and no tricks.
-[name: Trainer] Dorian doesn't do puzzles. He says the play's the thing.
-GALE POST DESK [NEW]: A letter is waiting. "Saltmere: eat a caramel, it's mostly salt, it's good for you. Lecture Two is drafted. — I.L." (Received: POTION ×2, and a tea bag. ITEM: KELP TEA BAG. "You could throw it away. You don't.")
-
-MART:
-[name: Clerk] Antidotes? Nobody here gets poisoned. Nobody here gets anything.
-[name: Clerk] Have a Potion, it's very ordinary.
-[name: Customer] I asked for a Synthetic Seed and the clerk said "in Saltmere?" in a voice.
-[name: Customer] I bought a Potion.
-
-OLD TOWN (147):
-SIGN: THE PELL PLAYHOUSE — SALTMERE GYM. WARDEN: DORIAN PELL. "Every pageant is a lie. The trick is choosing which lie to tell."
-SIGN: THE LITTLE LANTERN — "THE PAGEANT OF THE PAGEANT." Held over. Held over again. Held over by D. Pell, who has bought every Thursday.
-[name: Street Juggler] I juggle for coins.
-[name: Street Juggler] In Saltmere the coins are the only thing that falls the way you expect.
-[name: Costumed Usher] Programmes! A copper! Dorian's face on every page, free of charge!
-```
-
-## Map 140 — **EV "Juno J1"** (the promenade green; S109)
-```
-(Juno is on the promenade green beside the planters, practising a victory pose with an empty tart basket.)
-[portrait: JUNO, happy] There you are! Tarts delivered!
-[name: Juno] Forty! I ate one. Thirty-nine!
-[portrait: JUNO, neutral] Before you go in there... fight me?
-[name: Juno] Not a FIGHT fight. A spar.
-[name: Juno] I want to know if I'm any good before you go off and get good without me.
-[name: Juno] And I want to know if YOU are.
-[name: Juno] I'm going to be in the audience. I'd like to know what I'm cheering for.
-> Let's go.
-> Are you sure?
-  [portrait: JUNO, deadpan] My partner's weak to yours and I chose it on purpose.
-  [name: Juno] I've never been less sure of anything. Let's go!
-Script: Prismfall.rival_battle(:RIVAL_JUNO, "Juno", 1, can_lose: true)     # J1; field :MEADOW (FIELD_DEFAULTS exceptions: the promenade green)
-(WIN:)
-  [portrait: JUNO, happy] You're good. You're REALLY good. *(music note)*
-  [name: Juno] That's so annoying. I'm so happy.
-(LOSE:)
-  [portrait: JUNO, surprised] [emote: exclaim] I WON? *(shock lines)*
-  [name: Juno] ...Did you let me win? Don't tell me. I'm keeping it.
-(Both:)
-[portrait: JUNO, happy] Here, for your partner. They're from the farm.
-(Received: ORAN BERRY ×2.)
-[name: Juno] Go on, then. The Playhouse is in the Old Town.
-[name: Juno] I'll be in the cheap seats. I'll be LOUD.
-Switch S109 CH3_J1_DONE = ON.
-```
-
-## Map 150 — Pell Playhouse, Lobby
-```
-(Red plush, gilt urns, velvet ropes. Posters of past seasons. Dorian is on every one.)
-[name: Usher] Ah, our challenger! Tonight's bill: Dorian Pell, in person.
-[name: Usher] Through the doors, up the aisle, onto the stage.
-[name: Usher] The cast may want a word on your way. Actors. They always want a word.
-[name: Gym Guide] Your first Warden! Dorian uses Normal-types, on the Grand Stage field.
-[name: Gym Guide] Here's the trick of a field: the house loves a show.
-[name: Gym Guide] Sound moves and dances get a cheer, and the cheer makes the next move hit harder. It works for you too.
-[name: Gym Guide] Normal-types don't fear much. Fighting-types, they fear. Rock shrugs them off.
-[name: Gym Guide] And Ghosts just don't care, which Dorian finds very rude.
-[name: Lady in the lobby] I come every night. Every. Night.
-[name: Lady in the lobby] He has never once taken a bow the same way twice.
-POSTER: "THE LADY IN RED. Dorian Pell, Rosalind Vane. Held over by popular demand." (Popular demand: D. Pell.)
-POSTER: "THE LOYAL THREE — the Festival-year companion piece to the Pageant of the Prismfall. Three faithful hounds! One wicked Ogre! Bring the children!"
-POSTER (old, under the others): A title has been pasted over, years ago. Where the paste has lifted, two letters show through: "...ED K..."
-```
-
-## Map 154 — Pell Playhouse, Auditorium (Gym 1; layout per GYM_PUZZLES Gym 1)
-```
-(A small, handsome theater: velvet seats in rows, a red runner up the centre aisle, gilt boxes, and the house curtain down across the stage. The house is half full. The audience is real.)
-FIELD NOTES pop-up (first battle here): "GRAND STAGE — the audience reacts. Sound moves and dances earn applause, and applause lifts the next move. Nothing on this stage is real, which is the point. (Larch, in the margin: 'Saltmere. The one place I never worry about you. Don't make me start.')"
-[name: Juggler Florian] A challenger in the aisle! The show starts NOW! (Battle.) [after] I'll be in the bar. There is no bar. I'll be in the lobby.
-[name: Beauty Rosalind] Every great entrance needs a rival. Tonight, that's me. (Battle.) [after] ...Upstaged. In my own aisle.
-[name: Juggler Ambrose] Side aisle, cheap seats, best view! Let's have a scene! (Battle.) [after] Encore? No? No.
-(Juno arrives in the stalls once one actor is beaten, with a paper cone of salt-caramel.)
-[portrait: JUNO, happy] I made it! I'm AUDIENCE! *(music note)* Go on! I'll be loud!
-[name: Audience Member] Shh!
-[name: Juno] *(whispering)* I'll be loud quietly.
-[name: Stagehand] Places! He won't come out till the curtain's up.
-[name: Stagehand] That rope, there, on the apron. Give it a good haul.
-CURTAIN ROPE (action): You haul on the rope. The house curtain flies out, the footlights come up — and there he is.
-```
-*(Once you hold Tamsin's badge, a chalked door in the stage-left wing opens on the optional Playhouse Backstage, DUNGEON_PUZZLES D9. Dorian's line for it is the puzzle engineer's; it should not hand over "The Gilded King", which Dorian keeps.)*
-
-**Warden battle**
-```
-(Dorian stands center stage in a single spotlight, cane raised, as if he has been standing there for an hour. He may have.)
-[portrait: DORIAN, happy] *Enter, stage left, our brave challenger!*
-[name: Dorian] To thunderous applause! *(the audience applauds, thunderously)*
-[portrait: DORIAN, neutral] Your first Warden. Your first field. Your first audience.
-[name: Dorian] I envy you, darling. You only get one of each.
-[portrait: DORIAN, smug] On my stage the house loves a show.
-[name: Dorian] Sing, dance, dazzle them, and they'll carry you.
-[name: Dorian] Bore them, and they'll let you fall.
-[name: Dorian] Shall we give them something to remember?
-Script: Prismfall.gym_battle(1)     # LEADER_DORIAN, :GRAND_STAGE, cap 15, single battle (GYMS double: false)
-(Mid-battle, when Kecleon enters:) [portrait: DORIAN, smug] Costume change!
-(Mid-battle, when Hisuian Zorua's Illusion breaks:) [portrait: DORIAN, happy] Ah! You spotted the understudy!
-(Mid-battle, when his ace enters:) [portrait: DORIAN, happy] Places, everyone — our Prima Donna! Aria, then Pirouette — keep up, darling!
-(LOSE: standard whiteout to the Pokémon Center. Dorian on retry: "Act Two! I adore an Act Two. Everyone's warmed up.")
-(WIN:)
-[portrait: DORIAN, surprised] ...They're standing.
-[name: Dorian] Look at them. They're on their FEET.
-[portrait: DORIAN, crying] Bravo! BRAVO!
-[name: Dorian] Oh, I'm crying, don't look, it's the footlights.
-(Received: the FOOTLIGHT BADGE.)
-(The PC opens the Badge Case and sets the badge in. SE: a faint hum, one clear note. The whole house goes quiet. *(question mark)* over Juno.)
-[portrait: JUNO, surprised] [emote: question] Ooh. Is it supposed to do that?
-[portrait: DORIAN, shocked] Darling, in Saltmere nothing is supposed to do ANYTHING.
-[name: Dorian] That's the whole charter. *(shock lines)*
-[portrait: DORIAN, neutral] ...
-[name: Dorian] Do it again.
-(Nothing. The case is quiet.)
-[portrait: DORIAN, deadpan] One night only. The best kind.
-(Received: TM42 FACADE.)
-[portrait: DORIAN, neutral] Facade. The art of turning a bad night into a standing ovation.
-[name: Dorian] You'll need it more often than you'd think.
-[name: Dorian] That badge is the Accord's word that Pokémon up to level nineteen will heed you.
-[name: Dorian] Briarwick's will let you cut the dead wood, when you've earned it. They have a man for that.
-MOVE: the troupe files on from the wings. The smallest actor is carrying an Eevee in a ruff.
-[portrait: DORIAN, happy] And one more gift, from the whole company.
-[name: Dorian] Forty auditions. Never cast. A tragedy in a ruff.
-[name: Dorian] You came off that ferry with no color at all, I hear, and this one's never picked one either. You two are a matched set.
-(Received: EEVEE "UNDERSTUDY". Gift Pokémon, Lv 10, nickname "Understudy". Switch S110 CH3_UNDERSTUDY_GOT = ON.)
-[name: Dorian] Rehearsal at the Lantern Theatre this afternoon, opening night at eight.
-[name: Dorian] Come to both. Bring Juno. Bring everyone.
-```
-
-## Map 145 — Lantern Theatre: rehearsal (after Gym 1) — **comedy scene Ch2, "Tree #3"**
-```
-(The Lantern Theatre: a painted forest of flats on stage, actors in hound masks, the sad-masked Ogre eating an apple on a ladder. Juno is at the edge of the stage with the empty tart basket.)
-[portrait: DORIAN, happy] *Enter, stage left, our brave challenger!*
-[name: Dorian] And — ah! The understudy! Places, little one!
-[name: Dorian] Forty auditions! Never cast! Tonight your luck changes.
-[name: Dorian] You shall play... TREE NUMBER THREE.
-*(Understudy: music note)*
-MOVE: a stagehand straps a cardboard tree to Understudy. It stands very proudly.
-[name: Director (from the stalls)] Dorian. The tree.
-[portrait: DORIAN, sad] ...Ah.
-[name: Dorian] The director informs me Tree Number Three has been cut for pacing.
-*(Understudy: "..." bubble)*
-[portrait: DORIAN, crying] Don't look at me like that! It's a cruel business!
-[name: Dorian] I was cut from my own biography!
-[portrait: JUNO, angry] You cut a TREE? From a play about a FOREST? *(anger vein)*
-[portrait: DORIAN, smug] There are still two trees, darling.
-[name: Dorian] It's a very efficient forest.
-```
-**EV "The costumier"** (same scene, after Tree #3)
-```
-[name: Costumier] Oh — and you! The blossoms!
-[name: Costumier] Is that from wardrobe? I didn't make that. Which play are you in, dear?
-[portrait: JUNO, happy] It's not a costume! It's my aunt's.
-[name: Costumier] Your aunt's a florist?
-[name: Juno] My aunt's a tree. In Verdance. She blooms all year round.
-[name: Juno] These are hers. They've never wilted. Not once in twelve years.
-[name: Costumier] ...
-[name: Costumier] Well. They're very good. I couldn't do better in silk.
-[name: Juno] Nobody can! I've checked! *(music note)*
-```
-**EV "Prop room"** (backstage, action on the Crown prop)
-```
-(A prop Crown on a velvet stand: painted tin, eighteen glass stones round the rim, one clear stone at the top. The clear stone is new, and small. The old one lies beside it in a box, much larger.)
-[name: Prop-master] The Accord's Pageant Office sends the drawings every Festival year. This year: smaller stone. Different shape. Chipped at the edge, if you can believe it. "As it is," the drawing says.
-[name: Prop-master] As what is? I've made that Crown nine times. It's never been chipped.
-```
-
-## Map 146 — Harbour & Breakwater: **EV "Salt-caramel"** (sunset, before the Pageant) → **CHOICE `:ch3_juno_talk`**
-```
-(Sunset. The PC and Juno sit on the end of the breakwater with their feet over the lagoon, sharing a paper cone of salt-caramel. Understudy is asleep in Juno's veil.)
-[portrait: JUNO, happy] It's mostly salt.
-[name: Juno] Is that the point? I think that's the point.
-[portrait: JUNO, neutral] Your first badge. And it HUMMED.
-[name: Juno] I'm writing that down. I'm writing everything down.
-[name: Juno] ...Can I tell you something boring?
-> Go on.
-> Is it about larches?
-  [portrait: JUNO, deadpan] It's not about larches.
-  [name: Juno] ...It's a bit about larches.
-> ...
-[portrait: JUNO, neutral] Everyone asks about the flowers.
-[name: Juno] "Which play, dear?" "Are you a bride, dear?" I'm fifteen.
-[name: Juno] They're from Aunt Elin. She's the Bride Tree, in Uncle Rowan's garden.
-[name: Juno] When I was three she went to glass, except she didn't, she went to blossom, and she never stopped.
-[portrait: JUNO, happy] I'd worn some to her wedding party. She'd only been married a year.
-[name: Juno] So I just... kept wearing them. They don't wilt. They don't even brown at the edges.
-[portrait: JUNO, neutral] Uncle Rowan says that's the problem. I don't know what he means.
-[name: Juno] I think it's the best thing in the world.
-[portrait: JUNO, sad] ...Mostly I think that.
-(She looks at you. *("..." bubble)*)
-[portrait: JUNO, neutral] [emote: dots] Your turn.
-[name: Juno] That gate at the dock. It didn't give you a color.
-[name: Juno] Mum heard from the fishwife. Everyone's heard.
-```
-**CHOICE `:ch3_juno_talk`** (the key keeps its old name; this is a Chapter 2 choice)
-```
-> Tell her what it said: NULL. (told)
-  Script: pf_choose(:ch3_juno_talk, :told)
-  [portrait: JUNO, surprised] Null. Like... nothing? *(shock lines)*
-  [name: Juno] ...
-  [portrait: JUNO, happy] Well. I'm a walking bouquet and you're a blank page.
-  [name: Juno] We should start a club.
-  [portrait: JUNO, neutral] I won't tell anyone. Not Mum. Not Kestrel. Not even Uncle Rowan.
-  [name: Juno] I'm good at secrets. I just don't look it.
-  (Juno keeps it. She never tells.)
-> It's nothing. A broken gate. (deflect)
-  Script: pf_choose(:ch3_juno_talk, :deflect)
-  [portrait: JUNO, sad] ...Okay. *(She doesn't believe you, and she lets you have it anyway.)*
-  [name: Juno] If it's ever not nothing, I'm here.
-  [name: Juno] I'm very easy to find. I'm the one wearing a tree.
-> ... (silent)
-  Script: pf_choose(:ch3_juno_talk, :silent)
-  [portrait: JUNO, sad] That's fine. Sitting's fine. Sitting is underrated.
-  (She hands you the last caramel.)
-(All:)
-SE: a bell from the Lantern Theatre. Eight o'clock.
-[portrait: JUNO, happy] Opening night! Come ON!
-[name: Juno] If we're late Dorian will make us sit in the Ogre's row!
-```
-
-## Map 145 — Lantern Theatre: **EV "The Pageant"** (opening night; S108)
-```
-(The Lantern Theatre at eight. Every seat is full. Juno and the PC are in the stalls; Dorian, in a gold coat, has the box above them and leans out to wave. In the front row the Accord Inspector has the official text open on his knee.)
-[name: Narrator (on stage)] Three hundred years ago, the Original One looked upon Velmora and loved it.
-[name: Narrator (on stage)] And for love, It gave the land a gift...
-(Eighteen colored lanterns descend on wires: the Plates falling. Salt glitters in the spotlight.)
-[portrait: JUNO, happy] *(whispering)* It IS salt. It's still beautiful.
-[name: Juno] I hate that it's still beautiful.
-(Then the companion piece. Three actors in hound masks chase a figure in a sad bark Ogre mask across a painted wood.)
-[name: Children in the gallery] BOOOO! BOOOO THE OGRE!
-[portrait: JUNO, sad] *(whispering)* I always want him to get away.
-[name: Hound Number One] And SO the Loyal Three drove the Gossamer Ogre from the wood, and the Plates were safe for ever!
-(Applause. The Ogre exits. Then every stage light turns grey at once. SE: a low hum. The applause stops.)
-(In the painted backdrop of the falling Plates, a canvas seam opens, and a figure in a grey cowl steps out of the picture. Ash-bark mask. One white lily.)
-[name: Child in the gallery] Is that the Ogre? He's early!
-[portrait: MOURNER, neutral] *(the voice is doubled: two voices a breath apart)* Three hundred years of pageantry.
-[name: The Mourner] Ask your Warden why nothing in Verdance ever rots.
-(Beside you, Juno's hand goes up to her wreath.)
-[portrait: MOURNER, angry] Ask your Sovereign why the old capital is underwater.
-[portrait: MOURNER, sad] Ask why the Loyal Three wore poison on their collars.
-[portrait: MOURNER, neutral] Let the land grieve.
-(Grey banners unroll from the flies: a grey ring, broken at the top. The Hollow Ring. In the wings a cowled woman with a weaver's shears cuts the curtain ropes, one, two, three, very neatly. The house curtain drops in front of the cast without touching a soul. Then the screaming starts.)
-[name: Accord Inspector] This is not in the TEXT!
-[portrait: DORIAN, angry] *(from the box)* House lights! HOUSE LIGHTS!
-[name: Dorian] Everybody walk, nobody run, the exits are where they've always been!
-MOVE: two Bereaved drop from the flies into the aisle in front of the PC.
-[name: Bereaved] Stay in your seat, little one. It's nearly over.
-BATTLE: double battle vs [HOLLOW_GRUNT_M "Grunt"] + [HOLLOW_GRUNT_F "Grunt"], version 0 (BALANCE 4b: 0 = the Saltmere Pageant battle, the first Hollow battle in the game). Field: Grand Stage (map default).
-(WIN:)
-[name: Bereaved] ...You don't fight like the ones with color.
-(Through the smoke, on the stage, the Mourner turns and looks straight at you across the whole theater. He goes completely still. WAIT 60.)
-[portrait: MOURNER, shocked] [emote: exclaim] ...You.
-SE: a burst of Cotton Spore. White fluff everywhere. When it settles the stage is empty, the backdrop is torn, and a lily is lying on the boards.
-Switch S108 CH3_PAGEANT_DONE = ON.
-[portrait: JUNO, sad] He sounded sad. Isn't that weird?
-[name: Juno] I thought he'd sound evil.
-[name: Juno] *(holding her veil in both hands)* Why would anyone say that about Verdance?
-[name: Juno] Nothing rotting's GOOD. Isn't it?
-```
-
-## Map 145 — backstage: **EV "Vesper"** (Eevee Octave, encounter 1 of 3; S190)
-```
-(Backstage, after the panic. Chorus singers in Prism Choir white sit on prop crates with blankets round them. A young woman in the same white kneels on the boards — not to the PC. To Understudy.)
-[portrait: VESPER, neutral] Oh. Hello, little one. You're new.
-[portrait: VESPER, happy] I'm Vesper. Vesper Lindqvist.
-[name: Vesper] We're the Octave: eight singers, eight Eevee. I just conduct.
-[name: Vesper] The Choir lends us to the Pageant for the hymns.
-[portrait: VESPER, neutral] *(to Understudy)* It hasn't decided which Imprint it belongs to yet.
-[name: Vesper] *(to the PC, after a long look)* Neither have you, I think.
-> What does that mean?
-  [portrait: VESPER, neutral] Only what it says. I sing; I don't explain.
-  [name: Vesper] The Hierophant says I'd make a terrible priest.
-> ...
-  [portrait: VESPER, happy] You don't have to answer. Nobody answers me. It's restful.
-[portrait: VESPER, neutral] We all lost our homes in the Glassfall. The Choir raised us, and when the others were grown it sent each of them to live beside a Plate, one each.
-[name: Vesper] They say an Eevee becomes what it lives beside.
-[portrait: VESPER, happy] Would you sing a duet with us before we go? It helps, after a fright.
-[name: Vesper] Lyra, come here. *(A girl in Choir grey, humming, with an Eevee at her heels: the Octave's Elowen singer, going home to Briarwick.)*
-> Sing (battle).
-  BATTLE: double battle vs [OCTAVE_VESPER "Vesper", 0] + [OCTAVE_SINGER "Lyra", 0] (SPINE Rev 19: Lyra replaces Carol, who never leaves Crownhaven and is met last, in Ch20). Field: Grand Stage (FIELD_DEFAULTS exceptions).
-  (After, win or lose:) [portrait: VESPER, happy] There. Your hands have stopped shaking. So have mine.
-> Not tonight.
-  [portrait: VESPER, happy] Then at the Festival. We'll all be there. We always are.
-[portrait: VESPER, neutral] Look after it.
-[name: Vesper] Whatever it becomes, it'll become it because of you.
-Switch S190 VESPER_MET_SALTMERE = ON.
-(Then `pf_trial_talk(:VESPER_SALTMERE)`: Vesper asks the PC to look in on the eight singers as their road goes through the kingdoms, and names where each lives. This starts "The Eevee Octave" (`CR_OCTAVE`); lines in design/TRIALS_QUESTS.md, design in design/EEVEE_OCTAVE.md.)
-```
-
-## Map 145 — Dorian's dressing room: **EV "The Gilded King"** (after S108)
-```
-(A dressing room crowded with wigs, mirrors and telegrams. Dorian sits in front of the mirror with his gold coat off. Without it he looks every one of his fifty-six years.)
-[portrait: DORIAN, sad] Shut the door, darling. Thank you.
-[name: Dorian] Thirty years I've staged that pageant for the Accord.
-[name: Dorian] Every word approved. Every comma blessed.
-[portrait: DORIAN, neutral] And a man walks out of my backdrop and says the one thing I've never let anyone say on that stage.
-[name: Dorian] "Ask why the old capital is underwater."
-MOVE: Dorian unlocks a drawer, takes out a yellowed page and holds it a moment too long.
-[name: Dorian] Ansel Crewe wrote this in AF 52. A play called "The Gilded King".
-[name: Dorian] They hanged him for it, and burned every copy but one.
-[portrait: DORIAN, sad] I've never staged it. I'm a coward with excellent diction.
-[portrait: DORIAN, neutral] This is the prologue. Take it.
-[name: Dorian] If anyone asks, you found it in a costume. Everything in this building is in a costume.
-(Received: GILDED KING PROLOGUE. Key Item. "A yellowed playbill page in Ansel Crewe's slanted ink, dated AF 52. 'PROLOGUE, SPOKEN BEFORE THE GOLD CURTAIN: Three harvests rotted under a quiet sky. The priests said kneel. The Gilded King laughed until the bells cracked. "My terraces do not beg rain from an absentee roof," said he. "If heaven will not kneel, we'll build a chain."' The last line is underlined twice.")
-> Why give it to me?
-  [portrait: DORIAN, neutral] Because he looked at you. Out of a whole theater, he looked at you.
-  [name: Dorian] I've been looked at by audiences for forty years, darling.
-  [name: Dorian] I know when someone's found the person they came for.
-> Who was the Gilded King?
-  [portrait: DORIAN, deadpan] A king who looked up at the sky and decided it was trespassing on his skyline.
-  [name: Dorian] Read it somewhere I'm not, darling. My neck is far too handsome for a rope.
-> ...
-  [portrait: DORIAN, deadpan] Yes. That's the right response to it.
-  [name: Dorian] I've been giving it that response for thirty years.
-[portrait: DORIAN, neutral] Your next Warden is Tamsin Loom, up the Weavers' Road in Briarwick.
-[name: Dorian] She inherited the seat in spring and she hasn't slept since.
-[portrait: DORIAN, happy] Be kind. She'll apologize to you for losing. Let her.
-```
-
-## Map 140 — outside the Lantern Theatre: **EV "Kestrel"** (after S108)
-```
-(The crowd is thinning. Against the wall by the stage door, a boy in a too-big black coat is breathing very fast.)
-[portrait: KESTREL, shocked] You were in there. You heard him.
-[name: Kestrel] Did you hear his VOICE? *(anger vein)*
-> I heard him.
-> Kestrel? What are you doing here?
-  [portrait: KESTREL, angry] Following a rumor. Shut up. That's not the point.
-> ...
-[portrait: KESTREL, neutral] Under the doubling. Under the second voice.
-[name: Kestrel] The way he said "grieve". Like it had two syllables.
-[portrait: KESTREL, shocked] [emote: jolt] That's — the way she talks — no.
-[name: Kestrel] *No.*
-MOVE: Kestrel runs, shoving through the crowd, north toward the North Gate.
-[portrait: JUNO, sad] ...Who talks like that?
-V114 KESTREL_STAGE = 1.
-```
-
-## Chapter 2 close — Map 140
-```
-(Next morning. A herald in Elowen green is pasting a notice to the charter stone by the harbour. A small crowd watches without booing, which in Saltmere is a kind of booing.)
-NOTICE: "HER MAJESTY QUEEN MAELIS notes with grief the Hollow outrage in HER free port of Saltmere, where the Crown's protection was refused. The Crown's protection remains available. — By Order, Briar Keep."
-MOVE: Dorian walks up, reads it, and tears it down in one long rip.
-[portrait: DORIAN, angry] "HER" free port. *(anger vein)*
-[portrait: DORIAN, neutral] Somebody fetch the paste. We'll put the charter back up where it belongs.
-[portrait: DORIAN, smug] And tell the breakwater to warm up.
-[name: Dorian] It's booing day on a Thursday this week.
-[portrait: JUNO, neutral] Uncle Rowan wants silk-moth eggs from Briarwick. Forty. I was going to send for them.
-[name: Juno] I'm not sending for them. I'm not letting you walk into the Gossamer by yourself after last night.
-[portrait: JUNO, happy] Also I've never seen a gym puzzle from the INSIDE.
-(Juno becomes a follower.)
-[name: Gate Warden (North Gate)] North Gate's open.
-[name: Gate Warden (North Gate)] Nobody leaves Saltmere on opening night, it's bad luck and worse for business.
-[name: Gate Warden (North Gate)] This morning everybody wants to.
-GALE POST (Pokémon Center desk): "Heard about the Pageant. Are you hurt? Don't answer that, you'll lie. Lecture Two has grown a section. — I.L."
-QUEST LOG: "Eighteen Roads" — Earn the second badge in Briarwick, up the Weavers' Road.
-V102 STORY_CHAPTER = 3. (The North Gate opens onto the Grey Saltings.)
+### EV "The First Synchro-Collar — Kaito's Debut" (Cliffwatch Terraces)
+```
+(Ahead on the limestone terrace, two Meridian Lattice surveyors stand beside an orange survey tripod. Clamped around the neck of a trembling, visibly distressed Machoke is a humming brass-and-violet Synchro-Collar.)
+[name: Meridian Foreman] Come on, Machoke! Brick Break the bluff! Those Mankey nests are blocking line-of-sight!
+(The Machoke groans, fists shaking as the collar pulses violet—wild Mankey and Gossifleur shriek from the gorse bushes above!)
+[portrait: JUNO, angry] Hey! Stop that! Can't you see it doesn't want to smash their nests?!
+[name: Meridian Foreman] Back off, kids. Meridian Grid Charter gives us right-of-way—
+(Sea-mist parts along the upper stone stair. Calm, heavy footsteps. A broad-shouldered man of thirty-nine in wrapped knuckles and a weathered dojo jacket steps straight between the Machoke and the nests.)
+(He doesn't raise his voice. He simply lays one steady, calloused hand onto the Machoke's trembling forearm.)
+[portrait: KAITO, neutral] Take that iron off him. Now.
+[name: Meridian Foreman] W-Warden Ren! This is an authorized Meridian Lattice—
+[portrait: KAITO, angry] Six words, foreman. I don't repeat myself.
+(A low rumble rolls behind Kaito's heel. A towering, stoic Sawk steps out of the mist, tightening its black belt with one sharp crack.)
+SE: belt_snap
+[name: Meridian Foreman] ...Release the collar! Pack the tripod! We're filing a compliance memo!
+(The collar clicks open. The Machoke exhales deeply and bows its forehead to Kaito's palm before lumbering back down the road.)
+[portrait: JUNO, happy] [emote: exclaim] Warden Kaito! That was incredible!
+[portrait: KAITO, neutral] A collar forces a strike. It never teaches a stance.
+[name: Kaito] You're Larch's rookies. Climb the steps when your partners are rested.
+[portrait: KAITO, smug] Your loud friend in the black coat is already bruising my floorboards.
 ```
 
 ---
 
-## Appendix: events added or changed versus the built specs
-- **[NEW]** Dovetail: rail sign, cabin trunk, cook. Ferrow's Landing: Edda's last call (`GO_HOMEWARD`), two sidequests, lighthouse mirror, the north-gate road sign. Ferrymen's Mile: the Hale Bell, the quarantine roadblock moved here from Windfall Row (the Strand Road leaves westward at the bell). Windfall Row: the forest-road cordon. Lacecliff Walk (527) and Marram Down (528): every event (new maps). Saltmere: Dorian at the breakwater, the Woman from the ferry, Sella, Quill, two sidequests, the Kestrel-at-the-poster glimpse, the prop room, the costumier, the Inspector, the Gale Post desk, the North Gate warden.
-- **Changed for Revision 14:** Chapter 2 is Saltmere now (it was Briarwick). The Chapter 1 opener's counting rhyme starts "One for the stage and two for the weave". Juno's look follows Ever-Bloom. Rowan mentions the Saltmere road and the Pageant. The gym-1 dialogue (Tamsin's) moved to `story/21_SCRIPT_CH3.md` and was rewritten for Gym 2. The Windfall Row survey flags, surveyor and Juno's flag line moved to Chapter 3's road (the Dyers' Ford).
-- **Changed 2026-11-20 (the Chapter 1 close):** Chapter 1 ends with a night at the Hale Farmhouse. Wenna offers it when Biscuit comes home ("Biscuit comes home", 523 or the quay stall), with new lines for Juno, Coll, the Innkeeper and the Hale Bell guard. The guard holds the road until the send-off. The 523 bed (after S105) plays Juno's goodnight, then the night cutscene. The send-off moved from the stile on 520 to the farmhouse breakfast table (Chapter 2 start), where the Town Map and "Eighteen Roads" now come from. Map requests: `mapgen/REQUESTS.md`, "From the story editor (Ch1 close...)".
-- **Moved out:** "The Weaver's Debt" (Chapter 2 before the swap, Chapter 3 now) is in `story/21_SCRIPT_CH3.md`.
-- **Open items for other teams:** see `design/SWAP_GYM1_GYM2.md`. Portraits used here (parked by Revision 15; keep the tags): Edda, Voss, Calla, Larch, Juno, Kestrel, Rowan, Wenna, Coll, Hesper, Dorian, Mourner, Vesper.
+## Map 112 — Accord Proving Ring (Sunlit Coastal Dojo · Gym 1)
+
+### EV "Courtyard & 80-Hour Marrowgate Pokédex Rumors"
+```
+(Cedar eaves open to sea-wind and gulls. Wooden training posts line the sunlit yard. Near the tea-porch, two young Dojo apprentices sweep fallen cherry petals.)
+[name: Apprentice Renji] Warden Kaito's the best teacher in the Accord, hands down.
+[name: Apprentice Renji] Just... don't slam the iron storeroom gate when his Riolu's nearby.
+[name: Apprentice Mei] Yeah. Riolu reads Aura ripples—fear, grief, all of it.
+[name: Apprentice Mei] He refuses to sleep in any room with an iron latch, and flinches hard if a gate clangs shut.
+[name: Apprentice Renji] And his old Sawk? Ties its black belt every dusk.
+[name: Apprentice Renji] Sits silent watch outside Kaito's bedroom door all night.
+[name: Apprentice Mei] Nobody asks Kaito why. You just learn to close doors gently around here.
+```
+
+### EV "Kestrel Outside the Proving Ring" (Touch trigger before Dojo doors)
+```
+(The sliding cedar doors slam open. Kestrel stalks out wiping a smudge of dust from his cheek, clutching a glittering brass Promise Seal.)
+[portrait: KESTREL, angry] Tch. He swapped out his veterans for rookies and still nearly broke my jaw.
+[portrait: JUNO, happy] You won! Here—Mum packed extra Pecha tarts!
+[portrait: KESTREL, deadpan] I don't need charity, Hale.
+(He swats the wrapped parcel aside—then, thinking she turned toward the steps, snatches it off the rail and shoves it into his coat pocket.)
+[portrait: KESTREL, neutral] Watch his Sawk, ferry kid. It doesn't drop on the first hit.
+[name: Kestrel] Meet you in Saltmere. Try not to trip over your own feet.
+MOVE: Kestrel heads west down the Strand Road steps.
+```
+
+### EV "GYM 1 — Kaito Ren: Zero Seals (5-Ball Veteran Swap)" (Dojo Main Floor · `:COLOSSEUM`)
+```
+(Sunlight pours across plain, honest cedar floorboards. No gimmicks, no traps—just two white chalk lines and sea breeze through open shoji screens.)
+(Standing behind Warden Kaito Ren in a formidable semicircle are ALL SIX of his veteran titans: Machamp, Conkeldurr, Hawlucha, Mienshao, Breloom, and Sawk.)
+[portrait: KAITO, neutral] Step onto the chalk, challenger. Show me your case.
+(You hold up Aurelian Voss's gleaming Meridian Badge Case. Every velvet slot inside is empty.)
+[portrait: KAITO, neutral] Zero seals.
+[name: Kaito] You don't temper new iron under a master's hammer.
+```
+```
+ADVANCED ANIMATION: pf_kaito_veteran_swap ("Zero Seals — The 5-Ball Veteran Swap")
+  1. Camera pans across Kaito's 6 veteran titans (Machamp, Conkeldurr, Hawlucha, Mienshao, Breloom, Sawk).
+  2. Kaito lifts five worn Ultra/Great Balls in one calm arc—FIVE CRISP CRIMSON RECALL BEAMS snap Machamp, Conkeldurr, Hawlucha, Mienshao, and Breloom smoothly back into their spheres!
+  3. Kaito clips the five veteran balls behind his obi and fans five fresh rookie Poké Balls forward in one fluid sweep.
+  4. Five bursts of sunlit sparks release his young Dojo trainees onto the cedar floor: Tyrogue, Mankey, Riolu, Pawmo, and Combusken!
+  5. Veteran SAWK refuses to step back. It marches forward onto the chalk line, yanks its black belt tight with a sharp crack (Sturdy aura flaring!), and locks eyes with you.
+SE: belt_snap_echo
+```
+```
+[portrait: KAITO, happy] Sawk stays.
+[name: Kaito] He wants to see if you stand back up when he hits you.
+[portrait: KAITO, neutral] Six against six. Clean stance. Begin!
+
+BATTLE: LEADER_KAITO (Gym 1 — Fighting) | Field: :COLOSSEUM | Singles | Cap 20
+  1. Tyrogue (Lv 17, Steadfast) — Fake Out, Low Sweep, Foresight, Mach Punch
+  2. Mankey (Lv 17, Vital Spirit) — Fury Swipes, Karate Chop, Focus Energy, Pursuit
+  3. Riolu (Lv 18, Steadfast) — Quick Attack, Force Palm, Counter, Feint
+  4. Pawmo (Lv 18, Iron Fist) — Spark, Arm Thrust, Bite, Mach Punch
+  5. Combusken (Lv 19, Speed Boost) — Flame Charge, Double Kick, Peck, Quick Attack
+  6. ACE: Sawk (Lv 20, Sturdy) — Bulk Up, Low Sweep, Rock Tomb, Counter
+
+(Mid-battle, when Sawk survives on 1 HP via Sturdy:)
+[portrait: KAITO, smug] Stand up. Again.
+
+(After Victory:)
+[portrait: KAITO, happy] ...Good footwork. You didn't flinch when Sawk held the line.
+[name: Kaito] Take the Promise Seal. Earn what comes after it.
+SE: badge_get
+(Received: PROMISE SEAL — Badge 1! Level Cap raised from 20 to 30!)
+(As the badge clicks into Voss's Meridian Badge Case, the velvet lining emits ONE clear, resonant glass note.)
+SE: badge_case_note_1
+[portrait: KAITO, neutral] ...Odd chime on that case. Meridian craftsmanship, I suppose.
+```
+
+### EV "Aftermath — Riolu Reads Silence" (Autorun post-battle)
+```
+(Before Kaito recalls his rookies, his young Riolu trots straight across the cedar mat, stops two inches from your sternum scar, and tilts its ear-frills.)
+SE: cry_riolu_whine
+(Riolu lets out a low, startled Aura whine—not fear, but sudden, hushed astonishment—and gently presses one blue paw against your coat.)
+[portrait: KAITO, shocked] ...Easy, boy. What did you feel?
+[portrait: KAITO, neutral] He's never read an Aura like silence before...
+(Kaito studies your face quietly, then folds his arms.)
+[portrait: KAITO, neutral] Tell me something, \PN. Now that you wear a seal—why are you fighting?
+> To protect the people around me.
+  pf_choose(:ch1_kaito_stance, :protect)
+  pf_bond_add(:KAITO, +2)
+  [portrait: KAITO, sad] ...Hold onto that. Protecting people is harder when someone hands you an order.
+> To grow strong enough for anything.
+  pf_choose(:ch1_kaito_stance, :strong)
+  pf_bond_add(:KAITO, +1)
+  [portrait: KAITO, smug] Honest answer. Strength keeps your voice from shaking.
+> To find the truth about Velmora.
+  pf_choose(:ch1_kaito_stance, :truth)
+  pf_bond_add(:KAITO, +1)
+  [portrait: KAITO, neutral] Careful what doors you push open, kid. Some were bolted for a reason.
+(All branches:)
+[portrait: KAITO, neutral] Head west down the Strand Road to Saltmere. Dorian Pell's stage will teach you rhythm.
+[name: Kaito] I'm transferring down to Nadir's Ironreach Pit before summer.
+[portrait: KAITO, sad] Trouble's coming to the lower wards—and Nadir only listens to fists that don't lie.
+[portrait: KAITO, happy] Train hard, \PN. Next time we meet in a ring, I won't swap my belt.
+```
+
+### Chapter 1 Sidequest Hooks (`story/16_SIDEQUESTS_AND_BONDS.md`)
+- **`EL_FIRST_LESSON`:** Help a nervous Proving Ring novice land their first clean type-neutral sparring win.
+- **`EL_TART_THIEF`:** Track the cheeky berry-bandit raiding Wenna Hale's cooling rack at Hale's Bramble.
+- **`EL_SCARECROW`:** Investigate a "haunted" orchard scarecrow that turns out to be a lonely Cacturne/Murkrow shelter.
+- **`EL_MASTER_OF_NOTHING`:** Outwit a boastful retired monk on Ferrymen's Mile teaching "zero-move stance."
+- **`ZE_FORM_7B`:** Untangle an absurd Meridian survey-permit form loop for a stranded dock clerk.
+- **`CB_KAITO_1` (*Stance of the Belt*):** Sunset cliffside spar with Kaito & veteran `Sawk` — learn why Sawk ties its black belt before every bout (`+2 Kaito`, `BLACKBELT` fragment, `EXPCANDYS x3`).
+- **`PD_MANKEY_ORCHARD`:** Calm a furious wild Mankey troop (*Pokédex: one angry Mankey sets off the whole colony*) agitated by a humming Lattice marker near Hale's Bramble (`PECHABERRY x5` + `Event Mankey`).
+
+---
+---
+
+# CHAPTER 2 — "Curtain Up, Masks On"
+
+**Chapter Start:** `V102 = 2`, `Player Cap = 30` · `CHAPTER CARD: Chapter 2, "Curtain Up, Masks On"`
+**Traveling Crew:** **PC + Juno** (hauling forty of Wenna's bramble tarts for the Saltmere Pageant!) + **Kestrel** swept into shelter by a coastal squall.
+
+## Maps 527 / 528 — The Strand Road (`Lacecliff Walk` & `Marram Down` · `:BEACH`)
+
+### EV "Hale Bell Checkpoint — Crownhaven's White Seal" (Map 527)
+```
+[name: Accord Guard] Papers for the Strand Road—wait. You're the null one from the dock?
+[name: Accord Guard] Funny. Courier brought a white wax seal from Crownhaven this morning saying let you pass.
+[portrait: JUNO, shocked] Crownhaven?! Why does the Sovereign's office already know our names?!
+[name: Accord Guard] Above my pay grade, miss. Move along—squall's rolling off the headland!
+```
+
+### EV "Marram Down — The Prompter's Box" (Map 528, Optional Foreshadowing)
+```
+(Beside the touring players' wagons sits a salt-warped wooden prompter's box. Tucked inside is a yellow AF 140 Accord censor slip:)
+SIGN / NOTE: "BY ORDER OF SOVEREIGN ODO PRELL — DELETE STANZA IV ('THE RETURN') FROM ALL REGIONAL PAGEANTS."
+```
+
+---
+
+## Maps 540 / 546 / 547 — Thistledown Manor (Haunted Theatre Romp · Pure Pokédex Lore!)
+
+### EV "Driven Inside by the Squall" (Autorun at Manor Foyer)
+```
+(Rain hammers the chalk cliffs. You and Juno duck through tall iron gates—straight into a soaked, furious Kestrel wringing water out of his black coat.)
+[portrait: KESTREL, angry] Are you two FOLLOWING me?!
+[portrait: JUNO, panic] It's pouring! And these tarts are getting soggy!
+(The velvet foyer curtains draw shut by themselves with a theatrical WHOOSH. Candles flare violet!)
+SE: ghost_laugh_chime
+(Three giggling Shuppet float down from the chandelier—Pokédex: feeding eagerly on Kestrel's simmering jealousy and spite! A cracked teacup hops across the carpet, spilling a cheeky Sinistea, while a lonely Mimikyu in a patched velvet cape bows desperately for applause.)
+[portrait: JUNO, happy] Aww, look! It's a retired theatre house! They want an audience!
+[portrait: KESTREL, deadpan] I am NOT acting in a ghost play with Team Compost.
+(A mischievous Gastly drops a cardboard paper crown squarely onto Kestrel's head. Every Shuppet claps wildly!)
+[bubble: KESTREL, angry, anger] GET THIS OFF ME!
+(Trio performs three chaotic Pokémon-theatre scenes through the Manor wings—dodging Sinistea ambush teacups and cheering Mimikyu's dramatic pratfalls!)
+```
+
+### EV "Act III — The Crack in Kestrel's Armor" (Manor Main Stage)
+```
+(Spotlights snap onto center stage. The Mimikyu nudges a parchment cue-card toward Kestrel: "THE PRINCE SPEAKS TO THE MISSING QUEEN.")
+[portrait: KESTREL, deadpan] Ridiculous. Just read the stupid line so the door unlocks.
+[name: Kestrel] "They broke your name in the square, and called it justice."
+(His voice drops—suddenly stripped of sarcasm, raw and quiet in the echoing hall.)
+[portrait: KESTREL, sad] "They left me your coat, and told me not to ask where you went."
+(Dead silence. Even the Shuppet stop giggling. Mimikyu lowers its painted disguise and gently pats Kestrel's boot.)
+[portrait: KESTREL, shocked] ...What are you staring at?! That—that wasn't even the line on the card!
+(Juno doesn't laugh. She doesn't tease. She quietly lifts a dry wool cloak off a prop rack and drapes it over his soaked shoulders.)
+[portrait: JUNO, neutral] Here. You're shivering.
+[portrait: KESTREL, sad] ...Tch. Whatever.
+(The ghostly Matriarch of the house bows gracefully and gestures toward the open stage wings.)
+[name: Matriarch Phantom] Bravo! Stay with our company, dear players... stay onstage forever!
+(Beside her, a trembling ghost-butler furiously mouths: DON'T.)
+> Politely bow and decline—the rain has cleared.
+  (The Mimikyu cheers, presenting a gleaming SPELL TAG, and a friendly wild Litwick hops along behind you! Foyer doors swing open.)
+> Accept her offer to stay onstage forever.
+  Prismfall.game_over(:GO_CURTAIN_CALL)
+  (Epitaph: "Your notices were excellent. The run has not closed. It never will.")
+```
+
+---
+
+## Maps 140 / 146 / 147 — Saltmere Free Port (Breakwater & Rival Beats)
+
+### EV "Arrival — The Ceremonial Booing" (Map 146, Harbour)
+```
+(Saltmere sparkles in plain, bright sea-air—no neon, no frost, no creeping glass. A gilt royal tax barge bearing Elowen's crown rows into the cove.)
+(Up on the harbor balustrade leaps a silver-haired showman in a plum velvet coat, flourishing a silver-topped cane!)
+[portrait: DORIAN, happy] Citizens of Saltmere! Queen Maelis's tax collectors have graced our humble bay!
+[name: Dorian] Sopranos, on my downbeat! Basses, hold the vowel! A-one, a-two—
+[name: Harbor Crowd] BOOOOOOOOOOO! (In pristine four-part harmony!)
+[portrait: DORIAN, smug] Magnifique! Truly, the Blank Plate keeps our miracles modest, so we must invent our own!
+[portrait: DORIAN, happy] Ah! Fresh challengers with Juno's mother's bramble tarts!
+[name: Dorian] Tonight is the Pageant at the Lantern Theatre—and tomorrow, my Pell Playhouse awaits your challenge!
+```
+
+### EV "Prop Room Seed & Rival Spar J1" (Map 140, Promenade Green · `:MEADOW`)
+```
+(In the Lantern Theatre prop room, fresh Accord blueprints for the Festival show the Sovereign's Crown with a visibly smaller center stone—Crown Seed 2/3.)
+(Outside on the sunlit green, Juno bounces on her toes beside her tiny Bounsweet.)
+[portrait: JUNO, happy] Before we face Dorian's troupe, spar with me, \PN!
+[name: Juno] My little Bounsweet's been practicing all week—show us what Kaito taught you!
+
+BATTLE: RIVAL_JUNO (J1) | Field: :MEADOW | Singles | Lv 24–26
+  Team: Starter Mid-Evo (25) · Bounsweet (24) · Cottonee (24) · Petilil (25) · Roselia (25) · Ralts "Veil" (26)
+
+(After battle:)
+[portrait: JUNO, happy] Whew! You really did learn Kaito's stance!
+[name: Juno] Come on—salt-caramel on the breakwater before curtain up!
+```
+
+### EV "Breakwater Sunset — Aunt Elin & The Clash" (Map 146, Dusk)
+```
+(Waves lap against sea-salt stone. You and Juno share warm salt-caramel while gulls wheel orange against the clouds.)
+[portrait: JUNO, sad] Ever wonder why my flower wreath never wilts, \PN?
+[name: Juno] It's from the Bride Tree in Verdance. My Aunt Elin... she was Fixed into it when I was three.
+[portrait: JUNO, neutral] Uncle Rowan says the tree keeps blooming because the Meadow Plate won't let go.
+[name: Juno] Everybody in Velmora carries a secret like that.
+[name: Juno] What about you? On the dock... what did that machine print?
+> Tell Juno the truth—it printed NULL.
+  pf_choose(:ch2_juno_null, :tell)
+  pf_bond_add(:JUNO, +2)
+  [portrait: JUNO, shocked] NULL...? Like the orchard Veil didn't touch you at all?
+  [portrait: JUNO, happy] Okay. That stays between us. Team Compost keeps its secrets!
+> Deflect—"Just a salty Porygon."
+  pf_choose(:ch2_juno_null, :deflect)
+  [portrait: JUNO, sad] ...Okay. You don't have to tell me till you're ready.
+> Say nothing.
+  pf_choose(:ch2_juno_null, :silent)
+  [portrait: JUNO, neutral] Fair enough. More caramel for both of us.
+(Bootsteps scrape the sea wall. Kestrel leans against a mooring post, scowling toward the Lantern Theatre.)
+[portrait: KESTREL, deadpan] You two done trading bedtime stories? The theatre bells are ringing.
+[portrait: JUNO, angry] You know, you could try talking like a human being once in a while, Kestrel!
+[name: Juno] You act like letting anybody stand within five feet of you is going to kill you!
+[portrait: KESTREL, angry] Better than smiling at a rotting continent and pretending bramble tarts fix it, Hale!
+[portrait: JUNO, sad] ...I smile because if I don't, I'll start crying and never stop.
+(Kestrel's mouth snaps shut. His fingers tap twice against his sternum. He turns away fast.)
+[portrait: KESTREL, neutral] ...Just don't be late for the play.
+```
+
+---
+
+## Map 145 — Lantern Theatre (The Hijacked Pageant)
+
+### EV "The Loyal Three & The Gossamer Ogre" (Autorun)
+```
+(Velvet seats packed wall to wall. Onstage, papier-mâché heroes dressed as Okidogi, Munkidori, and Fezandipiti strike noble poses over a crouching actor in a horned Ogre mask.)
+[portrait: DORIAN, happy] Behold, fair Elowen! The Loyal Three—noble guardians driving the wicked Gossamer Ogre back into the dark!
+(MID-ACT: Every oil lantern in the theatre SNAPS cold grey!)
+SE: lights_cut_chime
+(Through the painted forest backdrop steps a tall figure in an ash-grey cowl and carved bark mask shaped like Ogerpon. Beside them looms a towering, eerie Trevenant, pale roots groaning across the floorboards.)
+(Pokédex Note: Trevenant controls the trees of the forest and traps anyone who exploits the woods.)
+SE: phantom_force_tear
+(Trevenant sweeps one ghostly bough—Phantom Force slices the painted Accord banner cleanly in half!)
+[portrait: MOURNER, neutral] Three hundred years of applause!
+[name: The Mourner] (voice eerily doubled by a hidden Chimecho resonance) Ask your Warden why nothing in Verdance ever rots!
+(Juno gasps—her hand flies straight to her never-wilting wreath!)
+[name: The Mourner] Ask your Sovereign why the old capital sleeps underwater!
+[name: The Mourner] Ask why your noble Loyal Three wore POISON on their collars!
+[portrait: MOURNER, angry] Let the land grieve!
+(High in the catwalks, a grey-cloaked woman—Thistle—gestures sharply. Her Scyther slices the fly-ropes with one clean X-Scissor! The heavy velvet curtain drops safely BETWEEN the cast and the audience—hurting nobody.)
+[portrait: THISTLE, neutral] Keep the civilians back! Nobody bleeds tonight!
+(Two Bereaved Hollow trainers vault onto the apron to block the Accord guards—and challenge you!)
+
+BATTLE: HOLLOW_GRUNT (Pair) | Field: :GRAND_STAGE | Singles/Double | Lv 25–27
+  Team: Phantump (25), Ariados (26), Shiftry (26), Duskull (27)
+
+(After battle, the Mourner turns toward the aisle—and locks eyes straight onto YOUR face.)
+[portrait: MOURNER, shocked] ...You.
+(A burst of thick white Cotton Spore floods the stage! When it clears, the Mourner, Trevenant, and Thistle are gone—leaving only one handful of bare, dark soil on the boards.)
+```
+
+### EV "Backstage — Vesper & The Gilded King" (Autorun backstage)
+```
+(Backstage is breathless chaos. A poised young woman in Prism Choir robes kneels beside you with a gentle Leafeon at her heel.)
+[name: Vesper Lindqvist] You didn't flinch when the roots moved. I'm Vesper—keeper of the Eevee Octave.
+[name: Vesper Lindqvist] My eight singers walk every kingdom in Velmora. Find them, and you'll hear the whole song.
+(Optional double spar vs. Vesper & Lyra unlocks CR_OCTAVE!)
+(Dorian pulls you into his dressing room and clicks the latch. For five haunting seconds, his booming showman smile vanishes completely.)
+[portrait: DORIAN, sad] He wasn't lying about the capital, darling.
+(From beneath a false mirror-frame, Dorian draws a brittle, banned quarto—Act I of "The Gilded King" by Ansel Crewe, AF 52.)
+[portrait: DORIAN, neutral] Take the Prologue. Read the line on page four: "If heaven will not kneel, we'll build a chain."
+SE: key_item_get
+(Received: BANNED PLAY — THE GILDED KING, ACT I!)
+(Dorian breathes out, straightens his cravat, and snaps his silver cane against the floor—the showman grin roaring back!)
+[portrait: DORIAN, happy] Now! No masked melodrama cancels MY matinee!
+[name: Dorian] The curtain STILL rises, darling! Meet me at Pell Playhouse!
+(Outside the stage door, Kestrel stands white-faced in the alley, clutching his coat collar.)
+[portrait: KESTREL, shocked] That doubled voice... no. She'd never—she couldn't still be—
+(He bolts north toward the Weavers' Road before Juno can call his name.)
+```
+
+---
+
+## Maps 150 / 154 — Pell Playhouse (Gym 2 — Dorian Pell · `:GRAND_STAGE` · Cap `30`)
+
+### EV "GYM 2 — Dorian Pell: The Greatest Showman" (`DOR-1`)
+```
+CUTSCENE: DOR-1 ("Curtain Up!")
+  1. Heavy crimson velvet curtains sweep open on cue. Gold footlights snap up across the polished boards (:GRAND_STAGE).
+  2. From the royal box drifts MELOETTA, humming a luminous harmonic phrase that turns the air gold.
+  3. Juno waves wildly from the front stalls with a paper cone of salt-caramel.
+  4. Dorian steps into the center spot, bows with his velvet hat sweeping the boards, and snaps his cane!
+```
+```
+[portrait: DORIAN, happy] Ladies, gentlemen, and one remarkable ferry child—WELCOME TO THE GRAND STAGE!
+[name: Dorian] Six artists! Every mask, every mirror, every song—and my dearest muse!
+[portrait: DORIAN, smug] Show the spotlight who you are, \PN!
+
+BATTLE: LEADER_DORIAN (Gym 2 — Normal) | Field: :GRAND_STAGE | Singles | Cap 30
+  1. Smeargle (Lv 27, Technician) — Spore, Sticky Web, Sketch / Quick Attack, Encore
+  2. Chatot (Lv 28, Tangled Feet) — Chatter, Hyper Voice, Sing, Roost
+  3. Hisuian Zorua (Lv 28, Illusion) — Bitter Malice, Shadow Sneak, Swift, Nasty Plot *(echoes the Mourner!)*
+  4. Ditto (Lv 28, Imposter) — Transform
+  5. Kecleon (Lv 29, Protean) — Fake Out, Shadow Sneak, Sucker Punch, Dizzy Punch
+  6. ACE: Meloetta (Lv 30, Serene Grace) — Relic Song (Aria ↔ Pirouette!), Teeter Dance, Psybeam, Acrobatics
+
+(Mid-battle, when Meloetta casts Relic Song and pirouettes onto her toes:)
+[portrait: DORIAN, happy] SECOND ACT! Change the tempo, my darling!
+
+(After Victory:)
+(The stalls erupt in thunderous applause. Meloetta curtsies gracefully and drifts down to pat your shoulder.)
+[portrait: DORIAN, happy] BRAVO! STANDING OVATION!
+[name: Dorian] The Spotlight Seal is yours—wear it loud enough to wake Crownhaven!
+SE: badge_get
+(Received: SPOTLIGHT SEAL — Badge 2! Level Cap raised from 30 to 35!)
+(As the second seal clicks into Voss's badge case, it chimes a TWO-NOTE HARMONIC INTERVAL!)
+SE: badge_case_note_2
+(Dorian's booming laugh stops dead. His eyes widen.)
+[portrait: DORIAN, shocked] ...Darling.
+[name: Dorian] In Saltmere, under the Blank Plate, nothing is supposed to do ANYTHING.
+[portrait: DORIAN, neutral] Keep a careful eye on whoever gave you that case.
+```
+
+### EV "Gift Eevee 'Understudy' & Comedy Scene 'Tree #3'" (Playhouse Lobby)
+```
+[portrait: DORIAN, happy] Enter, stage left, our brave challenger! And—what is THAT glorious creature?!
+(A fluffy brown Eevee with a tiny red velvet bow trots out carrying a wooden branch in its teeth.)
+[name: Dorian] Forty auditions! Never cast! Tonight, little one, you shall play... TREE NUMBER THREE!
+[emote: music, Eevee]
+[portrait: DORIAN, sad] ...Ah. My stage manager informs me Tree Number Three has been cut for pacing.
+[emote: dots, Eevee]
+[portrait: DORIAN, crying] Don't look at me like that! It's a cruel business! I was cut from my own biography!
+[bubble: JUNO, angry, anger] You cut a TREE? From a play about a FOREST?!
+[portrait: DORIAN, smug] There are still two trees, darling. It's a very efficient forest.
+[portrait: DORIAN, happy] Take Understudy with you, \PN! In Velmora, an Eevee's shifting DNA answers every Plate it walks across.
+(Received: EEVEE "Understudy"!)
+```
+
+### EV "Chapter 2 Close — The Torn Proclamation" (Saltmere North Gate)
+```
+(At Saltmere's charter stone, a royal herald in Queen Maelis's green-and-gold nails a fresh parchment: "BY ROYAL DECREE — SALTMERE FREE PORT HELD LIABLE FOR THE HOLLOW OUTRAGE.")
+(Dorian strolls up, smiles dazzlingly at the herald, and tears the decree cleanly down the middle.)
+[portrait: DORIAN, smug] Tell Her Majesty her grammar was atrocious.
+[portrait: JUNO, happy] North Gate's open! Briarwick's just up the Weavers' Road—and I have silk-moth eggs for Uncle Rowan!
+(Set V102 = 3. North Gate opens to the Grey Saltings!)
+```
+
+### Chapter 2 Sidequest Hooks (`story/16_SIDEQUESTS_AND_BONDS.md`)
+- **`EL_LAST_PLANK`:** Help Saltmere's aging shipwright salvage seasoned driftwood off Lacecliff Walk.
+- **`EL_TIDE_POOL_FEUD`:** Settle a comic territorial turf war between rival Krabby and Clauncher pools.
+- **`EL_LANTERNS`:** Relight Saltmere's harbour beacon lanterns dimmed by prankster Chinchou.
+- **`EL_PAINT_LOFT`:** Gather natural cliff-ochre and berry pigments for the Playhouse Smeargle set-painters.
+- **`EL_SOUND_OF_SALTMERE`:** Record three harbor melodies for a deaf-in-one-ear composer on the Promenade.
+- **`EL_GLASS_FOAL`:** Calm a startled Ponyta spooked by a glass-chiming salt drift on Marram Down.
+- **`EL_SAND_CROWN`:** Solve the children's Sandygast castle riddle on Saltmere Beach.
+- **`ZE_FIELD_SURVEY`:** Assist a nervous Zenith graduate logging Blank Plate vs. Beach field readings.
+- **`CR_OCTAVE` (Start):** Begin Vesper Lindqvist's 8-kingdom **Eevee Octave** questline backstage at Lantern Theatre.
+- **`CB_JUNO_KESTREL_1` (*Two Seats on the Breakwater*):** Optional twilight hangout mediating Juno and Kestrel's first honest clash beneath the harbor lanterns (`+1 Juno, +1 Kestrel`).
+- **`PD_MIMIKYU_CURTAIN`:** Return to Thistledown Manor with Dorian's scrap velvet to sew a stage cloak for the applause-hungry `Mimikyu` (*Pokédex: desperate to be loved*) — rewards `SPELLTAG` & plants Celestine's Ch18 theme!

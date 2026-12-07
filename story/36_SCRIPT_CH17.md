@@ -1,595 +1,312 @@
-# Script: Chapter 17 — "The Drowned Crown" (the Drowned Road; Underveil after the Purge; Nyx and Gym 16; Nadir's independence; the Archive branch; the dive into Aurelia; the Sun Court; Voss; Brann's confession. END OF ACT IV)
+# Script: Chapter 17 — "The Drowned Crown" (Underveil After the Raid, Gym 16 Nyx Calloway, Drowned Aurelia Sun Court, Legend Plate Named, Voss & Project NULL Silvally · END OF ACT IV)
 
-> **Final playable script** for Chapter 17, the last chapter of Act IV.
-> - **Maps:** the Drowned Road (832 the Brink, 820 the Hanging Stair, 821 the Drownings, 822 Under the Drownings), Underveil (420–433: the Lantern Tiers 420, the Moon Market 423, the Sump Docks 424, the Barons' Stair 425, and Gym 16 430–434), Midstair (830), and Aurelia below: the Drowned Spires (824), the Air Halls (825), and the Gilded Throne Vault with the Sun Court (826). Optional: Ironbloom (828). Branch: the Accord Archive (838).
-> - **Status:** none of these is built. The list at the end is what to build from.
-> - **Order:** follows `story/35_SCRIPT_CH16.md`. Act V's Chapter 18 ("The Gloaming") follows.
-> - **Sources:**
->   - Story: 07_ACT_IV Ch17; 03_CAST (Nyx, Sahar, Edda, Rook, Voss, Kroll, Quent, Ysolde, Brann, Mother Gutter, Valen); 09_MYSTERIES (#1, #5, #6, #11, #15, #20, #24); 10_CHOICES_ENDINGS; 15_COMEDY Ch17 "The Price".
->   - Keys: NARRATIVE_KEYS (`:ch17_nyx`, `:ch17_voss_offer`, `NYX_BARGAIN_TAKEN`, `VOSS_FEIGNED`/`VOSS_ACCEPTED`, `CONCORD_OPEN`, `KROLL_EXPOSED_CH13`, `GO_INTO_THE_LINE`, `GO_THE_THRONE`).
->   - Design: GYM_PUZZLES Gym 16; WALKTHROUGH Ch17; CAMEOS §6 "Deliverer"; `design/CHAPTER_BEATS.md`; `design/DENSITY_STANDARD.md`; `design/POKEMON_AVAILABILITY.md` §4 (the no-legendaries rule).
->   - Quests: the Trials quests `NA_DOGS_OF_THE_MOON_MARKET` and `NA_MOTHER_GUTTERS_LEDGER` (titles as catalogued), and `ZE_LETTERS_DOWN` (delivery).
+> **Final playable script** for Chapter 17, closing **Act IV — The Drowned Crown** (2026-12-07 Story Reboot).
+> **Scope:** **Midstair** (`830`), **The Brink** (`832`, `:STORMFRONT`), **The Hanging Stair** (`820`, `:SCRAPYARD`), **The Drownings** (`821`, `:WATER_SURFACE`) & **Under the Drownings** (`822`, Dive), **Underveil** (`420–425` Lantern Tiers, Moon Market, Sump Docks, Barons' Stair), **Gym 16 — Nyx Calloway** (`430–434` Hall of Whispers, `:NEW_MOON` Double Battle), **Accord Archive Branch** (`838`), **Drowned Aurelia** (`824` Drowned Spires, `825` Air Halls, `826` Sun Court), and optional **Ironbloom** (`828`, `:BLEED`).
+> **Player Level Cap:** **`86`** (beating Gym 16 Nyx Calloway awards the **Umbra Seal** and unlocks **Act V Cap `88`**!).
+> **Past-Cap Law (Act IV — Standard Story Mode ONLY):** Every major trainer fields **6 Pokémon**. Key story battles exceed your player cap (`86`): **Terrace Warden Gilder-Automaton (`Lv 86–87`)**, **Sun Court Rear-Guard Admin Kroll or Quent (`Lv 88–89` vs. Cap `86`!, Full 6-Mon)**, and optional cameo **Amaria & Titania (`Lv 88`)**!
+> **100% Pokémon-World Soul (CRITICAL):** Strictly Pokémon, Moves, Synchro-Collars, and Plate/Lattice tech throughout! On the Barons' Stair (`425`), rebuilt **`GO_INTO_THE_LINE`** features Meridian's iron **`Bastiodon`** shield-wall backed by **collar-overclocked `Magnezone` & `Inteleon`** locking `Flash Cannon` / `Snipe Shot` onto the gap — triggering an involuntary collar-reflex beam if you force the crowd forward (*"They didn't choose. The collar did."*).
+> **Sources:** `07_ACT_IV.md`, `03_CAST.md`, `09_MYSTERIES_FORESHADOWING.md`, `10_CHOICES_ENDINGS.md` (`:ch17_nyx`, `:ch17_voss_offer`, `GO_INTO_THE_LINE`, `GO_THE_THRONE`), `15_COMEDY.md` (Ch17 `"The Price"` + Strict No-Jokes Zones at Barricades & Sun Court), `16_SIDEQUESTS_AND_BONDS.md` (`NA_MOON_MARKET_DOGS`, `NA_GUTTER_DEBTS`, `AS_FORGE_REMEMBERS`, `AS_OLD_CINDER`, `AS_BRAZIER_WRIT`, `OS_TYRANT_HEART`, `SQ_AMARIA_TITANIA`, `SQ_ZARA_UNDERVEIL`, `CB_ODESSA_NYX_2`).
 
 ## Conventions
-As in the earlier scripts.
-- **Portrait cast:** Nyx, Sahar, Edda, Rook, Voss, Kroll *or* Quent, Ysolde, Brann, Mother Gutter, Rowan (if `ROWAN_ALIVE`; he came down with the Hollow), and the PC (one authored line, at the cradle).
-- **Plain:** the courier, the barricade fighters, the Sump Barons, the Directorate line, the Meridian salvage crew, Amaria and Titania (cameo; `[name: …]`), and every trainer.
-- **Gym 16** is a double: `Prismfall.gym_battle(16, double: true)` (illusions on both sides; GYM_PUZZLES).
-- **The Sun Court admin:** `TrainerBattle.start(:MERIDIAN_KROLL, "Sabine", 1)`, or `TrainerBattle.start(:MERIDIAN_QUENT, "Percival", 2)` if `KROLL_EXPOSED_CH13`. Both are on `:CAVE`.
-- **No legendary joins the party** in this chapter (POKEMON_AVAILABILITY §4).
-
-**Counter:** V138 **CH17_STEP** (new; design/FLAGS.md):
-| Value | Meaning |
-|---|---|
-| 0 | the Drowned Road |
-| 1 | Underveil's barricades |
-| 2 | Nyx in the Moon Market |
-| 3 | independence (S149) |
-| 4 | Gym 16 won |
-| 5 | Nyx's bargain and confession |
-| 6 | the Archive (branch; skipped otherwise) |
-| 7 | the dive |
-| 8 | the Sun Court: the cradle (S148) |
-| 9 | Voss's offer |
-| 10 | the cradle taken (S147) |
-| 11 | Ysolde's lanterns |
-| 12 | Brann's confession |
-| 13 | the docks: END OF ACT IV (V101 = 5; V102 = 18) |
-
-**State set here:**
-- **Switches:** S147 CH17_AURELIA_DONE, S148 CH17_SHARD_NAMED, S149 CH17_NADIR_INDEPENDENT.
-- **Variables:** V111 NADIR_STATE = 3 (independent).
-- **Keys:** `:ch17_nyx`, `:ch17_voss_offer`.
-- **Game overs:** `GO_INTO_THE_LINE`, `GO_THE_THRONE`.
-- **Key Items:** ARENA SCHEMATICS (on `:trade`), MAREN'S HYMN PAGE (Archive branch).
-
-## The chapter's key events (design/CHAPTER_BEATS.md)
-1. **Aurelia: "You're the missing piece."**
-   - **What happens:** the Sun Court murals tell the real Prismfall. At the keystone cradle your chest glows with eighteen colours. Nyx: **"Oh. Oh, darling. You're the missing piece."** Sahar reads: *"Here rests the One that is every color and none."* You carry a splinter of the Legend Plate.
-   - **Build-up:** the whole game. The NULL scan, the badge case's chords, the Ring that sings, the Mindscape, the Cathedral echo, UNIMPRINTED-01.
-   - **Consequence:** S148. Dialogue swaps everywhere, and the shard has a name.
-2. **Voss names himself.**
-   - **What happens:** House Aurel ("We changed the name and kept the grudge"). He owns AF 290 ("My array. My dials.") and the Lowlight ("I made those twelve *mean* something"), and makes his offer (`:ch17_voss_offer`).
-   - **Consequence:** the Act V finale's opening beat, and the Concord Dawn path.
-
-## Density (design/DENSITY_STANDARD.md; agents build from this section)
-| Item | This chapter |
-|---|---|
-| Story/boss/rival fights (≥4) | **Gym 16 Nyx** (double) · **Kroll or Quent** (Sun Court) · **the barricade** (PC + Mother Gutter vs a Directorate pair) · **the Drowned Spires guardian** (a Gilder-machine Golurk, trainer-boss) (all critical) · optional: **Amaria + Titania** ("Deliverer"), Mother Gutter's ledger fight |
-| Route/gym/dungeon trainers (12–20) | 17 (roster at the end): the Brink 2, the Hanging Stair 3, the Drownings 3, Under the Drownings 2, Ironbloom 1, Gym 16 6 (GYM_PUZZLES) |
-| EventMons (≥3) | **Morpeko "Market Day"** (gift, a Moon Market vendor) · **Relicanth "Old Gilder"** (static, the Drowned Spires, chained to a Gilder pillar) · **Klefki "Doorkeeper"** (static, the Calloway door in the Air Halls) |
-| Hangouts (2–4) | Nyx in the Moon Market · Sahar on the dive barge · Edda at the Sump Docks · Ysolde on the lantern stair (after V138 >= 11) |
-| Glassfall Slivers (4–6) | 5: the Brink's cairn, the Hanging Stair's scrap-tower, under a Moon Market stall (for a price), Under the Drownings' seabed, the heart of Ironbloom |
-| Trials quests (≥3) | `ZE_LETTERS_DOWN` (delivery) · "Dogs of the Moon Market" · "Mother Gutter's Ledger" · the "Deliverer" cameo (CAMEOS §6) |
-| Badge overlay | Badge 16: `encounters_badgetiers.txt` tier for 820, 821, 822, 824 |
-
-**No jokes** from the barricade (V138 0 → 1) until Nyx's "The Price" (V138 3), and none from the cradle (V138 7 → 8) to Brann's confession. Edda's last line on the docks isn't a joke.
+- **Portrait Cast (Multi-Expression `CAST`):** Nyx, Odessa, Sahar, Edda, Rook, Voss, Kroll (or Quent), Ysolde, Brann, Rowan (if `ROWAN_ALIVE`), plus 1-portrait side cast: Mother Gutter (`GUTTER`), and PC (`\pf[PLAYER,...]` at the Legend Plate cradle).
+- **Plain `[name: X]`:** Nyx's Courier, Barricade Protestors, Shield-Captain, Sump Barons, Salvage Crew, Amaria & Titania (optional cameo), Zara (optional cameo), route/gym trainers.
+- **Gym 16 Call:** `Prismfall.gym_battle(pfm_gym(:LEADER_NYX), double: true)` on `:NEW_MOON` (Full 6-Mon Shadow-Broker Double Battle, Cap `86`).
+- **Sun Court Admin Call:** `TrainerBattle.start(:MERIDIAN_KROLL, "Sabine", 1)` — or `TrainerBattle.start(:MERIDIAN_QUENT, "Percival", 2)` if `KROLL_EXPOSED_CH13` — Past-Cap `Lv 88–89`, Full 6-Mon on `:CAVE`.
+- **Counter `V138` (`CH17_STEP`):** `0` Drowned Road · `1` Underveil Barricades (`GO_INTO_THE_LINE`) · `2` Nyx in Moon Market · `3` Nadir Independence (`S149`) · `4` Gym 16 Won (`Umbra Seal`, Cap `88`) · `5` Nyx's Bargain & Confession · `6` Accord Archive Branch (if eligible) · `7` Dive into Aurelia · `8` Sun Court: Legend Plate Named (`S148`) · `9` Voss & Project NULL (`Silvally`, `:ch17_voss_offer`) · `10` Admin Battle & Cradle Taken (`S147`) · `11` Ysolde's 41 Lanterns · `12` Brann's Dawn Confession · `13` Docks Close: END OF ACT IV (`V101 = 5`, `V102 = 18`).
+- **State Set Here:** `S147 CH17_AURELIA_DONE`, `S148 CH17_SHARD_NAMED`, `S149 CH17_NADIR_INDEPENDENT`, `V111 NADIR_STATE = 3`. Keys: `:ch17_nyx`, `:ch17_voss_offer`. Game Overs: `GO_INTO_THE_LINE`, `GO_THE_THRONE`. Key Items: `ARENA SCHEMATICS` (`:trade`), `MAREN'S HYMN PAGE` (Archive).
+- **Strict No-Jokes Zones:** At Underveil's Barricades (`V138 0 → 1`) through Nadir Independence (`V138 3`), and from Drowned Aurelia's Sun Court (`V138 7 → 8`) all the way through Brann's confession and Act IV's close!
 
 ---
 
 # CHAPTER 17 — "The Drowned Crown"
 
-**Chapter start:** V102 = 17, V138 = 0. Dawn. The supply-lift sets the PC and Rook down at Midstair (830), on the plateau's rim. Quest log: "Eighteen Roads": *Down into Nadir. The Underveil is burning. Gym 16.*
-
-## Midstair (830) and the Brink (832, `:STORMFRONT`)
-Midstair: a scaffold of stalled lift-cages. The union's strike banner hangs torn. Directorate traffic only. Rook, at the cage: "I'm going back up. If I'm holding the footage I've got to be smiling on a screen by nine. If I leaked it — I've got nowhere to be. I'll go anyway. Somebody should be up there who saw this." *(He leaves on both branches; he's next on screen at the Festival.)*
-- The Brink: the plateau's south-east lip, wind like a wall. To the south, the Drownings, the drained coast, mud flats to the horizon where the Sump used to be. In the mud, the tops of drowned towers: Aurelia's highest spires, which are Underveil.
-- **Glassfall Sliver** in the cairn at the lip.
-Trainers (Lv 70): a bird keeper, an ace trainer.
-
-## Map 820 — the Hanging Stair (`:SCRAPYARD`)
-A stair of scrap, chain and old lift-shafts bolted down the cliff. Refugees climbing *up* it with bundles, against the PC going down.
-- A woman with a child on her back: "Don't go down. There's nothing down there but smoke and Nyx's people."
-- **Glassfall Sliver** at the top of a scrap-tower (a climb puzzle of three chain-ladders).
-Trainers (Lv 70–71): a worker, a punk, a Hollow runner going down with medicine.
-
-## Map 821 — the Drownings (`:WATER_SURFACE`) and 822 Under the Drownings (Dive)
-The drained south coast: mud, stranded boats, kelp drying in heaps, puddle-lakes. Fish-gutting sheds lean on stilts that used to stand in water. The tide-line is a hundred yards out and still going back.
-- A mudlark: "Sump went in a night. Fault pulled the plug. Everything the Barons ever dropped in it's lying out here. Guns. Bones. A piano. I'm keeping the piano."
-- **Under the Drownings (822):** the shallows where it's still deep enough to Dive. Kelp, old hulls, Relicanth. **Glassfall Sliver** on the seabed by a sunken barge.
-- The **Accord Archive**'s sealed Coastwatch door is in the cliff here (the branch; see below).
-Trainers (Lv 71): 821: a fisher, a swimmer (in the puddle-lakes), a mudlark *(Ruin Maniac)*. 822: 2 divers *(Swimmers)*.
-
-## Underveil: **the barricades** (autorun at the Lantern Tiers gate, 420, V138 == 0 → 1)
-```
-(Underveil. A city of lanterns built in the upper towers of drowned Aurelia, in permanent night under the Dread Plate. This morning: smoke. Broken lanterns in the gutters. Directorate barricades of lift-cage grilles across the stairs.)
-(Bodies under sheets along the Tier wall. A lot of them. People sitting next to them.)
-(At the first barricade, a vast Muk fills the stair like a wall of tar. On top of the barricade, a fat old woman in a waxed coat with a ledger under one arm: Mother Gutter.)
-[portrait: GUTTER, angry] Topsider! You're the ferry one. Good. Get up here.
-[name: Mother Gutter] We've got a line coming and I've got one Muk.
-```
-**The barricade fight** (critical): PC + Mother Gutter vs a Directorate pair.
-```
-Script: pbRegisterPartner(:SUMP_BARON, "Mother Gutter", 17)
-BATTLE: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Mallory", :MERIDIAN_DIRECTORATE, "Kade") — tag double; `:CORROSIVE_MIRE` (the Sump's mud); Lv 71–72.
-(LOSE: whiteout to 421; the barricade restarts.)
-[portrait: GUTTER, neutral] (the Muk oozing back over the stair) Held. For now. They'll come back with the line.
-```
-### ☠ **`GO_INTO_THE_LINE` "Into the Line"** (at the second barricade, 425, after the fight; V138 0 → 1)
-```
-(Down the Barons' Stair: a Directorate line, shields locked, advancing on a crowd of unarmed Nadir protestors with lanterns and bedsheets painted with the names of the dead.)
-(Played, not printed: the shield wall and the lantern crowd stand on the stair, an aisle between the lanterns. Walking to the front of the crowd is the first step. Three shield-bangs; the wall comes on a pace.)
-[name: Courier] (Nyx's, a boy with a moon earring, grabbing your sleeve) Not you. You're the one thing they want alive.
-[name: Courier] Don't make them choose.
-> Stay back.
-> Pull free.
-  (You step into the gap. The wall closes up on its captain.)
-  WARNING: There are rifles behind the shield wall. They are pointed at the gap you are standing in.
-  [name: Courier] NOT YOU! Nyx said!
-  > Go back.
-  > Stand between them.
-    [name: Shield-Captain] Hold! ...That's the asset. Shields only. Take it alive.
-    Battle (it may be lost): TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Renn", :MERIDIAN_DIRECTORATE, "Bray")
-    (Win or lose: the crowd surges up behind you. The wall has nowhere to go.)
-    [name: Shield-Captain] Hold fire! Second rank, HOLD—
-    (Black. One rifle. Two seconds of nothing.)
-    Script: Prismfall.game_over(:GO_INTO_THE_LINE)
-(Stay back / Go back:) (The line stops a yard short of the lanterns. Nobody knows why. Then a bell rings from the Bell Tower of Aurel, once, and the line steps back. Somebody up there has a lot of people with lanterns.)
-V138 = 1.
-```
-*(NARRATIVE_KEYS §9 epitaph: "They didn't choose. The bullet did. Meridian called it a tragic accident, and meant it." Rebuilt on 2026-12-06 to the six pillars: it was three bare prompts. The fight is against the line only: the lantern crowd is unarmed.)*
-
-## The Moon Market: **Nyx** (touch, the stall with no goods, 423, V138 == 1 → 2)
-```
-(The Moon Market: a cavern-street of stalls selling things that aren't there: secrets, names, the way into places. Half the stalls are shut today. The ones that are open are selling bandages.)
-(At a stall with no goods at all, in silk with soot on it, a crescent-moon earring, sleeves rolled to the elbow and blood on them that isn't hers: Nyx Calloway.)
-[portrait: NYX, neutral] Sweetheart. You came down. Everyone else went up.
-[name: Nyx] I've been carrying bodies since midnight. Forty-one.
-[name: Nyx] I've been counting, the way that ice-woman counts.
-[name: Nyx] It doesn't help. I thought it might.
-[portrait: NYX, angry] Underveil isn't on the Accord's maps, sweetheart.
-[name: Nyx] That's the point of Underveil.
-[name: Nyx] Apparently it's also why nobody comes when they shoot us.
-(She wipes her hands on a cloth, slowly, one finger at a time.)
-[portrait: NYX, neutral] This afternoon we're doing something stupid. Come and watch.
-[name: Nyx] You'll like it. Everyone likes stupid when it's brave.
-V138 = 2.
-```
-- **Hangout, Nyx in the Moon Market** (from V138 >= 2): *Secrets for Sale.* Each visit sells one rumour for money or for a secret of the PC's (Codex lore; the "secret" options are jokes until S148). After the Purge, she sells nothing for money.
-- **`ZE_LETTERS_DOWN` delivery:** the letters carried from Cogsworth (Ch16) go to five doors on the Lantern Tiers. The last is "Mum, Underveil, the green door". The green door is open and the house is empty. A neighbour: "She went to the barricade with a frying pan. She's fine. She's at the barricade. With a frying pan." The PC gives the letter to the neighbour. Reward as catalogued.
-- **"Dogs of the Moon Market"** and **"Mother Gutter's Ledger"** open (as catalogued; Mother Gutter's has her fight: `SUMP_BARON` Mother Gutter, Lv 73, Muk-line).
-- **Gift: Morpeko "Market Day"** (Lv 45, Hunger Switch) from a vendor whose stall burned: "It eats when it's scared. It's been eating since midnight. Take it somewhere quieter. Is anywhere quieter?"
-
-## The Moon Market steps: **independence** (autorun at 15:00, V138 == 2 → 3)
-```
-(The Moon Market steps. Every Sump Baron in Nadir, in their best coats, some of them bandaged. A crowd that fills the cavern-street to the walls, lanterns held up.)
-(Nyx at the top of the steps, a sheet of paper in one hand, not reading from it.)
-[portrait: NYX, neutral] Zenith says we're lawless. Fine. Then we'll have our own law.
-[name: Nyx] From this hour, Nadir is no part of Zenith.
-[name: Nyx] Not its Sump, not its slag, not its lifts, not its Directorate.
-[name: Nyx] We are the Undercity, and the Undercity is independent.
-[portrait: NYX, smug] It means nothing. No crown will recognise it.
-[name: Nyx] The Accord won't read it. We know.
-[portrait: NYX, angry] Say it anyway.
-(The cavern says it back. It doesn't mean anything. It's the loudest sound you've ever heard.)
-Switch S149 CH17_NADIR_INDEPENDENT = ON. Variable V111 NADIR_STATE = 3. V138 = 3.
-```
-- **Comedy scene Ch17, "The Price"** (15_COMEDY as written) is available at Nyx's stall from here until Gym 16. It's the chapter's first joke since the barricade, and it lands because of that.
-
-## Gym 16 — the Hall of Whispers (430–434, `:NEW_MOON`)
-As written in GYM_PUZZLES Gym 16:
-| Map | Room | Role |
-|---|---|---|
-| 430 | Vestibule | teach: sight in the dark |
-| 431 | Gallery of Shadows | twist |
-| 432 | the Vault | combine: "knowledge moves the walls" |
-| 433 | the arena | — |
-| 434 | the Ledger | Mastery, optional |
-
-Gym trainers (6): Burglar ×2, Gambler, Rocker, Hollow Defector, Informant (Lv 71–74).
-
-### 433 — the Warden Arena (double; illusions on both sides)
-```
-[portrait: NYX, smug] Everything has a price, sweetheart. Yours just went up.
-[portrait: NYX, neutral] Nothing on my field is what it looks like.
-[name: Nyx] Neither am I. Neither are you, I suspect.
-[name: Nyx] Let's find out which of us is better at it.
-BATTLE: Prismfall.gym_battle(16, double: true)
-```
-- **Mid-battle (Zoroark's illusion breaks):** "Oh, look. The mask comes off. It always does." `[bubble: NYX, smug, sparkle]`
-- **Win:**
-```
-[portrait: NYX, neutral] (laughing, tired, a hand over her eyes) Paid in full.
-RECEIVE: the VEIL BADGE (badge 16). RECEIVE: TM79 DARK PULSE.
-V138 = 4.
-```
-*(The badge name is a proposal: the **Veil Badge**. The VS plate reads SHADOW BROKER above NYX.)*
-
-## After the gym: **Nyx's bargain and confession** (touch, Nyx at the Ledger door, V138 == 4 → 5)
-```
-[portrait: NYX, neutral] Business. I have something you want.
-[name: Nyx] Meridian's install plans for the new Festival arena.
-[name: Nyx] Every cable, every lock, every room under the stands.
-[name: Nyx] Somebody at Strade sold them to me last month, which tells you what Strade thinks of its future.
-[portrait: NYX, smug] The price is a secret. Yours. The real one.
-[name: Nyx] The one you don't know yet, sweetheart, but you will by tonight. I want to know it first.
-```
-```
-> Trade your secret. (trade)
-  Script: pf_choose(:ch17_nyx, :trade)
-  [portrait: NYX, happy] Lovely. I'll collect when you have it. You'll know when.
-  (She gives you a roll of oilcloth.)
-  RECEIVE: ARENA SCHEMATICS (Key Item).
-  [portrait: NYX, neutral] Don't look so worried.
-  [name: Nyx] I only sell secrets to people who deserve them.
-  [name: Nyx] I've never once sold one to someone who didn't.
-  (A pause.)
-  [name: Nyx] I've never once *not* sold one.
-> Refuse. (refuse)
-  Script: pf_choose(:ch17_nyx, :refuse)
-  [portrait: NYX, deadpan] (a shrug) Then I'll help anyway, badly, at the worst possible moment, and it'll cost me something. That's how it goes with people I like.
-  [name: Nyx] Off you go.
-```
-*(NARRATIVE_KEYS: `:trade` NYX+4 → `NYX_PRECISE` (Ch21: she cuts Meridian's comms precisely); `:refuse` NYX−2 (Ch21: she helps sloppily and is injured).)*
-```
-(As you turn to go, she says it, not to you, to the Ledger door.)
-[portrait: NYX, sad] Two years ago I sold Voss the way into the Sun Court.
-[name: Nyx] It's my family's door.
-[name: Nyx] The Calloways have kept that door shut for three hundred years.
-[name: Nyx] Not a lock. Just us, not telling.
-[name: Nyx] I told myself it was just a door.
-[name: Nyx] Everything's just a door, if you're selling it.
-(A beat.)
-[name: Nyx] I'm the one who opened it.
-V138 = 5.
-```
-
-## Branch: **the Accord Archive** (838, `:MINDSCAPE`; only if `standing(:ACCORD) >= 4`; the Coastwatch door on the Drownings, V138 == 5 → 6)
-```
-(A sealed Coastwatch vault in the cliff of the Drownings, dry for the first time in three hundred years. Inside: shelves of oilskin cases. At a reading-desk, by a lamp, waiting for you: a big man in a smith's leather apron over a Warden's coat. Brann Holloway.)
-[portrait: BRANN, neutral] Ilsa said you'd be along, if you were the sort to be let in here.
-[name: Brann] You're the sort. Sit.
-[name: Brann] I'll tell you, and then you can hit me if you like.
-```
-**Brann's confession, early and gently** (the same facts as at the docks; this version is softer, and he says it first):
-```
-[portrait: BRANN, sad] The Concordance's Secret Articles. These are the originals.
-[name: Brann] Maren's hand. Read them, or let me read them to you, it's quicker.
-[portrait: BRANN, neutral] The Tuning is real.
-[name: Brann] Every Festival, the Crown sings the Plates into tune, and it costs the one who wears it. It kills Sovereigns. Slowly.
-[name: Brann] That's what the Accord's for. Not peace. Replacement.
-[portrait: BRANN, sad] After the Fracture I reset the Crown's stone.
-[name: Brann] I'm the only man alive who can. I knew it was short.
-[name: Brann] A splinter short. I never asked where the rest went.
-[name: Brann] I made very sure I never asked.
-(He looks at your chest. You haven't told him. He looks anyway.)
-[name: Brann] Valen's arm is crystal to the shoulder.
-[name: Brann] He has weeks. Maybe the Festival.
-[portrait: BRANN, neutral] (taking a page from an oilskin case: old vellum, a song in a cramped hand, the notes written as colours) The Hymn of Return. Maren's own copy.
-[name: Brann] The Hollow have most of it. Nobody has all of it.
-[name: Brann] Now you've got the first page. Keep it dry.
-RECEIVE: MAREN'S HYMN PAGE (Key Item).
-V138 = 6.
-```
-*(09 #5/#11. With the Archive branch done, the docks scene (V138 12) plays its short form. The Secret Articles in the PC's Bag (Ilsa's, Ch13) are the same text, so "Now you know what you've been carrying" is Brann's last line here. Don't name the Legend Plate yet: the cradle comes next.)*
-
-## The dive into Aurelia (from the Sump Docks, 424; touch, Sahar on the barge, V138 >= 5 → 7)
-```
-(The Sump Docks. A dive barge with a Gale Post flag, Edda at the tiller, smoking. On the deck, in a brass-helmeted dive suit with the helmet under her arm and her hair tied up in a scarf: Sahar Ostrand.)
-[portrait: SAHAR, happy] Three hundred years. I've waited my whole *life*.
-(She checks the suit's seals three times.)
-[name: Sahar] Bastian sends his love.
-[name: Sahar] He said "eh?" when I asked if he had a message, so I made one up.
-[portrait: EDDA, neutral] Rules. You go down, you come up.
-[name: Edda] Anybody who doesn't come up, I don't wait for.
-[name: Edda] That's not cruelty, that's tide tables.
-[portrait: SAHAR, sad] And don't touch anything gold. *Anything.* I'm serious.
-[name: Sahar] The Gilders made gold that *wants* things.
-V138 = 7.
-```
-- **Hangouts:** Sahar on the dive barge (from V138 >= 7): *Field Notes*, Aurelian history in her voice, one site per visit. Edda at the Sump Docks: *Tide Tables*, and the smuggler's stock.
-
-### Map 824 — the Drowned Spires (`:UNDERWATER`, Dive)
-Golden terraces under green water. Gilder machines rusted into coral. Statues of the Gilded King, life-size and huge, with their faces chiselled off.
-- **Relicanth "Old Gilder"** (static, Lv 72, Rock Head): chained by the tail to a golden pillar with a Gilder chain, alive, very old. Breaking the chain (interact) frees it. It stays and battles to be caught. *(It's not legendary. It's three hundred years old.)*
-- **The spires' guardian** (critical): a **Gilder-machine Golurk** wakes on a terrace and blocks the throne-vault gate. It's a trainer-boss with no trainer: `TrainerBattle.start(:GILDER_AUTOMATON, "Terrace Warden")`, single, `:UNDERWATER`, Lv 73 (Golurk / Bronzong / Klinklang, all "Gilder-made"). Sahar: "It's still guarding. Three hundred years. Nobody told it." On defeat, it kneels and its eyes go out.
-
-### Map 825 — the Air Halls (`:CAVE`)
-Air pockets inside the flooded palace: dry halls where the sea never got in, smelling of three hundred years. Wild Pokémon at Lv 70–74.
-- **The Calloway door**: a plain iron door in a golden wall, with no handle and no lock, scratched with a crescent moon. It's open. Beyond it is a short dry stair, the way Voss came. A Klefki hangs on the hinge: **Klefki "Doorkeeper"** (static, Lv 72, Prankster). "It's been holding the keys to a door with no lock for three hundred years. It doesn't understand that either."
-
-### Map 826 — the Gilded Throne Vault: **the Sun Court** (V138 == 7 → 8; key event 1)
-```
-(The Sun Court. A round hall, dry, gold from floor to dome. On every wall, murals, gold and lapis and glass, three hundred years old and as bright as yesterday.)
-(Sahar walks along them with her lamp, reading, not breathing.)
-```
-**The murals** (six panels, an interact each; Sahar reads; plain story text):
-1. *The Blight: the fields of Velmora grey, the people starving.*
-2. *The Two Weathers: a red giant and a blue giant under a king with a gold chain, the land torn between flood and drought.* Sahar: "The red one and the blue one. Duneholt's glyphs. Isenmar's sea. It was *him*."
-3. *The Chain: a god of every colour, kneeling, bound in gold, under the same king.*
-4. *The Calling: eighteen figures in Choir white singing, the god listening.*
-5. *The god breaking itself: the colours flying out of it in eighteen directions, a city falling into the sea.*
-6. *A girl in a torn crown, in the wreck of a golden hand, pulling something out of it: a splinter of no colour at all. Princess Maren.*
-
-```
-(In the middle of the throne room: a golden hand, open, palm up, the size of a door. The keystone cradle. Its fingers are broken at the tips, as if something was torn out of them.)
-(You step towards it. Under your collar, the scar goes hot, then cold, then not a temperature at all.)
-[anim: the PC's sprite glows from the chest; the throne room lights up with eighteen faint colours, one after another round the walls, like lamps being lit; a long chord SE]
-(Your chest is glowing through your shirt. The Sun Court is lit in eighteen colours. The cradle's broken fingers are lit too, at the tips, where something used to be.)
-(Behind you, on the stair from the Calloway door, someone breathes in.)
-[portrait: NYX, shocked] (she came down after all, soaking wet, in somebody's borrowed dive suit) Oh.
-[portrait: NYX, sad] Oh, darling. You're the missing piece.
-(Sahar, on her knees at the cradle's base, holding her lamp up to an inscription in old Aurelian, reads it out in a voice that isn't quite working.)
-[portrait: SAHAR, neutral] "Here rests the One that is every color and none."
-[portrait: SAHAR, sad] It's the Legend Plate. The god's heart.
-[name: Sahar] The one that held the other eighteen together.
-(She looks up at you.)
-[name: Sahar] You've got a piece of it. In you.
-[name: Sahar] The piece that's missing from this hand.
-\pf[PLAYER,neutral] (Your fourth authored line.) ...I know. I think I always knew. I just didn't have the word.
-Switch S148 CH17_SHARD_NAMED = ON. V138 = 8.
-```
-*(The first time the game names the shard. S148 drives the dialogue swaps everywhere from here: the NULL scan, Larch's "sums", Brann's "short", the Wardens' Circular. Ilsa's "keep it" line (Ch13) pays off in Ch18. **Nyx collects here on `:trade`:** "...I'll take that secret now. I'm sorry. I'm keeping it anyway." No mechanical change.)*
-
-### ☠ **`GO_THE_THRONE` "The Throne"** (an exploration prompt at the throne, any time while V138 is 8–9)
-```
-(The Gilded King's throne, behind the cradle. Gold. Its armrests are shaped like open hands, palm up.)
-> Sit on the throne? (1st)
-  [portrait: SAHAR, panic] Don't touch anything gold. *Anything*. Please.
-  [name: Sahar] I mean it more than I've ever meant anything.
-  WARNING: The armrests' fingers are twitching.
-  > Sit anyway. (2nd)
-    (Played, not printed: you sit. The golden hands close over your wrists. Along both walls the Gilded King's eyes light, mural by mural. The Sun Court's doors seal. Gold fills the room.)
-    Script: Prismfall.game_over(:GO_THE_THRONE)
-  > Don't.
-> Don't.
-```
-*(Rebuilt on 2026-12-06 to the six pillars: two steps, a `pf_warn` box, the consequence played before the card. It was three bare prompts.)*
-*(NARRATIVE_KEYS §9 epitaph: "You fit perfectly. That was the problem the Gilders were trying to solve.")*
-
-## **Voss in the Sun Court** (autorun as the far wall is cut, V138 == 8 → 9; key event 2)
-```
-(A cutting-torch, white, through the far wall. A Meridian salvage crew in pressure suits steps through the hole into the air pocket. Among them, in a pressure suit with the helmet off under his arm, his hair perfect: Aurelian Voss.)
-[portrait: VOSS, happy] (seeing you, lit up in eighteen colours, delighted) Oh, look at that. Oh, *look* at that.
-[name: Voss] Ten years of telemetry and it's nothing to seeing it in person.
-[portrait: VOSS, neutral] You'll want the story. Everyone does, at the end.
-[name: Voss] Let me tell it properly.
-[name: Voss] House Aurel. My family. We changed the name and kept the grudge.
-[name: Voss] When the Princess broke the chain, my ancestors were the King's engineers.
-[name: Voss] We went up the cliffs with our tools and our notebooks and we waited.
-[name: Voss] I was eight when my grandfather showed me Aurelius's notebooks. I was twenty-two when I realised he was right about everything except the chain.
-[name: Voss] Metal was the wrong material.
-[name: Voss] AF 290. My array. My dials.
-[name: Voss] I was trying to measure the convergence.
-[name: Voss] I didn't know it would break the Crown.
-[name: Voss] I was very sorry about the forty people.
-[portrait: VOSS, happy] I was even sorrier when I understood what I'd learned.
-[portrait: VOSS, neutral] The Lowlight? Twelve people.
-[name: Voss] I've lost more to the Bleed in a quiet week.
-[name: Voss] I made those twelve *mean* something.
-[name: Voss] Gods are absentee landlords.
-[name: Voss] Arceus dropped its furniture on our heads three hundred years ago and never came back.
-[name: Voss] I'm not trying to become a god.
-[name: Voss] I'm trying to make sure we never need one again.
-(He holds out his hand. Not to shake. Open, palm up, like the cradle.)
-[name: Voss] Stand with me at the Festival.
-[name: Voss] When it's done, no child in Velmora will ever be Fixed again.
-[portrait: VOSS, sad] Your mother wilted in exile because of a broken god.
-[name: Voss] I can fix the god.
-```
-*("Your mother" is Ines, who raised the PC in exile and died last winter (03_CAST). Voss knowing about her is the threat.)*
-```
-> Refuse. (refuse)
-  Script: pf_choose(:ch17_voss_offer, :refuse)
-  (You don't take the hand.)
-  [portrait: VOSS, neutral] (lowering it, not offended) Of course. You've only known for five minutes.
-  [name: Voss] I've known for twenty-five years.
-  [name: Voss] I'll ask again when you've caught up.
-> Feign agreement. (feign)
-  Script: pf_choose(:ch17_voss_offer, :feign)
-  (You take the hand. His grip is warm and very steady.)
-  [portrait: VOSS, happy] There. Was that so hard?
-  (He doesn't let go for a second too long.)
-  [name: Voss] I know you might be lying. Everyone's lying, at the start.
-  [name: Voss] Come to the Festival anyway.
-> Accept. (accept)
-  Script: pf_choose(:ch17_voss_offer, :accept)
-  (You take the hand, and you mean it. You can feel that you mean it. So can he.)
-  [portrait: VOSS, sad] (very quietly, for a moment not performing at all) ...Thank you. Nobody's ever said yes before.
-  (Then the smile comes back.)
-  [portrait: VOSS, neutral] Win your badges. We'll talk about the details.
-V138 = 9.
-```
-*(NARRATIVE_KEYS: `:refuse` VOSS−2; `:feign` VOSS+2 → `VOSS_FEIGNED` (he lets you close in the finale; risky with high Meridian Standing and live telemetry); `:accept` VOSS+3 MERIDIAN+3 NYX−2 RES−1 → `VOSS_ACCEPTED` (opens Concord Dawn; `:ch21_hand`).)*
-
-### **Admin battle: Kroll, or Quent** (autorun as the crew rigs the cradle, V138 == 9 → 10)
-```
-(Behind Voss, the salvage crew is fitting cables to the golden hand. A winch on the far side of the hole starts to take up slack.)
-[portrait: VOSS, neutral] I'll leave you with someone. Don't take it personally.
-[name: Voss] They're holding the door, not you.
-[if !KROLL_EXPOSED_CH13]
-  (Out of the crew steps a woman in a pressure suit with a Hollow tattoo on her wrist, half-covered: Sabine Kroll.)
-  [portrait: KROLL, smug] Still nobody knows. Not really.
-  [name: Kroll] You'd be amazed what people won't believe, even on tape.
-  BATTLE: TrainerBattle.start(:MERIDIAN_KROLL, "Sabine", 1) — `:CAVE` (one quake cracks the ceiling, the next brings it down: 1/8 Rock-scaled to all).
-[if KROLL_EXPOSED_CH13]
-  (Out of the crew steps a tall man in a pristine pressure suit, as if a pressure suit could be pristine: Percival Quent.)
-  [portrait: QUENT, happy] Your readings are *astonishing* right now. Do hold still.
-  [name: Quent] Oh, you won't. Very well.
-  BATTLE: TrainerBattle.start(:MERIDIAN_QUENT, "Percival", 2) — `:CAVE`.
-(LOSE: whiteout to 421; the Sun Court restarts at Voss's arrival, the offer kept.)
-(WIN:) (Behind them the cradle is gone: winched out through the hole, the hand closing as it went, broken fingers and all.)
-[portrait: VOSS, neutral] (from the hole, helmet going on, his voice on the suit speaker now) Win your badges. I'll see you at the coronation.
-(A Meridian submarine's lights, outside, in the green water, turning away.)
-Switch S147 CH17_AURELIA_DONE = ON. V138 = 10.
-```
-*(The cradle is the Arbiter Engine's keystone cradle (Ch16's blueprints: "to be recovered from site AURELIA"). It's now Voss's.)*
-
-## Optional: **"Deliverer"** (CAMEOS §6; after Gym 16, before leaving Underveil; Edda's divers' report)
-As in CAMEOS §6: a short underwater maze in the Drowned Spires' lower galleries. Amaria sits in a flooded Gilder hall singing to her Lapras; Titania paces the shallows above. Amaria: "This city isn't dead. It's *waiting*." *(A Ruin Route hint about Aurelius's reflection.)* **Fight:** a double vs Amaria and Titania (Lv ~78, `:WATER_SURFACE`; aces Lapras "Deliverer" and Aegislash). After it, they go home through the Glass. *(Cameo teams per CAMEOS. Cameos are trainers, so the no-legendaries rule doesn't apply.)*
-
-## Optional: **Ironbloom** (828, `:BLEED`)
-Rust that flowers: a flooded Gilder foundry where the iron has grown petals in the Bleed. Wild Pokémon at Lv 71–74. **Glassfall Sliver** at the heart of the biggest rust-flower. Trainer (Lv 73): a scientist cataloguing the flowers ("They're iron. They're also, measurably, alive. I've stopped writing 'impossible' in my notes. I just write 'Tuesday'.").
-
-## Underveil, evening: **Ysolde's lanterns** (autorun on surfacing at the Sump Docks, V138 == 10 → 11)
-```
-(The Moon Market steps, at dusk. All the way up them, a lantern on every step, lit. At the top, with a cart of Gravenmoor lanterns and Nyx's people handing them up the line: Ysolde.)
-[portrait: YSOLDE, neutral] One for each. Forty-one. The Hospice sent them down.
-[name: Ysolde] We're good at this in Gravenmoor. It's the only thing we're good at.
-[portrait: YSOLDE, sad] (lighting the last one, not looking at you) Is he eating? Kestrel. You'd know better than I would.
-(You don't know. You tell her you don't know. She nods, as if that was an answer too.)
-V138 = 11.
-```
-- **Hangout, Ysolde on the lantern stair** (from V138 >= 11).
-
-## The Sump Docks: **Brann** (autorun, V138 == 11 → 12)
-```
-(The Sump Docks, night. A big man sitting on a bollard with his hands between his knees, waiting: Brann Holloway, come from Crownhaven on the night lift.)
-[if made Archive branch]
-  [portrait: BRANN, neutral] You've had it from me once, in the dry.
-  [name: Brann] I'll not make you hear it twice. One thing I didn't say.
-  [portrait: BRANN, sad] I knew it was you. In the Archive. Before the cradle.
-  [name: Brann] I looked at you and I knew where the rest of my stone went.
-  [name: Brann] I should've said.
-[else]
-  [portrait: BRANN, sad] I'll tell you the truth. I should have done it in Cindervault.
-  [name: Brann] I'm a coward about the truth, it turns out.
-  [name: Brann] It's the only thing I'm a coward about.
-  [portrait: BRANN, neutral] The Tuning is real.
-  [name: Brann] Every Festival, the Crown sings the Plates into tune, and it costs the one who wears it. It kills Sovereigns.
-  [portrait: BRANN, sad] After the Fracture I reset the Crown's stone.
-  [name: Brann] I knew it was short. I never asked where the rest went.
-  (He looks at your chest. It's still glowing faintly, under your coat.)
-  [name: Brann] I don't have to ask now.
-[portrait: BRANN, sad] Valen's arm is crystal to the shoulder.
-[name: Brann] He has weeks. Maybe the Festival.
-[portrait: BRANN, neutral] He sent me with a message. Word for word, he said. So: "Win your last two badges. Then come to me, and I'll tell you everything."
-V138 = 12.
-```
-*(09 #11/#24. Brann's forge thread (`AS_FORGE_REMEMBERS`) takes the confession as known from here: "Don't tell me" lands harder.)*
-
-## The Underveil docks: **"Thirty days"** (END OF ACT IV; autorun, V138 == 12 → 13)
-```
-(Night on the docks. Lantern-light. Crates for chairs. Nyx, Sahar wrapped in a blanket, Edda with her pipe, and, if he came down, Rowan, at the edge of the light. [if ROWAN_ALIVE]) (The water black and still where the Sump used to be. Far down in it, faint: eighteen colours, very faint, and then nothing.)
-[portrait: NYX, neutral] (counting on her fingers) Meridian wants you in that arena.
-[name: Nyx] The Accord wants you in that arena.
-[name: Nyx] The Hollow wants you in that arena.
-[name: Nyx] Two kings want you as *their* champion in that arena.
-[portrait: NYX, sad] Thirty days, sweetheart.
-[name: Nyx] Every power in Velmora is waiting for you to walk into one room.
-(Nobody says anything for a while. The lanterns on the steps above burn down one by one.)
-[portrait: EDDA, neutral] (knocking out her pipe on the crate) Then we'd best make sure you walk in on your own feet.
-[anim: fade to black; title card]
-TITLE CARD: END OF ACT IV.
-V138 = 13. Variable V101 STORY_ACT = 5. Variable V102 STORY_CHAPTER = 18.
-CHAPTER CARD: Chapter 18, "Once Upon a Time" (it names ACT V · SOVEREIGN; plays when V102 is set; Cutscenes 020).
-```
-*(Act V opens in Ch18, "The Gloaming". The PC learns the name Ines, Kestrel takes Morwen's Ring (`:ch18_kestrel_ring`), and there's Pecharunt and the full Hymn.)*
+**Chapter start:** `V102 = 17`, `V138 = 0`.
+`CHAPTER CARD: Chapter 17, "The Drowned Crown".`
+**Quest Log ("Eighteen Roads"):** *Descend into Underveil. Nadir is burning. Gym 16 awaits.*
+*(Note: Returning trainers with 15+ Seals can also clear **`AS_FORGE_REMEMBERS`**, **`AS_OLD_CINDER`**, **`AS_BRAZIER_WRIT`** in Ashkaar and **`OS_TYRANT_HEART`** in Ossaria!)*
 
 ---
 
-## Map events needed (Chapter 17)
+## Maps 830, 832, 820, 821, 822 — The Drowned Road
+```
+(Map 830 — Midstair. Torn lift-union banners flap over stalled cages. Rook holds the return button.)
+[portrait: ROOK, sad] I'm heading back topside. If I held the tape, I'm smiling on screen by nine.
+[name: Rook] Even if I leaked it — somebody up there has to remember what this smoke smelled like.
+(He gives your shoulder one tight squeeze and rides back up into Zenith's glare.)
+```
+- **The Brink (`832`, `:STORMFRONT`):** Cliff lip overlooking drained mud-flats where the Sump once stood, exposing drowned Aurelian spires below Underveil; **Glassfall Sliver #1**; 2 trainers (`Lv 81`: Bird Keeper Wren, Ace Trainer Ottoline).
+- **The Hanging Stair (`820`, `:SCRAPYARD`):** Chain-ladders bolted down the cliff as Nadir refugees climb upward past you; **Glassfall Sliver #2** atop scrap-tower; 3 trainers (`Lv 81–82`: Lift-Hand Cobb, Punk Ruin, Hollow Medic Iver).
+- **The Drownings (`821`, `:WATER_SURFACE`) & Under the Drownings (`822`, Dive):** Stranded fishing boats, drying kelp, Coastwatch cliff door to `838` Accord Archive; **Glassfall Sliver #4** on seabed; 5 trainers (`Lv 82–83`).
+  - `[name: Mudlark] Fault pulled the Sump's plug overnight. Ledgers, bones, a piano — keeping the piano.`
 
-None of this chapter's maps is built. **[NEW]** = an event or map not in maps.json. V138 = **CH17_STEP** (design/FLAGS.md). Maps go through the three-pass workflow (design/MAPGEN.md, top).
+---
 
-**830 Midstair** (`:SCRAPYARD`): stalled cages, the torn strike banner; Rook's goodbye (on arrival).
+## Maps 420 & 425 — Underveil Barricades & Rebuilt **`GO_INTO_THE_LINE`** *(STRICT NO-JOKES ZONE! `V138 == 0 → 1`)*
+```
+(Underveil — lantern-lit towers crowning drowned Aurelia beneath the Dread Plate's eternal night. Today the stairs choke with smoke. Shattered lanterns crunch underfoot; forty-one sheeted bodies line the Tier wall.)
+(Across the first stair spreads a towering wall of sludge — a colossal MUK. Perched atop the barricade with a heavy ledger under one arm glares ancient Sump Baron Mother Gutter.)
+[portrait: GUTTER, angry] Topsider! The ferry one! Get up here — I've got one Muk and a whole squad!
+```
+**Barricade Tag Battle (`420`):**
+```
+Script: pbRegisterPartner(:SUMP_BARON, "Mother Gutter", 17)   # Skuntank 83, Toxapex 84, Muk 84
+BATTLE: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Mallory", :MERIDIAN_DIRECTORATE, "Kade")
+# Mallory (Arcanine 84, Corviknight 84, Houndoom 85) + Kade (Magnezone 84, Mabosstiff 84, Kingambit 85) on :CORROSIVE_MIRE.
+(WIN: Mother Gutter's Muk surges forward, pushing the collared Directorate squad back down the landing!)
+[portrait: GUTTER, neutral] Held for now. They'll bring the Bastiodon shield-wall next.
+```
 
-**832 The Brink** (`:STORMFRONT`):
-- wind gusts (screen shake 1, intermittent);
-- the Drownings panorama;
-- **Sliver #1** at the cairn;
-- 2 trainers.
+### Map 425 — Barons' Stair: **Game Over `GO_INTO_THE_LINE`** *(100% POKÉMON-NATIVE! ZERO RIFLES!)*
+```
+(Down the Barons' Stair, a locked wall of Meridian iron BASTIODON marches steadily onto unarmed Nadir citizens carrying paper lanterns and sheets painted with the names of the dead.)
+(Directly behind the iron Bastiodon wall hums a second rank of collar-overclocked MAGNEZONE and INTELEON, red Synchro-Collars pulsing as their sights lock onto the open aisle!)
+(Nyx's young courier with a crescent earring catches your sleeve tightly.)
+[name: Courier] Not you! You're the one thing they want alive — don't force the gap!
+> Stay back beside the lanterns.
+  (You hold fast. One pace short of the lanterns, the great Bell Tower of Aurel tolls ONCE through the cavern. Behind the Directorate line, hundreds of fresh lanterns ignite on every upper balcony — and the Bastiodon wall halts and steps back.)
+> Pull free and step into the gap!
+  (You break free into the empty aisle. Behind the Bastiodon wall, red Synchro-Collar lamps shriek louder!)
+  WARNING: Collar-overclocked Magnezone and Inteleon are locked onto the gap with Flash Cannon and Snipe Shot!
+  [name: Courier] NOT YOU! Nyx ordered—!
+  > Step back! -> (Rejoins safe branch: Bell Tower of Aurel tolls once and halts the wall!)
+  > Stand between them and force the gap open!
+    [name: Shield-Captain] Hold! That's the Unimprinted asset! Shields only — take them alive!
+    BATTLE (may be lost): TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Renn", :MERIDIAN_DIRECTORATE, "Bray")   # Lv 85–86
+    (Win or lose: the unarmed lantern crowd surges behind you, crushing into the Bastiodon line!)
+    [name: Shield-Captain] Hold! Second rank, cut collar-lock! HOLD—!
+    (A rattled officer's Synchro-Collar spikes wild crimson on pure reflex — one blinding white flash of an overloaded beam — total black!)
+    Script: Prismfall.game_over(:GO_INTO_THE_LINE)
+    # Epitaph: "They didn't choose. The collar did. Meridian called it a tragic accident, and meant it."
+V138 = 1.
+```
 
-**820 The Hanging Stair** (`:SCRAPYARD`):
-- chain-ladders;
-- refugees climbing up (looping move routes);
-- the scrap-tower climb (**Sliver #2**);
-- 3 trainers.
+---
 
-**821 The Drownings** (`:WATER_SURFACE` in the puddle-lakes; mud elsewhere):
-- stranded boats, the mudlark's piano;
-- **the Coastwatch door** to 838 (opens only if `standing(:ACCORD) >= 4`; otherwise a sealed-door message);
-- 3 trainers.
+## Map 423 — Moon Market: **Nyx, Odessa & Nadir Independence** (`V138 == 1 → 3`)
+```
+(Cavern-street of secret-brokers' stalls — half burned, the rest handing out clean gauze. Above the tiers, Odessa's Corviknight drops two crates of Skyreach bandages straight into Nyx's waiting arms!)
+[portrait: ODESSA, smug] You're welcome, shadow-queen. Try not to invoice your own patients.
+[portrait: NYX, deadpan] Three minutes late, Gale. Losing your nerve in the updrafts?
+[portrait: ODESSA, neutral] Next crate's at dusk. Keep your neck whole till then, Nyx.
+(Odessa vaults back onto her skiff-rope into the cavern rafters — hooking CB_ODESSA_NYX_2!)
+(Nyx turns to you, soot on her silk sleeves and blood on her knuckles that isn't hers.)
+[portrait: NYX, neutral] Sweetheart. You came down while everyone else fled up.
+[name: Nyx] Carried bodies since midnight. Forty-one — including Corvin's clinic boy in Mirefen.
+[portrait: NYX, angry] Underveil isn't on Accord maps. That's always been our charm.
+[name: Nyx] Turns out it's also why nobody comes when they turn collared squads loose on us.
+[portrait: NYX, neutral] This afternoon we do something gloriously stupid. Stay and watch.
+V138 = 2.
+```
+- **Sidequest & EventMon Hooks (`420–423`):**
+  - **`CB_ODESSA_NYX_2`:** Coordinate a covert medicine drop between Odessa's storm-skiff and Nyx's Moon Market runners — razor-sharp exes trading insults while quietly risking their lives for each other!
+  - **`ZE_LETTERS_DOWN` Delivery:** Deliver Cogsworth's five commuter letters; the green door stands empty (*"She marched to the barricade with a frying pan — she's fine!"*).
+  - **`NA_MOON_MARKET_DOGS`** & **`NA_GUTTER_DEBTS`** (Mother Gutter spar `Lv 85`).
+  - **`SQ_ZARA_UNDERVEIL`:** Optional cameo encounter in Underveil's lower lantern alley.
+  - **Gift EventMon:** Burned-stall vendor gifts **Morpeko "Market Day"** (`Lv 50`, Hunger Switch); **Glassfall Sliver #3** sold under a stall for one rumor.
 
-**822 Under the Drownings** (Dive):
-- kelp, hulls;
-- **Sliver #4** by the barge;
-- 2 trainers.
+### Moon Market Steps (`423`): **Declaration of Independence** (`V138 == 2 → 3`, `S149`)
+```
+(Every Sump Baron in Nadir stands bandaged behind Nyx before a cavern packed wall-to-wall with lifted lanterns.)
+[portrait: NYX, neutral] Zenith calls us lawless. Fine — then we keep our own law.
+[name: Nyx] From this hour, Nadir owes Zenith nothing. Not lifts, not slag, not Directorate!
+[name: Nyx] We are the Undercity — and the Undercity is independent!
+[portrait: NYX, smug] No crown will sign it. The Accord won't read it. We know.
+[portrait: NYX, angry] Say it anyway!
+(The entire cavern roars it back — louder than thunder!)
+Switch S149 CH17_NADIR_INDEPENDENT = ON. Variable V111 NADIR_STATE = 3. V138 = 3.
+```
 
-**420 Lantern Tiers / 421 Center / 422 Mart:**
-- smoke tint, broken-lantern decor, sheeted bodies along the wall (decor events);
-- **the first barricade** (Mother Gutter; tag battle; V138 0 → 1, via 425);
-- the `ZE_LETTERS_DOWN` doors ×5 (the green door);
-- Mart: Badge-16 stock, Dusk Balls, Black Glasses.
+### Comedy Scene Ch17 — **"The Price"** *(Strictly Between Independence & Gym 16!)*
+*(Verbatim from `15_COMEDY.md` §4!)*
+```
+[portrait: NYX, smug] Everything in the Moon Market has a price, sweetheart. What secret do you crave?
+> Where's the bathroom?
+[bubble: NYX, shocked, shock] ...In three hundred years of Underveil, nobody has ever asked that.
+[portrait: NYX, deadpan] Two hundred pokedollars. Seller's market. You've seen the Sump.
+> I'll hold it.
+[portrait: NYX, happy] *That's* the Nadir spirit.
+```
 
-**423 Moon Market:**
-- the stall with no goods (Nyx: V138 1 → 2; her hangout; "The Price"; the bargain V138 4 → 5);
-- the independence autorun on the steps (V138 2 → 3; a crowd of 30+ lantern events; S149, V111 = 3);
-- the burned stall (**Morpeko "Market Day"** gift);
-- "Dogs of the Moon Market" and "Mother Gutter's Ledger" givers;
-- **Sliver #3** under a stall (sold by a vendor for one rumour);
-- the lantern stair at dusk (Ysolde: V138 10 → 11; 41 lantern events lit in sequence).
+---
 
-**424 Sump Docks:**
-- the dive barge (Sahar: V138 → 7; her hangout);
-- Edda's hangout;
-- Brann on the bollard (V138 11 → 12);
-- **the closing scene** (V138 12 → 13; title card; V101 = 5, V102 = 18).
+## Gym 16 — The Hall of Whispers (`430–434`, `:NEW_MOON` Double Battle · Cap `86`)
+- `430` Vestibule (sight in darkness) · `431` Gallery of Shadows · `432` Vault (knowledge shifts walls) · `433` Arena · `434` The Ledger (optional Mastery: Magical Seed ×2 + Black Glasses).
+- **Gym 16 Trainers (6, Lv 82–85):** Burglar ×2, Gambler, Rocker, Hollow Defector, Informant.
 
-**425 Barons' Stair:**
-- **the second barricade**: the Directorate line advancing (shield-wall events stepping forward on a timer), the protestors with lantern-sheets;
-- **`GO_INTO_THE_LINE`** (the courier, two choices, a WARNING, the doomed fight against Renn and Bray, the rifle);
-- the bell (Bell Tower 426: an SE plus the line stepping back).
+### Map 433 — Warden Nyx Calloway (`Dark`, Double Battle, Full 6-Mon · Cap `86`)
+```
+[portrait: NYX, smug] Everything has a price, sweetheart. Yours just climbed.
+[portrait: NYX, neutral] Nothing on my floor is what it looks like. Neither am I — nor you.
+[name: Nyx] Let's see which of us hides better in the dark.
+BATTLE: Prismfall.gym_battle(pfm_gym(:LEADER_NYX), double: true)
+# LOCKED Full 6-Mon Shadow-Broker Double Team (Cap 86) on :NEW_MOON:
+# Weavile (83) + Honchkrow (83) · Grimmsnarl (84) + Umbreon (84)
+# Tyranitar (85) + Ace: Zoroark (86 — Illusion doubles mind-games!)
+```
+- **Mid-battle (Zoroark's Illusion shatters):** `[bubble: NYX, smug, sparkle] Oh, look — the mask drops. It always does.`
+```
+(WIN:)
+[portrait: NYX, neutral] Paid in full, sweetheart.
+RECEIVE: UMBRA SEAL (Badge 16 — Unlocks Act V Player Level Cap 88!) & TM79 DARK PULSE.
+V138 = 4.
+```
 
-**430–434 Gym 16:** as GYM_PUZZLES; 6 trainers; Nyx double (433); V138 = 4.
+---
 
-**838 Accord Archive** [branch] (`:MINDSCAPE`):
-- oilskin shelves;
-- Brann at the reading desk (V138 5 → 6);
-- MAREN'S HYMN PAGE.
+## Nyx's Ledger Door (`423`): **Bargain & Family Sin** (`V138 == 4 → 5`)
+```
+[portrait: NYX, neutral] Business. I hold Meridian's wiring schematics for Crownhaven's new arena.
+[name: Nyx] Every lock, every cable, every room beneath the stands.
+[portrait: NYX, smug] My price is one secret — yours. The real one you'll learn tonight.
+> Trade your secret for the arena schematics. (trade)
+  Script: pf_choose(:ch17_nyx, :trade)   # sets NYX_BARGAIN_TAKEN (clean comm-cut in Ch21!)
+  [portrait: NYX, happy] Lovely. I'll collect tonight. Take the oilcloth roll.
+  RECEIVE: ARENA SCHEMATICS (Key Item).
+> Refuse the bargain. (refuse)
+  Script: pf_choose(:ch17_nyx, :refuse)
+  [portrait: NYX, deadpan] Fine. Then I'll help sloppily at the worst moment and get myself hurt.
+(As you turn to leave, Nyx speaks quietly to her carved crescent-moon door.)
+[portrait: NYX, sad] House Calloway descended from Princess Maren's Royal Guard.
+[name: Nyx] Three hundred years sworn to keep Drowned Aurelia's door secret.
+[name: Nyx] Two years ago, I sold Aurelian Voss the way in.
+[name: Nyx] Everything feels like "just a door" when you sell doors for a living.
+V138 = 5.
+```
 
-**824 Drowned Spires** (`:UNDERWATER`):
-- terraces, Gilder machines in coral, defaced statues;
-- **Relicanth "Old Gilder"** chained to a pillar (break the chain, then a static battle);
-- **the Terrace Warden** (a Gilder Golurk event that wakes on approach; the `GILDER_AUTOMATON` battle; it kneels on defeat);
-- the "Deliverer" maze (cameo; after Gym 16).
+### Optional Branch — **Map 838 Accord Archive** (`standing(:ACCORD) >= 4`, `V138 == 5 → 6`)
+```
+(Behind the Coastwatch cliff door on 821 sits a dry vault of oilskin cases. Brann Holloway waits at a reading desk.)
+[portrait: BRANN, sad] Maren's original Secret Articles. The Tuning kills Sovereigns slowly.
+[name: Brann] After AF 290 I reset the Crown's stone. Knew it was a splinter short. Never asked.
+[name: Brann] Valen's arm is crystal to the shoulder. Weeks left. Take Maren's first Hymn page.
+RECEIVE: MAREN'S HYMN PAGE (Key Item). V138 = 6.
+```
 
-**825 Air Halls** (`:CAVE`):
-- dry halls;
-- **the Calloway door** (crescent-moon scratch; open);
-- **Klefki "Doorkeeper"** static on the hinge.
+---
 
-**826 Gilded Throne Vault / the Sun Court:**
-- six **mural** interact panels (Sahar reads);
-- **the keystone cradle** (a golden-hand event; the glow sequence: a PC tint and glow overlay, 18 coloured lamp events lit round the walls, a chord SE; S148; V138 7 → 8);
-- **the throne** (`GO_THE_THRONE`: two prompts, a WARNING, the throne closing played out);
-- the far wall cut by a torch (a picture/flash; the salvage crew and Voss enter: V138 8 → 9, the offer);
-- **Kroll or Quent** (by `KROLL_EXPOSED_CH13`; V138 9 → 10; S147);
-- the cradle winched out (a move route through the hole);
-- the submarine lights (a picture).
+## Maps 424, 824, 825 — **The Dive Into Drowned Aurelia** (`V138 >= 5 → 7`)
+```
+(Map 424 — Sump Docks. Captain Edda holds the tiller of a Gale Post dive barge while Sahar Ostrand checks brass helmet seals!)
+[portrait: SAHAR, happy] Three hundred years! I've waited my whole life for this dive!
+[portrait: EDDA, neutral] Rules: go down, come up. Tide tables don't wait for heroes.
+[portrait: SAHAR, sad] And don't touch ANYTHING gold down there. Gilder gold *wants* things.
+V138 = 7.
+```
+- **Drowned Spires (`824`, `:UNDERWATER` Dive):** Submerged golden terraces and defaced statues of King Aurelius. Free ancient static **Relicanth "Old Gilder"** (`Lv 78`, Rock Head). Optional cameo **`SQ_AMARIA_TITANIA` ("Deliverer")** opens in the lower flooded hall after Gym 16 (Double Battle `Lv 88`, Lapras "Deliverer" & Aegislash). Optional side-area **Ironbloom (`828`, `:BLEED`)** holds flowering rust, Scientist Rennick (`Lv 84`), and **Glassfall Sliver #5**.
+- **Critical Guardian (`824` Terrace Gate — Past-Cap `Lv 86–87`!):**
+  ```
+  (A colossal Gilder-forged GOLURK awakens across the vault arch!)
+  [portrait: SAHAR, shocked] Three hundred years underwater — and nobody ever told it to stand down!
+  WARNING: PAST-CAP GUARDIAN! Terrace Warden fields Lv 86–87 Gilder Constructs (Player Cap: 86)!
+  BATTLE: TrainerBattle.start(:GILDER_AUTOMATON, "Terrace Warden")
+  # Bronzong 86, Klinklang 86, Gholdengo 86, Golurk 87 on :UNDERWATER.
+  ```
+- **Air Halls (`825`, `:CAVE`):** Dry vaulted chambers; the unlocked **Calloway Door** scratched with a crescent moon; static **Klefki "Doorkeeper"** (`Lv 78`, Prankster).
 
-**828 Ironbloom** (`:BLEED`):
-- rust-flowers (animated tiles);
-- **Sliver #5**;
-- 1 trainer.
+---
 
-## Trainer roster (Ch17; 17 regular trainers; PBS blocks in 3 versions; ≤ 75)
-| Map | Class (stock type) | Name | Lv | Team idea (field touch) |
-|---|---|---|---|---|
-| 832 | Bird Keeper | Wren-of-the-Brink *(no relation)* | 70 | Corviknight, Kilowattrel, Braviary (Stormfront: Flying and Electric loved) |
-| 832 | Ace Trainer | Ottoline | 70 | Garchomp, Rotom-Wash, Kingambit |
-| 820 | Worker | Lift-hand Cobb | 70 | Copperajah, Machamp, Excadrill |
-| 820 | Punk *(Guitarist)* | Ruin | 71 | Skuntank, Toxtricity, Scrafty |
-| 820 | Hollow Runner *(HOLLOW)* | Medic Iver | 71 | Amoonguss, Gardevoir, Hariyama |
-| 821 | Fisherman | Old Sim | 71 | Gyarados, Barraskewda, Wishiwashi |
-| 821 | Swimmer | Pell-the-Elder *(Cragholm's Pell's grandmother)* | 71 | Lapras, Cramorant, Drednaw |
-| 821 | Mudlark *(Ruin Maniac)* | Garnet | 71 | Quagsire, Golurk, Gastrodon |
-| 822 | Swimmer ×2 | Divers Nell and Ash | 72 | Kingdra, Dhelmise / Lanturn, Barbaracle |
-| 828 | Scientist | Dr. Rennick | 73 | Ferrothorn, Magnezone, Klefki |
-| **Gym 16** | Burglar ×2, Gambler, Rocker, Hollow Defector, Informant | (GYM_PUZZLES) | 71–74 | as GYM_PUZZLES |
+## Map 826 — **THE SUN COURT OF DROWNED AURELIA** *(ACT IV CLIMAX — STRICT NO-JOKES ZONE! `V138 == 7 → 10`)*
+```
+(A vast dry dome of gold, lapis, and 18 dark Plate-lamps ringing an ancient throne. Sahar illuminates six blazing murals: The Blight; The Two Weathers [red titan & blue titan under Aurelius]; The Gilded Chain binding an eighteen-hued god; The Calling; The God Breaking Itself as Aurelia sinks; and Princess Maren pulling one colorless splinter from the shattered golden hand!)
+(Center floor rises an open, door-sized golden hand — the KEYSTONE CRADLE — its fingertips sheared off.)
+(As you step forward, your chest scar ignites blazing colorless light straight through your coat! One by one, ALL EIGHTEEN PLATE-LAMPS ignite around the Sun Court in a rising eighteen-note chord!)
+(Footsteps gasp on the Calloway stair behind you — soaking wet in a borrowed dive suit stands Nyx!)
+[portrait: NYX, shocked] Oh...
+[portrait: NYX, sad] Oh, darling. You're the missing piece.
+(Sahar drops to her knees beside the cradle inscription, voice shaking.)
+[portrait: SAHAR, neutral] "Here rests the One that is every color and none."
+[portrait: SAHAR, sad] The Legend Plate. Arceus's heart. You carry the splinter torn from this hand!
+\pf[PLAYER,neutral] ...I know. I think I always knew. I just didn't have the word.
+Switch S148 CH17_SHARD_NAMED = ON. V138 = 8.
+```
+- **Game Over `GO_THE_THRONE` ("The Throne"):** Approaching the Gilded King's throne behind the cradle prompts Sahar's plea (*"Don't touch anything gold!"*) + `WARNING: The armrests' golden fingers are twitching.` Sitting anyway closes the golden hands over your wrists as the Sun Court seals: `Prismfall.game_over(:GO_THE_THRONE)` *(Epitaph: "You fit perfectly. That was the problem the Gilders were trying to solve.")*.
 
-**Story fights (new PBS unless noted):**
-- `SUMP_BARON` Mother Gutter (trainer type "Sump Baron", **added to PBS**): the partner `[SUMP_BARON,Mother Gutter,17]` (Skuntank "Overdue", Toxapex "Arrears", Muk "Collateral", Lv 71–72; one version) and the ledger fight `[SUMP_BARON,Mother Gutter]` (Alolan Muk "Interest", Toxapex, Skuntank, Muk "Collateral" 73; Hard adds Garbodor "Writeoff").
-- `[MERIDIAN_DIRECTORATE,Mallory]` and `[MERIDIAN_DIRECTORATE,Kade]` (**added**; PBS names without the rank, Lv 71–72, no Bag: Arcanine, Corviknight / Magnezone, Mabosstiff; Hard adds Houndoom / Kingambit). Their play: two Fire attacks burn the Sump's gas off (→ Wasteland).
-- `[GILDER_AUTOMATON,Terrace Warden]` (**added**; trainer type "Gilder Automaton", no sprite: an event-sprite VS; no Bag). Lv 71–73: Bronzong, Klinklang, Golurk with an Elemental Seed (it turns pure Water in the deep); Hard adds Gholdengo "Tithe".
-- Kroll v1 / Quent v2: existing.
-- Gym 16: existing.
+### **Aurelian Voss & Project NULL (`Silvally`) Unveiled** (`V138 == 8 → 9`)
+```
+(White plasma arcs carve open the far vault wall! A Meridian breach-bell docks cleanly into the air hall. Stepping through without armor or weapons comes Aurelian Voss — and pacing quietly at his heel walks a sleek, unmasked synthetic chimera whose blazing silver crest chimes through all eighteen hues of the Plate-lamps: PROJECT NULL — SILVALLY!)
+[portrait: VOSS, happy] Oh, look at that. Ten years of telemetry — nothing compared to seeing it live.
+(Silvally tilts its horned head toward your glowing chest; its RKS crest mirrors your colorless light softly.)
+[portrait: VOSS, neutral] Meet Project NULL. Humanity's synthetic heart — built to mirror Multitype.
+[name: Voss] A bridge so no living Sovereign ever turns to glass holding the Crown again.
+[name: Voss] House Aurel. My bloodline. We changed our name and kept our notebooks.
+[name: Voss] AF 290 was my resonance array. My dials. I didn't mean to crack the Crown —
+[portrait: VOSS, sad] — yet I learned how to end three hundred years of bleeding.
+(He taps his pocket — then points gently at the Meridian Badge Case resting at your hip.)
+[portrait: VOSS, neutral] Every seal you earned mapped your shard's resonance straight to my Engine.
+[name: Voss] You carried my key through eighteen doors. Sixteen down, two to go.
+[name: Voss] Arceus dropped its broken Plates on our heads and never came back.
+(He extends an open hand, palm up like the golden cradle.)
+[portrait: VOSS, sad] Your mother wilted in exile because of a broken god.
+[name: Voss] Stand with me at the Festival — let me fix the god.
+```
+**MAJOR CHOICE `:ch17_voss_offer`**
+```
+> Refuse his hand. (refuse)
+  Script: pf_choose(:ch17_voss_offer, :refuse)
+  [portrait: VOSS, neutral] You've only known five minutes. I've known twenty-five years.
+  [name: Voss] I'll ask again when you've caught up.
+> Feign agreement. (feign)
+  Script: pf_choose(:ch17_voss_offer, :feign)   # sets VOSS_FEIGNED (weakens Silvally's opening sync in Ch21!)
+  [portrait: VOSS, happy] I know you might be lying. Everyone lies at first. Come anyway.
+> Accept — take his hand and mean it. (accept)
+  Script: pf_choose(:ch17_voss_offer, :accept)   # sets VOSS_ACCEPTED (opens Concord Dawn!)
+  [portrait: VOSS, sad] ...Thank you. Nobody has ever said yes before.
+V138 = 9.
+```
 
-**Items owner:**
-- **Key Items:** ARENA SCHEMATICS (`:trade`), MAREN'S HYMN PAGE (Archive).
-- **Badge, TM, Slivers:** the VEIL BADGE (proposed), TM79, Glassfall Slivers #1–5 of the Ch17 allotment.
-- **Mastery (434):** Magical Seed ×2 + Black Glasses.
+### **Rear-Guard Boss Clash — Kroll or Quent** *(Past-Cap `Lv 88–89` vs. Cap `86`! `V138 == 9 → 10`, `S147`)*
+```
+(Behind Voss, salvage winches haul the golden Keystone Cradle steadily toward the breach-bell!)
+[portrait: VOSS, neutral] My associate will hold the door while we lift the cradle.
+[if !KROLL_EXPOSED_CH13]
+  [portrait: KROLL, smug] Still nobody believes you, kid. Even with tape!
+  WARNING: PAST-CAP ADMIN CLASH! Sabine Kroll fields Lv 87–89 Pokémon (Player Cap: 86)!
+  BATTLE: TrainerBattle.start(:MERIDIAN_KROLL, "Sabine", 1)
+  # Full 6-Mon Team on :CAVE: Weavile 87, Drapion 87, Crobat 88, Zoroark 88, Kingambit 88, Mega Absol 89!
+[else]
+  [portrait: QUENT, happy] Your Legend resonance is astonishing! Hold still one second!
+  WARNING: PAST-CAP ADMIN CLASH! Dr. Quent fields Lv 87–89 Pokémon (Player Cap: 86)!
+  BATTLE: TrainerBattle.start(:MERIDIAN_QUENT, "Percival", 2)
+  # Full 6-Mon Team on :CAVE: Electrode 87, Reuniclus 87, Klinklang 88, Magnezone 88, Rotom-Heat 88, Porygon-Z 89!
+(WIN: Through the breach-hole, the golden hand vanishes into green water inside Voss's submersible.)
+[portrait: VOSS, neutral] Win your last two badges. I'll see you at the coronation.
+Switch S147 CH17_AURELIA_DONE = ON. V138 = 10.
+```
 
-**EventMons:** Morpeko "Market Day" (gift, Lv 45), Relicanth "Old Gilder" (static, Lv 72), Klefki "Doorkeeper" (static, Lv 72).
+---
 
-**Portrait requests (art, to Gemini):** **MOTHER GUTTER** (`neutral`, `angry`, `happy`); NYX `sad`; SAHAR `panic`; VOSS in a pressure suit (variant).
+## Maps 423 & 424 — **Ysolde's 41 Lanterns, Brann's Confession & "Thirty Days"** (`V138 == 10 → 13`)
+```
+(Map 423 — Moon Market steps at dusk. Forty-one warm Gravenmoor lanterns glow all the way up the stairs — one for every fallen resident of Nadir, including Wenlow. At the top stands Warden Ysolde lighting the last wick.)
+[portrait: YSOLDE, neutral] Forty-one. One for each. The Hospice sent them down.
+[portrait: YSOLDE, sad] ...Is Kestrel eating? You'd know better than I would.
+(You shake your head gently. Ysolde nods as if that were an answer too.)
+V138 = 11.
+
+(Map 424 — Sump Docks at dawn. Sitting quietly on a mooring bollard with red eyes waits Brann Holloway.)
+[if Archive branch done]
+  [portrait: BRANN, sad] I knew it was your shard in the Archive before the cradle sang. Should've said.
+[else]
+  [portrait: BRANN, sad] Forgive an old coward, kid. The Tuning is real — the Crown kills Sovereigns.
+  [name: Brann] When I reset the stone after AF 290, I knew a splinter was missing. Now I see it.
+[portrait: BRANN, sad] Sovereign Valen's left arm is crystal clear to the shoulder. Weeks left.
+[portrait: BRANN, neutral] His exact words: "Win your last two badges. Then come to me. I'll tell you all."
+V138 = 12.
+
+(Night settles over the Sump Docks. Nyx, Sahar in a wool blanket, Edda with her pipe, and [if ROWAN_ALIVE] Rowan gather on crates above black water where eighteen faint hues fade out far below.)
+[portrait: NYX, neutral] Meridian wants you in that arena. The Accord wants you in that arena.
+[name: Nyx] The Hollow wants you there. Two warring kings want you under their banner.
+[portrait: NYX, sad] Thirty days, sweetheart. Every power in Velmora waits in one room.
+[portrait: EDDA, neutral] Then we'd best make sure you walk in on your own two feet.
+[anim: slow fade to black]
+TITLE CARD: END OF ACT IV — THE DROWNED CROWN.
+V138 = 13. Variable V101 STORY_ACT = 5. Variable V102 STORY_CHAPTER = 18.
+CHAPTER CARD: Chapter 18, "The Hymn of Return" (ACT V · SOVEREIGN — Player Level Cap 88 unlocked!).
+```
+
+---
+
+## Event, Sidequest & Roster Checklist (Chapter 17)
+- **All 9 Sidequests (`16_SIDEQUESTS_AND_BONDS.md`) Hooked:** `NA_MOON_MARKET_DOGS` (`423`), `NA_GUTTER_DEBTS` (`423`), `AS_FORGE_REMEMBERS` (15+ Seals), `AS_OLD_CINDER` (Ashkaar), `AS_BRAZIER_WRIT` (Ashkaar), `OS_TYRANT_HEART` (Ossaria), `SQ_AMARIA_TITANIA` ("Deliverer" cameo, `824`), `SQ_ZARA_UNDERVEIL` (`420/423`), `CB_ODESSA_NYX_2` (`423`) + `ZE_LETTERS_DOWN` delivery (`420`).
+- **Regular Trainers (17, Lv 81–85, Standard Mode):** `832` (2), `820` (3), `821` (3), `822` (2), `828` (1), Gym 16 (6).
+- **Major / Boss Fights (Standard Story Mode, Full 6-Mon / Past-Cap):** Barricade Tag PC + Mother Gutter (`84–85`), Gym 16 Nyx Double (`83–86`, Cap `86`, Ace Zoroark), Terrace Warden Gilder-Automaton (`86–87`), Sun Court Admin Kroll or Quent (`87–89` vs Cap `86`), optional Amaria & Titania cameo (`88`).

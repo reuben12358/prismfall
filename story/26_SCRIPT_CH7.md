@@ -1,461 +1,358 @@
-# Script: Chapter 7 — "The Quiet Ward" (the Leach Road, Mirefen, Gym 6; J2)
+# Script: Chapter 7 — "What the Sand Kept" (The Brass Road, Duneholt, Gym 6 Sahar, Ossuary of Dunes & K3)
 
-> **Final playable script** for Chapter 7. It covers the Leach Road (620 the Marrow Road's east end, 632 the Kneeling Stones, 621 the Leach Canyons with 630 Charwell, 634 Wormwood Lea, 633 the Gutterfall) down into Nadir, then Mirefen (220–223; the Sweet Market), the Weeping Fen 648 (Wick), and the Infirmary gym (230–233, Gym 6). None of these maps is built; the list at the end is what to build from.
-> Follows `story/25_SCRIPT_CH6.md`; conventions of `story/20_SCRIPT_CH0-2.md`.
-> Sources: 05_ACT_II Ch7, 03_CAST (Corvin, Wenlow, Juno, Wick, Sable), 09_MYSTERIES (#2, #19, #20, #21, #26), NARRATIVE_KEYS (`:ch7_ledger`, GO_SWEET_TOOTH), 15_COMEDY (Ch7 "Invoice"; running gag 7; the Nadir bits), GYM_PUZZLES Gym 6, TRIALS_QUESTS (the Gutter Book, Ch7), BALANCE (J2, Corvin), `design/CHAPTER_BEATS.md` (proposal B, approved by the creator 2026-11-21).
-> **The Ward Night is canon** (CHAPTER_BEATS proposal B, approved by the creator 2026-11-21). It replaces 05_ACT_II's old roof scene, where Sable's broadcast was only a cliffhanger.
+> **Final playable script** for Chapter 7 (**Act II — Imprints**, 2026-12-07 Story Reboot).
+> **Scope:** **The Brass Road** (`612` Meridian Mainline, `602` Candle Down, `603` The Highwold, `600` The Brass Dunes, `610` Copperdune, `604/605` Static Tunnels [Flash], `601` The Rib Road, `613` Sunbleach Flats), **Duneholt** (`200–209, 214`, Sahar's Fossil Dig Lab & Aquifer Quarter), **Duneholt Sandstone Arena** (`210–213`, **Gym 6 — Sahar Ostrand**, `:DESERT`), **The Marrow Road** (`620`), **Ossuary of Dunes** (`624/625`, living Unown murals, Strength, `K3`), and **Sinkfield** (`628`, `:BLEED`, `GO_SINKFIELD`).
+> **Player Level Cap:** **`48`** (unlocks **`52`** upon earning Badge 6, the **Dune Seal**).
+> **Past-Cap Law (Act II+):** Drill-Site Clash (`Lv 49–50`), Optional Unown Glyph Swarm (`Lv 50`), and **Rival Clash `K3` Kestrel Vane (`Lv 47–50` vs. Cap `48`, evolved Doublade!)**.
+> **Traveling Crew:** **PC + Juno + Rook** (off-camera in a plain hooded jacket!). **Juno ↔ Kestrel Truce** blossoms at the Ossuary!
+> **Sources:** `00_OVERVIEW.md`, `03_CAST.md`, `05_ACT_II.md`, `09_MYSTERIES_FORESHADOWING.md`, `10_CHOICES_ENDINGS.md` (`:ch7_drillsite`, `:ch7_kestrel_rumor`, `GO_SINKFIELD`), `15_COMEDY.md` (Ch7 `"Lecture, Archaeological"`), `16_SIDEQUESTS_AND_BONDS.md` (`OS_OCTAVE_NOON_BELL`, `OS_KEVIN`, `OS_RIDDLE_CARAVAN`, `OS_TOMB_FREIGHT`, `OS_UNOWN_MURALS`, `CB_JUNO_KESTREL_2`, `PD_RUNERIGUS_SLAB`).
 
 ## Conventions
-As in the earlier scripts. **Portrait cast here:** Juno, Corvin, Wenlow, Wick, Sable (on screen), Mother Gutter (`GUTTER`, one line). **Plain:** Noct and the Octave, Six-Fingers Ottoline, the Ward's patients, the Sweetrot vendors, every townsperson and trainer. Events call `Prismfall.gym_battle(pfm_gym(:LEADER_CORVIN), double: true)`.
-**Counter:** V127 **CH7_STEP** (design/FLAGS.md): 0 east on the Marrow Road · 1 down the Gutterfall (the first descent into Nadir) · 2 the Infirmary and the Ward (Corvin, Wenlow, the patients by name) · 3 J2 and the ledger (S118) · 4 Wick at the Weeping Fen (S119) · 5 Gym 6 won · 6 the Ward Night · 7 chapter closed (V102 = 8).
-**Sweetrot counter:** V128 **SWEETROT_TAKEN** (0–3). Every vendor offer adds 1 when accepted; the third acceptance is GO_SWEET_TOOTH.
-
-## The chapter's key events (design/CHAPTER_BEATS.md)
-1. **J2 and the ledger.** Juno, alphabetising Corvin's ledgers, finds "R.A. — Bleed-burn, right palm and fingers, lightning pattern" on the night of the Shatter. Build-up: her Ch6 letter (the right hand, the kettle, "every time"). `:ch7_ledger` decides how Ironreach hits her.
-2. **The Ward Night.** The night of Sable's broadcast, the Hammer cuts the Infirmary's current; the Quiet Ward's Bleed rises into a Veil; the PC carries out Ama, the salt-haired girl Wenlow introduced by name, and under the glass her eyes are moving. Corvin: "They're not dying. They're *dreaming*." The Hammer becomes the Hollow's enemy on screen, and Wick's "he wants to carry them home" lands as a split.
-**No jokes** inside the Ward Night from the moment the lights go out until the dampers are back on (15_COMEDY §1). Wenlow is cheerful all chapter: write every Wenlow line so it hurts on a replay after Ch16.
+- **Portrait Cast (Multi-Expression `CAST`):** Juno, Rook, Sahar, Kestrel, Larch (Gale Post).
+- **Plain `[name: X]`:** Caravan-mothers, Dig Lab interns, Sona (Eevee Octave), Nadim, Directorate Sergeant & Officers, Hollow Liberators, Gale Post Courier, all route/town NPCs.
+- **Gym Call:** `Prismfall.gym_battle(pfm_gym(:LEADER_SAHAR), double: false)`.
+- **Counter:** `V127` (`CH7_STEP`): `0` leaving Lumen · `1` Meridian Mainline Mandate Checkpoint · `2` arrived in Duneholt & Dig Lab · `3` Drill-Site Crisis (`:ch7_drillsite`) · `4` Gym 6 won (`Dune Seal`, Cap `52`, `Strength`) · `5` Ossuary opened & living Unown murals (`S116`, Duneholt Rubbing, Groudon tremor) · `6` `"Lecture, Archaeological"` & `K3` (`S117`, `:ch7_kestrel_rumor`, Juno↔Kestrel truce) · `7` Rowan's letter & Mirefen call (`V102 = 8`).
 
 ---
 
-# CHAPTER 7 — "The Quiet Ward"
+# CHAPTER 7 — "What the Sand Kept"
 
-**Chapter start:** V102 = 7, V127 = 0 (Juno's letter, Ch6 close).
+**Chapter start:** `V102 = 7`, `V127 = 0`.
+`CHAPTER CARD: Chapter 7, "What the Sand Kept".`
+PC, Juno, and hooded Rook walk north out of Lumen Concourse onto the Meridian Mainline service road.
 
-## Map 632 — The Kneeling Stones (Ossaria's crossroads)
+## Map 612 — The Meridian Mainline (`:MOUNTAIN`)
 ```
-ROAD SIGN (the crossroads post): ← DUNEHOLT · ↓ CHARWELL & THE LEACH · → VIGIL (closed: "BY ORDER OF THE EMBALMERS. WE'RE BUSY.").
-(Nine standing stones bent forward in a ring, as if they'd all knelt at once to look at something on the ground.)
-[name: Caravan Guide] They say they knelt when the Prismfall came over.
-[name: Caravan Guide] Looked up, saw the sky breaking, and knelt.
-[name: Caravan Guide] Stones aren't stupid.
+ROAD SIGN: THE MERIDIAN MAINLINE — ↓ Lumen City · ↑ Candle Down & Crown Road. Keep off the rails.
+(Zenith's brass-and-iron railway climbs the plateau's north lip. Sunburst freight trains clatter overhead. Rook's pocket Rotom-relay buzzes once; he pulls it out and grins.)
+[portrait: ROOK, happy] Text from Tamsin: "Did you pack extra socks or just hair gel?"
+[portrait: JUNO, smug] Well? Did you?
+[portrait: ROOK, panic] [emote: sweat] ...Please don't tell her it's mostly hair gel.
 ```
-
-## Map 621 — The Leach Canyons (borderland D) and Map 630 — Charwell
+**EV "The Mandate Checkpoint"** (signal gantries; touch, `V127 == 0 → 1`)
 ```
-ROAD SIGN: THE LEACH CANYONS — ↑ the Kneeling Stones · ↓ Charwell & Wormwood Lea. Don't drink the river. The river's had a drink already.
-(Red canyon walls. Down the middle runs the River Leach, and into it, from pipes in the cliff, Lumen's foundry runoff: streaks of blue and silver in the brown water.)
-[name: Char-burner] Ossarian bone-char filters Nadir's poison.
-[name: Char-burner] Burn the bones, pack the char, run the water through.
-[name: Char-burner] Clean water. For now. The runoff's thicker every month.
-CHARWELL (630): a cliff-cave town; Ossarian char-burners and Nadir sump-folk; filter carts on rails.
-[name: Sump-folk Woman] Up top they say Nadir's dirty.
-[name: Sump-folk Woman] Up top's where the dirt comes FROM, love.
-[name: Sump-folk Woman] We just live under the tap.
-```
-**[if `:ch6_drillsite` == :hollow] EV "Escort"** (621, touch strip at the canyon's narrows, once)
-```
-(Two Directorate officers step out from behind a filter cart.)
-[name: Directorate Officer] By Mandate. You're the obstruction from Duneholt.
-[name: Directorate Officer] You're to be escorted to the nearest checkpoint for questioning.
-[name: Directorate Officer] That's not a request. It's not even an escort.
-[name: Directorate Officer] It's an arrest with good manners.
-BATTLE: MERIDIAN_DIRECTORATE "Officer" ×2 (double; Leach version). Field: per 621.
-(WIN:) [name: Directorate Officer] ...You'll be in another report.
-(They let you through. They don't know what else to do.)
-```
-*Trials on 630: "Clean Water" (NA_CLEAN_WATER), the Charwell chalk wall.*
-
-## Map 634 — Wormwood Lea (Elowen, east of the Crown)
-```
-ROAD SIGN: WORMWOOD LEA — ↑ Charwell · ↓ the Gutterfall (NADIR). The wormwood stills: bitters, tonics, and Mirefen's medicine.
-(Water-meadows in strips along the Leach, grey-green with wormwood. Copper stills steam in a row by the ford.)
-[name: Still-keeper] Mirefen's doctor buys half our wormwood.
-[name: Still-keeper] The other half goes in drinks that make you forget Mirefen.
-[name: Still-keeper] Same plant. That's medicine.
-```
-
-## Map 633 — The Gutterfall: **"Down"** (the first descent into Nadir; autorun at the lift-cage, V127 == 0 → 1)
-```
-(The edge of the Crownland. The Leach goes over it in a blue waterfall into a gulf of air, and beside the fall, from the cliffs above, Zenith's outfall pours in: grey, warm, steaming. A ladder-town of shacks clings to the rock beside the fall.)
-[name: Lift-keeper] Down's a copper. Up's a silver.
-[name: Lift-keeper] Don't ask why. Everybody asks why.
-(The lift-cage rattles down the cliff beside the fall. The light changes as you go. Then the sky goes: you're under the overhang, and above you, instead of sky, there's a ceiling of pipes and girders dripping slag, a city's underside, a city on a lid.)
-(The air tastes of pennies.)
-[name: Lift-keeper] Welcome to Nadir. Mind the drips.
-[name: Lift-keeper] Rebreathers at the bottom, two bones.
-[name: Lift-keeper] Don't buy the cheap ones. The cheap ones are just masks.
+(A white-and-gold Accord Mandate barrier blocks the road. A scanner plate hums on a brass post beside two Directorate officers.)
+[name: Directorate Officer] Mandate checkpoint. Papers and tint. Hand on the plate.
+[name: Drover] Two weeks ago this was a public road.
+[name: Directorate Officer] It's still a road, sir. Just one with a ledger.
+(You press your palm to the plate.)
+SE: High Porygon static chime — readout flashes NULL.
+[name: Directorate Officer] ...Hold on. Let me check the dispatch list.
+[if :ch5_lowlight_testimony == :someone_else]
+  [name: Directorate Officer] Flagged by Special Accounts. "Do not obstruct. Log heading."
+  [name: Directorate Officer] So I'm letting you through — and logging you north.
+[else]
+  [name: Directorate Officer] Chair's guest list from the Gala. Go on through.
+  [name: Directorate Officer] ...And I'm sorry about Lowlight. My cousin worked the third tier.
+(The barrier rises. Rook keeps his hood low and Rotom silent until you clear the gantries.)
 V127 = 1.
 ```
 
-## Mirefen (220–223; Nadir; the runoff marsh)
+## Maps 602–603 — Candle Down & The Highwold (`:MEADOW`)
+```
+(Map 602 — Candle Down. White-stone cairns line the Crownwall's east face. Every single niche holds twelve burning candles.)
+[name: Pilgrim] Every cairn from here to Kingsmead has twelve candles on it now.
+[name: Pilgrim] I didn't know any of those folks in Lowlight. Somebody ought to count them anyway.
+BIG CAIRN (at the wall gap): Far through the notch in the white wall, something glitters like frost on glass.
+[name: Old Pilgrim] That's the Scar. From the Glassfall ten years back. Forty of them inside.
+[name: Old Pilgrim] The Accord says lighting candles for those isn't encouraged.
 
-### Map 220 — Mirefen: arrival (autorun at the lift's foot)
+(Map 603 — The Highwold. Eighteen weathered standing stones circle a flat, unmarked center slab.)
+[name: Shepherd] My Wooloo won't graze inside the ring. Never have.
+[name: Shepherd] Eighteen stones worn smooth by hands. Nobody ever touches the blank one in the middle.
 ```
-(Stilt-houses over a marsh, joined by walkways. Grey cranes on the roofs. Hollow Ring graffiti on every wall, and beside it, over and over, a painted Ogre in a sad mask: Nadir's folk-saint. Under the walkways the water is brown, and at the edges of the lamplight it glows faintly blue.)
-[name: Noodle-cart Cook] Slag-fried noodles! You're new. You look it. Sit.
-[name: Noodle-cart Cook] I rate everyone out of ten. Nobody's scored over four.
-[name: Noodle-cart Cook] (again) Boy in a black coat came through two days back.
-[name: Noodle-cart Cook] Three out of ten. Ate like he was angry at the bowl.
-[name: Noodle-cart Cook] Asked about masks.
-[name: Mirefen Woman] People up top think we're dirty.
-[name: Mirefen Woman] We're the cleanest people in Velmora.
-[name: Mirefen Woman] We have to be. Everything else isn't.
-[name: Child with a Grimer] (an Alolan Grimer) Don't be scared of Gloop. Gloop eats the bad bits.
-[name: Child with a Grimer] That's his job. He's very good at his job.
-GRAFFITI (a wall): A grey ring broken at the top, and an Ogre's sad face. Under it, chalked: "HE TALKED. HE DIDN'T STEAL."
-```
-*(09 #20: Nadir's Ogre is the saint, not the villain.)*
-*Trials in 220: "A Five Out of Ten" (NA_NOODLE_SCORE; Corvin has a two), "Lamps Out" (NA_OCTAVE_LAMPS_OUT; Noct of the Octave at the night-ferry steps; Octave 5 of 8), the Gutter Book's chalk board (Six-Fingers Ottoline).*
 
-### The Sweet Market (220, the lower walkways) — **Sweetrot, offer 1**
+## Maps 600, 610, 604/605, 601, 613 — The Brass Dunes to Sunbleach Flats (`:DESERT`)
 ```
-(Stalls of pastel sweets on the lowest walkway, round and soft as mochi, pink and white and pale green. A faint smell of peaches and something under the peaches. The vendors are smiling. All of them. The same smile.)
-[name: Sweet Vendor] Sweetrot! Try one. First one's free.
-[name: Sweet Vendor] First one's always free, sweetling.
-> Take one.
-  Script: $game_variables[128] += 1
-  (It's soft and cool and it tastes of peaches, and for a second everything is fine. Everything is so fine. You'd agree with anyone about anything.)
-  (The feeling goes. You want another one. You don't know why.)
-> No, thank you.
-  [name: Sweet Vendor] Next time. There's always a next time, down here.
-[name: Child on the walkway] (singing) ♪ One for the sweet and two for the tongue,
-[name: Child on the walkway] the peach that keeps you, keeps you young... ♪
+(Map 600 — The Brass Dunes. Meridian's elevated viaduct simply ends mid-air over rolling red dunes. Fossil ribs big as houses arch across caravan camps.)
+[portrait: ROOK, panic] [emote: sweat] Oh, great. Five steps in and my sneakers are already full of sand.
+[portrait: JUNO, happy] Look! Wild Cacturne! Did you know they stand completely still by day to conserve moisture—
+[portrait: ROOK, deadpan] Juno, if you say "photosynthesis" while I'm sweating through a hoodie, I'm fainting.
 ```
-*(09 #26: the peach that keeps you.)*
-*If the PC took it, Wenlow's warning comes at the Infirmary (below).*
+*(Map `610` Copperdune hooks **`OS_RIDDLE_CARAVAN`** [Riddle Trader] and **`OS_TOMB_FREIGHT`** [caravan freight dispute]. Maps `604/605` Static Tunnels require **Flash** from Gym 5. Map `613` Sunbleach Flats branches to the Temple of the Noon Sun for **`OS_OCTAVE_NOON_BELL`**, Eevee Octave 4 of 8 — Sona and her Espeon!)*
+```
+(Map 601 — The Rib Road. Caravan wagons wait beside dry stone cisterns.)
+[name: Caravan-Mother] Three western wells changed hands twice this month.
+[name: Caravan-Mother] Ashkaar dragon-riders claim them on Tuesdays; Isenmar sleds freeze them by Friday.
+[name: Caravan-Mother] And Prince-Elector Kassan takes gold from both while our Sandile dig for dust.
+```
+*(War Seed #2 — Ossaria's frontier wells already contested between Ashkaar and Isenmar!)*
 
-### Map 223 — Corvin Mott's Infirmary: **EV "The Quiet Ward"** (first entry; V127 == 1 → 2)
+## Duneholt (`200–209, 214`) — The Sinking Aquifer & Fossil Dig Lab
+
+### Map 203 — Duneholt Sandgate (arrival autorun, `V127 == 1 → 2`)
 ```
-(The Infirmary stands on the highest stilts: whitewashed planks, lamps on long poles, a smell of carbolic and wormwood. The front ward is full: coughs, burns, a man asleep with a cup of tea going cold on his chest.)
-(A young man in an apron two sizes too big comes round a screen with a tray of bottles, sees you, and nearly drops all of it.)
-[portrait: WENLOW, happy] [emote: exclaim] Oh! Visitors! Hello!
-[name: Wenlow] I'm Wenlow, I'm the apprentice, mind the tray, mind the — there. Saved it.
-[name: Wenlow] You're Juno's friend, aren't you? She said you'd come.
-[name: Wenlow] She said you'd come and stand in a doorway looking serious.
-[name: Wenlow] You're doing it now!
-[if V128 >= 1]
-  [portrait: WENLOW, panic] [emote: sweat] Oh — oh no, you've had a Sweetrot. I can smell it. Peaches.
-  [name: Wenlow] Don't have another one. Please. Don't have another one.
-  [name: Wenlow] We've a whole ward of people who had another one.
-[portrait: WENLOW, happy] Doctor's in the Quiet Ward. Come up. You can meet everyone.
-[name: Wenlow] I'll introduce you. I always introduce people. It's polite.
-(The Quiet Ward: the top floor, quiet as snow. Forty beds. In them, people at Fixing stage two and three: some humming, some half glass, perfectly still.)
-[portrait: WENLOW, neutral] This is Mister Garrod. He hums. We don't know the tune.
-[name: Wenlow] If you know it, tell us; he'd like that.
-[name: Wenlow] That's Old Fen. Glass to the elbow on the left.
-[name: Wenlow] Plays cards with his right. He cheats. We let him.
-[name: Wenlow] And the Tull twins, both at stage two, in the beds together because they cried when we split them up.
-[name: Wenlow] And this is Ama. She's nine.
-(A small girl asleep under a blanket. Her hair, spread out on the pillow, has turned to salt: white, crystalline, catching the lamplight.)
-[portrait: WENLOW, happy] She likes being told about the weather up top.
-[name: Wenlow] I tell her every morning. I make some of it up.
-(At the end of the ward, a gaunt man in a long oilcloth coat and a plague-doctor's half-mask is writing in a ledger. He doesn't look up.)
-[portrait: CORVIN, deadpan] Wenlow, you've introduced them to every patient on the floor, haven't you.
-[name: Wenlow] Yes, Doctor!
-[name: Corvin] Good. Somebody should.
-[name: Corvin] Corvin Mott. Warden, doctor, and the reason the Sump Barons don't sleep well.
-[name: Corvin] The mask's for the smell, mostly.
-[name: Corvin] I've a ward of forty patients slowly turning into garden furniture. Forgive me if I don't stand for the Sovereign's anthem.
-[name: Corvin] Your friend's in the dispensary, doing something devastatingly cheerful to my filing.
-[name: Corvin] Go and stop her. Or don't.
-[name: Corvin] She found a ledger I'd lost in AF 296.
+(Sandstone terraces ring a colossal central well shaft. Deep below, Meridian's iron drilling rig groans; every ten seconds a plume of hot dry steam rises out of the pit.)
+NOTICE BOARD: "AQUIFER CONSERVATION — BY ORDER OF PRINCE-ELECTOR IDRIS KASSAN."
+  Pasted squarely over it: "DEEP-BORE PERMIT 19 — MERIDIAN CONCORD — MANDATE PRIORITY."
+[name: Water-Carrier] Water table dropped another three rungs since Monday.
+[name: Water-Carrier] Kassan leased our deep well to Meridian without even telling Warden Sahar!
+```
+
+### Map 209 — Sahar's Fossil Dig Lab
+*(Fossil Revival opens here! Also hooks **`OS_KEVIN`** [Dig Lab intern's lost fossil] and **`PD_RUNERIGUS_SLAB`** [reassembling a cursed ancient clay slab without waking its vengeful spirit — rewards `Event Galarian Yamask`].)*
+```
+(Brushes, rock-hammers, illuminated fossil tables, and a Claydol serenely levitating three crates of core samples. A sharp-eyed woman in a sand-colored keffiyeh and wire spectacles studies a scorched ammonite fossil.)
+[portrait: SAHAR, neutral] Ah. The Unimprinted traveler, Verdance's walking encyclopedia, and Lumen's missing star.
+[portrait: ROOK, shocked] [emote: jolt] Hey! I'm wearing a hood! How'd you—
+[portrait: SAHAR, smug] Boy, you're wearing neon-soled sneakers in a sandstone quarry.
+[name: Sahar] I'm Sahar Ostrand, Ground Warden. Welcome to Duneholt — mind where you step.
+[name: Sahar] Look at this bedrock core from fifty fathoms down. See the glassy ridge beside the salt?
+[portrait: JUNO, neutral] Heat scarring... AND ocean salt? In the middle of Ossaria's desert?
+[portrait: SAHAR, neutral] Prehistoric. Old Ossarian tablets call it the Year of Two Weathers.
+[name: Sahar] Sea and land tore this coast in half long before King Aurelius ever forged a chain.
+[name: Sahar] And now Meridian's deep drills are hammering straight into that same fault-line.
+(A sudden shudder rattles the clay pots on the lab shelves. Shouts erupt outside near the Aquifer Quarter!)
+[name: Dig Intern] Warden! Trouble at the Aquifer rig! The Hollow cut the drill collars!
+[portrait: SAHAR, angry] Wonderful. Come on, you three — before the Directorate turns a blowout into a riot.
 V127 = 2.
 ```
 
-### Map 223 — the dispensary: **EV "R.A."** → **J2** → **CHOICE `:ch7_ledger`** — key event 1 (V127 == 2 → 3)
+## Map 204 — The Aquifer Quarter: **"The Deep-Works"** (`:ch7_drillsite`; `V127 == 2 → 3`)
 ```
-(The dispensary: shelves of brown bottles, Juno at a desk under a lamp with ledgers stacked round her like a fort, sorting them by year with great happiness. Her blossoms are the only colour in the room.)
-[portrait: JUNO, happy] You came! You brought — you didn't bring snacks.
-[name: Juno] That's fine. I've had noodles. Three out of ten, he gave me.
-[name: Juno] He said I talked to the bowl.
-[name: Juno] Dr Mott keeps every patient in these.
-[name: Juno] Every burn, every Fixing, every Sweetrot. In no order at ALL.
-[name: Juno] I'm putting them in order. He hates it. He hasn't stopped me.
-[name: Juno] This one's this spring. The Shatter. The night of the gala.
-[name: Juno] He was up all night, look, nineteen people—
-(She turns a page. She stops.)
-[portrait: JUNO, neutral] "R.A. Second-degree Bleed-burn, right palm and fingers. Lightning pattern. Discretion."
-[name: Juno] [emote: dots] ...
-MOVE: Corvin comes in from the ward, sees the open ledger, crosses the room in three strides and takes it out of her hands. He closes it. He's not quick enough.
-[portrait: CORVIN, neutral] That one's not filed yet. My handwriting. You'd never read it.
-MOVE: Corvin goes back into the ward with the ledger under his arm.
-[portrait: JUNO, happy] *(too brightly)* R.A.! There's loads of R.A.s.
-[name: Juno] Roberta Ash. Rufus... Ardley.
-[name: Juno] There's a man on the stilt-walk called Ras.
-[name: Juno] Right palm. Lightning.
-[portrait: JUNO, angry] Fight me. On the stilt-walk. Now.
-[name: Juno] I need to hit something that isn't a thought.
-Script: Prismfall.rival_battle(:RIVAL_JUNO, "Juno", 2)     # J2; version 20 + starter slot; field per 220's default (the stilt-walk)
-(Mid-battle, when her ace comes out:) [portrait: JUNO, angry] He wouldn't. He WOULDN'T.
-(LOSE: whiteout. Juno on retry: "Again. Please. I'm not done not thinking.")
-(WIN:)
-[portrait: JUNO, sad] ...
-[name: Juno] He burned his hand on the kettle. That's what he wrote.
-[name: Juno] The right one. The same night.
-[name: Juno] He's never burned himself on anything in his life.
-[name: Juno] He picks up hot pots with his bare hands.
-[name: Juno] Aunt Elin used to shout at him for it.
-[portrait: JUNO, crying] Say it isn't. Say something.
+(Around the sinking well, steam vents scream! Three Hollow liberators have shattered the iron Lattice-collars binding an exhausted Excadrill and three Drilbur forced to bore Meridian's aquifer shaft. Without their collars, the panicked Ground-types burrow wildly, triggering a scalding geothermal steam-blowout!)
+(A squad of white-and-gold Directorate Officers advances down the ramp, herding two local caravan teenagers who helped pull the Drilbur clear.)
+[name: Hollow Liberator] Look at their claws! Meridian ran these Excadrill sixteen hours straight!
+[name: Directorate Sergeant] Mandate sabotage! Arrest the liberators AND the locals aiding them!
+[name: Caravan-Mother] Those are my boys! They were pulling the Drilbur out of the scalding steam!
+[portrait: ROOK, angry] That's not a drill rig — that's a Synchro-Collar trap!
+[portrait: SAHAR, neutral] Hold! I am Warden of Duneholt. Nobody arrests caravan children on my sand.
+[name: Directorate Sergeant] With respect, Warden, Prince-Elector Kassan signed the Mandate lease!
+[name: Directorate Sergeant] Stand aside or be logged as obstructing Meridian infrastructure!
+(Sahar glances at you — her eyes calm, sharp, measuring what you choose.)
+```
+**CHOICE `:ch7_drillsite`** *(Compatibility key `:ch6_drillsite` also synced)*
+```
+> Help the Hollow shepherd the freed Excadrill and Drilbur into the dunes! (hollow)
+  Script: pf_choose(:ch7_drillsite, :hollow)
+  [portrait: JUNO, angry] The Pokémon are choking on steam! Clear the ramp!
+  [name: Directorate Sergeant] Obstruction confirmed! Engage the Unimprinted!
+  WARNING: PAST-CAP ENCOUNTER! Directorate Sergeant fields Lv 49–50 Pokémon (Player Cap: 48)!
+  BATTLE: MERIDIAN_DIRECTORATE "Sergeant" (Magnezone 49, Pawniard/Bisharp 49, Electivire 50) on :DESERT.
+  (WIN: The freed Excadrill and Drilbur dive safely into cool red dunes while the Hollow slip away. +2 Hollow, -2 Meridian; triggers Directorate canyon ambush in Ch8!)
+  [portrait: SAHAR, neutral] Reckless... and honest. The desert remembers who unchained it.
+> Help the Directorate stabilize the rig's pressure valves first. (directorate)
+  Script: pf_choose(:ch7_drillsite, :directorate)
+  [name: Hollow Liberator] You're siding with the drillers?! Fine — step back!
+  WARNING: PAST-CAP ENCOUNTER! Hollow Liberator fields Lv 49–50 Pokémon (Player Cap: 48)!
+  BATTLE: HOLLOW_GRUNT_M "Liberator" (Krookodile 49, Excadrill 49, Zoroark 50) on :DESERT.
+  (WIN: Steam vents close cleanly; the youths are released with warnings. The Sergeant hands you a brass MANDATE PASS. +2 Meridian, -2 Hollow; COSTS Sahar's Act V Consent!)
+  [portrait: SAHAR, sad] Efficient. Meridian will send you a lovely pin. Don't expect my well to thank you.
+> Have Sahar invoke Warden's Sanctuary over the youths and freed Pokémon! (sanctuary)
+  Script: pf_choose(:ch7_drillsite, :sanctuary)
+  [portrait: SAHAR, happy] Ha! Somebody read the Concordance charter!
+  (Sahar plants her iron survey staff into the sandstone. Claydol's eyes flare ancient gold, ringing the youths and freed Drilbur in a shimmering Accord boundary!)
+  [portrait: SAHAR, angry] By Article One of the Accord, I declare Warden's Sanctuary over this well!
+  [name: Sahar] You touch one child or one Excadrill inside this ring and you answer to Crownhaven!
+  [name: Directorate Sergeant] ...Tch. We're logging this, Ostrand. Squad — fall back!
+  (+2 Accord, +1 Sahar! Directorate retreats seething; the freed Drilbur bow once to you and vanish into the dunes.)
 ```
 ```
-> "Rowan Ashby." (name_him)
-  Script: pf_choose(:ch7_ledger, :name_him)
-  [portrait: JUNO, angry] Don't. Don't you DARE say his name like it's an answer.
-  [name: Juno] You don't know him.
-  [name: Juno] You met him for ten minutes in a station with a sick Phantump.
-  [name: Juno] You don't KNOW him.
-  MOVE: Juno runs off along the stilt-walk, veil catching on the rail. She doesn't look back.
-> "There's loads of R.A.s." (reassure)
-  Script: pf_choose(:ch7_ledger, :reassure)
-  [portrait: JUNO, angry] ...There are. Aren't there. There are loads.
-  [portrait: JUNO, happy] Thank you. I'm being silly. I said in my letter, I'm being silly.
-  [name: Juno] I just needed somebody else to say it.
-  (She hugs you, too hard, and goes back to the ledgers. She doesn't open that one again.)
-> Ask Corvin. Later, alone. (ask_corvin)
-  Script: pf_choose(:ch7_ledger, :ask_corvin)
-  [portrait: JUNO, happy] ...Yes. Ask him. You ask him. I can't.
-  (Later. The ward. Corvin is changing a dressing on Old Fen's good hand.)
-  [portrait: CORVIN, neutral] I'm a doctor. I treat hands. I don't ask whose.
-  [name: Corvin] And I'd thank you not to ask me twice, because the second time I might tell you, and then it'd be yours to carry. Not mine.
-  (Back in the dispensary. Juno looks up from the ledgers before you've said anything.)
-  [portrait: JUNO, sad] ...He wouldn't say. I can tell. Good. He's a good doctor.
-  [name: Juno] *(closing the ledger very gently)* I'm going to stop reading these now.
-Switch S118 CH7_J2_DONE = ON. V127 = 3.
-```
-*(09 #2. NARRATIVE_KEYS: `:name_him` JUNO −3 now, +2 at Ironreach (she already knew); `:reassure` +2 now, −2 then.)*
-
-**Sweetrot, offer 2** (the Sweet Market, after J2; the vendor walks up the walkway to you)
-```
-[name: Sweet Vendor] You look like you've had a day.
-[name: Sweet Vendor] Here. This one's half price. Because I like you.
-> Take one.
-  Script: $game_variables[128] += 1
-  (Peaches. Everything is fine. Juno is fine. The ledger is fine. You'd agree with anyone.)
-  (It goes. You want another one more than you wanted the last.)
-  [if V128 >= 2] [portrait: WENLOW, panic] *(from the walkway above)* NO. No no no. That's two. Please. That's two.
-> No.
-  [name: Sweet Vendor] (smiling the same smile) Third time's the charm, sweetling.
+[portrait: SAHAR, neutral] Enough politics for one afternoon.
+[name: Sahar] Come to the Sandstone Arena when you're dusted off. Let's see if your footing holds.
+V127 = 3.
+QUEST LOG: "What the Sand Kept" — Challenge Warden Sahar Ostrand at Duneholt's Sandstone Arena (210–213) for the Dune Seal.
 ```
 
-## Map 648 — The Weeping Fen: **EV "Brother Wick"** (V127 == 3 → 4)
+## Maps 210–213 — Duneholt Sandstone Arena (**Gym 6 — Warden Sahar Ostrand**, Cap `48`, `:DESERT`)
 ```
-(A Hollow medicine-runner went into the Fen at dusk with a sack of Corvin's bandages; Corvin points you after him. Past the last walkway the marsh is a Bleed zone: rain falls UP out of the puddles, slowly, and every pool weeps.)
-FIELD NOTES pop-up: "THE WEEPING FEN — BLEED. Rain falls upward here. The pools cry. I don't know why the pools cry. (Larch: 'Nobody knows why pools cry. Come out of the pools.')"
-(A drowned chapel, half sunk, its roof open to the upward rain. Inside, an old man with one milky eye sits among four dying Bereaved on straw, with his hand on the forehead of the nearest one, murmuring.)
-[portrait: WICK, neutral] Ah. The one who walks in.
-[name: Wick] I hoped I'd meet you. I'm told I mustn't.
-[name: Wick] Brother Wick. I was a priest of the Prism Choir until I read the wrong book.
-[name: Wick] Now I'm the Hollow's, which is a smaller choir with worse hymns.
-[name: Wick] These four were in the Lowlight. Not inside the glass.
-[name: Wick] At the edge. The edge is slower. I'm blessing them. They asked.
+(A sunken terraced excavation ringed with sandstone reliefs. Shifting sand-sluices expose buried ancient stepping-stones across three stratified gallery tiers.)
+[name: Gym Guide] Sandstorm country, challenger! Sahar fights like an archaeologist — patient, heavy, and ancient!
 ```
+### Map 213 — Excavation Floor: **Warden Sahar Ostrand** (`V127 == 3 → 4`)
 ```
-[if pf_cond("standing(:HOLLOW) >= 4 || choice(:ch5_lowlight_testimony) == :someone_else")]
-  [portrait: WICK, neutral] You told the Directorate somebody else was in the vault.
-  [name: Wick] Word got down here. Or you've been kind to us, which is rarer.
-  [name: Wick] Either way, I don't have to fight you. Sit.
-  (No battle.)
+[portrait: SAHAR, neutral] Sand remembers everything people try to bury, \PN.
+[if :ch7_drillsite == :directorate]
+  [portrait: SAHAR, sad] Even the bargains you strike to keep a machine running.
 [else]
-  [portrait: WICK, sad] I won't let you take them up into the Mandate's hands.
-  [name: Wick] Not tonight. Forgive me. I'm very bad at this.
-  BATTLE: HOLLOW_WICK "Wick", version 0. Field: Hollow Cathedral (the Fen outside is :BLEED; the drowned chapel is consecrated ground).
-  (WIN:) [portrait: WICK, neutral] There. You've beaten an old man in a chapel. Now sit, please, my knees are worse than my Pokémon.
+  [portrait: SAHAR, happy] Today it saw you stand your ground. Now let's see if you survive mine!
+```
+```
+BATTLE: LEADER_SAHAR "Warden Sahar" (Single Battle — Cap 48 — LOCKED 6-MON TEAM)
+  Hippowdon (45) · Runerigus (46) · Sandaconda (46) · Krookodile (47) · Flygon (47) · Ace: Claydol (48)
+Field: :DESERT.
+Ace Line (sending out Claydol):
+  [portrait: SAHAR, happy] Twenty thousand years of baked clay and patient earth! Show them, Claydol!
+LoseText: "Hah. Good bedrock under those boots."
+```
+```
+(WIN:)
+[portrait: SAHAR, happy] Cleanly done. You didn't fight the sand — you read it.
+[name: Sahar] Take the Dune Seal. You've earned the right to walk deeper.
+(Received: DUNE SEAL — Badge 6! Player Level Cap raised to 52!)
+SE: The Meridian Badge Case chimes SIX ascending notes — clear, unmistakable, resonating in the dry air.
+[portrait: ROOK, neutral] Six notes now. Definitely louder than Lumen.
+[portrait: SAHAR, neutral] Take HM Strength from my excavators outside as well.
+[name: Sahar] And meet me east on the Marrow Road, beneath the great fossil skull.
+[portrait: SAHAR, sad] A dune-shift uncovered a door I sealed ten years ago.
+[name: Sahar] It's time somebody besides me saw what's behind it.
+(Received: HM STRENGTH + TM83 Bulldoze!)
+V127 = 4.
+```
+
+## Maps 620, 624/625 — The Marrow Road & **Ossuary of Dunes** (Living `Unown` Murals & Groudon Tremor; `V127 == 4 → 5`)
+```
+(Map 620 — The Marrow Road. Beneath a colossal sun-bleached fossil skull, stone doors carved with circular Aurel sigils stand half-excavated. Sahar waits with a hooded oil lamp.)
+[portrait: SAHAR, sad] I opened this temple in AF 281.
+[name: Sahar] Sent one telegram to Crownhaven. Sovereign Valen rode down in person to order it sealed.
+[name: Sahar] "Velmora isn't ready for what Aurelius built," he told me.
+[name: Sahar] So I buried it. Step inside, \PN.
+```
+```
+(Map 624/625 — Ossuary of Dunes. Cool dark sandstone halls lined with silent, eye-shaped glyphs. Strength boulders guard the inner sanctuary.)
+(The instant you cross the threshold, your sternum scar pulses faintly white — and the carved walls BEGIN TO MOVE!)
+SE: Dozens of soft, resonant chimes ripple through the dark!
+[portrait: JUNO, shocked] [emote: exclaim] The carvings are peeling off the stone! Those are—
+[portrait: SAHAR, shocked] Unown! Hundreds of them! They've been dormant for ten years!
+[portrait: ROOK, panic] Why are they all staring at \PN's chest?!
+(Living swarms of Unown drift across the chamber in glowing ribbons, locking into four towering luminous reliefs across the sanctuary wall!)
+```
+- **MURAL 1 (inspect):** *A tall king wearing a sunburst crown — King Aurelius Aurel, holding an eighteen-linked golden chain.*
+  - `[portrait: JUNO, shocked] Wait... that's Act II of Dorian's banned play! "The Gilded King" word for word!`
+- **MURAL 2 (inspect):** *Two colossal titans — crimson earth and sapphire ocean — tearing a prehistoric coast apart beneath boiling clouds.*
+  - `[portrait: SAHAR, neutral] The Year of Two Weathers. Groudon of the deep magma... and Kyogre of the frozen sea.`
+- **MURAL 3 (inspect):** *The eighteen-locked Gilded Chain snapping shut around a blinding four-legged god of light.*
+  - `[portrait: ROOK, sad] He didn't pray to Arceus. He tried to leash it.`
+- **MURAL 4 (inspect):** *The radiant god shattering itself into eighteen blazing Plates to escape the chain — as Aurelius's golden capital collapses beneath the cliffs into the sea.*
+  - `[portrait: SAHAR, sad] I buried the truth once because I was told to.`
+  - `[name: Sahar] The sand dug it up. I won't argue with sand twice.`
+  - `(Sahar presses charcoal paper cleanly over the relief and rolls it into your satchel.)`
+  - `(Received: Key Item — DUNEHOLT RUBBING! Unlocks special dialogue with Dorian, Larch, and Bastian!)`
+  - *(Sidequest **`OS_UNOWN_MURALS`** — Optional Multi-Bar Boss: **Unown Glyph Swarm [Lv 50 vs. Cap 48]** in inner chamber 625 awards **Unown Report**!)*
+
+```
+(Suddenly — a deep, bone-rattling VOLCANIC TREMOR rolls up straight through the sandstone floor!)
+SE: Deep subterranean roar + 6 px screen shake!
+(Wild Trapinch, Sandile, and a panicked Hippowdon bolt past you out of the lower dark shafts, fleeing toward the daylight! For two seconds, a wave of blistering crimson heat rises through the cracks beneath your boots!)
+[portrait: ROOK, panic] Whoa—! Was that Meridian's drill rig?!
+[portrait: SAHAR, sad] No drill on earth breathes heat like that.
+[name: Sahar] Something red and very old just turned over in its sleep beneath Ossaria.
+[name: Sahar] Out. Quickly — before the skull-arch shifts!
+Switch S116 CH7_MURALS_DONE = ON. V127 = 5.
+```
+
+## Map 620 — Ossuary Skull Gate: **"Lecture, Archaeological"** & Rival Clash **`K3`** (`Lv 47–50` vs. Cap `48`!)
+*(Comedy Scene Ch7 from `15_COMEDY.md` bridges straight into `K3` and the Juno↔Kestrel Truce!)*
+```
+(Outside the skull gate in late afternoon gold. Sahar wipes her spectacles and stares at the cracked entrance lintel.)
+[portrait: SAHAR, neutral] That temple seal was three hundred years old.
+[name: Sahar] It took nine excavators and a Claydol four months to shift it in AF 281.
+[portrait: SAHAR, deadpan] You leaned on it.
+> It was loose.
+  [portrait: SAHAR, deadpan] Things are not "loose" around you. Things GIVE UP.
+> The Unown opened it.
+  [portrait: SAHAR, deadpan] Because you leaned on it!
+[portrait: ROOK, panic] [emote: sweat] *(dumping half a dune out of his sneaker)* Can the desert give up on being inside my socks next?!
+(A shadow drops lightly off the giant skull's brow onto the chalk sand — black coat flapping, steel ringing softly at his hip.)
+[portrait: KESTREL, smug] Told you. Rivers. Plates. Doors. Me. Twice.
+[portrait: SAHAR, shocked] [emote: question] ...Twice?
+[portrait: KESTREL, deadpan] Don't.
+(Sahar chuckles quietly, nods once to you, and heads back toward Duneholt's well to check the tremor damage.)
+```
+```
+(Kestrel steps forward, eyes locked on you. A pair of crossed steel blades — an evolved DOUBLADE — glides silently out from behind his coat, blue sashes vibrating restlessly.)
+[portrait: KESTREL, neutral] You found the Hollow trail too? Good. Saves me hunting you down.
+[portrait: JUNO, neutral] Kestrel — wait, your Honedge evolved!
+[portrait: KESTREL, angry] Doublade. And I'm done losing by inches while everybody hides things behind polite smiles.
+[name: Kestrel] Show me what six badges look like, ferry kid!
+```
+```
+WARNING: PAST-CAP RIVAL CLASH! Kestrel Vane fields Lv 47–50 Pokémon (Player Cap: 48)!
+BATTLE: RIVAL_KESTREL "Kestrel" (K3 — Full 6-Mon Team — Past-Cap Lv 47–50!)
+  Staraptor (47) · Scyther (48) · Sneasel (48) · Counter-Starter (49) · Zweilous (49) · Ace: Doublade (50)
+Field: :DESERT.
+Ace Line (Doublade clashes its twin blades; its blue sash still flickers warily around Kestrel's tense grip):
+  [portrait: KESTREL, angry] Stop hesitating, Doublade! Cut straight through!
+LoseText: "...Still not close enough."
+```
+```
+(WIN: Kestrel recalls Doublade slowly, sits down on a bleached fossil rib with his back to the skull, and stares at his knuckles. Slowly he pulls a folded strip of black lace with a silver ghost-lantern hem from inside his coat.)
+[portrait: KESTREL, sad] Gran's trunk. My mother's Warden veil.
+[name: Kestrel] Kept it unlocked for six years and never said a word.
+[portrait: KESTREL, angry] Everyone keeps telling me to let her go.
+[name: Kestrel] They sent an empty pine box from exile. Nobody saw a body.
+[portrait: KESTREL, sad] And now every tavern from Ebbmouth to Duneholt is whispering it.
+[name: Kestrel] The Mourner talks like her. Moves like her. Knows Accord secrets only a Warden would know.
+[name: Kestrel] It's Morwen Vane under that ash-bark mask. It HAS to be.
+(Silence falls over the red sand. Rook glances down respectfully. Juno takes one quiet step forward — no sarcasm, no defense.)
+[portrait: JUNO, sad] I still water a tree every summer hoping my aunt wakes up.
+[name: Juno] Twelve years, and I still check if a leaf moved.
+[name: Juno] You're not crazy for hoping, Kestrel.
+(Kestrel stares up at Juno — his sharp mask cracking open for the first time since Ferrow's Landing. He has no comeback at all.)
+[portrait: KESTREL, shocked] ...You're supposed to argue with me, Hale.
+[portrait: JUNO, happy] Too tired today. Sit by the fire with us for five minutes?
+(Kestrel looks back at you — raw, guarded, waiting to hear what YOU think.)
+```
+**CHOICE `:ch7_kestrel_rumor`** *(Compatibility key `:ch6_kestrel_rumor` also synced)*
+```
+> Then go find out for yourself. (encourage)
+  Script: pf_choose(:ch7_kestrel_rumor, :encourage)
+  [portrait: KESTREL, shocked] [emote: jolt] ...You think it could be her.
+  [portrait: KESTREL, happy] Everybody else says "let go." You said "go." Then I'm going.
+  (+2 Kestrel now; sharper heartbreak at Ironreach when Rowan is unmasked!)
+> It might not be her, Kestrel. (warn)
+  Script: pf_choose(:ch7_kestrel_rumor, :warn)
+  [portrait: KESTREL, angry] I know it might not be her! Don't you think I know?!
+  [portrait: KESTREL, sad] ...I just need it not to be nobody.
+  (-1 Kestrel now; +2 earned respect at Ironreach: "You said it might not be. I hate that you were right.")
+> ... (silent)
+  Script: pf_choose(:ch7_kestrel_rumor, :silent)
+  [portrait: KESTREL, sad] Yeah. Quiet, just like Gran.
 (All:)
-[portrait: WICK, neutral] The Choir teaches that the Plates were a gift.
-[name: Wick] Child, nobody bleeds for three hundred years from a gift.
-[name: Wick] A gift doesn't need eighteen Wardens to guard it.
-[name: Wick] A gift doesn't need a Festival every ten years to keep it quiet.
-[name: Wick] A wound does.
-[portrait: WICK, sad] And the woman who broke the Zap Plate wasn't one of ours.
-[name: Wick] Not the way she says.
-[name: Wick] The Mourner came back from Lumen with his hand burned and didn't speak for three days.
-[name: Wick] He doesn't want to break them any more.
-[name: Wick] He wants to carry them home.
-(He looks at you. Not at your face. At your chest, where the scar is, under your shirt.)
-[name: Wick] But you can't carry what you can't hold.
-[name: Wick] And nobody can hold them. Nobody I've ever met.
-(He doesn't say why he's looking. He looks away.)
-Switch S119 CH7_WICK_DONE = ON. V127 = 4.
+[portrait: KESTREL, neutral] Hollow runners went south down the Leach Road toward Mirefen.
+[name: Kestrel] I'll see you in Nadir. Don't trip on your sneakers, Lumen.
+[portrait: ROOK, deadpan] Oh, he's got jokes now. Progress!
+Switch S117 CH7_K3_DONE = ON. V127 = 6.
 ```
-*(09 #19, the Wound Doctrine; 09 #1, Wick looks at the PC's chest. 02_FACTIONS: the split between the Mourner's "carry them home" and Sable's Hammer.)*
+*(Optional Companion Bond Scene **`CB_JUNO_KESTREL_2` — "Two Ghosts in the Sand"**: interact with the twilight campfire outside the Ossuary before leaving `620` to hear Juno and Kestrel trade quiet stories of Aunt Elin and Morwen Vane — unlocks `+2 Juno, +2 Kestrel`!)*
 
-### Map 223 — comedy scene Ch7, **"Invoice"** (returning from the Fen)
+## Map 628 — Sinkfield (Optional `:BLEED` — Game Over **`GO_SINKFIELD`**)
 ```
-[portrait: CORVIN, deadpan] Sit. Tongue out. Follow the finger. Lovely.
-[name: Corvin] Your bill.
-(Received: INVOICE. "Item: one (1) heart attack, mine. Item: gauze. Item: the look on Wenlow's face. TOTAL: ₽0.")
-> I'm fine.
-  [portrait: CORVIN, angry] You walked into a marsh that rains UPWARD.
-  [name: Corvin] "Fine" is not on the menu, dear.
-> The rain went up.
-  [portrait: CORVIN, angry] I'm aware of the direction of the rain.
-  [name: Corvin] I'm a Warden. I get a memo.
-[portrait: WENLOW, happy] Doctor, they did bring back the medicine-runner's sack—
-[portrait: CORVIN, deadpan] Wenlow, I'm having an emotion. Don't help.
-[bubble: WENLOW, panic, sweat] Sorry, Doctor!
-(Wenlow drops a tray.)
-[name: Corvin] ...Item four. One tray.
+Script: Prismfall.checkpoint
+(Collapsed farmland where the dropping aquifer and Earth Imprint turned sand into patient, shifting liquid. Stepping stones of bleached fossil ribs cross the pit.)
+NOTE PINNED TO FIRST RIB (Sahar's handwriting): "Walk the bones. Never the sand. Saying it a third time because I've buried folks who only heard it twice."
+(Halfway across, a dropped sandal sinks slowly out of sight into warm sand.)
+GLINT (two tiles off the fossil ribs): Something glints brightly out on the open sand.
+> Step off the bones to grab it.
+  > Really? Sahar warned you three times.
+    > Step off.
+      (Your boot sinks to the ankle. Then the knee. The sand is warm, and completely patient.)
+      Script: Prismfall.game_over(:GO_SINKFIELD)
+      # Epitaph: "The desert kept you. Somewhere else."
+    > Stay on the bones.
+> Stay on the bones.
 ```
-*(Running gag 7, Corvin's bills, starts here. Every invoice totals ₽0.)*
 
-**Sweetrot, offer 3** (outside the Mirefen Pokémon Center, the evening before the gym)
+## Chapter 7 Close — Duneholt Pokémon Center (`201`) (`V127 == 6 → 7`)
 ```
-Script: Prismfall.checkpoint     # NARRATIVE_KEYS §10: GO_SWEET_TOOTH's checkpoint, the Mirefen Pokémon Center
-(A vendor is waiting at the Center's steps with a little paper box tied with ribbon. The smile. The same smile.)
-[name: Sweet Vendor] I saved you the best one. The pink.
-[name: Sweet Vendor] Nobody else gets the pink.
-[if V128 >= 2]
-  > Take it.
-    > ...Really?
-      > Take it.
-        Script: $game_variables[128] += 1
-        (Peaches. And then nothing is ever wrong again, and you never wonder why again, and you are so very happy, for the rest of your life.)
-        Script: Prismfall.game_over(:GO_SWEET_TOOTH)
-      > No.
-  > No.
-[else]
-  > Take it. → Script: $game_variables[128] += 1 (as offer 1)
-  > No.
-[name: Sweet Vendor] (if refused) Mother Gutter will be so disappointed.
-[portrait: GUTTER, happy] *(a vast shape on a barge passing under the walkway, with a Muk the size of a cart asleep beside her)* No she won't, dear. She's patient. Peaches are patient.
-```
-*(Mother Gutter's one line; she returns in Act IV. GO_SWEET_TOOTH: "the third offer is the sweetest", Wenlow's warning after the first.)*
-*(Missability (Gemini review 2026-11-21): the vendor outside the Mirefen PC stays and repeats offer 3 on every visit to 221 until Pecharunt is beaten in Ch18, so a player chasing every Game Over for the Ruin Route can still reach GO_SWEET_TOOTH after declining offers 1-2.)*
-
-## Maps 230–233 — the Infirmary gym (Gym 6; GYM_PUZZLES Gym 6; a double battle)
-```
-CORVIN'S SIGN (230): "If you can count to three, you can count to anything. Measure, don't guess."
-[name: Gym Guide] The Infirmary! Poison-types on the Corrosive Mire.
-[name: Gym Guide] Ground and Psychic cut through it. Fairies melt.
-[name: Gym Guide] The Doctor fights two at once.
-[name: Gym Guide] He says it's because patients come in pairs.
-[portrait: WENLOW, happy] (the apprentice, 231 and 232; hints) Sir always says: the empty space is a measure too. / Get a two into the little one first. / (the solution)
-[name: Wenlow] (232, on the filter steps) Mind your mask! Sir says I'll run this place one day.
-[name: Wenlow] I say not till I can carry a tray.
-```
-### 233 — the Theatre: Corvin (double)
-```
-(The Infirmary's old operating theatre: tiered seats round a sunken floor flooded with glowing runoff. Corvin stands at the edge with his mask pushed up, two Poké Balls in one hand.)
-[portrait: CORVIN, neutral] Everything's poison, dear. Dose makes the cure.
-[name: Corvin] Two at once, because nobody in Nadir ever has only one thing wrong with them.
-[portrait: CORVIN, smug] Don't worry. I'm a doctor. I know exactly how much this hurts.
-Script: Prismfall.gym_battle(pfm_gym(:LEADER_CORVIN), double: true)     # LEADER_CORVIN, :CORROSIVE_MIRE, cap 35, double
-(When his ace enters:) [portrait: CORVIN, neutral] Ward. The patient one. Hold them.
-(LOSE: whiteout. Corvin on retry: "Back on the table. Good. Second opinions are healthy.")
-(WIN:)
-[portrait: CORVIN, deadpan] [emote: dots] ...Well. That's the correct dose.
-(Received: the REMEDY BADGE.)
-(SE: six notes. The case's light runs along its seams like water in a channel.)
-[name: Corvin] Your case sings. I'd have that looked at.
-[name: Corvin] Not by me. I'm busy.
-(Received: TM84 POISON JAB.)
-[name: Corvin] Poison Jab. Close in, quick, and they go home feeling worse.
-[name: Corvin] It's the bedside manner I was never taught. And that badge says Pokémon up to level thirty-nine will heed you.
-[name: Corvin] The ferrymen will teach yours Surf. Lake Sallow's that way.
-[name: Corvin] Cindervault's past it. Don't drink the lake either.
-V127 = 5.
-```
-*Surf (HM03) from the Mirefen ferrymen after the badge (Core config: Surf at 6 badges).*
-
-## Map 223 — the Infirmary roof, then the Quiet Ward: **EV "The Ward Night"** — key event 2
-*(Autorun the first time the PC returns to the Infirmary after Gym 6; V127 == 5 → 6.)*
-```
-(Night. The Infirmary roof, over the blue-glowing marsh. Corvin has two tin mugs of bog coffee and a lamp. He has taken the mask off. Without it he looks older and kinder and more tired than anyone you've met.)
-[portrait: CORVIN, neutral] Sit. It's bog coffee. It tastes exactly like it sounds.
-[name: Corvin] I haven't slept properly since AF 288. You get used to it.
-[name: Corvin] You don't, actually. You get used to saying you've got used to it.
-(Down on the walkway, every lamp-screen in Mirefen flickers at once. The picture on all of them: grey static, then a face. A woman, the top half masked, the bottom half smiling.)
-[portrait: SABLE, happy] *(on every screen in Nadir)* Evening, Nadir!
-[name: Sable] The Mourner's gone soft. You can tell; he's stopped turning up.
-[name: Sable] He wants to "carry them home". Bless.
-[name: Sable] The Hammer hasn't gone soft. The Hammer doesn't carry things.
-[name: Sable] The Hammer breaks them, until somebody up there listens.
-[name: Sable] Cindervault's next. Light for everyone, right?
-[name: Sable] Let's start with you.
-(And the Infirmary's lamps go out.)
-(Not the screens. Every lamp in the Infirmary, at once. And then a sound from the top floor, from the Quiet Ward: a long, rising chime, like a wet finger on a glass, getting louder.)
-[portrait: CORVIN, shocked] [emote: jolt] The dampers.
-[name: Corvin] The ward's dampers run on Zenith current off the Gutterfall junction.
-[name: Corvin] Somebody's CUT the junction—
-(Wenlow bursts up the roof ladder, white.)
-[portrait: WENLOW, panic] Doctor! Doctor, the ward, the Bleed's coming up off the beds, it's — it's a Veil, Doctor, it's a Veil across the door, I can't get IN—
-```
-```
-(The Quiet Ward's doorway. Across it, a shimmer like heat over a road. Behind it, the ward in grey, wrong light, the beds, the patients. The glass on Old Fen's arm is climbing toward his shoulder as you watch. Mister Garrod has stopped humming. The chime fills everything.)
-(Corvin puts his hand to the Veil and snatches it back, burned. Juno arrives at a run with a lamp, sees it, and stops.)
-[portrait: JUNO, shocked] It's the same. It's the Lowlight. It's the—
-[portrait: CORVIN, neutral] The dampers hold the ward's Bleed down.
-[name: Corvin] Without them it goes up like this, and in an hour every patient on that floor is stage four.
-[name: Corvin] Stage four doesn't come back.
-[name: Corvin] The stills. Juno. The seed-medicine stills run on peat, not current.
-[name: Corvin] If we can get the stills to the damper coils, the medicine might hold them — might—
-[portrait: JUNO, neutral] I'll do it. I know where the stills are.
-[name: Juno] I've been sorting this building for a week.
-MOVE: Juno runs down the stairs with Wenlow.
-(Corvin stays at the Veil. He looks at you.)
-[name: Corvin] I've heard about you. The Lowlight. You walked in.
-[portrait: CORVIN, sad] The child nearest the window. Ama.
-[name: Corvin] She's the furthest along and she's the smallest.
-[name: Corvin] If anyone goes past three tonight, it's her.
-[name: Corvin] I'm a doctor. I can't ask you to walk into that.
-[name: Corvin] So I'm not asking.
-```
-```
-(You walk in.)
-(Inside, the chime is everywhere. The light is grey and comes from every direction. Your skin doesn't burn. Under your ribs something is very still.)
-(Ama's bed by the window. The salt in her hair has spread down onto the pillow and onto her cheek, and it's turning clear, the way the Lowlight turned clear.)
-(You lift her. She's too light for nine, except where the salt has taken hold: there she's heavy and cold as stone. Glass and salt crackle under your hands.)
-(At the Veil's edge, with Ama in your arms, you look down.)
-(Under the clear salt over her eyes, her eyes are moving. Side to side. Fast. The way eyes move when someone's dreaming.)
-WAIT 60.
-(You carry her out through the Veil.)
-[portrait: CORVIN, shocked] ...
-(He takes her. He puts two fingers to her throat, then lifts the lamp to her face, and holds it there a long time.)
-[name: Corvin] You saw that. Tell me you saw that.
-SE: from below, the clank of iron and a hiss of steam. The chime falters.
-[portrait: JUNO, neutral] *(from the stairwell, shouting)* The stills are on the coils!
-[name: Juno] It's — it's taking! Is it taking?
-(The Veil across the door thins, wavers, and sinks back into the beds like mist going down into grass. The chime stops. In the ward, Mister Garrod starts humming again, the same tune nobody knows.)
-(Old Fen's glass has stopped climbing. It's at his shoulder.)
-[portrait: WENLOW, crying] Old Fen? Old Fen, can you hear me?
-[name: Wenlow] ...He winked. Doctor, he WINKED.
-```
-```
-(Later. The roof. The coffee is cold. Ama is back in her bed under three blankets, and Wenlow is sitting with her, telling her about the weather up top. Some of it is made up.)
-[portrait: CORVIN, sad] Do you know why nobody in my Ward is dead?
-[name: Corvin] They're not dying. They're dreaming.
-[name: Corvin] I've watched their eyes move under the glass for twelve years, and I've never said it out loud, because a doctor who says "dreaming" about a stage-three Fixing gets laughed out of the Accord's medical college.
-[name: Corvin] You saw it too. So now there's two of us. Two's a study.
-[name: Corvin] Somebody should find out what they're dreaming about.
-[portrait: JUNO, sad] *(sitting down on the roof's edge next to you, soot on her face, blossoms singed)* The Hammer did this. Sable did this. On purpose. To a ward full of people who can't run.
-[name: Juno] The man in the mask, in Saltmere. He never hurt anyone.
-[name: Juno] He said "let the land grieve". He sounded sad.
-[portrait: JUNO, angry] She doesn't sound sad. She sounds like she's enjoying it.
-[portrait: CORVIN, deadpan] That's how you tell them apart, in my experience.
-[name: Corvin] The ones who are enjoying it.
-(Received: INVOICE. "Item: one (1) ward, carried. Item: one (1) child, carried. Item: the look on my face. TOTAL: ₽0.")
-V127 = 6.
-```
-## Chapter 7 close (220, the lift-foot; V127 == 6 → 7)
-```
-(Morning. The marsh is grey again. On every wall the Hollow Ring has been painted over in the night with a hammer. Under one of them, somebody has chalked: "NOT OURS. — the Hollow".)
-[name: Mirefen Woman] The Hammer did the ward. The Hollow did the chalk.
-[name: Mirefen Woman] I didn't know there were two kinds. Now there's two kinds.
-[name: Ferryman] Surf's yours, if the Doctor says so.
-[name: Ferryman] Lake Sallow's east, past Leechman's Walk. Then up into Ashkaar.
-[name: Ferryman] Mind the sulfur. Mind the dragons. Mind everything.
-[portrait: WENLOW, happy] *(at the lift, waving with both arms)* Come back! Bring Juno! Bring snacks! Bring weather!
-QUEST LOG: "Eighteen Roads" — Earn the seventh badge in Cindervault, across Lake Sallow into Ashkaar.
+(A windblown Gale Post courier hands Juno a sealed packet smelling faintly of Verdance loam.)
+[portrait: JUNO, happy] A letter from Uncle Rowan — AND an order from Dr. Corvin Mott in Mirefen!
+(Juno opens Rowan's letter first; her smile slows halfway down the page.)
+[portrait: JUNO, neutral] Huh... that's weird.
+[name: Juno] Uncle Rowan says he scalded his left palm on the tea kettle the night Lumen went dark.
+[name: Juno] He's made tea every morning for forty years without a scratch.
+[portrait: JUNO, happy] Oh well! Dr. Mott says his Quiet Ward in Mirefen needs fresh Verdance seed stock right away!
+[portrait: ROOK, neutral] Mirefen's down under Zenith's overhang, right? Nadir?
+[portrait: JUNO, happy] Yep! South down the Leach Road and down the Gutterfall lift!
+[name: Juno] Plus — remember Wenlow from Ebbmouth's docks? He wrote that Dr. Mott took him on as an apprentice!
+[portrait: ROOK, happy] Lead the way, team. Anything with less sand in my socks sounds like paradise!
+QUEST LOG: "Eighteen Roads" — Travel south down the Leach Road with Juno and Rook into Nadir's Mirefen (Gym 7 — Dr. Corvin Mott, Cap 52).
 V127 = 7. V102 STORY_CHAPTER = 8.
 ```
-*(Juno stays in Mirefen with Corvin until the Conclave (Ch9). Sable's "Cindervault's next" is the Ch8 hook: the Hammer's bomber at the caldera.)*
-
 
 ---
 
-## Map events needed (Chapter 7)
+## Sidequests & Map Events Checklist (Chapter 7 — `7` Quests)
+1. **`OS_OCTAVE_NOON_BELL`** (`Map 613` → Noon Sun Temple): Eevee Octave 4 of 8 — Sona & `Espeon`.
+2. **`OS_KEVIN`** (`Map 209` Dig Lab): Help intern Kevin locate his missing fossil core.
+3. **`OS_RIDDLE_CARAVAN`** (`Map 610` Copperdune): Answer the bone-caravan's three Ossarian riddles.
+4. **`OS_TOMB_FREIGHT`** (`Map 610` Copperdune): Mediate a caravan freight dispute along the Rib Road.
+5. **`OS_UNOWN_MURALS`** (`Map 624/625` Ossuary): Optional multi-bar **Unown Glyph Swarm (Lv 50)** boss; rewards **Unown Report**.
+6. **`CB_JUNO_KESTREL_2` (*Two Ghosts in the Sand*)** (`Map 620` Campfire): Post-`K3` campfire bonding scene (`+2 Juno, +2 Kestrel`).
+7. **`PD_RUNERIGUS_SLAB`** (`Map 209` / `208` Necropolis): Piece together a cursed clay tablet without waking its wrath; rewards `Event Galarian Yamask`.
 
-None of these maps is built. V127 = **CH7_STEP**, V128 = **SWEETROT_TAKEN** (design/FLAGS.md).
-
-**632 The Kneeling Stones** — the crossroads post (sign; Vigil closed); caravan guide.
-**621 The Leach Canyons** — road sign; char-burner; **"Escort"** (touch strip at the narrows, once, only if `pf_choice(:ch6_drillsite) == :hollow`): two `MERIDIAN_DIRECTORATE` "Officer" (a double; Leach version). Route trainers.
-**630 Charwell** — sump-folk woman; filter carts (decor); Trials (Clean Water, the chalk wall).
-**634 Wormwood Lea** — road sign; still-keeper; the stills (decor).
-**633 The Gutterfall** — the lift-cage (**"Down"** autorun once at the lift; V127 = 1; a screen-tint change as the cage descends under the overhang); the lift-keeper.
-**220 Mirefen** — arrival lines (noodle-cart cook with a Kestrel page, Mirefen woman, child with an Alolan Grimer); the Ogre graffiti (sign); **the Sweet Market** on the lowest walkway (vendor 1 with offer 1; a singing child); **vendor 2** walks up after S118 (offer 2; Wenlow's panic line from above if V128 >= 2); Trials (A Five Out of Ten, Lamps Out, the Gutter Book board); the chapter-close morning (the overpainted rings, the chalk, the ferryman, Wenlow at the lift; V127 = 7, V102 = 8).
-**221 Mirefen PC** — **vendor 3** on the steps outside (`Prismfall.checkpoint` first; the GO_SWEET_TOOTH chain if V128 >= 2); Mother Gutter's barge passing under the walkway (one-line event, a big sprite and a Muk).
-**223 Corvin Mott's Infirmary** — the front ward (NPC patients); **the Quiet Ward** top floor: forty beds (decor), named patients as events (Mister Garrod, Old Fen, the Tull twins, **Ama** by the window); **"The Quiet Ward"** (first entry; Wenlow's introductions; Corvin; V127 = 2); **the dispensary** with Juno and the ledgers: **"R.A."** → J2 (`RIVAL_JUNO` version 20 + slot) → `:ch7_ledger` (S118, V127 = 3); "Invoice" on returning from the Fen; **the roof**; **"The Ward Night"**: a lights-out tone, a Bleed Veil event across the Quiet Ward's door, Ama's bed by the window (the PC carries her out: the PC's sprite with a carried-child pose, or a fade), the stills-to-coils SE, the Veil's fade, Old Fen's wink. Sets V127 = 6.
-**648 The Weeping Fen** — Field Notes; upward rain (fog/particle); the drowned chapel; Wick with four Bereaved on straw; the talk-down check (`standing(:HOLLOW) >= 4 || choice(:ch5_lowlight_testimony) == :someone_else`) or `HOLLOW_WICK` v0 on `:HOLLOW_CATHEDRAL`. S119, V127 = 4.
-**230–233 the Infirmary gym (Gym 6)** — as GYM_PUZZLES; Corvin's sign; the gym guide; Wenlow's hint lines; Corvin (233) double battle, the ace line, the REMEDY BADGE, the TM; the ferrymen teach Surf. V127 = 5.
-
-**Trainer designer:** a Leach-canyon version of `MERIDIAN_DIRECTORATE` "Officer" (a double, Lv 31–33). **Items owner:** INVOICE (Key Item, flavour; the text changes each time), Corvin's TM is TM84 Poison Jab (GYM_PUZZLES). **Badge name:** the Remedy Badge (creator, 2026-11-21).
+## Trainers & Data Required (Chapter 7)
+- **Past-Cap Drill-Site Clash (`Lv 49–50` vs. Cap `48`):** `MERIDIAN_DIRECTORATE` "Sergeant" (`Magnezone 49, Bisharp 49, Electivire 50`) OR `HOLLOW_GRUNT_M` "Liberator" (`Krookodile 49, Excadrill 49, Zoroark 50`).
+- **Gym 6 `LEADER_SAHAR` (`Cap 48`, `:DESERT`):** `Hippowdon (45), Runerigus (46), Sandaconda (46), Krookodile (47), Flygon (47), Claydol (48)`.
+- **Past-Cap Rival `K3` `RIVAL_KESTREL` (`Lv 47–50` vs. Cap `48`):** `Staraptor (47), Scyther (48), Sneasel (48), Counter-Starter (49), Zweilous (49), Doublade (50)`.
+- **Rewards:** **Dune Seal** (Badge 6, unlocks Cap `52`), `HM STRENGTH`, `TM83 Bulldoze`, Key Item `DUNEHOLT RUBBING`.

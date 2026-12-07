@@ -190,7 +190,8 @@ events:
     move: fixed
     commands:
     - 'Mudlark: Sump went in a night. Fault pulled the plug.'
-    - 'Mudlark: Everything the Barons ever dropped in it''s lying out here. Guns. Bones. A grand piano. I''m keeping the piano.'
+    - 'Mudlark: Everything the Barons ever dropped in it''s lying out here. Cracked Poké Balls. Synchro-Collars. A grand piano.
+      I''m keeping the piano.'
 - type: event
   name: Stranded Grand Piano
   at:
@@ -212,8 +213,8 @@ events:
     through: true
     commands:
     - script: "if $game_self_switches[[821, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Only a smooth hollow in the mud-bank remains.\"\
-        ))\nelsif $player && $player.badge_count >= 15 && !$bag.has?(:SWAMPERTITE)\n  got = if defined?(pf_mega_stone)\n\
-        \    pf_mega_stone(:SWAMPERTITE, \"Half-buried in the warm tidal clay of the mud-bank islet: a glistening Swampertite!\"\
+        ))\nelsif $player && $player.badge_count >= 15 && !$bag.has?(:SWAMPERTITE)\n  got = if defined?(pf_mega_stone)\n \
+        \   pf_mega_stone(:SWAMPERTITE, \"Half-buried in the warm tidal clay of the mud-bank islet: a glistening Swampertite!\"\
         )\n  else\n    pbMessage(_INTL(\"Half-buried in the warm tidal clay of the mud-bank islet: a glistening Swampertite!\"\
         ))\n    pbReceiveItem(:SWAMPERTITE)\n  end\n  if got\n    $game_self_switches[[821, @event_id, \"A\"]] = true\n  \
         \  $game_map.need_refresh = true\n  end\nelsif $bag.has?(:SWAMPERTITE)\n  $game_self_switches[[821, @event_id, \"\

@@ -2062,7 +2062,7 @@ def build_821():
     # 5. Canonical Mudlark & Grand Piano (`story/36_SCRIPT_CH17.md` L88!)
     E.append(_npc('Mudlark Collector', [41, 48], 'NPC 20', 'left', [
         'Mudlark: Sump went in a night. Fault pulled the plug.',
-        'Mudlark: Everything the Barons ever dropped in it\'s lying out here. Guns. Bones. A grand piano. I\'m keeping the piano.',
+        'Mudlark: Everything the Barons ever dropped in it\'s lying out here. Cracked Poké Balls. Synchro-Collars. A grand piano. I\'m keeping the piano.',
     ]))
     E.append({
         'type': 'event', 'name': 'Stranded Grand Piano', 'at': [39, 49],

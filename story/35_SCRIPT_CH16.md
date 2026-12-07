@@ -1,435 +1,312 @@
-# Script: Chapter 16 — "Clear Air" (the Slag Road, Cogsworth, Gym 15; Rook's footage; Strade Works: the casting floor, the blueprints, Zekrom; Magnus; Operation Clear Air; Interlude IV)
+# Script: Chapter 16 — "The Machine & The Sump Raid" (Slag Mesa, Cogsworth, Gym 15 Magnus Strade, Strade Works, Freeing Zekrom & Interlude IV: Wenlow's Protect Stand)
 
-> **Final playable script** for Chapter 16. Maps: the Slag Road out of the Hush (801 the Slag Mesa and the Slagglass, 811 the Smokestack Parade), Cogsworth (400–402, plus the canteen and the clock-tower as [NEW] interiors), Gym 15 (410–414), Strade Works (403 the Foundry Floor; [NEW] 404 the Casting Floor, 405 the Drafting Vault, 406 the Engine Core Chamber), and Mirefen for **Interlude IV** (220 the stilt-walks, 223 Corvin's Infirmary and the Quiet Ward). The chapter ends on the supply-lift down to Midstair (830). None of these maps is built; the list at the end is what to build from.
-> Follows `story/34_SCRIPT_CH15.md`. Chapter 17 ("The Drowned Crown") follows. Sources: 07_ACT_IV Ch16, 03_CAST (Rook, Magnus, Marchetti, Quent, Corvin, Wenlow, Sallow, Brann), 08_ACT_V (the proof: the Arbiter Blueprints; Magnus at the governor; Rook cuts the grid), 09_MYSTERIES (#6 Voss at the dials, #14 UNIMPRINTED-01), NARRATIVE_KEYS (`:ch16_rook`, `:ch16_zekrom`, `:ch16_magnus`, `GO_OVERTIME`, `ROOK_CUTS_GRID`, `MAGNUS_EXPOSED`/`MAGNUS_KEPT_FAITH`, `VOSS_DISCREDITED`), 15_COMEDY Ch16 "Off Camera", GYM_PUZZLES Gym 15, WALKTHROUGH Ch16, the boss `:ZEKROM_ENGINE` (102_Boss_Zekrom.rb), the Trials quests `NA_LIFT_STRIKE` and `AS_FORGE_REMEMBERS`, `design/CHAPTER_BEATS.md`, `design/DENSITY_STANDARD.md`.
+> **Final playable script** for Chapter 16 (**Act IV — The Drowned Crown**, 2026-12-07 Story Reboot).
+> **Scope:** **Slag Mesa** (`801`), **Smokestack Parade** (`811`), **Cogsworth** (`400–402`, Canteen, **Clock-Tower** `408`, Sallow's Airship Dock), **Gym 15 — Magnus Strade** (`410–414`, `:FACTORY`), **Strade Works Infiltration** (`403` Foundry Floor, `404` Casting Floor, `405` Drafting Vault, `406` Engine Core Chamber — freeing `Zekrom`), and **Interlude IV: The Sump Raid** (`220` Mirefen Stilt-Walks & `223` Corvin's Infirmary / Quiet Ward).
+> **Player Level Cap:** **`83`** (beating Gym 15 Magnus Strade awards the **Gear Seal** and unlocks **Cap `86`**!).
+> **Past-Cap Law (Act IV — Standard Story Mode ONLY):** Every major trainer fields **6 Pokémon**. Key story battles exceed your player cap (`83`): **Casting Floor Tag PC + Rook vs. Marchetti + Quent (`Lv 84–85`)**, and **Multi-Bar Boss `Zekrom` (`Lv 85–86`, 3 Bars)**!
+> **100% Pokémon-World Soul (CRITICAL):** Strictly Pokémon, Moves, Synchro-Collars, and Plate/Lattice tech throughout! During **Interlude IV (`SUMP-1`)**, Wenlow dies shielding nine-year-old Ama's Quiet Ward stretcher behind his bruised **Chansey's `Protect` barrier** against a **collar-overclocked `Magnezone`'s overloaded `Hyper Beam / Zap Cannon`** — leaving his dented bandage tin (`pf_wenlow_tin` from Ch4 Ebbmouth!) rolling across the wet timber planks!
+> **Traveling Crew:** **PC + Rook Calder** (reuniting off-camera in Cogsworth's workers' canteen!).
+> **Sources:** `07_ACT_IV.md`, `03_CAST.md`, `09_MYSTERIES_FORESHADOWING.md`, `10_CHOICES_ENDINGS.md` (`:ch16_rook`, `:ch16_zekrom`, `:ch16_magnus` / `:magnus_choice`, `GO_OVERTIME`), `13_CUTSCENES.md` (`ZEK-1`, `SUMP-1`), `15_COMEDY.md` (Ch16 `"Chat Has Opinions"` + Strict No-Jokes Zone from Operation Clear Air through chapter close!), `16_SIDEQUESTS_AND_BONDS.md` (`EL_DOLL_WHO_WAITED`, `ZE_RETURN_TO_SENDER`, `ZE_LAUREATE`, `NA_LIFT_STRIKE`, `CB_MAGNUS_CLOCKTOWER`, `CB_ROOK_TAMSIN_3`).
 
 ## Conventions
-As in the earlier scripts. **Portrait cast here:** Rook, Magnus, Marchetti, Quent, Corvin (radio or cell only), **Wenlow** (playable in the Interlude), Sallow (if `:expose`), Brann (the optional forge), and the PC (no authored line this chapter). **Plain:** the Cogsworth workers, the canteen cook, the Unity Rally screens (Voss's voice, `[name: Voss (screen)]`), the Nadir commuters, the Directorate officers, the patients, every trainer.
-**Gym 15** is a single battle: `Prismfall.gym_battle(15)`. **The casting floor** is a tag double: `pbRegisterPartner(:LEADER_ROOK, "Rook", 16)`, then `TrainerBattle.start(:MERIDIAN_MARCHETTI, "Helene", 2, :MERIDIAN_QUENT, "Percival", 1)` on `:FACTORY`. The Rook partner team, `[LEADER_ROOK,Rook,16]`, is now in PBS. **Zekrom** is `Prismfall::Bosses.wild_battle(:ZEKROM_ENGINE)` (registered; its bar 2 turns the field to `:SCRAPYARD`).
-**Counter:** V137 **CH16_STEP** (new; design/FLAGS.md): 0 on the Slag Mesa · 1 Cogsworth: the Unity Rally · 2 Rook in the canteen (`:ch16_rook`) · 3 Gym 15 won · 4 the casting floor won · 5 the blueprints (S144) · 6 Zekrom freed (S145) · 7 Magnus (`:ch16_magnus`) · 8 Operation Clear Air (S146) · 9 Interlude IV · 10 the supply-lift at dawn (chapter closed; V102 = 17).
-**State set here:** S144 CH16_BLUEPRINTS_GOT, S145 CH16_ZEKROM_DONE, S146 CH16_PURGE_BEGUN. Keys: `:ch16_rook`, `:ch16_zekrom` (`:freed`, set after the boss whatever the result), `:ch16_magnus`. Game over: `GO_OVERTIME`. Key Item: **ARBITER BLUEPRINTS**.
-
-## The chapter's key events (design/CHAPTER_BEATS.md)
-1. **The Arbiter blueprints and Zekrom freed.** In Strade Works' drafting vault:
-   - eighteen locks built *into the new Festival arena*;
-   - a keystone cradle "to be recovered from site AURELIA";
-   - **"Calibration subject: UNIMPRINTED-01. Retention: indefinite."**
-
-   In the core chamber, the Dark Stone has cracked open around a half-emerged Zekrom bound in golden cable. You free it; you don't beat it.
-   - **Build-up:** Ch14's telemetry ("he's tuning you"), Ch15's young Voss at the dials, Larch's "never let them examine you".
-   - **Payoff:** you read your own designation in someone else's handwriting.
-   - **Consequence:** the Engine's first core is lost (Voss must reroute through Lumen's grid in Ch21), and the blueprints become a third of the Act V proof.
-2. **The Sump Purge begins, and Wenlow dies.** "Operation Clear Air" sends the Directorate down into Nadir. Interlude IV is played as Wenlow, and the death **can't be prevented**.
-   - **Build-up:** Wenlow since Ch6 (cheerful, clumsy, "I've read the book twice"), Corvin's Quiet Ward, the Fault draining the Sump.
-   - **Consequence:** Nadir's anger (Ch17's independence), Corvin's grief, and the act's moral floor.
-
-## Density (design/DENSITY_STANDARD.md; agents build from this section)
-| Item | This chapter |
-|---|---|
-| Story/boss/rival fights (≥4) | **Gym 15 Magnus** · **the casting floor (PC + Rook vs Marchetti + Quent)** · **Zekrom** · **Interlude IV: Wenlow vs two officers** (all critical) · optional: the `NA_LIFT_STRIKE` officer, Brann's forge sparring |
-| Route/gym/dungeon trainers (12–20) | 18 (roster at the end): the Slag Mesa 4, the Smokestack Parade 3, Cogsworth 2, Gym 15 6 (GYM_PUZZLES), Strade Works 3 |
-| EventMons (≥3) | **Varoom "Lugnut"** (gift, a Nadir mechanic in the canteen) · **Heatmor "Torch"** (static, the Slagglass) · **Galarian Weezing "Clear Air"** (static, the top of the Smokestack Parade) |
-| Hangouts (2–4) | Rook in the canteen · *one of* Magnus at the clock-tower (`:conscience`) / Sallow at her airship dock (`:expose`) · Brann's forge (optional quest, any time from 15 badges) |
-| Glassfall Slivers (4–6) | 5: the Slagglass, a Smokestack Parade chimney-top, Cogsworth's clock-tower, the canal floor (**Dive**, from the bathysphere works), the drafting vault's waste-bin |
-| Trials quests (≥3) | `NA_LIFT_STRIKE` (Midstair, **closes when the Purge begins**, S146) · `AS_FORGE_REMEMBERS` (Brann, from 15 badges) · new **`ZE_LETTERS_DOWN`** (the commuters' letters, delivered in Ch17) · `ZE_RETURN_TO_SENDER` and `EL_DOLL_WHO_WAITED` (Mega quests, from 14 badges) |
-| Badge overlay | Badge 15: `encounters_badgetiers.txt` tier for 801, 811 |
-**No jokes** from the Operation Clear Air broadcast (V137 7 → 8) to the end of the chapter. "Off Camera" plays in the canteen at V137 1 → 2.
+- **Portrait Cast (Multi-Expression `CAST`):** Rook, Magnus, Marchetti, Quent, Corvin, **Wenlow** (playable in Interlude IV!), Brann (optional forge), plus 1-portrait side cast: Councillor Renata Sallow (`SALLOW`).
+- **Plain `[name: X]`:** Cogsworth Workers, Canteen Cook, Voss on Plaza Screen (`[name: Voss (screen)]`), Nadir Commuters, Directorate Officers & Lieutenant, Infirmary Patients, Radio Voices, route/gym trainers.
+- **Gym 15 Call:** `Prismfall.gym_battle(pfm_gym(:LEADER_MAGNUS), double: false)` on `:FACTORY`.
+- **Casting Floor Tag:** `pbRegisterPartner(:LEADER_ROOK, "Rook", 16)` + `TrainerBattle.start(:MERIDIAN_MARCHETTI, "Helene", 2, :MERIDIAN_QUENT, "Percival", 1)` on `:FACTORY → :SCRAPYARD` (Past-Cap `Lv 84–85`!).
+- **Zekrom Call:** `Prismfall::Bosses.wild_battle(:ZEKROM_ENGINE)` (Past-Cap `Lv 85–86`, 3 Bars, `:FACTORY → :SCRAPYARD`).
+- **Counter `V137` (`CH16_STEP`):** `0` Slag Mesa · `1` Cogsworth Unity Rally · `2` Canteen Rook Reunion (`:ch16_rook`) · `3` Gym 15 Won (`Gear Seal`, Cap `86`, `Dive`) · `4` Casting Floor Tag Won · `5` Arbiter & Project NULL Blueprints (`S144`) · `6` Zekrom Freed (`ZEK-1`, `S145`) · `7` Magnus Choice (`:ch16_magnus`) · `8` Operation Clear Air (`S146`) · `9` Interlude IV: The Sump Raid (`SUMP-1`) · `10` Dawn Supply-Lift (`V102 = 17`).
+- **State Set Here:** `S144 CH16_BLUEPRINTS_GOT`, `S145 CH16_ZEKROM_DONE`, `S146 CH16_PURGE_BEGUN`, `V119 INTERLUDE_ACTIVE` (`4` during Interlude IV → `0` restored). Keys: `:ch16_rook`, `:ch16_zekrom`, `:ch16_magnus` (alias `:magnus_choice`). Game Over: `GO_OVERTIME`. Key Items: `ARBITER BLUEPRINTS`, `pf_wenlow_tin` *(commemorative flag/item callback)*.
+- **Strict No-Jokes Zone:** From the **Operation Clear Air** plaza broadcast (`V137 7 → 8`) through all of Interlude IV (`SUMP-1`), Corvin's grief, and the dawn lift down into burning Nadir!
 
 ---
 
-# CHAPTER 16 — "Clear Air"
+# CHAPTER 16 — "The Machine & The Sump Raid"
 
-**Chapter start:** V102 = 16, V137 = 0. The Hush's far edge; the sound comes back. Quest log "Eighteen Roads": *North-east to Cogsworth and the Slag Mesa. Gym 15.*
+**Chapter start:** `V102 = 16`, `V137 = 0`.
+`CHAPTER CARD: Chapter 16, "The Machine & The Sump Raid".`
+**Quest Log ("Eighteen Roads"):** *Cross the Slag Mesa to Cogsworth Foundry (Gym 15). Find what Strade Works is building.*
+*(Note: Returning trainers with 14+ Seals can also clear **`EL_DOLL_WHO_WAITED`**, **`ZE_RETURN_TO_SENDER`**, and **`ZE_LAUREATE`** across Elowen and Zenith!)*
 
-## Map 801 — the Slag Mesa (`:WASTELAND`) and the Slagglass
-Zenith's eastern waste: a mesa of slag heaps, black and grey, steaming in the rain, run off from three hundred years of foundries. On the skyline, Cogsworth: smokestacks that never stop, and clock-towers. The **Slagglass** is a field of fused slag that has turned to Bleed-glass. It hums. Wild Pokémon flicker in and out of it.
-- **The Slagglass:** **Glassfall Sliver** in a slag bubble. A **Heatmor "Torch"** (static, Lv 67, Flash Fire) at a Durant mound, eating the colony one at a time very politely. Durant cries play from inside the mound.
-- A scrap-picker from Nadir: "Day shift's Zenith folk. Night shift's ours. Third shift's anyone who'll take it. I'm all three. You learn to sleep standing up. Like a horse. Like a sad horse."
-- A Meridian sign every hundred yards: "REMEDIATION ZONE. UNITY THROUGH INDUSTRY." The sign is rusting.
-Trainers (Lv 67–68): a worker (a scrap-picker), a punk, a biker, an engineer (Meridian survey).
+---
 
-## Map 811 — the Smokestack Parade (`:FACTORY`)
-A road of chimney-stacks and gantries into Cogsworth. Directorate banners hang from every gantry. On the tallest chimney, reached by a service ladder: **Glassfall Sliver**, and a **Galarian Weezing "Clear Air"** (static, Lv 67, Neutralizing Gas) sitting in the chimney's mouth, breathing smoke in and breathing out clean air. A worker at the foot of the ladder: "Nobody's told it to stop. Nobody's told it to start. It just does it. Best thing in Cogsworth."
-Trainers (Lv 68): a worker, a scientist, a Directorate officer on a gantry ("Papers. ...You're the ferry child. The Director said you'd come. The Director says a lot of things.").
+## Maps 801 & 811 — Slag Mesa (`:WASTELAND`) & Smokestack Parade (`:FACTORY`)
+- **Slag Mesa (`801`):** Three hundred years of steaming foundry slag; fused Bleed-glass field (**Slagglass**) holding **Glassfall Sliver #1** and static **Heatmor "Torch"** (`Lv 78`, Flash Fire) dining politely beside a Durant mound. 4 trainers (`Lv 78–79`: Scrap-picker Doyle, Punk Vex, Biker Ratchet, Surveyor Hale).
+  - `[name: Scrap-Picker] Day shift's Zenith. Night shift's Nadir. Third shift's whoever won't collapse.`
+- **Smokestack Parade (`811`):** Chimney gantries hung with Directorate sunbursts; climbing the highest stack yields **Glassfall Sliver #2** and static **Galarian Weezing "Clear Air"** (`Lv 78`, Neutralizing Gas — *"Just breathes soot in and clean air out. Best thing in Cogsworth."*). 3 trainers (`Lv 79–80`: Stoker Maeve, Dr. Ilkley, Officer Penrose).
 
-## Cogsworth (400–402): **the Unity Rally** (autorun at the main plaza, V137 == 0 → 1)
+---
+
+## Maps 400–402, 408 — Cogsworth: **The Unity Rally** (`V137 == 0 → 1`)
 ```
-(Cogsworth. Three shifts, and the shift-whistles never quite stop. A clock-tower over every street, all of them chiming the quarter at once.)
-(The main plaza: a crowd under a giant screen, Directorate banners down every wall. On the screen, Aurelian Voss, in a white suit, filling the sky.)
+(Three-shift iron foundries roaring day and night; clock-towers chiming the quarter together. Under a colossal plaza screen fills a silent crowd beneath Aurelian Voss's serene face.)
 [name: Voss (screen)] Order. Light. Unity.
-[name: Voss (screen)] For three hundred years the Bleed has eaten our children.
-[name: Voss (screen)] Strade Works is building the machine that ends it.
-[name: Voss (screen)] Every rivet you set this shift is a child who never turns to glass.
-[name: Voss (screen)] Order. Light. Unity.
-(The crowd says it back. Not loud. On time.)
-[name: Worker] (next to you, quietly, to nobody) Don't know what we're building.
-[name: Worker] Big, whatever it is. Round. Eighteen of something.
+[name: Voss (screen)] For three centuries the Bleed has devoured Velmora's children.
+[name: Voss (screen)] Strade Works builds the machine that ends it forever.
+[name: Voss (screen)] Every rivet set tonight is a child who never turns to glass.
+[name: Worker] Don't know what we're forging. Round, massive. Eighteen locks.
 V137 = 1.
 ```
-- **Cogsworth (400):** the Center (401), the Mart (402; Badge-15 stock, Metal Coat, Synthetic Seeds), the **bathysphere works** at the canal (Dive suits after Gym 15, as WALKTHROUGH: "Dive from the bathysphere works"). The **canal floor** (Dive) has **Glassfall Sliver**.
-- **The clock-tower** [NEW interior]: a stair up through the works of the biggest clock; at the top, **Glassfall Sliver** behind the minute-hand's counterweight. After `:conscience`, it's Magnus's hangout (below).
-- Townsfolk: a Nadir commuter with a lunch-tin: "Lift up at five, lift down at nine. My mum says I smell of Zenith now. I say she smells of Nadir. We're both right." A foreman, about Voss: "Man pays on time. You'd be surprised how much you'll forgive a man who pays on time."
-- **`NA_LIFT_STRIKE`** (optional; Midstair, via the Cogsworth lift-head; as catalogued). **It closes when the Purge begins (S146)**: the union's last strike. After that the lifts run Directorate traffic only, and the giver's line becomes "They broke it. With the lifts still full."
-- **New: `ZE_LETTERS_DOWN`** (optional; rank 1; giver: the commuter with the lunch-tin). Five Nadir commuters on the third shift each have a letter for home. The lift's post-sack is "full, they say", so the PC carries them. Collecting all five before the Purge (S146) is the quest; delivering them happens in Ch17's Nadir. One of them is addressed to "Mum, Underveil, the green door." **Reward:** Odessa's postbag ribbon (a Gale Post standing + 1, a Codex line).
+- **Cogsworth Facilities & Sidequests (`400–402, 408`):**
+  - Center (`401`), Mart (`402`: Badge-15 stock, Metal Coat, Synthetic Seeds), 2 trainers (`Lv 80`: Ace Trainer Delphine, Gentleman Cardew).
+  - **Bathysphere Works (`400` canal):** Unlocks **Dive** suits after Gym 15 (**Glassfall Sliver #4** on canal floor).
+  - **Clock-Tower (`408`):** Climb the giant gears for **Glassfall Sliver #3** — becomes **`CB_MAGNUS_CLOCKTOWER`** hangout after `:conscience`!
+  - **`NA_LIFT_STRIKE`:** Midstair lift-union strike quest (**closes permanently once `S146` Operation Clear Air starts!**).
+  - **`ZE_LETTERS_DOWN`:** Collect five third-shift Nadir commuters' letters for home before `S146` (delivered in Ch17 Underveil, including `"Mum, Underveil, the green door"`!).
 
-## The canteen: **Rook, off-camera** (touch, a hunched figure at the back table, V137 == 1 → 2)
+---
+
+## Cogsworth Workers' Canteen: **Rook Incognito** (`V137 == 1 → 2`)
+*(Comedy Scene Ch16 `"Chat Has Opinions"` from `15_COMEDY.md` §4 — strictly BEFORE Strade Works & Sump Raid!)*
 ```
-(The workers' canteen. Steam, noise, long tables, soup. At the back, alone, unshaven, in a borrowed work-coat with his holo-jacket balled up under the bench: Rook Calder. No drone. Nobody's recording.)
-[portrait: ROOK, neutral] Hey. Hey. Don't — don't say my name.
-[name: Rook] Sit down. Please.
+(Steam, clattering soup bowls, off-shift foundry hands. Hunched in a grey work-coat at the back table without his Rotom drone sits unshaven Rook Calder — whispering intently to a potted fern!)
+[portrait: ROOK, smug] Chat, do we look undercover? Rate the hoodie one to ten.
+[portrait: ROOK, panic] [emote: sweat] Wait — there's no drone. I'm talking to a fern.
+> Ten out of ten.
+[portrait: ROOK, happy] Thanks, fern! ...Wait, that was you. Don't tell Tamsin I talked to a fern!
 ```
-**Comedy scene Ch16, "Off Camera"** (15_COMEDY as written). Then:
+- **Sidequest Hook — `CB_ROOK_TAMSIN_3` *(Rook ↔ Tamsin Slow-Burn Romance!)*:** Between soup bites, Rook anxiously shows you a half-typed off-camera Rotom-text to Tamsin (*"Does silk thread wash out foundry soot? Asking for a coat. Not filming this."*) and asks your advice on sending it — deepening the Rook ↔ Tamsin romance flag ahead of Ch20's Ribbon scene!
+- **Gift EventMon:** Nadir mechanic at the next table gifts **Varoom "Lugnut"** (`Lv 48`, Overcoat — *"Outgrew my lunch-tin. You look like you've got a bigger one."*).
+
+### Rook's Spire Footage (`CHOICE :ch16_rook`)
 ```
-[portrait: ROOK, neutral] (pushing the bowl away) I've been going to the Spire every night since the Lowlight.
-[name: Rook] To see them. Dex. The other eleven.
-[name: Rook] I just stand there. Nobody films that.
-[portrait: ROOK, sad] And I've been doing something else.
-[name: Rook] The Spire's security system backs up to the building I'm contracted to.
-[name: Rook] I've got the password. They never changed it.
-[name: Rook] I've been copying the footage.
-(He slides a small Lattice-glass slate across the table and taps it. Grey, silent footage: a Spire service corridor, night. A figure in a long coat swipes a keycard at the Plate Vault door. The light goes green. The figure turns, and it's Sable.)
-[name: Rook] Sable. With a Meridian keycard. The night of the Lowlight.
-[name: Rook] I've had it for months.
-[name: Rook] I was scared. I'm still scared.
-[name: Rook] You're the only person I know who isn't scared of anything.
-(You are, actually. He doesn't need to know.)
-[portrait: ROOK, neutral] So. Tell me what to do.
-[name: Rook] Put it out now?
-[name: Rook] Or sit on it, smile for the cameras, and wait for the worst possible moment?
+(Rook pushes his empty bowl aside, lowering his voice beneath the canteen din.)
+[portrait: ROOK, sad] I've gone back to Lowlight Alley every night. To see Dex and his Yamper.
+[name: Rook] Nobody films that. And with Calla Wren's help, I pulled Spire's vault backups.
+(He slides a small Lattice slate across the table. Grainy security footage plays: a woman in a long coat swiping a live Meridian keycard at the Zap Plate Vault on Lowlight night — turning clearly into SABLE!)
+[portrait: ROOK, neutral] Sable. Meridian keycard. Night of the Shatter.
+[name: Rook] I've held this for months. Tell me what to do, \PN.
+[name: Rook] Leak it across every screen tonight — or hold it for Crownhaven's opening night?
 ```
 ```
-> Leak it now. (leak_now)
+> Leak the Spire footage right now. (leak_now)
   Script: pf_choose(:ch16_rook, :leak_now)
-  [portrait: ROOK, neutral] (a long breath) Okay. Okay. Rotom — no. No Rotom.
-  [name: Rook] I'll do it myself. Old-fashioned. A post on every channel I've got.
-  (He taps the slate. Somewhere above Cogsworth, on every screen, the grey footage plays between the Unity Rally clips.)
-  [portrait: ROOK, shocked] (his own slate buzzes forty times in a row) That's Meridian legal. That's Meridian legal.
-  [name: Rook] That's — oh, that's my contract. That's my contract being terminated.
-  [name: Rook] By message. With an emoji.
-  [portrait: ROOK, happy] (laughing, shaky) I'm fired. I'm blacklisted from the Spire.
-  [name: Rook] I'm — I think I'm free? Is this what it feels like?
-> Hold it for the Festival. (hold)
-  Script: pf_choose(:ch16_rook, :hold)
-  [portrait: ROOK, happy] (pocketing the slate) The worst possible moment. Opening ceremony.
-  [name: Rook] Forty thousand people and Voss on the dais.
-  [name: Rook] I can do that. I'm good at moments. It's the only thing I'm good at.
-  [portrait: ROOK, sad] And I keep my keycards. All of them.
-  [name: Rook] Including the ones that open Strade Works.
-  (A beat.)
-  [name: Rook] Want to see what they're building?
+  [portrait: ROOK, neutral] Okay. No Rotom. Every Zenith feed at once.
+  (Across Cogsworth's plaza screens, Sable's vault footage cuts straight over Voss's Unity Rally! Rook's slate vibrates forty times nonstop.)
+  [portrait: ROOK, shocked] Meridian legal. Legal again. Oh — my contract's terminated by text.
+  [portrait: ROOK, happy] Blacklisted from Spire! ...Wait. Is this what being free feels like?
+  [name: Rook] Good news: Meridian forgot to cancel my Strade Works contractor card. Let's move.
+> Hold it for the Festival opening ceremony. (hold)
+  Script: pf_choose(:ch16_rook, :hold)   # sets ROOK_CUTS_GRID!
+  [portrait: ROOK, happy] Forty thousand people and Voss onstage. Worst possible moment.
+  [name: Rook] I'm good at moments. And I keep my Spire clearance AND my Strade keycards.
+  [portrait: ROOK, neutral] Want to see what Strade Works is really building tonight?
 V137 = 2.
 ```
-*(NARRATIVE_KEYS: `:leak_now` MERIDIAN−2 HOLLOW+1; Kroll exposed realm-wide even without Ch13's evidence; Rook can't cut the grid in Ch21 or reach the Zap Plate unless Marchetti turns. `:hold` → `ROOK_CUTS_GRID`. **On `:leak_now`, Rook still has the Strade Works keycards.** Meridian revokes his Spire access, not the contractor cards it forgot it had issued: "Nobody cancels the cards. Nobody ever cancels the cards." The infiltration happens on both branches.)*
-- **Gift: Varoom "Lugnut"** (Lv 40, Overcoat), from a Nadir mechanic at the next table who's been listening: "It lives in my lunch-tin. It's outgrown the lunch-tin. You look like someone with a bigger lunch-tin."
-- **Hangout, Rook in the canteen** (from V137 >= 2 until S146): *Off Camera*, Rook trying ordinary things for the first time. Laundry. Queuing. Being bad at something with nobody watching. It's the comedy runner's soft side.
 
-## Gym 15 — Strade Works (410–414, `:FACTORY`)
-As GYM_PUZZLES Gym 15: 410 Gatehouse (teach: the tick clock), 411 Assembly Line (twist: shared belt groups), 412 Crane Bay (combine: feed the press a crate), 413 the arena, **414 Tolerance Lab** (Mastery, optional). Gym trainers (6): Engineer ×2, Worker ×2, Scientist, Meridian Foreman; Lv 67–70.
-*(GYM_PUZZLES 413 mentions "the partner battle with his apprentice comes just before". That's superseded: the partner battle is the casting floor **after** the gym, per 07_ACT_IV and this script.)*
-- **Klink foreman at 410:** "The line moves when you move. Mr. Strade likes it that way. Mr. Strade likes everything a particular way."
+---
 
-### 413 — the Warden Arena
+## Gym 15 — Strade Works Foundry (`410–414`, `:FACTORY` · Cap `83`)
+- `410` Gatehouse (tick-clock teach) · `411` Assembly Line (shared conveyor belts) · `412` Crane Bay (crate press) · `413` Arena · `414` Tolerance Lab (optional Mastery).
+- **Gym 15 Trainers (6, Lv 79–82):** Engineer ×2, Worker ×2, Scientist, Meridian Foreman.
+
+### Map 413 — Warden Magnus Strade (`Steel`, Single Battle, Full 6-Mon · Cap `83`)
 ```
-(A clean white arena in the middle of the foundry. A man in an immaculate grey suit, a prosthetic right hand of polished steel, consulting a pocket watch.)
-[portrait: MAGNUS, neutral] Four minutes and twelve seconds through the Crane Bay.
-[name: Magnus] Two seconds over tolerance. Acceptable.
-[name: Magnus] Faith gave us three hundred years of the Bleed.
-[name: Magnus] Engineering will give us the next three hundred without it.
-[name: Magnus] I'm told that's a slogan now. I wrote it as a sentence.
-[name: Magnus] Begin when ready. I'm always ready. It saves time.
-BATTLE: Prismfall.gym_battle(15)
+(A spotless white steel arena suspended above roaring crucibles. Magnus Strade checks a silver pocket watch with his self-engineered prosthetic left hand.)
+[portrait: MAGNUS, neutral] Four minutes twelve through the Crane Bay. Acceptable tolerance.
+[name: Magnus] Faith gave Velmora three centuries of Bleed. Engineering ends it cleanly.
+[name: Magnus] Begin when ready. I am always ready — it saves time.
+BATTLE: Prismfall.gym_battle(pfm_gym(:LEADER_MAGNUS), double: false)
+# LOCKED Full 6-Mon Precision Team (Cap 83):
+# Klinklang (80) · Excadrill (81) · Kingambit (81) · Corviknight (82) · Magnezone (82)
+# Ace: Mega Metagross "Engine" (83 — four linked brains out-calculating a supercomputer!) on :FACTORY.
 ```
-- **Mid-battle (Metagross "Engine" Mega Evolves):** "The foundry hammers its plating home. Tolerances: zero." `[bubble: MAGNUS, neutral, sparkle]`
-- **Win:**
+- **Mid-battle (Metagross Mega Evolves):** `[bubble: MAGNUS, neutral, sparkle] Foundry plating locked. Tolerances: zero.`
 ```
-[portrait: MAGNUS, neutral] (closing the watch) Within tolerance. Yours, not mine.
-RECEIVE: the TOLERANCE BADGE (badge 15). RECEIVE: TM91 FLASH CANNON.
-[name: Magnus] The bathysphere works will fit you for a diving suit.
-[name: Magnus] The canals here go down further than people think. Most things do.
-RECEIVE: (at the bathysphere works) DIVE.
+(WIN:)
+[portrait: MAGNUS, neutral] Within tolerance. Yours, not mine.
+RECEIVE: GEAR SEAL (Badge 15 — Unlocks Player Level Cap 86!) & TM91 FLASH CANNON.
+[name: Magnus] Visit the bathysphere works for a Dive suit. Canals here run deeper than maps show.
+RECEIVE: DIVE SUIT (at Bathysphere Works).
 V137 = 3.
 ```
-*(Badge name, proposed: the **Tolerance Badge**. The VS plate reads ARTIFICER above MAGNUS.)*
+*(Optional Forge Thread from 15 Seals onward: visiting **Brann Holloway** at Cindervault Hearthguild Hall `244` triggers **`AS_FORGE_REMEMBERS`** and awards **`CAMERUPTITE`**!)*
 
-## Strade Works, the night shift: **the infiltration** (touch, Rook at the works' side gate, V137 == 3)
-```
-(Night. The works' side gate. Rook in his borrowed work-coat, with a lanyard of keycards.)
-[portrait: ROOK, neutral] Rule one. We go when the whistle goes. No heroics.
-[name: Rook] Rule two. I'm in charge of rule one.
-(He swipes. Green. The gate opens onto the night shift: three hundred workers, sparks, a noise like the inside of a bell.)
-```
-- **The Foundry Floor (403):** a stealth-lite crossing. Night-shift foremen patrol fixed step-routes (Gym 16's guard system, reused). Being seen means a fight (Strade Works trainers ×3, Lv 69–70) instead of a reset: "Papers!" Rook: "We're from Quality." The foreman: "Quality doesn't come at night." Rook: "That's what makes it quality."
+---
 
-### 404 — the Casting Floor: **PC + Rook vs Marchetti + Quent** (touch, critical; V137 == 3 → 4)
+## Maps 403–406 — Strade Works Night Infiltration (`PC + Rook` Tag Team!)
+- **Foundry Floor (`403`):** Rook swipes his contractor lanyard at the side gate (*"Rule one: when the whistle blows, we run. No heroics!"*). Stealth-lite night-shift floor with 3 patrolling foremen (`Lv 81–82`: Briggs, Oyelaran, Engineer Pask).
+
+### Map 404 — Casting Floor: **Tag Battle `PC + Rook` vs. `Marchetti + Quent`** *(Past-Cap `Lv 84–85`!)* (`V137 == 3 → 4`)
 ```
-(The Casting Floor: a hall the size of a cathedral, molten metal running in channels, ladles the size of houses on chains overhead. On a gantry, waiting, Director Marchetti and Doctor Quent.)
+(Cathedral-sized hall of glowing molten channels and suspended iron ladles. Waiting on the center gantry stand Commander Helene Marchetti and beaming Dr. Percival Quent!)
 [if MARCHETTI_TURNED]
-  [portrait: MARCHETTI, neutral] (not quite looking at you) I'm here because he's here. Don't read anything into it.
-  (A pause.)
-  [name: Marchetti] Read something into it.
+  [portrait: MARCHETTI, neutral] I'm here because he is. Don't read into it. ...Actually, do.
 [else]
-  [portrait: MARCHETTI, neutral] The Spire logged a contractor card at the side gate.
-  [name: Marchetti] Forty minutes ago. I didn't think it'd be you, Calder.
-[portrait: QUENT, happy] And the young person! You never came for your medical.
-[name: Quent] I'll take that as a "later". Most people mean later.
-[portrait: ROOK, angry] (stepping up beside you, voice shaking, standing anyway) Hey. Doctor. Chat says you're creepy.
-[name: Rook] Chat's right for once.
-Script: pbRegisterPartner(:LEADER_ROOK, "Rook", 16)
-BATTLE: TrainerBattle.start(:MERIDIAN_MARCHETTI, "Helene", 2, :MERIDIAN_QUENT, "Percival", 1) — tag double; `:FACTORY` (Bronzong's Explosion or three quakes → `:SCRAPYARD`).
-(LOSE: whiteout to 401; the infiltration restarts at the side gate, with Gym 15 kept.)
+  [portrait: MARCHETTI, neutral] Spire logged your contractor card forty minutes ago, Calder.
+[portrait: QUENT, happy] And our favorite anomaly! Still skipping your medical, I see!
+[portrait: ROOK, angry] Hey, Doctor? Chat says you're deeply creepy. Chat's right for once!
+WARNING: PAST-CAP ADMIN TAG! Marchetti & Quent field Lv 84–85 Pokémon (Player Cap: 83)!
+Script: pbRegisterPartner(:LEADER_ROOK, "Rook", 16)   # Kilowattrel 82, Toxtricity 82, Rotom-Wash 83
+BATTLE: TrainerBattle.start(:MERIDIAN_MARCHETTI, "Helene", 2, :MERIDIAN_QUENT, "Percival", 1)
+# Marchetti (Bastiodon 84, Corviknight 84, Mega Houndoom 85) + Quent (Bronzong 84, Magnezone 84, Porygon-Z 85)
+# Field: :FACTORY (shifts to :SCRAPYARD on Bronzong Explosion or heavy Ground shockwaves!).
 (WIN:)
 [if MARCHETTI_TURNED]
-  [portrait: MARCHETTI, neutral] (to her troopers, flat) They went up the east stair. Go up the east stair.
-  (They go up the east stair. You're on the west one.)
+  [portrait: MARCHETTI, neutral] Troopers! They broke for the east stair — sweep east!
+  (Her officers thunder east. You and Rook slip quietly up the unguarded west stair.)
 [else]
-  [portrait: MARCHETTI, angry] (Houndoom down, breathing hard) Get the doctor out. The floor's going.
-[portrait: QUENT, neutral] (being helped away, smiling at you over a shoulder) Such interesting readings. You really should let me look.
-[name: Quent] It would save everybody a great deal of trouble.
+  [portrait: MARCHETTI, angry] Pull the doctor back! The gantry's buckling!
+[portrait: QUENT, neutral] Simply dazzling readings! Do drop by Crownhaven soon!
 V137 = 4.
 ```
-*(Mega Houndoom is the pair's one Mega (WALKTHROUGH). On `MARCHETTI_TURNED` she still fights: "I don't throw fights. I just lose them carefully.")*
 
-### 405 — the Drafting Vault: **the Blueprints** (touch, the central drafting table, V137 == 4 → 5; key event 1)
+### Map 405 — Drafting Vault: **Arbiter Engine & Project NULL Blueprints** (`V137 == 4 → 5`, `S144`)
 ```
-(The Drafting Vault: tall cabinets, drafting lamps, blueprint-paper hung on lines like washing. Silent. At its centre, a table as long as a ship with one blueprint pinned across all of it.)
-(A ring. A stadium-sized ring of eighteen locks, built into the bowl of a new arena. The title block: CROWNHAVEN FESTIVAL ARENA (RENOVATION). ARBITER ENGINE — INSTALLED SYSTEM.)
-(In the middle of the ring: a cradle. A margin note in neat engineer's hand: "Keystone. To be recovered from site AURELIA.")
-(At the bottom of the sheet, a box, the kind every blueprint has, for the load it's built to carry.)
+(Drafting lamps over a ship-length table pinned with colossal blue-ink schematics — and **Glassfall Sliver #5** crumpled in the waste-bin beside a whirring copier!)
+(Sheet One: CROWNHAVEN FESTIVAL ARENA RENOVATION — ARBITER ENGINE. Eighteen Plate locks built directly beneath the arena stone around a golden hand-shaped cradle: "Keystone — recover from site AURELIA.")
+(At the sheet's lower margin, boxed in neat black ink:)
 (CALIBRATION SUBJECT: UNIMPRINTED-01. RETENTION: INDEFINITE.)
-(You read it twice. It doesn't change.)
-[portrait: ROOK, shocked] (reading over your shoulder) "Unimprinted"... that's — that's you.
-[name: Rook] That's what they call you on the screens.
-[name: Rook] "Retention"? What's "retention"?
-(The copier at the end of the table is already running; Rook set it going when you came in. Sheet by sheet, the blueprints feed through.)
-RECEIVE: ARBITER BLUEPRINTS (Key Item). Switch S144 CH16_BLUEPRINTS_GOT = ON.
-V137 = 5.
+(Sheet Two: PROJECT NULL — SYNTHETIC RKS PROTOTYPE. Anatomical blueprint of a chimera beast wearing a heavy iron control mask engineered to imitate Arceus's Multitype!)
+[portrait: ROOK, shocked] "Unimprinted-01"... that's YOU! What the blazes is "indefinite retention"?!
+[name: Rook] And what did Quent build in that second folder?! A fake god?!
+(Rook feeds both blueprint rolls through the copier and jams the stack into your pack.)
+RECEIVE: ARBITER BLUEPRINTS (Key Item). Switch S144 CH16_BLUEPRINTS_GOT = ON. V137 = 5.
 ```
-*(Never say what the keystone is (the Legend Plate, Ch17) or what "retention" means beyond the word. Ch17 names the shard; Ch20 says "keep" out loud. In the waste-bin by the copier: **Glassfall Sliver**, wrapped in a spoiled print.)*
-- A door at the back: ENGINE CORE — AUTHORISED ENGINEERS ONLY. Rook: "We're engineers. We're engineering this."
 
-### 406 — the Engine Core Chamber: **Boss: Zekrom** (touch, the cage, V137 == 5 → 6)
+### Map 406 — Engine Core Chamber: **Freeing `Zekrom` (`ZEK-1`)** *(Past-Cap `Lv 85–86`!)* (`V137 == 5 → 6`, `S145`)
 ```
-(A round chamber three storeys high. In the middle, a cage of Lattice-glass bars, and in the cage, a great black stone the size of a house, which has split open like an egg.)
-(Half out of the stone: a dragon, black as the stone, its tail a turbine of blue light. Bound in golden cable, a hundred strands, every one of them humming.)
-[portrait: ROOK, shocked] That's... that's not a stabiliser.
-(The dragon opens one eye. It looks at the cables. It looks at you. You understand, without knowing how: it isn't asking you to fight it. It's asking you to help it pull.)
-BATTLE: Prismfall::Bosses.wild_battle(:ZEKROM_ENGINE) — Lv 72; bars Casual 2 / Standard 3 / Hard 4; `:FACTORY`, then `:SCRAPYARD` at bar 2.
-(LOSE: whiteout to 401; the infiltration restarts from the vault (the blueprints are kept).)
-```
-*(The boss's own messages: "A containment cable around Zekrom snapped!" at each bar, "The Engine core buckles!" at bar 2, and on defeat "The last cable tore loose! Zekrom broke free of the Engine core and burst through the roof!")*
-```
-(The last cable goes. Zekrom rises out of the stone, slowly, the turbine of its tail spinning up into a scream. It looks at you once, the long flat look you're starting to know.)
-(Then it goes straight up, through three storeys of Strade Works, through the drafting vault's ceiling, through the foundry roof, into the night. Far above Cogsworth, the Stormfront lights up from inside.)
+(A three-storey iron dynamo! Inside a cage of golden Lattice bars sits a cracked house-sized Dark Stone — and chained within a hundred humming power cables strains colossal black ZEKROM, tail-turbine screaming cyan lightning!)
+[portrait: ROOK, shocked] That's what's been lighting Zenith's grid... a chained dragon!
+(Zekrom locks blazing red eyes onto your chest shard. It doesn't want a fight — it wants you to snap the golden chains!)
+WARNING: PAST-CAP LEGENDARY BOSS! Zekrom is Lv 85–86 (3 Bars vs. Player Cap 83)!
+BOSS BATTLE (Multi-Bar — 3 Bars): Prismfall::Bosses.wild_battle(:ZEKROM_ENGINE)
+# Lv 85–86 · :FACTORY → :SCRAPYARD on Bar 2 as containment pylons shatter!
+[CUTSCENE ZEK-1: "Zekrom Breakout" — All four Lattice chains snap sequentially; Zekrom unfolds massive black wings, meets your eyes for one electric heartbeat, and rockets straight through Strade Works' glass skylight into Zenith's thunderheads!]
+[portrait: ROOK, shocked] ...Well. There goes Voss's battery.
 Script: pf_choose(:ch16_zekrom, :freed)
 Switch S145 CH16_ZEKROM_DONE = ON. V137 = 6.
 ```
-**☠ `GO_OVERTIME` "Overtime"** (immediately after; a countdown):
-```
-(A klaxon. Red lights. A voice on a speaker, calm: "CORE BREACH. CONTAINMENT VENT IN THREE.")
-(In the control booth by the door, the copier is still running: the calibration annex, forty pages. It's on page thirty-one.)
-[portrait: ROOK, panic] (from the door) That's the whistle! That's the whistle! No heroics!
-> Finish copying? (3)
-  > Stay.  (Page thirty-four.)
-  > Go.    — (out)
-["CONTAINMENT VENT IN TWO."]
-[portrait: ROOK, panic] I said no heroics! I'm not saying it a third time!
-> Finish copying? (2)
-  > Stay.  (Page thirty-eight.)
-  > Go.    — (out)
-["CONTAINMENT VENT IN ONE."]
-> Finish copying? (1)
-  > Stay.  Script: Prismfall.game_over(:GO_OVERTIME)
-  > Go.    — (out)
-(out:) (You dive through the bulkhead as it slams behind you. Through the porthole: white fire filling the chamber, the copier going with it.)
-```
-*(NARRATIVE_KEYS §9 epitaph: "You stayed past the whistle. Strade Works issued a statement about an industrial accident." The prompts time out after 3 seconds each as "Go" (the countdown is real). Rook only warns twice.)*
+- **Game Over `GO_OVERTIME` ("Overtime"):** Red containment klaxon screams (`VENT IN THREE... TWO... ONE`). Rook warns you twice to abandon the copier's remaining annex pages (`"No heroics! I'm not saying it a third time!"`). Staying past `ONE` triggers `Prismfall.game_over(:GO_OVERTIME)` *(Epitaph: "You stayed past the whistle. Strade Works issued a statement about an industrial accident.")*. Leaving dives cleanly through the sealing bulkhead!
 
-## The ruined vault: **Magnus** (autorun on coming through the bulkhead, V137 == 6 → 7)
+---
+
+## Ruined Drafting Vault (`405`): **Magnus Strade's Reckoning** (`V137 == 6 → 7`)
 ```
-(The Drafting Vault, wrecked. Zekrom's exit has torn a hole through the ceiling to the night sky. Rain is coming in. Blueprint-paper everywhere, soaking, blowing about. Rook's gone ahead to hold the lift.)
-(In the middle of it, picking up a sheet of wet paper with his steel hand, smoothing it on a ruined table: Magnus Strade.)
-[portrait: MAGNUS, neutral] (without looking up) Don't run. I haven't called security. I'm not going to.
-[name: Magnus] I don't build weapons. I build tolerances. When they came to me, I was told it was a Plate stabiliser.
-[name: Magnus] Eighteen Plates, one cradle, the Bleed ended for ever.
-[name: Magnus] I believed it. It was beautiful.
-[portrait: MAGNUS, sad] I learned the truth two years ago. That box at the bottom of the sheet.
-[name: Magnus] I kept building.
-[name: Magnus] Because the mathematics was beautiful, and the alternative was the Bleed.
-(He holds up the sheet: CALIBRATION SUBJECT: UNIMPRINTED-01.)
-[portrait: MAGNUS, neutral] I didn't know it was a child until I saw you in the gym.
-[name: Magnus] Four minutes twelve through the Crane Bay.
-[name: Magnus] I thought, that's a person who would have been very good at my job.
-(He winds his pocket watch. Click, click, click.)
+(Rain pours through the shattered ceiling onto soaked blueprints. Alone amid the ruin, Magnus smooths one wet schematic gently with his steel hand.)
+[portrait: MAGNUS, neutral] Don't run. I didn't call security. I won't.
+[name: Magnus] I build tolerances, not traps. Voss told me it was a Plate stabilizer.
+[portrait: MAGNUS, sad] I learned the truth two years ago — that box at the bottom.
+[name: Magnus] I kept building because the math was clean and the alternative was the Bleed.
+[portrait: MAGNUS, neutral] I didn't know "Unimprinted-01" was a child until you ran my Crane Bay.
+(Click, click, click — he winds his pocket watch.)
 [name: Magnus] What will you do with me?
 ```
+**MAJOR CHOICE `:ch16_magnus`** *(Alias `:magnus_choice`)*
 ```
-> Expose him. (expose)
-  Script: pf_choose(:ch16_magnus, :expose)
-  (You take the blueprints to Councillor Renata Sallow, at her house's airship dock on Cogsworth's heights, before dawn.)
-  [portrait: SALLOW, neutral] (reading by a gas-lamp, in a dressing-gown, very awake) Oh, Aurelian. Oh, you *fool*.
-  [name: Sallow] (To you:) The Council sits at nine. He'll lose the board vote.
-  [name: Sallow] He'll lose half the city. He won't lose the war.
-  (A beat.)
-  [name: Sallow] And Strade?
-  (Magnus is arrested at dawn, in his suit, in the plaza, under the screen with Voss on it. He doesn't resist. He winds his watch as they take him.)
-  [portrait: MAGNUS, neutral] (passing you, in irons) Correct. Unpleasant. Correct.
-> Appeal to his conscience. (conscience)
-  Script: pf_choose(:ch16_magnus, :conscience)
-  (You hold up the sheet with your designation on it.)
-  (You don't say anything. You don't need to. The question is on the paper.)
-  [portrait: MAGNUS, neutral] (he looks at it for a long time) ...Will I let it take a child.
-  (He says nothing. He winds his watch. Click, click, click. He puts it away. He picks up the next wet sheet, and the next, and starts to put the vault back in order, by himself, in the rain.)
+> Expose Magnus publicly to Councillor Renata Sallow and the Accord. (expose)
+  Script: pf_choose(:ch16_magnus, :expose)   # sets MAGNUS_EXPOSED!
+  (Before dawn at Sallow's airship dock, Councillor Sallow reads the wet schematics by gas-lamp.)
+  [portrait: SALLOW, neutral] Oh, Aurelian — you fool. He loses his board vote at nine sharp.
+  (At sunrise, Directorate officers arrest Magnus beneath Voss's plaza screen. He doesn't resist.)
+  [portrait: MAGNUS, neutral] Correct. Unpleasant. Correct.
+  (Unlocks Sallow's Airship Dock hangout!)
+> Appeal to his engineering ethics privately — hold up your designation sheet. (conscience)
+  Script: pf_choose(:ch16_magnus, :conscience)   # sets MAGNUS_KEPT_FAITH (pulls Engine governor in Ch21!)
+  (You say nothing — just hold up CALIBRATION SUBJECT: UNIMPRINTED-01 in the falling rain.)
+  [portrait: MAGNUS, sad] ...Will I let a machine I built kill a child.
+  (Click, click, click. He pockets his watch and quietly begins gathering soaked sheets alone.)
+  (Unlocks sidequest hangout CB_MAGNUS_CLOCKTOWER on Map 408 — winding Cogsworth's clocks by hand!)
 V137 = 7.
 ```
-*(NARRATIVE_KEYS: `:expose` ACCORD+1 MERIDIAN−2 VOSS−1 → `MAGNUS_EXPOSED`; with Rook's leak, `VOSS_DISCREDITED`. The design leaks publicly, but nobody is left inside. `:conscience` → `MAGNUS_KEPT_FAITH`: in the finale he disables the Engine's safety governor: "No machine I have built will kill a child." The ARBITER BLUEPRINTS stay in the Bag on both branches: Sallow has copies made. They're one of the three proofs (08_ACT_V).)*
-- **Hangout (one per path):** `:conscience` → **Magnus at the clock-tower**, winding the city's clocks by hand at night, "to keep my hands busy". He'll talk tolerances, never the Engine. `:expose` → **Sallow at her airship dock**: Council gossip, Voss's board, her house's old airships.
 
-## **Operation Clear Air** (autorun on leaving Strade Works, V137 == 7 → 8; no jokes from here to the end of the chapter)
+---
+
+## Cogsworth Plaza: **Operation Clear Air** *(STRICT NO-JOKES ZONE BEGINS! `V137 == 7 → 8`, `S146`)*
 ```
-(The plaza, past midnight. Rook waiting at the lift-head with his collar up. The third shift has stopped. Everyone is looking at the screens.)
-(On every screen in Cogsworth, a white sunburst on black, and two words: OPERATION CLEAR AIR.)
-[name: Voss (screen)] Since the Fault drained the Sump, Nadir's lower districts have fallen into lawlessness.
-[name: Voss (screen)] Sweetrot gangs. Hollow terror cells.
-[name: Voss (screen)] Tonight the Directorate restores order to the Underveil and the Mirefen.
-[name: Voss (screen)] Topside, you have nothing to fear. Go home. Sleep.
-[name: Voss (screen)] In the morning the air will be clear.
-(On the screen: a column of grey coats marching into a lift. The lift going down.)
-(Around you, nobody says anything. A man next to you finishes his soup.)
-[name: Worker] (quietly, to nobody) My mum lives down there.
+(Past midnight. Third-shift whistles die mid-note. On every giant screen in Cogsworth burns a white sunburst over black steel: OPERATION CLEAR AIR.)
+[name: Voss (screen)] Since the Fault drained the Sump, Nadir has descended into lawlessness.
+[name: Voss (screen)] Tonight, Meridian's Directorate restores order to Underveil and Mirefen.
+[name: Voss (screen)] Topside, sleep safely. By morning, the air will be clear.
+(On screen, synchronized columns of Synchro-Collared Bastiodon, Houndoom, and Magnezone units march into Zenith's freight lifts descending into the dark!)
+[name: Worker] ...My mum lives down there.
 Switch S146 CH16_PURGE_BEGUN = ON. V137 = 8.
-(`NA_LIFT_STRIKE` and `ZE_LETTERS_DOWN` collection close here; the letters already carried are delivered in Ch17.)
+(NA_LIFT_STRIKE and ZE_LETTERS_DOWN collection close permanently here.)
 ```
 
 ---
 
-# INTERLUDE IV — "Clear Air" (play as Wenlow; V137 == 8 → 9)
-**Staging:** fade to black, then the title card "INTERLUDE IV — Clear Air". **Party swap:** V119 INTERLUDE_ACTIVE = 4 (the existing interlude swap, as in Interludes I–III). The PC's party is stored; the player character is **Wenlow** (a new charset); his party is **Corvin's spare Pokémon**: **Amoonguss, Swalot, Gastrodon, Lv 62** (a new loadout). Mirefen at night, rain on the marsh, the stilt-walks lamp-lit. The BGM is the Infirmary theme, then **silence** from the Ward doorway on.
+# INTERLUDE IV — "The Sump Raid" *(Playable as Wenlow! `V137 == 8 → 9` — 100% POKÉMON-NATIVE!)*
+*(STRICT NO-JOKES ZONE! Fade to black → Title Card: `INTERLUDE IV — The Sump Raid`. `V119 = 4`: playable charset **Wenlow**, wearing Corvin's too-big apron with his dented bandage tin (`pf_wenlow_tin` from Ch4 Ebbmouth!) tucked in the pocket. Party: Wenlow's bruised **`Chansey` (`Lv 80`, Protect / Soft-Boiled)** + Corvin's spare ward team **`Amoonguss` (`80`), `Swalot` (`80`), `Gastrodon` (`80`)**.)*
 
-## Map 223 — Corvin's Infirmary (Wenlow's opening)
+## Map 223 — Mirefen Infirmary & Quiet Ward (Night Rain)
 ```
-(Corvin's Infirmary in the Mirefen. Night. Rain on the tin roof. Rows of cots. At the back, behind a curtain of hanging glass-beads, the Quiet Ward: forty patients who don't move, dreaming, some of them faintly glass at the edges.)
-(A young man of seventeen in a too-big oilcloth coat, the plague-doctor half-mask pushed up on his forehead, carrying three trays at once, about to drop all of them: Wenlow.)
-[portrait: WENLOW, happy] (to the room) Right! Evening rounds! Mrs. Pell, water.
-[name: Wenlow] Old Fisk, the green one, not the brown one, the brown one's for the — yes, that one.
+(Rain drums on tin eaves. Behind the glass-bead curtain sleep forty dreaming Fixed patients — Gran Halley with her warm Growlithe, the miner's faithful Sableye, and nine-year-old Ama with her salt-crystal hair.)
+(Wenlow balances three hot broth trays past the cots with a warm, tired grin.)
+[portrait: WENLOW, happy] Evening rounds! Mrs. Pell, fresh water. Old Fisk, the green bottle!
 [if CORVIN_FREED]
-  [portrait: WENLOW, neutral] (at the radio on the shelf) Infirmary to Cragholm, Infirmary to Cragholm. Doctor? It's me.
-  [name: Wenlow] I'm back with the medicine. Everyone's turned.
-  [name: Wenlow] The glass ones are fine. They're always fine.
-  (A pause.)
-  [name: Wenlow] That's a joke. You never laugh at that one.
+  [portrait: WENLOW, neutral] Infirmary to Cragholm! Doctor, I'm back with the salve crates!
+  [name: Wenlow] Turned every pillow. Even the glass ones are fine. You never laugh at that one.
 [else]
-  [portrait: WENLOW, neutral] (to a photo pinned over the desk: Corvin, masked, scowling) I'm back from the seams, Doctor. Sack of medicine, like I promised.
-  [name: Wenlow] Somebody has to turn the glass ones.
-  [name: Wenlow] You'd be furious if nobody turned the glass ones.
-(The radio crackles. A voice, not Corvin's: a fisher on the stilt-walks, out of breath.)
-[name: Radio] Infirmary? Grey coats at the east walks. Lots.
-[name: Radio] They're going house to house. They've got the Sweetrot list.
-(Wenlow puts down the trays. All three. Without dropping any of them.)
-[portrait: WENLOW, neutral] ...Okay. Okay.
-[name: Wenlow] I've read the book twice.
+  [portrait: WENLOW, neutral] Back from the seams, Doctor. Somebody had to turn the glass ones.
+(The shelf radio spits frantic static — a Mirefen fisher shouting over sirens!)
+[name: Radio] Infirmary! Grey coats on the east stilt-walks — collared Houndoom and Magnezone!
+[name: Radio] Sweeping every house! They've got a Sweetrot list!
+(For the first time since Ebbmouth's docks, Wenlow sets down all three trays cleanly without spilling a single drop. His Chansey presses firmly against his knee.)
+[portrait: WENLOW, neutral] ...Okay. Okay. I've read the book twice. Come on, Chansey.
 ```
 
-## Interlude play (223 and 220, the stilt-walks): three tasks, any order, then the Ward
-1. **Move the walking patients**: six patients who can walk, led down the back ladder to the boats (follow-the-leader; each one has a line: "Is it the gangs?" "No, Mrs. Pell. It's the government." "Oh, that's worse.").
-2. **Hide the Sweetrot addicts in the Quiet Ward**: four Sweetrot patients, shaking, carried to cots among the glass patients. The mechanic: Wenlow lays a sheet over each one and they go still.
+### Interlude Play (`223` & `220` Stilt-Walks — Three Tasks in Any Order)
+1. **Evacuate the six walking patients** down the back ladder to marsh skiffs (*"Is it the gangs?" / "No, Mrs. Pell. It's Meridian." / "Oh, that's worse."*).
+2. **Hide four shaking Sweetrot patients** under linen sheets among the forty crystallized sleepers in the Quiet Ward:
+   ```
+   [portrait: WENLOW, neutral] Hold still under the sheet. Nobody ever looks at the glass ones.
+   ```
+3. **Hold the stilt-walks** against two Directorate Officers (`:CORROSIVE_MIRE`, `Lv 80–81` collared units):
+   ```
+   BATTLE: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Grane")   # Mightyena 80, Houndoom 80, Magnezone 81
+   BATTLE: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Tull")    # Arcanine 80, Corviknight 80, Bastiodon 81
+   [name: Officer Tull] Medic, step aside — there's a list!
+   [portrait: WENLOW, neutral] I'm not important enough for lists. Go back topside!
+   ```
+
+## The Quiet Ward Doorway (`223`) — **Wenlow's Protect Stand (`SUMP-1`)** *(UNPREVENTABLE — 100% POKÉMON-NATIVE!)*
 ```
-[portrait: WENLOW, neutral] (laying the last sheet) They won't search the glass ones.
-[name: Wenlow] Nobody ever looks at the glass ones.
-```
-3. **Fight two officers on the stilt-walks**: Directorate officers searching the walk-houses, in single battles on the walk (`:CORROSIVE_MIRE`, Lv 62).
-```
-BATTLE: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Grane") — single; Wenlow's party. *(PBS name "Grane": the class line already reads Mandate Officer.)*
-BATTLE: TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Tull") — single; Wenlow's party.
-(LOSE: back to the Infirmary; the task resets. The Interlude can't be failed, only replayed.)
-[name: Officer Tull] (recalling his Pokémon, irritated) Medic. You're obstructing. There's a list.
-[name: Officer Tull] Stand aside, or you're on it.
-[portrait: WENLOW, neutral] I'm not on any lists. I'm not important enough for lists.
+(BGM cuts dead. Only night rain on the tin roof.)
+(The Infirmary doors burst inward! Meridian's iron BASTIODON shield-line locks across the threshold, flanked by snarling collared HOUNDOOM and humming MAGNEZONE strike units — red Synchro-Collar lights pulsing wildly in lockstep!)
+[name: Directorate Officer] Operation Clear Air! Sweep every ward!
+(Inside the doorway, Wenlow wheels nine-year-old crystallized AMA's rolling stretcher toward the rear skiff lane. Suddenly a lead MAGNEZONE's overloaded Synchro-Collar sparks blinding crimson — breaking formation as its single eye locks a roaring HYPER BEAM / ZAP CANNON charge straight onto Ama's stretcher!)
+[portrait: WENLOW, panic] Wait — STOP! That's a child! This is a HOSPITAL—!
+[CUTSCENE SUMP-1: "Wenlow's Protect Stand" — Wenlow hurls himself and his bruised CHANSEY squarely in front of Ama's stretcher! Chansey plants its feet and throws up a shimmering emerald hex-barrier of PROTECT!]
+[portrait: WENLOW, angry] Hold it, Chansey! Just hold it one second—!
+(The collar-overclocked HYPER BEAM / ZAP CANNON slams straight into the green Protect dome! Hairline white fractures spiderweb across the barrier —)
+[anim: INSTANT FULL-SCREEN SILENT WHITE-OUT — ALL AUDIO CUTS DEAD FOR 2.5 SECONDS!]
+(Slow fade-in onto wet timber planks veiled in drifting ash. Zero music. Only three sounds:)
+(1. The fading electrical crackle of a burnt-out Synchro-Collar snapping open on the floor.)
+(2. Wenlow's dented bandage tin — pf_wenlow_tin, from Ebbmouth's docks — clattering gently to a stop beside the unharmed stretcher.)
+(3. Behind the desk, Wenlow's neat, unbroken tea tray resting completely untouched.)
+Script: V119 = 0   # Restore PC party & charset during the fade.
 ```
 
-## The Ward doorway (autorun once all three are done)
-```
-(The Infirmary. Silence: the BGM cuts. Only the rain.)
-(The front door opens. A Directorate squad: six grey coats, a lieutenant with a list, lamps.)
-[name: Lieutenant] Medical facility.
-[name: Lieutenant] We have reason to believe Sweetrot users are being harboured on these premises.
-(Wenlow is standing in the Ward's doorway, in front of the bead curtain. Behind him, forty patients dreaming. Four of them breathing.)
-[portrait: WENLOW, neutral] (the mask pushed up, his hands open) This is a hospital.
-[name: Wenlow] You have to —
-[anim: cut to black, 0 frames]
-(A single gunshot SE. Nothing else. No music. Hold black for 120 frames.)
-```
-*(**This death cannot be prevented**: there is no branch, no prompt, and no stat check. No text after the cut. The shot is the only sound. V119 = 0: restore the PC's party and charset in the black.)*
-
-## Aftermath (on the black, then the fade-in)
+### Grief Aftermath (`V137 == 9`)
 ```
 [if CORVIN_FREED]
-  (Cragholm, the deep seams, the hospital. A radio on a pit-prop. Corvin is sitting very still next to it, in his coat, the mask in his hands.)
-  [name: Radio] ...Infirmary to Cragholm. Infirmary to — (static) — is anyone —
-  [name: Radio] the boy, Doctor. The boy. (static)
-  (Corvin doesn't move. Pip, in the doorway, starts to come in, and Bastian, behind her, puts a hand on her shoulder and stops her.)
+  (Cragholm Deep Seams field hospital. Corvin Mott sits frozen beside a static-filled radio, plague mask clenched tight in shaking gloved hands.)
+  [name: Radio] ...Infirmary to Cragholm... Doctor... the boy. The boy held the door...
+  (Pip steps toward the doorway; old Bastian lays one gentle hand on her shoulder and stops her.)
 [else]
-  (A Directorate cell. Corvin on a bench, unmasked, his hands bandaged. A young guard at the bars, eating, chatting to nobody.)
-  [name: Guard] They did the Mirefen last night. Your place.
-  [name: Guard] (chewing) Some kid in the doorway. Wouldn't move.
-  (Corvin stands up. He walks to the bars. He doesn't say anything. The guard stops chewing.)
-V137 = 9.
+  (A grey Directorate holding cell. Corvin sits unmasked, bandaged knuckles on his knees. A careless guard chews outside the bars.)
+  [name: Guard] Cleared Mirefen last night. Your little clinic. Some medic kid wouldn't move.
+  (Corvin rises slowly and walks right up to the bars without a word. The guard stops chewing.)
 ```
-*(The Quiet Ward's four hidden patients survive, and the forty dreaming ones aren't touched: "Nobody ever looks at the glass ones" is true. This is Wenlow's whole legacy, and Corvin's Quiet Ward testimony in Act V (08_ACT_V's proof: "testimony that the Fixed still dream") rests on it.)*
+*(Because Wenlow held the doorway, all forty dreaming patients — including Ama — and all four hidden Sweetrot patients survive untouched. `"Nobody ever looks at the glass ones"` holds true.)*
 
 ---
 
-## Cogsworth, dawn: **the supply-lift** (chapter close; autorun at the lift-head, V137 == 9 → 10)
+## Cogsworth Supply-Lift at Dawn (`400`): **Descending Into Smoke** (`V137 == 9 → 10`)
 ```
-(Dawn over Cogsworth. Grey. The shift-whistles haven't started yet. Rook at the supply-lift, holding the cage door, his work-coat buttoned to the neck.)
-[portrait: ROOK, sad] I heard on the union band.
-[name: Rook] The Mirefen. The Infirmary. A kid.
-(He doesn't say anything else. He holds the door.)
-(The cage goes down. Through the grille in the floor, a long way below, Nadir: the stacked districts, the drained Sump, and over the Underveil, smoke, rising straight up in the still morning air.)
-(In your Bag: the blueprints. CALIBRATION SUBJECT: UNIMPRINTED-01.)
+(Grey dawn over silent smokestacks. Rook stands holding open the iron supply-lift gate, work-coat buttoned high, red-eyed. On the nearby Center Circular flicker two short messages — Tamsin: "Not Wenlow. Tell me it wasn't Wenlow." Juno: "We're coming down.")
+[portrait: ROOK, sad] Heard it on the union band. Mirefen Infirmary.
+[name: Rook] Corvin's kid. He jumped in front of a collared beam for a stretcher.
+(Rook cannot say another word. He pulls the lift lever.)
+(The iron cage drops through the floor of Zenith. Far below, Nadir's tiered lanterns vanish under straight pillars of grey morning smoke rising from Underveil.)
+(Heavy in your Bag sit the Arbiter Blueprints: CALIBRATION SUBJECT: UNIMPRINTED-01.)
 V137 = 10. Variable V102 STORY_CHAPTER = 17.
-QUEST LOG: "Eighteen Roads" — Down into Nadir. The Underveil is burning. Gym 16.
+QUEST LOG: "Eighteen Roads" — Descend into Underveil. Nadir is burning. Gym 16 awaits.
 ```
-*(Ch17 opens on the Hanging Stair down into the Drownings and the Underveil.)*
-
-## Optional: **Brann's forge** (`AS_FORGE_REMEMBERS`; Hearthguild anvil, 244; any time from 15 badges until the Festival)
-As written in 07_ACT_IV Ch16 and the Trials plugin (the strings match). Brann knows his ring on your hand. If you told him the Light Stone was the Dominar's, he says so once and won't talk about it after. He gives you the **Cameruptite**, the twin of Kiln's. Most players find him on the way to Wyrmrest (Ch19). It's listed here because it opens at 15 badges.
 
 ---
 
-## Map events needed (Chapter 16)
-
-None of this chapter's maps is built. **[NEW]** = an event or map not in maps.json. V137 = **CH16_STEP** (design/FLAGS.md). Maps go through the three-pass workflow (design/MAPGEN.md, top).
-
-**801 The Slag Mesa** (`:WASTELAND`): slag heaps; the Remediation signs; the **Slagglass** (Bleed-glass zone, a humming BGS; **Sliver #1**; **Heatmor "Torch"** static at the Durant mound); the scrap-picker; 4 trainers.
-**811 The Smokestack Parade** (`:FACTORY`): chimney-stacks and gantries, Directorate banners; the service ladder to the tallest chimney (**Sliver #2**; **Galarian Weezing "Clear Air"** static); 3 trainers (one Directorate, on a gantry).
-**400 Cogsworth / 401 Center / 402 Mart**: clock-towers (the quarter chime: a BGS every 15 minutes in-game); **the plaza screen** (a big picture; the Unity Rally autorun, V137 0 → 1); townsfolk; the bathysphere works (Dive after Gym 15); the **canal** (Dive spot, **Sliver #4**); the lift-head (`NA_LIFT_STRIKE` to 830; the supply-lift close, V137 9 → 10); the `ZE_LETTERS_DOWN` commuters ×5 (gone after S146); 2 trainers. Mart: Badge-15 stock, Metal Coat, Synthetic Seed.
-**[NEW] Cogsworth canteen** (interior ~21×15): long tables; Rook at the back (`:ch16_rook`, "Off Camera", his hangout until S146); the Nadir mechanic (**Varoom "Lugnut"** gift).
-**[NEW] Cogsworth clock-tower** (interior, 2 floors): the clockwork stair; **Sliver #3**; Magnus's hangout (`:conscience` only).
-**[NEW] Sallow's airship dock** (a small exterior on Cogsworth's heights): the `:expose` scene; Sallow's hangout (`:expose` only).
-**410–414 Gym 15**: as GYM_PUZZLES (tick clock, belts, presses, crane); 6 trainers; Magnus (413); V137 = 3.
-**403 Strade Works, Foundry Floor**: the side gate (Rook; the infiltration start); night-shift patrols (step-driven sight cones; a seen foreman is a battle); 3 trainers.
-**[NEW] 404 Casting Floor**: molten channels (impassable animated tiles), hanging ladles; Marchetti and Quent on the gantry; **the tag battle** (V137 3 → 4).
-**[NEW] 405 Drafting Vault**: blueprint-washing on lines; the long table (the ARBITER BLUEPRINTS, S144, V137 4 → 5); the copier; the waste-bin (**Sliver #5**); the core-chamber door. **Ruined state** after S145: a roof hole with rain (a weather overlay in the room), wet sheets blowing; **Magnus** (V137 6 → 7, `:ch16_magnus`).
-**[NEW] 406 Engine Core Chamber**: the Lattice-glass cage, the split Dark Stone, Zekrom bound (a large event sprite with cable overlays); **Zekrom** (`:ZEKROM_ENGINE`; S145; V137 5 → 6); the control booth with the copier; **`GO_OVERTIME`** (three timed prompts; red-light tone and klaxon BGS); the bulkhead.
-**220 Mirefen stilt-walks / 223 Corvin's Infirmary** (Interlude IV): rain at night; the Infirmary cots and the bead-curtained **Quiet Ward** (40 glass-edged patients as decor events; 4 sheet-cover hide events); the back ladder to the boats (6 walking patients, follow-the-leader); the radio; **2 officer battles** on the walks; **the doorway autorun** (BGM cut; cut to black; the gunshot SE; a 120-frame hold); the party and charset swap (V119 = 4 → 0; [NEW] Wenlow charset and loadout: Amoonguss, Swalot, Gastrodon Lv 62).
-**Cragholm 363 field hospital** (Aftermath, `CORVIN_FREED`) or **a Directorate cell** (a small [NEW] interior, else): the aftermath vignettes; V137 = 9.
-
-## Trainer roster (Ch16; 18 regular trainers; PBS blocks in 3 versions; ≤ 71 throughout)
-| Map | Class (stock type) | Name | Lv | Team idea (field touch) |
-|---|---|---|---|---|
-| 801 | Worker | Scrap-picker Doyle | 67 | Garbodor, Copperajah, Klefki |
-| 801 | Punk *(Guitarist)* | Vex | 67 | Toxtricity, Muk (Alolan), Weezing |
-| 801 | Biker | Ratchet | 68 | Revavroom, Krookodile, Scrafty |
-| 801 | Engineer *(Scientist)* | Surveyor Hale | 68 | Magnezone, Klinklang, Ferrothorn (Wasteland: Poison and Steel thrive) |
-| 811 | Worker | Stoker Maeve | 68 | Coalossal, Torkoal, Camerupt |
-| 811 | Scientist | Dr. Ilkley | 68 | Porygon2, Magnezone, Rotom-Fan |
-| 811 | Directorate Officer *(MERIDIAN_DIRECTORATE)* | Officer Penrose | 68 | Mightyena, Corviknight, Arcanine |
-| 400 | Ace Trainer | Delphine | 69 | Metagross, Gyarados, Volcarona |
-| 400 | Gentleman | Mr. Cardew | 69 | Klinklang, Aegislash, Bronzong |
-| **Gym 15** | Engineer ×2, Worker ×2, Scientist, Meridian Foreman | (GYM_PUZZLES) | 67–70 | as GYM_PUZZLES |
-| 403 | Night Foreman *(Worker)* | Foreman Briggs | 69 | Machamp, Excadrill, Conkeldurr |
-| 403 | Night Foreman *(Worker)* | Foreman Oyelaran | 70 | Copperajah, Steelix, Rhyperior |
-| 403 | Engineer *(Scientist)* | Engineer Pask | 70 | Magnezone, Rotom-Heat, Klinklang |
-**Story fights:** `[LEADER_ROOK,Rook,16]` partner (**added to PBS**); Marchetti v2 + Quent v1 (existing); `:ZEKROM_ENGINE` (existing); Officers Grane and Tull (`[MERIDIAN_DIRECTORATE,Grane]` and `[MERIDIAN_DIRECTORATE,Tull]`, **added to PBS**, Lv 60–62, no Bag: Mightyena / Houndoom / Magnezone and Arcanine / Corviknight / Muk); Wenlow's loadout (new; Amoonguss / Swalot / Gastrodon Lv 62).
-
-**Items owner:** ARBITER BLUEPRINTS (Key Item), the TOLERANCE BADGE (proposed), TM91, DIVE, Glassfall Slivers #1–5 of the Ch16 allotment, Odessa's postbag ribbon (`ZE_LETTERS_DOWN`), Cameruptite (`AS_FORGE_REMEMBERS`, optional). **EventMons:** Varoom "Lugnut" (gift, Lv 40), Heatmor "Torch" (static, Lv 67), Galarian Weezing "Clear Air" (static, Lv 67). **Portrait requests (art, to Gemini):** **WENLOW** (the playable charset as well as the bust: `happy`, `neutral`), **SALLOW** (`neutral`, `smug`), MAGNUS `sad`.
+## Event, Sidequest & Roster Checklist (Chapter 16)
+- **All 6 Sidequests (`16_SIDEQUESTS_AND_BONDS.md`) Hooked:** `EL_DOLL_WHO_WAITED` (14+ Seals), `ZE_RETURN_TO_SENDER` (14+ Seals), `ZE_LAUREATE` (Zenith), `NA_LIFT_STRIKE` (Midstair, closes at `S146`), `CB_MAGNUS_CLOCKTOWER` (`Map 408`, post-`:conscience`), `CB_ROOK_TAMSIN_3` (Canteen) + `ZE_LETTERS_DOWN` & `AS_FORGE_REMEMBERS` (15+ Seals, `Cameruptite`).
+- **Regular Trainers (18, Lv 78–82, Standard Mode):** `801` (4), `811` (3), `400` (2), Gym 15 (6), `403` (3).
+- **Major / Boss Fights (Standard Story Mode, Full 6-Mon / Past-Cap):** Gym 15 Magnus (`80–83`, Cap `83`, Ace Mega Metagross), Casting Floor Tag PC + Rook vs. Marchetti + Quent (`84–85`), Zekrom (`85–86`, 3 Bars, `:FACTORY → :SCRAPYARD`), Interlude IV Wenlow vs. Officers Grane & Tull (`80–81`).

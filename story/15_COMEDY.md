@@ -1,85 +1,91 @@
-# Story Bible 15: Comedy (SPINE Revision 7 — "we need funny moments!")
+# Story Bible 15: Comedy, Warmth & No-Jokes Zones
 
-> The game gets darker every act. That is exactly why it needs people being ridiculous at each other. This file is the humor guide, the recurring dynamics, the running gags, one scripted funny scene per chapter (Ch0–Ch21), optional bits per kingdom, and the portrait-art list.
-> **Script format:** `[portrait: NAME, expression]` then the line. Expressions: neutral, happy, smug, angry, crying, shocked, deadpan, panic, sad, blush. Emotes in *(italics)*: sweat drop, shock lines, anger vein, "..." bubble, music note, heart, question mark.
-> The PC's replies are choice prompts shown as `> option`. The PC has no portrait.
-
----
-
-## 1. Humor guide
-
-- **Where the comedy comes from:** people who care about each other, losing patience. The PC is a fifteen-year-old who walks into Bleed zones, vaults and wars as a habit. Every adult who loves them reacts the way that Rejuvenation portrait does: crying *and* yelling.
-- **Character-based, never quippy.** A line is funny because of who says it. If the line could be handed to anyone, cut it.
-- **The silent PC is a comedy engine.** Characters argue with the PC's silence, answer questions nobody asked, and read whole speeches into a "...". The three choice options are often two sensible replies and one that is clearly a bad idea, and the bad idea gets the best reaction.
-- **Absurdity lives in optional content:** signs, NPCs, sidequests, shop names. The main path stays grounded.
-- **Never undercut the big beats.** No jokes inside: the Lowlight Shatter aftermath, Rowan's unmasking, the Thaw, the Fault choice, the Cathedral echo, Interlude IV, Valen's audience, the finale from the hijack onward. A joke may come *before* a blow (it makes the blow land) or a full scene *after* (it lets the player breathe). Never during.
-- **Comedy tracks the tone curve.** Act I: broad and warm. Act III onward: drier, shorter, gallows. By Act V a single dry line from Corvin is the whole joke.
-- **Jokes can carry plot.** Several running gags below are foreshadowing wearing a silly hat.
-
-## 2. Comic dynamics
-
-### A. "The Lecture" — Larch (exasperated) and the PC (chaos, silently)
-Larch has kept this child alive by post for six months and is discovering they treat every Bleed Veil like a doorway. She starts each scolding as a scientist and ends it as a parent. She cries when she's angriest and denies it ("It's the tea. The tea is very strong."). Brann and Corvin inherit the role when she's absent, in their own registers: Brann booms and then hugs; Corvin lectures in the form of a medical bill.
-
-### B. "The Committee" — Juno (earnest chaos), Kestrel (furious straight man), the PC (tie-breaker)
-Juno narrates plant facts at dramatic moments and adopts things. Kestrel has rehearsed being cool and is ambushed by Juno's kindness every time. Their bickering is the party banter. Kestrel insists he isn't part of any group; the group has a name (Juno named it; see the gag).
-
-### C. "The Wardens' Group Chat" — Odessa (chaos), Ilsa (deadpan), Dorian (ham), Bastian (selectively deaf)
-From Act III the Wardens share Gale Post relay messages the PC can read at any Pokémon Center ("Warden Circular"). Odessa posts nonsense. Dorian replies in stage directions. Ilsa answers thoughts nobody typed. Bastian replies to the wrong message a week late. Anja's only contribution, every time: "Toes."
-
-## 3. Running gags (with payoffs)
-
-| # | Gag | How it runs | Payoff |
-|---|---|---|---|
-| 1 | **Larch's kelp tea** | Everyone who is handed a cup finds a new way to not drink it: Juno waters a plant with it (the plant dies), Kestrel "saves it for later" for nineteen chapters, Brann quenches a blade in it (the blade improves). | **Festival, Day 5:** Valen, dying, drinks a whole cup and says, "That's rather good." Larch has to sit down. In Homecoming's epilogue the PC finally drinks one. `> It's disgusting.` Larch: "I *know*." |
-| 2 | **The Lecture count** | Each scolding is numbered by the scolder ("This is lecture nine."). Different adults keep separate, incompatible counts. | **Festival hijack aftermath / epilogue:** Larch: "Lecture forty. You fought God. I had it written down as a thing not to do." |
-| 3 | **"Team Compost"** | Juno names the trio in Ch1. Kestrel refuses it in every act. It ends up on a Gale Post parcel, a pit-fight bracket, and a Directorate arrest warrant. | **Festival, SF (Redeemed):** after he tears off the Gauntlet, the arena board lists his affiliation as he requested that morning: "TEAM COMPOST". He says nothing about it, ever. |
-| 4 | **Rook's chat** | Rook relays what his stream chat says. Chat is always wrong about battles and always right about feelings. | **Hijack:** Rook cuts the grid; his stream dies. First line offline: "Chat? ...Oh. It's just me." Then, quieter: "Okay. Still charged." |
-| 5 | **Bastian's deafness** | He can't hear questions about fugitives, taxes or bedtime. He can hear a biscuit tin open through forty meters of rock. | **Arceus fight, his release line** is followed by Pip: "Granddad, did you hear what it said?" Bastian: "Every word. I've heard every word for thirty years. Don't tell Hollis." |
-| 6 | **Understudy never gets the part** | The gift Eevee is cast in every Saltmere play and cut before curtain (as Tree #3, as "a bush", as the understudy to a prop). Dorian sends apology notes. | **Night of Masques:** Understudy walks on as the infant Princess Maren and gets a standing ovation. If it has evolved, the program credits it as "a much older Princess Maren". |
-| 7 | **Corvin's bills** | After every reckless thing the PC does in his sight, he hands them an itemized invoice ("Item: one (1) heart attack, mine. Item: gauze."). The total is always ₽0. | **Epilogue:** the last invoice arrives by post. "Item: one (1) world, saved. Paid in full." |
-| 8 | **The mirror that waves late** (dark) | From Ch12 the PC's reflection lags. Optional mirror interactions are jokes: it's caught yawning, it fixes its hair, it mimes "behind you" when nothing is there. Juno finds it hilarious. | **Ruin Route, R1:** the Reflection: "You laughed at me in Skyreach. I was trying to *warn* you." No joke after that is safe in a mirror. |
+> **Reboot Lock (2026-12-07 Story Reboot):** Aligned to the exact **Gyms 1–18 Reboot Chapter Order (`Ch0–Ch21`)**, rotating traveling crews, and blossoming companion arcs (**Juno↔Kestrel, Rook↔Tamsin, Ilsa↔Sigrun, Corvin↔Wenlow, Voss↔Larch, Odessa↔Nyx**).
+> The darker Pokémon Prismfall gets in Acts III–V, the more vital its genuine human warmth and laugh-out-loud character comedy become. Every laugh earns the heartbreak that follows — and **strict No-Jokes Zones** protect every tragic climax.
+> **Script Format:** `[portrait: NAME, expression]` (or `[bubble: NAME, expr, emote]` for rare opt-in comic pops, `<= 3` emotes per conversation per `018_ExpressiveDialogue.rb`). PC replies are `> option` (silent PC has no portrait).
 
 ---
 
-## 4. One scripted scene per chapter
+## 1. Humor Philosophy & Strict NO-JOKES ZONES
 
-### Ch0 (Prologue) — "Do Not Lean"
-*The ferry rail. A sign: DO NOT LEAN ON RAIL. The PC is leaning on it.*
+- **Character-Driven Warmth, Never Quippy Marvel-Speak:** Comedy comes from people who genuinely care about one another losing their patience with a fearless fifteen-year-old who treats every Bleed Veil, locked vault, and legendary beam clash like a front door. If a joke could be handed to any other character, cut it.
+- **The Silent PC Is a Comedy Engine:** Friends and mentors argue with your silence, fill in outrageous assumptions, and offer three dialogue choices where Option 3 is visibly terrible — and always gets the funniest reaction.
+- **Tone Curve:** Warm, broad, found-family joy in **Acts I–II** → sharper, drier banter in **Act III** → sparse, aching gallows wit in **Acts IV–V** (where one deadpan line from Corvin carries a whole chapter).
+
+### STRICT NO-JOKES ZONES (ZERO Gags, ZERO Speech-Bubble Pops, ZERO Emote Balloons!)
+A warm laugh may precede a tragedy (making the blow land harder) or arrive a full scene *after* (giving the player air), **NEVER during:**
+1. **Ch5 — Lowlight Shatter & Aftermath:** From the instant Spire's gala lights flicker through **Dex crystallized with his Yamper curled at his frozen shoes** and Rook collapsing off-camera.
+2. **Ch8 — The Quiet Ward & The Ward Night:** Inside the sleeping ward (the grandmother's Growlithe, the miner's Sableye, carrying dreaming Ama through the Veil).
+3. **Ch9B — Rowan's Unmasking at Ironreach:** From Sable's Plate Splitter detonation through Rowan's cracked mask, `:ch9_teo_sable`, and Valen's summons.
+4. **Ch11 — The Thaw & Kyogre's Awakening:** From Lake Rime splitting open through Rimeholt's sinking and Anja's confession.
+5. **Ch13 — The Mindscape, Kaito's Marrowgate Confession & The Fault:** From entering AF 290 through Kaito's testimony, the flooded undercroft, and Rowan/Marchetti's choice.
+6. **Ch15 — Vane Hall, The Hollow Cathedral Echo & `K6`:** Zero jokes once you cross Vane Hall's threshold through Morwen's blue spirit-echo and Kestrel breaking down.
+7. **Ch16 — Interlude IV: The Sump Raid & Wenlow's Sacrifice:** From Operation Clear Air descending through Wenlow's Protect stand and Corvin's shaking hands over the bandage tin.
+8. **Ch17 — Underveil's Forty-One Fallen & Voss's Sun Court Confrontation.**
+9. **Ch20–21 — Valen's Audience, Valen's Passing, & The Entire Hijack Through Ending:** Zero jokes from Valen baring his crystal arm until **Post-Ending Epilogue `"Lecture Forty"`**!
+
+---
+
+## 2. Core Comic Dynamics
+
+- **A. "The Lecture" (`Larch` / `Brann` / `Corvin` vs. Silent Chaos PC):** Larch starts every scolding as a scientist and finishes crying like a worried parent (*"I'm not crying, it's the kelp tea!"*). Brann booms and bear-hugs; Corvin writes itemized ₽0 medical bills.
+- **B. "Team Compost" (`Juno` + `Kestrel` + `PC`):** Juno unleashes unprompted botanical facts and adopts strays; Kestrel practices brooding solitude and keeps getting ambushed by Juno's kindness (and four smoked eels).
+- **C. "High-Voltage Awkward" (`Rook` + `Tamsin`):** Former mega-influencer who doesn't know how to exist off-camera collides with a hyper-anxious weaver whose brutal, zero-glamour honesty completely short-circuits him.
+- **D. "The Wardens' Circular" (Act III+ Pokémon Center Gale Post Group Chat):** Odessa posts chaotic flying updates; Dorian replies exclusively in stage directions; Ilsa answers thoughts nobody typed; Bastian replies to last week's thread about biscuits; Anja's sole contribution, every time: `"Toes."`
+
+---
+
+## 3. Running Gags (With 180-Hour Payoffs!)
+
+| # | Running Gag | How It Runs Across Acts I–V | Payoff |
+| :-: | :--- | :--- | :--- |
+| **1** | **Larch's Kelp Tea** | Everyone finds creative ways to dodge drinking it: Juno waters a fern (it dies), Kestrel "saves it for later" for nineteen chapters, Brann quenches a sword-blank in it (best edge he ever forged!). | **Ch20 Day 5:** Dying Valen drinks the whole cup and smiles: *"That's rather good."* Larch nearly faints. **Epilogue:** PC finally drinks it (`> It's disgusting.` / Larch: *"I KNOW."*). |
+| **2** | **The Lecture Count** | Every adult numbers their scoldings independently (`Lecture One`, `Lecture Fourteen`...) with mutually incompatible numbering. | **Ch21 Epilogue:** Larch: *"Lecture forty. You fought God. I had it written down between 'lick a Lattice' and 'trust Odessa's rope'."* |
+| **3** | **"Team Compost"** | Juno names the trio in Ch1. Kestrel denies membership in every Act — yet it lands on Gale Post mail, Kaito's Ironreach bracket board, and a Meridian warrant! | **Ch20 SF (Redeemed K8):** After ripping off Meridian's Gauntlet, the arena scoreboard updates Kestrel's affiliation to **`TEAM COMPOST`** — per his own quiet request that morning! |
+| **4** | **Rook & Tamsin's Measuring Tape / Rotom Texts** | After Tamsin tangles Rook's Rotom lens-ribbon with her measuring tape in Ch5, Rook sends her hopelessly earnest off-camera Rotom-texts across Acts II–IV asking how normal humans eat toast or pack socks. | **Ch20 Day 5:** Tamsin pins a silk-woven ribbon straight onto Rook's plain jacket (zero cameras); Epilogue opens their joint Loom & Sound Studio! |
+| **5** | **Wenlow's Clumsy Tea Trays** | From Ebbmouth's docks (Ch4) to Mirefen's Infirmary (Ch8) and Cindervault (Ch9), sunny Wenlow trips carrying tea/MooMoo Milk trays whenever he tries to cheer Corvin up — always apologizing with a beaming grin. | Makes his empty, tidy tray sitting untouched beside Corvin's desk after Ch16's Sump Raid hit like a freight train. |
+| **6** | **Bastian's Selective Deafness** | Completely deaf to Directorate officers, taxes, and Chancellor Hollis — yet hears Pip open the ginger biscuit tin through forty meters of solid granite. | **Ch21 Arceus Finale:** Pip asks if Grandad heard Arceus speak. Bastian: *"Every word. I've heard every word for thirty years. Don't tell Hollis."* |
+| **7** | **Understudy Never Gets Cast** | Dorian's gift Eevee gets cut from every Saltmere play (*Tree #3*, *"a bush"*, *"understudy to a prop"*), receiving formal handwritten apology cards. | **Ch20 Night of Masques:** Understudy toddles onstage as infant Princess Maren and wins a standing ovation! *(If evolved: credited as `"a much older Princess Maren"`.)* |
+| **8** | **Corvin's ₽0 Invoices** | Every time the PC walks into a Bleed zone or marsh, Corvin hands over an itemized bill (`Item 1: one heart attack, mine. Total: ₽0`). | **Homecoming Epilogue:** Final mailed invoice: *"Item: one (1) world, saved. Paid in full."* |
+| **9** | **Kestrel's Four Smoked Eels** | Caught in Ch4 hiding behind Marisol's eel stall buying four smoked eels for "surveillance." Follows him in rumors all the way to Crownhaven's lost-property tent (whose sole daily item is Kestrel's eel receipt!). | **Ch13 Lucent:** PC thinks about Kestrel's four eels during Ilsa's telepathy test — making the famously stoic Provost accidentally snort-laugh! |
+| **10** | **The Lagging Mirror** *(Dark)* | Starting in Ch12, optional mirrors show the PC's reflection yawning, fixing its hair, or pointing *"behind you"* at nothing — Juno thinks it's hysterical! | Foreshadows Giratina's thinning Glass Veil (and turns genuinely chilling if the future Ruin Route is ever unlocked). |
+
+---
+
+## 4. One Scripted Funny Scene Per Chapter (`Ch0`–`Ch21`, Reboot Order!)
+
+### Ch0 (Prologue) — "Do Not Lean" (*Deck of the Dovetail*)
 ```
-[portrait: EDDA, angry] Oi! Sprog! Can you read? *(anger vein)*
+[portrait: EDDA, angry] Oi! Sprog! Can you read that sign? *(anger vein)*
 > Yes.
-[portrait: EDDA, deadpan] Then you're doing it on purpose. That's worse.
+[portrait: EDDA, deadpan] Then you're leaning on my rail on purpose. That's worse.
 > No.
-[portrait: EDDA, shocked] ...Oh. Oh, stars. Right. That's a D. That one's an O. *(sweat drop)*
+[portrait: EDDA, shocked] ...Oh, stars. Right. That's a D. That one's an O. *(sweat drop)*
 > ...
-[portrait: EDDA, deadpan] Strong silent type. Wonderful. I'll just talk to the rail, shall I? Rail! Tell the sprog to get off you!
+[portrait: EDDA, deadpan] Strong silent type. Wonderful. Rail! Tell the sprog to get off you!
 [portrait: VOSS, happy] I believe the rail has no objection, Captain.
 [portrait: EDDA, angry] Nobody asked the passengers in the nice coats!
 ```
 
-### Ch1 — "Lecture One" (after the Glassed Orchard)
+### Ch1 (Proving Ring / Ferrow's Coast) — "Lecture One" *(Post-Glassed Orchard, Before Kaito's Dojo)*
 ```
-[portrait: LARCH, neutral] So. You walked through a Bleed Veil.
-[portrait: LARCH, neutral] Into a Bleed zone. On your first day. To fetch a Skwovet.
+[portrait: LARCH, neutral] So. You walked through a Bleed Veil on your first afternoon. To rescue a Skwovet.
 > It was stuck.
-[portrait: LARCH, angry] IT LIVES IN A TREE. IT IS ALWAYS STUCK. THAT IS ITS ENTIRE ARRANGEMENT WITH TREES. *(anger vein)*
-[portrait: JUNO, happy] Technically Skwovet are scansorial, so—
+[bubble: LARCH, angry, anger] IT LIVES IN A TREE! IT IS ALWAYS STUCK! THAT IS ITS ENTIRE ARRANGEMENT WITH TREES!
+[portrait: JUNO, happy] Technically Skwovet are scansorial—
 [portrait: LARCH, angry] Juno.
 [portrait: JUNO, panic] Shutting up! *(sweat drop)*
-[portrait: LARCH, crying] Your mother wrote me one instruction. One! "Keep them out of trouble, Imelda." It has been NINE HOURS.
-[portrait: LARCH, crying] I'm not crying. It's the tea. The tea is very strong.
-[portrait: JUNO, happy] We should have a team name! For next time!
-[portrait: LARCH, shocked] Next— *(shock lines)*
-[portrait: JUNO, happy] Team Compost! Because we break things down and make them better!
+[portrait: LARCH, crying] Your mother gave me ONE instruction! It has been NINE HOURS! ...I'm not crying. The kelp tea is very strong.
+[portrait: JUNO, happy] We need a team name! Team Compost! Because we break things down and make them better!
 [portrait: KESTREL, deadpan] *(from the loft)* I'm not in it.
 [portrait: JUNO, happy] He's in it.
 ```
+*(Bonus Ch1 Dojo beat: Kaito's trainees gravely tell you Kaito once broke a boulder because a Mankey looked sad — Kaito deadpans: "The boulder was blocking its sun.")*
 
-### Ch2 — "Tree #3" (the Lantern Theatre rehearsal, after Gym 1)
+### Ch2 (Thistledown Manor & Saltmere) — "Tree #3" *(Lantern Theatre Rehearsal + Ceremonial Barge-Booing!)*
+*(Plus Thistledown Manor's ghost-theatre romp where a lonely Mimikyu cues dramatic thunder every time Kestrel sighs, and Saltmere's entire breakwater booing Queen Maelis's royal tax barge in four-part harmony under Dorian's cane!)*
 ```
-[portrait: DORIAN, happy] *Enter, stage left, our brave challenger!* And — what is THAT glorious creature?
-[portrait: DORIAN, happy] Forty auditions! Never cast! Tonight, little one, your luck changes. You shall play... TREE NUMBER THREE.
+[portrait: DORIAN, happy] Forty auditions! Never cast! Tonight, little Understudy, you shall play... TREE NUMBER THREE!
 *(Understudy: music note)*
 [portrait: DORIAN, sad] ...Ah. The director informs me Tree Number Three has been cut for pacing.
 *(Understudy: "..." bubble)*
@@ -88,290 +94,236 @@ From Act III the Wardens share Gale Post relay messages the PC can read at any P
 [portrait: DORIAN, smug] There are still two trees, darling. It's a very efficient forest.
 ```
 
-### Ch3 — "The Apology Spiral" (Tamsin, in the Loomhouse lobby, before Gym 2; the gym is the web Canopy upstairs)
+### Ch3 (Briarwick) — "The Apology Spiral" *(Loomhouse Lobby, Before Gym 3)*
 ```
-[portrait: TAMSIN, panic] Sorry — the gym's a bit tangled today — sorry —
+[portrait: TAMSIN, panic] Sorry — the silk canopy's a bit tangled today — sorry —
 > It's fine.
 [portrait: TAMSIN, panic] Sorry for saying sorry so much. That's annoying. Sorry. *(sweat drop)*
 > Stop apologizing.
 [portrait: TAMSIN, shocked] Right! Yes! Sorr— *(shock lines)*
 [portrait: TAMSIN, panic] I nearly did it again. I'm so sorry.
-[portrait: TAMSIN, sad] ...
-[portrait: TAMSIN, deadpan] I'm going to go and stand in the web now.
+[portrait: TAMSIN, deadpan] ...I'm going to go stand in the spiderweb now.
 ```
 
-### Ch4 — "He Followed You Here" (K2 aftermath)
+### Ch4 (Ebbmouth) — "Four Smoked Eels" *(Post-K2 on Mill Quay — plus Wenlow's First Tea-Tray Spill!)*
 ```
 [portrait: KESTREL, angry] Stay out of my way. I work alone.
-[portrait: MARISOL, smug] That your friend, kid? The one who's been hiding behind my eel stall since noon?
-[portrait: KESTREL, shocked] I was conducting surveillance! *(shock lines)*
-[portrait: MARISOL, smug] You bought four eels.
+[portrait: MARISOL, smug] That your friend, kid? The one hiding behind my eel stall since noon?
+[bubble: KESTREL, shocked, shock] I was conducting SURVEILLANCE!
+[portrait: MARISOL, smug] You bought four smoked eels.
 [portrait: KESTREL, blush] ...They're good eels.
 [portrait: MARISOL, happy] Tides take it, he's adorable. Does he bite?
-> Yes.
-[portrait: KESTREL, angry] I do NOT— *(anger vein)*
 > Only Juno.
 [portrait: KESTREL, panic] That was ONE TIME and she was HUGGING me!
+*(Across the dock, 17-year-old WENLOW trots up beaming with mugs of hot cider — trips on a mooring rope — catches two mugs miraculously while drenching his own sleeve.)*
+[portrait: WENLOW, happy] Totally meant to cool my elbow! Bandages for anybody?
 ```
 
-### Ch5 — "Chat Has Opinions" (Rook's gym, before the Gala; nothing after the Shatter)
+### Ch5 (Lumen City — BEFORE the Gala!) — "The Measuring Tape Incident" *(Rook ↔ Tamsin First Spark!)*
 ```
-[portrait: ROOK, happy] Welcome to the stream! Chat, say hi to the challenger!
-[portrait: ROOK, happy] Chat says hi. Chat says you look tired. Chat says drink water.
-[portrait: ROOK, smug] Chat also says I'm gonna sweep you six-nil.
-*(after the PC wins)*
-[portrait: ROOK, deadpan] Chat is now saying they "always believed in the challenger". *(sweat drop)*
-[portrait: ROOK, angry] You LIARS! I have the LOGS!
-[portrait: LARCH, deadpan] He's arguing with a hat with a camera on it.
-[portrait: ROOK, shocked] Chat, the tea lady's roasting me. Chat? Whose side are— CHAT.
+[portrait: ROOK, happy] Welcome to the stream! Chat, say hi to the ferry prodigy's squad! Chat says drink water—
+*(Rook's Rotom camera-drone swoops inches from Tamsin's nose. Tamsin flinches — her tailors' measuring tape whips out and tangles straight around Rotom's lens-ribbon!)*
+[portrait: TAMSIN, panic] Oh no — sorry! Hold still — your floating camera is pulling my bias tape! *(sweat drop)*
+[portrait: ROOK, shocked] Hey! That's a custom optic rig! Chat, the moth-lady's measuring my drone—
+[portrait: TAMSIN, angry] You're smiling like your face is stapled open and you haven't slept in four days! Turn the glowing hat off and drink actual soup!
+*(Dead silence on live stream. Rotom emits one slow blinking beep.)*
+[portrait: ROOK, blush] ...
+[portrait: ROOK, shocked] Chat... I think I just got roasted by a cardigan. *(sweat drop)*
+```
+*(Strict No-Jokes Zone begins the moment Lumen's Gala lights flicker!)*
+
+### Ch6 (Darkened Lumen City — Before Sluiceworks) — "Off Camera"
+```
+[portrait: ROOK, sad] I'm off-camera. I haven't eaten off-camera since I was fourteen.
+[portrait: ROOK, panic] What's the angle? Do I just... chew? No "first bite reaction"? *(sweat drop)*
+> Just eat the toast.
+[portrait: ROOK, neutral] *(takes one bite)* ...
+[portrait: ROOK, happy] Okay, nine out of ten, golden crust, subtle butter— I'm doing it again.
+[portrait: TAMSIN, deadpan] It IS good toast, though. Eat it before it gets cold.
 ```
 
-### Ch6 — "Lecture, Archaeological" (Sahar, after the Ossuary)
+### Ch7 (Duneholt) — "Lecture, Archaeological" *(Post-Ossuary, With Rook & Juno)*
 ```
-[portrait: SAHAR, neutral] The seal on that door was three hundred years old.
-[portrait: SAHAR, neutral] It took a team of nine and a Claydol four months to open it in AF 281.
+[portrait: SAHAR, neutral] That temple seal was three hundred years old. It took nine excavators and a Claydol four months to shift it in AF 281.
 [portrait: SAHAR, deadpan] You leaned on it.
 > It was loose.
-[portrait: SAHAR, deadpan] It was not loose. Things are not "loose" around you. Things *give up*.
-[portrait: KESTREL, smug] Told you. Things give up around them. Rivers. Plates. Me. Twice.
+[portrait: SAHAR, deadpan] Things are not "loose" around you. Things *give up*.
+[portrait: ROOK, panic] *(dumping half a dune out of his sneaker)* Can the desert give up on being inside my socks next?!
+[portrait: KESTREL, smug] Told you. Rivers. Plates. Doors. Me. Twice.
 [portrait: SAHAR, shocked] ...Twice? *(question mark)*
 [portrait: KESTREL, deadpan] Don't.
 ```
 
-### Ch7 — "Invoice" (Corvin, after the PC wades into the Weeping Fen)
+### Ch8 (Mirefen — Before Quiet Ward Night!) — "Invoice" *(Corvin & Wenlow)*
 ```
-[portrait: CORVIN, deadpan] Sit. Tongue out. Follow the finger. Lovely.
-[portrait: CORVIN, deadpan] Your bill.
-*(Received: INVOICE. Item: one (1) heart attack, mine. Item: gauze. Item: the look on Wenlow's face. TOTAL: ₽0.)*
+[portrait: CORVIN, deadpan] Sit. Tongue out. Follow the finger. Lovely. Your bill.
+*(Received: INVOICE. Item 1: one (1) heart attack, mine. Item 2: gauze. Item 3: the look on Wenlow's face. TOTAL: ₽0.)*
 > I'm fine.
-[portrait: CORVIN, angry] You walked into a marsh that rains UPWARD. "Fine" is not on the menu, dear. *(anger vein)*
-[portrait: WENLOW, happy] Doctor, they did bring back the medicine-runner—
-[portrait: CORVIN, deadpan] Wenlow, I'm having an emotion. Don't help.
-[portrait: WENLOW, panic] Sorry, Doctor! *(drops a tray; sweat drop)*
+[portrait: CORVIN, angry] You waded into a marsh that rains UPWARD! "Fine" is not on the menu! *(anger vein)*
+[portrait: WENLOW, happy] Doctor, they did rescue the medicine-runner — and I brought hot MooMoo Milk!
+[portrait: CORVIN, deadpan] Wenlow, I am having an emotion. Do not assist.
+[portrait: WENLOW, panic] Sorry, Doctor! *(trips; tin tray clatters loudly; sweat drop)*
 [portrait: CORVIN, sad] ...Item four. One tray.
 ```
 
-### Ch8 — "The Hug" (Brann meets the PC)
+### Ch9 (Cindervault & Ironreach — Before Conclave Attack!) — "The Hug" & "The Bracket"
 ```
-[portrait: BRANN, happy] IMELDA! *(bear-hug; shock lines)*
-[portrait: LARCH, panic] Ribs. Brann. Those are my ribs.
-[portrait: BRANN, happy] And THIS is the ferry child! Come here!
-> (Dodge)
-[portrait: BRANN, shocked] Quick! Good! A smith respects reflexes! *(hugs anyway)*
-> (Accept your fate)
-[portrait: BRANN, crying] So small! Imelda, they're so SMALL! Are you feeding them? *(crying, happily)*
-[portrait: LARCH, deadpan] I offer tea.
-[portrait: BRANN, shocked] The kelp one? I quenched a blade in that once.
-[portrait: LARCH, angry] You did WHAT. *(anger vein)*
-[portrait: BRANN, smug] Best edge I ever got.
+[portrait: BRANN, happy] IMELDA! *(rib-cracking bear-hug)* And THIS is the ferry child!
+[portrait: LARCH, panic] Ribs, Brann. Those are my ribs.
+[portrait: BRANN, crying] So small! Are you feeding them?!
+[portrait: LARCH, deadpan] I offer kelp tea.
+[portrait: BRANN, smug] Oh, that one? I quenched a forge-blade in it last spring. Best edge I ever got.
+[bubble: LARCH, angry, anger] YOU DID WHAT?!
 ```
-
-### Ch9 — "The Bracket" (Ironreach Open sign-up, before everything goes wrong)
+*(At Ironreach Pit sign-up, before Sable strikes:)*
 ```
-[portrait: KAITO, neutral] Names for the bracket.
+[portrait: KAITO, neutral] Names for the Open bracket.
 [portrait: JUNO, happy] Team Compost!
-[portrait: KESTREL, angry] We are NOT— it's a singles bracket! *(anger vein)*
-[portrait: KAITO, neutral] Team Compost. Two entrants.
-[portrait: KESTREL, panic] Don't write that down. Why are you writing that down.
-[portrait: KAITO, deadpan] A fist is a promise. So is a form.
-*(The arena board: KESTREL VANE (TEAM COMPOST).)*
+[portrait: KESTREL, angry] It's a SINGLES bracket! *(anger vein)*
+[portrait: KAITO, deadpan] Team Compost. Two entrants. A fist is a promise. So is a form.
+*(Giant Pit scoreboard flips to: KESTREL VANE [TEAM COMPOST].)*
 [portrait: KESTREL, crying] My mother was a Warden. *(sweat drop)*
 ```
 
-### Ch10 — "The Royal We" (Queen Maelis, the Royal Chase; after J3)
+### Ch10 (Verdance — Post-J3, Royal Chase) — "The Royal We"
 ```
 [portrait: MAELIS, smug] We are told you caught forty of Our Scatterbug.
 > Thirty-eight.
-[portrait: MAELIS, deadpan] We counted them every spring for sixty years, child. Forty.
-> They were all the same.
-[portrait: MAELIS, shocked] All the— each has a UNIQUE WING PATTERN. That one is Gerald! *(shock lines)*
-[portrait: MAELIS, angry] You have Gerald in a BALL?
-*(The PC may return Gerald. Reward: the Queen's undying suspicion, and a Nugget.)*
+[portrait: MAELIS, shocked] Each has a UNIQUE WING PATTERN! That one is Gerald! You have GERALD in a Poké Ball?! *(shock lines)*
 ```
+*(Returning Gerald earns the Queen's undying suspicion and a Nugget.)*
 
-### Ch11 — "Toes" (Anja and Juno, before the Thaw)
+### Ch11 (Rimeholt — Before the Thaw!) — "Toes"
 ```
-[portrait: JUNO, happy] —and so the Greenward bloc believes that sustainable Imprint stewardship—
+[portrait: JUNO, happy] —and so the Greenward bloc believes sustainable Imprint stewardship—
 [portrait: ANJA, deadpan] How many toes have you got, girl?
 [portrait: JUNO, shocked] ...Ten? *(question mark)*
 [portrait: ANJA, deadpan] Come back in February and tell me your policy.
-[portrait: JUNO, panic] I had a second page! *(sweat drop)*
-[portrait: ANJA, smug] Read it to the fish. They've nowhere to be.
-[portrait: JUNO, sad] *(to the PC)* She's terrifying. I want her to like me so much.
+[portrait: JUNO, sad] *(whispering to PC)* She's terrifying. I want her to like me so much.
 ```
 
-### Ch12 — "Flight Safety" (Odessa's skiff, before the raid)
+### Ch12 (Skyreach — Before the Raid!) — "Flight Safety" *(Odessa's Skiff)*
 ```
 [portrait: ODESSA, happy] Safety briefing! There's one rope. Hold it.
-[portrait: LARCH, panic] Where is the rest of the briefing?
+[portrait: LARCH, panic] Where is the rest of the briefing?!
 [portrait: ODESSA, smug] That was the long version.
-[portrait: LARCH, angry] I have a DOCTORATE in things that should not be airborne and this is all of them! *(anger vein)*
-[portrait: ODESSA, happy] Professor, you invented the thing that's eating the country. You don't get to be scared of a kite.
-[portrait: LARCH, deadpan] ...That's fair. I hate that that's fair.
+[portrait: LARCH, angry] I hold a DOCTORATE in things that should not be airborne and this skiff is ALL OF THEM! *(anger vein)*
+[portrait: ODESSA, happy] Professor, you invented the machine eating the continent. You don't get to be scared of a Corviknight kite.
 > (Let go of the rope)
-[portrait: LARCH, crying] LECTURE FOURTEEN STARTS NOW—
+[bubble: LARCH, crying, shock] LECTURE FOURTEEN STARTS RIGHT NOW—!
 ```
-*Also this chapter: first mirror gag. A puddle reflection of the PC is caught mid-yawn and snaps to attention. Juno: "Do it again!"*
 
-### Ch13 — "Thinking Loudly" (Ilsa, before the gym)
+### Ch13 (Lucent — Before Gym 12 & Tribunal!) — "Thinking Loudly" *(Ilsa)*
 ```
 [portrait: ILSA, deadpan] You're thinking very loudly. Please stop.
-> (Think about nothing)
-[portrait: ILSA, deadpan] That's worse. Now it's just a hum.
-> (Think about Larch's tea)
-[portrait: ILSA, shocked] *(shock lines)* Oh, that's vile. Who does that to kelp?
-[portrait: ILSA, angry] No — stop — you're thinking about it *more* now—
-> (Think about Kestrel buying four eels)
-[portrait: ILSA, happy] ...Heh.
-[portrait: ILSA, deadpan] I didn't laugh. Provosts don't laugh. You imagined it, loudly.
+> (Think about Larch's kelp tea)
+[portrait: ILSA, shocked] Oh, that's vile. Who does that to innocent seaweed? *(shock lines)*
+> (Think about Kestrel buying four smoked eels)
+[portrait: ILSA, happy] ...Pfft.
+[portrait: ILSA, deadpan] I did not laugh. Provosts do not laugh. You imagined it, loudly.
 ```
 
-### Ch14 — "Selectively" (Bastian vs a Directorate officer, before the raid)
+### Ch14 (Cragholm — Before Darkglass Raid!) — "Selectively" *(Bastian & Pip)*
 ```
-[name: Directorate Officer] Warden Ore! Are you sheltering fugitives?
-[portrait: BASTIAN, happy] Eh? Ferrets? No ferrets here, son.
-[name: Directorate Officer] FUGITIVES.
-[portrait: BASTIAN, happy] Oh, I've had it for years. Doctor says it's the dust.
-*(Forty meters away, behind rock, Pip opens a biscuit tin.)*
-[bubble: BASTIAN, shocked, shock] Pip! Those are the ginger ones! Put two back!
+[name: Directorate Officer] Warden Ore! Are you sheltering fugitives?!
+[portrait: BASTIAN, happy] Eh? Ferrets? No ferrets in this seam, son.
+[name: Directorate Officer] FUGITIVES!
+[portrait: BASTIAN, happy] Had it for years! Doctor blames the granite dust.
+*(Forty meters away behind solid rock, Pip cracks open a tin lid.)*
+[bubble: BASTIAN, shocked, shock] Pip! Those are the ginger biscuits! Put two back!
 [name: Directorate Officer] ...
 [portrait: BASTIAN, happy] Eh?
 ```
 
-### Ch15 — "The Dead Are Bad at This" (Ysolde, before the Cathedral; nothing after)
+### Ch15 (Gravenmoor — Strictly BEFORE Vane Hall!) — "The Dead Are Bad at This" *(Ysolde)*
 ```
-[portrait: YSOLDE, neutral] This is Aldous. He died in AF 211. He'd like to say hello.
-*(An echo of a man waves at a wall.)*
-[portrait: YSOLDE, sad] He's waving at where the door used to be. They do that.
+[portrait: YSOLDE, neutral] This is Aldous. He passed in AF 211. He's waving at where the door used to be.
 > Hello, Aldous.
-[portrait: YSOLDE, happy] Oh, he's delighted. He'll talk about that for decades.
-[portrait: YSOLDE, deadpan] He will, literally, say "someone said hello" every evening at six until the moor wears away. I do apologize in advance to my successors.
+[portrait: YSOLDE, happy] Oh, he's thrilled! He will literally announce "someone said hello" every evening at six until the moor erodes. My apologies to the next Ghost Warden.
 ```
 
-### Ch16 — "Off Camera" (Rook in the canteen, before the infiltration)
+### Ch16 (Cogsworth — Strictly BEFORE Strade Works & Sump Raid!) — "Chat Has Opinions" *(Rook Incognito)*
 ```
-[portrait: ROOK, sad] I'm off-camera. I haven't been off-camera since I was fourteen.
-[portrait: ROOK, panic] How do people eat when nobody's watching? What's the angle? *(sweat drop)*
-> You just eat.
-[portrait: ROOK, shocked] That's it? No "first bite reaction"? *(shock lines)*
-[portrait: ROOK, neutral] *(eats)* ...
-[portrait: ROOK, happy] Okay, that's a nine out of ten, the crust has — I'm doing it again.
-[portrait: ROOK, deadpan] It IS a nine, though.
+[portrait: ROOK, smug] *(whispering to a potted fern in the foundry canteen)* Chat, do we look undercover? Rate the hoodie one to ten.
+[portrait: ROOK, panic] Wait — there's no drone. I'm talking to a fern. *(sweat drop)*
+> Ten out of ten.
+[portrait: ROOK, happy] Thanks, fern! ...Wait, that was you. Don't tell Tamsin I talked to a fern.
 ```
 
-### Ch17 — "The Price" (Nyx's Moon Market, before the gym)
+### Ch17 (Underveil — Before Aurelia Descent!) — "The Price" *(Nyx)*
 ```
-[portrait: NYX, smug] Everything in Underveil has a price, sweetheart. What do you want to know?
+[portrait: NYX, smug] Everything in the Moon Market has a price, sweetheart. What secret do you crave?
 > Where's the bathroom?
-[portrait: NYX, shocked] *(shock lines)* ...In three hundred years of this market, nobody has ever asked that.
-[portrait: NYX, deadpan] Two hundred. No, I'm not joking. It's a seller's market. You've seen the Sump.
+[bubble: NYX, shocked, shock] ...In three hundred years of Underveil, nobody has ever asked that.
+[portrait: NYX, deadpan] Two hundred pokedollars. Seller's market. You've seen the Sump.
 > I'll hold it.
 [portrait: NYX, happy] *That's* the Nadir spirit.
 ```
 
-### Ch18 — "Phrasing" (Celestine, who cannot lie, asked about Juno's cooking)
+### Ch18 (Gloaming — Before K7!) — "Phrasing" *(Celestine Who Cannot Lie!)*
 ```
-[portrait: JUNO, happy] I made dusk-honey cakes! Lady Celestine, do you like them?
+[portrait: JUNO, happy] I baked dusk-honey cakes! Lady Celestine, do you like them?
 [portrait: CELESTINE, neutral] ...
-[portrait: CELESTINE, happy] I have never had anything like them.
-[portrait: JUNO, happy] Really?!
-[portrait: CELESTINE, happy] I will remember them for the rest of my life.
+[portrait: CELESTINE, happy] I have never tasted anything remotely like them. I will remember them for the rest of my life.
 [portrait: KESTREL, deadpan] She can't lie. *(sweat drop)*
 [portrait: CELESTINE, smug] I cannot lie. I can, however, *phrase*.
-[portrait: JUNO, crying] KESTREL, are they bad?
-[portrait: KESTREL, panic] Why are you asking ME? I ate four!
+[portrait: JUNO, crying] KESTREL, are they terrible?!
+[portrait: KESTREL, panic] Why are you yelling at ME?! I ate FOUR!
 ```
 
-### Ch19 — "Weighed" (Sigrun, the night before the oath; the only joke in the chapter)
+### Ch19 (Wyrmrest — Evening BEFORE Rift Oath!) — "Weighed" *(Sigrun's Salamence!)*
 ```
-[portrait: SIGRUN, neutral] Dragons don't let anything through they haven't weighed.
-*(Her Salamence sniffs the PC, then sits on them.)*
+[portrait: SIGRUN, neutral] Dragons don't let anyone past Wyrmrest they haven't weighed.
+*(Her colossal Salamence sniffs the PC once — then sits solidly, affectionately directly on top of them.)*
 [portrait: SIGRUN, deadpan] He's weighing you.
 > Help.
 [portrait: SIGRUN, deadpan] It's a thorough process.
-> ...
-[portrait: SIGRUN, smug] He says you're light. He says "eat something". He's never said that about anyone. *(a beat)* Neither have I. Eat something.
+[portrait: SIGRUN, smug] He says you're light. He says "eat flatbread". He's never said that about anyone. *(a beat)* Neither have I. Eat something.
 ```
 
-### Ch20 — "The Good Tea" (Day 5, before the audience; running gag 1 pays off)
+### Ch20 (Crownhaven Day 5 — BEFORE Valen's Audience!) — "The Good Tea"
 ```
-[portrait: LARCH, neutral] Sovereign. I brought— it's nothing. It's tea.
-[portrait: BRANN, panic] *(mouthing)* Don't. *(sweat drop)*
-[portrait: VALEN, neutral] *(drinks the whole cup)*
+[portrait: LARCH, neutral] Sovereign. I brought — it's foolish — tea.
+[portrait: BRANN, panic] *(mouthing frantically)* Don't. *(sweat drop)*
+[portrait: VALEN, neutral] *(drinks the entire cup)*
 [portrait: VALEN, happy] That's rather good.
-[portrait: LARCH, shocked] *(shock lines)* ...
-[portrait: LARCH, crying] Thirty years. THIRTY YEARS I have made that tea.
-[portrait: BRANN, crying] He's dying, Imelda, his tongue's gone—
+[bubble: LARCH, shocked, shock] ...THIRTY YEARS! THIRTY YEARS I HAVE MADE THAT TEA!
+[portrait: BRANN, crying] He's dying, Imelda, his taste buds are crystal—
 [portrait: VALEN, deadpan] My tongue is fine, Brann. It tastes like the sea. I was born by the sea.
-[portrait: LARCH, crying] I'm not crying. It's the—
-[portrait: VALEN, happy] The tea. Yes. It's very strong.
+[portrait: LARCH, crying] I'm not crying, it's the—
+[portrait: VALEN, happy] The tea. Yes. Very strong.
 ```
 
-### Ch21 — "Lecture Forty" (epilogue only; nothing from the hijack to the ending)
+### Ch21 (Homecoming Epilogue ONLY!) — "Lecture Forty"
 ```
-[portrait: LARCH, neutral] Lecture forty.
-[portrait: LARCH, neutral] You fought God.
-[portrait: LARCH, angry] I had it WRITTEN DOWN. "Things not to do." It was between "lick a Lattice" and "trust Odessa's rope". *(anger vein)*
+[portrait: LARCH, neutral] Lecture forty. You fought God.
+[portrait: LARCH, angry] I had it WRITTEN DOWN! "Things Not To Do." Right between "lick a Lattice" and "trust Odessa's rope"! *(anger vein)*
 [portrait: LARCH, crying] Your mother asked me for one thing—
-> You kept me out of trouble.
-[portrait: LARCH, shocked] I absolutely did not. *(shock lines)*
 > You kept me.
-[portrait: LARCH, crying] ...
-[portrait: LARCH, crying] Drink your tea.
-*(The PC drinks.)*
+[portrait: LARCH, crying] ...Drink your tea.
+*(PC finally takes a big sip.)*
 > It's disgusting.
 [portrait: LARCH, happy] I *know*.
 ```
 
 ---
 
-## 5. Optional funny bits per kingdom
+## 5. Optional Kingdom Comedy Gems
 
-- **Elowen:**
-  - A Briarwick weaver has knitted a jumper for a Caterpie. It has sixteen sleeves. She's on the fourth.
-  - **Sidequest "Gerald"** (Royal Chase): the Queen's named Scatterbug keep escaping. Each has a personality file.
-  - Saltmere's rival theater stages "The Pageant of the Pageant", a play about Dorian. Dorian has seen it nine times "to gather evidence".
-- **Isenmar:**
-  - A Rimeholt ice-fisher has been waiting at one hole for eleven years. His Bergmite is now an Avalugg and he hasn't noticed he's sitting on it.
-  - Ebbmouth's eel-stall owner keeps a ledger titled "THE BOY (4 EELS, DAILY)".
-- **Zenith:**
-  - A Lumen City vending machine has gained sentience from the free current and only sells Fizzbolt to people who compliment it.
-  - **Sidequest "Customer Support":** a Meridian helpdesk Rotom needs the PC to walk a form through nine offices. The form is to cancel the form.
-- **Nadir:**
-  - Mirefen's noodle cart rates customers out of ten. Nobody has scored above a four. Corvin has a two and comes daily.
-  - An Ironreach pit announcer narrates everything the PC does in town ("AND THEY'RE OPENING THE DOOR, FOLKS").
-- **Ashkaar:**
-  - Because lying is a crime, Cindervault shop signs are painfully honest: "ADEQUATE SWORDS", "BREAD (YESTERDAY'S)".
-  - A dragon-rider recruit is afraid of heights and has been assigned a Trapinch "until he's ready".
-- **Ossaria:**
-  - Sahar's Dig Lab interns revived a fossil they can't identify and have been calling it "Kevin". Kevin is a rock. Kevin is in the staff photo.
-  - A caravan trader will only barter in riddles and doesn't know the answers either.
-- **Antumbra:**
-  - In the Inverse borderlands, an NPC complains his umbrella keeps the rain *in*.
-  - A Lucent student's reflection attends lectures for her. It gets better marks. She's furious.
-  - Mirror gag set (running gag 8): three optional mirrors where the PC's reflection misbehaves.
-- **Crownhaven:**
-  - The Court of Eight Pavilions has a lost-property tent. Its only item, every day, is Kestrel's eel receipt.
+- **Elowen:** Briarwick weaver knitting a 16-sleeve jumper for a Caterpie (on sleeve 4); Saltmere's rival theater staging *"The Pageant of the Pageant"* about Dorian (Dorian has bought front-row tickets nine times *"for legal evidence"*); Queen Maelis's escaped Scatterbug personality dossiers (`Gerald`).
+- **Isenmar:** Rimeholt ice-fisher waiting at one hole for eleven years — his Bergmite evolved into an **Avalugg** and he hasn't realized he's sitting on it; Ebbmouth's eel-stall ledger titled **`THE BOY (4 EELS, DAILY)`**.
+- **Zenith:** Sentient Fizzbolt vending machine that only dispenses soda if you compliment its paint job; Meridian helpdesk **Rotom** sidequest walking a form through nine desks to cancel the form.
+- **Nadir:** Mirefen noodle cart rating diners out of 10 (Corvin scores a 2 and visits daily); Ironreach pit-announcer aggressively play-by-playing the PC opening doors (`"AND THEY'RE TURNING THE KNOB, FOLKS!"`).
+- **Ashkaar:** Lying is illegal, so Cindervault shop signs are brutally honest (`ADEQUATE ARMOR`, `YESTERDAY'S BREAD`); dragon-rider recruit terrified of heights assigned a **Trapinch** *"until he gets his wings."*
+- **Ossaria:** Sahar's Dig Lab interns revived an unidentifiable fossil named **Kevin** (Kevin is an ordinary rock; Kevin is in the staff photo); riddle-bartering merchant who forgot his own answers.
+- **Antumbra:** Inverse-borderland umbrella keeping the rain *inside*; Lucent scholar furious that her reflection attends lectures for her and gets higher grades.
+- **Crownhaven:** Court of Eight Pavilions lost-property tent containing, every single day, only **Kestrel's smoked-eel receipt**.
 
 ---
 
-## 6. Portrait art list (all named speaking characters)
+## 6. Portrait Policy Alignment (`prismfall-portrait-standard`)
 
-**Full set** (all ten expressions: neutral, happy, smug, angry, crying, shocked, deadpan, panic, sad, blush):
-Larch · Juno · Kestrel · Voss · Valen · Rowan (plus masked Mourner: neutral, angry, sad, shocked) · Brann · Corvin · Rook · Sigrun · Nyx · Marisol · Ilsa · Celestine
-
-**Standard set** (neutral, happy, angry, sad, shocked, deadpan, plus the listed extras):
-- Tamsin (+panic, crying) · Dorian (+crying, smug) · Sahar · Kaito (+crying for the tribunal) · Anja (+smug)
-- Odessa (+smug, panic) · Bastian · Ysolde (+crying) · Magnus (+smug) · Edda (+smug)
-- Wenlow (+panic) · Queen Maelis (+smug) · Teo (+smug) · Thistle · Brother Wick
-- Marchetti · Quent (+smug, panic) · Kroll/Sable (+smug) · Calla (+panic, crying) · Hesper (+crying)
-- Dask · Thane Eirik · Dominar Hrothgar · Prince Caedmon (+smug) · Hollis (+smug, panic) · Envoy Okoro
-- Vesper · Pip (+smug) · Dex (+happy only needs two: happy, shocked) · Hierophant Ellery · Mother Gutter
-- Morwen (echo: neutral, sad, happy) · Ines (memory: neutral, happy, sad) · Aurelius (reflection: neutral, angry, smug)
-- The Reflection (the PC's sprite, mirrored: neutral, sad, angry)
-
-**Generic:** Directorate Officer, Bereaved grunt, Linesman, Wardguard, Choir porter (neutral, angry, shocked, deadpan each).
-
-**Cameos** (neutral, happy, angry, sad, plus one signature): Shelly (panic) · Garret (deadpan) · Amaria (sad) · Titania (angry) · Shiv (smug) · Lin (deadpan) · Nova (happy).
-
-**Emote bubbles needed:** sweat drop, shock lines, anger vein, "...", music note, heart, question mark.
+Per Reuben's locked portrait policy (`plugins/Prismfall Cutscenes/014_Portraits.rb` `CAST`):
+- **Main Story Cast (`CAST` ONLY — Multi-Expression Desolation FaceWindowVX Sets):** `Larch, Juno, Kestrel, Voss, Valen, Rowan (plus masked Mourner), Brann, Corvin, Rook, Sigrun, Nyx, Marisol, Ilsa, Celestine, Tamsin, Dorian, Sahar, Kaito, Anja, Odessa, Bastian, Ysolde, Magnus, Edda, Wenlow, Teo, Marchetti, Quent, Kroll/Sable, Calla, Hesper, Coll, Dominar Hrothgar` (plus approved Desolation cameos `Shiv, Nova, Garret` and 1:1 VS-crop cameos).
+- **All Non-Main Named Characters — STRICTLY ONE Portrait (`ID.png`):** No multi-expression sheets for side/minor speakers (`Pip, Dex, Thistle, Wick, Dask, Eirik, Caedmon, Hollis, Okoro, Vesper, Ellery, Mother Gutter, Queen Maelis`, etc.).
+- **Generic NPCs / Guards / Trainers:** Plain message box `[name: X]` — zero portraits.
