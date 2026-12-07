@@ -1008,6 +1008,7 @@ def build_300():
             'Outdoor': True,
             'ShowArea': True,
             'Bicycle': True,
+            'HealingSpot': [300, 10, 15],
             'MapPosition': RIME_POS,
             'BattleBack': 'snow',
             'Weather': ['Snow', 20],

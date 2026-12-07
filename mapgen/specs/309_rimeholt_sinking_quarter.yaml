@@ -99,17 +99,6 @@ events:
         \ lake bedrock. That open water around the struts? Just routine thermal runoff.\"))\n  pbMessage(_INTL(\"Line-Tech: ...Look, Tage's clipboard says it's within\
         \ tolerance. Stop staring at the grey seam!\"))\nend"}
 - type: event
-  name: Alexandra
-  at: [15, 24]
-  pages:
-  - graphic: {sprite: NPC 24, dir: down}
-    trigger: action
-    move: fixed
-    commands:
-    - {script: "if $game_switches[128] || $game_variables[107].to_i >= 1\n  pbMessage(_INTL(\"Harbour Watcher: When the ice gave way, half the lower quay had to be\
-        \ pulled off the roofs by skiff.\"))\nelse\n  pbMessage(_INTL(\"Harbour Watcher: Look closely at the stillness beneath this cracked ice... the harbour's too\
-        \ quiet before a break.\"))\nend"}
-- type: event
   name: Lower-Shelf Fisher
   at: [9, 25]
   pages:

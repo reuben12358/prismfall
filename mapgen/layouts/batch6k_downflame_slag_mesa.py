@@ -857,7 +857,7 @@ def build_801():
                         'end'
                     )}],
                     'else': [
-                        'Foundry Flagman: The Smokestack Parade into Cogsworth lies just ahead — chimney maintenance clears in Batch 6L (Map 811 pending)!',
+                        'Foundry Flagman: The Smokestack Parade into Cogsworth lies just ahead — chimney maintenance crews are clearing the soot vents along the causeway!',
                         {'script': 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'},
                     ],
                 }],

@@ -226,6 +226,7 @@
 431	420	Underveil Gym - Puzzle Room 1
 432	420	Underveil Gym - Puzzle Room 2
 433	420	Underveil Gym - Warden Arena
+434	433	Underveil Gym - The Ledger
 440	0	Gloaming
 441	440	Gloaming Pokémon Center
 442	440	Gloaming Mart

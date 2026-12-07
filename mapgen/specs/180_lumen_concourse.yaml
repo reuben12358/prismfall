@@ -7,6 +7,7 @@ rubric: true
 metadata:
   Outdoor: true
   ShowArea: true
+  HealingSpot: [180, 25, 46]
   MapPosition: [0, 16, 16]
   Name: Lumen City
 connections:

@@ -2255,6 +2255,13 @@ def build_425():
             E.append(ev_s)
             seal_doors.append(sd)
 
+    # Solid industrial barricade line + side-alley lift-cage bar blockers at (5,22) & (30,22) so player MUST confront
+    # the Barons' Stair standoff cleanly (preserves 100% of Shield line 1-6, Lantern crowd 1-5, Sentry & reachability!)
+    for bx, by in ((5, 22), (30, 22), (9, 23), (24, 23)):
+        m.over.append((1, bx, by, P1('lm_bars_m')))
+        m.taken[by, bx] = True
+        m.bodym[by, bx] = True
+    _place_prop(r, 'pf_barricade', 10, 23, solid=True)
     _place_prop(r, 'pf_barricade', 12, 23, solid=True)
     _place_prop(r, 'pf_barricade', 22, 23, solid=True)
 

@@ -323,7 +323,7 @@ def build_180():
 
 
 HEAD180 = dict(id=180, name='Lumen City - The Concourse', parent=0, bgm='Cedolan City', rubric=True,
-               metadata={'Outdoor': True, 'ShowArea': True, 'MapPosition': [0, 16, 16], 'Name': 'Lumen City'},
+               metadata={'Outdoor': True, 'ShowArea': True, 'HealingSpot': [180, 25, 46], 'MapPosition': [0, 16, 16], 'Name': 'Lumen City'},
                connections=[{'dir': 'E', 'offset': 52, 'to': 181, 'to_offset': 4}],
                tone=[6, 4, 0, 0])
 

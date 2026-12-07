@@ -225,6 +225,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[431] = :NEW_MOON   # Underveil Gym - Puzzle Room 1
   FieldEffects::MAP_FIELDS[432] = :NEW_MOON   # Underveil Gym - Puzzle Room 2
   FieldEffects::MAP_FIELDS[433] = :NEW_MOON   # Underveil Gym - Warden Arena
+  FieldEffects::MAP_FIELDS[434] = :NEW_MOON   # Underveil Gym - The Ledger
   FieldEffects::MAP_FIELDS[440] = :FAIRY_TALE   # Gloaming
   FieldEffects::MAP_FIELDS[441] = :NONE   # Gloaming Pokémon Center
   FieldEffects::MAP_FIELDS[442] = :NONE   # Gloaming Mart

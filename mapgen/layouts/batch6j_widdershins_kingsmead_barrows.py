@@ -1225,7 +1225,7 @@ def build_761():
                         'end'
                     )}],
                     'else': [
-                        'Ossaria Drum-Warden: Above Spinefall Gorge rises The Vertebrae — a stone drum-stair climbing straight to Cragholm\'s lift towers (Map 773 pending).',
+                        'Ossaria Drum-Warden: Above Spinefall Gorge rises The Vertebrae — a stone drum-stair climbing straight to Cragholm\'s lift towers. Rockslide crews are clearing the upper switchback!',
                         {'script': 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'},
                     ],
                 }],
