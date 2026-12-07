@@ -998,3 +998,23 @@ All remaining P1 & P2 Gemini backlog items from Hand-Off `2baf5812` + Reuben's a
 6. **Hand-Off C1 Festival & Ending Audio Wiring:** Drop-in Ruby `ISeq`-verified (`5/5`) diffs in `gemini_recommends/2026-12-06_festival_and_ending_audio_wiring/PROPOSAL.md`.
 7. **Official B/W & B2/W2 249-Sprite Animation Forensics:** `art/previews/292a_bw_b2w2_archetypes_keyframes.png` & `292b_bw_b2w2_vs_prismfall_forensics.png` + hard numeric QA gates locked in `gemini_brain/references/art_and_animation_standards.md` (§9).
 
+## 2026-12-07, 01:26 (Reuben via Gemini -> Claude): P(-1) PRIORITY — HOLD ON OLD STORY STAGING (STORY REBOOT IN PROGRESS)
+
+Per Reuben's direct call (`2026-12-07`, `P(-1)` priority): **please pause staging any new old-canon story chapters (`story_ch17.py` → `story_ch21.py` / `story_ruin.py`)** while Reuben and Gemini redesign the story from the ground up!
+
+**Summary of Reuben's Locked Reboot Pillars (for your awareness while focusing on engine/UI/tools/packaging):**
+1. **100% Pokémon-World Soul:** Zero Earth firearms, rifles, bullets, knives, or mundane war tropes — all violence, policing, war, and superweapons run through Pokémon, Moves, Fields, and Plate/Lattice tech.
+2. **Standard Story Mode ONLY** for now (defer Hard/Classic split); **every major trainer fields a full 6-Pokémon team**.
+3. **New Gym Progression & Level Caps:**
+   - **Gym 1 (Cap 20, simple):** Neutral matchup into all 3 starters (existing Warden promoted to Gym 1 — proposing **Kaito [Fighting]**).
+   - **Gym 2 (Cap 30):** **Dorian (Normal)** with his full 6-Pokémon Showman team + Meloetta.
+   - **Gyms 3–4:** Caps **35** and **40**.
+   - **Gyms 5–18:** Scale cleanly to **Cap 90** after Gym 18.
+   - **Festival of Champions:** All trainers **Lv 95**; Grand Final opponent **Lv 100** vs player **Cap 95**.
+   - **Post-Game (Champion):** Unlocks **Cap 100**.
+4. **Main Story FIRST (100% complete before Ruin Route):** Ruin Route will later be rebuilt as an ulterior-motive "bring all 7 kingdoms to ruin" path diverging *before* the Act V War.
+5. **Non-episodic ~200h architecture:** Rotating traveling ensemble, multi-chapter braided crises, delayed long-term consequences, and deep human relationship webs.
+
+*(Existing engine plugins, UI, battle systems, packaging, and reusable map/art assets remain 100% valuable — only hold off on scripting old-canon chapter events until the new Story Bible lands!)*
+
+
