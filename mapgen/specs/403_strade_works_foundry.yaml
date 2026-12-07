@@ -33,47 +33,58 @@ events:
   name: Rook Calder (Night Shift)
   at: [19, 31]
   pages:
-  - graphic: {sprite: ROOK, dir: right}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: 'pbMessage(_INTL("\\pf[ROOK,neutral]Rook: Three hundred night-shift workers, sparks everywhere, and foremen patrolling every conveyor lane."))
-
-        pbMessage(_INTL("\\pf[ROOK,neutral]Rook: If a foreman asks for papers, tell them we''re from Quality. And check the east sorting line — engineers say a rare
-        Mega Stone got mixed into the hull crates!"))
-
-        pbMessage(_INTL("\\pf[ROOK,sad]Rook: Once we climb the north stairs to the Casting Floor bulkhead, Marchetti and Quent won''t let us walk out easy. Make sure
-        your team''s ready."))'}
+    through: true
+    story: ch16
+  - commands: ['\pf[ROOK,neutral,,Rook Calder (Night Shift)]Rook: Rule one. We go when the whistle goes. No heroics.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: ROOK, dir: right}
+    cond:
+      var: [CH16_STEP, 3]
+    story: ch16
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH16_STEP, 4]
+    through: true
+    story: ch16
 - type: trainer
   name: Trainer(3)
   at: [5, 25]
   sight: 3
   dir: right
-  sprite: trainer_ENGINEER
-  trainer: [ENGINEER, Halden]
-  intro: 'Night Foreman Halden: Papers! ...Quality? Quality doesn''t come on the night shift! Hold it right there!'
-  after: 'Night Foreman Halden: ...Fine, fine, maybe that IS what makes it quality. Watch the slag chutes ahead.'
+  sprite: trainer_FOREMAN
+  trainer: [FOREMAN, Briggs]
+  intro: Papers!
+  after: Quality doesn't come at night.
   rules: ['setBattleRule("field", :FACTORY)']
+  story_trainer: ch16
 - type: trainer
   name: Trainer(3)
   at: [25, 21]
   sight: 3
   dir: left
   sprite: trainer_SCIENTIST
-  trainer: [SCIENTIST, Emeric]
-  intro: 'Shift Inspector Emeric: Unauthorized readings on the central casting line! Step onto the steel floor plates for calibration!'
-  after: 'Shift Inspector Emeric: Readings off every chart! Who authorized your lanyard?!'
+  trainer: [SCIENTIST, Pask]
+  intro: 'Engineer Pask: Unauthorized readings on the central casting line! Step onto the steel floor plates for calibration!'
+  after: 'Engineer Pask: Readings off every chart! Who authorized your lanyard?!'
   rules: ['setBattleRule("field", :FACTORY)']
+  story_trainer: ch16
 - type: trainer
   name: Trainer(3)
   at: [9, 10]
   sight: 3
   dir: right
-  sprite: trainer_MERIDIAN_DIRECTORATE
-  trainer: [MERIDIAN_DIRECTORATE, Kade]
-  intro: 'Directorate Chief Kade: Spire security flagged a contractor keycard at the side gate. You''re not reaching the Casting Floor!'
-  after: 'Directorate Chief Kade: Fallback! Alert Director Marchetti on the upper gantry — they broke the perimeter!'
+  sprite: trainer_FOREMAN
+  trainer: [FOREMAN, Oyelaran]
+  intro: Papers! Who signed you onto this floor?
+  after: '...Quality. At night. Fine.'
   rules: ['setBattleRule("field", :FACTORY)']
+  story_trainer: ch16
 - type: event
   name: Diverter A
   at: [34, 27]
@@ -227,14 +238,21 @@ events:
     trigger: touch
     through: true
     commands:
-    - if: pbRgssExists?("Data/Map404.rxdata")
-      then:
-      - {script: "pbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 404\n  $game_temp.player_new_x = 15\n  $game_temp.player_new_y\
-          \ = 22\n  $game_temp.player_new_direction = 8\n  $scene.transfer_player\nend"}
-      else:
-      - CASTING FLOOR BULKHEAD (404) — Molten steel channels roar behind the blast seal. Beyond lie Director Marchetti, Doctor Quent, the Arbiter Drafting Vault,
-        and the Engine Core.
-      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
+    - {script: 'pbSEPlay("GUI sel buzzer", 60, 80) rescue nil'}
+    - move:
+        who: player
+        route: [dir_fix_on, backward, dir_fix_off]
+        wait: true
+    story: ch16
+  - graphic: {tile: 25936}
+    trigger: touch
+    through: true
+    commands:
+    - {script: 'pbSEPlay("Door enter", 80, 100) rescue nil'}
+    - transfer: {map: 404, x: 15, y: 22, dir: up}
+    cond:
+      var: [CH16_STEP, 3]
+    story: ch16
 - type: event
   name: Meridian Dispatch Terminal
   at: [18, 6]
@@ -289,4 +307,50 @@ events:
   at: [6, 29]
   item: RARECANDY
   hidden: true
+- type: event
+  name: Two rules
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '((($game_variables[@@CH16_STEP] == 3) && !pfm?(:c16_rules) && pfm_in?(17, 28, 27, 32)) ? true : false)'
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 10}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [CH16_STEP, 3]
+  - commands:
+    - {script: 'pbTurnTowardEvent($game_player, $game_map.events.values.find { |e| e.name == "Rook Calder (Night Shift)" })'}
+    - {script: 'pfm_face("Rook Calder (Night Shift)", :player)'}
+    - {wait: 10}
+    - '\pf[ROOK,neutral,,Rook Calder (Night Shift)]Rook: Rule one. We go when the whistle goes. No heroics.'
+    - 'Rook: Rule two. I''m in charge of rule one.'
+    - {script: 'pbSEPlay("GUI sel decision", 70, 140) rescue nil'}
+    - {script: 'pfm_flash(60, 220, 110, 8, 90)'}
+    - {wait: 12}
+    - {script: 'pbSEPlay("Door slide", 80, 70) rescue nil'}
+    - {script: 'pfm_shake(1, 6, 20)'}
+    - {script: 'pbSEPlay("Anim/Bell", 40, 50) rescue nil'}
+    - {wait: 20}
+    - {script: 'pfm_set(:c16_rules)'}
+    - selfswitch: [B, true]
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH16_STEP, 4]
+  at: [2, 0]
+  story: ch16
 raw: data/raw/403.npy

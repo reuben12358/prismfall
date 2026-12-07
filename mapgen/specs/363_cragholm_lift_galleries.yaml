@@ -1796,4 +1796,102 @@ events:
     through: true
   at: [29, 1]
   story: ch14
+- type: event
+  name: The aftermath (Cragholm)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '(((($game_variables[@@CH16_STEP] == 8) && $game_switches[@@CH16_PURGE_BEGUN] && pf_interlude?(4) != true)) ? true : false)'
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 10}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [CH16_STEP, 8]
+  - commands:
+    - move:
+        who: player
+        route:
+        - {opacity: 0}
+        - through_on
+        wait: true
+    - {script: 'pfm_cast({ "Corvin (radio)" => ["CORVIN", 38, 33, 2], "Pip (doorway)" => ["PIP", 44, 36, 4], "Bastian (doorway)" => ["BASTIAN", 45, 36, 4] })'}
+    - {script: 'pfm_tone(-30, -26, -6, 20, 40)'}
+    - {wait: 50}
+    - {script: '3.times { pbSEPlay("GUI sel buzzer", 30, 160); pbWait(0.12) }'}
+    - 'Radio: ...Infirmary to Cragholm. Infirmary to — is anyone —'
+    - 'Radio: the boy, Doctor. The boy.'
+    - {wait: 40}
+    - move:
+        who: Pip (doorway)
+        route: [left, wait 6]
+        wait: true
+    - move:
+        who: Bastian (doorway)
+        route: [left]
+        wait: true
+    - {script: 'pbSEPlay("Player bump", 30, 120) rescue nil'}
+    - {wait: 90}
+    - var: [CH16_STEP, 9]
+    - {script: 'pfm_cast({ "Corvin (radio)" => ["", 0, 0, 2], "Pip (doorway)" => ["", 0, 0, 2], "Bastian (doorway)" => ["", 0, 0, 2] })'}
+    - {script: pfm_fade_out(40)}
+    - {wait: 44}
+    - move:
+        who: player
+        route:
+        - {opacity: 255}
+        - through_off
+        wait: true
+    - selfswitch: [B, true]
+    - if: (pf_choice(:ch16_magnus) == :expose)
+      then:
+      - transfer: {map: 400, x: 44, y: 34, dir: up}
+      else:
+      - transfer: {map: 400, x: 58, y: 63, dir: up}
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH16_STEP, 9]
+  at: [30, 0]
+  story: ch16
+- type: event
+  name: Corvin (radio)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [31, 0]
+  story: ch16
+- type: event
+  name: Pip (doorway)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [32, 0]
+  story: ch16
+- type: event
+  name: Bastian (doorway)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [33, 0]
+  story: ch16
 raw: data/raw/363.npy

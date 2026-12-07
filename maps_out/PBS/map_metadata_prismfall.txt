@@ -1195,9 +1195,29 @@ SnapEdges = true
 MapPosition = 0,20,15
 BattleBack = indoor3
 #-------------------------------
+[404]   # Strade Works - Casting Floor
+Name = Strade Works
+MapPosition = 0,20,15
+BattleBack = indoor1
+#-------------------------------
+[405]   # Strade Works - Drafting Vault
+Name = Strade Works
+MapPosition = 0,20,15
+BattleBack = indoor1
+#-------------------------------
+[406]   # Strade Works - Engine Core Chamber
+Name = Strade Works
+MapPosition = 0,20,15
+BattleBack = indoor1
+#-------------------------------
 [407]   # Cogsworth - Workers' Canteen
 Name = Cogsworth
 MapPosition = 0,20,15
+BattleBack = indoor1
+#-------------------------------
+[409]   # Directorate Holding Cell
+Name = Lumen City
+MapPosition = 0,16,16
 BattleBack = indoor1
 #-------------------------------
 [410]   # Cogsworth Gym - Entrance

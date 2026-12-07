@@ -1070,3 +1070,68 @@ events:
     through: true
   at: [29, 13]
   story: ch7
+- type: event
+  name: Officer Grane
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {script: setBattleRule("canLose")}
+    - if: '(TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Grane") ? true : false)'
+      then:
+      - {script: 'pfm_set(:il4_officers, pfm_count(:il4_officers) + 1)'}
+      - selfswitch: [A, true]
+      else:
+      - {script: pf_interlude_heal}
+      - {script: pfm_fade_out(16)}
+      - {wait: 16}
+      - transfer: {map: 223, x: 11, y: 13, dir: down}
+      - {script: pfm_fade_in(20)}
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: up}
+    cond: &id002
+      var: [INTERLUDE_ACTIVE, 4]
+      switch: CH16_PURGE_BEGUN
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    through: true
+  at: [31, 15]
+  story: ch16
+- type: event
+  name: Officer Tull
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {script: setBattleRule("canLose")}
+    - if: '(TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Tull") ? true : false)'
+      then:
+      - 'Officer Tull: Medic. You''re obstructing. There''s a list.'
+      - 'Officer Tull: Stand aside, or you''re on it.'
+      - '\pf[WENLOW,neutral]Wenlow: I''m not on any lists. I''m not important enough for lists.'
+      - {script: 'pfm_set(:il4_officers, pfm_count(:il4_officers) + 1)'}
+      - selfswitch: [A, true]
+      else:
+      - {script: pf_interlude_heal}
+      - {script: pfm_fade_out(16)}
+      - {wait: 16}
+      - transfer: {map: 223, x: 11, y: 13, dir: down}
+      - {script: pfm_fade_in(20)}
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: left}
+    cond: *id002
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    through: true
+  at: [34, 16]
+  story: ch16

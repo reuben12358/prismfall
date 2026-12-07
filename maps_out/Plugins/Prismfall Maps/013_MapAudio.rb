@@ -199,7 +199,11 @@ module PrismfallMaps
     401 => { :bgs => "" },   # Cogsworth Pokémon Center
     402 => { :bgs => "" },   # Cogsworth Mart
     403 => { :bgm => "Town - Zenith", :bgs => "" },   # Strade Works - Foundry Floor
+    404 => { :bgm => "Town - Zenith", :bgs => "" },   # Strade Works - Casting Floor
+    405 => { :bgm => "Town - Zenith", :bgs => "" },   # Strade Works - Drafting Vault
+    406 => { :bgm => "Town - Zenith", :bgs => "" },   # Strade Works - Engine Core Chamber
     407 => { :bgm => "Town - Zenith", :bgs => "" },   # Cogsworth - Workers' Canteen
+    409 => { :bgm => "Town - Zenith", :bgs => "" },   # Directorate Holding Cell
     410 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Cogsworth Gym - Entrance
     411 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Cogsworth Gym - Puzzle Room 1
     412 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Cogsworth Gym - Puzzle Room 2

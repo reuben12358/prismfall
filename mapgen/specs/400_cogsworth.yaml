@@ -520,6 +520,18 @@ events:
     cond:
       var: [CH16_STEP, 2]
     through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: up}
+    cond:
+      var: [CH16_STEP, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH16_STEP, 9]
+    through: true
   at: [40, 31]
   story: ch16
 - type: event
@@ -534,6 +546,18 @@ events:
     move: fixed
     cond:
       var: [CH16_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 14, dir: up}
+    cond:
+      var: [CH16_STEP, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH16_STEP, 9]
     through: true
   at: [42, 31]
   story: ch16
@@ -550,6 +574,18 @@ events:
     cond:
       var: [CH16_STEP, 2]
     through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_FOREMAN, dir: up}
+    cond:
+      var: [CH16_STEP, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH16_STEP, 9]
+    through: true
   at: [46, 31]
   story: ch16
 - type: event
@@ -564,6 +600,18 @@ events:
     move: fixed
     cond:
       var: [CH16_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 20, dir: up}
+    cond:
+      var: [CH16_STEP, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH16_STEP, 9]
     through: true
   at: [48, 31]
   story: ch16
@@ -580,6 +628,18 @@ events:
     cond:
       var: [CH16_STEP, 2]
     through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 19, dir: up}
+    cond:
+      var: [CH16_STEP, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH16_STEP, 9]
+    through: true
   at: [41, 33]
   story: ch16
 - type: event
@@ -595,6 +655,18 @@ events:
     cond:
       var: [CH16_STEP, 2]
     through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 14, dir: up}
+    cond:
+      var: [CH16_STEP, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH16_STEP, 9]
+    through: true
   at: [47, 33]
   story: ch16
 - type: event
@@ -609,6 +681,18 @@ events:
     move: fixed
     cond:
       var: [CH16_STEP, 2]
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_ENGINEER, dir: up}
+    cond:
+      var: [CH16_STEP, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH16_STEP, 9]
     through: true
   at: [38, 32]
   story: ch16
@@ -744,5 +828,305 @@ events:
       var: [CH16_STEP, 2]
     through: true
   at: [44, 18]
+  story: ch16
+- type: event
+  name: Sallow's dock
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '(((pfm?(:c16_sallow) && !pfm?(:c16_sallow_done))) ? true : false)'
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 10}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [CH16_STEP, 7]
+  - commands:
+    - {script: pfm_fade_in(30)}
+    - {script: 'pfm_face("Councillor Sallow", :player)'}
+    - {wait: 20}
+    - {script: 'pbSEPlay("GUI summary change page", 60, 70) rescue nil'}
+    - {wait: 30}
+    - '\pf[SALLOW,neutral,,Councillor Sallow]Sallow: Oh, Aurelian. Oh, you *fool*.'
+    - 'Sallow: The Council sits at nine. He''ll lose the board vote.'
+    - 'Sallow: He''ll lose half the city. He won''t lose the war.'
+    - {wait: 40}
+    - 'Sallow: And Strade?'
+    - {script: 'pfm_set(:c16_sallow_done)'}
+    - selfswitch: [B, true]
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH16_STEP, 8]
+  at: [4, 0]
+  story: ch16
+- type: event
+  name: Operation Clear Air
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '(((($game_variables[@@CH16_STEP] == 7) && (!pfm?(:c16_sallow) || pfm?(:c16_sallow_done)))) ? true : false)'
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 10}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [CH16_STEP, 7]
+  - commands:
+    - {script: pfm_fade_out(24)}
+    - {wait: 24}
+    - {script: '$game_screen.weather(:None, 0, 0)'}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(44, 34)'}
+        - turn_up
+        wait: true
+    - {script: 'pfm_tone(-50, -46, -10, 20, 30)'}
+    - {wait: 34}
+    - {script: 'pfm_c16_screen(:sunburst)'}
+    - 'Voss (screen): Since the Fault drained the Sump, Nadir''s lower districts have fallen into lawlessness.'
+    - 'Voss (screen): Sweetrot gangs. Hollow terror cells.'
+    - 'Voss (screen): Tonight the Directorate restores order to the Underveil and the Mirefen.'
+    - 'Voss (screen): Topside, you have nothing to fear. Go home. Sleep.'
+    - 'Voss (screen): In the morning the air will be clear.'
+    - {script: 'pfm_c16_screen(:lift)'}
+    - {script: 'pfm_cast({ "Rally worker" => ["NPC 20", $game_player.x + (1), $game_player.y + (0), 8] })'}
+    - {wait: 50}
+    - {script: 'pbSEPlay("GUI storage put down", 40, 120) rescue nil'}
+    - {wait: 40}
+    - 'Worker: My mum lives down there.'
+    - switch: [CH16_PURGE_BEGUN, true]
+    - var: [CH16_STEP, 8]
+    - {wait: 40}
+    - {script: pfm_fade_out(40)}
+    - {wait: 44}
+    - {script: 'pfm_cast({ "Rally worker" => ["", 0, 0, 2] })'}
+    - selfswitch: [B, true]
+    - if: pf_interlude_start(4) == true
+      then:
+      - {script: 'pfm_card(:PF_IL4_CARD, "INTERLUDE IV — Clear Air")'}
+      - transfer: {map: 223, x: 11, y: 13, dir: down}
+      else:
+      - var: [CH16_STEP, 9]
+      - {script: 'pfm_tone(-8, -4, 8, 16, 40)'}
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH16_STEP, 8]
+  at: [5, 0]
+  story: ch16
+- type: event
+  name: The arrest
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '(((($game_variables[@@CH16_STEP] == 9) && (pf_choice(:ch16_magnus) == :expose) && !pfm?(:c16_arrest))) ? true : false)'
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 10}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [CH16_STEP, 9]
+  - commands:
+    - {script: 'pfm_tone(-8, -4, 8, 16, 40)'}
+    - {wait: 44}
+    - {script: 'pfm_cast({ "Magnus (dawn)" => ["MAGNUS", 38, 34, 6], "Dawn officer 1" => ["trainer_MERIDIAN_DIRECTORATE", 37, 34, 6], "Dawn officer 2" => ["trainer_MERIDIAN_DIRECTORATE",
+        39, 35, 6] })'}
+    - move:
+        who: player
+        route: [turn_left]
+        wait: true
+    - move:
+        who: Dawn officer 1
+        route: [right, right, right, right]
+        wait: false
+    - move:
+        who: Dawn officer 2
+        route: [right, right, right, right]
+        wait: false
+    - move:
+        who: Magnus (dawn)
+        route: [right, right, right, right]
+        wait: true
+    - {script: '3.times { pbSEPlay("GUI sel cursor", 60, 160); pbWait(0.45) }'}
+    - '\pf[MAGNUS,neutral,,Magnus (dawn)]Magnus: Correct. Unpleasant. Correct.'
+    - move:
+        who: Dawn officer 1
+        route:
+        - through_on
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Dawn officer 2
+        route:
+        - through_on
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Magnus (dawn)
+        route:
+        - through_on
+        - down
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: true
+    - {script: 'pfm_cast({ "Magnus (dawn)" => ["", 0, 0, 2], "Dawn officer 1" => ["", 0, 0, 2], "Dawn officer 2" => ["", 0, 0, 2] })'}
+    - {script: 'pfm_set(:c16_arrest)'}
+    - selfswitch: [B, true]
+    - {script: pfm_fade_out(30)}
+    - {wait: 34}
+    - move:
+        who: player
+        route:
+        - {script: 'moveto(58, 63)'}
+        - turn_up
+        wait: true
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH16_STEP, 10]
+  at: [6, 0]
+  story: ch16
+- type: event
+  name: The supply-lift
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '(((($game_variables[@@CH16_STEP] == 9) && (!(pf_choice(:ch16_magnus) == :expose) || pfm?(:c16_arrest)) && pfm_in?(54, 60, 62, 66))) ? true : false)'
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 10}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [CH16_STEP, 9]
+  - commands:
+    - {script: 'pfm_cast({ "Rook (lift-head)" => ["ROOK", 59, 62, 4] })'}
+    - {script: 'pfm_tone(-8, -4, 8, 16, 40)'}
+    - {wait: 50}
+    - '\pf[ROOK,sad,,Rook (lift-head)]Rook: I heard on the union band.'
+    - 'Rook: The Mirefen. The Infirmary. A kid.'
+    - {wait: 70}
+    - {script: 'pbSEPlay("Door slide", 70, 80) rescue nil'}
+    - move:
+        who: player
+        route: [through_on, up, through_off, turn_down]
+        wait: true
+    - {wait: 20}
+    - {script: pfm_fade_out(40)}
+    - {script: 'pbSEPlay("Elevator moving", 70, 80) rescue nil'}
+    - {wait: 130}
+    - {script: 'pbSEPlay("Elevator end", 70, 80) rescue nil'}
+    - {wait: 30}
+    - {script: 'pfm_cast({ "Rook (lift-head)" => ["", 0, 0, 2] })'}
+    - var: [CH16_STEP, 10]
+    - var: [STORY_CHAPTER, 17]
+    - selfswitch: [B, true]
+    - {script: "if !pfm_quest(:eighteen_roads, \"Eighteen Roads\", \"Down into Nadir. The Underveil is burning. Gym 16.\")\n  $PokemonGlobal.pf_quests[:eighteen_roads][:text]\
+        \ = \"Down into Nadir. The Underveil is burning. Gym 16.\"\n  pbMessage(\"\\\\se[GUI save choice]\" + _INTL(\"QUEST LOG: \\\"Eighteen Roads\\\" — Down into\
+        \ Nadir. The Underveil is burning. Gym 16.\"))\nend"}
+    - transfer: {map: 830, x: 15, y: 4, dir: down}
+    - {script: 'pfm_tone(0, 0, 0, 0, 40)'}
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH16_STEP, 10]
+  at: [7, 0]
+  story: ch16
+- type: event
+  name: Rook (lift-head)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [8, 0]
+  story: ch16
+- type: event
+  name: Magnus (dawn)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [9, 0]
+  story: ch16
+- type: event
+  name: Dawn officer 1
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [20, 0]
+  story: ch16
+- type: event
+  name: Dawn officer 2
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [21, 0]
   story: ch16
 raw: data/raw/400.npy

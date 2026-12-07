@@ -10,8 +10,15 @@
 #   the layout's own proof routes (cogsworth_gym.py prove_411_bfs / prove_412_bfs): 411 valve A, B, C, A, the
 #   time-clock twice, over G6; 412 valve X, the south clock, a crate into P2, valve Y, the mid clock, a crate into P4
 #   -> 413 Magnus (auto-won; badge 15, TM91; -> 3) -> the lift, 410, 400 -> the bathysphere works (Dive).
-#   The walk stops there and writes ch16_mid_gym.rxdata (NOT ch16_end: CH16_STEP 4-10 are not built).
-# Choices: CH16_ROOK (default 1 :hold; 0 :leak_now).
+#   PART 2: 400 -> 403 (Rook's two rules) -> the bulkhead -> 404 the tag double with Rook (auto-won; -> 4) -> 405 the
+#   blueprint (S144; -> 5) -> 406 Zekrom (auto-won; S145; -> 6), Overtime's timed prompts answered "Stay." then "Go."
+#   (Prismfall::TimedPrompt.answers) -> the bulkhead -> 405 Magnus (:ch16_magnus; -> 7) -> out to 400 (or Sallow's dock).
+#   PART 3: Operation Clear Air by itself (S146; -> 8) -> the swap -> 223 Wenlow's rounds -> six walking patients, four
+#   Sweetrot patients covered, 220 Officers Grane and Tull (auto-won) -> 223 the doorway by itself, the shot, the PC
+#   back -> the aftermath (409, or 363 with CORVIN_FREED; -> 9) -> 400 the supply-lift (-> 10, STORY_CHAPTER 17) -> 830.
+#   Writes ch16_mid_vault.rxdata after part 2 and ch16_end.rxdata at the close.
+#   CH16_RESUME=1 starts from ch16_mid_gym, CH16_RESUME=2 from ch16_mid_vault (later sittings of this same walk; the log says so).
+# Choices: CH16_ROOK (default 1 :hold; 0 :leak_now), CH16_MAGNUS (default 1 :conscience; 0 :expose).
 # Frames only with CH16_SHOTS=1 (every CH16_EVERY-th, default 120); delete frames/ch16_story* after. RESULT lines in
 # demo.log ("RESULT step a -> b on map M (event E)" for every change of CH16_STEP); a failed stage stops (FAIL).
 #   python3 -I mapgen/export_tilesets_rxdata.py
@@ -468,8 +475,21 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch16story")
       c16_names
       t0 = System.uptime
       self.every = (ENV["CH16_EVERY"] || "120").to_i
-      c16_fail("no save ch15_end in #{Ch16Cap::CHAIN_DIR} (the Ch15 walk writes it)") if !c16_chain_load("ch15_end")
-      c16_fail("ch15_end is not Chapter 16's start: #{c16_state}") if $game_variables[102] != 16 || $game_variables[137] != 0
+      resumed = false
+      at_vault = false
+      if ENV["CH16_RESUME"].to_s == "2" && c16_chain_load("ch16_mid_vault")
+        # a third sitting: the save this same walk wrote outside Strade Works (CH16_STEP 7); the log says so
+        resumed = true
+        at_vault = true
+        log("RESULT resumed from ch16_mid_vault, written earlier by this same walk (ch15_end -> ch16_mid_gym -> here)")
+      elsif ENV["CH16_RESUME"].to_s == "1" && c16_chain_load("ch16_mid_gym")
+        # a second sitting: the save this same walk wrote outside the bathysphere works (CH16_STEP 3), from ch15_end
+        resumed = true
+        log("RESULT resumed from ch16_mid_gym, written earlier by this same walk from ch15_end")
+      else
+        c16_fail("no save ch15_end in #{Ch16Cap::CHAIN_DIR} (the Ch15 walk writes it)") if !c16_chain_load("ch15_end")
+        c16_fail("ch15_end is not Chapter 16's start: #{c16_state}") if $game_variables[102] != 16 || $game_variables[137] != 0
+      end
       $PokemonSystem.textspeed = 2
       $PokemonSystem.battlescene = 1
       self.auto = true
@@ -490,6 +510,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch16story")
         log("PROBE end pos=#{$game_player.x},#{$game_player.y} frames=#{f}")
         self.auto = false; stop; log("done"); return
       end
+      if !resumed
       # --- the Hush's far edge: north by the trail, the Slag Mesa, the Smokestack Parade, Cogsworth
       c16_travel([801, 811, 400], "the Slag Road")
       c16_settle
@@ -557,6 +578,82 @@ if ENV["DEMO_PLAN"].to_s.start_with?("ch16story")
       log("RESULT Dive: HM06=#{$bag.has?(:HM06)}")
       log("RESULT part 1 close: #{c16_state} secs=#{(System.uptime - t0).round(1)} battles=#{Ch16Cap.battles.length}")
       c16_chain_save("ch16_mid_gym")
+      end
+      if !at_vault
+      # --- PART 2. Strade Works by night: Rook's two rules inside the gate, the foundry floor, the bulkhead
+      c16_travel([403], "Strade Works' door")
+      c16_until("Rook's two rules") { pfm?(:c16_rules) }
+      c16_settle
+      n0 = Ch16Cap.battles.length
+      c16_travel([404], "the foundry floor, the bulkhead")
+      c16_settle
+      log("RESULT the night shift: battles=#{Ch16Cap.battles[n0..-1].inspect}")
+      # --- the casting floor: Marchetti and Quent, Rook beside you
+      n0 = Ch16Cap.battles.length
+      c16_onto("the casting floor", 404, [[15, 9]])
+      c16_until("the tag double (-> 4)") { $game_variables[137] >= 4 }
+      c16_settle
+      log("RESULT the tag double: battles=#{Ch16Cap.battles[n0..-1].inspect} partner still registered=#{($PokemonGlobal.partner ? true : false)} " \
+          "MARCHETTI_TURNED=#{(pf_flag(:MARCHETTI_TURNED) rescue nil).inspect}")
+      # --- the drafting vault: the one blueprint
+      c16_travel([405], "the stair to the vault")
+      c16_settle
+      c16_onto("the long table", 405, [[12, 10]])
+      c16_until("the blueprints (-> 5)") { $game_variables[137] >= 5 }
+      c16_settle
+      log("RESULT the blueprints: S144=#{$game_switches[144]} ARBITER BLUEPRINTS=#{pfm_has?(:ARBITERBLUEPRINTS)}")
+      # --- the engine core: Zekrom; Overtime (stay once, then go); the bulkhead; Magnus by himself
+      c16_travel([406], "the Engine Core door")
+      c16_settle
+      Prismfall::TimedPrompt.answers = ["Stay.", "Go."]            # the timed prompts: one more page, then out
+      n0 = Ch16Cap.battles.length
+      c16_onto("the cage", 406, [[10, 13]])
+      c16_until("Zekrom (-> 6), Overtime, the bulkhead, Magnus (-> 7)", 120000) { $game_variables[137] >= 7 }
+      c16_settle
+      log("RESULT the core: battles=#{Ch16Cap.battles[n0..-1].inspect} :ch16_zekrom=#{pf_choice(:ch16_zekrom).inspect} S145=#{$game_switches[145]} " \
+          "caught=#{$player.party.any? { |pk| pk.species == :ZEKROM }} timed answers left=#{Prismfall::TimedPrompt.answers.inspect} " \
+          "ledger=#{Prismfall::Ledger.game_overs_found.inspect} :ch16_magnus=#{pf_choice(:ch16_magnus).inspect}")
+      if pf_choice(:ch16_magnus) == :expose
+        c16_until("Sallow's dock, before dawn") { pfm?(:c16_sallow_done) }
+      else
+        c16_travel([404, 403, 400], "out of Strade Works")
+      end
+      c16_settle
+      log("RESULT part 2 close: #{c16_state} weather=#{$game_screen.weather_type.inspect} secs=#{(System.uptime - t0).round(1)} battles=#{Ch16Cap.battles.length}")
+      c16_chain_save("ch16_mid_vault")
+      end
+      # --- PART 3. Operation Clear Air by itself on the plaza; the black, the card, Wenlow
+      own = $player.party.map { |pk| "#{pk.species}#{pk.level}" }
+      c16_until("Operation Clear Air (-> 8), the swap", 90000) { $game_variables[137] >= 8 && $game_map.map_id == 223 && pf_interlude?(4) }
+      c16_until("Wenlow's rounds, the radio") { c16_selfsw("Clear Air (rounds)") }
+      c16_settle
+      log("RESULT Interlude IV: S146=#{$game_switches[146]} V119=#{$game_variables[119]} charset=#{$game_player.character_name} " \
+          "party=#{$player.party.map { |pk| "#{pk.species}#{pk.level}" }.join(',')} CORVIN_FREED=#{(pf_flag(:CORVIN_FREED) rescue nil).inspect}")
+      # --- the three tasks: the walking patients, the Quiet Ward, the two officers on the walk
+      6.times { |i| c16_poke("walking patient #{i + 1}", 223, "Walking patient #{i + 1}") }
+      4.times { |i| c16_poke("Sweetrot patient #{i + 1}, covered", 223, "Sweetrot patient #{i + 1}") }
+      log("RESULT tasks in the Infirmary: walked=#{pfm_count(:il4_walked)} hidden=#{pfm_count(:il4_hidden)}")
+      n0 = Ch16Cap.battles.length
+      c16_travel([220], "out onto the stilt-walks")
+      c16_settle
+      c16_poke("Officer Grane", 220, "Officer Grane")
+      c16_poke("Officer Tull", 220, "Officer Tull")
+      log("RESULT the officers: battles=#{Ch16Cap.battles[n0..-1].inspect} count=#{pfm_count(:il4_officers)}")
+      c16_fail("Interlude IV: a task is not done") if pfm_count(:il4_walked) < 6 || pfm_count(:il4_hidden) < 4 || pfm_count(:il4_officers) < 2
+      # --- back inside: the doorway by itself; the aftermath; dawn
+      c16_travel([223], "back into the Infirmary")
+      c16_until("the Ward doorway, the shot, the aftermath (-> 9)", 120000) { $game_variables[137] >= 9 }   # (it all plays by itself from the door)
+      back = $player.party.map { |pk| "#{pk.species}#{pk.level}" }
+      log("RESULT after the interlude: V119=#{$game_variables[119]} charset=#{$game_player.character_name} party=#{back.join(',')} " \
+          "same party as before=#{back == own} said last=#{Ch16Cap.said.last(3).inspect}")
+      c16_fail("the PC's party did not come back") if back != own
+      c16_until("the supply-lift (-> 10), Midstair", 60000) { $game_variables[137] >= 10 && $game_map.map_id == 830 }
+      c16_settle(6000)
+      log("RESULT chapter close: #{c16_state} STORY_CHAPTER=#{$game_variables[102]} " \
+          "quest=#{($PokemonGlobal.pf_quests[:eighteen_roads][:text] rescue nil).inspect} tone=#{($game_screen.tone.red rescue nil).inspect} " \
+          "secs=#{(System.uptime - t0).round(1)} battles=#{Ch16Cap.battles.length}")
+      c16_fail("the lift: STORY_CHAPTER is not 17") if $game_variables[102] != 17
+      c16_chain_save("ch16_end")
       c16_run(60, 60) { true }
       self.auto = false
       stop

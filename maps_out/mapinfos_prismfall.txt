@@ -204,7 +204,11 @@
 401	400	Cogsworth Pokémon Center
 402	400	Cogsworth Mart
 403	400	Strade Works - Foundry Floor
+404	403	Strade Works - Casting Floor
+405	403	Strade Works - Drafting Vault
+406	403	Strade Works - Engine Core Chamber
 407	400	Cogsworth - Workers' Canteen
+409	180	Directorate Holding Cell
 410	400	Cogsworth Gym - Entrance
 411	410	Cogsworth Gym - Puzzle Room 1
 412	410	Cogsworth Gym - Puzzle Room 2

@@ -9,9 +9,19 @@ story layers (layouts/story_ch16.py), run AFTER this script: it writes these spe
                                      mechanic and Varoom "Lugnut"). The door south is 400's Workers' Canteen Door
                                      (13, 34); you come out on (13, 35).
 
+  404 Strade Works - Casting Floor   the tag double: Marchetti and Quent on the gantry behind a rail (y 6, gap at
+                                     x 15); you come in from 403's bulkhead on (15, 22); the stair to the vault (15, 2).
+  405 Strade Works - Drafting Vault  the long table (x 7-17, y 9) with the one blueprint; the copier; the ENGINE CORE
+                                     door north (12, 2); south to the casting floor. Magnus stands here afterwards.
+  406 Strade Works - Engine Core     the cage (bars y 11, x 7-13), Zekrom inside at (10, 8); the control booth and the
+                                     bulkhead south (10, 19-20). GO_OVERTIME plays here.
+  409 Directorate Holding Cell       Interlude IV's aftermath when Corvin was not freed: a bench behind bars (y 4),
+                                     the guard's side south of them. A cutaway: the player is never on foot here.
+  The molten channels, the ladles, the blueprint-washing, the roof hole and the rain are Gemini's visual pass.
+
     python3 -I layouts/story_places_ch16.py [ids...]
     bash ../tools/rerun_story_layers.sh
-    python3 -I build.py 407 --no-preview --strict"""
+    python3 -I build.py 404 405 406 407 409 --no-preview --strict"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cavekit import FLOOR
@@ -51,7 +61,83 @@ def build_407():
     return m, head
 
 
-BUILDERS = {407: build_407}
+def _head(mid, name, fname, tone):
+    return {'id': mid, 'name': name, 'parent': 403, 'bgm': 'Cedolan City', 'map_audio': {'bgm': 'Town - Zenith', 'bgs': ''},
+            'tone': tone, 'field': 'FACTORY', 'metadata': {'Name': 'Strade Works', 'MapPosition': COGS_POS, 'BattleBack': 'indoor1'},
+            'biome': 'interior', '_file': fname}
+
+
+def build_404():
+    W, H = 31, 25
+    m = GlassPalace(W, H, seed=404, wall_pal='Z', floor_pal='Z', wall_rows=2)
+    m.box(1, 2, 29, 22, FLOOR, '.')
+    m.box(15, 23, 15, 24, FLOOR, '.')
+    m.floor_zone(1, 2, 29, 22, 'slate')
+    m.tidy()
+    m.plan_cliffs(rows=2)
+    put_stamp(m, 'lm_bars_l', 9, 6, top_rows=0, solid=True)                # the gantry's rail
+    for x in list(range(10, 15)) + list(range(16, 21)): put_stamp(m, 'lm_bars_m', x, 6, top_rows=0, solid=True)
+    put_stamp(m, 'lm_bars_r', 21, 6, top_rows=0, solid=True)
+    for x, y in ((3, 4), (26, 4), (3, 17), (26, 17)): put_stamp(m, 'lm_gen', x, y, top_rows=1, solid=True)
+    for x, y in ((8, 11), (22, 11), (8, 17), (22, 17)): put_stamp(m, 'fw_brazier', x, y, top_rows=1, solid=True)   # the pour, for now
+    m.paint()
+    m.events.append({'type': 'warp', 'name': 'Bulkhead to the Foundry Floor', 'at': [15, 24], 'to': {'map': 403, 'x': 22, 'y': 6, 'dir': 'down'}, 'se': 'Door exit'})
+    return m, _head(404, 'Strade Works - Casting Floor', '404_strade_works_casting_floor.yaml', [14, 2, -12, 6])
+
+
+def build_405():
+    W, H = 25, 19
+    m = GlassPalace(W, H, seed=405, wall_pal='Z', floor_pal='Z', wall_rows=2)
+    m.box(1, 2, 23, 16, FLOOR, '.')
+    m.box(12, 17, 12, 18, FLOOR, '.')
+    m.floor_zone(1, 2, 23, 16, 'walnut')
+    m.tidy()
+    m.plan_cliffs(rows=2)
+    for x in range(7, 18): put_stamp(m, 'lm_table', x, 9, top_rows=0, solid=True)       # a table as long as a ship
+    put_stamp(m, 'lm_gen', 20, 11, top_rows=1, solid=True)                # the copier
+    for x in (2, 5, 18, 21): put_stamp(m, 'cv_shelf', x, 2, top_rows=0, solid=True)     # cabinets
+    m.paint()
+    m.events.append({'type': 'warp', 'name': 'Stair to the Casting Floor', 'at': [12, 18], 'to': {'map': 404, 'x': 15, 'y': 3, 'dir': 'down'}, 'se': 'Door exit'})
+    return m, _head(405, 'Strade Works - Drafting Vault', '405_strade_works_drafting_vault.yaml', [-6, -4, 10, 8])
+
+
+def build_406():
+    W, H = 21, 21
+    m = GlassPalace(W, H, seed=406, wall_pal='Z', floor_pal='Z', wall_rows=2)
+    m.box(1, 2, 19, 18, FLOOR, '.')
+    m.box(10, 19, 10, 20, FLOOR, '.')
+    m.floor_zone(1, 2, 19, 18, 'slate')
+    m.tidy()
+    m.plan_cliffs(rows=2)
+    put_stamp(m, 'lm_bars_l', 7, 11, top_rows=0, solid=True)               # the cage
+    for x in range(8, 13): put_stamp(m, 'lm_bars_m', x, 11, top_rows=0, solid=True)
+    put_stamp(m, 'lm_bars_r', 13, 11, top_rows=0, solid=True)
+    for y in range(4, 11):
+        put_stamp(m, 'lm_bars_m', 6, y, top_rows=0, solid=True); put_stamp(m, 'lm_bars_m', 14, y, top_rows=0, solid=True)
+    put_stamp(m, 'lm_gen', 14, 15, top_rows=1, solid=True)                # the control booth's copier
+    put_stamp(m, 'lm_alarm', 4, 2, top_rows=0, solid=False)
+    m.paint()
+    return m, _head(406, 'Strade Works - Engine Core Chamber', '406_strade_works_engine_core.yaml', [-4, -2, 12, 6])
+
+
+def build_409():
+    W, H = 11, 9
+    m = GlassPalace(W, H, seed=409, wall_pal='Z', floor_pal='Z', wall_rows=2)
+    m.box(1, 2, 9, 7, FLOOR, '.')
+    m.floor_zone(1, 2, 9, 7, 'slate')
+    m.tidy()
+    m.plan_cliffs(rows=2)
+    put_stamp(m, 'lm_bars_l', 1, 4, top_rows=0, solid=True)
+    for x in range(2, 9): put_stamp(m, 'lm_bars_m', x, 4, top_rows=0, solid=True)
+    put_stamp(m, 'lm_bars_r', 9, 4, top_rows=0, solid=True)
+    put_stamp(m, 'lm_bench', 4, 2, top_rows=0, solid=True)
+    m.paint()
+    h = _head(409, 'Directorate Holding Cell', '409_directorate_holding_cell.yaml', [-20, -16, -4, 20])
+    h['parent'] = 180; h['metadata'] = {'Name': 'Lumen City', 'MapPosition': [0, 16, 16], 'BattleBack': 'indoor1'}; h['field'] = None
+    return m, h
+
+
+BUILDERS = {404: build_404, 405: build_405, 406: build_406, 407: build_407, 409: build_409}
 
 
 def main(which=None):

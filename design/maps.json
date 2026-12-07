@@ -25648,6 +25648,114 @@
      "to": 400
     }
    ]
+  },
+  {
+   "id": 404,
+   "name": "Strade Works - Casting Floor",
+   "act": 4,
+   "kingdom": "Zenith",
+   "kind": "interior",
+   "size": [
+    31,
+    25
+   ],
+   "tileset": "PF Rejuv Manor",
+   "bgm": "Town - Zenith",
+   "field": "FACTORY",
+   "segment": 14,
+   "metadata": {
+    "parent": 403
+   },
+   "layout": "Ch16: the tag double (PC + Rook vs Marchetti + Quent) under the gantry; the stair to the vault. First pass: mapgen/layouts/story_places_ch16.py; scenes story_ch16.py.",
+   "connections": [
+    {
+     "type": "door",
+     "name": "door",
+     "to": 403
+    },
+    {
+     "type": "door",
+     "name": "door",
+     "to": 405
+    }
+   ]
+  },
+  {
+   "id": 405,
+   "name": "Strade Works - Drafting Vault",
+   "act": 4,
+   "kingdom": "Zenith",
+   "kind": "interior",
+   "size": [
+    25,
+    19
+   ],
+   "tileset": "PF Rejuv Manor",
+   "bgm": "Town - Zenith",
+   "field": "FACTORY",
+   "segment": 14,
+   "metadata": {
+    "parent": 403
+   },
+   "layout": "Ch16: the long table and the one blueprint (S144); the ENGINE CORE door; Magnus afterwards, in the rain. First pass: mapgen/layouts/story_places_ch16.py; scenes story_ch16.py.",
+   "connections": [
+    {
+     "type": "door",
+     "name": "door",
+     "to": 404
+    },
+    {
+     "type": "door",
+     "name": "door",
+     "to": 406
+    }
+   ]
+  },
+  {
+   "id": 406,
+   "name": "Strade Works - Engine Core Chamber",
+   "act": 4,
+   "kingdom": "Zenith",
+   "kind": "interior",
+   "size": [
+    21,
+    21
+   ],
+   "tileset": "PF Rejuv Manor",
+   "bgm": "Town - Zenith",
+   "field": "FACTORY",
+   "segment": 14,
+   "metadata": {
+    "parent": 403
+   },
+   "layout": "Ch16: the cage, Zekrom (:ZEKROM_ENGINE, S145), the control booth, GO_OVERTIME, the bulkhead. First pass: mapgen/layouts/story_places_ch16.py; scenes story_ch16.py.",
+   "connections": [
+    {
+     "type": "door",
+     "name": "door",
+     "to": 405
+    }
+   ]
+  },
+  {
+   "id": 409,
+   "name": "Directorate Holding Cell",
+   "act": 4,
+   "kingdom": "Zenith",
+   "kind": "interior",
+   "size": [
+    11,
+    9
+   ],
+   "tileset": "PF Rejuv Manor",
+   "bgm": "Town - Zenith",
+   "field": null,
+   "segment": 14,
+   "metadata": {
+    "parent": 180
+   },
+   "layout": "Interlude IV's aftermath when Corvin was not freed: a cutaway (the bench, the bars, the guard). First pass: mapgen/layouts/story_places_ch16.py; scenes story_ch16.py.",
+   "connections": []
   }
  ]
 }
