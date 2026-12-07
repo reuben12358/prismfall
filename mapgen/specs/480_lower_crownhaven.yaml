@@ -507,6 +507,19 @@ events:
     step_anime: false
     commands: ['\pf[EDDA,smug]Edda: Made it above the clouds, sprog! Never saw so much white marble in one bowl.', '\pf[EDDA,neutral]Edda: My boats are moored down
         at the lake jetty just in case the weather turns interesting. Remember — I''ve got long odds riding on you walking out on your own feet.']
+- type: event
+  name: Spire Lamp (Red)
+  at: [49, 41]
+  pages:
+  - graphic: {sprite: pf_suncourt_lamp, dir: down}
+    trigger: action
+    move: fixed
+    commands: [A brass Concordance Spire signal-lamp stands beside the Sunburst Fountain. Its prism globe glows clear Festival white.]
+  - cond: {selfswitch: A}
+    graphic: {sprite: pf_suncourt_lamp, dir: up}
+    trigger: action
+    move: fixed
+    commands: [The Spire signal-lamp burns deep crimson — the Accord's warning glow across Lower Crownhaven.]
 - type: item
   name: Item MaxRevive
   at: [14, 17]

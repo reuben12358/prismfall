@@ -266,22 +266,25 @@ events:
     move: fixed
     commands: ['Umbreon''s golden rings pulse softly in the marsh mist, keeping watch over the lamplighter''s hut.']
 - type: event
-  name: Riot Punk Zara
+  name: Zara
   at: [22, 19]
   pages:
   - graphic: {sprite: ZARA, dir: down}
     trigger: action
     move: fixed
     commands:
-    - {script: "if $game_self_switches[[220, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Zara: Still got paint under my nails and sparks in my boots. Next time we throw\
-        \ down, it's gonna shake the whole Undercity!\"))\nelsif (Prismfall.badge_count >= 6 rescue false)\n  pbMessage(_INTL(\"Zara: Yo! You're the trainer who took\
-        \ down Doctor Mott on his own turf, yeah? Riot Punk Zara — best muralist below the plateau!\"))\n  if pbConfirmMessage(_INTL(\"Zara: Wanna test that Remedy\
-        \ Badge against my crew right here on the stilt-walks?\"))\n    pbMessage(_INTL(\"Zara: That's what I'm talking about! Stencil, Voltage — crank it up!\"))\n\
-        \    setBattleRule(\"field\", :CORROSIVE_MIRE) if defined?(FieldEffects)\n    if TrainerBattle.start(:PUNK_ZARA, \"Zara\")\n      pbMessage(_INTL(\"Zara:\
-        \ Whoa — alright, null-kid, you've got serious bite! Here, take this spare Black Sludge for the road.\"))\n      pbReceiveItem(:BLACKSLUDGE)\n      $game_self_switches[[220,\
-        \ @event_id, \"A\"]] = true\n    end\n  else\n    pbMessage(_INTL(\"Zara: No sweat. I'll be right here touching up the Ogre mural when you want a real scrap!\"\
-        ))\n  end\nelse\n  pbMessage(_INTL(\"Zara: Riot Punk Zara, tagging Zenith's dirty laundry one boardwalk at a time!\"))\n  pbMessage(_INTL(\"Zara: Go grab\
-        \ Corvin's Remedy Badge first — then come back here and I'll give you a real Nadir street battle!\"))\nend"}
+    - {script: "if $game_self_switches[[220, @event_id, \"A\"]]\n  pbMessage(_INTL(\"\\\\pf[ZARA,happy]Zara: Still got paint under my nails and sparks in my boots.\
+        \ Next time we throw down, it's gonna shake the whole Moon Market!\"))\nelsif ($player && $player.badge_count >= 6)\n  pbMessage(_INTL(\"\\\\pf[ZARA,smug]Zara:\
+        \ Yo! You're the trainer who took down Doctor Mott on his own turf, yeah? Riot Punk Zara — best muralist below the plateau!\"))\n  if pbConfirmMessage(_INTL(\"\
+        Zara: Wanna test that Remedy Badge against my crew right here on the stilt-walks?\"))\n    pbMessage(_INTL(\"\\\\pf[ZARA,happy]Zara: That's what I'm talking\
+        \ about! Stencil, Voltage — crank it up!\"))\n    setBattleRule(\"canLose\")\n    setBattleRule(\"field\", :CORROSIVE_MIRE) if defined?(FieldEffects)\n  \
+        \  if TrainerBattle.start(:PUNK_ZARA, \"Zara\")\n      pbMessage(_INTL(\"\\\\pf[ZARA,happy]Zara: Whoa — alright, null-kid, you've got serious bite! Here,\
+        \ take this spare Black Sludge for the road.\"))\n      pbReceiveItem(:BLACKSLUDGE)\n      $game_self_switches[[220, @event_id, \"A\"]] = true\n    else\n\
+        \      $player.heal_party if $player\n      pbMessage(_INTL(\"\\\\pf[ZARA,smug]Zara: Ha! Paint's still wet — shake it off and come back for a rematch whenever\
+        \ you're ready!\"))\n    end\n  else\n    pbMessage(_INTL(\"\\\\pf[ZARA,neutral]Zara: No sweat. I'll be right here touching up the Ogre mural when you want\
+        \ a real scrap!\"))\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[ZARA,smug]Zara: Riot Punk Zara, tagging Zenith's dirty laundry one boardwalk at a time!\"))\n\
+        \  pbMessage(_INTL(\"\\\\pf[ZARA,neutral]Zara: Go grab Corvin's Remedy Badge first — then come back here and I'll give you a real Nadir street battle!\"))\n\
+        end"}
 - type: event
   name: Sweetrot Vendor
   at: [21, 31]
@@ -567,6 +570,71 @@ events:
   at: [26, 18]
   item: ANTIDOTE
   hidden: true
+- type: event
+  name: Officer Grane
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {script: setBattleRule("canLose")}
+    - if: '(TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Grane") ? true : false)'
+      then:
+      - {script: 'pfm_set(:il4_officers, pfm_count(:il4_officers) + 1)'}
+      - selfswitch: [A, true]
+      else:
+      - {script: pf_interlude_heal}
+      - {script: pfm_fade_out(16)}
+      - {wait: 16}
+      - transfer: {map: 223, x: 11, y: 13, dir: down}
+      - {script: pfm_fade_in(20)}
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: up}
+    cond: &id007
+      var: [INTERLUDE_ACTIVE, 4]
+      switch: CH16_PURGE_BEGUN
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    through: true
+  at: [31, 15]
+  story: ch16
+- type: event
+  name: Officer Tull
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {script: setBattleRule("canLose")}
+    - if: '(TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Tull") ? true : false)'
+      then:
+      - 'Officer Tull: Medic. You''re obstructing. There''s a list.'
+      - 'Officer Tull: Stand aside, or you''re on it.'
+      - '\pf[WENLOW,neutral]Wenlow: I''m not on any lists. I''m not important enough for lists.'
+      - {script: 'pfm_set(:il4_officers, pfm_count(:il4_officers) + 1)'}
+      - selfswitch: [A, true]
+      else:
+      - {script: pf_interlude_heal}
+      - {script: pfm_fade_out(16)}
+      - {wait: 16}
+      - transfer: {map: 223, x: 11, y: 13, dir: down}
+      - {script: pfm_fade_in(20)}
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: left}
+    cond: *id007
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    through: true
+  at: [34, 16]
+  story: ch16
 - type: event
   name: Arrival (Mirefen)
   pages:
@@ -1128,68 +1196,3 @@ events:
     through: true
   at: [29, 13]
   story: ch7
-- type: event
-  name: Officer Grane
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  - commands:
-    - {script: setBattleRule("canLose")}
-    - if: '(TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Grane") ? true : false)'
-      then:
-      - {script: 'pfm_set(:il4_officers, pfm_count(:il4_officers) + 1)'}
-      - selfswitch: [A, true]
-      else:
-      - {script: pf_interlude_heal}
-      - {script: pfm_fade_out(16)}
-      - {wait: 16}
-      - transfer: {map: 223, x: 11, y: 13, dir: down}
-      - {script: pfm_fade_in(20)}
-    trigger: action
-    move: fixed
-    graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: up}
-    cond: &id007
-      var: [INTERLUDE_ACTIVE, 4]
-      switch: CH16_PURGE_BEGUN
-  - commands: []
-    trigger: action
-    move: fixed
-    cond: {self: A}
-    through: true
-  at: [31, 15]
-  story: ch16
-- type: event
-  name: Officer Tull
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  - commands:
-    - {script: setBattleRule("canLose")}
-    - if: '(TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Tull") ? true : false)'
-      then:
-      - 'Officer Tull: Medic. You''re obstructing. There''s a list.'
-      - 'Officer Tull: Stand aside, or you''re on it.'
-      - '\pf[WENLOW,neutral]Wenlow: I''m not on any lists. I''m not important enough for lists.'
-      - {script: 'pfm_set(:il4_officers, pfm_count(:il4_officers) + 1)'}
-      - selfswitch: [A, true]
-      else:
-      - {script: pf_interlude_heal}
-      - {script: pfm_fade_out(16)}
-      - {wait: 16}
-      - transfer: {map: 223, x: 11, y: 13, dir: down}
-      - {script: pfm_fade_in(20)}
-    trigger: action
-    move: fixed
-    graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: left}
-    cond: *id007
-  - commands: []
-    trigger: action
-    move: fixed
-    cond: {self: A}
-    through: true
-  at: [34, 16]
-  story: ch16

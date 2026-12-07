@@ -21,14 +21,11 @@ events:
   name: Cogsworth Gym 15 Citadel
   link: C400_GYM
   fixed: true
-- type: sign
+- type: warp
   name: Cogsworth Clock-Tower Hall Door
   at: [22, 14]
-  post: false
-  text: 'COGSWORTH GRAND CLOCK-TOWER.
-
-    Every quarter-hour its brass pendulum strikes in unison with Strade Works'' shift whistles. A maintenance placard reads: ''Counterweight gallery closed to day
-    shifts — ask Warden Magnus after hours.'''
+  to: {map: 408, x: 10, y: 14, dir: up}
+  se: Door enter
 - type: sign
   name: Clockwork Guild Spire Door
   at: [31, 16]

@@ -960,7 +960,7 @@ def save_wave12_map(m, mid, header_comment, tone_override=None):
     if tone_override is not None:
         spec['tone'] = list(tone_override)
     events = spec.pop('events', [])
-    if mid in (522, 527, 528, 540, 541) and getattr(m, 'events', None):
+    if mid in (140, 146, 522, 527, 528, 540, 541) and getattr(m, 'events', None):
         by_name = {e.get('name'): e for e in m.events if isinstance(e, dict) and e.get('name')}
         for ev in events:
             if not isinstance(ev, dict) or ev.get('story') or ev.get('story_fields'):
@@ -1150,6 +1150,11 @@ def craft_140_saltmere(m):
     upgrade_saltmere_paving_w12(m, seed=140)
     fix_vauto_l0_w12(m.L, 'rejuvenation', 'Ocean')
     fix_vauto_l0_w12(m.L, 'rejuvenation', 'Sea deep')
+    # Seal stray north-edge border tiles outside the 6-wide North Gate (43..48 -> 541 Grey Saltings)
+    import passguard as _PG, render as _R
+    _blk55 = _PG.blocker(_R.tilesets()[55])
+    for sx in (12, 27, 63, 75, 76, 77):
+        m.L[2, 0, sx] = _blk55
 
 
 def craft_146_harbour(m):

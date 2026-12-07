@@ -24,6 +24,7 @@ module PrismfallMaps
     131 => [-12, -8, -16, 8],   # Loomhouse Gym - The Canopy
     132 => [-14, -8, -20, 15],   # Loomhouse Upper Lofts - Canopy Lofts
     134 => [-16, -10, -20, 15],   # Loomhouse Upper Lofts - Granny's Knot
+    133 => [4, -4, 6, 4],   # Briarwick - The Spindle
     140 => [8, 4, -12, 0],   # Saltmere
     141 => [6, 4, 6, 0],   # Saltmere Pokémon Center
     142 => [8, 2, -6, 0],   # Saltmere Mart
@@ -208,6 +209,7 @@ module PrismfallMaps
     405 => [-6, -4, 10, 8],   # Strade Works - Drafting Vault
     406 => [-8, -4, 14, 8],   # Strade Works - Engine Core Chamber
     407 => [12, 4, -8, 4],   # Cogsworth - Workers' Canteen
+    408 => [-4, -6, 6, 8],   # Cogsworth Clock-Tower
     409 => [-22, -16, -2, 24],   # Directorate Holding Cell
     410 => [-4, -4, 0, 6],   # Cogsworth Gym - Entrance
     411 => [-4, -4, 0, 6],   # Cogsworth Gym - Puzzle Room 1
@@ -474,6 +476,7 @@ module PrismfallMaps
     928 => [16, 2, -10, 0],   # Ashkaar Siege Camp - Command Pavilion
     929 => [16, 8, 0, 10],   # The Observers' Mesa
     930 => [14, 8, 0, 6],   # The Bone-Carters' Camp
+    931 => [10, 2, -10, 4],   # The Caravan Well
     951 => [-14, -18, 8, 30],   # Meridian Spire - Service Lifts
     952 => [-12, -16, 16, 28],   # Meridian Spire - Plate Vault
     953 => [-4, -2, 10, 14],   # Lucent Athenaeum - The Glass Court

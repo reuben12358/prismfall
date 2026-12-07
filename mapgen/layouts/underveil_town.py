@@ -1810,6 +1810,41 @@ def build_423():
         ],
     })
 
+    # (8b) Riot Punk Zara (Optional Ch17 Moon Market Rematch — [PUNK_ZARA, "Zara", 1], badges >= 16, repeatable on :NEW_MOON!)
+    zara_423_rb = (
+        'if $player && $player.badge_count >= 16\n'
+        '  if $game_self_switches[[423, @event_id, "A"]]\n'
+        '    pbMessage(_INTL("\\\\pf[ZARA,happy]Zara: Look who wandered back into the Moon Market! Stencil and Voltage have been itching for an encore under the New Moon."))\n'
+        '  else\n'
+        '    pbMessage(_INTL("\\\\pf[ZARA,smug]Zara: Yo, null-kid! Heard you flipped Underveil\'s sixteenth badge right under Meridian\'s nose — and tagged the whole Moon Market with independence!"))\n'
+        '    pbMessage(_INTL("\\\\pf[ZARA,happy]Zara: Been painting fresh murals over every Directorate checkpoint since dawn. Show me what sixteen badges look like on :NEW_MOON!"))\n'
+        '  end\n'
+        '  if pbConfirmMessage(_INTL("Battle Riot Punk Zara under the New Moon (repeatable)?"))\n'
+        '    setBattleRule("canLose")\n'
+        '    setBattleRule("field", :NEW_MOON) if defined?(FieldEffects)\n'
+        '    if TrainerBattle.start(:PUNK_ZARA, "Zara", 1)\n'
+        '      if !$game_self_switches[[423, @event_id, "A"]]\n'
+        '        pbMessage(_INTL("\\\\pf[ZARA,happy]Zara: WHOA! Voltage nearly blew out half the market lanterns and you STILL didn\'t blink! Take this Expert Belt — Nadir\'s finest!"))\n'
+        '        pbReceiveItem(:EXPERTBELT)\n'
+        '        $game_self_switches[[423, @event_id, "A"]] = true\n'
+        '      else\n'
+        '        pbMessage(_INTL("\\\\pf[ZARA,happy]Zara: Still got that spark! Drop by the stalls anytime you want another loud set under the lanterns."))\n'
+        '      end\n'
+        '    else\n'
+        '      $player.heal_party if $player\n'
+        '      pbMessage(_INTL("\\\\pf[ZARA,smug]Zara: Too much voltage for one night? Catch your breath — I\'m painting this wall till morning!"))\n'
+        '    end\n'
+        '  end\n'
+        'else\n'
+        '  pbMessage(_INTL("\\\\pf[ZARA,smug]Zara: Riot Punk Zara, back on home turf! Finish settling Nyx\'s Gym up on the Lantern Tiers first — then come throw down with me under the New Moon!"))\n'
+        'end'
+    )
+    E.append({
+        'type': 'event', 'name': 'Zara', 'at': [32, 22],
+        'pages': [{'graphic': {'sprite': 'ZARA', 'dir': 'left'}, 'trigger': 'action', 'move': 'fixed',
+                   'commands': [{'script': zara_423_rb}]}],
+    })
+
     # Visible items & Market Signpost
     E.append(_visible_item((7, 11), 'MAGICALSEED', 'Item 423 MagicalSeed'))
     E.append(_visible_item((40, 11), 'DARKGEM', 'Item 423 DarkGem'))

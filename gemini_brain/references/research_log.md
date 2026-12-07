@@ -109,4 +109,37 @@
 | **windowskins** | **Fully free to copy and use.** | ✅ Compliant. |
 | **Pictures / Custom UI** | **NOT allowed:** Custom character/CG artwork (incl. title screens), Battle UI, Character select, Intro cutscene, Difficulty select graphics. | ✅ 100% original Prismfall title screens, CGs, UI, and character select. |
 
+### 2026-12-06 — Official Pokémon B/W & B2/W2 Trainer Animation Forensic Study (All 249 Sprites vs Current Prismfall Strips)
+*Triggered by Reuben's request to analyze all official Black/White & Black 2/White 2 trainer animations and codify exact craft standards so Prismfall animations match B2W2 caliber instead of jittery/choppy slideshows. Full rules & QA table integrated into `art_and_animation_standards.md` §9.*
+- **Corpus Audited (`M/bw_refs/*.png` = 249 files):** `157` animated `Spr_B2W2_*` + `3` animated `Spr_BW_*` (`Bianca`, `Cheren`, `N`) = **`160` animated APNGs** (`150` human trainers, `9` Pokéstar non-human props, `1` transparent-rest `Midnight_Red_Fog`) + `89` static `Spr_BW_*` base sprites; compared head-to-head against **12 target Prismfall strips** (`LEADER_JUNO`, `MARISOL`, `ROOK`, `SIGRUN`, `ANJA`, `CORVIN`, `NYX`, `RIVAL_KESTREL`, `MERIDIAN_QUENT`, `GILDED_AURELIUS`, `PLAYER_A`, `PLAYER_D`) + aggregate metrics on all **91** front strips in `graphics/Trainers/`. *(Technical APNG catch: `151/160` Bulbapedia APNGs store a `0ms` IDAT thumbnail pose on frame 0 — filtered out before temporal metrics so only visible playback frames are measured.)*
+- **Headline Official B2W2 Human Benchmarks (`n=150`):**
+  - **Frames & Rhythm:** Median **`27.5` visible / `17.0` unique frames** (IQR `12–20`, max `35`) running at **`50ms` (20 fps)** motion bursts inside a **`3.79s`** loop, spending **`60.6%`** holding the resting keypose (`78.5%` total held time).
+  - **Palette & Hygiene:** **`100.0%` use `<= 15` opaque colors** (strict DS 4bpp indexed palette, median `15`, max `15`), `0` semi-alpha, `0.00` orphans/frame.
+  - **Ground Anchor & Motion Economy:** **`76.7%`** have `<= 1px` foot Y drift (`58.7%` strictly `0px`); **Choppiness Index (`step_diff_median / n_unique_frames`) median = `1.8`** (`Colress 0.4`, `Cynthia 0.5`, `Alder 0.5`, `Drayden 0.6`).
+- **Exact Root Causes of Prismfall Jitter (`n=12` Targets / `n=91` All):**
+  1. **2–4 Frame Ping-Pong Teleport (`0,0,0 → 1,1 → 2,2,2,2 → blink → 1,1 → 0,0`):** Median **`4` unique frames** (4.25× fewer than B2W2!) with **`70%–92%`** single-frame full-body AI redraw jumps (`LEADER_NYX` `92.2%`, `RIVAL_KESTREL` `90.9%` / `0.0%` outline lock, `LEADER_SIGRUN` `89.3%`, `MERIDIAN_QUENT` only `2` unique frames / `74.1%` teleport; Choppiness Index **`14.1–37.0`** vs B2W2's `1.8`).
+  2. **Whole-Body Boil & Strobing:** `47.5%–61.3%` lower-body pixel boil on `SIGRUN`/`NYX`/`KESTREL`; `LEADER_JUNO` strobes `3↔4` (`29.3%` diff) 4× mid-strip.
+  3. **Unindexed Palette Bloat (`0.0% <= 16` colors, med `27–28`, up to `32`)** + opposite extreme **"Static Blink Statue"** (`PLAYER_D`: `99.9%` locked, `0.5%` max diff) vs cleanest Prismfall reference **`PLAYER_A`** (`7` unique, `98.4%` lower lock, `9.7%` median step diff, Choppiness `1.4`).
+- **Artifacts & Scripts:**
+  - Script & Data: `M/scratch/analyze_bw_b2w2_anims.py`, `M/scratch/render_bw_forensic_sheets.py`, `M/scratch/bw_b2w2_forensics.csv`, `M/scratch/prismfall_forensics.csv`, `M/scratch/forensic_summary.json`
+  - Visual Proof Sheets (verified via `view_file`): `M/previews/292a_bw_b2w2_archetypes_keyframes.png` (`1320×2672`), `M/previews/292b_bw_b2w2_vs_prismfall_forensics.png` (`1320×1815`)
+
+### 2026-12-07 — Prestige Media Iconic Dialogue Craft & Humanity Study (GEMINI-OWNED)
+*Triggered by Reuben's creative directive (2026-12-07): Gemini takes explicit ownership of the **Iconic Dialogue Elevation Pass** — crafting hard-hitting, unforgettable, deeply human lines that ignite a spark, draw genuine laughs, force a moral rethink, or make players pause and go "wow" (Arcane-caliber one-liners organically forged for each character's wound/theme, never pasted to tick a box). Full study, 24-character Voice DNA Bible, Wave 1 `story/36_SCRIPT_CH17.md` ready-to-apply spotlight, and 28 exact `story/*.md` drop-in targets in `gemini_recommends/2026-12-07_iconic_dialogue_craft_elevation/PROPOSAL.md`.*
+- **Corpus Analyzed (14 Prestige Benchmarks):** *Arcane* (Silco, Viktor, Jayce, Vi, Jinx, Ekko, Vander), *Frieren: Beyond Journey's End*, *Vinland Saga*, *Andor* (Luthen, Maarva, Nemik), *Attack on Titan* (Erwin, Kenny), *Avatar: The Last Airbender* (Iroh, Zuko, Sokka), *Breaking Bad / Better Call Saul*, *Disco Elysium*, *Baldur's Gate 3*, *NieR:Automata*, *Persona 5*, *Spider-Verse*, *Mob Psycho 100*, and *Fullmetal Alchemist: Brotherhood*.
+- **The 8 Repeatable Rhetorical Engines Distilled:**
+  1. **The Refusal of Permission / Cost of Agency** (*Arcane* Viktor/Silco, *Spider-Verse*, *Persona 5*): power/change framed as something seized at visible personal cost, never granted politely.
+  2. **The Villain's Uncomfortably True Thesis** (*Arcane* Silco, *Andor* Luthen, *AoT* Kenny/Erwin, *Breaking Bad* Walt): an antagonist diagnoses a real systemic wound with chilling clarity, making the player agree with the premise before recoiling from the conclusion.
+  3. **The Earned Moral Inversion** (*Vinland Saga* Thorfinn/Askeladd, *FMA:B*, *Better Call Saul*): flips an accepted virtue or grievance upside down in one clause.
+  4. **The Devastating Quiet Understatement** (*Frieren*, *NieR:Automata*, *Andor* Nemik): refuses melodrama at the peak; uses plain domestic verbs so the player supplies the weight.
+  5. **The Comedic Deflation Before the Knife** (*ATLA* Iroh/Zuko, *Mob Psycho 100* Reigen, *Disco Elysium*, *BG3*): character-specific warmth and absurdity *before* or *between* tragedies (never *during* No-Jokes Zones) so losses hurt twice as hard.
+  6. **The Callback Whose Meaning Flips** (*Arcane* Vander→Silco→Jinx, *Frieren* 10-year journey, *Breaking Bad*): a line spoken defensively or playfully in Act I returns in Act IV/V inverted by growth or tragedy.
+  7. **The Ordinary Human Detail Inside Grand Tragedy** (*Andor* Maarva's brick, *Frieren* blue-moon weed, *FMA:B* rain, *BG3* Karlach): anchors cosmic stakes in one tangible object (chipped mug, kelp tea, four smoked eels, a kettle, a frying pan, three soup trays).
+  8. **The 1-Breath Mic-Drop** (*Arcane*, *Vinland Saga*, *AoT*, *ATLA*): `<= 14` words, monosyllabic close, zero follow-up explanation — ends the box and lets silence hit.
+- **Ownership & Zero-Collision Rollout (Reuben, 2026-12-07):**
+  - **Wave 1 (Immediate, BEFORE Claude stages Ch17+):** `story/36_SCRIPT_CH17.md` → `story/42_SCRIPT_RUIN_KING.md` elevated directly in `story/*.md` before Claude builds `story_ch17..21.py` (zero rework).
+  - **Wave 2 (Synced after Wave 1):** Ch0–Ch16 (`story/20..35_SCRIPT_*.md`) delivered with exact `old → new` line diff tables so already-walked `story_early.py` & `story_ch4..16.py` never break a flag/anchor.
+  - **Hard Safety Guarantees:** Never alter plot outcomes, switch/variable IDs, choice keys, trainer IDs, battle triggers, item grants, or stage coordinates. Codified in `cutscenes_dialogue_audio.md` §5.
+
+
 

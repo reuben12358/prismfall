@@ -198,6 +198,86 @@ events:
         \ (824).\"))\nif pbConfirmMessage(_INTL(\"Drop back into the Drowned Spires (824) through the air-pocket shaft?\"\
         ))\npbSEPlay(\"Door enter\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 824\n  $game_temp.player_new_x\
         \ = 39\n  $game_temp.player_new_y = 47\n  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend\nend"
+- type: event
+  name: Amaria
+  at:
+  - 9
+  - 32
+  pages:
+  - graphic:
+      sprite: AMARIA
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: "if $game_switches[186]\n  pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: Look after Deliverer's calf for me.\
+        \ She'll carry you out of a flood someday.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: The water down\
+        \ here remembers too much. Don't let it keep you.\"))\n  if $game_switches[160] && pbConfirmMessage(_INTL(\"Challenge\
+        \ Amaria & Titania to a Lv. 100 post-game Double Rematch?\"))\n    setBattleRule(\"canLose\")\n    setBattleRule(\"\
+        field\", :WATER_SURFACE) if defined?(FieldEffects)\n    won = TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 2,\
+        \ :FESTIVAL_TITANIA, \"Titania\", 2)\n    if won\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: Stronger than\
+        \ ever! Deliverer is singing again.\"))\n      pbMessage(_INTL(\"\\\\pf[TITANIA,happy]Titania: Sharp blade, steady\
+        \ footing. Worth crossing the Glass twice for.\"))\n    else\n      $player.heal_party if $player\n      pbMessage(_INTL(\"\
+        \\\\pf[TITANIA,neutral]Titania: Stand up. Breathe. We'll hold the bridge till you're ready for another clash.\"))\n\
+        \    end\n  end\nelsif $player && $player.badge_count >= 16\n  pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria: I followed\
+        \ a city under a city through the Glass. Drowned places call to me... and Aurelia isn't dead. It's waiting.\"))\n\
+        \  pbMessage(_INTL(\"\\\\pf[TITANIA,angry]Titania: And I followed her before she forgot how to surface. If you're\
+        \ the one who can walk through walls, prove the way back is safe.\"))\n  if pbConfirmMessage(_INTL(\"Accept Amaria\
+        \ & Titania's Double Battle on the flooded basin?\"))\n    setBattleRule(\"canLose\")\n    setBattleRule(\"field\"\
+        , :WATER_SURFACE) if defined?(FieldEffects)\n    won = TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA,\
+        \ \"Titania\", 1)\n    if won\n      if defined?(Prismfall::Ledger)\n        f1 = Prismfall::Ledger.record_cameo(:FESTIVAL_AMARIA)\n\
+        \        f2 = Prismfall::Ledger.record_cameo(:FESTIVAL_TITANIA)\n        if f1 || f2\n          pbMessage(_INTL(\"\
+        \\\\se[]New names were written in the Ledger: Amaria & Titania.\"))\n        end\n      end\n      pbMessage(_INTL(\"\
+        \\\\pf[TITANIA,neutral]Titania: ...Fine. You can hold your ground even when the floor is water. Take a knight's spare.\"\
+        ))\n      pbReceiveItem(:ASSAULTVEST)\n      pbReceiveItem(:TM99)\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria:\
+        \ And take Deliverer's calf with you. She'll carry you out of a flood someday.\"))\n      pk = Pokemon.new(:LAPRAS,\
+        \ 50)\n      pk.name = \"Deliverer\"\n      pk.calc_stats\n      pbAddPokemon(pk)\n      $game_switches[186] = true\n\
+        \      $game_variables[123] = $game_variables[123].to_i + 1\n      $game_map.need_refresh = true\n    else\n     \
+        \ $player.heal_party if $player\n      pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria: Easy now — let me dry your team\
+        \ off. The tide will wait until you're ready to try again.\"))\n    end\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria:\
+        \ Listen to the water under these arches... a whole drowned kingdom holding its breath.\"))\n  pbMessage(_INTL(\"\\\
+        \\pf[TITANIA,neutral]Titania: Come back once you've settled Underveil's sixteenth badge. Until then, let her listen\
+        \ in peace.\"))\nend"
+- type: event
+  name: Titania
+  at:
+  - 10
+  - 32
+  pages:
+  - graphic:
+      sprite: TITANIA
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: "if $game_switches[186]\n  pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: Look after Deliverer's calf for me.\
+        \ She'll carry you out of a flood someday.\"))\n  pbMessage(_INTL(\"\\\\pf[TITANIA,neutral]Titania: The water down\
+        \ here remembers too much. Don't let it keep you.\"))\n  if $game_switches[160] && pbConfirmMessage(_INTL(\"Challenge\
+        \ Amaria & Titania to a Lv. 100 post-game Double Rematch?\"))\n    setBattleRule(\"canLose\")\n    setBattleRule(\"\
+        field\", :WATER_SURFACE) if defined?(FieldEffects)\n    won = TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 2,\
+        \ :FESTIVAL_TITANIA, \"Titania\", 2)\n    if won\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria: Stronger than\
+        \ ever! Deliverer is singing again.\"))\n      pbMessage(_INTL(\"\\\\pf[TITANIA,happy]Titania: Sharp blade, steady\
+        \ footing. Worth crossing the Glass twice for.\"))\n    else\n      $player.heal_party if $player\n      pbMessage(_INTL(\"\
+        \\\\pf[TITANIA,neutral]Titania: Stand up. Breathe. We'll hold the bridge till you're ready for another clash.\"))\n\
+        \    end\n  end\nelsif $player && $player.badge_count >= 16\n  pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria: I followed\
+        \ a city under a city through the Glass. Drowned places call to me... and Aurelia isn't dead. It's waiting.\"))\n\
+        \  pbMessage(_INTL(\"\\\\pf[TITANIA,angry]Titania: And I followed her before she forgot how to surface. If you're\
+        \ the one who can walk through walls, prove the way back is safe.\"))\n  if pbConfirmMessage(_INTL(\"Accept Amaria\
+        \ & Titania's Double Battle on the flooded basin?\"))\n    setBattleRule(\"canLose\")\n    setBattleRule(\"field\"\
+        , :WATER_SURFACE) if defined?(FieldEffects)\n    won = TrainerBattle.start(:FESTIVAL_AMARIA, \"Amaria\", 1, :FESTIVAL_TITANIA,\
+        \ \"Titania\", 1)\n    if won\n      if defined?(Prismfall::Ledger)\n        f1 = Prismfall::Ledger.record_cameo(:FESTIVAL_AMARIA)\n\
+        \        f2 = Prismfall::Ledger.record_cameo(:FESTIVAL_TITANIA)\n        if f1 || f2\n          pbMessage(_INTL(\"\
+        \\\\se[]New names were written in the Ledger: Amaria & Titania.\"))\n        end\n      end\n      pbMessage(_INTL(\"\
+        \\\\pf[TITANIA,neutral]Titania: ...Fine. You can hold your ground even when the floor is water. Take a knight's spare.\"\
+        ))\n      pbReceiveItem(:ASSAULTVEST)\n      pbReceiveItem(:TM99)\n      pbMessage(_INTL(\"\\\\pf[AMARIA,happy]Amaria:\
+        \ And take Deliverer's calf with you. She'll carry you out of a flood someday.\"))\n      pk = Pokemon.new(:LAPRAS,\
+        \ 50)\n      pk.name = \"Deliverer\"\n      pk.calc_stats\n      pbAddPokemon(pk)\n      $game_switches[186] = true\n\
+        \      $game_variables[123] = $game_variables[123].to_i + 1\n      $game_map.need_refresh = true\n    else\n     \
+        \ $player.heal_party if $player\n      pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria: Easy now — let me dry your team\
+        \ off. The tide will wait until you're ready to try again.\"))\n    end\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[AMARIA,sad]Amaria:\
+        \ Listen to the water under these arches... a whole drowned kingdom holding its breath.\"))\n  pbMessage(_INTL(\"\\\
+        \\pf[TITANIA,neutral]Titania: Come back once you've settled Underveil's sixteenth badge. Until then, let her listen\
+        \ in peace.\"))\nend"
 - type: sign
   name: Air Halls Inscription
   at:

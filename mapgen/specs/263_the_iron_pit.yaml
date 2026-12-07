@@ -452,22 +452,48 @@ events:
     commands: ['Pit Announcer (megaphone echoing off the cavern ceiling): WELCOME TO THE IRON PIT, FOLKS! MINED OUT IN THE AUREL ERA, PACKED RED WITH HONEST SAND!',
       'Pit Announcer: EIGHTEEN BANNERS ON THE NORTH DAIS FOR THE CONCLAVE, AND THREE IRONREACH OPEN STANDOUTS WAITING RIGHT INSIDE THE RAILS!']
 - type: event
-  name: Stranger
+  name: Garret
   at: [35, 21]
   pages:
-  - graphic: {sprite: NPC 24, dir: left}
+  - graphic: {sprite: GARRET, dir: left}
     trigger: action
     move: fixed
-    commands: ['Stranger: ...You. Seen a girl, about this tall? Brown hair. Name''s Eden.', 'Stranger: Never mind. Nobody down here has. Good crowd in the Pit, though
-        — my Lucario hasn''t stopped staring at Kaito''s.']
+    commands:
+    - {script: 'pbMessage(_INTL("\\pf[GARRET,neutral]Garret: ...You. Seen a girl, about this tall? Brown hair. Name''s Eden."))
+
+        pbMessage(_INTL("\\pf[GARRET,sad]Garret: Never mind. Nobody down here has. Good crowd in the Pit, though — my Lucario hasn''t stopped staring at Kaito''s."))'}
+  - cond: {switch: 123}
+    graphic: {sprite: GARRET, dir: left}
+    trigger: action
+    move: fixed
+    commands:
+    - {script: "if $game_switches[183]\n  pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: Talk less. Fight more. You held your own inside the chalk — I'll remember\
+        \ that.\"))\n  if $game_switches[160]\n    pbMessage(_INTL(\"\\\\pf[GARRET,sad]Garret: Heard a rumor from a caravan runner — a girl matching Eden's description\
+        \ seen near the Quiet Towns out past Marrowgate. Dead end, maybe. Still worth walking.\"))\n    if pbConfirmMessage(_INTL(\"Garret: Before I head back down\
+        \ the shafts, give me one more bout. Full strength, Lv. 100?\"))\n      won = if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n           \
+        \   Prismfall.cameo_battle(:FESTIVAL_GARRET, \"Garret\", 2, field: :COLOSSEUM)\n            else\n              setBattleRule(\"canLose\")\n             \
+        \ setBattleRule(\"field\", :COLOSSEUM) if defined?(FieldEffects)\n              TrainerBattle.start(:FESTIVAL_GARRET, \"Garret\", 2)\n            end\n  \
+        \    if won\n        pbMessage(_INTL(\"\\\\pf[GARRET,happy]Garret: Heh. Kaito wasn't exaggerating about you. Take care of yourself, kid.\"))\n      else\n\
+        \        $player.heal_party if $player\n        pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: Good scrap. Patch up and step back in whenever you want another\
+        \ round.\"))\n      end\n    end\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: Walked out of a puddle in the lower shafts when that Conclave\
+        \ glass burst. Looking for my sister — Eden.\"))\n  pbMessage(_INTL(\"\\\\pf[GARRET,sad]Garret: Kaito lent me a cot and let Lucario sweep the old Aurel shafts.\
+        \ Lucario sensed people sleeping behind the walls... not her. Just quiet sleepers.\"))\n  pbMessage(_INTL(\"\\\\pf[GARRET,angry]Garret: Talk less. Fight more.\
+        \ Then we'll talk. Show me if this world's worth searching.\"))\n  if pbConfirmMessage(_INTL(\"Accept Garret's challenge in the Iron Pit?\"))\n    won = if\
+        \ defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n            Prismfall.cameo_battle(:FESTIVAL_GARRET, \"Garret\", 1, field: :COLOSSEUM)\n  \
+        \        else\n            setBattleRule(\"canLose\")\n            setBattleRule(\"field\", :COLOSSEUM) if defined?(FieldEffects)\n            TrainerBattle.start(:FESTIVAL_GARRET,\
+        \ \"Garret\", 1)\n          end\n    if won\n      pbMessage(_INTL(\"\\\\pf[GARRET,happy]Garret: ...Alright. You don't fold. Kaito was right about this place.\"\
+        ))\n      pbReceiveItem(:BLACKBELT)\n      pbReceiveItem(:LUCARIONITE)\n      $game_switches[183] = true\n      $game_variables[123] = $game_variables[123].to_i\
+        \ + 1\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: Keep those. If you ever hear word of a brown-haired girl\
+        \ named Eden, you know where to find me.\"))\n    else\n      $player.heal_party if $player\n      pbMessage(_INTL(\"\\\\pf[GARRET,neutral]Garret: Hit harder\
+        \ next time. Catch your breath — I'm not moving till I check the deeper shafts.\"))\n    end\n  end\nend"}
 - type: event
-  name: Stranger's Lucario
+  name: Garret's Lucario
   at: [35, 22]
   pages:
   - graphic: {sprite: Followers/LUCARIO, dir: left}
     trigger: action
     move: fixed
-    commands: ['The foreign trainer''s Lucario studies the fighting pit with quiet, unblinking intensity.']
+    commands: ['Garret''s Lucario studies the chalk pit with quiet, unblinking aura — listening for faint echoes behind the cavern walls.']
 - type: event
   name: Ysa's Gran
   at: [35, 16]

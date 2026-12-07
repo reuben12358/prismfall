@@ -24,6 +24,7 @@ module PrismfallMaps
     130 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Loomhouse Gym - Lobby
     131 => { :bgm => "Gym - Warden Hall", :bgs => "Gossamer Deepwood", :bgs_volume => 45 },   # Loomhouse Gym - The Canopy
     132 => { :bgm => "Gym - Warden Hall", :bgs => "Gossamer Deepwood", :bgs_volume => 45 },   # Loomhouse Upper Lofts - Canopy Lofts
+    133 => { :bgm => "Town - Elowen", :bgs => "" },   # Briarwick - The Spindle
     134 => { :bgm => "Gym - Warden Hall", :bgs => "Gossamer Deepwood", :bgs_volume => 45 },   # Loomhouse Upper Lofts - Granny's Knot
     140 => { :bgm => "Town - Elowen", :bgs => "Saltmere Harbor", :bgs_volume => 70, :rain => true },   # Saltmere
     141 => { :bgs => "" },   # Saltmere Pokémon Center
@@ -212,6 +213,7 @@ module PrismfallMaps
     405 => { :bgm => "Town - Zenith", :bgs => "" },   # Strade Works - Drafting Vault
     406 => { :bgm => "Town - Zenith", :bgs => "" },   # Strade Works - Engine Core Chamber
     407 => { :bgm => "Town - Zenith", :bgs => "" },   # Cogsworth - Workers' Canteen
+    408 => { :bgm => "Town - Zenith", :bgs => "" },   # Cogsworth Clock-Tower
     409 => { :bgm => "Town - Zenith", :bgs => "" },   # Directorate Holding Cell
     410 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Cogsworth Gym - Entrance
     411 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Cogsworth Gym - Puzzle Room 1
@@ -481,6 +483,7 @@ module PrismfallMaps
     928 => { :bgm => "War - March", :bgs => "War - Distant Battle", :bgs_volume => 35 },   # Ashkaar Siege Camp - Command Pavilion
     929 => { :bgm => "War - March", :bgs => "War - Distant Battle", :bgs_volume => 55, :rain => true },   # The Observers' Mesa
     930 => { :bgm => "Route - Ossaria", :bgs => "War - Distant Battle", :bgs_volume => 40, :rain => true },   # The Bone-Carters' Camp
+    931 => { :bgm => "Route - Ossaria", :bgs => "" },   # The Caravan Well
     951 => { :bgm => "Route - Nadir", :bgs => "Machinery - Zenith", :bgs_volume => 65 },   # Meridian Spire - Service Lifts
     952 => { :bgm => "Mood - Tension", :bgs => "Glassfall Bleed", :bgs_volume => 55 },   # Meridian Spire - Plate Vault
     953 => { :bgm => "Theme - Accord", :bgs => "" },   # Lucent Athenaeum - The Glass Court

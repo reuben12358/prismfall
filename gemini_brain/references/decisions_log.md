@@ -22,7 +22,8 @@ Do NOT re-litigate, undo, or contradict any locked decision below.
 ---
 
 ## 2. Combat, Fields, Bosses & Economy Locks
-- **`:FLOODED_DUNES` stays canon:** Never scrap it (`DESERT → FLOODED_DUNES → GLASS_DUNES` chain in Ch19).
+- **`:FLOODED_DUNES` scrapped (`2026-12-06`, `a93eab02`):** `:WATER_SURFACE` carries the Ch19 chain (`DESERT → WATER_SURFACE → GLASS_DUNES`).
+- **Gemini Owns Iconic Dialogue Elevation Pass (Locked `2026-12-07`):** Reuben explicitly assigned Gemini ownership of elevating Prismfall's spoken dialogue across `story/*.md` and map events — inspired by the rhetorical architecture, humanity, humor, and emotional resonance of modern prestige media (*Arcane*, *Andor*, *Frieren*, *Vinland Saga*, *AoT*, *ATLA*, *Breaking Bad*, *Disco Elysium*, *BG3*, *NieR*, *Spider-Verse*) while keeping every line 100% Velmora-native and character-faithful. Zero-collision rollout with Claude: Wave 1 (`Ch17–Ch21`, Post-Game, Ruin) first before Claude stages `story_ch17..21.py`, then Wave 2 (`Ch0–Ch16`) synced cleanly with exact line diffs. Never alter plot beats, switches, choice keys, or triggers.
 - **Mega Evolution & Z-Moves (SPINE Rev 19–23 + 2026-11-26):**
   - One shared ring (Mega Ring from Bastian after Badge 13 + Z-Power on the same ring).
   - **One Mega per *trainer*** in tag battles (`PrismfallMega::LIMIT = :trainer`, lore added in Bastian/Trials 114), **one Z-Move per *side***.

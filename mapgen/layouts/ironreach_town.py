@@ -1660,12 +1660,81 @@ def build_263():
         "Pit Announcer (megaphone echoing off the cavern ceiling): WELCOME TO THE IRON PIT, FOLKS! MINED OUT IN THE AUREL ERA, PACKED RED WITH HONEST SAND!",
         "Pit Announcer: EIGHTEEN BANNERS ON THE NORTH DAIS FOR THE CONCLAVE, AND THREE IRONREACH OPEN STANDOUTS WAITING RIGHT INSIDE THE RAILS!",
     ]))
-    events.append(_make_npc('Stranger', (35, 21), 'NPC 24', 'left', [
-        "Stranger: ...You. Seen a girl, about this tall? Brown hair. Name's Eden.",
-        "Stranger: Never mind. Nobody down here has. Good crowd in the Pit, though — my Lucario hasn't stopped staring at Kaito's.",
-    ]))
-    events.append(_make_npc("Stranger's Lucario", (35, 22), 'Followers/LUCARIO', 'left', [
-        "The foreign trainer's Lucario studies the fighting pit with quiet, unblinking intensity.",
+    # Optional Cameo #3: Garret ("Two Lucarios", CAMEOS.md §3, S123 post-Conclave -> S183, postgame v2 Lv 100 rematch!)
+    garret_pre_ruby = '\n'.join([
+        'pbMessage(_INTL("\\\\pf[GARRET,neutral]Garret: ...You. Seen a girl, about this tall? Brown hair. Name\'s Eden."))',
+        'pbMessage(_INTL("\\\\pf[GARRET,sad]Garret: Never mind. Nobody down here has. Good crowd in the Pit, though — my Lucario hasn\'t stopped staring at Kaito\'s."))',
+    ])
+    garret_main_ruby = '\n'.join([
+        'if $game_switches[183]',
+        '  pbMessage(_INTL("\\\\pf[GARRET,neutral]Garret: Talk less. Fight more. You held your own inside the chalk — I\'ll remember that."))',
+        '  if $game_switches[160]',
+        '    pbMessage(_INTL("\\\\pf[GARRET,sad]Garret: Heard a rumor from a caravan runner — a girl matching Eden\'s description seen near the Quiet Towns out past Marrowgate. Dead end, maybe. Still worth walking."))',
+        '    if pbConfirmMessage(_INTL("Garret: Before I head back down the shafts, give me one more bout. Full strength, Lv. 100?"))',
+        '      won = if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)',
+        '              Prismfall.cameo_battle(:FESTIVAL_GARRET, "Garret", 2, field: :COLOSSEUM)',
+        '            else',
+        '              setBattleRule("canLose")',
+        '              setBattleRule("field", :COLOSSEUM) if defined?(FieldEffects)',
+        '              TrainerBattle.start(:FESTIVAL_GARRET, "Garret", 2)',
+        '            end',
+        '      if won',
+        '        pbMessage(_INTL("\\\\pf[GARRET,happy]Garret: Heh. Kaito wasn\'t exaggerating about you. Take care of yourself, kid."))',
+        '      else',
+        '        $player.heal_party if $player',
+        '        pbMessage(_INTL("\\\\pf[GARRET,neutral]Garret: Good scrap. Patch up and step back in whenever you want another round."))',
+        '      end',
+        '    end',
+        '  end',
+        'else',
+        '  pbMessage(_INTL("\\\\pf[GARRET,neutral]Garret: Walked out of a puddle in the lower shafts when that Conclave glass burst. Looking for my sister — Eden."))',
+        '  pbMessage(_INTL("\\\\pf[GARRET,sad]Garret: Kaito lent me a cot and let Lucario sweep the old Aurel shafts. Lucario sensed people sleeping behind the walls... not her. Just quiet sleepers."))',
+        '  pbMessage(_INTL("\\\\pf[GARRET,angry]Garret: Talk less. Fight more. Then we\'ll talk. Show me if this world\'s worth searching."))',
+        '  if pbConfirmMessage(_INTL("Accept Garret\'s challenge in the Iron Pit?"))',
+        '    won = if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)',
+        '            Prismfall.cameo_battle(:FESTIVAL_GARRET, "Garret", 1, field: :COLOSSEUM)',
+        '          else',
+        '            setBattleRule("canLose")',
+        '            setBattleRule("field", :COLOSSEUM) if defined?(FieldEffects)',
+        '            TrainerBattle.start(:FESTIVAL_GARRET, "Garret", 1)',
+        '          end',
+        '    if won',
+        '      pbMessage(_INTL("\\\\pf[GARRET,happy]Garret: ...Alright. You don\'t fold. Kaito was right about this place."))',
+        '      pbReceiveItem(:BLACKBELT)',
+        '      pbReceiveItem(:LUCARIONITE)',
+        '      $game_switches[183] = true',
+        '      $game_variables[123] = $game_variables[123].to_i + 1',
+        '      $game_map.need_refresh = true',
+        '      pbMessage(_INTL("\\\\pf[GARRET,neutral]Garret: Keep those. If you ever hear word of a brown-haired girl named Eden, you know where to find me."))',
+        '    else',
+        '      $player.heal_party if $player',
+        '      pbMessage(_INTL("\\\\pf[GARRET,neutral]Garret: Hit harder next time. Catch your breath — I\'m not moving till I check the deeper shafts."))',
+        '    end',
+        '  end',
+        'end',
+    ])
+    events.append({
+        'type': 'event',
+        'name': 'Garret',
+        'at': [35, 21],
+        'pages': [
+            {
+                'graphic': {'sprite': 'GARRET', 'dir': 'left'},
+                'trigger': 'action',
+                'move': 'fixed',
+                'commands': [{'script': garret_pre_ruby}],
+            },
+            {
+                'cond': {'switch': 123},
+                'graphic': {'sprite': 'GARRET', 'dir': 'left'},
+                'trigger': 'action',
+                'move': 'fixed',
+                'commands': [{'script': garret_main_ruby}],
+            },
+        ],
+    })
+    events.append(_make_npc("Garret's Lucario", (35, 22), 'Followers/LUCARIO', 'left', [
+        "Garret's Lucario studies the chalk pit with quiet, unblinking aura — listening for faint echoes behind the cavern walls.",
     ]))
     events.append(_make_npc("Ysa's Gran", (35, 16), 'NPC 11', 'left', [
         "Ysa's Gran: Keep your guard up, Ysa! If you drop your left shoulder one more time you're scrubbing shirts till winter!",

@@ -59,3 +59,19 @@ Installed in `plugins/Prismfall Cutscenes/018_ExpressiveDialogue.rb` (hooks `Por
   - **Ch1 & Ch5 Bleed Veils:** Mandatory 4-second BGM cut to pure `Glassfall Bleed.ogg` + footsteps when stepping barehanded through a Veil.
   - **Ch15 The Hush (Map 808):** Complete silence including battles (`HUSH_MUTES_BATTLES`).
 - **CC0 Field Audio (v5):** Use authentic CC0 field recordings (not broadband-noise synth placeholders), verify licences for `docs/CREDITS.md`, and remember `tools/package.sh` does NOT ship `Audio/` automatically (`audio/install_audio.py <game>` installs it).
+
+---
+
+## 5. Iconic Dialogue Craft & Humanity Standard (2026-12-07 — GEMINI-OWNED)
+*Codified from Reuben's explicit ownership directive (2026-12-07) and the Prestige Media Dialogue Study (`research_log.md`, `gemini_recommends/2026-12-07_iconic_dialogue_craft_elevation/PROPOSAL.md`).*
+- **Explicit Ownership & Zero-Collision Rollout (Reuben, 2026-12-07):** Gemini owns the **Iconic Dialogue Elevation Pass** (prestige-media craft bible, character voice elevation, iconic lines & human humor/depth across `story/*.md` and map dialogue):
+  - **Wave 1 (Immediate — BEFORE Claude stages Ch17+):** `story/36_SCRIPT_CH17.md`–`story/42_SCRIPT_RUIN_KING.md` (Ch17–Ch21, Post-Game, Ruin Route) elevated directly in `story/*.md` before Claude builds `story_ch17..21.py` so Claude stages elevated lines first-time with zero rework.
+  - **Wave 2 (Synced after Wave 1):** Ch0–Ch16 (`story/20..35_SCRIPT_*.md`) delivered with exact `old → new` line diff tables so Claude's already-walked `story_early.py` & `story_ch4..16.py` never break an anchor/flag/walk.
+  - **Hard Safety Guarantees:** Never alter plot outcomes, switch/variable IDs, choice keys, trainer IDs, battle triggers, item grants, or stage coordinates — strictly spoken lines.
+- **North Star — Iconic, Memorable, Human:** Aim for lines that spark a genuine laugh, force a moral rethink, or make the player pause and go *"wow"* — while feeling 100% earned by that character's specific wound, city, and arc.
+- **Zero Verbatim Lifting / Zero Box-Ticking:** Study *why* prestige lines hit (*Arcane*, *Andor*, *Frieren*, *Vinland Saga*, *ATLA*, *AoT*, *Breaking Bad/BCS*, *Disco Elysium*, *BG3*, *NieR*, *Mob Psycho*, *FMA:B*), then forge **100% Velmora-native** originals. Never paste famous quotes or force a thesis onto the wrong character.
+- **The 8 Core Engines:** (1) Refusal of Permission / Cost of Agency, (2) Villain's Uncomfortably True Thesis, (3) Earned Moral Inversion, (4) Devastating Quiet Understatement, (5) Comedic Deflation Before the Knife, (6) Callback Whose Meaning Flips, (7) Ordinary Human Detail Inside Grand Tragedy, (8) 1-Breath Mic-Drop.
+- **RPG-Box Craft Discipline:**
+  - **Box rhythm:** `1–2` crisp lines per message box (`<= ~105` chars); zero purple prose, zero bloated speeches. Stop talking the moment the mic-drop lands — never explain the subtext.
+  - **Voice Fingerprint Test:** If you swap speaker tags and the line still fits, cut or rewrite it. Voss's linesman-utilitarian precision, Aurelius's imperial amusement, Kestrel's bruised defiance, Juno's stubborn warmth, Corvin's sleepless medical gallows wit, and Mother Gutter's Nadir pragmatism must NEVER collapse into one generic "philosopher voice."
+  - **Comedy & Breathing Room:** Obey `story/15_COMEDY.md` — place character-rooted giggles *before* a blow or a full scene *after*, **NEVER** inside No-Jokes Zones (Lowlight aftermath, Ironreach unmasking, Thaw, Fault, Cathedral echo, Interlude IV, Valen's audience, Ch21 hijack onward).

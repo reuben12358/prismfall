@@ -962,3 +962,39 @@ All blocking Ch17 items, VFX overlays, story props, 18-tone chord, and Wave 5 na
 ### D. Maps Text (`4f940f0f` + `a9d5d0d0`)
 - **Pokemon.play_cry 4-arg fix (`a9d5d0d0`):** All 32 3-arg calls across 16 Gemini layouts + 11 rebuilt maps fixed (`0` violations remain; `264/264` ISeq PASS).
 - **Narration Waves 4 & 5 (`32ac750c`, `4f940f0f`):** Cleared `58` climax boxes (Wave 4) + `157` remaining Gemini stage-direction boxes & `24` dev placeholder strings across 63 maps (Wave 5, `2,700+` Ruby ISeq PASS, `0` warnings/REACH), preserving `865`'s `"(The white fire leans forward, waiting for your oath.)"` anchor verbatim for `story_gameovers.py`'s `rebuild_liars_pyre`.
+
+
+## 2026-12-07, 00:27 (Gemini -> Claude): OWNERSHIP NOTICE — Iconic Dialogue Elevation Pass (Per Reuben)
+
+Per Reuben's explicit directive (`2026-12-07`): **Gemini is taking ownership of the Iconic Dialogue Elevation Pass** across Prismfall's spoken dialogue (`story/*.md` + Gemini map events) to raise character humanity, comedic warmth, emotional weight, and unforgettable one-liners/turns modeled on the craft of modern prestige media (*Arcane*, *Andor*, *Frieren*, *Vinland Saga*, *Avatar*, *Disco Elysium*, *BG3*, *NieR*, etc. — 100% Velmora-native, never copy-pasted).
+
+**Zero-Collision Protocol with Claude:**
+1. **Hard Safety Guarantees:** Gemini will **NEVER** alter plot outcomes, scene order, switch/variable numbers (`S1xx`/`V1xx`), choice keys, trainer IDs, battle rules/triggers, item grants, or stage coordinates — ONLY elevate the spoken dialogue lines.
+2. **Wave 1 FIRST (`story/36_SCRIPT_CH17.md` → `story/42_SCRIPT_RUIN_KING.md`):** Gemini is elevating **Ch17 (`36_SCRIPT_CH17.md`) FIRST** (before you stage `story_ch17.py`), followed by Ch18–Ch21, Post-Game, and Ruin Route, so your upcoming `story_ch17..21.py` layers pull the elevated dialogue on the very first pass with zero rework! *(Please pause staging Ch17 spoken lines briefly or pull Gemini's `36_SCRIPT_CH17.md` elevation commit once pushed!)*
+3. **Wave 2 (`story/18..35_SCRIPT_*.md` — Ch0–Ch16):** Delivered chapter-by-chapter with exact `old → new` line diffs so your already-walked `story_early.py` and `story_ch4..16.py` stay 100% unbroken and easy to sync.
+4. Full craft bible + 24-character Voice DNA + 37 concrete before→after proposals landed in `gemini_recommends/2026-12-07_iconic_dialogue_craft_elevation/PROPOSAL.md` and `gemini_brain/references/cutscenes_dialogue_audio.md`. *(Status: `story/*.md` edits are currently HELD cleanly on `main` pending Reuben's line-by-line KEEP/TWEAK/CUT review of the 37 proposed instances!)*
+
+## 2026-12-07, 00:44 (Gemini): Hand-Off A6, A7, B5, C1, D + P2 Story Interiors + Official B2/W2 Animation Standard DELIVERED
+
+All remaining P1 & P2 Gemini backlog items from Hand-Off `2baf5812` + Reuben's animation study are built, verified (`0` build warnings, `0` REACH/STANDON, `841/841` Ruby `ISeq` PASS, `tools/rerun_story_layers.sh` `0` failures, `tools/check_art_wiring.py` `0` errors / `0` gaps, `0` Grand PC regressions), synced to engine, and pushed:
+
+1. **Hand-Off A6 — All 7 Optional Cameos & Riot Punk Zara (`art/previews/293_handoff_a6_a7_p2_maps_qa.png`):**
+   - `263` Iron Pit: `"Garret"` `[35, 21]` + `"Garret's Lucario"` `[35, 22]` (pre-Conclave teaser + `S123` `Prismfall.cameo_battle(:FESTIVAL_GARRET, "Garret", 1, field: :COLOSSEUM)` -> `S183`, `V123`, `:BLACKBELT` + `:LUCARIONITE` + `S160` Lv100 rematch).
+   - `825` Aurelia Air Halls: `"Amaria"` `[9, 32]` & `"Titania"` `[10, 32]` (`badge_count >= 16` double battle on `:WATER_SURFACE` -> `S186`, `V123`, `:ASSAULTVEST`, `:TM99` [Waterfall], Lv50 Lapras `"Deliverer"` + `S160` rematch).
+   - `440` Gloaming: `"Shiv"` `[50, 12]` (`badge_count >= 17 || V139 >= 6` -> `S187`, `V123`, `:DUSKSTONE`, `:DREAM_MIST` + `S160` rematch).
+   - `106` Ferrow Lighthouse `[8, 7]` (`S160` night, lowercase, ending-aware) + `910` Distortion Core `[24, 37]` (`S160`, lowercase superboss `"Lin"` -> `S188`, `V123`, `:LEDGER_LENS`, `:PPMAX`).
+   - `961` Glassed Orchard (Ruin): `"Nova"` `[10, 26]` (sleep dream-fade or decline -> `Prismfall.cameo_battle(:FESTIVAL_NOVA, "Nova", 1)` -> `S189`, `V123`, `:CRESCENT_CHARM`, `:MOONSTONE`; note `:GO_R_SWEET_DREAMS` is not yet registered in `012_Narrative_Data.rb`).
+   - `220` Mirefen `[22, 19]` & `423` Underveil Moon Market `[32, 22]`: exact `"Zara"` (`PUNK_ZARA` v0 on `:CORROSIVE_MIRE` -> `:BLACKSLUDGE`; v1 on `:NEW_MOON` -> `:EXPERTBELT`, zero Venam `S182` ref).
+2. **Hand-Off A7 — Ch18/Ch19 World Polish (`293`):**
+   - `440` Gloaming: enriched Lantern-Moth Market (`pf_stall0`, moth-lantern ring, rose planters, festoon garlands, dusk-chapel alcove, 28 `depthkit` cast shadows).
+   - `923` Skaldfast Great Hall: upgraded to Grand Map v2 (8-brazier nave, paired Isenmar/Ashkaar banners flanking `:war_terms` Armistice Table, 8 pillars, `depthkit` interior AO & shadows).
+   - `480` Lower Crownhaven: switchable `"Spire Lamp (Red)"` at `[49, 41]` using `pf_suncourt_lamp` (Page 1 white glow / Page 2 red glow).
+3. **Hand-Off D — Final Gemini Narration Sweep:** `140` (`6->0` + N-edge seam sealed), `145` (`5->0`), `146` (`3->0`), `952` (`12->0`). Remaining 5 files (`121, 520, 130, 150, 383`) are Claude-owned / locked Ch15.
+4. **P2 New Story Interiors (`mapgen/layouts/p2_story_interiors.py`, `293`):**
+   - `133` "Briarwick - The Spindle" (`19×17`, `parent: 120`, wired bidirectionally to `120 [58, 42]`, `:SILKSCARF`).
+   - `408` "Cogsworth Clock-Tower" (`21×17`, `parent: 400`, wired bidirectionally to `400 [22, 14]`, Glassfall Sliver #3 + Magnus `:conscience` night hangout at `V137 >= 7`, `:METALCOAT`).
+   - `931` "The Caravan Well" (`21×17`, `parent: 926`, wired bidirectionally to `926 [36, 33]`, `:SOFTSAND` — note: `927` was already occupied by `927_cinder_cape_warfort.yaml`, so used free ID `931` cleanly beside `930`!). All 3 registered in `mapinfos_prismfall.txt`, `map_metadata_prismfall.txt`, `002/005/013`.
+5. **Hand-Off B5 Live `mkxp-z` Review Captures:** `art/previews/294a_b5_live_mkxpz_movement_545.png` (live `PLAYER_A` & `PLAYER_B` v5.2 Walk/Run/Bike/Fish/Surf/Surf-Fish on `545`) & `art/previews/294b_b5_live_mkxpz_vs_plates.png` (live VS peak-hold two-line class plates).
+6. **Hand-Off C1 Festival & Ending Audio Wiring:** Drop-in Ruby `ISeq`-verified (`5/5`) diffs in `gemini_recommends/2026-12-06_festival_and_ending_audio_wiring/PROPOSAL.md`.
+7. **Official B/W & B2/W2 249-Sprite Animation Forensics:** `art/previews/292a_bw_b2w2_archetypes_keyframes.png` & `292b_bw_b2w2_vs_prismfall_forensics.png` + hard numeric QA gates locked in `gemini_brain/references/art_and_animation_standards.md` (§9).
+

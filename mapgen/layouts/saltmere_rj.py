@@ -451,7 +451,7 @@ def arrival_event():
     P = SE.P
     cmds = [{'se': 'Horse'}, 'Through the East Gate the whole port opens out below you: oil lamps along the promenade, striped awnings, the white salt lake beyond, and the smell of burnt sugar on the wind.',
             'Out on the lake, a long green barge flying Elowen\'s briar crown is rowing for the harbour mouth.',
-            {'se': 'Applause'}, 'The Breakwater: BOOOOOOOOOOOO.', '(The green barge turns, slowly, and rows away.)',
+            {'se': 'Applause'}, 'The Breakwater: BOOOOOOOOOOOO.', 'The green barge turns slowly and rows back out across the salt lake.',
             P('JUNO', 'deadpan', "That's the Queen's tax-barge. They do that every week. It's tradition. The barge comes, everyone boos, the barge goes."),
             P('JUNO', 'neutral', 'Mum says it\'s the only time in history a tax has been defeated by noise.'),
             P('JUNO', 'happy', "I'm taking the tarts to the Lantern Theatre! Find me on the green after. Don't go into the gym without me! I need to be AUDIENCE!"),
@@ -487,8 +487,7 @@ def juno_j1():
              J('happy', "Here, for your partner. They're from the farm."), {'script': 'pbReceiveItem(:ORANBERRY, 2)'},
              J('happy', "Go on, then. The Playhouse is in the Old Town. I'll be in the cheap seats. I'll be LOUD."),
              {'switch': ['CH3_J1_DONE', True]}]
-    first = ['(Juno is on the promenade green beside the planters, practising a victory pose with an empty tart basket.)',
-             J('happy', 'There you are! Tarts delivered! Forty! I ate one. Thirty-nine!'), J('neutral', 'Before you go in there... fight me?'),
+    first = [J('happy', 'There you are! Tarts delivered! Forty! I ate one. Thirty-nine!'), J('neutral', 'Before you go in there... fight me?'),
              J('happy', "Not a FIGHT fight. A spar. I want to know if I'm any good before you go off and get good without me."),
              J('neutral', "And I want to know if YOU are. I'm going to be in the audience. I'd like to know what I'm cheering for."),
              {'choices': ["Let's go.", 'Are you sure?'], 'cancel': 0, 'branches': [
@@ -502,7 +501,7 @@ def juno_j1():
 
 def dorian_breakwater():
     D = lambda e, t, em='': _P('DORIAN', e, t, em)
-    meet = ['(At the end of the breakwater, a man in a velvet coat lowers a silver-topped cane he very clearly does not need. He was conducting the booing.)',
+    meet = ['At the end of the breakwater, a man in a velvet coat lowers a silver-topped cane he very clearly does not need.',
             D('happy', "*Enter, stage left, a stranger!* No -- a challenger. That's a Badge Case. On booing day! The gods of theater are kind."),
             D('smug', "Dorian Pell. Warden of Saltmere, Pageant-Master to the Accord, and for thirty-one consecutive years, Saltmere's Most Eligible Something."),
             D('neutral', 'You saw the barge? The Queen sends it every week. Our charter says we answer to no crown. Every week we remind her, in the only language a crown understands.'),
@@ -522,7 +521,7 @@ def dorian_breakwater():
 def salt_caramel():
     """sunset on the breakwater after Gym 1, before the Pageant: the :ch3_juno_talk choice"""
     J = lambda e, t, em='': _P('JUNO', e, t, em)
-    cmds = ['(Sunset. You and Juno sit on the end of the breakwater with your feet over the lagoon, sharing a paper cone of salt-caramel.)',
+    cmds = ['At sunset, you and Juno sit along the end of the breakwater with your feet over the lagoon, sharing a paper cone of salt-caramel.',
             J('happy', "It's mostly salt. Is that the point? I think that's the point."),
             J('neutral', "Your first badge. And it HUMMED. I'm writing that down. I'm writing everything down."), J('neutral', '...Can I tell you something boring?'),
             {'choices': ['Go on.', 'Is it about larches?', '...'], 'cancel': 2, 'branches': [[], [J('deadpan', "It's not about larches. ...It's a bit about larches.")], []]},
@@ -538,7 +537,7 @@ def salt_caramel():
                  J('neutral', "I won't tell anyone. Not Mum. Not Kestrel. Not even Uncle Rowan. I'm good at secrets. I just don't look it.")],
                 [{'script': 'pf_choose(:ch3_juno_talk, :deflect)'}, J('sad', '...Okay.'),
                  J('neutral', "If it's ever not nothing, I'm here. I'm very easy to find. I'm the one wearing a tree.")],
-                [{'script': 'pf_choose(:ch3_juno_talk, :silent)'}, J('neutral', "That's fine. Sitting's fine. Sitting is underrated."), '(She hands you the last caramel.)']]},
+                [{'script': 'pf_choose(:ch3_juno_talk, :silent)'}, J('neutral', "That's fine. Sitting's fine. Sitting is underrated."), 'She hands you the last caramel.']]},
             {'se': 'Bell1'}, J('happy', "Opening night! Come ON! If we're late Dorian will make us sit in the Ogre's row!"), {'script': 'pfm_set(:sm_caramel)'}]
     return {'type': 'event', 'name': 'Salt-caramel (Juno)', 'pages': [
         {'commands': []},
@@ -549,13 +548,13 @@ def salt_caramel():
 
 def kestrel_after():
     K_ = lambda e, t, em='': _P('KESTREL', e, t, em)
-    cmds = ['(The crowd is thinning. Against the wall by the stage door, a boy in a too-big black coat is breathing very fast.)',
+    cmds = ['The crowd thins around the stage door. Against the wall, a boy in a too-big black coat is breathing very fast.',
             K_('surprised', 'You were in there. You heard him.'), K_('angry', 'Did you hear his VOICE?', 'anger'),
             {'choices': ['I heard him.', 'Kestrel? What are you doing here?', '...'], 'cancel': 2, 'branches': [
                 [], [K_('angry', "Following a rumor. Shut up. That's not the point.")], []]},
             K_('neutral', 'Under the doubling. Under the second voice. The way he said "grieve". Like it had two syllables.'),
             K_('surprised', "That's -- the way she talks -- no."), K_('angry', 'No.'),
-            '(Kestrel runs, shoving through the crowd, north toward the North Gate.)', _P('JUNO', 'sad', '...Who talks like that?'),
+            'Kestrel shoves through the thinning crowd and runs north toward the North Gate.', _P('JUNO', 'sad', '...Who talks like that?'),
             {'var': ['KESTREL_STAGE', 1]}, {'selfswitch': ['A', True]}]
     return {'type': 'event', 'name': 'Kestrel', 'pages': [
         {'commands': []},
@@ -565,9 +564,9 @@ def kestrel_after():
 
 def chapter2_close():
     D = lambda e, t, em='': _P('DORIAN', e, t, em); J = lambda e, t, em='': _P('JUNO', e, t, em)
-    cmds = ['(Next morning. A herald in Elowen green is pasting a notice to the charter stone. A small crowd watches without booing, which in Saltmere is a kind of booing.)',
+    cmds = ['Next morning, a herald in Elowen green pastes a notice to the charter stone while a small crowd watches without booing.',
             'NOTICE: "HER MAJESTY QUEEN MAELIS notes with grief the Hollow outrage in HER free port of Saltmere, where the Crown\'s protection was refused. The Crown\'s protection remains available. -- By Order, Briar Keep."',
-            '(Dorian walks up, reads it, and tears it down in one long rip.)',
+            'Dorian walks up, reads the notice, and tears it down in one long rip.',
             D('angry', '"HER" free port.', 'anger'), D('neutral', "Somebody fetch the paste. We'll put the charter back up where it belongs."),
             D('smug', "And tell the breakwater to warm up. It's booing day on a Thursday this week."),
             J('neutral', 'Uncle Rowan wants silk-moth eggs from Briarwick. Forty. I was going to send for them.'),

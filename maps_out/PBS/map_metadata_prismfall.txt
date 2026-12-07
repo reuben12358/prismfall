@@ -104,6 +104,12 @@ Name = Loomhouse Upper Lofts - Granny's Knot
 MapPosition = 0,11,13
 SnapEdges = true
 #-------------------------------
+[133]   # Briarwick - The Spindle
+Name = Briarwick - The Spindle
+ShowArea = true
+Outdoor = false
+MapPosition = 0,11,13
+#-------------------------------
 [140]   # Saltmere
 Name = Saltmere
 Outdoor = true
@@ -1216,6 +1222,12 @@ BattleBack = indoor1
 Name = Cogsworth
 MapPosition = 0,20,15
 BattleBack = indoor1
+#-------------------------------
+[408]   # Cogsworth Clock-Tower
+Name = Cogsworth Clock-Tower
+ShowArea = true
+Outdoor = false
+MapPosition = 0,22,14
 #-------------------------------
 [409]   # Directorate Holding Cell
 Name = Lumen City
@@ -3100,6 +3112,13 @@ Outdoor = true
 ShowArea = true
 BattleBack = field
 MapPosition = 0,14,3
+#-------------------------------
+[931]   # The Caravan Well
+Name = The Caravan Well
+ShowArea = true
+Outdoor = true
+MapPosition = 0,14,15
+BattleBack = desert
 #-------------------------------
 [951]   # Meridian Spire - Service Lifts
 Name = Meridian Spire - Service Lifts

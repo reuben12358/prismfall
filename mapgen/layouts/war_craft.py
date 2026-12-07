@@ -1571,7 +1571,14 @@ def build_926():
               'else': ['A goat-path up the sandstone mesa. Meridian guards in white at the top, with brass glasses on everything. "Observers only."']}]}]},
         make_front(),
         fx(sign((27, 1), 'Field marker', 'THE CREST. Below it, the caravan road and the wells. Above it, everything else.')),
-        fx(obj('Caravan well', (36, 33), ["A caravan well between the lines. A white ribbon on the sweep: the bone-carters' sign. No blood at a well. Both armies keep that."])),
+        {'type': 'event', 'name': 'Caravan well', 'at': [36, 33], 'fixed': True,
+         'pages': [{'trigger': 'action', 'commands': [
+             "A caravan well between the lines. A white ribbon on the sweep: the bone-carters' sign. No blood at a well. Both armies keep that.",
+             {'choices': ['Step into the Caravan Well clearing', 'Stay on the dunes'], 'cancel': 1, 'branches': [
+                 [{'se': 'Door enter'}, {'transfer': {'map': 931, 'x': 10, 'y': 14, 'dir': 'up'}}],
+                 [],
+             ]},
+         ]}]},
         fx(obj('Caravan well ', (18, 26), ['The second well, its bucket gone, its rope cut. Someone has left a full waterskin on the rim for whoever comes next.'])),
         fx(obj("Bone-carters' banner", (40, 9), ["The bone-carters' white banner on the crest's east shoulder. Under it, a tally-stick for every soldier carried off the sand. Both armies' names."])),
         fx(obj('Wrecked sled', (10, 18), ['An Isenmar sled-fort, overturned, its runners in the air, burnt to the iron on the eastern side.'])),

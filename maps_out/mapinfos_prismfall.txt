@@ -20,6 +20,7 @@
 130	120	Loomhouse Gym - Lobby
 131	130	Loomhouse Gym - The Canopy
 132	130	Loomhouse Upper Lofts - Canopy Lofts
+133	120	Briarwick - The Spindle
 134	130	Loomhouse Upper Lofts - Granny's Knot
 140	0	Saltmere
 141	140	Saltmere Pokémon Center
@@ -208,6 +209,7 @@
 405	403	Strade Works - Drafting Vault
 406	403	Strade Works - Engine Core Chamber
 407	400	Cogsworth - Workers' Canteen
+408	400	Cogsworth Clock-Tower
 409	180	Directorate Holding Cell
 410	400	Cogsworth Gym - Entrance
 411	410	Cogsworth Gym - Puzzle Room 1
@@ -477,6 +479,7 @@
 928	924	Ashkaar Siege Camp - Command Pavilion
 929	0	The Observers' Mesa
 930	0	The Bone-Carters' Camp
+931	926	The Caravan Well
 951	185	Meridian Spire - Service Lifts
 952	185	Meridian Spire - Plate Vault
 953	343	Lucent Athenaeum - The Glass Court
