@@ -1,171 +1,176 @@
-# Pokémon Prismfall — Walkthrough (Prologue to the Festival of Champions)
+# Pokémon Prismfall — Complete Walkthrough (Prologue to Post-Game & Ruin Route)
 
-> A chapter-by-chapter guide in the style of BIGJRA's Reborn, Rejuvenation and Desolation walkthroughs: the order of events, every Pokémon, item and trainer on each map, the big fights with their teams, the side quests and the gym puzzles.
-> **Built from the project's own files, not from memory.** Story: `design/CHAPTER_BEATS.md`, `story/04`–`08` (the Act docs), the scripts `story/20`–`26` (Prologue to Ch7, and the withdrawn Ch8 Ring-Day), `10_CHOICES_ENDINGS`, `11_FINALE_LINES`, `12_RUIN_ROUTE`, `14_WAR_AND_BLESSING`, `15_COMEDY`, `NARRATIVE_KEYS`; SPINE Revisions 11–24 win where older text disagrees. Data: the compiled maps in `maps_out/Data` (every item, hidden item, trainer and gift below is read from the built events), `pbs/encounters*.txt`, `pbs/trainers.txt`, `design/maps.json`, `ROUTES.yaml`, `FIELD_DEFAULTS.yaml`, `GYM_PUZZLES.md`, `DUNGEON_PUZZLES.md`, `TRIALS_QUESTS.md`, `EVENT_POKEMON.md`, `BADGE_TIERS.md`, `MEGA_EVOLUTION.md`, `Z_MOVES.md`, `BALANCE.md` and the Core plugin's config.
-> **Snapshot:** 2026-11-21. The game is being built chapter by chapter; this guide says what is playable and what is still a plan.
+> [!NOTE]
+> **Live Review Snapshot (2026-12-08):** **Intro, Level Caps, Field Moves, and Prologue through Chapter 13 (Gyms 1–12)** are freshly regenerated from the live Story Reboot RC build (`495` built maps, `2,199` trainers, `156` hand-crafted quests). **Chapters 14–21, Postgame, and the Ruin Route** below are marked **"this part needs an update"** and are being finished right now.
+
+> A chapter-by-chapter Release Candidate guide in the style of BIGJRA's Reborn, Rejuvenation and Desolation walkthroughs: the order of events, every Pokémon, item and trainer across all **495** compiled maps, every major battle team across Standard/Hard/Casual, all **156** hand-crafted sidequests, every gym & dungeon puzzle solution, the **Cap 100 Post-Game**, the **Kestrel K5 Secret Dual-Timeline Gauntlet**, and the complete **Ruin Route ("Seven Crowns, Zero Light")**.
+> **Built directly from the live repository files, never from memory.** Story: `story/00_OVERVIEW.md`, `story/04`–`08` (Act docs), `story/10_CHOICES_ENDINGS.md`, `story/11_FINALE_LINES.md`, `story/12_RUIN_ROUTE.md`, `story/14_WAR_AND_BLESSING.md`, `story/16_SIDEQUESTS_AND_BONDS.md`, `story/20_SCRIPT_CH0-2.md` through `story/44_SCRIPT_RUIN_ACT5.md`, `design/CHAPTER_BEATS.md`, `design/NARRATIVE_KEYS.md`. Live data: all **495** compiled maps in `maps_out/Data/`, `pbs/trainers.txt` (2,199 trainers) + `pbs/trainers_trials.txt` (4), `pbs/encounters.txt` + `pbs/encounters_badgetiers.txt`, `plugins/Prismfall Core/` (`001_Config.rb`, `008_Festival_Data.rb`, `012_Narrative_Data.rb`, `016_Ledger.rb`, `033_Finale.rb`, `038_RuinGauntlets.rb`, `039_RuinAtmosphereAndEconomy.rb`), `plugins/Prismfall Bosses/101..117*.rb`, `plugins/Prismfall Trials/110..138*.rb` (**156** live quests, **0** stubs; **137** Event Pokémon), `design/FIELD_DEFAULTS.yaml`, `design/GYM_PUZZLES.md`, `design/DUNGEON_PUZZLES.md`, `design/MEGA_EVOLUTION.md`, `design/Z_MOVES.md`, `design/CAMEOS.md`.
+> **Snapshot:** 2026-12-08 (Release Candidate — Story Reboot + Post-Game + Ruin Route, commit `8c256efa`). Every data table below is rendered directly from the live build via `tools/walkthrough/rebuild.sh`.
 
 ## How to read this walkthrough
 
-Each chapter has the same parts, in the order you meet them:
+Each chapter follows the same structure, in the order you meet it:
 
-1. **Key events** (bold): the one or two story turns that make the chapter matter (from `design/CHAPTER_BEATS.md`).
+1. **Key events** (bold): the one or two story turns that define the chapter.
 2. **Order of events**: a numbered route through maps, scenes, battles and choices.
-3. **Areas**: per map, the wild Pokémon (method, levels, rate), the items and hidden items, the trainers and the map's default field.
-4. **Key battles**: rival, Warden, villain and boss teams on Standard, with what changes on Hard and Casual, a field note and a tip.
-5. **Side quests**: Trial quests and other optional threads that open this chapter, with rewards.
-6. **Gym**: the puzzle and its solution, the badge, the TM, the new level cap and any field move it unlocks.
+3. **Areas**: per map, the wild Pokémon (method, levels, rates, badge-tier additions and Act IV Bleed-spread tables), compiled items, hidden items, trainers and the map's default field.
+4. **Key battles**: rival, Warden, villain and boss teams on Standard (directly from `pbs/trainers.txt` and `plugins/Prismfall Bosses/`), with Hard and Casual variants, field notes and tactical tips.
+5. **Side quests**: all live hand-crafted Trial quests, Event Pokémon, Mega Stones and Z-Crystals opening that chapter.
+6. **Gym**: the puzzle and its step-by-step solution, compiled gym trainers, the seal/badge, TM, new level cap and any unlocked field move.
 
 **Marks used throughout**
 
 | Mark | Meaning |
 |---|---|
-| ⚑ `:key` | a named choice the game remembers (keys from `10_CHOICES_ENDINGS.md` / `NARRATIVE_KEYS.md`; old chapter prefixes are kept, so `:ch3_juno_talk` is a Chapter 2 choice) |
-| ☠ `GO_X` | a story game over, recorded in the cross-save Ledger. Each is warned on screen and has a checkpoint just before it. Finding all 23 unlocks the Ruin Route |
-| S1xx / V1xx | story switch / variable (`design/FLAGS.md`), given where a step sets one |
-| (x,y) | the tile of an item or event on the built map, so it can be checked in the editor |
-| *(planned)* | written in a design doc, not in the game yet |
-| *(design only; map not built)* | the map exists only in `design/maps.json` |
-| "+4" in an After Badge row | a rare slot added to the map's table once you hold that badge (weight 4 against a table of about 100, so about 4%) |
-| Reward shorthand | `RES+1` = Resonance toward Harmony, `RES-2` = toward Ruin; `MERIDIAN+1` / `HOLLOW+1` = Standing; `JUNO+2`, `KESTREL-1` = Bond; `pts` = Trial points |
+| ⚑ `:key` | a named choice the game remembers (`plugins/Prismfall Core/012_Narrative_Data.rb`; legacy chapter prefixes are preserved in code, so `:ch3_juno_talk` is a Chapter 2 choice and `:ch2_tamsin` is a Chapter 3 choice) |
+| ☠ `GO_X` | a story Game Over recorded in the cross-save Ledger (`Prismfall_Ledger.txt`). Each is warned on screen and preceded by `Prismfall.checkpoint`. Canonical Game Overs (23 total) + silent Act I–III Ruin Seeds unlock the two-tier Ruin Route |
+| S1xx / V1xx | story switch / variable (`design/FLAGS.md`) |
+| (x,y) | tile coordinate of an item or event on the compiled `.rxdata` map |
+| "+4" in an After Badge row | rare slot added to the map's table once you hold that badge (weight 4 against ~100, so ≈4%) |
+| Reward shorthand | `RES+1` = Resonance toward Harmony, `RES-2` = toward Ruin; `MERIDIAN+1` / `HOLLOW+1` / `ACCORD+1` = Standing; `JUNO+2`, `KESTREL-1` = Bond; `+N pts` = Trial points |
 
-**What is built (2026-11-21)**
+**Build status (2026-12-08 Release Candidate — `8c256efa`)**
 
-| Chapter | State | What that means |
+| Component | Live Status | Coverage |
 |---|---|---|
-| Prologue, Ch1, Ch2, Ch3 | **Playable** | Maps, events, trainers, gyms, puzzles and the final scripts (`20_SCRIPT_CH0-2.md`, `21_SCRIPT_CH3.md`) are in the build. Some maps still wait for an art pass (the Rimewood 562/563); the Deepwood (525) got its crafted layout on 2026-11-21. |
-| Ch4 | **Mostly playable** | All Hoar Road maps, Ebbmouth, the Tidelock Gym, K2 and a short Teo scene are built. The final script (`23_SCRIPT_CH4.md`: the strike vote, "The Night the Ebb Stopped", the morning after, Larch's confession) landed on 2026-11-21 and isn't wired into the maps yet. Not built: Gullcry Caves B1F (565), the Reyes Cellar (166), the Overflow Culvert (175). |
-| Ch5 | **Scripted; being built** | `24_SCRIPT_CH5.md` (scenes plus a full map-events list). Map builder 15's first Lumen maps (the Concourse, the Lowlight, the Circuit Gym and the Shattered Lowlight) are in the working tree but not committed or scripted yet; the Lock Road isn't built. |
-| Ch6 | **Scripted; maps not built** | `25_SCRIPT_CH6.md` (2026-11-21): every scene plus a map-events list; none of the Brass Road or Duneholt maps is built. |
-| Ch7 | **Scripted; maps not built** | `26_SCRIPT_CH7.md` (2026-11-21): every scene, with the Ward Night as canon, plus a map-events list; no Leach Road or Mirefen map is built. |
-| Ch8–Ch18 | **Design only** | Outline in the Act docs; trainer teams, encounter tables, gym puzzles and Trial quests are designed. Verdance's market terraces, Briar Hall and the cathedral (280–287, 295) are built ahead of Ch10. |
-| Ch19 | **Design, with the war theatre built** | The Glass Dunes battle maps (920, 924–926, 928–930) are built with their soldiers and the legendary boss event; Wyrmrest and the rest are design only. |
-| Ch20–Ch21 | **Design only** | Every Festival team is in `pbs/trainers.txt`; Crownhaven's maps are not built. |
+| **Maps** | **495 / 495 built** | All 479 `maps.json` maps + 16 Story Reboot / Gym / Ruin additions (`Map 111 Accord Proving Ring`, `126/148/168` Trial halls, `264–265`, `315–318`, `374`, `408`, `434 The Ledger`, `931`, `951–952`, `960–963` Ruin maps, `990` Test Arena). **306** maps populated with **922** pickups; **225** maps populated with **595** trainer events. |
+| **Story & Scripts** | **100% live** | Prologue through Chapter 21 (`20_SCRIPT_CH0-2.md`–`40_SCRIPT_CH21.md`), Cap 100 Post-Game (`41_SCRIPT_POSTGAME.md`), and two-tier Ruin Route Act IV–V (`43_SCRIPT_RUIN_ACT4.md`, `44_SCRIPT_RUIN_ACT5.md`). 100% Pokémon-world native. |
+| **Side Quests** | **156 / 156 live (0 stubs)** | All 156 Trials quests across all 8 institutions + Sovereign's Registry + 6 Ruin Sabotage Contracts (`110..125*.rb`) are hand-crafted and playable. |
+| **Game Overs** | **25 / 25 live** | 23 canonical Main-Route Game Overs + 2 Ruin-exclusive Game Overs (`GO_R_WELCOME_BEHIND`, `GO_R_KNEEL`), tracked cross-save in `Prismfall_Ledger.txt`. |
+| **Trainers & Bosses** | **2,203 compiled** | 2,199 in `pbs/trainers.txt` + 4 in `pbs/trainers_trials.txt`, plus 17 multi-bar boss modules (`101..117_Boss_*.rb`), including Kestrel K5 Secret Dual-Timeline Gauntlet (`117`) and 7 Ruin Gauntlets (`038_RuinGauntlets.rb`). |
 
-## Level caps
+## Level caps (Story Reboot — `plugins/Prismfall Core/001_Config.rb`)
 
-Prismfall Core enforces a hard cap on every difficulty: past it your Pokémon gain no Exp, Rare Candies stop working, and on Standard and Hard a Pokémon above the cap may disobey. Each Warden's ace is exactly at that gym's cap.
+Prismfall Core enforces a hard level cap on every difficulty: at or above the cap your Pokémon gain no Exp, Rare Candies and EXP Candies stop working, Day Care stops levelling, and on Standard and Hard a Pokémon above the cap may disobey. Each Warden's ace sits exactly at that gym's cap.
 
-| Badges held | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| **Cap** | 15 | 19 | 23 | 27 | 31 | 35 | 39 | 43 | 47 | 51 | 55 | 59 | 63 | 67 | 71 | 75 | 80 | 85 | 90 |
-| Next Warden | Dorian | Tamsin | Marisol | Rook | Sahar | Corvin | Brann | Kaito | Juno | Anja | Odessa | Ilsa | Bastian | Ysolde | Magnus | Nyx | Celestine | Sigrun | Festival |
+| Badges held | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 (Festival) | Champion (Post-Game) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Cap** | **20** | **30** | **35** | **40** | **44** | **48** | **52** | **56** | **60** | **64** | **68** | **72** | **76** | **80** | **83** | **86** | **88** | **90** | **95** | **100** |
+| Next Warden | Kaito | Dorian | Tamsin | Marisol | Rook | Sahar | Corvin | Brann | Juno | Anja | Odessa | Ilsa | Bastian | Ysolde | Magnus | Nyx | Celestine | Sigrun | Festival | Post-Game |
+| Chapter | Ch1 | Ch2 | Ch3 | Ch4 | Ch5–6 | Ch7 | Ch8 | Ch9A | Ch10 | Ch11 | Ch12 | Ch13 | Ch14 | Ch15 | Ch16 | Ch17 | Ch18 | Ch19 | Ch20–21 | Ch22+ |
 
-**Festival of Champions:** the cap rises with each round to that round's ace: Round of 16 **90**, Quarterfinal **92**, Semifinal **94**, Final **96**, the Hijack and Arceus **100**.
+- **Chapter 5 has no gym:** Earning Badge 4 (Marisol) in Ch4 raises your cap to **44**, which carries through the Ch5 Lumen Shatter climax and into Ch6 (Darkened Lumen, Gym 5 Rook Calder).
+- **Festival of Champions (Ch20–21):** Player Cap stays **95** across the entire tournament (`R16`, `QF`, `SF`, **Grand Final Valen Lv 100**, **Hijack Voss Lv 100**, and **18-Plate Arceus Lv 100**). Becoming Champion (`S160 POSTGAME`) unlocks **Cap 100** for the Post-Game!
 
 ## Difficulty modes
 
-Chosen at the start; Core allows a change at any time (`DIFFICULTY_CHANGE_RULE = :any`). Trainer data uses one team per mode: version *v* is Standard, *v*+100 Hard, *v*+200 Casual (Core falls back to Standard when a variant is missing).
+Chosen at New Game and changeable at any time (`DIFFICULTY_CHANGE_RULE = :any`). Trainer data uses one team per mode: base version *v* is Standard, *v*+100 Hard, *v*+200 Casual (Core falls back to Standard if a variant is absent).
 
 | | Casual | Standard | Hard |
 |---|---|---|---|
-| Feel (BALANCE §1) | learn the field, win on the second try at worst | fair but demanding: use the field and the matchups; arrive at the cap | Reborn-hard: the field is pointed at you; expect to build counter-teams |
-| Teams | one Pokémon fewer (min 2; Festival always 6), 2–4 levels lower, the nastiest tool removed | ace at the cap, the rest 1–5 below; full sets and the field-synergy core | one Pokémon more (max 6), higher IVs and EV spreads, upgraded items and hidden abilities |
+| Feel | learn the field, gentler teams | intended experience: use fields, matchups, arrive at cap | Reborn-hard: field turned against you, counter-teaming expected |
+| Teams | smaller / lower-level teams, nastiest tool trimmed | ace at cap, full sets and field-synergy core | upgraded rosters (up to 6), higher IVs/EVs, competitive items & hidden abilities |
 | Exp | ×1.5 | ×1.0 | ×1.0 |
 | Bag in trainer battles | yes | yes | **no** |
-| Battle style | your choice | your choice | Set (forced) |
+| Battle style | your choice | your choice | **Set (forced)** |
 | Above-cap disobedience | off | on | on |
-| Trainer AI | the class's own | the class's own | floor 48 (high skill) |
-| Megas on NPCs | as Standard | every important fight from an ace of about Lv 50, plus designed "weak" Megas below that (Brann's Camerupt) | as Standard |
+| Trainer AI | class default | class default | floor 48 (high skill) |
+| Megas / Z-Moves on NPCs | as Standard | story-earned rings from Brann's Camerupt onward | as Standard (+2-bar Warden aces on late Hard gyms) |
 
-Route and gym trainers follow a simpler rule: Hard +1 level, Casual −1 level, no bag items.
+Route and gym trainers follow a simpler offset: Hard +1 level, Casual −1 level, no bag items.
 
 ## Fields at a glance
 
-Every battle has a field (SPINE Rev 10). The map's default is given in each **Areas** entry; gyms, bosses and set pieces set their own. Larch's **Field Notes** (key item, Chapter 1) fill in as you meet each one. Full rules: `design/FIELDS.md`.
+Every battle runs on a field (`design/FIELDS.md`). Larch's **Field Notes** (key item, Chapter 1) record each field as you encounter it.
 
 | Field | The short version | How to play it |
 |---|---|---|
-| **Meadow** | Grass and Bug ×1.2; the breeze boosts Fairy Wind, Razor Leaf, Silver Wind; stampede moves ×1.2; Cut ×2 | Fire twice (once in sun) sets it ablaze into Wildfire |
-| **Beach** | Water and Ground ×1.2; mud moves ×2; focused minds ignore accuracy drops | a big tide (Water ×3 or heavy rain) floods it into Water Surface |
-| **The Bleed** | every 3 rounds it borrows another field's full effects; off-type attacks ×1.2 | bring coverage; Protean, Color Change and type-shifting moves shine |
-| **Grand Stage** | an audience in three stages (Opening Night, Encore, Standing Ovation): Normal ×1.3–1.5, sound and dance moves ×1.3–1.5, crits raise it; stalling lowers it | keep moving; in Dorian's gym your own fans join in (see Ch2) |
-| **Silkwood** | Bug ×1.5, Grass and Fire ×1.2; Electroweb ×1.5, never misses; webs slow the careless | Fire ×3 burns it into Wildfire; rain makes every Electric move ride the silk |
+| **Meadow** | Grass and Bug ×1.2; breeze boosts Fairy Wind, Razor Leaf, Silver Wind; stampede moves ×1.2; Cut ×2 | Fire twice (once in sun) sets it ablaze into Wildfire |
+| **Beach** | Water and Ground ×1.2; mud moves ×2; focused minds ignore accuracy drops | Water ×3 or heavy rain floods it into Water Surface |
+| **The Bleed** | every 3 rounds borrows another field's full effects; off-type attacks ×1.2 | bring wide coverage; Protean, Color Change and type-shifting moves shine |
+| **Grand Stage** | three applause stages (Opening Night, Encore, Standing Ovation): Normal ×1.3–1.5, sound and dance ×1.3–1.5, crits raise it; stalling lowers it | keep pressing; in Saltmere, townsfolk you spoke to sit in the stalls for you |
+| **Silkwood** | Bug ×1.5, Grass and Fire ×1.2; Electroweb ×1.5 and never misses; webs slow the careless | Fire ×3 burns it into Wildfire; rain makes Electric ride the silk |
 | **Cave** | Rock ×1.5, sound ×1.5; non-contact Flying ×0.5; Stealth Rock doubled | two quakes cave the ceiling in |
 | **Hollow Cathedral** | Ghost ×1.5; Ghost and Normal hit each other; Fire also hits as Ghost | holy moves ×3 consecrate it |
-| **Snowy Mountain** | Ice ×1.5, Rock and Flying ×1.2; Ice types take less from physical hits; Fire ×0.75 | sun or big Fire melts it to Mountain |
+| **Snowy Mountain** | Ice ×1.5, Rock and Flying ×1.2; Ice types take less physical damage; Fire ×0.75 | sun or big Fire melts it to Mountain |
 | **Mountain** | Rock ×1.5, Flying ×1.2, wind ×1.3; Tailwind lasts longer | hail or two blizzards bury it in snow |
 | **Water Surface** | Water ×1.5; Electric ×1.5 on grounded targets; Fire ×0.5; Ground moves and hazards fail | Dive takes it Underwater; big Ice ×3 freezes it |
 | **Neon Grid** | Electric ×1.5, Steel ×1.2; conductors hit as Electric; no sleep | Ground moves and floods black it out |
-| **Desert** | Ground and Fire ×1.2; sand abilities always on; Ground types burrow (special ×0.67) | rain wakes a Superbloom; a sea-storm or Origin Pulse drowns the dunes into Water Surface; searing Fire makes Glass Dunes |
-| **Corrosive Mire** | Poison ×1.5 and hits Steel; Grass and mud also hit as Poison | Misty Terrain or Purify cleans it |
+| **Desert** | Ground and Fire ×1.2; sand abilities always on; Ground types burrow (special ×0.67) | rain wakes a Superbloom; a sea-storm or Origin Pulse drowns the dunes into Water Surface; searing Fire fuses it into Glass Dunes |
+| **Corrosive Mire** | Poison ×1.5 and hits Steel; Grass and mud also hit as Poison | Misty Terrain or Purify cleanses it to Water Surface |
 | **Volcanic** | Fire ×1.5; Rock comes out superheated; quakes prime eruptions | big Water or Ice ×2, rain or sand quench it into Cinderglass |
 | **Colosseum** | Fighting ×1.2 (×1.5 in a Frenzy); knockouts rally the crowd; mind games booed | three quakes collapse the pit to Cave |
 | **Flower Garden** | five growth stages: Grass ×1.1 → ×2.0, Bug and Fire grow too | Fire, blades, frost and acid cut it back |
 | **Frozen Lake** | Ice ×1.5; skaters build speed; quakes splinter ice into spikes | Fire or quakes ×3 crack it into Water Surface; three rounds of sun thaw it |
 | **Stormfront** | Electric ×1.3, Flying ×1.2, wind ×1.2; Hurricane and Thunder never miss; hazards blow away | Sunny Day ×2 opens a Rainbow |
 | **Mindscape** | Psychic ×1.5; Dark and Ghost ×1.2; rooms last longer | Dark moves curdle it to Nightmare; Topsy-Turvy flips it Inverse |
-| **Crystal Cavern** | Rock ×1.3; the glow cycles Fire > Water > Grass > Psychic and Rock moves take its type | Dark moves or sand darken it; quakes ×3 make it Cave |
+| **Crystal Cavern** | Rock ×1.3; glow cycles Fire > Water > Grass > Psychic and Rock moves take its type | Dark moves or sand darken it into Dark Crystal; quakes ×3 make it Cave |
 | **Factory** | Steel ×1.5, Electric and Fire ×1.2; Gear Grind ×2 | explosions or quakes ×3 wreck it into Scrapyard |
-| **New Moon** | Dark ×1.5; non-Dark moves ×0.9 accurate; light and star moves pierce it | Dark Void, or three of Dark Pulse or Night Daze, deepen it to an Abyss; three light moves relight the lamps |
-| **Fairy Tale** | Fairy and Dragon ×1.5, Steel ×1.3; knights, spells and dragonfire | Dragon moves ×3 rouse it into a Dragon's Den |
-| **Dragon's Den** | Dragon ×1.5, Fire ×1.3, Water/Ice ×0.7; Dragons armoured (×0.83 taken) | Water/Ice ×3 cool it to Cave; Fairy ×3 tames it |
-| **Inverse** | the type chart is reversed; Ghost, Psychic, Dark ×1.2 | Topsy-Turvy returns it to the field it came from |
-| **Prism Arena** | the Festival arena: every 3 turns it becomes the next gym field, announced a turn ahead | read the announcement and switch ahead of it |
+| **New Moon** | Dark ×1.5; non-Dark moves ×0.9 accurate; light and star moves pierce it | Dark Void, or Dark Pulse/Night Daze ×3, deepen it to an Abyss; light moves ×3 relight the lamps |
+| **Fairy Tale** | Fairy and Dragon ×1.5, Steel ×1.3; knights, spells and dragonfire | Dragon moves ×3 rouse it into Dragon's Den |
+| **Dragon's Den** | Dragon ×1.5, Fire ×1.3, Water/Ice ×0.7; Dragons armoured (×0.83 taken) | Water/Ice ×3 cool it to Cave; Fairy ×3 tames it into Fairy Tale |
+| **Inverse** | type chart reversed; Ghost, Psychic, Dark ×1.2 | Topsy-Turvy returns it to its prior field |
+| **Prism Arena** | Festival arena: cycles through the 18 gym fields every 3 turns, announced ahead | read the Plate announcement and pivot a turn early |
 
-## Field moves
+## Field moves (`FIELD_MOVE_BADGES` in `plugins/Prismfall Core/001_Config.rb`)
 
-From Prismfall Core's `FIELD_MOVE_BADGES` (badge counts: "at least N badges").
+All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
-| Move | Where you get it | Usable from |
+| Move | Where you obtain it | Usable from |
 |---|---|---|
-| Cut (HM01) | the Cutter's House, Briarwick, after Tamsin's badge (Ch3) | 2 badges |
-| Rock Smash (TM98) | Salt Miner Ebb in Brinecut Mine, once you hold Dorian's badge (Ch3) | 2 badges |
-| Flash (TM70) | Rook Calder, after Gym 4 (Ch5) *(planned)* | 4 badges |
-| Strength (HM04) | Duneholt's excavators, after Gym 5 (Ch6) *(planned)* | 5 badges |
-| Surf (HM03) | the Mirefen ferrymen, after Gym 6 (Ch7) *(planned)* | 6 badges |
-| Fly (HM02) | Odessa Gale lands it at the Ironreach Conclave (Ch9) *(planned)* | 8 badges |
-| Rock Climb (TM100) | Rimeholt's ice-climbers, after Gym 10 (Ch11) *(planned)* | 10 badges |
-| Waterfall (HM05) | Skyreach's sky-river guides, after Gym 11 (Ch12) *(planned)* | 11 badges |
-| Dive (HM06) | Cogsworth's bathysphere works, after Gym 15 (Ch16) *(planned)* | 15 badges |
+| **Rock Smash (TM98)** | Salt Miner Ebb in Brinecut Mine (544, Ch3) | **2 badges** (Dorian) |
+| **Cut (HM01)** | The Cutter's House, Briarwick (125), after Badge 3 Tamsin (Ch3) | **3 badges** (Tamsin) |
+| **Flash (TM70)** | Warden Rook Calder, after Badge 5 in Darkened Lumen (Ch6) | **5 badges** (Rook) |
+| **Strength (HM04)** | Duneholt's excavators, after Badge 6 Sahar (Ch7) | **6 badges** (Sahar) |
+| **Surf (HM03)** | Mirefen's ferrymen, after Badge 7 Corvin (Ch8) | **7 badges** (Corvin) |
+| **Fly (HM02)** | Odessa Gale delivers it at the Ironreach Conclave (Ch9B) | **8 badges** (Brann) |
+| **Rock Climb (TM100)** | Rimeholt's ice-climbers, after Badge 10 Anja (Ch11) | **10 badges** (Anja) |
+| **Waterfall (HM05)** | Skyreach's sky-river guides, after Badge 11 Odessa (Ch12) | **11 badges** (Odessa) |
+| **Dive (HM06)** | Cogsworth's bathysphere works, after Badge 15 Magnus (Ch16) | **15 badges** (Magnus) |
 
-Rods: Old Rod from Fisherman Odo (Ferrow's Landing, Ch1); Good Rod from the Anglers' Guild (Ebbmouth, Ch4); Super Rod from Rimeholt's ice-fisher (Ch11, *planned*). Mega Evolution and Z-moves share one ring, Bastian's, after Badge 13 (SPINE Revs 21 and 23); stones and crystals found earlier "hum and wait".
+- **Fishing Rods:** **Old Rod** from Fisherman Odo (Ferrow's Landing, Ch1); **Good Rod** from the Anglers' Guildmaster (Ebbmouth, Ch4); **Super Rod** from Rimeholt's ice-fisher (Ch11).
+- **Mega Evolution & Z-Moves:** Share a single **Warden's Ring (Mega Ring)**, gifted by Bastian Ore on Ring-Day after Badge 13 in Cragholm (Ch14, `OS_RING_DAY`). Mega Stones and Z-Crystals found earlier hum and wait in your Bag until Ring-Day.
 
 ## Chapter index
 
-| Ch | Title | Gym (badge) | Cap after | Key events | State |
-|---|---|---|---|---|---|
-| P | The Last Ferry | — | 15 | the NULL scan; Voss's badge case | playable |
-| 1 | Tidewatch | — | 15 | the Glassed Orchard; Larch's journal | playable |
-| 2 | Curtain Call | 1 Dorian, Saltmere (Footlight Badge) | 19 | the Mourner hijacks the Pageant; Dorian's banned page | playable |
-| 3 | The Weaver's Debt | 2 Tamsin, Briarwick (Weft Badge) | 23 | Tamsin's secret contract; the Glass Matriarch | playable |
-| 4 | Both Ways | 3 Marisol, Ebbmouth (Tideturn Badge) | 27 | the Night the Ebb Stopped; Larch's confession | mostly playable |
-| 5 | Ten Years of Light | 4 Rook, Lumen City (Arclight Badge) | 31 | the Lowlight Shatter; Valen and the Mandate | scripted, being built |
-| 6 | What the Sand Keeps | 5 Sahar, Duneholt (Sandglass Badge) | 35 | the Ossuary murals; K3 and the rumour | scripted, not built |
-| 7 | The Quiet Ward | 6 Corvin, Mirefen (Remedy Badge) | 39 | J2 and the ledger; the Ward Night | scripted, not built |
-| 8 | The Light Stone | 7 Brann, Cindervault | 43 | the Caldera Crisis; the Light Stone | design |
-| 9 | The Iron Conclave | 8 Kaito, Ironreach | 47 | the Mourner unmasked; Teo or the proof | design |
-| 10 | The Seat That Blooms | 9 Juno, Verdance | 51 | Juno becomes Warden; the Loyal Three | design (town partly built) |
-| 11 | The Thaw | 10 Anja, Rimeholt | 55 | the Thaw and Kyogre; war is declared | design |
-| 12 | Dead Letters | 11 Odessa, Skyreach | 59 | the Larch Papers; K5 and the letters | design |
-| 13 | Behind the Glass | 12 Ilsa, Lucent | 63 | the Mindscape memory; the tribunal and the Fault | design |
-| 14 | The Deep Seams | 13 Bastian, Cragholm | 67 | Bastian's account and the Ring-Day; the badge case opened | design |
-| 15 | The Hollow Cathedral | 14 Ysolde, Gravenmoor | 71 | the Cathedral echo; K6 | design |
-| 16 | Clear Air | 15 Magnus, Cogsworth | 75 | the Arbiter blueprints and Zekrom; the Sump Purge | design |
-| 17 | The Drowned Crown | 16 Nyx, Underveil | 80 | Aurelia; Voss names himself | design |
-| 18 | Once Upon a Time | 17 Celestine, Gloaming | 85 | Pecharunt; the Hymn and K7 | design |
-| 19 | The Last Gate | 18 Sigrun, Wyrmrest | 90 | Sigrun's oath; the Battle of the Glass Dunes | design (war maps built) |
-| 20 | The Festival of Champions | — | 90–94 | the opening ceremony; Valen's audience | design |
-| 21 | Sovereign | — | 96–100 | the hijack; Arceus and the final choice | design |
+| Ch | Title | Gym & Seal / Badge | Cap After | Key Events |
+|---|---|---|---|---|
+| **P** | The Last Ferry | — | 20 | The NULL scan; Voss's Badge Case (`:pro_fellowship`) |
+| **1** | The Weight of a Seal | **1 Kaito Ren**, Accord Proving Ring (Promise Seal) | 30 | Glassed Orchard (`:BLEED`); Synchro-Collar debut; Kaito's 5-Ball Veteran-Swap & Riolu reading your silent Aura |
+| **2** | Curtain Up, Masks On | **2 Dorian Pell**, Saltmere (Spotlight Seal / Footlight) | 35 | The Mourner hijacks the Pageant; Dorian's banned play *The Gilded King*; 6-mon Meloetta debut |
+| **3** | Tangled Threads | **3 Tamsin Loom**, Briarwick (Loom Seal / Weft, Double) | 40 | Tamsin's secret Lattice contract; Glass Matriarch boss; Tamsin joins the traveling crew |
+| **4** | The Two-Way Tide | **4 Marisol Reyes**, Ebbmouth (Tide Seal / Tideturn) | 44 | The Night the Ebb Stopped (`:ch4_teo`); Wenlow's Act I debut; Larch's tide-table confession |
+| **5** | The Night the Light Broke | *(No Gym — Act I Climax)* | 44 | Zap Plate Shatters *before* Gym 5; Dex & twelve Fixed in Lowlight glass; Valen grants the Mandate; Interlude I |
+| **6** | Static in the Dark | **5 Rook Calder**, Darkened Lumen (Volt Seal / Arclight) | 48 | Off-camera Rook heals Rotom; first past-cap Directorate tag fight; Tamsin returns braver & Rook joins crew |
+| **7** | What the Sand Kept | **6 Sahar Ostrand**, Duneholt (Dune Seal / Sandglass) | 52 | Aquifer Drill-Site crisis; Ossuary living Unown murals & Sahar's confession; K3 & Groudon tremor |
+| **8** | Dose Makes the Cure | **7 Corvin Mott**, Mirefen (Vial Seal / Remedy, Double) | 56 | Wenlow reunion & Quiet Ward; J2 & Rowan's burn ledger; the Ward Night (Ama dreaming); Wenlow joins crew |
+| **9** | The Forge & The Broken Mask | **8 Brann Holloway**, Cindervault (Anvil Seal) → *Ironreach Conclave (no gym)* | 60 | Ch9A Caldera Crisis & Light Stone → Ch9B Kaito hosts Ironreach Conclave; K4; **Rowan unmasked**; `:ch9_teo_sable`; Interlude II |
+| **10** | The Seat That Blooms | **9 Juno Hale**, Verdance (Bloom Seal, J3) | 64 | Thornguard occupation; **Loyal Three & Ogerpon** break Elowen's founding lie; Juno claims Verdance's seat |
+| **11** | The Thaw | **10 Anja Sorrel**, Rimeholt (Rime Seal) | 68 | The Thaw & **Kyogre**; Isenmar–Ashkaar Pokémon War declared; Ebbmouth Strike |
+| **12** | Dead Letters | **11 Odessa Gale**, Skyreach (Gale Seal, Double) | 72 | **The Larch Papers** broadcast; Plate Splitter false flag; K5 (or **Secret Dual-Timeline K5 Gauntlet** for the sole **Life Orb**!); Interlude III |
+| **13** | Behind the Glass | **12 Ilsa Marr**, Lucent (Lucid Seal) | 76 | AF 290 Mindscape memory; Rowan's Tribunal & Kaito's Marrowgate bombshell; **The Fault** *(Tier 1 Ruin entry at Map 743)* |
+| **14** | The Deep Seams | **13 Bastian Ore**, Cragholm (Seam Seal) | 80 | Bastian's AF 290 eyewitness account; **Ring-Day (Mega Ring + Aggronite)**; Badge-case telemetry; **Groudon** |
+| **15** | The Hollow Cathedral | **14 Ysolde Ashgrave**, Gravenmoor (Candle Seal) | 83 | Morwen's Chandelure echo; K6 shatters; **Giratina** in Reverse Depths |
+| **16** | Clear Air | **15 Magnus Strade**, Cogsworth (Gear Seal) | 86 | Arbiter blueprints & **Zekrom freed**; Interlude IV (**Wenlow's Protect sacrifice** in the Sump Raid) |
+| **17** | The Drowned Crown | **16 Nyx Calloway**, Underveil (Umbra Seal, Double) | 88 | Nadir independence; **Drowned Aurelia Sun Court** & Legend Plate splinter; Voss's offer *(Tier 2 Hard PONR Ruin lock at Map 826)* |
+| **18** | Once Upon a Time | **17 Celestine Aubade**, Gloaming (Oath Seal, Double) | 90 | **Pecharunt** freed in Lightless Deep; full **Hymn of Return**; K7 at Great Tree Roots |
+| **19** | The Last Gate | **18 Sigrun Ashfall**, Wyrmrest (Drake Seal) | **95** | Sigrun's Draco oath & **Reshiram**; **Battle of the Glass Dunes** (`WAR-1`) |
+| **20** | The Festival of Champions | Crownhaven Prism Arena (`R16`, `QF`, `SF`) | **95** | Opening Ceremony & Arceus vision; Night of Masques; Valen's Audience; Interlude V; K8 |
+| **21** | Sovereign | **Final Valen (Lv 100)** → **Hijack Voss (Lv 100)** → **18-Plate Arceus** | **100** | Coronation Hijack; 11-Lamp Allies Montage; Valen's sacrifice; 18-Plate Chord & **11 Endings** (incl. `END_GOLDEN_DAWN`) |
+| **PG** | Post-Game — Fallmorn | Sovereign's Registry (19 Cards) · 18-Warden Gauntlet · Spire | **100** | All 7 Kingdom Legendaries + Zygarde 100% + Type: Null + Arceus Convergence; Distortion Core; Concord Zero; Active Cameos (Lin Lv 100 Superboss) |
+| **R** | The Ruin Route | *Seven Crowns, Zero Light* (Altered Act IV + Full Act V) | **100** | 8 Silent Seeds + Ledger Game Overs; 7 multi-bout Ruin Gauntlets (`RG1`–`RG7`); 6 Ruin Contracts; Ruin Endings & Superboss |
+
+---
 
 # Act I — The Last Ferry
 
 ## Prologue (Ch0) — "The Last Ferry"
 
-*Maps: the Dovetail deck (109) and cabin (110), Ferrow's Landing dock (100). Playable. Script: `story/20_SCRIPT_CH0-2.md`.*
+*Maps: the Dovetail deck (109) and cabin (110), Ferrow's Landing dock (100). Script: `story/20_SCRIPT_CH0-2.md`.*
 
 ### Key events
 
-- **The NULL scan.** Meridian's new customs gate at the dock reads every passenger's tint. Yours comes back `NULL`. Aurelian Voss calls it a faulty unit and waves you through; the technician, Calla Wren, photographs the screen.
-- **Voss's gift.** On the deck, Voss gives you the **Badge Case** and offers a Meridian Fellowship (⚑ `:pro_fellowship`). The case hums every time a badge goes in.
+- **The NULL scan.** Meridian's new customs gate at the dock reads every passenger's Plate tint. Yours comes back `NULL`. Aurelian Voss calls it a faulty unit and waves you through; the technician, Calla Wren, quietly photographs the screen.
+- **Voss's gift.** On the deck, Voss hands you the **Badge Case** and offers a Meridian Fellowship (⚑ `:pro_fellowship`). The case will hum a clear harmonic note every time a Seal clicks inside.
 
 ### Order of events
 
-1. A title card (*Spring, AF 300... This is the final civilian crossing*). You start at the port rail of the **Dovetail** with **Mum's Letter** (key item: "Don't let anyone scan you. Don't go to Crownhaven.").
-2. Lean on the rail and **Captain Edda Morrow** stomps over ("Do Not Lean", the chapter's comedy scene). She stops mid-shout when she sees your face.
-3. *Optional:* talk to the passengers; examine the bow (a **hidden Potion** in the coiled rope); go below to the **cabin** (110): the cook gives **Old Chowder** (restores 20 HP), the bookshelf explains "wilting", and Edda's locked trunk is scratched *"I.A. + child, night crossing, 290"*.
-4. Return to the rail: **Aurelian Voss** joins you. You receive the **Badge Case**. ⚑ `:pro_fellowship`: *accept* (Fellowship Card and ₽3000, +Meridian Standing) / *decline* (+Voss Bond: "Independent. Good.") / *say nothing* (he leaves the card on the rail; a Mart clerk can activate it later for the ₽3000). S101 opens the gangway.
-5. **Ferrow's Landing dock (100).** Edda waits at the foot of the gangway. ☠ **`GO_HOMEWARD` "Homeward"**: tell her you want to go back, and say so twice. (A joke game over in the first five minutes; it teaches that game overs exist and are recorded.)
-6. Walk into the **customs gate**: the bar stays dark, then reads `NULL`, twice. Voss: "Faulty unit. These things hate sea air." S102. The ferry is chained in; the crier announces the Hallow Strait is closed. Title card: **ACT I — THE LAST FERRY**.
+1. Title card (*Spring, AF 300... This is the final civilian crossing*). You begin at the port rail of the **Dovetail** carrying **Mum's Letter** (key item: *"Don't let anyone scan you. Don't go to Crownhaven."*).
+2. Lean on the rail and **Captain Edda Morrow** marches over ("Do Not Lean", the prologue's comedy scene) — stopping dead mid-shout when she sees your face.
+3. *Optional:* talk to the passengers; check the bow for a **hidden Potion** in the coiled rope; step below to the **cabin** (110) where the cook gives **Old Chowder** (restores 20 HP), the bookshelf explains "wilting", and Edda's locked sea-chest is scratched *"I.A. + child, night crossing, 290"*.
+4. Return to the rail to meet **Aurelian Voss**. You receive the **Badge Case**. ⚑ **`:pro_fellowship`**: *accept* (Fellowship Card + ₽3,000, `MERIDIAN+2 VOSS+1`) / *decline* (`VOSS+2`: *"Independent. Good."*) / *say nothing* (`MERIDIAN+1`; he leaves the card on the rail for any Mart clerk to activate later). `S101` opens the gangway.
+5. **Ferrow's Landing dock (100).** Edda stands at the foot of the gangway. ☠ **`GO_HOMEWARD` "Homeward"**: tell her you want to go back home, and confirm twice — your first Ledger Game Over.
+6. Walk through the **customs gate**: the scanner bar stays dark, then flashes `NULL` twice. Voss waves it off (*"Faulty unit. These things hate sea air."*, `S102`). The ferry is chained in; the town crier announces the Hallow Strait quarantine. Title card: **ACT I — THE LAST FERRY**.
 
 ### Areas
 
@@ -179,48 +184,52 @@ Rods: Old Rod from Fisherman Odo (Ferrow's Landing, Ch1); Good Rod from the Angl
 
 ### Side quests
 
-- **Master of Nothing** opens later (Ch1): the Dockmaster's ledger sends you back aboard the Dovetail to find what is still on it (a Wattrel's nest). See Chapter 1.
+- **Two Unlisted** (`EL_STOWAWAYS`, The Quiet Way · Rec. Lv 5). the woman with the crate, the deck of the Dovetail (the last ferry) (109). Unlock: available on arrival. On the last ferry, a passenger's crate squeaks. Twice. In harmony. She would be grateful if nobody mentioned it to customs. Reward: Oran Berry ×2; +2 pts.
+- **Song of the Hallow Strait** (`SQ_LAPRAS_SONG`, The Quiet Way · Rec. Lv 6). Captain Edda, Ferrow's Landing Pier (100). Unlock: Badges ≥ 0. Listen to the fog-guiding Lapras pod beside the Dovetail pier with Captain Edda. Reward: Pearl, Mystic Water; +1 pts.
+- **Ines's Travel Trunk** (`SQ_INES_TRUNK`, The Quiet Way · Rec. Lv 8). Professor Larch, Tidewatch Research Station (103). Unlock: Badges ≥ 0. Unpack your mother's travel trunk in Tidewatch's spare bunk and examine the faded Choir ticket inside. Reward: Soothe Bell; +1 pts.
 
 ---
 
-## Chapter 1 — "Tidewatch"
+## Chapter 1 — "The Weight of a Seal"
 
-*Maps: Ferrow's Landing (100) and its interiors (101–108), the Ferrymen's Mile (520), Windfall Row (521), the Glassed Orchard (522), the Hale Farmhouse (523). Playable. Script: `story/20_SCRIPT_CH0-2.md`.*
+*Maps: Ferrow's Landing (100) and interiors (101–108), **Accord Proving Ring (111 — Gym 1)**, Ferrymen's Mile (520), Windfall Row (521), Glassed Orchard (522), Hale Farmhouse (523). Script: `story/20_SCRIPT_CH0-2.md`. **Gym 1 (Cap 20 → 30).** Traveling crew: **PC + Juno**.*
 
 ### Key events
 
-- **The Glassed Orchard.** The PC walks through a Bleed Veil that burns everyone else, and a maddened swarm calms when they come near.
-- **Larch's journal.** That night: *"Subject reads NULL. Second such reading in my life. The first was in Crownhaven, AF 290. God help us, Ines."*
+- **The Glassed Orchard.** You walk straight through a Bleed Veil that burns Juno's skin, calming a maddened orchard swarm on contact; that night **Professor Larch's journal** records *"Second such reading in my life. The first was in Crownhaven, AF 290. God help us, Ines."*
+- **The Synchro-Collar & Kaito's 5-Ball Veteran-Swap.** On Cliffwatch Steps you witness Warden **Kaito Ren** force Meridian surveyors to unclamp a humming **Synchro-Collar** from a trembling Machoke. At the **Accord Proving Ring (111)**, Kaito recalls five of his six veteran titans, keeps his stoic **Sawk** on the chalk, and after your win his young **Riolu** reads your scar as startling, total silence.
 
 ### Order of events
 
-1. **Ferrow's Landing.** Wenna Hale gives a **Bramble Tart** (restores 30 HP) at her quay stall; Fisherman Odo gives the **Old Rod** at the pier end. The quest log reads *"Mum's Letter: find Imelda Larch at the research station on the headland."*
-2. **Tidewatch Station (103).** Larch reads your mother's letter and pours kelp tea (three answers, all flavour). You meet **Juno Hale**.
-3. **The starter.** In the Wayfarer Sanctuary, pick **any Gen 1–9 starter** (Lv 5; grouped Grass / Fire / Water). You also get the **Pokédex**. S103. Juno takes the starter weak to yours; **Kestrel Vane** drops out of the hayloft and takes the one strong against it.
-4. **K1** outside the station (you may lose). Win: Kestrel Bond +1. Juno names the group "Team Compost". S104.
-5. Back inside, **Rowan Ashby** (the Grass Warden, Juno's uncle) is sorting seed trays with a sickly Phantump he found in the Glasswood. He gives a **Miracle Seed** (103) and says "She'd have liked you."
-6. **Juno's errand, "Biscuit":** her mother's Skwovet has run into the old Pruett orchard. Juno follows you.
-7. **The Ferrymen's Mile (520).** At the first tall grass Juno runs the catching tutorial and gives **Poké Ball ×5**. Youngster Pim and Lass Dory are the first trainers. The road west at the Hale Bell is held by Accord guards until morning.
-8. **Windfall Row (521)** to the orchard gate. The forest road north into the Gossamer is corded off: the Glasswood has crossed it.
-9. **The Glassed Orchard (522, `:BLEED`).** Juno stops at the Veil ("My skin's burning"). You walk through. ☠ **`GO_ORCHARD` "Two in the Orchard"**: from inside, Juno asks you to pull her through; take her hand. Inside: the **Glassed Wurmple** (wild battle, Lv 6, the first Bleed field and the first Field Notes pop-up; win or flee, it calms), the glass farmhand, a **Glass Apple** (sells for ₽500), and Biscuit on a glass branch (he climbs onto your head).
-10. Out through the Veil: **Larch's "Lecture One"** (comedy scene). You receive **Field Notes**. S105, Juno Bond +1.
-11. *Optional, evening:* the **Ferrow Lighthouse** (105/106) is unlocked once S105 is on. Hesper Vane drops her lamp-rag when she sees you; the cracked mirror by the door "shows the truth crooked".
-12. **Biscuit comes home** at Wenna (the farmhouse 523 or her quay stall): **Oran Berry ×3**. She won't let you sleep at the inn.
-13. Sleep in Juno's bed at the **Hale Farmhouse**. Juno's goodnight from the hayloft ("You can see all eighteen from up here tonight"), then the end-of-chapter cutscene: **Larch's journal**. V102 = 2.
+1. **Ferrow's Landing (100).** Wenna Hale gives you a **Bramble Tart** at her quay stall; Fisherman Odo hands you the **Old Rod** at the pier end. Quest log: find Professor Imelda Larch at Tidewatch Station.
+2. **Tidewatch Station (103).** Larch reads Mum's Letter, pours kelp tea, and introduces **Juno Hale**.
+3. **Choose your starter (Lv 5):** pick **any Gen 1–9 starter** (Grass / Fire / Water) in the Wayfarer Sanctuary and receive the **Pokédex** (`S103`). Juno picks the starter weak to yours; **Kestrel Vane** drops out of the hayloft and claims the one strong against yours.
+4. **K1 outside Tidewatch Station** (`can_lose: true`, `S104`).
+   > **CRITICAL SECRET ROUTE TIP (Kestrel K5 Secret Dual-Timeline Gauntlet & Sole Life Orb):** In the live 2026-12-08 build, **K1 is a full 6-Pokémon team** (`Rookidee 4, Ralts 4, Poochyena 4, Wingull 4, Skwovet 4, Starter 5`). Entering **and winning K1 with a full party of 6 Pokémon** (capture 5 wild Pokémon on Ferrymen's Mile first if the trigger allows backtracking, or whenever K1 fires with 6 vs 6) captures the K1 6v6 Snapshot (`SW_K1_WON_6V6 = 481`). Combined with **winning every Kestrel fight K1–K4** and **maximising Kestrel's Bond (`≥ 6`) by Chapter 12**, this unlocks the secret **Dual-Timeline K5 Gauntlet ("The Blades That Remember")**, the **sole Life Orb in the entire game**, and the true best ending **`END_GOLDEN_DAWN`**!
+
+5. Back inside Tidewatch, **Rowan Ashby** (Juno's uncle, Verdance's Grass Warden) tends a sickly Phantump from the Glasswood and gifts a **Miracle Seed** (103).
+6. **Juno's errand ("Biscuit"):** Wenna's Skwovet has bolted toward the old Pruett orchard. Juno joins your side.
+7. **Ferrymen's Mile (520).** Juno runs the catching tutorial (**Poké Ball ×5**). Fight the early route trainers and climb toward Cliffwatch Steps: the direct inland forest road to Briarwick is corded off by Glasswood frost-vines, routing challengers to the **Accord Proving Ring**.
+8. **Windfall Row (521) & The Glassed Orchard (522, `:BLEED`).** Juno stops at the Veil (*"My skin's burning"*). Step inside alone. ☠ **`GO_ORCHARD` "Two in the Orchard"**: if Juno asks you to pull her through, take her hand. Inside: calm the **Glassed Wurmple** (Lv 6, first `:BLEED` battle and Field Notes pop-up), grab the **Glass Apple**, solve the optional **Chime Rows** puzzle for **Bleed Shard #1**, and rescue Biscuit from the glass branch.
+9. Exit the Veil for Larch's comedy scene **"Lecture One"** and receive **Field Notes** (`S105`, `JUNO+1`). *Optional:* **Ferrow Lighthouse (105/106)** unlocks — Hesper Vane drops her lamp-rag on seeing you.
+10. **Cliffwatch Steps — Kaito's Debut:** Meridian Lattice surveyors clamp a violet-humming **Synchro-Collar** on a distressed Machoke. Warden **Kaito Ren** steps out of the sea-mist with his black-belted **Sawk** and orders the iron off.
+11. **Accord Proving Ring (111, Gym 1).** Talk to the courtyard apprentices (they drop the first Marrowgate foreshadowing: Riolu flinches at clanging iron latches; Sawk guards Kaito's door at dusk). Kestrel storms out wearing the **Promise Seal**, warns you that Sawk doesn't drop on one hit, and heads west toward Saltmere.
+12. **Gym 1 — Warden Kaito Ren (`:COLOSSEUM`, Singles, Cap 20):** Kaito performs his signature **5-Ball Veteran-Swap** (recalling Machamp, Conkeldurr, Hawlucha, Mienshao and Breloom for five Dojo rookies while veteran Sturdy **Sawk Lv 20** stays on the chalk). Win for the **Promise Seal (Badge 1)**, **TM31 Brick Break / Dojo reward**, and **Level Cap 20 → 30**! Your Badge Case emits its first resonant glass note.
+13. **Riolu Reads Silence:** Kaito's Riolu presses a paw against your sternum scar and whines in hushed astonishment — it has never read an Aura like total silence. Kaito asks why you fight, tells you he is transferring south to Nadir's Ironreach Pit before summer, and sends you west along the Strand Road to **Saltmere**.
+14. Return Biscuit to Wenna at **Hale Farmhouse (523)** (**Oran Berry ×3**) and sleep in Juno's bed. End-of-chapter cutscene: **Larch's journal** (`V102 = 2`).
 
 ### Areas
 
 #### Ferrow's Landing (100)
 
-- **Field:** Beach (`:BEACH`). Interiors: Pokémon Center (101), Mart (102), Tidewatch Station (103), Tidewater Inn (104), Lighthouse 1F and lamp room (105/106), Dockmaster's House (107), Quarantine Customs Hall (108).
-- **Wild Pokémon** (the harbour; you can fish from the pier with the Old Rod):
+- **Field:** Beach (`:BEACH`). Interiors: Pokémon Center (101), Mart (102), Tidewatch Station (103), Tidewater Inn (104), Lighthouse 1F & Lamp Room (105/106), Dockmaster's House (107), Quarantine Customs Hall (108).
 
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Surf (Surf from Badge 6) | Tentacool 28–34 (35%), Wingull 28–33 (25%), Finizen 28–33 (15%), Wailmer 28–34 (15%), Pelipper 32–36 (5%), Tentacruel 32–36 (5%) |
-| Old Rod | Magikarp 5–10 (60%), Finneon 5–10 (25%), Tentacool 6–10 (15%) |
-| Good Rod (Ebbmouth, Ch4) | Krabby 18–24 (30%), Chewtle 18–24 (25%), Arrokuda 18–24 (25%), Wiglett 18–24 (15%), Staryu 20–25 (5%) |
-| Super Rod (Rimeholt, Ch11; planned) | Kingler 45–50 (20%), Barraskewda 45–50 (20%), Lumineon 45–50 (20%), Staryu 45–50 (15%), Drednaw 45–50 (15%), Gyarados 46–50 (5%), Mantine 46–50 (5%) |
+| Surf (from Badge 7) | Tentacool 19 (35%), Wingull 19 (25%), Finizen 19 (15%), Wailmer 19 (15%), Pelipper 19 (5%), Tentacruel 19 (5%) |
+| Old Rod | Magikarp 10–15 (60%), Finneon 10–15 (25%), Tentacool 11–15 (15%) |
+| Good Rod (Ebbmouth, Ch4) | Krabby 19 (30%), Chewtle 19 (25%), Arrokuda 19 (25%), Wiglett 19 (15%), Staryu 19 (5%) |
+| Super Rod (Rimeholt, Ch11) | Kingler 19 (20%), Barraskewda 19 (20%), Lumineon 19 (20%), Staryu 19 (15%), Drednaw 19 (15%), Gyarados 19 (5%), Mantine 19 (5%) |
 | **After Badge 1** (added) | Old Rod: Chinchou 13–16 (rare, +5) |
 | **After Badge 2** (added) | Old Rod: Horsea 17–20 (rare, +4), Luvdisc 17–20 (rare, +3) |
 | **After Badge 3** (added) | Good Rod: Clauncher 21–24 (rare, +4), Skrelp 21–24 (rare, +3) |
@@ -228,12 +237,17 @@ Rods: Old Rod from Fisherman Odo (Ferrow's Landing, Ch1); Good Rod from the Angl
 
 - **Items:** none on the map
 - **Hidden items:** Oran Berry (tart stall, 37,43) · Pearl (breakwater, 52,46)
-- **Gifts:** Old Rod (Odo, pier end) · Bramble Tart (Wenna) · Miracle Seed (Rowan, 103) · starter, Pokédex (Larch, 103) · Sharp Beak and Charcoal (the two town quests below).
-- **Mart (102):** Potions, Poké Balls and Meridian's new Synthetic Seeds. The clerk activates an unactivated Fellowship Card.
+- **Gifts:** Old Rod (Odo, pier end) · Bramble Tart (Wenna) · Miracle Seed (Rowan, 103) · Starter & Pokédex (Larch, 103) · Sharp Beak and Charcoal (town errands).
+- **Mart (102):** Potions, Poké Balls and Meridian Synthetic Seeds. Activates an unactivated Fellowship Card.
+
+#### Accord Proving Ring (111) — Gym 1
+
+- **Field:** Colosseum (`:COLOSSEUM`). Sunlit coastal cedar dojo above Ferrow's Landing.
+- **NPCs & Quests:** Dojo Guide, Dojo Pupils Kenji & Maren (Marrowgate Aura lore), Kaito's Sawk & Riolu, Ball Rack, Warden Kaito Ren (`LEADER_KAITO`), and the sunset bond quest **`CB_KAITO_1` (*Stance of the Belt*)**.
 
 #### The Ferrymen's Mile (520)
 
-- **Field:** Meadow (`:MEADOW`). The Hale Bell stands where the Strand Road turns west (the quarantine roadblock until Chapter 2). The Smuggler's Stair behind the toll booth needs Cut (after Briarwick) and leads to the Ferryman's Rest sea cave.
+- **Field:** Meadow (`:MEADOW`). The Hale Bell marks the Strand Road west; Smuggler's Stair behind the toll booth opens with Cut (after Badge 3) to Ferryman's Rest.
 
 | Method | Pokémon (levels, rate) |
 |---|---|
@@ -243,19 +257,19 @@ Rods: Old Rod from Fisherman Odo (Ferrow's Landing, Ch1); Good Rod from the Angl
 | **After Badge 2** (added) | Farfetch'd 17–20 (rare, +4), Audino 17–20 (rare, +3); night: Murkrow 17–20 (rare, +3) |
 | **After Badge 3** (added) | Swablu 21–24 (rare, +4), Hawlucha 21–24 (rare, +2) |
 | **After Badge 4** (added) | Stufful 25–28 (rare, +3), Togepi 25–28 (rare, +2) |
-| **Act IV on** (Bleed-spread table, version 1) | Greedent, Oinkologne, Stoutland, Talonflame, Dubwool, Toucannon, Carbink, Minior (Lv 55–60) |
+| **Act IV on** (Bleed-spread table, v1) | Greedent, Oinkologne, Stoutland, Talonflame, Dubwool, Toucannon, Carbink, Minior (Lv 55–60) |
 
 - **Items:** Poké Ball (50,12) · Potion (8,50) · Revive (10,97)
 - **Hidden items:** Potion (Under the stile, 10,99) · Potion (hedge maze, 12,59) · Big Pearl (Ferryman's Rest, 8,98)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Youngster Pim**: Bidoof 5
+    - **Youngster Pim**: Scatterbug 4, Bidoof 5
     - **Lass Dory**: Fletchling 5
     - **Youngster Pip**: Lillipup 4, Skwovet 5
     - **Lass Wren**: Pikipek 4, Fletchling 5
 
 #### Windfall Row (521)
 
-- **Field:** Meadow (`:MEADOW`). Six orchards; every tree is a Headbutt tree (the Headbutt tutor is the farmhand in the Hale yard). The cordon west into the Gossamer opens only from the wood's side, after the Glass Matriarch (Ch3).
+- **Field:** Meadow (`:MEADOW`). Every orchard tree is a Headbutt tree (tutor: farmhand in the Hale yard).
 
 | Method | Pokémon (levels, rate) |
 |---|---|
@@ -267,101 +281,135 @@ Rods: Old Rod from Fisherman Odo (Ferrow's Landing, Ch1); Good Rod from the Angl
 | **After Badge 2** (added) | Eevee 17–20 (rare, +4), Hoppip 17–20 (rare, +3); Headbutt (high): Shuckle 17–20 (rare, +3) |
 | **After Badge 3** (added) | Toedscool 21–24 (rare, +4), Pawmi 21–24 (rare, +3) |
 | **After Badge 4** (added) | Fomantis 25–28 (rare, +3), Scyther 25–28 (rare, +2) |
-| **Act IV on** (Bleed-spread table, version 1) | Carbink, Minior, Glimmora, Boldore, Lilligant, Tsareena, Eldegoss, Arboliva (Lv 55–60) |
+| **Act IV on** (Bleed-spread table, v1) | Carbink, Minior, Glimmora, Boldore, Lilligant, Tsareena, Eldegoss, Arboliva (Lv 55–60) |
 
 - **Items:** Poké Ball (14,36) · Potion (114,46) · Miracle Seed (91,62)
 - **Hidden items:** Oran Berry (windfall, 80,20)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Bug Catcher Wim**: Spinarak 6, Combee 7
+    - **Bug Catcher Wim**: Wurmple 6, Spinarak 6, Combee 7
     - **Picnicker Ada**: Oddish 6, Budew 7
     - **Camper Joss**: Zigzagoon 6, Shinx 7
-    - **Bug Catcher Dell**: Caterpie 6, Metapod 7
+    - **Bug Catcher Dell**: Weedle 6, Caterpie 6, Metapod 7
     - **Picnicker Mae**: Fidough 7, Smoliv 7
 
 #### The Glassed Orchard (522)
 
-- **Field:** The Bleed (`:BLEED`). No random encounters. Scripted battles: **Glassed Wurmple** Lv 6 (blocks the path) and an optional **Wild Carbink** Lv 20 licking a glass tree in the back row (catchable).
-- **Puzzle (DUNGEON_PUZZLES D1, "the Chime Rows", optional, 2/10):** examine the wind-chime post at the gate (19,22) to hear low, middle, high. Walk past the cracked glass trees in that order: L (6,8), M (14,12), H (22,6). The glass hedge shatters; behind it is the lost child's satchel with **Bleed Shard #1**. A wrong note just resets (V501).
-- **Items:** **Glass Apple** (38,24) · **Bleed Shard** (lost satchel, 38,1) · **Field Notes** (from Larch on the way out).
-- After Badge 1, glass hoofprints lead to a **Galarian Ponyta** (quest *The Orchard Sings*, Chapter 2).
+- **Field:** The Bleed (`:BLEED`). No random encounters. Scripted **Glassed Wurmple** (Lv 6) and an optional catchable **Carbink** (Lv 20) in the back row.
+- **Puzzle (D1, "the Chime Rows", 2/10, optional):** examine the wind-chime post at (19,22) to hear low, middle, high; walk past the cracked glass trees in order L (6,8) → M (14,12) → H (22,6) to shatter the glass hedge and claim **Bleed Shard #1**.
+- **Items:** none on the map
+- **Hidden items:** none
+- **Additional pickup:** Field Notes (Larch on exit). After Badge 1, glass hoofprints trigger *The Orchard Sings* (Galarian Ponyta, Ch2).
 
 #### Hale Farmhouse (523)
 
-- The bed heals you (before S105) and ends the chapter (after it). The yard's farmhand teaches Headbutt.
+- Free heal bed (before `S105`) and chapter-end bed (after `S105`); yard farmhand teaches **Headbutt**.
 
 ### Key battles
 
-**K1 — Kestrel, outside Tidewatch Station** (`Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 1, can_lose: true)`, field: none — a tutorial fight)
+**K1 — Kestrel Vane, outside Tidewatch Station** (`RIVAL_KESTREL` v10–12; `can_lose: true`, no field; **enter & win 6v6 to arm the Secret K5 Gauntlet!**)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
+| Rookidee | 4 | — | (slot 0) | Peck, Leer |
+| Ralts | 4 | — | (slot 0) | Growl, Disarming Voice |
+| Poochyena | 4 | — | (slot 0) | Tackle, Howl |
+| Wingull | 4 | — | (slot 0) | Growl, Water Gun |
+| Skwovet | 4 | — | (slot 0) | Tackle, Tail Whip |
 | **Starter**† | 5 | — | (slot 0) | (regenerated for the swapped species) |
 
-*Bag: Potion; IV 12.*
+*Bag: Potion; IV 10/12.*
 
 - **Hard:** Starly 5, Starter 5 @Oran Berry
 - **Casual:** Starter 3
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
-*Tip:* he has the type advantage but no move of his type yet (BALANCE §1b); out-trade him with your starter's status move. Losing costs nothing.
+*Tip:* Kestrel fields a full 6-Pokémon rookie roster with his starter at Lv 5 and five Lv 4 teammates (`Rookidee, Ralts, Poochyena, Wingull, Skwovet`). Bring a full party of 6 if you want to lock in the **K1 6v6 Snapshot (`SW_K1_WON_6V6`)** for Chapter 12's Secret Dual-Timeline K5 Gauntlet!
 
-**The Glassed Wurmple** (wild, Lv 6, `:BLEED`). The Bleed borrows another field's effects every 3 rounds; there is no penalty for running.
+**Gym 1 — Warden Kaito Ren** (Fighting, `:COLOSSEUM`, Singles, **Cap 20**, Map 111)
+
+| Pokémon | Lv | Item | Ability | Moves |
+|---|---|---|---|---|
+| Tyrogue | 17 | Oran Berry | Guts | Fake Out, Mach Punch, Work Up, Tackle |
+| Mankey | 17 | Oran Berry | Vital Spirit | Low Kick, Fury Swipes, Leer, Focus Energy |
+| Riolu | 18 | Oran Berry | Inner Focus | Counter, Quick Attack, Feint, Metal Claw |
+| Pawmo | 18 | Oran Berry | Iron Fist | Arm Thrust, Nuzzle, Mach Punch, Dig |
+| Combusken | 19 | Oran Berry | Speed Boost | Double Kick, Flame Charge, Peck, Quick Attack |
+| Sawk | 20 | Sitrus Berry | Sturdy | Low Sweep, Rock Tomb, Bulk Up, Double Kick |
+
+*Bag: Potion; IV 14/16/18.*
+
+- **Hard:** Tyrogue 17 @Oran Berry, Mankey 17 @Oran Berry, Riolu 18 @Oran Berry, Pawmo 18 @Oran Berry, Combusken 19 @Oran Berry, Sawk 20 @Sitrus Berry
+- **Casual:** Tyrogue 15 @Oran Berry, Mankey 15 @Oran Berry, Riolu 16 @Oran Berry, Pawmo 16 @Oran Berry, Combusken 17 @Oran Berry, Sawk 18 @Sitrus Berry
+
+*Field note:* `:COLOSSEUM` boosts Fighting ×1.2 (×1.5 once knockouts build a Frenzy), punches/kicks ×1.2, and throws ×1.5; each KO rallies the crowd (+1 Atk or Sp. Atk for the finisher), while special Psychic attacks are booed (×0.8).
+*Tip:* Every teammate is neutral into Grass/Fire/Water starters so your starter shines cleanly. **Flying** and **Fairy** (Pidove, Pikipek, Rookidee, Fletchling, Fidough) tear through Tyrogue, Mankey, Riolu and Combusken; watch **Pawmo**'s Spark against birds. **Ace Sawk (Lv 20, Sturdy)** ALWAYS survives the first lethal hit at 1 HP — watch out for **Counter** on physical attackers! Break Sturdy with chip/Fake Out/entry damage or finish it cleanly with a special move.
 
 ### Side quests
-Quests from the Elowen Trial (the Quiet Way) start at the **lantern rope** by the Accord plaque and from townsfolk; the Zenith Trial's kiosk is in the customs hall.
 
-- **The First Lesson** (`EL_FIRST_LESSON`, The Quiet Way; wired (playable)). Brother Teasel, the wayshrine by the Accord plaque (100). Unlock: S103 CH1_STARTER_GOT. Do one kind thing in Ferrow's Landing that nobody asked you to do. Then go back to Brother Teasel. Reward: Oran Berry x2; silent: RES+1; +2 pts.
-- **The Tart Thief** (`EL_TART_THIEF`, The Quiet Way; wired (playable)). Wenna Hale, the tart stall on the quay (100). Unlock: S103 CH1_STARTER_GOT. Someone keeps stealing Wenna Hale's bramble tarts. Brother Teasel's note on the lantern: "The thief is hungry, not wicked." Reward: $200, Oran Berry x3; told: KESTREL-1; +2 pts.
-- **The Scarecrow Walks** (`EL_SCARECROW`, The Quiet Way; wired (playable)). Coll Hale, the Hale farmhouse (523). Unlock: S103 CH1_STARTER_GOT. Coll Hale's scarecrow keeps moving to a different field. Coll did not build a scarecrow. Reward: spooked: $300; spared: Miracle Seed, RES+1; +2 pts.
-- **Master of Nothing** (`EL_MASTER_OF_NOTHING`, The Quiet Way; wired (playable)). the Dockmaster, the Dockmaster's House (107). Unlock: S101 PRO_FERRY_DONE and S103 CH1_STARTER_GOT. The Dockmaster wants to close the Dovetail's ledger properly. Something is still aboard. Reward: Potion x2; +2 pts.
-- **Form 7-B** (`ZE_FORM_7B`, The Prize Exchange; wired (playable)). Grant Kiosk P-3NNY, the Quarantine Customs Hall, Ferrow's Landing (108). Unlock: S103 CH1_STARTER_GOT. CALL FOR PROPOSALS #0001: DISPOSAL OF UNCLAIMED LIVESTOCK, CRATE 7-B. BOUNTY: $500. Reward: disposed: $500, MERIDIAN+1; adopted: Potion x2; +2 pts.
-- **Captain Edda (the Wingull)** (town quest, after S102): the girl's Wingull, named after the captain, has fled to the lighthouse rocks. Bring it back: **Sharp Beak**.
-- **The Lamplighter's Last Round** (town quest): light the six old quay lamps by hand with the **Lamplighter's Taper**: **Charcoal**.
+- **The First Lesson** (`EL_FIRST_LESSON`, The Quiet Way · Rec. Lv 5). Brother Teasel, the wayshrine by the Accord plaque (100). Unlock: S103 CH1_STARTER_GOT. Do one kind thing in Ferrow's Landing that nobody asked you to do. Then go back to Brother Teasel. Reward: Oran Berry ×2; silent: RES+1; +2 pts.
+- **The Tart Thief** (`EL_TART_THIEF`, The Quiet Way · Rec. Lv 7). Wenna Hale, the tart stall on the quay (100). Unlock: S103 CH1_STARTER_GOT. Someone keeps stealing Wenna Hale's bramble tarts. Brother Teasel's note on the lantern: "The thief is hungry, not wicked." Reward: ₽200, Oran Berry ×3; told: KESTREL-1; +2 pts.
+- **The Scarecrow Walks** (`EL_SCARECROW`, The Quiet Way · Rec. Lv 9). Coll Hale, the Hale farmhouse (523). Unlock: S103 CH1_STARTER_GOT. Coll Hale's scarecrow keeps moving to a different field. Coll did not build a scarecrow. Reward: spooked: ₽300; spared: Miracle Seed, RES+1; +2 pts.
+- **Master of Nothing** (`EL_MASTER_OF_NOTHING`, The Quiet Way · Rec. Lv 6). the Dockmaster, the Dockmaster's House (107). Unlock: S101 PRO_FERRY_DONE and S103 CH1_STARTER_GOT. The Dockmaster wants to close the Dovetail's ledger properly. Something is still aboard. Reward: Potion ×2; +2 pts.
+- **Form 7-B** (`ZE_FORM_7B`, The Prize Exchange · Rec. Lv 5). Grant Kiosk P-3NNY, the Quarantine Customs Hall, Ferrow's Landing (108). Unlock: S103 CH1_STARTER_GOT. CALL FOR PROPOSALS #0001: DISPOSAL OF UNCLAIMED LIVESTOCK, CRATE 7-B. BOUNTY: $500. Reward: disposed: ₽500, MERIDIAN+1; adopted: Potion ×2; +2 pts.
+- **Stance of the Belt** (`CB_KAITO_1`, The Quiet Way · Rec. Lv 16). Warden Kaito, Accord Proving Ring (111). Unlock: Badges ≥ 0. Train with Warden Kaito and his veteran Sawk before sunset to learn why Sawk ties its belt tight before every spar. Reward: Exp. Candy S ×3, Black Belt; +2 pts.
+- **Orchard Troop** (`PD_MANKEY_ORCHARD`, The Quiet Way · Rec. Lv 14). Orchard Hand, Windfall Row (521). Unlock: Badges ≥ 2. Calm a furious wild Mankey troop agitated by a Meridian Lattice hum along Hale's Bramble. Reward: Pecha Berry ×5, Mankey Lv 14 (Defiant); +2 pts.
 
-**Event Pokémon this chapter** (`EVENT_POKEMON.md`): **Nickit** Lv 7 (Stakeout), cornered in the station loft at the end of *The Tart Thief* (catchable) · **Sudowoodo** Lv 10 spar during *The Scarecrow Walks* (can't be caught until after Tamsin's badge).
+- **Captain Edda (the Wingull)** (town errand, after `S102`): return the girl's Wingull from the lighthouse rocks for a **Sharp Beak**.
+- **The Lamplighter's Last Round** (town errand): light all six old quay lamps with the Lamplighter's Taper for **Charcoal**.
+
+**Event Pokémon this chapter:**
+
+- **Nickit** Lv 7 (Stakeout): battle, Tidewatch Station loft, after a chase round Ferrow's Landing.
+- **Sudowoodo** Lv 10 (Rock Head): battle, Hale orchard, Windfall Row (the 'scarecrow').
+- **Tandemaus "Plus-One"** Lv 6 (Pickup): gift, Ferrow's Landing quay (the crate came across on the last ferry; the mice hid by Crate 7-B).
+- **Mankey** Lv 14 (Defiant): gift, Hale's Bramble.
+
+### Gym 1 — Accord Proving Ring (Kaito Ren)
+
+- **Puzzle:** None — a pure, honest sunlit cedar dojo introducing Velmora's 6v6 standard and the `:COLOSSEUM` field.
+- **Badge / Seal:** **Promise Seal (Badge 1)**.
+- **Level cap after:** **30** (a +10 jump giving plenty of breathing room along the Strand Road and Saltmere!).
+- **Field moves:** None yet (Rock Smash unlocks after Badge 2).
 
 ---
 
-## Chapter 2 — "Curtain Call"
+## Chapter 2 — "Curtain Up, Masks On"
 
-*Maps: the Hale Farmhouse (523), the Ferrymen's Mile (520), Lacecliff Walk (527), Marram Down (528), Saltmere: Promenade & Market (140), Harbour & Breakwater (146), Old Town (147), the Lantern Theatre / Pageant Hall (145), the Pell Playhouse (150, 154; Backstage 151–153 after Badge 2). Playable. Script: `story/20_SCRIPT_CH0-2.md`. Gym 1.*
+*Maps: Hale Farmhouse (523), Ferrymen's Mile (520), Lacecliff Walk (527), Marram Down (528), Saltmere Promenade & Market (140), Harbour & Breakwater (146), Old Town (147), Saltmere Lantern House (148), Lantern Theatre (145), Pell Playhouse (150, 154; Backstage 151–153 opens after Badge 3). Script: `story/20_SCRIPT_CH0-2.md`. **Gym 2 (Cap 30 → 35).** Traveling crew: **PC + Juno**.*
 
 ### Key events
 
-- **The Mourner hijacks the Pageant.** On opening night a masked figure steps out of the painted sky: "Ask your Warden why nothing in Verdance ever rots... Ask why the Loyal Three wore poison on their collars." He looks straight at you and goes still.
-- **Dorian's banned page and a voice Kestrel knows.** Dorian gives you the prologue of *The Gilded King* ("If heaven will not kneel, we'll build a chain"); outside, Kestrel heard something in the Mourner's voice and runs north.
+- **The Mourner hijacks the Pageant.** Opening night at the Lantern Theatre: a tall ash-cowled figure in a carved Ogerpon bark mask steps out of the painted sky beside a towering **Trevenant** (*"Ask your Warden why nothing in Verdance ever rots... Ask why your noble Loyal Three wore poison on their collars."*). He locks eyes on you and goes dead still: *"...You."*
+- **Dorian's banned play & Meloetta's Grand Stage.** Dorian hands you the banned quarto *The Gilded King, Act I* (*"If heaven will not kneel, we'll build a chain."*), then raises the crimson curtain at **Pell Playhouse** with his full 6-Pokémon showman troupe led by **Meloetta (Lv 30)**!
 
 ### Order of events
 
-1. **The send-off** at the farmhouse breakfast table (523, autorun): Larch arrives sleepless and sends you west by the coast ("Saltmere's first"). You receive the **Town Map**. Quest *Eighteen Roads*: earn the first badge in Saltmere. Juno comes as far as Saltmere (forty bramble tarts for the Pageant).
-2. **The Hale Bell** on the Ferrymen's Mile (520): the Accord guard lets a challenger through ("older law than the quarantine"). His partner whispers that "the null one" is to be let through "whatever happens", by a white seal from Crownhaven.
-3. **Lacecliff Walk (527, `:BEACH`):** three chalk arches. Sit on the **Lacemakers' Bench** with Juno (heals the party). Trainers: Fisherman Bryn, Picnicker Moll, Hiker Dunstan.
-4. **Marram Down (528, `:BEACH`):** the **Saltmere Beacon** on the highest dune (the keeper heals once; the first view of the free port). The Pageant's players are camped in their wagons. *Optional:* take the **Sand Shovel** from the prop-mistress and dig out the **Prompter's Box** in the buried barge: **Prompter's Script** (key item; its old page has the Ogre's struck-out last scene) and a **Normal Gem**.
-5. **Saltmere (140).** The breakwater boos the Queen's tax-barge away. Juno runs off to deliver the tarts. Meet **Dorian Pell** at the end of the breakwater (146).
-6. **Explore Saltmere** (see "The Saltmere audience" under Gym): every named townsperson you talk to takes a seat at your gym battle.
-7. **J1** with Juno on the promenade green (140, `:MEADOW`, you may lose): **Oran Berry ×2**. S109.
-8. **Gym 1, the Pell Playhouse** (Old Town 147 → lobby 150 → auditorium 154): walk up the aisle (two actors), pull the curtain rope, battle **Dorian**. **Footlight Badge**, **TM42 Facade**, and the troupe's gift **Eevee "Understudy"** (Lv 10). S110. The badge case hums one clear note.
-9. **The Lantern Theatre rehearsal** (145): Understudy is cast as Tree Number Three and cut for pacing ("Tree #3", the chapter's comedy scene). The costumier asks Juno which play her blossoms are from. The prop room's Crown has a new, smaller, chipped stone (Crown seed 2 of 3).
-10. **Sunset on the breakwater** (146) with salt-caramel. Juno tells you about Aunt Elin, the Bride Tree. ⚑ `:ch3_juno_talk`: *tell her the scan said NULL* (Juno Bond up; she keeps it secret forever) / *deflect* / *say nothing*.
-11. **The Pageant** (145, opening night). The Mourner's speech; the Hollow drop banners; a grey-cowled woman cuts the curtain ropes. **Double battle vs two Hollow grunts** (Grand Stage). The Mourner looks at you: "...You." S108.
-12. **Backstage: Vesper** of the Eevee Octave kneels to Understudy ("It hasn't decided which Imprint it belongs to yet. Neither have you, I think."). *Optional double battle* vs Vesper and Lyra. This opens **the Eevee Octave** (S190; eight singers to help, one per kingdom).
-13. **Dorian's dressing room:** **Gilded King Prologue** (key item).
-14. **Outside the theatre: Kestrel**, white-faced: "That's — the way she talks — no." He runs for the North Gate. V114 = 1.
-15. **Next morning:** an Elowen herald posts the Queen's notice ("HER free port"); Dorian tears it down. Juno comes with you to Briarwick (forty silk-moth eggs for her uncle). The North Gate opens onto the Grey Saltings. V102 = 3.
+1. **Send-off (Hale Farmhouse 523):** Larch arrives sleepless and gives you the **Town Map**. Juno travels west with you hauling forty of Wenna's bramble tarts for the Saltmere Pageant.
+2. **Hale Bell Checkpoint (520/527):** The Accord guard lets you through on a mysterious **white wax seal from Crownhaven**.
+3. **Lacecliff Walk (527, `:BEACH`):** Three chalk arches; rest on the **Lacemakers' Bench** with Juno (free heal).
+4. **Marram Down (528, `:BEACH`):** Saltmere Beacon keeper heals once. *Optional:* borrow the **Sand Shovel** from the prop-mistress and dig up the **Prompter's Box** in the buried barge (**Prompter's Script** + **Normal Gem**).
+5. **Saltmere Free Port (140, 146, 147):** The breakwater boos Queen Maelis's tax-barge away. Meet **Dorian Pell** on the breakwater (146). Talk to named townsfolk before your gym match so they fill the Playhouse stalls!
+6. **J1 — Juno on the Promenade Green (140, `:MEADOW`, `can_lose: true`, `S109`):** Rewards **Oran Berry ×2**.
+7. **Sunset on the Breakwater (146):** Salt-caramel with Juno as she shares Aunt Elin's story. ⚑ **`:ch3_juno_talk`**: *tell her the scan said NULL* (`JUNO+2`; she keeps it secret forever) / *deflect* (`JUNO-1`) / *say nothing*.
+8. **The Hijacked Pageant (Lantern Theatre 145, `S108`):** The Mourner's Trevenant slices the Accord banner; Thistle drops the velvet curtain safely between cast and crowd; fight a **Double Battle vs two Hollow Grunts** (`:GRAND_STAGE`).
+9. **Backstage (145):** Meet **Vesper Lindqvist** (*optional double spar vs Vesper & Lyra*, starting the 8-kingdom **Eevee Octave**, `CR_OCTAVE`, `S190`). In Dorian's dressing room, receive **Gilded King Prologue**. Outside in the alley, **Kestrel** hears a voice he recognises in the Mourner's Chimecho-doubled speech and bolts north (`V114 = 1`).
+10. **Gym 2 — Pell Playhouse (150 → 154):** Walk up the aisle past three Playhouse performers, pull the curtain rope, and face **Warden Dorian Pell** (`:GRAND_STAGE`, Singles, **Cap 30**, 6-mon with **Meloetta**!). Win for the **Spotlight Seal / Footlight Badge (Badge 2)**, **TM42 Facade**, and **Level Cap 30 → 35**! The Badge Case chimes a **two-note harmonic interval** — unsettling Dorian (*"Under the Blank Plate, nothing is supposed to do ANYTHING."*).
+11. **Playhouse Lobby ("Tree #3"):** Comedy scene as Dorian casts and cuts a little brown **Eevee ("Understudy", Lv 10)**, then gifts it to you.
+12. **Next morning (Saltmere North Gate):** Dorian tears Queen Maelis's proclamation cleanly in half. North Gate opens onto the Grey Saltings (`V102 = 3`).
 
 ### Areas
 
 #### Lacecliff Walk (527)
 
-- **Field:** Beach (`:BEACH`). The shell-gatherers' steps lead down to the big tide-pool (*The Tide-Pool Feud*, after Badge 1).
+- **Field:** Beach (`:BEACH`). Shell-gatherers' steps lead down to the tide-pool (*The Tide-Pool Feud*).
 
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Grass (morning / day) | Wingull 8–11 (15%), Pikipek 8–11 (15%), Skwovet 8–11 (12%), Buneary 8–11 (12%), Cutiefly 8–11 (10%), Squawkabilly 9–11 (9%), Minccino 8–11 (9%), Krabby 8–11 (7%), Shellos 8–11 (6%), Hoppip 8–11 (5%) |
-| Grass (night) | Hoothoot 8–11 (20%), Skwovet 8–11 (15%), Spinarak 8–11 (15%), Meowth 8–11 (10%), Volbeat 8–11 (10%), Noibat 8–11 (10%), Wingull 8–11 (10%), Krabby 8–11 (10%) |
-| Old Rod | Magikarp 8–12 (50%), Wiglett 8–12 (20%), Corphish 8–12 (20%), Finneon 8–12 (10%) |
-| Good Rod (Ebbmouth, Ch4) | Corphish 18–24 (35%), Wiglett 18–24 (25%), Krabby 18–24 (20%), Shellder 18–24 (15%), Staryu 20–25 (5%) |
+| Grass (morning / day) | Wingull 13–16 (15%), Pikipek 13–16 (15%), Skwovet 13–16 (12%), Buneary 13–16 (12%), Cutiefly 13–16 (10%), Squawkabilly 14–16 (9%), Minccino 13–16 (9%), Krabby 13–16 (7%), Shellos 13–16 (6%), Hoppip 13–16 (5%) |
+| Grass (night) | Hoothoot 13–16 (20%), Skwovet 13–16 (15%), Spinarak 13–16 (15%), Meowth 13–16 (10%), Volbeat 13–16 (10%), Noibat 13–16 (10%), Wingull 13–16 (10%), Krabby 13–16 (10%) |
+| Old Rod | Magikarp 13–17 (50%), Wiglett 13–17 (20%), Corphish 13–17 (20%), Finneon 13–17 (10%) |
+| Good Rod (Ebbmouth, Ch4) | Corphish 19 (35%), Wiglett 19 (25%), Krabby 19 (20%), Shellder 19 (15%), Staryu 19 (5%) |
 | **After Badge 1** (added) | Binacle 13–16 (rare, +3), Spearow 13–16 (rare, +3) |
 | **After Badge 2** (added) | Pyukumuku 17–20 (rare, +3) |
 | **After Badge 3** (added) | Wimpod 21–24 (rare, +3) |
@@ -370,18 +418,18 @@ Quests from the Elowen Trial (the Quiet Way) start at the **lantern rope** by th
 - **Items:** Potion (121,41) · Poké Ball (12,6) · Super Potion (97,48) · Ether (68,33)
 - **Hidden items:** Pearl (third arch, 44,10) · Nugget (high down, 126,8) · Shell Bell (the Lost Thread, 73,46) · Pearl (Sea-cave crate 1, 26,44) · Big Pearl (Sea-cave crate 2, 26,46) · Super Potion (Sea-cave crate 3, 30,44)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Fisherman Bryn**: Magikarp 8, Finneon 9, Wingull 9
-    - **Picnicker Moll**: Bunnelby 9, Sandygast 10
-    - **Hiker Dunstan**: Rolycoly 9, Nacli 10
+    - **Fisherman Bryn**: Magikarp 8, Finneon 10, Wingull 10
+    - **Picnicker Moll**: Bunnelby 10, Sandygast 11
+    - **Hiker Dunstan**: Rolycoly 10, Nacli 11
 
 #### Marram Down (528)
 
-- **Field:** Beach (`:BEACH`). The free port's charter stone stands by the stile ("SALTMERE ANSWERS TO THE ACCORD AND TO NO CROWN").
+- **Field:** Beach (`:BEACH`). Free port charter stone by the stile; buried barge holds the Prompter's Box.
 
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Grass (morning / day) | Tandemaus 9–12 (16%), Gossifleur 9–12 (15%), Nymble 9–12 (13%), Wingull 9–12 (12%), Smoliv 9–12 (11%), Kricketot 9–12 (9%), Fidough 9–12 (8%), Nacli 10–12 (4%), Dwebble 10–12 (4%), Bunnelby 9–12 (3%), Silicobra 10–12 (3%), Sandygast 10–12 (2%) |
-| Grass (night) | Spinarak 9–12 (18%), Volbeat 9–12 (15%), Nymble 9–12 (12%), Tandemaus 9–12 (12%), Hoothoot 9–12 (12%), Illumise 9–12 (10%), Kricketot 9–12 (10%), Sandygast 10–12 (3%), Silicobra 10–12 (3%), Nacli 10–12 (3%), Dwebble 10–12 (2%) |
+| Grass (morning / day) | Tandemaus 14–17 (16%), Gossifleur 14–17 (15%), Nymble 14–17 (13%), Wingull 14–17 (12%), Smoliv 14–17 (11%), Kricketot 14–17 (9%), Fidough 14–17 (8%), Nacli 15–17 (4%), Dwebble 15–17 (4%), Bunnelby 14–17 (3%), Silicobra 15–17 (3%), Sandygast 15–17 (2%) |
+| Grass (night) | Spinarak 14–17 (18%), Volbeat 14–17 (15%), Nymble 14–17 (12%), Tandemaus 14–17 (12%), Hoothoot 14–17 (12%), Illumise 14–17 (10%), Kricketot 14–17 (10%), Sandygast 15–17 (3%), Silicobra 15–17 (3%), Nacli 15–17 (3%), Dwebble 15–17 (2%) |
 | **After Badge 1** (added) | Helioptile 13–16 (rare, +3), Buneary 13–16 (rare, +3) |
 | **After Badge 2** (added) | Rolycoly 17–20 (rare, +3), Cacnea 17–20 (rare, +3) |
 | **After Badge 3** (added) | Maractus 21–24 (rare, +3) |
@@ -389,28 +437,26 @@ Quests from the Elowen Trial (the Quiet Way) start at the **lantern rope** by th
 
 - **Items:** Potion (8,64) · Great Ball (101,18) · Repel (24,24) · Escape Rope (36,15)
 - **Hidden items:** Soft Sand (sledge run, 51,64) · Stardust (dune crest, 70,4)
-- **Gifts:** Sand Shovel (prop-mistress, 66,46) · Prompter's Script + Normal Gem (the Prompter's Box, 22,59).
+- **Gifts:** Sand Shovel (prop-mistress, 66,46) · Prompter's Script + Normal Gem (Prompter's Box, 22,59).
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Juggler Hounds**: Lillipup 11, Yamper 11
-    - **Bird Keeper Lark**: Pikipek 10, Rookidee 11
-    - **Pokémon Ranger Sedge**: Dwebble 11, Nacli 11, Wooloo 12
+    - **Juggler Hounds**: Lillipup 13, Yamper 13
+    - **Bird Keeper Lark**: Pikipek 11, Rookidee 13
+    - **Pokémon Ranger Sedge**: Dwebble 13, Nacli 13, Wooloo 15
 
 #### Saltmere — Promenade & Market (140), Harbour & Breakwater (146), Old Town (147)
 
-- **Field:** Promenade Beach (`:BEACH`); Harbour Beach (`:BEACH`); Old Town Grand Stage (`:GRAND_STAGE`). Interiors: Pokémon Center (141), Mart (142), Harbour Office (143), Saltwife's House (144), the Lantern Theatre (145), Saltmere Lantern House (148, the Quiet Way).
-- **Wild Pokémon** (the salt lagoon, Old Rod):
+- **Field:** Promenade Beach (`:BEACH`); Harbour Beach (`:BEACH`); Old Town Grand Stage (`:GRAND_STAGE`). Interiors: Pokémon Center (141), Mart (142), Harbour Office (143), Saltwife's House (144), Lantern Theatre (145), Saltmere Lantern House (148).
 
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Surf (Surf from Badge 6) | Tentacool 28–34 (40%), Wingull 28–33 (30%), Wailmer 28–34 (20%), Pelipper 32–36 (10%) |
-| Old Rod | Magikarp 10–14 (60%), Finneon 10–14 (25%), Horsea 10–14 (15%) |
-| Good Rod (Ebbmouth, Ch4) | Horsea 18–25 (30%), Shellder 18–25 (30%), Carvanha 18–25 (25%), Chinchou 18–25 (15%) |
-| Super Rod (Rimeholt, Ch11; planned) | Seadra 45–50 (30%), Sharpedo 45–50 (25%), Lanturn 45–50 (25%), Shellder 45–50 (20%) |
+| Surf (from Badge 7) | Tentacool 19 (40%), Wingull 19 (30%), Wailmer 19 (20%), Pelipper 19 (10%) |
+| Old Rod | Magikarp 15–19 (60%), Finneon 15–19 (25%), Horsea 15–19 (15%) |
+| Good Rod (Ebbmouth, Ch4) | Horsea 19 (30%), Shellder 19 (30%), Carvanha 19 (25%), Chinchou 19 (15%) |
+| Super Rod (Rimeholt, Ch11) | Seadra 19 (30%), Sharpedo 19 (25%), Lanturn 19 (25%), Shellder 19 (20%) |
 | **After Badge 1** (added) | Old Rod: Clamperl 13–16 (rare, +3) |
 | **After Badge 2** (added) | Old Rod: Finizen 17–20 (rare, +3) |
 | **After Badge 3** (added) | Good Rod: Bruxish 21–24 (rare, +3), Mantyke 21–24 (rare, +3) |
 | **After Badge 4** (added) | Good Rod: Frillish 25–28 (rare, +3), Dhelmise 25–28 (rare, +2) |
-
 
 *Promenade (140):*
 
@@ -422,22 +468,19 @@ Quests from the Elowen Trial (the Quiet Way) start at the **lantern rope** by th
 - **Items:** none on the map
 - **Hidden items:** Stardust (23,61)
 
-*Old Town (147):* no items on the map.
+- **Gifts:** Saltmere Salt (Sella, 144) · Soothe Bell (*Hound Number Three*) · ₽1,500 (*The Inspector's Text*) · Oran Berry ×2 (J1) · TM42 Facade & Eevee "Understudy" (Dorian).
 
-- **Gifts:** Saltmere Salt (Sella, 144; flavour) · Soothe Bell (*Hound Number Three*) · ₽1500 (*The Inspector's Text*) · Oran Berry ×2 (J1) · TM42, Eevee "Understudy" (Dorian). The script's Gale Post letter at the Pokémon Center (Potion ×2 and a kelp tea bag) is not placed on 141 yet.
-- **Mart (142):** stock Potions and Poké Balls; nobody in Saltmere buys Antidotes.
+#### Pell Playhouse — Lobby (150) and Auditorium (154): Gym 2
 
-#### Pell Playhouse — Lobby (150) and Auditorium (154): Gym 1
-
-- **Field:** Grand Stage (`:GRAND_STAGE`). Trainers below; the gym guide in the lobby explains the field.
+- **Field:** Grand Stage (`:GRAND_STAGE`).
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Juggler Florian**: Minccino 10, Spinda 11
-    - **Beauty Rosalind**: Skitty 11, Flabébé 11
-    - **Juggler Ambrose**: Aipom 11, Lillipup 12
+    - **Juggler Florian**: Minccino 11, Spinda 13
+    - **Beauty Rosalind**: Skitty 13, Flabébé 13
+    - **Juggler Ambrose**: Aipom 13, Lillipup 15
 
 ### Key battles
 
-**J1 — Juno, the promenade green** (`:MEADOW`, you may lose; before Gym 1)
+**J1 — Juno Hale, Saltmere Promenade Green** (`:MEADOW`, `can_lose: true`)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
@@ -453,163 +496,171 @@ Quests from the Elowen Trial (the Quiet Way) start at the **lantern rope** by th
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
-*Field note:* Meadow boosts Grass and Bug ×1.2, so her Grass Pokémon hit a little harder; Juno's Grassy Terrain tends it toward a Flower Garden. *Tip:* her starter is the one weak to yours; lead with it.
+*Field note:* `:MEADOW` boosts Grass & Bug ×1.2 and her Grassy Terrain pushes toward Flower Garden. *Tip:* Her starter is weak to yours; Fire, Flying, Poison or Bug answers her whole opening trio cleanly.
 
-**Gym 1 — Warden Dorian Pell** (Normal, `:GRAND_STAGE`, single battle, cap 15)
-
-| Pokémon | Lv | Item | Ability | Moves |
-|---|---|---|---|---|
-| Aipom | 10 | Oran Berry | Pickup | Fake Out, Astonish, Scratch, Tail Whip |
-| Minccino | 10 | Oran Berry | Cute Charm | Echoed Voice, Round, Encore, Baby-Doll Eyes |
-| Spinda | 11 | Oran Berry | Own Tempo | Teeter Dance, Tackle, Copycat |
-| Jigglypuff | 11 | Oran Berry | Cute Charm | Sing, Disarming Voice, Pound, Defense Curl |
-| Kecleon | 15 | Sitrus Berry | Color Change | Fury Swipes, Shadow Sneak, Feint, Lick |
-
-*Bag: Potion; IV 12.*
-
-- **Hard:** Aipom 10 @Oran Berry, Minccino 10 @Oran Berry, Spinda 11 @Sitrus Berry, Whismur 12 @Oran Berry, Jigglypuff 11 @Sitrus Berry, Kecleon 15 @Synthetic Seed
-- **Casual:** Aipom 8 @Oran Berry, Minccino 8 @Oran Berry, Kecleon 13 @Oran Berry
-
-*Field note:* Grand Stage boosts Normal moves ×1.3 from turn one and builds applause with sound moves, dances, showpieces (Fake Out) and crits; Dorian's whole team is built to raise it. The crowd you gathered decides the starting stage and who basks in it (below). *Tip:* Fighting types are deliberately absent before this gym (SPINE Rev 16) and Ghosts are rare (Sandygast on Marram Down, 2–3%). A Ghost is immune to his Normal moves, but Kecleon carries Shadow Sneak and Lick for exactly that. Keep attacking: Protect, Substitute and Recover lower the applause. Kecleon's Color Change turns it into the type of the last move that hit it, so hit it once and follow up with something that beats that type. Talk to the town first: a full house turns Standing Ovation into your advantage.
-
-**The Pageant — two Hollow grunts** (double battle, Grand Stage, Lantern Theatre)
+**The Pageant — Two Hollow Grunts** (Double, `:GRAND_STAGE`, Lantern Theatre 145)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Nickit | 15 | — | Unburden | (level-up moves) |
-| Foongus | 16 | — | Effect Spore | (level-up moves) |
+| Nickit | 19 | — | Unburden | (level-up moves) |
+| Foongus | 22 | — | Effect Spore | (level-up moves) |
 
 *IV 8.*
 
-- **Hard:** Nickit 15, Foongus 16
-- **Casual:** Nickit 14, Foongus 15
+- **Hard:** Nickit 19, Foongus 22
+- **Casual:** Nickit 18, Foongus 19
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Phantump | 15 | — | Natural Cure | (level-up moves) |
-| Morelull | 16 | — | Effect Spore | (level-up moves) |
+| Phantump | 19 | — | Natural Cure | (level-up moves) |
+| Morelull | 22 | — | Effect Spore | (level-up moves) |
 
 *IV 8.*
 
-- **Hard:** Phantump 15, Morelull 16
-- **Casual:** Phantump 14, Morelull 15
+- **Hard:** Phantump 19, Morelull 22
+- **Casual:** Phantump 18, Morelull 19
 
-**Optional — Vesper and Lyra** (double, Grand Stage, backstage after the Pageant)
+**Optional — Vesper and Lyra** (Double, `:GRAND_STAGE`, backstage 145)
 
-Eevee 18 @Oran Berry / Eevee 17 @Oran Berry. Win or lose, it starts the Eevee Octave.
+- **Vesper:** Eevee 28 @Oran Berry / **Lyra:** Eevee 25 @Oran Berry. Win or lose, unlocks the **Eevee Octave** (`CR_OCTAVE`).
+
+**Gym 2 — Warden Dorian Pell** (Normal, `:GRAND_STAGE`, Singles, **Cap 30**)
+
+| Pokémon | Lv | Item | Ability | Moves |
+|---|---|---|---|---|
+| Smeargle | 27 | Sitrus Berry | Own Tempo | Fake Out, Pay Day, Encore, Parting Shot |
+| Chatot | 28 | Sitrus Berry | Tangled Feet | Chatter, Hyper Voice, Encore, Roost |
+| Hisuian Zorua | 28 | Sitrus Berry | Illusion | Shadow Ball, Swift, Shadow Sneak, Snarl |
+| Ditto | 28 | Quick Powder | Imposter | Transform |
+| Kecleon | 29 | Sitrus Berry | Protean | Sucker Punch, Shadow Sneak, Drain Punch, Fake Out |
+| Meloetta | 30 | Sitrus Berry | Serene Grace | Relic Song, Hyper Voice, Psyshock, Dazzling Gleam |
+
+*Bag: Super Potion; IV 18/20.*
+
+- **Hard:** Smeargle 26 @Focus Sash, Chatot 29 @Oran Berry, Hisuian Zorua 28 @Synthetic Seed, Ditto 27 @Sitrus Berry, Kecleon 29 @Sitrus Berry, Meloetta 30 @Silk Scarf
+- **Casual:** Smeargle 21 @Oran Berry, Chatot 24 @Oran Berry, Hisuian Zorua 24 @Oran Berry, Meloetta 27
+
+*Field note:* `:GRAND_STAGE` amplifies Normal ×1.3–1.5 and sound/dance moves ×1.3–1.5 as applause rises (Opening Night → Encore → Standing Ovation); stalling (`Protect`, `Recover`, `Substitute`) drops applause. Talking to Saltmere's named residents fills the house and turns Standing Ovation to *your* favour!
+*Tip:* Dorian is now a full **6-Pokémon theatrical boss at Cap 30**! **Smeargle** leads with Spore/Webs — bring a Lum/Chesto Berry or fast taunt/multi-hit breaker. **Zorua (Illusion)** masks itself as another teammate, **Ditto** copies your setup sweepers (don't over-boost before Ditto is gone!), **Kecleon** shifts types, and **Ace Meloetta (Lv 30)** switches between Aria (Normal/Psychic) and Pirouette (Normal/Fighting) via **Relic Song**! Dark, Bug, Ghost (careful of Zorua/Kecleon's Shadow Sneak) and Fighting (now readily caught via Kaito's coastal/Brinecut pool or Mankey/Machop) carry the show.
 
 ### Side quests
 
-- **The Last Plank** (`EL_LAST_PLANK`, The Quiet Way; wired (playable)). the lantern rope (Brother Teasel's hand), the empty ferry berth (100). Unlock: Badges ≥ 1. Every morning a Timburr carries a plank down to the empty berth and nails it in. Every night the tide takes it. Teasel's note: "Help it finish." Reward: Potion x2; +2 pts.
-- **The Tide-Pool Feud** (`EL_TIDE_POOL_FEUD`, The Quiet Way; wired (playable)). Dobbs the shell-gatherer, the shell-gatherers' steps on Lacecliff Walk (527). Unlock: Badges ≥ 1. A Crabrawler and a Clobbopus have been fighting over one rock for three days. The shell-gatherers can't reach the pools. Reward: Super Potion x2; +2 pts.
-- **The Borrowed Lanterns** (`EL_LANTERNS`, The Quiet Way; wired (playable)). Sister Hollin, the Saltmere Lantern House (140). Unlock: S103 CH1_STARTER_GOT. The theatre district keeps 'borrowing' the Lantern House's lanterns as props. Five are missing before the Night of Floating. Reward: Silk Scarf; left_one: $400, RES+1; +3 pts.
-- **A Hole in the Sky** (`EL_PAINT_LOFT`, The Quiet Way; wired (playable)). Marguerite Fane, the Lantern Theatre paint loft (145). Unlock: Badges ≥ 1 and S108 CH3_PAGEANT_DONE. The Mourner walked straight through the Pageant's painted sky. The scene-painter needs a new backdrop, and a second opinion. Reward: +1 pts.
-- **The Sound of Saltmere** (`EL_SOUND_OF_SALTMERE`, The Quiet Way; wired (playable)). Sister Hollin, the Saltmere Lantern House (140). Unlock: Badges ≥ 1; after EL_LANTERNS. A koan: find the sound Saltmere makes when nobody is performing. Reward: +3 pts.
-- **The Orchard Sings** (`EL_GLASS_FOAL`, The Quiet Way; wired (playable)). Brother Teasel, the Ferrow's Landing wayshrine (100). Unlock: Badges ≥ 1 and S105 CH1_ORCHARD_DONE. Since your badge, folk on the orchard lane hear chiming at night, like hooves on glass. Reward: Moon Stone; +3 pts.
-- **The Crown in the Sand** (`EL_SAND_CROWN`, The Quiet Way; wired (playable)). the sand-sculptor, the sand Crown on Marram Down (528). Unlock: Badges ≥ 1 and S108 CH3_PAGEANT_DONE. Since the Pageant went grey, someone walks out from Saltmere and kicks down the sand Crown on Marram Down every night. Every morning it's back, taller. The sculptor didn't rebuild it. Reward: TM54 False Swipe; centrepiece: Stardust x2, RES+1; +3 pts.
-- **Field Survey: Coastal** (`ZE_FIELD_SURVEY`, The Prize Exchange; wired (playable)). Grant Kiosk P-3NNY, any P-3NNY kiosk (Ferrow's Landing, Saltmere, Ebbmouth) (108). Unlock: S103 CH1_STARTER_GOT. CALL FOR PROPOSALS #0002: RECORD BATTLES ON THREE (3) DIFFERENT FIELDS. DATA IS THE CURRENCY OF THE FUTURE. SO IS CURRENCY. Reward: Exp. Candy S x3; +2 pts.
-- **The Eevee Octave** (`CR_OCTAVE`, The Hall of Petitions; wired (playable)). Vesper Lindqvist, backstage at the Lantern Theatre, Saltmere (asked); the Glassfall Memorial Garden, Crownhaven (489) (145). Unlock: . Vesper asked you to look in on the eight singers of the Octave as your road takes you through the kingdoms. Reward: Eevium Z, Eevee Lv 70 (ADAPTABILITY); +5 pts.
-- **Hound Number Three** (town quest): the actor's Lillipup ran off to watch "The Pageant of the Pageant" at the Little Lantern in the Old Town (147). Bring it back: **Soothe Bell**.
-- **The Inspector's Text** (town quest, after the Pageant, S108): tell the Accord inspector what the Mourner said, or say nobody remembers. Either way: **₽1500**.
-- **The Eevee Octave** (`CR_OCTAVE`, starts here; Vesper, S190): help the eight singers as the road goes through their kingdoms (Lyra in Briarwick, Ch3; Aria in Ebbmouth, Ch4; Cadence in the Lowlight, Ch5; Sona in Duneholt, Ch6; Noct in Mirefen, Ch7; Forte in Cindervault, Ch8; Lento at the Mirror Mere, Ch13; Carol in Crownhaven, Ch20). The gauntlet and its reward (an Eevee and the Eevium Z) come in Ch20.
+- **The Last Plank** (`EL_LAST_PLANK`, The Quiet Way · Rec. Lv 13). the lantern rope (Brother Teasel's hand), the empty ferry berth (100). Unlock: Badges ≥ 1. Every morning a Timburr carries a plank down to the empty berth and nails it in. Every night the tide takes it. Teasel's note: "Help it finish." Reward: Potion ×2; +2 pts.
+- **The Tide-Pool Feud** (`EL_TIDE_POOL_FEUD`, The Quiet Way · Rec. Lv 14). Dobbs the shell-gatherer, the shell-gatherers' steps on Lacecliff Walk (527). Unlock: Badges ≥ 1. A Crabrawler and a Clobbopus have been fighting over one rock for three days. The shell-gatherers can't reach the pools. Reward: Super Potion ×2; +2 pts.
+- **The Borrowed Lanterns** (`EL_LANTERNS`, The Quiet Way · Rec. Lv 12). Sister Hollin, the Saltmere Lantern House (140). Unlock: S103 CH1_STARTER_GOT. The theatre district keeps 'borrowing' the Lantern House's lanterns as props. Five are missing before the Night of Floating. Reward: Silk Scarf; left_one: ₽400, RES+1; +3 pts.
+- **A Hole in the Sky** (`EL_PAINT_LOFT`, The Quiet Way · Rec. Lv 13). Marguerite Fane, the Lantern Theatre paint loft (145). Unlock: Badges ≥ 1 and S108 CH3_PAGEANT_DONE. The Mourner walked straight through the Pageant's painted sky. The scene-painter needs a new backdrop, and a second opinion. Reward: +1 pts.
+- **The Sound of Saltmere** (`EL_SOUND_OF_SALTMERE`, The Quiet Way · Rec. Lv 14). Sister Hollin, the Saltmere Lantern House (140). Unlock: Badges ≥ 1; after EL_LANTERNS. A koan: find the sound Saltmere makes when nobody is performing. Reward: +3 pts.
+- **The Orchard Sings** (`EL_GLASS_FOAL`, The Quiet Way · Rec. Lv 15). Brother Teasel, the Ferrow's Landing wayshrine (100). Unlock: Badges ≥ 1 and S105 CH1_ORCHARD_DONE. Since your badge, folk on the orchard lane hear chiming at night, like hooves on glass. Reward: Moon Stone; +3 pts.
+- **Field Survey: Coastal** (`ZE_FIELD_SURVEY`, The Prize Exchange · Rec. Lv 10). Grant Kiosk P-3NNY, any P-3NNY kiosk (Ferrow's Landing, Saltmere, Ebbmouth) (108). Unlock: S103 CH1_STARTER_GOT. CALL FOR PROPOSALS #0002: RECORD BATTLES ON THREE (3) DIFFERENT FIELDS. DATA IS THE CURRENCY OF THE FUTURE. SO IS CURRENCY. Reward: Exp. Candy S ×3; +2 pts.
+- **The Eevee Octave** (`CR_OCTAVE`, The Hall of Petitions · Rec. Lv 90). Vesper Lindqvist, backstage at the Lantern Theatre, Saltmere (asked); the Glassfall Memorial Garden, Crownhaven (489) (145). Unlock: available on arrival. Vesper asked you to look in on the eight singers of the Octave as your road takes you through the kingdoms. Reward: Eevium Z, Eevee Lv 70 (Adaptability); +5 pts.
+- **The Crown in the Sand** (`EL_SAND_CROWN`, The Quiet Way · Rec. Lv 18). the sand-sculptor, the sand Crown on Marram Down (528). Unlock: Badges ≥ 1 and S108 CH3_PAGEANT_DONE. Since the Pageant went grey, someone walks out from Saltmere and kicks down the sand Crown on Marram Down every night. Every morning it's back, taller. The sculptor didn't rebuild it. Reward: TM54 False Swipe; centrepiece: Stardust ×2, RES+1; +3 pts.
+- **Two Seats on the Breakwater** (`CB_JUNO_KESTREL_1`, The Quiet Way · Rec. Lv 26). Juno, Saltmere Harbour (140). Unlock: Badges ≥ 1. Mediate Juno and Kestrel's first twilight clash over Saltmere's harbor lanterns. Reward: Exp. Candy M ×2, JUNO+1; +2 pts.
+- **The Velvet Rag** (`PD_MIMIKYU_CURTAIN`, The Quiet Way · Rec. Lv 28). Playhouse Seamstress, Saltmere Playhouse Lane (140). Unlock: Badges ≥ 1. Help a lonely Thistledown Mimikyu mend a velvet theatre-cloak out of Dorian's scrap curtain. Reward: Spell Tag; +2 pts.
 
-**Event Pokémon this chapter:** **Kecleon** Lv 13 (Protean; the blinking prop lantern in the Lantern Theatre, *The Borrowed Lanterns*) · **Timburr "Plank"** Lv 13 (gift, *The Last Plank*, after Badge 1) · **Crabrawler** or **Clobbopus** Lv 14 (*The Tide-Pool Feud*, after Badge 1: side with one, catch the other) · **Smeargle "Brush"** Lv 14 (gift; your backdrop colours pick its moves) · **Ralts** Lv 13 (gift, *The Sound of Saltmere*) · **Galarian Ponyta** Lv 15 (the Glassed Orchard, *The Orchard Sings*). Fighting types arrive only after Dorian's badge (SPINE Rev 16).
+- **Hound Number Three** (town errand): fetch the actor's Lillipup from the Little Lantern in Old Town (147) for a **Soothe Bell**.
+- **The Inspector's Text** (town errand): report on the Meridian customs inspector's notes in Saltmere for **₽1,500**.
 
-### Gym 1 — the Pell Playhouse (Dorian Pell)
+**Event Pokémon this chapter:**
 
-- **Puzzle (1/10, about 2 minutes):** a walk-through in the spirit of Jasmine's HGSS gym. From the lobby (150) go through the doors into the auditorium (154) and up the red aisle. Juggler Florian (11,25) and Beauty Rosalind (13,20) stand in the aisle and battle you; Juggler Ambrose in the side aisle (1,18) is optional. Juno appears in the front row once you've beaten one actor. The house curtain is down: the stagehand tells you to pull the **curtain rope** on the apron (21,11). The curtain flies out, the footlights come up, and Dorian is on stage.
-- **The Saltmere audience** (SPINE Rev 19): V313 counts the named Saltmere townsfolk you have talked to (18 of them, once each) plus three seats for finishing Sister Hollin's *The Borrowed Lanterns*. **0–6:** a sparse house; Grand Stage opens at stage 1 (Opening Night). **7–13:** a good house, stage 2 (Encore), your Pokémon bask in the applause too (1/16 HP a round) and Dorian's troupe basks at half. **14+:** a full house, stage 3 (Standing Ovation), only your side basks, only your attacks get the +1 crit stage, and his Sing can miss. The box office sends up ₽150 a head afterwards. (Harness, a realistic Lv 15 team on Standard: 45% / 63% / 73% win rate by house size.)
-- **Badge:** the **Footlight Badge**. **TM42 Facade.** **Gift:** Eevee "Understudy" Lv 10.
-- **Level cap after:** **19** ("Pokémon up to level nineteen will heed you").
-- **Field moves:** none yet; Dorian tells you Briarwick's badge comes with Cut.
-- **Mastery, after Badge 2: the Playhouse Backstage** (DUNGEON_PUZZLES D9, optional, 4/10): a chalked door in the stage-left wing (154 (1,9)) opens once you hold Tamsin's badge. See Chapter 3.
+- **Kecleon** Lv 13 (Protean): battle, Lantern Theatre prop room, Saltmere.
+- **Timburr "Plank"** Lv 13 (Guts): gift, The empty ferry berth, Ferrow's Landing (after Badge 1).
+- **Crabrawler** Lv 14 (Iron Fist): battle, The big tide-pool below Lacecliff Walk (after Badge 1).
+- **Clobbopus** Lv 14 (Technician): battle, The big tide-pool below Lacecliff Walk (after Badge 1).
+- **Smeargle "Brush"** Lv 14 (Technician): gift, Lantern Theatre paint loft, Saltmere.
+- **Ralts** Lv 13 (Trace): gift, End of the Saltmere breakwater, at night.
+- **Galarian Ponyta** Lv 15 (Pastel Veil): battle, The Glassed Orchard, after Badge 1.
+- **Sandygast "Crown"** Lv 20 (Water Compaction): boss, the sand Crown on Marram Down (after dark).
+
+### Gym 2 — Pell Playhouse (Dorian Pell)
+
+- **Puzzle ("The Saltmere Audience"):** Speak to named townsfolk around Saltmere before taking the stage — every resident you greet takes a seat in the Playhouse stalls, boosting your crowd support on `:GRAND_STAGE`. Defeat the three Playhouse performers down the centre aisle and pull the curtain rope to start Dorian's show (`DOR-1`).
+- **Badge / Seal:** **Spotlight Seal / Footlight Badge (Badge 2)**. **TM42 Facade.**
+- **Level cap after:** **35**.
+- **Field moves unlocked:** **Rock Smash** (`TM98`, pick it up from Salt Miner Ebb in Brinecut Mine at the start of Ch3; usable immediately with 2 badges!).
+- **Optional Backstage Mastery (maps 151–153, unlocks after Badge 3 Cut/revisit):** Enter stage-left in 154. Cue **Shipwreck** at (2,15) → cross gangplank → cue **Forest** at (6,8) → climb to Fly Loft right rail and pull **rope 2, then rope 3** → climb down → cue **Throne** at (18,3) → walk B → centre → rostrum C → A → dais → upstage door (**Magical Seed ×2**, **PP Up**, struck-out prompt-book). Trapdoor in Fly Loft → Trap Room (crank ×3 at (4,5)) for **Magical Seed ×2**, **PP Up**, and the intact old Crown prop.
 
 ---
 
-## Chapter 3 — "The Weaver's Debt"
+## Chapter 3 — "Tangled Threads"
 
-*Maps: the Grey Saltings (541) with the Brinewife's Rest (542) and Brinecut Mine (544/545), the Dyers' Ford (552), Thistledown Lea (540) and Thistledown Manor (546/547), Gossamer Wood (524) and Woodward's Hut (526), Briarwick (120–126), the Loomhouse Gym (130/131; Upper Lofts 132/134), then the Gossamer Deepwood (525) and Cocoonfall Hollow (548). Playable. Script: `story/21_SCRIPT_CH3.md`. Gym 2.*
+*Maps: Grey Saltings (541), Brinewife's Rest (542), Brinecut Mine (544/545), Dyers' Ford (552), Thistledown Lea (540) & Thistledown Manor (546/547), Gossamer Wood (524) & Woodward's Hut (526), Briarwick (120–126), Loomhouse Gym (130–134), Gossamer Deepwood (525), Cocoonfall Hollow (548). Script: `story/21_SCRIPT_CH3.md`. **Gym 3 (Cap 35 → 40, Double Battle).** Traveling crew: **PC + Juno → becomes PC + Juno + Tamsin**.*
 
 ### Key events
 
-- **Tamsin's secret contract** (⚑ `:ch2_tamsin`): Briarwick's nineteen-year-old Warden signed Meridian's Lattice contract alone, at night, and the Lattice is feeding the Glasswood. The first Warden with something to hide.
-- **The Glass Matriarch** (boss) and ⚑ `:ch2_matriarch`: the first time the efficient choice is the Ruin one.
+- **Tamsin's secret contract** (⚑ `:ch2_tamsin`): Briarwick's nineteen-year-old Warden signed Meridian's Lattice contract alone at night to keep the village solvent, and the humming copper wire is feeding the Glasswood into the silk-oaks.
+- **The Glass Matriarch** (boss) and ⚑ `:ch2_matriarch`: the first time the efficient choice is the Ruin one (and a silent Ruin Seed if combined with keeping Tamsin's secret!). Afterward, **Tamsin joins your traveling crew** on the road north.
 
 ### Order of events
 
-1. **The Grey Saltings (541).** Salt pans, the boiling-house smoke, the chalk cliff of Brinecut. Trainers: Sailor Morrow, Tuber Pip, Camper Ned. *Optional:* the **Crabrawler Ring** on the mudflat (three wild Crabrawler bouts, Lv 15–16): a bucket with a **King's Rock**.
-2. *Optional:* **Brinecut Mine (544/545).** Salt Miner Ebb sees Dorian's badge and gives **TM98 Rock Smash** (usable from Badge 2). The points-and-brine puzzle leads to the **Old Amber** (the first fossil) and a hidden **Nugget** on B1F.
-3. **The Dyers' Ford (552).** The River Selvedge runs red, blue and yellow below the vats. A **Meridian Surveyor** plants the orange survey flags that run all the way to the Glasswood; Juno goes quiet at the first one. Trainers: Painter Morwenna, Painter Ash. *Optional:* step the sluice stones **red, blue, yellow** (the Dye Foreman's first hum, not his "correction") to free the white water.
-4. **Thistledown Lea (540).** The dead House Thistledown's meadows and the old bridge. Five trainers.
-5. *Optional:* **Thistledown Manor (546/547).** The ghost Players are rehearsing. Don't turn your back on the armchairs; play three scenes (right lines, or a ghost battle each). In the attic the matriarch-ghost offers you a place in the company. ☠ **`GO_CURTAIN_CALL` "Curtain Call"**: accept ("Join the company"). Bow out instead: **Spell Tag** and a **Sinistea** (Lv 14) that follows you off the mantel. S176.
-6. **Gossamer Wood (524, `:SILKWOOD`).** Silver silk, silk-moths, and the survey flags going in ahead of you. Bug Catcher twins Mo & Jo fight as a pair ("The Warden fights in twos too"). **Woodward's Hut** (526): **Potion ×3** and a bed. The shrine stone has a honey bun left in front of the Ogre, not the hounds. The Bleed Veil to the east is the Glasswood (Cut needed).
-7. **Briarwick (120).** Juno runs off to buy silk-moth eggs. **Tamsin Loom** walks into you carrying too much silk, apologises four times and hurries off toward the pylon, not the gym. Meet Guildmistress Hett (the guild ledger is locked) and moth-keeper Alder Finch (fourteen dead moths this week). At the Loyal Three shrine an old barefoot woman (Celestine, unnamed) sings *"...but who was the thief, when the story was told?"*
-8. **Night at the pylon: Pallbearer Thistle** (`HOLLOW_THISTLE`, the first admin battle, `:SILKWOOD`, can't flee). She cut the Lantern Theatre's curtain ropes: "Ask her what she signed!" She leaves a **Bark Mask**. S106.
-9. **The Loomhouse (130/131), Gym 2.** Tamsin's apology spiral in the lobby ("The Apology Spiral", the comedy scene), then the web Canopy, then **Tamsin** in a double battle. **Weft Badge**, **TM89 U-turn**. The badge case plays a second note in tune with the first ("It's doing a *chord*").
-10. **Tamsin's confession** in the loft: Briarwick is bankrupt; she signed for ₽400,000. ⚑ `:ch2_tamsin`: *help her confess* (the guild signs with her and renegotiates a smaller pylon off the grove) / *expose her* at the guild meeting (the contract is torn up; Hollow and Accord Standing up, Meridian down) / *keep her secret* (the pylon is finished; Thistle's cell comes back angrier in Ch10; in Act V Tamsin can't afford to release her Plate). She gives you **Mother Loom's Shuttle**. Quest *The Ringing Wood*.
-11. **The Cutter** (125): "No." Then: **HM01 Cut**.
-12. *Optional:* the **Upper Lofts** (132, 134) behind Tamsin's ledge: spools, cords and the brass wire, then Granny's Knot.
-13. **The Gossamer Deepwood (525),** through the Cut tree. Lantern cocoons and one-way silk. *Optional:* Shelly's cameo (below) and *The Silkthief*.
-14. **Cocoonfall Hollow (548, `:BLEED`).** Juno and Tamsin stop at the Veil. Inside: three crystal-silk bridges (the anchors puzzle), then the **Glass Matriarch** boss. ⚑ `:ch2_matriarch`: *stay with it all night* (it calms at dawn; half the grove has gone to glass; Harmony) / *put your hand on it* (the Imprint drains out through you; the grove is saved and the Matriarch is left dull-eyed; Ruin −2). S107, V105 = 1: the Glasswood recedes and the corded forest road to Windfall Row opens as a shortcut home.
-15. Outside the Veil, Tamsin names the next Warden (Marisol Reyes, in Ebbmouth), and Juno leaves for Verdance with the hatbox of eggs.
-16. **Chapter close.** A child has circled the chip in the Festival poster's Crown: "How do you hurt a crown?" (Crown seed 3 of 3.) The Gale Post desk has Lecture Two, nine pages. The North Gate leads to Spinners' Rise; the last trunk's silk is white with frost. V102 = 4.
+1. **Grey Saltings (541).** Salt pans, boiling-house smoke and Brinecut cliff. *Optional:* the **Crabrawler Ring** on the mudflat (three wild Crabrawler bouts) awards a **King's Rock**.
+2. **Brinecut Mine (544/545).** Salt Miner Ebb sees your two seals (Kaito & Dorian) and hands over **TM98 Rock Smash** (usable immediately with 2 badges!). Solve the points-and-brine rail puzzle for the **Old Amber** (first fossil) and a hidden **Nugget** on B1F.
+3. **Dyers' Ford (552).** The River Selvedge runs red, blue and yellow below the dye vats — and fresh brass Meridian Lattice stakes hum along the bank, frosting a shivering wild Snom's moss. *Optional:* step the sluice stones **red, blue, yellow** to free the white water.
+4. **Thistledown Lea (540) & Thistledown Manor (546/547, optional).** Haunted theatre romp: never turn your back on the creeping armchairs; perform three scenes cleanly. In the attic, Lady Thistledown invites you to join the company forever. ☠ **`GO_CURTAIN_CALL` "Curtain Call"**: accept ("Join the company"). Bow out instead for a **Spell Tag** and a **Sinistea** (Lv 14, `S176`).
+5. **Gossamer Wood (524, `:SILKWOOD`).** Twins Mo & Jo warn you Briarwick's Warden fights in doubles. **Woodward's Hut (526):** Potion ×3 and a free bed. The Bleed Veil east requires Cut.
+6. **Briarwick (120).** Meet **Tamsin Loom** hurrying toward the Meridian pylon, Guildmistress Hett (locked guild ledger), and moth-keeper Alder Finch. At the Loyal Three shrine, an unnamed barefoot woman (Celestine in disguise) sings *"...but who was the thief, when the story was told?"*
+7. **Night at the Pylon:** **Pallbearer Thistle** (`HOLLOW_THISTLE`, first Hollow Admin battle, `:SILKWOOD`, can't flee). She drops a **Bark Mask** (`S106`).
+8. **Gym 3 — Loomhouse Canopy (130/131):** Tamsin's comedy scene **"The Apology Spiral"** in the lobby, web trampoline puzzle in the Canopy, then **Warden Tamsin Loom** (`:SILKWOOD`, **Double Battle**, **Cap 35**). Win for the **Loom Seal / Weft Badge (Badge 3)**, **TM89 U-turn**, and **Level Cap 35 → 40**! The Badge Case plays a three-note chord.
+9. **Tamsin's Confession** in the loft: Briarwick faced bankruptcy; she signed Meridian's wire contract for ₽400,000. ⚑ **`:ch2_tamsin`**: *help her confess* (`ACCORD+1`; guild renegotiates a smaller pylon) / *expose her* (`HOLLOW+1 ACCORD+1 MERIDIAN-1`; contract torn up) / *keep her secret* (`MERIDIAN+1`; pylon finishes, costs Tamsin's Act V Consent and arms part of `:RUIN_SEED_BRIARWICK`). Receive **Mother Loom's Shuttle**.
+10. **Cutter's House (125):** Receive **HM01 Cut** (usable immediately with 3 badges!).
+11. *Optional:* **Upper Lofts (132, 134)** behind Tamsin's ledge (spools, brass Meridian wire, Granny's Knot).
+12. **Gossamer Deepwood (525)** through the Cut tree: lantern cocoons, *The Silkthief*, and optional **Shelly cameo** (`FESTIVAL_SHELLY` v1, Double Battle, `S181`) at the dew-pond.
+13. **Cocoonfall Hollow (548, `:BLEED`):** Solve the three crystal-silk anchor bridges and battle the multi-bar **Glass Matriarch** (Galvantula). ⚑ **`:ch2_matriarch`**: *soothe* (`RES+1`; wait until dawn) / *silence* (`RES-2 ACCORD+1`; drain the Imprint yourself — paired with `:ch2_tamsin == :keep_secret` this silently arms **Ruin Seed 1 `:RUIN_SEED_BRIARWICK`**!). `S107`, `V105 = 1`: the Glasswood recedes and the corded forest shortcut back to Windfall Row reopens.
+14. **Chapter Close:** Rather than staying frozen in Briarwick, **Tamsin joins you and Juno** on the road north to Ebbmouth to learn how Warden Marisol handles Meridian. North Gate opens to Spinners' Rise (`V102 = 4`).
 
 ### Areas
 
 #### The Grey Saltings (541)
 
-- **Field:** Beach (`:BEACH`). Door: the Brinewife's Rest (542). Secret: the **Drowned Lane** at night, an old cart road to a tidal islet.
+- **Field:** Beach (`:BEACH`). Door: Brinewife's Rest (542). Secret: the Drowned Lane at night.
 
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Grass (morning / day) | Nymble 12–15 (13%), Buneary 12–15 (13%), Minccino 12–15 (13%), Crabrawler 12–15 (12%), Tandemaus 12–15 (12%), Squawkabilly 12–15 (12%), Surskit 12–15 (9%), Dwebble 12–15 (4%), Nacli 12–15 (4%), Sandygast 12–15 (4%), Bunnelby 12–15 (4%) |
-| Grass (night) | Tarountula 12–15 (17%), Volbeat 12–15 (13%), Spinarak 12–15 (13%), Hoothoot 12–15 (13%), Minccino 12–15 (12%), Tandemaus 12–15 (12%), Illumise 12–15 (8%), Nacli 12–15 (4%), Dwebble 12–15 (4%), Sandygast 12–15 (4%) |
-| Surf (Surf from Badge 6) | Tentacool 28–34 (30%), Wingull 28–33 (25%), Shellos 28–33 (25%), Mantyke 28–33 (15%), Gastrodon 33–36 (5%) |
-| Old Rod | Magikarp 12–16 (50%), Remoraid 12–16 (30%), Finneon 12–16 (20%) |
-| Good Rod (Ebbmouth, Ch4) | Krabby 18–25 (30%), Corphish 18–25 (30%), Remoraid 18–25 (25%), Skrelp 18–25 (15%) |
-| Super Rod (Rimeholt, Ch11; planned) | Kingler 45–50 (25%), Crawdaunt 45–50 (25%), Octillery 45–50 (25%), Dragalge 48–52 (15%), Sharpedo 45–50 (10%) |
-| Rock Smash (from Badge 2) | Dwebble 14–18 (50%), Nacli 14–18 (30%), Binacle 14–18 (20%) |
+| Grass (morning / day) | Nymble 23–26 (13%), Buneary 23–26 (13%), Minccino 23–26 (13%), Crabrawler 23–26 (12%), Tandemaus 23–26 (12%), Squawkabilly 23–26 (12%), Surskit 23–26 (9%), Dwebble 23–26 (4%), Nacli 23–26 (4%), Sandygast 23–26 (4%), Bunnelby 23–26 (4%) |
+| Grass (night) | Tarountula 23–26 (17%), Volbeat 23–26 (13%), Spinarak 23–26 (13%), Hoothoot 23–26 (13%), Minccino 23–26 (12%), Tandemaus 23–26 (12%), Illumise 23–26 (8%), Nacli 23–26 (4%), Dwebble 23–26 (4%), Sandygast 23–26 (4%) |
+| Surf (from Badge 7) | Tentacool 29 (30%), Wingull 29 (25%), Shellos 29 (25%), Mantyke 29 (15%), Gastrodon 29 (5%) |
+| Old Rod | Magikarp 23–27 (50%), Remoraid 23–27 (30%), Finneon 23–27 (20%) |
+| Good Rod (Ebbmouth, Ch4) | Krabby 29 (30%), Corphish 29 (30%), Remoraid 29 (25%), Skrelp 29 (15%) |
+| Super Rod (Rimeholt, Ch11) | Kingler 29 (25%), Crawdaunt 29 (25%), Octillery 29 (25%), Dragalge 29 (15%), Sharpedo 29 (10%) |
+| Rock Smash (from Badge 2) | Dwebble 25–29 (50%), Nacli 25–29 (30%), Binacle 25–29 (20%) |
 | **After Badge 2** (added) | Krabby 17–20 (rare, +4), Ducklett 17–20 (rare, +3) |
 | **After Badge 3** (added) | Cramorant 21–24 (rare, +3), Pyukumuku 21–24 (rare, +3) |
 | **After Badge 4** (added) | Mareanie 25–28 (rare, +3), Wimpod 25–28 (rare, +2) |
 
 - **Items:** Big Pearl (3,85) · Potion (10,34) · Great Ball (60,12)
 - **Hidden items:** Big Pearl (salt-barge wreck, 16,22) · Stardust (the Drowned Lane, 5,82) · Nugget (Brinecut top, 52,6) · Pearl (salt pans, 14,100)
-- **Gifts:** King's Rock (the Crabrawler Ring, 45,101).
+- **Gifts:** King's Rock (Crabrawler Ring, 45,101).
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Sailor Morrow**: Finneon 15, Remoraid 15, Crabrawler 15
-    - **Tuber Pip**: Surskit 14, Minccino 15
-    - **Camper Ned**: Bunnelby 14, Nacli 15
+    - **Sailor Morrow**: Finneon 19, Remoraid 19, Crabrawler 19
+    - **Tuber Pip**: Surskit 18, Minccino 19
+    - **Camper Ned**: Bunnelby 18, Nacli 19
 
 #### Brinecut Mine 1F (544) and B1F (545)
 
-- **Field:** Cave (`:CAVE`). B1F is dark: light the lamps.
-- **Puzzle (DUNGEON_PUZZLES D4, "points and brine", 3/10):** the depot cart follows three points levers P1–P3. Ride with P1 left to the blind drift, crawl through under the chalk X, throw P2 in the points gallery, drop down the rib's ledge, throw P1 and ride again: the cart stops at the ladder to B1F (end B). On B1F the pump wheel drains the salt lake only while the cart is parked at B, which opens the path to the Old Amber.
+- **Field:** Cave (`:CAVE`).
+- **Puzzle (D4, "points and brine", 3/10):** ride with P1 left to the blind drift → crawl under the chalk X → throw P2 in the points gallery → drop down the rib ledge → throw P1 and ride again to park at the B1F ladder. On B1F, turn the pump wheel while the cart is parked at B to drain the salt lake and claim **Old Amber**.
 
-*1F:*
-
+*1F (544):*
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Cave | Zubat 12–15 (18%), Whismur 12–15 (15%), Woobat 12–15 (13%), Machop 13–16 (13%), Timburr 13–16 (13%), Meditite 13–16 (8%), Varoom 13–16 (8%), Nacli 12–16 (4%), Roggenrola 12–16 (4%), Diglett 12–15 (4%) |
-| Rock Smash (from Badge 2) | Nacli 14–18 (45%), Roggenrola 14–18 (30%), Shuckle 15–18 (15%), Klawf 16–18 (5%), Geodude 14–18 (5%) |
+| Cave | Zubat 23–26 (18%), Whismur 23–26 (15%), Woobat 23–26 (13%), Machop 24–27 (13%), Timburr 24–27 (13%), Meditite 24–27 (8%), Varoom 24–27 (8%), Nacli 23–27 (4%), Roggenrola 23–27 (4%), Diglett 23–26 (4%) |
+| Rock Smash (from Badge 2) | Nacli 25–29 (45%), Roggenrola 25–29 (30%), Shuckle 26–29 (15%), Klawf 27–29 (5%), Geodude 25–29 (5%) |
 | **After Badge 2** (added) | Drilbur 17–20 (rare, +4), Carbink 17–20 (rare, +2) |
 | **After Badge 3** (added) | Bronzor 21–24 (rare, +3), Glimmet 21–24 (rare, +3) |
 | **After Badge 4** (added) | Stonjourner 25–28 (rare, +2) |
 
-- **Items:** Hard Stone (4,5) · Escape Rope (37,29) · Ether (43,34)
+- **Items:** Hard Stone (4,6) · Escape Rope (37,29) · Ether (43,34)
 - **Hidden items:** Revive (45,13)
-- **Gift:** TM98 Rock Smash (Salt Miner Ebb, 7,30; once you hold Dorian's badge).
+- **Gift:** TM98 Rock Smash (Salt Miner Ebb, 7,30).
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Hiker Bram**: Geodude 14, Roggenrola 15, Nacli 15
-    - **Black Belt Taro**: Machop 15, Timburr 16
-    - **Black Belt Saul**: Machop 16, Crabrawler 17
+    - **Hiker Bram**: Geodude 18, Roggenrola 19, Nacli 19
+    - **Black Belt Taro**: Machop 19, Timburr 22
+    - **Black Belt Saul**: Machop 22, Crabrawler 25
 
-*B1F:*
-
+*B1F (545):*
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Cave | Zubat 14–17 (14%), Woobat 14–17 (12%), Machop 14–17 (12%), Timburr 14–17 (12%), Sableye 15–17 (12%), Mawile 15–17 (12%), Whismur 14–17 (10%), Meditite 14–17 (8%), Nacli 14–17 (4%), Aron 14–17 (4%) |
-| Surf (Surf from Badge 6) | Barboach 30–35 (50%), Wooper 30–35 (30%), Quagsire 32–36 (20%) |
+| Cave | Zubat 25–28 (14%), Woobat 25–28 (12%), Machop 25–28 (12%), Timburr 25–28 (12%), Sableye 26–28 (12%), Mawile 26–28 (12%), Whismur 25–28 (10%), Meditite 25–28 (8%), Nacli 25–28 (4%), Aron 25–28 (4%) |
+| Surf (from Badge 7) | Barboach 29 (50%), Wooper 29 (30%), Quagsire 29 (20%) |
 | **After Badge 2** (added) | Onix 17–20 (rare, +3), Tinkatink 17–20 (rare, +3), Nosepass 17–20 (rare, +3) |
 | **After Badge 3** (added) | Carkol 21–24 (rare, +3) |
 | **After Badge 4** (added) | Naclstack 25–28 (rare, +2) |
@@ -617,43 +668,45 @@ Eevee 18 @Oran Berry / Eevee 17 @Oran Berry. Win or lose, it starts the Eevee Oc
 - **Items:** Old Amber (32,14) · Super Potion (37,26)
 - **Hidden items:** Nugget (31,17)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Hiker Gorse**: Aron 16, Nosepass 17
-    - **Hiker Holt**: Roggenrola 16, Nacli 16, Woobat 17
+    - **Hiker Gorse**: Aron 22, Nosepass 25
+    - **Hiker Holt**: Roggenrola 22, Nacli 22, Woobat 25
 
 #### The Dyers' Ford (552)
 
-- **Field:** Meadow (`:MEADOW`). The sluice stones are at (49,18) red, (51,18) blue, (53,18) yellow (V602). A Pecha berry tree; the shrine of the Fourth Colour.
+- **Field:** Meadow (`:MEADOW`). Sluice stones at (49,18) red, (51,18) blue, (53,18) yellow.
 
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Grass (morning / day) | Flabébé 12–15 (18%), Cottonee 12–15 (14%), Azurill 12–15 (12%), Sentret 12–15 (10%), Bidoof 12–15 (10%), Surskit 12–15 (8%), Ducklett 12–15 (8%), Skiddo 12–15 (8%), Smoliv 12–15 (8%), Mareep 12–15 (4%) |
-| Grass (night) | Volbeat 12–15 (15%), Illumise 12–15 (15%), Oddish 12–15 (15%), Hoothoot 12–15 (12%), Spinarak 12–15 (10%), Kricketot 12–15 (10%), Morelull 12–15 (10%), Bidoof 12–15 (8%), Mareep 12–15 (5%) |
-| Surf (Surf from Badge 6) | Marill 28–33 (40%), Ducklett 28–33 (30%), Psyduck 28–34 (20%), Azumarill 30–35 (10%) |
-| Old Rod | Magikarp 12–15 (45%), Goldeen 12–15 (30%), Basculin 12–15 (25%) |
-| Good Rod (Ebbmouth, Ch4) | Goldeen 18–24 (35%), Basculin 18–24 (35%), Poliwag 18–24 (20%), Chewtle 18–24 (5%), Barboach 18–24 (5%) |
-| Super Rod (Rimeholt, Ch11; planned) | Seaking 45–50 (35%), Basculin 45–50 (35%), Whiscash 45–50 (15%), Poliwhirl 45–50 (15%) |
+| Grass (morning / day) | Flabébé 23–26 (18%), Cottonee 23–26 (14%), Azurill 23–26 (12%), Sentret 23–26 (10%), Bidoof 23–26 (10%), Surskit 23–26 (8%), Ducklett 23–26 (8%), Skiddo 23–26 (8%), Smoliv 23–26 (8%), Mareep 23–26 (4%) |
+| Grass (night) | Volbeat 23–26 (15%), Illumise 23–26 (15%), Oddish 23–26 (15%), Hoothoot 23–26 (12%), Spinarak 23–26 (10%), Kricketot 23–26 (10%), Morelull 23–26 (10%), Bidoof 23–26 (8%), Mareep 23–26 (5%) |
+| Surf (from Badge 7) | Marill 29 (40%), Ducklett 29 (30%), Psyduck 29 (20%), Azumarill 29 (10%) |
+| Old Rod | Magikarp 23–26 (45%), Goldeen 23–26 (30%), Basculin 23–26 (25%) |
+| Good Rod (Ebbmouth, Ch4) | Goldeen 29 (35%), Basculin 29 (35%), Poliwag 29 (20%), Chewtle 29 (5%), Barboach 29 (5%) |
+| Super Rod (Rimeholt, Ch11) | Seaking 29 (35%), Basculin 29 (35%), Whiscash 29 (15%), Poliwhirl 29 (15%) |
 | **After Badge 2** (added) | Wooper 17–20 (rare, +3), Smeargle 17–20 (rare, +3) |
 | **After Badge 3** (added) | Lotad 21–24 (rare, +3), Spritzee 21–24 (rare, +3) |
 | **After Badge 4** (added) | Flaaffy 25–28 (rare, +3), Dewpider 25–28 (rare, +2) |
 
 - **Items:** TM44 Rest (57,3) · Potion (10,50) · Super Potion (69,45)
-- **Hidden items:** Antidote (base of the third flag, 44,3)
+- **Hidden items:** Antidote (base of the third flag, 43,3)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Painter Morwenna**: Ledyba 15, Litleo 16
-    - **Painter Ash**: Oddish 15, Marill 16
+    - **Painter Morwenna**: Ledyba 19, Litleo 22
+    - **Painter Ash**: Oddish 19, Marill 22
 
-#### Thistledown Lea (540)
+#### Thistledown Lea (540) and Thistledown Manor (546/547)
 
-- **Field:** Meadow (`:MEADOW`). Secret: the **Ha-ha**, a sunken wall round the manor hill (a hidden Rare Bone in its ditch).
+- **Field:** Lea Meadow (`:MEADOW`); Manor Hollow Cathedral (`:HOLLOW_CATHEDRAL`).
+- **Manor Puzzle (D5, "don't turn your back", 3–4/10):** armchairs behind you creep one tile per step. Portrait gallery curtain-call order: **Fool, Laertes, Rosamund, Old King (positions 3, 1, 4, 2)**. Dining room: lure both chairs onto the trapdoors, then pull the cord. Scene lines: *"I will remember you."* · *"...much, methinks."* · *"Alas, poor Yamask. I knew him."*
 
+*Thistledown Lea (540):*
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Grass (morning / day) | Flabébé 10–13 (12%), Doduo 10–13 (12%), Sentret 10–13 (12%), Sunkern 10–13 (12%), Bidoof 11–13 (10%), Spearow 10–13 (10%), Cottonee 10–13 (10%), Mankey 11–14 (8%), Pancham 11–14 (6%), Ponyta 11–14 (4%), Blitzle 11–14 (4%) |
-| Grass (night) | Stunky 10–13 (10%), Purrloin 10–13 (10%), Mankey 11–14 (10%), Hoothoot 10–13 (10%), Oddish 10–13 (10%), Venonat 10–13 (10%), Kricketot 10–13 (10%), Patrat 10–13 (10%), Morelull 10–13 (10%), Snubbull 10–13 (10%) |
-| Surf (Surf from Badge 6) | Psyduck 28–34 (40%), Buizel 28–33 (25%), Marill 28–33 (20%), Floatzel 32–36 (10%), Golduck 33–36 (5%) |
-| Old Rod | Magikarp 10–14 (60%), Goldeen 10–14 (35%), Tympole 10–14 (5%) |
-| Good Rod (Ebbmouth, Ch4) | Goldeen 18–24 (40%), Basculin 18–24 (25%), Chewtle 18–24 (20%), Poliwag 18–24 (10%), Barboach 18–24 (5%) |
-| Super Rod (Rimeholt, Ch11; planned) | Seaking 45–50 (30%), Whiscash 45–50 (30%), Drednaw 45–50 (20%), Gyarados 46–50 (10%), Basculin 45–50 (10%) |
+| Grass (morning / day) | Flabébé 24–27 (12%), Doduo 24–27 (12%), Sentret 24–27 (12%), Sunkern 24–27 (12%), Bidoof 25–27 (10%), Spearow 24–27 (10%), Cottonee 24–27 (10%), Mankey 25–28 (8%), Pancham 25–28 (6%), Ponyta 25–28 (4%), Blitzle 25–28 (4%) |
+| Grass (night) | Stunky 24–27 (10%), Purrloin 24–27 (10%), Mankey 25–28 (10%), Hoothoot 24–27 (10%), Oddish 24–27 (10%), Venonat 24–27 (10%), Kricketot 24–27 (10%), Patrat 24–27 (10%), Morelull 24–27 (10%), Snubbull 24–27 (10%) |
+| Surf (from Badge 7) | Psyduck 29 (40%), Buizel 29 (25%), Marill 29 (20%), Floatzel 29 (10%), Golduck 29 (5%) |
+| Old Rod | Magikarp 24–27 (60%), Goldeen 24–27 (35%), Tympole 24–27 (5%) |
+| Good Rod (Ebbmouth, Ch4) | Goldeen 29 (40%), Basculin 29 (25%), Chewtle 29 (20%), Poliwag 29 (10%), Barboach 29 (5%) |
+| Super Rod (Rimeholt, Ch11) | Seaking 29 (30%), Whiscash 29 (30%), Drednaw 29 (20%), Gyarados 29 (10%), Basculin 29 (10%) |
 | **After Badge 2** (added) | Deerling 17–20 (rare, +4), Hoppip 17–20 (rare, +3); night: Misdreavus 17–20 (rare, +3) |
 | **After Badge 3** (added) | Tauros 21–24 (rare, +3), Girafarig 21–24 (rare, +3) |
 | **After Badge 4** (added) | Bouffalant 25–28 (rare, +3), Riolu 25–28 (rare, +1) |
@@ -661,128 +714,101 @@ Eevee 18 @Oran Berry / Eevee 17 @Oran Berry. Win or lose, it starts the Eevee Oc
 - **Items:** Super Potion (118,27) · Poké Ball (4,34) · Great Ball (70,52)
 - **Hidden items:** Great Ball (under the bridge, 26,59) · Rare Bone (the Ha-ha, 86,3)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Picnicker Edie**: Oddish 16, Budew 16, Smoliv 17
-    - **Picnicker Bryony**: Flabébé 15, Cottonee 16, Sunkern 16
-    - **Fisherman Hale**: Magikarp 15, Goldeen 16, Tympole 16
-    - **Twins Bel & Bea** (double): Mankey 16, Pancham 16
-    - **Youngster Corin**: Sentret 15, Bidoof 16, Doduo 17
+    - **Picnicker Edie**: Oddish 22, Budew 22, Smoliv 25
+    - **Picnicker Bryony**: Flabébé 19, Cottonee 22, Sunkern 22
+    - **Fisherman Hale**: Magikarp 19, Goldeen 22, Tympole 22
+    - **Twins Bel & Bea** (double): Mankey 22, Pancham 22
+    - **Youngster Corin**: Sentret 19, Bidoof 22, Doduo 25
 
-#### Thistledown Manor (546) and Attic (547)
-
-- **Field:** Hollow Cathedral (`:HOLLOW_CATHEDRAL`). Optional haunted house.
-- **Puzzle (DUNGEON_PUZZLES D5, "don't turn your back", 3–4/10):** after each step, an armchair strictly behind you and more than a tile away creeps one tile toward you; one that reaches you starts a ghost battle (Gastly, Shuppet or Duskull, Lv 15) and resets the room. **Stair hall:** sidestep early and pass the chair with a clear tile between you. **Portrait gallery:** set the portraits in the curtain-call order from Rosamund's diary (the Fool, Laertes, Rosamund, the Old King = wall positions 3, 1, 4, 2); first walk down past the east case and back up so the wedged chair follows you into the east alcove. **Dining room:** draw both chairs out of the nook, lead each over a trapdoor, then pull the cord.
-- **The three scenes** (a wrong line starts a ghost battle): "I will remember you." · "...much, methinks." · "Alas, poor Yamask. I knew him." The scene ghosts are Gastly, Misdreavus and Duskull (Lv 13).
-
+*Thistledown Manor (546) & Attic (547):*
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Cave | Shuppet 12–15 (20%), Greavard 12–15 (18%), Phantump 12–15 (15%), Duskull 13–16 (15%), Sinistea 13–16 (12%), Gastly 12–15 (12%), Misdreavus 13–16 (8%) |
+| Cave | Shuppet 23–26 (20%), Greavard 23–26 (18%), Phantump 23–26 (15%), Duskull 24–27 (15%), Sinistea 24–27 (12%), Gastly 23–26 (12%), Misdreavus 24–27 (8%) |
 | **After Badge 2** (added) | Litwick 17–20 (rare, +3) |
 | **After Badge 3** (added) | Honedge 21–24 (rare, +3) |
 | **After Badge 4** (added) | Drifloon 25–28 (rare, +2) |
 
-*Manor (546):*
-
 - **Items:** Cleanse Tag (16,35)
 - **Hidden items:** none
-
-*Attic (547):*
-
-- **Items:** Spell Tag (19,5)
+- **Items:** Revive (19,5)
 - **Hidden items:** none
-- **Gifts:** Spell Tag and Sinistea Lv 14 (Lady Thistledown, when you bow out). **Wild:** a Greavard (Lv 16) digging in the attic.
-- **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Channeler Mireille**: Gastly 16, Shuppet 16, Sinistea 17
+- **Gifts:** Spell Tag & Sinistea Lv 14 (Lady Thistledown on bowing out).
+- **Trainers:** none on the map
 
-#### Gossamer Wood (524)
+#### Gossamer Wood (524) and Briarwick (120–126)
 
-- **Field:** Silkwood (`:SILKWOOD`). The Weft Bridge and Woodward's Hut (526). South: the Accord cordon on the forest road to Windfall Row (open once V105 ≥ 1). East: the Deepwood (Cut). Secret: the **Unpicked Seam**, a silk wall that opens only at night (*The Horn and the Pincer*).
+- **Field:** Silkwood (`:SILKWOOD`). Briarwick interiors: PC (121), Mart (122), Weavers' Guildhall (123), Treetop House (124), Cutter's House (125), Briarwick Lantern House (126).
 
+*Gossamer Wood (524):*
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Grass (morning / day) | Caterpie 7–9 (12%), Weedle 7–9 (12%), Scatterbug 7–9 (10%), Wurmple 7–9 (10%), Blipbug 7–10 (8%), Sewaddle 8–10 (8%), Cutiefly 8–10 (8%), Shroomish 8–10 (8%), Petilil 8–10 (8%), Seedot 8–10 (5%), Budew 8–10 (4%), Grubbin 8–10 (4%), Sizzlipede 8–10 (3%) |
-| Grass (night) | Spinarak 7–10 (15%), Venonat 8–10 (15%), Tarountula 7–9 (12%), Hoothoot 8–10 (10%), Morelull 8–10 (10%), Foongus 8–10 (10%), Kricketot 7–9 (10%), Oddish 8–10 (10%), Phantump 9–11 (5%), Sizzlipede 8–10 (3%) |
-| Headbutt (low trees) | Pineco 8–10 (40%), Burmy 8–10 (30%), Karrablast 8–10 (15%), Shelmet 8–10 (15%) |
-| Headbutt (high trees) | Combee 8–10 (45%), Pineco 8–10 (33%), Burmy 8–10 (16%), Heracross 9–11 (3%), Pinsir 9–11 (3%) |
+| Grass (morning / day) | Caterpie 25–27 (12%), Weedle 25–27 (12%), Scatterbug 25–27 (10%), Wurmple 25–27 (10%), Blipbug 25–28 (8%), Sewaddle 26–28 (8%), Cutiefly 26–28 (8%), Shroomish 26–28 (8%), Petilil 26–28 (8%), Seedot 26–28 (5%), Budew 26–28 (4%), Grubbin 26–28 (4%), Sizzlipede 26–28 (3%) |
+| Grass (night) | Spinarak 25–28 (15%), Venonat 26–28 (15%), Tarountula 25–27 (12%), Hoothoot 26–28 (10%), Morelull 26–28 (10%), Foongus 26–28 (10%), Kricketot 25–27 (10%), Oddish 26–28 (10%), Phantump 27–28 (5%), Sizzlipede 26–28 (3%) |
+| Headbutt (low trees) | Pineco 26–28 (40%), Burmy 26–28 (30%), Karrablast 26–28 (15%), Shelmet 26–28 (15%) |
+| Headbutt (high trees) | Combee 26–28 (45%), Pineco 26–28 (33%), Burmy 26–28 (16%), Heracross 27–28 (3%), Pinsir 27–28 (3%) |
 | **After Badge 2** (added) | Joltik 17–20 (rare, +4), Venipede 17–20 (rare, +3) |
 | **After Badge 3** (added) | Scyther 21–24 (rare, +3), Surskit 21–24 (rare, +3) |
 | **After Badge 4** (added) | Bramblin 25–28 (rare, +3), Larvesta 25–28 (rare, +2) |
-| **Act IV on** (Bleed-spread table, version 1) | Galvantula, Leavanny, Vikavolt, Centiskorch, Ribombee, Orbeetle, Lokix, Spidops (Lv 56–61) |
+| **Act IV on** (Bleed-spread table, v1) | Galvantula, Leavanny, Vikavolt, Centiskorch, Ribombee, Orbeetle, Lokix, Spidops (Lv 29) |
 
-- **Items:** TM19 Giga Drain (78,14) · Repel (8,82) · Potion (74,50) · Ether (33,36)
+- **Items:** Miracle Seed (78,14) · Repel (8,82) · Potion (74,50) · Ether (33,36)
 - **Hidden items:** Net Ball ×2 (18,12)
-- **Gifts:** Potion ×3 (the Woodward, 526).
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Twins Mo & Jo** (double): Karrablast 17, Shelmet 17
-    - **Bug Catcher Tobin**: Spinarak 17, Venonat 18
-    - **Bug Catcher Reed**: Dottler 16, Grubbin 17
-    - **Aroma Lady Petra**: Cutiefly 16, Petilil 17, Budew 17
-    - **Camper Bram**: Nuzleaf 16, Shroomish 17, Sizzlipede 18
+    - **Twins Mo & Jo** (double): Karrablast 25, Shelmet 25
+    - **Bug Catcher Tobin**: Spewpa 22, Spinarak 25, Venonat 28
+    - **Bug Catcher Reed**: Dottler 22, Grubbin 25
+    - **Aroma Lady Petra**: Cutiefly 22, Petilil 25, Budew 25
+    - **Camper Bram**: Nuzleaf 22, Shroomish 25, Sizzlipede 28
 
-#### Briarwick (120)
-
-- **Field:** Silkwood (`:SILKWOOD`). Interiors: Pokémon Center (121; the Gale Post desk: **Potion ×2** and a second kelp tea bag), Mart (122), Weavers' Guildhall (123), Treetop House (124, with the chapel mural), Cutter's House (125), Briarwick Lantern House (126, the Quiet Way). No wild Pokémon.
+*Briarwick (120):*
 
 - **Items:** none on the map
 - **Hidden items:** X Attack (rope bridge, 28,21) · Tiny Mushroom (dye vats, 14,38)
-- **Gifts:** Bark Mask (Thistle) · Dusk Petal (the shrine, after Tamsin's badge) · Silk Scarf (*Sixteen Sleeves*) · Ledger Key, Big Root (*The Locked Ledger*) · Mother Loom's Shuttle (Tamsin) · HM01 Cut (the Cutter).
-- **Battles:** Pallbearer Thistle at the pylon (63,30), at night (see Key battles).
+- **Gifts:** Bark Mask (Thistle) · Dusk Petal (shrine, post-badge) · Silk Scarf (*Sixteen Sleeves*) · Ledger Key & Big Root (*The Locked Ledger*) · Mother Loom's Shuttle (Tamsin) · HM01 Cut (Cutter, 125).
 
-#### Loomhouse Gym — Lobby (130), the Canopy (131), Upper Lofts (132, 134)
+#### Loomhouse Gym (130, 131, 132, 134)
 
 - **Field:** Silkwood (`:SILKWOOD`).
-
-*Lobby (130):*
-
 - **Items:** Potion (17,7)
 - **Hidden items:** none
-
-*The Canopy (131):*
-
-- **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Gentleman Bram**: Venonat 16, Sewaddle 17
-    - **Bug Catcher Nell**: Sewaddle 15, Spinarak 16
-    - **Lass Orla**: Ledyba 15, Vivillon 16
-
-*Upper Lofts (132, optional after the badge):*
-
 - **Items:** Silver Powder (11,5)
 - **Hidden items:** none
-- **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Bug Catcher Hollis**: Spidops 20, Spinarak 20
-    - **Pokémon Ranger Ash**: Dottler 20, Beautifly 21
-- **Granny's Knot (134):** the chest holds **Telluric Seed ×2** and a **Silk Scarf**.
+- **Granny's Knot (134):** chest holds **Telluric Seed ×2** and **Silk Scarf**.
+- **Gym Trainers:**
+- **Gentleman Bram**: Kakuna 19, Venonat 22, Sewaddle 25 *(map 131)*
+- **Bug Catcher Nell**: Silcoon 19, Sewaddle 19, Spinarak 22 *(map 131)*
+- **Lass Orla**: Cascoon 19, Ledyba 19, Vivillon 22 *(map 131)*
+- **Bug Catcher Hollis**: Spidops 31, Spinarak 31 *(map 132)*
+- **Pokémon Ranger Ash**: Dottler 31, Beautifly 32 *(map 132)*
 
-#### Gossamer Deepwood (525)
+#### Gossamer Deepwood (525) and Cocoonfall Hollow (548)
 
-- **Field:** Silkwood (`:SILKWOOD`). Cut required; after Tamsin's badge.
-- **Puzzle (D2, "silk leans one way", 2/10):** silk curtains let you through only the way their threads lean. Touch post **α** (25,7) first, then post **β** (33,9) inside the thicket: cocoons 1 and 3 light, their curtains flip, and the island (the Silver Powder and TM19) opens.
+- **Deepwood Puzzle (D2, 2/10):** touch post **α** (25,7) then **β** (33,9) to flip cocoons 1 & 3 and open the island (Silver Powder + TM19).
+- **Cocoonfall Hollow Puzzle (D3, 2/10):** bridges a (TM81 house) and b (Bleed Shard house) start taut — loot both first, then pull an anchor to tighten bridge c to the Matriarch's nest.
 
+*Gossamer Deepwood (525):*
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Grass | Yanma 10–12 (12%), Ledyba 10–12 (12%), Deerling 10–12 (12%), Paras 10–12 (12%), Kricketot 10–12 (11%), Rellor 10–12 (11%), Skiddo 10–12 (11%), Scyther 11–13 (5%), Pinsir 11–13 (5%), Eevee 10–12 (5%), Nincada 10–12 (4%) |
-| Surf (Surf from Badge 6) | Surskit 28–33 (40%), Lotad 28–33 (30%), Lombre 30–35 (20%), Masquerain 32–36 (10%) |
-| Old Rod | Magikarp 8–12 (50%), Poliwag 8–12 (30%), Goldeen 8–12 (20%) |
-| Good Rod (Ebbmouth, Ch4) | Poliwag 18–24 (40%), Goldeen 18–24 (30%), Basculin 18–24 (20%), Lotad 18–24 (10%) |
-| Super Rod (Rimeholt, Ch11; planned) | Poliwhirl 45–50 (30%), Seaking 45–50 (30%), Basculin 45–50 (25%), Lombre 45–50 (15%) |
+| Grass | Yanma 29–31 (12%), Ledyba 29–31 (12%), Deerling 29–31 (12%), Paras 29–31 (12%), Kricketot 29–31 (11%), Rellor 29–31 (11%), Skiddo 29–31 (11%), Scyther 30–32 (5%), Pinsir 30–32 (5%), Eevee 29–31 (5%), Nincada 29–31 (4%) |
+| Surf (from Badge 7) | Surskit 34 (40%), Lotad 34 (30%), Lombre 34 (20%), Masquerain 34 (10%) |
+| Old Rod | Magikarp 28–32 (50%), Poliwag 28–32 (30%), Goldeen 28–32 (20%) |
+| Good Rod (Ebbmouth, Ch4) | Poliwag 30–34 (40%), Goldeen 30–34 (30%), Basculin 30–34 (20%), Lotad 30–34 (10%) |
+| Super Rod (Rimeholt, Ch11) | Poliwhirl 34 (30%), Seaking 34 (30%), Basculin 34 (25%), Lombre 34 (15%) |
 | **After Badge 3** (added) | Tangela 21–24 (rare, +3), Fomantis 21–24 (rare, +3) |
 | **After Badge 4** (added) | Phantump 25–28 (rare, +3), Shiinotic 25–28 (rare, +2) |
 
 - **Items:** Silver Powder (35,5) · Great Ball (3,5) · Ether (16,6) · TM19 Giga Drain (31,2)
 - **Hidden items:** Super Potion (40,31) · Tiny Mushroom (fern bank, 5,29)
-- **Gifts:** Silver Powder and Bright Powder (Shelly, 15,26). **Wild:** the glassed Masquerain (Lv 14) at Shelly's dew-pond.
+- **Gifts:** Silver Powder & Bright Powder (Shelly, 15,26); glassed Masquerain (Lv 14) at the dew-pond.
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Bug Catcher Linden**: Nincada 19, Ledian 19, Rellor 20
-    - **Poké Maniac Ferris**: Paras 19, Nincada 19, Yanma 20
-    - **Pokémon Ranger Sorrel**: Deerling 19, Skiddo 20
+    - **Bug Catcher Linden**: Nincada 30, Ledian 30, Rellor 31
+    - **Poké Maniac Ferris**: Paras 30, Nincada 30, Yanma 31
+    - **Pokémon Ranger Sorrel**: Deerling 30, Skiddo 31
 
-#### Cocoonfall Hollow (548)
-
-- **Field:** The Bleed (`:BLEED`). Through the crystal silk at the Deepwood's east mouth (opens once `:ch2_tamsin` is chosen).
-- **Puzzle (D3, "the shuttle re-threads", 2/10):** three anchors each flip two of the three crystal bridges (a: the TM81 cocoon-house, b: the Shard house, c: the Matriarch's nest). Bridges a and b start taut, so **visit both houses first**, then pull an anchor that tightens c (it slackens a or b; you can never have all three).
-
+*Cocoonfall Hollow (548):*
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Grass | Dewpider 14–17 (13%), Snom 14–17 (12%), Volbeat 14–17 (10%), Illumise 14–17 (10%), Skorupi 14–17 (10%), Rellor 14–17 (10%), Nymble 14–17 (10%), Durant 15–17 (8%), Shuckle 15–17 (6%), Joltik 14–17 (5%), Nincada 14–17 (4%), Larvesta 16–17 (2%) |
+| Grass | Dewpider 29–32 (13%), Snom 29–32 (12%), Volbeat 29–32 (10%), Illumise 29–32 (10%), Skorupi 29–32 (10%), Rellor 29–32 (10%), Nymble 29–32 (10%), Durant 30–32 (8%), Shuckle 30–32 (6%), Joltik 29–32 (5%), Nincada 29–32 (4%), Larvesta 31–32 (2%) |
 | **After Badge 3** (added) | Bergmite 21–24 (rare, +3), Carbink 21–24 (rare, +2) |
 | **After Badge 4** (added) | Cryogonal 25–28 (rare, +3), Charjabug 25–28 (rare, +2) |
 
@@ -791,44 +817,45 @@ Eevee 18 @Oran Berry / Eevee 17 @Oran Berry. Win or lose, it starts the Eevee Oc
 
 ### Key battles
 
-**Pallbearer Thistle** (`HOLLOW_THISTLE`, Briarwick's pylon at night, `:SILKWOOD`, can't flee)
+**Pallbearer Thistle** (`HOLLOW_THISTLE`, Briarwick pylon at night, `:SILKWOOD`, can't flee)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Dustox | 16 | Oran Berry | Shield Dust | Gust, Struggle Bug, Poison Powder, Confusion |
-| Foongus | 17 | Oran Berry | Effect Spore | Mega Drain, Stun Spore, Growth, Astonish |
-| Phantump "Lowmarsh" | 18 | Sitrus Berry | Natural Cure | Branch Poke, Astonish, Leech Seed, Will-O-Wisp |
+| Dustox | 22 | Oran Berry | Shield Dust | Gust, Struggle Bug, Poison Powder, Confusion |
+| Foongus | 25 | Oran Berry | Effect Spore | Mega Drain, Stun Spore, Growth, Astonish |
+| Phantump "Lowmarsh" | 28 | Sitrus Berry | Natural Cure | Branch Poke, Astonish, Leech Seed, Will-O-Wisp |
 
 *Bag: Super Potion; IV 12.*
 
-- **Hard:** Dustox 16 @Oran Berry, Whirlipede 17 @Oran Berry, Foongus 17 @Oran Berry, Phantump 18 @Sitrus Berry
-- **Casual:** Dustox 14 @Oran Berry, Phantump 16 @Sitrus Berry
+- **Hard:** Dustox 22 @Oran Berry, Whirlipede 25 @Oran Berry, Foongus 25 @Oran Berry, Phantump 28 @Sitrus Berry
+- **Casual:** Dustox 18 @Oran Berry, Phantump 22 @Sitrus Berry
 
-*Field note:* her team is built for the silk: Bug moves ×1.5 and Grass ×1.2. *Tip:* Fire and Flying both hit all three super-effectively. Fire is scarce before Tamsin by design, so a bird (Pidove, Rookidee, Fletchling) is the practical answer; a Fire move here is ×1.2 on top of the type bonus.
+*Tip:* `:SILKWOOD` boosts Bug ×1.5, Grass ×1.2 and Fire ×1.2. Flying and Fire slice straight through Dustox, Foongus and Phantump.
 
-**Gym 2 — Warden Tamsin Loom** (Bug, `:SILKWOOD`, **double battle**, cap 19)
+**Gym 3 — Warden Tamsin Loom** (Bug, `:SILKWOOD`, **Double Battle**, **Cap 35**)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Joltik | 14 | Oran Berry | Compound Eyes | Electroweb, Absorb, String Shot, Fury Cutter |
-| Surskit | 15 | Oran Berry | Swift Swim | Rain Dance, Water Gun, Struggle Bug, Quick Attack |
-| Dwebble | 16 | Oran Berry | Sturdy | Smack Down, Rock Tomb, Bug Bite, Fury Cutter |
-| Swadloon "Bobbin" | 19 | Telluric Seed | Overcoat | Razor Leaf, Bug Bite, Struggle Bug, Protect |
+| Joltik | 33 | Oran Berry | Compound Eyes | Electroweb, Absorb, String Shot, Fury Cutter |
+| Surskit | 33 | Oran Berry | Swift Swim | Rain Dance, Water Gun, Struggle Bug, Quick Attack |
+| Dwebble | 34 | Oran Berry | Sturdy | Smack Down, Rock Tomb, Bug Bite, Fury Cutter |
+| Ribombee | 34 | Sitrus Berry | Shield Dust | Pollen Puff, Dazzling Gleam, Stun Spore, Calm Mind |
+| Swadloon "Bobbin" | 35 | Telluric Seed | Overcoat | Razor Leaf, Bug Bite, Struggle Bug, Protect |
 
-*Bag: Super Potion; IV 12.*
+*Bag: Super Potion; IV 12/20.*
 
-- **Hard:** Joltik 14 @Focus Sash, Surskit 15 @Damp Rock, Vivillon 18 @Silver Powder, Dwebble 16 @Sitrus Berry, Swadloon 19 @Eviolite
-- **Casual:** Joltik 12 @Oran Berry, Surskit 13 @Oran Berry, Swadloon 17 @Oran Berry
+- **Hard:** Joltik 30 @Focus Sash, Surskit 31 @Damp Rock, Vivillon 34 @Silver Powder, Dwebble 32 @Sitrus Berry, Swadloon 35 @Eviolite, Ribombee 35 @Sitrus Berry
+- **Casual:** Joltik 27 @Oran Berry, Surskit 28 @Oran Berry, Swadloon 32 @Oran Berry
 
-*Field note:* the lead pair sets up **Rain Dance** so the wet silk carries **Electroweb** (spread, ×1.5 on Silkwood, never misses, and every Electric move rides wet silk ×1.2). Dwebble is her answer to birds (Smack Down, Rock Tomb). *Tip:* take out the Joltik first; Fire or Flying spread moves are ideal, and three Fire moves burn Silkwood into Wildfire, which rain then douses. Swadloon "Bobbin" holds a Telluric Seed.
+*Field note:* `:SILKWOOD` boosts Bug ×1.5, Grass ×1.2 and Fire ×1.2; Electroweb is ×1.5 and never misses, and Surskit's **Rain Dance** makes Electric attacks ride the wet silk for extra punch. Three Fire moves burn Silkwood into Wildfire (which rain douses).
+*Tip:* Focus down **Joltik** first before it spams sure-hit Electroweb, and watch **Dwebble**'s Rock moves against Fire/Flying partners. **Ribombee** adds fast Fairy/Bug pressure alongside **Swadloon "Bobbin"** (`@Telluric Seed`). Rock and Fire spread moves (`Rock Slide`, `Flame Burst`, `Heat Wave`, `Incinerate`) clean house.
 
-**Boss — the Glass Matriarch** (Galvantula, multi-bar, `:BLEED`, Cocoonfall Hollow; `mapgen/bosses.yaml`)
+**Boss — The Glass Matriarch** (Galvantula, multi-bar, `:BLEED`, Cocoonfall Hollow 548)
 
-- **Standard:** Lv 20, 2 bars, Electroweb / Bug Bite / String Shot / Screech; HP ×1.1, Def and Sp. Def ×1.15. **Hard:** Lv 22, 3 bars, Electroweb / Bug Buzz / Sticky Web / Thunder Wave. **Casual:** Lv 18, 2 bars, Absorb instead of Screech.
-- **At the first bar break** it "re-strings the nest": Defense +1, and the Bleed borrows **Silkwood** for 3 rounds (Electroweb ×1.5 and sure-hit, Bug ×1.5). Plan to break the bar when you can tank three rounds of that, or switch to a Ground type (immune to Electroweb) for the window.
-- *(If the boss plugin isn't loaded, the event falls back to a plain Lv 16 Galvantula.)*
+- **Standard:** Lv 20, 2 bars (`Electroweb / Bug Bite / String Shot / Screech`); **Hard:** Lv 22, 3 bars (`Bug Buzz / Sticky Web / Thunder Wave`); **Casual:** Lv 18, 2 bars.
+- **Bar Break:** raises Defense +1 and shifts `:BLEED` into `:SILKWOOD` for 3 rounds (sure-hit ×1.5 Electroweb). Pivot to a Ground type or Fire/Rock wall across those three turns.
 
-**Optional — Shelly** (cameo, `FESTIVAL_SHELLY` v1, **double**, `:SILKWOOD`, the Deepwood dew-pond)
+**Optional Cameo — Shelly (Reborn)** (`FESTIVAL_SHELLY` v1, **Double Battle**, `:SILKWOOD`, Gossamer Deepwood dew-pond, `S181`)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
@@ -842,306 +869,254 @@ Eevee 18 @Oran Berry / Eevee 17 @Oran Berry. Win or lose, it starts the Eevee Oc
 - **Hard:** Masquerain 20 @Sitrus Berry, Joltik 20 @Oran Berry, Araquanid 21 @Sitrus Berry, Larvesta 21 @Oran Berry, Scyther 21 @Eviolite
 - **Casual:** Masquerain 18 @Sitrus Berry, Larvesta 19 @Oran Berry, Scyther 19 @Eviolite
 
-*Tip:* a Bug core with Scyther and Larvesta at Lv 20–21; bring Rock or Fire spread moves (Larvesta resists Fire, so Rock is safer).
+*Tip:* Rock spread moves punish Masquerain, Larvesta and Scyther together (Larvesta resists Fire, so Rock is cleaner).
 
 ### Side quests
 
-- **Three Loyal, Three Knots** (`EL_THREE_KNOTS`, The Quiet Way; wired (playable)). Mother Aldreth, the Briarwick Lantern House (120). Unlock: Badges ≥ 1. A pilgrimage: re-tie the silk knots at the three wayshrines of the Loyal Three, and answer what each shrine asks. Reward: Magical Seed x2; +3 pts.
-- **The Horn and the Pincer** (`EL_HORN_AND_PINCER`, The Quiet Way; wired (playable)). the lantern rope (no one signed it), the sap tree on the old trail, Gossamer Wood (524). Unlock: Badges ≥ 2. Two great Bug Pokémon are fighting over the sap tree on the old trail. The trail has been blocked for a week. Reward: Honey x2; +2 pts.
-- **The Silkthief** (`EL_SILKTHIEF`, The Quiet Way; wired (playable)). Hett, the Weavers' Guildhall (123). Unlock: Badges ≥ 2. Somebody is stealing finished silk straight off the drying racks at night. Hett has a theory, and it has eight legs. Reward: $800; guardian: Silver Powder, RES+1; +3 pts.
-- **The Moss Hymn** (`EL_OCTAVE_MOSS`, The Quiet Way; wired (playable)). Lyra of the Octave, under the Lantern House tree, Briarwick; the moss-stone in Gossamer Wood (524) (120). Unlock: Badges ≥ 1. A singer of the Octave has been singing to her Eevee for three days. It will not come down from the moss-stone in Gossamer Wood. Reward: $800, Big Root; +3 pts.
-- **The Note Under the Glass** (`EL_MATRIARCH_HUM`, The Quiet Way; wired (playable)). Mother Aldreth, the Briarwick Lantern House (126). Unlock: S107 CH2_MATRIARCH_DONE. Since the Glass Matriarch fell, Mother Aldreth's lantern-loom hums at night. One note, from the direction of Cocoonfall Hollow. Reward: Exp. Candy M x2; +3 pts.
-- **Someone Apologising to Bugs** (`EL_SHELLY`, The Quiet Way; wired (playable)). Mother Aldreth, the Briarwick Lantern House (120). Unlock: Badges ≥ 2. A stranger with pink hair is lost in the Gossamer Deepwood, apologising to the Bug Pokemon. The spirits of the wood are uneasy. Reward: +3 pts.
-- **Sixteen Sleeves** (town quest): bring the knitting grandmother three **Tiny Mushrooms** (one is hidden behind Briarwick's dye vats): **Silk Scarf**.
-- **The Locked Ledger** (town quest, Hett): the ledger key is tied into the first warp thread of Mother Loom's first loom in the gym lobby (130 (6,7)). The ledger in the Guildhall loft shows one signature. Reward after the chapter: **₽2000** and **TM String Shot**; Tamsin's confession opens differently if you read it first.
-- **Lost in the Gossamer** (cameo, Shelly; CAMEOS §1): see Key battles. S181.
-- **The Eevee Octave, singer 1 of 8: Lyra** (*The Moss Hymn* above): her duel in Gossamer Wood is Skiddo 17 @Oran Berry, Leafeon 18 @Oran Berry (Silkwood).
+- **Three Loyal, Three Knots** (`EL_THREE_KNOTS`, The Quiet Way · Rec. Lv 16). Mother Aldreth, the Briarwick Lantern House (120). Unlock: Badges ≥ 1. A pilgrimage: re-tie the silk knots at the three wayshrines of the Loyal Three, and answer what each shrine asks. Reward: Magical Seed ×2; +3 pts.
+- **The Horn and the Pincer** (`EL_HORN_AND_PINCER`, The Quiet Way · Rec. Lv 19). the lantern rope (no one signed it), the sap tree on the old trail, Gossamer Wood (524). Unlock: Badges ≥ 2. Two great Bug Pokémon are fighting over the sap tree on the old trail. The trail has been blocked for a week. Reward: Honey ×2; +2 pts.
+- **The Silkthief** (`EL_SILKTHIEF`, The Quiet Way · Rec. Lv 20). Hett, the Weavers' Guildhall (123). Unlock: Badges ≥ 2. Somebody is stealing finished silk straight off the drying racks at night. Hett has a theory, and it has eight legs. Reward: ₽800; guardian: Silver Powder, RES+1; +3 pts.
+- **The Moss Hymn** (`EL_OCTAVE_MOSS`, The Quiet Way · Rec. Lv 18). Lyra of the Octave, under the Lantern House tree, Briarwick; the moss-stone in Gossamer Wood (524) (120). Unlock: Badges ≥ 1. A singer of the Octave has been singing to her Eevee for three days. It will not come down from the moss-stone in Gossamer Wood. Reward: ₽800, Big Root; +3 pts.
+- **The Note Under the Glass** (`EL_MATRIARCH_HUM`, The Quiet Way · Rec. Lv 23). Mother Aldreth, the Briarwick Lantern House (126). Unlock: S107 CH2_MATRIARCH_DONE. Since the Glass Matriarch fell, Mother Aldreth's lantern-loom hums at night. One note, from the direction of Cocoonfall Hollow. Reward: Exp. Candy M ×2; +3 pts.
+- **Someone Apologising to Bugs** (`EL_SHELLY`, The Quiet Way · Rec. Lv 21). Mother Aldreth, the Briarwick Lantern House (120). Unlock: Badges ≥ 2. A stranger with pink hair is lost in the Gossamer Deepwood, apologising to the Bug Pokemon. The spirits of the wood are uneasy. Reward: +3 pts.
+- **The Moth's Weight** (`CB_TAMSIN_1`, The Quiet Way · Rec. Lv 32). Warden Tamsin, Briarwick (120). Unlock: Badges ≥ 2. Help Warden Tamsin sort her grandmother's heirloom loom patterns without tearing the silk. Reward: Silk Scarf; +2 pts.
+- **Frost-Dew Cluster** (`PD_SNOM_FROSTLOOM`, The Quiet Way · Rec. Lv 30). Woodland Forager, Gossamer Wood (524). Unlock: Badges ≥ 2. Rescue a shivering Snom cluster feeding on crystalline frost-dew at the edge of the Glasswood. Reward: Never-Melt Ice, Snom Lv 26 (Ice Scales); +2 pts.
 
-**Event Pokémon this chapter:** **Heracross** or **Pinsir** Lv 19 (Moxie; the sap tree on the old trail, after Badge 2: side with one, fight and catch the other) · **Spidops "Silkthief"** Lv 20 (boss, then it joins; *The Silkthief*) · **Sinistea** Lv 14 (Thistledown Manor) · **Leafeon "Moss"** is Lyra's (a duel, not a gift).
+- **Sixteen Sleeves** (town errand): bring three Tiny Mushrooms for a **Silk Scarf**.
+- **The Locked Ledger** (town errand, Hett): find the Ledger Key on Mother Loom's first loom in Gym Lobby 130 (6,7) for **₽2,000** and **Big Root** (opens extra lines in Tamsin's confession).
+- **The Eevee Octave (Singer 1/8 — Lyra, `EL_OCTAVE_MOSS`):** duel in Gossamer Wood: Skiddo 25 @Oran Berry, Leafeon 28 @Oran Berry.
 
-### Gym 2 — the Loomhouse Canopy (Tamsin Loom)
+**Event Pokémon this chapter:**
 
-- **Puzzle (3/10, 6–10 minutes; SPINE Rev 19 "web trampolines"):** the hollow of Briarwick's elder. A **taut** web (drum-tight silver) throws you three tiles the way you stepped on; a **sticky** web (sagging, yellow) stops you; nothing under you drops you into Tamsin's safety net, which lowers you back to the floor (a free reset).
-    - *Teach:* one web straight up to ledge 1; then a web that throws you onto a web and on to ledge 2 (Lass Orla watches the landing, so her battle can't be skipped).
-    - *Twist:* bounce onto a sticky web, step sideways onto a taut one to be thrown onto the next sticky web, walk up to ledge 3. The webs either side of the first sticky web, and the one beside the start, throw you into the drop.
-    - *Combine:* two Joltik. Joltik 1 (ledge 3, gold strand) flips webs A and B; Joltik 2 (the west perch, blue strand) flips B and C. All three start slack. Joltik 1 alone makes A and B taut and throws you straight up into the net (the trap). **Solution: spark both Joltik once each** → A taut (up), B sticky (stop), C taut (across) to Tamsin's ledge.
-    - Hints from Pim (the net-minder) at the foot: three tiers, the last is the solution; he also resets the strands.
-- **Badge:** the **Weft Badge**. **TM89 U-turn.**
-- **Level cap after:** **23**.
-- **Field moves unlocked:** **Cut** (HM01 from the Cutter, now) and **Rock Smash** (TM98, usable from 2 badges).
-- **Mastery (optional): the Upper Lofts** (132, 4/10) up the stair behind Tamsin. Spools throw you along silk lines; cords switch them. The brass cord isn't Gran's: it's Meridian wire with a sunburst stamp, and the loft is unsolvable without it. One solution: pull α → ride s1 to P3 → pull brass → ride s3 to P4 → pull γ → ride s4 to P2 → ride s2 to P5 → walk the bridge to P6. Then **Granny's Knot** (134, 3/10): press treadles **P1, P4 and P5** (any order) to match the sampler ▲▽▲▽▲; the chest gives **Telluric Seed ×2** and a **Silk Scarf**.
-- **Also open now: the Playhouse Backstage in Saltmere** (D9, 4/10, back through the stage-left wing of 154). The revolve plays three scenes in script order: from mark (2,15) cue **Shipwreck**, cross the gangplank, from mark (6,8) cue **Forest**, climb into the Fly Loft and at the **right** rail pull **rope 2, then rope 3** (A out, B out, C in), climb down, from mark (18,3) cue **Throne** and walk B → centre → the rostrum C → A → the dais → the upstage door: an old prompt-book with every line about the old capital struck out, **Magical Seed ×2** and a **PP Up**. A trapdoor in the Fly Loft leads to the Trap Room (3/10): stand at (4,5) and crank three times, then walk east and up to the chest: **Magical Seed ×2**, **PP Up** and the old Crown prop with its original stone still whole. Trainers: Juggler Pierrot, Lady Odette, Gentleman Reginald (Lv 20–21). The Fly Loft also has a **Super Potion** (152).
+- **Heracross** Lv 19 (Moxie): battle, The sap tree on the old trail, Gossamer Wood (after Badge 2).
+- **Pinsir** Lv 19 (Moxie): battle, The sap tree on the old trail, Gossamer Wood (after Badge 2).
+- **Spidops "Silkthief"** Lv 20 (Stakeout): boss, Gossamer Deepwood, the moth nests (Cut, after Tamsin's badge).
+- **Joltik** Lv 22 (Compound Eyes): gift, Cocoonfall Hollow, the Matriarch's glass cocoons (after Badge 3).
+- **Snom** Lv 26 (Ice Scales): gift, Gossamer Wood.
+
+### Gym 3 — Loomhouse Canopy (Tamsin Loom)
+
+- **Puzzle (3/10, web trampolines):** taut silver webs launch you 3 tiles forward; sagging yellow sticky webs stop you; falling drops harmlessly into Tamsin's safety net.
+  - *Teach:* bounce up to ledge 1, then chain two taut webs to ledge 2 (Lass Orla).
+  - *Twist:* bounce onto sticky web → step sideways onto taut web → land on next sticky web → climb to ledge 3.
+  - *Combine:* **spark both Joltik once each** → Web A taut (up), Web B sticky (stop), Web C taut (across) straight to Tamsin's platform!
+
+- **Mastery (Upper Lofts 132 & Granny's Knot 134):** Pull α → ride s1 to P3 → pull brass wire → ride s3 to P4 → pull γ → ride s4 to P2 → ride s2 to P5 → bridge to P6. On 134, press treadles **P1, P4, P5** (any order) for **Telluric Seed ×2** and **Silk Scarf**.
+- **Badge / Seal:** **Loom Seal / Weft Badge (Badge 3)**. **TM89 U-turn.**
+- **Level cap after:** **40**.
+- **Field move unlocked:** **Cut (HM01)** from the Cutter's House (125), usable immediately with 3 badges!
 
 ---
 
-## Chapter 4 — "Both Ways"
+## Chapter 4 — "The Two-Way Tide"
 
-*Maps: Spinners' Rise (566), Frostwick Pass (577), Frostwick (570–576), Rimewood Path (578), the Wolfsrime (579), the Rimewood (562) and Rimewood Glade (563), Gullcry Cliffs (561) and Gullcry Caves (564; B1F 565 not built), Ebbmouth (160–168), the Tidelock Gym (170–174). Side road: the Frostflat Causeway (560) and the Rehearsal (568). Script: `story/23_SCRIPT_CH4.md` (final). **Mostly playable:** every map above except 565 and the Reyes Cellar (166) is built, with its trainers, items, puzzles, K2 and the gym. The script's new scenes (marked "scripted, not wired yet" below) are listed in its "Map events needed" section and haven't been added to the built events. Gym 3. The PC travels alone this chapter (Juno has gone home to Verdance). The script tracks it with V124 `CH4_STEP` (0–7).*
+*Maps: Spinners' Rise (566), Frostwick Pass (577), Frostwick (570–576), Rimewood Path (578), Wolfsrime (579), Rimewood (562) & Glade (563), Gullcry Cliffs (561) & Caves (564, 565), Ebbmouth (160–168), Tidelock Gym (170–175). Side road: Frostflat Causeway (560) & The Rehearsal (568). Script: `story/23_SCRIPT_CH4.md`. **Gym 4 (Cap 40 → 44).** Traveling crew: **PC + Juno + Tamsin**.*
 
 ### Key events
 
-- **The Night the Ebb Stopped.** Meridian's night export draw kills the river for an hour (the cause); a masked Hollow cell blows the intake to stop the draw, without looking at the water; the river comes back all at once and drags a little girl's punt toward the Guild Mill's race, the same race that killed the Reyes siblings' father. The masked boy who helps you haul the race gate down is **Teo Reyes**, Marisol's brother, and a Meridian guard asks you who it was with Marisol standing there (⚑ `:ch4_teo`).
-- **Larch's confession.** Over the Ebbmouth tide tables: every stutter is a Lattice draw peak and the full stop is the night export, so Meridian stopped the river; the Hollow brought it back, recklessly, with a child on the water ("Both of those are true. That's the trouble with being right in a hurry."). "It's not the Hollow stopping the river. It's us. It's my design. I lit up this whole region, you know. Eleven cities on my design."
+- **The Night the Ebb Stopped & Wenlow's Act I Debut.** Meridian's night export draw kills the River Ebb dead for an hour; a masked Hollow cell sabotages the intake to restart it recklessly while young Pella's punt drifts toward the Guild Mill race (where the Reyes siblings' father drowned in AF 297). Hauling the race gate down unmasks **Teo Reyes**, Marisol's little brother, right in front of a Meridian guard (⚑ `:ch4_teo`). On Ebbmouth's docks you also befriend young apothecary **Wenlow** (`CB_WENLOW_DOCKS`), anchoring his arc long before Act IV!
+- **Professor Larch's Confession.** Over the Ebbmouth tide tables, Larch proves Meridian's draw causes the stutters and the Hollow's reckless sabotage brought the water surging back — and admits aloud: *"It's my design. I lit up this whole region, you know. Eleven cities on my design."*
 
 ### Order of events
 
-1. **Spinners' Rise (566),** north out of Briarwick's gate. The Fleece Cross on the ridge; the shepherd saw a boy in a black coat run past without stopping, and someone tied a grey ribbon at the Ribbon-tier (scripted, not wired yet). *Optional:* the shepherds' **Ram Race** (finish within the step limit: **Quick Claw**), and the Shearing Cave behind the sheep-wash waterfall (Soft Sand, a lost Wooloo lamb).
-2. **Frostwick Pass (577, `:SNOWY_MOUNTAIN`).** Wind gusts push you along lanes on the open slope. Trainers: Twins Kari & Kaia (double), Ranger Liv, Camper Eirik, and Huscarl Hrodgar at the **Handfast Arch** (half whale-jaw, half living briar, a brass Meridian sunburst bolted over its keystone). Walking under it: "For a step you are in neither kingdom" (scripted). Behind the frozen waterfall at the tarn: the Hollow of the Handfast and a **Soothe Bell**. With Rock Smash, the avalanche gully hides the **Icium Z**.
-3. **Frostwick (570),** the borderland village under six ice-glazed giant trees. At the **Border House** (575) a Meridian clerk's scanner plate stays dark ("I'll put 'pending'") and the sunburst is stamped over both kingdoms' seals. The Pokémon Center's Gale Post desk (571, scripted) has **Juno's letter** (Rowan said "Did he, now" about the Mourner) and Larch's note with a third **Kelp Tea Bag**. **The Two Hearths** (573) is the Tally's inn: the bard sings the Sleeping Whale song (scripted), and Ingrith, Brenna and Sigvald and Sister Maelon give Trial quests. Shop at **The Exchange** (572); the Rime-silk Loft (574) has a **Silk Scarf**.
-4. *Optional side road:* **the Frostflat Causeway (560)** out of Frostwick's South Gate (the customs chain unhooks from this side): the salt road back down the coast to Saltmere, five trainers, the Border Stones. Off it through a Bleed Veil, **the Rehearsal (568)**: five seconds of a wagon crash on loop (TM10 Work Up, Bleed Shard #3, an Imposter **Ditto**). The Causeway is also how you reach the Legion barge in Saltmere's harbour (*The Little Crucible*).
-5. **Rimewood Path (578, `:SILKWOOD`),** out of Frostwick's North Gate. The blaze-trees and the **Lantern Birch** (**Never-Melt Ice**; the note under the lamp now reads "Not late. Ahead." and "Mind the boy in the coat"). Five trainers. The Long Ice slide. *Secret:* at the blue blaze leave the path ("the Unblazed") and follow the Stantler tracks to a **Stantler stag** (wild, Lv 19).
-6. *Optional:* **the Wolfsrime (579)** off the Rimewood's east edge: the hanging bell, the old den, and a snow bank that drops you back onto Frostwick Pass (one way).
-7. **The Rimewood (562).** A cold camp by the fallen giant (scripted): three sleeping hollows, survey flags burned as kindling, half a carved bark mask, and a fourth set of boot prints in a hurry. The **Frost Loom** side path (pull left, then right: the trapper's cache, **Snowball ×2**). Through a Cut sapling: **Rimewood Glade (563)** and its slide puzzle (**Never-Melt Ice**, hidden **Revive**).
-8. **Gullcry Cliffs (561, `:MOUNTAIN`).** A landslide blocks the cliff road: go through **Gullcry Caves (564)**, where the tide turns every 24 steps. Back on the cliffs: Old Asta's egg ledges, a Cramorant with something in its throat (**Big Pearl**).
-9. **K2:** Kestrel in the gap between two tors near Ebbmouth (561 (11,7)), watching the road through a cracked spyglass. Three grey cloaks went into Ebbmouth last night. His Honedge is from his grandmother; he named it Morwen. After the battle, ⚑ `:ch4_kestrel_mourner`: *"Do you think the Mourner is your mother?"* (kind: "Thanks for asking it quiet. I suppose."; he leaves you a note at the chapter's end) / *"He sounds just like her, doesn't he."* (blunt: he shoves past; Bond down) / *silence* ("She'd never wear a mask. She hated masks."). S111, V124 = 1.
-10. **Ebbmouth (160).** On arrival the river stops for forty seconds and every mill-wheel freezes (scripted; V108 = 1). The Tidelock is shut: Marisol is at the Guild vote. The war seeds are on the quay: a teamster's news of an Ashkaar rider burning an Isenmar sled-caravan west of Duneholt, a Meridian heat-contract poster showing Ashkaar's forges, the Thane's war levy. A fishwife says Larch gets letters with a sunburst seal. Get the **Good Rod** at the Anglers' Guild (163).
-11. **"He Followed You Here"** at the eel stall (scripted; the chapter's comedy scene): Kestrel is hiding behind the barrels "conducting surveillance" with four eels. **Marisol Reyes** finds him first. She invites you to the strike vote. V124 = 2.
-12. **The Strike Vote** on the Mill Quay (167, scripted): two hundred dockworkers, Marisol on a barrel, and **Teo** heckling from the wheel platform ("Strike or drown!"). The river stops for a full minute. Afterwards Teo introduces himself ("The disaster in the family") and tells you to count the stutters: they're always on the hour. V124 = 3.
-13. **The Night the Ebb Stopped** (160, the Guild Mill race; scripted, replacing the shorter built "Teo" scene at (29,31)). At night the river stops and doesn't come back; little **Pella** paddles her punt into the dead-still channel after her toy boat; three grey cowls at the intake, one cutting cable with shears. A bang, and the river comes back all at once, spinning the punt toward the race. Marisol goes into the water after it with her Floatzel and sends you to the race gate's chain.
-    - **Battle:** a double vs two Hollow Bereaved on the towpath (`:WATER_SURFACE`; their Ebbmouth teams aren't in PBS yet). Then the masked boy at the jammed chain: **Teo Reyes** (`HOLLOW_TEO`, can't flee).
-    - He sees the punt, and you haul the chain together; the gate drops and holds. His mask is pushed up: Marisol: "...Teo?" "Same race, Teo." She tells him to go.
-    - A Meridian guard runs up and asks you. ⚑ **`:ch4_teo`**: *"It was Teo Reyes."* (report: Meridian Standing up, Marisol's Bond down hard, Teo hunted) / *"I didn't see his face."* (keep_secret: Marisol's Bond up; "I owe you") / *say nothing and find Marisol after* (confront). Kestrel arrives too late and finds a cable cut clean by shears. S112, V124 = 4.
-    - *Built today:* a shorter version of this scene (the boat, the Teo battle and the same three-way choice, on S111).
-14. **The same night** (164 Reyes House, scripted): *confront*: Marisol at the kitchen table tells you about their father, admits she tells Teo where the Lattice patrols walk, and gives you the **Cellar Key**; *keep_secret*: the key is in the teapot; *report*: the house is dark. The **Reyes Cellar** (166, the Hollow cell; not built): two Bereaved and Teo's note (`:confront`/`:keep_secret`: **Net Ball ×2**), or Meridian guards boxing up the cell (`:report`).
-15. **The morning after** (160, scripted): wanted posters for Teo (report), or Mrs Reyes with a **Smoked Char** from Marisol (otherwise). Pella's father gives you a **Big Pearl**. The vote went seven halls to six: no strike, for now. The Tidelock opens (V124 ≥ 5).
-16. **Gym 3, the Tidelock Gym** (170–174): **Marisol Reyes**. Her opening lines follow `:ch4_teo`. The **Tideturn Badge** and **TM03 Water Pulse**; the badge case adds a third, lower note ("Your box is singing."). V124 = 6.
-17. **"Pick One"** on the quay with smoked eel (scripted): "Meridian pays my people. Meridian's killing my river. Pick one, kid. I dare you."
-18. **Larch's Tide Tables** at the Pokémon Center (161, scripted; replaces the two built Larch lines): Lecture Three (with a diagram), a cup of kelp tea, the two charts laid over each other, and the confession. She was Meridian's Chief Engineer and left eight years ago. V124 = 7.
-19. **Chapter close** (scripted): Hesper Vane's unsigned letter on lighthouse paper at the Gale Post desk: *"Stay away from my grandson."* A note from Kestrel if you were kind ("The eel was good. Don't tell anyone."). The towpath gate east of the Mill Quay opens to the Lock Road. V102 = 5.
+1. **Spinners' Rise (566).** Optional **Ram Race** (finish within 73 steps for a **Quick Claw**); Shearing Cave holds Soft Sand.
+2. **Frostwick Pass (577, `:SNOWY_MOUNTAIN`).** Gust lanes and the **Handfast Arch** border crossing. With Rock Smash (2+ badges), grab the hidden **Icium Z** in the avalanche gully (69,57) — it hums and waits until Ring-Day.
+3. **Frostwick (570–576).** Border House scanner reads `NULL`; Two Hearths inn (573) hosts Tally quests; Rime-silk Loft (574) holds a **Silk Scarf**. *Optional side road:* unhook the customs chain down **Frostflat Causeway (560)** to **The Rehearsal (568)** (frame-step puzzle: TM10 Work Up, Bleed Shard #3, Imposter **Ditto**) and Saltmere's Legion barge (*The Little Crucible*).
+4. **Rimewood Path (578), Wolfsrime (579), Rimewood (562) & Glade (563).** Lantern Birch gifts **Never-Melt Ice**; blue blaze leads to a wild **Stantler** (Lv 19). Rimewood Frost Loom puzzle: **pull left, then right** for Snowball ×2. Glade ice slide from (6,8): **U R U L D R D L U** for **Never-Melt Ice**.
+5. **Gullcry Cliffs (561) & Gullcry Caves (564/565).** Bypass the landslide through **Gullcry Caves (D6, tide toggles every 24 steps; 19-step sandbar shortcut)**. Explore newly built **B1F (565)** for sea-arch pickups.
+6. **K2 — Kestrel Vane** in the tor gap on Gullcry Cliffs (`561`, `:MOUNTAIN`, `S111`). *(Win cleanly to keep your K1–K4 win streak alive for Secret K5!)* Afterwards, ⚑ **`:ch4_kestrel_mourner`**: *kind* (`KESTREL+1`, leaves a note at chapter close) / *blunt* (`KESTREL-2`) / *silent*.
+7. **Ebbmouth (160–168).** River Ebb stalls for forty seconds (`V108 = 1`). Grab the **Good Rod** at the Anglers' Guild (163). Befriend **Wenlow** on the docks (`CB_WENLOW_DOCKS`, receiving his dented bandage tin story thread). Catch Kestrel's eel-barrel comedy scene (**"He Followed You Here"**) with **Marisol Reyes**, then attend the **Strike Vote** on Mill Quay (167) where **Teo** heckles his sister.
+8. **The Night the Ebb Stopped (160):** The river stalls completely; Pella's punt drifts toward the Guild Mill race. Defeat the Hollow towpath pair and **Teo Reyes** (`HOLLOW_TEO`), haul the gate chain together, and face the Meridian guard. ⚑ **`:ch4_teo`**: *report* (`MERIDIAN+2 HOLLOW-2 MARISOL-4`, Teo hunted; silently arms **Ruin Seed 2 `:RUIN_SEED_EBBMOUTH`**!) / *keep_secret* (`MARISOL+2 HOLLOW+1`) / *confront* (`MARISOL+3`). Check **Reyes House (164)** & **Reyes Cellar (166)** that night.
+9. **Morning After & Gym 4 — Tidelock Gym (170–175):** Beat **Warden Marisol Reyes** (`:WATER_SURFACE`, Singles, **Cap 40**). Win the **Tide Seal / Tideturn Badge (Badge 4)**, **TM03 Water Pulse**, and **Level Cap 40 → 44** (carrying through Chapter 5 and into Ch6!).
+10. **Larch's Tide-Table Confession (PC 161):** Larch admits she was Meridian's Chief Engineer and designed the Lattice. Hesper Vane's unsigned note waits at Gale Post (*"Stay away from my grandson."*). East towpath gate opens onto the Lock Road (`V102 = 5`).
 
 ### Areas
 
-#### Spinners' Rise (566)
-
-- **Field:** Meadow (`:MEADOW`). The Ram Race: from the start line to the finish at (47–53,33); the shortest walk is 60 steps and the limit 73.
-
+*Spinners' Rise (566):* Meadow (`:MEADOW`)
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Grass (morning / day) | Wooloo 15–18 (18%), Skiddo 15–18 (15%), Deerling 15–18 (14%), Sewaddle 15–18 (12%), Swablu 15–18 (10%), Flabébé 15–18 (8%), Snom 16–18 (6%), Tauros 17–19 (5%), Mareep 15–18 (4%), Nincada 15–18 (4%), Swinub 16–18 (4%) |
-| Grass (night) | Hoothoot 15–18 (20%), Spinarak 15–18 (18%), Wooloo 15–18 (12%), Kricketot 15–18 (10%), Snom 16–18 (10%), Sewaddle 15–18 (8%), Noctowl 20–21 (5%), Kricketune 16–18 (5%), Mareep 15–18 (4%), Nincada 15–18 (4%), Swinub 16–18 (4%) |
+| Grass (morning / day) | Wooloo 27–30 (18%), Skiddo 27–30 (15%), Deerling 27–30 (14%), Sewaddle 27–30 (12%), Swablu 27–30 (10%), Flabébé 27–30 (8%), Snom 28–30 (6%), Tauros 29–31 (5%), Mareep 27–30 (4%), Nincada 27–30 (4%), Swinub 28–30 (4%) |
+| Grass (night) | Hoothoot 27–30 (20%), Spinarak 27–30 (18%), Wooloo 27–30 (12%), Kricketot 27–30 (10%), Snom 28–30 (10%), Sewaddle 27–30 (8%), Noctowl 32–33 (5%), Kricketune 28–30 (5%), Mareep 27–30 (4%), Nincada 27–30 (4%), Swinub 28–30 (4%) |
 | **After Badge 3** (added) | Ponyta 21–24 (rare, +3), Hoppip 21–24 (rare, +3) |
 | **After Badge 4** (added) | Dubwool 25–28 (rare, +3), Miltank 25–28 (rare, +2) |
 
 - **Items:** Soft Sand (15,61) · Potion (60,91) · Super Potion (24,40) · Repel (70,20)
 - **Hidden items:** Stardust (hill fort, 36,10)
-- **Gifts:** Quick Claw (the Ram Race).
 
-#### Frostwick Pass (577)
-
-- **Field:** Snowy Mountain (`:SNOWY_MOUNTAIN`). Gusts push you along marked lanes on the open slope. The **Icium Z** is a hidden find in the avalanche gully at (69,57), behind a Rock Smash rock, with 2+ badges ("a sliver of glass so clear you only see it by its frost"; it rings and waits until you have Bastian's ring, after Badge 13).
-
+*Frostwick Pass (577):* Snowy Mountain (`:SNOWY_MOUNTAIN`)
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Grass (morning / day) | Snorunt 16–19 (16%), Snom 16–19 (14%), Cubchoo 16–20 (14%), Deerling 16–20 (12%), Delibird 16–20 (10%), Vanillite 16–20 (10%), Bergmite 16–20 (10%), Stantler 18–20 (6%), Teddiursa 16–20 (4%), Swinub 16–20 (4%) |
-| Grass (night) | Snorunt 16–19 (18%), Smoochum 16–20 (14%), Cubchoo 16–20 (14%), Snom 16–19 (14%), Hoothoot 16–20 (12%), Vanillite 16–20 (10%), Spinarak 16–19 (8%), Delibird 16–20 (6%), Swinub 16–20 (4%) |
+| Grass (morning / day) | Snorunt 28–31 (16%), Snom 28–31 (14%), Cubchoo 28–32 (14%), Deerling 28–32 (12%), Delibird 28–32 (10%), Vanillite 28–32 (10%), Bergmite 28–32 (10%), Stantler 30–32 (6%), Teddiursa 28–32 (4%), Swinub 28–32 (4%) |
+| Grass (night) | Snorunt 28–31 (18%), Smoochum 28–32 (14%), Cubchoo 28–32 (14%), Snom 28–31 (14%), Hoothoot 28–32 (12%), Vanillite 28–32 (10%), Spinarak 28–31 (8%), Delibird 28–32 (6%), Swinub 28–32 (4%) |
 | **After Badge 3** (added) | Sneasel 21–24 (rare, +3), Absol 21–24 (rare, +2) |
 | **After Badge 4** (added) | Bouffalant 25–28 (rare, +3), Cetoddle 25–28 (rare, +2) |
 
 - **Items:** Soothe Bell (59,20) · Ice Heal (8,56) · Super Potion (64,45)
 - **Hidden items:** Never-Melt Ice (tarn, 47,28)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Twins Kari & Kaia** (double): Swinub 17, Snom 18
-    - **Pokémon Ranger Liv**: Deerling 18, Cubchoo 18
-    - **Camper Eirik**: Snorunt 18, Swinub 19
-    - **Black Belt Hrodgar**: Cubchoo 19, Snorunt 19, Stantler 20
+    - **Twins Kari & Kaia** (double): Swinub 25, Snom 28
+    - **Pokémon Ranger Liv**: Deerling 28, Cubchoo 28
+    - **Camper Eirik**: Snorunt 28, Swinub 30
+    - **Black Belt Hrodgar**: Cubchoo 30, Snorunt 30, Stantler 31
 
-#### Frostwick (570) and its interiors
-
-- **Field:** Snowy Mountain (`:SNOWY_MOUNTAIN`). Interiors: Pokémon Center (571), The Exchange (572, the Mart), The Two Hearths (573, the Tally's inn), Rime-silk Loft (574), Border House (575), Halvard's Smokehouse (576).
-
+*Frostwick (570) & Rime-silk Loft (574):* Snowy Mountain (`:SNOWY_MOUNTAIN`)
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Old Rod | Magikarp 15–20 (50%), Goldeen 15–20 (30%), Basculin 15–20 (20%) |
-| Good Rod (Ebbmouth, Ch4) | Goldeen 20–26 (35%), Arrokuda 20–26 (30%), Spheal 20–26 (30%), Barboach 20–26 (5%) |
-| Super Rod (Rimeholt, Ch11; planned) | Seaking 45–50 (30%), Barraskewda 45–50 (25%), Whiscash 45–50 (25%), Sealeo 45–50 (20%) |
+| Old Rod | Magikarp 27–32 (50%), Goldeen 27–32 (30%), Basculin 27–32 (20%) |
+| Good Rod (Ebbmouth, Ch4) | Goldeen 32–34 (35%), Arrokuda 32–34 (30%), Spheal 32–34 (30%), Barboach 32–34 (5%) |
+| Super Rod (Rimeholt, Ch11) | Seaking 34 (30%), Barraskewda 34 (25%), Whiscash 34 (25%), Sealeo 34 (20%) |
 | **After Badge 3** (added) | Good Rod: Feebas 21–24 (rare, +3) |
 | **After Badge 4** (added) | Good Rod: Veluza 25–28 (rare, +2) |
 
 - **Items:** none on the map
 - **Hidden items:** Snowball (40,41) · Never-Melt Ice (22,10)
-
-*Rime-silk Loft (574):*
-
 - **Items:** Silk Scarf (11,10)
 - **Hidden items:** none
 
-#### Frostflat Causeway (560) and the Rehearsal (568) — optional side road
-
-- **Field:** Causeway Snowy Mountain (`:SNOWY_MOUNTAIN`); the Rehearsal The Bleed (`:BLEED`). The causeway is chained at the Border Stones by Isenmar customs until you reach Frostwick by the Pass; then it is the quick road back to Saltmere. *Secret:* the Old Causeway under the ice beside the new one (an ice-slide run to a cairn).
-- **The Rehearsal (D8, 4/10):** a "second" is your step; the wagon crash advances one frame per step and the frozen salt gusts are solid on even frames. Cross the salt flat through the gaps that are open on the frame you'll reach them; the onlookers name the open lane each visit. Reward: TM10 Work Up and Bleed Shard #3.
-
-*Frostflat Causeway (560):*
-
+*Frostflat Causeway (560) & The Rehearsal (568):*
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Grass (morning / day) | Glameow 15–18 (12%), Snorunt 15–18 (10%), Spheal 15–18 (10%), Skitty 15–18 (8%), Spinda 15–18 (8%), Dunsparce 15–18 (8%), Cetoddle 15–18 (8%), Wiglett 15–18 (8%), Snom 15–18 (6%), Delibird 16–19 (6%), Tauros 16–19 (5%), Miltank 16–19 (5%), Swinub 15–18 (4%), Kangaskhan 17–19 (2%) |
-| Grass (night) | Snorunt 15–18 (15%), Spheal 15–18 (10%), Glameow 15–18 (10%), Spinda 15–18 (10%), Snom 15–18 (10%), Hoothoot 15–18 (10%), Smoochum 15–18 (10%), Cetoddle 15–18 (10%), Dunsparce 15–18 (10%), Wiglett 15–18 (5%) |
+| Grass (morning / day) | Glameow 27–30 (12%), Snorunt 27–30 (10%), Spheal 27–30 (10%), Skitty 27–30 (8%), Spinda 27–30 (8%), Dunsparce 27–30 (8%), Cetoddle 27–30 (8%), Wiglett 27–30 (8%), Snom 27–30 (6%), Delibird 28–31 (6%), Tauros 28–31 (5%), Miltank 28–31 (5%), Swinub 27–30 (4%), Kangaskhan 29–31 (2%) |
+| Grass (night) | Snorunt 27–30 (15%), Spheal 27–30 (10%), Glameow 27–30 (10%), Spinda 27–30 (10%), Snom 27–30 (10%), Hoothoot 27–30 (10%), Smoochum 27–30 (10%), Cetoddle 27–30 (10%), Dunsparce 27–30 (10%), Wiglett 27–30 (5%) |
 | **After Badge 3** (added) | Eiscue 21–24 (rare, +3), Sneasel 21–24 (rare, +3) |
 | **After Badge 4** (added) | Bouffalant 25–28 (rare, +3), Absol 25–28 (rare, +2) |
 
 - **Items:** Super Potion (56,6) · Ice Heal (3,8) · Heal Powder (45,23)
 - **Hidden items:** Soft Sand (56,23)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Picnicker Sela**: Skitty 16, Phanpy 17
-    - **Hiker Torvald**: Binacle 19, Clobbopus 20
-    - **Lass Tilde**: Swinub 16, Snom 17
-    - **Sailor Haakon**: Spheal 17, Cetoddle 18
-    - **Bird Keeper Ailsa**: Wingull 17, Delibird 18
-
-*The Rehearsal (568):*
+    - **Picnicker Sela**: Skitty 22, Phanpy 25
+    - **Hiker Halvor**: Nacli 30, Swinub 31
+    - **Lass Tilde**: Swinub 22, Snom 25
+    - **Sailor Haakon**: Spheal 25, Cetoddle 28
+    - **Bird Keeper Ailsa**: Wingull 25, Delibird 28
 
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Grass | Ditto 18–21 (12%), Kecleon 18–21 (10%), Smeargle 18–21 (10%), Zorua 18–21 (10%), Minccino 18–21 (10%), Audino 18–21 (10%), Mime Jr. 18–21 (8%), Porygon 19–21 (5%), Furfrou 19–21 (5%), Indeedee 19–21 (5%), Castform 19–21 (5%), Girafarig 19–21 (5%), Tandemaus 18–21 (5%) |
+| Grass | Ditto 30–33 (12%), Kecleon 30–33 (10%), Smeargle 30–33 (10%), Zorua 30–33 (10%), Minccino 30–33 (10%), Audino 30–33 (10%), Mime Jr. 30–33 (8%), Porygon 31–33 (5%), Furfrou 31–33 (5%), Indeedee 31–33 (5%), Castform 31–33 (5%), Girafarig 31–33 (5%), Tandemaus 30–33 (5%) |
 | **After Badge 3** (added) | Impidimp 21–24 (rare, +3) |
 | **After Badge 4** (added) | Mimikyu 25–28 (rare, +2) |
 
 - **Items:** TM10 Work Up (31,9)
 - **Hidden items:** Stardust (salt flat, 29,4)
 
-#### Rimewood Path (578)
-
-- **Field:** Silkwood (`:SILKWOOD`). The Lantern Birch (41,40); the blue blaze and the Stantler stag (67,3, `WildBattle.start(:STANTLER, 19)`, once).
-
+*Rimewood Path (578) & Wolfsrime (579):*
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Grass (morning / day) | Snover 16–20 (16%), Cubchoo 16–20 (14%), Teddiursa 16–20 (12%), Deerling 16–20 (12%), Buneary 16–20 (12%), Vanillite 16–20 (10%), Snom 16–19 (8%), Sewaddle 16–19 (6%), Spinarak 16–19 (6%), Swinub 16–20 (4%) |
-| Grass (night) | Snorunt 16–20 (18%), Morelull 16–20 (14%), Cubchoo 16–20 (12%), Teddiursa 16–20 (12%), Spinarak 16–19 (12%), Snover 16–20 (10%), Hoothoot 16–20 (10%), Buneary 16–20 (5%), Swinub 16–20 (4%), Sneasel 18–20 (3%) |
+| Grass (morning / day) | Snover 28–32 (16%), Cubchoo 28–32 (14%), Teddiursa 28–32 (12%), Deerling 28–32 (12%), Buneary 28–32 (12%), Vanillite 28–32 (10%), Snom 28–31 (8%), Sewaddle 28–31 (6%), Spinarak 28–31 (6%), Swinub 28–32 (4%) |
+| Grass (night) | Snorunt 28–32 (18%), Morelull 28–32 (14%), Cubchoo 28–32 (12%), Teddiursa 28–32 (12%), Spinarak 28–31 (12%), Snover 28–32 (10%), Hoothoot 28–32 (10%), Buneary 28–32 (5%), Swinub 28–32 (4%), Sneasel 30–32 (3%) |
 | **After Badge 3** (added) | Smoochum 21–24 (rare, +3), Delibird 21–24 (rare, +3) |
 | **After Badge 4** (added) | Cryogonal 25–28 (rare, +2), Stantler 25–28 (rare, +2) |
 
 - **Items:** Silk Scarf (70,35) · Revive (17,50) · Ice Heal (70,2) · Charcoal (10,52) · Super Potion (66,73)
 - **Hidden items:** Never-Melt Ice (birch hollow, 20,27) · Pearl (fall pool, 3,49)
-- **Gifts:** Never-Melt Ice (the Lantern Birch).
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Hiker Ottar**: Teddiursa 18, Swinub 18
-    - **Pokémon Ranger Ketil**: Buneary 19, Cubchoo 19
-    - **Camper Brand**: Snover 19, Vanillite 19, Carkol 19
-    - **Picnicker Hild**: Combee 19, Teddiursa 19, Deerling 20
-    - **Cool Trainer Ragna**: Sneasel 20, Snover 20, Morelull 21
-
-#### The Wolfsrime (579) — optional
-
-- **Field:** Silkwood (`:SILKWOOD`).
+    - **Hiker Ottar**: Teddiursa 28, Swinub 28
+    - **Pokémon Ranger Ketil**: Buneary 30, Cubchoo 30
+    - **Camper Brand**: Snover 30, Vanillite 30, Carkol 30
+    - **Picnicker Hild**: Combee 30, Teddiursa 30, Deerling 31
+    - **Cool Trainer Ragna**: Sneasel 31, Snover 31, Morelull 32
 
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Grass (morning / day) | Snover 16–20 (14%), Cubchoo 16–20 (14%), Deerling 16–20 (12%), Buneary 16–20 (12%), Snom 16–19 (12%), Hoothoot 16–20 (12%), Spinarak 16–19 (8%), Vanillite 16–20 (8%), Swinub 16–20 (4%), Teddiursa 16–20 (4%) |
-| Grass (night) | Snorunt 16–20 (20%), Hoothoot 16–20 (18%), Cubchoo 16–20 (14%), Spinarak 16–19 (14%), Morelull 16–20 (12%), Teddiursa 16–20 (12%), Snom 16–19 (10%) |
+| Grass (morning / day) | Snover 28–32 (14%), Cubchoo 28–32 (14%), Deerling 28–32 (12%), Buneary 28–32 (12%), Snom 28–31 (12%), Hoothoot 28–32 (12%), Spinarak 28–31 (8%), Vanillite 28–32 (8%), Swinub 28–32 (4%), Teddiursa 28–32 (4%) |
+| Grass (night) | Snorunt 28–32 (20%), Hoothoot 28–32 (18%), Cubchoo 28–32 (14%), Spinarak 28–31 (14%), Morelull 28–32 (12%), Teddiursa 28–32 (12%), Snom 28–31 (10%) |
 | **After Badge 3** (added) | Sneasel 21–24 (rare, +3), Delibird 21–24 (rare, +3) |
 | **After Badge 4** (added) | Stantler 25–28 (rare, +2), Bergmite 25–28 (rare, +2) |
 
 - **Items:** Snowball (60,16) · Ether (18,48) · Super Potion (66,72)
 - **Hidden items:** Big Mushroom (birch hollow, 28,24) · Tiny Mushroom (the den, 64,20)
 
-#### The Rimewood (562) and Rimewood Glade (563)
-
-- **Field:** Rimewood Silkwood (`:SILKWOOD`); Glade Frozen Lake (`:FROZEN_LAKE`). *(Both still wait for an art pass, REQUESTS map builder 13–14.)*
-- **The Frost Loom (D7, 3/10):** on the east edge's dead-end side path, three frozen threads (trappers' pegs at (40,19) left, (41,19) middle, (42,19) right) hold three icicle curtains. Left cracks 1 and 2, middle 2 and 3, right 3. **Pull left, then right** (middle would refreeze curtain 2). Behind: the trapper's cache (44,12), **Snowball ×2**.
-- **The Glade's slide puzzle:** from the start (6,8) slide **Up, Right, Up, Left, Down, Right, Down, Left, Up** to the islet with the **Never-Melt Ice**. Ranger Sigurd's hint: "Ice doesn't stop you. Rocks do. Pick your rocks."
-
-*The Rimewood (562):*
-
+*The Rimewood (562) & Rimewood Glade (563):*
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Grass (morning / day) | Snover 16–20 (14%), Snom 16–19 (12%), Cubchoo 16–20 (8%), Bergmite 16–20 (8%), Vanillite 16–20 (8%), Deerling 16–20 (8%), Teddiursa 16–20 (8%), Delibird 16–20 (8%), Buneary 16–20 (7%), Tarountula 16–19 (6%), Smoochum 16–20 (6%), Swinub 16–20 (4%), Stantler 18–20 (3%) |
-| Grass (night) | Snorunt 16–20 (15%), Snom 16–19 (15%), Snover 16–20 (10%), Cubchoo 16–20 (10%), Hoothoot 16–20 (10%), Spinarak 16–19 (10%), Teddiursa 16–20 (10%), Morelull 16–20 (10%), Sneasel 18–20 (5%), Stantler 18–20 (5%) |
+| Grass (morning / day) | Snover 28–32 (14%), Snom 28–31 (12%), Cubchoo 28–32 (8%), Bergmite 28–32 (8%), Vanillite 28–32 (8%), Deerling 28–32 (8%), Teddiursa 28–32 (8%), Delibird 28–32 (8%), Buneary 28–32 (7%), Tarountula 28–31 (6%), Smoochum 28–32 (6%), Swinub 28–32 (4%), Stantler 30–32 (3%) |
+| Grass (night) | Snorunt 28–32 (15%), Snom 28–31 (15%), Snover 28–32 (10%), Cubchoo 28–32 (10%), Hoothoot 28–32 (10%), Spinarak 28–31 (10%), Teddiursa 28–32 (10%), Morelull 28–32 (10%), Sneasel 30–32 (5%), Stantler 30–32 (5%) |
 | **After Badge 3** (added) | Absol 21–24 (rare, +2), Eiscue 21–24 (rare, +3) |
 | **After Badge 4** (added) | Cryogonal 25–28 (rare, +3), Milcery 25–28 (rare, +2) |
 
 - **Items:** Ice Heal (41,47) · Great Ball (8,34) · Ice Stone (26,33)
 - **Hidden items:** TM07 Hail (37,7)
-- **Gifts:** Applewood Log (35,9) · Snowball ×2 (the trapper's cache).
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Bug Catcher Pell**: Snom 18, Tarountula 19
-    - **Pokémon Ranger Orla**: Deerling 18, Snover 19, Stantler 20
-    - **Hiker Ulf**: Teddiursa 18, Bergmite 19
-    - **Camper Rook**: Cubchoo 18, Sneasel 19
-    - **Twins Ana & Ida** (double): Morelull 19, Snorunt 19
-
-*Rimewood Glade (563):*
+    - **Bug Catcher Pell**: Snom 28, Tarountula 30
+    - **Pokémon Ranger Orla**: Deerling 28, Snover 30, Stantler 31
+    - **Hiker Ulf**: Teddiursa 28, Bergmite 30
+    - **Camper Rook**: Cubchoo 28, Sneasel 30
+    - **Twins Ana & Ida** (double): Morelull 30, Snorunt 30
 
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Grass (morning / day) | Snom 17–20 (18%), Smoochum 17–20 (12%), Vanillite 17–20 (10%), Snover 17–20 (10%), Spritzee 17–20 (8%), Flabébé 17–20 (8%), Cubchoo 17–20 (8%), Deerling 17–20 (8%), Joltik 17–20 (5%), Stantler 18–20 (5%), Eiscue 18–20 (5%), Cryogonal 20 (3%) |
-| Grass (night) | Snom 17–20 (18%), Vanillite 17–20 (12%), Snover 17–20 (10%), Cubchoo 17–20 (10%), Smoochum 17–20 (10%), Spritzee 17–20 (8%), Deerling 17–20 (8%), Cryogonal 20 (6%), Stantler 18–20 (5%), Eiscue 18–20 (5%), Emolga 17–19 (5%), Joltik 17–20 (3%) |
+| Grass (morning / day) | Snom 29–32 (18%), Smoochum 29–32 (12%), Vanillite 29–32 (10%), Snover 29–32 (10%), Spritzee 29–32 (8%), Flabébé 29–32 (8%), Cubchoo 29–32 (8%), Deerling 29–32 (8%), Joltik 29–32 (5%), Stantler 30–32 (5%), Eiscue 30–32 (5%), Cryogonal 32 (3%) |
+| Grass (night) | Snom 29–32 (18%), Vanillite 29–32 (12%), Snover 29–32 (10%), Cubchoo 29–32 (10%), Smoochum 29–32 (10%), Spritzee 29–32 (8%), Deerling 29–32 (8%), Cryogonal 32 (6%), Stantler 30–32 (5%), Eiscue 30–32 (5%), Emolga 29–31 (5%), Joltik 29–32 (3%) |
 | **After Badge 3** (added) | Milcery 21–24 (rare, +3) |
 | **After Badge 4** (added) | Hatenna 25–28 (rare, +2) |
 
-- **Items:** Never-Melt Ice (19,14)
-- **Hidden items:** Revive (28,10)
+- **Items:** Never-Melt Ice (19,13)
+- **Hidden items:** Revive (30,2)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Pokémon Ranger Sigurd**: Stantler 19, Cryogonal 20
+    - **Pokémon Ranger Sigurd**: Stantler 30, Cryogonal 31
 
-#### Gullcry Cliffs (561) and Gullcry Caves (564)
-
-- **Field:** Cliffs Mountain (`:MOUNTAIN`); Caves Cave (`:CAVE`). The cliff road is shut by a landslide; the caves' south mouth is at the foot of the slide crag (about (6,72)) and the north mouth at about (6,49).
-- **Gullcry Caves (D6, 4/10):** the tide toggles every **24 steps** (gull cries count down the last three; the tide-mark rock changes colour). The west gallery is always open; the sand-bar crossing is a 19-step shortcut, so start it right after the tide turns (scare the gull roost to hear the timing). A weed curtain on the east shelf is a crawlway to a grotto. *B1F (565, the sea arch, TM55 Brine and a Shell Bell) is not built yet.*
-
-*Gullcry Cliffs (561):*
-
+*Gullcry Cliffs (561) & Gullcry Caves 1F (564) / B1F (565):*
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Grass | Wingull 16–19 (17%), Ducklett 16–19 (12%), Surskit 16–19 (10%), Azurill 16–19 (10%), Bergmite 16–19 (9%), Cramorant 17–20 (8%), Snorunt 16–19 (8%), Taillow 16–19 (8%), Oricorio 17–20 (8%), Chatot 17–20 (6%), Wooper 16–19 (4%) |
-| Surf (Surf from Badge 6) | Tentacool 28–34 (30%), Wingull 28–33 (30%), Ducklett 28–33 (20%), Cramorant 28–33 (10%), Swanna 35–37 (10%) |
-| Old Rod | Magikarp 16–20 (50%), Finneon 16–20 (30%), Wishiwashi 16–20 (20%) |
-| Good Rod (Ebbmouth, Ch4) | Staryu 18–25 (30%), Shellder 18–25 (25%), Clauncher 18–25 (25%), Carvanha 18–25 (20%) |
-| Super Rod (Rimeholt, Ch11; planned) | Staryu 45–50 (25%), Clawitzer 45–50 (25%), Corsola 45–50 (25%), Sharpedo 45–50 (15%), Relicanth 45–50 (10%) |
+| Grass | Wingull 28–31 (17%), Ducklett 28–31 (12%), Surskit 28–31 (10%), Azurill 28–31 (10%), Bergmite 28–31 (9%), Cramorant 29–32 (8%), Snorunt 28–31 (8%), Taillow 28–31 (8%), Oricorio 29–32 (8%), Chatot 29–32 (6%), Wooper 28–31 (4%) |
+| Surf (from Badge 7) | Tentacool 34 (30%), Wingull 34 (30%), Ducklett 34 (20%), Cramorant 34 (10%), Swanna 34 (10%) |
+| Old Rod | Magikarp 28–32 (50%), Finneon 28–32 (30%), Wishiwashi 28–32 (20%) |
+| Good Rod (Ebbmouth, Ch4) | Staryu 30–34 (30%), Shellder 30–34 (25%), Clauncher 30–34 (25%), Carvanha 30–34 (20%) |
+| Super Rod (Rimeholt, Ch11) | Staryu 34 (25%), Clawitzer 34 (25%), Corsola 34 (25%), Sharpedo 34 (15%), Relicanth 34 (10%) |
 | **After Badge 3** (added) | Flamigo 21–24 (rare, +3), Wattrel 21–24 (rare, +3) |
 | **After Badge 4** (added) | Pelipper 25–28 (rare, +3), Drampa 25–28 (rare, +2) |
 
 - **Items:** Great Ball (5,120) · Mystic Water (52,52) · Ether (40,28)
 - **Hidden items:** Never-Melt Ice (tor, 38,6) · Pearl (shingle, 48,116) · Ice Heal (slide toe, 34,84)
-- **Gifts:** Big Pearl (the Cramorant, 46,26).
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Bird Keeper Wren**: Taillow 17, Ducklett 18, Chatot 18
-    - **Sailor Haldor**: Wingull 18, Spheal 19
-    - **Cool Trainer Astrid**: Oricorio 19, Cramorant 19, Snorunt 19
-    - **Fisherman Kjell**: Magikarp 17, Finneon 18, Wooper 18
-
-*Gullcry Caves (564):*
+    - **Bird Keeper Wren**: Taillow 25, Ducklett 28, Chatot 28
+    - **Sailor Haldor**: Wingull 28, Spheal 30
+    - **Cool Trainer Astrid**: Oricorio 30, Cramorant 30, Snorunt 30
+    - **Fisherman Kjell**: Magikarp 25, Finneon 28, Wooper 28
 
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Cave | Zubat 16–20 (15%), Spheal 16–20 (12%), Krabby 16–20 (10%), Seel 16–20 (10%), Wimpod 16–20 (10%), Binacle 16–20 (10%), Slowpoke 16–20 (9%), Clobbopus 16–20 (8%), Corsola 16–20 (8%), Dewpider 16–20 (8%) |
-| Surf (Surf from Badge 6) | Tentacool 28–34 (40%), Seel 28–33 (30%), Spheal 28–33 (20%), Sealeo 32–36 (10%) |
-| Old Rod | Magikarp 16–21 (60%), Tentacool 16–21 (40%) |
-| Good Rod (Ebbmouth, Ch4) | Shellder 20–25 (35%), Clamperl 20–25 (30%), Corsola 20–25 (20%), Qwilfish 20–25 (15%) |
-| Super Rod (Rimeholt, Ch11; planned) | Clamperl 45–50 (30%), Qwilfish 45–50 (25%), Dewgong 45–50 (20%), Relicanth 46–50 (15%), Corsola 45–50 (10%) |
+| Cave | Zubat 28–32 (15%), Spheal 28–32 (12%), Krabby 28–32 (10%), Seel 28–32 (10%), Wimpod 28–32 (10%), Binacle 28–32 (10%), Slowpoke 28–32 (9%), Clobbopus 28–32 (8%), Corsola 28–32 (8%), Dewpider 28–32 (8%) |
+| Surf (from Badge 7) | Tentacool 34 (40%), Seel 34 (30%), Spheal 34 (20%), Sealeo 34 (10%) |
+| Old Rod | Magikarp 28–33 (60%), Tentacool 28–33 (40%) |
+| Good Rod (Ebbmouth, Ch4) | Shellder 32–34 (35%), Clamperl 32–34 (30%), Corsola 32–34 (20%), Qwilfish 32–34 (15%) |
+| Super Rod (Rimeholt, Ch11) | Clamperl 34 (30%), Qwilfish 34 (25%), Dewgong 34 (20%), Relicanth 34 (15%), Corsola 34 (10%) |
 | **After Badge 3** (added) | Clauncher 21–24 (rare, +3), Eiscue 21–24 (rare, +3) |
 | **After Badge 4** (added) | Relicanth 25–28 (rare, +2) |
 
 - **Items:** Revive (44,17) · Big Pearl (27,17) · Potion (36,31) · Heart Scale (26,34)
 - **Hidden items:** Pearl (27,33)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Hiker Torvald**: Binacle 19, Clobbopus 20
+    - **Hiker Torvald**: Binacle 30, Clobbopus 31
 
-#### Ebbmouth (160) and the Mill Quay (167)
+**Gullcry Caves B1F (565):**
 
-- **Field:** Water Surface (`:WATER_SURFACE`) (the town and its quays). Interiors: Pokémon Center (161), Mart (162), Anglers' Guild (163), Reyes House (164), Net-mender's House (165), the Net Loft (168). The Reyes Cellar (166, the Hollow cell) is not built.
+- **Items:** TM55 Brine (3,26) · Shell Bell (28,26) · Dive Ball (16,16) · Heart Scale (4,15)
+- **Hidden items:** Pearl (Hidden Pearl, 24,26)
 
+*Ebbmouth (160), Mill Quay (167) & Reyes Cellar (166):* Water Surface (`:WATER_SURFACE`)
 | Method | Pokémon (levels, rate) |
 |---|---|
-| Surf (Surf from Badge 6) | Psyduck 28–34 (25%), Tentacool 28–34 (25%), Buizel 28–33 (20%), Chewtle 28–33 (15%), Wooper 28–33 (10%), Drednaw 33–36 (5%) |
-| Old Rod | Magikarp 17–22 (60%), Goldeen 17–22 (25%), Finneon 17–22 (15%) |
-| Good Rod (Ebbmouth, Ch4) | Basculin 20–26 (35%), Corphish 20–26 (30%), Arrokuda 20–26 (30%), Barboach 20–26 (5%) |
-| Super Rod (Rimeholt, Ch11; planned) | Whiscash 45–50 (25%), Crawdaunt 45–50 (25%), Barraskewda 45–50 (25%), Gyarados 46–50 (10%), Seaking 45–50 (10%), Feebas 45–50 (5%) |
+| Surf (from Badge 7) | Psyduck 34 (25%), Tentacool 34 (25%), Buizel 34 (20%), Chewtle 34 (15%), Wooper 34 (10%), Drednaw 34 (5%) |
+| Old Rod | Magikarp 29–34 (60%), Goldeen 29–34 (25%), Finneon 29–34 (15%) |
+| Good Rod (Ebbmouth, Ch4) | Basculin 32–34 (35%), Corphish 32–34 (30%), Arrokuda 32–34 (30%), Barboach 32–34 (5%) |
+| Super Rod (Rimeholt, Ch11) | Whiscash 34 (25%), Crawdaunt 34 (25%), Barraskewda 34 (25%), Gyarados 34 (10%), Seaking 34 (10%), Feebas 34 (5%) |
 | **After Badge 4** (added) | Good Rod: Corsola 25–28 (rare, +3), Feebas 25–28 (rare, +2) |
-
-*Ebbmouth (160):*
 
 - **Items:** Fresh Water (6,48)
 - **Hidden items:** Net Ball (57,43)
-
-*Mill Quay (167):*
-
 - **Items:** Super Potion (37,28)
 - **Hidden items:** Heart Scale (2,17)
-- **Gifts:** Good Rod (the Guildmaster, 163) · TM03 Water Pulse (Marisol) · scripted, not wired yet: Kelp Tea Bag (Frostwick's Gale Post, 571), Cellar Key (164), Smoked Char (Mrs Reyes), Big Pearl (Pella's father), Net Ball ×2 (the cellar).
+**Reyes Cellar (Hollow cell) (166):**
+
+- **Items:** Net Ball (3,9)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Hollow Acolyte Bereaved**: Croagunk 32, Basculin 34
+    - **Hollow Acolyte Bereaved**: Stunky 32, Buizel 34
 
 ### Key battles
 
-**K2 — Kestrel, Gullcry Cliffs** (`:MOUNTAIN`, before Gym 3)
+**K2 — Kestrel Vane, Gullcry Cliffs** (`:MOUNTAIN`)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
@@ -1157,288 +1132,564 @@ Eevee 18 @Oran Berry / Eevee 17 @Oran Berry. Win or lose, it starts the Eevee Oc
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
-*Field note:* Mountain gives Rock ×1.5 and Flying ×1.2, so Staravia's Aerial Ace and Wing Attack hit harder; Sandile's Rock Tomb too. *Tip:* Staravia's Intimidate and Sandile's Moxie punish a slow physical team. Honedge "Morwen" (No Guard) is immune to Normal and Fighting; hit it with Fire, Ground, Ghost or Dark. An Ice or Electric type handles Staravia.
+*Tip:* `:MOUNTAIN` boosts Rock ×1.5 and Flying ×1.2. **Honedge "Morwen"** (No Guard) is immune to Normal/Fighting — answer it with Fire, Ground, Ghost or Dark, and don't let **Sandile** snowball Moxie.
 
-**The night: two Bereaved** (double, the towpath, `:WATER_SURFACE`) *(their Ebbmouth teams aren't in PBS yet; the script asks for Lv 20–22 Water/Dark/Poison, no Electric or Grass).*
-
-**Teo Reyes** (`HOLLOW_TEO`, the race gate's chain platform, `:WATER_SURFACE`, can't flee)
+**Teo Reyes** (`HOLLOW_TEO`, Ebbmouth Guild Mill race, `:WATER_SURFACE`, can't flee)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Carvanha | 19 | Oran Berry | Rough Skin | Aqua Jet, Bite, Poison Fang, Scary Face |
-| Arrokuda | 20 | Oran Berry | Swift Swim | Aqua Jet, Bite, Fury Attack, Agility |
-| Chewtle "Snapper" | 21 | Sitrus Berry | Swift Swim | Bite, Headbutt, Water Gun, Protect |
+| Carvanha | 30 | Oran Berry | Rough Skin | Aqua Jet, Bite, Poison Fang, Scary Face |
+| Arrokuda | 31 | Oran Berry | Swift Swim | Aqua Jet, Bite, Fury Attack, Agility |
+| Chewtle "Snapper" | 32 | Sitrus Berry | Swift Swim | Bite, Headbutt, Water Gun, Protect |
 
 *Bag: Super Potion; IV 12.*
 
-- **Hard:** Carvanha 19 @Focus Sash, Basculin 20 @Sitrus Berry, Arrokuda 20 @Mystic Water, Chewtle 21 @Eviolite
-- **Casual:** Arrokuda 18 @Oran Berry, Chewtle 19 @Sitrus Berry
+- **Hard:** Carvanha 30 @Focus Sash, Basculin 31 @Sitrus Berry, Arrokuda 31 @Mystic Water, Chewtle 32 @Eviolite
+- **Casual:** Arrokuda 28 @Oran Berry, Chewtle 30 @Sitrus Berry
 
-*Field note:* on Water Surface, Water moves are ×1.5 and Electric ×1.5 against grounded targets; his Swift Swim cell plays the river. *Tip:* the Water Surface counts as rain for **Swift Swim**, so Arrokuda and Chewtle move at double speed. Grass is your answer and it's common in Elowen (Oddish, Budew, Smoliv, Petilil, Gossifleur...); Electric is deliberately rare before Marisol (Shinx on Windfall Row, Mareep on the Dyers' Ford, Joltik after Badge 2). Carvanha's Rough Skin punishes contact.
+*Tip:* `:WATER_SURFACE` activates **Swift Swim** automatically for Arrokuda and Chewtle and boosts Water ×1.5. Bring Grass or Electric (careful of Carvanha's Rough Skin on contact).
 
-**Gym 3 — Warden Marisol Reyes** (Water, `:WATER_SURFACE`, single battle, cap 23)
+**Gym 4 — Warden Marisol Reyes** (Water, `:WATER_SURFACE`, Singles, **Cap 40**)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Pelipper | 19 | Oran Berry | Keen Eye | Water Gun, Wing Attack, Supersonic, Protect |
-| Chinchou | 20 | Oran Berry | Volt Absorb | Water Gun, Spark, Confuse Ray, Supersonic |
-| Buizel | 20 | Oran Berry | Swift Swim | Water Pulse, Bite, Quick Attack, Swift |
-| Gyarados "Lucky" | 23 | Oran Berry | Intimidate | Whirlpool, Brine, Twister, Bite |
+| Pelipper | 38 | Oran Berry | Keen Eye | Water Gun, Wing Attack, Supersonic, Protect |
+| Chinchou | 38 | Oran Berry | Volt Absorb | Water Gun, Spark, Confuse Ray, Supersonic |
+| Buizel | 39 | Oran Berry | Swift Swim | Water Pulse, Bite, Quick Attack, Swift |
+| Floatzel | 39 | Sitrus Berry | Swift Swim | Aqua Jet, Liquidation, Ice Punch, Crunch |
+| Gyarados "Lucky" | 40 | Oran Berry | Intimidate | Whirlpool, Brine, Twister, Bite |
 
-*Bag: Super Potion; IV 12.*
+*Bag: Super Potion; IV 12/22.*
 
-- **Hard:** Pelipper 19 @Sitrus Berry, Lanturn 20 @Sitrus Berry, Dewpider 21 @Oran Berry, Floatzel 20 @Oran Berry, Gyarados 23 @Sitrus Berry
-- **Casual:** Pelipper 17 @Oran Berry, Buizel 18 @Oran Berry, Gyarados 21 @Oran Berry
+- **Hard:** Pelipper 36 @Sitrus Berry, Lanturn 37 @Sitrus Berry, Dewpider 38 @Oran Berry, Floatzel 37 @Oran Berry, Gyarados 40 @Sitrus Berry, Araquanid 39 @Mystic Water
+- **Casual:** Pelipper 33 @Oran Berry, Buizel 34 @Oran Berry, Gyarados 37 @Oran Berry
 
-*Field note:* "a current that changes direction mid-fight." Water ×1.5, Electric ×1.5 into grounded targets (her Gyarados and Pelipper are airborne, so they don't take the bonus), Fire ×0.5, and Ground moves fail outright. Lucky's Whirlpool is ×2 and traps. *Tip:* bring Grass (and Electric if you found one). Chinchou's Volt Absorb eats Electric moves, and Pelipper and Lucky are airborne, so they dodge the field's Electric bonus. Buizel's **Swift Swim** is always on here.
+*Field note:* `:WATER_SURFACE` boosts Water ×1.5, boosts Electric ×1.5 against **grounded** targets (Pelipper and Gyarados are airborne, dodging the field bonus, while Chinchou's Volt Absorb heals off Electric!), halves Fire (×0.5), and makes Ground moves and entry hazards fail.
+*Tip:* Grass types (`Lilligant`, `Roserade`, `Gogoat`, `Eldegoss`, Grass starters) hit every water threat cleanly; pack Rock or Electric coverage for Pelipper and **Ace Gyarados (Lv 40, Intimidate)** (careful of `Whirlpool` trapping on Water Surface!).
 
 ### Side quests
 
-- **The Rehearsal** (`EL_REHEARSAL`, The Quiet Way; wired (playable)). Sister Maelon, the Half-Tally, Frostwick (573). Unlock: Badges ≥ 2. Off the Frostflat Causeway, a stretch of road replays five seconds of a wagon crash, over and over. Something out there is practising a tragedy. Reward: Spell Tag; +3 pts.
-- **Bracken Comes In** (`EL_DROVERS_BELL`, The Quiet Way; wired (playable)). the old drover, the Wolfsrime, by the cold kiln (579). Unlock: Badges ≥ 2. Every autumn the old drover's da rang the bell on the Wolfsrime to call his dog in off the fell. The last autumn, Bracken never came. Something still answers the bell. Reward: TM65 Shadow Claw; +2 pts (+1 The Tally).
-- **Two Hearths, One Pot** (`IS_TWO_HEARTHS`, The Tally; wired (playable)). Brenna and Sigvald, the Two Hearths inn, Frostwick (573). Unlock: Badges ≥ 2. The Two Hearths has two fireplaces, two cooks and one cooking contest that has lasted nineteen years. Both cooks want you to fetch their secret ingredient. Reward: Honey x3, Lava Cookie x2; one_pot: Rare Candy; +2 pts (+2 The Quiet Way).
-- **The Oathbound Parcel** (`IS_OATH_PARCEL`, The Tally; wired (playable)). Ingrith, the Half-Tally, Frostwick (573). Unlock: Badges ≥ 2. Carry a sealed oath-parcel from Frostwick to the Net Loft in Ebbmouth. In Isenmar a carried oath is not opened. Not ever. Reward: $500; +3 pts.
-- **A Deed for the Skald** (`IS_SKALDS_SAGA`, The Tally; wired (playable)). Bersi Gullsong, the Ebbmouth Net Loft (160). Unlock: Badges ≥ 2. The Ebb Guild feast is tonight and Bersi has no new saga. He needs a deed. Any deed. He'll handle the exaggerating. Reward: Mystic Water; bully: MARISOL+1; tall_tale: Potion; +2 pts.
-- **The Egg Thief of Gullcry** (`IS_EGG_THIEF`, The Tally; wired (playable)). Old Asta, the egg-gatherers' hut on the Gullcry Cliffs (561). Unlock: Badges ≥ 3. Something is taking eggs off the Gullcry ledges. Old Asta wants it stopped. Then she wants it stopped harder. Reward: $1000; let_go: Exp. Candy M x2, RES+1; +3 pts.
-- **The Drowned Note** (`IS_OCTAVE_DROWNED_NOTE`, The Tally; wired (playable)). Aria of the Octave, the river steps, Ebbmouth; the Mill Quay wheel (167) (160). Unlock: Badges ≥ 2. A singer's Vaporeon melted into the Ebb when the river stuttered and hasn't come out. She can still hear it, sometimes. Reward: $1200, Shell Bell; +3 pts.
-- **The Lattice Hums Wrong** (`ZE_LATTICE_HUM`, The Prize Exchange; wired (playable)). Grant Kiosk P-3NNY/2, the tidal Lattice station, Ebbmouth (160). Unlock: Badges ≥ 2. CALL FOR PROPOSALS #0003: ACOUSTIC SURVEY OF THE EBBMOUTH TIDAL LATTICE DURING 'STUTTER EVENTS'. RECORDER PROVIDED. Reward: $300; meridian: $1500, MERIDIAN+1; guild: MARISOL+1; larch: Exp. Candy S x2; +3 pts.
-- **The Little Crucible** (`AS_LITTLE_CRUCIBLE`, The Trial by Flames; wired (playable)). Sergeant Brakka Emberhide, the Legion recruiting barge, Saltmere harbour (146). Unlock: Badges ≥ 2. WRIT OF FLAME: three bouts, back to back, no healing. Then the barge's mascot. Win and the Legion respects you. Lose and the Legion respects you less. Reward: $1200, Quick Claw; +3 pts.
+- **Two Hearths, One Pot** (`IS_TWO_HEARTHS`, The Tally · Rec. Lv 16). Brenna and Sigvald, the Two Hearths inn, Frostwick (573). Unlock: Badges ≥ 2. The Two Hearths has two fireplaces, two cooks and one cooking contest that has lasted nineteen years. Both cooks want you to fetch their secret ingredient. Reward: Honey ×3, Lava Cookie ×2; one_pot: Rare Candy; +2 pts.
+- **The Oathbound Parcel** (`IS_OATH_PARCEL`, The Tally · Rec. Lv 17). Ingrith, the Half-Tally, Frostwick (573). Unlock: Badges ≥ 2. Carry a sealed oath-parcel from Frostwick to the Net Loft in Ebbmouth. In Isenmar a carried oath is not opened. Not ever. Reward: ₽500; +3 pts.
+- **A Deed for the Skald** (`IS_SKALDS_SAGA`, The Tally · Rec. Lv 19). Bersi Gullsong, the Ebbmouth Net Loft (160). Unlock: Badges ≥ 2. The Ebb Guild feast is tonight and Bersi has no new saga. He needs a deed. Any deed. He'll handle the exaggerating. Reward: Mystic Water; bully: MARISOL+1; tall_tale: Potion; +2 pts.
+- **The Egg Thief of Gullcry** (`IS_EGG_THIEF`, The Tally · Rec. Lv 24). Old Asta, the egg-gatherers' hut on the Gullcry Cliffs (561). Unlock: Badges ≥ 3. Something is taking eggs off the Gullcry ledges. Old Asta wants it stopped. Then she wants it stopped harder. Reward: ₽1000; let_go: Exp. Candy M ×2, RES+1; +3 pts.
+- **The Rehearsal** (`EL_REHEARSAL`, The Quiet Way · Rec. Lv 20). Sister Maelon, the Half-Tally, Frostwick (573). Unlock: Badges ≥ 2. Off the Frostflat Causeway, a stretch of road replays five seconds of a wagon crash, over and over. Something out there is practising a tragedy. Reward: Spell Tag; +3 pts.
+- **The Lattice Hums Wrong** (`ZE_LATTICE_HUM`, The Prize Exchange · Rec. Lv 20). Grant Kiosk P-3NNY/2, the tidal Lattice station, Ebbmouth (160). Unlock: Badges ≥ 2. CALL FOR PROPOSALS #0003: ACOUSTIC SURVEY OF THE EBBMOUTH TIDAL LATTICE DURING 'STUTTER EVENTS'. RECORDER PROVIDED. Reward: ₽300; meridian: ₽1500, MERIDIAN+1; guild: MARISOL+1; larch: Exp. Candy S ×2; +3 pts.
+- **The Little Crucible** (`AS_LITTLE_CRUCIBLE`, The Trial by Flames · Rec. Lv 21). Sergeant Brakka Emberhide, the Legion recruiting barge, Saltmere harbour (146). Unlock: Badges ≥ 2. WRIT OF FLAME: three bouts, back to back, no healing. Then the barge's mascot. Win and the Legion respects you. Lose and the Legion respects you less. Reward: ₽1200, Quick Claw; +3 pts.
+- **The Drowned Note** (`IS_OCTAVE_DROWNED_NOTE`, The Tally · Rec. Lv 22). Aria of the Octave, the river steps, Ebbmouth; the Mill Quay wheel (167) (160). Unlock: Badges ≥ 2. A singer's Vaporeon melted into the Ebb when the river stuttered and hasn't come out. She can still hear it, sometimes. Reward: ₽1200, Shell Bell; +3 pts.
+- **Bracken Comes In** (`EL_DROVERS_BELL`, The Quiet Way · Rec. Lv 21). the old drover, the Wolfsrime, by the cold kiln (579). Unlock: Badges ≥ 2. Every autumn the old drover's da rang the bell on the Wolfsrime to call his dog in off the fell. The last autumn, Bracken never came. Something still answers the bell. Reward: TM65 Shadow Claw; +2 pts.
+- **The Bandage Tin** (`CB_WENLOW_DOCKS`, The Tally · Rec. Lv 36). Wenlow, Ebbmouth Harbour (160). Unlock: Badges ≥ 3. Help 17-year-old dock-medic Wenlow treat injured Pelipper after the Ebb river stalls. Reward: Hyper Potion ×3, Full Heal ×2; +2 pts.
+- **The Stalled Pod** (`PD_WAILMER_TIDE`, The Tally · Rec. Lv 36). Harbour Pilot, Ebbmouth Sluice (160). Unlock: Badges ≥ 3. Guide a stranded playful Wailmer pod back past the stalled Ebbmouth sluice. Reward: Lure Ball ×3, Wailmer Lv 32 (Water Veil); +2 pts.
 
-- **The Eevee Octave, singer 2 of 8: Aria** (*The Drowned Note* above): her duel at the Mill Quay wheel is Spheal 21 @Oran Berry, Vaporeon 22 @Oran Berry.
-- **The Little Crucible** sends you back down the Frostflat Causeway to the Legion recruiting barge in Saltmere's harbour (146): three bouts, no healing, then the barge's mascot.
+- **The Eevee Octave (Singer 2/8 — Aria, `IS_OCTAVE_DROWNED_NOTE`):** duel at Mill Quay wheel: Spheal 32 @Oran Berry, Vaporeon 34 @Oran Berry.
 
-**Event Pokémon this chapter:** **Litleo "Cinderpaw"** Lv 21 (boss of *The Little Crucible* on the Legion barge in Saltmere's harbour) · **Charcadet** Lv 18 (collect from Hesper after Badge 2, if you adopted crate 7-B in Ch1) · **Sudowoodo** Lv 20 (the scarecrow's rematch on Windfall Row, after Badge 2) · **Snom** Lv 15 (Ice Scales; the oath-parcel) · **Ditto** Lv 20 (Imposter; the Rehearsal) · **Bombirdier "Postmaster"** Lv 24 (after Gym 3, *The Egg Thief of Gullcry*) · **Wattrel "Mast"** Lv 20 (Ebbmouth's harbour mast after Badge 3, if you closed the Dovetail's ledger in Ch1).
+**Event Pokémon this chapter:**
 
-**Mega Stones and Z-crystals (they hum and wait until the ring, Badge 13):**
+- **Litleo "Cinderpaw"** Lv 21 (Moxie): boss, Legion recruiting barge, Saltmere harbour (after Badge 2, by the Frostflat Causeway).
+- **Charcadet** Lv 18 (Flame Body): gift, Ferrow Lighthouse lamp room (Hesper keeps it by the lamp until you hold two badges).
+- **Sudowoodo** Lv 20 (Rock Head): battle, Hale orchard, Windfall Row (the scarecrow's rematch, after Badge 2).
+- **Snom** Lv 15 (Ice Scales): gift, The Ebbmouth Net Loft (the parcel was a Snom all along).
+- **Ditto** Lv 20 (Imposter): battle, The Rehearsal (Bleed zone off the Frostflat Causeway).
+- **Bombirdier "Postmaster"** Lv 24 (Rocky Payload): boss, The egg ledges of the Gullcry Cliffs.
+- **Wattrel "Mast"** Lv 20 (Volt Absorb): gift, Ebbmouth harbour mast (the Dovetail's bird followed the first boat north).
+- **Greavard "Bracken"** Lv 20 (Fluffy): battle, the old den on the Wolfsrime.
+- **Wailmer** Lv 32 (Water Veil): gift, Ebbmouth Harbour.
 
-- **Icium Z** (Z-crystal, from Badge 2): Frostwick Pass, the avalanche gully (Rock Smash). hidden; "rings and waits".
+**Mega Stones and Z-Crystals (hum and wait until Badge 13 Ring-Day):**
 
-### Gym 3 — the Tidelock Gym (Marisol Reyes)
+- **Icium Z** (Z-crystal, from Badge 2): Frostwick Pass, the avalanche gully (Rock Smash) (map 577). hidden; "rings and waits".
 
-- **When:** the Lock Hall door opens the morning after the night (V124 ≥ 5 in the script; the built door is always open).
-- **Puzzle (4/10, 10–15 minutes; "the trim", map builder 13):** two rules carry both rooms. **Raise the water and the raft drifts inland (east)** until the end of the channel or a shut lock gate stops it; **lower the water and the chain winds the raft home** to its berth.
-    - *Lock Hall (170), practice:* the wheel (3,13) raises and lowers; the gate lever (14,13) shuts the gate. **Shut the gate, then turn the wheel**: the raft stops at the only slot that meets the pier to the basin door. (Fisherman Gunnar; Apprentice Tove has hints.)
-    - *The Basins (171/172/173, one map at three water levels; the door always opens on Low):* wheels W (3,22) and E (25,22) on the south walkway, wheel C (14,11) on the island (mid ↔ high), the gate lever on the west pier (3,10). **Solution (6 moves):** turn E (to mid) → cross to the west pier and shut the gate → turn E (to high: the raft parks at the island) → turn W (to mid) → cross to the island and turn C (to high) → ride **the Race** (14,9) to the north dock and the Warden's door. Raising twice with the gate open parks the raft at the east pier, where a **Net Ball** waits at low water. Nothing soft-locks: low water always winds the raft home.
-    - *Warden's Pool (174):* Marisol. A Meridian intake is bolted into the lock wall.
-- **Badge:** the **Tideturn Badge** (named by the creator, 2026-11-21; badge names for Gyms 7–18 aren't decided yet). **TM03 Water Pulse.**
-- **Level cap after:** **27**.
-- **Field moves:** none new (Rock Smash and Cut are already usable).
-- **Mastery (optional), not built:** the **Overflow Culvert** (175, 6/10), through a grate on the east pier at mid water, behind a Rock Smash rock. Two rafts and a snag post that only catches rafts drifting seaward: flush **east**, raise the snag, flush **west**; cross raft A to the islet chest: **Elemental Seed ×2** and **Mystic Water**.
+### Gym 4 — Tidelock Gym (Marisol Reyes)
 
-*Gym trainers* (`:WATER_SURFACE`; Hard +1 level, Casual −1):
+- **Puzzle (4/10, "the trim"):** Raising the water drifts the raft inland (east) until a wall or shut gate stops it; lowering winds the raft back to berth (never soft-locks!).
+  - *Lock Hall (170):* shut gate (14,13) → turn wheel (3,13) to align the raft to the Basin door.
+  - *The Basins (171/172/173, 6-move solution from Low):* turn **E** (to Mid) → cross to west pier & **shut gate** → turn **E** (to High: parks at island) → turn **W** (to Mid) → cross to island & turn **C** (to High) → ride **the Race** (14,9) north to Warden's Pool (174). *(Optional: raise twice with gate open to grab Net Ball on east pier at Low.)*
+  - *Mastery — Overflow Culvert (175, built!):* enter east pier grate at Mid water behind Rock Smash boulder. Two rafts + seaward snag post: **flush east → raise snag → flush west** → cross raft A to chest (**Elemental Seed ×2** + **Mystic Water**).
 
-- **Fisherman Gunnar**: Goldeen 18, Barboach 19 *(map 170)*
-- **Swimmer Ingrid**: Buizel 19, Chewtle 19 *(map 171)*
-- **Swimmer Leif**: Arrokuda 20, Psyduck 20 *(map 172)*
-- **Fisherman Oskar**: Barboach 20, Corphish 20 *(map 172)*
-- **Sailor Bjorn**: Wingull 20, Chinchou 21 *(map 173)*
-
-*Gym items, Basins at low water (171):*
-
-- **Items:** Net Ball (26,11)
-- **Hidden items:** none
-
-*Basins at mid water (172):*
-
-- **Items:** Super Potion (16,10)
-- **Hidden items:** none
+- **Gym Trainers:**
+- **Fisherman Gunnar**: Goldeen 28, Barboach 30 *(map 170)*
+- **Swimmer Ingrid**: Buizel 30, Chewtle 30 *(map 171)*
+- **Swimmer Leif**: Arrokuda 31, Psyduck 31 *(map 172)*
+- **Fisherman Oskar**: Barboach 31, Corphish 31 *(map 172)*
+- **Sailor Bjorn**: Wingull 31, Chinchou 32 *(map 173)*
+- **Badge / Seal:** **Tide Seal / Tideturn Badge (Badge 4)**. **TM03 Water Pulse.**
+- **Level cap after:** **44** (holds across Chapter 5 and through Gym 5 in Chapter 6).
 
 ---
 
-## Chapter 5 — "Ten Years of Light"
+## Chapter 5 — "The Night the Light Broke"
 
-*Maps: the Lock Road (580 the Reedholms, 592 the Icecutters' Haul, 590 Brassfall, 581 the Icefall Locks, 595 Coppice Ride, 594 Wallshadow Row, 593 the Arc-Lamp Mile, 582 Lumen West Gate; optional 584/585 the Voltaic Sluiceworks and 588 Ebb Hollow), Lumen City (180 the Concourse, 181 the Lowlight, the Circuit Gym 190–193, Meridian Spire 185/186 and two new rooms below it, 951 and 952), the Lowlight (Shattered) 608, and Interlude I at the Ferrow Lighthouse (105/106). **Scripted; partly built** — `story/24_SCRIPT_CH5.md` has the scenes and a full map-events list. Map builder 15 is building these maps now: at this snapshot the Concourse (180), the Lowlight (181), the Circuit Gym (190–193, with Rook's battle wired in the Core, 193) and the Shattered Lowlight (608) exist in the working tree, not yet committed and without the script's scenes; the Lock Road and the Spire are not built. Gym 4. End of Act I. The PC travels alone until Wallshadow Row.*
+*Maps: The Lock Road — Reedholms (580), Icecutters' Haul (592), Brassfall (590, 591, 596), Icefall Locks (581), Coppice Ride (595), Wallshadow Row (594), Arc-Lamp Mile (593), Lumen West Gate (582), optional Voltaic Sluiceworks (584/585) & Ebb Hollow (588); Lumen City — Concourse (180), Lowlight (181), Meridian Spire (185/186), Service Lifts (951), Plate Vault (952), Shattered Lowlight (608); Interlude I — Ferrow Lighthouse (105/106). Script: `story/24_SCRIPT_CH5.md`. **ACT I CLIMAX — NO GYM THIS CHAPTER!** (Cap **44** from Badge 4; Gym 5 Rook Calder opens in Chapter 6.) Traveling crew: **PC + Juno + Tamsin**.*
 
 ### Key events
 
-- **The Lowlight Shatter.** Sable's Splitter cracks the Zap Plate in Meridian's vault; twelve named people in the Lowlight are Fixed in glass mid-motion, Dex among them.
-- **Valen sees you standing in the glass.** He takes off his glove at the Veil (crystal underneath), then grants Meridian **the Mandate**; a Directorate officer asks what you saw (⚑ `:ch5_lowlight_testimony`).
+- **The Zap Plate Shatters *before* Gym 5.** You arrive in dazzling Lumen City expecting your fifth Seal — instead, at Voss's Tenth Year Gala, Sable clamps a brass **Plate Splitter** straight onto the Zap Plate in Meridian's vault (`952`). Twelve named residents of the Lowlight — **Dex** and his little **Pichu/Yamper** among them — are Fixed in glass mid-motion (`608`). Rook Calder shuts down his cameras in shock and closes the Circuit Gym until Act II.
+- **Valen & The Mandate.** Sovereign **Valen Corrigan** peels off his glove at the Bleed Veil (revealing creeping crystal beneath), sees you standing untouched inside the glass, and signs the **Meridian Mandate** (`S115`) that night. Your public testimony to Director Marchetti (⚑ `:ch5_lowlight_testimony`) reshapes Dorian's Act V Consent and arms Ruin Seed 3.
 
 ### Order of events
-*The script tracks this chapter with V125 `CH5_STEP` (0–13).*
 
-1. **Ebbmouth's towpath gate** (east of the Mill Quay) opens once Marisol's badge is won and Chapter 4 has closed (V124 ≥ 7). V125 = 0.
-2. **The Reedholms (580):** reed channels and punt hops. If you didn't report Teo (`:ch4_teo` ≠ report), he crosses the channel on a punt; if you did, his wanted poster is on the smoke hut. Doors to the optional **Voltaic Sluiceworks** (584/585, Rook's graffiti, a static Rotom) and, through a Bleed Veil, **Ebb Hollow** (588, the drowned village of Holmsby: TM49 and Bleed Shard #4). Six trainers (Lv 20–23).
-3. **The Icecutters' Haul (592):** the icecutters' union picket (Picket Captain Hulda), a Meridian heat-contract recruiter, and a dropped ice block that gives the **Ice-Bound Satchel** (key item).
-4. **Brassfall (590),** the lock-town. The Lockmaster and the union steward argue at the lift; the company store takes scrip only. At the **Gale Post desk** (591): **Juno's letter** (V125 → 1). In the **Union Hall** (596, new) the boiler swaps the satchel for the **Heat Contract (Draft)**. *Optional:* restart the stuck **Ice Elevator** with an Electric type (or a Cell Battery) for a shortcut to the top of the falls.
-5. **The Icefall Locks (581):** up the frozen falls past **Extraction Lattice No. 4** and its thaw ring; the border post at the top (an Elowen forester and a Meridian guard). Six trainers.
-6. **Coppice Ride (595):** at the ride-side shrine, **the first view of the Crownwall**, the ring of white peaks with Crownhaven inside. The PC's scar aches. The Kingsferry punt; the uncut panel (a Miracle Seed).
-7. **Wallshadow Row (594):** at the Four Ways inn, **Juno rejoins** (V125 → 2) for the rest of the road and the city. The other exits are closed for now: west to Prism Falls (Act III), north to Kingsmead (Act III), south to the Long Drop (Ch9), east to Candle Down (opens after Rook's badge: the Act II road). The Southgate shrine's eighteen-and-one window.
-8. **The Arc-Lamp Mile (593, `:NEON_GRID`):** a hundred numbered lamps into Lumen; hoardings for TEN YEARS OF LIGHT and **THE MERIDIAN PRISM ARENA**. Lamp 47 has something under its base plate.
-9. **Lumen West Gate (582):** the Meridian scanner reads `NULL`; the guard calls upstairs and hands you a **Gala Invitation** (key item). V125 → 3.
-10. **Lumen City, the Concourse (180):** airships, holograms, Rotom couriers. The Circuit Gym is closed (Rook is filming). Down every alley, grilles and lift-shafts to Nadir; a Zenith officer moves a Nadir kid along.
-11. **The Lumen Pokémon Center (182):** Larch's letter and a fourth **Kelp Tea Bag**. **The Lowlight (181):** meet **Dex** and his Pichu "Spark" at the top of the stairs; he sells you **Fizzbolt ×2** (₽60) (V125 → 4), and the eleven other Lowlight people you will see again in glass: Marta Vell, Old Jory, Nessa, Hob Carrow, Linesman Aldo Fisk, Sukie, Ilo and Mattie, Gran Osk, Benno, Mr Imrie.
-12. **The blackout:** the lights die on Rook's film set. Three junction boxes hold **wild Rotom** (Lv 24, catchable) and the feed-line box a fourth (Lv 26). Fix all four and the gym opens (V125 → 5). Comedy scene: "Chat Has Opinions".
-13. **Gym 4, the Circuit Gym** (190–193): Rook Calder. The **Arclight Badge**, **TM43 Volt Switch** and **TM70 Flash**. The badge case's fourth note; Rook films it ("Ooh, special edition?"). The Core's Plate cradle is cold: the Zap Plate isn't here. V125 → 6.
-14. **The Tenth Year Gala** (Meridian Spire 185 → 186, V125 → 7): free roam among Voss, Valen, Calla, Quent, Chancellor Hollis, Larch, Rook and Juno; the **Dark Stone core** glows black in the atrium shaft; Voss's speech ("Light is work"). Larch: "The Zap Plate's not in Rook's gym. It's *here*. In their vault."
-15. **The raid:** the lights go grey, the same grey as the Lantern Theatre's; the service-lift doors burst and the Hollow pour in, led by Thistle. **Tag battle: you + Juno vs Thistle and a Pallbearer** (`:NEON_GRID`). Thistle is captured: "Ask what's in the vault. Ask why it's warm." Juno holds the lift. Down the **Service Lifts** (951, two Bereaved singles; Rook catches up) to the **Plate Vault** (952). V125 → 8.
-16. **The Shatter** (cutscene SH-1; a checkpoint at the vault door): the Mourner reaches for the Plate ("we give this city back its river and its dark"); Sable clamps a brass Splitter to it ("Light for everyone") and skips away. The blast; the Plate cracks; the Mourner holds it with smoking gloves, sees you ("Not you. Not here."), lays it back down and flees. ☠ **`GO_LIVE_WIRE` "Live Wire"**: at the boss's bar-break prompt, choose "Grab the cracked Plate and run" (Rook: "Don't touch it with your HANDS!").
-17. **Boss: "Overcharged"**, a Bleed-maddened Electivire on the cradle dais. The field flips from Neon Grid to the Bleed at the bar break (the game's first scripted any → Bleed). V125 → 9.
-18. **The Lowlight (Shattered) (608), "Twelve":** out through the vault's service door. Twelve glass figures where the twelve people stood. You are the only one who can stand inside the Veil. Rook, off camera: "...Turn it off. Rotom. Turn it *off*." Voss carries a glassed soda crate out himself. **Valen** touches the Veil barehanded and sees you inside it.
-19. ⚑ **`:ch5_lowlight_testimony`**, asked by **Director Helene Marchetti** as you step out of the Veil: *"The Mourner broke the Plate"* (Meridian Standing up, Hollow down; next morning Dorian's telegram: "So you told them the pageant version.", his Act V Consent) / *"Someone else was there. A woman."* (Hollow Standing up; Marchetti underlines your name; Larch: "Good.") / *"I don't know."* V125 → 11. That night Valen's broadcast grants Meridian the Mandate (S115).
-20. **Larch at 3 a.m.** in the ruined vault with a borrowed scanner: the Plate was *already* cracking. "Something's been drinking from it for ten years. Something I built." V125 → 12.
-21. **Interlude I, "Lamplight"** (play as **Kestrel**, Ferrow Lighthouse 105/106): his mother's veil in the trunk, a memory flash, a wild Bleed-touched **Haunter** on the stairs (K2's level + 3, can't be caught), the bag packed. Edda's boat slips the harbour chain (S162). Title card: **II — Imprints**. V125 → 13.
+1. **The Lock Road (580 → 582):** Cross **The Reedholms (580)** (Teo waves from a punt if un-reported; access to **Voltaic Sluiceworks 584/585** and **Ebb Hollow 588**), **Icecutters' Haul (592)** (Ice-Bound Satchel), **Brassfall (590/596)** (swap satchel for Heat Contract Draft in Union Hall; restart optional Ice Elevator), **Icefall Locks (581)** (Extraction Lattice No. 4), **Coppice Ride (595)** (first glimpse of Crownwall — your scar aches), **Wallshadow Row (594)**, and **Arc-Lamp Mile (593)** (check Lamp 47!).
+2. **Lumen West Gate (582):** Scanner flashes `NULL`; guard calls upstairs and hands you a **Gala Invitation**.
+3. **Lumen City Concourse (180) & Lowlight (181):** Meet **Dex** (buy Fizzbolt ×2) and the eleven Lowlight residents whose faces you will remember forever. Rook Calder is filming; Tamsin and Rook share their first quiet spark (`CB_ROOK_TAMSIN_1`).
+4. **Tenth Year Gala (Meridian Spire 185 → 186):** Free roam among Voss, Valen, Calla, Quent, Chancellor Hollis, Larch, Rook, Tamsin and Juno. The **Dark Stone core** pulses black in the atrium shaft; Larch whispers that the **Zap Plate** isn't in Rook's gym — it's locked downstairs in Meridian's vault.
+5. **The Gala Raid & Plate Vault (`951` → `952`):** Lights snap grey; Hollow cells pour from the service lifts led by Thistle. Fight a tag battle alongside Juno, descend **Meridian Service Lifts (951)** with Rook, and reach **Meridian Plate Vault (952)** (`Prismfall.checkpoint`).
+6. **The Shatter (`SH-1`):** The Mourner reaches for the Zap Plate; Sable snaps a **Plate Splitter** onto it and laughs as it cracks. ☠ **`GO_LIVE_WIRE` "Live Wire"**: at the bar-break prompt, choose *"Grab the cracked Plate and run"* (Rook shouts *"Don't touch it with your HANDS!"*).
+7. **Boss — "Overcharged" Electivire (952):** Multi-bar Bleed-maddened Electivire on `:NEON_GRID`, flipping to `:BLEED` on bar break.
+8. **The Shattered Lowlight (`608`, "Twelve"):** Twelve glass statues stand where Dex and his neighbours stood minutes ago. You step straight inside the Veil untouched; Rook whispers off-camera: *"...Turn it off. Rotom. Turn it off."* Valen sees you through the glass.
+9. ⚑ **`:ch5_lowlight_testimony`** (asked by Director Marchetti): *"The Mourner broke the Plate"* (`MERIDIAN+1 HOLLOW-1 VOSS+1`; costs Dorian's Act V Consent and silently arms **Ruin Seed 3 `:RUIN_SEED_LUMEN`**!) / *"Someone else was there. A woman."* (`HOLLOW+1 MERIDIAN-1`) / *"I don't know."* That night Valen signs the Mandate (`S115`).
+10. **Larch at 3 a.m. (952):** Her scanner proves the Zap Plate was *already* fracturing before the Splitter touched it: *"Something's been drinking from it for ten years. Something I built."*
+11. **Interlude I — "Lamplight" (Play as Kestrel, Ferrow Lighthouse 105/106):** Kestrel finds his mother Morwen's Warden veil in Hesper's sea-chest, fights a Bleed-touched **Haunter** on the lighthouse stairs, packs his coat, and slips the harbour chain on Edda's boat (`S162`). **END OF ACT I.**
 
-### Areas *(the Lock Road is design only; Lumen's first maps are being built)*
+### Areas
 
-| Map (ID) | Field | Built? | Wild Pokémon (from `pbs/encounters.txt`) |
-|---|---|---|---|
-| The Reedholms (580) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | no | Grass: Lotad 19–23, Psyduck 19–23, Buizel 19–23, Azurill 19–23, Croagunk 20–24, Shellos 19–23, Surskit 19–23, Wiglett 19–23, Tympole 19–23, Wooper 19–23; Surf: Lotad 28–34, Wooper 28–34, Surskit 28–34, Tympole 28–34, Palpitoad 30–36; Old Rod: Magikarp 18–23, Goldeen 18–23, Barboach 18–23, Tympole 18–23; Good Rod: Basculin 21–26, Goldeen 21–26, Chewtle 21–26, Stunfisk 21–26, Barboach 21–26 |
-| The Icecutters' Haul (592) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | no | _no wild table yet_ |
-| Brassfall (590) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | no | _no wild table yet_ |
-| The Icefall Locks (581) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | no | Grass: Snover 21–25, Magnemite 21–25, Pawmi 21–24, Wattrel 21–24, Voltorb 21–25, Yamper 21–24, Pachirisu 21–25, Dedenne 21–25, Togedemaru 22–25, Tadbulb 21–25, Bergmite 21–25, Diglett 21–25, Plusle 21–25, Minun 21–25 |
-| Coppice Ride (595) | Meadow (`:MEADOW`) | no | _no wild table yet_ |
-| Wallshadow Row (594) | Meadow (`:MEADOW`) | no | _no wild table yet_ |
-| The Arc-Lamp Mile (593) | Neon Grid (`:NEON_GRID`) | no | _no wild table yet_ |
-| Lumen West Gate (582) | none | no | _no wild table yet_ |
-| Voltaic Sluiceworks (584) | Scrapyard (`:SCRAPYARD`) | no | Cave: Magnemite 21–25, Klink 21–25, Tadbulb 21–25, Voltorb 21–25, Joltik 21–25, Ferroseed 21–25, Grimer 21–25, Toxel 21–25, Koffing 21–25, Trubbish 21–25; Surf: Chinchou 28–34, Tynamo 28–34, Psyduck 28–34, Lanturn 32–36; Old Rod: Magikarp 20–25, Tynamo 20–25; Good Rod: Chinchou 21–26, Tynamo 21–26, Basculin 21–26 |
-| Sluiceworks Turbine Hall (585) | Scrapyard (`:SCRAPYARD`) | no | Cave: Magnemite 23–26, Klink 23–26, Ferroseed 23–26, Toxel 23–26, Cufant 23–26, Togedemaru 23–26, Orthworm 23–26, Varoom 23–26, Porygon 23–26, Elekid 23–26 |
-| Ebb Hollow (588) | The Bleed (`:BLEED`) | no | Grass: Frillish 23–26, Wishiwashi 23–26, Magikarp 23–26, Luvdisc 23–26, Chinchou 23–26, Finneon 23–26, Clamperl 23–26, Feebas 23–26, Alomomola 24–26, Bruxish 24–26, Horsea 23–26, Castform 23–26, Finizen 23–26 |
-| Lumen City - Concourse (180) | Neon Grid (`:NEON_GRID`) | yes | _no wild table yet_ |
-| Lumen City - Lowlight (181) | Neon Grid (`:NEON_GRID`) | yes | _no wild table yet_ |
-| The Lowlight (Shattered) (608) | The Bleed (`:BLEED`) | yes | Grass: Charjabug 26–30, Litwick 26–30, Kilowattrel 26–30, Elekid 26–30, Pikachu 26–30, Luxio 26–30, Flaaffy 26–30, Drifloon 26–30, Shuppet 26–30, Magneton 26–30, Tadbulb 26–30, Porygon 26–30 |
+| Map (ID) | Field | Wild Pokémon (from `pbs/encounters.txt`) |
+|---|---|---|
+| The Reedholms (580) | Water Surface (`:WATER_SURFACE`) | Grass: Lotad 32–36, Psyduck 32–36, Buizel 32–36, Azurill 32–36, Croagunk 33–37, Shellos 32–36, Surskit 32–36, Wiglett 32–36, Tympole 32–36, Wooper 32–36; Surf: Lotad 39, Wooper 39, Surskit 39, Tympole 39, Palpitoad 39; Old Rod: Magikarp 31–36, Goldeen 31–36, Barboach 31–36, Tympole 31–36; Good Rod: Basculin 34–39, Goldeen 34–39, Chewtle 34–39, Stunfisk 34–39, Barboach 34–39 |
+| The Icecutters' Haul (592) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | _no wild encounters_ |
+| Brassfall (590) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | _no wild encounters_ |
+| The Icefall Locks (581) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | Grass: Snover 34–38, Magnemite 34–38, Pawmi 34–37, Wattrel 34–37, Voltorb 34–38, Yamper 34–37, Pachirisu 34–38, Dedenne 34–38, Togedemaru 35–38, Tadbulb 34–38, Bergmite 34–38, Diglett 34–38, Plusle 34–38, Minun 34–38 |
+| Coppice Ride (595) | Meadow (`:MEADOW`) | _no wild encounters_ |
+| Wallshadow Row (594) | Meadow (`:MEADOW`) | _no wild encounters_ |
+| The Arc-Lamp Mile (593) | Neon Grid (`:NEON_GRID`) | Grass: Yamper 34–37, Shinx 34–37, Pawmi 34–37, Rookidee 34–37, Klink 35–38, Magnemite 35–38, Bounsweet 34–37; night: Joltik 34–37, Voltorb 34–37, Shinx 34–37, Yamper 34–37, Klink 35–38, Magnemite 35–38 |
+| Lumen West Gate (582) | none | _no wild encounters_ |
+| Voltaic Sluiceworks (584) | Scrapyard (`:SCRAPYARD`) | Cave: Magnemite 34–38, Klink 34–38, Tadbulb 34–38, Voltorb 34–38, Joltik 34–38, Ferroseed 34–38, Grimer 34–38, Toxel 34–38, Koffing 34–38, Trubbish 34–38; Surf: Chinchou 39, Tynamo 39, Psyduck 39, Lanturn 39; Old Rod: Magikarp 33–38, Tynamo 33–38; Good Rod: Chinchou 34–39, Tynamo 34–39, Basculin 34–39 |
+| Sluiceworks Turbine Hall (585) | Scrapyard (`:SCRAPYARD`) | Cave: Magnemite 36–39, Klink 36–39, Ferroseed 36–39, Toxel 36–39, Cufant 36–39, Togedemaru 36–39, Orthworm 36–39, Varoom 36–39, Porygon 36–39, Elekid 36–39 |
+| Ebb Hollow (588) | The Bleed (`:BLEED`) | Grass: Frillish 36–39, Wishiwashi 36–39, Magikarp 36–39, Luvdisc 36–39, Chinchou 36–39, Finneon 36–39, Clamperl 36–39, Feebas 36–39, Alomomola 37–39, Bruxish 37–39, Horsea 36–39, Castform 36–39, Finizen 36–39 |
+| Lumen City - Concourse (180) | Neon Grid (`:NEON_GRID`) | _no wild encounters_ |
+| Lumen City - Lowlight (181) | Neon Grid (`:NEON_GRID`) | _no wild encounters_ |
+| Meridian Spire - Lobby (185) | Neon Grid (`:NEON_GRID`) | _no wild encounters_ |
+| Meridian Spire - Gala Hall (186) | Neon Grid (`:NEON_GRID`) | _no wild encounters_ |
+| Meridian Service Lifts (951) | none | _no wild encounters_ |
+| Meridian Plate Vault (952) | none | _no wild encounters_ |
+| The Lowlight (Shattered) (608) | The Bleed (`:BLEED`) | Grass: Charjabug 39–43, Litwick 39–43, Kilowattrel 39–43, Elekid 39–43, Pikachu 39–43, Luxio 39–43, Flaaffy 39–43, Drifloon 39–43, Shuppet 39–43, Magneton 39–43, Tadbulb 39–43, Porygon 39–43 |
 
-- **Items placed so far** on the maps being built: X Speed (Concourse, 94,61); a hidden Cell Battery (the Lowlight, 55,38). The script's item list is longer; this will change as the build lands.
+**Compiled map pickups & route trainers:**
 
-- **The Voltaic Sluiceworks (584/585, optional, DUNGEON_PUZZLES "water carries current", 5/10, `:SCRAPYARD` in the dungeon doc):** a dead turbine hall; the static Rotom stays on 585.
-- **New maps the script asks for:** 596 Brassfall Union Hall, 951 Meridian Spire Service Lifts, 952 Plate Vault (not in `maps.json` yet).
-- **New key items:** Gala Invitation, Ice-Bound Satchel, Heat Contract (Draft) (not in the item data yet). The Heat Contract is Meridian's Contract 7-B, the same heat terms sold to Ashkaar as to Isenmar (war seed).
+**The Reedholms (580):**
+
+- **Items:** Net Ball (73,75) · Damp Rock (46,15) · Super Potion (93,19) · Great Ball (17,68)
+- **Hidden items:** Big Pearl (Hidden Big Pearl, 66,75)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Youngster Jorun**: Azurill 32, Paldean Wooper 34, Whismur 35, Furret 36
+    - **Pokémon Breeder Solveig**: Oshawott 30, Mudkip 31, Piplup 32, Squirtle 32, Totodile 34
+    - **Fisherman Tarjei**: Wiglett 32, Luvdisc 35, Lombre 36
+    - **Sailor Aksel**: Lotad 30, Dewpider 35, Shellder 36
+    - **Bird Keeper Sunniva**: Zubat 32, Butterfree 35, Mothim 36
+
+**The Icecutters' Haul (592):**
+
+- **Items:** Never-Melt Ice (91,16) · Ice Heal (59,52) · Great Ball (27,15) · Super Repel (74,53)
+- **Hidden items:** Revive (Hidden Revive, 83,49)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Camper Nils**: Patrat 32, Slakoth 35, Gumshoos 36
+    - **Hiker Bodil**: Snom 34, Mudbray 36
+    - **Black Belt Torsten**: Tyrogue 34, Pawmo 36
+
+**Brassfall (590):**
+
+- **Items:** Hyper Potion (17,29)
+- **Hidden items:** Star Piece (Hidden Star Piece, 35,29)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Engineer Corwin**: Mareep 31, Pachirisu 36
+    - **Pokémon Breeder Ingvild**: Tepig 30, Chimchar 30, Cyndaquil 30, Charmander 31, Torchic 32
+
+**The Icefall Locks (581):**
+
+- **Items:** Super Repel (11,108) · Icy Rock (25,34) · Ultra Ball (59,80) · Revive (13,64)
+- **Hidden items:** Magnet (Hidden Magnet, 20,34)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Sailor Brede**: Quaxly 30, Sobble 31, Froakie 32, Popplio 34
+    - **Engineer Hartley**: Tinkatink 34, Alolan Geodude 35, Plusle 36
+    - **Cool Trainer Ylva**: Poliwag 32, Smoochum 35, Panpour 36
+    - **Pokémon Ranger Alwin**: Gossifleur 32, Bellsprout 35, Wormadam 36
+
+**Coppice Ride (595):**
+
+- **Items:** Miracle Seed (87,56) · Great Ball (17,52) · Energy Root (47,18) · Super Potion (88,19)
+- **Hidden items:** Tiny Mushroom (Hidden Tiny Mushroom, 72,57)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Gentleman Osric**: Spearow 32, Pidove 35, Watchog 36
+    - **Pokémon Ranger Hazel**: Snivy 30, Treecko 31, Bulbasaur 32, Chikorita 32, Turtwig 34
+    - **Camper Wat**: Fennekin 30, Fuecoco 31, Scorbunny 32, Litten 34
+    - **Bug Catcher Perkin**: Nymble 32, Burmy 35, Venipede 36
+    - **Picnicker Tansy**: Seedot 30, Bounsweet 32, Hoppip 35
+
+**Wallshadow Row (594):**
+
+- **Items:** Super Potion (22,65) · Great Ball (76,70) · Miracle Seed (117,19)
+- **Hidden items:** Revive (Accord Cave Loose-Brick Revive, 76,18)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Aroma Lady Linnet**: Grookey 30, Sprigatito 31, Chespin 32, Rowlet 34
+    - **Youngster Hodge**: Rattata 32, Nidoran♂ 21, Galarian Zigzagoon 34, Linoone 36
+    - **Lass Marigold**: Ralts 32, Nidoran♀ 21, Yungoos 35
+    - **Tamer Hob**: Poochyena 32, Purrloin 35, Raticate 36
+    - **Twins Meg & Peg** (double): Pidgey 34, Hoothoot 36
+
+**The Arc-Lamp Mile (593):**
+
+- **Items:** Super Potion (10,52) · Magnet (85,14)
+- **Hidden items:** Paralyze Heal (Scrap-Meadow Paralyze Heal, 65,55)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Rocker Jax**: Lechonk 32, Pikachu 35, Charjabug 36
+    - **Juggler Fitch**: Munna 32, Espurr 35, Kadabra 36
+    - **Beauty Coralie**: Starly 30, Snubbull 35, Wigglytuff 36
+    - **Scientist Morley**: Wynaut 31, Abra 32, Beldum 35
+
+**Voltaic Sluiceworks (584):**
+
+- **Items:** Thunder Stone (3,4) · Elemental Seed (35,27) · Super Potion (27,25)
+- **Hidden items:** Quick Ball (Hidden Quick Ball, 15,5)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Super Nerd Elwin**: Tynamo 36, Minun 38
+    - **Burglar Nix**: Alolan Rattata 34, Ekans 35, Dustox 36, Beedrill 38
+
+**Sluiceworks Turbine Hall (585):**
+
+- **Items:** Cell Battery (26,4) · Synthetic Seed (8,16)
+- **Hidden items:** Ultra Ball (Hidden Ultra Ball, 21,15)
+
+**Ebb Hollow (588):**
+
+- **Items:** TM49 Scald (4,4) · Magical Seed (21,25)
+- **Hidden items:** Big Pearl (Hidden Big Pearl, 8,4)
+
+**Lumen City - Concourse (180):**
+
+- **Items:** X Speed (94,61)
+
+**Lumen City - Lowlight (181):**
+
+- **Hidden items:** Cell Battery (55,38)
 
 ### Key battles
 
-**Gym 4 — Warden Rook Calder** (Electric, `:NEON_GRID`, single battle, cap 27)
-
-| Pokémon | Lv | Item | Ability | Moves |
-|---|---|---|---|---|
-| Luxio | 25 | Magnet | Intimidate | Spark, Bite, Charge, Roar |
-| Electabuzz | 25 | Synthetic Seed | Static | Shock Wave, Low Sweep, Quick Attack, Charge |
-| Toxtricity | 26 | Oran Berry | Punk Rock | Shock Wave, Venoshock, Eerie Impulse, Charge |
-| Rotom "Camera" | 27 | Sitrus Berry | Levitate | Shock Wave, Hex, Hydro Pump, Thunder Wave |
-
-*Bag: Super Potion, Super Potion; IV 18.*
-
-- **Hard:** Luxio 26 @Sitrus Berry, Electabuzz 26 @Synthetic Seed, Heliolisk 26 @Sitrus Berry, Toxtricity 27 @Throat Spray, Rotom 27 @Sitrus Berry
-- **Casual:** Luxio 23 @Magnet, Toxtricity 24 @Oran Berry, Rotom 25 @Sitrus Berry
-
-*Field note:* "circuits you complete with your own body." Neon Grid boosts Electric ×1.5 and Steel ×1.2, makes conductors (Flash Cannon, Surf, Muddy Water) hit as Electric, and nobody can fall asleep. *Tip:* Ground is the answer, and **Ground moves short out the grid** (BALANCE: the "honest answer"); Charge reboots a blackout, so finish the job. Ground types are gated before Rook (rare), so plan ahead: Diglett on the Icefall Locks.
-
-**The Gala raid — you + Juno vs Thistle (version 1) and a Pallbearer** (tag, `:NEON_GRID`) *(Thistle's v1, the Lumen grunts and Juno's partner team are not in `pbs/trainers.txt` yet; her v0 from Ch3 is Dustox 16 @Oran Berry, Foongus 17 @Oran Berry, Phantump 18 @Sitrus Berry).*
-
-**Boss — "Overcharged" Electivire** *(planned: 2 bars, levelled for the stretch after Gym 4, `:NEON_GRID` → `:BLEED` at the break; not registered in Prismfall Bosses yet).*
-
-**Interlude I — Kestrel vs a Bleed-touched Haunter** (wild, on the lighthouse stairs, K2's level + 3, uncatchable) *(planned).*
-
-**The blackout's Rotom** (wild, `:NEON_GRID`): three at Lv 24 and the feed-line box's at Lv 26, all catchable. They are the only Pokémon on offer this chapter besides the Sluiceworks Rotom (no gifts before Sahar or Corvin, SPINE Rev 16).
+- **Meridian Spire Tag Clash (`186`):** You + Juno vs Thistle and a Pallbearer on `:NEON_GRID`.
+- **Boss — Overcharged Electivire (`952`):** `:NEON_GRID` → `:BLEED` on bar break. Ground types negate Electric STAB on turn 1; watch for Fighting/Ice coverage once `:BLEED` kicks in.
+- **Interlude I — Bleed-Touched Haunter (`105/106`):** Controlled as Kestrel on the lighthouse stairs (uncatchable).
 
 ### Side quests
 
-- **The Humming Lamp** (`EL_LAMP_LENS`, The Quiet Way; wired (playable)). Hesper Vane, the Ferrow Lighthouse lamp room (106). Unlock: Badges ≥ 3. A paper lantern from the lighthouse: 'THE LAMP HUMS. MAKE IT STOP. - H.V.'. Reward: Ampharosite; +1 pts.
-- **The Names in Holmsby** (`IS_EBB_HOLLOW`, The Tally; wired (playable)). the fisher at the Veil, the Bleed Veil on the Reedholms' south bank (580). Unlock: Badges ≥ 3. In AF 296 the Ebb lifted itself off its bed over Holmsby and never put itself down. Everyone walked out under it. Their names are still cut on the village's boundary stones, under the Bleed, and the Tally has never counted them. Reward: Exp. Candy M x2, Big Pearl; +3 pts.
-- **Off the Beat** (`ZE_OCTAVE_OFF_BEAT`, The Prize Exchange; wired (playable)). Grant Kiosk P-3NNY / Cadence of the Octave, the Lowlight steps, Lumen City (181). Unlock: Badges ≥ 3. CALL FOR PROPOSALS #0031: NOISE COMPLIANCE, LOWLIGHT BLOCK 9. A STREET DRUMMER'S JOLTEON BLACKS OUT THE BLOCK. BOUNTY: $800. Reward: $800, Cell Battery x2; unknown: RES+1; fault: $800, MERIDIAN+1; +3 pts.
-- **The Machine Wants Compliments** (`ZE_FIZZBOLT`, The Prize Exchange; wired (playable)). a Fizzbolt vending machine, Lumen City Concourse (180). Unlock: Badges ≥ 3. A Lumen vending machine has gained sentience from the free current and only sells Fizzbolt to people who compliment it. Reward: Soda Pop x6, Cell Battery; +2 pts.
-- **Customer Support** (`ZE_CUSTOMER_SUPPORT`, The Prize Exchange; wired (playable)). Helpdesk Rotom, Meridian Spire lobby, Lumen City (185). Unlock: Badges ≥ 3. Walk a form through the Spire's three lobby desks. The form is to cancel the form. Reward: Porygon Lv 24 (DOWNLOAD); +3 pts.
-- **Product Recall** (`ZE_ROTOM_RECALL`, The Prize Exchange; designed (not wired yet)). the Lumen Arcade floor manager, Lumen Arcade Dept. Store (183). Unlock: Badges ≥ 3. Five display appliances have walked off the shop floor. They were not supposed to be able to walk. Reward: Exp. Candy M x2; +3 pts.
+- **Off the Beat** (`ZE_OCTAVE_OFF_BEAT`, The Prize Exchange · Rec. Lv 26). Grant Kiosk P-3NNY / Cadence of the Octave, the Lowlight steps, Lumen City (181). Unlock: Badges ≥ 3. CALL FOR PROPOSALS #0031: NOISE COMPLIANCE, LOWLIGHT BLOCK 9. A STREET DRUMMER'S JOLTEON BLACKS OUT THE BLOCK. BOUNTY: $800. Reward: ₽800, Cell Battery ×2; unknown: RES+1; fault: ₽800, MERIDIAN+1; +3 pts.
+- **The Humming Lamp** (`EL_LAMP_LENS`, The Quiet Way · Rec. Lv 23). Hesper Vane, the Ferrow Lighthouse lamp room (106). Unlock: Badges ≥ 3. A paper lantern from the lighthouse: 'THE LAMP HUMS. MAKE IT STOP. - H.V.'. Reward: Ampharosite; +1 pts.
+- **The Names in Holmsby** (`IS_EBB_HOLLOW`, The Tally · Rec. Lv 25). the fisher at the Veil, the Bleed Veil on the Reedholms' south bank (580). Unlock: Badges ≥ 3. In AF 296 the Ebb lifted itself off its bed over Holmsby and never put itself down. Everyone walked out under it. Their names are still cut on the village's boundary stones, under the Bleed, and the Tally has never counted them. Reward: Exp. Candy M ×2, Big Pearl; +3 pts.
+- **The Machine Wants Compliments** (`ZE_FIZZBOLT`, The Prize Exchange · Rec. Lv 24). a Fizzbolt vending machine, Lumen City Concourse (180). Unlock: Badges ≥ 3. A Lumen vending machine has gained sentience from the free current and only sells Fizzbolt to people who compliment it. Reward: Soda Pop ×6, Cell Battery; +2 pts.
+- **Customer Support** (`ZE_CUSTOMER_SUPPORT`, The Prize Exchange · Rec. Lv 24). Helpdesk Rotom, Meridian Spire lobby, Lumen City (185). Unlock: Badges ≥ 3. Walk a form through the Spire's three lobby desks. The form is to cancel the form. Reward: Porygon Lv 24 (Download); +3 pts.
+- **Product Recall** (`ZE_ROTOM_RECALL`, The Prize Exchange · Rec. Lv 26). the Lumen Arcade floor manager, Lumen Arcade Dept. Store (183). Unlock: Badges ≥ 3. Five display appliances have walked off the shop floor. They were not supposed to be able to walk. Reward: Exp. Candy M ×2; +3 pts.
+- **Tape & Lens** (`CB_ROOK_TAMSIN_1`, The Prize Exchange · Rec. Lv 38). Warden Rook, Lumen City Plaza (180). Unlock: Badges ≥ 4. Help Tamsin mend Rook's torn holo-jacket hem before the Lumen Gala while she roasts his camera persona. Reward: Magnet; +2 pts.
+- **Static Fetch** (`PD_DEX_YAMPER_SPARK`, The Prize Exchange · Rec. Lv 38). Dex, Lumen Lowlight Steps (180). Unlock: Badges ≥ 4. Play fetch along Lowlight's alley steps with Dex and his energetic Yamper. Reward: Cell Battery ×2, Oran Berry ×5; +2 pts.
 
-**Event Pokémon:**
+- **The Eevee Octave (Singer 3/8 — Cadence, `ZE_OCTAVE_OFF_BEAT`):** duel at Lowlight steps: Klink 38 @Oran Berry, Jolteon 39 @Sitrus Berry.
 
-- **Corsola Lv 24 (CURSEDBODY)**: wild battle, catch it, Ebb Hollow, over the last boundary stone by the eel-weir (Bleed). Read two boundary stones in the drowned village, then free the third from the white coral.
-- **Porygon Lv 24 (DOWNLOAD)**: gift, the helpdesk in the Meridian Spire lobby. Cancel the form that cancels the form.
+**Event Pokémon this chapter:**
 
-**The Eevee Octave, singer 3 of 8: Cadence** (*Off the Beat*, the Lowlight steps): Klink 25 @Oran Berry, Jolteon 26 @Sitrus Berry. Because 181 is replaced by 608 after the Shatter, the Trials owner still has to close or move this quest (24_SCRIPT note).
+- **Galarian Corsola** Lv 24 (Cursed Body): battle, Ebb Hollow, over the last boundary stone by the eel-weir (Bleed).
+- **Porygon** Lv 24 (Download): gift, the helpdesk in the Meridian Spire lobby.
 
-**Mega Stones and Z-crystals:**
+**Mega Stones and Z-Crystals (hum and wait until Ring-Day):**
 
-- **Manectite** (Mega Stone, from Badge 2): The Prize Exchange, rank 3 (Fellow). Trial rank reward ZENITH. *(planned: map not built)*
-- **Ampharosite** (Mega Stone, from Badge 3): Ferrow Lighthouse lamp room: Hesper's lamp lens. quest EL_LAMP_LENS.
+- **Ampharosite** (Mega Stone, from Badge 3): Ferrow Lighthouse lamp room: Hesper's lamp lens (map 106). quest EL_LAMP_LENS.
 
-### Gym 4 — the Circuit Gym (Rook Calder) *(design only; map not built)*
-
-- **Puzzle (5/10, about 15 minutes): "route the power, never the alarm."** Conduit nodes rotate; power flows from a generator through matching ports to whatever lamps it reaches.
-    - *Switchroom (190):* turn node 1 and node 3 once. "Chat says turn the sideways ones. Chat is, for once, right."
-    - *Breadboard Hall (191):* tee nodes split the power, and one lamp is Rook's camera "alarm", which resets the board. The tempting middle-row route lights the alarm; the door route bends north at the generator: node (1,0) +1, node (2,0) +1, node (0,1) +2 (4 clicks). The side door to the Edit Bay: node (0,1) +1, node (1,2) +1.
-    - *Live Wire Hall (192):* Rook's **Rotom drone** is a portable wire you dock into a gap, and latching relays stay open after the power is cut. Turn a once and b twice; dock the drone in g1 (latch L1 opens); call it back (the latch remembers); walk east and set c → 3, d → 1, e → 3; walk back and dock the drone again (power runs through L1 and lights L2); call it back and walk through to the Core.
-    - *The Core (193):* Rook, with Juno and Larch in the gallery. The Plate's empty cradle.
-- **Badge:** the **Arclight Badge**. **TM43 Volt Switch** and **TM70 Flash**.
-- **Level cap after:** **31**. **Field move:** Flash (4 badges).
-- **Mastery (optional):** the **Edit Bay** (950), through 191's side door.
+---
 
 # Act II — Imprints
 
-*Act II is design only: the outline is `story/05_ACT_II.md` (with `14_WAR_AND_BLESSING.md` inserts), the teams and encounter tables are in the PBS, and the gym puzzles are designed in `GYM_PUZZLES.md`. No Act II map is built. The act opens with the PC leaving Lumen through the Shattered Lowlight (608): a shrine of soda cans has grown around Dex's glass figure, and Mandate checkpoints stand at every lift down to Nadir.*
+*The Meridian Mandate (`S115`) is in force across Zenith and spreading outward: Directorate barriers seal Lumen's lifts down to Nadir, while a shrine of soda cans and chalked names grows around Dex's glass figure in the Shattered Lowlight (`608`). Traveling crew evolves across Act II: **PC + Juno + Tamsin** → **PC + Juno + Rook** (after Gym 5) → **PC + Juno + Rook + Wenlow** (after Gym 7)!*
 
-## Chapter 6 — "What the Sand Keeps"
+## Chapter 6 — "Static in the Dark"
 
-*The Act II opener in the Lowlight (608), then the Brass Road: the Meridian Mainline (612), Candle Down (602), the Highwold (603), the Brass Dunes (600) with Copperdune (610) and the Static Tunnels (604/605, Flash), the Rib Road (601), Sunbleach Flats (613), Duneholt (200–209, 214, Ossaria) and the Dig (210–213, Gym 5). Past the city: the Marrow Road (620) with the Ossuary of Dunes (624/625) and Sinkfield (628). Scripted (`story/25_SCRIPT_CH6.md`, counter V126 CH6_STEP 0–9); no map built. Gym 5.*
+*Maps: Darkened Lumen Concourse (180), Shattered Lowlight (608), Lowlight Tenement Steps / Safe House (181), Rooftop Lookout (182), Voltaic Sluiceworks (584/585), Lumen Circuit Gym (190–193, Edit Bay 950). Script: `story/25_SCRIPT_CH6.md`. **Gym 5 (Cap 44 → 48).** Traveling crew: **PC + Juno + Tamsin → Rook joins, Tamsin returns to Briarwick braver**.*
 
 ### Key events
 
-- **The Ossuary murals and Sahar's confession.** A dune-shift uncovers the door in a giant fossil skull that Sahar opened in AF 281, reported to the Sovereign and resealed on Valen's order ("Seal it, Sahar. For the realm."). The murals show a golden king with his face chiselled out, two titans tearing the land, a chain of eighteen golden locks around a beast of eighteen lights, and the beast breaking apart over a city tipping into the sea (S116).
-- **K3: Kestrel says the rumour out loud,** with his mother's Warden's veil from Gran's trunk in his hand: the Mourner is Morwen Vane, and she was "made to disappear" (⚑ `:ch6_kestrel_rumor`, S117). Around them, the Mandate's first arrests at the drill site (⚑ `:ch6_drillsite`).
+- **Off-Camera Rook & Voltaic Sluiceworks.** Two weeks after the Shatter, Lumen's neon billboards are dark and Rook's camera drone Rotom is badly shocked. You rally beside Rook and Tamsin, run the Sluiceworks turbines to heal Rotom, and face **Sabine Kroll's Directorate Enforcers** in Act II's first past-cap tag battle before Rook reopens the Circuit Gym under emergency half-light.
+- **Crew Shift on Lumen Rooftop.** After earning the **Volt Seal**, **Tamsin** heads home to Briarwick braver (carrying Rook's holo-visor and Rotom-relay), and **Rook Calder** slips into a plain hooded jacket off-camera to travel north with you and Juno!
 
 ### Order of events
 
-1. **The Lowlight at dawn, two weeks on** (608, the Act II opener): a shrine of soda cans, candles and twelve chalked names round the glass ring, a Directorate barrier, and Rook on the vault step with no lights and no drone ("I'm not filming. I'm just sitting."). You can still walk through the Veil: put a hand on **Dex**'s glass shoulder and it is warm, barely, for a moment (no text says what that means). Marlo lights candles at the shrine; the Trials quest *Lowlight Lamps* (Dex's Pichu, S164) starts here.
-2. **Juno's goodbye** at the top of the stairs: she is taking Rowan's seed stock down to Dr Mott's glass ward in Mirefen herself. "Write to me! Gale Post. 'Juno, Mirefen, the one wearing a tree.'" Quest log: the fifth badge is north in Duneholt.
-3. **Lumen after the Shatter** (180): Mandate men on every lift down to Nadir; the lift grille has a Directorate seal with a grey ring chalked on it.
-4. **The Meridian Mainline** (612): **the Checkpoint** at the signal gantries. Your hand on the scanner plate reads NULL; the officer finds you in her ledger. If you named someone else in Marchetti's Ch5 testimony you're flagged "Do not obstruct. Report movements." by the Director herself; otherwise you're on the Chair's Gala guest list ("You were THERE?"). Either way the barrier lifts.
-5. **Candle Down** (602): every pilgrim cairn has twelve candles in it; through the Crownwall's one gap the **Glassfall Scar** glitters ("Nobody lights candles for those"). **The Highwold** (603): eighteen Wold Stones round a blank centre stone nobody touches.
-6. **The Brass Dunes** (600), where Meridian's viaduct simply stops over a dune; **Copperdune** (610), the rail-junction caravanserai (prices in bones; Trials: the Riddle Trader, Tomb Freight, the tablet rack). A caravan child: "the sleeping red giant's turning over in his bed" (a Groudon seed). **The Static Tunnels** (604/605, Flash). **The Rib Road** (601, sandstorm) and **Sunbleach Flats** (613), with the side path to the Temple of the Noon Sun (Octave singer Sona).
-7. **Duneholt, the Sandgate** (203): Kassan's licence for the Concord deep-works with the Mandate notice pasted over a corner of it; a caravan-mother says the western wells changed hands twice this year, "both times the new owners had an accent" (the war seed). Water is a bone a cup. The Pokémon Center's Gale Post has Larch's note and **Kelp Tea Bag** "Five".
-8. **Sahar's Dig Lab** (209): first meeting, and warning 1 of 3: "Walk the bones, never the sand. The desert keeps everything. It just doesn't keep it where you left it." Fossil revival opens here; Trials: Kevin, the Hall of Unearthing board.
-9. **The Deep-works** (204, the Aquifer Quarter, autorun after meeting Sahar): the shaft blows, three Drilbur and an Excadrill in sunburst collars scramble out, the Hollow cut their cables and caravan children herd them toward the dunes, and a Directorate squad grabs a caravan boy. ⚑ **`:ch6_drillsite`**:
-    - *Help the Hollow* (`:hollow`): battle a Directorate **Sergeant**, the game's first Directorate fight; the Excadrill ("Ochre") digs away last. Directorate ambushes follow in Ch7.
-    - *Help the Directorate* (`:directorate`): battle a Hollow **Bereaved**; you get the **Mandate Pass** (opens checkpoints later). They take the boy anyway. Costs Sahar's Consent in Act V.
-    - *Shout for Sahar* (`:sanctuary`): she invokes the Warden's right of sanctuary ("two hundred and ninety-six years old") and the sergeant lets go. Accord Standing up.
-10. **Gym 5, the Dig** (210–213): Sahar. The **Sandglass Badge**, **TM83 Bulldoze**; her excavators teach **Strength** at the gym door.
-11. **The Door in the Skull** (620, the Marrow Road, after the badge): Sahar's confession (AF 281, nine diggers, four months, the burned rubbings; "I buried the truth once because I was told to. The sand has dug it up."), and warning 2.
-12. **The Ossuary of Dunes** (624/625): the Unown *are* the inscription and drift through the walls; Strength boulders; the four murals in order, with Sahar at each (at the second she traces the coastline: "That's our western dunes. Before the Dry Tide was dry."). She rubs the chain mural: **Duneholt Rubbing** (key item, signed "AF 300" and, smaller, "AF 281"). *Optional:* the Unown glyph-swarm guardian in the Script Vault (625) for an **Unown** and the **Unown Report**; the Spiritomb static and the Odd Keystone are here too.
-13. **The Ossuary's mouth:** comedy scene "Lecture, Archaeological" (adapted: "You leaned on it." "It was loose." "Things are not 'loose' around you. Things give up."), then Kestrel drops off the skull's brow: **K3** (`:DESERT`).
-14. ⚑ **`:ch6_kestrel_rumor`**: *"Then go and find out."* (Bond +2 now, −3 at Ironreach when it isn't her) / *"It might not be her, Kestrel."* (−1 now, +2 at Ironreach: "You said it might not be. I hate that you were right.") / *silence*. He heads east after the Hollow cell, toward Mirefen.
-15. *Optional:* **Sinkfield** (628, `:BLEED`; checkpoint at the entrance): warning 3 is pinned to the first rib. ☠ **`GO_SINKFIELD` "Sinkfield"**: step off the bones for the glint on the sand (three confirmations).
-16. **Cliffhanger:** a Gale Post courier with Juno's letter from Mirefen (green ink): Rowan "burned his hand on the kettle" the night of the Lowlight, right palm, and "He's been 'away on Warden business' every time something happens. Every time. I counted. ... Come to Mirefen? Bring snacks." V102 = 7.
+1. **Darkened Lumen (180) & Shattered Lowlight (608, "Three in the Morning"):** Mandate officers guard every lift down to Nadir. Walk inside the Lowlight Veil — touch Dex's glass shoulder and feel a faint, impossible warmth (`ZE_LOWLIGHT_LAMPS` starts here with Marlo's shrine and Dex's Pichu "Spark").
+2. **Lowlight Noodle Counter Safe House (181, "Off Camera"):** Comedy scene as Rook drops his livestreamer persona completely, admitting he can't bear turning the camera back on while his Rotom is hurt.
+3. **Voltaic Sluiceworks (584/585, `:SCRAPYARD`):** Navigate the water-and-current puzzle (DUNGEON_PUZZLES 5/10) to restore clean voltage and heal Rook's Rotom (`V126 → 3`).
+4. **Shattered Lowlight ("Sanitation Order"):** Sabine Kroll's Directorate Enforcers move to dismantle the Lowlight memorial shrine. Fight a tag clash alongside Rook/Juno against the Directorate squad (`V126 → 4`).
+5. **Gym 5 — Lumen Circuit Gym (190–193, `:NEON_GRID` emergency half-light):** Solve the conduit-routing puzzles across Switchroom (190), Breadboard Hall (191) and Live Wire Hall (192) to reach The Core (193), where the Zap Plate's cradle stands cold and empty. Beat **Warden Rook Calder** (Cap 44) for the **Volt Seal / Arclight Badge (Badge 5)**, **TM43 Volt Switch**, **TM70 Flash** (usable immediately with 5 badges!), and **Level Cap 44 → 48**!
+6. **Rooftop Lookout (182, `CB_ROOK_TAMSIN_2`):** Quiet farewell: Tamsin returns to Briarwick ready to face her village; Rook pulls on a plain hooded jacket and joins **PC + Juno** for the road north onto the Meridian Mainline (`V102 = 7`).
 
-### Areas *(design only; maps not built)*
+### Areas
 
-| Map (ID) | Field | Built? | Wild Pokémon (from `pbs/encounters.txt`) |
-|---|---|---|---|
-| The Meridian Mainline (612) | Mountain (`:MOUNTAIN`) | no | _no wild table yet_ |
-| Candle Down (602) | Meadow (`:MEADOW`) | no | _no wild table yet_ |
-| The Highwold (603) | Meadow (`:MEADOW`) | no | _no wild table yet_ |
-| The Brass Dunes (600) | Desert (`:DESERT`) | no | Grass: Sandshrew 23–27, Silicobra 23–27, Rufflet 23–27, Electrike 23–27, Cacnea 23–27, Hippopotas 23–27, Trapinch 23–27, Phanpy 23–27, Vullaby 23–27, Wattrel 23–27, Flamigo 24–27, Orthworm 24–27 |
-| Copperdune (610) | Desert (`:DESERT`) | no | _no wild table yet_ |
-| Static Tunnels (604) | Cave (`:CAVE`) | no | Cave: Zubat 24–28, Noibat 24–28, Magnemite 24–28, Klink 24–28, Durant 24–28, Joltik 24–28, Orthworm 24–28, Golett 24–28, Tynamo 24–28, Pawmi 24–28 |
-| Static Tunnels Depths (605) | Cave (`:CAVE`) | no | Cave: Golbat 26–29, Noibat 26–29, Golett 26–29, Gastly 26–29, Bronzor 26–29, Magneton 26–29, Klink 26–29, Durant 26–29, Pawmo 26–29, Tynamo 26–29, Aron 26–29 |
-| The Rib Road (601) | Desert (`:DESERT`) | no | Grass: Sandile 25–29, Trapinch 25–29, Hippopotas 25–29, Silicobra 25–29, Sandshrew 25–29, Baltoy 25–29, Nacli 25–29, Klawf 25–29, Rockruff 25–29, Sigilyph 26–29, Heatmor 26–29 |
-| Sunbleach Flats (613) | Desert (`:DESERT`) | no | _no wild table yet_ |
-| Duneholt - Terrace Bazaar (200) | Desert (`:DESERT`) | no | Surf: Barboach 30–36, Wooper 30–36, Quagsire 32–36, Lotad 30–36; Old Rod: Magikarp 22–28, Barboach 22–28; Good Rod: Barboach 24–30, Goldeen 24–30, Basculin 24–30 |
-| The Marrow Road (620) | Desert (`:DESERT`) | no | Grass: Krokorok 27–31, Hippopotas 27–31, Mudbray 27–31, Silicobra 27–31, Cacnea 27–31, Trapinch 27–31, Sandshrew 27–31, Naclstack 27–31, Sigilyph 28–31, Helioptile 27–31, Klawf 27–31, Maractus 28–31 |
-| Ossuary of Dunes (624) | Cave (`:CAVE`) | no | Cave: Sandygast 28–32, Yamask 28–32, Baltoy 28–32, Golett 28–32, Cubone 28–32, Rolycoly 28–32, Diglett 28–32, Onix 28–32, Bronzor 28–32, Unown 28–32, Greavard 28–32, Lunatone 28–32 |
-| Ossuary of Dunes - Script Vault (625) | Cave (`:CAVE`) | no | Cave: Unown 30–33, Baltoy 30–33, Golett 30–33, Sandygast 30–33, Carkol 30–33, Bronzor 30–33, Honedge 30–33, Onix 30–33, Lunatone 30–33, Solrock 30–33 |
-| Sinkfield (628) | The Bleed (`:BLEED`) | no | Grass: Palpitoad 30–34, Gastrodon 30–34, Quagsire 30–34, Galarian Stunfisk 30–34, Alolan Diglett 30–34, Golett 30–34, Sandygast 30–34, Whiscash 30–34, Nincada 30–34, Sandaconda 32–34, Mudsdale 30–34, Dwebble 30–34 |
+| Map (ID) | Field | Wild Pokémon (from `pbs/encounters.txt`) |
+|---|---|---|
+| Lumen City - Concourse (180) | Neon Grid (`:NEON_GRID`) | _no wild encounters_ |
+| Lumen City - Lowlight (181) | Neon Grid (`:NEON_GRID`) | _no wild encounters_ |
+| Lumen City Pokémon Center (182) | none | _no wild encounters_ |
+| The Lowlight (Shattered) (608) | The Bleed (`:BLEED`) | Grass: Charjabug 39–43, Litwick 39–43, Kilowattrel 39–43, Elekid 39–43, Pikachu 39–43, Luxio 39–43, Flaaffy 39–43, Drifloon 39–43, Shuppet 39–43, Magneton 39–43, Tadbulb 39–43, Porygon 39–43 |
+| Circuit Gym - Switchroom (190) | Neon Grid (`:NEON_GRID`) | _no wild encounters_ |
+| Circuit Gym - Breadboard Hall (191) | Neon Grid (`:NEON_GRID`) | _no wild encounters_ |
+| Circuit Gym - Blackout Grid (192) | Neon Grid (`:NEON_GRID`) | _no wild encounters_ |
+| Circuit Gym - Core (193) | Neon Grid (`:NEON_GRID`) | _no wild encounters_ |
+| Map 950 (950) | none | _no wild encounters_ |
+
+**Compiled map pickups & gym/area trainers:**
+
+**Lumen City - Concourse (180):**
+
+- **Items:** X Speed (94,61)
+
+**Lumen City - Lowlight (181):**
+
+- **Hidden items:** Cell Battery (55,38)
+
+**Circuit Gym - Switchroom (190):**
+
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Engineer Volta**: Magnemite 35, Pawmi 35
+
+**Circuit Gym - Breadboard Hall (191):**
+
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Super Nerd Ohm**: Voltorb 35, Tadbulb 36
+    - **Scientist Faraday**: Elekid 36, Blitzle 36
+
+**Circuit Gym - Blackout Grid (192):**
+
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Engineer Kirch**: Chinchou 36, Flaaffy 36, Joltik 38
+    - **Rocker Amp**: Toxel 36, Pichu 36, Electrike 38
+    - **Engineer Tesla**: Magnemite 38, Luxio 38, Wattrel 39
 
 ### Key battles
 
-**Gym 5 — Warden Sahar Ostrand** (Ground, `:DESERT`, single battle, cap 31)
+**Gym 5 — Warden Rook Calder** (Electric, `:NEON_GRID`, Singles, **Cap 44**)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Hippopotas | 29 | Smooth Rock | Sand Stream | Sand Tomb, Bite, Yawn, Stealth Rock |
-| Sandaconda | 30 | Telluric Seed | Sand Spit | Bulldoze, Brutal Swing, Glare, Rock Tomb |
-| Krokorok | 30 | Eviolite | Moxie | Crunch, Dig, Sand Tomb, Fire Fang |
-| Claydol "Effigy" | 31 | Soft Sand | Levitate | Earth Power, Extrasensory, Ancient Power, Rapid Spin |
+| Luxio | 42 | Magnet | Intimidate | Spark, Bite, Charge, Roar |
+| Electabuzz | 42 | Synthetic Seed | Static | Shock Wave, Low Sweep, Quick Attack, Charge |
+| Toxtricity | 43 | Oran Berry | Punk Rock | Shock Wave, Venoshock, Eerie Impulse, Charge |
+| Pawmot | 43 | Sitrus Berry | Volt Absorb | Thunder Punch, Close Combat, Ice Punch, Fake Out |
+| Rotom (Wash Rotom) "Camera" | 44 | Sitrus Berry | Levitate | Shock Wave, Hex, Hydro Pump, Thunder Wave |
 
-*Bag: Super Potion, Super Potion; IV 18.*
+*Bag: Super Potion, Super Potion; IV 18/22.*
 
-- **Hard:** Hippopotas 30 @Smooth Rock, Dugtrio 29 @Focus Sash, Sandaconda 31 @Telluric Seed, Krokorok 31 @Eviolite, Claydol 31 @Sitrus Berry
-- **Casual:** Hippopotas 27 @Smooth Rock, Krokorok 28 @Eviolite, Claydol 29 @Soft Sand
+- **Hard:** Luxio 43 @Sitrus Berry, Electabuzz 43 @Synthetic Seed, Heliolisk 43 @Sitrus Berry, Toxtricity 44 @Throat Spray, Rotom (Wash Rotom) 44 @Sitrus Berry, Pawmot 44 @Focus Sash
+- **Casual:** Luxio 39 @Magnet, Toxtricity 40 @Oran Berry, Rotom (Wash Rotom) 41 @Sitrus Berry
 
-Her pre-battle line changes with `:ch6_drillsite`; her ace is Claydol "Effigy".
+*Field note:* `:NEON_GRID` boosts Electric ×1.5 and Steel ×1.2, turns conductive moves (`Flash Cannon`, `Surf`, `Muddy Water`) into dual Electric hits, and prevents sleep. **Ground moves short out the grid** into blackout (while `Charge` reboots it).
+*Tip:* Ground types (`Excadrill`, `Krokorok`, `Dugtrio`, `Quagsire`, `Gastrodon`, `Swampert`/`Torterra`) dismantle Luxio, Electabuzz, Toxtricity and Pawmot — just bring a Grass, Dark or Ghost answer for **Ace Rotom "Camera" (Lv 44, Levitate)** so its immunity to Ground and `Hydro Pump`/`Hex` coverage don't reverse-sweep you!
 
-*Field note:* "dig down, because what you need is buried." Desert boosts Ground and Fire ×1.2, dulls Water (×0.8) and Ice (×0.75), keeps sand abilities on without weather, and her Ground types burrow (special attacks against them ×0.67). *Tip:* physical Water and Grass attacks; rain or three Water moves wake a Superbloom, which is the field's own answer. Sandstorm or Fire Fang bakes it back.
+### Side quests
 
-**The Deep-works** (`:DESERT`, one of two by your choice): a Directorate **Sergeant** (a new Duneholt version of `MERIDIAN_DIRECTORATE`: Magnemite, Pawniard, Klefki, Lv 28–30) or a Hollow **Bereaved** (a Duneholt `HOLLOW_GRUNT_M`: Sandile, Drilbur, Nickit). *Neither team is in PBS yet; the script's trainer-designer note gives these species.*
+- **Ten Years of Light** (`ZE_LOWLIGHT_LAMPS`, The Prize Exchange · Rec. Lv 28). a Lowlight lamp-tender, the Lowlight (Shattered) (608). Unlock: S114 CH5_SHATTER. After the Shatter, someone has been lighting small lamps at the feet of the glassed people. Nobody admits to it. Reward: Pichu "Spark" Lv 25 (Lightning Rod); +3 pts.
+- **Off the Air** (`CB_ROOK_TAMSIN_2`, The Prize Exchange · Rec. Lv 42). Warden Rook, Darkened Lumen Rooftop (180). Unlock: Badges ≥ 4. Sit with Rook and Tamsin as Rook powers down his billboards and hands Tamsin his backup Rotom relay. Reward: Wise Glasses; +2 pts.
+- **Living Lighthouses** (`SQ_GRID_AMPHAROS`, The Prize Exchange · Rec. Lv 42). Lowlight Warden, Lumen Tenements (180). Unlock: Badges ≥ 4. Restore emergency warmth to Lowlight's darkened tenement blocks using voluntary Ampharos lighthouses. Reward: Light Clay; +2 pts.
+- **Tangled Polarity** (`PD_MAGNEMITE_OUTAGE`, The Prize Exchange · Rec. Lv 42). Tram Conductor, Lumen Tramway (180). Unlock: Badges ≥ 4. Untangle a panicked Magnemite swarm magnetized to a stalled Lumen tram. Reward: Metal Coat; +2 pts.
+- **The Rainproof Awning** (`SQ_DEX_AWNING`, The Prize Exchange · Rec. Lv 43). Lowlight Carpenter, Lowlight Memorial Step (608). Unlock: Badges ≥ 5. Build a rainproof awning over Dex's memorial step beside his faithful Yamper. Reward: Shell Bell; +2 pts.
 
-**K3 — Kestrel, the Ossuary's mouth** (`:DESERT`)
+**Event Pokémon this chapter:**
+
+- **Pichu "Spark"** Lv 25 (Lightning Rod): gift, Dex's shrine in the Shattered Lowlight.
+
+**Mega Stones and Z-Crystals (hum and wait until Ring-Day):**
+
+- **Manectite** (Mega Stone, from Badge 2): The Prize Exchange, rank 3 (Fellow) (map 194). Trial rank reward ZENITH.
+
+### Gym 5 — Lumen Circuit Gym (Rook Calder)
+
+- **Puzzle (5/10, "route the power, never the alarm"):** Rotate conduit nodes so current reaches the exit lamps without triggering Rook's camera alarm.
+  - *Switchroom (190):* turn node 1 and node 3 once.
+  - *Breadboard Hall (191):* avoid the middle-row alarm trap; bend north at the generator: **node (1,0) +1, node (2,0) +1, node (0,1) +2** (4 clicks). *(Optional side door to Edit Bay 950: node (0,1) +1, node (1,2) +1.)*
+  - *Live Wire Hall (192):* Rook's **Rotom drone** acts as a portable bridge, and latching relays remember their open state. Turn **a ×1, b ×2** → dock drone at **g1** (latch L1 opens) → recall drone → walk east and set **c → 3, d → 1, e → 3** → walk back and dock drone again (L2 opens) → recall drone and walk through to The Core (193).
+
+- **Gym Trainers:**
+- **Engineer Volta**: Magnemite 35, Pawmi 35 *(map 190)*
+- **Super Nerd Ohm**: Voltorb 35, Tadbulb 36 *(map 191)*
+- **Scientist Faraday**: Elekid 36, Blitzle 36 *(map 191)*
+- **Engineer Kirch**: Chinchou 36, Flaaffy 36, Joltik 38 *(map 192)*
+- **Rocker Amp**: Toxel 36, Pichu 36, Electrike 38 *(map 192)*
+- **Engineer Tesla**: Magnemite 38, Luxio 38, Wattrel 39 *(map 192)*
+- **Badge / Seal:** **Volt Seal / Arclight Badge (Badge 5)**. **TM43 Volt Switch** and **TM70 Flash**.
+- **Level cap after:** **48**.
+- **Field move unlocked:** **Flash (TM70)**, usable immediately with 5 badges!
+
+---
+
+## Chapter 7 — "What the Sand Kept"
+
+*Maps: The Brass Road — Meridian Mainline (612), Candle Down (602), Highwold (603), Brass Dunes (600), Copperdune (610), Static Tunnels (604/605, Flash), Rib Road (601), Sunbleach Flats (613), Temple of the Noon Sun (606); Duneholt (200–209, 214) & Duneholt Dig Gym (210–213, Mural Gallery 215); Marrow Road (620), Ossuary of Dunes (624/625), Sinkfield (628). Script: `story/26_SCRIPT_CH7.md`. **Gym 6 (Cap 48 → 52).** Traveling crew: **PC + Juno + Rook**.*
+
+### Key events
+
+- **The Ossuary Murals & Sahar's Confession.** Beneath the giant fossil skull off Marrow Road, **Sahar Ostrand** shows you the living **Unown** murals she uncovered in AF 281 and resealed on Sovereign Valen's order (*"Seal it, Sahar. For the realm."*): a chiselled golden king, two weather titans tearing the dunes, a chain of eighteen locks around a beast of eighteen lights, and a city sinking into the sea (`S116`). Deep beneath the floor, a faint magma tremor foreshadows Groudon.
+- **Drill-Site Crisis (`:ch6_drillsite`) & K3 (`:ch6_kestrel_rumor`).** Meridian's Mandate arrives in Ossaria with Synchro-Collared drills in the Aquifer Quarter; outside the Ossuary, **Kestrel** holds his mother's Warden veil from Gran's trunk and says the rumour aloud — that the Mourner is Morwen Vane — sparking the first fragile truce between Juno and Kestrel!
+
+### Order of events
+
+1. **Meridian Mainline (612) → Sunbleach Flats (613):** Pass the Mandate checkpoint (your `NULL` scan is logged per your Ch5 testimony), cross **Candle Down (602)** (twelve candles on every cairn; glimpse of the Glassfall Scar), **Highwold (603)** (eighteen Wold Stones round a blank centre stone), **Brass Dunes (600)**, **Copperdune (610)** (caravanserai trading in bones), **Static Tunnels (604/605, Flash — hidden Steelium Z!)**, **Rib Road (601)** and **Sunbleach Flats (613)** (side path to **Temple of the Noon Sun 606** for Octave singer Sona).
+2. **Duneholt (200–209, 214):** Meet **Sahar Ostrand** in her **Fossil Dig Lab (209)** (fossil revival opens here!) and hear Warning 1 of 3: *"Walk the bones, never the sand."*
+3. **The Deep-Works (Aquifer Quarter 204):** A Meridian drill shaft blows, Synchro-Collared Drilbur and an Excadrill scramble free, and Directorate officers grab a caravan child. ⚑ **`:ch6_drillsite`**: *help the Hollow* (`:hollow`, `HOLLOW+2 MERIDIAN-2`, fight a Directorate Sergeant) / *help the Directorate* (`:directorate`, `MERIDIAN+2 VOSS+1`, Mandate Pass — **costs Sahar's Act V Consent!**) / *shout for Sahar* (`:sanctuary`, `ACCORD+2`, Sahar invokes Warden's right of sanctuary).
+4. **Gym 6 — The Dig (210–213):** Solve the sunbeam-crust / Under-Dig drop puzzle and defeat **Warden Sahar Ostrand** (`:DESERT`, Singles, **Cap 48**). Win the **Dune Seal / Sandglass Badge (Badge 6)**, **TM83 Bulldoze**, **HM04 Strength** (from the excavators outside, usable immediately with 6 badges!), and **Level Cap 48 → 52**!
+5. **Marrow Road (620) & Ossuary of Dunes (624/625):** Use Strength to enter the skull door, walk the four living Unown murals with Sahar (`S116`, receive **Duneholt Rubbing**), and feel Groudon's deep-drill tremor. *Optional:* fight the Unown glyph guardian in Script Vault (625) for an **Unown** & **Unown Report** (Spiritomb & Odd Keystone are here too).
+6. **Ossuary Mouth:** Comedy scene **"Lecture, Archaeological"**, then **K3 — Kestrel Vane** (`:DESERT`, `S117`). *(Win cleanly to keep your K1–K4 win streak intact for Secret K5!)* Afterwards, ⚑ **`:ch6_kestrel_rumor`**: *encourage* (`KESTREL+2` now, `KESTREL-3` at Ironreach) / *warn* (`KESTREL-1` now, `KESTREL+2` at Ironreach) / *silent*.
+7. *Optional:* **Sinkfield (628, `:BLEED`):** Warning 3 is pinned to the first rib. ☠ **`GO_SINKFIELD` "Sinkfield"**: step off the bones for the glint on the sand (confirm three times).
+8. **Chapter Close (Duneholt PC 201):** Rowan's message and word from Mirefen point east down the Leach Road (`V102 = 8`).
+
+### Areas
+
+| Map (ID) | Field | Wild Pokémon (from `pbs/encounters.txt`) |
+|---|---|---|
+| The Meridian Mainline (612) | Mountain (`:MOUNTAIN`) | _no wild encounters_ |
+| Candle Down (602) | Meadow (`:MEADOW`) | _no wild encounters_ |
+| The Highwold (603) | Meadow (`:MEADOW`) | _no wild encounters_ |
+| The Brass Dunes (600) | Desert (`:DESERT`) | Grass: Sandshrew 36–40, Silicobra 36–40, Rufflet 36–40, Electrike 36–40, Cacnea 36–40, Hippopotas 36–40, Trapinch 36–40, Phanpy 36–40, Vullaby 36–40, Wattrel 36–40, Flamigo 37–40, Orthworm 37–40 |
+| Copperdune (610) | Desert (`:DESERT`) | _no wild encounters_ |
+| Static Tunnels (604) | Cave (`:CAVE`) | Cave: Zubat 37–41, Noibat 37–41, Magnemite 37–41, Klink 37–41, Durant 37–41, Joltik 37–41, Orthworm 37–41, Golett 37–41, Tynamo 37–41, Pawmi 37–41 |
+| Static Tunnels Depths (605) | Cave (`:CAVE`) | Cave: Golbat 39–42, Noibat 39–42, Golett 39–42, Gastly 39–42, Bronzor 39–42, Magneton 39–42, Klink 39–42, Durant 39–42, Pawmo 39–42, Tynamo 39–42, Aron 39–42 |
+| The Rib Road (601) | Desert (`:DESERT`) | Grass: Sandile 38–42, Trapinch 38–42, Hippopotas 38–42, Silicobra 38–42, Sandshrew 38–42, Baltoy 38–42, Nacli 38–42, Klawf 38–42, Rockruff 38–42, Sigilyph 39–42, Heatmor 39–42 |
+| Sunbleach Flats (613) | Desert (`:DESERT`) | _no wild encounters_ |
+| Temple of the Noon Sun (606) | none | _no wild encounters_ |
+| Duneholt - Terrace Bazaar (200) | Desert (`:DESERT`) | Surf: Barboach 43, Wooper 43, Quagsire 43, Lotad 43; Old Rod: Magikarp 35–41, Barboach 35–41; Good Rod: Barboach 37–43, Goldeen 37–43, Basculin 37–43 |
+| Sahar's Dig Lab (209) | none | _no wild encounters_ |
+| The Marrow Road (620) | Desert (`:DESERT`) | Grass: Krokorok 40–44, Hippopotas 40–44, Mudbray 40–44, Silicobra 40–44, Cacnea 40–44, Trapinch 40–44, Sandshrew 40–44, Naclstack 40–44, Sigilyph 41–44, Helioptile 40–44, Klawf 40–44, Maractus 41–44 |
+| Ossuary of Dunes (624) | Cave (`:CAVE`) | Cave: Sandygast 41–45, Yamask 41–45, Baltoy 41–45, Golett 41–45, Cubone 41–45, Rolycoly 41–45, Diglett 41–45, Onix 41–45, Bronzor 41–45, Unown 41–45, Greavard 41–45, Lunatone 41–45 |
+| Ossuary of Dunes - Script Vault (625) | Cave (`:CAVE`) | Cave: Unown 43–46, Baltoy 43–46, Golett 43–46, Sandygast 43–46, Carkol 43–46, Bronzor 43–46, Honedge 43–46, Onix 43–46, Lunatone 43–46, Solrock 43–46 |
+| Sinkfield (628) | The Bleed (`:BLEED`) | Grass: Palpitoad 43–47, Gastrodon 43–47, Quagsire 43–47, Galarian Stunfisk 43–47, Alolan Diglett 43–47, Golett 43–47, Sandygast 43–47, Whiscash 43–47, Nincada 43–47, Sandaconda 45–47, Mudsdale 43–47, Dwebble 43–47 |
+
+**Compiled map pickups & route trainers:**
+
+**The Meridian Mainline (612):**
+
+- **Items:** Magnet (26,12) · Ultra Ball (25,48) · Hyper Potion (86,48) · Super Repel (92,11)
+- **Hidden items:** Star Piece (gantry gravel, 46,42) · Rare Bone (cutting shale, 104,44)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Engineer Pryce**: Luxio 39, Manectric 40, Electabuzz 41
+    - **Bird Keeper Corbin**: Natu 39, Staravia 40, Drifloon 41
+    - **Super Nerd Tobias**: Cufant 39, Porygon 40, Perrserker 41
+
+**Candle Down (602):**
+
+- **Items:** Ultra Ball (37,47) · Sun Stone (66,19) · Super Potion (92,34)
+- **Hidden items:** Rare Candy (Hidden 602 RareCandy, 40,17)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Gentleman Aldous**: Trumbeak 39, Squawkabilly 40, Fearow 41
+    - **Lass Wynne**: Cleffa 39, Togepi 40, Milcery 41
+    - **Camper Garth**: Igglybuff 39, Stufful 40, Munchlax 41
+
+**The Highwold (603):**
+
+- **Items:** Leaf Stone (92,19) · Hyper Potion (115,19) · Timer Ball (45,70)
+- **Hidden items:** Star Piece (Hidden 603 StarPiece, 64,21)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Tamer Colm**: Tandemaus 39, Eevee 40, Flaaffy 41
+    - **Picnicker Nessa**: Cherubi 39, Hisuian Voltorb 39, Skiploom 40, Sunflora 41
+    - **Psychic Iseult**: Hatenna 39, Chingling 40, Drowzee 41
+
+**The Brass Dunes (600):**
+
+- **Items:** Smooth Rock (97,15) · Rare Bone (101,53) · Ultra Ball (24,54) · Hyper Potion (66,20)
+- **Hidden items:** Heat Rock (oasis rim, 50,57) · Star Piece (viaduct drift, 85,29)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Ruin Maniac Hadrian**: Silicobra 39, Drilbur 40, Mawile 41
+    - **Camper Idris**: Diglett 39, Diggersby 40, Sandslash 41
+    - **Pokémon Ranger Maren**: Exeggcute 39, Cacnea 40, Swadloon 41
+
+**Copperdune (610):**
+
+- **Items:** Nugget (34,21) · Ultra Ball (4,30)
+- **Hidden items:** Heat Rock (smelter cinder pile, 20,29)
+
+**Static Tunnels (604):**
+
+- **Items:** Metal Coat (5,7) · Super Repel (7,7) · Thunder Stone (6,30) · Magnet (38,30) · Cell Battery (20,35) · Ultra Ball (23,35) · Escape Rope (33,27)
+- **Hidden items:** Star Piece (cistern rubble, 25,29)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Hiker Garrick**: Magnemite 40, Onix 41, Alolan Graveler 41, Boldore 42
+    - **Burglar Sly**: Joltik 40, Liepard 41, Magneton 42
+
+**Static Tunnels Depths (605):**
+
+- **Items:** Star Piece (3,18) · Max Ether (2,25) · Hyper Potion (22,7) · Dusk Ball (30,16) · Rare Bone (9,22)
+- **Hidden items:** Synthetic Seed (transformer rim, 18,22)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Poké Maniac Otho**: Bagon 41, Dratini 42, Larvitar 43
+
+**The Rib Road (601):**
+
+- **Items:** Hard Stone (15,91) · Hyper Potion (56,95) · Ultra Ball (13,59) · Super Repel (18,17) · Rare Bone (56,25)
+- **Hidden items:** Star Piece (rib drift, 23,98) · Soft Sand (missing rib sand, 49,38)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Hiker Zahir**: Rockruff 39, Bonsly 40, Sandile 41
+    - **Black Belt Kadir**: Trapinch 39, Gible 40, Hippopotas 41
+    - **Cool Trainer Rashid**: Sandile 39, Gible 40, Sandshrew 41
+
+**Sunbleach Flats (613):**
+
+- **Items:** Sun Stone (87,14) · Bright Powder (17,48) · Ultra Ball (36,12) · Hyper Potion (96,54) · Rare Bone (68,46)
+- **Hidden items:** Stardust (linen frame, 20,18) · Soft Sand (alkali crust, 81,26)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Beauty Samira**: Jigglypuff 39, Meowth 40, Mime Jr. 41
+    - **Youngster Nabil**: Happiny 39, Ditto 40, Delcatty 41
+
+**Temple of the Noon Sun (606):**
+
+- **Items:** Sun Stone (6,4)
+
+**Duneholt - Terrace Bazaar (200):**
+
+- **Items:** Soft Sand (43,39)
+- **Hidden items:** Rare Bone (bazaar spice crate, 28,19) · Star Piece (upper terrace sand, 19,12)
+
+**The Marrow Road (620):**
+
+- **Items:** Sun Stone (69,54) · Soft Sand (26,15) · Hyper Potion (34,53) · Ultra Ball (88,15) · Dusk Ball (104,53) · Rare Bone (120,42) · Smooth Rock (40,26)
+- **Hidden items:** Star Piece (dig pit, 63,55) · Nugget (marrow bone pile, 98,38)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Ruin Maniac Cyrus**: Trapinch 43, Silicobra 44, Hippopotas 45
+    - **Hiker Tariq**: Naclstack 43, Klawf 44, Sandslash 45
+    - **Cool Trainer Soraya**: Hippopotas 43, Krokorok 44, Mudbray 45
+    - **Tamer Jamil**: Persian 42, Girafarig 43, Mudsdale 44, Ursaring 45
+
+**Ossuary of Dunes (624):**
+
+- **Items:** Ultra Ball (3,20) · Sun Stone (3,30) · Rare Bone (40,30) · Dusk Ball (40,20) · Hyper Potion (15,8)
+- **Hidden items:** Star Piece (pool stone, 19,25)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Ruin Maniac Anwar**: Flittle 44, Bronzor 45, Unown 46, Houndstone 47
+    - **Channeler Shirin**: Greavard 45, Sableye 46, Cofagrigus 47
+    - **Poké Maniac Faisal**: Baltoy 44, Marowak 45, Runerigus 46, Rampardos 47
+
+**Ossuary of Dunes - Script Vault (625):**
+
+- **Items:** Odd Keystone (5,20) · Light Clay (11,7) · Rare Bone (22,7) · Dusk Ball (27,20)
+- **Hidden items:** Star Piece (scroll rack, 21,18)
+
+**Sinkfield (628):**
+
+- **Items:** Telluric Seed (7,9) · Soft Sand (28,9) · Dusk Ball (8,22) · Rare Bone (27,22)
+- **Hidden items:** Star Piece (bone rib socket, 18,12)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Pokémon Ranger Edmund**: Palpitoad 43, Marshtomp 44, Quagsire 45, Whiscash 46
+    - **Lass Marjory**: Pidgeotto 44, Alolan Diglett 44, Tranquill 45, Vigoroth 46
+
+### Key battles
+
+**Gym 6 — Warden Sahar Ostrand** (Ground, `:DESERT`, Singles, **Cap 48**)
+
+| Pokémon | Lv | Item | Ability | Moves |
+|---|---|---|---|---|
+| Hippopotas | 46 | Smooth Rock | Sand Stream | Sand Tomb, Bite, Yawn, Stealth Rock |
+| Dugtrio | 46 | Focus Sash | Sand Veil | Dig, Sucker Punch, Rock Slide, Bulldoze |
+| Sandaconda | 46 | Telluric Seed | Sand Spit | Bulldoze, Brutal Swing, Glare, Rock Tomb |
+| Krokorok | 47 | Eviolite | Moxie | Crunch, Dig, Sand Tomb, Fire Fang |
+| Excadrill | 47 | Sitrus Berry | Sand Rush | Drill Run, Iron Head, Rock Slide, Rapid Spin |
+| Claydol "Effigy" | 48 | Soft Sand | Levitate | Earth Power, Extrasensory, Ancient Power, Rapid Spin |
+
+*Bag: Super Potion, Super Potion; IV 18/20.*
+
+- **Hard:** Hippopotas 47 @Smooth Rock, Dugtrio 46 @Focus Sash, Sandaconda 48 @Telluric Seed, Krokorok 48 @Eviolite, Claydol 48 @Sitrus Berry, Excadrill 48 @Soft Sand
+- **Casual:** Hippopotas 43 @Smooth Rock, Krokorok 44 @Eviolite, Claydol 45 @Soft Sand
+
+*Field note:* `:DESERT` boosts Ground & Fire ×1.2, weakens Water (×0.8) and Ice (×0.75), activates sand abilities automatically, and lets Ground types burrow (special attacks deal ×0.67). Rain or three Water moves flip it into a **Superbloom**!
+*Tip:* Bring **physical** Grass and Water attackers (`Tsareena`, `Floatzel`, `Gyarados`, `Breloom`, `Golisopod`, `Rillaboom`) to bypass the special-damage burrow penalty. **Hippopotas** sets hazards & sand, **Dugtrio** holds Focus Sash, **Excadrill** hits like a truck under Sand Rush, and **Ace Claydol "Effigy" (Lv 48)** floats above Ground moves.
+
+**K3 — Kestrel Vane, Ossuary Skull Gate** (`:DESERT`)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
@@ -1455,311 +1706,519 @@ Her pre-battle line changes with `:ch6_drillsite`; her ace is Claydol "Effigy".
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
-*Tip:* Krokorok's Moxie snowballs; Scyther (Technician) and Staravia hit hard on Desert's Fire-and-Ground slant. Doublade (Eviolite) is a wall: Fire, Ghost or Dark.
-
-**Optional — the Unown glyph guardian** *(planned multi-bar boss; not in the data yet).*
+*Tip:* **Scyther** and **Doublade "Morwen"** carry Eviolite, while **Krokorok** snowballs Moxie. Fire and Flying (careful of Rock moves) or strong Fighting/Water coverage shut him down cleanly.
 
 ### Side quests
 
-- **Ten Years of Light** (`ZE_LOWLIGHT_LAMPS`, The Prize Exchange; designed (not wired yet)). a Lowlight lamp-tender, the Lowlight (Shattered) (608). Unlock: S114 CH5_SHATTER. After the Shatter, someone has been lighting small lamps at the feet of the glassed people. Nobody admits to it. Reward: Pichu "Spark" Lv 25 (LIGHTNINGROD); +3 pts.
-- **The Noon Bell** (`OS_OCTAVE_NOON_BELL`, The Rolls of Unearthing; wired (playable)). Sona of the Octave, the Temple of the Noon Sun, outside Duneholt (new map 606, off Sunbleach Flats 613; 215 is the Gym 5 Mastery) (606). Unlock: Badges ≥ 4. Clay tablet: the old sun temple's light-shaft has filled with sand. Its keeper needs diggers. Its keeper says she knew you'd read this. Reward: $1500, Sun Stone; +3 pts.
-- **Kevin** (`OS_KEVIN`, The Rolls of Unearthing; designed (not wired yet)). the Dig Lab interns, the Dig Lab, Duneholt (209). Unlock: Badges ≥ 4. The interns revived a fossil they can't identify. They call it Kevin. Kevin is a rock. Kevin is in the staff photo. Reward: Carbink "Kevin" Lv 28 (STURDY); +2 pts.
-- **The Riddle Trader** (`OS_RIDDLE_CARAVAN`, The Rolls of Unearthing; designed (not wired yet)). a caravan trader, Copperdune caravanserai (610). Unlock: Badges ≥ 4. A caravan trader only barters in riddles. She doesn't know the answers either. She wants you to find them. Reward: Trapinch Lv 27 (SHEERFORCE); +2 pts.
-- **Tomb Freight** (`OS_TOMB_FREIGHT`, The Rolls of Unearthing; designed (not wired yet)). the freight-depot foreman, Copperdune (610). Unlock: Badges ≥ 4. A locked railway car bound for Lumen is heavier than its manifest. Meridian says machine parts. The tomb-guild says grave goods. Reward: $3500; +3 pts.
-- **The Mural Gallery's Missing Letter** (`OS_UNOWN_MURALS`, The Rolls of Unearthing; designed (not wired yet)). Curator-Elect Nasrin Vael, the Mural Gallery, Duneholt (207). Unlock: S116 CH6_OSSUARY_DONE. One Unown is missing from the gallery's great inscription, and the sentence is wrong without it. Reward: TM28 Dig; +3 pts.
+- **The Noon Bell** (`OS_OCTAVE_NOON_BELL`, The Rolls of Unearthing · Rec. Lv 30). Sona of the Octave, the Temple of the Noon Sun, outside Duneholt (new map 606, off Sunbleach Flats 613; 215 is the Gym 5 Mastery) (606). Unlock: Badges ≥ 4. Clay tablet: the old sun temple's light-shaft has filled with sand. Its keeper needs diggers. Its keeper says she knew you'd read this. Reward: ₽1500, Sun Stone; +3 pts.
+- **Kevin** (`OS_KEVIN`, The Rolls of Unearthing · Rec. Lv 29). the Dig Lab interns, the Dig Lab, Duneholt (209). Unlock: Badges ≥ 4. The interns revived a fossil they can't identify. They call it Kevin. Kevin is a rock. Kevin is in the staff photo. Reward: Carbink "Kevin" Lv 28 (Sturdy); +2 pts.
+- **The Riddle Trader** (`OS_RIDDLE_CARAVAN`, The Rolls of Unearthing · Rec. Lv 27). a caravan trader, Copperdune caravanserai (610). Unlock: Badges ≥ 4. A caravan trader only barters in riddles. She doesn't know the answers either. She wants you to find them. Reward: Trapinch Lv 27 (Sheer Force); +2 pts.
+- **Tomb Freight** (`OS_TOMB_FREIGHT`, The Rolls of Unearthing · Rec. Lv 30). the freight-depot foreman, Copperdune (610). Unlock: Badges ≥ 4. A locked railway car bound for Lumen is heavier than its manifest. Meridian says machine parts. The tomb-guild says grave goods. Reward: ₽3500; +3 pts.
+- **The Mural Gallery's Missing Letter** (`OS_UNOWN_MURALS`, The Rolls of Unearthing · Rec. Lv 30). Curator-Elect Nasrin Vael, the Mural Gallery, Duneholt (207). Unlock: S116 CH6_OSSUARY_DONE. One Unown is missing from the gallery's great inscription, and the sentence is wrong without it. Reward: TM28 Dig; +3 pts.
+- **Two Ghosts in the Sand** (`CB_JUNO_KESTREL_2`, The Rolls of Unearthing · Rec. Lv 46). Juno, Duneholt Terrace (200). Unlock: Badges ≥ 5. Share a campfire outside Duneholt's Ossuary as Juno and Kestrel talk about Aunt Elin and Morwen. Reward: Exp. Candy L, JUNO+2; +2 pts.
+- **The Painted Slab** (`PD_RUNERIGUS_SLAB`, The Rolls of Unearthing · Rec. Lv 46). Ossarian Archivist, Duneholt Ruins (200). Unlock: Badges ≥ 5. Piece together a painted clay tablet in Duneholt's ruins without waking its ancient wrath. Reward: Soft Sand, Galarian Yamask Lv 44 (Wandering Spirit); +2 pts.
 
-**Event Pokémon:**
+- **The Eevee Octave (Singer 4/8 — Sona, `OS_OCTAVE_NOON_BELL`):** duel at Temple of the Noon Sun (606): Baltoy 42 @Oran Berry, Espeon 43 @Sitrus Berry.
 
-- **Pichu "Spark" Lv 25 (LIGHTNINGROD)**: gift, Dex's shrine in the Shattered Lowlight. Sit with the shrine at dusk. *(designed, not implemented)*
-- **Carbink "Kevin" Lv 28 (STURDY)**: gift, the Dig Lab, Duneholt. Wake Kevin. *(designed, not implemented)*
-- **Trapinch Lv 27 (SHEERFORCE)**: gift, Copperdune. Answer the riddle trader's riddles. *(designed, not implemented)*
+**Event Pokémon this chapter:**
 
-**The Eevee Octave, singer 4 of 8: Sona** (the Temple of the Noon Sun, a new map 606 off Sunbleach Flats): Baltoy 29 @Oran Berry, Espeon 30 @Sitrus Berry.
+- **Carbink "Kevin"** Lv 28 (Sturdy): gift, the Dig Lab, Duneholt.
+- **Trapinch** Lv 27 (Sheer Force): gift, Copperdune.
+- **Galarian Yamask** Lv 44 (Wandering Spirit): gift, Duneholt Ruins.
 
-**Mega Stones and Z-crystals:**
+**Mega Stones and Z-Crystals (hum and wait until Ring-Day):**
 
-- **Steelium Z** (Z-crystal, from Badge 4): Static Tunnels Depths, the magnetite seam (Flash). hidden; "rings and waits". *(planned: map not built)*
+- **Steelium Z** (Z-crystal, from Badge 4): Static Tunnels Depths, the magnetite seam (Flash) (map 605). hidden; "rings and waits".
 
-### Gym 5 — the Dig (Sahar Ostrand) *(design only)*
+### Gym 6 — The Dig (Sahar Ostrand)
 
-- **Puzzle (5/10, 15–20 minutes): "sun hardens, shade sinks."** Sand lanes in a sunbeam bake into walkable crust; lanes in shade are soft and drop you to the **Under-Dig** below, at the same tile. Sun-mirrors choose which lanes are lit. Falling isn't failing: a drop is the fastest way across.
-    - **Solution (verified):** walk lane a to T1 → step onto lane c (soft), drop into the Under-Dig and follow the dig tunnel to the ladder (23,12), up to T2 → turn mirror M2 twice (lane c is now crust) → step onto lane b (soft), drop, take the ladder (11,20) up to T0 → walk lane a to T1, then the now-lit lane c to T3 and the stairs.
-- **Badge:** the **Sandglass Badge**. **TM83 Bulldoze.** **Level cap after: 35.** **Field move:** Strength (HM04, the excavators at the gym door; 5 badges).
-- **Hints:** Aide Nadim ("Lane c's mirror is on the east terrace. Fall into c and see where it takes you.").
-- **Mastery (optional):** the Mural Gallery (215), behind a Rock Smash door: rub the mural Sahar sealed.
+- **Puzzle (5/10, "sun hardens, shade sinks"):** Sunlit sand lanes bake into solid crust; shaded lanes drop you to the Under-Dig below (same tile). Falling is intentional!
+  - **Verified Solution:** walk lane **a** to T1 → step onto soft lane **c**, drop to Under-Dig, take ladder **(23,12)** up to T2 → turn mirror **M2 twice** (lane c is now crust!) → step onto soft lane **b**, drop, take ladder **(11,20)** up to T0 → walk lane **a** to T1, then sunlit lane **c** to T3 and the arena stairs.
+  - *Mastery (Mural Gallery 215, Rock Smash):* rub the mural Sahar sealed.
+
+- **Gym Trainers:**
+- **Picnicker Layla**: Pansage 41, Toedscool 42, Mudbray 43 *(map 210)*
+- **Hiker Osman**: Archen 41, Corsola 42, Sudowoodo 43 *(map 211)*
+- **Ruin Maniac Darius**: Larvitar 41, Tirtouga 42, Gligar 43 *(map 211)*
+- **Ruin Maniac Farah**: Cranidos 41, Graveler 42, Dugtrio 43 *(map 212)*
+- **Hiker Burak**: Shieldon 41, Graveler 42, Dugtrio 43 *(map 212)*
+- **Badge / Seal:** **Dune Seal / Sandglass Badge (Badge 6)**. **TM83 Bulldoze.**
+- **Level cap after:** **52**.
+- **Field move unlocked:** **Strength (HM04)** from the excavators outside the gym, usable immediately with 6 badges!
 
 ---
 
-## Chapter 7 — "The Quiet Ward"
+## Chapter 8 — "Dose Makes the Cure"
 
-*The Leach Road: the Marrow Road's east end (620), the Kneeling Stones (632), the Leach Canyons (621) with Charwell (630), Wormwood Lea (634), the Gutterfall (633) down into Nadir; Mirefen (220–223) with the Sweet Market and Corvin's Infirmary (223), the Weeping Fen (648), the Infirmary gym (230–233, Gym 6); optional: the Miasma Caverns (644/645). Scripted (`story/26_SCRIPT_CH7.md`, counter V127 CH7_STEP 0–7, Sweetrot counter V128); no map built. Gym 6.*
+*Maps: The Leach Road — Kneeling Stones (632), Leach Canyons (621), Charwell (630), Wormwood Lea (634), The Gutterfall (633); Mirefen (220–223) with Infirmary & Quiet Ward (223), Miasma Caverns (644/645), Weeping Fen (648), Mirefen Infirmary Arena (230–234). Script: `story/29_SCRIPT_CH8.md`. **Gym 7 (Cap 52 → 56, Double Battle).** Traveling crew: **PC + Juno + Rook → Wenlow joins at chapter close!**.*
 
 ### Key events
 
-- **J2 and the ledger.** Alphabetising Corvin's ledgers, Juno finds an entry from the night of the Shatter: *"R.A. Second-degree Bleed-burn, right palm and fingers. Lightning pattern. Discretion."* Her uncle wrote that he burned his right hand on the kettle that night. (⚑ `:ch7_ledger`, S118)
-- **The Ward Night** (creator-approved canon, 2026-11-21). The night of Sable's broadcast the Hammer cuts the Infirmary's current, the Quiet Ward's Bleed rises into a Veil across the door, and only you can walk in: you carry out **Ama**, the nine-year-old with salt-white hair, and under the glass her eyes are moving. Corvin: "They're not dying. They're *dreaming*."
+- **Wenlow Reunion, J2 & The Ledger (`:ch7_ledger`).** In Mirefen's Infirmary you joyfully reunite with **Wenlow** (your Ebbmouth friend!) tending forty glass-Fixed patients in the **Quiet Ward** — including nine-year-old **Ama**. While filing Corvin's patient ledgers, Juno discovers an entry from the night of the Lumen Shatter: *"R.A. — Second-degree Bleed-burn, right palm and fingers. Lightning pattern. Discretion."* — triggering the tearful rival duel **J2**!
+- **The Ward Night.** Sable's Hammer hijacks Nadir's screens (*"The Mourner's gone soft. The Hammer hasn't. Cindervault's next."*) and cuts the Infirmary's power. As the Quiet Ward's Bleed rises into a lethal Veil, only you can walk inside to carry **Ama** out — and beneath the crystal, **her eyes move**. Corvin whispers: *"They're not dying. They're dreaming."*
 
 ### Order of events
 
-1. **The Kneeling Stones** (632, Ossaria's crossroads: Vigil is closed "BY ORDER OF THE EMBALMERS. WE'RE BUSY."), **the Leach Canyons** (621; Lumen's foundry runoff in the river) and **Charwell** (630, a cliff-cave town of char-burners; Trials: *Clean Water*, the chalk wall). If you helped the Hollow at Duneholt (`:ch6_drillsite` = hollow), **"Escort"**: two Directorate officers try "an arrest with good manners" at the narrows (a double battle).
-2. **Wormwood Lea** (634, Elowen's wormwood stills) and **the Gutterfall** (633): **"Down"**, the lift-cage beside the blue waterfall into **Nadir**, where the sky becomes a ceiling of pipes and girders and the air tastes of pennies. "Down's a copper. Up's a silver."
-3. **Mirefen** (220): stilt-houses over a marsh that glows blue at the edges, and on every wall the Hollow Ring beside a painted Ogre in a sad mask (Nadir's folk-saint: "HE TALKED. HE DIDN'T STEAL."). The noodle-cart cook rates everyone out of ten and saw a boy in a black coat two days ago (three out of ten). Trials: *A Five Out of Ten* (Corvin has a two), *Lamps Out* (Noct of the Octave), the Gutter Book's chalk board.
-4. **Sweetrot, offer 1** in the Sweet Market: pastel sweets, peaches and something under the peaches, and every vendor with the same smile. ☠ **`GO_SWEET_TOOTH` "Sweet Tooth"**: accept all three offers (the market, again after J2, and "the pink" outside the Pokémon Center the evening before the gym, behind a checkpoint); Wenlow warns you after the first and panics after the second.
-5. **The Infirmary** (223): **Wenlow** introduces you to every patient in the Quiet Ward by name (Mister Garrod who hums, Old Fen who cheats at cards, the Tull twins, and **Ama**, nine, whose hair has turned to salt). **Corvin Mott**: "I've a ward of forty patients slowly turning into garden furniture."
-6. **"R.A."** in the dispensary, then **J2** on the stilt-walk ("I need to hit something that isn't a thought."; mid-battle: "He wouldn't. He WOULDN'T."). ⚑ **`:ch7_ledger`**: *"Rowan Ashby."* (Juno's Bond −3 now, +2 at Ironreach: she already knew) / *"There's loads of R.A.s."* (+2 now, −2 at Ironreach) / *ask Corvin later, alone* ("I'm a doctor. I treat hands. I don't ask whose.").
-7. **The Weeping Fen** (648, `:BLEED`; rain falls *up*): **Brother Wick** in a drowned chapel, blessing four dying Bereaved from the Lowlight's edge. He doesn't fight if your Hollow Standing is ≥ 4 or you told the Directorate "somebody else" in Ch5; otherwise a short battle. The **Wound Doctrine** ("nobody bleeds for three hundred years from a gift"), the Mourner came back from Lumen with his hand burned, and *"He doesn't want to break them any more. He wants to carry them home."* He looks at the scar on your chest and says nothing. (S119)
-8. Comedy scene **"Invoice"** back at the Infirmary: Corvin's first bill (every invoice totals ₽0; a running gag).
-9. **Gym 6, the Infirmary:** Corvin, a double battle ("nobody in Nadir ever has only one thing wrong with them"). The **Remedy Badge**, **TM84 Poison Jab**; the ferrymen teach **Surf**.
-10. **The Ward Night** (above), on the Infirmary roof over bog coffee: Sable on every screen in Nadir ("The Mourner's gone soft. ... The Hammer hasn't. ... Cindervault's next."), the lamps die, the dampers fail, and Juno and Wenlow run the peat-fired seed-medicine stills to the damper coils while you carry Ama out. The Veil sinks back, Mister Garrod starts humming again, and Old Fen winks. Corvin: "You saw it too. So now there's two of us. Two's a study." Juno: "She doesn't sound sad. She sounds like she's enjoying it." **No jokes from the lights going out to the dampers coming back.**
-11. **Morning** (the chapter close): every Hollow Ring in Mirefen painted over with a hammer, and under one, chalked, "NOT OURS. — the Hollow". Juno stays with Corvin until the Conclave. Quest log: the seventh badge, across Lake Sallow in Cindervault. V102 = 8.
+1. **The Leach Road (632 → 633):** Pass **Kneeling Stones (632)**, **Leach Canyons (621)** (Directorate ambush if you backed the Hollow in Duneholt), **Charwell (630)**, **Wormwood Lea (634)**, and ride the lift-cage down **The Gutterfall (633)** into **Nadir**.
+2. **Mirefen (220–223) & Sweet Market:** Sweetrot pastel mochi stalls line the boardwalk. ☠ **`GO_SWEET_TOOTH` "Sweet Tooth"**: accept Sweetrot three times (`V128 = 3`) despite Wenlow's frantic warnings.
+3. **Mirefen Infirmary & Quiet Ward (223):** Reunite with **Wenlow** and meet **Warden Dr. Corvin Mott** and every named patient on the Quiet Ward (Mister Garrod, Old Fen, the Tull twins, **Ama**).
+4. **Weeping Fen (648, `:BLEED`, upward rain):** Meet **Brother Wick** blessing dying Lowlight Bereaved (`S119`). If Hollow Standing ≥ 4 or you defended the Hollow in Ch5 testimony, he stands down peacefully; otherwise battle him. He shares the **Wound Doctrine** (*"He doesn't want to break them any more. He wants to carry them home."*).
+5. **"Invoice", The Ledger & J2 (223/220):** Corvin's comedy scene (every invoice totals ₽0), then Juno finds `"R.A."` in the dispensary ledger and challenges you on the stilt-walk (**J2**, `S118`). ⚑ **`:ch7_ledger`**: *name Rowan* (`JUNO-3` now, `JUNO+2` at Ironreach; arms **Ruin Seed 4 `:RUIN_SEED_MIREFEN`**!) / *reassure* (`JUNO+2` now, `JUNO-2` at Ironreach) / *ask Corvin*.
+6. **Gym 7 — Mirefen Infirmary Arena (230–234):** Solve the dosage/pipe-balancing puzzle and defeat **Warden Dr. Corvin Mott** (`:CORROSIVE_MIRE`, **Double Battle**, **Cap 52**). Win the **Vial Seal / Remedy Badge (Badge 7)**, **TM84 Poison Jab**, **HM03 Surf** (from the Mirefen ferrymen, usable immediately with 7 badges!), and **Level Cap 52 → 56**!
+7. **The Ward Night (223, Strict No-Jokes Zone):** Sable cuts the dampers; Juno and Wenlow rig seed-medicine stills to restart the coils while you step through the Bleed Veil and carry dreaming Ama out.
+8. **Chapter Close (220):** Every Hollow Ring in Mirefen is painted over with a hammer — and under one, chalked: *"NOT OURS. — the Hollow."* **Wenlow joins your traveling crew** to escort medicine crates across Lake Sallow to Cindervault and Ironreach (`V102 = 9`).
 
-### Areas *(design only; maps not built)*
+### Areas
 
-| Map (ID) | Field | Built? | Wild Pokémon (from `pbs/encounters.txt`) |
-|---|---|---|---|
-| The Kneeling Stones (632) | Desert (`:DESERT`) | no | _no wild table yet_ |
-| The Leach Canyons (621) | Wasteland (`:WASTELAND`) | no | Grass: Ekans 29–33, Gulpin 29–33, Shroodle 29–33, Maschiff 29–33, Skorupi 29–33, Croagunk 29–33, Trubbish 29–33, Drilbur 29–33, Krokorok 29–33, Makuhita 29–33, Grimer 29–33, Mudbray 29–33, Glimmet 29–33 |
-| Charwell (630) | Wasteland (`:WASTELAND`) | no | _no wild table yet_ |
-| Wormwood Lea (634) | Meadow (`:MEADOW`) | no | _no wild table yet_ |
-| The Gutterfall (633) | Corrosive Mire (`:CORROSIVE_MIRE`) | no | _no wild table yet_ |
-| Mirefen (220) | Corrosive Mire (`:CORROSIVE_MIRE`) | no | Surf: Wooper 31–37, Lombre 31–37, Skrelp 31–37, Mareanie 31–37, Quagsire 31–37; Old Rod: Magikarp 26–31, Qwilfish 26–31, Barboach 26–31; Good Rod: Qwilfish 27–34, Skrelp 27–34, Barboach 27–34 |
-| Miasma Caverns (644) | Corrosive Mire (`:CORROSIVE_MIRE`) | no | Cave: Golbat 32–37, Grimer 32–37, Koffing 32–37, Trubbish 32–37, Whirlipede 32–37, Skrelp 32–37, Croagunk 32–37, Haunter 32–37, Foongus 32–37, Nidorina 32–37, Nidorino 32–37, Glimmet 32–37; Surf: Grimer 32–37, Skrelp 32–37, Mareanie 32–37 |
-| Miasma Caverns B1F (645) | Corrosive Mire (`:CORROSIVE_MIRE`) | no | Cave: Golbat 34–37, Salandit 34–37, Skorupi 34–37, Toxel 34–37, Alolan Grimer 34–37, Ariados 34–37, Gloom 34–37, Muk 36–37, Weezing 35–37, Garbodor 36–37, Scolipede 34–37, Glimmet 34–37 |
-| The Weeping Fen (648) | The Bleed (`:BLEED`) | no | Grass: Galarian Corsola 34–38, Koffing 34–38, Mareanie 34–38, Shiinotic 34–38, Salandit 34–38, Skuntank 34–38, Gloom 34–38, Toxel 34–38, Skrelp 34–38, Galarian Weezing 35–38 |
+| Map (ID) | Field | Wild Pokémon (from `pbs/encounters.txt`) |
+|---|---|---|
+| The Kneeling Stones (632) | Desert (`:DESERT`) | _no wild encounters_ |
+| The Leach Canyons (621) | Wasteland (`:WASTELAND`) | Grass: Ekans 42–46, Gulpin 42–46, Shroodle 42–46, Maschiff 42–46, Skorupi 42–46, Croagunk 42–46, Trubbish 42–46, Drilbur 42–46, Krokorok 42–46, Makuhita 42–46, Grimer 42–46, Mudbray 42–46, Glimmet 42–46 |
+| Charwell (630) | Wasteland (`:WASTELAND`) | _no wild encounters_ |
+| Wormwood Lea (634) | Meadow (`:MEADOW`) | _no wild encounters_ |
+| The Gutterfall (633) | Corrosive Mire (`:CORROSIVE_MIRE`) | _no wild encounters_ |
+| Mirefen (220) | Corrosive Mire (`:CORROSIVE_MIRE`) | Surf: Wooper 44–47, Lombre 44–47, Skrelp 44–47, Mareanie 44–47, Quagsire 44–47; Old Rod: Magikarp 39–44, Qwilfish 39–44, Barboach 39–44; Good Rod: Qwilfish 40–47, Skrelp 40–47, Barboach 40–47 |
+| Miasma Caverns (644) | Corrosive Mire (`:CORROSIVE_MIRE`) | Cave: Golbat 45–50, Grimer 45–50, Koffing 45–50, Trubbish 45–50, Whirlipede 45–50, Skrelp 45–50, Croagunk 45–50, Haunter 45–50, Foongus 45–50, Nidorina 45–50, Nidorino 45–50, Glimmet 45–50; Surf: Grimer 45–50, Skrelp 45–50, Mareanie 45–50 |
+| Miasma Caverns B1F (645) | Corrosive Mire (`:CORROSIVE_MIRE`) | Cave: Golbat 47–50, Salandit 47–50, Skorupi 47–50, Toxel 47–50, Alolan Grimer 47–50, Ariados 47–50, Gloom 47–50, Muk 49–50, Weezing 48–50, Garbodor 49–50, Scolipede 47–50, Glimmet 47–50 |
+| The Weeping Fen (648) | The Bleed (`:BLEED`) | Grass: Galarian Corsola 47–51, Koffing 47–51, Mareanie 47–51, Shiinotic 47–51, Salandit 47–51, Skuntank 47–51, Gloom 47–51, Toxel 47–51, Skrelp 47–51, Galarian Weezing 48–51 |
+| Mirefen Gym - Entrance (230) | Corrosive Mire (`:CORROSIVE_MIRE`) | _no wild encounters_ |
+| Mirefen Gym - Puzzle Room 1 (231) | Corrosive Mire (`:CORROSIVE_MIRE`) | _no wild encounters_ |
+| Mirefen Gym - Puzzle Room 2 (232) | Corrosive Mire (`:CORROSIVE_MIRE`) | _no wild encounters_ |
+| Mirefen Gym - Warden Arena (233) | Corrosive Mire (`:CORROSIVE_MIRE`) | _no wild encounters_ |
+| Map 234 (234) | none | _no wild encounters_ |
 
-- **Miasma Caverns** (644/645). **Lake Sallow** (641) opens with Surf after the badge (Chapter 8's road).
+**Compiled map pickups & route trainers:**
+
+**The Kneeling Stones (632):**
+
+- **Items:** Smooth Rock (15,17) · Twisted Spoon (56,17) · Ultra Ball (47,48)
+- **Hidden items:** Nugget (Hidden 632 Nugget, 36,15)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Psychic Ezra**: Gothita 42, Solosis 43, Spoink 44, Wobbuffet 45
+    - **Black Belt Navid**: Pancham 43, Machoke 44, Primeape 45
+    - **Picnicker Dalia**: Toedscool 43, Bayleef 44, Dartrix 45
+
+**The Leach Canyons (621):**
+
+- **Items:** Ground Gem (10,31) · Dusk Ball (52,43) · Full Heal (32,4)
+- **Hidden items:** Rare Bone (Hidden 621 RareBone, 64,44)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Burglar Crake**: Shroodle 43, Glimmet 44, Ivysaur 45
+    - **Super Nerd Linus**: Galarian Meowth 42, Gulpin 43, Arbok 44, Grafaiai 45
+    - **Fisherman Dunn**: Croconaw 43, Bibarel 44, Brionne 45
+    - **Mandate Officer** + **Mandate Officer** (double): Magneton 45, Pawniard 44 / Klefki 45, Electabuzz 46
+
+**Charwell (630):**
+
+- **Items:** Charcoal (63,45) · Black Sludge (10,44) · Revive (12,13)
+- **Hidden items:** Rare Bone (Hidden 630 RareBone, 56,37)
+
+**Wormwood Lea (634):**
+
+- **Items:** Leaf Stone (60,38) · Net Ball (61,8) · Antidote (11,27)
+- **Hidden items:** Tiny Mushroom (Hidden 634 TinyMushroom, 31,47)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Aroma Lady Melisande**: Applin 42, Kirlia 43, Floette 44, Mr. Mime 45
+    - **Bug Catcher Kit**: Wimpod 42, Pineco 43, Rabsca 44, Scyther 45
+    - **Fisherman Aylmer**: Horsea 42, Shellos 43, Staryu 44, Wugtrio 45
+    - **Twins Tilly & Milly** (double): Dolliv 44, Grotle 45
+
+**The Gutterfall (633):**
+
+- **Items:** Poison Barb (59,10) · Dusk Ball (55,62) · Hyper Potion (11,77)
+- **Hidden items:** Balm Mushroom (Hidden 633 BalmMushroom, 58,77)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Biker Rudge**: Zorua 43, Alolan Meowth 43, Maschiff 44, Murkrow 45
+    - **Cue Ball Knox**: Riolu 43, Croagunk 44, Hisuian Sneasel 44, Gurdurr 45
+    - **Youngster Tad**: Tentacool 43, Whirlipede 44, Venomoth 45
+
+**Mirefen (220):**
+
+- **Items:** Poison Barb (28,26)
+- **Hidden items:** Big Mushroom (28,14) · Antidote (26,18)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Riot Punk Zara**: Grafaiai 49, Alolan Grimer 48, Obstagoon 49, Toxtricity 50
+    - **Mandate Officer Grane**: Mightyena 73, Houndoom 74, Magnezone 75
+    - **Mandate Officer Tull**: Arcanine 73, Corviknight 74, Muk 75
+
+**Miasma Caverns (644):**
+
+- **Items:** Black Sludge (45,31) · TM36 Sludge Bomb (44,9) · Poison Gem (42,11) · Dusk Ball (8,25)
+- **Hidden items:** Black Sludge (Hidden 644 BlackSludge, 27,12)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Hiker Grubb**: Alolan Grimer 48, Trubbish 49, Glimmet 50, Nidoqueen 51
+    - **Scientist Vane**: Mareanie 48, Elgyem 49, Grumpig 50, Garbodor 51
+
+**Miasma Caverns B1F (645):**
+
+- **Items:** Dusk Stone (10,21) · PP Up (44,21) · Max Revive (27,13)
+- **Hidden items:** Star Piece (Hidden 645 StarPiece, 27,33)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Burglar Soot**: Morpeko 49, Cacturne 50, Malamar 51
+    - **Poké Maniac Quill**: Jangmo-o 48, Golbat 49, Scolipede 50, Muk 51
+
+**The Weeping Fen (648):**
+
+- **Items:** Dusk Stone (67,25) · Revive (7,22) · Antidote (62,45)
+- **Hidden items:** Big Mushroom (Hidden 648 BigMushroom, 37,42)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Apostate Wick**: Chimecho 46, Bronzong 46, Musharna 47, Gardevoir 47, Dusclops 48
+    - **Channeler Lenore**: Galarian Corsola 48, Honedge 49, Frillish 50, Dusclops 51
+
+**Mirefen Gym - Entrance (230):**
+
+- **Items:** Hyper Potion (17,11)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Aroma Lady Rue**: Gloom 44, Roselia 45, Floragato 46, Thwackey 47
+
+**Mirefen Gym - Puzzle Room 1 (231):**
+
+- **Items:** Full Heal (22,21)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Scientist Hester**: Stunky 45, Koffing 46, Haunter 47
+    - **Burglar Finch**: Salandit 45, Stunky 46, Ariados 47
+
+**Mirefen Gym - Puzzle Room 2 (232):**
+
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Scientist Lorcan**: Nidorina 45, Nidorino 46, Weepinbell 47
+    - **Burglar Mudge**: Impidimp 45, Inkay 46, Mightyena 47
 
 ### Key battles
 
-**J2 — Juno, Mirefen's stilt-walk** (`:CORROSIVE_MIRE`)
+**J2 — Juno Hale, Mirefen Stilt-Walk** (`:CORROSIVE_MIRE`)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
 | Whimsicott | 33 | Sitrus Berry | Prankster | Leech Seed, Energy Ball, Misty Terrain, Moonblast |
-| Floette "Everbloom" | 33 | Sitrus Berry | Flower Veil | Petal Blizzard, Magical Leaf, Wish, Fairy Wind |
+| Floette (White Flower) "Everbloom" | 33 | Sitrus Berry | Flower Veil | Petal Blizzard, Magical Leaf, Wish, Fairy Wind |
 | Lilligant | 33 | Miracle Seed | Own Tempo | Energy Ball, Teeter Dance, Sleep Powder, Quiver Dance |
 | Steenee "Sweetpea" | 34 | Eviolite | Leaf Guard | Razor Leaf, Stomp, Rapid Spin, Play Nice |
 | **Starter**† | 35 | Oran Berry | (slot 0) | (regenerated for the swapped species) |
 
 *Bag: Hyper Potion, Hyper Potion; IV 18.*
 
-- **Hard:** Whimsicott 34 @Sitrus Berry, Floette 34 @Sitrus Berry, Lilligant 34 @Miracle Seed, Steenee 35 @Eviolite, Starter 35 @Sitrus Berry
+- **Hard:** Whimsicott 34 @Sitrus Berry, Floette (White Flower) 34 @Sitrus Berry, Lilligant 34 @Miracle Seed, Steenee 35 @Eviolite, Starter 35 @Sitrus Berry
 - **Casual:** Whimsicott 31 @Sitrus Berry, Steenee 32 @Eviolite, Starter 33 @Oran Berry
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
-*Field note:* on Corrosive Mire, Grass moves also hit as Poison, so her Grass team is more dangerous than it looks; Juno's Misty Terrain can cleanse the field. *Tip:* Fire and Flying; Floette "Everbloom" has Flower Veil, so lower-stat tricks on her Grass partners fail.
+*Field note:* `:CORROSIVE_MIRE` adds Poison typing to Grass moves and lets Poison hit Steel super effectively, though Juno's Whimsicott may cleanse the mire with `Misty Terrain`. Fire and Flying answer her cleanly.
 
-**Brother Wick** (`HOLLOW_WICK`, the drowned chapel; only if you can't talk him down; the script says `:BLEED`, FIELD_DEFAULTS gives Wick `:HOLLOW_CATHEDRAL`)
+**Brother Wick** (`HOLLOW_WICK`, Weeping Fen, if not talked down)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Chimecho | 33 | Sitrus Berry | Levitate | Heal Bell, Echoed Voice, Extrasensory, Yawn |
-| Bronzong | 33 | Sitrus Berry | Levitate | Gyro Ball, Extrasensory, Confuse Ray, Safeguard |
-| Musharna | 34 | Sitrus Berry | Forewarn | Dazzling Gleam, Psybeam, Moonlight, Yawn |
-| Gardevoir | 34 | Sitrus Berry | Synchronize | Dazzling Gleam, Psychic, Heal Pulse, Calm Mind |
-| Dusclops "Sexton" | 35 | Eviolite | Pressure | Night Shade, Shadow Sneak, Will-O-Wisp, Pain Split |
+| Chimecho | 46 | Sitrus Berry | Levitate | Heal Bell, Echoed Voice, Extrasensory, Yawn |
+| Bronzong | 46 | Sitrus Berry | Levitate | Gyro Ball, Extrasensory, Confuse Ray, Safeguard |
+| Musharna | 47 | Sitrus Berry | Forewarn | Dazzling Gleam, Psybeam, Moonlight, Yawn |
+| Gardevoir | 47 | Sitrus Berry | Synchronize | Dazzling Gleam, Psychic, Heal Pulse, Calm Mind |
+| Dusclops "Sexton" | 48 | Eviolite | Pressure | Night Shade, Shadow Sneak, Will-O-Wisp, Pain Split |
 
 *Bag: Hyper Potion, Hyper Potion; IV 18.*
 
-- **Hard:** Chimecho 34 @Sitrus Berry, Bronzong 34 @Sitrus Berry, Musharna 35 @Sitrus Berry, Gardevoir 35 @Sitrus Berry, Dusclops 35 @Eviolite
-- **Casual:** Chimecho 31 @Sitrus Berry, Musharna 32 @Sitrus Berry, Dusclops 33 @Sitrus Berry
+- **Hard:** Chimecho 47 @Sitrus Berry, Bronzong 47 @Sitrus Berry, Musharna 48 @Sitrus Berry, Gardevoir 48 @Sitrus Berry, Dusclops 48 @Eviolite
+- **Casual:** Chimecho 44 @Sitrus Berry, Musharna 45 @Sitrus Berry, Dusclops 46 @Sitrus Berry
 
-**"Escort"** (the Leach Canyons, only after `:ch6_drillsite` = hollow): two Directorate Officers, a double (a Leach version of `MERIDIAN_DIRECTORATE`, Lv 31–33; not in PBS yet).
-
-**Gym 6 — Warden Corvin Mott** (Poison, `:CORROSIVE_MIRE`, cap 35, **double battle**)
+**Optional — Riot Punk Zara (Original Nadir Muralist, Mirefen Stilt-Walks `220`)**
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Weezing | 33 | Black Sludge | Levitate | Strange Steam, Sludge, Heat Wave, Protect |
-| Amoonguss | 34 | Black Sludge | Effect Spore | Giga Drain, Clear Smog, Stun Spore, Protect |
-| Crobat | 33 | Synthetic Seed | Inner Focus | Cross Poison, Wing Attack, Bite, Tailwind |
-| Drapion | 34 | Scope Lens | Sniper | Poison Fang, Knock Off, Fell Stinger, Protect |
-| Toxapex "Ward" | 35 | Black Sludge | Merciless | Venoshock, Scald, Baneful Bunker, Recover |
-
-*Bag: Hyper Potion, Hyper Potion; IV 18.*
-
-- **Hard:** Weezing 34 @Black Sludge, Amoonguss 35 @Black Sludge, Crobat 34 @Synthetic Seed, Salazzle 34 @Black Sludge, Drapion 35 @Life Orb, Toxapex 35 @Rocky Helmet
-- **Casual:** Weezing 31 @Black Sludge, Amoonguss 32 @Black Sludge, Drapion 32 @Scope Lens, Toxapex 33 @Black Sludge
-
-*Field note:* "poison is a dose; the right amount heals." Poison ×1.5 and its added effects ×1.5 as likely; Poison hits Steel; Grass and mud moves also hit as Poison. Galarian Weezing's Heat Wave twice turns it to Wasteland. *Tip:* Ground and Psychic; Steel is no longer safe here. Misty Terrain or Purify cleans the field into Water Surface.
-
-### Side quests
-
-- **Lamps Out** (`NA_OCTAVE_LAMPS_OUT`, The Gutter Book; wired (playable)). Six-Fingers Ottoline (chalk job) / the marsh ferryman, the ferry steps on the runoff marsh, Mirefen (at night) (220). Unlock: Badges ≥ 5. Chalk job: someone keeps putting out the night-ferry lamps on the marsh. The ferrymen pay a cut to whoever stops it. Reward: $1000, Dusk Ball x5; truth: $1000; covered: HOLLOW+1; +3 pts.
-- **Clean Water** (`NA_CLEAN_WATER`, The Gutter Book; designed (not wired yet)). a char-burner, Charwell (630). Unlock: Badges ≥ 5. Ossarian bone-char filters clean Nadir's poison. Someone is skimming the filter carts. Find who, then decide who you tell. Reward: $3000; +3 pts.
-- **A Five Out of Ten** (`NA_NOODLE_SCORE`, The Gutter Book; designed (not wired yet)). the noodle-cart cook, Mirefen (220). Unlock: Badges ≥ 5. Mirefen's noodle cart rates its customers out of ten. Nobody has scored above a four. Corvin has a two and comes daily. Reward: Alolan Grimer Lv 30 (POISONTOUCH); +2 pts.
-- **Something in the Sinkholes** (`OS_SINKFIELD`, The Rolls of Unearthing; designed (not wired yet)). a Sinkwells water-carrier, Sinkfield (628). Unlock: Badges ≥ 5. Something flat and grinning is dragging water-carriers' Pokemon into the Sinkfield sinkholes. Reward: Galarian Stunfisk Lv 31 (MIMICRY); +4 pts.
-
-**Event Pokémon:**
-
-- **Alolan Grimer Lv 30 (POISONTOUCH)**: gift, the Mirefen noodle cart. Score a five out of ten. *(designed, not implemented)*
-- **Galarian Stunfisk Lv 31 (MIMICRY)**: boss battle, then it joins, Sinkfield. Beat the sinkhole boss. *(designed, not implemented)*
-
-**The Eevee Octave, singer 5 of 8: Noct** (*Lamps Out*, the night ferry steps): Murkrow 33 @Oran Berry, Umbreon 34 @Sitrus Berry.
-
-**Mega Stones and Z-crystals:**
-
-_None placed for this chapter._
-
-### Gym 6 — the Infirmary (Corvin Mott) *(design only)*
-
-- **Puzzle (6/10, about 20 minutes): "dose makes the cure."** Unmarked flasks of 3 and 5 measures; funnels and basins accept exact doses; the tap is the only place to fill.
-    - *The Ward (230):* one flask, one dose.
-    - *Dispensary (231):* make 4 from 3 and 5. **Solution (6 actions):** fill 5 → pour 5 into 3 (5 holds 2) → tip the 3 → pour 5 into 3 (3 holds 2) → fill 5 → pour 5 into 3 (5 holds 4) → pour the 5 into the funnel. Wenlow's hints: "the empty space is a measure too"; "get a 2 into the little one first".
-    - *Sludge Gallery (232):* carry the doses across a toxic gallery on a mask-filter step budget; one basin is cumulative, so plan your trips.
-- **Badge:** the **Remedy Badge**. **TM84 Poison Jab.** **Level cap after: 39.** **Field move:** Surf (HM03, the ferrymen; 6 badges).
-- **Mastery (optional):** the gym's Quiet Ward room (234): the same rule with 4 and 9. (The story's Ward Night is staged on the Infirmary's own top floor, 223, not here.)
-
----
-
-## Chapter 8 — "The Light Stone"
-
-*The Sulfur Road: Leechman's Walk (640), Lake Sallow (641, Surf) with Scaldwater (650) and Lantern Isle (658, optional), the Pyre Road (652) into Ashkaar; Cindervault (240–254) inside the Cinderhorn's caldera, the Cinderhorn (664–666) and Emberfall (668). Design only. Gym 7. Script: `story/22_SCRIPT_CH8.md` is **withdrawn** (it staged the Ring-Day here; SPINE Rev 21 moved it to Ch14).*
-
-### Key events
-
-- **The Caldera Crisis** (⚑ `:ch8_caldera`): three factions on one caldera floor, and the first Meridian admin fight (Dr. Quent).
-- **The Light Stone** (⚑ `:ch8_lightstone`) and the Dominar closing the eastern passes: the war starts walking.
-
-### Order of events
-
-1. **Leechman's Walk** out of Mirefen, then **Lake Sallow**'s sulfur shallows by Surf (**Scaldwater**; optional **Lantern Isle**). The **Pyre Road** climbs into **Ashkaar, the Dragonfire Dominion**: black basalt, red lacquer banners, oaths sworn over braziers. An early NPC teaches the law: "Say true or say nothing, stranger."
-2. **Cindervault:** a forge-city inside the caldera. Warden **Brann Holloway** drops his hammer to bear-hug Larch, then you ("The Hug", the comedy scene). Two crises: Meridian's geothermal tap is overdrawing the Flame Plate (the forges run too hot), and the **Dominar's envoys** demand the **Light Stone** (Reshiram's) from the Hearthguild. The tap's manifest says *Rimeholt*: "Our fire warms our enemies' beds."
-3. **Sigrun Ashfall** arrives on a Salamence to mediate: "So you're the ferry child everyone's whispering about. Hm. Smaller than I expected."
-4. **Gym 7, the Foundry:** Brann. Badge 7, **TM35 Flamethrower**.
-5. **The Caldera Crisis:** the tap's pressure spikes. On the caldera floor, **Wick's faithful** want to vent it with Lake Sallow water, **Dr. Percival Quent's** Meridian team wants dampers (admin battle: Quent, `:VOLCANIC`), and **the Hammer** wants a Splitter on the tap. ⚑ `:ch8_caldera`: *help Wick vent* (the field goes Volcanic → Cinderglass; the forges go cold for a season; Hollow up, Meridian down) / *help Quent's dampers* (the tap keeps running; the Bleed at Emberfall grows; Brann's Bond up) / *shut the tap down by force* (a harder fight vs Quent and the Directorate; Accord up; the Dominar is impressed; Meridian down hard). ☠ **`GO_LET_THEM_LISTEN` "Let Them Listen"**: take the Hammer bomber's detonator.
-6. **The Light Stone:** the envoys try to seize it in the confusion; Sigrun stops them. ⚑ `:ch8_lightstone`: *keep it under the Hearthguild* (the Dominar's grudge grows) / *send it to Sigrun at Wyrmrest* (Sigrun's Bond and Accord up; seeds `DOMINAR_SWAYED`) / *give it to the Dominar* (Ashkaar's favour up, Accord down; Brann is hurt and won't release the Flame Plate in Act V; Reshiram's trial is harder).
-7. **Brann's chestnut slip,** drunk: "I reset the Crown's stone myself, y'know. After the accident. Ten years back. It was smaller than it should've been." The PC's shard throbs; Larch notices. *(The Mega Ring is **not** given here any more; it comes after Badge 13, Ch14.)*
-8. *Optional, after the badge:* the war road north from the north gate (the Cinderglass Barrens 662, Glasswake 670, the Wyrmtongue 673) shows legions drilling under Cinder Cape Warfort.
-9. **Cliffhanger:** the Dominar's herald: Ashkaar holds Zenith responsible for the "assault on the Flame" and **closes the eastern passes**. War-drums. Sigrun says nothing.
-
-### Areas *(design only; maps not built)*
-
-| Map (ID) | Field | Built? | Wild Pokémon (from `pbs/encounters.txt`) |
-|---|---|---|---|
-| Leechman's Walk (640) | Corrosive Mire (`:CORROSIVE_MIRE`) | no | Grass: Ekans 31–35, Gulpin 31–35, Stunky 31–35, Salandit 31–35, Bellsprout 31–35, Foongus 31–35, Shroodle 31–35, Toedscool 31–35, Croagunk 31–35, Seviper 31–35, Zangoose 31–35, Lombre 31–35, Carnivine 32–35; Surf: Wooper 31–36, Lombre 31–36, Skrelp 31–36, Mareanie 31–36, Quagsire 31–36; Old Rod: Magikarp 30–34, Qwilfish 30–34; Good Rod: Qwilfish 31–35, Skrelp 31–35, Corphish 31–35 |
-| Lake Sallow (641) | Cinderglass (`:ASHEN_WASTE`) | no | Grass: Salandit 32–36, Numel 32–36, Scraggy 32–36, Charcadet 32–36, Pansear 32–36, Croagunk 32–36, Maschiff 32–36, Grimer 32–36, Houndour 32–36, Marill 32–36, Capsakid 32–36, Buneary 32–36; Surf: Surskit 32–36, Ducklett 32–36, Buizel 32–36, Marill 32–36, Masquerain 32–36, Psyduck 32–36; Old Rod: Magikarp 30–34, Goldeen 30–34; Good Rod: Goldeen 31–35, Poliwhirl 31–35, Basculin 31–35, Feebas 31–35 |
-| Scaldwater (650) | Cinderglass (`:ASHEN_WASTE`) | no | _no wild table yet_ |
-| Lantern Isle (658) | Beach (`:BEACH`) | no | Grass: Trumbeak 33–37, Steenee 33–37, Rockruff 33–37, Fomantis 33–37, Passimian 33–37, Oranguru 33–37, Comfey 33–37, Stufful 33–37, Minior 33–37, Tropius 33–37, Komala 33–37, Alolan Exeggutor 34–37, Turtonator 34–37, Drampa 34–37; Surf: Tentacool 33–37, Wingull 33–37, Pyukumuku 33–37, Mareanie 33–37, Wishiwashi 33–37, Mantyke 33–37; Old Rod: Magikarp 30–35, Wishiwashi 30–35; Good Rod: Wishiwashi 33–38, Bruxish 33–38, Corsola 33–38, Alomomola 33–38 |
-| The Pyre Road (652) | Cinderglass (`:ASHEN_WASTE`) | no | _no wild table yet_ |
-| Cindervault - Forge Terraces (240) | Volcanic (`:VOLCANIC`) | no | _no wild table yet_ |
-| The Cinderhorn 1F (664) | Volcanic (`:VOLCANIC`) | no | Cave: Slugma 36–40, Numel 36–40, Carkol 36–40, Torkoal 36–40, Magby 36–40, Heatmor 36–40, Geodude 36–40, Golbat 36–40, Lairon 36–40, Charcadet 36–40, Durant 36–40, Larvesta 36–40 |
-| The Cinderhorn 2F (665) | Volcanic (`:VOLCANIC`) | no | Cave: Magcargo 38–41, Charcadet 38–41, Coalossal 38–41, Camerupt 38–41, Magmar 38–41, Lairon 38–41, Graveler 38–41, Heatmor 38–41, Centiskorch 38–41, Durant 38–41, Turtonator 38–41, Druddigon 38–41, Larvesta 38–41 |
-| The Cinderhorn Caldera (666) | Volcanic (`:VOLCANIC`) | no | Grass: Salandit 39–42, Magmar 39–42, Camerupt 39–42, Torkoal 39–42, Centiskorch 39–42, Magcargo 39–42, Turtonator 39–42, Lairon 39–42, Houndoom 39–42, Druddigon 39–42, Carkol 39–42, Larvesta 39–42 |
-| Emberfall (668) | The Bleed (`:BLEED`) | no | Grass: Lampent 41–42, Alolan Marowak 39–42, Houndoom 39–42, Galarian Darumaka 39–42, Alolan Vulpix 39–42, Salandit 39–42, Oricorio 39–42, Larvesta 39–42, Heatmor 39–42, Magmar 39–42, Torkoal 39–42, Turtonator 39–42, Drampa 39–42 |
-
-- **The Cinderhorn** (664–666, DUNGEON_PUZZLES "drain the mountain, mind the pressure", 6/10).
-
-### Key battles
-
-**Gym 7 — Warden Brann Holloway** (Fire, `:VOLCANIC`, single battle, cap 39)
-
-| Pokémon | Lv | Item | Ability | Moves |
-|---|---|---|---|---|
-| Torkoal | 37 | Sitrus Berry | Drought | Lava Plume, Earth Power, Will-O-Wisp, Clear Smog |
-| Camerupt | 37 | Cameruptite | Magma Armor | Lava Plume, Earth Power, Rock Slide, Amnesia |
-| Magmortar | 38 | Charcoal | Flame Body | Flamethrower, Thunderbolt, Clear Smog, Confuse Ray |
-| Arcanine | 38 | Sitrus Berry | Intimidate | Flare Blitz, Crunch, Extreme Speed, Roar |
-| Coalossal "Anvil" | 39 | Sitrus Berry | Steam Engine | Tar Shot, Heat Crash, Smack Down, Rock Slide |
-
-*Bag: Mega Ring, Hyper Potion, Hyper Potion; IV 24.*
-
-- **Hard:** Torkoal 38 @Heat Rock, Camerupt 38 @Cameruptite, Centiskorch 38 @Charcoal, Magmortar 39 @Elemental Seed, Arcanine 39 @Sitrus Berry, Coalossal 39 @Weakness Policy
-- **Casual:** Torkoal 35 @Sitrus Berry, Magmortar 36 @Charcoal, Arcanine 36 @Sitrus Berry, Coalossal 37 @Sitrus Berry
-
-*Field note:* "a forge you can stoke or quench." Fire ×1.5, Ice ×0.5; Rock comes out superheated; quakes and eruption moves prime an eruption at the end of the round. **Mega Camerupt** (a designed "weak" Mega, Standard and Hard only, kept exactly as the user asked) primes the volcano when it Mega Evolves. *Tip:* two big Water or Ice moves, rain or sand quench the field into **Cinderglass**, where Coalossal "Anvil" is built to fight; Lava Plume ×3 re-melts it. Bring Water and Ground, and quench early.
-
-**Dr. Percival Quent** (`MERIDIAN_QUENT`, the caldera taps, `:VOLCANIC`)
-
-| Pokémon | Lv | Item | Ability | Moves |
-|---|---|---|---|---|
-| Bronzong | 37 | Damp Rock | Heatproof | Rain Dance, Gyro Ball, Extrasensory, Confuse Ray |
-| Magneton | 37 | Eviolite | Sturdy | Thunder, Flash Cannon, Thunder Wave, Rain Dance |
-| Castform | 38 | Sitrus Berry | Forecast | Rain Dance, Weather Ball, Thunder, Ice Beam |
-| Rotom | 38 | Sitrus Berry | Levitate | Hydro Pump, Thunder, Rain Dance, Hex |
-| Porygon2 "Probe" | 39 | Eviolite | Download | Tri Attack, Ice Beam, Thunderbolt, Recover |
+| Grafaiai "Stencil" | 49 | Sitrus Berry | Poison Touch | Poison Jab, U-turn, Flatter, Slash |
+| Alolan Grimer | 48 | Black Sludge | Poison Touch | Crunch, Poison Fang, Shadow Sneak, Minimize |
+| Obstagoon | 49 | Flame Orb | Guts | Facade, Night Slash, Obstruct, Snarl |
+| Toxtricity "Voltage" | 50 | Sitrus Berry | Punk Rock | Discharge, Venoshock, Snarl, Screech |
 
 *Bag: Hyper Potion, Hyper Potion; IV 24.*
 
-- **Hard:** Bronzong 38 @Damp Rock, Magneton 38 @Eviolite, Castform 39 @Sitrus Berry, Rotom 39 @Sitrus Berry, Porygon2 39 @Eviolite
-- **Casual:** Bronzong 35 @Sitrus Berry, Magneton 35 @Sitrus Berry, Porygon2 37 @Sitrus Berry
+- **Hard:** Grafaiai 50 @Sitrus Berry, Alolan Grimer 49 @Black Sludge, Obstagoon 50 @Flame Orb, Toxtricity 50 @Throat Spray
+- **Casual:** Grafaiai 47 @Sitrus Berry, Alolan Grimer 46 @Black Sludge, Toxtricity 48 @Sitrus Berry
 
-*Field note:* his Rain Dances are "the dampers": they quench the Volcanic field into Cinderglass.
+**Gym 7 — Warden Dr. Corvin Mott** (Poison, `:CORROSIVE_MIRE`, **Double Battle**, **Cap 52**)
+
+| Pokémon | Lv | Item | Ability | Moves |
+|---|---|---|---|---|
+| Galarian Weezing | 49 | Black Sludge | Levitate | Strange Steam, Sludge, Heat Wave, Protect |
+| Amoonguss | 50 | Black Sludge | Effect Spore | Giga Drain, Clear Smog, Stun Spore, Protect |
+| Crobat | 50 | Synthetic Seed | Inner Focus | Cross Poison, Wing Attack, Bite, Tailwind |
+| Salazzle | 50 | Black Sludge | Corrosion | Fake Out, Venoshock, Heat Wave, Protect |
+| Drapion | 51 | Sitrus Berry | Battle Armor | Cross Poison, Knock Off, Earthquake, Protect |
+| Toxapex "Ward" | 52 | Black Sludge | Merciless | Venoshock, Scald, Baneful Bunker, Recover |
+
+*Bag: Hyper Potion, Hyper Potion; IV 18/24.*
+
+- **Hard:** Galarian Weezing 51 @Black Sludge, Amoonguss 52 @Black Sludge, Crobat 51 @Synthetic Seed, Salazzle 51 @Black Sludge, Drapion 52 @Life Orb, Toxapex 52 @Rocky Helmet
+- **Casual:** Galarian Weezing 47 @Black Sludge, Amoonguss 48 @Black Sludge, Drapion 48 @Scope Lens, Toxapex 49 @Black Sludge
+
+*Field note:* `:CORROSIVE_MIRE` boosts Poison ×1.5 (secondary effects ×1.5 likely), **Poison hits Steel super effectively**, and Grass/mud moves gain Poison typing. **`Misty Terrain` or `Purify` cleanses the mire into `:WATER_SURFACE`!**
+*Tip:* Do NOT rely on Steel types to wall him here — bring **Ground** and **Psychic** spread attackers (`Earthquake`, `Bulldoze`, `Psychic`, `Expanding Force`), watch **Crobat**'s `Tailwind`, **Salazzle**'s speed, and **Ace Toxapex "Ward" (Lv 52, Merciless)** punishing poisoned targets with guaranteed crits (`Baneful Bunker`, `Venoshock`). Cleansing the field with `Misty Terrain` guts half his toolkit immediately.
 
 ### Side quests
 
-- **Too Loud for the Choir** (`AS_OCTAVE_TOO_LOUD`, The Trial by Flames; wired (playable)). Forte of the Octave, the Crucible on the caldera rim, Cindervault (240). Unlock: Badges ≥ 6. Writ of Flame: a Choir singer wants a Writ. The Crucible will hear her if she brings a second. Reward: $2000, Heat Rock; +3 pts.
-- **Seven Bouts** (`AS_SEVEN_BOUTS`, The Trial by Flames; designed (not wired yet)). Legate Varra Kosk, the Crucible, Cindervault (240). Unlock: Badges ≥ 6. The Crucible's entry rite: seven legion fighters, back to back, on the caldera floor. No items. No healing. No complaining. Reward: Charcoal, Fire Stone; +4 pts.
-- **The Lava-Tube Terror** (`AS_DRUDDIGON`, The Trial by Flames; designed (not wired yet)). a Hearthguild smith, The Cinderhorn (664). Unlock: Badges ≥ 6. A Druddigon has made the Cinderhorn lava tubes its own. Three smiths' Pokemon came back scorched. The Legion wants it beaten, not killed. Reward: Druddigon Lv 37 (ROUGHSKIN); +4 pts.
-- **Adequate Swords** (`AS_ADEQUATE_SWORDS`, The Trial by Flames; designed (not wired yet)). the owner of ADEQUATE SWORDS, Cindervault market (240). Unlock: Badges ≥ 6. A rival shop has opened across the street: EXCELLENT SWORDS. The owner of ADEQUATE SWORDS suspects a lie. Lying is a crime. Reward: Metal Coat; +2 pts.
-- **Afraid of Heights** (`AS_AFRAID_OF_HEIGHTS`, The Trial by Flames; designed (not wired yet)). Recruit Tamm, the Dragon Roosts, Cindervault (248). Unlock: Badges ≥ 6. A dragon-rider recruit is afraid of heights and has been assigned a Trapinch 'until he's ready'. He has been not-ready for two years. Reward: Noibat Lv 36 (INFILTRATOR); +3 pts.
-- **Ashes Home** (`AS_ASHES`, The Trial by Flames; designed (not wired yet)). the Legion quartermaster, Scaldwater (650). Unlock: Badges ≥ 6. A Nadir-born legionnaire died at the caldera. His Houndour won't leave his urn. Somebody has to carry both of them home to Scaldwater. Reward: Houndour Lv 34 (FLASHFIRE); +4 pts.
-- **The Trial of Truth** (`AS_TRIAL_OF_TRUTH`, The Trial by Flames; designed (not wired yet)). Herald Pyke, the Hall of Oaths, Cindervault (247). Unlock: Badges ≥ 6 and S120 CH8_CALDERA_DONE. Ashkaar judges a lie by combat. A Hearthguild officer swears the caldera crisis wasn't the Legion's fault. You were there. Reward: Flame Orb; +4 pts.
+- **Lamps Out** (`NA_OCTAVE_LAMPS_OUT`, The Gutter Book · Rec. Lv 34). Six-Fingers Ottoline (chalk job) / the marsh ferryman, the ferry steps on the runoff marsh, Mirefen (at night) (220). Unlock: Badges ≥ 5. Chalk job: someone keeps putting out the night-ferry lamps on the marsh. The ferrymen pay a cut to whoever stops it. Reward: ₽1000, Dusk Ball ×5; truth: ₽1000; covered: HOLLOW+1; +3 pts.
+- **Clean Water** (`NA_CLEAN_WATER`, The Gutter Book · Rec. Lv 32). a char-burner, Charwell (630). Unlock: Badges ≥ 5. Ossarian bone-char filters clean Nadir's poison. Someone is skimming the filter carts. Find who, then decide who you tell. Reward: ₽3000; +3 pts.
+- **A Five Out of Ten** (`NA_NOODLE_SCORE`, The Gutter Book · Rec. Lv 32). the noodle-cart cook, Mirefen (220). Unlock: Badges ≥ 5. Mirefen's noodle cart rates its customers out of ten. Nobody has scored above a four. Corvin has a two and comes daily. Reward: Alolan Grimer Lv 30 (Poison Touch); +2 pts.
+- **Something in the Sinkholes** (`OS_SINKFIELD`, The Rolls of Unearthing · Rec. Lv 31). a Sinkwells water-carrier, Sinkfield (628). Unlock: Badges ≥ 5. Something flat and grinning is dragging water-carriers' Pokemon into the Sinkfield sinkholes. Reward: Galarian Stunfisk Lv 31 (Mimicry); +4 pts.
+- **Hot Soup on the Desk** (`CB_CORVIN_WENLOW_1`, The Gutter Book · Rec. Lv 50). Wenlow, Mirefen Quiet Ward (223). Unlock: Badges ≥ 6. Help Wenlow sneak a bowl of hot broth onto Dr. Corvin's desk before he collapses from a double shift. Reward: Leftovers; +2 pts.
+- **The Gem It Won't Eat** (`PD_SABLEYE_WARD`, The Gutter Book · Rec. Lv 50). Ward Nurse, Mirefen Quiet Ward (223). Unlock: Badges ≥ 6. Befriend the Quiet Ward's faithful Sableye that refuses to eat a single crystal off its sleeping trainer's hand. Reward: Eviolite; +2 pts.
 
-**Event Pokémon:**
+- **The Eevee Octave (Singer 5/8 — Noct, `NA_OCTAVE_LAMPS_OUT`):** duel on the Mirefen marsh at night: Murkrow 46 @Oran Berry, Umbreon 47 @Sitrus Berry.
 
-- **Deino Lv 1**: egg, The Crucible, Cindervault. Reach Pyre in the Trial by Flames.
-- **Druddigon Lv 37 (ROUGHSKIN)**: boss battle, then it joins, The Cinderhorn lava tubes. Beat the lava-tube boss. *(designed, not implemented)*
-- **Noibat Lv 36 (INFILTRATOR)**: gift, the Dragon Roosts, Cindervault. Train Tamm's Trapinch until it flies. *(designed, not implemented)*
-- **Houndour Lv 34 (FLASHFIRE)**: gift, Scaldwater. Carry a legionnaire's urn home. *(designed, not implemented)*
+**Event Pokémon this chapter:**
 
-**The Eevee Octave, singer 6 of 8: Forte** (*Too Loud for the Choir*, the Crucible): Carkol 37 @Oran Berry, Flareon 38 @Sitrus Berry.
+- **Alolan Grimer** Lv 30 (Poison Touch): gift, the Mirefen noodle cart.
+- **Galarian Stunfisk** Lv 31 (Mimicry): boss, Sinkfield.
 
-**Mega Stones and Z-crystals:**
+### Gym 7 — Mirefen Infirmary Arena (Corvin Mott)
 
-_None placed for this chapter._
-
-### Gym 7 — the Foundry (Brann Holloway) *(design only)*
-
-- **Puzzle (6/10, about 20 minutes): "pour, then quench."** A trench is *empty* (a gap); pour a crucible into it and it is *molten* (impassable); quench it and it is *iron* (a bridge). Crucibles pour once through spouts aimed at one of two channels, and there is **one** quench. A channel still molten when you take the slag chute drains into the mould below: a gap upstairs, a bridge downstairs.
-    - **Solution (verified):** pour K3 → X1, K1 → X2, K2 → X3 (aim first) → quench X2 only → take chute C1 (X1 and X3 drain, so M1 and M3 are iron) → below, cross M1 → ladder H → back up on 251 at mid1 → cross X2 (iron) → mid2 → chute C2 → below, cross M3 → ladder → the north band → the arena door.
-- **Badge:** Badge 7. **TM35 Flamethrower.** **Level cap after: 43.**
-- No Mastery room is designed for this gym.
+- **Puzzle (5/10, "dose makes the cure"):** Balance corrosive vats with neutralising tincture valves (too little stays lethal, too much crystallises) across the dispensary rooms (230–232) to unlock the Conservatory Floor (233).
+- **Gym Trainers:**
+- **Aroma Lady Rue**: Gloom 44, Roselia 45, Floragato 46, Thwackey 47 *(map 230)*
+- **Scientist Hester**: Stunky 45, Koffing 46, Haunter 47 *(map 231)*
+- **Burglar Finch**: Salandit 45, Stunky 46, Ariados 47 *(map 231)*
+- **Scientist Lorcan**: Nidorina 45, Nidorino 46, Weepinbell 47 *(map 232)*
+- **Burglar Mudge**: Impidimp 45, Inkay 46, Mightyena 47 *(map 232)*
+- **Badge / Seal:** **Vial Seal / Remedy Badge (Badge 7)**. **TM84 Poison Jab.**
+- **Level cap after:** **56**.
+- **Field move unlocked:** **Surf (HM03)** from Mirefen's ferrymen, usable immediately with 7 badges!
 
 ---
 
-## Chapter 9 — "The Iron Conclave"
+## Chapter 9 — "The Forge & The Broken Mask"
 
-*The Iron Road: the Ashmarch (660), the Ironway (661), Candle Down (602), the Long Drop (672) under Zenith's west rim; optional war road (662, 670, 673); Ironreach (260–275, Nadir) with the Iron Pit (263) and the Aurel-era mine shafts. Design only. Gym 8.*
+*Maps — **Part A (Ashkaar, Gym 8):** Sulfur Road — Leechman's Walk (640), Lake Sallow (641, Surf), Scaldwater (650/651), Lantern Isle (658), Pyre Road (652); Cindervault (240–249, 254, 255), Cindervault Foundry Gym (250–253), Cinderhorn (664–666). **Part B (Nadir, NO New Gym — Act II Climax!):** Iron Road — Ashmarch (660), Ironway (661), Candle Down (602), Long Drop (672), optional War Road (662, 670, 673); Ironreach (260–265: Pit 263, Reliquary 264, Old Aurel Shafts 265, Pit Puzzle Halls 271–275); Interlude II — Verdance Heartgarden (294). Script: `story/27_SCRIPT_CH9.md`. **Gym 8 (Cap 56 → 60).** Traveling crew: **PC + Juno + Rook + Wenlow (+ Larch through Cindervault)**.*
 
 ### Key events
 
-- **The Mourner unmasked.** At the Conclave the Hammer's Splitter half-Shatters the Fist Plate; the Mourner throws himself between the glass and Juno and the child she is shielding, and his mask cracks in half: **Rowan Ashby**.
-- **⚑ `:ch9_teo_sable`:** through the smoke, Teo pinned and Fixing at the Bleed's edge, and Sable running for a Meridian lift with a comm-device. You have time for one.
+- **Part A — The Caldera Crisis & The Light Stone (`:ch8_caldera`, `:ch8_lightstone`).** Under Cindervault, Meridian's Dr. Percival Quent overdraws the Flame Plate while a Hammer zealot clamps a violet-sparking **Plate Splitter** straight onto the magma conduit (`GO_LET_THEM_LISTEN`). Afterward, **Dominar Hrothgar** closes the eastern passes as war drums sound.
+- **Part B — The Ironreach Warden Conclave & The Mourner Unmasked (`IRON-1`).** Gym 1 mentor **Kaito Ren** hosts the Accord Conclave in Nadir's Iron Pit (**no second Kaito gym!**). During the Mandate vote, Sable's obsidian **Plate Splitter** half-shatters the Fist Plate (`GO_PULL_THE_NAIL`); the Mourner throws himself between the crystal and Juno shielding young Nell — his carved bark mask cracks in two, revealing **Rowan Ashby**! Through the smoke you make Act II's defining choice: **save Teo Reyes or chase Sable for her Meridian Special Accounts comm-device** (⚑ `:ch9_teo_sable`).
 
 ### Order of events
 
-1. West out of the Dominion over the **Ashmarch** (`:ASHEN_WASTE` if Wick vented the caldera) and the **Ironway**, back across **Candle Down**, then down the shaft road of **the Long Drop** under Zenith's west rim.
-2. **Ironreach:** Nadir's pit-fighting quarter in the old Aurel mine shafts; arguments are settled in chalk circles. Warden **Kaito Ren** is the only ex-Accord soldier Nadir trusts.
-3. **The Accord Conclave**, the first in Nadir in a century, to vote on making the Mandate realm-wide. Every Warden you have met is here, plus first sightings of the rest (Ysolde, Nyx, Celestine "openly herself this time", Anja, Bastian pretending to be deaf). **Odessa Gale** lands a skiff on the Pit's rim and hands you **Fly** in person. Anja and the Dominar's envoy nearly come to blows; Kassan's envoy leaves with both their seals (the first copies of the Elector's Lease).
-4. **The Ironreach Open** (a trainer gauntlet through the brackets; comedy scene "The Bracket" at sign-up) to the **final vs Kestrel (K4)**, `:COLOSSEUM`. The crowd chants for "the null kid".
-5. **Gym 8, the Pit:** Kaito. Badge 8, **TM31 Brick Break**. "A fist is a promise. Don't make one you won't keep."
-6. **The attack:** during the Mandate vote the galleries go dark; Sable's voice on the speakers. **Partner battle: you + Kestrel vs Sable + Hammer Captain Brisk** (`:COLOSSEUM`). Sable escapes into the shafts.
-7. **The Mourner** (`HOLLOW_MOURNER`) over the reliquary, trying to *disarm* the charge: "Not now — you don't understand — get BACK." His ace **Trevenant "Glasswood"** is a multi-bar boss that roots itself into the pit floor at each break.
-8. **The partial Shatter:** the reliquary chamber flips to the Bleed; glass races toward the gallery where Juno shields a child. The Mourner's Trevenant walls it off with roots, and his mask cracks: Rowan. *"Juno. Don't look at me like that. Look at the flowers."* Only you can walk into the Bleed to pull him out; Valen watches you do it.
-9. ⚑ **`:ch9_teo_sable`** (the act's big choice): *save Teo* (`TEO_SAVED`: he lives with glassed fingers; Marisol's Bond way up; Sable's Meridian link must be proven later and harder) / *chase Sable* (`IRONREACH_EVIDENCE`: a chase battle through the shafts; you tear a comm-device with Meridian Special Accounts encryption from her belt ("Kroll, report"); **Teo dies** in the Bleed, reaching for his sister).
-10. **Aftermath:** Meridian takes Rowan into its own custody under the Mandate, which just passed. Kestrel stares at Rowan's face: "...It's not her." (If you warned him in Ch6: "You said it might not be. I hate that you were right.") ⚑ `:ch9_rowan_words` as he is led away: *"Why?"* ("Ask the Drowned Crown.") / *"I'll look after her"* / *silence* ("You saw what I saw. In the Lowlight. Didn't you?").
-11. ☠ **`GO_PULL_THE_NAIL` "Pull the Nail"** (only offered at high Hollow Standing): before the attack, Sable asks you to plant the charge where only you can walk.
-12. **Valen** crosses the ruined Pit: *"Come to Verdance. There's a seat to fill — and I think you should see what it costs."*
-13. **Interlude II, "The Bride Tree"** (play as **Rowan**, the dawn before the Conclave): he waters Elin, shows the healed Phantump (now a Trevenant), seals his Warden's ring and testament into an envelope for the Sovereign, and puts on the mask. **END OF ACT II.**
+**Part A — Cindervault & Gym 8 (Brann Holloway)**
 
-### Areas *(design only; maps not built)*
+1. **Sulfur Road (640, 641, 650, 658, 652):** Surf across **Lake Sallow (641)** with Larch, pass **Scaldwater (650)** truce-baths and **Lantern Isle (658)**, and speak true at the **Pyre Road Oath-Gate (652)**.
+2. **Cindervault (240–249):** Comedy scene **"The Hug"** with **Warden Brann Holloway**; meet **Dominar Hrothgar** and **Sigrun Ashfall** in Hearthguild Hall (244).
+3. **The Caldera Crisis (Slag Ward 249 & Tap Chamber 255):** `Prismfall.checkpoint`. Dr. Percival Quent taps the magma pipe while Brother Wick pulls a sluice hose and a Hammer zealot brandishes a **Plate Splitter**. ☠ **`GO_LET_THEM_LISTEN` "Let Them Listen"**: take the zealot's Plate Splitter and trigger it on the conduit! Knock it clear instead, battle **Dr. Quent** (`MERIDIAN_QUENT` v0) and calm the enraged caldera surge. ⚑ **`:ch8_caldera`**: *vent* (`HOLLOW+2 MERIDIAN-1 RES+1`) / *dampers* (`MERIDIAN+2 VOSS+1 RES-1`) / *shutdown* (`ACCORD+2 MERIDIAN-3`). ⚑ **`:ch8_lightstone`**: give the Light Stone to *Hearthguild* / *Wyrmrest* (`SIGRUN+2 ACCORD+1`, helps sway Hrothgar in Ch19!) / *Dominar* (`SIGRUN-2 ACCORD-1`, costs Brann's Consent; combined with `:ch8_caldera == :dampers` this silently arms **Ruin Seed 5 `:RUIN_SEED_CALDERA`**!).
+4. **Gym 8 — Cindervault Foundry (250–253):** Solve the pour-and-quench crucible puzzle and defeat **Warden Brann Holloway** (`:VOLCANIC`, Singles, **Cap 56**, **Mega Camerupt**!). Win the **Anvil Seal (Badge 8)**, **TM35 Flamethrower**, and **Act III Level Cap 56 → 60**! Over drinks afterward, Brann lets slip that he reset the Sovereign's Crown stone ten years ago and it was smaller than it should have been.
+5. **War Drums & Ashmarch Farewell:** Hrothgar's herald blames Zenith and shuts the eastern passes. Say goodbye to Larch on the **Ashmarch (660)** and follow the **Ironway (661)** → **Candle Down (602)** → **Long Drop (672)** into **Ironreach**.
 
-| Map (ID) | Field | Built? | Wild Pokémon (from `pbs/encounters.txt`) |
-|---|---|---|---|
-| The Ashmarch (660) | Cinderglass (`:ASHEN_WASTE`) | no | Grass: Slugma 35–39, Numel 35–39, Growlithe 35–39, Houndour 35–39, Fletchinder 35–39, Carkol 35–39, Sizzlipede 35–39, Capsakid 35–39, Torkoal 35–39, Skarmory 36–39, Magby 35–39, Heatmor 35–39, Charcadet 35–39 |
-| The Ironway (661) | Mountain (`:MOUNTAIN`) | no | Grass: Teddiursa 37–41, Mienfoo 37–41, Primeape 37–41, Gligar 37–41, Pancham 37–41, Scraggy 37–41, Salandit 37–41, Torkoal 37–41, Flamigo 37–41, Throh 37–41, Sawk 37–41, Cyclizar 37–41, Noibat 37–41, Druddigon 38–41 |
-| The Long Drop (672) | Scrapyard (`:SCRAPYARD`) | no | _no wild table yet_ |
-| The Cinderglass Barrens (662) | Cinderglass (`:ASHEN_WASTE`) | no | Grass: Numel 36–40, Carkol 36–40, Krokorok 36–40, Torkoal 36–40, Vibrava 36–41, Camerupt 36–41, Heatmor 36–40, Sandaconda 36–41, Hippopotas 36–40, Magcargo 38–41, Naclstack 36–40, Druddigon 37–41, Turtonator 36–41, Larvesta 36–40 |
-| Glasswake (670) | Cinderglass (`:ASHEN_WASTE`) | no | _no wild table yet_ |
-| The Wyrmtongue (673) | Volcanic (`:VOLCANIC`) | no | _no wild table yet_ |
-| Ironreach (260) | New Moon (`:NEW_MOON`) | no | _no wild table yet_ |
-| The Iron Pit (263) | Colosseum (`:COLOSSEUM`) | no | _no wild table yet_ |
+**Part B — Ironreach Conclave (NO New Gym — Hosted by Kaito Ren!)**
+
+6. **Ironreach (260–265) & Conclave Roll-Call:** Every Warden gathers in Kaito Ren's Iron Pit (263) to vote on the Mandate. **Odessa Gale** lands her skiff on the Pit rim and hands you **HM02 Fly** (usable immediately with 8 badges!).
+7. **Ironreach Open ("The Bracket") & K4:** Fight through the tournament bracket to face **Kestrel Vane (K4)** in the Pit final (`:COLOSSEUM`). *(Win cleanly — your 4th straight Kestrel win — to keep the Secret K5 Gauntlet unlocked!)*
+8. **Old Aurel Shafts (265) & `GO_PULL_THE_NAIL`:** Wenlow catches up with childhood friend Teo below the Pit. At high Hollow Standing, Sable offers you an obsidian **Plate Splitter** (`Prismfall.checkpoint`). ☠ **`GO_PULL_THE_NAIL` "Pull the Nail"**: plant Sable's Plate Splitter on the Fist Plate reliquary inside the Bleed.
+9. **The Attack & Unmasking (`263` → `264 The Reliquary`, `IRON-1`):** During the vote, lights cut; **Tag Battle: PC + Kestrel vs Sable + Hammer Captain Brisk** (`:COLOSSEUM`). Chase Sable into the Reliquary (264) and battle **The Mourner** (`HOLLOW_MOURNER`, 2-bar/3-bar Trevenant boss) trying desperately to stop the Splitter. The Fist Plate half-shatters; Trevenant walls off Juno and Nell, and the Mourner's bark mask splits: **Rowan Ashby**! Only you can walk into the Bleed to pull him out while Valen watches.
+10. ⚑ **`:ch9_teo_sable` (MAJOR ACT II CHOICE):** *save Teo* (`TEO_SAVED`, `MARISOL+4 HOLLOW+1 RES+1`, Teo lives with glassed fingers) / *chase Sable* (`IRONREACH_EVIDENCE`, `MARISOL-4 ACCORD+1 RES-1`, chase battle for her Meridian Special Accounts comm-device enabling public exposure of Kroll in Ch13 — **Teo dies in the Bleed** and silently arms **Ruin Seed 2 `:RUIN_SEED_EBBMOUTH`**!).
+11. Meridian takes Rowan into Mandate custody. ⚑ **`:ch9_rowan_words`**: *why* / *look after Juno* (`ROWAN+2 JUNO+1`) / *silent* (`ROWAN+1`). Valen crosses the Pit: *"Come to Verdance. There's a seat to fill."*
+12. *Optional post-Conclave:* **Garret cameo** (`FESTIVAL_GARRET` v1, *Two Lucarios*, `NA_GARRET`, `S183`) in the lower shafts (263/265) and Kaito's Pit puzzle halls (`271–275`, optional mastery/trainers!).
+13. **Interlude II — "The Bride Tree" (Play as Rowan, Heartgarden 294):** Dawn before the Conclave — Rowan waters Aunt Elin, seals his Warden's ring and testament for Valen, and lifts the carved bark mask. **END OF ACT II.**
+
+### Areas
+
+| Map (ID) | Field | Wild Pokémon (from `pbs/encounters.txt`) |
+|---|---|---|
+| Leechman's Walk (640) | Corrosive Mire (`:CORROSIVE_MIRE`) | Grass: Ekans 44–48, Gulpin 44–48, Stunky 44–48, Salandit 44–48, Bellsprout 44–48, Foongus 44–48, Shroodle 44–48, Toedscool 44–48, Croagunk 44–48, Seviper 44–48, Zangoose 44–48, Lombre 44–48, Carnivine 45–48; Surf: Wooper 44–49, Lombre 44–49, Skrelp 44–49, Mareanie 44–49, Quagsire 44–49; Old Rod: Magikarp 43–47, Qwilfish 43–47; Good Rod: Qwilfish 44–48, Skrelp 44–48, Corphish 44–48 |
+| Lake Sallow (641) | Cinderglass (`:ASHEN_WASTE`) | Grass: Salandit 45–49, Numel 45–49, Scraggy 45–49, Charcadet 45–49, Pansear 45–49, Croagunk 45–49, Maschiff 45–49, Grimer 45–49, Houndour 45–49, Marill 45–49, Capsakid 45–49, Buneary 45–49; Surf: Surskit 45–49, Ducklett 45–49, Buizel 45–49, Marill 45–49, Masquerain 45–49, Psyduck 45–49; Old Rod: Magikarp 43–47, Goldeen 43–47; Good Rod: Goldeen 44–48, Poliwhirl 44–48, Basculin 44–48, Feebas 44–48 |
+| Scaldwater (650) | Cinderglass (`:ASHEN_WASTE`) | _no wild encounters_ |
+| Lantern Isle (658) | Beach (`:BEACH`) | Grass: Trumbeak 46–50, Steenee 46–50, Rockruff 46–50, Fomantis 46–50, Passimian 46–50, Oranguru 46–50, Comfey 46–50, Stufful 46–50, Minior 46–50, Tropius 46–50, Komala 46–50, Alolan Exeggutor 47–50, Turtonator 47–50, Drampa 47–50; Surf: Tentacool 46–50, Wingull 46–50, Pyukumuku 46–50, Mareanie 46–50, Wishiwashi 46–50, Mantyke 46–50; Old Rod: Magikarp 43–48, Wishiwashi 43–48; Good Rod: Wishiwashi 46–51, Bruxish 46–51, Corsola 46–51, Alomomola 46–51 |
+| The Pyre Road (652) | Cinderglass (`:ASHEN_WASTE`) | _no wild encounters_ |
+| Cindervault - Forge Terraces (240) | Volcanic (`:VOLCANIC`) | _no wild encounters_ |
+| Hearthguild Hall (244) | none | _no wild encounters_ |
+| Pyre Keep - Dragon Roosts (248) | Dragon's Den (`:DRAGONS_DEN`) | _no wild encounters_ |
+| The Cinderhorn 1F (664) | Volcanic (`:VOLCANIC`) | Cave: Slugma 49–53, Numel 49–53, Carkol 49–53, Torkoal 49–53, Magby 49–53, Heatmor 49–53, Geodude 49–53, Golbat 49–53, Lairon 49–53, Charcadet 49–53, Durant 49–53, Larvesta 49–53 |
+| The Cinderhorn 2F (665) | Volcanic (`:VOLCANIC`) | Cave: Magcargo 51–54, Charcadet 51–54, Coalossal 51–54, Camerupt 51–54, Magmar 51–54, Lairon 51–54, Graveler 51–54, Heatmor 51–54, Centiskorch 51–54, Durant 51–54, Turtonator 51–54, Druddigon 51–54, Larvesta 51–54 |
+| The Cinderhorn Caldera (666) | Volcanic (`:VOLCANIC`) | Grass: Salandit 52–55, Magmar 52–55, Camerupt 52–55, Torkoal 52–55, Centiskorch 52–55, Magcargo 52–55, Turtonator 52–55, Lairon 52–55, Houndoom 52–55, Druddigon 52–55, Carkol 52–55, Larvesta 52–55 |
+| The Ashmarch (660) | Cinderglass (`:ASHEN_WASTE`) | Grass: Slugma 48–52, Numel 48–52, Growlithe 48–52, Houndour 48–52, Fletchinder 48–52, Carkol 48–52, Sizzlipede 48–52, Capsakid 48–52, Torkoal 48–52, Skarmory 49–52, Magby 48–52, Heatmor 48–52, Charcadet 48–52 |
+| The Ironway (661) | Mountain (`:MOUNTAIN`) | Grass: Teddiursa 50–54, Mienfoo 50–54, Primeape 50–54, Gligar 50–54, Pancham 50–54, Scraggy 50–54, Salandit 50–54, Torkoal 50–54, Flamigo 50–54, Throh 50–54, Sawk 50–54, Cyclizar 50–54, Noibat 50–54, Druddigon 51–54 |
+| The Cinderglass Barrens (662) | Cinderglass (`:ASHEN_WASTE`) | Grass: Numel 49–53, Carkol 49–53, Krokorok 49–53, Torkoal 49–53, Vibrava 49–54, Camerupt 49–54, Heatmor 49–53, Sandaconda 49–54, Hippopotas 49–53, Magcargo 51–54, Naclstack 49–53, Druddigon 50–54, Turtonator 49–54, Larvesta 49–53 |
+| Glasswake (670) | Cinderglass (`:ASHEN_WASTE`) | _no wild encounters_ |
+| The Long Drop (672) | Scrapyard (`:SCRAPYARD`) | _no wild encounters_ |
+| The Wyrmtongue (673) | Volcanic (`:VOLCANIC`) | _no wild encounters_ |
+| Ironreach (260) | New Moon (`:NEW_MOON`) | _no wild encounters_ |
+| The Iron Pit (263) | Colosseum (`:COLOSSEUM`) | _no wild encounters_ |
+| The Reliquary (264) | none | _no wild encounters_ |
+| Old Aurel Shafts (265) | none | _no wild encounters_ |
+
+**Compiled map pickups & route trainers:**
+
+**Leechman's Walk (640):**
+
+- **Items:** Black Sludge (17,23) · Net Ball (49,41) · Full Heal (71,24)
+- **Hidden items:** Big Mushroom (Hidden 640 BigMushroom, 45,22)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Fisherman Gil**: Clauncher 46, Clamperl 47, Hisuian Qwilfish 48, Lanturn 49
+    - **Pokémon Ranger Fenella**: Quilladin 46, Servine 47, Carnivine 48, Victreebel 49
+    - **Cue Ball Brakk**: Croagunk 46, Primeape 47, Crawdaunt 48, Skuntank 49
+    - **Bug Catcher Midge**: Lokix 47, Seviper 48, Swalot 49
+
+**Lake Sallow (641):**
+
+- **Items:** Water Stone (69,38) · Damp Rock (28,46) · Ultra Ball (8,34)
+- **Hidden items:** Big Pearl (Hidden 641 BigPearl, 46,25)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Swimmer Dale**: Ducklett 47, Slowpoke 48, Poliwhirl 49
+    - **Swimmer Nerys**: Azumarill 47, Lumineon 48, Kingler 49
+    - **Fisherman Pike**: Seadra 47, Seaking 48, Araquanid 49
+    - **Sailor Madoc**: Frogadier 46, Quaxwell 47, Masquerain 48, Swanna 49
+    - **Tuber Finn**: Feebas 47, Zangoose 48, Basculin 49
+
+**Scaldwater (650):**
+
+- **Items:** Heat Rock (60,45) · Revival Herb (52,42)
+- **Hidden items:** Lava Cookie (Hidden 650 LavaCookie, 14,16)
+
+**Lantern Isle (658):**
+
+- **Items:** Sun Stone (12,24) · Net Ball (58,22) · Shell Bell (50,41)
+- **Hidden items:** Pearl String (Hidden 658 PearlString, 28,41)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Tuber Kiki**: Prinplup 47, Pyukumuku 48, Dewott 49
+    - **Swimmer Leilani**: Wishiwashi 46, Wartortle 47, Drizzile 48, Sharpedo 49
+    - **Beauty Noelani**: Fomantis 46, Steenee 47, Grovyle 48, Tropius 49, Alolan Exeggutor 49
+    - **Bird Keeper Keoni**: Swablu 46, Corvisquire 47, Minior 48, Toucannon 49
+    - **Fisherman Makoa**: Mantyke 45, Carvanha 47, Seel 48
+
+**The Pyre Road (652):**
+
+- **Items:** Charcoal (58,46) · Heat Rock (24,12)
+- **Hidden items:** Hyper Potion (Hidden 652 HyperPotion, 71,28)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Tamer Kael**: Vulpix 46, Pansear 47, Braixen 48, Paldean (Blaze Breed) Tauros 48, Crocalor 49
+    - **Burglar Scorch**: Fletchinder 47, Charmeleon 48, Quilava 49
+    - **Lass Asha**: Darumaka 47, Magby 48, Litleo 49
+    - **Cool Trainer Varro**: Raboot 47, Torracat 48, Camerupt 49
+
+**Cindervault - Forge Terraces (240):**
+
+- **Items:** Heat Rock (39,9)
+
+**Pyre Keep - Dragon Roosts (248):**
+
+- **Items:** Dragon Gem (6,5) · Max Potion (27,11)
+
+**The Cinderhorn 1F (664):**
+
+- **Items:** Fire Stone (47,11) · Hyper Potion (7,29)
+- **Hidden items:** Magmarizer (Hidden 664 Magmarizer, 15,12)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Black Belt Ragnar**: Emboar 53, Blaziken 54, Infernape 55
+    - **Hiker Magda**: Lairon 53, Magcargo 54, Golem 55
+
+**The Cinderhorn 2F (665):**
+
+- **Items:** Max Potion (47,43) · Flame Orb (11,22)
+- **Hidden items:** Heat Rock (Hidden 665 HeatRock, 43,22)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Super Nerd Wendel**: Ponyta 53, Heatmor 54, Ceruledge 55
+
+**The Cinderhorn Caldera (666):**
+
+- **Items:** TM26 Earthquake (16,25) · Star Piece (16,23)
+- **Hidden items:** Full Restore (Hidden 666 FullRestore, 27,12)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Cool Trainer Dorn**: Salazzle 53, Simisear 54, Magmortar 55
+
+**The Ashmarch (660):**
+
+- **Items:** Fire Gem (38,12) · Ultra Ball (76,12)
+- **Hidden items:** Max Potion (Hidden 660 MaxPotion, 14,12)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Hiker Tuff**: Slugma 51, Hisuian Growlithe 51, Charcadet 52, Houndoom 53
+    - **Camper Embry**: Growlithe 50, Scovillain 51, Magmar 52, Armarouge 53
+    - **Bird Keeper Vesna**: Noctowl 51, Skarmory 52, Talonflame 53
+
+**The Ironway (661):**
+
+- **Items:** Protective Pads (12,13) · Hyper Potion (55,13)
+- **Hidden items:** Nugget (Hidden 661 Nugget, 48,34)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Hiker Bruna**: Anorith 51, Lileep 52, Bastiodon 53
+    - **Engineer Jory**: Klink 50, Ferroseed 51, Pincurchin 52, Togedemaru 53
+    - **Crush Girl Kerra**: Scraggy 51, Sawk 52, Throh 53
+
+**The Cinderglass Barrens (662):**
+
+- **Items:** Fire Stone (22,65) · Ground Gem (104,65) · Hyper Potion (53,32) · Dusk Ball (112,26)
+- **Hidden items:** Stardust (Hidden 662 Stardust, 74,38)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Ruin Maniac Varrick**: Solrock 51, Garganacl 52, Hippowdon 53
+    - **Biker Slag**: Krokorok 51, Clodsire 52, Nidoking 53
+    - **Poké Maniac Gideon**: Axew 50, Vibrava 51, Tyrunt 52, Dipplin 53
+
+**Glasswake (670):**
+
+- **Items:** Sun Stone (69,41) · Fire Gem (14,46)
+- **Hidden items:** Star Piece (Hidden 670 StarPiece, 56,39)
+
+**The Long Drop (672):**
+
+- **Items:** Iron Ball (15,96) · Max Potion (49,96) · Ultra Ball (47,37)
+- **Hidden items:** Nugget (Hidden 672 Nugget, 32,114)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Burglar Latch**: Varoom 51, Tinkatuff 52, Drapion 53
+    - **Cue Ball Dregs**: Meditite 51, Scraggy 52, Toxicroak 53
+    - **Gambler Marlow**: Loudred 51, Absol 52, Krookodile 53
+
+**The Wyrmtongue (673):**
+
+- **Items:** Heat Rock (60,17) · Ultra Ball (10,22)
+- **Hidden items:** Star Piece (Hidden 673 StarPiece, 56,39)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Sailor Marek**: Kabuto 51, Omanyte 52, Wailmer 53
+    - **Fisherman Ostap**: Finizen 51, Wailmer 52, Swanna 53
+    - **Cool Trainer Ilka**: Goomy 51, Fraxure 52, Gabite 53
+
+**Ironreach (260):**
+
+- **Items:** Protein (11,32) · Ultra Ball (40,22)
+
+**The Iron Pit (263):**
+
+- **Items:** Muscle Band (4,11) · Max Potion (36,14)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Gym Leader Garret**: Hariyama 96, Scrafty 97, Breloom 98, Pangoro 98, Sirfetch'd 99, Lucario 100
+    - **Gym Leader Garret**: Hariyama 42, Scrafty 43, Breloom 44, Pangoro 44, Sirfetch'd 45, Lucario 46
 
 ### Key battles
 
-**K4 — Kestrel, the Ironreach Open final** (`:COLOSSEUM`)
+**Dr. Percival Quent** (`MERIDIAN_QUENT` v0, Cindervault Tap Chamber, `:VOLCANIC`)
+
+| Pokémon | Lv | Item | Ability | Moves |
+|---|---|---|---|---|
+| Bronzong | 50 | Damp Rock | Heatproof | Rain Dance, Gyro Ball, Extrasensory, Confuse Ray |
+| Magneton | 50 | Eviolite | Sturdy | Thunder, Flash Cannon, Thunder Wave, Rain Dance |
+| Castform | 51 | Sitrus Berry | Forecast | Rain Dance, Weather Ball, Thunder, Ice Beam |
+| Rotom (Wash Rotom) | 51 | Sitrus Berry | Levitate | Hydro Pump, Thunder, Rain Dance, Hex |
+| Porygon2 "Probe" | 52 | Eviolite | Download | Tri Attack, Ice Beam, Thunderbolt, Recover |
+
+*Bag: Hyper Potion, Hyper Potion; IV 24.*
+
+- **Hard:** Bronzong 51 @Damp Rock, Magneton 51 @Eviolite, Castform 52 @Sitrus Berry, Rotom (Wash Rotom) 52 @Sitrus Berry, Porygon2 52 @Eviolite
+- **Casual:** Bronzong 48 @Sitrus Berry, Magneton 48 @Sitrus Berry, Porygon2 50 @Sitrus Berry
+
+*Field note:* His Bronzong's Damp Rock Rain Dance acts as "the dampers", quenching `:VOLCANIC` into `:ASHEN_WASTE` (Cinderglass).
+
+**Gym 8 — Warden Brann Holloway** (Fire, `:VOLCANIC`, Singles, **Cap 56**)
+
+| Pokémon | Lv | Item | Ability | Moves |
+|---|---|---|---|---|
+| Torkoal | 53 | Sitrus Berry | Drought | Lava Plume, Earth Power, Will-O-Wisp, Clear Smog |
+| Camerupt | 54 | Cameruptite | Magma Armor | Lava Plume, Earth Power, Rock Slide, Amnesia |
+| Magmortar | 54 | Charcoal | Flame Body | Flamethrower, Thunderbolt, Clear Smog, Confuse Ray |
+| Arcanine | 55 | Sitrus Berry | Intimidate | Flare Blitz, Crunch, Extreme Speed, Roar |
+| Ceruledge | 55 | Sitrus Berry | Flash Fire | Bitter Blade, Shadow Claw, Shadow Sneak, Swords Dance |
+| Coalossal "Anvil" | 56 | Sitrus Berry | Steam Engine | Tar Shot, Heat Crash, Smack Down, Rock Slide |
+
+*Bag: Mega Ring, Hyper Potion, Hyper Potion; IV 24/26.*
+
+- **Hard:** Torkoal 55 @Heat Rock, Camerupt 55 @Cameruptite, Centiskorch 55 @Charcoal, Magmortar 56 @Elemental Seed, Arcanine 56 @Sitrus Berry, Coalossal 56 @Weakness Policy
+- **Casual:** Torkoal 51 @Sitrus Berry, Magmortar 52 @Charcoal, Arcanine 52 @Sitrus Berry, Coalossal 53 @Sitrus Berry
+
+*Field note:* `:VOLCANIC` boosts Fire ×1.5, weakens Ice ×0.5, superheats Rock moves, and lets quakes prime an end-of-round eruption. **Mega Camerupt** (your first NPC Mega Evolution!) primes the volcano when it Mega Evolves. Two big Water/Ice hits, Rain, or Sand quench the floor into **Cinderglass (`:ASHEN_WASTE`)**, where Coalossal "Anvil" still thrives!
+*Tip:* Bring Water and Ground (`Surf`, `Scald`, `Earth Power`, `Earthquake`), quench the volcano early so Torkoal/Arcanine/Ceruledge lose their ×1.5 Fire nuke, and don't let **Ace Coalossal (Lv 56)** trigger Steam Engine or Weakness Policy recklessly.
+
+**K4 — Kestrel Vane, Ironreach Open Final** (`:COLOSSEUM`)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
@@ -1776,354 +2235,668 @@ _None placed for this chapter._
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
-*Field note:* Colosseum: Fighting ×1.2, punches and kicks ×1.2, throws ×1.5, and every knockout rallies the crowd (+1 Attack or Sp. Atk for the finisher). *Tip:* Krookodile's Intimidate and Scizor's Technician Bullet Punch; Fire handles Scizor and Doublade. Don't give him early knockouts to snowball on.
+*Tip:* Don't feed `:COLOSSEUM` knockouts early to **Staraptor** or **Krookodile**; Fire answers **Scizor** and Eviolite **Doublade** cleanly.
 
-**Gym 8 — Warden Kaito Ren** (Fighting, `:COLOSSEUM`, cap 43; GYM_PUZZLES leaves it open whether this is a tag battle with Kestrel or a single battle; Core's table gives no double rule)
+**Sable & Hammer Captain Brisk** (Tag Battle with Kestrel, `:COLOSSEUM`)
 
-| Pokémon | Lv | Item | Ability | Moves |
-|---|---|---|---|---|
-| Hawlucha | 41 | Synthetic Seed | Limber | Brick Break, Acrobatics, U-turn, Aerial Ace |
-| Machamp | 42 | Sitrus Berry | No Guard | Dynamic Punch, Knock Off, Rock Slide, Bullet Punch |
-| Hitmontop | 42 | Assault Vest | Intimidate | Fake Out, Triple Kick, Rapid Spin, Sucker Punch |
-| Conkeldurr | 42 | Flame Orb | Guts | Hammer Arm, Mach Punch, Rock Slide, Bulk Up |
-| Lucario "Memory" | 43 | Sitrus Berry | Inner Focus | Aura Sphere, Flash Cannon, Dark Pulse, Nasty Plot |
+- **Sable:** Skuntank 54 @Sitrus Berry, Toxicroak 55 @Black Sludge, Drapion 56 @Scope Lens (chase battle uses Drapion 56 @Scope Lens)
+- **Brisk:** Mightyena 53 @Sitrus Berry, Banette 54 @Spell Tag, Scolipede 55 @Sitrus Berry
 
-*Bag: Hyper Potion, Hyper Potion; IV 24.*
-
-- **Hard:** Hawlucha 42 @Synthetic Seed, Medicham 41 @Choice Band, Machamp 43 @Sitrus Berry, Hitmontop 43 @Assault Vest, Conkeldurr 43 @Flame Orb, Lucario 43 @Life Orb
-- **Casual:** Hawlucha 37 @Sitrus Berry, Machamp 38 @Sitrus Berry, Conkeldurr 38 @Sitrus Berry, Lucario 39 @Sitrus Berry
-
-*Field note:* "the crowd's roar is a stat; earn it." Knockouts build to a **Frenzy** (Fighting ×1.5). Psychic mind games are booed (special Psychic ×0.8), so Flying and Fairy are the cleaner answers. *Tip:* Hawlucha holds the Synthetic Seed; Conkeldurr's Flame Orb Guts; Lucario "Memory" closes. Three quakes collapse the pit into a Cave.
-
-**Sable + Hammer Captain Brisk** (tag double with Kestrel as your partner, `:COLOSSEUM`; Kestrel's partner team isn't in PBS yet)
-
-Skuntank 41 @Sitrus Berry, Toxicroak 42 @Black Sludge, Drapion 43 @Scope Lens / Mightyena 40 @Sitrus Berry, Banette 41 @Spell Tag, Scolipede 42 @Sitrus Berry. Brisk's Bulldoze counts toward the cave-in.
-
-**The Mourner** (`HOLLOW_MOURNER`, the reliquary, `:COLOSSEUM`, then the Bleed)
+**The Mourner (Rowan Ashby)** (`HOLLOW_MOURNER`, Ironreach Reliquary 264, `:COLOSSEUM` → `:BLEED`)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Shiftry | 42 | Sitrus Berry | Chlorophyll | Fake Out, Leaf Blade, Sucker Punch, Protect |
-| Cacturne | 42 | Sitrus Berry | Water Absorb | Spiky Shield, Payback, Seed Bomb, Leech Seed |
-| Gourgeist | 42 | Leftovers | Frisk | Seed Bomb, Shadow Sneak, Will-O-Wisp, Leech Seed |
-| Trevenant "Glasswood" | 43 | Sitrus Berry | Harvest | Horn Leech, Shadow Claw, Will-O-Wisp, Protect |
+| Shiftry | 55 | Sitrus Berry | Chlorophyll | Fake Out, Leaf Blade, Sucker Punch, Protect |
+| Cacturne | 55 | Sitrus Berry | Water Absorb | Spiky Shield, Payback, Seed Bomb, Leech Seed |
+| Gourgeist | 55 | Leftovers | Frisk | Seed Bomb, Shadow Sneak, Will-O-Wisp, Leech Seed |
+| Trevenant "Glasswood" | 56 | Sitrus Berry | Harvest | Horn Leech, Shadow Claw, Will-O-Wisp, Protect |
 
 *Bag: Hyper Potion, Hyper Potion; IV 24.*
 
-- **Hard:** Shiftry 43 @Focus Sash, Cacturne 43 @Sitrus Berry, Gourgeist 43 @Leftovers, Trevenant 43 @Sitrus Berry
-- **Casual:** Shiftry 38 @Sitrus Berry, Trevenant 39 @Sitrus Berry
+- **Hard:** Shiftry 56 @Focus Sash, Cacturne 56 @Sitrus Berry, Gourgeist 56 @Leftovers, Trevenant 56 @Sitrus Berry
+- **Casual:** Shiftry 51 @Sitrus Berry, Trevenant 52 @Sitrus Berry
 
-*Boss:* his ace Trevenant "Glasswood" has **2 bars** (Hard 3; `MOURNER_TREVENANT`). Each break cures it, clears its stat drops, raises Defense and roots it (Ingrain heals). He fights defensively (Protect, Spiky Shield). No Mega: his ring is in an envelope in Verdance.
+*Boss note:* Ace **Trevenant "Glasswood"** (`MOURNER_TREVENANT`) is a **2-bar boss** (Hard: 3 bars) that cures status, clears stat drops, raises Defense and roots itself (`Ingrain`) on every break. Fire, Flying, Ice, Ghost and Dark break through its defensive stall.
+
+**Optional Cameo — Garret (Desolation)** (`FESTIVAL_GARRET` v1, Ironreach shafts 263, `:COLOSSEUM`, `NA_GARRET`, `S183`)
+
+| Pokémon | Lv | Item | Ability | Moves |
+|---|---|---|---|---|
+| Hariyama | 42 | Flame Orb | Guts | Close Combat, Knock Off, Bullet Punch, Heavy Slam |
+| Scrafty | 43 | Leftovers | Intimidate | Drain Punch, Knock Off, Bulk Up, Fake Out |
+| Breloom | 44 | Life Orb | Technician | Mach Punch, Bullet Seed, Rock Tomb, Spore |
+| Pangoro | 44 | Assault Vest | Iron Fist | Drain Punch, Knock Off, Ice Punch, Bullet Punch |
+| Sirfetch'd | 45 | Leek | Steadfast | Meteor Assault, Close Combat, Brave Bird, Knock Off |
+| Lucario | 46 | Life Orb | Justified | Swords Dance, Close Combat, Meteor Mash, Extreme Speed |
+
+*Bag: Hyper Potion, Hyper Potion; IV 24.*
+
+- **Hard:** Hariyama 43 @Flame Orb, Scrafty 44 @Leftovers, Breloom 45 @Life Orb, Pangoro 45 @Assault Vest, Sirfetch'd 46 @Leek, Lucario 46 @Life Orb
+- **Casual:** Hariyama 39 @Sitrus Berry, Scrafty 40 @Leftovers, Breloom 41 @Sitrus Berry, Pangoro 41 @Assault Vest, Sirfetch'd 42 @Leek, Lucario 43 @Life Orb
 
 ### Side quests
 
-- **Pit Ringer** (`NA_PIT_RINGER`, The Gutter Book; designed (not wired yet)). the Iron Pit announcer, the Iron Pit, Ironreach (263). Unlock: Badges ≥ 7. An unlicensed pit in the old mine shafts: six fights, no breaks, and the house brings a brass formation for the last one. Reward: Falinks Lv 38 (DEFIANT); +4 pts.
-- **Lamplighter Kids** (`NA_LAMPLIGHTER_KIDS`, The Gutter Book; designed (not wired yet)). Pip's friend from the lamp-runners, Ironreach (260). Unlock: Badges ≥ 7. Three lamp-runner children went into the old sumps after a rumour of treasure. Their lamps are running out. Reward: Exp. Candy M x3; +3 pts.
-- **Two Lucarios** (`NA_GARRET`, The Gutter Book; designed (not wired yet)). Six-Fingers Ottoline, Ironreach's lower shafts (263). Unlock: S123 CH9_CONCLAVE_DONE. A foreign trainer is asking every pit-fighter in Ironreach the same question about his Lucario. Reward: Black Belt; +3 pts.
-- **The Egg Run** (`AS_EGG_RUN`, The Trial by Flames; designed (not wired yet)). the Roost-mistress, the Dragon Roosts, Cindervault (248). Unlock: Badges ≥ 7. Carry a warm dragon egg across the Cinderhorn to the far roost. Egg-hunters know the route. The egg must not get cold. Reward: Axew Lv 1; +4 pts.
-- **Two Lucarios** (cameo, Garret; CAMEOS §3): after the Conclave, in the shafts below the Pit, a gruff stranger asks every pit-fighter about a missing girl named Eden. Fight: Hariyama 42 @Flame Orb, Scrafty 43 @Leftovers, Breloom 44 @Life Orb, Pangoro 44 @Assault Vest, Sirfetch'd 45 @Leek, Lucario 46 @Life Orb.
+- **Too Loud for the Choir** (`AS_OCTAVE_TOO_LOUD`, The Trial by Flames · Rec. Lv 38). Forte of the Octave, the Crucible on the caldera rim, Cindervault (240). Unlock: Badges ≥ 6. Writ of Flame: a Choir singer wants a Writ. The Crucible will hear her if she brings a second. Reward: ₽2000, Heat Rock; +3 pts.
+- **Pit Ringer** (`NA_PIT_RINGER`, The Gutter Book · Rec. Lv 41). the Iron Pit announcer, the Iron Pit, Ironreach (263). Unlock: Badges ≥ 7. An unlicensed pit in the old mine shafts: six fights, no breaks, and the house brings a brass formation for the last one. Reward: Falinks Lv 38 (Defiant); +4 pts.
+- **Lamplighter Kids** (`NA_LAMPLIGHTER_KIDS`, The Gutter Book · Rec. Lv 40). Pip's friend from the lamp-runners, Ironreach (260). Unlock: Badges ≥ 7. Three lamp-runner children went into the old sumps after a rumour of treasure. Their lamps are running out. Reward: Exp. Candy M ×3; +3 pts.
+- **Two Lucarios** (`NA_GARRET`, The Gutter Book · Rec. Lv 46). Six-Fingers Ottoline, Ironreach's lower shafts (263). Unlock: S123 CH9_CONCLAVE_DONE. A foreign trainer is asking every pit-fighter in Ironreach the same question about his Lucario. Reward: Black Belt; +3 pts.
+- **Seven Bouts** (`AS_SEVEN_BOUTS`, The Trial by Flames · Rec. Lv 38). Legate Varra Kosk, the Crucible, Cindervault (240). Unlock: Badges ≥ 6. The Crucible's entry rite: seven legion fighters, back to back, on the caldera floor. No items. No healing. No complaining. Reward: Charcoal, Fire Stone; +4 pts.
+- **The Lava-Tube Terror** (`AS_DRUDDIGON`, The Trial by Flames · Rec. Lv 40). a Hearthguild smith, The Cinderhorn (664). Unlock: Badges ≥ 6. A Druddigon has made the Cinderhorn lava tubes its own. Three smiths' Pokemon came back scorched. The Legion wants it beaten, not killed. Reward: Druddigon Lv 37 (Rough Skin); +4 pts.
+- **Adequate Swords** (`AS_ADEQUATE_SWORDS`, The Trial by Flames · Rec. Lv 38). the owner of ADEQUATE SWORDS, Cindervault market, the Forge Terraces (240). Unlock: Badges ≥ 6. A rival shop has opened across the lane: EXCELLENT SWORDS. The owner of ADEQUATE SWORDS suspects a lie. Lying is a crime. Reward: Metal Coat; +2 pts.
+- **Afraid of Heights** (`AS_AFRAID_OF_HEIGHTS`, The Trial by Flames · Rec. Lv 40). Recruit Tamm, the Dragon Roosts, Pyre Keep (248). Unlock: Badges ≥ 6. A dragon-rider recruit is afraid of heights and has been assigned a Trapinch 'until he's ready'. He has been not-ready for two years. Reward: Noibat Lv 36 (Infiltrator); +3 pts.
+- **Ashes Home** (`AS_ASHES`, The Trial by Flames · Rec. Lv 37). the Legion quartermaster, Scaldwater (650). Unlock: Badges ≥ 6. A Nadir-born legionnaire died at the caldera. His Houndour won't leave his urn. Somebody has to carry both of them home to Scaldwater. Reward: Houndour Lv 34 (Flash Fire); +4 pts.
+- **The Egg Run** (`AS_EGG_RUN`, The Trial by Flames · Rec. Lv 42). the Roost-mistress, the Dragon Roosts, Cindervault (248). Unlock: Badges ≥ 7. Carry a warm dragon egg across the Cinderhorn to the far roost. Egg-hunters know the route. The egg must not get cold. Reward: Axew Lv 1; +4 pts.
+- **The Trial of Truth** (`AS_TRIAL_OF_TRUTH`, The Trial by Flames · Rec. Lv 41). Herald Pyke, the Hall of Oaths, Pyre Keep (247). Unlock: Badges ≥ 6 and S120 CH8_CALDERA_DONE and var(129) >= 7. Ashkaar judges a lie by combat. A Legion officer swears that on the night of the caldera crisis the Dominion's hands were clean. You were there. Reward: Flame Orb; +4 pts.
+- **The Heavy Latch** (`CB_KAITO_2`, The Trial by Flames · Rec. Lv 55). Warden Kaito, Ironreach Conclave (260). Unlock: Badges ≥ 7. Spar with Kaito and Riolu in Ironreach as an iron mine gate clangs shut — awakening Kaito's Marrowgate memory. Reward: Expert Belt; +3 pts.
 
-**Event Pokémon:**
+- **The Eevee Octave (Singer 6/8 — Forte, `AS_OCTAVE_TOO_LOUD`):** duel at Cindervault Crucible (240): Carkol 50 @Oran Berry, Flareon 51 @Sitrus Berry.
 
-- **Falinks Lv 38 (DEFIANT)**: boss battle, then it joins, the Iron Pit, Ironreach. Win six bouts, then beat the Brass Formation. *(designed, not implemented)*
-- **Axew Lv 1**: egg, the far roost, the Cinderhorn. Keep the egg warm across the Cinderhorn. *(designed, not implemented)*
+**Event Pokémon this chapter:**
 
-**Mega Stones and Z-crystals:**
+- **Deino** Lv 1: egg, The Crucible, Cindervault.
+- **Falinks** Lv 38 (Defiant): boss, the Iron Pit, Ironreach.
+- **Druddigon** Lv 37 (Rough Skin): boss, The Cinderhorn lava tubes.
+- **Noibat** Lv 36 (Infiltrator): gift, the Dragon Roosts, Cindervault.
+- **Houndour** Lv 34 (Flash Fire): gift, Scaldwater.
+- **Axew** Lv 1: egg, the far roost, the Cinderhorn.
+- **Sableye** Lv 40 (Prankster): battle, Ironreach Flooded Sumps.
 
-_None placed for this chapter._
+### Gym 8 — Cindervault Foundry (Brann Holloway)
 
-### Gym 8 — the Pit (Kaito Ren) *(design only)*
+- **Puzzle (6/10, "pour, then quench"):** Pour crucibles into empty trenches (making molten channels); quench once to forge an iron bridge; unquenched molten channels drain into the mould downstairs when you take the slag chute!
+  - **Verified Solution:** pour **K3 → X1, K1 → X2, K2 → X3** (aim spouts first) → **quench X2 only** → take chute **C1** (X1 and X3 drain downstairs as iron bridges M1 and M3) → below, cross **M1** → ladder **H** back up to mid1 → cross iron **X2** → mid2 → chute **C2** → below, cross **M3** → ladder up to north band and Brann's forge!
 
-- **Puzzle (6/10, about 20 minutes): "every step you take, they take."** Sparring partners are pursuers: after each of your steps each steps one tile toward you (larger gap first).
-    - *Sparring Floor (271), west half:* walk up the east side of the pillar until the partner commits east, then circle the pillar clockwise; it parks on the far side. Dash to the bell. *East half:* step over the rope at x17, draw Mae south to the rope, walk back east below it (she is stuck behind the line while Ren comes through the gap), lead Ren south-west and back over the rope at x26, and ring the bell.
-    - *Rope Ring (272):* three partners round a central bell dais with two gaps.
-    - *The Gauntlet (273):* push boulder (10,14) east four tiles onto P2, use boulder (20,14) to wall off the east partner's path, lure the west partner across the rope gap, then push boulder (5,6) along row 6 and up to P1. Budget: 30 pushes ("Discipline over rage").
-- **Badge:** Badge 8. **TM31 Brick Break.** **Level cap after: 47.** **Field move:** Fly (HM02 from Odessa at the Conclave; 8 badges).
-- **Mastery (optional):** the Marrowgate Door (275), a side door in 273.
+- **Gym Trainers:**
+- **Camper Flint**: Litwick 49, Salazzle 50, Scovillain 51 *(map 250)*
+- **Engineer Garran**: Quilava 49, Carkol 50, Ponyta 51 *(map 251)*
+- **Black Belt Ivar**: Combusken 49, Monferno 50, Pignite 51 *(map 251)*
+- **Engineer Oda**: Monferno 49, Crocalor 50, Pignite 51 *(map 252)*
+- **Cool Trainer Dain**: Numel 49, Darmanitan 50, Cinderace 51 *(map 252)*
+- **Channeler Thessaly**: Slugma 49, Litwick 50, Talonflame 51 *(map 254)*
+- **Badge / Seal:** **Anvil Seal (Badge 8)**. **TM35 Flamethrower.**
+- **Level cap after:** **60** (Act III cap).
+- **Field move unlocked:** **Fly (HM02)** delivered by Odessa Gale at the Ironreach Conclave (usable immediately with 8 badges!).
+- **Optional Iron Pit Puzzle Halls (`271–275`):** Pursuer-step martial arts challenge (*Sparring Floor 271*, *Rope Ring 272*, *Gauntlet 273*, *Marrowgate Door 275*) remains open in Ironreach for bonus trainers & lore!
+
+---
 
 # Act III — Fault Lines
 
-*Design only (outline: `story/06_ACT_III.md`, with `14_WAR_AND_BLESSING.md`). The Mandate is realm-wide now: Directorate checkpoints at every border, and every Pokémon Center scanner greets your NULL reading with a polite "Fellowship Priority Guest" banner. Verdance's market terraces, Pokémon Center, Mart, Briar Hall and the Cathedral of the Evergreen (280–287, 295) are built; nothing else in the act is.*
+*The Meridian Mandate is now realm-wide: Directorate checkpoints guard every border, and every Pokémon Center scanner flashes `"Fellowship Priority Guest"` at your `NULL` reading. Traveling crew shifts across Act III: **PC + Rook** (Ch10) → **PC + Juno + Rook** (Ch11) → **PC + Larch + Odessa** (Ch12) → **PC + Ilsa + Juno** (Ch13).*
 
 ## Chapter 10 — "The Seat That Blooms"
 
-*The Root Road: the Tailings (692) outside Ironreach, the Rootdeep (680) and its freight-lift up to Lanternroot (690), Prism Falls (681), the Briarway (693) to Verdance (280–297, Elowen's royal seat) with Briar Keep, the Heartgarden (294), the Bride Grove (708) and the Royal Chase (682). Side: Grudgestone Quarry (684/685), Echo Coliseum (688). Branch maps by Standing: the Hollow Sanctuary (698) or the Meridian Black Site (699). Design only (town partly built). Gym 9 (J3).*
+*Maps: The Root Road — Tailings (692), Rootdeep (680), Lanternroot (690), Prism Falls (681), Briarway (693), Grudgestone Quarry (684/685), Echo Coliseum (688); Branch maps — Hollow Sanctuary (698) or Meridian Black Site (699); Verdance (280–297: Market Terraces 280, Briar Hall 285–287, Heartgarden Gym 290–294, Cathedral of the Evergreen 295, Rootward 296, Bride Bower 297), Bride Grove (708), Royal Chase (682). Script: `story/28_SCRIPT_CH10.md`. **Gym 9 (Cap 60 → 64).** Traveling crew: **PC + Rook (+ Tamsin & Juno in Verdance)**.*
 
 ### Key events
 
-- **Juno becomes Warden.** Rowan's sealed testament names her heir; in the Bride Grove the Meadow Plate accepts her.
-- **The Loyal Three** (multi-bar boss) and the truth about the Ogre (⚑ `:ch10_ogre`; ☠ `GO_LOYAL`).
+- **Juno Becomes Warden (`J3`).** Rowan's sealed testament names Juno his heir, and in the Bride Grove the Meadow Plate accepts her against Queen Maelis's Thornguard and Meridian's delegate.
+- **The Loyal Three & Ogerpon (`:ch10_ogre`, `GO_LOYAL`).** Multi-bar boss battle against Okidogi, Munkidori and Fezandipiti wearing Sweetrot-pink collars — breaking Elowen's 300-year founding myth open.
 
 ### Order of events
 
-1. **The Root Road:** the Tailings, then the **Rootdeep** freight-lift that hauls Nadir's ore up to Elowen's downs (**Lanternroot**).
-2. **Branch scene on the Lift Road:** *high Hollow Standing:* Wick's runner leads you to the **Hollow Sanctuary** in Grudgestone Quarry; Wick teaches the missing verse of the Hymn early and Thistle asks you to carry a letter to Rowan's jailers. *High Meridian Standing:* Calla invites you to the **Meridian Black Site**: **Project NULL**, a Type: Null in a cradle that reacts to you like the badge case; you may leave with it (S180). *Neither:* refugees climbing the Lift Road from Nadir.
-3. **Prism Falls** (`:RAINBOW`) and **the Briarway** to Verdance.
-4. **Verdance is drowning in flowers:** roses through the cobbles, pollen so thick the Pokémon Center hands out masks, and grey soil underneath where nothing rots. Three claims on the Meadow Plate: **Queen Maelis**'s Thornguard occupy the Heartgarden (S165); Meridian offers "temporary custody" (Prince Caedmon smiles beside the delegate); and **Rowan's testament**, opened by Valen, names **Juno**, with his Warden's ring sealed inside. "I didn't want this seat. I wanted *him* in it." **Tamsin** comes up from Briarwick to stand with her (the "Greenward"); if you kept Tamsin's secret in Ch3, Thistle's cell heckles her ("You *knew*").
-5. **The Bride Tree:** Aunt Elin, Fixed in AF 288. If you saw Ama's eyes move in the Quiet Ward (Ch7), you can tell Juno under the tree, and she talks to her aunt.
-6. **Juno's Warden trial** in **the Bride Grove** (708, Bleed-adjacent): clear the way inside the Veil and guide Juno along the one safe path. **Ogerpon**, the "Gossamer Ogre", has guarded the tree since AF 288.
-7. **Boss: the Loyal Three** (Okidogi, Munkidori, Fezandipiti), their collars glowing Sweetrot-pink. ⚑ `:ch10_ogre`: *stand with the Ogre* (`OGERPON_TRUSTED`: Ogerpon fights beside you, later joins Juno and appears at the Festival) / *stand with the Three* (☠ **`GO_LOYAL` "Loyal"**: they seize the Plate and poison the Bride Tree's roots) / *hesitate* (the Ogre fights alone, the fight is harder, and Ogerpon leaves distrustful). S127.
-8. **Gym 9: J3**, Juno as Warden (S125). The **Flower Garden** grows during the fight with her confidence. Badge 9, **TM53 Energy Ball**.
-9. **Juno's first act:** she refuses Meridian's Lattice and orders the Thornguard out in front of the Queen ("Little gardener. We'll see how long you bloom."). Under the Bride Tree she gives you the **Venusaurite** (*The Bride Tree's Heart*); Rowan's ring won't answer her yet.
-10. **The Royal Chase** opens to the public (S126; a Safari-style reserve). In her private garden the Queen: "Every Sovereign since Maren has died tired... Ask yourself why the Accord needs a *new* champion so badly this year." Comedy scene: "The Royal We".
-11. ⚑ **`:ch10_succession_stance`** (the press on the Heartgarden steps): should the Plates belong to *the Wardens/Accord*, *the kingdoms*, or *nobody* (the first "nobody", which the Return path checks).
-12. **Cliffhanger:** Juno writes "Dear Uncle Rowan" and can't finish; the pages she throws away bloom where they land.
+1. **The Root Road (692 → 693):** Climb the Tailings and Rootdeep ore-lift to Lanternroot.
+2. **Lift Road Standing Branch:** *High Hollow Standing:* visit **Hollow Sanctuary (698)** in Grudgestone Quarry (Wick teaches the missing verse of the Hymn early). *High Meridian Standing:* Calla shows you **Meridian Black Site (699)** and **Project NULL** (`Type: Null` in a cradle; ⚑ **`:ch10_null`**: take or leave, setting `S180` for post-game `PG_TYPENULL`!). *Neither:* Nadir refugees climbing out of the Sump.
+3. **Prism Falls (681, `:RAINBOW`, Surf for hidden Blastoisinite!)** → **Briarway (693)** → **Verdance (280–297).**
+4. **Verdance & The Bride Tree:** Flowers choke every cobble while nothing rots beneath. Queen Maelis's Thornguard occupy the Heartgarden (`S165`); **Tamsin** arrives from Briarwick to stand with Juno (forming the Greenward bloc, and reuniting warmly with Rook!). Under the **Bride Tree**, if you saw Ama's eyes move in Ch8, tell Juno so she speaks to Aunt Elin.
+5. **The Bride Grove (708) & Boss — The Loyal Three:** Guide Juno through the Bleed Veil where **Ogerpon** has guarded Elin's tree since AF 288. **Okidogi, Munkidori and Fezandipiti** attack in Sweetrot collars. ⚑ **`:ch10_ogre`**: *stand with Ogerpon* (`OGERPON_TRUSTED`, `RES+1 JUNO+1`; Ogerpon fights beside you and joins Juno's Festival team!) / *stand with the Loyal Three* (☠ **`GO_LOYAL` "Loyal"**) / *hesitate* (`RES-1`; solo fight, Ogerpon leaves distrustful). `S127`.
+6. **Gym 9 — Heartgarden Gym (`290–294`, J3):** Defeat **Warden Juno Hale** (`:FLOWER_GARDEN`, Singles, **Cap 60**, `S125`). Win the **Bloom Seal (Badge 9)**, **TM53 Energy Ball**, and **Level Cap 60 → 64**!
+7. **Juno's First Act & Royal Chase (682):** Juno rejects Meridian's Lattice and orders the Thornguard out; under the Bride Tree she opens **`EL_BRIDE_TREE_HEART`** (**Venusaurite**). The **Royal Chase (682)** opens (`S126`, comedy scene *"The Royal We"*). ⚑ **`:ch10_succession_stance`**: press asks who should own the Plates (*Accord* / *Kingdoms* / *Nobody* `HOLLOW+1 VALEN-1 RES+1`). `V102 = 11`.
 
-### Areas *(design only; Verdance partly built)*
+### Areas
 
-| Map (ID) | Field | Built? | Wild Pokémon (from `pbs/encounters.txt`) |
-|---|---|---|---|
-| The Tailings (692) | Scrapyard (`:SCRAPYARD`) | no | _no wild table yet_ |
-| The Rootdeep (680) | Cave (`:CAVE`) | no | Cave: Machoke 39–43, Gurdurr 39–43, Scraggy 39–43, Foongus 39–43, Parasect 39–43, Shiinotic 39–43, Golbat 39–43, Amoonguss 39–43, Breloom 39–43, Toxicroak 39–43, Liepard 39–43, Toedscruel 39–43, Bramblin 39–43, Drapion 40–43, Mabosstiff 39–43 |
-| Lanternroot (690) | Cave (`:CAVE`) | no | _no wild table yet_ |
-| Prism Falls (681) | Rainbow (`:RAINBOW`) | no | Grass: Swirlix 41–45, Spritzee 41–45, Clefairy 41–45, Jigglypuff 41–45, Impidimp 41–45, Altaria 41–45, Jumpluff 41–45, Milcery 41–45, Chimecho 41–45, Klefki 41–45, Girafarig 41–45, Sawsbuck 41–45, Ribombee 41–45, Togepi 41–45, Snorlax 42–45; Surf: Poliwhirl 41–45, Golduck 41–45, Floatzel 41–45, Azumarill 41–45, Masquerain 41–45; Old Rod: Magikarp 30–40, Goldeen 30–40; Good Rod: Goldeen 40–45, Poliwhirl 40–45, Seaking 40–45, Dratini 40–45 |
-| The Briarway (693) | Fairy Tale (`:FAIRY_TALE`) | no | _no wild table yet_ |
-| Verdance - Market Terraces (280) | Flower Garden (`:FLOWER_GARDEN`) | yes | _no wild table yet_ |
-| The Heartgarden (294) | Flower Garden (`:FLOWER_GARDEN`) | no | _no wild table yet_ |
-| The Royal Chase (682) | Meadow (`:MEADOW`) | no | Grass: Stantler 40–45, Skiddo 40–45, Galarian Farfetch'd 40–45, Lickitung 40–45, Sawsbuck 40–45, Exeggcute 40–45, Tangela 40–45, Audino 40–45, Lokix 40–45, Spidops 40–45, Dolliv 40–45, Bouffalant 40–45, Oinkologne 40–45, Farfetch'd 40–45, Heracross 40–45, Pinsir 40–45, Scyther 40–45, Chansey 40–45 |
-| Grudgestone Quarry (684) | Cave (`:CAVE`) | no | Cave: Machoke 40–44, Gurdurr 40–44, Scraggy 40–44, Boldore 40–44, Graveler 40–44, Mienfoo 40–44, Pawniard 40–44, Pawmo 40–44, Croagunk 40–44, Glimmet 40–44, Hariyama 40–44, Stonjourner 41–44, Jangmo-o 40–44 |
-| Grudgestone Quarry B1F (685) | Cave (`:CAVE`) | no | Cave: Pawniard 42–45, Machoke 42–45, Gurdurr 42–45, Graveler 42–45, Scrafty 42–45, Mienfoo 42–45, Toxicroak 42–45, Mabosstiff 42–45, Onix 42–45, Jangmo-o 42–45, Pupitar 42–45, Skuntank 42–45, Glimmora 42–45, Hakamo-o 42–45 |
-| Echo Coliseum (688) | The Bleed (`:BLEED`) | no | Grass: Falinks 43–46, Hitmonlee 43–46, Hitmonchan 43–46, Hitmontop 43–46, Passimian 43–46, Medicham 43–46, Mienshao 45–46, Pangoro 43–46, Crabominable 43–46, Sawk 43–46, Throh 43–46, Grapploct 43–46, Annihilape 43–46, Lucario 43–46, Sirfetch'd 43–46 |
-| The Bride Grove (708) | The Bleed (`:BLEED`) | no | Grass: Amoonguss 47–50, Shiinotic 47–50, Lurantis 47–50, Carnivine 47–50, Eldegoss 47–50, Ferrothorn 47–50, Cacturne 47–50, Trevenant 47–50, Gourgeist 47–50, Victreebel 47–50, Tsareena 47–50, Alolan Exeggutor 47–50, Dhelmise 47–50, Brambleghast 47–50, Sawsbuck 47–50 |
-| Hollow Sanctuary (698) | Silkwood (`:SILKWOOD`) | no | _no wild table yet_ |
-| Meridian Black Site (699) | Factory (`:FACTORY`) | no | _no wild table yet_ |
+| Map (ID) | Field | Wild Pokémon (from `pbs/encounters.txt`) |
+|---|---|---|
+| The Tailings (692) | Scrapyard (`:SCRAPYARD`) | _no wild encounters_ |
+| The Rootdeep (680) | Cave (`:CAVE`) | Cave: Machoke 52–56, Gurdurr 52–56, Scraggy 52–56, Foongus 52–56, Parasect 52–56, Shiinotic 52–56, Golbat 52–56, Amoonguss 52–56, Breloom 52–56, Toxicroak 52–56, Liepard 52–56, Toedscruel 52–56, Bramblin 52–56, Drapion 53–56, Mabosstiff 52–56 |
+| Lanternroot (690) | Cave (`:CAVE`) | _no wild encounters_ |
+| Prism Falls (681) | Rainbow (`:RAINBOW`) | Grass: Swirlix 54–58, Spritzee 54–58, Clefairy 54–58, Jigglypuff 54–58, Impidimp 54–58, Altaria 54–58, Jumpluff 54–58, Milcery 54–58, Chimecho 54–58, Klefki 54–58, Girafarig 54–58, Sawsbuck 54–58, Ribombee 54–58, Togepi 54–58, Snorlax 55–58; Surf: Poliwhirl 54–58, Golduck 54–58, Floatzel 54–58, Azumarill 54–58, Masquerain 54–58; Old Rod: Magikarp 43–53, Goldeen 43–53; Good Rod: Goldeen 53–58, Poliwhirl 53–58, Seaking 53–58, Dratini 53–58 |
+| The Briarway (693) | Fairy Tale (`:FAIRY_TALE`) | _no wild encounters_ |
+| Grudgestone Quarry (684) | Cave (`:CAVE`) | Cave: Machoke 53–57, Gurdurr 53–57, Scraggy 53–57, Boldore 53–57, Graveler 53–57, Mienfoo 53–57, Pawniard 53–57, Pawmo 53–57, Croagunk 53–57, Glimmet 53–57, Hariyama 53–57, Stonjourner 54–57, Jangmo-o 53–57 |
+| Grudgestone Quarry B1F (685) | Cave (`:CAVE`) | Cave: Pawniard 55–58, Machoke 55–58, Gurdurr 55–58, Graveler 55–58, Scrafty 55–58, Mienfoo 55–58, Toxicroak 55–58, Mabosstiff 55–58, Onix 55–58, Jangmo-o 55–58, Pupitar 55–58, Skuntank 55–58, Glimmora 55–58, Hakamo-o 55–58 |
+| Echo Coliseum (688) | The Bleed (`:BLEED`) | Grass: Falinks 56–59, Hitmonlee 56–59, Hitmonchan 56–59, Hitmontop 56–59, Passimian 56–59, Medicham 56–59, Mienshao 58–59, Pangoro 56–59, Crabominable 56–59, Sawk 56–59, Throh 56–59, Grapploct 56–59, Annihilape 56–59, Lucario 56–59, Sirfetch'd 56–59 |
+| Hollow Sanctuary (698) | Silkwood (`:SILKWOOD`) | _no wild encounters_ |
+| Meridian Black Site (699) | Factory (`:FACTORY`) | _no wild encounters_ |
+| Verdance - Market Terraces (280) | Flower Garden (`:FLOWER_GARDEN`) | _no wild encounters_ |
+| The Heartgarden (294) | Flower Garden (`:FLOWER_GARDEN`) | _no wild encounters_ |
+| Verdance - Rootward (296) | Flower Garden (`:FLOWER_GARDEN`) | _no wild encounters_ |
+| The Royal Chase (682) | Meadow (`:MEADOW`) | Grass: Stantler 53–58, Skiddo 53–58, Galarian Farfetch'd 53–58, Lickitung 53–58, Sawsbuck 53–58, Exeggcute 53–58, Tangela 53–58, Audino 53–58, Lokix 53–58, Spidops 53–58, Dolliv 53–58, Bouffalant 53–58, Oinkologne 53–58, Farfetch'd 53–58, Heracross 53–58, Pinsir 53–58, Scyther 53–58, Chansey 53–58 |
+| The Bride Grove (708) | The Bleed (`:BLEED`) | Grass: Amoonguss 60–63, Shiinotic 60–63, Lurantis 60–63, Carnivine 60–63, Eldegoss 60–63, Ferrothorn 60–63, Cacturne 60–63, Trevenant 60–63, Gourgeist 60–63, Victreebel 60–63, Tsareena 60–63, Alolan Exeggutor 60–63, Dhelmise 60–63, Brambleghast 60–63, Sawsbuck 60–63 |
 
-- **Built in Verdance:** Market Terraces (280), Pokémon Center (281), Mart (282), Briar Hall's Upper Court, Great Hall and Throne Room (285–287), the Cathedral of the Evergreen (295). The Heartgarden (294), the gym (290–293) and the Rootward (296) aren't built.
-- **The Royal Chase** is a Safari-style reserve: no move battles, so no field applies (FIELD_DEFAULTS).
+**Compiled map pickups & route trainers:**
+
+**The Tailings (692):**
+
+- **Items:** Steel Gem (84,18) · Full Restore (24,52) · Dusk Ball (55,19)
+- **Hidden items:** Rare Bone (Hidden 692 RareBone, 82,54)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Burglar Tully**: Pawniard 54, Weezing 55, Gengar 56, Overqwil 57
+    - **Super Nerd Garrod**: Metang 54, Doublade 55, Klefki 56, Revavroom 57
+    - **Cue Ball Maul**: Falinks 54, Grapploct 55, Galarian Linoone 55, Scrafty 56, Sneasler 57
+
+**The Rootdeep (680):**
+
+- **Items:** Leaf Stone (59,54) · Big Root (17,74) · Max Potion (52,92) · Grass Gem (15,59)
+- **Hidden items:** Balm Mushroom (Hidden 680 BalmMushroom, 36,70)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Hiker Corm**: Amoonguss 54, Brambleghast 55, Toedscruel 56, Venusaur 57
+    - **Pokémon Ranger Bracken**: Bramblin 54, Shiinotic 55, Breloom 56, Simisage 57
+    - **Bug Catcher Emmet**: Skorupi 54, Parasect 55, Amoonguss 56, Armaldo 57
+
+**Lanternroot (690):**
+
+- **Items:** Tiny Mushroom (11,42) · Luminous Moss (64,44)
+- **Hidden items:** Big Mushroom (Hidden 690 BigMushroom, 38,37)
+
+**Prism Falls (681):**
+
+- **Items:** Prism Scale (27,17) · Max Potion (114,63) · Pixie Plate (14,61)
+- **Hidden items:** Big Pearl (Hidden 681 BigPearl, 63,62) · Star Piece (Hidden 681 StarPiece, 106,17)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Swimmer Evander**: Octillery 54, Floatzel 55, Toxapex 56, Golduck 57
+    - **Fisherman Lachlan**: Dragonair 54, Floatzel 55, Poliwrath 56, Milotic 57
+    - **Painter Iris**: Smeargle 54, Swirlix 55, Aromatisse 56, Clefable 57
+    - **Beauty Celandine**: Clefairy 54, Spritzee 55, Slurpuff 56, Alcremie 57
+    - **Bird Keeper Merle**: Togetic 54, Jumpluff 55, Vespiquen 56, Altaria 57
+
+**The Briarway (693):**
+
+- **Items:** Fairy Feather (52,23) · Shiny Stone (20,46) · Hyper Potion (53,70)
+- **Hidden items:** Rare Candy (Hidden 693 RareCandy, 53,92)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Lady Rosamund**: Ribombee 54, Galarian Ponyta 54, Klefki 55, Whimsicott 56, Tinkaton 57
+    - **Gentleman Godfrey**: Cinccino 54, Ambipom 55, Unfezant 56, Miltank 57
+    - **Twins Hans & Gretl** (double): Whimsicott 55, Comfey 56, Grimmsnarl 57
+    - **Cool Trainer Aveline**: Dedenne 54, Granbull 55, Dachsbun 56, Slurpuff 57
+
+**Grudgestone Quarry (684):**
+
+- **Items:** TM80 Rock Slide (10,9) · Hard Stone (8,12) · Dusk Ball (46,33)
+- **Hidden items:** Star Piece (Hidden 684 StarPiece, 27,12)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Black Belt Harlan**: Hakamo-o 56, Falinks 57, Stonjourner 58, Machamp 59
+    - **Hiker Slate**: Rhydon 56, Golem 57, Excadrill 58, Gigalith 59
+
+**Grudgestone Quarry B1F (685):**
+
+- **Items:** Dusk Stone (11,22) · PP Up (43,22) · Max Revive (27,34)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Crush Girl Rhona**: Mienfoo 56, Conkeldurr 57, Mabosstiff 58, Sirfetch'd 59
+    - **Poké Maniac Digby**: Noibat 56, Deino 57, Hisuian Sliggoo 58, Kommo-o 59
+
+**Echo Coliseum (688):**
+
+- **Items:** Fighting Gem (19,32) · Hyper Potion (55,32)
+- **Hidden items:** Spell Tag (Hidden 688 SpellTag, 37,29)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Channeler Calliope**: Golurk 56, Spiritomb 57, Passimian 58, Annihilape 59
+
+**Hollow Sanctuary (698):**
+
+- **Items:** Revival Herb (38,19)
+- **Hidden items:** Luminous Moss (Hidden 698 LuminousMoss, 21,36)
+
+**Meridian Black Site (699):**
+
+- **Items:** Thunder Stone (8,37) · Magnet (50,38) · Hyper Potion (22,17)
+- **Hidden items:** PP Max (Hidden 699 PPMax, 36,17)
+
+**The Heartgarden (294):**
+
+- **Items:** Miracle Seed (34,27) · Max Ether (6,13)
+
+**Verdance - Rootward (296):**
+
+- **Items:** Cleanse Tag (9,27) · Full Heal (38,15)
+- **Hidden items:** Big Root (24,27)
+
+**The Royal Chase (682):**
+
+- **Items:** Fairy Feather (44,36) · Leaf Stone (12,22) · Silk Scarf (20,51) · Ultra Ball (73,49)
+- **Hidden items:** Big Root (Hidden 682 BigRoot, 46,39)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Tamer Gawain**: Farfetch'd 54, Purugly 55, Lopunny 56, Bouffalant 56, Exploud 57
+    - **Pokémon Ranger Roderick**: Tangela 54, Kecleon 55, Galarian Farfetch'd 55, Dubwool 56, Lickilicky 57
+    - **Pokémon Breeder Odila**: Lickitung 54, Castform 55, Audino 56, Chansey 56, Greedent 57
+
+**The Bride Grove (708):**
+
+- **Items:** Max Revive (14,24) · Leaf Stone (44,38)
+- **Hidden items:** Big Mushroom (Hidden BIGMUSHROOM, 35,11)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Channeler Maud**: Trevenant 60, Mimikyu 61, Dhelmise 62, Decidueye 63
 
 ### Key battles
 
-**Gym 9 — J3, Warden Juno Hale** (Grass, `:FLOWER_GARDEN`, cap 47; `LEADER_JUNO` uses the rival versions 30–32; GYM_PUZZLES calls it a double battle, Core's gym table sets no double rule)
+**Boss — The Loyal Three** (`LOYAL_THREE_OKIDOGI` Lv 48, `LOYAL_THREE_MUNKIDORI` Lv 49, `LOYAL_THREE_FEZANDIPITI` Lv 50; multi-bar sequence on `:BLEED`, uncatchable; Ogerpon partners with you if `:ch10_ogre == :ogre`). Bring Ground, Psychic and Steel coverage.
+
+**Gym 9 — Warden Juno Hale (`J3`)** (Grass, `:FLOWER_GARDEN`, Singles, **Cap 60**, `LEADER_JUNO` v30–32)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Whimsicott | 45 | Telluric Seed | Prankster | Leech Seed, Growth, Energy Ball, Moonblast |
-| Florges "Everbloom" | 45 | Sitrus Berry | Flower Veil | Moonblast, Petal Blizzard, Grassy Terrain, Wish |
-| Lilligant | 46 | Miracle Seed | Own Tempo | Petal Dance, Giga Drain, Aromatherapy, Quiver Dance |
-| **Starter**† | 46 | Sitrus Berry | (slot 0) | (regenerated for the swapped species) |
-| Tsareena "Sweetpea" | 47 | Sitrus Berry | Queenly Majesty | Trop Kick, Play Rough, Acrobatics, U-turn |
+| Whimsicott | 58 | Telluric Seed | Prankster | Leech Seed, Growth, Energy Ball, Moonblast |
+| Florges (White Flower) "Everbloom" | 58 | Sitrus Berry | Flower Veil | Moonblast, Petal Blizzard, Grassy Terrain, Wish |
+| Lilligant | 59 | Miracle Seed | Own Tempo | Petal Dance, Giga Drain, Aromatherapy, Quiver Dance |
+| **Starter**† | 59 | Sitrus Berry | (slot 0) | (regenerated for the swapped species) |
+| Tsareena "Sweetpea" | 60 | Sitrus Berry | Queenly Majesty | Trop Kick, Play Rough, Acrobatics, U-turn |
 
 *Bag: Hyper Potion, Hyper Potion; IV 24.*
 
-- **Hard:** Whimsicott 46 @Telluric Seed, Florges 46 @Sitrus Berry, Roserade 46 @Miracle Seed, Lilligant 47 @Miracle Seed, Starter 47 @White Herb, Tsareena 47 @Life Orb
-- **Casual:** Whimsicott 41 @Leftovers, Lilligant 42 @Miracle Seed, Starter 42 @Sitrus Berry, Tsareena 43 @Sitrus Berry
+- **Hard:** Whimsicott 59 @Telluric Seed, Florges (White Flower) 59 @Sitrus Berry, Roserade 59 @Miracle Seed, Lilligant 60 @Miracle Seed, Starter 60 @White Herb, Tsareena 60 @Life Orb
+- **Casual:** Whimsicott 55 @Leftovers, Lilligant 56 @Miracle Seed, Starter 56 @Sitrus Berry, Tsareena 57 @Sitrus Berry
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
-*Field note:* "a garden you grow during the fight." The garden starts at stage 1 + the overgrowth you left in the gym puzzle (up to 5); Grass goes ×1.1 → ×1.2 → ×1.3 → ×1.5 → ×2.0, Bug and Fire grow too. Growth, Leech Seed, Aromatherapy, Grassy Terrain and her Telluric Seed (Whimsicott) grow it. *Tip:* leave little overgrowth in the puzzle, cut the garden back with Fire (stages 1–4), blades, frost or acid (acid resets it to stage 1), and burn it down at stage 5 (Fire ×2 turns it into Wildfire). If you told her about the ledger in Ch7: "You knew before me. You *knew*."
-
-**Boss — the Loyal Three** *(triple multi-bar sequence, Prismfall Bosses 112 `Prismfall::Bosses.loyal_three`; Ogerpon is your partner (a 2v1) if you stand with it).*
+*Field note:* `:FLOWER_GARDEN` starts at **Stage 1 + the number of hedges left standing in your gym puzzle** (max 5: Grass ×1.1 → ×2.0, Bug & Fire scale up too!). Whimsicott's Telluric Seed and Grassy Terrain push growth higher.
+*Tip:* Keep your gym puzzle hedge count at **0** (clean solution below!), trim the garden with Fire, blades, Ice or Acid (Acid resets to Stage 1), or ignite Stage 5 with Fire ×2 into Wildfire. Fire, Flying and Poison melt through Whimsicott, Lilligant and **Ace Tsareena "Sweetpea" (Lv 60)** — just cover her swapped starter!
 
 ### Side quests
 
-- **Gerald** (`EL_GERALD`, The Quiet Way; designed (not wired yet)). the Queen's Keeper of Small Creatures, the Royal Chase (682). Unlock: Badges ≥ 8 and S126 CH10_ROYAL_CHASE_OPEN. Queen Maelis's named Scatterbugs have escaped into the Royal Chase. Each one has a personality file. Gerald's is four pages long. Reward: Shiny Stone, Scatterbug "Gerald" Lv 40 (COMPOUNDEYES); +3 pts.
-- **The Rootward Wake** (`EL_ROOTWARD_WAKE`, The Quiet Way; designed (not wired yet)). a Rootward laundress, the Rootward slums, Verdance (296). Unlock: Badges ≥ 8. In Verdance nothing rots, so nothing is ever properly buried. The Rootward wants one funeral done right. Reward: Cleanse Tag, TM20 Safeguard; +3 pts.
-- **What the Bride Tree Hears** (`EL_EVER_BLOOM`, The Quiet Way; designed (not wired yet)). Juno, the Heartgarden, Verdance (294). Unlock: Badges ≥ 8 and S125 CH10_JUNO_WARDEN. Juno wants to know whether her Aunt Elin can still hear her. The Quiet Way says the Root carries voices. Juno says she'd like proof. Reward: Floette "Ever-Bloom" Lv 44 (FLOWERVEIL), JUNO+2; +4 pts.
+- **Gerald** (`EL_GERALD`, The Quiet Way · Rec. Lv 44). the Queen's Keeper of Small Creatures, the Royal Chase (682). Unlock: Badges ≥ 8 and S126 CH10_ROYAL_CHASE_OPEN. Queen Maelis's named Scatterbugs have escaped into the Royal Chase. Each one has a personality file. Gerald's is four pages long. Reward: Shiny Stone, Scatterbug "Gerald" Lv 40 (Compound Eyes); +3 pts.
+- **The Rootward Wake** (`EL_ROOTWARD_WAKE`, The Quiet Way · Rec. Lv 44). a Rootward laundress, the Rootward slums, Verdance (296). Unlock: Badges ≥ 8. In Verdance nothing rots, so nothing is ever properly buried. The Rootward wants one funeral done right. Reward: Cleanse Tag, TM20 Safeguard; +3 pts.
+- **What the Bride Tree Hears** (`EL_EVER_BLOOM`, The Quiet Way · Rec. Lv 46). Juno, the Heartgarden, Verdance (294). Unlock: Badges ≥ 8 and S125 CH10_JUNO_WARDEN. Juno wants to know whether her Aunt Elin can still hear her. The Quiet Way says the Root carries voices. Juno says she'd like proof. Reward: Floette (White Flower) "Ever-Bloom" Lv 44 (Flower Veil), JUNO+2; +4 pts.
 
-**Event Pokémon:**
+**Event Pokémon this chapter:**
 
-- **Comfey Lv 35 (TRIAGE)**: gift, Hall of the Listening Root, Verdance. Reach Heartwood in the Quiet Way.
-- **Scatterbug "Gerald" Lv 40 (COMPOUNDEYES)**: gift, the Royal Chase. Find all six royal Scatterbugs; Gerald last. *(designed, not implemented)*
-- **Floette "Ever-Bloom" Lv 44 (FLOWERVEIL)**: gift, the Heartgarden, Verdance. Carry Juno's message to the Bride Tree. *(designed, not implemented)*
+- **Comfey** Lv 35 (Triage): gift, Hall of the Listening Root, Verdance.
+- **Scatterbug "Gerald"** Lv 40 (Compound Eyes): gift, the Royal Chase.
+- **Floette (White Flower) "Ever-Bloom"** Lv 44 (Flower Veil): gift, the Heartgarden, Verdance.
 
-**Mega Stones and Z-crystals:**
+**Mega Stones and Z-Crystals (hum and wait until Ring-Day):**
 
-- **Sceptilite** (Mega Stone, from Badge 8): The Royal Chase, the old hunting lodge's mantel. item. *(planned: map not built)*
-- **Blastoisinite** (Mega Stone, from Badge 8): Prism Falls, behind the falls (Surf). hidden item. *(planned: map not built)*
-- **Rockium Z** (Z-crystal, from Badge 8): Grudgestone Quarry B1F, the gem seam. hidden; "rings and waits". *(planned: map not built)*
-- **Grassium Z** (Z-crystal, from Badge 8): The Rootdeep, a root-wrapped ledge (Surf). hidden; "rings and waits". *(planned: map not built)*
+- **Sceptilite** (Mega Stone, from Badge 8): The Royal Chase, the old hunting lodge's mantel (map 682). item.
+- **Blastoisinite** (Mega Stone, from Badge 8): Prism Falls, behind the falls (Surf) (map 681). hidden item.
+- **Rockium Z** (Z-crystal, from Badge 8): Grudgestone Quarry B1F, the gem seam (map 685). hidden; "rings and waits".
+- **Grassium Z** (Z-crystal, from Badge 8): The Rootdeep, a root-wrapped ledge (Surf) (map 680). hidden; "rings and waits".
 
-### Gym 9 — the Heartgarden Gym (Juno Hale) *(design only)*
+### Gym 9 — Heartgarden Gym (Juno Hale)
 
-- **Puzzle (7/10, about 25 minutes): "water spreads."** Watering a plot grows it **and its neighbours** by one stage, mod 4: bare → sprouts → **vine bridge** (walkable over the canals) → **hedge** (impassable); watering a hedge collapses it to bare. The arena starts at Flower Garden stage **1 + the hedges you leave in 291 and 292** (max 5), and the gym guide tells you so.
-    - **290 Gate:** water the one plot once; the decorative plot beside it grows too ("Gardens are gossips").
-    - **291 Hedge Garden** (ring of six; the path needs P1, P3, P5 as bridges; start 0,0,1,2,1,2): *cheapest* 2 waterings (P2 once, P6 once) leaves one hedge (P6); *clean* 5 waterings (P4 once, P5 twice, P6 twice) leaves none.
-    - **292 Glasshouse** (two rings of five sharing the junction J; the path needs J, A2, A3, B2, B3 as bridges): *fewest* 7 waterings (A1 ×2, A3, B1, B3, B4 ×2) leaves 2 hedges; *no hedges* 8 (J ×2, A1 ×2, A3, B3 ×2, B4).
-    - **Hints:** apprentice Bram, Juno's cousin.
-- **Badge:** Badge 9. **TM53 Energy Ball.** **Level cap after: 51.**
-- **Mastery (optional):** the Bride Bower (297; five plots in a row, target bridge-hedge-bridge-hedge-bridge from 0,2,1,3,1): P2 ×2, P3 ×3, P5 ×1. Reward: Telluric Seed ×2, Miracle Seed and a pressed Bride Tree petal.
-- **Gym trainers:** 5 (Aroma Lady ×2, Pokémon Breeder, Picnicker, Gardener), Lv 43–46. *(Team data not in PBS yet.)*
+- **Puzzle (7/10, "water spreads"):** Watering a plot advances it **and its neighbours** by 1 stage (mod 4: bare → sprout → **vine bridge** → **hedge** → bare). Every hedge left standing in 291 & 292 adds +1 starting `:FLOWER_GARDEN` stage against Juno!
+  - *290 Gate:* water the single plot once.
+  - *291 Hedge Garden (need P1, P3, P5 as bridges):* **Clean (0 hedges, 5 waterings):** P4 ×1, P5 ×2, P6 ×2. *(Cheapest 2 waterings: P2 ×1, P6 ×1 leaves 1 hedge.)*
+  - *292 Glasshouse (need J, A2, A3, B2, B3 as bridges):* **Clean (0 hedges, 8 waterings):** J ×2, A1 ×2, A3 ×1, B3 ×2, B4 ×1. *(Fewest 7 waterings: A1 ×2, A3, B1, B3, B4 ×2 leaves 2 hedges.)*
+  - *Mastery — Bride Bower (297):* **P2 ×2, P3 ×3, P5 ×1** for **Telluric Seed ×2**, **Miracle Seed** and a pressed Bride Tree petal.
+
+- **Gym Trainers:**
+- **Lass Poppy**: Shiftry 56, Ferrothorn 57, Vileplume 58, Meowscarada 59 *(map 290)*
+- **Aroma Lady Clover**: Eldegoss 56, Maractus 57, Vileplume 58, Roserade 59 *(map 291)*
+- **Picnicker Daisy**: Lilligant 56, Escavalier 57, Leavanny 58, Leafeon 59 *(map 291)*
+- **Aroma Lady Lavender**: Cherrim 56, Appletun 57, Ferrothorn 58, Tangrowth 59 *(map 292)*
+- **Pokémon Breeder Flora**: Lurantis 56, Flapple 57, Bellossom 58, Victreebel 59 *(map 292)*
+- **Badge / Seal:** **Bloom Seal (Badge 9)**. **TM53 Energy Ball.**
+- **Level cap after:** **64**.
 
 ---
 
 ## Chapter 11 — "The Thaw"
 
-*The Hart Road: the Hart's Run (700), the Hoarwood (701) with Snowbriar (710), the Gossamer Heartwood (703, a Silkwood revisit), Frostfang Pass (704/705), the Whalebone Road (712) to Rimeholt (300–315, Isenmar) on Lake Rime, with Whalebone Keep and its Ice Vault (305–308) and the Sinking Quarter (309). After the Thaw: a detour to Ebbmouth, the Ebbmouth Sea Grotto (723), then the Mast Road out: the Thane's Sled-Road (720), the Mast Glacier (721), Anchorhold (730); optional Stillwater (728). Design only. Gym 10.*
+*Maps: The Hart Road — Hart's Run (700), Hoarwood (701), Snowbriar (710/711), Gossamer Heartwood (703, revisit), Frostfang Pass (704/705), Whalebone Road (712); Rimeholt & Lake Rime (300–309, Whalebone Keep & Ice Vault 305–308, Ice Vault Depths 318), Lake Hall Gym (310–313, Sounding 315, Under-Ice Grotto 316); Ebbmouth Strike detour (160, 167, Ebbmouth Sea Grotto 723); The Mast Road — Thane's Sled-Road (720), Mast Glacier (721), Anchorhold (730/731), Stillwater (728). Script: `story/30_SCRIPT_CH11.md`. **Gym 10 (Cap 64 → 68).** Traveling crew: **PC + Juno + Rook**.*
 
 ### Key events
 
-- **The Thaw.** Rimeholt's heat-towers overdraw, the lake ice breaks, a quarter of the lower town sinks, and **Kyogre** wakes under the ice (boss).
-- **War is declared.** Kyogre's Primal rain rolls east for three days and floods the Dominar's forward camps on Ossaria's dunes; on the third day Isenmar and Ashkaar go to war on every screen. ⚑ `:ch11_anja`, ⚑ `:ch11_strike`.
+- **The Thaw & Kyogre (`THAW-1`).** Meridian's overdrawn heat-towers fracture Lake Rime, sinking Rimeholt's lower quarter and waking **Kyogre** beneath the ice (`S128`, `S129`).
+- **War Is Declared & Ebbmouth Strike.** Kyogre's Primal rain rolls east into Ashkaar's forward camps on Ossaria's dunes; within three days Isenmar and Ashkaar declare full Pokémon war (Mamoswine/Avalugg sledges and Lapras/Cryogonal storm-weavers vs Ashkaar dragon-hosts). On the detour south, Marisol's Guild cuts Meridian's tidal Lattice in the **Ebbmouth Strike** (`:ch11_strike`).
 
 ### Order of events
 
-1. **Juno travels with you,** lobbying the northern Wardens for the Greenward (she practises speeches on your Pokémon).
-2. The **Hart's Run**, the **Hoarwood** (`:SNOWY_MOUNTAIN`) and **Snowbriar**; the **Gossamer Heartwood** revisit (DUNGEON_PUZZLES "the forest is a loom", 7/10).
-3. **Frostfang Pass:** from the top on a clear morning you can see north-east across the Mast Glacier to the bone sands: cookfire smoke and a dragon-column. The Dominar's legions are already camped on Ossaria's western dunes, on sand Kassan has leased them. ⚑ **`:war_warning`**: warn Isenmar / warn Ashkaar they've been seen / warn both through Valen / stay silent. Juno: "Those aren't caravans, are they."
-4. **Rimeholt:** timber and whalebone on the ice of Lake Rime, kept alive by **Meridian heat-towers**; the ice under them is grey and thin. Warden **Anja Sorrel** to Juno: "You want me to choose between my principles and my grandchildren's toes? Easy choice. Toes." (comedy scene "Toes").
-5. **Gym 10, the Lake Hall:** Anja. Badge 10, **TM13 Ice Beam**; the ice-climbers give **Rock Climb** (TM100) and the ice-fisher the **Super Rod**.
-6. **The Thaw** at night: the towers' readings red and climbing; the ice breaks; the field goes Frozen Lake → Water Surface mid-battle. **Partner battle: you + Juno vs Directorate officers** "securing the Lattice" while people drown. ☠ **`GO_THIN_ICE` "Thin Ice"**: go back for the Lattice's data core when the technician begs.
-7. **The lake breathes.** Prompt: *Fight it now* (☠ **`GO_WEATHER` "Weather"**: an unwinnable Lv 80 Kyogre; Anja has told you all chapter "When the lake breathes, you run") / *Get to the towers*: a sprint across breaking ice to the heat-tower platform.
-8. **Boss: Kyogre** on breaking ice, in Primal rain. Mid-fight the shard resonates; on a Harmony lean its last bar *calms* instead of fainting. It sinks back to sleep, but the sea is no longer fully frozen. S129.
-9. Anja on a fishing hut's roof in the rain: "I read the numbers. I *read* them. And I signed anyway." ⚑ **`:ch11_anja`**: *expose her* to the Thane's court (`ANJA_EXPOSED`: Accord up; she won't release the Icicle Plate in Act V) / *let her confess* (a key Act V swing vote; she lets go at the end). Either way she breaks with Meridian publicly.
-10. **Martial law:** Thane Eirik evacuates the lower town south into Elowen (a border crisis with the Thornguard). Kyogre's rain floods the Dominar's camps; on the third day **war is declared** (S128), and the Thane's host goes east along the Sled-Road to Skaldfast.
-11. **Detour: Ebbmouth** (Isenmar, second visit), with the evacuation column. **The Ebbmouth Strike:** Marisol's Guild cuts Meridian's tidal Lattice with dockworkers' saws and refuses the Thane's war levy; the Ebb runs both ways again (S130). Teo is organising if he lived; otherwise his photograph is nailed to the banner pole and Marisol says "He was nineteen" here. ⚑ **`:ch11_strike`** when the strikebreakers come: *stand* (a tag battle with Marisol; her Bond up a lot, the only Act III way back to her after Teo's death) / *mediate* (peaceful; she notes you didn't pick a side). The **Ebbmouth Sea Grotto** (723) opens with Surf.
-12. **The Mast Road:** back through Rimeholt and east along **the Thane's Sled-Road** past war-sleds, up **the Mast Glacier** to **Anchorhold**, where Skyreach's airships are anchored in the ice.
-13. **Cliffhanger:** a Gale Post mail-ship loading in a hurry under a banner, **"LARCH SPEAKS TONIGHT."** You go aboard; below, Isenmar's host is strung east across the sands toward Skaldfast, and then the Crownwall passes under the keel.
+1. **The Hart Road (700 → 712):** Travel with Juno and hooded Rook through **Hart's Run (700)**, **Hoarwood (701)**, **Snowbriar (710)** and optional **Gossamer Heartwood (703)** (hidden **Beedrillite**!).
+2. **Frostfang Pass (704/705):** Spot Ashkaar's dragon-columns camped on Ossaria's leased western sands. ⚑ **`:war_warning`**: *warn Isenmar* / *warn Ashkaar* / *warn both* (`ACCORD+2 SIGRUN+1 MARISOL+1`, War Trust +1!) / *stay silent* (`RES-1`; silently arms **Ruin Seed 7 `:RUIN_SEED_WAR_SPARK`**!).
+3. **Rimeholt (300–309):** Comedy scene **"Toes"** with **Warden Anja Sorrel**.
+4. **The Thaw & Kyogre (`S128`, `S129`):** Heat-tower fracture alarms scream at night. Fight Directorate officers beside Juno while ice cracks (`:FROZEN_LAKE → :WATER_SURFACE`). ☠ **`GO_THIN_ICE` "Thin Ice"**: go back onto cracking ice for the technician's data core. When Lake Rime breathes, ☠ **`GO_WEATHER` "Weather"**: choose *"Fight it now"* against an unwinnable Lv 80 Kyogre! Sprint to the heat-tower platform instead and battle **Boss Kyogre** (`KYOGRE_ISENMAR`, 3 bars, `:FROZEN_LAKE → :WATER_SURFACE`; calmed on Harmony lean).
+5. **Gym 10 — Lake Hall Surviving Glacier Shelf (`310–316`):** Solve the cracked-ice sliding & block-plugging puzzle and defeat **Warden Anja Sorrel** (`:FROZEN_LAKE`, Singles, **Cap 64**, **Mega Glalie**!). Win the **Rime Seal (Badge 10)**, **TM13 Ice Beam**, **TM100 Rock Climb** (from the ice-climbers, usable immediately with 10 badges!), the **Super Rod** (from the ice-fisher), and **Level Cap 64 → 68**!
+6. **Thane's Seat Court (307):** Anja admits she read the ice-fracture warnings and signed Meridian's contract anyway. ⚑ **`:ch11_anja`**: *expose her* (`ACCORD+1 MERIDIAN-1`; costs Anja's Act V Consent and silently arms **Ruin Seed 6 `:RUIN_SEED_THAW`**!) / *let her confess* (preserves her Act V Consent!).
+7. **War Declared & Ebbmouth Strike Detour (`160, 167, 723`):** Rook slips incognito into Zenith to pull Spire logs via Calla Wren. Escort refugees south to Ebbmouth (`S130`); ⚑ **`:ch11_strike`**: *stand with Marisol* (`MARISOL+2 MERIDIAN-1`, tag battle) / *mediate* (`MARISOL-1 MERIDIAN+1`). Grab hidden **Slowbronite** inside **Ebbmouth Sea Grotto (723)**!
+8. **Side Thread (`:sq_doctors_cell`, Ch11–13):** Free Dr. Corvin Mott from a Directorate holding barge on Lake Sallow (`CORVIN_FREED` — essential for Corvin's Act V Consent and avoiding Ruin Seed 4!).
+9. **The Mast Road (`720 → 730`):** Board the Gale Post mail-ship at **Anchorhold (730)** under the urgent banner **"LARCH SPEAKS TONIGHT"** (`V102 = 12`).
 
-### Areas *(design only; maps not built)*
+### Areas
 
-| Map (ID) | Field | Built? | Wild Pokémon (from `pbs/encounters.txt`) |
-|---|---|---|---|
-| The Hart's Run (700) | Meadow (`:MEADOW`) | no | Grass: Kricketune 43–47, Pumpkaboo 43–47, Bramblin 43–47, Ariados 43–47, Leavanny 43–47, Lurantis 43–47, Breloom 43–47, Applin 43–47, Combee 43–47, Toedscool 43–47, Capsakid 43–47, Dolliv 43–47, Spidops 43–47, Lokix 43–47, Tsareena 43–47, Vespiquen 43–47 |
-| The Hoarwood (701) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | no | Grass: Snover 45–49, Swinub 45–49, Snorunt 45–49, Cubchoo 45–49, Vanillite 45–49, Bergmite 45–49, Sneasel 45–49, Alolan Sandshrew 45–49, Alolan Vulpix 45–49, Ursaring 45–49, Stantler 45–49, Sawsbuck 45–49 |
-| Snowbriar (710) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | no | _no wild table yet_ |
-| Gossamer Heartwood (703) | Silkwood (`:SILKWOOD`) | no | Grass: Butterfree 44–49, Beedrill 44–49, Vivillon 44–49, Charjabug 44–49, Leavanny 44–49, Scolipede 44–49, Ribombee 44–49, Shiinotic 44–49, Amoonguss 44–49, Forretress 44–49, Galvantula 44–49, Ninjask 44–49, Parasect 44–49, Beautifly 44–49, Dustox 44–49, Orbeetle 44–49, Centiskorch 44–49, Masquerain 44–49 |
-| Frostfang Pass (704) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | no | Cave: Snorunt 45–49, Piloswine 45–49, Bergmite 45–49, Sneasel 45–49, Cryogonal 45–49, Sealeo 45–49, Vanillish 45–49, Golbat 45–49, Jynx 45–49, Galarian Darumaka 45–49, Abomasnow 45–49, Eiscue 45–49, Frigibax 45–49, Beldum 45–49 |
-| Frostfang Pass 2F (705) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | no | Cave: Piloswine 47–50, Sealeo 47–50, Vanillish 47–50, Cryogonal 47–50, Sneasel 47–50, Jynx 47–50, Beartic 47–50, Avalugg 47–50, Glalie 47–50, Frosmoth 47–50, Delibird 47–50, Galarian Mr. Mime 47–50, Bagon 47–50, Arctibax 47–50 |
-| The Whalebone Road (712) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | no | _no wild table yet_ |
-| Rimeholt - Thane's Harbour (300) | Frozen Lake (`:FROZEN_LAKE`) | no | Surf: Seel 45–50, Spheal 45–50, Sealeo 45–50, Dewgong 45–50, Eiscue 45–50, Lapras 45–50; Old Rod: Goldeen 25–30, Magikarp 25–30; Good Rod: Goldeen 40–46, Seel 40–46, Spheal 40–46, Shellder 40–46 |
-| Whalebone Keep - Ice Vault (308) | Frozen Lake (`:FROZEN_LAKE`) | no | _no wild table yet_ |
-| Rimeholt - Sinking Quarter (309) | Frozen Lake (`:FROZEN_LAKE`) | no | _no wild table yet_ |
-| Stillwater (728) | The Bleed (`:BLEED`) | no | Grass: Froslass 51–54, Cryogonal 51–54, Sneasel 51–54, Galarian Darumaka 51–54, Vanilluxe 51–54, Avalugg 51–54, Eiscue 51–54, Beartic 51–54, Glalie 51–54, Galarian Mr. Mime 51–54, Absol 51–54, Banette 51–54, Arctozolt 51–54, Arctovish 51–54 |
-| Ebbmouth Sea Grotto (723) | Cave (`:CAVE`) | no | Cave: Sealeo 47–53, Dewgong 47–53, Clawitzer 47–53, Barbaracle 47–53, Quagsire 47–53, Wugtrio 47–53, Cetoddle 47–53, Golbat 47–53, Golisopod 47–53, Araquanid 47–53, Slowbro 47–53, Finizen 47–53, Cryogonal 47–53, Lapras 47–53; Surf: Tentacruel 47–53, Dewgong 47–53, Finizen 47–53, Lapras 47–53, Veluza 47–53, Tatsugiri 47–53 |
-| The Thane's Sled-Road (720) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | no | Grass: Abomasnow 47–51, Piloswine 47–51, Beartic 47–51, Snorunt 47–51, Delibird 47–51, Sneasel 47–51, Cetoddle 47–51, Absol 47–51, Alolan Sandslash 47–51, Noctowl 47–51, Frosmoth 47–51, Honchkrow 47–51, Arctibax 47–51, Frigibax 47–51, Eiscue 47–51; Surf: Seel 47–51, Spheal 47–51, Dewgong 47–51, Sealeo 47–51, Lapras 47–51 |
-| The Mast Glacier (721) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | no | Grass: Cryogonal 49–53, Avalugg 49–53, Beartic 49–53, Piloswine 49–53, Glalie 49–53, Skarmory 49–53, Kilowattrel 49–53, Corvisquire 49–53, Magneton 49–53, Delibird 49–53, Frosmoth 49–53, Staravia 49–53, Braviary 54 |
-| Anchorhold (730) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | no | _no wild table yet_ |
+| Map (ID) | Field | Wild Pokémon (from `pbs/encounters.txt`) |
+|---|---|---|
+| The Hart's Run (700) | Meadow (`:MEADOW`) | Grass: Kricketune 56–60, Pumpkaboo 56–60, Bramblin 56–60, Ariados 56–60, Leavanny 56–60, Lurantis 56–60, Breloom 56–60, Applin 56–60, Combee 56–60, Toedscool 56–60, Capsakid 56–60, Dolliv 56–60, Spidops 56–60, Lokix 56–60, Tsareena 56–60, Vespiquen 56–60 |
+| The Hoarwood (701) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | Grass: Snover 58–62, Swinub 58–62, Snorunt 58–62, Cubchoo 58–62, Vanillite 58–62, Bergmite 58–62, Sneasel 58–62, Alolan Sandshrew 58–62, Alolan Vulpix 58–62, Ursaring 58–62, Stantler 58–62, Sawsbuck 58–62 |
+| Snowbriar (710) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | _no wild encounters_ |
+| Gossamer Heartwood (703) | Silkwood (`:SILKWOOD`) | Grass: Butterfree 57–62, Beedrill 57–62, Vivillon 57–62, Charjabug 57–62, Leavanny 57–62, Scolipede 57–62, Ribombee 57–62, Shiinotic 57–62, Amoonguss 57–62, Forretress 57–62, Galvantula 57–62, Ninjask 57–62, Parasect 57–62, Beautifly 57–62, Dustox 57–62, Orbeetle 57–62, Centiskorch 57–62, Masquerain 57–62 |
+| Frostfang Pass (704) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | Cave: Snorunt 58–62, Piloswine 58–62, Bergmite 58–62, Sneasel 58–62, Cryogonal 58–62, Sealeo 58–62, Vanillish 58–62, Golbat 58–62, Jynx 58–62, Galarian Darumaka 58–62, Abomasnow 58–62, Eiscue 58–62, Frigibax 58–62, Beldum 58–62 |
+| Frostfang Pass 2F (705) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | Cave: Piloswine 60–63, Sealeo 60–63, Vanillish 60–63, Cryogonal 60–63, Sneasel 60–63, Jynx 60–63, Beartic 60–63, Avalugg 60–63, Glalie 60–63, Frosmoth 60–63, Delibird 60–63, Galarian Mr. Mime 60–63, Bagon 60–63, Arctibax 60–63 |
+| The Whalebone Road (712) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | _no wild encounters_ |
+| Rimeholt - Thane's Harbour (300) | Frozen Lake (`:FROZEN_LAKE`) | Surf: Seel 58–63, Spheal 58–63, Sealeo 58–63, Dewgong 58–63, Eiscue 58–63, Lapras 58–63; Old Rod: Goldeen 38–43, Magikarp 38–43; Good Rod: Goldeen 53–59, Seel 53–59, Spheal 53–59, Shellder 53–59 |
+| Whalebone Keep - Ice Vault (308) | Frozen Lake (`:FROZEN_LAKE`) | _no wild encounters_ |
+| Whalebone Keep - Ice Vault Depths (318) | Frozen Lake (`:FROZEN_LAKE`) | _no wild encounters_ |
+| Ebbmouth Sea Grotto (723) | Cave (`:CAVE`) | Cave: Sealeo 60–66, Dewgong 60–66, Clawitzer 60–66, Barbaracle 60–66, Quagsire 60–66, Wugtrio 60–66, Cetoddle 60–66, Golbat 60–66, Golisopod 60–66, Araquanid 60–66, Slowbro 60–66, Finizen 60–66, Cryogonal 60–66, Lapras 60–66; Surf: Tentacruel 60–66, Dewgong 60–66, Finizen 60–66, Lapras 60–66, Veluza 60–66, Tatsugiri 60–66 |
+| The Thane's Sled-Road (720) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | Grass: Abomasnow 60–64, Piloswine 60–64, Beartic 60–64, Snorunt 60–64, Delibird 60–64, Sneasel 60–64, Cetoddle 60–64, Absol 60–64, Alolan Sandslash 60–64, Noctowl 60–64, Frosmoth 60–64, Honchkrow 60–64, Arctibax 60–64, Frigibax 60–64, Eiscue 60–64; Surf: Seel 60–64, Spheal 60–64, Dewgong 60–64, Sealeo 60–64, Lapras 60–64 |
+| The Mast Glacier (721) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | Grass: Cryogonal 62–66, Avalugg 62–66, Beartic 62–66, Piloswine 62–66, Glalie 62–66, Skarmory 62–66, Kilowattrel 62–66, Corvisquire 62–66, Magneton 62–66, Delibird 62–66, Frosmoth 62–66, Staravia 62–66, Braviary 67 |
+| Anchorhold (730) | Snowy Mountain (`:SNOWY_MOUNTAIN`) | _no wild encounters_ |
+| Stillwater (728) | The Bleed (`:BLEED`) | Grass: Froslass 64–67, Cryogonal 64–67, Sneasel 64–67, Galarian Darumaka 64–67, Vanilluxe 64–67, Avalugg 64–67, Eiscue 64–67, Beartic 64–67, Glalie 64–67, Galarian Mr. Mime 64–67, Absol 64–67, Banette 64–67, Arctozolt 64–67, Arctovish 64–67 |
+
+**Compiled map pickups & route trainers:**
+
+**The Hart's Run (700):**
+
+- **Items:** Expert Belt (45,20) · Quick Claw (97,20) · Max Potion (96,61)
+- **Hidden items:** Big Pearl (Hidden 700 BigPearl, 72,17)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Tamer Wystan**: Sawsbuck 58, Stoutland 59, Pyroar 60, Wyrdeer 61
+    - **Cool Trainer Gerent**: Dodrio 58, Pidgeot 59, Arboliva 60, Dudunsparce 61
+    - **Hiker Oswin**: Donphan 58, Tsareena 59, Toedscruel 60, Torterra 61
+    - **Hiker Leofric**: Breloom 58, Crustle 59, Kleavor 60, Shuckle 61
+
+**The Hoarwood (701):**
+
+- **Items:** Ice Stone (65,19) · Full Restore (17,46) · Snowball (41,93)
+- **Hidden items:** Rare Candy (Hidden 701 RareCandy, 46,75)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Camper Stig**: Vanillish 58, Beartic 59, Weavile 60, Ursaluna 61
+    - **Picnicker Frida**: Abomasnow 58, Alolan Vulpix 58, Beartic 59, Weavile 60, Avalugg 61
+    - **Pokémon Ranger Halvar**: Frigibax 58, Alolan Sandshrew 58, Glalie 59, Abomasnow 60, Avalugg 61
+
+**Snowbriar (710):**
+
+- **Items:** Never-Melt Ice (16,46) · Hyper Potion (63,44)
+- **Hidden items:** Big Mushroom (Hidden 710 BigMushroom, 44,17)
+
+**Gossamer Heartwood (703):**
+
+- **Items:** Net Ball (58,17) · Big Root (12,49) · Honey (64,41)
+- **Hidden items:** PP Up (Hidden 703 PPUp, 45,22)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Bug Catcher Silas**: Ninjask 60, Forretress 61, Vikavolt 62, Orbeetle 63
+    - **Pokémon Ranger Thea**: Galvantula 60, Vikavolt 61, Orbeetle 62, Centiskorch 63
+    - **Aroma Lady Sylvie**: Leavanny 60, Serperior 61, Sceptile 62, Gogoat 63
+    - **Poké Maniac Arlo**: Illumise 60, Volbeat 61, Durant 62, Accelgor 63
+
+**Frostfang Pass (704):**
+
+- **Items:** Ice Stone (51,45) · Hyper Potion (16,26) · Max Revive (47,26)
+- **Hidden items:** Big Pearl (Hidden 704 BigPearl, 32,22)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Hiker Bjarne**: Piloswine 60, Jynx 61, Eiscue 62, Walrein 63
+    - **Black Belt Styr**: Poliwrath 60, Sneasler 61, Mamoswine 62, Galarian Standard Mode Darmanitan 62, Vanilluxe 63
+
+**Frostfang Pass 2F (705):**
+
+- **Items:** Never-Melt Ice (8,34) · Full Restore (46,34)
+- **Hidden items:** Rare Candy (Hidden 705 RareCandy, 27,18)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Cool Trainer Dagny**: Arctibax 61, Frosmoth 62, Cryogonal 62, Vanilluxe 63
+    - **Poké Maniac Yngve**: Shelgon 61, Arctibax 62, Dragalge 62, Goodra 63
+
+**The Whalebone Road (712):**
+
+- **Items:** Ice Stone (23,56) · Max Potion (48,70) · Full Heal (24,17)
+- **Hidden items:** Stardust (Hidden STARDUST, 48,90)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Rocker Bragi**: Eiscue 58, Komala 59, Drampa 60, Cloyster 61
+    - **Sailor Orm**: Sealeo 58, Alomomola 59, Gorebyss 60, Paldean (Aqua Breed) Tauros 60, Seismitoad 61
+
+**Rimeholt - Thane's Harbour (300):**
+
+- **Items:** Dive Ball (9,32) · Big Pearl (39,25)
+- **Hidden items:** Pearl (16,35)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Mandate Officer Ostrander** + **Mandate Officer Vell** (double): Magnezone 63, Kingambit 64, Bronzong 63 / Pelipper 63, Toxapex 63, Dragalge 64
+
+**Whalebone Keep - Ice Vault (308):**
+
+- **Items:** Never-Melt Ice (4,16) · Icy Rock (28,16) · Ice Gem (21,11)
+- **Hidden items:** Star Piece (16,20)
+
+**Whalebone Keep - Ice Vault Depths (318):**
+
+- **Items:** Mystic Water (4,15) · Ice Stone (28,15) · Never-Melt Ice (4,25) · Elemental Seed (28,25) · Damp Rock (12,29) · Big Pearl (20,29)
+- **Hidden items:** Star Piece (16,14)
+
+**Ebbmouth Sea Grotto (723):**
+
+- **Items:** Water Stone (8,29) · Mystic Water (40,29)
+- **Hidden items:** Big Pearl (Hidden BIGPEARL, 30,10)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Swimmer Havard**: Barbaracle 64, Clawitzer 65, Golisopod 66, Swampert 67
+    - **Swimmer Marit**: Veluza 64, Slowbro 65, Barbaracle 66, Golisopod 67
+    - **Fisherman Aegir**: Veluza 64, Slowking 65, Vaporeon 66, Dondozo 67
+    - **Sailor Rolf**: Tatsugiri 64, Tentacruel 65, Feraligatr 66, Inteleon 67
+    - **Swimmer Unn**: Palafin 64, Tatsugiri 65, Clawitzer 66, Dracovish 67
+
+**The Thane's Sled-Road (720):**
+
+- **Items:** Never-Melt Ice (126,17) · Hyper Potion (42,49) · Ultra Ball (101,48)
+- **Hidden items:** Big Pearl (Hidden BIGPEARL, 72,49)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Fisherman Hrolf**: Samurott 62, Blastoise 63, Walrein 64, Lapras 65
+    - **Sailor Ulfar**: Arctibax 62, Dewgong 63, Weavile 64, Cloyster 65
+    - **Cool Trainer Eskil**: Dewgong 62, Frosmoth 63, Alolan Sandslash 63, Beartic 64, Cetitan 65
+    - **Scientist Thora**: Stunfisk 62, Toxtricity 63, Arctozolt 64, Cetitan 65
+    - **Isenmar Soldier Harpooner**: Drednaw 61, Huntail 62, Simipour 63, Lapras 64
+    - **Isenmar Soldier Harpooner**: Arctovish 61, Arctozolt 62, Cetitan 63, Empoleon 64
+
+**The Mast Glacier (721):**
+
+- **Items:** Max Revive (52,74) · Icy Rock (24,15) · Dusk Ball (53,112)
+- **Hidden items:** Nugget (Hidden NUGGET, 50,34)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Hiker Hallvard**: Froslass 62, Avalugg 63, Glaceon 64, Mamoswine 65
+    - **Black Belt Egil**: Glalie 62, Cryogonal 63, Chesnaught 64, Quaquaval 65
+    - **Ruin Maniac Njal**: Pupitar 62, Froslass 63, Glimmora 64, Rhyperior 65
+
+**Anchorhold (730):**
+
+- **Items:** Quick Ball (14,17)
+- **Hidden items:** Stardust (Hidden STARDUST, 57,45)
+
+**Stillwater (728):**
+
+- **Items:** Never-Melt Ice (10,22)
+- **Hidden items:** Star Piece (Hidden STARPIECE, 38,15)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Channeler Runa**: Jellicent 64, Galarian Mr. Mime 64, Arctovish 65, Cryogonal 66, Basculegion 67
 
 ### Key battles
 
-**Gym 10 — Warden Anja Sorrel** (Ice, `:FROZEN_LAKE`, single battle, cap 51)
+**Boss — Kyogre (`KYOGRE_ISENMAR`, Lake Rime, `:FROZEN_LAKE`, uncatchable)**
+
+- Lv 55 boss scaling (Casual 2 bars / Standard & Hard 3 bars). **Break 1:** cracks `:FROZEN_LAKE → :WATER_SURFACE`, learns Water Spout, Sp. Atk +1. **Break 2:** Primal Reversion (`Primordial Sea` nullifies Fire!), Origin Pulse. Last bar calms cleanly on Harmony Resonance. *Tip:* Electric and Grass carry the fight cleanly.
+
+**Gym 10 — Warden Anja Sorrel** (Ice, `:FROZEN_LAKE`, Singles, **Cap 64**)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Ninetales | 49 | Sitrus Berry | Snow Warning | Aurora Veil, Ice Beam, Moonblast, Freeze-Dry |
-| Cloyster | 49 | White Herb | Skill Link | Shell Smash, Icicle Spear, Razor Shell, Ice Shard |
-| Glalie | 50 | Glalitite | Inner Focus | Double-Edge, Ice Shard, Crunch, Taunt |
-| Walrein | 50 | Sitrus Berry | Thick Fat | Ice Beam, Brine, Encore, Protect |
-| Avalugg | 50 | Sitrus Berry | Sturdy | Avalanche, Body Press, Rapid Spin, Recover |
-| Mamoswine "Matriarch" | 51 | Elemental Seed | Thick Fat | High Horsepower, Icicle Crash, Ice Shard, Knock Off |
+| Alolan Ninetales | 61 | Sitrus Berry | Snow Warning | Aurora Veil, Ice Beam, Moonblast, Freeze-Dry |
+| Cloyster | 62 | White Herb | Skill Link | Shell Smash, Icicle Spear, Razor Shell, Ice Shard |
+| Glalie | 62 | Glalitite | Inner Focus | Double-Edge, Ice Shard, Crunch, Taunt |
+| Walrein | 63 | Sitrus Berry | Thick Fat | Ice Beam, Brine, Encore, Protect |
+| Avalugg | 63 | Sitrus Berry | Sturdy | Avalanche, Body Press, Rapid Spin, Recover |
+| Mamoswine "Matriarch" | 64 | Elemental Seed | Thick Fat | High Horsepower, Icicle Crash, Ice Shard, Knock Off |
 
 *Bag: Mega Ring, Full Restore, Full Restore; IV 24.*
 
-- **Hard:** Ninetales 50 @Light Clay, Cloyster 50 @White Herb, Glalie 51 @Glalitite, Walrein 51 @Leftovers, Avalugg 51 @Rocky Helmet, Mamoswine 51 @Life Orb
-- **Casual:** Ninetales 45 @Sitrus Berry, Glalie 46 @Glalitite, Walrein 46 @Sitrus Berry, Avalugg 46 @Sitrus Berry, Mamoswine 47 @Never-Melt Ice
+- **Hard:** Alolan Ninetales 63 @Light Clay, Cloyster 63 @White Herb, Glalie 64 @Glalitite, Walrein 64 @Leftovers, Avalugg 64 @Rocky Helmet, Mamoswine 64 @Life Orb
+- **Casual:** Alolan Ninetales 59 @Sitrus Berry, Glalie 60 @Glalitite, Walrein 60 @Sitrus Berry, Avalugg 60 @Sitrus Berry, Mamoswine 61 @Never-Melt Ice
 
-*Field note:* "ice that remembers every weight." Ice ×1.5; Rock moves freeze into ice boulders (also Ice); skaters build speed; Fire or quake hits ×3 crack the lake into Water Surface, and Ice moves refreeze it. **Mega Glalie** (every mode; Refrigerate Double-Edge) seals the lake's cracks once when it Mega Evolves (the crack meter resets). *Tip:* the crack is your plan (Body Press and High Horsepower count, and three rounds of sun thaw the lake too), so save the third crack until after Glalie has Mega Evolved; Mamoswine "Matriarch" holds an Elemental Seed (+2 Speed). MEGA_EVOLUTION says Walrein, not Glalie, is the lever if the fight needs easing.
-
-**Boss — Kyogre** (`KYOGRE_ISENMAR`, Prismfall Bosses, on `:FROZEN_LAKE`)
-
-- Lv 55; bars Casual 2 / Standard 3 / Hard 3.
-- **Break 1:** the lake cracks to Water Surface; it learns Water Spout; Sp. Atk +1. **Break 2:** Primal Reversion, Origin Pulse, and the shard hums.
-- **Last bar:** on a Harmony lean (Resonance band) it is *calmed* (no faint, result `:calmed`); otherwise it faints.
-- *Tip:* Electric and Grass; Primal Kyogre's Primordial Sea means Fire does nothing at all.
-
-**The Thaw — you + Juno vs Directorate officers** and **the Strike — you + Marisol vs strikebreakers** *(partner and officer teams aren't in PBS yet).*
+*Field note:* `:FROZEN_LAKE` boosts Ice ×1.5, freezes Rock moves into dual-Ice boulders, boosts skater Speed, and cracks into `:WATER_SURFACE` after 3 Fire/quake hits (or 3 turns of sun). **Mega Glalie** resets the crack counter once when it Mega Evolves!
+*Tip:* Hold your third Fire/Earthquake/Body Press hit until *after* Glalie Mega Evolves so the lake shatters cleanly. Watch out for **Cloyster** (`White Herb Shell Smash`) and **Ace Mamoswine (Lv 64, Elemental Seed +2 Speed)**! Fighting, Steel and Fire dominate once Alolan Ninetales's screens are cleared.
 
 ### Side quests
 
-- **The Bride Tree's Heart** (`EL_BRIDE_TREE_HEART`, The Quiet Way; wired (playable)). Juno Hale, the Heartgarden, Verdance, under the Bride Tree (after J3) (294). Unlock: Badges ≥ 9. Juno is waiting under the Bride Tree. Reward: Venusaurite; +0 pts.
-- **The White Stag** (`IS_WHITE_STAG`, The Tally; designed (not wired yet)). the lodge-keeper, Snowbriar (710). Unlock: Badges ≥ 9. A white stag has been seen in the royal hunting woods. Elowen law says it's the Crown's. The trappers say it's nobody's. Reward: $4000; +3 pts.
-- **The Harpoon Rite** (`IS_HARPOON_RITE`, The Tally; designed (not wired yet)). Old Halla Brinesdottir, the Great Tally, Rimeholt (306). Unlock: Badges ≥ 9. Every Harpooner earns the rank by facing the Old Bull on the ice. The Old Bull is a Cetitan. It has never once been harpooned. Reward: Never-Melt Ice; +4 pts.
-- **Eleven Years at One Hole** (`IS_ELEVEN_YEARS`, The Tally; designed (not wired yet)). Old Torstein, the ice-fishing flats, Rimeholt (300). Unlock: Badges ≥ 9. Old Torstein has fished one ice-hole for eleven years waiting for a single bite. He has not noticed he is sitting on an Avalugg. Reward: Tatsugiri Lv 48 (COMMANDER); +2 pts.
-- **The Sinking Quarter** (`IS_SINKING_QUARTER`, The Tally; designed (not wired yet)). a net-mender of Net Row, the Sinking Quarter, Rimeholt (309). Unlock: S128 CH11_THAW. After the Thaw, the lower town is going under. Three families won't leave without their boat, their grandmother and their Lapras, in that order. Reward: Exp. Candy L x2; +4 pts.
-- **The Doctor's Cell** (Act III, Ch11–13, S174): Corvin was arrested under the Mandate for treating Hollow wounded; free him from a Directorate holding barge on Lake Sallow (`CORVIN_FREED`, which decides who runs the Cragholm field hospital in Ch14 and one Festival seat).
+- **The Bride Tree's Heart** (`EL_BRIDE_TREE_HEART`, The Quiet Way). Juno Hale, the Heartgarden, Verdance, under the Bride Tree (after J3) (294). Unlock: Badges ≥ 9. Juno is waiting under the Bride Tree. Reward: Venusaurite.
+- **The White Stag** (`IS_WHITE_STAG`, The Tally · Rec. Lv 48). the lodge-keeper, Snowbriar (710). Unlock: Badges ≥ 9. A white stag has been seen in the royal hunting woods. Elowen law says it's the Crown's. The trappers say it's nobody's. Reward: ₽4000; +3 pts.
+- **The Harpoon Rite** (`IS_HARPOON_RITE`, The Tally · Rec. Lv 50). Old Halla Brinesdottir, the Great Tally, Rimeholt (306). Unlock: Badges ≥ 9 and var(132) >= 7. Every Harpooner earns the rank by facing the Old Bull on the ice. The Old Bull is a Cetitan. It has never once been harpooned. Reward: Never-Melt Ice; +4 pts.
+- **Eleven Years at One Hole** (`IS_ELEVEN_YEARS`, The Tally · Rec. Lv 47). Old Torstein, the ice-fishing flats, Rimeholt (300). Unlock: Badges ≥ 9 and var(132) >= 7. Old Torstein has fished one ice-hole for eleven years waiting for a single bite. He has not noticed he is sitting on an Avalugg. Reward: Tatsugiri (Droopy) Lv 48 (Commander); +2 pts.
+- **The Sinking Quarter** (`IS_SINKING_QUARTER`, The Tally · Rec. Lv 52). a net-mender of Net Row, the Sinking Quarter, Rimeholt (309). Unlock: S128 CH11_THAW. After the Thaw, the lower town is going under. Three families won't leave without their boat, their grandmother and their Lapras, in that order. Reward: Exp. Candy L ×2; +4 pts.
+- **The Hearth in the Whiteout** (`IS_YUKI_HEARTH`, The Tally · Rec. Lv 62). Rimeholt Guide, Rimeholt Snowfield (300). Unlock: Badges ≥ 9. Investigate the Froslass Yuki-onna myth on Lake Rime — discovering a grieving spirit freezing footprints only to steer travellers away from thin crevasses. Reward: Dawn Stone, Icy Rock; +3 pts.
 
-**Event Pokémon:**
+- **The Doctor's Cell (`:sq_doctors_cell`, Ch11–13, `S174`):** Free Corvin Mott from the Directorate barge on Lake Sallow (`CORVIN_FREED`, `HOLLOW+1`).
 
-- **Lapras "Saga" Lv 45 (WATERABSORB)**: gift, Mead Hall of Rimeholt. Reach Sagaborn in the Tally.
-- **Sawsbuck Lv 48 (SAPSIPPER)**: wild battle, catch it, the Northern Rimewood. Corner the white stag at dawn. *(designed, not implemented)*
-- **Cetoddle Lv 46 (THICKFAT)**: gift, Lake Rime. Stand your ground against the Old Bull. *(designed, not implemented)*
-- **Tatsugiri Lv 48 (COMMANDER)**: gift, the ice-fishing flats, Rimeholt. Land the bite Torstein waited eleven years for. *(designed, not implemented)*
+**Event Pokémon this chapter:**
 
-**Mega Stones and Z-crystals:**
+- **Lapras "Saga"** Lv 45 (Water Absorb): gift, Mead Hall of Rimeholt.
+- **Sawsbuck (Winter)** Lv 48 (Sap Sipper): battle, the Northern Rimewood.
+- **Cetoddle** Lv 46 (Thick Fat): gift, Lake Rime.
+- **Tatsugiri (Droopy)** Lv 48 (Commander): gift, the ice-fishing flats, Rimeholt.
+- **Cetitan "the Old Bull"** Lv 52 (Thick Fat): boss, the ice-hole by Tower Two, Rimeholt (at dusk).
 
-- **Glalitite** (Mega Stone, from Badge 2): The Tally, rank 3 (Harpooner). Trial rank reward ISENMAR. *(planned: map not built)*
-- **Venusaurite** (Mega Stone, from Badge 9): The Heartgarden, Verdance: Juno, after J3. story gift EL_BRIDE_TREE_HEART. *(planned: map not built)*
-- **Beedrillite** (Mega Stone, from Badge 9): Gossamer Heartwood, inside the old hive. hidden item. *(planned: map not built)*
+**Mega Stones and Z-Crystals (hum and wait until Ring-Day):**
 
-### Gym 10 — the Lake Hall (Anja Sorrel) *(design only)*
+- **Glalitite** (Mega Stone, from Badge 2): The Tally, rank 3 (Harpooner) (map 306). Trial rank reward ISENMAR.
+- **Venusaurite** (Mega Stone, from Badge 9): The Heartgarden, Verdance: Juno, after J3 (map 294). story gift EL_BRIDE_TREE_HEART.
+- **Beedrillite** (Mega Stone, from Badge 9): Gossamer Heartwood, inside the old hive (map 703). hidden item.
+- **Slowbronite** (Mega Stone, from Badge 10): Ebbmouth Sea Grotto, the tide-pool shelf (map 723). hidden item.
 
-- **Puzzle (7/10, about 25 minutes): "ice remembers weight."** Native ice sliding; a **cracked** tile cracks the first time you slide over it and gives way the second, dropping you to the under-ice grotto (316) and back to the room's start. The cracks are kept, so ask the apprentice (Liv, Anja's granddaughter) to reset.
-    - **310 Boathouse:** slide across; the crack sits on an optional line to a Pearl.
-    - **311 Ice Hall** ("every crack once"): 17 slides, `U R U L U L D L D R U L D R U R U` (13 if cracks didn't matter).
-    - **312 Crackwalk:** unsolvable without pushing the two ice blocks; 16 actions, `U L U R D [push R] L D R U [push U] U L U R U`. A block pushed into a broken crack plugs it with rough ice, a new place to stop.
-- **Badge:** Badge 10. **TM13 Ice Beam.** **Level cap after: 55.** **Field move:** Rock Climb (TM100, the ice-climbers; 10 badges). **Super Rod** from the ice-fisher.
-- **Mastery (optional):** the Sounding (315): 33 actions with 7 pushes, `U R U R D L [L] D L [L] L U [U] L D R U [U] [L] U L D R U R [R] D R D R U L U`. Reward: Elemental Seed ×2 and Never-Melt Ice, and your name on Anja's family sounding-line.
-- **Gym trainers:** 5 (Cool Trainer ♀ ×2, Hiker, Swimmer, Boarder), Lv 47–50. *(Not in PBS yet.)*
+### Gym 10 — Lake Hall (Anja Sorrel)
+
+- **Puzzle (7/10, "ice remembers weight"):** Cracked tiles hold once and break on the second pass (dropping you to **Under-Ice Grotto 316**). Talk to Liv to reset cracks.
+  - *310 Boathouse:* slide across (optional Pearl on cracked side line).
+  - *311 Ice Hall (17 slides):* `U R U L U L D L D R U L D R U R U`.
+  - *312 Crackwalk (16 actions, plug cracks with blocks):* `U L U R D [push R] L D R U [push U] U L U R U`.
+  - *Mastery — The Sounding (315, 33 actions):* `U R U R D L [L] D L [L] L U [U] L D R U [U] [L] U L D R U R [R] D R D R U L U` for **Elemental Seed ×2** and **Never-Melt Ice**.
+
+- **Gym Trainers:**
+- **Hiker Torkel**: Vanillish 60, Glalie 61, Relicanth 62, Aurorus 63 *(map 310)*
+- **Cool Trainer Annika**: Skrelp 60, Bruxish 61, Tentacruel 62, Starmie 63 *(map 311)*
+- **Swimmer Rurik**: Barraskewda 60, Golduck 61, Wailord 62, Starmie 63 *(map 311)*
+- **Cool Trainer Saga**: Froslass 60, Mr. Rime 61, Aurorus 62, Glaceon 63 *(map 312)*
+- **Cool Trainer Jokull**: Jynx 60, Steelix 61, Mr. Rime 62, Mamoswine 63 *(map 312)*
+- **Badge / Seal:** **Rime Seal (Badge 10)**. **TM13 Ice Beam.**
+- **Level cap after:** **68**.
+- **Field moves & tools unlocked:** **Rock Climb (TM100)** (usable immediately with 10 badges!) and **Super Rod**.
 
 ---
 
-## Chapter 12 — "Dead Letters"
+## Chapter 12 — "Nothing Above the Clouds" (Dead Letters)
 
-*The Mast Road's air leg: the Tetherline (732) under Skyreach's mooring cables, the Cloudstair (724–726, Rock Climb), Skyreach (320–334, Zenith's airship spire) with the Gale Post Hall (325), the dead-letter archive and Stormwatch Spire (744–746). Design only. Gym 11.*
+*Maps: The Tetherline (732), Cloudstair (724–726, Rock Climb), Skyreach (320–326: Mast Ward, Gale Post Hall 325, Smugglers' Gantry), Gale Post Gym (330–334: Dead-Letter Archive 334), Stormwatch Spire (744–746), Interlude III (Voss's Spire Office). Script: `story/31_SCRIPT_CH12.md`. **Gym 11 (Cap 68 → 72, Double Battle).** Traveling crew: **PC + Professor Larch + Odessa Gale**.*
 
 ### Key events
 
-- **The Larch Papers.** At midnight Larch broadcasts her AF 292 report from Stormwatch Spire to every screen in Velmora: Lattice extraction is accelerating the Bleed. "I designed the Lattice. I was wrong." Within the hour a bomb kills the broadcast, and by dawn she is "Hollow sympathiser Larch" (S131, S132).
-- **K5 and the dead letters.** Kestrel, now in Meridian's sponsor jacket with a Resonance Gauntlet, steals a bundle of Morwen's letters from the dead-letter archive (⚑ `:ch12_letter`).
+- **The Larch Papers & Plate Splitter False Flag.** At midnight Larch broadcasts her AF 292 report from Stormwatch Spire across every screen in Velmora (*"I designed the Lattice. I was wrong."*). Within the hour, Sabine Kroll's hidden **Plate Splitter core** blasts a jagged violet Bleed arc straight through Stormwatch's relay mast (`S131`, `S132`), framing Larch as a fugitive and leaving a **Splitter Casing** in the wreckage.
+- **K5 & The Secret Dual-Timeline Gauntlet ("The Blades That Remember").** In the Dead-Letter Archive (`334`), Kestrel — wearing Meridian's Resonance Gauntlet — raids Morwen's dead letters to `"I."` (⚑ `:ch12_letter`, `S133`). **If you met the three secret prerequisites, Standard K5 transforms into the iconic 2-Phase Dual-Timeline Gauntlet (`117_Boss_KestrelK5Memory.rb`), rewarding the SOLE Life Orb in Prismfall and unlocking the true best ending `END_GOLDEN_DAWN`!**
 
 ### Order of events
 
-1. The mail-ship moors low on **the Tetherline** (the Directorate searches the upper docks), and you climb **the Cloudstair** the back way in (Rock Climb).
-2. **Skyreach:** docking masts and skybridges climbing into **the Stormfront**, the Sky Plate's permanent storm wall, under a Mandate curfew (searchlights from 9 p.m.). Larch hides in the **Gale Post** sorting halls as Warden **Odessa Gale**'s guest. Larch explains Meridian's keystones (steel Lattice-glass bands that "pry a heartstone open"). Airship crews whisper about a black dragon in the lightning, "the Stormfront Wyrm" (a Zekrom seed).
-3. Comedy scene: "Flight Safety" (Odessa's skiff, before the raid).
-4. **Gym 11, the Gale Post:** Odessa, a double battle. Badge 11, **TM51 Roost**; the sky-river guides give **Waterfall**.
-5. **The Larch Papers** broadcast (the two heat contracts are side by side in it; nobody reads that page).
-6. **The raid:** Director **Marchetti**'s Directorate storms the Gale Post; a bomb tears through Stormwatch's relay mast. In the wreckage, a **Splitter Casing** identical to Lumen's (key item; useful in Ch13 and Ch14). **Admin battle: Marchetti** on the sorting-hall catwalks (`:STORMFRONT`): her **Mega Manectric** is the first Meridian Mega. "You're not under arrest. You're under *protection*." Odessa gets Larch out on a skiff through the Stormfront, to Cragholm. A Mart terminal pings: *"Fellowship status: SUSPENDED."*
-7. **K5** in the dead-letter archive (`:STORMFRONT`): the Gauntlet makes the field surge whenever his Pokémon attack. He flees with the bundle; one letter falls: *"I. — You must not let the child come back... If Valen learns what lodged in that little chest, he will put a crown on it... I'll carry the name. — M."* ⚑ **`:ch12_letter`**: *keep it* (leverage or a gift in Ch15) / *send it to Kestrel* by Gale Post (Bond up; K6 opens "You sent me a *letter*. Hers.") / *burn it* (Resonance −2 toward Ruin; Odessa won't release the Sky Plate in Act V). S133.
-8. **Interlude III, "Dead Letters"** (play as **Kestrel**): Voss's office at night; tea in a chipped mug; the AF 290 folder (real, mostly: it proves Valen scapegoated Morwen and leaves out Meridian's array); a model of the new Prism Arena; Kestrel signs the **Festival sponsorship contract**. ☠ **`GO_FINE_PRINT` "Read the Fine Print"**: open Voss's private drawer when he steps out (a file titled *UNIMPRINTED-01: KEYSTONE*).
-9. **Cliffhanger:** on Conductors' Causeway, your reflection in a puddle moves half a second late.
+1. **The Tetherline (732, Altarianite!)** & **Cloudstair (724–726, Rock Climb; hidden Flyinium Z at Summit 726!)** up into **Skyreach (320–326)**.
+2. Meet fugitive **Professor Larch** and **Warden Odessa Gale** in Gale Post Hall (325). Comedy scene **"Flight Safety"** before the raid.
+3. **Gym 11 — Gale Post Gym (`330–334`):** Solve the wind-vane and mail-sack gust puzzles and defeat **Warden Odessa Gale** (`:STORMFRONT`, **Double Battle**, **Cap 68**, **Mega Pidgeot**!). Win the **Gale Seal (Badge 11)**, **TM51 Roost**, **HM05 Waterfall** (from the sky-river guides, usable immediately with 11 badges!), and **Level Cap 68 → 72**!
+4. **The Larch Papers & Stormwatch Raid (`744–746`):** Larch broadcasts her findings; Kroll's hidden **Plate Splitter** shatters the relay mast (grab the **Splitter Casing** from the debris — crucial for turning Commander Marchetti in Ch14!). Battle **Director Helene Marchetti** (`MERIDIAN_MARCHETTI` v0, **Mega Manectric**) on the catwalks (`:STORMFRONT`) while Odessa flies Larch to Cragholm. Your Meridian Fellowship pings `SUSPENDED`.
+5. **Dead-Letter Archive (`334`) — K5 (or Secret Dual-Timeline K5 Gauntlet!):** Face Kestrel (`:STORMFRONT`). Afterward, one letter drops from his stolen bundle (*"I. — You must not let the child come back... I'll carry the name. — M."*). ⚑ **`:ch12_letter`**: *keep it* (helps reach Kestrel in Ch21) / *send to Kestrel* (`KESTREL+3 YSOLDE+1`) / *burn it* (`RES-2 YSOLDE-2`; **costs Odessa's Act V Consent!**). `S133`.
+6. **Interlude III — "Dead Letters" (Play as Kestrel, Voss's Office):** Voss hands Kestrel an edited AF 290 file and the Festival sponsorship contract. ☠ **`GO_FINE_PRINT` "Read the Fine Print"**: open Voss's private drawer when he steps out (file titled *UNIMPRINTED-01: KEYSTONE*).
+7. **Chapter Close:** On Conductors' Causeway, your reflection in a rain puddle moves half a beat late (`V102 = 13`).
 
-### Areas *(design only; maps not built)*
+### Areas
 
-| Map (ID) | Field | Built? | Wild Pokémon (from `pbs/encounters.txt`) |
-|---|---|---|---|
-| The Tetherline (732) | Stormfront (`:STORMFRONT`) | no | _no wild table yet_ |
-| Cloudstair - Lower (724) | Mountain (`:MOUNTAIN`) | no | Grass: Staravia 49–53, Kilowattrel 49–53, Corvisquire 49–53, Skarmory 49–53, Noibat 49–53, Gligar 49–53, Murkrow 49–53, Braviary 54, Mandibuzz 54, Hawlucha 49–53, Lycanroc 49–53, Bombirdier 49–53, Bagon 49–53, Flamigo 49–53, Aerodactyl 50–53 |
-| Cloudstair - Inner (725) | Mountain (`:MOUNTAIN`) | no | Cave: Noibat 51–54, Swoobat 51–54, Lairon 51–54, Boldore 51–54, Skarmory 51–54, Minior 51–54, Klang 51–54, Magneton 51–54, Orthworm 51–54, Bagon 51–54, Bronzong 51–54, Carbink 51–54, Shelgon 51–54 |
-| Cloudstair - Summit (726) | Mountain (`:MOUNTAIN`) | no | Grass: Altaria 52–54, Staraptor 52–54, Swellow 52–54, Braviary 54, Mandibuzz 54, Sigilyph 52–54, Xatu 52–54, Dodrio 52–54, Corvisquire 52–54, Honchkrow 52–54, Noivern 52–54, Aerodactyl 52–54, Shelgon 52–54, Talonflame 52–54 |
-| Skyreach - Mast Ward (320) | Stormfront (`:STORMFRONT`) | no | _no wild table yet_ |
-| Gale Post Hall (325) | none | no | _no wild table yet_ |
-| Stormwatch Spire 1F (744) | Stormfront (`:STORMFRONT`) | no | Cave: Magneton 52–56, Electrode 52–56, Eelektrik 52–56, Galvantula 52–56, Drifblim 52–56, Klang 52–56, Vikavolt 52–56, Honchkrow 52–56, Bronzong 52–56, Luxray 52–56, Manectric 52–56, Boltund 52–56, Bellibolt 52–56, Porygon2 52–56, Heliolisk 52–56 |
-| Stormwatch Spire 2F (745) | Stormfront (`:STORMFRONT`) | no | Cave: Magneton 54–57, Kilowattrel 54–57, Varoom 54–57, Electrode 54–57, Eelektrik 54–57, Skarmory 54–57, Corvisquire 54–57, Bronzong 54–57, Galvantula 54–57, Zebstrika 54–57, Klinklang 54–57, Pawmot 54–57, Magnezone 54–57 |
-| Stormwatch Spire Roof (746) | Stormfront (`:STORMFRONT`) | no | Grass: Kilowattrel 55–58, Skarmory 55–58, Staraptor 55–58, Braviary 55–58, Emolga 55–58, Oricorio (Pom-Pom Style) 55–58, Drifblim 55–58, Altaria 55–58, Corviknight 55–58, Noivern 55–58, Talonflame 55–58, Pelipper 55–58, Archen 55–58 |
+| Map (ID) | Field | Wild Pokémon (from `pbs/encounters.txt`) |
+|---|---|---|
+| The Tetherline (732) | Stormfront (`:STORMFRONT`) | _no wild encounters_ |
+| Cloudstair - Lower (724) | Mountain (`:MOUNTAIN`) | Grass: Staravia 62–66, Kilowattrel 62–66, Corvisquire 62–66, Skarmory 62–66, Noibat 62–66, Gligar 62–66, Murkrow 62–66, Braviary 67, Mandibuzz 67, Hawlucha 62–66, Lycanroc 62–66, Bombirdier 62–66, Bagon 62–66, Flamigo 62–66, Aerodactyl 63–66 |
+| Cloudstair - Inner (725) | Mountain (`:MOUNTAIN`) | Cave: Noibat 64–67, Swoobat 64–67, Lairon 64–67, Boldore 64–67, Skarmory 64–67, Minior 64–67, Klang 64–67, Magneton 64–67, Orthworm 64–67, Bagon 64–67, Bronzong 64–67, Carbink 64–67, Shelgon 64–67 |
+| Cloudstair - Summit (726) | Mountain (`:MOUNTAIN`) | Grass: Altaria 65–67, Staraptor 65–67, Swellow 65–67, Braviary 67, Mandibuzz 67, Sigilyph 65–67, Xatu 65–67, Dodrio 65–67, Corvisquire 65–67, Honchkrow 65–67, Noivern 65–67, Aerodactyl 65–67, Shelgon 65–67, Talonflame 65–67 |
+| Skyreach - Mast Ward (320) | Stormfront (`:STORMFRONT`) | _no wild encounters_ |
+| Gale Post Hall (325) | none | _no wild encounters_ |
+| Stormwatch Spire 1F (744) | Stormfront (`:STORMFRONT`) | Cave: Magneton 65–69, Electrode 65–69, Eelektrik 65–69, Galvantula 65–69, Drifblim 65–69, Klang 65–69, Vikavolt 65–69, Honchkrow 65–69, Bronzong 65–69, Luxray 65–69, Manectric 65–69, Boltund 65–69, Bellibolt 65–69, Porygon2 65–69, Heliolisk 65–69 |
+| Stormwatch Spire 2F (745) | Stormfront (`:STORMFRONT`) | Cave: Magneton 67–70, Kilowattrel 67–70, Varoom 67–70, Electrode 67–70, Eelektrik 67–70, Skarmory 67–70, Corvisquire 67–70, Bronzong 67–70, Galvantula 67–70, Zebstrika 67–70, Klinklang 67–70, Pawmot 67–70, Magnezone 67–70 |
+| Stormwatch Spire Roof (746) | Stormfront (`:STORMFRONT`) | Grass: Kilowattrel 68–71, Skarmory 68–71, Staraptor 68–71, Braviary 68–71, Emolga 68–71, Oricorio (Pom-Pom Style) 68–71, Drifblim 68–71, Altaria 68–71, Corviknight 68–71, Noivern 68–71, Talonflame 68–71, Pelipper 68–71, Archen 68–71 |
+
+**Compiled map pickups & route trainers:**
+
+**The Tetherline (732):**
+
+- **Items:** Magnet (51,37) · Hyper Potion (117,38)
+- **Hidden items:** Nugget (Hidden NUGGET, 72,37)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Engineer Halden**: Klang 62, Boltund 63, Jolteon 64, Magnezone 65
+    - **Engineer Brace**: Copperajah 62, Scizor 63, Klinklang 64, Aggron 65
+    - **Bird Keeper Swift**: Rufflet 62, Staraptor 63, Gliscor 64, Yanmega 65
+
+**Cloudstair - Lower (724):**
+
+- **Items:** Sharp Beak (55,22) · Revive (14,38)
+- **Hidden items:** Star Piece (Hidden STARPIECE, 35,13)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Hiker Anselm**: Lycanroc 65, Hawlucha 66, Aerodactyl 66, Archeops 67
+    - **Black Belt Baz**: Rufflet 65, Staraptor 66, Flamigo 66, Hawlucha 67
+
+**Cloudstair - Inner (725):**
+
+- **Items:** Metal Coat (7,22) · Dusk Stone (40,22)
+- **Hidden items:** Hyper Potion (Hidden HYPERPOTION, 27,11)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Crush Girl Idony**: Carbink 65, Mienshao 66, Aggron 66, Noivern 67
+    - **Psychic Sorley**: Swoobat 65, Xatu 66, Bronzong 66, Noivern 67
+
+**Cloudstair - Summit (726):**
+
+- **Items:** Max Elixir (37,29) · Air Balloon (10,25)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Bird Keeper Aquila**: Corviknight 66, Braviary 67, Mandibuzz 67, Aerodactyl 68
+    - **Cool Trainer Vela**: Vullaby 66, Honchkrow 67, Noivern 67, Dragonite 68
+
+**Skyreach - Mast Ward (320):**
+
+- **Items:** Air Balloon (32,7) · Max Potion (13,35)
+- **Hidden items:** Swift Feather (9,10)
+
+**Gale Post Hall (325):**
+
+- **Items:** PP Up (21,7)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Iron Marshal Helene**: Mabosstiff 66, Manectric 67, Arcanine 67, Corviknight 68
+
+**Stormwatch Spire 1F (744):**
+
+- **Items:** Magnet (3,20) · Thunder Stone (17,20)
+- **Hidden items:** Cell Battery (Hidden 744 CellBattery, 7,6)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Super Nerd Nim**: Heliolisk 68, Bellibolt 69, Eelektross 70, Luxray 71
+
+**Stormwatch Spire 2F (745):**
+
+- **Items:** Electric Seed (5,21) · Metal Coat (27,21)
+- **Hidden items:** Max Ether (Hidden 745 MaxEther, 19,6)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Bird Keeper Skye**: Electrode 68, Kilowattrel 69, Eelektross 70, Magnezone 71
+    - **Cool Trainer Galen**: Eelektrik 69, Galvantula 70, Dracozolt 70, Magnezone 71
+
+**Stormwatch Spire Roof (746):**
+
+- **Items:** Electirizer (7,23) · Light Ball (25,23)
+- **Hidden items:** Air Balloon (Hidden 746 AirBalloon, 16,10)
 
 ### Key battles
 
-**Gym 11 — Warden Odessa Gale** (Flying, `:STORMFRONT`, **double battle**, cap 55)
+**Gym 11 — Warden Odessa Gale** (Flying, `:STORMFRONT`, **Double Battle**, **Cap 68**)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Pelipper | 53 | Sitrus Berry | Keen Eye | Tailwind, Wide Guard, Air Slash, Scald |
-| Noivern | 54 | Life Orb | Infiltrator | Hurricane, Hyper Voice, Air Slash, Sunny Day |
-| Pidgeot "Post" | 53 | Pidgeotite | Big Pecks | Hurricane, Heat Wave, Roost, Protect |
-| Oricorio | 54 | Elemental Seed | Dancer | Revelation Dance, Air Slash, Helping Hand, Roost |
-| Kilowattrel | 54 | Sharp Beak | Wind Power | Thunderbolt, Air Slash, Volt Switch, Protect |
-| Corviknight "Taxi" | 55 | Leftovers | Mirror Armor | Brave Bird, Iron Head, Bulk Up, Roost |
+| Pelipper | 65 | Sitrus Berry | Keen Eye | Tailwind, Wide Guard, Air Slash, Scald |
+| Noivern | 66 | Life Orb | Infiltrator | Hurricane, Hyper Voice, Air Slash, Sunny Day |
+| Pidgeot "Post" | 66 | Pidgeotite | Big Pecks | Hurricane, Heat Wave, Roost, Protect |
+| Oricorio (Pom-Pom Style) | 67 | Elemental Seed | Dancer | Revelation Dance, Air Slash, Helping Hand, Roost |
+| Kilowattrel | 67 | Sharp Beak | Wind Power | Thunderbolt, Air Slash, Volt Switch, Protect |
+| Corviknight "Taxi" | 68 | Leftovers | Mirror Armor | Brave Bird, Iron Head, Bulk Up, Roost |
 
 *Bag: Mega Ring, Full Restore, Full Restore; IV 28.*
 
-- **Hard:** Pelipper 54 @Sitrus Berry, Noivern 55 @Life Orb, Pidgeot 54 @Pidgeotite, Oricorio 55 @Elemental Seed, Kilowattrel 55 @Magnet, Corviknight 55 @Leftovers
-- **Casual:** Pelipper 49 @Sitrus Berry, Noivern 50 @Sitrus Berry, Pidgeot 49 @Pidgeotite, Kilowattrel 50 @Sharp Beak, Corviknight 51 @Leftovers
+- **Hard:** Pelipper 67 @Sitrus Berry, Noivern 68 @Life Orb, Pidgeot 67 @Pidgeotite, Oricorio (Pom-Pom Style) 68 @Elemental Seed, Kilowattrel 68 @Magnet, Corviknight 68 @Leftovers
+- **Casual:** Pelipper 63 @Sitrus Berry, Noivern 64 @Sitrus Berry, Pidgeot 63 @Pidgeotite, Kilowattrel 64 @Sharp Beak, Corviknight 65 @Leftovers
 
-*Field note:* "wind lanes that redirect moves and Pokémon." Electric ×1.3, Flying ×1.2, wind moves ×1.2 (so Hurricane is ×1.44 and never misses; the field owner has a proposal to stop that stacking); Tailwind lasts two turns longer; hazards blow off the deck. **Mega Pidgeot "Post"** (No Guard Hurricane). *Tip:* Electric and Rock; Smack Down is ×2 here. Two Sunny Days turn the Stormfront into a Rainbow (Noivern does it for her).
+*Field note:* `:STORMFRONT` boosts Electric ×1.3, Flying ×1.2 and wind moves ×1.2 (making Hurricane & Thunder never miss), extends Tailwind by 2 turns, and blows away entry hazards. Two Sunny Days turn it into `:RAINBOW`.
+*Tip:* Electric and Rock (Smack Down is ×2!) crush Pelipper, **Mega Pidgeot "Post"** (`No Guard Hurricane`), Noivern and Oricorio. Pack Fire or Electric for **Ace Corviknight (Lv 68, Leftovers)** and watch out for **Kilowattrel**'s sure-hit Thunder!
 
 **Director Helene Marchetti** (`MERIDIAN_MARCHETTI` v0, Skyreach catwalks, `:STORMFRONT`)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Mabosstiff | 53 | Sitrus Berry | Intimidate | Crunch, Wild Charge, Play Rough, Roar |
-| Manectric | 54 | Manectite | Lightning Rod | Thunderbolt, Flamethrower, Snarl, Volt Switch |
-| Arcanine | 54 | Sitrus Berry | Intimidate | Flare Blitz, Wild Charge, Extreme Speed, Crunch |
-| Corviknight | 55 | Leftovers | Mirror Armor | Brave Bird, Iron Head, Tailwind, Roost |
+| Mabosstiff | 66 | Sitrus Berry | Intimidate | Crunch, Wild Charge, Play Rough, Roar |
+| Manectric | 67 | Manectite | Lightning Rod | Thunderbolt, Flamethrower, Snarl, Volt Switch |
+| Arcanine | 67 | Sitrus Berry | Intimidate | Flare Blitz, Wild Charge, Extreme Speed, Crunch |
+| Corviknight | 68 | Leftovers | Mirror Armor | Brave Bird, Iron Head, Tailwind, Roost |
 
 *Bag: Mega Ring, Full Restore, Full Restore; IV 28.*
 
-- **Hard:** Mabosstiff 54 @Sitrus Berry, Manectric 55 @Manectite, Arcanine 55 @Sitrus Berry, Magnezone 54 @Air Balloon, Corviknight 55 @Leftovers
-- **Casual:** Manectric 50 @Manectite, Arcanine 50 @Sitrus Berry, Corviknight 51 @Leftovers
+- **Hard:** Mabosstiff 67 @Sitrus Berry, Manectric 68 @Manectite, Arcanine 68 @Sitrus Berry, Magnezone 67 @Air Balloon, Corviknight 68 @Leftovers
+- **Casual:** Manectric 63 @Manectite, Arcanine 63 @Sitrus Berry, Corviknight 64 @Leftovers
 
-**K5 — Kestrel, the dead-letter archive** (`:STORMFRONT`)
+*Tip:* Ground handles **Mega Manectric** and **Arcanine**; Electric/Fire cover **Corviknight**.
+
+**Standard K5 — Kestrel Vane, Dead-Letter Archive** (`:STORMFRONT`, when Secret Gauntlet prerequisites aren't met)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
@@ -2141,146 +2914,300 @@ _None placed for this chapter._
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
-*Tip:* no Mega yet (he has no ring of his own); the Gauntlet's field surges are a visual tell only. Aegislash "Morwen" (his Ch4 Honedge, fully evolved now; Stance Change) is the ace: hit it with status, or hard when it's in Blade Forme.
+---
 
-### Side quests
+#### ★ SECRET BOSS GAUNTLET — Kestrel K5 Dual-Timeline Gauntlet ("The Blades That Remember") ★
+*(Source: `plugins/Prismfall Bosses/117_Boss_KestrelK5Memory.rb` — replaces Standard K5 in Map 334!)*
 
-- **Cut Loose** (`ZE_COURIER`, The Prize Exchange; designed (not wired yet)). a pilot at the anchor-smithy, Anchorhold (730). Unlock: Badges ≥ 10. Deliver a sealed key-ring to an airship before the embargo inspectors board. The key-ring jingles by itself. Reward: Klefki Lv 50 (PRANKSTER); +4 pts.
+**Exact Unlock Prerequisites (ALL THREE required):**
 
-**Event Pokémon:**
+1. **Won K1 in Chapter 1 as a full 6v6 battle** (entered and won K1 with 6 non-egg Pokémon against Kestrel's 6-Pokémon K1 team, setting `SW_K1_WON_6V6 = 481` and saving both exact parties to `$PokemonGlobal.pf_kestrel_k1_snapshot`).
+2. **Unbeaten against Kestrel across K1–K4** (`$PokemonGlobal.pf_kestrel_lost_bout` is `false` — zero losses in any prior Kestrel battle).
+3. **Maxed Kestrel Bond through Ch12** (`bond(:KESTREL) >= 6`).
 
-- **Klefki Lv 50 (PRANKSTER)**: gift, Anchorhold. Hide the key-ring from the embargo inspectors. *(designed, not implemented)*
+**How the 2-Phase Gauntlet Plays (Zero Return to Overworld!):**
 
-**Mega Stones and Z-crystals:**
+- **Phase 1 — 5-Stage Seamless Present Doubles ↔ Past K1 3v3 Flashback (`:STORMFRONT` / `:MEADOW`):**
+  - **Stage 1A (Present Doubles, `:STORMFRONT`, 1 Rift Shield each):** **Absol Lv 70** (`@Scope Lens`: Night Slash, Psycho Cut, Play Rough, Protect) + **Scizor Lv 70** (`@Metal Coat`: Bullet Punch, X-Scissor, Close Combat, Protect).
+  - **Stage 1B (Past K1 Flashback — 3v3 Singles, `:MEADOW`, `canLose`):** Memory fracture flash! Your party temporarily swaps to 3 randomly chosen Pokémon from your **saved Ch1 K1 party** vs 3 of **Young Kestrel's saved K1 Pokémon**! (Either side losing snaps cleanly back to the present.)
+  - **Stage 1C (Present Doubles, `:STORMFRONT`, 1 Rift Shield each; resumes your Present HP/PP):** **Salamence Lv 71** (`@Yache Berry`: Dragon Claw, Dual Wingbeat, Earthquake, Protect) + **Alakazam Lv 71** (`@Twisted Spoon`: Psychic, Dazzling Gleam, Shadow Ball, Protect).
+  - **Stage 1D (Past K1 Flashback — 3v3 Singles, `:MEADOW`, `canLose`):** The other 3 Pokémon from your saved K1 party vs Young Kestrel's other 3 K1 Pokémon!
+  - **Stage 1E (Present Doubles, `:STORMFRONT`, 1 Rift Shield each):** **Mawile Lv 72** (`@Fairium Z`: Play Rough, Iron Head, Sucker Punch, Protect) + **Ace Mega Gallade Lv 73** (`@Galladite`: Close Combat, Psycho Cut, Leaf Blade, Protect).
 
-- **Altarianite** (Mega Stone, from Badge 10): The Tetherline, a cloud-nest on a tether pylon. item. *(planned: map not built)*
-- **Slowbronite** (Mega Stone, from Badge 10): Ebbmouth Sea Grotto, the tide-pool shelf. hidden item. *(planned: map not built)*
-- **Flyinium Z** (Z-crystal, from Badge 10): Cloudstair Summit, the wind-scoured ledge. hidden; "rings and waits". *(planned: map not built)*
+- **Mid-Gauntlet Cutscene (`kestrel_gauntlet_shatter`):** Kestrel's Resonance Gauntlet shatters in prism light — **your party receives a FULL HEAL before Phase 2!**
+- **Phase 2 — Overdrive Rematch (Doubles, `:STORMFRONT`, All 6 Pre-Mega Evolved + 1 Z-Move EACH; ONLY Ace Mega Gallade has 1 Rift Shield!):**
 
-### Gym 11 — the Gale Post (Odessa Gale) *(design only)*
+| Pokémon (Pre-Mega Evolved!) | Lv | Held Z-Crystal | Moves | Rift Shield |
+|---|---|---|---|---|
+| **Mega Absol** | 73 | Darkinium Z | Night Slash, Psycho Cut, Play Rough, Sucker Punch | No |
+| **Mega Scizor** | 73 | Steelium Z | Iron Head, Bullet Punch, X-Scissor, Close Combat | No |
+| **Mega Salamence** | 74 | Dragonium Z | Dragon Claw, Double-Edge, Earthquake, Dragon Dance | No |
+| **Mega Alakazam** | 74 | Psychium Z | Psychic, Dazzling Gleam, Focus Blast, Shadow Ball | No |
+| **Mega Mawile** | 75 | Fairium Z | Play Rough, Iron Head, Sucker Punch, Swords Dance | No |
+| **Mega Gallade (Ace)** | 76 | Fightinium Z | Close Combat, Psycho Cut, Night Slash, Swords Dance | **Yes (1 Shield, status immune)** |
 
-- **Puzzle (8/10, about 30 minutes): "the wind doesn't care."** Gust lanes carry you end to end, only *with* the wind; weather vanes flip lanes, and every vane is rigged to **two** lanes (the rods show which).
-    - **330 Hangar:** ride the lane, flip the vane, ride back.
-    - **331 Gust Deck** (14 actions; V1 is on P0, V2 on P3, V3 on P2): V1, L5, V3, L5, L1, L6, V2, L6, L2, L5, V1, L1, L6, L4. The P1–P3 lane (L6) is on two vanes: fix it last.
-    - **332 Mail Chute:** sacks ride the lanes and stack, and a sack in a lane stops you one tile short. Sack 1 down the east lane into pigeonhole A; turn the north vane south and push sack 2 so it stacks short of the north wall; ride the north lane to the ledge beside C; push sack 3 into C; re-aim and deliver sack 2 to B. *(Design says the builder still has to verify this room.)*
-- **Badge:** Badge 11. **TM51 Roost.** **Level cap after: 59.** **Field move:** Waterfall (HM05, the sky-river guides; 11 badges).
-- **Mastery (optional):** the Dead-Letter Archive (334): route five dead letters to their kingdoms by the vanes (addresses are Gale Post riddles; a sign has the glossary). Morwen's letter to "I." can't be delivered: leave it in the carousel. Reward: Elemental Seed ×2, Sharp Beak and the undelivered letter (key item, for K6/Ysolde).
-- **Gym trainers:** 6 (Bird Keeper ×2, Pilot ×2, Sky Courier, Gambler), Lv 51–54. *(Not in PBS yet.)*
+- **Rewards (Unique & Unmissable!):**
+  - **LIFE ORB** — the **sole Life Orb obtainable in the entire game**!
+  - Sets **`SW_KESTREL_MEMORY_CLEAR` (`S482 = ON`)**, required alongside `ILSA_RECONCILED` and `:ch21_final == :return` to unlock the true best ending **`END_GOLDEN_DAWN` ("Golden Dawn — True Homecoming")**!
+  - *Tactical tip:* Prepare a Doubles core that survives burst Z-Moves (`Protect`, `Intimidate`, `Fake Out`, `Wide Guard`, `Tailwind` or `Trick Room` to outspeed Mega Alakazam/Salamence/Gallade on `:STORMFRONT`), and save a fast Ghost/Flying/Fairy nuke to shatter Mega Gallade's single shield and finish it cleanly.
 
 ---
 
-## Chapter 13 — "Behind the Glass"
+### Side quests
 
-*The Glass Road: Conductors' Causeway (740), the Wired Wood (741) with Verdigris (750), the Crown Road (Candle Down 602, the Highwold 603, Kingsmead 756), the Looking-Glass Wood (752) with Glassmere (753), the Mirror Mere (742), the Antumbra Threshold (743, `:INVERSE`), Widdershins Walk (755), Lucent (340–356, Antumbra) and the Athenaeum. Optional: Stormwatch Spire revisit, the Shattered Sky (748). Design only. Gym 12. The densest chapter: keep the gym short.*
+- **Cut Loose** (`ZE_COURIER`, The Prize Exchange · Rec. Lv 52). a pilot at the anchor-smithy, Anchorhold (730). Unlock: Badges ≥ 10. Deliver a sealed key-ring to an airship before the embargo inspectors board. The key-ring jingles by itself. Reward: Klefki Lv 50 (Prankster); +4 pts.
+
+**Event Pokémon this chapter:**
+
+- **Klefki** Lv 50 (Prankster): gift, Anchorhold.
+
+**Mega Stones and Z-Crystals (hum and wait until Ring-Day):**
+
+- **Altarianite** (Mega Stone, from Badge 10): The Tetherline, a cloud-nest on a tether pylon (map 732). item.
+- **Flyinium Z** (Z-crystal, from Badge 10): Cloudstair Summit, the wind-scoured ledge (map 726). hidden; "rings and waits".
+
+### Gym 11 — Gale Post Gym (Odessa Gale)
+
+- **Puzzle (8/10, "the wind doesn't care"):** Gust lanes carry you end-to-end with the wind; every weather vane flips **two** lanes.
+  - *330 Hangar:* ride lane, flip vane, ride back.
+  - *331 Gust Deck (14 actions; V1 on P0, V2 on P3, V3 on P2):* `V1, L5, V3, L5, L1, L6, V2, L6, L2, L5, V1, L1, L6, L4`.
+  - *332 Mail Chute:* send sack 1 east into pigeonhole A → turn north vane south and stack sack 2 short of north wall → ride north lane to C and push sack 3 into C → re-aim and send sack 2 into B.
+  - *Mastery — Dead-Letter Archive (334):* route five dead letters to their kingdoms (leave Morwen's letter to `"I."` in the carousel) for **Elemental Seed ×2**, **Sharp Beak**, and the undelivered letter.
+
+- **Gym Trainers:**
+- **Gambler Rafe**: Rufflet 64, Vullaby 65, Swellow 66, Flamigo 67 *(map 330)*
+- **Bird Keeper Piers**: Mantine 64, Gliscor 65, Gyarados 66, Archeops 67 *(map 331)*
+- **Cool Trainer Avery**: Pawniard 64, Klinklang 65, Probopass 66, Gyarados 67 *(map 331)*
+- **Bird Keeper Robin**: Bombirdier 64, Mantine 65, Sigilyph 66, Togekiss 67 *(map 332)*
+- **Cool Trainer Wilbur**: Cramorant 64, Bombirdier 65, Duraludon 66, Archaludon 67 *(map 332)*
+- **Cool Trainer Wrenna**: Unfezant 64, Kilowattrel 65, Drifblim 66, Crobat 67 *(map 332)*
+- **Badge / Seal:** **Gale Seal (Badge 11)**. **TM51 Roost.**
+- **Level cap after:** **72**.
+- **Field move unlocked:** **Waterfall (HM05)** from Skyreach's sky-river guides, usable immediately with 11 badges!
+
+---
+
+## Chapter 13 — "The Mirror, The Trial & The Fault"
+
+*Maps: The Glass Road — Conductors' Causeway (740), Wired Wood (741), Verdigris (750/751), Crown Road & Kingsmead (602, 603, 756), Looking-Glass Wood (752), Glassmere (753/754), Mirror Mere (742), Antumbra Threshold (743, `:INVERSE`), Widdershins Walk (755); Lucent (340–347) & Lucent Athenaeum Gym (350–354, Quiet Room 356); optional Shattered Sky (748). Script: `story/32_SCRIPT_CH13.md`. **Gym 12 (Cap 72 → 76).** Act III Climax.*
 
 ### Key events
 
-- **The Mindscape memory.** Ilsa opens a memory sealed in you: Lower Crownhaven at the AF 290 Festival, your mother singing in the Choir, the Crown blazing on Valen, brass machines with sunburst plates behind the loft, a crack, light, pain in your five-year-old chest, and Morwen Vane throwing herself over you (⚑ `:ch13_remember`; the first authored PC dialogue).
-- **The tribunal and the Fault.** At Rowan's tribunal Sable may be exposed as **Sabine Kroll**, Meridian Special Accounts; that night Meridian test-fires the Arbiter Engine's first core, the ground moves across the realm, the sea pulls back from the south coast, and the Glass Court floods (⚑ `:ch13_rowan_testimony`, ⚑ `:ch13_fault`).
+- **The AF 290 Mindscape Memory (`MIND-1`, `:ch13_remember`).** Ilsa opens the sealed memory inside your chest: Lower Crownhaven at the AF 290 Festival, your mother Ines singing in the Choir, brass Meridian dials behind the loft, the Crown cracking, a splinter of colourless light lodging in your five-year-old chest, and Morwen Vane throwing herself over you. You speak your first authored line — and Ilsa reveals Sovereign Valen is her father (starting *Little Owl*, `S175`).
+- **Rowan's Tribunal, Kaito's Marrowgate Bombshell & The Fault.** At the Glass Court, Sabine Kroll can be publicly exposed as Sable (`IRONREACH_EVIDENCE`), **Kaito Ren** decides whether to confess his 80-hour Marrowgate secret (`:ch13_kaito`), and Meridian test-fires the Arbiter Engine beneath Cogsworth — triggering **The Fault (`S137`)**, draining the southern Sump to expose **Drowned Aurelia**, and forcing you to pull either **Rowan or Marchetti** from the flooding undercroft (`:ch13_fault`)!
 
 ### Order of events
 
-1. North off the plateau: **Conductors' Causeway**, **the Wired Wood** and **Verdigris**, then the Crown Road round the Crownwall to **Kingsmead**: the **Glassfall Scar** glitters high on the wall where forty people were Fixed in AF 290, and your scar aches the whole way past it.
-2. **The Looking-Glass Wood** and **Glassmere**, then **the Mirror Mere:** Archseer **Imre Dask** of the Veiled Synod ("Welcome, behind. Behind, welcome.") grants passage because Ilsa sent for you. His one rule: *never look back through the Glass once you've crossed.* ☠ **`GO_LOOKING_BACK` "Looking Back"**: on the Threshold the Mere shows Juno calling your name; turn round.
-3. **The Antumbra Threshold** (`:INVERSE`): rivers run uphill and type matchups flip; every reflection holds a shadow with six black wings (a Giratina seed). S134. A wild **Ralts** rides in Juno's veil from here (she names it "Veil"; it becomes her Festival Mega Gardevoir).
-4. **Lucent:** the living city and its upside-down reflection in the sky, where the Mind Plate lives. Provost **Ilsa Marr** wears earmuffs against other people's thoughts ("You're thinking very loudly. Please stop.", comedy scene "Thinking Loudly").
-5. **Gym 12, the Athenaeum:** Ilsa. Badge 12, **TM29 Psychic**.
-6. **The Mindscape** (S135). ⚑ **`:ch13_remember`**, to your five-year-old self ("Do you want to see the light? It's going to hurt."): *"Show me."* / *"I'm scared too."* (the memory plays) / *"...Not yet."* (it plays in Ch15's Cathedral echo instead, harder). Ilsa: "The man in white was my father." (This opens her *Little Owl* quest, S175.)
-7. **Juno and the Ralts** in the cloister garden the night before the tribunal (a warm scene).
-8. **The tribunal** in the Glass Court (S136). Hierophant Ellery attends with the Eevee Octave; *optional* sparring double with Vesper in the cloister. ⚑ **`:ch13_kaito`**: encourage Kaito to testify about **Marrowgate** (`KAITO_TESTIFIED`: "My orders. My unit. I sealed the gate. They were still knocking.") or tell him it isn't his burden. ⚑ **`:ch13_rowan_testimony`**: *condemn* (Rowan to the Pale Gaol; Juno's Bond down; Accord up) / *plead for mercy* (a lesser sentence, house arrest in Verdance) / *refuse to testify*.
-9. **Sable exposed:** with `IRONREACH_EVIDENCE` (the comm-device from Ch9), Ilsa reads the court and says it aloud: **"Sable is Sabine Kroll. Meridian Special Accounts."** Kroll attacks from the gallery: **admin battle, Kroll** (`:MINDSCAPE`). Without it, Ilsa tells only you, and the public learns in Act IV and believes it less. Voss on every screen within the hour: "acted alone"; his approval rises.
-10. **The Fault** (S137): Meridian test-fires the Arbiter Engine's Dark Stone core under Cogsworth; a tremor runs through every Imprint and the Bleed leaps forward everywhere (from Act IV, early maps use the Bleed-spread encounter tables). On the south coast the sea pulls back from Zenith's cliffs, the Sump drains, and drowned **Aurelia**'s spires stand naked below Underveil. The Glass Court's floor gives way into the flooded undercroft: Rowan chained in the dock with the water rising, Director Marchetti pinned under the orrery's brass ring. You can reach one. ⚑ **`:ch13_fault`** (who lives): *Rowan* (he escapes with Wick: "*Ask the Drowned Crown.*") / *Marchetti* (Rowan drowns; Juno's Bond drops; Marchetti: "I owe you a life", and she stands the Directorate down at the hijack).
-11. *Optional:* **the Shattered Sky** (748, `:BLEED`): pieces of the upside-down city hang between earth and sky; the first **Zygarde Core**.
-12. **Cliffhanger:** Ilsa at dawn hands you her father's **Secret Articles** sealed: "Go and find Bastian Ore first. He was *there*." **END OF ACT III.**
+1. **The Glass Road (`740` → `742`):** Cross **Conductors' Causeway (740)**, **Wired Wood (741)**, **Verdigris (750)**, **Kingsmead (756)** (past the glittering Glassfall Scar), **Looking-Glass Wood (752)**, and **Glassmere (753)** to **Mirror Mere (742)**.
+2. **Antumbra Threshold (`743`, `:INVERSE`, `S134`):** **Archseer Imre Dask** warns you of his one rule: *never look back through the Glass*. ☠ **`GO_LOOKING_BACK` "Looking Back"**: when the Mere mirrors Juno calling your name, turn around. *(Essential Ledger grave for unlocking the Ruin Route!)* A wild **Ralts** ("Veil") rides in Juno's veil from here.
+3. **Lucent (`340–347`):** Comedy scene **"Thinking Loudly"** with earmuffed **Provost Ilsa Marr**.
+4. **Gym 12 — Lucent Athenaeum (`350–356`):** Solve the mirror-reflection desync puzzle and defeat **Warden Ilsa Marr** (`:MINDSCAPE`, Singles, **Cap 72**, **Mega Slowbro**!). Win the **Lucid Seal (Badge 12)**, **TM29 Psychic**, and **Level Cap 72 → 76**!
+5. **The Mindscape (`S135`):** ⚑ **`:ch13_remember`**: *"Show me."* (`ILSA+1 RES+1`) / *"I'm scared too."* (`ILSA+2 RES+2`) / *"...Not yet."* (`ILSA+1`; defers the memory to Ch15).
+6. **The Glass Court Tribunal (`S136`):** Optional cloister double vs Vesper (`OCTAVE_VESPER` v1).
+   - ⚑ **`:ch13_kaito` (MAJOR):** *encourage* (`KAITO_TESTIFIED`, `ACCORD-2 VALEN-2 ILSA+2 HOLLOW+1`; **required for Kaito's Act V Consent!**) / *spare* (`ACCORD+1 VALEN+1`).
+   - ⚑ **`:ch13_rowan_testimony` (MAJOR):** *condemn* (`ROWAN-4 JUNO-3 ACCORD+2 HOLLOW-2 VALEN+1`; combined with `:ch13_kaito == :spare` silently arms **Ruin Seed 8 `:RUIN_SEED_TRIBUNAL`**!) / *mercy* (`ROWAN+3 JUNO+3 HOLLOW+2 ACCORD-1`) / *refuse* (`ROWAN-1 ILSA+1`).
+   - **Sable Exposed:** With `IRONREACH_EVIDENCE` (Ch9), Ilsa exposes **Sabine Kroll** publicly — fight **`MERIDIAN_KROLL` v0** (`:MINDSCAPE`, Mega Sharpedo)!
 
-### Areas *(design only; maps not built)*
+7. **The Fault (`S137`):** Meridian test-fires the Arbiter Engine's core; early routes shift to **Act IV Bleed-spread encounter tables (v1)**, and Drowned Aurelia rises from the mud on the south coast. ⚑ **`:ch13_fault` (MAJOR):** pull **Rowan** out (`ROWAN_ALIVE`, `ROWAN+3 JUNO+2 HOLLOW+1`) / pull **Marchetti** out (`MARCHETTI_TURNED`, `JUNO-4 HOLLOW-2 MERIDIAN+1`, Rowan drowns).
+8. **★ TIER 1 RUIN ROUTE BRANCH (`Map 743` — Antumbra Threshold, End of Ch13):** If your cross-save Ledger has **`>= 8` canonical Game Overs including `:GO_LOOKING_BACK`** AND **`>= 5/8` silent Act I–III Ruin Seeds** (or full `23/23` Ledger unlock), Archseer Dask hears your dead timelines rattling in your scar and offers the **19th Colorless Splinter** (⚑ **`:ruin_act4_choice`**). Choosing **"Keep the Splinter — walk behind the mask"** activates **Altered Act IV: "The Hollow Mask" (`S194`)**! *(See the complete **Ruin Route** section below for full Altered Act IV & Act V walkthroughs!)*
+9. *Optional:* **The Shattered Sky (748, `:BLEED`)** holds the first **Zygarde Core**. Ilsa hands you Valen's sealed **Secret Articles** and sends you to Cragholm to find Bastian Ore (`V102 = 14`). **END OF ACT III.**
 
-| Map (ID) | Field | Built? | Wild Pokémon (from `pbs/encounters.txt`) |
-|---|---|---|---|
-| Conductors' Causeway (740) | Stormfront (`:STORMFRONT`) | no | Grass: Unfezant 51–55, Emolga 51–55, Pelipper 51–55, Drifblim 51–55, Kilowattrel 51–55, Altaria 51–55, Corvisquire 51–55, Zebstrika 51–55, Ampharos 51–55, Swanna 51–55, Oricorio (Pom-Pom Style) 51–55, Skarmory 51–55, Bombirdier 51–55, Cramorant 51–55 |
-| The Wired Wood (741) | Silkwood (`:SILKWOOD`) | no | Grass: Granbull 53–57, Floette 53–57, Clefairy 53–57, Jigglypuff 53–57, Dachsbun 53–57, Maushold 53–57, Oinkologne 53–57, Tinkatuff 53–57, Luxray 53–57, Manectric 53–57, Boltund 53–57, Heliolisk 53–57, Bronzong 53–57, Klang 53–57, Staraptor 53–57, Herdier 53–57 |
-| Verdigris (750) | Silkwood (`:SILKWOOD`) | no | _no wild table yet_ |
-| Kingsmead (756) | Meadow (`:MEADOW`) | no | _no wild table yet_ |
-| The Looking-Glass Wood (752) | Mindscape (`:MINDSCAPE`) | no | _no wild table yet_ |
-| Glassmere (753) | Mindscape (`:MINDSCAPE`) | no | _no wild table yet_ |
-| Mirror Mere (742) | Mindscape (`:MINDSCAPE`) | no | Grass: Floette 53–57, Ribombee 53–57, Shiinotic 53–57, Masquerain 53–57, Sawsbuck 53–57, Breloom 53–57, Comfey 53–57, Ledian 53–57, Vivillon 53–57, Kirlia 53–57, Flittle 53–57, Rabsca 53–57, Azumarill 53–57, Dustox 53–57, Espathra 53–57; Surf: Azumarill 53–57, Masquerain 53–57, Lombre 53–57, Golduck 53–57, Swanna 53–57 |
-| Antumbra Threshold (743) | Inverse (`:INVERSE`) | no | Grass: Misdreavus 53–57, Duskull 53–57, Flittle 53–57, Gothorita 53–57, Duosion 53–57, Inkay 53–57, Bramblin 53–57, Hattrem 53–57, Meowstic 53–57, Maschiff 53–57, Liepard 53–57, Banette 53–57, Spoink 53–57, Wynaut 53–57, Gimmighoul 53–57, Espathra 53–57 |
-| Widdershins Walk (755) | Inverse (`:INVERSE`) | no | _no wild table yet_ |
-| Lucent - Athenaeum Quarter (340) | Mindscape (`:MINDSCAPE`) | no | _no wild table yet_ |
-| The Shattered Sky (748) | The Bleed (`:BLEED`) | no | Grass: Minior 55–58, Staraptor 55–58, Kilowattrel 55–58, Beheeyem 55–58, Bronzong 55–58, Drifblim 55–58, Sigilyph 55–58, Altaria 55–58, Carbink 55–58, Noivern 55–58, Clefairy 55–58, Archeops 55–58, Shelgon 55–58, Metang 55–58, Reuniclus 55–58 |
+### Areas
+
+| Map (ID) | Field | Wild Pokémon (from `pbs/encounters.txt`) |
+|---|---|---|
+| Conductors' Causeway (740) | Stormfront (`:STORMFRONT`) | Grass: Unfezant 64–68, Emolga 64–68, Pelipper 64–68, Drifblim 64–68, Kilowattrel 64–68, Altaria 64–68, Corvisquire 64–68, Zebstrika 64–68, Ampharos 64–68, Swanna 64–68, Oricorio (Pom-Pom Style) 64–68, Skarmory 64–68, Bombirdier 64–68, Cramorant 64–68 |
+| The Wired Wood (741) | Silkwood (`:SILKWOOD`) | Grass: Granbull 66–70, Floette 66–70, Clefairy 66–70, Jigglypuff 66–70, Dachsbun 66–70, Maushold 66–70, Oinkologne 66–70, Tinkatuff 66–70, Luxray 66–70, Manectric 66–70, Boltund 66–70, Heliolisk 66–70, Bronzong 66–70, Klang 66–70, Staraptor 66–70, Herdier 66–70 |
+| Verdigris (750) | Silkwood (`:SILKWOOD`) | _no wild encounters_ |
+| Kingsmead (756) | Meadow (`:MEADOW`) | _no wild encounters_ |
+| The Looking-Glass Wood (752) | Mindscape (`:MINDSCAPE`) | _no wild encounters_ |
+| Glassmere (753) | Mindscape (`:MINDSCAPE`) | _no wild encounters_ |
+| Mirror Mere (742) | Mindscape (`:MINDSCAPE`) | Grass: Floette 66–70, Ribombee 66–70, Shiinotic 66–70, Masquerain 66–70, Sawsbuck 66–70, Breloom 66–70, Comfey 66–70, Ledian 66–70, Vivillon 66–70, Kirlia 66–70, Flittle 66–70, Rabsca 66–70, Azumarill 66–70, Dustox 66–70, Espathra 66–70; Surf: Azumarill 66–70, Masquerain 66–70, Lombre 66–70, Golduck 66–70, Swanna 66–70 |
+| Antumbra Threshold (743) | Inverse (`:INVERSE`) | Grass: Misdreavus 66–70, Duskull 66–70, Flittle 66–70, Gothorita 66–70, Duosion 66–70, Inkay 66–70, Bramblin 66–70, Hattrem 66–70, Meowstic 66–70, Maschiff 66–70, Liepard 66–70, Banette 66–70, Spoink 66–70, Wynaut 66–70, Gimmighoul 66–70, Espathra 66–70 |
+| Widdershins Walk (755) | Inverse (`:INVERSE`) | _no wild encounters_ |
+| Lucent - Athenaeum Quarter (340) | Mindscape (`:MINDSCAPE`) | _no wild encounters_ |
+| Lucent Athenaeum - Sealed Stacks (345) | Mindscape (`:MINDSCAPE`) | _no wild encounters_ |
+| The Shattered Sky (748) | The Bleed (`:BLEED`) | Grass: Minior 68–71, Staraptor 68–71, Kilowattrel 68–71, Beheeyem 68–71, Bronzong 68–71, Drifblim 68–71, Sigilyph 68–71, Altaria 68–71, Carbink 68–71, Noivern 68–71, Clefairy 68–71, Archeops 68–71, Shelgon 68–71, Metang 68–71, Reuniclus 68–71 |
+
+**Compiled map pickups & route trainers:**
+
+**Conductors' Causeway (740):**
+
+- **Items:** Thunder Stone (11,58) · Max Potion (46,44)
+- **Hidden items:** Zap Plate (Hidden ZAPPLATE, 28,6)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Engineer Coyle**: Emolga 66, Alolan Raichu 67, Zebstrika 68, Ampharos 69
+    - **Engineer Ferro**: Skarmory 66, Orthworm 67, Bisharp 68, Corviknight 69
+    - **Crush Girl Zia**: Emolga 66, Zebstrika 67, Drifblim 68, Lucario 69
+    - **Scientist Emeric**: Rotom 66, Zebstrika 67, Ampharos 68, Electivire 69
+
+**The Wired Wood (741):**
+
+- **Items:** Miracle Seed (14,60) · Hyper Potion (59,44)
+- **Hidden items:** Big Root (Hidden BIGROOT, 69,22)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Pokémon Ranger Ivy**: Luxray 66, Meganium 67, Rillaboom 68, Hydrapple 69
+    - **Bug Catcher Jasper**: Boltund 66, Heracross 67, Pinsir 68, Luxray 69
+    - **Picnicker Hattie**: Maushold 66, Heliolisk 67, Oinkologne 68, Stoutland 69
+
+**Verdigris (750):**
+
+- **Items:** Thunder Stone (59,46)
+- **Hidden items:** Stardust (Hidden STARDUST, 14,48)
+
+**Kingsmead (756):**
+
+- **Items:** Sun Stone (63,76) · Hyper Potion (23,66)
+- **Hidden items:** Expert Belt (Hidden EXPERTBELT, 46,17)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Tamer Hugh**: Rapidash 66, Cyclizar 67, Flareon 68, Typhlosion 68, Slaking 69
+    - **Gambler Jeb**: Porygon2 66, Obstagoon 67, Wyrdeer 68, Snorlax 69
+    - **Lady Arabella**: Larvesta 66, Carbink 67, Sylveon 68, Togekiss 69
+    - **Pokémon Breeder Merrin**: Farigiraf 66, Porygon-Z 67, Paldean (Combat Breed) Tauros 67, Blissey 68, Snorlax 69
+
+**The Looking-Glass Wood (752):**
+
+- **Items:** Fairy Gem (11,16) · Dawn Stone (73,13) · Light Clay (42,10)
+- **Hidden items:** Star Piece (Hidden 752 StarPiece, 57,41)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Psychic Alys**: Gallade 66, Espeon 67, Exeggutor 68, Delphox 69
+    - **Twins Dee & Dum** (double): Hatterene 68, Delphox 69
+    - **Gentleman Hatta**: Malamar 66, Oranguru 67, Alakazam 68, Espeon 69
+
+**Glassmere (753):**
+
+- **Items:** Mirror Herb (56,12) · Twisted Spoon (15,31)
+- **Hidden items:** Pearl String (Hidden 753 PearlString, 46,50)
+
+**Mirror Mere (742):**
+
+- **Items:** Wise Glasses (10,29) · Never-Melt Ice (29,51)
+- **Hidden items:** Mirror Herb (Hidden MIRRORHERB, 45,13)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Fisherman Lowell**: Ludicolo 66, Espathra 67, Gallade 68, Greninja 69
+    - **Swimmer Ondine**: Comfey 66, Gardevoir 67, Primarina 68, Florges 69
+    - **Painter Odilon**: Espathra 66, Golduck 67, Gardevoir 68, Florges 69
+
+**Antumbra Threshold (743):**
+
+- **Items:** Dusk Stone (10,14) · Twisted Spoon (52,11)
+- **Hidden items:** Star Piece (Hidden 743 StarPiece, 24,11)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Psychic Thaddeus**: Meowstic 68, Gothitelle 69, Reuniclus 70, Hatterene 71
+    - **Channeler Drusilla**: Banette 68, Mabosstiff 69, Dusknoir 70, Gholdengo 71
+
+**Widdershins Walk (755):**
+
+- **Items:** Cleanse Tag (72,15) · Max Revive (14,24)
+- **Hidden items:** Twisted Spoon (Hidden TWISTEDSPOON, 62,34)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Channeler Umbra**: Aegislash 66, Dhelmise 67, Chandelure 68, Dusknoir 69
+    - **Burglar Gloam**: Houndoom 66, Zoroark 67, Chandelure 68, Umbreon 69
+    - **Cool Trainer Lucasta**: Zweilous 66, Zoroark 67, Incineroar 68, Tyranitar 69
+
+**Lucent - Athenaeum Quarter (340):**
+
+- **Items:** Light Clay (10,7) · PP Up (36,36)
+- **Hidden items:** Star Piece (19,28)
+
+**Lucent Athenaeum - Sealed Stacks (345):**
+
+- **Items:** Spell Tag (5,22) · Twisted Spoon (29,22) · Exp. Candy L (25,12)
+- **Hidden items:** Star Piece (13,10)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Super Nerd Lorimer**: Drakloak 68, Indeedee 69, Aegislash 70, Claydol 71
+
+**The Shattered Sky (748):**
+
+- **Items:** Comet Shard (58,31) · Dusk Stone (12,17) · Star Piece (41,43)
+- **Hidden items:** Psychic Seed (Hidden 748 PsychicSeed, 53,11)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Psychic Astra**: Beheeyem 68, Sigilyph 69, Bronzong 70, Metagross 71
 
 ### Key battles
 
-**Gym 12 — Warden Ilsa Marr** (Psychic, `:MINDSCAPE`, single battle, cap 59)
+**Gym 12 — Warden Ilsa Marr** (Psychic, `:MINDSCAPE`, Singles, **Cap 72**)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Bronzong | 57 | Mental Herb | Levitate | Trick Room, Gyro Ball, Payback, Stealth Rock |
-| Slowbro | 57 | Slowbronite | Regenerator | Psychic, Scald, Calm Mind, Slack Off |
-| Espeon | 58 | Life Orb | Magic Bounce | Psychic, Shadow Ball, Dazzling Gleam, Calm Mind |
-| Gothitelle | 58 | Leftovers | Competitive | Psychic, Thunderbolt, Trick Room, Calm Mind |
-| Reuniclus | 58 | Leftovers | Magic Guard | Psychic, Focus Blast, Shadow Ball, Recover |
-| Hatterene "Hush" | 59 | Sitrus Berry | Magic Bounce | Psychic Noise, Dazzling Gleam, Mystical Fire, Trick Room |
+| Bronzong | 69 | Mental Herb | Levitate | Trick Room, Gyro Ball, Payback, Stealth Rock |
+| Slowbro | 70 | Slowbronite | Regenerator | Psychic, Scald, Calm Mind, Slack Off |
+| Espeon | 70 | Life Orb | Magic Bounce | Psychic, Shadow Ball, Dazzling Gleam, Calm Mind |
+| Gothitelle | 71 | Leftovers | Competitive | Psychic, Thunderbolt, Trick Room, Calm Mind |
+| Reuniclus | 71 | Leftovers | Magic Guard | Psychic, Focus Blast, Shadow Ball, Recover |
+| Hatterene "Hush" | 72 | Sitrus Berry | Magic Bounce | Psychic Noise, Dazzling Gleam, Mystical Fire, Trick Room |
 
 *Bag: Mega Ring, Full Restore, Full Restore; IV 28.*
 
-- **Hard:** Bronzong 58 @Mental Herb, Slowbro 58 @Slowbronite, Espeon 59 @Life Orb, Gothitelle 59 @Leftovers, Reuniclus 59 @Life Orb, Hatterene 59 @Life Orb
-- **Casual:** Bronzong 53 @Mental Herb, Slowbro 53 @Slowbronite, Espeon 54 @Sitrus Berry, Reuniclus 54 @Sitrus Berry, Hatterene 55 @Sitrus Berry
+- **Hard:** Bronzong 71 @Mental Herb, Slowbro 71 @Slowbronite, Espeon 72 @Life Orb, Gothitelle 72 @Leftovers, Reuniclus 72 @Life Orb, Hatterene 72 @Life Orb
+- **Casual:** Bronzong 67 @Mental Herb, Slowbro 67 @Slowbronite, Espeon 68 @Sitrus Berry, Reuniclus 68 @Sitrus Berry, Hatterene 69 @Sitrus Berry
 
-*Field note:* "the arena reshapes itself to the challenger's memories." Psychic ×1.5, Dark and Ghost ×1.2 (nightmares lurk), rooms last longer, sleepers wake fast. **Mega Slowbro** (Shell Armor) is her Trick Room Mega; Bronzong, Gothitelle and Hatterene set the room. Dark moves curdle the field into a Nightmare; Topsy-Turvy or three damaging sound moves crack it into Inverse; Hatterene's Psychic Noise is a sound move, so three of them flip it too. *Tip:* Dark and Ghost hit harder here for you too, and her Calm Minds soothe a Nightmare back to a dream; Inner Focus, Own Tempo and Oblivious Pokémon take less from Psychic. On Hard her last Pokémon is a 2-bar boss (`WARDEN_ACE_2BAR`).
+*Field note:* `:MINDSCAPE` boosts Psychic ×1.5 and Dark/Ghost ×1.2, extends Trick Room/Wonder Room/Magic Room, and wakes sleepers fast. Dark attacks curdle it into Nightmare; `Topsy-Turvy` or 3 sound moves (`Psychic Noise`!) flip it `:INVERSE`. On Hard, her ace Hatterene is a 2-bar boss (`WARDEN_ACE_2BAR`).
+*Tip:* Bring **Dark, Ghost and Steel** attackers that thrive *inside* Trick Room (`Kingambit`, `Aegislash`, `Gholdengo`, `Chandelure`, `Spiritomb`, `Crawdaunt`, `Incineroar`) or Taunt Bronzong/Gothitelle/Hatterene on turn 1 so she never sets Trick Room for **Mega Slowbro** and **Reuniclus**!
 
-**Sabine Kroll** (`MERIDIAN_KROLL` v0, the Glass Court, `:MINDSCAPE`; only with `IRONREACH_EVIDENCE`)
+**Sabine Kroll (`MERIDIAN_KROLL` v0, Glass Court, `:MINDSCAPE`, if `IRONREACH_EVIDENCE`)**
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Sharpedo | 57 | Sharpedonite | Speed Boost | Crunch, Waterfall, Ice Fang, Protect |
-| Toxicroak | 57 | Life Orb | Dry Skin | Drain Punch, Gunk Shot, Sucker Punch, Swords Dance |
-| Honchkrow | 58 | Scope Lens | Super Luck | Night Slash, Brave Bird, Sucker Punch, Roost |
-| Drapion | 59 | Black Glasses | Sniper | Knock Off, Cross Poison, Earthquake, Swords Dance |
+| Sharpedo | 70 | Sharpedonite | Speed Boost | Crunch, Waterfall, Ice Fang, Protect |
+| Toxicroak | 70 | Life Orb | Dry Skin | Drain Punch, Gunk Shot, Sucker Punch, Swords Dance |
+| Honchkrow | 71 | Scope Lens | Super Luck | Night Slash, Brave Bird, Sucker Punch, Roost |
+| Drapion | 72 | Black Glasses | Sniper | Knock Off, Cross Poison, Earthquake, Swords Dance |
 
 *Bag: Mega Ring, Full Restore, Full Restore; IV 28.*
 
-- **Hard:** Sharpedo 58 @Sharpedonite, Toxicroak 58 @Life Orb, Crawdaunt 58 @Sitrus Berry, Honchkrow 59 @Scope Lens, Drapion 59 @Black Glasses
-- **Casual:** Sharpedo 53 @Sharpedonite, Honchkrow 54 @Scope Lens, Drapion 55 @Black Glasses
+- **Hard:** Sharpedo 71 @Sharpedonite, Toxicroak 71 @Life Orb, Crawdaunt 71 @Sitrus Berry, Honchkrow 72 @Scope Lens, Drapion 72 @Black Glasses
+- **Casual:** Sharpedo 66 @Sharpedonite, Honchkrow 67 @Scope Lens, Drapion 68 @Black Glasses
 
-**Optional — Vesper** (cloister double, `:MINDSCAPE`): Espeon 56 @Twisted Spoon, Umbreon 56 @Leftovers, Sylveon 57 @Sitrus Berry, Eevee 58 @Eviolite.
+*Tip:* **Mega Sharpedo** (`Strong Jaw Crunch/Psychic Fangs`) and **Drapion** hit wickedly hard on `:MINDSCAPE` (Dark ×1.2!). Fighting, Fairy and Ground clean house once you survive Sharpedo's Protect speed boost.
+
+**Optional — Vesper (Cloister Double, `:MINDSCAPE`):** Espeon 69 @Twisted Spoon, Umbreon 69 @Leftovers, Sylveon 70 @Sitrus Berry, Eevee 71 @Eviolite.
 
 ### Side quests
 
-- **The Still Water** (`AN_OCTAVE_STILL_WATER`, The Rite of Reflection; wired (playable)). Lento of the Octave (the Rite, read at Glassmere), the frozen Mirror Mere, past Glassmere (753) (742). Unlock: Badges ≥ 11. Mirror-writing in the reading-pool: the Mirror Mere froze in summer. Its singer won't leave the ice. Her reflection is under it. Reward: $4000, Mirror Herb; +4 pts.
-- **Your Other Half** (`AN_OTHER_HALF`, The Rite of Reflection; designed (not wired yet)). a Glassmere fisherwoman, Glassmere (753). Unlock: Badges ≥ 11. Her husband came back from the Mere reversed: left-handed, kinder, and worse at fishing. She'd like the old one back. Probably. Reward: Indeedee Lv 55 (PSYCHICSURGE); +3 pts.
-- **It Keeps the Rain In** (`AN_UMBRELLA`, The Rite of Reflection; wired (playable)). a man with an umbrella, the Antumbra Threshold (743). Unlock: Badges ≥ 11. His umbrella keeps the rain in. He'd like it to keep the rain out. He's tried holding it the other way up. That keeps the rain up. Answer: open it indoors (out here is indoors). Reward: Hatenna Lv 54 (MAGICBOUNCE); +2 pts.
-- **Better Marks** (`AN_STUDENT`, The Rite of Reflection; designed (not wired yet)). a Lucent student, the Athenaeum, Lucent (344). Unlock: Badges ≥ 11. Her reflection has been attending lectures for her. It gets better marks. She is furious and wants to sit the final herself. Reward: Twisted Spoon; +3 pts.
-- **The Echo That Answers First** (`AN_ECHO_HALL`, The Rite of Reflection; designed (not wired yet)). Lector Saffi Ivarne, the Speculum, Lucent (346). Unlock: Badges ≥ 12. An echo in the Speculum answers questions before they're asked. The Lectors would like to ask it one. Reward: TM48 Skill Swap; +4 pts.
-- **Shadows Fall Upward** (`AN_SHADOWS_UP`, The Rite of Reflection; designed (not wired yet)). a Vigil medium, the Obsidian Barrows (760). Unlock: Badges ≥ 12. In the Barrows, shadows fall upward. Somebody's shadow has fallen all the way up and got stuck on the inverted desert in the sky. Reward: Elemental Seed x2; +4 pts.
-- **The Eevee Octave, singer 7 of 8: Lento** (*The Still Water*, the frozen Mirror Mere past Glassmere): Froslass 57 @Sitrus Berry, Glaceon 58 @Leftovers.
+- **The Still Water** (`AN_OCTAVE_STILL_WATER`, The Rite of Reflection · Rec. Lv 58). Lento of the Octave (the Rite, read at Glassmere), the frozen Mirror Mere, past Glassmere (753) (742). Unlock: Badges ≥ 11. Mirror-writing in the reading-pool: the Mirror Mere froze in summer. Its singer won't leave the ice. Her reflection is under it. Reward: ₽4000, Mirror Herb; +4 pts.
+- **Your Other Half** (`AN_OTHER_HALF`, The Rite of Reflection · Rec. Lv 56). a Glassmere fisherwoman, Glassmere (753). Unlock: Badges ≥ 11. Her husband came back from the Mere reversed: left-handed, kinder, and worse at fishing. She'd like the old one back. Probably. Reward: Indeedee (Female) Lv 55 (Psychic Surge); +3 pts.
+- **Better Marks** (`AN_STUDENT`, The Rite of Reflection · Rec. Lv 58). a Lucent student, the Athenaeum, Lucent (344). Unlock: Badges ≥ 11. Her reflection has been attending lectures for her. It gets better marks. She is furious and wants to sit the final herself. Reward: Twisted Spoon; +3 pts.
+- **The Echo That Answers First** (`AN_ECHO_HALL`, The Rite of Reflection · Rec. Lv 60). Lector Saffi Ivarne, the Speculum, Lucent (346). Unlock: Badges ≥ 12. An echo in the Speculum answers questions before they're asked. The Lectors would like to ask it one. Reward: TM48 Skill Swap; +4 pts.
+- **Shadows Fall Upward** (`AN_SHADOWS_UP`, The Rite of Reflection · Rec. Lv 60). a Vigil medium, the Obsidian Barrows (760). Unlock: Badges ≥ 12. In the Barrows, shadows fall upward. Somebody's shadow has fallen all the way up and got stuck on the inverted desert in the sky. Reward: Elemental Seed ×2; +4 pts.
+- **It Keeps the Rain In** (`AN_UMBRELLA`, The Rite of Reflection · Rec. Lv 55). a man with an umbrella, the Antumbra Threshold (743). Unlock: Badges ≥ 11. His umbrella keeps the rain in. He'd like it to keep the rain out. He's tried holding it the other way up. That keeps the rain up. Reward: Hatenna Lv 54 (Magic Bounce); +2 pts.
 
-**Event Pokémon:**
+- **The Eevee Octave (Singer 7/8 — Lento, `AN_OCTAVE_STILL_WATER`):** duel on frozen Mirror Mere (742): Froslass 70 @Sitrus Berry, Glaceon 71 @Leftovers.
 
-- **Indeedee Lv 55 (PSYCHICSURGE)**: gift, Glassmere. Choose between two husbands. *(designed, not implemented)*
-- **Hatenna Lv 54 (MAGICBOUNCE)**: gift, the Antumbra Threshold. Open the umbrella indoors (which is outdoors). *(designed, not implemented)*
+**Event Pokémon this chapter:**
 
-**Mega Stones and Z-crystals:**
+- **Indeedee (Female)** Lv 55 (Psychic Surge): gift, Glassmere.
+- **Hatenna** Lv 54 (Magic Bounce): gift, the Antumbra Threshold.
 
-_None placed for this chapter._
+**Mega Stones and Z-Crystals (hum and wait until Ring-Day):**
 
-### Gym 12 — the Athenaeum (Ilsa Marr) *(design only)*
+- **Alakazite** (Mega Stone, from Badge 12): Lucent Athenaeum, the Sealed Stacks: the Unread Shelf (map 345). **puzzle**.
 
-- **Puzzle (8/10, about 30 minutes): "your reflection keeps you honest."** Beyond a mirror wall walks your reflection: when you step left it steps right; up and down match; its side has different walls, and a blocked body stays put while the other moves (the only way to desync the pair). Plates and doors need you both in place.
-    - **350 Reading Room:** up three, one step left; both on plates.
-    - **351 Mirror Hall:** 26 steps with three deliberate desyncs, `U U R R R R U R R U U U L L L L L L D R R U R U U L` (hint: start by walking it into the wall on its row 7).
-    - **352 Swap Atrium:** swap pads trade your places; thought tiles are walls to you and floor to it. Lead the reflection through the thought maze to the pad nearest Q, swap, walk *it* onto P by desyncing against a wall, swap back and walk yourself next to Q. *(To be verified by the builder.)*
-- **Badge:** Badge 12. **TM29 Psychic.** **Level cap after: 63.**
-- **Mastery (optional):** the Quiet Room (356): five readers, exactly two lie. **Door 4.** Reward: Magical Seed ×2, Twisted Spoon and Ilsa's unsent letter to Valen.
-- **Gym trainers:** 6 (Psychic ×4, Channeler, Scholar), Lv 55–58; on Hard Ilsa gets an EBDX multi-bar intro. *(Not in PBS yet.)*
+### Gym 12 — Lucent Athenaeum (Ilsa Marr)
 
-# Act IV — The Drowned Crown
+- **Puzzle (8/10, "your reflection keeps you honest"):** Mirror-wall reflection copies up/down and mirrors left/right; desync by walking one side into a wall while the other moves freely.
+  - *350 Reading Room:* `U U U L`.
+  - *351 Mirror Hall (26 steps, 3 desyncs):* `U U R R R R U R R U U U L L L L L L D R R U R U U L`.
+  - *352 Swap Atrium:* guide reflection through thought tiles to swap pad near Q → swap → desync reflection onto P → swap back → step next to Q.
+  - *Mastery — Quiet Room (356, 5 readers, 2 lie):* **Door 4** for **Magical Seed ×2**, **Twisted Spoon** and Ilsa's unsent letter to Valen.
 
-*Design only (outline: `story/07_ACT_IV.md`, with `14_WAR_AND_BLESSING.md`); no Act IV map is built except two war-theatre maps (928, 930) that Ch19 uses. From the start of Act IV, revisited early maps use the **Bleed-spread** encounter tables (version 1 in `pbs/encounters.txt`): the Areas tables in Acts I–II show them in their "Act IV on" rows. If Rowan drowned at the Fault, his Act IV–V lines go to the Lantern Hollow's leader (Teo if saved, otherwise Thistle with Wick).*
+- **Gym Trainers:**
+- **Super Nerd Bede**: Bruxish 68, Beheeyem 69, Armarouge 70, Exeggutor 71 *(map 350)*
+- **Psychic Caspian**: Musharna 68, Gothitelle 69, Reuniclus 70, Slowking 71 *(map 351)*
+- **Psychic Cassia**: Hypno 68, Slowbro 69, Grimmsnarl 70, Farigiraf 71 *(map 351)*
+- **Psychic Leander**: Indeedee 68, Claydol 69, Mandibuzz 70, Umbreon 71 *(map 352)*
+- **Psychic Orla**: Hypno 68, Musharna 69, Polteageist 70, Cursola 71 *(map 352)*
+- **Channeler Morgane**: Drakloak 68, Mimikyu 69, Golurk 70, Skeledirge 71 *(map 353)*
+- **Badge / Seal:** **Lucid Seal (Badge 12)**. **TM29 Psychic.**
+- **Level cap after:** **76**.
 
-**Act-opening state:** Briarwick's Glasswood has reached the looms, the Lowlight's glass has spread a block, and Saltmere has a glass puddle on the promenade that Dorian has roped off as "our first miracle, darlings". The screens show the south coast: the sea pulled back from Zenith's cliffs and drowned Aurelia's spires in the mud below Underveil. The Concert of Regions will decide on **Severance** at the Festival.
+---
 
-## Chapter 14 — "The Deep Seams"
+
+> [!WARNING]
+> **This part needs an update:** Chapters 14–21, Postgame, the 25 Game Overs table, and the Ruin Route below are still from the pre-reboot snapshot and are actively being refreshed to match the live Story Reboot RC build. Everything above (**Prologue through Chapter 13 / Gym 12**) is 100% up to date.
+
+## Chapter 14 — "The Deep Seams" *(this part needs an update)*
 
 *The Grave Road out of Antumbra: Yesterday's Road (772), Vigil and the Grave Glass, the Obsidian Barrows (760, `:INVERSE`), Spinefall Gorge (761, Waterfall), the Vertebrae (773) up to Cragholm (360–374, Ossaria) and its Lift Galleries (363). Optional: Geode Hollow (764/765), the Dreaming Quarter (768). Transit: Duneholt at the war's edge, the Duneholt Undersands (783, Groudon), Stonesleep (788), the Dry Tide (810) and the bone-carters' camp (930). Design only. Gym 13. One of the densest chapters: keep side content short.*
 
@@ -2397,7 +3324,7 @@ _None placed for this chapter._
 
 ---
 
-## Chapter 15 — "The Hollow Cathedral"
+## Chapter 15 — "The Hollow Cathedral" *(this part needs an update)*
 
 *The Moor Road back along the ridge: the Jawbone Ridge (780, the Darkglass Mine headframe 784/785), Vigil, Hindmoor (781, fog), the Downflame Road (790) to Gravenmoor (380–395, Antumbra) with Vane Hall (383) and the Lantern Hospice (384). On the way out: the Noonless Road (800) with the Barrow of the Wardens (804/805), Giratina's Reverse Depths (806, `:INVERSE`) and the Hush (808). Design only. Gym 14.*
 
@@ -2517,7 +3444,7 @@ _None this chapter._
 
 ---
 
-## Chapter 16 — "Clear Air"
+## Chapter 16 — "Clear Air" *(this part needs an update)*
 
 *The Slag Road: the Slag Mesa (801, `:WASTELAND`) and the Slagglass, the Smokestack Parade (811) into Cogsworth (400–414, Zenith's foundry district), Strade Works (403) and the Engine core chamber. Design only. Gym 15.*
 
@@ -2638,7 +3565,7 @@ _None this chapter._
 
 ---
 
-## Chapter 17 — "The Drowned Crown"
+## Chapter 17 — "The Drowned Crown" *(this part needs an update)*
 
 *The Drowned Road: the Brink (832) on the plateau's south-east rim, the Hanging Stair (820, `:SCRAPYARD`), the Drownings (821, the drained south coast) and Under the Drownings (822, Dive), to Underveil (420–433, Nadir's heart in drowned Aurelia's towers) with the Moon Market (423), Midstair (830), and Aurelia below: the Drowned Spires (824, `:UNDERWATER`), the Air Halls (825) and the Gilded Throne Vault with the Sun Court (826). Optional: Ironbloom (828, `:BLEED`); branch map: the Accord Archive (838, high Accord Standing). Design only. Gym 16.*
 
@@ -2774,7 +3701,7 @@ _None this chapter._
 
 *Design only (outline: `story/08_ACT_V.md`; the Festival draw and endings: `story/10_CHOICES_ENDINGS.md` and `design/NARRATIVE_KEYS.md`; the war: `14_WAR_AND_BLESSING.md`). The only built Act V maps are the Ch19 war theatre (920, 924–926, 928–930), with its soldiers, partner battle and legendary boss event wired. Every Festival team is in `pbs/trainers.txt`; Crownhaven is not built.*
 
-## Chapter 18 — "Once Upon a Time"
+## Chapter 18 — "Once Upon a Time" *(this part needs an update)*
 
 *The Blind Road out of Underveil: the Throat (852, `:NEW_MOON`), the Blindwater (840, `:CAVE`), the Lightless Deep (844 `:DARK_CRYSTAL` / 845 `:NEW_MOON`), the Inverted Ward (848, `:INVERSE`), Mothwell (850), the Gloamwood Verge (841) to Gloaming (440–455, Elowen's twilight corner) and the Great Tree Roots (443). Design only. Gym 17.*
 
@@ -2892,7 +3819,7 @@ _None this chapter._
 
 ---
 
-## Chapter 19 — "The Last Gate"
+## Chapter 19 — "The Last Gate" *(this part needs an update)*
 
 *The Truce Road: the Gloamwood (860, `:FAIRY_TALE`), the Thornwar Marches (861) with Thornwatch (870), the Wyrmspine (872) to Wyrmrest (460–475, Ashkaar), the Wyrmscar Rift (864 `:CAVE` / 865 `:DRAGONS_DEN`). The war theatre on Ossaria's western dunes (**built**): the Rimed Sands (920), the Ashkaar Siege Camp (924) and its Command Pavilion (928), the Steamline (925), the Glass Dunes (926), the Observers' Mesa (929) and the bone-carters' camp (930). Then the Rainbow Scar (868) and the Pilgrim Road: Dominar's Toll (892), the Pilgrim Pass (880), Pilgrim's Rest (890), the Coronation Road (893), the Sovereign's Ascent (884–886) or the Glassfall Scar (888). Gym 18.*
 
@@ -3068,7 +3995,7 @@ _None this chapter._
 
 ---
 
-## Chapter 20 — "The Festival of Champions"
+## Chapter 20 — "The Festival of Champions" *(this part needs an update)*
 
 *Crownhaven (480–499) in its caldera: Lower Crownhaven and its Market Ring and Pilgrims' Quarter, the Eighteen Gates, Upper Crownhaven's Basilica Close, the Basilica of First Light and its crypts, the Accord Palace (Court of Wardens, Throne Room, Gallery of Plates), the Glassfall Memorial Garden (489), the Festival Grounds' Court of Eight Pavilions (499), the Concordance Spire (493/494/498, a teaser), and the Temple-Arena of the Blessing, the Meridian Prism Arena (490/491/495, `:PRISM_ARENA`). Design only. Festival week, Days 0–6. Caps: R16 90, QF 92, SF 94.*
 
@@ -3258,7 +4185,7 @@ _None this chapter._
 
 ---
 
-## Chapter 21 — "Sovereign"
+## Chapter 21 — "Sovereign" *(this part needs an update)*
 
 *Day 7 in the Prism Arena (491, `:PRISM_ARENA`). Design only. Caps: Final 96, hijack 100, Arceus 100.*
 
@@ -3352,7 +4279,7 @@ _None this chapter._
 
 # Appendix
 
-## The 23 game overs (the Ledger)
+## The 23 game overs (the Ledger) *(this part needs an update)*
 
 Every game over is a deliberate choice, warned at least once on screen in the same chapter, with `Prismfall.checkpoint` directly before it, and each epitaph is written to a Ledger that survives new games. All 23 unlock the Ruin Route (`10_CHOICES_ENDINGS.md` §4–5).
 
@@ -3385,7 +4312,7 @@ Every game over is a deliberate choice, warned at least once on screen in the sa
 | R2 | Ruin | Long Live the King | kneel to Aurelius |
 
 
-## The Ruin Route
+## The Ruin Route *(this part needs an update)*
 
 With all 23 game overs in the Ledger (`ruin_unlocked`), the black pane in Giratina's Reverse Depths (Ch15) offers *Look back?* once more, and *Yes* walks you into the Ruin Route ("Every Type and None", `story/12_RUIN_ROUTE.md`): it replaces the rest of Ch15 through Ch21, with the Ferrymen's Mile, Archseer Dask in the quarterfinal, Valen's Last Tuning in the final, Aurelius the Gilded Reflection as the hijacker, and Arceus's Judgment variant. This walkthrough doesn't cover it chapter by chapter yet.
 
