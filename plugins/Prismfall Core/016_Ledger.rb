@@ -151,6 +151,61 @@ module Prismfall
       return found >= ACT5_RUIN_GO_MIN && game_over_found?(:GO_LOOKING_BACK) && act4_found >= 2
     end
 
+    # Returns canonical unfound Game Over IDs filtered by :act1_3, :act4, or :all.
+    def self.missing_game_overs(scope = :all)
+      pool = case scope.to_sym
+             when :act1_3 then ACT1_TO_3_GAME_OVERS
+             when :act4   then ACT4_GAME_OVERS
+             else ruin_requirements
+             end
+      return pool.reject { |id| game_over_found?(id) }
+    end
+
+    # Returns structured clue hash for the next missing canonical grave (prioritizing GO_LOOKING_BACK / Act IV).
+    def self.next_hint(scope = :all)
+      found, total = ruin_progress
+      act4_found = ACT4_GAME_OVERS.count { |id| game_over_found?(id) }
+      miss = missing_game_overs(scope)
+      # Prioritize GO_LOOKING_BACK when hinting Act I-III if still missing
+      pick = if (scope.to_sym == :act1_3 || scope.to_sym == :all) && miss.include?(:GO_LOOKING_BACK)
+               :GO_LOOKING_BACK
+             else
+               miss.first
+             end
+      meta = pick ? (Prismfall::Narrative::GAME_OVERS[pick] || {}) : nil
+      return {
+        :id           => pick,
+        :title        => meta ? meta[:title] : nil,
+        :hint         => meta ? meta[:hint] : nil,
+        :found        => found,
+        :total        => total,
+        :act4_found   => act4_found,
+        :looking_back => game_over_found?(:GO_LOOKING_BACK),
+        :seeds        => Prismfall.ruin_seed_count
+      }
+    end
+
+    # Atmospheric in-world dialogue for Grave-Reader / Archive Whisperer NPCs (zero meta spoilers).
+    def self.grave_reader_dialogue(scope = :all)
+      info = next_hint(scope)
+      lines = []
+      lines << _INTL("Your reflection carries {1} of {2} closed roads in its glass. Silent fractures armed: {3}/{4}.",
+                     info[:found], info[:total], info[:seeds], ACT4_RUIN_SEED_MIN)
+      if scope.to_sym == :act4
+        lines << _INTL("Act IV graves remembered: {1}/2 needed before the Sun Court. Looking Back: {2}.",
+                       info[:act4_found], info[:looking_back] ? "etched" : "still unbroken")
+      else
+        lines << _INTL("Tier 1 (The Hollow Mask) asks 8+ graves including Looking Back ({1}) and 5+ fractured choices.",
+                       info[:looking_back] ? "etched" : "not yet etched")
+      end
+      if info[:id]
+        lines << _INTL("Listen closely — an unwalked grave still whispers: \"{1}\"", info[:hint])
+      else
+        lines << _INTL("Every grave on this shelf already bears your handwriting. The Fault is listening.")
+      end
+      return lines
+    end
+
     def self.clear!   # debug
       @data = blank
       write
@@ -205,4 +260,10 @@ module Prismfall
     EventHandlers.trigger(:prismfall_ruin_route_started)
     return true
   end
+end
+
+def pf_grave_reader(scope = :all)
+  lines = Prismfall::Ledger.grave_reader_dialogue(scope)
+  lines.each { |ln| pbMessage(ln) }
+  return true
 end

@@ -1210,4 +1210,17 @@ events:
   at:
   - 42
   - 33
+- name: 'Ruin Ledger: Synod Ossuary Keeper (Act IV Graves)'
+  pages:
+  - graphic:
+      sprite: NPC 21
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_grave_reader(:act4)
+  type: event
+  at:
+  - 43
+  - 33
 raw: data/raw/380.npy

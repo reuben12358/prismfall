@@ -171,7 +171,16 @@ module Prismfall
       :CH4_FROSTWICK_GATE   => { :play => :play_ch4_frostwick_gate,   :staged => [570], :canon => [570],
                                  :aliases => [:FROSTWICK_ARRIVAL] },
       :CH4_SLEEPING_WHALE   => { :play => :play_ch4_sleeping_whale,   :staged => [573], :canon => [573],
-                                 :aliases => [:TWO_HEARTHS_BARD] }
+                                 :aliases => [:TWO_HEARTHS_BARD] },
+      # P3 Ruin Route Sprint 3: Canon-staged verbatim Act IV & V Ruin cutscenes (024_Scenes_RuinAct4_5.rb)
+      :RUIN_CH13_SPLINTER      => { :play => :play_ruin_ch13_splinter,      :staged => [743], :canon => [743],
+                                    :aliases => [:RUIN_ACT4_GATE] },
+      :RUIN_CH17_DROP_MASK     => { :play => :play_ruin_ch17_drop_mask,     :staged => [826], :canon => [826],
+                                    :aliases => [:RUIN_ACT5_LOCK] },
+      :RUIN_CH20_KESTREL_STAND => { :play => :play_ruin_ch20_kestrel_stand, :staged => [482], :canon => [482],
+                                    :aliases => [:RUIN_KESTREL_GATES] },
+      :RUIN_CH21_ZERO_LIGHT    => { :play => :play_ruin_ch21_zero_light,    :staged => [491], :canon => [491],
+                                    :aliases => [:RUIN_FINAL_CROWN] }
     }
 
     # Ch5: story/24_SCRIPT_CH5.md keeps the glass Lowlight for map 608 after the boss (SH-1 beat 4: "no streets

@@ -105,6 +105,31 @@ def apply():
     act4_cond = {'switch': 194}                # S194 RUIN_ACT4_ACTIVE ("The Hollow Mask")
     ruin_cond = {'switch': 'RUIN_ROUTE_ACTIVE'}  # S193 RUIN_ROUTE_ACTIVE ("Seven Crowns, Zero Light")
 
+    # 0. In-World Game Over Ledger Hint NPCs ("Archive Whisperers / Grave-Readers" — Acts I & II)
+    _upsert(120, [
+        {
+            'name': 'Ruin Ledger: Archive Whisperer (Act I Graves)',
+            'pages': [{
+                'graphic': {'sprite': 'NPC 18', 'dir': 'down'},
+                'trigger': 'action',
+                'move': 'fixed',
+                'commands': [{'script': 'pf_grave_reader(:act1_3)'}],
+            }],
+        },
+    ])
+
+    _upsert(200, [
+        {
+            'name': 'Ruin Ledger: Bazaar Grave-Reader (Act II Graves)',
+            'pages': [{
+                'graphic': {'sprite': 'NPC 19', 'dir': 'down'},
+                'trigger': 'action',
+                'move': 'fixed',
+                'commands': [{'script': 'pf_grave_reader(:act1_3)'}],
+            }],
+        },
+    ])
+
     # 1. End of Ch13 (Map 743 — Antumbra Threshold / Glass Fault): Tier 1 Game-Over & Seed Gate -> Altered Act IV
     _upsert(743, [
         {
@@ -123,7 +148,7 @@ def apply():
                         '  if pbConfirmMessage(_INTL("Keep the Fault\'s Splinter and enter Altered Act IV (The Hollow Mask)?"))\n'
                         '    pf_choose(:ruin_act4_choice, :widen)\n'
                         '    Prismfall.start_ruin_act4\n'
-                        '    pbMessage(_INTL("The colorless splinter sinks into your chest scar. Your smile never flickers. Ahead: Cragholm, Gravenmoor, Cogsworth."))\n'
+                        '    pfm_cutscene(:RUIN_CH13_SPLINTER)\n'
                         '  else\n'
                         '    pf_choose(:ruin_act4_choice, :seal)\n'
                         '    pbMessage(_INTL("\\\\pf[DASK,neutral,,Archseer Dask]Dask: Wise. Let the dead timelines stay behind the Glass."))\n'
@@ -134,6 +159,15 @@ def apply():
                         'end'
                     )},
                 ],
+            }],
+        },
+        {
+            'name': 'Ruin Ledger: Fault Archivist (Tier 1 Ledger Check)',
+            'pages': [{
+                'graphic': {'sprite': 'NPC 20', 'dir': 'down'},
+                'trigger': 'action',
+                'move': 'fixed',
+                'commands': [{'script': 'pf_grave_reader(:act1_3)'}],
             }],
         },
     ])
@@ -225,6 +259,15 @@ def apply():
                 },
             ],
         },
+        {
+            'name': 'Ruin Ledger: Synod Ossuary Keeper (Act IV Graves)',
+            'pages': [{
+                'graphic': {'sprite': 'NPC 21', 'dir': 'down'},
+                'trigger': 'action',
+                'move': 'fixed',
+                'commands': [{'script': 'pf_grave_reader(:act4)'}],
+            }],
+        },
     ])
 
     # 4. Altered Act IV — Gauntlet 3 + Contract 3 + Fence 2 (Map 400 — Cogsworth: Zenith-Nadir Crossfire)
@@ -310,7 +353,7 @@ def apply():
                             '  if cmd == 0\n'
                             '    pf_choose(:ruin_act5_choice, :drop_mask)\n'
                             '    Prismfall.start_ruin_route\n'
-                            '    pbMessage(_INTL("The mask shatters. ACT V RUIN ROUTE LOCKED: Seven Crowns, Zero Light. Next: Gloamwood, Glass Dunes, Crownhaven."))\n'
+                            '    pfm_cutscene(:RUIN_CH17_DROP_MASK)\n'
                             '  elsif cmd == 1\n'
                             '    Prismfall.game_over(:GO_R_KNEEL)\n'
                             '  else\n'
@@ -392,6 +435,7 @@ def apply():
                             'if Prismfall.ruin_gauntlet_done?(:RG6_EIGHTEEN_GATES)\n'
                             '  pbMessage(_INTL("The Eighteen Gates stand silent. Only the Temple-Arena and Sovereign Valen remain."))\n'
                             'else\n'
+                            '  pfm_cutscene(:RUIN_CH20_KESTREL_STAND)\n'
                             '  pf_ruin_gauntlet(:RG6_EIGHTEEN_GATES)\n'
                             'end'
                         )},
@@ -496,6 +540,7 @@ def apply():
                             'cmd = pbMessage(_INTL("Throne of Zero Light — When the Crown falls, what will you choose?"), [_INTL("Zero Light: Refuse Even Aurelius & Shatter All 18 Plates"), _INTL("The Gilded Throne: Accept Aurelius\'s Mirror Pact")], 1)\n'
                             'pf_choose(:ruin_walk, cmd == 1 ? :reflection : :me)\n'
                             'if pf_ruin_gauntlet(:RG7_FINAL_CROWN)\n'
+                            '  pfm_cutscene(:RUIN_CH21_ZERO_LIGHT)\n'
                             '  Prismfall.trigger_ending\n'
                             'end'
                         )},

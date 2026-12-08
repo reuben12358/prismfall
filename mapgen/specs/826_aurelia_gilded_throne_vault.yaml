@@ -511,12 +511,11 @@ events:
         \ do you do?\"), [_INTL(\"Drop the Mask — Break All Seven Crowns (Act V Ruin\
         \ Route)\"), _INTL(\"Kneel to Gilded King Aurelius\"), _INTL(\"Turn back to\
         \ the Main Route\")], 3)\n  if cmd == 0\n    pf_choose(:ruin_act5_choice,\
-        \ :drop_mask)\n    Prismfall.start_ruin_route\n    pbMessage(_INTL(\"The mask\
-        \ shatters. ACT V RUIN ROUTE LOCKED: Seven Crowns, Zero Light. Next: Gloamwood,\
-        \ Glass Dunes, Crownhaven.\"))\n  elsif cmd == 1\n    Prismfall.game_over(:GO_R_KNEEL)\n\
-        \  else\n    pf_choose(:ruin_act5_choice, :turn_back)\n    pbMessage(_INTL(\"\
-        \\\\pf[AURELIUS,deadpan,,Gilded King Aurelius]Aurelius: Coward. Walk back\
-        \ into your little festival then.\"))\n  end\nend"
+        \ :drop_mask)\n    Prismfall.start_ruin_route\n    pfm_cutscene(:RUIN_CH17_DROP_MASK)\n\
+        \  elsif cmd == 1\n    Prismfall.game_over(:GO_R_KNEEL)\n  else\n    pf_choose(:ruin_act5_choice,\
+        \ :turn_back)\n    pbMessage(_INTL(\"\\\\pf[AURELIUS,deadpan,,Gilded King\
+        \ Aurelius]Aurelius: Coward. Walk back into your little festival then.\"))\n\
+        \  end\nend"
   type: event
   at:
   - 22

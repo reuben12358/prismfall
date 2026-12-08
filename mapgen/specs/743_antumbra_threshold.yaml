@@ -666,17 +666,28 @@ events:
         \ Seal it — or keep it and hollow Act IV from within?\"))\n  if pbConfirmMessage(_INTL(\"\
         Keep the Fault's Splinter and enter Altered Act IV (The Hollow Mask)?\"))\n\
         \    pf_choose(:ruin_act4_choice, :widen)\n    Prismfall.start_ruin_act4\n\
-        \    pbMessage(_INTL(\"The colorless splinter sinks into your chest scar.\
-        \ Your smile never flickers. Ahead: Cragholm, Gravenmoor, Cogsworth.\"))\n\
-        \  else\n    pf_choose(:ruin_act4_choice, :seal)\n    pbMessage(_INTL(\"\\\
-        \\pf[DASK,neutral,,Archseer Dask]Dask: Wise. Let the dead timelines stay behind\
-        \ the Glass.\"))\n  end\nelse\n  found, total = Prismfall::Ledger.ruin_progress\n\
-        \  pbMessage(_INTL(\"\\\\pf[DASK,neutral,,Archseer Dask]Dask: The Fault hums\
-        \ quietly. Only one who has walked enough dead ends ({1}/{2} Ledger graves,\
-        \ Looking Back, and 5+ fractured seeds) hears its 19th face.\", found, total))\n\
-        end"
+        \    pfm_cutscene(:RUIN_CH13_SPLINTER)\n  else\n    pf_choose(:ruin_act4_choice,\
+        \ :seal)\n    pbMessage(_INTL(\"\\\\pf[DASK,neutral,,Archseer Dask]Dask: Wise.\
+        \ Let the dead timelines stay behind the Glass.\"))\n  end\nelse\n  found,\
+        \ total = Prismfall::Ledger.ruin_progress\n  pbMessage(_INTL(\"\\\\pf[DASK,neutral,,Archseer\
+        \ Dask]Dask: The Fault hums quietly. Only one who has walked enough dead ends\
+        \ ({1}/{2} Ledger graves, Looking Back, and 5+ fractured seeds) hears its\
+        \ 19th face.\", found, total))\nend"
   type: event
   at:
   - 38
   - 28
+- name: 'Ruin Ledger: Fault Archivist (Tier 1 Ledger Check)'
+  pages:
+  - graphic:
+      sprite: NPC 20
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_grave_reader(:act1_3)
+  type: event
+  at:
+  - 37
+  - 27
 raw: data/raw/743.npy

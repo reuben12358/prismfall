@@ -1281,3 +1281,16 @@ events:
     move: fixed
     commands:
     - script: pf_trial_talk(:TRIAL_CB_TAMSIN_1)
+- name: 'Ruin Ledger: Archive Whisperer (Act I Graves)'
+  pages:
+  - graphic:
+      sprite: NPC 18
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_grave_reader(:act1_3)
+  type: event
+  at:
+  - 36
+  - 32

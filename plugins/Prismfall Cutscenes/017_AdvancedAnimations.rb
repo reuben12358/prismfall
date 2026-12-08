@@ -5212,6 +5212,10 @@ def pbRejuvCutscene(id, **opts)
   when :CH21_ARCEUS, :CH21_FINALE, :THE_LIGHT            then aa.pf_play_ch21_arceus_rethink(**opts)
   when :RUIN_AURELIUS_DC, :RUIN_R7_AURELIUS, :RUIN_AURELIUS
     aa.play_ruin_aurelius_dc(**opts)
+  when :RUIN_CH13_SPLINTER, :RUIN_ACT4_GATE      then aa.play_ruin_ch13_splinter(**opts)
+  when :RUIN_CH17_DROP_MASK, :RUIN_ACT5_LOCK     then aa.play_ruin_ch17_drop_mask(**opts)
+  when :RUIN_CH20_KESTREL_STAND, :RUIN_KESTREL_GATES then aa.play_ruin_ch20_kestrel_stand(**opts)
+  when :RUIN_CH21_ZERO_LIGHT, :RUIN_FINAL_CROWN  then aa.play_ruin_ch21_zero_light(**opts)
   else
     PBDebug.log("[AdvancedAnimations] Unknown scene #{id.inspect}") if defined?(PBDebug)
     nil

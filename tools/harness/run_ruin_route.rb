@@ -277,6 +277,32 @@ end
 check("All 18/18 Hard Mode (v100 / Juno v130-132) Gym Leaders exist and field full 6-mon competitive squads",
       short_gyms.empty?, short_gyms)
 
+#-------------------------------------------------------------------------------
+section "9. P3 Sprint 3: Ledger Grave-Reader Hints, 4 Canon Ruin Cutscenes & Late-Game Boss Tuning"
+#-------------------------------------------------------------------------------
+hint_act1 = Prismfall::Ledger.next_hint(:act1_3)
+hint_act4 = Prismfall::Ledger.next_hint(:act4)
+reader_lines = Prismfall::Ledger.grave_reader_dialogue(:act4)
+check("Ledger Grave-Reader hints return structured clues & non-empty in-world dialogue",
+      hint_act1.is_a?(Hash) && hint_act4.is_a?(Hash) && reader_lines.length == 3 && reader_lines.all? { |s| !s.empty? },
+      [hint_act1, hint_act4, reader_lines])
+
+ruin_scenes = [:RUIN_CH13_SPLINTER, :RUIN_CH17_DROP_MASK, :RUIN_CH20_KESTREL_STAND, :RUIN_CH21_ZERO_LIGHT]
+scenes_ok = ruin_scenes.all? do |sid|
+  info = Prismfall::Cutscene::SCENES[sid]
+  info && info[:staged] == info[:canon] && Prismfall::AdvancedAnimations.respond_to?(info[:play])
+end
+check("All 4 P3 Sprint 3 Ruin cutscenes registered on canon maps & methods defined", scenes_ok)
+
+val100 = GameData::Trainer.get(:CHAMPION_VALEN, "Valen", 100)
+val101 = GameData::Trainer.get(:CHAMPION_VALEN, "Valen", 101)
+q102   = GameData::Trainer.get(:MERIDIAN_QUENT, "Percival", 102)
+check("Hard Mode CHAMPION_VALEN v100/v101 scaled to Lv 100 cap & MERIDIAN_QUENT v102 expanded to 6 mons",
+      val100.pokemon.map { |p| p[:level] }.max == 100 &&
+      val101.pokemon.map { |p| p[:level] }.max == 100 &&
+      q102.pokemon.length == 6,
+      [val100.pokemon.map { |p| p[:level] }.max, val101.pokemon.map { |p| p[:level] }.max, q102.pokemon.length])
+
 # Clean up Ledger file created in harness dir
 Prismfall::Ledger.clear!
 

@@ -1135,3 +1135,16 @@ events:
     move: fixed
     commands:
     - script: pf_trial_talk(:TRIAL_PD_RUNERIGUS_SLAB)
+- name: 'Ruin Ledger: Bazaar Grave-Reader (Act II Graves)'
+  pages:
+  - graphic:
+      sprite: NPC 19
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_grave_reader(:act1_3)
+  type: event
+  at:
+  - 22
+  - 20

@@ -2246,7 +2246,7 @@ events:
         \ what will you choose?\"), [_INTL(\"Zero Light: Refuse Even Aurelius & Shatter\
         \ All 18 Plates\"), _INTL(\"The Gilded Throne: Accept Aurelius's Mirror Pact\"\
         )], 1)\npf_choose(:ruin_walk, cmd == 1 ? :reflection : :me)\nif pf_ruin_gauntlet(:RG7_FINAL_CROWN)\n\
-        \  Prismfall.trigger_ending\nend"
+        \  pfm_cutscene(:RUIN_CH21_ZERO_LIGHT)\n  Prismfall.trigger_ending\nend"
   type: event
   at:
   - 12
