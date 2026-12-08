@@ -1,7 +1,7 @@
 id: 248
 name: Pyre Keep - Dragon Roosts
 parent: 245
-bgm: Lava Town
+bgm: Town - Ashkaar
 field: DRAGONS_DEN
 map_audio:
   bgm: Town - Ashkaar

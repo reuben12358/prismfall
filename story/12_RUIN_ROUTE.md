@@ -26,11 +26,11 @@ Tracked silently from existing Acts I–III choices (`Prismfall.ruin_seed_count`
 
 | # | Derived Flag | Ch | Condition (Existing Core Choices) | Early / Midpoint Tell |
 | :-: | :--- | :-: | :--- | :--- |
-| 1 | `:RUIN_SEED_BRIARWICK` | Ch3 | `choice(:ch2_tamsin) == :keep_secret` | Tamsin's banners stop fluttering; Juno asks why camp feels colder. |
+| 1 | `:RUIN_SEED_BRIARWICK` | Ch3 | `choice(:ch2_matriarch) == :silence && choice(:ch2_tamsin) == :keep_secret` | Tamsin's banners stop fluttering; Juno asks why camp feels colder. |
 | 2 | `:RUIN_SEED_EBBMOUTH` | Ch4 | `!flag(:TEO_SAVED)` | Ebbmouth strike cripples Isenmar salt; Kestrel watches you silently. |
 | 3 | `:RUIN_SEED_LUMEN` | Ch5 | `choice(:ch5_lowlight_testimony) == :mourner` | Valen's Mandate passes early; Wenlow stops pouring tea for you. |
-| 4 | `:RUIN_SEED_MIREFEN` | Ch8 | `choice(:ch7_corvin) == :turn_in \|\| !flag(:CORVIN_FREED)` | Mirefen infirmary empties underground; UI gold dims toward slate. |
-| 5 | `:RUIN_SEED_CALDERA` | Ch9A | `choice(:ch8_caldera) == :dampers \|\| choice(:ch8_lightstone) == :dominar` | Cindervault sky turns ash-amber; Kaito warns about unrestrained blades. |
+| 4 | `:RUIN_SEED_MIREFEN` | Ch8 | `choice(:ch7_ledger) == :name_him \|\| !flag(:CORVIN_FREED)` | Mirefen infirmary empties underground; UI gold dims toward slate. |
+| 5 | `:RUIN_SEED_CALDERA` | Ch9A | `choice(:ch8_caldera) == :dampers && choice(:ch8_lightstone) == :dominar` | Cindervault sky turns ash-amber; Kaito warns about unrestrained blows. |
 | 6 | `:RUIN_SEED_THAW` | Ch11 | `flag(:ANJA_EXPOSED)` | Rimeholt ice never stabilizes; Marisol goes cold on the Circular. |
 | 7 | `:RUIN_SEED_WAR_SPARK` | Ch11 | `choice(:war_warning) == :silent` | Larch pulls you aside in Skyreach: *"Both sides hate each other twice as much the morning after."* |
 | 8 | `:RUIN_SEED_TRIBUNAL` | Ch13 | `choice(:ch13_rowan_testimony) == :condemn && !flag(:KAITO_TESTIFIED)` | Mirror Mere puddles show your reflection smiling half a beat early. |

@@ -424,7 +424,7 @@ k8c = pbLoadTrainer(:RIVAL_KESTREL, "Kestrel", 80)
 EventHandlers.trigger(:on_trainer_load, k8c)   # what TrainerBattle.start does with every trainer it loads
 sc = k8c && k8c.party.find { |p| p.species == :SCIZOR }
 check("K8 with Morwen's Ring (:ch18_kestrel_ring = :give_now): the ring, and his Scizor holds the Scizorite",
-      k8c && k8c.items.include?(:MEGARING) && sc && sc.item_id == :SCIZORITE && sc.level == 92, sc ? "#{sc.species} Lv#{sc.level} @#{sc.item_id}" : "no Scizor")
+      k8c && k8c.items.include?(:MEGARING) && sc && sc.item_id == :SCIZORITE && sc.level == 96, sc ? "#{sc.species} Lv#{sc.level} @#{sc.item_id}" : "no Scizor")
 
 #-------------------------------------------------------------------------------
 section("4. A Mega and a Z-move in the same battle")

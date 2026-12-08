@@ -2,7 +2,7 @@
 id: 931
 name: The Caravan Well
 parent: 926
-bgm: Route 9
+bgm: Route - Ossaria
 map_audio: {bgm: Route - Ossaria, bgs: ''}
 field: DESERT
 tone: [10, 2, -10, 4]

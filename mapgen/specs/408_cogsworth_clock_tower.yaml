@@ -2,7 +2,7 @@
 id: 408
 name: Cogsworth Clock-Tower
 parent: 400
-bgm: Silph Co
+bgm: Town - Zenith
 map_audio: {bgm: Town - Zenith, bgs: ''}
 field: FACTORY
 tone: [-4, -6, 6, 8]

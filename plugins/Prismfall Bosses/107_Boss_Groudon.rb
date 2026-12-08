@@ -10,7 +10,7 @@
 #===============================================================================
 Prismfall::Bosses.register(:GROUDON_UNDERSANDS, {
   :species    => :GROUDON,
-  :level      => 66,
+  :level      => 78,
   :ability    => :DROUGHT,
   :nature     => :ADAMANT,
   :ivs        => 31,

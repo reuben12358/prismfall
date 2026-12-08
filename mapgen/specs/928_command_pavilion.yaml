@@ -3,7 +3,7 @@ id: 928
 name: Ashkaar Siege Camp - Command Pavilion
 parent: 924
 biome: interior
-bgm: Route 9
+bgm: War - March
 tone: [16, 2, -10, 0]
 metadata:
   MapPosition: [0, 14, 14]

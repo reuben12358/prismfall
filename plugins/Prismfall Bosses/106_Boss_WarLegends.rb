@@ -46,7 +46,7 @@ end
 
 Prismfall::Bosses.register(:RESHIRAM_GLASS_DUNES, {
   :species    => :RESHIRAM,
-  :level      => 85,
+  :level      => 92,
   :ability    => :TURBOBLAZE,
   :nature     => :CALM,
   :ivs        => 31,
@@ -85,7 +85,7 @@ Prismfall::Bosses.register(:RESHIRAM_GLASS_DUNES, {
 
 Prismfall::Bosses.register(:KYOGRE_GLASS_DUNES, {
   :species    => :KYOGRE,
-  :level      => 85,
+  :level      => 92,
   :ability    => :DRIZZLE,
   :nature     => :CALM,
   :ivs        => 31,

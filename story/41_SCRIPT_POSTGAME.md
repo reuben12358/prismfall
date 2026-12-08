@@ -176,4 +176,4 @@ Accessible purely through Giratina's hairline Glass rifts (**never** in the main
 4. **Amaria & Titania (`FESTIVAL_AMARIA` + `FESTIVAL_TITANIA` v2, Reborn):** Lv 100 Doubles rematch in Drowned Aurelia (`824–826`, *Lapras "Deliverer"* & *Aegislash*).
 5. **Shiv (`FESTIVAL_SHIV` v2, Desolation):** Lv 100 rematch in Gloaming's dusk-chapels (`440`, high-HP *Ambipom*).
 6. **Riot Punk Zara (`PUNK_ZARA`, Original Nadir Muralist):** Repeatable Moon Market rematches (`423`) with Grafaiai *"Stencil"* & Toxtricity *"Voltage"*.
-*(Note: Desolation's **Nova** remains strictly reserved for the parked future Ruin Route!)*
+*(Note: Desolation's **Nova** (`FESTIVAL_NOVA` v1) appears exclusively on the **Ruin Route**!)*

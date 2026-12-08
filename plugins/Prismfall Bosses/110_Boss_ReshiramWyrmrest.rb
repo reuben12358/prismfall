@@ -11,7 +11,7 @@
 #===============================================================================
 Prismfall::Bosses.register(:RESHIRAM_WYRMREST, {
   :species    => :RESHIRAM,
-  :level      => 84,
+  :level      => 92,
   :ability    => :TURBOBLAZE,
   :nature     => :CALM,
   :ivs        => 31,

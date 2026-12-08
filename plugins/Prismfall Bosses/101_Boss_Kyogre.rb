@@ -8,7 +8,7 @@
 #===============================================================================
 Prismfall::Bosses.register(:KYOGRE_ISENMAR, {
   :species    => :KYOGRE,
-  :level      => 55,
+  :level      => 66,
   :ability    => :DRIZZLE,
   :nature     => :MODEST,
   :ivs        => 31,
@@ -46,7 +46,7 @@ Prismfall::Bosses.register(:KYOGRE_ISENMAR, {
 Prismfall::Bosses.register(:KYOGRE_WEATHER, {
   :species    => :KYOGRE,
   :form       => 1,
-  :level      => 80,
+  :level      => 92,
   :ability    => :PRIMORDIALSEA,
   :nature     => :MODEST,
   :ivs        => 31,

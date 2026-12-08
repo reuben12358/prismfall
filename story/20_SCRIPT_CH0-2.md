@@ -336,7 +336,7 @@ SE: belt_snap
 
 ---
 
-## Map 112 — Accord Proving Ring (Sunlit Coastal Dojo · Gym 1)
+## Map 111 — Accord Proving Ring (Sunlit Coastal Dojo · Gym 1)
 
 ### EV "Courtyard & 80-Hour Marrowgate Pokédex Rumors"
 ```

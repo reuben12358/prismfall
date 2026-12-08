@@ -74,7 +74,7 @@ Every battle runs on a field (`design/FIELDS.md`). Larch's **Field Notes** (key 
 |---|---|---|
 | **Meadow** | Grass and Bug ×1.2; breeze boosts Fairy Wind, Razor Leaf, Silver Wind; stampede moves ×1.2; Cut ×2 | Fire twice (once in sun) sets it ablaze into Wildfire |
 | **Beach** | Water and Ground ×1.2; mud moves ×2; focused minds ignore accuracy drops | Water ×3 or heavy rain floods it into Water Surface |
-| **The Bleed** | every 3 rounds borrows another field's full effects; off-type attacks ×1.2 | bring wide coverage; Protean, Color Change and type-shifting moves shine |
+| **The Bleed** | copies a random other field's full rules every 3 turns; non-STAB coverage moves ×1.2 (type-shifting moves ×1.3) | bring wide coverage; Protean, Libero, Color Change and type-shifting moves shine |
 | **Grand Stage** | three applause stages (Opening Night, Encore, Standing Ovation): Normal ×1.3–1.5, sound and dance ×1.3–1.5, crits raise it; stalling lowers it | keep pressing; in Saltmere, townsfolk you spoke to sit in the stalls for you |
 | **Silkwood** | Bug ×1.5, Grass and Fire ×1.2; Electroweb ×1.5 and never misses; webs slow the careless | Fire ×3 burns it into Wildfire; rain makes Electric ride the silk |
 | **Cave** | Rock ×1.5, sound ×1.5; non-contact Flying ×0.5; Stealth Rock doubled | two quakes cave the ceiling in |
@@ -1086,7 +1086,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 ### Key battles
 
-**Boss — The Loyal Three** (`LOYAL_THREE_OKIDOGI` Lv 48, `LOYAL_THREE_MUNKIDORI` Lv 49, `LOYAL_THREE_FEZANDIPITI` Lv 50; multi-bar sequence on `:BLEED`, uncatchable; Ogerpon partners with you if `:ch10_ogre == :ogre`). Bring Ground, Psychic and Steel coverage.
+**Boss — The Loyal Three** (`LOYAL_THREE_OKIDOGI` Lv 60, `LOYAL_THREE_MUNKIDORI` Lv 61, `LOYAL_THREE_FEZANDIPITI` Lv 62; multi-bar sequence on `:BLEED`, uncatchable; Ogerpon partners with you if `:ch10_ogre == :ogre`). Bring Ground, Psychic and Steel coverage.
 
 **Gym 9 — Warden Juno Hale (`J3`)** (Grass, `:FLOWER_GARDEN`, Singles, **Cap 60**, `LEADER_JUNO` v30–32)
 
@@ -1135,7 +1135,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 1. **The Hart Road (700 → 712):** Travel with Juno and hooded Rook through **Hart's Run (700)**, **Hoarwood (701)**, **Snowbriar (710)** and optional **Gossamer Heartwood (703)** (hidden **Beedrillite**!).
 2. **Frostfang Pass (704/705):** Spot Ashkaar's dragon-columns camped on Ossaria's leased western sands. ⚑ **`:war_warning`**: *warn Isenmar* / *warn Ashkaar* / *warn both* (`ACCORD+2 SIGRUN+1 MARISOL+1`, War Trust +1!) / *stay silent* (`RES-1`; silently arms **Ruin Seed 7 `:RUIN_SEED_WAR_SPARK`**!).
 3. **Rimeholt (300–309):** Comedy scene **"Toes"** with **Warden Anja Sorrel**.
-4. **The Thaw & Kyogre (`S128`, `S129`):** Heat-tower fracture alarms scream at night. Fight Directorate officers beside Juno while ice cracks (`:FROZEN_LAKE → :WATER_SURFACE`). ☠ **`GO_THIN_ICE` "Thin Ice"**: go back onto cracking ice for the technician's data core. When Lake Rime breathes, ☠ **`GO_WEATHER` "Weather"**: choose *"Fight it now"* against an unwinnable Lv 80 Kyogre! Sprint to the heat-tower platform instead and battle **Boss Kyogre** (`KYOGRE_ISENMAR`, 3 bars, `:FROZEN_LAKE → :WATER_SURFACE`; calmed on Harmony lean).
+4. **The Thaw & Kyogre (`S128`, `S129`):** Heat-tower fracture alarms scream at night. Fight Directorate officers beside Juno while ice cracks (`:FROZEN_LAKE → :WATER_SURFACE`). ☠ **`GO_THIN_ICE` "Thin Ice"**: go back onto cracking ice for the technician's data core. When Lake Rime breathes, ☠ **`GO_WEATHER` "Weather"**: choose *"Fight it now"* against an unwinnable Lv 92 Kyogre! Sprint to the heat-tower platform instead and battle **Boss Kyogre** (`KYOGRE_ISENMAR`, 3 bars, `:FROZEN_LAKE → :WATER_SURFACE`; calmed on Harmony lean).
 5. **Gym 10 — Lake Hall Surviving Glacier Shelf (`310–316`):** Solve the cracked-ice sliding & block-plugging puzzle and defeat **Warden Anja Sorrel** (`:FROZEN_LAKE`, Singles, **Cap 64**, **Mega Glalie**!). Win the **Rime Seal (Badge 10)**, **TM13 Ice Beam**, **TM100 Rock Climb** (from the ice-climbers, usable immediately with 10 badges!), the **Super Rod** (from the ice-fisher), and **Level Cap 64 → 68**!
 6. **Thane's Seat Court (307):** Anja admits she read the ice-fracture warnings and signed Meridian's contract anyway. ⚑ **`:ch11_anja`**: *expose her* (`ACCORD+1 MERIDIAN-1`; costs Anja's Act V Consent and silently arms **Ruin Seed 6 `:RUIN_SEED_THAW`**!) / *let her confess* (preserves her Act V Consent!).
 7. **War Declared & Ebbmouth Strike Detour (`160, 167, 723`):** Rook slips incognito into Zenith to pull Spire logs via Calla Wren. Escort refugees south to Ebbmouth (`S130`); ⚑ **`:ch11_strike`**: *stand with Marisol* (`MARISOL+2 MERIDIAN-1`, tag battle) / *mediate* (`MARISOL-1 MERIDIAN+1`). Grab hidden **Slowbronite** inside **Ebbmouth Sea Grotto (723)**!
@@ -1154,7 +1154,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 **Boss — Kyogre (`KYOGRE_ISENMAR`, Lake Rime, `:FROZEN_LAKE`, uncatchable)**
 
-- Lv 55 boss scaling (Casual 2 bars / Standard & Hard 3 bars). **Break 1:** cracks `:FROZEN_LAKE → :WATER_SURFACE`, learns Water Spout, Sp. Atk +1. **Break 2:** Primal Reversion (`Primordial Sea` nullifies Fire!), Origin Pulse. Last bar calms cleanly on Harmony Resonance. *Tip:* Electric and Grass carry the fight cleanly.
+- Lv 78 boss scaling (Casual 2 bars / Standard & Hard 3 bars). **Break 1:** cracks `:FROZEN_LAKE → :WATER_SURFACE`, learns Water Spout, Sp. Atk +1. **Break 2:** Primal Reversion (`Primordial Sea` nullifies Fire!), Origin Pulse. Last bar calms cleanly on Harmony Resonance. *Tip:* Electric and Grass carry the fight cleanly.
 
 **Gym 10 — Warden Anja Sorrel** (Ice, `:FROZEN_LAKE`, Singles, **Cap 64**)
 
@@ -1501,7 +1501,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 **Boss — Giratina (`GIRATINA_DEPTHS`, Reverse Depths 806, `:INVERSE`, uncatchable)**
 
-- Lv 70 boss scaling (Casual 2 bars / Standard & Hard 3 bars; shifts Altered → Origin on last bar). Remember `:INVERSE` flips the entire type chart — **Normal and Fighting hit Ghost super effectively**, while Dragon/Ghost/Ice/Fairy become *resisted*! Bring Normal/Fighting heavy hitters (`Staraptor`, `Lopunny`, `Snorlax`, `Lucario`, `Machamp`)!
+- Lv 82 boss scaling (Casual 2 bars / Standard & Hard 3 bars; shifts Altered → Origin on last bar). Remember `:INVERSE` flips the entire type chart — **Normal and Fighting hit Ghost super effectively**, while Dragon/Ghost/Ice/Fairy become *resisted*! Bring Normal/Fighting heavy hitters (`Staraptor`, `Lopunny`, `Snorlax`, `Lucario`, `Machamp`)!
 
 ### Side quests
 
@@ -1571,7 +1571,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 **Boss — Zekrom (`ZEKROM_ENGINE`, Engine Core 406, `:FACTORY → :SCRAPYARD`, uncatchable)**
 
-- Lv 72 boss scaling (Casual 2 / Standard 3 / Hard 4 bars). Each break snaps a containment cable (+1 Atk); Break 2 wrecks the floor to `:SCRAPYARD` and teaches `Bolt Strike`; final bar frees Zekrom (`:freed`). *Tip:* Ground, Fairy, Dragon and Ice (watch Steel types getting paralysed on `:SCRAPYARD`).
+- Lv 85 boss scaling (Casual 2 / Standard 3 / Hard 4 bars). Each break snaps a containment cable (+1 Atk); Break 2 wrecks the floor to `:SCRAPYARD` and teaches `Bolt Strike`; final bar frees Zekrom (`:freed`). *Tip:* Ground, Fairy, Dragon and Ice (watch Steel types getting paralysed on `:SCRAPYARD`).
 
 ### Side quests
 
@@ -1721,7 +1721,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 **Boss — Pecharunt (`PECHARUNT_DEEP`, Lightless Deep 844/845, `:DARK_CRYSTAL → :NEW_MOON`, uncatchable)**
 
-- Lv 77 boss scaling (Casual 2 / Standard & Hard 3 bars). Break shifts `:DARK_CRYSTAL` into `:NEW_MOON`; final bar frees the thralls (`:freed`). Ground, Ghost and Dark break its Poison/Ghost bulk cleanly (relight lamps if accuracy drops).
+- Lv 90 boss scaling (Casual 2 / Standard & Hard 3 bars). Break shifts `:DARK_CRYSTAL` into `:NEW_MOON`; final bar frees the thralls (`:freed`). Ground, Ghost and Dark break its Poison/Ghost bulk cleanly (relight lamps if accuracy drops).
 
 **Gym 17 — Warden Celestine Aubade** (Fairy, `:FAIRY_TALE`, **Double Battle**, **Cap 88**)
 
@@ -1809,8 +1809,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 **Glass Dunes Partner Battle (`926`, Double) & War Legends**
 
 - **Partners:** Sigrun (`Flygon 83, Dragonite 84, Salamence 85`) or Marisol (`Pelipper 83, Lanturn 84, Gyarados 85`).
-- **Boss Reshiram (`RESHIRAM_GLASS_DUNES`, Lv 85, 2/3/3 bars, `:DESERT → :WATER_SURFACE → :GLASS_DUNES`):** Break 1 floods the dunes into **`:WATER_SURFACE`** (Rain) and teaches `Blue Flare` — which fuses the sea into **`:GLASS_DUNES`**! Break 2 adds `Fusion Flare` (+1 Sp. Def); turns back on final bar. *(If `:war_legend == :neither`, fight `RESHIRAM_WYRMREST`, Lv 84, 2/3/3 bars on `:DRAGONS_DEN`.)*
-- **Boss Kyogre (`KYOGRE_GLASS_DUNES`, Lv 85, 2/3/3 bars, if backing Ashkaar):** Drizzle → Break 1 floods to **`:WATER_SURFACE`** (rain clears so water/rain don't stack) and adds `Origin Pulse` + `Calm Mind` → turns back on final bar. Electric & Grass shine!
+- **Boss Reshiram (`RESHIRAM_GLASS_DUNES`, Lv 92, 2/3/3 bars, `:DESERT → :WATER_SURFACE → :GLASS_DUNES`):** Break 1 floods the dunes into **`:WATER_SURFACE`** (Rain) and teaches `Blue Flare` — which fuses the sea into **`:GLASS_DUNES`**! Break 2 adds `Fusion Flare` (+1 Sp. Def); turns back on final bar. *(If `:war_legend == :neither`, fight `RESHIRAM_WYRMREST`, Lv 92, 2/3/3 bars on `:DRAGONS_DEN`.)*
+- **Boss Kyogre (`KYOGRE_GLASS_DUNES`, Lv 92, 2/3/3 bars, if backing Ashkaar):** Drizzle → Break 1 floods to **`:WATER_SURFACE`** (rain clears so water/rain don't stack) and adds `Origin Pulse` + `Calm Mind` → turns back on final bar. Electric & Grass shine!
 
 ### Side quests
 
@@ -2091,7 +2091,7 @@ Speak to **Professor Larch** in the finished Concordance Spire Lobby (`493`) to 
 ### 3. Concordance Spire (`493/494`) & the 18-Warden Gauntlet (`S266`, `S267`)
 
 - **Concordance Spire (`S266`):** Crownhaven's premier Battle Tower (Singles, Doubles, and Multi-Partner streaks with any Close-Bond ally).
-- **The 18-Warden Gauntlet (`S267`):** Challenge all **18 Wardens back-to-back in exact Reboot Gym 1–18 order** (fieldless on *Homecoming*; refusing Wardens on *Homecoming, Unfinished* leave empty pedestals bearing their `11_FINALE_LINES.md` slides). *(Live `pbs/trainers.txt` Gauntlet entries `v98` — and Juno `v60–62` — run Lv 92–95 on Standard, with Hard/Casual offsets.)*
+- **The 18-Warden Gauntlet (`S267`):** Challenge all **18 Wardens back-to-back in exact Reboot Gym 1–18 order** (fieldless on *Homecoming*; refusing Wardens on *Homecoming, Unfinished* leave empty pedestals bearing their `11_FINALE_LINES.md` slides). *(Live `pbs/trainers.txt` Gauntlet entries `v98` — and Juno `v60–62` — run Lv 97–100 on Standard, with Hard/Casual offsets.)*
 
 {{WARDEN_GAUNTLET:all}}
 

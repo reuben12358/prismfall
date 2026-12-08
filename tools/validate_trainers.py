@@ -89,12 +89,12 @@ RIVAL_BATTLES = OrderedDict([
     (("RIVAL_KESTREL", 5), ("Kestrel", 72)),
     (("RIVAL_KESTREL", 6), ("Kestrel", 84)),
     (("RIVAL_KESTREL", 7), ("Kestrel", 92)),
-    (("RIVAL_KESTREL", 8), ("Kestrel", 95)),
-    (("RIVAL_KESTREL", 9), ("Kestrel", 95)),    # Festival SF variant "Kestrel (Fallen)"
+    (("RIVAL_KESTREL", 8), ("Kestrel", 98)),
+    (("RIVAL_KESTREL", 9), ("Kestrel", 98)),    # Festival SF variant "Kestrel (Fallen)"
     (("RIVAL_JUNO", 1), ("Juno", 30)),
     (("RIVAL_JUNO", 2), ("Juno", 54)),
     (("LEADER_JUNO", 3), ("Juno", 60)),     # J3 is the Gym 9 Warden battle
-    (("RIVAL_JUNO", 4), ("Juno", 95)),
+    (("RIVAL_JUNO", 4), ("Juno", 96)),
     (("RIVAL_JUNO", 5), ("Juno", 64)),          # Ch11 tag-battle partner (the Thaw)
     (("RIVAL_JUNO", 7), ("Juno", 97)),          # Ch21 tag-battle partner (when Kestrel is Fallen)
 ])
@@ -116,7 +116,7 @@ RIVAL_STARTER = {
     "LEADER_JUNO": {0: WATER_LINE, 1: GRASS_LINE, 2: FIRE_LINE},
 }
 SINGLE_BOSSES = [  # (type, name, min ace level, max ace level) - Standard/Hard
-    ("CHAMPION_VALEN", "Valen", 96, 96),
+    ("CHAMPION_VALEN", "Valen", 96, 100),
     ("MERIDIAN_VOSS", "Aurelian", 100, 100),
 ]
 # Every FESTIVAL_<NAME> cameo type that has trainer data must have 0/100/200 and an

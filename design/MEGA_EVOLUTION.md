@@ -287,7 +287,7 @@ SPINE Rev 21 withdrew the Ch8 Ring-Day (7 badges); `story/archive/22_SCRIPT_CH8_
 | 17 | Steelixite | Mega Steelix (Steel/Ground) | Wyrmscar Rift, an iron-snake's shed skin in the rift wall (864) | hidden item | was 4, Static Tunnels |
 | 17 | Blazikenite | Mega Blaziken (Fire/Fighting) | Thornwatch, the war-brazier on the gate tower (870) | hidden item |  |
 | 17 | Lucarionite | Mega Lucario (Fighting/Steel) | The Last Rung, Ironreach: the Memory Kata (Gutter Book rank 2) (260) | quest `NA_MEMORY_KATA` |  |
-| 18 | Audinite | Mega Audino (Normal/Fairy) | Corvin Mott's Infirmary, Mirefen: Wenlow (post-game) (223) | quest `NA_BEDSIDE_MANNER` | was 8 |
+| 18 | Audinite | Mega Audino (Normal/Fairy) | Corvin Mott's Infirmary, Mirefen: Corvin (post-game) (223) | quest `NA_BEDSIDE_MANNER` | was 8 |
 | 18 | Latiasite | Mega Latias (Dragon/Psychic) | Shardfall Isles, the eon nest (post-game) (905) | item |  |
 | 18 | Latiosite | Mega Latios (Dragon/Psychic) | Shardfall Isles, the eon nest (post-game) (905) | item |  |
 

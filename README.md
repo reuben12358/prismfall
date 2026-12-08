@@ -45,11 +45,13 @@ This kit is an **overlay**: copy its folders into an Essentials + EBDX project. 
 | `Data/Map*.rxdata` | All 495 built maps (`0` unbuilt), plus `mapinfos_prismfall.txt`, `Tilesets_prismfall.rxdata` and `system_prismfall.txt` for the installer |
 | `Graphics/` & `Audio/` | Full Gen 5 pixel-locked character/trainer/overworld suite, Desolation portraits, 54 EBDX battlebacks, Velmora UI overhaul, Gen 5 tilesets, and 136 installed BGM/ME/SE tracks |
 | `Design/`, `Story/`, `Docs/` | Story bible (`00..16`), chapter scripts (`20..42`), choices/endings, world & gym puzzles, field compendium, credits (`Docs/CREDITS.md`), setup |
-| `Tools/` | Static validators (`validate_trainers.py`, `validate_map_trainers.py`, `check_map_events.py`, `check_art_wiring.py`), map generator, packager (`package.sh`) |
+| `Tools/` | Static validators (`validate_trainers.py`, `validate_map_trainers.py`, `check_map_events.py`, `check_art_wiring.py`), map generator, walkthrough builder (`tools/walkthrough/rebuild.sh`), overlay packager (`package.sh`), and standalone Windows+Linux release bundler (`build_standalone.sh`) |
 
 ## Status
-**Release Candidate — Feature-Complete & Live Engine Verified (`mkxp-z`, Linux):**
-- **495/495 maps built** (`0` unbuilt, `0` `[TODO]` tags across all 457 specs, `0` missing map trainers).
-- **156/156 sidequests hand-crafted & live** (`0` stubs) + **25/25 6-Pillar Game Overs** + **Ruin Route Sprints 1–3**.
-- **256/256 Ruby plugin files `ISeq` pass**, `0` boot warnings / `0` exceptions in live `mkxp-z`, `0` art wiring errors/gaps, `0` trainer legality errors, and `136/136` audio tracks packaged.
-- **Remaining before public launch:** human full-game playthrough QA (Windows + Linux), final creator visual/audio sign-off on Channel 2 (`PLAYER_B` v13) & Channel 5 (optional BGM swaps), and bundling the final standalone ready-to-play release zip.
+**Release Candidate — Feature-Complete, Reboot-Aligned & Live Engine Verified (`mkxp-z`):**
+- **495/495 maps built** (`0` unbuilt, `0` `[TODO]` tags, `2,540/2,540` direct transfers passable & in-bounds, `0` missing map trainers or raw/runtime BGMs).
+- **156/156 sidequests hand-crafted & live** (`0` stubs) + **25/25 6-Pillar Game Overs** + **Ruin Route Sprints 1–3** + **100% Story-Reboot-aligned Wardens, Rivals, Admins, Multi-Bar Bosses, Festival Bracket & Lv 100 Post-Game Warden Rematches**.
+- **`12/12` headless Ruby harnesses PASS (`0` errors)**, **`2,548/2,548` mainquest checks PASS**, **`225/225` plugin `.rb` `ISeq` pass**, `0` art wiring gaps, `0` trainer legality errors, `136/136` audio tracks packaged, and full live `mkxp-z` EBDX & `Game.save` verification (`docs/RC_PLAYTEST_REPORT.md`).
+- **Complete live walkthrough (`design/WALKTHROUGH.md`):** `5,442` lines covering Prologue–Ch21, Cap 100 Post-Game, Kestrel `K5`, and full Ruin Route (`tools/walkthrough/verify.py`: `0` errors).
+- **Standalone Release Bundle:** Build a pre-compiled click-and-play Windows (`Game.exe`) + Linux (`mkxp-z.x86_64`) zip anytime with `bash tools/build_standalone.sh RC1`.
+- **Remaining before public launch:** Human full-game playthrough feel-check (Windows + Linux) and final creator sign-off on Channel 2 (`PLAYER_B` v13) & Channel 5 (optional custom BGM swaps).

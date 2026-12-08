@@ -917,7 +917,7 @@ def build_920():
     place_shaft(m, 24, 7)
 
     CK.scatter_quiet(r, 12)
-    h = head(920, 'The Rimed Sands', field='DESERT', bgm='Route 9', biome='desert', weather=['Snow', 10],
+    h = head(920, 'The Rimed Sands', field='DESERT', bgm='War - March', biome='desert', weather=['Snow', 10],
              connections=[{'dir': 'E', 'offset': 13, 'to': 925, 'to_offset': 13}],
              tone=[10, 6, 14, 10], fog={'name': 'prismfall_seamist', 'opacity': 24, 'blend': 0, 'zoom': 200, 'sx': 1, 'sy': 0})
     h['metadata']['MapPosition'] = [0, 12, 14]
@@ -1142,7 +1142,7 @@ def build_924():
     place_shaft(m, 35, 11)   # Dramatic warm light over the Dominar's War-Tent entrance!
 
     CK.scatter_quiet(r, 12)
-    h = head(924, 'Ashkaar Siege Camp', field='ASHEN_WASTE', bgm='Route 9', biome='desert',
+    h = head(924, 'Ashkaar Siege Camp', field='ASHEN_WASTE', bgm='War - March', biome='desert',
              connections=[{'dir': 'W', 'offset': 18, 'to': 925, 'to_offset': 13}],
              tone=[18, 4, -10, 10])
     h['metadata']['MapPosition'] = [0, 14, 14]
@@ -1412,7 +1412,7 @@ def build_925():
     place_shaft(m, 30, 12)   # Atmospheric shaft piercing the steamline bridge!
 
     CK.scatter_quiet(r, 8)
-    h = head(925, 'The Steamline', field='BLEED', bgm='Route 9', biome='bleed',
+    h = head(925, 'The Steamline', field='BLEED', bgm='War - March', biome='bleed',
              connections=[{'dir': 'W', 'offset': 13, 'to': 920, 'to_offset': 13},
                           {'dir': 'E', 'offset': 13, 'to': 924, 'to_offset': 18},
                           {'dir': 'S', 'offset': 2, 'to': 926, 'to_offset': 0}],
@@ -1774,7 +1774,7 @@ def build_926():
     place_shaft(m, 29, 43)   # Light over the Goat-path south overlook!
 
     CK.scatter_quiet(r, 6)
-    h = head(926, 'The Glass Dunes', field='DESERT', bgm='Route 9', biome='desert',
+    h = head(926, 'The Glass Dunes', field='DESERT', bgm='War - March', biome='desert',
              connections=[{'dir': 'N', 'offset': 0, 'to': 925, 'to_offset': 2},
                           {'dir': 'E', 'offset': 30, 'to': 930, 'to_offset': 15}],
              tone=[6, 10, 4, 14], fog={'name': 'prismfall_seamist', 'opacity': 30, 'blend': 0, 'zoom': 200, 'sx': 1, 'sy': 0})
@@ -1988,7 +1988,7 @@ def build_928():
         'name': 'Ashkaar Siege Camp - Command Pavilion',
         'parent': 924,
         'biome': 'interior',
-        'bgm': 'Route 9',
+        'bgm': 'War - March',
         'tone': [16, 2, -10, 0],
         'metadata': {'MapPosition': [0, 14, 14]},
         'events': events_928,
@@ -2142,7 +2142,7 @@ def build_929():
     place_shaft(m, 16, 3)   # Dramatic warm light over The Rim scenic overlook!
 
     CK.scatter_quiet(r, 10)
-    h = head(929, "The Observers' Mesa", field='DESERT', bgm='Route 9', biome='desert', tone=[16, 8, 0, 10])
+    h = head(929, "The Observers' Mesa", field='DESERT', bgm='War - March', biome='desert', tone=[16, 8, 0, 10])
     h['metadata']['MapPosition'] = [0, 13, 16]
     r.write(h, '929_observers_mesa.yaml', "# The Observers' Mesa (929). WRITTEN BY layouts/war_craft.py (Wave 9) - edit that script.\n")
 
@@ -2289,7 +2289,7 @@ def build_930():
     place_shaft(m, 23, 8)   # Quiet atmospheric light beam over Elder Ossa & the Tally-Wall!
 
     CK.scatter_quiet(r, 10)
-    h = head(930, "The Bone-Carters' Camp", field='DESERT', bgm='Route 9', biome='desert', tone=[14, 8, 0, 6],
+    h = head(930, "The Bone-Carters' Camp", field='DESERT', bgm='War - March', biome='desert', tone=[14, 8, 0, 6],
              connections=[{'dir': 'W', 'offset': 15, 'to': 926, 'to_offset': 30}])
     h['metadata']['MapPosition'] = [0, 14, 3]
     r.write(h, '930_bone_carters_camp.yaml', "# The Bone-Carters' Camp (930). WRITTEN BY layouts/war_craft.py (Wave 9) - edit that script.\n")

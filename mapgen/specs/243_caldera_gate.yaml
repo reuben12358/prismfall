@@ -3,7 +3,7 @@
 id: 243
 name: Cindervault - Caldera Gate
 parent: 0
-bgm: Lava Town
+bgm: Town - Ashkaar
 field: VOLCANIC
 map_audio: {bgm: Town - Ashkaar, bgs: Lava - Ashkaar, bgs_volume: 55, rain: false}
 metadata:

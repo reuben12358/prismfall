@@ -74,7 +74,7 @@ Every battle runs on a field (`design/FIELDS.md`). Larch's **Field Notes** (key 
 |---|---|---|
 | **Meadow** | Grass and Bug ×1.2; breeze boosts Fairy Wind, Razor Leaf, Silver Wind; stampede moves ×1.2; Cut ×2 | Fire twice (once in sun) sets it ablaze into Wildfire |
 | **Beach** | Water and Ground ×1.2; mud moves ×2; focused minds ignore accuracy drops | Water ×3 or heavy rain floods it into Water Surface |
-| **The Bleed** | every 3 rounds borrows another field's full effects; off-type attacks ×1.2 | bring wide coverage; Protean, Color Change and type-shifting moves shine |
+| **The Bleed** | copies a random other field's full rules every 3 turns; non-STAB coverage moves ×1.2 (type-shifting moves ×1.3) | bring wide coverage; Protean, Libero, Color Change and type-shifting moves shine |
 | **Grand Stage** | three applause stages (Opening Night, Encore, Standing Ovation): Normal ×1.3–1.5, sound and dance ×1.3–1.5, crits raise it; stalling lowers it | keep pressing; in Saltmere, townsfolk you spoke to sit in the stalls for you |
 | **Silkwood** | Bug ×1.5, Grass and Fire ×1.2; Electroweb ×1.5 and never misses; webs slow the careless | Fire ×3 burns it into Wildfire; rain makes Electric ride the silk |
 | **Cave** | Rock ×1.5, sound ×1.5; non-contact Flying ×0.5; Stealth Rock doubled | two quakes cave the ceiling in |
@@ -481,15 +481,15 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Cottonee | 13 | Oran Berry | Prankster | Fairy Wind, Mega Drain, Grassy Terrain, Stun Spore |
-| Petilil | 13 | Oran Berry | Own Tempo | Mega Drain, Growth, Aromatherapy, Stun Spore |
-| Bounsweet "Sweetpea" | 13 | Oran Berry | Leaf Guard | Razor Leaf, Rapid Spin, Play Nice, Splash |
-| **Starter**† | 15 | Oran Berry | (slot 0) | (regenerated for the swapped species) |
+| Cottonee | 23 | Oran Berry | Prankster | Fairy Wind, Mega Drain, Grassy Terrain, Stun Spore |
+| Petilil | 23 | Oran Berry | Own Tempo | Mega Drain, Growth, Aromatherapy, Stun Spore |
+| Bounsweet "Sweetpea" | 23 | Oran Berry | Leaf Guard | Razor Leaf, Rapid Spin, Play Nice, Splash |
+| **Starter**† | 25 | Oran Berry | (slot 0) | (regenerated for the swapped species) |
 
 *Bag: Potion; IV 12.*
 
-- **Hard:** Cottonee 13 @Oran Berry, Petilil 13 @Oran Berry, Bounsweet 13 @Eviolite, Fidough 13 @Oran Berry, Starter 15 @Oran Berry
-- **Casual:** Bounsweet 11 @Oran Berry, Starter 13 @Oran Berry
+- **Hard:** Cottonee 23 @Oran Berry, Petilil 23 @Oran Berry, Bounsweet 23 @Eviolite, Fidough 23 @Oran Berry, Starter 25 @Oran Berry
+- **Casual:** Bounsweet 21 @Oran Berry, Starter 23 @Oran Berry
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
@@ -818,14 +818,14 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Dustox | 22 | Oran Berry | Shield Dust | Gust, Struggle Bug, Poison Powder, Confusion |
-| Foongus | 25 | Oran Berry | Effect Spore | Mega Drain, Stun Spore, Growth, Astonish |
-| Phantump "Lowmarsh" | 28 | Sitrus Berry | Natural Cure | Branch Poke, Astonish, Leech Seed, Will-O-Wisp |
+| Dustox | 28 | Oran Berry | Shield Dust | Gust, Struggle Bug, Poison Powder, Confusion |
+| Foongus | 31 | Oran Berry | Effect Spore | Mega Drain, Stun Spore, Growth, Astonish |
+| Phantump "Lowmarsh" | 34 | Sitrus Berry | Natural Cure | Branch Poke, Astonish, Leech Seed, Will-O-Wisp |
 
 *Bag: Super Potion; IV 12.*
 
-- **Hard:** Dustox 22 @Oran Berry, Whirlipede 25 @Oran Berry, Foongus 25 @Oran Berry, Phantump 28 @Sitrus Berry
-- **Casual:** Dustox 18 @Oran Berry, Phantump 22 @Sitrus Berry
+- **Hard:** Dustox 28 @Oran Berry, Whirlipede 31 @Oran Berry, Foongus 31 @Oran Berry, Phantump 34 @Sitrus Berry
+- **Casual:** Dustox 24 @Oran Berry, Phantump 28 @Sitrus Berry
 
 *Tip:* `:SILKWOOD` boosts Bug ×1.5, Grass ×1.2 and Fire ×1.2. Flying and Fire slice straight through Dustox, Foongus and Phantump.
 
@@ -1117,15 +1117,15 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Staravia | 21 | Telluric Seed | Intimidate | Wing Attack, Quick Attack, Aerial Ace, Endeavor |
-| Sandile | 21 | Oran Berry | Moxie | Bite, Rock Tomb, Sand Tomb, Hone Claws |
-| Honedge "Morwen" | 21 | Oran Berry | No Guard | Slash, Shadow Sneak, Aerial Ace, Fury Cutter |
-| **Starter**† | 23 | Oran Berry | (slot 0) | (regenerated for the swapped species) |
+| Staravia | 35 | Telluric Seed | Intimidate | Wing Attack, Quick Attack, Aerial Ace, Endeavor |
+| Sandile | 35 | Oran Berry | Moxie | Bite, Rock Tomb, Sand Tomb, Hone Claws |
+| Honedge "Morwen" | 35 | Oran Berry | No Guard | Slash, Shadow Sneak, Aerial Ace, Fury Cutter |
+| **Starter**† | 37 | Oran Berry | (slot 0) | (regenerated for the swapped species) |
 
 *Bag: Super Potion; IV 12.*
 
-- **Hard:** Staravia 21 @Telluric Seed, Sandile 21 @Oran Berry, Deino 21 @Oran Berry, Honedge 21 @Eviolite, Starter 23 @Sitrus Berry
-- **Casual:** Honedge 19 @Oran Berry, Starter 21 @Oran Berry
+- **Hard:** Staravia 35 @Telluric Seed, Sandile 35 @Oran Berry, Deino 35 @Oran Berry, Honedge 35 @Eviolite, Starter 37 @Sitrus Berry
+- **Casual:** Honedge 33 @Oran Berry, Starter 35 @Oran Berry
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
@@ -1690,16 +1690,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Staravia | 33 | Sharp Beak | Intimidate | Aerial Ace, Quick Attack, Take Down, Double Team |
-| Scyther | 33 | Eviolite | Technician | Aerial Ace, Bug Bite, Quick Attack, Swords Dance |
-| Krokorok | 33 | Soft Sand | Moxie | Crunch, Dig, Sand Tomb, Swagger |
-| Doublade "Morwen" | 34 | Eviolite | No Guard | Slash, Shadow Sneak, Iron Head, Aerial Ace |
-| **Starter**† | 35 | Oran Berry | (slot 0) | (regenerated for the swapped species) |
+| Staravia | 46 | Sharp Beak | Intimidate | Aerial Ace, Quick Attack, Take Down, Double Team |
+| Scyther | 46 | Eviolite | Technician | Aerial Ace, Bug Bite, Quick Attack, Swords Dance |
+| Krokorok | 46 | Soft Sand | Moxie | Crunch, Dig, Sand Tomb, Swagger |
+| Doublade "Morwen" | 47 | Eviolite | No Guard | Slash, Shadow Sneak, Iron Head, Aerial Ace |
+| **Starter**† | 48 | Oran Berry | (slot 0) | (regenerated for the swapped species) |
 
 *Bag: Hyper Potion, Hyper Potion; IV 18.*
 
-- **Hard:** Staravia 34 @Sharp Beak, Scyther 34 @Eviolite, Krokorok 34 @Eviolite, Doublade 35 @Eviolite, Starter 35 @Sitrus Berry
-- **Casual:** Staravia 31 @Sharp Beak, Doublade 32 @Eviolite, Starter 33 @Oran Berry
+- **Hard:** Staravia 47 @Sharp Beak, Scyther 47 @Eviolite, Krokorok 47 @Eviolite, Doublade 48 @Eviolite, Starter 48 @Sitrus Berry
+- **Casual:** Staravia 44 @Sharp Beak, Doublade 45 @Eviolite, Starter 46 @Oran Berry
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
@@ -1887,16 +1887,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Whimsicott | 33 | Sitrus Berry | Prankster | Leech Seed, Energy Ball, Misty Terrain, Moonblast |
-| Floette (White Flower) "Everbloom" | 33 | Sitrus Berry | Flower Veil | Petal Blizzard, Magical Leaf, Wish, Fairy Wind |
-| Lilligant | 33 | Miracle Seed | Own Tempo | Energy Ball, Teeter Dance, Sleep Powder, Quiver Dance |
-| Steenee "Sweetpea" | 34 | Eviolite | Leaf Guard | Razor Leaf, Stomp, Rapid Spin, Play Nice |
-| **Starter**† | 35 | Oran Berry | (slot 0) | (regenerated for the swapped species) |
+| Whimsicott | 49 | Sitrus Berry | Prankster | Leech Seed, Energy Ball, Misty Terrain, Moonblast |
+| Floette (White Flower) "Everbloom" | 49 | Sitrus Berry | Flower Veil | Petal Blizzard, Magical Leaf, Wish, Fairy Wind |
+| Lilligant | 49 | Miracle Seed | Own Tempo | Energy Ball, Teeter Dance, Sleep Powder, Quiver Dance |
+| Steenee "Sweetpea" | 50 | Eviolite | Leaf Guard | Razor Leaf, Stomp, Rapid Spin, Play Nice |
+| **Starter**† | 51 | Oran Berry | (slot 0) | (regenerated for the swapped species) |
 
 *Bag: Hyper Potion, Hyper Potion; IV 18.*
 
-- **Hard:** Whimsicott 34 @Sitrus Berry, Floette (White Flower) 34 @Sitrus Berry, Lilligant 34 @Miracle Seed, Steenee 35 @Eviolite, Starter 35 @Sitrus Berry
-- **Casual:** Whimsicott 31 @Sitrus Berry, Steenee 32 @Eviolite, Starter 33 @Oran Berry
+- **Hard:** Whimsicott 50 @Sitrus Berry, Floette (White Flower) 50 @Sitrus Berry, Lilligant 50 @Miracle Seed, Steenee 51 @Eviolite, Starter 51 @Sitrus Berry
+- **Casual:** Whimsicott 47 @Sitrus Berry, Steenee 48 @Eviolite, Starter 49 @Oran Berry
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
@@ -2183,16 +2183,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Bronzong | 50 | Damp Rock | Heatproof | Rain Dance, Gyro Ball, Extrasensory, Confuse Ray |
-| Magneton | 50 | Eviolite | Sturdy | Thunder, Flash Cannon, Thunder Wave, Rain Dance |
-| Castform | 51 | Sitrus Berry | Forecast | Rain Dance, Weather Ball, Thunder, Ice Beam |
-| Rotom (Wash Rotom) | 51 | Sitrus Berry | Levitate | Hydro Pump, Thunder, Rain Dance, Hex |
-| Porygon2 "Probe" | 52 | Eviolite | Download | Tri Attack, Ice Beam, Thunderbolt, Recover |
+| Bronzong | 56 | Damp Rock | Heatproof | Rain Dance, Gyro Ball, Extrasensory, Confuse Ray |
+| Magneton | 56 | Eviolite | Sturdy | Thunder, Flash Cannon, Thunder Wave, Rain Dance |
+| Castform | 57 | Sitrus Berry | Forecast | Rain Dance, Weather Ball, Thunder, Ice Beam |
+| Rotom (Wash Rotom) | 57 | Sitrus Berry | Levitate | Hydro Pump, Thunder, Rain Dance, Hex |
+| Porygon2 "Probe" | 58 | Eviolite | Download | Tri Attack, Ice Beam, Thunderbolt, Recover |
 
 *Bag: Hyper Potion, Hyper Potion; IV 24.*
 
-- **Hard:** Bronzong 51 @Damp Rock, Magneton 51 @Eviolite, Castform 52 @Sitrus Berry, Rotom (Wash Rotom) 52 @Sitrus Berry, Porygon2 52 @Eviolite
-- **Casual:** Bronzong 48 @Sitrus Berry, Magneton 48 @Sitrus Berry, Porygon2 50 @Sitrus Berry
+- **Hard:** Bronzong 57 @Damp Rock, Magneton 57 @Eviolite, Castform 58 @Sitrus Berry, Rotom (Wash Rotom) 58 @Sitrus Berry, Porygon2 58 @Eviolite
+- **Casual:** Bronzong 54 @Sitrus Berry, Magneton 54 @Sitrus Berry, Porygon2 56 @Sitrus Berry
 
 *Field note:* His Bronzong's Damp Rock Rain Dance acts as "the dampers", quenching `:VOLCANIC` into `:ASHEN_WASTE` (Cinderglass).
 
@@ -2219,16 +2219,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Staraptor | 41 | Sharp Beak | Intimidate | Close Combat, Aerial Ace, Retaliate, Quick Attack |
-| Krookodile | 41 | Sitrus Berry | Intimidate | Crunch, Earthquake, Rock Slide, Swagger |
-| Scizor | 41 | Metal Coat | Technician | Bullet Punch, X-Scissor, Aerial Ace, Swords Dance |
-| Doublade "Morwen" | 42 | Eviolite | No Guard | Night Slash, Shadow Claw, Iron Head, Swords Dance |
-| **Starter**† | 42 | Sitrus Berry | (slot 0) | (regenerated for the swapped species) |
+| Staraptor | 56 | Sharp Beak | Intimidate | Close Combat, Aerial Ace, Retaliate, Quick Attack |
+| Krookodile | 56 | Sitrus Berry | Intimidate | Crunch, Earthquake, Rock Slide, Swagger |
+| Scizor | 56 | Metal Coat | Technician | Bullet Punch, X-Scissor, Aerial Ace, Swords Dance |
+| Doublade "Morwen" | 57 | Eviolite | No Guard | Night Slash, Shadow Claw, Iron Head, Swords Dance |
+| **Starter**† | 57 | Sitrus Berry | (slot 0) | (regenerated for the swapped species) |
 
 *Bag: Hyper Potion, Hyper Potion; IV 24.*
 
-- **Hard:** Staraptor 42 @Choice Band, Zweilous 41 @Eviolite, Krookodile 42 @Life Orb, Scizor 42 @Life Orb, Doublade 43 @Eviolite, Starter 43 @Life Orb
-- **Casual:** Staraptor 37 @Sharp Beak, Scizor 37 @Metal Coat, Doublade 38 @Eviolite, Starter 38 @Sitrus Berry
+- **Hard:** Staraptor 57 @Choice Band, Zweilous 56 @Eviolite, Krookodile 57 @Life Orb, Scizor 57 @Life Orb, Doublade 58 @Eviolite, Starter 58 @Life Orb
+- **Casual:** Staraptor 52 @Sharp Beak, Scizor 52 @Metal Coat, Doublade 53 @Eviolite, Starter 53 @Sitrus Berry
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
@@ -2236,22 +2236,22 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 **Sable & Hammer Captain Brisk** (Tag Battle with Kestrel, `:COLOSSEUM`)
 
-- **Sable:** Skuntank 54 @Sitrus Berry, Toxicroak 55 @Black Sludge, Drapion 56 @Scope Lens (chase battle uses Drapion 56 @Scope Lens)
+- **Sable:** Skuntank 56 @Sitrus Berry, Toxicroak 57 @Black Sludge, Drapion 58 @Scope Lens (chase battle uses Drapion 58 @Scope Lens)
 - **Brisk:** Mightyena 53 @Sitrus Berry, Banette 54 @Spell Tag, Scolipede 55 @Sitrus Berry
 
 **The Mourner (Rowan Ashby)** (`HOLLOW_MOURNER`, Ironreach Reliquary 264, `:COLOSSEUM` → `:BLEED`)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Shiftry | 55 | Sitrus Berry | Chlorophyll | Fake Out, Leaf Blade, Sucker Punch, Protect |
-| Cacturne | 55 | Sitrus Berry | Water Absorb | Spiky Shield, Payback, Seed Bomb, Leech Seed |
-| Gourgeist | 55 | Leftovers | Frisk | Seed Bomb, Shadow Sneak, Will-O-Wisp, Leech Seed |
-| Trevenant "Glasswood" | 56 | Sitrus Berry | Harvest | Horn Leech, Shadow Claw, Will-O-Wisp, Protect |
+| Shiftry | 57 | Sitrus Berry | Chlorophyll | Fake Out, Leaf Blade, Sucker Punch, Protect |
+| Cacturne | 57 | Sitrus Berry | Water Absorb | Spiky Shield, Payback, Seed Bomb, Leech Seed |
+| Gourgeist | 57 | Leftovers | Frisk | Seed Bomb, Shadow Sneak, Will-O-Wisp, Leech Seed |
+| Trevenant "Glasswood" | 58 | Sitrus Berry | Harvest | Horn Leech, Shadow Claw, Will-O-Wisp, Protect |
 
 *Bag: Hyper Potion, Hyper Potion; IV 24.*
 
-- **Hard:** Shiftry 56 @Focus Sash, Cacturne 56 @Sitrus Berry, Gourgeist 56 @Leftovers, Trevenant 56 @Sitrus Berry
-- **Casual:** Shiftry 51 @Sitrus Berry, Trevenant 52 @Sitrus Berry
+- **Hard:** Shiftry 58 @Focus Sash, Cacturne 58 @Sitrus Berry, Gourgeist 58 @Leftovers, Trevenant 58 @Sitrus Berry
+- **Casual:** Shiftry 53 @Sitrus Berry, Trevenant 54 @Sitrus Berry
 
 *Boss note:* Ace **Trevenant "Glasswood"** (`MOURNER_TREVENANT`) is a **2-bar boss** (Hard: 3 bars) that cures status, clears stat drops, raises Defense and roots itself (`Ingrain`) on every break. Fire, Flying, Ice, Ghost and Dark break through its defensive stall.
 
@@ -2465,7 +2465,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 ### Key battles
 
-**Boss — The Loyal Three** (`LOYAL_THREE_OKIDOGI` Lv 48, `LOYAL_THREE_MUNKIDORI` Lv 49, `LOYAL_THREE_FEZANDIPITI` Lv 50; multi-bar sequence on `:BLEED`, uncatchable; Ogerpon partners with you if `:ch10_ogre == :ogre`). Bring Ground, Psychic and Steel coverage.
+**Boss — The Loyal Three** (`LOYAL_THREE_OKIDOGI` Lv 60, `LOYAL_THREE_MUNKIDORI` Lv 61, `LOYAL_THREE_FEZANDIPITI` Lv 62; multi-bar sequence on `:BLEED`, uncatchable; Ogerpon partners with you if `:ch10_ogre == :ogre`). Bring Ground, Psychic and Steel coverage.
 
 **Gym 9 — Warden Juno Hale (`J3`)** (Grass, `:FLOWER_GARDEN`, Singles, **Cap 60**, `LEADER_JUNO` v30–32)
 
@@ -2539,7 +2539,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 1. **The Hart Road (700 → 712):** Travel with Juno and hooded Rook through **Hart's Run (700)**, **Hoarwood (701)**, **Snowbriar (710)** and optional **Gossamer Heartwood (703)** (hidden **Beedrillite**!).
 2. **Frostfang Pass (704/705):** Spot Ashkaar's dragon-columns camped on Ossaria's leased western sands. ⚑ **`:war_warning`**: *warn Isenmar* / *warn Ashkaar* / *warn both* (`ACCORD+2 SIGRUN+1 MARISOL+1`, War Trust +1!) / *stay silent* (`RES-1`; silently arms **Ruin Seed 7 `:RUIN_SEED_WAR_SPARK`**!).
 3. **Rimeholt (300–309):** Comedy scene **"Toes"** with **Warden Anja Sorrel**.
-4. **The Thaw & Kyogre (`S128`, `S129`):** Heat-tower fracture alarms scream at night. Fight Directorate officers beside Juno while ice cracks (`:FROZEN_LAKE → :WATER_SURFACE`). ☠ **`GO_THIN_ICE` "Thin Ice"**: go back onto cracking ice for the technician's data core. When Lake Rime breathes, ☠ **`GO_WEATHER` "Weather"**: choose *"Fight it now"* against an unwinnable Lv 80 Kyogre! Sprint to the heat-tower platform instead and battle **Boss Kyogre** (`KYOGRE_ISENMAR`, 3 bars, `:FROZEN_LAKE → :WATER_SURFACE`; calmed on Harmony lean).
+4. **The Thaw & Kyogre (`S128`, `S129`):** Heat-tower fracture alarms scream at night. Fight Directorate officers beside Juno while ice cracks (`:FROZEN_LAKE → :WATER_SURFACE`). ☠ **`GO_THIN_ICE` "Thin Ice"**: go back onto cracking ice for the technician's data core. When Lake Rime breathes, ☠ **`GO_WEATHER` "Weather"**: choose *"Fight it now"* against an unwinnable Lv 92 Kyogre! Sprint to the heat-tower platform instead and battle **Boss Kyogre** (`KYOGRE_ISENMAR`, 3 bars, `:FROZEN_LAKE → :WATER_SURFACE`; calmed on Harmony lean).
 5. **Gym 10 — Lake Hall Surviving Glacier Shelf (`310–316`):** Solve the cracked-ice sliding & block-plugging puzzle and defeat **Warden Anja Sorrel** (`:FROZEN_LAKE`, Singles, **Cap 64**, **Mega Glalie**!). Win the **Rime Seal (Badge 10)**, **TM13 Ice Beam**, **TM100 Rock Climb** (from the ice-climbers, usable immediately with 10 badges!), the **Super Rod** (from the ice-fisher), and **Level Cap 64 → 68**!
 6. **Thane's Seat Court (307):** Anja admits she read the ice-fracture warnings and signed Meridian's contract anyway. ⚑ **`:ch11_anja`**: *expose her* (`ACCORD+1 MERIDIAN-1`; costs Anja's Act V Consent and silently arms **Ruin Seed 6 `:RUIN_SEED_THAW`**!) / *let her confess* (preserves her Act V Consent!).
 7. **War Declared & Ebbmouth Strike Detour (`160, 167, 723`):** Rook slips incognito into Zenith to pull Spire logs via Calla Wren. Escort refugees south to Ebbmouth (`S130`); ⚑ **`:ch11_strike`**: *stand with Marisol* (`MARISOL+2 MERIDIAN-1`, tag battle) / *mediate* (`MARISOL-1 MERIDIAN+1`). Grab hidden **Slowbronite** inside **Ebbmouth Sea Grotto (723)**!
@@ -2691,7 +2691,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 **Boss — Kyogre (`KYOGRE_ISENMAR`, Lake Rime, `:FROZEN_LAKE`, uncatchable)**
 
-- Lv 55 boss scaling (Casual 2 bars / Standard & Hard 3 bars). **Break 1:** cracks `:FROZEN_LAKE → :WATER_SURFACE`, learns Water Spout, Sp. Atk +1. **Break 2:** Primal Reversion (`Primordial Sea` nullifies Fire!), Origin Pulse. Last bar calms cleanly on Harmony Resonance. *Tip:* Electric and Grass carry the fight cleanly.
+- Lv 78 boss scaling (Casual 2 bars / Standard & Hard 3 bars). **Break 1:** cracks `:FROZEN_LAKE → :WATER_SURFACE`, learns Water Spout, Sp. Atk +1. **Break 2:** Primal Reversion (`Primordial Sea` nullifies Fire!), Origin Pulse. Last bar calms cleanly on Harmony Resonance. *Tip:* Electric and Grass carry the fight cleanly.
 
 **Gym 10 — Warden Anja Sorrel** (Ice, `:FROZEN_LAKE`, Singles, **Cap 64**)
 
@@ -2834,7 +2834,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Items:** PP Up (21,7)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Iron Marshal Helene**: Mabosstiff 66, Manectric 67, Arcanine 67, Corviknight 68
+    - **Iron Marshal Helene**: Mabosstiff 68, Manectric 69, Arcanine 69, Corviknight 70
 
 **Stormwatch Spire 1F (744):**
 
@@ -2881,15 +2881,15 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Mabosstiff | 66 | Sitrus Berry | Intimidate | Crunch, Wild Charge, Play Rough, Roar |
-| Manectric | 67 | Manectite | Lightning Rod | Thunderbolt, Flamethrower, Snarl, Volt Switch |
-| Arcanine | 67 | Sitrus Berry | Intimidate | Flare Blitz, Wild Charge, Extreme Speed, Crunch |
-| Corviknight | 68 | Leftovers | Mirror Armor | Brave Bird, Iron Head, Tailwind, Roost |
+| Mabosstiff | 68 | Sitrus Berry | Intimidate | Crunch, Wild Charge, Play Rough, Roar |
+| Manectric | 69 | Manectite | Lightning Rod | Thunderbolt, Flamethrower, Snarl, Volt Switch |
+| Arcanine | 69 | Sitrus Berry | Intimidate | Flare Blitz, Wild Charge, Extreme Speed, Crunch |
+| Corviknight | 70 | Leftovers | Mirror Armor | Brave Bird, Iron Head, Tailwind, Roost |
 
 *Bag: Mega Ring, Full Restore, Full Restore; IV 28.*
 
-- **Hard:** Mabosstiff 67 @Sitrus Berry, Manectric 68 @Manectite, Arcanine 68 @Sitrus Berry, Magnezone 67 @Air Balloon, Corviknight 68 @Leftovers
-- **Casual:** Manectric 63 @Manectite, Arcanine 63 @Sitrus Berry, Corviknight 64 @Leftovers
+- **Hard:** Mabosstiff 69 @Sitrus Berry, Manectric 70 @Manectite, Arcanine 70 @Sitrus Berry, Magnezone 69 @Air Balloon, Corviknight 70 @Leftovers
+- **Casual:** Manectric 65 @Manectite, Arcanine 65 @Sitrus Berry, Corviknight 66 @Leftovers
 
 *Tip:* Ground handles **Mega Manectric** and **Arcanine**; Electric/Fire cover **Corviknight**.
 
@@ -2897,17 +2897,17 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Staraptor | 52 | Sharp Beak | Intimidate | Brave Bird, Close Combat, Double-Edge, U-turn |
-| Krookodile | 52 | Life Orb | Moxie | Knock Off, Earthquake, Smack Down, Close Combat |
-| Scizor | 53 | Life Orb | Technician | Bullet Punch, U-turn, Dual Wingbeat, Swords Dance |
-| Zweilous | 52 | Eviolite | Hustle | Dragon Rush, Crunch, Body Slam, Work Up |
-| **Starter**† | 54 | Sitrus Berry | (slot 0) | (regenerated for the swapped species) |
-| Aegislash "Morwen" | 54 | Leftovers | Stance Change | King's Shield, Shadow Ball, Sacred Sword, Shadow Sneak |
+| Staraptor | 67 | Sharp Beak | Intimidate | Brave Bird, Close Combat, Double-Edge, U-turn |
+| Krookodile | 67 | Life Orb | Moxie | Knock Off, Earthquake, Smack Down, Close Combat |
+| Scizor | 68 | Life Orb | Technician | Bullet Punch, U-turn, Dual Wingbeat, Swords Dance |
+| Zweilous | 67 | Eviolite | Hustle | Dragon Rush, Crunch, Body Slam, Work Up |
+| **Starter**† | 69 | Sitrus Berry | (slot 0) | (regenerated for the swapped species) |
+| Aegislash "Morwen" | 69 | Leftovers | Stance Change | King's Shield, Shadow Ball, Sacred Sword, Shadow Sneak |
 
 *Bag: Full Restore, Full Restore; IV 28.*
 
-- **Hard:** Staraptor 53 @Choice Band, Krookodile 53 @Life Orb, Scizor 54 @Life Orb, Zweilous 53 @Eviolite, Starter 55 @Life Orb, Aegislash 55 @Weakness Policy
-- **Casual:** Staraptor 48 @Sitrus Berry, Scizor 49 @Metal Coat, Zweilous 48 @Eviolite, Starter 50 @Sitrus Berry, Aegislash 50 @Leftovers
+- **Hard:** Staraptor 68 @Choice Band, Krookodile 68 @Life Orb, Scizor 69 @Life Orb, Zweilous 68 @Eviolite, Starter 70 @Life Orb, Aegislash 70 @Weakness Policy
+- **Casual:** Staraptor 63 @Sitrus Berry, Scizor 64 @Metal Coat, Zweilous 63 @Eviolite, Starter 65 @Sitrus Berry, Aegislash 65 @Leftovers
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
@@ -3146,15 +3146,15 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Sharpedo | 70 | Sharpedonite | Speed Boost | Crunch, Waterfall, Ice Fang, Protect |
-| Toxicroak | 70 | Life Orb | Dry Skin | Drain Punch, Gunk Shot, Sucker Punch, Swords Dance |
-| Honchkrow | 71 | Scope Lens | Super Luck | Night Slash, Brave Bird, Sucker Punch, Roost |
-| Drapion | 72 | Black Glasses | Sniper | Knock Off, Cross Poison, Earthquake, Swords Dance |
+| Sharpedo | 72 | Sharpedonite | Speed Boost | Crunch, Waterfall, Ice Fang, Protect |
+| Toxicroak | 72 | Life Orb | Dry Skin | Drain Punch, Gunk Shot, Sucker Punch, Swords Dance |
+| Honchkrow | 73 | Scope Lens | Super Luck | Night Slash, Brave Bird, Sucker Punch, Roost |
+| Drapion | 74 | Black Glasses | Sniper | Knock Off, Cross Poison, Earthquake, Swords Dance |
 
 *Bag: Mega Ring, Full Restore, Full Restore; IV 28.*
 
-- **Hard:** Sharpedo 71 @Sharpedonite, Toxicroak 71 @Life Orb, Crawdaunt 71 @Sitrus Berry, Honchkrow 72 @Scope Lens, Drapion 72 @Black Glasses
-- **Casual:** Sharpedo 66 @Sharpedonite, Honchkrow 67 @Scope Lens, Drapion 68 @Black Glasses
+- **Hard:** Sharpedo 73 @Sharpedonite, Toxicroak 73 @Life Orb, Crawdaunt 73 @Sitrus Berry, Honchkrow 74 @Scope Lens, Drapion 74 @Black Glasses
+- **Casual:** Sharpedo 68 @Sharpedonite, Honchkrow 69 @Scope Lens, Drapion 70 @Black Glasses
 
 *Tip:* **Mega Sharpedo** (`Strong Jaw Crunch/Psychic Fangs`) and **Drapion** hit wickedly hard on `:MINDSCAPE` (Dark ×1.2!). Fighting, Fairy and Ground clean house once you survive Sharpedo's Protect speed boost.
 
@@ -3381,15 +3381,15 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Houndoom | 74 | Houndoominite | Flash Fire | Dark Pulse, Flamethrower, Sludge Bomb, Nasty Plot |
-| Arcanine | 75 | Sitrus Berry | Intimidate | Flare Blitz, Crunch, Extreme Speed, Wild Charge |
-| Corviknight | 75 | Leftovers | Mirror Armor | Brave Bird, Body Press, Bulk Up, Roost |
-| Mabosstiff | 76 | Black Glasses | Intimidate | Crunch, Jaw Lock, Play Rough, Psychic Fangs |
+| Houndoom | 76 | Houndoominite | Flash Fire | Dark Pulse, Flamethrower, Sludge Bomb, Nasty Plot |
+| Arcanine | 77 | Sitrus Berry | Intimidate | Flare Blitz, Crunch, Extreme Speed, Wild Charge |
+| Corviknight | 77 | Leftovers | Mirror Armor | Brave Bird, Body Press, Bulk Up, Roost |
+| Mabosstiff | 78 | Black Glasses | Intimidate | Crunch, Jaw Lock, Play Rough, Psychic Fangs |
 
 *Bag: Mega Ring, Full Restore, Full Restore; IV 28.*
 
-- **Hard:** Houndoom 75 @Houndoominite, Arcanine 76 @Sitrus Berry, Kingambit 75 @Black Glasses, Corviknight 76 @Leftovers, Mabosstiff 76 @Black Glasses
-- **Casual:** Houndoom 70 @Houndoominite, Corviknight 71 @Leftovers, Mabosstiff 72 @Sitrus Berry
+- **Hard:** Houndoom 77 @Houndoominite, Arcanine 78 @Sitrus Berry, Kingambit 77 @Black Glasses, Corviknight 78 @Leftovers, Mabosstiff 78 @Black Glasses
+- **Casual:** Houndoom 72 @Houndoominite, Corviknight 73 @Leftovers, Mabosstiff 74 @Sitrus Berry
 
 *Field note:* `:DARK_CRYSTAL` boosts Dark ×1.5 and Ghost ×1.3 (+1 crit on contact) and drops non-Dark/Ghost/Rock accuracy to ×0.9. Two light moves (`Dazzling Gleam`, `Flash Cannon`) relight `:CRYSTAL_CAVERN`. Fighting and Ground handle **Mega Houndoom** cleanly.
 
@@ -3563,17 +3563,17 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Staraptor | 64 | Sharp Beak | Intimidate | Brave Bird, Close Combat, Double-Edge, U-turn |
-| Krookodile | 64 | Life Orb | Moxie | Knock Off, Earthquake, Stone Edge, Close Combat |
-| Scizor | 65 | Life Orb | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
-| Hydreigon | 65 | Choice Specs | Levitate | Draco Meteor, Dark Pulse, Flamethrower, U-turn |
-| **Starter**† | 66 | Sitrus Berry | (slot 0) | (regenerated for the swapped species) |
-| Aegislash "Morwen" | 66 | Spell Tag | Stance Change | King's Shield, Shadow Ball, Sacred Sword, Shadow Sneak |
+| Staraptor | 77 | Sharp Beak | Intimidate | Brave Bird, Close Combat, Double-Edge, U-turn |
+| Krookodile | 77 | Life Orb | Moxie | Knock Off, Earthquake, Stone Edge, Close Combat |
+| Scizor | 78 | Life Orb | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
+| Hydreigon | 78 | Choice Specs | Levitate | Draco Meteor, Dark Pulse, Flamethrower, U-turn |
+| **Starter**† | 79 | Sitrus Berry | (slot 0) | (regenerated for the swapped species) |
+| Aegislash "Morwen" | 79 | Spell Tag | Stance Change | King's Shield, Shadow Ball, Sacred Sword, Shadow Sneak |
 
 *Bag: Full Restore, Full Restore; IV 28.*
 
-- **Hard:** Staraptor 65 @Choice Band, Krookodile 65 @Life Orb, Scizor 66 @Life Orb, Hydreigon 66 @Choice Specs, Starter 67 @Life Orb, Aegislash 67 @Weakness Policy
-- **Casual:** Staraptor 60 @Sitrus Berry, Scizor 61 @Metal Coat, Hydreigon 61 @Sitrus Berry, Starter 62 @Sitrus Berry, Aegislash 62 @Spell Tag
+- **Hard:** Staraptor 78 @Choice Band, Krookodile 78 @Life Orb, Scizor 79 @Life Orb, Hydreigon 79 @Choice Specs, Starter 80 @Life Orb, Aegislash 80 @Weakness Policy
+- **Casual:** Staraptor 73 @Sitrus Berry, Scizor 74 @Metal Coat, Hydreigon 74 @Sitrus Berry, Starter 75 @Sitrus Berry, Aegislash 75 @Spell Tag
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
@@ -3581,7 +3581,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 **Boss — Giratina (`GIRATINA_DEPTHS`, Reverse Depths 806, `:INVERSE`, uncatchable)**
 
-- Lv 70 boss scaling (Casual 2 bars / Standard & Hard 3 bars; shifts Altered → Origin on last bar). Remember `:INVERSE` flips the entire type chart — **Normal and Fighting hit Ghost super effectively**, while Dragon/Ghost/Ice/Fairy become *resisted*! Bring Normal/Fighting heavy hitters (`Staraptor`, `Lopunny`, `Snorlax`, `Lucario`, `Machamp`)!
+- Lv 82 boss scaling (Casual 2 bars / Standard & Hard 3 bars; shifts Altered → Origin on last bar). Remember `:INVERSE` flips the entire type chart — **Normal and Fighting hit Ghost super effectively**, while Dragon/Ghost/Ice/Fairy become *resisted*! Bring Normal/Fighting heavy hitters (`Staraptor`, `Lopunny`, `Snorlax`, `Lucario`, `Machamp`)!
 
 ### Side quests
 
@@ -3697,7 +3697,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 **Strade Works - Casting Floor (404):**
 
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Iron Marshal Helene** + **Null Architect Percival** (double): Houndoom 82, Corviknight 82, Mabosstiff 83 / Bronzong 82, Magnezone 82, Porygon-Z 83
+    - **Iron Marshal Helene** + **Null Architect Percival** (double): Houndoom 84, Corviknight 84, Mabosstiff 85 / Bronzong 84, Magnezone 84, Porygon-Z 85
 
 **Cogsworth Clock Tower (408):**
 
@@ -3727,12 +3727,12 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 **Casting Floor Tag Battle — PC + Rook vs Marchetti (`v2`) & Quent (`v1`)** (`:FACTORY → :SCRAPYARD`)
 
 - **Partner Rook:** Rotom (Heat Rotom) 69 @Sitrus Berry, Toxtricity 70 @Throat Spray, Electivire 71 @Life Orb
-- **Marchetti (`MERIDIAN_MARCHETTI` v2):** Houndoom 82 @Houndoominite, Corviknight 82 @Leftovers, Mabosstiff 83 @Sitrus Berry
-- **Quent (`MERIDIAN_QUENT` v1):** Bronzong 82 @Sitrus Berry, Magnezone 82 @Sitrus Berry, Porygon-Z 83 @Life Orb
+- **Marchetti (`MERIDIAN_MARCHETTI` v2):** Houndoom 84 @Houndoominite, Corviknight 84 @Leftovers, Mabosstiff 85 @Sitrus Berry
+- **Quent (`MERIDIAN_QUENT` v1):** Bronzong 84 @Sitrus Berry, Magnezone 84 @Sitrus Berry, Porygon-Z 85 @Life Orb
 
 **Boss — Zekrom (`ZEKROM_ENGINE`, Engine Core 406, `:FACTORY → :SCRAPYARD`, uncatchable)**
 
-- Lv 72 boss scaling (Casual 2 / Standard 3 / Hard 4 bars). Each break snaps a containment cable (+1 Atk); Break 2 wrecks the floor to `:SCRAPYARD` and teaches `Bolt Strike`; final bar frees Zekrom (`:freed`). *Tip:* Ground, Fairy, Dragon and Ice (watch Steel types getting paralysed on `:SCRAPYARD`).
+- Lv 85 boss scaling (Casual 2 / Standard 3 / Hard 4 bars). Each break snaps a containment cable (+1 Atk); Break 2 wrecks the floor to `:SCRAPYARD` and teaches `Bolt Strike`; final bar frees Zekrom (`:freed`). *Tip:* Ground, Fairy, Dragon and Ice (watch Steel types getting paralysed on `:SCRAPYARD`).
 
 ### Side quests
 
@@ -3912,8 +3912,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Star Piece (6,31)
 - **Hidden items:** Max Revive (Hidden 826 MaxRevive, 22,35)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Null Architect Percival**: Bronzong 84, Magnezone 84, Metagross 85, Porygon-Z 86
-    - **Infiltrator Sabine**: Sharpedo 84, Toxicroak 84, Honchkrow 85, Obstagoon 85, Drapion 86
+    - **Null Architect Percival**: Bronzong 86, Magnezone 86, Metagross 87, Porygon-Z 88
+    - **Infiltrator Sabine**: Sharpedo 86, Toxicroak 86, Honchkrow 87, Obstagoon 87, Drapion 88
 
 ### Key battles
 
@@ -3940,18 +3940,18 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Sharpedo | 84 | Sharpedonite | Speed Boost | Crunch, Liquidation, Ice Fang, Protect |
-| Toxicroak | 84 | Life Orb | Dry Skin | Drain Punch, Gunk Shot, Sucker Punch, Earthquake |
-| Honchkrow | 85 | Scope Lens | Super Luck | Night Slash, Brave Bird, Sucker Punch, Roost |
-| Obstagoon | 85 | Flame Orb | Guts | Obstruct, Knock Off, Facade, Close Combat |
-| Drapion | 86 | Scope Lens | Battle Armor | Knock Off, Cross Poison, Earthquake, Rock Slide |
+| Sharpedo | 86 | Sharpedonite | Speed Boost | Crunch, Liquidation, Ice Fang, Protect |
+| Toxicroak | 86 | Life Orb | Dry Skin | Drain Punch, Gunk Shot, Sucker Punch, Earthquake |
+| Honchkrow | 87 | Scope Lens | Super Luck | Night Slash, Brave Bird, Sucker Punch, Roost |
+| Obstagoon | 87 | Flame Orb | Guts | Obstruct, Knock Off, Facade, Close Combat |
+| Drapion | 88 | Scope Lens | Battle Armor | Knock Off, Cross Poison, Earthquake, Rock Slide |
 
 *Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Sharpedo 85 @Sharpedonite, Toxicroak 85 @Life Orb, Honchkrow 86 @Scope Lens, Obstagoon 86 @Flame Orb, Kingambit 85 @Black Glasses, Drapion 86 @Scope Lens
-- **Casual:** Sharpedo 81 @Sharpedonite, Honchkrow 82 @Scope Lens, Obstagoon 82 @Sitrus Berry, Drapion 82 @Scope Lens
+- **Hard:** Sharpedo 87 @Sharpedonite, Toxicroak 87 @Life Orb, Honchkrow 88 @Scope Lens, Obstagoon 88 @Flame Orb, Kingambit 87 @Black Glasses, Drapion 88 @Scope Lens
+- **Casual:** Sharpedo 83 @Sharpedonite, Honchkrow 84 @Scope Lens, Obstagoon 84 @Sitrus Berry, Drapion 84 @Scope Lens
 
-- **Or Dr. Quent (`MERIDIAN_QUENT` v2) if Kroll was exposed in Ch13:** Bronzong 84 @Leftovers, Magnezone 84 @Air Balloon, Metagross 85 @Metagrossite, Porygon-Z 86 @Life Orb.
+- **Or Dr. Quent (`MERIDIAN_QUENT` v2) if Kroll was exposed in Ch13:** Bronzong 86 @Leftovers, Magnezone 86 @Air Balloon, Metagross 87 @Metagrossite, Porygon-Z 88 @Life Orb.
 
 **Optional Cameo — Amaria & Titania (Reborn)** (`FESTIVAL_AMARIA` v1 + `FESTIVAL_TITANIA` v1, Double Battle, `:WATER_SURFACE`, Aurelia, `S186`)
 
@@ -4130,13 +4130,13 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Items:** Pixie Plate (32,26) · Big Root (13,21)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Lone Blade Kestrel**: Staraptor 77, Mismagius 77, Scizor 78, Hydreigon 78, Charizard 79, Aegislash 79
+    - **Lone Blade Kestrel**: Staraptor 87, Mismagius 87, Scizor 88, Hydreigon 88, Charizard 89, Aegislash 89
 
 ### Key battles
 
 **Boss — Pecharunt (`PECHARUNT_DEEP`, Lightless Deep 844/845, `:DARK_CRYSTAL → :NEW_MOON`, uncatchable)**
 
-- Lv 77 boss scaling (Casual 2 / Standard & Hard 3 bars). Break shifts `:DARK_CRYSTAL` into `:NEW_MOON`; final bar frees the thralls (`:freed`). Ground, Ghost and Dark break its Poison/Ghost bulk cleanly (relight lamps if accuracy drops).
+- Lv 90 boss scaling (Casual 2 / Standard & Hard 3 bars). Break shifts `:DARK_CRYSTAL` into `:NEW_MOON`; final bar frees the thralls (`:freed`). Ground, Ghost and Dark break its Poison/Ghost bulk cleanly (relight lamps if accuracy drops).
 
 **Gym 17 — Warden Celestine Aubade** (Fairy, `:FAIRY_TALE`, **Double Battle**, **Cap 88**)
 
@@ -4161,17 +4161,17 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Staraptor | 77 | Sharp Beak | Intimidate | Brave Bird, Close Combat, Double-Edge, U-turn |
-| Mismagius | 77 | Life Orb | Levitate | Shadow Ball, Mystical Fire, Thunderbolt, Nasty Plot |
-| Scizor | 78 | Life Orb | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
-| Hydreigon | 78 | Life Orb | Levitate | Dragon Pulse, Dark Pulse, Flash Cannon, Flamethrower |
-| **Starter**† | 79 | Sitrus Berry | (slot 0) | (regenerated for the swapped species) |
-| Aegislash "Morwen" | 79 | Leftovers | Stance Change | King's Shield, Shadow Ball, Sacred Sword, Shadow Sneak |
+| Staraptor | 87 | Sharp Beak | Intimidate | Brave Bird, Close Combat, Double-Edge, U-turn |
+| Mismagius | 87 | Life Orb | Levitate | Shadow Ball, Mystical Fire, Thunderbolt, Nasty Plot |
+| Scizor | 88 | Life Orb | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
+| Hydreigon | 88 | Life Orb | Levitate | Dragon Pulse, Dark Pulse, Flash Cannon, Flamethrower |
+| **Starter**† | 89 | Sitrus Berry | (slot 0) | (regenerated for the swapped species) |
+| Aegislash "Morwen" | 89 | Leftovers | Stance Change | King's Shield, Shadow Ball, Sacred Sword, Shadow Sneak |
 
 *Bag: Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Staraptor 78 @Choice Band, Mismagius 78 @Life Orb, Scizor 79 @Life Orb, Hydreigon 79 @Life Orb, Starter 80 @Life Orb, Aegislash 80 @Weakness Policy
-- **Casual:** Mismagius 72 @Sitrus Berry, Scizor 73 @Metal Coat, Hydreigon 73 @Sitrus Berry, Starter 74 @Sitrus Berry, Aegislash 74 @Leftovers
+- **Hard:** Staraptor 88 @Choice Band, Mismagius 88 @Life Orb, Scizor 89 @Life Orb, Hydreigon 89 @Life Orb, Starter 90 @Life Orb, Aegislash 90 @Weakness Policy
+- **Casual:** Mismagius 82 @Sitrus Berry, Scizor 83 @Metal Coat, Hydreigon 83 @Sitrus Berry, Starter 84 @Sitrus Berry, Aegislash 84 @Leftovers
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
@@ -4490,8 +4490,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 **Glass Dunes Partner Battle (`926`, Double) & War Legends**
 
 - **Partners:** Sigrun (`Flygon 83, Dragonite 84, Salamence 85`) or Marisol (`Pelipper 83, Lanturn 84, Gyarados 85`).
-- **Boss Reshiram (`RESHIRAM_GLASS_DUNES`, Lv 85, 2/3/3 bars, `:DESERT → :WATER_SURFACE → :GLASS_DUNES`):** Break 1 floods the dunes into **`:WATER_SURFACE`** (Rain) and teaches `Blue Flare` — which fuses the sea into **`:GLASS_DUNES`**! Break 2 adds `Fusion Flare` (+1 Sp. Def); turns back on final bar. *(If `:war_legend == :neither`, fight `RESHIRAM_WYRMREST`, Lv 84, 2/3/3 bars on `:DRAGONS_DEN`.)*
-- **Boss Kyogre (`KYOGRE_GLASS_DUNES`, Lv 85, 2/3/3 bars, if backing Ashkaar):** Drizzle → Break 1 floods to **`:WATER_SURFACE`** (rain clears so water/rain don't stack) and adds `Origin Pulse` + `Calm Mind` → turns back on final bar. Electric & Grass shine!
+- **Boss Reshiram (`RESHIRAM_GLASS_DUNES`, Lv 92, 2/3/3 bars, `:DESERT → :WATER_SURFACE → :GLASS_DUNES`):** Break 1 floods the dunes into **`:WATER_SURFACE`** (Rain) and teaches `Blue Flare` — which fuses the sea into **`:GLASS_DUNES`**! Break 2 adds `Fusion Flare` (+1 Sp. Def); turns back on final bar. *(If `:war_legend == :neither`, fight `RESHIRAM_WYRMREST`, Lv 92, 2/3/3 bars on `:DRAGONS_DEN`.)*
+- **Boss Kyogre (`KYOGRE_GLASS_DUNES`, Lv 92, 2/3/3 bars, if backing Ashkaar):** Drizzle → Break 1 floods to **`:WATER_SURFACE`** (rain clears so water/rain don't stack) and adds `Origin Pulse` + `Calm Mind` → turns back on final bar. Electric & Grass shine!
 
 ### Side quests
 
@@ -4663,8 +4663,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Items:** PP Max (3,15)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Pageant Master Dorian**: Smeargle 92, Chatot 93, Hisuian Zoroark 93, Lopunny 94, Exploud 94, Meloetta 95
-    - **Valkyrie Sigrun**: Flygon 92, Kommo-o 93, Dragonite 93, Haxorus 94, Dragapult 94, Salamence 95
+    - **Pageant Master Dorian**: Smeargle 97, Chatot 98, Hisuian Zoroark 98, Lopunny 99, Exploud 99, Meloetta 100
+    - **Valkyrie Sigrun**: Flygon 97, Kommo-o 98, Dragonite 98, Haxorus 99, Dragapult 99, Salamence 100
 
 **Concordance Spire - Exterior (498):**
 
@@ -4684,64 +4684,64 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Florges (White Flower) "Everbloom" | 86 | Leftovers | Flower Veil | Moonblast, Giga Drain, Wish, Synthesis |
-| Whimsicott | 87 | Leftovers | Prankster | Leech Seed, Energy Ball, Moonblast, Tailwind |
-| Lilligant | 87 | Magical Seed | Own Tempo | Petal Dance, Giga Drain, Sleep Powder, Quiver Dance |
-| Gardevoir "Veil" | 88 | Gardevoirite | Trace | Hyper Voice, Psychic, Mystical Fire, Calm Mind |
-| **Starter**† | 89 | Sitrus Berry | (slot 0) | (regenerated for the swapped species) |
-| Tsareena "Sweetpea" | 90 | Life Orb | Queenly Majesty | Power Whip, High Jump Kick, Knock Off, U-turn |
+| Florges (White Flower) "Everbloom" | 92 | Leftovers | Flower Veil | Moonblast, Giga Drain, Wish, Synthesis |
+| Whimsicott | 93 | Leftovers | Prankster | Leech Seed, Energy Ball, Moonblast, Tailwind |
+| Lilligant | 93 | Magical Seed | Own Tempo | Petal Dance, Giga Drain, Sleep Powder, Quiver Dance |
+| Gardevoir "Veil" | 94 | Gardevoirite | Trace | Hyper Voice, Psychic, Mystical Fire, Calm Mind |
+| **Starter**† | 95 | Sitrus Berry | (slot 0) | (regenerated for the swapped species) |
+| Tsareena "Sweetpea" | 96 | Life Orb | Queenly Majesty | Power Whip, High Jump Kick, Knock Off, U-turn |
 
 *Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Florges (White Flower) 87 @Leftovers, Whimsicott 88 @Leftovers, Lilligant 88 @Life Orb, Gardevoir 89 @Gardevoirite, Starter 90 @White Herb, Tsareena 90 @Choice Band
-- **Casual:** Florges (White Flower) 79 @Leftovers, Whimsicott 80 @Leftovers, Lilligant 80 @Miracle Seed, Gardevoir 81 @Gardevoirite, Starter 82 @Sitrus Berry, Tsareena 83 @Sitrus Berry
+- **Hard:** Florges (White Flower) 93 @Leftovers, Whimsicott 94 @Leftovers, Lilligant 94 @Life Orb, Gardevoir 95 @Gardevoirite, Starter 96 @White Herb, Tsareena 96 @Choice Band
+- **Casual:** Florges (White Flower) 85 @Leftovers, Whimsicott 86 @Leftovers, Lilligant 86 @Miracle Seed, Gardevoir 87 @Gardevoirite, Starter 88 @Sitrus Berry, Tsareena 89 @Sitrus Berry
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
 - **`OGERPON_TRUSTED` Swap (`034_JunoOgerpon.rb`):** If you stood with the Gossamer Ogre in Ch10 (`:ch10_ogre == :ogre`), **Teal Mask Ogerpon** (`Jolly`, `Defiant`, `Ivy Cudgel / Play Rough / Knock Off / Spiky Shield` on Standard; `Swords Dance` on Hard; +1 level over Lilligant's slot on Standard/Hard) replaces Lilligant on Juno's team!
 - **Alternate R16 Draws:**
-  - **Marisol (`v90`):** Pelipper 87 @Damp Rock, Floatzel 87 @Life Orb, Lanturn 88 @Leftovers, Araquanid 88 @Sitrus Berry, Barraskewda 89 @Choice Band, Gyarados 90 @Gyaradosite
-  - **Anja (`v90`):** Alolan Ninetales 86 @Light Clay, Cloyster 87 @White Herb, Glalie 88 @Glalitite, Walrein 88 @Leftovers, Avalugg 89 @Rocky Helmet, Mamoswine 90 @Life Orb
-  - **The Gardener / Rowan (`v90`):** Sunflora 86 @Heat Rock, Leavanny 87 @Life Orb, Roserade 88 @Focus Sash, Breloom 88 @Life Orb, Shiftry 89 @Life Orb, Trevenant 90 @Sitrus Berry
+  - **Marisol (`v90`):** Pelipper 92 @Damp Rock, Floatzel 92 @Life Orb, Lanturn 93 @Leftovers, Araquanid 93 @Sitrus Berry, Barraskewda 94 @Choice Band, Gyarados 95 @Gyaradosite
+  - **Anja (`v90`):** Alolan Ninetales 91 @Light Clay, Cloyster 92 @White Herb, Glalie 93 @Glalitite, Walrein 93 @Leftovers, Avalugg 94 @Rocky Helmet, Mamoswine 95 @Life Orb
+  - **The Gardener / Rowan (`v90`):** Sunflora 91 @Heat Rock, Leavanny 92 @Life Orb, Roserade 93 @Focus Sash, Breloom 93 @Life Orb, Shiftry 94 @Life Orb, Trevenant 95 @Sitrus Berry
 
 **Quarterfinal (Default) — Warden Celestine Aubade (`v92`)**
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Tinkaton | 88 | Sitrus Berry | Mold Breaker | Fake Out, Gigaton Hammer, Play Rough, Knock Off |
-| Alcremie | 89 | Magical Seed | Aroma Veil | Calm Mind, Draining Kiss, Mystical Fire, Recover |
-| Mimikyu | 90 | Mimikium Z | Disguise | Play Rough, Shadow Claw, Shadow Sneak, Swords Dance |
-| Azumarill | 90 | Sitrus Berry | Huge Power | Aqua Jet, Play Rough, Superpower, Belly Drum |
-| Togekiss "Vigilant" | 91 | Leftovers | Serene Grace | Follow Me, Air Slash, Dazzling Gleam, Aura Sphere |
-| Sylveon "Vow" | 92 | Leftovers | Pixilate | Hyper Voice, Draining Kiss, Psyshock, Calm Mind |
+| Tinkaton | 93 | Sitrus Berry | Mold Breaker | Fake Out, Gigaton Hammer, Play Rough, Knock Off |
+| Alcremie | 94 | Magical Seed | Aroma Veil | Calm Mind, Draining Kiss, Mystical Fire, Recover |
+| Mimikyu | 95 | Mimikium Z | Disguise | Play Rough, Shadow Claw, Shadow Sneak, Swords Dance |
+| Azumarill | 95 | Sitrus Berry | Huge Power | Aqua Jet, Play Rough, Superpower, Belly Drum |
+| Togekiss "Vigilant" | 96 | Leftovers | Serene Grace | Follow Me, Air Slash, Dazzling Gleam, Aura Sphere |
+| Sylveon "Vow" | 97 | Leftovers | Pixilate | Hyper Voice, Draining Kiss, Psyshock, Calm Mind |
 
 *Bag: Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Tinkaton 89 @Sitrus Berry, Alcremie 90 @Magical Seed, Mimikyu 91 @Mimikium Z, Azumarill 91 @Sitrus Berry, Togekiss 92 @Leftovers, Sylveon 92 @Leftovers
-- **Casual:** Tinkaton 81 @Sitrus Berry, Alcremie 82 @Leftovers, Mimikyu 83 @Mimikium Z, Azumarill 83 @Sitrus Berry, Togekiss 84 @Leftovers, Sylveon 85 @Leftovers
+- **Hard:** Tinkaton 94 @Sitrus Berry, Alcremie 95 @Magical Seed, Mimikyu 96 @Mimikium Z, Azumarill 96 @Sitrus Berry, Togekiss 97 @Leftovers, Sylveon 97 @Leftovers
+- **Casual:** Tinkaton 86 @Sitrus Berry, Alcremie 87 @Leftovers, Mimikyu 88 @Mimikium Z, Azumarill 88 @Sitrus Berry, Togekiss 89 @Leftovers, Sylveon 90 @Leftovers
 
 - **Alternate QF Draws:**
-  - **Sigrun (`v92`):** Flygon 88 @Choice Scarf, Kommo-o 89 @Throat Spray, Dragonite 90 @Lum Berry, Haxorus 90 @Lum Berry, Dragapult 91 @Life Orb, Salamence 92 @Salamencite
-  - **Kaito (`v92`):** Hawlucha 88 @Synthetic Seed, Machamp 89 @Sitrus Berry, Hitmontop 90 @Assault Vest, Conkeldurr 90 @Flame Orb, Medicham 91 @Choice Band, Lucario 92 @Lucarionite
-  - **Ysolde (`v92`):** Sableye 88 @Sablenite, Spiritomb 89 @Sitrus Berry, Dusknoir 90 @Leftovers, Cofagrigus 90 @Magical Seed, Gengar 91 @Life Orb, Chandelure 92 @Choice Specs
-  - **Odessa (`v92`):** Pelipper 88 @Sitrus Berry, Noivern 89 @Life Orb, Pidgeot 90 @Pidgeotite, Oricorio (Pom-Pom Style) 90 @Elemental Seed, Kilowattrel 91 @Magnet, Corviknight 92 @Leftovers
+  - **Sigrun (`v92`):** Flygon 93 @Choice Scarf, Kommo-o 94 @Throat Spray, Dragonite 95 @Lum Berry, Haxorus 95 @Lum Berry, Dragapult 96 @Life Orb, Salamence 97 @Salamencite
+  - **Kaito (`v92`):** Hawlucha 93 @Synthetic Seed, Machamp 94 @Sitrus Berry, Hitmontop 95 @Assault Vest, Conkeldurr 95 @Flame Orb, Medicham 96 @Choice Band, Lucario 97 @Lucarionite
+  - **Ysolde (`v92`):** Sableye 93 @Sablenite, Spiritomb 94 @Sitrus Berry, Dusknoir 95 @Leftovers, Cofagrigus 95 @Magical Seed, Gengar 96 @Life Orb, Chandelure 97 @Choice Specs
+  - **Odessa (`v92`):** Pelipper 93 @Sitrus Berry, Noivern 94 @Life Orb, Pidgeot 95 @Pidgeotite, Oricorio (Pom-Pom Style) 95 @Elemental Seed, Kilowattrel 96 @Magnet, Corviknight 97 @Leftovers
   - **Archseer Dask (`v92`):** Bronzong 93 @Light Clay, Sableye 94 @Leftovers, Espeon 95 @Life Orb, Umbreon 95 @Leftovers, Gothitelle 95 @Magical Seed, Malamar 95 @Leftovers
 
 **Semifinal (Default) — K8: Kestrel Vane (`v80`)**
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Staraptor | 90 | Sharp Beak | Intimidate | Brave Bird, Close Combat, Double-Edge, U-turn |
-| Mismagius | 91 | Life Orb | Levitate | Shadow Ball, Mystical Fire, Thunderbolt, Nasty Plot |
-| Scizor | 92 | Life Orb | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
-| Hydreigon | 92 | Life Orb | Levitate | Draco Meteor, Dark Pulse, Flamethrower, Earth Power |
-| **Starter**† | 93 | Sitrus Berry | (slot 0) | (regenerated for the swapped species) |
-| Aegislash "Morwen" | 94 | Magical Seed | Stance Change | King's Shield, Shadow Ball, Sacred Sword, Shadow Sneak |
+| Staraptor | 94 | Sharp Beak | Intimidate | Brave Bird, Close Combat, Double-Edge, U-turn |
+| Mismagius | 95 | Life Orb | Levitate | Shadow Ball, Mystical Fire, Thunderbolt, Nasty Plot |
+| Scizor | 96 | Life Orb | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
+| Hydreigon | 96 | Life Orb | Levitate | Draco Meteor, Dark Pulse, Flamethrower, Earth Power |
+| **Starter**† | 97 | Sitrus Berry | (slot 0) | (regenerated for the swapped species) |
+| Aegislash "Morwen" | 98 | Magical Seed | Stance Change | King's Shield, Shadow Ball, Sacred Sword, Shadow Sneak |
 
 *Bag: Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Staraptor 91 @Choice Band, Mismagius 92 @Life Orb, Scizor 93 @Life Orb, Hydreigon 93 @Life Orb, Starter 94 @Life Orb, Aegislash 94 @Weakness Policy
-- **Casual:** Mismagius 84 @Sitrus Berry, Scizor 85 @Metal Coat, Hydreigon 85 @Sitrus Berry, Starter 86 @Sitrus Berry, Aegislash 87 @Magical Seed
+- **Hard:** Staraptor 95 @Choice Band, Mismagius 96 @Life Orb, Scizor 97 @Life Orb, Hydreigon 97 @Life Orb, Starter 98 @Life Orb, Aegislash 98 @Weakness Policy
+- **Casual:** Mismagius 88 @Sitrus Berry, Scizor 89 @Metal Coat, Hydreigon 89 @Sitrus Berry, Starter 90 @Sitrus Berry, Aegislash 91 @Magical Seed
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
@@ -4751,23 +4751,23 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Genesect (Burn Drive) "Gauntlet" | 91 | Burn Drive | Download | Techno Blast, Iron Head, Thunderbolt, U-turn |
-| Mismagius | 91 | Life Orb | Levitate | Shadow Ball, Dazzling Gleam, Thunderbolt, Nasty Plot |
-| Scizor | 92 | Life Orb | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
-| Hydreigon | 92 | Life Orb | Levitate | Draco Meteor, Dark Pulse, Flash Cannon, Earth Power |
-| **Starter**† | 93 | Life Orb | (slot 2) | (regenerated for the swapped species) |
-| Aegislash "Morwen" | 94 | Weakness Policy | Stance Change | King's Shield, Shadow Ball, Close Combat, Shadow Sneak |
+| Genesect (Burn Drive) "Gauntlet" | 95 | Burn Drive | Download | Techno Blast, Iron Head, Thunderbolt, U-turn |
+| Mismagius | 95 | Life Orb | Levitate | Shadow Ball, Dazzling Gleam, Thunderbolt, Nasty Plot |
+| Scizor | 96 | Life Orb | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
+| Hydreigon | 96 | Life Orb | Levitate | Draco Meteor, Dark Pulse, Flash Cannon, Earth Power |
+| **Starter**† | 97 | Life Orb | (slot 2) | (regenerated for the swapped species) |
+| Aegislash "Morwen" | 98 | Weakness Policy | Stance Change | King's Shield, Shadow Ball, Close Combat, Shadow Sneak |
 
 *Bag: Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Genesect (Burn Drive) 92 @Burn Drive, Mismagius 92 @Life Orb, Scizor 93 @Life Orb, Hydreigon 93 @Life Orb, Starter 94 @Life Orb, Aegislash 94 @Weakness Policy
-- **Casual:** Genesect 84 @Sitrus Berry, Mismagius 84 @Sitrus Berry, Scizor 85 @Metal Coat, Hydreigon 85 @Sitrus Berry, Starter 86 @Sitrus Berry, Aegislash 87 @Weakness Policy
+- **Hard:** Genesect (Burn Drive) 96 @Burn Drive, Mismagius 96 @Life Orb, Scizor 97 @Life Orb, Hydreigon 97 @Life Orb, Starter 98 @Life Orb, Aegislash 98 @Weakness Policy
+- **Casual:** Genesect 88 @Sitrus Berry, Mismagius 88 @Sitrus Berry, Scizor 89 @Metal Coat, Hydreigon 89 @Sitrus Berry, Starter 90 @Sitrus Berry, Aegislash 91 @Weakness Policy
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
 **Optional Exhibitions (Days 3–6):**
 
-- **Pageant Bout (Double, Day 3+):** Dorian (Lopunny 88 @Lopunnite, Exploud 89 @Throat Spray, Meloetta 90 @Throat Spray) + Rook (Toxtricity 88 @Throat Spray, Electivire 89 @Life Orb, Rotom (Wash Rotom) 90 @Leftovers).
+- **Pageant Bout (Double, Day 3+):** Dorian (Lopunny 93 @Lopunnite, Exploud 94 @Throat Spray, Meloetta 95 @Throat Spray) + Rook (Toxtricity 93 @Throat Spray, Electivire 94 @Life Orb, Rotom (Wash Rotom) 95 @Leftovers).
 - **Morwen's Echo (Day 5+, if `KESTREL_YSOLDE_RECONCILED` & `:ch15_kestrel == :resolve`):** Spiritomb 91 @Leftovers, Dusknoir 92 @Leftovers, Jellicent 93 @Leftovers, Houndstone 93 @Life Orb, Gengar 94 @Life Orb, Chandelure 95 @Choice Specs.
 
 **Eevee Octave Final Gauntlet (`489`, after `CR_OCTAVE_NINTH_VERSE`):**
@@ -4833,7 +4833,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hard:** Bronzong 98 @Leftovers, Volcarona 99 @Heavy-Duty Boots, Kingdra 99 @Life Orb, Gallade 99 @Galladite, Lapras 99 @Assault Vest, Zygarde 100 @Leftovers
 - **Casual:** Bronzong 85 @Leftovers, Volcarona 87 @Sitrus Berry, Kingdra 87 @Scope Lens, Gallade 87 @Galladite, Lapras 86 @Assault Vest, Zygarde 89 @Leftovers
 
-- **Alternate Final — Brann Holloway (`v96`, if `VALEN_COLLAPSED`):** Torkoal 92 @Heat Rock, Camerupt 93 @Cameruptite, Magmortar 94 @Elemental Seed, Arcanine 94 @Sitrus Berry, Centiskorch 95 @Charcoal, Coalossal 96 @Weakness Policy.
+- **Alternate Final — Brann Holloway (`v96`, if `VALEN_COLLAPSED`):** Torkoal 94 @Heat Rock, Camerupt 95 @Cameruptite, Magmortar 96 @Elemental Seed, Arcanine 96 @Sitrus Berry, Centiskorch 97 @Charcoal, Coalossal 98 @Weakness Policy.
 *Tip:* You are capped at **Lv 95** against Valen's Lv 97–100 squad! Bring **Ice/Fairy** for **Zygarde (Lv 100)** & **Kingdra**, **Rock/Water** for **Volcarona**, and **Electric/Fighting** for **Lapras** (`Perish Song` / bulk). Watch **Gallade** (`Sharpness` Mega/crit threat) and **Bronzong** (`Trick Room` / screens).
 
 **Arena Floor Tag Battle (`:PRISM_ARENA`, `033_Finale.rb`)**
@@ -4860,7 +4860,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hard:** Ampharos 97 @Ampharosite, Archaludon 98 @Power Herb, Magnezone 97 @Choice Specs, Golurk 98 @Life Orb, Porygon-Z 100 @Choice Specs, Silvally (Type: Steel) 100 @Steel Memory
 - **Casual:** Ampharos 89 @Ampharosite, Archaludon 90 @Sitrus Berry, Magnezone 89 @Sitrus Berry, Golurk 90 @Sitrus Berry, Porygon-Z 92 @Sitrus Berry, Silvally (Type: Steel) 93 @Steel Memory
 
-- **Alternate Hijacker — Dr. Percival Quent (`v99`, if `VOSS_DISCREDITED`):** Bronzong 95 @Leftovers, Metagross 95 @Metagrossite, Archaludon 95 @Assault Vest, Porygon-Z 95 @Choice Specs, Magnezone 95 @Magical Seed, Silvally (Type: Steel) 95 @Steel Memory *(and Voss descends from the gallery if `VOSS >= 0`, setting `VOSS_REDEEMED`!)*.
+- **Alternate Hijacker — Dr. Percival Quent (`v99`, if `VOSS_DISCREDITED`):** Bronzong 98 @Leftovers, Metagross 98 @Metagrossite, Archaludon 98 @Assault Vest, Porygon-Z 98 @Choice Specs, Magnezone 98 @Magical Seed, Silvally (Type: Steel) 98 @Steel Memory *(and Voss descends from the gallery if `VOSS >= 0`, setting `VOSS_REDEEMED`!)*.
 *Field note:* `:PRISM_ARENA` shifts automatically through Velmora's gym fields every few turns (telegraphed 1 round ahead on Standard/Hard, 2 rounds on Casual). Watch **Mega Ampharos**, **Archaludon**, **Porygon-Z** (`Lv 99`), and **Ace Silvally (Lv 100)**!
 
 **True Finale — Arceus (`ARCEUS_FINALE`, Lv 100, `:PRISM_ARENA`, uncatchable)**
@@ -4989,28 +4989,28 @@ Speak to **Professor Larch** in the finished Concordance Spire Lobby (`493`) to 
 ### 3. Concordance Spire (`493/494`) & the 18-Warden Gauntlet (`S266`, `S267`)
 
 - **Concordance Spire (`S266`):** Crownhaven's premier Battle Tower (Singles, Doubles, and Multi-Partner streaks with any Close-Bond ally).
-- **The 18-Warden Gauntlet (`S267`):** Challenge all **18 Wardens back-to-back in exact Reboot Gym 1–18 order** (fieldless on *Homecoming*; refusing Wardens on *Homecoming, Unfinished* leave empty pedestals bearing their `11_FINALE_LINES.md` slides). *(Live `pbs/trainers.txt` Gauntlet entries `v98` — and Juno `v60–62` — run Lv 92–95 on Standard, with Hard/Casual offsets.)*
+- **The 18-Warden Gauntlet (`S267`):** Challenge all **18 Wardens back-to-back in exact Reboot Gym 1–18 order** (fieldless on *Homecoming*; refusing Wardens on *Homecoming, Unfinished* leave empty pedestals bearing their `11_FINALE_LINES.md` slides). *(Live `pbs/trainers.txt` Gauntlet entries `v98` — and Juno `v60–62` — run Lv 97–100 on Standard, with Hard/Casual offsets.)*
 
 | # | Warden | Type | Standard Team (from `pbs/trainers.txt`, v98 / Juno v60–62) |
 |---|---|---|---|
-| 1 | **Kaito Ren** | Fighting | Hawlucha 92 @Synthetic Seed, Medicham 93 @Choice Band, Machamp 93 @Sitrus Berry, Hitmontop 94 @Assault Vest, Conkeldurr 94 @Flame Orb, Lucario 95 @Lucarionite |
-| 2 | **Dorian Pell** | Normal | Smeargle 92 @Focus Sash, Chatot 93 @Throat Spray, Hisuian Zoroark 93 @Life Orb, Lopunny 94 @Lopunnite, Exploud 94 @Throat Spray, Meloetta 95 @Throat Spray |
-| 3 | **Tamsin Loom** | Bug | Galvantula 92 @Focus Sash, Masquerain 93 @Sitrus Berry, Heracross 93 @Heracronite, Crustle 94 @Sitrus Berry, Ribombee 94 @Sitrus Berry, Leavanny 95 @Life Orb |
-| 4 | **Marisol Reyes** | Water | Pelipper 92 @Damp Rock, Floatzel 93 @Life Orb, Lanturn 93 @Leftovers, Araquanid 94 @Sitrus Berry, Barraskewda 94 @Choice Band, Gyarados 95 @Gyaradosite |
-| 5 | **Rook Calder** | Electric | Luxray 92 @Magnet, Manectric 93 @Manectite, Heliolisk 93 @Life Orb, Electivire 94 @Expert Belt, Toxtricity 94 @Throat Spray, Rotom (Wash Rotom) 95 @Leftovers |
-| 6 | **Sahar Ostrand** | Ground | Hippowdon 92 @Smooth Rock, Garchomp 93 @Garchompite, Sandaconda 93 @Leftovers, Krookodile 94 @Sitrus Berry, Golurk 94 @Sitrus Berry, Claydol 95 @Soft Sand |
-| 7 | **Corvin Mott** | Poison | Galarian Weezing 92 @Black Sludge, Amoonguss 93 @Black Sludge, Crobat 93 @Synthetic Seed, Beedrill 94 @Beedrillite, Drapion 94 @Life Orb, Toxapex 95 @Rocky Helmet |
-| 8 | **Brann Holloway** | Fire | Torkoal 92 @Heat Rock, Camerupt 93 @Cameruptite, Centiskorch 93 @Charcoal, Magmortar 94 @Elemental Seed, Arcanine 94 @Sitrus Berry, Coalossal 95 @Weakness Policy |
-| 9 | **Juno Hale** | Grass | Florges (White Flower) 92 @Leftovers, Whimsicott 93 @Leftovers, Lilligant 93 @Magical Seed, Gardevoir 94 @Gardevoirite, Starter 94 @Sitrus Berry, Tsareena 95 @Life Orb |
-| 10 | **Anja Sorrel** | Ice | Alolan Ninetales 92 @Light Clay, Cloyster 93 @White Herb, Glalie 93 @Glalitite, Walrein 94 @Leftovers, Avalugg 94 @Rocky Helmet, Mamoswine 95 @Life Orb |
-| 11 | **Odessa Gale** | Flying | Pelipper 92 @Sitrus Berry, Noivern 93 @Life Orb, Pidgeot 93 @Pidgeotite, Oricorio (Pom-Pom Style) 94 @Elemental Seed, Kilowattrel 94 @Magnet, Corviknight 95 @Leftovers |
-| 12 | **Ilsa Marr** | Psychic | Bronzong 92 @Mental Herb, Slowbro 93 @Slowbronite, Espeon 93 @Life Orb, Gothitelle 94 @Leftovers, Reuniclus 94 @Life Orb, Hatterene 95 @Life Orb |
-| 13 | **Bastian Ore** | Rock | Carbink 92 @Light Clay, Alolan Golem 93 @Sitrus Berry, Aurorus 93 @Choice Specs, Aerodactyl 94 @Aerodactylite, Rhyperior 94 @Assault Vest, Gigalith 95 @Weakness Policy |
-| 14 | **Ysolde Ashgrave** | Ghost | Sableye 92 @Sablenite, Spiritomb 93 @Sitrus Berry, Dusknoir 93 @Leftovers, Cofagrigus 94 @Magical Seed, Gengar 94 @Life Orb, Chandelure 95 @Choice Specs |
-| 15 | **Magnus Strade** | Steel | Ferrothorn 92 @Rocky Helmet, Excadrill 93 @Focus Sash, Kingambit 93 @Leftovers, Klinklang 94 @Sitrus Berry, Scizor 94 @Life Orb, Metagross 95 @Metagrossite |
-| 16 | **Nyx Calloway** | Dark | Grimmsnarl 92 @Light Clay, Weavile 93 @Magical Seed, Absol 93 @Absolite, Umbreon 94 @Leftovers, Zoroark 94 @Choice Specs, Honchkrow 95 @Life Orb |
-| 17 | **Celestine Aubade** | Fairy | Tinkaton 92 @Sitrus Berry, Alcremie 93 @Magical Seed, Mimikyu 93 @Mimikium Z, Azumarill 94 @Sitrus Berry, Togekiss 94 @Leftovers, Sylveon 95 @Leftovers |
-| 18 | **Sigrun Ashfall** | Dragon | Flygon 92 @Choice Scarf, Kommo-o 93 @Throat Spray, Dragonite 93 @Lum Berry, Haxorus 94 @Lum Berry, Dragapult 94 @Life Orb, Salamence 95 @Salamencite |
+| 1 | **Kaito Ren** | Fighting | Hawlucha 97 @Synthetic Seed, Medicham 98 @Choice Band, Machamp 98 @Sitrus Berry, Hitmontop 99 @Assault Vest, Conkeldurr 99 @Flame Orb, Lucario 100 @Lucarionite |
+| 2 | **Dorian Pell** | Normal | Smeargle 97 @Focus Sash, Chatot 98 @Throat Spray, Hisuian Zoroark 98 @Life Orb, Lopunny 99 @Lopunnite, Exploud 99 @Throat Spray, Meloetta 100 @Throat Spray |
+| 3 | **Tamsin Loom** | Bug | Galvantula 97 @Focus Sash, Masquerain 98 @Sitrus Berry, Heracross 98 @Heracronite, Crustle 99 @Sitrus Berry, Ribombee 99 @Sitrus Berry, Leavanny 100 @Life Orb |
+| 4 | **Marisol Reyes** | Water | Pelipper 97 @Damp Rock, Floatzel 98 @Life Orb, Lanturn 98 @Leftovers, Araquanid 99 @Sitrus Berry, Barraskewda 99 @Choice Band, Gyarados 100 @Gyaradosite |
+| 5 | **Rook Calder** | Electric | Luxray 97 @Magnet, Manectric 98 @Manectite, Heliolisk 98 @Life Orb, Electivire 99 @Expert Belt, Toxtricity 99 @Throat Spray, Rotom (Wash Rotom) 100 @Leftovers |
+| 6 | **Sahar Ostrand** | Ground | Hippowdon 97 @Smooth Rock, Garchomp 98 @Garchompite, Sandaconda 98 @Leftovers, Krookodile 99 @Sitrus Berry, Golurk 99 @Sitrus Berry, Claydol 100 @Soft Sand |
+| 7 | **Corvin Mott** | Poison | Galarian Weezing 97 @Black Sludge, Amoonguss 98 @Black Sludge, Crobat 98 @Synthetic Seed, Beedrill 99 @Beedrillite, Drapion 99 @Life Orb, Toxapex 100 @Rocky Helmet |
+| 8 | **Brann Holloway** | Fire | Torkoal 97 @Heat Rock, Camerupt 98 @Cameruptite, Centiskorch 98 @Charcoal, Magmortar 99 @Elemental Seed, Arcanine 99 @Sitrus Berry, Coalossal 100 @Weakness Policy |
+| 9 | **Juno Hale** | Grass | Florges (White Flower) 97 @Leftovers, Whimsicott 98 @Leftovers, Lilligant 98 @Magical Seed, Gardevoir 99 @Gardevoirite, Starter 99 @Sitrus Berry, Tsareena 100 @Life Orb |
+| 10 | **Anja Sorrel** | Ice | Alolan Ninetales 97 @Light Clay, Cloyster 98 @White Herb, Glalie 98 @Glalitite, Walrein 99 @Leftovers, Avalugg 99 @Rocky Helmet, Mamoswine 100 @Life Orb |
+| 11 | **Odessa Gale** | Flying | Pelipper 97 @Sitrus Berry, Noivern 98 @Life Orb, Pidgeot 98 @Pidgeotite, Oricorio (Pom-Pom Style) 99 @Elemental Seed, Kilowattrel 99 @Magnet, Corviknight 100 @Leftovers |
+| 12 | **Ilsa Marr** | Psychic | Bronzong 97 @Mental Herb, Slowbro 98 @Slowbronite, Espeon 98 @Life Orb, Gothitelle 99 @Leftovers, Reuniclus 99 @Life Orb, Hatterene 100 @Life Orb |
+| 13 | **Bastian Ore** | Rock | Carbink 97 @Light Clay, Alolan Golem 98 @Sitrus Berry, Aurorus 98 @Choice Specs, Aerodactyl 99 @Aerodactylite, Rhyperior 99 @Assault Vest, Gigalith 100 @Weakness Policy |
+| 14 | **Ysolde Ashgrave** | Ghost | Sableye 97 @Sablenite, Spiritomb 98 @Sitrus Berry, Dusknoir 98 @Leftovers, Cofagrigus 99 @Magical Seed, Gengar 99 @Life Orb, Chandelure 100 @Choice Specs |
+| 15 | **Magnus Strade** | Steel | Ferrothorn 97 @Rocky Helmet, Excadrill 98 @Focus Sash, Kingambit 98 @Leftovers, Klinklang 99 @Sitrus Berry, Scizor 99 @Life Orb, Metagross 100 @Metagrossite |
+| 16 | **Nyx Calloway** | Dark | Grimmsnarl 97 @Light Clay, Weavile 98 @Magical Seed, Absol 98 @Absolite, Umbreon 99 @Leftovers, Zoroark 99 @Choice Specs, Honchkrow 100 @Life Orb |
+| 17 | **Celestine Aubade** | Fairy | Tinkaton 97 @Sitrus Berry, Alcremie 98 @Magical Seed, Mimikyu 98 @Mimikium Z, Azumarill 99 @Sitrus Berry, Togekiss 99 @Leftovers, Sylveon 100 @Leftovers |
+| 18 | **Sigrun Ashfall** | Dragon | Flygon 97 @Choice Scarf, Kommo-o 98 @Throat Spray, Dragonite 98 @Lum Berry, Haxorus 99 @Lum Berry, Dragapult 99 @Life Orb, Salamence 100 @Salamencite |
 
 - **Eevee Octave Rematch (`489`):** Vesper Lindqvist and the 8 singers host repeatable endgame Z-Move exhibition runs.
 
@@ -5081,7 +5081,7 @@ Speak to **Professor Larch** in the finished Concordance Spire Lobby (`493`) to 
 
 **Post-game Mega Stones:**
 
-- **Audinite** (Mega Stone, from Badge 18): Corvin Mott's Infirmary, Mirefen: Wenlow (post-game) (map 223). quest NA_BEDSIDE_MANNER.
+- **Audinite** (Mega Stone, from Badge 18): Corvin Mott's Infirmary, Mirefen: Corvin (post-game) (map 223). quest NA_BEDSIDE_MANNER.
 - **Latiasite** (Mega Stone, from Badge 18): Shardfall Isles, the eon nest (post-game) (map 905). item.
 - **Latiosite** (Mega Stone, from Badge 18): Shardfall Isles, the eon nest (post-game) (map 905). item.
 

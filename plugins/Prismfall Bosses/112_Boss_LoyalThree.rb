@@ -66,7 +66,7 @@ end
 
 Prismfall::Bosses.register(:LOYAL_THREE_OKIDOGI, {
   :species    => :OKIDOGI,
-  :level      => 48,
+  :level      => 60,
   :ability    => :TOXICCHAIN,
   :nature     => :ADAMANT,
   :ivs        => 20,
@@ -93,7 +93,7 @@ Prismfall::Bosses.register(:LOYAL_THREE_OKIDOGI, {
 
 Prismfall::Bosses.register(:LOYAL_THREE_MUNKIDORI, {
   :species    => :MUNKIDORI,
-  :level      => 49,
+  :level      => 61,
   :ability    => :TOXICCHAIN,
   :nature     => :TIMID,
   :ivs        => 20,
@@ -117,7 +117,7 @@ Prismfall::Bosses.register(:LOYAL_THREE_MUNKIDORI, {
 
 Prismfall::Bosses.register(:LOYAL_THREE_FEZANDIPITI, {
   :species    => :FEZANDIPITI,
-  :level      => 50,
+  :level      => 62,
   :ability    => :TOXICCHAIN,
   :nature     => :JOLLY,
   :ivs        => 20,

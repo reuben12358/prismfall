@@ -8,7 +8,7 @@
 #===============================================================================
 Prismfall::Bosses.register(:ZEKROM_ENGINE, {
   :species       => :ZEKROM,
-  :level         => 72,
+  :level         => 85,
   :ability       => :TERAVOLT,
   :nature        => :ADAMANT,
   :ivs           => 31,

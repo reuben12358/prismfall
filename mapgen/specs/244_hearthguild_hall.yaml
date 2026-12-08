@@ -3,7 +3,7 @@
 id: 244
 name: Hearthguild Hall
 parent: 249
-bgm: Lava Town
+bgm: Town - Ashkaar
 field: NONE
 map_audio: {bgm: Town - Ashkaar, bgs: '', rain: false}
 metadata:

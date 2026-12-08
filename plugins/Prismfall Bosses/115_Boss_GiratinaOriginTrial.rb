@@ -76,7 +76,7 @@ Prismfall::Bosses.register(:GIRATINA_ORIGIN_TRIAL, {
   :species    => :GIRATINA,
   :form       => 1,
   :item       => :GRISEOUSCORE,     # the Gen 9 form handler: no Core, no Origin Forme
-  :level      => 72,
+  :level      => 82,
   :ability    => :LEVITATE,
   :nature     => :ADAMANT,
   :ivs        => 31,

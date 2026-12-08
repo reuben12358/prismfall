@@ -3,7 +3,7 @@
 id: 245
 name: Pyre Keep - Rampart
 parent: 240
-bgm: Lava Town
+bgm: Town - Ashkaar
 field: DRAGONS_DEN
 map_audio: {bgm: Town - Ashkaar, bgs: Lava - Ashkaar, bgs_volume: 55, rain: false}
 metadata:

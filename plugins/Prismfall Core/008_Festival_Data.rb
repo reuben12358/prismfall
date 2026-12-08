@@ -31,20 +31,20 @@ module Prismfall
     # :level_hint             design note only (ace level for the trainer team).
     ENTRANTS = {
       :PLAYER    => { :display => nil, :rating => 0 },   # name = $player.name
-      :JUNO      => { :display => "Juno",    :trainer_type => :RIVAL_JUNO,     :name => "Juno",    :rival_battle => 4, :rating => 88, :level_hint => 90 },   # J4 = 40-42
-      :KESTREL   => { :display => "Kestrel", :trainer_type => :RIVAL_KESTREL,  :name => "Kestrel", :rival_battle => 8, :rating => 93, :level_hint => 94 },   # K8 = 80-82
-      :VALEN     => { :display => "Valen",   :trainer_type => :CHAMPION_VALEN, :name => "Valen",   :version => 0,      :rating => 99, :level_hint => 96 },
+      :JUNO      => { :display => "Juno",    :trainer_type => :RIVAL_JUNO,     :name => "Juno",    :rival_battle => 4, :rating => 88, :level_hint => 96 },   # J4 = 40-42
+      :KESTREL   => { :display => "Kestrel", :trainer_type => :RIVAL_KESTREL,  :name => "Kestrel", :rival_battle => 8, :rating => 93, :level_hint => 98 },   # K8 = 80-82
+      :VALEN     => { :display => "Valen",   :trainer_type => :CHAMPION_VALEN, :name => "Valen",   :version => 0,      :rating => 99, :level_hint => 100 },
       # Wardens whose teams exist at v92 (QF draws); NPC-only otherwise
-      :KAITO     => { :display => "Kaito",   :trainer_type => :LEADER_KAITO,   :name => "Kaito",   :version => 92, :rating => 85, :level_hint => 92 },
-      :SIGRUN    => { :display => "Sigrun",  :trainer_type => :LEADER_SIGRUN,  :name => "Sigrun",  :version => 92, :rating => 89, :level_hint => 92 },
-      :ODESSA    => { :display => "Odessa",  :trainer_type => :LEADER_ODESSA,  :name => "Odessa",  :version => 92, :rating => 83, :level_hint => 92 },
+      :KAITO     => { :display => "Kaito",   :trainer_type => :LEADER_KAITO,   :name => "Kaito",   :version => 92, :rating => 85, :level_hint => 97 },
+      :SIGRUN    => { :display => "Sigrun",  :trainer_type => :LEADER_SIGRUN,  :name => "Sigrun",  :version => 92, :rating => 89, :level_hint => 97 },
+      :ODESSA    => { :display => "Odessa",  :trainer_type => :LEADER_ODESSA,  :name => "Odessa",  :version => 92, :rating => 83, :level_hint => 97 },
       :NYX       => { :display => "Nyx",     :trainer_type => :LEADER_NYX,     :name => "Nyx",     :version => 50, :rating => 84 },   # NPC-only (v50 = no team)
       # NARRATIVE_KEYS 6.1 (version 50 = NPC-only, no trainer data)
-      :CELESTINE => { :display => "Celestine", :trainer_type => :LEADER_CELESTINE, :name => "Celestine", :version => 92, :rating => 92, :level_hint => 92 },
-      :YSOLDE    => { :display => "Ysolde",    :trainer_type => :LEADER_YSOLDE,    :name => "Ysolde",    :version => 92, :rating => 86, :level_hint => 92 },
-      :MARISOL   => { :display => "Marisol",   :trainer_type => :LEADER_MARISOL,   :name => "Marisol",   :version => 90, :exhibition => true, :rating => 84, :level_hint => 90 },
-      :ANJA      => { :display => "Anja",      :trainer_type => :LEADER_ANJA,      :name => "Anja",      :version => 90, :rating => 84, :level_hint => 90 },
-      :BRANN     => { :display => "Brann",     :trainer_type => :LEADER_BRANN,     :name => "Brann",     :version => 96, :rating => 88, :level_hint => 96 },
+      :CELESTINE => { :display => "Celestine", :trainer_type => :LEADER_CELESTINE, :name => "Celestine", :version => 92, :rating => 92, :level_hint => 97 },
+      :YSOLDE    => { :display => "Ysolde",    :trainer_type => :LEADER_YSOLDE,    :name => "Ysolde",    :version => 92, :rating => 86, :level_hint => 97 },
+      :MARISOL   => { :display => "Marisol",   :trainer_type => :LEADER_MARISOL,   :name => "Marisol",   :version => 90, :exhibition => true, :rating => 84, :level_hint => 95 },
+      :ANJA      => { :display => "Anja",      :trainer_type => :LEADER_ANJA,      :name => "Anja",      :version => 90, :rating => 84, :level_hint => 95 },
+      :BRANN     => { :display => "Brann",     :trainer_type => :LEADER_BRANN,     :name => "Brann",     :version => 96, :rating => 88, :level_hint => 98 },
       :ILSA      => { :display => "Ilsa",      :trainer_type => :LEADER_ILSA,      :name => "Ilsa",      :version => 50, :rating => 85 },
       :MAGNUS    => { :display => "Magnus",    :trainer_type => :LEADER_MAGNUS,    :name => "Magnus",    :version => 50, :rating => 86 },
       :CORVIN    => { :display => "Corvin",    :trainer_type => :LEADER_CORVIN,    :name => "Corvin",    :version => 50, :rating => 83 },
@@ -53,10 +53,10 @@ module Prismfall
       :TAMSIN    => { :display => "Tamsin",    :trainer_type => :LEADER_TAMSIN,    :name => "Tamsin",    :version => 50, :rating => 78 },
       :DORIAN    => { :display => "Dorian",    :trainer_type => :LEADER_DORIAN,    :name => "Dorian",    :version => 50, :rating => 80 },
       :ROOK      => { :display => "Rook",      :trainer_type => :LEADER_ROOK,      :name => "Rook",      :version => 50, :rating => 82 },
-      :ROWAN     => { :display => "The Gardener", :trainer_type => :LEADER_ROWAN,  :name => "Rowan",     :version => 90, :rating => 88, :level_hint => 90 },
-      :DASK      => { :display => "Archseer Dask", :trainer_type => :ARCHSEER_DASK, :name => "Imre",     :version => 92, :rating => 92, :level_hint => 92 },
-      :KESTREL_FALLEN => { :display => "Kestrel", :person => :KESTREL, :trainer_type => :RIVAL_KESTREL, :name => "Kestrel", :rival_battle => 9, :rating => 95, :level_hint => 94 },
-      :VALEN_RUIN=> { :display => "Valen",     :person => :VALEN, :trainer_type => :CHAMPION_VALEN, :name => "Valen", :version => 1, :rating => 99, :level_hint => 96 },
+      :ROWAN     => { :display => "The Gardener", :trainer_type => :LEADER_ROWAN,  :name => "Rowan",     :version => 90, :rating => 88, :level_hint => 95 },
+      :DASK      => { :display => "Archseer Dask", :trainer_type => :ARCHSEER_DASK, :name => "Imre",     :version => 92, :rating => 92, :level_hint => 97 },
+      :KESTREL_FALLEN => { :display => "Kestrel", :person => :KESTREL, :trainer_type => :RIVAL_KESTREL, :name => "Kestrel", :rival_battle => 9, :rating => 95, :level_hint => 98 },
+      :VALEN_RUIN=> { :display => "Valen",     :person => :VALEN, :trainer_type => :CHAMPION_VALEN, :name => "Valen", :version => 1, :rating => 99, :level_hint => 100 },
       :QUENT     => { :display => "Dr. Quent", :trainer_type => :MERIDIAN_QUENT,   :name => "Percival",  :version => 99, :rating => 97, :level_hint => 100 },
       :AURELIUS  => { :display => "Gilded King Aurelius", :trainer_type => :GILDED_AURELIUS, :name => "Aurelius",  :version => 0, :rating => 99, :level_hint => 100 },
       :MORWEN       => { :display => "Morwen", :trainer_type => :ECHO_MORWEN, :name => "Morwen", :version => 90, :exhibition => true, :rating => 0 },

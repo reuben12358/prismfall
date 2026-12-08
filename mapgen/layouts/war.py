@@ -408,7 +408,7 @@ def build_920():
     decal(r, ['wr_ember0', 'wr_ember1'], 0.06, on='su', seed=3)
     decal(r, ['wr_bones0', 'wr_bones1', 'wr_rut0', 'wr_ember2'], 0.05, on='su', seed=4)
     CK.scatter_quiet(r, 14)
-    h = head(920, 'The Rimed Sands', field='DESERT', bgm='Route 9', biome='desert', weather=['Snow', 10],
+    h = head(920, 'The Rimed Sands', field='DESERT', bgm='War - March', biome='desert', weather=['Snow', 10],
              connections=[{'dir': 'E', 'offset': 13, 'to': 925, 'to_offset': 13}],
              tone=[10, 6, 14, 10], fog={'name': 'prismfall_seamist', 'opacity': 24, 'blend': 0, 'zoom': 200, 'sx': 1, 'sy': 0})
     h['metadata']['MapPosition'] = [0, 12, 14]
@@ -518,7 +518,7 @@ def build_925():
     for y, x in np.argwhere(np.isin(m.cls, ['s', 'u'])):                         # obsidian scorch: ember side ground darkened
         if x >= 40 and vnoise(x, y, 9254, 4.0) > 0.62 and not m.L[2, y, x] and not m.taken[y, x]: m.L[2, y, x] = K.P1('wr_ember%d' % ((x + y) % 3))
     CK.scatter_quiet(r, 8)
-    h = head(925, 'The Steamline', field='BLEED', bgm='Route 9', biome='bleed',
+    h = head(925, 'The Steamline', field='BLEED', bgm='War - March', biome='bleed',
              connections=[{'dir': 'W', 'offset': 13, 'to': 920, 'to_offset': 13}, {'dir': 'E', 'offset': 13, 'to': 924, 'to_offset': 18},
                           {'dir': 'S', 'offset': 2, 'to': 926, 'to_offset': 0}],
              tone=[6, -4, 10, 30], fog={'name': 'prismfall_seamist', 'opacity': 60, 'blend': 0, 'zoom': 150, 'sx': 2, 'sy': 0})
@@ -615,7 +615,7 @@ def build_924():
     decal(r, ['wr_trench0', 'wr_trench1'], 1.0, seed=3, cells=[(x - 1, y) for x, y in works])
     decal(r, ['wr_bones0', 'wr_bones1', 'wr_rut0', 'wr_rut1'], 0.06, on='sug', seed=4)
     CK.scatter_quiet(r, 16)
-    h = head(924, 'Ashkaar Siege Camp', field='ASHEN_WASTE', bgm='Route 9', biome='desert',
+    h = head(924, 'Ashkaar Siege Camp', field='ASHEN_WASTE', bgm='War - March', biome='desert',
              connections=[{'dir': 'W', 'offset': 18, 'to': 925, 'to_offset': 13}],
              tone=[18, 4, -10, 10])
     h['metadata']['MapPosition'] = [0, 14, 14]
@@ -831,7 +831,7 @@ def build_926():
     decal(r, ['wr_steam0', 'wr_steam1', 'wr_steam2'], 0.35, seed=5,
           cells=[(x + dx, y + dy) for (nm, x, y) in m.stamps if nm.startswith('gd_pool') for dx in range(-1, 4) for dy in (-1, 0, 2)])
     CK.scatter_quiet(r, 6)
-    h = head(926, 'The Glass Dunes', field='DESERT', bgm='Route 9', biome='desert',
+    h = head(926, 'The Glass Dunes', field='DESERT', bgm='War - March', biome='desert',
              connections=[{'dir': 'N', 'offset': 0, 'to': 925, 'to_offset': 2}, {'dir': 'E', 'offset': 30, 'to': 930, 'to_offset': 15}],
              tone=[6, 10, 4, 14], fog={'name': 'prismfall_seamist', 'opacity': 30, 'blend': 0, 'zoom': 200, 'sx': 1, 'sy': 0})
     h['metadata']['MapPosition'] = [0, 13, 15]
@@ -879,7 +879,7 @@ def build_928():
     for x, y in ((3, 6), (20, 6), (8, 13), (15, 13)): h.obj('lantern', x, y)
     h.obj('rug_mg', 9, 12); h.obj('urn', 21, 11); h.obj('couch_r', 18, 12) if False else None
     h.obj('awning', 10, 3) if False else None
-    spec = {'id': 928, 'name': 'Ashkaar Siege Camp - Command Pavilion', 'parent': 924, 'biome': 'interior', 'bgm': 'Route 9',
+    spec = {'id': 928, 'name': 'Ashkaar Siege Camp - Command Pavilion', 'parent': 924, 'biome': 'interior', 'bgm': 'War - March',
             'tone': [16, 0, -10, 0], 'metadata': {'MapPosition': [0, 14, 14]}}
     spec.update(h.write(928))
     spec['events'] = [
@@ -951,7 +951,7 @@ def build_929():
     ground_var(r, ['gs_crust0', 'gs_crust1', 'gs_crust2', 'gs_crust3'], 0.45, seed=1)
     decal(r, ['wr_rut0', 'wr_rut1', 'wr_bones0'], 0.05, seed=4)
     CK.scatter_quiet(r, 12)
-    h = head(929, "The Observers' Mesa", field='DESERT', bgm='Route 9', biome='desert', tone=[16, 8, 0, 10])
+    h = head(929, "The Observers' Mesa", field='DESERT', bgm='War - March', biome='desert', tone=[16, 8, 0, 10])
     h['metadata']['MapPosition'] = [0, 13, 16]
     r.write(h, '929_observers_mesa.yaml', "# The Observers' Mesa (929). WRITTEN BY layouts/war.py (map builder 10) - edit that script.\n",
             '/tmp/craft/929.png' if PREV else None)
@@ -1003,7 +1003,7 @@ def build_930():
     ground_var(r, ['gs_crust0', 'gs_crust1', 'gs_crust2', 'gs_crust3'], -1, seed=2, cells=[(x, y) for y in range(H) for x in range(W) if ((x - 22) / 9.0) ** 2 + ((y - 18) / 5.0) ** 2 < 1])
     decal(r, ['wr_bones0', 'wr_bones1', 'wr_rut0'], 0.05, on='sug', seed=4)
     CK.scatter_quiet(r, 12)
-    h = head(930, "The Bone-Carters' Camp", field='DESERT', bgm='Route 9', biome='desert', tone=[14, 8, 0, 6],
+    h = head(930, "The Bone-Carters' Camp", field='DESERT', bgm='War - March', biome='desert', tone=[14, 8, 0, 6],
              connections=[{'dir': 'W', 'offset': 15, 'to': 926, 'to_offset': 30}])
     h['metadata']['MapPosition'] = [0, 14, 3]
     r.write(h, '930_bone_carters_camp.yaml', "# The Bone-Carters' Camp (930). WRITTEN BY layouts/war.py (map builder 10) - edit that script.\n",

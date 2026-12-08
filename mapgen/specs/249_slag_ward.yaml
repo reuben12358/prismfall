@@ -3,7 +3,7 @@
 id: 249
 name: Cindervault - Slag Ward
 parent: 0
-bgm: Lava Town
+bgm: Town - Ashkaar
 field: SCRAPYARD
 map_audio: {bgm: Town - Ashkaar, bgs: Lava - Ashkaar, bgs_volume: 55, rain: false}
 metadata:

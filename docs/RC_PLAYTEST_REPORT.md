@@ -44,29 +44,24 @@ Executed in real `mkxp-z` (`ALSOFT_DRIVERS=null ./mkxp-z.x86_64 debug`) under Xv
 
 ---
 
-## 3. Fixes Applied During RC Playtest & Walkthrough Refresh
+## 3. Fixes & Final Implementation Applied During RC Pass
 
 1. **Scrubbed final 19 player-visible `[TODO]` NPC dialogue tags** (`8c256efa`) across 11 built maps (`101`, `108`, `146`, `147`, `161`, `164`, `280`, `281`, `285`–`287`, `295`) and updated `README.md`.
 2. **Sanitized last 2 legacy Earth-weapon prose strings** (`plugins/Prismfall Core/033_Finale.rb` `:NYX_KNIVES` montage fallback line and `design/Z_MOVES.md` Fairium Z description) for 100% Pokémon-native consistency.
-3. **Refreshed `design/WALKTHROUGH.md` end-to-end (`5,442` lines)** from live built maps, PBS trainers, encounters, Trials quests, Post-Game, Kestrel `K5`, and Ruin Route (`tools/walkthrough/verify.py`: `0` errors).
+3. **100% Story-Reboot Level Alignment Across Every Remaining Story Boss, Rival, Admin, Festival Round & Post-Game Warden:**
+   - **Multi-Bar Legendary Boss Plugins (`9` files):** Scaled `Loyal Three` (`48–50 → 60–62`), `Kyogre` (`55 → 66`, `GO_WEATHER` `80 → 92`), `Groudon` (`66 → 78`), `Giratina` (`70/72 → 82`), `Zekrom` (`72 → 85`), `Pecharunt` (`77 → 90`), `Reshiram Wyrmrest` (`84 → 92`), and `Glass Dunes War Legends` (`85 → 92`) to match Act III–V Reboot chapter caps (`+2` past-cap climax rule).
+   - **Rivals, Admins, Festival & Post-Game Wardens (`231` trainer blocks / `1,166` Pokémon in `pbs/trainers.txt`):** Scaled `RIVAL_JUNO` (`J1 23–25`, `J2 49–51`, Festival `J4 92–96`), `RIVAL_KESTREL` (`K2 35–37`, `K3 46–48`, `K4 56–57`, `K5 67–69`, `K6 77–79`, `K7 87–89`, Festival `K8/K9 94–98`), Hollow/Meridian Admins (`Thistle`, `Quent`, `Sable`, `Mourner`, `Marchetti`, `Kroll`), Festival Wardens (`93–98`), and all **18 Post-Game Warden Rematches (`v98` / Juno `v60`: `92–95 → 97–100`)** — verified `0` legality errors in `validate_trainers.py`.
+4. **Cleaned all 18 raw map fallback `bgm:` specs/layouts** (`240/243–249`, `363`, `408`, `920/924–926/928–931`) to reference real installed BGM tracks (`0` missing raw or runtime BGMs across all `495` maps).
+5. **Synced minor doc references** (`story/20_SCRIPT_CH0-2.md` Map `111`, `story/12_RUIN_ROUTE.md` Seeds `1/4/5`, `story/41_SCRIPT_POSTGAME.md` Nova Ruin note, `design/MEGA_EVOLUTION.md` Corvin Audinite note, plain-English `:BLEED` summary in `design/WALKTHROUGH.md`) and rebuilt `design/WALKTHROUGH.md` (`0` errors).
+6. **Added Click-and-Play Standalone Release Bundler (`tools/build_standalone.sh`):** Builds a pre-compiled Windows (`Game.exe`) + Linux (`mkxp-z.x86_64`) standalone zip (`dist/Pokemon_Prismfall_RC1_Standalone.zip`) with pre-installed `Tilesets.rxdata`/`MapInfos.rxdata`/`System.rxdata`, pre-compiled `Data/*.dat`, `Data/PluginScripts.rxdata` (`17` clean plugins), `7` `Data/*.ebdx` caches, `136/136` audio tracks, `495` Prismfall maps (`566` total), and strictly `0` dev/test plugins.
 
 ---
 
-## 4. Non-Blocking Balance / Polish Items Noted for Optional Follow-Up
-
-During the walkthrough + playtest audit, these non-crashing design-vs-data discrepancies were logged (none block playtesting or crash the game):
-
-1. **Pre-reboot levels on some non-Warden PBS/Boss entries:** All 18 Gym Wardens, Valen/Voss (`Lv 96–100`), Kestrel `K1`, and Ruin Gauntlets match the Story Reboot curve, while some mid-game Rival/Admin teams (`RIVAL_KESTREL` v20–70, `RIVAL_JUNO` v20, `MERIDIAN_MARCHETTI`, `MERIDIAN_KROLL`), multi-bar Boss plugins (`101`, `102`, `106`–`110`, `112`), Festival bracket opponents (`Lv 86–95`), and Post-Game 18-Warden Rematches (`Lv 92–95` vs `story/41_SCRIPT_POSTGAME.md`'s `Lv 100` description) still hold pre-reboot levels.
-2. **Minor doc drift in two older source docs:** `story/20_SCRIPT_CH0-2.md` refers to Accord Proving Ring as `Map 112` (actual compiled map is `Map 111`), and `story/12_RUIN_ROUTE.md` summarizes Seeds 1/4/5 loosely compared to live `012_Narrative_Data.rb` (`design/WALKTHROUGH.md` documents the exact live behavior).
-3. **Raw fallback `bgm:` on 18 map specs:** Maps `240/243–249`, `363`, `408`, and `920/924–926/928–931` are cleanly overridden at runtime by `013_MapAudio.rb` (`0` silence in-game), though their underlying spec headers still name stock placeholder tracks (`Lava Town`, `Cave - Deep`, `Silph Co`, `Route 9`).
-
----
-
-## 5. Human RC Playtest Checklist (Windows `Game.exe` & Linux `mkxp-z`)
+## 4. Human RC Playtest Checklist (Windows `Game.exe` & Linux `mkxp-z`)
 
 Because automated runs validate stability, data integrity, and battle mechanics but cannot judge human game-feel, verify these during your hands-on RC playthrough:
 
-- [ ] **Windows `Game.exe` Fresh Install Smoke:** Apply `dist/Prismfall_DevKit.zip` over Essentials v21.1 + EBDX Renovation, boot cleanly, confirm `Title - Prismfall.ogg` + Dynamic Title Screen + `PLAYER_A–F` selection (especially `PLAYER_B` v13 ponytail & running animation).
+- [ ] **Windows `Game.exe` / Linux `./play_linux.sh` Click-and-Play Smoke:** Unzip `dist/Pokemon_Prismfall_RC1_Standalone.zip`, double-click `Game.exe` (Windows) or run `./play_linux.sh` (Linux), confirm `Title - Prismfall.ogg` + Dynamic Title Screen + `PLAYER_A–F` selection (especially `PLAYER_B` v13 ponytail & running animation).
 - [ ] **Prologue → Act I Feel (Ch0–Ch5):** Ferry intro pacing, Customs Hall NULL scan (verify clean dialogue), Kaito Gym 1 Veteran-Swap & Sturdy Sawk pacing, Dorian Gym 2 `Meloetta` difficulty feel, Lumen City Shatter climax pacing.
 - [ ] **Mid-Game & Puzzle Feel (Ch6–Ch17):** Check encounter rates, Gym 5–16 puzzle readability & reset clarity, Mega Ring unlock (Ch14 Cragholm), and Parallax Panoramas in Skyreach/Lucent/Underveil/Lumen/Crownhaven.
 - [ ] **Endgame & Secret Routes (Ch18–Ch21 + Post-Game + Ruin):** Festival of Champions `Cap 95` vs `Lv 100` Grand Final tension, Kestrel `K5` Dual-Timeline Gauntlet (`LIFEORB` / `END_GOLDEN_DAWN`), 18-Plate Arceus finale, Sovereign's Registry post-game loop, and Ruin Route hostile atmosphere & Aurelius finale.

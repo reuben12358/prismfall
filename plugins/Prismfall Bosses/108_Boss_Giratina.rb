@@ -11,7 +11,7 @@
 Prismfall::Bosses.register(:GIRATINA_DEPTHS, {
   :species    => :GIRATINA,
   :form       => 0,
-  :level      => 70,
+  :level      => 82,
   :ability    => :PRESSURE,
   :nature     => :CALM,
   :ivs        => 31,

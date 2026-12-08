@@ -522,7 +522,7 @@ end
 fresh
 g = bs.create_pokemon(:GIRATINA_ORIGIN_TRIAL)
 check("Giratina is created in its Origin Forme (Griseous Core), Lv 72, 3 bars on Standard, uncatchable",
-      g.form == 1 && g.level == 72 && g.item_id == :GRISEOUSCORE && bs.bars_for(bs.get(:GIRATINA_ORIGIN_TRIAL)) == 3 && bs.get(:GIRATINA_ORIGIN_TRIAL)[:catch] == false,
+      g.form == 1 && g.level == 82 && g.item_id == :GRISEOUSCORE && bs.bars_for(bs.get(:GIRATINA_ORIGIN_TRIAL)) == 3 && bs.get(:GIRATINA_ORIGIN_TRIAL)[:catch] == false,
       "form #{g.form} @#{g.item_id}")
 check("bars: Casual 2, Standard 3, Hard 4", [:CASUAL, :STANDARD, :HARD].map { |d| Prismfall.set_difficulty(d); bs.bars_for(bs.get(:GIRATINA_ORIGIN_TRIAL)) } == [2, 3, 4])
 

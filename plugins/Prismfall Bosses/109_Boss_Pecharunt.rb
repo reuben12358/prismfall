@@ -9,7 +9,7 @@
 #===============================================================================
 Prismfall::Bosses.register(:PECHARUNT_DEEP, {
   :species    => :PECHARUNT,
-  :level      => 77,
+  :level      => 90,
   :ability    => :POISONPUPPETEER,
   :nature     => :MODEST,
   :ivs        => 31,
