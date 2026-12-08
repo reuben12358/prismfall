@@ -170,4 +170,31 @@ Forensic inspection of the 12 Prismfall strips (`292b_bw_b2w2_vs_prismfall_foren
 | **Minimum Life (Anti-Statue)** | **`peak_vs_rest_pct >= 8%`** | Blink-only static statues (`PLAYER_D` `0.5%`). |
 | **Visual Heatmap Sign-Off** | Render **Pixel-Lock / Churn Heatmap** (`292b` format) & inspect via `view_file` | Red/crimson boil visible on static legs, face, or core torso! |
 
+---
+
+## 10. Mandatory Anti-Regression Art QA Protocol (Zero Repeat Mistakes — 2026-12-08)
+
+Passing technical metrics (`exact2x=True`, `semi=0`, `0.00%` L/R mirror diff) is **NOT** a visual pass. Every single art asset or redo MUST pass these hard anatomy & side-by-side comparison gates **before** touching `graphics/`, studios, or `origin/main`:
+
+### A. 5-Frame Back Throw Handedness & Continuity Gate (NEVER Repeat Hand-Swapping!)
+- **Trace the EXACT throwing hand (`Left` vs `Right`) and Poké Ball position across all 5 frames (`F1 → F2 → F3 → F4 → F5`) before extracting:**
+  - **NEVER** allow the Poké Ball to swap hands mid-throw (e.g., grab with right hand in F1, appear in left hand in F2–F3, then jump back to right hand in F4).
+  - **NEVER** allow dead-square flat backs that ping-pong arm poses (`out-right → behind-ear → out-right again`).
+  - Maintain a **continuous 3/4 back-profile trajectory** with ONE consistent throwing arm from grab → wind-up → cock → overhead release → follow-through (see approved `42_player_backs_FIXED` benchmark for clean right-hand throw readability).
+  - **Mandatory check:** Render all 5 frames numbered `F1..F5` directly above `PLAYER_A_back` + official B/W back ref, explicitly annotate which arm holds the ball on each frame, and reject immediately if any frame breaks handedness or torso continuity.
+
+### B. Overworld Walk & Run Full-Roster Side-by-Side Gate (NEVER Check in Isolation!)
+- **NEVER inspect a protagonist walk/run sprite alone or against only 1 frame.**
+- Before accepting ANY protagonist overworld edit, generate and inspect via `view_file` the **full 8-row side-by-side comparison sheets**:
+  1. **Walk L/R (3×):** `Official May`, `Official Leaf`, `Official Red`, `PLAYER_A`, `PLAYER_B`, `PLAYER_C`, `PLAYER_D`, `PLAYER_E`, `PLAYER_F` (all 4 Left + all 4 Right frames).
+  2. **Run L/R (3×):** `boy_run`, `girl_run`, `PLAYER_A_run`, `PLAYER_B_run`, `PLAYER_C_run`, `PLAYER_D_run`, `PLAYER_E_run`, `PLAYER_F_run` (all 4 Left + all 4 Right frames).
+- **Hard instant-fail triggers for Overworld Left/Right Walk & Run:**
+  1. **Missing forward head-tilt on Run:** Head bolted upright on a running body while `boy_run` / `girl_run` / `A/C/D/E/F` lean forward into the stride.
+  2. **Skin-colored / kneeling leg blobs on Run:** Legs or shoes remapped into flat horizontal peach bars along the bottom so stride frames look like kneeling/crawling.
+  3. **Back-spine fin / wing / collar protrusion:** Pointy triangles or flaps jutting out behind the back on Walk L/R frames.
+  4. **Oversized detached hair/ponytail tumour:** Hair sticking far outside the compact `16×24` head envelope compared to `Official May` and `PLAYER_A/C/D/E/F`.
+  5. **Mushy silhouette:** Arms/sleeves blending into the torso with no clean outline/color separation.
+
+### C. Mandatory "Name the Flaws First" Self-Critique Rule
+- When inspecting a proof image via `view_file`, **explicitly check for and list any silhouette, anatomy, handedness, head-tilt, leg-stride, or proportion flaw first** before claiming a pass. If ANY instant-fail trigger is present, fix it BEFORE syncing, packaging, or presenting to Reuben.
 
