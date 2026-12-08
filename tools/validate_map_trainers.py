@@ -113,6 +113,7 @@ def main():
     ours = read_trainers(pbs_files(a.pbs, "trainers") + pbs_files(os.path.join(ROOT, "maps_out", "PBS"), "trainers"))
     stock = read_trainers(pbs_files(a.base_pbs, "trainers"))
     types = read_types(pbs_files(a.pbs, "trainer_types") + pbs_files(a.base_pbs, "trainer_types"))
+    items = read_types(pbs_files(a.pbs, "items") + pbs_files(a.base_pbs, "items"))
     gyms = read_gyms(a.core)
     if not a.base_pbs:
         print("note: no base project PBS given (--base-pbs): stock trainers/types count as missing")
@@ -124,6 +125,8 @@ def main():
             if tt not in types:
                 errors.append("%s: pbTrainerIntro(:%s) - no such trainer type" % (fn, tt))
         for tt, name, ver, how in sorted(found):
+            if tt not in types and tt in items:
+                continue   # shop/prize tuple [:ITEM_ID, "Item Name", price], not a trainer battle
             checked += 1
             label = "[%s,%s%s] (%s)" % (tt, name, "" if ver == 0 else ",%d" % ver, how)
             if tt not in types:

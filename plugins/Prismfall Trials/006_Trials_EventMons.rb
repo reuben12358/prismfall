@@ -80,6 +80,7 @@ module Prismfall
     def self.gift(id, variant = nil)
       d = get(id)
       raise ArgumentError, "Unknown event mon #{id.inspect}" if !d
+      return false if [:gifted, :joined, :caught].include?(status(id))
       pkmn = build(id, variant)
       if d[:kind] == :egg
         egg = pbGenerateEgg(pkmn.species, _INTL(d[:obtain_text] || "A gift"))

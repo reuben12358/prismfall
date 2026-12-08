@@ -3,23 +3,48 @@
 #===============================================================================
 em = Prismfall::EventMons
 
-# 16 Event Pokemon referenced by the promoted Catalogue quests (120_Quests_Catalogue.rb)
-em.register(:EL_GERALD,       { :species => :SCATTERBUG, :level => 44, :ability => :COMPOUNDEYES, :kind => :gift, :chapter => 10, :nickname => "Gerald", :map => 682, :where => "Royal Chase", :trigger => "Complete Gerald", :why => "A Fancy-pattern Scatterbug with a four-page personality file." })
-em.register(:EL_EVER_BLOOM,   { :species => :FLOETTE,    :level => 46, :ability => :FLOWERVEIL,   :kind => :gift, :chapter => 10, :nickname => "Ever-Bloom", :map => 294, :where => "Heartgarden", :trigger => "Complete What the Bride Tree Hears", :why => "A white Floette grown from the Bride Tree's blossoms." })
-em.register(:ZE_DEX_PICHU,    { :species => :PICHU,      :level => 35, :ability => :LIGHTNINGROD, :kind => :gift, :chapter => 6,  :nickname => "Spark", :map => 608, :where => "Lowlight", :trigger => "Complete Ten Years of Light", :why => "Lit the tenement stairs when the grid went out." })
-em.register(:ZE_KLEFKI,       { :species => :KLEFKI,     :level => 60, :ability => :PRANKSTER,    :kind => :gift, :chapter => 12, :map => 730, :where => "Cloudstair", :trigger => "Complete Cut Loose", :why => "Keeps every brass mail-pouch key in Skyreach." })
-em.register(:NA_GRIMER,       { :species => :GRIMER,     :level => 45, :form => 1, :ability => :POISONTOUCH, :kind => :gift, :chapter => 8, :map => 630, :where => "Mirefen Sump", :trigger => "Complete Clean Water", :why => "Filters Mirefen runoff until the reeds come back." })
-em.register(:NA_FALINKS,      { :species => :FALINKS,    :level => 52, :ability => :BATTLEARMOR,  :kind => :gift, :chapter => 9,  :map => 263, :where => "Ironreach Pit", :trigger => "Complete Pit Ringer", :why => "Six tiny shields marching in lockstep." })
-em.register(:NA_POLTCHAGEIST, { :species => :POLTCHAGEIST, :level => 68, :ability => :HOSPITALITY, :kind => :gift, :chapter => 16, :map => 830, :where => "Cogsworth Lift", :trigger => "Complete The Lift Strike", :why => "Warms the shift tea kettles for the night crew." })
-em.register(:AS_DRUDDIGON,    { :species => :DRUDDIGON,  :level => 50, :ability => :SHEERFORCE,   :kind => :gift, :chapter => 8,  :map => 664, :where => "Cinderhorn Lava Tube", :trigger => "Complete The Lava-Tube Terror", :why => "Only growled because its basking vent was blocked." })
-em.register(:AS_AXEW_EGG,     { :species => :AXEW,       :level => 5,  :ability => :MOLDBREAKER,  :kind => :gift, :chapter => 9,  :map => 248, :where => "Cindervault Hatchery", :trigger => "Complete The Egg Run", :why => "Hatched warm beside Brann's forge hearth." })
-em.register(:AS_HOUNDOUR,     { :species => :HOUNDOUR,   :level => 50, :ability => :FLASHFIRE,    :kind => :gift, :chapter => 8,  :map => 650, :where => "Ashkaar Road", :trigger => "Complete Ashes Home", :why => "Carried a coal ember all the way home." })
-em.register(:AS_NOIBAT,       { :species => :NOIBAT,     :level => 52, :ability => :INFILTRATOR,  :kind => :gift, :chapter => 9,  :map => 240, :where => "Cindervault Belfry", :trigger => "Complete Ashkaar Belfry", :why => "Scared of heights until it heard the forge bell." })
-em.register(:OS_TRAPINCH,     { :species => :TRAPINCH,   :level => 40, :ability => :ARENATRAP,    :kind => :gift, :chapter => 7,  :map => 209, :where => "Duneholt", :trigger => "Complete Kevin", :why => "Its name is Kevin and it respects no walls." })
-em.register(:OS_STUNFISK,     { :species => :STUNFISK,   :level => 44, :form => 1, :ability => :MIMICRY, :kind => :gift, :chapter => 8, :map => 628, :where => "Ossaria Sinkholes", :trigger => "Complete Something in the Sinkholes", :why => "Flat as a ledger stone." })
-em.register(:OS_YAMASK,       { :species => :YAMASK,     :level => 42, :ability => :MUMMY,        :kind => :gift, :chapter => 7,  :map => 610, :where => "Ossaria Caravan Road", :trigger => "Complete Tomb Freight", :why => "Carries the mask of an old Ossarian carter." })
-em.register(:OS_CARBINK,      { :species => :CARBINK,    :level => 68, :ability => :STURDY,       :kind => :gift, :chapter => 14, :map => 360, :where => "Cragholm", :trigger => "Complete The Bonewright's Rite", :why => "Hummed in tune with Bastian's deep seam." })
-em.register(:AN_INDEEDEE,     { :species => :INDEEDEE,   :level => 64, :ability => :PSYCHICSURGE, :kind => :gift, :chapter => 13, :map => 344, :where => "Lucent Athenaeum", :trigger => "Complete Better Marks", :why => "Organises quiet reading desks in Antumbra." })
+# Un-stub all 20 rich Event Pokemon already crafted in 131_EventMons_Later.rb
+# (preserving Volt Tackle Pichu, Boss Falinks/Druddigon/Stunfisk, White Floette, Kevin Carbink, etc.)
+[
+  :ZE_DEX_PICHU, :ZE_KLEFKI, :NA_GRIMER, :NA_FALINKS, :NA_POLTCHAGEIST,
+  :AS_DRUDDIGON, :AS_NOIBAT, :AS_HOUNDOUR, :AS_AXEW_EGG,
+  :OS_CARBINK, :OS_TRAPINCH, :OS_STUNFISK, :OS_YAMASK,
+  :EL_GERALD, :EL_EVER_BLOOM, :IS_WHITE_STAG, :IS_CETODDLE, :IS_TATSUGIRI,
+  :AN_INDEEDEE, :AN_HATENNA
+].each do |id|
+  d = em.get(id)
+  next if !d
+  copy = d.dup
+  copy.delete(:id)
+  copy[:stub] = false
+  em.register(id, copy)
+end
+
+# Extra quest battle encounters for hand-crafted Catalogue trials
+em.register(:NA_SUMP_SABLEYE, {
+  :species => :SABLEYE, :level => 40, :ability => :PRANKSTER, :kind => :battle, :chapter => 9,
+  :moves => [:SHADOWCLAW, :KNOCKOFF, :POWERGEM, :CONFUSERAY], :field => :DARK_CRYSTAL_CAVERN,
+  :can_run => true, :catchable => true,
+  :map => 260, :where => "Ironreach Flooded Sumps", :quest => :NA_LAMPLIGHTER_KIDS,
+  :intro => "Two jewel-bright eyes blink from atop the glitter pile — a territorial Sableye lunges!",
+  :why => "Guards its gem hoard in the flooded shafts"
+})
+em.register(:AS_BOSS_HAXORUS, {
+  :species => :HAXORUS, :level => 83, :ability => :MOLDBREAKER, :kind => :boss, :chapter => 19,
+  :nature => :JOLLY, :ivs => 28, :moves => [:OUTRAGE, :EARTHQUAKE, :IRONTAIL, :DRAGONDANCE],
+  :field => :DRAGONS_DEN,
+  :boss => {
+    :bars => { :CASUAL => 1, :STANDARD => 2, :HARD => 3, :default => 2 },
+    :catch => false,
+    :stat_mults => { :HP => 1.25, :ATTACK => 1.15 },
+    :intro => "Legate Kosk's battle-scarred Haxorus steps onto the ash circle, axes ringing!",
+    :breaks => {
+      1 => { :message => "Haxorus slams its tail into the basalt — the legionnaires roar!", :stats => { :ATTACK => 1, :SPEED => 1 } }
+    }
+  },
+  :map => 460, :where => "Wyrmrest Proving Ground", :quest => :AS_DRAGONSWORN,
+  :why => "The Legate's veteran proving-ground dragon for Ashkaar's final trial"
+})
 
 # 4 New Reboot Pokédex-Lore Event Pokémon (story/16_SIDEQUESTS_AND_BONDS.md)
 em.register(:PD_MANKEY,       { :species => :MANKEY,     :level => 14, :ability => :DEFIANT,      :kind => :gift, :chapter => 1, :badges => 2, :map => 521, :where => "Hale's Bramble", :trigger => "Complete Orchard Troop", :why => "Calmed down after a fresh Pecha Berry and Kaito's breathing stance." })

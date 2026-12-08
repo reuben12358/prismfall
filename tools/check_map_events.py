@@ -188,7 +188,10 @@ def registries(plugins, maps_plugins):
     for f, t in text.items():
         if os.path.dirname(f) != trials and 'Prismfall Trials' not in f: continue
         R['talk'].update(re.findall(r'^\s*:([A-Z][A-Z0-9_]*)\s*=>\s*\{\s*(?::board|:rows)', t, re.M))
+        R['talk'].update(re.findall(r'TALK\[:([A-Z][A-Z0-9_]*)\]\s*=', t))
         R['quest'].update(re.findall(r'\.quest\(\s*:([A-Z][A-Z0-9_]*)', t))
+        R['quest'].update(re.findall(r'(?:stub|pg_boss_chain)\.call\(\s*:([A-Z][A-Z0-9_]*)', t))
+        R['quest'].update(re.findall(r'pf_reboot_simple_quest\(\s*\w+\s*,\s*:([A-Z][A-Z0-9_]*)', t))
         R['eventmon'].update(re.findall(r'(?:\b[a-z_]+|EventMons)\.(?:register|call)\(\s*:([A-Z][A-Z0-9_]*)\s*,\s*\{', t))
         # table-driven registrations: rows `[:PG_X, :SPECIES, lv, ...]` fed to a register lambda, and interpolated ids
         # `legend.call(:"PG_ROAM_#{sp}", ...)` over rows `[:SPECIES, lv, ...]` in the same file
@@ -196,6 +199,10 @@ def registries(plugins, maps_plugins):
             R['eventmon'].update(re.findall(r'\[:([A-Z][A-Z0-9_]*),\s*:[A-Z][A-Z0-9_]*,\s*\d+\s*,', t))
             for prefix in re.findall(r'\.call\(\s*:"([A-Z][A-Z0-9_]*)#\{\w+\}"', t):
                 R['eventmon'].update(prefix + sp for sp in re.findall(r'^\s*\[?\[:([A-Z][A-Z0-9_]*),\s*\d+\s*,', t, re.M))
+    # 158_Talk_Reboot_And_Catalogue.rb dynamically registers :TRIAL_<QID> for every live quest
+    if any('158_Talk_Reboot_And_Catalogue.rb' in f for f in text):
+        for qid in R['quest']:
+            R['talk'].add('TRIAL_' + qid)
     tc = read(os.path.join(trials, '001_Trials_Config.rb'))
     R['trial'] = set(re.findall(r'^\s{6}:([A-Z][A-Z0-9_]*)\s*=>\s*\{', block(tc, 'TRIALS'), re.M))
     R['boss'] = set()
@@ -602,7 +609,14 @@ def check_flag_name(kind, payload, where, flag_names, F):
         if payload not in reg: F('ERROR', 'flag', where, 'unknown %s name %r (build.py fails)' % (kind, payload))
 
 
-GLOBAL_PUZZLE = {('S', 301), ('S', 302)}
+GLOBAL_PUZZLE = {
+    ('S', 301), ('S', 302),
+    ('V', 556),                             # B6E_PRESSURE (664/665/666 Cinderhorn)
+    ('S', 572), ('S', 573), ('S', 574),     # D_AURELIA_GATE_1..3 (824/825/826 Sunken Aurelia)
+    ('S', 605), ('S', 606), ('S', 607),     # WAR_SIDE_ASH/ISE/MID (920..930 War Fronts)
+    ('V', 621), ('V', 622), ('V', 623),     # CROWN_SPIRE_BP_1..3 (493/494 Concordance Spire)
+    ('V', 630),                             # PILGRIM_SHRINES_LIT (880/890 Pilgrim Pass)
+}
 
 
 def check_collision(k, i, where, flag_ids, uses_all, owner_of, owner, F, writes_all=None, i_write=True):
