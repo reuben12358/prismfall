@@ -9,7 +9,7 @@
 # A key may list several sheets: the first one installed is used. (An Interlude's look wins over all of these:
 # Core 028 wraps the same methods.)
 #   1 PLAYER_A  cobalt jacket          2 PLAYER_B  coral sailor collar     3 PLAYER_C  deep-teal coat and beret
-#   4 PLAYER_D  crimson blazer         5 PLAYER_E  indigo capelet          6 PLAYER_F  emerald field jacket
+#   4 PLAYER_D  sunburst sky-scout     5 PLAYER_E  indigo capelet          6 PLAYER_F  emerald field jacket
 # Everything that shows the protagonist reads the look from here or from $player.trainer_type: the dialogue portraits
 # (Cutscenes 014), the cutscene sheets and acting poses (017, 018), the versus bust (EBDX Bridge 010), the Town Map
 # icon (Graphics/UI/Town Map/player_PLAYER_X), the battle front and back (Graphics/Trainers/PLAYER_X[_back]).
