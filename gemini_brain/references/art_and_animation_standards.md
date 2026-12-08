@@ -198,3 +198,10 @@ Passing technical metrics (`exact2x=True`, `semi=0`, `0.00%` L/R mirror diff) is
 ### C. Mandatory "Name the Flaws First" Self-Critique Rule
 - When inspecting a proof image via `view_file`, **explicitly check for and list any silhouette, anatomy, handedness, head-tilt, leg-stride, or proportion flaw first** before claiming a pass. If ANY instant-fail trigger is present, fix it BEFORE syncing, packaging, or presenting to Reuben.
 
+### D. Never Abandon Proven Winning Pipelines When Fixing Existing Characters (2026-12-08)
+- **Why fixes kept failing where brand-new characters succeeded:** When building `PLAYER_A/C/D/E/F`, we used our **proven pipelines** (`M/official_bw_back_kit/pose_plates_4x_cyan/` for 5f back throws; direct pixel-locked official Game Freak / `PLAYER_E` light-hair pixel shading for overworlds). Whenever we tried to "fix" `PLAYER_B` or `PLAYER_D` by hand-typing custom ASCII heads or unanchored freehand back-throw prompts, it introduced black visor bangs, helmet glare, fleshy beaks, shrunk stick-figure backs, and hand swaps.
+- **Hard Rule:**
+  1. **5-frame back throws:** ALWAYS anchor directly on `M/official_bw_back_kit/pose_plates_4x_cyan/official_<template>_5f_cyan.png` (e.g. `Hugh`, `Hilbert`, `Hilda`, `Nate`, `Rosa`, `Cheren`, `Bianca`) so Gen 5 scale, waist-up alignment, and athletic throwing continuity match `PLAYER_A–F` 1:1.
+  2. **Protagonist overworlds (`Walk`/`Run`/`Bike`/`Surf`/`Fish`):** ALWAYS transfer directly from our approved Game Freak pixel structure (e.g. `PLAYER_E` for light/bright hair so bangs use **soft hair shadow**, NEVER dark `#401814` visor bricks!) and graft minimal hair/headband accents cleanly inside `16×24`. NEVER hand-type whole ASCII heads from scratch.
+
+
