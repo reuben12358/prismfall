@@ -2382,7 +2382,7 @@ events:
   at: [1, 6]
   post: false
   name: Cellar door
-  text: 'The cellar door is barred from below. [TODO map 166: Hollow cell]'
+  text: 'The cellar door is barred from below. Muted voices echo faintly from beneath the mill-race.'
   pages:
   - commands:
     - if: pfm_has?(:CELLARKEY) || (pf_chose?(:ch4_teo, :report) && $game_variables[@@CH4_STEP] >= 5)

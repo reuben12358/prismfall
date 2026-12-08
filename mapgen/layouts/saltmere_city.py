@@ -145,11 +145,11 @@ def build_146():
     E = [dict(ev('The breakwater', (0, 0)), at=c.snap(72, 63, 'o')),
          {'type': 'sign', 'at': c.snap(ox + 2, oy + 1, 'kb'), 'text': 'SALTMERE HARBOUR OFFICE\nAll ferries suspended by order of the quarantine.'},
          {'type': 'npc', 'name': 'Stevedore', 'at': c.snap(30, 41, 'b'), 'sprite': 'NPC 07', 'dir': 'down', 'move': 'random',
-          'text': "Stevedore: Tax-barges tie up outside the breakwater and no further.\nFree port means free. [TODO story]"},
+          'text': "Stevedore: Tax-barges tie up outside the breakwater and no further.\nFree port means free."},
          {'type': 'npc', 'name': 'Salt raker', 'at': [10, 12], 'sprite': 'NPC 11', 'dir': 'right',
-          'text': 'Salt raker: The pans glitter best at low sun. Mind the brine. [TODO story]'},
+          'text': 'Salt raker: The pans glitter best at low sun. Mind the brine.'},
          {'type': 'npc', 'name': 'Old angler', 'at': [26, 54], 'sprite': 'NPC 05', 'dir': 'down',
-          'text': 'Old angler: Something big has been circling the breakwater since the Shatter talk began. [TODO story]'}]
+          'text': 'Old angler: Something big has been circling the breakwater since the Shatter talk began.'}]
     c.taken[12][10] = True
     for x, y in ((47, 14), (25, 27), (60, 27)): c.stamp('t_warehouse', x, y, force=True)
     c.frontage(POOL_DOCK + POOL_TECT[:8], (20, 5, 73, 44), 'kbo', 1); c.frontage(SMALL + POOL_TECT[:6], (2, 22, 20, 44), 'kbo', 2)
@@ -204,9 +204,9 @@ def build_147():
     E = [dict(ev('Playhouse sign', (0, 0)), at=[gx - 3, gy + 2]),
          {'type': 'sign', 'at': c.snap(5, 40, 'k'), 'text': "PLAYERS' GATE\nWest: Saltmere market and the harbour stairs."},
          {'type': 'npc', 'name': 'Costumier', 'at': c.snap(22, 40, 'k'), 'sprite': 'NPC 12', 'dir': 'down',
-          'text': 'Costumier: Every mask in the Pageant is stitched on this lane. Even the ones nobody ordered. [TODO story]'},
+          'text': 'Costumier: Every mask in the Pageant is stitched on this lane. Even the ones nobody ordered.'},
          {'type': 'npc', 'name': 'Street player', 'at': c.snap(41, 44, 'b'), 'sprite': 'NPC 08', 'dir': 'down', 'move': 'random',
-          'text': 'Street player: A stage is anywhere two people stop to look. Dorian taught us that. [TODO story]'}]
+          'text': 'Street player: A stage is anywhere two people stop to look. Dorian taught us that.'}]
     c.taken[gy + 2][gx - 3] = True
     c.stamp('t_cart', 34, 37); market_stalls(c, 32, 37, 50, 47, 5, 5)
     for x, y in ((38, 41), (42, 43)): c.stamp('t_bench', x, y)

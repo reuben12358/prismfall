@@ -263,9 +263,9 @@ def build_286():
     # ---- 7. Exact HEAD Events & Warps (6/6 preserved!)
     m.events = [
         {'type': 'npc', 'name': 'Steward', 'at': [18, 9], 'sprite': 'NPC 12', 'dir': 'down',
-         'text': 'Steward: The throne room lies beyond the arch. Speak when spoken to. [TODO story]'},
+         'text': 'Steward: The throne room lies beyond the arch. Speak when spoken to.'},
         {'type': 'npc', 'name': 'Courtier', 'at': [9, 12], 'sprite': 'NPC 08', 'dir': 'right',
-         'text': 'Courtier: Living-wood rafters. They say the hall grows a hand taller every reign. [TODO story]'},
+         'text': 'Courtier: Living-wood rafters. They say the hall grows a hand taller every reign.'},
         {'type': 'warp', 'at': [16, 6], 'to': {'map': 287, 'x': 13, 'y': 23, 'dir': 'up'}},
         {'type': 'warp', 'at': [15, 23], 'to': {'map': 285, 'x': 48, 'y': 23, 'dir': 'down'}},
         {'type': 'warp', 'at': [16, 23], 'to': {'map': 285, 'x': 48, 'y': 23, 'dir': 'down'}},
@@ -390,7 +390,7 @@ def build_287():
     # ---- 6. Exact HEAD Events & Warps (6/6 preserved!)
     m.events = [
         {'type': 'npc', 'name': 'Queen Maelis', 'at': [14, 10], 'sprite': 'NPC 25', 'dir': 'down',
-         'text': 'Queen Maelis: You stand before the Thorn Throne of Elowen. [TODO story: court audience, Festival delegation]'},
+         'text': 'Queen Maelis: You stand before the Thorn Throne of Elowen. Speak plainly, traveller — the Bride Tree remembers every promise made beneath its boughs.'},
         {'type': 'npc', 'name': 'Thorn Guard', 'at': [10, 13], 'sprite': 'NPC 07', 'dir': 'right', 'text': 'Thorn Guard: ...'},
         {'type': 'npc', 'name': 'Thorn Guard', 'at': [16, 13], 'sprite': 'NPC 07', 'dir': 'left', 'text': 'Thorn Guard: ...'},
         {'type': 'warp', 'at': [12, 25], 'to': {'map': 286, 'x': 16, 'y': 8, 'dir': 'down'}},
@@ -536,7 +536,7 @@ def build_295():
     m.events = [
         {'type': 'exit', 'at': [15, 27], 'link': 'C280_CATH'},
         {'type': 'npc', 'name': 'Evergreen prior', 'at': [15, 11], 'sprite': 'NPC 12', 'dir': 'down',
-         'text': 'Prior: Eighteen windows for eighteen Plates. The nineteenth pane is clear, and we do not say why. [TODO story]'},
+         'text': 'Prior: Eighteen windows for eighteen Plates. The nineteenth pane is clear, and we do not say why.'},
     ]
 
     m.paint()

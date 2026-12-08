@@ -70,7 +70,7 @@ events:
   - {script: 'pfm_audience(:stevedore)'}
   - 'Stevedore: Tax-barges tie up outside the breakwater and no further.
 
-    Free port means free. [TODO story]'
+    Free port means free.'
 - type: npc
   name: Old angler
   at: [8, 57]
@@ -78,7 +78,7 @@ events:
   dir: down
   commands:
   - {script: 'pfm_audience(:old_angler)'}
-  - 'Old angler: Something big has been circling the breakwater since the Shatter talk began. [TODO story]'
+  - 'Old angler: Something big has been circling the breakwater since the Shatter talk began.'
 - type: npc
   name: Salt raker
   at: [36, 8]
@@ -86,7 +86,7 @@ events:
   dir: right
   commands:
   - {script: 'pfm_audience(:salt_raker)'}
-  - 'Salt raker: The pans glitter best at low sun. Mind the brine. [TODO story]'
+  - 'Salt raker: The pans glitter best at low sun. Mind the brine.'
 - type: event
   name: Fisherman
   pages:

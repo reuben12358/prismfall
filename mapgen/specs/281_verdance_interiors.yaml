@@ -2158,7 +2158,7 @@ events:
   - graphic: {sprite: NPC 11, dir: right}
     trigger: action
     move: fixed
-    commands: ['Pilgrim: Eighteen windows in the cathedral, and they left one clear. [TODO story]']
+    commands: ['Pilgrim: Eighteen windows in the cathedral, and they left one clear.']
 - type: event
   name: Herbalist Apprentice
   at: [19, 6]

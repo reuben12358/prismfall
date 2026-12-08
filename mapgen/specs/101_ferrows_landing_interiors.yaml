@@ -2622,10 +2622,10 @@ events:
   at: [6, 7]
   sprite: trainer_SAILOR
   dir: down
-  text: '[TODO story] Meridian Concord customs. Hold still for the Imprint scan... that''s odd.'
+  text: 'Meridian Concord customs. Hold still for the Imprint scan... that''s odd.'
 - type: npc
   name: Meridian tech
   at: [15, 7]
   sprite: trainer_SCIENTIST
   dir: down
-  text: '[TODO story] The scanner''s calibrated. If it says NULL, you are NULL.'
+  text: 'The scanner''s calibrated. If it says NULL, you are NULL.'

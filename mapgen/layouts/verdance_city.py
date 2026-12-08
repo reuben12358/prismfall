@@ -86,13 +86,13 @@ def build_280():
          {'type': 'sign', 'at': c.snap(cx + 3, cy + 2, 'c'), 'text': 'CATHEDRAL OF THE EVERGREEN\nEighteen windows, and one left clear.'},
          {'type': 'sign', 'at': c.snap(68, 11, 'c'), 'text': 'BRIAR HALL\nBy leave of Queen Maelis.'},
          {'type': 'npc', 'name': 'Gate serjeant', 'at': c.snap(73, 11, 'c'), 'sprite': 'NPC 07', 'dir': 'down',
-          'text': 'Gate serjeant: The Queen holds court in the Thorn Throne room. Mind the roses. [TODO story]'},
+          'text': 'Gate serjeant: The Queen holds court in the Thorn Throne room. Mind the roses.'},
          {'type': 'npc', 'name': 'Flower seller', 'at': c.snap(58, 70, 'bc'), 'sprite': 'NPC 11', 'dir': 'right', 'move': 'random',
-          'text': 'Flower seller: Everything blooms in Verdance. Nobody asks what it costs the soil. [TODO story]'},
+          'text': 'Flower seller: Everything blooms in Verdance. Nobody asks what it costs the soil.'},
          {'type': 'npc', 'name': 'Rootward child', 'at': c.snap(15, 66, 'o'), 'sprite': 'NPC 05', 'dir': 'down', 'move': 'random',
-          'text': 'Rootward child: Dig under any step here and the soil comes up grey. [TODO story]'},
+          'text': 'Rootward child: Dig under any step here and the soil comes up grey.'},
          {'type': 'npc', 'name': 'Bridge warden', 'at': c.snap(45, 49, 'k'), 'sprite': 'NPC 12', 'dir': 'down',
-          'text': 'Bridge warden: Low town south of the Briarwater, high town north. Know which you belong to. [TODO story]'}]
+          'text': 'Bridge warden: Low town south of the Briarwater, high town north. Know which you belong to.'}]
     c.stamp('t_cart', 53, 66); c.stamp('t_stall', 64, 61)
     market_stalls(c, 50, 64, 74, 74, 9, 1)
     for x, y in ((58, 68), (62, 70)): c.stamp('t_bench', x, y)
@@ -147,9 +147,9 @@ def build_285():
     c.stamp('t_greenhouse', 6, 30); c.stamp('t_greenhouse', 12, 29)
     E = [{'type': 'sign', 'at': c.snap(44, 28, 'c'), 'text': 'BRIAR HALL - THE GREAT HALL\nSeat of the Thorne line.'},
          {'type': 'npc', 'name': 'Hall guard', 'at': [46, 23], 'sprite': 'NPC 07', 'dir': 'down',
-          'text': 'Hall guard: Petitioners wait in the Great Hall. Her Majesty sees whom she pleases. [TODO story]'},
+          'text': 'Hall guard: Petitioners wait in the Great Hall. Her Majesty sees whom she pleases.'},
          {'type': 'npc', 'name': 'Gardener', 'at': c.snap(18, 50, 'o'), 'sprite': 'NPC 05', 'dir': 'left', 'move': 'random',
-          'text': 'Gardener: The Bride Tree never drops a petal. I rake anyway. [TODO story]'}]
+          'text': 'Gardener: The Bride Tree never drops a petal. I rake anyway.'}]
     c.taken[23][46] = True
     for x, y in ((38, 43), (41, 45)): c.stamp('t_bench', x, y)
     c.frontage(NOBLE, (50, 28, 81, 56), 'o', 1); c.backfill(SMALL, (56, 30, 80, 50), 0.5, 2)   # stable court, barracks

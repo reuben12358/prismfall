@@ -53,14 +53,14 @@ events:
   at: [73, 11]
   sprite: NPC 07
   dir: down
-  text: 'Gate serjeant: The Queen holds court in the Thorn Throne room. Mind the roses. [TODO story]'
+  text: 'Gate serjeant: The Queen holds court in the Thorn Throne room. Mind the roses.'
 - type: event
   name: Flower seller
   at: [58, 70]
   sprite: NPC 11
   dir: right
   move: random
-  text: 'Flower seller: Everything blooms in Verdance. Nobody asks what it costs the soil. [TODO story]'
+  text: 'Flower seller: Everything blooms in Verdance. Nobody asks what it costs the soil.'
   pages:
   - commands: ['Florist: I''m the only florist in Velmora going out of business because of flowers.']
     trigger: action
@@ -73,7 +73,7 @@ events:
   sprite: NPC 05
   dir: down
   move: random
-  text: 'Rootward child: Dig under any step here and the soil comes up grey. [TODO story]'
+  text: 'Rootward child: Dig under any step here and the soil comes up grey.'
   pages:
   - commands: ['Rootward Boy: Mum says the old Warden was a bad man.', 'Rootward Boy: Gran says he watered our street''s trees every year for nothing.', 'Rootward
         Boy: Mum says that''s what bad men do, to make you like them.', 'Rootward Boy: Gran says Mum''s never watered anything.']
@@ -86,7 +86,7 @@ events:
   at: [45, 48]
   sprite: NPC 12
   dir: down
-  text: 'Bridge warden: Low town south of the Briarwater, high town north. Know which you belong to. [TODO story]'
+  text: 'Bridge warden: Low town south of the Briarwater, high town north. Know which you belong to.'
 - type: warp
   at: [71, 9]
   to: {map: 285, x: 24, y: 60, dir: up}

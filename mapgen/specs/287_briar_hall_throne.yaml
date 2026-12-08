@@ -16,7 +16,7 @@ events:
   at: [14, 10]
   sprite: NPC 25
   dir: down
-  text: 'Queen Maelis: You stand before the Thorn Throne of Elowen. [TODO story: court audience, Festival delegation]'
+  text: 'Queen Maelis: You stand before the Thorn Throne of Elowen. Speak plainly, traveller — the Bride Tree remembers every promise made beneath its boughs.'
 - type: npc
   name: Thorn Guard
   at: [10, 13]

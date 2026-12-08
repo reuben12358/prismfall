@@ -618,7 +618,7 @@ def build_all_14():
                 "Botanist: Sunlit glass walls and real indoor turf keep our conservatory canopy and flowerbeds blooming all year round.",
             ]),
             _npc('Pilgrim', s1, 'NPC 11', 'right', [
-                "Pilgrim: Eighteen windows in the cathedral, and they left one clear. [TODO story]",
+                "Pilgrim: Eighteen windows in the cathedral, and they left one clear.",
             ]),
             _npc('Herbalist Apprentice', s2, 'NPC 14', 'right', [
                 "Apprentice: We dry fresh chamomile and pecha petals right beside the lily pond here — and Verdance Mart outside carries full League tonics!",

@@ -16,13 +16,13 @@ events:
   at: [18, 9]
   sprite: NPC 12
   dir: down
-  text: 'Steward: The throne room lies beyond the arch. Speak when spoken to. [TODO story]'
+  text: 'Steward: The throne room lies beyond the arch. Speak when spoken to.'
 - type: npc
   name: Courtier
   at: [9, 12]
   sprite: NPC 08
   dir: right
-  text: 'Courtier: Living-wood rafters. They say the hall grows a hand taller every reign. [TODO story]'
+  text: 'Courtier: Living-wood rafters. They say the hall grows a hand taller every reign.'
 - type: warp
   at: [16, 6]
   to: {map: 287, x: 13, y: 23, dir: up}

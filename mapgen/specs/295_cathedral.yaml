@@ -19,4 +19,4 @@ events:
   at: [15, 11]
   sprite: NPC 12
   dir: down
-  text: 'Prior: Eighteen windows for eighteen Plates. The nineteenth pane is clear, and we do not say why. [TODO story]'
+  text: 'Prior: Eighteen windows for eighteen Plates. The nineteenth pane is clear, and we do not say why.'

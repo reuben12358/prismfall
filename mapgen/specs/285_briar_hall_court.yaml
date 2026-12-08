@@ -25,14 +25,14 @@ events:
   at: [46, 23]
   sprite: NPC 07
   dir: down
-  text: 'Hall guard: Petitioners wait in the Great Hall. Her Majesty sees whom she pleases. [TODO story]'
+  text: 'Hall guard: Petitioners wait in the Great Hall. Her Majesty sees whom she pleases.'
 - type: npc
   name: Gardener
   at: [18, 50]
   sprite: NPC 05
   dir: left
   move: random
-  text: 'Gardener: The Bride Tree never drops a petal. I rake anyway. [TODO story]'
+  text: 'Gardener: The Bride Tree never drops a petal. I rake anyway.'
 - type: warp
   at: [48, 21]
   to: {map: 286, x: 16, y: 22, dir: up}

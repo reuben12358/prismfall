@@ -77,7 +77,7 @@ events:
   dir: down
   commands:
   - {script: 'pfm_audience(:costumier)'}
-  - 'Costumier: Every mask in the Pageant is stitched on this lane. Even the ones nobody ordered. [TODO story]'
+  - 'Costumier: Every mask in the Pageant is stitched on this lane. Even the ones nobody ordered.'
 - type: npc
   name: Street player
   at: [30, 45]
@@ -86,7 +86,7 @@ events:
   move: random
   commands:
   - {script: 'pfm_audience(:street_player)'}
-  - 'Street player: A stage is anywhere two people stop to look. Dorian taught us that. [TODO story]'
+  - 'Street player: A stage is anywhere two people stop to look. Dorian taught us that.'
 - type: event
   name: Rival Theatre Barker
   pages:
