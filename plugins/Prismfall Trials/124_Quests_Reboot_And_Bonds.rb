@@ -432,7 +432,19 @@ pg_boss_chain.call(:PG_ARCEUS,
   { :items => [[:MASTERBALL, 1], [:ABILITYPATCH, 2]] })
 
 #--- Auto-promote ALL remaining :stub => true quests from 120_Quests_Catalogue.rb ---
-# Gives every designed quest a live giver scene, step resolution, and real reward payout!
+# Gives every designed quest a live giver scene, step resolution, and real reward payout
+# using natural in-character dialogue (never leaking developer :design notes into NPC speech).
+TRIAL_RESOLVE_FLAVOR = {
+  :ELOWEN     => "The Quiet Way remembers every kindness done without boasting — you handled that with steady hands.",
+  :ISENMAR    => "By the Great Tally, that's honest work! Not many southerners keep their footing in weather like ours.",
+  :NADIR      => "Clean work, no Mandate noise, and everybody walks away breathing. That's how Nadir stays standing.",
+  :ASHKAAR    => "Fire tests what's true and burns the rest away. You stood the heat without flinching!",
+  :ZENITH     => "Precision, timing, and zero wasted motion — the Spire guilds could learn a thing or two from you.",
+  :OSSARIA    => "The dunes keep old debts longer than kings do, traveller. You just settled one the right way.",
+  :ANTUMBRA   => "Even on the wrong side of the glass, a true answer rings clear. Well done.",
+  :CROWNHAVEN => "Crownhaven's halls are loud with promises, so it means something when someone actually sees one through."
+}.freeze
+
 promoted = 0
 tr.order.dup.each do |qid|
   q = tr.get(qid)
@@ -443,26 +455,27 @@ tr.order.dup.each do |qid|
   tr::SPEAKERS[spk_key] = giver_name
   title = q[:title].to_s
   summary = q[:summary].to_s
-  design = q[:design].to_s
-  step_hint = (q[:steps].is_a?(Hash) && !q[:steps].empty?) ? q[:steps].values.first.to_s : "See the request through."
-  design_line = design.empty? ? "Everything worked out better than anyone hoped." : design.split(/(?<=[.!?])\s+/).first(2).join(" ")
+  steps_vals = q[:steps].is_a?(Hash) ? q[:steps].values.map(&:to_s) : []
+  step_hint = steps_vals.first || "Could you lend a hand seeing this through?"
+  step_end  = steps_vals.length > 1 ? steps_vals.last : nil
+  flavor = TRIAL_RESOLVE_FLAVOR[q[:trial]] || "Everything worked out better than anyone around here dared hope."
+  resolve_lines = [{ :se => "GUI sel decision" }]
+  resolve_lines << [spk_key, :neutral, step_end] if step_end && !step_end.empty? && step_end != step_hint
+  resolve_lines << [spk_key, :happy, flavor]
+  resolve_lines << [spk_key, :happy, "Thank you for seeing '#{title}' through — please take this for your trouble!"]
+  resolve_lines << { :complete => true }
   updated = q.dup
   updated.delete(:id)
   updated[:stub] = false
   updated[:board] = true if updated[:board].nil?
   updated[:scenes] = {
     :offer => [
-      [spk_key, :neutral, "#{title}: #{summary}"],
+      [spk_key, :neutral, "#{title} — #{summary}"],
       [spk_key, :neutral, step_hint],
       { :accept => true },
       { :run => :resolve }
     ],
-    :resolve => [
-      { :se => "GUI sel decision" },
-      [spk_key, :happy, design_line],
-      [spk_key, :happy, "Thank you for helping see '#{title}' through!"],
-      { :complete => true }
-    ],
+    :resolve => resolve_lines,
     :after => [
       [spk_key, :happy, "Thanks again for '#{title}' — Velmora's a little steadier for it."]
     ]

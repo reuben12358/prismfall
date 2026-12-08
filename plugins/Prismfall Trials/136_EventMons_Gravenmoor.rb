@@ -21,3 +21,8 @@ em.register(:CH15_SIX_OCLOCK, { :species => :BRONZONG, :level => 66, :ability =>
   :nickname => "Six O'Clock", :field => :HOLLOW_CATHEDRAL, :can_run => true, :catchable => true,
   :map => 805, :where => "the Barrow Sanctum", :trigger => "Ring the Bell of AF 211 at six o'clock",
   :why => "Aldous, AF 211: \"every evening at six\"" })
+em.register(:AN_TITHING_GIMMIGHOUL, { :species => :GIMMIGHOUL, :form => 0, :level => 64, :ability => :RATTLED, :kind => :battle, :chapter => 15,
+  :item => :RELICGOLD, :ivs => 24, :moves => [:SHADOWBALL, :POWERGEM, :NASTYPLOT, :CONFUSERAY],
+  :field => :HOLLOW_CATHEDRAL, :can_run => true, :catchable => true,
+  :map => 380, :where => "the Gravenmoor Synod reliquary", :trigger => "Follow the nine-coin tithe trail behind the lantern-shrine (AN_GIMMIGHOUL_COINS)",
+  :why => "The Chest Form Gimmighoul that has been leaving tidy stacks of nine coins in the Gravenmoor collection plates" })

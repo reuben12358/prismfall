@@ -141,8 +141,23 @@ module Prismfall
         Prismfall::Choices.make(:ch21_hand, :refuse)
         return :refused
       end
+      scripted = (@answers && !@answers.empty?)
+      if !scripted && defined?(pf_warn)
+        pf_warn(_INTL("You made no bargain with Voss. The Engine's eighteen chains are already around your ankles."))
+      end
       idx = pick(_INTL("He holds out his hand."), [_INTL("Take it."), _INTL("Don't.")])
       if idx == 0
+        if !scripted
+          pbSEPlay("Anim/Saint7", 85, 95) rescue nil
+          $game_screen.start_flash(Color.new(230, 240, 255, 190), 22) if $game_screen
+          if defined?(pf_say)
+            pf_say(:VOSS, :neutral, "There. See? It doesn't hurt at all.")
+            pf_say(:JUNO, :shocked, "No—! Don't take his—!")
+          else
+            pbMessage(_INTL("Voss: There. See? It doesn't hurt at all."))
+            pbMessage(_INTL("Juno: No—! Don't take his—!"))
+          end
+        end
         Prismfall.game_over(:GO_HIS_HAND)
         return :game_over
       end

@@ -7,17 +7,21 @@
 #===============================================================================
 module Prismfall
   module Trials
-    # Populate the two previously empty placeholders in 157_Talk_Late.rb
-    TALK[:AN_GIMMIGHOUL_COINS] = { :rows => [
-      [:AN_GIMMIGHOUL_COINS, "quest_state(:SELF) == :available", :offer],
-      [:AN_GIMMIGHOUL_COINS, "quest_active(:SELF)", :resolve],
-      [:AN_GIMMIGHOUL_COINS, "quest_done(:SELF)", :after]
-    ] }
-    TALK[:ABBESS] = { :rows => [
-      [:EL_TWILIGHT_CLOISTER, "quest_state(:SELF) == :available", :offer],
-      [:EL_TWILIGHT_CLOISTER, "quest_active(:SELF)", :resolve],
-      [:EL_TWILIGHT_CLOISTER, "quest_done(:SELF)", :after]
-    ] }
+    # Populate only if 157_Talk_Late.rb left them empty (123/157 now wire both directly)
+    if !TALK[:AN_GIMMIGHOUL_COINS] || (TALK[:AN_GIMMIGHOUL_COINS][:rows] || []).empty?
+      TALK[:AN_GIMMIGHOUL_COINS] = { :rows => [
+        [:AN_GIMMIGHOUL_COINS, "quest_state(:SELF) == :available", :offer],
+        [:AN_GIMMIGHOUL_COINS, "quest_active(:SELF)", :resolve],
+        [:AN_GIMMIGHOUL_COINS, "quest_done(:SELF)", :after]
+      ] }
+    end
+    if !TALK[:ABBESS] || (TALK[:ABBESS][:rows] || []).empty?
+      TALK[:ABBESS] = { :rows => [
+        [:EL_TWILIGHT_CLOISTER, "quest_state(:SELF) == :available", :offer],
+        [:EL_TWILIGHT_CLOISTER, "quest_active(:SELF)", :resolve],
+        [:EL_TWILIGHT_CLOISTER, "quest_done(:SELF)", :after]
+      ] }
+    end
 
     # Register a clean TALK key (:TRIAL_<QID>) for every live quest that has :offer / :resolve scenes
     # and isn't already routed by an existing TALK key (e.g. :AN_GIMMIGHOUL_COINS, :ABBESS).

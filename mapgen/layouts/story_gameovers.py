@@ -386,8 +386,8 @@ def review_2026_12_06():
 # Reuben's sixth rule: a pf_warn box (Core 035) before the last choice of every game over that is not a joke (the
 # jokes: Curtain Call, Fair Bargain). The reason is something the player can see or has been told, never "Game Over".
 # The WARNING goes in front of the last line before the fatal choice, so that line and its choices still show as one
-# box; 'ask' (if given) replaces a narrated question with only its ask. Left for their own passes: GO_LIVE_WIRE (a
-# prompt inside the battle), GO_HIS_HAND (Core 033, Chapter 21).
+# box; 'ask' (if given) replaces a narrated question with only its ask. Now 25/25 complete: GO_LIVE_WIRE is wired in
+# mapgen/bosses.yaml + lumen_interiors.py (Map 952) and GO_HIS_HAND is wired in Core 033_Finale.rb (Chapter 21).
 WARN_DSL = [
     (100, 'GO_HOMEWARD', "The Dovetail is casting off. No other ferry crosses before the Festival.", None),
     (522, 'GO_ORCHARD', "Her hand is on this side of the Veil. The rest of her is not.", None),

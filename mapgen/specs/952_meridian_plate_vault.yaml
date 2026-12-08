@@ -59,6 +59,11 @@ events:
     - boss: {id: OVERCHARGED, species: ELECTIVIRE, level: 30, field: NEON_GRID}
     - if: pfm_lumen_live_wire?
       then:
+      - {se: Anim/Thunder9}
+      - {script: '$game_screen.start_flash(Color.new(255, 248, 190, 235), 24) if $game_screen'}
+      - {script: '$game_screen.start_shake(7, 8, 24) if $game_screen'}
+      - {wait: 24}
+      - '\pf[ROOK,panic]Rook: NO — GET YOUR HAND OFF IT—!'
       - You grab it. It's the most light you've ever held. For one second it doesn't hurt. Then it's the only thing in the world.
       - {script: 'Prismfall.game_over(:GO_LIVE_WIRE) rescue nil'}
       else:

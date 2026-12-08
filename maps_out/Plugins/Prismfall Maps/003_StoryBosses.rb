@@ -52,9 +52,14 @@ if defined?(Prismfall::Bosses)
                  c = (battle.pbShowCommands(_INTL("The cracked Plate is spitting light on the dais, an arm's length away. Rook: Don't touch it with your HANDS!"),
                                             [_INTL("Hold the line."), _INTL("Grab the cracked Plate and run.")], false) rescue 0)
                  if c == 1
-                   pfm_set(:live_wire, true) rescue nil
-                   battle.decision = 3
-                   next true
+                   pf_warn(_INTL("The cracked Zap Plate is arcing live across the dais. Rook just shouted: NOT with your bare hands.")) if defined?(pf_warn)
+                   c2 = (battle.pbShowCommands(_INTL("Touch the live Plate barehanded anyway?"),
+                                               [_INTL("Pull back — hold the line."), _INTL("Grab it anyway.")], false) rescue 0)
+                   if c2 == 1
+                     pfm_set(:live_wire, true) rescue nil
+                     battle.decision = 3
+                     next true
+                   end
                  end
                end
                next false if !battle.respond_to?(:change_field)
