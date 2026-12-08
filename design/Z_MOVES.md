@@ -55,7 +55,7 @@ The same rule as the stones (MEGA_EVOLUTION.md §5.2): a crystal first obtainabl
 | **13** | *(the ring)* | Cragholm, Bastian (363) | story |
 | 13 | Psychium Z | Hindmoor, the humming standing stone (781) | hidden |
 | 13 | Buginium Z | The Jawbone Ridge, in a dead tree's resin (780) | hidden |
-| 13 | Fairium Z | Darkglass Mine B1F, under the shot-out lamps (785) | hidden |
+| 13 | Fairium Z | Darkglass Mine B1F, under the shattered lamps (785) | hidden |
 | 13 | Mimikium Z | Lantern Hospice, Gravenmoor: sewn into a Pikachu-shaped rag doll (384) | item |
 | 14 | Poisonium Z | The Smokestack Parade, a soot-black vent (811) | hidden |
 | 14 | Ghostium Z | Thistledown Manor attic: the doll who waited (547) | quest `EL_DOLL_WHO_WAITED` (with the Banettite) |

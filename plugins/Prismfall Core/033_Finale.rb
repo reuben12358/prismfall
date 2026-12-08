@@ -198,7 +198,7 @@ module Prismfall
       { :id => :NYX, :who => "Nyx", :if => "flag(:NYX_PRECISE)", :lamps => [5],
         :lines => ["Nyx: a single switch, and Meridian's comms go dead, surgically."] },
       { :id => :NYX_KNIVES, :who => "Nyx", :if => "!flag(:NYX_PRECISE)", :lamps => [],
-        :lines => ["Nyx goes in with knives and her people. It works, and it's bloody, and she's hurt."] },
+        :lines => ["Nyx goes in hard with Weavile and her Underveil crew. It works, it's rough, and she's bruised."] },
       { :id => :MAGNUS, :who => "Magnus", :if => "flag(:MAGNUS_KEPT_FAITH)", :lamps => [3],
         :lines => ["Magnus in the machine-gallery, a spanner in his steel hand.",
                    [:MAGNUS, :neutral, "No machine I have built will kill a child. Governor's off. Go."]] },
