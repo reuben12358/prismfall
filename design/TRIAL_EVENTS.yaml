@@ -1174,6 +1174,10 @@ maps:
       key: TRIAL_OS_BONEWRIGHT
       sprite: NPC 14
       trigger: action
+    - name: 'Ruin Contract: Resonant Wedges'
+      key: TRIAL_RUIN_CT_SEAM_CHARGES
+      sprite: NPC 05
+      trigger: action
   363:
     name: Cragholm - Lift Galleries
     events:
@@ -2023,6 +2027,10 @@ maps:
       key: TRIAL_PG_UBS
       sprite: YSOLDE
       trigger: action
+    - name: 'Ruin Contract: Silence the Outer Chapels'
+      key: TRIAL_RUIN_CT_DEAD_BELLS
+      sprite: NPC 06
+      trigger: action
   440:
     name: Gloaming
     events:
@@ -2036,6 +2044,10 @@ maps:
     - name: 'Quest: Dreamwalker'
       key: TRIAL_AN_SHIV
       sprite: NPC 14
+      trigger: action
+    - name: 'Ruin Contract: Snuff the Dusk Lanterns'
+      key: TRIAL_RUIN_CT_MOTH_ASH
+      sprite: NPC 08
       trigger: action
   111:
     name: Accord Proving Ring
@@ -2108,6 +2120,10 @@ maps:
       key: TRIAL_AS_DRAGONSWORN
       sprite: NPC 14
       trigger: action
+    - name: 'Ruin Contract: The Forged Sea-Chart'
+      key: TRIAL_RUIN_CT_FORGED_DISPATCH
+      sprite: NPC 12
+      trigger: action
   483:
     name: Upper Crownhaven - Basilica Close
     events:
@@ -2118,6 +2134,10 @@ maps:
     - name: 'Quest: Invitations to the Masque'
       key: TRIAL_CR_MASQUE_INVITES
       sprite: NPC 14
+      trigger: action
+    - name: 'Ruin Post-Game: The Unimprinted Remnant'
+      key: TRIAL_RUIN_CT_VEIL_REMNANT
+      sprite: pf_reflection_shade
       trigger: action
   486:
     name: Accord Palace - Court of Wardens
@@ -2263,4 +2283,11 @@ maps:
     - name: 'Quest: The Saga of the Glass Dunes'
       key: TRIAL_IS_SAGA_OF_THE_ICE
       sprite: NPC 14
+      trigger: action
+  400:
+    name: Cogsworth
+    events:
+    - name: 'Ruin Contract: Cross-Wire the Lattice'
+      key: TRIAL_RUIN_CT_GRID_LEAK
+      sprite: NPC 07
       trigger: action

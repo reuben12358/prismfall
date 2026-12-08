@@ -138,7 +138,7 @@ def apply():
         },
     ])
 
-    # 2. Altered Act IV — Gauntlet 1 (Map 360 — Cragholm: Deep-Seam Collapse)
+    # 2. Altered Act IV — Gauntlet 1 + Contract 1 + Fence 1 (Map 360 — Cragholm: Deep-Seam Collapse)
     _upsert(360, [
         {
             'name': 'Ruin Act IV: Cragholm Deep-Seam Collapse (Gauntlet 1)',
@@ -161,9 +161,35 @@ def apply():
                 },
             ],
         },
+        {
+            'name': 'Ruin Contract: Resonant Wedges',
+            'pages': [
+                {'trigger': 'action', 'through': True, 'commands': []},
+                {
+                    'cond': act4_cond,
+                    'graphic': {'sprite': 'NPC 05', 'dir': 'down'},
+                    'trigger': 'action',
+                    'move': 'fixed',
+                    'commands': [{'script': 'pf_trial_talk(:TRIAL_RUIN_CT_SEAM_CHARGES)'}],
+                },
+            ],
+        },
+        {
+            'name': 'Ruin Black-Market Fence (Cragholm)',
+            'pages': [
+                {'trigger': 'action', 'through': True, 'commands': []},
+                {
+                    'cond': act4_cond,
+                    'graphic': {'sprite': 'NPC 10', 'dir': 'down'},
+                    'trigger': 'action',
+                    'move': 'fixed',
+                    'commands': [{'script': 'pf_ruin_fence(:CRAGHOLM)'}],
+                },
+            ],
+        },
     ])
 
-    # 3. Altered Act IV — Gauntlet 2 (Map 380 — Gravenmoor: Requiem Choir)
+    # 3. Altered Act IV — Gauntlet 2 + Contract 2 (Map 380 — Gravenmoor: Requiem Choir)
     _upsert(380, [
         {
             'name': 'Ruin Act IV: Gravenmoor Requiem Choir (Gauntlet 2)',
@@ -186,9 +212,22 @@ def apply():
                 },
             ],
         },
+        {
+            'name': 'Ruin Contract: Silence the Outer Chapels',
+            'pages': [
+                {'trigger': 'action', 'through': True, 'commands': []},
+                {
+                    'cond': act4_cond,
+                    'graphic': {'sprite': 'NPC 06', 'dir': 'down'},
+                    'trigger': 'action',
+                    'move': 'fixed',
+                    'commands': [{'script': 'pf_trial_talk(:TRIAL_RUIN_CT_DEAD_BELLS)'}],
+                },
+            ],
+        },
     ])
 
-    # 4. Altered Act IV — Gauntlet 3 (Map 400 — Cogsworth: Zenith-Nadir Crossfire)
+    # 4. Altered Act IV — Gauntlet 3 + Contract 3 + Fence 2 (Map 400 — Cogsworth: Zenith-Nadir Crossfire)
     _upsert(400, [
         {
             'name': 'Ruin Act IV: Zenith-Nadir Crossfire (Gauntlet 3)',
@@ -208,6 +247,32 @@ def apply():
                             'end'
                         )},
                     ],
+                },
+            ],
+        },
+        {
+            'name': 'Ruin Contract: Cross-Wire the Lattice',
+            'pages': [
+                {'trigger': 'action', 'through': True, 'commands': []},
+                {
+                    'cond': act4_cond,
+                    'graphic': {'sprite': 'NPC 07', 'dir': 'down'},
+                    'trigger': 'action',
+                    'move': 'fixed',
+                    'commands': [{'script': 'pf_trial_talk(:TRIAL_RUIN_CT_GRID_LEAK)'}],
+                },
+            ],
+        },
+        {
+            'name': 'Ruin Black-Market Fence (Underveil)',
+            'pages': [
+                {'trigger': 'action', 'through': True, 'commands': []},
+                {
+                    'cond': act4_cond,
+                    'graphic': {'sprite': 'NPC 11', 'dir': 'down'},
+                    'trigger': 'action',
+                    'move': 'fixed',
+                    'commands': [{'script': 'pf_ruin_fence(:UNDERVEIL)'}],
                 },
             ],
         },
@@ -336,7 +401,41 @@ def apply():
         },
     ])
 
-    # 9. Act V Ruin Route — Night of Masques Aurelius Mirror Interrupt (Map 483)
+    # 8b. Act V Ruin Sabotage Contracts — Gloaming (Map 440) & Wyrmrest (Map 460)
+    _upsert(440, [
+        {
+            'name': 'Ruin Contract: Snuff the Dusk Lanterns',
+            'pages': [
+                {'trigger': 'action', 'through': True, 'commands': []},
+                {
+                    'cond': ruin_cond,
+                    'graphic': {'sprite': 'NPC 08', 'dir': 'down'},
+                    'trigger': 'action',
+                    'move': 'fixed',
+                    'commands': [{'script': 'pf_trial_talk(:TRIAL_RUIN_CT_MOTH_ASH)'}],
+                },
+            ],
+        },
+    ])
+
+    _upsert(460, [
+        {
+            'name': 'Ruin Contract: The Forged Sea-Chart',
+            'at': [32, 42],
+            'pages': [
+                {'trigger': 'action', 'through': True, 'commands': []},
+                {
+                    'cond': ruin_cond,
+                    'graphic': {'sprite': 'NPC 12', 'dir': 'down'},
+                    'trigger': 'action',
+                    'move': 'fixed',
+                    'commands': [{'script': 'pf_trial_talk(:TRIAL_RUIN_CT_FORGED_DISPATCH)'}],
+                },
+            ],
+        },
+    ])
+
+    # 9. Act V Ruin Route — Night of Masques Aurelius Mirror Interrupt + Crownhaven Fence + Post-Game Ruin Superboss (Map 483)
     _upsert(483, [
         {
             'name': 'Ruin Ch20: Gilded King Mask Echo',
@@ -350,6 +449,32 @@ def apply():
                     'commands': [
                         '\\pf[AURELIUS,smug,,Gilded King Aurelius]Aurelius: Dorian\'s little play ends at the third act. Tomorrow, on the Temple-Arena, you and I write the fourth in living gold.',
                     ],
+                },
+            ],
+        },
+        {
+            'name': 'Ruin Black-Market Fence (Crownhaven)',
+            'pages': [
+                {'trigger': 'action', 'through': True, 'commands': []},
+                {
+                    'cond': ruin_cond,
+                    'graphic': {'sprite': 'NPC 15', 'dir': 'down'},
+                    'trigger': 'action',
+                    'move': 'fixed',
+                    'commands': [{'script': 'pf_ruin_fence(:CROWNHAVEN)'}],
+                },
+            ],
+        },
+        {
+            'name': 'Ruin Post-Game: The Unimprinted Remnant',
+            'pages': [
+                {'trigger': 'action', 'through': True, 'commands': []},
+                {
+                    'cond': {'switch': 265},
+                    'graphic': {'sprite': 'pf_reflection_shade', 'dir': 'down'},
+                    'trigger': 'action',
+                    'move': 'fixed',
+                    'commands': [{'script': 'pf_trial_talk(:TRIAL_RUIN_CT_VEIL_REMNANT)'}],
                 },
             ],
         },

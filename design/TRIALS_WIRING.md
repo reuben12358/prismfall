@@ -118,12 +118,15 @@
 | **The Ring-Day** `OS_RING_DAY` | Ossaria | 14 | 13 | 363 built | `BASTIAN_LAMPROOM` | in maps |  |
 | **Where the Well Went** `OS_UNDERSANDS` | Ossaria | 14 | 12 | 783 built | `TRIAL_OS_UNDERSANDS` | in maps |  |
 | **The Unquiet Elector** `OS_UNQUIET_ELECTOR` | Ossaria | 14 | 12 | 770 built | `TRIAL_OS_UNQUIET_ELECTOR` | in maps |  |
+| **Ruin Contract: Resonant Wedges** `RUIN_CT_SEAM_CHARGES` | Ossaria | 14 | 0 | 360 built | `TRIAL_RUIN_CT_SEAM_CHARGES` | in maps |  |
 | **Behind the Glass** `AN_BEHIND_THE_GLASS` | Antumbra | 15 | 14 | 347 built | `TRIAL_AN_BEHIND_THE_GLASS` | in maps |  |
 | **Nine Hundred and Ninety-Nine** `AN_GIMMIGHOUL_COINS` | Antumbra | 15 | 13 | 380 built | `AN_GIMMIGHOUL_COINS` | in maps |  |
 | **The Smile Behind the Glass** `AN_SMILE_BEHIND_GLASS` | Antumbra | 15 | 13 | 346 built | `SAFFI_SPECULUM` `THIRD_PANE` | in maps |  |
+| **Ruin Contract: Silence the Outer Chapels** `RUIN_CT_DEAD_BELLS` | Antumbra | 15 | 0 | 380 built | `TRIAL_RUIN_CT_DEAD_BELLS` | in maps |  |
 | **The Saga of the Glass Dunes** `IS_SAGA_OF_THE_ICE` | Isenmar | 15 | 13 | 921 built | `TRIAL_IS_SAGA_OF_THE_ICE` | in maps |  |
 | **The Doll Who Waited** `EL_DOLL_WHO_WAITED` | Elowen | 16 | 14 | 546 built, 547 built | `ATTIC_DOLL` `DOLL_BUTTON` | in maps |  |
 | **The Lift Strike** `NA_LIFT_STRIKE` | Nadir | 16 | 14 | 830 built | `TRIAL_NA_LIFT_STRIKE` | in maps |  |
+| **Ruin Contract: Cross-Wire the Lattice** `RUIN_CT_GRID_LEAK` | Zenith | 16 | 0 | 400 built | `TRIAL_RUIN_CT_GRID_LEAK` | in maps |  |
 | **The Laureate's Prize** `ZE_LAUREATE` | Zenith | 16 | 14 | 194 built | `TRIAL_ZE_LAUREATE` | in maps |  |
 | **Return to Sender** `ZE_RETURN_TO_SENDER` | Zenith | 16 | 14 | 320 built, 323 built, 324 built, 325 built | `DEAD_LETTER_DOOR` `GALE_POSTMASTER` | in maps |  |
 | **The Brazier Writ** `AS_BRAZIER_WRIT` | Ashkaar | 17 | 15 | 240 built | `CRUCIBLE_LEGATE` | in maps |  |
@@ -135,9 +138,11 @@
 | **Dreamwalker** `AN_SHIV` | Antumbra | 18 | 17 | 440 built | `TRIAL_AN_SHIV` | in maps |  |
 | **Encore** `EL_ENCORE` | Elowen | 18 | 16 | 154 built | `DORIAN_ENCORE` | in maps |  |
 | **The Twilight Cloister** `EL_TWILIGHT_CLOISTER` | Elowen | 18 | 16 | 440 built | `ABBESS` | in maps |  |
+| **Ruin Contract: Snuff the Dusk Lanterns** `RUIN_CT_MOTH_ASH` | Elowen | 18 | 0 | 440 built | `TRIAL_RUIN_CT_MOTH_ASH` | in maps |  |
 | **The Causeway Matriarch** `IS_CAUSEWAY_MATRIARCH` | Isenmar | 18 | 16 | 560 built | `CAUSEWAY_MATRIARCH` | in maps |  |
 | **Sweetrot** `NA_SWEETROT` | Nadir | 18 | 0 | 423 built | `TRIAL_NA_SWEETROT` | in maps |  |
 | **Dragonsworn** `AS_DRAGONSWORN` | Ashkaar | 19 | 17 | 460 built | `TRIAL_AS_DRAGONSWORN` | in maps |  |
+| **Ruin Contract: The Forged Sea-Chart** `RUIN_CT_FORGED_DISPATCH` | Ashkaar | 19 | 0 | 460 built | `TRIAL_RUIN_CT_FORGED_DISPATCH` | in maps |  |
 | **The Memory Kata** `NA_MEMORY_KATA` | Nadir | 19 | 17 | 260 built | `OTTOLINE_LAST_RUNG` | in maps |  |
 | **The Pavilion Line** `CR_DELEGATION_DISPUTE` | Crownhaven | 20 | 0 | 499 built | `TRIAL_CR_DELEGATION_DISPUTE` | in maps |  |
 | **Eighteen Shrines** `CR_EIGHTEEN_SHRINES` | Crownhaven | 20 | 18 | 890 built | `TRIAL_CR_EIGHTEEN_SHRINES` | in maps |  |
@@ -149,6 +154,7 @@
 | **Hand of the Accord** `CR_ACCORD_CHAMPIONS` | Crownhaven | 21 | 0 | 496 built | `TRIAL_CR_ACCORD_CHAMPIONS` | in maps |  |
 | **Bedside Manner** `NA_BEDSIDE_MANNER` | Nadir | 21 | 18 | 223 built | `CORVIN_INFIRMARY` `WARD_BED` `WENLOW_INFIRMARY` | in maps |  |
 | **The Meteor Champion** `CR_LIN` | Crownhaven | 22 | 0 | 100 built, 105 built | `TRIAL_CR_LIN` | in maps |  |
+| **Ruin Post-Game: The Unimprinted Remnant** `RUIN_CT_VEIL_REMNANT` | Crownhaven | 22 | 0 | 483 built | `TRIAL_RUIN_CT_VEIL_REMNANT` | in maps |  |
 | **The 18-Plate Convergence** `PG_ARCEUS` | Postgame | 22 | 0 | 491 built | `TRIAL_PG_ARCEUS` | in maps |  |
 | **Echoes of Distant Worlds** `PG_BOX_LEGENDS` | Postgame | 22 | 0 | 493 built | `TRIAL_PG_BOX_LEGENDS` | in maps |  |
 | **Crown of the Hoarwood** `PG_CALYREX` | Postgame | 22 | 0 | 306 built, 701 built, 760 built | `ANJA_TALLY` `PG_GLASTRIER_GROUND` `PG_HARVEST_KING` `PG_SPECTRIER_GROUND` | in maps |  |

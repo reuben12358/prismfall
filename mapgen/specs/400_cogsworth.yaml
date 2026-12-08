@@ -1641,7 +1641,7 @@ events:
   - trigger: action
     through: true
     commands: []
-  - cond:
+  - cond: &id002
       switch: 194
     graphic:
       sprite: MAGNUS
@@ -1656,5 +1656,39 @@ events:
   type: event
   at:
   - 44
+  - 37
+- name: 'Ruin Contract: Cross-Wire the Lattice'
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: *id002
+    graphic:
+      sprite: NPC 07
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_trial_talk(:TRIAL_RUIN_CT_GRID_LEAK)
+  type: event
+  at:
+  - 43
+  - 37
+- name: Ruin Black-Market Fence (Underveil)
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: *id002
+    graphic:
+      sprite: NPC 11
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_ruin_fence(:UNDERVEIL)
+  type: event
+  at:
+  - 45
   - 37
 raw: data/raw/400.npy

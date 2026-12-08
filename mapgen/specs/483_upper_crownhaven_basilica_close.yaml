@@ -728,7 +728,7 @@ events:
   - trigger: action
     through: true
     commands: []
-  - cond:
+  - cond: &id001
       switch: RUIN_ROUTE_ACTIVE
     graphic:
       sprite: AURELIUS
@@ -743,4 +743,39 @@ events:
   at:
   - 36
   - 27
+- name: Ruin Black-Market Fence (Crownhaven)
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: *id001
+    graphic:
+      sprite: NPC 15
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_ruin_fence(:CROWNHAVEN)
+  type: event
+  at:
+  - 35
+  - 28
+- name: 'Ruin Post-Game: The Unimprinted Remnant'
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond:
+      switch: 265
+    graphic:
+      sprite: pf_reflection_shade
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_trial_talk(:TRIAL_RUIN_CT_VEIL_REMNANT)
+  type: event
+  at:
+  - 37
+  - 28
 raw: data/raw/483.npy

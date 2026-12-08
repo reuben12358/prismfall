@@ -863,7 +863,7 @@ events:
   - trigger: action
     through: true
     commands: []
-  - cond:
+  - cond: &id001
       switch: 194
     graphic:
       sprite: BASTIAN
@@ -877,5 +877,39 @@ events:
   type: event
   at:
   - 43
+  - 36
+- name: 'Ruin Contract: Resonant Wedges'
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: *id001
+    graphic:
+      sprite: NPC 05
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_trial_talk(:TRIAL_RUIN_CT_SEAM_CHARGES)
+  type: event
+  at:
+  - 44
+  - 36
+- name: Ruin Black-Market Fence (Cragholm)
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: *id001
+    graphic:
+      sprite: NPC 10
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_ruin_fence(:CRAGHOLM)
+  type: event
+  at:
+  - 45
   - 36
 raw: data/raw/360.npy

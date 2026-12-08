@@ -1177,7 +1177,7 @@ events:
   - trigger: action
     through: true
     commands: []
-  - cond:
+  - cond: &id001
       switch: 194
     graphic:
       sprite: YSOLDE
@@ -1192,5 +1192,22 @@ events:
   type: event
   at:
   - 41
+  - 33
+- name: 'Ruin Contract: Silence the Outer Chapels'
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond: *id001
+    graphic:
+      sprite: NPC 06
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_trial_talk(:TRIAL_RUIN_CT_DEAD_BELLS)
+  type: event
+  at:
+  - 42
   - 33
 raw: data/raw/380.npy

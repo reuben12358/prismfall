@@ -194,6 +194,89 @@ $game_switches[265] = true
 check("Ruin post-game scope seals PG_ARCEUS",
       Prismfall::Trials::Registry.scope == :ruin && Prismfall::Trials::Registry.board_rows.none? { |r| r[1] == :PG_ARCEUS })
 
+#-------------------------------------------------------------------------------
+section "6. Ruin Atmosphere, 2x Hostile Accord Economy & Black-Market Fences"
+#-------------------------------------------------------------------------------
+# Verify RuinAtmosphere per-kingdom tones across Act V Ruin Route
+ruin_tone_maps = [360, 380, 400, 440, 460, 482, 483, 826, 926]
+tones_ok = ruin_tone_maps.all? { |mid| Prismfall::RuinAtmosphere.tone_spec_for(mid).is_a?(Array) && Prismfall::RuinAtmosphere.tone_spec_for(mid).length == 4 }
+check("RuinAtmosphere returns valid 4-channel tones for all #{ruin_tone_maps.length} key Ruin maps", tones_ok)
+
+# Verify RuinEconomy 2x Accord markup & zero LIFEORB in all 3 Black-Market Fences
+all_fences = [:CRAGHOLM, :UNDERVEIL, :CROWNHAVEN]
+fence_items = all_fences.flat_map { |t| Prismfall::RuinEconomy.stock_for(t) }
+check("All 3 Black-Market Fences have compiled PBS items and STRICTLY ZERO :LIFEORB",
+      fence_items.all? { |it| GameData::Item.exists?(it) } && !fence_items.include?(:LIFEORB),
+      fence_items.select { |it| it == :LIFEORB || !GameData::Item.exists?(it) })
+
+adapter = PokemonMartAdapter.new
+base_price = GameData::Item.get(:HYPERPOTION).price
+hostile_price = adapter.getPrice(:HYPERPOTION, false)
+sell_price = adapter.getPrice(:HYPERPOTION, true)
+check("Accord Mart charges 2x hostile markup during Ruin Route (buy #{base_price} -> #{hostile_price}, sell unaffected #{sell_price})",
+      hostile_price == (base_price * 2.0).round && sell_price < base_price,
+      [base_price, hostile_price, sell_price])
+
+check("RuinWorld tracks quest_header ('Seven Crowns, Zero Light') and fallen kingdoms",
+      Prismfall::RuinWorld.quest_header == "Seven Crowns, Zero Light" &&
+      Prismfall::RuinWorld.fallen_kingdoms.include?("Antumbra") &&
+      Prismfall::RuinWorld.fallen_kingdoms.include?("Crownhaven"),
+      Prismfall::RuinWorld.status_summary)
+
+#-------------------------------------------------------------------------------
+section "7. All 6 Ruin Sabotage Contracts & Post-Game Veil Remnant Superboss"
+#-------------------------------------------------------------------------------
+ruin_contracts = [
+  :RUIN_CT_SEAM_CHARGES, :RUIN_CT_DEAD_BELLS, :RUIN_CT_GRID_LEAK,
+  :RUIN_CT_MOTH_ASH, :RUIN_CT_FORGED_DISPATCH, :RUIN_CT_VEIL_REMNANT
+]
+contracts_ok = ruin_contracts.all? do |qid|
+  Prismfall::Trials.quest_ids.include?(qid) && Prismfall::Trials::TALK.key?(:"TRIAL_#{qid}")
+end
+check("All 6 Ruin Sabotage Contracts registered & auto-bound to TALK[:TRIAL_RUIN_CT_*]", contracts_ok)
+
+# Verify [REFLECTION, "???", 96] Lv 98-100 Shadow Reflection Superboss exists & runs cleanly
+refl_exists = GameData::Trainer.exists?(:REFLECTION, "???", 96)
+check("[REFLECTION, '???', 96] Shadow Reflection Superboss exists in compiled PBS", refl_exists)
+
+$player.party = ruin_test_party
+refl_ok = false; refl_errs = []
+3.times do |attempt|
+  break if refl_ok
+  $player.party = ruin_test_party
+  rlog = Harness.run_battle("ruin_veil_remnant_#{attempt}", seed: 96 + attempt) do
+    setBattleRule("inverse")
+    refl_ok = TrainerBattle.start(:REFLECTION, "???", 96)
+  end
+  refl_errs.concat(rlog.errors)
+end
+check("Shadow Reflection [REFLECTION, '???', 96] battle clears on Inverse rules with 0 errors",
+      refl_ok == true && refl_errs.empty?, refl_errs.first)
+
+#-------------------------------------------------------------------------------
+section "8. Hard Mode (v100) Competitive Re-Tuning — All 18/18 Gyms 6-Mon Check"
+#-------------------------------------------------------------------------------
+hard_gyms = [
+  [:LEADER_KAITO, "Kaito", 100], [:LEADER_DORIAN, "Dorian", 100], [:LEADER_TAMSIN, "Tamsin", 100],
+  [:LEADER_MARISOL, "Marisol", 100], [:LEADER_ROOK, "Rook", 100], [:LEADER_SAHAR, "Sahar", 100],
+  [:LEADER_CORVIN, "Corvin", 100], [:LEADER_BRANN, "Brann", 100],
+  [:LEADER_JUNO, "Juno", 130], [:LEADER_JUNO, "Juno", 131], [:LEADER_JUNO, "Juno", 132],
+  [:LEADER_SIGRUN, "Sigrun", 100], [:LEADER_ODESSA, "Odessa", 100], [:LEADER_ILSA, "Ilsa", 100],
+  [:LEADER_ANJA, "Anja", 100], [:LEADER_BASTIAN, "Bastian", 100], [:LEADER_YSOLDE, "Ysolde", 100],
+  [:LEADER_MAGNUS, "Magnus", 100], [:LEADER_NYX, "Nyx", 100], [:LEADER_CELESTINE, "Celestine", 100]
+]
+short_gyms = []
+hard_gyms.each do |tt, name, ver|
+  if !GameData::Trainer.exists?(tt, name, ver)
+    short_gyms << "#{tt}_v#{ver}:MISSING"
+  else
+    td = GameData::Trainer.get(tt, name, ver)
+    short_gyms << "#{tt}_v#{ver}:#{td.pokemon.length}" if td.pokemon.length != 6
+  end
+end
+check("All 18/18 Hard Mode (v100 / Juno v130-132) Gym Leaders exist and field full 6-mon competitive squads",
+      short_gyms.empty?, short_gyms)
+
 # Clean up Ledger file created in harness dir
 Prismfall::Ledger.clear!
 

@@ -1271,4 +1271,22 @@ events:
   at:
   - 40
   - 34
+- name: 'Ruin Contract: The Forged Sea-Chart'
+  at:
+  - 32
+  - 42
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond:
+      switch: RUIN_ROUTE_ACTIVE
+    graphic:
+      sprite: NPC 12
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_trial_talk(:TRIAL_RUIN_CT_FORGED_DISPATCH)
+  type: event
 raw: data/raw/460.npy

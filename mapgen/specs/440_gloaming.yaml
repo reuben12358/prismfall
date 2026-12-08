@@ -1203,4 +1203,22 @@ events:
   at:
   - 39
   - 37
+- name: 'Ruin Contract: Snuff the Dusk Lanterns'
+  pages:
+  - trigger: action
+    through: true
+    commands: []
+  - cond:
+      switch: RUIN_ROUTE_ACTIVE
+    graphic:
+      sprite: NPC 08
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_trial_talk(:TRIAL_RUIN_CT_MOTH_ASH)
+  type: event
+  at:
+  - 42
+  - 34
 raw: data/raw/440.npy
