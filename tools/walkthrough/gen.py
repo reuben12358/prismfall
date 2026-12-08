@@ -257,7 +257,7 @@ for root, line in (
     for x in line:
         STARTER_ROOT[x] = root
 STARTERS = set(STARTER_ROOT)
-RIVALS = ('RIVAL_KESTREL', 'RIVAL_JUNO', 'LEADER_JUNO')
+RIVALS = ('RIVAL_KESTREL',)
 
 
 def team_short(key, starter=False):

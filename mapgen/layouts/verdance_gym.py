@@ -1806,7 +1806,7 @@ if Prismfall.gym_battle(pfm_gym(:LEADER_JUNO), double: false)
   pbSEPlay("Anim/HealBell", 95, 100)
   pbMessage(_INTL("Nine clear notes ring out from your badge case. Light runs along its seams and doesn't fade — it stays, softly, like a pilot light."))
   pbMessage(_INTL("Juno: It's singing. Mine never sang. I wrote to Uncle Rowan after Briarwick about your case doing a chord — he wrote back: 'That one'll sing in every gym in the realm, Juno, mark me.'"))
-  pbReceiveItem(:TM53)
+  pbReceiveItem(:TM19)
   pbMessage(_INTL("Juno: Energy Ball. It's the first move I ever taught anything. And that badge means Pokémon up to level fifty-one will listen to you — I checked twice!"))
   if $game_switches[{S_BOWER_DONE}]
     pbMessage(_INTL("Juno: ...And Bram told me you braided the Bride Bower's alternating arch too! Aunt Elin planted those five beds in twos and threes every spring. Thank you — really."))

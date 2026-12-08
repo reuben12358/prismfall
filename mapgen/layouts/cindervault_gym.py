@@ -1398,7 +1398,7 @@ if Prismfall.gym_battle(pfm_gym(:LEADER_BRANN), double: false)
   pbSEPlay("Anim/HealBell", 90, 100)
   pbMessage(_INTL("Seven clear notes ring out as the Quench Badge settles in. A thin, bright light runs along every seam of your badge case."))
   pbMessage(_INTL("Brann: ...Your case sings. Huh. Don't let Imelda take it apart."))
-  pbReceiveItem(:TM35)
+  pbReceiveItem(:TM61)
   pbMessage(_INTL("Brann: Flamethrower — honest heat, no tricks. And the Quench Badge: quench is the moment a blade decides what it's going to be. Too slow, it's soft. Too fast, it cracks."))
   if $game_switches[{S_VAULT_DONE}]
     pbMessage(_INTL("Brann: Ha! And I hear you found my cracked mould down in the vault too! Aye — some things you break ON PURPOSE."))

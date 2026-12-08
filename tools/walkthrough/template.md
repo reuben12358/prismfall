@@ -197,9 +197,9 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 1. **Ferrow's Landing (100).** Wenna Hale gives you a **Bramble Tart** at her quay stall; Fisherman Odo hands you the **Old Rod** at the pier end. Quest log: find Professor Imelda Larch at Tidewatch Station.
 2. **Tidewatch Station (103).** Larch reads Mum's Letter, pours kelp tea, and introduces **Juno Hale**.
-3. **Choose your starter (Lv 5):** pick **any Gen 1–9 starter** (Grass / Fire / Water) in the Wayfarer Sanctuary and receive the **Pokédex** (`S103`). Juno picks the starter weak to yours; **Kestrel Vane** drops out of the hayloft and claims the one strong against yours.
+3. **Choose your starter (Lv 5) & J0 — First Battle vs. Juno (`RIVAL_JUNO` v0):** pick **any Gen 1–9 starter** (Grass / Fire / Water) in the Wayfarer Sanctuary and receive the **Pokédex** (`S103`). **Juno does NOT pick a starter** — she introduces her own **Lv 5 Bounsweet ("Sweetpea")** from Uncle Rowan's Verdance garden and challenges you to a friendly 1v1 first battle (`can_lose: true`, full heal afterward). Then **Kestrel Vane** drops out of the hayloft, claims the counter-type starter to complete the 6-Pokémon squad he trained on the cliffs, and dares you to meet him outside.
 4. **K1 outside Tidewatch Station** (`can_lose: true`, `S104`).
-   > **CRITICAL SECRET ROUTE TIP (Kestrel K5 Secret Dual-Timeline Gauntlet & Sole Life Orb):** In the live 2026-12-08 build, **K1 is a full 6-Pokémon team** (`Rookidee 4, Ralts 4, Poochyena 4, Wingull 4, Skwovet 4, Starter 5`). Entering **and winning K1 with a full party of 6 Pokémon** (capture 5 wild Pokémon on Ferrymen's Mile first if the trigger allows backtracking, or whenever K1 fires with 6 vs 6) captures the K1 6v6 Snapshot (`SW_K1_WON_6V6 = 481`). Combined with **winning every Kestrel fight K1–K4** and **maximising Kestrel's Bond (`≥ 6`) by Chapter 12**, this unlocks the secret **Dual-Timeline K5 Gauntlet ("The Blades That Remember")**, the **sole Life Orb in the entire game**, and the true best ending **`END_GOLDEN_DAWN`**!
+   > **CRITICAL SECRET ROUTE TIP (Novae-1 Style Lv 20 Skill Check → Kestrel K5 Secret Dual-Timeline Gauntlet & Sole Life Orb):** **K1 is a full 6-Pokémon Level 18–20 team** (`Corvisquire 18, Mightyena 18, Sandile 19, Honedge 19, Kirlia 20, Counter-Starter Stage-1 20` — modeled on Novae Fight 1 in Rejuvenation!). Kestrel explicitly warns you and lets you defer freely (`"Wait — let me catch and train a full team of six first."`) so you can explore, catch 6 Pokémon, and train up to **Cap 20** before fighting him — or take the scripted loss cleanly (`can_lose: true`) if you rush in at Lv 5. Entering **and winning K1 6v6 at Cap 20** captures the K1 6v6 Snapshot (`SW_K1_WON_6V6 = 481`). Combined with **winning every Kestrel fight K1–K4** and **maximising Kestrel's Bond (`≥ 6`) by Chapter 12**, this unlocks the secret **Dual-Timeline K5 Gauntlet ("The Blades That Remember")**, the **sole Life Orb in the entire game**, and the true best ending **`END_GOLDEN_DAWN`**!
 5. Back inside Tidewatch, **Rowan Ashby** (Juno's uncle, Verdance's Grass Warden) tends a sickly Phantump from the Glasswood and gifts a **Miracle Seed** (103).
 6. **Juno's errand ("Biscuit"):** Wenna's Skwovet has bolted toward the old Pruett orchard. Juno joins your side.
 7. **Ferrymen's Mile (520).** Juno runs the catching tutorial (**Poké Ball ×5**). Fight the early route trainers and climb toward Cliffwatch Steps: the direct inland forest road to Briarwick is corded off by Glasswood frost-vines, routing challengers to the **Accord Proving Ring**.
@@ -207,7 +207,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 9. Exit the Veil for Larch's comedy scene **"Lecture One"** and receive **Field Notes** (`S105`, `JUNO+1`). *Optional:* **Ferrow Lighthouse (105/106)** unlocks — Hesper Vane drops her lamp-rag on seeing you.
 10. **Cliffwatch Steps — Kaito's Debut:** Meridian Lattice surveyors clamp a violet-humming **Synchro-Collar** on a distressed Machoke. Warden **Kaito Ren** steps out of the sea-mist with his black-belted **Sawk** and orders the iron off.
 11. **Accord Proving Ring (111, Gym 1).** Talk to the courtyard apprentices (they drop the first Marrowgate foreshadowing: Riolu flinches at clanging iron latches; Sawk guards Kaito's door at dusk). Kestrel storms out wearing the **Promise Seal**, warns you that Sawk doesn't drop on one hit, and heads west toward Saltmere.
-12. **Gym 1 — Warden Kaito Ren (`:COLOSSEUM`, Singles, Cap 20):** Kaito performs his signature **5-Ball Veteran-Swap** (recalling Machamp, Conkeldurr, Hawlucha, Mienshao and Breloom for five Dojo rookies while veteran Sturdy **Sawk Lv 20** stays on the chalk). Win for the **Promise Seal (Badge 1)**, **TM31 Brick Break / Dojo reward**, and **Level Cap 20 → 30**! Your Badge Case emits its first resonant glass note.
+12. **Gym 1 — Warden Kaito Ren (`:COLOSSEUM`, Singles, Cap 20):** Kaito performs his signature **5-Ball Veteran-Swap** (recalling Machamp, Conkeldurr, Hawlucha, Mienshao and Breloom for five Dojo rookies while veteran Sturdy **Sawk Lv 20** stays on the chalk). Win for the **Promise Seal (Badge 1)**, **TM08 Bulk Up**, and **Level Cap 20 → 30**! *(TM31 Brick Break is earned later at Act III's Ironreach Pit.)* Your Badge Case emits its first resonant glass note.
 13. **Riolu Reads Silence:** Kaito's Riolu presses a paw against your sternum scar and whines in hushed astonishment — it has never read an Aura like total silence. Kaito asks why you fight, tells you he is transferring south to Nadir's Ironreach Pit before summer, and sends you west along the Strand Road to **Saltmere**.
 14. Return Biscuit to Wenna at **Hale Farmhouse (523)** (**Oran Berry ×3**) and sleep in Juno's bed. End-of-chapter cutscene: **Larch's journal** (`V102 = 2`).
 
@@ -259,11 +259,17 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 ### Key battles
 
-**K1 — Kestrel Vane, outside Tidewatch Station** (`RIVAL_KESTREL` v10–12; `can_lose: true`, no field; **enter & win 6v6 to arm the Secret K5 Gauntlet!**)
+**J0 — Juno Hale, Wayfarer Sanctuary** (`RIVAL_JUNO` v0; `can_lose: true`, no field — friendly Lv 5 first battle with her own ace pre-evo, **no starter pick**!)
+
+{{TEAM:RIVAL_JUNO|Juno|0}}
+
+*Tip:* Your Lv 5 starter vs. Juno's Lv 5 **Bounsweet ("Sweetpea")**. Win or lose, Juno heals you back to full right before Kestrel drops from the hayloft.
+
+**K1 — Kestrel Vane, outside Tidewatch Station** (`RIVAL_KESTREL` v10–12; `can_lose: true`, no field; **Novae-1 style Lv 20 6v6 check — enter & win 6v6 to arm the Secret K5 Gauntlet!**)
 
 {{TEAM:RIVAL_KESTREL|Kestrel|10}}
 
-*Tip:* Kestrel fields a full 6-Pokémon rookie roster with his starter at Lv 5 and five Lv 4 teammates (`Rookidee, Ralts, Poochyena, Wingull, Skwovet`). Bring a full party of 6 if you want to lock in the **K1 6v6 Snapshot (`SW_K1_WON_6V6`)** for Chapter 12's Secret Dual-Timeline K5 Gauntlet!
+*Tip:* Kestrel fields a serious **Level 18–20 team of six** (`Corvisquire, Mightyena, Sandile, Honedge, Kirlia` + Stage-1 Counter-Starter Lv 20). Tell him to wait, catch and train a full party of 6 up to **Cap 20**, and return to lock in the **K1 6v6 Snapshot (`SW_K1_WON_6V6`)** for Chapter 12's Secret Dual-Timeline K5 Gauntlet!
 
 **Gym 1 — Warden Kaito Ren** (Fighting, `:COLOSSEUM`, Singles, **Cap 20**, Map 111)
 
@@ -312,7 +318,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 7. **Sunset on the Breakwater (146):** Salt-caramel with Juno as she shares Aunt Elin's story. ⚑ **`:ch3_juno_talk`**: *tell her the scan said NULL* (`JUNO+2`; she keeps it secret forever) / *deflect* (`JUNO-1`) / *say nothing*.
 8. **The Hijacked Pageant (Lantern Theatre 145, `S108`):** The Mourner's Trevenant slices the Accord banner; Thistle drops the velvet curtain safely between cast and crowd; fight a **Double Battle vs two Hollow Grunts** (`:GRAND_STAGE`).
 9. **Backstage (145):** Meet **Vesper Lindqvist** (*optional double spar vs Vesper & Lyra*, starting the 8-kingdom **Eevee Octave**, `CR_OCTAVE`, `S190`). In Dorian's dressing room, receive **Gilded King Prologue**. Outside in the alley, **Kestrel** hears a voice he recognises in the Mourner's Chimecho-doubled speech and bolts north (`V114 = 1`).
-10. **Gym 2 — Pell Playhouse (150 → 154):** Walk up the aisle past three Playhouse performers, pull the curtain rope, and face **Warden Dorian Pell** (`:GRAND_STAGE`, Singles, **Cap 30**, 6-mon with **Meloetta**!). Win for the **Spotlight Seal / Footlight Badge (Badge 2)**, **TM42 Facade**, and **Level Cap 30 → 35**! The Badge Case chimes a **two-note harmonic interval** — unsettling Dorian (*"Under the Blank Plate, nothing is supposed to do ANYTHING."*).
+10. **Gym 2 — Pell Playhouse (150 → 154):** Walk up the aisle past three Playhouse performers, pull the curtain rope, and face **Warden Dorian Pell** (`:GRAND_STAGE`, Singles, **Cap 30**, 6-mon with **Meloetta**!). Win for the **Spotlight Seal / Footlight Badge (Badge 2)**, **TM10 Work Up**, and **Level Cap 30 → 35**! The Badge Case chimes a **two-note harmonic interval** — unsettling Dorian (*"Under the Blank Plate, nothing is supposed to do ANYTHING."*).
 11. **Playhouse Lobby ("Tree #3"):** Comedy scene as Dorian casts and cuts a little brown **Eevee ("Understudy", Lv 10)**, then gifts it to you.
 12. **Next morning (Saltmere North Gate):** Dorian tears Queen Maelis's proclamation cleanly in half. North Gate opens onto the Grey Saltings (`V102 = 3`).
 
@@ -349,7 +355,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 *Harbour & Breakwater (146):*
 {{ITEMS:146}}
 
-- **Gifts:** Saltmere Salt (Sella, 144) · Soothe Bell (*Hound Number Three*) · ₽1,500 (*The Inspector's Text*) · Oran Berry ×2 (J1) · TM42 Facade & Eevee "Understudy" (Dorian).
+- **Gifts:** Saltmere Salt (Sella, 144) · Soothe Bell (*Hound Number Three*) · ₽1,500 (*The Inspector's Text*) · Oran Berry ×2 (J1) · TM10 Work Up & Eevee "Understudy" (Dorian).
 
 #### Pell Playhouse — Lobby (150) and Auditorium (154): Gym 2
 
@@ -420,7 +426,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 5. **Gossamer Wood (524, `:SILKWOOD`).** Twins Mo & Jo warn you Briarwick's Warden fights in doubles. **Woodward's Hut (526):** Potion ×3 and a free bed. The Bleed Veil east requires Cut.
 6. **Briarwick (120).** Meet **Tamsin Loom** hurrying toward the Meridian pylon, Guildmistress Hett (locked guild ledger), and moth-keeper Alder Finch. At the Loyal Three shrine, an unnamed barefoot woman (Celestine in disguise) sings *"...but who was the thief, when the story was told?"*
 7. **Night at the Pylon:** **Pallbearer Thistle** (`HOLLOW_THISTLE`, first Hollow Admin battle, `:SILKWOOD`, can't flee). She drops a **Bark Mask** (`S106`).
-8. **Gym 3 — Loomhouse Canopy (130/131):** Tamsin's comedy scene **"The Apology Spiral"** in the lobby, web trampoline puzzle in the Canopy, then **Warden Tamsin Loom** (`:SILKWOOD`, **Double Battle**, **Cap 35**). Win for the **Loom Seal / Weft Badge (Badge 3)**, **TM89 U-turn**, and **Level Cap 35 → 40**! The Badge Case plays a three-note chord.
+8. **Gym 3 — Loomhouse Canopy (130/131):** Tamsin's comedy scene **"The Apology Spiral"** in the lobby, web trampoline puzzle in the Canopy, then **Warden Tamsin Loom** (`:SILKWOOD`, **Double Battle**, **Cap 35**). Win for the **Loom Seal / Weft Badge (Badge 3)**, **TM101 Struggle Bug**, and **Level Cap 35 → 40**! The Badge Case plays a three-note chord.
 9. **Tamsin's Confession** in the loft: Briarwick faced bankruptcy; she signed Meridian's wire contract for ₽400,000. ⚑ **`:ch2_tamsin`**: *help her confess* (`ACCORD+1`; guild renegotiates a smaller pylon) / *expose her* (`HOLLOW+1 ACCORD+1 MERIDIAN-1`; contract torn up) / *keep her secret* (`MERIDIAN+1`; pylon finishes, costs Tamsin's Act V Consent and arms part of `:RUIN_SEED_BRIARWICK`). Receive **Mother Loom's Shuttle**.
 10. **Cutter's House (125):** Receive **HM01 Cut** (usable immediately with 3 badges!).
 11. *Optional:* **Upper Lofts (132, 134)** behind Tamsin's ledge (spools, brass Meridian wire, Granny's Knot).
@@ -770,7 +776,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 2. **Lowlight Noodle Counter Safe House (181, "Off Camera"):** Comedy scene as Rook drops his livestreamer persona completely, admitting he can't bear turning the camera back on while his Rotom is hurt.
 3. **Voltaic Sluiceworks (584/585, `:SCRAPYARD`):** Navigate the water-and-current puzzle (DUNGEON_PUZZLES 5/10) to restore clean voltage and heal Rook's Rotom (`V126 → 3`).
 4. **Shattered Lowlight ("Sanitation Order"):** Sabine Kroll's Directorate Enforcers move to dismantle the Lowlight memorial shrine. Fight a tag clash alongside Rook/Juno against the Directorate squad (`V126 → 4`).
-5. **Gym 5 — Lumen Circuit Gym (190–193, `:NEON_GRID` emergency half-light):** Solve the conduit-routing puzzles across Switchroom (190), Breadboard Hall (191) and Live Wire Hall (192) to reach The Core (193), where the Zap Plate's cradle stands cold and empty. Beat **Warden Rook Calder** (Cap 44) for the **Volt Seal / Arclight Badge (Badge 5)**, **TM43 Volt Switch**, **TM70 Flash** (usable immediately with 5 badges!), and **Level Cap 44 → 48**!
+5. **Gym 5 — Lumen Circuit Gym (190–193, `:NEON_GRID` emergency half-light):** Solve the conduit-routing puzzles across Switchroom (190), Breadboard Hall (191) and Live Wire Hall (192) to reach The Core (193), where the Zap Plate's cradle stands cold and empty. Beat **Warden Rook Calder** (Cap 44) for the **Volt Seal / Arclight Badge (Badge 5)**, **TM57 Charge Beam**, **TM70 Flash** (usable immediately with 5 badges!), and **Level Cap 44 → 48**!
 6. **Rooftop Lookout (182, `CB_ROOK_TAMSIN_2`):** Quiet farewell: Tamsin returns to Briarwick ready to face her village; Rook pulls on a plain hooded jacket and joins **PC + Juno** for the road north onto the Meridian Mainline (`V102 = 7`).
 
 ### Areas
@@ -810,7 +816,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
   - *Live Wire Hall (192):* Rook's **Rotom drone** acts as a portable bridge, and latching relays remember their open state. Turn **a ×1, b ×2** → dock drone at **g1** (latch L1 opens) → recall drone → walk east and set **c → 3, d → 1, e → 3** → walk back and dock drone again (L2 opens) → recall drone and walk through to The Core (193).
 - **Gym Trainers:**
 {{TRLIST:190,191,192,193,950}}
-- **Badge / Seal:** **Volt Seal / Arclight Badge (Badge 5)**. **TM43 Volt Switch** and **TM70 Flash**.
+- **Badge / Seal:** **Volt Seal / Arclight Badge (Badge 5)**. **TM57 Charge Beam** and **TM70 Flash**.
 - **Level cap after:** **48**.
 - **Field move unlocked:** **Flash (TM70)**, usable immediately with 5 badges!
 
@@ -902,7 +908,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 3. **Mirefen Infirmary & Quiet Ward (223):** Reunite with **Wenlow** and meet **Warden Dr. Corvin Mott** and every named patient on the Quiet Ward (Mister Garrod, Old Fen, the Tull twins, **Ama**).
 4. **Weeping Fen (648, `:BLEED`, upward rain):** Meet **Brother Wick** blessing dying Lowlight Bereaved (`S119`). If Hollow Standing ≥ 4 or you defended the Hollow in Ch5 testimony, he stands down peacefully; otherwise battle him. He shares the **Wound Doctrine** (*"He doesn't want to break them any more. He wants to carry them home."*).
 5. **"Invoice", The Ledger & J2 (223/220):** Corvin's comedy scene (every invoice totals ₽0), then Juno finds `"R.A."` in the dispensary ledger and challenges you on the stilt-walk (**J2**, `S118`). ⚑ **`:ch7_ledger`**: *name Rowan* (`JUNO-3` now, `JUNO+2` at Ironreach; arms **Ruin Seed 4 `:RUIN_SEED_MIREFEN`**!) / *reassure* (`JUNO+2` now, `JUNO-2` at Ironreach) / *ask Corvin*.
-6. **Gym 7 — Mirefen Infirmary Arena (230–234):** Solve the dosage/pipe-balancing puzzle and defeat **Warden Dr. Corvin Mott** (`:CORROSIVE_MIRE`, **Double Battle**, **Cap 52**). Win the **Vial Seal / Remedy Badge (Badge 7)**, **TM84 Poison Jab**, **HM03 Surf** (from the Mirefen ferrymen, usable immediately with 7 badges!), and **Level Cap 52 → 56**!
+6. **Gym 7 — Mirefen Infirmary Arena (230–234):** Solve the dosage/pipe-balancing puzzle and defeat **Warden Dr. Corvin Mott** (`:CORROSIVE_MIRE`, **Double Battle**, **Cap 52**). Win the **Vial Seal / Remedy Badge (Badge 7)**, **TM06 Toxic**, **HM03 Surf** (from the Mirefen ferrymen, usable immediately with 7 badges!), and **Level Cap 52 → 56**!
 7. **The Ward Night (223, Strict No-Jokes Zone):** Sable cuts the dampers; Juno and Wenlow rig seed-medicine stills to restart the coils while you step through the Bleed Veil and carry dreaming Ama out.
 8. **Chapter Close (220):** Every Hollow Ring in Mirefen is painted over with a hammer — and under one, chalked: *"NOT OURS. — the Hollow."* **Wenlow joins your traveling crew** to escort medicine crates across Lake Sallow to Cindervault and Ironreach (`V102 = 9`).
 
@@ -973,7 +979,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 1. **Sulfur Road (640, 641, 650, 658, 652):** Surf across **Lake Sallow (641)** with Larch, pass **Scaldwater (650)** truce-baths and **Lantern Isle (658)**, and speak true at the **Pyre Road Oath-Gate (652)**.
 2. **Cindervault (240–249):** Comedy scene **"The Hug"** with **Warden Brann Holloway**; meet **Dominar Hrothgar** and **Sigrun Ashfall** in Hearthguild Hall (244).
 3. **The Caldera Crisis (Slag Ward 249 & Tap Chamber 255):** `Prismfall.checkpoint`. Dr. Percival Quent taps the magma pipe while Brother Wick pulls a sluice hose and a Hammer zealot brandishes a **Plate Splitter**. ☠ **`GO_LET_THEM_LISTEN` "Let Them Listen"**: take the zealot's Plate Splitter and trigger it on the conduit! Knock it clear instead, battle **Dr. Quent** (`MERIDIAN_QUENT` v0) and calm the enraged caldera surge. ⚑ **`:ch8_caldera`**: *vent* (`HOLLOW+2 MERIDIAN-1 RES+1`) / *dampers* (`MERIDIAN+2 VOSS+1 RES-1`) / *shutdown* (`ACCORD+2 MERIDIAN-3`). ⚑ **`:ch8_lightstone`**: give the Light Stone to *Hearthguild* / *Wyrmrest* (`SIGRUN+2 ACCORD+1`, helps sway Hrothgar in Ch19!) / *Dominar* (`SIGRUN-2 ACCORD-1`, costs Brann's Consent; combined with `:ch8_caldera == :dampers` this silently arms **Ruin Seed 5 `:RUIN_SEED_CALDERA`**!).
-4. **Gym 8 — Cindervault Foundry (250–253):** Solve the pour-and-quench crucible puzzle and defeat **Warden Brann Holloway** (`:VOLCANIC`, Singles, **Cap 56**, **Mega Camerupt**!). Win the **Anvil Seal (Badge 8)**, **TM35 Flamethrower**, and **Act III Level Cap 56 → 60**! Over drinks afterward, Brann lets slip that he reset the Sovereign's Crown stone ten years ago and it was smaller than it should have been.
+4. **Gym 8 — Cindervault Foundry (250–253):** Solve the pour-and-quench crucible puzzle and defeat **Warden Brann Holloway** (`:VOLCANIC`, Singles, **Cap 56**, **Mega Camerupt**!). Win the **Anvil Seal (Badge 8)**, **TM61 Will-O-Wisp**, and **Act III Level Cap 56 → 60**! Over drinks afterward, Brann lets slip that he reset the Sovereign's Crown stone ten years ago and it was smaller than it should have been.
 5. **War Drums & Ashmarch Farewell:** Hrothgar's herald blames Zenith and shuts the eastern passes. Say goodbye to Larch on the **Ashmarch (660)** and follow the **Ironway (661)** → **Candle Down (602)** → **Long Drop (672)** into **Ironreach**.
 
 **Part B — Ironreach Conclave (NO New Gym — Hosted by Kaito Ren!)**
@@ -1073,7 +1079,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 3. **Prism Falls (681, `:RAINBOW`, Surf for hidden Blastoisinite!)** → **Briarway (693)** → **Verdance (280–297).**
 4. **Verdance & The Bride Tree:** Flowers choke every cobble while nothing rots beneath. Queen Maelis's Thornguard occupy the Heartgarden (`S165`); **Tamsin** arrives from Briarwick to stand with Juno (forming the Greenward bloc, and reuniting warmly with Rook!). Under the **Bride Tree**, if you saw Ama's eyes move in Ch8, tell Juno so she speaks to Aunt Elin.
 5. **The Bride Grove (708) & Boss — The Loyal Three:** Guide Juno through the Bleed Veil where **Ogerpon** has guarded Elin's tree since AF 288. **Okidogi, Munkidori and Fezandipiti** attack in Sweetrot collars. ⚑ **`:ch10_ogre`**: *stand with Ogerpon* (`OGERPON_TRUSTED`, `RES+1 JUNO+1`; Ogerpon fights beside you and joins Juno's Festival team!) / *stand with the Loyal Three* (☠ **`GO_LOYAL` "Loyal"**) / *hesitate* (`RES-1`; solo fight, Ogerpon leaves distrustful). `S127`.
-6. **Gym 9 — Heartgarden Gym (`290–294`, J3):** Defeat **Warden Juno Hale** (`:FLOWER_GARDEN`, Singles, **Cap 60**, `S125`). Win the **Bloom Seal (Badge 9)**, **TM53 Energy Ball**, and **Level Cap 60 → 64**!
+6. **Gym 9 — Heartgarden Gym (`290–294`, J3):** Defeat **Warden Juno Hale** (`:FLOWER_GARDEN`, Singles, **Cap 60**, `S125`). Win the **Bloom Seal (Badge 9)**, **TM19 Giga Drain**, and **Level Cap 60 → 64**!
 7. **Juno's First Act & Royal Chase (682):** Juno rejects Meridian's Lattice and orders the Thornguard out; under the Bride Tree she opens **`EL_BRIDE_TREE_HEART`** (**Venusaurite**). The **Royal Chase (682)** opens (`S126`, comedy scene *"The Royal We"*). ⚑ **`:ch10_succession_stance`**: press asks who should own the Plates (*Accord* / *Kingdoms* / *Nobody* `HOLLOW+1 VALEN-1 RES+1`). `V102 = 11`.
 
 ### Areas
@@ -1136,7 +1142,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 2. **Frostfang Pass (704/705):** Spot Ashkaar's dragon-columns camped on Ossaria's leased western sands. ⚑ **`:war_warning`**: *warn Isenmar* / *warn Ashkaar* / *warn both* (`ACCORD+2 SIGRUN+1 MARISOL+1`, War Trust +1!) / *stay silent* (`RES-1`; silently arms **Ruin Seed 7 `:RUIN_SEED_WAR_SPARK`**!).
 3. **Rimeholt (300–309):** Comedy scene **"Toes"** with **Warden Anja Sorrel**.
 4. **The Thaw & Kyogre (`S128`, `S129`):** Heat-tower fracture alarms scream at night. Fight Directorate officers beside Juno while ice cracks (`:FROZEN_LAKE → :WATER_SURFACE`). ☠ **`GO_THIN_ICE` "Thin Ice"**: go back onto cracking ice for the technician's data core. When Lake Rime breathes, ☠ **`GO_WEATHER` "Weather"**: choose *"Fight it now"* against an unwinnable Lv 92 Kyogre! Sprint to the heat-tower platform instead and battle **Boss Kyogre** (`KYOGRE_ISENMAR`, 3 bars, `:FROZEN_LAKE → :WATER_SURFACE`; calmed on Harmony lean).
-5. **Gym 10 — Lake Hall Surviving Glacier Shelf (`310–316`):** Solve the cracked-ice sliding & block-plugging puzzle and defeat **Warden Anja Sorrel** (`:FROZEN_LAKE`, Singles, **Cap 64**, **Mega Glalie**!). Win the **Rime Seal (Badge 10)**, **TM13 Ice Beam**, **TM100 Rock Climb** (from the ice-climbers, usable immediately with 10 badges!), the **Super Rod** (from the ice-fisher), and **Level Cap 64 → 68**!
+5. **Gym 10 — Lake Hall Surviving Glacier Shelf (`310–316`):** Solve the cracked-ice sliding & block-plugging puzzle and defeat **Warden Anja Sorrel** (`:FROZEN_LAKE`, Singles, **Cap 64**, **Mega Glalie**!). Win the **Rime Seal (Badge 10)**, **TM72 Avalanche**, **TM100 Rock Climb** (from the ice-climbers, usable immediately with 10 badges!), the **Super Rod** (from the ice-fisher), and **Level Cap 64 → 68**!
 6. **Thane's Seat Court (307):** Anja admits she read the ice-fracture warnings and signed Meridian's contract anyway. ⚑ **`:ch11_anja`**: *expose her* (`ACCORD+1 MERIDIAN-1`; costs Anja's Act V Consent and silently arms **Ruin Seed 6 `:RUIN_SEED_THAW`**!) / *let her confess* (preserves her Act V Consent!).
 7. **War Declared & Ebbmouth Strike Detour (`160, 167, 723`):** Rook slips incognito into Zenith to pull Spire logs via Calla Wren. Escort refugees south to Ebbmouth (`S130`); ⚑ **`:ch11_strike`**: *stand with Marisol* (`MARISOL+2 MERIDIAN-1`, tag battle) / *mediate* (`MARISOL-1 MERIDIAN+1`). Grab hidden **Slowbronite** inside **Ebbmouth Sea Grotto (723)**!
 8. **Side Thread (`:sq_doctors_cell`, Ch11–13):** Free Dr. Corvin Mott from a Directorate holding barge on Lake Sallow (`CORVIN_FREED` — essential for Corvin's Act V Consent and avoiding Ruin Seed 4!).

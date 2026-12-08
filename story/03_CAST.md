@@ -82,13 +82,13 @@ flowchart LR
 
 ### Juno Hale — `RIVAL_JUNO` / `LEADER_JUNO` (Gym 9 — Grass — Cap 60)
 - **Age 15.** Warm, freckled, frizzy auburn hair beneath a tilted wreath of **Ever-Bloom** blossoms from her Aunt Elin's Bride Tree (they never wilt), outgrown flower-girl dress with let-down hem, gardening gloves clipped to her sash, and a satchel of tiny-handwriting seed packets. Professor Larch's assistant at Tidewatch Station.
-- **Background:** Raised on Hale's Bramble berry farm by loving parents **Wenna & Coll Hale**; spent childhood summers in Verdance with **Uncle Rowan Ashby** and **Aunt Elin** (Fixed into the Bride Tree in AF 288). Adopts the starter weak to yours (*"Somebody should give the underdog a chance!"*).
+- **Background:** Raised on Hale's Bramble berry farm by loving parents **Wenna & Coll Hale**; spent childhood summers in Verdance with **Uncle Rowan Ashby** and **Aunt Elin** (Fixed into the Bride Tree in AF 288). Does **not** take a Sanctuary starter — brings her own **Lv 5 Bounsweet (`"Sweetpea"`)** from Uncle Rowan's greenhouse and challenges you to your friendly first 1v1 battle (`J0`).
 - **Arc Across Acts I–V:**
   - **Act I (Ch1–5):** Your sunny anchor on the road; shares Aunt Elin's story over Saltmere salt-caramel (Ch2); bonds with Kestrel through Thistledown's ghost chaos and breakwater arguments; fights beside you in Lumen's vault (Ch5).
   - **Act II (Ch6–9):** Travels with you and Rook; comforts Kestrel in Duneholt (Ch7); discovers Rowan's Zap-burn in Corvin's Mirefen ledger and challenges you to tearful **`J2` (Past-Cap Lv 51–53 vs. Cap 52)** in panic (Ch8); watches Rowan's mask shatter at Ironreach (Ch9B).
   - **Act III (`J3` — Gym 9, Verdance Heartgarden, Cap 60):** Steps up against Queen Maelis's Thornguard and Meridian; repels the **Loyal Three** beside **PC + Ogerpon** (who bonds with her as her quiet protector); claims the **Bloom Seal** seat (*"I didn't want this seat. I wanted him in it. Please don't go easy on me — I'll cry either way."*).
   - **Act IV–V (`J4` — Festival Round of 16, Lv 95):** Confident leader of the Greenward bloc; battles you with joyful tears (`Tsareena, Mega Gardevoir "Veil", Ogerpon` if trusted), and is the **first Warden to release her Plate** (*"Verdance has never had an autumn. I'd like to see one."*). In *Homecoming*, Aunt Elin wakes under Verdance's first autumn as Juno's wreath finally wilts.
-- **Gym 9 Locked 6-Mon Team (Cap 60):** `Starter-Evo (57)` · `Whimsicott (58)` · `Lilligant (58)` · `Shiinotic (59)` · `Roserade / Gardevoir "Veil" (59)` · **Ace: `Tsareena (60)`** *(grown from her Act I Bounsweet seed-pod!)*.
+- **Gym 9 Locked 6-Mon Team (Cap 60):** `Whimsicott (58)` · `Florges "Everbloom" (58)` · `Lilligant (59)` · `Shiinotic (59)` · `Roserade (59)` · **Ace: `Tsareena "Sweetpea" (60)`** *(grown from her Prologue Lv 5 Bounsweet — Juno never picks a starter!)*.
 
 ---
 

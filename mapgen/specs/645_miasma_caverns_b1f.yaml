@@ -67,7 +67,7 @@ events:
     commands:
     - {script: "if $game_switches[806]\n  pbMessage(_INTL(\"THE SPORE-CRYSTAL ALTAR — Deep heart of the Miasma Caverns. Its luminescent crystals hum gently beneath\
         \ Nadir.\"))\nelse\n  pbSEPlay(\"Mining reveal\", 80, 115) rescue nil\n  pfm_flash(190, 130, 255, 12, 150)\n  pbMessage(_INTL(\"Cradled inside the glowing\
-        \ purple crystal altar rest a pristine TM06 Toxic and a pulsing Toxic Orb!\"))\n  pbReceiveItem(:TM06)\n  pbReceiveItem(:TOXICORB)\n  $game_switches[806]\
+        \ purple crystal altar rest a pristine TM84 Poison Jab and a pulsing Toxic Orb!\"))\n  pbReceiveItem(:TM84)\n  pbReceiveItem(:TOXICORB)\n  $game_switches[806]\
         \ = true\nend"}
 - type: trainer
   name: Burglar Soot

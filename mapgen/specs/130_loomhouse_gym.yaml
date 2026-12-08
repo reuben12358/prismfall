@@ -427,9 +427,10 @@ events:
       - '\pf[TAMSIN,neutral]Tamsin: I don''t think they do that. ...Do they do that?'
       - '\pf[JUNO,happy]Juno: It did one note in Saltmere! Dorian asked it to do it again and it wouldn''t!'
       - '\pf[TAMSIN,deadpan]Tamsin: It''s a very sensible box.'
-      - script: pbReceiveItem(:TM89)
-      - '\pf[TAMSIN,neutral]Tamsin: That''s the Accord''s word that Pokémon up to level twenty-three will heed you. And the
-        Cutter will give you Cut now. He''ll say no first. Wait for the second answer.'
+      - script: pbReceiveItem(:TM101)
+      - '\pf[TAMSIN,neutral]Tamsin: Struggle Bug. Small threads still pull the loud ones down. That''s the Accord''s word
+        that Pokémon up to level forty will heed you. And the Cutter will give you Cut now. He''ll say no first. Wait for
+        the second answer.'
       - '\pf[TAMSIN,sad]Tamsin: \PN... could you come up to the loft? There''s something I should say to someone, and you''ve
         an honest sort of silence.'
       - tone:

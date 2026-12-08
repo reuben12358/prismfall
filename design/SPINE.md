@@ -313,7 +313,7 @@ objection to `/home/claude/fangame/design/SPINE_FEEDBACK.md` (append, don't over
 
 ## Main cast (names LOCKED)
 - **Kestrel Vane** — aggressive rival; child of the disgraced former Ghost Warden. Picks the starter with type advantage over the player's.
-- **Juno Hale** — friendly rival; picks the starter weak to the player's. Becomes Grass Warden in Act III (player battles her for Badge 9).
+- **Juno Hale** — friendly rival; does **not** pick a Sanctuary starter — brings her own Lv 5 Bounsweet (`"Sweetpea"`, later Tsareena) from Verdance's gardens for your first battle (`J0`), and becomes Grass Warden in Act III (player battles her for Badge 9).
 - **Aurelian Voss**, **Valen Corrigan**, **the Mourner** — see factions.
 - Starters: the player may choose **any Gen 1–9 starter** (Reborn-style).
 

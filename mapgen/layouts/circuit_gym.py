@@ -609,7 +609,7 @@ def build_193():
            P('ROOK', 'happy', "Is that a special edition? Chat wants one. Chat wants six."),
            P(juno, 'shocked', "It's never glowed before. It hummed in Saltmere. It did a chord in Briarwick—"),
            P('LARCH', 'neutral', "(very quietly, to nobody) Four."),
-           S('pbReceiveItem(:TM43)'), S('pbReceiveItem(:TM70)'),
+           S('pbReceiveItem(:TM57)'), S('pbReceiveItem(:TM70)'),
            P('ROOK', 'neutral', "Volt Switch: hit and run, very me. Flash, so you can see in the places I can't. And that badge means Pokémon up to level thirty-one'll heed you."),
            P('ROOK', 'happy', "You're coming to the gala, right? I have to stand next to the Chair and smile for ninety minutes. Come and stand next to me so I've got somebody to smile AT."),
            {'var': [STEP, 6]}, {'selfswitch': ['A', True]}]

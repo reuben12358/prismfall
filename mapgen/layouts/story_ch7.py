@@ -548,7 +548,7 @@ G6_WIN = [
     S('6.times { |i| pbSEPlay("Anim/HealBell", 70, 76 + i * 9); pbWait(0.24) }\npfm_glow(30, 60, 90, 16, 12)'),   # six notes; water in a channel
     N('Corvin', "Your case sings. I'd have that looked at."),
     N('Corvin', "Not by me. I'm busy."),
-    S('pbReceiveItem(:TM84)'),
+    S('pbReceiveItem(:TM06)'),
     N('Corvin', "Poison Jab. Close in, quick, and they go home feeling worse."),
     N('Corvin', "It's the bedside manner I was never taught. And that badge says Pokémon up to level fifty-six will heed you."),
     N('Corvin', "The ferrymen will teach yours Surf. Lake Sallow's that way."),

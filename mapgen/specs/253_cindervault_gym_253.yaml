@@ -64,7 +64,8 @@ events:
       - '\pf[BRANN,shocked,dots,Warden Brann]Brann: ...Your case sings. Huh.'
       - {wait: 30}
       - 'Brann: Don''t let Imelda take it apart.'
-      - {script: 'pbReceiveItem(:TM35)'}
+      - {script: 'pbReceiveItem(:TM61)'}
+      - 'Brann: Will-O-Wisp. Controlled ember — takes the edge off a hot-headed striker.'
       - 'Brann: The Quench Badge. Quench is the moment a blade decides what it''s going to be.'
       - 'Brann: Too slow, it''s soft. Too fast, it cracks.'
       - 'Brann: There''s a joke in there about Wardens.'

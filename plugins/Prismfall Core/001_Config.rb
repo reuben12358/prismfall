@@ -169,7 +169,8 @@ module Prismfall
   #-----------------------------------------------------------------------------
   RIVAL_SWAP_ENABLED   = true
   # Trainer types whose Gen 1 starter-line Pokémon are swapped at battle start.
-  RIVAL_TRAINER_TYPES  = [:RIVAL_KESTREL, :RIVAL_JUNO, :LEADER_JUNO]
+  # Juno does not pick a starter (she fights with her own Bounsweet -> Tsareena ace).
+  RIVAL_TRAINER_TYPES  = [:RIVAL_KESTREL]
   RIVAL_SOURCE_GEN     = 1       # PBS always writes the Gen 1 line
   DEFAULT_STARTER_GEN  = 1       # used if no starter was recorded/inferred
   DEFAULT_STARTER_SLOT = 0

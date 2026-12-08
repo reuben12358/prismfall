@@ -58,8 +58,8 @@ events:
         \ double: false)\n  pbMessage(_INTL(\"Juno: I'm crying. I said I would.\"))\n  pbMessage(_INTL(\"Juno: ...Take it. The Meadow Badge is yours.\"))\n  Prismfall.award_badge(pfm_gym(:LEADER_JUNO))\n\
         \  pbSEPlay(\"Anim/HealBell\", 95, 100)\n  pbMessage(_INTL(\"Nine clear notes ring out from your badge case. Light runs along its seams and doesn't fade —\
         \ it stays, softly, like a pilot light.\"))\n  pbMessage(_INTL(\"Juno: It's singing. Mine never sang. I wrote to Uncle Rowan after Briarwick about your case\
-        \ doing a chord — he wrote back: 'That one'll sing in every gym in the realm, Juno, mark me.'\"))\n  pbReceiveItem(:TM53)\n  pbMessage(_INTL(\"Juno: Energy\
-        \ Ball. It's the first move I ever taught anything. And that badge means Pokémon up to level fifty-one will listen to you — I checked twice!\"))\n  if $game_switches[347]\n\
+        \ doing a chord — he wrote back: 'That one'll sing in every gym in the realm, Juno, mark me.'\"))\n  pbReceiveItem(:TM19)\n  pbMessage(_INTL(\"Juno: Giga\
+        \ Drain. Take only what you need to keep growing. And that badge means Pokémon up to level sixty-four will listen to you — I checked twice!\"))\n  if $game_switches[347]\n\
         \    pbMessage(_INTL(\"Juno: ...And Bram told me you braided the Bride Bower's alternating arch too! Aunt Elin planted those five beds in twos and threes\
         \ every spring. Thank you — really.\"))\n  end\n  $game_variables[131] = 9 if $game_variables[131].to_i < 9\n  $game_self_switches[[293, @event_id, \"A\"\
         ]] = true\n  $game_map.need_refresh = true\nend"}
@@ -97,8 +97,8 @@ events:
       - 'Juno: I didn''t know what he meant.'
       - '\pf[JUNO,sad,,Warden Juno Hale]Juno: I still don''t.'
       - {script: pfm_fade_in(30)}
-      - {script: 'pbReceiveItem(:TM53)'}
-      - '\pf[JUNO,neutral,,Warden Juno Hale]Juno: Energy Ball. It''s the first move I ever taught anything.'
+      - {script: 'pbReceiveItem(:TM19)'}
+      - '\pf[JUNO,neutral,,Warden Juno Hale]Juno: Giga Drain. Take only what you need to keep growing.'
       - 'Juno: And that badge means Pokémon up to level sixty-four will listen to you.'
       - 'Juno: I checked. Twice. I''m very nervous about getting the numbers wrong.'
       - {script: '$game_variables[@@CH10_STEP] = 9 if $game_variables[@@CH10_STEP] < 9'}

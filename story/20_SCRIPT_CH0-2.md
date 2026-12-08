@@ -188,22 +188,24 @@ MOVE: Voss walks up the harbor ramp. Calla hesitates, then discreetly snaps a ph
 [portrait: LARCH, deadpan] Juno, breathe. Let \PN choose a partner before you explain photosynthesis.
 (PC inspects the Sanctuary table and selects their Starter Pokémon! `Prismfall.record_starter(...)`)
 SE: fanfare_starter
-[portrait: JUNO, happy] Aww, it already likes you! Wait—let me pick the one that's weak to yours!
-[name: Juno] Somebody should give the underdog a chance!
+[portrait: JUNO, happy] Aww, it already likes you! Oh, I don't need one from the table—I brought my own partner from Uncle Rowan's garden!
+[name: Juno] Meet Sweetpea! Come on, \PN—let's give your new partner its very first battle right here!
+BATTLE: RIVAL_JUNO (J0) | Field: :NONE | Singles 1v1 | Lv 5 (can_lose; full heal afterward)
+  Team: Bounsweet "Sweetpea" (5)
 (A shadow drops lightly from the wooden loft rafters. A lean sixteen-year-old in a too-big black coat lands with zero sound, unconsciously tapping two fingers over the center of his sternum.)
-[portrait: KESTREL, deadpan] Underdogs lose, Hale.
+[portrait: KESTREL, deadpan] Greenhouse spars don't count, Hale.
 [portrait: JUNO, angry] Kestrel! You've been sitting in the rafters for twenty minutes?!
-[portrait: KESTREL, smug] Better view. Better air.
+[portrait: KESTREL, smug] Better view. Better air. And while Larch was stalling, I trained five of my own up on the cliffs.
 (He walks past you, picks the Poké Ball holding the counter-starter, and weighs it once.)
 [portrait: KESTREL, neutral] Fair fights are for people with a safety net.
-[name: Kestrel] Step outside, ferry kid. Let's see if you can keep up.
+[name: Kestrel] Meet me outside when you think you can handle six at Level 20.
 ```
 
-### EV "Rival Battle K1 — Sanctuary Gate" (Autorun outside Tidewatch)
+### EV "Rival Battle K1 — Sanctuary Gate" (Autorun / Deferrable outside Tidewatch)
 ```
-[portrait: KESTREL, smug] One partner each. No whining if the type chart hurts.
-BATTLE: RIVAL_KESTREL (K1) | Field: :MEADOW | Singles | Lv 5–6
-  Team: Counter-Starter (5) · Starly (5, Quick Attack) [or Starter-only Lv 5 spar per engine]
+[portrait: KESTREL, smug] Fair warning, ferry kid — I brought a full team of six trained up to Level 20. Fight now, or train up in the grass first?
+BATTLE: RIVAL_KESTREL (K1) | Field: :NONE | Singles 6v6 | Lv 18–20 (Novae-1 style early skill check; can defer to train or can_lose)
+  Team: Corvisquire (18) · Mightyena (18) · Sandile (19) · Honedge (19) · Kirlia (20) · Counter-Starter Stage-1 (20)
 (After battle:)
 [portrait: KESTREL, angry] ...Tch. Beginner's luck.
 [portrait: KESTREL, neutral] You came in on the last ferry? Great.
@@ -531,8 +533,8 @@ SE: ghost_laugh_chime
 [portrait: JUNO, happy] Before we face Dorian's troupe, spar with me, \PN!
 [name: Juno] My little Bounsweet's been practicing all week—show us what Kaito taught you!
 
-BATTLE: RIVAL_JUNO (J1) | Field: :MEADOW | Singles | Lv 24–26
-  Team: Starter Mid-Evo (25) · Bounsweet (24) · Cottonee (24) · Petilil (25) · Roselia (25) · Ralts "Veil" (26)
+BATTLE: RIVAL_JUNO (J1) | Field: :MEADOW | Singles | Lv 23–25
+  Team: Cottonee (23) · Petilil (23) · Roselia (24) · Ace: Bounsweet "Sweetpea" (25)
 
 (After battle:)
 [portrait: JUNO, happy] Whew! You really did learn Kaito's stance!

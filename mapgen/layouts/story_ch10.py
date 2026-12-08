@@ -478,7 +478,7 @@ J3 = [
         N('Juno', "I didn't know what he meant."),
         P('JUNO', 'sad', "I still don't.", '', JE),
         S('pfm_fade_in(30)'),                                                        # like a pilot light, back to the room's light
-        S('pbReceiveItem(:TM53)'),
+        S('pbReceiveItem(:TM19)'),
         P('JUNO', 'neutral', "Energy Ball. It's the first move I ever taught anything.", '', JE),
         N('Juno', "And that badge means Pokémon up to level sixty-four will listen to you."),
         N('Juno', "I checked. Twice. I'm very nervous about getting the numbers wrong."),

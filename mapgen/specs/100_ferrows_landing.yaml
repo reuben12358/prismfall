@@ -843,24 +843,24 @@ events:
       - - '\pf[KESTREL,angry,anger,Kestrel K1]Kestrel: Say something! Gran does that.
           The staring. I hate the staring.'
       cancel: 3
-    - if: $player.party.count { |p| p && !p.egg? } < 6 && !pfm?(:k1_deferred)
-      then:
-      - '\pf[KESTREL,smug,,Kestrel K1]Kestrel: I brought a full team of six. Want
-        to fight right now, or do you need time in the grass first?'
-      - choices:
-        - Let's battle now!
-        - Wait — let me catch a full team of six first.
-        branches:
-        - - '\pf[KESTREL,smug,,Kestrel K1]Kestrel: Suit yourself. Don''t cry about
-            the numbers.'
-        - - '\pf[KESTREL,neutral,,Kestrel K1]Kestrel: Smart. There''s wild Pokémon
-            north up the lane. Come talk to me when you''ve got six.'
-          - script: pfm_set(:k1_deferred)
-          - selfswitch:
-            - A
-            - true
-          - exit: true
-        cancel: 0
+    - '\pf[KESTREL,smug,,Kestrel K1]Kestrel: Fair warning, ferry kid — I brought a
+      full team of six trained up to Level 20. Want to fight right now, or do you
+      need time in the grass first?'
+    - choices:
+      - Let's battle now! (Lv 20 — 6v6)
+      - Wait — let me catch and train a full team of six first.
+      branches:
+      - - '\pf[KESTREL,smug,,Kestrel K1]Kestrel: Suit yourself. Don''t cry about
+          the level gap.'
+      - - '\pf[KESTREL,neutral,,Kestrel K1]Kestrel: Smart. There''s wild Pokémon
+          north up the lane and around the cliffs. Come talk to me when you''ve
+          got six ready.'
+        - script: pfm_set(:k1_deferred)
+        - selfswitch:
+          - A
+          - true
+        - exit: true
+      cancel: 2
     - if: 'Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 1, can_lose: true)'
       then:
       - '\pf[KESTREL,shocked,shock,Kestrel K1]Kestrel: ...With the type disadvantage.'

@@ -36,3 +36,15 @@ Price = 4000
 SellPrice = 2000
 Flags = Fling_10
 Description = A seed grown in a Meridian lab. When held, it reacts to artificial or corrupted fields. Single use.
+#-------------------------------
+[TM101]
+Name = TM101
+NamePlural = TM101s
+Pocket = 4
+Price = 2000
+BPPrice = 24
+FieldUse = TR
+Flags = Fling_50
+Move = STRUGGLEBUG
+Description = While resisting, the user attacks the opposing Pokémon. This lowers the Sp. Atk stats of those hit.
+#-------------------------------

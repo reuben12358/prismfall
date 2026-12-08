@@ -830,7 +830,7 @@ ANJA_WIN = [
     S('10.times { |i| pbSEPlay("Anim/HealBell", 65, 60 + i * 6); pbWait(0.2) }\npfm_flash(200, 230, 255, 10, 80)'),   # ten notes
     N('Anja', "My family's line is a hundred fathoms of rope with a knot in it for every name the lake's ever learned."),
     N('Anja', "You're the newest knot."),
-    S('pbReceiveItem(:TM13)'),
+    S('pbReceiveItem(:TM72)'),
     N('Anja', "One more thing, and I'll say it to you like I say it to the children."),
     N('Anja', "When the lake breathes, you run. You don't look. You don't help. You run, to the towers, and you help from there."),
     MV(ANJA_W, ['turn_left', 'wait 30']),                                       # quietly, not to the PC

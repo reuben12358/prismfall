@@ -67,7 +67,8 @@ events:
           pfm_flash(200, 230, 255, 10, 80)'}
       - 'Anja: My family''s line is a hundred fathoms of rope with a knot in it for every name the lake''s ever learned.'
       - 'Anja: You''re the newest knot.'
-      - {script: 'pbReceiveItem(:TM13)'}
+      - {script: 'pbReceiveItem(:TM72)'}
+      - 'Anja: Avalanche. Wait out the blow, then bring the whole shelf down.'
       - 'Anja: One more thing, and I''ll say it to you like I say it to the children.'
       - 'Anja: When the lake breathes, you run. You don''t look. You don''t help. You run, to the towers, and you help from there.'
       - move:

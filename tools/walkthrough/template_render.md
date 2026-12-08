@@ -200,9 +200,9 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 1. **Ferrow's Landing (100).** Wenna Hale gives you a **Bramble Tart** at her quay stall; Fisherman Odo hands you the **Old Rod** at the pier end. Quest log: find Professor Imelda Larch at Tidewatch Station.
 2. **Tidewatch Station (103).** Larch reads Mum's Letter, pours kelp tea, and introduces **Juno Hale**.
-3. **Choose your starter (Lv 5):** pick **any Gen 1–9 starter** (Grass / Fire / Water) in the Wayfarer Sanctuary and receive the **Pokédex** (`S103`). Juno picks the starter weak to yours; **Kestrel Vane** drops out of the hayloft and claims the one strong against yours.
+3. **Choose your starter (Lv 5) & J0 — First Battle vs. Juno (`RIVAL_JUNO` v0):** pick **any Gen 1–9 starter** (Grass / Fire / Water) in the Wayfarer Sanctuary and receive the **Pokédex** (`S103`). **Juno does NOT pick a starter** — she introduces her own **Lv 5 Bounsweet ("Sweetpea")** from Uncle Rowan's Verdance garden and challenges you to a friendly 1v1 first battle (`can_lose: true`, full heal afterward). Then **Kestrel Vane** drops out of the hayloft, claims the counter-type starter to complete the 6-Pokémon squad he trained on the cliffs, and dares you to meet him outside.
 4. **K1 outside Tidewatch Station** (`can_lose: true`, `S104`).
-   > **CRITICAL SECRET ROUTE TIP (Kestrel K5 Secret Dual-Timeline Gauntlet & Sole Life Orb):** In the live 2026-12-08 build, **K1 is a full 6-Pokémon team** (`Rookidee 4, Ralts 4, Poochyena 4, Wingull 4, Skwovet 4, Starter 5`). Entering **and winning K1 with a full party of 6 Pokémon** (capture 5 wild Pokémon on Ferrymen's Mile first if the trigger allows backtracking, or whenever K1 fires with 6 vs 6) captures the K1 6v6 Snapshot (`SW_K1_WON_6V6 = 481`). Combined with **winning every Kestrel fight K1–K4** and **maximising Kestrel's Bond (`≥ 6`) by Chapter 12**, this unlocks the secret **Dual-Timeline K5 Gauntlet ("The Blades That Remember")**, the **sole Life Orb in the entire game**, and the true best ending **`END_GOLDEN_DAWN`**!
+   > **CRITICAL SECRET ROUTE TIP (Novae-1 Style Lv 20 Skill Check → Kestrel K5 Secret Dual-Timeline Gauntlet & Sole Life Orb):** **K1 is a full 6-Pokémon Level 18–20 team** (`Corvisquire 18, Mightyena 18, Sandile 19, Honedge 19, Kirlia 20, Counter-Starter Stage-1 20` — modeled on Novae Fight 1 in Rejuvenation!). Kestrel explicitly warns you and lets you defer freely (`"Wait — let me catch and train a full team of six first."`) so you can explore, catch 6 Pokémon, and train up to **Cap 20** before fighting him — or take the scripted loss cleanly (`can_lose: true`) if you rush in at Lv 5. Entering **and winning K1 6v6 at Cap 20** captures the K1 6v6 Snapshot (`SW_K1_WON_6V6 = 481`). Combined with **winning every Kestrel fight K1–K4** and **maximising Kestrel's Bond (`≥ 6`) by Chapter 12**, this unlocks the secret **Dual-Timeline K5 Gauntlet ("The Blades That Remember")**, the **sole Life Orb in the entire game**, and the true best ending **`END_GOLDEN_DAWN`**!
 
 5. Back inside Tidewatch, **Rowan Ashby** (Juno's uncle, Verdance's Grass Warden) tends a sickly Phantump from the Glasswood and gifts a **Miracle Seed** (103).
 6. **Juno's errand ("Biscuit"):** Wenna's Skwovet has bolted toward the old Pruett orchard. Juno joins your side.
@@ -211,7 +211,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 9. Exit the Veil for Larch's comedy scene **"Lecture One"** and receive **Field Notes** (`S105`, `JUNO+1`). *Optional:* **Ferrow Lighthouse (105/106)** unlocks — Hesper Vane drops her lamp-rag on seeing you.
 10. **Cliffwatch Steps — Kaito's Debut:** Meridian Lattice surveyors clamp a violet-humming **Synchro-Collar** on a distressed Machoke. Warden **Kaito Ren** steps out of the sea-mist with his black-belted **Sawk** and orders the iron off.
 11. **Accord Proving Ring (111, Gym 1).** Talk to the courtyard apprentices (they drop the first Marrowgate foreshadowing: Riolu flinches at clanging iron latches; Sawk guards Kaito's door at dusk). Kestrel storms out wearing the **Promise Seal**, warns you that Sawk doesn't drop on one hit, and heads west toward Saltmere.
-12. **Gym 1 — Warden Kaito Ren (`:COLOSSEUM`, Singles, Cap 20):** Kaito performs his signature **5-Ball Veteran-Swap** (recalling Machamp, Conkeldurr, Hawlucha, Mienshao and Breloom for five Dojo rookies while veteran Sturdy **Sawk Lv 20** stays on the chalk). Win for the **Promise Seal (Badge 1)**, **TM31 Brick Break / Dojo reward**, and **Level Cap 20 → 30**! Your Badge Case emits its first resonant glass note.
+12. **Gym 1 — Warden Kaito Ren (`:COLOSSEUM`, Singles, Cap 20):** Kaito performs his signature **5-Ball Veteran-Swap** (recalling Machamp, Conkeldurr, Hawlucha, Mienshao and Breloom for five Dojo rookies while veteran Sturdy **Sawk Lv 20** stays on the chalk). Win for the **Promise Seal (Badge 1)**, **TM08 Bulk Up**, and **Level Cap 20 → 30**! *(TM31 Brick Break is earned later at Act III's Ironreach Pit.)* Your Badge Case emits its first resonant glass note.
 13. **Riolu Reads Silence:** Kaito's Riolu presses a paw against your sternum scar and whines in hushed astonishment — it has never read an Aura like total silence. Kaito asks why you fight, tells you he is transferring south to Nadir's Ironreach Pit before summer, and sends you west along the Strand Road to **Saltmere**.
 14. Return Biscuit to Wenna at **Hale Farmhouse (523)** (**Oran Berry ×3**) and sleep in Juno's bed. End-of-chapter cutscene: **Larch's journal** (`V102 = 2`).
 
@@ -303,25 +303,38 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 ### Key battles
 
-**K1 — Kestrel Vane, outside Tidewatch Station** (`RIVAL_KESTREL` v10–12; `can_lose: true`, no field; **enter & win 6v6 to arm the Secret K5 Gauntlet!**)
+**J0 — Juno Hale, Wayfarer Sanctuary** (`RIVAL_JUNO` v0; `can_lose: true`, no field — friendly Lv 5 first battle with her own ace pre-evo, **no starter pick**!)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Rookidee | 4 | — | (slot 0) | Peck, Leer |
-| Ralts | 4 | — | (slot 0) | Growl, Disarming Voice |
-| Poochyena | 4 | — | (slot 0) | Tackle, Howl |
-| Wingull | 4 | — | (slot 0) | Growl, Water Gun |
-| Skwovet | 4 | — | (slot 0) | Tackle, Tail Whip |
-| **Starter**† | 5 | — | (slot 0) | (regenerated for the swapped species) |
+| Bounsweet "Sweetpea" | 5 | — | Leaf Guard | Covet, Draining Kiss, Play Nice, Synthesis |
 
-*Bag: Potion; IV 10/12.*
+*IV 10.*
 
-- **Hard:** Starly 5, Starter 5 @Oran Berry
-- **Casual:** Starter 3
+- **Hard:** Bounsweet 5 @Oran Berry
+- **Casual:** Bounsweet 5
+
+*Tip:* Your Lv 5 starter vs. Juno's Lv 5 **Bounsweet ("Sweetpea")**. Win or lose, Juno heals you back to full right before Kestrel drops from the hayloft.
+
+**K1 — Kestrel Vane, outside Tidewatch Station** (`RIVAL_KESTREL` v10–12; `can_lose: true`, no field; **Novae-1 style Lv 20 6v6 check — enter & win 6v6 to arm the Secret K5 Gauntlet!**)
+
+| Pokémon | Lv | Item | Ability | Moves |
+|---|---|---|---|---|
+| Corvisquire | 18 | Oran Berry | Keen Eye | Pluck, Hone Claws, Fury Attack, Scary Face |
+| Mightyena | 18 | Oran Berry | Intimidate | Bite, Swagger, Sand Attack, Howl |
+| Sandile | 19 | Oran Berry | Moxie | Bite, Sand Tomb, Assurance, Swagger |
+| Honedge | 19 | Oran Berry | No Guard | Shadow Sneak, Aerial Ace, Fury Cutter, Metal Sound |
+| Kirlia | 20 | Oran Berry | Trace | Confusion, Disarming Voice, Calm Mind, Magical Leaf |
+| **Starter**† | 20 | Sitrus Berry | (slot 0) | (regenerated for the swapped species) |
+
+*Bag: Super Potion; IV 14/15/16/18.*
+
+- **Hard:** Corvisquire 19 @Sitrus Berry, Mightyena 19 @Black Glasses, Sandile 19 @Eviolite, Honedge 20 @Eviolite, Kirlia 20 @Sitrus Berry, Starter 20 @Sitrus Berry
+- **Casual:** Rookidee 16, Poochyena 16, Sandile 16, Honedge 17, Ralts 17, Starter 18 @Oran Berry
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
-*Tip:* Kestrel fields a full 6-Pokémon rookie roster with his starter at Lv 5 and five Lv 4 teammates (`Rookidee, Ralts, Poochyena, Wingull, Skwovet`). Bring a full party of 6 if you want to lock in the **K1 6v6 Snapshot (`SW_K1_WON_6V6`)** for Chapter 12's Secret Dual-Timeline K5 Gauntlet!
+*Tip:* Kestrel fields a serious **Level 18–20 team of six** (`Corvisquire, Mightyena, Sandile, Honedge, Kirlia` + Stage-1 Counter-Starter Lv 20). Tell him to wait, catch and train a full party of 6 up to **Cap 20**, and return to lock in the **K1 6v6 Snapshot (`SW_K1_WON_6V6`)** for Chapter 12's Secret Dual-Timeline K5 Gauntlet!
 
 **Gym 1 — Warden Kaito Ren** (Fighting, `:COLOSSEUM`, Singles, **Cap 20**, Map 111)
 
@@ -391,7 +404,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 7. **Sunset on the Breakwater (146):** Salt-caramel with Juno as she shares Aunt Elin's story. ⚑ **`:ch3_juno_talk`**: *tell her the scan said NULL* (`JUNO+2`; she keeps it secret forever) / *deflect* (`JUNO-1`) / *say nothing*.
 8. **The Hijacked Pageant (Lantern Theatre 145, `S108`):** The Mourner's Trevenant slices the Accord banner; Thistle drops the velvet curtain safely between cast and crowd; fight a **Double Battle vs two Hollow Grunts** (`:GRAND_STAGE`).
 9. **Backstage (145):** Meet **Vesper Lindqvist** (*optional double spar vs Vesper & Lyra*, starting the 8-kingdom **Eevee Octave**, `CR_OCTAVE`, `S190`). In Dorian's dressing room, receive **Gilded King Prologue**. Outside in the alley, **Kestrel** hears a voice he recognises in the Mourner's Chimecho-doubled speech and bolts north (`V114 = 1`).
-10. **Gym 2 — Pell Playhouse (150 → 154):** Walk up the aisle past three Playhouse performers, pull the curtain rope, and face **Warden Dorian Pell** (`:GRAND_STAGE`, Singles, **Cap 30**, 6-mon with **Meloetta**!). Win for the **Spotlight Seal / Footlight Badge (Badge 2)**, **TM42 Facade**, and **Level Cap 30 → 35**! The Badge Case chimes a **two-note harmonic interval** — unsettling Dorian (*"Under the Blank Plate, nothing is supposed to do ANYTHING."*).
+10. **Gym 2 — Pell Playhouse (150 → 154):** Walk up the aisle past three Playhouse performers, pull the curtain rope, and face **Warden Dorian Pell** (`:GRAND_STAGE`, Singles, **Cap 30**, 6-mon with **Meloetta**!). Win for the **Spotlight Seal / Footlight Badge (Badge 2)**, **TM10 Work Up**, and **Level Cap 30 → 35**! The Badge Case chimes a **two-note harmonic interval** — unsettling Dorian (*"Under the Blank Plate, nothing is supposed to do ANYTHING."*).
 11. **Playhouse Lobby ("Tree #3"):** Comedy scene as Dorian casts and cuts a little brown **Eevee ("Understudy", Lv 10)**, then gifts it to you.
 12. **Next morning (Saltmere North Gate):** Dorian tears Queen Maelis's proclamation cleanly in half. North Gate opens onto the Grey Saltings (`V102 = 3`).
 
@@ -465,7 +478,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** none on the map
 - **Hidden items:** Stardust (23,61)
 
-- **Gifts:** Saltmere Salt (Sella, 144) · Soothe Bell (*Hound Number Three*) · ₽1,500 (*The Inspector's Text*) · Oran Berry ×2 (J1) · TM42 Facade & Eevee "Understudy" (Dorian).
+- **Gifts:** Saltmere Salt (Sella, 144) · Soothe Bell (*Hound Number Three*) · ₽1,500 (*The Inspector's Text*) · Oran Berry ×2 (J1) · TM10 Work Up & Eevee "Understudy" (Dorian).
 
 #### Pell Playhouse — Lobby (150) and Auditorium (154): Gym 2
 
@@ -481,17 +494,15 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Cottonee | 23 | Oran Berry | Prankster | Fairy Wind, Mega Drain, Grassy Terrain, Stun Spore |
-| Petilil | 23 | Oran Berry | Own Tempo | Mega Drain, Growth, Aromatherapy, Stun Spore |
-| Bounsweet "Sweetpea" | 23 | Oran Berry | Leaf Guard | Razor Leaf, Rapid Spin, Play Nice, Splash |
-| **Starter**† | 25 | Oran Berry | (slot 0) | (regenerated for the swapped species) |
+| Cottonee | 23 | Oran Berry | Prankster | Mega Drain, Fairy Wind, Stun Spore, Protect |
+| Petilil | 23 | Oran Berry | Own Tempo | Magical Leaf, Sleep Powder, Growth, Synthesis |
+| Roselia | 24 | Oran Berry | Natural Cure | Mega Drain, Poison Sting, Magical Leaf, Leech Seed |
+| Bounsweet "Sweetpea" | 25 | Sitrus Berry | Oblivious | Razor Leaf, Magical Leaf, Rapid Spin, Synthesis |
 
-*Bag: Potion; IV 12.*
+*Bag: Super Potion; IV 14/15/18.*
 
-- **Hard:** Cottonee 23 @Oran Berry, Petilil 23 @Oran Berry, Bounsweet 23 @Eviolite, Fidough 23 @Oran Berry, Starter 25 @Oran Berry
-- **Casual:** Bounsweet 21 @Oran Berry, Starter 23 @Oran Berry
-
-† The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
+- **Hard:** Cottonee 23 @Eviolite, Petilil 23 @Sitrus Berry, Fidough 23 @Sitrus Berry, Roselia 24 @Eviolite, Bounsweet 25 @Eviolite
+- **Casual:** Roselia 21, Bounsweet 23 @Oran Berry
 
 *Field note:* `:MEADOW` boosts Grass & Bug ×1.2 and her Grassy Terrain pushes toward Flower Garden. *Tip:* Her starter is weak to yours; Fire, Flying, Poison or Bug answers her whole opening trio cleanly.
 
@@ -596,7 +607,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 5. **Gossamer Wood (524, `:SILKWOOD`).** Twins Mo & Jo warn you Briarwick's Warden fights in doubles. **Woodward's Hut (526):** Potion ×3 and a free bed. The Bleed Veil east requires Cut.
 6. **Briarwick (120).** Meet **Tamsin Loom** hurrying toward the Meridian pylon, Guildmistress Hett (locked guild ledger), and moth-keeper Alder Finch. At the Loyal Three shrine, an unnamed barefoot woman (Celestine in disguise) sings *"...but who was the thief, when the story was told?"*
 7. **Night at the Pylon:** **Pallbearer Thistle** (`HOLLOW_THISTLE`, first Hollow Admin battle, `:SILKWOOD`, can't flee). She drops a **Bark Mask** (`S106`).
-8. **Gym 3 — Loomhouse Canopy (130/131):** Tamsin's comedy scene **"The Apology Spiral"** in the lobby, web trampoline puzzle in the Canopy, then **Warden Tamsin Loom** (`:SILKWOOD`, **Double Battle**, **Cap 35**). Win for the **Loom Seal / Weft Badge (Badge 3)**, **TM89 U-turn**, and **Level Cap 35 → 40**! The Badge Case plays a three-note chord.
+8. **Gym 3 — Loomhouse Canopy (130/131):** Tamsin's comedy scene **"The Apology Spiral"** in the lobby, web trampoline puzzle in the Canopy, then **Warden Tamsin Loom** (`:SILKWOOD`, **Double Battle**, **Cap 35**). Win for the **Loom Seal / Weft Badge (Badge 3)**, **TM101 Struggle Bug**, and **Level Cap 35 → 40**! The Badge Case plays a three-note chord.
 9. **Tamsin's Confession** in the loft: Briarwick faced bankruptcy; she signed Meridian's wire contract for ₽400,000. ⚑ **`:ch2_tamsin`**: *help her confess* (`ACCORD+1`; guild renegotiates a smaller pylon) / *expose her* (`HOLLOW+1 ACCORD+1 MERIDIAN-1`; contract torn up) / *keep her secret* (`MERIDIAN+1`; pylon finishes, costs Tamsin's Act V Consent and arms part of `:RUIN_SEED_BRIARWICK`). Receive **Mother Loom's Shuttle**.
 10. **Cutter's House (125):** Receive **HM01 Cut** (usable immediately with 3 badges!).
 11. *Optional:* **Upper Lofts (132, 134)** behind Tamsin's ledge (spools, brass Meridian wire, Granny's Knot).
@@ -833,16 +844,17 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Joltik | 33 | Oran Berry | Compound Eyes | Electroweb, Absorb, String Shot, Fury Cutter |
-| Surskit | 33 | Oran Berry | Swift Swim | Rain Dance, Water Gun, Struggle Bug, Quick Attack |
-| Dwebble | 34 | Oran Berry | Sturdy | Smack Down, Rock Tomb, Bug Bite, Fury Cutter |
+| Masquerain | 33 | Sitrus Berry | Intimidate | Air Cutter, Struggle Bug, Bubble Beam, Quiver Dance |
+| Araquanid | 33 | Mystic Water | Water Bubble | Liquidation, Bug Bite, Bite, Aqua Ring |
+| Crustle | 34 | Hard Stone | Sturdy | Rock Slide, X-Scissor, Stealth Rock, Protect |
 | Ribombee | 34 | Sitrus Berry | Shield Dust | Pollen Puff, Dazzling Gleam, Stun Spore, Calm Mind |
-| Swadloon "Bobbin" | 35 | Telluric Seed | Overcoat | Razor Leaf, Bug Bite, Struggle Bug, Protect |
+| Lokix | 34 | Silver Powder | Swarm | Lunge, Assurance, Low Kick, U-turn |
+| Leavanny "Bobbin" | 35 | Telluric Seed | Chlorophyll | Seed Bomb, X-Scissor, Swords Dance, Protect |
 
-*Bag: Super Potion; IV 12/20.*
+*Bag: Super Potion, Super Potion; IV 16/18/20.*
 
-- **Hard:** Joltik 30 @Focus Sash, Surskit 31 @Damp Rock, Vivillon 34 @Silver Powder, Dwebble 32 @Sitrus Berry, Swadloon 35 @Eviolite, Ribombee 35 @Sitrus Berry
-- **Casual:** Joltik 27 @Oran Berry, Surskit 28 @Oran Berry, Swadloon 32 @Oran Berry
+- **Hard:** Masquerain 33 @Focus Sash, Araquanid 34 @Sitrus Berry, Crustle 34 @Sitrus Berry, Lokix 34 @Silver Powder, Ribombee 35 @Sitrus Berry, Leavanny 35 @Telluric Seed
+- **Casual:** Masquerain 30, Crustle 31, Ribombee 31, Leavanny 32 @Oran Berry
 
 *Field note:* `:SILKWOOD` boosts Bug ×1.5, Grass ×1.2 and Fire ×1.2; Electroweb is ×1.5 and never misses, and Surskit's **Rain Dance** makes Electric attacks ride the wet silk for extra punch. Three Fire moves burn Silkwood into Wildfire (which rain douses).
 *Tip:* Focus down **Joltik** first before it spams sure-hit Electroweb, and watch **Dwebble**'s Rock moves against Fire/Flying partners. **Ribombee** adds fast Fairy/Bug pressure alongside **Swadloon "Bobbin"** (`@Telluric Seed`). Rock and Fire spread moves (`Rock Slide`, `Flame Burst`, `Heat Wave`, `Incinerate`) clean house.
@@ -1150,16 +1162,17 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Pelipper | 38 | Oran Berry | Keen Eye | Water Gun, Wing Attack, Supersonic, Protect |
-| Chinchou | 38 | Oran Berry | Volt Absorb | Water Gun, Spark, Confuse Ray, Supersonic |
-| Buizel | 39 | Oran Berry | Swift Swim | Water Pulse, Bite, Quick Attack, Swift |
-| Floatzel | 39 | Sitrus Berry | Swift Swim | Aqua Jet, Liquidation, Ice Punch, Crunch |
-| Gyarados "Lucky" | 40 | Oran Berry | Intimidate | Whirlpool, Brine, Twister, Bite |
+| Pelipper | 38 | Damp Rock | Drizzle | Water Pulse, Air Slash, Roost, Tailwind |
+| Lanturn | 38 | Sitrus Berry | Volt Absorb | Water Pulse, Discharge, Confuse Ray, Stockpile |
+| Gastrodon | 39 | Leftovers | Storm Drain | Muddy Water, Earth Power, Recover, Yawn |
+| Floatzel | 39 | Mystic Water | Swift Swim | Aqua Jet, Liquidation, Ice Punch, Crunch |
+| Crawdaunt | 39 | Sitrus Berry | Adaptability | Liquidation, Knock Off, Aqua Jet, Swords Dance |
+| Gyarados "Lucky" | 40 | Elemental Seed | Intimidate | Waterfall, Crunch, Ice Fang, Dragon Dance |
 
-*Bag: Super Potion; IV 12/22.*
+*Bag: Super Potion, Super Potion; IV 18/20/22.*
 
-- **Hard:** Pelipper 36 @Sitrus Berry, Lanturn 37 @Sitrus Berry, Dewpider 38 @Oran Berry, Floatzel 37 @Oran Berry, Gyarados 40 @Sitrus Berry, Araquanid 39 @Mystic Water
-- **Casual:** Pelipper 33 @Oran Berry, Buizel 34 @Oran Berry, Gyarados 37 @Oran Berry
+- **Hard:** Pelipper 38 @Damp Rock, Lanturn 39 @Leftovers, Gastrodon 39 @Sitrus Berry, Floatzel 39 @Mystic Water, Crawdaunt 40 @Focus Sash, Gyarados 40 @Elemental Seed
+- **Casual:** Pelipper 35, Lanturn 35, Floatzel 36, Gyarados 37 @Sitrus Berry
 
 *Field note:* `:WATER_SURFACE` boosts Water ×1.5, boosts Electric ×1.5 against **grounded** targets (Pelipper and Gyarados are airborne, dodging the field bonus, while Chinchou's Volt Absorb heals off Electric!), halves Fire (×0.5), and makes Ground moves and entry hazards fail.
 *Tip:* Grass types (`Lilligant`, `Roserade`, `Gogoat`, `Eldegoss`, Grass starters) hit every water threat cleanly; pack Rock or Electric coverage for Pelipper and **Ace Gyarados (Lv 40, Intimidate)** (careful of `Whirlpool` trapping on Water Surface!).
@@ -1407,7 +1420,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 2. **Lowlight Noodle Counter Safe House (181, "Off Camera"):** Comedy scene as Rook drops his livestreamer persona completely, admitting he can't bear turning the camera back on while his Rotom is hurt.
 3. **Voltaic Sluiceworks (584/585, `:SCRAPYARD`):** Navigate the water-and-current puzzle (DUNGEON_PUZZLES 5/10) to restore clean voltage and heal Rook's Rotom (`V126 → 3`).
 4. **Shattered Lowlight ("Sanitation Order"):** Sabine Kroll's Directorate Enforcers move to dismantle the Lowlight memorial shrine. Fight a tag clash alongside Rook/Juno against the Directorate squad (`V126 → 4`).
-5. **Gym 5 — Lumen Circuit Gym (190–193, `:NEON_GRID` emergency half-light):** Solve the conduit-routing puzzles across Switchroom (190), Breadboard Hall (191) and Live Wire Hall (192) to reach The Core (193), where the Zap Plate's cradle stands cold and empty. Beat **Warden Rook Calder** (Cap 44) for the **Volt Seal / Arclight Badge (Badge 5)**, **TM43 Volt Switch**, **TM70 Flash** (usable immediately with 5 badges!), and **Level Cap 44 → 48**!
+5. **Gym 5 — Lumen Circuit Gym (190–193, `:NEON_GRID` emergency half-light):** Solve the conduit-routing puzzles across Switchroom (190), Breadboard Hall (191) and Live Wire Hall (192) to reach The Core (193), where the Zap Plate's cradle stands cold and empty. Beat **Warden Rook Calder** (Cap 44) for the **Volt Seal / Arclight Badge (Badge 5)**, **TM57 Charge Beam**, **TM70 Flash** (usable immediately with 5 badges!), and **Level Cap 44 → 48**!
 6. **Rooftop Lookout (182, `CB_ROOK_TAMSIN_2`):** Quiet farewell: Tamsin returns to Briarwick ready to face her village; Rook pulls on a plain hooded jacket and joins **PC + Juno** for the road north onto the Meridian Mainline (`V102 = 7`).
 
 ### Areas
@@ -1458,16 +1471,17 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Luxio | 42 | Magnet | Intimidate | Spark, Bite, Charge, Roar |
-| Electabuzz | 42 | Synthetic Seed | Static | Shock Wave, Low Sweep, Quick Attack, Charge |
-| Toxtricity | 43 | Oran Berry | Punk Rock | Shock Wave, Venoshock, Eerie Impulse, Charge |
+| Luxray | 42 | Magnet | Intimidate | Wild Charge, Crunch, Ice Fang, Volt Switch |
+| Heliolisk | 42 | Sitrus Berry | Dry Skin | Thunderbolt, Hyper Voice, Grass Knot, Volt Switch |
+| Electabuzz | 42 | Synthetic Seed | Static | Thunder Punch, Low Sweep, Ice Punch, Quick Attack |
+| Toxtricity | 43 | Throat Spray | Punk Rock | Thunderbolt, Sludge Bomb, Hyper Voice, Venoshock |
 | Pawmot | 43 | Sitrus Berry | Volt Absorb | Thunder Punch, Close Combat, Ice Punch, Fake Out |
-| Rotom (Wash Rotom) "Camera" | 44 | Sitrus Berry | Levitate | Shock Wave, Hex, Hydro Pump, Thunder Wave |
+| Rotom (Wash Rotom) "Camera" | 44 | Sitrus Berry | Levitate | Thunderbolt, Hex, Hydro Pump, Thunder Wave |
 
-*Bag: Super Potion, Super Potion; IV 18/22.*
+*Bag: Hyper Potion, Hyper Potion; IV 18/20/22.*
 
-- **Hard:** Luxio 43 @Sitrus Berry, Electabuzz 43 @Synthetic Seed, Heliolisk 43 @Sitrus Berry, Toxtricity 44 @Throat Spray, Rotom (Wash Rotom) 44 @Sitrus Berry, Pawmot 44 @Focus Sash
-- **Casual:** Luxio 39 @Magnet, Toxtricity 40 @Oran Berry, Rotom (Wash Rotom) 41 @Sitrus Berry
+- **Hard:** Luxray 43 @Sitrus Berry, Electabuzz 43 @Synthetic Seed, Heliolisk 43 @Expert Belt, Toxtricity 44 @Throat Spray, Pawmot 44 @Focus Sash, Rotom (Wash Rotom) 44 @Leftovers
+- **Casual:** Luxray 39 @Magnet, Toxtricity 40, Rotom (Wash Rotom) 41 @Sitrus Berry
 
 *Field note:* `:NEON_GRID` boosts Electric ×1.5 and Steel ×1.2, turns conductive moves (`Flash Cannon`, `Surf`, `Muddy Water`) into dual Electric hits, and prevents sleep. **Ground moves short out the grid** into blackout (while `Charge` reboots it).
 *Tip:* Ground types (`Excadrill`, `Krokorok`, `Dugtrio`, `Quagsire`, `Gastrodon`, `Swampert`/`Torterra`) dismantle Luxio, Electabuzz, Toxtricity and Pawmot — just bring a Grass, Dark or Ghost answer for **Ace Rotom "Camera" (Lv 44, Levitate)** so its immunity to Ground and `Hydro Pump`/`Hex` coverage don't reverse-sweep you!
@@ -1502,7 +1516,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Engineer Kirch**: Chinchou 36, Flaaffy 36, Joltik 38 *(map 192)*
 - **Rocker Amp**: Toxel 36, Pichu 36, Electrike 38 *(map 192)*
 - **Engineer Tesla**: Magnemite 38, Luxio 38, Wattrel 39 *(map 192)*
-- **Badge / Seal:** **Volt Seal / Arclight Badge (Badge 5)**. **TM43 Volt Switch** and **TM70 Flash**.
+- **Badge / Seal:** **Volt Seal / Arclight Badge (Badge 5)**. **TM57 Charge Beam** and **TM70 Flash**.
 - **Level cap after:** **48**.
 - **Field move unlocked:** **Flash (TM70)**, usable immediately with 5 badges!
 
@@ -1671,17 +1685,17 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Hippopotas | 46 | Smooth Rock | Sand Stream | Sand Tomb, Bite, Yawn, Stealth Rock |
-| Dugtrio | 46 | Focus Sash | Sand Veil | Dig, Sucker Punch, Rock Slide, Bulldoze |
-| Sandaconda | 46 | Telluric Seed | Sand Spit | Bulldoze, Brutal Swing, Glare, Rock Tomb |
-| Krokorok | 47 | Eviolite | Moxie | Crunch, Dig, Sand Tomb, Fire Fang |
+| Hippowdon | 46 | Smooth Rock | Sand Stream | Earthquake, Crunch, Yawn, Stealth Rock |
+| Dugtrio | 46 | Focus Sash | Sand Veil | Earthquake, Sucker Punch, Rock Slide, Bulldoze |
+| Sandaconda | 46 | Telluric Seed | Sand Spit | Bulldoze, Glare, Rock Slide, Coil |
+| Krookodile | 47 | Sitrus Berry | Moxie | Crunch, Stomping Tantrum, Rock Slide, Fire Fang |
 | Excadrill | 47 | Sitrus Berry | Sand Rush | Drill Run, Iron Head, Rock Slide, Rapid Spin |
-| Claydol "Effigy" | 48 | Soft Sand | Levitate | Earth Power, Extrasensory, Ancient Power, Rapid Spin |
+| Claydol "Effigy" | 48 | Leftovers | Levitate | Earth Power, Psychic, Ice Beam, Rapid Spin |
 
-*Bag: Super Potion, Super Potion; IV 18/20.*
+*Bag: Hyper Potion, Hyper Potion; IV 20/22.*
 
-- **Hard:** Hippopotas 47 @Smooth Rock, Dugtrio 46 @Focus Sash, Sandaconda 48 @Telluric Seed, Krokorok 48 @Eviolite, Claydol 48 @Sitrus Berry, Excadrill 48 @Soft Sand
-- **Casual:** Hippopotas 43 @Smooth Rock, Krokorok 44 @Eviolite, Claydol 45 @Soft Sand
+- **Hard:** Hippowdon 47 @Smooth Rock, Dugtrio 47 @Focus Sash, Sandaconda 47 @Telluric Seed, Krookodile 48 @Expert Belt, Excadrill 48 @Sitrus Berry, Claydol 48 @Leftovers
+- **Casual:** Hippowdon 43 @Smooth Rock, Krookodile 44, Claydol 45 @Soft Sand
 
 *Field note:* `:DESERT` boosts Ground & Fire ×1.2, weakens Water (×0.8) and Ice (×0.75), activates sand abilities automatically, and lets Ground types burrow (special attacks deal ×0.67). Rain or three Water moves flip it into a **Superbloom**!
 *Tip:* Bring **physical** Grass and Water attackers (`Tsareena`, `Floatzel`, `Gyarados`, `Breloom`, `Golisopod`, `Rillaboom`) to bypass the special-damage burrow penalty. **Hippopotas** sets hazards & sand, **Dugtrio** holds Focus Sash, **Excadrill** hits like a truck under Sand Rush, and **Ace Claydol "Effigy" (Lv 48)** floats above Ground moves.
@@ -1761,7 +1775,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 3. **Mirefen Infirmary & Quiet Ward (223):** Reunite with **Wenlow** and meet **Warden Dr. Corvin Mott** and every named patient on the Quiet Ward (Mister Garrod, Old Fen, the Tull twins, **Ama**).
 4. **Weeping Fen (648, `:BLEED`, upward rain):** Meet **Brother Wick** blessing dying Lowlight Bereaved (`S119`). If Hollow Standing ≥ 4 or you defended the Hollow in Ch5 testimony, he stands down peacefully; otherwise battle him. He shares the **Wound Doctrine** (*"He doesn't want to break them any more. He wants to carry them home."*).
 5. **"Invoice", The Ledger & J2 (223/220):** Corvin's comedy scene (every invoice totals ₽0), then Juno finds `"R.A."` in the dispensary ledger and challenges you on the stilt-walk (**J2**, `S118`). ⚑ **`:ch7_ledger`**: *name Rowan* (`JUNO-3` now, `JUNO+2` at Ironreach; arms **Ruin Seed 4 `:RUIN_SEED_MIREFEN`**!) / *reassure* (`JUNO+2` now, `JUNO-2` at Ironreach) / *ask Corvin*.
-6. **Gym 7 — Mirefen Infirmary Arena (230–234):** Solve the dosage/pipe-balancing puzzle and defeat **Warden Dr. Corvin Mott** (`:CORROSIVE_MIRE`, **Double Battle**, **Cap 52**). Win the **Vial Seal / Remedy Badge (Badge 7)**, **TM84 Poison Jab**, **HM03 Surf** (from the Mirefen ferrymen, usable immediately with 7 badges!), and **Level Cap 52 → 56**!
+6. **Gym 7 — Mirefen Infirmary Arena (230–234):** Solve the dosage/pipe-balancing puzzle and defeat **Warden Dr. Corvin Mott** (`:CORROSIVE_MIRE`, **Double Battle**, **Cap 52**). Win the **Vial Seal / Remedy Badge (Badge 7)**, **TM06 Toxic**, **HM03 Surf** (from the Mirefen ferrymen, usable immediately with 7 badges!), and **Level Cap 52 → 56**!
 7. **The Ward Night (223, Strict No-Jokes Zone):** Sable cuts the dampers; Juno and Wenlow rig seed-medicine stills to restart the coils while you step through the Bleed Veil and carry dreaming Ama out.
 8. **Chapter Close (220):** Every Hollow Ring in Mirefen is painted over with a hammer — and under one, chalked: *"NOT OURS. — the Hollow."* **Wenlow joins your traveling crew** to escort medicine crates across Lake Sallow to Cindervault and Ironreach (`V102 = 9`).
 
@@ -1887,18 +1901,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Whimsicott | 49 | Sitrus Berry | Prankster | Leech Seed, Energy Ball, Misty Terrain, Moonblast |
-| Floette (White Flower) "Everbloom" | 49 | Sitrus Berry | Flower Veil | Petal Blizzard, Magical Leaf, Wish, Fairy Wind |
-| Lilligant | 49 | Miracle Seed | Own Tempo | Energy Ball, Teeter Dance, Sleep Powder, Quiver Dance |
-| Steenee "Sweetpea" | 50 | Eviolite | Leaf Guard | Razor Leaf, Stomp, Rapid Spin, Play Nice |
-| **Starter**† | 51 | Oran Berry | (slot 0) | (regenerated for the swapped species) |
+| Whimsicott | 49 | Sitrus Berry | Prankster | Energy Ball, Moonblast, Misty Terrain, Tailwind |
+| Floette | 49 | Eviolite | Flower Veil | Moonblast, Energy Ball, Wish, Protect |
+| Lilligant | 49 | Magical Seed | Own Tempo | Giga Drain, Quiver Dance, Sleep Powder, Synthesis |
+| Roserade | 50 | Black Sludge | Technician | Giga Drain, Sludge Bomb, Dazzling Gleam, Synthesis |
+| Steenee "Sweetpea" | 51 | Eviolite | Oblivious | Stomp, Razor Leaf, Play Rough, Synthesis |
 
-*Bag: Hyper Potion, Hyper Potion; IV 18.*
+*Bag: Hyper Potion; IV 18/20/22.*
 
-- **Hard:** Whimsicott 50 @Sitrus Berry, Floette (White Flower) 50 @Sitrus Berry, Lilligant 50 @Miracle Seed, Steenee 51 @Eviolite, Starter 51 @Sitrus Berry
-- **Casual:** Whimsicott 47 @Sitrus Berry, Steenee 48 @Eviolite, Starter 49 @Oran Berry
-
-† The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
+- **Hard:** Whimsicott 50 @Focus Sash, Floette 50 @Eviolite, Lilligant 50 @Magical Seed, Roserade 51 @Black Sludge, Steenee 51 @Eviolite
+- **Casual:** Whimsicott 47, Roserade 48, Steenee 49 @Sitrus Berry
 
 *Field note:* `:CORROSIVE_MIRE` adds Poison typing to Grass moves and lets Poison hit Steel super effectively, though Juno's Whimsicott may cleanse the mire with `Misty Terrain`. Fire and Flying answer her cleanly.
 
@@ -1997,7 +2009,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 1. **Sulfur Road (640, 641, 650, 658, 652):** Surf across **Lake Sallow (641)** with Larch, pass **Scaldwater (650)** truce-baths and **Lantern Isle (658)**, and speak true at the **Pyre Road Oath-Gate (652)**.
 2. **Cindervault (240–249):** Comedy scene **"The Hug"** with **Warden Brann Holloway**; meet **Dominar Hrothgar** and **Sigrun Ashfall** in Hearthguild Hall (244).
 3. **The Caldera Crisis (Slag Ward 249 & Tap Chamber 255):** `Prismfall.checkpoint`. Dr. Percival Quent taps the magma pipe while Brother Wick pulls a sluice hose and a Hammer zealot brandishes a **Plate Splitter**. ☠ **`GO_LET_THEM_LISTEN` "Let Them Listen"**: take the zealot's Plate Splitter and trigger it on the conduit! Knock it clear instead, battle **Dr. Quent** (`MERIDIAN_QUENT` v0) and calm the enraged caldera surge. ⚑ **`:ch8_caldera`**: *vent* (`HOLLOW+2 MERIDIAN-1 RES+1`) / *dampers* (`MERIDIAN+2 VOSS+1 RES-1`) / *shutdown* (`ACCORD+2 MERIDIAN-3`). ⚑ **`:ch8_lightstone`**: give the Light Stone to *Hearthguild* / *Wyrmrest* (`SIGRUN+2 ACCORD+1`, helps sway Hrothgar in Ch19!) / *Dominar* (`SIGRUN-2 ACCORD-1`, costs Brann's Consent; combined with `:ch8_caldera == :dampers` this silently arms **Ruin Seed 5 `:RUIN_SEED_CALDERA`**!).
-4. **Gym 8 — Cindervault Foundry (250–253):** Solve the pour-and-quench crucible puzzle and defeat **Warden Brann Holloway** (`:VOLCANIC`, Singles, **Cap 56**, **Mega Camerupt**!). Win the **Anvil Seal (Badge 8)**, **TM35 Flamethrower**, and **Act III Level Cap 56 → 60**! Over drinks afterward, Brann lets slip that he reset the Sovereign's Crown stone ten years ago and it was smaller than it should have been.
+4. **Gym 8 — Cindervault Foundry (250–253):** Solve the pour-and-quench crucible puzzle and defeat **Warden Brann Holloway** (`:VOLCANIC`, Singles, **Cap 56**, **Mega Camerupt**!). Win the **Anvil Seal (Badge 8)**, **TM61 Will-O-Wisp**, and **Act III Level Cap 56 → 60**! Over drinks afterward, Brann lets slip that he reset the Sovereign's Crown stone ten years ago and it was smaller than it should have been.
 5. **War Drums & Ashmarch Farewell:** Hrothgar's herald blames Zenith and shuts the eastern passes. Say goodbye to Larch on the **Ashmarch (660)** and follow the **Ironway (661)** → **Candle Down (602)** → **Long Drop (672)** into **Ironreach**.
 
 **Part B — Ironreach Conclave (NO New Gym — Hosted by Kaito Ren!)**
@@ -2337,7 +2349,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 3. **Prism Falls (681, `:RAINBOW`, Surf for hidden Blastoisinite!)** → **Briarway (693)** → **Verdance (280–297).**
 4. **Verdance & The Bride Tree:** Flowers choke every cobble while nothing rots beneath. Queen Maelis's Thornguard occupy the Heartgarden (`S165`); **Tamsin** arrives from Briarwick to stand with Juno (forming the Greenward bloc, and reuniting warmly with Rook!). Under the **Bride Tree**, if you saw Ama's eyes move in Ch8, tell Juno so she speaks to Aunt Elin.
 5. **The Bride Grove (708) & Boss — The Loyal Three:** Guide Juno through the Bleed Veil where **Ogerpon** has guarded Elin's tree since AF 288. **Okidogi, Munkidori and Fezandipiti** attack in Sweetrot collars. ⚑ **`:ch10_ogre`**: *stand with Ogerpon* (`OGERPON_TRUSTED`, `RES+1 JUNO+1`; Ogerpon fights beside you and joins Juno's Festival team!) / *stand with the Loyal Three* (☠ **`GO_LOYAL` "Loyal"**) / *hesitate* (`RES-1`; solo fight, Ogerpon leaves distrustful). `S127`.
-6. **Gym 9 — Heartgarden Gym (`290–294`, J3):** Defeat **Warden Juno Hale** (`:FLOWER_GARDEN`, Singles, **Cap 60**, `S125`). Win the **Bloom Seal (Badge 9)**, **TM53 Energy Ball**, and **Level Cap 60 → 64**!
+6. **Gym 9 — Heartgarden Gym (`290–294`, J3):** Defeat **Warden Juno Hale** (`:FLOWER_GARDEN`, Singles, **Cap 60**, `S125`). Win the **Bloom Seal (Badge 9)**, **TM19 Giga Drain**, and **Level Cap 60 → 64**!
 7. **Juno's First Act & Royal Chase (682):** Juno rejects Meridian's Lattice and orders the Thornguard out; under the Bride Tree she opens **`EL_BRIDE_TREE_HEART`** (**Venusaurite**). The **Royal Chase (682)** opens (`S126`, comedy scene *"The Royal We"*). ⚑ **`:ch10_succession_stance`**: press asks who should own the Plates (*Accord* / *Kingdoms* / *Nobody* `HOLLOW+1 VALEN-1 RES+1`). `V102 = 11`.
 
 ### Areas
@@ -2471,18 +2483,17 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Whimsicott | 58 | Telluric Seed | Prankster | Leech Seed, Growth, Energy Ball, Moonblast |
-| Florges (White Flower) "Everbloom" | 58 | Sitrus Berry | Flower Veil | Moonblast, Petal Blizzard, Grassy Terrain, Wish |
-| Lilligant | 59 | Miracle Seed | Own Tempo | Petal Dance, Giga Drain, Aromatherapy, Quiver Dance |
-| **Starter**† | 59 | Sitrus Berry | (slot 0) | (regenerated for the swapped species) |
-| Tsareena "Sweetpea" | 60 | Sitrus Berry | Queenly Majesty | Trop Kick, Play Rough, Acrobatics, U-turn |
+| Whimsicott | 58 | Sitrus Berry | Prankster | Energy Ball, Moonblast, Grassy Terrain, Tailwind |
+| Florges "Everbloom" | 58 | Leftovers | Flower Veil | Moonblast, Energy Ball, Calm Mind, Synthesis |
+| Lilligant | 59 | Magical Seed | Own Tempo | Petal Dance, Quiver Dance, Sleep Powder, Giga Drain |
+| Shiinotic | 59 | Leftovers | Effect Spore | Spore, Strength Sap, Moonblast, Giga Drain |
+| Roserade | 59 | Black Sludge | Natural Cure | Giga Drain, Sludge Bomb, Shadow Ball, Synthesis |
+| Tsareena "Sweetpea" | 60 | Sitrus Berry | Queenly Majesty | Trop Kick, High Jump Kick, Play Rough, Rapid Spin |
 
-*Bag: Hyper Potion, Hyper Potion; IV 24.*
+*Bag: Hyper Potion, Hyper Potion; IV 22/24/26.*
 
-- **Hard:** Whimsicott 59 @Telluric Seed, Florges (White Flower) 59 @Sitrus Berry, Roserade 59 @Miracle Seed, Lilligant 60 @Miracle Seed, Starter 60 @White Herb, Tsareena 60 @Life Orb
-- **Casual:** Whimsicott 55 @Leftovers, Lilligant 56 @Miracle Seed, Starter 56 @Sitrus Berry, Tsareena 57 @Sitrus Berry
-
-† The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
+- **Hard:** Whimsicott 59 @Focus Sash, Florges 59 @Leftovers, Shiinotic 59 @Sitrus Berry, Roserade 60 @Expert Belt, Lilligant 60 @Magical Seed, Tsareena 60 @Expert Belt
+- **Casual:** Whimsicott 55, Lilligant 56, Roserade 56, Tsareena 57 @Sitrus Berry
 
 *Field note:* `:FLOWER_GARDEN` starts at **Stage 1 + the number of hedges left standing in your gym puzzle** (max 5: Grass ×1.1 → ×2.0, Bug & Fire scale up too!). Whimsicott's Telluric Seed and Grassy Terrain push growth higher.
 *Tip:* Keep your gym puzzle hedge count at **0** (clean solution below!), trim the garden with Fire, blades, Ice or Acid (Acid resets to Stage 1), or ignite Stage 5 with Fire ×2 into Wildfire. Fire, Flying and Poison melt through Whimsicott, Lilligant and **Ace Tsareena "Sweetpea" (Lv 60)** — just cover her swapped starter!
@@ -2540,7 +2551,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 2. **Frostfang Pass (704/705):** Spot Ashkaar's dragon-columns camped on Ossaria's leased western sands. ⚑ **`:war_warning`**: *warn Isenmar* / *warn Ashkaar* / *warn both* (`ACCORD+2 SIGRUN+1 MARISOL+1`, War Trust +1!) / *stay silent* (`RES-1`; silently arms **Ruin Seed 7 `:RUIN_SEED_WAR_SPARK`**!).
 3. **Rimeholt (300–309):** Comedy scene **"Toes"** with **Warden Anja Sorrel**.
 4. **The Thaw & Kyogre (`S128`, `S129`):** Heat-tower fracture alarms scream at night. Fight Directorate officers beside Juno while ice cracks (`:FROZEN_LAKE → :WATER_SURFACE`). ☠ **`GO_THIN_ICE` "Thin Ice"**: go back onto cracking ice for the technician's data core. When Lake Rime breathes, ☠ **`GO_WEATHER` "Weather"**: choose *"Fight it now"* against an unwinnable Lv 92 Kyogre! Sprint to the heat-tower platform instead and battle **Boss Kyogre** (`KYOGRE_ISENMAR`, 3 bars, `:FROZEN_LAKE → :WATER_SURFACE`; calmed on Harmony lean).
-5. **Gym 10 — Lake Hall Surviving Glacier Shelf (`310–316`):** Solve the cracked-ice sliding & block-plugging puzzle and defeat **Warden Anja Sorrel** (`:FROZEN_LAKE`, Singles, **Cap 64**, **Mega Glalie**!). Win the **Rime Seal (Badge 10)**, **TM13 Ice Beam**, **TM100 Rock Climb** (from the ice-climbers, usable immediately with 10 badges!), the **Super Rod** (from the ice-fisher), and **Level Cap 64 → 68**!
+5. **Gym 10 — Lake Hall Surviving Glacier Shelf (`310–316`):** Solve the cracked-ice sliding & block-plugging puzzle and defeat **Warden Anja Sorrel** (`:FROZEN_LAKE`, Singles, **Cap 64**, **Mega Glalie**!). Win the **Rime Seal (Badge 10)**, **TM72 Avalanche**, **TM100 Rock Climb** (from the ice-climbers, usable immediately with 10 badges!), the **Super Rod** (from the ice-fisher), and **Level Cap 64 → 68**!
 6. **Thane's Seat Court (307):** Anja admits she read the ice-fracture warnings and signed Meridian's contract anyway. ⚑ **`:ch11_anja`**: *expose her* (`ACCORD+1 MERIDIAN-1`; costs Anja's Act V Consent and silently arms **Ruin Seed 6 `:RUIN_SEED_THAW`**!) / *let her confess* (preserves her Act V Consent!).
 7. **War Declared & Ebbmouth Strike Detour (`160, 167, 723`):** Rook slips incognito into Zenith to pull Spire logs via Calla Wren. Escort refugees south to Ebbmouth (`S130`); ⚑ **`:ch11_strike`**: *stand with Marisol* (`MARISOL+2 MERIDIAN-1`, tag battle) / *mediate* (`MARISOL-1 MERIDIAN+1`). Grab hidden **Slowbronite** inside **Ebbmouth Sea Grotto (723)**!
 8. **Side Thread (`:sq_doctors_cell`, Ch11–13):** Free Dr. Corvin Mott from a Directorate holding barge on Lake Sallow (`CORVIN_FREED` — essential for Corvin's Act V Consent and avoiding Ruin Seed 4!).
@@ -4688,15 +4699,13 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Whimsicott | 93 | Leftovers | Prankster | Leech Seed, Energy Ball, Moonblast, Tailwind |
 | Lilligant | 93 | Magical Seed | Own Tempo | Petal Dance, Giga Drain, Sleep Powder, Quiver Dance |
 | Gardevoir "Veil" | 94 | Gardevoirite | Trace | Hyper Voice, Psychic, Mystical Fire, Calm Mind |
-| **Starter**† | 95 | Sitrus Berry | (slot 0) | (regenerated for the swapped species) |
+| Roserade | 95 | Black Sludge | Natural Cure | Energy Ball, Sludge Bomb, Shadow Ball, Synthesis |
 | Tsareena "Sweetpea" | 96 | Life Orb | Queenly Majesty | Power Whip, High Jump Kick, Knock Off, U-turn |
 
-*Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
+*Bag: Mega Ring, Full Restore, Full Restore; IV 26/31.*
 
-- **Hard:** Florges (White Flower) 93 @Leftovers, Whimsicott 94 @Leftovers, Lilligant 94 @Life Orb, Gardevoir 95 @Gardevoirite, Starter 96 @White Herb, Tsareena 96 @Choice Band
-- **Casual:** Florges (White Flower) 85 @Leftovers, Whimsicott 86 @Leftovers, Lilligant 86 @Miracle Seed, Gardevoir 87 @Gardevoirite, Starter 88 @Sitrus Berry, Tsareena 89 @Sitrus Berry
-
-† The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
+- **Hard:** Florges (White Flower) 93 @Leftovers, Whimsicott 94 @Leftovers, Lilligant 94 @Life Orb, Gardevoir 95 @Gardevoirite, Roserade 96 @Expert Belt, Tsareena 96 @Choice Band
+- **Casual:** Florges (White Flower) 85 @Leftovers, Whimsicott 86 @Leftovers, Lilligant 86 @Miracle Seed, Gardevoir 87 @Gardevoirite, Roserade 88 @Black Sludge, Tsareena 89 @Sitrus Berry
 
 - **`OGERPON_TRUSTED` Swap (`034_JunoOgerpon.rb`):** If you stood with the Gossamer Ogre in Ch10 (`:ch10_ogre == :ogre`), **Teal Mask Ogerpon** (`Jolly`, `Defiant`, `Ivy Cudgel / Play Rough / Knock Off / Spiky Shield` on Standard; `Swords Dance` on Hard; +1 level over Lilligant's slot on Standard/Hard) replaces Lilligant on Juno's team!
 - **Alternate R16 Draws:**
@@ -4838,7 +4847,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 **Arena Floor Tag Battle (`:PRISM_ARENA`, `033_Finale.rb`)**
 
-- **Your Partner:** **Redeemed Kestrel** (Scizor 95 @Life Orb, Starter 96 @Sitrus Berry, Aegislash 97 @Leftovers) — or **Juno (`J7`)** (Whimsicott 95 @Leftovers, Starter 96 @Sitrus Berry, Tsareena 97 @Life Orb) if Kestrel Fell.
+- **Your Partner:** **Redeemed Kestrel** (Scizor 95 @Life Orb, Starter 96 @Sitrus Berry, Aegislash 97 @Leftovers) — or **Juno (`J7`)** (Whimsicott 95 @Leftovers, Roserade 96 @Black Sludge, Tsareena 97 @Life Orb) if Kestrel Fell.
 - **Foes (up to two who haven't turned or hijacked):**
   - **Helene Marchetti (`v21`, if `!MARCHETTI_TURNED`):** Mabosstiff 95 @Sitrus Berry, Manectric 95 @Manectite, Corviknight 95 @Leftovers
   - **Percival Quent (`v21`, if `!VOSS_DISCREDITED`):** Bronzong 95 @Leftovers, Metagross 95 @Metagrossite, Porygon-Z 95 @Life Orb
@@ -5001,7 +5010,7 @@ Speak to **Professor Larch** in the finished Concordance Spire Lobby (`493`) to 
 | 6 | **Sahar Ostrand** | Ground | Hippowdon 97 @Smooth Rock, Garchomp 98 @Garchompite, Sandaconda 98 @Leftovers, Krookodile 99 @Sitrus Berry, Golurk 99 @Sitrus Berry, Claydol 100 @Soft Sand |
 | 7 | **Corvin Mott** | Poison | Galarian Weezing 97 @Black Sludge, Amoonguss 98 @Black Sludge, Crobat 98 @Synthetic Seed, Beedrill 99 @Beedrillite, Drapion 99 @Life Orb, Toxapex 100 @Rocky Helmet |
 | 8 | **Brann Holloway** | Fire | Torkoal 97 @Heat Rock, Camerupt 98 @Cameruptite, Centiskorch 98 @Charcoal, Magmortar 99 @Elemental Seed, Arcanine 99 @Sitrus Berry, Coalossal 100 @Weakness Policy |
-| 9 | **Juno Hale** | Grass | Florges (White Flower) 97 @Leftovers, Whimsicott 98 @Leftovers, Lilligant 98 @Magical Seed, Gardevoir 99 @Gardevoirite, Starter 99 @Sitrus Berry, Tsareena 100 @Life Orb |
+| 9 | **Juno Hale** | Grass | Florges (White Flower) 97 @Leftovers, Whimsicott 98 @Leftovers, Lilligant 98 @Magical Seed, Gardevoir 99 @Gardevoirite, Roserade 99 @Black Sludge, Tsareena 100 @Life Orb |
 | 10 | **Anja Sorrel** | Ice | Alolan Ninetales 97 @Light Clay, Cloyster 98 @White Herb, Glalie 98 @Glalitite, Walrein 99 @Leftovers, Avalugg 99 @Rocky Helmet, Mamoswine 100 @Life Orb |
 | 11 | **Odessa Gale** | Flying | Pelipper 97 @Sitrus Berry, Noivern 98 @Life Orb, Pidgeot 98 @Pidgeotite, Oricorio (Pom-Pom Style) 99 @Elemental Seed, Kilowattrel 99 @Magnet, Corviknight 100 @Leftovers |
 | 12 | **Ilsa Marr** | Psychic | Bronzong 97 @Mental Herb, Slowbro 98 @Slowbronite, Espeon 98 @Life Orb, Gothitelle 99 @Leftovers, Reuniclus 99 @Life Orb, Hatterene 100 @Life Orb |
@@ -5292,7 +5301,7 @@ The **Prismfall Ledger** (`Prismfall_Ledger.txt`, saved beside your game file so
 |---|---|---|
 | Bout 1/4: Thornguard Phalanx (Rowe, Double) | `:SILKWOOD (Double)` | Roserade 85, Florges 85, Gallade 86, Grimmsnarl 87 |
 | Bout 2/4: Warden Tamsin (Last Silk) | `:SILKWOOD` | Galvantula 86 @Focus Sash, Ribombee 87 @Heavy-Duty Boots, Volcarona 87 @Heavy-Duty Boots, Lokix 88 @Choice Band, Slither Wing 88 @Leftovers, Scizor 89 @Scizorite |
-| Bout 3/4: Juno & Ogerpon (Heartbreak Ambush) *(50% HP/PP heal before)* | `:FLOWER_GARDEN` | Rillaboom 87 @Choice Band, Lilligant 88 @Focus Sash, Meowscarada 88 @Choice Scarf, Sinistcha 89 @Leftovers, Ogerpon 90 @Leftovers, Venusaur 90 @Venusaurite |
+| Bout 3/4: Juno & Ogerpon (Heartbreak Ambush) *(50% HP/PP heal before)* | `:FLOWER_GARDEN` | Whimsicott 87 @Focus Sash, Lilligant 88 @Magical Seed, Gardevoir 88 @Gardevoirite, Sinistcha 89 @Leftovers, Ogerpon 90 @Expert Belt, Tsareena 90 @Sitrus Berry |
 | Bout 4/4: Warden Celestine (Inverted Fairy Tale) | `:FAIRY_TALE + Inverse` | Azumarill 89 @Sitrus Berry, Tinkaton 89 @Sitrus Berry, Alcremie 88 @Magical Seed, Mimikyu 88 @Mimikium Z, Togekiss 89 @Leftovers, Sylveon 90 @Leftovers |
 
 - **Optional Ruin-Only Cameo — Nova (Desolation) (`FESTIVAL_NOVA` v1, Mirrorwalk dream-road, `S189`):** Drawn by your Ruin-locked Resonance, Team Crescent's leader offers a gentler unmaking where everyone sleeps forever. Refuse to battle her Lv 90 Psychic/Ghost team (Ace **Gothitelle**) and earn the **Crescent Charm** Key Item (unlocks one extra Reflection line in Ch21!).

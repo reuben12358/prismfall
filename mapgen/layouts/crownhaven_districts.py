@@ -499,7 +499,7 @@ def build_496():
         'TM and Seed Archivist', (28, 32), 'NPC 14', 'down',
         "TM Archivist: Championship TMs and all four Prismfall Field Seeds — master every Field Effect in the Arena!",
         ['TM02', 'TM04', 'TM06', 'TM13', 'TM19', 'TM24', 'TM26', 'TM29', 'TM30', 'TM31',
-         'TM35', 'TM36', 'TM52', 'TM53', 'TM71', 'TM75', 'TM80', 'TM89', 'TM90',
+         'TM35', 'TM36', 'TM42', 'TM43', 'TM52', 'TM53', 'TM71', 'TM75', 'TM80', 'TM84', 'TM89', 'TM90',
          'ELEMENTALSEED', 'MAGICALSEED', 'TELLURICSEED', 'SYNTHETICSEED'],
     ))
     # (5) Incenses & Exotic Curios Merchant

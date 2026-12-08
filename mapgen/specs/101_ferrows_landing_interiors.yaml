@@ -1883,16 +1883,21 @@ events:
     - {script: $player.has_pokedex = true}
     - \me[Key item get]\PN received the Pokédex!
     - Fitted with a Meridian Imprint Reader. Larch has put tape over half of it.
-    - '\pf[JUNO,happy,,Juno]Juno: My turn! Um. Um um um.'
+    - {script: 'pfm_item(:POKEBALL, 10)'}
+    - '\pf[LARCH,neutral,,Professor Larch]Larch: And ten Poké Balls. Fill out a full team of six in the tall grass north of the lane whenever you''re ready.'
+    - '\pf[JUNO,happy,,Juno]Juno: Oh, I don''t need one from the table — I brought my own partner from Uncle Rowan''s garden!'
     - move:
         who: Juno
-        route: [right, right, turn_up, wait 10, right, turn_up]
+        route: [right, right, turn_up, wait 10, face_player]
         wait: true
-    - {script: 'sp = GameData::Species.get(Prismfall::Rival.rival_starter_species(:JUNO)).name
-
-        pbMessage("\\pf[JUNO,happy,,Juno]Juno: " + _INTL("This one. {1}. It was looking at me.", sp))'}
-    - '\pf[LARCH,deadpan,,Professor Larch]Larch: That one''s at a disadvantage against \PN''s, Juno.'
-    - '\pf[JUNO,happy,,Juno]Juno: Somebody should give the underdog a chance! Also it was LOOKING at me.'
+    - '\pf[JUNO,happy,,Juno]Juno: Meet Sweetpea! She''s a Level 5 Bounsweet, and she''s been bouncing in her Poké Ball all morning!'
+    - '\pf[JUNO,happy,,Juno]Juno: Come on, \PN — let''s give your new partner its very first battle right here!'
+    - if: 'setBattleRule("canLose"); TrainerBattle.start(:RIVAL_JUNO, "Juno", 0)'
+      then:
+      - '\pf[JUNO,happy,,Juno]Juno: Whoa, you two clicked right away! Sweetpea''s already grinning — she loves a tough match!'
+      else:
+      - '\pf[JUNO,happy,,Juno]Juno: Hehe, Sweetpea''s been practicing in the greenhouse all month! Don''t worry, your partner fought great!'
+    - heal: true
     - {se: Player fall}
     - A crash from the loft. Hay falls.
     - move:
@@ -1909,14 +1914,14 @@ events:
     - '\pf[KESTREL,deadpan,,Kestrel (loft)]Kestrel: Since Gran changed the lighthouse lock. So, Tuesday.'
     - '\pf[KESTREL,neutral,,Kestrel (loft)]Kestrel: You''re handing out partners to ferry tourists now? I''ve asked you for one for two years.'
     - '\pf[LARCH,neutral,,Professor Larch]Larch: You asked me twice, and both times you''d just set something on fire.'
-    - '\pf[KESTREL,smug,,Kestrel (loft)]Kestrel: One of those was an accident.'
+    - '\pf[KESTREL,smug,,Kestrel (loft)]Kestrel: One of those was an accident. And while you were stalling, I caught and trained five of my own up on the cliffs.'
     - move:
         who: Kestrel (loft)
         route: [down, right, turn_up]
         wait: true
     - {script: 'sp = GameData::Species.get(Prismfall::Rival.rival_starter_species(:KESTREL)).name
 
-        pbMessage("\\pf[KESTREL,smug,,Kestrel (loft)]Kestrel: " + _INTL("This one. {1}.", sp))'}
+        pbMessage("\\pf[KESTREL,smug,,Kestrel (loft)]Kestrel: " + _INTL("This one. {1}. That makes six.", sp))'}
     - '\pf[JUNO,angry,,Juno]Juno: You only picked that because it beats theirs!'
     - '\pf[KESTREL,deadpan,,Kestrel (loft)]Kestrel: Yes. Fair fights are for people who can afford to lose.'
     - anim: [Professor Larch, 3]
@@ -1927,7 +1932,7 @@ events:
         who: Kestrel (loft)
         route: [through_on, down, down, down, left, left, left, left, left, left, left, down, down, turn_up]
         wait: true
-    - '\pf[KESTREL,neutral,,Kestrel (loft)]Kestrel: Ferry kid. Outside. Let''s see if you''re worth the boat fare.'
+    - '\pf[KESTREL,neutral,,Kestrel (loft)]Kestrel: Ferry kid. I''m going to drill this one up to speed with the rest of my team. Meet me outside when you think you can handle six at Level 20.'
     - move:
         who: Kestrel (loft)
         route:

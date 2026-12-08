@@ -1426,7 +1426,7 @@ if Prismfall.gym_battle(pfm_gym(:LEADER_CORVIN), double: true)
   pbSEPlay("Anim/HealBell", 90, 100)
   pbMessage(_INTL("Six clear notes ring out as the Remedy Badge settles in. Light runs along your badge case's seams like water in a channel."))
   pbMessage(_INTL("Corvin: Your case sings. I'd have that looked at. Not by me. I'm busy."))
-  pbReceiveItem(:TM84)
+  pbReceiveItem(:TM06)
   pbMessage(_INTL("Corvin: Poison Jab. Close in, quick, and they go home feeling worse. It's the bedside manner I was never taught."))
   pbMessage(_INTL("Corvin: The ferrymen down on Mirefen's south steps will give you Surf now. Lake Sallow's east, past Leechman's Walk. Cindervault's past it. Don't drink the lake either."))
   if $game_switches[{S_QUIET_DONE}]

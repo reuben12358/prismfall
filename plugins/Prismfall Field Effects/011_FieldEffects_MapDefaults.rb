@@ -476,15 +476,18 @@ module FieldEffects
     926 => [:VOLCANIC, :ASHEN_WASTE, :FROZEN_LAKE, :SNOWY_MOUNTAIN, :DESERT, :WATER_SURFACE, :GLASS_DUNES],   # The Glass Dunes
   })
   TRAINER_FIELDS.merge!({
-    [:RIVAL_KESTREL, 10] => :NONE,   # K1 at Ferrow's Landing is the tutorial battle: learn the bas
-    [:RIVAL_KESTREL, 11] => :NONE,   # K1 at Ferrow's Landing is the tutorial battle: learn the bas
-    [:RIVAL_KESTREL, 12] => :NONE,   # K1 at Ferrow's Landing is the tutorial battle: learn the bas
-    [:RIVAL_KESTREL, 110] => :NONE,   # K1 at Ferrow's Landing is the tutorial battle: learn the bas
-    [:RIVAL_KESTREL, 111] => :NONE,   # K1 at Ferrow's Landing is the tutorial battle: learn the bas
-    [:RIVAL_KESTREL, 112] => :NONE,   # K1 at Ferrow's Landing is the tutorial battle: learn the bas
-    [:RIVAL_KESTREL, 210] => :NONE,   # K1 at Ferrow's Landing is the tutorial battle: learn the bas
-    [:RIVAL_KESTREL, 211] => :NONE,   # K1 at Ferrow's Landing is the tutorial battle: learn the bas
-    [:RIVAL_KESTREL, 212] => :NONE,   # K1 at Ferrow's Landing is the tutorial battle: learn the bas
+    [:RIVAL_JUNO, 0] => :NONE,       # J0 in Larch's Sanctuary: friendly Lv 5 first battle vs Juno's Bounsweet ("Sweetpea")
+    [:RIVAL_JUNO, 100] => :NONE,
+    [:RIVAL_JUNO, 200] => :NONE,
+    [:RIVAL_KESTREL, 10] => :NONE,   # K1 at Ferrow's Landing: Novae-1 style Lv 20 6v6 early skill check
+    [:RIVAL_KESTREL, 11] => :NONE,   # K1 at Ferrow's Landing: Novae-1 style Lv 20 6v6 early skill check
+    [:RIVAL_KESTREL, 12] => :NONE,   # K1 at Ferrow's Landing: Novae-1 style Lv 20 6v6 early skill check
+    [:RIVAL_KESTREL, 110] => :NONE,  # K1 at Ferrow's Landing: Novae-1 style Lv 20 6v6 early skill check
+    [:RIVAL_KESTREL, 111] => :NONE,  # K1 at Ferrow's Landing: Novae-1 style Lv 20 6v6 early skill check
+    [:RIVAL_KESTREL, 112] => :NONE,  # K1 at Ferrow's Landing: Novae-1 style Lv 20 6v6 early skill check
+    [:RIVAL_KESTREL, 210] => :NONE,  # K1 at Ferrow's Landing: Novae-1 style Lv 20 6v6 early skill check
+    [:RIVAL_KESTREL, 211] => :NONE,  # K1 at Ferrow's Landing: Novae-1 style Lv 20 6v6 early skill check
+    [:RIVAL_KESTREL, 212] => :NONE,  # K1 at Ferrow's Landing: Novae-1 style Lv 20 6v6 early skill check
     [:RIVAL_JUNO, 10] => :MEADOW,   # J1: spar on Saltmere's promenade green; Juno's Grassy Terrai
     [:RIVAL_JUNO, 11] => :MEADOW,   # J1: spar on Saltmere's promenade green; Juno's Grassy Terrai
     [:RIVAL_JUNO, 12] => :MEADOW,   # J1: spar on Saltmere's promenade green; Juno's Grassy Terrai

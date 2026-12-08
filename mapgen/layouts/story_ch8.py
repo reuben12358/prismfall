@@ -464,7 +464,7 @@ BRANN_WIN = [
     MV(BRANN, ['turn_down']), {'wait': 30},                                    # his hand half-raised for a slap on the back
     P('BRANN', 'shocked', "...Your case sings. Huh.", 'dots', BRANN), {'wait': 30},
     N('Brann', "Don't let Imelda take it apart."),
-    S('pbReceiveItem(:TM35)'),
+    S('pbReceiveItem(:TM61)'),
     N('Brann', "The Quench Badge. Quench is the moment a blade decides what it's going to be."),
     N('Brann', "Too slow, it's soft. Too fast, it cracks."),
     N('Brann', "There's a joke in there about Wardens."),

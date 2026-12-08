@@ -82,7 +82,7 @@ WARDENS = OrderedDict([
 ])
 # Rival battle -> (trainer type, name, max allowed level on Standard/Hard)
 RIVAL_BATTLES = OrderedDict([
-    (("RIVAL_KESTREL", 1), ("Kestrel", 7)),
+    (("RIVAL_KESTREL", 1), ("Kestrel", 20)),
     (("RIVAL_KESTREL", 2), ("Kestrel", 40)),
     (("RIVAL_KESTREL", 3), ("Kestrel", 52)),
     (("RIVAL_KESTREL", 4), ("Kestrel", 60)),
@@ -109,11 +109,9 @@ GRASS_LINE = ["BULBASAUR", "IVYSAUR", "VENUSAUR"]
 FIRE_LINE = ["CHARMANDER", "CHARMELEON", "CHARIZARD"]
 WATER_LINE = ["SQUIRTLE", "WARTORTLE", "BLASTOISE"]
 RIVAL_STARTER = {
-    # Kestrel picks the starter with type advantage over the player's
+    # Kestrel picks the starter with type advantage over the player's.
+    # Juno does NOT pick a starter (she fights with her own Bounsweet -> Tsareena ace).
     "RIVAL_KESTREL": {0: FIRE_LINE, 1: WATER_LINE, 2: GRASS_LINE},
-    # Juno picks the starter weak to the player's
-    "RIVAL_JUNO": {0: WATER_LINE, 1: GRASS_LINE, 2: FIRE_LINE},
-    "LEADER_JUNO": {0: WATER_LINE, 1: GRASS_LINE, 2: FIRE_LINE},
 }
 SINGLE_BOSSES = [  # (type, name, min ace level, max ace level) - Standard/Hard
     ("CHAMPION_VALEN", "Valen", 96, 100),
@@ -629,16 +627,20 @@ def validate_scheme(trainers, types, rep):
                          % (nm[0], num, slot, DIFF_NAMES[d]))
                 if not t:
                     continue
-                want = RIVAL_STARTER[tt][slot]
                 starters = [m for m in t.mons if stage_of(m.species) is not None]
-                if len(starters) != 1:
-                    rep.err(t.label(), "must contain exactly one Gen 1 starter-line Pokemon (found %d)"
-                            % len(starters))
-                elif starters[0].species not in want:
-                    rep.err(t.label(), "starter slot %d needs the %s line, found %s"
-                            % (slot, want[0], starters[0].species))
-                else:
-                    stages.setdefault(d, set()).add(stage_of(starters[0].species))
+                if tt in RIVAL_STARTER:
+                    want = RIVAL_STARTER[tt][slot]
+                    if len(starters) != 1:
+                        rep.err(t.label(), "must contain exactly one Gen 1 starter-line Pokemon (found %d)"
+                                % len(starters))
+                    elif starters[0].species not in want:
+                        rep.err(t.label(), "starter slot %d needs the %s line, found %s"
+                                % (slot, want[0], starters[0].species))
+                    else:
+                        stages.setdefault(d, set()).add(stage_of(starters[0].species))
+                elif starters:
+                    rep.err(t.label(), "must NOT contain Gen 1 starter-line Pokemon (found %s)"
+                            % ", ".join(m.species for m in starters))
                 top = max(m.level for m in t.mons)
                 if top > cap:
                     rep.err(t.label(), "level %d exceeds expected max %d" % (top, cap))
