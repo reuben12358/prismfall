@@ -141,5 +141,16 @@
   - **Wave 2 (Synced after Wave 1):** Ch0–Ch16 (`story/20..35_SCRIPT_*.md`) delivered with exact `old → new` line diff tables so already-walked `story_early.py` & `story_ch4..16.py` never break a flag/anchor.
   - **Hard Safety Guarantees:** Never alter plot outcomes, switch/variable IDs, choice keys, trainer IDs, battle triggers, item grants, or stage coordinates. Codified in `cutscenes_dialogue_audio.md` §5.
 
+### 2026-12-08 — Pokémon Reborn (E19) & Rejuvenation (V13.5) Difficulty Study vs. Prismfall Audit
+*Triggered by Reuben's directive: study Reborn & Rejuvenation's exact difficulty levers and quantitatively evaluate Prismfall live post-Reboot (`M/REBORN_REJUV_VS_PRISMFALL_DIFFICULTY_AUDIT.md`).*
+- **Benchmark Architecture (Reborn E19 = `7.8/10`, Rejuv V13.5 Classic = `7.9/10`):**
+  - **6-Pokémon Gyms from Gym 1** (`Julia`, `Venam`), **31 IVs** by **Gym 5–6** (`Aya` / `Crawli`), **competitive `252/252/4` EVs** starting on Gym 6–8 aces (`Serra`/`Noel`/`Radomus`, `Crawli`/`Amber`) and **all 6 mons from Gym 9–10 onward** (`Luna`, `Flora`), **over-cap aces `+1..+7`** from Gym 10 onward (`Samson +1`, `Charlotte +2`, `Ciel +3`, `Adrienn +4`, `Titania +5`, `Hardy +7`, `Saphira +5`; `Flora/Adam +3`), plus **E4/Lin `252×6 = 1,512` EVs**.
+  - **Player Gating & QoL Pairing:** Both games strictly gate early sweepers/pseudos (Gyarados ~B13, 600-BST pseudos B12–17 in Reborn) while providing **EV Power Items at B4–5 (Reborn Dept Store 4F) or EV Rooms before Gym 2 (Rejuv Chrisola Hotel)** + early Ability Capsules/Mints so rebuilding counter-squads isn't tedious.
+- **Prismfall Quantitative Verdict (Pre-Fix Live Dec 8 Build):**
+  - **Standard Live = `6.1/10`** (Act I `4.5`, Act II `6.0`, Act III `5.8`, Act IV–V `6.2`, Festival `7.5`, Ruin `8.2`) — ~1.6 points below Reborn/Rejuv Classic. Root causes: `0/18` Standard Gyms had competitive EV spreads (flat `85×6`), IV 31 waited until Gym 16 (`+35..39` stat advantage to prepared players), `+0` over-cap aces across all 18 Gyms, Switch Mode + infinite Mart Revives (Seg 4), Badge-0 `OLDROD` Lv 20 Gyarados + 11 bird/fairy lines vs Kaito's zero Rock/Ice coverage, pre-reboot `badges >= 1` Fighting/Ghost leaks unlocking *before* Gym 2 Dorian while `111_Boss_DorianMatinee.rb` still applied `×0.80`, and 3 wild 600-BST pseudos at Badge 8 (`m681`/`m685`).
+  - **Hard Intended = `8.2/10`** (true Reborn/Rejuv+ tier), but hit by **4 critical post-Reboot sync bugs**: (1) Ruin Hard Wardens `v101` stuck 8–14 levels *below* Standard `v01`; (2) Hard Gym 2 Dorian `v100` kept old Lv 15 moves/Oran Berry/EV=0; (3) 34 Hard trainers had EV underflow (`Hard EV < Standard default`) + Hard Kaito ace Sawk `EV=None`; (4) Casual Kaito `v200` kept 6-mon Standard team, `FESTIVAL_SHELLY v01` stuck at Lv 20–21, Valen/Aurelius/Quent blind `126/128/0/128/128/0` EVs (giving Gyro Ball Bronzong 128 Spe!), and unevolved Kestrel `K2`/`K3` (`v20`/`v30`).
+  - **QoL & Spike Fixes Identified:** Zero Power EV items / Macho Brace anywhere & Mints/Capsules locked until B17–18; Standard Dorian Chatot Hyper Voice double-stacking to 228–304 BP on Grand Stage; Ch11 `:KYOGRE_ISENMAR` over-sustained Bar-1 Calm Mind + Aqua Ring on Frozen Lake.
+
+
 
 

@@ -1,14 +1,73 @@
 #===============================================================================
 # Prismfall Core - 037 Live Parallax Panoramas (Grand Map v2 Vistas)
 #-------------------------------------------------------------------------------
-# Automatically binds all 5 triple-synced Graphics/Panoramas/pano_*.png skies
-# to Velmora's high-altitude & cliffside vistas when entering each map (lives
-# in Prismfall Core so mapgen/build.py regenerating 005_MapAtmosphere.rb never
-# overwrites panorama bindings!).
+# Automatically binds all 13 triple-synced Graphics/Panoramas/pano_*.png skies
+# to Velmora's coastal, forest, desert, caldera, alpine, highland, sky-city,
+# capital, abyssal, and Ruin vistas when entering each map (lives in Prismfall
+# Core so mapgen/build.py regenerating 005_MapAtmosphere.rb never overwrites
+# panorama bindings!).
 #===============================================================================
 module Prismfall
   module Panoramas
     MAP_PANORAMAS = {
+      # Ferrow's Landing, Dovetail Deck & Saltmere Coast (Dawn Sea Horizon)
+      100 => "pano_ferrow_coast",
+      109 => "pano_ferrow_coast",
+      140 => "pano_ferrow_coast",
+      146 => "pano_ferrow_coast",
+      # Briarwick & Gossamer Canopy (Sunlit Silk-Canopy Forest)
+      120 => "pano_briarwick_canopy",
+      131 => "pano_briarwick_canopy",
+      524 => "pano_briarwick_canopy",
+      525 => "pano_briarwick_canopy",
+      # Lumen City Harbor & Lowlight (Neon Night Skyline)
+      180 => "pano_lumen_harbor_night",
+      184 => "pano_lumen_harbor_night",
+      608 => "pano_lumen_harbor_night",
+      # Duneholt, Brass/Glass Dunes & Sunbleach Flats (Golden Sandstone Dunes)
+      200 => "pano_duneholt_dunes",
+      600 => "pano_duneholt_dunes",
+      601 => "pano_duneholt_dunes",
+      613 => "pano_duneholt_dunes",
+      926 => "pano_duneholt_dunes",
+      # Cindervault, Pyre Keep & Cinderhorn Caldera (Volcanic Magma Caldera)
+      240 => "pano_cindervault_caldera",
+      248 => "pano_cindervault_caldera",
+      652 => "pano_cindervault_caldera",
+      666 => "pano_cindervault_caldera",
+      # Verdance, Heartgarden, Prism Falls & Bride Grove (Blossoming Canopy)
+      280 => "pano_verdance_canopy",
+      294 => "pano_verdance_canopy",
+      296 => "pano_verdance_canopy",
+      681 => "pano_verdance_canopy",
+      708 => "pano_verdance_canopy",
+      # Rimeholt, Frostflat, Mast Glacier & Anchorhold (Aurora Ice Fjord)
+      300 => "pano_rimeholt_fjord",
+      560 => "pano_rimeholt_fjord",
+      720 => "pano_rimeholt_fjord",
+      721 => "pano_rimeholt_fjord",
+      730 => "pano_rimeholt_fjord",
+      # Skyreach Cloud-City & Cloudstair (Stratospheric Cloud Sea)
+      320 => "pano_skyreach_clouds",
+      323 => "pano_skyreach_clouds",
+      324 => "pano_skyreach_clouds",
+      732 => "pano_skyreach_clouds",
+      # Lucent Athenaeum & Antumbra Spires (Twilight Mirror Horizon)
+      340 => "pano_lucent_spires",
+      341 => "pano_lucent_spires",
+      343 => "pano_lucent_spires",
+      748 => "pano_lucent_spires",
+      # Underveil & Drowned Aurelia Chasm (Deep Cavern Abyss)
+      420 => "pano_underveil_chasm",
+      423 => "pano_underveil_chasm",
+      425 => "pano_underveil_chasm",
+      821 => "pano_underveil_chasm",
+      825 => "pano_underveil_chasm",
+      # Wyrmrest, Thornwatch, Wyrmspine & Pilgrim Pass (Ancient Dragon Crater)
+      460 => "pano_wyrmrest_crater",
+      870 => "pano_wyrmrest_crater",
+      872 => "pano_wyrmrest_crater",
+      880 => "pano_wyrmrest_crater",
       # Crownhaven Grand Capital & Sovereign Ascent (Radiant Prism Horizon)
       480 => "pano_crownhaven_horizon",
       481 => "pano_crownhaven_horizon",
@@ -20,26 +79,11 @@ module Prismfall
       884 => "pano_crownhaven_horizon",
       885 => "pano_crownhaven_horizon",
       886 => "pano_crownhaven_horizon",
-      # Skyreach Cloud-City & Cloudstair (Stratospheric Cloud Sea)
-      320 => "pano_skyreach_clouds",
-      323 => "pano_skyreach_clouds",
-      324 => "pano_skyreach_clouds",
-      732 => "pano_skyreach_clouds",
-      # Lucent Athenaeum & Antumbra Spires (Twilight Mirror Horizon)
-      340 => "pano_lucent_spires",
-      341 => "pano_lucent_spires",
-      343 => "pano_lucent_spires",
-      748 => "pano_lucent_spires",
-      # Lumen City Harbor & Lowlight (Neon Night Skyline)
-      180 => "pano_lumen_harbor_night",
-      184 => "pano_lumen_harbor_night",
-      608 => "pano_lumen_harbor_night",
-      # Underveil & Drowned Aurelia Chasm (Deep Cavern Abyss)
-      420 => "pano_underveil_chasm",
-      423 => "pano_underveil_chasm",
-      425 => "pano_underveil_chasm",
-      821 => "pano_underveil_chasm",
-      825 => "pano_underveil_chasm"
+      # Antumbra Distortion Core & Ruin Route Vistas (Shattered Gold Eclipse)
+      910 => "pano_ruin_eclipse",
+      961 => "pano_ruin_eclipse",
+      962 => "pano_ruin_eclipse",
+      963 => "pano_ruin_eclipse"
     }.freeze
 
     def self.apply_for(map_id)
