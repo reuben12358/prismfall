@@ -100,10 +100,44 @@ module PrismfallCutscenes
   def self.kestrel_gauntlet_shatter
     return if !defined?(Viewport) || !defined?(Sprite)
     pbSEPlay("PF_K5_Memory_Fracture", 100, 90) rescue (pbSEPlay("Battle damage super", 100, 85) rescue nil)
-    if defined?(Prismfall::StoryCG) && pbResolveBitmap("Graphics/Pictures/pf_kestrel_gauntlet_shatter")
-      Prismfall::StoryCG.play_raw("pf_kestrel_gauntlet_shatter", hold_frames: 75)
-    end
-    if defined?(pbMessage)
+    has_cg = pbResolveBitmap("Graphics/Pictures/pf_kestrel_gauntlet_shatter")
+    if has_cg
+      vp = Viewport.new(0, 0, Graphics.width, Graphics.height)
+      vp.z = 99_960
+      bg = Sprite.new(vp)
+      bg.bitmap = Bitmap.new(Graphics.width, Graphics.height)
+      bg.bitmap.fill_rect(0, 0, Graphics.width, Graphics.height, Color.new(0, 0, 0, 255))
+      bg.opacity = 255
+      pic = Sprite.new(vp)
+      bmp = RPG::Cache.picture("pf_kestrel_gauntlet_shatter")
+      pic.bitmap = bmp
+      pic.zoom_x = Graphics.width.to_f / bmp.width if bmp.width > 0
+      pic.zoom_y = Graphics.height.to_f / bmp.height if bmp.height > 0
+      pic.opacity = 0
+      begin
+        16.times do |i|
+          pic.opacity = [(i + 1) * 16, 255].min
+          Graphics.update
+        end
+        36.times { Graphics.update }
+        if defined?(pbMessage)
+          pbMessage(_INTL("\\pf[KESTREL,angry]Kestrel: Every time I look at you, I still see the kid who shared half a kelp bun on the dock!"))
+          pbMessage(_INTL("\\pf[KESTREL,angry]Kestrel: If Voss's gauntlet is the only thing keeping me upright... BREAK IT OFF ME!"))
+          pbMessage(_INTL("All six of Kestrel's Poké Balls erupt at once in blinding Mega-Resonance light!"))
+        end
+        16.times do |i|
+          val = [255 - (i + 1) * 16, 0].max
+          pic.opacity = val
+          bg.opacity = val
+          Graphics.update
+        end
+      ensure
+        bg.bitmap.dispose if bg.bitmap && !bg.bitmap.disposed?
+        bg.dispose
+        pic.dispose
+        vp.dispose
+      end
+    elsif defined?(pbMessage)
       pbMessage(_INTL("\\pf[KESTREL,angry]Kestrel: Every time I look at you, I still see the kid who shared half a kelp bun on the dock!"))
       pbMessage(_INTL("\\pf[KESTREL,angry]Kestrel: If Voss's gauntlet is the only thing keeping me upright... BREAK IT OFF ME!"))
       pbMessage(_INTL("All six of Kestrel's Poké Balls erupt at once in blinding Mega-Resonance light!"))

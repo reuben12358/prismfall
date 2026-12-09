@@ -12,7 +12,14 @@ Prismfall::Bosses.register(:WARDEN_ACE_2BAR, {
                       :stats => { :DEFENSE => 1, :SPECIAL_DEFENSE => 1 } }
 })
 
-[[:HARD_ILSA, :LEADER_ILSA, "Ilsa"], [:HARD_CELESTINE, :LEADER_CELESTINE, "Celestine"]].each do |key, type, name|
+[
+  [:HARD_BRANN,     :LEADER_BRANN,     "Brann"],
+  [:HARD_ANJA,      :LEADER_ANJA,      "Anja"],
+  [:HARD_ILSA,      :LEADER_ILSA,      "Ilsa"],
+  [:HARD_MAGNUS,    :LEADER_MAGNUS,    "Magnus"],
+  [:HARD_CELESTINE, :LEADER_CELESTINE, "Celestine"],
+  [:HARD_SIGRUN,    :LEADER_SIGRUN,    "Sigrun"]
+].each do |key, type, name|
   Prismfall::Bosses.register_trainer_boss(key, {
     :trainer_type => type, :name => name,
     :versions     => [0, 100],          # gym battle (Standard base / Hard variant); never Festival v50

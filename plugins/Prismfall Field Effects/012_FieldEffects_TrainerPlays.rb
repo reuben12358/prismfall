@@ -37,7 +37,7 @@ module FieldEffects
       :LEADER_JUNO      => { [:FLOWER_GARDEN, 2] => 14, [:FLOWER_GARDEN, 3] => 14, [:FLOWER_GARDEN, 4] => 14,
                              [:FLOWER_GARDEN, 5] => 8, :MEADOW => 18, :WILDFIRE => -25 },
       :LEADER_ANJA      => { :WATER_SURFACE => 10, :FROZEN_LAKE => 16 },
-      :LEADER_ODESSA    => { :RAINBOW => 18 },
+      :LEADER_ODESSA    => { :STORMFRONT => 20, :RAINBOW => -15 },
       :LEADER_ILSA      => { :INVERSE => 18, [:MINDSCAPE, 1] => 18, [:MINDSCAPE, 2] => -15 },
       :LEADER_BASTIAN   => { :CAVE => 14, :CRYSTAL_CAVERN => 22, :DARK_CRYSTAL => -25 },
       :LEADER_YSOLDE    => { [:HOLLOW_CATHEDRAL, 1] => 22, [:HOLLOW_CATHEDRAL, 2] => -25 },
@@ -73,19 +73,39 @@ module FieldEffects
       :OCTAVE_VESPER      => { :INVERSE => 12 }
     }
 
-    # SUPPORT - doubles support moves the v21 AI underrates against raw damage. Bonus to the move's score in a
-    # double battle, under a condition: :first_turns (only on the battle's first two turns), :no_tailwind,
-    # :no_rain, :partner (a partner is on the field).
+    # SUPPORT - tactical support moves the v21 AI underrates against raw damage.
+    # Rule format: [bonus, condition] (Doubles only) or [bonus, condition, true] (Singles + Doubles).
+    # Conditions: :first_turns, :no_tailwind, :no_rain, :partner, :no_trickroom, :opp_boosted, :no_screens.
     SUPPORT = {
       :LEADER_TAMSIN    => { :RAINDANCE => [25, :no_rain], :SILKTRAP => [8, :partner] },
-      :LEADER_CORVIN    => { :TAILWIND => [20, :no_tailwind], :RAGEPOWDER => [15, :partner] },
-      :LEADER_ODESSA    => { :TAILWIND => [35, :no_tailwind], :WIDEGUARD => [12, :partner], :HELPINGHAND => [10, :partner] },
-      :LEADER_NYX       => { :FAKEOUT => [30, :first_turns], :HELPINGHAND => [10, :partner] },
-      :LEADER_CELESTINE => { :FAKEOUT => [30, :first_turns], :HELPINGHAND => [15, :partner], :FOLLOWME => [25, :partner] },
+      :LEADER_CORVIN    => { :TAILWIND => [25, :no_tailwind], :RAGEPOWDER => [20, :partner],
+                             :WIDEGUARD => [18, :partner], :SPORE => [22, :first_turns],
+                             :CLEARSMOG => [35, :opp_boosted], :HAZE => [35, :opp_boosted],
+                             :FAKEOUT => [25, :first_turns] },
+      :LEADER_JUNO      => { :GRASSYTERRAIN => [30, :first_turns, true], :ENCORE => [28, :opp_boosted, true],
+                             :SPORE => [25, :first_turns, true], :TAILWIND => [22, :no_tailwind, true] },
+      :RIVAL_JUNO       => { :GRASSYTERRAIN => [28, :first_turns, true], :ENCORE => [28, :opp_boosted, true],
+                             :SPORE => [25, :first_turns, true], :TAILWIND => [22, :no_tailwind, true] },
+      :LEADER_ANJA      => { :AURORAVEIL => [40, :no_screens, true], :ENCORE => [28, :opp_boosted, true] },
+      :LEADER_ODESSA    => { :TAILWIND => [35, :no_tailwind], :WIDEGUARD => [20, :partner],
+                             :TAUNT => [22, :first_turns], :HELPINGHAND => [10, :partner] },
+      :LEADER_ILSA      => { :TRICKROOM => [45, :no_trickroom, true], :ENCORE => [26, :opp_boosted, true] },
+      :LEADER_BASTIAN   => { :REFLECT => [30, :no_screens, true], :LIGHTSCREEN => [30, :no_screens, true],
+                             :AURORAVEIL => [35, :no_screens, true] },
+      :LEADER_YSOLDE    => { :ENCORE => [28, :opp_boosted, true], :TAUNT => [25, :first_turns, true] },
+      :LEADER_NYX       => { :FAKEOUT => [30, :first_turns], :REFLECT => [25, :no_screens],
+                             :LIGHTSCREEN => [25, :no_screens], :TAUNT => [22, :first_turns],
+                             :TAILWIND => [25, :no_tailwind], :HELPINGHAND => [12, :partner] },
+      :LEADER_CELESTINE => { :FAKEOUT => [30, :first_turns], :DECORATE => [32, :partner],
+                             :TRICKROOM => [38, :no_trickroom], :FOLLOWME => [28, :partner],
+                             :HELPINGHAND => [15, :partner] },
+      :ARCHSEER_DASK    => { :TRICKROOM => [45, :no_trickroom, true], :REFLECT => [25, :no_screens, true],
+                             :LIGHTSCREEN => [25, :no_screens, true], :ENCORE => [28, :opp_boosted, true] },
       :OCTAVE_VESPER    => { :HELPINGHAND => [15, :partner] },
       :OCTAVE_SINGER    => { :HELPINGHAND => [15, :partner] },
-      :MERIDIAN_MARCHETTI => { :TAILWIND => [20, :no_tailwind] },
-      :MERIDIAN_QUENT   => { :TRICKROOM => [20, :first_turns] }
+      :MERIDIAN_MARCHETTI => { :TAILWIND => [24, :no_tailwind, true], :REFLECT => [25, :no_screens, true],
+                               :LIGHTSCREEN => [25, :no_screens, true] },
+      :MERIDIAN_QUENT   => { :TRICKROOM => [35, :no_trickroom, true] }
     }
 
     # The Eevee Octave's old six-Eeveelution finale (Vesper v2) used this; SPINE Rev 19 retired it (Vesper v60 is one
@@ -233,22 +253,35 @@ Battle::AI::Handlers::GeneralMoveScore.add(:prismfall_trainer_plays,
 
 Battle::AI::Handlers::GeneralMoveScore.add(:prismfall_trainer_support,
   proc { |score, move, user, ai, battle|
-    next score if !ai.trainer.medium_skill? || battle.pbSideSize(user.index) < 2
+    next score if !ai.trainer.medium_skill?
     tt = FieldEffects::TrainerPlays.trainer_type_of(battle, user.index)
     table = tt && FieldEffects::TrainerPlays::SUPPORT[tt]
     rule = table && table[move.id]
     next score if !rule
-    bonus, cond = rule
+    bonus, cond, singles_ok = rule
+    next score if !singles_ok && battle.pbSideSize(user.index) < 2
     side = user.battler.pbOwnSide
     ok = case cond
-         when :first_turns then battle.turnCount <= 1
-         when :no_tailwind then side.effects[PBEffects::Tailwind] <= 0
-         when :no_rain     then ![:Rain, :HeavyRain].include?(battle.pbWeather)
-         when :partner     then battle.allSameSideBattlers(user.index).any? { |b| b.index != user.index && !b.fainted? }
+         when :first_turns  then battle.turnCount <= 1
+         when :no_tailwind  then side.effects[PBEffects::Tailwind] <= 0
+         when :no_rain      then ![:Rain, :HeavyRain].include?(battle.pbWeather)
+         when :partner      then battle.allSameSideBattlers(user.index).any? { |b| b.index != user.index && !b.fainted? }
+         when :no_trickroom then battle.field.effects[PBEffects::TrickRoom] <= 0
+         when :no_screens
+           case move.id
+           when :AURORAVEIL  then side.effects[PBEffects::AuroraVeil] <= 0
+           when :REFLECT     then side.effects[PBEffects::Reflect] <= 0
+           when :LIGHTSCREEN then side.effects[PBEffects::LightScreen] <= 0
+           else side.effects[PBEffects::AuroraVeil] <= 0 && side.effects[PBEffects::Reflect] <= 0
+           end
+         when :opp_boosted
+           battle.allOtherSideBattlers(user.index).any? do |b|
+             !b.fainted? && b.stages.values.any? { |v| v >= 2 }
+           end
          else true
          end
     next score if !ok
-    PBDebug.log_score_change(bonus, "trainer doubles support (#{move.id})")
+    PBDebug.log_score_change(bonus, "trainer tactical support (#{move.id})")
     next score + bonus
   }
 )

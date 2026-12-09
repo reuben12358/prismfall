@@ -159,7 +159,7 @@ module Prismfall
       :exp_at_cap        => false,
       :candy_at_cap      => false,
       :cap_bonus         => 0,
-      :ai_skill_min      => 48,
+      :ai_skill_min      => 64,
       :ai_skill_max      => nil
     }
   }

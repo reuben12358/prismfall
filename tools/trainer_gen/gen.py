@@ -68,6 +68,13 @@ def hard_ev(spread, level):
     top = min(252, 6 * level)
     return ",".join(str(min(int(v), top)) for v in spread.split(","))
 
+def std_ev(spread, cap):
+    """Smooth Standard EV ramp post-Act-1: 0 in Act I (<=40), 128/128 (41-48), 180/180 (49-52), full 252/252 (56+)."""
+    if cap <= 40:
+        return None
+    top = 128 if cap <= 48 else 180 if cap <= 52 else 252
+    return ",".join(str(min(int(v), top)) for v in spread.split(","))
+
 def bag(top, diff, boss=False):
     if top <= 15:   t = (["POTION"], ["SUPERPOTION"], [])          # Gym 1 stretch: approachable (SPINE Rev 14)
     elif top <= 23: t = (["SUPERPOTION"], ["SUPERPOTION"] * 2, [])   # BALANCE 1: one Super Potion up to cap 23
@@ -88,10 +95,9 @@ def render(ttype, name, version, mons, lose, diff, cap, size_note="", mega_std=F
         o = dict(m)
         if diff == 1:
             o.update(m["hard"])
-            # Hard is +1 level (never above the cap) from Gym 4 on; through cap 23 its levels match Standard and Hard
-            # comes from the extra Pokemon, IVs, EVs, sets and the Bag ban (harness: +1 there cost prepared teams 10-15%).
-            if m["lv"] < cap and m.get("only") != "hard" and cap > 23:
-                o["lv"] = min(cap, m["lv"] + 1)
+            # Hard is +1 level from Gym 4 on (preserving past-cap aces up to Lv 100); through cap 23 levels match Standard.
+            if m.get("only") != "hard" and cap > 23 and "lv" not in m["hard"]:
+                o["lv"] = min(100, m["lv"] + 1)
         elif diff == 2:
             o.update(m["casual"])
             soft = not route and casual_soft(ttype) and top >= 40
@@ -145,7 +151,11 @@ def render(ttype, name, version, mons, lose, diff, cap, size_note="", mega_std=F
             if diff == 2:
                 out.append("    EV = 0")
         elif diff == 0:
-            out.append("    IV = %d" % std_iv(top))
+            siv = std_iv(top)
+            out.append("    IV = " + (TR_IV.replace("31", str(siv)) if o.get("tr") else str(siv)))
+            sev = std_ev(EV[o["ev"]], cap)
+            if sev:
+                out.append("    EV = " + sev)
         elif diff == 1:
             hiv = hard_iv(top)
             out.append("    IV = " + (TR_IV.replace("31", str(hiv)) if o.get("tr") else str(hiv)))
