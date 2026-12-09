@@ -1,20 +1,22 @@
 #===============================================================================
 # Prismfall Core - 037 Live Parallax Panoramas (Grand Map v2 Vistas)
 #-------------------------------------------------------------------------------
-# Automatically binds all 13 triple-synced Graphics/Panoramas/pano_*.png skies
-# to Velmora's coastal, forest, desert, caldera, alpine, highland, sky-city,
-# capital, abyssal, and Ruin vistas when entering each map (lives in Prismfall
-# Core so mapgen/build.py regenerating 005_MapAtmosphere.rb never overwrites
-# panorama bindings!).
+# Automatically binds all 17 triple-synced Graphics/Panoramas/pano_*.png skies
+# to Velmora's coastal, forest, desert, caldera, alpine, moorland, fairy-tree,
+# highland, sky-city, capital, tropical island, abyssal, and Ruin vistas when
+# entering each map (lives in Prismfall Core so mapgen/build.py regenerating
+# 005_MapAtmosphere.rb never overwrites panorama bindings!).
 #===============================================================================
 module Prismfall
   module Panoramas
     MAP_PANORAMAS = {
-      # Ferrow's Landing, Dovetail Deck & Saltmere Coast (Dawn Sea Horizon)
+      # Ferrow's Landing & Dovetail Deck (Dawn Sea Horizon)
       100 => "pano_ferrow_coast",
       109 => "pano_ferrow_coast",
-      140 => "pano_ferrow_coast",
-      146 => "pano_ferrow_coast",
+      # Saltmere Coastal Promenade, Harbour & Old Town (Golden Theatre Cliffs)
+      140 => "pano_saltmere_cliffs",
+      146 => "pano_saltmere_cliffs",
+      147 => "pano_saltmere_cliffs",
       # Briarwick & Gossamer Canopy (Sunlit Silk-Canopy Forest)
       120 => "pano_briarwick_canopy",
       131 => "pano_briarwick_canopy",
@@ -57,12 +59,24 @@ module Prismfall
       341 => "pano_lucent_spires",
       343 => "pano_lucent_spires",
       748 => "pano_lucent_spires",
+      # Gravenmoor, Jawbone Ridge, Downflame, Noonless Road & Hush (Cathedral Twilight)
+      380 => "pano_gravenmoor_twilight",
+      780 => "pano_gravenmoor_twilight",
+      790 => "pano_gravenmoor_twilight",
+      800 => "pano_gravenmoor_twilight",
+      808 => "pano_gravenmoor_twilight",
       # Underveil & Drowned Aurelia Chasm (Deep Cavern Abyss)
       420 => "pano_underveil_chasm",
       423 => "pano_underveil_chasm",
       425 => "pano_underveil_chasm",
       821 => "pano_underveil_chasm",
       825 => "pano_underveil_chasm",
+      # Gloaming, Great Tree Roots, Gloamwood & Mothwell (Starlit Fairy Canopy)
+      440 => "pano_gloaming_canopy",
+      443 => "pano_gloaming_canopy",
+      841 => "pano_gloaming_canopy",
+      850 => "pano_gloaming_canopy",
+      860 => "pano_gloaming_canopy",
       # Wyrmrest, Thornwatch, Wyrmspine & Pilgrim Pass (Ancient Dragon Crater)
       460 => "pano_wyrmrest_crater",
       870 => "pano_wyrmrest_crater",
@@ -79,6 +93,8 @@ module Prismfall
       884 => "pano_crownhaven_horizon",
       885 => "pano_crownhaven_horizon",
       886 => "pano_crownhaven_horizon",
+      # Shardfall Isles Post-Game Tropical Prism Archipelago
+      905 => "pano_shardfall_isles",
       # Antumbra Distortion Core & Ruin Route Vistas (Shattered Gold Eclipse)
       910 => "pano_ruin_eclipse",
       961 => "pano_ruin_eclipse",
