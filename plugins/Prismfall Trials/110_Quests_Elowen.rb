@@ -302,14 +302,14 @@ tr.quest(:EL_MASTER_OF_NOTHING, {
 
 tr.quest(:EL_LAST_PLANK, {
   :trial => :ELOWEN, :title => "The Last Plank", :giver => "the lantern rope (Brother Teasel's hand)", :map => 100,
-  :where => "the empty ferry berth", :rank => 1, :points => 2, :rec_level => 13, :chapter => 2,
-  :unlock => "badges >= 1", :board => true, :tags => [:kindness, :event_mon],
+  :where => "the empty ferry berth", :rank => 1, :points => 2, :rec_level => 26, :chapter => 2,
+  :unlock => "badges >= 2", :board => true, :tags => [:kindness, :event_mon],
   :summary => "Every morning a Timburr carries a plank down to the empty berth and nails it in. Every night the tide takes it. Teasel's note: \"Help it finish.\"",
   :steps => { :ask => "Find the Timburr at the empty ferry berth at dawn.",
               :planks => "Carry the three loose planks from the boatyard to the berth.",
               :finish => "The berth is mended. Tell the Timburr." },
   :reward => { :items => [[:POTION, 2]] },
-  :touches => "none; a Fighting type only after Dorian's badge (Revision 16: no answer to the next Warden before the gym)",
+  :touches => "none; a Fighting type only after Dorian's badge (Badge 2 post-Reboot: no Fighting answer before Dorian)",
   :scenes => {
     :berth => [
       { :map => "Dawn at the empty berth. A Timburr with a plank on its shoulder hammers it into the jetty, steps back, and stares at the sea." },
@@ -336,12 +336,12 @@ tr.quest(:EL_LAST_PLANK, {
 })
 
 #===============================================================================
-# CHAPTER 2 - the Gym 1 leg (Lacecliff Walk 527, Marram Down 528) and Saltmere (Gym 1)
+# CHAPTER 2 - the Gym 2 leg (Lacecliff Walk 527, Marram Down 528) and Saltmere (Gym 2)
 #===============================================================================
 tr.quest(:EL_TIDE_POOL_FEUD, {
   :trial => :ELOWEN, :title => "The Tide-Pool Feud", :giver => "Dobbs the shell-gatherer", :map => 527,
-  :where => "the shell-gatherers' steps on Lacecliff Walk", :rank => 1, :points => 2, :rec_level => 14, :chapter => 2,
-  :unlock => "badges >= 1", :board => true, :tags => [:rival_duel, :event_mon],
+  :where => "the shell-gatherers' steps on Lacecliff Walk", :rank => 1, :points => 2, :rec_level => 26, :chapter => 2,
+  :unlock => "badges >= 2", :board => true, :tags => [:rival_duel, :event_mon],
   :summary => "A Crabrawler and a Clobbopus have been fighting over one rock for three days. The shell-gatherers can't reach the pools.",
   :steps => { :ask => "Settle the feud at the big tide-pool below Lacecliff Walk." },
   :reward => { :items => [[:SUPERPOTION, 2]] },

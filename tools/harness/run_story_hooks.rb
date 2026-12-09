@@ -57,7 +57,7 @@ section "1. Interludes"
 I = Prismfall::Interlude
 $player.party = [Pokemon.new(:PIKACHU, 50), Pokemon.new(:EEVEE, 40)]
 mine = $player.party.map(&:personalID)
-expect = { 1 => [:STARAVIA, :HONEDGE], 2 => [:TREVENANT, :LEAVANNY, :ROSERADE, :SUNFLORA], 3 => [:AEGISLASH],
+expect = { 1 => [:STARAPTOR, :DOUBLADE], 2 => [:TREVENANT, :LEAVANNY, :ROSERADE, :SUNFLORA], 3 => [:AEGISLASH],
            4 => [:AMOONGUSS, :SWALOT, :GASTRODON], 5 => [:BRONZONG, :LAPRAS] }
 (1..5).each do |n|
   ok = pf_interlude_start(n)

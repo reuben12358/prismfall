@@ -28,8 +28,8 @@ events:
   at: [15, 3]
   sprite: NPC 17
   dir: down
-  greeting: Keep your Pokémon in peak Zenith form with our premium training supplements!
-  items: [HPUP, PROTEIN, IRON, CALCIUM, ZINC, CARBOS]
+  greeting: Keep your Pokémon in peak Zenith form with our premium vitamins and Power EV training gear!
+  items: [HPUP, PROTEIN, IRON, CALCIUM, ZINC, CARBOS, POWERWEIGHT, POWERBRACER, POWERBELT, POWERLENS, POWERBAND, POWERANKLET]
 - type: npc
   name: Plush Collector
   at: [6, 11]

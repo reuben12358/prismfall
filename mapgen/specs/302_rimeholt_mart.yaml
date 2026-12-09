@@ -26,8 +26,8 @@ events:
   at: [2, 3]
   sprite: NPC 19
   dir: right
-  greeting: 'Mart Clerk: Welcome to Rimeholt Mart! Stock up on Dive Balls, Ice Heals, and Max Potions before stepping onto Lake Rime!'
-  items: [POKEBALL, GREATBALL, ULTRABALL, DIVEBALL, NETBALL, DUSKBALL, HYPERPOTION, MAXPOTION, FULLHEAL, ICEHEAL, REVIVE, ESCAPEROPE, SUPERREPEL]
+  greeting: 'Mart Clerk: Welcome to Rimeholt Mart! Stock up on Dive Balls, Max Potions, Ability Capsules, and training Mints before stepping onto Lake Rime!'
+  items: [POKEBALL, GREATBALL, ULTRABALL, DIVEBALL, NETBALL, DUSKBALL, HYPERPOTION, MAXPOTION, FULLHEAL, ICEHEAL, REVIVE, ESCAPEROPE, SUPERREPEL, ABILITYCAPSULE, ADAMANTMINT, JOLLYMINT, MODESTMINT, TIMIDMINT, BOLDMINT, CALMMINT, IMPISHMINT, CAREFULMINT]
 - type: event
   name: Hoarwood Fur-Trader
   at: [7, 6]

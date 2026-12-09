@@ -434,17 +434,17 @@ check("Elowen points 5 (2 + 1 + 2), rank Sapling", tr.points(:ELOWEN) == 5 && tr
 # The Last Plank, driven only through the map-event router (pf_trial_talk)
 talk = lambda { |key, answers = []| Prismfall::Trials.answers = answers.dup; TRANSCRIPT << "-- talk #{key}"; pf_trial_talk(key) }
 saved_badges = $player.badges.dup
-$player.badges = Array.new(18, false)
-check("Last Plank locked before Badge 1 (Revision 16: no Fighting type before Dorian)", tr.state(:EL_LAST_PLANK) != :available, tr.state(:EL_LAST_PLANK))
-check("Tide-Pool Feud locked before Badge 1", tr.state(:EL_TIDE_POOL_FEUD) != :available, tr.state(:EL_TIDE_POOL_FEUD))
 $player.badges = Array.new(18) { |i| i < 1 }
+check("Last Plank locked before Badge 2 (post-Reboot: no Fighting type before Gym 2 Dorian)", tr.state(:EL_LAST_PLANK) != :available, tr.state(:EL_LAST_PLANK))
+check("Tide-Pool Feud locked before Badge 2", tr.state(:EL_TIDE_POOL_FEUD) != :available, tr.state(:EL_TIDE_POOL_FEUD))
+$player.badges = Array.new(18) { |i| i < 2 }
 talk.call(:BERTH_TIMBURR, ["Fetch the planks."])
 3.times { talk.call(:BOATYARD_PLANK) }
 check("Last Plank: three planks -> :finish", tr.at?(:EL_LAST_PLANK, :finish), tr.step(:EL_LAST_PLANK))
 talk.call(:BERTH_TIMBURR)
 plank = ($player.party + $PokemonStorage.boxes.flat_map { |b| b.pokemon.compact }).find { |p| p.isSpecies?(:TIMBURR) }
-check("Last Plank done via pf_trial_talk after Badge 1; Timburr 'Plank' Lv 13 has Mach Punch",
-      tr.done?(:EL_LAST_PLANK) && plank && plank.hasMove?(:MACHPUNCH) && plank.level == 13, plank ? "#{plank.name} Lv#{plank.level}" : "none")
+check("Last Plank done via pf_trial_talk after Badge 2; Timburr 'Plank' Lv 24 has Mach Punch",
+      tr.done?(:EL_LAST_PLANK) && plank && plank.hasMove?(:MACHPUNCH) && plank.level == 24, plank ? "#{plank.name} Lv#{plank.level}" : "none")
 talk.call(:BERTH_TIMBURR)
 check("after completion the berth event falls back to its idle line", TRANSCRIPT.last.include?("hammers a plank"), TRANSCRIPT.last)
 # A board-accepted quest: Master of Nothing taken from the Ferrow's lantern rope, then the giver's briefing

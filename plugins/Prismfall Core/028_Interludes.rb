@@ -44,11 +44,11 @@ module Prismfall
     # :charset is a list of candidates in Graphics/Characters; the first one that exists is used
     # (the cast's own sheet, then the trainer placeholder), else the PC's own sheet stays.
     LOADOUTS = {
-      # I "Lamplight" (Ch5, Ferrow Lighthouse 105/106): Honedge "Morwen", Staravia, the counter-starter, K2's levels + 2.
+      # I "Lamplight" (Ch5, Ferrow Lighthouse 105/106): Doublade "Morwen", Staraptor, Kirlia, the counter-starter, K2's levels + 2.
       1 => { :id => :LAMPLIGHT, :title => "INTERLUDE I — Lamplight", :name => "Kestrel",
              :charset => ["KESTREL", "trainer_RIVAL_KESTREL", "trainer_RIVAL1"], :trainer_type => :RIVAL_KESTREL,
              :trainer => [:RIVAL_KESTREL, "Kestrel", proc { Prismfall::Rival.version_for(2) }],
-             :drop => [:SANDILE], :level_shift => 2,
+             :drop => [:SANDILE, :KROKOROK], :level_shift => 2,
              :encounters => true },   # the Bleed-touched Haunter on the stairs is a scripted wild battle
       # II "Bride Tree" (Ch9, the Heartgarden 294): Rowan's Warden team at K4's levels. No battles, no encounters.
       2 => { :id => :BRIDE_TREE, :title => "INTERLUDE II — The Bride Tree", :name => "Rowan",

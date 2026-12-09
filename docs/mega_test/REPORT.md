@@ -21,19 +21,19 @@ sides unless noted. Logic only: the EBDX animation is checked in the real engine
 | PASS | rank-reward stones are reachable before the Ring (so the R4 check holds for them) |  |
 | PASS | design/TRIAL_EVENTS.yaml places all 25 world stones (pf_mega_stone, badge-gated) and every Mega talk key |  |
 | PASS | Prismfall Z-Power is one Z per side too (owner key = side) |  |
-| PASS | the player's Camerupt Mega Evolved on turn 1 (ring in the Bag, Cameruptite held) | {:side=>0, :idx=>0, :species=>:CAMERUPT, :form=>1, :ability=>:SHEERFORCE, :old_ability=>:MAGMAARMOR, :turn=>1, :field=>: |
+| PASS | the player's Camerupt Mega Evolved on turn 1 (ring in the Bag, Cameruptite held) | {:side=>0, :idx=>0, :species=>:CAMERUPT, :form=>1, :ability=>:SHEERFORCE, :old_ability=>:SOLIDROCK, :turn=>1, :field=>:V |
 | PASS | the Mega messages and both EBDX-named animations ran |  |
 | PASS | the Mega's ability is Sheer Force (form data), and the field saw the change |  |
 | PASS | Volcanic showpiece: a Fire-type Mega primes the volcano, which erupts at the end of the round |  |
-| PASS | the Mega happens before any move that turn | 17 < 21 |
+| PASS | the Mega happens before any move that turn | 14 < 18 |
 | PASS | only one Mega in the whole battle (1 turns) |  |
 | PASS | Anja's Glalie Mega Evolved on Standard (AI, MEGARING in her items) | {:side=>1, :idx=>1, :species=>:GLALIE, :form=>1, :ability=>:REFRIGERATE, :old_ability=>:INNERFOCUS,  |
 | PASS | the AI Mega Evolves the first turn its Glalie can act | 1 turn headers in between |
 | PASS | Brann's Camerupt Mega Evolves on Standard at Gym 7 (a designed weak Mega below Lv 50) | {:side=>1, :idx=>1, :species=>:CAMERUPT, :form=>1, :ability=>:SHEERFORCE, :old_ability=>:MAGMAARMOR, |
 | PASS | ...on Volcanic, and its Mega primes the eruption as designed (Brann's fight is kept as is, per the user) |  |
-| PASS | trainers.txt: every important fight from ace 50 Megas in all modes (54 Std / 54 Hard / 54 Casual) or uses a designed Z (4 / 4 / 4); below it only designed weak Megas; one stone, a ring, no Z-crystal beside it |  |
+| PASS | trainers.txt: every important fight from ace 63 Megas in all modes (62 Std / 62 Hard / 62 Casual) or uses a designed Z (4 / 4 / 4); below it only designed weak Megas; one stone, a ring, no Z-crystal beside it |  |
 | PASS | K8 without Morwen's Ring: no ring, no stone (Kestrel has no ring of his own) |  |
-| PASS | K8 with Morwen's Ring (:ch18_kestrel_ring = :give_now): the ring, and his Scizor holds the Scizorite | SCIZOR Lv92 @SCIZORITE |
+| PASS | K8 with Morwen's Ring (:ch18_kestrel_ring = :give_now): the ring, and his Scizor holds the Scizorite | SCIZOR Lv96 @SCIZORITE |
 | PASS | the foe used one Mega (Lucario) and one Z-move (Hydro Vortex) in the same battle | megas 1, z [:HYDROVORTEX] |
 | PASS | both on turn 1 (the Mega first, before moves; the Z-move in the move phase) |  |
 | PASS | the one ring: with only the Mega Ring the player's side used one Mega and one Z-move in one battle | megas [:LUCARIO], z [:HYDROVORTEX] |

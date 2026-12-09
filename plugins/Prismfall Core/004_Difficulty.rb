@@ -136,16 +136,46 @@ module Prismfall
       return version
     end
 
+    MAJOR_BAG_CAP_PREFIXES = %w[
+      LEADER_ RIVAL_ CHAMPION_ MERIDIAN_ HOLLOW_ ARCHSEER_ ECHO_ GILDED_ FESTIVAL_
+    ].freeze
+
+    def major_trainer_battle?(battle)
+      return false if !battle || !battle.trainerBattle? || !battle.opponent
+      battle.opponent.any? do |tr|
+        next false if !tr || !tr.respond_to?(:trainer_type)
+        tid = tr.trainer_type.to_s
+        MAJOR_BAG_CAP_PREFIXES.any? { |p| tid.start_with?(p) }
+      end
+    end
+
+    def opponent_bag_item_count(battle)
+      return 0 if !battle || !battle.items
+      battle.items.flatten.compact.count do |it|
+        data_it = GameData::Item.try_get(it)
+        next false if !data_it
+        !data_it.has_flag?("MegaRing") && !data_it.has_flag?("ZRing")
+      end
+    rescue StandardError
+      return 2
+    end
+
     # Called from prepare_battle (after vanilla + other plugins have run).
     def apply_battle_rules(battle, rules)
       rules ||= {}
-      mode = data
-      # Bag in battle
+      # Bag in battle (respects password overrides like `noitems` via setting())
+      allow_bag = setting(:trainer_bag_items)
       no_bag = rules["noBagItems"]
-      no_bag = (battle.trainerBattle? && !mode[:trainer_bag_items]) if no_bag.nil?
+      no_bag = (battle.trainerBattle? && !allow_bag) if no_bag.nil?
       battle.rules["prismfall_no_bag_items"] = (no_bag) ? true : false
-      # Battle style
-      battle.switchStyle = false if mode[:force_set_style] && rules["switchStyle"].nil?
+      # Standard Mode Matched Bag Cap on major battles (prevents infinite Revive/Full Restore stall)
+      if !no_bag && current == :STANDARD && major_trainer_battle?(battle) && rules["unlimitedBagItems"].nil?
+        opp_cnt = opponent_bag_item_count(battle)
+        battle.rules["prismfall_bag_cap"]  = (opp_cnt > 2) ? opp_cnt : 2
+        battle.rules["prismfall_bag_used"] = 0
+      end
+      # Battle style (respects `setmode` password via setting())
+      battle.switchStyle = false if setting(:force_set_style) && rules["switchStyle"].nil?
       # Snapshot for other plugins/debugging
       battle.rules["prismfall_difficulty"] = current
       battle.rules["prismfall_level_cap"]  = Prismfall::LevelCap.current
@@ -206,7 +236,7 @@ module BattleCreationHelperMethods
 end
 
 #===============================================================================
-# Bag lock (mechanics layer, so it works with the vanilla scene and EBDX).
+# Bag lock & Standard Matched Bag Cap (works in vanilla scene and EBDX).
 #===============================================================================
 class Battle
   alias __prismfall_core_pbItemMenu pbItemMenu unless method_defined?(:__prismfall_core_pbItemMenu)
@@ -216,7 +246,48 @@ class Battle
       pbDisplay(_INTL("Items from the Bag can't be used in this battle!"))
       return false
     end
+    if @rules.is_a?(Hash) && @rules["prismfall_bag_cap"]
+      cap = @rules["prismfall_bag_cap"].to_i
+      used = @rules["prismfall_bag_used"].to_i
+      pending = 0
+      @choices.each_with_index do |ch, i|
+        next if i == idxBattler || !ch || ch[0] != :UseItem
+        pending += 1 if pbOwnedByPlayer?(i)
+      end
+      if used + pending >= cap
+        pbDisplay(_INTL("You've already used all {1} Bag items allowed in this match!", cap))
+        return false
+      end
+    end
     return __prismfall_core_pbItemMenu(idxBattler, firstAction)
+  end
+
+  def __prismfall_count_bag_use(userBattler)
+    return if !@rules.is_a?(Hash) || !@rules["prismfall_bag_cap"]
+    return if !userBattler || !pbOwnedByPlayer?(userBattler.index)
+    ch = @choices[userBattler.index]
+    @rules["prismfall_bag_used"] = @rules["prismfall_bag_used"].to_i + 1 if ch && ch[1].nil?
+  end
+
+  alias __prismfall_core_pbUseItemOnPokemon pbUseItemOnPokemon unless method_defined?(:__prismfall_core_pbUseItemOnPokemon)
+  def pbUseItemOnPokemon(item, idxParty, userBattler)
+    ret = __prismfall_core_pbUseItemOnPokemon(item, idxParty, userBattler)
+    __prismfall_count_bag_use(userBattler)
+    return ret
+  end
+
+  alias __prismfall_core_pbUseItemOnBattler pbUseItemOnBattler unless method_defined?(:__prismfall_core_pbUseItemOnBattler)
+  def pbUseItemOnBattler(item, idxParty, userBattler)
+    ret = __prismfall_core_pbUseItemOnBattler(item, idxParty, userBattler)
+    __prismfall_count_bag_use(userBattler)
+    return ret
+  end
+
+  alias __prismfall_core_pbUseItemInBattle pbUseItemInBattle unless method_defined?(:__prismfall_core_pbUseItemInBattle)
+  def pbUseItemInBattle(item, idxBattler, userBattler)
+    ret = __prismfall_core_pbUseItemInBattle(item, idxBattler, userBattler)
+    __prismfall_count_bag_use(userBattler)
+    return ret
   end
 end
 

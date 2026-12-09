@@ -45,30 +45,30 @@ em.register(:EL_KECLEON, {
   :why => "A search-puzzle find before Gym 1: Protean (every move gets STAB), the Lantern Theatre's quick-change co-star. No Ghost moves, so Protean can't turn it into a Normal-immune ghost"
 })
 
-#--- Chapter 2 after Badge 1 ("1 Badge Quests", Reborn-style): back along the Strand Road
+#--- Chapter 2 after Badge 2 Dorian ("Post-Dorian Fighting Quests"): back along the Strand Road
 em.register(:EL_TIMBURR, {
-  :species => :TIMBURR, :level => 13, :ability => :GUTS, :nature => :ADAMANT, :ivs => 20, :nickname => "Plank",
+  :species => :TIMBURR, :level => 24, :ability => :GUTS, :nature => :ADAMANT, :ivs => 20, :nickname => "Plank",
   :moves => [:LOWKICK, :ROCKTHROW, :LEER, :MACHPUNCH], :obtain_text => "the empty berth, Ferrow's Landing",
-  :kind => :gift, :badges => 1,
-  :map => 100, :where => "The empty ferry berth, Ferrow's Landing (after Badge 1)", :chapter => 2,
+  :kind => :gift, :badges => 2,
+  :map => 100, :where => "The empty ferry berth, Ferrow's Landing (after Badge 2 Dorian)", :chapter => 2,
   :quest => :EL_LAST_PLANK, :trigger => "Help the ferry carpenters' Timburr finish the berth it keeps mending",
-  :why => "Moved after Dorian (Revision 16): Reborn's first Ground types (Numel, Onyx) come right after Julia the same way. Mach Punch (egg move) and Guts; Fighting is resisted by Tamsin's Bugs"
+  :why => "Moved after Gym 2 Dorian (post-Reboot): Reborn's first Ground types come right after Julia the same way. Mach Punch (egg move) and Guts; Fighting is resisted by Tamsin's Bugs"
 })
 
 em.register(:EL_TIDE_CRABRAWLER, {
-  :species => :CRABRAWLER, :level => 14, :ability => :IRONFIST, :nature => :ADAMANT, :ivs => 20,
+  :species => :CRABRAWLER, :level => 25, :ability => :IRONFIST, :nature => :ADAMANT, :ivs => 20,
   :moves => [:ROCKSMASH, :BUBBLE, :LEER, :POWERUPPUNCH],
-  :kind => :battle, :on_ko => :retry, :field => :BEACH, :badges => 1,
-  :map => 527, :where => "The big tide-pool below Lacecliff Walk (after Badge 1)", :chapter => 2,
+  :kind => :battle, :on_ko => :retry, :field => :BEACH, :badges => 2,
+  :map => 527, :where => "The big tide-pool below Lacecliff Walk (after Badge 2 Dorian)", :chapter => 2,
   :quest => :EL_TIDE_POOL_FEUD, :trigger => "Side with Clobbopus in the tide-pool feud",
-  :why => "A rival duel after Dorian's badge (Revision 16): Iron Fist Power-Up Punch, no use against Tamsin's Bugs"
+  :why => "A rival duel after Gym 2 Dorian's badge: Iron Fist Power-Up Punch, no use against Tamsin's Bugs"
 })
 
 em.register(:EL_TIDE_CLOBBOPUS, {
-  :species => :CLOBBOPUS, :level => 14, :ability => :TECHNICIAN, :nature => :ADAMANT, :ivs => 20,
+  :species => :CLOBBOPUS, :level => 25, :ability => :TECHNICIAN, :nature => :ADAMANT, :ivs => 20,
   :moves => [:ROCKSMASH, :FEINT, :BIND, :POWERUPPUNCH],
-  :kind => :battle, :on_ko => :retry, :field => :BEACH, :badges => 1,
-  :map => 527, :where => "The big tide-pool below Lacecliff Walk (after Badge 1)", :chapter => 2,
+  :kind => :battle, :on_ko => :retry, :field => :BEACH, :badges => 2,
+  :map => 527, :where => "The big tide-pool below Lacecliff Walk (after Badge 2 Dorian)", :chapter => 2,
   :quest => :EL_TIDE_POOL_FEUD, :trigger => "Side with Crabrawler in the tide-pool feud",
   :why => "Technician (Rock Smash and Power-Up Punch at 60 power); no wild Clobbopus until the Gullcry Caves"
 })

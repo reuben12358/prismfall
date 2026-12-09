@@ -93,7 +93,7 @@ RIVAL_BATTLES = OrderedDict([
     (("RIVAL_KESTREL", 9), ("Kestrel", 98)),    # Festival SF variant "Kestrel (Fallen)"
     (("RIVAL_JUNO", 1), ("Juno", 30)),
     (("RIVAL_JUNO", 2), ("Juno", 54)),
-    (("LEADER_JUNO", 3), ("Juno", 60)),     # J3 is the Gym 9 Warden battle
+    (("LEADER_JUNO", 3), ("Juno", 63)),     # J3 is the Gym 9 Warden battle (+2 Std / +3 Hard over Cap 60)
     (("RIVAL_JUNO", 4), ("Juno", 96)),
     (("RIVAL_JUNO", 5), ("Juno", 64)),          # Ch11 tag-battle partner (the Thaw)
     (("RIVAL_JUNO", 7), ("Juno", 97)),          # Ch21 tag-battle partner (when Kestrel is Fallen)
@@ -121,7 +121,7 @@ SINGLE_BOSSES = [  # (type, name, min ace level, max ace level) - Standard/Hard
 # ace in this range (Standard/Hard).
 # design/CAMEOS.md placements: {type: {version: ace level}}
 CAMEO_PLACEMENT = {
-    "FESTIVAL_SHELLY": {1: 21, 2: 100}, "FESTIVAL_GARRET": {1: 46, 2: 100},
+    "FESTIVAL_SHELLY": {1: 35, 2: 100}, "FESTIVAL_GARRET": {1: 46, 2: 100},
     "FESTIVAL_AMARIA": {1: 78, 2: 100},
     "FESTIVAL_TITANIA": {1: 78, 2: 100}, "FESTIVAL_SHIV": {1: 84, 2: 100}, "FESTIVAL_LIN": {1: 100},
     "FESTIVAL_NOVA": {1: 90},
@@ -600,21 +600,24 @@ def validate_scheme(trainers, types, rep):
             return None
         return by_key[key]
 
-    # Wardens
+    # Wardens (Reborn/Rejuv over-cap curve from Gym 6 onward: +1 G6-8, +2 G9-13, +3 G14-17, +4 G18 Std; +1 further Hard)
+    overcap_std = {6: 1, 7: 1, 8: 1, 9: 2, 10: 2, 11: 2, 12: 2, 13: 2, 14: 3, 15: 3, 16: 3, 17: 3, 18: 4}
     for gym, (tt, nm, cap) in WARDENS.items():
         if tt not in types:
             rep.err("scheme", "trainer type %s missing from trainer_types.txt" % tt)
         bases = [0] if tt != "LEADER_JUNO" else [30, 31, 32]
+        oc_std = overcap_std.get(gym, 0)
         for b in bases:
             for d in (0, 1, 2):
                 t = need((tt, nm, b + 100 * d), "(Gym %d %s)" % (gym, DIFF_NAMES[d]))
                 if not t:
                     continue
                 top = max(m.level for m in t.mons)
-                if top > cap:
-                    rep.err(t.label(), "level %d exceeds Gym %d cap %d" % (top, gym, cap))
-                if d in (0, 1) and top != cap:
-                    rep.warn(t.label(), "ace is L%d, expected L%d (cap)" % (top, cap))
+                want_top = cap + oc_std if d == 0 else (cap + (oc_std + 1 if oc_std > 0 else 0) if d == 1 else cap)
+                if top > want_top:
+                    rep.err(t.label(), "level %d exceeds Gym %d allowed top %d (cap %d)" % (top, gym, want_top, cap))
+                if d in (0, 1) and top != want_top:
+                    rep.warn(t.label(), "ace is L%d, expected L%d (cap %d + overcap %d)" % (top, want_top, cap, want_top - cap))
     # Rivals
     for (tt, num), (nm, cap) in RIVAL_BATTLES.items():
         if tt not in types:

@@ -14,13 +14,13 @@ Prismfall::Bosses.register(:DORIAN_MELOETTA_MATINEE, {
   :catch           => false,
   :ebdx            => { :databox => false },
   :stat_mults      => {
-    :CASUAL   => { :HP => 0.78, :ATTACK => 0.78, :DEFENSE => 0.78, :SPECIAL_ATTACK => 0.78, :SPECIAL_DEFENSE => 0.78, :SPEED => 0.78 },
-    :STANDARD => { :HP => 0.80, :ATTACK => 0.80, :DEFENSE => 0.80, :SPECIAL_ATTACK => 0.80, :SPECIAL_DEFENSE => 0.80, :SPEED => 0.80 },
-    :HARD     => { :HP => 0.85, :ATTACK => 0.85, :DEFENSE => 0.85, :SPECIAL_ATTACK => 0.85, :SPECIAL_DEFENSE => 0.85, :SPEED => 0.85 }
+    :CASUAL   => { :HP => 0.82, :ATTACK => 0.82, :DEFENSE => 0.82, :SPECIAL_ATTACK => 0.82, :SPECIAL_DEFENSE => 0.82, :SPEED => 0.82 },
+    :STANDARD => { :HP => 0.92, :ATTACK => 0.92, :DEFENSE => 0.92, :SPECIAL_ATTACK => 0.92, :SPECIAL_DEFENSE => 0.92, :SPEED => 0.92 },
+    :HARD     => { :HP => 0.95, :ATTACK => 0.95, :DEFENSE => 0.95, :SPECIAL_ATTACK => 0.95, :SPECIAL_DEFENSE => 0.95, :SPEED => 0.95 }
   },
-  :intro       => ["Dorian: \"Easy now, my dear - this is Act One, not Opening Night!\"",
-                   "Meloetta softens her tempo to match a challenger's first stage!"],
-  :description => "Gym 1 Dorian's ace Meloetta scaled to Act One (x0.80 / Hard x0.85 / Casual x0.78); never Festival or Pageant"
+  :intro       => ["Dorian: \"Easy now, my dear - save the Grand Finale for Crownhaven!\"",
+                   "Meloetta tempers her cadence for the Saltmere Matinee!"],
+  :description => "Gym 2 Dorian's ace Meloetta tuned for Cap 30 (x0.92 / Hard x0.95 / Casual x0.82); never Festival or Pageant"
 })
 
 Prismfall::Bosses.register_trainer_boss(:DORIAN_GYM1_MELOETTA, {

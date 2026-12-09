@@ -13,9 +13,11 @@ Prismfall::Bosses.register(:KYOGRE_ISENMAR, {
   :nature     => :MODEST,
   :ivs        => 31,
   :evs        => { :HP => 252, :SPECIAL_ATTACK => 252, :SPECIAL_DEFENSE => 4 },
-  :moves      => { :CASUAL => [:MUDDYWATER, :ICEBEAM, :AQUARING, :SCARYFACE], :default => [:MUDDYWATER, :ICEBEAM, :CALMMIND, :AQUARING] },
+  :moves      => { :CASUAL   => [:MUDDYWATER, :ICEBEAM, :AQUARING, :SCARYFACE],
+                   :STANDARD => [:MUDDYWATER, :ICEBEAM, :ANCIENTPOWER, :AQUARING],
+                   :default  => [:MUDDYWATER, :ICEBEAM, :CALMMIND, :AQUARING] },
   :bars       => { :CASUAL => 2, :default => 3 },
-  # Casual only (2026-11-24): eased offence and HP and no setup move; Standard and Hard are as designed (hard on purpose).
+  # Standard drops Bar-1 Calm Mind (still learns Calm Mind on Bar-3 Primal); Hard keeps full setup from Bar 1.
   :stat_mults => { :CASUAL => { :HP => 0.7, :ATTACK => 0.5, :SPECIAL_ATTACK => 0.5 }, :HARD => { :DEFENSE => 1.15, :SPECIAL_DEFENSE => 1.15 } },
   :field      => :FROZEN_LAKE,
   :catch      => false,

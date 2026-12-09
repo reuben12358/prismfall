@@ -7,15 +7,15 @@ Logic test only: no screens. Dialogue and battle logs: `transcript.txt`.
 
 | | Check | Detail |
 |---|---|---|
-| PASS | event Pokemon: species/forms/abilities/moves/items valid (115) |  |
-| PASS | design/TRIAL_EVENTS.yaml: 242 events, keys and Condition strings valid |  |
+| PASS | event Pokemon: species/forms/abilities/moves/items valid (137) |  |
+| PASS | design/TRIAL_EVENTS.yaml: 323 events, keys and Condition strings valid |  |
 | PASS | every wired scene is reachable from a TALK row or another scene | [] |
-| PASS | quest scenes, conditions, steps, rewards, trainers valid (128 quests) |  |
-| PASS | every Trial has at least 8 quests | {:ELOWEN=>29, :ISENMAR=>12, :ZENITH=>11, :NADIR=>12, :ASHKAAR=>13, :OSSARIA=>12, :ANTUMBRA=>10, :CROWNHAVEN=>10, :POSTGAME=>19} |
-| PASS | Revision 16: event Pokemon declare :badges and it matches the quest data (28 declared) |  |
+| PASS | quest scenes, conditions, steps, rewards, trainers valid (156 quests) |  |
+| PASS | every Trial has at least 8 quests | {:ELOWEN=>38, :ISENMAR=>15, :ZENITH=>18, :NADIR=>14, :ASHKAAR=>15, :OSSARIA=>15, :ANTUMBRA=>11, :CROWNHAVEN=>11, :POSTGAME=>19} |
+| PASS | Revision 16: event Pokemon declare :badges and it matches the quest data (32 declared) |  |
 | PASS | Revision 16: no event Pokemon is a type answer to the next 2 Wardens when it can be obtained |  |
-| PASS | at least 8 event Pokemon in Chapters 0-2 | 11 |
-| PASS | at least 40 event Pokemon in all | 115 |
+| PASS | at least 8 event Pokemon in Chapters 0-2 | 12 |
+| PASS | at least 40 event Pokemon in all | 137 |
 | PASS | AS_LITTLE_CRUCIBLE locked with 1 badge (Revision 16: Litleo is Fire, Tamsin's answer) | locked |
 | PASS | AS_LITTLE_CRUCIBLE available with 2 badges | available |
 | PASS | AS_LITTLE_CRUCIBLE/offer used every scripted answer | 0 unused |
@@ -47,10 +47,10 @@ Logic test only: no screens. Dialogue and battle logs: `transcript.txt`.
 | PASS | EL_FIRST_LESSON/return used every scripted answer | 0 unused |
 | PASS | silence: done, Harmony +1 |  |
 | PASS | Elowen points 5 (2 + 1 + 2), rank Sapling | 5 |
-| PASS | Last Plank locked before Badge 1 (Revision 16: no Fighting type before Dorian) | locked |
-| PASS | Tide-Pool Feud locked before Badge 1 | locked |
+| PASS | Last Plank locked before Badge 2 (post-Reboot: no Fighting type before Gym 2 Dorian) | locked |
+| PASS | Tide-Pool Feud locked before Badge 2 | locked |
 | PASS | Last Plank: three planks -> :finish | finish |
-| PASS | Last Plank done via pf_trial_talk after Badge 1; Timburr 'Plank' Lv 13 has Mach Punch | Plank Lv13 |
+| PASS | Last Plank done via pf_trial_talk after Badge 2; Timburr 'Plank' Lv 24 has Mach Punch | Plank Lv24 |
 | PASS | after completion the berth event falls back to its idle line |   The Timburr hammers a plank into the berth, steps back, and stares at the sea. |
 | PASS | board: quest accepted from the lantern rope |  |
 | PASS | giver still briefs a board-accepted quest once |  |
@@ -137,9 +137,9 @@ Logic test only: no screens. Dialogue and battle logs: `transcript.txt`.
 | PASS | the gauntlet runs 9 bouts in the order helped, Vesper last | Lyra > Cadence > Aria > Forte > Sona > Lento > Noct > Carol > Vesper |
 | PASS | each bout on its Eeveelution's home field (host: Grand Stage) | FLOWER_GARDEN, NEON_GRID, WATER_SURFACE, VOLCANIC, MINDSCAPE, FROZEN_LAKE, NEW_MOON, FAIRY_TALE, GRAND_STAGE |
 | PASS | Flower Garden bout starts at stage 3 |  |
-| PASS | in the gauntlet each singer who chose Z-Power chose its own crystal's Z-move (8/9 did; the AI holds it back against an immune target) | Lyra:BLOOMDOOM@t1, Cadence:-, Aria:HYDROVORTEX@t1, Forte:INFERNOOVERDRIVE@t1, Sona:SHATTEREDPSYCHE@t1, Lento:SUBZEROSLAMMER@t1, Noct:BLACKHOLEECLIPSE@t1, Carol: |
-| PASS | Z-moves unleashed by the singers who got to act (5/9), each once | Lyra:BLOOMDOOM, Aria:HYDROVORTEX, Sona:SHATTEREDPSYCHE, Lento:SUBZEROSLAMMER, Noct:BLACKHOLEECLIPSE |
-| PASS | no healing between bouts: each bout starts with the HP the last one ended with | start HP [2334, 1810, 1710, 1236, 1236, 1045, 856, 793, 818] / end [1810, 1710, 1236, 1236, 1045, 856, 793, 818, 818] |
+| PASS | in the gauntlet each singer who chose Z-Power chose its own crystal's Z-move (7/9 did; the AI holds it back against an immune target) | Lyra:BLOOMDOOM@t1, Cadence:-, Aria:HYDROVORTEX@t1, Forte:INFERNOOVERDRIVE@t1, Sona:-, Lento:SUBZEROSLAMMER@t1, Noct:BLACKHOLEECLIPSE@t1, Carol:TWINKLETACKLE@t1, |
+| PASS | Z-moves unleashed by the singers who got to act (5/9), each once | Lyra:BLOOMDOOM, Aria:HYDROVORTEX, Lento:SUBZEROSLAMMER, Noct:BLACKHOLEECLIPSE, Carol:TWINKLETACKLE |
+| PASS | no healing between bouts: each bout starts with the HP the last one ended with | start HP [2334, 1810, 1675, 865, 865, 839, 628, 461, 231] / end [1810, 1675, 865, 865, 839, 628, 461, 231, 231] |
 | PASS | gauntlet won: 'The Eevee Octave' done, S177 EEVEE_OCTAVE_DONE on | done |
 | PASS | reward: an Eevee (Lv 70, Last Resort) + the Eevium Z, and no separate ring (SPINE Rev 23: the Warden's ring wakes it) | Eevee Lv70 |
 | PASS | Crownhaven points from Carol (4) + the Octave (5) | 9 |
@@ -218,7 +218,7 @@ Logic test only: no screens. Dialogue and battle logs: `transcript.txt`.
 | PASS | the Honest Court (Oath-Scribe, 247) records 'excellent' after the flinch: step :home | home |
 | PASS | Adequate Swords done: Metal Coat, +2 Ashkaar; the sign now reads (STILL.) | done |
 | PASS | Seven Bouts is on the Legate's rows, after Forte's and the Brazier Writ's |  |
-| PASS | Seven Bouts done without the barge's paper: all seven, Orrin first (Charcoal, Fire Stone) | ["Orrin", "Tavi", "Hollen", "Ilka", "Senna", "Rusk", "Corran", "Orrin", "Tavi", "Hollen", "Ilka", "Orrin", "Tavi", "Hollen", "Ilka", "Senna", "Rusk", "Corran",  |
+| PASS | Seven Bouts done without the barge's paper: all seven, Orrin first (Charcoal, Fire Stone) | ["Orrin", "Tavi", "Hollen", "Ilka", "Senna", "Rusk", "Corran", "Orrin", "Tavi", "Hollen", "Ilka", "Senna", "Rusk", "Corran"] |
 | PASS | with the Saltmere barge's paper (AS_LITTLE_CRUCIBLE :recruited) bout 1 is skipped: six fights | ["Tavi", "Hollen", "Ilka", "Senna", "Rusk", "Corran", "Tavi", "Hollen", "Ilka", "Senna", "Rusk", "Corran"] |
 | PASS | every bout runs with the bag shut (noBagItems); bout 4 is a double; bout 7 is on the Dragon's Den | [["Tavi", :VOLCANIC, false, true], ["Hollen", :VOLCANIC, false, true], ["Ilka", :VOLCANIC, true, true], ["Senna", :VOLCANIC, false, true], ["Rusk", :VOLCANIC, f |
 | PASS | Trial of Truth locked before the Caldera Crisis (S120) |  |
@@ -260,7 +260,7 @@ Logic test only: no screens. Dialogue and battle logs: `transcript.txt`.
 | PASS | one steed is not enough: still :steeds after Glastrier | steeds |
 | PASS | both steeds: the harvest bell, step :king | king |
 | PASS | the Harvest King: done, the Reins of Unity | done |
-| PASS | both cards are wired (no stubs); the Hatenna is registered; the priest's and the Abbess's keys exist with no rows yet | [true, true] |
+| PASS | both cards are wired (no stubs); the Hatenna is registered; the priest's and the Abbess's keys exist with no rows yet | [nil, nil] |
 | PASS | the umbrella waits for 11 badges: his idle line, no scene |  |
 | PASS | talk AN_UMBRELLA used every scripted answer | 0 unused |
 | PASS | a wrong answer leaves it open (taken, still on :fix, no Hatenna) | active |

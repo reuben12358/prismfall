@@ -224,7 +224,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Method | Pokémon (levels, rate) |
 |---|---|
 | Surf (from Badge 7) | Tentacool 19 (35%), Wingull 19 (25%), Finizen 19 (15%), Wailmer 19 (15%), Pelipper 19 (5%), Tentacruel 19 (5%) |
-| Old Rod | Magikarp 10–15 (60%), Finneon 10–15 (25%), Tentacool 11–15 (15%) |
+| Old Rod | Finneon 10–15 (50%), Tentacool 11–15 (30%), Wiglett 10–15 (20%) |
 | Good Rod (Ebbmouth, Ch4) | Krabby 19 (30%), Chewtle 19 (25%), Arrokuda 19 (25%), Wiglett 19 (15%), Staryu 19 (5%) |
 | Super Rod (Rimeholt, Ch11) | Kingler 19 (20%), Barraskewda 19 (20%), Lumineon 19 (20%), Staryu 19 (15%), Drednaw 19 (15%), Gyarados 19 (5%), Mantine 19 (5%) |
 | **After Badge 1** (added) | Old Rod: Chinchou 13–16 (rare, +5) |
@@ -272,7 +272,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 |---|---|
 | Grass (morning / day) | Pidove 5–7 (17%), Bounsweet 5–7 (12%), Smoliv 5–8 (12%), Zigzagoon 5–7 (12%), Gossifleur 5–7 (10%), Fidough 5–7 (9%), Nidoran♀ 5–7 (8%), Nidoran♂ 5–7 (8%), Pidgey 5–7 (5%), Shinx 5–7 (4%), Litleo 6–8 (3%) |
 | Grass (night) | Meowth 5–8 (15%), Hoothoot 5–7 (15%), Spinarak 5–7 (15%), Oddish 5–7 (15%), Nidoran♀ 5–7 (10%), Nidoran♂ 5–7 (10%), Poochyena 5–7 (10%), Nymble 5–7 (10%) |
-| Headbutt (low trees) | Pineco 5–8 (40%), Combee 5–8 (30%), Burmy 5–8 (20%), Munchlax 6–8 (5%), Cherubi 5–8 (5%) |
+| Headbutt (low trees) | Pineco 5–8 (40%), Combee 5–8 (30%), Burmy 5–8 (20%), Aipom 6–8 (5%), Cherubi 5–8 (5%) |
 | Headbutt (high trees) | Pineco 5–8 (40%), Combee 5–8 (30%), Squawkabilly 6–8 (20%), Aipom 5–8 (10%) |
 | **After Badge 1** (added) | Applin 13–16 (rare, +4), Skiddo 13–16 (rare, +3) |
 | **After Badge 2** (added) | Eevee 17–20 (rare, +4), Hoppip 17–20 (rare, +3); Headbutt (high): Shuckle 17–20 (rare, +3) |
@@ -341,16 +341,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
 | Tyrogue | 17 | Oran Berry | Guts | Fake Out, Mach Punch, Work Up, Tackle |
-| Mankey | 17 | Oran Berry | Vital Spirit | Low Kick, Fury Swipes, Leer, Focus Energy |
-| Riolu | 18 | Oran Berry | Inner Focus | Counter, Quick Attack, Feint, Metal Claw |
-| Pawmo | 18 | Oran Berry | Iron Fist | Arm Thrust, Nuzzle, Mach Punch, Dig |
-| Combusken | 19 | Oran Berry | Speed Boost | Double Kick, Flame Charge, Peck, Quick Attack |
+| Mankey | 17 | Oran Berry | Vital Spirit | Low Kick, Rock Tomb, Fury Swipes, Focus Energy |
+| Riolu | 18 | Oran Berry | Inner Focus | Counter, Bullet Punch, Quick Attack, Metal Claw |
+| Pawmo | 18 | Oran Berry | Iron Fist | Arm Thrust, Thunder Fang, Nuzzle, Mach Punch |
+| Combusken | 19 | Oran Berry | Speed Boost | Double Kick, Flame Charge, Rock Tomb, Quick Attack |
 | Sawk | 20 | Sitrus Berry | Sturdy | Low Sweep, Rock Tomb, Bulk Up, Double Kick |
 
-*Bag: Potion; IV 14/16/18.*
+*Bag: Potion; IV 16/18.*
 
 - **Hard:** Tyrogue 17 @Oran Berry, Mankey 17 @Oran Berry, Riolu 18 @Oran Berry, Pawmo 18 @Oran Berry, Combusken 19 @Oran Berry, Sawk 20 @Sitrus Berry
-- **Casual:** Tyrogue 15 @Oran Berry, Mankey 15 @Oran Berry, Riolu 16 @Oran Berry, Pawmo 16 @Oran Berry, Combusken 17 @Oran Berry, Sawk 18 @Sitrus Berry
+- **Casual:** Tyrogue 15 @Oran Berry, Mankey 15 @Oran Berry, Riolu 16 @Oran Berry, Sawk 18 @Sitrus Berry
 
 *Field note:* `:COLOSSEUM` boosts Fighting ×1.2 (×1.5 once knockouts build a Frenzy), punches/kicks ×1.2, and throws ×1.5; each KO rallies the crowd (+1 Atk or Sp. Atk for the finisher), while special Psychic attacks are booed (×0.8).
 *Tip:* Every teammate is neutral into Grass/Fire/Water starters so your starter shines cleanly. **Flying** and **Fairy** (Pidove, Pikipek, Rookidee, Fletchling, Fidough) tear through Tyrogue, Mankey, Riolu and Combusken; watch **Pawmo**'s Spark against birds. **Ace Sawk (Lv 20, Sturdy)** ALWAYS survives the first lethal hit at 1 HP — watch out for **Counter** on physical attackers! Break Sturdy with chip/Fake Out/entry damage or finish it cleanly with a special move.
@@ -418,7 +418,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 |---|---|
 | Grass (morning / day) | Wingull 13–16 (15%), Pikipek 13–16 (15%), Skwovet 13–16 (12%), Buneary 13–16 (12%), Cutiefly 13–16 (10%), Squawkabilly 14–16 (9%), Minccino 13–16 (9%), Krabby 13–16 (7%), Shellos 13–16 (6%), Hoppip 13–16 (5%) |
 | Grass (night) | Hoothoot 13–16 (20%), Skwovet 13–16 (15%), Spinarak 13–16 (15%), Meowth 13–16 (10%), Volbeat 13–16 (10%), Noibat 13–16 (10%), Wingull 13–16 (10%), Krabby 13–16 (10%) |
-| Old Rod | Magikarp 13–17 (50%), Wiglett 13–17 (20%), Corphish 13–17 (20%), Finneon 13–17 (10%) |
+| Old Rod | Wiglett 13–17 (40%), Corphish 13–17 (30%), Finneon 13–17 (30%) |
 | Good Rod (Ebbmouth, Ch4) | Corphish 19 (35%), Wiglett 19 (25%), Krabby 19 (20%), Shellder 19 (15%), Staryu 19 (5%) |
 | **After Badge 1** (added) | Binacle 13–16 (rare, +3), Spearow 13–16 (rare, +3) |
 | **After Badge 2** (added) | Pyukumuku 17–20 (rare, +3) |
@@ -460,7 +460,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Method | Pokémon (levels, rate) |
 |---|---|
 | Surf (from Badge 7) | Tentacool 19 (40%), Wingull 19 (30%), Wailmer 19 (20%), Pelipper 19 (10%) |
-| Old Rod | Magikarp 15–19 (60%), Finneon 15–19 (25%), Horsea 15–19 (15%) |
+| Old Rod | Finneon 15–19 (50%), Tentacool 15–19 (30%), Horsea 15–19 (20%) |
 | Good Rod (Ebbmouth, Ch4) | Horsea 19 (30%), Shellder 19 (30%), Carvanha 19 (25%), Chinchou 19 (15%) |
 | Super Rod (Rimeholt, Ch11) | Seadra 19 (30%), Sharpedo 19 (25%), Lanturn 19 (25%), Shellder 19 (20%) |
 | **After Badge 1** (added) | Old Rod: Clamperl 13–16 (rare, +3) |
@@ -537,7 +537,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
 | Smeargle | 27 | Sitrus Berry | Own Tempo | Fake Out, Pay Day, Encore, Parting Shot |
-| Chatot | 28 | Sitrus Berry | Tangled Feet | Chatter, Hyper Voice, Encore, Roost |
+| Chatot | 28 | Sitrus Berry | Tangled Feet | Chatter, Round, Encore, Roost |
 | Hisuian Zorua | 28 | Sitrus Berry | Illusion | Shadow Ball, Swift, Shadow Sneak, Snarl |
 | Ditto | 28 | Quick Powder | Imposter | Transform |
 | Kecleon | 29 | Sitrus Berry | Protean | Sucker Punch, Shadow Sneak, Drain Punch, Fake Out |
@@ -545,7 +545,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 *Bag: Super Potion; IV 18/20.*
 
-- **Hard:** Smeargle 26 @Focus Sash, Chatot 29 @Oran Berry, Hisuian Zorua 28 @Synthetic Seed, Ditto 27 @Sitrus Berry, Kecleon 29 @Sitrus Berry, Meloetta 30 @Silk Scarf
+- **Hard:** Smeargle 27 @Focus Sash, Chatot 29 @Throat Spray, Hisuian Zorua 29 @Synthetic Seed, Ditto 28 @Quick Powder, Kecleon 29 @Sitrus Berry, Meloetta 30 @Sitrus Berry
 - **Casual:** Smeargle 21 @Oran Berry, Chatot 24 @Oran Berry, Hisuian Zorua 24 @Oran Berry, Meloetta 27
 
 *Field note:* `:GRAND_STAGE` amplifies Normal ×1.3–1.5 and sound/dance moves ×1.3–1.5 as applause rises (Opening Night → Encore → Standing Ovation); stalling (`Protect`, `Recover`, `Substitute`) drops applause. Talking to Saltmere's named residents fills the house and turns Standing Ovation to *your* favour!
@@ -553,8 +553,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 ### Side quests
 
-- **The Last Plank** (`EL_LAST_PLANK`, The Quiet Way · Rec. Lv 13). the lantern rope (Brother Teasel's hand), the empty ferry berth (100). Unlock: Badges ≥ 1. Every morning a Timburr carries a plank down to the empty berth and nails it in. Every night the tide takes it. Teasel's note: "Help it finish." Reward: Potion ×2; +2 pts.
-- **The Tide-Pool Feud** (`EL_TIDE_POOL_FEUD`, The Quiet Way · Rec. Lv 14). Dobbs the shell-gatherer, the shell-gatherers' steps on Lacecliff Walk (527). Unlock: Badges ≥ 1. A Crabrawler and a Clobbopus have been fighting over one rock for three days. The shell-gatherers can't reach the pools. Reward: Super Potion ×2; +2 pts.
+- **The Last Plank** (`EL_LAST_PLANK`, The Quiet Way · Rec. Lv 26). the lantern rope (Brother Teasel's hand), the empty ferry berth (100). Unlock: Badges ≥ 2. Every morning a Timburr carries a plank down to the empty berth and nails it in. Every night the tide takes it. Teasel's note: "Help it finish." Reward: Potion ×2; +2 pts.
+- **The Tide-Pool Feud** (`EL_TIDE_POOL_FEUD`, The Quiet Way · Rec. Lv 26). Dobbs the shell-gatherer, the shell-gatherers' steps on Lacecliff Walk (527). Unlock: Badges ≥ 2. A Crabrawler and a Clobbopus have been fighting over one rock for three days. The shell-gatherers can't reach the pools. Reward: Super Potion ×2; +2 pts.
 - **The Borrowed Lanterns** (`EL_LANTERNS`, The Quiet Way · Rec. Lv 12). Sister Hollin, the Saltmere Lantern House (140). Unlock: S103 CH1_STARTER_GOT. The theatre district keeps 'borrowing' the Lantern House's lanterns as props. Five are missing before the Night of Floating. Reward: Silk Scarf; left_one: ₽400, RES+1; +3 pts.
 - **A Hole in the Sky** (`EL_PAINT_LOFT`, The Quiet Way · Rec. Lv 13). Marguerite Fane, the Lantern Theatre paint loft (145). Unlock: Badges ≥ 1 and S108 CH3_PAGEANT_DONE. The Mourner walked straight through the Pageant's painted sky. The scene-painter needs a new backdrop, and a second opinion. Reward: +1 pts.
 - **The Sound of Saltmere** (`EL_SOUND_OF_SALTMERE`, The Quiet Way · Rec. Lv 14). Sister Hollin, the Saltmere Lantern House (140). Unlock: Badges ≥ 1; after EL_LANTERNS. A koan: find the sound Saltmere makes when nobody is performing. Reward: +3 pts.
@@ -571,9 +571,9 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 **Event Pokémon this chapter:**
 
 - **Kecleon** Lv 13 (Protean): battle, Lantern Theatre prop room, Saltmere.
-- **Timburr "Plank"** Lv 13 (Guts): gift, The empty ferry berth, Ferrow's Landing (after Badge 1).
-- **Crabrawler** Lv 14 (Iron Fist): battle, The big tide-pool below Lacecliff Walk (after Badge 1).
-- **Clobbopus** Lv 14 (Technician): battle, The big tide-pool below Lacecliff Walk (after Badge 1).
+- **Timburr "Plank"** Lv 24 (Guts): gift, The empty ferry berth, Ferrow's Landing (after Badge 2 Dorian).
+- **Crabrawler** Lv 25 (Iron Fist): battle, The big tide-pool below Lacecliff Walk (after Badge 2 Dorian).
+- **Clobbopus** Lv 25 (Technician): battle, The big tide-pool below Lacecliff Walk (after Badge 2 Dorian).
 - **Smeargle "Brush"** Lv 14 (Technician): gift, Lantern Theatre paint loft, Saltmere.
 - **Ralts** Lv 13 (Trace): gift, End of the Saltmere breakwater, at night.
 - **Galarian Ponyta** Lv 15 (Pastel Veil): battle, The Glassed Orchard, after Badge 1.
@@ -626,7 +626,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Grass (morning / day) | Nymble 23–26 (13%), Buneary 23–26 (13%), Minccino 23–26 (13%), Crabrawler 23–26 (12%), Tandemaus 23–26 (12%), Squawkabilly 23–26 (12%), Surskit 23–26 (9%), Dwebble 23–26 (4%), Nacli 23–26 (4%), Sandygast 23–26 (4%), Bunnelby 23–26 (4%) |
 | Grass (night) | Tarountula 23–26 (17%), Volbeat 23–26 (13%), Spinarak 23–26 (13%), Hoothoot 23–26 (13%), Minccino 23–26 (12%), Tandemaus 23–26 (12%), Illumise 23–26 (8%), Nacli 23–26 (4%), Dwebble 23–26 (4%), Sandygast 23–26 (4%) |
 | Surf (from Badge 7) | Tentacool 29 (30%), Wingull 29 (25%), Shellos 29 (25%), Mantyke 29 (15%), Gastrodon 29 (5%) |
-| Old Rod | Magikarp 23–27 (50%), Remoraid 23–27 (30%), Finneon 23–27 (20%) |
+| Old Rod | Remoraid 23–27 (50%), Finneon 23–27 (35%), Krabby 23–27 (15%) |
 | Good Rod (Ebbmouth, Ch4) | Krabby 29 (30%), Corphish 29 (30%), Remoraid 29 (25%), Skrelp 29 (15%) |
 | Super Rod (Rimeholt, Ch11) | Kingler 29 (25%), Crawdaunt 29 (25%), Octillery 29 (25%), Dragalge 29 (15%), Sharpedo 29 (10%) |
 | Rock Smash (from Badge 2) | Dwebble 25–29 (50%), Nacli 25–29 (30%), Binacle 25–29 (20%) |
@@ -688,7 +688,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Grass (morning / day) | Flabébé 23–26 (18%), Cottonee 23–26 (14%), Azurill 23–26 (12%), Sentret 23–26 (10%), Bidoof 23–26 (10%), Surskit 23–26 (8%), Ducklett 23–26 (8%), Skiddo 23–26 (8%), Smoliv 23–26 (8%), Mareep 23–26 (4%) |
 | Grass (night) | Volbeat 23–26 (15%), Illumise 23–26 (15%), Oddish 23–26 (15%), Hoothoot 23–26 (12%), Spinarak 23–26 (10%), Kricketot 23–26 (10%), Morelull 23–26 (10%), Bidoof 23–26 (8%), Mareep 23–26 (5%) |
 | Surf (from Badge 7) | Marill 29 (40%), Ducklett 29 (30%), Psyduck 29 (20%), Azumarill 29 (10%) |
-| Old Rod | Magikarp 23–26 (45%), Goldeen 23–26 (30%), Basculin 23–26 (25%) |
+| Old Rod | Goldeen 23–26 (50%), Basculin 23–26 (35%), Poliwag 23–26 (15%) |
 | Good Rod (Ebbmouth, Ch4) | Goldeen 29 (35%), Basculin 29 (35%), Poliwag 29 (20%), Chewtle 29 (5%), Barboach 29 (5%) |
 | Super Rod (Rimeholt, Ch11) | Seaking 29 (35%), Basculin 29 (35%), Whiscash 29 (15%), Poliwhirl 29 (15%) |
 | **After Badge 2** (added) | Wooper 17–20 (rare, +3), Smeargle 17–20 (rare, +3) |
@@ -712,7 +712,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Grass (morning / day) | Flabébé 24–27 (12%), Doduo 24–27 (12%), Sentret 24–27 (12%), Sunkern 24–27 (12%), Bidoof 25–27 (10%), Spearow 24–27 (10%), Cottonee 24–27 (10%), Mankey 25–28 (8%), Pancham 25–28 (6%), Ponyta 25–28 (4%), Blitzle 25–28 (4%) |
 | Grass (night) | Stunky 24–27 (10%), Purrloin 24–27 (10%), Mankey 25–28 (10%), Hoothoot 24–27 (10%), Oddish 24–27 (10%), Venonat 24–27 (10%), Kricketot 24–27 (10%), Patrat 24–27 (10%), Morelull 24–27 (10%), Snubbull 24–27 (10%) |
 | Surf (from Badge 7) | Psyduck 29 (40%), Buizel 29 (25%), Marill 29 (20%), Floatzel 29 (10%), Golduck 29 (5%) |
-| Old Rod | Magikarp 24–27 (60%), Goldeen 24–27 (35%), Tympole 24–27 (5%) |
+| Old Rod | Goldeen 24–27 (60%), Poliwag 24–27 (35%), Tympole 24–27 (5%) |
 | Good Rod (Ebbmouth, Ch4) | Goldeen 29 (40%), Basculin 29 (25%), Chewtle 29 (20%), Poliwag 29 (10%), Barboach 29 (5%) |
 | Super Rod (Rimeholt, Ch11) | Seaking 29 (30%), Whiscash 29 (30%), Drednaw 29 (20%), Gyarados 29 (10%), Basculin 29 (10%) |
 | **After Badge 2** (added) | Deerling 17–20 (rare, +4), Hoppip 17–20 (rare, +3); night: Misdreavus 17–20 (rare, +3) |
@@ -799,7 +799,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 |---|---|
 | Grass | Yanma 29–31 (12%), Ledyba 29–31 (12%), Deerling 29–31 (12%), Paras 29–31 (12%), Kricketot 29–31 (11%), Rellor 29–31 (11%), Skiddo 29–31 (11%), Scyther 30–32 (5%), Pinsir 30–32 (5%), Eevee 29–31 (5%), Nincada 29–31 (4%) |
 | Surf (from Badge 7) | Surskit 34 (40%), Lotad 34 (30%), Lombre 34 (20%), Masquerain 34 (10%) |
-| Old Rod | Magikarp 28–32 (50%), Poliwag 28–32 (30%), Goldeen 28–32 (20%) |
+| Old Rod | Poliwag 28–32 (50%), Goldeen 28–32 (35%), Surskit 28–32 (15%) |
 | Good Rod (Ebbmouth, Ch4) | Poliwag 30–34 (40%), Goldeen 30–34 (30%), Basculin 30–34 (20%), Lotad 30–34 (10%) |
 | Super Rod (Rimeholt, Ch11) | Poliwhirl 34 (30%), Seaking 34 (30%), Basculin 34 (25%), Lombre 34 (15%) |
 | **After Badge 3** (added) | Tangela 21–24 (rare, +3), Fomantis 21–24 (rare, +3) |
@@ -851,7 +851,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Lokix | 34 | Silver Powder | Swarm | Lunge, Assurance, Low Kick, U-turn |
 | Leavanny "Bobbin" | 35 | Telluric Seed | Chlorophyll | Seed Bomb, X-Scissor, Swords Dance, Protect |
 
-*Bag: Super Potion, Super Potion; IV 16/18/20.*
+*Bag: Super Potion, Super Potion; IV 18/20.*
 
 - **Hard:** Masquerain 33 @Focus Sash, Araquanid 34 @Sitrus Berry, Crustle 34 @Sitrus Berry, Lokix 34 @Silver Powder, Ribombee 35 @Sitrus Berry, Leavanny 35 @Telluric Seed
 - **Casual:** Masquerain 30, Crustle 31, Ribombee 31, Leavanny 32 @Oran Berry
@@ -868,15 +868,15 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Masquerain | 20 | Sitrus Berry | Intimidate | Struggle Bug, Bubble Beam, Quick Attack, Sticky Web |
-| Joltik | 20 | Oran Berry | Compound Eyes | Electroweb, Struggle Bug, Bug Bite, Thunder Wave |
-| Larvesta | 21 | Oran Berry | Flame Body | Flame Charge, Struggle Bug, Leech Life, String Shot |
-| Scyther | 21 | Eviolite | Technician | Fury Cutter, Wing Attack, Quick Attack, Focus Energy |
+| Masquerain | 33 | Sitrus Berry | Intimidate | Struggle Bug, Bubble Beam, Air Cutter, Sticky Web |
+| Joltik | 33 | Eviolite | Compound Eyes | Electroweb, Bug Buzz, Discharge, Thunder Wave |
+| Larvesta | 34 | Eviolite | Flame Body | Flame Charge, Struggle Bug, Leech Life, Will-O-Wisp |
+| Scyther | 35 | Eviolite | Technician | Wing Attack, Bug Bite, Quick Attack, Swords Dance |
 
-*Bag: Super Potion; IV 12.*
+*Bag: Super Potion, Super Potion; IV 20/22.*
 
-- **Hard:** Masquerain 20 @Sitrus Berry, Joltik 20 @Oran Berry, Araquanid 21 @Sitrus Berry, Larvesta 21 @Oran Berry, Scyther 21 @Eviolite
-- **Casual:** Masquerain 18 @Sitrus Berry, Larvesta 19 @Oran Berry, Scyther 19 @Eviolite
+- **Hard:** Masquerain 34 @Focus Sash, Joltik 34 @Eviolite, Larvesta 35 @Eviolite, Scyther 35 @Eviolite
+- **Casual:** Masquerain 30 @Oran Berry, Joltik 31 @Oran Berry, Scyther 32 @Sitrus Berry
 
 *Tip:* Rock spread moves punish Masquerain, Larvesta and Scyther together (Larvesta resists Fire, so Rock is cleaner).
 
@@ -1129,15 +1129,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Staravia | 35 | Telluric Seed | Intimidate | Wing Attack, Quick Attack, Aerial Ace, Endeavor |
-| Sandile | 35 | Oran Berry | Moxie | Bite, Rock Tomb, Sand Tomb, Hone Claws |
-| Honedge "Morwen" | 35 | Oran Berry | No Guard | Slash, Shadow Sneak, Aerial Ace, Fury Cutter |
-| **Starter**† | 37 | Oran Berry | (slot 0) | (regenerated for the swapped species) |
+| Staraptor | 35 | Telluric Seed | Intimidate | Close Combat, Aerial Ace, Quick Attack, Endeavor |
+| Krokorok | 35 | Soft Sand | Moxie | Crunch, Dig, Rock Tomb, Hone Claws |
+| Doublade | 36 | Eviolite | No Guard | Iron Head, Shadow Sneak, Aerial Ace, Swords Dance |
+| Kirlia | 36 | Sitrus Berry | Trace | Psychic, Draining Kiss, Calm Mind, Magical Leaf |
+| **Starter**† | 38 | Sitrus Berry | Blaze | (regenerated for the swapped species) |
 
-*Bag: Super Potion; IV 12.*
+*Bag: Super Potion, Super Potion; IV 22/24.*
 
-- **Hard:** Staravia 35 @Telluric Seed, Sandile 35 @Oran Berry, Deino 35 @Oran Berry, Honedge 35 @Eviolite, Starter 37 @Sitrus Berry
-- **Casual:** Honedge 33 @Oran Berry, Starter 35 @Oran Berry
+- **Hard:** Staraptor 37 @Telluric Seed, Krokorok 36 @Soft Sand, Scyther 37 @Eviolite, Doublade 37 @Eviolite, Starter 39 @Expert Belt
+- **Casual:** Krokorok 33 @Oran Berry, Doublade 34 @Sitrus Berry, Starter 36 @Sitrus Berry
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
@@ -1169,7 +1170,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Crawdaunt | 39 | Sitrus Berry | Adaptability | Liquidation, Knock Off, Aqua Jet, Swords Dance |
 | Gyarados "Lucky" | 40 | Elemental Seed | Intimidate | Waterfall, Crunch, Ice Fang, Dragon Dance |
 
-*Bag: Super Potion, Super Potion; IV 18/20/22.*
+*Bag: Super Potion, Super Potion; IV 24/28.*
 
 - **Hard:** Pelipper 38 @Damp Rock, Lanturn 39 @Leftovers, Gastrodon 39 @Sitrus Berry, Floatzel 39 @Mystic Water, Crawdaunt 40 @Focus Sash, Gyarados 40 @Elemental Seed
 - **Casual:** Pelipper 35, Lanturn 35, Floatzel 36, Gyarados 37 @Sitrus Berry
@@ -1478,7 +1479,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Pawmot | 43 | Sitrus Berry | Volt Absorb | Thunder Punch, Close Combat, Ice Punch, Fake Out |
 | Rotom (Wash Rotom) "Camera" | 44 | Sitrus Berry | Levitate | Thunderbolt, Hex, Hydro Pump, Thunder Wave |
 
-*Bag: Hyper Potion, Hyper Potion; IV 18/20/22.*
+*Bag: Hyper Potion, Hyper Potion; IV 24/28.*
 
 - **Hard:** Luxray 43 @Sitrus Berry, Electabuzz 43 @Synthetic Seed, Heliolisk 43 @Expert Belt, Toxtricity 44 @Throat Spray, Pawmot 44 @Focus Sash, Rotom (Wash Rotom) 44 @Leftovers
 - **Casual:** Luxray 39 @Magnet, Toxtricity 40, Rotom (Wash Rotom) 41 @Sitrus Berry
@@ -1690,11 +1691,11 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Sandaconda | 46 | Telluric Seed | Sand Spit | Bulldoze, Glare, Rock Slide, Coil |
 | Krookodile | 47 | Sitrus Berry | Moxie | Crunch, Stomping Tantrum, Rock Slide, Fire Fang |
 | Excadrill | 47 | Sitrus Berry | Sand Rush | Drill Run, Iron Head, Rock Slide, Rapid Spin |
-| Claydol "Effigy" | 48 | Leftovers | Levitate | Earth Power, Psychic, Ice Beam, Rapid Spin |
+| Claydol "Effigy" | 49 | Leftovers | Levitate | Earth Power, Psychic, Ice Beam, Rapid Spin |
 
-*Bag: Hyper Potion, Hyper Potion; IV 20/22.*
+*Bag: Hyper Potion, Hyper Potion; IV 31.*
 
-- **Hard:** Hippowdon 47 @Smooth Rock, Dugtrio 47 @Focus Sash, Sandaconda 47 @Telluric Seed, Krookodile 48 @Expert Belt, Excadrill 48 @Sitrus Berry, Claydol 48 @Leftovers
+- **Hard:** Hippowdon 47 @Smooth Rock, Dugtrio 47 @Focus Sash, Sandaconda 47 @Telluric Seed, Krookodile 48 @Expert Belt, Excadrill 49 @Sitrus Berry, Claydol 50 @Leftovers
 - **Casual:** Hippowdon 43 @Smooth Rock, Krookodile 44, Claydol 45 @Soft Sand
 
 *Field note:* `:DESERT` boosts Ground & Fire ×1.2, weakens Water (×0.8) and Ice (×0.75), activates sand abilities automatically, and lets Ground types burrow (special attacks deal ×0.67). Rain or three Water moves flip it into a **Superbloom**!
@@ -1704,16 +1705,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Staravia | 46 | Sharp Beak | Intimidate | Aerial Ace, Quick Attack, Take Down, Double Team |
-| Scyther | 46 | Eviolite | Technician | Aerial Ace, Bug Bite, Quick Attack, Swords Dance |
-| Krokorok | 46 | Soft Sand | Moxie | Crunch, Dig, Sand Tomb, Swagger |
-| Doublade "Morwen" | 47 | Eviolite | No Guard | Slash, Shadow Sneak, Iron Head, Aerial Ace |
-| **Starter**† | 48 | Oran Berry | (slot 0) | (regenerated for the swapped species) |
+| Staraptor | 46 | Sharp Beak | Intimidate | Brave Bird, Close Combat, Quick Attack, U-turn |
+| Scizor | 46 | Sitrus Berry | Technician | Bullet Punch, X-Scissor, Aerial Ace, Swords Dance |
+| Krookodile | 47 | Soft Sand | Moxie | Crunch, Earthquake, Rock Slide, Taunt |
+| Doublade | 48 | Eviolite | No Guard | Iron Head, Shadow Sneak, Sacred Sword, Swords Dance |
+| **Starter**† | 49 | Expert Belt | Blaze | (regenerated for the swapped species) |
 
-*Bag: Hyper Potion, Hyper Potion; IV 18.*
+*Bag: Hyper Potion, Hyper Potion; IV 26/28.*
 
-- **Hard:** Staravia 47 @Sharp Beak, Scyther 47 @Eviolite, Krokorok 47 @Eviolite, Doublade 48 @Eviolite, Starter 48 @Sitrus Berry
-- **Casual:** Staravia 44 @Sharp Beak, Doublade 45 @Eviolite, Starter 46 @Oran Berry
+- **Hard:** Staraptor 47 @Sharp Beak, Scizor 47 @Metal Coat, Krookodile 48 @Soft Sand, Zweilous 48 @Eviolite, Doublade 49 @Eviolite, Starter 50 @Expert Belt
+- **Casual:** Staraptor 44 @Sitrus Berry, Doublade 45 @Eviolite, Starter 46 @Sitrus Berry
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
@@ -1952,11 +1953,11 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Crobat | 50 | Synthetic Seed | Inner Focus | Cross Poison, Wing Attack, Bite, Tailwind |
 | Salazzle | 50 | Black Sludge | Corrosion | Fake Out, Venoshock, Heat Wave, Protect |
 | Drapion | 51 | Sitrus Berry | Battle Armor | Cross Poison, Knock Off, Earthquake, Protect |
-| Toxapex "Ward" | 52 | Black Sludge | Merciless | Venoshock, Scald, Baneful Bunker, Recover |
+| Toxapex "Ward" | 53 | Black Sludge | Merciless | Venoshock, Scald, Baneful Bunker, Recover |
 
-*Bag: Hyper Potion, Hyper Potion; IV 18/24.*
+*Bag: Hyper Potion, Hyper Potion; IV 31.*
 
-- **Hard:** Galarian Weezing 51 @Black Sludge, Amoonguss 52 @Black Sludge, Crobat 51 @Synthetic Seed, Salazzle 51 @Black Sludge, Drapion 52 @Life Orb, Toxapex 52 @Rocky Helmet
+- **Hard:** Galarian Weezing 51 @Black Sludge, Amoonguss 52 @Black Sludge, Crobat 51 @Synthetic Seed, Salazzle 51 @Black Sludge, Drapion 53 @Life Orb, Toxapex 54 @Rocky Helmet
 - **Casual:** Galarian Weezing 47 @Black Sludge, Amoonguss 48 @Black Sludge, Drapion 48 @Scope Lens, Toxapex 49 @Black Sludge
 
 *Field note:* `:CORROSIVE_MIRE` boosts Poison ×1.5 (secondary effects ×1.5 likely), **Poison hits Steel super effectively**, and Grass/mud moves gain Poison typing. **`Misty Terrain` or `Purify` cleanses the mire into `:WATER_SURFACE`!**
@@ -2212,16 +2213,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Torkoal | 53 | Sitrus Berry | Drought | Lava Plume, Earth Power, Will-O-Wisp, Clear Smog |
+| Torkoal | 53 | Heat Rock | Drought | Lava Plume, Earth Power, Will-O-Wisp, Clear Smog |
 | Camerupt | 54 | Cameruptite | Magma Armor | Lava Plume, Earth Power, Rock Slide, Amnesia |
 | Magmortar | 54 | Charcoal | Flame Body | Flamethrower, Thunderbolt, Clear Smog, Confuse Ray |
 | Arcanine | 55 | Sitrus Berry | Intimidate | Flare Blitz, Crunch, Extreme Speed, Roar |
-| Ceruledge | 55 | Sitrus Berry | Flash Fire | Bitter Blade, Shadow Claw, Shadow Sneak, Swords Dance |
-| Coalossal "Anvil" | 56 | Sitrus Berry | Steam Engine | Tar Shot, Heat Crash, Smack Down, Rock Slide |
+| Ceruledge | 55 | Expert Belt | Flash Fire | Bitter Blade, Shadow Claw, Shadow Sneak, Swords Dance |
+| Coalossal "Anvil" | 57 | Sitrus Berry | Steam Engine | Tar Shot, Heat Crash, Smack Down, Rock Slide |
 
-*Bag: Mega Ring, Hyper Potion, Hyper Potion; IV 24/26.*
+*Bag: Mega Ring, Hyper Potion, Hyper Potion; IV 31/31,31,31,0,31,31.*
 
-- **Hard:** Torkoal 55 @Heat Rock, Camerupt 55 @Cameruptite, Centiskorch 55 @Charcoal, Magmortar 56 @Elemental Seed, Arcanine 56 @Sitrus Berry, Coalossal 56 @Weakness Policy
+- **Hard:** Torkoal 55 @Heat Rock, Camerupt 55 @Cameruptite, Centiskorch 55 @Charcoal, Magmortar 56 @Elemental Seed, Arcanine 57 @Sitrus Berry, Coalossal 58 @Weakness Policy
 - **Casual:** Torkoal 51 @Sitrus Berry, Magmortar 52 @Charcoal, Arcanine 52 @Sitrus Berry, Coalossal 53 @Sitrus Berry
 
 *Field note:* `:VOLCANIC` boosts Fire ×1.5, weakens Ice ×0.5, superheats Rock moves, and lets quakes prime an end-of-round eruption. **Mega Camerupt** (your first NPC Mega Evolution!) primes the volcano when it Mega Evolves. Two big Water/Ice hits, Rain, or Sand quench the floor into **Cinderglass (`:ASHEN_WASTE`)**, where Coalossal "Anvil" still thrives!
@@ -2359,10 +2360,10 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | The Tailings (692) | Scrapyard (`:SCRAPYARD`) | _no wild encounters_ |
 | The Rootdeep (680) | Cave (`:CAVE`) | Cave: Machoke 52–56, Gurdurr 52–56, Scraggy 52–56, Foongus 52–56, Parasect 52–56, Shiinotic 52–56, Golbat 52–56, Amoonguss 52–56, Breloom 52–56, Toxicroak 52–56, Liepard 52–56, Toedscruel 52–56, Bramblin 52–56, Drapion 53–56, Mabosstiff 52–56 |
 | Lanternroot (690) | Cave (`:CAVE`) | _no wild encounters_ |
-| Prism Falls (681) | Rainbow (`:RAINBOW`) | Grass: Swirlix 54–58, Spritzee 54–58, Clefairy 54–58, Jigglypuff 54–58, Impidimp 54–58, Altaria 54–58, Jumpluff 54–58, Milcery 54–58, Chimecho 54–58, Klefki 54–58, Girafarig 54–58, Sawsbuck 54–58, Ribombee 54–58, Togepi 54–58, Snorlax 55–58; Surf: Poliwhirl 54–58, Golduck 54–58, Floatzel 54–58, Azumarill 54–58, Masquerain 54–58; Old Rod: Magikarp 43–53, Goldeen 43–53; Good Rod: Goldeen 53–58, Poliwhirl 53–58, Seaking 53–58, Dratini 53–58 |
+| Prism Falls (681) | Rainbow (`:RAINBOW`) | Grass: Swirlix 54–58, Spritzee 54–58, Clefairy 54–58, Jigglypuff 54–58, Impidimp 54–58, Altaria 54–58, Jumpluff 54–58, Milcery 54–58, Chimecho 54–58, Klefki 54–58, Girafarig 54–58, Sawsbuck 54–58, Ribombee 54–58, Togepi 54–58, Munchlax 55–58; Surf: Poliwhirl 54–58, Golduck 54–58, Floatzel 54–58, Azumarill 54–58, Masquerain 54–58; Old Rod: Magikarp 43–53, Goldeen 43–53; Good Rod: Goldeen 53–58, Poliwhirl 53–58, Seaking 53–58, Horsea 53–58 |
 | The Briarway (693) | Fairy Tale (`:FAIRY_TALE`) | _no wild encounters_ |
-| Grudgestone Quarry (684) | Cave (`:CAVE`) | Cave: Machoke 53–57, Gurdurr 53–57, Scraggy 53–57, Boldore 53–57, Graveler 53–57, Mienfoo 53–57, Pawniard 53–57, Pawmo 53–57, Croagunk 53–57, Glimmet 53–57, Hariyama 53–57, Stonjourner 54–57, Jangmo-o 53–57 |
-| Grudgestone Quarry B1F (685) | Cave (`:CAVE`) | Cave: Pawniard 55–58, Machoke 55–58, Gurdurr 55–58, Graveler 55–58, Scrafty 55–58, Mienfoo 55–58, Toxicroak 55–58, Mabosstiff 55–58, Onix 55–58, Jangmo-o 55–58, Pupitar 55–58, Skuntank 55–58, Glimmora 55–58, Hakamo-o 55–58 |
+| Grudgestone Quarry (684) | Cave (`:CAVE`) | Cave: Machoke 53–57, Gurdurr 53–57, Scraggy 53–57, Boldore 53–57, Graveler 53–57, Mienfoo 53–57, Pawniard 53–57, Pawmo 53–57, Croagunk 53–57, Glimmet 53–57, Hariyama 53–57, Stonjourner 54–57, Druddigon 53–57 |
+| Grudgestone Quarry B1F (685) | Cave (`:CAVE`) | Cave: Pawniard 55–58, Machoke 55–58, Gurdurr 55–58, Graveler 55–58, Scrafty 55–58, Mienfoo 55–58, Toxicroak 55–58, Mabosstiff 55–58, Onix 55–58, Druddigon 55–58, Skuntank 55–58, Boldore 55–58, Rhyhorn 55–58, Glimmora 55–58 |
 | Echo Coliseum (688) | The Bleed (`:BLEED`) | Grass: Falinks 56–59, Hitmonlee 56–59, Hitmonchan 56–59, Hitmontop 56–59, Passimian 56–59, Medicham 56–59, Mienshao 58–59, Pangoro 56–59, Crabominable 56–59, Sawk 56–59, Throh 56–59, Grapploct 56–59, Annihilape 56–59, Lucario 56–59, Sirfetch'd 56–59 |
 | Hollow Sanctuary (698) | Silkwood (`:SILKWOOD`) | _no wild encounters_ |
 | Meridian Black Site (699) | Factory (`:FACTORY`) | _no wild encounters_ |
@@ -2486,13 +2487,13 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Whimsicott | 58 | Sitrus Berry | Prankster | Energy Ball, Moonblast, Grassy Terrain, Tailwind |
 | Florges "Everbloom" | 58 | Leftovers | Flower Veil | Moonblast, Energy Ball, Calm Mind, Synthesis |
 | Lilligant | 59 | Magical Seed | Own Tempo | Petal Dance, Quiver Dance, Sleep Powder, Giga Drain |
-| Shiinotic | 59 | Leftovers | Effect Spore | Spore, Strength Sap, Moonblast, Giga Drain |
-| Roserade | 59 | Black Sludge | Natural Cure | Giga Drain, Sludge Bomb, Shadow Ball, Synthesis |
-| Tsareena "Sweetpea" | 60 | Sitrus Berry | Queenly Majesty | Trop Kick, High Jump Kick, Play Rough, Rapid Spin |
+| Shiinotic | 60 | Leftovers | Effect Spore | Spore, Strength Sap, Moonblast, Giga Drain |
+| Roserade | 60 | Black Sludge | Natural Cure | Giga Drain, Sludge Bomb, Shadow Ball, Synthesis |
+| Tsareena "Sweetpea" | 62 | Sitrus Berry | Queenly Majesty | Trop Kick, High Jump Kick, Play Rough, Rapid Spin |
 
-*Bag: Hyper Potion, Hyper Potion; IV 22/24/26.*
+*Bag: Hyper Potion, Hyper Potion; IV 31.*
 
-- **Hard:** Whimsicott 59 @Focus Sash, Florges 59 @Leftovers, Shiinotic 59 @Sitrus Berry, Roserade 60 @Expert Belt, Lilligant 60 @Magical Seed, Tsareena 60 @Expert Belt
+- **Hard:** Whimsicott 59 @Focus Sash, Florges 59 @Leftovers, Shiinotic 59 @Sitrus Berry, Roserade 61 @Expert Belt, Lilligant 61 @Magical Seed, Tsareena 63 @Expert Belt
 - **Casual:** Whimsicott 55, Lilligant 56, Roserade 56, Tsareena 57 @Sitrus Berry
 
 *Field note:* `:FLOWER_GARDEN` starts at **Stage 1 + the number of hedges left standing in your gym puzzle** (max 5: Grass ×1.1 → ×2.0, Bug & Fire scale up too!). Whimsicott's Telluric Seed and Grassy Terrain push growth higher.
@@ -2711,13 +2712,13 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Alolan Ninetales | 61 | Sitrus Berry | Snow Warning | Aurora Veil, Ice Beam, Moonblast, Freeze-Dry |
 | Cloyster | 62 | White Herb | Skill Link | Shell Smash, Icicle Spear, Razor Shell, Ice Shard |
 | Glalie | 62 | Glalitite | Inner Focus | Double-Edge, Ice Shard, Crunch, Taunt |
-| Walrein | 63 | Sitrus Berry | Thick Fat | Ice Beam, Brine, Encore, Protect |
-| Avalugg | 63 | Sitrus Berry | Sturdy | Avalanche, Body Press, Rapid Spin, Recover |
-| Mamoswine "Matriarch" | 64 | Elemental Seed | Thick Fat | High Horsepower, Icicle Crash, Ice Shard, Knock Off |
+| Walrein | 64 | Sitrus Berry | Thick Fat | Ice Beam, Brine, Encore, Protect |
+| Avalugg | 64 | Sitrus Berry | Sturdy | Avalanche, Body Press, Rapid Spin, Recover |
+| Mamoswine "Matriarch" | 66 | Elemental Seed | Thick Fat | High Horsepower, Icicle Crash, Ice Shard, Knock Off |
 
-*Bag: Mega Ring, Full Restore, Full Restore; IV 24.*
+*Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Alolan Ninetales 63 @Light Clay, Cloyster 63 @White Herb, Glalie 64 @Glalitite, Walrein 64 @Leftovers, Avalugg 64 @Rocky Helmet, Mamoswine 64 @Life Orb
+- **Hard:** Alolan Ninetales 63 @Light Clay, Cloyster 63 @White Herb, Glalie 64 @Glalitite, Walrein 65 @Leftovers, Avalugg 65 @Rocky Helmet, Mamoswine 67 @Life Orb
 - **Casual:** Alolan Ninetales 59 @Sitrus Berry, Glalie 60 @Glalitite, Walrein 60 @Sitrus Berry, Avalugg 60 @Sitrus Berry, Mamoswine 61 @Never-Melt Ice
 
 *Field note:* `:FROZEN_LAKE` boosts Ice ×1.5, freezes Rock moves into dual-Ice boulders, boosts skater Speed, and cracks into `:WATER_SURFACE` after 3 Fire/quake hits (or 3 turns of sun). **Mega Glalie** resets the crack counter once when it Mega Evolves!
@@ -2876,13 +2877,13 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Pelipper | 65 | Sitrus Berry | Keen Eye | Tailwind, Wide Guard, Air Slash, Scald |
 | Noivern | 66 | Life Orb | Infiltrator | Hurricane, Hyper Voice, Air Slash, Sunny Day |
 | Pidgeot "Post" | 66 | Pidgeotite | Big Pecks | Hurricane, Heat Wave, Roost, Protect |
-| Oricorio (Pom-Pom Style) | 67 | Elemental Seed | Dancer | Revelation Dance, Air Slash, Helping Hand, Roost |
-| Kilowattrel | 67 | Sharp Beak | Wind Power | Thunderbolt, Air Slash, Volt Switch, Protect |
-| Corviknight "Taxi" | 68 | Leftovers | Mirror Armor | Brave Bird, Iron Head, Bulk Up, Roost |
+| Oricorio (Pom-Pom Style) | 68 | Elemental Seed | Dancer | Revelation Dance, Air Slash, Helping Hand, Roost |
+| Kilowattrel | 68 | Sharp Beak | Wind Power | Thunderbolt, Air Slash, Volt Switch, Protect |
+| Corviknight "Taxi" | 70 | Leftovers | Mirror Armor | Brave Bird, Iron Head, Bulk Up, Roost |
 
-*Bag: Mega Ring, Full Restore, Full Restore; IV 28.*
+*Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Pelipper 67 @Sitrus Berry, Noivern 68 @Life Orb, Pidgeot 67 @Pidgeotite, Oricorio (Pom-Pom Style) 68 @Elemental Seed, Kilowattrel 68 @Magnet, Corviknight 68 @Leftovers
+- **Hard:** Pelipper 67 @Sitrus Berry, Noivern 68 @Life Orb, Pidgeot 67 @Pidgeotite, Oricorio (Pom-Pom Style) 69 @Elemental Seed, Kilowattrel 69 @Magnet, Corviknight 71 @Leftovers
 - **Casual:** Pelipper 63 @Sitrus Berry, Noivern 64 @Sitrus Berry, Pidgeot 63 @Pidgeotite, Kilowattrel 64 @Sharp Beak, Corviknight 65 @Leftovers
 
 *Field note:* `:STORMFRONT` boosts Electric ×1.3, Flying ×1.2 and wind moves ×1.2 (making Hurricane & Thunder never miss), extends Tailwind by 2 turns, and blows away entry hazards. Two Sunny Days turn it into `:RAINBOW`.
@@ -3141,13 +3142,13 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Bronzong | 69 | Mental Herb | Levitate | Trick Room, Gyro Ball, Payback, Stealth Rock |
 | Slowbro | 70 | Slowbronite | Regenerator | Psychic, Scald, Calm Mind, Slack Off |
 | Espeon | 70 | Life Orb | Magic Bounce | Psychic, Shadow Ball, Dazzling Gleam, Calm Mind |
-| Gothitelle | 71 | Leftovers | Competitive | Psychic, Thunderbolt, Trick Room, Calm Mind |
-| Reuniclus | 71 | Leftovers | Magic Guard | Psychic, Focus Blast, Shadow Ball, Recover |
-| Hatterene "Hush" | 72 | Sitrus Berry | Magic Bounce | Psychic Noise, Dazzling Gleam, Mystical Fire, Trick Room |
+| Gothitelle | 72 | Leftovers | Competitive | Psychic, Thunderbolt, Trick Room, Calm Mind |
+| Reuniclus | 72 | Leftovers | Magic Guard | Psychic, Focus Blast, Shadow Ball, Recover |
+| Hatterene "Hush" | 74 | Sitrus Berry | Magic Bounce | Psychic Noise, Dazzling Gleam, Mystical Fire, Trick Room |
 
-*Bag: Mega Ring, Full Restore, Full Restore; IV 28.*
+*Bag: Mega Ring, Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
 
-- **Hard:** Bronzong 71 @Mental Herb, Slowbro 71 @Slowbronite, Espeon 72 @Life Orb, Gothitelle 72 @Leftovers, Reuniclus 72 @Life Orb, Hatterene 72 @Life Orb
+- **Hard:** Bronzong 71 @Mental Herb, Slowbro 71 @Slowbronite, Espeon 72 @Life Orb, Gothitelle 73 @Leftovers, Reuniclus 73 @Life Orb, Hatterene 75 @Life Orb
 - **Casual:** Bronzong 67 @Mental Herb, Slowbro 67 @Slowbronite, Espeon 68 @Sitrus Berry, Reuniclus 68 @Sitrus Berry, Hatterene 69 @Sitrus Berry
 
 *Field note:* `:MINDSCAPE` boosts Psychic ×1.5 and Dark/Ghost ×1.2, extends Trick Room/Wonder Room/Magic Room, and wakes sleepers fast. Dark attacks curdle it into Nightmare; `Topsy-Turvy` or 3 sound moves (`Psychic Noise`!) flip it `:INVERSE`. On Hard, her ace Hatterene is a 2-bar boss (`WARDEN_ACE_2BAR`).
@@ -3242,7 +3243,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Yesterday's Road (772) | Inverse (`:INVERSE`) | _no wild encounters_ |
 | Vigil (770) | Hollow Cathedral (`:HOLLOW_CATHEDRAL`) | _no wild encounters_ |
 | The Obsidian Barrows (760) | Inverse (`:INVERSE`) | Grass: Xatu 68–72, Inkay 68–72, Claydol 68–72, Liepard 68–72, Mightyena 68–72, Misdreavus 68–72, Palossand 68–72, Bronzong 68–72, Golurk 68–72, Gothitelle 68–72, Musharna 68–72, Absol 68–72, Zoroark 68–72, Houndstone 68–72, Runerigus 68–72, Gardevoir 68–72 |
-| Spinefall Gorge (761) | Desert (`:DESERT`) | Grass: Donphan 70–74, Rhydon 70–74, Mudsdale 70–74, Sandslash 70–74, Lycanroc 70–74, Hippowdon 70–74, Krookodile 70–74, Garganacl 70–74, Klawf 70–74, Flygon 70–74, Gogoat 70–74, Ursaring 70–74, Sudowoodo 70–74, Orthworm 70–74; Surf: Poliwhirl 68–74, Golduck 68–74, Floatzel 68–74, Azumarill 68–74, Swanna 68–74, Gyarados 68–74; Old Rod: Magikarp 43–53, Goldeen 43–53; Good Rod: Seaking 63–71, Poliwhirl 63–71, Basculin 63–71 |
+| Spinefall Gorge (761) | Desert (`:DESERT`) | Grass: Donphan 70–74, Rhydon 70–74, Mudsdale 70–74, Sandslash 70–74, Lycanroc 70–74, Hippowdon 70–74, Krookodile 70–74, Garganacl 70–74, Klawf 70–74, Flygon 70–74, Gogoat 70–74, Ursaring 70–74, Sudowoodo 70–74, Orthworm 70–74; Surf: Poliwhirl 68–74, Golduck 68–74, Floatzel 68–74, Azumarill 68–74, Swanna 68–74, Gyarados 68–74; Old Rod: Magikarp 43–53, Goldeen 43–53; Good Rod: Seaking 63–71, Basculin 63–71, Poliwhirl 63–71, Dratini 63–71 |
 | The Vertebrae (773) | Mountain (`:MOUNTAIN`) | _no wild encounters_ |
 | Cragholm (360) | Desert (`:DESERT`) | _no wild encounters_ |
 | Cragholm - Lift Galleries (363) | Cave (`:CAVE`) | _no wild encounters_ |
@@ -3374,15 +3375,15 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
 | Carbink | 73 | Light Clay | Sturdy | Stealth Rock, Power Gem, Dazzling Gleam, Reflect |
-| Alolan Golem | 74 | Sitrus Berry | Galvanize | Double-Edge, Stone Edge, Earthquake, Explosion |
+| Cradily | 74 | Leftovers | Storm Drain | Giga Drain, Ancient Power, Earth Power, Recover |
 | Aurorus | 74 | Sitrus Berry | Refrigerate | Hyper Voice, Ancient Power, Earth Power, Flash Cannon |
-| Aerodactyl "Amber" | 75 | Aerodactylite | Pressure | Rock Slide, Dual Wingbeat, Crunch, Ice Fang |
-| Rhyperior | 75 | Assault Vest | Solid Rock | Stone Edge, Earthquake, Megahorn, Ice Punch |
-| Gigalith "Geode" | 76 | Magical Seed | Sturdy | Stone Edge, Earthquake, Body Press, Power Gem |
+| Aerodactyl "Amber" | 76 | Aerodactylite | Pressure | Rock Slide, Dual Wingbeat, Crunch, Fire Fang |
+| Rhyperior | 76 | Assault Vest | Solid Rock | Stone Edge, Earthquake, Megahorn, Ice Punch |
+| Gigalith "Geode" | 78 | Magical Seed | Sturdy | Stone Edge, Earthquake, Body Press, Power Gem |
 
-*Bag: Mega Ring, Full Restore, Full Restore; IV 28.*
+*Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Carbink 75 @Light Clay, Alolan Golem 75 @Sitrus Berry, Aurorus 76 @Choice Specs, Aerodactyl 76 @Aerodactylite, Rhyperior 76 @Assault Vest, Gigalith 76 @Weakness Policy
+- **Hard:** Carbink 75 @Light Clay, Cradily 75 @Leftovers, Aurorus 76 @Choice Specs, Aerodactyl 77 @Aerodactylite, Rhyperior 77 @Assault Vest, Gigalith 79 @Weakness Policy
 - **Casual:** Carbink 71 @Light Clay, Aurorus 72 @Sitrus Berry, Aerodactyl 72 @Aerodactylite, Rhyperior 72 @Assault Vest, Gigalith 73 @Sitrus Berry
 
 *Field note:* `:CRYSTAL_CAVERN` boosts Rock ×1.3, Dragon ×1.2, sound ×1.2 and light moves ×1.5, extends screens by 2 turns, and cycles glow colour Fire → Water → Grass → Psychic (adding that type to Rock moves). `Dark Pulse`, `Night Daze` or Sandstorm darken it to `:DARK_CRYSTAL`; 3 quakes shatter it to `:CAVE`.
@@ -3477,7 +3478,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Map (ID) | Field | Wild Pokémon (from `pbs/encounters.txt`) |
 |---|---|---|
-| The Jawbone Ridge (780) | Mountain (`:MOUNTAIN`) | Grass: Rhydon 72–76, Graveler 72–76, Lycanroc 72–76, Donphan 72–76, Sudowoodo 72–76, Sandslash 72–76, Krookodile 72–76, Coalossal 72–76, Drapion 72–76, Excadrill 72–76, Hippowdon 72–76, Sandaconda 72–76, Garganacl 72–76, Steelix 72–76, Pupitar 72–76, Gligar 72–76, Flygon 72–76 |
+| The Jawbone Ridge (780) | Mountain (`:MOUNTAIN`) | Grass: Lycanroc 72–76, Rhydon 72–76, Graveler 72–76, Donphan 72–76, Sudowoodo 72–76, Sandslash 72–76, Krookodile 72–76, Coalossal 72–76, Drapion 72–76, Excadrill 72–76, Hippowdon 72–76, Sandaconda 72–76, Garganacl 72–76, Jangmo-o 72–76, Steelix 72–76, Pupitar 72–76, Gligar 72–76, Flygon 72–76 |
 | Downflame Road (790) | Inverse (`:INVERSE`) | _no wild encounters_ |
 | Gravenmoor (380) | Hollow Cathedral (`:HOLLOW_CATHEDRAL`) | _no wild encounters_ |
 | Vane Hall (383) | none | _no wild encounters_ |
@@ -3555,16 +3556,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Sableye | 77 | Sablenite | Prankster | Will-O-Wisp, Foul Play, Recover, Shadow Sneak |
-| Spiritomb | 78 | Sitrus Berry | Infiltrator | Sucker Punch, Shadow Sneak, Will-O-Wisp, Curse |
-| Dusknoir | 78 | Leftovers | Pressure | Shadow Sneak, Shadow Punch, Brick Break, Pain Split |
-| Cofagrigus | 79 | Magical Seed | Mummy | Shadow Ball, Will-O-Wisp, Body Press, Pain Split |
-| Gengar | 79 | Sitrus Berry | Cursed Body | Shadow Ball, Sludge Bomb, Focus Blast, Destiny Bond |
-| Chandelure "Vigil" | 80 | Spell Tag | Flash Fire | Shadow Ball, Mystical Fire, Energy Ball, Calm Mind |
+| Sableye | 79 | Sablenite | Prankster | Will-O-Wisp, Foul Play, Recover, Shadow Sneak |
+| Spiritomb | 80 | Sitrus Berry | Infiltrator | Sucker Punch, Shadow Sneak, Will-O-Wisp, Curse |
+| Dusknoir | 80 | Leftovers | Pressure | Shadow Sneak, Shadow Punch, Brick Break, Pain Split |
+| Cofagrigus | 81 | Magical Seed | Mummy | Shadow Ball, Will-O-Wisp, Body Press, Pain Split |
+| Gengar | 81 | Sitrus Berry | Cursed Body | Shadow Ball, Sludge Bomb, Focus Blast, Destiny Bond |
+| Chandelure "Vigil" | 83 | Spell Tag | Flash Fire | Shadow Ball, Mystical Fire, Energy Ball, Calm Mind |
 
-*Bag: Mega Ring, Full Restore, Full Restore; IV 28.*
+*Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Sableye 79 @Leftovers, Spiritomb 79 @Sitrus Berry, Dusknoir 80 @Leftovers, Cofagrigus 80 @Magical Seed, Gengar 80 @Gengarite, Chandelure 80 @Choice Specs
+- **Hard:** Sableye 82 @Leftovers, Spiritomb 82 @Sitrus Berry, Dusknoir 83 @Leftovers, Cofagrigus 83 @Magical Seed, Gengar 83 @Gengarite, Chandelure 84 @Choice Specs
 - **Casual:** Sableye 75 @Sablenite, Dusknoir 76 @Leftovers, Cofagrigus 76 @Sitrus Berry, Gengar 76 @Sitrus Berry, Chandelure 77 @Spell Tag
 
 *Field note:* `:HOLLOW_CATHEDRAL` boosts Ghost ×1.5 and sound ×1.3, lets Ghost & Normal hit each other, adds Ghost typing to Fire, and guarantees `Will-O-Wisp` hits. Three holy moves (`Dazzling Gleam`, `Sacred Sword`, `Heal Bell`) **consecrate** it (Ghost/Dark ×0.8, Fairy ×1.2, Normal hits Ghost super effectively!), though Ghost rites (`Curse`, `Destiny Bond`) undo it. On Hard, she swaps to Mega Gengar (`Shadow Tag` + Perish Song).
@@ -3720,16 +3721,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Ferrothorn | 80 | Rocky Helmet | Iron Barbs | Stealth Rock, Leech Seed, Power Whip, Gyro Ball |
-| Excadrill | 81 | Life Orb | Mold Breaker | Drill Run, Iron Head, Rock Slide, Swords Dance |
-| Kingambit | 81 | Black Glasses | Defiant | Kowtow Cleave, Iron Head, Sucker Punch, Swords Dance |
-| Klinklang "Mark One" | 82 | Sitrus Berry | Clear Body | Shift Gear, Gear Grind, Wild Charge, Magnet Rise |
-| Scizor | 82 | Metal Coat | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
-| Metagross "Engine" | 83 | Metagrossite | Clear Body | Meteor Mash, Zen Headbutt, Hammer Arm, Bullet Punch |
+| Ferrothorn | 82 | Rocky Helmet | Iron Barbs | Stealth Rock, Leech Seed, Power Whip, Gyro Ball |
+| Excadrill | 83 | Life Orb | Mold Breaker | Drill Run, Iron Head, Rock Slide, Swords Dance |
+| Kingambit | 83 | Black Glasses | Defiant | Kowtow Cleave, Iron Head, Sucker Punch, Swords Dance |
+| Klinklang "Mark One" | 84 | Sitrus Berry | Clear Body | Shift Gear, Gear Grind, Wild Charge, Magnet Rise |
+| Scizor | 84 | Metal Coat | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
+| Metagross "Engine" | 86 | Metagrossite | Clear Body | Meteor Mash, Zen Headbutt, Hammer Arm, Bullet Punch |
 
-*Bag: Mega Ring, Full Restore, Full Restore; IV 28.*
+*Bag: Mega Ring, Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
 
-- **Hard:** Ferrothorn 82 @Rocky Helmet, Excadrill 82 @Focus Sash, Kingambit 83 @Leftovers, Klinklang 83 @Sitrus Berry, Scizor 83 @Life Orb, Metagross 83 @Metagrossite
+- **Hard:** Ferrothorn 85 @Rocky Helmet, Excadrill 85 @Focus Sash, Kingambit 86 @Leftovers, Klinklang 86 @Sitrus Berry, Scizor 86 @Life Orb, Metagross 87 @Metagrossite
 - **Casual:** Ferrothorn 78 @Rocky Helmet, Kingambit 79 @Black Glasses, Klinklang 79 @Sitrus Berry, Scizor 79 @Metal Coat, Metagross 80 @Metagrossite
 
 *Field note:* `:FACTORY` boosts Steel ×1.5, Electric/Fire ×1.2, doubles `Gear Grind`, and lets Fire moves soften Steel plating (30% Def −1). An explosion or **3 Earthquakes** wreck the floor into **`:SCRAPYARD`**, stripping his Steel boost and making **Water super effective on Steel**!
@@ -3932,16 +3933,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Grimmsnarl | 83 | Light Clay | Prankster | Reflect, Light Screen, Spirit Break, Fake Out |
-| Weavile | 84 | Magical Seed | Pressure | Fake Out, Night Slash, Knock Off, Ice Shard |
-| Absol "Omen" | 84 | Absolite | Super Luck | Night Slash, Sucker Punch, Play Rough, Protect |
-| Umbreon | 85 | Leftovers | Inner Focus | Foul Play, Snarl, Helping Hand, Wish |
-| Zoroark "Nobody" | 85 | Life Orb | Illusion | Night Daze, Flamethrower, Sludge Bomb, Nasty Plot |
-| Honchkrow | 86 | Sitrus Berry | Super Luck | Night Slash, Brave Bird, Sucker Punch, Heat Wave |
+| Grimmsnarl | 85 | Light Clay | Prankster | Reflect, Light Screen, Spirit Break, Fake Out |
+| Weavile | 86 | Magical Seed | Pressure | Fake Out, Night Slash, Knock Off, Ice Shard |
+| Absol "Omen" | 86 | Absolite | Super Luck | Night Slash, Sucker Punch, Play Rough, Protect |
+| Umbreon | 87 | Leftovers | Inner Focus | Foul Play, Snarl, Helping Hand, Wish |
+| Zoroark "Nobody" | 87 | Life Orb | Illusion | Night Daze, Flamethrower, Sludge Bomb, Nasty Plot |
+| Honchkrow | 89 | Sitrus Berry | Super Luck | Night Slash, Brave Bird, Sucker Punch, Heat Wave |
 
 *Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Grimmsnarl 85 @Light Clay, Weavile 85 @Magical Seed, Absol 86 @Absolite, Umbreon 86 @Leftovers, Zoroark 86 @Choice Specs, Honchkrow 86 @Life Orb
+- **Hard:** Grimmsnarl 88 @Light Clay, Weavile 88 @Magical Seed, Absol 89 @Absolite, Umbreon 89 @Leftovers, Zoroark 89 @Choice Specs, Honchkrow 90 @Life Orb
 - **Casual:** Grimmsnarl 81 @Light Clay, Weavile 81 @Sitrus Berry, Absol 82 @Absolite, Umbreon 82 @Leftovers, Zoroark 83 @Sitrus Berry
 
 *Field note:* `:NEW_MOON` boosts Dark ×1.5, drops non-Dark/Ghost accuracy to ×0.9, weakens `Moonblast` (×0.75), and lets 3 Dark Pulses/Night Dazes deepen it to an Abyss — while **3 light moves (`Dazzling Gleam`, `Flash Cannon`) relight Lamplight** (restoring accuracy and boosting Fire/Electric ×1.2!).
@@ -4153,16 +4154,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Tinkaton | 85 | Sitrus Berry | Mold Breaker | Fake Out, Gigaton Hammer, Play Rough, Knock Off |
-| Alcremie | 86 | Magical Seed | Aroma Veil | Helping Hand, Dazzling Gleam, Protect, Recover |
-| Mimikyu | 86 | Mimikium Z | Disguise | Play Rough, Shadow Claw, Shadow Sneak, Swords Dance |
-| Azumarill | 87 | Sitrus Berry | Thick Fat | Aqua Jet, Play Rough, Liquidation, Superpower |
-| Togekiss "Vigilant" | 87 | Leftovers | Serene Grace | Follow Me, Air Slash, Dazzling Gleam, Aura Sphere |
-| Sylveon "Vow" | 88 | Pixie Plate | Pixilate | Hyper Voice, Draining Kiss, Psyshock, Calm Mind |
+| Tinkaton | 87 | Sitrus Berry | Mold Breaker | Fake Out, Gigaton Hammer, Play Rough, Knock Off |
+| Alcremie | 88 | Magical Seed | Aroma Veil | Helping Hand, Dazzling Gleam, Protect, Recover |
+| Mimikyu | 88 | Mimikium Z | Disguise | Play Rough, Shadow Claw, Shadow Sneak, Swords Dance |
+| Azumarill | 89 | Sitrus Berry | Thick Fat | Aqua Jet, Play Rough, Liquidation, Superpower |
+| Togekiss "Vigilant" | 89 | Leftovers | Serene Grace | Follow Me, Air Slash, Dazzling Gleam, Aura Sphere |
+| Sylveon "Vow" | 91 | Pixie Plate | Pixilate | Hyper Voice, Draining Kiss, Psyshock, Calm Mind |
 
 *Bag: Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Tinkaton 88 @Sitrus Berry, Alcremie 87 @Magical Seed, Mimikyu 87 @Mimikium Z, Azumarill 88 @Sitrus Berry, Togekiss 88 @Leftovers, Sylveon 88 @Leftovers
+- **Hard:** Tinkaton 91 @Sitrus Berry, Alcremie 90 @Magical Seed, Mimikyu 90 @Mimikium Z, Azumarill 91 @Sitrus Berry, Togekiss 91 @Leftovers, Sylveon 92 @Leftovers
 - **Casual:** Tinkaton 84 @Sitrus Berry, Alcremie 83 @Leftovers, Mimikyu 83 @Mimikium Z, Togekiss 84 @Leftovers, Sylveon 85 @Pixie Plate
 
 *Field note:* `:FAIRY_TALE` boosts Fairy & Dragon ×1.5, Steel ×1.3, blade moves ×1.3 (Steel hits Dragons ×1.5), adds Dragon typing to Fire, and doubles `Draining Kiss`. **Three Dragon moves rouse `:DRAGONS_DEN`!** Instead of a Mega, Celestine fires **`Mimikium Z` ("Let's Snuggle Forever")**! On Hard, her ace Sylveon is a 2-bar boss (`WARDEN_ACE_2BAR`).
@@ -4251,7 +4252,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Chorister Noct**: Umbreon 92 *(map 453)*
 - **Chorister Lento**: Glaceon 92 *(map 453)*
 - **Chorister Carol**: Sylveon 92 *(map 453)*
-- **Oathbound Celestine**: Tinkaton 85, Alcremie 86, Mimikyu 86, Azumarill 87, Togekiss 87, Sylveon 88 *(map 454)*
+- **Oathbound Celestine**: Tinkaton 87, Alcremie 88, Mimikyu 88, Azumarill 89, Togekiss 89, Sylveon 91 *(map 454)*
 - **Badge / Seal:** **Oath Seal (Badge 17)**. **TM21 Dazzling Gleam.**
 - **Level cap after:** **90**.
 
@@ -4483,16 +4484,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Flygon | 87 | Soft Sand | Levitate | Earthquake, Dragon Claw, U-turn, Stone Edge |
-| Kommo-o | 88 | Sitrus Berry | Bulletproof | Clanging Scales, Aura Sphere, Flash Cannon, Flamethrower |
-| Dragonite | 88 | Lum Berry | Inner Focus | Roost, Dragon Claw, Extreme Speed, Fire Punch |
-| Haxorus | 89 | Lum Berry | Mold Breaker | Protect, Dragon Claw, Earthquake, Poison Jab |
-| Dragapult | 89 | Dragon Fang | Clear Body | Dragon Darts, Draco Meteor, Flamethrower, U-turn |
-| Salamence "Dreamwing" | 90 | Salamencite | Intimidate | Dragon Dance, Double-Edge, Earthquake, Dragon Claw |
+| Flygon | 90 | Soft Sand | Levitate | Earthquake, Dragon Claw, U-turn, Stone Edge |
+| Kommo-o | 91 | Sitrus Berry | Bulletproof | Clanging Scales, Aura Sphere, Flash Cannon, Flamethrower |
+| Dragonite | 91 | Lum Berry | Inner Focus | Roost, Dragon Claw, Extreme Speed, Fire Punch |
+| Haxorus | 92 | Lum Berry | Mold Breaker | Protect, Dragon Claw, Earthquake, Poison Jab |
+| Dragapult | 92 | Dragon Fang | Clear Body | Dragon Darts, Draco Meteor, Flamethrower, U-turn |
+| Salamence "Dreamwing" | 94 | Salamencite | Intimidate | Dragon Dance, Double-Edge, Earthquake, Dragon Claw |
 
 *Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Flygon 89 @Choice Scarf, Kommo-o 89 @Throat Spray, Dragonite 90 @Lum Berry, Haxorus 90 @Lum Berry, Dragapult 90 @Life Orb, Salamence 90 @Salamencite
+- **Hard:** Flygon 93 @Choice Scarf, Kommo-o 93 @Throat Spray, Dragonite 94 @Lum Berry, Haxorus 94 @Lum Berry, Dragapult 94 @Life Orb, Salamence 95 @Salamencite
 - **Casual:** Flygon 85 @Soft Sand, Kommo-o 85 @Sitrus Berry, Haxorus 86 @Sitrus Berry, Dragapult 86 @Sitrus Berry, Salamence 87 @Salamencite
 
 *Field note:* `:DRAGONS_DEN` boosts Dragon ×1.5 and Fire ×1.3, cuts Water/Ice to ×0.7, gives Dragons ×0.83 lair armour, and prevents Freeze. Four Dragon hits ignite **Wyrmfire** (Dragon ×2!). **Three Fairy attacks tame it into `:FAIRY_TALE`** (3 Water/Ice cool it to `:CAVE`).
@@ -4536,7 +4537,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Ember-Rider Kessa**: Rapidash 89, Altaria 89, Goodra 90 *(map 472)*
 - **Ashkaar Soldier**: Charizard 88, Haxorus 89 *(map 473)*
 - **Cool Couple Hjal & Ama** (double): Altaria 89, Baxcalibur 89, Dragapult 89, Salamence 89 *(map 473)*
-- **Valkyrie Sigrun**: Flygon 87, Kommo-o 88, Dragonite 88, Haxorus 89, Dragapult 89, Salamence 90 *(map 474)*
+- **Valkyrie Sigrun**: Flygon 90, Kommo-o 91, Dragonite 91, Haxorus 92, Dragapult 92, Salamence 94 *(map 474)*
 - **Badge / Seal:** **Drake Seal (Badge 18)**. **TM59 Dragon Pulse.**
 - **Level cap after:** **95** (Festival of Champions cap!).
 
@@ -4837,7 +4838,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Lapras "Ferry" | 99 | Assault Vest | Water Absorb | Freeze-Dry, Hydro Pump, Thunderbolt, Sparkling Aria |
 | Zygarde "Order" | 100 | Leftovers | Power Construct | Thousand Arrows, Dragon Tail, Dragon Dance, Stone Edge |
 
-*Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
+*Bag: Mega Ring, Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
 
 - **Hard:** Bronzong 98 @Leftovers, Volcarona 99 @Heavy-Duty Boots, Kingdra 99 @Life Orb, Gallade 99 @Galladite, Lapras 99 @Assault Vest, Zygarde 100 @Leftovers
 - **Casual:** Bronzong 85 @Leftovers, Volcarona 87 @Sitrus Berry, Kingdra 87 @Scope Lens, Gallade 87 @Galladite, Lapras 86 @Assault Vest, Zygarde 89 @Leftovers
@@ -5359,7 +5360,7 @@ The **Prismfall Ledger** (`Prismfall_Ledger.txt`, saved beside your game file so
 | Lapras "Ferry" | 97 | Assault Vest | Water Absorb | Freeze-Dry, Hydro Pump, Thunderbolt, Sparkling Aria |
 | Zygarde (Complete) "Order" | 100 | Leftovers | Power Construct | Thousand Arrows, Outrage, Coil, Stone Edge |
 
-*Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
+*Bag: Mega Ring, Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
 
 - **Hard:** Bronzong 98 @Leftovers, Volcarona 99 @Heavy-Duty Boots, Kingdra 99 @Life Orb, Gallade 99 @Galladite, Lapras 99 @Assault Vest, Zygarde (Complete) 100 @Leftovers
 - **Casual:** Bronzong 85 @Leftovers, Volcarona 88 @Sitrus Berry, Kingdra 87 @Scope Lens, Gallade 87 @Galladite, Lapras 86 @Assault Vest, Zygarde (Complete) 89 @Leftovers
@@ -5375,7 +5376,7 @@ The **Prismfall Ledger** (`Prismfall_Ledger.txt`, saved beside your game file so
 | Regigigas "Colossus" | 99 | Leftovers | Slow Start | Crush Grip, Knock Off, Drain Punch, Protect |
 | Gholdengo "Gilt" | 100 | Magical Seed | Good as Gold | Make It Rain, Shadow Ball, Focus Blast, Nasty Plot |
 
-*Bag: Full Restore, Full Restore; IV 31.*
+*Bag: Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
 
 - **Hard:** Golurk 98 @Life Orb, Aegislash 98 @Weakness Policy, Kyogre 99 @Choice Specs, Groudon 99 @Life Orb, Regigigas 100 @Leftovers, Gholdengo 100 @Choice Specs
 - **Casual:** Golurk 90 @Sitrus Berry, Aegislash 90 @Weakness Policy, Kyogre 91 @Leftovers, Groudon 91 @Leftovers, Regigigas 92 @Leftovers, Gholdengo 93 @Leftovers

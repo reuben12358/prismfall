@@ -35,6 +35,12 @@ module Prismfall
       "litemode" => { :id => :LITEMODE, :name => "Lite Mode", :conflicts => [:HARD_LOCK],
                       :description => "Double Exp, no disobedience, gentler AI.",
                       :overrides => { :exp_multiplier => 2.0, :obedience => false, :ai_skill_max => 32 } },
+      "noitems"  => { :id => :NO_BAG_ITEMS, :name => "No Bag Items", :aliases => ["nobag", "stopitems"],
+                      :description => "Bag items are disabled in all trainer battles (matches Hard mode).",
+                      :overrides => { :trainer_bag_items => false } },
+      "setmode"  => { :id => :FORCE_SET_STYLE, :name => "Set Style Lock", :aliases => ["setstyle"],
+                      :description => "Forces Set battle style on every difficulty.",
+                      :overrides => { :force_set_style => true } },
       # NARRATIVE_KEYS section 14
       "ledgerhints" => { :id => :LEDGER_HINTS, :name => "Ledger Hints",
                          :description => "The Ledger shows a hint for every game over you haven't found." },
