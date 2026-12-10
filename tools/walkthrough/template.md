@@ -1912,17 +1912,20 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
    - Maxed Kestrel Bond (`bond(:KESTREL) >= 6`).
    - **MUST be found in Basilica Crypts (`Map 485`, `[18, 32]`) BEFORE Festival Day 1 starts** (`!S156 && V141 < 2 && V103 < 1`). Once you trigger the Day 1 Opening Ceremony on Map 499, Kestrel is gone from the alcove (leaving only six scorch-rings and a torn strip of Meridian black cloth beside the water). *(On the **Ruin Route**, it triggers regardless of Act IV–V bond drops.)*
 
-**Power Tuning:** **ALL of Kestrel's Present Pokémon are Level 100** against your **Act V Pre-Festival / Festival Level Cap of 90–95** — a hidden optional superboss whose victory passes his mother's sole **Life Orb** onto your team before entering the Festival bracket!
+**Power Tuning & Rules:** **ALL of Kestrel's Present Pokémon are Level 100** against your **Act V Pre-Festival / Festival Level Cap of 90–95**, **FORCED SET MODE** across the entire gauntlet (your Switch/Set option is automatically restored afterward), fought on the bespoke high-stakes **`Eclipse Finalis` (`:ECLIPSE_FINALIS`)** field — inspired by Rejuvenation V14's Deux Finalis: **+1 Crit Stage** on slicing/blade moves, **×1.3× Dark / Ghost / Steel / Fighting / Psychic** attacks, **Knockout Surge (+1 Atk & Sp. Atk on every KO)**, **Mega-Resonance (+1 highest attacking stat on Mega Evolution)**, **+25% Focus Energy / Stance Change crit synergy**, and **1/8 HP eclipse-blade recovery on `King's Shield`** (tactical counterplay: **Rain** / **Elemental Seed** / **Terrain** suppresses the eclipse pressure!).
 
-**How the 2-Phase Act V Gauntlet Plays (Zero Return to Overworld!):**
-- **Phase 1 — 5-Stage Seamless Present Doubles (ALL Lv 100) ↔ Past K1 3v3 Flashback (`:PRISM_ARENA` ↔ `:MEADOW`):**
-  - **Stage 1A (Present Doubles, `:PRISM_ARENA`, 1 Rift Shield each w/ prism-shatter VFX):** Opens with Kestrel's 9-beat sequence (*"Kestrel wants to settle the score once and for all!"* → Kestrel sends out **Absol Lv 100** `@Scope Lens` + **Scizor Lv 100** `@Occa Berry` → player send-out → `:PRISM_ARENA` Field Effect → Entry Abilities → Kestrel opening line → **Resonance Guard** battle-start aura VFX raising his openers' **Defense & Sp. Def +1**).
-  - **Stage 1B (Past K1 Flashback — 3v3 Singles, `:MEADOW`, `canLose`):** Seamless Memory Fracture! Swaps to 3 Pokémon from your saved Ch1 K1 party vs 3 of **Past Kestrel**'s Lv 18–20 K1 Pokémon.
-  - **Stage 1C (Present Doubles, `:PRISM_ARENA`, 1 Rift Shield each; resumes Present HP/PP):** **Salamence Lv 100** (`@Yache Berry`) + **Alakazam Lv 100** (`@Focus Sash`).
-  - **Stage 1D (Past K1 Flashback — 3v3 Singles, `:MEADOW`, `canLose`):** The remaining 3 saved K1 Pokémon on each side against **Past Kestrel**!
-  - **Stage 1E (Present Doubles, `:PRISM_ARENA`, 1 Rift Shield each):** **Mawile Lv 100** (`@Fairium Z`) + **Ace Mega Gallade Lv 100** (`@Galladite`).
-- **Mid-Gauntlet Full-Screen CG (`kestrel_gauntlet_shatter`):** Dialogue plays directly over full-screen art (no portrait, no narration) while all six prismatic Mega Orbs ignite in sequence and shatter Voss's gauntlet directly into Phase 2 (**your party receives a FULL HEAL**).
-- **Phase 2 — Resonance Overdrive 6v6 SINGLES (`:PRISM_ARENA`, ALL Lv 100):** Each Pokémon emerges from Kestrel's Poké Ball in base form and **immediately Mega Evolves LIVE + triggers a bespoke Stat Boost**, while holding its own **Z-Crystal**!
+**How the 3-Phase Act V Gauntlet Plays (Zero Return to Overworld!):**
+- **Phase 1 — 5-Stage Seamless Present Doubles (ALL Lv 100) ↔ Past K1 3v3 Flashback (`:ECLIPSE_FINALIS` ↔ `:MEADOW`):**
+  - **Stage 1A (Present Doubles, `:ECLIPSE_FINALIS`, 1 Rift Shield each w/ prism-shatter VFX):** Opens with Kestrel's real Poké Ball throw and full 9-beat sequence (*"Kestrel wants to settle the score once and for all!"* → Kestrel throws Poké Balls for **Absol Lv 100** `@Scope Lens` + **Scizor Lv 100** `@Occa Berry` → player send-out → `:ECLIPSE_FINALIS` Field Effect → Entry Abilities → Kestrel opening line → **Resonance Guard** battle-start aura VFX raising his openers' **Defense & Sp. Def +1**).
+  - **Live Timeline Conversion #1 (`1A → 1B`, Zero-Black Horizontal Glass-Shear):** The moment Absol & Scizor fall, the live battle screen slices cleanly into **Stage 1B (Past K1 Flashback — 3v3 Singles, `:MEADOW`, `canLose`)** against **Past Kestrel**'s first 3 saved Lv 18–20 K1 Pokémon!
+  - **Live Timeline Conversion #2 (`1B → 1C`) → Stage 1C (Present Doubles, `:ECLIPSE_FINALIS`, 1 Rift Shield each; resumes Present HP/PP & active leads):** **Salamence Lv 100** (`@Yache Berry`) + **Alakazam Lv 100** (`@Focus Sash`).
+  - **Live Timeline Conversion #3 (`1C → 1D`) → Stage 1D (Past K1 Flashback — 3v3 Singles, `:MEADOW`, `canLose`):** The remaining 3 saved K1 Pokémon on each side against **Past Kestrel**!
+  - **Live Timeline Conversion #4 (`1D → 1E`) → Stage 1E (Present Doubles, `:ECLIPSE_FINALIS`, 1 Rift Shield each):** **Mawile Lv 100** (`@Fairium Z`) + **Ace Mega Gallade Lv 100** (`@Galladite`).
+- **3-Act Damien/Nym-Style Intermission (`0` black cuts, `0` narration):**
+  1. **Advanced Animation #1 (`kestrel_overdrive_anim_1`):** Live `:ECLIPSE_FINALIS` overload — floor lightning, crimson-gold fissures, and a 3D orbital vortex of all six prismatic Mega Orbs.
+  2. **Pic Text Full-Screen Shatter CG (`kestrel_gauntlet_shatter`):** Dialogue plays directly over full-screen CG art (ZERO portrait, ZERO black cut) while the 6 Orbs ignite in beam formation and shatter Voss's iron gauntlet.
+  3. **Advanced Animation #2 (`kestrel_overdrive_anim_2`):** Iron shards scatter across the arena as bare-wristed Kestrel awakens beneath a rotating **6-Point Mega-Resonance Hexagram** and colossal Eclipse Beam, culminating in an anime split-screen **`RESONANCE OVERDRIVE`** VS cut-in (**your party receives a FULL HEAL** before Phase 2).
+- **Phase 2 — Resonance Overdrive 6v6 SINGLES (`:ECLIPSE_FINALIS`, ALL Lv 100, Set Mode):** Kestrel throws his real Poké Ball for each battler — every Pokémon emerges in base form and **immediately Mega Evolves LIVE + triggers a bespoke Stat Boost**, while holding its own **Z-Crystal**!
 
 | Pokémon (Live Mega on Entry!) | Lv | Held Z-Crystal | Entry Overdrive Stat Boost | Rift Shield |
 |---|---|---|---|---|
@@ -1933,6 +1936,9 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | **Mega Mawile** | 100 | Fairium Z | **Defense +1, Sp. Def +1** | No |
 | **Mega Gallade (Ace)** | 100 | Fightinium Z | **Atk/Def/SpD/Spe +1** | **Yes (1 Shield + Break Surge)** |
 
+- **SURPRISE Phase 3 — Immediate Continuation: Aegislash ("Morwen") Takes the Stage (`:ECLIPSE_FINALIS`, Lv 100, ZERO Heal!):**
+  - The instant Phase 2 Mega Gallade falls, **Morwen's golden Aegislash** tears onto the live arena (`aegislash_stage_entry_anim` — ZERO overworld cut, ZERO heal, ZERO player Poké Ball re-throw!) and **immediately continues the battle** against your exact surviving Pokémon!
+  - **Aegislash "Morwen" (Lv 100, `@Weakness Policy`, `Stance Change`, `3 HP Bars / 2 Rift Shields`):** `King's Shield`, `Shadow Claw` (guaranteed 100% crit via Stance Change Focus Energy + Eclipse Finalis blade bonus!), `Sacred Sword`, `Shadow Sneak`. *(Tip: Normal/Ghost coverage like **Hisuian Zoroark** or Rain/Burn/Will-O-Wisp + Unaware walls cleanly counter her 100% crit blade + Weakness Policy sweep!)*
 - **Rewards (Unique & Unmissable — Usable Throughout the Festival!):**
   - **LIFE ORB** — the **sole Life Orb obtainable in the entire game**, passed to you in the Crypts **before Festival Day 1** so you can wield it across R16, QF, SF, Grand Final Valen, and Ch21!
   - Sets **`SW_KESTREL_MEMORY_CLEAR` (`S971 = ON`)**, required alongside `ILSA_RECONCILED` and `:ch21_final == :return` to unlock the true best ending **`END_GOLDEN_DAWN` ("Golden Dawn — True Homecoming")**!

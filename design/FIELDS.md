@@ -1231,6 +1231,27 @@ A hall of reflections where nobody is quite where they seem. Hiding among the im
 
 **Seed (SYNTHETICSEED):** EVASION +1; special effect.
 
+## Eclipse Finalis (`:ECLIPSE_FINALIS`)
+
+*Magical field. Backdrop `field_eclipse_finalis`. Nature Power: SACREDSWORD. Natural type: STEEL.*
+
+> The eclipse seals the sanctum — Eclipse Finalis closes around the battlefield!
+
+A fractured obsidian crucible beneath a burning eclipse. Stakes are high and immediate: blades and shadow steel strike with deadly precision, knockouts fuel an instant power surge, and Fairy light dims unless Rain purifies the sky.
+
+- Slicing & blade moves x1.5 and +1 critical-hit stage (Night Slash, Psycho Cut, Leaf Blade, X-Scissor, Sacred Sword, Shadow Claw, Iron Head, Air Slash, Bitter Blade, Aqua Cutter, Kowtow Cleave, Behemoth Blade).
+- Dark, Steel and Ghost moves x1.3; Dragon moves x1.25 (non-blade moves). Prism & aura focus moves x1.25 (Psychic, Psyshock, Focus Blast, Close Combat, Aura Sphere, Dazzling Gleam, Play Rough, Fire Blast).
+- Z-Moves gain an additional x1.2 resonance boost under the eclipse.
+- Unless Rain is falling, Fairy moves deal neutral (1.0x) damage to Dark and Dragon Pokémon.
+- Knockout Surge: whenever any Pokémon scores a knockout, its higher offensive stat (Attack or Sp. Atk) rises by 1 stage immediately.
+- Bloodied Edge: unless Rain is falling, direct healing moves (Recover, Roost, Soft-Boiled, Slack Off, Moonlight, Synthesis, Morning Sun, Shore Up) lose 1/4 max HP back to the eclipse.
+- King's Shield chimes with royal steel, restoring 1/8 max HP to the user when invoked.
+- On entry: Stance Change, Sharpness, Super Luck and Justified gain Focus Energy immediately.
+- Rain Counterplay: while Rain is active, Water moves gain x1.3, Fairy regains super-effective damage, and healing suppression lifts.
+- Magical Seed: +1 Sp. Def, +1 Speed, and Focus Energy.
+
+**Seed (MAGICALSEED):** SPECIAL_DEFENSE +1, SPEED +1; effects: focus_energy.
+
 ## Every battle has a field
 
 Data: `FIELD_DEFAULTS.yaml`. The engine picks, in order: the event's `setBattleRule("field", …)` → diving

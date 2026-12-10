@@ -183,9 +183,10 @@
     Bout 4/4: Kestrel Vane — Hero's Last Stand [RIVAL_KESTREL, Kestrel, 96] (Aegislash + Mega Salamence + Dragonium Z, :PRISM_ARENA)
       [bubble: KESTREL, angry] "I won't let you burn what Mum died to buy! Aegislash — hold the Gate!"
       [bubble: KESTREL, crying] "Even if I have to drag you back out of that Ledger myself — I won't move!"
-    # Note: Upgrades into the ALL Lv 100 Secret Act 5 Dual-Timeline Memory Gauntlet (route: :ruin — 9-beat Stage 1A w/ Resonance Guard,
-    #   5 Present/Past K1 cuts, tragic Gauntlet Shatter CG + 6-orb surge, Phase 2 6v6 SINGLES All-Mega+Boost+6-Z Overdrive)
-    #   when undefeated K1–K7 + K1 6v6 win, awarding sole :LIFEORB before RG7_FINAL_CROWN!
+    # Note: Upgrades into the ALL Lv 100 Secret Act 5 Dual-Timeline Memory Gauntlet (route: :ruin, FORCED SET MODE, :ECLIPSE_FINALIS —
+    #   Stage 1A opening Poké Ball throw + 9-Beat Resonance Guard, 4 live-frame Present/Past K1 conversions, 3-Act Adv Anim 1 ->
+    #   Shatter CG -> Adv Anim 2 intermission, Phase 2 6v6 SINGLES All-Mega+Boost+6-Z Overdrive, AND immediate no-heal Phase 3
+    #   Aegislash "Morwen" 3-Bar Sovereign Finale) when undefeated K1–K7 + K1 6v6 win, awarding sole :LIFEORB before RG7_FINAL_CROWN!
 
 [After clearing RG6_EIGHTEEN_GATES:]
 [Aegislash hovers gently over Kestrel's fallen knee, ringing one soft, grieving chord before folding into its Poké Ball. Kestrel presses his bleeding bare palm flat against the limestone threshold, refusing to let his forehead touch the floor.]

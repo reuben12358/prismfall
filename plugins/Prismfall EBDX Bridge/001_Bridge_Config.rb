@@ -613,6 +613,20 @@ module PrismfallEBDX
           :speed => [0.25, 0.55], :sway => 12, :zoom => [0.4, 0.85], :opacity => [110, 195],
           :layers => [:back, :mid], :blend => 1 }
       ]
+    },
+    :ECLIPSE_FINALIS => {
+      :fallback => :DARKNESS, :tone => [-8, -12, 8, 6], :transition => :distortion, :flash => [255, 165, 68],
+      :fx => [
+        { :type => :rise, :count => 18, :shape => :spark, :size => 5,
+          :colors => [[255, 190, 72], [255, 86, 112], [186, 112, 255]],
+          :speed => [0.45, 1.05], :sway => 10, :zoom => [0.45, 1.0], :opacity => [155, 250],
+          :layers => [:back, :mid, :front], :blend => 1 },
+        { :type => :twinkle, :count => 14, :shape => :glow, :size => 6,
+          :colors => [[255, 214, 108], [214, 118, 255], [255, 96, 130]],
+          :area => [0, 0, 384, 175], :speed => [2, 5], :zoom => [0.4, 0.95], :opacity => [130, 235],
+          :layers => [:back, :mid], :blend => 1 },
+        { :type => :flash, :color => [255, 176, 82], :alpha => 65, :interval => [130, 260], :decay => 16 }
+      ]
     }
   }
 

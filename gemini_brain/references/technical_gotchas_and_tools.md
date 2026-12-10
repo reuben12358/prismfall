@@ -86,3 +86,4 @@ PRISMFALL_GFX=/home/antigravity/pf_engine_run/game/Graphics \
 - **Official B/W Back-Throw Kit:** `M/official_bw_back_kit/` (`extract_official_bw_backs.py`, `REDRAW_PROMPT_BOOK.md`, `pose_plates_4x_{magenta,cyan}/`).
 - **Studio Hub & Archives:** `M/prismfall_studio_hub.md` (active `<= 6` rows), `M/scratch/archived_studios/` (`67` archived HTMLs).
 - **Ruby Compile-Stage Checker:** `/home/antigravity/.gemini/jetski/brain/4123a7e48787cfdd82db6b2f78ce71b9/scratch/check_scripts.py`.
+15. **Headless `mkxp-z` Audio & Plugin Compile Gotcha:** Always pass **`ALSOFT_DRIVERS=null SDL_AUDIODRIVER=dummy LIBGL_ALWAYS_SOFTWARE=1`** AND **`./mkxp-z.x86_64 debug`** when launching `mkxp-z` under `xvfb-run`! Without `ALSOFT_DRIVERS=null`, OpenAL Soft blocks on a hidden `"Could not detect an available audio device."` modal; without `debug`, deleting `Data/PluginScripts.rxdata` will refuse to recompile plugins and hang on a missing-file dialog.

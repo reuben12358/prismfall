@@ -108,13 +108,28 @@ assert_eq("Ruin Route unaffected by Festival.started?", k5.eligible_for_secret_f
 Prismfall::Festival.started_stub = false
 assert_eq("Pre-Festival Normal re-verified eligible before Festival", k5.eligible_for_secret_fight?(route: :normal), true)
 
-# 4b. Verify v4 Battle-Start 9-Beat API, Past Kestrel naming, and zero "Young Kestrel" regressions
+# 4b. Verify v6 upgrades: Opening Poké Ball throw, forced Set Mode, Eclipse Finalis field,
+#     Dual Advanced Animations -> Shatter CG -> Phase 2 -> Surprise Phase 3 Aegislash ("Morwen")
 assert_eq("Stage 1A Normal opening challenge line", k5.opening_challenge_line.include?("settle the score"), true)
 assert_eq("Stage 1A opening dialogue line present", k5.opening_dialogue_line.include?("Voss's iron"), true)
 assert_eq("trigger_opening_resonance! defined", k5.respond_to?(:trigger_opening_resonance!), true)
+assert_eq("Present field is :ECLIPSE_FINALIS", k5::PRESENT_FIELD, :ECLIPSE_FINALIS)
+assert_eq("Phase 3 Aegislash Morwen Lv 100 spec", [k5::PHASE3_AEGISLASH_SPEC[:species], k5::PHASE3_AEGISLASH_SPEC[:name], k5::PHASE3_AEGISLASH_SPEC[:level]], [:AEGISLASH, "Morwen", 100])
+assert_eq("Phase 3 Aegislash has King's Shield + Slicing moves", k5::PHASE3_AEGISLASH_SPEC[:moves].include?(:KINGSSHIELD) && k5::PHASE3_AEGISLASH_SPEC[:moves].include?(:SACREDSWORD), true)
+assert_eq("STAGE_END_DIALOGUE has stage_3 Aegislash lines", k5::STAGE_END_DIALOGUE[:normal][:stage_3].length >= 1 && k5::STAGE_END_DIALOGUE[:ruin][:stage_3].length >= 1, true)
 k5_src = File.read(File.join(ROOT, "plugins/Prismfall Bosses/117_Boss_KestrelK5Memory.rb"), encoding: "UTF-8")
+assert_eq("Forced setStyle battle rule wired", k5_src.include?('setBattleRule("setStyle")'), true)
+assert_eq("Forced battlestyle = 1 in run", k5_src.include?('$PokemonSystem.battlestyle = 1'), true)
 assert_eq("Zero 'Young Kestrel' strings in 117_Boss_KestrelK5Memory.rb", k5_src.include?("Young Kestrel"), false)
 assert_eq("STAGE_END_DIALOGUE uses 'Past Kestrel'", k5::STAGE_END_DIALOGUE[:normal][:stage_1b].first.start_with?("Past Kestrel:"), true)
+cg_src = File.read(File.join(ROOT, "plugins/Prismfall Cutscenes/022_RebootAnimations_And_StoryCG.rb"), encoding: "UTF-8")
+assert_eq("Dual Advanced Animations + Aegislash entry defined",
+          cg_src.include?("def self.kestrel_overdrive_anim_1") &&
+          cg_src.include?("def self.kestrel_overdrive_anim_2") &&
+          cg_src.include?("def self.aegislash_stage_entry_anim"), true)
+assert_eq("Eclipse Finalis battleback SD + HD exist on disk",
+          pbResolveBitmap("Graphics/EBDX/Battlebacks/battlebg/field_eclipse_finalis") &&
+          pbResolveBitmap("Graphics/EBDX/Battlebacks/battlebg/field_eclipse_finalis_hd"), true)
 tt_src = File.read(File.join(ROOT, "pbs/trainer_types.txt"), encoding: "UTF-8")
 tt_young = tt_src[/\[RIVAL_KESTREL_YOUNG\][\s\S]*?(?=\n\[|\z)/]
 assert_eq("RIVAL_KESTREL_YOUNG Name is Past", tt_young && tt_young.include?("Name = Past"), true)
