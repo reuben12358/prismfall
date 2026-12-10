@@ -479,9 +479,20 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
         it.setup(nil, 0)
       end
       w_run(30) { false }
-      order = %w[ch0 ch1 ch1b ch2 ch2b ch3 ch3b ch4 ch4b ch5 ch5a ch5b ch5c ch5d]
+      order = %w[ch0 ch1 ch1b ch1c ch2 ch2b ch3 ch3b ch4 ch4b ch5 ch5a ch5b ch5c ch5d]
       start = from.empty? ? 0 : order.index(from)
-      order[start..-1].each { |c| send("w_#{c}") }
+      upto = ENV["ACT1_UNTIL"].to_s          # ACT1_UNTIL=ch1c: stop after that stretch (a partial walk; no chain save)
+      last = upto.empty? ? order.length - 1 : order.index(upto)
+      order[start..last].each { |c| send("w_#{c}") }
+      if !upto.empty?
+        log("RESULT ACT I walked to the end of #{upto}: #{w_state} badges=#{Prismfall.badge_count} battles=#{Act1.battles.length} " \
+            "choices=#{Act1.choices.length} maps=#{Act1.maps.length} secs=#{(System.uptime - @t0).round}")
+        w_run(60, 60) { true }
+        self.auto = false
+        stop
+        log("done")
+        return
+      end
       log("RESULT ACT I DONE: #{w_state} battles=#{Act1.battles.length} choices=#{Act1.choices.length} " \
           "maps=#{Act1.maps.length} secs=#{(System.uptime - @t0).round}")
       if from.empty?                  # only a walk from New Game writes the chain's end save (as a player saves)
@@ -534,10 +545,21 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       w_wait("ch1 close") { $game_variables[102] >= 2 }
     end
 
+    #--- Ch1, the 2026-12-07 reboot: Gym 1 is Kaito's Accord Proving Ring (111) in Ferrow's Landing. Since 2026-12-09
+    # the Accord guards on 520 let nobody west without his seal (mapgen/layouts/story_gym1_gate.py), so the walk
+    # earns it before the coast road, as a player has to.
+    def w_ch1c
+      w_save("ch1c")
+      w_go(521, 520, 100, 111)
+      w_settle
+      w_do("Warden Kaito Ren", :use)
+      w_want("the Promise Seal (badge 1)") { Prismfall.has_badge?(1) }
+    end
+
     #--- Ch2: Saltmere ------------------------------------------------------------
     def w_ch2
       w_save("ch2")
-      w_go(521, 520, 527, 528, 140)
+      w_go(100, 520, 527, 528, 140)
       w_settle
       w_do("Juno J1", :use)
       w_want("J1 (S109)") { $game_switches[109] }

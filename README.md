@@ -48,6 +48,9 @@ This kit is an **overlay**: copy its folders into an Essentials + EBDX project. 
 | `Tools/` | Static validators (`validate_trainers.py`, `validate_map_trainers.py`, `check_map_events.py`, `check_art_wiring.py`), map generator, walkthrough builder (`tools/walkthrough/rebuild.sh`), overlay packager (`package.sh`), and standalone Windows+Linux release bundler (`build_standalone.sh`) |
 
 ## Status
+
+> **Current check results are in [`docs/CHECKS_REPORT.md`](docs/CHECKS_REPORT.md)**, written by `bash tools/run_checks.sh` with the
+> commit it ran on. Where the list below gives a pass count, that file is the one to trust.
 **Release Candidate — Feature-Complete, Reboot-Aligned & Live Engine Verified (`mkxp-z`):**
 - **495/495 maps built** (`0` unbuilt, `0` `[TODO]` tags, `2,540/2,540` direct transfers passable & in-bounds, `0` missing map trainers or raw/runtime BGMs).
 - **156/156 sidequests hand-crafted & live** (`0` stubs) + **25/25 6-Pillar Game Overs** + **Ruin Route Sprints 1–3** + **100% Story-Reboot-aligned Wardens, Rivals, Admins, Multi-Bar Bosses, Festival Bracket & Lv 100 Post-Game Warden Rematches**.

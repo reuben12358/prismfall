@@ -50,9 +50,12 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Ashkaar Soldier Rekk sent out Sizzlipede!
     |     >> sent out (foe): Sizzlipede Lv.19 [FLASHFIRE]
     |   Go! Machoke!
-    |     >> sent out (player): Machoke Lv.23 [GUTS]
+    |     >> sent out (player): Machoke Lv.23 [NOGUARD]
     | ## FIELD CHANGE: NONE -> COLOSSEUM
     |   The crowd roars as the fighters enter the pit!
+    |   The crowd chanted for Machoke!
+    |     (anim: StatUp)
+    |   Machoke's Attack rose!
     | 
     | --- Turn 1 ---
     |   [Machoke 76/76 | Sizzlipede 52/52]
@@ -72,9 +75,10 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     | 
     | --- Turn 2 ---
     |   [Machoke 76/76 | Carkol 63/63]
-    |   Machoke used Karate Chop!
+    |   Machoke used Low Sweep!
     |   The pit erupted as Machoke pressed the attack!
     |     HP Carkol (foe): 63 -> 0 / 63
+    |   A critical hit!
     |   It's super effective!
     |   The opposing Carkol fainted!
     |     xx fainted: Carkol (foe)
@@ -94,15 +98,29 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Ashkaar Soldier Vasha sent out Capsakid!
     |     >> sent out (foe): Capsakid Lv.19 [CHLOROPHYLL]
     |   Go! Machoke!
-    |     >> sent out (player): Machoke Lv.23 [GUTS]
+    |     >> sent out (player): Machoke Lv.23 [NOGUARD]
     | ## FIELD CHANGE: NONE -> COLOSSEUM
     |   The crowd roars as the fighters enter the pit!
+    |   The crowd chanted for Machoke!
+    |     (anim: StatUp)
+    |   Machoke's Attack rose!
     | 
     | --- Turn 1 ---
     |   [Machoke 76/76 | Capsakid 52/52]
-    |   Machoke used Low Sweep!
-    |   The pit erupted as Machoke pressed the attack!
-    |     HP Capsakid (foe): 52 -> 0 / 52
+    |   Machoke used Rock Tomb!
+    |     HP Capsakid (foe): 52 -> 1 / 52
+    |     (anim: StatDown)
+    |   The opposing Capsakid's Speed fell!
+    |   The opposing Capsakid used Growth!
+    |     (anim: StatUp)
+    |   The opposing Capsakid's Attack rose!
+    |   The opposing Capsakid's Special Attack rose!
+    |   (end of round)
+    | 
+    | --- Turn 2 ---
+    |   [Machoke 76/76 | Capsakid 1/52]
+    |   Machoke used Knock Off!
+    |     HP Capsakid (foe): 1 -> 0 / 52
     |   The opposing Capsakid fainted!
     |     xx fainted: Capsakid (foe)
     |   The crowd went wild for Machoke!
@@ -114,10 +132,11 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Ashkaar Soldier Vasha sent out Houndour!
     |     >> sent out (foe): Houndour Lv.20 [EARLYBIRD]
     | 
-    | --- Turn 2 ---
+    | --- Turn 3 ---
     |   [Machoke 76/76 | Houndour 52/52]
-    |   The opposing Houndour used Smog!
-    |   The opposing Houndour's attack missed!
+    |   The opposing Houndour used Bite!
+    |     HP Machoke (player): 76 -> 66 / 76
+    |   It's not very effective...
     |   Machoke used Rock Tomb!
     |     HP Houndour (foe): 52 -> 0 / 52
     |   It's super effective!
@@ -139,27 +158,21 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Ashkaar Officer Brakka sent out Salandit!
     |     >> sent out (foe): Salandit Lv.20 [CORROSION]
     |   Go! Machoke!
-    |     >> sent out (player): Machoke Lv.23 [GUTS]
+    |     >> sent out (player): Machoke Lv.23 [NOGUARD]
     | ## FIELD CHANGE: NONE -> COLOSSEUM
     |   The crowd roars as the fighters enter the pit!
+    |   The crowd chanted for Machoke!
+    |     (anim: StatUp)
+    |   Machoke's Attack rose!
     | 
     | --- Turn 1 ---
-    |   [Machoke 76/76 | Salandit 54/54]
-    |   The opposing Salandit used Sweet Scent!
-    |     (anim: StatDown)
-    |   Machoke's evasiveness harshly fell!
-    |   Machoke used Low Sweep!
-    |   The pit erupted as Machoke pressed the attack!
-    |     HP Salandit (foe): 54 -> 27 / 54
-    |   It's not very effective...
-    |     (anim: StatDown)
-    |   The opposing Salandit's Speed fell!
-    |   (end of round)
-    | 
-    | --- Turn 2 ---
-    |   [Machoke 76/76 | Salandit 27/54]
+    |   [Machoke 66/76 | Salandit 54/54]
+    |   The opposing Salandit used Smog!
+    |     HP Machoke (player): 66 -> 58 / 76
+    |     (anim: Poison)
+    |   Machoke was poisoned!
     |   Machoke used Rock Tomb!
-    |     HP Salandit (foe): 27 -> 0 / 54
+    |     HP Salandit (foe): 54 -> 0 / 54
     |   It's super effective!
     |   The opposing Salandit fainted!
     |     xx fainted: Salandit (foe)
@@ -168,14 +181,16 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Machoke's Attack rose!
     |   Machoke got 222 Exp. Points!
     |   (end of round)
+    |     (anim: Poison)
+    |     HP Machoke (player): 58 -> 49 / 76
+    |   Machoke was hurt by poison!
     |   Ashkaar Officer Brakka is about to send out Numel. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Officer Brakka sent out Numel!
     |     >> sent out (foe): Numel Lv.20 [OBLIVIOUS]
     | 
-    | --- Turn 3 ---
-    |   [Machoke 76/76 | Numel 59/59]
-    |   Machoke used Low Sweep!
-    |   The pit erupted as Machoke pressed the attack!
+    | --- Turn 2 ---
+    |   [Machoke 49/76 POISON | Numel 59/59]
+    |   Machoke used Knock Off!
     |     HP Numel (foe): 59 -> 0 / 59
     |   The opposing Numel fainted!
     |     xx fainted: Numel (foe)
@@ -192,20 +207,24 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Machoke forgot how to use Karate Chop. And...
     |   Machoke learned Vital Throw!
     |   (end of round)
+    |     (anim: Poison)
+    |     HP Machoke (player): 52 -> 43 / 79
+    |   Machoke was hurt by poison!
     | ## FIELD STAGE: COLOSSEUM is now stage 2
     |   Two down! The crowd is in a frenzy!
     |   Ashkaar Officer Brakka is about to send out Fletchinder. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Officer Brakka sent out Fletchinder!
     |     >> sent out (foe): Fletchinder Lv.21 [FLAMEBODY]
     | 
-    | --- Turn 4 ---
-    |   [Machoke 79/79 | Fletchinder 62/62]
+    | --- Turn 3 ---
+    |   [Machoke 43/79 POISON | Fletchinder 62/62]
     |   The opposing Fletchinder used Growl!
     |     (anim: StatDown)
     |   Machoke's Attack fell!
-    |   Machoke used Rock Tomb!
+    |   Machoke used Low Sweep!
+    |   The pit erupted as Machoke pressed the attack!
     |     HP Fletchinder (foe): 62 -> 0 / 62
-    |   It's super effective!
+    |   It's not very effective...
     |   The opposing Fletchinder fainted!
     |     xx fainted: Fletchinder (foe)
     |   The crowd went wild for Machoke!
@@ -224,19 +243,19 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   field: COLOSSEUM | weather: None | terrain: None
     |   Oh! A wild Cinderpaw appeared!
     |   Go! Machoke!
-    |     >> sent out (player): Machoke Lv.24 [GUTS]
+    |     >> sent out (player): Machoke Lv.24 [NOGUARD]
     | ## FIELD CHANGE: NONE -> COLOSSEUM
     |   The crowd roars as the fighters enter the pit!
     |   Cinderpaw shakes its ember mane. The barge deck shudders under its paws!
+    |   The crowd chanted for Machoke!
+    |     (anim: StatUp)
+    |   Machoke's Attack rose!
     | 
     | --- Turn 1 ---
-    |   [Machoke 79/79 | Cinderpaw 68/68]
-    |   The wild Cinderpaw used Work Up!
-    |     (anim: StatUp)
-    |   The wild Cinderpaw's Attack rose!
-    |   The wild Cinderpaw's Special Attack rose!
-    |   Machoke used Low Sweep!
-    |   The pit erupted as Machoke pressed the attack!
+    |   [Machoke 43/79 POISON | Cinderpaw 68/68]
+    |   The wild Cinderpaw used Headbutt!
+    |     HP Machoke (player): 43 -> 28 / 79
+    |   Machoke used Rock Tomb!
     |     HP Cinderpaw (foe): 68 -> 1 / 68
     |   It's super effective!
     |     (anim: StatDown)
@@ -247,22 +266,51 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |     (anim: StatUp)
     |   The wild Cinderpaw's Special Attack rose!
     |   (end of round)
+    |     (anim: Poison)
+    |     HP Machoke (player): 28 -> 19 / 79
+    |   Machoke was hurt by poison!
     | 
     | --- Turn 2 ---
-    |   [Machoke 79/79 | Cinderpaw 68/68]
+    |   [Machoke 19/79 POISON | Cinderpaw 68/68]
+    |   Good job, Machoke! Come back!
+    |     << recalled: Machoke (player)
+    |   You're in charge, Wartortle!
+    |     >> sent out (player): Wartortle Lv.23 [TORRENT]
     |   The wild Cinderpaw used Ember!
-    |     HP Machoke (player): 79 -> 56 / 79
-    |   Machoke used Vital Throw!
-    |   The pit erupted as Machoke pressed the attack!
-    |   Machoke slammed its foe into the cage!
-    |     HP Cinderpaw (foe): 68 -> 0 / 68
+    |     HP Wartortle (player): 67 -> 59 / 67
+    |   It's not very effective...
+    |   (end of round)
+    | 
+    | --- Turn 3 ---
+    |   [Wartortle 59/67 | Cinderpaw 68/68]
+    |   Wartortle used Water Pulse!
+    |     HP Cinderpaw (foe): 68 -> 13 / 68
+    |   It's super effective!
+    |   The wild Cinderpaw used Noble Roar!
+    |     (anim: StatDown)
+    |   Wartortle's Attack fell!
+    |   Wartortle's Special Attack fell!
+    |   (end of round)
+    | 
+    | --- Turn 4 ---
+    |   [Wartortle 59/67 | Cinderpaw 13/68]
+    |   Wartortle used Bite!
+    |     HP Cinderpaw (foe): 13 -> 1 / 68
+    |   The wild Cinderpaw flinched and couldn't move!
+    |   (end of round)
+    | 
+    | --- Turn 5 ---
+    |   [Wartortle 59/67 | Cinderpaw 1/68]
+    |   Wartortle used Aqua Tail!
+    |     HP Cinderpaw (foe): 1 -> 0 / 68
     |   It's super effective!
     |   The wild Cinderpaw fainted!
     |     xx fainted: Cinderpaw (foe)
-    |   The crowd went wild for Machoke!
+    |   The crowd went wild for Wartortle!
     |     (anim: StatUp)
-    |   Machoke's Attack rose!
+    |   Wartortle's Attack rose!
     |   Machoke got 270 Exp. Points!
+    |   Wartortle got 283 Exp. Points!
     |   battle result code: 1
     |   (overworld message) Tester obtained Litleo!
     |   (overworld message) Cinderpaw shakes its smoking mane, looks at the crew, looks at you... and trots over to sit at your feet.

@@ -462,6 +462,18 @@ or templated names as missing.) [Gemini]
 
 **11.8 [minor, fixed] Map 111 has a `MAP_AUDIO` entry** (entry 7.7).
 
+**11.9 [good] The rebooted opening walks in the engine.** One continuous walk from New Game with nothing set by hand
+(`tools/harness/visual/ch0_5/010_Act1Walk.rb`, `ACT1_UNTIL=ch2`): the ferry, customs, the lab and Juno's battle, the
+starter, Kestrel's six, the Orchard, the Hales' bed (Chapter 2), Kaito's ring and badge 1, past the new gate, the
+coast road, Saltmere, J1, the Playhouse and Dorian for badge 2. 682 seconds, 9 battles (auto-won), 19 choices, 20
+map changes. It is a flow check: it proves the steps connect, not that the scenes are the reboot's (entry 1.11).
+Saves for each stretch are in the chain folder; the walk past Saltmere is next.
+
+**11.10 [process] The sync check now counts 15 specs**, up from 12, because removing the six crashing givers changed
+where the search puts three others on a re-run (248 "The Egg Run", 300 "The Hearth in the Whiteout", 306 "Warden
+Anja (Tally)"). That is entry 3.7 again: a giver's tile depends on its neighbours. Keeping an existing event's tile
+on a re-run would settle it. [Gemini]
+
 ---
 
 ## 10. Not reviewed, and how to reproduce

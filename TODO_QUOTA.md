@@ -27,7 +27,7 @@ and layers, specs and built maps out of step. Section letters are the review's.
 - [x] E1: port the reboot's teams into `tools/trainer_gen/gen.py`, or retire the generator. Retired 2026-12-09: it refuses to run without `--pre-reboot`; `pbs/trainers.txt` is the source.
 - [ ] E2: `bash tools/check_build_sync.sh` to "IN SYNC" (both agents, before every push).
 - [ ] D: raise the first two routes or add a dojo ladder to Gym 1 (Gemini designs, Claude wires).
-- [ ] Walk from a new game under the 12-04 rule. Every chain save predates the reboot.
+- [ ] Walk from a new game under the 12-04 rule. Every chain save predates the reboot. **2026-12-09: New Game to Dorian's badge (Ch0 to the Saltmere gym) walks** (`ACT1_UNTIL=ch2`, 682 s, badges 2; saves ch1, ch1b, ch1c, ch2 in the chain folder's `act1_saves`; the old ones are in `act1_saves_pre_reboot`). Next: the rest of Ch2 and on, and the opening's key-events GIF.
 
 Added 2026-12-09 evening, from the full list (`gemini_recommends/2026-12-09_claude-reboot-review/OBSERVATIONS.md`, 98
 entries; the numbers below are that file's):

@@ -11,9 +11,12 @@ Mega: the player's Camerupt (AI-controlled) on the Volcanic field
   field: VOLCANIC | weather: None | terrain: None
   Oh! A wild Chansey appeared!
   Go! Camerupt!
-    >> sent out (player): Camerupt Lv.60 @CAMERUPTITE [SOLIDROCK]
+    >> sent out (player): Camerupt Lv.60 @CAMERUPTITE [MAGMAARMOR]
 ## FIELD CHANGE: NONE -> VOLCANIC
   Magma churns across the battlefield!
+  Camerupt's armor hardened in the magma!
+    (anim: StatUp)
+  Camerupt's Defense rose!
 
 --- Turn 1 ---
   [Camerupt 172/172 | Chansey 388/388]
@@ -26,22 +29,22 @@ Mega: the player's Camerupt (AI-controlled) on the Volcanic field
   But nothing happened!
   Camerupt used Earth Power!
   Magma erupted from below!
-    HP Chansey (foe): 388 -> 242 / 388
+    HP Chansey (foe): 388 -> 225 / 388
   (end of round)
   The volcano erupted!
-    HP Chansey (foe): 242 -> 193 / 388
+    HP Chansey (foe): 225 -> 176 / 388
   Lava rained down around the wild Chansey!
   Camerupt rode the eruption!
     (anim: StatUp)
   Camerupt's Special Attack rose!
 
 --- Turn 2 ---
-  [Camerupt 172/172 | Chansey 193/388]
+  [Camerupt 172/172 | Chansey 176/388]
   The wild Chansey used Splash!
   But nothing happened!
   Camerupt used Flamethrower!
   Camerupt drew fire up from the magma!
-    HP Chansey (foe): 193 -> 0 / 388
+    HP Chansey (foe): 176 -> 0 / 388
   The wild Chansey fainted!
     xx fainted: Chansey (foe)
   Camerupt got 4741 Exp. Points!
@@ -59,7 +62,7 @@ AI: Anja's gym battle (Standard, v0) through Prismfall.gym_battle(10)
   field: FROZEN_LAKE | weather: None | terrain: None
   You are challenged by Matriarch Anja!
   Matriarch Anja sent out Ninetales!
-    >> sent out (foe): Ninetales Lv.61 @SITRUSBERRY [SNOWWARNING]
+    >> sent out (foe): Ninetales Lv.62 @LIGHTCLAY [SNOWWARNING]
   Go! Togekiss!
     >> sent out (player): Togekiss Lv.80 @LEFTOVERS [HUSTLE]
 ## FIELD CHANGE: NONE -> FROZEN_LAKE
@@ -69,146 +72,189 @@ AI: Anja's gym battle (Standard, v0) through Prismfall.gym_battle(10)
   It started to snow!
 
 --- Turn 1 ---
-  [Togekiss 250/250 | Ninetales 179/179]
-  The opposing Ninetales used Freeze-Dry!
-  The frozen lake lent its cold to Freeze-Dry!
-    HP Togekiss (player): 250 -> 70 / 250
-  A critical hit!
-  It's super effective!
+  [Togekiss 250/250 | Ninetales 182/182]
+  The opposing Ninetales used Aurora Veil!
+  Aurora Veil made the opposing team stronger against physical and special moves!
   Togekiss used Flamethrower!
-    HP Ninetales (foe): 179 -> 8 / 179
+    HP Ninetales (foe): 182 -> 0 / 182
+  A critical hit!
   It's super effective!
   The lake ice groaned and cracked! (2 more)
   Anja: Hear that? That's the lake learning you.
-    (anim: EatBerry)
-    HP Ninetales (foe): 8 -> 52 / 179
-  The opposing Ninetales restored its health using its Sitrus Berry!
+  The opposing Ninetales fainted!
+    xx fainted: Ninetales (foe)
+  Togekiss got 1601 Exp. Points!
+  (end of round)
+    (anim: Hail)
+  Matriarch Anja is about to send out Cloyster. Will you switch your Pokémon?  [auto: No]
+  Matriarch Anja sent out Cloyster!
+    >> sent out (foe): Cloyster Lv.62 @WHITEHERB [SKILLLINK]
+
+--- Turn 2 ---
+  [Togekiss 250/250 | Cloyster 153/153]
+  Togekiss used Flamethrower!
+    HP Cloyster (foe): 153 -> 79 / 153
+  The lake ice groaned and cracked! (1 more)
+  The opposing Cloyster used Shell Smash!
+    (anim: StatDown)
+  The opposing Cloyster's Defense fell!
+  The opposing Cloyster's Special Defense fell!
+    (anim: StatUp)
+  The opposing Cloyster's Attack rose sharply!
+  The opposing Cloyster's Special Attack rose sharply!
+  The opposing Cloyster's Speed rose sharply!
+    (anim: UseItem)
+  The opposing Cloyster returned its status to normal using its White Herb!
+  (end of round)
+    (anim: Hail)
+
+--- Turn 3 ---
+  [Togekiss 250/250 | Cloyster 79/153]
+  The opposing Cloyster used Icicle Spear!
+  The frozen lake lent its cold to Icicle Spear!
+    HP Togekiss (player): 250 -> 141 / 250
+    HP Togekiss (player): 141 -> 34 / 250
+    HP Togekiss (player): 34 -> 0 / 250
+  A critical hit!
+  Togekiss fainted!
+    xx fainted: Togekiss (player)
+  It's super effective!
+  Hit 3 times!
+  The cold sealed the cracks in the ice!
+  (end of round)
+    (anim: Hail)
+  Go for it, Garchomp!
+    >> sent out (player): Garchomp Lv.80 @LIFEORB [SANDVEIL]
+
+--- Turn 4 ---
+  [Garchomp 287/287 | Cloyster 79/153]
+  The opposing Cloyster used Icicle Spear!
+  The frozen lake lent its cold to Icicle Spear!
+    HP Garchomp (player): 287 -> 31 / 287
+    HP Garchomp (player): 31 -> 0 / 287
+  Garchomp fainted!
+    xx fainted: Garchomp (player)
+  It's super effective!
+  Hit 2 times!
+  The cold sealed the cracks in the ice!
+  (end of round)
+    (anim: Hail)
+  Go for it, Slowbro!
+    >> sent out (player): Slowbro Lv.80 @LEFTOVERS [OBLIVIOUS]
+
+--- Turn 5 ---
+  [Slowbro 266/266 | Cloyster 79/153]
+  The opposing Cloyster used Razor Shell!
+    HP Slowbro (player): 266 -> 216 / 266
+  It's not very effective...
+  Slowbro used Scald!
+    HP Cloyster (foe): 79 -> 38 / 153
+  It's not very effective...
+    (anim: Burn)
+  The opposing Cloyster was burned!
   (end of round)
     (anim: Hail)
     (anim: UseItem)
-    HP Togekiss (player): 70 -> 85 / 250
-  Togekiss restored a little HP using its Leftovers!
+    HP Slowbro (player): 216 -> 232 / 266
+  Slowbro restored a little HP using its Leftovers!
+    (anim: Burn)
+    HP Cloyster (foe): 38 -> 29 / 153
+  The opposing Cloyster was hurt by its burn!
 
---- Turn 2 ---
-  [Togekiss 85/250 | Ninetales 52/179]
-  The opposing Ninetales used Freeze-Dry!
-  The frozen lake lent its cold to Freeze-Dry!
-    HP Togekiss (player): 85 -> 0 / 250
-  It's super effective!
-  The cold sealed the cracks in the ice!
-  Togekiss fainted!
-    xx fainted: Togekiss (player)
+--- Turn 6 ---
+  [Slowbro 232/266 | Cloyster 29/153 BURN]
+  Matriarch Anja used a Full Restore.
+    HP Cloyster (foe): 29 -> 153 / 153
+  The opposing Cloyster's HP was restored.
+  Slowbro used Scald!
+    HP Cloyster (foe): 153 -> 111 / 153
+  It's not very effective...
   (end of round)
     (anim: Hail)
-  Just a little more! Hang in there, Slowbro!
-    >> sent out (player): Slowbro Lv.80 @LEFTOVERS [OBLIVIOUS]
+    (anim: UseItem)
+    HP Slowbro (player): 232 -> 248 / 266
+  Slowbro restored a little HP using its Leftovers!
 
---- Turn 3 ---
-  [Slowbro 266/266 | Ninetales 52/179]
-  The opposing Ninetales used Aurora Veil!
-  Aurora Veil made the opposing team stronger against physical and special moves!
+--- Turn 7 ---
+  [Slowbro 248/266 | Cloyster 111/153]
+  The opposing Cloyster used Razor Shell!
+    HP Slowbro (player): 248 -> 195 / 266
+  It's not very effective...
+    (anim: StatDown)
+  Slowbro's Defense fell!
   Slowbro used Psychic!
-    HP Ninetales (foe): 52 -> 0 / 179
-  The opposing Ninetales fainted!
-    xx fainted: Ninetales (foe)
-  Slowbro got 1543 Exp. Points!
+    HP Cloyster (foe): 111 -> 18 / 153
   (end of round)
     (anim: Hail)
-  Matriarch Anja is about to send out Glalie. Will you switch your Pokémon?  [auto: No]
-  Matriarch Anja sent out Glalie!
-    >> sent out (foe): Glalie Lv.62 @GLALITITE [INNERFOCUS]
+    (anim: UseItem)
+    HP Slowbro (player): 195 -> 211 / 266
+  Slowbro restored a little HP using its Leftovers!
 
---- Turn 4 ---
-  [Slowbro 266/266 | Glalie 191/191]
+--- Turn 8 ---
+  [Slowbro 211/266 | Cloyster 18/153]
+  Matriarch Anja used a Full Restore.
+    HP Cloyster (foe): 18 -> 153 / 153
+  The opposing Cloyster's HP was restored.
+  Slowbro used Scald!
+    HP Cloyster (foe): 153 -> 115 / 153
+  It's not very effective...
+  (end of round)
+  The snow stopped.
+    (anim: UseItem)
+    HP Slowbro (player): 211 -> 227 / 266
+  Slowbro restored a little HP using its Leftovers!
+  The opposing team's Aurora Veil wore off!
+
+--- Turn 9 ---
+  [Slowbro 227/266 | Cloyster 115/153]
+  The opposing Cloyster used Razor Shell!
+    HP Slowbro (player): 227 -> 150 / 266
+  It's not very effective...
+  Slowbro used Psychic!
+    HP Cloyster (foe): 115 -> 0 / 153
+  The opposing Cloyster fainted!
+    xx fainted: Cloyster (foe)
+  Slowbro got 1665 Exp. Points!
+  (end of round)
+    (anim: UseItem)
+    HP Slowbro (player): 150 -> 166 / 266
+  Slowbro restored a little HP using its Leftovers!
+  Matriarch Anja sent out Glalie!
+    >> sent out (foe): Glalie Lv.63 @GLALITITE [INNERFOCUS]
+
+--- Turn 10 ---
+  [Slowbro 166/266 | Glalie 193/193]
   The opposing Glalie's Glalitite is reacting to Matriarch Anja's Mega Ring!
     (anim: MegaEvolution)
     (anim: MegaEvolution2)
   The opposing Glalie has Mega Evolved into Mega Glalie!
   Anja: The old ones knew how to close a crack. So does he.
   The opposing Glalie used Crunch!
-    HP Slowbro (player): 266 -> 176 / 266
+    HP Slowbro (player): 166 -> 32 / 266
   It's super effective!
-  Slowbro used Scald!
-    HP Glalie (foe): 191 -> 137 / 191
+  Slowbro used Psychic!
+    HP Glalie (foe): 193 -> 78 / 193
   (end of round)
-    (anim: Hail)
     (anim: UseItem)
-    HP Slowbro (player): 176 -> 192 / 266
+    HP Slowbro (player): 32 -> 48 / 266
   Slowbro restored a little HP using its Leftovers!
 
---- Turn 5 ---
-  [Slowbro 192/266 | Glalie 137/191]
-  The opposing Glalie used Crunch!
-    HP Slowbro (player): 192 -> 108 / 266
-  It's super effective!
-    (anim: StatDown)
-  Slowbro's Defense fell!
-  Slowbro used Scald!
-    HP Glalie (foe): 137 -> 87 / 191
-  (end of round)
-    (anim: Hail)
-    (anim: UseItem)
-    HP Slowbro (player): 108 -> 124 / 266
-  Slowbro restored a little HP using its Leftovers!
-
---- Turn 6 ---
-  [Slowbro 124/266 | Glalie 87/191]
+--- Turn 11 ---
+  [Slowbro 48/266 | Glalie 78/193]
   The opposing Glalie used Double-Edge!
   The frozen lake lent its cold to Double-Edge!
-    HP Slowbro (player): 124 -> 3 / 266
-  It's not very effective...
-    HP Glalie (foe): 87 -> 47 / 191
-  The opposing Glalie is damaged by recoil!
-  Slowbro used Scald!
-    HP Glalie (foe): 47 -> 0 / 191
-  The opposing Glalie fainted!
-    xx fainted: Glalie (foe)
-  Slowbro got 1520 Exp. Points!
-  (end of round)
-    (anim: Hail)
-    (anim: UseItem)
-    HP Slowbro (player): 3 -> 19 / 266
-  Slowbro restored a little HP using its Leftovers!
-  Matriarch Anja is about to send out Walrein. Will you switch your Pokémon?  [auto: No]
-  Matriarch Anja sent out Walrein!
-    >> sent out (foe): Walrein Lv.64 @SITRUSBERRY [THICKFAT]
-  The opposing Walrein settled comfortably onto the ice!
-    (anim: StatUp)
-  The opposing Walrein's Defense rose!
-
---- Turn 7 ---
-  [Slowbro 19/266 | Walrein 274/274]
-  The opposing Walrein used Brine!
-    HP Slowbro (player): 19 -> 0 / 266
+    HP Slowbro (player): 48 -> 0 / 266
   It's not very effective...
   Slowbro fainted!
     xx fainted: Slowbro (player)
-  (end of round)
-    (anim: Hail)
-  The opposing team's Aurora Veil wore off!
-  You're in charge, Garchomp!
-    >> sent out (player): Garchomp Lv.80 @LIFEORB [SANDVEIL]
-
---- Turn 8 ---
-  [Garchomp 287/287 | Walrein 274/274]
-  Garchomp used Fire Fang!
-    HP Walrein (foe): 274 -> 258 / 274
-  The lake ice groaned and cracked! (2 more)
-    HP Garchomp (player): 287 -> 259 / 287
-  Garchomp lost some of its HP!
-  The opposing Walrein used Ice Beam!
-  The frozen lake lent its cold to Ice Beam!
-    HP Garchomp (player): 259 -> 0 / 287
-  It's super effective!
-  The cold sealed the cracks in the ice!
-  Garchomp fainted!
-    xx fainted: Garchomp (player)
+    HP Glalie (foe): 78 -> 62 / 193
+  The opposing Glalie is damaged by recoil!
   You have no more Pokémon that can fight!
   You lost against Matriarch Anja!
   You gave $640 to the winner...
   battle result code: 2
   
-RESULT: player lost after 7 turn(s)
+RESULT: player lost after 10 turn(s)
 
 
 AI: Brann's Standard Camerupt (v0) alone on Volcanic: a weak Mega below Lv 50
@@ -218,7 +264,7 @@ AI: Brann's Standard Camerupt (v0) alone on Volcanic: a weak Mega below Lv 50
   field: VOLCANIC | weather: None | terrain: None
   You are challenged by Forgemaster Brann!
   Forgemaster Brann sent out Camerupt!
-    >> sent out (foe): Camerupt Lv.54 @CAMERUPTITE [MAGMAARMOR]
+    >> sent out (foe): Camerupt Lv.54 @PASSHOBERRY [MAGMAARMOR]
   Go! Blissey!
     >> sent out (player): Blissey Lv.39 @LEFTOVERS [SERENEGRACE]
 ## FIELD CHANGE: NONE -> VOLCANIC
@@ -228,28 +274,85 @@ AI: Brann's Standard Camerupt (v0) alone on Volcanic: a weak Mega below Lv 50
   The opposing Camerupt's Defense rose!
 
 --- Turn 1 ---
-  [Blissey 259/259 | Camerupt 167/167]
-  The opposing Camerupt's Cameruptite is reacting to Forgemaster Brann's Mega Ring!
-    (anim: MegaEvolution)
-    (anim: MegaEvolution2)
-  The opposing Camerupt has Mega Evolved into Mega Camerupt!
-  The opposing Camerupt's Mega Evolution stirred the magma... the volcano is about to erupt!
+  [Blissey 259/259 | Camerupt 190/190]
   Blissey used Seismic Toss!
-    HP Camerupt (foe): 167 -> 128 / 167
+    HP Camerupt (foe): 190 -> 151 / 190
   The opposing Camerupt used Lava Plume!
   The opposing Camerupt drew fire up from the magma!
   The lava surged up with the opposing Camerupt!
-    HP Blissey (player): 259 -> 0 / 259
-  A critical hit!
+    HP Blissey (player): 259 -> 50 / 259
+    (anim: Burn)
+  Blissey was burned!
+  The ground heaves... the volcano is about to erupt!
+  (end of round)
+    (anim: UseItem)
+    HP Blissey (player): 50 -> 66 / 259
+  Blissey restored a little HP using its Leftovers!
+    (anim: Burn)
+    HP Blissey (player): 66 -> 50 / 259
+  Blissey was hurt by its burn!
+  The opposing Camerupt basked in the magma.
+    HP Camerupt (foe): 151 -> 163 / 190
+  The volcano erupted!
+    HP Blissey (player): 50 -> 18 / 259
+  Lava rained down around Blissey!
+  The opposing Camerupt rode the eruption!
+    (anim: StatUp)
+  The opposing Camerupt's Special Attack rose!
+
+--- Turn 2 ---
+  [Blissey 18/259 BURN | Camerupt 163/190]
+  Blissey used Soft-Boiled!
+    HP Blissey (player): 18 -> 148 / 259
+  Blissey's HP was restored.
+  The opposing Camerupt used Earth Power!
+  Magma erupted from below!
+    HP Blissey (player): 148 -> 0 / 259
   Blissey fainted!
     xx fainted: Blissey (player)
+  The ground heaves... the volcano is about to erupt!
   You have no more Pokémon that can fight!
   You lost against Forgemaster Brann!
   You gave $312 to the winner...
   battle result code: 2
   
-RESULT: player lost after 0 turn(s)
+RESULT: player lost after 1 turn(s)
 
+-- trainers.txt Mega rule, every finding (34)
+    LEADER_CELESTINE,Celestine,0: a stone and a Z-crystal
+    LEADER_CELESTINE,Celestine,100: a stone and a Z-crystal
+    RIVAL_KESTREL,Kestrel,50: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,150: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,51: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,151: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,52: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,152: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,60: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,160: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,61: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,161: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,62: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,162: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,70: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,170: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,71: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,171: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,72: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,172: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,80: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,180: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,81: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,181: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,82: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,182: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,90: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,190: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,91: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,191: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,92: has a Mega, but the story gives them no ring
+    RIVAL_KESTREL,Kestrel,192: has a Mega, but the story gives them no ring
+    LEADER_CELESTINE,Celestine,1: a stone and a Z-crystal
+    LEADER_CELESTINE,Celestine,101: a stone and a Z-crystal
 
 === 4. A Mega and a Z-move in the same battle ===
 
@@ -263,7 +366,7 @@ Mega + Z: one trainer's double (Lucario @Lucarionite, Vaporeon @Waterium Z, MEGA
     >> sent out (foe): Lucario Lv.70 @LUCARIONITE [STEADFAST]
     >> sent out (foe): Vaporeon Lv.70 @WATERIUMZ [WATERABSORB]
   Go! Blissey and Snorlax!
-    >> sent out (player): Blissey Lv.100 @LEFTOVERS [NATURALCURE]
+    >> sent out (player): Blissey Lv.100 @LEFTOVERS [SERENEGRACE]
     >> sent out (player): Snorlax Lv.100 @LEFTOVERS [IMMUNITY]
 ## FIELD CHANGE: NONE -> WATER_SURFACE
   The battle is taking place on the open water!
@@ -281,7 +384,7 @@ Mega + Z: one trainer's double (Lucario @Lucarionite, Vaporeon @Waterium Z, MEGA
   The opposing Vaporeon unleashed its full-force Z-Move!
   The opposing Vaporeon used Hydro Vortex!
   The opposing Vaporeon rode the waves into the attack!
-    HP Snorlax (player): 461 -> 305 / 461
+    HP Snorlax (player): 461 -> 320 / 461
   Snorlax was swept along by the current!
     (anim: StatDown)
   Snorlax's Speed fell!
@@ -293,31 +396,39 @@ Mega + Z: one trainer's double (Lucario @Lucarionite, Vaporeon @Waterium Z, MEGA
   The opposing Vaporeon is paralyzed! It may be unable to move!
   (end of round)
     (anim: UseItem)
-    HP Snorlax (player): 305 -> 333 / 461
+    HP Snorlax (player): 320 -> 348 / 461
   Snorlax restored a little HP using its Leftovers!
   The opposing Vaporeon soaked up the spray.
     HP Vaporeon (foe): 34 -> 52 / 283
 
 --- Turn 2 ---
-  [Blissey 651/651 | Lucario 99/199 | Snorlax 333/461 | Vaporeon 52/283 PARALYSIS]
+  [Blissey 651/651 | Lucario 99/199 | Snorlax 348/461 | Vaporeon 52/283 PARALYSIS]
   The opposing Lucario used Aura Sphere!
-    HP Snorlax (player): 333 -> 0 / 461
+    HP Snorlax (player): 348 -> 45 / 461
   It's super effective!
-  Snorlax fainted!
-    xx fainted: Snorlax (player)
   Blissey used Seismic Toss!
     HP Vaporeon (foe): 52 -> 0 / 283
   The opposing Vaporeon fainted!
     xx fainted: Vaporeon (foe)
   Blissey is at the level cap (Lv. 100) and can't gain Exp. Points.
+  Snorlax is at the level cap (Lv. 100) and can't gain Exp. Points.
+  Snorlax used Body Slam!
+    HP Lucario (foe): 99 -> 16 / 199
+  It's not very effective...
   (end of round)
+    (anim: UseItem)
+    HP Snorlax (player): 45 -> 73 / 461
+  Snorlax restored a little HP using its Leftovers!
 
 --- Turn 3 ---
-  [Blissey 651/651 | Lucario 99/199]
-  The opposing Lucario used Flash Cannon!
-    HP Blissey (player): 651 -> 512 / 651
+  [Blissey 651/651 | Lucario 16/199 | Snorlax 73/461]
+  The opposing Lucario used Aura Sphere!
+    HP Snorlax (player): 73 -> 0 / 461
+  It's super effective!
+  Snorlax fainted!
+    xx fainted: Snorlax (player)
   Blissey used Seismic Toss!
-    HP Lucario (foe): 99 -> 0 / 199
+    HP Lucario (foe): 16 -> 0 / 199
   The opposing Lucario fainted!
     xx fainted: Lucario (foe)
   You defeated Union Boss Marisol!
@@ -335,7 +446,7 @@ Mega + Z: the player's side with the one ring (Mega Ring only) on Water Surface
   field: WATER_SURFACE | weather: None | terrain: None
   Oh! A wild Snorlax and Chansey appeared!
   Go! Lucario and Vaporeon!
-    >> sent out (player): Lucario Lv.70 @LUCARIONITE [STEADFAST]
+    >> sent out (player): Lucario Lv.70 @LUCARIONITE [INNERFOCUS]
     >> sent out (player): Vaporeon Lv.70 @WATERIUMZ [WATERABSORB]
 ## FIELD CHANGE: NONE -> WATER_SURFACE
   The battle is taking place on the open water!
@@ -353,41 +464,42 @@ Mega + Z: the player's side with the one ring (Mega Ring only) on Water Surface
   Vaporeon unleashed its full-force Z-Move!
   Vaporeon used Hydro Vortex!
   Vaporeon rode the waves into the attack!
-    HP Snorlax (foe): 325 -> 94 / 325
-  The wild Chansey used Seismic Toss!
-    HP Lucario (player): 199 -> 129 / 199
-  The wild Snorlax used Rest!
-    (anim: Sleep)
-  The wild Snorlax slept and became healthy!
-    HP Snorlax (foe): 94 -> 325 / 325
-  The wild Snorlax's HP was restored.
-  (end of round)
-
---- Turn 2 ---
-  [Lucario 129/199 | Snorlax 325/325 SLEEP | Vaporeon 283/283 | Chansey 451/451]
-  Lucario used Flash Cannon!
-    HP Snorlax (foe): 325 -> 78 / 325
-  Vaporeon used Scald!
-  Vaporeon rode the waves into the attack!
-    HP Chansey (foe): 451 -> 376 / 451
-  The wild Chansey was swept along by the current!
-    (anim: StatDown)
-  The wild Chansey's Speed fell!
-    (anim: Sleep)
-  The wild Snorlax is fast asleep.
+    HP Chansey (foe): 451 -> 306 / 451
   The wild Chansey used Seismic Toss!
     HP Vaporeon (player): 283 -> 213 / 283
+  The wild Snorlax used Body Slam!
+    HP Lucario (player): 199 -> 130 / 199
+  A critical hit!
+  It's not very effective...
   (end of round)
-    (anim: UseItem)
-    HP Snorlax (foe): 78 -> 98 / 325
-  The wild Snorlax restored a little HP using its Leftovers!
   Vaporeon soaked up the spray.
     HP Vaporeon (player): 213 -> 231 / 283
 
---- Turn 3 ---
-  [Lucario 129/199 | Snorlax 98/325 SLEEP | Vaporeon 231/283 | Chansey 376/451]
+--- Turn 2 ---
+  [Lucario 130/199 | Snorlax 325/325 | Vaporeon 231/283 | Chansey 306/451]
   Lucario used Aura Sphere!
-    HP Snorlax (foe): 98 -> 0 / 325
+    HP Chansey (foe): 306 -> 17 / 451
+  It's super effective!
+  Vaporeon used Scald!
+  Vaporeon rode the waves into the attack!
+    HP Snorlax (foe): 325 -> 222 / 325
+    (anim: Burn)
+  The wild Snorlax was burned!
+  The wild Chansey used Seismic Toss!
+    HP Lucario (player): 130 -> 60 / 199
+  The wild Snorlax used Rest!
+    (anim: Sleep)
+  The wild Snorlax slept and became healthy!
+    HP Snorlax (foe): 222 -> 325 / 325
+  The wild Snorlax's HP was restored.
+  (end of round)
+  Vaporeon soaked up the spray.
+    HP Vaporeon (player): 231 -> 249 / 283
+
+--- Turn 3 ---
+  [Lucario 60/199 | Snorlax 325/325 SLEEP | Vaporeon 249/283 | Chansey 17/451]
+  Lucario used Aura Sphere!
+    HP Snorlax (foe): 325 -> 0 / 325
   It's super effective!
   The wild Snorlax fainted!
     xx fainted: Snorlax (foe)
@@ -395,38 +507,14 @@ Mega + Z: the player's side with the one ring (Mega Ring only) on Water Surface
   Vaporeon got 2647 Exp. Points!
   Vaporeon used Scald!
   Vaporeon rode the waves into the attack!
-    HP Chansey (foe): 376 -> 254 / 451
-  A critical hit!
-    (anim: Burn)
-  The wild Chansey was burned!
-  The wild Chansey used Soft-Boiled!
-    HP Chansey (foe): 254 -> 451 / 451
-  The wild Chansey's HP was restored.
-  (end of round)
-    (anim: Burn)
-    HP Chansey (foe): 451 -> 423 / 451
-  The wild Chansey was hurt by its burn!
-  The cool water soothed the wild Chansey's burn!
-  The wild Chansey's burn was healed.
-  Vaporeon soaked up the spray.
-    HP Vaporeon (player): 231 -> 249 / 283
-
---- Turn 4 ---
-  [Lucario 129/199 | Vaporeon 249/283 | Chansey 423/451]
-  Lucario used Aura Sphere!
-    HP Chansey (foe): 423 -> 92 / 451
-  It's super effective!
-  Vaporeon used Scald!
-  Vaporeon rode the waves into the attack!
-    HP Chansey (foe): 92 -> 0 / 451
-  A critical hit!
+    HP Chansey (foe): 17 -> 0 / 451
   The wild Chansey fainted!
     xx fainted: Chansey (foe)
   Lucario got 5531 Exp. Points!
   Vaporeon got 5531 Exp. Points!
   battle result code: 1
   
-RESULT: player won after 3 turn(s)
+RESULT: player won after 2 turn(s)
 
 
 Species Z-move: the player's Snorlax with the Snorlium Z
@@ -436,7 +524,7 @@ Species Z-move: the player's Snorlax with the Snorlium Z
   field: NONE | weather: None | terrain: None
   Oh! A wild Chansey appeared!
   Go! Snorlax!
-    >> sent out (player): Snorlax Lv.70 @SNORLIUMZ [THICKFAT]
+    >> sent out (player): Snorlax Lv.70 @SNORLIUMZ [IMMUNITY]
 
 --- Turn 1 ---
   [Snorlax 325/325 | Chansey 451/451]
