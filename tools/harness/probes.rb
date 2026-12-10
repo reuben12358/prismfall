@@ -418,8 +418,15 @@ module Harness
                     :script => script)
         out << log
         lines = eor_lines(log).reject { |l| l =~ /^\(anim/ }
-        results << { :desc => "end_of_round hook", :ok => !lines.empty?,
-                     :detail => lines.empty? ? "hook ran for 7 rounds without visible output" : "\"#{lines.uniq.first(2).join(' / ')}\"" }
+        if field == :DEEP_EARTH
+          # Deep Earth's hook is silent on purpose: it only keeps gravity from running out. It worked if it never did.
+          held = !log.text.include?("Gravity returned to normal")
+          results << { :desc => "end_of_round hook", :ok => held,
+                       :detail => held ? "the pull held for 7 rounds (a silent hook)" : "gravity ran out" }
+        else
+          results << { :desc => "end_of_round hook", :ok => !lines.empty?,
+                       :detail => lines.empty? ? "hook ran for 7 rounds without visible output" : "\"#{lines.uniq.first(2).join(' / ')}\"" }
+        end
       end
       results
     end

@@ -375,6 +375,39 @@ conduct and cools. So the field has two stages:
 | -> New Moon: Black Hole Eclipse, or Dark Void (even failed) | keep | the light is swallowed; Reborn destroys the field outright, we leave a full field behind |
 | Night only on its four maps | new | stars at noon would read wrong; by day the summits keep Mountain, Stormfront and Desert |
 
+### Chess Board (added 2026-12-09, after Reborn's)
+| Rule / transition | Verdict | Reason |
+|---|---|---|
+| Pieces by party slot and best stat; kept for the battle; told to the player at the start | keep | a board has pieces; the player must know theirs before the first move, which Reborn only says on entry |
+| Queen: +1 Def, +1 Sp. Def, attacks x1.5 | keep | the strongest piece |
+| Pawn: survives one hit from full HP, once | keep | a pawn is spent last, not first |
+| King: +1 priority on attacks (not on status moves) | changed | Reborn gives every move priority; a King with priority Spore is not chess |
+| Rook +1 Def / +1 Sp. Def; Bishop +1 Atk / +1 Sp. Atk; Knight x3 into a Queen, x1.25 forking both foes | keep | the corner, the long diagonal, the fork |
+| Chess moves x1.5 and Rock type; x2 into the dull or confused, halved into the sharp | keep | stone pieces; a move you never saw coming, a move you read |
+| Gambits x1.5 | keep | a sacrifice for tempo |
+| Calm Mind, Nasty Plot one stage more; Trick Room longer; Queenly Majesty x1.5 | keep | thinking ahead; the board's clock; a queen without the square |
+| King's Shield and Obstruct stop status moves; King's Shield also costs Sp. Atk | keep | the king is the one piece you cannot simply remove |
+| Castling: the first Ally Switch on a side | keep | Rejuvenation's; it is what castling is |
+| Synthetic Seed: +1 Sp. Atk and a Magic Coat | keep | Reborn's seed |
+| -> Grand Stage: Stomping Tantrum or Tectonic Rage x2 | changed | Reborn destroys the board on one use; two with a warning is a decision, and it leaves a full field |
+
+### Deep Earth (added 2026-12-09, after Rejuvenation's)
+| Rule / transition | Verdict | Reason |
+|---|---|---|
+| Gravity for the whole battle; every weight doubled | keep | the bottom of the world |
+| Raised-priority moves x0.7, lowered-priority moves x1.3 | keep | a jab carries no weight; a slow blow falls with all of it |
+| Ground x1.5 (not into Ground types), Rock x1.3, Psychic x1.3 | keep | the earth above; minds that bend the pull |
+| Crashing, tripping, throwing and hammer moves x1.5; the earth's own moves, Smack Down, Crush Grip, Magnet Bomb x2 | keep | everything that uses weight uses twice as much |
+| A named move takes its own boost, not its type's as well | keep | one boost a move, as on the Starlight Arena |
+| The move Gravity crushes every foe for half the HP it has left; bosses hold | changed | Rejuvenation's set piece; bosses are exempt so one status move cannot take half a bar off a boss |
+| Heavy Metal, Light Metal, a held Magnet on entry; Float Stone x1.2 Speed | keep | heavy things settle, light things are quick, magnets drag at the lodestone |
+| Magnet Pull, Contrary, Unaware and Oblivious stay off the floor | keep | pushed off by magnetism, falling up, or simply not noticing |
+| Autotomize one stage more; Eerie Impulse one stage more | keep | shedding weight where weight is everything; the lodestone carries the pulse |
+| No sun, rain or hail; sandstorm 3 turns longer | keep | the same rule as the Cave: there is no sky |
+| Telluric Seed: +1 Defense and the weight doubles again | keep | Rejuvenation's seed: heavier is a trade, not a gift |
+| Not taken: Iron Ball, Slow Start, Psywave, Topsy-Turvy, Magnet Rise as a Speed boost, max-power Gyro Ball | cut | each needs a rule the player could not guess from the place |
+| No transitions | keep | nowhere further down |
+
 ### Fairy Tale
 | Rule / transition | Verdict | Reason |
 |---|---|---|

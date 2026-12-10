@@ -216,6 +216,17 @@ if ENV["DEMO_PLAN"].to_s.start_with?("battlecheck")
         WildBattle.start(:CLEFABLE, 60)
       end
 
+      # the Chess Board and Deep Earth (2026-12-09), both on the bridge's fallback room: a Trainer battle on the board
+      # (pieces for both parties, the roster line, entry lines), a wild one in the deep (gravity from the first turn).
+      bc("chess_board", bc_team(60), 10) do
+        setBattleRule("canLose"); setBattleRule("field", :CHESS_BOARD)
+        TrainerBattle.start(:CHAMPION_VALEN, "Valen", 0)
+      end
+      bc("deep_earth", bc_team(84), 10) do
+        setBattleRule("canLose"); setBattleRule("field", :DEEP_EARTH)
+        WildBattle.start(:TYRANITAR, 84)
+      end
+
       # ----- the player's own actions
       three = lambda { |lv| [mon(:GARCHOMP, lv, [:EARTHQUAKE, :DRAGONCLAW]), mon(:TOGEKISS, lv, [:AIRSLASH]), mon(:MILOTIC, lv, [:SURF])] }
       bcp("p_catch", three.call(50), [[:ball, :ULTRABALL]] * 5, 4) { setBattleRule("canLose"); WildBattle.start(:CATERPIE, 3) }

@@ -237,8 +237,8 @@ module FieldEffects
     483 => :GRAND_STAGE,   # Upper Crownhaven - Basilica Close
     484 => [:HOLLOW_CATHEDRAL, 2],   # Basilica of First Light
     485 => :HOLLOW_CATHEDRAL,   # Basilica Crypts
-    486 => :GRAND_STAGE,   # Accord Palace - Court of Wardens
-    487 => :GRAND_STAGE,   # Accord Palace - Sovereign's Throne Room
+    486 => :CHESS_BOARD,   # Accord Palace - Court of Wardens
+    487 => :CHESS_BOARD,   # Accord Palace - Sovereign's Throne Room
     488 => :GRAND_STAGE,   # Accord Palace - Gallery of Plates
     489 => [:FLOWER_GARDEN, 3],   # Glassfall Memorial Garden
     490 => :GRAND_STAGE,   # Temple-Arena of the Blessing - Hall of Eighteen Doors
@@ -425,14 +425,14 @@ module FieldEffects
     840 => :CAVE,   # The Blindwater
     841 => :SILKWOOD,   # The Gloamwood Verge
     844 => :DARK_CRYSTAL,   # Lightless Deep
-    845 => :NEW_MOON,   # Lightless Deep B1F
+    845 => :DEEP_EARTH,   # Lightless Deep B1F
     848 => :INVERSE,   # The Inverted Ward
     850 => :CAVE,   # Mothwell
     851 => :NONE,   # Mothwell Pok?mon Center
     852 => :NEW_MOON,   # The Throat
     860 => :FAIRY_TALE,   # The Gloamwood
     861 => :MOUNTAIN,   # The Thornwar Marches
-    864 => :CAVE,   # Wyrmscar Rift
+    864 => :DEEP_EARTH,   # Wyrmscar Rift
     865 => :DRAGONS_DEN,   # Wyrmscar Depths
     868 => :RAINBOW,   # The Rainbow Scar
     870 => :MOUNTAIN,   # Thornwatch

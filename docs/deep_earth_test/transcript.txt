@@ -1,0 +1,808 @@
+
+Deep Earth: nine rounds of nothing
+==================================
+
+--- Battle start ---
+  field: DEEP_EARTH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Pidgeot!
+    >> sent out (foe): Pidgeot Lv.100 [KEENEYE]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> DEEP_EARTH
+  The deep pulls at everything. Even the air is heavy down here.
+  The pull of the deep holds everything to the floor!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Pidgeot 60000/60000]
+  Mew used Celebrate!
+  Congratulations, Tester!
+  The opposing Pidgeot used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Pidgeot 60000/60000]
+  Mew used Celebrate!
+  Congratulations, Tester!
+  The opposing Pidgeot used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Pidgeot 60000/60000]
+  Mew used Celebrate!
+  Congratulations, Tester!
+  The opposing Pidgeot used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Pidgeot 60000/60000]
+  Mew used Celebrate!
+  Congratulations, Tester!
+  The opposing Pidgeot used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 60000/60000 | Pidgeot 60000/60000]
+  Mew used Celebrate!
+  Congratulations, Tester!
+  The opposing Pidgeot used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 6 ---
+  [Mew 60000/60000 | Pidgeot 60000/60000]
+  Mew used Celebrate!
+  Congratulations, Tester!
+  The opposing Pidgeot used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 7 ---
+  [Mew 60000/60000 | Pidgeot 60000/60000]
+  Mew used Celebrate!
+  Congratulations, Tester!
+  The opposing Pidgeot used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 8 ---
+  [Mew 60000/60000 | Pidgeot 60000/60000]
+  Mew used Celebrate!
+  Congratulations, Tester!
+  The opposing Pidgeot used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 9 ---
+  [Mew 60000/60000 | Pidgeot 60000/60000]
+  Mew used Celebrate!
+  Congratulations, Tester!
+  The opposing Pidgeot used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 10 ---
+  [Mew 60000/60000 | Pidgeot 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 9 turn(s)
+
+
+Deep Earth: Earthquake into a Flying type
+=========================================
+
+--- Battle start ---
+  field: DEEP_EARTH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Pidgeot!
+    >> sent out (foe): Pidgeot Lv.5 [KEENEYE]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> DEEP_EARTH
+  The deep pulls at everything. Even the air is heavy down here.
+  The pull of the deep holds everything to the floor!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Pidgeot 60000/60000]
+  Mew used Earthquake!
+  Mew struck with the weight of the earth above!
+    HP Pidgeot (foe): 60000 -> 58023 / 60000
+  The opposing Pidgeot used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Pidgeot 58023/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+No field: Earthquake into a Flying type
+=======================================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Pidgeot!
+    >> sent out (foe): Pidgeot Lv.5 [KEENEYE]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Pidgeot 60000/60000]
+  Mew used Earthquake!
+  It doesn't affect the opposing Pidgeot...
+  The opposing Pidgeot used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Pidgeot 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Deep Earth: Contrary falls up
+=============================
+
+--- Battle start ---
+  field: DEEP_EARTH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [CONTRARY]
+## FIELD CHANGE: NONE -> DEEP_EARTH
+  The deep pulls at everything. Even the air is heavy down here.
+  The pull of the deep holds everything to the floor!
+  Mew stays off the floor, pull or no pull!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Celebrate!
+  Congratulations, Tester!
+  The opposing Snorlax used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Deep Earth: twelve moves into a wall
+====================================
+
+--- Battle start ---
+  field: DEEP_EARTH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Blastoise!
+    >> sent out (foe): Blastoise Lv.5 [TORRENT]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> DEEP_EARTH
+  The deep pulls at everything. Even the air is heavy down here.
+  The pull of the deep holds everything to the floor!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Blastoise 60000/60000]
+  Mew used Body Slam!
+  Mew came down with its whole weight!
+    HP Blastoise (foe): 60000 -> 58524 / 60000
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Blastoise 58524/60000]
+  Mew used Hammer Arm!
+  Mew swung with the pull of the deep behind it!
+    HP Blastoise (foe): 58524 -> 56794 / 60000
+    (anim: StatDown)
+  Mew's Speed fell!
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Blastoise 56794/60000]
+  Mew used Storm Throw!
+  Mew let the deep finish the throw!
+    HP Blastoise (foe): 56794 -> 55236 / 60000
+  A critical hit!
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Blastoise 55236/60000]
+  Mew used Earthquake!
+  Mew struck with the weight of the earth above!
+    HP Blastoise (foe): 55236 -> 53506 / 60000
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 60000/60000 | Blastoise 53506/60000]
+  Mew used Rock Slide!
+  Mew struck with the weight of the earth above!
+    HP Blastoise (foe): 53506 -> 52375 / 60000
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 6 ---
+  [Mew 60000/60000 | Blastoise 52375/60000]
+  Mew used Psyshock!
+  Mew bent the pull of the deep around its attack!
+    HP Blastoise (foe): 52375 -> 50575 / 60000
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 7 ---
+  [Mew 60000/60000 | Blastoise 50575/60000]
+  Mew used Smack Down!
+  Mew slammed its foe straight into the bedrock!
+    HP Blastoise (foe): 50575 -> 49421 / 60000
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 8 ---
+  [Mew 60000/60000 | Blastoise 49421/60000]
+  Mew used Quick Attack!
+  A quick move carries no weight down here...
+    HP Blastoise (foe): 49421 -> 49097 / 60000
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 9 ---
+  [Mew 60000/60000 | Blastoise 49097/60000]
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  Mew used Avalanche!
+  The slow blow fell with everything behind it!
+    HP Blastoise (foe): 49097 -> 48647 / 60000
+  It's not very effective...
+  (end of round)
+
+--- Turn 10 ---
+  [Mew 60000/60000 | Blastoise 48647/60000]
+  Mew used Tackle!
+    HP Blastoise (foe): 48647 -> 48185 / 60000
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 11 ---
+  [Mew 60000/60000 | Blastoise 48185/60000]
+  Mew used Low Kick!
+  The fall was twice as hard down here!
+    HP Blastoise (foe): 48185 -> 46455 / 60000
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 12 ---
+  [Mew 60000/60000 | Blastoise 46455/60000]
+  Mew used Seismic Toss!
+  Mew let the deep finish the throw!
+    HP Blastoise (foe): 46455 -> 46305 / 60000
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 13 ---
+  [Mew 60000/60000 | Blastoise 46305/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 12 turn(s)
+
+
+No field: the same twelve moves
+===============================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Blastoise!
+    >> sent out (foe): Blastoise Lv.5 [TORRENT]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Blastoise 60000/60000]
+  Mew used Body Slam!
+    HP Blastoise (foe): 60000 -> 59019 / 60000
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Blastoise 59019/60000]
+  Mew used Hammer Arm!
+    HP Blastoise (foe): 59019 -> 57865 / 60000
+    (anim: StatDown)
+  Mew's Speed fell!
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Blastoise 57865/60000]
+  Mew used Storm Throw!
+    HP Blastoise (foe): 57865 -> 56826 / 60000
+  A critical hit!
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Blastoise 56826/60000]
+  Mew used Earthquake!
+    HP Blastoise (foe): 56826 -> 55672 / 60000
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 60000/60000 | Blastoise 55672/60000]
+  Mew used Rock Slide!
+    HP Blastoise (foe): 55672 -> 54806 / 60000
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 6 ---
+  [Mew 60000/60000 | Blastoise 54806/60000]
+  Mew used Psyshock!
+    HP Blastoise (foe): 54806 -> 53421 / 60000
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 7 ---
+  [Mew 60000/60000 | Blastoise 53421/60000]
+  Mew used Smack Down!
+    HP Blastoise (foe): 53421 -> 52843 / 60000
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 8 ---
+  [Mew 60000/60000 | Blastoise 52843/60000]
+  Mew used Quick Attack!
+    HP Blastoise (foe): 52843 -> 52381 / 60000
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 9 ---
+  [Mew 60000/60000 | Blastoise 52381/60000]
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  Mew used Avalanche!
+    HP Blastoise (foe): 52381 -> 52035 / 60000
+  It's not very effective...
+  (end of round)
+
+--- Turn 10 ---
+  [Mew 60000/60000 | Blastoise 52035/60000]
+  Mew used Tackle!
+    HP Blastoise (foe): 52035 -> 51573 / 60000
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 11 ---
+  [Mew 60000/60000 | Blastoise 51573/60000]
+  Mew used Low Kick!
+    HP Blastoise (foe): 51573 -> 50650 / 60000
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 12 ---
+  [Mew 60000/60000 | Blastoise 50650/60000]
+  Mew used Seismic Toss!
+    HP Blastoise (foe): 50650 -> 50550 / 60000
+  The opposing Blastoise used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 13 ---
+  [Mew 60000/60000 | Blastoise 50550/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 12 turn(s)
+
+
+Deep Earth: Earthquake into a Ground type
+=========================================
+
+--- Battle start ---
+  field: DEEP_EARTH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Sandslash!
+    >> sent out (foe): Sandslash Lv.5 [SANDVEIL]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> DEEP_EARTH
+  The deep pulls at everything. Even the air is heavy down here.
+  The pull of the deep holds everything to the floor!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Sandslash 60000/60000]
+  Mew used Earthquake!
+    HP Sandslash (foe): 60000 -> 58914 / 60000
+  The opposing Sandslash used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Sandslash 58914/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+No field: Earthquake into a Ground type
+=======================================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Sandslash!
+    >> sent out (foe): Sandslash Lv.5 [SANDVEIL]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Sandslash 60000/60000]
+  Mew used Earthquake!
+    HP Sandslash (foe): 60000 -> 58914 / 60000
+  The opposing Sandslash used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Sandslash 58914/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Deep Earth: Gravity, twice
+==========================
+
+--- Battle start ---
+  field: DEEP_EARTH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> DEEP_EARTH
+  The deep pulls at everything. Even the air is heavy down here.
+  The pull of the deep holds everything to the floor!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Gravity!
+  The deep answered Mew! The pull redoubled!
+    HP Snorlax (foe): 60000 -> 30000 / 60000
+  The opposing Snorlax was crushed against the floor!
+  The opposing Snorlax used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 30000/60000]
+  Mew used Gravity!
+  The deep answered Mew! The pull redoubled!
+    HP Snorlax (foe): 30000 -> 15000 / 60000
+  The opposing Snorlax was crushed against the floor!
+  The opposing Snorlax used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Snorlax 15000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 2 turn(s)
+
+
+Deep Earth: Gravity against a boss
+==================================
+
+--- Battle start ---
+  field: DEEP_EARTH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> DEEP_EARTH
+  The deep pulls at everything. Even the air is heavy down here.
+  The pull of the deep holds everything to the floor!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 461/461]
+  Mew used Gravity!
+  The deep answered Mew! The pull redoubled!
+  The opposing Snorlax held against the pull!
+  The opposing Snorlax used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 461/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Deep Earth: Heavy Metal comes in
+================================
+
+--- Battle start ---
+  field: DEEP_EARTH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [HEAVYMETAL]
+## FIELD CHANGE: NONE -> DEEP_EARTH
+  The deep pulls at everything. Even the air is heavy down here.
+  The pull of the deep holds everything to the floor!
+  Mew settled into the pull like part of the bedrock!
+    (anim: StatUp)
+  Mew's Defense rose!
+  Mew's Speed fell!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Celebrate!
+  Congratulations, Tester!
+  The opposing Snorlax used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Deep Earth: Light Metal comes in
+================================
+
+--- Battle start ---
+  field: DEEP_EARTH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [LIGHTMETAL]
+## FIELD CHANGE: NONE -> DEEP_EARTH
+  The deep pulls at everything. Even the air is heavy down here.
+  The pull of the deep holds everything to the floor!
+  Mew is the one light thing down here!
+    (anim: StatUp)
+  Mew's Speed rose!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Celebrate!
+  Congratulations, Tester!
+  The opposing Snorlax used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Deep Earth: a Magnet comes in
+=============================
+
+--- Battle start ---
+  field: DEEP_EARTH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 @MAGNET [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> DEEP_EARTH
+  The deep pulls at everything. Even the air is heavy down here.
+  The pull of the deep holds everything to the floor!
+  Mew's Magnet dragged toward the lodestone in the walls!
+    (anim: StatUp)
+  Mew's Special Attack rose!
+  Mew's Speed fell!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Celebrate!
+  Congratulations, Tester!
+  The opposing Snorlax used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Deep Earth: the Telluric Seed
+=============================
+
+--- Battle start ---
+  field: DEEP_EARTH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 @TELLURICSEED [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> DEEP_EARTH
+  The deep pulls at everything. Even the air is heavy down here.
+  The pull of the deep holds everything to the floor!
+    (anim: UseItem)
+  Mew's Telluric Seed sank it into the bedrock! It is heavier still.
+    (anim: StatUp)
+  Mew's Defense rose!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Celebrate!
+  Congratulations, Tester!
+  The opposing Snorlax used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+DEEP_EARTH: a Float Stone's speed
+=================================
+
+--- Battle start ---
+  field: DEEP_EARTH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 @FLOATSTONE [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> DEEP_EARTH
+  The deep pulls at everything. Even the air is heavy down here.
+  The pull of the deep holds everything to the floor!
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 60000/60000]
+  Mew used Celebrate!
+  Congratulations, Tester!
+  The opposing Snorlax used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+NONE: a Float Stone's speed
+===========================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 @FLOATSTONE [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 341/341 | Snorlax 60000/60000]
+  Mew used Celebrate!
+  Congratulations, Tester!
+  The opposing Snorlax used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 341/341 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Deep Earth: Autotomize, Eerie Impulse, the weather
+==================================================
+
+--- Battle start ---
+  field: DEEP_EARTH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> DEEP_EARTH
+  The deep pulls at everything. Even the air is heavy down here.
+  The pull of the deep holds everything to the floor!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Autotomize!
+  Mew became nimble!
+    (anim: StatUp)
+  Mew's Speed rose sharply!
+  Mew shed its weight where weight is everything!
+    (anim: StatUp)
+  Mew's Speed rose!
+  The opposing Snorlax used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Eerie Impulse!
+    (anim: StatDown)
+  The opposing Snorlax's Special Attack harshly fell!
+  The lodestone in the walls carried the pulse!
+    (anim: StatDown)
+  The opposing Snorlax's Special Attack fell!
+  The opposing Snorlax used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Rain Dance!
+  No sky reaches this far down - the weather can't either!
+  The opposing Snorlax used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Sandstorm!
+  A sandstorm brewed!
+  The opposing Snorlax used Celebrate!
+  Congratulations, Youngster Tester!
+  (end of round)
+    (anim: Sandstorm)
+  The sandstorm is raging.
+  Mew is buffeted by the sandstorm!
+    HP Mew (player): 60000 -> 56250 / 60000
+  The opposing Snorlax is buffeted by the sandstorm!
+    HP Snorlax (foe): 60000 -> 56250 / 60000
+
+--- Turn 5 ---
+  [Mew 56250/60000 | Snorlax 56250/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 4 turn(s)

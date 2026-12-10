@@ -181,7 +181,7 @@ Legend for the last column: **→ X** = we take this idea into our field X; **ki
 | Grassy Terrain | Grounded Grass ×1.5, fire spreads into a Burning field, quakes softened, 1/16 heal | → MEADOW, FLOWER_GARDEN |
 | Misty Terrain | Fairy ×1.5, Dragon ×0.5, status immunity, explosions fail; winds disperse it; smog corrupts it | → FAIRY_TALE / RAINBOW details |
 | Dark Crystal Cavern | Dark/Ghost and light beams ×1.5, Dark/Ghost defences ×1.5; sun relights; quakes → Cave | → DARK_CRYSTAL (kept, deepened) |
-| Chess Board | Pokémon become chess pieces by stats/slot with role buffs; "chess attacks" deal Rock damage | idea → GRAND_STAGE (stage roles) — not copied |
+| Chess Board | Pokémon become chess pieces by stats/slot with role buffs; "chess attacks" deal Rock damage | → **CHESS_BOARD** (2026-12-09: its own field, the Accord Palace floor); earlier only an idea for GRAND_STAGE's stage roles |
 | Big Top Arena | Physical "striker" moves roll ×0.5–×3; sound, dance, acrobatics boosted; Sing perfect | → GRAND_STAGE (applause ladder, showpiece moves) |
 | Burning Field | Grounded Fire ×1.5, Grass/Ice weak, put out by water, wind or sand | → **WILDFIRE** (new) |
 | Swamp | Grounded Speed drops each turn, mud ×1.5, quakes ×0.25, explosions fail | → CORROSIVE_MIRE (mud, damp), Nadir |
@@ -220,7 +220,7 @@ Legend for the last column: **→ X** = we take this idea into our field X; **ki
 |---|---|---|
 | Volcanic Field | Rejuvenation's Burning field: molten floor, Fire ×1.5; rain, sand or wind cool it into a Cave | → VOLCANIC |
 | Volcanic Top | Eruption mechanic, winds gain Fire, steam lowers accuracy; Blizzard → Mountain, Fly → Sky | → VOLCANIC (eruptions), STEAM_CALDERA (steam), Ashkaar |
-| Deep Earth | Permanent Gravity, weight doubled, slow moves strong, fast moves weak | idea → CAVE deep levels — not now |
+| Deep Earth | Permanent Gravity, weight doubled, slow moves strong, fast moves weak | → **DEEP_EARTH** (2026-12-09: its own field, the Lightless Deep's floor and the Wyrmscar Rift) |
 | Dimensional | Dark dimension: random durations, Dark/Ghost/Shadow ×1.5, anger abilities buffed | → BLEED / INVERSE flavour |
 | Frozen Dimensional | Rooms and terrain frozen in place, hate made cold | — |
 | Haunted | Ghost hits Normal, sleepers drained, will-o'-wisps join fire moves | → HOLLOW_CATHEDRAL (ghostfire) |

@@ -435,8 +435,8 @@ maps:
   483: {name: "Upper Crownhaven - Basilica Close", kind: town, field: GRAND_STAGE, source: kingdom, why: "Crownhaven town default"}
   484: {name: "Basilica of First Light", kind: interior, field: HOLLOW_CATHEDRAL, stage: 2, source: hand, why: "Basilica of First Light"}
   485: {name: "Basilica Crypts", kind: dungeon, field: HOLLOW_CATHEDRAL, source: name, why: "name: \"Crypt\""}
-  486: {name: "Accord Palace - Court of Wardens", kind: town, field: GRAND_STAGE, source: name, why: "name: \"Palace\" (Crownhaven)"}
-  487: {name: "Accord Palace - Sovereign's Throne Room", kind: interior, field: GRAND_STAGE, source: name, why: "name: \"Palace\" (Crownhaven)"}
+  486: {name: "Accord Palace - Court of Wardens", kind: town, field: CHESS_BOARD, source: hand, why: "the Court of Wardens: its floor is the board the Accord's eighteen were seated on"}
+  487: {name: "Accord Palace - Sovereign's Throne Room", kind: interior, field: CHESS_BOARD, source: hand, why: "the Sovereign's Throne Room: the board runs up to the foot of the throne"}
   488: {name: "Accord Palace - Gallery of Plates", kind: interior, field: GRAND_STAGE, source: name, why: "name: \"Palace\" (Crownhaven)"}
   489: {name: "Glassfall Memorial Garden", kind: town, field: FLOWER_GARDEN, stage: 3, source: hand, why: "Glassfall Memorial Garden"}
   490: {name: "Temple-Arena of the Blessing - Hall of Eighteen Doors", kind: interior, field: GRAND_STAGE, source: hand, why: "Temple-Arena of the Blessing (Festival bracket fallback; see festival note)"}
@@ -623,14 +623,14 @@ maps:
   840: {name: "The Blindwater", kind: route, field: CAVE, battles: [], encounters: [Cave, GoodRod, OldRod, SuperRod, Water], source: spec, why: "world spec"}
   841: {name: "The Gloamwood Verge", kind: route, field: SILKWOOD, battles: [], encounters: [GoodRod, Land, OldRod, SuperRod, Water], source: name, why: "name: \"wood\""}
   844: {name: "Lightless Deep", kind: dungeon, field: DARK_CRYSTAL, battles: [], encounters: [Cave], source: spec, why: "world spec"}
-  845: {name: "Lightless Deep B1F", kind: dungeon, field: NEW_MOON, battles: [], encounters: [Cave], source: spec, why: "world spec"}
+  845: {name: "Lightless Deep B1F", kind: dungeon, field: DEEP_EARTH, battles: [], encounters: [Cave], source: hand, why: "world spec; the floor of the Lightless Deep, as far down as Nadir goes: Deep Earth"}
   848: {name: "The Inverted Ward", kind: bleed_zone, field: INVERSE, battles: [], encounters: [Land], source: spec, why: "world spec"}
   850: {name: "Mothwell", kind: town, field: CAVE, source: borderland, why: "blend of Nadir/Elowen"}
   851: {name: "Mothwell Pokémon Center", kind: interior, field: NONE, source: name, why: "name: \"Pokémon Center\""}
   852: {name: "The Throat", kind: route, field: NEW_MOON, battles: [trainer], encounters: [Land], source: hand, why: "ROUTES.yaml: The river mouth, in reverse."}
   860: {name: "The Gloamwood", kind: route, field: FAIRY_TALE, battles: [], encounters: [Land], source: spec, why: "world spec"}
   861: {name: "The Thornwar Marches", kind: route, field: MOUNTAIN, battles: [], encounters: [Land], source: spec, why: "world spec"}
-  864: {name: "Wyrmscar Rift", kind: dungeon, field: CAVE, battles: [], encounters: [Cave], source: spec, why: "world spec"}
+  864: {name: "Wyrmscar Rift", kind: dungeon, field: DEEP_EARTH, battles: [], encounters: [Cave], source: hand, why: "world spec; the rift runs down to the root of the mountain: Deep Earth"}
   865: {name: "Wyrmscar Depths", kind: dungeon, field: DRAGONS_DEN, battles: [], encounters: [Cave], source: spec, why: "world spec"}
   868: {name: "The Rainbow Scar", kind: bleed_zone, field: RAINBOW, battles: [], encounters: [Land], source: spec, why: "world spec"}
   870: {name: "Thornwatch", kind: town, field: MOUNTAIN, source: borderland, why: "blend of Elowen/Ashkaar"}

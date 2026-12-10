@@ -1,0 +1,949 @@
+
+Chess Board: six against four
+=============================
+
+--- Battle start ---
+  field: CHESS_BOARD | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Garchomp!
+    >> sent out (player): Garchomp Lv.100 [SANDVEIL]
+## FIELD CHANGE: NONE -> CHESS_BOARD
+  The court floor is a board, and every piece is on its square.
+  Your pieces: Garchomp (Pawn), Skarmory (Rook), Rampardos (Bishop), Ninjask (Knight), Alakazam (King), Volcarona (Queen).
+  Garchomp took a Pawn's square at the front of the board!
+  The opposing Snorlax took a Pawn's square at the front of the board!
+
+--- Turn 1 ---
+  [Garchomp 357/357 | Snorlax 461/461]
+  Garchomp used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Garchomp 357/357 | Snorlax 461/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Chess Board: a King's Rock
+==========================
+
+--- Battle start ---
+  field: CHESS_BOARD | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Garchomp!
+    >> sent out (player): Garchomp Lv.100 [SANDVEIL]
+## FIELD CHANGE: NONE -> CHESS_BOARD
+  The court floor is a board, and every piece is on its square.
+  Your pieces: Garchomp (Pawn), Skarmory (Rook), Rampardos (King), Ninjask (Knight), Alakazam (Bishop), Volcarona (Queen).
+  Garchomp took a Pawn's square at the front of the board!
+  The opposing Snorlax took a Pawn's square at the front of the board!
+
+--- Turn 1 ---
+  [Garchomp 357/357 | Snorlax 461/461]
+  Garchomp used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Garchomp 357/357 | Snorlax 461/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Chess Board: Supreme Overlord
+=============================
+
+--- Battle start ---
+  field: CHESS_BOARD | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Garchomp!
+    >> sent out (player): Garchomp Lv.100 [SANDVEIL]
+## FIELD CHANGE: NONE -> CHESS_BOARD
+  The court floor is a board, and every piece is on its square.
+  Your pieces: Garchomp (Pawn), Alakazam (Bishop), Kingambit (King), Volcarona (Queen).
+  Garchomp took a Pawn's square at the front of the board!
+  The opposing Snorlax took a Pawn's square at the front of the board!
+
+--- Turn 1 ---
+  [Garchomp 357/357 | Snorlax 461/461]
+  Garchomp used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Garchomp 357/357 | Snorlax 461/461]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Chess Board: a wild Pokemon
+===========================
+
+--- Battle start ---
+  field: CHESS_BOARD | weather: None | terrain: None
+  Oh! A wild Clefable appeared!
+  Go! Garchomp!
+    >> sent out (player): Garchomp Lv.100 [SANDVEIL]
+## FIELD CHANGE: NONE -> CHESS_BOARD
+  The court floor is a board, and every piece is on its square.
+  Your pieces: Garchomp (Pawn), Volcarona (Queen).
+  Garchomp took a Pawn's square at the front of the board!
+  The wild Clefable took the Queen's square at the heart of the board!
+    (anim: StatUp)
+  The wild Clefable's Defense rose!
+  The wild Clefable's Special Defense rose!
+
+--- Turn 1 ---
+  [Garchomp 357/357 | Clefable 162/162]
+  Garchomp used Splash!
+  But nothing happened!
+  The wild Clefable used Defense Curl!
+    (anim: StatUp)
+  The wild Clefable's Defense rose!
+  (end of round)
+
+--- Turn 2 ---
+  [Garchomp 357/357 | Clefable 162/162]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Chess Board: the Pawn's stand, then each piece in turn
+======================================================
+
+--- Battle start ---
+  field: CHESS_BOARD | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.5 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> CHESS_BOARD
+  The court floor is a board, and every piece is on its square.
+  Your pieces: Mew (Queen).
+  Mew took the Queen's square at the heart of the board!
+    (anim: StatUp)
+  Mew's Defense rose!
+  Mew's Special Defense rose!
+  The opposing Snorlax took a Pawn's square at the front of the board!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 32/32]
+  Mew used Aura Sphere!
+  The Queen commands the board!
+    HP Snorlax (foe): 32 -> 1 / 32
+  It's super effective!
+  The opposing Snorlax held its square! A Pawn does not fall to the first blow.
+  The opposing Snorlax used Tackle!
+    HP Mew (player): 60000 -> 59997 / 60000
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 59997/60000 | Snorlax 1/32]
+  Mew used Aura Sphere!
+  The Queen commands the board!
+    HP Snorlax (foe): 1 -> 0 / 32
+  It's super effective!
+  The opposing Snorlax fainted!
+    xx fainted: Snorlax (foe)
+  Mew is at the level cap (Lv. 100) and can't gain Exp. Points.
+  (end of round)
+  Youngster Tester sent out Rampardos!
+    >> sent out (foe): Rampardos Lv.5 [MOLDBREAKER]
+  The opposing Rampardos took the King's square. Every piece moves for it!
+    [ability: Rampardos (foe)'s Mold Breaker]
+  The opposing Rampardos breaks the mold!
+
+--- Turn 3 ---
+  [Mew 59997/60000 | Rampardos 26/26]
+  The opposing Rampardos used Tackle!
+    HP Mew (player): 59997 -> 59995 / 60000
+  Mew used Aura Sphere!
+  The Queen commands the board!
+    HP Rampardos (foe): 26 -> 0 / 26
+  It's super effective!
+  The opposing Rampardos fainted!
+    xx fainted: Rampardos (foe)
+  (end of round)
+  Youngster Tester sent out Chansey!
+    >> sent out (foe): Chansey Lv.5 [NATURALCURE]
+  The opposing Chansey took the Rook's corner and dug in!
+    (anim: StatUp)
+  The opposing Chansey's Defense rose!
+  The opposing Chansey's Special Defense rose!
+
+--- Turn 4 ---
+  [Mew 59995/60000 | Chansey 41/41]
+  Mew used Aura Sphere!
+  The Queen commands the board!
+    HP Chansey (foe): 41 -> 0 / 41
+  It's super effective!
+  The opposing Chansey fainted!
+    xx fainted: Chansey (foe)
+  (end of round)
+  Youngster Tester sent out Alakazam!
+    >> sent out (foe): Alakazam Lv.5 [SYNCHRONIZE]
+  The opposing Alakazam took the Queen's square at the heart of the board!
+    (anim: StatUp)
+  The opposing Alakazam's Defense rose!
+  The opposing Alakazam's Special Defense rose!
+
+--- Turn 5 ---
+  [Mew 59995/60000 | Alakazam 22/22]
+  Mew used Aura Sphere!
+  The Queen commands the board!
+    HP Alakazam (foe): 22 -> 0 / 22
+  It's not very effective...
+  The opposing Alakazam fainted!
+    xx fainted: Alakazam (foe)
+  You defeated Youngster Tester!
+  ...
+  You got $80 for winning!
+  battle result code: 1
+  
+RESULT: player won after 4 turn(s)
+
+
+Chess Board: a Knight and a Bishop come in against a Queen
+==========================================================
+
+--- Battle start ---
+  field: CHESS_BOARD | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.5 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> CHESS_BOARD
+  The court floor is a board, and every piece is on its square.
+  Your pieces: Mew (Queen).
+  Mew took the Queen's square at the heart of the board!
+    (anim: StatUp)
+  Mew's Defense rose!
+  Mew's Special Defense rose!
+  The opposing Snorlax took a Pawn's square at the front of the board!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 32/32]
+  Mew used Aura Sphere!
+  The Queen commands the board!
+    HP Snorlax (foe): 32 -> 1 / 32
+  It's super effective!
+  The opposing Snorlax held its square! A Pawn does not fall to the first blow.
+  The opposing Snorlax used Tackle!
+    HP Mew (player): 60000 -> 59997 / 60000
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 59997/60000 | Snorlax 1/32]
+  Mew used Aura Sphere!
+  The Queen commands the board!
+    HP Snorlax (foe): 1 -> 0 / 32
+  It's super effective!
+  The opposing Snorlax fainted!
+    xx fainted: Snorlax (foe)
+  Mew is at the level cap (Lv. 100) and can't gain Exp. Points.
+  (end of round)
+  Youngster Tester sent out Chansey!
+    >> sent out (foe): Chansey Lv.5 @KINGSROCK [NATURALCURE]
+  The opposing Chansey took the King's square. Every piece moves for it!
+
+--- Turn 3 ---
+  [Mew 59997/60000 | Chansey 41/41]
+  The opposing Chansey used Tackle!
+    HP Mew (player): 59997 -> 59994 / 60000
+  Mew used Aura Sphere!
+  The Queen commands the board!
+    HP Chansey (foe): 41 -> 0 / 41
+  It's super effective!
+  The opposing Chansey fainted!
+    xx fainted: Chansey (foe)
+  (end of round)
+  Youngster Tester sent out Ninjask!
+    >> sent out (foe): Ninjask Lv.5 [SPEEDBOOST]
+  The opposing Ninjask took the Knight's square, ready to leap!
+
+--- Turn 4 ---
+  [Mew 59994/60000 | Ninjask 22/22]
+  Mew used Aura Sphere!
+  The Queen commands the board!
+    HP Ninjask (foe): 22 -> 0 / 22
+  It's not very effective...
+  The opposing Ninjask fainted!
+    xx fainted: Ninjask (foe)
+  (end of round)
+  Youngster Tester sent out Rampardos!
+    >> sent out (foe): Rampardos Lv.5 [MOLDBREAKER]
+  The opposing Rampardos took the Bishop's long diagonal!
+    (anim: StatUp)
+  The opposing Rampardos's Attack rose!
+  The opposing Rampardos's Special Attack rose!
+    [ability: Rampardos (foe)'s Mold Breaker]
+  The opposing Rampardos breaks the mold!
+
+--- Turn 5 ---
+  [Mew 59994/60000 | Rampardos 26/26]
+  Mew used Aura Sphere!
+  The Queen commands the board!
+    HP Rampardos (foe): 26 -> 0 / 26
+  It's super effective!
+  The opposing Rampardos fainted!
+    xx fainted: Rampardos (foe)
+  (end of round)
+  Youngster Tester sent out Mewtwo!
+    >> sent out (foe): Mewtwo Lv.5 [PRESSURE]
+  The opposing Mewtwo took the Queen's square at the heart of the board!
+    (anim: StatUp)
+  The opposing Mewtwo's Defense rose!
+  The opposing Mewtwo's Special Defense rose!
+    [ability: Mewtwo (foe)'s Pressure]
+  The opposing Mewtwo is exerting its pressure!
+
+--- Turn 6 ---
+  [Mew 59994/60000 | Mewtwo 27/27]
+  Mew used Aura Sphere!
+  The Queen commands the board!
+    HP Mewtwo (foe): 27 -> 0 / 27
+  It's not very effective...
+  The opposing Mewtwo fainted!
+    xx fainted: Mewtwo (foe)
+  You defeated Youngster Tester!
+  ...
+  You got $80 for winning!
+  battle result code: 1
+  
+RESULT: player won after 5 turn(s)
+
+
+Chess Board: six moves into a wall
+==================================
+
+--- Battle start ---
+  field: CHESS_BOARD | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Blastoise!
+    >> sent out (foe): Blastoise Lv.5 [TORRENT]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> CHESS_BOARD
+  The court floor is a board, and every piece is on its square.
+  Your pieces: Mew (Pawn), Magikarp (Queen).
+  Mew took a Pawn's square at the front of the board!
+  The opposing Blastoise took a Pawn's square at the front of the board!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Blastoise 60000/60000]
+  Mew used Strength!
+  Mew moved its Strength across the board like a piece!
+    HP Blastoise (foe): 60000 -> 58616 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Blastoise 58616/60000]
+  Mew used Psychic!
+  Mew moved its Psychic across the board like a piece!
+    HP Blastoise (foe): 58616 -> 56417 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Blastoise 56417/60000]
+  Mew used Ancient Power!
+  Mew moved its Ancient Power across the board like a piece!
+    HP Blastoise (foe): 56417 -> 55440 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Blastoise 55440/60000]
+  Mew used Smart Strike!
+  Mew played a gambit!
+    HP Blastoise (foe): 55440 -> 54835 / 60000
+  It's not very effective...
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 60000/60000 | Blastoise 54835/60000]
+  Mew used Shadow Sneak!
+  Mew played a gambit!
+    HP Blastoise (foe): 54835 -> 54142 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 6 ---
+  [Mew 60000/60000 | Blastoise 54142/60000]
+  Mew used Tackle!
+    HP Blastoise (foe): 54142 -> 53680 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 7 ---
+  [Mew 60000/60000 | Blastoise 53680/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 6 turn(s)
+
+
+No field: the same six moves
+============================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Blastoise!
+    >> sent out (foe): Blastoise Lv.5 [TORRENT]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Blastoise 60000/60000]
+  Mew used Strength!
+    HP Blastoise (foe): 60000 -> 59077 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Blastoise 59077/60000]
+  Mew used Psychic!
+    HP Blastoise (foe): 59077 -> 57611 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Blastoise 57611/60000]
+  Mew used Ancient Power!
+    HP Blastoise (foe): 57611 -> 56959 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Blastoise 56959/60000]
+  Mew used Smart Strike!
+    HP Blastoise (foe): 56959 -> 56555 / 60000
+  It's not very effective...
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 60000/60000 | Blastoise 56555/60000]
+  Mew used Shadow Sneak!
+    HP Blastoise (foe): 56555 -> 56093 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 6 ---
+  [Mew 60000/60000 | Blastoise 56093/60000]
+  Mew used Tackle!
+    HP Blastoise (foe): 56093 -> 55631 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 7 ---
+  [Mew 60000/60000 | Blastoise 55631/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 6 turn(s)
+
+
+Chess Board: Psychic into a Flying type
+=======================================
+
+--- Battle start ---
+  field: CHESS_BOARD | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Pidgeot!
+    >> sent out (foe): Pidgeot Lv.5 [KEENEYE]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> CHESS_BOARD
+  The court floor is a board, and every piece is on its square.
+  Your pieces: Mew (Pawn), Magikarp (Queen).
+  Mew took a Pawn's square at the front of the board!
+  The opposing Pidgeot took a Pawn's square at the front of the board!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Pidgeot 60000/60000]
+  Mew used Psychic!
+  Mew moved its Psychic across the board like a piece!
+    HP Pidgeot (foe): 60000 -> 54253 / 60000
+  It's super effective!
+  The opposing Pidgeot used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Pidgeot 54253/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+No field: Psychic into a Flying type
+====================================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Pidgeot!
+    >> sent out (foe): Pidgeot Lv.5 [KEENEYE]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Pidgeot 60000/60000]
+  Mew used Psychic!
+    HP Pidgeot (foe): 60000 -> 58083 / 60000
+  The opposing Pidgeot used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Pidgeot 58083/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Chess Board: Strength into Oblivious
+====================================
+
+--- Battle start ---
+  field: CHESS_BOARD | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Slowpoke!
+    >> sent out (foe): Slowpoke Lv.5 [OBLIVIOUS]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> CHESS_BOARD
+  The court floor is a board, and every piece is on its square.
+  Your pieces: Mew (Pawn), Magikarp (Queen).
+  Mew took a Pawn's square at the front of the board!
+  The opposing Slowpoke took a Pawn's square at the front of the board!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Slowpoke 60000/60000]
+  Mew used Strength!
+  Mew moved its Strength across the board like a piece!
+  The move was never seen coming!
+    HP Slowpoke (foe): 60000 -> 56595 / 60000
+  The opposing Slowpoke used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Slowpoke 56595/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+No field: Strength into Oblivious
+=================================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Slowpoke!
+    >> sent out (foe): Slowpoke Lv.5 [OBLIVIOUS]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Slowpoke 60000/60000]
+  Mew used Strength!
+    HP Slowpoke (foe): 60000 -> 58864 / 60000
+  The opposing Slowpoke used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Slowpoke 58864/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Chess Board: Strength into Synchronize
+======================================
+
+--- Battle start ---
+  field: CHESS_BOARD | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Abra!
+    >> sent out (foe): Abra Lv.5 [SYNCHRONIZE]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> CHESS_BOARD
+  The court floor is a board, and every piece is on its square.
+  Your pieces: Mew (Pawn), Magikarp (Queen).
+  Mew took a Pawn's square at the front of the board!
+  The opposing Abra took a Pawn's square at the front of the board!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Abra 60000/60000]
+  Mew used Strength!
+  Mew moved its Strength across the board like a piece!
+  The move was read before it was played...
+    HP Abra (foe): 60000 -> 58616 / 60000
+  The opposing Abra used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Abra 58616/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+No field: Strength into Synchronize
+===================================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Abra!
+    >> sent out (foe): Abra Lv.5 [SYNCHRONIZE]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Abra 60000/60000]
+  Mew used Strength!
+    HP Abra (foe): 60000 -> 58155 / 60000
+  The opposing Abra used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Abra 58155/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Chess Board: Calm Mind, Nasty Plot, Trick Room
+==============================================
+
+--- Battle start ---
+  field: CHESS_BOARD | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> CHESS_BOARD
+  The court floor is a board, and every piece is on its square.
+  Your pieces: Mew (Pawn), Magikarp (Queen).
+  Mew took a Pawn's square at the front of the board!
+  The opposing Snorlax took a Pawn's square at the front of the board!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Calm Mind!
+    (anim: StatUp)
+  Mew's Special Attack rose!
+  Mew's Special Defense rose!
+  Mew thought three moves ahead!
+    (anim: StatUp)
+  Mew's Special Attack rose!
+  Mew's Special Defense rose!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Nasty Plot!
+    (anim: StatUp)
+  Mew's Special Attack rose sharply!
+  Mew thought three moves ahead!
+    (anim: StatUp)
+  Mew's Special Attack rose!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  Mew used Trick Room!
+  Mew twisted the dimensions!
+  The board will hold the room for longer!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 3 turn(s)
+
+
+Chess Board: King's Shield against a status move
+================================================
+
+--- Battle start ---
+  field: CHESS_BOARD | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> CHESS_BOARD
+  The court floor is a board, and every piece is on its square.
+  Your pieces: Mew (Pawn), Magikarp (Queen).
+  Mew took a Pawn's square at the front of the board!
+  The opposing Snorlax took a Pawn's square at the front of the board!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used King's Shield!
+  Mew protected itself!
+  The opposing Snorlax used Growl!
+    (anim: KingsShield)
+  Mew protected itself!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+No field: King's Shield against a status move
+=============================================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used King's Shield!
+  Mew protected itself!
+  The opposing Snorlax used Growl!
+    (anim: StatDown)
+  Mew's Attack fell!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Chess Board: a contact move into King's Shield
+==============================================
+
+--- Battle start ---
+  field: CHESS_BOARD | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> CHESS_BOARD
+  The court floor is a board, and every piece is on its square.
+  Your pieces: Mew (Pawn), Magikarp (Queen).
+  Mew took a Pawn's square at the front of the board!
+  The opposing Snorlax took a Pawn's square at the front of the board!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used King's Shield!
+  Mew protected itself!
+  The opposing Snorlax used Tackle!
+    (anim: KingsShield)
+  Mew protected itself!
+    (anim: StatDown)
+  The opposing Snorlax's Attack fell!
+    (anim: StatDown)
+  The opposing Snorlax's Special Attack fell!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Chess Board: castling
+=====================
+
+--- Battle start ---
+  field: CHESS_BOARD | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax and Blissey!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+    >> sent out (foe): Blissey Lv.100 [NATURALCURE]
+  Go! Mew and Gardevoir!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+    >> sent out (player): Gardevoir Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> CHESS_BOARD
+  The court floor is a board, and every piece is on its square.
+  Your pieces: Mew (Pawn), Gardevoir (Pawn), Magikarp (Queen).
+  Gardevoir took a Pawn's square at the front of the board!
+  Mew took a Pawn's square at the front of the board!
+  The opposing Blissey took a Pawn's square at the front of the board!
+  The opposing Snorlax took a Pawn's square at the front of the board!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000 | Gardevoir 60000/60000 | Blissey 60000/60000]
+  Mew used Ally Switch!
+  Mew and Gardevoir switched places!
+  Mew castled!
+    (anim: StatUp)
+  Mew's Defense rose!
+  Mew's Special Defense rose!
+    (anim: StatUp)
+  Gardevoir's Attack rose!
+  Gardevoir's Special Attack rose!
+  Gardevoir used Splash!
+  But nothing happened!
+  The opposing Blissey used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Gardevoir 60000/60000 | Snorlax 60000/60000 | Mew 60000/60000 | Blissey 60000/60000]
+  Gardevoir used Ally Switch!
+  Gardevoir and Mew switched places!
+  Mew used Splash!
+  But nothing happened!
+  The opposing Blissey used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Snorlax 60000/60000 | Gardevoir 60000/60000 | Blissey 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 2 turn(s)
+
+
+Chess Board: the Synthetic Seed
+===============================
+
+--- Battle start ---
+  field: CHESS_BOARD | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 @SYNTHETICSEED [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> CHESS_BOARD
+  The court floor is a board, and every piece is on its square.
+  Your pieces: Mew (Pawn), Magikarp (Queen).
+  Mew took a Pawn's square at the front of the board!
+    (anim: UseItem)
+  Mew's Synthetic Seed set a Magic Coat around it!
+    (anim: StatUp)
+  Mew's Special Attack rose!
+  The opposing Snorlax took a Pawn's square at the front of the board!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Chess Board: Stomping Tantrum twice
+===================================
+
+--- Battle start ---
+  field: CHESS_BOARD | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> CHESS_BOARD
+  The court floor is a board, and every piece is on its square.
+  Your pieces: Mew (Pawn), Magikarp (Queen).
+  Mew took a Pawn's square at the front of the board!
+  The opposing Snorlax took a Pawn's square at the front of the board!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Stomping Tantrum!
+    HP Snorlax (foe): 60000 -> 59915 / 60000
+  The board jumped under the blow! The pieces rattle on their squares... (1 more)
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 59915/60000]
+  Mew used Stomping Tantrum!
+    HP Snorlax (foe): 59915 -> 59804 / 60000
+## FIELD CHANGE: CHESS_BOARD -> GRAND_STAGE
+  The board was upended! The pieces scatter across the palace floor.
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Snorlax 59804/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Snorlax 59804/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 3 turn(s)

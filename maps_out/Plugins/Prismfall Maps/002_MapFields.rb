@@ -251,8 +251,8 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[483] = :GRAND_STAGE   # Upper Crownhaven - Basilica Close
   FieldEffects::MAP_FIELDS[484] = [:HOLLOW_CATHEDRAL, 2]   # Basilica of First Light
   FieldEffects::MAP_FIELDS[485] = :HOLLOW_CATHEDRAL   # Basilica Crypts
-  FieldEffects::MAP_FIELDS[486] = :GRAND_STAGE   # Accord Palace - Court of Wardens
-  FieldEffects::MAP_FIELDS[487] = :GRAND_STAGE   # Accord Palace - Sovereign's Throne Room
+  FieldEffects::MAP_FIELDS[486] = :CHESS_BOARD   # Accord Palace - Court of Wardens
+  FieldEffects::MAP_FIELDS[487] = :CHESS_BOARD   # Accord Palace - Sovereign's Throne Room
   FieldEffects::MAP_FIELDS[488] = :GRAND_STAGE   # Accord Palace - Gallery of Plates
   FieldEffects::MAP_FIELDS[489] = [:FLOWER_GARDEN, 3]   # Glassfall Memorial Garden
   FieldEffects::MAP_FIELDS[490] = :GRAND_STAGE   # Temple-Arena of the Blessing - Hall of Eighteen Doors
@@ -440,14 +440,14 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[840] = :CAVE   # The Blindwater
   FieldEffects::MAP_FIELDS[841] = :SILKWOOD   # The Gloamwood Verge
   FieldEffects::MAP_FIELDS[844] = :DARK_CRYSTAL   # Lightless Deep
-  FieldEffects::MAP_FIELDS[845] = :NEW_MOON   # Lightless Deep B1F
+  FieldEffects::MAP_FIELDS[845] = :DEEP_EARTH   # Lightless Deep B1F
   FieldEffects::MAP_FIELDS[848] = :INVERSE   # The Inverted Ward
   FieldEffects::MAP_FIELDS[850] = :CAVE   # Mothwell
   FieldEffects::MAP_FIELDS[851] = :NONE   # Mothwell Pokémon Center
   FieldEffects::MAP_FIELDS[852] = :NEW_MOON   # The Throat
   FieldEffects::MAP_FIELDS[860] = :FAIRY_TALE   # The Gloamwood
   FieldEffects::MAP_FIELDS[861] = :MOUNTAIN   # The Thornwar Marches
-  FieldEffects::MAP_FIELDS[864] = :CAVE   # Wyrmscar Rift
+  FieldEffects::MAP_FIELDS[864] = :DEEP_EARTH   # Wyrmscar Rift
   FieldEffects::MAP_FIELDS[865] = :DRAGONS_DEN   # Wyrmscar Depths
   FieldEffects::MAP_FIELDS[868] = :RAINBOW   # The Rainbow Scar
   FieldEffects::MAP_FIELDS[870] = :MOUNTAIN   # Thornwatch

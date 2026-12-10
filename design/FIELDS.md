@@ -43,6 +43,16 @@ Map defaults: `FIELD_DEFAULTS.yaml`. Backdrop keys: `FIELD_BACKDROPS_NEEDED.md`.
   a map can name a field it takes after dark (`night:` in FIELD_DEFAULTS.yaml -> `MAP_NIGHT_FIELDS`), so the Cloudstair
   and the Sovereign's Ascent summits, Stormwatch Spire's roof and the Observers' Mesa fight under it at night and on
   their own fields by day. `tools/harness/run_starlight.rb` tests it.
+- **The Chess Board (2026-12-09), after Reborn's and Desolation's, with Rejuvenation's castling and gambits.** The
+  floor of the Accord Palace (the Court of Wardens, the Sovereign's Throne Room). Every Pokemon takes a piece when
+  the battle starts, by its place in the party and its best stat: the last is the Queen (+1 Def, +1 Sp. Def, attacks
+  x1.5), the first out a Pawn (survives one hit from full HP), the frailest or the King's Rock holder the King (+1
+  priority on attacks), the rest Rooks, Bishops and Knights (x3 into a Queen). The player is told their pieces when
+  the board is set. Stomping Tantrum twice upends it into the Grand Stage. `tools/harness/run_chess_board.rb`.
+- **Deep Earth (2026-12-09), after Rejuvenation's.** The floor of the Lightless Deep and the Wyrmscar Rift. Gravity
+  for the whole battle, every weight doubled, quick moves x0.7 and slow ones x1.3, crashing, throwing and earth moves
+  x1.5 to x2. The move Gravity is its set piece: the deep answers and every foe loses half the HP it has left (boss
+  Pokemon hold against it). `tools/harness/run_deep_earth.rb`.
 - **Every battle has a field**: see the end of this file.
 - **Revision 24: every rule has a reason a player could guess** (`FIELD_LOGIC_AUDIT.md`). The **Glass Dunes** got
   two stages: **Hot Glass** cools into **Mirror Glass** (Reborn's Mirror Arena) after 4 rounds without Fire, and Fire
@@ -89,6 +99,8 @@ effects and the old field's after-move effects, still play out as on the old fie
 | Mindscape | Nightmare stage; Inverse (Topsy-Turvy, damaging sound moves ×3 crack the dream) |
 | Hollow Cathedral | Consecrated stage (holy moves ×3); Inverse (Topsy-Turvy, Boomburst/Shadow Force ×2) |
 | Inverse | the field it came from, else Mindscape (Topsy-Turvy) |
+| Chess Board | Grand Stage (Stomping Tantrum or Tectonic Rage ×2: the board is upended) |
+| Deep Earth | none (there is nowhere further down) |
 | Starlight Arena | New Moon (Black Hole Eclipse, or Dark Void even if it fails: the light is swallowed) |
 | The Bleed, Prism Arena | none (they borrow other fields' effects: the Bleed in rotation, and on the Steamline and the Glass Dunes only from the war's fields; the Prism Arena at each knockout, the field of the blow's type) |
 | Grand Stage, Neon Grid, New Moon | stage changes only |
@@ -1060,6 +1072,53 @@ A summit above the weather on a clear night. Stargazers and creatures of the nig
 - DARKVOID (even if they fail) → **New Moon**
 
 **Seed (MAGICALSEED):** SPECIAL_ATTACK +1; effects: wish.
+
+## Chess Board (`:CHESS_BOARD`)
+
+*Synthetic field. Backdrop `field_chess_board`. Nature Power: ANCIENTPOWER. Natural type: PSYCHIC.*
+
+> The court floor is a board, and every piece is on its square.
+
+The floor of the Accord Palace. Every Pokemon takes a piece by its place in the party and what it is best at, and plays as that piece for the whole battle.
+
+- Pieces are set when the battle starts and kept: the last Pokemon in a party is its Queen, the first sent out its Pawn; of the rest, a Supreme Overlord, else the holder of a King's Rock, else the one with the least HP is the King; the others are Rooks (best stat Defense or Sp. Def), Bishops (Attack or Sp. Atk) or Knights (Speed).
+- Queen: +1 Defense and +1 Sp. Def on entry, and its attacks x1.5. Pawn: at full HP it survives any one hit with 1 HP, once a battle. King: its attacks have +1 priority.
+- Rook: +1 Defense and +1 Sp. Def on entry. Bishop: +1 Attack and +1 Sp. Atk on entry. Knight: x3 against a Queen, and x1.25 with a move that strikes both foes at once.
+- Chess moves (Ancient Power, Psychic, Secret Power, Strength, Barrage) x1.5 and also Rock type. They are x2 again into Oblivious, Klutz, Unaware, Simple or a confused target, and halved into Adaptability, Anticipation, Synchronize or Telepathy.
+- Gambits x1.5: Fake Out, Feint, Feint Attack, First Impression, Shadow Sneak, Smart Strike, Sucker Punch, Kowtow Cleave, Thunderclap, Upper Hand.
+- Queenly Majesty: attacks x1.5 (not on top of the Queen's). Calm Mind and Nasty Plot raise Sp. Atk one stage more (Calm Mind Sp. Def too). Trick Room lasts 3 turns longer.
+- King's Shield and Obstruct also block status moves, and a contact move into King's Shield loses a stage of Sp. Atk as well.
+- Castling: the first Ally Switch on each side gives the user +1 Defense and +1 Sp. Def and its partner +1 Attack and +1 Sp. Atk.
+- Stomping Tantrum or Tectonic Rage, twice: the board is upended -> Grand Stage.
+- Synthetic Seed: +1 Sp. Atk and a Magic Coat for the turn.
+
+**Changes:**
+- STOMPINGTANTRUM, TECTONICRAGE x2 → **Grand Stage**
+
+**Seed (SYNTHETICSEED):** SPECIAL_ATTACK +1; special effect.
+
+## Deep Earth (`:DEEP_EARTH`)
+
+*Telluric field. Backdrop `field_deep_earth`. Nature Power: GRAVITY. Natural type: GROUND.*
+
+> The deep pulls at everything. Even the air is heavy down here.
+
+The bottom of the world. Gravity never lets up, every Pokemon weighs twice what it does above, and slow heavy blows fall with all of that behind them. Quick moves carry no weight.
+
+- Gravity is always on: nothing flies or floats, Ground moves reach everything, moves are easier to land, and the moves Gravity forbids (Fly, Bounce, High Jump Kick, Magnet Rise...) can't be used.
+- Every Pokemon's weight is doubled (Low Kick, Grass Knot, Heavy Slam, Heat Crash, Sky Drop).
+- Moves with raised priority x0.7. Moves with lowered priority x1.3.
+- Ground x1.5 unless the target is a Ground type. Rock x1.3, Psychic x1.3. A move named below takes its own boost instead.
+- Crashing down x1.5: Heavy Slam, Heat Crash, Body Slam, Stomp, Dragon Rush, Steamroller, Grav Apple, Fling, Body Press, Icicle Crash, Ancient Power. Trips x1.5: Grass Knot, Low Kick. Throws x1.5: Storm Throw, Circle Throw, Vital Throw, Submission; Seismic Toss deals 1.5x the user's level. Hammers x1.5: Ice Hammer, Hammer Arm, Crabhammer. Thousand Arrows, Thousand Waves x1.5.
+- x2: Smack Down, Magnet Bomb, Crush Grip, Land's Wrath, Precipice Blades, Tectonic Rage, Core Enforcer.
+- The move Gravity: the deep answers at once and every foe loses half the HP it has left (boss Pokemon hold against it).
+- Autotomize raises Speed one stage more. Eerie Impulse lowers Sp. Atk one stage more.
+- On entry: Heavy Metal +1 Defense and -1 Speed; Light Metal +1 Speed; a held Magnet +1 Sp. Atk and -1 Speed. A Float Stone's holder is x1.2 as fast.
+- Magnet Pull, Contrary, Unaware and Oblivious stay off the floor all the same (pushed off, falling up, or paying it no mind).
+- No sun, rain or hail reaches this far down; a sandstorm lasts 3 turns longer.
+- Telluric Seed: +1 Defense, and the holder's weight doubles again.
+
+**Seed (TELLURICSEED):** DEFENSE +1; special effect.
 
 ## Every battle has a field
 
