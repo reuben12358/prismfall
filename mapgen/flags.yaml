@@ -525,3 +525,6 @@ switches:
   UV_LEDGER_LAMP_W: 964     # 434 The Ledger: the west brass lantern is open
   UV_LEDGER_LAMP_E: 965     # 434 The Ledger: the east brass lantern is open
   UV_LEDGER_LIT: 966        # 434 The Ledger: both lanterns open (the desk can be read)
+  # Act V Hidden Basilica Crypts Kestrel Dual-Timeline Gauntlet (dedicated IDs; never collide with Gym 16 481/482!)
+  KESTREL_K1_WON_6V6: 970   # Won Kestrel K1 as a full 6v6 team -> unlocks Map 485 [18,32] hidden encounter
+  KESTREL_MEMORY_CLEAR: 971 # Cleared Act V Kestrel Dual-Timeline Gauntlet -> sole Life Orb + END_GOLDEN_DAWN prereq

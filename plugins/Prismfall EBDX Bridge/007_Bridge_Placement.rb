@@ -51,21 +51,27 @@ module PrismfallEBDX
   GROUND_SPRITES = true
   FOOT_LINE      = { :front => 16, :back => 2 }
   HOVER          = 20
-  PLAYER_RAISE   = 8          # room px (EBDX's player point 116,252 -> 116,244 in Prismfall rooms)
+  PLAYER_RAISE   = 16         # room px (EBDX's player point 116,252 -> 116,236 so scaled back sprites stand cleanly inside the frame)
+  # Legacy Dec-6 stretched stadium overlays (elements/dbl_field_*_{foe,ally}.png) were cut from old low-res
+  # procedural rooms and clash with the high-res illustrated battlebacks (and pollute padless natural fields).
+  # Keep them disabled so Singles & Doubles both show the clean high-res painted arena / natural ground.
+  USE_LEGACY_DOUBLE_OVERLAYS = false
   # EBDX gives these an altitude for their animation (a hop, a bounce), but they stand.
   FLOATING = {
     :SKITTY => false, :POLITOED => false, :GROVYLE => false, :KABUTO => false, :FERROTHORN => false,
     :ESCAVALIER => false, :SHELMET => false, :SUNKERN => false, :VICTREEBEL => false, :TIRTOUGA => false,
-    :REGICE => false, :PROBOPASS => false
+    :REGICE => false, :PROBOPASS => false,
+    # Grounded heavy species whose legacy EBDX PBS had a tiny bogus BattlerAltitude (e.g. Milotic=3).
+    :MILOTIC => false, :ARCTOVISH => false, :REGIDRAGO => false
   }
   FOOT_TWEAK = {}
-  # Double battles (2 per side; triples keep EBDX's points). Each Prismfall room has widened copies of its own
-  # bases, elements/dbl_<room>_foe.png and _ally.png (art/battlebacks/doubles.py), laid over the room when that side
-  # has two battlers; the battlers stand on them here (room px; the same numbers as doubles.py). EBDX's own double
-  # points (foe 198,152 / 256,164, player 92,240 / 192,262) stood the near foe on the base's front rim and the
-  # right-hand ally off its base.
-  DOUBLE_FOE  = { 1 => [263, 153], 3 => [205, 151] }
-  DOUBLE_ALLY = { 0 => [91, 243], 2 => [175, 246] }
+  # Double battles (2 per side; triples keep EBDX's points).
+  # Foe anchors sit cleanly centered inside the painted circular arena platform (screen ~308,184 & ~411,190),
+  # staying above the player databoxes and inside the right viewport edge.
+  # Ally anchors sit cleanly grounded in the lower-left (screen ~78,375 & ~207,382), avoiding left-edge
+  # clipping and staying clear of the right-side player databoxes.
+  DOUBLE_FOE  = { 1 => [249, 155], 3 => [211, 153] }
+  DOUBLE_ALLY = { 0 => [106, 233], 2 => [163, 236] }
   DOUBLE_Z    = 1          # over the room and its sky-less cut-out (both z 1, drawn earlier), under every other layer
 
   @ground_cache = {}
@@ -105,8 +111,10 @@ module PrismfallEBDX
     return nil
   end
 
-  # Widened bases for a double battle: { "img0dbl_foe" => layer, ... } for the sides that have two battlers.
+  # Widened bases for a double battle: disabled by default (USE_LEGACY_DOUBLE_OVERLAYS = false) because
+  # the legacy stadium-stretched dbl_* PNGs clash with high-res illustrated arenas and padless natural fields.
   def double_layers(data, battle)
+    return {} if !USE_LEGACY_DOUBLE_OVERLAYS
     return {} if !GROUND_SPRITES || !battle || !data.is_a?(Hash) || !data["prismfall_field"]
     bd = data["backdrop"].to_s
     return {} if !bd.start_with?("field_") || battle.pbMaxSize != 2
@@ -182,47 +190,69 @@ if defined?(DynamicPokemonSprite) && defined?(EliteBattle)
   end
 
   class BattleSceneRoom
-    # Prismfall rooms (art named field_*) paint the player's base at the raised point (see PLAYER_RAISE).
+    # Grounded single & double battler anchor points (both Prismfall field rooms and stock EBDX rooms).
     alias prismfall_place_adjustMetrics adjustMetrics unless method_defined?(:prismfall_place_adjustMetrics)
     def adjustMetrics
       prismfall_place_adjustMetrics
-      return if !PrismfallEBDX::GROUND_SPRITES
-      return if !@data.is_a?(Hash) || !@data["prismfall_field"] || !@data["backdrop"].to_s.start_with?("field_")
-      return if !@battle
+      return if !PrismfallEBDX::GROUND_SPRITES || !@battle
+      is_pf_room = @data.is_a?(Hash) && @data["prismfall_field"] && @data["backdrop"].to_s.start_with?("field_")
+      room_lift = is_pf_room ? PrismfallEBDX.room_player_raise(@data["prismfall_field"], @battle) : 0
       if @battle.pbMaxSize == 2
-        prismfall_double_points
+        prismfall_double_points(room_lift)
         return
       end
       return if @battle.pbMaxSize > 1
-      lift = PrismfallEBDX::PLAYER_RAISE + PrismfallEBDX.room_player_raise(@data["prismfall_field"], @battle)
+      lift = PrismfallEBDX::PLAYER_RAISE + room_lift
       b = @sprites["battler0"]
       b.ey -= lift if b && b.ey && lift != 0
     rescue StandardError => e
       PrismfallEBDX.log_error("BattleSceneRoom#adjustMetrics", e)
     end
 
-    # Doubles: stand each side's two battlers on its widened base (only where the room has one).
-    def prismfall_double_points
-      lift = PrismfallEBDX.room_player_raise(@data["prismfall_field"], @battle)
-      [[PrismfallEBDX::DOUBLE_ALLY, "img0dbl_ally", lift], [PrismfallEBDX::DOUBLE_FOE, "img0dbl_foe", 0]].each do |pts, key, dy|
-        next if !@data[key]
-        pts.each do |i, (x, y)|
+    # Doubles: balanced side-by-side footing on the painted platform / natural ground (2v2, 2v1, 1v2 safe).
+    def prismfall_double_points(room_lift = 0)
+      if @battle.pbSideSize(0) == 2
+        PrismfallEBDX::DOUBLE_ALLY.each do |i, (x, y)|
           b = @sprites["battler#{i}"]
           next if !b
           b.ex = x
-          b.ey = y - dy
+          b.ey = y - room_lift
         end
-        next if key != "img0dbl_foe" || !@battle.opponent || @battle.opponent.length < 2
-        pts.each do |i, (x, y)|
-          t = @sprites["trainer_#{i}"]
-          next if !t
-          t.ex = x
-          t.ey = y
+      else
+        # 1v2 battle: keep single player battler centered & cleanly raised
+        b = @sprites["battler0"]
+        if b
+          b.ex = 116
+          b.ey = 252 - PrismfallEBDX::PLAYER_RAISE - room_lift
+        end
+      end
+
+      if @battle.pbSideSize(1) == 2
+        PrismfallEBDX::DOUBLE_FOE.each do |i, (x, y)|
+          b = @sprites["battler#{i}"]
+          next if !b
+          b.ex = x
+          b.ey = y
+        end
+        if @battle.opponent && @battle.opponent.length >= 2
+          PrismfallEBDX::DOUBLE_FOE.each do |i, (x, y)|
+            t = @sprites["trainer_#{i}"]
+            next if !t
+            t.ex = x
+            t.ey = y
+          end
+        end
+      else
+        # 2v1 battle: keep single opponent battler centered on the foe platform
+        b = @sprites["battler1"]
+        if b
+          b.ex = 234
+          b.ey = 152
         end
       end
     end
 
-    # Doubles: add the widened bases to the room before EBDX draws it (EBDX's refresh draws from @data).
+    # Doubles: strip any stale legacy dbl_* keys before EBDX draws the room (or re-add only if enabled).
     alias prismfall_place_refresh refresh unless method_defined?(:prismfall_place_refresh)
     def refresh(*args)
       if args[0].is_a?(Hash)

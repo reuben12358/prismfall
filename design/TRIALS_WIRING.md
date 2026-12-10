@@ -32,11 +32,11 @@
 | **Two Seats on the Breakwater** `CB_JUNO_KESTREL_1` | Elowen | 2 | 1 | 140 built | `TRIAL_CB_JUNO_KESTREL_1` | in maps |  |
 | **The Orchard Sings** `EL_GLASS_FOAL` | Elowen | 2 | 1 | 100 built, 522 built | `GLASS_FOAL` `ORCHARD_HOOFPRINT` `TEASEL` | in maps |  |
 | **The Borrowed Lanterns** `EL_LANTERNS` | Elowen | 2 | 0 | 140 built, 145 built, 146 built, 147 built, 148 built | `BOAT_LANTERN` `CARAMEL_SELLER` `HOLLIN` `PROP_LANTERN` `ROPEWALK_LANTERN` `STAGEHAND` | in maps |  |
-| **The Last Plank** `EL_LAST_PLANK` | Elowen | 2 | 1 | 100 built | `BERTH_TIMBURR` `BOATYARD_PLANK` | in maps |  |
+| **The Last Plank** `EL_LAST_PLANK` | Elowen | 2 | 2 | 100 built | `BERTH_TIMBURR` `BOATYARD_PLANK` | in maps |  |
 | **A Hole in the Sky** `EL_PAINT_LOFT` | Elowen | 2 | 1 | 145 built | `FANE` | in maps |  |
 | **The Crown in the Sand** `EL_SAND_CROWN` | Elowen | 2 | 1 | 528 built | `SAND_CROWN` `SCULPTOR` | in maps |  |
 | **The Sound of Saltmere** `EL_SOUND_OF_SALTMERE` | Elowen | 2 | 1 | 140 built, 145 built, 146 built, 147 built, 148 built | `BREAKWATER_END` `CARAMEL_SELLER` `HOLLIN` `SILENCE_ROPEWALK` `SILENCE_STAGE` | in maps |  |
-| **The Tide-Pool Feud** `EL_TIDE_POOL_FEUD` | Elowen | 2 | 1 | 527 built | `DOBBS` `TIDE_POOL` | in maps |  |
+| **The Tide-Pool Feud** `EL_TIDE_POOL_FEUD` | Elowen | 2 | 2 | 527 built | `DOBBS` `TIDE_POOL` | in maps |  |
 | **The Velvet Rag** `PD_MIMIKYU_CURTAIN` | Elowen | 2 | 1 | 140 built | `TRIAL_PD_MIMIKYU_CURTAIN` | in maps |  |
 | **Field Survey: Coastal** `ZE_FIELD_SURVEY` | Zenith | 2 | 0 | 108 built, 143 built, 160 built | `KIOSK_PENNY` `KIOSK_PENNY_EBB` `KIOSK_PENNY_SALTMERE` | in maps |  |
 | **The Moth's Weight** `CB_TAMSIN_1` | Elowen | 3 | 2 | 120 built | `TRIAL_CB_TAMSIN_1` | in maps |  |
@@ -188,9 +188,9 @@
 | `EL_RALTS` Ralts | gift | 2 | 1 | 146 built | `EL_SOUND_OF_SALTMERE` | in maps |
 | `EL_SANDYGAST` Sandygast | boss | 2 | 1 | 528 built | `EL_SAND_CROWN` | in maps |
 | `EL_SMEARGLE` Smeargle | gift | 2 | 1 | 145 built | `EL_PAINT_LOFT` | in maps |
-| `EL_TIDE_CLOBBOPUS` Clobbopus | battle | 2 | 1 | 527 built | `EL_TIDE_POOL_FEUD` | in maps |
-| `EL_TIDE_CRABRAWLER` Crabrawler | battle | 2 | 1 | 527 built | `EL_TIDE_POOL_FEUD` | in maps |
-| `EL_TIMBURR` Timburr | gift | 2 | 1 | 100 built | `EL_LAST_PLANK` | in maps |
+| `EL_TIDE_CLOBBOPUS` Clobbopus | battle | 2 | 2 | 527 built | `EL_TIDE_POOL_FEUD` | in maps |
+| `EL_TIDE_CRABRAWLER` Crabrawler | battle | 2 | 2 | 527 built | `EL_TIDE_POOL_FEUD` | in maps |
+| `EL_TIMBURR` Timburr | gift | 2 | 2 | 100 built | `EL_LAST_PLANK` | in maps |
 | `EL_HERACROSS` Heracross | battle | 3 | 2 | 524 built | `EL_HORN_AND_PINCER` | in maps |
 | `EL_JOLTIK` Joltik | gift | 3 | 3 | 548 built | `EL_MATRIARCH_HUM` | in maps |
 | `EL_PINSIR` Pinsir | battle | 3 | 2 | 524 built | `EL_HORN_AND_PINCER` | in maps |
@@ -207,40 +207,43 @@
 | `ZE_CHARCADET` Charcadet | gift | 4 | 2 | 106 built | `ZE_FORM_7B` | in maps |
 | `IS_CORSOLA` Corsola (form 1) | battle | 5 | 3 | 588 built | `IS_EBB_HOLLOW` | in maps |
 | `ZE_PORYGON` Porygon | gift | 5 | 3 | 185 built | `ZE_CUSTOMER_SUPPORT` | in maps |
-| `ZE_DEX_PICHU` Pichu | gift | 6 |  | 608 built |  | rank reward |
-| `OS_TRAPINCH` Trapinch | gift | 7 |  | 209 built |  | rank reward |
-| `OS_YAMASK` Yamask | gift | 7 |  | 610 built |  | rank reward |
+| `OS_CARBINK` Carbink | gift | 6 |  | 209 built | `OS_KEVIN` | in maps |
+| `OS_TRAPINCH` Trapinch | gift | 6 |  | 610 built | `OS_RIDDLE_CARAVAN` | in maps |
+| `ZE_DEX_PICHU` Pichu | gift | 6 |  | 608 built | `ZE_LOWLIGHT_LAMPS` | in maps |
+| `NA_GRIMER` Grimer (form 1) | gift | 7 |  | 220 built | `NA_NOODLE_SCORE` | in maps |
+| `OS_STUNFISK` Stunfisk (form 1) | boss | 7 |  | 628 built | `OS_SINKFIELD` | in maps |
 | `PD_GALAR_YAMASK` Yamask (form 1) | gift | 7 | 5 | 200 built |  | rank reward |
-| `AS_DRUDDIGON` Druddigon | gift | 8 |  | 664 built |  | rank reward |
-| `AS_HOUNDOUR` Houndour | gift | 8 |  | 650 built |  | rank reward |
+| `AS_DRUDDIGON` Druddigon | boss | 8 |  | 664 built | `AS_DRUDDIGON` | in maps |
+| `AS_HOUNDOUR` Houndour | gift | 8 |  | 650 built | `AS_ASHES` | in maps |
+| `AS_NOIBAT` Noibat | gift | 8 |  | 248 built | `AS_AFRAID_OF_HEIGHTS` | in maps |
 | `AS_RANK_DEINO` Deino | egg | 8 |  | (rank reward) |  | rank reward |
-| `NA_GRIMER` Grimer (form 1) | gift | 8 |  | 630 built |  | rank reward |
-| `OS_STUNFISK` Stunfisk (form 1) | gift | 8 |  | 628 built |  | rank reward |
-| `AS_AXEW_EGG` Axew | gift | 9 |  | 248 built |  | rank reward |
-| `AS_NOIBAT` Noibat | gift | 9 |  | 240 built |  | rank reward |
-| `NA_FALINKS` Falinks | gift | 9 |  | 263 built |  | rank reward |
-| `EL_EVER_BLOOM` Floette | gift | 10 |  | 294 built |  | rank reward |
-| `EL_GERALD` Scatterbug | gift | 10 |  | 682 built |  | rank reward |
+| `AS_AXEW_EGG` Axew | egg | 9 |  | 248 built | `AS_EGG_RUN` | in maps |
+| `NA_FALINKS` Falinks | boss | 9 |  | 263 built | `NA_PIT_RINGER` | in maps |
+| `NA_SUMP_SABLEYE` Sableye | battle | 9 |  | 260 built | `NA_LAMPLIGHTER_KIDS` | in maps |
+| `EL_EVER_BLOOM` Floette (form 4) | gift | 10 |  | 294 built | `EL_EVER_BLOOM` | in maps |
+| `EL_GERALD` Scatterbug | gift | 10 |  | 682 built | `EL_GERALD` | in maps |
 | `EL_RANK_COMFEY` Comfey | gift | 10 |  | (rank reward) |  | rank reward |
 | `IS_CETODDLE` Cetoddle | gift | 11 |  | 300 built | `IS_HARPOON_RITE` | in maps |
 | `IS_OLD_BULL` Cetitan | boss | 11 |  | 300 built | `IS_HARPOON_RITE` | in maps |
 | `IS_RANK_LAPRAS` Lapras | gift | 11 |  | (rank reward) |  | rank reward |
 | `IS_TATSUGIRI` Tatsugiri (form 1) | gift | 11 |  | 300 built | `IS_ELEVEN_YEARS` | in maps |
 | `IS_WHITE_STAG` Sawsbuck (form 3) | battle | 11 |  | 701 built | `IS_WHITE_STAG` | in maps |
-| `ZE_KLEFKI` Klefki | gift | 12 |  | 730 built |  | rank reward |
+| `ZE_KLEFKI` Klefki | gift | 12 |  | 730 built | `ZE_COURIER` | in maps |
 | `AN_HATENNA` Hatenna | gift | 13 |  | 743 built | `AN_UMBRELLA` | in maps |
-| `AN_INDEEDEE` Indeedee | gift | 13 |  | 344 built |  | rank reward |
+| `AN_INDEEDEE` Indeedee (form 1) | gift | 13 |  | 753 built | `AN_OTHER_HALF` | in maps |
 | `EL_OLD_PINCER` Pinsir | boss | 14 | 12 | 703 built | `EL_OLD_PINCER` | in maps |
-| `OS_CARBINK` Carbink | gift | 14 |  | 360 built |  | rank reward |
+| `OS_YAMASK` Yamask (form 1) | gift | 14 |  | 770 built | `OS_UNQUIET_ELECTOR` | in maps |
+| `AN_TITHING_GIMMIGHOUL` Gimmighoul | battle | 15 |  | 380 built |  | rank reward |
 | `CH15_SINISTEA` Sinistea (form 1) | battle | 15 |  | 383 built |  | rank reward |
 | `CH15_SIX_OCLOCK` Bronzong | battle | 15 |  | 805 built |  | rank reward |
 | `CH15_SLEDGE` Frigibax | gift | 15 |  | 920 built |  | rank reward |
 | `CH16_CLEAR_AIR` Weezing (form 1) | battle | 16 |  | 811 built |  | rank reward |
 | `CH16_LUGNUT` Varoom | gift | 16 |  | 407 built |  | rank reward |
 | `CH16_TORCH` Heatmor | battle | 16 |  | 801 built |  | rank reward |
-| `NA_POLTCHAGEIST` Poltchageist | gift | 16 |  | 830 built |  | rank reward |
 | `AS_OLD_CINDER` Charizard | boss | 17 | 15 | 248 built | `AS_OLD_CINDER` | in maps |
 | `IS_CAUSEWAY_MATRIARCH` Kangaskhan | boss | 18 | 16 | 560 built | `IS_CAUSEWAY_MATRIARCH` | in maps |
+| `NA_POLTCHAGEIST` Poltchageist | gift | 18 |  | 423 built | `NA_SWEETROT` | in maps |
+| `AS_BOSS_HAXORUS` Haxorus | boss | 19 |  | 460 built | `AS_DRAGONSWORN` | in maps |
 | `CR_OCTAVE_EEVEE` Eevee | gift | 20 |  | 489 built | `CR_OCTAVE` | in maps |
 | `PG_ARCEUS` Arceus | boss | 22 |  | (rank reward) | `PG_ARCEUS` | in maps |
 | `PG_AZELF` Azelf | boss | 22 |  | (rank reward) | `PG_LAKES` | in maps |

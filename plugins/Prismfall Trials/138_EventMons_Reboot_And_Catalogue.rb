@@ -23,7 +23,7 @@ end
 # Extra quest battle encounters for hand-crafted Catalogue trials
 em.register(:NA_SUMP_SABLEYE, {
   :species => :SABLEYE, :level => 40, :ability => :PRANKSTER, :kind => :battle, :chapter => 9,
-  :moves => [:SHADOWCLAW, :KNOCKOFF, :POWERGEM, :CONFUSERAY], :field => :DARK_CRYSTAL_CAVERN,
+  :moves => [:SHADOWCLAW, :KNOCKOFF, :POWERGEM, :CONFUSERAY], :field => :DARK_CRYSTAL,
   :can_run => true, :catchable => true,
   :map => 260, :where => "Ironreach Flooded Sumps", :quest => :NA_LAMPLIGHTER_KIDS,
   :intro => "Two jewel-bright eyes blink from atop the glitter pile — a territorial Sableye lunges!",
@@ -53,13 +53,13 @@ em.register(:PD_WAILMER,      { :species => :WAILMER,    :level => 32, :ability 
 em.register(:PD_GALAR_YAMASK, { :species => :YAMASK,     :level => 44, :form => 1, :ability => :WANDERINGSPIRIT, :kind => :gift, :chapter => 7, :badges => 5, :map => 200, :where => "Duneholt Ruins", :trigger => "Complete The Painted Slab", :why => "Bound to a mended Duneholt fresco." })
 
 # 15 Multi-Bar Post-Game Tier 2 & Tier 3 Legendary Bosses (:catch => :last_bar, unlocked after S160)
-pg_legend = lambda do |id, species, level, field, where, quest, intro, bars = nil|
+pg_legend = lambda do |id, species, level, field, where, quest, intro, bars = nil, extra = {}|
   bars ||= { :CASUAL => 2, :STANDARD => 2, :HARD => 3, :default => 2 }
   em.register(id, {
     :species => species, :level => level, :kind => :boss, :field => field,
     :boss => { :bars => bars, :catch => :last_bar, :intro => intro },
     :on_ko => :retry, :where => where, :chapter => 22, :quest => quest
-  })
+  }.merge(extra))
 end
 
 # T2-1: Eleven Bleed Rifts (PG_UBS)
@@ -95,12 +95,28 @@ pg_legend.call(:PG_IRONLEAVES, :IRONLEAVES, 94, :NEON_GRID, "Shardfall Deep Crat
                "Luminous plasma blades hum to life — Iron Leaves locks onto your stance!")
 
 # T3-5: Echoes of Distant Worlds (PG_BOX_LEGENDS)
+t3_bars = { :CASUAL => 2, :STANDARD => 3, :HARD => 4, :default => 3 }
 pg_legend.call(:PG_DIALGA, :DIALGA, 98, :CRYSTAL_CAVERN, "Creation Anomaly (Temporal Rift)", :PG_BOX_LEGENDS,
-               "The cavern clocks stop dead — Dialga steps through a seam in time!",
-               { :CASUAL => 2, :STANDARD => 3, :HARD => 4, :default => 3 })
+               "The cavern clocks stop dead — Dialga steps through a seam in time!", t3_bars)
 pg_legend.call(:PG_PALKIA, :PALKIA, 98, :WATER_SURFACE, "Creation Anomaly (Spatial Rift)", :PG_BOX_LEGENDS,
-               "The horizon folds inward — Palkia tears open the space above the tide!",
-               { :CASUAL => 2, :STANDARD => 3, :HARD => 4, :default => 3 })
+               "The horizon folds inward — Palkia tears open the space above the tide!", t3_bars)
 pg_legend.call(:PG_NECROZMA, :NECROZMA, 98, :PRISM_ARENA, "Light Anomaly (Prism Rift)", :PG_BOX_LEGENDS,
-               "Hungry prism light swallows the altar — Necrozma descends!",
-               { :CASUAL => 2, :STANDARD => 3, :HARD => 4, :default => 3 })
+               "Hungry prism light swallows the altar — Necrozma descends!", t3_bars)
+
+# Promote the final 6 Tier-3 story-legend rematches from 134_EventMons_Postgame.rb (no longer stubs)
+pg_legend.call(:PG_ZEKROM, :ZEKROM, 95, :STORMFRONT, "the Stormwatch Spire roof (746): Rook", :PG_TAO_TRIO,
+               "Blue lightning coils around the spire lightning-rods — Zekrom descends to test your ideals!", t3_bars)
+pg_legend.call(:PG_RESHIRAM, :RESHIRAM, 95, :DRAGONS_DEN, "the Wyrmscar depths: Sigrun tests you first", :PG_TAO_TRIO,
+               "White flames flare across the basalt hall — Reshiram spreads its wings to weigh your truth!", t3_bars)
+pg_legend.call(:PG_KYUREM, :KYUREM, 98, :FROZEN_LAKE, "the Frostfang core", :PG_TAO_TRIO,
+               "Rime creeps across the dark glacier core — the husk of two dragons turns its golden eyes on you!", t3_bars)
+pg_legend.call(:PG_GIRATINA, :GIRATINA, 98, :INVERSE, "the Distortion Core (910)", :PG_GIRATINA,
+               "Gravity tips sideways inside the Grave Glass — Giratina Origin uncoils across the last wound!",
+               t3_bars, { :form => 1, :item => :GRISEOUSCORE })
+pg_legend.call(:PG_ZYGARDE, :ZYGARDE, 98, :PRISM_ARENA, "Valen's memorial (Crownhaven)", :PG_ZYGARDE,
+               "Green light pours from every corner of Velmora onto Valen's plinth — Zygarde Complete stands before you!",
+               t3_bars, { :form => 2, :ability => :POWERCONSTRUCT })
+pg_legend.call(:PG_ARCEUS, :ARCEUS, 100, :PRISM_ARENA, "the Prism Arena, on the Ring where Valen held it", :PG_ARCEUS,
+               "Eighteen empty pylons ring out as one chord — Arceus descends onto the Prism Arena without a single chain!",
+               { :CASUAL => 3, :STANDARD => 4, :HARD => 4, :default => 4 })
+

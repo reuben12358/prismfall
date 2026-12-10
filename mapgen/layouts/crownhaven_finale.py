@@ -506,7 +506,7 @@ def _finale_stage_controller_rb():
         '      setBattleRule("canLose")\n'
         '      pk = Pokemon.new(:ARCEUS, 100)\n'
         '      (Prismfall::Festival::ARCEUS_SETUP.call(pk) if defined?(Prismfall::Festival::ARCEUS_SETUP)) rescue nil\n'
-        '      won = (WildBattle.start(pk) ? true : false)\n'
+        '      won = ((WildBattle.start(pk) && [1, 4].include?($game_variables[1])) ? true : false)\n'
         '      if won\n'
         '        $game_switches[294] = true\n'
         '        (Prismfall::Trials.complete(:PG_ARCEUS) if defined?(Prismfall::Trials)) rescue nil\n'

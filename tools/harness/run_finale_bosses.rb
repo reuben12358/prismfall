@@ -376,7 +376,7 @@ t = valen.call(0)
 z = t.party[0]
 check("the Final (v0): Zygarde \"Order\" is the boss, 2 bars on Standard, in its 50% Forme, Lv 100, his PBS set untouched",
       z.prismfall_boss_id == :VALEN_ZYGARDE_ORDER && bs.bars_for(bs.get(:VALEN_ZYGARDE_ORDER)) == 2 && z.form == 0 && z.level == 100 &&
-      z.moves.map(&:id) == [:THOUSANDARROWS, :DRAGONTAIL, :DRAGONDANCE, :STONEEDGE] && z.ability_id == :POWERCONSTRUCT,
+      z.moves.map(&:id) == [:THOUSANDARROWS, :OUTRAGE, :COIL, :GLARE] && z.ability_id == :POWERCONSTRUCT,
       "#{z.prismfall_boss_id} form #{z.form} Lv#{z.level} #{z.moves.map(&:id)} #{z.ability_id}")
 base_hp = z.totalhp
 rows = []

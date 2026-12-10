@@ -89,7 +89,7 @@ def apply():
                 '  pbMessage(_INTL("\\\\pf[KAITO,neutral]Kaito: No swaps today. Full Level 95 veteran six — Sawk, Mega Lucario, and the whole dojo behind them!"))\n'
                 '  if pbConfirmMessage(_INTL("Challenge Warden Kaito\'s full Level 95 Veteran Team?"))\n'
                 '    setBattleRule("field", :COLOSSEUM) if defined?(FieldEffects)\n'
-                '    if TrainerBattle.start(:LEADER_KAITO, "Kaito", 100)\n'
+                '    if TrainerBattle.start(:LEADER_KAITO, "Kaito", 96)\n'
                 '      $game_self_switches[[499, @event_id, "A"]] = true\n'
                 '      $game_map.need_refresh = true\n'
                 '      pbMessage(_INTL("\\\\pf[KAITO,happy]Kaito: Hahaha! What a bout! Take this Focus Sash — you\'ll want it against Valen\'s Level 100 squad!"))\n'

@@ -753,7 +753,7 @@ BaseMoney = 60
 
 #-------------------------------
 [RIVAL_KESTREL_YOUNG]
-Name = Wayfarer
+Name = Past
 Gender = Male
 BaseMoney = 60
 BattleBGM = Battle - Kestrel
