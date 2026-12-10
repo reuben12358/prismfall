@@ -1,10 +1,27 @@
 #!/usr/bin/env python3
 """Render the story bible, the playable scripts and the guides (story/*.md, design/WALKTHROUGH, CHAPTER_BEATS,
 FIELD_LOGIC_AUDIT, WORLD_MAP, CAMEOS) into one readable HTML page: dist_web/codex.html."""
-import html, pathlib, re, markdown
+import datetime, html, pathlib, re, subprocess, sys, markdown
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "dist_web" / "codex.html"
+
+
+def build_stamp():
+    """When and from what this page was built, and how much of the scripts' dialogue the built game holds (measured by
+    tools/script_sync.py at build time, so the line cannot go stale). The story documents can run ahead of the maps."""
+    def run(*cmd):
+        try:
+            return subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=300).stdout.strip()
+        except Exception:
+            return ""
+    rev = run("git", "rev-parse", "--short", "HEAD")
+    note = f"Built {datetime.date.today():%Y-%m-%d}" + (f" from commit {rev}" if rev else "")
+    last = run(sys.executable, "-I", "tools/script_sync.py").splitlines()[-1:]
+    m = re.match(r"TOTAL (\d+) / (\d+) \((\d+)%\)", last[0]) if last else None
+    if m:
+        note += f" · {int(m.group(1)):,} of {int(m.group(2)):,} spoken script lines ({m.group(3)}%) are in the built game so far"
+    return note
 
 # (group, [(file, anchor, short label, spoiler?)]) - Gemini review 2026-11-21: bible first, guides last
 GROUPS = [
@@ -25,6 +42,7 @@ GROUPS = [
         ("story/12_RUIN_ROUTE.md", "ruin", "Ruin Route", True),
         ("story/13_CUTSCENES.md", "cutscenes", "Cutscenes", False),
         ("story/15_COMEDY.md", "comedy", "Comedy", False),
+        ("story/16_SIDEQUESTS_AND_BONDS.md", "sidequests", "Side quests & bonds", False),   # 2026-12-07 reboot
         ("story/11_FINALE_LINES.md", "finale", "Finale lines", True),
     ]),
     ("Playable scripts", [
@@ -50,6 +68,8 @@ GROUPS = [
         ("story/40_SCRIPT_CH21.md", "script-ch21", "Ch 21", True),
         ("story/41_SCRIPT_POSTGAME.md", "script-postgame", "Post-game", True),
         ("story/42_SCRIPT_RUIN_KING.md", "script-ruin-king", "Ruin Route: the Gilded King", True),
+        ("story/43_SCRIPT_RUIN_ACT4.md", "script-ruin-act4", "Ruin Route: Act IV", True),               # 2026-12-08
+        ("story/44_SCRIPT_RUIN_ACT5.md", "script-ruin-act5", "Ruin Route: Act V", True),
     ]),
     ("Guides & reference", [
         ("design/WALKTHROUGH.md", "walkthrough", "Walkthrough", True),   # BIGJRA-style player's guide
@@ -207,7 +227,8 @@ hr{{border:0;border-top:1px solid var(--rule);margin:2.4em 0}}
 <header class="band">
   <div><h1>The Prismfall Codex</h1>
   <p class="lede">The story bible for Pokémon Prismfall: the realm of Velmora, its seven kingdoms, eighteen Wardens and the Festival of Champions.</p>
-  <p class="meta">Working draft · {words:,} words · {len(sections)} chapters</p></div>
+  <p class="meta">Working draft · {words:,} words · {len(sections)} chapters</p>
+  <p class="meta">{html.escape(build_stamp())}</p></div>
   <div class="prism">{prism_svg()}</div>
 </header>
 <nav aria-label="Chapters"><details open id="navd"><summary>Chapters<span class="tools"><input id="q" type="search" placeholder="Search headings..." aria-label="Search the Codex headings"><button id="theme" type="button">Theme</button></span></summary>{''.join(navgroups)}</details><div id="hits" role="listbox"></div></nav>

@@ -51,7 +51,7 @@ cannot settle anything. [Reuben]
 
 **1.8 [process] Script and layer chapter numbers no longer match.** Script Ch8 is Mirefen (Corvin), Ch9 is
 Cindervault + Ironreach. Layer `story_ch8.py` is Cindervault, `story_ch9.py` is Ironreach. The script files are also
-out of order on disk (`27_SCRIPT_CH9.md`, `29_SCRIPT_CH8.md`, no `22_`). *Suggest:* one numbering, files renamed to it.
+out of order on disk (`27_SCRIPT_CH9.md`, `29_SCRIPT_CH8.md`, no `22_`); that part is older than the reboot. *Suggest:* one numbering, files renamed to it.
 [Gemini]
 
 **1.9 [design] Narration boxes are back.** Reuben's rule: stage directions are animated, never printed; the only
