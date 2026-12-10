@@ -1050,3 +1050,6 @@ Reuben asked for a review of everything since 12-07. It is too long for this fil
 its evidence, fix and owner) and section E (why they happened: generated files edited by hand, and no sync check).
 The open items are in `TODO_QUOTA.md` section 0. Two new tools came with it: `tools/check_build_sync.sh` and
 `tools/spec_drift.py`.
+
+The complete list, 98 numbered observations with evidence, a suggested change and an owner each, is in the folder
+**`gemini_recommends/2026-12-09_claude-reboot-review/`** (`PROPOSAL.md` is the index, `OBSERVATIONS.md` the list).

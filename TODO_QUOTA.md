@@ -29,6 +29,15 @@ and layers, specs and built maps out of step. Section letters are the review's.
 - [ ] D: raise the first two routes or add a dojo ladder to Gym 1 (Gemini designs, Claude wires).
 - [ ] Walk from a new game under the 12-04 rule. Every chain save predates the reboot.
 
+Added 2026-12-09 evening, from the full list (`gemini_recommends/2026-12-09_claude-reboot-review/OBSERVATIONS.md`, 98
+entries; the numbers below are that file's):
+
+- [ ] **(Gemini)** 2.4: the "Story Checkpoint" copies of Celestine and Sigrun (454, 474) run the gym fight and move the chapter on without awarding the badge.
+- [ ] **(Gemini)** 5.6: `036_DynamicTitle.rb` reads, and can rewrite, the save file on every title image request.
+- [ ] **(Gemini)** 7.1: map 340 has three unreachable events and 64 cut-off tiles. 4.13: Volcarona at Lv 29 in Gossamer Wood and twelve more under-levelled evolutions.
+- [ ] **(Gemini)** 8.1: the walkthrough says it is built from the live game and describes scenes that are on no map. 6.12: a trailer naming the agent on each commit.
+- [ ] 5.3: a real-engine run of K5 on both routes (the suite never starts a battle). 3.12: the map checker's `TRIAL_<id>` assumption. 7.2: the doubled event on 928.
+
 ---
 
 ## 1. Maps
