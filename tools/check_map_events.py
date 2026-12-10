@@ -199,10 +199,26 @@ def registries(plugins, maps_plugins):
             R['eventmon'].update(re.findall(r'\[:([A-Z][A-Z0-9_]*),\s*:[A-Z][A-Z0-9_]*,\s*\d+\s*,', t))
             for prefix in re.findall(r'\.call\(\s*:"([A-Z][A-Z0-9_]*)#\{\w+\}"', t):
                 R['eventmon'].update(prefix + sp for sp in re.findall(r'^\s*\[?\[:([A-Z][A-Z0-9_]*),\s*\d+\s*,', t, re.M))
-    # 158_Talk_Reboot_And_Catalogue.rb dynamically registers :TRIAL_<QID> for every live quest
+    # 158_Talk_Reboot_And_Catalogue.rb registers :TRIAL_<QID> at load, but only for a quest that (1) has both an :offer
+    # and a :resolve scene and (2) is not already routed by a row of another TALK entry. Adding the key for EVERY quest
+    # id (as this did until 2026-12-09) passes a map event the game will not answer, so the two conditions are read here.
     if any('158_Talk_Reboot_And_Catalogue.rb' in f for f in text):
+        scened, routed = set(), set()
+        for f, t in text.items():
+            if os.path.dirname(f) != trials and 'Prismfall Trials' not in f: continue
+            scened.update(re.findall(r'pf_reboot_simple_quest\(\s*\w+\s*,\s*:([A-Z][A-Z0-9_]*)', t))
+            scened.update(re.findall(r'pg_boss_chain\.call\(\s*:([A-Z][A-Z0-9_]*)', t))
+            starts = [m for m in re.finditer(r'(?:\.quest|stub\.call|pf_reboot_simple_quest|pg_boss_chain\.call)\(\s*(?:\w+\s*,\s*)?:([A-Z][A-Z0-9_]*)', t)]
+            for i, m in enumerate(starts):
+                if not m.group(0).lstrip().startswith('.quest'): continue
+                body = t[m.end():starts[i + 1].start() if i + 1 < len(starts) else len(t)]
+                if re.search(r':offer\s*=>', body) and re.search(r':resolve\s*=>', body):
+                    scened.add(m.group(1))
+            # rows of a TALK entry: [:QUEST_ID, "condition", :scene]
+            routed.update(re.findall(r'\[\s*:([A-Z][A-Z0-9_]*)\s*,\s*"[^"\n]*"\s*,\s*:[a-z_]+\s*\]', t))
         for qid in R['quest']:
-            R['talk'].add('TRIAL_' + qid)
+            if qid in scened and qid not in routed:
+                R['talk'].add('TRIAL_' + qid)
     tc = read(os.path.join(trials, '001_Trials_Config.rb'))
     R['trial'] = set(re.findall(r'^\s{6}:([A-Z][A-Z0-9_]*)\s*=>\s*\{', block(tc, 'TRIALS'), re.M))
     R['boss'] = set()

@@ -288,19 +288,6 @@ events:
   item: MAXPOTION
   name: Roosts Max Potion
 - type: event
-  name: 'Quest: Afraid of Heights'
-  at:
-  - 17
-  - 10
-  pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
-    trigger: action
-    move: fixed
-    commands:
-    - script: pf_trial_talk(:TRIAL_AS_AFRAID_OF_HEIGHTS)
-- type: event
   name: 'Quest: The Egg Run'
   at:
   - 14

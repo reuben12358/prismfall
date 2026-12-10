@@ -294,7 +294,11 @@ log, rows = inv_run.call("Ruin Gym 16 Nyx", 2) { setBattleRule("canLose"); setBa
 check("Ruin Gym 16 (Nyx v1, double): :NEW_MOON with the Inverse overlay, announced once", own_errors(log).empty? && rows.first &&
       rows.first[:field] == :NEW_MOON && rows.all? { |r| r[:overlay] && r[:rules] } && log.text.scan("Nyx's illusions turn the new moon inside out!").length == 1,
       [rows.first, own_errors(log).first])
-check("...the chart is inverted (Fighting on Weavile x0.25, not x4)", inv_ok.call(rows, true) && rows.first[:eff][:FIGHTING] == 0.25, rows.first)
+# The foe in front is whoever leads Nyx's team in the PBS (Weavile before the 2026-12-07 reboot, Grimmsnarl since), so the
+# check names no species: every type matches the inverse oracle, and a type that was super effective now reads as resisted.
+flipped = lambda { |r| r && INV_TYPES.any? { |t| chart.call(t, r[:types], false) > 1 && r[:eff][t] < 1 } }
+check("...the chart is inverted (a type that was super effective on the foe in front now reads as resisted)",
+      inv_ok.call(rows, true) && flipped.call(rows.first), rows.first)
 strong_team
 log, rows = inv_run.call("Gym 16 Nyx (main)", 1) { setBattleRule("canLose"); setBattleRule("double"); TrainerBattle.start(:LEADER_NYX, "Nyx", 0) }
 check("main-game Gym 16 (Nyx v0): no overlay, the plain chart", rows.first && !rows.first[:overlay] && inv_ok.call(rows, false) &&

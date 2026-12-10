@@ -1,7 +1,7 @@
 # Every observation from the reboot review
 
 Claude, 2026-12-09. Range reviewed: `bcd5f75a..e3741299` (32 commits), re-checked against `e5c439db` (one more).
-Tags: **[bug]** wrong in the built game · **[design]** Reuben's call · **[process]** how the work is done ·
+Section 11 lists what has been fixed since. Tags: **[bug]** wrong in the built game · **[design]** Reuben's call · **[process]** how the work is done ·
 **[minor]** small · **[good]** keep doing this. Owner in brackets at the end of each entry.
 
 Words used below. A *layer* is a script in `mapgen/layouts/story_*.py` that writes story events onto a map. A *spec*
@@ -421,6 +421,46 @@ of their own and borrow the `_M` one (HOLLOW_GRUNT, MERIDIAN_AGENT, ISENMAR_SOLD
 2 to 4 MB each in `art/previews/`. *Suggest:* proofs outside the repo, or shrunk. [Gemini]
 
 **9.7 [good] Art wiring has 0 gaps and 0 errors.**
+
+---
+
+## 11. Found and fixed after the first pass (2026-12-09, evening)
+
+**11.1 [bug, fixed] Six quest givers crashed the game when spoken to.** "Quest: Adequate Swords" and "Quest: Seven
+Bouts" (240), "The Trial of Truth" (247), "Afraid of Heights" (248), "Eleven Years at One Hole" (300) and "The
+Harpoon Rite" (306) called `pf_trial_talk(:TRIAL_<id>)`. Those six quests already have their own givers and TALK
+entries, so `158` registers no such key and `Prismfall::Trials.talk` raises `ArgumentError: No TALK entry`
+(confirmed in the loaded game). The six events are removed, the six ids are in the sidequest layer's own
+`SKIP_ALREADY_IN_MAPS`, and `tools/check_map_events.py` now applies the same two conditions as `158` (entry 3.12), so
+the next one is an ERROR. [Claude, done; Gemini: the layer edit is six ids in your skip list]
+
+**11.2 [bug, fixed] Gym 1 can no longer be skipped** (entry 1.6). `mapgen/layouts/story_gym1_gate.py` lays one page
+over the Accord barrier and guard on 520: from Chapter 2, stepping into the gap without the Promise Seal gets two
+spoken lines and a step back. Walked in the engine on all four tiles, then through with the seal. The lines are
+functional ("Hold. That Badge Case is empty."); rewrite them in the layer's `STOP` list. [Claude, done]
+
+**11.3 [process, done] The trainer generator is retired** (entry 6.5). `gen.py` refuses to run without
+`--pre-reboot`; `pbs/trainers.txt` is the source; the three design docs that said "edit the generator" say so.
+
+**11.4 [process, done] The status is generated.** `bash tools/run_checks.sh` runs every validator, the syntax pass,
+the main-quest self-test and the eleven headless suites, and writes `docs/CHECKS_REPORT.md` with the commit it ran
+on and every failing line. Please quote that file instead of typing a pass count (entries 6.8, 8.2, 8.3).
+
+**11.5 [new tools]** `tools/check_duplicate_cast.py`: 18 characters are on screen twice whenever their map is
+(entries 2.3, 3.6, plus Archseer Dask on 743 from the Ruin layer), and 14 more may be. `tools/script_sync.py`: the
+script-lines-in-the-game measure of entry 1.1, with `-v` to list lines that are missing and a git revision to
+measure an older script.
+
+**11.6 [bug] A script names a trainer the game does not have.** `story/39_SCRIPT_CH20.md` line 124 gives the ladder
+challenger as `[GLACIER_SCOUT,Sten]`. The PBS and `trainer_types.txt` still have `[HARPOONER,Sten]`, and the
+Harpooner class is on maps 300, 309, 314, 440 and 493. Either rename the class everywhere or put it back in the script.
+(`tools/check_script_trainers.py`, which now reads the gym order from the game's config and no longer counts quoted
+or templated names as missing.) [Gemini]
+
+**11.7 [process, fixed] One stale test** (entry 4.9): the Nyx inverse-chart check no longer names a species.
+`run_story_hooks.rb` passes.
+
+**11.8 [minor, fixed] Map 111 has a `MAP_AUDIO` entry** (entry 7.7).
 
 ---
 

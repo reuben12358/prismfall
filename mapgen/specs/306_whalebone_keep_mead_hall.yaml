@@ -232,15 +232,6 @@ events:
   at: [6, 12]
   story: ch11
 - type: event
-  name: 'Quest: The Harpoon Rite'
-  at: [15, 10]
-  pages:
-  - graphic: {sprite: NPC 14, dir: down}
-    trigger: action
-    move: fixed
-    commands:
-    - {script: 'pf_trial_talk(:TRIAL_IS_HARPOON_RITE)'}
-- type: event
   name: Warden Anja (Tally)
   at: [16, 9]
   pages:

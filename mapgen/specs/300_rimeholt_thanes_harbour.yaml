@@ -2483,19 +2483,6 @@ events:
   - 30
   story: ch11
 - type: event
-  name: 'Quest: Eleven Years at One Hole'
-  at:
-  - 23
-  - 20
-  pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
-    trigger: action
-    move: fixed
-    commands:
-    - script: pf_trial_talk(:TRIAL_IS_ELEVEN_YEARS)
-- type: event
   name: 'Quest: The Hearth in the Whiteout'
   at:
   - 22

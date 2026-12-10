@@ -1,6 +1,20 @@
-# Prismfall trainers.txt generator (scratch). Run: python3 -I gen.py > trainers.txt
-# Each team is written once (Standard); Hard (+100) and Casual (+200) are derived.
+# RETIRED 2026-12-09. pbs/trainers.txt IS THE SOURCE NOW; edit it directly and run tools/validate_trainers.py.
+#
+# The 2026-12-07 story reboot (new gym order, level caps 20..90, six-Pokemon teams, new rival and boss teams) was
+# written straight into pbs/trainers.txt. Nothing below was updated: this file still produces the game as it was
+# before (Kaito at Lv 41-43 as Gym 8, Dorian at Lv 9-14 as Gym 1). Redirecting its output into pbs/trainers.txt
+# would undo the reboot, so it refuses to run without --pre-reboot. It is kept for the rules it encodes
+# (Hard +100 / Casual +200 derivation, the Mega rule, the EV templates) and for a comparison with the old game:
+#     python3 -I gen.py --pre-reboot cameos.py > /tmp/old_trainers.txt
+#
+# Was: Prismfall trainers.txt generator. Each team is written once (Standard); Hard (+100) and Casual (+200) are derived.
 import sys
+
+if "--pre-reboot" not in sys.argv:
+    sys.stderr.write("gen.py is retired: it generates the pre-reboot trainers and would overwrite the 2026-12-07 reboot.\n"
+                     "pbs/trainers.txt is the source now. For the old teams, to compare: python3 -I gen.py --pre-reboot [cameos.py]\n")
+    sys.exit(2)
+sys.argv.remove("--pre-reboot")
 
 EV = {  # PBS order: HP, Atk, Def, Spe, SpA, SpD
     "A": "4,252,0,252,0,0", "S": "4,0,0,252,252,0", "BA": "252,252,4,0,0,0",

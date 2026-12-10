@@ -233,16 +233,3 @@ events:
   - 14
   item: FIREGEM
   name: Hall of Oaths Fire Gem
-- type: event
-  name: 'Quest: The Trial of Truth'
-  at:
-  - 16
-  - 11
-  pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
-    trigger: action
-    move: fixed
-    commands:
-    - script: pf_trial_talk(:TRIAL_AS_TRIAL_OF_TRUTH)

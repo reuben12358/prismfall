@@ -955,6 +955,31 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
           "after_S960=#{$game_map.map_id}@#{$game_player.x},#{$game_player.y} #{g_state}")
     end
 
+    # Not a game over: the Gym 1 gate on 520 (GO_KEYS=check_gym1_gate, mapgen/layouts/story_gym1_gate.py). Chapter 2 with
+    # no seal: stepping into each of the four tiles of the gap in the west hedge must end one tile back, on 520. With
+    # Kaito's seal the same walk goes on west toward Lacecliff Walk (527).
+    def go_check_gym1_gate
+      g_new(520, 6, 73, 4, level: 12, badges: 0) do
+        g_var("STORY_CHAPTER", 2)
+      end
+      g_settle(1500)
+      tries = []
+      [72, 73, 74, 75].each do |y|
+        g_go(3, y, :walk, 4000)
+        $game_player.move_generic(4)
+        g_run(900, 8) { g_idle? }
+        g_run(5000, 5) { g_idle? }
+        tries << "#{y}:#{$game_map.map_id}@#{$game_player.x},#{$game_player.y}"
+      end
+      shut = tries.all? { |t| t =~ /:520@3,/ }
+      $player.badges[0] = true
+      g_go(3, 73, :walk, 4000)
+      3.times { $game_player.move_generic(4); g_run(900, 8) { g_idle? } }
+      g_run(3000, 5) { g_idle? }
+      log("RESULT check_gym1_gate: turned_back_without_seal=#{shut} [#{tries.join(' ')}] " \
+          "with_seal=#{$game_map.map_id}@#{$game_player.x},#{$game_player.y} #{g_state}")
+    end
+
     # Not a game over: "It Keeps the Rain In" on 743 (GO_KEYS=check_umbrella). Talk to the man: a wrong answer, then
     # the right one. The Hatenna event beside him must be hidden before, shown while he talks, gone once it is yours.
     def go_check_umbrella

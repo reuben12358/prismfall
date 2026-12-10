@@ -1,5 +1,9 @@
 # MEGA_EVOLUTION — Mega Evolution in Prismfall (SPINE Revisions 20 and 21)
 
+> **2026-12-09:** `tools/trainer_gen/gen.py` is retired; `pbs/trainers.txt` is edited directly since the reboot. Where this
+> document says a rule is applied "in `gen.py`", the rule still stands and is now checked on the PBS by
+> `tools/harness/run_mega.rb` and `tools/validate_trainers.py`.
+
 > User (Rev 20): "speaking of adding z moves, u also gotta add mega evolutions."
 > SPINE Rev 20: Megas are earned the Reborn/Rejuvenation way (the ring from a story beat, stones from quests, puzzles and
 > exploration after badges); Wardens and bosses Mega Evolve where it fits their theme and field; Megas, Z-moves and fields

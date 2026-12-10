@@ -111,6 +111,10 @@ SKIP_ALREADY_IN_MAPS = {
     'AN_UMBRELLA', 'NA_GUTTER_DEBTS', 'AN_GIMMIGHOUL_COINS', 'EL_TWILIGHT_CLOISTER',
     'PG_MELOETTA', 'PG_OGERPON', 'PG_PECHARUNT', 'PG_REGIS', 'PG_LAKES',
     'PG_TYPENULL', 'PG_KUBFU', 'PG_ROAMERS', 'PG_CALYREX', 'PG_WEATHER_TRIO',
+    # 2026-12-09 (Claude): these six have their givers on the map already and their own TALK entries (155_Talk_Cindervault,
+    # 156 Rimeholt), so 158 registers no :TRIAL_<id> for them and a second giver calling it raised
+    # "ArgumentError: No TALK entry" when spoken to. tools/check_map_events.py now reports any such event.
+    'AS_ADEQUATE_SWORDS', 'AS_SEVEN_BOUTS', 'AS_TRIAL_OF_TRUTH', 'AS_AFRAID_OF_HEIGHTS', 'IS_ELEVEN_YEARS', 'IS_HARPOON_RITE',
 }
 
 

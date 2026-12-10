@@ -25,12 +25,22 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT = ["story/35_SCRIPT_CH16.md", "story/36_SCRIPT_CH17.md", "story/37_SCRIPT_CH18.md", "story/38_SCRIPT_CH19.md",
            "story/39_SCRIPT_CH20.md", "story/40_SCRIPT_CH21.md", "story/41_SCRIPT_POSTGAME.md"]
-WARDENS = {1: ("LEADER_DORIAN", "Dorian"), 2: ("LEADER_TAMSIN", "Tamsin"), 3: ("LEADER_MARISOL", "Marisol"),
-           4: ("LEADER_ROOK", "Rook"), 5: ("LEADER_SAHAR", "Sahar"), 6: ("LEADER_CORVIN", "Corvin"),
-           7: ("LEADER_BRANN", "Brann"), 8: ("LEADER_KAITO", "Kaito"), 9: ("LEADER_JUNO", "Juno"),
-           10: ("LEADER_ANJA", "Anja"), 11: ("LEADER_ODESSA", "Odessa"), 12: ("LEADER_ILSA", "Ilsa"),
-           13: ("LEADER_BASTIAN", "Bastian"), 14: ("LEADER_YSOLDE", "Ysolde"), 15: ("LEADER_MAGNUS", "Magnus"),
-           16: ("LEADER_NYX", "Nyx"), 17: ("LEADER_CELESTINE", "Celestine"), 18: ("LEADER_SIGRUN", "Sigrun")}
+def _wardens():
+    """Gym number -> (trainer type, trainer name), read from Prismfall::GYMS in Core 001_Config.rb, so a change of
+    gym order (the 2026-12-07 reboot moved Kaito from 8 to 1) cannot leave this table behind."""
+    out = {}
+    cfg = os.path.join(ROOT, "plugins", "Prismfall Core", "001_Config.rb")
+    with open(cfg, encoding="utf-8") as f:
+        for line in f:
+            g = re.search(r'index:\s*(\d+)\s*,.*?trainer_name:\s*"([^"]+)".*?trainer_type:\s*:([A-Z_0-9]+)', line)
+            if g:
+                out[int(g.group(1))] = (g.group(3), g.group(2))
+    if len(out) != 18:
+        raise SystemExit("check_script_trainers: read %d gyms from %s, expected 18" % (len(out), cfg))
+    return out
+
+
+WARDENS = None   # filled in main(), after ROOT is known
 PARTNER_OFFSET = 3   # Prismfall::Rival.partner_version(n) = n*10 + 3 + starter_slot (Core 006)
 
 
@@ -122,7 +132,8 @@ def refs_in(text):
             yield line, "unresolved", None, None, None, raw
     for m in re.finditer(r"`\[([A-Z][A-Z0-9_]+),\s*([^\],`]+?)(?:,\s*(\d+))?\]`", text):
         line = text.count("\n", 0, m.start()) + 1
-        yield line, "key", m.group(1), m.group(2).strip(), [int(m.group(3) or 0)], m.group(0)
+        # a key written in a layout's docstring carries the name in quotes ([GILDER_AUTOMATON,"Terrace Warden",0]); the PBS does not
+        yield line, "key", m.group(1), m.group(2).strip().strip('"'), [int(m.group(3) or 0)], m.group(0)
 
 
 def main(argv):
@@ -134,6 +145,8 @@ def main(argv):
         files = [os.path.join(ROOT, f) for f in DEFAULT]
     if "--all" in argv or len([a for a in argv if not a.startswith("--")]) == 0:
         files += sorted(glob.glob(os.path.join(ROOT, "mapgen", "layouts", "*.py")))
+    global WARDENS
+    WARDENS = _wardens()
     keys = pbs_keys(os.path.join(ROOT, "pbs", "trainers.txt"))
     missing = unresolved = total = 0
     for fn in files:
@@ -141,9 +154,12 @@ def main(argv):
             text = f.read()
         seen, rows = set(), []
         for line, kind, tt, nm, vs, raw in refs_in(text):
-            if kind == "unresolved" or vs is None:
+            # a name that is a format placeholder ("%s", "{name}") or could not be read ("?") is built at run time:
+            # it is a placeholder to resolve by hand, not a trainer missing from the PBS
+            templated = nm is not None and (nm == "?" or "%" in nm or "{" in nm)
+            if kind == "unresolved" or vs is None or templated:
                 unresolved += 1
-                rows.append((line, "??", "unresolved %s: (%s)" % (kind if tt is None else "version of %s %s" % (tt, nm), raw[:110])))
+                rows.append((line, "??", "unresolved %s: (%s)" % (kind if tt is None or templated else "version of %s %s" % (tt, nm), raw[:110])))
                 continue
             for v in vs:
                 if (tt, nm, v) in seen:

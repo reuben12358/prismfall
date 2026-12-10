@@ -65,13 +65,12 @@ events:
     commands:
     - if: pfm?(:ch2_sendoff)
       then: []
-      else: &id003
-      - '\pf[LARCH,neutral,,Professor Larch]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked
-        across it -- so you go round by the coast.'
-      - '\pf[LARCH,neutral,,Professor Larch]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call
-        you "darling" and mean it about a third of the time.'
-      - '\pf[LARCH,neutral,,Professor Larch]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two
-        by post.'
+      else: &id005
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Eighteen gyms. Saltmere''s first. The forest road to Briarwick''s corded off -- the Glasswood''s walked across
+        it -- so you go round by the coast.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Two days on foot. Chalk cliffs, then dunes, then the free port. The Warden''s Dorian Pell. He''ll call you "darling"
+        and mean it about a third of the time.'
+      - '\pf[LARCH,neutral,,Professor Larch]Larch: Write to me. I mean it. Gale Post, every town. If I don''t hear from you in a week I start Lecture Two by post.'
       - '\pf[JUNO,happy]Juno: I''m coming as far as Saltmere! Mum''s promised forty tarts to the Pageant crowd and I''m the cart!'
       - '\pf[JUNO,happy]Juno: And I''ve wanted to see the Pageant since I was six. There''s a bit where the Plates fall and they use REAL glitter.'
       - '\pf[LARCH,deadpan,,Professor Larch]Larch: They use salt.'
@@ -134,6 +133,22 @@ events:
       var: [STORY_CHAPTER, 2]
     through: true
     commands: []
+  - cond: &id003
+      var: [STORY_CHAPTER, 2]
+    trigger: touch
+    through: true
+    move: fixed
+    commands: &id004
+    - if: '!Prismfall.has_badge?(1)'
+      then:
+      - {script: 'pfm_face("Accord guard", :player)'}
+      - 'Accord Guard: Hold. That Badge Case is empty.'
+      - 'Accord Guard: Challengers pass with a seal in it. Warden Kaito''s ring is back in the Landing, down the east lane.'
+      - move:
+          who: player
+          route: [dir_fix_on, backward, dir_fix_off]
+          wait: true
+    story: gym1_gate
 - type: event
   name: Accord barrier 2
   at: [2, 73]
@@ -145,6 +160,12 @@ events:
       var: [STORY_CHAPTER, 2]
     through: true
     commands: []
+  - cond: *id003
+    trigger: touch
+    through: true
+    move: fixed
+    commands: *id004
+    story: gym1_gate
 - type: event
   name: Accord barrier 3
   at: [2, 74]
@@ -156,6 +177,12 @@ events:
       var: [STORY_CHAPTER, 2]
     through: true
     commands: []
+  - cond: *id003
+    trigger: touch
+    through: true
+    move: fixed
+    commands: *id004
+    story: gym1_gate
 - type: event
   name: Accord barrier 4
   at: [2, 75]
@@ -167,6 +194,12 @@ events:
       var: [STORY_CHAPTER, 2]
     through: true
     commands: []
+  - cond: *id003
+    trigger: touch
+    through: true
+    move: fixed
+    commands: *id004
+    story: gym1_gate
 - type: cut_tree
   at: [13, 89]
   name: CutTree
@@ -181,7 +214,7 @@ events:
     commands:
     - if: pfm?(:ch2_sendoff)
       then: ['\pf[LARCH,neutral]Larch: Off you go. Lecture Two is already drafted.']
-      else: *id003
+      else: *id005
   - cond: {self: A}
     commands: []
 - type: event
@@ -189,21 +222,32 @@ events:
   at: [6, 71]
   pages:
   - graphic: {sprite: NPC 07, dir: down}
-    commands: ['Accord Guard: Hold. Quarantine order: nobody west of the Bell without papers.', 'Accord Guard: ...A Badge Case. A challenger. Challengers
-        pass, that''s older law than the quarantine. But they pass at first light, with the cliff patrol. Not a minute before.', 'Accord Guard: Go and get
-        some sleep. The cliffs''ll still be there in the morning. Mostly. They''re chalk.']
+    commands: ['Accord Guard: Hold. Quarantine order: nobody west of the Bell without papers.', 'Accord Guard: ...A Badge Case. A challenger. Challengers pass, that''s
+        older law than the quarantine. But they pass at first light, with the cliff patrol. Not a minute before.', 'Accord Guard: Go and get some sleep. The cliffs''ll
+        still be there in the morning. Mostly. They''re chalk.']
   - cond: {switch: CH1_ORCHARD_DONE}
     graphic: {sprite: NPC 07, dir: down}
-    commands: ['Accord Guard: Hold. Quarantine order: nobody west of the Bell without papers.', 'Accord Guard: ...A Badge Case. A challenger. Challengers
-        pass, that''s older law than the quarantine. But they pass at first light, with the cliff patrol. Not a minute before.', 'Accord Guard: Go and get
-        some sleep. The cliffs''ll still be there in the morning. Mostly. They''re chalk.', 'Accord Guard: You''re the one stopping at the Hales''? Then
-        eat whatever Wenna puts in front of you. That''s an order. Hers, not mine.']
+    commands: ['Accord Guard: Hold. Quarantine order: nobody west of the Bell without papers.', 'Accord Guard: ...A Badge Case. A challenger. Challengers pass, that''s
+        older law than the quarantine. But they pass at first light, with the cliff patrol. Not a minute before.', 'Accord Guard: Go and get some sleep. The cliffs''ll
+        still be there in the morning. Mostly. They''re chalk.', 'Accord Guard: You''re the one stopping at the Hales''? Then eat whatever Wenna puts in front of
+        you. That''s an order. Hers, not mine.']
   - cond:
       var: [STORY_CHAPTER, 2]
     graphic: {sprite: NPC 07, dir: right}
-    commands: ['Accord Guard: Hold. Quarantine order: nobody leaves the Landing without papers.', 'Accord Guard: ...You''ve got a Badge Case. A challenger.
-        Right. Challengers pass, that''s older law than the quarantine.', 'Accord Guard: "Eighteen in Concord, One in Keeping." On you go. Saltmere''s two
-        days west. Mind the cliff path in wind.']
+    commands: ['Accord Guard: Hold. Quarantine order: nobody leaves the Landing without papers.', 'Accord Guard: ...You''ve got a Badge Case. A challenger. Right.
+        Challengers pass, that''s older law than the quarantine.', 'Accord Guard: "Eighteen in Concord, One in Keeping." On you go. Saltmere''s two days west. Mind
+        the cliff path in wind.']
+  - cond:
+      var: [STORY_CHAPTER, 2]
+    graphic: {sprite: NPC 07, dir: right}
+    commands:
+    - if: '!Prismfall.has_badge?(1)'
+      then: ['Accord Guard: Hold. That Badge Case is empty.', 'Accord Guard: Challengers pass with a seal in it. Warden Kaito''s ring is back in the Landing, down
+          the east lane.']
+      else: ['Accord Guard: Hold. Quarantine order: nobody leaves the Landing without papers.', 'Accord Guard: ...You''ve got a Badge Case. A challenger. Right. Challengers
+          pass, that''s older law than the quarantine.', 'Accord Guard: "Eighteen in Concord, One in Keeping." On you go. Saltmere''s two days west. Mind the cliff
+          path in wind.']
+    story: gym1_gate
 - type: event
   name: Accord guard (aside)
   at: [7, 76]
@@ -213,17 +257,17 @@ events:
   - cond:
       var: [STORY_CHAPTER, 2]
     graphic: {sprite: NPC 07, dir: right}
-    commands: ['Second Guard: (low) That''s the null one from the dock. Captain said let them through, whatever happens.', 'Accord Guard: Which captain?',
-      'Second Guard: Didn''t say. Came down from Crownhaven with a white seal on it.', '\\pf[ACCORD_GUARD,deadpan,sweat,Accord guard](They notice you listening.)',
-      'Accord Guard: Lovely weather.']
+    commands: ['Second Guard: (low) That''s the null one from the dock. Captain said let them through, whatever happens.', 'Accord Guard: Which captain?', 'Second
+        Guard: Didn''t say. Came down from Crownhaven with a white seal on it.', '\\pf[ACCORD_GUARD,deadpan,sweat,Accord guard](They notice you listening.)', 'Accord
+        Guard: Lovely weather.']
 - type: event
   name: The Hale Bell
   at: [16, 70]
   pages:
   - trigger: action
-    commands: ['THE HALE BELL: A ship''s bell on a post above the sea cliff. The ferrymen rang it once the last boat was in.', A cloth has been tied round
-        the clapper., '\pf[JUNO,sad]Juno: Dad tied that. The night they closed the strait.', '\pf[JUNO,happy]Juno: He''s never untied a knot in his life.
-        He cuts them. So if he says he''ll untie it, he''s been practising.']
+    commands: ['THE HALE BELL: A ship''s bell on a post above the sea cliff. The ferrymen rang it once the last boat was in.', A cloth has been tied round the clapper.,
+      '\pf[JUNO,sad]Juno: Dad tied that. The night they closed the strait.', '\pf[JUNO,happy]Juno: He''s never untied a knot in his life. He cuts them. So if he says
+        he''ll untie it, he''s been practising.']
 - type: event
   name: Hay-cart Driver
   at: [26, 70]
@@ -231,8 +275,8 @@ events:
   - graphic: {sprite: NPC 11, dir: down}
     trigger: action
     move: fixed
-    commands: ['Hay-cart Driver: Used to take me four hours to Briarwick and back by the forest road.', 'Hay-cart Driver: Now it''s all glass and I go round
-        by Saltmere. Two days. Glass doesn''t pay my horse.']
+    commands: ['Hay-cart Driver: Used to take me four hours to Briarwick and back by the forest road.', 'Hay-cart Driver: Now it''s all glass and I go round by Saltmere.
+        Two days. Glass doesn''t pay my horse.']
 - type: sign
   name: Hale Bell fork sign
   at: [10, 76]
@@ -323,8 +367,8 @@ events:
   at: [13, 87]
   pages:
   - trigger: action
-    commands: ['THE OLD FERRY-TOLL BOOTH. Fare board: "Landing to Saltmere, 3 coppers. Landing to the Strait, 5. Return, ask the captain."', 'Under it,
-        chalked: "STRAIT CLOSED." Under that, smaller: "for now"']
+    commands: ['THE OLD FERRY-TOLL BOOTH. Fare board: "Landing to Saltmere, 3 coppers. Landing to the Strait, 5. Return, ask the captain."', 'Under it, chalked: "STRAIT
+        CLOSED." Under that, smaller: "for now"']
 - type: event
   name: Road Stone I
   at: [19, 107]
@@ -336,8 +380,7 @@ events:
   at: [37, 59]
   pages:
   - trigger: action
-    commands: [HALE'S BRAMBLE. Three terraces of bramble and berry. Wenna's cousin sells tarts at the shed. The tarts are better than Wenna's. Don't tell
-        Wenna.]
+    commands: [HALE'S BRAMBLE. Three terraces of bramble and berry. Wenna's cousin sells tarts at the shed. The tarts are better than Wenna's. Don't tell Wenna.]
 - type: event
   name: Wenna's cousin
   at: [52, 38]
@@ -384,8 +427,8 @@ events:
   - graphic: {sprite: NPC 20, dir: down}
     trigger: action
     move: fixed
-    commands: ['Shepherd: Three of my Wooloo got out again. They roll. Downhill. Always downhill.', 'Shepherd: If you see a Wooloo, walk it uphill. It''ll
-        be so surprised it''ll follow you.']
+    commands: ['Shepherd: Three of my Wooloo got out again. They roll. Downhill. Always downhill.', 'Shepherd: If you see a Wooloo, walk it uphill. It''ll be so surprised
+        it''ll follow you.']
 - type: event
   name: Wooloo
   at: [40, 14]

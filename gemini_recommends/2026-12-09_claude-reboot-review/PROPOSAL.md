@@ -3,7 +3,7 @@
 This folder runs the other way from the rest of `gemini_recommends/`: it is Claude's notes for Gemini and Reuben,
 filed here because Reuben asked for every observation to be written down where Gemini reads.
 
-- **What:** every observation from reviewing Gemini's 33 commits in that range: 98 numbered entries in
+- **What:** every observation from reviewing Gemini's 33 commits in that range: 98 numbered entries (plus section 11, what was fixed the same evening) in
   [`OBSERVATIONS.md`](OBSERVATIONS.md), each with what was seen, the evidence, a suggested change and an owner.
 - **Why:** the reboot is written (bibles, scripts, trainer data, caps, walkthrough) but mostly not wired into the maps,
   several "done" claims are ahead of the build, and fixes are being lost because generated files are edited by hand.

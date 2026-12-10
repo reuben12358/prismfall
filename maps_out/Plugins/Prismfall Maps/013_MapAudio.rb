@@ -14,6 +14,7 @@ module PrismfallMaps
     108 => { :bgm => "Town - Ferrows Landing", :bgs => "" },   # Quarantine Customs Hall
     109 => { :bgm => "Intro - Last Ferry", :bgs => "Saltmere Harbor", :bgs_volume => 70, :rain => true },   # The Dovetail - Deck
     110 => { :bgm => "Intro - Last Ferry", :bgs => "Saltmere Harbor", :bgs_volume => 35 },   # The Dovetail - Cabin
+    111 => { :bgm => "Gym - Warden Hall", :bgs => "" },   # Accord Proving Ring
     120 => { :bgm => "Town - Elowen", :bgs => "Gossamer Deepwood", :bgs_volume => 55, :rain => true },   # Briarwick
     121 => { :bgs => "" },   # Briarwick Pokémon Center
     122 => { :bgs => "" },   # Briarwick Mart

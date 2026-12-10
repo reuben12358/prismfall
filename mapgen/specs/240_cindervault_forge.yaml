@@ -916,21 +916,3 @@ events:
       var: [CH8_STEP, 10]
   at: [31, 38]
   story: ch8
-- type: event
-  name: 'Quest: Seven Bouts'
-  at: [22, 21]
-  pages:
-  - graphic: {sprite: NPC 14, dir: down}
-    trigger: action
-    move: fixed
-    commands:
-    - {script: 'pf_trial_talk(:TRIAL_AS_SEVEN_BOUTS)'}
-- type: event
-  name: 'Quest: Adequate Swords'
-  at: [21, 22]
-  pages:
-  - graphic: {sprite: NPC 14, dir: down}
-    trigger: action
-    move: fixed
-    commands:
-    - {script: 'pf_trial_talk(:TRIAL_AS_ADEQUATE_SWORDS)'}

@@ -241,6 +241,10 @@ script first said "version 21", but 20–22 are K2. Juno's Ch21 partner is still
 
 ## 6b. Mega Evolution (SPINE Revs 20–21) — trainer Megas (done in `gen.py`)
 
+> **2026-12-09:** `tools/trainer_gen/gen.py` is retired; `pbs/trainers.txt` is edited directly since the reboot. Where this
+> document says a rule is applied "in `gen.py`", the rule still stands and is now checked on the PBS by
+> `tools/harness/run_mega.rb` and `tools/validate_trainers.py`.
+
 Design and reasons: `design/MEGA_EVOLUTION.md` §6. Engine rules (plugin `Prismfall Mega`): **one Mega per trainer per
 battle** (since 2026-11-25: both trainers of a tag pair can Mega, and a partner with a ring; it was one per side) and
 one Z-move per side; a side may use both. The AI Megas the first turn its Mega holder can act.

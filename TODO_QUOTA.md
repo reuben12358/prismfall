@@ -21,10 +21,10 @@ and layers, specs and built maps out of step. Section letters are the review's.
 - [ ] **(Gemini)** A7 to A9: 28 doubled characters, Ch18 to 20 pages with no conditions, quest givers placed by search and moving on re-run.
 - [ ] **(Gemini)** A5 data side: Celestine's stone and Z-crystal, Kestrel v50's Mega, Valen's Zygarde set, the Ruin v1 Zygarde.
 - [ ] A1: Ironreach (map 274, `CH9_STEP` 5) fights Kaito's Lv 17 to 20 Gym 1 team and awards badge 1 again. Waits on B3.
-- [ ] A3: gate the road out of Ferrow's Landing on Kaito's seal.
-- [ ] A5 test side: the Nyx inverse-chart check in `run_story_hooks.rb`; re-run every suite and regenerate the reports.
-- [ ] A10: the pier crowd on map 100 (action NPCs on walk-on tiles); a `MAP_AUDIO` entry for map 111.
-- [ ] E1: port the reboot's teams into `tools/trainer_gen/gen.py`, or retire the generator. Today it writes the pre-reboot game.
+- [x] A3: gate the road out of Ferrow's Landing on Kaito's seal. Done 2026-12-09: `mapgen/layouts/story_gym1_gate.py` (520, the Accord barrier and guard), walked in the engine (`GO_KEYS=check_gym1_gate`).
+- [x] A5 test side: the Nyx inverse-chart check in `run_story_hooks.rb`; re-run every suite and regenerate the reports. Done 2026-12-09: `bash tools/run_checks.sh` writes `docs/CHECKS_REPORT.md` from the run (quote it, never type a pass count).
+- [ ] A10: the pier crowd on map 100 (action NPCs on walk-on tiles; with the new-game walk). The `MAP_AUDIO` entry for map 111 is done.
+- [x] E1: port the reboot's teams into `tools/trainer_gen/gen.py`, or retire the generator. Retired 2026-12-09: it refuses to run without `--pre-reboot`; `pbs/trainers.txt` is the source.
 - [ ] E2: `bash tools/check_build_sync.sh` to "IN SYNC" (both agents, before every push).
 - [ ] D: raise the first two routes or add a dojo ladder to Gym 1 (Gemini designs, Claude wires).
 - [ ] Walk from a new game under the 12-04 rule. Every chain save predates the reboot.
@@ -36,7 +36,9 @@ entries; the numbers below are that file's):
 - [ ] **(Gemini)** 5.6: `036_DynamicTitle.rb` reads, and can rewrite, the save file on every title image request.
 - [ ] **(Gemini)** 7.1: map 340 has three unreachable events and 64 cut-off tiles. 4.13: Volcarona at Lv 29 in Gossamer Wood and twelve more under-levelled evolutions.
 - [ ] **(Gemini)** 8.1: the walkthrough says it is built from the live game and describes scenes that are on no map. 6.12: a trailer naming the agent on each commit.
-- [ ] 5.3: a real-engine run of K5 on both routes (the suite never starts a battle). 3.12: the map checker's `TRIAL_<id>` assumption. 7.2: the doubled event on 928.
+- [ ] 5.3: a real-engine run of K5 on both routes (the suite never starts a battle); parked 2026-12-09, Gemini is still changing K5. 7.2: the doubled event on 928.
+- [x] 3.12: the map checker's `TRIAL_<id>` assumption. Fixed 2026-12-09, and it found six quest givers that raised `No TALK entry` when spoken to (240 x2, 247, 248, 300, 306); removed, and skipped in `story_sidequests_reboot.py`.
+- [ ] **(Gemini)** 11.6: `[GLACIER_SCOUT,Sten]` in the Ch20 script against `[HARPOONER,Sten]` in the PBS. 11.5: the 18 doubles `python3 -I tools/check_duplicate_cast.py` lists.
 
 ---
 
