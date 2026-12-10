@@ -142,7 +142,10 @@ module Prismfall
       item: :WEAKNESSPOLICY,
       ability: :STANCECHANGE,
       evs: { HP: 252, ATTACK: 252, SPECIAL_DEFENSE: 4 },
-      moves: [:KINGSSHIELD, :SHADOWCLAW, :SACREDSWORD, :SHADOWSNEAK]
+      # Iron Head, not Shadow Sneak, since the Eclipse rework (2026-12-10): Totality takes her Ghost type
+      # for two rounds in five, so a Steel attack is the STAB she always has, and Syzygy makes it super
+      # effective on the Steel-types brought in to wall her. Measured harder than the old set on that field.
+      moves: [:KINGSSHIELD, :SHADOWCLAW, :SACREDSWORD, :IRONHEAD]
     }.freeze
 
     STAGE_END_DIALOGUE = {
@@ -526,6 +529,18 @@ module Prismfall
       return party
     end
 
+    # Eclipse Finalis burns every stat change on the field away each time its
+    # Diamond Ring flares (148_Field_EclipseFinalis.rb). The eclipse is the
+    # Gauntlet's own, so what the Gauntlet gives his side is carried through the
+    # flare in a corona, the same one a Magical Seed gives its holder. The field
+    # says so itself at every flare ("...'s corona carried its stat changes...").
+    def self.ward_from_flare!(battle, battlers)
+      return if !defined?(FieldEffects::Eclipse) || !FieldEffects::Eclipse.on?(battle)
+      Array(battlers).each do |b|
+        FieldEffects::Eclipse.ward(battle, b) if b && !b.fainted?
+      end
+    end
+
     # Battle-start Special Mechanic on Stage 1A (:open):
     # Plays after Field Effect + Abilities + Kestrel's opening line — ignites Eclipse
     # Resonance Guard aura VFX across Kestrel's side and raises Defense & Special Defense (+1).
@@ -604,6 +619,7 @@ module Prismfall
           show_anim = false
         end
       end
+      ward_from_flare!(battle, foes)
     end
 
     # Battle-start Special Mechanic on Phase 3 (:aegislash):
@@ -619,6 +635,7 @@ module Prismfall
         aegi.pbRaiseStatStage(stat_id, 1, aegi, show_anim)
         show_anim = false
       end
+      ward_from_flare!(battle, aegi)
     end
 
     # Special Action triggered on Phase 2 Singles entry: LIVE Mega Evolution + Stat Boost!
@@ -661,6 +678,7 @@ module Prismfall
           show_anim = false
         end
       end
+      ward_from_flare!(battle, battler)
     end
 
     #---------------------------------------------------------------------------

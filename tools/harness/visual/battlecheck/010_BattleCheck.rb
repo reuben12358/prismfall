@@ -245,6 +245,13 @@ if ENV["DEMO_PLAN"].to_s.start_with?("battlecheck")
         setBattleRule("canLose"); setBattleRule("field", :MIRROR_ARENA)
         TrainerBattle.start(:PAINTER, "Odilon", 0)
       end
+      # Eclipse Finalis (reworked 2026-12-10): twelve rounds are two full turns of its clock, against Kestrel's
+      # six from the hidden gauntlet (built by his own module, fought as a plain trainer battle)
+      bc("eclipse", bc_team(95), 12) do
+        k = Prismfall::KestrelMemoryGauntlet
+        setBattleRule("canLose"); setBattleRule("field", :ECLIPSE_FINALIS)
+        TrainerBattle.start_core(k.build_trainer("Kestrel", k::PHASE1_ROSTER.map { |spec| k.build_pkmn(spec) }))
+      end
 
       # ----- the player's own actions
       three = lambda { |lv| [mon(:GARCHOMP, lv, [:EARTHQUAKE, :DRAGONCLAW]), mon(:TOGEKISS, lv, [:AIRSLASH]), mon(:MILOTIC, lv, [:SURF])] }

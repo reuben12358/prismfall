@@ -644,3 +644,35 @@ Notes.
   - The Wardguard's rung is the exception on Casual (against one of the two challenger teams). The Chess Board
     does that, not his moves: his two Pokémon are the Pawn, which survives a hit, and the Queen, at ×1.5.
 - Nothing here has been played by a person.
+
+## 12. Kestrel on the reworked Eclipse Finalis (2026-12-10)
+
+Eclipse Finalis was rebuilt on 2026-12-10 (FIELDS.md): a five-round clock (Penumbra 2, Totality 2, Diamond Ring 1),
+Syzygy, second types swallowed and unblockable slicing moves in Totality, and a flare that burns every stat change
+away. Only Kestrel's hidden Act V gauntlet (`117_Boss_KestrelK5Memory.rb`) is fought on it.
+
+| Who | What the team does with the field |
+|---|---|
+| Phase 1 and Phase 2, all six | Absol, Gallade and Scizor carry slicing moves (Night Slash, Psycho Cut, Sacred Sword, Leaf Blade, X-Scissor): in Totality no Protect, King's Shield or Baneful Bunker stops them. Nobody on the team sets up, so the flare costs Kestrel nothing he chose to spend a turn on |
+| Every Gauntlet boost (the opening +1 Def / +1 Sp. Def, each Overdrive entry boost, Morwen's royal guard and her shield-break surges) | rides through the flare in a **corona** (`ward_from_flare!`): the eclipse is the Gauntlet's own. The player's boosts burn every fifth round unless the holder carries a Magical Seed, which gives the same corona |
+| Morwen (Phase 3) | **Iron Head for Shadow Sneak.** Totality takes her Ghost type two rounds in five, so Steel is the STAB she always has, and Syzygy makes it super effective on the Steel-types brought in to wall her. Sacred Sword is her slicing move (past every guard in Totality) |
+| The AI | does not set up or drop stats in the round before the flare (-40) or two rounds before it (-15), likes doing it right after (+8), and does not Protect in Totality against a foe with a slicing move (-30). `:ai_score` hook of the field |
+
+How hard it is, measured (`AI on both sides, three Lv 95 challenger teams, 30 battles a cell, Phase 2 = his six
+Overdrive Megas, Phase 3 = Morwen alone against a fresh team`; no challenger team won a single battle in any cell):
+
+| | balanced | setup + guards | mirror types |
+|---|---|---|---|
+| Phase 2, his Megas knocked out of 6: no field | 1.47 | 1.77 | 1.90 |
+| Phase 2: the first Eclipse Finalis (flat boosts) | 1.20 | 0.47 | 0.97 |
+| Phase 2: the reworked field | 1.70 | 1.30 | 0.97 |
+| Phase 3, Morwen's shields broken of 3: no field, her old set | 1.03 | 1.00 | 1.00 |
+| Phase 3: the first Eclipse Finalis, her old set | 1.00 | 0.87 | 1.87 |
+| Phase 3: the reworked field, Iron Head set | 1.00 | 1.00 | 1.00 |
+
+Read: against the reworked field Kestrel is as hard as on no field for a plain balanced team, harder for a team that
+leans on setting up and guarding (the flare and the blades), and much harder for a team of his own types (Syzygy cuts
+both ways and his are faster). Phase 2 is easier than it was on the first version for two of the three teams: that
+version multiplied nearly every move on his team by 1.25 to 1.5 and raised his attack on every knockout, and the
+rework took those away on purpose. Phase 3 is about level for two teams and much harder for the mirror-type one.
+

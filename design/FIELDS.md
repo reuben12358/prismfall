@@ -1237,20 +1237,17 @@ A hall of reflections where nobody is quite where they seem. Hiding among the im
 
 > The eclipse seals the sanctum — Eclipse Finalis closes around the battlefield!
 
-A fractured obsidian crucible beneath a burning eclipse. Stakes are high and immediate: blades and shadow steel strike with deadly precision, knockouts fuel an instant power surge, and Fairy light dims unless Rain purifies the sky.
+A fractured obsidian crucible under an eclipse that never ends, only turns. The battle runs on its clock: two rounds of Penumbra, two of Totality, one of the Diamond Ring, then round again. In Totality every Pokémon is cut down to its first type and no guard stops a blade; when the Diamond Ring flares, every stat change burns away and every blow is a critical hit. And all the while, Syzygy: when attacker, move and target share a type, that type is super effective against itself.
 
-- Slicing & blade moves x1.5 and +1 critical-hit stage (Night Slash, Psycho Cut, Leaf Blade, X-Scissor, Sacred Sword, Shadow Claw, Iron Head, Air Slash, Bitter Blade, Aqua Cutter, Kowtow Cleave, Behemoth Blade).
-- Dark, Steel and Ghost moves x1.3; Dragon moves x1.25 (non-blade moves). Prism & aura focus moves x1.25 (Psychic, Psyshock, Focus Blast, Close Combat, Aura Sphere, Dazzling Gleam, Play Rough, Fire Blast).
-- Z-Moves gain an additional x1.2 resonance boost under the eclipse.
-- Unless Rain is falling, Fairy moves deal neutral (1.0x) damage to Dark and Dragon Pokémon.
-- Knockout Surge: whenever any Pokémon scores a knockout, its higher offensive stat (Attack or Sp. Atk) rises by 1 stage immediately.
-- Bloodied Edge: unless Rain is falling, direct healing moves (Recover, Roost, Soft-Boiled, Slack Off, Moonlight, Synthesis, Morning Sun, Shore Up) lose 1/4 max HP back to the eclipse.
-- King's Shield chimes with royal steel, restoring 1/8 max HP to the user when invoked.
-- On entry: Stance Change, Sharpness, Super Luck and Justified gain Focus Energy immediately.
-- Rain Counterplay: while Rain is active, Water moves gain x1.3, Fairy regains super-effective damage, and healing suppression lifts.
-- Magical Seed: +1 Sp. Def, +1 Speed, and Focus Energy.
+- The Clock: a five-round cycle — Penumbra (rounds 1-2), Totality (rounds 3-4), Diamond Ring (round 5), then Penumbra again. Every change is announced the round before it happens.
+- Syzygy (always): when the attacker, its move and its target all share a type, that type is super effective against itself — Steel into Steel, Dark into Dark, Water into Water. Mirror duels are deadly.
+- Totality: every Pokémon's second type is eclipsed. It attacks, defends and gets STAB as its first type alone, and a Dragon/Flying Pokémon stands on the ground as a pure Dragon. Single-type Pokémon are untouched.
+- Totality: slicing moves (Night Slash, Psycho Cut, Leaf Blade, Sacred Sword, X-Scissor, Air Slash, Aerial Ace, Slash, Cross Poison, Razor Shell, Solar Blade, Behemoth Blade, Kowtow Cleave, Bitter Blade, Aqua Cutter and the rest of the Sharpness list) strike out of the dark and cannot be blocked by Protect, Detect, King's Shield, Spiky Shield, Baneful Bunker, Obstruct, Wide Guard, Quick Guard or Mat Block.
+- Diamond Ring: the moment it flares, every stat change on the field — raised or lowered, on both sides — burns away.
+- Diamond Ring: for that one round every damaging move is a critical hit (Battle Armor, Shell Armor and Lucky Chant still stop them).
+- Magical Seed: +1 Defense and +1 Sp. Def, and a corona — the holder's stat changes survive the flare for as long as it stays in battle.
 
-**Seed (MAGICALSEED):** SPECIAL_DEFENSE +1, SPEED +1; effects: focus_energy.
+**Seed (MAGICALSEED):** DEFENSE +1, SPECIAL_DEFENSE +1; special effect.
 
 ## Every battle has a field
 

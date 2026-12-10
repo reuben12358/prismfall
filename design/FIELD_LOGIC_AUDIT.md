@@ -595,3 +595,21 @@ conduct and cools. So the field has two stages:
 | -> Glass Dunes: Blue / Fusion Flare, or 2 searing moves, even when snuffed | keep | white fire fuses the wet sand (Reshiram, Ch19) |
 | -> Frozen Lake: 3 big Ice moves | keep | the flood freezes; Isenmar's Lapras |
 | -> Desert Superbloom: the tide runs out | keep | |
+
+### Eclipse Finalis (reworked 2026-12-10)
+| Rule / transition | Verdict | Reason |
+|---|---|---|
+| The Clock: Penumbra 2 rounds, Totality 2, Diamond Ring 1, called a round ahead | keep | an eclipse is a sequence, not a state; the only field whose rules turn on a fixed cycle |
+| Syzygy: attacker, move and target of one type = that type is super effective against itself | keep | an eclipse is three bodies in one line |
+| Totality: every second type is swallowed (attack, defence, STAB, grounding) | keep | the shadow covers half of everything; single types are whole |
+| Totality: slicing moves cannot be blocked | keep | nobody parries a blade they cannot see; keeps the arena Kestrel's |
+| Diamond Ring: every stat change burns away | keep | the flare wipes the slate; sets a four-round limit on any setup |
+| Diamond Ring: every damaging move is a critical hit for the round | keep | in the glare nothing is hidden; Battle Armor and Lucky Chant still hold |
+| Magical Seed: +1 Def, +1 Sp. Def, stat changes survive the flare while the holder stays in | keep | a corona |
+| Blades x1.5 and +1 crit; Dark / Steel / Ghost x1.3; Dragon x1.25; prism moves x1.25; Z-moves x1.2 | **cut** | flat boosts were the whole of the first version; they are what every other arena already does |
+| Knockout Surge (+1 offence on a knockout) | **cut** | the Colosseum's knockout rule |
+| Rain lifts the field's rules; Water x1.3 in rain | **cut** | "weather hides the sky" is the Starlight Arena's rule |
+| Fairy neutral into Dark and Dragon | **cut** | no reason in an eclipse |
+| Healing moves cost 1/4 HP; King's Shield heals 1/8 | **cut** | no reason in an eclipse |
+| On entry Focus Energy for Stance Change, Sharpness, Super Luck, Justified | **cut** | a list of the boss's own abilities |
+
