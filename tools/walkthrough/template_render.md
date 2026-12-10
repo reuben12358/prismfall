@@ -97,7 +97,7 @@ Every battle runs on a field (`design/FIELDS.md`). Larch's **Field Notes** (key 
 | **Fairy Tale** | Fairy and Dragon ×1.5, Steel ×1.3; knights, spells and dragonfire | Dragon moves ×3 rouse it into Dragon's Den |
 | **Dragon's Den** | Dragon ×1.5, Fire ×1.3, Water/Ice ×0.7; Dragons armoured (×0.83 taken) | Water/Ice ×3 cool it to Cave; Fairy ×3 tames it into Fairy Tale |
 | **Inverse** | type chart reversed; Ghost, Psychic, Dark ×1.2 | Topsy-Turvy returns it to its prior field |
-| **Prism Arena** | Festival arena: cycles through the 18 gym fields every 3 turns, announced ahead | read the Plate announcement and pivot a turn early |
+| **Prism Arena** | Festival arena: the first damaging move of each type your side lands is ×1.3 and lights that Plate (once per type, per side); a knockout raises the Plate of the blow and the arena becomes that type's gym field until the next knockout; six lit Plates heal your active Pokémon 1/4 HP and clear their lowered stats, once. Against Arceus the Plates turn on its own announced order instead | bring coverage and spread your move types; choose the move you finish with, because it picks the next field |
 
 ## Field moves (`FIELD_MOVE_BADGES` in `plugins/Prismfall Core/001_Config.rb`)
 

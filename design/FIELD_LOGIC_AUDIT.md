@@ -229,7 +229,7 @@ conduct and cools. So the field has two stages:
 | Rule / transition | Verdict | Reason |
 |---|---|---|
 | The Bleed borrows another field every 3 rounds (war pool on 925 / 926); off-type x1.2; type-shifting moves x1.3; stat warp | keep | raw Imprint energy; the story's Bleed |
-| The Prism Arena borrows each gym's field in a fixed, announced order | keep | the Festival's Plates |
+| The Prism Arena borrows a gym's field | reworked 2026-12-09 | it was a clock (the next field every 3 turns, whoever was winning); now the Plate of a knockout blow ascends and the arena takes on that type's gym field. Each Plate also flares once for each side (x1.3) and six lit Plates ring a chord. The Plates answer what the trainers do; Arceus alone still turns them by its own announced order |
 | No transitions (borrowed fields never transform them) | keep | fine without |
 
 ### Colosseum
