@@ -367,18 +367,18 @@ events:
       then:
       - choices: [Take it., No.]
         branches:
-        - - '...Really?'
+        - - {script: pf_warn("That was two. Nobody in the Mirefen has stopped at three.")}
+          - '...Really?'
           - choices: [Take it., No.]
             branches:
             - - {script: '$game_variables[@@SWEETROT_TAKEN] += 1'}
-              - {script: 'pf_emote(:player, :heart)
+              - {script: 'pbSEPlay("GUI storage pick up", 70, 125) rescue nil'}
+              - {script: 'pf_emote(:player, :heart)'}
+              - {wait: 36}
+              - {script: 'pfm_tone(110, 50, 80, 0, 50)
 
-                  pfm_tone(110, 50, 80, 0, 50)'}
-              - {wait: 40}
-              - {script: 'pfm_tone(255, 220, 230, 0, 60)'}
-              - {script: 'Prismfall.game_over(:GO_SWEET_TOOTH)'}
-            - &id001
-              - 'Sweet Vendor: Mother Gutter will be so disappointed.'
+                  pfm_go_overlay("pf_go_mochi_mist", 50, 225)'}
+              - 'Sweet Vendor: There. Isn''t that better? Everybody''s so much better.'
               - move:
                   who: Mother Gutter
                   route:
@@ -395,23 +395,67 @@ events:
                   who: Mother Gutter
                   route:
                   - {speed: 2}
-                  - down
+                  - up
                   wait: false
               - move:
+                  who: Muk (barge)
+                  route:
+                  - {speed: 2}
+                  - up
+                  wait: true
+              - 'Mother Gutter: Three. There''s a good dear. Peaches has kept you a seat.'
+              - move:
+                  who: player
+                  route:
+                  - through_on
+                  - turn_left
+                  - wait 12
+                  - {speed: 2}
+                  - left
+                  - {opacity: 170}
+                  - left
+                  - {opacity: 90}
+                  - left
+                  - {opacity: 0}
+                  wait: true
+              - {script: 'pfm_tone(255, 220, 230, 0, 60)'}
+              - {wait: 64}
+              - {script: $game_player.opacity = 255; $game_player.through = false}
+              - {script: 'Prismfall.game_over(:GO_SWEET_TOOTH)'}
+            - - 'Sweet Vendor: Mother Gutter will be so disappointed.'
+              - move: &id001
+                  who: Mother Gutter
+                  route:
+                  - {opacity: 255}
+                  - turn_right
+                  wait: false
+              - move: &id002
+                  who: Muk (barge)
+                  route:
+                  - {opacity: 255}
+                  - step_anime_on
+                  wait: true
+              - move: &id003
+                  who: Mother Gutter
+                  route:
+                  - {speed: 2}
+                  - down
+                  wait: false
+              - move: &id004
                   who: Muk (barge)
                   route:
                   - {speed: 2}
                   - down
                   wait: true
               - '\pf[GUTTER,happy,,Mother Gutter]Mother Gutter: No she won''t, dear. She''s patient. Peaches are patient.'
-              - move:
+              - move: &id005
                   who: Mother Gutter
                   route:
                   - down
                   - down
                   - {opacity: 0}
                   wait: false
-              - move:
+              - move: &id006
                   who: Muk (barge)
                   route:
                   - down
@@ -419,7 +463,14 @@ events:
                   - {opacity: 0}
                   wait: true
             cancel: 2
-        - *id001
+        - - 'Sweet Vendor: Mother Gutter will be so disappointed.'
+          - move: *id001
+          - move: *id002
+          - move: *id003
+          - move: *id004
+          - '\pf[GUTTER,happy,,Mother Gutter]Mother Gutter: No she won''t, dear. She''s patient. Peaches are patient.'
+          - move: *id005
+          - move: *id006
         cancel: 2
       else:
       - choices: [Take it., No.]
@@ -429,7 +480,14 @@ events:
 
               pfm_sweetrot(1)'}
           - {script: 'pf_emote(:player, :dots, wait: true)'}
-        - *id001
+        - - 'Sweet Vendor: Mother Gutter will be so disappointed.'
+          - move: *id001
+          - move: *id002
+          - move: *id003
+          - move: *id004
+          - '\pf[GUTTER,happy,,Mother Gutter]Mother Gutter: No she won''t, dear. She''s patient. Peaches are patient.'
+          - move: *id005
+          - move: *id006
         cancel: 2
     trigger: action
     move: fixed
@@ -545,7 +603,7 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: up}
-    cond: &id002
+    cond: &id007
       var: [INTERLUDE_ACTIVE, 4]
       switch: CH16_PURGE_BEGUN
   - commands: []
@@ -580,7 +638,7 @@ events:
     trigger: action
     move: fixed
     graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: left}
-    cond: *id002
+    cond: *id007
   - commands: []
     trigger: action
     move: fixed

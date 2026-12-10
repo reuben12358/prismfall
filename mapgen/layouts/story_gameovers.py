@@ -118,9 +118,7 @@ def sub_scripts(fname, mid, old, new):
 
 # (map, the start of the line the checkpoint goes before): the first question that can end in the game over
 CHECKPOINT_BEFORE = [
-    (440, 'c = pbMessage(_INTL("What will you do?")'),
     (443, 'pf_warn("Kestrel is not asking for himself.'),          # the checkpoint sits before the WARNING (a reload shows it again)
-    (487, 'early = pbMessage(_INTL("Valen holds the trembling Crown'),
     (960, 'if pbConfirmMessage(_INTL("Archseer Dask tilts his head.'),
     (963, 'pf_warn("A king who collects is holding out'),
 ]
@@ -404,7 +402,8 @@ WARN_SWAPS = {
 WARN_RUBY = [
     (628, 'if pbConfirmMessage(_INTL("Step off the bone?"))', "The sand between the bones is moving. Nothing that stepped off left a footprint."),
     (443, 'stay = pbMessage(_INTL("Stay out of Crownhaven?")', "Kestrel is not asking for himself. Whoever stays out, the Engine still needs someone."),
-    (487, 'if pbConfirmMessage(_INTL("Take the Crown tonight anyway?"))', "Ilsa said: nothing from his hands tonight. A Crown taken early can be taken again."),
+    # 487 GO_EARLY_CROWN: Gemini's rewrite of the audience (0c9a7be3) has this WARNING in its own words; a second
+    # one from here would show two boxes.
     (963, 'kneel = pbMessage(_INTL("The First Sovereign of Aurelia holds out one open, gauntleted hand.")', "A king who collects is holding out his hand for the Crown.")]
 DASK_OLD = 'if pbConfirmMessageSerious(_INTL("WARNING: Staying behind the Glass ends your journey here (Game Over: Welcome, Behind). Stay anyway?"))'
 DASK_NEW = 'pf_warn("Behind the Glass nothing breaks, and nothing leaves.")\n%sif pbConfirmMessageSerious(_INTL("Stay anyway?"))'
@@ -576,10 +575,12 @@ def sweet_tooth(old):
 # that used to stand for it goes ({map: (key, lines before the card, text of a narration line to drop)}).
 BEFORE_CARD = {
     628: ('GO_SINKFIELD', ['pfm_go_sinkfield'], 'Your foot goes in to the ankle.'),
-    440: ('GO_FAIR_BARGAIN', ['pfm_go_moths'], None),
+    # 440 GO_FAIR_BARGAIN and 487 GO_EARLY_CROWN are not here any more (2026-12-10): Gemini merged the duplicate
+    # vendor and audience events (0c9a7be3) and restaged both cards itself, each with its own sound, flash, WARNING
+    # and checkpoint. This layer used to put pfm_go_moths / pfm_go_chains in front of them; the helpers are still
+    # in mapgen/ruby/031_GameOvers.rb if the director wants them back.
     547: ('GO_CURTAIN_CALL', ['pfm_go_curtain'], None),
     963: ('GO_R_KNEEL', ['pfm_go_chains'], None),
-    487: ('GO_EARLY_CROWN', ['pbSEPlay("Mining ping", 90, 60) rescue nil', 'pfm_flash(255, 240, 200, 10, 200)', 'pfm_go_chains'], None),
     960: ('GO_R_WELCOME_BEHIND', ['pfm_go_behind'], None)}
 KNEEL_OLD = 'pbMessage(_INTL("(You drop to one knee and lay the Crown on the gold flagstones. His smile widens, neither cruel nor kind: a collector closing a velvet box.)"))'
 KNEEL_NEW = ('$game_player.instance_variable_set(:@bush_depth, 10)   # one knee\n%spbSEPlay("GUI storage put down", 80, 70) rescue nil   # the Crown, on the gold flagstones\n'

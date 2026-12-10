@@ -1086,10 +1086,12 @@ if ENV["DEMO_PLAN"].to_s.start_with?("go_")
         (pf_choose(:ch7_ledger, :reassure) rescue nil)
         # by hand, with the two offers: offer 2's own walkway scene has played (its self switch). Without it that scene
         # started on arrival and the clip never reached the Center steps.
-        $game_self_switches[[220, 42, "A"]] = true
+        # The event's id is read from the map by name: it was 42 until Gemini added the noodle-supper events to 220
+        # (0c9a7be3) and it became 44, and a number typed here sent this clip into a RuntimeError.
+        o2_id = (load_data("Data/Map220.rxdata").events.values.find { |e| e.name == "Offer 2 (walkway)" }&.id)
+        raise "220 has no event named 'Offer 2 (walkway)'" if !o2_id
+        $game_self_switches[[220, o2_id, "A"]] = true
       end
-      o2 = g_ev("Offer 2 (walkway)")
-      raise "220's 'Offer 2 (walkway)' is event #{o2 ? o2.id : 'nil'}, not 42: fix the self switch above" if !o2 || o2.id != 42
       g_settle(4000)
       GoCap.picks = ["Take it.", "Take it."]
       GoCap.fallback = :last

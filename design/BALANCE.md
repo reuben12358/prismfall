@@ -315,7 +315,8 @@ MEGA_EVOLUTION.md §8.
 > Route's last gauntlet all want a tuning pass on the new rules. Measured so far (AI on both sides, 12 seeds, the
 > Ruin Route test party): Valen v1 8/12 before, 10/12 after; Aurelius v0 11/12 before, 10/12 after.
 >
-> **Measured 2026-12-10** (`tools/harness/run_winrates.rb`; `PRISM_TIMED=1` runs the same fights on the old timed
+> **Measured 2026-12-10, on the teams of `96c2c058`** (before Gemini's `0c9a7be3` changed Kestrel's sets again)
+> (`tools/harness/run_winrates.rb`; `PRISM_TIMED=1` runs the same fights on the old timed
 > tour of all eighteen; player wins of 30, three starters x 10 seeds; typical team / prepared team):
 >
 > | Fight | Standard, timed tour | Standard, knockouts (now) | Hard, timed tour | Hard, knockouts (now) |

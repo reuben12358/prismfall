@@ -131,15 +131,88 @@ events:
       - 'Sable: One little nail. Pull it. Let them listen.'
       - choices: [Take it., No.]
         branches:
-        - - '...It''s a Splitter. It''ll Shatter the Plate. Take it?'
+        - - {script: 'pf_warn("It is a Splitter. It will Shatter the Plate, and everything the Plate holds up.")'}
+          - Take it?
           - choices: [Take it., No.]
             branches:
-            - - {script: pfm_fade_out(30)}
+            - - {script: 'pbSEPlay("GUI storage pick up", 80, 80) rescue nil'}
+              - 'Sable: Good. Up the gallery stair, sweetling. I''ll be somewhere else.'
+              - move:
+                  who: Sable (shafts)
+                  route:
+                  - through_on
+                  - right
+                  - right
+                  - right
+                  - {opacity: 128}
+                  - right
+                  - {opacity: 0}
+                  wait: true
+              - move:
+                  who: player
+                  route:
+                  - through_on
+                  - {speed: 3}
+                  - up
+                  - up
+                  - {opacity: 170}
+                  - up
+                  - {opacity: 80}
+                  - up
+                  - {opacity: 0}
+                  wait: true
               - {wait: 30}
-              - {script: 'pbSEPlay("Glass Shatter Burst", 90, 70)
+              - {script: 'pfm_cast({ "Teo (shafts)" => ["TEO", $game_player.x, $game_player.y + 7, 8] })'}
+              - move:
+                  who: Teo (shafts)
+                  route:
+                  - through_on
+                  - {speed: 5}
+                  - up
+                  - up
+                  - up
+                  - up
+                  - wait 8
+                  - jump: [0, 0]
+                  wait: true
+              - 'Teo: \PN? That''s the Wardens'' stair. \PN!'
+              - {wait: 40}
+              - {script: 'pbSEPlay("Mining ping", 90, 150) rescue nil'}
+              - {wait: 24}
+              - {script: 'pbSEPlay("Mining ping", 90, 170) rescue nil'}
+              - {wait: 30}
+              - {script: 'pbSEPlay("Glass Shatter Burst", 100, 70)
 
-                  pfm_flash(255, 255, 255, 30, 255)'}
-              - {wait: 60}
+                  pfm_flash(255, 255, 255, 20, 255)'}
+              - {wait: 20}
+              - {script: 'pbSEPlay("Anim/Earth4", 100, 60)
+
+                  pfm_shake(7, 14, 50)'}
+              - move:
+                  who: Ore cart 1
+                  route:
+                  - jump: [0, 0]
+                  wait: false
+              - move:
+                  who: Ore cart 2
+                  route:
+                  - jump: [0, 0]
+                  wait: false
+              - move:
+                  who: Teo (shafts)
+                  route:
+                  - turn_up
+                  - jump: [0, 0]
+                  - wait 6
+                  - jump: [0, 0]
+                  wait: true
+              - {script: '3.times { pbSEPlay("Rock Smash", 90, 70); pfm_shake(6, 16, 10); pbWait(0.35) }'}
+              - {script: 'pfm_tone(-120, -120, -110, 0, 30)'}
+              - {wait: 30}
+              - 'Teo: The gallery—'
+              - {script: pfm_fade_out(20)}
+              - {wait: 30}
+              - {script: $game_player.opacity = 255; $game_player.through = false}
               - {script: 'Prismfall.game_over(:GO_PULL_THE_NAIL)'}
             - []
             cancel: 0

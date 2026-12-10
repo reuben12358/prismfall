@@ -873,7 +873,8 @@ events:
               - turn_down
               wait: true
           - {script: 'pfm_flash(255, 120, 170, 16, 200)'}
-        - - '...They''re the heroes of the story. Stand with them?'
+        - - {script: 'pf_warn("Everything anyone knows about the Loyal Three, they learned from a pageant.")'}
+          - Stand with them?
           - choices: [Stand with them., No.]
             branches:
             - - move:
@@ -881,13 +882,51 @@ events:
                   route: [left]
                   wait: true
               - {wait: 20}
-              - {script: 'pbSEPlay("Anim/HealBell", 50, 60)
-
-                  pfm_tone(80, 20, 20, 0, 60)'}
-              - {wait: 60}
-              - {script: 'pbSEPlay("Crowd gasp", 80, 130)'}
+              - 'Juno: \PN, no— LOOK at her! She''s the one who''s frightened!'
               - {script: 'Pokemon.play_cry(:OGERPON) rescue nil'}
+              - {script: 'setBattleRule("canLose")
+
+                  setBattleRule("disablePokeBalls")
+
+                  WildBattle.start(:OGERPON, 50)'}
+              - move:
+                  who: Okidogi (Sweetrot Collar)
+                  route:
+                  - jump: [0, 0]
+                  wait: false
+              - move:
+                  who: Munkidori (Sweetrot Collar)
+                  route:
+                  - jump: [0, 0]
+                  wait: false
+              - move:
+                  who: Fezandipiti (Sweetrot Collar)
+                  route:
+                  - jump: [0, 0]
+                  wait: false
+              - {wait: 20}
+              - {script: 'Pokemon.play_cry(:OKIDOGI, 0, 90, 90) rescue nil'}
+              - {wait: 16}
+              - {script: 'Pokemon.play_cry(:FEZANDIPITI, 0, 90, 110) rescue nil'}
+              - {wait: 16}
+              - {script: 'pbSEPlay("Anim/HealBell", 60, 60) rescue nil'}
+              - {script: 'pfm_tone(80, 20, 60, 0, 50)'}
               - {wait: 40}
+              - move:
+                  who: player
+                  route:
+                  - dir_fix_on
+                  - jump: [0, 0]
+                  - wait 6
+                  - jump: [0, 0]
+                  - dir_fix_off
+                  wait: true
+              - {script: 'pbSEPlay("Crowd gasp", 80, 130)'}
+              - 'Juno: \PN! Let go of them! LET GO—'
+              - {script: 'pfm_tone(120, -40, 140, 0, 40)'}
+              - {wait: 50}
+              - {script: pfm_fade_out(30)}
+              - {wait: 30}
               - {script: 'Prismfall.game_over(:GO_LOYAL)'}
             - - {script: 'pf_choose(:ch10_ogre, :hesitate)'}
               - move:
