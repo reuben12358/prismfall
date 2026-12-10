@@ -62,15 +62,15 @@ SE: Yamper lets out a tiny, stubborn bark and nudges Dex's glass ankle with its 
 ```
 **DEX & YAMPER** (inspect inside the Bleed Veil; the PC steps across untouched)
 ```
-(You step cleanly through the shimmering Veil. Yamper lifts its ears and sniffs your hand, tail giving one slow wag before curling straight back against Dex's shoes.)
-(You rest your palm gently on Dex's crystallized shoulder.)
+[You step cleanly through the shimmering Veil, your foreign Starter padding quietly at your heel. Yamper lifts its ears, recognizes your Starter from Shatter night, and trots two steps forward to touch noses with a soft, grateful tail-wag—before curling straight back against Dex's frozen shoes.]
+[You rest your palm gently on Dex's crystallized shoulder.]
 SE: a single low, colorless chime — vibrating right beneath your sternum.
-(For three heartbeats, the cold glass turns faintly warm beneath your fingers.)
-(Like a windowpane with morning sunlight pressing from the other side.)
+[For three heartbeats, the cold glass turns faintly warm beneath your fingers.]
+[Like a windowpane with morning sunlight pressing from the other side.]
 WAIT 60.
-(You step back. The warmth fades. Dex hasn't moved — yet Yamper presses closer to his shoe, as if it felt the heat too.)
-[name: Marlo] (lighting a jar-candle at the curb) You walked right in again.
-[name: Marlo] If he can hear anything in there... tell him his mum kept his jacket warm.
+[You step back. The warmth fades. Dex hasn't moved — yet Yamper presses closer to his shoe, as if it felt the heat too.]
+[name: Marlo] [lighting a jar-candle at the curb] You walked right in again—and that little partner of yours didn't even blink.
+[name: Marlo] If he can hear anything in there... tell him his mum kept his jacket warm, and Mira's still got his spare bottle caps.
 ```
 *(Homecoming waking seed! Also hooks sidequests **`ZE_LOWLIGHT_LAMPS`** [Marlo's shrine lanterns] and **`SQ_DEX_AWNING`** [building a rainproof awning with Lowlight carpenters over Dex's memorial & Yamper]!)*
 ```
@@ -80,39 +80,39 @@ V126 = 1.
 ## Map 181 — Lowlight Noodle Counter (Safe House): **"Off Camera"** & Rook's Confession (`V126 == 1 → 2`)
 *(Warm character comedy BEFORE the Sluiceworks crisis and Kroll's raid — `15_COMEDY.md` Ch6!)*
 ```
-(A shuttered corner café lit by two battery lanterns. Tamsin sets a plate of buttered toast in front of Rook. His cracked Rotom-drone lies dark on the table beside an unopened Poké Ball.)
-[portrait: ROOK, sad] I'm off-camera. I haven't eaten off-camera since I was fourteen.
-[portrait: ROOK, panic] [emote: sweat] What's the angle? Do I just... chew? No "first bite reaction"?
+[A shuttered corner café lit by two battery lanterns. Tamsin sets a plate of buttered toast in front of Rook. His cracked Rotom-drone lies dark on the table beside an unopened Poké Ball.]
+[portrait: ROOK, sad] Okay, hold on—I'm off-camera. Like, completely off-camera. I haven't eaten a meal without a blinking tally-light since I was fourteen.
+[portrait: ROOK, panic] [emote: sweat] What's the angle?! Do I just... chew? No "first bite reaction"? No "hit the chime if you like sourdough"?
 > Just eat the toast.
-  [portrait: ROOK, neutral] *(takes one cautious bite)* ...
-  [portrait: ROOK, happy] Okay, nine out of ten, golden crust, subtle butter— I'm doing it again.
+  [portrait: ROOK, neutral] [takes one cautious bite] ...
+  [portrait: ROOK, happy] Okay, nine out of ten, golden crust, subtle butter, crunch holds up—wait, stop, I'm doing the cadence again!
 > Rate it out of ten.
-  [portrait: ROOK, deadpan] Do NOT enable me. I'm in recovery.
-  [portrait: ROOK, neutral] *(takes a bite)* ...Eight-point-five. Needs jam.
+  [portrait: ROOK, deadpan] Do NOT enable me, \PN. I'm in active recovery from ten million subscribers.
+  [portrait: ROOK, neutral] [takes a bite] ...Eight-point-five. Needs bramble jam. Don't clip that.
 > ...
-  [portrait: ROOK, panic] Why is your silence louder than a million chat comments?!
-[portrait: TAMSIN, deadpan] It IS good toast, though. Eat it before it gets cold.
-(Rook sets the crust down. The joke drains out of his shoulders.)
-[portrait: ROOK, sad] Look. You guys shouldn't be wasting time on my Gym.
-[name: Rook] You want the truth? I never even held the Zap Plate.
-[portrait: JUNO, shocked] [emote: exclaim] Wait — what?! You're the Electric Warden!
-[portrait: ROOK, sad] On paper. Five years ago my parents' shop went under after the Lattice rates spiked.
-[name: Rook] Voss's people cleared our debt in one afternoon.
-[name: Rook] All I had to do was wear the visor, smile for the feed, and let Spire "store" the Plate.
-[portrait: TAMSIN, angry] That's why your Gym's cradle was cold during the Gala.
+  [portrait: ROOK, panic] Why is your silence somehow louder than forty thousand angry chat comments?!
+[portrait: TAMSIN, deadpan] It IS good toast, though. Eat it before it goes cold—and stop tapping your foot like a metronome.
+[Rook sets the crust down slowly. The bright fast-talk drains out of his shoulders all at once.]
+[portrait: ROOK, sad] Look. You guys shouldn't be burning daylight waiting on my Gym.
+[name: Rook] You heard Larch on that balcony. I never even held the Zap Plate.
+[portrait: JUNO, shocked] [emote: exclaim] Wait—for real?! You're the Electric Warden of Zenith!
+[portrait: ROOK, sad] On paper. Five years back my parents' appliance repair shop on fourth tier went under the month Lattice rates doubled.
+[name: Rook] Voss's legal office cleared every debt in one afternoon—didn't even raise their voices.
+[name: Rook] All I had to do was strap on the visor, yell "Stay charged!" for the feed, and let Spire "store" the Zap Plate under lock.
+[portrait: TAMSIN, angry] That's why your Gym cradle felt stone-cold on Gala night. They bought your grin and chained your city's power behind glass.
 [portrait: ROOK, sad] Yeah. A cardboard Warden for a neon city.
-(He taps the scuffed Poké Ball beside his dark drone.)
-[name: Rook] And Rotom... Rotom's plasma body took the Zap-Plate spike straight through the lens.
-[name: Rook] It hasn't come out of its ball since the vault blew. Won't even touch a toaster.
-[name: Rook] What kind of Electric Warden can't even get his own partner to look at him?
-[portrait: JUNO, neutral] Professor Larch sent a Gale Post note this morning. Look.
-(Juno unfolds a hasty oil-stained diagram stamped VOLTAIC SLUICEWORKS — SUB-LEVEL 2.)
-[name: Juno] The Shatter overload tripped the old hydro-grid beneath Lowlight.
-[name: Juno] A nest of wild Ampharos and Magnemite is trapped down there, panicking in the static.
-[name: Juno] If they blow the backup breakers, the last half of Lowlight loses heat tonight.
-[portrait: TAMSIN, neutral] Come on, Rook. Leave the visor on the table.
-[name: Tamsin] Nobody's filming. Just help them.
-[portrait: ROOK, neutral] ...Yeah. Okay. No visor.
+[He taps the scuffed Poké Ball resting beside his dark chrome drone.]
+[name: Rook] And Rotom... Rotom's plasma body took that Zap-Plate arc straight through the lens trying to shield my face.
+[name: Rook] Won't come out of its ball since the vault blew. Won't even buzz near a toaster.
+[name: Rook] What kind of Electric Warden breaks his own partner for a livestream?
+[portrait: JUNO, neutral] Wait—look, Professor Larch sent a Gale Post note this morning! Her handwriting's crooked so you know she ran!
+[Juno unfolds a hasty oil-stained diagram stamped VOLTAIC SLUICEWORKS — SUB-LEVEL 2.]
+[name: Juno] The Shatter overload tripped the old hydro-grid right under Lowlight.
+[name: Juno] A whole nest of wild Ampharos and Magnemite is trapped down there, panicking in live runoff static.
+[name: Juno] If they blow the backup breakers, the last warm tenements in Lowlight go freezing dark tonight.
+[portrait: TAMSIN, neutral] Stand up, Calder. Leave the holo-visor right here on the table.
+[name: Tamsin] Nobody's filming, nobody's rating your posture. Just go help them.
+[portrait: ROOK, neutral] ...Yeah. Okay. No visor. No intro. Let's move.
 PARTY JOIN: ROOK accompanies PC + JUNO + TAMSIN to the Voltaic Sluiceworks!
 V126 = 2.
 QUEST LOG: "Static in the Dark" — Descend into the Voltaic Sluiceworks (584/585) with Rook, Juno, and Tamsin to calm the grid nest.

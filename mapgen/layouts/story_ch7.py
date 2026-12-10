@@ -46,7 +46,8 @@ import yaml
 TAG = 'ch7'
 STEP = 'CH7_STEP'
 SWEET = '@@SWEETROT_TAKEN'
-SE.NAMES.update({'CORVIN': 'Corvin', 'WENLOW': 'Wenlow', 'SABLE': 'Sable', 'GUTTER': 'Mother Gutter', 'JUNO': 'Juno'})
+SE.NAMES.update({'CORVIN': 'Corvin', 'WENLOW': 'Wenlow', 'SABLE': 'Sable', 'GUTTER': 'Mother Gutter', 'JUNO': 'Juno',
+                 'VOSS': 'Voss', 'ROOK': 'Rook'})
 FILES = {220: '220_mirefen.yaml', 223: '223_corvin_infirmary.yaml', 230: '230_mirefen_gym.yaml', 233: '233_mirefen_gym_233.yaml'}
 NIGHT = 'pfm_tone(-56, -46, -8, 50, %d)'           # night over the blue-glowing marsh
 DARK = 'pfm_tone(-96, -92, -50, 100, %d)'           # the Infirmary's lamps out
@@ -793,6 +794,74 @@ def spec_of(mid):
     return next(d for d in yaml.safe_load_all(open(os.path.join(SL.HERE, 'specs', FILES[mid]))) if d and d.get('id') == mid)
 
 
+# ============================================================================================ 204 Voss's Duneholt Oasis Tea (Ch7 Reboot)
+VOSS_OASIS_TEA = [
+    S('pfm_tone(24, 10, -14, 0, 24)'), {'wait': 16},
+    MV('Voss (Oasis Tea)', ['face_player']),
+    MV('Rook (Oasis Tea)', show('ROOK', 6) + ['through_on', 'turn_right']),
+    S('pfm_face("Rook (Oasis Tea)", "Voss (Oasis Tea)")'),
+    P('ROOK', 'shocked', "Voss?! Where are your guards?!", 'exclaim', 'Rook (Oasis Tea)'),
+    P('VOSS', 'happy', "Sent them back to the railhead two hours ago, Rook. Sit down. Nobody is arresting anyone over mint tea.", '', 'Voss (Oasis Tea)'),
+    N('Voss', "And take that hood down before you melt in Ossarian heat. You've got desert dust in your hair anyway."),
+    S('pbSEPlay("Anim/Water1", 55, 125)'), {'wait': 18},
+    S('pbSEPlay("GUI storage put down", 60, 105)'), {'wait': 12},
+    P('ROOK', 'angry', "I'm not drinking your tea, Chairman. I just watched your collared drill rigs blow scalding steam at kids down there!", '', 'Rook (Oasis Tea)'),
+    P('VOSS', 'sad', "...I heard. The field foreman exceeded the bore schedule by six hours. He's already been relieved of his commission.", '', 'Voss (Oasis Tea)'),
+    N('Voss', "How is your father's knee, Rook? Still acting up whenever Zenith's fog drops down to fourth tier?"),
+    {'wait': 22},
+    P('ROOK', 'shocked', "...What? How do you even—", '', 'Rook (Oasis Tea)'),
+    P('VOSS', 'neutral', "Calder & Sons Appliances, corner of Fourth and Brass. Your mother kept a dented copper coffee pot behind the counter that whistled flat on B-minor.", '', 'Voss (Oasis Tea)'),
+    N('Voss', "She fixed my linesman's soldering iron for free in AF 291 when I couldn't pay rent. I didn't buy your family's debt because I wanted a billboard, Rook."),
+    P('VOSS', 'sad', "I bought it because your father shouldn't have lost his shop to a rate spike I failed to smooth out in time.", '', 'Voss (Oasis Tea)'),
+    P('ROOK', 'sad', "...Don't. Don't stand there talking like a neighbor when Dex is standing frozen in glass under your Spire.", '', 'Rook (Oasis Tea)'),
+    S('pbSEPlay("GUI storage put down", 55, 90)'), {'wait': 18},
+    P('VOSS', 'sad', "Twelve citizens in Lowlight. I memorized all twelve names before sunrise.", '', 'Voss (Oasis Tea)'),
+    N('Voss', "Now let me show you a different list, \\PN—since Imelda always prefers starting in the middle of the story."),
+    S('pbSEPlay("GUI trainer card open", 75, 95)'), {'wait': 16},
+    "ISENMAR REGIONAL MORTALITY REGISTER — RIMEHOLT HARBOUR & NET ROW, AF 286–295.",
+    P('VOSS', 'neutral', "Read column three. Before Meridian built Rimeholt's geothermal heating Lattice: four hundred and twelve elders and infants lost to February frost in a single bad winter.", '', 'Voss (Oasis Tea)'),
+    N('Voss', "Now turn the page to AF 295—the first winter our coils held forty degrees across Lake Rime. Eleven."),
+    P('ROOK', 'shocked', "...Four hundred down to eleven...?", '', 'Rook (Oasis Tea)'),
+    P('VOSS', 'neutral', "A forest burns deadwood to feed its saplings, \\PN. A river cuts granite to reach the sea.", '', 'Voss (Oasis Tea)'),
+    N('Voss', "Nothing that keeps millions of people alive runs at zero friction. Every turbine wears its bearings; every fire spends its timber."),
+    P('VOSS', 'sad', "Imelda told you what the Lattice costs.", '', 'Voss (Oasis Tea)'),
+    N('Voss', "Did she tell you what turning it off costs?"),
+    {'wait': 26},
+    CH(["Saving Rimeholt doesn't justify chaining Pokémon or freezing Lowlight.",
+        "Then why hide the Bleed? Why lie to the people paying the price?",
+        "Say nothing—keep staring at the ledger numbers."], [
+        [S('pf_bond_add(:VOSS, 1)'),
+         P('VOSS', 'neutral', "Good. Hold onto that anger—it means you aren't numb yet.", '', 'Voss (Oasis Tea)'),
+         N('Voss', "Just ask yourself how many mothers in Rimeholt would trade their baby's crib for cleaner ethics.")],
+        [S('pf_bond_add(:VOSS, 2)'),
+         P('VOSS', 'sad', "...Because panic shuts the turbines before the replacement is finished.", '', 'Voss (Oasis Tea)'),
+         N('Voss', "One more autumn, \\PN. Once the engine finishes, nobody freezes AND nobody turns to glass.")],
+        [S('pf_bond_add(:VOSS, 1)'),
+         P('VOSS', 'neutral', "Take your time with those figures. Most people look away after line four.", '', 'Voss (Oasis Tea)')]], cancel=3),
+    S('pbSEPlay("GUI storage put down", 60, 85)'), {'wait': 16},
+    P('VOSS', 'happy', "Keep the tea—mint settles desert dust. And tell your parents hello when you're ready to call home, Rook.", '', 'Voss (Oasis Tea)'),
+    N('Voss', "Good luck against Sahar, \\PN. She doesn't forgive sloppy footwork."),
+    MV('Voss (Oasis Tea)', ['through_on', 'down', 'down', 'right', 'right', 'right', {'opacity': 0}]),
+    {'wait': 40},
+    S('pfm_face("Rook (Oasis Tea)", :player)'),
+    P('ROOK', 'sad', "...I hate him. Tell me I still get to hate him.", '', 'Rook (Oasis Tea)'),
+    N('Rook', "Because... stars, \\PN. Those Rimeholt numbers had Accord seals stamped on every single page."),
+    N('Rook', "What if he's half-right?!"),
+    MV('Rook (Oasis Tea)', ['through_on', 'left', 'down', {'opacity': 0}]),
+    S('pfm_tone(0, 0, 0, 0, 24)\npfm_set(:ch7_voss_oasis_tea, true)'),
+    {'selfswitch': ['A', True]}]
+
+
+def events_204():
+    return [
+        at(ev('Voss (Oasis Tea)',
+              page([], through=True),
+              page(VOSS_OASIS_TEA, 'VOSS', 'down', cond={'var': ['CH6_STEP', 4]}),
+              page([], cond={'self': 'A'}, through=True),
+              page([], cond={'var': ['STORY_CHAPTER', 8]}, through=True)), 24, 14),
+        walk_on('Rook (Oasis Tea)', 23, 15)]
+
+
 def main():
     print('map 220: %d events' % SL.patch(FILES[220], 220, events_220() + events_220_road(), None, TAG))
     for name, pages in pages_220(spec_of(220)).items():
@@ -809,6 +878,7 @@ def main():
     after = {k: v for k, v in after.items() if k != 'story'}
     print('map 233: Corvin (%d)' % SL.set_pages(FILES[233], 233, CORVIN_ARENA, [page(G6_FIGHT, 'CORVIN', 'down'), after], TAG))
     road_main()
+    print('map 204: %d events (Voss Oasis Tea)' % SL.patch('204_duneholt_aquifer_quarter.yaml', 204, events_204(), None, 'ch7_voss_tea'))
 
 
 if __name__ == '__main__':

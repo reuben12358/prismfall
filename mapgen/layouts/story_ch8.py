@@ -34,7 +34,8 @@ import storylayer as SL
 
 TAG = 'ch8'
 STEP = 'CH8_STEP'
-SE.NAMES.update({'BRANN': 'Brann', 'SIGRUN': 'Sigrun', 'LARCH': 'Larch'})
+SE.NAMES.update({'BRANN': 'Brann', 'SIGRUN': 'Sigrun', 'LARCH': 'Larch',
+                 'WENLOW': 'Wenlow', 'ROOK': 'Rook', 'JUNO': 'Juno'})
 HASKAR, GUARD_M, GUARD_F = 'trainer_ASHKAAR_OFFICER', 'trainer_ASHKAAR_SOLDIER_M', 'trainer_ASHKAAR_SOLDIER_F'
 
 
@@ -731,6 +732,67 @@ def road_main():
                                                       None, TAG))
 
 
+# ============================================================================================ 220 Four-Friend Noodle Supper & Rotom's Polaroid (Ch8 Reboot)
+NOODLE_SUPPER = [
+    MV('Four-Friend Noodle Supper', ['face_player']),
+    MV('Juno (noodle supper)', show('JUNO', 8) + ['through_on', 'turn_up'], wait=False),
+    MV('Rook (noodle supper)', show('ROOK', 8) + ['through_on', 'turn_up']),
+    S('pfm_tone(-18, -14, 14, 16, 20)'), {'wait': 14},
+    N('Noodle-Cart Cook', "Hoodie boy: three-point-five out of ten. You blow on broth like a Zenith tourist."),
+    P('ROOK', 'panic', "Hey! It's boiling! Wait—no, I'm not rating your broth back, I'm in recovery!", 'sweat', 'Rook (noodle supper)'),
+    N('Noodle-Cart Cook', "Apprentice kid: five out of ten. Dropped a chopstick in the marsh, grabbed a spare, didn't stop grinning. Better than Doctor Mott's two."),
+    P('WENLOW', 'happy', "Five out of ten! Hear that, Chansey?! We're practically local celebrities!", '', 'Four-Friend Noodle Supper'),
+    S('Pokemon.play_cry(:CHANSEY) rescue nil'),
+    MV('Chansey (noodle supper)', [{'jump': [0, 0]}]),
+    P('JUNO', 'happy', "Look at your Happiny all grown up into a Chansey, Wenlow! She's already half a head taller than Sweetpea!", '', 'Juno (noodle supper)'),
+    P('WENLOW', 'blush', "Evolved right after our first week in the Quiet Ward! Whenever a kid's scared of the glass lamps, she hums and hands 'em a warm egg—never drops a single one, unlike me!", '', 'Four-Friend Noodle Supper'),
+    {'wait': 24},
+    P('JUNO', 'sad', "...Hey. Can I ask something weird? Suppose one day... all eighteen Plates just stopped pulling so hard.", '', 'Juno (noodle supper)'),
+    N('Juno', "No Bleed. No Fixing. No Wardens having to carry whole cities on their backs. What would you guys actually do?"),
+    P('JUNO', 'happy', "Me? I'd plant an orchard where leaves actually turn orange in October and fall off the branches. And I'd make Aunt Elin show me how to bake plum cake properly.", '', 'Juno (noodle supper)'),
+    P('ROOK', 'neutral', "...Huh. Nobody's ever asked me what happens after the stream ends.", '', 'Rook (noodle supper)'),
+    P('ROOK', 'blush', "Probably reopen my folks' old appliance shop on fourth tier. Fix kettles and radios by hand. Maybe... hang some decent curtains—if I know a weaver who stops yelling at me about my socks.", '', 'Rook (noodle supper)'),
+    P('JUNO', 'smug', "Oh, Tamsin would charge you double AND fix your posture! What about you, Wenlow?", '', 'Juno (noodle supper)'),
+    P('WENLOW', 'happy', "Easy! A sunny clinic right by a real beach—like Ebbmouth without the stuttering river!", '', 'Four-Friend Noodle Supper'),
+    N('Wenlow', "Wide open windows, zero leaks in the ceiling, sand tracked all across the doormat—and locking Dr. Mott's clinic door so we force him to actually take Sundays off!"),
+    N('Wenlow', "You'd come visit too, right, \\PN? We'll keep four chairs on the porch!"),
+    MV('Rotom (noodle supper)', show('Followers/ROTOM', 2) + ['through_on', 'step_anime_on', {'jump': [0, 0]}]),
+    S('Pokemon.play_cry(:ROTOM) rescue nil'), {'wait': 12},
+    S('pfm_flash(255, 225, 160, 8, 180)\npbSEPlay("GUI trainer card open", 85, 125)'), {'wait': 18},
+    P('ROOK', 'shocked', "Whoa—hey, Rotom! Strictly off-air, buddy, I told you—", 'sweat', 'Rook (noodle supper)'),
+    {'wait': 16},
+    P('ROOK', 'happy', "...Actually? Hang on. That came out kinda great.", '', 'Rook (noodle supper)'),
+    P('JUNO', 'happy', "Look at Wenlow's noodles halfway up his nose! Can I—no, wait, Wenlow, YOU keep it!", '', 'Juno (noodle supper)'),
+    S('pbSEPlay("GUI storage pick up", 70, 105)'), {'wait': 10},
+    S('pbSEPlay("GUI storage put down", 70, 95)'), {'wait': 12},
+    P('WENLOW', 'happy', "Right under the bandages so the marsh damp can't touch it!", '', 'Four-Friend Noodle Supper'),
+    N('Wenlow', "For when the clinic gets too dark. Thanks, guys—best supper I've had all year!"),
+    MV('Juno (noodle supper)', [{'opacity': 0}], wait=False),
+    MV('Rook (noodle supper)', [{'opacity': 0}], wait=False),
+    MV('Rotom (noodle supper)', [{'opacity': 0}]),
+    S('pfm_tone(0, 0, 0, 0, 20)\npfm_set(:ch8_polaroid_taken, true)\npf_bond_add(:JUNO, 1)\npbSetSelfSwitch(%EV[Chansey (noodle supper)]%, "A", true)'),
+    {'selfswitch': ['A', True]}]
+
+
+def events_220_supper():
+    return [
+        at(ev('Four-Friend Noodle Supper',
+              page([], through=True),
+              page(NOODLE_SUPPER, 'WENLOW', 'up', cond={'var': ['CH7_STEP', 2]}),
+              page([], cond={'self': 'A'}, through=True),
+              page([], cond={'var': ['CH7_STEP', 6]}, through=True)), 14, 27),
+        at(ev('Chansey (noodle supper)',
+              page([], through=True),
+              page([S('Pokemon.play_cry(:CHANSEY) rescue nil'),
+                    "Chansey hums warmly, nudging a spare pair of chopsticks toward Wenlow's crate."],
+                   'Followers/CHANSEY', 'up', cond={'var': ['CH7_STEP', 2]}, step=True),
+              page([], cond={'self': 'A'}, through=True),
+              page([], cond={'var': ['CH7_STEP', 6]}, through=True)), 15, 27),
+        walk_on('Juno (noodle supper)', 14, 28),
+        walk_on('Rook (noodle supper)', 15, 28),
+        walk_on('Rotom (noodle supper)', 14, 26)]
+
+
 def main():
     import yaml
     spec244 = next(d for d in yaml.safe_load_all(open(os.path.join(SL.HERE, 'specs', '244_hearthguild_hall.yaml'))) if d and d.get('id') == 244)
@@ -755,6 +817,7 @@ def main():
     for mid, mapping in STAGE.items():
         print('map %d: stage directions %s' % (mid, sorted(SL.replace_lines(files[mid], mid, mapping, TAG).values())))
     road_main()
+    print('map 220: %d events (Four-Friend Noodle Supper & Polaroid)' % SL.patch('220_mirefen.yaml', 220, events_220_supper(), None, 'ch8_noodle_supper'))
 
 
 if __name__ == '__main__':

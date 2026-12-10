@@ -39,24 +39,28 @@ Same as `20_SCRIPT_CH0-2.md`: `[portrait: NAME, expr]` on first line and express
 
 ---
 
-## Map 561 — Gullcry Cliffs & Ebbmouth Causeway (Rival Battle `K2` · Full 6-Mon!)
+## Map 561 — Gullcry Cliffs & Ebbmouth Causeway (Hesper's Gift, `K2` Full 6-Mon & Ines Memory #3!)
 
-### EV "K2 — Kestrel & The Recoiling Sash" (Autorun on the misty causeway)
+### EV "K2 — Hesper's Gift, The Recoiling Sash & Ines Memory #3" (Autorun on the misty causeway)
 ```
-(Sea-fog curls over basalt causeway stones leading down toward Ebbmouth Harbor. Ahead stands Kestrel Vane, coat whipping in the salt gale, three paces from a cliff cairn.)
+[Sea-fog curls over basalt causeway stones leading down toward Ebbmouth Harbor. Ahead beside a waiting salt-cart stands white-haired HESPER VANE in a salt-stiff lighthouse coat, pressing an antique iron-latched Poké Ball into Kestrel's gloved palm.]
+[name: Hesper Vane] She bred that blade from her own Aegislash the autumn before Crownhaven, Kestrel.
+[name: Hesper Vane] Don't treat it like a club. That line judges the hand that lifts it.
+[portrait: KESTREL, angry] I don't need a lecture on my own mother, Gran. I just need enough strength to reach the truth.
+[Hesper sees you, Juno, and Tamsin climbing off the mist-road. Her weather-carved jaw tightens instantly.]
 [portrait: KESTREL, angry] Slow as ever, Team Compost. And now you're collecting Wardens?
-[portrait: TAMSIN, deadpan] Hello to you too. You forgot to hem your coat sleeves, by the way.
-[portrait: KESTREL, angry] Stay out of my way. Hollow runners crossed this causeway last night—I'm tracking their leader.
-[portrait: JUNO, sad] Kestrel, wait—you're still chasing the Mourner from Saltmere?!
-(Kestrel snaps a dark antique Poké Ball off his belt—a pale, steel-bladed HONEDGE floats free, its trailing blue cloth sash rippling in the sea wind.)
-[portrait: KESTREL, neutral] Grandmother finally gave me one of my mother's line. Born from Morwen's own Aegislash.
-(Pokédex Note: Honedge wraps its blue cloth around unworthy wrists and drains their spirit—testing whether a hand is worthy to lead.)
-[portrait: KESTREL, angry] Honedge—front and center! Slash!
-(As Kestrel reaches sharply for its hilt in anger, Honedge's blue sash VISIBLY FLINCHES BACKWARD away from his fingers with a brittle metallic chime!)
+[portrait: TAMSIN, deadpan] Hello to you too. You still haven't hemmed your coat sleeves, and you're going to trip on a stair one day.
+[portrait: KESTREL, angry] Stay out of my lane. Hollow runners crossed this causeway last night—I'm tracking their leader.
+[portrait: JUNO, sad] Kestrel, wait—are you seriously still chasing the Mourner from Saltmere?!
+[Kestrel snaps Hesper's antique Poké Ball open—a pale, steel-bladed HONEDGE floats free into the salt gale, its trailing blue cloth sash rippling like a live ribbon.]
+[portrait: KESTREL, neutral] Grandmother finally gave me one of my mother's line. Born straight from Morwen's own Aegislash.
+[Pokédex Note: Honedge wraps its blue cloth around unworthy wrists and drains their spirit—testing whether a hand is worthy to lead.]
+[portrait: KESTREL, angry] Honedge—front and center! Cut them!
+[As Kestrel reaches sharply for its hilt in anger, Honedge's blue sash tests his grip—hesitates—and VISIBLY FLINCHES BACKWARD away from his fingers with a brittle metallic chime!]
 SE: steel_recoil_chime
 [portrait: KESTREL, shocked] ...What? Don't pull back—I'm your trainer!
-[portrait: JUNO, sad] Kestrel... it's scared of how angry you are.
-[portrait: KESTREL, angry] Shut up, Hale! You don't know anything about her!
+[portrait: JUNO, sad] Kestrel... it's flinching from how angry your hands are.
+[portrait: KESTREL, angry] Shut up, Hale! You don't know a single thing about her!
 [name: Kestrel] Step up, \PN! Six against six—let's see if those three seals mean anything!
 
 BATTLE: RIVAL_KESTREL (K2 — Full 6-Mon) | Field: :MOUNTAIN | Singles | Lv 36–39
@@ -67,41 +71,52 @@ BATTLE: RIVAL_KESTREL (K2 — Full 6-Mon) | Field: :MOUNTAIN | Singles | Lv 36�
   5. Counter-Starter Mid-Evo (Lv 38) — Signature STAB set + Coverage
   6. ACE: Honedge (Lv 39, No Guard) — Shadow Sneak, Iron Head, Sacred Sword, Swords Dance
 
-(Mid-battle, when Kestrel barks an overly harsh command, Honedge hesitates a split-second before striking—its sash trembling away from his wrist.)
+[Mid-battle, when Kestrel barks an overly harsh command, Honedge's sash tests his wrist again and trembles back half an inch before striking.]
 
-(After Battle:)
-(Kestrel recalls Honedge silently, staring at the closed sphere for one heavy second. His knuckles are white.)
+[After Battle:]
+[Kestrel recalls Honedge silently, staring at the closed antique sphere for one heavy second. His knuckles are white.]
 [portrait: KESTREL, sad] ...Fine. Tell me I'm crazy, \PN.
-[name: Kestrel] That doubled voice on Saltmere's stage... you think there's any chance it was my mother?
+[name: Kestrel] That doubled voice on Saltmere's stage... you think there's any chance at all it was my mother?
 > "I hope you find real answers about her, Kestrel—whatever they are."
   pf_choose(:ch4_kestrel_mourner, :kind)
   pf_bond_add(:KESTREL, +2)
-  [portrait: KESTREL, sad] ...Tch. Careful talking like that. You're starting to sound like Hale.
+  [portrait: KESTREL, sad] ...Tch. Watch it talking like that. You're starting to sound like Hale.
 > "Don't chase a voice in a mask. It'll break you if it isn't her."
   pf_choose(:ch4_kestrel_mourner, :blunt)
   pf_bond_add(:KESTREL, +1)
-  [portrait: KESTREL, angry] Better broken knowing than living under a lie!
+  [portrait: KESTREL, angry] Better broken knowing than living under a neat Accord lie!
 > Say nothing.
   pf_choose(:ch4_kestrel_mourner, :silent)
   [portrait: KESTREL, deadpan] ...Yeah. Figures.
+
+[Kestrel stalks ahead toward Ebbmouth's gate. Before climbing back into the south-bound salt-cart, old HESPER VANE pauses beside you—her sharp eyes catching the tarnished silver Choir tuning-fork glinting at your strap.]
+[name: Hesper Vane] ...Still carrying Ines's silver fork, eh?
+[name: Hesper Vane] You've got no business in this fog, child. Your mother paid too dear to buy you out of it.
+[Her stern voice drops half an octave—rough, salty, and unexpectedly aching.]
+[name: Hesper Vane] Sent me one single smuggled letter from across the strait, back in AF 294.
+[name: Hesper Vane] Told me she'd stopped singing altogether—let her Choir voice go thin and rusty on purpose, wilting quiet in a fishing village so no Accord spy would ever glance twice at her kitchen door.
+[name: Hesper Vane] Wrote: "If I stay small enough, Hesper, maybe my child gets one ordinary summer by the water."
+[name: Hesper Vane] ...And here you are, marching straight back into the storm with her fork at your hip.
+[name: Hesper Vane] Keep clear of my grandson when the glass starts breaking. He's got enough ghosts without yours.
+[Hesper climbs onto the salt-cart and snaps the reins south into the sea-fog.]
 ```
 
 ### EV "Comedy Scene — He Followed You Here" (Ebbmouth Harbor Gate, moments later)
 ```
-(Descending off the causeway into Ebbmouth's bustling harbor market, Kestrel strides ahead pretending he doesn't know you.)
+[Descending off the causeway into Ebbmouth's bustling harbor market, Kestrel strides ahead pretending he doesn't know you.]
 [portrait: KESTREL, angry] Stay out of my way. I work alone.
-(A booming foghorn laugh rings out from behind a smoking fish-grill. Broad-shouldered Warden Marisol Reyes leans on the counter, sleeves rolled up over union tattoos.)
-[portrait: MARISOL, smug] That your friend, kid? The one who's been hiding behind my eel stall since noon?
+[A booming foghorn laugh rings out from behind a smoking fish-grill. Broad-shouldered Warden Marisol Reyes leans on the counter, sleeves rolled up over dock-union tattoos.]
+[portrait: MARISOL, smug] That your crew-mate, kid? The scowling one who's been lurking behind my eel stall since noon?
 [bubble: KESTREL, shocked, shock] I was conducting surveillance!
-[portrait: MARISOL, smug] You bought four eels.
+[portrait: MARISOL, smug] You bought four smoked eels. Paid in exact change, too.
 [portrait: KESTREL, blush] ...They're good eels.
-[portrait: MARISOL, happy] Tides take it, he's adorable. Does he bite?
+[portrait: MARISOL, happy] Tides take it, he's adorable. Tell me true, does he bite?
 > Yes.
   [bubble: KESTREL, angry, anger] I do NOT—
 > Only Juno.
   [portrait: KESTREL, panic] That was ONE TIME and she was HUGGING me!
-[portrait: JUNO, happy] You were cold!
-(Kestrel pulls his collar over his nose and stalks rapidly down toward the breakwater.)
+[portrait: JUNO, happy] You were shivering! And you still ate two of my mum's Pecha tarts!
+[Kestrel pulls his collar clear over his nose and stalks rapidly down toward the breakwater.]
 ```
 
 ---
@@ -128,25 +143,58 @@ SE: water_stall_groan
 
 ### EV "Wenlow's Early Act I Debut & Teo Reyes" (Map 167, Mill Quay Steps)
 ```
-(Down by the wet mooring steps, a lanky nineteen-year-old with Marisol's sharp jaw—Teo Reyes—is arguing furiously with a Meridian toll clerk. Beside him kneels a bright-eyed, clumsy seventeen-year-old boy with flour on his nose, clutching a dented tin box brimming with rolled gauze and Oran salve.)
+[Down by the wet mooring steps, a lanky nineteen-year-old with Marisol's sharp jaw—Teo Reyes—is arguing furiously with a Meridian toll clerk. Beside him kneels a bright-eyed, clumsy seventeen-year-old boy with flour on his nose, clutching a dented tin box brimming with rolled gauze and Oran salve.]
 [portrait: TEO, angry] Tell Voss his toll clerk can swim home! You stop our river again and we're pulling every sluice pin!
-[portrait: WENLOW, panic] [emote: sweat] Teo, wait—don't yell near the Wingull, I JUST got the splint on its wing!
-(The bruised Wingull flaps happily, knocking Wenlow's dented bandage tin across the cobbles—rolling straight to your boots!)
-[portrait: WENLOW, happy] Oh! Hey! Thanks for catching my kit! Careful, the lid sticks—I'm Wenlow!
-[name: Wenlow] Ignore Teo—he's got saltwater where his patience should be.
+[portrait: WENLOW, panic] [emote: sweat] Teo, wait—don't shout right next to the Wingull, I JUST got the willow splint knotted on its wing and if it sneezes the whole knot pops—!
+[The bruised Wingull flaps happily, knocking Wenlow's dented bandage tin—pf_wenlow_tin—clattering straight across the cobbles to your boots!]
+[portrait: WENLOW, happy] Oh! Hey! Thanks for catching my kit—watch your thumb, the lid sticks because I dropped it off the herring pier twice! I'm Wenlow!
+[name: Wenlow] Ignore Teo—he's got saltwater where his patience should be, and he skips breakfast when he's mad.
 [name: Wenlow] We grew up diving off these pilings together!
 [portrait: TEO, deadpan] I'm standing right here, Wen.
-[portrait: WENLOW, happy] See? Still alive and grouchy! Hey—are you \PN? You're the trainer who calmed Briarwick's hive!
-[portrait: TAMSIN, happy] You're patching up wild Pokémon all by yourself? That wrap is neat work.
-[portrait: WENLOW, blush] Aw, shucks—it's nothing yet! Next month I'm heading down to Nadir to apprentice under Dr. Corvin Mott!
-[name: Wenlow] Everyone says Mirefen's Quiet Ward is scary, and Dr. Mott's grumpy.
-[name: Wenlow] Somebody's gotta make him eat dinner, right?
+[portrait: WENLOW, happy] See? Still alive and grouchy! Hey—wait, are you \PN?! You're the trainer who calmed Briarwick's hive!
+[portrait: TAMSIN, happy] You're patching up wild Pokémon all by yourself? That figure-eight wrap on the Wingull's wing is actually neat work.
+[portrait: WENLOW, blush] Aw, shucks—it's nothing yet, I still tape my own fingers together half the time! Next month I'm taking the ferry down to Nadir to apprentice under Dr. Corvin Mott!
+[name: Wenlow] Everybody says Mirefen's Quiet Ward is gloomy, and Dr. Mott scares away every helper in a week.
+[name: Wenlow] Somebody's gotta make him sit down and eat actual dinner, right?
 [portrait: JUNO, happy] Oh, I already like him ten times more than Kestrel!
-[portrait: TEO, neutral] (glancing hard at your badge case, voice dropping) Don't get cozy on Mill Quay tonight, Accord kids.
+[portrait: TEO, neutral] [glancing hard at your badge case, voice dropping] Don't get cozy on Mill Quay tonight, Accord kids.
 [name: Teo] Tide's going to break sooner or later.
 MOVE: Teo ducks into the foggy net-lofts. Wenlow sighs fondly, tucking his dented bandage tin under his arm.
-[portrait: WENLOW, sad] He's just scared for Marisol and the millers...
-[name: Wenlow] Hey, promise you'll come visit me in Mirefen sometime, okay?
+```
+
+### EV "NEW — Wenlow & Happiny: The Tide-Flat Wailmer Rescue" (Playable 5-Minute Sequence · Map 167 Lower Tide-Flats)
+```
+[Before Wenlow can finish waving goodbye, the upstream Lattice whine spikes—and the River Ebb drops six feet in ten seconds! Wet basalt flats groan exposed to the dusk air.]
+SE: water_stall_groan
+SE: cry_wailmer_distress
+[Down in the shallow basalt sluice, a terrified young WAILMER CALF thrashes helplessly on its side—one bruised pectoral fin wedged beneath a snapped mooring timber while two territorial wild Krabby snap nervously near its tail!]
+[portrait: WENLOW, panic] [emote: exclaim] Oh no—a Wailmer calf got caught by the drop! Come on, come on—
+[Wenlow bolts down the wet stone steps—catches his bootlace on an iron ring—and skids straight onto his knees! His dented bandage tin bursts open across the wet kelp, scattering clean gauze rolls everywhere!]
+[portrait: WENLOW, panic] [emote: sweat] Ow! Stars—sorry, sorry! I swear I usually only have two left feet, today I brought three—
+[The stranded Wailmer calf lets out a thin, high, breathless cry as the timber groans heavier across its bruised fin.]
+[INSTANT SHIFT: Every trace of nervous chatter vanishes from Wenlow's face. His breathing goes slow, quiet, and rock-steady.]
+[portrait: WENLOW, neutral] ...Okay. Stop shaking. It's hurt.
+[He scoops up the clean gauze inside his tin, pops a scuffed Poké Ball off his belt, and whistles one gentle note.]
+SE: ball_open_happiny
+[Out bounces Wenlow's tiny, beaming baby HAPPINY—cradling a smooth round river pebble tightly in its pouch! Pokédex Note: Happiny mimics Chansey by carrying a round white stone and sharing kindness with injured friends.]
+[portrait: WENLOW, neutral] Happiny—stay by its nose and keep it calm. \PN, help me clear those snapping Krabby before they spook it harder!
+[PLAYABLE MINI-SEQUENCE (5 minutes across Map 167 Tide-Flats):]
+  [1. Quick Wild Encounter: Calm/Defeat two agitated wild Krabby (Lv 34) snapping near the stranded calf on :WATER_SURFACE.]
+  [2. Interactive Sluice Lift: Your foreign Starter braces its shoulder beside Tamsin's Leavanny and Juno's Sweetpea while you pry the snapped mooring timber clear off the calf's fin!]
+  [3. Interactive Splint Aid: Hand Wenlow the smooth driftwood slat and fresh Oran-soaked gauze from his tin as Happiny presses warm Refresh/Soft-Boiled glow straight onto the bruised fin!]
+[Kneeling waist-deep in freezing surf, Wenlow's hands don't tremble a millimeter. Three brisk, neat surgeon's knots lock the willow-and-gauze wrap cleanly over the Wailmer calf's fin.]
+[portrait: WENLOW, neutral] Easy, little guy. Nice and smooth... breathe through your spout... there we go.
+[portrait: TAMSIN, shocked] ...Look at his hands. Not a single knot slipped in freezing tidewater.
+[A deep rolling roar echoes down the channel—the stalled River Ebb rushes back in! Rising foam lifts the Wailmer calf cleanly off the basalt stones. It lets out one joyful, booming spout, nudges Happiny's smooth oval pebble with its nose, and bounces cleanly out toward deep harbor water!]
+SE: cry_wailmer_happy
+[The second the calf vanishes safely into the swell, Wenlow exhales huge, grins ear-to-ear—and promptly slips on a strand of wet kelp climbing back up the stone ladder, dropping his bandage tin lid right back into your hands!]
+[portrait: WENLOW, happy] [emote: sweat] Ha! Totally meant to rinse my boots! Here—Happiny, high-five!
+[Happiny cheers softly, patting Wenlow's muddy cheek with both tiny paws.]
+[portrait: JUNO, happy] Wenlow, you were AMAZING down there! Dr. Mott is going to be SO lucky to have you!
+[portrait: WENLOW, blush] Aw, it was all you guys—and Happiny! She's practicing for when she evolves into a real nurse Chansey!
+[portrait: WENLOW, sad] Just... Teo's right about one thing. If that river keeps stopping, next calf might not be so lucky.
+[name: Wenlow] Hey, promise you'll come visit me and Happiny in Mirefen sometime, okay?
+[pf_bond_add(:WENLOW, +2) · Received: ORAN SALVE PACK ×2!]
 ```
 
 ---

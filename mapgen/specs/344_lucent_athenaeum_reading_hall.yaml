@@ -23,407 +23,256 @@ tileset: 59
 events:
 - type: exit
   name: Exit to Athenaeum Quarter 19
-  at:
-  - 19
-  - 25
+  at: [19, 25]
   link: LUC_ATHENAEUM
-  arrive:
-  - 20
-  - 24
-  - up
+  arrive: [20, 24, up]
 - type: exit
   name: Exit to Athenaeum Quarter 20
-  at:
-  - 20
-  - 25
+  at: [20, 25]
   link: LUC_ATHENAEUM
-  arrive:
-  - 20
-  - 24
-  - up
+  arrive: [20, 24, up]
 - type: exit
   name: Exit to Athenaeum Quarter 21
-  at:
-  - 21
-  - 25
+  at: [21, 25]
   link: LUC_ATHENAEUM
-  arrive:
-  - 20
-  - 24
-  - up
+  arrive: [20, 24, up]
 - type: warp
   name: Descend to Sealed Stacks 5
-  at:
-  - 5
-  - 7
-  to:
-    map: 345
-    x: 17
-    y: 27
-    dir: up
+  at: [5, 7]
+  to: {map: 345, x: 17, y: 27, dir: up}
   se: Door enter
 - type: warp
   name: Descend to Sealed Stacks 6
-  at:
-  - 6
-  - 7
-  to:
-    map: 345
-    x: 17
-    y: 27
-    dir: up
+  at: [6, 7]
+  to: {map: 345, x: 17, y: 27, dir: up}
   se: Door enter
 - type: warp
   name: Descend to Sealed Stacks 7
-  at:
-  - 7
-  - 7
-  to:
-    map: 345
-    x: 17
-    y: 27
-    dir: up
+  at: [7, 7]
+  to: {map: 345, x: 17, y: 27, dir: up}
   se: Door enter
 - type: event
   name: Provost Ilsa Marr
-  at:
-  - 20
-  - 8
+  at: [20, 8]
   pages:
   - commands:
     - if: $game_variables[@@CH13_STEP] <= 3
       then:
       - raw:
         - 203
-        - - 8
-          - 4
-          - 3
-      - wait: 24
-      - script: pfm_glow(18, 18, 30, 16, 10)
-      - script: pfm_pan_home(24)
+        - [8, 4, 3]
+      - {wait: 24}
+      - {script: 'pfm_glow(18, 18, 30, 16, 10)'}
+      - {script: pfm_pan_home(24)}
       - move:
           who: Provost Ilsa Marr
-          route:
-          - turn_down
+          route: [turn_down]
           wait: true
-      - '\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: You''re thinking very loudly. Please
-        stop.'
-      - choices:
-        - (Think about nothing)
-        - (Think about Larch's tea)
-        - (Think about Kestrel buying four eels)
+      - '\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: You''re thinking very loudly. Please stop.'
+      - choices: [(Think about nothing), (Think about Larch's tea), (Think about Kestrel buying four eels)]
         branches:
-        - - '\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: That''s worse. Now it''s just
-            a hum.'
-        - - '\pf[ILSA,shocked,exclaim,Provost Ilsa Marr]Ilsa: Oh, that''s vile. Who
-            does that to kelp?'
-          - '\pf[ILSA,angry,,Provost Ilsa Marr]Ilsa: No— stop— you''re thinking about
-            it *more* now—'
-        - - '\pf[ILSA,happy,,Provost Ilsa Marr]Ilsa: ...Heh.'
-          - '\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: I didn''t laugh. Provosts don''t
-            laugh.'
-          - 'Ilsa: You imagined it, loudly.'
+        - ['\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: That''s worse. Now it''s just a hum.']
+        - ['\pf[ILSA,shocked,exclaim,Provost Ilsa Marr]Ilsa: Oh, that''s vile. Who does that to kelp?', '\pf[ILSA,angry,,Provost Ilsa Marr]Ilsa: No— stop— you''re
+            thinking about it *more* now—']
+        - ['\pf[ILSA,happy,,Provost Ilsa Marr]Ilsa: ...Heh.', '\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: I didn''t laugh. Provosts don''t laugh.', 'Ilsa: You imagined
+            it, loudly.']
         cancel: 1
-      - '\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: Ilsa Marr. Provost. Warden of the
-        Mind Plate, which is upstairs, upside down.'
-      - 'Ilsa: My gym''s through that door. Do it quickly. I have a trial to host,
-        and you have something in you I''d like to look at afterwards, if you''ll
-        let me.'
+      - '\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: Ilsa Marr. Provost. Warden of the Mind Plate, which is upstairs, upside down.'
+      - 'Ilsa: My gym''s through that door. Do it quickly. I have a trial to host, and you have something in you I''d like to look at afterwards, if you''ll let me.'
       - move:
           who: Provost Ilsa Marr
-          route:
-          - turn_left
-          - wait 10
-          - turn_down
+          route: [turn_left, wait 10, turn_down]
           wait: true
-      - script: pbSEPlay("GUI storage put down", 40, 130)
-      - '\pf[ILSA,sad,,Provost Ilsa Marr]Ilsa: (quietly, putting her earmuffs straight)
-        Someone sealed a memory in you. A long time ago.'
+      - {script: 'pbSEPlay("GUI storage put down", 40, 130)'}
+      - '\pf[ILSA,sad,,Provost Ilsa Marr]Ilsa: (quietly, putting her earmuffs straight) Someone sealed a memory in you. A long time ago.'
       - 'Ilsa: I can hear the seal. It''s very well made.'
-      - script: pbSEPlay("Ring Glass Harmonic", 60, 90)
-      - var:
-        - CH13_STEP
-        - 4
+      - {script: 'pbSEPlay("Ring Glass Harmonic", 60, 90)'}
+      - var: [CH13_STEP, 4]
       else:
       - if: $game_variables[@@CH13_STEP] == 4
-        then:
-        - 'Ilsa: The Mind Hall is across the east plaza. Win the Candour Badge, then
-          come back to this desk so we can look at that seal.'
+        then: ['Ilsa: The Mind Hall is across the east plaza. Win the Candour Badge, then come back to this desk so we can look at that seal.']
         else:
         - if: $game_variables[@@CH13_STEP] == 5
           then:
-          - script: pfm_fade_out(12)
+          - {script: pfm_fade_out(12)}
           - move:
               who: player
               route:
-              - script: moveto(20, 9)
+              - {script: 'moveto(20, 9)'}
               - turn_up
               wait: true
           - move:
               who: Provost Ilsa Marr
-              route:
-              - turn_down
+              route: [turn_down]
               wait: true
-          - script: pfm_fade_in(14)
-          - '\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: Sit. Close your eyes. I''ll
-            be there.'
-          - 'Ilsa: You won''t see me. You''ll feel me, like a hand on the back of
-            a chair.'
-          - '\pf[ILSA,sad,,Provost Ilsa Marr]Ilsa: It was a Ghost-type that sealed
-            it. I can feel the shape of the curtain.'
+          - {script: pfm_fade_in(14)}
+          - '\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: Sit. Close your eyes. I''ll be there.'
+          - 'Ilsa: You won''t see me. You''ll feel me, like a hand on the back of a chair.'
+          - '\pf[ILSA,sad,,Provost Ilsa Marr]Ilsa: It was a Ghost-type that sealed it. I can feel the shape of the curtain.'
           - 'Ilsa: Whoever asked it to do that loved you very much and was very frightened.'
-          - script: Prismfall.checkpoint
-          - script: pfm_tone(230, 230, 240, 0, 30)
-          - script: pbBGMFade(2.0)
-          - wait: 30
-          - script: pfm_set(:ch13_mind, 1)
-          - transfer:
-              map: 955
-              x: 17
-              y: 23
-              dir: up
+          - {script: Prismfall.checkpoint}
+          - {script: 'pfm_tone(230, 230, 240, 0, 30)'}
+          - {script: pbBGMFade(2.0)}
+          - {wait: 30}
+          - {script: 'pfm_set(:ch13_mind, 1)'}
+          - transfer: {map: 955, x: 17, y: 23, dir: up}
           else:
           - if: $game_variables[@@CH13_STEP] >= 10
-            then:
-            - 'Ilsa: Take the Secret Articles north to Cragholm and find Bastian Ore.
-              He was there in AF 290.'
-            else:
-            - 'Ilsa: The trial''s in the morning.'
+            then: ['Ilsa: Take the Secret Articles north to Cragholm and find Bastian Ore. He was there in AF 290.']
+            else: ['Ilsa: The trial''s in the morning.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: ILSA
-      dir: down
+    graphic: {sprite: ILSA, dir: down}
     story: ch13
 - type: event
   name: Warden Juno
-  at:
-  - 32
-  - 15
+  at: [32, 15]
   pages:
   - commands:
     - if: $game_variables[@@CH13_STEP] >= 7
-      then:
-      - 'Juno: Maybe Veil can teach me how.'
-      else:
-      - 'Juno: I''m sitting by the cloister water trying to cut this speech down from
-        eleven drafts. Go talk to Provost Ilsa up on the reading dais first.'
+      then: ['Juno: Maybe Veil can teach me how.']
+      else: ['Juno: I''m sitting by the cloister water trying to cut this speech down from eleven drafts. Go talk to Provost Ilsa up on the reading dais first.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: JUNO
-      dir: up
+    graphic: {sprite: JUNO, dir: up}
     story: ch13
 - type: event
   name: Juno Ralts Veil
-  at:
-  - 33
-  - 15
+  at: [33, 15]
   pages:
   - trigger: touch
     commands: []
   - cond:
-      var:
-      - CH13_STEP
-      - 7
-    graphic:
-      sprite: Followers/RALTS
-      dir: left
+      var: [CH13_STEP, 7]
+    graphic: {sprite: Followers/RALTS, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - Ralts peeks shyly from beside Juno's ribbon, its warm crimson horn pulsing softly
-      against the cool cloister air.
+    commands: ['Ralts peeks shyly from beside Juno''s ribbon, its warm crimson horn pulsing softly against the cool cloister air.']
 - type: event
   name: Warden Kaito
-  at:
-  - 35
-  - 18
+  at: [35, 18]
   pages:
   - commands:
     - if: $game_variables[@@CH13_STEP] == 7 && pf_choice(:ch13_kaito).nil?
       then:
       - move:
           who: Warden Kaito
-          route:
-          - face_player
+          route: [face_player]
           wait: true
       - '\pf[KAITO,neutral,,Warden Kaito]Kaito: You. Sit.'
       - 'Kaito: Tomorrow they''ll ask the Wardens if anyone has anything to add.'
       - 'Kaito: Usually nobody does.'
       - move:
           who: Warden Kaito
-          route:
-          - turn_left
+          route: [turn_left]
           wait: true
-      - '\pf[KAITO,neutral,dots,Warden Kaito]Kaito: Fifteen years ago I did something
-        on the Sovereign''s order.'
+      - '\pf[KAITO,neutral,dots,Warden Kaito]Kaito: Fifteen years ago I did something on the Sovereign''s order.'
       - 'Kaito: Nobody knows. My Lucario knows. He could feel them.'
       - 'Kaito: I could say it. In the court. With him sitting there.'
       - 'Kaito: It would end things. It might end me.'
       - move:
           who: Warden Kaito
-          route:
-          - face_player
+          route: [face_player]
           wait: true
       - 'Kaito: You don''t owe me an answer. I''m asking anyway. Should I?'
-      - choices:
-        - Say it.
-        - It isn't yours to carry alone. Not tomorrow.
+      - choices: [Say it., It isn't yours to carry alone. Not tomorrow.]
         branches:
-        - - script: pf_choose(:ch13_kaito, :encourage)
+        - - {script: 'pf_choose(:ch13_kaito, :encourage)'}
           - '\pf[KAITO,neutral,,Warden Kaito]Kaito: ...Right.'
           - move:
               who: Warden Kaito
-              route:
-              - left
-              - turn_right
+              route: [left, turn_right]
               wait: true
           - 'Kaito: A fist is a promise. Don''t make one you won''t keep.'
-        - - script: pf_choose(:ch13_kaito, :spare)
-          - wait: 50
-          - '\pf[KAITO,neutral,,Warden Kaito]Kaito: (after a long time) ...Maybe.
-            Maybe not tomorrow.'
+        - - {script: 'pf_choose(:ch13_kaito, :spare)'}
+          - {wait: 50}
+          - '\pf[KAITO,neutral,,Warden Kaito]Kaito: (after a long time) ...Maybe. Maybe not tomorrow.'
           - move:
               who: Warden Kaito
-              route:
-              - turn_up
-              - wait 30
-              - turn_left
+              route: [turn_up, wait 30, turn_left]
               wait: true
         cancel: 0
       else:
       - if: pf_choice(:ch13_kaito) == :encourage
-        then:
-        - 'Kaito: A fist is a promise. Don''t make one you won''t keep.'
+        then: ['Kaito: A fist is a promise. Don''t make one you won''t keep.']
         else:
         - if: pf_choice(:ch13_kaito) == :spare
-          then:
-          - 'Kaito: ...Maybe. Maybe not tomorrow.'
-          else:
-          - 'Kaito: Provost Ilsa''s waiting on the reading dais. Talk to me tonight.'
+          then: ['Kaito: ...Maybe. Maybe not tomorrow.']
+          else: ['Kaito: Provost Ilsa''s waiting on the reading dais. Talk to me tonight.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: KAITO
-      dir: left
+    graphic: {sprite: KAITO, dir: left}
     story: ch13
 - type: event
   name: Vesper (Ch13)
-  at:
-  - 32
-  - 9
+  at: [32, 9]
   pages:
-  - graphic:
-      sprite: VESPER
-      dir: down
+  - graphic: {sprite: VESPER, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_switches[137]\n  pbMessage(_INTL(\"\\\\pf[VESPER,sad]Vesper:\
-        \ (hands trembling) The Choir says we were born lucky. After that tremor,\
-        \ I don't feel lucky.\"))\nelsif !$game_self_switches[[344, @event_id, \"\
-        A\"]]\n  pbMessage(_INTL(\"\\\\pf[VESPER,neutral]Vesper: Quiet cloister, loud\
-        \ thoughts. Espeon and Umbreon have been itching for a Mindscape sparring\
-        \ double before the tribunal.\"))\n  if pbConfirmMessage(_INTL(\"Spar with\
-        \ Vesper of the Eevee Octave (Double Battle, Mindscape Field)?\"))\n    setBattleRule(\"\
-        double\")\n    setBattleRule(\"field\", :MINDSCAPE)\n    if TrainerBattle.start(:OCTAVE_VESPER,\
-        \ \"Vesper\", 1)\n      $game_self_switches[[344, @event_id, \"A\"]] = true\n\
-        \      if (pf_trial_ready?(:VESPER_LUCENT) rescue false)\n        pf_trial_talk(:VESPER_LUCENT)\n\
-        \      else\n        pbMessage(_INTL(\"\\\\pf[VESPER,neutral]Vesper: Clean\
-        \ harmony. Remember Lento out on the frozen Mirror Mere — the Octave is almost\
-        \ complete.\"))\n      end\n    end\n  elsif (pf_trial_ready?(:VESPER_LUCENT)\
-        \ rescue false)\n    pf_trial_talk(:VESPER_LUCENT)\n  end\nelsif (pf_trial_ready?(:VESPER_LUCENT)\
-        \ rescue false)\n  pf_trial_talk(:VESPER_LUCENT)\nelse\n  pbMessage(_INTL(\"\
-        \\\\pf[VESPER,neutral]Vesper: Listen for the seventh note out on Mirror Mere.\
-        \ The glass remembers every verse we sing.\"))\nend"
+    - {script: "if $game_switches[137]\n  pbMessage(_INTL(\"\\\\pf[VESPER,sad]Vesper: (hands trembling) The Choir says we were born lucky. After that tremor, I don't\
+        \ feel lucky.\"))\nelsif !$game_self_switches[[344, @event_id, \"A\"]]\n  pbMessage(_INTL(\"\\\\pf[VESPER,neutral]Vesper: Quiet cloister, loud thoughts. Espeon\
+        \ and Umbreon have been itching for a Mindscape sparring double before the tribunal.\"))\n  if pbConfirmMessage(_INTL(\"Spar with Vesper of the Eevee Octave\
+        \ (Double Battle, Mindscape Field)?\"))\n    setBattleRule(\"double\")\n    setBattleRule(\"field\", :MINDSCAPE)\n    if TrainerBattle.start(:OCTAVE_VESPER,\
+        \ \"Vesper\", 1)\n      $game_self_switches[[344, @event_id, \"A\"]] = true\n      if (pf_trial_ready?(:VESPER_LUCENT) rescue false)\n        pf_trial_talk(:VESPER_LUCENT)\n\
+        \      else\n        pbMessage(_INTL(\"\\\\pf[VESPER,neutral]Vesper: Clean harmony. Remember Lento out on the frozen Mirror Mere — the Octave is almost complete.\"\
+        ))\n      end\n    end\n  elsif (pf_trial_ready?(:VESPER_LUCENT) rescue false)\n    pf_trial_talk(:VESPER_LUCENT)\n  end\nelsif (pf_trial_ready?(:VESPER_LUCENT)\
+        \ rescue false)\n  pf_trial_talk(:VESPER_LUCENT)\nelse\n  pbMessage(_INTL(\"\\\\pf[VESPER,neutral]Vesper: Listen for the seventh note out on Mirror Mere.\
+        \ The glass remembers every verse we sing.\"))\nend"}
 - type: event
   name: Vesper Espeon
-  at:
-  - 33
-  - 9
+  at: [33, 9]
   pages:
-  - graphic:
-      sprite: Followers/ESPEON
-      dir: down
+  - graphic: {sprite: Followers/ESPEON, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - Vesper's Espeon hums a soft crystalline pitch that ripples across the cloister
-      reflecting pool.
+    commands: [Vesper's Espeon hums a soft crystalline pitch that ripples across the cloister reflecting pool.]
 - type: event
   name: Undercroft Jailer
-  at:
-  - 8
-  - 9
+  at: [8, 9]
   pages:
   - commands:
-    - if: $game_variables[@@CH13_STEP] >= 6 && $game_variables[@@CH13_STEP] <= 7 &&
-        pfm_has?(:WICKS_LETTER) == true && !pfm?(:wicks_letter_delivered)
+    - if: $game_variables[@@CH13_STEP] >= 6 && $game_variables[@@CH13_STEP] <= 7 && pfm_has?(:WICKS_LETTER) == true && !pfm?(:wicks_letter_delivered)
       then:
-      - script: pbSEPlay("GUI storage pick up", 60, 100)
-      - 'Jailer: From Brother Wick? ...I''ll see he gets it. I''ll read it first.
-        I''m not a monster; I''m a jailer.'
-      - script: 'pfm_take(:WICKS_LETTER)
+      - {script: 'pbSEPlay("GUI storage pick up", 60, 100)'}
+      - 'Jailer: From Brother Wick? ...I''ll see he gets it. I''ll read it first. I''m not a monster; I''m a jailer.'
+      - {script: 'pfm_take(:WICKS_LETTER)
 
-          pfm_set(:wicks_letter_delivered)'
-      else:
-      - 'Jailer: These stone stairs drop down into the Sealed Stacks. The Concordance
-        Original is kept under glass down there.'
+          pfm_set(:wicks_letter_delivered)'}
+      else: ['Jailer: These stone stairs drop down into the Sealed Stacks. The Concordance Original is kept under glass down there.']
     trigger: action
     move: fixed
-    graphic:
-      sprite: trainer_WARDGUARD
-      dir: down
+    graphic: {sprite: trainer_WARDGUARD, dir: down}
     story: ch13
 - type: event
   name: Lucent Student
-  at:
-  - 11
-  - 18
+  at: [11, 18]
   pages:
-  - graphic:
-      sprite: NPC 05
-      dir: left
+  - graphic: {sprite: NPC 05, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - 'Lucent Student: Provost Ilsa awards higher marks if your thoughts stay tidy
-      in the Reading Hall.'
-    - 'Lucent Student: Naturally, the instant I sit down for an exam, all I can think
-      about is a Slowbro wearing reading glasses...'
+    commands: ['Lucent Student: Provost Ilsa awards higher marks if your thoughts stay tidy in the Reading Hall.', 'Lucent Student: Naturally, the instant I sit down
+        for an exam, all I can think about is a Slowbro wearing reading glasses...']
 - type: event
   name: Senior Archivist
-  at:
-  - 16
-  - 20
+  at: [16, 20]
   pages:
-  - graphic:
-      sprite: trainer_SCIENTIST
-      dir: right
+  - graphic: {sprite: trainer_SCIENTIST, dir: right}
     trigger: action
     move: fixed
-    commands:
-    - 'Senior Archivist: Ten storeys of indexed treatises above us, and the Sealed
-      Stacks beneath that northwest stair.'
-    - 'Senior Archivist: If you head downstairs, keep your voice down — Lorimer treats
-      every footstep as an overdue fine.'
+    commands: ['Senior Archivist: Ten storeys of indexed treatises above us, and the Sealed Stacks beneath that northwest stair.', 'Senior Archivist: If you head
+        downstairs, keep your voice down — Lorimer treats every footstep as an overdue fine.']
 - type: sign
   name: Brass Orrery Pedestal
-  at:
-  - 25
-  - 8
+  at: [25, 8]
   post: false
-  text: BRASS ORRERY OF THE EIGHTEEN PLATES — Slowly counter-rotating; its central
-    clear-glass ring has a hairline crack.
+  text: BRASS ORRERY OF THE EIGHTEEN PLATES — Slowly counter-rotating; its central clear-glass ring has a hairline crack.
 - type: sign
   name: Great Reading Ledger
-  at:
-  - 9
-  - 17
+  at: [9, 17]
   post: false
-  text: 'ATHENAEUM CATALOGUE — ''Section IX: Reflections That Lag · Section XII: On
-    the Nature of the Mindscape.'''
+  text: 'ATHENAEUM CATALOGUE — ''Section IX: Reflections That Lag · Section XII: On the Nature of the Mindscape.'''
 - type: event
   name: Veil (cloister)
   pages:
@@ -431,179 +280,138 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - script: pfm_fade_out(24)
+    - {script: pfm_fade_out(24)}
     - if: pf_flag(:JUNO_ESTRANGED) == true
       then:
       - move:
           who: player
           route:
-          - script: moveto(29, 14)
+          - {script: 'moveto(29, 14)'}
           - turn_right
           wait: true
       - move:
           who: Warden Juno
-          route:
-          - turn_up
+          route: [turn_up]
           wait: true
       - move:
           who: Juno Ralts Veil
           route:
-          - graphic:
-            - Followers/RALTS
-            - 0
-            - 4
-            - 0
-          - opacity: 255
+          - graphic: [Followers/RALTS, 0, 4, 0]
+          - {opacity: 255}
           - through_on
           wait: true
-      - script: pfm_fade_in(30)
-      - wait: 30
+      - {script: pfm_fade_in(30)}
+      - {wait: 30}
       - move:
           who: Warden Juno
-          route:
-          - turn_left
+          route: [turn_left]
           wait: true
-      - wait: 40
+      - {wait: 40}
       - move:
           who: Warden Juno
-          route:
-          - turn_right
+          route: [turn_right]
           wait: true
-      - script: 3.times { pbSEPlay("Voice - Juno", 35, 90); pbWait(0.7) }
-      - wait: 50
+      - {script: '3.times { pbSEPlay("Voice - Juno", 35, 90); pbWait(0.7) }'}
+      - {wait: 50}
       - move:
           who: player
-          route:
-          - turn_left
-          - left
-          - left
+          route: [turn_left, left, left]
           wait: true
       else:
       - move:
           who: Warden Juno
-          route:
-          - turn_up
+          route: [turn_up]
           wait: true
       - move:
           who: player
           route:
-          - script: moveto(30, 15)
+          - {script: 'moveto(30, 15)'}
           - turn_right
           wait: true
-      - script: pfm_fade_in(30)
-      - script: pbSEPlay("Anim/Water1", 30, 140)
-      - wait: 20
+      - {script: pfm_fade_in(30)}
+      - {script: 'pbSEPlay("Anim/Water1", 30, 140)'}
+      - {wait: 20}
       - move:
           who: Warden Juno
           route:
           - dir_fix_on
-          - jump:
-            - 0
-            - 0
+          - jump: [0, 0]
           - dir_fix_off
           wait: true
-      - wait: 16
+      - {wait: 16}
       - move:
           who: player
-          route:
-          - right
+          route: [right]
           wait: true
       - move:
           who: Warden Juno
-          route:
-          - turn_left
+          route: [turn_left]
           wait: true
-      - '\pf[JUNO,sad,,Warden Juno]Juno: Don''t. I know. I look like a wedding that
-        got lost.'
+      - '\pf[JUNO,sad,,Warden Juno]Juno: Don''t. I know. I look like a wedding that got lost.'
       - 'Juno: He''s in a cell under this building.'
-      - 'Juno: Tomorrow I sit in the Wardens'' row and listen to them decide what
-        he is.'
+      - 'Juno: Tomorrow I sit in the Wardens'' row and listen to them decide what he is.'
       - 'Juno: I''ve written this speech eleven times. It says "uncle" in all of them.'
       - move:
           who: Juno Ralts Veil
           route:
-          - graphic:
-            - Followers/RALTS
-            - 0
-            - 4
-            - 0
-          - opacity: 0
+          - graphic: [Followers/RALTS, 0, 4, 0]
+          - {opacity: 0}
           - through_on
           wait: true
-      - script: 'pfm_appear("Juno Ralts Veil", 24)
+      - {script: 'pfm_appear("Juno Ralts Veil", 24)
 
-          (GameData::Species.play_cry(:RALTS) rescue nil)'
-      - script: pfm_glow(30, 10, 14, 14, 10)
+          (GameData::Species.play_cry(:RALTS) rescue nil)'}
+      - {script: 'pfm_glow(30, 10, 14, 14, 10)'}
       - move:
           who: Warden Juno
-          route:
-          - turn_right
+          route: [turn_right]
           wait: true
-      - '\pf[JUNO,shocked,question,Warden Juno]Juno: ...Oh. Hello. How long have you
-        been in there?'
+      - '\pf[JUNO,shocked,question,Warden Juno]Juno: ...Oh. Hello. How long have you been in there?'
       - '\pf[JUNO,happy,,Warden Juno]Juno: Since the Threshold, I think.'
       - 'Juno: Ilsa says Ralts can feel what you feel. So it''s had a horrible week.'
       - 'Juno: Everyone stares at the veil. Nobody looks inside it.'
       - 'Juno: That''s actually very clever of you.'
       - move:
           who: Warden Juno
-          route:
-          - turn_left
+          route: [turn_left]
           wait: true
-      - '\pf[JUNO,neutral,,Warden Juno]Juno: They feel it when you''re frightened,
-        and they come closer instead of running away. That''s backwards. I like it.'
-      - choices:
-        - It's picked you.
-        - (Say nothing.)
+      - '\pf[JUNO,neutral,,Warden Juno]Juno: They feel it when you''re frightened, and they come closer instead of running away. That''s backwards. I like it.'
+      - choices: [It's picked you., (Say nothing.)]
         branches:
-        - - '\pf[JUNO,happy,,Warden Juno]Juno: Has it? ...Then you''re Veil.'
-          - 'Juno: I name things after where they hide. It''s a system.'
+        - ['\pf[JUNO,happy,,Warden Juno]Juno: Has it? ...Then you''re Veil.', 'Juno: I name things after where they hide. It''s a system.']
         - - '\pf[JUNO,happy,,Warden Juno]Juno: You''re right, it''s not my decision.'
           - move:
               who: Warden Juno
-              route:
-              - turn_right
+              route: [turn_right]
               wait: true
           - 'Juno: ...Veil? Do you want to be Veil?'
           - move:
               who: Juno Ralts Veil
               route:
               - dir_fix_on
-              - jump:
-                - 0
-                - 0
+              - jump: [0, 0]
               - dir_fix_off
               wait: true
           - move:
               who: Warden Juno
-              route:
-              - turn_left
+              route: [turn_left]
               wait: true
           - 'Juno: It''s nodding. Or shivering. I''m counting it.'
         cancel: 2
-      - '\pf[JUNO,sad,,Warden Juno]Juno: Uncle Rowan''s ring still won''t talk to
-        me.'
+      - '\pf[JUNO,sad,,Warden Juno]Juno: Uncle Rowan''s ring still won''t talk to me.'
       - 'Juno: Maybe it''s waiting for me to stop being scared.'
       - 'Juno: Maybe Veil can teach me how.'
-    - var:
-      - CH13_STEP
-      - 7
+    - var: [CH13_STEP, 7]
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - CH13_STEP
-      - 6
+      var: [CH13_STEP, 6]
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH13_STEP
-      - 7
-  at:
-  - 0
-  - 0
+      var: [CH13_STEP, 7]
+  at: [0, 0]
   story: ch13
 - type: event
   name: Mindscape (after)
@@ -612,112 +420,211 @@ events:
     trigger: action
     move: fixed
   - commands:
-    - script: pfm_tone(230, 230, 240, 0, 0)
+    - {script: 'pfm_tone(230, 230, 240, 0, 0)'}
     - move:
         who: player
         route:
-        - script: moveto(20, 9)
+        - {script: 'moveto(20, 9)'}
         - turn_up
         wait: true
-    - switch:
-      - CH13_MINDSCAPE_DONE
-      - true
-    - script: $game_map.autoplay
+    - switch: [CH13_MINDSCAPE_DONE, true]
+    - {script: $game_map.autoplay}
     - move:
         who: Provost Ilsa Marr
         route:
-        - script: moveto(21, 9)
+        - {script: 'moveto(21, 9)'}
         - turn_left
         wait: true
     - move:
         who: Provost Ilsa Marr
         route:
-        - graphic:
-          - kneel_ILSA
-          - 0
-          - 4
-          - 0
+        - graphic: [kneel_ILSA, 0, 4, 0]
         wait: true
     - move:
         who: player
-        route:
-        - turn_right
+        route: [turn_right]
         wait: true
-    - script: pfm_tone(14, 14, 20, 60, 30)
-    - wait: 40
-    - '\pf[ILSA,sad,dots,Provost Ilsa Marr]Ilsa: (very quietly) The man in white was
-      my father.'
+    - {script: 'pfm_tone(14, 14, 20, 60, 30)'}
+    - {wait: 40}
+    - '\pf[ILSA,sad,dots,Provost Ilsa Marr]Ilsa: (very quietly) The man in white was my father.'
     - 'Ilsa: I''ve known for ten years.'
     - 'Ilsa: I read it out of him at my mother''s funeral, the winter after the Glassfall.'
     - 'Ilsa: I was twenty-one. I never said a word.'
-    - '\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: The truth is a weapon. I''ve kept
-      it sheathed.'
+    - '\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: The truth is a weapon. I''ve kept it sheathed.'
     - 'Ilsa: Don''t mistake that for mercy.'
     - move:
         who: Provost Ilsa Marr
         route:
-        - graphic:
-          - ILSA
-          - 0
-          - 4
-          - 0
+        - graphic: [ILSA, 0, 4, 0]
         - turn_down
         - wait 12
         - turn_left
         wait: true
     - 'Ilsa: (putting the earmuffs back on) The trial''s in the morning.'
-    - 'Ilsa: He''ll be sitting at the top of the court in that white coat, presiding.
-      And I''ll be sitting next to him, and I''ll be hosting it, and neither of us
+    - 'Ilsa: He''ll be sitting at the top of the court in that white coat, presiding. And I''ll be sitting next to him, and I''ll be hosting it, and neither of us
       will say anything at all. That''s the family business.'
     - if: pf_choice(:ch13_remember) == :not_yet
-      then:
-      - '\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: You said "not yet". That''s allowed.'
-      - 'Ilsa: Not everybody''s ready to be five again.'
-      - 'Ilsa: I''ll keep the door. It''ll open by itself one day, somewhere worse.'
-      - '\pf[ILSA,sad,,Provost Ilsa Marr]Ilsa: I''m sorry about that.'
-    - script: pfm_fade_out(30)
+      then: ['\pf[ILSA,neutral,,Provost Ilsa Marr]Ilsa: You said "not yet". That''s allowed.', 'Ilsa: Not everybody''s ready to be five again.', 'Ilsa: I''ll keep
+          the door. It''ll open by itself one day, somewhere worse.', '\pf[ILSA,sad,,Provost Ilsa Marr]Ilsa: I''m sorry about that.']
+    - {script: pfm_fade_out(30)}
     - move:
         who: Provost Ilsa Marr
         route:
-        - script: moveto(20, 8)
+        - {script: 'moveto(20, 8)'}
         - turn_down
         wait: true
-    - script: pfm_set(:ch13_mind, 0)
-    - selfswitch:
-      - A
-      - false
-    - var:
-      - CH13_STEP
-      - 6
+    - {script: 'pfm_set(:ch13_mind, 0)'}
+    - selfswitch: [A, false]
+    - var: [CH13_STEP, 6]
     trigger: autorun
     move: fixed
     cond:
-      var:
-      - CH13_STEP
-      - 5
+      var: [CH13_STEP, 5]
       self: A
   - commands: []
     trigger: action
     move: fixed
     cond:
-      var:
-      - CH13_STEP
-      - 6
-  at:
-  - 1
-  - 0
+      var: [CH13_STEP, 6]
+  at: [1, 0]
   story: ch13
 - type: event
   name: 'Quest: Better Marks'
-  at:
-  - 20
-  - 13
+  at: [20, 13]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
+  - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:TRIAL_AN_STUDENT)
+    - {script: 'pf_trial_talk(:TRIAL_AN_STUDENT)'}
+- type: event
+  name: Sigrun (Hallway Clash)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - move:
+        who: Sigrun (Hallway Clash)
+        route: [face_player]
+        wait: true
+    - move:
+        who: Flygon (hallway)
+        route:
+        - graphic: [Followers/FLYGON, 0, 4, 0]
+        - {opacity: 255}
+        - through_on
+        - step_anime_on
+        wait: false
+    - move:
+        who: Ilsa (hallway)
+        route:
+        - graphic: [ILSA, 0, 6, 0]
+        - {opacity: 255}
+        - through_on
+        - turn_right
+        wait: true
+    - {script: 'Pokemon.play_cry(:FLYGON, 0, 75, 100) rescue nil'}
+    - {wait: 12}
+    - {script: 'Pokemon.play_cry(:HATTERENE, 0, 70, 105) rescue nil
+
+        pfm_flash(210, 230, 255, 8, 90)'}
+    - {wait: 14}
+    - '\pf[ILSA,deadpan,,Ilsa (hallway)]Ilsa: Ashkaar''s royal seat is empty for tomorrow''s Tribunal, Lady Ashfall. Did your father forget to tell you he''s boycotting
+      the Accord?'
+    - move:
+        who: Sigrun (Hallway Clash)
+        route: [turn_left]
+        wait: true
+    - '\pf[SIGRUN,neutral,,Sigrun (Hallway Clash)]Sigrun: I didn''t ride through three days of mountain sleet on my father''s orders, Provost Marr.'
+    - 'Sigrun: I wear the Drake Seal. I''m here to check on Valen before seventy observers tear him apart in your glass dome tomorrow.'
+    - {wait: 18}
+    - '\pf[ILSA,angry,,Ilsa (hallway)]Ilsa: "Check on Valen." Listen to you. Even the way you stand outside his door sounds like him.'
+    - 'Ilsa: Five years he wouldn''t answer my letters from Lucent without an Accord clerk reading them first—yet every winter you were riding his courtyard in Crownhaven!'
+    - '\pf[ILSA,angry,,Ilsa (hallway)]Ilsa: He taught you how to hold a Dragon, Sigrun. He taught me how to shut a door!'
+    - '\pf[SIGRUN,angry,,Sigrun (Hallway Clash)]Sigrun: Say true, Ilsa—do you honestly think I begged to be his understudy?!'
+    - 'Sigrun: My own father calls me the Sovereign''s collared hound in front of Wyrmrest''s entire legion!'
+    - 'Sigrun: And yours? Your father spent five years drilling me on Accord law and never ONCE let me ask why his left sleeve is buttoned down to his knuckle—until
+      I figured out he was measuring me for his coffin!'
+    - {wait: 30}
+    - '\pf[ILSA,shocked,,Ilsa (hallway)]Ilsa: ...Measuring you? You know about his arm?!'
+    - '\pf[SIGRUN,sad,,Sigrun (Hallway Clash)]Sigrun: I know he''s dying behind that grey glove, Ilsa. And I know the day he realized this ferry child might carry
+      the Crown instead of me...'
+    - 'Sigrun: I felt relief so ugly it made me sick to my stomach.'
+    - {wait: 30}
+    - '\pf[ILSA,sad,,Ilsa (hallway)]Ilsa: ...He still didn''t call me inside when he arrived tonight.'
+    - '\pf[SIGRUN,neutral,,Sigrun (Hallway Clash)]Sigrun: He didn''t call me inside either. Take the oath-letter—give it to him yourself, if you can stand opening
+      his door.'
+    - {script: 'pbSEPlay("GUI storage put down", 70, 95)'}
+    - {wait: 14}
+    - move:
+        who: Sigrun (Hallway Clash)
+        route:
+        - face_player
+        - wait 16
+        - through_on
+        - down
+        - down
+        - down
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Flygon (hallway)
+        route:
+        - through_on
+        - down
+        - down
+        - down
+        - {opacity: 0}
+        wait: true
+    - {wait: 18}
+    - {script: 'pfm_face("Ilsa (hallway)", :player)'}
+    - '\pf[ILSA,neutral,,Ilsa (hallway)]Ilsa: ...Don''t say a word, \PN. Go find Juno in the Cloister Garden. She needs someone who actually knows how to listen.'
+    - move:
+        who: Ilsa (hallway)
+        route:
+        - through_on
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - {script: 'pfm_set(:ch13_ilsa_sigrun_clash, true)'}
+    - selfswitch: [A, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: SIGRUN, dir: down}
+    cond:
+      var: [CH13_STEP, 7]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH13_STEP, 8]
+    through: true
+  at: [20, 15]
+  story: ch13
+- type: event
+  name: Flygon (hallway)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [21, 15]
+  story: ch13
+- type: event
+  name: Ilsa (hallway)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [19, 15]
+  story: ch13
 raw: data/raw/344.npy

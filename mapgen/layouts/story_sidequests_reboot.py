@@ -186,6 +186,18 @@ def _find_free_spots(mid, spec, count, used):
     return spots
 
 
+# Non-duplicate assistant/co-star sprites for maps where the primary named cast member already stands on-map
+SPRITE_OVERRIDE = {
+    (111, 'TRIAL_CB_KAITO_1'): 'trainer_BLACKBELT',       # Proving Ring senior disciple (Kaito already at [10, 4])
+    (180, 'TRIAL_CB_ROOK_TAMSIN_2'): 'TAMSIN',            # Co-star Tamsin on Lumen rooftop (Rook already on Tape & Lens)
+    (260, 'TRIAL_CB_KAITO_2'): 'trainer_BLACKBELT',       # Ironreach dojo herald (Kaito already at [39, 30])
+    (493, 'TRIAL_PG_BOX_LEGENDS'): 'NPC 17',              # Spire Registry Archivist (Larch already at [18, 8])
+    (493, 'TRIAL_PG_ROAMERS'): 'NPC 14',                  # Spire Field Sightings Clerk (Larch already at [18, 8])
+    (905, 'TRIAL_PG_TAPUS'): 'NPC 17',                    # Shardfall Monolith Chronicler (Edda already at [9, 44])
+    (905, 'TRIAL_PG_PARADOX'): 'NPC 14',                  # Shardfall Crater Researcher (Larch already at [24, 23])
+}
+
+
 def apply():
     specs_by_id = {}
     for fp in glob.glob(os.path.join(SPEC_DIR, '*.yaml')):
@@ -205,6 +217,7 @@ def apply():
         if mid not in specs_by_id:
             print(f'  [WARN] missing spec for map {mid} ({talk_key})')
             continue
+        spr = SPRITE_OVERRIDE.get((mid, talk_key), spr)
         by_map.setdefault(mid, []).append((talk_key, ev_name, spr))
 
     touched_maps = []
@@ -213,10 +226,11 @@ def apply():
         fp = specs_by_id[mid]
         spec = yaml.safe_load(open(fp, encoding='utf-8'))
         existing = spec.get('events', [])
+        existing_by_name = {e.get('name'): e for e in existing}
         spec_text = open(fp, encoding='utf-8').read()
         to_add = []
         for talk_key, ev_name, spr in by_map[mid]:
-            if f':{talk_key})' in spec_text and ev_name not in {e.get('name') for e in existing}:
+            if f':{talk_key})' in spec_text and ev_name not in existing_by_name:
                 continue
             to_add.append((talk_key, ev_name, spr))
         if not to_add:
@@ -228,6 +242,8 @@ def apply():
         auto_items = []
         for item in to_add:
             ec = EXPLICIT_COORDS.get((mid, item[1]))
+            if ec is None and item[1] in existing_by_name and 'at' in existing_by_name[item[1]]:
+                ec = tuple(existing_by_name[item[1]]['at'])
             if ec is not None:
                 pinned.append((item, ec))
                 used.add(ec)
@@ -250,12 +266,14 @@ def apply():
                 }],
             })
             total_placed += 1
+        if kept == existing:
+            continue
         spec['events'] = kept
         with open(fp, 'w', encoding='utf-8') as f:
             yaml.safe_dump(spec, f, sort_keys=False, allow_unicode=True)
         touched_maps.append(mid)
 
-    print(f'[story_sidequests_reboot] Placed {total_placed} sidequest events across {len(touched_maps)} maps: {touched_maps}')
+    print(f'[story_sidequests_reboot] Updated {len(touched_maps)} maps ({total_placed} total tracked): {touched_maps}')
     return touched_maps
 
 

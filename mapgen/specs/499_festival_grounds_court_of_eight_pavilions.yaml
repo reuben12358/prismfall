@@ -24,819 +24,695 @@ rubric: true
 events:
 - type: sign
   name: Elowen Pavilion
-  at:
-  - 8
-  - 21
+  at: [8, 21]
   post: false
   text: 'PAVILION I — KINGDOM OF ELOWEN (Saltmere · Briarwick · Verdance · Gloaming).
 
     Banner: Silkwood Blossom & Emerald Leaf.'
 - type: sign
   name: Isenmar Pavilion
-  at:
-  - 9
-  - 31
+  at: [9, 31]
   post: false
   text: 'PAVILION II — KINGDOM OF ISENMAR (Rimeholt · Ebbmouth).
 
     Banner: Glacier Crest & Twin Tidal Harpoons.'
 - type: sign
   name: Ashkaar Pavilion
-  at:
-  - 10
-  - 40
+  at: [10, 40]
   post: false
   text: 'PAVILION III — KINGDOM OF ASHKAAR (Cindervault · Wyrmrest).
 
     Banner: White-Fire Anvil & Winged Wyrm.'
 - type: sign
   name: Zenith Pavilion
-  at:
-  - 50
-  - 21
+  at: [50, 21]
   post: false
   text: 'PAVILION IV — REPUBLIC OF ZENITH (Lumen City · Skyreach · Cogsworth).
 
     Banner: Neon Lattice & Gale Post Wing.'
 - type: sign
   name: Ossaria Pavilion
-  at:
-  - 48
-  - 29
+  at: [48, 29]
   post: false
   text: 'PAVILION V — ELECTORATE OF OSSARIA (Duneholt · Cragholm).
 
     Banner: Sunburst Well & Crystal Seam.'
 - type: sign
   name: Antumbra Pavilion
-  at:
-  - 50
-  - 39
+  at: [50, 39]
   post: false
   text: 'PAVILION VI — REALM OF ANTUMBRA (Lucent · Gravenmoor).
 
     Banner: Speculum Mirror & Hollow Lantern.'
 - type: sign
   name: Nadir Pavilion
-  at:
-  - 31
-  - 39
+  at: [31, 39]
   post: false
   text: 'PAVILION VII — FREE COMMONWEALTH OF NADIR (Mirefen · Ironreach · Underveil).
 
     Banner: Crescent Lantern & Unbroken Chain.'
 - type: sign
   name: Crownhaven Host Pavilion W
-  at:
-  - 19
-  - 8
+  at: [19, 8]
   post: false
   text: 'PAVILION VIII — GRAND CAPITAL OF CROWNHAVEN (ACCORD HOST).
 
     West Reception Hall: Grounds Ladder Registry & Sovereign''s Hospitality.'
 - type: sign
   name: Crownhaven Host Pavilion E
-  at:
-  - 41
-  - 8
+  at: [41, 8]
   post: false
   text: 'PAVILION VIII — GRAND CAPITAL OF CROWNHAVEN (ACCORD HOST).
 
     East Rehearsal Cloister: Festival Choir & Pageant Stagecraft.'
 - type: sign
   name: Court of Eight Pavilions Directory
-  at:
-  - 26
-  - 23
+  at: [26, 23]
   post: false
   text: 'FESTIVAL GROUNDS — COURT OF EIGHT PAVILIONS.
 
-    North: Temple-Arena Processional Plaza  |  West: Lower Crownhaven  |  Challenge
-    all 12 rungs of the Grounds Ladder across Crownhaven!'
+    North: Temple-Arena Processional Plaza  |  West: Lower Crownhaven  |  Challenge all 12 rungs of the Grounds Ladder across Crownhaven!'
 - type: warp
   name: To Lower Crownhaven NE 1
-  at:
-  - 1
-  - 21
-  to:
-    map: 480
-    x: 88
-    y: 16
-    dir: left
+  at: [1, 21]
+  to: {map: 480, x: 88, y: 16, dir: left}
   se: Door enter
 - type: warp
   name: To Lower Crownhaven NE 2
-  at:
-  - 1
-  - 22
-  to:
-    map: 480
-    x: 88
-    y: 16
-    dir: left
+  at: [1, 22]
+  to: {map: 480, x: 88, y: 16, dir: left}
   se: Door enter
 - type: warp
   name: To Lower Crownhaven NE 3
-  at:
-  - 1
-  - 23
-  to:
-    map: 480
-    x: 88
-    y: 16
-    dir: left
+  at: [1, 23]
+  to: {map: 480, x: 88, y: 16, dir: left}
   se: Door enter
 - type: warp
   name: To Temple-Arena Plaza 1
-  at:
-  - 28
-  - 3
-  to:
-    map: 495
-    x: 23
-    y: 37
-    dir: up
+  at: [28, 3]
+  to: {map: 495, x: 23, y: 37, dir: up}
   se: Door enter
 - type: warp
   name: To Temple-Arena Plaza 2
-  at:
-  - 29
-  - 3
-  to:
-    map: 495
-    x: 24
-    y: 37
-    dir: up
+  at: [29, 3]
+  to: {map: 495, x: 24, y: 37, dir: up}
   se: Door enter
 - type: warp
   name: To Temple-Arena Plaza 3
-  at:
-  - 30
-  - 3
-  to:
-    map: 495
-    x: 25
-    y: 37
-    dir: up
+  at: [30, 3]
+  to: {map: 495, x: 25, y: 37, dir: up}
   se: Door enter
 - type: warp
   name: To Temple-Arena Plaza 4
-  at:
-  - 31
-  - 3
-  to:
-    map: 495
-    x: 26
-    y: 37
-    dir: up
+  at: [31, 3]
+  to: {map: 495, x: 26, y: 37, dir: up}
   se: Door enter
 - type: event
   name: Weaver Maud
-  at:
-  - 10
-  - 22
+  at: [10, 22]
   pages:
-  - graphic:
-      sprite: trainer_WEAVER
-      dir: right
+  - graphic: {sprite: trainer_WEAVER, dir: right}
     trigger: action
     commands:
-    - script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:WEAVER)\n    pbMessage(_INTL(\"\
-        Weaver Maud: Clean pattern, not a single dropped stitch! Elowen's pavilion\
-        \ salutes you.\"))\n  elsif pbConfirmMessage(_INTL(\"Weaver Maud (Grounds\
-        \ Ladder #1 — Elowen, :SILKWOOD): Fresh off Briarwick's looms! Ready to test\
-        \ your threads?\"))\n    pf_ladder(:WEAVER)\n  else\n    pbMessage(_INTL(\"\
-        The Elowen Pavilion's challenge flag remains raised whenever you wish to climb\
-        \ the Grounds Ladder.\"))\n  end\nelse\n  pbMessage(_INTL(\"Weaver Maud: Clean\
-        \ pattern, not a single dropped stitch! Elowen's pavilion salutes you.\"))\n\
-        end"
+    - {script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:WEAVER)\n    pbMessage(_INTL(\"Weaver Maud: Clean pattern, not a single dropped stitch! Elowen's pavilion\
+        \ salutes you.\"))\n  elsif pbConfirmMessage(_INTL(\"Weaver Maud (Grounds Ladder #1 — Elowen, :SILKWOOD): Fresh off Briarwick's looms! Ready to test your\
+        \ threads?\"))\n    pf_ladder(:WEAVER)\n  else\n    pbMessage(_INTL(\"The Elowen Pavilion's challenge flag remains raised whenever you wish to climb the Grounds\
+        \ Ladder.\"))\n  end\nelse\n  pbMessage(_INTL(\"Weaver Maud: Clean pattern, not a single dropped stitch! Elowen's pavilion salutes you.\"))\nend"}
 - type: event
   name: Harpooner Sten
-  at:
-  - 14
-  - 29
+  at: [14, 29]
   pages:
-  - graphic:
-      sprite: trainer_HARPOONER
-      dir: right
+  - graphic: {sprite: trainer_HARPOONER, dir: right}
     trigger: action
     commands:
-    - script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:HARPOONER)\n    pbMessage(_INTL('Harpooner\
-        \ Sten: Steady footing even on black ice — well fought!'))\n  elsif pbConfirmMessage(_INTL(\"\
-        Harpooner Sten (Grounds Ladder #2 — Isenmar, :FROZEN_LAKE): Rimeholt steel\
-        \ against Crownhaven's brightest! Step onto the ice?\"))\n    pf_ladder(:HARPOONER)\n\
-        \  else\n    pbMessage(_INTL(\"The Isenmar Pavilion's challenge flag remains\
-        \ raised whenever you wish to climb the Grounds Ladder.\"))\n  end\nelse\n\
-        \  pbMessage(_INTL('Harpooner Sten: Steady footing even on black ice — well\
-        \ fought!'))\nend"
+    - {script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:HARPOONER)\n    pbMessage(_INTL('Harpooner Sten: Steady footing even on black ice — well fought!'))\n\
+        \  elsif pbConfirmMessage(_INTL(\"Harpooner Sten (Grounds Ladder #2 — Isenmar, :FROZEN_LAKE): Rimeholt steel against Crownhaven's brightest! Step onto the\
+        \ ice?\"))\n    pf_ladder(:HARPOONER)\n  else\n    pbMessage(_INTL(\"The Isenmar Pavilion's challenge flag remains raised whenever you wish to climb the Grounds\
+        \ Ladder.\"))\n  end\nelse\n  pbMessage(_INTL('Harpooner Sten: Steady footing even on black ice — well fought!'))\nend"}
 - type: event
   name: Streamer Kiri
-  at:
-  - 46
-  - 22
+  at: [46, 22]
   pages:
-  - graphic:
-      sprite: trainer_STREAMER
-      dir: left
+  - graphic: {sprite: trainer_STREAMER, dir: left}
     trigger: action
     commands:
-    - script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:STREAMER)\n    pbMessage(_INTL('Streamer\
-        \ Kiri: Clip that! Ten thousand viewers just cheered your finish!'))\n  elsif\
-        \ pbConfirmMessage(_INTL(\"Streamer Kiri (Grounds Ladder #3 — Zenith, :NEON_GRID):\
-        \ Chat's watching live from Lumen City! Give 'em a show?\"))\n    pf_ladder(:STREAMER)\n\
-        \  else\n    pbMessage(_INTL(\"The Zenith Pavilion's challenge flag remains\
-        \ raised whenever you wish to climb the Grounds Ladder.\"))\n  end\nelse\n\
-        \  pbMessage(_INTL('Streamer Kiri: Clip that! Ten thousand viewers just cheered\
-        \ your finish!'))\nend"
+    - {script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:STREAMER)\n    pbMessage(_INTL('Streamer Kiri: Clip that! Ten thousand viewers just cheered your finish!'))\n\
+        \  elsif pbConfirmMessage(_INTL(\"Streamer Kiri (Grounds Ladder #3 — Zenith, :NEON_GRID): Chat's watching live from Lumen City! Give 'em a show?\"))\n   \
+        \ pf_ladder(:STREAMER)\n  else\n    pbMessage(_INTL(\"The Zenith Pavilion's challenge flag remains raised whenever you wish to climb the Grounds Ladder.\"\
+        ))\n  end\nelse\n  pbMessage(_INTL('Streamer Kiri: Clip that! Ten thousand viewers just cheered your finish!'))\nend"}
 - type: event
   name: Foreman Dunmore
-  at:
-  - 52
-  - 22
+  at: [52, 22]
   pages:
-  - graphic:
-      sprite: trainer_FOREMAN
-      dir: left
+  - graphic: {sprite: trainer_FOREMAN, dir: left}
     trigger: action
     commands:
-    - script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:FOREMAN)\n    pbMessage(_INTL('Foreman\
-        \ Dunmore: Solid tolerances — Magnus himself would nod at that match.'))\n\
-        \  elsif pbConfirmMessage(_INTL(\"Foreman Dunmore (Grounds Ladder #4 — Zenith,\
-        \ :FACTORY): Cogsworth iron doesn't bend easy. Care to test your torque?\"\
-        ))\n    pf_ladder(:FOREMAN)\n  else\n    pbMessage(_INTL(\"The Zenith Pavilion's\
-        \ challenge flag remains raised whenever you wish to climb the Grounds Ladder.\"\
-        ))\n  end\nelse\n  pbMessage(_INTL('Foreman Dunmore: Solid tolerances — Magnus\
-        \ himself would nod at that match.'))\nend"
+    - {script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:FOREMAN)\n    pbMessage(_INTL('Foreman Dunmore: Solid tolerances — Magnus himself would nod at that\
+        \ match.'))\n  elsif pbConfirmMessage(_INTL(\"Foreman Dunmore (Grounds Ladder #4 — Zenith, :FACTORY): Cogsworth iron doesn't bend easy. Care to test your\
+        \ torque?\"))\n    pf_ladder(:FOREMAN)\n  else\n    pbMessage(_INTL(\"The Zenith Pavilion's challenge flag remains raised whenever you wish to climb the Grounds\
+        \ Ladder.\"))\n  end\nelse\n  pbMessage(_INTL('Foreman Dunmore: Solid tolerances — Magnus himself would nod at that match.'))\nend"}
 - type: event
   name: Moon Broker Silas
-  at:
-  - 30
-  - 40
+  at: [30, 40]
   pages:
-  - graphic:
-      sprite: trainer_MOON_BROKER
-      dir: up
+  - graphic: {sprite: trainer_MOON_BROKER, dir: up}
     trigger: action
     commands:
-    - script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:BROKER)\n    pbMessage(_INTL(\"\
-        Moon Broker Silas: Sharp play! You just cleared Nadir's pavilion with zero\
-        \ margin wasted.\"))\n  elsif pbConfirmMessage(_INTL('Moon Broker Silas (Grounds\
-        \ Ladder #5 — Nadir, :NEW_MOON): Every bout in the Moon Market has odds —\
-        \ care to beat mine?'))\n    pf_ladder(:BROKER)\n  else\n    pbMessage(_INTL(\"\
-        The Nadir Pavilion's challenge flag remains raised whenever you wish to climb\
-        \ the Grounds Ladder.\"))\n  end\nelse\n  pbMessage(_INTL(\"Moon Broker Silas:\
-        \ Sharp play! You just cleared Nadir's pavilion with zero margin wasted.\"\
-        ))\nend"
+    - {script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:BROKER)\n    pbMessage(_INTL(\"Moon Broker Silas: Sharp play! You just cleared Nadir's pavilion with\
+        \ zero margin wasted.\"))\n  elsif pbConfirmMessage(_INTL('Moon Broker Silas (Grounds Ladder #5 — Nadir, :NEW_MOON): Every bout in the Moon Market has odds\
+        \ — care to beat mine?'))\n    pf_ladder(:BROKER)\n  else\n    pbMessage(_INTL(\"The Nadir Pavilion's challenge flag remains raised whenever you wish to climb\
+        \ the Grounds Ladder.\"))\n  end\nelse\n  pbMessage(_INTL(\"Moon Broker Silas: Sharp play! You just cleared Nadir's pavilion with zero margin wasted.\"))\n\
+        end"}
 - type: event
   name: Wyrm Rider Tova
-  at:
-  - 15
-  - 39
+  at: [15, 39]
   pages:
-  - graphic:
-      sprite: trainer_WYRM_RIDER
-      dir: right
+  - graphic: {sprite: trainer_WYRM_RIDER, dir: right}
     trigger: action
     commands:
-    - script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:RIDER)\n    pbMessage(_INTL(\"\
-        Wyrm Rider Tova: Fierce as white fire! Ashkaar's pavilion lowers its challenge\
-        \ flag.\"))\n  elsif pbConfirmMessage(_INTL(\"Wyrm Rider Tova (Grounds Ladder\
-        \ #6 — Ashkaar, :DRAGONS_DEN): Wyrmrest wings don't fold for anyone. Shall\
-        \ we spar?\"))\n    pf_ladder(:RIDER)\n  else\n    pbMessage(_INTL(\"The Ashkaar\
-        \ Pavilion's challenge flag remains raised whenever you wish to climb the\
-        \ Grounds Ladder.\"))\n  end\nelse\n  pbMessage(_INTL(\"Wyrm Rider Tova: Fierce\
-        \ as white fire! Ashkaar's pavilion lowers its challenge flag.\"))\nend"
+    - {script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:RIDER)\n    pbMessage(_INTL(\"Wyrm Rider Tova: Fierce as white fire! Ashkaar's pavilion lowers its\
+        \ challenge flag.\"))\n  elsif pbConfirmMessage(_INTL(\"Wyrm Rider Tova (Grounds Ladder #6 — Ashkaar, :DRAGONS_DEN): Wyrmrest wings don't fold for anyone.\
+        \ Shall we spar?\"))\n    pf_ladder(:RIDER)\n  else\n    pbMessage(_INTL(\"The Ashkaar Pavilion's challenge flag remains raised whenever you wish to climb\
+        \ the Grounds Ladder.\"))\n  end\nelse\n  pbMessage(_INTL(\"Wyrm Rider Tova: Fierce as white fire! Ashkaar's pavilion lowers its challenge flag.\"))\nend"}
 - type: event
   name: Lamp-Runner Tansy
-  at:
-  - 46
-  - 30
+  at: [46, 30]
   pages:
-  - graphic:
-      sprite: trainer_LAMP_RUNNER
-      dir: left
+  - graphic: {sprite: trainer_LAMP_RUNNER, dir: left}
     trigger: action
     commands:
-    - script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:LAMPRUNNER)\n    pbMessage(_INTL(\"\
-        Lamp-Runner Tansy: Okay, fine — Pip wasn't exaggerating! Great match!\"))\n\
-        \  elsif pbConfirmMessage(_INTL(\"Lamp-Runner Tansy (Grounds Ladder #7 — Ossaria,\
-        \ :CRYSTAL_CAVERN): Pip's told half Cragholm about you! Let's see if you can\
-        \ outrun my lamp!\"))\n    pf_ladder(:LAMPRUNNER)\n  else\n    pbMessage(_INTL(\"\
-        The Ossaria Pavilion's challenge flag remains raised whenever you wish to\
-        \ climb the Grounds Ladder.\"))\n  end\nelse\n  pbMessage(_INTL(\"Lamp-Runner\
-        \ Tansy: Okay, fine — Pip wasn't exaggerating! Great match!\"))\nend"
+    - {script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:LAMPRUNNER)\n    pbMessage(_INTL(\"Lamp-Runner Tansy: Okay, fine — Pip wasn't exaggerating! Great\
+        \ match!\"))\n  elsif pbConfirmMessage(_INTL(\"Lamp-Runner Tansy (Grounds Ladder #7 — Ossaria, :CRYSTAL_CAVERN): Pip's told half Cragholm about you! Let's\
+        \ see if you can outrun my lamp!\"))\n    pf_ladder(:LAMPRUNNER)\n  else\n    pbMessage(_INTL(\"The Ossaria Pavilion's challenge flag remains raised whenever\
+        \ you wish to climb the Grounds Ladder.\"))\n  end\nelse\n  pbMessage(_INTL(\"Lamp-Runner Tansy: Okay, fine — Pip wasn't exaggerating! Great match!\"))\n\
+        end"}
 - type: event
   name: Well-Keeper Nasim
-  at:
-  - 52
-  - 30
+  at: [52, 30]
   pages:
-  - graphic:
-      sprite: trainer_WELL_KEEPER
-      dir: left
+  - graphic: {sprite: trainer_WELL_KEEPER, dir: left}
     trigger: action
     commands:
-    - script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:WELLKEEPER)\n    pbMessage(_INTL('Well-Keeper\
-        \ Nasim: Deep roots and cool heads prevail. Ossaria honours you.'))\n  elsif\
-        \ pbConfirmMessage(_INTL(\"Well-Keeper Nasim (Grounds Ladder #8 — Ossaria,\
-        \ :DESERT): Duneholt's deep wells reward patience. Ready for the desert heat?\"\
-        ))\n    pf_ladder(:WELLKEEPER)\n  else\n    pbMessage(_INTL(\"The Ossaria\
-        \ Pavilion's challenge flag remains raised whenever you wish to climb the\
-        \ Grounds Ladder.\"))\n  end\nelse\n  pbMessage(_INTL('Well-Keeper Nasim:\
-        \ Deep roots and cool heads prevail. Ossaria honours you.'))\nend"
+    - {script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:WELLKEEPER)\n    pbMessage(_INTL('Well-Keeper Nasim: Deep roots and cool heads prevail. Ossaria honours\
+        \ you.'))\n  elsif pbConfirmMessage(_INTL(\"Well-Keeper Nasim (Grounds Ladder #8 — Ossaria, :DESERT): Duneholt's deep wells reward patience. Ready for the\
+        \ desert heat?\"))\n    pf_ladder(:WELLKEEPER)\n  else\n    pbMessage(_INTL(\"The Ossaria Pavilion's challenge flag remains raised whenever you wish to climb\
+        \ the Grounds Ladder.\"))\n  end\nelse\n  pbMessage(_INTL('Well-Keeper Nasim: Deep roots and cool heads prevail. Ossaria honours you.'))\nend"}
 - type: event
   name: Lantern Acolyte Osric
-  at:
-  - 45
-  - 39
+  at: [45, 39]
   pages:
-  - graphic:
-      sprite: trainer_LANTERN_ACOLYTE
-      dir: left
+  - graphic: {sprite: trainer_LANTERN_ACOLYTE, dir: left}
     trigger: action
     commands:
-    - script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:PRIEST)\n    pbMessage(_INTL('Lantern\
-        \ Acolyte Osric: Your lantern burns steady and clear. Walk in peace.'))\n\
-        \  elsif pbConfirmMessage(_INTL(\"Lantern Acolyte Osric (Grounds Ladder #9\
-        \ — Antumbra, :HOLLOW_CATHEDRAL): By Gravenmoor's quiet flames, shall we test\
-        \ your spirit?\"))\n    pf_ladder(:PRIEST)\n  else\n    pbMessage(_INTL(\"\
-        The Antumbra Pavilion's challenge flag remains raised whenever you wish to\
-        \ climb the Grounds Ladder.\"))\n  end\nelse\n  pbMessage(_INTL('Lantern Acolyte\
-        \ Osric: Your lantern burns steady and clear. Walk in peace.'))\nend"
+    - {script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:PRIEST)\n    pbMessage(_INTL('Lantern Acolyte Osric: Your lantern burns steady and clear. Walk in\
+        \ peace.'))\n  elsif pbConfirmMessage(_INTL(\"Lantern Acolyte Osric (Grounds Ladder #9 — Antumbra, :HOLLOW_CATHEDRAL): By Gravenmoor's quiet flames, shall\
+        \ we test your spirit?\"))\n    pf_ladder(:PRIEST)\n  else\n    pbMessage(_INTL(\"The Antumbra Pavilion's challenge flag remains raised whenever you wish\
+        \ to climb the Grounds Ladder.\"))\n  end\nelse\n  pbMessage(_INTL('Lantern Acolyte Osric: Your lantern burns steady and clear. Walk in peace.'))\nend"}
 - type: event
   name: Embalmer Thessaly
-  at:
-  - 52
-  - 39
+  at: [52, 39]
   pages:
-  - graphic:
-      sprite: trainer_EMBALMER
-      dir: left
+  - graphic: {sprite: trainer_EMBALMER, dir: left}
     trigger: action
     commands:
-    - script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:EMBALMER)\n    pbMessage(_INTL('Embalmer\
-        \ Thessaly: You broke our rhythm cleanly. Antumbra salutes a worthy champion.'))\n\
-        \  elsif pbConfirmMessage(_INTL(\"Embalmer Thessaly (Grounds Ladder #10 —\
-        \ Antumbra, :HOLLOW_CATHEDRAL): Vigil remembers every challenger's tempo.\
-        \ Step inside my Trick Room?\"))\n    pf_ladder(:EMBALMER)\n  else\n    pbMessage(_INTL(\"\
-        The Antumbra Pavilion's challenge flag remains raised whenever you wish to\
-        \ climb the Grounds Ladder.\"))\n  end\nelse\n  pbMessage(_INTL('Embalmer\
-        \ Thessaly: You broke our rhythm cleanly. Antumbra salutes a worthy champion.'))\n\
-        end"
+    - {script: "if defined?(pf_ladder)\n  if pf_ladder_beaten?(:EMBALMER)\n    pbMessage(_INTL('Embalmer Thessaly: You broke our rhythm cleanly. Antumbra salutes\
+        \ a worthy champion.'))\n  elsif pbConfirmMessage(_INTL(\"Embalmer Thessaly (Grounds Ladder #10 — Antumbra, :HOLLOW_CATHEDRAL): Vigil remembers every challenger's\
+        \ tempo. Step inside my Trick Room?\"))\n    pf_ladder(:EMBALMER)\n  else\n    pbMessage(_INTL(\"The Antumbra Pavilion's challenge flag remains raised whenever\
+        \ you wish to climb the Grounds Ladder.\"))\n  end\nelse\n  pbMessage(_INTL('Embalmer Thessaly: You broke our rhythm cleanly. Antumbra salutes a worthy champion.'))\n\
+        end"}
 - type: event
   name: Grounds Ladder Master
-  at:
-  - 20
-  - 10
+  at: [20, 10]
   pages:
-  - graphic:
-      sprite: trainer_WARDGUARD
-      dir: down
+  - graphic: {sprite: trainer_WARDGUARD, dir: down}
     trigger: action
     commands:
-    - script: "if defined?(pf_ladder_count)\n  cnt = pf_ladder_count\n  pbMessage(_INTL(\"\
-        Grounds Ladder Master: Welcome to the Court of Eight Pavilions! You have cleared\
-        \ {1}/12 Grounds Ladder rungs (Rungs 1-10 stand in the pavilions below, #11\
-        \ in Accord Palace, #12 in the Basilica).\", cnt))\n  if pbConfirmMessage(_INTL(\"\
-        Run consecutive Grounds Ladder matches directly from your next unbeaten rung?\"\
-        ))\n    pf_ladder_run(heal_between: true)\n  end\nelse\n  pbMessage(_INTL(\"\
-        Grounds Ladder Master: Challenge every kingdom's pavilion champion beneath\
-        \ the Festival banners!\"))\nend"
+    - {script: "if defined?(pf_ladder_count)\n  cnt = pf_ladder_count\n  pbMessage(_INTL(\"Grounds Ladder Master: Welcome to the Court of Eight Pavilions! You have\
+        \ cleared {1}/12 Grounds Ladder rungs (Rungs 1-10 stand in the pavilions below, #11 in Accord Palace, #12 in the Basilica).\", cnt))\n  if pbConfirmMessage(_INTL(\"\
+        Run consecutive Grounds Ladder matches directly from your next unbeaten rung?\"))\n    pf_ladder_run(heal_between: true)\n  end\nelse\n  pbMessage(_INTL(\"\
+        Grounds Ladder Master: Challenge every kingdom's pavilion champion beneath the Festival banners!\"))\nend"}
 - type: event
   name: Juno Pavilion
-  at:
-  - 12
-  - 20
+  at: [12, 20]
   pages:
-  - graphic:
-      sprite: JUNO
-      dir: down
+  - commands:
+    - {script: 'pfm_face("Juno Pavilion", :player)'}
+    - '\pf[JUNO,happy,,Juno Pavilion]Juno: Look at Elowen''s pavilion — blossom lanterns all the way up the eaves! No matter what the bracket draws, we came a long
+      way from Ferrow''s dock.'
     trigger: action
     move: fixed
-    step_anime: false
-    commands:
-    - '\pf[JUNO,happy]Juno: Look at Elowen''s pavilion — blossom lanterns all the
-      way up the eaves! No matter what the bracket draws, we came a long way from
-      Ferrow''s dock.'
+    graphic: {sprite: JUNO, dir: down}
+    story: ch20
+  - commands:
+    - {script: 'pfm_face("Juno Pavilion", :player)'}
+    - {script: 'Prismfall::Festival.set_day(2) if defined?(Prismfall::Festival)'}
+    - '\pf[JUNO,happy,,Juno Pavilion]Juno: Okay — okay, don''t laugh if my voice cracks, I practiced this speech in the mirror six times and forgot literally all
+      of it the second I walked out the tunnel!'
+    - 'Juno: Look at us, \PN! Remember Ferrow''s foggy dock?! Sweetpea was this tiny little Bounsweet hiding behind my satchel, and I spilled half my seed packets
+      trying to challenge you to a one-on-one!'
+    - '\pf[JUNO,neutral,,Juno Pavilion]Juno: Eighteen roads later, I''m standing here wearing Uncle Rowan''s cloak — and I''m not scared of what''s in front of us
+      anymore.'
+    - if: $game_switches[223]
+      then:
+      - {script: 'Pokemon.play_cry(:OGERPON) rescue nil'}
+      - '\pf[JUNO,happy,,Juno Pavilion]Juno: Look — even Ogerpon wanted a fair rematch with your partner!'
+    - '\pf[JUNO,happy,,Juno Pavilion]Juno: No holding back, best friend! Let''s show Crownhaven what grew out of Hale''s Bramble!'
+    - if: '(Prismfall.rival_battle(:RIVAL_JUNO, "Juno", 4, field: :PRISM_ARENA) ? true : false)'
+      then:
+      - '\pf[JUNO,happy,,Juno Pavilion]Juno: Best fight of my whole life! Go win this whole ridiculous mountain, \PN — I''ll be yelling loudest from the rail!'
+      - 'Juno: Catch your breath out in the Glassfall Memorial Garden — I''ll meet you by the blossoms!'
+      - {script: '$game_variables[141] = 3 if $game_variables[141].to_i < 3
+
+          $game_map.need_refresh = true'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: down}
+    cond:
+      var: [CH20_STEP, 2]
+    story: ch20
+  - commands:
+    - {script: 'pfm_face("Juno Pavilion", :player)'}
+    - '\pf[JUNO,happy,,Juno Pavilion]Juno: Meet me over in the Glassfall Memorial Garden when you catch your breath!'
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: down}
+    cond:
+      var: [CH20_STEP, 3]
+    story: ch20
+  - commands:
+    - {script: 'pfm_face("Juno Pavilion", :player)'}
+    - '\pf[JUNO,happy,,Juno Pavilion]Juno: Go win the whole mountain, \PN — Sweetpea and I are cheering from the front rail!'
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: down}
+    cond:
+      var: [CH20_STEP, 4]
+    story: ch20
 - type: event
   name: Anja Pavilion
-  at:
-  - 13
-  - 27
+  at: [13, 27]
   pages:
-  - graphic:
-      sprite: ANJA
-      dir: down
+  - graphic: {sprite: ANJA, dir: down}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - '\pf[ANJA,neutral]Anja: Isenmar''s pavilion smells of salt cod and cedar smoke.
-      Remind Ashkaar''s lot south of here that our chalk border hasn''t moved an inch.'
+    commands: ['\pf[ANJA,neutral]Anja: Isenmar''s pavilion smells of salt cod and cedar smoke. Remind Ashkaar''s lot south of here that our chalk border hasn''t moved
+        an inch.']
 - type: event
   name: Brann Pavilion
-  at:
-  - 13
-  - 36
+  at: [13, 36]
   pages:
-  - graphic:
-      sprite: BRANN
-      dir: up
+  - graphic: {sprite: BRANN, dir: up}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - '\pf[BRANN,happy]Brann: Ashkaar''s braziers burn warmer than any fancy Meridian
-      heater, lad! And don''t listen to Isenmar — four inches of canvas overhang is
-      standard forge tolerance!'
+    commands: ['\pf[BRANN,happy]Brann: Ashkaar''s braziers burn warmer than any fancy Meridian heater, lad! And don''t listen to Isenmar — four inches of canvas overhang
+        is standard forge tolerance!']
 - type: event
   name: Rook Pavilion
-  at:
-  - 49
-  - 22
+  at: [49, 22]
   pages:
-  - graphic:
-      sprite: ROOK
-      dir: down
+  - graphic: {sprite: ROOK, dir: down}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - '\pf[ROOK,smug]Rook: Zenith''s pavilion has the best lighting on the whole caldera.
-      Ask the Exhibition Kiosk about the Pageant Bout — Dorian and I cooked up a double
-      battle for the cameras!'
+    commands: ['\pf[ROOK,smug]Rook: Zenith''s pavilion has the best lighting on the whole caldera. Ask the Exhibition Kiosk about the Pageant Bout — Dorian and I
+        cooked up a double battle for the cameras!']
 - type: event
   name: Sahar Pavilion
-  at:
-  - 50
-  - 31
+  at: [50, 31]
   pages:
-  - graphic:
-      sprite: SAHAR
-      dir: down
+  - graphic: {sprite: SAHAR, dir: down}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - '\pf[SAHAR,neutral]Sahar: Ossaria''s awnings were woven from Duneholt canvas
-      and Cragholm crystal thread. Even up above the clouds, we keep the desert''s
-      honesty.'
+    commands: ['\pf[SAHAR,neutral]Sahar: Ossaria''s awnings were woven from Duneholt canvas and Cragholm crystal thread. Even up above the clouds, we keep the desert''s
+        honesty.']
 - type: event
   name: Ysolde Pavilion
-  at:
-  - 49
-  - 40
+  at: [49, 40]
   pages:
-  - graphic:
-      sprite: YSOLDE
-      dir: up
+  - graphic: {sprite: YSOLDE, dir: up}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - '\pf[YSOLDE,neutral]Ysolde: Antumbra''s lanterns burn quietly in the southeast
-      corner. If midnight finds you inside the Basilica''s east chapel, someone there
-      may wish to greet you.'
+    commands: ['\pf[YSOLDE,neutral]Ysolde: Antumbra''s lanterns burn quietly in the southeast corner. If midnight finds you inside the Basilica''s east chapel, someone
+        there may wish to greet you.']
 - type: event
   name: Nyx Pavilion
-  at:
-  - 27
-  - 40
+  at: [27, 40]
   pages:
-  - graphic:
-      sprite: NYX
-      dir: up
+  - graphic: {sprite: NYX, dir: up}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - '\pf[NYX,smug]Nyx: First Festival in three centuries with Nadir flying its own
-      pavilion banner instead of sitting in Zenith''s shadow. Doesn''t mean a thing
-      — and I''m loving every second of it.'
+    commands: ['\pf[NYX,smug]Nyx: First Festival in three centuries with Nadir flying its own pavilion banner instead of sitting in Zenith''s shadow. Doesn''t mean
+        a thing — and I''m loving every second of it.']
 - type: event
   name: Dorian Rehearsal
-  at:
-  - 40
-  - 10
+  at: [40, 10]
   pages:
-  - graphic:
-      sprite: DORIAN
-      dir: right
+  - graphic: {sprite: DORIAN, dir: right}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - '\pf[DORIAN,happy]Dorian: No, darling, you can''t *lie*, so *phrase* it like
-      a threat! Wait — audience! Act natural, Celestine!'
+    commands: ['\pf[DORIAN,happy]Dorian: No, darling, you can''t *lie*, so *phrase* it like a threat! Wait — audience! Act natural, Celestine!']
 - type: event
   name: Celestine Rehearsal
-  at:
-  - 41
-  - 10
+  at: [41, 10]
   pages:
-  - graphic:
-      sprite: CELESTINE
-      dir: left
+  - graphic: {sprite: CELESTINE, dir: left}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - '\pf[CELESTINE,neutral]Celestine: I cannot act natural when I am rehearsing
-      a banned play about the First Sovereign, Dorian.'
+    commands: ['\pf[CELESTINE,neutral]Celestine: I cannot act natural when I am rehearsing a banned play about the First Sovereign, Dorian.']
 - type: event
   name: Festival Sweets Baker
-  at:
-  - 21
-  - 20
+  at: [21, 20]
   pages:
-  - graphic:
-      sprite: NPC 18
-      dir: down
+  - graphic: {sprite: NPC 18, dir: down}
     trigger: action
     commands:
-    - script: "if $game_switches[629]\n  pbMessage(_INTL(\"Sweets Baker: Look at Festival\
-        \ twirling beside you! Best pastry partner in all eight kingdoms.\"))\nelse\n\
-        \  pbMessage(_INTL(\"Sweets Baker: Fresh candied berries, Rimeholt snow-cream,\
-        \ and Briarwick honey puffs! Wait — you're the challenger everyone's cheering\
-        \ for!\"))\n  pbMessage(_INTL(\"Sweets Baker: Here — a thank-you for not being\
-        \ glass, and for reminding Crownhaven how to smile during Festival week. Would\
-        \ you adopt my little Alcremie, \\\"Festival\\\"?\"))\n  if pbConfirmMessage(_INTL(\"\
-        Accept Alcremie \\\"Festival\\\" (Lv. 60, Sweet Veil) into your care?\"))\n\
-        \    pk = Pokemon.new(:ALCREMIE, 60)\n    pk.name = \"Festival\"\n    pk.ability\
-        \ = :SWEETVEIL\n    pk.calc_stats\n    if pbAddPokemon(pk)\n      $game_switches[629]\
-        \ = true\n      pbMessage(_INTL(\"Sweets Baker: Sweet dreams and sweet victories\
-        \ to you both!\"))\n    end\n  else\n    pbMessage(_INTL(\"Sweets Baker: She'll\
-        \ be right here frosting berry tarts whenever you want to take her along!\"\
-        ))\n  end\nend"
+    - {script: "if $game_switches[629]\n  pbMessage(_INTL(\"Sweets Baker: Look at Festival twirling beside you! Best pastry partner in all eight kingdoms.\"))\nelse\n\
+        \  pbMessage(_INTL(\"Sweets Baker: Fresh candied berries, Rimeholt snow-cream, and Briarwick honey puffs! Wait — you're the challenger everyone's cheering\
+        \ for!\"))\n  pbMessage(_INTL(\"Sweets Baker: Here — a thank-you for not being glass, and for reminding Crownhaven how to smile during Festival week. Would\
+        \ you adopt my little Alcremie, \\\"Festival\\\"?\"))\n  if pbConfirmMessage(_INTL(\"Accept Alcremie \\\"Festival\\\" (Lv. 60, Sweet Veil) into your care?\"\
+        ))\n    pk = Pokemon.new(:ALCREMIE, 60)\n    pk.name = \"Festival\"\n    pk.ability = :SWEETVEIL\n    pk.calc_stats\n    if pbAddPokemon(pk)\n      $game_switches[629]\
+        \ = true\n      pbMessage(_INTL(\"Sweets Baker: Sweet dreams and sweet victories to you both!\"))\n    end\n  else\n    pbMessage(_INTL(\"Sweets Baker: She'll\
+        \ be right here frosting berry tarts whenever you want to take her along!\"))\n  end\nend"}
 - type: event
   name: Alcremie Festival
-  at:
-  - 22
-  - 20
+  at: [22, 20]
   pages:
-  - graphic:
-      sprite: Followers/ALCREMIE_1
-      dir: down
+  - graphic: {sprite: Followers/ALCREMIE_1, dir: down}
     trigger: action
     step_anime: true
-    commands:
-    - Festival spins joyfully in a swirl of sweet berry cream!
-  - cond:
-      switch: 629
+    commands: [Festival spins joyfully in a swirl of sweet berry cream!]
+  - cond: {switch: 629}
     commands: []
 - type: event
   name: Larch Sliver Stall
-  at:
-  - 38
-  - 20
+  at: [38, 20]
   pages:
-  - graphic:
-      sprite: trainer_SCIENTIST
-      dir: down
+  - graphic: {sprite: trainer_SCIENTIST, dir: down}
     trigger: action
     commands:
-    - script: "if $game_switches[632]\n  pbMessage(_INTL(\"Larch's Assistant: Every\
-        \ Glassfall Sliver logged and catalogued! Professor Larch says your fieldwork\
-        \ saved Velmora a decade of guesswork.\"))\nelse\n  slivers = [622, 623, 624,\
-        \ 630, 631].count { |sw| $game_switches[sw] }\n  pbMessage(_INTL(\"Larch's\
-        \ Research Stall: Final Glassfall Sliver Exchange! Crownhaven Slivers logged\
-        \ here: {1}/5 (Basilica Bell, Memorial Garden, Sanctum Window, Arena Stands,\
-        \ Spire Scaffold).\", slivers))\n  if slivers >= 3 || $game_switches[160]\n\
-        \    pbMessage(_INTL(\"Larch's Assistant: Remarkable resonance data! Professor\
-        \ Larch left this Master-tier prize kit for the challenger who gathered Crownhaven's\
-        \ Slivers!\"))\n    if pbReceiveItem(:ABILITYPATCH)\n      pbReceiveItem(:PPMAX)\n\
-        \      $game_switches[632] = true\n    end\n  else\n    pbMessage(_INTL(\"\
-        Larch's Assistant: Gather at least 3 of Crownhaven's hidden Glassfall Slivers\
-        \ (or return after the Finale) to claim Larch's final-tier research kit!\"\
-        ))\n  end\nend"
+    - {script: "if $game_switches[632]\n  pbMessage(_INTL(\"Larch's Assistant: Every Glassfall Sliver logged and catalogued! Professor Larch says your fieldwork saved\
+        \ Velmora a decade of guesswork.\"))\nelse\n  slivers = [622, 623, 624, 630, 631].count { |sw| $game_switches[sw] }\n  pbMessage(_INTL(\"Larch's Research\
+        \ Stall: Final Glassfall Sliver Exchange! Crownhaven Slivers logged here: {1}/5 (Basilica Bell, Memorial Garden, Sanctum Window, Arena Stands, Spire Scaffold).\"\
+        , slivers))\n  if slivers >= 3 || $game_switches[160]\n    pbMessage(_INTL(\"Larch's Assistant: Remarkable resonance data! Professor Larch left this Master-tier\
+        \ prize kit for the challenger who gathered Crownhaven's Slivers!\"))\n    if pbReceiveItem(:ABILITYPATCH)\n      pbReceiveItem(:PPMAX)\n      $game_switches[632]\
+        \ = true\n    end\n  else\n    pbMessage(_INTL(\"Larch's Assistant: Gather at least 3 of Crownhaven's hidden Glassfall Slivers (or return after the Finale)\
+        \ to claim Larch's final-tier research kit!\"))\n  end\nend"}
 - type: event
   name: Lost Property Clerk
-  at:
-  - 21
-  - 33
+  at: [21, 33]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
+  - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Lost-Property Clerk: Seven days of forty thousand visitors, and somehow our
-      Lost-Property Tent has only ever received ONE item.'
-    - 'Lost-Property Clerk: A crumpled Ebbmouth wharf receipt from months ago: ''THE
-      BOY (4 EELS, DAILY)''. A silver-haired delegate came by three times pretending
-      it wasn''t his before finally tucking it inside his coat.'
+    commands: ['Lost-Property Clerk: Seven days of forty thousand visitors, and somehow our Lost-Property Tent has only ever received ONE item.', 'Lost-Property Clerk:
+        A crumpled Ebbmouth wharf receipt from months ago: ''THE BOY (4 EELS, DAILY)''. A silver-haired delegate came by three times pretending it wasn''t his before
+        finally tucking it inside his coat.']
 - type: event
   name: Pavilion Surveyor
-  at:
-  - 10
-  - 31
+  at: [10, 31]
   pages:
-  - graphic:
-      sprite: NPC 20
-      dir: down
+  - graphic: {sprite: NPC 20, dir: down}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Accord Surveyor: Ashkaar''s tent peg is four inches across the chalk line into
-      Isenmar''s plot! Neither delegation will speak to the other, so they both dictate
-      increasingly rude notes through me.'
-    - 'Accord Surveyor: I''m strongly tempted to grab a wet sponge and redraw the
-      chalk line four inches north — don''t tell Clerk-Superior Fenwright!'
+    commands: ['Accord Surveyor: Ashkaar''s tent peg is four inches across the chalk line into Isenmar''s plot! Neither delegation will speak to the other, so they
+        both dictate increasingly rude notes through me.', 'Accord Surveyor: I''m strongly tempted to grab a wet sponge and redraw the chalk line four inches north
+        — don''t tell Clerk-Superior Fenwright!']
 - type: event
   name: Exhibition Kiosk Clerk
-  at:
-  - 38
-  - 33
+  at: [38, 33]
   pages:
-  - graphic:
-      sprite: NPC 19
-      dir: down
+  - graphic: {sprite: NPC 19, dir: down}
     trigger: action
     commands:
-    - script: "if !defined?(Prismfall::Festival)\n  pbMessage(_INTL(\"Exhibition Kiosk:\
-        \ Step north up the Grand Processional Way to reach the Temple-Arena of the\
-        \ Blessing!\"))\nelse\n  cmds = [_INTL(\"Enter Exhibition Match\"), _INTL(\"\
-        View Live Festival Bracket\"), _INTL(\"Cancel\")]\n  ch = pbMessage(_INTL(\"\
-        Exhibition Kiosk: Official Festival Grounds schedule — Pageant Bout, Garden\
-        \ Match & more!\"), cmds, cmds.length)\n  if ch == 0\n    res = (Prismfall::Festival.exhibition_menu\
-        \ rescue nil)\n    if res.nil?\n      pbMessage(_INTL(\"Exhibition Kiosk:\
-        \ Exhibitions open from Day 3 onward (or right after challengers finish their\
-        \ bracket rounds)!\"))\n    end\n  elsif ch == 1\n    Prismfall::Festival.show_bracket\
-        \ rescue pbMessage(_INTL(\"The bracket will post once the Festival Draw begins.\"\
-        ))\n  end\nend"
+    - {script: "if !defined?(Prismfall::Festival)\n  pbMessage(_INTL(\"Exhibition Kiosk: Step north up the Grand Processional Way to reach the Temple-Arena of the\
+        \ Blessing!\"))\nelse\n  cmds = [_INTL(\"Enter Exhibition Match\"), _INTL(\"View Live Festival Bracket\"), _INTL(\"Cancel\")]\n  ch = pbMessage(_INTL(\"Exhibition\
+        \ Kiosk: Official Festival Grounds schedule — Pageant Bout, Garden Match & more!\"), cmds, cmds.length)\n  if ch == 0\n    res = (Prismfall::Festival.exhibition_menu\
+        \ rescue nil)\n    if res.nil?\n      pbMessage(_INTL(\"Exhibition Kiosk: Exhibitions open from Day 3 onward (or right after challengers finish their bracket\
+        \ rounds)!\"))\n    end\n  elsif ch == 1\n    Prismfall::Festival.show_bracket rescue pbMessage(_INTL(\"The bracket will post once the Festival Draw begins.\"\
+        ))\n  end\nend"}
 - type: item
   name: Item RareCandy
-  at:
-  - 53
-  - 10
+  at: [53, 10]
   item: RARECANDY
   hidden: false
 - type: item
   name: Item ChoiceBand
-  at:
-  - 8
-  - 10
+  at: [8, 10]
   item: CHOICEBAND
   hidden: false
 - type: item
   name: Hidden PPMax
-  at:
-  - 30
-  - 28
+  at: [30, 28]
   item: PPMAX
   hidden: true
 - type: event
   name: Warden Kaito (Festival Veteran)
-  at:
-  - 32
-  - 28
+  at: [32, 28]
   pages:
-  - graphic:
-      sprite: KAITO
-      dir: down
+  - commands:
+    - {script: 'pfm_face("Warden Kaito (Festival Veteran)", :player)'}
+    - '\pf[KAITO,happy,,Warden Kaito (Festival Veteran)]Kaito: Good to see you on the grounds, kid. Wait till the Quarterfinal on Day Four — no rookie bench, no swaps,
+      just an honest dojo fight.'
     trigger: action
     move: fixed
-    commands:
-    - script: "if $game_self_switches[[499, @event_id, \"A\"]]\n  pbMessage(_INTL(\"\
-        \\\\pf[KAITO,happy]Kaito: From Cap 20 in Ferrow's Landing to beating my full\
-        \ veteran squad at Cap 95. Go win the whole Festival, kid!\"))\nelse\n  pbMessage(_INTL(\"\
-        \\\\pf[KAITO,happy]Kaito: Remember those five red Poké Balls I put back on\
-        \ the rack in Ferrow's Landing?\"))\n  pbMessage(_INTL(\"\\\\pf[KAITO,neutral]Kaito:\
-        \ No swaps today. Full Level 95 veteran six — Sawk, Mega Lucario, and the\
-        \ whole dojo behind them!\"))\n  if pbConfirmMessage(_INTL(\"Challenge Warden\
-        \ Kaito's full Level 95 Veteran Team?\"))\n    setBattleRule(\"field\", :COLOSSEUM)\
-        \ if defined?(FieldEffects)\n    if TrainerBattle.start(:LEADER_KAITO, \"\
-        Kaito\", 100)\n      $game_self_switches[[499, @event_id, \"A\"]] = true\n\
-        \      $game_map.need_refresh = true\n      pbMessage(_INTL(\"\\\\pf[KAITO,happy]Kaito:\
-        \ Hahaha! What a bout! Take this Focus Sash — you'll want it against Valen's\
-        \ Level 100 squad!\"))\n      pbReceiveItem(:FOCUSSASH)\n    end\n  end\n\
-        end"
+    graphic: {sprite: KAITO, dir: down}
+    story: ch20
+  - commands:
+    - {script: 'pfm_face("Warden Kaito (Festival Veteran)", :player)'}
+    - {script: 'Prismfall::Festival.set_day(4) if defined?(Prismfall::Festival)'}
+    - '\pf[KAITO,happy,,Warden Kaito (Festival Veteran)]Kaito: Zero seals to eighteen, kid. Look how far your boots carried you.'
+    - 'Kaito: No rookies today. No holding the door half-shut.'
+    - {script: 'Pokemon.play_cry(:LUCARIO) rescue nil'}
+    - '\pf[KAITO,neutral,,Warden Kaito (Festival Veteran)]Kaito: After Marrowgate — after you stood beside me in Lucent instead of letting me hide behind my jaw-scar
+      — you''re the only trainer in Velmora I owe an honest fight.'
+    - '\pf[KAITO,angry,,Warden Kaito (Festival Veteran)]Kaito: Everything I''ve got! Stand up one more time, kid!'
+    - {script: 'setBattleRule("field", :COLOSSEUM) if defined?(FieldEffects)'}
+    - if: '(TrainerBattle.start(:LEADER_KAITO, "Kaito", 100) ? true : false)'
+      then:
+      - {script: 'Pokemon.play_cry(:LUCARIO) rescue nil'}
+      - '\pf[KAITO,happy,,Warden Kaito (Festival Veteran)]Kaito: Ha! Knocked my whole veteran line flat — and Sawk''s still trying to figure out how you cracked his
+        belt!'
+      - '\pf[KAITO,neutral,,Warden Kaito (Festival Veteran)]Kaito: A fist is a promise, \PN. And an open hand is the harder half. Go finish what we started on Elowen
+        Coast.'
+      - {script: 'pbReceiveItem(:FOCUSSASH)'}
+      - {script: '$game_variables[141] = 6 if $game_variables[141].to_i < 6
+
+          $game_map.need_refresh = true'}
+      - selfswitch: [A, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: KAITO, dir: down}
+    cond:
+      var: [CH20_STEP, 5]
+    story: ch20
+  - commands:
+    - {script: 'pfm_face("Warden Kaito (Festival Veteran)", :player)'}
+    - '\pf[KAITO,happy,,Warden Kaito (Festival Veteran)]Kaito: What a bout! Go catch your breath — Corvin''s looking for you over by Nadir''s pavilion before Day
+      Five.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: KAITO, dir: down}
+    cond:
+      var: [CH20_STEP, 6]
+    story: ch20
+- type: event
+  name: 'Ch20: Day 1 Opening Ceremony Herald'
+  pages:
+  - commands: ['Ceremony Herald: Enter your colors with Hierophant Ellery up at Basilica Close first — then the Opening Ceremony begins!']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 17, dir: down}
+  - commands:
+    - {script: 'Prismfall::Festival.start if defined?(Prismfall::Festival) && !Prismfall::Festival.started?
+
+        Prismfall::Festival.set_day(1) if defined?(Prismfall::Festival)'}
+    - 'Ceremony Herald: Eighteen Wardens, eighteen Plates, and sixteen contenders under one sky! The Festival of Champions is open!'
+    - {script: 'pbSEPlay("Crowd cheer", 85, 100) rescue nil
+
+        pbSEPlay("PF_Badge_Chord_18", 80, 100) rescue nil'}
+    - {wait: 24}
+    - {script: "if defined?(pfm_cutscene)\n  pfm_cutscene(:CH20_VISION)\nelse\n  $game_screen.start_flash(Color.new(255, 255, 255, 255), 36)\nend"}
+    - {wait: 30}
+    - '???: ...Little light.'
+    - '???: You have carried me far across the broken roads.'
+    - {script: 'pfm_cutscene(:CH20_VISION_END) if defined?(pfm_cutscene)'}
+    - {wait: 20}
+    - '\pf[JUNO,panic]Juno: \PN! Hey — hey, breathe! Look at me, you''re okay, you''re back in the stands!'
+    - if: (pf_choice(:ch16_rook) == :hold)
+      then:
+      - {script: 'pbSEPlay("Glitch Tear Static", 75, 95) rescue nil
+
+          pfm_flash(210, 240, 255, 12, 160)'}
+      - '\pf[ROOK,smug]Rook: Surprise, Crownhaven! Forty thousand pairs of eyes — roll the Spire vault tape!'
+      - '\pf[VOSS,neutral]Voss: Rogue contractor. Internal inquiry ongoing. Carry on with the draw, Hierophant.'
+    - {script: '$game_switches[156] = true
+
+        $game_variables[141] = 2 if $game_variables[141].to_i < 2
+
+        $game_map.need_refresh = true'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 17, dir: down}
+    cond:
+      var: [CH20_STEP, 1]
+  - commands: ['Ceremony Herald: The Festival of Champions is underway! Report to your next opponent across the pavilions.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: NPC 17, dir: down}
+    cond:
+      var: [CH20_STEP, 2]
+  at: [31, 21]
+  story: ch20
+- type: event
+  name: 'Ch20: Day 3 Envoy Okoro & Wenlows Empty Seat'
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {script: "pfm_face(\"Ch20: Day 3 Envoy Okoro & Wenlows Empty Seat\", :player) if defined?(pfm_face)\nPrismfall::Festival.set_day(3) if defined?(Prismfall::Festival)\n\
+        Pokemon.play_cry(:CHANSEY) rescue nil\nif $game_switches[222]\n  pbMessage(_INTL(\"\\\\pf[CORVIN,neutral,,Ch20: Day 3 Envoy Okoro & Wenlows Empty Seat]Corvin:\
+        \ Keep moving, \\\\PN — don't stand there leaking sympathy over my sterile gauze.\"))\n  pbMessage(_INTL(\"\\\\pf[CORVIN,sad,,Ch20: Day 3 Envoy Okoro & Wenlows\
+        \ Empty Seat]Corvin: The boy never shut up about seeing Crownhaven's eighteen lanterns. Swore he'd climb the highest terrace and drink hot milk till his teeth\
+        \ ached.\"))\n  pbMessage(_INTL(\"Corvin: So I reserved him the best seat on the terrace. Nobody has the poor taste to sit in it.\"))\n  pbMessage(_INTL(\"\
+        \\\\pf[CORVIN,neutral,,Ch20: Day 3 Envoy Okoro & Wenlows Empty Seat]Corvin: Right. Enough sentiment — hand me that linen roll before this Hawlucha pecks my\
+        \ other elbow and I bill you ₽0.\"))\nelse\n  pbMessage(_INTL(\"\\\\pf[CORVIN,sad,,Ch20: Day 3 Envoy Okoro & Wenlows Empty Seat]Corvin: Someone set Wenlow's\
+        \ dented bandage tin on an empty stool beside Nadir's banner with an untouched cup of warm milk. He'd have loved these pavilions.\"))\nend\nif !(Prismfall::Choices.made?(:ch20_envoy)\
+        \ rescue false)\n  pbMessage(_INTL(\"\\\\pf[OKORO,neutral]Okoro: Good afternoon, Champion-hopeful. The Concert sent me across Hallow Strait to decide permanent\
+        \ Severance — closing Velmora's sea-lanes for a century.\"))\n  pbMessage(_INTL(\"Okoro: Every topside report calls your Bleed an incurable contagion. Bring\
+        \ me hard proof otherwise before sunset, or I stamp the wax.\"))\n  proofs = 0\n  proofs += 1 if $game_switches[131]\n  proofs += 1 if $game_switches[144]\n\
+        \  proofs += 1 if $game_switches[221] || $game_switches[222]\n  ch = if proofs >= 2\n         pbMessage(_INTL(\"Answer Envoy Delphine Okoro:\"), [_INTL(\"\
+        Present the evidence.\"), _INTL(\"Plead with her.\")], 1)\n       else\n         pbMessage(_INTL(\"Answer Envoy Delphine Okoro:\"), [_INTL(\"Plead with her.\"\
+        )], 1)\n         1\n       end\n  if ch == 0\n    pf_choose(:ch20_envoy, :proof) if defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\pf[OKORO,neutral,dots]Okoro:\
+        \ ...Induced. Mechanically accelerated. Not caught — caused. And therefore curable.\"))\n    pbMessage(_INTL(\"\\\\pf[OKORO,happy]Okoro: I will file against\
+        \ Severance tonight. The Concert reads what is written on official letterhead — and I write very loudly.\"))\n  else\n    pf_choose(:ch20_envoy, :plea) if\
+        \ defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\pf[OKORO,sad]Okoro: I believe every earnest word you just spoke, child. I still have to draft Severance on\
+        \ the data in front of me.\"))\n  end\nend\n$game_variables[141] = 5 if $game_variables[141].to_i < 5\n$game_map.need_refresh = true"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: CORVIN, dir: down}
+    cond:
+      var: [CH20_STEP, 4]
+  - commands: ['\pf[CORVIN,neutral,,Ch20: Day 3 Envoy Okoro & Wenlows Empty Seat]Corvin: Warden Kaito is stretching his knuckles by the south pavilion for Day Four.
+        Don''t keep your old teacher waiting.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: CORVIN, dir: down}
+    cond:
+      var: [CH20_STEP, 5]
+  - commands:
+    - {script: 'pfm_face("Ch20: Day 3 Envoy Okoro & Wenlows Empty Seat", :player)'}
+    - {script: 'Prismfall::Festival.set_day(5) if defined?(Prismfall::Festival)'}
+    - '\pf[LARCH,neutral]Larch: Sovereign. I brought — it''s foolish — kelp tea.'
+    - '\pf[BRANN,panic,sweat]Brann: Don''t.'
+    - {wait: 20}
+    - '\pf[VALEN,happy]Valen: That''s rather good.'
+    - '\pf[LARCH,shocked,shock]Larch: ...THIRTY YEARS! THIRTY YEARS I''VE MADE THAT TEA!'
+    - '\pf[BRANN,crying]Brann: He''s dying, Imelda, his taste buds turned to crystal—'
+    - '\pf[VALEN,deadpan]Valen: My tongue is fine, Brann. Tastes like the sea I was born by.'
+    - '\pf[LARCH,crying]Larch: I''m not crying, it''s the—'
+    - '\pf[VALEN,happy]Valen: The tea. Yes. Very strong.'
+    - {script: 'pfm_tone(-22, -20, -8, 40, 24)'}
+    - {wait: 20}
+    - if: $game_switches[222]
+      then: ['\pf[CORVIN,neutral,,Ch20: Day 3 Envoy Okoro & Wenlows Empty Seat]Corvin: A word in the shade, \PN. I''ve been checking Valen''s pulse privately for
+          three days. Don''t breathe a syllable to Hollis''s clerks.', 'Corvin: He has days left — perhaps not even a week. Every breath he takes is holding eighteen
+          roaring Plates quiet with his own crystallizing bones.', '\pf[CORVIN,sad,,Ch20: Day 3 Envoy Okoro & Wenlows Empty Seat]Corvin: And he''s still going to
+          step onto that Prism Arena floor on Day Seven and give you everything left in his lungs. Be gentle with what you say to him tonight.']
+      else: ['Sanctum Physician: The Accord Council thinks His Grace is merely resting between rounds. He isn''t.', 'Sanctum Physician: He has days left — perhaps
+          not even a week. Every breath he takes is holding eighteen roaring Plates quiet with his own crystallizing bones.', 'Sanctum Physician: And he''s still
+          going to step onto that Prism Arena floor on Day Seven and give you everything left in his lungs. Be gentle with what you say to him tonight.']
+    - {script: 'pfm_tone(0, 0, 0, 0, 24)'}
+    - {script: '$game_variables[141] = 7 if $game_variables[141].to_i < 7
+
+        $game_map.need_refresh = true'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: CORVIN, dir: down}
+    cond:
+      var: [CH20_STEP, 6]
+  - commands: ['\pf[CORVIN,sad,,Ch20: Day 3 Envoy Okoro & Wenlows Empty Seat]Corvin: Go to Basilica Square for Dorian''s play, then answer Valen''s summons up in
+        the Sanctum.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: CORVIN, dir: down}
+    cond:
+      var: [CH20_STEP, 7]
+  at: [30, 20]
+  story: ch20
+- type: event
+  name: 'Ch20: Day 6 Semifinal (Kestrel K8)'
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {script: "pfm_face(\"Ch20: Day 6 Semifinal (Kestrel K8)\", :player) if defined?(pfm_face)\nPrismfall::Festival.set_day(6) if defined?(Prismfall::Festival)\n\
+        if $game_switches[971]\n  # S971 ON: Day-0 Basilica Crypts already cleared — Kestrel fights bare-handed in TEAM COMPOST colors from Turn 1!\n  pbSEPlay(\"\
+        Crowd cheer\", 85, 105) rescue nil\n  pbMessage(_INTL(\"\\\\pf[KESTREL,smug,,Ch20: Day 6 Semifinal (Kestrel K8)]Kestrel: Already left Aurelian Voss's fancy\
+        \ hardware smashed at the bottom of Princess Maren's Crypts before Day One, didn't I?\"))\n  pbMessage(_INTL(\"\\\\pf[KESTREL,neutral,,Ch20: Day 6 Semifinal\
+        \ (Kestrel K8)]Kestrel: Ten months ago on Ferrow's coast I told you I don't do fair fights. Turns out I lied — and you already beat the worst version of me\
+        \ down in the dark.\"))\n  pbMessage(_INTL(\"\\\\pf[KESTREL,happy,,Ch20: Day 6 Semifinal (Kestrel K8)]Kestrel: No borrowed metal today, \\\\PN. Just equals!\
+        \ Just Morwen's blade, our teams, and the rematch we owe Tidewatch Station!\"))\n  Pokemon.play_cry(:AEGISLASH) rescue nil\n  $game_screen.start_flash(Color.new(255,\
+        \ 240, 175, 130), 18) rescue nil\n  if (pf_choice(:ch18_kestrel_ring) == :give_now rescue false)\n    pbSEPlay(\"Anim/HealBell\", 80, 120) rescue nil\n  \
+        \  pbMessage(_INTL(\"\\\\pf[KESTREL,sad,,Ch20: Day 6 Semifinal (Kestrel K8)]Kestrel: Mum. You answered me down in the Crypts — answer me one more time up\
+        \ under the lights!\"))\n    pbMessage(_INTL(\"\\\\pf[KESTREL,happy,,Ch20: Day 6 Semifinal (Kestrel K8)]Kestrel: Look at that shine, \\\\PN — let's tear this\
+        \ stadium roof off!\"))\n  end\nelse\n  # S971 OFF: Aegislash refuses the Meridian Gauntlet; Kestrel rips it off and hurls it into the moat!\n  Pokemon.play_cry(:AEGISLASH)\
+        \ rescue nil\n  pbSEPlay(\"Anim/metal\", 85, 85) rescue nil\n  $game_screen.start_shake(3, 14, 10) rescue nil\n  pbWait(0.3)\n  pbSEPlay(\"Anim/Water1\",\
+        \ 85, 95) rescue nil\n  pbSEPlay(\"Crowd gasp\", 80, 100) rescue nil\n  pbMessage(_INTL(\"\\\\pf[KESTREL,angry,,Ch20: Day 6 Semifinal (Kestrel K8)]Kestrel:\
+        \ Ten months ago I told you I don't do fair fights!\"))\n  pbMessage(_INTL(\"Kestrel: Turns out I lied! If I beat you, \\\\PN — I beat YOU!\"))\n  Pokemon.play_cry(:AEGISLASH)\
+        \ rescue nil\n  $game_screen.start_flash(Color.new(255, 240, 175, 160), 20) rescue nil\n  pbSEPlay(\"Crowd cheer\", 90, 105) rescue nil\n  if (pf_choice(:ch18_kestrel_ring)\
+        \ == :give_now rescue false)\n    pbSEPlay(\"Anim/HealBell\", 80, 120) rescue nil\n    pbMessage(_INTL(\"\\\\pf[KESTREL,sad,,Ch20: Day 6 Semifinal (Kestrel\
+        \ K8)]Kestrel: Mum. Just this once. Answer me.\"))\n    pbMessage(_INTL(\"\\\\pf[KESTREL,neutral,,Ch20: Day 6 Semifinal (Kestrel K8)]Kestrel: ...She'd have\
+        \ hated that Gauntlet. Come on, \\\\PN — show me everything!\"))\n  end\nend\nif Prismfall.rival_battle(:RIVAL_KESTREL, \"Kestrel\", 8, field: :PRISM_ARENA)\n\
+        \  pbSEPlay(\"GUI trainer card open\", 70, 95) rescue nil\n  pbMessage(_INTL(\"\\\\pf[YSOLDE,neutral]Ysolde: Ten years I kept her seal unbroken, Kestrel.\
+        \ You're ready to read it now.\"))\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad,,Ch20: Day 6 Semifinal (Kestrel K8)]Kestrel: \\\"Kestrel. I didn't fail. I chose.\
+        \ There was a child in the light and I was nearest, and I'd have wanted someone to choose you.\\\"\"))\n  pbMessage(_INTL(\"Kestrel: \\\"Be the kind of Vane\
+        \ that's nearest when it matters. I love you more than my seat, more than my name, more than my Plate. — Mum.\\\"\"))\n  pbMessage(_INTL(\"\\\\pf[KESTREL,neutral,,Ch20:\
+        \ Day 6 Semifinal (Kestrel K8)]Kestrel: ...Then you take Valen tomorrow, \\\\PN. Take him for both of us.\"))\n  pbMessage(_INTL(\"Kestrel: Juno's pulling\
+        \ everyone onto the Glassfall Memorial Garden terrace tonight for hot cider. Don't skip out on us before dawn.\"))\n  pfm_item(:MORWENS_LETTER, 1, \"Morwen's\
+        \ Letter\") if defined?(pfm_item)\n  $game_variables[114] = 5\n  $game_variables[141] = 14 if $game_variables[141].to_i < 14\n  $game_map.need_refresh = true\n\
+        end"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: KESTREL, dir: down}
+    cond:
+      var: [CH20_STEP, 12]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH20_STEP, 14]
+    through: true
+  at: [28, 22]
+  story: ch20
 - type: event
   name: 'Quest: Lost Property'
-  at:
-  - 30
-  - 22
+  at: [30, 22]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
+  - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:TRIAL_CR_LOST_PROPERTY)
+    - {script: 'pf_trial_talk(:TRIAL_CR_LOST_PROPERTY)'}
 - type: event
   name: 'Quest: The Pavilion Line'
-  at:
-  - 29
-  - 21
+  at: [29, 21]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
+  - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:TRIAL_CR_DELEGATION_DISPUTE)
-- name: 'Ch20: Day 1 Opening Ceremony Herald'
-  pages:
-  - graphic:
-      sprite: NPC 17
-      dir: down
-    trigger: action
-    move: fixed
-    commands:
-    - 'Ceremony Herald: Eighteen Wardens, eighteen Plates, and sixteen contenders
-      under one sky! The Festival of Champions is open!'
-    - script: $game_switches[156] = true; $game_variables[141] = 2 if $game_variables[141]
-        < 2
-  type: event
-  at:
-  - 31
-  - 21
-- name: 'Ch20: Day 2 Round of 16 (Juno J4 / Dynamic Draw)'
-  pages:
-  - graphic:
-      sprite: JUNO
-      dir: down
-    trigger: action
-    move: fixed
-    commands:
-    - '\pf[JUNO,happy,,Juno Hale]Juno: Round of Sixteen! Level 95 — no holding back,
-      just like we promised on the dock!'
-    - if: 'Prismfall.rival_battle(:RIVAL_JUNO, "Juno", 4, field: :PRISM_ARENA)'
-      then:
-      - '\pf[JUNO,happy,,Juno Hale]Juno: You''re through to the Quarterfinals! Meet
-        me in the Memorial Garden Court when you catch your breath.'
-      - script: $game_variables[141] = 3 if $game_variables[141] < 3
-  type: event
-  at:
-  - 28
-  - 20
-- name: 'Ch20: Day 3 Envoy Okoro & Wenlows Empty Seat'
-  pages:
-  - graphic:
-      sprite: CORVIN
-      dir: down
-    trigger: action
-    move: fixed
-    commands:
-    - '\pf[CORVIN,sad,,Corvin Mott]Corvin: I left the chair beside me empty, with
-      Wenlow''s tin on the sill. He''d have loved the pavilions.'
-    - 'Envoy Delphine Okoro: Foreign delegations are watching Velmora''s Festival
-      closely. Tell me honestly — is the Accord united or fracturing?'
-    - choices:
-      - Show Envoy Okoro the proof so foreign eyes watch Voss.
-      - Make a personal plea to watch the Finals closely.
-      cancel: 1
-      branches:
-      - - script: pf_choose(:ch20_envoy, :proof)
-        - 'Envoy Okoro: Then my dispatches go out tonight. Voss won''t act in the
-          dark.'
-      - - script: pf_choose(:ch20_envoy, :plea)
-        - 'Envoy Okoro: Diplomatic — I''ll watch the Finals closely myself.'
-    - script: $game_variables[141] = 5 if $game_variables[141] < 5
-  type: event
-  at:
-  - 30
-  - 20
-- name: 'Ch20: Day 5 Corvin Warning (The Good Tea)'
-  pages:
-  - graphic:
-      sprite: CORVIN
-      dir: down
-    trigger: action
-    move: fixed
-    commands:
-    - '\pf[CORVIN,sad,,Corvin Mott]Corvin: Listen carefully. I just examined Sovereign
-      Valen — the crystal has already passed his collarbone.'
-    - '\pf[CORVIN,angry,,Corvin Mott]Corvin: Whatever happens in the Final, he is
-      burning himself to hold the Plates steady. Go to the Night of Masques, then
-      answer his summons.'
-    - script: $game_variables[141] = 7 if $game_variables[141] < 7
-  type: event
-  at:
-  - 32
-  - 20
-- name: 'Ch20: Day 6 Semifinal (Kestrel K8)'
-  pages:
-  - graphic:
-      sprite: KESTREL
-      dir: down
-    trigger: action
-    move: fixed
-    commands:
-    - '\pf[KESTREL,neutral,,Kestrel Vane]Kestrel: Day Six. Semifinal. Everything from
-      Ferrow''s Landing to the Archive led right here — show me everything!'
-    - if: 'Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 8, field: :PRISM_ARENA)'
-      then:
-      - '\pf[KESTREL,happy,,Kestrel Vane]Kestrel: ...You beat me fair. Take Morwen''s
-        letter — and win tomorrow for both of us.'
-      - script: $game_variables[141] = 14 if $game_variables[141] < 14
-  type: event
-  at:
-  - 28
-  - 22
+    - {script: 'pf_trial_talk(:TRIAL_CR_DELEGATION_DISPUTE)'}
 raw: data/raw/499.npy

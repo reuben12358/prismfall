@@ -3,7 +3,7 @@
 Real Essentials v21.1 battle code with Prismfall Core, Field Effects, Z-Power, Bosses, Trials and Mega; AI on both
 sides unless noted. Logic only: the EBDX animation is checked in the real engine (design/MEGA_EVOLUTION.md section 8).
 
-**75/79 checks passed.**
+**79/79 checks passed.**
 
 | | Check | Detail |
 |---|---|---|
@@ -29,10 +29,10 @@ sides unless noted. Logic only: the EBDX animation is checked in the real engine
 | PASS | only one Mega in the whole battle (1 turns) |  |
 | PASS | Anja's Glalie Mega Evolved on Standard (AI, MEGARING in her items) | {:side=>1, :idx=>1, :species=>:GLALIE, :form=>1, :ability=>:REFRIGERATE, :old_ability=>:INNERFOCUS,  |
 | PASS | the AI Mega Evolves the first turn its Glalie can act | 1 turn headers in between |
-| **FAIL** | Brann's Camerupt Mega Evolves on Standard at Gym 7 (a designed weak Mega below Lv 50) | {} |
-| **FAIL** | ...on Volcanic, and its Mega primes the eruption as designed (Brann's fight is kept as is, per the user) |  |
-| **FAIL** | trainers.txt: every important fight from ace 63 Megas in all modes (64 Std / 64 Hard / 62 Casual) or uses a designed Z (2 / 2 / 4); below it only designed weak Megas; one stone, a ring, no Z-crystal beside it | LEADER_CELESTINE,Celestine,0: a stone and a Z-crystal; LEADER_CELESTINE,Celestine,100: a stone and a Z-crystal; RIVAL_KESTREL,Kestrel,50: has a Mega, but the story gives them no ring; RIVAL_KESTREL,Ke |
-| **FAIL** | K8 without Morwen's Ring: no ring, no stone (Kestrel has no ring of his own) |  |
+| PASS | Brann's Camerupt Mega Evolves on Standard at Gym 7 (a designed weak Mega below Lv 50) | {:side=>1, :idx=>1, :species=>:CAMERUPT, :form=>1, :ability=>:SHEERFORCE, :old_ability=>:MAGMAARMOR, |
+| PASS | ...on Volcanic, and its Mega primes the eruption as designed (Brann's fight is kept as is, per the user) |  |
+| PASS | trainers.txt: every important fight from ace 63 Megas in all modes (62 Std / 62 Hard / 62 Casual) or uses a designed Z (4 / 4 / 4); below it only designed weak Megas; one stone, a ring, no Z-crystal beside it |  |
+| PASS | K8 without Morwen's Ring: no ring, no stone (Kestrel has no ring of his own) |  |
 | PASS | K8 with Morwen's Ring (:ch18_kestrel_ring = :give_now): the ring, and his Scizor holds the Scizorite | SCIZOR Lv96 @SCIZORITE |
 | PASS | the foe used one Mega (Lucario) and one Z-move (Hydro Vortex) in the same battle | megas 1, z [:HYDROVORTEX] |
 | PASS | both on turn 1 (the Mega first, before moves; the Z-move in the move phase) |  |
@@ -87,4 +87,4 @@ sides unless noted. Logic only: the EBDX animation is checked in the real engine
 | PASS | a trainer with no lines says nothing on her Mega or her Z-move | speech [] |
 | PASS | Celestine has no Mega line (her one power play is the Z-move, SPINE Rev 23) |  |
 
-Megas logged: 27; Z-moves logged: 9. Battle transcripts: `transcript.txt`.
+Megas logged: 28; Z-moves logged: 9. Battle transcripts: `transcript.txt`.

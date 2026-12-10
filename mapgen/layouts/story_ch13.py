@@ -57,7 +57,7 @@ import yaml
 TAG = 'ch13'
 STEP = 'CH13_STEP'
 SE.NAMES.update({'ILSA': 'Ilsa', 'JUNO': 'Juno', 'KAITO': 'Kaito', 'VALEN': 'Valen', 'ROWAN': 'Rowan',
-                 'CELESTINE': 'Celestine', 'KROLL': 'Kroll', 'MARCHETTI': 'Marchetti', 'VOSS': 'Voss'})
+                 'CELESTINE': 'Celestine', 'KROLL': 'Kroll', 'MARCHETTI': 'Marchetti', 'VOSS': 'Voss', 'SIGRUN': 'Sigrun'})
 FILES = {953: '953_lucent_glass_court.yaml', 954: '954_lucent_court_undercroft.yaml',
          955: '955_mindscape_lower_crownhaven.yaml', 956: '956_mindscape_chapel.yaml',
          756: '756_kingsmead.yaml', 742: '742_mirror_mere.yaml', 751: '751_verdigris_pc.yaml',
@@ -346,9 +346,51 @@ JAILER_TALK = [IF('$game_variables[@@CH13_STEP] >= 6 && $game_variables[@@CH13_S
     N('Jailer', "These stone stairs drop down into the Sealed Stacks. The Concordance Original is kept under glass down there.")])]
 
 
+ILSA_SIGRUN_CLASH = [
+    MV('Sigrun (Hallway Clash)', ['face_player']),
+    MV('Flygon (hallway)', show('Followers/FLYGON', 4) + ['through_on', 'step_anime_on'], wait=False),
+    MV('Ilsa (hallway)', show('ILSA', 6) + ['through_on', 'turn_right']),
+    S('Pokemon.play_cry(:FLYGON, 0, 75, 100) rescue nil'), {'wait': 12},
+    S('Pokemon.play_cry(:HATTERENE, 0, 70, 105) rescue nil\npfm_flash(210, 230, 255, 8, 90)'), {'wait': 14},
+    P('ILSA', 'deadpan', "Ashkaar's royal seat is empty for tomorrow's Tribunal, Lady Ashfall. Did your father forget to tell you he's boycotting the Accord?", '', 'Ilsa (hallway)'),
+    MV('Sigrun (Hallway Clash)', ['turn_left']),
+    P('SIGRUN', 'neutral', "I didn't ride through three days of mountain sleet on my father's orders, Provost Marr.", '', 'Sigrun (Hallway Clash)'),
+    N('Sigrun', "I wear the Drake Seal. I'm here to check on Valen before seventy observers tear him apart in your glass dome tomorrow."),
+    {'wait': 18},
+    P('ILSA', 'angry', "\"Check on Valen.\" Listen to you. Even the way you stand outside his door sounds like him.", '', 'Ilsa (hallway)'),
+    N('Ilsa', "Five years he wouldn't answer my letters from Lucent without an Accord clerk reading them first—yet every winter you were riding his courtyard in Crownhaven!"),
+    P('ILSA', 'angry', "He taught you how to hold a Dragon, Sigrun. He taught me how to shut a door!", '', 'Ilsa (hallway)'),
+    P('SIGRUN', 'angry', "Say true, Ilsa—do you honestly think I begged to be his understudy?!", '', 'Sigrun (Hallway Clash)'),
+    N('Sigrun', "My own father calls me the Sovereign's collared hound in front of Wyrmrest's entire legion!"),
+    N('Sigrun', "And yours? Your father spent five years drilling me on Accord law and never ONCE let me ask why his left sleeve is buttoned down to his knuckle—until I figured out he was measuring me for his coffin!"),
+    {'wait': 30},
+    P('ILSA', 'shocked', "...Measuring you? You know about his arm?!", '', 'Ilsa (hallway)'),
+    P('SIGRUN', 'sad', "I know he's dying behind that grey glove, Ilsa. And I know the day he realized this ferry child might carry the Crown instead of me...", '', 'Sigrun (Hallway Clash)'),
+    N('Sigrun', "I felt relief so ugly it made me sick to my stomach."),
+    {'wait': 30},
+    P('ILSA', 'sad', "...He still didn't call me inside when he arrived tonight.", '', 'Ilsa (hallway)'),
+    P('SIGRUN', 'neutral', "He didn't call me inside either. Take the oath-letter—give it to him yourself, if you can stand opening his door.", '', 'Sigrun (Hallway Clash)'),
+    S('pbSEPlay("GUI storage put down", 70, 95)'), {'wait': 14},
+    MV('Sigrun (Hallway Clash)', ['face_player', 'wait 16', 'through_on', 'down', 'down', 'down', {'opacity': 0}], wait=False),
+    MV('Flygon (hallway)', ['through_on', 'down', 'down', 'down', {'opacity': 0}]),
+    {'wait': 18},
+    S('pfm_face("Ilsa (hallway)", :player)'),
+    P('ILSA', 'neutral', "...Don't say a word, \\PN. Go find Juno in the Cloister Garden. She needs someone who actually knows how to listen.", '', 'Ilsa (hallway)'),
+    MV('Ilsa (hallway)', ['through_on', 'up', 'up', {'opacity': 0}]),
+    S('pfm_set(:ch13_ilsa_sigrun_clash, true)'),
+    {'selfswitch': ['A', True]}]
+
+
 def events_344():
     return [at(ev('Veil (cloister)', page([]), page(VEIL, cond=V(6), trigger='autorun'), page([], cond=V(7))), 0, 0),
-            at(ev('Mindscape (after)', page([]), page(MIND_AFTER, cond=V(5, self='A'), trigger='autorun'), page([], cond=V(6))), 1, 0)]
+            at(ev('Mindscape (after)', page([]), page(MIND_AFTER, cond=V(5, self='A'), trigger='autorun'), page([], cond=V(6))), 1, 0),
+            at(ev('Sigrun (Hallway Clash)',
+                  page([], through=True),
+                  page(ILSA_SIGRUN_CLASH, 'SIGRUN', 'down', cond=V(7)),
+                  page([], cond={'self': 'A'}, through=True),
+                  page([], cond=V(8), through=True)), 20, 15),
+            walk_on('Flygon (hallway)', 21, 15),
+            walk_on('Ilsa (hallway)', 19, 15)]
 
 
 def pages_344(spec):
@@ -415,13 +457,14 @@ COURT = {   # name: (sheet, x, y, dir)   the PC stands at the witness rail (15, 
     'Rowan (court)': ('ROWAN', 13, 10, 8), 'Guard (court) 1': ('trainer_WARDGUARD', 12, 10, 8),
     'Guard (court) 2': ('trainer_WARDGUARD', 14, 10, 8),
     'Juno (court)': ('JUNO', 8, 13, 6), 'Kaito (court)': ('KAITO', 8, 14, 6), 'Celestine (court)': ('CELESTINE', 8, 15, 6),
+    'Sigrun (court)': ('SIGRUN', 8, 16, 6),
     'Ellery (court)': ('trainer_CANTOR', 16, 15, 8), 'Chorister (court) 1': ('trainer_CANTOR', 15, 16, 8),
     'Chorister (court) 2': ('trainer_CANTOR', 16, 16, 8), 'Chorister (court) 3': ('trainer_CANTOR', 17, 16, 8),
     'Ossarian (court)': ('trainer_GENTLEMAN', 18, 13, 4), 'Thane observer (court)': ('NPC 26', 19, 14, 4),
     'Dominar envoy (court)': ('NPC 20', 18, 15, 4),
     'Lawyer (court) 1': ('trainer_MERIDIAN_AGENT_M', 19, 12, 4), 'Lawyer (court) 2': ('trainer_MERIDIAN_AGENT_M', 20, 12, 4),
     'Press (court)': ('NPC 14', 21, 14, 4), 'Grey hat (court)': ('NPC 12', 19, 16, 4)}
-COURT_EXTRA = [('Sharpedo (court)', 15, 13), ('Ralts (court)', 9, 14)]
+COURT_EXTRA = [('Sharpedo (court)', 15, 13), ('Ralts (court)', 9, 14), ('Lucario (court)', 7, 14)]
 
 SESSION = [
     # (The Glass Court: a round chamber under a dome of clear glass, with the upside-down city hanging in the sky
@@ -460,23 +503,37 @@ SESSION = [
     MV('Juno (court)', ['turn_down']), {'wait': 40}]
 MARROWGATE = [
     N(CLERK, "Does any Warden wish to add to the record?"),
-    {'wait': 50},                                                                            # (Silence. Then Kaito stands.)
-    MV('Kaito (court)', ['through_on', 'right', 'turn_up', 'through_off']),
-    P('KAITO', 'neutral', "Marrowgate. Fifteen years ago. My orders. My unit.", '', 'Kaito (court)'),
-    N('Kaito', "I sealed the gate. They were still knocking."),
-    N('Kaito', "(looking up at the white chair) On the Sovereign's order."),
-    # (Nobody speaks. Valen doesn't deny it. He looks at Kaito for a long moment, and then down at his gloved hand.)
-    S('pfm_face("Valen (court)", "Kaito (court)")'), {'wait': 60}, MV('Valen (court)', ['turn_down']), {'wait': 40},
-    # (Then the kings' gallery erupts: the Thane's observer on his feet, the Dominar's envoy laughing, the Ossarian
-    #  writing very fast.)
-    S('pbSEPlay("Crowd gasp", 80, 100)'),
+    {'wait': 40},
+    S('pbSEPlay("Glitch Tear Static", 70, 95)\n3.times { pbSEPlay("Anim/Knock", 80, 65); pbWait(0.32) }'), {'wait': 14},
+    N('Audio-Crystal (AF 285)', "PLEASE! CAPTAIN! MY DAUGHTER'S STILL BREATHING—OPEN THE GATE—!"),
+    N('Audio-Crystal (AF 285)', "...Sovereign's seal holds! Weld the latch! Weld it shut!"),
+    S('pfm_cast({ "Lucario (court)" => ["Followers/LUCARIO", 9, 14, 6] })\npfm_flash(80, 160, 255, 10, 140)\n(Pokemon.play_cry(:LUCARIO) rescue nil)'),
+    MV('Lucario (court)', [{'jump': [0, 0]}, 'turn_up']), {'wait': 16},
+    P('JUNO', 'shocked', "...Kaito? No—Warden Kaito?!", 'exclaim', 'Juno (court)'),
+    MV('Kaito (court)', ['through_on', 'right', 'right', 'turn_up', 'through_off']),
+    P('KAITO', 'sad', "Turn the crystal off. You don't need a recording. I remember every single knock.", '', 'Kaito (court)'),
+    P('KAITO', 'sad', "Marrowgate. Autumn, AF 285. Seventy-four citizens inside the stone perimeter when the Bleed veil closed.", '', 'Kaito (court)'),
+    N('Kaito', "The courier brought Sovereign Valen's white wax seal at dusk: \"Seal the iron gate before the fracture reaches Elowen's highway. Let nothing cross out.\""),
+    N('Kaito', "My orders. My unit. My hands on the iron crossbar."),
+    S('pbSEPlay("GUI storage pick up", 70, 95)'), {'wait': 18},
+    P('KAITO', 'sad', "Every rookie in my dojo thinks I took this scar fighting a wild Magmortar on the cliffs.", '', 'Kaito (court)'),
+    N('Kaito', "Ten seconds after my men finished welding the iron latch red-hot... my old partner Lucario howled—because he could still feel living Auras pounding on the far side of the bars."),
+    P('KAITO', 'crying', "I couldn't stand it. I dropped my cloak, grabbed the red-hot iron bare-handed, and threw my jaw and shoulder against that welded gate trying to pry it back open!", '', 'Kaito (court)'),
+    N('Kaito', "Ten seconds too late. The iron held. And the knocking stopped before midnight."),
+    N('Kaito', "That's why my new Riolu couldn't bear the sound of an iron latch. He felt it in my hands from the day he hatched."),
+    S('pfm_face("Valen (court)", "Kaito (court)")'), {'wait': 50}, MV('Valen (court)', ['turn_down']), {'wait': 36},
+    P('ILSA', 'shocked', "...Father? You signed that order? You watched him carry it alone for fifteen years?!", 'exclaim', 'Ilsa (court)'),
+    P('SIGRUN', 'sad', "...Say true, Valen. Tell this hall it wasn't your seal!", '', 'Sigrun (court)'),
+    {'wait': 40},
+    S('pbSEPlay("Crowd gasp", 85, 100)'),
     MV('Thane observer (court)', [{'jump': [0, 0]}, 'turn_up'], wait=False),
     MV('Dominar envoy (court)', ['turn_down', 'turn_up', 'turn_down', 'turn_up'], wait=False),
     S('3.times { pbSEPlay("GUI storage pick up", 40, 160); pbWait(0.2) }'),
     S('pf_emote("Clerk (court)", :exclaim)'),
     gavel(3),
     N(CLERK, "ORDER—"),
-    MV('Kaito (court)', ['through_on', 'left', 'turn_right', 'through_off'])]
+    MV('Kaito (court)', ['through_on', 'left', 'left', 'turn_right', 'through_off']),
+    MV('Lucario (court)', ['through_on', 'left', 'left', 'turn_right', 'through_off'])]
 TOLD = [MV('player', ['up']), murmur(4), {'wait': 30}, MV('player', ['down', 'turn_up'])]
 TESTIMONY = [
     N(CLERK, "The court calls the Unimprinted witness."),

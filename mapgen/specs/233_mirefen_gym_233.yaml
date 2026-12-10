@@ -65,7 +65,7 @@ events:
       - 'Corvin: Your case sings. I''d have that looked at.'
       - 'Corvin: Not by me. I''m busy.'
       - {script: 'pbReceiveItem(:TM06)'}
-      - 'Corvin: Toxic. Slow, patient, and unforgiving.'
+      - 'Corvin: Poison Jab. Close in, quick, and they go home feeling worse.'
       - 'Corvin: It''s the bedside manner I was never taught. And that badge says Pokémon up to level fifty-six will heed you.'
       - 'Corvin: The ferrymen will teach yours Surf. Lake Sallow''s that way.'
       - 'Corvin: Cindervault''s past it. Don''t drink the lake either.'

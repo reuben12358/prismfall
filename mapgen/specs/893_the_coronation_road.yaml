@@ -26,541 +26,355 @@ tileset: 55
 events:
 - type: event
   name: The Empty Final Plinth
-  at:
-  - 52
-  - 11
+  at: [52, 11]
   pages:
   - trigger: action
     commands:
-    - script: "if $game_player.y < 11\n  pbSEPlay(\"Anim/Saint7\", 80, 100) rescue\
-        \ nil\n  $game_screen.start_flash(Color.new(245, 240, 255, 130), 14) rescue\
-        \ nil\n  pbWait(0.35)\n  pname = ($player && $player.name && !$player.name.empty?)\
-        \ ? $player.name : \"THE UNBOUND\"\n  pbMessage(_INTL(\"Behind the empty plinth,\
-        \ out of sight of the Festival crowds, a name is already chiseled and dusted\
-        \ clean into the unpolished white marble:\"))\n  pbMessage(_INTL(\"\\\"XIII.\
-        \ {1} — AF 300. THE ONE THE PLATES COULD NOT COUNT.\\\"\", pname))\n  if !$game_switches[644]\n\
-        \    $game_switches[644] = true\n    pbSEPlay(\"Anim/Shiny sparkle\", 80,\
-        \ 115) rescue nil\n    pbWait(0.3)\n    pbMessage(_INTL(\"Tucked inside the\
-        \ marble chisel-seam at the base of the plinth lies a gleaming bottle.\"))\n\
-        \    pbReceiveItem(:PPMAX)\n  end\nelse\n  pbMessage(_INTL(\"THE FINAL PLINTH\
-        \ — Polished white Crownstone, waiting empty at the crest of the Coronation\
-        \ Road for the next Sovereign's statue.\"))\n  pbMessage(_INTL(\"The front\
-        \ face is completely blank... Wait — faint fresh chisel-marks catch the light\
-        \ around the BACK of the plinth.\"))\nend"
+    - {script: "if $game_player.y < 11\n  pbSEPlay(\"Anim/Saint7\", 80, 100) rescue nil\n  $game_screen.start_flash(Color.new(245, 240, 255, 130), 14) rescue nil\n\
+        \  pbWait(0.35)\n  pname = ($player && $player.name && !$player.name.empty?) ? $player.name : \"THE UNBOUND\"\n  pbMessage(_INTL(\"Behind the empty plinth,\
+        \ out of sight of the Festival crowds, a name is already chiseled and dusted clean into the unpolished white marble:\"))\n  pbMessage(_INTL(\"\\\"XIII. {1}\
+        \ — AF 300. THE ONE THE PLATES COULD NOT COUNT.\\\"\", pname))\n  if !$game_switches[644]\n    $game_switches[644] = true\n    pbSEPlay(\"Anim/Shiny sparkle\"\
+        , 80, 115) rescue nil\n    pbWait(0.3)\n    pbMessage(_INTL(\"Tucked inside the marble chisel-seam at the base of the plinth lies a gleaming bottle.\"))\n\
+        \    pbReceiveItem(:PPMAX)\n  end\nelse\n  pbMessage(_INTL(\"THE FINAL PLINTH — Polished white Crownstone, waiting empty at the crest of the Coronation Road\
+        \ for the next Sovereign's statue.\"))\n  pbMessage(_INTL(\"The front face is completely blank... Wait — faint fresh chisel-marks catch the light around the\
+        \ BACK of the plinth.\"))\nend"}
 - type: sign
   name: Statue I. Sovereign Aurel
-  at:
-  - 43
-  - 37
+  at: [43, 37]
   post: false
   text: 'I. SOVEREIGN AURELIA THE PEACE-BEARER (AF 0)
 
-    First to walk this marble ridge on foot after the sundering. Her statue holds
-    an empty open scale.'
+    First to walk this marble ridge on foot after the sundering. Her statue holds an empty open scale.'
 - type: sign
   name: Statue II. Sovereign Cori
-  at:
-  - 43
-  - 33
+  at: [43, 33]
   post: false
   text: 'II. SOVEREIGN CORIN THE BUILDER (AF 28)
 
-    Raised the Eighteen Gates and decreed that no carriage or dragon may bear a king
-    up this avenue.'
+    Raised the Eighteen Gates and decreed that no carriage or dragon may bear a king up this avenue.'
 - type: sign
   name: Statue III. Sovereign Mar
-  at:
-  - 43
-  - 29
+  at: [43, 29]
   post: false
   text: 'III. SOVEREIGN MAREN THE BRIDGE-MAKER (AF 61)
 
-    Spanned the Sulfur Reach and signed the Charter of Pilgrim''s Rest so every kingdom
-    sleeps under one roof.'
+    Spanned the Sulfur Reach and signed the Charter of Pilgrim''s Rest so every kingdom sleeps under one roof.'
 - type: sign
   name: Statue IV. Sovereign Aldr
-  at:
-  - 43
-  - 25
+  at: [43, 25]
   post: false
   text: 'IV. SOVEREIGN ALDRIC OF THE BELLS (AF 98)
 
-    Hung the eighteen bronze chimes in the Basilica spire; his pedestal still hums
-    faintly in high wind.'
+    Hung the eighteen bronze chimes in the Basilica spire; his pedestal still hums faintly in high wind.'
 - type: sign
   name: Statue V. Sovereign Serap
-  at:
-  - 36
-  - 12
+  at: [36, 12]
   post: false
   text: 'V. SOVEREIGN SERAPHINA THE GLASS-WEAVER (AF 134)
 
-    Set the sunburst prism mosaics along the processional way so sunlight splits into
-    all eighteen colours.'
+    Set the sunburst prism mosaics along the processional way so sunlight splits into all eighteen colours.'
 - type: sign
   name: Statue VI. Sovereign Torv
-  at:
-  - 41
-  - 12
+  at: [41, 12]
   post: false
   text: 'VI. SOVEREIGN TORVALD THE UNBENT (AF 169)
 
-    Born in Isenmar''s fjords; he refused an Ashkaar tribute and instead opened the
-    winter sea-lanes.'
+    Born in Isenmar''s fjords; he refused an Ashkaar tribute and instead opened the winter sea-lanes.'
 - type: sign
   name: Statue VII. Sovereign Nad
-  at:
-  - 59
-  - 37
+  at: [59, 37]
   post: false
   text: 'VII. SOVEREIGN NADIRA OF THE DUNES (AF 203)
 
     Brought Ossaria''s scholar-masons to Crownhaven and founded the Concordance Archive.'
 - type: sign
   name: Statue VIII. Sovereign Ca
-  at:
-  - 59
-  - 33
+  at: [59, 33]
   post: false
   text: 'VIII. SOVEREIGN CASSIAN THE QUIET (AF 231)
 
-    Spoke only twelve words at his coronation: ''Listen to the people who built the
-    road beneath your feet.'''
+    Spoke only twelve words at his coronation: ''Listen to the people who built the road beneath your feet.'''
 - type: sign
   name: Statue IX. Sovereign Elar
-  at:
-  - 59
-  - 29
+  at: [59, 29]
   post: false
   text: 'IX. SOVEREIGN ELARA OF THE BLOSSOMS (AF 256)
 
-    Planted the weeping cherry avenues flanking the Coronation Road so every spring
-    remembers peace.'
+    Planted the weeping cherry avenues flanking the Coronation Road so every spring remembers peace.'
 - type: sign
   name: Statue X. Sovereign Rowan
-  at:
-  - 59
-  - 25
+  at: [59, 25]
   post: false
   text: 'X. SOVEREIGN ROWAN-THE-ELDER (AF 272)
 
-    Served a single Festival decade and retired to Elowen''s orchards without taking
-    a royal pension.'
+    Served a single Festival decade and retired to Elowen''s orchards without taking a royal pension.'
 - type: sign
   name: Statue XI. Sovereign Morw
-  at:
-  - 61
-  - 12
+  at: [61, 12]
   post: false
   text: 'XI. SOVEREIGN MORWEN VANE (AF 284 — REFUSED)
 
-    A weathered statue whose face was never finished; beneath the veil, someone laid
-    a fresh white ribbon.'
+    A weathered statue whose face was never finished; beneath the veil, someone laid a fresh white ribbon.'
 - type: sign
   name: Statue XII. Sovereign Val
-  at:
-  - 66
-  - 12
+  at: [66, 12]
   post: false
   text: 'XII. SOVEREIGN VALEN CORRIGAN (AF 290)
 
-    The last Sovereign crowned before the Glassfall. Carved with one hand resting
-    on the railing, looking south.'
+    The last Sovereign crowned before the Glassfall. Carved with one hand resting on the railing, looking south.'
 - type: sign
   name: Coronation Road South Plaque
-  at:
-  - 48
-  - 49
+  at: [48, 49]
   post: false
   text: 'THE CORONATION ROAD — Imperial Processional Highway.
 
-    Walked once by every Sovereign, on foot, from Sovereign''s Ascent (886) to Crownhaven''s
-    Eighteen Gates (480).'
+    Walked once by every Sovereign, on foot, from Sovereign''s Ascent (886) to Crownhaven''s Eighteen Gates (480).'
 - type: sign
   name: Eighteen Gates Approach Sign
-  at:
-  - 47
-  - 9
+  at: [47, 9]
   post: false
   text: 'NORTH ARCH: LOWER CROWNHAVEN — THE EIGHTEEN GATES (480).
 
     The Peace of Plates is in effect throughout the Festival of Champions!'
 - type: warp
   name: To Ascent Summit 1
-  at:
-  - 49
-  - 53
-  to:
-    map: 886
-    x: 15
-    y: 2
-    dir: down
+  at: [49, 53]
+  to: {map: 886, x: 15, y: 2, dir: down}
   se: Door exit
 - type: warp
   name: To Ascent Summit 2
-  at:
-  - 50
-  - 53
-  to:
-    map: 886
-    x: 15
-    y: 2
-    dir: down
+  at: [50, 53]
+  to: {map: 886, x: 15, y: 2, dir: down}
   se: Door exit
 - type: warp
   name: To Ascent Summit 3
-  at:
-  - 51
-  - 53
-  to:
-    map: 886
-    x: 15
-    y: 2
-    dir: down
+  at: [51, 53]
+  to: {map: 886, x: 15, y: 2, dir: down}
   se: Door exit
 - type: warp
   name: To Ascent Summit 4
-  at:
-  - 52
-  - 53
-  to:
-    map: 886
-    x: 15
-    y: 2
-    dir: down
+  at: [52, 53]
+  to: {map: 886, x: 15, y: 2, dir: down}
   se: Door exit
 - type: warp
   name: To Ascent Summit 5
-  at:
-  - 53
-  - 53
-  to:
-    map: 886
-    x: 15
-    y: 2
-    dir: down
+  at: [53, 53]
+  to: {map: 886, x: 15, y: 2, dir: down}
   se: Door exit
 - type: warp
   name: To Ascent Summit 6
-  at:
-  - 54
-  - 53
-  to:
-    map: 886
-    x: 15
-    y: 2
-    dir: down
+  at: [54, 53]
+  to: {map: 886, x: 15, y: 2, dir: down}
   se: Door exit
 - type: warp
   name: To Lower Crownhaven 1
-  at:
-  - 49
-  - 0
-  to:
-    map: 480
-    x: 45
-    y: 72
-    dir: up
+  at: [49, 0]
+  to: {map: 480, x: 45, y: 72, dir: up}
   se: Door enter
 - type: warp
   name: To Lower Crownhaven 2
-  at:
-  - 50
-  - 0
-  to:
-    map: 480
-    x: 45
-    y: 72
-    dir: up
+  at: [50, 0]
+  to: {map: 480, x: 45, y: 72, dir: up}
   se: Door enter
 - type: warp
   name: To Lower Crownhaven 3
-  at:
-  - 51
-  - 0
-  to:
-    map: 480
-    x: 45
-    y: 72
-    dir: up
+  at: [51, 0]
+  to: {map: 480, x: 45, y: 72, dir: up}
   se: Door enter
 - type: warp
   name: To Lower Crownhaven 4
-  at:
-  - 52
-  - 0
-  to:
-    map: 480
-    x: 45
-    y: 72
-    dir: up
+  at: [52, 0]
+  to: {map: 480, x: 45, y: 72, dir: up}
   se: Door enter
 - type: warp
   name: To Lower Crownhaven 5
-  at:
-  - 53
-  - 0
-  to:
-    map: 480
-    x: 45
-    y: 72
-    dir: up
+  at: [53, 0]
+  to: {map: 480, x: 45, y: 72, dir: up}
   se: Door enter
 - type: warp
   name: To Lower Crownhaven 6
-  at:
-  - 54
-  - 0
-  to:
-    map: 480
-    x: 45
-    y: 72
-    dir: up
+  at: [54, 0]
+  to: {map: 480, x: 45, y: 72, dir: up}
   se: Door enter
 - type: trainer
   name: Trainer(3)
-  at:
-  - 51
-  - 34
+  at: [51, 34]
   sight: 3
   dir: down
   sprite: trainer_COOLTRAINER_F
-  trainer:
-  - STREAMER
-  - Kiri
-  intro: 'Festival Hopeful Kiri: Eighteen badges?! Hold everything — battle me right
-    here on the Coronation Road before you walk through the Eighteen Gates!'
-  after: 'Festival Hopeful Kiri: WHOA!! Chat— uh, crowds — did you see that?! You''re
-    winning the whole Festival!!'
-  rules:
-  - setBattleRule("field", :GRAND_STAGE)
+  trainer: [STREAMER, Kiri]
+  intro: 'Festival Hopeful Kiri: Eighteen badges?! Hold everything — battle me right here on the Coronation Road before you walk through the Eighteen Gates!'
+  after: 'Festival Hopeful Kiri: WHOA!! Chat— uh, crowds — did you see that?! You''re winning the whole Festival!!'
+  rules: ['setBattleRule("field", :GRAND_STAGE)']
 - type: event
   name: Festival Processional Medic
-  at:
-  - 11
-  - 25
+  at: [11, 25]
   pages:
-  - graphic:
-      sprite: NPC 11
-      dir: down
+  - graphic: {sprite: NPC 11, dir: down}
     trigger: action
     commands:
-    - script: "if pbConfirmMessage(_INTL(\"Festival Medic: Walked all the way up Sovereign's\
-        \ Ascent? Let our Crownhaven healers refresh your Pokémon before the Eighteen\
-        \ Gates!\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn { $player.heal_party\
-        \ if $player }\n  pbMessage(_INTL('Festival Medic: Shining and ready for the\
-        \ Grand Stage! Enjoy the Festival of Champions!'))\nelse\n  pbMessage(_INTL(\"\
-        The hearth stays lit whenever your team needs warmth.\"))\nend"
+    - {script: "if pbConfirmMessage(_INTL(\"Festival Medic: Walked all the way up Sovereign's Ascent? Let our Crownhaven healers refresh your Pokémon before the Eighteen\
+        \ Gates!\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL('Festival Medic: Shining and ready for\
+        \ the Grand Stage! Enjoy the Festival of Champions!'))\nelse\n  pbMessage(_INTL(\"The hearth stays lit whenever your team needs warmth.\"))\nend"}
 - type: event
   name: Coronation Souvenir Merchant
-  at:
-  - 83
-  - 36
+  at: [83, 36]
   pages:
-  - graphic:
-      sprite: NPC 18
-      dir: down
+  - graphic: {sprite: NPC 18, dir: down}
     trigger: action
     commands:
-    - script: 'pbMessage(_INTL(''Festival Merchant: Eighteen-colour ribbons, Grand
-        Stage seeds, and championship provisions right on the Coronation Road!''))
+    - {script: 'pbMessage(_INTL(''Festival Merchant: Eighteen-colour ribbons, Grand Stage seeds, and championship provisions right on the Coronation Road!''))
 
-        pbPokemonMart([:ULTRABALL, :PREMIERBALL, :FULLRESTORE, :MAXREVIVE, :HYPERPOTION,
-        :FULLHEAL, :MAGICALSEED, :ELEMENTALSEED, :FOCUSSASH, :EXPERTBELT])'
+        pbPokemonMart([:ULTRABALL, :PREMIERBALL, :FULLRESTORE, :MAXREVIVE, :HYPERPOTION, :FULLHEAL, :MAGICALSEED, :ELEMENTALSEED, :FOCUSSASH, :EXPERTBELT])'}
 - type: event
   name: Elowen Spectator
-  at:
-  - 47
-  - 36
+  at: [47, 36]
   pages:
-  - graphic:
-      sprite: NPC 04
-      dir: right
+  - graphic: {sprite: NPC 04, dir: right}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Elowen Spectator: Look at their badge case — all eighteen Seals shining together!
-      Walk tall up the Coronation Road!'
+    commands: ['Elowen Spectator: Look at their badge case — all eighteen Seals shining together! Walk tall up the Coronation Road!']
 - type: event
   name: Isenmar Spectator
-  at:
-  - 56
-  - 36
+  at: [56, 36]
   pages:
-  - graphic:
-      sprite: NPC 07
-      dir: left
+  - graphic: {sprite: NPC 07, dir: left}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Isenmar Spectator: From Rimeholt''s snows to Crownhaven''s blossoms — best
-      Festival in thirty years!'
+    commands: ['Isenmar Spectator: From Rimeholt''s snows to Crownhaven''s blossoms — best Festival in thirty years!']
 - type: event
   name: Zenith Spectator
-  at:
-  - 47
-  - 30
+  at: [47, 30]
   pages:
-  - graphic:
-      sprite: NPC 13
-      dir: right
+  - graphic: {sprite: NPC 13, dir: right}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Zenith Spectator: Count the twelve statues of every past Sovereign! Not one
-      of them rode a carriage up this hill — every single one walked.'
+    commands: ['Zenith Spectator: Count the twelve statues of every past Sovereign! Not one of them rode a carriage up this hill — every single one walked.']
 - type: event
   name: Ossaria Spectator
-  at:
-  - 56
-  - 30
+  at: [56, 30]
   pages:
-  - graphic:
-      sprite: NPC 16
-      dir: left
+  - graphic: {sprite: NPC 16, dir: left}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Ossaria Spectator: Have you seen the empty thirteenth plinth up at the crest?
-      Word is the royal masons polished it yesterday morning!'
+    commands: ['Ossaria Spectator: Have you seen the empty thirteenth plinth up at the crest? Word is the royal masons polished it yesterday morning!']
 - type: event
   name: Ashkaar Delegate
-  at:
-  - 47
-  - 24
+  at: [47, 24]
   pages:
-  - graphic:
-      sprite: trainer_ASHKAAR_SOLDIER_F
-      dir: right
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_F, dir: right}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Ashkaar Delegate: Even Dominar Hrothgar''s banner hangs beside Isenmar''s inside
-      the Eighteen Gates today. Strange, good times.'
+    commands: ['Ashkaar Delegate: Even Dominar Hrothgar''s banner hangs beside Isenmar''s inside the Eighteen Gates today. Strange, good times.']
 - type: event
   name: Antumbra Choir Pilgrim
-  at:
-  - 56
-  - 24
+  at: [56, 24]
   pages:
-  - graphic:
-      sprite: NPC 15
-      dir: left
+  - graphic: {sprite: NPC 15, dir: left}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Choir Pilgrim: Look closely at Statue XI — Sovereign Morwen Vane. Somebody
-      still brings a fresh white ribbon before every Festival.'
+    commands: ['Choir Pilgrim: Look closely at Statue XI — Sovereign Morwen Vane. Somebody still brings a fresh white ribbon before every Festival.']
 - type: event
   name: Crest Mason
-  at:
-  - 45
-  - 11
+  at: [45, 11]
   pages:
-  - graphic:
-      sprite: NPC 19
-      dir: right
+  - graphic: {sprite: NPC 19, dir: right}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Royal Mason: Strange thing about that empty plinth in the center... Nobody
-      in my guild remembers carving the back of it, yet the stone''s warm to the touch.'
+    commands: ['Royal Mason: Strange thing about that empty plinth in the center... Nobody in my guild remembers carving the back of it, yet the stone''s warm to
+        the touch.']
 - type: event
   name: Eighteen-Gates Herald
-  at:
-  - 56
-  - 8
+  at: [56, 8]
   pages:
-  - graphic:
-      sprite: trainer_WARDGUARD
-      dir: left
+  - graphic: {sprite: trainer_WARDGUARD, dir: left}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Eighteen-Gates Herald: Step north through the grand arch into Lower Crownhaven
-      (480)! The Festival of Champions awaits!'
+    commands: ['Eighteen-Gates Herald: Step north through the grand arch into Lower Crownhaven (480)! The Festival of Champions awaits!']
 - type: event
   name: West Garden Pilgrim
-  at:
-  - 20
-  - 36
+  at: [20, 36]
   pages:
-  - graphic:
-      sprite: NPC 06
-      dir: down
+  - graphic: {sprite: NPC 06, dir: down}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Pilgrim: Nothing beats watching cherry petals drift across the reflecting pools
-      before the opening ceremony.'
+    commands: ['Pilgrim: Nothing beats watching cherry petals drift across the reflecting pools before the opening ceremony.']
 - type: event
   name: East Garden Musician
-  at:
-  - 77
-  - 36
+  at: [77, 36]
   pages:
-  - graphic:
-      sprite: NPC 12
-      dir: down
+  - graphic: {sprite: NPC 12, dir: down}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Festival Musician: Tuning eighteen brass bells for the parade! Can you hear
-      the Basilica spire answering from above the clouds?'
+    commands: ['Festival Musician: Tuning eighteen brass bells for the parade! Can you hear the Basilica spire answering from above the clouds?']
 - type: item
   name: Item Rare Candy
-  at:
-  - 13
-  - 32
+  at: [13, 32]
   item: RARECANDY
   hidden: false
 - type: item
   name: Item Magical Seed
-  at:
-  - 92
-  - 26
+  at: [92, 26]
   item: MAGICALSEED
   hidden: false
 - type: item
   name: Hidden Comet Shard
-  at:
-  - 30
-  - 48
+  at: [30, 48]
   item: COMETSHARD
   hidden: true
 - type: item
   name: Hidden Big Nugget
-  at:
-  - 74
-  - 48
+  at: [74, 48]
   item: BIGNUGGET
   hidden: true
-- name: 'Ch19: Crownhaven Approach Herald'
+- type: event
+  name: 'Ch19: Crownhaven Approach Herald'
   pages:
-  - graphic:
-      sprite: NPC 17
-      dir: down
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - 'Crownhaven Herald: Eighteen seals verified! The Eighteen Gates stand open for
-      the Festival of Champions!'
-    - script: $game_variables[140] = 13; $game_variables[102] = 20 if $game_variables[102]
-        < 20
-    - 'Welcome to Chapter 20: The Festival of Champions! Step north through the Eighteen
-      Gates into Crownhaven.'
-  type: event
-  at:
-  - 52
-  - 27
+    through: true
+  - commands:
+    - {script: 'pfm_face("Ch19: Crownhaven Approach Herald", :player)'}
+    - 'Saltmere Road-Hand: Nothing to see here, champion! Just... uh... completely Accord-approved festival drapery! Master Dorian says meet him in Basilica Square
+      on Day Five — and bring tissues!'
+    - '\pf[EDDA,happy,,Ch19: Crownhaven Approach Herald]Edda: Ha! Dorian''s about to give Chancellor Hollis an aneurysm in front of forty thousand people, and I''ve
+      got front-row seats!'
+    - '\pf[EDDA,neutral,,Ch19: Crownhaven Approach Herald]Edda: Sit down a minute, sprog. You didn''t think I''d miss watching you climb the last stair, did you?'
+    - 'Edda: Got a very long-odds bet riding on you walking back off that mountain on your own two feet. Drink your soup — Crownhaven''s air is thin.'
+    - {script: '$game_variables[140] = 13
+
+        $game_variables[102] = 20 if $game_variables[102].to_i < 20
+
+        Prismfall::Festival.start if defined?(Prismfall::Festival) && !Prismfall::Festival.started?
+
+        Prismfall::Festival.set_day(0) if defined?(Prismfall::Festival)
+
+        pf_chapter_card(20) if defined?(pf_chapter_card)
+
+        $game_map.need_refresh = true'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: EDDA, dir: down}
+    cond:
+      var: [CH19_STEP, 12]
+  - commands: ['\pf[EDDA,happy,,Ch19: Crownhaven Approach Herald]Edda: Crownhaven''s Eighteen Gates stand wide north of here, sprog. Go show ''em how a ferry kid
+        walks.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: EDDA, dir: down}
+    cond:
+      var: [CH19_STEP, 13]
+  at: [52, 27]
+  story: ch19
 raw: data/raw/893.npy

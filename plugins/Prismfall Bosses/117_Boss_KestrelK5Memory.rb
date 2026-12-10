@@ -38,7 +38,7 @@
 #          - Only Ace #6 Mega Gallade carries a final Rift Shield (+ last-stand surge).
 # Post-Battle: Pure spoken scene (zero narration) -> awards the SOLE LIFEORB
 #          in Prismfall (usable throughout the Festival!) and sets
-#          SW_KESTREL_MEMORY_CLEAR (971) for END_GOLDEN_DAWN!
+#          SW_KESTREL_MEMORY_CLEAR (971) for sole Life Orb, dynamic Day-6 K8 & Post-Game Dawn Spar!
 #===============================================================================
 class PokemonGlobalMetadata
   attr_accessor :pf_kestrel_k1_snapshot
@@ -48,7 +48,7 @@ end
 module Prismfall
   module KestrelMemoryGauntlet
     SW_K1_WON_6V6            = 970   # Dedicated switch (avoids Gym 16 Vault Door 481 collision!)
-    SW_KESTREL_MEMORY_CLEAR  = 971   # Best-Ending prereq (END_GOLDEN_DAWN) + sole Life Orb (avoids Gym 16 482!)
+    SW_KESTREL_MEMORY_CLEAR  = 971   # Sole Life Orb + dynamic Day-6 K8 + Post-Game Dawn Spar (avoids Gym 16 482!)
     SW_FESTIVAL_STARTED      = 156   # S156 CH20_CEREMONY_DONE (locks Normal Route spar!)
     VAR_CH20_STEP            = 141   # V141 >= 2 => Day 1 Opening Ceremony started
     VAR_FESTIVAL_DAY         = 103   # V103 >= 1 => Festival Day 1+

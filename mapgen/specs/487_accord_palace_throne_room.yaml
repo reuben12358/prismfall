@@ -48,47 +48,75 @@ events:
   name: Sovereign Valen
   at: [26, 16]
   pages:
-  - graphic: {sprite: VALEN, dir: down}
+  - commands:
+    - {script: 'pfm_face("Sovereign Valen", :player)'}
+    - '\pf[VALEN,neutral,,Sovereign Valen]Valen: Enjoy the early rounds of the Festival, \PN. Come up to my Sanctum after the Night of Masques — we have an honest
+      conversation waiting.'
     trigger: action
-    commands:
-    - {script: "if $game_switches[159] || $game_switches[160]\n  pbMessage(_INTL(\"The Sovereign Seat stands empty in quiet gold light. No hand turns to glass here\
-        \ anymore.\"))\nelsif $game_switches[193] || (Prismfall.ruin_route? rescue false)\n  pbMessage(_INTL(\"\\\\pf[VALEN,sad]Sovereign Valen: (He watches his own\
-        \ reflection in the polished marble dais, crystal creeping up his wrist.)\"))\n  pbMessage(_INTL(\"\\\\pf[VALEN,neutral]Sovereign Valen: You carry twenty-three\
-        \ graves behind your shadow, and something older than the Accord is laughing behind your eyes.\"))\n  pbMessage(_INTL(\"\\\\pf[AURELIUS,smug]Gilded King Aurelius\
-        \ (from the mirrored marble): Ten generations of clerks polishing the bars of their own cage, and calling the bruise 'duty.'\"))\n  pbMessage(_INTL(\"\\\\\
-        pf[VALEN,angry]Sovereign Valen: Tomorrow on the Ring, we settle whether Velmora belongs to ghosts or the living. Bring everything you have.\"))\n  $game_switches[158]\
-        \ = true\n  $game_variables[141] = 10 if $game_variables[141].to_i < 10\nelsif $game_switches[158]\n  pbMessage(_INTL(\"\\\\pf[VALEN,sad]Sovereign Valen:\
-        \ Go and sleep. One of us should. Tomorrow we meet properly inside the Concordance Ring.\"))\n  if $game_variables[141].to_i == 11 && pbConfirmMessage(_INTL(\"\
-        Begin Interlude V — \\\"The Last Night\\\" (view Valen's final vigil before dawn)?\"))\n    $game_variables[119] = 5\n    pf_interlude_start(5) if defined?(pf_interlude_start)\n\
-        \    pbMessage(_INTL(\"INTERLUDE V — THE LAST NIGHT. Before dawn in the Sanctum. Write the three letters at the mahogany desk, then look out the eastern window.\"\
-        ))\n  end\nelse\n  pbMessage(_INTL(\"Candlelight. A camp bed beside the throne dais. Sovereign Valen sits on the edge with his crystal arm resting on a cushion,\
-        \ like something borrowed he has to give back.\"))\n  pbMessage(_INTL(\"\\\\pf[VALEN,neutral]Sovereign Valen: Sit. I'm not going to defend myself. I'm going\
-        \ to explain. It's different. Slightly.\"))\n  pbMessage(_INTL(\"\\\\pf[VALEN,neutral]Sovereign Valen: Every ten years I bring the Plates home to Crownhaven,\
-        \ and every ten years Velmora endures. You noticed I never said 'thrives'. Nobody ever notices.\"))\n  pbMessage(_INTL(\"\\\\pf[VALEN,sad]Sovereign Valen:\
-        \ Morwen didn't cause the Glassfall. I let them say she did, because if the world knew the ceremony could fail, the kings would tear the Plates from the ground\
-        \ and we'd all drown.\"))\n  pbMessage(_INTL(\"\\\\pf[VALEN,sad]Sovereign Valen: I chose a country over a woman's name. I'd do it again. I hate that I'd do\
-        \ it again.\"))\n  pbMessage(_INTL(\"\\\\pf[VALEN,neutral]Sovereign Valen: When you beat me tomorrow — and you will — I'll put the Crown on you. The splinter\
-        \ in your heart will make it whole. You'll be... very lonely. I have no other door.\"))\n  ch = pbMessage(_INTL(\"How do you answer Sovereign Valen?\"), [\n\
-        \    _INTL(\"\\\"There's another door. The Hymn. We give them back.\\\"\"),\n    _INTL(\"\\\"Then I'll wear it. Somebody has to.\\\"\"),\n    _INTL(\"\\\"\
-        You don't get to decide that for me. Nobody does.\\\"\")\n  ], 1)\n  if ch == 0\n    pf_choose(:ch20_audience, :return) if defined?(pf_choose)\n    pbMessage(_INTL(\"\
-        \\\\pf[VALEN,angry]Sovereign Valen: And let eighteen cities go dark? Rimeholt drowns, Cindervault freezes —\"))\n    if $game_switches[151]\n      pbMessage(_INTL(\"\
-        You quote the third verse of the Hymn of Return: \\\"Not chained, not broken, not bought, not crowned: given back, as a gift is found.\\\"\"))\n      pbMessage(_INTL(\"\
-        \\\\pf[VALEN,shocked]Sovereign Valen: (Very quietly.) ...Maren wrote that. I thought it was a poem.\"))\n    end\n  elsif ch == 1\n    pf_choose(:ch20_audience,\
-        \ :keep) if defined?(pf_choose)\n    pbMessage(_INTL(\"Valen weeps. Once. He doesn't hide it, and he doesn't do it again.\"))\n  else\n    pf_choose(:ch20_audience,\
-        \ :refuse) if defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\pf[VALEN,happy]Sovereign Valen: Good. Then decide it yourself, tomorrow. That's all I ever wanted,\
-        \ and I never had the courage to want it out loud.\"))\n  end\n  $game_switches[158] = true\n  $game_variables[141] = 10 if $game_variables[141].to_i < 10\n\
-        \  pbMessage(_INTL(\"\\\\pf[VALEN,panic]Sovereign Valen: (Standing too fast, lifting the cracked Crown off his own head.) Wait. Tonight. I could do it tonight.\
-        \ Skip the Final — so I don't have to hurt you first.\"))\n  Prismfall.checkpoint(false)\n  early = pbMessage(_INTL(\"Valen holds the trembling Crown out\
-        \ toward you.\"), [_INTL(\"Don't let him.\"), _INTL(\"Let him set it on your brow tonight.\")], 1)\n  if early == 1\n    pbMessage(_INTL(\"(Ilsa's voice echoes\
-        \ from the colonnade: \\\"Don't let him hand you anything tonight. He's not thinking — he's drowning.\\\")\"))\n    pf_warn(\"Ilsa said: nothing from his\
-        \ hands tonight. A Crown taken early can be taken again.\")\n    if pbConfirmMessage(_INTL(\"Take the Crown tonight anyway?\"))\n      if defined?(Prismfall)\
-        \ && Prismfall.respond_to?(:game_over)\n        pbSEPlay(\"Mining ping\", 90, 60) rescue nil\n        pfm_flash(255, 240, 200, 10, 200)\n        pfm_go_chains\n\
-        \        Prismfall.game_over(:GO_EARLY_CROWN)\n      else\n        pbMessage(_INTL(\"The Crown was whole for one second. Then it was Meridian's.\"))\n   \
-        \   end\n    else\n      pbMessage(_INTL(\"\\\\pf[VALEN,sad]Sovereign Valen: ...No. You're right. Tomorrow. Properly. Go and sleep.\"))\n    end\n  else\n\
-        \    pbMessage(_INTL(\"\\\\pf[VALEN,sad]Sovereign Valen: (Lowering the Crown slowly.) ...No. You're right. Tomorrow. Properly. Go and sleep. One of us should.\"\
-        ))\n  end\nend"}
-  - cond: {switch: 159}
-    commands: []
+    move: fixed
+    graphic: {sprite: VALEN, dir: down}
+    story: ch20
+  - commands:
+    - {script: "pfm_face(\"Sovereign Valen\", :player) if defined?(pfm_face)\nif $game_switches[193] || (Prismfall.ruin_route? rescue false)\n  pbMessage(_INTL(\"\
+        \\\\pf[VALEN,neutral,,Sovereign Valen]Valen: You carry twenty-three graves behind your shadow, and something older than the Accord is laughing behind your\
+        \ eyes.\"))\n  pbMessage(_INTL(\"\\\\pf[AURELIUS,smug]Aurelius: Ten generations of clerks polishing the bars of their own cage, and calling the bruise duty.\"\
+        ))\n  pbMessage(_INTL(\"\\\\pf[VALEN,angry,,Sovereign Valen]Valen: Tomorrow on the Ring, we settle whether Velmora belongs to ghosts or the living. Bring\
+        \ everything you have.\"))\n  $game_switches[158] = true\n  $game_variables[141] = 10 if $game_variables[141].to_i < 10\n  $game_map.need_refresh = true\n\
+        else\n  pf_story_cg(\"cg_ch20_valen_audience\") if defined?(Prismfall::StoryCG)\n  pbMessage(_INTL(\"\\\\pf[VALEN,happy,,Sovereign Valen]Valen: Come in, \\\
+        \\PN. Close the latch before Brann sneaks back in to check whether I've eaten my broth. He's been hovering like an overprotective Coalossal since Tuesday.\"\
+        ))\n  pbMessage(_INTL(\"\\\\pf[VALEN,neutral,,Sovereign Valen]Valen: Sit down. I won't give you a throne-room defense. You walked eighteen roads; you've earned\
+        \ an honest explanation from a tired old man.\"))\n  pbMessage(_INTL(\"\\\\pf[VALEN,sad,,Sovereign Valen]Valen: Morwen Vane didn't crack the Crown in AF 290.\
+        \ Aurelian's buried coils did.\"))\n  pbMessage(_INTL(\"Valen: And I let the Accord pin her name to the glass anyway — because if the seven kings heard the\
+        \ Crown itself was cracked, the war you just stopped on Ossaria's dunes would have started ten years early.\"))\n  pbMessage(_INTL(\"Valen: I traded one brave\
+        \ woman's honor to buy a continent ten quiet winters. And the worst confession I owe you? I hate myself for it — and I'd still make the same ugly trade tomorrow.\"\
+        ))\n  pbMessage(_INTL(\"\\\\pf[VALEN,neutral,,Sovereign Valen]Valen: When you defeat me on Day Seven — and after watching you dismantle Kaito's full squad\
+        \ yesterday, I have zero illusions about my knees holding up — I mean to crown you Sovereign.\"))\n  pbMessage(_INTL(\"Valen: Your Legend splinter will mend\
+        \ the fissure in the Crown and hush all eighteen Plates for another century.\"))\n  pbMessage(_INTL(\"\\\\pf[VALEN,sad,dots,Sovereign Valen]Valen: You will\
+        \ be... impossibly lonely up here, child. Every friend you love will age while you sit still holding the sky. I am deeply sorry. I see no other door.\"))\n\
+        \  ch = pbMessage(_INTL(\"How do you answer Sovereign Valen?\"), [\n    _INTL(\"\\\"There's another door. The Hymn. We give them back.\\\"\"),\n    _INTL(\"\
+        \\\"Then I'll wear it. Somebody has to.\\\"\"),\n    _INTL(\"\\\"Nobody decides that for me.\\\"\")\n  ], 1)\n  if ch == 0\n    pf_choose(:ch20_audience,\
+        \ :return) if defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]\\\\PN: There's another door, Valen. Celestine's Hymn. We don't lock the Plates\
+        \ down — we give them back.\"))\n    pbMessage(_INTL(\"\\\\pf[VALEN,angry,,Sovereign Valen]Valen: Give them back?! Let eighteen cities go dark in one night?!\
+        \ Watch Lake Rime drown Anja's harbor and autumn kill Verdance's orchards?!\"))\n    if $game_switches[151]\n      pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]\\\
+        \\PN: \\\"Not chained, not broken, not bought, not crowned — given back, as a gift is found.\\\"\"))\n      pbMessage(_INTL(\"\\\\pf[VALEN,shocked,,Sovereign\
+        \ Valen]Valen: ...Princess Maren wrote that verse. I read the half-chorus for thirty years and assumed the rest was only an old nursery rhyme.\"))\n     \
+        \ pbMessage(_INTL(\"\\\\pf[VALEN,sad,,Sovereign Valen]Valen: ...Could eighteen frightened kingdoms really open their hands at once?\"))\n    end\n  elsif\
+        \ ch == 1\n    pf_choose(:ch20_audience, :keep) if defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]\\\\PN: Then I'll wear the Crown. Somebody\
+        \ has to keep them breathing.\"))\n    pbMessage(_INTL(\"\\\\pf[VALEN,sad,,Sovereign Valen]Valen: Fifteen years old, and already talking like a Sovereign.\
+        \ Forgive me, child.\"))\n  else\n    pf_choose(:ch20_audience, :refuse) if defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\pf[PLAYER,angry]\\\\PN: You don't\
+        \ get to hand me a prison sentence just because you're out of time. Nobody decides my life for me.\"))\n    pbMessage(_INTL(\"\\\\pf[VALEN,happy,,Sovereign\
+        \ Valen]Valen: Good. Truly good. Walk onto that floor on Day Seven and force Velmora to hear your answer yourself.\"))\n  end\n  $game_switches[158] = true\n\
+        \  $game_variables[141] = 10 if $game_variables[141].to_i < 10\n  pbMessage(_INTL(\"\\\\pf[VALEN,panic,,Sovereign Valen]Valen: Wait. Tonight. I could set\
+        \ the Crown on your brow tonight — skip the Final so I don't have to hurt your Pokémon first.\"))\n  Prismfall.checkpoint(false) if defined?(Prismfall) &&\
+        \ Prismfall.respond_to?(:checkpoint)\n  early = pbMessage(_INTL(\"Sovereign Valen holds the trembling Crown out toward you.\"), [_INTL(\"Don't let him.\"\
+        ), _INTL(\"Let him set the Crown on your brow tonight.\")], 1)\n  if early == 1\n    pbMessage(_INTL(\"\\\\pf[ILSA,angry]Ilsa: Don't let him hand you anything\
+        \ tonight! He's not thinking — he's drowning!\"))\n    pf_warn(\"Ilsa warned you: nothing from his hands tonight. A Crown taken early can be taken again.\"\
+        ) if defined?(pf_warn)\n    if pbConfirmMessage(_INTL(\"Take the Crown tonight anyway?\"))\n      pbSEPlay(\"Mining ping\", 90, 60) rescue nil\n      pfm_flash(255,\
+        \ 240, 200, 10, 200) if defined?(pfm_flash)\n      Prismfall.game_over(:GO_EARLY_CROWN)\n    else\n      pbMessage(_INTL(\"\\\\pf[VALEN,sad,,Sovereign Valen]Valen:\
+        \ ...No. You're right. Day Seven, then. Properly. Go and sleep.\"))\n    end\n  else\n    pbMessage(_INTL(\"\\\\pf[VALEN,sad,,Sovereign Valen]Valen: ...No.\
+        \ You're right. Day Seven, then. Properly. One of us should get some rest.\"))\n  end\n  $game_map.need_refresh = true\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: VALEN, dir: down}
+    cond:
+      var: [CH20_STEP, 9]
+    story: ch20
+  - commands:
+    - {script: 'pfm_face("Sovereign Valen", :player)'}
+    - '\pf[VALEN,sad,,Sovereign Valen]Valen: Speak with Ilsa in the colonnade before you head back down, \PN. Tomorrow is Kestrel''s Semifinal — and Day Seven is
+      ours.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: VALEN, dir: down}
+    cond:
+      var: [CH20_STEP, 10]
+    story: ch20
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: 159}
+    through: true
+    story: ch20
 - type: event
   name: Sanctum Writing Desk
   at: [26, 22]
@@ -148,50 +176,37 @@ events:
   at: [10, 27]
   item: NUGGET
   hidden: false
-- name: 'Ch20: Sovereign Valen Audience'
+- type: event
+  name: 'Ch20: Ilsa (Little Owl)'
   pages:
-  - graphic: {sprite: VALEN, dir: down}
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - {script: 'pf_story_cg(:CH20_VALEN) if defined?(Prismfall::StoryCG)'}
-    - '\pf[VALEN,neutral,,Sovereign Valen]Valen: Tomorrow you fight me at full strength — Level 100, no holding back. Before dawn, tell me: if I hand you the Crown
-      tonight without a battle, would you take it?'
-    - choices: [Earn it tomorrow — and return the Crown to Velmora., Earn it tomorrow — and keep the Crown steady., Refuse the Crown altogether., Take the Crown tonight
-          without a fight.]
-      cancel: 1
-      branches:
-      - - {script: 'pf_choose(:ch20_audience, :return)'}
-        - '\pf[VALEN,happy,,Sovereign Valen]Valen: Good. Velmora doesn''t need another handed-down throne.'
-      - - {script: 'pf_choose(:ch20_audience, :keep)'}
-        - '\pf[VALEN,neutral,,Sovereign Valen]Valen: Then prove at dawn you can carry its weight.'
-      - - {script: 'pf_choose(:ch20_audience, :refuse)'}
-        - '\pf[VALEN,sad,,Sovereign Valen]Valen: A hard answer. Meet me on the Ring anyway.'
-      - - {script: 'pbSEPlay("Mining ping", 90, 60) rescue nil
-
-            pfm_flash(255, 240, 200, 10, 200)
-
-            pfm_go_chains
-
-            Prismfall.game_over(:GO_EARLY_CROWN)'}
-    - {script: '$game_switches[158] = true; $game_variables[141] = 10 if $game_variables[141] < 10'}
-  type: event
-  at: [16, 17]
-- name: 'Ch20: Ilsa (Little Owl)'
-  pages:
-  - graphic: {sprite: ILSA, dir: down}
+    through: true
+  - commands:
+    - {script: "pfm_face(\"Ch20: Ilsa (Little Owl)\", :player) if defined?(pfm_face)\npf_story_cg(\"cg_ch20_little_owl_bedside\") if defined?(Prismfall::StoryCG)\n\
+        pbMessage(_INTL(\"\\\\pf[ILSA,neutral,,Ch20: Ilsa (Little Owl)]Ilsa: You chose a continent over a daughter for twenty years, Father. Fine. I heard why tonight\
+        \ — every word you never dared say aloud.\"))\npbMessage(_INTL(\"\\\\pf[ILSA,sad,,Ch20: Ilsa (Little Owl)]Ilsa: Then save your continent without making one\
+        \ more fifteen-year-old pay your invoice.\"))\npbMessage(_INTL(\"\\\\pf[VALEN,sad,dots]Valen: ...Little owl. You took them off.\"))\npbMessage(_INTL(\"\\\\\
+        pf[ILSA,sad,,Ch20: Ilsa (Little Owl)]Ilsa: It's quiet enough in here to listen now. Move over — your pillow's crooked.\"))\nch = pbMessage(_INTL(\"Ilsa glances\
+        \ back at you from the doorway.\"), [\n  _INTL(\"Promise Ilsa you will fight to free both Arceus and Valen.\"),\n  _INTL(\"Stay honest — you cannot promise\
+        \ what the Plates will do.\")\n], 1)\nif ch == 0\n  pf_choose(:sq_little_owl, :reconciled) if defined?(pf_choose)\n  pbMessage(_INTL(\"\\\\pf[ILSA,happy,,Ch20:\
+        \ Ilsa (Little Owl)]Ilsa: Thank you. I'll hold my Mind Plate steady for you tomorrow — and Sigrun and I will sit with him tonight.\"))\nelse\n  pf_choose(:sq_little_owl,\
+        \ :refused) if defined?(pf_choose)\n  pbMessage(_INTL(\"\\\\pf[ILSA,neutral,,Ch20: Ilsa (Little Owl)]Ilsa: Honest to the last. That's why my father trusts\
+        \ you. Go rest before your Semifinal.\"))\nend\npbWait(0.35)\npbSEPlay(\"Ring Glass Harmonic\", 50, 95) rescue nil\npbMessage(_INTL(\"\\\\pf[VALEN,neutral]Valen:\
+        \ Order, not justice. Thirty years ago I chose order so people could wake up tomorrow. Was I wrong?\"))\n$game_variables[141] = 12 if $game_variables[141].to_i\
+        \ < 12\n$game_map.need_refresh = true"}
     trigger: action
     move: fixed
-    commands:
-    - '\pf[ILSA,sad,,Ilsa Corrigan]Ilsa: He still calls me Little Owl when he thinks nobody is listening. Promise me you''ll save him if the Ring cracks.'
-    - choices: [Promise Ilsa you will fight to free both Arceus and Valen., Refuse — you cannot promise what the Plates will do.]
-      cancel: 1
-      branches:
-      - - {script: 'pf_choose(:sq_little_owl, :reconciled)'}
-        - '\pf[ILSA,happy,,Ilsa Corrigan]Ilsa: Thank you. I''ll hold my Mind Plate steady for you tomorrow.'
-      - - {script: 'pf_choose(:sq_little_owl, :refused)'}
-        - '\pf[ILSA,neutral,,Ilsa Corrigan]Ilsa: Honest to the last. That''s why my father trusts you.'
-    - {script: '$game_variables[141] = 12 if $game_variables[141] < 12'}
-  type: event
+    graphic: {sprite: ILSA, dir: down}
+    cond:
+      var: [CH20_STEP, 10]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH20_STEP, 12]
+    through: true
   at: [15, 16]
+  story: ch20
 raw: data/raw/487.npy

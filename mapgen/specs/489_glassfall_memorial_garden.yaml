@@ -24,238 +24,411 @@ rubric: true
 events:
 - type: sign
   name: Glassfall Memorial Cenotaph Plaque
-  at:
-  - 21
-  - 12
+  at: [21, 12]
   post: false
   text: 'GLASSFALL MEMORIAL GARDEN — AF 290.
 
-    ''In remembrance of the forty who stood beneath the broken Crown — and for those
-    who still sing to them until the light returns.'''
+    ''In remembrance of the forty who stood beneath the broken Crown — and for those who still sing to them until the light returns.'''
 - type: sign
   name: Glassfall Scar Fence Sign
-  at:
-  - 24
-  - 37
+  at: [24, 37]
   post: false
-  text: BEYOND THE SOUTH FENCE LIES THE GLASSFALL SCAR — Untended stone where forty
-    citizens wait in silent crystal.
+  text: BEYOND THE SOUTH FENCE LIES THE GLASSFALL SCAR — Untended stone where forty citizens wait in silent crystal.
 - type: warp
   name: To Basilica Close 1
-  at:
-  - 1
-  - 21
-  to:
-    map: 483
-    x: 69
-    y: 26
-    dir: left
+  at: [1, 21]
+  to: {map: 483, x: 69, y: 26, dir: left}
   se: Door enter
 - type: warp
   name: To Basilica Close 2
-  at:
-  - 1
-  - 22
-  to:
-    map: 483
-    x: 69
-    y: 27
-    dir: left
+  at: [1, 22]
+  to: {map: 483, x: 69, y: 27, dir: left}
   se: Door enter
 - type: warp
   name: To Basilica Close 3
-  at:
-  - 1
-  - 23
-  to:
-    map: 483
-    x: 69
-    y: 28
-    dir: left
+  at: [1, 23]
+  to: {map: 483, x: 69, y: 28, dir: left}
   se: Door enter
 - type: event
   name: Carol
-  at:
-  - 14
-  - 30
+  at: [14, 30]
   pages:
-  - graphic:
-      sprite: trainer_OCTAVE_SINGER
-      dir: down
+  - graphic: {sprite: trainer_OCTAVE_SINGER, dir: down}
     trigger: action
     commands:
-    - script: "if defined?(pf_trial_talk)\n  res = pf_trial_talk(:OCTAVE_CAROL)\n\
-        \  if !res\n    pbMessage(_INTL(\"Carol: (She looks up from her slate beside\
-        \ the crystalline figures, a Sylveon's ribbons wound gently round her wrist.)\"\
-        ))\n    pbMessage(_INTL(\"Carol: Someone has to sing to the ones who didn't\
-        \ get out. Once you've met all seven of my brothers and sisters on the road,\
-        \ come tell me their verses in order!\"))\n  end\nelse\n  pbMessage(_INTL(\"\
-        Carol: I'm writing the Ninth Verse for the Festival. Every bond you made across\
-        \ Velmora belongs in this song.\"))\nend"
+    - {script: "if defined?(pf_trial_talk)\n  res = pf_trial_talk(:OCTAVE_CAROL)\n  if !res\n    pbMessage(_INTL(\"Carol: (She looks up from her slate beside the\
+        \ crystalline figures, a Sylveon's ribbons wound gently round her wrist.)\"))\n    pbMessage(_INTL(\"Carol: Someone has to sing to the ones who didn't get\
+        \ out. Once you've met all seven of my brothers and sisters on the road, come tell me their verses in order!\"))\n  end\nelse\n  pbMessage(_INTL(\"Carol:\
+        \ I'm writing the Ninth Verse for the Festival. Every bond you made across Velmora belongs in this song.\"))\nend"}
 - type: event
   name: Sylveon Ribbon
-  at:
-  - 15
-  - 30
+  at: [15, 30]
   pages:
-  - graphic:
-      sprite: Followers/SYLVEON
-      dir: down
+  - graphic: {sprite: Followers/SYLVEON, dir: down}
     trigger: action
     step_anime: true
-    commands:
-    - Ribbon wraps a soft pink feeler around Carol's wrist and hums a reassuring note.
+    commands: [Ribbon wraps a soft pink feeler around Carol's wrist and hums a reassuring note.]
 - type: event
   name: Vesper
-  at:
-  - 26
-  - 10
+  at: [26, 10]
   pages:
-  - graphic:
-      sprite: VESPER
-      dir: down
+  - graphic: {sprite: VESPER, dir: down}
     trigger: action
     commands:
-    - script: "if defined?(pf_trial_talk)\n  res = pf_trial_talk(:VESPER_GARDEN)\n\
-        \  if !res\n    pbMessage(_INTL(\"\\\\pf[VESPER,neutral]Vesper: We all lost\
-        \ everything the year the Crown broke. The Choir calls us the lucky ones.\
-        \ I think we're just... what was left.\"))\n    pbMessage(_INTL(\"\\\\pf[VESPER,neutral]Vesper:\
-        \ Help all eight singers of the Octave across Velmora, and we will gather\
-        \ right here to test whether you can carry the power of Eevee.\"))\n  end\n\
-        else\n  pbMessage(_INTL(\"\\\\pf[VESPER,neutral]Vesper: The Octave remembers\
-        \ every song you helped finish.\"))\nend"
+    - {script: "if defined?(pf_trial_talk)\n  res = pf_trial_talk(:VESPER_GARDEN)\n  if !res\n    pbMessage(_INTL(\"\\\\pf[VESPER,neutral]Vesper: We all lost everything\
+        \ the year the Crown broke. The Choir calls us the lucky ones. I think we're just... what was left.\"))\n    pbMessage(_INTL(\"\\\\pf[VESPER,neutral]Vesper:\
+        \ Help all eight singers of the Octave across Velmora, and we will gather right here to test whether you can carry the power of Eevee.\"))\n  end\nelse\n\
+        \  pbMessage(_INTL(\"\\\\pf[VESPER,neutral]Vesper: The Octave remembers every song you helped finish.\"))\nend"}
 - type: event
   name: Eevee Amen
-  at:
-  - 27
-  - 10
+  at: [27, 10]
   pages:
-  - graphic:
-      sprite: Followers/EEVEE
-      dir: down
+  - graphic: {sprite: Followers/EEVEE, dir: down}
     trigger: action
     step_anime: true
-    commands:
-    - Amen watches the waterfall with bright, steady eyes — its fur shimmers faintly
-      with prism light.
+    commands: ['Amen watches the waterfall with bright, steady eyes — its fur shimmers faintly with prism light.']
 - type: event
   name: Juno
-  at:
-  - 13
-  - 24
+  at: [13, 24]
   pages:
-  - graphic:
-      sprite: JUNO
-      dir: down
+  - commands:
+    - {script: 'pfm_face("Juno", :player)'}
+    - '\pf[JUNO,neutral,,Juno]Juno: Whenever the noise in the arena gets too loud, I come out here to the pool. The blossoms don''t care who wins the Boon.'
     trigger: action
-    commands:
-    - script: "if $game_variables[141].to_i == 3\n  if $game_switches[229] || (pf_cond(\"\
-        flag(:ROWAN_ALIVE)\") rescue false)\n    pbMessage(_INTL(\"Juno and Rowan\
-        \ sit on the stone bench beneath the blossoms, exactly one person's width\
-        \ apart.\"))\n    if $game_switches[221]\n      pbMessage(_INTL(\"\\\\pf[TEO,neutral]Teo:\
-        \ (Holding up his glassed fingers.) I could hear everything while it had me.\
-        \ Everyone who sat with me.\"))\n      pbMessage(_INTL(\"\\\\pf[TEO,neutral]Teo:\
-        \ (To Rowan.) You sat with me. Every night. I heard you.\"))\n      pbMessage(_INTL(\"\
-        Rowan sinks onto the grass and cries. Juno takes his good hand — the first\
-        \ time they've touched since Ironreach.\"))\n    else\n      pbMessage(_INTL(\"\
-        \\\\pf[JUNO,sad]Juno: Corvin says they dream. I'm going to believe him.\"\
-        ))\n      pbMessage(_INTL(\"She reaches across the bench and takes Rowan's\
-        \ hand herself, slowly, as if either of them might break.\"))\n    end\n \
-        \ else\n    pbMessage(_INTL(\"Juno sits alone on the stone bench, holding\
-        \ a pressed lily from the Bride Tree. She doesn't say anything — she just\
-        \ makes room beside her.\"))\n  end\n  $game_variables[141] = 4\nelsif $game_switches[160]\n\
-        \  pbMessage(_INTL(\"\\\\pf[JUNO,happy]Juno: Look at the blossoms, \\\\PN.\
-        \ No Bleed at the edges anymore — just plain spring wind.\"))\nelse\n  pbMessage(_INTL(\"\
-        \\\\pf[JUNO,neutral]Juno: Whenever the noise in the arena gets too loud, I\
-        \ come out here to the pool. The blossoms don't care who wins the Boon.\"\
-        ))\nend"
+    move: fixed
+    graphic: {sprite: JUNO, dir: down}
+    story: ch20
+  - commands:
+    - {script: 'pfm_face("Juno", :player)'}
+    - if: ($game_switches[229] || (pf_cond("flag(:ROWAN_ALIVE)") rescue false))
+      then:
+      - if: $game_switches[221]
+        then: ['\pf[TEO,neutral]Teo: Hey, old man. Doctor Mott finally cleared me to walk the stairs.', 'Teo: Thought somebody ought to tell you — I heard everything
+            while I was Fixed.', 'Teo: Every night you sat by my cot talking about Aunt Elin''s plum trees? Heard every word. They aren''t gone, Rowan. They''re just
+            waiting for the rain to stop.', '\pf[JUNO,crying,,Juno]Juno: ...Uncle Rowan. Hold onto my hand. Don''t let go.']
+        else: ['\pf[JUNO,sad,,Juno]Juno: Corvin says the Fixed are still dreaming behind the glass, Uncle Rowan.', 'Juno: I can''t un-do Ironreach. I can''t un-burn
+            Lumen. Still — I''m choosing to believe Aunt Elin hears us.']
+      else: ['\pf[JUNO,sad,,Juno]Juno: I pressed one lily from Aunt Elin''s Bride Tree before we climbed the mountain. Sit beside me a minute, \PN.']
+    - {script: '$game_variables[141] = 4 if $game_variables[141].to_i < 4
+
+        $game_map.need_refresh = true'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: down}
+    cond:
+      var: [CH20_STEP, 3]
+    story: ch20
+  - commands:
+    - {script: 'pfm_face("Juno", :player)'}
+    - '\pf[JUNO,happy,,Juno]Juno: Everyone we helped across all seven kingdoms showed up for Day Three''s exhibitions. Head over to Nadir''s pavilion when you''re
+      ready!'
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: down}
+    cond:
+      var: [CH20_STEP, 4]
+    story: ch20
+  - commands:
+    - {script: 'pfm_face("Juno", :player)'}
+    - '\pf[JUNO,happy,,Juno]Juno: Hey! Grab a cup before Rook drinks the whole kettle — I saved you the big mug!'
+    - 'Juno: You know what I keep thinking about tonight, \PN? Not the Plates. Not Voss.'
+    - '\pf[JUNO,neutral,,Juno]Juno: Apples. Ordinary autumn apple trees in Verdance.'
+    - 'Juno: My whole life, the flowers in Aunt Elin''s garden never dropped a single petal. Sounds pretty until you realize nothing ever gets to rest, either.'
+    - '\pf[JUNO,happy,,Juno]Juno: Once we give the Plates back, I want to plant an orchard that turns orange in October, drops its leaves all over my shoes, and sleeps
+      through winter like a normal tree!'
+    - if: $game_switches[223]
+      then:
+      - {script: 'Pokemon.play_cry(:OGERPON) rescue nil'}
+      - '\pf[JUNO,happy,,Juno]Juno: See? Even Ogerpon wants to jump in a leaf pile! Promise you''ll come visit for the first cider press, okay?'
+      else: ['\pf[JUNO,happy,,Juno]Juno: Promise you''ll come visit for the first cider press, okay?']
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: down}
+    cond:
+      var: [CH20_STEP, 14]
+    story: ch20
+  - commands:
+    - {script: 'pfm_face("Juno", :player)'}
+    - '\pf[JUNO,happy,,Juno]Juno: Dawn''s here, \PN! Meet Larch and Kaito inside the Hall of Eighteen Doors — I''ll be yelling loudest from the rail!'
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: down}
+    cond:
+      var: [CH20_STEP, 15]
+    story: ch20
+  - commands:
+    - {script: 'pfm_face("Juno", :player)'}
+    - '\pf[JUNO,happy,,Juno]Juno: Look at the blossoms, \PN. No Bleed at the edges anymore — just plain spring wind.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: down}
+    cond: {switch: 160}
+    story: ch20
 - type: event
   name: Rowan
-  at:
-  - 11
-  - 24
+  at: [11, 24]
   pages:
   - commands: []
-  - cond:
-      switch: 229
-    graphic:
-      sprite: ROWAN
-      dir: right
+  - cond: {switch: 229}
+    graphic: {sprite: ROWAN, dir: right}
     trigger: action
-    commands:
-    - '\pf[ROWAN,sad]Rowan: Thirty years of carrying grief like a blade, and it took
-      a quiet bench beneath weeping blossoms to set it down.'
+    commands: ['\pf[ROWAN,sad]Rowan: Thirty years of carrying grief like a blade, and it took a quiet bench beneath weeping blossoms to set it down.']
 - type: event
   name: Eastern Cenotaph Shrine
-  at:
-  - 39
-  - 7
+  at: [39, 7]
   pages:
   - trigger: action
     commands:
-    - script: "if $game_switches[623]\n  pbMessage(_INTL(\"Fresh white blossoms rest\
-        \ neatly across the small memorial shrine.\"))\nelse\n  pbMessage(_INTL(\"\
-        Resting among the white petals at the base of the eastern cenotaph: a luminous\
-        \ Glassfall Sliver!\"))\n  pbReceiveItem(:STARPIECE) if !$bag.has?(:STARPIECE)\n\
-        \  $game_switches[623] = true\n  pbMessage(_INTL(\"You gently claim the Memorial\
-        \ Garden Glassfall Sliver.\"))\nend"
+    - {script: "if $game_switches[623]\n  pbMessage(_INTL(\"Fresh white blossoms rest neatly across the small memorial shrine.\"))\nelse\n  pbMessage(_INTL(\"Resting\
+        \ among the white petals at the base of the eastern cenotaph: a luminous Glassfall Sliver!\"))\n  pbReceiveItem(:STARPIECE) if !$bag.has?(:STARPIECE)\n  $game_switches[623]\
+        \ = true\n  pbMessage(_INTL(\"You gently claim the Memorial Garden Glassfall Sliver.\"))\nend"}
 - type: event
   name: Garden Keeper
-  at:
-  - 36
-  - 25
+  at: [36, 25]
   pages:
-  - graphic:
-      sprite: NPC 27
-      dir: left
+  - graphic: {sprite: NPC 27, dir: left}
     trigger: action
     commands:
-    - script: "if $game_switches[160] && $game_switches[263]\n  pbMessage(_INTL(\"\
-        Garden Keeper: The forty who stood in glass beyond the south fence woke with\
-        \ the rain. We left the garden open so nobody forgets how fragile light is.\"\
-        ))\nelse\n  pbMessage(_INTL(\"Garden Keeper: People in Lower Crownhaven hurry\
-        \ past the ropes, but here we keep the blossoms swept and the pool clear.\
-        \ Memory deserves quiet.\"))\nend"
+    - {script: "if $game_switches[160] && $game_switches[263]\n  pbMessage(_INTL(\"Garden Keeper: The forty who stood in glass beyond the south fence woke with the\
+        \ rain. We left the garden open so nobody forgets how fragile light is.\"))\nelse\n  pbMessage(_INTL(\"Garden Keeper: People in Lower Crownhaven hurry past\
+        \ the ropes, but here we keep the blossoms swept and the pool clear. Memory deserves quiet.\"))\nend"}
 - type: item
   name: Item ShinyStone
-  at:
-  - 42
-  - 12
+  at: [42, 12]
   item: SHINYSTONE
   hidden: false
 - type: item
   name: Hidden BigRoot
-  at:
-  - 35
-  - 36
+  at: [35, 36]
   item: BIGROOT
   hidden: true
 - type: event
   name: 'Quest: An Old Man''s Errand'
-  at:
-  - 19
-  - 20
+  at: [19, 20]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
+  - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:TRIAL_CR_VALENS_ERRAND)
-- name: 'Ch20: Garden Court Gathering'
+    - {script: 'pf_trial_talk(:TRIAL_CR_VALENS_ERRAND)'}
+- type: event
+  name: 'Ch20: Eve Terrace - Kestrel'
   pages:
-  - graphic:
-      sprite: JUNO
-      dir: down
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - '\pf[JUNO,neutral,,Juno Hale]Juno: Look around — everyone we helped across all
-      seven kingdoms showed up for the exhibitions.'
-    - script: $game_variables[141] = 4 if $game_variables[141] < 4
-  type: event
-  at:
-  - 19
-  - 22
+    through: true
+  - commands:
+    - {script: 'pfm_face("Ch20: Eve Terrace - Kestrel", :player)'}
+    - '\pf[KESTREL,neutral,,Ch20: Eve Terrace - Kestrel]Kestrel: Don''t stare, \PN. Juno threatened to sic Tsareena on me if I skipped supper again.'
+    - '\pf[KESTREL,sad,,Ch20: Eve Terrace - Kestrel]Kestrel: ...Weird, isn''t it? Half a year ago I couldn''t imagine waking up without being furious at somebody.'
+    - '\pf[KESTREL,neutral,,Ch20: Eve Terrace - Kestrel]Kestrel: Ysolde mentioned Gravenmoor''s Hospice roof leaks whenever it rains. And Hesper''s lantern lens still
+      needs polishing every Tuesday.'
+    - '\pf[KESTREL,smug,,Ch20: Eve Terrace - Kestrel]Kestrel: Figure once tomorrow''s over, maybe I''ll finally answer my grandmother''s letters in complete sentences
+      — and stop letting you beat me at everything without a rematch schedule.'
+    - 'Kestrel: Walk out of that arena tomorrow on your own two feet, \PN. Deal?'
+    trigger: action
+    move: fixed
+    graphic: {sprite: KESTREL, dir: down}
+    cond:
+      var: [CH20_STEP, 14]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH20_STEP, 15]
+    through: true
+  at: [19, 22]
+  story: ch20
+- type: event
+  name: 'Ch20: Eve Terrace - Rook'
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {script: 'pfm_face("Ch20: Eve Terrace - Rook", :player)'}
+    - '\pf[ROOK,happy,,Ch20: Eve Terrace - Rook]Rook: Tell them, Tam! Tell the future Champion our grand post-Plate business plan!'
+    - '\pf[TAMSIN,happy,,Ch20: Eve Terrace - Tamsin]Tamsin: A plain stone shopfront halfway between Briarwick and Lumen — loom frames by the sunlit windows, Rook''s
+      acoustic board in the back, zero Meridian contracts anywhere near the door!'
+    - '\pf[ROOK,neutral,,Ch20: Eve Terrace - Rook]Rook: And zero livestream metrics! Just real musicians from Saltmere, Dex yelling Fizzbolt flavors out on the sidewalk
+      once he wakes up — because he IS waking up tomorrow — and Rotom taking candid photos strictly when people ask.'
+    - '\pf[TAMSIN,blush,,Ch20: Eve Terrace - Tamsin]Tamsin: Oh, and we''re weaving you a proper travel coat, \PN. Plain wool. Zero kingdom colors.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: ROOK, dir: right}
+    cond:
+      var: [CH20_STEP, 14]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH20_STEP, 15]
+    through: true
+  at: [17, 19]
+  story: ch20
+- type: event
+  name: 'Ch20: Eve Terrace - Tamsin'
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {script: 'pfm_face("Ch20: Eve Terrace - Tamsin", :player)'}
+    - '\pf[TAMSIN,happy,,Ch20: Eve Terrace - Tamsin]Tamsin: Plain wool, double-stitched seams, and zero kingdom banners on the cuff — I already measured your shoulders
+      by eye!'
+    trigger: action
+    move: fixed
+    graphic: {sprite: TAMSIN, dir: down}
+    cond:
+      var: [CH20_STEP, 14]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH20_STEP, 15]
+    through: true
+  at: [18, 17]
+  story: ch20
+- type: event
+  name: 'Ch20: Eve Terrace - Corvin'
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {script: 'pfm_face("Ch20: Eve Terrace - Corvin", :player)'}
+    - {script: 'Pokemon.play_cry(:CHANSEY) rescue nil'}
+    - '\pf[CORVIN,neutral,,Ch20: Eve Terrace - Corvin]Corvin: Don''t look so alarmed, \PN — I am merely observing my colleagues consume sugar at midnight. Strictly
+      clinical field work.'
+    - '\pf[CORVIN,sad,,Ch20: Eve Terrace - Corvin]Corvin: ...Wenlow used to pester me every single week in Mirefen to shut the Ward doors for twenty-four hours, ride
+      down to Ebbmouth Beach, and sit on the sand doing absolutely nothing productive.'
+    - 'Corvin: Told me I''d probably try to bill the ocean for salt-water irritation.'
+    - '\pf[CORVIN,happy,,Ch20: Eve Terrace - Corvin]Corvin: If your plain sky comes back tomorrow... I think I''ll finally take that Sunday off. Bring Chansey. Leave
+      the mask in my coat.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: CORVIN, dir: up}
+    cond:
+      var: [CH20_STEP, 14]
+      switch: 222
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH20_STEP, 15]
+    through: true
+  at: [17, 23]
+  story: ch20
+- type: event
+  name: 'Ch20: Eve Terrace - Sigrun'
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {script: 'pfm_face("Ch20: Eve Terrace - Sigrun", :player)'}
+    - '\pf[SIGRUN,deadpan,,Ch20: Eve Terrace - Sigrun]Sigrun: If anyone tells Wyrmrest my Salamence is functioning as a glorified foot-warmer for an Antumbra scholar,
+      I will feed them to Haxorus.'
+    - '\pf[ILSA,happy,,Ch20: Eve Terrace - Ilsa]Ilsa: He likes the quiet, Sigrun. And for the first time in fifteen years, so do I.'
+    - '\pf[ILSA,neutral,,Ch20: Eve Terrace - Ilsa]Ilsa: Whatever happens on the Ring tomorrow, \PN — remember what you''re looking at tonight. This is what Velmora
+      looks like without a single Plate telling anyone what color to be.'
+    - '\pf[SIGRUN,neutral,,Ch20: Eve Terrace - Sigrun]Sigrun: And Kaito''s over by the rail pretending he isn''t tearing up like a proud dojo master. Go say goodnight
+      — get some actual sleep before Valen throws his Zygarde at your head.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: SIGRUN, dir: up}
+    cond:
+      var: [CH20_STEP, 14]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH20_STEP, 15]
+    through: true
+  at: [19, 25]
+  story: ch20
+- type: event
+  name: 'Ch20: Eve Terrace - Ilsa'
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {script: 'pfm_face("Ch20: Eve Terrace - Ilsa", :player)'}
+    - '\pf[ILSA,happy,,Ch20: Eve Terrace - Ilsa]Ilsa: Look out over the clouds without earmuffs for once — quiet feels gentler than I remembered. Good luck at dawn,
+      \PN.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: ILSA, dir: right}
+    cond:
+      var: [CH20_STEP, 14]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH20_STEP, 15]
+    through: true
+  at: [16, 21]
+  story: ch20
+- type: event
+  name: 'Ch20: Eve Terrace - Kaito'
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {script: 'pfm_face("Ch20: Eve Terrace - Kaito", :player)'}
+    - '\pf[KAITO,happy,,Ch20: Eve Terrace - Kaito]Kaito: Look at that bunch, kid. Five kingdoms sitting round one kettle and nobody''s reaching for a border map.'
+    - '\pf[KAITO,neutral,,Ch20: Eve Terrace - Kaito]Kaito: Whatever tomorrow throws at us, you already won the hard part. Rest your knees.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: KAITO, dir: right}
+    cond:
+      var: [CH20_STEP, 14]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH20_STEP, 15]
+    through: true
+  at: [15, 24]
+  story: ch20
+- type: event
+  name: 'Ch20: Eve Terrace - Edda (Turn In for Dawn)'
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {script: "pfm_face(\"Ch20: Eve Terrace - Edda (Turn In for Dawn)\", :player) if defined?(pfm_face)\npbMessage(_INTL(\"\\\\pf[EDDA,neutral,,Ch20: Eve Terrace\
+        \ - Edda (Turn In for Dawn)]Edda: Couldn't sleep either, eh, sprog? Here — chamomile, not Larch's kelp sludge.\"))\npbMessage(_INTL(\"\\\\pf[EDDA,happy,,Ch20:\
+        \ Eve Terrace - Edda (Turn In for Dawn)]Edda: Remember I told you I had a long-odds bet riding on Crownhaven? I didn't bet on you wearing the Sovereign's\
+        \ Crown.\"))\npbMessage(_INTL(\"Edda: I bet on you walking out of that eighteen-sided gold cage on your own two feet — with your mum's tuning-fork still whole\
+        \ in your pocket.\"))\npbMessage(_INTL(\"\\\\pf[EDDA,neutral,,Ch20: Eve Terrace - Edda (Turn In for Dawn)]Edda: Long odds are the only ones worth taking on\
+        \ this sea. Ready to catch three hours' sleep before Day Seven dawn?\"))\nif pbConfirmMessage(_INTL(\"Rest through the night and wake for Day 7 Dawn (The\
+        \ Grand Final)?\"))\n  pbFadeOutIn do\n    $player.heal_party if $player\n    $game_variables[141] = 15 if $game_variables[141].to_i < 15\n    Prismfall::Festival.set_day(7)\
+        \ if defined?(Prismfall::Festival)\n  end\n  pbMessage(_INTL(\"\\\\pf[EDDA,happy]Edda: Dawn's breaking over the caldera, sprog. Head for the Hall of Eighteen\
+        \ Doors — Valen's waiting out on the Ring.\"))\n  $game_map.need_refresh = true\nelse\n  pbMessage(_INTL(\"\\\\pf[EDDA,neutral,,Ch20: Eve Terrace - Edda (Turn\
+        \ In for Dawn)]Edda: Take your time with the others round the kettle. I'll keep the chamomile warm.\"))\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: EDDA, dir: up}
+    cond:
+      var: [CH20_STEP, 14]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH20_STEP, 15]
+    through: true
+  at: [18, 28]
+  story: ch20
 raw: data/raw/489.npy

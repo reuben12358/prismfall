@@ -96,7 +96,7 @@ At dusk, all eighteen Wardens descend the Sovereign's Stair in **Reboot Gym Orde
 - **Rook's Leak (`:ch16_rook = hold`):** Rook's Rotom hijacks the arena jumbotrons with Meridian Spire footage exposing Kroll's Meridian keycard!
 
 ### Day 2: Round of 16 (`Lv 95`) — Juno Hale (`J4`) *(or Grievance/Branch Swaps)*
-- **Default Headline — `Juno Hale` (`J4`, Lv 95):** Joyful, tearful showdown between equals (`Starter-Evo, Whimsicott, Lilligant, Shiinotic, Mega Gardevoir "Veil" [Rowan's ring finally answering her!], Ace: Tsareena` + **`Ogerpon`** fighting beside her if `OGERPON_TRUSTED`!). *"We started on the same dock. Let's see who's grown more."*
+- **Default Headline — `Juno Hale` (`J4`, Lv 95):** Joyful, tearful showdown between equals (`Florges "Everbloom" / Ogerpon [if OGERPON_TRUSTED] / Roserade, Whimsicott, Lilligant, Shiinotic, Mega Gardevoir "Veil" [Rowan's ring finally answering her!], Ace: Tsareena "Sweetpea"`). *"We started on the same dock. Let's see who's grown more."*
 - *(Branch Swaps per `10_CHOICES_ENDINGS.md`: **Marisol** by Right of Grievance if Teo died & low Bond; **Anja** if exposed in Ch11; **Rowan "the Gardener"** if Juno yields her seat!)*
 - **Garden Court Beat:** Afterward, Juno and Rowan (if alive) sit together on the garden bench — if **Teo** survived, he holds up his glassed fingers and whispers *"I could hear everyone who sat with me"*, letting Rowan weep and Juno take his hand for the first time since Ironreach!
 

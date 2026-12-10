@@ -1918,6 +1918,7 @@ events:
     cond:
       var: [CH16_STEP, 8]
   - commands:
+    - {script: pbBGMFade(0.5) rescue nil}
     - move:
         who: player
         route:
@@ -1929,7 +1930,7 @@ events:
     - {wait: 50}
     - {script: '3.times { pbSEPlay("GUI sel buzzer", 30, 160); pbWait(0.12) }'}
     - 'Radio: ...Infirmary to Cragholm. Infirmary to — is anyone —'
-    - 'Radio: the boy, Doctor. The boy.'
+    - 'Radio: ...Doctor... the boy... the boy held the doorway for Ama...'
     - {wait: 40}
     - move:
         who: Pip (doorway)
@@ -1940,23 +1941,13 @@ events:
         route: [left]
         wait: true
     - {script: 'pbSEPlay("Player bump", 30, 120) rescue nil'}
-    - {wait: 90}
-    - var: [CH16_STEP, 9]
+    - {wait: 80}
+    - {script: pfm_fade_out(30)}
+    - {wait: 34}
     - {script: 'pfm_cast({ "Corvin (radio)" => ["", 0, 0, 2], "Pip (doorway)" => ["", 0, 0, 2], "Bastian (doorway)" => ["", 0, 0, 2] })'}
-    - {script: pfm_fade_out(40)}
-    - {wait: 44}
-    - move:
-        who: player
-        route:
-        - {opacity: 255}
-        - through_off
-        wait: true
+    - {script: 'pfm_set(:c16_corvin_dawn, 1)'}
     - selfswitch: [B, true]
-    - if: (pf_choice(:ch16_magnus) == :expose)
-      then:
-      - transfer: {map: 400, x: 44, y: 34, dir: up}
-      else:
-      - transfer: {map: 400, x: 58, y: 63, dir: up}
+    - transfer: {map: 223, x: 12, y: 12, dir: down}
     trigger: autorun
     move: fixed
     cond: {self: A}

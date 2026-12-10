@@ -172,7 +172,7 @@ events:
   - 8
   pages:
   - graphic:
-      sprite: KAITO
+      sprite: trainer_BLACKBELT
       dir: down
     trigger: action
     move: fixed

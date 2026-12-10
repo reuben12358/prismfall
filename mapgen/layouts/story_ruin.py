@@ -78,23 +78,37 @@ def _upsert(mid, events, remove_prefixes=()):
         print(f'  [WARN] map {mid} spec missing')
         return
     spec = yaml.safe_load(open(fp, encoding='utf-8'))
+    existing = spec.get('events', [])
+    existing_by_name = {e.get('name'): e for e in existing}
     names = {e['name'] for e in events}
     kept = [
-        e for e in spec.get('events', [])
+        e for e in existing
         if e.get('name') not in names and not any(e.get('name', '').startswith(p) for p in remove_prefixes)
     ]
     used = {tuple(e['at']) for e in kept if 'at' in e}
-    auto_events = [e for e in events if 'at' not in e]
-    spots = _pick_spots(mid, spec, len(auto_events), used)
-    spot_idx = 0
+    resolved = []
+    auto_events = []
     for ev_def in events:
         ev_copy = dict(ev_def)
         ev_copy['type'] = 'event'
         if 'at' not in ev_copy:
-            x, y = spots[spot_idx]
-            spot_idx += 1
-            ev_copy['at'] = [x, y]
-        kept.append(ev_copy)
+            prev = existing_by_name.get(ev_copy['name'])
+            if prev and 'at' in prev:
+                ev_copy['at'] = list(prev['at'])
+                used.add(tuple(prev['at']))
+                resolved.append(ev_copy)
+            else:
+                auto_events.append(ev_copy)
+        else:
+            used.add(tuple(ev_copy['at']))
+            resolved.append(ev_copy)
+    spots = _pick_spots(mid, spec, len(auto_events), used) if auto_events else []
+    for ev_copy, (x, y) in zip(auto_events, spots):
+        ev_copy['at'] = [x, y]
+        resolved.append(ev_copy)
+    kept.extend(resolved)
+    if kept == existing:
+        return
     spec['events'] = kept
     with open(fp, 'w', encoding='utf-8') as f:
         yaml.safe_dump(spec, f, sort_keys=False, allow_unicode=True)
@@ -131,11 +145,12 @@ def apply():
     ])
 
     # 1. End of Ch13 (Map 743 — Antumbra Threshold / Glass Fault): Tier 1 Game-Over & Seed Gate -> Altered Act IV
+    # Uses pf_reflection_shade (the 19th colorless Fault splinter reflection) so Archseer Dask is never doubled on Map 743!
     _upsert(743, [
         {
             'name': 'Ruin Ch13: The Fault Splinter (Altered Act IV Gate)',
             'pages': [{
-                'graphic': {'sprite': 'DASK', 'dir': 'down'},
+                'graphic': {'sprite': 'pf_reflection_shade', 'dir': 'down'},
                 'trigger': 'action',
                 'move': 'fixed',
                 'commands': [

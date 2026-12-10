@@ -24,421 +24,293 @@ rubric: true
 events:
 - type: sign
   name: West Gatehouse Watch
-  at:
-  - 15
-  - 40
+  at: [15, 40]
   post: false
-  text: 'WEST GATEHOUSE WATCH — ''Nine banners to the left: Normal through Grass.
-    Walk slowly and read each weaver''s mark.'''
+  text: 'WEST GATEHOUSE WATCH — ''Nine banners to the left: Normal through Grass. Walk slowly and read each weaver''s mark.'''
 - type: sign
   name: East Gatehouse Watch
-  at:
-  - 49
-  - 40
+  at: [49, 40]
   post: false
-  text: 'EAST GATEHOUSE WATCH — ''Nine banners to the right: Ice through Dragon. White
-    for release, grey for refusal.'''
+  text: 'EAST GATEHOUSE WATCH — ''Nine banners to the right: Ice through Dragon. White for release, grey for refusal.'''
 - type: event
   name: Gate 1 Banner (Dorian)
-  at:
-  - 23
-  - 42
+  at: [23, 42]
   pages:
   - trigger: action
     commands:
-    - script: "if defined?(pf_banner_read)\n  pf_banner_read(1)\nelse\n  pbMessage(_INTL(\"\
-        Gate 1 — The Blank Plate (Normal) of Elowen, borne by Warden Dorian.\"))\n\
-        end"
+    - {script: "if defined?(pf_banner_read)\n  pf_banner_read(1)\nelse\n  pbMessage(_INTL(\"Gate 1 — The Blank Plate (Normal) of Elowen, borne by Warden Dorian.\"\
+        ))\nend"}
 - type: event
   name: Gate 2 Banner (Tamsin)
-  at:
-  - 23
-  - 39
+  at: [23, 39]
   pages:
   - trigger: action
     commands:
-    - script: "if defined?(pf_banner_read)\n  pf_banner_read(2)\nelse\n  pbMessage(_INTL(\"\
-        Gate 2 — The Insect Plate (Bug) of Elowen, borne by Warden Tamsin.\"))\nend"
+    - {script: "if defined?(pf_banner_read)\n  pf_banner_read(2)\nelse\n  pbMessage(_INTL(\"Gate 2 — The Insect Plate (Bug) of Elowen, borne by Warden Tamsin.\"))\n\
+        end"}
 - type: event
   name: Gate 3 Banner (Marisol)
-  at:
-  - 23
-  - 36
+  at: [23, 36]
   pages:
   - trigger: action
     commands:
-    - script: "if defined?(pf_banner_read)\n  pf_banner_read(3)\nelse\n  pbMessage(_INTL(\"\
-        Gate 3 — The Splash Plate (Water) of Isenmar, borne by Warden Marisol.\"))\n\
-        end"
+    - {script: "if defined?(pf_banner_read)\n  pf_banner_read(3)\nelse\n  pbMessage(_INTL(\"Gate 3 — The Splash Plate (Water) of Isenmar, borne by Warden Marisol.\"\
+        ))\nend"}
 - type: event
   name: Gate 4 Banner (Rook)
-  at:
-  - 21
-  - 29
+  at: [21, 29]
   pages:
   - trigger: action
     commands:
-    - script: "if defined?(pf_banner_read)\n  pf_banner_read(4)\nelse\n  pbMessage(_INTL(\"\
-        Gate 4 — The Zap Plate (Electric) of Zenith, borne by Warden Rook.\"))\nend"
+    - {script: "if defined?(pf_banner_read)\n  pf_banner_read(4)\nelse\n  pbMessage(_INTL(\"Gate 4 — The Zap Plate (Electric) of Zenith, borne by Warden Rook.\"))\n\
+        end"}
 - type: event
   name: Gate 5 Banner (Sahar)
-  at:
-  - 21
-  - 26
+  at: [21, 26]
   pages:
   - trigger: action
     commands:
-    - script: "if defined?(pf_banner_read)\n  pf_banner_read(5)\nelse\n  pbMessage(_INTL(\"\
-        Gate 5 — The Earth Plate (Ground) of Ossaria, borne by Warden Sahar.\"))\n\
-        end"
+    - {script: "if defined?(pf_banner_read)\n  pf_banner_read(5)\nelse\n  pbMessage(_INTL(\"Gate 5 — The Earth Plate (Ground) of Ossaria, borne by Warden Sahar.\"\
+        ))\nend"}
 - type: event
   name: Gate 6 Banner (Corvin)
-  at:
-  - 21
-  - 23
+  at: [21, 23]
   pages:
   - trigger: action
     commands:
-    - script: "if defined?(pf_banner_read)\n  pf_banner_read(6)\nelse\n  pbMessage(_INTL(\"\
-        Gate 6 — The Toxic Plate (Poison) of Nadir, borne by Warden Corvin.\"))\n\
-        end"
+    - {script: "if defined?(pf_banner_read)\n  pf_banner_read(6)\nelse\n  pbMessage(_INTL(\"Gate 6 — The Toxic Plate (Poison) of Nadir, borne by Warden Corvin.\"\
+        ))\nend"}
 - type: event
   name: Gate 7 Banner (Brann)
-  at:
-  - 20
-  - 13
+  at: [20, 13]
   pages:
   - trigger: action
     commands:
-    - script: "if defined?(pf_banner_read)\n  pf_banner_read(7)\nelse\n  pbMessage(_INTL(\"\
-        Gate 7 — The Flame Plate (Fire) of Ashkaar, borne by Warden Brann.\"))\nend"
+    - {script: "if defined?(pf_banner_read)\n  pf_banner_read(7)\nelse\n  pbMessage(_INTL(\"Gate 7 — The Flame Plate (Fire) of Ashkaar, borne by Warden Brann.\"))\n\
+        end"}
 - type: event
   name: Gate 8 Banner (Kaito)
-  at:
-  - 20
-  - 10
+  at: [20, 10]
   pages:
   - trigger: action
     commands:
-    - script: "if defined?(pf_banner_read)\n  pf_banner_read(8)\nelse\n  pbMessage(_INTL(\"\
-        Gate 8 — The Fist Plate (Fighting) of Nadir, borne by Warden Kaito.\"))\n\
-        end"
+    - {script: "if defined?(pf_banner_read)\n  pf_banner_read(8)\nelse\n  pbMessage(_INTL(\"Gate 8 — The Fist Plate (Fighting) of Nadir, borne by Warden Kaito.\"\
+        ))\nend"}
 - type: event
   name: Gate 9 Banner (Juno)
-  at:
-  - 20
-  - 7
+  at: [20, 7]
   pages:
   - trigger: action
     commands:
-    - script: "if defined?(pf_banner_read)\n  pf_banner_read(9)\nelse\n  pbMessage(_INTL(\"\
-        Gate 9 — The Meadow Plate (Grass) of Elowen, borne by Warden Juno.\"))\nend"
+    - {script: "if defined?(pf_banner_read)\n  pf_banner_read(9)\nelse\n  pbMessage(_INTL(\"Gate 9 — The Meadow Plate (Grass) of Elowen, borne by Warden Juno.\"))\n\
+        end"}
 - type: event
   name: Gate 10 Banner (Anja)
-  at:
-  - 40
-  - 42
+  at: [40, 42]
   pages:
   - trigger: action
     commands:
-    - script: "if defined?(pf_banner_read)\n  pf_banner_read(10)\nelse\n  pbMessage(_INTL(\"\
-        Gate 10 — The Icicle Plate (Ice) of Isenmar, borne by Warden Anja.\"))\nend"
+    - {script: "if defined?(pf_banner_read)\n  pf_banner_read(10)\nelse\n  pbMessage(_INTL(\"Gate 10 — The Icicle Plate (Ice) of Isenmar, borne by Warden Anja.\"\
+        ))\nend"}
 - type: event
   name: Gate 11 Banner (Odessa)
-  at:
-  - 40
-  - 39
+  at: [40, 39]
   pages:
   - trigger: action
     commands:
-    - script: "if defined?(pf_banner_read)\n  pf_banner_read(11)\nelse\n  pbMessage(_INTL(\"\
-        Gate 11 — The Sky Plate (Flying) of Zenith, borne by Warden Odessa.\"))\n\
-        end"
+    - {script: "if defined?(pf_banner_read)\n  pf_banner_read(11)\nelse\n  pbMessage(_INTL(\"Gate 11 — The Sky Plate (Flying) of Zenith, borne by Warden Odessa.\"\
+        ))\nend"}
 - type: event
   name: Gate 12 Banner (Ilsa)
-  at:
-  - 40
-  - 36
+  at: [40, 36]
   pages:
   - trigger: action
     commands:
-    - script: "if defined?(pf_banner_read)\n  pf_banner_read(12)\nelse\n  pbMessage(_INTL(\"\
-        Gate 12 — The Mind Plate (Psychic) of Antumbra, borne by Warden Ilsa.\"))\n\
-        end"
+    - {script: "if defined?(pf_banner_read)\n  pf_banner_read(12)\nelse\n  pbMessage(_INTL(\"Gate 12 — The Mind Plate (Psychic) of Antumbra, borne by Warden Ilsa.\"\
+        ))\nend"}
 - type: event
   name: Gate 13 Banner (Bastian)
-  at:
-  - 42
-  - 29
+  at: [42, 29]
   pages:
   - trigger: action
     commands:
-    - script: "if defined?(pf_banner_read)\n  pf_banner_read(13)\nelse\n  pbMessage(_INTL(\"\
-        Gate 13 — The Stone Plate (Rock) of Ossaria, borne by Warden Bastian.\"))\n\
-        end"
+    - {script: "if defined?(pf_banner_read)\n  pf_banner_read(13)\nelse\n  pbMessage(_INTL(\"Gate 13 — The Stone Plate (Rock) of Ossaria, borne by Warden Bastian.\"\
+        ))\nend"}
 - type: event
   name: Gate 14 Banner (Ysolde)
-  at:
-  - 42
-  - 26
+  at: [42, 26]
   pages:
   - trigger: action
     commands:
-    - script: "if defined?(pf_banner_read)\n  pf_banner_read(14)\nelse\n  pbMessage(_INTL(\"\
-        Gate 14 — The Spooky Plate (Ghost) of Antumbra, borne by Warden Ysolde.\"\
-        ))\nend"
+    - {script: "if defined?(pf_banner_read)\n  pf_banner_read(14)\nelse\n  pbMessage(_INTL(\"Gate 14 — The Spooky Plate (Ghost) of Antumbra, borne by Warden Ysolde.\"\
+        ))\nend"}
 - type: event
   name: Gate 15 Banner (Magnus)
-  at:
-  - 42
-  - 23
+  at: [42, 23]
   pages:
   - trigger: action
     commands:
-    - script: "if defined?(pf_banner_read)\n  pf_banner_read(15)\nelse\n  pbMessage(_INTL(\"\
-        Gate 15 — The Iron Plate (Steel) of Zenith, borne by Warden Magnus.\"))\n\
-        end"
+    - {script: "if defined?(pf_banner_read)\n  pf_banner_read(15)\nelse\n  pbMessage(_INTL(\"Gate 15 — The Iron Plate (Steel) of Zenith, borne by Warden Magnus.\"\
+        ))\nend"}
 - type: event
   name: Gate 16 Banner (Nyx)
-  at:
-  - 43
-  - 13
+  at: [43, 13]
   pages:
   - trigger: action
     commands:
-    - script: "if defined?(pf_banner_read)\n  pf_banner_read(16)\nelse\n  pbMessage(_INTL(\"\
-        Gate 16 — The Dread Plate (Dark) of Nadir, borne by Warden Nyx.\"))\nend"
+    - {script: "if defined?(pf_banner_read)\n  pf_banner_read(16)\nelse\n  pbMessage(_INTL(\"Gate 16 — The Dread Plate (Dark) of Nadir, borne by Warden Nyx.\"))\n\
+        end"}
 - type: event
   name: Gate 17 Banner (Celestine)
-  at:
-  - 43
-  - 10
+  at: [43, 10]
   pages:
   - trigger: action
     commands:
-    - script: "if defined?(pf_banner_read)\n  pf_banner_read(17)\nelse\n  pbMessage(_INTL(\"\
-        Gate 17 — The Pixie Plate (Fairy) of Elowen, borne by Warden Celestine.\"\
-        ))\nend"
+    - {script: "if defined?(pf_banner_read)\n  pf_banner_read(17)\nelse\n  pbMessage(_INTL(\"Gate 17 — The Pixie Plate (Fairy) of Elowen, borne by Warden Celestine.\"\
+        ))\nend"}
 - type: event
   name: Gate 18 Banner (Sigrun)
-  at:
-  - 43
-  - 7
+  at: [43, 7]
   pages:
   - trigger: action
     commands:
-    - script: "if defined?(pf_banner_read)\n  pf_banner_read(18)\nelse\n  pbMessage(_INTL(\"\
-        Gate 18 — The Draco Plate (Dragon) of Ashkaar, borne by Warden Sigrun.\"))\n\
-        end"
+    - {script: "if defined?(pf_banner_read)\n  pf_banner_read(18)\nelse\n  pbMessage(_INTL(\"Gate 18 — The Draco Plate (Dragon) of Ashkaar, borne by Warden Sigrun.\"\
+        ))\nend"}
 - type: sign
   name: Eighteen Gates Plaque
-  at:
-  - 27
-  - 43
+  at: [27, 43]
   post: false
-  text: 'THE EIGHTEEN GATES OF CROWNHAVEN — Eighteen banners woven by Warden Tamsin
-    of Briarwick.
+  text: 'THE EIGHTEEN GATES OF CROWNHAVEN — Eighteen banners woven by Warden Tamsin of Briarwick.
 
-    After the Opening Ceremony, inspect each banner to read whether its Warden would
-    release their Plate.'
+    After the Opening Ceremony, inspect each banner to read whether its Warden would release their Plate.'
 - type: sign
   name: Upper Acropolis Sign
-  at:
-  - 36
-  - 10
+  at: [36, 10]
   post: false
-  text: 'NORTH: UPPER CROWNHAVEN — BASILICA CLOSE, ACCORD PALACE & GLASSFALL MEMORIAL
-    GARDEN.'
+  text: 'NORTH: UPPER CROWNHAVEN — BASILICA CLOSE, ACCORD PALACE & GLASSFALL MEMORIAL GARDEN.'
 - type: warp
   name: To Lower Crownhaven 1
-  at:
-  - 30
-  - 46
-  to:
-    map: 480
-    x: 44
-    y: 7
-    dir: down
+  at: [30, 46]
+  to: {map: 480, x: 44, y: 7, dir: down}
   se: Door enter
 - type: warp
   name: To Basilica Close 1
-  at:
-  - 30
-  - 4
-  to:
-    map: 483
-    x: 34
-    y: 53
-    dir: up
+  at: [30, 4]
+  to: {map: 483, x: 34, y: 53, dir: up}
   se: Door enter
 - type: warp
   name: To Lower Crownhaven 2
-  at:
-  - 31
-  - 46
-  to:
-    map: 480
-    x: 45
-    y: 7
-    dir: down
+  at: [31, 46]
+  to: {map: 480, x: 45, y: 7, dir: down}
   se: Door enter
 - type: warp
   name: To Basilica Close 2
-  at:
-  - 31
-  - 4
-  to:
-    map: 483
-    x: 35
-    y: 53
-    dir: up
+  at: [31, 4]
+  to: {map: 483, x: 35, y: 53, dir: up}
   se: Door enter
 - type: warp
   name: To Lower Crownhaven 3
-  at:
-  - 32
-  - 46
-  to:
-    map: 480
-    x: 46
-    y: 7
-    dir: down
+  at: [32, 46]
+  to: {map: 480, x: 46, y: 7, dir: down}
   se: Door enter
 - type: warp
   name: To Basilica Close 3
-  at:
-  - 32
-  - 4
-  to:
-    map: 483
-    x: 36
-    y: 53
-    dir: up
+  at: [32, 4]
+  to: {map: 483, x: 36, y: 53, dir: up}
   se: Door enter
 - type: warp
   name: To Lower Crownhaven 4
-  at:
-  - 33
-  - 46
-  to:
-    map: 480
-    x: 47
-    y: 7
-    dir: down
+  at: [33, 46]
+  to: {map: 480, x: 47, y: 7, dir: down}
   se: Door enter
 - type: warp
   name: To Basilica Close 4
-  at:
-  - 33
-  - 4
-  to:
-    map: 483
-    x: 37
-    y: 53
-    dir: up
+  at: [33, 4]
+  to: {map: 483, x: 37, y: 53, dir: up}
   se: Door enter
 - type: event
   name: Choir Weaver
-  at:
-  - 26
-  - 26
+  at: [26, 26]
   pages:
-  - graphic:
-      sprite: NPC 18
-      dir: right
+  - graphic: {sprite: NPC 18, dir: right}
     trigger: action
     commands:
-    - script: "if defined?(Prismfall::Ceremony)\n  if Prismfall::Ceremony.day < 1\n\
-        \    pbMessage(_INTL(\"Choir Weaver: Tamsin finished hanging the eighteenth\
-        \ banner just before sunrise! Once the Opening Ceremony concludes, look again\
-        \ at which colours turn white and which turn grey.\"))\n  else\n    w = Prismfall::Ceremony.white_count\n\
-        \    pbMessage(_INTL(\"Choir Weaver: Look along the colonnade... {1} of the\
-        \ eighteen banners hang white today. Tamsin wove every Warden's conscience\
-        \ straight into the silk.\", w))\n  end\nelse\n  pbMessage(_INTL(\"Choir Weaver:\
-        \ Eighteen gates for eighteen Plates. Every challenger walks this road alone\
-        \ before the Draw.\"))\nend"
+    - {script: "if defined?(Prismfall::Ceremony)\n  if Prismfall::Ceremony.day < 1\n    pbMessage(_INTL(\"Choir Weaver: Tamsin finished hanging the eighteenth banner\
+        \ just before sunrise! Once the Opening Ceremony concludes, look again at which colours turn white and which turn grey.\"))\n  else\n    w = Prismfall::Ceremony.white_count\n\
+        \    pbMessage(_INTL(\"Choir Weaver: Look along the colonnade... {1} of the eighteen banners hang white today. Tamsin wove every Warden's conscience straight\
+        \ into the silk.\", w))\n  end\nelse\n  pbMessage(_INTL(\"Choir Weaver: Eighteen gates for eighteen Plates. Every challenger walks this road alone before\
+        \ the Draw.\"))\nend"}
 - type: event
   name: Processional Cantor
-  at:
-  - 37
-  - 27
+  at: [37, 27]
   pages:
-  - graphic:
-      sprite: trainer_CANTOR
-      dir: left
+  - graphic: {sprite: trainer_CANTOR, dir: left}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Cantor: Every ten years the Wardens march down these stairs in gym order, carrying
-      their reliquaries while the Choir counts eighteen.'
-    - 'Cantor: Blank, Insect, Splash, Zap... all the way up to Draco.'
+    commands: ['Cantor: Every ten years the Wardens march down these stairs in gym order, carrying their reliquaries while the Choir counts eighteen.', 'Cantor: Blank,
+        Insect, Splash, Zap... all the way up to Draco.']
 - type: event
   name: Wardguard Bannerman
-  at:
-  - 26
-  - 12
+  at: [26, 12]
   pages:
-  - graphic:
-      sprite: trainer_WARDGUARD
-      dir: right
+  - graphic: {sprite: trainer_WARDGUARD, dir: right}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Wardguard Bannerman: Straight ahead lies Basilica Close — the Basilica of First
-      Light, Accord Palace to the west, and the Glassfall Memorial Garden to the east.'
+    commands: ['Wardguard Bannerman: Straight ahead lies Basilica Close — the Basilica of First Light, Accord Palace to the west, and the Glassfall Memorial Garden
+        to the east.']
 - type: item
   name: Item MaxElixir
-  at:
-  - 12
-  - 20
+  at: [12, 20]
   item: MAXELIXIR
   hidden: false
 - type: item
   name: Hidden PearlString
-  at:
-  - 50
-  - 12
+  at: [50, 12]
   item: PEARLSTRING
   hidden: true
-- name: 'Ch20: Archseer Dask (Veil Gate Stays Shut)'
-  at:
-  - 32
-  - 27
+- type: event
+  name: 'Ch20: Archseer Dask (Veil Gate Stays Shut)'
   pages:
-  - graphic:
-      sprite: DASK
-      dir: down
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - 'Chancellor Hollis: Just one night, Archseer! Open the Veil Gate for the Festival
-      guests!'
-    - '\pf[DASK,angry,,Archseer Dask]Dask: The Glass is leaking already. I won''t
-      open a door in a cracking wall.'
-    - script: $game_switches[155] = false; $game_variables[102] = 20 if $game_variables[102]
-        < 20
-  type: event
+    through: true
+  - commands:
+    - {script: 'pfm_face("Ch20: Archseer Dask (Veil Gate Stays Shut)", :player)'}
+    - '\pf[HOLLIS,neutral]Chancellor Hollis: Just one ceremonial night, Archseer! Open the Veil Gate for the Festival guests!'
+    - '\pf[DASK,angry,,Ch20: Archseer Dask (Veil Gate Stays Shut)]Dask: The Glass is leaking already. I won''t open a door inside a cracking wall.'
+    - '\pf[DASK,neutral,,Ch20: Archseer Dask (Veil Gate Stays Shut)]Dask: Walk up to Basilica Close, traveler. Hierophant Ellery is waiting to enter your colors for
+      the Festival draw.'
+    - {script: '$game_switches[155] = false
+
+        $game_variables[102] = 20 if $game_variables[102].to_i < 20'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: DASK, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 20]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH20_STEP, 2]
+    through: true
+  at: [32, 27]
+  story: ch20
 - name: 'Ruin Ch20: The Gate of Heroes (Gauntlet 6)'
-  at:
-  - 30
-  - 27
+  at: [30, 27]
   pages:
   - trigger: action
     through: true
     commands: []
-  - cond:
-      switch: RUIN_ROUTE_ACTIVE
-    graphic:
-      sprite: KESTREL
-      dir: down
+  - cond: {switch: RUIN_ROUTE_ACTIVE}
+    graphic: {sprite: KESTREL, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: "if Prismfall.ruin_gauntlet_done?(:RG6_EIGHTEEN_GATES)\n  pbMessage(_INTL(\"\
-        The Eighteen Gates stand silent. Only the Temple-Arena and Sovereign Valen\
-        \ remain.\"))\nelse\n  pfm_cutscene(:RUIN_CH20_KESTREL_STAND)\n  pf_ruin_gauntlet(:RG6_EIGHTEEN_GATES)\n\
-        end"
+    - {script: "if Prismfall.ruin_gauntlet_done?(:RG6_EIGHTEEN_GATES)\n  pbMessage(_INTL(\"The Eighteen Gates stand silent. Only the Temple-Arena and Sovereign Valen\
+        \ remain.\"))\nelse\n  pfm_cutscene(:RUIN_CH20_KESTREL_STAND)\n  pf_ruin_gauntlet(:RG6_EIGHTEEN_GATES)\nend"}
   type: event
 raw: data/raw/482.npy

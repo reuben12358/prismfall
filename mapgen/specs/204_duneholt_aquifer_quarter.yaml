@@ -1659,3 +1659,131 @@ events:
     through: true
   at: [27, 12]
   story: ch6
+- type: event
+  name: Voss (Oasis Tea)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {script: 'pfm_tone(24, 10, -14, 0, 24)'}
+    - {wait: 16}
+    - move:
+        who: Voss (Oasis Tea)
+        route: [face_player]
+        wait: true
+    - move:
+        who: Rook (Oasis Tea)
+        route:
+        - graphic: [ROOK, 0, 6, 0]
+        - {opacity: 255}
+        - through_on
+        - turn_right
+        wait: true
+    - {script: 'pfm_face("Rook (Oasis Tea)", "Voss (Oasis Tea)")'}
+    - '\pf[ROOK,shocked,exclaim,Rook (Oasis Tea)]Rook: Voss?! Where are your guards?!'
+    - '\pf[VOSS,happy,,Voss (Oasis Tea)]Voss: Sent them back to the railhead two hours ago, Rook. Sit down. Nobody is arresting anyone over mint tea.'
+    - 'Voss: And take that hood down before you melt in Ossarian heat. You''ve got desert dust in your hair anyway.'
+    - {script: 'pbSEPlay("Anim/Water1", 55, 125)'}
+    - {wait: 18}
+    - {script: 'pbSEPlay("GUI storage put down", 60, 105)'}
+    - {wait: 12}
+    - '\pf[ROOK,angry,,Rook (Oasis Tea)]Rook: I''m not drinking your tea, Chairman. I just watched your collared drill rigs blow scalding steam at kids down there!'
+    - '\pf[VOSS,sad,,Voss (Oasis Tea)]Voss: ...I heard. The field foreman exceeded the bore schedule by six hours. He''s already been relieved of his commission.'
+    - 'Voss: How is your father''s knee, Rook? Still acting up whenever Zenith''s fog drops down to fourth tier?'
+    - {wait: 22}
+    - '\pf[ROOK,shocked,,Rook (Oasis Tea)]Rook: ...What? How do you even—'
+    - '\pf[VOSS,neutral,,Voss (Oasis Tea)]Voss: Calder & Sons Appliances, corner of Fourth and Brass. Your mother kept a dented copper coffee pot behind the counter
+      that whistled flat on B-minor.'
+    - 'Voss: She fixed my linesman''s soldering iron for free in AF 291 when I couldn''t pay rent. I didn''t buy your family''s debt because I wanted a billboard,
+      Rook.'
+    - '\pf[VOSS,sad,,Voss (Oasis Tea)]Voss: I bought it because your father shouldn''t have lost his shop to a rate spike I failed to smooth out in time.'
+    - '\pf[ROOK,sad,,Rook (Oasis Tea)]Rook: ...Don''t. Don''t stand there talking like a neighbor when Dex is standing frozen in glass under your Spire.'
+    - {script: 'pbSEPlay("GUI storage put down", 55, 90)'}
+    - {wait: 18}
+    - '\pf[VOSS,sad,,Voss (Oasis Tea)]Voss: Twelve citizens in Lowlight. I memorized all twelve names before sunrise.'
+    - 'Voss: Now let me show you a different list, \PN—since Imelda always prefers starting in the middle of the story.'
+    - {script: 'pbSEPlay("GUI trainer card open", 75, 95)'}
+    - {wait: 16}
+    - ISENMAR REGIONAL MORTALITY REGISTER — RIMEHOLT HARBOUR & NET ROW, AF 286–295.
+    - '\pf[VOSS,neutral,,Voss (Oasis Tea)]Voss: Read column three. Before Meridian built Rimeholt''s geothermal heating Lattice: four hundred and twelve elders and
+      infants lost to February frost in a single bad winter.'
+    - 'Voss: Now turn the page to AF 295—the first winter our coils held forty degrees across Lake Rime. Eleven.'
+    - '\pf[ROOK,shocked,,Rook (Oasis Tea)]Rook: ...Four hundred down to eleven...?'
+    - '\pf[VOSS,neutral,,Voss (Oasis Tea)]Voss: A forest burns deadwood to feed its saplings, \PN. A river cuts granite to reach the sea.'
+    - 'Voss: Nothing that keeps millions of people alive runs at zero friction. Every turbine wears its bearings; every fire spends its timber.'
+    - '\pf[VOSS,sad,,Voss (Oasis Tea)]Voss: Imelda told you what the Lattice costs.'
+    - 'Voss: Did she tell you what turning it off costs?'
+    - {wait: 26}
+    - choices: [Saving Rimeholt doesn't justify chaining Pokémon or freezing Lowlight., 'Then why hide the Bleed? Why lie to the people paying the price?', Say nothing—keep
+          staring at the ledger numbers.]
+      branches:
+      - - {script: 'pf_bond_add(:VOSS, 1)'}
+        - '\pf[VOSS,neutral,,Voss (Oasis Tea)]Voss: Good. Hold onto that anger—it means you aren''t numb yet.'
+        - 'Voss: Just ask yourself how many mothers in Rimeholt would trade their baby''s crib for cleaner ethics.'
+      - - {script: 'pf_bond_add(:VOSS, 2)'}
+        - '\pf[VOSS,sad,,Voss (Oasis Tea)]Voss: ...Because panic shuts the turbines before the replacement is finished.'
+        - 'Voss: One more autumn, \PN. Once the engine finishes, nobody freezes AND nobody turns to glass.'
+      - - {script: 'pf_bond_add(:VOSS, 1)'}
+        - '\pf[VOSS,neutral,,Voss (Oasis Tea)]Voss: Take your time with those figures. Most people look away after line four.'
+      cancel: 3
+    - {script: 'pbSEPlay("GUI storage put down", 60, 85)'}
+    - {wait: 16}
+    - '\pf[VOSS,happy,,Voss (Oasis Tea)]Voss: Keep the tea—mint settles desert dust. And tell your parents hello when you''re ready to call home, Rook.'
+    - 'Voss: Good luck against Sahar, \PN. She doesn''t forgive sloppy footwork.'
+    - move:
+        who: Voss (Oasis Tea)
+        route:
+        - through_on
+        - down
+        - down
+        - right
+        - right
+        - right
+        - {opacity: 0}
+        wait: true
+    - {wait: 40}
+    - {script: 'pfm_face("Rook (Oasis Tea)", :player)'}
+    - '\pf[ROOK,sad,,Rook (Oasis Tea)]Rook: ...I hate him. Tell me I still get to hate him.'
+    - 'Rook: Because... stars, \PN. Those Rimeholt numbers had Accord seals stamped on every single page.'
+    - 'Rook: What if he''s half-right?!'
+    - move:
+        who: Rook (Oasis Tea)
+        route:
+        - through_on
+        - left
+        - down
+        - {opacity: 0}
+        wait: true
+    - {script: 'pfm_tone(0, 0, 0, 0, 24)
+
+        pfm_set(:ch7_voss_oasis_tea, true)'}
+    - selfswitch: [A, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: VOSS, dir: down}
+    cond:
+      var: [CH6_STEP, 4]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 8]
+    through: true
+  at: [24, 14]
+  story: ch7_voss_tea
+- type: event
+  name: Rook (Oasis Tea)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [23, 15]
+  story: ch7_voss_tea

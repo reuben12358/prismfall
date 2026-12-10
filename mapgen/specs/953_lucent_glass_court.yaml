@@ -41,11 +41,11 @@ events:
       - &id005 {script: pfm_fade_out(0)}
       - &id006 {script: 'pfm_cast({ "Valen (court)" => ["VALEN", 13, 6, 2], "Ilsa (court)" => ["ILSA", 15, 7, 2], "Clerk (court)" => ["NPC 22", 11, 9, 2], "Rowan
           (court)" => ["ROWAN", 13, 10, 8], "Guard (court) 1" => ["trainer_WARDGUARD", 12, 10, 8], "Guard (court) 2" => ["trainer_WARDGUARD", 14, 10, 8], "Juno (court)"
-          => ["JUNO", 8, 13, 6], "Kaito (court)" => ["KAITO", 8, 14, 6], "Celestine (court)" => ["CELESTINE", 8, 15, 6], "Ellery (court)" => ["trainer_CANTOR", 16,
-          15, 8], "Chorister (court) 1" => ["trainer_CANTOR", 15, 16, 8], "Chorister (court) 2" => ["trainer_CANTOR", 16, 16, 8], "Chorister (court) 3" => ["trainer_CANTOR",
-          17, 16, 8], "Ossarian (court)" => ["trainer_GENTLEMAN", 18, 13, 4], "Thane observer (court)" => ["NPC 26", 19, 14, 4], "Dominar envoy (court)" => ["NPC
-          20", 18, 15, 4], "Lawyer (court) 1" => ["trainer_MERIDIAN_AGENT_M", 19, 12, 4], "Lawyer (court) 2" => ["trainer_MERIDIAN_AGENT_M", 20, 12, 4], "Press (court)"
-          => ["NPC 14", 21, 14, 4], "Grey hat (court)" => ["NPC 12", 19, 16, 4] })'}
+          => ["JUNO", 8, 13, 6], "Kaito (court)" => ["KAITO", 8, 14, 6], "Celestine (court)" => ["CELESTINE", 8, 15, 6], "Sigrun (court)" => ["SIGRUN", 8, 16, 6],
+          "Ellery (court)" => ["trainer_CANTOR", 16, 15, 8], "Chorister (court) 1" => ["trainer_CANTOR", 15, 16, 8], "Chorister (court) 2" => ["trainer_CANTOR", 16,
+          16, 8], "Chorister (court) 3" => ["trainer_CANTOR", 17, 16, 8], "Ossarian (court)" => ["trainer_GENTLEMAN", 18, 13, 4], "Thane observer (court)" => ["NPC
+          26", 19, 14, 4], "Dominar envoy (court)" => ["NPC 20", 18, 15, 4], "Lawyer (court) 1" => ["trainer_MERIDIAN_AGENT_M", 19, 12, 4], "Lawyer (court) 2" =>
+          ["trainer_MERIDIAN_AGENT_M", 20, 12, 4], "Press (court)" => ["NPC 14", 21, 14, 4], "Grey hat (court)" => ["NPC 12", 19, 16, 4] })'}
       - &id007 {script: 'pfm_event("Juno (court)").opacity = 0 if pf_choice(:ch13_rowan_testimony) == :condemn && pfm_get(:ch13_court).to_i == 2'}
       - &id008
         move:
@@ -121,22 +121,55 @@ events:
         - if: pf_choice(:ch13_kaito) == :encourage
           then:
           - 'Clerk of the Court: Does any Warden wish to add to the record?'
-          - {wait: 50}
+          - {wait: 40}
+          - {script: 'pbSEPlay("Glitch Tear Static", 70, 95)
+
+              3.times { pbSEPlay("Anim/Knock", 80, 65); pbWait(0.32) }'}
+          - {wait: 14}
+          - 'Audio-Crystal (AF 285): PLEASE! CAPTAIN! MY DAUGHTER''S STILL BREATHING—OPEN THE GATE—!'
+          - 'Audio-Crystal (AF 285): ...Sovereign''s seal holds! Weld the latch! Weld it shut!'
+          - {script: 'pfm_cast({ "Lucario (court)" => ["Followers/LUCARIO", 9, 14, 6] })
+
+              pfm_flash(80, 160, 255, 10, 140)
+
+              (Pokemon.play_cry(:LUCARIO) rescue nil)'}
+          - move:
+              who: Lucario (court)
+              route:
+              - jump: [0, 0]
+              - turn_up
+              wait: true
+          - {wait: 16}
+          - '\pf[JUNO,shocked,exclaim,Juno (court)]Juno: ...Kaito? No—Warden Kaito?!'
           - move:
               who: Kaito (court)
-              route: [through_on, right, turn_up, through_off]
+              route: [through_on, right, right, turn_up, through_off]
               wait: true
-          - '\pf[KAITO,neutral,,Kaito (court)]Kaito: Marrowgate. Fifteen years ago. My orders. My unit.'
-          - 'Kaito: I sealed the gate. They were still knocking.'
-          - 'Kaito: (looking up at the white chair) On the Sovereign''s order.'
+          - '\pf[KAITO,sad,,Kaito (court)]Kaito: Turn the crystal off. You don''t need a recording. I remember every single knock.'
+          - '\pf[KAITO,sad,,Kaito (court)]Kaito: Marrowgate. Autumn, AF 285. Seventy-four citizens inside the stone perimeter when the Bleed veil closed.'
+          - 'Kaito: The courier brought Sovereign Valen''s white wax seal at dusk: "Seal the iron gate before the fracture reaches Elowen''s highway. Let nothing
+            cross out."'
+          - 'Kaito: My orders. My unit. My hands on the iron crossbar.'
+          - {script: 'pbSEPlay("GUI storage pick up", 70, 95)'}
+          - {wait: 18}
+          - '\pf[KAITO,sad,,Kaito (court)]Kaito: Every rookie in my dojo thinks I took this scar fighting a wild Magmortar on the cliffs.'
+          - 'Kaito: Ten seconds after my men finished welding the iron latch red-hot... my old partner Lucario howled—because he could still feel living Auras pounding
+            on the far side of the bars.'
+          - '\pf[KAITO,crying,,Kaito (court)]Kaito: I couldn''t stand it. I dropped my cloak, grabbed the red-hot iron bare-handed, and threw my jaw and shoulder
+            against that welded gate trying to pry it back open!'
+          - 'Kaito: Ten seconds too late. The iron held. And the knocking stopped before midnight.'
+          - 'Kaito: That''s why my new Riolu couldn''t bear the sound of an iron latch. He felt it in my hands from the day he hatched.'
           - {script: 'pfm_face("Valen (court)", "Kaito (court)")'}
-          - {wait: 60}
+          - {wait: 50}
           - move:
               who: Valen (court)
               route: [turn_down]
               wait: true
+          - {wait: 36}
+          - '\pf[ILSA,shocked,exclaim,Ilsa (court)]Ilsa: ...Father? You signed that order? You watched him carry it alone for fifteen years?!'
+          - '\pf[SIGRUN,sad,,Sigrun (court)]Sigrun: ...Say true, Valen. Tell this hall it wasn''t your seal!'
           - {wait: 40}
-          - {script: 'pbSEPlay("Crowd gasp", 80, 100)'}
+          - {script: 'pbSEPlay("Crowd gasp", 85, 100)'}
           - move:
               who: Thane observer (court)
               route:
@@ -153,7 +186,11 @@ events:
           - 'Clerk of the Court: ORDER—'
           - move:
               who: Kaito (court)
-              route: [through_on, left, turn_right, through_off]
+              route: [through_on, left, left, turn_right, through_off]
+              wait: true
+          - move:
+              who: Lucario (court)
+              route: [through_on, left, left, turn_right, through_off]
               wait: true
         - 'Clerk of the Court: The court calls the Unimprinted witness.'
         - 'Clerk of the Court: You were at the Saltmere Pageant. At Ironreach, in the Pit.'
@@ -672,4 +709,22 @@ events:
     move: fixed
     through: true
   at: [9, 14]
+  story: ch13
+- type: event
+  name: Sigrun (court)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [8, 16]
+  story: ch13
+- type: event
+  name: Lucario (court)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [7, 14]
   story: ch13

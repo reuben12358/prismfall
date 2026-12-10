@@ -62,9 +62,52 @@ events:
   name: Dominar Hrothgar
   at: [12, 6]
   pages:
-  - graphic: {sprite: HROTHGAR, dir: down}
+  - commands: ['\pf[HROTHGAR,neutral,,Dominar Hrothgar]Dominar Hrothgar: Speak plainly. The brazier is lit. In this tent a lie is a death sentence, and I have signed
+        eleven.']
     trigger: action
-    commands: ['Dominar Hrothgar: Speak plainly. The brazier is lit. In this tent a lie is a death sentence, and I have signed eleven.']
+    move: fixed
+    graphic: {sprite: HROTHGAR, dir: down}
+    story: ch19
+  - commands:
+    - {script: "pbMessage(_INTL(\"\\\\pf[HROTHGAR,neutral]Dominar Hrothgar: My own daughter flew a fifteen-year-old outsider straight down into the throat of my war\
+        \ — and somehow neither of you burned.\"))\npbMessage(_INTL(\"Dominar Hrothgar: Speak plainly, Unimprinted. The white fire is lit on my table; waste my time\
+        \ with Accord politeness and I'll toss you out the flap.\"))\npbMessage(_INTL(\"\\\\pf[HROTHGAR,angry]Dominar Hrothgar: Aurelian Voss leased Ossaria's sand\
+        \ behind my back, sold collared rigs to Eirik's sledges AND my own quartermasters, and sat on a hill taking notes while our riders bled!\"))\npbMessage(_INTL(\"\
+        Dominar Hrothgar: Give me one honest reason why Ashkaar's wings should fly FOR Crownhaven instead of flying straight over Zenith and turning Meridian Spire\
+        \ to slag!\"))\nswayed = ((pf_choice(:ch8_lightstone) == :wyrmrest && ($game_switches[144] || $game_switches[131])) || ((pf_bond(:SIGRUN) rescue 0) >= 4))\
+        \ rescue true\nif swayed\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: Because burning Zenith's foundry workers won't unchain a single dragon, Father.\"\
+        ))\n  pbMessage(_INTL(\"Sigrun: I weighed them in Wyrmrest. I stood with them on the glass. They are true. Fly north.\"))\n  pbMessage(_INTL(\"\\\\pf[HROTHGAR,neutral]Dominar\
+        \ Hrothgar: ...When did you learn to look at me like your mother did?\"))\n  pbMessage(_INTL(\"\\\\pf[HROTHGAR,angry]Dominar Hrothgar: Hear me, Unimprinted:\
+        \ if a merchant-lord means to put a god in Meridian chains at Crownhaven, then dragons break chains!\"))\n  pbMessage(_INTL(\"Dominar Hrothgar: Not for Valen.\
+        \ Not for Hollis's clerks. For the white fire — my wings fly north!\"))\n  pf_choose(:ch19_dominar, :swayed) if defined?(pf_choose)\nelse\n  pbMessage(_INTL(\"\
+        \\\\pf[HROTHGAR,neutral]Dominar Hrothgar: Bold words, kid — and clean over the flame. Still, my riders have bled enough for southern politics. After the truce,\
+        \ Ashkaar flies home.\"))\n  pf_choose(:ch19_dominar, :failed) if defined?(pf_choose)\nend\npbMessage(_INTL(\"\\\\pf[KASSAN,smug]Prince-Elector Kassan: Don't\
+        \ mind me, gentlemen! Carry on glaring — I simply thought I'd mention that nobody signs an armistice over my freshly glassed desert without checking my rental\
+        \ invoice first.\"))\npbMessage(_INTL(\"Thane Eirik: Stay out of northern honor, Kassan! Unimprinted — you tipped the plain. Name the armistice terms!\"))\n\
+        terms = pbMessage(_INTL(\"Name your terms for the armistice:\"), [\n  _INTL(\"Mercy — both hosts vacate Ossaria cleanly with zero tributes.\"),\n  _INTL(\"\
+        Reparations — rebuild Duneholt's caravans and burned wells.\"),\n  _INTL(\"Occupation — let the victor garrison the western dunes.\")\n], 1)\nif terms ==\
+        \ 0\n  pf_choose(:war_terms, :mercy) if defined?(pf_choose)\n  pbMessage(_INTL(\"\\\\pf[HROTHGAR,neutral]Dominar Hrothgar: Clean terms over white fire. Ashkaar\
+        \ and Isenmar sign. The Pilgrim Road to Crownhaven is open.\"))\nelsif terms == 1\n  pf_choose(:war_terms, :reparations) if defined?(pf_choose)\n  pbMessage(_INTL(\"\
+        \\\\pf[KASSAN,happy]Prince-Elector Kassan: Now THAT is statesmanship! Both crowns sign the ledger. The Pilgrim Road is yours.\"))\nelse\n  pf_choose(:war_terms,\
+        \ :occupation) if defined?(pf_choose)\n  pbMessage(_INTL(\"\\\\pf[HROTHGAR,angry]Dominar Hrothgar: Iron terms. Neither crown smiles, yet neither draws steel.\
+        \ Ride north to Crownhaven.\"))\nend\nif !$game_switches[154] && (pf_choice(:war_legend) == :neither rescue false)\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun:\
+        \ Before you climb to Crownhaven, Brann's Light Stone is stirring back inside Wyrmscar Rift — Reshiram wants to weigh your oath in person.\"))\n  $game_variables[140]\
+        \ = 10 if $game_variables[140].to_i < 10\nelse\n  Pokemon.play_cry(:RESHIRAM) rescue nil\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,sad]Sigrun: ...It answered the\
+        \ truth you spoke over the brazier.\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,happy]Sigrun: Guess I owe you a flight to Crownhaven, eighteen-sealer. Don't make\
+        \ me regret voting for you.\"))\n  $game_variables[140] = 12 if $game_variables[140].to_i < 12\nend\n$game_map.need_refresh = true"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: HROTHGAR, dir: down}
+    cond:
+      var: [CH19_STEP, 9]
+    story: ch19
+  - commands: ['\pf[HROTHGAR,neutral,,Dominar Hrothgar]Dominar Hrothgar: The armistice is sealed. Take the Pilgrim Road north to Crownhaven.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: HROTHGAR, dir: down}
+    cond:
+      var: [CH19_STEP, 10]
+    story: ch19
 - type: event
   name: Anja (cage)
   at: [6, 3]

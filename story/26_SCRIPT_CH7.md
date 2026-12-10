@@ -8,7 +8,7 @@
 > **Sources:** `00_OVERVIEW.md`, `03_CAST.md`, `05_ACT_II.md`, `09_MYSTERIES_FORESHADOWING.md`, `10_CHOICES_ENDINGS.md` (`:ch7_drillsite`, `:ch7_kestrel_rumor`, `GO_SINKFIELD`), `15_COMEDY.md` (Ch7 `"Lecture, Archaeological"`), `16_SIDEQUESTS_AND_BONDS.md` (`OS_OCTAVE_NOON_BELL`, `OS_KEVIN`, `OS_RIDDLE_CARAVAN`, `OS_TOMB_FREIGHT`, `OS_UNOWN_MURALS`, `CB_JUNO_KESTREL_2`, `PD_RUNERIGUS_SLAB`).
 
 ## Conventions
-- **Portrait Cast (Multi-Expression `CAST`):** Juno, Rook, Sahar, Kestrel, Larch (Gale Post).
+- **Portrait Cast (Multi-Expression `CAST`):** Juno, Rook, Sahar, Kestrel, Voss, Larch (Gale Post).
 - **Plain `[name: X]`:** Caravan-mothers, Dig Lab interns, Sona (Eevee Octave), Nadim, Directorate Sergeant & Officers, Hollow Liberators, Gale Post Courier, all route/town NPCs.
 - **Gym Call:** `Prismfall.gym_battle(pfm_gym(:LEADER_SAHAR), double: false)`.
 - **Counter:** `V127` (`CH7_STEP`): `0` leaving Lumen · `1` Meridian Mainline Mandate Checkpoint · `2` arrived in Duneholt & Dig Lab · `3` Drill-Site Crisis (`:ch7_drillsite`) · `4` Gym 6 won (`Dune Seal`, Cap `52`, `Strength`) · `5` Ossuary opened & living Unown murals (`S116`, Duneholt Rubbing, Groudon tremor) · `6` `"Lecture, Archaeological"` & `K3` (`S117`, `:ch7_kestrel_rumor`, Juno↔Kestrel truce) · `7` Rowan's letter & Mirefen call (`V102 = 8`).
@@ -148,10 +148,61 @@ V127 = 2.
   (+2 Accord, +1 Sahar! Directorate retreats seething; the freed Drilbur bow once to you and vanish into the dunes.)
 ```
 ```
-[portrait: SAHAR, neutral] Enough politics for one afternoon.
+[portrait: SAHAR, neutral] Enough politics for one afternoon. Let the sand settle—it's better at patience than any of us.
 [name: Sahar] Come to the Sandstone Arena when you're dusted off. Let's see if your footing holds.
 V127 = 3.
 QUEST LOG: "What the Sand Kept" — Challenge Warden Sahar Ostrand at Duneholt's Sandstone Arena (210–213) for the Dune Seal.
+```
+
+### EV "NEW — Voss's Duneholt Oasis Tea" (Map 204/205, Quiet Sandstone Cistern Terrace · Dusk · ZERO Guards, ZERO Battle!)
+```
+[Amber dusk settles over Duneholt's upper cistern wall. Juno lingers back by the Dig Lab steps tending a scraped Drilbur while you and hooded Rook cross the quiet date-palm terrace overlooking the deep-works.]
+[Sitting alone on a weathered sandstone bench—no Directorate escorts, no iron Bastiodon, not even Calla Wren—is AURELIAN VOSS in dusty travel boots and rolled-up shirtsleeves. Between his knees steams a battered tin kettle beside three plain clay cups and a sprig of desert mint.]
+[portrait: ROOK, shocked] [stepping instantly half a pace in front of you, hand flying to Rotom's Ball] Voss?! Where are your guards?!
+[portrait: VOSS, happy] Sent them back to the railhead two hours ago, Rook. Sit down. Nobody is arresting anyone over mint tea.
+[name: Voss] And take that hood down before you melt in Ossarian heat. You've got desert dust in your hair anyway.
+[Voss pours two clay cups with slow, practiced care—steam smelling clean of crushed mint and hot rock—and slides one gently toward you and one toward Rook.]
+[portrait: ROOK, angry] I'm not drinking your tea, Chairman. I just watched your collared drill rigs blow scalding steam at kids down there!
+[portrait: VOSS, sad] ...I heard. The field foreman exceeded the bore schedule by six hours. He's already been relieved of his commission.
+[name: Voss] How is your father's knee, Rook? Still acting up whenever Zenith's fog drops down to fourth tier?
+[Rook freezes completely—caught off guard by the sheer quiet warmth of the question.]
+[portrait: ROOK, shocked] ...What? How do you even—
+[portrait: VOSS, neutral] Calder & Sons Appliances, corner of Fourth and Brass. Your mother kept a dented copper coffee pot behind the counter that whistled flat on B-minor.
+[name: Voss] She fixed my linesman's soldering iron for free in AF 291 when I couldn't pay rent. I didn't buy your family's debt because I wanted a billboard, Rook.
+[portrait: VOSS, sad] I bought it because your father shouldn't have lost his shop to a rate spike I failed to smooth out in time.
+[portrait: ROOK, sad] ...Don't. Don't stand there talking like a neighbor when Dex is standing frozen in glass under your Spire.
+[Voss lowers his clay cup gently onto the stone. For one heartbeat, genuine grief—not theater—crosses his eyes.]
+[portrait: VOSS, sad] Twelve citizens in Lowlight. I memorized all twelve names before sunrise.
+[name: Voss] Now let me show you a different list, \PN—since Imelda always prefers starting in the middle of the story.
+[From inside his plain wool coat, Voss draws a worn, salt-stained Accord public health ledger—NOT a Meridian brochure—and opens it flat across the sandstone bench between you and Rook.]
+[LEDGER: "ISENMAR REGIONAL MORTALITY REGISTER — RIMEHOLT HARBOUR & NET ROW, AF 286–295."]
+[portrait: VOSS, neutral] Read column three. Before Meridian built Rimeholt's geothermal heating Lattice: four hundred and twelve elders and infants lost to February frost in a single bad winter.
+[name: Voss] Now turn the page to AF 295—the first winter our coils held forty degrees across Lake Rime. Eleven.
+[portrait: ROOK, shocked] ...Four hundred down to eleven...?
+[portrait: VOSS, neutral] A forest burns deadwood to feed its saplings, \PN. A river cuts granite to reach the sea.
+[name: Voss] Nothing that keeps millions of people alive runs at zero friction. Every turbine wears its bearings; every fire spends its timber.
+[portrait: VOSS, sad] Imelda told you what the Lattice costs.
+[name: Voss] Did she tell you what turning it off costs?
+[Silence wraps the desert terrace. Far below, Duneholt's water-carriers clink empty clay jugs up the dry stairs.]
+> "Saving Rimeholt doesn't justify chaining Pokémon or freezing Lowlight."
+  pf_bond_add(:VOSS, +1)
+  [portrait: VOSS, neutral] Good. Hold onto that anger—it means you aren't numb yet.
+  [name: Voss] Just ask yourself how many mothers in Rimeholt would trade their baby's crib for cleaner ethics.
+> "Then why hide the Bleed? Why lie to the people paying the price?"
+  pf_bond_add(:VOSS, +2)
+  [portrait: VOSS, sad] ...Because panic shuts the turbines before the replacement is finished.
+  [name: Voss] One more autumn, \PN. Once the engine finishes, nobody freezes AND nobody turns to glass.
+> Say nothing—keep staring at the ledger numbers.
+  pf_bond_add(:VOSS, +1)
+  [portrait: VOSS, neutral] Take your time with those figures. Most people look away after line four.
+[Voss closes the salt-stained ledger gently, rises, and sets his chipped enamel mug neatly beside the cooling tin kettle.]
+[portrait: VOSS, happy] Keep the tea—mint settles desert dust. And tell your parents hello when you're ready to call home, Rook.
+[name: Voss] Good luck against Sahar, \PN. She doesn't forgive sloppy footwork.
+MOVE: Aurelian Voss strolls calmly down the sandstone steps toward the railhead—completely unguarded, vanishing into the violet dusk.
+[WAIT 40]
+[portrait: ROOK, sad] ...I hate him. Tell me I still get to hate him.
+[name: Rook] Because... stars, \PN. Those Rimeholt numbers had Accord seals stamped on every single page.
+[name: Rook] What if he's half-right?!
 ```
 
 ## Maps 210–213 — Duneholt Sandstone Arena (**Gym 6 — Warden Sahar Ostrand**, Cap `48`, `:DESERT`)

@@ -311,7 +311,7 @@ events:
   - 25
   pages:
   - graphic:
-      sprite: EDDA
+      sprite: NPC 17
       dir: down
     trigger: action
     move: fixed
@@ -324,7 +324,7 @@ events:
   - 24
   pages:
   - graphic:
-      sprite: LARCH
+      sprite: NPC 14
       dir: down
     trigger: action
     move: fixed

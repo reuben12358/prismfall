@@ -102,33 +102,33 @@ MOVE: Thistle slips cleanly into the twilight mist beside Ariados.
 
 ### EV "The Apology Spiral & The Secret Contract" (Loomhouse Lobby)
 ```
-(Inside the towering cedar Loomhouse, silver silk skeins hang from rafters like waterfalls. A pale nineteen-year-old woman with ink-stained fingers, a cloth measuring tape draped around her neck, and a moth-wing shawl rushes down the stairs—tripping slightly over a spool.)
-[portrait: TAMSIN, panic] Sorry—the gym's a bit tangled today—sorry—
+[Inside the towering cedar Loomhouse, silver silk skeins hang from rafters like waterfalls. A pale nineteen-year-old woman with ink-stained fingers, a cloth measuring tape draped around her neck, and a moth-wing shawl rushes down the stairs—catching her heel on a bobbin.]
+[portrait: TAMSIN, panic] Oh, stars—sorry! The canopy lines are a mess today and the indigo vats boiled over—sorry—
 > It's fine.
-  [bubble: TAMSIN, panic, sweat] Sorry for saying sorry so much. That's annoying. Sorry.
+  [bubble: TAMSIN, panic, sweat] Sorry for saying sorry so much! People hate that, I do it when my bobbin jams, sorry—
 > Stop apologizing.
-  [bubble: TAMSIN, shocked, shock] Right! Yes! Sorr—
-  [portrait: TAMSIN, panic] I nearly did it again. I'm so sorry.
-(Both branches:)
+  [bubble: TAMSIN, shocked, shock] Right! Yes! Completely fair! Sorr—
+  [portrait: TAMSIN, panic] I nearly did it again. I'm going to chew through my own measuring tape.
+[Both branches:]
 [portrait: TAMSIN, sad] ...
-[portrait: TAMSIN, deadpan] I'm going to go and stand in the web now.
-[portrait: JUNO, neutral] Wait—Tamsin! We just ran into a Hollow weaver named Thistle cutting your Lattice wire.
-(Tamsin freezes with one hand on the stair rail. Her shoulders drop.)
-[portrait: TAMSIN, sad] ...She's from Lowmarsh. She was my grandmother's apprentice.
-[name: Tamsin] Last winter was so cold the silk-moths stopped spinning. Half the village couldn't buy flour.
-[portrait: TAMSIN, crying] Aurelian Voss came in person. Offered a winter Lattice hookup to keep the dye-vats warm.
-[name: Tamsin] I signed it in secret so the weavers wouldn't lose their pride.
-[portrait: TAMSIN, sad] I didn't know the wire would pull the Glasswood downhill into the hives...
-[portrait: TAMSIN, neutral] (wiping her eyes, voice steadying) You came for the Loom Seal, \PN.
-[name: Tamsin] Climb the canopy. If you're strong enough to walk into Cocoonfall Hollow, prove it to my partners first.
+[portrait: TAMSIN, deadpan] I'm going to go stand quietly inside the Galvantula web now.
+[portrait: JUNO, neutral] Wait—Tamsin, hold on! Don't go in the web! We just met a Hollow weaver named Thistle cutting your Meridian wire on the east ridge.
+[Tamsin freezes with one hand on the cedar stair rail. Her fidgeting fingers stop dead on her tape; when she turns back, the anxious flutter vanishes into plain, quiet steel.]
+[portrait: TAMSIN, sad] ...Mara Thistlewood. From Lowmarsh. She taught me how to knot a warp beam when I was nine.
+[name: Tamsin] Last winter froze the mulberry buds right off the branches. The silk-moths stopped spinning; half this village was boiling nettles for soup.
+[portrait: TAMSIN, crying] Aurelian Voss rode up the road in person. Didn't shout, didn't gloat—just laid a clean heating contract across my grandmother's table.
+[name: Tamsin] I signed it behind closed shutters so my senior weavers wouldn't feel like charity cases.
+[portrait: TAMSIN, sad] Nobody told me copper wire would drag the Glasswood downhill straight into our hives...
+[portrait: TAMSIN, neutral] [wiping her cheeks fast, pulling her moth-wing shawl tight over her shoulders] You came for the Loom Seal, \PN.
+[name: Tamsin] Climb the canopy. I won't send anyone into Cocoonfall Hollow until my partners see your footing hold.
 ```
 
 ### EV "GYM 3 — Tamsin Loom: Woven Pairs" (Map 131, Web Canopy · `:SILKWOOD` Double Battle · Cap `35`)
 ```
-(Gym Puzzle: Web-canopy trampolines stretched between elder mulberry limbs; two cheerful helper Joltik bounce across tension lines to tighten silk bridges up to the top loom.)
-(At the summit platform, Tamsin stands beneath dappled green light, her grandmother's moth-wing shawl fluttering around her shoulders.)
-[portrait: TAMSIN, neutral] One thread snaps under weight, \PN.
-[name: Tamsin] A thread holds because it's twisted with others. That's how Briarwick fights—two at a time!
+[Gym Puzzle: Web-canopy trampolines stretched between elder mulberry limbs; two cheerful helper Joltik bounce across tension lines to tighten silk bridges up to the top loom.]
+[At the summit platform, Tamsin stands beneath dappled green light, her grandmother's moth-wing shawl fluttering around her shoulders. All apology is gone from her posture.]
+[portrait: TAMSIN, neutral] One thread snaps the second weight hits it, \PN.
+[name: Tamsin] A cloth holds because every strand takes the strain beside another. That's how Briarwick fights—two at a time!
 [portrait: TAMSIN, happy] Ribombee! Masquerain! Take the warp and weft!
 
 BATTLE: LEADER_TAMSIN (Gym 3 — Bug) | Field: :SILKWOOD | Double Battle | Cap 35
@@ -139,21 +139,21 @@ BATTLE: LEADER_TAMSIN (Gym 3 — Bug) | Field: :SILKWOOD | Double Battle | Cap 3
   Pair 3: Scyther (Lv 34, Technician) — Aerial Ace, Bug Bite, Quick Attack, Tailwind
         + ACE: Leavanny (Lv 35, Chlorophyll) — Leaf Blade, X-Scissor, Sticky Web, Helping Hand
 
-(Mid-battle, as Leavanny enters beside Scyther:)
-[portrait: TAMSIN, smug] Every knot pulls together! Don't drop your guard now!
+[Mid-battle, as Leavanny enters beside Scyther:]
+[portrait: TAMSIN, smug] Every knot pulls together! Don't drop your guard now—cut the seams!
 
-(After Victory:)
-[portrait: TAMSIN, happy] ...You held the whole weave together without breaking once.
-[name: Tamsin] You've earned the Loom Seal—and my trust.
+[After Victory:]
+[portrait: TAMSIN, happy] ...You held the whole weave together without letting one strand fray.
+[name: Tamsin] You've earned the Loom Seal—and more importantly, you earned Briarwick's trust.
 SE: badge_get
-(Received: LOOM SEAL — Badge 3! Level Cap raised from 35 to 40!)
-(As the third badge snaps into Voss's case, a shimmering THREE-NOTE CHORD rings out through the rafters!)
+[Received: LOOM SEAL — Badge 3! Level Cap raised from 35 to 40!]
+[As the third badge snaps into Voss's case, a shimmering THREE-NOTE CHORD rings out through the rafters!]
 SE: badge_case_note_3
-[portrait: JUNO, shocked] Whoa—it sang a full chord! Dorian wasn't kidding!
-[portrait: TAMSIN, neutral] Take this note to our Master Cutter downstairs—she'll teach your team Cut for the Deepwood thicket.
-(Received: HM / TM CUT from Briarwick Cutter!)
-[portrait: TAMSIN, sad] Now please... the heart of the hive is trapped inside Cocoonfall Hollow.
-[name: Tamsin] Come with me to the edge.
+[portrait: JUNO, shocked] Whoa—it sang a full chord! Dorian wasn't joking, that velvet's got something buzzing under it!
+[portrait: TAMSIN, neutral] Take this slip to our Master Cutter downstairs—she'll teach your team Cut for the Deepwood thicket.
+[Received: HM / TM CUT from Briarwick Cutter!]
+[portrait: TAMSIN, sad] Now please... the heart of our hive is trapped inside Cocoonfall Hollow.
+[name: Tamsin] Come with me to the Veil.
 ```
 
 ---
@@ -162,38 +162,39 @@ SE: badge_case_note_3
 
 ### EV "At the Veil Edge — Grandmother's Shuttle" (Map 525 → 548)
 ```
-(Past the Cut-cleared brambles rises a wall of refracting silver-violet Bleed light. Inside Cocoonfall Hollow, giant silk canopies have hardened into ringing cathedral glass. Above a terrified cluster of Combee hovers a colossal, crystal-winged Vespiquen, humming a pitch that rattles your teeth.)
-[portrait: TAMSIN, panic] That's the Matriarch! Her wings are crusted in Bleed crystal!
-[name: Tamsin] She thinks the whole forest is attacking her hive!
-[portrait: JUNO, sad] Neither of us can cross that Veil without burning...
-(Tamsin slips a smooth wooden weaving shuttle off her belt and presses it into your palm.)
-[portrait: TAMSIN, neutral] My grandmother's shuttle. For luck.
-[name: Tamsin] Whatever you do in there... remember she's only terrified for her colony.
-(You step calmly across the shimmering Veil. The Bleed bends cleanly aside.)
+[Past the Cut-cleared brambles rises a wall of refracting silver-violet Bleed light. Inside Cocoonfall Hollow, giant silk canopies have hardened into ringing cathedral glass. Above a terrified cluster of Combee hovers a colossal, crystal-winged Vespiquen, humming a pitch that rattles your teeth.]
+[portrait: TAMSIN, panic] That's the Matriarch! Her wings are crusted solid in Bleed glass!
+[name: Tamsin] She's not attacking the village—she thinks the whole forest is coming to tear her colony apart!
+[portrait: JUNO, sad] Neither of us can step past that line without scorching our skin...
+[Tamsin slips a smooth wooden weaving shuttle off her belt and presses it firmly into your palm.]
+[portrait: TAMSIN, neutral] My grandmother's shuttle. Keep it warm for me.
+[name: Tamsin] Whatever you do in there... remember she's only terrified for her hive.
+[You step calmly across the shimmering Veil—and your foreign Starter trots straight across beside your boots, shrugging the prismatic sparks off its coat without blinking.]
+[portrait: TAMSIN, shocked] ...Your partner walked right through it with you. Like rain off waxed silk.
 ```
 
 ### EV "MULTI-BAR BOSS — The Glass-Struck Vespiquen" (Map 548 · `:BLEED`)
 ```
 SE: crystal_buzz_roar
-(The Glass-Struck Vespiquen spreads six crystalline wings, showering prism sparks across the hollow as loyal Combee swarm to her side!)
+[The Glass-Struck Vespiquen spreads six crystalline wings, showering prism sparks across the hollow as loyal Combee swarm to her side!]
 
 BOSS BATTLE: GLASS-STRUCK VESPIQUEN (Multi-Bar Boss — 3 HP Bars!) | Field: :BLEED | Cap 35
   Lv 35 · Ability: Pressure (Bar 1) → Unnerve (Bar 2) → Crystal Carapace [Halves first hit per bar] (Bar 3)
   Moves: Attack Order, Defend Order, Power Gem, Signal Beam / Heal Order (once on Bar 2)
   Summons: Panicked Combee (Lv 30) on Bar 2 break.
 
-(After breaking all 3 bars, the giant Vespiquen sinks trembling onto the mossy floor—her crystal armor cracked, pulsing raggedly with unstable Plate energy. Your chest scar hums quietly in response.)
-(You can feel two distinct ways to end the Bleed pulse right now:)
+[After breaking all 3 bars, the giant Vespiquen sinks trembling onto the mossy floor—her crystal armor cracked, pulsing raggedly with unstable Plate energy. Your chest scar hums quietly in response.]
+[You can feel two distinct ways to end the Bleed pulse right now:]
 > Soothe her—stay beside the hive and breathe the pulse down slowly until dawn.
   pf_choose(:ch3_matriarch, :soothe)
   pf_resonance_add(+2)
   pf_bond_add(:JUNO, +1)
-  (You kneel on the moss and keep your bare palm steady against her brow hour after hour. By first light, the crystal flakes fall away like dry dew. Three outer trees remain glassed, humming softly—but Vespiquen nuzzles your shoulder and leads her Combee safely back into the canopy!)
+  [You kneel on the moss and keep your bare palm steady against her brow hour after hour while your Starter curls quietly beside the trembling Combee. By first light, the crystal flakes fall away like dry dew. Three outer trees remain glassed, humming softly—but Vespiquen nuzzles your shoulder and leads her Combee safely back into the canopy!]
 > Silence it—press your palm hard and drain the Imprint clean in one sharp pull.
   pf_choose(:ch3_matriarch, :silence)
   pf_resonance_add(-2)
-  (Colorless light snaps from your chest. In three seconds the glass vanishes—every single tree in the grove is spared. The Vespiquen drops limp, alive yet strangely dull-eyed, humming nothing at all as her Combee scatter into the leaves.)
-(Either way, the Glasswood fringe pulls back from Briarwick—reopening the eastern forest shortcut to Windfall Row!)
+  [Colorless light snaps from your chest. In three seconds the glass vanishes—every single tree in the grove is spared. The Vespiquen drops limp, alive yet strangely dull-eyed, humming nothing at all as her Combee scatter into the leaves.]
+[Either way, the Glasswood fringe pulls back from Briarwick—reopening the eastern forest shortcut to Windfall Row!]
 ```
 
 ---
@@ -202,57 +203,57 @@ BOSS BATTLE: GLASS-STRUCK VESPIQUEN (Multi-Bar Boss — 3 HP Bars!) | Field: :BL
 
 ### EV "The Meridian Contract — Public vs. Quiet" (Autorun back in Briarwick Square)
 ```
-(Morning sunlight floods Briarwick Square. A dozen weavers gather anxiously beside the village well. Two Meridian Grid inspectors stand on the Loomhouse porch holding a brass-sealed ledger.)
-[name: Meridian Inspector] Warden Loom! We heard someone cut your relay last night.
-[name: Meridian Inspector] Sign the repair addendum and we'll have fresh juice flowing by noon.
-(Tamsin clutches her measuring tape until her knuckles turn white. She looks at the watching weavers—then looks straight at you and Juno.)
-[portrait: TAMSIN, sad] \PN... if I tear this contract up right here, Meridian cuts our power before sunset.
-[name: Tamsin] If I renegotiate quietly, we keep the winter wages—but they keep a wire in our woods.
-[portrait: TAMSIN, panic] Tell me straight. What do I do?
+[Morning sunlight floods Briarwick Square. A dozen weavers gather anxiously beside the village well. Two Meridian Grid inspectors stand on the Loomhouse porch holding a brass-sealed ledger.]
+[name: Meridian Inspector] Warden Loom! We logged a line break on your east relay last night.
+[name: Meridian Inspector] Initial the repair addendum and we'll have fresh current humming by noon.
+[Tamsin twists her measuring tape until her knuckles turn white. She looks at the watching weavers—then looks straight at you and Juno.]
+[portrait: TAMSIN, sad] \PN... if I tear this contract up in front of them, Meridian shuts our looms off before sunset.
+[name: Tamsin] If I renegotiate behind closed doors, we keep winter wages—but their wire stays coiled around our ridge.
+[portrait: TAMSIN, panic] Stop letting me stammer and tell me straight. What do I do?
 
 > "Tear it up in front of everyone. Briarwick doesn't belong to Meridian."
   pf_choose(:tamsin_contract, :public)
   pf_standing_add(:MERIDIAN, -2)
   pf_standing_add(:HOLLOW, +1)
-  (Tamsin draws a shaky breath—then pulls the brass-sealed contract from her apron and RIPS it clean down the middle!)
-  [portrait: TAMSIN, angry] Take your wire off our trees! Briarwick weaves on its own terms!
-  (The watching weavers erupt into cheers! The Meridian inspector snaps his ledger shut coldly and marches out. By sunset, every Meridian streetlamp goes dead—so Juno and Tamsin laugh through the dark, rigging warm, golden Galvantula bio-lamps down every lane!)
-  [portrait: JUNO, happy] Look at that glow! Way prettier than neon!
-  [portrait: TAMSIN, happy] ...My grandmother would've loved this.
+  [Tamsin draws one sharp breath—the nervous tremor leaving her shoulders completely. She pulls the brass-sealed contract from her apron and RIPS it cleanly down the spine!]
+  [portrait: TAMSIN, angry] Pull every inch of copper off my mulberry trees! Briarwick weaves on its own terms—and we'll spin in the dark before we owe you another crown!
+  [The watching weavers erupt into cheers! The Meridian inspector snaps his ledger shut coldly and marches out. By sunset, every Meridian streetlamp goes dead—so Juno and Tamsin laugh through the dusk, rigging warm, golden Galvantula bio-lamps down every lane!]
+  [portrait: JUNO, happy] Look at that amber glow! Honestly, it's ten times prettier than neon—and the silk-moths love it!
+  [portrait: TAMSIN, happy] ...My grandmother would've framed that torn receipt and hung it over the door.
 
 > "Renegotiate quietly—get the wire off the trees, keep winter wages for your weavers."
   pf_choose(:tamsin_contract, :quiet)
   pf_standing_add(:MERIDIAN, +1)
-  (if :ch3_matriarch == :silence → silently flags :ruin_seed_briarwick)
-  (Tamsin exhales slowly and steps up to the inspector, voice low and steady.)
-  [portrait: TAMSIN, neutral] Move the relay back to the chalk ridge—away from the hives.
-  [name: Tamsin] In return, Briarwick honors its winter ledger.
-  [name: Meridian Inspector] Sensible woman. Chairman Voss appreciates pragmatism.
-  (The village stays warm and fed—though at the back of the square, two young weavers look away in silence.)
-  [portrait: TAMSIN, sad] ...We'll survive the winter. I just hope we didn't trade away the spring.
+  [if :ch3_matriarch == :silence → silently flags :ruin_seed_briarwick]
+  [Tamsin exhales slowly and steps straight up to the inspector, voice clipped and unyielding.]
+  [portrait: TAMSIN, neutral] Move every pylon back to the chalk ridge—fifty yards clear of our hives—or I publish the frost damage in Saltmere.
+  [name: Tamsin] Do that, and Briarwick honors its winter ledger.
+  [name: Meridian Inspector] Refreshingly practical, Warden. Chairman Voss respects arithmetic.
+  [The village stays warm and fed—though at the back of the square, two young Lowmarsh weavers look away in silence.]
+  [portrait: TAMSIN, sad] ...We'll survive the winter. I just hope we didn't pawn the spring to pay for it.
 ```
 
 ### EV "Tamsin Joins the Traveling Crew!" (Briarwick North Gate)
 ```
-(At the north archway leading toward the Hoar Road, Tamsin hurries up wearing a sturdy travel cloak, a heavy leather satchel slung across her moth-wing shawl.)
-[portrait: JUNO, shocked] [emote: exclaim] Tamsin?! You packed a travel bag?!
-[portrait: TAMSIN, neutral] My senior weaver can mind the looms for a few weeks.
+[At the north archway leading toward the Hoar Road, Tamsin hurries up wearing a sturdy wool travel cloak, a heavy leather satchel slung across her moth-wing shawl, double-checking her stitching kit.]
+[portrait: JUNO, shocked] [emote: exclaim] Tamsin?! Wait—did you actually pack a road satchel?!
+[portrait: TAMSIN, neutral] My senior weaver can hold the looms for a few weeks—and I packed spare socks, extra needlework wax, and two loaves of honey-bread because neither of you looks like you remember lunch.
 [name: Tamsin] I signed Aurelian Voss's paper without ever looking him in the eye.
-[portrait: TAMSIN, angry] I'm not hiding behind a loom while Meridian plays games with our Plates.
-[portrait: TAMSIN, happy] You two are headed north to Ebbmouth—and then Lumen City, right? Mind a third pair of hands?
-[portrait: JUNO, happy] MIND?! Team Compost just got an actual responsible adult!
-[portrait: TAMSIN, panic] Wait—Team *WHAT*?!
-(TAMSIN LOOM joined your traveling crew! Active Party Crew: PC + JUNO + TAMSIN!)
+[portrait: TAMSIN, angry] I'm done hiding behind silk skeins while Meridian treats our Plates like ledger columns.
+[portrait: TAMSIN, happy] You two are heading north to Ebbmouth—and then Lumen City, right? Sorry if I'm imposing—actually, no, not sorry. Mind a third pair of hands?
+[portrait: JUNO, happy] MIND?! Team Compost just recruited an actual responsible adult!
+[portrait: TAMSIN, panic] Wait—hold everything—Team *WHAT*?!
+[TAMSIN LOOM joined your traveling crew! Active Party Crew: PC + JUNO + TAMSIN!]
 ```
 
 ### EV "Chapter 3 Cliffhanger — Crown Seed 3/3" (Briarwick Chapel Noticeboard)
 ```
-(Passing the chapel square on the way out of town, a fresh Festival poster flutters in the breeze. Someone has drawn a dark charcoal circle straight around the missing chip in the Sovereign's painted Crown.)
-(Beneath it, one smudged word in charcoal: WHERE?)
-(Without meaning to, your hand lifts and presses flat over the star-shaped scar beneath your coat.)
-[portrait: JUNO, neutral] ...Hey, \PN? You okay? You looked miles away for a second.
-[portrait: TAMSIN, neutral] Come on. The Hoar Road climbs into Isenmar before nightfall. Stick together!
-(Set V102 = 4. North Gate opens to Spinners' Rise!)
+[Passing the chapel square on the way out of town, a fresh Festival poster flutters in the breeze. Someone has drawn a dark charcoal circle straight around the missing chip in the Sovereign's painted Crown.]
+[Beneath it, one smudged word in charcoal: WHERE?]
+[Without meaning to, your hand lifts and presses flat over the star-shaped scar beneath your coat.]
+[portrait: JUNO, neutral] ...Hey, \PN? You okay? You went quiet in that scary way for a second.
+[portrait: TAMSIN, neutral] Keep moving, you two. The Hoar Road climbs into Isenmar before nightfall, and I'm not letting either of you catch frostbite!
+[Set V102 = 4. North Gate opens to Spinners' Rise!]
 ```
 
 ### Chapter 3 Sidequest Hooks (`story/16_SIDEQUESTS_AND_BONDS.md`)

@@ -24,783 +24,530 @@ tileset: 59
 events:
 - type: exit
   name: Exit to Gloaming 18
-  at:
-  - 18
-  - 34
+  at: [18, 34]
   link: GLOAM_ROOTS
-  arrive:
-  - 19
-  - 33
-  - up
+  arrive: [19, 33, up]
 - type: exit
   name: Exit to Gloaming 19
-  at:
-  - 19
-  - 34
+  at: [19, 34]
   link: GLOAM_ROOTS
-  arrive:
-  - 19
-  - 33
-  - up
+  arrive: [19, 33, up]
 - type: exit
   name: Exit to Gloaming 20
-  at:
-  - 20
-  - 34
+  at: [20, 34]
   link: GLOAM_ROOTS
-  arrive:
-  - 19
-  - 33
-  - up
+  arrive: [19, 33, up]
 - type: exit
   name: Exit to Gloaming 21
-  at:
-  - 21
-  - 34
+  at: [21, 34]
   link: GLOAM_ROOTS
-  arrive:
-  - 19
-  - 33
-  - up
+  arrive: [19, 33, up]
 - type: event
   name: Gloaming Choir 1
-  at:
-  - 10
-  - 9
+  at: [10, 9]
   pages:
-  - graphic:
-      sprite: NPC 22
-      dir: right
-      opacity: 255
+  - graphic: {sprite: NPC 22, dir: right, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Choir Singer: Eighteen we borrowed, eighteen we keep... the roots themselves
-      hum the bass note.'
+    commands: ['Choir Singer: Eighteen we borrowed, eighteen we keep... the roots themselves hum the bass note.']
 - type: event
   name: Gloaming Choir 2
-  at:
-  - 11
-  - 9
+  at: [11, 9]
   pages:
-  - graphic:
-      sprite: NPC 18
-      dir: right
-      opacity: 255
+  - graphic: {sprite: NPC 18, dir: right, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Choir Singer: Eighteen we borrowed, eighteen we keep... the roots themselves
-      hum the bass note.'
+    commands: ['Choir Singer: Eighteen we borrowed, eighteen we keep... the roots themselves hum the bass note.']
 - type: event
   name: Gloaming Choir 3
-  at:
-  - 12
-  - 9
+  at: [12, 9]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: right
-      opacity: 255
+  - graphic: {sprite: NPC 14, dir: right, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Choir Singer: Eighteen we borrowed, eighteen we keep... the roots themselves
-      hum the bass note.'
+    commands: ['Choir Singer: Eighteen we borrowed, eighteen we keep... the roots themselves hum the bass note.']
 - type: event
   name: Gloaming Choir 4
-  at:
-  - 13
-  - 9
+  at: [13, 9]
   pages:
-  - graphic:
-      sprite: NPC 12
-      dir: right
-      opacity: 255
+  - graphic: {sprite: NPC 12, dir: right, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Choir Singer: Eighteen we borrowed, eighteen we keep... the roots themselves
-      hum the bass note.'
+    commands: ['Choir Singer: Eighteen we borrowed, eighteen we keep... the roots themselves hum the bass note.']
 - type: event
   name: Gloaming Choir 5
-  at:
-  - 10
-  - 11
+  at: [10, 11]
   pages:
-  - graphic:
-      sprite: NPC 03
-      dir: right
-      opacity: 255
+  - graphic: {sprite: NPC 03, dir: right, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Choir Child: We practice all six verses every dusk. Lady Celestine says we
-      only sing the last one for the walker.'
+    commands: ['Choir Child: We practice all six verses every dusk. Lady Celestine says we only sing the last one for the walker.']
 - type: event
   name: Gloaming Choir 6
-  at:
-  - 11
-  - 11
+  at: [11, 11]
   pages:
-  - graphic:
-      sprite: NPC 04
-      dir: right
-      opacity: 255
+  - graphic: {sprite: NPC 04, dir: right, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Choir Child: We practice all six verses every dusk. Lady Celestine says we
-      only sing the last one for the walker.'
+    commands: ['Choir Child: We practice all six verses every dusk. Lady Celestine says we only sing the last one for the walker.']
 - type: event
   name: Gloaming Choir 7
-  at:
-  - 12
-  - 11
+  at: [12, 11]
   pages:
-  - graphic:
-      sprite: NPC 05
-      dir: right
-      opacity: 255
+  - graphic: {sprite: NPC 05, dir: right, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Choir Child: We practice all six verses every dusk. Lady Celestine says we
-      only sing the last one for the walker.'
+    commands: ['Choir Child: We practice all six verses every dusk. Lady Celestine says we only sing the last one for the walker.']
 - type: event
   name: Gloaming Choir 8
-  at:
-  - 13
-  - 11
+  at: [13, 11]
   pages:
-  - graphic:
-      sprite: NPC 06
-      dir: right
-      opacity: 255
+  - graphic: {sprite: NPC 06, dir: right, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Choir Child: We practice all six verses every dusk. Lady Celestine says we
-      only sing the last one for the walker.'
+    commands: ['Choir Child: We practice all six verses every dusk. Lady Celestine says we only sing the last one for the walker.']
 - type: event
   name: Gloaming Choir 9
-  at:
-  - 26
-  - 9
+  at: [26, 9]
   pages:
-  - graphic:
-      sprite: NPC 12
-      dir: left
-      opacity: 255
+  - graphic: {sprite: NPC 12, dir: left, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Choir Singer: Eighteen we borrowed, eighteen we keep... the roots themselves
-      hum the bass note.'
+    commands: ['Choir Singer: Eighteen we borrowed, eighteen we keep... the roots themselves hum the bass note.']
 - type: event
   name: Gloaming Choir 10
-  at:
-  - 27
-  - 9
+  at: [27, 9]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: left
-      opacity: 255
+  - graphic: {sprite: NPC 14, dir: left, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Choir Singer: Eighteen we borrowed, eighteen we keep... the roots themselves
-      hum the bass note.'
+    commands: ['Choir Singer: Eighteen we borrowed, eighteen we keep... the roots themselves hum the bass note.']
 - type: event
   name: Gloaming Choir 11
-  at:
-  - 28
-  - 9
+  at: [28, 9]
   pages:
-  - graphic:
-      sprite: NPC 18
-      dir: left
-      opacity: 255
+  - graphic: {sprite: NPC 18, dir: left, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Choir Singer: Eighteen we borrowed, eighteen we keep... the roots themselves
-      hum the bass note.'
+    commands: ['Choir Singer: Eighteen we borrowed, eighteen we keep... the roots themselves hum the bass note.']
 - type: event
   name: Gloaming Choir 12
-  at:
-  - 29
-  - 9
+  at: [29, 9]
   pages:
-  - graphic:
-      sprite: NPC 22
-      dir: left
-      opacity: 255
+  - graphic: {sprite: NPC 22, dir: left, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Choir Singer: Eighteen we borrowed, eighteen we keep... the roots themselves
-      hum the bass note.'
+    commands: ['Choir Singer: Eighteen we borrowed, eighteen we keep... the roots themselves hum the bass note.']
 - type: event
   name: Gloaming Choir 13
-  at:
-  - 26
-  - 11
+  at: [26, 11]
   pages:
-  - graphic:
-      sprite: NPC 06
-      dir: left
-      opacity: 255
+  - graphic: {sprite: NPC 06, dir: left, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Choir Child: We practice all six verses every dusk. Lady Celestine says we
-      only sing the last one for the walker.'
+    commands: ['Choir Child: We practice all six verses every dusk. Lady Celestine says we only sing the last one for the walker.']
 - type: event
   name: Gloaming Choir 14
-  at:
-  - 27
-  - 11
+  at: [27, 11]
   pages:
-  - graphic:
-      sprite: NPC 05
-      dir: left
-      opacity: 255
+  - graphic: {sprite: NPC 05, dir: left, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Choir Child: We practice all six verses every dusk. Lady Celestine says we
-      only sing the last one for the walker.'
+    commands: ['Choir Child: We practice all six verses every dusk. Lady Celestine says we only sing the last one for the walker.']
 - type: event
   name: Gloaming Choir 15
-  at:
-  - 28
-  - 11
+  at: [28, 11]
   pages:
-  - graphic:
-      sprite: NPC 04
-      dir: left
-      opacity: 255
+  - graphic: {sprite: NPC 04, dir: left, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Choir Child: We practice all six verses every dusk. Lady Celestine says we
-      only sing the last one for the walker.'
+    commands: ['Choir Child: We practice all six verses every dusk. Lady Celestine says we only sing the last one for the walker.']
 - type: event
   name: Gloaming Choir 16
-  at:
-  - 29
-  - 11
+  at: [29, 11]
   pages:
-  - graphic:
-      sprite: NPC 03
-      dir: left
-      opacity: 255
+  - graphic: {sprite: NPC 03, dir: left, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Choir Child: We practice all six verses every dusk. Lady Celestine says we
-      only sing the last one for the walker.'
+    commands: ['Choir Child: We practice all six verses every dusk. Lady Celestine says we only sing the last one for the walker.']
 - type: event
   name: Celestine at Root Altar
-  at:
-  - 19
-  - 8
+  at: [19, 8]
   pages:
-  - graphic:
-      sprite: CELESTINE
-      dir: down
+  - commands:
+    - {script: 'pfm_face("Celestine at Root Altar", :player)'}
+    - '\pf[CELESTINE,neutral,,Celestine at Root Altar]Celestine: Earn the Oath Seal in my clearing above, little walker, and thirty voices will sing the final verse
+      Crownhaven cut from the prayer-books.'
     trigger: action
     move: fixed
-    commands:
-    - script: "if $game_variables[139].to_i < 6\n  pbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine:\
-        \ The choir is tuned and the lantern-moths are listening, little walker.\"\
-        ))\n  pbMessage(_INTL(\"\\\\pf[CELESTINE,happy]Celestine: A song has its proper\
-        \ order, though. Meet me first inside the Storybook Cloister above — earn\
-        \ the Dusk Badge, and then come down to the roots for the whole Hymn.\"))\n\
-        elsif $game_variables[139].to_i == 6\n  $game_screen.start_flash(Color.new(255,\
-        \ 224, 155, 95), 22) rescue nil\n  pbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine:\
-        \ I've been waiting for you for forty years, little colourless thing.\"))\n\
-        \  pbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine: Listen. They don't\
-        \ sing it for anyone else.\"))\n  pbSEPlay(\"Anim/HealBell\", 80, 95) rescue\
-        \ nil\n  pbWait(0.35)\n  pbSEPlay(\"Anim/HealBell\", 70, 114) rescue nil\n\
-        \  $game_screen.start_flash(Color.new(255, 236, 180, 120), 22) rescue nil\n\
-        \  pbWait(0.4)\n  pbMessage(_INTL(\"Eighteen we borrowed, eighteen we keep\
-        \ / till the wounded land has learned to sleep;\"))\n  pbMessage(_INTL(\"\
-        then one of no color, the eighteen roads walked, / shall carry them home,\
-        \ as the old ones talked —\"))\n  pbMessage(_INTL(\"not chained, not broken,\
-        \ not bought, not crowned: / given back, as a gift is found.\"))\n  if (defined?(pfm_has?)\
-        \ && pfm_has?(:MARENS_HYMN_PAGE)) || $game_switches[171]\n    pbSEPlay(\"\
-        Anim/HealBell\", 75, 130) rescue nil\n    $game_screen.start_flash(Color.new(255,\
-        \ 245, 200, 145), 20) rescue nil\n    pbWait(0.45)\n    pbMessage(_INTL(\"\
-        Maren's Hymn Page warms in your Bag — the missing final line writes itself\
-        \ in: 'given back, as a gift is found.'\"))\n  end\n  pbMessage(_INTL(\"\\\
-        \\pf[CELESTINE,neutral]Celestine: Valen reads 'one of no color' as VESSEL.\
-        \ The Hollow read it as HAMMER. Meridian reads it as KEY.\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[CELESTINE,neutral]Celestine: It says WALKER.\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[CELESTINE,smug]Celestine: I cannot lie. I can, however, sing. These\
-        \ are the verses I sing.\"))\n  pfm_item(:HYMN_OF_RETURN, 1, \"The Hymn of\
-        \ Return\") if defined?(pfm_item)\n  $game_switches[151] = true\n  $game_variables[139]\
-        \ = 7\n  $game_map.need_refresh = true\n  pbMessage(_INTL(\"Down below the\
-        \ altar steps, beneath the tangled roots, someone is waiting for you.\"))\n\
-        else\n  # Celestine Dusk-Chapel Hangout!\n  n = defined?(pfm_count) ? pfm_count(:celestine_chapel_hangout)\
-        \ : 0\n  if n == 0\n    pbMessage(_INTL(\"\\\\pf[CELESTINE,happy]Celestine:\
-        \ Stay a moment beneath the roots, walker. Even old stories like quiet company.\"\
-        ))\n    pbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine: When I was young\
-        \ I thought oaths were cages. Now I know they are lanterns — they keep the\
-        \ dark from lying about where the path lies.\"))\n    pfm_add(:celestine_chapel_hangout,\
-        \ 1) if defined?(pfm_add)\n    pf_bond_add(:CELESTINE, 1) if defined?(pf_bond_add)\n\
-        \  else\n    pbMessage(_INTL(\"\\\\pf[CELESTINE,happy]Celestine: The Pixie\
-        \ Plate rested in the western root-knot before the First Festival. It left\
-        \ its kindness in the sap. Walk well, walker.\"))\n  end\nend"
+    graphic: {sprite: CELESTINE, dir: down}
+    story: ch18
+  - commands:
+    - {script: 'pfm_face("Celestine at Root Altar", :player)'}
+    - {script: 'pf_story_cg("cg_ch18_hymn_of_return") if defined?(Prismfall::StoryCG)'}
+    - '\pf[CELESTINE,neutral,,Celestine at Root Altar]Celestine: Look at them, \PN. Three generations learned these words in whispers so Crownhaven''s Hierophants
+      wouldn''t snip them out of the prayer-books.'
+    - 'Celestine: I have waited forty years — since the afternoon Princess Maren''s last living chorister put my hand on this root — for someone colorless to walk
+      under these eaves.'
+    - '\pf[CELESTINE,happy,,Celestine at Root Altar]Celestine: Listen closely, little walker. They never sing the final verse for anyone else.'
+    - {script: 'pbSEPlay("Anim/HealBell", 75, 110) rescue nil
+
+        pfm_flash(220, 210, 255, 18, 120)'}
+    - {wait: 24}
+    - 'Gloaming Choir: ♪ Eighteen we borrowed, eighteen we keep / till the wounded land has learned to sleep; ♪'
+    - 'Gloaming Choir: ♪ then one of no color, the eighteen roads walked, / shall carry them home, as the old ones talked — ♪'
+    - 'Gloaming Choir: ♪ not chained, not broken, not bought, not crowned: / given back, as a gift is found. ♪'
+    - {script: 'pbSEPlay("Ring Glass Harmonic", 70, 125) rescue nil'}
+    - {wait: 24}
+    - '\pf[CELESTINE,neutral,,Celestine at Root Altar]Celestine: Hear the difference a single noun makes, darling?'
+    - 'Celestine: Sovereign Valen reads "one of no color" as vessel — a fresh jar to pour his dying pain into.'
+    - 'Celestine: Aurelian Voss reads it as key — a brass tooth milled to finish his ancestor''s engine.'
+    - 'Celestine: The Hollow read it as hammer — an iron wedge to smash the sky open.'
+    - '\pf[CELESTINE,sad,,Celestine at Root Altar]Celestine: None of them stopped to read what Maren actually wrote. It says walker.'
+    - 'Celestine: Someone who walked all eighteen roads, met the ordinary people living underneath every Plate, and still chose to open their hand.'
+    - '\pf[CELESTINE,smug,,Celestine at Root Altar]Celestine: I cannot lie, \PN. I can, however, sing.'
+    - '\pf[CELESTINE,neutral,,Celestine at Root Altar]Celestine: Carry the Plates home, walker. And step gently on your way out — someone with eighteen seals in his
+      coat is waiting deeper among the roots.'
+    - {script: 'pfm_item(:HYMN_OF_RETURN, 1, "The Hymn of Return") if defined?(pfm_item)
+
+        $game_switches[151] = true
+
+        $game_variables[139] = 7 if $game_variables[139].to_i < 7
+
+        $game_map.need_refresh = true'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: CELESTINE, dir: down}
+    cond:
+      var: [CH18_STEP, 6]
+    story: ch18
+  - commands:
+    - {script: 'pfm_face("Celestine at Root Altar", :player)'}
+    - '\pf[CELESTINE,neutral,,Celestine at Root Altar]Celestine: Someone with eighteen seals in his coat is waiting down by the root archway. Hear him out, little
+      walker — he is more frightened than angry.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: CELESTINE, dir: down}
+    cond:
+      var: [CH18_STEP, 7]
+    story: ch18
+  - commands:
+    - {script: 'pfm_face("Celestine at Root Altar", :player)'}
+    - '\pf[CELESTINE,happy,,Celestine at Root Altar]Celestine: Meet me by Gloaming''s south arch when you''re ready for the Truce Road, walker.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: CELESTINE, dir: down}
+    cond:
+      var: [CH18_STEP, 8]
+    story: ch18
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {switch: RUIN_ROUTE_ACTIVE}
+    through: true
+    story: ch18
 - type: event
   name: Kestrel under the Roots (K7)
-  at:
-  - 19
-  - 22
+  at: [19, 22]
   pages:
-  - trigger: touch
-    commands: []
-  - cond:
-      var:
-      - 139
-      - 7
-    graphic:
-      sprite: KESTREL
-      dir: up
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - script: "kes = $game_map.events.values.find { |e| e.name.to_s.include?(\"Kestrel\
-        \ under the Roots\") } rescue nil\npbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER])\
-        \ rescue nil if kes\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: They\
-        \ all want to use you. Valen wants a lock. Voss wants a key. Your Hollow friends\
-        \ want a crowbar.\"))\npbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: Stay\
-        \ out of Crownhaven and let me end it. I'll beat Valen in front of the whole\
-        \ world and make him say her name.\"))\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel:\
-        \ In stories there's a knight and a dragon. I'm the knight. Guess.\"))\nif\
-        \ defined?(pf_bond) && (pf_bond(:KESTREL) >= 3 rescue false)\n  pbWait(0.35)\n\
-        \  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel: ...Stop looking at me like\
-        \ she did.\"))\nend\nwon = if defined?(Prismfall) && Prismfall.respond_to?(:rival_battle)\n\
-        \        Prismfall.rival_battle(:RIVAL_KESTREL, \"Kestrel\", 7, field: :FAIRY_TALE,\
-        \ can_lose: true)\n      else\n        setBattleRule(\"field\", :FAIRY_TALE)\n\
-        \        setBattleRule(\"canLose\")\n        TrainerBattle.start(:RIVAL_KESTREL,\
-        \ \"Kestrel\", 70)\n      end\nif !won\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel:\
-        \ Stay down. Please. For once in your life, stay down.\"))\nend\npbMoveRoute(kes,\
-        \ [PBMoveRoute::TURN_DOWN]) rescue nil if kes\npbWait(0.45)\nif defined?(pfm_has?)\
-        \ && pfm_has?(:MORWENS_RING)\n  rc = pbMessage(_INTL(\"Morwen's Ring rests\
-        \ in your pocket — black glass and silver.\"), [\n    _INTL(\"Give him Morwen's\
-        \ Ring now.\"),\n    _INTL(\"Keep it for now.\")\n  ], 1)\n  if rc == 0\n\
-        \    pf_choose(:ch18_kestrel_ring, :give_now) if defined?(pf_choose)\n   \
-        \ pfm_take(:MORWENS_RING) if defined?(pfm_take)\n    pbSEPlay(\"Anim/HealBell\"\
-        , 65, 128) rescue nil\n    $game_screen.start_flash(Color.new(235, 240, 255,\
-        \ 110), 16) rescue nil\n    pbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER])\
-        \ rescue nil if kes\n    pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]Edda kept\
-        \ it. Ten years. She said give it to you when you'd not throw it in the sea.\"\
-        ))\n    pbWait(0.65)\n  else\n    pf_choose(:ch18_kestrel_ring, :keep) if\
-        \ defined?(pf_choose)\n    pbWait(0.35)\n  end\nend\npbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER])\
-        \ rescue nil if kes\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: Last\
-        \ chance. Stay out of Crownhaven?\"))\nPrismfall.checkpoint(false)\npf_warn(\"\
-        Kestrel is not asking for himself. Whoever stays out, the Engine still needs\
-        \ someone.\")\nstay = pbMessage(_INTL(\"Stay out of Crownhaven?\"), [_INTL(\"\
-        Yes.\"), _INTL(\"No.\")], 2)\nif stay == 0\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel:\
-        \ ...Okay. Okay. Good. Thank you.\"))\n  if kes\n    pbMoveRoute(kes, [PBMoveRoute::THROUGH_ON,\
-        \ PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::OPACITY,\
-        \ 0]) rescue nil\n    pbWait(0.8)\n  end\n  if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n\
-        \    Prismfall.game_over(:GO_STAY_OUT)\n  else\n    pbMessage(_INTL(\"GAME\
-        \ OVER — Somebody Else's Story. You stayed out of Crownhaven, and the Engine\
-        \ took Kestrel instead.\"))\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel:\
-        \ Don't come. I mean it.\"))\n  pbWait(0.4)\n  pbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel:\
-        \ ...You're going to come. Fine. Then don't lose before you reach me.\"))\n\
-        \  $game_switches[152] = true\n  $game_variables[114] = 4\n  $game_variables[139]\
-        \ = 8\n  $game_self_switches[[443, @event_id, \"A\"]] = true\n  $game_map.need_refresh\
-        \ = true\nend"
-  - cond:
-      var:
-      - 139
-      - 8
-    trigger: touch
-    commands: []
+    through: true
+    story: ch18
+  - commands:
+    - {script: 'pfm_face("Kestrel under the Roots (K7)", :player)'}
+    - '\pf[KESTREL,angry,,Kestrel under the Roots (K7)]Kestrel: Stop walking! Don''t take one more step down that trail!'
+    - 'Kestrel: I put it all together, \PN! Every rotten memo Voss left unlocked on his desk, every lie Valen stamped confidential in AF 290!'
+    - '\pf[KESTREL,panic,,Kestrel under the Roots (K7)]Kestrel: Voss wants a living battery to wire into his golden machine! Valen wants a fresh prison guard to turn
+      into crystal piece by piece!'
+    - 'Kestrel: Even the Hollow just want to swing you like a crowbar at the sky and pray you don''t shatter first!'
+    - '\pf[KESTREL,crying,,Kestrel under the Roots (K7)]Kestrel: Don''t you get it?! Not ONE of them cares whether you walk out of Crownhaven breathing!'
+    - 'Kestrel: Everyone who loved you died keeping you safe — Morwen threw her name and her life on that floor for you, Ines wilted across the sea for you, even
+      Corvin''s loud little clinic kid stepped in front of a beam for you —'
+    - '\pf[KESTREL,angry,,Kestrel under the Roots (K7)]Kestrel: — NOT YOU TOO!'
+    - {wait: 20}
+    - '\pf[KESTREL,sad,,Kestrel under the Roots (K7)]Kestrel: Stay out of Crownhaven. Just this once, let ME be the reckless idiot!'
+    - 'Kestrel: I have all eighteen badges too! Let me walk onto that Festival floor, beat Valen in front of forty thousand people, and force him to speak my mother''s
+      name while you''re safe on Edda''s ferry!'
+    - '\pf[KESTREL,neutral,,Kestrel under the Roots (K7)]Kestrel: Every fairy tale in this stupid forest has a knight and a dragon. I spent ten months sharpening
+      myself into the knight.'
+    - {script: 'pbSEPlay("Battle throw", 80, 100) rescue nil
+
+        Pokemon.play_cry(:AEGISLASH) rescue nil
+
+        pfm_shake(2, 12, 8)'}
+    - {wait: 18}
+    - '\pf[KESTREL,angry,,Kestrel under the Roots (K7)]Kestrel: ...Don''t start with me right now, Morwen! I''m trying to keep them ALIVE!'
+    - 'Kestrel: If I have to break your team right here in the moss so you miss the Crownhaven draw — then fine! Hate me forever! At least you''ll be alive to hate
+      me!'
+    - if: '(Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 7, field: :FAIRY_TALE, can_lose: true) ? true : false)'
+      then:
+      - {script: 'pbSEPlay("Battle recall", 70, 100) rescue nil'}
+      - {wait: 20}
+      - '\pf[KESTREL,sad,,Kestrel under the Roots (K7)]Kestrel: ...Couldn''t even stop you here. What kind of knight can''t even win when it actually matters?'
+      else:
+      - {script: 'Pokemon.play_cry(:AEGISLASH) rescue nil'}
+      - {wait: 18}
+      - '\pf[KESTREL,sad,,Kestrel under the Roots (K7)]Kestrel: Please. Just once, stay down.'
+    - if: (defined?(pfm_has?) && (pfm_has?(:MORWENS_RING) || pfm_has?(:MORWENSRING)))
+      then:
+      - choices: [Press Morwen's Keystone Ring into his hand now., Keep it until Crownhaven.]
+        branches:
+        - - {script: 'pf_choose(:ch18_kestrel_ring, :give_now)'}
+          - {script: 'pfm_take(:MORWENS_RING) if defined?(pfm_take) && pfm_has?(:MORWENS_RING)
+
+              pfm_take(:MORWENSRING) if defined?(pfm_take) && pfm_has?(:MORWENSRING)'}
+          - {script: 'pbSEPlay("Anim/HealBell", 65, 128) rescue nil
+
+              pfm_flash(235, 240, 255, 14, 110)'}
+          - '\pf[PLAYER,neutral]\PN: Edda kept it ten years on the Dovetail. Said to give it back the day you wouldn''t throw it away.'
+          - '\pf[KESTREL,shocked,,Kestrel under the Roots (K7)]Kestrel: ...That''s hers. The bevel on the silver — I used to twist it on her finger when I couldn''t
+            sleep.'
+          - '\pf[KESTREL,sad,,Kestrel under the Roots (K7)]Kestrel: Why would you hand this to me right after I tried to knock you out of the Festival?'
+          - '\pf[PLAYER,neutral]\PN: Because I don''t want a knight fighting for me, Kestrel. I want my friend walking in beside me.'
+          - {wait: 24}
+          - '\pf[KESTREL,neutral,,Kestrel under the Roots (K7)]Kestrel: ...It didn''t light up. Course not. Not while I''m still wearing Voss''s collar on my other
+            wrist.'
+        - - {script: 'pf_choose(:ch18_kestrel_ring, :keep)'}
+          - {wait: 16}
+        cancel: 2
+    - '\pf[KESTREL,neutral,,Kestrel under the Roots (K7)]Kestrel: Last time I''ll ask like a decent human being, \PN.'
+    - 'Kestrel: Go back to Ferrow''s Landing. Let me go to Crownhaven alone. Stay out of it?'
+    - {script: 'Prismfall.checkpoint(false) if defined?(Prismfall) && Prismfall.respond_to?(:checkpoint)'}
+    - {script: 'pf_warn("Kestrel is not asking for himself. Whoever stays out, the Engine still needs someone.") if defined?(pf_warn)'}
+    - choices: [Yes. I'll stay out., No. I'm coming.]
+      branches:
+      - - '\pf[KESTREL,sad,,Kestrel under the Roots (K7)]Kestrel: ...Okay. Thank you.'
+        - 'Kestrel: First time since Tidewatch you ever actually listened to me. Don''t look back.'
+        - move:
+            who: Kestrel under the Roots (K7)
+            route:
+            - through_on
+            - down
+            - down
+            - down
+            - {opacity: 0}
+            wait: true
+        - {script: 'Prismfall.game_over(:GO_STAY_OUT)'}
+      - - '\pf[PLAYER,neutral]\PN: No. I''m coming to Crownhaven, Kestrel. And nobody else is dying in my place.'
+        - '\pf[KESTREL,angry,,Kestrel under the Roots (K7)]Kestrel: Don''t come! I mean it — you stubborn, impossible—'
+        - {wait: 20}
+        - '\pf[KESTREL,neutral,,Kestrel under the Roots (K7)]Kestrel: ...Fine. You never listen. Never did when we were five, either.'
+        - '\pf[KESTREL,smug,,Kestrel under the Roots (K7)]Kestrel: Then hear me, \PN: beat Sigrun, keep your neck intact on those dunes, and don''t you dare lose
+          before you reach my half of the bracket!'
+        - 'Kestrel: See you under the lights.'
+        - {script: '$game_switches[152] = true
+
+            $game_variables[114] = 4
+
+            $game_variables[139] = 8 if $game_variables[139].to_i < 8
+
+            $game_map.need_refresh = true'}
+      cancel: 2
+    trigger: action
+    move: fixed
+    graphic: {sprite: KESTREL, dir: up}
+    cond:
+      var: [CH18_STEP, 7]
+    story: ch18
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH18_STEP, 8]
+    through: true
+    story: ch18
 - type: event
   name: K7 Root-Clearing Trigger 18
-  at:
-  - 18
-  - 19
+  at: [18, 19]
   pages:
   - trigger: touch
     commands: []
   - cond:
-      var:
-      - 139
-      - 7
+      var: [139, 7]
     trigger: touch
     through: true
     commands:
-    - script: "kes = $game_map.events.values.find { |e| e.name.to_s.include?(\"Kestrel\
-        \ under the Roots\") } rescue nil\npbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER])\
-        \ rescue nil if kes\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: They\
-        \ all want to use you. Valen wants a lock. Voss wants a key. Your Hollow friends\
-        \ want a crowbar.\"))\npbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: Stay\
-        \ out of Crownhaven and let me end it. I'll beat Valen in front of the whole\
-        \ world and make him say her name.\"))\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel:\
-        \ In stories there's a knight and a dragon. I'm the knight. Guess.\"))\nif\
-        \ defined?(pf_bond) && (pf_bond(:KESTREL) >= 3 rescue false)\n  pbWait(0.35)\n\
-        \  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel: ...Stop looking at me like\
-        \ she did.\"))\nend\nwon = if defined?(Prismfall) && Prismfall.respond_to?(:rival_battle)\n\
-        \        Prismfall.rival_battle(:RIVAL_KESTREL, \"Kestrel\", 7, field: :FAIRY_TALE,\
-        \ can_lose: true)\n      else\n        setBattleRule(\"field\", :FAIRY_TALE)\n\
-        \        setBattleRule(\"canLose\")\n        TrainerBattle.start(:RIVAL_KESTREL,\
-        \ \"Kestrel\", 70)\n      end\nif !won\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel:\
-        \ Stay down. Please. For once in your life, stay down.\"))\nend\npbMoveRoute(kes,\
-        \ [PBMoveRoute::TURN_DOWN]) rescue nil if kes\npbWait(0.45)\nif defined?(pfm_has?)\
-        \ && pfm_has?(:MORWENS_RING)\n  rc = pbMessage(_INTL(\"Morwen's Ring rests\
-        \ in your pocket — black glass and silver.\"), [\n    _INTL(\"Give him Morwen's\
-        \ Ring now.\"),\n    _INTL(\"Keep it for now.\")\n  ], 1)\n  if rc == 0\n\
-        \    pf_choose(:ch18_kestrel_ring, :give_now) if defined?(pf_choose)\n   \
-        \ pfm_take(:MORWENS_RING) if defined?(pfm_take)\n    pbSEPlay(\"Anim/HealBell\"\
-        , 65, 128) rescue nil\n    $game_screen.start_flash(Color.new(235, 240, 255,\
-        \ 110), 16) rescue nil\n    pbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER])\
-        \ rescue nil if kes\n    pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]Edda kept\
-        \ it. Ten years. She said give it to you when you'd not throw it in the sea.\"\
-        ))\n    pbWait(0.65)\n  else\n    pf_choose(:ch18_kestrel_ring, :keep) if\
-        \ defined?(pf_choose)\n    pbWait(0.35)\n  end\nend\npbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER])\
-        \ rescue nil if kes\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: Last\
-        \ chance. Stay out of Crownhaven?\"))\nPrismfall.checkpoint(false)\npf_warn(\"\
-        Kestrel is not asking for himself. Whoever stays out, the Engine still needs\
-        \ someone.\")\nstay = pbMessage(_INTL(\"Stay out of Crownhaven?\"), [_INTL(\"\
-        Yes.\"), _INTL(\"No.\")], 2)\nif stay == 0\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel:\
-        \ ...Okay. Okay. Good. Thank you.\"))\n  if kes\n    pbMoveRoute(kes, [PBMoveRoute::THROUGH_ON,\
-        \ PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::OPACITY,\
-        \ 0]) rescue nil\n    pbWait(0.8)\n  end\n  if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n\
-        \    Prismfall.game_over(:GO_STAY_OUT)\n  else\n    pbMessage(_INTL(\"GAME\
-        \ OVER — Somebody Else's Story. You stayed out of Crownhaven, and the Engine\
-        \ took Kestrel instead.\"))\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel:\
-        \ Don't come. I mean it.\"))\n  pbWait(0.4)\n  pbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel:\
-        \ ...You're going to come. Fine. Then don't lose before you reach me.\"))\n\
-        \  $game_switches[152] = true\n  $game_variables[114] = 4\n  $game_variables[139]\
-        \ = 8\n  $game_self_switches[[443, @event_id, \"A\"]] = true\n  $game_map.need_refresh\
-        \ = true\nend"
+    - {script: "kes = $game_map.events.values.find { |e| e.name.to_s.include?(\"Kestrel under the Roots\") } rescue nil\npbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER])\
+        \ rescue nil if kes\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: They all want to use you. Valen wants a lock. Voss wants a key. Your Hollow friends\
+        \ want a crowbar.\"))\npbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: Stay out of Crownhaven and let me end it. I'll beat Valen in front of the whole world\
+        \ and make him say her name.\"))\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: In stories there's a knight and a dragon. I'm the knight. Guess.\"))\n\
+        if defined?(pf_bond) && (pf_bond(:KESTREL) >= 3 rescue false)\n  pbWait(0.35)\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel: ...Stop looking at me like\
+        \ she did.\"))\nend\nwon = if defined?(Prismfall) && Prismfall.respond_to?(:rival_battle)\n        Prismfall.rival_battle(:RIVAL_KESTREL, \"Kestrel\", 7,\
+        \ field: :FAIRY_TALE, can_lose: true)\n      else\n        setBattleRule(\"field\", :FAIRY_TALE)\n        setBattleRule(\"canLose\")\n        TrainerBattle.start(:RIVAL_KESTREL,\
+        \ \"Kestrel\", 70)\n      end\nif !won\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel: Stay down. Please. For once in your life, stay down.\"))\nend\npbMoveRoute(kes,\
+        \ [PBMoveRoute::TURN_DOWN]) rescue nil if kes\npbWait(0.45)\nif defined?(pfm_has?) && pfm_has?(:MORWENS_RING)\n  rc = pbMessage(_INTL(\"Morwen's Ring rests\
+        \ in your pocket — black glass and silver.\"), [\n    _INTL(\"Give him Morwen's Ring now.\"),\n    _INTL(\"Keep it for now.\")\n  ], 1)\n  if rc == 0\n  \
+        \  pf_choose(:ch18_kestrel_ring, :give_now) if defined?(pf_choose)\n    pfm_take(:MORWENS_RING) if defined?(pfm_take)\n    pbSEPlay(\"Anim/HealBell\", 65,\
+        \ 128) rescue nil\n    $game_screen.start_flash(Color.new(235, 240, 255, 110), 16) rescue nil\n    pbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER]) rescue\
+        \ nil if kes\n    pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]Edda kept it. Ten years. She said give it to you when you'd not throw it in the sea.\"))\n    pbWait(0.65)\n\
+        \  else\n    pf_choose(:ch18_kestrel_ring, :keep) if defined?(pf_choose)\n    pbWait(0.35)\n  end\nend\npbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER])\
+        \ rescue nil if kes\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: Last chance. Stay out of Crownhaven?\"))\nPrismfall.checkpoint(false)\npf_warn(\"Kestrel\
+        \ is not asking for himself. Whoever stays out, the Engine still needs someone.\")\nstay = pbMessage(_INTL(\"Stay out of Crownhaven?\"), [_INTL(\"Yes.\"),\
+        \ _INTL(\"No.\")], 2)\nif stay == 0\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel: ...Okay. Okay. Good. Thank you.\"))\n  if kes\n    pbMoveRoute(kes, [PBMoveRoute::THROUGH_ON,\
+        \ PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::OPACITY, 0]) rescue nil\n    pbWait(0.8)\n  end\n  if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n\
+        \    Prismfall.game_over(:GO_STAY_OUT)\n  else\n    pbMessage(_INTL(\"GAME OVER — Somebody Else's Story. You stayed out of Crownhaven, and the Engine took\
+        \ Kestrel instead.\"))\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: Don't come. I mean it.\"))\n  pbWait(0.4)\n  pbMessage(_INTL(\"\\\\\
+        pf[KESTREL,neutral]Kestrel: ...You're going to come. Fine. Then don't lose before you reach me.\"))\n  $game_switches[152] = true\n  $game_variables[114]\
+        \ = 4\n  $game_variables[139] = 8\n  $game_self_switches[[443, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nend"}
   - cond:
-      var:
-      - 139
-      - 8
+      var: [139, 8]
     trigger: touch
     commands: []
 - type: event
   name: K7 Root-Clearing Trigger 19
-  at:
-  - 19
-  - 19
+  at: [19, 19]
   pages:
   - trigger: touch
     commands: []
   - cond:
-      var:
-      - 139
-      - 7
+      var: [139, 7]
     trigger: touch
     through: true
     commands:
-    - script: "kes = $game_map.events.values.find { |e| e.name.to_s.include?(\"Kestrel\
-        \ under the Roots\") } rescue nil\npbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER])\
-        \ rescue nil if kes\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: They\
-        \ all want to use you. Valen wants a lock. Voss wants a key. Your Hollow friends\
-        \ want a crowbar.\"))\npbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: Stay\
-        \ out of Crownhaven and let me end it. I'll beat Valen in front of the whole\
-        \ world and make him say her name.\"))\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel:\
-        \ In stories there's a knight and a dragon. I'm the knight. Guess.\"))\nif\
-        \ defined?(pf_bond) && (pf_bond(:KESTREL) >= 3 rescue false)\n  pbWait(0.35)\n\
-        \  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel: ...Stop looking at me like\
-        \ she did.\"))\nend\nwon = if defined?(Prismfall) && Prismfall.respond_to?(:rival_battle)\n\
-        \        Prismfall.rival_battle(:RIVAL_KESTREL, \"Kestrel\", 7, field: :FAIRY_TALE,\
-        \ can_lose: true)\n      else\n        setBattleRule(\"field\", :FAIRY_TALE)\n\
-        \        setBattleRule(\"canLose\")\n        TrainerBattle.start(:RIVAL_KESTREL,\
-        \ \"Kestrel\", 70)\n      end\nif !won\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel:\
-        \ Stay down. Please. For once in your life, stay down.\"))\nend\npbMoveRoute(kes,\
-        \ [PBMoveRoute::TURN_DOWN]) rescue nil if kes\npbWait(0.45)\nif defined?(pfm_has?)\
-        \ && pfm_has?(:MORWENS_RING)\n  rc = pbMessage(_INTL(\"Morwen's Ring rests\
-        \ in your pocket — black glass and silver.\"), [\n    _INTL(\"Give him Morwen's\
-        \ Ring now.\"),\n    _INTL(\"Keep it for now.\")\n  ], 1)\n  if rc == 0\n\
-        \    pf_choose(:ch18_kestrel_ring, :give_now) if defined?(pf_choose)\n   \
-        \ pfm_take(:MORWENS_RING) if defined?(pfm_take)\n    pbSEPlay(\"Anim/HealBell\"\
-        , 65, 128) rescue nil\n    $game_screen.start_flash(Color.new(235, 240, 255,\
-        \ 110), 16) rescue nil\n    pbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER])\
-        \ rescue nil if kes\n    pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]Edda kept\
-        \ it. Ten years. She said give it to you when you'd not throw it in the sea.\"\
-        ))\n    pbWait(0.65)\n  else\n    pf_choose(:ch18_kestrel_ring, :keep) if\
-        \ defined?(pf_choose)\n    pbWait(0.35)\n  end\nend\npbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER])\
-        \ rescue nil if kes\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: Last\
-        \ chance. Stay out of Crownhaven?\"))\nPrismfall.checkpoint(false)\npf_warn(\"\
-        Kestrel is not asking for himself. Whoever stays out, the Engine still needs\
-        \ someone.\")\nstay = pbMessage(_INTL(\"Stay out of Crownhaven?\"), [_INTL(\"\
-        Yes.\"), _INTL(\"No.\")], 2)\nif stay == 0\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel:\
-        \ ...Okay. Okay. Good. Thank you.\"))\n  if kes\n    pbMoveRoute(kes, [PBMoveRoute::THROUGH_ON,\
-        \ PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::OPACITY,\
-        \ 0]) rescue nil\n    pbWait(0.8)\n  end\n  if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n\
-        \    Prismfall.game_over(:GO_STAY_OUT)\n  else\n    pbMessage(_INTL(\"GAME\
-        \ OVER — Somebody Else's Story. You stayed out of Crownhaven, and the Engine\
-        \ took Kestrel instead.\"))\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel:\
-        \ Don't come. I mean it.\"))\n  pbWait(0.4)\n  pbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel:\
-        \ ...You're going to come. Fine. Then don't lose before you reach me.\"))\n\
-        \  $game_switches[152] = true\n  $game_variables[114] = 4\n  $game_variables[139]\
-        \ = 8\n  $game_self_switches[[443, @event_id, \"A\"]] = true\n  $game_map.need_refresh\
-        \ = true\nend"
+    - {script: "kes = $game_map.events.values.find { |e| e.name.to_s.include?(\"Kestrel under the Roots\") } rescue nil\npbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER])\
+        \ rescue nil if kes\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: They all want to use you. Valen wants a lock. Voss wants a key. Your Hollow friends\
+        \ want a crowbar.\"))\npbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: Stay out of Crownhaven and let me end it. I'll beat Valen in front of the whole world\
+        \ and make him say her name.\"))\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: In stories there's a knight and a dragon. I'm the knight. Guess.\"))\n\
+        if defined?(pf_bond) && (pf_bond(:KESTREL) >= 3 rescue false)\n  pbWait(0.35)\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel: ...Stop looking at me like\
+        \ she did.\"))\nend\nwon = if defined?(Prismfall) && Prismfall.respond_to?(:rival_battle)\n        Prismfall.rival_battle(:RIVAL_KESTREL, \"Kestrel\", 7,\
+        \ field: :FAIRY_TALE, can_lose: true)\n      else\n        setBattleRule(\"field\", :FAIRY_TALE)\n        setBattleRule(\"canLose\")\n        TrainerBattle.start(:RIVAL_KESTREL,\
+        \ \"Kestrel\", 70)\n      end\nif !won\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel: Stay down. Please. For once in your life, stay down.\"))\nend\npbMoveRoute(kes,\
+        \ [PBMoveRoute::TURN_DOWN]) rescue nil if kes\npbWait(0.45)\nif defined?(pfm_has?) && pfm_has?(:MORWENS_RING)\n  rc = pbMessage(_INTL(\"Morwen's Ring rests\
+        \ in your pocket — black glass and silver.\"), [\n    _INTL(\"Give him Morwen's Ring now.\"),\n    _INTL(\"Keep it for now.\")\n  ], 1)\n  if rc == 0\n  \
+        \  pf_choose(:ch18_kestrel_ring, :give_now) if defined?(pf_choose)\n    pfm_take(:MORWENS_RING) if defined?(pfm_take)\n    pbSEPlay(\"Anim/HealBell\", 65,\
+        \ 128) rescue nil\n    $game_screen.start_flash(Color.new(235, 240, 255, 110), 16) rescue nil\n    pbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER]) rescue\
+        \ nil if kes\n    pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]Edda kept it. Ten years. She said give it to you when you'd not throw it in the sea.\"))\n    pbWait(0.65)\n\
+        \  else\n    pf_choose(:ch18_kestrel_ring, :keep) if defined?(pf_choose)\n    pbWait(0.35)\n  end\nend\npbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER])\
+        \ rescue nil if kes\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: Last chance. Stay out of Crownhaven?\"))\nPrismfall.checkpoint(false)\npf_warn(\"Kestrel\
+        \ is not asking for himself. Whoever stays out, the Engine still needs someone.\")\nstay = pbMessage(_INTL(\"Stay out of Crownhaven?\"), [_INTL(\"Yes.\"),\
+        \ _INTL(\"No.\")], 2)\nif stay == 0\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel: ...Okay. Okay. Good. Thank you.\"))\n  if kes\n    pbMoveRoute(kes, [PBMoveRoute::THROUGH_ON,\
+        \ PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::OPACITY, 0]) rescue nil\n    pbWait(0.8)\n  end\n  if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n\
+        \    Prismfall.game_over(:GO_STAY_OUT)\n  else\n    pbMessage(_INTL(\"GAME OVER — Somebody Else's Story. You stayed out of Crownhaven, and the Engine took\
+        \ Kestrel instead.\"))\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: Don't come. I mean it.\"))\n  pbWait(0.4)\n  pbMessage(_INTL(\"\\\\\
+        pf[KESTREL,neutral]Kestrel: ...You're going to come. Fine. Then don't lose before you reach me.\"))\n  $game_switches[152] = true\n  $game_variables[114]\
+        \ = 4\n  $game_variables[139] = 8\n  $game_self_switches[[443, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nend"}
   - cond:
-      var:
-      - 139
-      - 8
+      var: [139, 8]
     trigger: touch
     commands: []
 - type: event
   name: K7 Root-Clearing Trigger 20
-  at:
-  - 20
-  - 19
+  at: [20, 19]
   pages:
   - trigger: touch
     commands: []
   - cond:
-      var:
-      - 139
-      - 7
+      var: [139, 7]
     trigger: touch
     through: true
     commands:
-    - script: "kes = $game_map.events.values.find { |e| e.name.to_s.include?(\"Kestrel\
-        \ under the Roots\") } rescue nil\npbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER])\
-        \ rescue nil if kes\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: They\
-        \ all want to use you. Valen wants a lock. Voss wants a key. Your Hollow friends\
-        \ want a crowbar.\"))\npbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: Stay\
-        \ out of Crownhaven and let me end it. I'll beat Valen in front of the whole\
-        \ world and make him say her name.\"))\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel:\
-        \ In stories there's a knight and a dragon. I'm the knight. Guess.\"))\nif\
-        \ defined?(pf_bond) && (pf_bond(:KESTREL) >= 3 rescue false)\n  pbWait(0.35)\n\
-        \  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel: ...Stop looking at me like\
-        \ she did.\"))\nend\nwon = if defined?(Prismfall) && Prismfall.respond_to?(:rival_battle)\n\
-        \        Prismfall.rival_battle(:RIVAL_KESTREL, \"Kestrel\", 7, field: :FAIRY_TALE,\
-        \ can_lose: true)\n      else\n        setBattleRule(\"field\", :FAIRY_TALE)\n\
-        \        setBattleRule(\"canLose\")\n        TrainerBattle.start(:RIVAL_KESTREL,\
-        \ \"Kestrel\", 70)\n      end\nif !won\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel:\
-        \ Stay down. Please. For once in your life, stay down.\"))\nend\npbMoveRoute(kes,\
-        \ [PBMoveRoute::TURN_DOWN]) rescue nil if kes\npbWait(0.45)\nif defined?(pfm_has?)\
-        \ && pfm_has?(:MORWENS_RING)\n  rc = pbMessage(_INTL(\"Morwen's Ring rests\
-        \ in your pocket — black glass and silver.\"), [\n    _INTL(\"Give him Morwen's\
-        \ Ring now.\"),\n    _INTL(\"Keep it for now.\")\n  ], 1)\n  if rc == 0\n\
-        \    pf_choose(:ch18_kestrel_ring, :give_now) if defined?(pf_choose)\n   \
-        \ pfm_take(:MORWENS_RING) if defined?(pfm_take)\n    pbSEPlay(\"Anim/HealBell\"\
-        , 65, 128) rescue nil\n    $game_screen.start_flash(Color.new(235, 240, 255,\
-        \ 110), 16) rescue nil\n    pbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER])\
-        \ rescue nil if kes\n    pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]Edda kept\
-        \ it. Ten years. She said give it to you when you'd not throw it in the sea.\"\
-        ))\n    pbWait(0.65)\n  else\n    pf_choose(:ch18_kestrel_ring, :keep) if\
-        \ defined?(pf_choose)\n    pbWait(0.35)\n  end\nend\npbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER])\
-        \ rescue nil if kes\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: Last\
-        \ chance. Stay out of Crownhaven?\"))\nPrismfall.checkpoint(false)\npf_warn(\"\
-        Kestrel is not asking for himself. Whoever stays out, the Engine still needs\
-        \ someone.\")\nstay = pbMessage(_INTL(\"Stay out of Crownhaven?\"), [_INTL(\"\
-        Yes.\"), _INTL(\"No.\")], 2)\nif stay == 0\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel:\
-        \ ...Okay. Okay. Good. Thank you.\"))\n  if kes\n    pbMoveRoute(kes, [PBMoveRoute::THROUGH_ON,\
-        \ PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::OPACITY,\
-        \ 0]) rescue nil\n    pbWait(0.8)\n  end\n  if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n\
-        \    Prismfall.game_over(:GO_STAY_OUT)\n  else\n    pbMessage(_INTL(\"GAME\
-        \ OVER — Somebody Else's Story. You stayed out of Crownhaven, and the Engine\
-        \ took Kestrel instead.\"))\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel:\
-        \ Don't come. I mean it.\"))\n  pbWait(0.4)\n  pbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel:\
-        \ ...You're going to come. Fine. Then don't lose before you reach me.\"))\n\
-        \  $game_switches[152] = true\n  $game_variables[114] = 4\n  $game_variables[139]\
-        \ = 8\n  $game_self_switches[[443, @event_id, \"A\"]] = true\n  $game_map.need_refresh\
-        \ = true\nend"
+    - {script: "kes = $game_map.events.values.find { |e| e.name.to_s.include?(\"Kestrel under the Roots\") } rescue nil\npbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER])\
+        \ rescue nil if kes\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: They all want to use you. Valen wants a lock. Voss wants a key. Your Hollow friends\
+        \ want a crowbar.\"))\npbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: Stay out of Crownhaven and let me end it. I'll beat Valen in front of the whole world\
+        \ and make him say her name.\"))\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: In stories there's a knight and a dragon. I'm the knight. Guess.\"))\n\
+        if defined?(pf_bond) && (pf_bond(:KESTREL) >= 3 rescue false)\n  pbWait(0.35)\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel: ...Stop looking at me like\
+        \ she did.\"))\nend\nwon = if defined?(Prismfall) && Prismfall.respond_to?(:rival_battle)\n        Prismfall.rival_battle(:RIVAL_KESTREL, \"Kestrel\", 7,\
+        \ field: :FAIRY_TALE, can_lose: true)\n      else\n        setBattleRule(\"field\", :FAIRY_TALE)\n        setBattleRule(\"canLose\")\n        TrainerBattle.start(:RIVAL_KESTREL,\
+        \ \"Kestrel\", 70)\n      end\nif !won\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel: Stay down. Please. For once in your life, stay down.\"))\nend\npbMoveRoute(kes,\
+        \ [PBMoveRoute::TURN_DOWN]) rescue nil if kes\npbWait(0.45)\nif defined?(pfm_has?) && pfm_has?(:MORWENS_RING)\n  rc = pbMessage(_INTL(\"Morwen's Ring rests\
+        \ in your pocket — black glass and silver.\"), [\n    _INTL(\"Give him Morwen's Ring now.\"),\n    _INTL(\"Keep it for now.\")\n  ], 1)\n  if rc == 0\n  \
+        \  pf_choose(:ch18_kestrel_ring, :give_now) if defined?(pf_choose)\n    pfm_take(:MORWENS_RING) if defined?(pfm_take)\n    pbSEPlay(\"Anim/HealBell\", 65,\
+        \ 128) rescue nil\n    $game_screen.start_flash(Color.new(235, 240, 255, 110), 16) rescue nil\n    pbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER]) rescue\
+        \ nil if kes\n    pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]Edda kept it. Ten years. She said give it to you when you'd not throw it in the sea.\"))\n    pbWait(0.65)\n\
+        \  else\n    pf_choose(:ch18_kestrel_ring, :keep) if defined?(pf_choose)\n    pbWait(0.35)\n  end\nend\npbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER])\
+        \ rescue nil if kes\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: Last chance. Stay out of Crownhaven?\"))\nPrismfall.checkpoint(false)\npf_warn(\"Kestrel\
+        \ is not asking for himself. Whoever stays out, the Engine still needs someone.\")\nstay = pbMessage(_INTL(\"Stay out of Crownhaven?\"), [_INTL(\"Yes.\"),\
+        \ _INTL(\"No.\")], 2)\nif stay == 0\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel: ...Okay. Okay. Good. Thank you.\"))\n  if kes\n    pbMoveRoute(kes, [PBMoveRoute::THROUGH_ON,\
+        \ PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::OPACITY, 0]) rescue nil\n    pbWait(0.8)\n  end\n  if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n\
+        \    Prismfall.game_over(:GO_STAY_OUT)\n  else\n    pbMessage(_INTL(\"GAME OVER — Somebody Else's Story. You stayed out of Crownhaven, and the Engine took\
+        \ Kestrel instead.\"))\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: Don't come. I mean it.\"))\n  pbWait(0.4)\n  pbMessage(_INTL(\"\\\\\
+        pf[KESTREL,neutral]Kestrel: ...You're going to come. Fine. Then don't lose before you reach me.\"))\n  $game_switches[152] = true\n  $game_variables[114]\
+        \ = 4\n  $game_variables[139] = 8\n  $game_self_switches[[443, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nend"}
   - cond:
-      var:
-      - 139
-      - 8
+      var: [139, 8]
     trigger: touch
     commands: []
 - type: event
   name: K7 Root-Clearing Trigger 21
-  at:
-  - 21
-  - 19
+  at: [21, 19]
   pages:
   - trigger: touch
     commands: []
   - cond:
-      var:
-      - 139
-      - 7
+      var: [139, 7]
     trigger: touch
     through: true
     commands:
-    - script: "kes = $game_map.events.values.find { |e| e.name.to_s.include?(\"Kestrel\
-        \ under the Roots\") } rescue nil\npbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER])\
-        \ rescue nil if kes\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: They\
-        \ all want to use you. Valen wants a lock. Voss wants a key. Your Hollow friends\
-        \ want a crowbar.\"))\npbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: Stay\
-        \ out of Crownhaven and let me end it. I'll beat Valen in front of the whole\
-        \ world and make him say her name.\"))\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel:\
-        \ In stories there's a knight and a dragon. I'm the knight. Guess.\"))\nif\
-        \ defined?(pf_bond) && (pf_bond(:KESTREL) >= 3 rescue false)\n  pbWait(0.35)\n\
-        \  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel: ...Stop looking at me like\
-        \ she did.\"))\nend\nwon = if defined?(Prismfall) && Prismfall.respond_to?(:rival_battle)\n\
-        \        Prismfall.rival_battle(:RIVAL_KESTREL, \"Kestrel\", 7, field: :FAIRY_TALE,\
-        \ can_lose: true)\n      else\n        setBattleRule(\"field\", :FAIRY_TALE)\n\
-        \        setBattleRule(\"canLose\")\n        TrainerBattle.start(:RIVAL_KESTREL,\
-        \ \"Kestrel\", 70)\n      end\nif !won\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel:\
-        \ Stay down. Please. For once in your life, stay down.\"))\nend\npbMoveRoute(kes,\
-        \ [PBMoveRoute::TURN_DOWN]) rescue nil if kes\npbWait(0.45)\nif defined?(pfm_has?)\
-        \ && pfm_has?(:MORWENS_RING)\n  rc = pbMessage(_INTL(\"Morwen's Ring rests\
-        \ in your pocket — black glass and silver.\"), [\n    _INTL(\"Give him Morwen's\
-        \ Ring now.\"),\n    _INTL(\"Keep it for now.\")\n  ], 1)\n  if rc == 0\n\
-        \    pf_choose(:ch18_kestrel_ring, :give_now) if defined?(pf_choose)\n   \
-        \ pfm_take(:MORWENS_RING) if defined?(pfm_take)\n    pbSEPlay(\"Anim/HealBell\"\
-        , 65, 128) rescue nil\n    $game_screen.start_flash(Color.new(235, 240, 255,\
-        \ 110), 16) rescue nil\n    pbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER])\
-        \ rescue nil if kes\n    pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]Edda kept\
-        \ it. Ten years. She said give it to you when you'd not throw it in the sea.\"\
-        ))\n    pbWait(0.65)\n  else\n    pf_choose(:ch18_kestrel_ring, :keep) if\
-        \ defined?(pf_choose)\n    pbWait(0.35)\n  end\nend\npbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER])\
-        \ rescue nil if kes\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: Last\
-        \ chance. Stay out of Crownhaven?\"))\nPrismfall.checkpoint(false)\npf_warn(\"\
-        Kestrel is not asking for himself. Whoever stays out, the Engine still needs\
-        \ someone.\")\nstay = pbMessage(_INTL(\"Stay out of Crownhaven?\"), [_INTL(\"\
-        Yes.\"), _INTL(\"No.\")], 2)\nif stay == 0\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel:\
-        \ ...Okay. Okay. Good. Thank you.\"))\n  if kes\n    pbMoveRoute(kes, [PBMoveRoute::THROUGH_ON,\
-        \ PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::OPACITY,\
-        \ 0]) rescue nil\n    pbWait(0.8)\n  end\n  if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n\
-        \    Prismfall.game_over(:GO_STAY_OUT)\n  else\n    pbMessage(_INTL(\"GAME\
-        \ OVER — Somebody Else's Story. You stayed out of Crownhaven, and the Engine\
-        \ took Kestrel instead.\"))\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel:\
-        \ Don't come. I mean it.\"))\n  pbWait(0.4)\n  pbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel:\
-        \ ...You're going to come. Fine. Then don't lose before you reach me.\"))\n\
-        \  $game_switches[152] = true\n  $game_variables[114] = 4\n  $game_variables[139]\
-        \ = 8\n  $game_self_switches[[443, @event_id, \"A\"]] = true\n  $game_map.need_refresh\
-        \ = true\nend"
+    - {script: "kes = $game_map.events.values.find { |e| e.name.to_s.include?(\"Kestrel under the Roots\") } rescue nil\npbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER])\
+        \ rescue nil if kes\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: They all want to use you. Valen wants a lock. Voss wants a key. Your Hollow friends\
+        \ want a crowbar.\"))\npbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: Stay out of Crownhaven and let me end it. I'll beat Valen in front of the whole world\
+        \ and make him say her name.\"))\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: In stories there's a knight and a dragon. I'm the knight. Guess.\"))\n\
+        if defined?(pf_bond) && (pf_bond(:KESTREL) >= 3 rescue false)\n  pbWait(0.35)\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel: ...Stop looking at me like\
+        \ she did.\"))\nend\nwon = if defined?(Prismfall) && Prismfall.respond_to?(:rival_battle)\n        Prismfall.rival_battle(:RIVAL_KESTREL, \"Kestrel\", 7,\
+        \ field: :FAIRY_TALE, can_lose: true)\n      else\n        setBattleRule(\"field\", :FAIRY_TALE)\n        setBattleRule(\"canLose\")\n        TrainerBattle.start(:RIVAL_KESTREL,\
+        \ \"Kestrel\", 70)\n      end\nif !won\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel: Stay down. Please. For once in your life, stay down.\"))\nend\npbMoveRoute(kes,\
+        \ [PBMoveRoute::TURN_DOWN]) rescue nil if kes\npbWait(0.45)\nif defined?(pfm_has?) && pfm_has?(:MORWENS_RING)\n  rc = pbMessage(_INTL(\"Morwen's Ring rests\
+        \ in your pocket — black glass and silver.\"), [\n    _INTL(\"Give him Morwen's Ring now.\"),\n    _INTL(\"Keep it for now.\")\n  ], 1)\n  if rc == 0\n  \
+        \  pf_choose(:ch18_kestrel_ring, :give_now) if defined?(pf_choose)\n    pfm_take(:MORWENS_RING) if defined?(pfm_take)\n    pbSEPlay(\"Anim/HealBell\", 65,\
+        \ 128) rescue nil\n    $game_screen.start_flash(Color.new(235, 240, 255, 110), 16) rescue nil\n    pbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER]) rescue\
+        \ nil if kes\n    pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]Edda kept it. Ten years. She said give it to you when you'd not throw it in the sea.\"))\n    pbWait(0.65)\n\
+        \  else\n    pf_choose(:ch18_kestrel_ring, :keep) if defined?(pf_choose)\n    pbWait(0.35)\n  end\nend\npbMoveRoute(kes, [PBMoveRoute::TURN_TOWARD_PLAYER])\
+        \ rescue nil if kes\npbMessage(_INTL(\"\\\\pf[KESTREL,neutral]Kestrel: Last chance. Stay out of Crownhaven?\"))\nPrismfall.checkpoint(false)\npf_warn(\"Kestrel\
+        \ is not asking for himself. Whoever stays out, the Engine still needs someone.\")\nstay = pbMessage(_INTL(\"Stay out of Crownhaven?\"), [_INTL(\"Yes.\"),\
+        \ _INTL(\"No.\")], 2)\nif stay == 0\n  pbMessage(_INTL(\"\\\\pf[KESTREL,sad]Kestrel: ...Okay. Okay. Good. Thank you.\"))\n  if kes\n    pbMoveRoute(kes, [PBMoveRoute::THROUGH_ON,\
+        \ PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::OPACITY, 0]) rescue nil\n    pbWait(0.8)\n  end\n  if defined?(Prismfall) && Prismfall.respond_to?(:game_over)\n\
+        \    Prismfall.game_over(:GO_STAY_OUT)\n  else\n    pbMessage(_INTL(\"GAME OVER — Somebody Else's Story. You stayed out of Crownhaven, and the Engine took\
+        \ Kestrel instead.\"))\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[KESTREL,angry]Kestrel: Don't come. I mean it.\"))\n  pbWait(0.4)\n  pbMessage(_INTL(\"\\\\\
+        pf[KESTREL,neutral]Kestrel: ...You're going to come. Fine. Then don't lose before you reach me.\"))\n  $game_switches[152] = true\n  $game_variables[114]\
+        \ = 4\n  $game_variables[139] = 8\n  $game_self_switches[[443, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nend"}
   - cond:
-      var:
-      - 139
-      - 8
+      var: [139, 8]
     trigger: touch
     commands: []
 - type: event
   name: Great Tree Root-Knot (Gloaming Sliver 5/5)
-  at:
-  - 7
-  - 22
+  at: [7, 22]
   pages:
-  - graphic:
-      sprite: Object ball
-      dir: down
+  - graphic: {sprite: Object ball, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_self_switches[[443, @event_id, \"A\"]]\n  pbMessage(_INTL(\"\
-        A hollow pocket inside the ancient root-knot where a Glassfall Sliver once\
-        \ sang softly.\"))\nelse\n  pbSEPlay(\"Anim/HealBell\", 80, 125) rescue nil\n\
-        \  $game_screen.start_flash(Color.new(235, 215, 255, 130), 16) rescue nil\n\
-        \  pbMessage(_INTL(\"Twined deep inside the Great Tree's western root-knot,\
-        \ a pale shard of Glass hums in harmony with the choir above.\"))\n  pfm_item(:GLASSFALL_SLIVER,\
-        \ 1, \"Glassfall Sliver\") if defined?(pfm_item)\n  $game_self_switches[[443,\
-        \ @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nend"
-  - cond:
-      self: A
+    - {script: "if $game_self_switches[[443, @event_id, \"A\"]]\n  pbMessage(_INTL(\"A hollow pocket inside the ancient root-knot where a Glassfall Sliver once sang\
+        \ softly.\"))\nelse\n  pbSEPlay(\"Anim/HealBell\", 80, 125) rescue nil\n  $game_screen.start_flash(Color.new(235, 215, 255, 130), 16) rescue nil\n  pbMessage(_INTL(\"\
+        Twined deep inside the Great Tree's western root-knot, a pale shard of Glass hums in harmony with the choir above.\"))\n  pfm_item(:GLASSFALL_SLIVER, 1, \"\
+        Glassfall Sliver\") if defined?(pfm_item)\n  $game_self_switches[[443, @event_id, \"A\"]] = true\n  $game_map.need_refresh = true\nend"}
+  - cond: {self: A}
     trigger: touch
     commands: []
 - type: sign
   name: Pixie Plate Root Shrine Plaque
-  at:
-  - 5
-  - 21
+  at: [5, 21]
   post: false
-  text: ANCIENT ROOT SHRINE — 'Here slept the Pixie Plate before the First Festival.
-    Its kindness lingers in every bloom of Gloaming.'
+  text: ANCIENT ROOT SHRINE — 'Here slept the Pixie Plate before the First Festival. Its kindness lingers in every bloom of Gloaming.'
 - type: item
   name: Item (Pixie Plate)
-  at:
-  - 32
-  - 26
+  at: [32, 26]
   item: PIXIEPLATE
   hidden: false
 - type: item
   name: Item (Big Root)
-  at:
-  - 13
-  - 21
+  at: [13, 21]
   item: BIGROOT
   hidden: false
-- name: 'Ch18: Celestine (Hymn of Return)'
-  pages:
-  - graphic:
-      sprite: CELESTINE
-      dir: down
-    trigger: action
-    move: fixed
-    commands:
-    - script: pf_story_cg(:CH18_HYMN) if defined?(Prismfall::StoryCG)
-    - '\pf[CELESTINE,sad,,Celestine Aubade]Celestine: Hear the Hymn of Return as it
-      was sung before the Chains were forged — not to bind a god, but to thank it.'
-    - script: $game_switches[151] = true; $game_variables[139] = 7 if $game_variables[139]
-        < 7
-    - '\pf[CELESTINE,neutral,,Celestine Aubade]Celestine: Someone with eighteen seals
-      in his coat is waiting deeper among the roots.'
-  type: event
-  at:
-  - 19
-  - 17
-- name: 'Ch18: Kestrel K7 & Morwens Ring'
-  pages:
-  - graphic:
-      sprite: KESTREL
-      dir: down
-    trigger: action
-    move: fixed
-    commands:
-    - '\pf[KESTREL,angry,,Kestrel Vane]Kestrel: Eighteen seals. I got here first —
-      and I''m telling you right now, stay out of Crownhaven.'
-    - if: 'Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 7, field: :FAIRY_TALE)'
-      then:
-      - script: $game_switches[152] = true; $game_variables[139] = 8 if $game_variables[139]
-          < 8
-      - '\pf[KESTREL,sad,,Kestrel Vane]Kestrel: ...Still standing. Even against everything
-        I threw at you.'
-      - Morwen's Ring is warm in your pack.
-      - choices:
-        - Give Kestrel Morwen's Ring now.
-        - Keep Morwen's Ring until the Semifinal.
-        cancel: 2
-        branches:
-        - - script: pf_choose(:ch18_kestrel_ring, :give_now)
-          - '\pf[KESTREL,shocked,,Kestrel Vane]Kestrel: ...She left this for me? ...Fine.
-            Then I''ll meet you in Crownhaven with my own strength.'
-        - - script: pf_choose(:ch18_kestrel_ring, :keep)
-          - '\pf[KESTREL,neutral,,Kestrel Vane]Kestrel: Meet me on the Ring in Crownhaven,
-            then. Bring all eighteen.'
-      - script: $game_variables[139] = 9; $game_variables[102] = 19 if $game_variables[102]
-          < 19
-      - 'Objective updated: Take the Truce Road southwest through the Thornwar Marches
-        to Wyrmrest for Gym 18!'
-  type: event
-  at:
-  - 21
-  - 17
 - name: 'Ruin Ch18: The Dying Fairy Tale (Gauntlet 4)'
   pages:
   - trigger: action
     through: true
     commands: []
-  - cond:
-      switch: RUIN_ROUTE_ACTIVE
-    graphic:
-      sprite: CELESTINE
-      dir: down
+  - cond: {switch: RUIN_ROUTE_ACTIVE}
+    graphic: {sprite: CELESTINE, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: "if Prismfall.ruin_gauntlet_done?(:RG4_GLOAMWOOD)\n  pbMessage(_INTL(\"\
-        Elowen's Evergreen Crown lies broken in gray ash. Eastward, the Glass Dunes\
-        \ are already burning.\"))\nelse\n  pf_ruin_gauntlet(:RG4_GLOAMWOOD)\nend"
+    - {script: "if Prismfall.ruin_gauntlet_done?(:RG4_GLOAMWOOD)\n  pbMessage(_INTL(\"Elowen's Evergreen Crown lies broken in gray ash. Eastward, the Glass Dunes\
+        \ are already burning.\"))\nelse\n  pf_ruin_gauntlet(:RG4_GLOAMWOOD)\nend"}
   type: event
-  at:
-  - 20
-  - 18
+  at: [20, 18]
 raw: data/raw/443.npy

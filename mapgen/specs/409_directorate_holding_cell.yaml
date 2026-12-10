@@ -32,6 +32,7 @@ events:
     cond:
       var: [CH16_STEP, 8]
   - commands:
+    - {script: pbBGMFade(0.5) rescue nil}
     - move:
         who: player
         route:
@@ -42,21 +43,50 @@ events:
     - {wait: 50}
     - {script: 'pbSEPlay("GUI storage put down", 30, 140) rescue nil'}
     - {wait: 20}
-    - 'Guard: They did the Mirefen last night. Your place.'
+    - 'Guard: Cleared Mirefen last night. Your little clinic.'
     - {script: 'pbSEPlay("GUI storage put down", 30, 150) rescue nil'}
     - {wait: 16}
-    - 'Guard: Some kid in the doorway. Wouldn''t move.'
+    - 'Guard: Some medic kid wouldn''t get out of the doorway.'
+    - move:
+        who: Guard (cell)
+        route: [right, right, turn_right]
+        wait: true
+    - {wait: 24}
+    - {script: 'pfm_cast({ "Nurse (cell)" => ["NPC 11", 4, 6, 8] })'}
+    - {wait: 14}
+    - {script: 'pfm_cast({ "Wenlow Tin (cell)" => ["pf_wenlow_tin", 6, 4, 2] })'}
+    - {script: 'pbSEPlay("GUI storage put down", 60, 85) rescue nil'}
+    - {wait: 16}
+    - {script: 'pfm_cast({ "Nurse (cell)" => ["", 0, 0, 2] })'}
     - move:
         who: Corvin (cell)
-        route: [wait 40, down, wait 30]
+        route: [down, turn_down]
+        wait: true
+    - {wait: 18}
+    - {script: 'pbSEPlay("GUI storage pick up", 65, 95) rescue nil'}
+    - {wait: 18}
+    - {script: 'pbSEPlay("GUI trainer card open", 60, 100) rescue nil'}
+    - {wait: 14}
+    - {script: 'pfm_flash(255, 225, 160, 12, 70)'}
+    - 'Inside the dented bandage tin, tucked beneath clean white gauze, lies a single slightly damp Polaroid: four smiling kids over bowls of marsh noodles.'
+    - 'Scrawled in crooked pencil along the margin: "For when the clinic gets too dark. — W."'
+    - {wait: 60}
+    - {script: 'pbSEPlay("GUI storage put down", 50, 85) rescue nil'}
+    - {wait: 20}
+    - move:
+        who: Corvin (cell)
+        route: [down, turn_down, wait 20]
         wait: true
     - move:
         who: Guard (cell)
         route:
+        - left
+        - left
         - turn_up
         - jump: [0, 0]
         wait: true
-    - {wait: 90}
+    - {wait: 70}
+    - {script: 'pfm_cast({ "Wenlow Tin (cell)" => ["", 0, 0, 2] })'}
     - var: [CH16_STEP, 9]
     - {script: pfm_fade_out(40)}
     - {wait: 44}
@@ -103,4 +133,22 @@ events:
     move: fixed
     graphic: {sprite: trainer_MERIDIAN_DIRECTORATE, dir: right}
   at: [5, 5]
+  story: ch16
+- type: event
+  name: Wenlow Tin (cell)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [6, 4]
+  story: ch16
+- type: event
+  name: Nurse (cell)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [4, 6]
   story: ch16

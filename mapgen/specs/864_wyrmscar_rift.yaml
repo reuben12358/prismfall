@@ -72,17 +72,105 @@ events:
   name: Sigrun at Rift Overlook
   at: [20, 18]
   pages:
-  - graphic: {sprite: SIGRUN, dir: left}
+  - commands:
+    - {script: 'pfm_face("Sigrun at Rift Overlook", :player)'}
+    - '\pf[SIGRUN,neutral,,Sigrun at Rift Overlook]Sigrun: Let my Salamence weigh you on Wyrmrest''s parapet first, kid. Then come back down to the white fire.'
     trigger: action
     move: fixed
-    commands:
-    - {script: "if $game_switches[709]\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: The Draco Brazier waits straight down in the Wyrmscar Depths east of here.\
-        \ Speak only what you mean.\"))\nelse\n  pbSEPlay(\"Anim/Wind1\", 55, 90) rescue nil\n  pbWait(0.35)\n  pbMessage(_INTL(\"Halfway across the glowing Rift,\
-        \ by an old dragon roost, Sigrun pauses without turning round.\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: He trained me to be his successor. Valen.\
-        \ Did you know that? I was going to wear it.\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,sad]Sigrun: Then he told me I'd never survive the Crown. And I was relieved.\
-        \ Do you understand? *Relieved.*\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,sad]Sigrun: And then he went looking for you. For two years I knew, and I let it happen,\
-        \ because it meant it wasn't me.\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: I wanted you to know that before you swear anything in front of the\
-        \ white fire down in the Depths.\"))\n  $game_switches[709] = true\nend"}
+    graphic: {sprite: SIGRUN, dir: left}
+    story: ch19
+  - commands:
+    - {script: "pfm_face(\"Sigrun at Rift Overlook\", :player) if defined?(pfm_face)\npf_story_cg(\"cg_ch19_draco_brazier_oath\") if defined?(Prismfall::StoryCG)\n\
+        pbSEPlay(\"Anim/Wind1\", 60, 90) rescue nil\npbMessage(_INTL(\"\\\\pf[SIGRUN,neutral,,Sigrun at Rift Overlook]Sigrun: Sovereign Valen started training me\
+        \ to be his heir the summer I turned twenty-two. Did anyone tell you that?\"))\npbMessage(_INTL(\"Sigrun: Six years of drills on Crownhaven's windward wall.\
+        \ Every morning before dawn, my knuckles splitting while he taught me how to stay standing when a whole council screams at you.\"))\npbMessage(_INTL(\"Sigrun:\
+        \ I was going to wear that Crown. I had already picked which coat I'd bury my dragonhide under.\"))\npbMessage(_INTL(\"\\\\pf[SIGRUN,sad,,Sigrun at Rift Overlook]Sigrun:\
+        \ Then two winters ago he stripped off his left glove in front of me, showed me the crystal creeping past his elbow, and told me my body would crack before\
+        \ the first decade was out.\"))\npbMessage(_INTL(\"Sigrun: And do you know the first thing I felt, \\\\PN? Not grief. Not fury at Ilsa's father for lying\
+        \ to the continent.\"))\npbMessage(_INTL(\"\\\\pf[SIGRUN,angry,,Sigrun at Rift Overlook]Sigrun: Relief. Warm, cowardly relief straight down to my boots.\"\
+        ))\npbMessage(_INTL(\"\\\\pf[SIGRUN,sad,,Sigrun at Rift Overlook]Sigrun: For two whole years I watched Valen scour every port and census roll looking for\
+        \ an Unimprinted child — and I kept my mouth shut because if he found you, it meant not me.\"))\npbMessage(_INTL(\"\\\\pf[SIGRUN,neutral,,Sigrun at Rift Overlook]Sigrun:\
+        \ I owed you that ugly little truth before you stand over Ashkaar's fire and swear yours.\"))\npbMessage(_INTL(\"Sigrun: No speeches, no Accord polish. Say\
+        \ aloud what you mean to do with the Plates at Crownhaven.\"))\npbMessage(_INTL(\"Sigrun: In Ashkaar, the white fire is our oldest court. Reshiram's breath\
+        \ doesn't care how noble your voice sounds — it only knows whether your chest believes your tongue.\"))\ncan_ruin = (pf_cond(\"resonance <= -2\") rescue false)\n\
+        done_oath = false\nuntil done_oath\n  opts = [\n    _INTL(\"\\\"I'm going to give them back.\\\"\"),\n    _INTL(\"\\\"I'm going to keep them safe, whatever\
+        \ it costs.\\\"\"),\n    _INTL(\"\\\"I'm going to find out with my eyes open.\\\"\")\n  ]\n  opts << _INTL(\"\\\"I'm going to end it. All of it.\\\"\") if\
+        \ can_ruin\n  opts << _INTL(\"\\\"Whatever you want to hear.\\\"\")\n  ch = pbMessage(_INTL(\"Speak your oath over the white fire:\"), opts, 3)\n  liar_idx\
+        \ = opts.length - 1\n  if ch == 0\n    pf_choose(:ch19_oath, :return) if defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]\\\\PN: I'm going\
+        \ to give them back. All eighteen of them.\"))\n    done_oath = true\n  elsif ch == 1\n    pf_choose(:ch19_oath, :keep) if defined?(pf_choose)\n    pbMessage(_INTL(\"\
+        \\\\pf[PLAYER,neutral]\\\\PN: I'm going to keep them safe, whatever it costs.\"))\n    done_oath = true\n  elsif ch == 2\n    pf_choose(:ch19_oath, :open)\
+        \ if defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]\\\\PN: I don't know the ending yet — I'm going to find out with my eyes open.\"))\n\
+        \    done_oath = true\n  elsif can_ruin && ch == 3\n    pf_choose(:ch19_oath, :ruin) if defined?(pf_choose)\n    pbMessage(_INTL(\"\\\\pf[PLAYER,angry]\\\\\
+        PN: I'm going to end it. All of it.\"))\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,shocked,,Sigrun at Rift Overlook]Sigrun: ...The fire didn't snap red. You meant\
+        \ every cold word of that.\"))\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral,,Sigrun at Rift Overlook]Sigrun: Fine. Walk back up to my Weighing Hall. Let's\
+        \ see how heavy an oath like that is.\"))\n    done_oath = true\n  elsif ch == liar_idx\n    pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]\\\\PN: Whatever you\
+        \ want to hear.\"))\n    pbSEPlay(\"Anim/Fire4\", 95, 70) rescue nil\n    $game_screen.start_flash(Color.new(255, 60, 40, 180), 18) rescue nil\n    $game_screen.start_shake(5,\
+        \ 16, 18) rescue nil\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,shocked,,Sigrun at Rift Overlook]Sigrun: Take that back! Right now — you idiot, the fire heard you!\"\
+        ))\n    Prismfall.checkpoint(false) if defined?(Prismfall) && Prismfall.respond_to?(:checkpoint)\n    pf_warn(\"The white flame has turned crimson. Ashkaar\
+        \ burns liars.\") if defined?(pf_warn)\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,angry,,Sigrun at Rift Overlook]Sigrun: Say true, or shut your mouth!\"))\n   \
+        \ recant = pbMessage(_INTL(\"The crimson fire roars across the brazier!\"), [_INTL(\"Take it back.\"), _INTL(\"I said what I said.\")], 1)\n    if recant\
+        \ == 0\n      pbSEPlay(\"Anim/Wind1\", 60, 110) rescue nil\n      pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral,,Sigrun at Rift Overlook]Sigrun: ...Good. Shake\
+        \ off the soot and try again. Speak like it's listening, because it is.\"))\n    else\n      pbMessage(_INTL(\"\\\\pf[PLAYER,neutral]\\\\PN: I said what I\
+        \ said.\"))\n      Pokemon.play_cry(:RESHIRAM) rescue nil\n      pbSEPlay(\"Anim/Fire4\", 100, 60) rescue nil\n      $game_screen.start_flash(Color.new(255,\
+        \ 90, 60, 230), 24) rescue nil\n      Prismfall.game_over(:GO_LIARS_PYRE)\n      done_oath = true\n    end\n  end\nend\nif $game_switches\n  pbSEPlay(\"Anim/Fire1\"\
+        , 70, 115) rescue nil\n  $game_screen.start_flash(Color.new(255, 250, 230, 160), 20) rescue nil\n  if (pf_choice(:ch19_oath) rescue nil) != :ruin\n    pbMessage(_INTL(\"\
+        \\\\pf[SIGRUN,neutral,,Sigrun at Rift Overlook]Sigrun: ...It heard you. Clean through the bone.\"))\n    pbMessage(_INTL(\"\\\\pf[SIGRUN,smug,,Sigrun at Rift\
+        \ Overlook]Sigrun: Come up to the Weighing Hall, seventeen-sealer. Earn the last badge before the whole western horizon catches fire.\"))\n  end\n  $game_switches[153]\
+        \ = true\n  $game_switches[709] = true\n  $game_variables[140] = 3 if $game_variables[140].to_i < 3\n  $game_map.need_refresh = true\nend"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: SIGRUN, dir: left}
+    cond:
+      var: [CH19_STEP, 2]
+    story: ch19
+  - commands:
+    - {script: 'pfm_face("Sigrun at Rift Overlook", :player)'}
+    - '\pf[SIGRUN,smug,,Sigrun at Rift Overlook]Sigrun: The Weighing Hall stands open in Wyrmrest. Come earn the eighteenth seal.'
+    trigger: action
+    move: fixed
+    graphic: {sprite: SIGRUN, dir: left}
+    cond:
+      var: [CH19_STEP, 3]
+    story: ch19
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH19_STEP, 4]
+    through: true
+    story: ch19
+  - commands:
+    - {script: 'pfm_face("Sigrun at Rift Overlook", :player)'}
+    - if: '!$game_switches[154]'
+      then:
+      - '\pf[SIGRUN,neutral,,Sigrun at Rift Overlook]Sigrun: You kept both legends off Ossaria''s sand — and Brann''s Light Stone followed your oath straight back
+        into the Rift.'
+      - {script: 'Pokemon.play_cry(:RESHIRAM) rescue nil
+
+          pfm_flash(255, 250, 235, 18, 200)'}
+      - '\pf[SIGRUN,angry,,Sigrun at Rift Overlook]Sigrun: Stand firm, eighteen-sealer! The Dragon of Truth wants to weigh you itself!'
+      - {script: "if defined?(Prismfall::Bosses) && Prismfall::Bosses.exists?(:RESHIRAM_WYRMREST)\n  Prismfall::Bosses.wild_battle(:RESHIRAM_WYRMREST)\nelse\n  setBattleRule(\"\
+          field\", :DRAGONS_DEN)\n  setBattleRule(\"cannotRun\")\n  WildBattle.start(:RESHIRAM, 92)\nend\n$game_switches[154] = true"}
+      - {script: 'Pokemon.play_cry(:RESHIRAM) rescue nil'}
+      - '\pf[SIGRUN,sad,,Sigrun at Rift Overlook]Sigrun: ...It answered the truth you spoke over the brazier.'
+      - '\pf[SIGRUN,happy,,Sigrun at Rift Overlook]Sigrun: Guess I owe you a flight to Crownhaven, eighteen-sealer. Don''t make me regret voting for you.'
+      - {script: '$game_variables[140] = 12 if $game_variables[140].to_i < 12
+
+          $game_map.need_refresh = true'}
+      else: ['\pf[SIGRUN,happy,,Sigrun at Rift Overlook]Sigrun: Reshiram already banked north for Crownhaven. Walk the Rainbow Scar — I''ll meet you at the Festival.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: SIGRUN, dir: left}
+    cond:
+      var: [CH19_STEP, 10]
+    story: ch19
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH19_STEP, 12]
+    through: true
+    story: ch19
 - type: event
   name: Dragon Hoard Nest (Sliver 4)
   at: [21, 8]
@@ -133,26 +221,4 @@ events:
   at: [27, 22]
   item: MAXREVIVE
   hidden: true
-- name: 'Ch19: Draco Brazier Oath'
-  pages:
-  - graphic: {sprite: SIGRUN, dir: down}
-    trigger: action
-    move: fixed
-    commands:
-    - {script: 'pf_story_cg(:CH19_BRAZIER) if defined?(Prismfall::StoryCG)'}
-    - '\pf[SIGRUN,neutral,,Sigrun Ashfall]Sigrun: Speak over the Draco flame. When you stand before the eighteen locks in Crownhaven, what will you do with the Plates?'
-    - choices: [Return the Plates to Arceus and end the binding., Keep the Accord's balance until Velmora can stand alone., Leave the choice open to the Wardens themselves.,
-        Lie to the flame and promise whatever Sigrun wants to hear.]
-      cancel: 3
-      branches:
-      - - {script: 'pf_choose(:ch19_oath, :return)'}
-        - '\pf[SIGRUN,happy,,Sigrun Ashfall]Sigrun: Clean fire. Come to the Weighing Hall and take the eighteenth seal.'
-      - - {script: 'pf_choose(:ch19_oath, :keep)'}
-        - '\pf[SIGRUN,neutral,,Sigrun Ashfall]Sigrun: Heavy answer, honestly spoken. Come to the Weighing Hall.'
-      - - {script: 'pf_choose(:ch19_oath, :open)'}
-        - '\pf[SIGRUN,neutral,,Sigrun Ashfall]Sigrun: Every Warden carries their own weight. Come to the Weighing Hall.'
-      - - {script: 'Prismfall.game_over(:GO_LIARS_PYRE)'}
-    - {script: '$game_switches[153] = true; $game_variables[140] = 3 if $game_variables[140] < 3'}
-  type: event
-  at: [22, 20]
 raw: data/raw/864.npy

@@ -26,440 +26,311 @@ tileset: 55
 events:
 - type: sign
   name: Toll-Captain Tent
-  at:
-  - 28
-  - 31
+  at: [28, 31]
   post: false
-  text: ASHKAAR TOLL COMMAND — 'Three hundred years of iron coins and iron words.
-    Pay in steel or pay in battle.'
+  text: ASHKAAR TOLL COMMAND — 'Three hundred years of iron coins and iron words. Pay in steel or pay in battle.'
 - type: sign
   name: Dominars Toll Sign
-  at:
-  - 43
-  - 47
+  at: [43, 47]
   post: false
   text: 'DOMINAR''S TOLL — Ashkaar Border Fortress (Road 19: The Pilgrim Road).
 
     West Ridge: The Pilgrim Pass (880)  |  East Canyon: The Rainbow Scar (868).'
 - type: sign
   name: Toll-Keepers Ledger Plaque
-  at:
-  - 23
-  - 31
+  at: [23, 31]
   post: false
-  text: 'THE TOLL-KEEPER''S LEDGER (AF 0 – AF 300) — Bound in black wyrm-hide beside
-    the tax-chest.
+  text: 'THE TOLL-KEEPER''S LEDGER (AF 0 – AF 300) — Bound in black wyrm-hide beside the tax-chest.
 
-    Every single year since AF 0, one line is marked PAID in the exact same crooked
-    hand — one pilgrim, three hundred crossings, never missed a year.'
+    Every single year since AF 0, one line is marked PAID in the exact same crooked hand — one pilgrim, three hundred crossings, never missed a year.'
 - type: sign
   name: West Pass Marker
-  at:
-  - 8
-  - 16
+  at: [8, 16]
   post: false
-  text: 'WEST: THE PILGRIM PASS (880) — Eighteen Wayside Shrines ahead. Keep your
-    fire dry across the Leach.'
+  text: 'WEST: THE PILGRIM PASS (880) — Eighteen Wayside Shrines ahead. Keep your fire dry across the Leach.'
 - type: event
   name: To Rainbow Scar 1
-  at:
-  - 95
-  - 47
+  at: [95, 47]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map868.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 868\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 15\n\
-          \  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 868\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
+          \ = 15\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - ASHKAAR BORDER MARKER — East lies the Rainbow Scar, where eighteen colours
-        spill down from Wyrmrest's cliffs. The Bleed veil ahead is still settling!
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - ASHKAAR BORDER MARKER — East lies the Rainbow Scar, where eighteen colours spill down from Wyrmrest's cliffs. The Bleed veil ahead is still settling!
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: To Rainbow Scar 2
-  at:
-  - 95
-  - 48
+  at: [95, 48]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map868.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 868\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 15\n\
-          \  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 868\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
+          \ = 15\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - ASHKAAR BORDER MARKER — East lies the Rainbow Scar, where eighteen colours
-        spill down from Wyrmrest's cliffs. The Bleed veil ahead is still settling!
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - ASHKAAR BORDER MARKER — East lies the Rainbow Scar, where eighteen colours spill down from Wyrmrest's cliffs. The Bleed veil ahead is still settling!
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: To Rainbow Scar 3
-  at:
-  - 95
-  - 49
+  at: [95, 49]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map868.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 868\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 15\n\
-          \  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 868\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
+          \ = 15\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - ASHKAAR BORDER MARKER — East lies the Rainbow Scar, where eighteen colours
-        spill down from Wyrmrest's cliffs. The Bleed veil ahead is still settling!
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - ASHKAAR BORDER MARKER — East lies the Rainbow Scar, where eighteen colours spill down from Wyrmrest's cliffs. The Bleed veil ahead is still settling!
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: To Rainbow Scar 4
-  at:
-  - 95
-  - 50
+  at: [95, 50]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map868.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 868\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 15\n\
-          \  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 868\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
+          \ = 15\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - ASHKAAR BORDER MARKER — East lies the Rainbow Scar, where eighteen colours
-        spill down from Wyrmrest's cliffs. The Bleed veil ahead is still settling!
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - ASHKAAR BORDER MARKER — East lies the Rainbow Scar, where eighteen colours spill down from Wyrmrest's cliffs. The Bleed veil ahead is still settling!
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: To Rainbow Scar 5
-  at:
-  - 95
-  - 51
+  at: [95, 51]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map868.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 868\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 15\n\
-          \  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 868\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
+          \ = 15\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - ASHKAAR BORDER MARKER — East lies the Rainbow Scar, where eighteen colours
-        spill down from Wyrmrest's cliffs. The Bleed veil ahead is still settling!
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - ASHKAAR BORDER MARKER — East lies the Rainbow Scar, where eighteen colours spill down from Wyrmrest's cliffs. The Bleed veil ahead is still settling!
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: To Rainbow Scar 6
-  at:
-  - 95
-  - 52
+  at: [95, 52]
   pages:
   - trigger: touch
     through: true
     commands:
     - if: pbRgssExists?("Data/Map868.rxdata")
       then:
-      - script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 868\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y = 15\n\
-          \  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Door exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 868\n  $game_temp.player_new_x = 2\n  $game_temp.player_new_y\
+          \ = 15\n  $game_temp.player_new_direction = 6\n  $scene.transfer_player\nend"}
       else:
-      - ASHKAAR BORDER MARKER — East lies the Rainbow Scar, where eighteen colours
-        spill down from Wyrmrest's cliffs. The Bleed veil ahead is still settling!
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - ASHKAAR BORDER MARKER — East lies the Rainbow Scar, where eighteen colours spill down from Wyrmrest's cliffs. The Bleed veil ahead is still settling!
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: warp
   name: To Pilgrim Pass 1
-  at:
-  - 0
-  - 14
-  to:
-    map: 880
-    x: 108
-    y: 49
-    dir: left
+  at: [0, 14]
+  to: {map: 880, x: 108, y: 49, dir: left}
   se: Door exit
 - type: warp
   name: To Pilgrim Pass 2
-  at:
-  - 0
-  - 15
-  to:
-    map: 880
-    x: 108
-    y: 49
-    dir: left
+  at: [0, 15]
+  to: {map: 880, x: 108, y: 49, dir: left}
   se: Door exit
 - type: warp
   name: To Pilgrim Pass 3
-  at:
-  - 0
-  - 16
-  to:
-    map: 880
-    x: 108
-    y: 49
-    dir: left
+  at: [0, 16]
+  to: {map: 880, x: 108, y: 49, dir: left}
   se: Door exit
 - type: warp
   name: To Pilgrim Pass 4
-  at:
-  - 0
-  - 17
-  to:
-    map: 880
-    x: 108
-    y: 49
-    dir: left
+  at: [0, 17]
+  to: {map: 880, x: 108, y: 49, dir: left}
   se: Door exit
 - type: warp
   name: To Pilgrim Pass 5
-  at:
-  - 0
-  - 18
-  to:
-    map: 880
-    x: 108
-    y: 49
-    dir: left
+  at: [0, 18]
+  to: {map: 880, x: 108, y: 49, dir: left}
   se: Door exit
 - type: event
   name: Pass-Guard Captain Orrin
-  at:
-  - 47
-  - 37
+  at: [47, 37]
   pages:
-  - graphic:
-      sprite: trainer_ASHKAAR_OFFICER
-      dir: down
+  - graphic: {sprite: trainer_ASHKAAR_OFFICER, dir: down}
     trigger: action
     commands:
-    - script: "if $game_switches[699]\n  if $game_switches[226]\n    pbMessage(_INTL(\"\
-        Captain Orrin: You've paid the Dominar's toll in full — and the Dominar himself\
-        \ flew for the Festival. Walk proud onto the Pilgrim Pass!\"))\n  else\n \
-        \   pbMessage(_INTL(\"Captain Orrin: Toll paid in fire and iron. The gate\
-        \ is yours — climb on to Pilgrim's Rest.\"))\n  end\nelse\n  pbMessage(_INTL(\"\
-        Captain Orrin: Halt, wayfarer. Dominar's Toll spans this whole canyon for\
-        \ a reason.\"))\n  pbMessage(_INTL(\"Captain Orrin: The Dominar's toll. A\
-        \ battle. It's always a battle. It's a very old toll.\"))\n  if pbConfirmMessage(_INTL(\"\
-        Answer Captain Orrin's toll-challenge on :MOUNTAIN?\"))\n    setBattleRule(\"\
-        field\", :MOUNTAIN)\n    if TrainerBattle.start(:ASHKAAR_OFFICER, \"Orrin\"\
-        )\n      $game_switches[699] = true\n      if $game_switches[226]\n      \
-        \  pbMessage(_INTL(\"Captain Orrin: ...Wait — that's Lady Sigrun's eighteenth\
-        \ Seal, and the Dominar's own truce writ. (He snaps a crisp salute and waves\
-        \ you through.) Habit.\"))\n      else\n        pbMessage(_INTL(\"Captain\
-        \ Orrin: Clean steel, honest fire! Take the ridge west to the Pilgrim Pass\
-        \ — and mind the bridge over the Leach.\"))\n      end\n      pbReceiveItem(:DRAGONSCALE)\n\
-        \    end\n  else\n    pbMessage(_INTL(\"Captain Orrin: Catch your breath by\
-        \ the pilgrims' fire below. My Dragons will wait.\"))\n  end\nend"
+    - {script: "if $game_switches[699]\n  if $game_switches[226]\n    pbMessage(_INTL(\"Captain Orrin: You've paid the Dominar's toll in full — and the Dominar himself\
+        \ flew for the Festival. Walk proud onto the Pilgrim Pass!\"))\n  else\n    pbMessage(_INTL(\"Captain Orrin: Toll paid in fire and iron. The gate is yours\
+        \ — climb on to Pilgrim's Rest.\"))\n  end\nelse\n  pbMessage(_INTL(\"Captain Orrin: Halt, wayfarer. Dominar's Toll spans this whole canyon for a reason.\"\
+        ))\n  pbMessage(_INTL(\"Captain Orrin: The Dominar's toll. A battle. It's always a battle. It's a very old toll.\"))\n  if pbConfirmMessage(_INTL(\"Answer\
+        \ Captain Orrin's toll-challenge on :MOUNTAIN?\"))\n    setBattleRule(\"field\", :MOUNTAIN)\n    if TrainerBattle.start(:ASHKAAR_OFFICER, \"Orrin\")\n   \
+        \   $game_switches[699] = true\n      if $game_switches[226]\n        pbMessage(_INTL(\"Captain Orrin: ...Wait — that's Lady Sigrun's eighteenth Seal, and\
+        \ the Dominar's own truce writ. (He snaps a crisp salute and waves you through.) Habit.\"))\n      else\n        pbMessage(_INTL(\"Captain Orrin: Clean steel,\
+        \ honest fire! Take the ridge west to the Pilgrim Pass — and mind the bridge over the Leach.\"))\n      end\n      pbReceiveItem(:DRAGONSCALE)\n    end\n\
+        \  else\n    pbMessage(_INTL(\"Captain Orrin: Catch your breath by the pilgrims' fire below. My Dragons will wait.\"))\n  end\nend"}
 - type: event
   name: Toll-Keeper Archivist
-  at:
-  - 24
-  - 31
+  at: [24, 31]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
+  - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Toll-Keeper: Three hundred years of Ashkaar taxation, all recorded in that
-      leather ledger beside me.'
-    - 'Toll-Keeper: Look closely at the bottom line of every year since AF 0 — one
-      lone pilgrim has paid the exact same silver coin every single spring. Nobody
-      has ever seen their face.'
+    commands: ['Toll-Keeper: Three hundred years of Ashkaar taxation, all recorded in that leather ledger beside me.', 'Toll-Keeper: Look closely at the bottom line
+        of every year since AF 0 — one lone pilgrim has paid the exact same silver coin every single spring. Nobody has ever seen their face.']
 - type: event
   name: Pilgrim Campfire Medic
-  at:
-  - 36
-  - 54
+  at: [36, 54]
   pages:
-  - graphic:
-      sprite: NPC 11
-      dir: up
+  - graphic: {sprite: NPC 11, dir: up}
     trigger: action
     commands:
-    - script: "if pbConfirmMessage(_INTL('Pilgrim Medic: Long climb from the Rainbow\
-        \ Scar! Rest your Pokémon beside our stew-fire before facing Captain Orrin?'))\n\
-        \  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn { $player.heal_party if\
-        \ $player }\n  pbMessage(_INTL('Pilgrim Medic: Warm broth and clean bandages\
-        \ — your Pokémon are fully restored!'))\nelse\n  pbMessage(_INTL(\"The hearth\
-        \ stays lit whenever your team needs warmth.\"))\nend"
+    - {script: "if pbConfirmMessage(_INTL('Pilgrim Medic: Long climb from the Rainbow Scar! Rest your Pokémon beside our stew-fire before facing Captain Orrin?'))\n\
+        \  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL('Pilgrim Medic: Warm broth and clean bandages — your\
+        \ Pokémon are fully restored!'))\nelse\n  pbMessage(_INTL(\"The hearth stays lit whenever your team needs warmth.\"))\nend"}
 - type: event
   name: Elowen Pilgrim
-  at:
-  - 31
-  - 50
+  at: [31, 50]
   pages:
-  - graphic:
-      sprite: NPC 06
-      dir: right
+  - graphic: {sprite: NPC 06, dir: right}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Pilgrim: Ashkaar has taxed this holy road for three centuries, yet every spring
-      thousands of us still climb to Crownhaven.'
-    - 'Pilgrim: They call it the Dominar''s Toll — we call it the first test of patience.'
+    commands: ['Pilgrim: Ashkaar has taxed this holy road for three centuries, yet every spring thousands of us still climb to Crownhaven.', 'Pilgrim: They call it
+        the Dominar''s Toll — we call it the first test of patience.']
 - type: event
   name: Fort Bastion Sentry
-  at:
-  - 53
-  - 37
+  at: [53, 37]
   pages:
-  - graphic:
-      sprite: trainer_ASHKAAR_SOLDIER_F
-      dir: down
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_F, dir: down}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Ashkaar Sentry: Look up at those watchtowers! Not even a soaring Braviary crosses
-      this valley without Captain Orrin knowing.'
+    commands: ['Ashkaar Sentry: Look up at those watchtowers! Not even a soaring Braviary crosses this valley without Captain Orrin knowing.']
 - type: event
   name: Ridge Scout
-  at:
-  - 14
-  - 17
+  at: [14, 17]
   pages:
-  - graphic:
-      sprite: trainer_WYRM_RIDER
-      dir: right
+  - graphic: {sprite: trainer_WYRM_RIDER, dir: right}
     trigger: action
     move: fixed
     step_anime: false
-    commands:
-    - 'Wyrm-Rider Scout: Just west of this ridge begins the Pilgrim Pass — eighteen
-      wayside shrines, one for every Plate.'
+    commands: ['Wyrm-Rider Scout: Just west of this ridge begins the Pilgrim Pass — eighteen wayside shrines, one for every Plate.']
 - type: trainer
   name: Trainer(3)
-  at:
-  - 64
-  - 49
+  at: [64, 49]
   sight: 3
   dir: down
   sprite: trainer_ASHKAAR_SOLDIER_M
-  trainer:
-  - ASHKAAR_SOLDIER
-  - Garrok
-  intro: 'Soldier Garrok: Nobody reaches the Dominar''s gatehouse without warming
-    up their heels in the canyon!'
+  trainer: [ASHKAAR_SOLDIER, Garrok]
+  intro: 'Soldier Garrok: Nobody reaches the Dominar''s gatehouse without warming up their heels in the canyon!'
   after: 'Soldier Garrok: Whew! You hit harder than a basalt rockslide!'
-  rules:
-  - setBattleRule("field", :MOUNTAIN)
+  rules: ['setBattleRule("field", :MOUNTAIN)']
 - type: trainer
   name: Trainer(3)
-  at:
-  - 78
-  - 47
+  at: [78, 47]
   sight: 3
   dir: left
   sprite: trainer_ASHKAAR_SOLDIER_F
-  trainer:
-  - ASHKAAR_SOLDIER
-  - Senna
-  intro: 'Soldier Senna: Ashkaar''s tax starts at the canyon mouth — show me your
-    battle stance!'
+  trainer: [ASHKAAR_SOLDIER, Senna]
+  intro: 'Soldier Senna: Ashkaar''s tax starts at the canyon mouth — show me your battle stance!'
   after: 'Soldier Senna: Honest strength. Go on up the east stair!'
-  rules:
-  - setBattleRule("field", :MOUNTAIN)
+  rules: ['setBattleRule("field", :MOUNTAIN)']
 - type: trainer
   name: Trainer(3)
-  at:
-  - 68
-  - 17
+  at: [68, 17]
   sight: 3
   dir: left
   sprite: trainer_ASHKAAR_EMBER_RIDER
-  trainer:
-  - ASHKAAR_EMBER_RIDER
-  - Vharn
-  intro: 'Ember-Rider Vharn: My patrol guards the high cavalry spur! Think your team
-    can weather dragon-fire at this altitude?'
+  trainer: [ASHKAAR_EMBER_RIDER, Vharn]
+  intro: 'Ember-Rider Vharn: My patrol guards the high cavalry spur! Think your team can weather dragon-fire at this altitude?'
   after: 'Ember-Rider Vharn: Not bad! The high wind suits you.'
-  rules:
-  - setBattleRule("field", :MOUNTAIN)
+  rules: ['setBattleRule("field", :MOUNTAIN)']
 - type: trainer
   name: Trainer(3)
-  at:
-  - 36
-  - 18
+  at: [36, 18]
   sight: 3
   dir: down
   sprite: trainer_ASHKAAR_EMBER_RIDER
-  trainer:
-  - ASHKAAR_EMBER_RIDER
-  - Ashild
-  intro: 'Ember-Rider Ashild: Cleared Orrin''s gate already? Let''s test whether it
-    was luck or grit!'
+  trainer: [ASHKAAR_EMBER_RIDER, Ashild]
+  intro: 'Ember-Rider Ashild: Cleared Orrin''s gate already? Let''s test whether it was luck or grit!'
   after: 'Ember-Rider Ashild: Definitely grit. Walk safe across the Leach!'
-  rules:
-  - setBattleRule("field", :MOUNTAIN)
+  rules: ['setBattleRule("field", :MOUNTAIN)']
 - type: item
   name: Item Expert Belt
-  at:
-  - 13
-  - 50
+  at: [13, 50]
   item: EXPERTBELT
   hidden: false
 - type: item
   name: Item Dragon Fang
-  at:
-  - 75
-  - 16
+  at: [75, 16]
   item: DRAGONFANG
   hidden: false
 - type: item
   name: Item Max Revive
-  at:
-  - 82
-  - 36
+  at: [82, 36]
   item: MAXREVIVE
   hidden: false
 - type: item
   name: Hidden Elemental Seed
-  at:
-  - 15
-  - 29
+  at: [15, 29]
   item: ELEMENTALSEED
   hidden: true
 - type: item
   name: Hidden Star Piece
-  at:
-  - 60
-  - 55
+  at: [60, 55]
   item: STARPIECE
   hidden: true
-- name: 'Ch19: Dominar Petition & Armistice'
+- type: event
+  name: 'Ch19: Dominar Petition & Armistice'
   pages:
-  - graphic:
-      sprite: NPC 01
-      dir: down
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - 'Dominar: Eighteen seals on a single coat, and you stepped between two kingdoms''
-      legends. Name your terms for the armistice.'
-    - choices:
-      - 'Mercy: mutual disarmament and free passage.'
-      - 'Reparations: rebuild what the war burned.'
-      - 'Occupation: hold the border forts under guard.'
-      cancel: 1
-      branches:
-      - - script: pf_choose(:ch19_dominar, :swayed); pf_choose(:war_terms, :mercy)
-        - 'Dominar: Fair terms. Ashkaar and Isenmar sign. The Pilgrim Road to Crownhaven
-          is open.'
-      - - script: pf_choose(:ch19_dominar, :swayed); pf_choose(:war_terms, :reparations)
-        - 'Dominar: Steep — yet honest. Both crowns sign the ledger. The Pilgrim Road
-          is yours.'
-      - - script: pf_choose(:ch19_dominar, :swayed); pf_choose(:war_terms, :occupation)
-        - 'Dominar: Iron terms. Neither side smiles, yet neither draws steel. The
-          Pilgrim Road opens.'
-    - script: $game_variables[140] = 12 if $game_variables[140] < 12
-  type: event
-  at:
-  - 48
-  - 31
+    through: true
+  - commands:
+    - {script: "pbMessage(_INTL(\"\\\\pf[HROTHGAR,neutral]Dominar Hrothgar: My own daughter flew a fifteen-year-old outsider straight down into the throat of my war\
+        \ — and somehow neither of you burned.\"))\npbMessage(_INTL(\"Dominar Hrothgar: Speak plainly, Unimprinted. The white fire is lit on my table; waste my time\
+        \ with Accord politeness and I'll toss you out the flap.\"))\npbMessage(_INTL(\"\\\\pf[HROTHGAR,angry]Dominar Hrothgar: Aurelian Voss leased Ossaria's sand\
+        \ behind my back, sold collared rigs to Eirik's sledges AND my own quartermasters, and sat on a hill taking notes while our riders bled!\"))\npbMessage(_INTL(\"\
+        Dominar Hrothgar: Give me one honest reason why Ashkaar's wings should fly FOR Crownhaven instead of flying straight over Zenith and turning Meridian Spire\
+        \ to slag!\"))\nswayed = ((pf_choice(:ch8_lightstone) == :wyrmrest && ($game_switches[144] || $game_switches[131])) || ((pf_bond(:SIGRUN) rescue 0) >= 4))\
+        \ rescue true\nif swayed\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: Because burning Zenith's foundry workers won't unchain a single dragon, Father.\"\
+        ))\n  pbMessage(_INTL(\"Sigrun: I weighed them in Wyrmrest. I stood with them on the glass. They are true. Fly north.\"))\n  pbMessage(_INTL(\"\\\\pf[HROTHGAR,neutral]Dominar\
+        \ Hrothgar: ...When did you learn to look at me like your mother did?\"))\n  pbMessage(_INTL(\"\\\\pf[HROTHGAR,angry]Dominar Hrothgar: Hear me, Unimprinted:\
+        \ if a merchant-lord means to put a god in Meridian chains at Crownhaven, then dragons break chains!\"))\n  pbMessage(_INTL(\"Dominar Hrothgar: Not for Valen.\
+        \ Not for Hollis's clerks. For the white fire — my wings fly north!\"))\n  pf_choose(:ch19_dominar, :swayed) if defined?(pf_choose)\nelse\n  pbMessage(_INTL(\"\
+        \\\\pf[HROTHGAR,neutral]Dominar Hrothgar: Bold words, kid — and clean over the flame. Still, my riders have bled enough for southern politics. After the truce,\
+        \ Ashkaar flies home.\"))\n  pf_choose(:ch19_dominar, :failed) if defined?(pf_choose)\nend\npbMessage(_INTL(\"\\\\pf[KASSAN,smug]Prince-Elector Kassan: Don't\
+        \ mind me, gentlemen! Carry on glaring — I simply thought I'd mention that nobody signs an armistice over my freshly glassed desert without checking my rental\
+        \ invoice first.\"))\npbMessage(_INTL(\"Thane Eirik: Stay out of northern honor, Kassan! Unimprinted — you tipped the plain. Name the armistice terms!\"))\n\
+        terms = pbMessage(_INTL(\"Name your terms for the armistice:\"), [\n  _INTL(\"Mercy — both hosts vacate Ossaria cleanly with zero tributes.\"),\n  _INTL(\"\
+        Reparations — rebuild Duneholt's caravans and burned wells.\"),\n  _INTL(\"Occupation — let the victor garrison the western dunes.\")\n], 1)\nif terms ==\
+        \ 0\n  pf_choose(:war_terms, :mercy) if defined?(pf_choose)\n  pbMessage(_INTL(\"\\\\pf[HROTHGAR,neutral]Dominar Hrothgar: Clean terms over white fire. Ashkaar\
+        \ and Isenmar sign. The Pilgrim Road to Crownhaven is open.\"))\nelsif terms == 1\n  pf_choose(:war_terms, :reparations) if defined?(pf_choose)\n  pbMessage(_INTL(\"\
+        \\\\pf[KASSAN,happy]Prince-Elector Kassan: Now THAT is statesmanship! Both crowns sign the ledger. The Pilgrim Road is yours.\"))\nelse\n  pf_choose(:war_terms,\
+        \ :occupation) if defined?(pf_choose)\n  pbMessage(_INTL(\"\\\\pf[HROTHGAR,angry]Dominar Hrothgar: Iron terms. Neither crown smiles, yet neither draws steel.\
+        \ Ride north to Crownhaven.\"))\nend\nif !$game_switches[154] && (pf_choice(:war_legend) == :neither rescue false)\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun:\
+        \ Before you climb to Crownhaven, Brann's Light Stone is stirring back inside Wyrmscar Rift — Reshiram wants to weigh your oath in person.\"))\n  $game_variables[140]\
+        \ = 10 if $game_variables[140].to_i < 10\nelse\n  Pokemon.play_cry(:RESHIRAM) rescue nil\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,sad]Sigrun: ...It answered the\
+        \ truth you spoke over the brazier.\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,happy]Sigrun: Guess I owe you a flight to Crownhaven, eighteen-sealer. Don't make\
+        \ me regret voting for you.\"))\n  $game_variables[140] = 12 if $game_variables[140].to_i < 12\nend\n$game_map.need_refresh = true"}
+    trigger: action
+    move: fixed
+    graphic: {sprite: HROTHGAR, dir: down}
+    cond:
+      var: [CH19_STEP, 9]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH19_STEP, 10]
+    through: true
+  at: [48, 31]
+  story: ch19
 raw: data/raw/892.npy
