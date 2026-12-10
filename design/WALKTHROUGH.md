@@ -330,14 +330,14 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Corvisquire | 18 | Oran Berry | Keen Eye | Pluck, Hone Claws, Fury Attack, Scary Face |
 | Mightyena | 18 | Oran Berry | Intimidate | Bite, Swagger, Sand Attack, Howl |
 | Sandile | 19 | Oran Berry | Moxie | Bite, Sand Tomb, Assurance, Swagger |
-| Honedge | 19 | Oran Berry | No Guard | Shadow Sneak, Aerial Ace, Fury Cutter, Metal Sound |
+| Pawniard | 19 | Oran Berry | Defiant | Metal Claw, Assurance, Fury Cutter, Sucker Punch |
 | Kirlia | 20 | Oran Berry | Trace | Confusion, Disarming Voice, Calm Mind, Magical Leaf |
 | **Starter**† | 20 | Sitrus Berry | (slot 0) | (regenerated for the swapped species) |
 
 *Bag: Super Potion; IV 14/15/16/18.*
 
-- **Hard:** Corvisquire 19 @Sitrus Berry, Mightyena 19 @Black Glasses, Sandile 19 @Eviolite, Honedge 20 @Eviolite, Kirlia 20 @Sitrus Berry, Starter 20 @Sitrus Berry
-- **Casual:** Rookidee 16, Poochyena 16, Sandile 16, Honedge 17, Ralts 17, Starter 18 @Oran Berry
+- **Hard:** Corvisquire 19 @Sitrus Berry, Mightyena 19 @Black Glasses, Sandile 19 @Eviolite, Pawniard 20 @Eviolite, Kirlia 20 @Sitrus Berry, Starter 20 @Sitrus Berry
+- **Casual:** Rookidee 16, Poochyena 16, Sandile 16, Pawniard 16, Ralts 17, Starter 18 @Oran Berry
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
@@ -1274,7 +1274,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Sluiceworks Turbine Hall (585) | Scrapyard (`:SCRAPYARD`) | Cave: Magnemite 36–39, Klink 36–39, Ferroseed 36–39, Toxel 36–39, Cufant 36–39, Togedemaru 36–39, Orthworm 36–39, Varoom 36–39, Porygon 36–39, Elekid 36–39 |
 | Ebb Hollow (588) | The Bleed (`:BLEED`) | Grass: Frillish 36–39, Wishiwashi 36–39, Magikarp 36–39, Luvdisc 36–39, Chinchou 36–39, Finneon 36–39, Clamperl 36–39, Feebas 36–39, Alomomola 37–39, Bruxish 37–39, Horsea 36–39, Castform 36–39, Finizen 36–39 |
 | Lumen City - Concourse (180) | Neon Grid (`:NEON_GRID`) | _no wild encounters_ |
-| Lumen City - Lowlight (181) | Neon Grid (`:NEON_GRID`) | _no wild encounters_ |
+| Lumen City - Lowlight (181) | Back Alley (`:BACK_ALLEY`) | _no wild encounters_ |
 | Meridian Spire - Lobby (185) | Neon Grid (`:NEON_GRID`) | _no wild encounters_ |
 | Meridian Spire - Gala Hall (186) | Neon Grid (`:NEON_GRID`) | _no wild encounters_ |
 | Meridian Service Lifts (951) | none | _no wild encounters_ |
@@ -1436,7 +1436,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Map (ID) | Field | Wild Pokémon (from `pbs/encounters.txt`) |
 |---|---|---|
 | Lumen City - Concourse (180) | Neon Grid (`:NEON_GRID`) | _no wild encounters_ |
-| Lumen City - Lowlight (181) | Neon Grid (`:NEON_GRID`) | _no wild encounters_ |
+| Lumen City - Lowlight (181) | Back Alley (`:BACK_ALLEY`) | _no wild encounters_ |
 | Lumen City Pokémon Center (182) | none | _no wild encounters_ |
 | The Lowlight (Shattered) (608) | The Bleed (`:BLEED`) | Grass: Charjabug 39–43, Litwick 39–43, Kilowattrel 39–43, Elekid 39–43, Pikachu 39–43, Luxio 39–43, Flaaffy 39–43, Drifloon 39–43, Shuppet 39–43, Magneton 39–43, Tadbulb 39–43, Porygon 39–43 |
 | Circuit Gym - Switchroom (190) | Neon Grid (`:NEON_GRID`) | _no wild encounters_ |
@@ -2053,7 +2053,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | The Ironway (661) | Mountain (`:MOUNTAIN`) | Grass: Teddiursa 50–54, Mienfoo 50–54, Primeape 50–54, Gligar 50–54, Pancham 50–54, Scraggy 50–54, Salandit 50–54, Torkoal 50–54, Flamigo 50–54, Throh 50–54, Sawk 50–54, Cyclizar 50–54, Noibat 50–54, Druddigon 51–54 |
 | The Cinderglass Barrens (662) | Cinderglass (`:ASHEN_WASTE`) | Grass: Numel 49–53, Carkol 49–53, Krokorok 49–53, Torkoal 49–53, Vibrava 49–54, Camerupt 49–54, Heatmor 49–53, Sandaconda 49–54, Hippopotas 49–53, Magcargo 51–54, Naclstack 49–53, Druddigon 50–54, Turtonator 49–54, Larvesta 49–53 |
 | Glasswake (670) | Cinderglass (`:ASHEN_WASTE`) | _no wild encounters_ |
-| The Long Drop (672) | Scrapyard (`:SCRAPYARD`) | _no wild encounters_ |
+| The Long Drop (672) | Back Alley (`:BACK_ALLEY`) | _no wild encounters_ |
 | The Wyrmtongue (673) | Volcanic (`:VOLCANIC`) | _no wild encounters_ |
 | Ironreach (260) | New Moon (`:NEW_MOON`) | _no wild encounters_ |
 | The Iron Pit (263) | Colosseum (`:COLOSSEUM`) | _no wild encounters_ |
@@ -2225,15 +2225,15 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
 | Torkoal | 54 | Heat Rock | Drought | Lava Plume, Solar Beam, Earth Power, Clear Smog |
-| Camerupt | 54 | Passho Berry | Magma Armor | Lava Plume, Earth Power, Rock Slide, Stealth Rock |
+| Camerupt | 54 | Cameruptite | Magma Armor | Lava Plume, Earth Power, Rock Slide, Stealth Rock |
 | Magmortar | 55 | Shuca Berry | Flame Body | Flamethrower, Thunderbolt, Solar Beam, Scorching Sands |
 | Arcanine | 55 | Shuca Berry | Intimidate | Flare Blitz, Wild Charge, Extreme Speed, Roar |
 | Ceruledge | 56 | Focus Sash | Flash Fire | Bitter Blade, Shadow Claw, Shadow Sneak, Swords Dance |
 | Coalossal "Anvil" | 57 | Passho Berry | Steam Engine | Tar Shot, Heat Crash, Stone Edge, Smack Down |
 
-*Bag: Hyper Potion, Hyper Potion; IV 31.*
+*Bag: Mega Ring, Hyper Potion, Hyper Potion; IV 31.*
 
-- **Hard:** Torkoal 55 @Eject Pack, Camerupt 56 @Elemental Seed, Magmortar 56 @Shuca Berry, Arcanine 57 @Choice Scarf, Ceruledge 57 @Focus Sash, Coalossal 58 @Weakness Policy
+- **Hard:** Torkoal 55 @Eject Pack, Camerupt 56 @Cameruptite, Magmortar 56 @Shuca Berry, Arcanine 57 @Choice Scarf, Ceruledge 57 @Focus Sash, Coalossal 58 @Weakness Policy
 - **Casual:** Torkoal 51 @Sitrus Berry, Magmortar 52 @Charcoal, Arcanine 52 @Sitrus Berry, Coalossal 53 @Sitrus Berry
 
 *Field note:* `:VOLCANIC` boosts Fire ×1.5, weakens Ice ×0.5, superheats Rock moves, and lets quakes prime an end-of-round eruption. **Mega Camerupt** (your first NPC Mega Evolution!) primes the volcano when it Mega Evolves. Two big Water/Ice hits, Rain, or Sand quench the floor into **Cinderglass (`:ASHEN_WASTE`)**, where Coalossal "Anvil" still thrives!
@@ -2380,7 +2380,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Grudgestone Quarry B1F (685) | Cave (`:CAVE`) | Cave: Pawniard 55–58, Machoke 55–58, Gurdurr 55–58, Graveler 55–58, Scrafty 55–58, Mienfoo 55–58, Toxicroak 55–58, Mabosstiff 55–58, Onix 55–58, Druddigon 55–58, Skuntank 55–58, Boldore 55–58, Rhyhorn 55–58, Glimmora 55–58 |
 | Echo Coliseum (688) | The Bleed (`:BLEED`) | Grass: Falinks 56–59, Hitmonlee 56–59, Hitmonchan 56–59, Hitmontop 56–59, Passimian 56–59, Medicham 56–59, Mienshao 58–59, Pangoro 56–59, Crabominable 56–59, Sawk 56–59, Throh 56–59, Grapploct 56–59, Annihilape 56–59, Lucario 56–59, Sirfetch'd 56–59 |
 | Hollow Sanctuary (698) | Silkwood (`:SILKWOOD`) | _no wild encounters_ |
-| Meridian Black Site (699) | Factory (`:FACTORY`) | _no wild encounters_ |
+| Meridian Black Site (699) | Glitch (`:GLITCH`) | _no wild encounters_ |
 | Verdance - Market Terraces (280) | Flower Garden (`:FLOWER_GARDEN`) | _no wild encounters_ |
 | The Heartgarden (294) | Flower Garden (`:FLOWER_GARDEN`) | _no wild encounters_ |
 | Verdance - Rootward (296) | Flower Garden (`:FLOWER_GARDEN`) | _no wild encounters_ |
@@ -2464,6 +2464,9 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Items:** Thunder Stone (8,37) · Magnet (50,38) · Hyper Potion (22,17)
 - **Hidden items:** PP Max (Hidden 699 PPMax, 36,17)
+- **Trainers** (Standard; Hard +1, Casual −1):
+    - **Scientist Halloway**: Blissey 56, Porygon2 57, Alakazam 58
+    - **Super Nerd Fuse**: Umbreon 56, Rotom 57, Snorlax 58
 
 **The Heartgarden (294):**
 
@@ -2927,14 +2930,14 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 |---|---|---|---|---|
 | Staraptor | 66 | Sharp Beak | Reckless | Brave Bird, Close Combat, Double-Edge, U-turn |
 | Krookodile | 66 | Yache Berry | Moxie | Knock Off, Earthquake, Stone Edge, Taunt |
-| Scizor | 67 | Scizorite | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
+| Scizor | 67 | Occa Berry | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
 | Hydreigon | 68 | Life Orb | Levitate | Draco Meteor, Dark Pulse, Flash Cannon, Earth Power |
 | **Starter**† | 68 | Charti Berry | Blaze | (regenerated for the swapped species) |
 | Aegislash "Morwen" | 69 | Weakness Policy | Stance Change | King's Shield, Shadow Ball, Close Combat, Shadow Sneak |
 
-*Bag: Mega Ring, Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
+*Bag: Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
 
-- **Hard:** Staraptor 67 @Choice Scarf, Krookodile 67 @Yache Berry, Scizor 68 @Scizorite, Hydreigon 69 @Life Orb, Starter 69 @Charti Berry, Aegislash 70 @Weakness Policy
+- **Hard:** Staraptor 67 @Choice Scarf, Krookodile 67 @Yache Berry, Scizor 68 @Occa Berry, Hydreigon 69 @Life Orb, Starter 69 @Charti Berry, Aegislash 70 @Weakness Policy
 - **Casual:** Staraptor 63 @Sitrus Berry, Scizor 64 @Metal Coat, Zweilous 63 @Eviolite, Starter 65 @Sitrus Berry, Aegislash 65 @Leftovers
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
@@ -3010,7 +3013,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Kingsmead (756) | Meadow (`:MEADOW`) | _no wild encounters_ |
 | The Looking-Glass Wood (752) | Mindscape (`:MINDSCAPE`) | _no wild encounters_ |
 | Glassmere (753) | Mindscape (`:MINDSCAPE`) | _no wild encounters_ |
-| Mirror Mere (742) | Mindscape (`:MINDSCAPE`) | Grass: Floette 66–70, Ribombee 66–70, Shiinotic 66–70, Masquerain 66–70, Sawsbuck 66–70, Breloom 66–70, Comfey 66–70, Ledian 66–70, Vivillon 66–70, Kirlia 66–70, Flittle 66–70, Rabsca 66–70, Azumarill 66–70, Dustox 66–70, Espathra 66–70; Surf: Azumarill 66–70, Masquerain 66–70, Lombre 66–70, Golduck 66–70, Swanna 66–70 |
+| Mirror Mere (742) | Mirror Arena (`:MIRROR_ARENA`) | Grass: Floette 66–70, Ribombee 66–70, Shiinotic 66–70, Masquerain 66–70, Sawsbuck 66–70, Breloom 66–70, Comfey 66–70, Ledian 66–70, Vivillon 66–70, Kirlia 66–70, Flittle 66–70, Rabsca 66–70, Azumarill 66–70, Dustox 66–70, Espathra 66–70; Surf: Azumarill 66–70, Masquerain 66–70, Lombre 66–70, Golduck 66–70, Swanna 66–70 |
 | Antumbra Threshold (743) | Inverse (`:INVERSE`) | Grass: Misdreavus 66–70, Duskull 66–70, Flittle 66–70, Gothorita 66–70, Duosion 66–70, Inkay 66–70, Bramblin 66–70, Hattrem 66–70, Meowstic 66–70, Maschiff 66–70, Liepard 66–70, Banette 66–70, Spoink 66–70, Wynaut 66–70, Gimmighoul 66–70, Espathra 66–70 |
 | Widdershins Walk (755) | Inverse (`:INVERSE`) | _no wild encounters_ |
 | Lucent - Athenaeum Quarter (340) | Mindscape (`:MINDSCAPE`) | _no wild encounters_ |
@@ -3560,14 +3563,14 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 |---|---|---|---|---|
 | Staraptor | 76 | Choice Scarf | Reckless | Brave Bird, Close Combat, Double-Edge, U-turn |
 | Mismagius | 76 | Focus Sash | Levitate | Shadow Ball, Mystical Fire, Thunderbolt, Destiny Bond |
-| Scizor | 77 | Scizorite | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
+| Scizor | 77 | Occa Berry | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
 | Hydreigon | 77 | Choice Specs | Levitate | Draco Meteor, Dark Pulse, Flash Cannon, Earth Power |
 | **Starter**† | 78 | Charti Berry | Blaze | (regenerated for the swapped species) |
 | Aegislash "Morwen" | 79 | Weakness Policy | Stance Change | King's Shield, Shadow Ball, Close Combat, Shadow Sneak |
 
-*Bag: Mega Ring, Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
+*Bag: Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
 
-- **Hard:** Staraptor 77 @Choice Scarf, Mismagius 77 @Focus Sash, Scizor 78 @Scizorite, Hydreigon 78 @Choice Specs, Starter 79 @Charti Berry, Aegislash 80 @Weakness Policy
+- **Hard:** Staraptor 77 @Choice Scarf, Mismagius 77 @Focus Sash, Scizor 78 @Occa Berry, Hydreigon 78 @Choice Specs, Starter 79 @Charti Berry, Aegislash 80 @Weakness Policy
 - **Casual:** Staraptor 73 @Sitrus Berry, Scizor 74 @Metal Coat, Hydreigon 74 @Sitrus Berry, Starter 75 @Sitrus Berry, Aegislash 75 @Spell Tag
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
@@ -3642,7 +3645,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Map (ID) | Field | Wild Pokémon (from `pbs/encounters.txt`) |
 |---|---|---|
 | The Slag Mesa (801) | Wasteland (`:WASTELAND`) | Grass: Muk 77–81, Weezing 77–81, Garbodor 77–81, Magneton 77–81, Klang 77–81, Sandaconda 77–81, Hippowdon 77–81, Krookodile 77–81, Galarian Meowth 77–81, Copperajah 77–81, Durant 77–81, Ferrothorn 77–81, Galarian Stunfisk 77–81, Revavroom 77–81, Excadrill 77–81 |
-| The Smokestack Parade (811) | Factory (`:FACTORY`) | _no wild encounters_ |
+| The Smokestack Parade (811) | City (`:CITY`) | _no wild encounters_ |
 | Cogsworth (400) | Factory (`:FACTORY`) | Surf: Tentacruel 75–81, Pelipper 75–81, Sharpedo 75–81, Wailord 75–81, Mantine 75–81; Old Rod: Magikarp 47–57, Remoraid 47–57; Good Rod: Remoraid 72–80, Octillery 72–80, Kingler 72–80, Clawitzer 72–80 |
 | Strade Works - Foundry Floor (403) | Factory (`:FACTORY`) | _no wild encounters_ |
 | Strade Works - Casting Floor (404) | none | _no wild encounters_ |
@@ -4056,7 +4059,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | The Throat (852) | New Moon (`:NEW_MOON`) | _no wild encounters_ |
 | The Blindwater (840) | Cave (`:CAVE`) | Cave: Golbat 83–85, Amoonguss 83–85, Weavile 83–85, Malamar 83–85, Sableye 83–85, Drapion 83–85, Krookodile 83–85, Zweilous 83–85, Honchkrow 83–85, Absol 83–85, Zoroark 83–85, Parasect 83–85, Shiinotic 83–85, Thievul 83–85, Breloom 83–85, Deino 83–85, Obstagoon 83–85; Surf: Whiscash 79–85, Quagsire 79–85, Crawdaunt 79–85, Gyarados 79–85, Seismitoad 79–85; Old Rod: Magikarp 48–58, Barboach 48–58; Good Rod: Barboach 78–84, Whiscash 78–84, Crawdaunt 78–84, Basculin 78–84 |
 | Lightless Deep (844) | Dark Crystal Cavern (`:DARK_CRYSTAL`) | Cave: Weavile 83–85, Sableye 83–85, Malamar 83–85, Drapion 83–85, Bisharp 83–85, Zweilous 83–85, Crobat 83–85, Grimmsnarl 83–85, Honchkrow 83–85, Noivern 83–85, Dusclops 83–85, Zoroark 83–85, Deino 83–85, Tyranitar 83–85, Pupitar 83–85, Morpeko 83–85, Hydreigon 83–85 |
-| Lightless Deep B1F (845) | New Moon (`:NEW_MOON`) | Cave: Zweilous 82–86, Weavile 82–86, Honchkrow 82–86, Mandibuzz 82–86, Krookodile 82–86, Absol 82–86, Tyranitar 82–86, Skuntank 82–86, Shiftry 82–86, Cacturne 82–86, Mightyena 82–86, Obstagoon 82–86, Scrafty 82–86, Sableye 82–86, Hydreigon 82–86 |
+| Lightless Deep B1F (845) | Deep Earth (`:DEEP_EARTH`) | Cave: Zweilous 82–86, Weavile 82–86, Honchkrow 82–86, Mandibuzz 82–86, Krookodile 82–86, Absol 82–86, Tyranitar 82–86, Skuntank 82–86, Shiftry 82–86, Cacturne 82–86, Mightyena 82–86, Obstagoon 82–86, Scrafty 82–86, Sableye 82–86, Hydreigon 82–86 |
 | The Inverted Ward (848) | Inverse (`:INVERSE`) | Grass: Malamar 83–87, Ditto 83–87, Zoroark 83–87, Kecleon 83–87, Sableye 83–87, Shuckle 83–87, Inkay 83–87, Spinda 83–87, Smeargle 83–87, Mr. Mime 83–87, Castform 83–87, Absol 83–87, Blissey 83–87, Snorlax 83–87, Slaking 83–87, Porygon2 83–87 |
 | Mothwell (850) | Cave (`:CAVE`) | _no wild encounters_ |
 | The Gloamwood Verge (841) | Silkwood (`:SILKWOOD`) | Grass: Whimsicott 81–86, Floette 81–86, Lilligant 81–86, Aromatisse 81–86, Slurpuff 81–86, Granbull 81–86, Azumarill 81–86, Ribombee 81–86, Shiinotic 81–86, Comfey 81–86, Grimmsnarl 81–86, Alcremie 81–86, Clefable 81–86, Wigglytuff 81–86, Dedenne 81–86, Mimikyu 81–86, Hatterene 81–86, Gardevoir 81–86, Togekiss 81–86; Surf: Tentacruel 81–86, Azumarill 81–86, Swanna 81–86, Pelipper 81–86, Lapras 81–86, Mantine 81–86; Old Rod: Magikarp 48–58, Luvdisc 48–58; Good Rod: Luvdisc 80–86, Alomomola 80–86, Staryu 80–86, Corsola 80–86 |
@@ -4140,14 +4143,14 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 |---|---|---|---|---|
 | Tinkaton | 87 | Shuca Berry | Mold Breaker | Fake Out, Gigaton Hammer, Play Rough, Knock Off |
 | Alcremie | 88 | Magical Seed | Aroma Veil | Decorate, Dazzling Gleam, Recover, Protect |
-| Mawile | 88 | Mawilite | Intimidate | Play Rough, Iron Head, Sucker Punch, Protect |
+| Mawile | 88 | Life Orb | Intimidate | Play Rough, Iron Head, Sucker Punch, Protect |
 | Mimikyu | 89 | Mimikium Z | Disguise | Play Rough, Shadow Claw, Shadow Sneak, Trick Room |
 | Togekiss "Vigilant" | 89 | Babiri Berry | Serene Grace | Follow Me, Air Slash, Tailwind, Aura Sphere |
 | Sylveon "Vow" | 91 | Throat Spray | Pixilate | Hyper Voice, Draining Kiss, Psyshock, Protect |
 
 *Bag: Mega Ring, Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
 
-- **Hard:** Tinkaton 89 @Covert Cloak, Mawile 89 @Mawilite, Mimikyu 90 @Mimikium Z, Azumarill 90 @Kebia Berry, Togekiss 91 @Babiri Berry, Sylveon 92 @Magical Seed
+- **Hard:** Tinkaton 89 @Covert Cloak, Mawile 89 @Life Orb, Mimikyu 90 @Mimikium Z, Azumarill 90 @Kebia Berry, Togekiss 91 @Babiri Berry, Sylveon 92 @Magical Seed
 - **Casual:** Tinkaton 84 @Sitrus Berry, Alcremie 83 @Leftovers, Mimikyu 83 @Mimikium Z, Togekiss 84 @Leftovers, Sylveon 85 @Pixie Plate
 
 *Field note:* `:FAIRY_TALE` boosts Fairy & Dragon ×1.5, Steel ×1.3, blade moves ×1.3 (Steel hits Dragons ×1.5), adds Dragon typing to Fire, and doubles `Draining Kiss`. **Three Dragon moves rouse `:DRAGONS_DEN`!** Instead of a Mega, Celestine fires **`Mimikium Z` ("Let's Snuggle Forever")**! On Hard, her ace Sylveon is a 2-bar boss (`WARDEN_ACE_2BAR`).
@@ -4159,14 +4162,14 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 |---|---|---|---|---|
 | Staraptor | 86 | Choice Scarf | Reckless | Brave Bird, Close Combat, Double-Edge, U-turn |
 | Mismagius | 86 | Focus Sash | Levitate | Shadow Ball, Mystical Fire, Thunderbolt, Destiny Bond |
-| Scizor | 87 | Scizorite | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
+| Scizor | 87 | Occa Berry | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
 | Hydreigon | 87 | Choice Specs | Levitate | Draco Meteor, Dark Pulse, Flash Cannon, Earth Power |
 | **Starter**† | 88 | Charti Berry | Blaze | (regenerated for the swapped species) |
 | Aegislash "Morwen" | 89 | Weakness Policy | Stance Change | King's Shield, Shadow Ball, Close Combat, Shadow Sneak |
 
-*Bag: Mega Ring, Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
+*Bag: Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
 
-- **Hard:** Staraptor 87 @Choice Scarf, Mismagius 87 @Focus Sash, Scizor 88 @Scizorite, Hydreigon 88 @Choice Specs, Starter 89 @Charti Berry, Aegislash 90 @Weakness Policy
+- **Hard:** Staraptor 87 @Choice Scarf, Mismagius 87 @Focus Sash, Scizor 88 @Occa Berry, Hydreigon 88 @Choice Specs, Starter 89 @Charti Berry, Aegislash 90 @Weakness Policy
 - **Casual:** Mismagius 82 @Sitrus Berry, Scizor 83 @Metal Coat, Hydreigon 83 @Sitrus Berry, Starter 84 @Sitrus Berry, Aegislash 84 @Leftovers
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
@@ -4236,7 +4239,6 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Chorister Noct**: Umbreon 92 *(map 453)*
 - **Chorister Lento**: Glaceon 92 *(map 453)*
 - **Chorister Carol**: Sylveon 92 *(map 453)*
-- **Oathbound Celestine**: Tinkaton 87, Alcremie 88, Mawile 88, Mimikyu 89, Togekiss 89, Sylveon 91 *(map 454)*
 - **Badge / Seal:** **Oath Seal (Badge 17)**. **TM21 Dazzling Gleam.**
 - **Level cap after:** **90**.
 
@@ -4271,7 +4273,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Thornwatch (870) | Mountain (`:MOUNTAIN`) | _no wild encounters_ |
 | The Wyrmspine (872) | Dragon's Den (`:DRAGONS_DEN`) | _no wild encounters_ |
 | Wyrmrest (460) | Cinderglass (`:ASHEN_WASTE`) | _no wild encounters_ |
-| Wyrmscar Rift (864) | Cave (`:CAVE`) | Cave: Fraxure 85–88, Gabite 85–88, Druddigon 85–88, Shelgon 85–88, Zweilous 85–88, Hakamo-o 85–88, Dragonair 85–88, Sliggoo 85–88, Drakloak 85–88, Turtonator 85–88, Duraludon 85–88, Noivern 85–88, Camerupt 85–88, Dracozolt 85–88, Dracovish 85–88, Garchomp 85–88, Dragonite 85–88, Flygon 85–88 |
+| Wyrmscar Rift (864) | Deep Earth (`:DEEP_EARTH`) | Cave: Fraxure 85–88, Gabite 85–88, Druddigon 85–88, Shelgon 85–88, Zweilous 85–88, Hakamo-o 85–88, Dragonair 85–88, Sliggoo 85–88, Drakloak 85–88, Turtonator 85–88, Duraludon 85–88, Noivern 85–88, Camerupt 85–88, Dracozolt 85–88, Dracovish 85–88, Garchomp 85–88, Dragonite 85–88, Flygon 85–88 |
 | Wyrmscar Depths (865) | Dragon's Den (`:DRAGONS_DEN`) | Cave: Fraxure 84–88, Gabite 84–88, Shelgon 84–88, Dragonair 84–88, Haxorus 84–88, Zweilous 84–88, Hakamo-o 84–88, Sliggoo 84–88, Drakloak 84–88, Duraludon 84–88, Garchomp 84–88, Salamence 84–88, Dragonite 84–88, Hydreigon 84–88, Kommo-o 84–88, Goodra 84–88, Dragapult 84–88, Flygon 84–88 |
 | The Bone-Carters' Camp (930) | Desert (`:DESERT`) | _no wild encounters_ |
 | The Rimed Sands (920) | Desert (`:DESERT`) | _no wild encounters_ |
@@ -4521,7 +4523,6 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Ember-Rider Kessa**: Rapidash 89, Altaria 89, Goodra 90 *(map 472)*
 - **Ashkaar Soldier**: Charizard 88, Haxorus 89 *(map 473)*
 - **Cool Couple Hjal & Ama** (double): Altaria 89, Baxcalibur 89, Dragapult 89, Salamence 89 *(map 473)*
-- **Valkyrie Sigrun**: Flygon 90, Kommo-o 91, Dragonite 91, Haxorus 92, Dragapult 92, Salamence 94 *(map 474)*
 - **Badge / Seal:** **Drake Seal (Badge 18)**. **TM59 Dragon Pulse.**
 - **Level cap after:** **95** (Festival of Champions cap!).
 
@@ -4573,15 +4574,15 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Map (ID) | Field | Wild Pokémon (from `pbs/encounters.txt`) |
 |---|---|---|
-| Lower Crownhaven (480) | Grand Stage (`:GRAND_STAGE`) | _no wild encounters_ |
-| Lower Crownhaven - Market Ring (496) | Grand Stage (`:GRAND_STAGE`) | _no wild encounters_ |
-| Lower Crownhaven - Pilgrims' Quarter (497) | Grand Stage (`:GRAND_STAGE`) | _no wild encounters_ |
+| Lower Crownhaven (480) | City (`:CITY`) | _no wild encounters_ |
+| Lower Crownhaven - Market Ring (496) | City (`:CITY`) | _no wild encounters_ |
+| Lower Crownhaven - Pilgrims' Quarter (497) | City (`:CITY`) | _no wild encounters_ |
 | Crownhaven - The Eighteen Gates (482) | Grand Stage (`:GRAND_STAGE`) | _no wild encounters_ |
 | Upper Crownhaven - Basilica Close (483) | Grand Stage (`:GRAND_STAGE`) | _no wild encounters_ |
 | Basilica of First Light (484) | Hollow Cathedral (`:HOLLOW_CATHEDRAL`) | _no wild encounters_ |
 | Basilica Crypts (485) | Hollow Cathedral (`:HOLLOW_CATHEDRAL`) | _no wild encounters_ |
-| Accord Palace - Court of Wardens (486) | Grand Stage (`:GRAND_STAGE`) | _no wild encounters_ |
-| Accord Palace - Sovereign's Throne Room (487) | Grand Stage (`:GRAND_STAGE`) | _no wild encounters_ |
+| Accord Palace - Court of Wardens (486) | Chess Board (`:CHESS_BOARD`) | _no wild encounters_ |
+| Accord Palace - Sovereign's Throne Room (487) | Chess Board (`:CHESS_BOARD`) | _no wild encounters_ |
 | Accord Palace - Gallery of Plates (488) | Grand Stage (`:GRAND_STAGE`) | _no wild encounters_ |
 | Glassfall Memorial Garden (489) | Flower Garden (`:FLOWER_GARDEN`) | _no wild encounters_ |
 | Festival Grounds - Court of Eight Pavilions (499) | Grand Stage (`:GRAND_STAGE`) | _no wild encounters_ |
@@ -4727,14 +4728,14 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 |---|---|---|---|---|
 | Staraptor | 94 | Choice Scarf | Reckless | Brave Bird, Close Combat, Double-Edge, U-turn |
 | Mismagius | 95 | Focus Sash | Levitate | Shadow Ball, Mystical Fire, Thunderbolt, Destiny Bond |
-| Scizor | 96 | Scizorite | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
+| Scizor | 96 | Occa Berry | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
 | Hydreigon | 96 | Choice Specs | Levitate | Draco Meteor, Dark Pulse, Flash Cannon, Earth Power |
 | **Starter**† | 97 | Charti Berry | Blaze | (regenerated for the swapped species) |
 | Aegislash "Morwen" | 98 | Weakness Policy | Stance Change | King's Shield, Shadow Ball, Close Combat, Shadow Sneak |
 
-*Bag: Mega Ring, Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
+*Bag: Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
 
-- **Hard:** Staraptor 95 @Choice Scarf, Mismagius 96 @Focus Sash, Scizor 97 @Scizorite, Hydreigon 97 @Choice Specs, Starter 98 @Charti Berry, Aegislash 98 @Weakness Policy
+- **Hard:** Staraptor 95 @Choice Scarf, Mismagius 96 @Focus Sash, Scizor 97 @Occa Berry, Hydreigon 97 @Choice Specs, Starter 98 @Charti Berry, Aegislash 98 @Weakness Policy
 - **Casual:** Mismagius 88 @Sitrus Berry, Scizor 89 @Metal Coat, Hydreigon 89 @Sitrus Berry, Starter 90 @Sitrus Berry, Aegislash 91 @Magical Seed
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
@@ -4747,14 +4748,14 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 |---|---|---|---|---|
 | Genesect "Gauntlet" | 96 | Burn Drive | Download | Techno Blast, U-turn, Ice Beam, Iron Head |
 | Mismagius | 96 | Focus Sash | Levitate | Shadow Ball, Mystical Fire, Thunderbolt, Destiny Bond |
-| Scizor | 97 | Scizorite | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
+| Scizor | 97 | Occa Berry | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
 | Hydreigon | 97 | Choice Specs | Levitate | Draco Meteor, Dark Pulse, Flash Cannon, Earth Power |
 | **Starter**† | 98 | Charti Berry | Blaze | (regenerated for the swapped species) |
 | Aegislash "Morwen" | 98 | Weakness Policy | Stance Change | King's Shield, Shadow Ball, Close Combat, Shadow Sneak |
 
-*Bag: Mega Ring, Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
+*Bag: Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
 
-- **Hard:** Genesect 97 @Burn Drive, Mismagius 97 @Focus Sash, Scizor 98 @Scizorite, Hydreigon 98 @Choice Specs, Starter 98 @Charti Berry, Aegislash 98 @Weakness Policy
+- **Hard:** Genesect 97 @Burn Drive, Mismagius 97 @Focus Sash, Scizor 98 @Occa Berry, Hydreigon 98 @Choice Specs, Starter 98 @Charti Berry, Aegislash 98 @Weakness Policy
 - **Casual:** Genesect 88 @Sitrus Berry, Mismagius 88 @Sitrus Berry, Scizor 89 @Metal Coat, Hydreigon 89 @Sitrus Berry, Starter 90 @Sitrus Berry, Aegislash 91 @Weakness Policy
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
@@ -5329,7 +5330,7 @@ The **Prismfall Ledger** (`Prismfall_Ledger.txt`, saved beside your game file so
 | Bout 1/4: Thornguard Phalanx (Rowe, Double) | `:SILKWOOD (Double)` | Roserade 85, Florges 85, Gallade 86, Grimmsnarl 87 |
 | Bout 2/4: Warden Tamsin (Last Silk) | `:SILKWOOD` | Galvantula 86 @Focus Sash, Ribombee 87 @Heavy-Duty Boots, Volcarona 87 @Heavy-Duty Boots, Lokix 88 @Choice Band, Slither Wing 88 @Leftovers, Scizor 89 @Scizorite |
 | Bout 3/4: Juno & Ogerpon (Heartbreak Ambush) *(50% HP/PP heal before)* | `:FLOWER_GARDEN` | Whimsicott 87 @Focus Sash, Lilligant 88 @Magical Seed, Gardevoir 88 @Gardevoirite, Sinistcha 89 @Leftovers, Ogerpon 90 @Expert Belt, Tsareena 90 @Sitrus Berry |
-| Bout 4/4: Warden Celestine (Inverted Fairy Tale) | `:FAIRY_TALE + Inverse` | Tinkaton 87 @Shuca Berry, Alcremie 88 @Magical Seed, Mawile 88 @Mawilite, Mimikyu 89 @Mimikium Z, Togekiss 89 @Babiri Berry, Sylveon 91 @Throat Spray |
+| Bout 4/4: Warden Celestine (Inverted Fairy Tale) | `:FAIRY_TALE + Inverse` | Tinkaton 87 @Shuca Berry, Alcremie 88 @Magical Seed, Mawile 88 @Life Orb, Mimikyu 89 @Mimikium Z, Togekiss 89 @Babiri Berry, Sylveon 91 @Throat Spray |
 
 - **Optional Ruin-Only Cameo — Nova (Desolation) (`FESTIVAL_NOVA` v1, Mirrorwalk dream-road, `S189`):** Drawn by your Ruin-locked Resonance, Team Crescent's leader offers a gentler unmaking where everyone sleeps forever. Refuse to battle her Lv 90 Psychic/Ghost team (Ace **Gothitelle**) and earn the **Crescent Charm** Key Item (unlocks one extra Reflection line in Ch21!).
 
