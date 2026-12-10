@@ -443,7 +443,9 @@ events:
         - I want to go back.
         branches:
         - - '\pf[EDDA,happy,,Captain Edda]Edda: Thought so. Go on. Mind the gap.'
-        - - '\pf[EDDA,neutral,,Captain Edda]Edda: ...You sure? I''ll ask once more,
+        - - script: pf_warn("The Dovetail is casting off. No other ferry crosses before
+              the Festival.")
+          - '\pf[EDDA,neutral,,Captain Edda]Edda: ...You sure? I''ll ask once more,
             because nobody asked her. Once I cast off, that''s it.'
           - choices:
             - I'm staying.
@@ -452,13 +454,42 @@ events:
             - - '\pf[EDDA,happy,,Captain Edda]Edda: Good. Stars. Don''t frighten an
                 old woman.'
             - - '\pf[EDDA,sad,,Captain Edda]Edda: Right. Get aboard, then.'
+              - move:
+                  who: player
+                  route:
+                  - through_on
+                  - speed: 3
+                  - down
+                  - down
+                  - down
+                  - opacity: 0
+                  wait: true
+              - move:
+                  who: Captain Edda
+                  route:
+                  - through_on
+                  - turn_left
+                  - wait 10
+                  - speed: 3
+                  - down
+                  - opacity: 0
+                  wait: true
+              - script: pbSEPlay("Ferry Foghorn", 90, 100) rescue nil
+              - wait: 50
+              - raw:
+                - 203
+                - - 2
+                  - 5
+                  - 2
+              - wait: 70
               - tone:
                 - -255
                 - -255
                 - -255
                 - 0
-                - 30
-              - The horn. The eighteen lights recede.
+                - 60
+              - wait: 70
+              - script: $game_player.opacity = 255; $game_player.through = false
               - script: Prismfall.game_over(:GO_HOMEWARD)
             cancel: 0
         cancel: 0
@@ -485,7 +516,9 @@ events:
         - I want to go back.
         branches:
         - - '\pf[EDDA,happy,,Captain Edda]Edda: Thought so. Go on. Mind the gap.'
-        - - '\pf[EDDA,neutral,,Captain Edda]Edda: ...You sure? I''ll ask once more,
+        - - script: pf_warn("The Dovetail is casting off. No other ferry crosses before
+              the Festival.")
+          - '\pf[EDDA,neutral,,Captain Edda]Edda: ...You sure? I''ll ask once more,
             because nobody asked her. Once I cast off, that''s it.'
           - choices:
             - I'm staying.
@@ -494,13 +527,42 @@ events:
             - - '\pf[EDDA,happy,,Captain Edda]Edda: Good. Stars. Don''t frighten an
                 old woman.'
             - - '\pf[EDDA,sad,,Captain Edda]Edda: Right. Get aboard, then.'
+              - move:
+                  who: player
+                  route:
+                  - through_on
+                  - speed: 3
+                  - down
+                  - down
+                  - down
+                  - opacity: 0
+                  wait: true
+              - move:
+                  who: Captain Edda
+                  route:
+                  - through_on
+                  - turn_left
+                  - wait 10
+                  - speed: 3
+                  - down
+                  - opacity: 0
+                  wait: true
+              - script: pbSEPlay("Ferry Foghorn", 90, 100) rescue nil
+              - wait: 50
+              - raw:
+                - 203
+                - - 2
+                  - 5
+                  - 2
+              - wait: 70
               - tone:
                 - -255
                 - -255
                 - -255
                 - 0
-                - 30
-              - The horn. The eighteen lights recede.
+                - 60
+              - wait: 70
+              - script: $game_player.opacity = 255; $game_player.through = false
               - script: Prismfall.game_over(:GO_HOMEWARD)
             cancel: 0
         cancel: 0
@@ -527,7 +589,9 @@ events:
         - I want to go back.
         branches:
         - - '\pf[EDDA,happy,,Captain Edda]Edda: Thought so. Go on. Mind the gap.'
-        - - '\pf[EDDA,neutral,,Captain Edda]Edda: ...You sure? I''ll ask once more,
+        - - script: pf_warn("The Dovetail is casting off. No other ferry crosses before
+              the Festival.")
+          - '\pf[EDDA,neutral,,Captain Edda]Edda: ...You sure? I''ll ask once more,
             because nobody asked her. Once I cast off, that''s it.'
           - choices:
             - I'm staying.
@@ -536,13 +600,42 @@ events:
             - - '\pf[EDDA,happy,,Captain Edda]Edda: Good. Stars. Don''t frighten an
                 old woman.'
             - - '\pf[EDDA,sad,,Captain Edda]Edda: Right. Get aboard, then.'
+              - move:
+                  who: player
+                  route:
+                  - through_on
+                  - speed: 3
+                  - down
+                  - down
+                  - down
+                  - opacity: 0
+                  wait: true
+              - move:
+                  who: Captain Edda
+                  route:
+                  - through_on
+                  - turn_left
+                  - wait 10
+                  - speed: 3
+                  - down
+                  - opacity: 0
+                  wait: true
+              - script: pbSEPlay("Ferry Foghorn", 90, 100) rescue nil
+              - wait: 50
+              - raw:
+                - 203
+                - - 2
+                  - 5
+                  - 2
+              - wait: 70
               - tone:
                 - -255
                 - -255
                 - -255
                 - 0
-                - 30
-              - The horn. The eighteen lights recede.
+                - 60
+              - wait: 70
+              - script: $game_player.opacity = 255; $game_player.through = false
               - script: Prismfall.game_over(:GO_HOMEWARD)
             cancel: 0
         cancel: 0
@@ -850,11 +943,11 @@ events:
       - Let's battle now! (Lv 20 — 6v6)
       - Wait — let me catch and train a full team of six first.
       branches:
-      - - '\pf[KESTREL,smug,,Kestrel K1]Kestrel: Suit yourself. Don''t cry about
-          the level gap.'
-      - - '\pf[KESTREL,neutral,,Kestrel K1]Kestrel: Smart. There''s wild Pokémon
-          north up the lane and around the cliffs. Come talk to me when you''ve
-          got six ready.'
+      - - '\pf[KESTREL,smug,,Kestrel K1]Kestrel: Suit yourself. Don''t cry about the
+          level gap.'
+      - - '\pf[KESTREL,neutral,,Kestrel K1]Kestrel: Smart. There''s wild Pokémon north
+          up the lane and around the cliffs. Come talk to me when you''ve got six
+          ready.'
         - script: pfm_set(:k1_deferred)
         - selfswitch:
           - A

@@ -1339,14 +1339,15 @@ events:
         \      setBattleRule(\"field\", :PRISM_ARENA) if defined?(FieldEffects)\n\
         \      setBattleRule(\"canLose\")\n      pk = Pokemon.new(:ARCEUS, 100)\n\
         \      (Prismfall::Festival::ARCEUS_SETUP.call(pk) if defined?(Prismfall::Festival::ARCEUS_SETUP))\
-        \ rescue nil\n      won = (WildBattle.start(pk) ? true : false)\n      if\
-        \ won\n        $game_switches[294] = true\n        (Prismfall::Trials.complete(:PG_ARCEUS)\
-        \ if defined?(Prismfall::Trials)) rescue nil\n        pbMessage(_INTL(\"Arceus:\
-        \ Not chained. Not bought. Given.\"))\n      end\n    end\n  else\n    pbMessage(_INTL(\"\
-        The Concordance Ring lies still beneath clear sunlight pouring through the\
-        \ Prism Oculus.\"))\n    if defined?(Prismfall::Festival) && pbConfirmMessage(_INTL(\"\
-        Inspect the Festival Bracket archive or challenge an Exhibition bout?\"))\n\
-        \      ch = pbMessage(_INTL(\"Altar Stage Archive:\"), [_INTL(\"Festival Bracket\"\
+        \ rescue nil\n      won = ((WildBattle.start(pk) && [1, 4].include?($game_variables[1]))\
+        \ ? true : false)\n      if won\n        $game_switches[294] = true\n    \
+        \    (Prismfall::Trials.complete(:PG_ARCEUS) if defined?(Prismfall::Trials))\
+        \ rescue nil\n        pbMessage(_INTL(\"Arceus: Not chained. Not bought. Given.\"\
+        ))\n      end\n    end\n  else\n    pbMessage(_INTL(\"The Concordance Ring\
+        \ lies still beneath clear sunlight pouring through the Prism Oculus.\"))\n\
+        \    if defined?(Prismfall::Festival) && pbConfirmMessage(_INTL(\"Inspect\
+        \ the Festival Bracket archive or challenge an Exhibition bout?\"))\n    \
+        \  ch = pbMessage(_INTL(\"Altar Stage Archive:\"), [_INTL(\"Festival Bracket\"\
         ), _INTL(\"Exhibition Match\"), _INTL(\"Step back\")], 3)\n      if ch ==\
         \ 0\n        Prismfall::Festival.show_bracket rescue nil\n      elsif ch ==\
         \ 1\n        res = (Prismfall::Festival.exhibition_menu rescue nil)\n    \
@@ -1552,14 +1553,15 @@ events:
         \      setBattleRule(\"field\", :PRISM_ARENA) if defined?(FieldEffects)\n\
         \      setBattleRule(\"canLose\")\n      pk = Pokemon.new(:ARCEUS, 100)\n\
         \      (Prismfall::Festival::ARCEUS_SETUP.call(pk) if defined?(Prismfall::Festival::ARCEUS_SETUP))\
-        \ rescue nil\n      won = (WildBattle.start(pk) ? true : false)\n      if\
-        \ won\n        $game_switches[294] = true\n        (Prismfall::Trials.complete(:PG_ARCEUS)\
-        \ if defined?(Prismfall::Trials)) rescue nil\n        pbMessage(_INTL(\"Arceus:\
-        \ Not chained. Not bought. Given.\"))\n      end\n    end\n  else\n    pbMessage(_INTL(\"\
-        The Concordance Ring lies still beneath clear sunlight pouring through the\
-        \ Prism Oculus.\"))\n    if defined?(Prismfall::Festival) && pbConfirmMessage(_INTL(\"\
-        Inspect the Festival Bracket archive or challenge an Exhibition bout?\"))\n\
-        \      ch = pbMessage(_INTL(\"Altar Stage Archive:\"), [_INTL(\"Festival Bracket\"\
+        \ rescue nil\n      won = ((WildBattle.start(pk) && [1, 4].include?($game_variables[1]))\
+        \ ? true : false)\n      if won\n        $game_switches[294] = true\n    \
+        \    (Prismfall::Trials.complete(:PG_ARCEUS) if defined?(Prismfall::Trials))\
+        \ rescue nil\n        pbMessage(_INTL(\"Arceus: Not chained. Not bought. Given.\"\
+        ))\n      end\n    end\n  else\n    pbMessage(_INTL(\"The Concordance Ring\
+        \ lies still beneath clear sunlight pouring through the Prism Oculus.\"))\n\
+        \    if defined?(Prismfall::Festival) && pbConfirmMessage(_INTL(\"Inspect\
+        \ the Festival Bracket archive or challenge an Exhibition bout?\"))\n    \
+        \  ch = pbMessage(_INTL(\"Altar Stage Archive:\"), [_INTL(\"Festival Bracket\"\
         ), _INTL(\"Exhibition Match\"), _INTL(\"Step back\")], 3)\n      if ch ==\
         \ 0\n        Prismfall::Festival.show_bracket rescue nil\n      elsif ch ==\
         \ 1\n        res = (Prismfall::Festival.exhibition_menu rescue nil)\n    \
@@ -1766,14 +1768,15 @@ events:
         \      setBattleRule(\"field\", :PRISM_ARENA) if defined?(FieldEffects)\n\
         \      setBattleRule(\"canLose\")\n      pk = Pokemon.new(:ARCEUS, 100)\n\
         \      (Prismfall::Festival::ARCEUS_SETUP.call(pk) if defined?(Prismfall::Festival::ARCEUS_SETUP))\
-        \ rescue nil\n      won = (WildBattle.start(pk) ? true : false)\n      if\
-        \ won\n        $game_switches[294] = true\n        (Prismfall::Trials.complete(:PG_ARCEUS)\
-        \ if defined?(Prismfall::Trials)) rescue nil\n        pbMessage(_INTL(\"Arceus:\
-        \ Not chained. Not bought. Given.\"))\n      end\n    end\n  else\n    pbMessage(_INTL(\"\
-        The Concordance Ring lies still beneath clear sunlight pouring through the\
-        \ Prism Oculus.\"))\n    if defined?(Prismfall::Festival) && pbConfirmMessage(_INTL(\"\
-        Inspect the Festival Bracket archive or challenge an Exhibition bout?\"))\n\
-        \      ch = pbMessage(_INTL(\"Altar Stage Archive:\"), [_INTL(\"Festival Bracket\"\
+        \ rescue nil\n      won = ((WildBattle.start(pk) && [1, 4].include?($game_variables[1]))\
+        \ ? true : false)\n      if won\n        $game_switches[294] = true\n    \
+        \    (Prismfall::Trials.complete(:PG_ARCEUS) if defined?(Prismfall::Trials))\
+        \ rescue nil\n        pbMessage(_INTL(\"Arceus: Not chained. Not bought. Given.\"\
+        ))\n      end\n    end\n  else\n    pbMessage(_INTL(\"The Concordance Ring\
+        \ lies still beneath clear sunlight pouring through the Prism Oculus.\"))\n\
+        \    if defined?(Prismfall::Festival) && pbConfirmMessage(_INTL(\"Inspect\
+        \ the Festival Bracket archive or challenge an Exhibition bout?\"))\n    \
+        \  ch = pbMessage(_INTL(\"Altar Stage Archive:\"), [_INTL(\"Festival Bracket\"\
         ), _INTL(\"Exhibition Match\"), _INTL(\"Step back\")], 3)\n      if ch ==\
         \ 0\n        Prismfall::Festival.show_bracket rescue nil\n      elsif ch ==\
         \ 1\n        res = (Prismfall::Festival.exhibition_menu rescue nil)\n    \
@@ -2216,19 +2219,6 @@ events:
         \ Gallery: a radiant Glassfall Sliver catching the Prism Oculus light!\"))\n\
         \  pbReceiveItem(:STARPIECE)\n  $game_switches[630] = true\n  pbMessage(_INTL(\"\
         You carefully pocket the Arena Stands Glassfall Sliver.\"))\nend"
-- type: event
-  name: 'Quest: The 18-Plate Convergence'
-  at:
-  - 11
-  - 8
-  pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
-    trigger: action
-    move: fixed
-    commands:
-    - script: pf_trial_talk(:TRIAL_PG_ARCEUS)
 - name: 'Ruin Ch21: Throne of Zero Light (Gauntlet 7 & Endings)'
   pages:
   - trigger: action
@@ -2251,4 +2241,17 @@ events:
   at:
   - 12
   - 8
+- type: event
+  name: 'Quest: The 18-Plate Convergence'
+  at:
+  - 11
+  - 8
+  pages:
+  - graphic:
+      sprite: NPC 14
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_trial_talk(:TRIAL_PG_ARCEUS)
 raw: data/raw/491.npy

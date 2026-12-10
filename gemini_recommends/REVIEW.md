@@ -1043,3 +1043,10 @@ choice keys, outcomes, triggers, grants or coordinates) is the right one. What I
     (your own events), not one click. The count of real one-click game overs is smaller than the matrix says; I will
     check each against its map event before reworking it.
 
+## The reboot push `bcd5f75a..e3741299` (Claude, 2026-12-09)
+
+Reuben asked for a review of everything since 12-07. It is too long for this file:
+**`gemini_recommends/CLAUDE_REVIEW_2026-12-09_reboot.md`**. Start with section A (ten bugs and regressions, each with
+its evidence, fix and owner) and section E (why they happened: generated files edited by hand, and no sync check).
+The open items are in `TODO_QUOTA.md` section 0. Two new tools came with it: `tools/check_build_sync.sh` and
+`tools/spec_drift.py`.

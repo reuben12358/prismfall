@@ -1122,19 +1122,6 @@ events:
   - 54
   post: false
   text: QUEEN MAELIS'S DUSK-GARDEN — 'Forty years of twilight roses.'
-- type: event
-  name: 'Quest: Dreamwalker'
-  at:
-  - 43
-  - 33
-  pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
-    trigger: action
-    move: fixed
-    commands:
-    - script: pf_trial_talk(:TRIAL_AN_SHIV)
 - name: 'Ch18: Bakery Booth (Phrasing)'
   pages:
   - graphic:
@@ -1169,7 +1156,9 @@ events:
       branches:
       - - 'Lantern-Moth Peddler: Wise child. Celestine taught you well. Keep your
           shadow.'
-      - - script: Prismfall.game_over(:GO_FAIR_BARGAIN)
+      - - script: 'pfm_go_moths
+
+            Prismfall.game_over(:GO_FAIR_BARGAIN)'
   type: event
   at:
   - 45
@@ -1221,4 +1210,17 @@ events:
   at:
   - 42
   - 34
+- type: event
+  name: 'Quest: Dreamwalker'
+  at:
+  - 43
+  - 33
+  pages:
+  - graphic:
+      sprite: NPC 14
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_trial_talk(:TRIAL_AN_SHIV)
 raw: data/raw/440.npy

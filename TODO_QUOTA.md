@@ -8,6 +8,29 @@
 
 ---
 
+## 0. From the reboot review (2026-12-09, `gemini_recommends/CLAUDE_REVIEW_2026-12-09_reboot.md`)
+
+The review of `bcd5f75a..e3741299` found the game still playing the old story after the first hour, seven red checks,
+and layers, specs and built maps out of step. Section letters are the review's.
+
+- [ ] **(Reuben)** A4: Brann's locked fight lost its Mega in `758ee4d0`. Restore it, or lift the lock.
+- [ ] **(Reuben)** B3: port the reboot into the staged Chapters 3 to 16 as a change list, or restage from the thinner reboot scripts.
+- [ ] **(Reuben)** D: should one loss to Kestrel in twenty chapters lock the golden ending? B7: pillars 1 and 8 against the Hard and Ruin work.
+- [ ] **(Gemini)** A2: `mapgen/layouts/crownhaven_finale.py:509`, the Arceus outcome check (one line; the spec and map are already fixed).
+- [ ] **(Gemini)** A6: K5 party restore (`equal?` on a fresh slice never matches).
+- [ ] **(Gemini)** A7 to A9: 28 doubled characters, Ch18 to 20 pages with no conditions, quest givers placed by search and moving on re-run.
+- [ ] **(Gemini)** A5 data side: Celestine's stone and Z-crystal, Kestrel v50's Mega, Valen's Zygarde set, the Ruin v1 Zygarde.
+- [ ] A1: Ironreach (map 274, `CH9_STEP` 5) fights Kaito's Lv 17 to 20 Gym 1 team and awards badge 1 again. Waits on B3.
+- [ ] A3: gate the road out of Ferrow's Landing on Kaito's seal.
+- [ ] A5 test side: the Nyx inverse-chart check in `run_story_hooks.rb`; re-run every suite and regenerate the reports.
+- [ ] A10: the pier crowd on map 100 (action NPCs on walk-on tiles); a `MAP_AUDIO` entry for map 111.
+- [ ] E1: port the reboot's teams into `tools/trainer_gen/gen.py`, or retire the generator. Today it writes the pre-reboot game.
+- [ ] E2: `bash tools/check_build_sync.sh` to "IN SYNC" (both agents, before every push).
+- [ ] D: raise the first two routes or add a dojo ladder to Gym 1 (Gemini designs, Claude wires).
+- [ ] Walk from a new game under the 12-04 rule. Every chain save predates the reboot.
+
+---
+
 ## 1. Maps
 - [ ] **Pass 2 (Claude refines Claude's own maps):** every row in `mapgen/REFINE_QUEUE.md`. Tap Chamber 255 done 2026-11-26 (the crisis staged, actors leave on self switches, every branch and the lose path checked in the engine: `tools/harness/visual/ch8/007_TapCapture.rb`; its Ch8 neighbours 244/249 have their story layer, `mapgen/layouts/story_ch8.py`). Still open: the stage-direction pass: bracketed narration becomes move routes, emotes and screen effects (`design/MAPGEN.md`).
 - [ ] **(Gemini) Pass 3:** after pass 2, Gemini refines each map in that queue.

@@ -154,7 +154,11 @@ if ENV["DEMO_PLAN"].to_s.start_with?("battlecheck")
       Prismfall::LevelCap.unlock_finale!
       self.every = 1_000_000 if respond_to?(:every=)          # no frames
 
-      bc("gym_double", bc_team(74)) { Prismfall.gym_battle(16, :double => true, :can_lose => true) }          # Nyx: illusions on both sides
+      # Wardens are looked up by trainer type, as the map events do through pfm_gym: the 2026-12-07 reboot moved
+      # Kaito from Gym 8 to Gym 1 and shifted seven others, and a number written here would test the wrong fight
+      gym_of = lambda { |tt| Prismfall::GYMS.find { |h| h[:trainer_type] == tt } }
+      gym_no = lambda { |tt| gym_of.call(tt)[:index] }
+      bc("gym_double", bc_team(86)) { Prismfall.gym_battle(gym_no.call(:LEADER_NYX), :double => true, :can_lose => true) }   # Nyx: illusions on both sides
       bc("tag", bc_team(72)) do                                                                              # Ch17's first barricade
         pbRegisterPartner(:SUMP_BARON, "Mother Gutter", 17)
         setBattleRule("canLose"); setBattleRule("field", :CORROSIVE_MIRE)
@@ -174,7 +178,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("battlecheck")
         setBattleRule("canLose"); setBattleRule("field", :NEW_MOON)
         TrainerBattle.start(:OCTAVE_SINGER, "Noct", 60)
       end
-      bc("z_gym", bc_team(80)) { Prismfall.gym_battle(17, :can_lose => true) }                               # Celestine: Z in place of a Mega
+      bc("z_gym", bc_team(88)) { Prismfall.gym_battle(gym_no.call(:LEADER_CELESTINE), :can_lose => true) }   # Celestine: Z in place of a Mega
       bc("wild_rules", bc_team(55)) do                                                                       # Loyal's Ogerpon
         setBattleRule("canLose"); setBattleRule("disablePokeBalls")
         WildBattle.start(:OGERPON, 50)
@@ -187,7 +191,16 @@ if ENV["DEMO_PLAN"].to_s.start_with?("battlecheck")
       bc("cameo_pair", bc_team(80)) do                                                                       # two cameos on one side, one call
         Prismfall.cameo_battle(:FESTIVAL_AMARIA, "Amaria", 1, :field => :WATER_SURFACE, :second => [:FESTIVAL_TITANIA, "Titania", 1])
       end
-      bc("volcanic_gym", bc_team(39)) { Prismfall.gym_battle(7, :can_lose => true) }                         # a field that changes mid-battle
+      bc("volcanic_gym", bc_team(56)) { Prismfall.gym_battle(gym_no.call(:LEADER_BRANN), :can_lose => true) }   # a field that changes mid-battle
+      # the first Warden of the reboot. Map 274's Chapter 9 page (CH9_STEP 5) still makes this same call,
+      # Prismfall.gym_battle(pfm_gym(:LEADER_KAITO)), so the team logged here is also the one Ironreach fields
+      bc("reboot_gym1", bc_team(20)) do
+        g = gym_of.call(:LEADER_KAITO)
+        tr = pbLoadTrainer(g[:trainer_type], g[:trainer_name], g[:version] || 0)
+        bc_log0("LEADER_KAITO is gym #{g[:index]} (pfm_gym: #{(pfm_gym(:LEADER_KAITO) rescue 'n/a').inspect}), " \
+                "team #{tr.party.map { |pk| "#{pk.species} #{pk.level}" }.join(', ')}")
+        Prismfall.gym_battle(g[:index], :can_lose => true)
+      end
 
       # ----- the player's own actions
       three = lambda { |lv| [mon(:GARCHOMP, lv, [:EARTHQUAKE, :DRAGONCLAW]), mon(:TOGEKISS, lv, [:AIRSLASH]), mon(:MILOTIC, lv, [:SURF])] }
