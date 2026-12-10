@@ -36,6 +36,10 @@ module FieldEffects
   # map they borrow only from these field IDs (FIELD_DEFAULTS.yaml `borrow:`,
   # generated into 011). E.g. the Steamline's Bleed only echoes the war's fields.
   MAP_BORROW_POOLS = {} unless const_defined?(:MAP_BORROW_POOLS, false)
+  # A map's field after dark (FIELD_DEFAULTS.yaml `night:`, generated into 011): it replaces the map's own
+  # field while PBDayNight.isNight?, for trainer and wild battles alike. Value: field or [field, stage].
+  # E.g. the summits are the Starlight Arena at night.
+  MAP_NIGHT_FIELDS = {} unless const_defined?(:MAP_NIGHT_FIELDS, false)
   # Wild battles only: by encounter type. Keys are GameData::EncounterType IDs
   # (:Land, :Cave, :Water, :OldRod...) or their :type (:land, :cave, :water,
   # :fishing, :contest). ID entries win over :type entries. Applied unless the

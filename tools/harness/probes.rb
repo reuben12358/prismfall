@@ -411,9 +411,11 @@ module Harness
         results << res
       end
       if d[:hooks] && d[:hooks][:end_of_round]
+        # The Starlight Arena's hook speaks only when weather hides the stars and when the sky clears: give it rain.
+        script = (field == :STARLIGHT) ? [:RAINDANCE] + [:SPLASH] * 6 : [:SPLASH] * 7
         log, = mini("#{field} probe: :end_of_round hook over 7 rounds", :field => field,
                     :user => mk(:MEW, :hp_frac => 0.5), :foe => mk(:SNORLAX, :hp_frac => 0.5),
-                    :script => [:SPLASH] * 7)
+                    :script => script)
         out << log
         lines = eor_lines(log).reject { |l| l =~ /^\(anim/ }
         results << { :desc => "end_of_round hook", :ok => !lines.empty?,

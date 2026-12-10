@@ -93,6 +93,7 @@ Every battle runs on a field (`design/FIELDS.md`). Larch's **Field Notes** (key 
 | **Mindscape** | Psychic ×1.5; Dark and Ghost ×1.2; rooms last longer | Dark moves curdle it to Nightmare; Topsy-Turvy flips it Inverse |
 | **Crystal Cavern** | Rock ×1.3; glow cycles Fire > Water > Grass > Psychic and Rock moves take its type | Dark moves or sand darken it into Dark Crystal; quakes ×3 make it Cave |
 | **Factory** | Steel ×1.5, Electric and Fire ×1.2; Gear Grind ×2 | explosions or quakes ×3 wreck it into Scrapyard |
+| **Starlight Arena** | the summits at night (Cloudstair, Sovereign's Ascent, Stormwatch Spire roof, the Observers' Mesa): Psychic and Dark ×1.5, Fairy ×1.3; star and space moves ×2 (Swift, Meteor Mash, Draco Meteor…); light and moonlight ×1.5; Wish and Moonlight heal 3/4; Geomancy in one turn | any weather hides the stars and switches the boosts off, so bring rain or sun if the foe is the one using them; Dark Void or Black Hole Eclipse turns it into the New Moon |
 | **New Moon** | Dark ×1.5; non-Dark moves ×0.9 accurate; light and star moves pierce it | Dark Void, or Dark Pulse/Night Daze ×3, deepen it to an Abyss; light moves ×3 relight the lamps |
 | **Fairy Tale** | Fairy and Dragon ×1.5, Steel ×1.3; knights, spells and dragonfire | Dragon moves ×3 rouse it into Dragon's Den |
 | **Dragon's Den** | Dragon ×1.5, Fire ×1.3, Water/Ice ×0.7; Dragons armoured (×0.83 taken) | Water/Ice ×3 cool it to Cave; Fairy ×3 tames it into Fairy Tale |

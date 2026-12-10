@@ -1,0 +1,948 @@
+
+Starlight: ten moves into a wall
+================================
+
+--- Battle start ---
+  field: STARLIGHT | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.5 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> STARLIGHT
+  Starlight fills the battlefield.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Psyshock!
+  Mew read its strike in the stars!
+    HP Snorlax (foe): 60000 -> 57446 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 57446/60000]
+  Mew used Crunch!
+  Mew struck out of the night sky!
+    HP Snorlax (foe): 57446 -> 55743 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Snorlax 55743/60000]
+  Mew used Play Rough!
+  Mew gathered the starlight into its attack!
+    HP Snorlax (foe): 55743 -> 54082 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Snorlax 54082/60000]
+  Mew used Swift!
+  Mew pulled its Swift down out of the stars!
+    HP Snorlax (foe): 54082 -> 52779 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 60000/60000 | Snorlax 52779/60000]
+  Mew used Meteor Mash!
+  Mew pulled its Meteor Mash down out of the stars!
+    HP Snorlax (foe): 52779 -> 50225 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 6 ---
+  [Mew 60000/60000 | Snorlax 50225/60000]
+  Mew used Night Slash!
+  Mew called the moonlight down!
+    HP Snorlax (foe): 50225 -> 48734 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 7 ---
+  [Mew 60000/60000 | Snorlax 48734/60000]
+  Mew used Dazzling Gleam!
+  Dazzling Gleam shone like one more star in the sky!
+    HP Snorlax (foe): 48734 -> 47431 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 8 ---
+  [Mew 60000/60000 | Snorlax 47431/60000]
+  Mew used Moonblast!
+  Mew called the moonlight down!
+    HP Snorlax (foe): 47431 -> 45879 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 9 ---
+  [Mew 60000/60000 | Snorlax 45879/60000]
+  Mew used Flash Cannon!
+  Flash Cannon shone like one more star in the sky!
+    HP Snorlax (foe): 45879 -> 44576 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 10 ---
+  [Mew 60000/60000 | Snorlax 44576/60000]
+  Mew used Tackle!
+    HP Snorlax (foe): 44576 -> 44008 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 11 ---
+  [Mew 60000/60000 | Snorlax 44008/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 10 turn(s)
+
+
+No field: the same ten moves
+============================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.5 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Psyshock!
+    HP Snorlax (foe): 60000 -> 58297 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 58297/60000]
+  Mew used Crunch!
+    HP Snorlax (foe): 58297 -> 57161 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Snorlax 57161/60000]
+  Mew used Play Rough!
+    HP Snorlax (foe): 57161 -> 55883 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Snorlax 55883/60000]
+  Mew used Swift!
+    HP Snorlax (foe): 55883 -> 55231 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 60000/60000 | Snorlax 55231/60000]
+  Mew used Meteor Mash!
+    HP Snorlax (foe): 55231 -> 53953 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 6 ---
+  [Mew 60000/60000 | Snorlax 53953/60000]
+  Mew used Night Slash!
+    HP Snorlax (foe): 53953 -> 52959 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 7 ---
+  [Mew 60000/60000 | Snorlax 52959/60000]
+  Mew used Dazzling Gleam!
+    HP Snorlax (foe): 52959 -> 52090 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 8 ---
+  [Mew 60000/60000 | Snorlax 52090/60000]
+  Mew used Moonblast!
+    HP Snorlax (foe): 52090 -> 51059 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 9 ---
+  [Mew 60000/60000 | Snorlax 51059/60000]
+  Mew used Flash Cannon!
+    HP Snorlax (foe): 51059 -> 50190 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 10 ---
+  [Mew 60000/60000 | Snorlax 50190/60000]
+  Mew used Tackle!
+    HP Snorlax (foe): 50190 -> 49622 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 11 ---
+  [Mew 60000/60000 | Snorlax 49622/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 10 turn(s)
+
+
+Starlight: Victory Star's Tackle
+================================
+
+--- Battle start ---
+  field: STARLIGHT | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.5 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [VICTORYSTAR]
+## FIELD CHANGE: NONE -> STARLIGHT
+  Starlight fills the battlefield.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Tackle!
+    HP Snorlax (foe): 60000 -> 59148 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 59148/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+No field: Victory Star's Tackle
+===============================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.5 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [VICTORYSTAR]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Tackle!
+    HP Snorlax (foe): 60000 -> 59432 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 59432/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Starlight: Tackle into Marvel Scale
+===================================
+
+--- Battle start ---
+  field: STARLIGHT | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Milotic!
+    >> sent out (foe): Milotic Lv.5 [MARVELSCALE]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> STARLIGHT
+  Starlight fills the battlefield.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Milotic 60000/60000]
+  Mew used Tackle!
+    HP Milotic (foe): 60000 -> 59648 / 60000
+  The opposing Milotic used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Milotic 59648/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+No field: Tackle into Marvel Scale
+==================================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Milotic!
+    >> sent out (foe): Milotic Lv.5 [MARVELSCALE]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Milotic 60000/60000]
+  Mew used Tackle!
+    HP Milotic (foe): 60000 -> 59472 / 60000
+  The opposing Milotic used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Milotic 59472/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Starlight: Crunch into Shadow Shield
+====================================
+
+--- Battle start ---
+  field: STARLIGHT | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Lunala!
+    >> sent out (foe): Lunala Lv.5 [SHADOWSHIELD]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> STARLIGHT
+  Starlight fills the battlefield.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Lunala 60000/60000]
+  Mew used Crunch!
+  Mew struck out of the night sky!
+    HP Lunala (foe): 60000 -> 57785 / 60000
+  It's super effective!
+  The opposing Lunala used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Lunala 57785/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+No field: Crunch into Shadow Shield
+===================================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Lunala!
+    >> sent out (foe): Lunala Lv.5 [SHADOWSHIELD]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Lunala 60000/60000]
+  Mew used Crunch!
+    HP Lunala (foe): 60000 -> 58030 / 60000
+  It's super effective!
+  The opposing Lunala used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Lunala 58030/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Starlight: Doom Desire
+======================
+
+--- Battle start ---
+  field: STARLIGHT | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.5 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> STARLIGHT
+  Starlight fills the battlefield.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Doom Desire!
+  Mew chose Doom Desire as its destiny!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The opposing Snorlax took the Doom Desire attack!
+  A star fell where Mew had wished it!
+    HP Snorlax (foe): 60000 -> 56962 / 60000
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Snorlax 56962/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 60000/60000 | Snorlax 56962/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 4 turn(s)
+
+
+No field: Doom Desire
+=====================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.5 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Doom Desire!
+  Mew chose Doom Desire as its destiny!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The opposing Snorlax took the Doom Desire attack!
+    HP Snorlax (foe): 60000 -> 58480 / 60000
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Snorlax 58480/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 60000/60000 | Snorlax 58480/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 4 turn(s)
+
+
+Starlight: Solar Beam into a Dragon
+===================================
+
+--- Battle start ---
+  field: STARLIGHT | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Dratini!
+    >> sent out (foe): Dratini Lv.5 [SHEDSKIN]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> STARLIGHT
+  Starlight fills the battlefield.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Dratini 60000/60000]
+  Mew used Solar Beam!
+  Mew took in sunlight!
+  The opposing Dratini used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Dratini 60000/60000]
+  Mew used Solar Beam!
+  Mew gathered starlight in place of the sun!
+  Solar Beam shone like one more star in the sky!
+    HP Dratini (foe): 60000 -> 56982 / 60000
+  The opposing Dratini used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Dratini 56982/60000]
+  Mew used Solar Beam!
+  Mew took in sunlight!
+  The opposing Dratini used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Dratini 56982/60000]
+  Mew used Solar Beam!
+  Mew gathered starlight in place of the sun!
+  Solar Beam shone like one more star in the sky!
+    HP Dratini (foe): 56982 -> 53964 / 60000
+  The opposing Dratini used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 60000/60000 | Dratini 53964/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 4 turn(s)
+
+
+No field: Solar Beam into a Dragon
+==================================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Dratini!
+    >> sent out (foe): Dratini Lv.5 [SHEDSKIN]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Dratini 60000/60000]
+  Mew used Solar Beam!
+  Mew took in sunlight!
+  The opposing Dratini used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Dratini 60000/60000]
+  Mew used Solar Beam!
+    HP Dratini (foe): 60000 -> 58994 / 60000
+  It's not very effective...
+  The opposing Dratini used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Dratini 58994/60000]
+  Mew used Solar Beam!
+  Mew took in sunlight!
+  The opposing Dratini used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Dratini 58994/60000]
+  Mew used Solar Beam!
+    HP Dratini (foe): 58994 -> 57988 / 60000
+  It's not very effective...
+  The opposing Dratini used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 60000/60000 | Dratini 57988/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 4 turn(s)
+
+
+Starlight in the rain
+=====================
+
+--- Battle start ---
+  field: STARLIGHT | weather: Rain | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.5 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+    (anim: Rain)
+  It is raining.
+## FIELD CHANGE: NONE -> STARLIGHT
+  Starlight fills the battlefield.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Psyshock!
+    HP Snorlax (foe): 60000 -> 58297 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: Rain)
+  Rain continues to fall.
+  The weather has hidden the stars! Their light can't reach the battle.
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 58297/60000]
+  Mew used Swift!
+    HP Snorlax (foe): 58297 -> 57645 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: Rain)
+  Rain continues to fall.
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Snorlax 57645/60000]
+  Mew used Crunch!
+    HP Snorlax (foe): 57645 -> 56509 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: Rain)
+  Rain continues to fall.
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Snorlax 56509/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 3 turn(s)
+
+
+No field in the rain
+====================
+
+--- Battle start ---
+  field: NONE | weather: Rain | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.5 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+    (anim: Rain)
+  It is raining.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Psyshock!
+    HP Snorlax (foe): 60000 -> 58297 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: Rain)
+  Rain continues to fall.
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 58297/60000]
+  Mew used Swift!
+    HP Snorlax (foe): 58297 -> 57645 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: Rain)
+  Rain continues to fall.
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Snorlax 57645/60000]
+  Mew used Crunch!
+    HP Snorlax (foe): 57645 -> 56509 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: Rain)
+  Rain continues to fall.
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Snorlax 56509/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 3 turn(s)
+
+
+Starlight: Wish, Moonlight, Cosmic Power, Geomancy, Trick Room, Aurora Veil, Lunar Blessing
+===========================================================================================
+
+--- Battle start ---
+  field: STARLIGHT | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> STARLIGHT
+  Starlight fills the battlefield.
+
+--- Turn 1 ---
+  [Mew 1000/60000 | Snorlax 60000/60000]
+  Mew used Wish!
+  Mew wished on the brightest star in the sky!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 1000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    HP Mew (player): 1000 -> 46000 / 60000
+  Mew's wish came true!
+
+--- Turn 3 ---
+  [Mew 1000/60000 | Snorlax 60000/60000]
+  Mew used Moonlight!
+    HP Mew (player): 1000 -> 31000 / 60000
+  Mew's HP was restored.
+    HP Mew (player): 31000 -> 46000 / 60000
+  Mew bathed in the light of the whole sky!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 46000/60000 | Snorlax 60000/60000]
+  Mew used Cosmic Power!
+    (anim: StatUp)
+  Mew's Defense rose!
+  Mew's Special Defense rose!
+  Mew drew on the whole of the night sky!
+    (anim: StatUp)
+  Mew's Defense rose!
+  Mew's Special Defense rose!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 46000/60000 | Snorlax 60000/60000]
+  Mew used Geomancy!
+  Mew is absorbing power!
+  The stars poured their power straight into Mew!
+    (anim: StatUp)
+  Mew's Special Attack rose sharply!
+  Mew's Special Defense rose sharply!
+  Mew's Speed rose sharply!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 6 ---
+  [Mew 46000/60000 | Snorlax 60000/60000]
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  Mew used Trick Room!
+  Mew twisted the dimensions!
+  The turning sky will hold the room for longer!
+  (end of round)
+
+--- Turn 7 ---
+  [Mew 46000/60000 | Snorlax 60000/60000]
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  Mew used Aurora Veil!
+  Aurora Veil made your team stronger against physical and special moves!
+  (end of round)
+
+--- Turn 8 ---
+  [Mew 1000/60000 | Snorlax 60000/60000]
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  Mew used Lunar Blessing!
+    HP Mew (player): 1000 -> 16000 / 60000
+  Mew's HP was restored.
+    HP Mew (player): 16000 -> 31000 / 60000
+  The moon's blessing fell twice as bright!
+  (end of round)
+
+--- Turn 9 ---
+  [Mew 31000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 8 turn(s)
+
+
+Starlight: Healing Wish, and Gardevoir comes in
+===============================================
+
+--- Battle start ---
+  field: STARLIGHT | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> STARLIGHT
+  Starlight fills the battlefield.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Healing Wish!
+    HP Mew (player): 60000 -> 0 / 60000
+  Mew fainted!
+    xx fainted: Mew (player)
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  You're in charge, Gardevoir!
+    >> sent out (player): Gardevoir Lv.100 [SYNCHRONIZE]
+  Gardevoir arrived on the wish of a falling star!
+    (anim: StatUp)
+  Gardevoir's Attack rose!
+  Gardevoir's Special Attack rose!
+
+--- Turn 2 ---
+  [Gardevoir 60000/60000 | Snorlax 60000/60000]
+  Gardevoir used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Gardevoir 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 2 turn(s)
+
+
+Starlight: Illuminate comes in
+==============================
+
+--- Battle start ---
+  field: STARLIGHT | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Staryu!
+    >> sent out (player): Staryu Lv.100 [ILLUMINATE]
+## FIELD CHANGE: NONE -> STARLIGHT
+  Starlight fills the battlefield.
+  Staryu shone back at the stars!
+    (anim: StatUp)
+  Staryu's Special Attack rose!
+
+--- Turn 1 ---
+  [Staryu 60000/60000 | Snorlax 60000/60000]
+  Staryu used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Staryu 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Starlight: the Magical Seed
+===========================
+
+--- Battle start ---
+  field: STARLIGHT | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 @MAGICALSEED [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> STARLIGHT
+  Starlight fills the battlefield.
+    (anim: UseItem)
+  Mew's Magical Seed opened under the stars!
+    (anim: StatUp)
+  Mew's Special Attack rose!
+
+--- Turn 1 ---
+  [Mew 1000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 1000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+    HP Mew (player): 1000 -> 31000 / 60000
+  Mew's wish came true!
+
+--- Turn 3 ---
+  [Mew 31000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 2 turn(s)
+
+
+Starlight: Dark Void
+====================
+
+--- Battle start ---
+  field: STARLIGHT | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> STARLIGHT
+  Starlight fills the battlefield.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Dark Void!
+  But Mew can't use the move!
+## FIELD CHANGE: STARLIGHT -> NEW_MOON
+  The void drank the stars one by one! Only a new moon is left.
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 2 turn(s)

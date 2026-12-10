@@ -210,7 +210,7 @@ Legend for the last column: **→ X** = we take this idea into our field X; **ki
 | Fairy Tale | Fairy/Steel/slicing ×1.5, Dragon ×2, Steel ×2 vs dragons, Fire gains Dragon, armour raises defences | → FAIRY_TALE (Elowen's Gloaming) |
 | Dragon's Den | Dragon/Fire ×1.5, Water/Ice ×0.5, Dragon defences ×1.3, Stealth Rock becomes Fire, Magma Armor immune to Fire | → DRAGONS_DEN (Ashkaar) |
 | Flower Garden 1–5 | Grows by tending, cut by blades/fire; Grass/Bug/Swarm/Overgrow scale per stage | → FLOWER_GARDEN (kept, deepened) |
-| Starlight Arena | Psychic/Dark ×1.5, cosmic moves ×2; any weather switches the boosts off | → NEW_MOON (stars), PRISM_ARENA |
+| Starlight Arena | Psychic/Dark ×1.5, cosmic moves ×2; any weather switches the boosts off | → **STARLIGHT** (2026-12-09: its own field, the summits at night); earlier only details in NEW_MOON |
 | New World | No weather or field creation, space moves ×2, Doom Desire ×4 | → PRISM_ARENA finale flavour |
 | Inverse Field | Inverse type chart | → INVERSE (Antumbra) |
 | Psychic Terrain | Priority fails vs grounded, Psychic ×1.5, mind moves +1 stage, rooms 8 turns | → MINDSCAPE |

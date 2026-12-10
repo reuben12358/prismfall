@@ -36,6 +36,13 @@ Map defaults: `FIELD_DEFAULTS.yaml`. Backdrop keys: `FIELD_BACKDROPS_NEEDED.md`.
   ring. The timed order is kept for the bosses that are written around it: Arceus (three fields a bar, announced a
   turn ahead) and Voss's Silvally (`:follow_prism`, the timed tour of all eighteen). `FieldEffects.prism_ring(battle)`
   gives a HUD the ring; `tools/harness/run_prism_arena.rb` tests the rules.
+- **The Starlight Arena (2026-12-09), after Reborn's, with the moves Rejuvenation added.** The summits on a clear
+  night: Psychic and Dark x1.5, Fairy x1.3, the moves that pull on stars and space x2, light and moonlight x1.5,
+  wishes that heal 3/4, Geomancy in one turn. It needs a clear sky: any weather hides the stars and the damage boosts
+  stop. Black Hole Eclipse or Dark Void swallows the light and leaves the New Moon. It is the first **night field**:
+  a map can name a field it takes after dark (`night:` in FIELD_DEFAULTS.yaml -> `MAP_NIGHT_FIELDS`), so the Cloudstair
+  and the Sovereign's Ascent summits, Stormwatch Spire's roof and the Observers' Mesa fight under it at night and on
+  their own fields by day. `tools/harness/run_starlight.rb` tests it.
 - **Every battle has a field**: see the end of this file.
 - **Revision 24: every rule has a reason a player could guess** (`FIELD_LOGIC_AUDIT.md`). The **Glass Dunes** got
   two stages: **Hot Glass** cools into **Mirror Glass** (Reborn's Mirror Arena) after 4 rounds without Fire, and Fire
@@ -82,6 +89,7 @@ effects and the old field's after-move effects, still play out as on the old fie
 | Mindscape | Nightmare stage; Inverse (Topsy-Turvy, damaging sound moves ×3 crack the dream) |
 | Hollow Cathedral | Consecrated stage (holy moves ×3); Inverse (Topsy-Turvy, Boomburst/Shadow Force ×2) |
 | Inverse | the field it came from, else Mindscape (Topsy-Turvy) |
+| Starlight Arena | New Moon (Black Hole Eclipse, or Dark Void even if it fails: the light is swallowed) |
 | The Bleed, Prism Arena | none (they borrow other fields' effects: the Bleed in rotation, and on the Steamline and the Glass Dunes only from the war's fields; the Prism Arena at each knockout, the field of the blow's type) |
 | Grand Stage, Neon Grid, New Moon | stage changes only |
 
@@ -1027,6 +1035,32 @@ The glass the white fire made of the Bone Sands. Hot Glass holds the fire's heat
 
 **Seed (TELLURICSEED):** DEFENSE +2, SPECIAL_DEFENSE -1.
 
+## Starlight Arena (`:STARLIGHT`)
+
+*Magical field. Backdrop `field_starlight`. Nature Power: MOONBLAST. Natural type: DARK.*
+
+> Starlight fills the battlefield.
+
+A summit above the weather on a clear night. Stargazers and creatures of the night draw on the sky, light and moonlight carry further, and the moves that pull on the stars themselves hit hardest. Any weather clouds it over.
+
+- It needs a clear sky: while any weather is up the stars are hidden and none of the damage boosts below apply.
+- Psychic x1.5, Dark x1.5, Fairy x1.3. A move named below takes its own boost instead of its type's.
+- Stars and space x2: Swift, Comet Punch, Meteor Mash, Meteor Beam, Meteor Assault, Draco Meteor, Spacial Rend, Hyperspace Hole, Hyperspace Fury, Moongeist Beam, Sunsteel Strike, Tachyon Cutter, Tera Starstorm, Black Hole Eclipse. Doom Desire x2 (a star falls).
+- Light x1.5: Aurora Beam, Dazzling Gleam, Flash Cannon, Luster Purge, Lumina Crash, Mirror Shot, Photon Geyser, Prismatic Laser, Signal Beam, Techno Blast, Solar Beam. Moonlight x1.5: Moonblast, Night Daze, Night Slash, Blood Moon.
+- Solar Beam and Solar Blade gather starlight in place of sunlight: they are also Fairy type.
+- Wish heals 3/4 HP. Moonlight heals 3/4 HP under a clear sky. Lunar Blessing heals 1/2 HP. Healing Wish and Lunar Dance also give the Pokemon that comes in +1 Attack and +1 Sp. Atk.
+- Cosmic Power raises both defenses two stages. Flash drops accuracy one stage more. Under a clear sky Geomancy needs no charge turn.
+- Trick Room, Magic Room and Wonder Room last 3 turns longer. Aurora Veil works without hail.
+- Marvel Scale is always active. Illuminate +1 Sp. Atk on entry. Victory Star: all its attacks x1.5 under a clear sky. Shadow Shield takes 25% less from super-effective hits.
+- Black Hole Eclipse or Dark Void swallows the light -> New Moon.
+- Magical Seed: +1 Sp. Atk and a Wish.
+
+**Changes:**
+- BLACKHOLEECLIPSE → **New Moon**
+- DARKVOID (even if they fail) → **New Moon**
+
+**Seed (MAGICALSEED):** SPECIAL_ATTACK +1; effects: wish.
+
 ## Every battle has a field
 
 Data: `FIELD_DEFAULTS.yaml`. The engine picks, in order: the event's `setBattleRule("field", …)` → diving
@@ -1044,6 +1078,10 @@ Snowy Mountain, …).
   Zenith Neon Grid/Mountain/Factory, Nadir New Moon (Lamplight)/Corrosive Mire/Scrapyard, Ashkaar
   Cinderglass/Mountain/Volcanic, Ossaria Desert/Cave, Antumbra Mindscape/Inverse, Crownhaven Grand Stage.
   Borderlands blend their two kingdoms.
+- **Night fields:** a map entry may carry `night: <FIELD>`; after dark (`PBDayNight.isNight?`) that field replaces the
+  map's own, for trainer and wild battles alike (`MAP_NIGHT_FIELDS`). Four maps use it, all for the Starlight Arena:
+  Cloudstair - Summit (726), Stormwatch Spire Roof (746), Sovereign's Ascent Summit (886), the Observers' Mesa (929).
+  A storm in the overworld starts the battle with its weather, and that hides the stars by the field's own rule.
 - **Exceptions:** the tutorial battle (Kestrel K1 at Ferrow's Landing) has no field; gyms, bosses and set pieces set
   their own field in the event; Safari-style battles (Royal Chase) have no moves and so no field; Festival bracket
   rounds are fought on the Prism Arena (2026-12-09: the Plates answer the trainers, see its section), as the story has them (set per opponent in `FIELD_DEFAULTS.yaml` →

@@ -359,7 +359,7 @@ module FieldEffects
   #      already fits (ENCOUNTER_KEEP_FIELDS), then ENCOUNTER_FALLBACK_FIELDS
   #      (caves) on maps with no field; surfing -> SURFING_FIELD
   #   3. MAP_FIELDS[map_id], else MAP_DEFAULT_FIELDS[map_id] (:ID or [:ID, stage];
-  #      :NONE = field-free map)
+  #      :NONE = field-free map); after dark MAP_NIGHT_FIELDS[map_id] takes its place
   #   4. ENVIRONMENT_FIELDS[battle.environment] (maps with no entry at all)
   # setBattleRule("fieldStage", n) overrides the starting stage either way.
   def self.apply_battle_rule(battle)
@@ -404,6 +404,8 @@ module FieldEffects
   def self.default_field_for_battle(battle)
     map_id = ($game_map) ? $game_map.map_id : nil
     map_entry = (map_id) ? (MAP_FIELDS[map_id] || MAP_DEFAULT_FIELDS[map_id]) : nil
+    night_entry = (map_id && MAP_NIGHT_FIELDS[map_id] && self.night?) ? MAP_NIGHT_FIELDS[map_id] : nil
+    map_entry = night_entry if night_entry && self.exists?(self.split_field_entry(night_entry)[0])
     map_id_value, map_stage = self.split_field_entry(map_entry)
     glob = (defined?($PokemonGlobal) && $PokemonGlobal) ? $PokemonGlobal : nil
     return [DIVING_FIELD, 1] if glob && glob.respond_to?(:diving) && glob.diving && DIVING_FIELD
@@ -428,6 +430,13 @@ module FieldEffects
     env_field = (env) ? ENVIRONMENT_FIELDS[env] : nil
     return [env_field, 1] if env_field && self.exists?(env_field)
     return [NONE, 1]
+  end
+
+  # After dark? (MAP_NIGHT_FIELDS)
+  def self.night?
+    return defined?(PBDayNight) && PBDayNight.isNight? ? true : false
+  rescue StandardError
+    return false
   end
 
   # TRAINER_FIELDS entry for the battle's first opponent ([type, version] first).

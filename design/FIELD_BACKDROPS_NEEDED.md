@@ -17,6 +17,7 @@ changes the current art does not show yet, plus transition colours for the new t
 
 | Field ID | In-game name | Stage | Backdrop key | Status / what the art should show |
 |---|---|---|---|---|
+| STARLIGHT | Starlight Arena | 1 | `field_starlight` | **NEW field (2026-12-09; no art yet, the bridge shows the map's own room until there is).** *A bare summit above the cloud deck on a clear night.* Dark stone underfoot, the cloud tops far below, the whole sky overhead: a dense starfield, the band of the galaxy, one bright moon. Cold blue-violet light with warm pinpoints. A slow twinkle layer and an occasional shooting star would suit it (Swift, Meteor Mash and Draco Meteor are its x2 moves). When weather is up the field's boosts stop: a cloud layer drawn across the stars for that would say it without a message. Transition colour to NEW_MOON: the stars going out, to black. |
 | WILDFIRE | Wildfire | 1 | `field_wildfire` | **NEW field.** Art exists. A forest or meadow fully alight. The fire is a resource that Fire types ride and feed (fuel counter), not a disaster scene. |
 | WILDFIRE | Wildfire | 2 "Embers" | `field_wildfire_embers` | **NEW stage.** Art exists. A burned-down glow: smouldering ground, drifting sparks, the first green shoots. It leads on to MEADOW, so the shoots matter. |
 | MEADOW | Meadow | 1 | `field_meadow` | **NEW field.** Art exists. Open grass and wildflowers. It is the default for most routes, so it must look good and not bland: wind in the grass, wildflowers, pollen. |

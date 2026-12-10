@@ -3,7 +3,8 @@
 # design/FIELD_DEFAULTS.yaml: the interim per-map default fields
 # (FieldEffects::MAP_DEFAULT_FIELDS / MAP_DEFAULT_WILD_FIELDS), the per-map
 # pools of open borrowing fields such as the Bleed (MAP_BORROW_POOLS, from a
-# map's `borrow:` list) and the trainer exceptions (TRAINER_FIELDS). mapgen's
+# map's `borrow:` list), the fields maps take after dark (MAP_NIGHT_FIELDS, from
+# `night:`) and the trainer exceptions (TRAINER_FIELDS). mapgen's
 # MAP_FIELDS still win where present.
 #
 #   ruby tools/field_defaults_to_rb.rb [--check]
@@ -38,12 +39,17 @@ out << "module FieldEffects"
 out << "  MAP_DEFAULT_FIELDS.merge!({"
 wild = []
 pools = []
+nights = []
 data["maps"].sort_by { |k, _| k.to_i }.each do |id, m|
   check.call(m["field"], "map #{id}")
   out << format("    %d => %s,   # %s", id.to_i, entry(m["field"], m["stage"]), m["name"].to_s.gsub(/[^\x20-\x7E]/, "?"))
   if m["wild"]
     check.call(m["wild"], "map #{id} wild")
     wild << format("    %d => %s,   # %s", id.to_i, entry(m["wild"], m["wild_stage"]), m["name"].to_s.gsub(/[^\x20-\x7E]/, "?"))
+  end
+  if m["night"]
+    check.call(m["night"], "map #{id} night")
+    nights << format("    %d => %s,   # %s", id.to_i, entry(m["night"], m["night_stage"]), m["name"].to_s.gsub(/[^\x20-\x7E]/, "?"))
   end
   if m["borrow"]
     list = Array(m["borrow"])
@@ -59,6 +65,9 @@ out.concat(wild)
 out << "  })"
 out << "  MAP_BORROW_POOLS.merge!({"
 out.concat(pools)
+out << "  })"
+out << "  MAP_NIGHT_FIELDS.merge!({"
+out.concat(nights)
 out << "  })"
 out << "  TRAINER_FIELDS.merge!({"
 Array(data.dig("exceptions", "trainers")).each do |t|
@@ -84,4 +93,4 @@ if ARGV.include?("--check")
   exit(same ? 0 : 1)
 end
 File.write(DEST, text, encoding: "UTF-8")
-puts "wrote #{DEST} (#{data["maps"].size} maps, #{wild.size} wild overrides, #{pools.size} borrow pools)"
+puts "wrote #{DEST} (#{data["maps"].size} maps, #{wild.size} wild overrides, #{pools.size} borrow pools, #{nights.size} night fields)"

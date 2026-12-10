@@ -8,6 +8,8 @@
 # Field IDs are FieldEffects IDs (design/FIELDS.md). NONE = deliberately no field.
 # stage: starting stage (1 if omitted). wild: field for wild battles on this map if it
 # differs from field (surfing / fishing / diving still apply on top, see below).
+# night: the map's field after dark (PBDayNight.isNight?), for trainer and wild battles alike
+# (FieldEffects::MAP_NIGHT_FIELDS; read by the field plugin only). The summits fight under the stars.
 # borrow: optional list of field IDs. An open borrowing field (the Bleed) on this map
 # borrows only from these (FieldEffects::MAP_BORROW_POOLS; read by the field plugin only).
 
@@ -130,7 +132,8 @@ name_rules:   # regex on the map name (case-insensitive) -> field; by_kingdom ov
 # Battles that ignore the map default.
 exceptions:
   trainers:   # FieldEffects::TRAINER_FIELDS - matched on the first opponent
-    - {trainer: RIVAL_KESTREL, versions: [10, 11, 12, 110, 111, 112, 210, 211, 212], field: NONE, why: "K1 at Ferrow's Landing is the tutorial battle: learn the basics before fields (all difficulty variants)"}
+    - {trainer: RIVAL_JUNO, versions: [0, 100, 200], field: NONE, why: "J0 in Larch's Sanctuary: friendly Lv 5 first battle vs Juno's Bounsweet (\"Sweetpea\")"}
+    - {trainer: RIVAL_KESTREL, versions: [10, 11, 12, 110, 111, 112, 210, 211, 212], field: NONE, why: "K1 at Ferrow's Landing: Novae-1 style Lv 20 6v6 early skill check, no field (all difficulty variants)"}
     # --- trainer workstream (design/TRAINER_FIELD_PLAYBOOK.md): important battles whose team is built for one field.
     # versions list every difficulty variant (v, v+100, v+200). setBattleRule("field", X) in an event still wins.
     - {trainer: RIVAL_JUNO, versions: [10, 11, 12, 110, 111, 112, 210, 211, 212], field: MEADOW, why: "J1: spar on Saltmere's promenade green; Juno's Grassy Terrain tends the Meadow into a Flower Garden"}
@@ -142,7 +145,7 @@ exceptions:
     - {trainer: RIVAL_KESTREL, versions: [50, 51, 52, 150, 151, 152, 250, 251, 252], field: STORMFRONT, why: "K5 on Skyreach's decks"}
     - {trainer: RIVAL_KESTREL, versions: [60, 61, 62, 160, 161, 162, 260, 261, 262], field: HOLLOW_CATHEDRAL, why: "K6 in the Hollow Cathedral (the event may flicker it to BLEED)"}
     - {trainer: RIVAL_KESTREL, versions: [70, 71, 72, 170, 171, 172, 270, 271, 272], field: FAIRY_TALE, why: "K7 in Gloaming: the knight and the dragon"}
-    - {trainer: RIVAL_JUNO, versions: [40, 41, 42, 140, 141, 142, 240, 241, 242], field: PRISM_ARENA, why: "J4, Festival R16: story/08_ACT_V has the bracket on the cycling Prism Arena"}
+    - {trainer: RIVAL_JUNO, versions: [40, 41, 42, 140, 141, 142, 240, 241, 242], field: PRISM_ARENA, why: "J4, Festival R16: story/08_ACT_V has the bracket on the Prism Arena"}
     - {trainer: RIVAL_KESTREL, versions: [80, 81, 82, 180, 181, 182, 280, 281, 282], field: PRISM_ARENA, why: "K8, Festival semifinal"}
     - {trainer: RIVAL_KESTREL, versions: [90, 91, 92, 190, 191, 192, 290, 291, 292], field: PRISM_ARENA, why: "K9 (Fallen), Festival semifinal"}
     - {trainer: LEADER_MARISOL, versions: [90, 190, 290], field: PRISM_ARENA, why: "Festival bracket draw (version = ace level)"}
@@ -562,7 +565,7 @@ maps:
   723: {name: "Ebbmouth Sea Grotto", kind: dungeon, field: CAVE, battles: [], encounters: [Cave, Water], source: spec, why: "world spec"}
   724: {name: "Cloudstair - Lower", kind: dungeon, field: MOUNTAIN, battles: [], encounters: [Land], source: spec, why: "world spec"}
   725: {name: "Cloudstair - Inner", kind: dungeon, field: MOUNTAIN, battles: [], encounters: [Cave], source: spec, why: "world spec"}
-  726: {name: "Cloudstair - Summit", kind: dungeon, field: MOUNTAIN, battles: [], encounters: [Land], source: spec, why: "world spec"}
+  726: {name: "Cloudstair - Summit", kind: dungeon, field: MOUNTAIN, night: STARLIGHT, battles: [], encounters: [Land], source: hand, why: "world spec; at night the summit is above the weather, under the Starlight Arena"}
   728: {name: "Stillwater", kind: bleed_zone, field: BLEED, battles: [], encounters: [Land], source: spec, why: "world spec"}
   730: {name: "Anchorhold", kind: town, field: SNOWY_MOUNTAIN, source: borderland, why: "blend of Isenmar/Zenith"}
   731: {name: "Anchorhold Pokémon Center", kind: interior, field: NONE, source: name, why: "name: \"Pokémon Center\""}
@@ -573,7 +576,7 @@ maps:
   743: {name: "Antumbra Threshold", kind: dungeon, field: INVERSE, battles: [], encounters: [Land], source: spec, why: "world spec"}
   744: {name: "Stormwatch Spire 1F", kind: dungeon, field: STORMFRONT, battles: [], encounters: [Cave], source: spec, why: "world spec"}
   745: {name: "Stormwatch Spire 2F", kind: dungeon, field: STORMFRONT, battles: [], encounters: [Cave], source: spec, why: "world spec"}
-  746: {name: "Stormwatch Spire Roof", kind: dungeon, field: STORMFRONT, battles: [], encounters: [Land], source: spec, why: "world spec"}
+  746: {name: "Stormwatch Spire Roof", kind: dungeon, field: STORMFRONT, night: STARLIGHT, battles: [], encounters: [Land], source: hand, why: "world spec; on a night with no storm the watchers' roof is the Starlight Arena (a storm overhead hides the stars anyway)"}
   748: {name: "The Shattered Sky", kind: bleed_zone, field: BLEED, battles: [], encounters: [Land], source: spec, why: "world spec"}
   750: {name: "Verdigris", kind: town, field: SILKWOOD, source: borderland, why: "blend of Zenith/Elowen"}
   751: {name: "Verdigris Pokémon Center", kind: interior, field: NONE, source: name, why: "name: \"Pokémon Center\""}
@@ -636,7 +639,7 @@ maps:
   880: {name: "The Pilgrim Pass", kind: route, field: MOUNTAIN, battles: [], encounters: [Land], source: spec, why: "world spec"}
   884: {name: "Sovereign's Ascent 1F", kind: dungeon, field: CAVE, battles: [], encounters: [Cave], source: spec, why: "world spec"}
   885: {name: "Sovereign's Ascent 2F", kind: dungeon, field: CAVE, battles: [], encounters: [Cave], source: spec, why: "world spec"}
-  886: {name: "Sovereign's Ascent Summit", kind: dungeon, field: MOUNTAIN, battles: [], encounters: [Land], source: spec, why: "world spec"}
+  886: {name: "Sovereign's Ascent Summit", kind: dungeon, field: MOUNTAIN, night: STARLIGHT, battles: [], encounters: [Land], source: hand, why: "world spec; at night the summit is above the weather, under the Starlight Arena"}
   888: {name: "The Glassfall Scar", kind: bleed_zone, field: BLEED, battles: [], encounters: [Land], source: spec, why: "world spec"}
   890: {name: "Pilgrim's Rest", kind: town, field: MOUNTAIN, source: borderland, why: "blend of Ashkaar/Crownhaven"}
   891: {name: "Pilgrim's Rest Pokémon Center", kind: interior, field: NONE, source: name, why: "name: \"Pokémon Center\""}
@@ -655,7 +658,7 @@ maps:
   926: {name: "The Glass Dunes", kind: dungeon, field: DESERT, borrow: [VOLCANIC, ASHEN_WASTE, FROZEN_LAKE, SNOWY_MOUNTAIN, DESERT, WATER_SURFACE, GLASS_DUNES], source: hand, why: "story/14 Part B: dunes until Kyogre's flood-sea comes in (WATER_SURFACE over the dunes) and Reshiram's fire glasses it (GLASS_DUNES); a beam clash on the glass tears it into the Bleed, which echoes the war's fields"}
   927: {name: "Cinder Cape Warfort", kind: town, field: VOLCANIC, source: spec, why: "world spec"}
   928: {name: "Ashkaar Siege Camp - Command Pavilion", kind: interior, field: NONE, source: spec, why: "world spec"}
-  929: {name: "The Observers' Mesa", kind: dungeon, field: DESERT, battles: [trainer], source: spec, why: "world spec"}
+  929: {name: "The Observers' Mesa", kind: dungeon, field: DESERT, night: STARLIGHT, battles: [trainer], source: hand, why: "world spec; the observers' mesa after dark: the Starlight Arena"}
   930: {name: "The Bone-Carters' Camp", kind: town, field: DESERT, battles: [trainer], source: spec, why: "world spec"}
   959: {name: "Skyport Customs", kind: interior, field: NONE, source: hand, why: "customs hall"}
   960: {name: "The Ledger Hall", kind: interior, field: BLEED, source: spec, why: "world spec"}

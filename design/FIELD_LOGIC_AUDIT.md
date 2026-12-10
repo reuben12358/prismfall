@@ -359,6 +359,22 @@ conduct and cools. So the field has two stages:
 | -> Abyss: Dark Void or 3 deepening moves; back with 2 light moves | keep | Nyx's play |
 | -> Lamplight: 3 light moves; back with 3 Dark attacks | keep | the player's answer to Nyx; her snuffing |
 
+### Starlight Arena (added 2026-12-09, after Reborn's)
+| Rule / transition | Verdict | Reason |
+|---|---|---|
+| Psychic x1.5, Dark x1.5, Fairy x1.3 | keep | stargazers, creatures of the night, starlight itself |
+| Stars and space x2 (Swift, Meteor Mash, Draco Meteor, Spacial Rend...); Doom Desire x2 | keep | the moves that pull stars down |
+| Light x1.5, moonlight x1.5; Solar Beam and Solar Blade also Fairy | keep | light carries on a clear night; starlight gathered in place of sunlight |
+| A named move takes its own boost, not its type's as well | keep | Reborn stacks them (Hyperspace Fury would be x3); one boost a move reads cleanly |
+| Any weather switches the damage boosts off | keep | clouds hide the stars (Reborn's rule); the field says so when it happens |
+| Wish 3/4, Moonlight 3/4 (clear sky), Lunar Blessing 1/2; Healing Wish / Lunar Dance +1 Atk, +1 Sp. Atk to the one who comes in | keep | wishing on a star; a full moon |
+| Cosmic Power +2/+2; Flash one stage more; Geomancy in one turn (clear sky) | keep | the whole sky to draw on |
+| Rooms 3 turns longer; Aurora Veil with no hail | keep | the turning sky; an aurora needs only a clear night |
+| Marvel Scale active; Illuminate +1 Sp. Atk; Victory Star x1.5; Shadow Shield -25% from super-effective hits | keep | moonlit scales; a light among lights; the star and the shadow of the moon |
+| Magical Seed: +1 Sp. Atk and a Wish | keep | Reborn's seed |
+| -> New Moon: Black Hole Eclipse, or Dark Void (even failed) | keep | the light is swallowed; Reborn destroys the field outright, we leave a full field behind |
+| Night only on its four maps | new | stars at noon would read wrong; by day the summits keep Mountain, Stormfront and Desert |
+
 ### Fairy Tale
 | Rule / transition | Verdict | Reason |
 |---|---|---|

@@ -46,6 +46,13 @@ Added 2026-12-09 night, the Prism Arena rework (`gemini_recommends/2026-12-09_cl
 - [ ] **(Gemini)** A ring HUD from `FieldEffects.prism_ring(battle)`, and a flare and an ascension animation. Valen's crystal line now fires at each ascension: too often?
 - [ ] Tuning pass on the new rules: Valen's lead order, the bracket draws, Kestrel K8 and K9, the Ruin Route's last gauntlet.
 
+Added 2026-12-09 night, more fields (Reuben: take them from Reborn, Rejuvenation and Desolation):
+
+- [x] **Starlight Arena** (`:STARLIGHT`, `141_Field_Starlight.rb`, after Reborn's): the summits at night (726, 746, 886, 929 through the new `night:` key in `design/FIELD_DEFAULTS.yaml`). `run_starlight.rb` 31 of 31; a battle on it runs in the engine on the bridge's fallback room.
+- [ ] **(Gemini)** Its backdrop `field_starlight` and a bridge profile (brief in `design/FIELD_BACKDROPS_NEEDED.md`); a cloud layer over the stars while weather is up would show the rule.
+- [ ] Next from the same list, in this order unless Reuben reorders: Chess Board (Accord Palace), Deep Earth (Nadir's depths), Back Alley and City (Lumen Lowlight, Lower Crownhaven), Glitch (Meridian Black Site), Mirror Arena (Palace of Glass).
+- [x] `011_FieldEffects_MapDefaults.rb` is generated: Juno's J0 no-field entries had been typed into it by hand and a regeneration would have dropped them. They are in `design/FIELD_DEFAULTS.yaml` now (`exceptions.trainers`).
+
 ---
 
 ## 1. Maps

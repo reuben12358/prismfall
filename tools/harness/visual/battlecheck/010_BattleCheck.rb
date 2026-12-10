@@ -209,6 +209,13 @@ if ENV["DEMO_PLAN"].to_s.start_with?("battlecheck")
         TrainerBattle.start(:CHAMPION_VALEN, "Valen", 0)
       end
 
+      # the Starlight Arena (2026-12-09): a field with no art or bridge profile yet, so this is also the check that the
+      # bridge's fallback room carries a battle on it.
+      bc("starlight", bc_team(60), 10) do
+        setBattleRule("canLose"); setBattleRule("field", :STARLIGHT)
+        WildBattle.start(:CLEFABLE, 60)
+      end
+
       # ----- the player's own actions
       three = lambda { |lv| [mon(:GARCHOMP, lv, [:EARTHQUAKE, :DRAGONCLAW]), mon(:TOGEKISS, lv, [:AIRSLASH]), mon(:MILOTIC, lv, [:SURF])] }
       bcp("p_catch", three.call(50), [[:ball, :ULTRABALL]] * 5, 4) { setBattleRule("canLose"); WildBattle.start(:CATERPIE, 3) }
