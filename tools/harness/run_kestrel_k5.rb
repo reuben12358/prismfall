@@ -52,21 +52,22 @@ assert_eq("Festival Grand Final player cap is 95", Prismfall::Festival::RULESETS
 # 3. Verify LIFEORB exclusivity in Core
 assert_eq("Core Mega fallback is NOT LIFEORB", Prismfall::MEGA_STONE_FALLBACK_ITEM, :EXPERTBELT)
 
-# 4. Verify Kestrel Act 5 Secret Dual-Timeline Gauntlet config & eligibility (Normal + Ruin)
+# 4. Verify Kestrel Act 5 Pre-Festival Secret Dual-Timeline Gauntlet config & eligibility (Normal + Ruin)
 k5 = Prismfall::KestrelMemoryGauntlet
 assert_eq("K5 Phase 1 has 6 Mega-capable species", k5::PHASE1_ROSTER.map { |s| s[:species] }, [:ABSOL, :SCIZOR, :SALAMENCE, :ALAKAZAM, :MAWILE, :GALLADE])
-assert_eq("K5 Phase 1 Act 5 levels >= 92", k5::PHASE1_ROSTER.all? { |s| s[:level] >= 92 }, true)
+assert_eq("K5 Phase 1 ALL 6 mons are Lv 100", k5::PHASE1_ROSTER.map { |s| s[:level] }, [100, 100, 100, 100, 100, 100])
 assert_eq("K5 Phase 1 #5 holds Z-Crystal (Fairium Z)", k5::PHASE1_ROSTER[4][:item], :FAIRIUMZ)
 assert_eq("K5 Phase 1 #6 Ace holds Mega Stone (Galladite)", k5::PHASE1_ROSTER[5][:item], :GALLADITE)
 assert_eq("K5 Phase 2 is 6v6 SINGLES", k5::PHASE2_SIZE, "single")
 assert_eq("K5 Phase 2 has same 6 species", k5::PHASE2_ROSTER.map { |s| s[:species] }, k5::PHASE1_ROSTER.map { |s| s[:species] })
-assert_eq("K5 Phase 2 Act 5 levels 94-97", k5::PHASE2_ROSTER.map { |s| s[:level] }, [94, 94, 95, 95, 96, 97])
+assert_eq("K5 Phase 2 ALL 6 mons are Lv 100", k5::PHASE2_ROSTER.map { |s| s[:level] }, [100, 100, 100, 100, 100, 100])
 assert_eq("K5 Phase 2 all 6 hold Z-Crystals", k5::PHASE2_ROSTER.all? { |s| s[:item].to_s.end_with?("Z") }, true)
 assert_eq("K5 Phase 2 all 6 have entry stat boosts", k5::PHASE2_ROSTER.all? { |s| s[:boosts].is_a?(Hash) && !s[:boosts].empty? }, true)
 assert_eq("K5 Phase 2 ONLY Ace #6 has Rift Shield", k5::PHASE2_ROSTER.map { |s| !!s[:ace_shield] }, [false, false, false, false, false, true])
 
 $PokemonGlobal = PokemonGlobalMetadata.new
 $game_switches = Array.new(500, false)
+$game_variables = Array.new(300, 0)
 FakeMon = Struct.new(:name) { def egg?; false; end }
 p6 = Array.new(6) { |i| FakeMon.new("P#{i}") }
 k6 = Array.new(6) { |i| FakeMon.new("K#{i}") }
@@ -75,8 +76,36 @@ assert_eq("K1 6v6 captured cleanly", k5.capture_k1_snapshot!(p6, k6), true)
 assert_eq("Act 5 Normal ineligible before K1 win flag", k5.eligible_for_secret_fight?(route: :normal), false)
 assert_eq("Act 5 Ruin ineligible before K1 win flag", k5.eligible_for_secret_fight?(route: :ruin), false)
 assert_eq("K1 6v6 win sets SW_K1_WON_6V6", k5.mark_k1_victory_6v6!, true)
-assert_eq("Act 5 Normal eligible after K1 6v6 win", k5.eligible_for_secret_fight?(route: :normal), true)
+$game_variables[141] = 1  # Day 0 Pre-Festival registration complete, BEFORE Day 1 Opening Ceremony
+assert_eq("Pre-Festival festival_started? is false", k5.festival_started?, false)
+assert_eq("Act 5 Normal eligible BEFORE Festival starts", k5.eligible_for_secret_fight?(route: :normal), true)
 assert_eq("Act 5 Ruin eligible after K1 6v6 win", k5.eligible_for_secret_fight?(route: :ruin), true)
+
+# Festival-start hard lockout checks (Normal Route locks once Festival Day 1 starts!)
+$game_switches[156] = true
+assert_eq("Festival S156 locks Normal Route spar", k5.eligible_for_secret_fight?(route: :normal), false)
+assert_eq("Ruin Route unaffected by S156 (Festival cancelled on Ruin)", k5.eligible_for_secret_fight?(route: :ruin), true)
+$game_switches[156] = false
+$game_variables[141] = 2
+assert_eq("Festival V141>=2 locks Normal Route spar", k5.eligible_for_secret_fight?(route: :normal), false)
+$game_variables[141] = 1
+$game_variables[103] = 1
+assert_eq("Festival V103>=1 locks Normal Route spar", k5.eligible_for_secret_fight?(route: :normal), false)
+$game_variables[103] = 0
+module Prismfall
+  module Festival
+    @started_stub = false
+    def self.started?; @started_stub; end
+    def self.started_stub=(v); @started_stub = v; end
+    def self.day; 1; end # Mirrors real 015_Festival_Draw.rb returning 1 before start!
+  end
+end
+assert_eq("Pre-Festival Normal stays eligible when Festival.day==1 & started?==false", k5.eligible_for_secret_fight?(route: :normal), true)
+Prismfall::Festival.started_stub = true
+assert_eq("Festival.started?==true locks Normal Route spar", k5.eligible_for_secret_fight?(route: :normal), false)
+assert_eq("Ruin Route unaffected by Festival.started?", k5.eligible_for_secret_fight?(route: :ruin), true)
+Prismfall::Festival.started_stub = false
+assert_eq("Pre-Festival Normal re-verified eligible before Festival", k5.eligible_for_secret_fight?(route: :normal), true)
 
 # 5. Verify END_GOLDEN_DAWN + zero-bullet GO_INTO_THE_LINE + Dynamic Titles + Panoramas
 assert_eq("END_GOLDEN_DAWN registered", Prismfall::Narrative::ENDINGS.key?(:END_GOLDEN_DAWN), true)

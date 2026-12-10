@@ -132,6 +132,54 @@ def apply():
             }],
         },
         {
+            'name': 'Ch20: Kestrel (Pre-Festival Secret Spar)',
+            'pages': [
+                {
+                    'graphic': {'sprite': 'KESTREL', 'dir': 'down'},
+                    'trigger': 'action',
+                    'move': 'fixed',
+                    'commands': [
+                        {'script': (
+                            'kmg = defined?(Prismfall::KestrelMemoryGauntlet) ? Prismfall::KestrelMemoryGauntlet : nil\n'
+                            'if $game_switches[482]\n'
+                            '  pbMessage(_INTL("\\\\pf[KESTREL,happy,,Kestrel Vane]Kestrel: Put that Life Orb to work in the bracket. Don\'t make me regret handing it over."))\n'
+                            'elsif kmg && kmg.festival_started?\n'
+                            '  pbMessage(_INTL("\\\\pf[KESTREL,neutral,,Kestrel Vane]Kestrel: The Festival\'s already underway and the bracket\'s sealed. That spar had to happen before opening bell—see you on the Ring."))\n'
+                            'elsif kmg && kmg.eligible_for_secret_fight?(route: :normal)\n'
+                            '  pbMessage(_INTL("\\\\pf[KESTREL,neutral,,Kestrel Vane]Kestrel: Opening bell\'s tomorrow, and Voss already sealed the draw. Before the crowds fill the Ring... fight me for real."))\n'
+                            '  pbMessage(_INTL("\\\\pf[KESTREL,angry,,Kestrel Vane]Kestrel: No refs. All six at Level 100. Once the Festival opens, this chance is gone—beat me now, and my mother\'s Life Orb is yours for the bracket."))\n'
+                            '  if pbConfirmMessage(_INTL("Challenge Kestrel\'s Lv. 100 Dual-Timeline Gauntlet now? (Locks once Festival Day 1 starts!)"))\n'
+                            '    kmg.run(route: :normal)\n'
+                            '  else\n'
+                            '    pbMessage(_INTL("\\\\pf[KESTREL,neutral,,Kestrel Vane]Kestrel: Catch me here before you talk to the Opening Ceremony Herald. After opening bell, we\'re bound by the draw."))\n'
+                            '  end\n'
+                            'else\n'
+                            '  pbMessage(_INTL("\\\\pf[KESTREL,neutral,,Kestrel Vane]Kestrel: Opening bell\'s tomorrow. Don\'t drop out before we meet in the semifinals."))\n'
+                            'end'
+                        )},
+                    ],
+                },
+                {
+                    'cond': {'switch': 156},
+                    'graphic': {'sprite': 'KESTREL', 'dir': 'down'},
+                    'trigger': 'action',
+                    'move': 'fixed',
+                    'commands': [
+                        '\\pf[KESTREL,neutral,,Kestrel Vane]Kestrel: The Festival\'s already underway and the bracket\'s sealed. That spar had to happen before opening bell—see you on the Ring.',
+                    ],
+                },
+                {
+                    'cond': {'switch': 482},
+                    'graphic': {'sprite': 'KESTREL', 'dir': 'down'},
+                    'trigger': 'action',
+                    'move': 'fixed',
+                    'commands': [
+                        '\\pf[KESTREL,happy,,Kestrel Vane]Kestrel: Put that Life Orb to work in the bracket. Don\'t make me regret handing it over.',
+                    ],
+                },
+            ],
+        },
+        {
             'name': 'Ch20: Dorian (Night of Masques - The Gilded King)',
             'pages': [{
                 'graphic': {'sprite': 'DORIAN', 'dir': 'down'},
@@ -234,7 +282,7 @@ def apply():
                 'move': 'fixed',
                 'commands': [
                     '\\pf[KESTREL,neutral,,Kestrel Vane]Kestrel: Day Six. Semifinal. Everything from Ferrow\'s Landing to the Archive led right here — show me everything!',
-                    {'if': '(defined?(Prismfall::KestrelMemoryGauntlet) && Prismfall::KestrelMemoryGauntlet.eligible_for_secret_fight?(route: :normal) ? Prismfall::KestrelMemoryGauntlet.run(route: :normal) : Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 8, field: :PRISM_ARENA))',
+                    {'if': 'Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 8, field: :PRISM_ARENA)',
                      'then': [
                          '\\pf[KESTREL,happy,,Kestrel Vane]Kestrel: ...You beat me fair. Take Morwen\'s letter — and win tomorrow for both of us.',
                          {'script': '$game_variables[141] = 14 if $game_variables[141] < 14'},

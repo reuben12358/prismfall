@@ -1,34 +1,44 @@
 #===============================================================================
-# Prismfall Bosses - 117 Kestrel Act 5 Secret Dual-Timeline Gauntlet
+# Prismfall Bosses - 117 Kestrel Act 5 Pre-Festival Secret Dual-Timeline Gauntlet
 # ("The Blades That Remember" — Kakashi vs. Obito Easter Egg · Normal & Ruin)
 #-------------------------------------------------------------------------------
-# Unlocks in ACT 5 (Chapter 20) on BOTH routes:
-#   - Normal Route: Ch20 Day 6 Festival Semifinal (Map 499, replaces K8)
-#   - Ruin Route:   Ch20 Siege of the Eighteen Gates (Map 482, replaces RG6 Bout 4)
+# Unlocks in ACT 5 (Chapter 20) BEFORE the Festival / Final Crown:
+#   - Normal Route: Pre-Festival Crownhaven (Map 483 Basilica Close, BEFORE Day 1
+#     Opening Ceremony S156 / V141 >= 2; HARD-LOCKED once the Festival starts so
+#     players who beat him earn the exclusive LIFEORB for the Festival bracket!)
+#   - Ruin Route:   Ch20 Siege of the Eighteen Gates (Map 482, RG6 Bout 4/4 —
+#     before RG7 Final Crown; Festival is cancelled on Ruin Route!)
+#
+# Power Tuning: ALL of Kestrel's Present Pokémon (Phase 1 & Phase 2) are Lv 100
+# against the player's Act 5 pre-Festival / Festival Cap of Lv 90-95!
 #
 # Eligibility:
 #   1. Player entered & won K1 with a full team of 6 vs. Kestrel's full team of 6
 #      (both 6-mon parties serialized into $PokemonGlobal.pf_kestrel_k1_snapshot).
 #   2. Player stayed undefeated across prior Kestrel bouts (K1..K7).
-#   3. Normal Route only: maxed Kestrel Bond (>= 6). (Ruin Route triggers even if
-#      Act IV-V Ruin choices broke his Bond — sharpening the tragic contrast!)
+#   3. Normal Route only:
+#      - Maxed Kestrel Bond (>= 6).
+#      - BEFORE the Festival starts (!festival_started?: !S156 && V141 < 2 && V103 < 1).
+#        Hard-locked once Festival Day 1 begins!
+#      (Ruin Route triggers even if Act IV-V Ruin choices broke his Bond.)
 #
-# Phase 1: 5-Stage Seamless Present Doubles (Lv 92-95, 1 Rift Shield each w/
+# Phase 1: 5-Stage Seamless Present Doubles (Lv 100, 1 Rift Shield each w/
 #          target prism-shatter VFX) <-> Past K1 3v3 Singles Flashback Gauntlet:
 #          - Zero "You defeated Lone Blade Kestrel!" spam between split stages.
 #          - Zero trainer intro / Poké Ball throw loops across split stages.
-#          - Dramatic widescreen post-defeat dialogue after every stage.
+#          - Dramatic on-platform post-defeat dialogue after every stage.
 #          - Animated Kakashi-vs-Obito Memory Fracture / Timeline Snap cuts.
 # Mid-Gauntlet: Rejuvenation-style Full-Screen Gauntlet Shatter CG (dialogue on
 #          screen over art, ZERO portrait, ZERO black cut, ZERO narration —
 #          animated 6-Orb Mega-Resonance surge directly into Overdrive!).
-# Phase 2: 6v6 SINGLES All-Mega + 6 Z-Moves Climax (Lv 94-97):
+# Phase 2: 6v6 SINGLES All-Mega + 6 Z-Moves Climax (ALL Lv 100):
 #          - Each Pokémon emerges in base form from Kestrel's Poké Ball and
 #            IMMEDIATELY triggers a Special Overdrive Action: full live EBDX
 #            Mega Evolution transformation + tailored Stat Boost(s)!
 #          - Only Ace #6 Mega Gallade carries a final Rift Shield (+ last-stand surge).
 # Post-Battle: Pure spoken scene (zero narration) -> awards the SOLE LIFEORB
-#          in Prismfall and sets SW_KESTREL_MEMORY_CLEAR (482) for END_GOLDEN_DAWN!
+#          in Prismfall (usable throughout the Festival!) and sets
+#          SW_KESTREL_MEMORY_CLEAR (482) for END_GOLDEN_DAWN!
 #===============================================================================
 class PokemonGlobalMetadata
   attr_accessor :pf_kestrel_k1_snapshot
@@ -39,49 +49,54 @@ module Prismfall
   module KestrelMemoryGauntlet
     SW_K1_WON_6V6            = 481
     SW_KESTREL_MEMORY_CLEAR  = 482   # Best-Ending prereq (END_GOLDEN_DAWN) + sole Life Orb
+    SW_FESTIVAL_STARTED      = 156   # S156 CH20_CEREMONY_DONE (locks Normal Route spar!)
+    VAR_CH20_STEP            = 141   # V141 >= 2 => Day 1 Opening Ceremony started
+    VAR_FESTIVAL_DAY         = 103   # V103 >= 1 => Festival Day 1+
 
     PHASE1_SHIELD_BOSS_ID    = :KESTREL_K5_SHIELD_1BAR
     PHASE2_ACE_BOSS_ID       = :KESTREL_K5_OVERDRIVE_ACE
     PHASE2_SIZE              = "single"
 
-    # Act 5 (Cap 95) Phase 1 Present Roster (Lv 92-95, 252/252 EVs, 1 Rift Shield each).
+    # Act 5 Pre-Festival Superboss (ALL Lv 100 vs. Player Cap 90-95!):
+    # Phase 1 Present Roster (252/252 EVs, 1 Rift Shield each).
     # All 6 species have canonical Mega Evolutions; zero overlap with Kaito/Magnus/Marchetti/Bastian.
     PHASE1_ROSTER = [
-      { species: :ABSOL,     level: 92, item: :SCOPELENS,    evs: { ATTACK: 252, SPEED: 252, HP: 4 },
+      { species: :ABSOL,     level: 100, item: :SCOPELENS,    evs: { ATTACK: 252, SPEED: 252, HP: 4 },
         moves: [:NIGHTSLASH, :PSYCHOCUT, :PLAYROUGH, :SUCKERPUNCH] },
-      { species: :SCIZOR,    level: 92, item: :OCCABERRY,    evs: { HP: 252, ATTACK: 252, DEFENSE: 4 },
+      { species: :SCIZOR,    level: 100, item: :OCCABERRY,    evs: { HP: 252, ATTACK: 252, DEFENSE: 4 },
         moves: [:BULLETPUNCH, :XSCISSOR, :CLOSECOMBAT, :KNOCKOFF] },
-      { species: :SALAMENCE, level: 93, item: :YACHEBERRY,   evs: { ATTACK: 252, SPEED: 252, HP: 4 },
+      { species: :SALAMENCE, level: 100, item: :YACHEBERRY,   evs: { ATTACK: 252, SPEED: 252, HP: 4 },
         moves: [:DRAGONCLAW, :DUALWINGBEAT, :EARTHQUAKE, :ROCKSLIDE] },
-      { species: :ALAKAZAM,  level: 93, item: :FOCUSSASH,    evs: { SPECIAL_ATTACK: 252, SPEED: 252, HP: 4 },
+      { species: :ALAKAZAM,  level: 100, item: :FOCUSSASH,    evs: { SPECIAL_ATTACK: 252, SPEED: 252, HP: 4 },
         moves: [:PSYCHIC, :DAZZLINGGLEAM, :SHADOWBALL, :ENERGYBALL] },
-      { species: :MAWILE,    level: 94, item: :FAIRIUMZ,     evs: { HP: 252, ATTACK: 252, SPECIAL_DEFENSE: 4 },
+      { species: :MAWILE,    level: 100, item: :FAIRIUMZ,     evs: { HP: 252, ATTACK: 252, SPECIAL_DEFENSE: 4 },
         moves: [:PLAYROUGH, :IRONHEAD, :SUCKERPUNCH, :FIREFANG] },
-      { species: :GALLADE,   level: 95, item: :GALLADITE,    evs: { ATTACK: 252, SPEED: 252, HP: 4 },
+      { species: :GALLADE,   level: 100, item: :GALLADITE,    evs: { ATTACK: 252, SPEED: 252, HP: 4 },
         moves: [:CLOSECOMBAT, :PSYCHOCUT, :LEAFBLADE, :NIGHTSLASH] }
     ].freeze
 
-    # Act 5 Phase 2 (6v6 SINGLES): Sent out in BASE form holding 6 distinct Z-Crystals;
-    # immediately Mega Evolves LIVE + gains its tailored Resonance Overdrive Stat Boost(s)!
+    # Act 5 Phase 2 (6v6 SINGLES, ALL Lv 100 vs. Player Cap 90-95!):
+    # Sent out in BASE form holding 6 distinct Z-Crystals; immediately Mega Evolves LIVE +
+    # gains its tailored Resonance Overdrive Stat Boost(s)!
     PHASE2_ROSTER = [
-      { species: :ABSOL,     level: 94, item: :DARKINIUMZ,   evs: { ATTACK: 252, SPEED: 252, HP: 4 },
+      { species: :ABSOL,     level: 100, item: :DARKINIUMZ,   evs: { ATTACK: 252, SPEED: 252, HP: 4 },
         moves: [:NIGHTSLASH, :PSYCHOCUT, :PLAYROUGH, :SUCKERPUNCH],
         boosts: { ATTACK: 1, SPEED: 1 },
         bark: "Kestrel: Resonance Overdrive—Absol, tear the shadows wide open!" },
-      { species: :SCIZOR,    level: 94, item: :STEELIUMZ,    evs: { HP: 252, ATTACK: 252, DEFENSE: 4 },
+      { species: :SCIZOR,    level: 100, item: :STEELIUMZ,    evs: { HP: 252, ATTACK: 252, DEFENSE: 4 },
         moves: [:BULLETPUNCH, :IRONHEAD, :XSCISSOR, :CLOSECOMBAT],
         boosts: { ATTACK: 1, DEFENSE: 1 } },
-      { species: :SALAMENCE, level: 95, item: :DRAGONIUMZ,   evs: { ATTACK: 252, SPEED: 252, HP: 4 },
+      { species: :SALAMENCE, level: 100, item: :DRAGONIUMZ,   evs: { ATTACK: 252, SPEED: 252, HP: 4 },
         moves: [:DRAGONCLAW, :DOUBLEEDGE, :EARTHQUAKE, :FIREBLAST],
         boosts: { ATTACK: 1, SPEED: 1 } },
-      { species: :ALAKAZAM,  level: 95, item: :PSYCHIUMZ,    evs: { SPECIAL_ATTACK: 252, SPEED: 252, HP: 4 },
+      { species: :ALAKAZAM,  level: 100, item: :PSYCHIUMZ,    evs: { SPECIAL_ATTACK: 252, SPEED: 252, HP: 4 },
         moves: [:PSYCHIC, :DAZZLINGGLEAM, :FOCUSBLAST, :SHADOWBALL],
         boosts: { SPECIAL_ATTACK: 1, SPEED: 1 } },
-      { species: :MAWILE,    level: 96, item: :FAIRIUMZ,     evs: { HP: 252, ATTACK: 252, SPECIAL_DEFENSE: 4 },
+      { species: :MAWILE,    level: 100, item: :FAIRIUMZ,     evs: { HP: 252, ATTACK: 252, SPECIAL_DEFENSE: 4 },
         moves: [:PLAYROUGH, :IRONHEAD, :SUCKERPUNCH, :FIREFANG],
         boosts: { DEFENSE: 1, SPECIAL_DEFENSE: 1 },
         bark: "Kestrel: Don't flinch now—Mawile, lock them down!" },
-      { species: :GALLADE,   level: 97, item: :FIGHTINIUMZ,  evs: { ATTACK: 252, SPEED: 252, HP: 4 },
+      { species: :GALLADE,   level: 100, item: :FIGHTINIUMZ,  evs: { ATTACK: 252, SPEED: 252, HP: 4 },
         moves: [:CLOSECOMBAT, :PSYCHOCUT, :NIGHTSLASH, :LEAFBLADE],
         ace_shield: true,
         boosts: { ATTACK: 1, DEFENSE: 1, SPECIAL_DEFENSE: 1, SPEED: 1 },
@@ -287,8 +302,22 @@ module Prismfall
       end
     end
 
+    def self.festival_started?
+      return true if $game_switches && $game_switches[SW_FESTIVAL_STARTED]
+      return true if $game_variables && $game_variables[VAR_CH20_STEP].to_i >= 2
+      return true if $game_variables && $game_variables[VAR_FESTIVAL_DAY].to_i >= 1
+      if defined?(Prismfall::Festival) && Prismfall::Festival.respond_to?(:started?)
+        return true if Prismfall::Festival.started?
+      end
+      return false
+    end
+
     def self.eligible_for_secret_fight?(route: :normal)
       return false if !$PokemonGlobal || !$game_switches
+      return false if $game_switches[SW_KESTREL_MEMORY_CLEAR]
+      # Normal Route secret gauntlet MUST happen BEFORE the Festival starts
+      # (hard-locked once Festival Day 1 opens so winners earn Life Orb for the Festival!).
+      return false if route != :ruin && festival_started?
       snap = $PokemonGlobal.pf_kestrel_k1_snapshot
       return false if !snap || snap[:player].length != 6 || snap[:kestrel].length != 6
       return false if !$game_switches[SW_K1_WON_6V6]
@@ -296,8 +325,12 @@ module Prismfall
       # Normal Route requires maxed Kestrel Bond (>= 6); Ruin Route still triggers
       # even when Act IV-V Ruin choices shattered his bond (maximizing Act 5 contrast!).
       if route != :ruin && defined?(Prismfall::Narrative) && Prismfall.respond_to?(:state)
-        bonds = (Prismfall.state.narrative[:bonds] rescue nil)
-        return false if bonds && bonds[:KESTREL].to_i < 6
+        if defined?(Prismfall::Narrative::Bonds) && Prismfall::Narrative::Bonds.respond_to?(:get)
+          return false if Prismfall::Narrative::Bonds.get(:KESTREL).to_i < 6
+        else
+          bonds = (Prismfall.state.narrative[:bonds] rescue nil)
+          return false if bonds && bonds[:KESTREL].to_i < 6
+        end
       end
       return true
     end
@@ -564,7 +597,7 @@ module Prismfall
       @active_overdrive = false
       @overdrive_done = {}
       begin
-        # STAGE 1A: Present Double Battle (Mons #1 & #2, Lv 92, 1 Rift Shield each)
+        # STAGE 1A: Present Double Battle (Mons #1 & #2, Lv 100, 1 Rift Shield each)
         w1 = PHASE1_ROSTER[0..1].map { |s| build_pkmn(s, shield_id: PHASE1_SHIELD_BOSS_ID) }
         t1a = build_trainer("Kestrel", w1)
         return false if !run_stage(t1a, size: "double", field: present_field, can_lose: false,
@@ -580,7 +613,7 @@ module Prismfall
                   music: "Battle - Trainer", transition_mode: :seamless,
                   intermediate: true, stage_kind: :split, stage_key: :stage_1b)
 
-        # STAGE 1C: Snap Back to Present Double Battle (Mons #3 & #4, Lv 93, 1 Rift Shield each)
+        # STAGE 1C: Snap Back to Present Double Battle (Mons #3 & #4, Lv 100, 1 Rift Shield each)
         fracture_transition(to_past: false, route: @active_route)
         $player.party = present_state.map { |b| Marshal.load(b) }
         w2 = PHASE1_ROSTER[2..3].map { |s| build_pkmn(s, shield_id: PHASE1_SHIELD_BOSS_ID) }
@@ -636,7 +669,7 @@ module Prismfall
           else
             pbMessage(_INTL("\\pf[KESTREL,sad]Kestrel: My mother called this a Life Orb. Every swing burns a tenth of your pulse."))
             pbMessage(_INTL("\\pf[KESTREL,sad]Kestrel: I wore Voss's iron over it for twelve years thinking pain proved I cared."))
-            pbMessage(_INTL("\\pf[KESTREL,neutral]Kestrel: Keep it. You know how to hold fire without hating yourself for it."))
+            pbMessage(_INTL("\\pf[KESTREL,neutral]Kestrel: Keep it—carry it into the Festival bracket tomorrow. You know how to hold fire without hating yourself for it."))
             pbMessage(_INTL("\\pf[JUNO,happy]Juno: Hold still, you idiot—let me tie this ribbon over your scraped wrist."))
             pbMessage(_INTL("\\pf[KESTREL,happy]Kestrel: ...Yeah. Thanks, Juno."))
           end

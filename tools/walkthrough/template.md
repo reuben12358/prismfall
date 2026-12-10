@@ -1895,35 +1895,39 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 ---
 
-#### ★ ACT V SECRET BOSS GAUNTLET — Kestrel Dual-Timeline Gauntlet ("The Blades That Remember") ★
-*(Source: `plugins/Prismfall Bosses/117_Boss_KestrelK5Memory.rb` — triggers in **Act V Chapter 20 on BOTH routes**: replaces Day 6 Semifinal **K8** on Map 499 in the **Normal Route**, AND replaces **Gauntlet 6 Bout 4/4 "Kestrel Vane — Hero's Last Stand"** on Map 482 in the **Ruin Route**!)*
+#### ★ ACT V PRE-FESTIVAL SECRET BOSS GAUNTLET — Kestrel Dual-Timeline Gauntlet ("The Blades That Remember") ★
+*(Source: `plugins/Prismfall Bosses/117_Boss_KestrelK5Memory.rb` — triggers **BEFORE the Festival starts** in **Act V Chapter 20**: speak to Kestrel at **Upper Crownhaven Basilica Close (`Map 483`)** right beside Day 0 Festival Registration **BEFORE** triggering Day 1's Opening Ceremony on Map 499! **HARD-LOCKED once Festival Day 1 starts (`S156` / `V141 >= 2`)** so winners earn the exclusive **Life Orb** to use throughout the entire Festival! On the **Ruin Route** where the Festival is cancelled, it triggers during **Gauntlet 6 Bout 4/4 "Kestrel Vane — Hero's Last Stand"** on `Map 482` before the Final Crown!)*
 
 **Exact Unlock Prerequisites:**
 1. **Won K1 in Chapter 1 as a full 6v6 battle** (`SW_K1_WON_6V6 = 481`, saving both exact 6-Pokémon K1 teams to `$PokemonGlobal.pf_kestrel_k1_snapshot`).
 2. **Unbeaten against Kestrel across K1–K7** (`$PokemonGlobal.pf_kestrel_lost_bout == false`).
-3. **Normal Route only:** Maxed Kestrel Bond (`bond(:KESTREL) >= 6`). *(On the **Ruin Route**, it triggers regardless of Act IV–V bond drops for devastating thematic contrast!)*
+3. **Normal Route only:**
+   - Maxed Kestrel Bond (`bond(:KESTREL) >= 6`).
+   - **MUST be challenged BEFORE Festival Day 1 starts** (`!S156 && V141 < 2 && V103 < 1`). Once you speak to the Day 1 Opening Ceremony Herald on Map 499, this fight is permanently **LOCKED**! *(On the **Ruin Route**, it triggers regardless of Act IV–V bond drops.)*
+
+**Power Tuning:** **ALL of Kestrel's Present Pokémon are Level 100** against your **Act V Pre-Festival / Festival Level Cap of 90–95** — a true optional superboss that rewards winners with the game's only **Life Orb** right before entering the Festival bracket!
 
 **How the 2-Phase Act V Gauntlet Plays (Zero Return to Overworld!):**
-- **Phase 1 — 5-Stage Seamless Present Doubles ↔ Past K1 3v3 Flashback (`:PRISM_ARENA` ↔ `:MEADOW`):**
-  - **Stage 1A (Present Doubles, `:PRISM_ARENA`, 1 Rift Shield each w/ prism-shatter VFX):** **Absol Lv 92** (`@Scope Lens`) + **Scizor Lv 92** (`@Occa Berry`).
-  - **Stage 1B (Past K1 Flashback — 3v3 Singles, `:MEADOW`, `canLose`):** Seamless Memory Fracture! Swaps to 3 Pokémon from your saved Ch1 K1 party vs 3 of Young Kestrel's K1 Pokémon.
-  - **Stage 1C (Present Doubles, `:PRISM_ARENA`, 1 Rift Shield each; resumes Present HP/PP):** **Salamence Lv 93** (`@Yache Berry`) + **Alakazam Lv 93** (`@Focus Sash`).
+- **Phase 1 — 5-Stage Seamless Present Doubles (ALL Lv 100) ↔ Past K1 3v3 Flashback (`:PRISM_ARENA` ↔ `:MEADOW`):**
+  - **Stage 1A (Present Doubles, `:PRISM_ARENA`, 1 Rift Shield each w/ prism-shatter VFX):** **Absol Lv 100** (`@Scope Lens`) + **Scizor Lv 100** (`@Occa Berry`).
+  - **Stage 1B (Past K1 Flashback — 3v3 Singles, `:MEADOW`, `canLose`):** Seamless Memory Fracture! Swaps to 3 Pokémon from your saved Ch1 K1 party vs 3 of Young Kestrel's Lv 18–20 K1 Pokémon.
+  - **Stage 1C (Present Doubles, `:PRISM_ARENA`, 1 Rift Shield each; resumes Present HP/PP):** **Salamence Lv 100** (`@Yache Berry`) + **Alakazam Lv 100** (`@Focus Sash`).
   - **Stage 1D (Past K1 Flashback — 3v3 Singles, `:MEADOW`, `canLose`):** The remaining 3 saved K1 Pokémon on each side!
-  - **Stage 1E (Present Doubles, `:PRISM_ARENA`, 1 Rift Shield each):** **Mawile Lv 94** (`@Fairium Z`) + **Ace Mega Gallade Lv 95** (`@Galladite`).
+  - **Stage 1E (Present Doubles, `:PRISM_ARENA`, 1 Rift Shield each):** **Mawile Lv 100** (`@Fairium Z`) + **Ace Mega Gallade Lv 100** (`@Galladite`).
 - **Mid-Gauntlet Full-Screen CG (`kestrel_gauntlet_shatter`):** Dialogue plays directly over full-screen art (no portrait, no narration) while all six prismatic Mega Orbs ignite in sequence and shatter Voss's gauntlet directly into Phase 2 (**your party receives a FULL HEAL**).
-- **Phase 2 — Resonance Overdrive 6v6 SINGLES (`:PRISM_ARENA`, Lv 94–97):** Each Pokémon emerges from Kestrel's Poké Ball in base form and **immediately Mega Evolves LIVE + triggers a bespoke Stat Boost**, while holding its own **Z-Crystal**!
+- **Phase 2 — Resonance Overdrive 6v6 SINGLES (`:PRISM_ARENA`, ALL Lv 100):** Each Pokémon emerges from Kestrel's Poké Ball in base form and **immediately Mega Evolves LIVE + triggers a bespoke Stat Boost**, while holding its own **Z-Crystal**!
 
 | Pokémon (Live Mega on Entry!) | Lv | Held Z-Crystal | Entry Overdrive Stat Boost | Rift Shield |
 |---|---|---|---|---|
-| **Mega Absol** | 94 | Darkinium Z | **Attack +1, Speed +1** | No |
-| **Mega Scizor** | 94 | Steelium Z | **Attack +1, Defense +1** | No |
-| **Mega Salamence** | 95 | Dragonium Z | **Attack +1, Speed +1** | No |
-| **Mega Alakazam** | 95 | Psychium Z | **Sp. Atk +1, Speed +1** | No |
-| **Mega Mawile** | 96 | Fairium Z | **Defense +1, Sp. Def +1** | No |
-| **Mega Gallade (Ace)** | 97 | Fightinium Z | **Atk/Def/SpD/Spe +1** | **Yes (1 Shield + Break Surge)** |
+| **Mega Absol** | 100 | Darkinium Z | **Attack +1, Speed +1** | No |
+| **Mega Scizor** | 100 | Steelium Z | **Attack +1, Defense +1** | No |
+| **Mega Salamence** | 100 | Dragonium Z | **Attack +1, Speed +1** | No |
+| **Mega Alakazam** | 100 | Psychium Z | **Sp. Atk +1, Speed +1** | No |
+| **Mega Mawile** | 100 | Fairium Z | **Defense +1, Sp. Def +1** | No |
+| **Mega Gallade (Ace)** | 100 | Fightinium Z | **Atk/Def/SpD/Spe +1** | **Yes (1 Shield + Break Surge)** |
 
-- **Rewards (Unique & Unmissable!):**
-  - **LIFE ORB** — the **sole Life Orb obtainable in the entire game**!
+- **Rewards (Unique & Unmissable — Usable Throughout the Festival!):**
+  - **LIFE ORB** — the **sole Life Orb obtainable in the entire game**, earned **before Festival Day 1** so you can wield it across R16, QF, SF, Grand Final Valen, and Ch21!
   - Sets **`SW_KESTREL_MEMORY_CLEAR` (`S482 = ON`)**, required alongside `ILSA_RECONCILED` and `:ch21_final == :return` to unlock the true best ending **`END_GOLDEN_DAWN` ("Golden Dawn — True Homecoming")**!
 
 ---
