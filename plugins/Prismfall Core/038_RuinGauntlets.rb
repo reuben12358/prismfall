@@ -143,6 +143,7 @@ module Prismfall
                 pbMessage(_INTL("\\pf[KESTREL,angry,,Kestrel Vane]Kestrel: Every crown you broke leads right here. If nobody else can stop you, I will!"))
               end
             },
+            :kestrel_secret_ruin => true,
             :trainer => [:RIVAL_KESTREL, "Kestrel", 96], :field => :PRISM_ARENA, :no_bag => true }
         ]
       },
@@ -216,6 +217,10 @@ module Prismfall
         bout[:pre_proc].call
       elsif bout[:pre]
         pbMessage(_INTL("{1}", bout[:pre]))
+      end
+      if bout[:kestrel_secret_ruin] && defined?(Prismfall::KestrelMemoryGauntlet) &&
+         Prismfall::KestrelMemoryGauntlet.eligible_for_secret_fight?(route: :ruin)
+        return Prismfall::KestrelMemoryGauntlet.run(route: :ruin) ? true : false
       end
       apply_bout_rules(bout)
       if bout[:arceus_judgment]

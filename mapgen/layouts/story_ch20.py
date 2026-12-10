@@ -234,7 +234,7 @@ def apply():
                 'move': 'fixed',
                 'commands': [
                     '\\pf[KESTREL,neutral,,Kestrel Vane]Kestrel: Day Six. Semifinal. Everything from Ferrow\'s Landing to the Archive led right here — show me everything!',
-                    {'if': 'Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 8, field: :PRISM_ARENA)',
+                    {'if': '(defined?(Prismfall::KestrelMemoryGauntlet) && Prismfall::KestrelMemoryGauntlet.eligible_for_secret_fight?(route: :normal) ? Prismfall::KestrelMemoryGauntlet.run(route: :normal) : Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 8, field: :PRISM_ARENA))',
                      'then': [
                          '\\pf[KESTREL,happy,,Kestrel Vane]Kestrel: ...You beat me fair. Take Morwen\'s letter — and win tomorrow for both of us.',
                          {'script': '$game_variables[141] = 14 if $game_variables[141] < 14'},

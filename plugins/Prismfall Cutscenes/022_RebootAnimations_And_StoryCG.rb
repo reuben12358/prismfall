@@ -97,50 +97,172 @@ module PrismfallCutscenes
     end
   end
 
-  def self.kestrel_gauntlet_shatter
+  def self.kestrel_gauntlet_shatter(route: :normal)
     return if !defined?(Viewport) || !defined?(Sprite)
-    pbSEPlay("PF_K5_Memory_Fracture", 100, 90) rescue (pbSEPlay("Battle damage super", 100, 85) rescue nil)
+    pbSEPlay("PF_K5_Memory_Fracture", 100, 92) rescue (pbSEPlay("Battle damage super", 100, 85) rescue nil)
+    # Rejuvenation full-screen CG rule: strictly NO portrait window over full-screen art!
+    Prismfall::Portrait.new_conversation if defined?(Prismfall::Portrait) && Prismfall::Portrait.respond_to?(:new_conversation)
+    lines = if route == :ruin
+              [
+                "Kestrel: Even after everything you burned... I still see the kid who shared half a kelp bun on the dock!",
+                "Kestrel: If Voss's gauntlet is the only thing left that can stop you... THEN BREAK IT OFF ME!"
+              ]
+            else
+              [
+                "Kestrel: Every time I look at you, I still see the kid who shared half a kelp bun on the dock!",
+                "Kestrel: If Voss's gauntlet is the only thing keeping me upright... BREAK IT OFF ME!"
+              ]
+            end
+
     has_cg = pbResolveBitmap("Graphics/Pictures/pf_kestrel_gauntlet_shatter")
-    if has_cg
-      vp = Viewport.new(0, 0, Graphics.width, Graphics.height)
-      vp.z = 99_960
-      bg = Sprite.new(vp)
-      bg.bitmap = Bitmap.new(Graphics.width, Graphics.height)
-      bg.bitmap.fill_rect(0, 0, Graphics.width, Graphics.height, Color.new(0, 0, 0, 255))
+    if !has_cg
+      if defined?(pbMessage)
+        lines.each { |ln| pbMessage(_INTL("{1}", ln)) }
+      end
+      return
+    end
+
+    w = Graphics.width
+    h = Graphics.height
+    vp = Viewport.new(0, 0, w, h)
+    vp.z = 99_960
+    bg    = Sprite.new(vp)
+    pic   = Sprite.new(vp)
+    vfx   = Sprite.new(vp)
+    flash = Sprite.new(vp)
+    begin
+      bg.bitmap = Bitmap.new(w, h)
+      bg.bitmap.fill_rect(0, 0, w, h, Color.new(0, 0, 0, 255))
       bg.opacity = 255
-      pic = Sprite.new(vp)
+
       bmp = RPG::Cache.picture("pf_kestrel_gauntlet_shatter")
       pic.bitmap = bmp
-      pic.zoom_x = Graphics.width.to_f / bmp.width if bmp.width > 0
-      pic.zoom_y = Graphics.height.to_f / bmp.height if bmp.height > 0
+      pic.zoom_x = w.to_f / bmp.width if bmp.width > 0
+      pic.zoom_y = h.to_f / bmp.height if bmp.height > 0
       pic.opacity = 0
-      begin
-        16.times do |i|
-          pic.opacity = [(i + 1) * 16, 255].min
-          Graphics.update
-        end
-        36.times { Graphics.update }
-        if defined?(pbMessage)
-          pbMessage(_INTL("\\pf[KESTREL,angry]Kestrel: Every time I look at you, I still see the kid who shared half a kelp bun on the dock!"))
-          pbMessage(_INTL("\\pf[KESTREL,angry]Kestrel: If Voss's gauntlet is the only thing keeping me upright... BREAK IT OFF ME!"))
-          pbMessage(_INTL("All six of Kestrel's Poké Balls erupt at once in blinding Mega-Resonance light!"))
-        end
-        16.times do |i|
-          val = [255 - (i + 1) * 16, 0].max
-          pic.opacity = val
-          bg.opacity = val
-          Graphics.update
-        end
-      ensure
-        bg.bitmap.dispose if bg.bitmap && !bg.bitmap.disposed?
-        bg.dispose
-        pic.dispose
-        vp.dispose
+
+      vfx.bitmap = Bitmap.new(w, h)
+      vfx.z = 10
+      flash.bitmap = Bitmap.new(w, h)
+      flash.bitmap.fill_rect(0, 0, w, h, Color.new(255, 224, 255, 255))
+      flash.z = 20
+      flash.opacity = 0
+
+      # Beat 1: Crisp fade-in onto full-screen Gauntlet Shatter art with micro-shake
+      18.times do |i|
+        pic.opacity = [(i + 1) * 15, 255].min
+        pic.x = (i < 10) ? ((i % 2 == 0) ? 3 : -3) : 0
+        Graphics.update
       end
-    elsif defined?(pbMessage)
-      pbMessage(_INTL("\\pf[KESTREL,angry]Kestrel: Every time I look at you, I still see the kid who shared half a kelp bun on the dock!"))
-      pbMessage(_INTL("\\pf[KESTREL,angry]Kestrel: If Voss's gauntlet is the only thing keeping me upright... BREAK IT OFF ME!"))
-      pbMessage(_INTL("All six of Kestrel's Poké Balls erupt at once in blinding Mega-Resonance light!"))
+      pic.x = 0
+      24.times { Graphics.update }
+
+      # Beat 2: Dialogue directly ON TOP of full-screen CG — ZERO portrait, ZERO black cut!
+      if defined?(pbMessage)
+        lines.each do |ln|
+          Prismfall::Portrait.new_conversation if defined?(Prismfall::Portrait) && Prismfall::Portrait.respond_to?(:new_conversation)
+          pbMessage(_INTL("{1}", ln))
+        end
+      end
+
+      # Beat 3: SHOW, DON'T TELL (Zero narration!) — All 6 Poké Balls / Mega Orbs ignite
+      # sequentially in an arc above Kestrel, fire beams into his shattering gauntlet,
+      # and detonate into blinding prismatic Mega-Resonance light!
+      gauntlet_x = (w * 0.44).to_i
+      gauntlet_y = (h * 0.50).to_i
+      orbs = [
+        { x: (w * 0.56).to_i, y: (h * 0.34).to_i, col: Color.new(175, 110, 255, 255) }, # Absol (Dark/Violet)
+        { x: (w * 0.68).to_i, y: (h * 0.22).to_i, col: Color.new(255, 86, 86, 255)   }, # Scizor (Crimson)
+        { x: (w * 0.77).to_i, y: (h * 0.21).to_i, col: Color.new(90, 210, 255, 255)  }, # Salamence (Sky/Dragon)
+        { x: (w * 0.85).to_i, y: (h * 0.28).to_i, col: Color.new(255, 228, 92, 255)  }, # Alakazam (Psychic Gold)
+        { x: (w * 0.90).to_i, y: (h * 0.40).to_i, col: Color.new(255, 126, 210, 255) }, # Mawile (Fairy Pink)
+        { x: (w * 0.91).to_i, y: (h * 0.53).to_i, col: Color.new(96, 255, 198, 255)  }  # Gallade (Emerald Blade)
+      ]
+      chime_se = (FileTest.respond_to?(:audio_exist?) && FileTest.audio_exist?("Audio/SE/Ring Glass Harmonic")) ? "Ring Glass Harmonic" : "Flash"
+      charge_se = (FileTest.respond_to?(:audio_exist?) && FileTest.audio_exist?("Audio/SE/Beam charge")) ? "Beam charge" : "Flash"
+      burst_se  = (FileTest.respond_to?(:audio_exist?) && FileTest.audio_exist?("Audio/SE/Glass Shatter Burst")) ? "Glass Shatter Burst" : "Battle damage super"
+
+      76.times do |f|
+        # Sequentially ignite orbs 0..5 at frames 0, 7, 14, 21, 28, 35
+        if f <= 35 && (f % 7 == 0)
+          idx = f / 7
+          pbSEPlay(chime_se, 88, 86 + idx * 11) rescue nil
+        end
+        pbSEPlay(charge_se, 95, 105) rescue nil if f == 40
+        pbSEPlay(burst_se, 100, 90) rescue nil if f == 60
+
+        # Escalating screen shake as the gauntlet overloads
+        if f >= 36
+          amp = (f >= 58) ? 7 : ((f >= 46) ? 4 : 2)
+          pic.x = (f % 2 == 0) ? amp : -amp
+          pic.y = (f % 3 == 0) ? (amp / 2) : -(amp / 2)
+        end
+
+        vfx.bitmap.clear
+        orbs.each_with_index do |orb, idx|
+          start_f = idx * 7
+          next if f < start_f
+          age = f - start_f
+          pulse = 10 + ((age % 8) < 4 ? (age % 4) * 2 : (8 - (age % 8)) * 2)
+          ox = orb[:x]
+          oy = orb[:y]
+          c  = orb[:col]
+          # Glowing prismatic halo + crisp white Poké Ball core
+          vfx.bitmap.fill_rect(ox - pulse, oy - pulse, pulse * 2, pulse * 2, Color.new(c.red, c.green, c.blue, 95))
+          vfx.bitmap.fill_rect(ox - 7, oy - 7, 14, 14, Color.new(c.red, c.green, c.blue, 215))
+          vfx.bitmap.fill_rect(ox - 4, oy - 4, 8, 8, Color.new(255, 255, 255, 255))
+          # Cross flare rays
+          vfx.bitmap.fill_rect(ox - pulse - 6, oy - 1, (pulse + 6) * 2, 2, Color.new(255, 255, 255, 200))
+          vfx.bitmap.fill_rect(ox - 1, oy - pulse - 6, 2, (pulse + 6) * 2, Color.new(255, 255, 255, 200))
+
+          # Starting frame 38: energy beams snap from all 6 orbs straight into Kestrel's gauntlet!
+          if f >= 38
+            t_max = [(f - 38) / 14.0, 1.0].min
+            22.times do |s|
+              t = (s / 21.0) * t_max
+              bx = (ox + (gauntlet_x - ox) * t).to_i
+              by = (oy + (gauntlet_y - oy) * t).to_i
+              vfx.bitmap.fill_rect(bx - 3, by - 3, 6, 6, Color.new(c.red, c.green, c.blue, 175))
+              vfx.bitmap.fill_rect(bx - 1, by - 1, 3, 3, Color.new(255, 255, 255, 235))
+            end
+          end
+        end
+
+        # Expanding resonance shockwaves radiating from the shattering gauntlet (frames 42..75)
+        if f >= 42
+          [42, 50, 58].each_with_index do |t0, ridx|
+            rf = f - t0
+            next if rf < 0
+            rad = 12 + rf * 14
+            ra  = [255 - rf * 9, 0].max
+            next if ra <= 0
+            rc = ridx == 0 ? Color.new(255, 210, 96, ra) : Color.new(255, 96, 224, ra)
+            40.times do |s|
+              a = s * Math::PI * 2.0 / 40.0
+              rx = (gauntlet_x + Math.cos(a) * rad).to_i
+              ry = (gauntlet_y + Math.sin(a) * rad).to_i
+              vfx.bitmap.fill_rect(rx - 3, ry - 3, 6, 6, rc)
+            end
+          end
+        end
+
+        # Final 18 frames: blinding prismatic whiteout (blends directly into Overdrive Fracture!)
+        if f >= 58
+          flash.opacity = [((f - 57) * 15), 255].min
+        end
+        Graphics.update
+      end
+      # Hold peak whiteout 4 frames so handoff to fracture_transition(mode: :overdrive) has ZERO black blink!
+      4.times { Graphics.update }
+    ensure
+      [bg, vfx, flash].each do |sp|
+        if sp && !sp.disposed?
+          sp.bitmap.dispose if sp.bitmap && !sp.bitmap.disposed?
+          sp.dispose
+        end
+      end
+      pic.dispose if pic && !pic.disposed?
+      vp.dispose if vp && !vp.disposed?
     end
   end
 end

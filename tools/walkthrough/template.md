@@ -1,6 +1,6 @@
 # Pokémon Prismfall — Complete Walkthrough (Prologue to Post-Game & Ruin Route)
 
-> A chapter-by-chapter Release Candidate guide in the style of BIGJRA's Reborn, Rejuvenation and Desolation walkthroughs: the order of events, every Pokémon, item and trainer across all **495** compiled maps, every major battle team across Standard/Hard/Casual, all **156** hand-crafted sidequests, every gym & dungeon puzzle solution, the **Cap 100 Post-Game**, the **Kestrel K5 Secret Dual-Timeline Gauntlet**, and the complete **Ruin Route ("Seven Crowns, Zero Light")**.
+> A chapter-by-chapter Release Candidate guide in the style of BIGJRA's Reborn, Rejuvenation and Desolation walkthroughs: the order of events, every Pokémon, item and trainer across all **495** compiled maps, every major battle team across Standard/Hard/Casual, all **156** hand-crafted sidequests, every gym & dungeon puzzle solution, the **Cap 100 Post-Game**, the **Act V Kestrel Secret Dual-Timeline Gauntlet** (Normal & Ruin), and the complete **Ruin Route ("Seven Crowns, Zero Light")**.
 > **Built directly from the live repository files, never from memory.** Story: `story/00_OVERVIEW.md`, `story/04`–`08` (Act docs), `story/10_CHOICES_ENDINGS.md`, `story/11_FINALE_LINES.md`, `story/12_RUIN_ROUTE.md`, `story/14_WAR_AND_BLESSING.md`, `story/16_SIDEQUESTS_AND_BONDS.md`, `story/20_SCRIPT_CH0-2.md` through `story/44_SCRIPT_RUIN_ACT5.md`, `design/CHAPTER_BEATS.md`, `design/NARRATIVE_KEYS.md`. Live data: all **495** compiled maps in `maps_out/Data/`, `pbs/trainers.txt` (2,199 trainers) + `pbs/trainers_trials.txt` (4), `pbs/encounters.txt` + `pbs/encounters_badgetiers.txt`, `plugins/Prismfall Core/` (`001_Config.rb`, `008_Festival_Data.rb`, `012_Narrative_Data.rb`, `016_Ledger.rb`, `033_Finale.rb`, `038_RuinGauntlets.rb`, `039_RuinAtmosphereAndEconomy.rb`), `plugins/Prismfall Bosses/101..117*.rb`, `plugins/Prismfall Trials/110..138*.rb` (**156** live quests, **0** stubs; **137** Event Pokémon), `design/FIELD_DEFAULTS.yaml`, `design/GYM_PUZZLES.md`, `design/DUNGEON_PUZZLES.md`, `design/MEGA_EVOLUTION.md`, `design/Z_MOVES.md`, `design/CAMEOS.md`.
 > **Snapshot:** 2026-12-08 (Release Candidate — Story Reboot + Post-Game + Ruin Route, commit `8c256efa`). Every data table below is rendered directly from the live build via `tools/walkthrough/rebuild.sh`.
 
@@ -34,7 +34,7 @@ Each chapter follows the same structure, in the order you meet it:
 | **Story & Scripts** | **100% live** | Prologue through Chapter 21 (`20_SCRIPT_CH0-2.md`–`40_SCRIPT_CH21.md`), Cap 100 Post-Game (`41_SCRIPT_POSTGAME.md`), and two-tier Ruin Route Act IV–V (`43_SCRIPT_RUIN_ACT4.md`, `44_SCRIPT_RUIN_ACT5.md`). 100% Pokémon-world native. |
 | **Side Quests** | **156 / 156 live (0 stubs)** | All 156 Trials quests across all 8 institutions + Sovereign's Registry + 6 Ruin Sabotage Contracts (`110..125*.rb`) are hand-crafted and playable. |
 | **Game Overs** | **25 / 25 live** | 23 canonical Main-Route Game Overs + 2 Ruin-exclusive Game Overs (`GO_R_WELCOME_BEHIND`, `GO_R_KNEEL`), tracked cross-save in `Prismfall_Ledger.txt`. |
-| **Trainers & Bosses** | **2,203 compiled** | 2,199 in `pbs/trainers.txt` + 4 in `pbs/trainers_trials.txt`, plus 17 multi-bar boss modules (`101..117_Boss_*.rb`), including Kestrel K5 Secret Dual-Timeline Gauntlet (`117`) and 7 Ruin Gauntlets (`038_RuinGauntlets.rb`). |
+| **Trainers & Bosses** | **2,203 compiled** | 2,199 in `pbs/trainers.txt` + 4 in `pbs/trainers_trials.txt`, plus 17 multi-bar boss modules (`101..117_Boss_*.rb`), including Act V Kestrel Secret Dual-Timeline Gauntlet (`117`) and 7 Ruin Gauntlets (`038_RuinGauntlets.rb`). |
 
 ## Level caps (Story Reboot — `plugins/Prismfall Core/001_Config.rb`)
 
@@ -134,7 +134,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | **9** | The Forge & The Broken Mask | **8 Brann Holloway**, Cindervault (Anvil Seal) → *Ironreach Conclave (no gym)* | 60 | Ch9A Caldera Crisis & Light Stone → Ch9B Kaito hosts Ironreach Conclave; K4; **Rowan unmasked**; `:ch9_teo_sable`; Interlude II |
 | **10** | The Seat That Blooms | **9 Juno Hale**, Verdance (Bloom Seal, J3) | 64 | Thornguard occupation; **Loyal Three & Ogerpon** break Elowen's founding lie; Juno claims Verdance's seat |
 | **11** | The Thaw | **10 Anja Sorrel**, Rimeholt (Rime Seal) | 68 | The Thaw & **Kyogre**; Isenmar–Ashkaar Pokémon War declared; Ebbmouth Strike |
-| **12** | Dead Letters | **11 Odessa Gale**, Skyreach (Gale Seal, Double) | 72 | **The Larch Papers** broadcast; Plate Splitter false flag; K5 (or **Secret Dual-Timeline K5 Gauntlet** for the sole **Life Orb**!); Interlude III |
+| **12** | Dead Letters | **11 Odessa Gale**, Skyreach (Gale Seal, Double) | 72 | **The Larch Papers** broadcast; Plate Splitter false flag; K5 (Dead-Letter Archive); Interlude III |
 | **13** | Behind the Glass | **12 Ilsa Marr**, Lucent (Lucid Seal) | 76 | AF 290 Mindscape memory; Rowan's Tribunal & Kaito's Marrowgate confession; **The Fault** *(Tier 1 Ruin entry at Map 743)* |
 | **14** | The Deep Seams | **13 Bastian Ore**, Cragholm (Seam Seal) | 80 | Bastian's AF 290 eyewitness account; **Ring-Day (Mega Ring + Aggronite)**; Badge-case telemetry; **Groudon** |
 | **15** | The Hollow Cathedral | **14 Ysolde Ashgrave**, Gravenmoor (Candle Seal) | 83 | Morwen's Chandelure echo; K6 shatters; **Giratina** in Reverse Depths |
@@ -199,7 +199,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 2. **Tidewatch Station (103).** Larch reads Mum's Letter, pours kelp tea, and introduces **Juno Hale**.
 3. **Choose your starter (Lv 5) & J0 — First Battle vs. Juno (`RIVAL_JUNO` v0):** pick **any Gen 1–9 starter** (Grass / Fire / Water) in the Wayfarer Sanctuary and receive the **Pokédex** (`S103`). **Juno does NOT pick a starter** — she introduces her own **Lv 5 Bounsweet ("Sweetpea")** from Uncle Rowan's Verdance garden and challenges you to a friendly 1v1 first battle (`can_lose: true`, full heal afterward). Then **Kestrel Vane** drops out of the hayloft, claims the counter-type starter to complete the 6-Pokémon squad he trained on the cliffs, and dares you to meet him outside.
 4. **K1 outside Tidewatch Station** (`can_lose: true`, `S104`).
-   > **CRITICAL SECRET ROUTE TIP (Novae-1 Style Lv 20 Skill Check → Kestrel K5 Secret Dual-Timeline Gauntlet & Sole Life Orb):** **K1 is a full 6-Pokémon Level 18–20 team** (`Corvisquire 18, Mightyena 18, Sandile 19, Honedge 19, Kirlia 20, Counter-Starter Stage-1 20` — modeled on Novae Fight 1 in Rejuvenation!). Kestrel explicitly warns you and lets you defer freely (`"Wait — let me catch and train a full team of six first."`) so you can explore, catch 6 Pokémon, and train up to **Cap 20** before fighting him — or take the scripted loss cleanly (`can_lose: true`) if you rush in at Lv 5. Entering **and winning K1 6v6 at Cap 20** captures the K1 6v6 Snapshot (`SW_K1_WON_6V6 = 481`). Combined with **winning every Kestrel fight K1–K4** and **maximising Kestrel's Bond (`≥ 6`) by Chapter 12**, this unlocks the secret **Dual-Timeline K5 Gauntlet ("The Blades That Remember")**, the **sole Life Orb in the entire game**, and the true best ending **`END_GOLDEN_DAWN`**!
+   > **CRITICAL SECRET ROUTE TIP (Novae-1 Style Lv 20 Skill Check → Act V Kestrel Secret Dual-Timeline Gauntlet & Sole Life Orb):** **K1 is a full 6-Pokémon Level 18–20 team** (`Corvisquire 18, Mightyena 18, Sandile 19, Honedge 19, Kirlia 20, Counter-Starter Stage-1 20` — modeled on Novae Fight 1 in Rejuvenation!). Kestrel explicitly warns you and lets you defer freely (`"Wait — let me catch and train a full team of six first."`) so you can explore, catch 6 Pokémon, and train up to **Cap 20** before fighting him — or take the scripted loss cleanly (`can_lose: true`) if you rush in at Lv 5. Entering **and winning K1 6v6 at Cap 20** captures the K1 6v6 Snapshot (`SW_K1_WON_6V6 = 481`). Combined with **winning every Kestrel fight K1–K7** (and **maximising Kestrel's Bond (`≥ 6`)** on the Normal Route), this unlocks the secret **Act V Dual-Timeline Gauntlet ("The Blades That Remember")** in Chapter 20 on **BOTH Normal & Ruin routes**, the **sole Life Orb in the entire game**, and the true best ending **`END_GOLDEN_DAWN`**!
 5. Back inside Tidewatch, **Rowan Ashby** (Juno's uncle, Verdance's Grass Warden) tends a sickly Phantump from the Glasswood and gifts a **Miracle Seed** (103).
 6. **Juno's errand ("Biscuit"):** Wenna's Skwovet has bolted toward the old Pruett orchard. Juno joins your side.
 7. **Ferrymen's Mile (520).** Juno runs the catching tutorial (**Poké Ball ×5**). Fight the early route trainers and climb toward Cliffwatch Steps: the direct inland forest road to Briarwick is corded off by Glasswood frost-vines, routing challengers to the **Accord Proving Ring**.
@@ -269,7 +269,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 {{TEAM:RIVAL_KESTREL|Kestrel|10}}
 
-*Tip:* Kestrel fields a serious **Level 18–20 team of six** (`Corvisquire, Mightyena, Sandile, Honedge, Kirlia` + Stage-1 Counter-Starter Lv 20). Tell him to wait, catch and train a full party of 6 up to **Cap 20**, and return to lock in the **K1 6v6 Snapshot (`SW_K1_WON_6V6`)** for Chapter 12's Secret Dual-Timeline K5 Gauntlet!
+*Tip:* Kestrel fields a serious **Level 18–20 team of six** (`Corvisquire, Mightyena, Sandile, Honedge, Kirlia` + Stage-1 Counter-Starter Lv 20). Tell him to wait, catch and train a full party of 6 up to **Cap 20**, and return to lock in the **K1 6v6 Snapshot (`SW_K1_WON_6V6`)** for Act V's Secret Dual-Timeline Gauntlet (Normal & Ruin)!
 
 **Gym 1 — Warden Kaito Ren** (Fighting, `:COLOSSEUM`, Singles, **Cap 20**, Map 111)
 
@@ -592,7 +592,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 3. **Frostwick (570–576).** Border House scanner reads `NULL`; Two Hearths inn (573) hosts Tally quests; Rime-silk Loft (574) holds a **Silk Scarf**. *Optional side road:* unhook the customs chain down **Frostflat Causeway (560)** to **The Rehearsal (568)** (frame-step puzzle: TM10 Work Up, Bleed Shard #3, Imposter **Ditto**) and Saltmere's Legion barge (*The Little Crucible*).
 4. **Rimewood Path (578), Wolfsrime (579), Rimewood (562) & Glade (563).** Lantern Birch gifts **Never-Melt Ice**; blue blaze leads to a wild **Stantler** (Lv 19). Rimewood Frost Loom puzzle: **pull left, then right** for Snowball ×2. Glade ice slide from (6,8): **U R U L D R D L U** for **Never-Melt Ice**.
 5. **Gullcry Cliffs (561) & Gullcry Caves (564/565).** Bypass the landslide through **Gullcry Caves (D6, tide toggles every 24 steps; 19-step sandbar shortcut)**. Explore newly built **B1F (565)** for sea-arch pickups.
-6. **K2 — Kestrel Vane** in the tor gap on Gullcry Cliffs (`561`, `:MOUNTAIN`, `S111`). *(Win cleanly to keep your K1–K4 win streak alive for Secret K5!)* Afterwards, ⚑ **`:ch4_kestrel_mourner`**: *kind* (`KESTREL+1`, leaves a note at chapter close) / *blunt* (`KESTREL-2`) / *silent*.
+6. **K2 — Kestrel Vane** in the tor gap on Gullcry Cliffs (`561`, `:MOUNTAIN`, `S111`). *(Win cleanly to keep your K1–K7 win streak alive for Act V's Secret Gauntlet!)* Afterwards, ⚑ **`:ch4_kestrel_mourner`**: *kind* (`KESTREL+1`, leaves a note at chapter close) / *blunt* (`KESTREL-2`) / *silent*.
 7. **Ebbmouth (160–168).** River Ebb stalls for forty seconds (`V108 = 1`). Grab the **Good Rod** at the Anglers' Guild (163). Befriend **Wenlow** on the docks (`CB_WENLOW_DOCKS`, receiving his dented bandage tin story thread). Catch Kestrel's eel-barrel comedy scene (**"He Followed You Here"**) with **Marisol Reyes**, then attend the **Strike Vote** on Mill Quay (167) where **Teo** heckles his sister.
 8. **The Night the Ebb Stopped (160):** The river stalls completely; Pella's punt drifts toward the Guild Mill race. Defeat the Hollow towpath pair and **Teo Reyes** (`HOLLOW_TEO`), haul the gate chain together, and face the Meridian guard. ⚑ **`:ch4_teo`**: *report* (`MERIDIAN+2 HOLLOW-2 MARISOL-4`, Teo hunted; silently arms **Ruin Seed 2 `:RUIN_SEED_EBBMOUTH`**!) / *keep_secret* (`MARISOL+2 HOLLOW+1`) / *confront* (`MARISOL+3`). Check **Reyes House (164)** & **Reyes Cellar (166)** that night.
 9. **Morning After & Gym 4 — Tidelock Gym (170–175):** Beat **Warden Marisol Reyes** (`:WATER_SURFACE`, Singles, **Cap 40**). Win the **Tide Seal / Tideturn Badge (Badge 4)**, **TM03 Water Pulse**, and **Level Cap 40 → 44** (carrying through Chapter 5 and into Ch6!).
@@ -838,7 +838,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 3. **The Deep-Works (Aquifer Quarter 204):** A Meridian drill shaft blows, Synchro-Collared Drilbur and an Excadrill scramble free, and Directorate officers grab a caravan child. ⚑ **`:ch6_drillsite`**: *help the Hollow* (`:hollow`, `HOLLOW+2 MERIDIAN-2`, fight a Directorate Sergeant) / *help the Directorate* (`:directorate`, `MERIDIAN+2 VOSS+1`, Mandate Pass — **costs Sahar's Act V Consent!**) / *shout for Sahar* (`:sanctuary`, `ACCORD+2`, Sahar invokes Warden's right of sanctuary).
 4. **Gym 6 — The Dig (210–213):** Solve the sunbeam-crust / Under-Dig drop puzzle and defeat **Warden Sahar Ostrand** (`:DESERT`, Singles, **Cap 48**). Win the **Dune Seal / Sandglass Badge (Badge 6)**, **TM83 Bulldoze**, **HM04 Strength** (from the excavators outside, usable immediately with 6 badges!), and **Level Cap 48 → 52**!
 5. **Marrow Road (620) & Ossuary of Dunes (624/625):** Use Strength to enter the skull door, walk the four living Unown murals with Sahar (`S116`, receive **Duneholt Rubbing**), and feel Groudon's deep-drill tremor. *Optional:* fight the Unown glyph guardian in Script Vault (625) for an **Unown** & **Unown Report** (Spiritomb & Odd Keystone are here too).
-6. **Ossuary Mouth:** Comedy scene **"Lecture, Archaeological"**, then **K3 — Kestrel Vane** (`:DESERT`, `S117`). *(Win cleanly to keep your K1–K4 win streak intact for Secret K5!)* Afterwards, ⚑ **`:ch6_kestrel_rumor`**: *encourage* (`KESTREL+2` now, `KESTREL-3` at Ironreach) / *warn* (`KESTREL-1` now, `KESTREL+2` at Ironreach) / *silent*.
+6. **Ossuary Mouth:** Comedy scene **"Lecture, Archaeological"**, then **K3 — Kestrel Vane** (`:DESERT`, `S117`). *(Win cleanly to keep your K1–K7 win streak intact for Act V's Secret Gauntlet!)* Afterwards, ⚑ **`:ch6_kestrel_rumor`**: *encourage* (`KESTREL+2` now, `KESTREL-3` at Ironreach) / *warn* (`KESTREL-1` now, `KESTREL+2` at Ironreach) / *silent*.
 7. *Optional:* **Sinkfield (628, `:BLEED`):** Warning 3 is pinned to the first rib. ☠ **`GO_SINKFIELD` "Sinkfield"**: step off the bones for the glint on the sand (confirm three times).
 8. **Chapter Close (Duneholt PC 201):** Rowan's message and word from Mirefen point east down the Leach Road (`V102 = 8`).
 
@@ -1205,15 +1205,15 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 ### Key events
 
 - **The Larch Papers & Plate Splitter False Flag.** At midnight Larch broadcasts her AF 292 report from Stormwatch Spire across every screen in Velmora (*"I designed the Lattice. I was wrong."*). Within the hour, Sabine Kroll's hidden **Plate Splitter core** blasts a jagged violet Bleed arc straight through Stormwatch's relay mast (`S131`, `S132`), framing Larch as a fugitive and leaving a **Splitter Casing** in the wreckage.
-- **K5 & The Secret Dual-Timeline Gauntlet ("The Blades That Remember").** In the Dead-Letter Archive (`334`), Kestrel — wearing Meridian's Resonance Gauntlet — raids Morwen's dead letters to `"I."` (⚑ `:ch12_letter`, `S133`). **If you met the three secret prerequisites, Standard K5 transforms into the iconic 2-Phase Dual-Timeline Gauntlet (`117_Boss_KestrelK5Memory.rb`), rewarding the SOLE Life Orb in Prismfall and unlocking the true best ending `END_GOLDEN_DAWN`!**
+- **K5 — Dead-Letter Archive (`332`).** Kestrel — wearing Meridian's Resonance Gauntlet — raids Morwen's dead letters to `"I."` (⚑ `:ch12_letter`, `S133`). *(Win cleanly to preserve your unbeaten K1–K7 streak toward Act V's Secret Dual-Timeline Gauntlet!)*
 
 ### Order of events
 
 1. **The Tetherline (732, Altarianite!)** & **Cloudstair (724–726, Rock Climb; hidden Flyinium Z at Summit 726!)** up into **Skyreach (320–326)**.
 2. Meet fugitive **Professor Larch** and **Warden Odessa Gale** in Gale Post Hall (325). Comedy scene **"Flight Safety"** before the raid.
-3. **Gym 11 — Gale Post Gym (`330–334`):** Solve the wind-vane and mail-sack gust puzzles and defeat **Warden Odessa Gale** (`:STORMFRONT`, **Double Battle**, **Cap 68**, **Mega Pidgeot**!). Win the **Gale Seal (Badge 11)**, **TM51 Roost**, **HM05 Waterfall** (from the sky-river guides, usable immediately with 11 badges!), and **Level Cap 68 → 72**!
+3. **Gym 11 — Gale Post Gym (`330–333`):** Solve the wind-vane and mail-sack gust puzzles and defeat **Warden Odessa Gale** (`:STORMFRONT`, **Double Battle**, **Cap 68**, **Mega Pidgeot**!). Win the **Gale Seal (Badge 11)**, **TM51 Roost**, **HM05 Waterfall** (from the sky-river guides, usable immediately with 11 badges!), and **Level Cap 68 → 72**!
 4. **The Larch Papers & Stormwatch Raid (`744–746`):** Larch broadcasts her findings; Kroll's hidden **Plate Splitter** shatters the relay mast (grab the **Splitter Casing** from the debris — crucial for turning Commander Marchetti in Ch14!). Battle **Director Helene Marchetti** (`MERIDIAN_MARCHETTI` v0, **Mega Manectric**) on the catwalks (`:STORMFRONT`) while Odessa flies Larch to Cragholm. Your Meridian Fellowship pings `SUSPENDED`.
-5. **Dead-Letter Archive (`334`) — K5 (or Secret Dual-Timeline K5 Gauntlet!):** Face Kestrel (`:STORMFRONT`). Afterward, one letter drops from his stolen bundle (*"I. — You must not let the child come back... I'll carry the name. — M."*). ⚑ **`:ch12_letter`**: *keep it* (helps reach Kestrel in Ch21) / *send to Kestrel* (`KESTREL+3 YSOLDE+1`) / *burn it* (`RES-2 YSOLDE-2`; **costs Odessa's Act V Consent!**). `S133`.
+5. **Dead-Letter Archive (`332`) — K5:** Face Kestrel (`:STORMFRONT`). Afterward, one letter drops from his stolen bundle (*"I. — You must not let the child come back... I'll carry the name. — M."*). ⚑ **`:ch12_letter`**: *keep it* (helps reach Kestrel in Ch21) / *send to Kestrel* (`KESTREL+3 YSOLDE+1`) / *burn it* (`RES-2 YSOLDE-2`; **costs Odessa's Act V Consent!**). `S133`.
 6. **Interlude III — "Dead Letters" (Play as Kestrel, Voss's Office):** Voss hands Kestrel an edited AF 290 file and the Festival sponsorship contract. ☠ **`GO_FINE_PRINT` "Read the Fine Print"**: open Voss's private drawer when he steps out (file titled *UNIMPRINTED-01: KEYSTONE*).
 7. **Chapter Close:** On Conductors' Causeway, your reflection in a rain puddle moves half a beat late (`V102 = 13`).
 
@@ -1240,43 +1240,9 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 *Tip:* Ground handles **Mega Manectric** and **Arcanine**; Electric/Fire cover **Corviknight**.
 
-**Standard K5 — Kestrel Vane, Dead-Letter Archive** (`:STORMFRONT`, when Secret Gauntlet prerequisites aren't met)
+**K5 — Kestrel Vane, Dead-Letter Archive** (`:STORMFRONT`)
 
 {{TEAM:RIVAL_KESTREL|Kestrel|50}}
-
----
-
-#### ★ SECRET BOSS GAUNTLET — Kestrel K5 Dual-Timeline Gauntlet ("The Blades That Remember") ★
-*(Source: `plugins/Prismfall Bosses/117_Boss_KestrelK5Memory.rb` — replaces Standard K5 in Map 334!)*
-
-**Exact Unlock Prerequisites (ALL THREE required):**
-1. **Won K1 in Chapter 1 as a full 6v6 battle** (entered and won K1 with 6 non-egg Pokémon against Kestrel's 6-Pokémon K1 team, setting `SW_K1_WON_6V6 = 481` and saving both exact parties to `$PokemonGlobal.pf_kestrel_k1_snapshot`).
-2. **Unbeaten against Kestrel across K1–K4** (`$PokemonGlobal.pf_kestrel_lost_bout` is `false` — zero losses in any prior Kestrel battle).
-3. **Maxed Kestrel Bond through Ch12** (`bond(:KESTREL) >= 6`).
-
-**How the 2-Phase Gauntlet Plays (Zero Return to Overworld!):**
-- **Phase 1 — 5-Stage Seamless Present Doubles ↔ Past K1 3v3 Flashback (`:STORMFRONT` / `:MEADOW`):**
-  - **Stage 1A (Present Doubles, `:STORMFRONT`, 1 Rift Shield each):** **Absol Lv 70** (`@Scope Lens`: Night Slash, Psycho Cut, Play Rough, Protect) + **Scizor Lv 70** (`@Metal Coat`: Bullet Punch, X-Scissor, Close Combat, Protect).
-  - **Stage 1B (Past K1 Flashback — 3v3 Singles, `:MEADOW`, `canLose`):** Memory fracture flash! Your party temporarily swaps to 3 randomly chosen Pokémon from your **saved Ch1 K1 party** vs 3 of **Young Kestrel's saved K1 Pokémon**! (Either side losing snaps cleanly back to the present.)
-  - **Stage 1C (Present Doubles, `:STORMFRONT`, 1 Rift Shield each; resumes your Present HP/PP):** **Salamence Lv 71** (`@Yache Berry`: Dragon Claw, Dual Wingbeat, Earthquake, Protect) + **Alakazam Lv 71** (`@Twisted Spoon`: Psychic, Dazzling Gleam, Shadow Ball, Protect).
-  - **Stage 1D (Past K1 Flashback — 3v3 Singles, `:MEADOW`, `canLose`):** The other 3 Pokémon from your saved K1 party vs Young Kestrel's other 3 K1 Pokémon!
-  - **Stage 1E (Present Doubles, `:STORMFRONT`, 1 Rift Shield each):** **Mawile Lv 72** (`@Fairium Z`: Play Rough, Iron Head, Sucker Punch, Protect) + **Ace Mega Gallade Lv 73** (`@Galladite`: Close Combat, Psycho Cut, Leaf Blade, Protect).
-- **Mid-Gauntlet Cutscene (`kestrel_gauntlet_shatter`):** Kestrel's Resonance Gauntlet shatters in prism light — **your party receives a FULL HEAL before Phase 2!**
-- **Phase 2 — Overdrive Rematch (Doubles, `:STORMFRONT`, All 6 Pre-Mega Evolved + 1 Z-Move EACH; ONLY Ace Mega Gallade has 1 Rift Shield!):**
-
-| Pokémon (Pre-Mega Evolved!) | Lv | Held Z-Crystal | Moves | Rift Shield |
-|---|---|---|---|---|
-| **Mega Absol** | 73 | Darkinium Z | Night Slash, Psycho Cut, Play Rough, Sucker Punch | No |
-| **Mega Scizor** | 73 | Steelium Z | Iron Head, Bullet Punch, X-Scissor, Close Combat | No |
-| **Mega Salamence** | 74 | Dragonium Z | Dragon Claw, Double-Edge, Earthquake, Dragon Dance | No |
-| **Mega Alakazam** | 74 | Psychium Z | Psychic, Dazzling Gleam, Focus Blast, Shadow Ball | No |
-| **Mega Mawile** | 75 | Fairium Z | Play Rough, Iron Head, Sucker Punch, Swords Dance | No |
-| **Mega Gallade (Ace)** | 76 | Fightinium Z | Close Combat, Psycho Cut, Night Slash, Swords Dance | **Yes (1 Shield, status immune)** |
-
-- **Rewards (Unique & Unmissable!):**
-  - **LIFE ORB** — the **sole Life Orb obtainable in the entire game**!
-  - Sets **`SW_KESTREL_MEMORY_CLEAR` (`S482 = ON`)**, required alongside `ILSA_RECONCILED` and `:ch21_final == :return` to unlock the true best ending **`END_GOLDEN_DAWN` ("Golden Dawn — True Homecoming")**!
-  - *Tactical tip:* Prepare a Doubles core that survives burst Z-Moves (`Protect`, `Intimidate`, `Fake Out`, `Wide Guard`, `Tailwind` or `Trick Room` to outspeed Mega Alakazam/Salamence/Gallade on `:STORMFRONT`), and save a fast Ghost/Flying/Fairy nuke to shatter Mega Gallade's single shield and finish it cleanly.
 
 ---
 
@@ -1927,6 +1893,41 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 {{TEAM:RIVAL_KESTREL|Kestrel|90}}
 
+---
+
+#### ★ ACT V SECRET BOSS GAUNTLET — Kestrel Dual-Timeline Gauntlet ("The Blades That Remember") ★
+*(Source: `plugins/Prismfall Bosses/117_Boss_KestrelK5Memory.rb` — triggers in **Act V Chapter 20 on BOTH routes**: replaces Day 6 Semifinal **K8** on Map 499 in the **Normal Route**, AND replaces **Gauntlet 6 Bout 4/4 "Kestrel Vane — Hero's Last Stand"** on Map 482 in the **Ruin Route**!)*
+
+**Exact Unlock Prerequisites:**
+1. **Won K1 in Chapter 1 as a full 6v6 battle** (`SW_K1_WON_6V6 = 481`, saving both exact 6-Pokémon K1 teams to `$PokemonGlobal.pf_kestrel_k1_snapshot`).
+2. **Unbeaten against Kestrel across K1–K7** (`$PokemonGlobal.pf_kestrel_lost_bout == false`).
+3. **Normal Route only:** Maxed Kestrel Bond (`bond(:KESTREL) >= 6`). *(On the **Ruin Route**, it triggers regardless of Act IV–V bond drops for devastating thematic contrast!)*
+
+**How the 2-Phase Act V Gauntlet Plays (Zero Return to Overworld!):**
+- **Phase 1 — 5-Stage Seamless Present Doubles ↔ Past K1 3v3 Flashback (`:PRISM_ARENA` ↔ `:MEADOW`):**
+  - **Stage 1A (Present Doubles, `:PRISM_ARENA`, 1 Rift Shield each w/ prism-shatter VFX):** **Absol Lv 92** (`@Scope Lens`) + **Scizor Lv 92** (`@Occa Berry`).
+  - **Stage 1B (Past K1 Flashback — 3v3 Singles, `:MEADOW`, `canLose`):** Seamless Memory Fracture! Swaps to 3 Pokémon from your saved Ch1 K1 party vs 3 of Young Kestrel's K1 Pokémon.
+  - **Stage 1C (Present Doubles, `:PRISM_ARENA`, 1 Rift Shield each; resumes Present HP/PP):** **Salamence Lv 93** (`@Yache Berry`) + **Alakazam Lv 93** (`@Focus Sash`).
+  - **Stage 1D (Past K1 Flashback — 3v3 Singles, `:MEADOW`, `canLose`):** The remaining 3 saved K1 Pokémon on each side!
+  - **Stage 1E (Present Doubles, `:PRISM_ARENA`, 1 Rift Shield each):** **Mawile Lv 94** (`@Fairium Z`) + **Ace Mega Gallade Lv 95** (`@Galladite`).
+- **Mid-Gauntlet Full-Screen CG (`kestrel_gauntlet_shatter`):** Dialogue plays directly over full-screen art (no portrait, no narration) while all six prismatic Mega Orbs ignite in sequence and shatter Voss's gauntlet directly into Phase 2 (**your party receives a FULL HEAL**).
+- **Phase 2 — Resonance Overdrive 6v6 SINGLES (`:PRISM_ARENA`, Lv 94–97):** Each Pokémon emerges from Kestrel's Poké Ball in base form and **immediately Mega Evolves LIVE + triggers a bespoke Stat Boost**, while holding its own **Z-Crystal**!
+
+| Pokémon (Live Mega on Entry!) | Lv | Held Z-Crystal | Entry Overdrive Stat Boost | Rift Shield |
+|---|---|---|---|---|
+| **Mega Absol** | 94 | Darkinium Z | **Attack +1, Speed +1** | No |
+| **Mega Scizor** | 94 | Steelium Z | **Attack +1, Defense +1** | No |
+| **Mega Salamence** | 95 | Dragonium Z | **Attack +1, Speed +1** | No |
+| **Mega Alakazam** | 95 | Psychium Z | **Sp. Atk +1, Speed +1** | No |
+| **Mega Mawile** | 96 | Fairium Z | **Defense +1, Sp. Def +1** | No |
+| **Mega Gallade (Ace)** | 97 | Fightinium Z | **Atk/Def/SpD/Spe +1** | **Yes (1 Shield + Break Surge)** |
+
+- **Rewards (Unique & Unmissable!):**
+  - **LIFE ORB** — the **sole Life Orb obtainable in the entire game**!
+  - Sets **`SW_KESTREL_MEMORY_CLEAR` (`S482 = ON`)**, required alongside `ILSA_RECONCILED` and `:ch21_final == :return` to unlock the true best ending **`END_GOLDEN_DAWN` ("Golden Dawn — True Homecoming")**!
+
+---
+
 **Optional Exhibitions (Days 3–6):**
 - **Pageant Bout (Double, Day 3+):** Dorian ({{TEAMLINE:LEADER_DORIAN|Dorian|90}}) + Rook ({{TEAMLINE:LEADER_ROOK|Rook|90}}).
 - **Morwen's Echo (Day 5+, if `KESTREL_YSOLDE_RECONCILED` & `:ch15_kestrel == :resolve`):** {{TEAMLINE:ECHO_MORWEN|Morwen|90}}.
@@ -2047,7 +2048,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | 7 | **`END_LONG_VIGIL`** | *The Long Vigil* (Grey) | `:ch21_final == :keep` | Full Vigil (`S264`, Spire, Gauntlet, Distortion) |
 | 8 | **`END_UNFINISHED`** | *Homecoming, Unfinished* (Grey) | `:ch21_final == :return` AND (`CONSENT < 12` OR `Resonance < 2` OR unlifted `WAR_OCCUPATION`) | Full Homecoming (`S263`, Spire, Gauntlet, Distortion, Concord Zero; empty pedestals for refusers) |
 | 9 | **`END_EMPTY_LIGHTHOUSE`** | *The Empty Lighthouse* (Grey) | `:ch21_final == :return && KESTREL_LOST` | Full Homecoming (`S263`, Spire, Gauntlet, Distortion, Concord Zero) |
-| **10** | **`END_GOLDEN_DAWN`** | **★ *Golden Dawn (True Homecoming)* (True Best)** | **`:ch21_final == :return` + passes #8–#9 (`CONSENT >= 12`, `Resonance >= 2`, no unlifted `WAR_OCCUPATION`, `!KESTREL_LOST`) + `S482` (`Kestrel K5 Secret Dual-Timeline Gauntlet` clear in Ch12!) + `ILSA_RECONCILED` (`sq_little_owl`)!** | **Full Homecoming (`S263`, all post-game content!)** |
+| **10** | **`END_GOLDEN_DAWN`** | **★ *Golden Dawn (True Homecoming)* (True Best)** | **`:ch21_final == :return` + passes #8–#9 (`CONSENT >= 12`, `Resonance >= 2`, no unlifted `WAR_OCCUPATION`, `!KESTREL_LOST`) + `S482` (`Act V Kestrel Secret Dual-Timeline Gauntlet` clear in Ch20!) + `ILSA_RECONCILED` (`sq_little_owl`)!** | **Full Homecoming (`S263`, all post-game content!)** |
 | 11 | **`END_HOMECOMING`** | *Homecoming* (Good) | `:ch21_final == :return` (passes #8–#9, without both `S482` & `ILSA_RECONCILED`) | Full Homecoming (`S263`, all post-game content!) |
 
 > **Becoming Champion unlocks `S160 POSTGAME = ON` and raises your Player Level Cap from 95 to 100!**

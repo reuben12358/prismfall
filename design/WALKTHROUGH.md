@@ -1,6 +1,6 @@
 # Pokémon Prismfall — Complete Walkthrough (Prologue to Post-Game & Ruin Route)
 
-> A chapter-by-chapter Release Candidate guide in the style of BIGJRA's Reborn, Rejuvenation and Desolation walkthroughs: the order of events, every Pokémon, item and trainer across all **495** compiled maps, every major battle team across Standard/Hard/Casual, all **156** hand-crafted sidequests, every gym & dungeon puzzle solution, the **Cap 100 Post-Game**, the **Kestrel K5 Secret Dual-Timeline Gauntlet**, and the complete **Ruin Route ("Seven Crowns, Zero Light")**.
+> A chapter-by-chapter Release Candidate guide in the style of BIGJRA's Reborn, Rejuvenation and Desolation walkthroughs: the order of events, every Pokémon, item and trainer across all **495** compiled maps, every major battle team across Standard/Hard/Casual, all **156** hand-crafted sidequests, every gym & dungeon puzzle solution, the **Cap 100 Post-Game**, the **Act V Kestrel Secret Dual-Timeline Gauntlet** (Normal & Ruin), and the complete **Ruin Route ("Seven Crowns, Zero Light")**.
 > **Built directly from the live repository files, never from memory.** Story: `story/00_OVERVIEW.md`, `story/04`–`08` (Act docs), `story/10_CHOICES_ENDINGS.md`, `story/11_FINALE_LINES.md`, `story/12_RUIN_ROUTE.md`, `story/14_WAR_AND_BLESSING.md`, `story/16_SIDEQUESTS_AND_BONDS.md`, `story/20_SCRIPT_CH0-2.md` through `story/44_SCRIPT_RUIN_ACT5.md`, `design/CHAPTER_BEATS.md`, `design/NARRATIVE_KEYS.md`. Live data: all **495** compiled maps in `maps_out/Data/`, `pbs/trainers.txt` (2,199 trainers) + `pbs/trainers_trials.txt` (4), `pbs/encounters.txt` + `pbs/encounters_badgetiers.txt`, `plugins/Prismfall Core/` (`001_Config.rb`, `008_Festival_Data.rb`, `012_Narrative_Data.rb`, `016_Ledger.rb`, `033_Finale.rb`, `038_RuinGauntlets.rb`, `039_RuinAtmosphereAndEconomy.rb`), `plugins/Prismfall Bosses/101..117*.rb`, `plugins/Prismfall Trials/110..138*.rb` (**156** live quests, **0** stubs; **137** Event Pokémon), `design/FIELD_DEFAULTS.yaml`, `design/GYM_PUZZLES.md`, `design/DUNGEON_PUZZLES.md`, `design/MEGA_EVOLUTION.md`, `design/Z_MOVES.md`, `design/CAMEOS.md`.
 > **Snapshot:** 2026-12-08 (Release Candidate — Story Reboot + Post-Game + Ruin Route, commit `8c256efa`). Every data table below is rendered directly from the live build via `tools/walkthrough/rebuild.sh`.
 
@@ -34,7 +34,7 @@ Each chapter follows the same structure, in the order you meet it:
 | **Story & Scripts** | **100% live** | Prologue through Chapter 21 (`20_SCRIPT_CH0-2.md`–`40_SCRIPT_CH21.md`), Cap 100 Post-Game (`41_SCRIPT_POSTGAME.md`), and two-tier Ruin Route Act IV–V (`43_SCRIPT_RUIN_ACT4.md`, `44_SCRIPT_RUIN_ACT5.md`). 100% Pokémon-world native. |
 | **Side Quests** | **156 / 156 live (0 stubs)** | All 156 Trials quests across all 8 institutions + Sovereign's Registry + 6 Ruin Sabotage Contracts (`110..125*.rb`) are hand-crafted and playable. |
 | **Game Overs** | **25 / 25 live** | 23 canonical Main-Route Game Overs + 2 Ruin-exclusive Game Overs (`GO_R_WELCOME_BEHIND`, `GO_R_KNEEL`), tracked cross-save in `Prismfall_Ledger.txt`. |
-| **Trainers & Bosses** | **2,203 compiled** | 2,199 in `pbs/trainers.txt` + 4 in `pbs/trainers_trials.txt`, plus 17 multi-bar boss modules (`101..117_Boss_*.rb`), including Kestrel K5 Secret Dual-Timeline Gauntlet (`117`) and 7 Ruin Gauntlets (`038_RuinGauntlets.rb`). |
+| **Trainers & Bosses** | **2,203 compiled** | 2,199 in `pbs/trainers.txt` + 4 in `pbs/trainers_trials.txt`, plus 17 multi-bar boss modules (`101..117_Boss_*.rb`), including Act V Kestrel Secret Dual-Timeline Gauntlet (`117`) and 7 Ruin Gauntlets (`038_RuinGauntlets.rb`). |
 
 ## Level caps (Story Reboot — `plugins/Prismfall Core/001_Config.rb`)
 
@@ -134,7 +134,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | **9** | The Forge & The Broken Mask | **8 Brann Holloway**, Cindervault (Anvil Seal) → *Ironreach Conclave (no gym)* | 60 | Ch9A Caldera Crisis & Light Stone → Ch9B Kaito hosts Ironreach Conclave; K4; **Rowan unmasked**; `:ch9_teo_sable`; Interlude II |
 | **10** | The Seat That Blooms | **9 Juno Hale**, Verdance (Bloom Seal, J3) | 64 | Thornguard occupation; **Loyal Three & Ogerpon** break Elowen's founding lie; Juno claims Verdance's seat |
 | **11** | The Thaw | **10 Anja Sorrel**, Rimeholt (Rime Seal) | 68 | The Thaw & **Kyogre**; Isenmar–Ashkaar Pokémon War declared; Ebbmouth Strike |
-| **12** | Dead Letters | **11 Odessa Gale**, Skyreach (Gale Seal, Double) | 72 | **The Larch Papers** broadcast; Plate Splitter false flag; K5 (or **Secret Dual-Timeline K5 Gauntlet** for the sole **Life Orb**!); Interlude III |
+| **12** | Dead Letters | **11 Odessa Gale**, Skyreach (Gale Seal, Double) | 72 | **The Larch Papers** broadcast; Plate Splitter false flag; K5 (Dead-Letter Archive); Interlude III |
 | **13** | Behind the Glass | **12 Ilsa Marr**, Lucent (Lucid Seal) | 76 | AF 290 Mindscape memory; Rowan's Tribunal & Kaito's Marrowgate confession; **The Fault** *(Tier 1 Ruin entry at Map 743)* |
 | **14** | The Deep Seams | **13 Bastian Ore**, Cragholm (Seam Seal) | 80 | Bastian's AF 290 eyewitness account; **Ring-Day (Mega Ring + Aggronite)**; Badge-case telemetry; **Groudon** |
 | **15** | The Hollow Cathedral | **14 Ysolde Ashgrave**, Gravenmoor (Candle Seal) | 83 | Morwen's Chandelure echo; K6 shatters; **Giratina** in Reverse Depths |
@@ -202,7 +202,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 2. **Tidewatch Station (103).** Larch reads Mum's Letter, pours kelp tea, and introduces **Juno Hale**.
 3. **Choose your starter (Lv 5) & J0 — First Battle vs. Juno (`RIVAL_JUNO` v0):** pick **any Gen 1–9 starter** (Grass / Fire / Water) in the Wayfarer Sanctuary and receive the **Pokédex** (`S103`). **Juno does NOT pick a starter** — she introduces her own **Lv 5 Bounsweet ("Sweetpea")** from Uncle Rowan's Verdance garden and challenges you to a friendly 1v1 first battle (`can_lose: true`, full heal afterward). Then **Kestrel Vane** drops out of the hayloft, claims the counter-type starter to complete the 6-Pokémon squad he trained on the cliffs, and dares you to meet him outside.
 4. **K1 outside Tidewatch Station** (`can_lose: true`, `S104`).
-   > **CRITICAL SECRET ROUTE TIP (Novae-1 Style Lv 20 Skill Check → Kestrel K5 Secret Dual-Timeline Gauntlet & Sole Life Orb):** **K1 is a full 6-Pokémon Level 18–20 team** (`Corvisquire 18, Mightyena 18, Sandile 19, Honedge 19, Kirlia 20, Counter-Starter Stage-1 20` — modeled on Novae Fight 1 in Rejuvenation!). Kestrel explicitly warns you and lets you defer freely (`"Wait — let me catch and train a full team of six first."`) so you can explore, catch 6 Pokémon, and train up to **Cap 20** before fighting him — or take the scripted loss cleanly (`can_lose: true`) if you rush in at Lv 5. Entering **and winning K1 6v6 at Cap 20** captures the K1 6v6 Snapshot (`SW_K1_WON_6V6 = 481`). Combined with **winning every Kestrel fight K1–K4** and **maximising Kestrel's Bond (`≥ 6`) by Chapter 12**, this unlocks the secret **Dual-Timeline K5 Gauntlet ("The Blades That Remember")**, the **sole Life Orb in the entire game**, and the true best ending **`END_GOLDEN_DAWN`**!
+   > **CRITICAL SECRET ROUTE TIP (Novae-1 Style Lv 20 Skill Check → Act V Kestrel Secret Dual-Timeline Gauntlet & Sole Life Orb):** **K1 is a full 6-Pokémon Level 18–20 team** (`Corvisquire 18, Mightyena 18, Sandile 19, Honedge 19, Kirlia 20, Counter-Starter Stage-1 20` — modeled on Novae Fight 1 in Rejuvenation!). Kestrel explicitly warns you and lets you defer freely (`"Wait — let me catch and train a full team of six first."`) so you can explore, catch 6 Pokémon, and train up to **Cap 20** before fighting him — or take the scripted loss cleanly (`can_lose: true`) if you rush in at Lv 5. Entering **and winning K1 6v6 at Cap 20** captures the K1 6v6 Snapshot (`SW_K1_WON_6V6 = 481`). Combined with **winning every Kestrel fight K1–K7** (and **maximising Kestrel's Bond (`≥ 6`)** on the Normal Route), this unlocks the secret **Act V Dual-Timeline Gauntlet ("The Blades That Remember")** in Chapter 20 on **BOTH Normal & Ruin routes**, the **sole Life Orb in the entire game**, and the true best ending **`END_GOLDEN_DAWN`**!
 
 5. Back inside Tidewatch, **Rowan Ashby** (Juno's uncle, Verdance's Grass Warden) tends a sickly Phantump from the Glasswood and gifts a **Miracle Seed** (103).
 6. **Juno's errand ("Biscuit"):** Wenna's Skwovet has bolted toward the old Pruett orchard. Juno joins your side.
@@ -283,10 +283,10 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Poké Ball (14,36) · Potion (114,46) · Miracle Seed (91,62)
 - **Hidden items:** Oran Berry (windfall, 80,20)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Bug Catcher Wim**: Wurmple 6, Spinarak 6, Combee 7
+    - **Bugcatcher Wim**: Wurmple 6, Spinarak 6, Combee 7
     - **Picnicker Ada**: Oddish 6, Budew 7
     - **Camper Joss**: Zigzagoon 6, Shinx 7
-    - **Bug Catcher Dell**: Weedle 6, Caterpie 6, Metapod 7
+    - **Bugcatcher Dell**: Weedle 6, Caterpie 6, Metapod 7
     - **Picnicker Mae**: Fidough 7, Smoliv 7
 
 #### The Glassed Orchard (522)
@@ -334,7 +334,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
-*Tip:* Kestrel fields a serious **Level 18–20 team of six** (`Corvisquire, Mightyena, Sandile, Honedge, Kirlia` + Stage-1 Counter-Starter Lv 20). Tell him to wait, catch and train a full party of 6 up to **Cap 20**, and return to lock in the **K1 6v6 Snapshot (`SW_K1_WON_6V6`)** for Chapter 12's Secret Dual-Timeline K5 Gauntlet!
+*Tip:* Kestrel fields a serious **Level 18–20 team of six** (`Corvisquire, Mightyena, Sandile, Honedge, Kirlia` + Stage-1 Counter-Starter Lv 20). Tell him to wait, catch and train a full party of 6 up to **Cap 20**, and return to lock in the **K1 6v6 Snapshot (`SW_K1_WON_6V6`)** for Act V's Secret Dual-Timeline Gauntlet (Normal & Ruin)!
 
 **Gym 1 — Warden Kaito Ren** (Fighting, `:COLOSSEUM`, Singles, **Cap 20**, Map 111)
 
@@ -450,8 +450,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Gifts:** Sand Shovel (prop-mistress, 66,46) · Prompter's Script + Normal Gem (Prompter's Box, 22,59).
 - **Trainers** (Standard; Hard +1 level, Casual −1):
     - **Juggler Hounds**: Lillipup 13, Yamper 13
-    - **Bird Keeper Lark**: Pikipek 11, Rookidee 13
-    - **Pokémon Ranger Sedge**: Dwebble 13, Nacli 13, Wooloo 15
+    - **Birdkeeper Lark**: Pikipek 11, Rookidee 13
+    - **Pokemonranger F Sedge**: Dwebble 13, Nacli 13, Wooloo 15
 
 #### Saltmere — Promenade & Market (140), Harbour & Breakwater (146), Old Town (147)
 
@@ -639,7 +639,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Gifts:** King's Rock (Crabrawler Ring, 45,101).
 - **Trainers** (Standard; Hard +1 level, Casual −1):
     - **Sailor Morrow**: Finneon 19, Remoraid 19, Crabrawler 19
-    - **Tuber Pip**: Surskit 18, Minccino 19
+    - **Tuber F Pip**: Surskit 18, Minccino 19
     - **Camper Ned**: Bunnelby 18, Nacli 19
 
 #### Brinecut Mine 1F (544) and B1F (545)
@@ -661,8 +661,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Gift:** TM98 Rock Smash (Salt Miner Ebb, 7,30).
 - **Trainers** (Standard; Hard +1 level, Casual −1):
     - **Hiker Bram**: Geodude 18, Roggenrola 19, Nacli 19
-    - **Black Belt Taro**: Machop 19, Timburr 22
-    - **Black Belt Saul**: Machop 22, Crabrawler 25
+    - **Blackbelt Taro**: Machop 19, Timburr 22
+    - **Blackbelt Saul**: Machop 22, Crabrawler 25
 
 *B1F (545):*
 | Method | Pokémon (levels, rate) |
@@ -763,9 +763,9 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Net Ball ×2 (18,12)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
     - **Twins Mo & Jo** (double): Karrablast 25, Shelmet 25
-    - **Bug Catcher Tobin**: Spewpa 22, Spinarak 25, Venonat 28
-    - **Bug Catcher Reed**: Dottler 22, Grubbin 25
-    - **Aroma Lady Petra**: Cutiefly 22, Petilil 25, Budew 25
+    - **Bugcatcher Tobin**: Spewpa 22, Spinarak 25, Venonat 28
+    - **Bugcatcher Reed**: Dottler 22, Grubbin 25
+    - **Aromalady Petra**: Cutiefly 22, Petilil 25, Budew 25
     - **Camper Bram**: Nuzleaf 22, Shroomish 25, Sizzlipede 28
 
 *Briarwick (120):*
@@ -784,10 +784,10 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Granny's Knot (134):** chest holds **Telluric Seed ×2** and **Silk Scarf**.
 - **Gym Trainers:**
 - **Gentleman Bram**: Kakuna 19, Venonat 22, Sewaddle 25 *(map 131)*
-- **Bug Catcher Nell**: Silcoon 19, Sewaddle 19, Spinarak 22 *(map 131)*
+- **Bugcatcher Nell**: Silcoon 19, Sewaddle 19, Spinarak 22 *(map 131)*
 - **Lass Orla**: Cascoon 19, Ledyba 19, Vivillon 22 *(map 131)*
-- **Bug Catcher Hollis**: Spidops 31, Spinarak 31 *(map 132)*
-- **Pokémon Ranger Ash**: Dottler 31, Beautifly 32 *(map 132)*
+- **Bugcatcher Hollis**: Spidops 31, Spinarak 31 *(map 132)*
+- **Pokemonranger M Ash**: Dottler 31, Beautifly 32 *(map 132)*
 
 #### Gossamer Deepwood (525) and Cocoonfall Hollow (548)
 
@@ -809,9 +809,9 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Super Potion (40,31) · Tiny Mushroom (fern bank, 5,29)
 - **Gifts:** Silver Powder & Bright Powder (Shelly, 15,26); glassed Masquerain (Lv 14) at the dew-pond.
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Bug Catcher Linden**: Nincada 30, Ledian 30, Rellor 31
-    - **Poké Maniac Ferris**: Paras 30, Nincada 30, Yanma 31
-    - **Pokémon Ranger Sorrel**: Deerling 30, Skiddo 31
+    - **Bugcatcher Linden**: Nincada 30, Ledian 30, Rellor 31
+    - **Pokemaniac Ferris**: Paras 30, Nincada 30, Yanma 31
+    - **Pokemonranger F Sorrel**: Deerling 30, Skiddo 31
 
 *Cocoonfall Hollow (548):*
 | Method | Pokémon (levels, rate) |
@@ -933,7 +933,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 3. **Frostwick (570–576).** Border House scanner reads `NULL`; Two Hearths inn (573) hosts Tally quests; Rime-silk Loft (574) holds a **Silk Scarf**. *Optional side road:* unhook the customs chain down **Frostflat Causeway (560)** to **The Rehearsal (568)** (frame-step puzzle: TM10 Work Up, Bleed Shard #3, Imposter **Ditto**) and Saltmere's Legion barge (*The Little Crucible*).
 4. **Rimewood Path (578), Wolfsrime (579), Rimewood (562) & Glade (563).** Lantern Birch gifts **Never-Melt Ice**; blue blaze leads to a wild **Stantler** (Lv 19). Rimewood Frost Loom puzzle: **pull left, then right** for Snowball ×2. Glade ice slide from (6,8): **U R U L D R D L U** for **Never-Melt Ice**.
 5. **Gullcry Cliffs (561) & Gullcry Caves (564/565).** Bypass the landslide through **Gullcry Caves (D6, tide toggles every 24 steps; 19-step sandbar shortcut)**. Explore newly built **B1F (565)** for sea-arch pickups.
-6. **K2 — Kestrel Vane** in the tor gap on Gullcry Cliffs (`561`, `:MOUNTAIN`, `S111`). *(Win cleanly to keep your K1–K4 win streak alive for Secret K5!)* Afterwards, ⚑ **`:ch4_kestrel_mourner`**: *kind* (`KESTREL+1`, leaves a note at chapter close) / *blunt* (`KESTREL-2`) / *silent*.
+6. **K2 — Kestrel Vane** in the tor gap on Gullcry Cliffs (`561`, `:MOUNTAIN`, `S111`). *(Win cleanly to keep your K1–K7 win streak alive for Act V's Secret Gauntlet!)* Afterwards, ⚑ **`:ch4_kestrel_mourner`**: *kind* (`KESTREL+1`, leaves a note at chapter close) / *blunt* (`KESTREL-2`) / *silent*.
 7. **Ebbmouth (160–168).** River Ebb stalls for forty seconds (`V108 = 1`). Grab the **Good Rod** at the Anglers' Guild (163). Befriend **Wenlow** on the docks (`CB_WENLOW_DOCKS`, receiving his dented bandage tin story thread). Catch Kestrel's eel-barrel comedy scene (**"He Followed You Here"**) with **Marisol Reyes**, then attend the **Strike Vote** on Mill Quay (167) where **Teo** heckles his sister.
 8. **The Night the Ebb Stopped (160):** The river stalls completely; Pella's punt drifts toward the Guild Mill race. Defeat the Hollow towpath pair and **Teo Reyes** (`HOLLOW_TEO`), haul the gate chain together, and face the Meridian guard. ⚑ **`:ch4_teo`**: *report* (`MERIDIAN+2 HOLLOW-2 MARISOL-4`, Teo hunted; silently arms **Ruin Seed 2 `:RUIN_SEED_EBBMOUTH`**!) / *keep_secret* (`MARISOL+2 HOLLOW+1`) / *confront* (`MARISOL+3`). Check **Reyes House (164)** & **Reyes Cellar (166)** that night.
 9. **Morning After & Gym 4 — Tidelock Gym (170–175):** Beat **Warden Marisol Reyes** (`:WATER_SURFACE`, Singles, **Cap 40**). Win the **Tide Seal / Tideturn Badge (Badge 4)**, **TM03 Water Pulse**, and **Level Cap 40 → 44** (carrying through Chapter 5 and into Ch6!).
@@ -964,9 +964,9 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Never-Melt Ice (tarn, 47,28)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
     - **Twins Kari & Kaia** (double): Swinub 25, Snom 28
-    - **Pokémon Ranger Liv**: Deerling 28, Cubchoo 28
+    - **Pokemonranger F Liv**: Deerling 28, Cubchoo 28
     - **Camper Eirik**: Snorunt 28, Swinub 30
-    - **Black Belt Hrodgar**: Cubchoo 30, Snorunt 30, Stantler 31
+    - **Blackbelt Hrodgar**: Cubchoo 30, Snorunt 30, Stantler 31
 
 *Frostwick (570) & Rime-silk Loft (574):* Snowy Mountain (`:SNOWY_MOUNTAIN`)
 | Method | Pokémon (levels, rate) |
@@ -997,7 +997,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
     - **Hiker Halvor**: Nacli 30, Swinub 31
     - **Lass Tilde**: Swinub 22, Snom 25
     - **Sailor Haakon**: Spheal 25, Cetoddle 28
-    - **Bird Keeper Ailsa**: Wingull 25, Delibird 28
+    - **Birdkeeper Ailsa**: Wingull 25, Delibird 28
 
 | Method | Pokémon (levels, rate) |
 |---|---|
@@ -1020,10 +1020,10 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Never-Melt Ice (birch hollow, 20,27) · Pearl (fall pool, 3,49)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
     - **Hiker Ottar**: Teddiursa 28, Swinub 28
-    - **Pokémon Ranger Ketil**: Buneary 30, Cubchoo 30
+    - **Pokemonranger M Ketil**: Buneary 30, Cubchoo 30
     - **Camper Brand**: Snover 30, Vanillite 30, Carkol 30
     - **Picnicker Hild**: Combee 30, Teddiursa 30, Deerling 31
-    - **Cool Trainer Ragna**: Sneasel 31, Snover 31, Morelull 32
+    - **Cooltrainer F Ragna**: Sneasel 31, Snover 31, Morelull 32
 
 | Method | Pokémon (levels, rate) |
 |---|---|
@@ -1046,8 +1046,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Ice Heal (41,47) · Great Ball (8,34) · Ice Stone (26,33)
 - **Hidden items:** TM07 Hail (37,7)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Bug Catcher Pell**: Snom 28, Tarountula 30
-    - **Pokémon Ranger Orla**: Deerling 28, Snover 30, Stantler 31
+    - **Bugcatcher Pell**: Snom 28, Tarountula 30
+    - **Pokemonranger F Orla**: Deerling 28, Snover 30, Stantler 31
     - **Hiker Ulf**: Teddiursa 28, Bergmite 30
     - **Camper Rook**: Cubchoo 28, Sneasel 30
     - **Twins Ana & Ida** (double): Morelull 30, Snorunt 30
@@ -1062,7 +1062,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Never-Melt Ice (19,13)
 - **Hidden items:** Revive (30,2)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Pokémon Ranger Sigurd**: Stantler 30, Cryogonal 31
+    - **Pokemonranger M Sigurd**: Stantler 30, Cryogonal 31
 
 *Gullcry Cliffs (561) & Gullcry Caves 1F (564) / B1F (565):*
 | Method | Pokémon (levels, rate) |
@@ -1078,9 +1078,9 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Great Ball (5,120) · Mystic Water (52,52) · Ether (40,28)
 - **Hidden items:** Never-Melt Ice (tor, 38,6) · Pearl (shingle, 48,116) · Ice Heal (slide toe, 34,84)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Bird Keeper Wren**: Taillow 25, Ducklett 28, Chatot 28
+    - **Birdkeeper Wren**: Taillow 25, Ducklett 28, Chatot 28
     - **Sailor Haldor**: Wingull 28, Spheal 30
-    - **Cool Trainer Astrid**: Oricorio 30, Cramorant 30, Snorunt 30
+    - **Cooltrainer F Astrid**: Oricorio 30, Cramorant 30, Snorunt 30
     - **Fisherman Kjell**: Magikarp 25, Finneon 28, Wooper 28
 
 | Method | Pokémon (levels, rate) |
@@ -1219,8 +1219,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Gym Trainers:**
 - **Fisherman Gunnar**: Goldeen 28, Barboach 30 *(map 170)*
-- **Swimmer Ingrid**: Buizel 30, Chewtle 30 *(map 171)*
-- **Swimmer Leif**: Arrokuda 31, Psyduck 31 *(map 172)*
+- **Swimmer F Ingrid**: Buizel 30, Chewtle 30 *(map 171)*
+- **Swimmer M Leif**: Arrokuda 31, Psyduck 31 *(map 172)*
 - **Fisherman Oskar**: Barboach 31, Corphish 31 *(map 172)*
 - **Sailor Bjorn**: Wingull 31, Chinchou 32 *(map 173)*
 - **Badge / Seal:** **Tide Seal / Tideturn Badge (Badge 4)**. **TM03 Water Pulse.**
@@ -1282,10 +1282,10 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Big Pearl (Hidden Big Pearl, 66,75)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Youngster Jorun**: Azurill 32, Paldean Wooper 34, Whismur 35, Furret 36
-    - **Pokémon Breeder Solveig**: Oshawott 30, Mudkip 31, Piplup 32, Squirtle 32, Totodile 34
+    - **Pokemonbreeder Solveig**: Oshawott 30, Mudkip 31, Piplup 32, Squirtle 32, Totodile 34
     - **Fisherman Tarjei**: Wiglett 32, Luvdisc 35, Lombre 36
     - **Sailor Aksel**: Lotad 30, Dewpider 35, Shellder 36
-    - **Bird Keeper Sunniva**: Zubat 32, Butterfree 35, Mothim 36
+    - **Birdkeeper Sunniva**: Zubat 32, Butterfree 35, Mothim 36
 
 **The Icecutters' Haul (592):**
 
@@ -1294,7 +1294,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Camper Nils**: Patrat 32, Slakoth 35, Gumshoos 36
     - **Hiker Bodil**: Snom 34, Mudbray 36
-    - **Black Belt Torsten**: Tyrogue 34, Pawmo 36
+    - **Blackbelt Torsten**: Tyrogue 34, Pawmo 36
 
 **Brassfall (590):**
 
@@ -1302,7 +1302,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Star Piece (Hidden Star Piece, 35,29)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Engineer Corwin**: Mareep 31, Pachirisu 36
-    - **Pokémon Breeder Ingvild**: Tepig 30, Chimchar 30, Cyndaquil 30, Charmander 31, Torchic 32
+    - **Pokemonbreeder Ingvild**: Tepig 30, Chimchar 30, Cyndaquil 30, Charmander 31, Torchic 32
 
 **The Icefall Locks (581):**
 
@@ -1311,8 +1311,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Sailor Brede**: Quaxly 30, Sobble 31, Froakie 32, Popplio 34
     - **Engineer Hartley**: Tinkatink 34, Alolan Geodude 35, Plusle 36
-    - **Cool Trainer Ylva**: Poliwag 32, Smoochum 35, Panpour 36
-    - **Pokémon Ranger Alwin**: Gossifleur 32, Bellsprout 35, Wormadam 36
+    - **Cooltrainer F Ylva**: Poliwag 32, Smoochum 35, Panpour 36
+    - **Pokemonranger M Alwin**: Gossifleur 32, Bellsprout 35, Wormadam 36
 
 **Coppice Ride (595):**
 
@@ -1320,9 +1320,9 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Tiny Mushroom (Hidden Tiny Mushroom, 72,57)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Gentleman Osric**: Spearow 32, Pidove 35, Watchog 36
-    - **Pokémon Ranger Hazel**: Snivy 30, Treecko 31, Bulbasaur 32, Chikorita 32, Turtwig 34
+    - **Pokemonranger F Hazel**: Snivy 30, Treecko 31, Bulbasaur 32, Chikorita 32, Turtwig 34
     - **Camper Wat**: Fennekin 30, Fuecoco 31, Scorbunny 32, Litten 34
-    - **Bug Catcher Perkin**: Nymble 32, Burmy 35, Venipede 36
+    - **Bugcatcher Perkin**: Nymble 32, Burmy 35, Venipede 36
     - **Picnicker Tansy**: Seedot 30, Bounsweet 32, Hoppip 35
 
 **Wallshadow Row (594):**
@@ -1330,7 +1330,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Super Potion (22,65) · Great Ball (76,70) · Miracle Seed (117,19)
 - **Hidden items:** Revive (Accord Cave Loose-Brick Revive, 76,18)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Aroma Lady Linnet**: Grookey 30, Sprigatito 31, Chespin 32, Rowlet 34
+    - **Aromalady Linnet**: Grookey 30, Sprigatito 31, Chespin 32, Rowlet 34
     - **Youngster Hodge**: Rattata 32, Nidoran♂ 21, Galarian Zigzagoon 34, Linoone 36
     - **Lass Marigold**: Ralts 32, Nidoran♀ 21, Yungoos 35
     - **Tamer Hob**: Poochyena 32, Purrloin 35, Raticate 36
@@ -1351,7 +1351,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Thunder Stone (3,4) · Elemental Seed (35,27) · Super Potion (27,25)
 - **Hidden items:** Quick Ball (Hidden Quick Ball, 15,5)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Super Nerd Elwin**: Tynamo 36, Minun 38
+    - **Supernerd Elwin**: Tynamo 36, Minun 38
     - **Burglar Nix**: Alolan Rattata 34, Ekans 35, Dustox 36, Beedrill 38
 
 **Sluiceworks Turbine Hall (585):**
@@ -1456,7 +1456,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 **Circuit Gym - Breadboard Hall (191):**
 
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Super Nerd Ohm**: Voltorb 35, Tadbulb 36
+    - **Supernerd Ohm**: Voltorb 35, Tadbulb 36
     - **Scientist Faraday**: Elekid 36, Blitzle 36
 
 **Circuit Gym - Blackout Grid (192):**
@@ -1472,16 +1472,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Luxray | 42 | Magnet | Intimidate | Wild Charge, Crunch, Ice Fang, Volt Switch |
-| Heliolisk | 42 | Sitrus Berry | Dry Skin | Thunderbolt, Hyper Voice, Grass Knot, Volt Switch |
-| Electabuzz | 42 | Synthetic Seed | Static | Thunder Punch, Low Sweep, Ice Punch, Quick Attack |
-| Toxtricity | 43 | Throat Spray | Punk Rock | Thunderbolt, Sludge Bomb, Hyper Voice, Venoshock |
-| Pawmot | 43 | Sitrus Berry | Volt Absorb | Thunder Punch, Close Combat, Ice Punch, Fake Out |
-| Rotom (Wash Rotom) "Camera" | 44 | Sitrus Berry | Levitate | Thunderbolt, Hex, Hydro Pump, Thunder Wave |
+| Kilowattrel | 43 | Focus Sash | Volt Absorb | Discharge, Air Slash, Tailwind, Volt Switch |
+| Luxray | 42 | Shuca Berry | Intimidate | Wild Charge, Crunch, Ice Fang, Volt Switch |
+| Heliolisk | 43 | Synthetic Seed | Dry Skin | Thunderbolt, Hyper Voice, Grass Knot, Eerie Impulse |
+| Toxtricity | 44 | Throat Spray | Punk Rock | Overdrive, Sludge Bomb, Hyper Voice, Eerie Impulse |
+| Pawmot | 43 | Air Balloon | Volt Absorb | Thunder Punch, Close Combat, Ice Punch, Fake Out |
+| Rotom (Wash Rotom) "Camera" | 44 | Rindo Berry | Levitate | Thunderbolt, Hydro Pump, Hex, Will-O-Wisp |
 
-*Bag: Hyper Potion, Hyper Potion; IV 24/28.*
+*Bag: Hyper Potion, Hyper Potion; IV 28.*
 
-- **Hard:** Luxray 43 @Sitrus Berry, Electabuzz 43 @Synthetic Seed, Heliolisk 43 @Expert Belt, Toxtricity 44 @Throat Spray, Pawmot 44 @Focus Sash, Rotom (Wash Rotom) 44 @Leftovers
+- **Hard:** Pincurchin 43 @Terrain Extender, Kilowattrel 43 @Focus Sash, Heliolisk 44 @Synthetic Seed, Toxtricity 44 @Shuca Berry, Pawmot 44 @Focus Sash, Rotom (Wash Rotom) 44 @Rindo Berry
 - **Casual:** Luxray 39 @Magnet, Toxtricity 40, Rotom (Wash Rotom) 41 @Sitrus Berry
 
 *Field note:* `:NEON_GRID` boosts Electric ×1.5 and Steel ×1.2, turns conductive moves (`Flash Cannon`, `Surf`, `Muddy Water`) into dual Electric hits, and prevents sleep. **Ground moves short out the grid** into blackout (while `Charge` reboots it).
@@ -1512,7 +1512,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Gym Trainers:**
 - **Engineer Volta**: Magnemite 35, Pawmi 35 *(map 190)*
-- **Super Nerd Ohm**: Voltorb 35, Tadbulb 36 *(map 191)*
+- **Supernerd Ohm**: Voltorb 35, Tadbulb 36 *(map 191)*
 - **Scientist Faraday**: Elekid 36, Blitzle 36 *(map 191)*
 - **Engineer Kirch**: Chinchou 36, Flaaffy 36, Joltik 38 *(map 192)*
 - **Rocker Amp**: Toxel 36, Pichu 36, Electrike 38 *(map 192)*
@@ -1539,7 +1539,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 3. **The Deep-Works (Aquifer Quarter 204):** A Meridian drill shaft blows, Synchro-Collared Drilbur and an Excadrill scramble free, and Directorate officers grab a caravan child. ⚑ **`:ch6_drillsite`**: *help the Hollow* (`:hollow`, `HOLLOW+2 MERIDIAN-2`, fight a Directorate Sergeant) / *help the Directorate* (`:directorate`, `MERIDIAN+2 VOSS+1`, Mandate Pass — **costs Sahar's Act V Consent!**) / *shout for Sahar* (`:sanctuary`, `ACCORD+2`, Sahar invokes Warden's right of sanctuary).
 4. **Gym 6 — The Dig (210–213):** Solve the sunbeam-crust / Under-Dig drop puzzle and defeat **Warden Sahar Ostrand** (`:DESERT`, Singles, **Cap 48**). Win the **Dune Seal / Sandglass Badge (Badge 6)**, **TM83 Bulldoze**, **HM04 Strength** (from the excavators outside, usable immediately with 6 badges!), and **Level Cap 48 → 52**!
 5. **Marrow Road (620) & Ossuary of Dunes (624/625):** Use Strength to enter the skull door, walk the four living Unown murals with Sahar (`S116`, receive **Duneholt Rubbing**), and feel Groudon's deep-drill tremor. *Optional:* fight the Unown glyph guardian in Script Vault (625) for an **Unown** & **Unown Report** (Spiritomb & Odd Keystone are here too).
-6. **Ossuary Mouth:** Comedy scene **"Lecture, Archaeological"**, then **K3 — Kestrel Vane** (`:DESERT`, `S117`). *(Win cleanly to keep your K1–K4 win streak intact for Secret K5!)* Afterwards, ⚑ **`:ch6_kestrel_rumor`**: *encourage* (`KESTREL+2` now, `KESTREL-3` at Ironreach) / *warn* (`KESTREL-1` now, `KESTREL+2` at Ironreach) / *silent*.
+6. **Ossuary Mouth:** Comedy scene **"Lecture, Archaeological"**, then **K3 — Kestrel Vane** (`:DESERT`, `S117`). *(Win cleanly to keep your K1–K7 win streak intact for Act V's Secret Gauntlet!)* Afterwards, ⚑ **`:ch6_kestrel_rumor`**: *encourage* (`KESTREL+2` now, `KESTREL-3` at Ironreach) / *warn* (`KESTREL-1` now, `KESTREL+2` at Ironreach) / *silent*.
 7. *Optional:* **Sinkfield (628, `:BLEED`):** Warning 3 is pinned to the first rib. ☠ **`GO_SINKFIELD` "Sinkfield"**: step off the bones for the glint on the sand (confirm three times).
 8. **Chapter Close (Duneholt PC 201):** Rowan's message and word from Mirefen point east down the Leach Road (`V102 = 8`).
 
@@ -1572,8 +1572,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Star Piece (gantry gravel, 46,42) · Rare Bone (cutting shale, 104,44)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Engineer Pryce**: Luxio 39, Manectric 40, Electabuzz 41
-    - **Bird Keeper Corbin**: Natu 39, Staravia 40, Drifloon 41
-    - **Super Nerd Tobias**: Cufant 39, Porygon 40, Perrserker 41
+    - **Birdkeeper Corbin**: Natu 39, Staravia 40, Drifloon 41
+    - **Supernerd Tobias**: Cufant 39, Porygon 40, Perrserker 41
 
 **Candle Down (602):**
 
@@ -1591,16 +1591,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Tamer Colm**: Tandemaus 39, Eevee 40, Flaaffy 41
     - **Picnicker Nessa**: Cherubi 39, Hisuian Voltorb 39, Skiploom 40, Sunflora 41
-    - **Psychic Iseult**: Hatenna 39, Chingling 40, Drowzee 41
+    - **Psychic F Iseult**: Hatenna 39, Chingling 40, Drowzee 41
 
 **The Brass Dunes (600):**
 
 - **Items:** Smooth Rock (97,15) · Rare Bone (101,53) · Ultra Ball (24,54) · Hyper Potion (66,20)
 - **Hidden items:** Heat Rock (oasis rim, 50,57) · Star Piece (viaduct drift, 85,29)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Ruin Maniac Hadrian**: Silicobra 39, Drilbur 40, Mawile 41
+    - **Ruinmaniac Hadrian**: Silicobra 39, Drilbur 40, Mawile 41
     - **Camper Idris**: Diglett 39, Diggersby 40, Sandslash 41
-    - **Pokémon Ranger Maren**: Exeggcute 39, Cacnea 40, Swadloon 41
+    - **Pokemonranger F Maren**: Exeggcute 39, Cacnea 40, Swadloon 41
 
 **Copperdune (610):**
 
@@ -1620,7 +1620,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Star Piece (3,18) · Max Ether (2,25) · Hyper Potion (22,7) · Dusk Ball (30,16) · Rare Bone (9,22)
 - **Hidden items:** Synthetic Seed (transformer rim, 18,22)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Poké Maniac Otho**: Bagon 41, Dratini 42, Larvitar 43
+    - **Pokemaniac Otho**: Bagon 41, Dratini 42, Larvitar 43
 
 **The Rib Road (601):**
 
@@ -1628,8 +1628,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Star Piece (rib drift, 23,98) · Soft Sand (missing rib sand, 49,38)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Hiker Zahir**: Rockruff 39, Bonsly 40, Sandile 41
-    - **Black Belt Kadir**: Trapinch 39, Gible 40, Hippopotas 41
-    - **Cool Trainer Rashid**: Sandile 39, Gible 40, Sandshrew 41
+    - **Blackbelt Kadir**: Trapinch 39, Gible 40, Hippopotas 41
+    - **Cooltrainer M Rashid**: Sandile 39, Gible 40, Sandshrew 41
 
 **Sunbleach Flats (613):**
 
@@ -1653,9 +1653,9 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Sun Stone (69,54) · Soft Sand (26,15) · Hyper Potion (34,53) · Ultra Ball (88,15) · Dusk Ball (104,53) · Rare Bone (120,42) · Smooth Rock (40,26)
 - **Hidden items:** Star Piece (dig pit, 63,55) · Nugget (marrow bone pile, 98,38)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Ruin Maniac Cyrus**: Trapinch 43, Silicobra 44, Hippopotas 45
+    - **Ruinmaniac Cyrus**: Trapinch 43, Silicobra 44, Hippopotas 45
     - **Hiker Tariq**: Naclstack 43, Klawf 44, Sandslash 45
-    - **Cool Trainer Soraya**: Hippopotas 43, Krokorok 44, Mudbray 45
+    - **Cooltrainer F Soraya**: Hippopotas 43, Krokorok 44, Mudbray 45
     - **Tamer Jamil**: Persian 42, Girafarig 43, Mudsdale 44, Ursaring 45
 
 **Ossuary of Dunes (624):**
@@ -1663,9 +1663,9 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Ultra Ball (3,20) · Sun Stone (3,30) · Rare Bone (40,30) · Dusk Ball (40,20) · Hyper Potion (15,8)
 - **Hidden items:** Star Piece (pool stone, 19,25)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Ruin Maniac Anwar**: Flittle 44, Bronzor 45, Unown 46, Houndstone 47
+    - **Ruinmaniac Anwar**: Flittle 44, Bronzor 45, Unown 46, Houndstone 47
     - **Channeler Shirin**: Greavard 45, Sableye 46, Cofagrigus 47
-    - **Poké Maniac Faisal**: Baltoy 44, Marowak 45, Runerigus 46, Rampardos 47
+    - **Pokemaniac Faisal**: Baltoy 44, Marowak 45, Runerigus 46, Rampardos 47
 
 **Ossuary of Dunes - Script Vault (625):**
 
@@ -1677,7 +1677,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Telluric Seed (7,9) · Soft Sand (28,9) · Dusk Ball (8,22) · Rare Bone (27,22)
 - **Hidden items:** Star Piece (bone rib socket, 18,12)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Pokémon Ranger Edmund**: Palpitoad 43, Marshtomp 44, Quagsire 45, Whiscash 46
+    - **Pokemonranger M Edmund**: Palpitoad 43, Marshtomp 44, Quagsire 45, Whiscash 46
     - **Lass Marjory**: Pidgeotto 44, Alolan Diglett 44, Tranquill 45, Vigoroth 46
 
 ### Key battles
@@ -1686,16 +1686,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Hippowdon | 46 | Smooth Rock | Sand Stream | Earthquake, Crunch, Yawn, Stealth Rock |
-| Dugtrio | 46 | Focus Sash | Sand Veil | Earthquake, Sucker Punch, Rock Slide, Bulldoze |
-| Sandaconda | 46 | Telluric Seed | Sand Spit | Bulldoze, Glare, Rock Slide, Coil |
-| Krookodile | 47 | Sitrus Berry | Moxie | Crunch, Stomping Tantrum, Rock Slide, Fire Fang |
-| Excadrill | 47 | Sitrus Berry | Sand Rush | Drill Run, Iron Head, Rock Slide, Rapid Spin |
-| Claydol "Effigy" | 49 | Leftovers | Levitate | Earth Power, Psychic, Ice Beam, Rapid Spin |
+| Hippowdon | 46 | Rindo Berry | Sand Stream | Stealth Rock, Sand Tomb, Yawn, Slack Off |
+| Runerigus | 46 | Colbur Berry | Wandering Spirit | Earthquake, Poltergeist, Will-O-Wisp, Haze |
+| Sandaconda | 47 | Telluric Seed | Sand Spit | Coil, Earthquake, Rock Slide, Glare |
+| Krookodile | 47 | Yache Berry | Intimidate | Knock Off, Earthquake, Fire Fang, Taunt |
+| Excadrill | 48 | Passho Berry | Sand Rush | Drill Run, Iron Head, Rock Slide, Swords Dance |
+| Claydol "Effigy" | 49 | Rindo Berry | Levitate | Scorching Sands, Psychic, Ice Beam, Calm Mind |
 
-*Bag: Hyper Potion, Hyper Potion; IV 31.*
+*Bag: Hyper Potion, Hyper Potion; IV 28.*
 
-- **Hard:** Hippowdon 47 @Smooth Rock, Dugtrio 47 @Focus Sash, Sandaconda 47 @Telluric Seed, Krookodile 48 @Expert Belt, Excadrill 49 @Sitrus Berry, Claydol 50 @Leftovers
+- **Hard:** Hippowdon 47 @Rocky Helmet, Dugtrio 48 @Focus Sash, Sandaconda 48 @Telluric Seed, Krookodile 49 @Choice Scarf, Excadrill 49 @Passho Berry, Claydol 50 @Weakness Policy
 - **Casual:** Hippowdon 43 @Smooth Rock, Krookodile 44, Claydol 45 @Soft Sand
 
 *Field note:* `:DESERT` boosts Ground & Fire ×1.2, weakens Water (×0.8) and Ice (×0.75), activates sand abilities automatically, and lets Ground types burrow (special attacks deal ×0.67). Rain or three Water moves flip it into a **Superbloom**!
@@ -1706,14 +1706,15 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
 | Staraptor | 46 | Sharp Beak | Intimidate | Brave Bird, Close Combat, Quick Attack, U-turn |
-| Scizor | 46 | Sitrus Berry | Technician | Bullet Punch, X-Scissor, Aerial Ace, Swords Dance |
-| Krookodile | 47 | Soft Sand | Moxie | Crunch, Earthquake, Rock Slide, Taunt |
+| Krookodile | 46 | Yache Berry | Intimidate | Knock Off, Earthquake, Rock Slide, Taunt |
+| Scizor | 47 | Occa Berry | Technician | Bullet Punch, U-turn, Dual Wingbeat, Swords Dance |
+| Zweilous | 47 | Eviolite | Hustle | Crunch, Dragon Pulse, Body Slam, Taunt |
 | Doublade | 48 | Eviolite | No Guard | Iron Head, Shadow Sneak, Sacred Sword, Swords Dance |
-| **Starter**† | 49 | Expert Belt | Blaze | (regenerated for the swapped species) |
+| **Starter**† | 49 | Charti Berry | Blaze | (regenerated for the swapped species) |
 
-*Bag: Hyper Potion, Hyper Potion; IV 26/28.*
+*Bag: Hyper Potion, Hyper Potion; IV 28.*
 
-- **Hard:** Staraptor 47 @Sharp Beak, Scizor 47 @Metal Coat, Krookodile 48 @Soft Sand, Zweilous 48 @Eviolite, Doublade 49 @Eviolite, Starter 50 @Expert Belt
+- **Hard:** Staraptor 47 @Sharp Beak, Krookodile 47 @Yache Berry, Scizor 48 @Occa Berry, Zweilous 48 @Eviolite, Doublade 49 @Eviolite, Starter 50 @Charti Berry
 - **Casual:** Staraptor 44 @Sitrus Berry, Doublade 45 @Eviolite, Starter 46 @Sitrus Berry
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
@@ -1751,8 +1752,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Gym Trainers:**
 - **Picnicker Layla**: Pansage 41, Toedscool 42, Mudbray 43 *(map 210)*
 - **Hiker Osman**: Archen 41, Corsola 42, Sudowoodo 43 *(map 211)*
-- **Ruin Maniac Darius**: Larvitar 41, Tirtouga 42, Gligar 43 *(map 211)*
-- **Ruin Maniac Farah**: Cranidos 41, Graveler 42, Dugtrio 43 *(map 212)*
+- **Ruinmaniac Darius**: Larvitar 41, Tirtouga 42, Gligar 43 *(map 211)*
+- **Ruinmaniac Farah**: Cranidos 41, Graveler 42, Dugtrio 43 *(map 212)*
 - **Hiker Burak**: Shieldon 41, Graveler 42, Dugtrio 43 *(map 212)*
 - **Badge / Seal:** **Dune Seal / Sandglass Badge (Badge 6)**. **TM83 Bulldoze.**
 - **Level cap after:** **52**.
@@ -1806,8 +1807,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Smooth Rock (15,17) · Twisted Spoon (56,17) · Ultra Ball (47,48)
 - **Hidden items:** Nugget (Hidden 632 Nugget, 36,15)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Psychic Ezra**: Gothita 42, Solosis 43, Spoink 44, Wobbuffet 45
-    - **Black Belt Navid**: Pancham 43, Machoke 44, Primeape 45
+    - **Psychic M Ezra**: Gothita 42, Solosis 43, Spoink 44, Wobbuffet 45
+    - **Blackbelt Navid**: Pancham 43, Machoke 44, Primeape 45
     - **Picnicker Dalia**: Toedscool 43, Bayleef 44, Dartrix 45
 
 **The Leach Canyons (621):**
@@ -1816,7 +1817,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Rare Bone (Hidden 621 RareBone, 64,44)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Burglar Crake**: Shroodle 43, Glimmet 44, Ivysaur 45
-    - **Super Nerd Linus**: Galarian Meowth 42, Gulpin 43, Arbok 44, Grafaiai 45
+    - **Supernerd Linus**: Galarian Meowth 42, Gulpin 43, Arbok 44, Grafaiai 45
     - **Fisherman Dunn**: Croconaw 43, Bibarel 44, Brionne 45
     - **Mandate Officer** + **Mandate Officer** (double): Magneton 45, Pawniard 44 / Klefki 45, Electabuzz 46
 
@@ -1830,8 +1831,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Leaf Stone (60,38) · Net Ball (61,8) · Antidote (11,27)
 - **Hidden items:** Tiny Mushroom (Hidden 634 TinyMushroom, 31,47)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Aroma Lady Melisande**: Applin 42, Kirlia 43, Floette 44, Mr. Mime 45
-    - **Bug Catcher Kit**: Wimpod 42, Pineco 43, Rabsca 44, Scyther 45
+    - **Aromalady Melisande**: Applin 42, Kirlia 43, Floette 44, Mr. Mime 45
+    - **Bugcatcher Kit**: Wimpod 42, Pineco 43, Rabsca 44, Scyther 45
     - **Fisherman Aylmer**: Horsea 42, Shellos 43, Staryu 44, Wugtrio 45
     - **Twins Tilly & Milly** (double): Dolliv 44, Grotle 45
 
@@ -1841,7 +1842,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Balm Mushroom (Hidden 633 BalmMushroom, 58,77)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Biker Rudge**: Zorua 43, Alolan Meowth 43, Maschiff 44, Murkrow 45
-    - **Cue Ball Knox**: Riolu 43, Croagunk 44, Hisuian Sneasel 44, Gurdurr 45
+    - **Cueball Knox**: Riolu 43, Croagunk 44, Hisuian Sneasel 44, Gurdurr 45
     - **Youngster Tad**: Tentacool 43, Whirlipede 44, Venomoth 45
 
 **Mirefen (220):**
@@ -1867,21 +1868,21 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Star Piece (Hidden 645 StarPiece, 27,33)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Burglar Soot**: Morpeko 49, Cacturne 50, Malamar 51
-    - **Poké Maniac Quill**: Jangmo-o 48, Golbat 49, Scolipede 50, Muk 51
+    - **Pokemaniac Quill**: Jangmo-o 48, Golbat 49, Scolipede 50, Muk 51
 
 **The Weeping Fen (648):**
 
 - **Items:** Dusk Stone (67,25) · Revive (7,22) · Antidote (62,45)
 - **Hidden items:** Big Mushroom (Hidden 648 BigMushroom, 37,42)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Apostate Wick**: Chimecho 46, Bronzong 46, Musharna 47, Gardevoir 47, Dusclops 48
+    - **Apostate Wick**: Chimecho 47, Bronzong 48, Musharna 48, Gardevoir 49, Cofagrigus 49, Dusclops 50
     - **Channeler Lenore**: Galarian Corsola 48, Honedge 49, Frillish 50, Dusclops 51
 
 **Mirefen Gym - Entrance (230):**
 
 - **Items:** Hyper Potion (17,11)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Aroma Lady Rue**: Gloom 44, Roselia 45, Floragato 46, Thwackey 47
+    - **Aromalady Rue**: Gloom 44, Roselia 45, Floragato 46, Thwackey 47
 
 **Mirefen Gym - Puzzle Room 1 (231):**
 
@@ -1902,15 +1903,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Whimsicott | 49 | Sitrus Berry | Prankster | Energy Ball, Moonblast, Misty Terrain, Tailwind |
+| Whimsicott | 49 | Focus Sash | Prankster | Misty Terrain, Encore, Tailwind, Moonblast |
 | Floette | 49 | Eviolite | Flower Veil | Moonblast, Energy Ball, Wish, Protect |
-| Lilligant | 49 | Magical Seed | Own Tempo | Giga Drain, Quiver Dance, Sleep Powder, Synthesis |
-| Roserade | 50 | Black Sludge | Technician | Giga Drain, Sludge Bomb, Dazzling Gleam, Synthesis |
-| Steenee "Sweetpea" | 51 | Eviolite | Oblivious | Stomp, Razor Leaf, Play Rough, Synthesis |
+| Lilligant | 50 | Synthetic Seed | Own Tempo | Petal Dance, Quiver Dance, Sleep Powder, Giga Drain |
+| Shiinotic | 50 | Coba Berry | Effect Spore | Spore, Strength Sap, Moonblast, Giga Drain |
+| Roserade | 51 | Occa Berry | Technician | Leaf Storm, Sludge Bomb, Dazzling Gleam, Synthesis |
+| Steenee "Sweetpea" | 52 | Eviolite | Oblivious | Seed Bomb, Play Rough, Low Sweep, Rapid Spin |
 
-*Bag: Hyper Potion; IV 18/20/22.*
+*Bag: Hyper Potion, Hyper Potion; IV 31.*
 
-- **Hard:** Whimsicott 50 @Focus Sash, Floette 50 @Eviolite, Lilligant 50 @Magical Seed, Roserade 51 @Black Sludge, Steenee 51 @Eviolite
+- **Hard:** Whimsicott 50 @Focus Sash, Floette 50 @Eviolite, Lilligant 51 @Synthetic Seed, Shiinotic 51 @Coba Berry, Roserade 52 @Occa Berry, Steenee 53 @Eviolite
 - **Casual:** Whimsicott 47, Roserade 48, Steenee 49 @Sitrus Berry
 
 *Field note:* `:CORROSIVE_MIRE` adds Poison typing to Grass moves and lets Poison hit Steel super effectively, though Juno's Whimsicott may cleanse the mire with `Misty Terrain`. Fire and Flying answer her cleanly.
@@ -1919,15 +1921,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Chimecho | 46 | Sitrus Berry | Levitate | Heal Bell, Echoed Voice, Extrasensory, Yawn |
-| Bronzong | 46 | Sitrus Berry | Levitate | Gyro Ball, Extrasensory, Confuse Ray, Safeguard |
-| Musharna | 47 | Sitrus Berry | Forewarn | Dazzling Gleam, Psybeam, Moonlight, Yawn |
-| Gardevoir | 47 | Sitrus Berry | Synchronize | Dazzling Gleam, Psychic, Heal Pulse, Calm Mind |
-| Dusclops "Sexton" | 48 | Eviolite | Pressure | Night Shade, Shadow Sneak, Will-O-Wisp, Pain Split |
+| Chimecho | 47 | Focus Sash | Levitate | Heal Bell, Hyper Voice, Yawn, Taunt |
+| Bronzong | 48 | Mental Herb | Levitate | Trick Room, Stealth Rock, Gyro Ball, Explosion |
+| Musharna | 48 | Colbur Berry | Synchronize | Psychic, Dazzling Gleam, Moonlight, Yawn |
+| Gardevoir | 49 | Magical Seed | Trace | Psychic, Dazzling Gleam, Mystical Fire, Calm Mind |
+| Cofagrigus | 49 | Leftovers | Mummy | Shadow Ball, Body Press, Will-O-Wisp, Pain Split |
+| Dusclops "Sexton" | 50 | Eviolite | Frisk | Night Shade, Shadow Sneak, Will-O-Wisp, Pain Split |
 
-*Bag: Hyper Potion, Hyper Potion; IV 18.*
+*Bag: Hyper Potion, Hyper Potion; IV 31/31,31,31,0,31,31.*
 
-- **Hard:** Chimecho 47 @Sitrus Berry, Bronzong 47 @Sitrus Berry, Musharna 48 @Sitrus Berry, Gardevoir 48 @Sitrus Berry, Dusclops 48 @Eviolite
+- **Hard:** Chimecho 48 @Focus Sash, Bronzong 49 @Mental Herb, Musharna 49 @Colbur Berry, Gardevoir 50 @Magical Seed, Cofagrigus 50 @Leftovers, Dusclops 51 @Eviolite
 - **Casual:** Chimecho 44 @Sitrus Berry, Musharna 45 @Sitrus Berry, Dusclops 46 @Sitrus Berry
 
 **Optional — Riot Punk Zara (Original Nadir Muralist, Mirefen Stilt-Walks `220`)**
@@ -1948,16 +1951,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Galarian Weezing | 49 | Black Sludge | Levitate | Strange Steam, Sludge, Heat Wave, Protect |
-| Amoonguss | 50 | Black Sludge | Effect Spore | Giga Drain, Clear Smog, Stun Spore, Protect |
-| Crobat | 50 | Synthetic Seed | Inner Focus | Cross Poison, Wing Attack, Bite, Tailwind |
-| Salazzle | 50 | Black Sludge | Corrosion | Fake Out, Venoshock, Heat Wave, Protect |
-| Drapion | 51 | Sitrus Berry | Battle Armor | Cross Poison, Knock Off, Earthquake, Protect |
-| Toxapex "Ward" | 53 | Black Sludge | Merciless | Venoshock, Scald, Baneful Bunker, Recover |
+| Galarian Weezing | 50 | Shuca Berry | Levitate | Strange Steam, Sludge Bomb, Heat Wave, Protect |
+| Amoonguss | 50 | Coba Berry | Regenerator | Rage Powder, Spore, Clear Smog, Protect |
+| Crobat | 51 | Synthetic Seed | Inner Focus | Acrobatics, Cross Poison, Tailwind, Taunt |
+| Glimmora | 51 | Focus Sash | Toxic Debris | Mortal Spin, Sludge Wave, Earth Power, Spiky Shield |
+| Drapion | 52 | Shuca Berry | Sniper | Cross Poison, Knock Off, Stomping Tantrum, Protect |
+| Toxapex "Ward" | 53 | Payapa Berry | Merciless | Venoshock, Scald, Baneful Bunker, Wide Guard |
 
 *Bag: Hyper Potion, Hyper Potion; IV 31.*
 
-- **Hard:** Galarian Weezing 51 @Black Sludge, Amoonguss 52 @Black Sludge, Crobat 51 @Synthetic Seed, Salazzle 51 @Black Sludge, Drapion 53 @Life Orb, Toxapex 54 @Rocky Helmet
+- **Hard:** Galarian Weezing 51 @Red Card, Amoonguss 52 @Covert Cloak, Crobat 52 @Synthetic Seed, Salazzle 53 @Focus Sash, Galarian Slowking 53 @Assault Vest, Toxapex 54 @Rocky Helmet
 - **Casual:** Galarian Weezing 47 @Black Sludge, Amoonguss 48 @Black Sludge, Drapion 48 @Scope Lens, Toxapex 49 @Black Sludge
 
 *Field note:* `:CORROSIVE_MIRE` boosts Poison ×1.5 (secondary effects ×1.5 likely), **Poison hits Steel super effectively**, and Grass/mud moves gain Poison typing. **`Misty Terrain` or `Purify` cleanses the mire into `:WATER_SURFACE`!**
@@ -1983,7 +1986,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Puzzle (5/10, "dose makes the cure"):** Balance corrosive vats with neutralising tincture valves (too little stays lethal, too much crystallises) across the dispensary rooms (230–232) to unlock the Conservatory Floor (233).
 - **Gym Trainers:**
-- **Aroma Lady Rue**: Gloom 44, Roselia 45, Floragato 46, Thwackey 47 *(map 230)*
+- **Aromalady Rue**: Gloom 44, Roselia 45, Floragato 46, Thwackey 47 *(map 230)*
 - **Scientist Hester**: Stunky 45, Koffing 46, Haunter 47 *(map 231)*
 - **Burglar Finch**: Salandit 45, Stunky 46, Ariados 47 *(map 231)*
 - **Scientist Lorcan**: Nidorina 45, Nidorino 46, Weepinbell 47 *(map 232)*
@@ -2058,20 +2061,20 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Big Mushroom (Hidden 640 BigMushroom, 45,22)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Fisherman Gil**: Clauncher 46, Clamperl 47, Hisuian Qwilfish 48, Lanturn 49
-    - **Pokémon Ranger Fenella**: Quilladin 46, Servine 47, Carnivine 48, Victreebel 49
-    - **Cue Ball Brakk**: Croagunk 46, Primeape 47, Crawdaunt 48, Skuntank 49
-    - **Bug Catcher Midge**: Lokix 47, Seviper 48, Swalot 49
+    - **Pokemonranger F Fenella**: Quilladin 46, Servine 47, Carnivine 48, Victreebel 49
+    - **Cueball Brakk**: Croagunk 46, Primeape 47, Crawdaunt 48, Skuntank 49
+    - **Bugcatcher Midge**: Lokix 47, Seviper 48, Swalot 49
 
 **Lake Sallow (641):**
 
 - **Items:** Water Stone (69,38) · Damp Rock (28,46) · Ultra Ball (8,34)
 - **Hidden items:** Big Pearl (Hidden 641 BigPearl, 46,25)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Swimmer Dale**: Ducklett 47, Slowpoke 48, Poliwhirl 49
-    - **Swimmer Nerys**: Azumarill 47, Lumineon 48, Kingler 49
+    - **Swimmer M Dale**: Ducklett 47, Slowpoke 48, Poliwhirl 49
+    - **Swimmer F Nerys**: Azumarill 47, Lumineon 48, Kingler 49
     - **Fisherman Pike**: Seadra 47, Seaking 48, Araquanid 49
     - **Sailor Madoc**: Frogadier 46, Quaxwell 47, Masquerain 48, Swanna 49
-    - **Tuber Finn**: Feebas 47, Zangoose 48, Basculin 49
+    - **Tuber M Finn**: Feebas 47, Zangoose 48, Basculin 49
 
 **Scaldwater (650):**
 
@@ -2083,10 +2086,10 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Sun Stone (12,24) · Net Ball (58,22) · Shell Bell (50,41)
 - **Hidden items:** Pearl String (Hidden 658 PearlString, 28,41)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Tuber Kiki**: Prinplup 47, Pyukumuku 48, Dewott 49
-    - **Swimmer Leilani**: Wishiwashi 46, Wartortle 47, Drizzile 48, Sharpedo 49
+    - **Tuber F Kiki**: Prinplup 47, Pyukumuku 48, Dewott 49
+    - **Swimmer F Leilani**: Wishiwashi 46, Wartortle 47, Drizzile 48, Sharpedo 49
     - **Beauty Noelani**: Fomantis 46, Steenee 47, Grovyle 48, Tropius 49, Alolan Exeggutor 49
-    - **Bird Keeper Keoni**: Swablu 46, Corvisquire 47, Minior 48, Toucannon 49
+    - **Birdkeeper Keoni**: Swablu 46, Corvisquire 47, Minior 48, Toucannon 49
     - **Fisherman Makoa**: Mantyke 45, Carvanha 47, Seel 48
 
 **The Pyre Road (652):**
@@ -2097,7 +2100,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
     - **Tamer Kael**: Vulpix 46, Pansear 47, Braixen 48, Paldean (Blaze Breed) Tauros 48, Crocalor 49
     - **Burglar Scorch**: Fletchinder 47, Charmeleon 48, Quilava 49
     - **Lass Asha**: Darumaka 47, Magby 48, Litleo 49
-    - **Cool Trainer Varro**: Raboot 47, Torracat 48, Camerupt 49
+    - **Cooltrainer M Varro**: Raboot 47, Torracat 48, Camerupt 49
 
 **Cindervault - Forge Terraces (240):**
 
@@ -2112,7 +2115,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Fire Stone (47,11) · Hyper Potion (7,29)
 - **Hidden items:** Magmarizer (Hidden 664 Magmarizer, 15,12)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Black Belt Ragnar**: Emboar 53, Blaziken 54, Infernape 55
+    - **Blackbelt Ragnar**: Emboar 53, Blaziken 54, Infernape 55
     - **Hiker Magda**: Lairon 53, Magcargo 54, Golem 55
 
 **The Cinderhorn 2F (665):**
@@ -2120,14 +2123,14 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Max Potion (47,43) · Flame Orb (11,22)
 - **Hidden items:** Heat Rock (Hidden 665 HeatRock, 43,22)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Super Nerd Wendel**: Ponyta 53, Heatmor 54, Ceruledge 55
+    - **Supernerd Wendel**: Ponyta 53, Heatmor 54, Ceruledge 55
 
 **The Cinderhorn Caldera (666):**
 
 - **Items:** TM26 Earthquake (16,25) · Star Piece (16,23)
 - **Hidden items:** Full Restore (Hidden 666 FullRestore, 27,12)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Cool Trainer Dorn**: Salazzle 53, Simisear 54, Magmortar 55
+    - **Cooltrainer M Dorn**: Salazzle 53, Simisear 54, Magmortar 55
 
 **The Ashmarch (660):**
 
@@ -2136,7 +2139,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Hiker Tuff**: Slugma 51, Hisuian Growlithe 51, Charcadet 52, Houndoom 53
     - **Camper Embry**: Growlithe 50, Scovillain 51, Magmar 52, Armarouge 53
-    - **Bird Keeper Vesna**: Noctowl 51, Skarmory 52, Talonflame 53
+    - **Birdkeeper Vesna**: Noctowl 51, Skarmory 52, Talonflame 53
 
 **The Ironway (661):**
 
@@ -2145,16 +2148,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Hiker Bruna**: Anorith 51, Lileep 52, Bastiodon 53
     - **Engineer Jory**: Klink 50, Ferroseed 51, Pincurchin 52, Togedemaru 53
-    - **Crush Girl Kerra**: Scraggy 51, Sawk 52, Throh 53
+    - **Crushgirl Kerra**: Scraggy 51, Sawk 52, Throh 53
 
 **The Cinderglass Barrens (662):**
 
 - **Items:** Fire Stone (22,65) · Ground Gem (104,65) · Hyper Potion (53,32) · Dusk Ball (112,26)
 - **Hidden items:** Stardust (Hidden 662 Stardust, 74,38)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Ruin Maniac Varrick**: Solrock 51, Garganacl 52, Hippowdon 53
+    - **Ruinmaniac Varrick**: Solrock 51, Garganacl 52, Hippowdon 53
     - **Biker Slag**: Krokorok 51, Clodsire 52, Nidoking 53
-    - **Poké Maniac Gideon**: Axew 50, Vibrava 51, Tyrunt 52, Dipplin 53
+    - **Pokemaniac Gideon**: Axew 50, Vibrava 51, Tyrunt 52, Dipplin 53
 
 **Glasswake (670):**
 
@@ -2167,7 +2170,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Nugget (Hidden 672 Nugget, 32,114)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Burglar Latch**: Varoom 51, Tinkatuff 52, Drapion 53
-    - **Cue Ball Dregs**: Meditite 51, Scraggy 52, Toxicroak 53
+    - **Cueball Dregs**: Meditite 51, Scraggy 52, Toxicroak 53
     - **Gambler Marlow**: Loudred 51, Absol 52, Krookodile 53
 
 **The Wyrmtongue (673):**
@@ -2177,7 +2180,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Sailor Marek**: Kabuto 51, Omanyte 52, Wailmer 53
     - **Fisherman Ostap**: Finizen 51, Wailmer 52, Swanna 53
-    - **Cool Trainer Ilka**: Goomy 51, Fraxure 52, Gabite 53
+    - **Cooltrainer F Ilka**: Goomy 51, Fraxure 52, Gabite 53
 
 **Ironreach (260):**
 
@@ -2196,15 +2199,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Bronzong | 56 | Damp Rock | Heatproof | Rain Dance, Gyro Ball, Extrasensory, Confuse Ray |
-| Magneton | 56 | Eviolite | Sturdy | Thunder, Flash Cannon, Thunder Wave, Rain Dance |
-| Castform | 57 | Sitrus Berry | Forecast | Rain Dance, Weather Ball, Thunder, Ice Beam |
-| Rotom (Wash Rotom) | 57 | Sitrus Berry | Levitate | Hydro Pump, Thunder, Rain Dance, Hex |
-| Porygon2 "Probe" | 58 | Eviolite | Download | Tri Attack, Ice Beam, Thunderbolt, Recover |
+| Pelipper | 55 | Damp Rock | Drizzle | Scald, Hurricane, U-turn, Roost |
+| Bronzong | 55 | Red Card | Heatproof | Stealth Rock, Gyro Ball, Earthquake, Explosion |
+| Magneton | 56 | Eviolite | Sturdy | Thunder, Flash Cannon, Volt Switch, Tri Attack |
+| Castform | 56 | Focus Sash | Forecast | Weather Ball, Thunder, Hurricane, Ice Beam |
+| Rotom (Wash Rotom) | 57 | Rindo Berry | Levitate | Hydro Pump, Thunder, Will-O-Wisp, Volt Switch |
+| Porygon2 "Probe" | 58 | Eviolite | Download | Tri Attack, Ice Beam, Thunder, Recover |
 
-*Bag: Hyper Potion, Hyper Potion; IV 24.*
+*Bag: Hyper Potion, Hyper Potion; IV 31/31,31,31,0,31,31.*
 
-- **Hard:** Bronzong 57 @Damp Rock, Magneton 57 @Eviolite, Castform 58 @Sitrus Berry, Rotom (Wash Rotom) 58 @Sitrus Berry, Porygon2 58 @Eviolite
+- **Hard:** Pelipper 56 @Damp Rock, Bronzong 56 @Red Card, Magneton 57 @Eviolite, Castform 57 @Focus Sash, Rotom (Wash Rotom) 58 @Rindo Berry, Porygon2 59 @Eviolite
 - **Casual:** Bronzong 54 @Sitrus Berry, Magneton 54 @Sitrus Berry, Porygon2 56 @Sitrus Berry
 
 *Field note:* His Bronzong's Damp Rock Rain Dance acts as "the dampers", quenching `:VOLCANIC` into `:ASHEN_WASTE` (Cinderglass).
@@ -2213,16 +2217,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Torkoal | 53 | Heat Rock | Drought | Lava Plume, Earth Power, Will-O-Wisp, Clear Smog |
-| Camerupt | 54 | Cameruptite | Magma Armor | Lava Plume, Earth Power, Rock Slide, Amnesia |
-| Magmortar | 54 | Charcoal | Flame Body | Flamethrower, Thunderbolt, Clear Smog, Confuse Ray |
-| Arcanine | 55 | Sitrus Berry | Intimidate | Flare Blitz, Crunch, Extreme Speed, Roar |
-| Ceruledge | 55 | Expert Belt | Flash Fire | Bitter Blade, Shadow Claw, Shadow Sneak, Swords Dance |
-| Coalossal "Anvil" | 57 | Sitrus Berry | Steam Engine | Tar Shot, Heat Crash, Smack Down, Rock Slide |
+| Torkoal | 54 | Heat Rock | Drought | Lava Plume, Solar Beam, Earth Power, Clear Smog |
+| Camerupt | 54 | Passho Berry | Magma Armor | Lava Plume, Earth Power, Rock Slide, Stealth Rock |
+| Magmortar | 55 | Shuca Berry | Flame Body | Flamethrower, Thunderbolt, Solar Beam, Scorching Sands |
+| Arcanine | 55 | Shuca Berry | Intimidate | Flare Blitz, Wild Charge, Extreme Speed, Roar |
+| Ceruledge | 56 | Focus Sash | Flash Fire | Bitter Blade, Shadow Claw, Shadow Sneak, Swords Dance |
+| Coalossal "Anvil" | 57 | Passho Berry | Steam Engine | Tar Shot, Heat Crash, Stone Edge, Smack Down |
 
-*Bag: Mega Ring, Hyper Potion, Hyper Potion; IV 31/31,31,31,0,31,31.*
+*Bag: Hyper Potion, Hyper Potion; IV 31.*
 
-- **Hard:** Torkoal 55 @Heat Rock, Camerupt 55 @Cameruptite, Centiskorch 55 @Charcoal, Magmortar 56 @Elemental Seed, Arcanine 57 @Sitrus Berry, Coalossal 58 @Weakness Policy
+- **Hard:** Torkoal 55 @Eject Pack, Camerupt 56 @Elemental Seed, Magmortar 56 @Shuca Berry, Arcanine 57 @Choice Scarf, Ceruledge 57 @Focus Sash, Coalossal 58 @Weakness Policy
 - **Casual:** Torkoal 51 @Sitrus Berry, Magmortar 52 @Charcoal, Arcanine 52 @Sitrus Berry, Coalossal 53 @Sitrus Berry
 
 *Field note:* `:VOLCANIC` boosts Fire ×1.5, weakens Ice ×0.5, superheats Rock moves, and lets quakes prime an end-of-round eruption. **Mega Camerupt** (your first NPC Mega Evolution!) primes the volcano when it Mega Evolves. Two big Water/Ice hits, Rain, or Sand quench the floor into **Cinderglass (`:ASHEN_WASTE`)**, where Coalossal "Anvil" still thrives!
@@ -2232,15 +2236,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Staraptor | 56 | Sharp Beak | Intimidate | Close Combat, Aerial Ace, Retaliate, Quick Attack |
-| Krookodile | 56 | Sitrus Berry | Intimidate | Crunch, Earthquake, Rock Slide, Swagger |
-| Scizor | 56 | Metal Coat | Technician | Bullet Punch, X-Scissor, Aerial Ace, Swords Dance |
-| Doublade "Morwen" | 57 | Eviolite | No Guard | Night Slash, Shadow Claw, Iron Head, Swords Dance |
-| **Starter**† | 57 | Sitrus Berry | (slot 0) | (regenerated for the swapped species) |
+| Staraptor | 54 | Sharp Beak | Intimidate | Brave Bird, Close Combat, Quick Attack, U-turn |
+| Krookodile | 55 | Yache Berry | Moxie | Knock Off, Earthquake, Stone Edge, Taunt |
+| Scizor | 55 | Occa Berry | Technician | Bullet Punch, U-turn, Dual Wingbeat, Swords Dance |
+| Zweilous | 56 | Eviolite | Hustle | Crunch, Dragon Rush, Body Slam, Taunt |
+| Doublade | 56 | Eviolite | No Guard | Iron Head, Shadow Sneak, Sacred Sword, Swords Dance |
+| **Starter**† | 57 | Charti Berry | Blaze | (regenerated for the swapped species) |
 
-*Bag: Hyper Potion, Hyper Potion; IV 24.*
+*Bag: Hyper Potion, Hyper Potion; IV 31.*
 
-- **Hard:** Staraptor 57 @Choice Band, Zweilous 56 @Eviolite, Krookodile 57 @Life Orb, Scizor 57 @Life Orb, Doublade 58 @Eviolite, Starter 58 @Life Orb
+- **Hard:** Staraptor 55 @Sharp Beak, Krookodile 56 @Yache Berry, Scizor 56 @Occa Berry, Zweilous 57 @Eviolite, Doublade 57 @Eviolite, Starter 58 @Charti Berry
 - **Casual:** Staraptor 52 @Sharp Beak, Scizor 52 @Metal Coat, Doublade 53 @Eviolite, Starter 53 @Sitrus Berry
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
@@ -2249,21 +2254,23 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 **Sable & Hammer Captain Brisk** (Tag Battle with Kestrel, `:COLOSSEUM`)
 
-- **Sable:** Skuntank 56 @Sitrus Berry, Toxicroak 57 @Black Sludge, Drapion 58 @Scope Lens (chase battle uses Drapion 58 @Scope Lens)
-- **Brisk:** Mightyena 53 @Sitrus Berry, Banette 54 @Spell Tag, Scolipede 55 @Sitrus Berry
+- **Sable:** Skuntank 56 @Shuca Berry, Toxicroak 57 @Focus Sash, Drapion 58 @Shuca Berry (chase battle uses Drapion 58 @Scope Lens)
+- **Brisk:** Ariados 54 @Focus Sash, Venomoth 55 @Coba Berry, Scolipede 56 @Shuca Berry
 
 **The Mourner (Rowan Ashby)** (`HOLLOW_MOURNER`, Ironreach Reliquary 264, `:COLOSSEUM` → `:BLEED`)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Shiftry | 57 | Sitrus Berry | Chlorophyll | Fake Out, Leaf Blade, Sucker Punch, Protect |
-| Cacturne | 57 | Sitrus Berry | Water Absorb | Spiky Shield, Payback, Seed Bomb, Leech Seed |
-| Gourgeist | 57 | Leftovers | Frisk | Seed Bomb, Shadow Sneak, Will-O-Wisp, Leech Seed |
-| Trevenant "Glasswood" | 58 | Sitrus Berry | Harvest | Horn Leech, Shadow Claw, Will-O-Wisp, Protect |
+| Shiftry | 57 | Focus Sash | Chlorophyll | Fake Out, Leaf Blade, Sucker Punch, Tailwind |
+| Cacturne | 57 | Coba Berry | Water Absorb | Spiky Shield, Sucker Punch, Seed Bomb, Destiny Bond |
+| Gourgeist | 58 | Occa Berry | Frisk | Poltergeist, Seed Bomb, Will-O-Wisp, Leech Seed |
+| Chandelure | 58 | Colbur Berry | Flash Fire | Shadow Ball, Flamethrower, Energy Ball, Will-O-Wisp |
+| Dusknoir | 59 | Red Card | Frisk | Poltergeist, Shadow Sneak, Will-O-Wisp, Pain Split |
+| Trevenant "Glasswood" | 60 | Sitrus Berry | Harvest | Horn Leech, Poltergeist, Will-O-Wisp, Protect |
 
-*Bag: Hyper Potion, Hyper Potion; IV 24.*
+*Bag: Hyper Potion, Hyper Potion; IV 31.*
 
-- **Hard:** Shiftry 58 @Focus Sash, Cacturne 58 @Sitrus Berry, Gourgeist 58 @Leftovers, Trevenant 58 @Sitrus Berry
+- **Hard:** Shiftry 58 @Focus Sash, Cacturne 58 @Coba Berry, Gourgeist 59 @Occa Berry, Chandelure 59 @Colbur Berry, Dusknoir 60 @Red Card, Trevenant 61 @Sitrus Berry
 - **Casual:** Shiftry 53 @Sitrus Berry, Trevenant 54 @Sitrus Berry
 
 *Boss note:* Ace **Trevenant "Glasswood"** (`MOURNER_TREVENANT`) is a **2-bar boss** (Hard: 3 bars) that cures status, clears stat drops, raises Defense and roots itself (`Ingrain`) on every break. Fire, Flying, Ice, Ghost and Dark break through its defensive stall.
@@ -2319,9 +2326,9 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Gym Trainers:**
 - **Camper Flint**: Litwick 49, Salazzle 50, Scovillain 51 *(map 250)*
 - **Engineer Garran**: Quilava 49, Carkol 50, Ponyta 51 *(map 251)*
-- **Black Belt Ivar**: Combusken 49, Monferno 50, Pignite 51 *(map 251)*
+- **Blackbelt Ivar**: Combusken 49, Monferno 50, Pignite 51 *(map 251)*
 - **Engineer Oda**: Monferno 49, Crocalor 50, Pignite 51 *(map 252)*
-- **Cool Trainer Dain**: Numel 49, Darmanitan 50, Cinderace 51 *(map 252)*
+- **Cooltrainer M Dain**: Numel 49, Darmanitan 50, Cinderace 51 *(map 252)*
 - **Channeler Thessaly**: Slugma 49, Litwick 50, Talonflame 51 *(map 254)*
 - **Badge / Seal:** **Anvil Seal (Badge 8)**. **TM35 Flamethrower.**
 - **Level cap after:** **60** (Act III cap).
@@ -2381,8 +2388,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Rare Bone (Hidden 692 RareBone, 82,54)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Burglar Tully**: Pawniard 54, Weezing 55, Gengar 56, Overqwil 57
-    - **Super Nerd Garrod**: Metang 54, Doublade 55, Klefki 56, Revavroom 57
-    - **Cue Ball Maul**: Falinks 54, Grapploct 55, Galarian Linoone 55, Scrafty 56, Sneasler 57
+    - **Supernerd Garrod**: Metang 54, Doublade 55, Klefki 56, Revavroom 57
+    - **Cueball Maul**: Falinks 54, Grapploct 55, Galarian Linoone 55, Scrafty 56, Sneasler 57
 
 **The Rootdeep (680):**
 
@@ -2390,8 +2397,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Balm Mushroom (Hidden 680 BalmMushroom, 36,70)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Hiker Corm**: Amoonguss 54, Brambleghast 55, Toedscruel 56, Venusaur 57
-    - **Pokémon Ranger Bracken**: Bramblin 54, Shiinotic 55, Breloom 56, Simisage 57
-    - **Bug Catcher Emmet**: Skorupi 54, Parasect 55, Amoonguss 56, Armaldo 57
+    - **Pokemonranger F Bracken**: Bramblin 54, Shiinotic 55, Breloom 56, Simisage 57
+    - **Bugcatcher Emmet**: Skorupi 54, Parasect 55, Amoonguss 56, Armaldo 57
 
 **Lanternroot (690):**
 
@@ -2403,11 +2410,11 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Prism Scale (27,17) · Max Potion (114,63) · Pixie Plate (14,61)
 - **Hidden items:** Big Pearl (Hidden 681 BigPearl, 63,62) · Star Piece (Hidden 681 StarPiece, 106,17)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Swimmer Evander**: Octillery 54, Floatzel 55, Toxapex 56, Golduck 57
+    - **Swimmer M Evander**: Octillery 54, Floatzel 55, Toxapex 56, Golduck 57
     - **Fisherman Lachlan**: Dragonair 54, Floatzel 55, Poliwrath 56, Milotic 57
     - **Painter Iris**: Smeargle 54, Swirlix 55, Aromatisse 56, Clefable 57
     - **Beauty Celandine**: Clefairy 54, Spritzee 55, Slurpuff 56, Alcremie 57
-    - **Bird Keeper Merle**: Togetic 54, Jumpluff 55, Vespiquen 56, Altaria 57
+    - **Birdkeeper Merle**: Togetic 54, Jumpluff 55, Vespiquen 56, Altaria 57
 
 **The Briarway (693):**
 
@@ -2417,22 +2424,22 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
     - **Lady Rosamund**: Ribombee 54, Galarian Ponyta 54, Klefki 55, Whimsicott 56, Tinkaton 57
     - **Gentleman Godfrey**: Cinccino 54, Ambipom 55, Unfezant 56, Miltank 57
     - **Twins Hans & Gretl** (double): Whimsicott 55, Comfey 56, Grimmsnarl 57
-    - **Cool Trainer Aveline**: Dedenne 54, Granbull 55, Dachsbun 56, Slurpuff 57
+    - **Cooltrainer F Aveline**: Dedenne 54, Granbull 55, Dachsbun 56, Slurpuff 57
 
 **Grudgestone Quarry (684):**
 
 - **Items:** TM80 Rock Slide (10,9) · Hard Stone (8,12) · Dusk Ball (46,33)
 - **Hidden items:** Star Piece (Hidden 684 StarPiece, 27,12)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Black Belt Harlan**: Hakamo-o 56, Falinks 57, Stonjourner 58, Machamp 59
+    - **Blackbelt Harlan**: Hakamo-o 56, Falinks 57, Stonjourner 58, Machamp 59
     - **Hiker Slate**: Rhydon 56, Golem 57, Excadrill 58, Gigalith 59
 
 **Grudgestone Quarry B1F (685):**
 
 - **Items:** Dusk Stone (11,22) · PP Up (43,22) · Max Revive (27,34)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Crush Girl Rhona**: Mienfoo 56, Conkeldurr 57, Mabosstiff 58, Sirfetch'd 59
-    - **Poké Maniac Digby**: Noibat 56, Deino 57, Hisuian Sliggoo 58, Kommo-o 59
+    - **Crushgirl Rhona**: Mienfoo 56, Conkeldurr 57, Mabosstiff 58, Sirfetch'd 59
+    - **Pokemaniac Digby**: Noibat 56, Deino 57, Hisuian Sliggoo 58, Kommo-o 59
 
 **Echo Coliseum (688):**
 
@@ -2466,8 +2473,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Big Root (Hidden 682 BigRoot, 46,39)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Tamer Gawain**: Farfetch'd 54, Purugly 55, Lopunny 56, Bouffalant 56, Exploud 57
-    - **Pokémon Ranger Roderick**: Tangela 54, Kecleon 55, Galarian Farfetch'd 55, Dubwool 56, Lickilicky 57
-    - **Pokémon Breeder Odila**: Lickitung 54, Castform 55, Audino 56, Chansey 56, Greedent 57
+    - **Pokemonranger M Roderick**: Tangela 54, Kecleon 55, Galarian Farfetch'd 55, Dubwool 56, Lickilicky 57
+    - **Pokemonbreeder Odila**: Lickitung 54, Castform 55, Audino 56, Chansey 56, Greedent 57
 
 **The Bride Grove (708):**
 
@@ -2484,16 +2491,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Whimsicott | 58 | Sitrus Berry | Prankster | Energy Ball, Moonblast, Grassy Terrain, Tailwind |
-| Florges "Everbloom" | 58 | Leftovers | Flower Veil | Moonblast, Energy Ball, Calm Mind, Synthesis |
-| Lilligant | 59 | Magical Seed | Own Tempo | Petal Dance, Quiver Dance, Sleep Powder, Giga Drain |
-| Shiinotic | 60 | Leftovers | Effect Spore | Spore, Strength Sap, Moonblast, Giga Drain |
-| Roserade | 60 | Black Sludge | Natural Cure | Giga Drain, Sludge Bomb, Shadow Ball, Synthesis |
-| Tsareena "Sweetpea" | 62 | Sitrus Berry | Queenly Majesty | Trop Kick, High Jump Kick, Play Rough, Rapid Spin |
+| Whimsicott | 58 | Telluric Seed | Prankster | Grassy Terrain, Encore, Tailwind, Moonblast |
+| Florges (White Flower) "Everbloom" | 58 | Occa Berry | Flower Veil | Moonblast, Energy Ball, Calm Mind, Synthesis |
+| Lilligant | 59 | Occa Berry | Chlorophyll | Quiver Dance, Petal Dance, Pollen Puff, Sleep Powder |
+| Shiinotic | 60 | Coba Berry | Effect Spore | Spore, Strength Sap, Moonblast, Giga Drain |
+| Roserade | 60 | Focus Sash | Technician | Leaf Storm, Sludge Bomb, Weather Ball, Shadow Ball |
+| Tsareena "Sweetpea" | 62 | Coba Berry | Queenly Majesty | Power Whip, High Jump Kick, Triple Axel, Knock Off |
 
 *Bag: Hyper Potion, Hyper Potion; IV 31.*
 
-- **Hard:** Whimsicott 59 @Focus Sash, Florges 59 @Leftovers, Shiinotic 59 @Sitrus Berry, Roserade 61 @Expert Belt, Lilligant 61 @Magical Seed, Tsareena 63 @Expert Belt
+- **Hard:** Whimsicott 59 @Focus Sash, Florges (White Flower) 60 @Telluric Seed, Lilligant 60 @Occa Berry, Shiinotic 61 @Kebia Berry, Roserade 61 @Focus Sash, Tsareena 63 @Choice Band
 - **Casual:** Whimsicott 55, Lilligant 56, Roserade 56, Tsareena 57 @Sitrus Berry
 
 *Field note:* `:FLOWER_GARDEN` starts at **Stage 1 + the number of hedges left standing in your gym puzzle** (max 5: Grass ×1.1 → ×2.0, Bug & Fire scale up too!). Whimsicott's Telluric Seed and Grassy Terrain push growth higher.
@@ -2528,10 +2535,10 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Gym Trainers:**
 - **Lass Poppy**: Shiftry 56, Ferrothorn 57, Vileplume 58, Meowscarada 59 *(map 290)*
-- **Aroma Lady Clover**: Eldegoss 56, Maractus 57, Vileplume 58, Roserade 59 *(map 291)*
+- **Aromalady Clover**: Eldegoss 56, Maractus 57, Vileplume 58, Roserade 59 *(map 291)*
 - **Picnicker Daisy**: Lilligant 56, Escavalier 57, Leavanny 58, Leafeon 59 *(map 291)*
-- **Aroma Lady Lavender**: Cherrim 56, Appletun 57, Ferrothorn 58, Tangrowth 59 *(map 292)*
-- **Pokémon Breeder Flora**: Lurantis 56, Flapple 57, Bellossom 58, Victreebel 59 *(map 292)*
+- **Aromalady Lavender**: Cherrim 56, Appletun 57, Ferrothorn 58, Tangrowth 59 *(map 292)*
+- **Pokemonbreeder Flora**: Lurantis 56, Flapple 57, Bellossom 58, Victreebel 59 *(map 292)*
 - **Badge / Seal:** **Bloom Seal (Badge 9)**. **TM53 Energy Ball.**
 - **Level cap after:** **64**.
 
@@ -2586,7 +2593,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Big Pearl (Hidden 700 BigPearl, 72,17)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Tamer Wystan**: Sawsbuck 58, Stoutland 59, Pyroar 60, Wyrdeer 61
-    - **Cool Trainer Gerent**: Dodrio 58, Pidgeot 59, Arboliva 60, Dudunsparce 61
+    - **Cooltrainer M Gerent**: Dodrio 58, Pidgeot 59, Arboliva 60, Dudunsparce 61
     - **Hiker Oswin**: Donphan 58, Tsareena 59, Toedscruel 60, Torterra 61
     - **Hiker Leofric**: Breloom 58, Crustle 59, Kleavor 60, Shuckle 61
 
@@ -2597,7 +2604,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Camper Stig**: Vanillish 58, Beartic 59, Weavile 60, Ursaluna 61
     - **Picnicker Frida**: Abomasnow 58, Alolan Vulpix 58, Beartic 59, Weavile 60, Avalugg 61
-    - **Pokémon Ranger Halvar**: Frigibax 58, Alolan Sandshrew 58, Glalie 59, Abomasnow 60, Avalugg 61
+    - **Pokemonranger M Halvar**: Frigibax 58, Alolan Sandshrew 58, Glalie 59, Abomasnow 60, Avalugg 61
 
 **Snowbriar (710):**
 
@@ -2609,10 +2616,10 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Net Ball (58,17) · Big Root (12,49) · Honey (64,41)
 - **Hidden items:** PP Up (Hidden 703 PPUp, 45,22)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Bug Catcher Silas**: Ninjask 60, Forretress 61, Vikavolt 62, Orbeetle 63
-    - **Pokémon Ranger Thea**: Galvantula 60, Vikavolt 61, Orbeetle 62, Centiskorch 63
-    - **Aroma Lady Sylvie**: Leavanny 60, Serperior 61, Sceptile 62, Gogoat 63
-    - **Poké Maniac Arlo**: Illumise 60, Volbeat 61, Durant 62, Accelgor 63
+    - **Bugcatcher Silas**: Ninjask 60, Forretress 61, Vikavolt 62, Orbeetle 63
+    - **Pokemonranger F Thea**: Galvantula 60, Vikavolt 61, Orbeetle 62, Centiskorch 63
+    - **Aromalady Sylvie**: Leavanny 60, Serperior 61, Sceptile 62, Gogoat 63
+    - **Pokemaniac Arlo**: Illumise 60, Volbeat 61, Durant 62, Accelgor 63
 
 **Frostfang Pass (704):**
 
@@ -2620,15 +2627,15 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Big Pearl (Hidden 704 BigPearl, 32,22)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Hiker Bjarne**: Piloswine 60, Jynx 61, Eiscue 62, Walrein 63
-    - **Black Belt Styr**: Poliwrath 60, Sneasler 61, Mamoswine 62, Galarian Standard Mode Darmanitan 62, Vanilluxe 63
+    - **Blackbelt Styr**: Poliwrath 60, Sneasler 61, Mamoswine 62, Galarian Standard Mode Darmanitan 62, Vanilluxe 63
 
 **Frostfang Pass 2F (705):**
 
 - **Items:** Never-Melt Ice (8,34) · Full Restore (46,34)
 - **Hidden items:** Rare Candy (Hidden 705 RareCandy, 27,18)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Cool Trainer Dagny**: Arctibax 61, Frosmoth 62, Cryogonal 62, Vanilluxe 63
-    - **Poké Maniac Yngve**: Shelgon 61, Arctibax 62, Dragalge 62, Goodra 63
+    - **Cooltrainer F Dagny**: Arctibax 61, Frosmoth 62, Cryogonal 62, Vanilluxe 63
+    - **Pokemaniac Yngve**: Shelgon 61, Arctibax 62, Dragalge 62, Goodra 63
 
 **The Whalebone Road (712):**
 
@@ -2660,11 +2667,11 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Water Stone (8,29) · Mystic Water (40,29)
 - **Hidden items:** Big Pearl (Hidden BIGPEARL, 30,10)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Swimmer Havard**: Barbaracle 64, Clawitzer 65, Golisopod 66, Swampert 67
-    - **Swimmer Marit**: Veluza 64, Slowbro 65, Barbaracle 66, Golisopod 67
+    - **Swimmer M Havard**: Barbaracle 64, Clawitzer 65, Golisopod 66, Swampert 67
+    - **Swimmer F Marit**: Veluza 64, Slowbro 65, Barbaracle 66, Golisopod 67
     - **Fisherman Aegir**: Veluza 64, Slowking 65, Vaporeon 66, Dondozo 67
     - **Sailor Rolf**: Tatsugiri 64, Tentacruel 65, Feraligatr 66, Inteleon 67
-    - **Swimmer Unn**: Palafin 64, Tatsugiri 65, Clawitzer 66, Dracovish 67
+    - **Swimmer2 F Unn**: Palafin 64, Tatsugiri 65, Clawitzer 66, Dracovish 67
 
 **The Thane's Sled-Road (720):**
 
@@ -2673,7 +2680,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Fisherman Hrolf**: Samurott 62, Blastoise 63, Walrein 64, Lapras 65
     - **Sailor Ulfar**: Arctibax 62, Dewgong 63, Weavile 64, Cloyster 65
-    - **Cool Trainer Eskil**: Dewgong 62, Frosmoth 63, Alolan Sandslash 63, Beartic 64, Cetitan 65
+    - **Cooltrainer M Eskil**: Dewgong 62, Frosmoth 63, Alolan Sandslash 63, Beartic 64, Cetitan 65
     - **Scientist Thora**: Stunfisk 62, Toxtricity 63, Arctozolt 64, Cetitan 65
     - **Isenmar Soldier Harpooner**: Drednaw 61, Huntail 62, Simipour 63, Lapras 64
     - **Isenmar Soldier Harpooner**: Arctovish 61, Arctozolt 62, Cetitan 63, Empoleon 64
@@ -2684,8 +2691,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Nugget (Hidden NUGGET, 50,34)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Hiker Hallvard**: Froslass 62, Avalugg 63, Glaceon 64, Mamoswine 65
-    - **Black Belt Egil**: Glalie 62, Cryogonal 63, Chesnaught 64, Quaquaval 65
-    - **Ruin Maniac Njal**: Pupitar 62, Froslass 63, Glimmora 64, Rhyperior 65
+    - **Blackbelt Egil**: Glalie 62, Cryogonal 63, Chesnaught 64, Quaquaval 65
+    - **Ruinmaniac Njal**: Pupitar 62, Froslass 63, Glimmora 64, Rhyperior 65
 
 **Anchorhold (730):**
 
@@ -2709,16 +2716,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Alolan Ninetales | 61 | Sitrus Berry | Snow Warning | Aurora Veil, Ice Beam, Moonblast, Freeze-Dry |
-| Cloyster | 62 | White Herb | Skill Link | Shell Smash, Icicle Spear, Razor Shell, Ice Shard |
-| Glalie | 62 | Glalitite | Inner Focus | Double-Edge, Ice Shard, Crunch, Taunt |
-| Walrein | 64 | Sitrus Berry | Thick Fat | Ice Beam, Brine, Encore, Protect |
-| Avalugg | 64 | Sitrus Berry | Sturdy | Avalanche, Body Press, Rapid Spin, Recover |
+| Alolan Ninetales | 62 | Light Clay | Snow Warning | Aurora Veil, Blizzard, Moonblast, Encore |
+| Cloyster | 62 | White Herb | Skill Link | Shell Smash, Icicle Spear, Rock Blast, Razor Shell |
+| Glalie | 63 | Glalitite | Inner Focus | Double-Edge, Ice Shard, Crunch, Taunt |
+| Cetitan | 64 | Chople Berry | Slush Rush | Ice Spinner, Liquidation, High Horsepower, Ice Shard |
+| Avalugg | 64 | Red Card | Sturdy | Avalanche, Body Press, Rapid Spin, Recover |
 | Mamoswine "Matriarch" | 66 | Elemental Seed | Thick Fat | High Horsepower, Icicle Crash, Ice Shard, Knock Off |
 
 *Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Alolan Ninetales 63 @Light Clay, Cloyster 63 @White Herb, Glalie 64 @Glalitite, Walrein 65 @Leftovers, Avalugg 65 @Rocky Helmet, Mamoswine 67 @Life Orb
+- **Hard:** Alolan Ninetales 63 @Babiri Berry, Cloyster 64 @Focus Sash, Glalie 64 @Glalitite, Cetitan 65 @Sitrus Berry, Avalugg 65 @Rocky Helmet, Mamoswine 67 @Elemental Seed
 - **Casual:** Alolan Ninetales 59 @Sitrus Berry, Glalie 60 @Glalitite, Walrein 60 @Sitrus Berry, Avalugg 60 @Sitrus Berry, Mamoswine 61 @Never-Melt Ice
 
 *Field note:* `:FROZEN_LAKE` boosts Ice ×1.5, freezes Rock moves into dual-Ice boulders, boosts skater Speed, and cracks into `:WATER_SURFACE` after 3 Fire/quake hits (or 3 turns of sun). **Mega Glalie** resets the crack counter once when it Mega Evolves!
@@ -2760,10 +2767,10 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Gym Trainers:**
 - **Hiker Torkel**: Vanillish 60, Glalie 61, Relicanth 62, Aurorus 63 *(map 310)*
-- **Cool Trainer Annika**: Skrelp 60, Bruxish 61, Tentacruel 62, Starmie 63 *(map 311)*
-- **Swimmer Rurik**: Barraskewda 60, Golduck 61, Wailord 62, Starmie 63 *(map 311)*
-- **Cool Trainer Saga**: Froslass 60, Mr. Rime 61, Aurorus 62, Glaceon 63 *(map 312)*
-- **Cool Trainer Jokull**: Jynx 60, Steelix 61, Mr. Rime 62, Mamoswine 63 *(map 312)*
+- **Cooltrainer F Annika**: Skrelp 60, Bruxish 61, Tentacruel 62, Starmie 63 *(map 311)*
+- **Swimmer M Rurik**: Barraskewda 60, Golduck 61, Wailord 62, Starmie 63 *(map 311)*
+- **Cooltrainer F Saga**: Froslass 60, Mr. Rime 61, Aurorus 62, Glaceon 63 *(map 312)*
+- **Cooltrainer M Jokull**: Jynx 60, Steelix 61, Mr. Rime 62, Mamoswine 63 *(map 312)*
 - **Badge / Seal:** **Rime Seal (Badge 10)**. **TM13 Ice Beam.**
 - **Level cap after:** **68**.
 - **Field moves & tools unlocked:** **Rock Climb (TM100)** (usable immediately with 10 badges!) and **Super Rod**.
@@ -2777,15 +2784,15 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 ### Key events
 
 - **The Larch Papers & Plate Splitter False Flag.** At midnight Larch broadcasts her AF 292 report from Stormwatch Spire across every screen in Velmora (*"I designed the Lattice. I was wrong."*). Within the hour, Sabine Kroll's hidden **Plate Splitter core** blasts a jagged violet Bleed arc straight through Stormwatch's relay mast (`S131`, `S132`), framing Larch as a fugitive and leaving a **Splitter Casing** in the wreckage.
-- **K5 & The Secret Dual-Timeline Gauntlet ("The Blades That Remember").** In the Dead-Letter Archive (`334`), Kestrel — wearing Meridian's Resonance Gauntlet — raids Morwen's dead letters to `"I."` (⚑ `:ch12_letter`, `S133`). **If you met the three secret prerequisites, Standard K5 transforms into the iconic 2-Phase Dual-Timeline Gauntlet (`117_Boss_KestrelK5Memory.rb`), rewarding the SOLE Life Orb in Prismfall and unlocking the true best ending `END_GOLDEN_DAWN`!**
+- **K5 — Dead-Letter Archive (`332`).** Kestrel — wearing Meridian's Resonance Gauntlet — raids Morwen's dead letters to `"I."` (⚑ `:ch12_letter`, `S133`). *(Win cleanly to preserve your unbeaten K1–K7 streak toward Act V's Secret Dual-Timeline Gauntlet!)*
 
 ### Order of events
 
 1. **The Tetherline (732, Altarianite!)** & **Cloudstair (724–726, Rock Climb; hidden Flyinium Z at Summit 726!)** up into **Skyreach (320–326)**.
 2. Meet fugitive **Professor Larch** and **Warden Odessa Gale** in Gale Post Hall (325). Comedy scene **"Flight Safety"** before the raid.
-3. **Gym 11 — Gale Post Gym (`330–334`):** Solve the wind-vane and mail-sack gust puzzles and defeat **Warden Odessa Gale** (`:STORMFRONT`, **Double Battle**, **Cap 68**, **Mega Pidgeot**!). Win the **Gale Seal (Badge 11)**, **TM51 Roost**, **HM05 Waterfall** (from the sky-river guides, usable immediately with 11 badges!), and **Level Cap 68 → 72**!
+3. **Gym 11 — Gale Post Gym (`330–333`):** Solve the wind-vane and mail-sack gust puzzles and defeat **Warden Odessa Gale** (`:STORMFRONT`, **Double Battle**, **Cap 68**, **Mega Pidgeot**!). Win the **Gale Seal (Badge 11)**, **TM51 Roost**, **HM05 Waterfall** (from the sky-river guides, usable immediately with 11 badges!), and **Level Cap 68 → 72**!
 4. **The Larch Papers & Stormwatch Raid (`744–746`):** Larch broadcasts her findings; Kroll's hidden **Plate Splitter** shatters the relay mast (grab the **Splitter Casing** from the debris — crucial for turning Commander Marchetti in Ch14!). Battle **Director Helene Marchetti** (`MERIDIAN_MARCHETTI` v0, **Mega Manectric**) on the catwalks (`:STORMFRONT`) while Odessa flies Larch to Cragholm. Your Meridian Fellowship pings `SUSPENDED`.
-5. **Dead-Letter Archive (`334`) — K5 (or Secret Dual-Timeline K5 Gauntlet!):** Face Kestrel (`:STORMFRONT`). Afterward, one letter drops from his stolen bundle (*"I. — You must not let the child come back... I'll carry the name. — M."*). ⚑ **`:ch12_letter`**: *keep it* (helps reach Kestrel in Ch21) / *send to Kestrel* (`KESTREL+3 YSOLDE+1`) / *burn it* (`RES-2 YSOLDE-2`; **costs Odessa's Act V Consent!**). `S133`.
+5. **Dead-Letter Archive (`332`) — K5:** Face Kestrel (`:STORMFRONT`). Afterward, one letter drops from his stolen bundle (*"I. — You must not let the child come back... I'll carry the name. — M."*). ⚑ **`:ch12_letter`**: *keep it* (helps reach Kestrel in Ch21) / *send to Kestrel* (`KESTREL+3 YSOLDE+1`) / *burn it* (`RES-2 YSOLDE-2`; **costs Odessa's Act V Consent!**). `S133`.
 6. **Interlude III — "Dead Letters" (Play as Kestrel, Voss's Office):** Voss hands Kestrel an edited AF 290 file and the Festival sponsorship contract. ☠ **`GO_FINE_PRINT` "Read the Fine Print"**: open Voss's private drawer when he steps out (file titled *UNIMPRINTED-01: KEYSTONE*).
 7. **Chapter Close:** On Conductors' Causeway, your reflection in a rain puddle moves half a beat late (`V102 = 13`).
 
@@ -2812,7 +2819,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Engineer Halden**: Klang 62, Boltund 63, Jolteon 64, Magnezone 65
     - **Engineer Brace**: Copperajah 62, Scizor 63, Klinklang 64, Aggron 65
-    - **Bird Keeper Swift**: Rufflet 62, Staraptor 63, Gliscor 64, Yanmega 65
+    - **Birdkeeper Swift**: Rufflet 62, Staraptor 63, Gliscor 64, Yanmega 65
 
 **Cloudstair - Lower (724):**
 
@@ -2820,22 +2827,22 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Star Piece (Hidden STARPIECE, 35,13)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Hiker Anselm**: Lycanroc 65, Hawlucha 66, Aerodactyl 66, Archeops 67
-    - **Black Belt Baz**: Rufflet 65, Staraptor 66, Flamigo 66, Hawlucha 67
+    - **Blackbelt Baz**: Rufflet 65, Staraptor 66, Flamigo 66, Hawlucha 67
 
 **Cloudstair - Inner (725):**
 
 - **Items:** Metal Coat (7,22) · Dusk Stone (40,22)
 - **Hidden items:** Hyper Potion (Hidden HYPERPOTION, 27,11)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Crush Girl Idony**: Carbink 65, Mienshao 66, Aggron 66, Noivern 67
-    - **Psychic Sorley**: Swoobat 65, Xatu 66, Bronzong 66, Noivern 67
+    - **Crushgirl Idony**: Carbink 65, Mienshao 66, Aggron 66, Noivern 67
+    - **Psychic M Sorley**: Swoobat 65, Xatu 66, Bronzong 66, Noivern 67
 
 **Cloudstair - Summit (726):**
 
 - **Items:** Max Elixir (37,29) · Air Balloon (10,25)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Bird Keeper Aquila**: Corviknight 66, Braviary 67, Mandibuzz 67, Aerodactyl 68
-    - **Cool Trainer Vela**: Vullaby 66, Honchkrow 67, Noivern 67, Dragonite 68
+    - **Birdkeeper Aquila**: Corviknight 66, Braviary 67, Mandibuzz 67, Aerodactyl 68
+    - **Cooltrainer F Vela**: Vullaby 66, Honchkrow 67, Noivern 67, Dragonite 68
 
 **Skyreach - Mast Ward (320):**
 
@@ -2846,22 +2853,22 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Items:** PP Up (21,7)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Iron Marshal Helene**: Mabosstiff 68, Manectric 69, Arcanine 69, Corviknight 70
+    - **Iron Marshal Helene**: Mabosstiff 68, Kilowattrel 68, Manectric 69, Arcanine 69, Magnezone 70, Corviknight 70
 
 **Stormwatch Spire 1F (744):**
 
 - **Items:** Magnet (3,20) · Thunder Stone (17,20)
 - **Hidden items:** Cell Battery (Hidden 744 CellBattery, 7,6)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Super Nerd Nim**: Heliolisk 68, Bellibolt 69, Eelektross 70, Luxray 71
+    - **Supernerd Nim**: Heliolisk 68, Bellibolt 69, Eelektross 70, Luxray 71
 
 **Stormwatch Spire 2F (745):**
 
 - **Items:** Electric Seed (5,21) · Metal Coat (27,21)
 - **Hidden items:** Max Ether (Hidden 745 MaxEther, 19,6)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Bird Keeper Skye**: Electrode 68, Kilowattrel 69, Eelektross 70, Magnezone 71
-    - **Cool Trainer Galen**: Eelektrik 69, Galvantula 70, Dracozolt 70, Magnezone 71
+    - **Birdkeeper Skye**: Electrode 68, Kilowattrel 69, Eelektross 70, Magnezone 71
+    - **Cooltrainer M Galen**: Eelektrik 69, Galvantula 70, Dracozolt 70, Magnezone 71
 
 **Stormwatch Spire Roof (746):**
 
@@ -2874,16 +2881,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Pelipper | 65 | Sitrus Berry | Keen Eye | Tailwind, Wide Guard, Air Slash, Scald |
-| Noivern | 66 | Life Orb | Infiltrator | Hurricane, Hyper Voice, Air Slash, Sunny Day |
-| Pidgeot "Post" | 66 | Pidgeotite | Big Pecks | Hurricane, Heat Wave, Roost, Protect |
-| Oricorio (Pom-Pom Style) | 68 | Elemental Seed | Dancer | Revelation Dance, Air Slash, Helping Hand, Roost |
-| Kilowattrel | 68 | Sharp Beak | Wind Power | Thunderbolt, Air Slash, Volt Switch, Protect |
-| Corviknight "Taxi" | 70 | Leftovers | Mirror Armor | Brave Bird, Iron Head, Bulk Up, Roost |
+| Pelipper | 66 | Wacan Berry | Keen Eye | Tailwind, Wide Guard, Hurricane, Scald |
+| Noivern | 66 | Yache Berry | Infiltrator | Hurricane, Draco Meteor, Flamethrower, Taunt |
+| Pidgeot "Post" | 67 | Pidgeotite | Big Pecks | Hurricane, Heat Wave, U-turn, Protect |
+| Oricorio (Pom-Pom Style) | 68 | Elemental Seed | Dancer | Revelation Dance, Hurricane, Icy Wind, Protect |
+| Kilowattrel | 68 | Charti Berry | Wind Power | Thunder, Hurricane, Volt Switch, Protect |
+| Corviknight "Taxi" | 70 | Occa Berry | Mirror Armor | Brave Bird, Body Press, Bulk Up, Roost |
 
 *Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Pelipper 67 @Sitrus Berry, Noivern 68 @Life Orb, Pidgeot 67 @Pidgeotite, Oricorio (Pom-Pom Style) 69 @Elemental Seed, Kilowattrel 69 @Magnet, Corviknight 71 @Leftovers
+- **Hard:** Pelipper 67 @Focus Sash, Noivern 68 @Life Orb, Pidgeot 68 @Pidgeotite, Oricorio (Pom-Pom Style) 69 @Elemental Seed, Kilowattrel 69 @Focus Sash, Corviknight 71 @Leftovers
 - **Casual:** Pelipper 63 @Sitrus Berry, Noivern 64 @Sitrus Berry, Pidgeot 63 @Pidgeotite, Kilowattrel 64 @Sharp Beak, Corviknight 65 @Leftovers
 
 *Field note:* `:STORMFRONT` boosts Electric ×1.3, Flying ×1.2 and wind moves ×1.2 (making Hurricane & Thunder never miss), extends Tailwind by 2 turns, and blows away entry hazards. Two Sunny Days turn it into `:RAINBOW`.
@@ -2893,72 +2900,37 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Mabosstiff | 68 | Sitrus Berry | Intimidate | Crunch, Wild Charge, Play Rough, Roar |
-| Manectric | 69 | Manectite | Lightning Rod | Thunderbolt, Flamethrower, Snarl, Volt Switch |
-| Arcanine | 69 | Sitrus Berry | Intimidate | Flare Blitz, Wild Charge, Extreme Speed, Crunch |
-| Corviknight | 70 | Leftovers | Mirror Armor | Brave Bird, Iron Head, Tailwind, Roost |
+| Mabosstiff | 68 | Chople Berry | Intimidate | Crunch, Wild Charge, Play Rough, Roar |
+| Kilowattrel | 68 | Focus Sash | Wind Power | Thunder, Hurricane, Tailwind, Volt Switch |
+| Manectric | 69 | Manectite | Lightning Rod | Thunder, Flamethrower, Snarl, Volt Switch |
+| Arcanine | 69 | Shuca Berry | Intimidate | Flare Blitz, Wild Charge, Extreme Speed, Close Combat |
+| Magnezone | 70 | Air Balloon | Sturdy | Thunder, Flash Cannon, Body Press, Volt Switch |
+| Corviknight | 70 | Occa Berry | Mirror Armor | Brave Bird, Body Press, Tailwind, Roost |
 
-*Bag: Mega Ring, Full Restore, Full Restore; IV 28.*
+*Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Mabosstiff 69 @Sitrus Berry, Manectric 70 @Manectite, Arcanine 70 @Sitrus Berry, Magnezone 69 @Air Balloon, Corviknight 70 @Leftovers
+- **Hard:** Mabosstiff 69 @Chople Berry, Kilowattrel 69 @Focus Sash, Manectric 70 @Manectite, Arcanine 70 @Shuca Berry, Magnezone 70 @Air Balloon, Corviknight 71 @Occa Berry
 - **Casual:** Manectric 65 @Manectite, Arcanine 65 @Sitrus Berry, Corviknight 66 @Leftovers
 
 *Tip:* Ground handles **Mega Manectric** and **Arcanine**; Electric/Fire cover **Corviknight**.
 
-**Standard K5 — Kestrel Vane, Dead-Letter Archive** (`:STORMFRONT`, when Secret Gauntlet prerequisites aren't met)
+**K5 — Kestrel Vane, Dead-Letter Archive** (`:STORMFRONT`)
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Staraptor | 67 | Sharp Beak | Intimidate | Brave Bird, Close Combat, Double-Edge, U-turn |
-| Krookodile | 67 | Life Orb | Moxie | Knock Off, Earthquake, Smack Down, Close Combat |
-| Scizor | 68 | Life Orb | Technician | Bullet Punch, U-turn, Dual Wingbeat, Swords Dance |
-| Zweilous | 67 | Eviolite | Hustle | Dragon Rush, Crunch, Body Slam, Work Up |
-| **Starter**† | 69 | Sitrus Berry | (slot 0) | (regenerated for the swapped species) |
-| Aegislash "Morwen" | 69 | Leftovers | Stance Change | King's Shield, Shadow Ball, Sacred Sword, Shadow Sneak |
+| Staraptor | 66 | Sharp Beak | Reckless | Brave Bird, Close Combat, Double-Edge, U-turn |
+| Krookodile | 66 | Yache Berry | Moxie | Knock Off, Earthquake, Stone Edge, Taunt |
+| Scizor | 67 | Scizorite | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
+| Hydreigon | 68 | Life Orb | Levitate | Draco Meteor, Dark Pulse, Flash Cannon, Earth Power |
+| **Starter**† | 68 | Charti Berry | Blaze | (regenerated for the swapped species) |
+| Aegislash "Morwen" | 69 | Weakness Policy | Stance Change | King's Shield, Shadow Ball, Close Combat, Shadow Sneak |
 
-*Bag: Full Restore, Full Restore; IV 28.*
+*Bag: Mega Ring, Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
 
-- **Hard:** Staraptor 68 @Choice Band, Krookodile 68 @Life Orb, Scizor 69 @Life Orb, Zweilous 68 @Eviolite, Starter 70 @Life Orb, Aegislash 70 @Weakness Policy
+- **Hard:** Staraptor 67 @Choice Scarf, Krookodile 67 @Yache Berry, Scizor 68 @Scizorite, Hydreigon 69 @Life Orb, Starter 69 @Charti Berry, Aegislash 70 @Weakness Policy
 - **Casual:** Staraptor 63 @Sitrus Berry, Scizor 64 @Metal Coat, Zweilous 63 @Eviolite, Starter 65 @Sitrus Berry, Aegislash 65 @Leftovers
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
-
----
-
-#### ★ SECRET BOSS GAUNTLET — Kestrel K5 Dual-Timeline Gauntlet ("The Blades That Remember") ★
-*(Source: `plugins/Prismfall Bosses/117_Boss_KestrelK5Memory.rb` — replaces Standard K5 in Map 334!)*
-
-**Exact Unlock Prerequisites (ALL THREE required):**
-
-1. **Won K1 in Chapter 1 as a full 6v6 battle** (entered and won K1 with 6 non-egg Pokémon against Kestrel's 6-Pokémon K1 team, setting `SW_K1_WON_6V6 = 481` and saving both exact parties to `$PokemonGlobal.pf_kestrel_k1_snapshot`).
-2. **Unbeaten against Kestrel across K1–K4** (`$PokemonGlobal.pf_kestrel_lost_bout` is `false` — zero losses in any prior Kestrel battle).
-3. **Maxed Kestrel Bond through Ch12** (`bond(:KESTREL) >= 6`).
-
-**How the 2-Phase Gauntlet Plays (Zero Return to Overworld!):**
-
-- **Phase 1 — 5-Stage Seamless Present Doubles ↔ Past K1 3v3 Flashback (`:STORMFRONT` / `:MEADOW`):**
-  - **Stage 1A (Present Doubles, `:STORMFRONT`, 1 Rift Shield each):** **Absol Lv 70** (`@Scope Lens`: Night Slash, Psycho Cut, Play Rough, Protect) + **Scizor Lv 70** (`@Metal Coat`: Bullet Punch, X-Scissor, Close Combat, Protect).
-  - **Stage 1B (Past K1 Flashback — 3v3 Singles, `:MEADOW`, `canLose`):** Memory fracture flash! Your party temporarily swaps to 3 randomly chosen Pokémon from your **saved Ch1 K1 party** vs 3 of **Young Kestrel's saved K1 Pokémon**! (Either side losing snaps cleanly back to the present.)
-  - **Stage 1C (Present Doubles, `:STORMFRONT`, 1 Rift Shield each; resumes your Present HP/PP):** **Salamence Lv 71** (`@Yache Berry`: Dragon Claw, Dual Wingbeat, Earthquake, Protect) + **Alakazam Lv 71** (`@Twisted Spoon`: Psychic, Dazzling Gleam, Shadow Ball, Protect).
-  - **Stage 1D (Past K1 Flashback — 3v3 Singles, `:MEADOW`, `canLose`):** The other 3 Pokémon from your saved K1 party vs Young Kestrel's other 3 K1 Pokémon!
-  - **Stage 1E (Present Doubles, `:STORMFRONT`, 1 Rift Shield each):** **Mawile Lv 72** (`@Fairium Z`: Play Rough, Iron Head, Sucker Punch, Protect) + **Ace Mega Gallade Lv 73** (`@Galladite`: Close Combat, Psycho Cut, Leaf Blade, Protect).
-
-- **Mid-Gauntlet Cutscene (`kestrel_gauntlet_shatter`):** Kestrel's Resonance Gauntlet shatters in prism light — **your party receives a FULL HEAL before Phase 2!**
-- **Phase 2 — Overdrive Rematch (Doubles, `:STORMFRONT`, All 6 Pre-Mega Evolved + 1 Z-Move EACH; ONLY Ace Mega Gallade has 1 Rift Shield!):**
-
-| Pokémon (Pre-Mega Evolved!) | Lv | Held Z-Crystal | Moves | Rift Shield |
-|---|---|---|---|---|
-| **Mega Absol** | 73 | Darkinium Z | Night Slash, Psycho Cut, Play Rough, Sucker Punch | No |
-| **Mega Scizor** | 73 | Steelium Z | Iron Head, Bullet Punch, X-Scissor, Close Combat | No |
-| **Mega Salamence** | 74 | Dragonium Z | Dragon Claw, Double-Edge, Earthquake, Dragon Dance | No |
-| **Mega Alakazam** | 74 | Psychium Z | Psychic, Dazzling Gleam, Focus Blast, Shadow Ball | No |
-| **Mega Mawile** | 75 | Fairium Z | Play Rough, Iron Head, Sucker Punch, Swords Dance | No |
-| **Mega Gallade (Ace)** | 76 | Fightinium Z | Close Combat, Psycho Cut, Night Slash, Swords Dance | **Yes (1 Shield, status immune)** |
-
-- **Rewards (Unique & Unmissable!):**
-  - **LIFE ORB** — the **sole Life Orb obtainable in the entire game**!
-  - Sets **`SW_KESTREL_MEMORY_CLEAR` (`S482 = ON`)**, required alongside `ILSA_RECONCILED` and `:ch21_final == :return` to unlock the true best ending **`END_GOLDEN_DAWN` ("Golden Dawn — True Homecoming")**!
-  - *Tactical tip:* Prepare a Doubles core that survives burst Z-Moves (`Protect`, `Intimidate`, `Fake Out`, `Wide Guard`, `Tailwind` or `Trick Room` to outspeed Mega Alakazam/Salamence/Gallade on `:STORMFRONT`), and save a fast Ghost/Flying/Fairy nuke to shatter Mega Gallade's single shield and finish it cleanly.
 
 ---
 
@@ -2985,11 +2957,11 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Gym Trainers:**
 - **Gambler Rafe**: Rufflet 64, Vullaby 65, Swellow 66, Flamigo 67 *(map 330)*
-- **Bird Keeper Piers**: Mantine 64, Gliscor 65, Gyarados 66, Archeops 67 *(map 331)*
-- **Cool Trainer Avery**: Pawniard 64, Klinklang 65, Probopass 66, Gyarados 67 *(map 331)*
-- **Bird Keeper Robin**: Bombirdier 64, Mantine 65, Sigilyph 66, Togekiss 67 *(map 332)*
-- **Cool Trainer Wilbur**: Cramorant 64, Bombirdier 65, Duraludon 66, Archaludon 67 *(map 332)*
-- **Cool Trainer Wrenna**: Unfezant 64, Kilowattrel 65, Drifblim 66, Crobat 67 *(map 332)*
+- **Birdkeeper Piers**: Mantine 64, Gliscor 65, Gyarados 66, Archeops 67 *(map 331)*
+- **Cooltrainer M Avery**: Pawniard 64, Klinklang 65, Probopass 66, Gyarados 67 *(map 331)*
+- **Birdkeeper Robin**: Bombirdier 64, Mantine 65, Sigilyph 66, Togekiss 67 *(map 332)*
+- **Cooltrainer M Wilbur**: Cramorant 64, Bombirdier 65, Duraludon 66, Archaludon 67 *(map 332)*
+- **Cooltrainer F Wrenna**: Unfezant 64, Kilowattrel 65, Drifblim 66, Crobat 67 *(map 332)*
 - **Badge / Seal:** **Gale Seal (Badge 11)**. **TM51 Roost.**
 - **Level cap after:** **72**.
 - **Field move unlocked:** **Waterfall (HM05)** from Skyreach's sky-river guides, usable immediately with 11 badges!
@@ -3047,7 +3019,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Engineer Coyle**: Emolga 66, Alolan Raichu 67, Zebstrika 68, Ampharos 69
     - **Engineer Ferro**: Skarmory 66, Orthworm 67, Bisharp 68, Corviknight 69
-    - **Crush Girl Zia**: Emolga 66, Zebstrika 67, Drifblim 68, Lucario 69
+    - **Crushgirl Zia**: Emolga 66, Zebstrika 67, Drifblim 68, Lucario 69
     - **Scientist Emeric**: Rotom 66, Zebstrika 67, Ampharos 68, Electivire 69
 
 **The Wired Wood (741):**
@@ -3055,8 +3027,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Miracle Seed (14,60) · Hyper Potion (59,44)
 - **Hidden items:** Big Root (Hidden BIGROOT, 69,22)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Pokémon Ranger Ivy**: Luxray 66, Meganium 67, Rillaboom 68, Hydrapple 69
-    - **Bug Catcher Jasper**: Boltund 66, Heracross 67, Pinsir 68, Luxray 69
+    - **Pokemonranger F Ivy**: Luxray 66, Meganium 67, Rillaboom 68, Hydrapple 69
+    - **Bugcatcher Jasper**: Boltund 66, Heracross 67, Pinsir 68, Luxray 69
     - **Picnicker Hattie**: Maushold 66, Heliolisk 67, Oinkologne 68, Stoutland 69
 
 **Verdigris (750):**
@@ -3072,14 +3044,14 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
     - **Tamer Hugh**: Rapidash 66, Cyclizar 67, Flareon 68, Typhlosion 68, Slaking 69
     - **Gambler Jeb**: Porygon2 66, Obstagoon 67, Wyrdeer 68, Snorlax 69
     - **Lady Arabella**: Larvesta 66, Carbink 67, Sylveon 68, Togekiss 69
-    - **Pokémon Breeder Merrin**: Farigiraf 66, Porygon-Z 67, Paldean (Combat Breed) Tauros 67, Blissey 68, Snorlax 69
+    - **Pokemonbreeder Merrin**: Farigiraf 66, Porygon-Z 67, Paldean (Combat Breed) Tauros 67, Blissey 68, Snorlax 69
 
 **The Looking-Glass Wood (752):**
 
 - **Items:** Fairy Gem (11,16) · Dawn Stone (73,13) · Light Clay (42,10)
 - **Hidden items:** Star Piece (Hidden 752 StarPiece, 57,41)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Psychic Alys**: Gallade 66, Espeon 67, Exeggutor 68, Delphox 69
+    - **Psychic F Alys**: Gallade 66, Espeon 67, Exeggutor 68, Delphox 69
     - **Twins Dee & Dum** (double): Hatterene 68, Delphox 69
     - **Gentleman Hatta**: Malamar 66, Oranguru 67, Alakazam 68, Espeon 69
 
@@ -3094,7 +3066,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Mirror Herb (Hidden MIRRORHERB, 45,13)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Fisherman Lowell**: Ludicolo 66, Espathra 67, Gallade 68, Greninja 69
-    - **Swimmer Ondine**: Comfey 66, Gardevoir 67, Primarina 68, Florges 69
+    - **Swimmer F Ondine**: Comfey 66, Gardevoir 67, Primarina 68, Florges 69
     - **Painter Odilon**: Espathra 66, Golduck 67, Gardevoir 68, Florges 69
 
 **Antumbra Threshold (743):**
@@ -3102,7 +3074,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Dusk Stone (10,14) · Twisted Spoon (52,11)
 - **Hidden items:** Star Piece (Hidden 743 StarPiece, 24,11)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Psychic Thaddeus**: Meowstic 68, Gothitelle 69, Reuniclus 70, Hatterene 71
+    - **Psychic M Thaddeus**: Meowstic 68, Gothitelle 69, Reuniclus 70, Hatterene 71
     - **Channeler Drusilla**: Banette 68, Mabosstiff 69, Dusknoir 70, Gholdengo 71
 
 **Widdershins Walk (755):**
@@ -3112,7 +3084,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Channeler Umbra**: Aegislash 66, Dhelmise 67, Chandelure 68, Dusknoir 69
     - **Burglar Gloam**: Houndoom 66, Zoroark 67, Chandelure 68, Umbreon 69
-    - **Cool Trainer Lucasta**: Zweilous 66, Zoroark 67, Incineroar 68, Tyranitar 69
+    - **Cooltrainer F Lucasta**: Zweilous 66, Zoroark 67, Incineroar 68, Tyranitar 69
 
 **Lucent - Athenaeum Quarter (340):**
 
@@ -3124,14 +3096,14 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Spell Tag (5,22) · Twisted Spoon (29,22) · Exp. Candy L (25,12)
 - **Hidden items:** Star Piece (13,10)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Super Nerd Lorimer**: Drakloak 68, Indeedee 69, Aegislash 70, Claydol 71
+    - **Supernerd Lorimer**: Drakloak 68, Indeedee 69, Aegislash 70, Claydol 71
 
 **The Shattered Sky (748):**
 
 - **Items:** Comet Shard (58,31) · Dusk Stone (12,17) · Star Piece (41,43)
 - **Hidden items:** Psychic Seed (Hidden 748 PsychicSeed, 53,11)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Psychic Astra**: Beheeyem 68, Sigilyph 69, Bronzong 70, Metagross 71
+    - **Psychic F Astra**: Beheeyem 68, Sigilyph 69, Bronzong 70, Metagross 71
 
 ### Key battles
 
@@ -3139,16 +3111,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Bronzong | 69 | Mental Herb | Levitate | Trick Room, Gyro Ball, Payback, Stealth Rock |
-| Slowbro | 70 | Slowbronite | Regenerator | Psychic, Scald, Calm Mind, Slack Off |
-| Espeon | 70 | Life Orb | Magic Bounce | Psychic, Shadow Ball, Dazzling Gleam, Calm Mind |
-| Gothitelle | 72 | Leftovers | Competitive | Psychic, Thunderbolt, Trick Room, Calm Mind |
-| Reuniclus | 72 | Leftovers | Magic Guard | Psychic, Focus Blast, Shadow Ball, Recover |
-| Hatterene "Hush" | 74 | Sitrus Berry | Magic Bounce | Psychic Noise, Dazzling Gleam, Mystical Fire, Trick Room |
+| Bronzong | 70 | Mental Herb | Levitate | Trick Room, Stealth Rock, Gyro Ball, Explosion |
+| Indeedee | 70 | Terrain Extender | Psychic Surge | Expanding Force, Dazzling Gleam, Mystical Fire, Encore |
+| Slowbro | 71 | Slowbronite | Own Tempo | Expanding Force, Scald, Flamethrower, Slack Off |
+| Gothitelle | 72 | Colbur Berry | Competitive | Expanding Force, Thunderbolt, Trick Room, Taunt |
+| Reuniclus | 72 | Life Orb | Magic Guard | Expanding Force, Focus Blast, Shadow Ball, Recover |
+| Hatterene "Hush" | 74 | Babiri Berry | Magic Bounce | Psychic Noise, Dazzling Gleam, Mystical Fire, Trick Room |
 
-*Bag: Mega Ring, Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
+*Bag: Mega Ring, Full Restore, Full Restore; IV 31,31,31,0,31,31.*
 
-- **Hard:** Bronzong 71 @Mental Herb, Slowbro 71 @Slowbronite, Espeon 72 @Life Orb, Gothitelle 73 @Leftovers, Reuniclus 73 @Life Orb, Hatterene 75 @Life Orb
+- **Hard:** Bronzong 71 @Mental Herb, Indeedee 72 @Colbur Berry, Slowking 72 @Magical Seed, Slowbro 73 @Slowbronite, Reuniclus 73 @Life Orb, Hatterene 75 @Life Orb
 - **Casual:** Bronzong 67 @Mental Herb, Slowbro 67 @Slowbronite, Espeon 68 @Sitrus Berry, Reuniclus 68 @Sitrus Berry, Hatterene 69 @Sitrus Berry
 
 *Field note:* `:MINDSCAPE` boosts Psychic ×1.5 and Dark/Ghost ×1.2, extends Trick Room/Wonder Room/Magic Room, and wakes sleepers fast. Dark attacks curdle it into Nightmare; `Topsy-Turvy` or 3 sound moves (`Psychic Noise`!) flip it `:INVERSE`. On Hard, her ace Hatterene is a 2-bar boss (`WARDEN_ACE_2BAR`).
@@ -3158,14 +3130,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Sharpedo | 72 | Sharpedonite | Speed Boost | Crunch, Waterfall, Ice Fang, Protect |
-| Toxicroak | 72 | Life Orb | Dry Skin | Drain Punch, Gunk Shot, Sucker Punch, Swords Dance |
-| Honchkrow | 73 | Scope Lens | Super Luck | Night Slash, Brave Bird, Sucker Punch, Roost |
-| Drapion | 74 | Black Glasses | Sniper | Knock Off, Cross Poison, Earthquake, Swords Dance |
+| Malamar | 72 | Focus Sash | Contrary | Superpower, Knock Off, Topsy-Turvy, Psycho Cut |
+| Sharpedo | 72 | Sharpedonite | Speed Boost | Crunch, Waterfall, Psychic Fangs, Protect |
+| Toxicroak | 73 | Focus Sash | Dry Skin | Fake Out, Drain Punch, Gunk Shot, Sucker Punch |
+| Crawdaunt | 73 | Life Orb | Adaptability | Crabhammer, Knock Off, Aqua Jet, Swords Dance |
+| Honchkrow | 74 | Scope Lens | Super Luck | Night Slash, Brave Bird, Sucker Punch, Tailwind |
+| Drapion | 74 | Shuca Berry | Sniper | Knock Off, Cross Poison, Earthquake, Swords Dance |
 
-*Bag: Mega Ring, Full Restore, Full Restore; IV 28.*
+*Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Sharpedo 73 @Sharpedonite, Toxicroak 73 @Life Orb, Crawdaunt 73 @Sitrus Berry, Honchkrow 74 @Scope Lens, Drapion 74 @Black Glasses
+- **Hard:** Malamar 73 @Focus Sash, Sharpedo 73 @Sharpedonite, Toxicroak 74 @Focus Sash, Crawdaunt 74 @Life Orb, Honchkrow 75 @Scope Lens, Drapion 75 @Shuca Berry
 - **Casual:** Sharpedo 68 @Sharpedonite, Honchkrow 69 @Scope Lens, Drapion 70 @Black Glasses
 
 *Tip:* **Mega Sharpedo** (`Strong Jaw Crunch/Psychic Fangs`) and **Drapion** hit wickedly hard on `:MINDSCAPE` (Dark ×1.2!). Fighting, Fairy and Ground clean house once you survive Sharpedo's Protect speed boost.
@@ -3201,11 +3175,11 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
   - *Mastery — Quiet Room (356, 5 readers, 2 lie):* **Door 4** for **Magical Seed ×2**, **Twisted Spoon** and Ilsa's unsent letter to Valen.
 
 - **Gym Trainers:**
-- **Super Nerd Bede**: Bruxish 68, Beheeyem 69, Armarouge 70, Exeggutor 71 *(map 350)*
-- **Psychic Caspian**: Musharna 68, Gothitelle 69, Reuniclus 70, Slowking 71 *(map 351)*
-- **Psychic Cassia**: Hypno 68, Slowbro 69, Grimmsnarl 70, Farigiraf 71 *(map 351)*
-- **Psychic Leander**: Indeedee 68, Claydol 69, Mandibuzz 70, Umbreon 71 *(map 352)*
-- **Psychic Orla**: Hypno 68, Musharna 69, Polteageist 70, Cursola 71 *(map 352)*
+- **Supernerd Bede**: Bruxish 68, Beheeyem 69, Armarouge 70, Exeggutor 71 *(map 350)*
+- **Psychic M Caspian**: Musharna 68, Gothitelle 69, Reuniclus 70, Slowking 71 *(map 351)*
+- **Psychic F Cassia**: Hypno 68, Slowbro 69, Grimmsnarl 70, Farigiraf 71 *(map 351)*
+- **Psychic M Leander**: Indeedee 68, Claydol 69, Mandibuzz 70, Umbreon 71 *(map 352)*
+- **Psychic F Orla**: Hypno 68, Musharna 69, Polteageist 70, Cursola 71 *(map 352)*
 - **Channeler Morgane**: Drakloak 68, Mimikyu 69, Golurk 70, Skeledirge 71 *(map 353)*
 - **Badge / Seal:** **Lucid Seal (Badge 12)**. **TM29 Psychic.**
 - **Level cap after:** **76**.
@@ -3336,7 +3310,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Soft Sand (9,41) · Max Potion (46,43)
 - **Hidden items:** Flame Orb (Hidden FLAMEORB, 39,12)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Super Nerd Lorimer**: Drakloak 68, Indeedee 69, Aegislash 70, Claydol 71
+    - **Supernerd Lorimer**: Drakloak 68, Indeedee 69, Aegislash 70, Claydol 71
     - **Engineer Halden**: Klang 62, Boltund 63, Jolteon 64, Magnezone 65
 
 **Stonesleep (788):**
@@ -3351,7 +3325,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Reflection ???**: Ditto 79, Ditto 79, Ditto 79
     - **Channeler Morag**: Gourgeist 74, Trevenant 75, Cursola 76, Mismagius 77
-    - **Black Belt Ansel**: Sneasler 75, Medicham 76, Hitmontop 77, Lucario 78
+    - **Blackbelt Ansel**: Sneasler 75, Medicham 76, Hitmontop 77, Lucario 78
     - **Rocker Cassidy**: Malamar 75, Skuntank 76, Houndoom 77, Toxtricity 78
 
 **The Dry Tide (810):**
@@ -3374,16 +3348,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Carbink | 73 | Light Clay | Sturdy | Stealth Rock, Power Gem, Dazzling Gleam, Reflect |
-| Cradily | 74 | Leftovers | Storm Drain | Giga Drain, Ancient Power, Earth Power, Recover |
-| Aurorus | 74 | Sitrus Berry | Refrigerate | Hyper Voice, Ancient Power, Earth Power, Flash Cannon |
-| Aerodactyl "Amber" | 76 | Aerodactylite | Pressure | Rock Slide, Dual Wingbeat, Crunch, Fire Fang |
-| Rhyperior | 76 | Assault Vest | Solid Rock | Stone Edge, Earthquake, Megahorn, Ice Punch |
-| Gigalith "Geode" | 78 | Magical Seed | Sturdy | Stone Edge, Earthquake, Body Press, Power Gem |
+| Carbink | 74 | Light Clay | Sturdy | Stealth Rock, Reflect, Light Screen, Misty Explosion |
+| Aurorus | 74 | Chople Berry | Refrigerate | Aurora Veil, Hyper Voice, Ancient Power, Earth Power |
+| Cradily | 75 | Rindo Berry | Storm Drain | Giga Drain, Ancient Power, Earth Power, Recover |
+| Aerodactyl "Amber" | 76 | Aerodactylite | Unnerve | Stone Edge, Dual Wingbeat, Earthquake, Taunt |
+| Rhyperior | 76 | Passho Berry | Solid Rock | Stone Edge, Earthquake, Megahorn, Ice Punch |
+| Gigalith "Geode" | 78 | Magical Seed | Sturdy | Power Gem, Earthquake, Body Press, Stone Edge |
 
 *Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Carbink 75 @Light Clay, Cradily 75 @Leftovers, Aurorus 76 @Choice Specs, Aerodactyl 77 @Aerodactylite, Rhyperior 77 @Assault Vest, Gigalith 79 @Weakness Policy
+- **Hard:** Carbink 75 @Light Clay, Aurorus 76 @Light Clay, Garganacl 76 @Leftovers, Aerodactyl 77 @Aerodactylite, Rhyperior 77 @Weakness Policy, Gigalith 79 @Power Herb
 - **Casual:** Carbink 71 @Light Clay, Aurorus 72 @Sitrus Berry, Aerodactyl 72 @Aerodactylite, Rhyperior 72 @Assault Vest, Gigalith 73 @Sitrus Berry
 
 *Field note:* `:CRYSTAL_CAVERN` boosts Rock ×1.3, Dragon ×1.2, sound ×1.2 and light moves ×1.5, extends screens by 2 turns, and cycles glow colour Fire → Water → Grass → Psychic (adding that type to Rock moves). `Dark Pulse`, `Night Daze` or Sandstorm darken it to `:DARK_CRYSTAL`; 3 quakes shatter it to `:CAVE`.
@@ -3393,14 +3367,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
+| Grimmsnarl | 76 | Light Clay | Prankster | Reflect, Light Screen, Taunt, Spirit Break |
 | Houndoom | 76 | Houndoominite | Flash Fire | Dark Pulse, Flamethrower, Sludge Bomb, Nasty Plot |
-| Arcanine | 77 | Sitrus Berry | Intimidate | Flare Blitz, Crunch, Extreme Speed, Wild Charge |
-| Corviknight | 77 | Leftovers | Mirror Armor | Brave Bird, Body Press, Bulk Up, Roost |
-| Mabosstiff | 78 | Black Glasses | Intimidate | Crunch, Jaw Lock, Play Rough, Psychic Fangs |
+| Arcanine | 77 | Shuca Berry | Intimidate | Flare Blitz, Wild Charge, Extreme Speed, Close Combat |
+| Kingambit | 77 | Chople Berry | Defiant | Kowtow Cleave, Iron Head, Sucker Punch, Swords Dance |
+| Corviknight | 78 | Leftovers | Mirror Armor | Brave Bird, Body Press, Iron Defense, Roost |
+| Mabosstiff | 78 | Choice Band | Intimidate | Crunch, Jaw Lock, Play Rough, Psychic Fangs |
 
-*Bag: Mega Ring, Full Restore, Full Restore; IV 28.*
+*Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Houndoom 77 @Houndoominite, Arcanine 78 @Sitrus Berry, Kingambit 77 @Black Glasses, Corviknight 78 @Leftovers, Mabosstiff 78 @Black Glasses
+- **Hard:** Grimmsnarl 77 @Light Clay, Houndoom 77 @Houndoominite, Arcanine 78 @Shuca Berry, Kingambit 78 @Chople Berry, Corviknight 79 @Leftovers, Mabosstiff 79 @Choice Band
 - **Casual:** Houndoom 72 @Houndoominite, Corviknight 73 @Leftovers, Mabosstiff 74 @Sitrus Berry
 
 *Field note:* `:DARK_CRYSTAL` boosts Dark ×1.5 and Ghost ×1.3 (+1 crit on contact) and drops non-Dark/Ghost/Rock accuracy to ×0.9. Two light moves (`Dazzling Gleam`, `Flash Cannon`) relight `:CRYSTAL_CAVERN`. Fighting and Ground handle **Mega Houndoom** cleanly.
@@ -3447,7 +3423,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Lady Jacinth**: Mawile 71, Minior 72, Gigalith 73 *(map 371)*
 - **Hiker Clem**: Lycanroc 70, Crustle 71, Rhyperior 72 *(map 372)*
 - **Engineer Ness**: Coalossal 72, Stonjourner 73, Excadrill 74 *(map 372)*
-- **Ruin Maniac Petra**: Omastar 72, Cradily 73, Armaldo 74, Archeops 75 *(map 372)*
+- **Ruinmaniac Petra**: Omastar 72, Cradily 73, Armaldo 74, Archeops 75 *(map 372)*
 - **Badge / Seal:** **Seam Seal (Badge 13)**. **TM76 Stealth Rock.**
 - **Level cap after:** **80**.
 
@@ -3498,8 +3474,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Hard Stone (Hidden HARDSTONE, 69,13)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Hiker Gunnar**: Hisuian Avalugg 73, Lycanroc 74, Steelix 75, Garganacl 76
-    - **Cool Trainer Rosalind**: Skarmory 74, Mamoswine 75, Kingdra 76, Lucario 77
-    - **Cool Trainer Brask**: Turtonator 75, Flygon 76, Salamence 77
+    - **Cooltrainer F Rosalind**: Skarmory 74, Mamoswine 75, Kingdra 76, Lucario 77
+    - **Cooltrainer M Brask**: Turtonator 75, Flygon 76, Salamence 77
 
 **Downflame Road (790):**
 
@@ -3507,7 +3483,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Dusk Stone (Hidden DUSKSTONE, 32,49)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Gentleman Ashby**: Galarian Slowking 75, Mr. Rime 76, Aegislash 77, Polteageist 78
-    - **Psychic Seren**: Musharna 75, Indeedee 76, Bronzong 77, Gardevoir 78
+    - **Psychic F Seren**: Musharna 75, Indeedee 76, Bronzong 77, Gardevoir 78
 
 **Gravenmoor (380):**
 
@@ -3556,16 +3532,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Sableye | 79 | Sablenite | Prankster | Will-O-Wisp, Foul Play, Recover, Shadow Sneak |
-| Spiritomb | 80 | Sitrus Berry | Infiltrator | Sucker Punch, Shadow Sneak, Will-O-Wisp, Curse |
-| Dusknoir | 80 | Leftovers | Pressure | Shadow Sneak, Shadow Punch, Brick Break, Pain Split |
-| Cofagrigus | 81 | Magical Seed | Mummy | Shadow Ball, Will-O-Wisp, Body Press, Pain Split |
-| Gengar | 81 | Sitrus Berry | Cursed Body | Shadow Ball, Sludge Bomb, Focus Blast, Destiny Bond |
-| Chandelure "Vigil" | 83 | Spell Tag | Flash Fire | Shadow Ball, Mystical Fire, Energy Ball, Calm Mind |
+| Sableye | 78 | Sablenite | Prankster | Will-O-Wisp, Foul Play, Recover, Knock Off |
+| Spiritomb | 79 | Roseli Berry | Infiltrator | Poltergeist, Sucker Punch, Will-O-Wisp, Curse |
+| Dusknoir | 80 | Colbur Berry | Frisk | Poltergeist, Shadow Sneak, Brick Break, Pain Split |
+| Cofagrigus | 81 | Magical Seed | Mummy | Shadow Ball, Body Press, Iron Defense, Will-O-Wisp |
+| Gengar | 81 | Focus Sash | Cursed Body | Shadow Ball, Sludge Bomb, Focus Blast, Destiny Bond |
+| Chandelure "Vigil" | 83 | Colbur Berry | Flash Fire | Shadow Ball, Mystical Fire, Energy Ball, Calm Mind |
 
 *Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Sableye 82 @Leftovers, Spiritomb 82 @Sitrus Berry, Dusknoir 83 @Leftovers, Cofagrigus 83 @Magical Seed, Gengar 83 @Gengarite, Chandelure 84 @Choice Specs
+- **Hard:** Sableye 80 @Focus Sash, Spiritomb 81 @Roseli Berry, Mimikyu 82 @Life Orb, Cofagrigus 82 @Magical Seed, Gengar 83 @Gengarite, Chandelure 84 @Choice Scarf
 - **Casual:** Sableye 75 @Sablenite, Dusknoir 76 @Leftovers, Cofagrigus 76 @Sitrus Berry, Gengar 76 @Sitrus Berry, Chandelure 77 @Spell Tag
 
 *Field note:* `:HOLLOW_CATHEDRAL` boosts Ghost ×1.5 and sound ×1.3, lets Ghost & Normal hit each other, adds Ghost typing to Fire, and guarantees `Will-O-Wisp` hits. Three holy moves (`Dazzling Gleam`, `Sacred Sword`, `Heal Bell`) **consecrate** it (Ghost/Dark ×0.8, Fairy ×1.2, Normal hits Ghost super effectively!), though Ghost rites (`Curse`, `Destiny Bond`) undo it. On Hard, she swaps to Mega Gengar (`Shadow Tag` + Perish Song).
@@ -3575,16 +3551,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Staraptor | 77 | Sharp Beak | Intimidate | Brave Bird, Close Combat, Double-Edge, U-turn |
-| Krookodile | 77 | Life Orb | Moxie | Knock Off, Earthquake, Stone Edge, Close Combat |
-| Scizor | 78 | Life Orb | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
-| Hydreigon | 78 | Choice Specs | Levitate | Draco Meteor, Dark Pulse, Flamethrower, U-turn |
-| **Starter**† | 79 | Sitrus Berry | (slot 0) | (regenerated for the swapped species) |
-| Aegislash "Morwen" | 79 | Spell Tag | Stance Change | King's Shield, Shadow Ball, Sacred Sword, Shadow Sneak |
+| Staraptor | 76 | Choice Scarf | Reckless | Brave Bird, Close Combat, Double-Edge, U-turn |
+| Mismagius | 76 | Focus Sash | Levitate | Shadow Ball, Mystical Fire, Thunderbolt, Destiny Bond |
+| Scizor | 77 | Scizorite | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
+| Hydreigon | 77 | Choice Specs | Levitate | Draco Meteor, Dark Pulse, Flash Cannon, Earth Power |
+| **Starter**† | 78 | Charti Berry | Blaze | (regenerated for the swapped species) |
+| Aegislash "Morwen" | 79 | Weakness Policy | Stance Change | King's Shield, Shadow Ball, Close Combat, Shadow Sneak |
 
-*Bag: Full Restore, Full Restore; IV 28.*
+*Bag: Mega Ring, Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
 
-- **Hard:** Staraptor 78 @Choice Band, Krookodile 78 @Life Orb, Scizor 79 @Life Orb, Hydreigon 79 @Choice Specs, Starter 80 @Life Orb, Aegislash 80 @Weakness Policy
+- **Hard:** Staraptor 77 @Choice Scarf, Mismagius 77 @Focus Sash, Scizor 78 @Scizorite, Hydreigon 78 @Choice Specs, Starter 79 @Charti Berry, Aegislash 80 @Weakness Policy
 - **Casual:** Staraptor 73 @Sitrus Berry, Scizor 74 @Metal Coat, Hydreigon 74 @Sitrus Berry, Starter 75 @Sitrus Berry, Aegislash 75 @Spell Tag
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
@@ -3695,7 +3671,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Nugget (51,18)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Gentleman Cardew**: Alolan Persian 79, Klinklang 80, Bronzong 81, Aegislash 82
-    - **Cool Trainer Delphine**: Hisuian Goodra 79, Metagross 80, Gyarados 81, Volcarona 82
+    - **Cooltrainer F Delphine**: Hisuian Goodra 79, Metagross 80, Gyarados 81, Volcarona 82
 
 **Strade Works - Foundry Floor (403):**
 
@@ -3721,16 +3697,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Ferrothorn | 82 | Rocky Helmet | Iron Barbs | Stealth Rock, Leech Seed, Power Whip, Gyro Ball |
-| Excadrill | 83 | Life Orb | Mold Breaker | Drill Run, Iron Head, Rock Slide, Swords Dance |
-| Kingambit | 83 | Black Glasses | Defiant | Kowtow Cleave, Iron Head, Sucker Punch, Swords Dance |
-| Klinklang "Mark One" | 84 | Sitrus Berry | Clear Body | Shift Gear, Gear Grind, Wild Charge, Magnet Rise |
-| Scizor | 84 | Metal Coat | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
+| Ferrothorn | 81 | Occa Berry | Iron Barbs | Stealth Rock, Leech Seed, Power Whip, Gyro Ball |
+| Excadrill | 82 | Air Balloon | Mold Breaker | Drill Run, Iron Head, Rock Slide, Swords Dance |
+| Kingambit | 83 | Chople Berry | Supreme Overlord | Kowtow Cleave, Iron Head, Sucker Punch, Swords Dance |
+| Klinklang "Mark One" | 84 | Synthetic Seed | Clear Body | Shift Gear, Gear Grind, Wild Charge, Magnet Rise |
+| Scizor | 84 | Occa Berry | Technician | Bullet Punch, U-turn, Dual Wingbeat, Swords Dance |
 | Metagross "Engine" | 86 | Metagrossite | Clear Body | Meteor Mash, Zen Headbutt, Hammer Arm, Bullet Punch |
 
 *Bag: Mega Ring, Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
 
-- **Hard:** Ferrothorn 85 @Rocky Helmet, Excadrill 85 @Focus Sash, Kingambit 86 @Leftovers, Klinklang 86 @Sitrus Berry, Scizor 86 @Life Orb, Metagross 87 @Metagrossite
+- **Hard:** Ferrothorn 83 @Occa Berry, Excadrill 84 @Focus Sash, Magnezone 85 @Air Balloon, Klinklang 85 @Synthetic Seed, Kingambit 86 @Chople Berry, Metagross 87 @Metagrossite
 - **Casual:** Ferrothorn 78 @Rocky Helmet, Kingambit 79 @Black Glasses, Klinklang 79 @Sitrus Berry, Scizor 79 @Metal Coat, Metagross 80 @Metagrossite
 
 *Field note:* `:FACTORY` boosts Steel ×1.5, Electric/Fire ×1.2, doubles `Gear Grind`, and lets Fire moves soften Steel plating (30% Def −1). An explosion or **3 Earthquakes** wreck the floor into **`:SCRAPYARD`**, stripping his Steel boost and making **Water super effective on Steel**!
@@ -3739,8 +3715,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 **Casting Floor Tag Battle — PC + Rook vs Marchetti (`v2`) & Quent (`v1`)** (`:FACTORY → :SCRAPYARD`)
 
 - **Partner Rook:** Rotom (Heat Rotom) 69 @Sitrus Berry, Toxtricity 70 @Throat Spray, Electivire 71 @Life Orb
-- **Marchetti (`MERIDIAN_MARCHETTI` v2):** Houndoom 84 @Houndoominite, Corviknight 84 @Leftovers, Mabosstiff 85 @Sitrus Berry
-- **Quent (`MERIDIAN_QUENT` v1):** Bronzong 84 @Sitrus Berry, Magnezone 84 @Sitrus Berry, Porygon-Z 85 @Life Orb
+- **Marchetti (`MERIDIAN_MARCHETTI` v2):** Houndoom 84 @Houndoominite, Corviknight 84 @Occa Berry, Mabosstiff 85 @Chople Berry
+- **Quent (`MERIDIAN_QUENT` v1):** Bronzong 84 @Mental Herb, Magnezone 84 @Air Balloon, Porygon-Z 85 @Life Orb
 
 **Boss — Zekrom (`ZEKROM_ENGINE`, Engine Core 406, `:FACTORY → :SCRAPYARD`, uncatchable)**
 
@@ -3779,10 +3755,10 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Gym Trainers:**
 - **Engineer Brace**: Copperajah 62, Scizor 63, Klinklang 64, Aggron 65 *(map 411)*
-- **Super Nerd Garrod**: Metang 54, Doublade 55, Klefki 56, Revavroom 57 *(map 411)*
+- **Supernerd Garrod**: Metang 54, Doublade 55, Klefki 56, Revavroom 57 *(map 411)*
 - **Scientist Thora**: Stunfisk 62, Toxtricity 63, Arctozolt 64, Cetitan 65 *(map 412)*
-- **Super Nerd Nim**: Heliolisk 68, Bellibolt 69, Eelektross 70, Luxray 71 *(map 412)*
-- **Cool Trainer Galen**: Eelektrik 69, Galvantula 70, Dracozolt 70, Magnezone 71 *(map 412)*
+- **Supernerd Nim**: Heliolisk 68, Bellibolt 69, Eelektross 70, Luxray 71 *(map 412)*
+- **Cooltrainer M Galen**: Eelektrik 69, Galvantula 70, Dracozolt 70, Magnezone 71 *(map 412)*
 - **Mandate Officer Mallory**: Arcanine 83, Corviknight 84 *(map 412)*
 - **Badge / Seal:** **Gear Seal (Badge 15)**. **TM91 Flash Cannon.**
 - **Level cap after:** **86**.
@@ -3842,17 +3818,17 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Items:** Magnet (17,10) · Max Revive (59,45)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Bird Keeper Skye**: Electrode 68, Kilowattrel 69, Eelektross 70, Magnezone 71
-    - **Psychic Astra**: Beheeyem 68, Sigilyph 69, Bronzong 70, Metagross 71
+    - **Birdkeeper Skye**: Electrode 68, Kilowattrel 69, Eelektross 70, Magnezone 71
+    - **Psychic F Astra**: Beheeyem 68, Sigilyph 69, Bronzong 70, Metagross 71
 
 **The Hanging Stair (820):**
 
 - **Items:** Metal Coat (59,24) · Full Restore (13,59)
 - **Hidden items:** Star Piece (Hidden 820 StarPiece, 52,62)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Black Belt Baz**: Rufflet 65, Staraptor 66, Flamigo 66, Hawlucha 67
-    - **Crush Girl Zia**: Emolga 66, Zebstrika 67, Drifblim 68, Lucario 69
-    - **Pokémon Ranger Ivy**: Luxray 66, Meganium 67, Rillaboom 68, Hydrapple 69
+    - **Blackbelt Baz**: Rufflet 65, Staraptor 66, Flamigo 66, Hawlucha 67
+    - **Crushgirl Zia**: Emolga 66, Zebstrika 67, Drifblim 68, Lucario 69
+    - **Pokemonranger F Ivy**: Luxray 66, Meganium 67, Rillaboom 68, Hydrapple 69
 
 **The Drownings (821):**
 
@@ -3860,7 +3836,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Mystic Water (Hidden 821 MysticWater, 49,53)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Fisherman Aegir**: Veluza 64, Slowking 65, Vaporeon 66, Dondozo 67
-    - **Swimmer Ondine**: Comfey 66, Gardevoir 67, Primarina 68, Florges 69
+    - **Swimmer F Ondine**: Comfey 66, Gardevoir 67, Primarina 68, Florges 69
     - **Sailor Rolf**: Tatsugiri 64, Tentacruel 65, Feraligatr 66, Inteleon 67
 
 **Under the Drownings (822):**
@@ -3868,8 +3844,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Relic Gold (32,9) · Big Pearl (55,42)
 - **Hidden items:** Water Stone (Hidden 822 WaterStone, 10,41)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Swimmer Havard**: Barbaracle 64, Clawitzer 65, Golisopod 66, Swampert 67
-    - **Swimmer Marit**: Veluza 64, Slowbro 65, Barbaracle 66, Golisopod 67
+    - **Swimmer M Havard**: Barbaracle 64, Clawitzer 65, Golisopod 66, Swampert 67
+    - **Swimmer F Marit**: Veluza 64, Slowbro 65, Barbaracle 66, Golisopod 67
 
 **Underveil - Lantern Tiers (420):**
 
@@ -3924,8 +3900,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Star Piece (6,31)
 - **Hidden items:** Max Revive (Hidden 826 MaxRevive, 22,35)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Null Architect Percival**: Bronzong 86, Magnezone 86, Metagross 87, Porygon-Z 88
-    - **Infiltrator Sabine**: Sharpedo 86, Toxicroak 86, Honchkrow 87, Obstagoon 87, Drapion 88
+    - **Null Architect Percival**: Bronzong 86, Magnezone 86, Rotom (Wash Rotom) 87, Aegislash 87, Metagross 88, Porygon-Z 88
+    - **Infiltrator Sabine**: Sharpedo 86, Toxicroak 86, Honchkrow 87, Obstagoon 87, Kingambit 88, Drapion 88
 
 ### Key battles
 
@@ -3933,16 +3909,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Grimmsnarl | 85 | Light Clay | Prankster | Reflect, Light Screen, Spirit Break, Fake Out |
-| Weavile | 86 | Magical Seed | Pressure | Fake Out, Night Slash, Knock Off, Ice Shard |
+| Grimmsnarl | 85 | Light Clay | Prankster | Fake Out, Reflect, Light Screen, Taunt |
+| Weavile | 86 | Magical Seed | Pickpocket | Fake Out, Night Slash, Triple Axel, Ice Shard |
 | Absol "Omen" | 86 | Absolite | Super Luck | Night Slash, Sucker Punch, Play Rough, Protect |
-| Umbreon | 87 | Leftovers | Inner Focus | Foul Play, Snarl, Helping Hand, Wish |
-| Zoroark "Nobody" | 87 | Life Orb | Illusion | Night Daze, Flamethrower, Sludge Bomb, Nasty Plot |
-| Honchkrow | 89 | Sitrus Berry | Super Luck | Night Slash, Brave Bird, Sucker Punch, Heat Wave |
+| Umbreon | 87 | Roseli Berry | Inner Focus | Foul Play, Snarl, Helping Hand, Taunt |
+| Zoroark "Nobody" | 87 | Focus Sash | Illusion | Night Daze, Sludge Bomb, Flamethrower, Protect |
+| Honchkrow | 89 | Life Orb | Super Luck | Night Slash, Brave Bird, Sucker Punch, Tailwind |
 
 *Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Grimmsnarl 88 @Light Clay, Weavile 88 @Magical Seed, Absol 89 @Absolite, Umbreon 89 @Leftovers, Zoroark 89 @Choice Specs, Honchkrow 90 @Life Orb
+- **Hard:** Grimmsnarl 87 @Covert Cloak, Weavile 87 @Magical Seed, Absol 88 @Absolite, Kingambit 88 @Chople Berry, Zoroark 89 @Choice Specs, Honchkrow 90 @Scope Lens
 - **Casual:** Grimmsnarl 81 @Light Clay, Weavile 81 @Sitrus Berry, Absol 82 @Absolite, Umbreon 82 @Leftovers, Zoroark 83 @Sitrus Berry
 
 *Field note:* `:NEW_MOON` boosts Dark ×1.5, drops non-Dark/Ghost accuracy to ×0.9, weakens `Moonblast` (×0.75), and lets 3 Dark Pulses/Night Dazes deepen it to an Abyss — while **3 light moves (`Dazzling Gleam`, `Flash Cannon`) relight Lamplight** (restoring accuracy and boosting Fire/Electric ×1.2!).
@@ -3952,18 +3928,19 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Sharpedo | 86 | Sharpedonite | Speed Boost | Crunch, Liquidation, Ice Fang, Protect |
-| Toxicroak | 86 | Life Orb | Dry Skin | Drain Punch, Gunk Shot, Sucker Punch, Earthquake |
-| Honchkrow | 87 | Scope Lens | Super Luck | Night Slash, Brave Bird, Sucker Punch, Roost |
-| Obstagoon | 87 | Flame Orb | Guts | Obstruct, Knock Off, Facade, Close Combat |
-| Drapion | 88 | Scope Lens | Battle Armor | Knock Off, Cross Poison, Earthquake, Rock Slide |
+| Sharpedo | 86 | Sharpedonite | Speed Boost | Crunch, Waterfall, Psychic Fangs, Protect |
+| Toxicroak | 86 | Focus Sash | Dry Skin | Fake Out, Drain Punch, Gunk Shot, Sucker Punch |
+| Honchkrow | 87 | Scope Lens | Super Luck | Night Slash, Brave Bird, Sucker Punch, Tailwind |
+| Obstagoon | 87 | Flame Orb | Guts | Facade, Knock Off, Close Combat, Obstruct |
+| Kingambit | 88 | Chople Berry | Supreme Overlord | Kowtow Cleave, Iron Head, Sucker Punch, Swords Dance |
+| Drapion | 88 | Shuca Berry | Sniper | Knock Off, Cross Poison, Earthquake, Swords Dance |
 
 *Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Sharpedo 87 @Sharpedonite, Toxicroak 87 @Life Orb, Honchkrow 88 @Scope Lens, Obstagoon 88 @Flame Orb, Kingambit 87 @Black Glasses, Drapion 88 @Scope Lens
+- **Hard:** Sharpedo 87 @Sharpedonite, Toxicroak 87 @Focus Sash, Honchkrow 88 @Scope Lens, Obstagoon 88 @Flame Orb, Kingambit 89 @Chople Berry, Drapion 89 @Shuca Berry
 - **Casual:** Sharpedo 83 @Sharpedonite, Honchkrow 84 @Scope Lens, Obstagoon 84 @Sitrus Berry, Drapion 84 @Scope Lens
 
-- **Or Dr. Quent (`MERIDIAN_QUENT` v2) if Kroll was exposed in Ch13:** Bronzong 86 @Leftovers, Magnezone 86 @Air Balloon, Metagross 87 @Metagrossite, Porygon-Z 88 @Life Orb.
+- **Or Dr. Quent (`MERIDIAN_QUENT` v2) if Kroll was exposed in Ch13:** Bronzong 86 @Mental Herb, Magnezone 86 @Air Balloon, Rotom (Wash Rotom) 87 @Rindo Berry, Aegislash 87 @Weakness Policy, Metagross 88 @Metagrossite, Porygon-Z 88 @Choice Scarf.
 
 **Optional Cameo — Amaria & Titania (Reborn)** (`FESTIVAL_AMARIA` v1 + `FESTIVAL_TITANIA` v1, Double Battle, `:WATER_SURFACE`, Aurelia, `S186`)
 
@@ -4030,7 +4007,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Gambler Jeb**: Porygon2 66, Obstagoon 67, Wyrdeer 68, Snorlax 69 *(map 431)*
 - **Rocker Bragi**: Eiscue 58, Komala 59, Drampa 60, Cloyster 61 *(map 432)*
 - **Lady Rosamund**: Ribombee 54, Galarian Ponyta 54, Klefki 55, Whimsicott 56, Tinkaton 57 *(map 432)*
-- **Cool Trainer Lucasta**: Zweilous 66, Zoroark 67, Incineroar 68, Tyranitar 69 *(map 432)*
+- **Cooltrainer F Lucasta**: Zweilous 66, Zoroark 67, Incineroar 68, Tyranitar 69 *(map 432)*
 - **Badge / Seal:** **Umbra Seal (Badge 16)**. **TM79 Dark Pulse.**
 - **Level cap after:** **88**.
 - **Drowned Aurelia Dive Puzzle (`824–826`, 30-step breath; sunken bells refill air):**
@@ -4118,7 +4095,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Luminous Moss (60,16)
 - **Hidden items:** Honey (Hidden 850 Honey, 12,48)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Bug Catcher Jasper**: Boltund 66, Heracross 67, Pinsir 68, Luxray 69
+    - **Bugcatcher Jasper**: Boltund 66, Heracross 67, Pinsir 68, Luxray 69
     - **Picnicker Hattie**: Maushold 66, Heliolisk 67, Oinkologne 68, Stoutland 69
 
 **The Gloamwood Verge (841):**
@@ -4142,7 +4119,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Items:** Pixie Plate (32,26) · Big Root (13,21)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Lone Blade Kestrel**: Staraptor 87, Mismagius 87, Scizor 88, Hydreigon 88, Charizard 89, Aegislash 89
+    - **Lone Blade Kestrel**: Staraptor 86, Mismagius 86, Scizor 87, Hydreigon 87, Charizard 88, Aegislash 89
 
 ### Key battles
 
@@ -4154,16 +4131,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Tinkaton | 87 | Sitrus Berry | Mold Breaker | Fake Out, Gigaton Hammer, Play Rough, Knock Off |
-| Alcremie | 88 | Magical Seed | Aroma Veil | Helping Hand, Dazzling Gleam, Protect, Recover |
-| Mimikyu | 88 | Mimikium Z | Disguise | Play Rough, Shadow Claw, Shadow Sneak, Swords Dance |
-| Azumarill | 89 | Sitrus Berry | Thick Fat | Aqua Jet, Play Rough, Liquidation, Superpower |
-| Togekiss "Vigilant" | 89 | Leftovers | Serene Grace | Follow Me, Air Slash, Dazzling Gleam, Aura Sphere |
-| Sylveon "Vow" | 91 | Pixie Plate | Pixilate | Hyper Voice, Draining Kiss, Psyshock, Calm Mind |
+| Tinkaton | 87 | Shuca Berry | Mold Breaker | Fake Out, Gigaton Hammer, Play Rough, Knock Off |
+| Alcremie | 88 | Magical Seed | Aroma Veil | Decorate, Dazzling Gleam, Recover, Protect |
+| Mawile | 88 | Mawilite | Intimidate | Play Rough, Iron Head, Sucker Punch, Protect |
+| Mimikyu | 89 | Mimikium Z | Disguise | Play Rough, Shadow Claw, Shadow Sneak, Trick Room |
+| Togekiss "Vigilant" | 89 | Babiri Berry | Serene Grace | Follow Me, Air Slash, Tailwind, Aura Sphere |
+| Sylveon "Vow" | 91 | Throat Spray | Pixilate | Hyper Voice, Draining Kiss, Psyshock, Protect |
 
-*Bag: Full Restore, Full Restore; IV 31.*
+*Bag: Mega Ring, Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
 
-- **Hard:** Tinkaton 91 @Sitrus Berry, Alcremie 90 @Magical Seed, Mimikyu 90 @Mimikium Z, Azumarill 91 @Sitrus Berry, Togekiss 91 @Leftovers, Sylveon 92 @Leftovers
+- **Hard:** Tinkaton 89 @Covert Cloak, Mawile 89 @Mawilite, Mimikyu 90 @Mimikium Z, Azumarill 90 @Kebia Berry, Togekiss 91 @Babiri Berry, Sylveon 92 @Magical Seed
 - **Casual:** Tinkaton 84 @Sitrus Berry, Alcremie 83 @Leftovers, Mimikyu 83 @Mimikium Z, Togekiss 84 @Leftovers, Sylveon 85 @Pixie Plate
 
 *Field note:* `:FAIRY_TALE` boosts Fairy & Dragon ×1.5, Steel ×1.3, blade moves ×1.3 (Steel hits Dragons ×1.5), adds Dragon typing to Fire, and doubles `Draining Kiss`. **Three Dragon moves rouse `:DRAGONS_DEN`!** Instead of a Mega, Celestine fires **`Mimikium Z` ("Let's Snuggle Forever")**! On Hard, her ace Sylveon is a 2-bar boss (`WARDEN_ACE_2BAR`).
@@ -4173,16 +4150,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Staraptor | 87 | Sharp Beak | Intimidate | Brave Bird, Close Combat, Double-Edge, U-turn |
-| Mismagius | 87 | Life Orb | Levitate | Shadow Ball, Mystical Fire, Thunderbolt, Nasty Plot |
-| Scizor | 88 | Life Orb | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
-| Hydreigon | 88 | Life Orb | Levitate | Dragon Pulse, Dark Pulse, Flash Cannon, Flamethrower |
-| **Starter**† | 89 | Sitrus Berry | (slot 0) | (regenerated for the swapped species) |
-| Aegislash "Morwen" | 89 | Leftovers | Stance Change | King's Shield, Shadow Ball, Sacred Sword, Shadow Sneak |
+| Staraptor | 86 | Choice Scarf | Reckless | Brave Bird, Close Combat, Double-Edge, U-turn |
+| Mismagius | 86 | Focus Sash | Levitate | Shadow Ball, Mystical Fire, Thunderbolt, Destiny Bond |
+| Scizor | 87 | Scizorite | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
+| Hydreigon | 87 | Choice Specs | Levitate | Draco Meteor, Dark Pulse, Flash Cannon, Earth Power |
+| **Starter**† | 88 | Charti Berry | Blaze | (regenerated for the swapped species) |
+| Aegislash "Morwen" | 89 | Weakness Policy | Stance Change | King's Shield, Shadow Ball, Close Combat, Shadow Sneak |
 
-*Bag: Full Restore, Full Restore; IV 31.*
+*Bag: Mega Ring, Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
 
-- **Hard:** Staraptor 88 @Choice Band, Mismagius 88 @Life Orb, Scizor 89 @Life Orb, Hydreigon 89 @Life Orb, Starter 90 @Life Orb, Aegislash 90 @Weakness Policy
+- **Hard:** Staraptor 87 @Choice Scarf, Mismagius 87 @Focus Sash, Scizor 88 @Scizorite, Hydreigon 88 @Choice Specs, Starter 89 @Charti Berry, Aegislash 90 @Weakness Policy
 - **Casual:** Mismagius 82 @Sitrus Berry, Scizor 83 @Metal Coat, Hydreigon 83 @Sitrus Berry, Starter 84 @Sitrus Berry, Aegislash 84 @Leftovers
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
@@ -4252,7 +4229,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Chorister Noct**: Umbreon 92 *(map 453)*
 - **Chorister Lento**: Glaceon 92 *(map 453)*
 - **Chorister Carol**: Sylveon 92 *(map 453)*
-- **Oathbound Celestine**: Tinkaton 87, Alcremie 88, Mimikyu 88, Azumarill 89, Togekiss 89, Sylveon 91 *(map 454)*
+- **Oathbound Celestine**: Tinkaton 87, Alcremie 88, Mawile 88, Mimikyu 89, Togekiss 89, Sylveon 91 *(map 454)*
 - **Badge / Seal:** **Oath Seal (Badge 17)**. **TM21 Dazzling Gleam.**
 - **Level cap after:** **90**.
 
@@ -4314,7 +4291,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Shiny Stone (Hidden Shiny Stone, 24,33) · Magical Seed (Hidden Magical Seed, 97,18)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Thornguard Captain Rowe**: Tsareena 86, Trevenant 86, Rillaboom 87
-    - **Cool Trainer Isolde**: Kingambit 88, Volcarona 88, Hydreigon 88
+    - **Cooltrainer F Isolde**: Kingambit 88, Volcarona 88, Hydreigon 88
     - **Isenmar Soldier**: Pelipper 88, Ludicolo 88
 
 **The Thornwar Marches (861):**
@@ -4357,7 +4334,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Dragon Fang (31,10) · Full Restore (37,29)
 - **Hidden items:** Steelixite (Hidden Steelixite (Shed Iron-Snake Skin, 13,10) · Max Revive (Hidden Max Revive, 27,22)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Cool Couple Hjal & Ama** (double): Altaria 89, Baxcalibur 89, Dragapult 89, Salamence 89
+    - **Coolcouple Hjal & Ama** (double): Altaria 89, Baxcalibur 89, Dragapult 89, Salamence 89
     - **Ashkaar Soldier**: Charizard 88, Haxorus 89
 
 **Wyrmscar Depths (865):**
@@ -4451,7 +4428,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Choice Band (5,8) · Max Revive (39,12) · Full Restore (7,30)
 - **Hidden items:** Big Nugget (Hidden Big Nugget, 38,30) · PP Up (Hidden PP Up, 12,9)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Cool Trainer Isolde**: Kingambit 88, Volcarona 88, Hydreigon 88
+    - **Cooltrainer F Isolde**: Kingambit 88, Volcarona 88, Hydreigon 88
     - **Wyrm Rider Tova**: Flygon 93, Garchomp 94
     - **Foreman Dunmore**: Revavroom 92, Copperajah 93
     - **Wardguard Aldous**: Falinks 94, Gallade 95
@@ -4471,7 +4448,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Sacred Ash (Hidden Sacred Ash, 29,10)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Lamp-Runner Tansy**: Ampharos 93, Glimmora 94
-    - **Cool Couple Hjal & Ama** (double): Altaria 89, Baxcalibur 89, Dragapult 89, Salamence 89
+    - **Coolcouple Hjal & Ama** (double): Altaria 89, Baxcalibur 89, Dragapult 89, Salamence 89
 
 **The Glassfall Scar (888):**
 
@@ -4484,16 +4461,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Flygon | 90 | Soft Sand | Levitate | Earthquake, Dragon Claw, U-turn, Stone Edge |
-| Kommo-o | 91 | Sitrus Berry | Bulletproof | Clanging Scales, Aura Sphere, Flash Cannon, Flamethrower |
-| Dragonite | 91 | Lum Berry | Inner Focus | Roost, Dragon Claw, Extreme Speed, Fire Punch |
-| Haxorus | 92 | Lum Berry | Mold Breaker | Protect, Dragon Claw, Earthquake, Poison Jab |
-| Dragapult | 92 | Dragon Fang | Clear Body | Dragon Darts, Draco Meteor, Flamethrower, U-turn |
-| Salamence "Dreamwing" | 94 | Salamencite | Intimidate | Dragon Dance, Double-Edge, Earthquake, Dragon Claw |
+| Flygon | 90 | Choice Scarf | Levitate | Earthquake, Dragon Claw, U-turn, Stone Edge |
+| Kommo-o | 91 | Throat Spray | Bulletproof | Clangorous Soul, Clanging Scales, Aura Sphere, Flash Cannon |
+| Dragonite | 91 | Amulet Coin | Multiscale | Dragon Dance, Dragon Claw, Extreme Speed, Fire Punch |
+| Haxorus | 92 | Elemental Seed | Mold Breaker | Dragon Dance, Dragon Claw, Poison Jab, Earthquake |
+| Dragapult | 92 | Life Orb | Clear Body | Dragon Darts, Draco Meteor, Flamethrower, U-turn |
+| Salamence "Dreamwing" | 94 | Salamencite | Intimidate | Dragon Dance, Double-Edge, Earthquake, Roost |
 
 *Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Flygon 93 @Choice Scarf, Kommo-o 93 @Throat Spray, Dragonite 94 @Lum Berry, Haxorus 94 @Lum Berry, Dragapult 94 @Life Orb, Salamence 95 @Salamencite
+- **Hard:** Garchomp 92 @Focus Sash, Kommo-o 92 @Throat Spray, Dragonite 93 @Amulet Coin, Haxorus 93 @Elemental Seed, Dragapult 94 @Choice Specs, Salamence 95 @Salamencite
 - **Casual:** Flygon 85 @Soft Sand, Kommo-o 85 @Sitrus Berry, Haxorus 86 @Sitrus Berry, Dragapult 86 @Sitrus Berry, Salamence 87 @Salamencite
 
 *Field note:* `:DRAGONS_DEN` boosts Dragon ×1.5 and Fire ×1.3, cuts Water/Ice to ×0.7, gives Dragons ×0.83 lair armour, and prevents Freeze. Four Dragon hits ignite **Wyrmfire** (Dragon ×2!). **Three Fairy attacks tame it into `:FAIRY_TALE`** (3 Water/Ice cool it to `:CAVE`).
@@ -4531,12 +4508,12 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
   - *Mastery — Weighing of the Heir (475):* push 3-pile onto the great pan and stand on it yourself (reads 5) with all three chained statues facing the pan in one low tide (**Elemental Seed ×2**, **Dragon Fang**).
 
 - **Gym Trainers:**
-- **Cool Trainer Isolde**: Kingambit 88, Volcarona 88, Hydreigon 88 *(map 471)*
+- **Cooltrainer F Isolde**: Kingambit 88, Volcarona 88, Hydreigon 88 *(map 471)*
 - **Ember-Rider Vharn**: Cyclizar 89, Centiskorch 89, Tyranitar 90 *(map 471)*
 - **Ember-Rider Ashild**: Dracozolt 89, Ceruledge 89, Hisuian Arcanine 90 *(map 472)*
 - **Ember-Rider Kessa**: Rapidash 89, Altaria 89, Goodra 90 *(map 472)*
 - **Ashkaar Soldier**: Charizard 88, Haxorus 89 *(map 473)*
-- **Cool Couple Hjal & Ama** (double): Altaria 89, Baxcalibur 89, Dragapult 89, Salamence 89 *(map 473)*
+- **Coolcouple Hjal & Ama** (double): Altaria 89, Baxcalibur 89, Dragapult 89, Salamence 89 *(map 473)*
 - **Valkyrie Sigrun**: Flygon 90, Kommo-o 91, Dragonite 91, Haxorus 92, Dragapult 92, Salamence 94 *(map 474)*
 - **Badge / Seal:** **Drake Seal (Badge 18)**. **TM59 Dragon Pulse.**
 - **Level cap after:** **95** (Festival of Champions cap!).
@@ -4696,16 +4673,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Florges (White Flower) "Everbloom" | 92 | Leftovers | Flower Veil | Moonblast, Giga Drain, Wish, Synthesis |
-| Whimsicott | 93 | Leftovers | Prankster | Leech Seed, Energy Ball, Moonblast, Tailwind |
-| Lilligant | 93 | Magical Seed | Own Tempo | Petal Dance, Giga Drain, Sleep Powder, Quiver Dance |
-| Gardevoir "Veil" | 94 | Gardevoirite | Trace | Hyper Voice, Psychic, Mystical Fire, Calm Mind |
-| Roserade | 95 | Black Sludge | Natural Cure | Energy Ball, Sludge Bomb, Shadow Ball, Synthesis |
-| Tsareena "Sweetpea" | 96 | Life Orb | Queenly Majesty | Power Whip, High Jump Kick, Knock Off, U-turn |
+| Whimsicott | 93 | Focus Sash | Prankster | Encore, Leech Seed, Tailwind, Moonblast |
+| Florges (White Flower) "Everbloom" | 94 | Magical Seed | Flower Veil | Moonblast, Energy Ball, Calm Mind, Synthesis |
+| Lilligant | 94 | Occa Berry | Own Tempo | Petal Dance, Pollen Puff, Sleep Powder, Quiver Dance |
+| Gardevoir "Veil" | 95 | Gardevoirite | Trace | Hyper Voice, Psychic, Mystical Fire, Calm Mind |
+| Roserade | 95 | Life Orb | Technician | Leaf Storm, Sludge Bomb, Shadow Ball, Weather Ball |
+| Tsareena "Sweetpea" | 96 | Choice Band | Queenly Majesty | Power Whip, High Jump Kick, Triple Axel, U-turn |
 
-*Bag: Mega Ring, Full Restore, Full Restore; IV 26/31.*
+*Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Florges (White Flower) 93 @Leftovers, Whimsicott 94 @Leftovers, Lilligant 94 @Life Orb, Gardevoir 95 @Gardevoirite, Roserade 96 @Expert Belt, Tsareena 96 @Choice Band
+- **Hard:** Whimsicott 94 @Focus Sash, Florges (White Flower) 95 @Magical Seed, Lilligant 95 @Occa Berry, Gardevoir 96 @Gardevoirite, Roserade 96 @Life Orb, Tsareena 96 @Choice Band
 - **Casual:** Florges (White Flower) 85 @Leftovers, Whimsicott 86 @Leftovers, Lilligant 86 @Miracle Seed, Gardevoir 87 @Gardevoirite, Roserade 88 @Black Sludge, Tsareena 89 @Sitrus Berry
 
 - **`OGERPON_TRUSTED` Swap (`034_JunoOgerpon.rb`):** If you stood with the Gossamer Ogre in Ch10 (`:ch10_ogre == :ogre`), **Teal Mask Ogerpon** (`Jolly`, `Defiant`, `Ivy Cudgel / Play Rough / Knock Off / Spiky Shield` on Standard; `Swords Dance` on Hard; +1 level over Lilligant's slot on Standard/Hard) replaces Lilligant on Juno's team!
@@ -4735,22 +4712,22 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
   - **Kaito (`v92`):** Hawlucha 93 @Synthetic Seed, Machamp 94 @Sitrus Berry, Hitmontop 95 @Assault Vest, Conkeldurr 95 @Flame Orb, Medicham 96 @Choice Band, Lucario 97 @Lucarionite
   - **Ysolde (`v92`):** Sableye 93 @Sablenite, Spiritomb 94 @Sitrus Berry, Dusknoir 95 @Leftovers, Cofagrigus 95 @Magical Seed, Gengar 96 @Life Orb, Chandelure 97 @Choice Specs
   - **Odessa (`v92`):** Pelipper 93 @Sitrus Berry, Noivern 94 @Life Orb, Pidgeot 95 @Pidgeotite, Oricorio (Pom-Pom Style) 95 @Elemental Seed, Kilowattrel 96 @Magnet, Corviknight 97 @Leftovers
-  - **Archseer Dask (`v92`):** Bronzong 93 @Light Clay, Sableye 94 @Leftovers, Espeon 95 @Life Orb, Umbreon 95 @Leftovers, Gothitelle 95 @Magical Seed, Malamar 95 @Leftovers
+  - **Archseer Dask (`v92`):** Bronzong 93 @Mental Herb, Sableye 94 @Eject Button, Porygon2 94 @Eviolite, Ursaluna 95 @Flame Orb, Gothitelle 95 @Magical Seed, Malamar 96 @Leftovers
 
 **Semifinal (Default) — K8: Kestrel Vane (`v80`)**
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Staraptor | 94 | Sharp Beak | Intimidate | Brave Bird, Close Combat, Double-Edge, U-turn |
-| Mismagius | 95 | Life Orb | Levitate | Shadow Ball, Mystical Fire, Thunderbolt, Nasty Plot |
-| Scizor | 96 | Life Orb | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
-| Hydreigon | 96 | Life Orb | Levitate | Draco Meteor, Dark Pulse, Flamethrower, Earth Power |
-| **Starter**† | 97 | Sitrus Berry | (slot 0) | (regenerated for the swapped species) |
-| Aegislash "Morwen" | 98 | Magical Seed | Stance Change | King's Shield, Shadow Ball, Sacred Sword, Shadow Sneak |
+| Staraptor | 94 | Choice Scarf | Reckless | Brave Bird, Close Combat, Double-Edge, U-turn |
+| Mismagius | 95 | Focus Sash | Levitate | Shadow Ball, Mystical Fire, Thunderbolt, Destiny Bond |
+| Scizor | 96 | Scizorite | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
+| Hydreigon | 96 | Choice Specs | Levitate | Draco Meteor, Dark Pulse, Flash Cannon, Earth Power |
+| **Starter**† | 97 | Charti Berry | Blaze | (regenerated for the swapped species) |
+| Aegislash "Morwen" | 98 | Weakness Policy | Stance Change | King's Shield, Shadow Ball, Close Combat, Shadow Sneak |
 
-*Bag: Full Restore, Full Restore; IV 31.*
+*Bag: Mega Ring, Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
 
-- **Hard:** Staraptor 95 @Choice Band, Mismagius 96 @Life Orb, Scizor 97 @Life Orb, Hydreigon 97 @Life Orb, Starter 98 @Life Orb, Aegislash 98 @Weakness Policy
+- **Hard:** Staraptor 95 @Choice Scarf, Mismagius 96 @Focus Sash, Scizor 97 @Scizorite, Hydreigon 97 @Choice Specs, Starter 98 @Charti Berry, Aegislash 98 @Weakness Policy
 - **Casual:** Mismagius 88 @Sitrus Berry, Scizor 89 @Metal Coat, Hydreigon 89 @Sitrus Berry, Starter 90 @Sitrus Berry, Aegislash 91 @Magical Seed
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
@@ -4761,24 +4738,62 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Genesect (Burn Drive) "Gauntlet" | 95 | Burn Drive | Download | Techno Blast, Iron Head, Thunderbolt, U-turn |
-| Mismagius | 95 | Life Orb | Levitate | Shadow Ball, Dazzling Gleam, Thunderbolt, Nasty Plot |
-| Scizor | 96 | Life Orb | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
-| Hydreigon | 96 | Life Orb | Levitate | Draco Meteor, Dark Pulse, Flash Cannon, Earth Power |
-| **Starter**† | 97 | Life Orb | (slot 2) | (regenerated for the swapped species) |
+| Genesect "Gauntlet" | 96 | Burn Drive | Download | Techno Blast, U-turn, Ice Beam, Iron Head |
+| Mismagius | 96 | Focus Sash | Levitate | Shadow Ball, Mystical Fire, Thunderbolt, Destiny Bond |
+| Scizor | 97 | Scizorite | Technician | Bullet Punch, U-turn, Knock Off, Swords Dance |
+| Hydreigon | 97 | Choice Specs | Levitate | Draco Meteor, Dark Pulse, Flash Cannon, Earth Power |
+| **Starter**† | 98 | Charti Berry | Blaze | (regenerated for the swapped species) |
 | Aegislash "Morwen" | 98 | Weakness Policy | Stance Change | King's Shield, Shadow Ball, Close Combat, Shadow Sneak |
 
-*Bag: Full Restore, Full Restore; IV 31.*
+*Bag: Mega Ring, Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
 
-- **Hard:** Genesect (Burn Drive) 96 @Burn Drive, Mismagius 96 @Life Orb, Scizor 97 @Life Orb, Hydreigon 97 @Life Orb, Starter 98 @Life Orb, Aegislash 98 @Weakness Policy
+- **Hard:** Genesect 97 @Burn Drive, Mismagius 97 @Focus Sash, Scizor 98 @Scizorite, Hydreigon 98 @Choice Specs, Starter 98 @Charti Berry, Aegislash 98 @Weakness Policy
 - **Casual:** Genesect 88 @Sitrus Berry, Mismagius 88 @Sitrus Berry, Scizor 89 @Metal Coat, Hydreigon 89 @Sitrus Berry, Starter 90 @Sitrus Berry, Aegislash 91 @Weakness Policy
 
 † The rival's starter is written as the Gen 1 line in PBS; Prismfall Core swaps it at battle start for the same-generation counterpart of your starter (same stage).
 
+---
+
+#### ★ ACT V SECRET BOSS GAUNTLET — Kestrel Dual-Timeline Gauntlet ("The Blades That Remember") ★
+*(Source: `plugins/Prismfall Bosses/117_Boss_KestrelK5Memory.rb` — triggers in **Act V Chapter 20 on BOTH routes**: replaces Day 6 Semifinal **K8** on Map 499 in the **Normal Route**, AND replaces **Gauntlet 6 Bout 4/4 "Kestrel Vane — Hero's Last Stand"** on Map 482 in the **Ruin Route**!)*
+
+**Exact Unlock Prerequisites:**
+
+1. **Won K1 in Chapter 1 as a full 6v6 battle** (`SW_K1_WON_6V6 = 481`, saving both exact 6-Pokémon K1 teams to `$PokemonGlobal.pf_kestrel_k1_snapshot`).
+2. **Unbeaten against Kestrel across K1–K7** (`$PokemonGlobal.pf_kestrel_lost_bout == false`).
+3. **Normal Route only:** Maxed Kestrel Bond (`bond(:KESTREL) >= 6`). *(On the **Ruin Route**, it triggers regardless of Act IV–V bond drops for devastating thematic contrast!)*
+
+**How the 2-Phase Act V Gauntlet Plays (Zero Return to Overworld!):**
+
+- **Phase 1 — 5-Stage Seamless Present Doubles ↔ Past K1 3v3 Flashback (`:PRISM_ARENA` ↔ `:MEADOW`):**
+  - **Stage 1A (Present Doubles, `:PRISM_ARENA`, 1 Rift Shield each w/ prism-shatter VFX):** **Absol Lv 92** (`@Scope Lens`) + **Scizor Lv 92** (`@Occa Berry`).
+  - **Stage 1B (Past K1 Flashback — 3v3 Singles, `:MEADOW`, `canLose`):** Seamless Memory Fracture! Swaps to 3 Pokémon from your saved Ch1 K1 party vs 3 of Young Kestrel's K1 Pokémon.
+  - **Stage 1C (Present Doubles, `:PRISM_ARENA`, 1 Rift Shield each; resumes Present HP/PP):** **Salamence Lv 93** (`@Yache Berry`) + **Alakazam Lv 93** (`@Focus Sash`).
+  - **Stage 1D (Past K1 Flashback — 3v3 Singles, `:MEADOW`, `canLose`):** The remaining 3 saved K1 Pokémon on each side!
+  - **Stage 1E (Present Doubles, `:PRISM_ARENA`, 1 Rift Shield each):** **Mawile Lv 94** (`@Fairium Z`) + **Ace Mega Gallade Lv 95** (`@Galladite`).
+
+- **Mid-Gauntlet Full-Screen CG (`kestrel_gauntlet_shatter`):** Dialogue plays directly over full-screen art (no portrait, no narration) while all six prismatic Mega Orbs ignite in sequence and shatter Voss's gauntlet directly into Phase 2 (**your party receives a FULL HEAL**).
+- **Phase 2 — Resonance Overdrive 6v6 SINGLES (`:PRISM_ARENA`, Lv 94–97):** Each Pokémon emerges from Kestrel's Poké Ball in base form and **immediately Mega Evolves LIVE + triggers a bespoke Stat Boost**, while holding its own **Z-Crystal**!
+
+| Pokémon (Live Mega on Entry!) | Lv | Held Z-Crystal | Entry Overdrive Stat Boost | Rift Shield |
+|---|---|---|---|---|
+| **Mega Absol** | 94 | Darkinium Z | **Attack +1, Speed +1** | No |
+| **Mega Scizor** | 94 | Steelium Z | **Attack +1, Defense +1** | No |
+| **Mega Salamence** | 95 | Dragonium Z | **Attack +1, Speed +1** | No |
+| **Mega Alakazam** | 95 | Psychium Z | **Sp. Atk +1, Speed +1** | No |
+| **Mega Mawile** | 96 | Fairium Z | **Defense +1, Sp. Def +1** | No |
+| **Mega Gallade (Ace)** | 97 | Fightinium Z | **Atk/Def/SpD/Spe +1** | **Yes (1 Shield + Break Surge)** |
+
+- **Rewards (Unique & Unmissable!):**
+  - **LIFE ORB** — the **sole Life Orb obtainable in the entire game**!
+  - Sets **`SW_KESTREL_MEMORY_CLEAR` (`S482 = ON`)**, required alongside `ILSA_RECONCILED` and `:ch21_final == :return` to unlock the true best ending **`END_GOLDEN_DAWN` ("Golden Dawn — True Homecoming")**!
+
+---
+
 **Optional Exhibitions (Days 3–6):**
 
 - **Pageant Bout (Double, Day 3+):** Dorian (Lopunny 93 @Lopunnite, Exploud 94 @Throat Spray, Meloetta 95 @Throat Spray) + Rook (Toxtricity 93 @Throat Spray, Electivire 94 @Life Orb, Rotom (Wash Rotom) 95 @Leftovers).
-- **Morwen's Echo (Day 5+, if `KESTREL_YSOLDE_RECONCILED` & `:ch15_kestrel == :resolve`):** Spiritomb 91 @Leftovers, Dusknoir 92 @Leftovers, Jellicent 93 @Leftovers, Houndstone 93 @Life Orb, Gengar 94 @Life Orb, Chandelure 95 @Choice Specs.
+- **Morwen's Echo (Day 5+, if `KESTREL_YSOLDE_RECONCILED` & `:ch15_kestrel == :resolve`):** Spiritomb 92 @Roseli Berry, Dusknoir 92 @Mental Herb, Jellicent 93 @Colbur Berry, Houndstone 94 @Magical Seed, Gengar 94 @Focus Sash, Chandelure 95 @Choice Specs.
 
 **Eevee Octave Final Gauntlet (`489`, after `CR_OCTAVE_NINTH_VERSE`):**
 
@@ -4831,16 +4846,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Bronzong | 97 | Leftovers | Levitate | Stealth Rock, Gyro Ball, Psychic, Trick Room |
-| Volcarona | 98 | Sitrus Berry | Flame Body | Quiver Dance, Fiery Dance, Bug Buzz, Giga Drain |
-| Kingdra | 98 | Mystic Water | Swift Swim | Draco Meteor, Hydro Pump, Ice Beam, Rain Dance |
-| Gallade | 99 | Galladite | Justified | Close Combat, Psycho Cut, Leaf Blade, Swords Dance |
-| Lapras "Ferry" | 99 | Assault Vest | Water Absorb | Freeze-Dry, Hydro Pump, Thunderbolt, Sparkling Aria |
-| Zygarde "Order" | 100 | Leftovers | Power Construct | Thousand Arrows, Dragon Tail, Dragon Dance, Stone Edge |
+| Bronzong | 96 | Red Card | Levitate | Stealth Rock, Gyro Ball, Earthquake, Explosion |
+| Volcarona | 98 | Magical Seed | Flame Body | Quiver Dance, Fiery Dance, Bug Buzz, Giga Drain |
+| Kingdra | 98 | Life Orb | Swift Swim | Draco Meteor, Hydro Pump, Ice Beam, Rain Dance |
+| Gallade | 99 | Galladite | Justified | Close Combat, Psycho Cut, Leaf Blade, Shadow Sneak |
+| Lapras "Ferry" | 99 | Assault Vest | Water Absorb | Freeze-Dry, Sparkling Aria, Thunderbolt, Ice Shard |
+| Zygarde "Order" | 100 | Leftovers | Power Construct | Thousand Arrows, Outrage, Coil, Glare |
 
-*Bag: Mega Ring, Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
+*Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Bronzong 98 @Leftovers, Volcarona 99 @Heavy-Duty Boots, Kingdra 99 @Life Orb, Gallade 99 @Galladite, Lapras 99 @Assault Vest, Zygarde 100 @Leftovers
+- **Hard:** Bronzong 98 @Red Card, Volcarona 99 @Magical Seed, Kingdra 99 @Life Orb, Gallade 99 @Galladite, Lapras 99 @Assault Vest, Zygarde 100 @Leftovers
 - **Casual:** Bronzong 85 @Leftovers, Volcarona 87 @Sitrus Berry, Kingdra 87 @Scope Lens, Gallade 87 @Galladite, Lapras 86 @Assault Vest, Zygarde 89 @Leftovers
 
 - **Alternate Final — Brann Holloway (`v96`, if `VALEN_COLLAPSED`):** Torkoal 94 @Heat Rock, Camerupt 95 @Cameruptite, Magmortar 96 @Elemental Seed, Arcanine 96 @Sitrus Berry, Centiskorch 97 @Charcoal, Coalossal 98 @Weakness Policy.
@@ -4850,27 +4865,27 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Your Partner:** **Redeemed Kestrel** (Scizor 95 @Life Orb, Starter 96 @Sitrus Berry, Aegislash 97 @Leftovers) — or **Juno (`J7`)** (Whimsicott 95 @Leftovers, Roserade 96 @Black Sludge, Tsareena 97 @Life Orb) if Kestrel Fell.
 - **Foes (up to two who haven't turned or hijacked):**
-  - **Helene Marchetti (`v21`, if `!MARCHETTI_TURNED`):** Mabosstiff 95 @Sitrus Berry, Manectric 95 @Manectite, Corviknight 95 @Leftovers
-  - **Percival Quent (`v21`, if `!VOSS_DISCREDITED`):** Bronzong 95 @Leftovers, Metagross 95 @Metagrossite, Porygon-Z 95 @Life Orb
-  - **Sabine Kroll (`v21`):** Obstagoon 95 @Flame Orb, Sharpedo 95 @Sharpedonite, Kingambit 95 @Black Glasses
+  - **Helene Marchetti (`v21`, if `!MARCHETTI_TURNED`):** Mabosstiff 95 @Chople Berry, Manectric 95 @Manectite, Corviknight 96 @Occa Berry
+  - **Percival Quent (`v21`, if `!VOSS_DISCREDITED`):** Bronzong 95 @Mental Herb, Metagross 95 @Metagrossite, Porygon-Z 96 @Life Orb
+  - **Sabine Kroll (`v21`):** Obstagoon 95 @Flame Orb, Sharpedo 95 @Sharpedonite, Kingambit 96 @Chople Berry
 
 **The Hijack — Aurelian Voss (`MERIDIAN_VOSS` v0, `:PRISM_ARENA`, Cap 95 vs Lv 100)**
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Ampharos "Lumen" | 96 | Ampharosite | Static | Thunderbolt, Dragon Pulse, Focus Blast, Agility |
+| Golurk "Gilder" | 96 | Focus Sash | No Guard | Stealth Rock, Dynamic Punch, Earthquake, Poltergeist |
+| Ampharos "Lumen" | 97 | Ampharosite | Static | Thunderbolt, Dragon Pulse, Focus Blast, Volt Switch |
 | Archaludon | 97 | Power Herb | Stamina | Electro Shot, Flash Cannon, Draco Meteor, Body Press |
-| Magnezone | 96 | Magical Seed | Magnet Pull | Thunderbolt, Flash Cannon, Volt Switch, Body Press |
-| Golurk "Gilder" | 97 | Life Orb | No Guard | Dynamic Punch, Earthquake, Poltergeist, Stone Edge |
+| Magnezone | 98 | Magical Seed | Magnet Pull | Thunderbolt, Flash Cannon, Body Press, Volt Switch |
 | Porygon-Z | 99 | Choice Scarf | Adaptability | Tri Attack, Dark Pulse, Ice Beam, Thunderbolt |
-| Silvally (Type: Steel) "NULL" | 100 | Steel Memory | RKS System | Multi-Attack, Crush Claw, Flame Charge, Swords Dance |
+| Silvally (Type: Steel) "NULL" | 100 | Steel Memory | RKS System | Multi-Attack, Parting Shot, Flame Charge, Swords Dance |
 
 *Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Ampharos 97 @Ampharosite, Archaludon 98 @Power Herb, Magnezone 97 @Choice Specs, Golurk 98 @Life Orb, Porygon-Z 100 @Choice Specs, Silvally (Type: Steel) 100 @Steel Memory
+- **Hard:** Golurk 97 @Focus Sash, Ampharos 98 @Ampharosite, Archaludon 98 @Power Herb, Magnezone 98 @Choice Specs, Porygon-Z 99 @Choice Scarf, Silvally (Type: Steel) 100 @Steel Memory
 - **Casual:** Ampharos 89 @Ampharosite, Archaludon 90 @Sitrus Berry, Magnezone 89 @Sitrus Berry, Golurk 90 @Sitrus Berry, Porygon-Z 92 @Sitrus Berry, Silvally (Type: Steel) 93 @Steel Memory
 
-- **Alternate Hijacker — Dr. Percival Quent (`v99`, if `VOSS_DISCREDITED`):** Bronzong 98 @Leftovers, Metagross 98 @Metagrossite, Archaludon 98 @Assault Vest, Porygon-Z 98 @Choice Specs, Magnezone 98 @Magical Seed, Silvally (Type: Steel) 98 @Steel Memory *(and Voss descends from the gallery if `VOSS >= 0`, setting `VOSS_REDEEMED`!)*.
+- **Alternate Hijacker — Dr. Percival Quent (`v99`, if `VOSS_DISCREDITED`):** Bronzong 97 @Mental Herb, Metagross 97 @Metagrossite, Archaludon 98 @Power Herb, Porygon-Z 98 @Choice Specs, Magnezone 98 @Magical Seed, Silvally (Type: Steel) 99 @Steel Memory *(and Voss descends from the gallery if `VOSS >= 0`, setting `VOSS_REDEEMED`!)*.
 *Field note:* `:PRISM_ARENA` shifts automatically through Velmora's gym fields every few turns (telegraphed 1 round ahead on Standard/Hard, 2 rounds on Casual). Watch **Mega Ampharos**, **Archaludon**, **Porygon-Z** (`Lv 99`), and **Ace Silvally (Lv 100)**!
 
 **True Finale — Arceus (`ARCEUS_FINALE`, Lv 100, `:PRISM_ARENA`, uncatchable)**
@@ -4931,7 +4946,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | 7 | **`END_LONG_VIGIL`** | *The Long Vigil* (Grey) | `:ch21_final == :keep` | Full Vigil (`S264`, Spire, Gauntlet, Distortion) |
 | 8 | **`END_UNFINISHED`** | *Homecoming, Unfinished* (Grey) | `:ch21_final == :return` AND (`CONSENT < 12` OR `Resonance < 2` OR unlifted `WAR_OCCUPATION`) | Full Homecoming (`S263`, Spire, Gauntlet, Distortion, Concord Zero; empty pedestals for refusers) |
 | 9 | **`END_EMPTY_LIGHTHOUSE`** | *The Empty Lighthouse* (Grey) | `:ch21_final == :return && KESTREL_LOST` | Full Homecoming (`S263`, Spire, Gauntlet, Distortion, Concord Zero) |
-| **10** | **`END_GOLDEN_DAWN`** | **★ *Golden Dawn (True Homecoming)* (True Best)** | **`:ch21_final == :return` + passes #8–#9 (`CONSENT >= 12`, `Resonance >= 2`, no unlifted `WAR_OCCUPATION`, `!KESTREL_LOST`) + `S482` (`Kestrel K5 Secret Dual-Timeline Gauntlet` clear in Ch12!) + `ILSA_RECONCILED` (`sq_little_owl`)!** | **Full Homecoming (`S263`, all post-game content!)** |
+| **10** | **`END_GOLDEN_DAWN`** | **★ *Golden Dawn (True Homecoming)* (True Best)** | **`:ch21_final == :return` + passes #8–#9 (`CONSENT >= 12`, `Resonance >= 2`, no unlifted `WAR_OCCUPATION`, `!KESTREL_LOST`) + `S482` (`Act V Kestrel Secret Dual-Timeline Gauntlet` clear in Ch20!) + `ILSA_RECONCILED` (`sq_little_owl`)!** | **Full Homecoming (`S263`, all post-game content!)** |
 | 11 | **`END_HOMECOMING`** | *Homecoming* (Good) | `:ch21_final == :return` (passes #8–#9, without both `S482` & `ILSA_RECONCILED`) | Full Homecoming (`S263`, all post-game content!) |
 
 > **Becoming Champion unlocks `S160 POSTGAME = ON` and raises your Player Level Cap from 95 to 100!**
@@ -5084,7 +5099,7 @@ Speak to **Professor Larch** in the finished Concordance Spire Lobby (`493`) to 
 - **Items:** Dusk Stone (8,28) · Spell Tag (35,28) · Max Elixir (18,10)
 - **Hidden items:** PP Max (Hidden PP Max, 25,10)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Veiled Seer Imre**: Bronzong 93, Sableye 94, Espeon 95, Umbreon 95, Gothitelle 95, Malamar 95
+    - **Veiled Seer Imre**: Bronzong 93, Sableye 94, Porygon2 94, Ursaluna 95, Gothitelle 95, Malamar 96
     - **Reflection ???**: Ditto 79, Ditto 79, Ditto 79
     - **Champion Lin**: Ferrothorn 100, Volcarona 100, Gardevoir 100, Garchomp 100, Hydreigon 100, Togekiss 100
     - **Team Crescent Nova**: Banette 86, Farigiraf 87, Musharna 88, Reuniclus 88, Espathra 89, Gothitelle 90
@@ -5282,8 +5297,8 @@ The **Prismfall Ledger** (`Prismfall_Ledger.txt`, saved beside your game file so
 |---|---|---|
 | Bout 1/4: Meridian Directorate Strike Squad (Drax) | `:FACTORY` | Magnezone 81, Metagross 82, Porygon-Z 82, Electivire 83 |
 | Bout 2/4: Sump Baron Enforcers (Mirella, Double) | `:CORROSIVE_MIRE (Double)` | Toxapex 82, Clodsire 82, Overqwil 83, Sneasler 84 |
-| Bout 3/4: Warden Magnus (Grid Lock) *(50% HP/PP heal before)* | `:FACTORY` | Ferrothorn 83 @Occa Berry, Excadrill 83 @Focus Sash, Kingambit 84 @Leftovers, Klinklang 84 @Sitrus Berry, Scizor 84 @Life Orb, Metagross 85 @Metagrossite |
-| Bout 4/4: Warden Nyx (Inverse Assassination) | `:NEW_MOON + Inverse` | Weavile 85 @Magical Seed, Grimmsnarl 85 @Light Clay, Absol 86 @Absolite, Umbreon 86 @Leftovers, Zoroark 87 @Choice Specs, Honchkrow 86 @Life Orb |
+| Bout 3/4: Warden Magnus (Grid Lock) *(50% HP/PP heal before)* | `:FACTORY` | Ferrothorn 81 @Occa Berry, Excadrill 82 @Air Balloon, Kingambit 83 @Chople Berry, Klinklang 84 @Synthetic Seed, Scizor 84 @Occa Berry, Metagross 86 @Metagrossite |
+| Bout 4/4: Warden Nyx (Inverse Assassination) | `:NEW_MOON + Inverse` | Grimmsnarl 85 @Light Clay, Weavile 86 @Magical Seed, Absol 86 @Absolite, Umbreon 87 @Roseli Berry, Zoroark 87 @Focus Sash, Honchkrow 89 @Life Orb |
 
 - **Ch17 — Drowned Aurelia Sun Court (`Map 826`, `:RUIN_CH17_DROP_MASK` — HARD PONR):** Gilded King Aurelius applauds your burning trail while Juno and Kestrel confront you at the airlock.
   - **Drop the Mask (`:drop_mask`):** Permanently locks **`S193 RUIN_ROUTE_ACTIVE = ON`**!
@@ -5303,7 +5318,7 @@ The **Prismfall Ledger** (`Prismfall_Ledger.txt`, saved beside your game file so
 | Bout 1/4: Thornguard Phalanx (Rowe, Double) | `:SILKWOOD (Double)` | Roserade 85, Florges 85, Gallade 86, Grimmsnarl 87 |
 | Bout 2/4: Warden Tamsin (Last Silk) | `:SILKWOOD` | Galvantula 86 @Focus Sash, Ribombee 87 @Heavy-Duty Boots, Volcarona 87 @Heavy-Duty Boots, Lokix 88 @Choice Band, Slither Wing 88 @Leftovers, Scizor 89 @Scizorite |
 | Bout 3/4: Juno & Ogerpon (Heartbreak Ambush) *(50% HP/PP heal before)* | `:FLOWER_GARDEN` | Whimsicott 87 @Focus Sash, Lilligant 88 @Magical Seed, Gardevoir 88 @Gardevoirite, Sinistcha 89 @Leftovers, Ogerpon 90 @Expert Belt, Tsareena 90 @Sitrus Berry |
-| Bout 4/4: Warden Celestine (Inverted Fairy Tale) | `:FAIRY_TALE + Inverse` | Azumarill 89 @Sitrus Berry, Tinkaton 89 @Sitrus Berry, Alcremie 88 @Magical Seed, Mimikyu 88 @Mimikium Z, Togekiss 89 @Leftovers, Sylveon 90 @Leftovers |
+| Bout 4/4: Warden Celestine (Inverted Fairy Tale) | `:FAIRY_TALE + Inverse` | Tinkaton 87 @Shuca Berry, Alcremie 88 @Magical Seed, Mawile 88 @Mawilite, Mimikyu 89 @Mimikium Z, Togekiss 89 @Babiri Berry, Sylveon 91 @Throat Spray |
 
 - **Optional Ruin-Only Cameo — Nova (Desolation) (`FESTIVAL_NOVA` v1, Mirrorwalk dream-road, `S189`):** Drawn by your Ruin-locked Resonance, Team Crescent's leader offers a gentler unmaking where everyone sleeps forever. Refuse to battle her Lv 90 Psychic/Ghost team (Ace **Gothitelle**) and earn the **Crescent Charm** Key Item (unlocks one extra Reflection line in Ch21!).
 
@@ -5327,7 +5342,7 @@ The **Prismfall Ledger** (`Prismfall_Ledger.txt`, saved beside your game file so
 |---|---|---|
 | Bout 1/4: Ashkaar Pyre Vanguard (Officer Bram) | `:VOLCANIC` | Arcanine 88, Torkoal 88, Charizard 89, Cinderace 90 |
 | Bout 2/4: Isenmar Frost Wall (Officer Soren) | `:FROZEN_LAKE` | Mamoswine 88, Weavile 89, Baxcalibur 89, Walrein 90 |
-| Bout 3/4: Sigrun & Marisol Emergency Alliance (Double) *(50% HP/PP heal before)* | `:GLASS_DUNES (Double)` | **Sigrun:** Haxorus 92 @Lum Berry, Flygon 91 @Choice Scarf, Kommo-o 91 @Throat Spray, Dragonite 92 @Lum Berry, Dragapult 92 @Life Orb, Salamence 93 @Salamencite / **Marisol:** Pelipper 91 @Damp Rock, Kingdra 92 @Choice Specs, Swampert 93 @Swampertite |
+| Bout 3/4: Sigrun & Marisol Emergency Alliance (Double) *(50% HP/PP heal before)* | `:GLASS_DUNES (Double)` | **Sigrun:** Flygon 90 @Choice Scarf, Kommo-o 91 @Throat Spray, Dragonite 91 @Amulet Coin, Haxorus 92 @Elemental Seed, Dragapult 92 @Life Orb, Salamence 94 @Salamencite / **Marisol:** Pelipper 91 @Damp Rock, Kingdra 92 @Choice Specs, Swampert 93 @Swampertite |
 | Bout 4/4: Dual-Legend Bleed Clash *(50% HP/PP heal before)* | `:BLEED` | Boss `:KYOGRE_GLASS_DUNES` (3 Bars, Lv 85 boss scaling) |
 
 - **Ch20 — Crownhaven Siege: The Gate of Heroes (`Map 482`, `:RUIN_CH20_KESTREL_STAND`, `:RG6_EIGHTEEN_GATES`):** Martial horns replace the Festival fanfare. Break the **Wardguard**, **Dorian's Defiant Encore (`:GRAND_STAGE` Stage 3)**, **Veteran Kaito unleashing his true Mega Lucario squad**, and **Kestrel Vane's Hero's Last Stand** (`KESTREL >= 6` triggers devastating high-bond dialogue)!
@@ -5345,40 +5360,40 @@ The **Prismfall Ledger** (`Prismfall_Ledger.txt`, saved beside your game file so
 
 | Bout | Field / Rules (`noBagItems`) | Team (from `pbs/trainers.txt`) |
 |---|---|---|
-| Stage 1/3: Broken Sovereign Valen | `:PRISM_ARENA` | Bronzong 96 @Leftovers, Volcarona 99 @Heavy-Duty Boots, Kingdra 98 @Life Orb, Gallade 98 @Galladite, Lapras 97 @Assault Vest, Zygarde (Complete) 100 @Leftovers |
-| Stage 2/3: Gilded King Aurelius *(Full heal before; skipped if `:ruin_walk == :reflection`)* | `:PRISM_ARENA + Inverse` | Golurk 97 @Life Orb, Aegislash 97 @Weakness Policy, Kyogre 98 @Choice Specs, Groudon 98 @Life Orb, Regigigas 99 @Leftovers, Gholdengo 100 @Magical Seed |
+| Stage 1/3: Broken Sovereign Valen | `:PRISM_ARENA` | Bronzong 96 @Red Card, Volcarona 98 @Magical Seed, Kingdra 98 @Life Orb, Gallade 99 @Galladite, Lapras 99 @Assault Vest, Zygarde 100 @Leftovers |
+| Stage 2/3: Gilded King Aurelius *(Full heal before; skipped if `:ruin_walk == :reflection`)* | `:PRISM_ARENA + Inverse` | Golurk 97 @Focus Sash, Aegislash 97 @Weakness Policy, Kyogre 98 @Choice Scarf, Groudon 98 @Life Orb, Regigigas 99 @Red Card, Gholdengo 100 @Magical Seed |
 | Stage 3/3: Judgment Arceus *(50% HP/PP heal before)* | `:PRISM_ARENA → :INVERSE` | 7-Bar Boss `:ARCEUS_JUDGMENT` (Lv 100, with Giratina-Origin partner) |
 
 **Stage 1/3 — Broken Sovereign Valen (`CHAMPION_VALEN` v1, `:PRISM_ARENA`, `noBagItems`)**
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Bronzong | 96 | Leftovers | Levitate | Stealth Rock, Gyro Ball, Earthquake, Explosion |
-| Volcarona | 99 | Heavy-Duty Boots | Flame Body | Quiver Dance, Fiery Dance, Bug Buzz, Giga Drain |
+| Bronzong | 96 | Red Card | Levitate | Stealth Rock, Gyro Ball, Earthquake, Explosion |
+| Volcarona | 98 | Magical Seed | Flame Body | Quiver Dance, Fiery Dance, Bug Buzz, Giga Drain |
 | Kingdra | 98 | Life Orb | Swift Swim | Draco Meteor, Hydro Pump, Ice Beam, Rain Dance |
-| Gallade | 98 | Galladite | Justified | Close Combat, Zen Headbutt, Knock Off, Swords Dance |
-| Lapras "Ferry" | 97 | Assault Vest | Water Absorb | Freeze-Dry, Hydro Pump, Thunderbolt, Sparkling Aria |
-| Zygarde (Complete) "Order" | 100 | Leftovers | Power Construct | Thousand Arrows, Outrage, Coil, Stone Edge |
+| Gallade | 99 | Galladite | Justified | Close Combat, Psycho Cut, Leaf Blade, Shadow Sneak |
+| Lapras "Ferry" | 99 | Assault Vest | Water Absorb | Freeze-Dry, Sparkling Aria, Thunderbolt, Ice Shard |
+| Zygarde "Order" | 100 | Leftovers | Power Construct | Thousand Arrows, Outrage, Coil, Glare |
 
-*Bag: Mega Ring, Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
+*Bag: Mega Ring, Full Restore, Full Restore; IV 31.*
 
-- **Hard:** Bronzong 98 @Leftovers, Volcarona 99 @Heavy-Duty Boots, Kingdra 99 @Life Orb, Gallade 99 @Galladite, Lapras 99 @Assault Vest, Zygarde (Complete) 100 @Leftovers
+- **Hard:** Bronzong 98 @Red Card, Volcarona 99 @Magical Seed, Kingdra 99 @Life Orb, Gallade 99 @Galladite, Lapras 99 @Assault Vest, Zygarde 100 @Leftovers
 - **Casual:** Bronzong 85 @Leftovers, Volcarona 88 @Sitrus Berry, Kingdra 87 @Scope Lens, Gallade 87 @Galladite, Lapras 86 @Assault Vest, Zygarde (Complete) 89 @Leftovers
 
 **Stage 2/3 — Gilded King Aurelius (`GILDED_AURELIUS` v0, `:PRISM_ARENA` + Inverse, `noBagItems`)**
 
 | Pokémon | Lv | Item | Ability | Moves |
 |---|---|---|---|---|
-| Golurk "Sunguard" | 97 | Life Orb | No Guard | Dynamic Punch, Earthquake, Poltergeist, Stone Edge |
+| Golurk "Sunguard" | 97 | Focus Sash | No Guard | Stealth Rock, Dynamic Punch, Poltergeist, Earthquake |
 | Aegislash "Regalia" | 97 | Weakness Policy | Stance Change | King's Shield, Shadow Ball, Close Combat, Shadow Sneak |
-| Kyogre "Deluge" | 98 | Choice Specs | Drizzle | Water Spout, Origin Pulse, Ice Beam, Thunder |
-| Groudon "Sunder" | 98 | Life Orb | Drought | Precipice Blades, Stone Edge, Fire Punch, Swords Dance |
-| Regigigas "Colossus" | 99 | Leftovers | Slow Start | Crush Grip, Knock Off, Drain Punch, Protect |
+| Kyogre "Deluge" | 98 | Choice Scarf | Drizzle | Water Spout, Origin Pulse, Ice Beam, Thunder |
+| Groudon "Sunder" | 98 | Life Orb | Drought | Precipice Blades, Heat Crash, Stone Edge, Swords Dance |
+| Regigigas "Colossus" | 99 | Red Card | Slow Start | Thunder Wave, Knock Off, Drain Punch, Body Slam |
 | Gholdengo "Gilt" | 100 | Magical Seed | Good as Gold | Make It Rain, Shadow Ball, Focus Blast, Nasty Plot |
 
 *Bag: Full Restore, Full Restore; IV 31/31,31,31,0,31,31.*
 
-- **Hard:** Golurk 98 @Life Orb, Aegislash 98 @Weakness Policy, Kyogre 99 @Choice Specs, Groudon 99 @Life Orb, Regigigas 100 @Leftovers, Gholdengo 100 @Choice Specs
+- **Hard:** Golurk 98 @Focus Sash, Aegislash 98 @Weakness Policy, Kyogre 99 @Choice Scarf, Groudon 99 @Life Orb, Regigigas 100 @Red Card, Gholdengo 100 @Magical Seed
 - **Casual:** Golurk 90 @Sitrus Berry, Aegislash 90 @Weakness Policy, Kyogre 91 @Leftovers, Groudon 91 @Leftovers, Regigigas 92 @Leftovers, Gholdengo 93 @Leftovers
 
 *(Skipped if `:ruin_walk == :reflection`! Remember `:INVERSE` flips weaknesses — Normal/Fighting/Poison/Bug shred his Ghost/Steel/Gold walls!)*

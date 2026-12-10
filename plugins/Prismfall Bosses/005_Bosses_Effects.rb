@@ -45,6 +45,163 @@ module Prismfall
       return e[:condition].call(battle, battler, st) ? true : false
     end
 
+    # Handcrafted Shield Break Special Effects (target-centered prism shatter,
+    # white flash, camera shake, 20 angular pixel shards, and 2 shockwave rings).
+    def self.play_shield_break_vfx(battle, battler, st)
+      return if !battle || !battler
+      theme = st && st.data ? st.data[:vfx_theme] : nil
+      if defined?(pbSEPlay)
+        se1 = (FileTest.respond_to?(:audio_exist?) && FileTest.audio_exist?("Audio/SE/Boss Shield Break")) ? "Boss Shield Break" : "Battle damage super"
+        se2 = (FileTest.respond_to?(:audio_exist?) && FileTest.audio_exist?("Audio/SE/Glass Shatter Burst")) ? "Glass Shatter Burst" : nil
+        pbSEPlay(se1, 100, (theme == :overdrive ? 92 : 104)) rescue nil
+        pbSEPlay(se2, 90, (theme == :overdrive ? 88 : 110)) rescue nil if se2
+      end
+      return if !defined?(Viewport) || !defined?(Sprite) || !defined?(Bitmap) || !defined?(Graphics)
+      scene = battle.respond_to?(:scene) ? battle.scene : nil
+      return if !scene
+
+      # Locate target battler center on screen (fallback to standard opponent center)
+      cx = Graphics.width * 3 / 4
+      cy = Graphics.height * 2 / 5
+      poke_spr = nil
+      if scene.respond_to?(:sprites) && scene.sprites && scene.sprites["pokemon_#{battler.index}"]
+        poke_spr = scene.sprites["pokemon_#{battler.index}"]
+        if poke_spr.respond_to?(:getCenter)
+          c = poke_spr.getCenter(true) rescue nil
+          if c.is_a?(Array) && c.length >= 2
+            cx, cy = c[0].to_i, c[1].to_i
+          end
+        elsif poke_spr.respond_to?(:x) && poke_spr.respond_to?(:y)
+          cx = poke_spr.x.to_i
+          cy = poke_spr.y.to_i - 36
+        end
+      end
+
+      case theme
+      when :overdrive
+        col_core  = Color.new(255, 240, 255, 255)
+        col_main  = Color.new(255, 84, 214, 255)
+        col_edge  = Color.new(255, 210, 96, 255)
+        flash_col = Color.new(255, 160, 235, 195)
+      when :prism
+        col_core  = Color.new(255, 252, 224, 255)
+        col_main  = Color.new(102, 224, 255, 255)
+        col_edge  = Color.new(255, 204, 88, 255)
+        flash_col = Color.new(220, 248, 255, 185)
+      else
+        col_core  = Color.new(255, 255, 255, 255)
+        col_main  = Color.new(124, 214, 255, 255)
+        col_edge  = Color.new(255, 188, 92, 255)
+        flash_col = Color.new(235, 248, 255, 175)
+      end
+
+      w = Graphics.width
+      h = Graphics.height
+      vp = Viewport.new(0, 0, w, h)
+      vp.z = 100_005
+      flash_sp = Sprite.new(vp)
+      fx_sp    = Sprite.new(vp)
+      orig_tone = (poke_spr && poke_spr.respond_to?(:tone) && poke_spr.tone) ? poke_spr.tone.clone : nil
+      orig_px   = (poke_spr && poke_spr.respond_to?(:x)) ? poke_spr.x : nil
+      begin
+        flash_sp.bitmap = Bitmap.new(w, h)
+        flash_sp.bitmap.fill_rect(0, 0, w, h, flash_col)
+        flash_sp.opacity = 255
+        fx_sp.bitmap = Bitmap.new(w, h)
+
+        # Deterministic 20 angular shards radiating from the broken shield
+        shards = 20.times.map do |k|
+          ang = (k * Math::PI * 2.0 / 20.0) + ((k % 3) - 1) * 0.11
+          spd = 3.2 + (k % 5) * 1.35
+          sz  = (k % 3 == 0) ? 8 : ((k % 2 == 0) ? 6 : 4)
+          { x: cx.to_f, y: cy.to_f, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.4,
+            sz: sz, col: (k % 3 == 0 ? col_core : (k % 2 == 0 ? col_main : col_edge)) }
+        end
+
+        34.times do |f|
+          # Impact flash & target sprite hit-flash + jolt
+          flash_sp.opacity = (f < 10) ? [255 - f * 26, 0].max : 0
+          if poke_spr && !poke_spr.disposed?
+            if f < 8
+              poke_spr.tone = Tone.new(255, 255, 255, 0) if poke_spr.respond_to?(:tone=)
+              poke_spr.x = orig_px + ((f % 2 == 0) ? 6 : -6) if orig_px && poke_spr.respond_to?(:x=)
+            elsif f < 16
+              tval = ((16 - f) * 28).to_i
+              poke_spr.tone = Tone.new(tval, tval, tval, 0) if poke_spr.respond_to?(:tone=)
+              poke_spr.x = orig_px + ((f % 2 == 0) ? 3 : -3) if orig_px && poke_spr.respond_to?(:x=)
+            elsif f == 16
+              poke_spr.tone = orig_tone.clone if orig_tone && poke_spr.respond_to?(:tone=)
+              poke_spr.x = orig_px if orig_px && poke_spr.respond_to?(:x=)
+            end
+          end
+
+          # Subtle scene shake on first 14 frames
+          if f < 14
+            vp.ox = (f % 2 == 0) ? 4 : -4
+            vp.oy = (f % 3 == 0) ? 3 : -3
+          else
+            vp.ox = 0
+            vp.oy = 0
+          end
+
+          fx_sp.bitmap.clear
+          alpha_k = (f < 22) ? 1.0 : [(34 - f) / 12.0, 0.0].max
+
+          # 2 Expanding pixel-crisp shockwave rings (diamond-octagonal prism burst)
+          [0, 5].each_with_index do |delay, ridx|
+            rf = f - delay
+            next if rf < 0 || rf > 20
+            rad = 14 + rf * (ridx == 0 ? 7 : 5)
+            ra = ((1.0 - rf / 21.0) * 240).to_i
+            rc = ridx == 0 ? Color.new(col_main.red, col_main.green, col_main.blue, ra) :
+                             Color.new(col_edge.red, col_edge.green, col_edge.blue, ra)
+            steps = 36
+            steps.times do |s|
+              a = s * Math::PI * 2.0 / steps
+              rx = (cx + Math.cos(a) * rad).to_i
+              ry = (cy + Math.sin(a) * rad * 0.72).to_i
+              fx_sp.bitmap.fill_rect(rx - 2, ry - 2, 4, 4, rc)
+            end
+          end
+
+          # 20 Angular prism shards exploding outward with gravity
+          shards.each do |sh|
+            sh[:x] += sh[:vx]
+            sh[:y] += sh[:vy]
+            sh[:vy] += 0.24
+            sa = (255 * alpha_k).to_i
+            next if sa <= 0
+            c1 = Color.new(sh[:col].red, sh[:col].green, sh[:col].blue, sa)
+            c2 = Color.new(255, 255, 255, (sa * 0.85).to_i)
+            sx = sh[:x].to_i
+            sy = sh[:y].to_i
+            sz = sh[:sz]
+            fx_sp.bitmap.fill_rect(sx - sz / 2, sy - sz / 2, sz, sz, c1)
+            fx_sp.bitmap.fill_rect(sx - 1, sy - sz, 2, sz * 2, c2) if sz >= 6
+            fx_sp.bitmap.fill_rect(sx - sz, sy - 1, sz * 2, 2, c1) if sz >= 8
+          end
+
+          if scene.respond_to?(:wait)
+            scene.wait(1, true)
+          else
+            Graphics.update
+          end
+        end
+      ensure
+        if poke_spr && !poke_spr.disposed?
+          poke_spr.tone = orig_tone if orig_tone && poke_spr.respond_to?(:tone=)
+          poke_spr.x = orig_px if orig_px && poke_spr.respond_to?(:x=)
+        end
+        [flash_sp, fx_sp].each do |sp|
+          if sp && !sp.disposed?
+            sp.bitmap.dispose if sp.bitmap && !sp.bitmap.disposed?
+            sp.dispose
+          end
+        end
+        vp.dispose if vp && !vp.disposed?
+      end
+    end
+
     def self.break_bar(battle, battler, st)
       st.pending     = nil
       st.breaks_done += 1
@@ -53,6 +210,7 @@ module Prismfall
       st.phase_turn  = 0
       effects = effect_list(st.data[:on_break]) + effect_list((st.data[:breaks] || {})[n])
       effects = effects.select { |e| condition_ok?(e, battle, battler, st) }
+      play_shield_break_vfx(battle, battler, st)
       msg = st.data.key?(:break_message) ? st.data[:break_message] : BREAK_MESSAGE
       battle.pbDisplay(text(msg, battler.pbThis)) if msg && !msg.empty?
       battle.scene.pbTrainerBattleSpeech("bossBreak#{n}") if battle.scene.respond_to?(:pbTrainerBattleSpeech) rescue nil

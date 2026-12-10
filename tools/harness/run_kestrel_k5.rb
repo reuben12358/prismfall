@@ -52,13 +52,17 @@ assert_eq("Festival Grand Final player cap is 95", Prismfall::Festival::RULESETS
 # 3. Verify LIFEORB exclusivity in Core
 assert_eq("Core Mega fallback is NOT LIFEORB", Prismfall::MEGA_STONE_FALLBACK_ITEM, :EXPERTBELT)
 
-# 4. Verify Kestrel K5 Secret Dual-Timeline Gauntlet config & eligibility
+# 4. Verify Kestrel Act 5 Secret Dual-Timeline Gauntlet config & eligibility (Normal + Ruin)
 k5 = Prismfall::KestrelMemoryGauntlet
 assert_eq("K5 Phase 1 has 6 Mega-capable species", k5::PHASE1_ROSTER.map { |s| s[:species] }, [:ABSOL, :SCIZOR, :SALAMENCE, :ALAKAZAM, :MAWILE, :GALLADE])
+assert_eq("K5 Phase 1 Act 5 levels >= 92", k5::PHASE1_ROSTER.all? { |s| s[:level] >= 92 }, true)
 assert_eq("K5 Phase 1 #5 holds Z-Crystal (Fairium Z)", k5::PHASE1_ROSTER[4][:item], :FAIRIUMZ)
 assert_eq("K5 Phase 1 #6 Ace holds Mega Stone (Galladite)", k5::PHASE1_ROSTER[5][:item], :GALLADITE)
+assert_eq("K5 Phase 2 is 6v6 SINGLES", k5::PHASE2_SIZE, "single")
 assert_eq("K5 Phase 2 has same 6 species", k5::PHASE2_ROSTER.map { |s| s[:species] }, k5::PHASE1_ROSTER.map { |s| s[:species] })
+assert_eq("K5 Phase 2 Act 5 levels 94-97", k5::PHASE2_ROSTER.map { |s| s[:level] }, [94, 94, 95, 95, 96, 97])
 assert_eq("K5 Phase 2 all 6 hold Z-Crystals", k5::PHASE2_ROSTER.all? { |s| s[:item].to_s.end_with?("Z") }, true)
+assert_eq("K5 Phase 2 all 6 have entry stat boosts", k5::PHASE2_ROSTER.all? { |s| s[:boosts].is_a?(Hash) && !s[:boosts].empty? }, true)
 assert_eq("K5 Phase 2 ONLY Ace #6 has Rift Shield", k5::PHASE2_ROSTER.map { |s| !!s[:ace_shield] }, [false, false, false, false, false, true])
 
 $PokemonGlobal = PokemonGlobalMetadata.new
@@ -68,9 +72,11 @@ p6 = Array.new(6) { |i| FakeMon.new("P#{i}") }
 k6 = Array.new(6) { |i| FakeMon.new("K#{i}") }
 assert_eq("K1 5v6 rejected for snapshot", k5.capture_k1_snapshot!(p6[0..4], k6), false)
 assert_eq("K1 6v6 captured cleanly", k5.capture_k1_snapshot!(p6, k6), true)
-assert_eq("K5 ineligible before K1 win flag", k5.eligible_for_secret_k5?, false)
+assert_eq("Act 5 Normal ineligible before K1 win flag", k5.eligible_for_secret_fight?(route: :normal), false)
+assert_eq("Act 5 Ruin ineligible before K1 win flag", k5.eligible_for_secret_fight?(route: :ruin), false)
 assert_eq("K1 6v6 win sets SW_K1_WON_6V6", k5.mark_k1_victory_6v6!, true)
-assert_eq("K5 eligible after K1 6v6 win", k5.eligible_for_secret_k5?, true)
+assert_eq("Act 5 Normal eligible after K1 6v6 win", k5.eligible_for_secret_fight?(route: :normal), true)
+assert_eq("Act 5 Ruin eligible after K1 6v6 win", k5.eligible_for_secret_fight?(route: :ruin), true)
 
 # 5. Verify END_GOLDEN_DAWN + zero-bullet GO_INTO_THE_LINE + Dynamic Titles + Panoramas
 assert_eq("END_GOLDEN_DAWN registered", Prismfall::Narrative::ENDINGS.key?(:END_GOLDEN_DAWN), true)

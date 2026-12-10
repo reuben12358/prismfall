@@ -574,7 +574,7 @@ K5 = [   # autorun in the archive wing, V133 7 -> 8
     S('pbSEPlay("Ring Glass Harmonic", 70, 50)\npfm_glow(10, 14, 30, 8, 8)'),        # (lifting the gauntlet)
     N('Kestrel', "And he gave me this, so nobody stops me."),
     N('Kestrel', "Want to see what it does?"),
-    IF('(defined?(Prismfall::KestrelMemoryGauntlet) && Prismfall::KestrelMemoryGauntlet.eligible_for_secret_k5? ? Prismfall::KestrelMemoryGauntlet.run : Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 5, field: :STORMFRONT))', K5_WIN)]   # LOSE: whiteout; the door replays
+    IF('Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 5, field: :STORMFRONT)', K5_WIN)]   # LOSE: whiteout; the door replays
 
 QUARANTINE = [S(
     'if $game_variables[@@CH12_STEP] >= 8\n'
