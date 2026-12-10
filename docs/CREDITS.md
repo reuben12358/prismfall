@@ -206,11 +206,10 @@ Nintendo / Game Freak / Creatures Inc.; arrangers are credited for their arrange
 - Stock Essentials / EBDX audio (victory themes, jingles, PWT tracks, SE): Pokémon Essentials (Maruno, Poccil,
   Flameguru and contributors) and Elite Battle: DX (Luka S.J.).
 
-### Planned final soundtrack (add when the files are in)
-- **GlitchxCity** — Pokémon remixes. youtube.com/@GlitchxCity · glitchxcity.bandcamp.com
+### Planned final soundtrack & current remix integrations
+- **GlitchxCity** — Pokémon remixes. youtube.com/@GlitchxCity · soundcloud.com/glitchxcity · glitchxcity.bandcamp.com
   Terms: per-video ("Refer to each video description about usage"); no re-uploads; credit by name with a link.
-  List every track used here, one per line: `Track title — GlitchxCity — video link`.
-  Her Rejuvenation-commissioned tracks are NOT used (Rejuvenation's asset guide reserves them).
+  - `Battle - Kestrel Last Stand.ogg` — *Pokémon Rejuvenation — Battle! VS Madame X* — **GlitchxCity** — https://soundcloud.com/glitchxcity/pokemon-rejuvenation-battle-vs-madame-x (loop-mastered to `LOOPSTART=258908` / `LOOPLENGTH=8210936`, `-14.06 LUFS` for private non-commercial fan-build playtesting; clear with GlitchxCity & the Rejuvenation Team or swap to a public remix such as CatchDalgo's *Battle! Sada & Turo* before any public release).
 - **Vetrom** (if used) — Pokémon remixes; credit by name with a link.
 
 ### Thanks
