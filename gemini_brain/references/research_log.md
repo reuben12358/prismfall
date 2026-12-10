@@ -191,3 +191,16 @@
   1. `Battle::Scene#getRealVector` divided by `@battle.pbParty(side).length` (`6` in a 6v6!) instead of active side anchor `battlebg.battler(idx).ex` vs single center (`116`/`234`) scaled by target vector room zoom — shoving 2v2 battlers `-96px` off-screen or panning the wrong direction!
   2. `DynamicPokemonSprite#getCenter`/`#getAnchor` used raw untrimmed canvas half-height instead of cached visible opaque bbox center `[vis_cx, vis_cy]` relative to grounded `@ox/@oy` & live zoom.
   3. Hardcoded single-battle `defaultvector` trajectories (`DARKPULSE`, `AURASPHERE`, `VACUUMWAVE`, `FORCEPALM`), uncapped `9.6×` sky overshoot (`ECHOEDVOICE`/`BUGBUZZ`), unscaled `+0.04*2` zoom blow-up (`PSYCHIC`), 81% premature fade (`FOCUSBLAST`), and mid-screen charging (`SHADOWBALL`) fixed globally via `015_Bridge_DoublesAnimFix.rb` + full `ensure` sprite/camera state restoration in `pbAnimation` & `pbAnimationCore`.
+
+### 2026-12-10 — GlitchxCity / CatchDalgo / Zumi Battle Remix Spectral Analysis & Hybrid DSP Production Standard (`v8`)
+*Triggered by Reuben's feedback: "music needs to be better, look at some of the remixes by glitch, catchdialgo, zumi, etc for maybe something along those lines."*
+- **Root Cause Measured via Welch 5-Band FFT on Real Reference Clips from Channel 5 `AUDIO_POOL`:**
+  - `GlitchxCity — GSC Rival v.II`: `sub(20–90Hz)=35.0% | bass(90–250Hz)=41.6% | mid(250–2k)=21.9% | hi(2k–6k)=1.2%` (`crest=11.4 dB`).
+  - `GlitchxCity & CatchDalgo — Battle of the Soul`: `sub=47.9% | bass=22.7% | mid=26.0% | hi=3.3%` (`crest=12.7 dB`).
+  - `CatchDalgo — Battle! Gladion`: `sub=52.2% | bass=27.4% | mid=11.8% | hi=8.5%` (`crest=12.1 dB`).
+  - `Zumi (Honnojis) — Inconsistent_sea`: `sub=61.9% | bass=29.0% | mid=6.5% | hi=2.4%` (`crest=10.6 dB`).
+  - **Why Raw General MIDI (`FluidR3_GM.sf2`) Sounded Thin/Tinny (`v7`):** `sub=5.4% | bass=16.5% | mid=26.3% | hi=49.8%` (`10×` under-powered sub-bass and `49.8%` harsh metallic 2–6 kHz GM buzz!).
+- **Production Standard (`Battle - Kestrel Last Stand.ogg` v2, `170 BPM`, `90.35s`, `-13.5 LUFS`, `0.000000` seam diff):**
+  - **Hybrid Engine:** Python `numpy`/`scipy` studio electronic-rock DSP engine (pitch-drop EDM/rock kick `185→46 Hz`, crack/wire layered snare, metallic hats, **true kick-triggered sidechain ducking** `-5.5 dB` on bass/chords, pure Sine Sub + warm filtered Reese saw bass, 7-voice stereo detuned supersaw chords, expressive portamento+vibrato hybrid lead, 25%-pulse chiptune arpeggiator, white-noise filter-sweep risers, 808 sub-drop impact booms, lush stereo FDN reverb + ping-pong delay) layered with cleanly band-filtered **MuseScore General Full (`MuseScore_General_Full.sf3`)** Grand Piano, Solo Violin, String Ensemble, and Brass stems (`HPF 145–260 Hz`, `LPF 3.6–5.2 kHz` to remove GM mud/fizz).
+  - **Zero-Latency Mastering & Exact Loop Seam:** Avoid lookahead `ffmpeg alimiter` AFTER loop seam blending (adds ~132-sample lookahead latency shift!). Apply zero-latency Python gain + soft-knee ceiling (`-1.0 dBFS`) BEFORE the final 96-sample loop seam crossfade -> verified **`sub=41.7% | bass=27.8% | mid=25.1% | hi=4.8% | air=0.5%`**, `-13.5 LUFS`, `0` clips, **`Seam Diff = 0.000000`** (`LOOPSTART=498071`, `LOOPLENGTH=3486494`).
+

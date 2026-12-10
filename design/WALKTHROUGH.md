@@ -290,10 +290,10 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Poké Ball (14,36) · Potion (114,46) · Miracle Seed (91,62)
 - **Hidden items:** Oran Berry (windfall, 80,20)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Bugcatcher Wim**: Wurmple 6, Spinarak 6, Combee 7
+    - **Bug Catcher Wim**: Wurmple 6, Spinarak 6, Combee 7
     - **Picnicker Ada**: Oddish 6, Budew 7
     - **Camper Joss**: Zigzagoon 6, Shinx 7
-    - **Bugcatcher Dell**: Weedle 6, Caterpie 6, Metapod 7
+    - **Bug Catcher Dell**: Weedle 6, Caterpie 6, Metapod 7
     - **Picnicker Mae**: Fidough 7, Smoliv 7
 
 #### The Glassed Orchard (522)
@@ -457,8 +457,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Gifts:** Sand Shovel (prop-mistress, 66,46) · Prompter's Script + Normal Gem (Prompter's Box, 22,59).
 - **Trainers** (Standard; Hard +1 level, Casual −1):
     - **Juggler Hounds**: Lillipup 13, Yamper 13
-    - **Birdkeeper Lark**: Pikipek 11, Rookidee 13
-    - **Pokemonranger F Sedge**: Dwebble 13, Nacli 13, Wooloo 15
+    - **Bird Keeper Lark**: Pikipek 11, Rookidee 13
+    - **Pokémon Ranger Sedge**: Dwebble 13, Nacli 13, Wooloo 15
 
 #### Saltmere — Promenade & Market (140), Harbour & Breakwater (146), Old Town (147)
 
@@ -646,7 +646,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Gifts:** King's Rock (Crabrawler Ring, 45,101).
 - **Trainers** (Standard; Hard +1 level, Casual −1):
     - **Sailor Morrow**: Finneon 19, Remoraid 19, Crabrawler 19
-    - **Tuber F Pip**: Surskit 18, Minccino 19
+    - **Tuber Pip**: Surskit 18, Minccino 19
     - **Camper Ned**: Bunnelby 18, Nacli 19
 
 #### Brinecut Mine 1F (544) and B1F (545)
@@ -668,8 +668,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Gift:** TM98 Rock Smash (Salt Miner Ebb, 7,30).
 - **Trainers** (Standard; Hard +1 level, Casual −1):
     - **Hiker Bram**: Geodude 18, Roggenrola 19, Nacli 19
-    - **Blackbelt Taro**: Machop 19, Timburr 22
-    - **Blackbelt Saul**: Machop 22, Crabrawler 25
+    - **Black Belt Taro**: Machop 19, Timburr 22
+    - **Black Belt Saul**: Machop 22, Crabrawler 25
 
 *B1F (545):*
 | Method | Pokémon (levels, rate) |
@@ -770,9 +770,9 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Net Ball ×2 (18,12)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
     - **Twins Mo & Jo** (double): Karrablast 25, Shelmet 25
-    - **Bugcatcher Tobin**: Spewpa 22, Spinarak 25, Venonat 28
-    - **Bugcatcher Reed**: Dottler 22, Grubbin 25
-    - **Aromalady Petra**: Cutiefly 22, Petilil 25, Budew 25
+    - **Bug Catcher Tobin**: Spewpa 22, Spinarak 25, Venonat 28
+    - **Bug Catcher Reed**: Dottler 22, Grubbin 25
+    - **Aroma Lady Petra**: Cutiefly 22, Petilil 25, Budew 25
     - **Camper Bram**: Nuzleaf 22, Shroomish 25, Sizzlipede 28
 
 *Briarwick (120):*
@@ -791,10 +791,10 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Granny's Knot (134):** chest holds **Telluric Seed ×2** and **Silk Scarf**.
 - **Gym Trainers:**
 - **Gentleman Bram**: Kakuna 19, Venonat 22, Sewaddle 25 *(map 131)*
-- **Bugcatcher Nell**: Silcoon 19, Sewaddle 19, Spinarak 22 *(map 131)*
+- **Bug Catcher Nell**: Silcoon 19, Sewaddle 19, Spinarak 22 *(map 131)*
 - **Lass Orla**: Cascoon 19, Ledyba 19, Vivillon 22 *(map 131)*
-- **Bugcatcher Hollis**: Spidops 31, Spinarak 31 *(map 132)*
-- **Pokemonranger M Ash**: Dottler 31, Beautifly 32 *(map 132)*
+- **Bug Catcher Hollis**: Spidops 31, Spinarak 31 *(map 132)*
+- **Pokémon Ranger Ash**: Dottler 31, Beautifly 32 *(map 132)*
 
 #### Gossamer Deepwood (525) and Cocoonfall Hollow (548)
 
@@ -816,9 +816,9 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Super Potion (40,31) · Tiny Mushroom (fern bank, 5,29)
 - **Gifts:** Silver Powder & Bright Powder (Shelly, 15,26); glassed Masquerain (Lv 14) at the dew-pond.
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Bugcatcher Linden**: Nincada 30, Ledian 30, Rellor 31
-    - **Pokemaniac Ferris**: Paras 30, Nincada 30, Yanma 31
-    - **Pokemonranger F Sorrel**: Deerling 30, Skiddo 31
+    - **Bug Catcher Linden**: Nincada 30, Ledian 30, Rellor 31
+    - **Poké Maniac Ferris**: Paras 30, Nincada 30, Yanma 31
+    - **Pokémon Ranger Sorrel**: Deerling 30, Skiddo 31
 
 *Cocoonfall Hollow (548):*
 | Method | Pokémon (levels, rate) |
@@ -971,9 +971,9 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Never-Melt Ice (tarn, 47,28)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
     - **Twins Kari & Kaia** (double): Swinub 25, Snom 28
-    - **Pokemonranger F Liv**: Deerling 28, Cubchoo 28
+    - **Pokémon Ranger Liv**: Deerling 28, Cubchoo 28
     - **Camper Eirik**: Snorunt 28, Swinub 30
-    - **Blackbelt Hrodgar**: Cubchoo 30, Snorunt 30, Stantler 31
+    - **Black Belt Hrodgar**: Cubchoo 30, Snorunt 30, Stantler 31
 
 *Frostwick (570) & Rime-silk Loft (574):* Snowy Mountain (`:SNOWY_MOUNTAIN`)
 | Method | Pokémon (levels, rate) |
@@ -1004,7 +1004,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
     - **Hiker Halvor**: Nacli 30, Swinub 31
     - **Lass Tilde**: Swinub 22, Snom 25
     - **Sailor Haakon**: Spheal 25, Cetoddle 28
-    - **Birdkeeper Ailsa**: Wingull 25, Delibird 28
+    - **Bird Keeper Ailsa**: Wingull 25, Delibird 28
 
 | Method | Pokémon (levels, rate) |
 |---|---|
@@ -1027,10 +1027,10 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Never-Melt Ice (birch hollow, 20,27) · Pearl (fall pool, 3,49)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
     - **Hiker Ottar**: Teddiursa 28, Swinub 28
-    - **Pokemonranger M Ketil**: Buneary 30, Cubchoo 30
+    - **Pokémon Ranger Ketil**: Buneary 30, Cubchoo 30
     - **Camper Brand**: Snover 30, Vanillite 30, Carkol 30
     - **Picnicker Hild**: Combee 30, Teddiursa 30, Deerling 31
-    - **Cooltrainer F Ragna**: Sneasel 31, Snover 31, Morelull 32
+    - **Cool Trainer Ragna**: Sneasel 31, Snover 31, Morelull 32
 
 | Method | Pokémon (levels, rate) |
 |---|---|
@@ -1053,8 +1053,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Ice Heal (41,47) · Great Ball (8,34) · Ice Stone (26,33)
 - **Hidden items:** TM07 Hail (37,7)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Bugcatcher Pell**: Snom 28, Tarountula 30
-    - **Pokemonranger F Orla**: Deerling 28, Snover 30, Stantler 31
+    - **Bug Catcher Pell**: Snom 28, Tarountula 30
+    - **Pokémon Ranger Orla**: Deerling 28, Snover 30, Stantler 31
     - **Hiker Ulf**: Teddiursa 28, Bergmite 30
     - **Camper Rook**: Cubchoo 28, Sneasel 30
     - **Twins Ana & Ida** (double): Morelull 30, Snorunt 30
@@ -1069,7 +1069,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Never-Melt Ice (19,13)
 - **Hidden items:** Revive (30,2)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Pokemonranger M Sigurd**: Stantler 30, Cryogonal 31
+    - **Pokémon Ranger Sigurd**: Stantler 30, Cryogonal 31
 
 *Gullcry Cliffs (561) & Gullcry Caves 1F (564) / B1F (565):*
 | Method | Pokémon (levels, rate) |
@@ -1085,9 +1085,9 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Great Ball (5,120) · Mystic Water (52,52) · Ether (40,28)
 - **Hidden items:** Never-Melt Ice (tor, 38,6) · Pearl (shingle, 48,116) · Ice Heal (slide toe, 34,84)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
-    - **Birdkeeper Wren**: Taillow 25, Ducklett 28, Chatot 28
+    - **Bird Keeper Wren**: Taillow 25, Ducklett 28, Chatot 28
     - **Sailor Haldor**: Wingull 28, Spheal 30
-    - **Cooltrainer F Astrid**: Oricorio 30, Cramorant 30, Snorunt 30
+    - **Cool Trainer Astrid**: Oricorio 30, Cramorant 30, Snorunt 30
     - **Fisherman Kjell**: Magikarp 25, Finneon 28, Wooper 28
 
 | Method | Pokémon (levels, rate) |
@@ -1226,8 +1226,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Gym Trainers:**
 - **Fisherman Gunnar**: Goldeen 28, Barboach 30 *(map 170)*
-- **Swimmer F Ingrid**: Buizel 30, Chewtle 30 *(map 171)*
-- **Swimmer M Leif**: Arrokuda 31, Psyduck 31 *(map 172)*
+- **Swimmer Ingrid**: Buizel 30, Chewtle 30 *(map 171)*
+- **Swimmer Leif**: Arrokuda 31, Psyduck 31 *(map 172)*
 - **Fisherman Oskar**: Barboach 31, Corphish 31 *(map 172)*
 - **Sailor Bjorn**: Wingull 31, Chinchou 32 *(map 173)*
 - **Badge / Seal:** **Tide Seal / Tideturn Badge (Badge 4)**. **TM03 Water Pulse.**
@@ -1289,10 +1289,10 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Big Pearl (Hidden Big Pearl, 66,75)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Youngster Jorun**: Azurill 32, Paldean Wooper 34, Whismur 35, Furret 36
-    - **Pokemonbreeder Solveig**: Oshawott 30, Mudkip 31, Piplup 32, Squirtle 32, Totodile 34
+    - **Pokémon Breeder Solveig**: Oshawott 30, Mudkip 31, Piplup 32, Squirtle 32, Totodile 34
     - **Fisherman Tarjei**: Wiglett 32, Luvdisc 35, Lombre 36
     - **Sailor Aksel**: Lotad 30, Dewpider 35, Shellder 36
-    - **Birdkeeper Sunniva**: Zubat 32, Butterfree 35, Mothim 36
+    - **Bird Keeper Sunniva**: Zubat 32, Butterfree 35, Mothim 36
 
 **The Icecutters' Haul (592):**
 
@@ -1301,7 +1301,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Camper Nils**: Patrat 32, Slakoth 35, Gumshoos 36
     - **Hiker Bodil**: Snom 34, Mudbray 36
-    - **Blackbelt Torsten**: Tyrogue 34, Pawmo 36
+    - **Black Belt Torsten**: Tyrogue 34, Pawmo 36
 
 **Brassfall (590):**
 
@@ -1309,7 +1309,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Star Piece (Hidden Star Piece, 35,29)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Engineer Corwin**: Mareep 31, Pachirisu 36
-    - **Pokemonbreeder Ingvild**: Tepig 30, Chimchar 30, Cyndaquil 30, Charmander 31, Torchic 32
+    - **Pokémon Breeder Ingvild**: Tepig 30, Chimchar 30, Cyndaquil 30, Charmander 31, Torchic 32
 
 **The Icefall Locks (581):**
 
@@ -1318,8 +1318,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Sailor Brede**: Quaxly 30, Sobble 31, Froakie 32, Popplio 34
     - **Engineer Hartley**: Tinkatink 34, Alolan Geodude 35, Plusle 36
-    - **Cooltrainer F Ylva**: Poliwag 32, Smoochum 35, Panpour 36
-    - **Pokemonranger M Alwin**: Gossifleur 32, Bellsprout 35, Wormadam 36
+    - **Cool Trainer Ylva**: Poliwag 32, Smoochum 35, Panpour 36
+    - **Pokémon Ranger Alwin**: Gossifleur 32, Bellsprout 35, Wormadam 36
 
 **Coppice Ride (595):**
 
@@ -1327,9 +1327,9 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Tiny Mushroom (Hidden Tiny Mushroom, 72,57)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Gentleman Osric**: Spearow 32, Pidove 35, Watchog 36
-    - **Pokemonranger F Hazel**: Snivy 30, Treecko 31, Bulbasaur 32, Chikorita 32, Turtwig 34
+    - **Pokémon Ranger Hazel**: Snivy 30, Treecko 31, Bulbasaur 32, Chikorita 32, Turtwig 34
     - **Camper Wat**: Fennekin 30, Fuecoco 31, Scorbunny 32, Litten 34
-    - **Bugcatcher Perkin**: Nymble 32, Burmy 35, Venipede 36
+    - **Bug Catcher Perkin**: Nymble 32, Burmy 35, Venipede 36
     - **Picnicker Tansy**: Seedot 30, Bounsweet 32, Hoppip 35
 
 **Wallshadow Row (594):**
@@ -1337,7 +1337,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Super Potion (22,65) · Great Ball (76,70) · Miracle Seed (117,19)
 - **Hidden items:** Revive (Accord Cave Loose-Brick Revive, 76,18)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Aromalady Linnet**: Grookey 30, Sprigatito 31, Chespin 32, Rowlet 34
+    - **Aroma Lady Linnet**: Grookey 30, Sprigatito 31, Chespin 32, Rowlet 34
     - **Youngster Hodge**: Rattata 32, Nidoran♂ 21, Galarian Zigzagoon 34, Linoone 36
     - **Lass Marigold**: Ralts 32, Nidoran♀ 21, Yungoos 35
     - **Tamer Hob**: Poochyena 32, Purrloin 35, Raticate 36
@@ -1358,7 +1358,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Thunder Stone (3,4) · Elemental Seed (35,27) · Super Potion (27,25)
 - **Hidden items:** Quick Ball (Hidden Quick Ball, 15,5)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Supernerd Elwin**: Tynamo 36, Minun 38
+    - **Super Nerd Elwin**: Tynamo 36, Minun 38
     - **Burglar Nix**: Alolan Rattata 34, Ekans 35, Dustox 36, Beedrill 38
 
 **Sluiceworks Turbine Hall (585):**
@@ -1463,7 +1463,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 **Circuit Gym - Breadboard Hall (191):**
 
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Supernerd Ohm**: Voltorb 35, Tadbulb 36
+    - **Super Nerd Ohm**: Voltorb 35, Tadbulb 36
     - **Scientist Faraday**: Elekid 36, Blitzle 36
 
 **Circuit Gym - Blackout Grid (192):**
@@ -1519,7 +1519,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Gym Trainers:**
 - **Engineer Volta**: Magnemite 35, Pawmi 35 *(map 190)*
-- **Supernerd Ohm**: Voltorb 35, Tadbulb 36 *(map 191)*
+- **Super Nerd Ohm**: Voltorb 35, Tadbulb 36 *(map 191)*
 - **Scientist Faraday**: Elekid 36, Blitzle 36 *(map 191)*
 - **Engineer Kirch**: Chinchou 36, Flaaffy 36, Joltik 38 *(map 192)*
 - **Rocker Amp**: Toxel 36, Pichu 36, Electrike 38 *(map 192)*
@@ -1579,8 +1579,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Star Piece (gantry gravel, 46,42) · Rare Bone (cutting shale, 104,44)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Engineer Pryce**: Luxio 39, Manectric 40, Electabuzz 41
-    - **Birdkeeper Corbin**: Natu 39, Staravia 40, Drifloon 41
-    - **Supernerd Tobias**: Cufant 39, Porygon 40, Perrserker 41
+    - **Bird Keeper Corbin**: Natu 39, Staravia 40, Drifloon 41
+    - **Super Nerd Tobias**: Cufant 39, Porygon 40, Perrserker 41
 
 **Candle Down (602):**
 
@@ -1598,16 +1598,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Tamer Colm**: Tandemaus 39, Eevee 40, Flaaffy 41
     - **Picnicker Nessa**: Cherubi 39, Hisuian Voltorb 39, Skiploom 40, Sunflora 41
-    - **Psychic F Iseult**: Hatenna 39, Chingling 40, Drowzee 41
+    - **Psychic Iseult**: Hatenna 39, Chingling 40, Drowzee 41
 
 **The Brass Dunes (600):**
 
 - **Items:** Smooth Rock (97,15) · Rare Bone (101,53) · Ultra Ball (24,54) · Hyper Potion (66,20)
 - **Hidden items:** Heat Rock (oasis rim, 50,57) · Star Piece (viaduct drift, 85,29)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Ruinmaniac Hadrian**: Silicobra 39, Drilbur 40, Mawile 41
+    - **Ruin Maniac Hadrian**: Silicobra 39, Drilbur 40, Mawile 41
     - **Camper Idris**: Diglett 39, Diggersby 40, Sandslash 41
-    - **Pokemonranger F Maren**: Exeggcute 39, Cacnea 40, Swadloon 41
+    - **Pokémon Ranger Maren**: Exeggcute 39, Cacnea 40, Swadloon 41
 
 **Copperdune (610):**
 
@@ -1627,7 +1627,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Star Piece (3,18) · Max Ether (2,25) · Hyper Potion (22,7) · Dusk Ball (30,16) · Rare Bone (9,22)
 - **Hidden items:** Synthetic Seed (transformer rim, 18,22)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Pokemaniac Otho**: Bagon 41, Dratini 42, Larvitar 43
+    - **Poké Maniac Otho**: Bagon 41, Dratini 42, Larvitar 43
 
 **The Rib Road (601):**
 
@@ -1635,8 +1635,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Star Piece (rib drift, 23,98) · Soft Sand (missing rib sand, 49,38)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Hiker Zahir**: Rockruff 39, Bonsly 40, Sandile 41
-    - **Blackbelt Kadir**: Trapinch 39, Gible 40, Hippopotas 41
-    - **Cooltrainer M Rashid**: Sandile 39, Gible 40, Sandshrew 41
+    - **Black Belt Kadir**: Trapinch 39, Gible 40, Hippopotas 41
+    - **Cool Trainer Rashid**: Sandile 39, Gible 40, Sandshrew 41
 
 **Sunbleach Flats (613):**
 
@@ -1660,9 +1660,9 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Sun Stone (69,54) · Soft Sand (26,15) · Hyper Potion (34,53) · Ultra Ball (88,15) · Dusk Ball (104,53) · Rare Bone (120,42) · Smooth Rock (40,26)
 - **Hidden items:** Star Piece (dig pit, 63,55) · Nugget (marrow bone pile, 98,38)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Ruinmaniac Cyrus**: Trapinch 43, Silicobra 44, Hippopotas 45
+    - **Ruin Maniac Cyrus**: Trapinch 43, Silicobra 44, Hippopotas 45
     - **Hiker Tariq**: Naclstack 43, Klawf 44, Sandslash 45
-    - **Cooltrainer F Soraya**: Hippopotas 43, Krokorok 44, Mudbray 45
+    - **Cool Trainer Soraya**: Hippopotas 43, Krokorok 44, Mudbray 45
     - **Tamer Jamil**: Persian 42, Girafarig 43, Mudsdale 44, Ursaring 45
 
 **Ossuary of Dunes (624):**
@@ -1670,9 +1670,9 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Ultra Ball (3,20) · Sun Stone (3,30) · Rare Bone (40,30) · Dusk Ball (40,20) · Hyper Potion (15,8)
 - **Hidden items:** Star Piece (pool stone, 19,25)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Ruinmaniac Anwar**: Flittle 44, Bronzor 45, Unown 46, Houndstone 47
+    - **Ruin Maniac Anwar**: Flittle 44, Bronzor 45, Unown 46, Houndstone 47
     - **Channeler Shirin**: Greavard 45, Sableye 46, Cofagrigus 47
-    - **Pokemaniac Faisal**: Baltoy 44, Marowak 45, Runerigus 46, Rampardos 47
+    - **Poké Maniac Faisal**: Baltoy 44, Marowak 45, Runerigus 46, Rampardos 47
 
 **Ossuary of Dunes - Script Vault (625):**
 
@@ -1684,7 +1684,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Telluric Seed (7,9) · Soft Sand (28,9) · Dusk Ball (8,22) · Rare Bone (27,22)
 - **Hidden items:** Star Piece (bone rib socket, 18,12)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Pokemonranger M Edmund**: Palpitoad 43, Marshtomp 44, Quagsire 45, Whiscash 46
+    - **Pokémon Ranger Edmund**: Palpitoad 43, Marshtomp 44, Quagsire 45, Whiscash 46
     - **Lass Marjory**: Pidgeotto 44, Alolan Diglett 44, Tranquill 45, Vigoroth 46
 
 ### Key battles
@@ -1759,8 +1759,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Gym Trainers:**
 - **Picnicker Layla**: Pansage 41, Toedscool 42, Mudbray 43 *(map 210)*
 - **Hiker Osman**: Archen 41, Corsola 42, Sudowoodo 43 *(map 211)*
-- **Ruinmaniac Darius**: Larvitar 41, Tirtouga 42, Gligar 43 *(map 211)*
-- **Ruinmaniac Farah**: Cranidos 41, Graveler 42, Dugtrio 43 *(map 212)*
+- **Ruin Maniac Darius**: Larvitar 41, Tirtouga 42, Gligar 43 *(map 211)*
+- **Ruin Maniac Farah**: Cranidos 41, Graveler 42, Dugtrio 43 *(map 212)*
 - **Hiker Burak**: Shieldon 41, Graveler 42, Dugtrio 43 *(map 212)*
 - **Badge / Seal:** **Dune Seal / Sandglass Badge (Badge 6)**. **TM83 Bulldoze.**
 - **Level cap after:** **52**.
@@ -1814,8 +1814,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Smooth Rock (15,17) · Twisted Spoon (56,17) · Ultra Ball (47,48)
 - **Hidden items:** Nugget (Hidden 632 Nugget, 36,15)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Psychic M Ezra**: Gothita 42, Solosis 43, Spoink 44, Wobbuffet 45
-    - **Blackbelt Navid**: Pancham 43, Machoke 44, Primeape 45
+    - **Psychic Ezra**: Gothita 42, Solosis 43, Spoink 44, Wobbuffet 45
+    - **Black Belt Navid**: Pancham 43, Machoke 44, Primeape 45
     - **Picnicker Dalia**: Toedscool 43, Bayleef 44, Dartrix 45
 
 **The Leach Canyons (621):**
@@ -1824,7 +1824,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Rare Bone (Hidden 621 RareBone, 64,44)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Burglar Crake**: Shroodle 43, Glimmet 44, Ivysaur 45
-    - **Supernerd Linus**: Galarian Meowth 42, Gulpin 43, Arbok 44, Grafaiai 45
+    - **Super Nerd Linus**: Galarian Meowth 42, Gulpin 43, Arbok 44, Grafaiai 45
     - **Fisherman Dunn**: Croconaw 43, Bibarel 44, Brionne 45
     - **Mandate Officer** + **Mandate Officer** (double): Magneton 45, Pawniard 44 / Klefki 45, Electabuzz 46
 
@@ -1838,8 +1838,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Leaf Stone (60,38) · Net Ball (61,8) · Antidote (11,27)
 - **Hidden items:** Tiny Mushroom (Hidden 634 TinyMushroom, 31,47)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Aromalady Melisande**: Applin 42, Kirlia 43, Floette 44, Mr. Mime 45
-    - **Bugcatcher Kit**: Wimpod 42, Pineco 43, Rabsca 44, Scyther 45
+    - **Aroma Lady Melisande**: Applin 42, Kirlia 43, Floette 44, Mr. Mime 45
+    - **Bug Catcher Kit**: Wimpod 42, Pineco 43, Rabsca 44, Scyther 45
     - **Fisherman Aylmer**: Horsea 42, Shellos 43, Staryu 44, Wugtrio 45
     - **Twins Tilly & Milly** (double): Dolliv 44, Grotle 45
 
@@ -1849,7 +1849,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Balm Mushroom (Hidden 633 BalmMushroom, 58,77)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Biker Rudge**: Zorua 43, Alolan Meowth 43, Maschiff 44, Murkrow 45
-    - **Cueball Knox**: Riolu 43, Croagunk 44, Hisuian Sneasel 44, Gurdurr 45
+    - **Cue Ball Knox**: Riolu 43, Croagunk 44, Hisuian Sneasel 44, Gurdurr 45
     - **Youngster Tad**: Tentacool 43, Whirlipede 44, Venomoth 45
 
 **Mirefen (220):**
@@ -1875,7 +1875,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Star Piece (Hidden 645 StarPiece, 27,33)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Burglar Soot**: Morpeko 49, Cacturne 50, Malamar 51
-    - **Pokemaniac Quill**: Jangmo-o 48, Golbat 49, Scolipede 50, Muk 51
+    - **Poké Maniac Quill**: Jangmo-o 48, Golbat 49, Scolipede 50, Muk 51
 
 **The Weeping Fen (648):**
 
@@ -1889,7 +1889,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Items:** Hyper Potion (17,11)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Aromalady Rue**: Gloom 44, Roselia 45, Floragato 46, Thwackey 47
+    - **Aroma Lady Rue**: Gloom 44, Roselia 45, Floragato 46, Thwackey 47
 
 **Mirefen Gym - Puzzle Room 1 (231):**
 
@@ -1993,7 +1993,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Puzzle (5/10, "dose makes the cure"):** Balance corrosive vats with neutralising tincture valves (too little stays lethal, too much crystallises) across the dispensary rooms (230–232) to unlock the Conservatory Floor (233).
 - **Gym Trainers:**
-- **Aromalady Rue**: Gloom 44, Roselia 45, Floragato 46, Thwackey 47 *(map 230)*
+- **Aroma Lady Rue**: Gloom 44, Roselia 45, Floragato 46, Thwackey 47 *(map 230)*
 - **Scientist Hester**: Stunky 45, Koffing 46, Haunter 47 *(map 231)*
 - **Burglar Finch**: Salandit 45, Stunky 46, Ariados 47 *(map 231)*
 - **Scientist Lorcan**: Nidorina 45, Nidorino 46, Weepinbell 47 *(map 232)*
@@ -2068,20 +2068,20 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Big Mushroom (Hidden 640 BigMushroom, 45,22)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Fisherman Gil**: Clauncher 46, Clamperl 47, Hisuian Qwilfish 48, Lanturn 49
-    - **Pokemonranger F Fenella**: Quilladin 46, Servine 47, Carnivine 48, Victreebel 49
-    - **Cueball Brakk**: Croagunk 46, Primeape 47, Crawdaunt 48, Skuntank 49
-    - **Bugcatcher Midge**: Lokix 47, Seviper 48, Swalot 49
+    - **Pokémon Ranger Fenella**: Quilladin 46, Servine 47, Carnivine 48, Victreebel 49
+    - **Cue Ball Brakk**: Croagunk 46, Primeape 47, Crawdaunt 48, Skuntank 49
+    - **Bug Catcher Midge**: Lokix 47, Seviper 48, Swalot 49
 
 **Lake Sallow (641):**
 
 - **Items:** Water Stone (69,38) · Damp Rock (28,46) · Ultra Ball (8,34)
 - **Hidden items:** Big Pearl (Hidden 641 BigPearl, 46,25)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Swimmer M Dale**: Ducklett 47, Slowpoke 48, Poliwhirl 49
-    - **Swimmer F Nerys**: Azumarill 47, Lumineon 48, Kingler 49
+    - **Swimmer Dale**: Ducklett 47, Slowpoke 48, Poliwhirl 49
+    - **Swimmer Nerys**: Azumarill 47, Lumineon 48, Kingler 49
     - **Fisherman Pike**: Seadra 47, Seaking 48, Araquanid 49
     - **Sailor Madoc**: Frogadier 46, Quaxwell 47, Masquerain 48, Swanna 49
-    - **Tuber M Finn**: Feebas 47, Zangoose 48, Basculin 49
+    - **Tuber Finn**: Feebas 47, Zangoose 48, Basculin 49
 
 **Scaldwater (650):**
 
@@ -2093,10 +2093,10 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Sun Stone (12,24) · Net Ball (58,22) · Shell Bell (50,41)
 - **Hidden items:** Pearl String (Hidden 658 PearlString, 28,41)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Tuber F Kiki**: Prinplup 47, Pyukumuku 48, Dewott 49
-    - **Swimmer F Leilani**: Wishiwashi 46, Wartortle 47, Drizzile 48, Sharpedo 49
+    - **Tuber Kiki**: Prinplup 47, Pyukumuku 48, Dewott 49
+    - **Swimmer Leilani**: Wishiwashi 46, Wartortle 47, Drizzile 48, Sharpedo 49
     - **Beauty Noelani**: Fomantis 46, Steenee 47, Grovyle 48, Tropius 49, Alolan Exeggutor 49
-    - **Birdkeeper Keoni**: Swablu 46, Corvisquire 47, Minior 48, Toucannon 49
+    - **Bird Keeper Keoni**: Swablu 46, Corvisquire 47, Minior 48, Toucannon 49
     - **Fisherman Makoa**: Mantyke 45, Carvanha 47, Seel 48
 
 **The Pyre Road (652):**
@@ -2107,7 +2107,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
     - **Tamer Kael**: Vulpix 46, Pansear 47, Braixen 48, Paldean (Blaze Breed) Tauros 48, Crocalor 49
     - **Burglar Scorch**: Fletchinder 47, Charmeleon 48, Quilava 49
     - **Lass Asha**: Darumaka 47, Magby 48, Litleo 49
-    - **Cooltrainer M Varro**: Raboot 47, Torracat 48, Camerupt 49
+    - **Cool Trainer Varro**: Raboot 47, Torracat 48, Camerupt 49
 
 **Cindervault - Forge Terraces (240):**
 
@@ -2122,7 +2122,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Fire Stone (47,11) · Hyper Potion (7,29)
 - **Hidden items:** Magmarizer (Hidden 664 Magmarizer, 15,12)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Blackbelt Ragnar**: Emboar 53, Blaziken 54, Infernape 55
+    - **Black Belt Ragnar**: Emboar 53, Blaziken 54, Infernape 55
     - **Hiker Magda**: Lairon 53, Magcargo 54, Golem 55
 
 **The Cinderhorn 2F (665):**
@@ -2130,14 +2130,14 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Max Potion (47,43) · Flame Orb (11,22)
 - **Hidden items:** Heat Rock (Hidden 665 HeatRock, 43,22)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Supernerd Wendel**: Ponyta 53, Heatmor 54, Ceruledge 55
+    - **Super Nerd Wendel**: Ponyta 53, Heatmor 54, Ceruledge 55
 
 **The Cinderhorn Caldera (666):**
 
 - **Items:** TM26 Earthquake (16,25) · Star Piece (16,23)
 - **Hidden items:** Full Restore (Hidden 666 FullRestore, 27,12)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Cooltrainer M Dorn**: Salazzle 53, Simisear 54, Magmortar 55
+    - **Cool Trainer Dorn**: Salazzle 53, Simisear 54, Magmortar 55
 
 **The Ashmarch (660):**
 
@@ -2146,7 +2146,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Hiker Tuff**: Slugma 51, Hisuian Growlithe 51, Charcadet 52, Houndoom 53
     - **Camper Embry**: Growlithe 50, Scovillain 51, Magmar 52, Armarouge 53
-    - **Birdkeeper Vesna**: Noctowl 51, Skarmory 52, Talonflame 53
+    - **Bird Keeper Vesna**: Noctowl 51, Skarmory 52, Talonflame 53
 
 **The Ironway (661):**
 
@@ -2155,16 +2155,16 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Hiker Bruna**: Anorith 51, Lileep 52, Bastiodon 53
     - **Engineer Jory**: Klink 50, Ferroseed 51, Pincurchin 52, Togedemaru 53
-    - **Crushgirl Kerra**: Scraggy 51, Sawk 52, Throh 53
+    - **Crush Girl Kerra**: Scraggy 51, Sawk 52, Throh 53
 
 **The Cinderglass Barrens (662):**
 
 - **Items:** Fire Stone (22,65) · Ground Gem (104,65) · Hyper Potion (53,32) · Dusk Ball (112,26)
 - **Hidden items:** Stardust (Hidden 662 Stardust, 74,38)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Ruinmaniac Varrick**: Solrock 51, Garganacl 52, Hippowdon 53
+    - **Ruin Maniac Varrick**: Solrock 51, Garganacl 52, Hippowdon 53
     - **Biker Slag**: Krokorok 51, Clodsire 52, Nidoking 53
-    - **Pokemaniac Gideon**: Axew 50, Vibrava 51, Tyrunt 52, Dipplin 53
+    - **Poké Maniac Gideon**: Axew 50, Vibrava 51, Tyrunt 52, Dipplin 53
 
 **Glasswake (670):**
 
@@ -2177,7 +2177,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Nugget (Hidden 672 Nugget, 32,114)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Burglar Latch**: Varoom 51, Tinkatuff 52, Drapion 53
-    - **Cueball Dregs**: Meditite 51, Scraggy 52, Toxicroak 53
+    - **Cue Ball Dregs**: Meditite 51, Scraggy 52, Toxicroak 53
     - **Gambler Marlow**: Loudred 51, Absol 52, Krookodile 53
 
 **The Wyrmtongue (673):**
@@ -2187,7 +2187,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Sailor Marek**: Kabuto 51, Omanyte 52, Wailmer 53
     - **Fisherman Ostap**: Finizen 51, Wailmer 52, Swanna 53
-    - **Cooltrainer F Ilka**: Goomy 51, Fraxure 52, Gabite 53
+    - **Cool Trainer Ilka**: Goomy 51, Fraxure 52, Gabite 53
 
 **Ironreach (260):**
 
@@ -2333,9 +2333,9 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Gym Trainers:**
 - **Camper Flint**: Litwick 49, Salazzle 50, Scovillain 51 *(map 250)*
 - **Engineer Garran**: Quilava 49, Carkol 50, Ponyta 51 *(map 251)*
-- **Blackbelt Ivar**: Combusken 49, Monferno 50, Pignite 51 *(map 251)*
+- **Black Belt Ivar**: Combusken 49, Monferno 50, Pignite 51 *(map 251)*
 - **Engineer Oda**: Monferno 49, Crocalor 50, Pignite 51 *(map 252)*
-- **Cooltrainer M Dain**: Numel 49, Darmanitan 50, Cinderace 51 *(map 252)*
+- **Cool Trainer Dain**: Numel 49, Darmanitan 50, Cinderace 51 *(map 252)*
 - **Channeler Thessaly**: Slugma 49, Litwick 50, Talonflame 51 *(map 254)*
 - **Badge / Seal:** **Anvil Seal (Badge 8)**. **TM35 Flamethrower.**
 - **Level cap after:** **60** (Act III cap).
@@ -2395,8 +2395,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Rare Bone (Hidden 692 RareBone, 82,54)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Burglar Tully**: Pawniard 54, Weezing 55, Gengar 56, Overqwil 57
-    - **Supernerd Garrod**: Metang 54, Doublade 55, Klefki 56, Revavroom 57
-    - **Cueball Maul**: Falinks 54, Grapploct 55, Galarian Linoone 55, Scrafty 56, Sneasler 57
+    - **Super Nerd Garrod**: Metang 54, Doublade 55, Klefki 56, Revavroom 57
+    - **Cue Ball Maul**: Falinks 54, Grapploct 55, Galarian Linoone 55, Scrafty 56, Sneasler 57
 
 **The Rootdeep (680):**
 
@@ -2404,8 +2404,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Balm Mushroom (Hidden 680 BalmMushroom, 36,70)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Hiker Corm**: Amoonguss 54, Brambleghast 55, Toedscruel 56, Venusaur 57
-    - **Pokemonranger F Bracken**: Bramblin 54, Shiinotic 55, Breloom 56, Simisage 57
-    - **Bugcatcher Emmet**: Skorupi 54, Parasect 55, Amoonguss 56, Armaldo 57
+    - **Pokémon Ranger Bracken**: Bramblin 54, Shiinotic 55, Breloom 56, Simisage 57
+    - **Bug Catcher Emmet**: Skorupi 54, Parasect 55, Amoonguss 56, Armaldo 57
 
 **Lanternroot (690):**
 
@@ -2417,11 +2417,11 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Prism Scale (27,17) · Max Potion (114,63) · Pixie Plate (14,61)
 - **Hidden items:** Big Pearl (Hidden 681 BigPearl, 63,62) · Star Piece (Hidden 681 StarPiece, 106,17)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Swimmer M Evander**: Octillery 54, Floatzel 55, Toxapex 56, Golduck 57
+    - **Swimmer Evander**: Octillery 54, Floatzel 55, Toxapex 56, Golduck 57
     - **Fisherman Lachlan**: Dragonair 54, Floatzel 55, Poliwrath 56, Milotic 57
     - **Painter Iris**: Smeargle 54, Swirlix 55, Aromatisse 56, Clefable 57
     - **Beauty Celandine**: Clefairy 54, Spritzee 55, Slurpuff 56, Alcremie 57
-    - **Birdkeeper Merle**: Togetic 54, Jumpluff 55, Vespiquen 56, Altaria 57
+    - **Bird Keeper Merle**: Togetic 54, Jumpluff 55, Vespiquen 56, Altaria 57
 
 **The Briarway (693):**
 
@@ -2431,22 +2431,22 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
     - **Lady Rosamund**: Ribombee 54, Galarian Ponyta 54, Klefki 55, Whimsicott 56, Tinkaton 57
     - **Gentleman Godfrey**: Cinccino 54, Ambipom 55, Unfezant 56, Miltank 57
     - **Twins Hans & Gretl** (double): Whimsicott 55, Comfey 56, Grimmsnarl 57
-    - **Cooltrainer F Aveline**: Dedenne 54, Granbull 55, Dachsbun 56, Slurpuff 57
+    - **Cool Trainer Aveline**: Dedenne 54, Granbull 55, Dachsbun 56, Slurpuff 57
 
 **Grudgestone Quarry (684):**
 
 - **Items:** TM80 Rock Slide (10,9) · Hard Stone (8,12) · Dusk Ball (46,33)
 - **Hidden items:** Star Piece (Hidden 684 StarPiece, 27,12)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Blackbelt Harlan**: Hakamo-o 56, Falinks 57, Stonjourner 58, Machamp 59
+    - **Black Belt Harlan**: Hakamo-o 56, Falinks 57, Stonjourner 58, Machamp 59
     - **Hiker Slate**: Rhydon 56, Golem 57, Excadrill 58, Gigalith 59
 
 **Grudgestone Quarry B1F (685):**
 
 - **Items:** Dusk Stone (11,22) · PP Up (43,22) · Max Revive (27,34)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Crushgirl Rhona**: Mienfoo 56, Conkeldurr 57, Mabosstiff 58, Sirfetch'd 59
-    - **Pokemaniac Digby**: Noibat 56, Deino 57, Hisuian Sliggoo 58, Kommo-o 59
+    - **Crush Girl Rhona**: Mienfoo 56, Conkeldurr 57, Mabosstiff 58, Sirfetch'd 59
+    - **Poké Maniac Digby**: Noibat 56, Deino 57, Hisuian Sliggoo 58, Kommo-o 59
 
 **Echo Coliseum (688):**
 
@@ -2466,7 +2466,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** PP Max (Hidden 699 PPMax, 36,17)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Scientist Halloway**: Blissey 56, Porygon2 57, Alakazam 58
-    - **Supernerd Fuse**: Umbreon 56, Rotom 57, Snorlax 58
+    - **Super Nerd Fuse**: Umbreon 56, Rotom 57, Snorlax 58
 
 **The Heartgarden (294):**
 
@@ -2483,8 +2483,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Big Root (Hidden 682 BigRoot, 46,39)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Tamer Gawain**: Farfetch'd 54, Purugly 55, Lopunny 56, Bouffalant 56, Exploud 57
-    - **Pokemonranger M Roderick**: Tangela 54, Kecleon 55, Galarian Farfetch'd 55, Dubwool 56, Lickilicky 57
-    - **Pokemonbreeder Odila**: Lickitung 54, Castform 55, Audino 56, Chansey 56, Greedent 57
+    - **Pokémon Ranger Roderick**: Tangela 54, Kecleon 55, Galarian Farfetch'd 55, Dubwool 56, Lickilicky 57
+    - **Pokémon Breeder Odila**: Lickitung 54, Castform 55, Audino 56, Chansey 56, Greedent 57
 
 **The Bride Grove (708):**
 
@@ -2545,10 +2545,10 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Gym Trainers:**
 - **Lass Poppy**: Shiftry 56, Ferrothorn 57, Vileplume 58, Meowscarada 59 *(map 290)*
-- **Aromalady Clover**: Eldegoss 56, Maractus 57, Vileplume 58, Roserade 59 *(map 291)*
+- **Aroma Lady Clover**: Eldegoss 56, Maractus 57, Vileplume 58, Roserade 59 *(map 291)*
 - **Picnicker Daisy**: Lilligant 56, Escavalier 57, Leavanny 58, Leafeon 59 *(map 291)*
-- **Aromalady Lavender**: Cherrim 56, Appletun 57, Ferrothorn 58, Tangrowth 59 *(map 292)*
-- **Pokemonbreeder Flora**: Lurantis 56, Flapple 57, Bellossom 58, Victreebel 59 *(map 292)*
+- **Aroma Lady Lavender**: Cherrim 56, Appletun 57, Ferrothorn 58, Tangrowth 59 *(map 292)*
+- **Pokémon Breeder Flora**: Lurantis 56, Flapple 57, Bellossom 58, Victreebel 59 *(map 292)*
 - **Badge / Seal:** **Bloom Seal (Badge 9)**. **TM53 Energy Ball.**
 - **Level cap after:** **64**.
 
@@ -2603,7 +2603,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Big Pearl (Hidden 700 BigPearl, 72,17)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Tamer Wystan**: Sawsbuck 58, Stoutland 59, Pyroar 60, Wyrdeer 61
-    - **Cooltrainer M Gerent**: Dodrio 58, Pidgeot 59, Arboliva 60, Dudunsparce 61
+    - **Cool Trainer Gerent**: Dodrio 58, Pidgeot 59, Arboliva 60, Dudunsparce 61
     - **Hiker Oswin**: Donphan 58, Tsareena 59, Toedscruel 60, Torterra 61
     - **Hiker Leofric**: Breloom 58, Crustle 59, Kleavor 60, Shuckle 61
 
@@ -2614,7 +2614,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Camper Stig**: Vanillish 58, Beartic 59, Weavile 60, Ursaluna 61
     - **Picnicker Frida**: Abomasnow 58, Alolan Vulpix 58, Beartic 59, Weavile 60, Avalugg 61
-    - **Pokemonranger M Halvar**: Frigibax 58, Alolan Sandshrew 58, Glalie 59, Abomasnow 60, Avalugg 61
+    - **Pokémon Ranger Halvar**: Frigibax 58, Alolan Sandshrew 58, Glalie 59, Abomasnow 60, Avalugg 61
 
 **Snowbriar (710):**
 
@@ -2626,10 +2626,10 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Net Ball (58,17) · Big Root (12,49) · Honey (64,41)
 - **Hidden items:** PP Up (Hidden 703 PPUp, 45,22)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Bugcatcher Silas**: Ninjask 60, Forretress 61, Vikavolt 62, Orbeetle 63
-    - **Pokemonranger F Thea**: Galvantula 60, Vikavolt 61, Orbeetle 62, Centiskorch 63
-    - **Aromalady Sylvie**: Leavanny 60, Serperior 61, Sceptile 62, Gogoat 63
-    - **Pokemaniac Arlo**: Illumise 60, Volbeat 61, Durant 62, Accelgor 63
+    - **Bug Catcher Silas**: Ninjask 60, Forretress 61, Vikavolt 62, Orbeetle 63
+    - **Pokémon Ranger Thea**: Galvantula 60, Vikavolt 61, Orbeetle 62, Centiskorch 63
+    - **Aroma Lady Sylvie**: Leavanny 60, Serperior 61, Sceptile 62, Gogoat 63
+    - **Poké Maniac Arlo**: Illumise 60, Volbeat 61, Durant 62, Accelgor 63
 
 **Frostfang Pass (704):**
 
@@ -2637,15 +2637,15 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Big Pearl (Hidden 704 BigPearl, 32,22)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Hiker Bjarne**: Piloswine 60, Jynx 61, Eiscue 62, Walrein 63
-    - **Blackbelt Styr**: Poliwrath 60, Sneasler 61, Mamoswine 62, Galarian Standard Mode Darmanitan 62, Vanilluxe 63
+    - **Black Belt Styr**: Poliwrath 60, Sneasler 61, Mamoswine 62, Galarian Standard Mode Darmanitan 62, Vanilluxe 63
 
 **Frostfang Pass 2F (705):**
 
 - **Items:** Never-Melt Ice (8,34) · Full Restore (46,34)
 - **Hidden items:** Rare Candy (Hidden 705 RareCandy, 27,18)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Cooltrainer F Dagny**: Arctibax 61, Frosmoth 62, Cryogonal 62, Vanilluxe 63
-    - **Pokemaniac Yngve**: Shelgon 61, Arctibax 62, Dragalge 62, Goodra 63
+    - **Cool Trainer Dagny**: Arctibax 61, Frosmoth 62, Cryogonal 62, Vanilluxe 63
+    - **Poké Maniac Yngve**: Shelgon 61, Arctibax 62, Dragalge 62, Goodra 63
 
 **The Whalebone Road (712):**
 
@@ -2677,11 +2677,11 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Water Stone (8,29) · Mystic Water (40,29)
 - **Hidden items:** Big Pearl (Hidden BIGPEARL, 30,10)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Swimmer M Havard**: Barbaracle 64, Clawitzer 65, Golisopod 66, Swampert 67
-    - **Swimmer F Marit**: Veluza 64, Slowbro 65, Barbaracle 66, Golisopod 67
+    - **Swimmer Havard**: Barbaracle 64, Clawitzer 65, Golisopod 66, Swampert 67
+    - **Swimmer Marit**: Veluza 64, Slowbro 65, Barbaracle 66, Golisopod 67
     - **Fisherman Aegir**: Veluza 64, Slowking 65, Vaporeon 66, Dondozo 67
     - **Sailor Rolf**: Tatsugiri 64, Tentacruel 65, Feraligatr 66, Inteleon 67
-    - **Swimmer2 F Unn**: Palafin 64, Tatsugiri 65, Clawitzer 66, Dracovish 67
+    - **Swimmer Unn**: Palafin 64, Tatsugiri 65, Clawitzer 66, Dracovish 67
 
 **The Thane's Sled-Road (720):**
 
@@ -2690,7 +2690,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Fisherman Hrolf**: Samurott 62, Blastoise 63, Walrein 64, Lapras 65
     - **Sailor Ulfar**: Arctibax 62, Dewgong 63, Weavile 64, Cloyster 65
-    - **Cooltrainer M Eskil**: Dewgong 62, Frosmoth 63, Alolan Sandslash 63, Beartic 64, Cetitan 65
+    - **Cool Trainer Eskil**: Dewgong 62, Frosmoth 63, Alolan Sandslash 63, Beartic 64, Cetitan 65
     - **Scientist Thora**: Stunfisk 62, Toxtricity 63, Arctozolt 64, Cetitan 65
     - **Isenmar Soldier Harpooner**: Drednaw 61, Huntail 62, Simipour 63, Lapras 64
     - **Isenmar Soldier Harpooner**: Arctovish 61, Arctozolt 62, Cetitan 63, Empoleon 64
@@ -2701,8 +2701,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Nugget (Hidden NUGGET, 50,34)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Hiker Hallvard**: Froslass 62, Avalugg 63, Glaceon 64, Mamoswine 65
-    - **Blackbelt Egil**: Glalie 62, Cryogonal 63, Chesnaught 64, Quaquaval 65
-    - **Ruinmaniac Njal**: Pupitar 62, Froslass 63, Glimmora 64, Rhyperior 65
+    - **Black Belt Egil**: Glalie 62, Cryogonal 63, Chesnaught 64, Quaquaval 65
+    - **Ruin Maniac Njal**: Pupitar 62, Froslass 63, Glimmora 64, Rhyperior 65
 
 **Anchorhold (730):**
 
@@ -2777,10 +2777,10 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Gym Trainers:**
 - **Hiker Torkel**: Vanillish 60, Glalie 61, Relicanth 62, Aurorus 63 *(map 310)*
-- **Cooltrainer F Annika**: Skrelp 60, Bruxish 61, Tentacruel 62, Starmie 63 *(map 311)*
-- **Swimmer M Rurik**: Barraskewda 60, Golduck 61, Wailord 62, Starmie 63 *(map 311)*
-- **Cooltrainer F Saga**: Froslass 60, Mr. Rime 61, Aurorus 62, Glaceon 63 *(map 312)*
-- **Cooltrainer M Jokull**: Jynx 60, Steelix 61, Mr. Rime 62, Mamoswine 63 *(map 312)*
+- **Cool Trainer Annika**: Skrelp 60, Bruxish 61, Tentacruel 62, Starmie 63 *(map 311)*
+- **Swimmer Rurik**: Barraskewda 60, Golduck 61, Wailord 62, Starmie 63 *(map 311)*
+- **Cool Trainer Saga**: Froslass 60, Mr. Rime 61, Aurorus 62, Glaceon 63 *(map 312)*
+- **Cool Trainer Jokull**: Jynx 60, Steelix 61, Mr. Rime 62, Mamoswine 63 *(map 312)*
 - **Badge / Seal:** **Rime Seal (Badge 10)**. **TM13 Ice Beam.**
 - **Level cap after:** **68**.
 - **Field moves & tools unlocked:** **Rock Climb (TM100)** (usable immediately with 10 badges!) and **Super Rod**.
@@ -2829,7 +2829,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Engineer Halden**: Klang 62, Boltund 63, Jolteon 64, Magnezone 65
     - **Engineer Brace**: Copperajah 62, Scizor 63, Klinklang 64, Aggron 65
-    - **Birdkeeper Swift**: Rufflet 62, Staraptor 63, Gliscor 64, Yanmega 65
+    - **Bird Keeper Swift**: Rufflet 62, Staraptor 63, Gliscor 64, Yanmega 65
 
 **Cloudstair - Lower (724):**
 
@@ -2837,22 +2837,22 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Star Piece (Hidden STARPIECE, 35,13)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Hiker Anselm**: Lycanroc 65, Hawlucha 66, Aerodactyl 66, Archeops 67
-    - **Blackbelt Baz**: Rufflet 65, Staraptor 66, Flamigo 66, Hawlucha 67
+    - **Black Belt Baz**: Rufflet 65, Staraptor 66, Flamigo 66, Hawlucha 67
 
 **Cloudstair - Inner (725):**
 
 - **Items:** Metal Coat (7,22) · Dusk Stone (40,22)
 - **Hidden items:** Hyper Potion (Hidden HYPERPOTION, 27,11)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Crushgirl Idony**: Carbink 65, Mienshao 66, Aggron 66, Noivern 67
-    - **Psychic M Sorley**: Swoobat 65, Xatu 66, Bronzong 66, Noivern 67
+    - **Crush Girl Idony**: Carbink 65, Mienshao 66, Aggron 66, Noivern 67
+    - **Psychic Sorley**: Swoobat 65, Xatu 66, Bronzong 66, Noivern 67
 
 **Cloudstair - Summit (726):**
 
 - **Items:** Max Elixir (37,29) · Air Balloon (10,25)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Birdkeeper Aquila**: Corviknight 66, Braviary 67, Mandibuzz 67, Aerodactyl 68
-    - **Cooltrainer F Vela**: Vullaby 66, Honchkrow 67, Noivern 67, Dragonite 68
+    - **Bird Keeper Aquila**: Corviknight 66, Braviary 67, Mandibuzz 67, Aerodactyl 68
+    - **Cool Trainer Vela**: Vullaby 66, Honchkrow 67, Noivern 67, Dragonite 68
 
 **Skyreach - Mast Ward (320):**
 
@@ -2870,15 +2870,15 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Magnet (3,20) · Thunder Stone (17,20)
 - **Hidden items:** Cell Battery (Hidden 744 CellBattery, 7,6)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Supernerd Nim**: Heliolisk 68, Bellibolt 69, Eelektross 70, Luxray 71
+    - **Super Nerd Nim**: Heliolisk 68, Bellibolt 69, Eelektross 70, Luxray 71
 
 **Stormwatch Spire 2F (745):**
 
 - **Items:** Electric Seed (5,21) · Metal Coat (27,21)
 - **Hidden items:** Max Ether (Hidden 745 MaxEther, 19,6)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Birdkeeper Skye**: Electrode 68, Kilowattrel 69, Eelektross 70, Magnezone 71
-    - **Cooltrainer M Galen**: Eelektrik 69, Galvantula 70, Dracozolt 70, Magnezone 71
+    - **Bird Keeper Skye**: Electrode 68, Kilowattrel 69, Eelektross 70, Magnezone 71
+    - **Cool Trainer Galen**: Eelektrik 69, Galvantula 70, Dracozolt 70, Magnezone 71
 
 **Stormwatch Spire Roof (746):**
 
@@ -2967,11 +2967,11 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Gym Trainers:**
 - **Gambler Rafe**: Rufflet 64, Vullaby 65, Swellow 66, Flamigo 67 *(map 330)*
-- **Birdkeeper Piers**: Mantine 64, Gliscor 65, Gyarados 66, Archeops 67 *(map 331)*
-- **Cooltrainer M Avery**: Pawniard 64, Klinklang 65, Probopass 66, Gyarados 67 *(map 331)*
-- **Birdkeeper Robin**: Bombirdier 64, Mantine 65, Sigilyph 66, Togekiss 67 *(map 332)*
-- **Cooltrainer M Wilbur**: Cramorant 64, Bombirdier 65, Duraludon 66, Archaludon 67 *(map 332)*
-- **Cooltrainer F Wrenna**: Unfezant 64, Kilowattrel 65, Drifblim 66, Crobat 67 *(map 332)*
+- **Bird Keeper Piers**: Mantine 64, Gliscor 65, Gyarados 66, Archeops 67 *(map 331)*
+- **Cool Trainer Avery**: Pawniard 64, Klinklang 65, Probopass 66, Gyarados 67 *(map 331)*
+- **Bird Keeper Robin**: Bombirdier 64, Mantine 65, Sigilyph 66, Togekiss 67 *(map 332)*
+- **Cool Trainer Wilbur**: Cramorant 64, Bombirdier 65, Duraludon 66, Archaludon 67 *(map 332)*
+- **Cool Trainer Wrenna**: Unfezant 64, Kilowattrel 65, Drifblim 66, Crobat 67 *(map 332)*
 - **Badge / Seal:** **Gale Seal (Badge 11)**. **TM51 Roost.**
 - **Level cap after:** **72**.
 - **Field move unlocked:** **Waterfall (HM05)** from Skyreach's sky-river guides, usable immediately with 11 badges!
@@ -3029,7 +3029,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Engineer Coyle**: Emolga 66, Alolan Raichu 67, Zebstrika 68, Ampharos 69
     - **Engineer Ferro**: Skarmory 66, Orthworm 67, Bisharp 68, Corviknight 69
-    - **Crushgirl Zia**: Emolga 66, Zebstrika 67, Drifblim 68, Lucario 69
+    - **Crush Girl Zia**: Emolga 66, Zebstrika 67, Drifblim 68, Lucario 69
     - **Scientist Emeric**: Rotom 66, Zebstrika 67, Ampharos 68, Electivire 69
 
 **The Wired Wood (741):**
@@ -3037,8 +3037,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Miracle Seed (14,60) · Hyper Potion (59,44)
 - **Hidden items:** Big Root (Hidden BIGROOT, 69,22)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Pokemonranger F Ivy**: Luxray 66, Meganium 67, Rillaboom 68, Hydrapple 69
-    - **Bugcatcher Jasper**: Boltund 66, Heracross 67, Pinsir 68, Luxray 69
+    - **Pokémon Ranger Ivy**: Luxray 66, Meganium 67, Rillaboom 68, Hydrapple 69
+    - **Bug Catcher Jasper**: Boltund 66, Heracross 67, Pinsir 68, Luxray 69
     - **Picnicker Hattie**: Maushold 66, Heliolisk 67, Oinkologne 68, Stoutland 69
 
 **Verdigris (750):**
@@ -3054,14 +3054,14 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
     - **Tamer Hugh**: Rapidash 66, Cyclizar 67, Flareon 68, Typhlosion 68, Slaking 69
     - **Gambler Jeb**: Porygon2 66, Obstagoon 67, Wyrdeer 68, Snorlax 69
     - **Lady Arabella**: Larvesta 66, Carbink 67, Sylveon 68, Togekiss 69
-    - **Pokemonbreeder Merrin**: Farigiraf 66, Porygon-Z 67, Paldean (Combat Breed) Tauros 67, Blissey 68, Snorlax 69
+    - **Pokémon Breeder Merrin**: Farigiraf 66, Porygon-Z 67, Paldean (Combat Breed) Tauros 67, Blissey 68, Snorlax 69
 
 **The Looking-Glass Wood (752):**
 
 - **Items:** Fairy Gem (11,16) · Dawn Stone (73,13) · Light Clay (42,10)
 - **Hidden items:** Star Piece (Hidden 752 StarPiece, 57,41)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Psychic F Alys**: Gallade 66, Espeon 67, Exeggutor 68, Delphox 69
+    - **Psychic Alys**: Gallade 66, Espeon 67, Exeggutor 68, Delphox 69
     - **Twins Dee & Dum** (double): Hatterene 68, Delphox 69
     - **Gentleman Hatta**: Malamar 66, Oranguru 67, Alakazam 68, Espeon 69
 
@@ -3076,7 +3076,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Mirror Herb (Hidden MIRRORHERB, 45,13)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Fisherman Lowell**: Ludicolo 66, Espathra 67, Gallade 68, Greninja 69
-    - **Swimmer F Ondine**: Comfey 66, Gardevoir 67, Primarina 68, Florges 69
+    - **Swimmer Ondine**: Comfey 66, Gardevoir 67, Primarina 68, Florges 69
     - **Painter Odilon**: Espathra 66, Golduck 67, Gardevoir 68, Florges 69
 
 **Antumbra Threshold (743):**
@@ -3084,7 +3084,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Dusk Stone (10,14) · Twisted Spoon (52,11)
 - **Hidden items:** Star Piece (Hidden 743 StarPiece, 24,11)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Psychic M Thaddeus**: Meowstic 68, Gothitelle 69, Reuniclus 70, Hatterene 71
+    - **Psychic Thaddeus**: Meowstic 68, Gothitelle 69, Reuniclus 70, Hatterene 71
     - **Channeler Drusilla**: Banette 68, Mabosstiff 69, Dusknoir 70, Gholdengo 71
 
 **Widdershins Walk (755):**
@@ -3094,7 +3094,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Channeler Umbra**: Aegislash 66, Dhelmise 67, Chandelure 68, Dusknoir 69
     - **Burglar Gloam**: Houndoom 66, Zoroark 67, Chandelure 68, Umbreon 69
-    - **Cooltrainer F Lucasta**: Zweilous 66, Zoroark 67, Incineroar 68, Tyranitar 69
+    - **Cool Trainer Lucasta**: Zweilous 66, Zoroark 67, Incineroar 68, Tyranitar 69
 
 **Lucent - Athenaeum Quarter (340):**
 
@@ -3106,14 +3106,14 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Spell Tag (5,22) · Twisted Spoon (29,22) · Exp. Candy L (25,12)
 - **Hidden items:** Star Piece (13,10)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Supernerd Lorimer**: Drakloak 68, Indeedee 69, Aegislash 70, Claydol 71
+    - **Super Nerd Lorimer**: Drakloak 68, Indeedee 69, Aegislash 70, Claydol 71
 
 **The Shattered Sky (748):**
 
 - **Items:** Comet Shard (58,31) · Dusk Stone (12,17) · Star Piece (41,43)
 - **Hidden items:** Psychic Seed (Hidden 748 PsychicSeed, 53,11)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Psychic F Astra**: Beheeyem 68, Sigilyph 69, Bronzong 70, Metagross 71
+    - **Psychic Astra**: Beheeyem 68, Sigilyph 69, Bronzong 70, Metagross 71
 
 ### Key battles
 
@@ -3185,11 +3185,11 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
   - *Mastery — Quiet Room (356, 5 readers, 2 lie):* **Door 4** for **Magical Seed ×2**, **Twisted Spoon** and Ilsa's unsent letter to Valen.
 
 - **Gym Trainers:**
-- **Supernerd Bede**: Bruxish 68, Beheeyem 69, Armarouge 70, Exeggutor 71 *(map 350)*
-- **Psychic M Caspian**: Musharna 68, Gothitelle 69, Reuniclus 70, Slowking 71 *(map 351)*
-- **Psychic F Cassia**: Hypno 68, Slowbro 69, Grimmsnarl 70, Farigiraf 71 *(map 351)*
-- **Psychic M Leander**: Indeedee 68, Claydol 69, Mandibuzz 70, Umbreon 71 *(map 352)*
-- **Psychic F Orla**: Hypno 68, Musharna 69, Polteageist 70, Cursola 71 *(map 352)*
+- **Super Nerd Bede**: Bruxish 68, Beheeyem 69, Armarouge 70, Exeggutor 71 *(map 350)*
+- **Psychic Caspian**: Musharna 68, Gothitelle 69, Reuniclus 70, Slowking 71 *(map 351)*
+- **Psychic Cassia**: Hypno 68, Slowbro 69, Grimmsnarl 70, Farigiraf 71 *(map 351)*
+- **Psychic Leander**: Indeedee 68, Claydol 69, Mandibuzz 70, Umbreon 71 *(map 352)*
+- **Psychic Orla**: Hypno 68, Musharna 69, Polteageist 70, Cursola 71 *(map 352)*
 - **Channeler Morgane**: Drakloak 68, Mimikyu 69, Golurk 70, Skeledirge 71 *(map 353)*
 - **Badge / Seal:** **Lucid Seal (Badge 12)**. **TM29 Psychic.**
 - **Level cap after:** **76**.
@@ -3320,7 +3320,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Soft Sand (9,41) · Max Potion (46,43)
 - **Hidden items:** Flame Orb (Hidden FLAMEORB, 39,12)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Supernerd Lorimer**: Drakloak 68, Indeedee 69, Aegislash 70, Claydol 71
+    - **Super Nerd Lorimer**: Drakloak 68, Indeedee 69, Aegislash 70, Claydol 71
     - **Engineer Halden**: Klang 62, Boltund 63, Jolteon 64, Magnezone 65
 
 **Stonesleep (788):**
@@ -3335,7 +3335,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Reflection ???**: Ditto 79, Ditto 79, Ditto 79
     - **Channeler Morag**: Gourgeist 74, Trevenant 75, Cursola 76, Mismagius 77
-    - **Blackbelt Ansel**: Sneasler 75, Medicham 76, Hitmontop 77, Lucario 78
+    - **Black Belt Ansel**: Sneasler 75, Medicham 76, Hitmontop 77, Lucario 78
     - **Rocker Cassidy**: Malamar 75, Skuntank 76, Houndoom 77, Toxtricity 78
 
 **The Dry Tide (810):**
@@ -3433,7 +3433,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Lady Jacinth**: Mawile 71, Minior 72, Gigalith 73 *(map 371)*
 - **Hiker Clem**: Lycanroc 70, Crustle 71, Rhyperior 72 *(map 372)*
 - **Engineer Ness**: Coalossal 72, Stonjourner 73, Excadrill 74 *(map 372)*
-- **Ruinmaniac Petra**: Omastar 72, Cradily 73, Armaldo 74, Archeops 75 *(map 372)*
+- **Ruin Maniac Petra**: Omastar 72, Cradily 73, Armaldo 74, Archeops 75 *(map 372)*
 - **Badge / Seal:** **Seam Seal (Badge 13)**. **TM76 Stealth Rock.**
 - **Level cap after:** **80**.
 
@@ -3484,8 +3484,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Hard Stone (Hidden HARDSTONE, 69,13)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Hiker Gunnar**: Hisuian Avalugg 73, Lycanroc 74, Steelix 75, Garganacl 76
-    - **Cooltrainer F Rosalind**: Skarmory 74, Mamoswine 75, Kingdra 76, Lucario 77
-    - **Cooltrainer M Brask**: Turtonator 75, Flygon 76, Salamence 77
+    - **Cool Trainer Rosalind**: Skarmory 74, Mamoswine 75, Kingdra 76, Lucario 77
+    - **Cool Trainer Brask**: Turtonator 75, Flygon 76, Salamence 77
 
 **Downflame Road (790):**
 
@@ -3493,7 +3493,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Dusk Stone (Hidden DUSKSTONE, 32,49)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Gentleman Ashby**: Galarian Slowking 75, Mr. Rime 76, Aegislash 77, Polteageist 78
-    - **Psychic F Seren**: Musharna 75, Indeedee 76, Bronzong 77, Gardevoir 78
+    - **Psychic Seren**: Musharna 75, Indeedee 76, Bronzong 77, Gardevoir 78
 
 **Gravenmoor (380):**
 
@@ -3681,7 +3681,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Nugget (51,18)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Gentleman Cardew**: Alolan Persian 79, Klinklang 80, Bronzong 81, Aegislash 82
-    - **Cooltrainer F Delphine**: Hisuian Goodra 79, Metagross 80, Gyarados 81, Volcarona 82
+    - **Cool Trainer Delphine**: Hisuian Goodra 79, Metagross 80, Gyarados 81, Volcarona 82
 
 **Strade Works - Foundry Floor (403):**
 
@@ -3765,10 +3765,10 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Gym Trainers:**
 - **Engineer Brace**: Copperajah 62, Scizor 63, Klinklang 64, Aggron 65 *(map 411)*
-- **Supernerd Garrod**: Metang 54, Doublade 55, Klefki 56, Revavroom 57 *(map 411)*
+- **Super Nerd Garrod**: Metang 54, Doublade 55, Klefki 56, Revavroom 57 *(map 411)*
 - **Scientist Thora**: Stunfisk 62, Toxtricity 63, Arctozolt 64, Cetitan 65 *(map 412)*
-- **Supernerd Nim**: Heliolisk 68, Bellibolt 69, Eelektross 70, Luxray 71 *(map 412)*
-- **Cooltrainer M Galen**: Eelektrik 69, Galvantula 70, Dracozolt 70, Magnezone 71 *(map 412)*
+- **Super Nerd Nim**: Heliolisk 68, Bellibolt 69, Eelektross 70, Luxray 71 *(map 412)*
+- **Cool Trainer Galen**: Eelektrik 69, Galvantula 70, Dracozolt 70, Magnezone 71 *(map 412)*
 - **Mandate Officer Mallory**: Arcanine 83, Corviknight 84 *(map 412)*
 - **Badge / Seal:** **Gear Seal (Badge 15)**. **TM91 Flash Cannon.**
 - **Level cap after:** **86**.
@@ -3828,17 +3828,17 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 - **Items:** Magnet (17,10) · Max Revive (59,45)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Birdkeeper Skye**: Electrode 68, Kilowattrel 69, Eelektross 70, Magnezone 71
-    - **Psychic F Astra**: Beheeyem 68, Sigilyph 69, Bronzong 70, Metagross 71
+    - **Bird Keeper Skye**: Electrode 68, Kilowattrel 69, Eelektross 70, Magnezone 71
+    - **Psychic Astra**: Beheeyem 68, Sigilyph 69, Bronzong 70, Metagross 71
 
 **The Hanging Stair (820):**
 
 - **Items:** Metal Coat (59,24) · Full Restore (13,59)
 - **Hidden items:** Star Piece (Hidden 820 StarPiece, 52,62)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Blackbelt Baz**: Rufflet 65, Staraptor 66, Flamigo 66, Hawlucha 67
-    - **Crushgirl Zia**: Emolga 66, Zebstrika 67, Drifblim 68, Lucario 69
-    - **Pokemonranger F Ivy**: Luxray 66, Meganium 67, Rillaboom 68, Hydrapple 69
+    - **Black Belt Baz**: Rufflet 65, Staraptor 66, Flamigo 66, Hawlucha 67
+    - **Crush Girl Zia**: Emolga 66, Zebstrika 67, Drifblim 68, Lucario 69
+    - **Pokémon Ranger Ivy**: Luxray 66, Meganium 67, Rillaboom 68, Hydrapple 69
 
 **The Drownings (821):**
 
@@ -3846,7 +3846,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Mystic Water (Hidden 821 MysticWater, 49,53)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Fisherman Aegir**: Veluza 64, Slowking 65, Vaporeon 66, Dondozo 67
-    - **Swimmer F Ondine**: Comfey 66, Gardevoir 67, Primarina 68, Florges 69
+    - **Swimmer Ondine**: Comfey 66, Gardevoir 67, Primarina 68, Florges 69
     - **Sailor Rolf**: Tatsugiri 64, Tentacruel 65, Feraligatr 66, Inteleon 67
 
 **Under the Drownings (822):**
@@ -3854,8 +3854,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Relic Gold (32,9) · Big Pearl (55,42)
 - **Hidden items:** Water Stone (Hidden 822 WaterStone, 10,41)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Swimmer M Havard**: Barbaracle 64, Clawitzer 65, Golisopod 66, Swampert 67
-    - **Swimmer F Marit**: Veluza 64, Slowbro 65, Barbaracle 66, Golisopod 67
+    - **Swimmer Havard**: Barbaracle 64, Clawitzer 65, Golisopod 66, Swampert 67
+    - **Swimmer Marit**: Veluza 64, Slowbro 65, Barbaracle 66, Golisopod 67
 
 **Underveil - Lantern Tiers (420):**
 
@@ -4017,7 +4017,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Gambler Jeb**: Porygon2 66, Obstagoon 67, Wyrdeer 68, Snorlax 69 *(map 431)*
 - **Rocker Bragi**: Eiscue 58, Komala 59, Drampa 60, Cloyster 61 *(map 432)*
 - **Lady Rosamund**: Ribombee 54, Galarian Ponyta 54, Klefki 55, Whimsicott 56, Tinkaton 57 *(map 432)*
-- **Cooltrainer F Lucasta**: Zweilous 66, Zoroark 67, Incineroar 68, Tyranitar 69 *(map 432)*
+- **Cool Trainer Lucasta**: Zweilous 66, Zoroark 67, Incineroar 68, Tyranitar 69 *(map 432)*
 - **Badge / Seal:** **Umbra Seal (Badge 16)**. **TM79 Dark Pulse.**
 - **Level cap after:** **88**.
 - **Drowned Aurelia Dive Puzzle (`824–826`, 30-step breath; sunken bells refill air):**
@@ -4105,7 +4105,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Luminous Moss (60,16)
 - **Hidden items:** Honey (Hidden 850 Honey, 12,48)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Bugcatcher Jasper**: Boltund 66, Heracross 67, Pinsir 68, Luxray 69
+    - **Bug Catcher Jasper**: Boltund 66, Heracross 67, Pinsir 68, Luxray 69
     - **Picnicker Hattie**: Maushold 66, Heliolisk 67, Oinkologne 68, Stoutland 69
 
 **The Gloamwood Verge (841):**
@@ -4300,7 +4300,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Shiny Stone (Hidden Shiny Stone, 24,33) · Magical Seed (Hidden Magical Seed, 97,18)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Thornguard Captain Rowe**: Tsareena 86, Trevenant 86, Rillaboom 87
-    - **Cooltrainer F Isolde**: Kingambit 88, Volcarona 88, Hydreigon 88
+    - **Cool Trainer Isolde**: Kingambit 88, Volcarona 88, Hydreigon 88
     - **Isenmar Soldier**: Pelipper 88, Ludicolo 88
 
 **The Thornwar Marches (861):**
@@ -4343,7 +4343,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Dragon Fang (31,10) · Full Restore (37,29)
 - **Hidden items:** Steelixite (Hidden Steelixite (Shed Iron-Snake Skin, 13,10) · Max Revive (Hidden Max Revive, 27,22)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Coolcouple Hjal & Ama** (double): Altaria 89, Baxcalibur 89, Dragapult 89, Salamence 89
+    - **Cool Couple Hjal & Ama** (double): Altaria 89, Baxcalibur 89, Dragapult 89, Salamence 89
     - **Ashkaar Soldier**: Charizard 88, Haxorus 89
 
 **Wyrmscar Depths (865):**
@@ -4437,7 +4437,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Items:** Choice Band (5,8) · Max Revive (39,12) · Full Restore (7,30)
 - **Hidden items:** Big Nugget (Hidden Big Nugget, 38,30) · PP Up (Hidden PP Up, 12,9)
 - **Trainers** (Standard; Hard +1, Casual −1):
-    - **Cooltrainer F Isolde**: Kingambit 88, Volcarona 88, Hydreigon 88
+    - **Cool Trainer Isolde**: Kingambit 88, Volcarona 88, Hydreigon 88
     - **Wyrm Rider Tova**: Flygon 93, Garchomp 94
     - **Foreman Dunmore**: Revavroom 92, Copperajah 93
     - **Wardguard Aldous**: Falinks 94, Gallade 95
@@ -4457,7 +4457,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 - **Hidden items:** Sacred Ash (Hidden Sacred Ash, 29,10)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Lamp-Runner Tansy**: Ampharos 93, Glimmora 94
-    - **Coolcouple Hjal & Ama** (double): Altaria 89, Baxcalibur 89, Dragapult 89, Salamence 89
+    - **Cool Couple Hjal & Ama** (double): Altaria 89, Baxcalibur 89, Dragapult 89, Salamence 89
 
 **The Glassfall Scar (888):**
 
@@ -4517,12 +4517,12 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
   - *Mastery — Weighing of the Heir (475):* push 3-pile onto the great pan and stand on it yourself (reads 5) with all three chained statues facing the pan in one low tide (**Elemental Seed ×2**, **Dragon Fang**).
 
 - **Gym Trainers:**
-- **Cooltrainer F Isolde**: Kingambit 88, Volcarona 88, Hydreigon 88 *(map 471)*
+- **Cool Trainer Isolde**: Kingambit 88, Volcarona 88, Hydreigon 88 *(map 471)*
 - **Ember-Rider Vharn**: Cyclizar 89, Centiskorch 89, Tyranitar 90 *(map 471)*
 - **Ember-Rider Ashild**: Dracozolt 89, Ceruledge 89, Hisuian Arcanine 90 *(map 472)*
 - **Ember-Rider Kessa**: Rapidash 89, Altaria 89, Goodra 90 *(map 472)*
 - **Ashkaar Soldier**: Charizard 88, Haxorus 89 *(map 473)*
-- **Coolcouple Hjal & Ama** (double): Altaria 89, Baxcalibur 89, Dragapult 89, Salamence 89 *(map 473)*
+- **Cool Couple Hjal & Ama** (double): Altaria 89, Baxcalibur 89, Dragapult 89, Salamence 89 *(map 473)*
 - **Badge / Seal:** **Drake Seal (Badge 18)**. **TM59 Dragon Pulse.**
 - **Level cap after:** **95** (Festival of Champions cap!).
 
@@ -4775,20 +4775,21 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 **Power Tuning & Rules:** **ALL of Kestrel's Present Pokémon are Level 100** against your **Act V Pre-Festival / Festival Level Cap of 90–95**, **FORCED SET MODE** across the entire gauntlet (your Switch/Set option is automatically restored afterward), fought on the bespoke high-stakes **`Eclipse Finalis` (`:ECLIPSE_FINALIS`)** field — inspired by Rejuvenation V14's Deux Finalis: **+1 Crit Stage** on slicing/blade moves, **×1.3× Dark / Ghost / Steel / Fighting / Psychic** attacks, **Knockout Surge (+1 Atk & Sp. Atk on every KO)**, **Mega-Resonance (+1 highest attacking stat on Mega Evolution)**, **+25% Focus Energy / Stance Change crit synergy**, and **1/8 HP eclipse-blade recovery on `King's Shield`** (tactical counterplay: **Rain** / **Elemental Seed** / **Terrain** suppresses the eclipse pressure!).
 
-**How the 3-Phase Act V Gauntlet Plays (Zero Return to Overworld!):**
+**How the 3-Phase Act V Gauntlet Plays:**
 
 - **Phase 1 — 5-Stage Seamless Present Doubles (ALL Lv 100) ↔ Past K1 3v3 Flashback (`:ECLIPSE_FINALIS` ↔ `:MEADOW`):**
-  - **Stage 1A (Present Doubles, `:ECLIPSE_FINALIS`, 1 Rift Shield each w/ prism-shatter VFX):** Opens with Kestrel's real Poké Ball throw and full 9-beat sequence (*"Kestrel wants to settle the score once and for all!"* → Kestrel throws Poké Balls for **Absol Lv 100** `@Scope Lens` + **Scizor Lv 100** `@Occa Berry` → player send-out → `:ECLIPSE_FINALIS` Field Effect → Entry Abilities → Kestrel opening line → **Resonance Guard** battle-start aura VFX raising his openers' **Defense & Sp. Def +1**).
+  - **Stage 1A (Present Doubles, `:ECLIPSE_FINALIS`, 6-Poké Ball preview lineup, 1 Rift Shield each w/ prism-shatter VFX):** Opens with Kestrel's real Poké Ball throw and full 9-beat sequence (*"Kestrel wants to settle the score once and for all!"* → Kestrel throws Poké Balls for **Absol Lv 100** `@Scope Lens` + **Scizor Lv 100** `@Occa Berry` → player send-out → `:ECLIPSE_FINALIS` Field Effect → Entry Abilities → Kestrel opening line → **Resonance Guard** battle-start aura VFX raising his openers' **Defense & Sp. Def +1**). Zero post-KO chatter — snaps directly into Past 1B!
   - **Live Timeline Conversion #1 (`1A → 1B`, textless visual glass-shear — zero explanatory banner!) → Stage 1B (Past K1 Flashback — 3v3 Singles, `:MEADOW`, `canLose`):** **Pokémon 1, 3, and 5** from BOTH saved K1 parties face off against **Past Kestrel** (`0` post-stage chatter — snaps straight back to Present!).
   - **Live Timeline Conversion #2 (`1B → 1C`) → Stage 1C (Present Doubles, `:ECLIPSE_FINALIS`, 1 Rift Shield each; resumes Present HP/PP & active leads):** Kestrel **throws his Poké Balls** for **Salamence Lv 100** (`@Yache Berry`) + **Alakazam Lv 100** (`@Focus Sash`) — `0` post-stage chatter into Past 1D!
   - **Live Timeline Conversion #3 (`1C → 1D`) → Stage 1D (Past K1 Flashback — 3v3 Singles, `:MEADOW`, `canLose`):** **Pokémon 2, 4, and 6** from BOTH saved K1 parties against **Past Kestrel** (`0` post-stage chatter — snaps straight back to Present!).
   - **Live Timeline Conversion #4 (`1D → 1E`) → Stage 1E (Present Doubles, `:ECLIPSE_FINALIS`, 1 Rift Shield each):** Kestrel **throws his Poké Balls** for **Mawile Lv 100** (`@Fairium Z`) + **Ace Mega Gallade Lv 100** (`@Galladite`).
 
-- **3-Act Damien/Nym-Style Intermission → Retriggered B2W2 Battle VS Cut-In (`0` black cuts, `0` narration):**
-  1. **Advanced Animation #1 (`kestrel_overdrive_anim_1`):** Live `:ECLIPSE_FINALIS` overload — floor lightning, crimson-gold fissures, and a 3D orbital vortex of all six prismatic Mega Orbs.
-  2. **Pic Text Full-Screen Shatter CG (`kestrel_gauntlet_shatter`):** Dialogue plays directly over full-screen CG art (ZERO portrait, ZERO black cut) while the 6 Orbs ignite in beam formation and shatter Voss's iron gauntlet.
-  3. **Advanced Animation #2 (`kestrel_overdrive_anim_2`):** Iron shards scatter across the arena as bare-wristed Kestrel awakens beneath a rotating **6-Point Mega-Resonance Hexagram** and colossal Eclipse Beam (**your party receives a FULL HEAL**).
-  4. **REAL Retriggered B2W2 Battle VS Cut-In (`:RIVAL_KESTREL_OVERDRIVE`, `UNBOUND BLADE` / `Kestrel`):** Full twin-lightning crimson VS Cut-In with intense battle-damaged Overdrive artwork (`KESTREL_OVERDRIVE.png`), igniting Kestrel's custom battle theme **`Battle - Kestrel Last Stand.ogg`**!
+- **First-Fight End → Overworld Dialogue → 3-Act Damien/Nym-Style Intermission → Retriggered B2W2 Battle VS Cut-In (`0` narration):**
+  1. **Clean Return to Overworld (`Map 485` Crypts / `Map 482` Gate) + Spoken Dialogue:** After Stage 1E falls, the `2-3-2-3-2` battle ends cleanly back to the map where Kestrel speaks face-to-face (Desolation portraits) as Voss's iron gauntlet burns red-hot around his wrist.
+  2. **Advanced Animation #1 (`kestrel_overdrive_anim_1`):** Crossfades straight out of Map 485 into `:ECLIPSE_FINALIS` overload — floor lightning, crimson-gold fissures, and a 3D orbital vortex of all six prismatic Mega Orbs.
+  3. **Pic Text Full-Screen Shatter CG (`kestrel_gauntlet_shatter`):** Dialogue plays directly over full-screen CG art (ZERO portrait, ZERO black cut) while the 6 Orbs ignite in beam formation and shatter Voss's iron gauntlet.
+  4. **Advanced Animation #2 (`kestrel_overdrive_anim_2`):** Iron shards scatter across the arena as bare-wristed Kestrel awakens beneath a rotating **6-Point Mega-Resonance Hexagram** and colossal Eclipse Beam (**your party receives a FULL HEAL**).
+  5. **REAL Retriggered B2W2 Battle VS Cut-In (`:RIVAL_KESTREL_OVERDRIVE`, `UNBOUND BLADE` / `Kestrel`):** Full twin-lightning crimson VS Cut-In with intense battle-damaged Overdrive artwork (`KESTREL_OVERDRIVE.png`), igniting Kestrel's GlitchxCity/CatchDalgo/Zumi-style custom battle theme **`Battle - Kestrel Last Stand.ogg`** v2!
 
 - **Phase 2 — Unbound Blade Overdrive 6v6 SINGLES (`:ECLIPSE_FINALIS`, ALL Lv 100, Set Mode, `Battle - Kestrel Last Stand`):** Kestrel throws his real Poké Ball for each battler — every Pokémon emerges in base form and **immediately Mega Evolves LIVE + triggers a bespoke Stat Boost**, while holding its own **Z-Crystal**!
 
@@ -4801,9 +4802,9 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | **Mega Mawile** | 100 | Fairium Z | **Defense +1, Sp. Def +1** | No |
 | **Mega Gallade (Ace)** | 100 | Fightinium Z | **Atk/Def/SpD/Spe +1** | **Yes (1 Shield + Break Surge)** |
 
-- **Phase 3 — Tiempa-Rewind `"I Will NOT Lose!"` Twist → Strong Custom Boss Eclipse Sovereign Aegislash ("Morwen") (`:ECLIPSE_FINALIS`, Lv 100, ZERO Heal!):**
-  - The instant Phase 2 Mega Gallade falls, the live arena freezes to monochrome (`"Kestrel: ...No. I will NOT lose!"`) → a colossal golden-violet **Clockwork Eclipse Dial spins violently backward** (`kestrel_tiempa_rewind_anim`) → a Rift slash tears open and **Custom Eclipse Sovereign Aegislash ("Morwen")** descends beside Kestrel to **immediately continue the battle** against your exact surviving Pokémon!
-  - **Eclipse Sovereign Aegislash "Morwen" (Lv 100, `@Weakness Policy`, `Stance Change` with custom animated Eclipse Sovereign Shield/Blade sprites, `4 HP Bars / 3 FULL Rift Shields`):** `King's Shield`, `Shadow Claw` (guaranteed 100% crit via Stance Change Focus Energy + Eclipse Finalis blade bonus!), `Sacred Sword`, `Shadow Sneak`, with 3 escalating shield-break surges (`Bar 1: +1 Atk/Def/SpD`, `Bar 2: +2 Atk/+1 Spe`, `Bar 3: +1 Omni-Boost`). *(Tip: Normal/Ghost coverage like **Hisuian Zoroark** or Rain + Unaware walls cleanly check her 3-shield blade + Weakness Policy sweep!)*
+- **Phase 3 — Seamless Battle Continuation (`"Morwen Returns"` — NO literal clockwork time rewind!) → 2-Shield-Pip Aegislash Live Mid-Battle Mega Evolution (`:ECLIPSE_FINALIS`, Lv 100, ZERO Heal!):**
+  - The instant Phase 2 Mega Gallade falls, the full-color live arena **refuses to end** (`"Kestrel: ...No. Not like this."`) → **Standard Aegislash ("Morwen")** flies back to Kestrel's side on its own in a glowing golden trail (`kestrel_aegislash_return_anim`) and **immediately continues the battle** against your exact surviving Pokémon!
+  - **Aegislash → Mega Eclipse Sovereign Aegislash "Morwen" (Lv 100, `@Spooky Plate`, `Stance Change`, `2 Shield Pips / bars: 2`):** `King's Shield`, `Shadow Claw` (guaranteed 100% crit via Stance Change Focus Energy + Eclipse Finalis blade bonus!), `Sacred Sword`, `Shadow Sneak`. Starts Bar 1 as **Standard Aegislash** (zero entry stat-buff spam!) — the instant **Shield Bar #1 breaks**, Morwen **Mega Evolves LIVE (`:MEGAEVOLUTION2`)** into **Custom Eclipse Sovereign Aegislash** (`PF_AEGISLASH_ECLIPSE_SHIELD` / `PF_AEGISLASH_ECLIPSE_BLADE`) with one unified stat surge (`+1 Atk/Def/SpD/Spe`, ~2.5s total) for Final Bar 2! *(Tip: Normal/Ghost coverage like **Hisuian Zoroark** or Rain + Unaware walls cleanly check her Mega Blade phase!)*
 
 - **Rewards (Unique & Unmissable — Usable Throughout the Festival!):**
   - **LIFE ORB** — the **sole Life Orb obtainable in the entire game**, passed to you in the Crypts **before Festival Day 1** so you can wield it across R16, QF, SF, Grand Final Valen, and Ch21!
