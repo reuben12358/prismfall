@@ -585,3 +585,48 @@ Late fights (the Octave gauntlet, the war doubles and legendaries): §6 above. E
 - ~~Cut is badge 1 in Core's `FIELD_MOVE_BADGES`~~ **Resolved:** Core has `:CUT => 2` (after Tamsin's badge, SPINE Rev 14).
 - Flower Garden starting stage for Gym 9 comes from the puzzle; Juno's team is written for stage 1.
 - Nothing here has been played by a person.
+
+## 11. The trainers on the seven fields of 2026-12-09
+
+Seven fields were added on 2026-12-09 (Starlight Arena, Chess Board, Deep Earth, Back Alley, City, Glitch, Mirror
+Arena; FIELDS.md). Seventeen trainers are fought on them, and each team was rebuilt for its field. The teams are
+written in `tools/trainer_field_sets.py` (a table: trainer, Pokémon, the four moves, and a comment on what each is
+for); it edits `pbs/trainers.txt` in place and can be run again. Species and levels did not change, except for the
+two new trainers.
+
+| Field | Where | Trainer | What the team does with it |
+|---|---|---|---|
+| Chess Board | Grounds Ladder rung 11 (the rung's field was Grand Stage) | Wardguard Aldous | three gambits (×1.5): Falinks leads as the Pawn with First Impression; Gallade, his last, is the Queen (×1.5 on everything) with Shadow Sneak; on Hard, Escavalier is the King (King's Rock) with Smart Strike |
+| Starlight Arena | Cloudstair Summit at night | Bird Keeper Aquila | Mandibuzz and Aerodactyl bring Dark moves (the type is ×1.5 under the stars): Foul Play, Knock Off, Crunch |
+| | | Ace Trainer Vela | Vullaby, Honchkrow: Dark Pulse, Night Slash, Sucker Punch; Noivern heals 3/4 with Moonlight and fires Draco Meteor (×2) |
+| | Sovereign's Ascent Summit at night (by day it is still Mountain) | Riders Hjal & Ama, **second team (version 1)** | special: Altaria Moonblast (Fairy ×1.3), Draco Meteor on three of four |
+| Deep Earth | Wyrmscar Rift (the events asked for Cave) | Riders Hjal & Ama, version 0 | heavy moves: Dragon Rush, Body Slam, Icicle Crash, Body Press, Earthquake (Ground ×1.5; the Rift grounds every flier, theirs and yours) |
+| | | Ashkaar Soldier (version 2) | Earthquake, Rock Slide, Ancient Power; Charizard and Ninetales keep Blaze and Flash Fire (the field blocks sun) |
+| City | The Smokestack Parade | Engineer Maeve | Torkoal's Smog (never misses, badly poisons); physical Normal ×1.5: Body Slam, Rapid Spin; Steel ×1.3: Flash Cannon |
+| | | Scientist Ilkley | Electivire Facade (physical Normal ×1.5), Magnezone Flash Cannon (Steel ×1.3); Porygon2 Recycles its Sitrus Berry and gains a random stat. Tri Attack is special, so unboosted: see the note |
+| | | Director Penrose | Corviknight Iron Head, Houndoom Sludge Bomb, Mightyena Thief (turns it into the Back Alley, where her Dark moves are ×1.5) |
+| Back Alley | The Long Drop | Burglar Latch | Drapion Night Slash / Cross Poison / X-Scissor (all ×1.5), Tinkatuff Pickpocket + Thief, Varoom Smog |
+| | | Cue Ball Dregs | Poison Jab and X-Scissor (stingers and blades ×1.5), Crunch (physical Dark ×1.5), Bullet Punch (Steel ×1.3); Scraggy Beat Up |
+| | | Gambler Marlow | Absol Night Slash and Psycho Cut; Loudred's Hyper Voice is his gamble: it turns the alley into the City, where Body Slam and Stomp are ×1.5 |
+| Mirror Arena | Mirror Mere | Fisherman Lowell, **second team (version 1)** | beams (Bubble Beam, Ice Beam, Psybeam: ×2 into a target that raised its evasion, and they cannot miss it); Gallade Double Team (evasion is crit chance here) |
+| | | Swimmer Ondine, **second team (version 1)** | Dazzling Gleam (light, ×1.5, never misses), beams, Light Screen (lasts 8 turns and raises evasion) |
+| | | Painter Odilon | Espathra and Florges set Reflect and Light Screen (8 turns, +1 evasion) and fire Dazzling Gleam; Golduck Flash (comes back off every mirror), Ice Beam and Psybeam; Gardevoir Signal Beam |
+| Glitch | Meridian Black Site (**new trainers**; the map had no battle) | Researcher Halloway (Scientist) | Blissey, Porygon2, Alakazam: on this field a special attack uses the higher of Sp. Atk and Sp. Def, so Blissey's Flamethrower hits off 135; Alakazam's Fire Punch and Ice Punch are special moves |
+| | | Technician Fuse (Super Nerd) | Umbreon (Sp. Def 130 as its attack: Dark Pulse, Crunch and Psychic are all special), Rotom, Snorlax (Body Slam stays physical; Self-Destruct halves Defense) |
+
+Notes.
+- **Why second teams.** Lowell is also fought at the Sump Docks (Water Surface), Ondine in the Drownings, and the
+  Riders in both the Rift and on the Summit. One team cannot be built for two fields, so those three have a
+  version 1 (101 Hard, 201 Casual), and `mapgen/layouts/story_new_fields.py` points the right event at it.
+- **Explicit fields win over a map's default.** Four of Gemini's trainer events set a field of their own
+  (`rules: [setBattleRule("field", :CAVE)]` in the Rift, `:MOUNTAIN` on the Summit). The same layer rewrites those:
+  Deep Earth in the Rift; on the Summit the rule asks the clock (Starlight at night, Mountain by day).
+- **Ilkley is the weakest fit.** The City boosts *physical* Normal moves and his team is special. Facade and Flash
+  Cannon are his field moves; Tri Attack is not boosted. Left so on purpose: an Electric specialist in a factory
+  street, with one trick (Recycle) the field gives him.
+- **Zara's Moon Market rematch** stays on New Moon (her lines name it), though the Lowlight around it is Back Alley.
+- **Checked by** `tools/harness/run_field_trainers.rb` (183 checks: every team on Standard, Hard and Casual carries
+  moves its field uses, nothing on it is switched off by the field, a battle on the field runs without an engine
+  error, the AI picks field moves, and the built maps ask for the right field and version). The battles there are
+  against a sparring team six levels under the ace: they show what the AI chooses, not how hard the fight is.
+  **No win rates were measured for these trainers**, and nothing here has been played by a person.

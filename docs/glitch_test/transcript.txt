@@ -1,0 +1,765 @@
+
+Glitch: what the moves are read as
+==================================
+
+--- Battle start ---
+  field: GLITCH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLITCH
+  LATTICE//: reading the room... r3ading... re4d1ng.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+No field: what the moves are
+============================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+GLITCH: Alakazam's Shadow Ball into a wall
+==========================================
+
+--- Battle start ---
+  field: GLITCH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Blastoise!
+    >> sent out (foe): Blastoise Lv.5 [TORRENT]
+  Go! Alakazam!
+    >> sent out (player): Alakazam Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLITCH
+  LATTICE//: reading the room... r3ading... re4d1ng.
+
+--- Turn 1 ---
+  [Alakazam 60000/60000 | Blastoise 60000/60000]
+  Alakazam used Shadow Ball!
+    HP Blastoise (foe): 60000 -> 59467 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Alakazam 60000/60000 | Blastoise 59467/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+NONE: Alakazam's Shadow Ball into a wall
+========================================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Blastoise!
+    >> sent out (foe): Blastoise Lv.5 [TORRENT]
+  Go! Alakazam!
+    >> sent out (player): Alakazam Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Alakazam 60000/60000 | Blastoise 60000/60000]
+  Alakazam used Shadow Ball!
+    HP Blastoise (foe): 60000 -> 58874 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Alakazam 60000/60000 | Blastoise 58874/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+GLITCH: Blissey's Flamethrower into an Alakazam wall
+====================================================
+
+--- Battle start ---
+  field: GLITCH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Alakazam!
+    >> sent out (foe): Alakazam Lv.5 [SYNCHRONIZE]
+  Go! Blissey!
+    >> sent out (player): Blissey Lv.100 [NATURALCURE]
+## FIELD CHANGE: NONE -> GLITCH
+  LATTICE//: reading the room... r3ading... re4d1ng.
+
+--- Turn 1 ---
+  [Blissey 60000/60000 | Alakazam 60000/60000]
+  Blissey used Flamethrower!
+    HP Alakazam (foe): 60000 -> 58923 / 60000
+  The opposing Alakazam used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Blissey 60000/60000 | Alakazam 58923/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+NONE: Blissey's Flamethrower into an Alakazam wall
+==================================================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Alakazam!
+    >> sent out (foe): Alakazam Lv.5 [SYNCHRONIZE]
+  Go! Blissey!
+    >> sent out (player): Blissey Lv.100 [NATURALCURE]
+
+--- Turn 1 ---
+  [Blissey 60000/60000 | Alakazam 60000/60000]
+  Blissey used Flamethrower!
+    HP Alakazam (foe): 60000 -> 59182 / 60000
+  The opposing Alakazam used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Blissey 60000/60000 | Alakazam 59182/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Glitch: DRAGONPULSE into DRATINI
+================================
+
+--- Battle start ---
+  field: GLITCH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Dratini!
+    >> sent out (foe): Dratini Lv.5 [SHEDSKIN]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLITCH
+  LATTICE//: reading the room... r3ading... re4d1ng.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Dratini 60000/60000]
+  Mew used Dragon Pulse!
+    HP Dratini (foe): 60000 -> 58574 / 60000
+  The opposing Dratini used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Dratini 58574/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+No field: DRAGONPULSE into DRATINI
+==================================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Dratini!
+    >> sent out (foe): Dratini Lv.5 [SHEDSKIN]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Dratini 60000/60000]
+  Mew used Dragon Pulse!
+    HP Dratini (foe): 60000 -> 57149 / 60000
+  It's super effective!
+  The opposing Dratini used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Dratini 57149/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Glitch: XSCISSOR into GRIMER
+============================
+
+--- Battle start ---
+  field: GLITCH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Grimer!
+    >> sent out (foe): Grimer Lv.5 [STENCH]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLITCH
+  LATTICE//: reading the room... r3ading... re4d1ng.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Grimer 60000/60000]
+  Mew used X-Scissor!
+    HP Grimer (foe): 60000 -> 57316 / 60000
+  It's super effective!
+  The opposing Grimer used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Grimer 57316/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+No field: XSCISSOR into GRIMER
+==============================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Grimer!
+    >> sent out (foe): Grimer Lv.5 [STENCH]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Grimer 60000/60000]
+  Mew used X-Scissor!
+    HP Grimer (foe): 60000 -> 59329 / 60000
+  It's not very effective...
+  The opposing Grimer used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Grimer 59329/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Glitch: SLUDGEBOMB into SCYTHER
+===============================
+
+--- Battle start ---
+  field: GLITCH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Scyther!
+    >> sent out (foe): Scyther Lv.5 [SWARM]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLITCH
+  LATTICE//: reading the room... r3ading... re4d1ng.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Scyther 60000/60000]
+  Mew used Sludge Bomb!
+    HP Scyther (foe): 60000 -> 57627 / 60000
+  It's super effective!
+  The opposing Scyther used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Scyther 57627/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+No field: SLUDGEBOMB into SCYTHER
+=================================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Scyther!
+    >> sent out (foe): Scyther Lv.5 [SWARM]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Scyther 60000/60000]
+  Mew used Sludge Bomb!
+    HP Scyther (foe): 60000 -> 58813 / 60000
+  The opposing Scyther used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Scyther 58813/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Glitch: ICEBEAM into PONYTA
+===========================
+
+--- Battle start ---
+  field: GLITCH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Ponyta!
+    >> sent out (foe): Ponyta Lv.5 [RUNAWAY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLITCH
+  LATTICE//: reading the room... r3ading... re4d1ng.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Ponyta 60000/60000]
+  Mew used Ice Beam!
+    HP Ponyta (foe): 60000 -> 58722 / 60000
+  The opposing Ponyta used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Ponyta 58722/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+No field: ICEBEAM into PONYTA
+=============================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Ponyta!
+    >> sent out (foe): Ponyta Lv.5 [RUNAWAY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Ponyta 60000/60000]
+  Mew used Ice Beam!
+    HP Ponyta (foe): 60000 -> 59361 / 60000
+  It's not very effective...
+  The opposing Ponyta used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Ponyta 59361/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Glitch: SHADOWBALL into ABRA
+============================
+
+--- Battle start ---
+  field: GLITCH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Abra!
+    >> sent out (foe): Abra Lv.5 [SYNCHRONIZE]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLITCH
+  LATTICE//: reading the room... r3ading... re4d1ng.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Abra 60000/60000]
+  Mew used Shadow Ball!
+  It doesn't affect the opposing Abra...
+  The opposing Abra used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Abra 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+No field: SHADOWBALL into ABRA
+==============================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Abra!
+    >> sent out (foe): Abra Lv.5 [SYNCHRONIZE]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Abra 60000/60000]
+  Mew used Shadow Ball!
+    HP Abra (foe): 60000 -> 57539 / 60000
+  It's super effective!
+  The opposing Abra used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Abra 57539/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Glitch: MOONBLAST into DRATINI
+==============================
+
+--- Battle start ---
+  field: GLITCH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Dratini!
+    >> sent out (foe): Dratini Lv.5 [SHEDSKIN]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLITCH
+  LATTICE//: reading the room... r3ading... re4d1ng.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Dratini 60000/60000]
+  Mew used Moonblast!
+  LATTICE//: type not found. Reading as ???.
+    HP Dratini (foe): 60000 -> 58406 / 60000
+  The opposing Dratini used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Dratini 58406/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+No field: MOONBLAST into DRATINI
+================================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Dratini!
+    >> sent out (foe): Dratini Lv.5 [SHEDSKIN]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Dratini 60000/60000]
+  Mew used Moonblast!
+    HP Dratini (foe): 60000 -> 56812 / 60000
+  It's super effective!
+  The opposing Dratini used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Dratini 56812/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Glitch: PSYCHIC into BLASTOISE
+==============================
+
+--- Battle start ---
+  field: GLITCH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Blastoise!
+    >> sent out (foe): Blastoise Lv.5 [TORRENT]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLITCH
+  LATTICE//: reading the room... r3ading... re4d1ng.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Blastoise 60000/60000]
+  Mew used Psychic!
+  LATTICE//: PSYCHIC out of range. Proceeding.
+    HP Blastoise (foe): 60000 -> 58241 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Blastoise 58241/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+No field: PSYCHIC into BLASTOISE
+================================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Blastoise!
+    >> sent out (foe): Blastoise Lv.5 [TORRENT]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Blastoise 60000/60000]
+  Mew used Psychic!
+    HP Blastoise (foe): 60000 -> 58534 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Blastoise 58534/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Glitch: critical hits by Speed
+==============================
+
+--- Battle start ---
+  field: GLITCH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLITCH
+  LATTICE//: reading the room... r3ading... re4d1ng.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Glitch: Hyper Beam takes a knockout, then hits a wall
+=====================================================
+
+--- Battle start ---
+  field: GLITCH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Rattata!
+    >> sent out (foe): Rattata Lv.5 [RUNAWAY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLITCH
+  LATTICE//: reading the room... r3ading... re4d1ng.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Rattata 19/19]
+  Mew used Hyper Beam!
+    HP Rattata (foe): 19 -> 0 / 19
+  The opposing Rattata fainted!
+    xx fainted: Rattata (foe)
+  LATTICE//: target removed. Mew skips its recharge.
+  Mew is at the level cap (Lv. 100) and can't gain Exp. Points.
+  (end of round)
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Hyper Beam!
+    HP Snorlax (foe): 60000 -> 59832 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Snorlax 59832/60000]
+  Mew must recharge!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Snorlax 59832/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 3 turn(s)
+
+
+GLITCH: Explosion into a wall
+=============================
+
+--- Battle start ---
+  field: GLITCH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Blastoise!
+    >> sent out (foe): Blastoise Lv.5 [TORRENT]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLITCH
+  LATTICE//: reading the room... r3ading... re4d1ng.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Blastoise 60000/60000]
+  Mew used Explosion!
+  LATTICE//: defense halved. As specified.
+    HP Blastoise (foe): 60000 -> 54237 / 60000
+    HP Mew (player): 60000 -> 0 / 60000
+  Mew fainted!
+    xx fainted: Mew (player)
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+  Go for it, Magikarp!
+    >> sent out (player): Magikarp Lv.100 [SWIFTSWIM]
+
+--- Turn 2 ---
+  [Magikarp 181/181 | Blastoise 54237/60000]
+  Magikarp used Splash!
+  But nothing happened!
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Magikarp 181/181 | Blastoise 54237/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 2 turn(s)
+
+
+NONE: Explosion into a wall
+===========================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Blastoise!
+    >> sent out (foe): Blastoise Lv.5 [TORRENT]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Blastoise 60000/60000]
+  Mew used Explosion!
+    HP Blastoise (foe): 60000 -> 57118 / 60000
+    HP Mew (player): 60000 -> 0 / 60000
+  Mew fainted!
+    xx fainted: Mew (player)
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+  Go for it, Magikarp!
+    >> sent out (player): Magikarp Lv.100 [SWIFTSWIM]
+
+--- Turn 2 ---
+  [Magikarp 181/181 | Blastoise 57118/60000]
+  Magikarp used Splash!
+  But nothing happened!
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Magikarp 181/181 | Blastoise 57118/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 2 turn(s)
+
+
+Glitch: Roar
+============
+
+--- Battle start ---
+  field: GLITCH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLITCH
+  LATTICE//: reading the room... r3ading... re4d1ng.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  Mew used Roar!
+  LATTICE//: ERR. Move not found.
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Glitch: the Synthetic Seed
+==========================
+
+--- Battle start ---
+  field: GLITCH | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 @SYNTHETICSEED [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> GLITCH
+  LATTICE//: reading the room... r3ading... re4d1ng.
+    (anim: UseItem)
+  LATTICE//: Mew.type = ???
+    (anim: StatUp)
+  Mew's Defense rose!
+  Mew's Special Defense rose!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)

@@ -227,6 +227,25 @@ if ENV["DEMO_PLAN"].to_s.start_with?("battlecheck")
         WildBattle.start(:TYRANITAR, 84)
       end
 
+      # the last four fields of 2026-12-09, each with one of the trainers rebuilt for it (tools/trainer_field_sets.py),
+      # all on the bridge's fallback room.
+      bc("back_alley", bc_team(54), 10) do
+        setBattleRule("canLose"); setBattleRule("field", :BACK_ALLEY)
+        TrainerBattle.start(:BURGLAR, "Latch", 0)
+      end
+      bc("city", bc_team(82), 10) do
+        setBattleRule("canLose"); setBattleRule("field", :CITY)
+        TrainerBattle.start(:MERIDIAN_DIRECTORATE, "Penrose", 0)
+      end
+      bc("glitch", bc_team(58), 10) do
+        setBattleRule("canLose"); setBattleRule("field", :GLITCH)
+        TrainerBattle.start(:SCIENTIST, "Halloway", 0)
+      end
+      bc("mirror_arena", bc_team(70), 10) do
+        setBattleRule("canLose"); setBattleRule("field", :MIRROR_ARENA)
+        TrainerBattle.start(:PAINTER, "Odilon", 0)
+      end
+
       # ----- the player's own actions
       three = lambda { |lv| [mon(:GARCHOMP, lv, [:EARTHQUAKE, :DRAGONCLAW]), mon(:TOGEKISS, lv, [:AIRSLASH]), mon(:MILOTIC, lv, [:SURF])] }
       bcp("p_catch", three.call(50), [[:ball, :ULTRABALL]] * 5, 4) { setBattleRule("canLose"); WildBattle.start(:CATERPIE, 3) }

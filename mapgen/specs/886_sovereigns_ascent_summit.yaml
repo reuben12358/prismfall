@@ -82,17 +82,17 @@ events:
   trainer: [LAMP_RUNNER, Tansy]
   intro: 'Final Challenger Tansy: One last test beneath the open sky! Nobody sets foot on the Coronation Road until they best the Summit Champion!'
   after: 'Final Challenger Tansy: Breathtaking! Walk north — Crownhaven is waiting for you!'
-  rules: ['setBattleRule("field", :MOUNTAIN)']
+  rules: ['setBattleRule("field", (defined?(FieldEffects) && FieldEffects.night?) ? :STARLIGHT : :MOUNTAIN)']
 - type: trainer
   name: Trainer(2)
   at: [25, 10]
   sight: 2
   dir: left
   sprite: trainer_COOLTRAINER_M
-  trainer: [COOLCOUPLE, Hjal & Ama]
+  trainer: [COOLCOUPLE, Hjal & Ama, 1]
   intro: 'Riders Hjal & Ama: We flew ahead from Wyrmrest just to greet the eighteen-seal challenger at the summit! Care for a sky-high exhibition?'
   after: 'Riders Hjal & Ama: Lady Sigrun was right about you! See you at the Festival stands!'
-  rules: ['setBattleRule("field", :MOUNTAIN)']
+  rules: ['setBattleRule("field", (defined?(FieldEffects) && FieldEffects.night?) ? :STARLIGHT : :MOUNTAIN)']
 - type: item
   name: Item Leftovers
   at: [9, 10]

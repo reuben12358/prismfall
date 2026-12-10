@@ -206,7 +206,7 @@ events:
   sprite: trainer_FISHERMAN
   dir: left
   sight: 3
-  trainer: [FISHERMAN, Lowell]
+  trainer: [FISHERMAN, Lowell, 1]
   intro: Never cast at the real ripple on the Mirror Mere — cast at its reflection! Wait till you see what I hooked!
   after: I cast at the reflection. It bites better.
   field: MINDSCAPE
@@ -216,7 +216,7 @@ events:
   sprite: trainer_SWIMMER_F
   dir: right
   sight: 3
-  trainer: [SWIMMER_F, Ondine]
+  trainer: [SWIMMER_F, Ondine, 1]
   intro: Even with the center frozen solid, the deep coves are warm as glass! Ready to test your balance against the Mere?
   after: Dive deep enough and you come up somewhere else.
   field: MINDSCAPE

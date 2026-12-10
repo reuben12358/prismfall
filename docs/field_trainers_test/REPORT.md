@@ -1,0 +1,195 @@
+# Trainers on the new fields - headless test
+
+183/183 checks passed (tools/harness/run_field_trainers.rb).
+
+
+## 0. The checks can fail
+- PASS a Roar is reported on the Glitch field
+- PASS a High Jump Kick, Drought and Rain Dance are reported on Deep Earth
+- PASS Drought and Rain Dance are reported under the Starlight
+- PASS Tackle is no field move on the Mirror Arena and Ice Beam is one
+- PASS Fire Punch is a field move on the Glitch field (it turns special) and Tackle is not
+
+## 1. The teams and a battle on each field
+- PASS Aldous Standard on CHESS_BOARD (the Grounds Ladder, Court of Wardens): 2 of 2 carry a chess move or gambit
+- PASS Aldous Standard on CHESS_BOARD (the Grounds Ladder, Court of Wardens): nothing on the team is switched off by the field
+- PASS Aldous Standard on CHESS_BOARD (the Grounds Ladder, Court of Wardens): a battle runs with no engine error
+- PASS Aldous Standard on CHESS_BOARD (the Grounds Ladder, Court of Wardens): his lead is the Pawn and his last the Queen
+- PASS Aldous Hard on CHESS_BOARD (the Grounds Ladder, Court of Wardens): 3 of 3 carry a chess move or gambit
+- PASS Aldous Hard on CHESS_BOARD (the Grounds Ladder, Court of Wardens): nothing on the team is switched off by the field
+- PASS Aldous Hard on CHESS_BOARD (the Grounds Ladder, Court of Wardens): a battle runs with no engine error
+- PASS Aldous Hard on CHESS_BOARD (the Grounds Ladder, Court of Wardens): his lead is the Pawn and his last the Queen, and the King holds the King's Rock
+- PASS Aldous Casual on CHESS_BOARD (the Grounds Ladder, Court of Wardens): 2 of 2 carry a chess move or gambit
+- PASS Aldous Casual on CHESS_BOARD (the Grounds Ladder, Court of Wardens): nothing on the team is switched off by the field
+- PASS Aldous Casual on CHESS_BOARD (the Grounds Ladder, Court of Wardens): a battle runs with no engine error
+- PASS Aldous Casual on CHESS_BOARD (the Grounds Ladder, Court of Wardens): his lead is the Pawn and his last the Queen
+- PASS Aquila Standard on STARLIGHT (Cloudstair Summit at night): 2 of 4 Pokemon carry a move the field uses
+- PASS Aquila Standard on STARLIGHT (Cloudstair Summit at night): nothing on the team is switched off by the field
+- PASS Aquila Standard on STARLIGHT (Cloudstair Summit at night): a battle runs with no engine error
+- PASS Aquila Hard on STARLIGHT (Cloudstair Summit at night): 2 of 4 Pokemon carry a move the field uses
+- PASS Aquila Hard on STARLIGHT (Cloudstair Summit at night): nothing on the team is switched off by the field
+- PASS Aquila Hard on STARLIGHT (Cloudstair Summit at night): a battle runs with no engine error
+- PASS Aquila Casual on STARLIGHT (Cloudstair Summit at night): 2 of 4 Pokemon carry a move the field uses
+- PASS Aquila Casual on STARLIGHT (Cloudstair Summit at night): nothing on the team is switched off by the field
+- PASS Aquila Casual on STARLIGHT (Cloudstair Summit at night): a battle runs with no engine error
+- PASS Vela Standard on STARLIGHT (Cloudstair Summit at night): 3 of 4 Pokemon carry a move the field uses
+- PASS Vela Standard on STARLIGHT (Cloudstair Summit at night): nothing on the team is switched off by the field
+- PASS Vela Standard on STARLIGHT (Cloudstair Summit at night): a battle runs with no engine error
+- PASS Vela Hard on STARLIGHT (Cloudstair Summit at night): 3 of 4 Pokemon carry a move the field uses
+- PASS Vela Hard on STARLIGHT (Cloudstair Summit at night): nothing on the team is switched off by the field
+- PASS Vela Hard on STARLIGHT (Cloudstair Summit at night): a battle runs with no engine error
+- PASS Vela Casual on STARLIGHT (Cloudstair Summit at night): 3 of 4 Pokemon carry a move the field uses
+- PASS Vela Casual on STARLIGHT (Cloudstair Summit at night): nothing on the team is switched off by the field
+- PASS Vela Casual on STARLIGHT (Cloudstair Summit at night): a battle runs with no engine error
+- PASS Hjal & Ama Standard on STARLIGHT (Sovereign's Ascent Summit at night): 3 of 4 Pokemon carry a move the field uses
+- PASS Hjal & Ama Standard on STARLIGHT (Sovereign's Ascent Summit at night): nothing on the team is switched off by the field
+- PASS Hjal & Ama Standard on STARLIGHT (Sovereign's Ascent Summit at night): a battle runs with no engine error
+- PASS Hjal & Ama Hard on STARLIGHT (Sovereign's Ascent Summit at night): 3 of 4 Pokemon carry a move the field uses
+- PASS Hjal & Ama Hard on STARLIGHT (Sovereign's Ascent Summit at night): nothing on the team is switched off by the field
+- PASS Hjal & Ama Hard on STARLIGHT (Sovereign's Ascent Summit at night): a battle runs with no engine error
+- PASS Hjal & Ama Casual on STARLIGHT (Sovereign's Ascent Summit at night): 3 of 4 Pokemon carry a move the field uses
+- PASS Hjal & Ama Casual on STARLIGHT (Sovereign's Ascent Summit at night): nothing on the team is switched off by the field
+- PASS Hjal & Ama Casual on STARLIGHT (Sovereign's Ascent Summit at night): a battle runs with no engine error
+- PASS Hjal & Ama Standard on DEEP_EARTH (Wyrmscar Rift): 4 of 4 Pokemon carry a move the field uses
+- PASS Hjal & Ama Standard on DEEP_EARTH (Wyrmscar Rift): nothing on the team is switched off by the field
+- PASS Hjal & Ama Standard on DEEP_EARTH (Wyrmscar Rift): a battle runs with no engine error
+- PASS Hjal & Ama Hard on DEEP_EARTH (Wyrmscar Rift): 4 of 4 Pokemon carry a move the field uses
+- PASS Hjal & Ama Hard on DEEP_EARTH (Wyrmscar Rift): nothing on the team is switched off by the field
+- PASS Hjal & Ama Hard on DEEP_EARTH (Wyrmscar Rift): a battle runs with no engine error
+- PASS Hjal & Ama Casual on DEEP_EARTH (Wyrmscar Rift): 4 of 4 Pokemon carry a move the field uses
+- PASS Hjal & Ama Casual on DEEP_EARTH (Wyrmscar Rift): nothing on the team is switched off by the field
+- PASS Hjal & Ama Casual on DEEP_EARTH (Wyrmscar Rift): a battle runs with no engine error
+- PASS Soldier Standard on DEEP_EARTH (Wyrmscar Rift): 2 of 2 Pokemon carry a move the field uses
+- PASS Soldier Standard on DEEP_EARTH (Wyrmscar Rift): nothing on the team is switched off by the field
+- PASS Soldier Standard on DEEP_EARTH (Wyrmscar Rift): a battle runs with no engine error
+- PASS Soldier Hard on DEEP_EARTH (Wyrmscar Rift): 2 of 3 Pokemon carry a move the field uses
+- PASS Soldier Hard on DEEP_EARTH (Wyrmscar Rift): nothing on the team is switched off by the field
+- PASS Soldier Hard on DEEP_EARTH (Wyrmscar Rift): a battle runs with no engine error
+- PASS Soldier Casual on DEEP_EARTH (Wyrmscar Rift): 1 of 1 Pokemon carry a move the field uses
+- PASS Soldier Casual on DEEP_EARTH (Wyrmscar Rift): nothing on the team is switched off by the field
+- PASS Soldier Casual on DEEP_EARTH (Wyrmscar Rift): a battle runs with no engine error
+- PASS Maeve Standard on CITY (The Smokestack Parade): 3 of 3 Pokemon carry a move the field uses
+- PASS Maeve Standard on CITY (The Smokestack Parade): nothing on the team is switched off by the field
+- PASS Maeve Standard on CITY (The Smokestack Parade): a battle runs with no engine error
+- PASS Maeve Hard on CITY (The Smokestack Parade): 3 of 3 Pokemon carry a move the field uses
+- PASS Maeve Hard on CITY (The Smokestack Parade): nothing on the team is switched off by the field
+- PASS Maeve Hard on CITY (The Smokestack Parade): a battle runs with no engine error
+- PASS Maeve Casual on CITY (The Smokestack Parade): 3 of 3 Pokemon carry a move the field uses
+- PASS Maeve Casual on CITY (The Smokestack Parade): nothing on the team is switched off by the field
+- PASS Maeve Casual on CITY (The Smokestack Parade): a battle runs with no engine error
+- PASS Ilkley Standard on CITY (The Smokestack Parade): 3 of 4 Pokemon carry a move the field uses
+- PASS Ilkley Standard on CITY (The Smokestack Parade): nothing on the team is switched off by the field
+- PASS Ilkley Standard on CITY (The Smokestack Parade): a battle runs with no engine error
+- PASS Ilkley Hard on CITY (The Smokestack Parade): 3 of 4 Pokemon carry a move the field uses
+- PASS Ilkley Hard on CITY (The Smokestack Parade): nothing on the team is switched off by the field
+- PASS Ilkley Hard on CITY (The Smokestack Parade): a battle runs with no engine error
+- PASS Ilkley Casual on CITY (The Smokestack Parade): 3 of 4 Pokemon carry a move the field uses
+- PASS Ilkley Casual on CITY (The Smokestack Parade): nothing on the team is switched off by the field
+- PASS Ilkley Casual on CITY (The Smokestack Parade): a battle runs with no engine error
+- PASS Penrose Standard on CITY (The Smokestack Parade): 4 of 4 Pokemon carry a move the field uses
+- PASS Penrose Standard on CITY (The Smokestack Parade): nothing on the team is switched off by the field
+- PASS Penrose Standard on CITY (The Smokestack Parade): a battle runs with no engine error
+- PASS Penrose Hard on CITY (The Smokestack Parade): 4 of 4 Pokemon carry a move the field uses
+- PASS Penrose Hard on CITY (The Smokestack Parade): nothing on the team is switched off by the field
+- PASS Penrose Hard on CITY (The Smokestack Parade): a battle runs with no engine error
+- PASS Penrose Casual on CITY (The Smokestack Parade): 4 of 4 Pokemon carry a move the field uses
+- PASS Penrose Casual on CITY (The Smokestack Parade): nothing on the team is switched off by the field
+- PASS Penrose Casual on CITY (The Smokestack Parade): a battle runs with no engine error
+- PASS Latch Standard on BACK_ALLEY (The Long Drop): 3 of 3 Pokemon carry a move the field uses
+- PASS Latch Standard on BACK_ALLEY (The Long Drop): nothing on the team is switched off by the field
+- PASS Latch Standard on BACK_ALLEY (The Long Drop): a battle runs with no engine error
+- PASS Latch Hard on BACK_ALLEY (The Long Drop): 3 of 3 Pokemon carry a move the field uses
+- PASS Latch Hard on BACK_ALLEY (The Long Drop): nothing on the team is switched off by the field
+- PASS Latch Hard on BACK_ALLEY (The Long Drop): a battle runs with no engine error
+- PASS Latch Casual on BACK_ALLEY (The Long Drop): 3 of 3 Pokemon carry a move the field uses
+- PASS Latch Casual on BACK_ALLEY (The Long Drop): nothing on the team is switched off by the field
+- PASS Latch Casual on BACK_ALLEY (The Long Drop): a battle runs with no engine error
+- PASS Dregs Standard on BACK_ALLEY (The Long Drop): 3 of 3 Pokemon carry a move the field uses
+- PASS Dregs Standard on BACK_ALLEY (The Long Drop): nothing on the team is switched off by the field
+- PASS Dregs Standard on BACK_ALLEY (The Long Drop): a battle runs with no engine error
+- PASS Dregs Hard on BACK_ALLEY (The Long Drop): 3 of 3 Pokemon carry a move the field uses
+- PASS Dregs Hard on BACK_ALLEY (The Long Drop): nothing on the team is switched off by the field
+- PASS Dregs Hard on BACK_ALLEY (The Long Drop): a battle runs with no engine error
+- PASS Dregs Casual on BACK_ALLEY (The Long Drop): 3 of 3 Pokemon carry a move the field uses
+- PASS Dregs Casual on BACK_ALLEY (The Long Drop): nothing on the team is switched off by the field
+- PASS Dregs Casual on BACK_ALLEY (The Long Drop): a battle runs with no engine error
+- PASS Marlow Standard on BACK_ALLEY (The Long Drop): 3 of 3 Pokemon carry a move the field uses
+- PASS Marlow Standard on BACK_ALLEY (The Long Drop): nothing on the team is switched off by the field
+- PASS Marlow Standard on BACK_ALLEY (The Long Drop): a battle runs with no engine error
+- PASS Marlow Hard on BACK_ALLEY (The Long Drop): 3 of 3 Pokemon carry a move the field uses
+- PASS Marlow Hard on BACK_ALLEY (The Long Drop): nothing on the team is switched off by the field
+- PASS Marlow Hard on BACK_ALLEY (The Long Drop): a battle runs with no engine error
+- PASS Marlow Casual on BACK_ALLEY (The Long Drop): 3 of 3 Pokemon carry a move the field uses
+- PASS Marlow Casual on BACK_ALLEY (The Long Drop): nothing on the team is switched off by the field
+- PASS Marlow Casual on BACK_ALLEY (The Long Drop): a battle runs with no engine error
+- PASS Lowell Standard on MIRROR_ARENA (Mirror Mere): 4 of 4 Pokemon carry a move the field uses
+- PASS Lowell Standard on MIRROR_ARENA (Mirror Mere): nothing on the team is switched off by the field
+- PASS Lowell Standard on MIRROR_ARENA (Mirror Mere): a battle runs with no engine error
+- PASS Lowell Hard on MIRROR_ARENA (Mirror Mere): 4 of 4 Pokemon carry a move the field uses
+- PASS Lowell Hard on MIRROR_ARENA (Mirror Mere): nothing on the team is switched off by the field
+- PASS Lowell Hard on MIRROR_ARENA (Mirror Mere): a battle runs with no engine error
+- PASS Lowell Casual on MIRROR_ARENA (Mirror Mere): 4 of 4 Pokemon carry a move the field uses
+- PASS Lowell Casual on MIRROR_ARENA (Mirror Mere): nothing on the team is switched off by the field
+- PASS Lowell Casual on MIRROR_ARENA (Mirror Mere): a battle runs with no engine error
+- PASS Ondine Standard on MIRROR_ARENA (Mirror Mere): 4 of 4 Pokemon carry a move the field uses
+- PASS Ondine Standard on MIRROR_ARENA (Mirror Mere): nothing on the team is switched off by the field
+- PASS Ondine Standard on MIRROR_ARENA (Mirror Mere): a battle runs with no engine error
+- PASS Ondine Hard on MIRROR_ARENA (Mirror Mere): 4 of 4 Pokemon carry a move the field uses
+- PASS Ondine Hard on MIRROR_ARENA (Mirror Mere): nothing on the team is switched off by the field
+- PASS Ondine Hard on MIRROR_ARENA (Mirror Mere): a battle runs with no engine error
+- PASS Ondine Casual on MIRROR_ARENA (Mirror Mere): 4 of 4 Pokemon carry a move the field uses
+- PASS Ondine Casual on MIRROR_ARENA (Mirror Mere): nothing on the team is switched off by the field
+- PASS Ondine Casual on MIRROR_ARENA (Mirror Mere): a battle runs with no engine error
+- PASS Odilon Standard on MIRROR_ARENA (Mirror Mere): 4 of 4 Pokemon carry a move the field uses
+- PASS Odilon Standard on MIRROR_ARENA (Mirror Mere): nothing on the team is switched off by the field
+- PASS Odilon Standard on MIRROR_ARENA (Mirror Mere): a battle runs with no engine error
+- PASS Odilon Hard on MIRROR_ARENA (Mirror Mere): 4 of 4 Pokemon carry a move the field uses
+- PASS Odilon Hard on MIRROR_ARENA (Mirror Mere): nothing on the team is switched off by the field
+- PASS Odilon Hard on MIRROR_ARENA (Mirror Mere): a battle runs with no engine error
+- PASS Odilon Casual on MIRROR_ARENA (Mirror Mere): 4 of 4 Pokemon carry a move the field uses
+- PASS Odilon Casual on MIRROR_ARENA (Mirror Mere): nothing on the team is switched off by the field
+- PASS Odilon Casual on MIRROR_ARENA (Mirror Mere): a battle runs with no engine error
+- PASS Halloway Standard on GLITCH (Meridian Black Site): 3 of 3 Pokemon carry a move the field uses
+- PASS Halloway Standard on GLITCH (Meridian Black Site): nothing on the team is switched off by the field
+- PASS Halloway Standard on GLITCH (Meridian Black Site): a battle runs with no engine error
+- PASS Halloway Hard on GLITCH (Meridian Black Site): 3 of 3 Pokemon carry a move the field uses
+- PASS Halloway Hard on GLITCH (Meridian Black Site): nothing on the team is switched off by the field
+- PASS Halloway Hard on GLITCH (Meridian Black Site): a battle runs with no engine error
+- PASS Halloway Casual on GLITCH (Meridian Black Site): 3 of 3 Pokemon carry a move the field uses
+- PASS Halloway Casual on GLITCH (Meridian Black Site): nothing on the team is switched off by the field
+- PASS Halloway Casual on GLITCH (Meridian Black Site): a battle runs with no engine error
+- PASS Fuse Standard on GLITCH (Meridian Black Site): 2 of 3 Pokemon carry a move the field uses
+- PASS Fuse Standard on GLITCH (Meridian Black Site): nothing on the team is switched off by the field
+- PASS Fuse Standard on GLITCH (Meridian Black Site): a battle runs with no engine error
+- PASS Fuse Hard on GLITCH (Meridian Black Site): 2 of 3 Pokemon carry a move the field uses
+- PASS Fuse Hard on GLITCH (Meridian Black Site): nothing on the team is switched off by the field
+- PASS Fuse Hard on GLITCH (Meridian Black Site): a battle runs with no engine error
+- PASS Fuse Casual on GLITCH (Meridian Black Site): 2 of 3 Pokemon carry a move the field uses
+- PASS Fuse Casual on GLITCH (Meridian Black Site): nothing on the team is switched off by the field
+- PASS Fuse Casual on GLITCH (Meridian Black Site): a battle runs with no engine error
+
+## 2. The AI reaches for them
+- PASS Aldous on CHESS_BOARD: the AI chose a field move in its three battles (First Impression x2, Shadow Sneak x4)
+- PASS Aquila on STARLIGHT: the AI chose a field move in its three battles (Crunch x6, Knock Off x2, Foul Play x3)
+- PASS Vela on STARLIGHT: the AI chose a field move in its three battles (Dark Pulse x1, Foul Play x2, Night Slash x5, Sucker Punch x1)
+- PASS Hjal & Ama on STARLIGHT: the AI chose a field move in its three battles (Moonblast x3, Draco Meteor x1)
+- PASS Hjal & Ama on DEEP_EARTH: the AI chose a field move in its three battles (Dragon Rush x6, Body Slam x7, Icicle Crash x7, Body Press x1, Earthquake x3, Rock Slide x1)
+- PASS Soldier on DEEP_EARTH: the AI chose a field move in its three battles (Rock Slide x5, Earthquake x5, Ancient Power x2)
+- PASS Maeve on CITY: the AI chose a field move in its three battles (Body Slam x5, Flash Cannon x2)
+- PASS Ilkley on CITY: the AI chose a field move in its three battles (Flash Cannon x4)
+- PASS Penrose on CITY: the AI chose a field move in its three battles (Iron Head x9, Extreme Speed x1, Thief x2)
+- PASS Latch on BACK_ALLEY: the AI chose a field move in its three battles (Cross Poison x9, Knock Off x5, X-Scissor x3, Metal Claw x5, Brutal Swing x3, Smog x1, Night Slash x1, Poison Jab x1)
+- PASS Dregs on BACK_ALLEY: the AI chose a field move in its three battles (Poison Jab x8, Bullet Punch x1, Crunch x1, X-Scissor x3)
+- PASS Marlow on BACK_ALLEY: the AI chose a field move in its three battles (Hyper Voice x1, Crunch x8, Thief x1, Psycho Cut x5, Dragon Claw x1, Night Slash x2)
+- PASS Lowell on MIRROR_ARENA: the AI chose a field move in its three battles (Bubble Beam x4, Ice Beam x6, Psybeam x8, Light Screen x1, Double Team x1)
+- PASS Ondine on MIRROR_ARENA: the AI chose a field move in its three battles (Dazzling Gleam x5, Ice Beam x4, Bubble Beam x3, Psybeam x3, Light Screen x2)
+- PASS Odilon on MIRROR_ARENA: the AI chose a field move in its three battles (Reflect x2, Dazzling Gleam x6, Ice Beam x2, Psybeam x1, Signal Beam x1)
+- PASS Halloway on GLITCH: the AI chose a field move in its three battles (Thunderbolt x6, Ice Beam x8, Flamethrower x9, Psychic x6, Fire Punch x4, Tri Attack x4, Ice Punch x2)
+- PASS Fuse on GLITCH: the AI chose a field move in its three battles (Psychic x8, Crunch x5, Dark Pulse x11, Fire Punch x4)
+
+## 3. The wiring
+- PASS the Wardguard's rung of the Grounds Ladder is fought on the Chess Board
+- PASS 864 Wyrmscar Rift: both trainer events ask for Deep Earth and none for Cave
+- PASS 886 Sovereign's Ascent Summit: both trainer events ask the clock (Starlight at night, Mountain by day), and the Riders bring version 1
+- PASS 742 Mirror Mere: Lowell and Ondine bring version 1, Odilon his own team, and nobody sets a field (the map's is the Mirror Arena)
+- PASS 699 Meridian Black Site: the two researchers are on the map

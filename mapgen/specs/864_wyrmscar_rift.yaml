@@ -31,220 +31,128 @@ tileset: 61
 events:
 - type: warp
   name: To Wyrmrest 1
-  at:
-  - 1
-  - 17
-  to:
-    map: 460
-    x: 80
-    y: 15
-    dir: left
+  at: [1, 17]
+  to: {map: 460, x: 80, y: 15, dir: left}
   se: Door exit
 - type: warp
   name: To Wyrmrest 2
-  at:
-  - 1
-  - 18
-  to:
-    map: 460
-    x: 80
-    y: 15
-    dir: left
+  at: [1, 18]
+  to: {map: 460, x: 80, y: 15, dir: left}
   se: Door exit
 - type: warp
   name: To Wyrmrest 3
-  at:
-  - 1
-  - 19
-  to:
-    map: 460
-    x: 80
-    y: 15
-    dir: left
+  at: [1, 19]
+  to: {map: 460, x: 80, y: 15, dir: left}
   se: Door exit
 - type: warp
   name: To Wyrmscar Depths 1
-  at:
-  - 38
-  - 34
-  to:
-    map: 865
-    x: 19
-    y: 32
-    dir: up
+  at: [38, 34]
+  to: {map: 865, x: 19, y: 32, dir: up}
   se: Door enter
 - type: warp
   name: To Wyrmscar Depths 2
-  at:
-  - 39
-  - 34
-  to:
-    map: 865
-    x: 19
-    y: 32
-    dir: up
+  at: [39, 34]
+  to: {map: 865, x: 19, y: 32, dir: up}
   se: Door enter
 - type: warp
   name: To Wyrmscar Depths 3
-  at:
-  - 40
-  - 34
-  to:
-    map: 865
-    x: 19
-    y: 32
-    dir: up
+  at: [40, 34]
+  to: {map: 865, x: 19, y: 32, dir: up}
   se: Door enter
 - type: event
   name: Wyrmscar Rift Healing Brazier
-  at:
-  - 6
-  - 17
+  at: [6, 17]
   pages:
   - trigger: action
     commands:
-    - script: "if pbConfirmMessage(_INTL(\"A white-hot Wyrmrest brazier wards off\
-        \ the fissure chill beside the cavern mouth.\\nRest your Pokémon by its warm\
-        \ light?\"))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn { $player.heal_party\
-        \ if $player }\n  pbMessage(_INTL(\"Warmth surges through your team. Your\
-        \ Pokémon are completely restored!\"))\nend"
+    - {script: "if pbConfirmMessage(_INTL(\"A white-hot Wyrmrest brazier wards off the fissure chill beside the cavern mouth.\\nRest your Pokémon by its warm light?\"\
+        ))\n  pbSEPlay(\"Heal party\", 80, 100)\n  pbFadeOutIn { $player.heal_party if $player }\n  pbMessage(_INTL(\"Warmth surges through your team. Your Pokémon\
+        \ are completely restored!\"))\nend"}
 - type: event
   name: Sigrun at Rift Overlook
-  at:
-  - 20
-  - 18
+  at: [20, 18]
   pages:
-  - graphic:
-      sprite: SIGRUN
-      dir: left
+  - graphic: {sprite: SIGRUN, dir: left}
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_switches[709]\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun:\
-        \ The Draco Brazier waits straight down in the Wyrmscar Depths east of here.\
-        \ Speak only what you mean.\"))\nelse\n  pbSEPlay(\"Anim/Wind1\", 55, 90)\
-        \ rescue nil\n  pbWait(0.35)\n  pbMessage(_INTL(\"Halfway across the glowing\
-        \ Rift, by an old dragon roost, Sigrun pauses without turning round.\"))\n\
-        \  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: He trained me to be his\
-        \ successor. Valen. Did you know that? I was going to wear it.\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[SIGRUN,sad]Sigrun: Then he told me I'd never survive the Crown. And\
-        \ I was relieved. Do you understand? *Relieved.*\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[SIGRUN,sad]Sigrun: And then he went looking for you. For two years\
-        \ I knew, and I let it happen, because it meant it wasn't me.\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[SIGRUN,neutral]Sigrun: I wanted you to know that before you swear anything\
-        \ in front of the white fire down in the Depths.\"))\n  $game_switches[709]\
-        \ = true\nend"
+    - {script: "if $game_switches[709]\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: The Draco Brazier waits straight down in the Wyrmscar Depths east of here.\
+        \ Speak only what you mean.\"))\nelse\n  pbSEPlay(\"Anim/Wind1\", 55, 90) rescue nil\n  pbWait(0.35)\n  pbMessage(_INTL(\"Halfway across the glowing Rift,\
+        \ by an old dragon roost, Sigrun pauses without turning round.\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: He trained me to be his successor. Valen.\
+        \ Did you know that? I was going to wear it.\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,sad]Sigrun: Then he told me I'd never survive the Crown. And I was relieved.\
+        \ Do you understand? *Relieved.*\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,sad]Sigrun: And then he went looking for you. For two years I knew, and I let it happen,\
+        \ because it meant it wasn't me.\"))\n  pbMessage(_INTL(\"\\\\pf[SIGRUN,neutral]Sigrun: I wanted you to know that before you swear anything in front of the\
+        \ white fire down in the Depths.\"))\n  $game_switches[709] = true\nend"}
 - type: event
   name: Dragon Hoard Nest (Sliver 4)
-  at:
-  - 21
-  - 8
+  at: [21, 8]
   pages:
   - trigger: action
     commands:
-    - script: "if $game_switches[708]\n  pbMessage(_INTL('Gold coins and shed dragon\
-        \ fangs rest quietly in the ancient roost hoard.'))\nelse\n  pbSEPlay(\"Ring\
-        \ Glass Harmonic\", 85, 110)\n  pbMessage(_INTL(\"A dragon's hoard of ancient\
-        \ gold coins and shed fangs glitters beneath the basalt roof.\"))\n  pbMessage(_INTL('\"\
-        Take it. Dragons don\\'t count glass.\" Nestled among the gold shines Wyrmrest\
-        \ Glassfall Sliver (4/5)!'))\n  pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall\
-        \ Sliver\") if defined?(pfm_item)\n  pfm_add(:glassfall_slivers, 1) if defined?(pfm_add)\n\
-        \  $game_switches[708] = true\nend"
+    - {script: "if $game_switches[708]\n  pbMessage(_INTL('Gold coins and shed dragon fangs rest quietly in the ancient roost hoard.'))\nelse\n  pbSEPlay(\"Ring Glass\
+        \ Harmonic\", 85, 110)\n  pbMessage(_INTL(\"A dragon's hoard of ancient gold coins and shed fangs glitters beneath the basalt roof.\"))\n  pbMessage(_INTL('\"\
+        Take it. Dragons don\\'t count glass.\" Nestled among the gold shines Wyrmrest Glassfall Sliver (4/5)!'))\n  pfm_item(:GLASSFALL_SLIVER, 1, \"Glassfall Sliver\"\
+        ) if defined?(pfm_item)\n  pfm_add(:glassfall_slivers, 1) if defined?(pfm_add)\n  $game_switches[708] = true\nend"}
 - type: trainer
   name: Trainer(3)
-  at:
-  - 25
-  - 30
+  at: [25, 30]
   sight: 3
   dir: left
   sprite: trainer_WYRM_RIDER
-  trainer:
-  - COOLCOUPLE
-  - Hjal & Ama
-  intro: 'Riders Hjal & Ama: Lady Sigrun asked us to weigh every challenger walking
-    down into the Wyrmscar! Ready for our dragons?'
-  after: 'Riders Hjal & Ama: True mettle! Descend east into the Wyrmscar Depths —
-    the white fire waits.'
-  rules:
-  - setBattleRule("field", :CAVE)
+  trainer: [COOLCOUPLE, Hjal & Ama]
+  intro: 'Riders Hjal & Ama: Lady Sigrun asked us to weigh every challenger walking down into the Wyrmscar! Ready for our dragons?'
+  after: 'Riders Hjal & Ama: True mettle! Descend east into the Wyrmscar Depths — the white fire waits.'
+  rules: ['setBattleRule("field", :DEEP_EARTH)']
 - type: trainer
   name: Trainer(3)
-  at:
-  - 11
-  - 30
+  at: [11, 30]
   sight: 3
   dir: right
   sprite: trainer_ASHKAAR_SOLDIER_M
-  trainer:
-  - ASHKAAR_SOLDIER_M
-  - Soldier
-  - 2
-  intro: 'Rift-Guard Dragon Tamer: The heat down here separates boasts from iron!
-    Show me your stance on cavern basalt!'
+  trainer: [ASHKAAR_SOLDIER_M, Soldier, 2]
+  intro: 'Rift-Guard Dragon Tamer: The heat down here separates boasts from iron! Show me your stance on cavern basalt!'
   after: 'Rift-Guard Dragon Tamer: Unflinching! Cross the south grate toward the Depths.'
-  rules:
-  - setBattleRule("field", :CAVE)
+  rules: ['setBattleRule("field", :DEEP_EARTH)']
 - type: item
   name: Hidden Steelixite (Shed Iron-Snake Skin)
-  at:
-  - 13
-  - 10
+  at: [13, 10]
   item: STEELIXITE
   hidden: true
 - type: item
   name: Item Dragon Fang
-  at:
-  - 31
-  - 10
+  at: [31, 10]
   item: DRAGONFANG
   hidden: false
 - type: item
   name: Item Full Restore
-  at:
-  - 37
-  - 29
+  at: [37, 29]
   item: FULLRESTORE
   hidden: false
 - type: item
   name: Hidden Max Revive
-  at:
-  - 27
-  - 22
+  at: [27, 22]
   item: MAXREVIVE
   hidden: true
 - name: 'Ch19: Draco Brazier Oath'
   pages:
-  - graphic:
-      sprite: SIGRUN
-      dir: down
+  - graphic: {sprite: SIGRUN, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_story_cg(:CH19_BRAZIER) if defined?(Prismfall::StoryCG)
-    - '\pf[SIGRUN,neutral,,Sigrun Ashfall]Sigrun: Speak over the Draco flame. When
-      you stand before the eighteen locks in Crownhaven, what will you do with the
-      Plates?'
-    - choices:
-      - Return the Plates to Arceus and end the binding.
-      - Keep the Accord's balance until Velmora can stand alone.
-      - Leave the choice open to the Wardens themselves.
-      - Lie to the flame and promise whatever Sigrun wants to hear.
+    - {script: 'pf_story_cg(:CH19_BRAZIER) if defined?(Prismfall::StoryCG)'}
+    - '\pf[SIGRUN,neutral,,Sigrun Ashfall]Sigrun: Speak over the Draco flame. When you stand before the eighteen locks in Crownhaven, what will you do with the Plates?'
+    - choices: [Return the Plates to Arceus and end the binding., Keep the Accord's balance until Velmora can stand alone., Leave the choice open to the Wardens themselves.,
+        Lie to the flame and promise whatever Sigrun wants to hear.]
       cancel: 3
       branches:
-      - - script: pf_choose(:ch19_oath, :return)
-        - '\pf[SIGRUN,happy,,Sigrun Ashfall]Sigrun: Clean fire. Come to the Weighing
-          Hall and take the eighteenth seal.'
-      - - script: pf_choose(:ch19_oath, :keep)
-        - '\pf[SIGRUN,neutral,,Sigrun Ashfall]Sigrun: Heavy answer, honestly spoken.
-          Come to the Weighing Hall.'
-      - - script: pf_choose(:ch19_oath, :open)
-        - '\pf[SIGRUN,neutral,,Sigrun Ashfall]Sigrun: Every Warden carries their own
-          weight. Come to the Weighing Hall.'
-      - - script: Prismfall.game_over(:GO_LIARS_PYRE)
-    - script: $game_switches[153] = true; $game_variables[140] = 3 if $game_variables[140]
-        < 3
+      - - {script: 'pf_choose(:ch19_oath, :return)'}
+        - '\pf[SIGRUN,happy,,Sigrun Ashfall]Sigrun: Clean fire. Come to the Weighing Hall and take the eighteenth seal.'
+      - - {script: 'pf_choose(:ch19_oath, :keep)'}
+        - '\pf[SIGRUN,neutral,,Sigrun Ashfall]Sigrun: Heavy answer, honestly spoken. Come to the Weighing Hall.'
+      - - {script: 'pf_choose(:ch19_oath, :open)'}
+        - '\pf[SIGRUN,neutral,,Sigrun Ashfall]Sigrun: Every Warden carries their own weight. Come to the Weighing Hall.'
+      - - {script: 'Prismfall.game_over(:GO_LIARS_PYRE)'}
+    - {script: '$game_switches[153] = true; $game_variables[140] = 3 if $game_variables[140] < 3'}
   type: event
-  at:
-  - 22
-  - 20
+  at: [22, 20]
 raw: data/raw/864.npy

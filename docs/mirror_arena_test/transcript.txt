@@ -1,0 +1,541 @@
+
+Mirror Arena: the foe hides, then a beam and a charge
+=====================================================
+
+--- Battle start ---
+  field: MIRROR_ARENA | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> MIRROR_ARENA
+  Every surface shows the battle back, a little wrong.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Double Team!
+    (anim: StatUp)
+  The opposing Snorlax's evasiveness rose!
+  The mirrors multiplied the copies!
+    (anim: StatUp)
+  The opposing Snorlax's evasiveness rose!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Double Team!
+    (anim: StatUp)
+  The opposing Snorlax's evasiveness rose!
+  The mirrors multiplied the copies!
+    (anim: StatUp)
+  The opposing Snorlax's evasiveness rose!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Double Team!
+    (anim: StatUp)
+  The opposing Snorlax's evasiveness rose!
+  The mirrors multiplied the copies!
+    (anim: StatUp)
+  The opposing Snorlax's evasiveness rose!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Ice Beam!
+  Ice Beam came off the glass from every side at once!
+    HP Snorlax (foe): 60000 -> 59869 / 60000
+  The opposing Snorlax used Double Team!
+  The opposing Snorlax's evasiveness won't go any higher!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 60000/60000 | Snorlax 59869/60000]
+  Mew used Tackle!
+  Mew's attack missed!
+  Mew went straight through a mirror!
+    HP Mew (player): 60000 -> 45000 / 60000
+  One of the opposing Snorlax's reflections is gone!
+    (anim: StatDown)
+  The opposing Snorlax's evasiveness fell!
+  The opposing Snorlax used Double Team!
+    (anim: StatUp)
+  The opposing Snorlax's evasiveness rose!
+  (end of round)
+
+--- Turn 6 ---
+  [Mew 45000/60000 | Snorlax 59869/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 5 turn(s)
+
+
+Mirror Arena: nobody hiding
+===========================
+
+--- Battle start ---
+  field: MIRROR_ARENA | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> MIRROR_ARENA
+  Every surface shows the battle back, a little wrong.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Mirror Arena: Flash Cannon, Mirror Shot, Tackle
+===============================================
+
+--- Battle start ---
+  field: MIRROR_ARENA | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Blastoise!
+    >> sent out (foe): Blastoise Lv.5 [TORRENT]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> MIRROR_ARENA
+  Every surface shows the battle back, a little wrong.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Blastoise 60000/60000]
+  Mew used Flash Cannon!
+  The mirrors gathered Mew's light and gave it back!
+    HP Blastoise (foe): 60000 -> 59349 / 60000
+  It's not very effective...
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Blastoise 59349/60000]
+  Mew used Mirror Shot!
+  Mew had a thousand mirrors to aim with!
+    HP Blastoise (foe): 59349 -> 58644 / 60000
+  It's not very effective...
+    (anim: StatDown)
+  The opposing Blastoise's accuracy fell!
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Blastoise 58644/60000]
+  Mew used Tackle!
+    HP Blastoise (foe): 58644 -> 58182 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Blastoise 58182/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 3 turn(s)
+
+
+No field: the same three
+========================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Blastoise!
+    >> sent out (foe): Blastoise Lv.5 [TORRENT]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Blastoise 60000/60000]
+  Mew used Flash Cannon!
+    HP Blastoise (foe): 60000 -> 59566 / 60000
+  It's not very effective...
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Blastoise 59566/60000]
+  Mew used Mirror Shot!
+    HP Blastoise (foe): 59566 -> 59213 / 60000
+  It's not very effective...
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Blastoise 59213/60000]
+  Mew used Tackle!
+    HP Blastoise (foe): 59213 -> 58751 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Blastoise 58751/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 3 turn(s)
+
+
+Mirror Arena: Mirror Shot, Reflect, Flash
+=========================================
+
+--- Battle start ---
+  field: MIRROR_ARENA | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> MIRROR_ARENA
+  Every surface shows the battle back, a little wrong.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Mirror Shot!
+  Mew had a thousand mirrors to aim with!
+    HP Snorlax (foe): 60000 -> 59905 / 60000
+    (anim: StatDown)
+  The opposing Snorlax's accuracy fell!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 59905/60000]
+  Mew used Reflect!
+  Reflect raised your team's Defense!
+  Mew stepped back among the reflections of its own screen!
+    (anim: StatUp)
+  Mew's evasiveness rose!
+  The mirrors will hold the barrier for longer!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Snorlax 59905/60000]
+  Mew used Flash!
+    (anim: StatDown)
+  The opposing Snorlax's accuracy fell!
+  The flash came back off every mirror!
+    (anim: StatDown)
+  The opposing Snorlax's accuracy fell!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Snorlax 59905/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 3 turn(s)
+
+
+Mirror Arena: Mirror Coat into a Water Gun
+==========================================
+
+--- Battle start ---
+  field: MIRROR_ARENA | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> MIRROR_ARENA
+  Every surface shows the battle back, a little wrong.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  The opposing Snorlax used Water Gun!
+    HP Mew (player): 60000 -> 59977 / 60000
+  Mew used Mirror Coat!
+    HP Snorlax (foe): 60000 -> 59954 / 60000
+  Mew is one more mirror now!
+    (anim: StatUp)
+  Mew's evasiveness rose!
+  Mew's Defense rose!
+  Mew's Special Defense rose!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 59977/60000 | Snorlax 59954/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Mirror Arena: Sand Veil comes in
+================================
+
+--- Battle start ---
+  field: MIRROR_ARENA | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SANDVEIL]
+## FIELD CHANGE: NONE -> MIRROR_ARENA
+  Every surface shows the battle back, a little wrong.
+  Mew is hard to tell from its reflections!
+    (anim: StatUp)
+  Mew's evasiveness rose!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Mirror Arena: Bright Powder comes in
+====================================
+
+--- Battle start ---
+  field: MIRROR_ARENA | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 @BRIGHTPOWDER [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> MIRROR_ARENA
+  Every surface shows the battle back, a little wrong.
+  Mew is hard to tell from its reflections!
+    (anim: StatUp)
+  Mew's evasiveness rose!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Mirror Arena: Keen Eye comes in
+===============================
+
+--- Battle start ---
+  field: MIRROR_ARENA | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [KEENEYE]
+## FIELD CHANGE: NONE -> MIRROR_ARENA
+  Every surface shows the battle back, a little wrong.
+  Mew can tell the glass from the foe!
+    (anim: StatUp)
+  Mew's accuracy rose!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Mirror Arena: Illuminate comes in
+=================================
+
+--- Battle start ---
+  field: MIRROR_ARENA | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [ILLUMINATE]
+## FIELD CHANGE: NONE -> MIRROR_ARENA
+  Every surface shows the battle back, a little wrong.
+  Mew's light came off every mirror at once!
+    (anim: StatDown)
+  The opposing Snorlax's accuracy fell!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Mirror Arena: the Synthetic Seed
+================================
+
+--- Battle start ---
+  field: MIRROR_ARENA | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 @SYNTHETICSEED [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> MIRROR_ARENA
+  Every surface shows the battle back, a little wrong.
+    (anim: UseItem)
+  Mew's Synthetic Seed silvered it like a mirror!
+    (anim: StatUp)
+  Mew's evasiveness rose!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Mirror Arena: Earthquake, then Topsy-Turvy
+==========================================
+
+--- Battle start ---
+  field: MIRROR_ARENA | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [SHELLARMOR]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> MIRROR_ARENA
+  Every surface shows the battle back, a little wrong.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Earthquake!
+    HP Snorlax (foe): 60000 -> 59854 / 60000
+## FIELD CHANGE: MIRROR_ARENA -> INVERSE
+  Every mirror shattered at once! Behind the glass, the world is the wrong way round.
+    HP Mew (player): 60000 -> 45000 / 60000
+  Mew was cut by the falling glass!
+  The opposing Snorlax was behind cover when the glass came down!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 45000/60000 | Snorlax 59854/60000]
+  Mew used Growl!
+    (anim: StatDown)
+  The opposing Snorlax's Attack fell!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 45000/60000 | Snorlax 59854/60000]
+  Mew used Topsy-Turvy!
+  The opposing Snorlax's stats were reversed!
+## FIELD CHANGE: INVERSE -> MIRROR_ARENA
+  The world flipped right side up again!
+  Mew moves freely in the upside-down world!
+    (anim: StatUp)
+  Mew's Speed rose!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 45000/60000 | Snorlax 59854/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 3 turn(s)
+
+
+Mirror Arena: the glass falls once
+==================================
+
+--- Battle start ---
+  field: MIRROR_ARENA | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> MIRROR_ARENA
+  Every surface shows the battle back, a little wrong.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Earthquake!
+    HP Snorlax (foe): 60000 -> 59854 / 60000
+## FIELD CHANGE: MIRROR_ARENA -> INVERSE
+  Every mirror shattered at once! Behind the glass, the world is the wrong way round.
+    HP Mew (player): 60000 -> 45000 / 60000
+  Mew was cut by the falling glass!
+    HP Snorlax (foe): 59854 -> 44854 / 60000
+  The opposing Snorlax was cut by the falling glass!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 45000/60000 | Snorlax 44854/60000]
+  Mew used Earthquake!
+    HP Snorlax (foe): 44854 -> 44741 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 45000/60000 | Snorlax 44741/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 2 turn(s)

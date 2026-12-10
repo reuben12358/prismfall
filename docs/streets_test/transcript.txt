@@ -1,0 +1,972 @@
+
+Back Alley: eleven moves into a wall
+====================================
+
+--- Battle start ---
+  field: BACK_ALLEY | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Blastoise!
+    >> sent out (foe): Blastoise Lv.5 [TORRENT]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> BACK_ALLEY
+  Eyes follow you from every doorway...
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Blastoise 60000/60000]
+  Mew used First Impression!
+  Mew fights the way the street taught it!
+    HP Blastoise (foe): 60000 -> 58443 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Blastoise 58443/60000]
+  Mew used Crunch!
+  Street rules!
+    HP Blastoise (foe): 58443 -> 57059 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Blastoise 57059/60000]
+  Mew used Dark Pulse!
+    HP Blastoise (foe): 57059 -> 56190 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Blastoise 56190/60000]
+  Mew used Night Slash!
+  A blade caught what little light there is!
+    HP Blastoise (foe): 56190 -> 54979 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 60000/60000 | Blastoise 54979/60000]
+  Mew used X-Scissor!
+  A blade caught what little light there is!
+    HP Blastoise (foe): 54979 -> 53595 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 6 ---
+  [Mew 60000/60000 | Blastoise 53595/60000]
+  Mew used Bug Buzz!
+  Mew came out of the cracks in the walls!
+    HP Blastoise (foe): 53595 -> 52325 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 7 ---
+  [Mew 60000/60000 | Blastoise 52325/60000]
+  Mew used Sludge Bomb!
+  Everything the gutters carry went into the attack!
+    HP Blastoise (foe): 52325 -> 51055 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 8 ---
+  [Mew 60000/60000 | Blastoise 51055/60000]
+  Mew used Flash Cannon!
+  Mew had the right tool for the job!
+    HP Blastoise (foe): 51055 -> 50490 / 60000
+  It's not very effective...
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 9 ---
+  [Mew 60000/60000 | Blastoise 50490/60000]
+  Mew used Moonblast!
+  This is no place for fairytales...
+    HP Blastoise (foe): 50490 -> 49968 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 10 ---
+  [Mew 60000/60000 | Blastoise 49968/60000]
+  Mew used Poison Jab!
+  Mew struck from behind!
+    HP Blastoise (foe): 49968 -> 48584 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 11 ---
+  [Mew 60000/60000 | Blastoise 48584/60000]
+  Mew used Ember!
+    HP Blastoise (foe): 48584 -> 48366 / 60000
+  It's not very effective...
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 12 ---
+  [Mew 60000/60000 | Blastoise 48366/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 11 turn(s)
+
+
+No field: the same eleven moves
+===============================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Blastoise!
+    >> sent out (foe): Blastoise Lv.5 [TORRENT]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Blastoise 60000/60000]
+  Mew used First Impression!
+    HP Blastoise (foe): 60000 -> 58961 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Blastoise 58961/60000]
+  Mew used Crunch!
+    HP Blastoise (foe): 58961 -> 58038 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Blastoise 58038/60000]
+  Mew used Dark Pulse!
+    HP Blastoise (foe): 58038 -> 57169 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Blastoise 57169/60000]
+  Mew used Night Slash!
+    HP Blastoise (foe): 57169 -> 56361 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 60000/60000 | Blastoise 56361/60000]
+  Mew used X-Scissor!
+    HP Blastoise (foe): 56361 -> 55438 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 6 ---
+  [Mew 60000/60000 | Blastoise 55438/60000]
+  Mew used Bug Buzz!
+    HP Blastoise (foe): 55438 -> 54461 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 7 ---
+  [Mew 60000/60000 | Blastoise 54461/60000]
+  Mew used Sludge Bomb!
+    HP Blastoise (foe): 54461 -> 53484 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 8 ---
+  [Mew 60000/60000 | Blastoise 53484/60000]
+  Mew used Flash Cannon!
+    HP Blastoise (foe): 53484 -> 53050 / 60000
+  It's not very effective...
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 9 ---
+  [Mew 60000/60000 | Blastoise 53050/60000]
+  Mew used Moonblast!
+    HP Blastoise (foe): 53050 -> 52019 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 10 ---
+  [Mew 60000/60000 | Blastoise 52019/60000]
+  Mew used Poison Jab!
+    HP Blastoise (foe): 52019 -> 51096 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 11 ---
+  [Mew 60000/60000 | Blastoise 51096/60000]
+  Mew used Ember!
+    HP Blastoise (foe): 51096 -> 50878 / 60000
+  It's not very effective...
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 12 ---
+  [Mew 60000/60000 | Blastoise 50878/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 11 turn(s)
+
+
+Back Alley: Thief, twice, into a wall holding a Smooth Rock
+===========================================================
+
+--- Battle start ---
+  field: BACK_ALLEY | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Blastoise!
+    >> sent out (foe): Blastoise Lv.5 @SMOOTHROCK [TORRENT]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> BACK_ALLEY
+  Eyes follow you from every doorway...
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Blastoise 60000/60000]
+  Mew used Thief!
+  Mew had its eye on something!
+    HP Blastoise (foe): 60000 -> 58616 / 60000
+  Mew stole the opposing Blastoise's Smooth Rock!
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Blastoise 58616/60000]
+  Mew used Thief!
+    HP Blastoise (foe): 58616 -> 57923 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Blastoise 57923/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 2 turn(s)
+
+
+No field: Thief, twice
+======================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Blastoise!
+    >> sent out (foe): Blastoise Lv.5 @SMOOTHROCK [TORRENT]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Blastoise 60000/60000]
+  Mew used Thief!
+    HP Blastoise (foe): 60000 -> 59307 / 60000
+  Mew stole the opposing Blastoise's Smooth Rock!
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Blastoise 59307/60000]
+  Mew used Thief!
+    HP Blastoise (foe): 59307 -> 58614 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Blastoise 58614/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 2 turn(s)
+
+
+Back Alley: Hustle's Vital Throw (it cannot miss)
+=================================================
+
+--- Battle start ---
+  field: BACK_ALLEY | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Blastoise!
+    >> sent out (foe): Blastoise Lv.5 [TORRENT]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [HUSTLE]
+## FIELD CHANGE: NONE -> BACK_ALLEY
+  Eyes follow you from every doorway...
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Blastoise 60000/60000]
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  Mew used Vital Throw!
+    HP Blastoise (foe): 60000 -> 58587 / 60000
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Blastoise 58587/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+No field: Hustle's Vital Throw
+==============================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Blastoise!
+    >> sent out (foe): Blastoise Lv.5 [TORRENT]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [HUSTLE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Blastoise 60000/60000]
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  Mew used Vital Throw!
+    HP Blastoise (foe): 60000 -> 58789 / 60000
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Blastoise 58789/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Back Alley: Recover, then Poison Gas, Nasty Plot, Snarl
+=======================================================
+
+--- Battle start ---
+  field: BACK_ALLEY | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Blissey!
+    >> sent out (foe): Blissey Lv.100 [NATURALCURE]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> BACK_ALLEY
+  Eyes follow you from every doorway...
+
+--- Turn 1 ---
+  [Mew 1000/60000 | Blissey 60000/60000]
+  Mew used Recover!
+    HP Mew (player): 1000 -> 21000 / 60000
+  Mew's HP was restored.
+  The opposing Blissey used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 21000/60000 | Blissey 60000/60000]
+  Mew used Poison Gas!
+    (anim: Poison)
+  The opposing Blissey was poisoned!
+  The foul air of the street turned the opposing Blissey's poison bad!
+  The opposing Blissey used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: Toxic)
+    HP Blissey (foe): 60000 -> 56250 / 60000
+  The opposing Blissey was hurt by poison!
+
+--- Turn 3 ---
+  [Mew 21000/60000 | Blissey 56250/60000 POISON]
+  Mew used Nasty Plot!
+    (anim: StatUp)
+  Mew's Special Attack rose sharply!
+  Mew has done this before!
+    (anim: StatUp)
+  Mew's Special Attack rose!
+  The opposing Blissey used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: Toxic)
+    HP Blissey (foe): 56250 -> 48750 / 60000
+  The opposing Blissey was hurt by poison!
+
+--- Turn 4 ---
+  [Mew 21000/60000 | Blissey 48750/60000 POISON]
+  Mew used Snarl!
+    HP Blissey (foe): 48750 -> 48665 / 60000
+    (anim: StatDown)
+  The opposing Blissey's Special Attack fell!
+  A snarl out of the dark is worse!
+    (anim: StatDown)
+  The opposing Blissey's Special Attack fell!
+  The opposing Blissey used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: Toxic)
+    HP Blissey (foe): 48665 -> 37415 / 60000
+  The opposing Blissey was hurt by poison!
+
+--- Turn 5 ---
+  [Mew 21000/60000 | Blissey 37415/60000 POISON]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 4 turn(s)
+
+
+Back Alley: Pickpocket comes in
+===============================
+
+--- Battle start ---
+  field: BACK_ALLEY | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [PICKPOCKET]
+## FIELD CHANGE: NONE -> BACK_ALLEY
+  Eyes follow you from every doorway...
+  Mew is among its own kind here!
+    (anim: StatUp)
+  Mew's Attack rose!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Back Alley: Anticipation comes in
+=================================
+
+--- Battle start ---
+  field: BACK_ALLEY | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [ANTICIPATION]
+## FIELD CHANGE: NONE -> BACK_ALLEY
+  Eyes follow you from every doorway...
+  Mew knows better than to relax down here!
+    (anim: StatUp)
+  Mew's Defense rose!
+  Mew's Special Defense rose!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Back Alley: Frisk comes in empty-handed
+=======================================
+
+--- Battle start ---
+  field: BACK_ALLEY | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 @SMOOTHROCK [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [FRISK]
+## FIELD CHANGE: NONE -> BACK_ALLEY
+  Eyes follow you from every doorway...
+  Mew frisked the opposing Snorlax and kept its Smooth Rock!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Back Alley: the Synthetic Seed
+==============================
+
+--- Battle start ---
+  field: BACK_ALLEY | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 @SYNTHETICSEED [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> BACK_ALLEY
+  Eyes follow you from every doorway...
+    (anim: UseItem)
+  Mew's Synthetic Seed sharpened it for the street!
+    (anim: StatUp)
+  Mew's Attack rose!
+  Mew's accuracy rose!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+Back Alley: Pursuit takes a knockout
+====================================
+
+--- Battle start ---
+  field: BACK_ALLEY | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Rattata!
+    >> sent out (foe): Rattata Lv.5 [RUNAWAY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> BACK_ALLEY
+  Eyes follow you from every doorway...
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Rattata 19/19]
+  Mew used Pursuit!
+  Street rules!
+    HP Rattata (foe): 19 -> 0 / 19
+  The opposing Rattata fainted!
+    xx fainted: Rattata (foe)
+  Mew ran its mark down!
+    (anim: StatUp)
+  Mew's Speed rose!
+  Mew is at the level cap (Lv. 100) and can't gain Exp. Points.
+  (end of round)
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+City: nine moves into a wall
+============================
+
+--- Battle start ---
+  field: CITY | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Blastoise!
+    >> sent out (foe): Blastoise Lv.5 [TORRENT]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> CITY
+  The street is loud with carts, bells and a thousand feet.
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Blastoise 60000/60000]
+  Mew used First Impression!
+  Mew fights the way the street taught it!
+    HP Blastoise (foe): 60000 -> 58443 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Blastoise 58443/60000]
+  Mew used Body Slam!
+  Mew threw itself into the bustle of the street!
+    HP Blastoise (foe): 58443 -> 56967 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Blastoise 56967/60000]
+  Mew used Hyper Voice!
+    HP Blastoise (foe): 56967 -> 55990 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Blastoise 55990/60000]
+  Mew used Pay Day!
+  Mew fights the way the street taught it!
+    HP Blastoise (foe): 55990 -> 55297 / 60000
+  Coins were scattered everywhere!
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 60000/60000 | Blastoise 55297/60000]
+  Mew used Bug Buzz!
+  Mew came out of the cracks in the walls!
+    HP Blastoise (foe): 55297 -> 54027 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 6 ---
+  [Mew 60000/60000 | Blastoise 54027/60000]
+  Mew used Sludge Bomb!
+  Smoke and soot went into the attack!
+    HP Blastoise (foe): 54027 -> 52757 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 7 ---
+  [Mew 60000/60000 | Blastoise 52757/60000]
+  Mew used Flash Cannon!
+  Mew had the right tool for the job!
+    HP Blastoise (foe): 52757 -> 52192 / 60000
+  It's not very effective...
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 8 ---
+  [Mew 60000/60000 | Blastoise 52192/60000]
+  Mew used Moonblast!
+    HP Blastoise (foe): 52192 -> 51161 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 9 ---
+  [Mew 60000/60000 | Blastoise 51161/60000]
+  Mew used Crunch!
+    HP Blastoise (foe): 51161 -> 50238 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 10 ---
+  [Mew 60000/60000 | Blastoise 50238/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 9 turn(s)
+
+
+No field: the same nine moves
+=============================
+
+--- Battle start ---
+  field: NONE | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Blastoise!
+    >> sent out (foe): Blastoise Lv.5 [TORRENT]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Blastoise 60000/60000]
+  Mew used First Impression!
+    HP Blastoise (foe): 60000 -> 58961 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Blastoise 58961/60000]
+  Mew used Body Slam!
+    HP Blastoise (foe): 58961 -> 57980 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Blastoise 57980/60000]
+  Mew used Hyper Voice!
+    HP Blastoise (foe): 57980 -> 57003 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Blastoise 57003/60000]
+  Mew used Pay Day!
+    HP Blastoise (foe): 57003 -> 56541 / 60000
+  Coins were scattered everywhere!
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 60000/60000 | Blastoise 56541/60000]
+  Mew used Bug Buzz!
+    HP Blastoise (foe): 56541 -> 55564 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 6 ---
+  [Mew 60000/60000 | Blastoise 55564/60000]
+  Mew used Sludge Bomb!
+    HP Blastoise (foe): 55564 -> 54587 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 7 ---
+  [Mew 60000/60000 | Blastoise 54587/60000]
+  Mew used Flash Cannon!
+    HP Blastoise (foe): 54587 -> 54153 / 60000
+  It's not very effective...
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 8 ---
+  [Mew 60000/60000 | Blastoise 54153/60000]
+  Mew used Moonblast!
+    HP Blastoise (foe): 54153 -> 53122 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 9 ---
+  [Mew 60000/60000 | Blastoise 53122/60000]
+  Mew used Crunch!
+    HP Blastoise (foe): 53122 -> 52199 / 60000
+  The opposing Blastoise used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 10 ---
+  [Mew 60000/60000 | Blastoise 52199/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 9 turn(s)
+
+
+City: Early Bird comes in
+=========================
+
+--- Battle start ---
+  field: CITY | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [EARLYBIRD]
+## FIELD CHANGE: NONE -> CITY
+  The street is loud with carts, bells and a thousand feet.
+  Mew was up before the street was!
+    (anim: StatUp)
+  Mew's Attack rose!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+City: Frisk comes in
+====================
+
+--- Battle start ---
+  field: CITY | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [FRISK]
+## FIELD CHANGE: NONE -> CITY
+  The street is loud with carts, bells and a thousand feet.
+  Mew looked every foe up and down!
+    (anim: StatDown)
+  The opposing Snorlax's Special Defense fell!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 1 turn(s)
+
+
+City: Work Up, Poison Gas, Recover, Recycle
+===========================================
+
+--- Battle start ---
+  field: CITY | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Blissey!
+    >> sent out (foe): Blissey Lv.100 [NATURALCURE]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 @ORANBERRY [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> CITY
+  The street is loud with carts, bells and a thousand feet.
+    (anim: EatBerry)
+    HP Mew (player): 1000 -> 1010 / 60000
+  Mew restored a little HP using its Oran Berry!
+
+--- Turn 1 ---
+  [Mew 1010/60000 | Blissey 60000/60000]
+  Mew used Work Up!
+    (anim: StatUp)
+  Mew's Attack rose!
+  Mew's Special Attack rose!
+  Mew is working a double shift!
+    (anim: StatUp)
+  Mew's Attack rose!
+  Mew's Special Attack rose!
+  The opposing Blissey used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 1010/60000 | Blissey 60000/60000]
+  Mew used Poison Gas!
+    (anim: Poison)
+  The opposing Blissey was poisoned!
+  The foul air of the street turned the opposing Blissey's poison bad!
+  The opposing Blissey used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: Toxic)
+    HP Blissey (foe): 60000 -> 56250 / 60000
+  The opposing Blissey was hurt by poison!
+
+--- Turn 3 ---
+  [Mew 1010/60000 | Blissey 56250/60000 POISON]
+  Mew used Recover!
+    HP Mew (player): 1010 -> 31010 / 60000
+  Mew's HP was restored.
+  The opposing Blissey used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: Toxic)
+    HP Blissey (foe): 56250 -> 48750 / 60000
+  The opposing Blissey was hurt by poison!
+
+--- Turn 4 ---
+  [Mew 31010/60000 | Blissey 48750/60000 POISON]
+  Mew used Recycle!
+  Mew found an Oran Berry!
+  Mew found a use for what the city threw away!
+    (anim: StatUp)
+  Mew's Special Attack rose!
+  The opposing Blissey used Splash!
+  But nothing happened!
+  (end of round)
+    (anim: Toxic)
+    HP Blissey (foe): 48750 -> 37500 / 60000
+  The opposing Blissey was hurt by poison!
+
+--- Turn 5 ---
+  [Mew 31010/60000 | Blissey 37500/60000 POISON]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 4 turn(s)
+
+
+Back Alley: Boomburst, then Thief
+=================================
+
+--- Battle start ---
+  field: BACK_ALLEY | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> BACK_ALLEY
+  Eyes follow you from every doorway...
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Boomburst!
+    HP Snorlax (foe): 60000 -> 59868 / 60000
+## FIELD CHANGE: BACK_ALLEY -> CITY
+  The noise brought the watch running! Everyone scatters into the open street.
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 59868/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Snorlax 59868/60000]
+  Mew used Thief!
+    HP Snorlax (foe): 59868 -> 59780 / 60000
+## FIELD CHANGE: CITY -> BACK_ALLEY
+  The thief bolted down a side passage, and the fight went after it!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Snorlax 59780/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 60000/60000 | Snorlax 59780/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 4 turn(s)

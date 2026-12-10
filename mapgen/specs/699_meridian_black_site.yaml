@@ -1060,4 +1060,24 @@ events:
     move: fixed
     commands:
     - {script: 'pf_trial_talk(:PG_NULL_CRADLE)'}
+- type: trainer
+  name: Researcher Halloway
+  at: [33, 44]
+  sprite: trainer_SCIENTIST
+  dir: left
+  sight: 3
+  trainer: [SCIENTIST, Halloway]
+  intro: 'Researcher Halloway: You''re not on the manifest. The Lattice has filed this battle already. I''d like to see how it''s wrong.'
+  after: 'Researcher Halloway: Every number it gave me was off. Don''t tell the Directorate.'
+  story: new_fields
+- type: trainer
+  name: Technician Fuse
+  at: [22, 41]
+  sprite: trainer_SUPERNERD
+  dir: right
+  sight: 3
+  trainer: [SUPERNERD, Fuse]
+  intro: 'Technician Fuse: Careful. In here a punch is a special move and nobody will tell me why.'
+  after: 'Technician Fuse: See? It read you wrong as well. It reads everybody wrong.'
+  story: new_fields
 raw: data/raw/699.npy

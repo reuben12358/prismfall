@@ -185,7 +185,7 @@ module Prismfall
       { :key => :EMBALMER,   :kingdom => "Antumbra",   :who => "a Vigil embalmer",
         :trainer => [:EMBALMER, "Thessaly", VERSION],       :field => :HOLLOW_CATHEDRAL },
       { :key => :WARDGUARD,  :kingdom => "Crownhaven", :who => "a Wardguard",
-        :trainer => [:WARDGUARD, "Aldous", VERSION],        :field => :GRAND_STAGE },
+        :trainer => [:WARDGUARD, "Aldous", VERSION],        :field => :CHESS_BOARD },   # the Court of Wardens' floor (2026-12-09)
       { :key => :CANTOR,     :kingdom => "Crownhaven", :who => "a Choir cantor",
         :trainer => [:CANTOR, "Anselm", VERSION],           :field => [:HOLLOW_CATHEDRAL, 2] }
     ]

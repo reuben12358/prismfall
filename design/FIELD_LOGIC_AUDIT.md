@@ -408,6 +408,50 @@ conduct and cools. So the field has two stages:
 | Not taken: Iron Ball, Slow Start, Psywave, Topsy-Turvy, Magnet Rise as a Speed boost, max-power Gyro Ball | cut | each needs a rule the player could not guess from the place |
 | No transitions | keep | nowhere further down |
 
+### Back Alley and City (added 2026-12-09, after Rejuvenation's)
+| Rule / transition | Verdict | Reason |
+|---|---|---|
+| Alley: healing restores 2/3 (a full restore is not cut) | keep | nothing mends properly down there |
+| Alley: physical Dark x1.5; knives and stingers x1.5; Bug, Poison, Steel x1.3; Fairy x0.5 | keep | street rules; no place for fairytales |
+| City: physical Normal x1.5; Bug, Poison, Steel x1.3 | keep | plain hard knocks, the cracks, the smoke, the tools |
+| A named move takes its own boost, not its type's as well | keep | one boost a move (Rejuvenation stacks them) |
+| Thief and Covet x2 when there is something to take | keep | the job is worth doing when there is a purse |
+| Smog and Poison Gas never miss and poison badly, on both | keep | the air itself |
+| Alley entry: Pickpocket, Merciless, Magician, Forewarn, Anticipation, Rattled; Frisk keeps what it finds | keep | its own kind; street sense |
+| City entry: Early Bird, Big Pecks, Rattled, Pickup; Frisk lowers Sp. Def | keep | up before the street; a patch of the square; short cuts |
+| Hustle x1.75 strong, x0.67 accurate, on both | keep | it is in the name |
+| One stage more: Nasty Plot, Snarl, Smokescreen, Fake Tears, Parting Shot (alley); Work Up, Autotomize, Shift Gear, Smokescreen (city) | keep | dirty tricks; the working day |
+| Trick, Switcheroo, Pursuit bonuses (alley); Recycle a random stat (city) | keep | coming out ahead; what the city throws away |
+| Not taken: Defiant / Download / Competitive one stage more, Stench x2, Snatch, Corrosive Gas, the Z-move rules | cut | small, and each needs its own engine hook |
+| Alley -> City: Uproar, Hyper Voice, Echoed Voice, Boomburst | keep | the noise brings the watch |
+| City -> Alley: Thief, Covet, Pursuit | keep | the fight follows the thief |
+
+### Glitch (added 2026-12-09, after Reborn's)
+| Rule / transition | Verdict | Reason |
+|---|---|---|
+| Category by type; one Special stat | keep | the oldest model of a battle, which is the one the Lattice runs |
+| Fairy moves are ??? type and keep their own category | keep | the old model has no entry for them |
+| Dragon always neutral; Bug <-> Poison super effective; Ice neutral on Fire; Ghost nothing on Psychic | keep | the old chart, errors and all |
+| Critical hits +1 stage for the species with the higher base Speed | keep | the old crit formula ran on Speed |
+| No recharge after a knockout; Blizzard 90%; self-KO moves halve Defense; Roar and Whirlwind not found | keep | each is a first-generation rule |
+| Psychic x1.2 | keep | it was the type nothing could answer |
+| Synthetic Seed: +1 Def, +1 Sp. Def, the holder is ??? type | keep | Reborn's seed |
+| Not taken: Rage lock, Sleep Talk Rest, Metronome 70+, Prankster into Dark, RKS System, Download, the Drives, made by Conversion | cut | niche, and none changes how the field is played |
+| No transitions | keep | the Lattice does not stop reading |
+
+### Mirror Arena (added 2026-12-09, after Reborn's)
+| Rule / transition | Verdict | Reason |
+|---|---|---|
+| Critical-hit stages from raised accuracy / evasion and from the target's lowered ones (up to three) | keep | hide among the images, or see through them |
+| Special no-contact single-target moves always hit a hidden target; reflected beams x2 into one | keep | the glass carries a beam round a corner |
+| Light x1.5 and never misses; Mirror Shot x2, never misses, always lowers accuracy | keep | a thousand mirrors to aim with |
+| A physical contact move that misses: 1/4 max HP to the user, one raised evasion stage off the target | keep | a charge at a reflection |
+| Entry: evasive abilities and items +1 evasion; Keen Eye, Compound Eyes and lenses +1 accuracy and Laser Focus; Illuminate lowers accuracy | keep | hard to tell from the reflections; telling the glass from the foe |
+| Screens 3 turns longer and +1 evasion; Aurora Veil without hail; Mirror Coat, Mirror Move, Double Team, Flash | keep | barriers are mirrors too |
+| The shatter: 1/4 max HP to every active Pokemon not behind cover (Reborn: 1/2) | changed | half of everyone's HP from one move was the harshest rule in Reborn's set; a quarter still makes it a decision |
+| -> Inverse on the shatter; Topsy-Turvy there brings the mirrors back | changed | Reborn leaves no field; Antumbra is the kingdom behind the glass, so that is what is behind the glass |
+| Not taken: Magic Bounce gaining evasion when it bounces a move | cut | needs a hook in the bounce itself |
+
 ### Fairy Tale
 | Rule / transition | Verdict | Reason |
 |---|---|---|

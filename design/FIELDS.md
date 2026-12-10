@@ -53,6 +53,22 @@ Map defaults: `FIELD_DEFAULTS.yaml`. Backdrop keys: `FIELD_BACKDROPS_NEEDED.md`.
   for the whole battle, every weight doubled, quick moves x0.7 and slow ones x1.3, crashing, throwing and earth moves
   x1.5 to x2. The move Gravity is its set piece: the deep answers and every foe loses half the HP it has left (boss
   Pokemon hold against it). `tools/harness/run_deep_earth.rb`.
+- **Back Alley and City (2026-12-09), after Rejuvenation's pair.** Each turns into the other. The **Back Alley**
+  (the Long Drop, the Lowlight): healing cut by a third, physical Dark x1.5, knives and stingers x1.5, Bug, Poison and
+  Steel x1.3, Fairy halved, Thief x2 when it has something to take; noise brings the watch -> City. The **City** (the
+  Smokestack Parade, Lower Crownhaven): physical Normal x1.5, the same three types x1.3, Smog that never misses and
+  poisons badly; a thief on the run -> Back Alley. `tools/harness/run_streets.rb`.
+- **Glitch (2026-12-09), after Reborn's.** The Meridian Black Site. The Lattice reads the battle by the oldest
+  rules: category by type, one Special stat (the higher of Sp. Atk and Sp. Def, attacking and defending), the old
+  type chart, critical hits by Speed, no recharge after a knockout. `tools/harness/run_glitch.rb`.
+- **Mirror Arena (2026-12-09), after Reborn's.** The Mirror Mere, the Hall of Mirrors, the Speculum. Stages of
+  accuracy and evasion become stages of critical-hit chance, beams find a hidden target (x2), light never misses, a
+  missed charge breaks a mirror on its user, and a quake shatters them all (1/4 max HP to whoever is not behind
+  cover) -> Inverse; Topsy-Turvy there puts the mirrors back. `tools/harness/run_mirror_arena.rb`.
+- **The trainers on the new fields (2026-12-09).** Seventeen trainers fight on the seven fields added today, and each
+  team was rebuilt for its field: `tools/trainer_field_sets.py` (who, where, and why each move is there),
+  `mapgen/layouts/story_new_fields.py` (the events that set a field of their own), TRAINER_FIELD_PLAYBOOK.md section
+  11, `tools/harness/run_field_trainers.rb`.
 - **Every battle has a field**: see the end of this file.
 - **Revision 24: every rule has a reason a player could guess** (`FIELD_LOGIC_AUDIT.md`). The **Glass Dunes** got
   two stages: **Hot Glass** cools into **Mirror Glass** (Reborn's Mirror Arena) after 4 rounds without Fire, and Fire
@@ -99,6 +115,10 @@ effects and the old field's after-move effects, still play out as on the old fie
 | Mindscape | Nightmare stage; Inverse (Topsy-Turvy, damaging sound moves ×3 crack the dream) |
 | Hollow Cathedral | Consecrated stage (holy moves ×3); Inverse (Topsy-Turvy, Boomburst/Shadow Force ×2) |
 | Inverse | the field it came from, else Mindscape (Topsy-Turvy) |
+| Back Alley | City (Uproar, Hyper Voice, Echoed Voice, Boomburst: the noise brings the watch) |
+| City | Back Alley (Thief, Covet, Pursuit: the fight follows the thief) |
+| Glitch | none (the Lattice does not stop reading) |
+| Mirror Arena | Inverse (Boomburst, Hyper Voice, Bulldoze, Earthquake, Magnitude, Fissure, Explosion, Self-Destruct, Tectonic Rage: every mirror shatters); Topsy-Turvy on the Inverse field brings it back |
 | Chess Board | Grand Stage (Stomping Tantrum or Tectonic Rage ×2: the board is upended) |
 | Deep Earth | none (there is nowhere further down) |
 | Starlight Arena | New Moon (Black Hole Eclipse, or Dark Void even if it fails: the light is swallowed) |

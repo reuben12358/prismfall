@@ -200,13 +200,13 @@ Legend for the last column: **→ X** = we take this idea into our field X; **ki
 | Water Surface | Non-Water Speed ×0.75, Ground moves fail, hazards sink, Electric ×1.5 vs grounded; Dive → Underwater | → WATER_SURFACE (Isenmar) |
 | Underwater | Non-Water Speed ×0.5, Fire fails, no weather, Electric ×2 and never misses | → UNDERWATER |
 | Cave | Ground hits airborne, second quake collapses the ceiling, Stealth Rock ×2; becomes many fields | → CAVE (collapse kept, more exits) |
-| Glitch | Gen 3 physical/special split by type, altered chart | idea → BLEED flavour only |
+| Glitch | Gen 3 physical/special split by type, altered chart | → **GLITCH** (2026-12-09: its own field, the Meridian Black Site) |
 | Crystal Cavern | Rock/Dragon ×1.5, Rock moves gain a cycling type, light beams ×1.3; darkness → Dark Crystal | → CRYSTAL_CAVERN (Ossaria) |
 | Murkwater Surface | Toxic water: poison damage, Water moves gain Poison; Purify/Whirlpool cleanse | → CORROSIVE_MIRE / WATER_SURFACE pollution link |
 | Mountain | Winds and throws ×1.5, Tailwind long + strong winds, Thunder never misses; hail → Snowy, eruption → Volcanic Top | → MOUNTAIN |
 | Snowy Mountain | Mountain plus Ice; Rock gains Ice; Fire ×0.5 | → SNOWY_MOUNTAIN (Isenmar) |
 | Holy Field | Normal hits Ghost/Dark super effectively; legendary signature moves boosted; curses lifted | → HOLLOW_CATHEDRAL stage 2 (Consecrated) |
-| Mirror Arena | Accuracy/evasion games; reflected beams ×2 vs evasive targets; shattering hurts everyone | → INVERSE / MINDSCAPE mirror details |
+| Mirror Arena | Accuracy/evasion games; reflected beams ×2 vs evasive targets; shattering hurts everyone | → **MIRROR_ARENA** (2026-12-09: its own field, the Mirror Mere and the Palace of Glass; it shatters into INVERSE) |
 | Fairy Tale | Fairy/Steel/slicing ×1.5, Dragon ×2, Steel ×2 vs dragons, Fire gains Dragon, armour raises defences | → FAIRY_TALE (Elowen's Gloaming) |
 | Dragon's Den | Dragon/Fire ×1.5, Water/Ice ×0.5, Dragon defences ×1.3, Stealth Rock becomes Fire, Magma Armor immune to Fire | → DRAGONS_DEN (Ashkaar) |
 | Flower Garden 1–5 | Grows by tending, cut by blades/fire; Grass/Bug/Swarm/Overgrow scale per stage | → FLOWER_GARDEN (kept, deepened) |
@@ -230,8 +230,8 @@ Legend for the last column: **→ X** = we take this idea into our field X; **ki
 | Colosseum | KOs grant the highest stat of the fallen, no forced switches, switch in speed order | → COLOSSEUM (Nadir) |
 | Infernal | Hellfire: Fire ×2 vs Ghost, Dark/Fire ×1.5, Torment and Heal Block deal damage | — (tone) |
 | Concert Venue 1–4 | Hype ladder; damage rolls min/max at the extremes; sleepers woken by noise | → GRAND_STAGE applause stages |
-| Back Alley | Healing −33%, item thieves doubled, Frisk steals | → NEW_MOON stage 3 / Nadir streets |
-| City | Physical Normal ×1.5, Bug/Poison/Steel ×1.3, street-smart abilities | idea for Zenith streets (NEON_GRID default) |
+| Back Alley | Healing −33%, item thieves doubled, Frisk steals | → **BACK_ALLEY** (2026-12-09: its own field, the Long Drop and the Lowlight); New Moon's Lamplight keeps its thieves |
+| City | Physical Normal ×1.5, Bug/Poison/Steel ×1.3, street-smart abilities | → **CITY** (2026-12-09: its own field, the Smokestack Parade and Lower Crownhaven) |
 | Deux Finalis | Story finale fusing dimensions | → PRISM_ARENA / BLEED |
 
 ### 4.3 Desolation additions
