@@ -202,6 +202,13 @@ if ENV["DEMO_PLAN"].to_s.start_with?("battlecheck")
         Prismfall.gym_battle(g[:index], :can_lose => true)
       end
 
+      # the Prism Arena as reworked on 2026-12-09: flares, a Plate ascending at a knockout (the backdrop swap through
+      # the EBDX bridge), the chord. Valen's Final, both sides on the AI.
+      bc("prism_arena", bc_team(100), 14) do
+        setBattleRule("canLose"); setBattleRule("field", :PRISM_ARENA)
+        TrainerBattle.start(:CHAMPION_VALEN, "Valen", 0)
+      end
+
       # ----- the player's own actions
       three = lambda { |lv| [mon(:GARCHOMP, lv, [:EARTHQUAKE, :DRAGONCLAW]), mon(:TOGEKISS, lv, [:AIRSLASH]), mon(:MILOTIC, lv, [:SURF])] }
       bcp("p_catch", three.call(50), [[:ball, :ULTRABALL]] * 5, 4) { setBattleRule("canLose"); WildBattle.start(:CATERPIE, 3) }

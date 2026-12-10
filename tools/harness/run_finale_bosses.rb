@@ -383,7 +383,12 @@ rows = []
 BREAKS.clear; OVERLAYS.clear
 $player.party = [god(mk(:BLISSEY, 100, [:SEISMICTOSS, :SOFTBOILED], :LEFTOVERS))]
 log = run("Valen's Zygarde (Standard, 2 bars) against 100 damage a round on the Prism Arena",
-          :setup => recording(rows, proc { |_battle, _b| :SEISMICTOSS }) { |battle|
+          # The Final's Plates move at knockouts since 2026-12-09 (no timer). His ace is alone in this test, so nothing
+          # is knocked out: the Plates are raised twice by hand ([:turn], what a bar break calls) to draw his lines.
+          :setup => recording(rows, proc { |battle, _b|
+            plates = FieldEffects.state(battle)[:prism]
+            plates[:turn].call(battle) if plates && [2, 5].include?(battle.turnCount)
+            :SEISMICTOSS }) { |battle|
             f = battle.battlers[1]
             st = f && bs.state_for(f)
             st ? [st.bars_left, f.form, f.hp, f.totalhp] : nil }) do

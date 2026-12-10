@@ -76,6 +76,11 @@ module Harness
                               :types => b.pbTypes(true), :foe_hp => foe_b&.hp, :field => @battle.field_effect,
                               :stage => @battle.field_stage, :weather => @battle.field.weather,
                               :borrowed => FieldEffects.borrowed_fields(@battle).dup }
+            # PRISM_ARENA's default since 2026-12-09 is knockout-driven (no timer; tools/harness/run_prism_arena.rb covers
+            # it). These probes wait for an overlay to turn up, so they ask for the timed tour of all eighteen.
+            if field == :PRISM_ARENA && (pr = FieldEffects.state(@battle)[:prism]) && pr[:mode] == :answer
+              pr[:set_order].call(@battle, nil, :curated)
+            end
             step = queue.shift
             step = step.call(@battle, b) if step.is_a?(Proc)
             if step.nil?

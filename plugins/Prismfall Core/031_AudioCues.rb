@@ -228,11 +228,12 @@ if defined?(EventHandlers)
     }
   )
 
-  # The Prism Arena turns to its next borrowed field.
+  # The Prism Arena takes on a gym field: a Plate ascending at a knockout (the first one rises out of the arena's own
+  # light, so an empty old list counts), or the Plates turning on a boss's timer. Falling back to its own light is silent.
   EventHandlers.add(:prismfall_field_overlay_changed, :prismfall_audio_cue,
     proc { |_battle, field_id, old_ids, new_ids|
       next if field_id != :PRISM_ARENA
-      next if old_ids.nil? || old_ids.empty? || old_ids == new_ids
+      next if new_ids.nil? || new_ids.empty? || old_ids == new_ids
       Prismfall::AudioCue.se(:prism_swell)
     }
   )

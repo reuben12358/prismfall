@@ -244,16 +244,20 @@ if i2 && i3
   turns = t[i2...i3].scan(/--- Turn \d+ ---/).length
   check("K6: the Bleed lasts one full turn", turns == 1, turns)
 end
+# Since 2026-12-09 the Prism Arena's Plates move at a knockout ("The X Plate ascends!"), not on a timer ("The Plates
+# turn!", still used by the timed modes). The story hooks fire on either; so do these counts.
+PLATES_MOVE = /The Plates turn!|ascends! The arena becomes/
 strong_team
 setBattleRule("field", :PRISM_ARENA)
 log = Harness.run_battle("K8", seed: 5) { Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 8) }
 check("K8 (Redeemed): at the first Plates turn he tears the Gauntlet off and the arena goes still",
-      log.errors.empty? && log.text.include?("Not like this") && log.text.scan("The Plates turn!").length == 1, log.errors.first)
+      log.errors.empty? && log.text.include?("Not like this") && log.text.scan(PLATES_MOVE).length == 1,
+      [log.errors.first, log.text.include?("Not like this"), log.text.scan(PLATES_MOVE).length])
 strong_team
 setBattleRule("field", :PRISM_ARENA)
 Prismfall.state.custom[:valen_crystal] = 0
 log = Harness.run_battle("Final", seed: 5) { TrainerBattle.start(:CHAMPION_VALEN, "Valen", 0) }
-turns = log.text.scan("The Plates turn!").length
+turns = log.text.scan(PLATES_MOVE).length
 check("the Final: one crystal line per Plates turn (#{turns}); the stage is kept for the Coronation",
       turns > 0 && log.text.scan("The crystal climbs Valen's throat").length == turns && FieldEffects::StoryHooks.valen_crystal == [turns, 4].min,
       [turns, log.text.scan("The crystal climbs").length, FieldEffects::StoryHooks.valen_crystal])
@@ -307,8 +311,11 @@ strong_team
 setBattleRule("field", :PRISM_ARENA)
 log, rows = inv_run.call("Hijack Aurelius", 8) { setBattleRule("canLose"); TrainerBattle.start(:GILDED_AURELIUS, "Aurelius", 0) }
 check("the Hijack (Aurelius v0): :PRISM_ARENA running Inverse from turn 1 (Normal on Golurk x2, not immune)",
-      own_errors(log).empty? && rows.first && rows.first[:field] == :PRISM_ARENA && rows.first[:eff][:NORMAL] == 2.0 && inv_ok.call(rows, true) &&
-      log.text.include?("the Prism field turns inside out!"), [rows.first, own_errors(log).first])
+      # the oracle is the plain chart inverted: it holds until a Plate ascends, since the gym field a knockout brings
+      # may have type rules of its own (the old timer only ever brought Volcanic and Water Surface in eight rounds)
+      own_errors(log).empty? && rows.first && rows.first[:field] == :PRISM_ARENA && rows.first[:eff][:NORMAL] == 2.0 &&
+      rows.first[:borrowed].nil? && inv_ok.call(rows.select { |r| r[:borrowed].nil? }, true) &&
+      log.text.include?("the Prism field turns inside out!"), [rows.first, own_errors(log).first, rows.map { |r| r[:borrowed] }])
 check("...and it holds under every Plates turn", rows.map { |r| r[:borrowed] }.compact.uniq.length >= 2 && rows.all? { |r| r[:overlay] },
       rows.map { |r| [r[:turn], r[:borrowed], r[:overlay]] })
 # A test Pokemon that can't be knocked out and hits as hard as asked (a logic check, not balance).

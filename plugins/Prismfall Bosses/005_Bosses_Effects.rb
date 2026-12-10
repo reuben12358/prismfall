@@ -28,6 +28,7 @@ module Prismfall
         end
         apply_prism_interval(battle)
         apply_prism_order_once(battle)
+        apply_prism_timed(battle)
         sync_prism_followers(battle) if battle.instance_variable_get(:@prismfall_prism_dirty) && battle.decision == 0
       ensure
         battle.instance_variable_set(:@prismfall_bosses_busy, false)
@@ -507,6 +508,23 @@ module Prismfall
           battle.instance_variable_set(flag, true)
         end
       end
+    end
+
+    # The arena's default since 2026-12-09 is that the trainers' knockouts choose the Plate (no timer). A boss whose
+    # trick is to follow the turning (:follow_prism: NULL re-indexing its Memory), or one that says :prism_timed => true,
+    # turns the Plates on its own clock: while it is on the field the arena runs the timed tour of all eighteen, as it
+    # always did. A boss with :prism_order (Arceus) has set its own timed order by then and is left alone.
+    def self.apply_prism_timed(battle)
+      return if battle.instance_variable_get(:@prismfall_prism_timed_done)
+      pr = prism_state(battle)
+      return if !pr || pr[:mode] != :answer || !pr[:set_order].respond_to?(:call)
+      wants = boss_battlers(battle).any? do |b|
+        d = state_for(b).data
+        resolve(d[:prism_timed]) || d[:follow_prism]
+      end
+      return if !wants
+      battle.instance_variable_set(:@prismfall_prism_timed_done, true)
+      pr[:set_order].call(battle, nil, :curated)
     end
 
     # Turns the Plates now through the arena's own announced :turn.

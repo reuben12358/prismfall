@@ -106,3 +106,37 @@ Nothing in Reborn or Rejuvenation works this way, and it says what the game is a
 Art: the ring of eighteen Plates drawn into `field_prism_arena`, with the lit and dark ones overlaid live.
 Cost: the field file and its tests are Claude's (about a day with the harness); the finale bosses' tuning would
 need one pass after it.
+
+## Part 3. Built: the Prism Arena rework (2026-12-09, Reuben: "yeah go for it")
+
+What Part 2 proposed is in `plugins/Prismfall Field Effects/136_Field_PrismArena.rb`.
+
+| Rule | In the game |
+|---|---|
+| Flare | The first damaging move of each type a side lands is x1.3 and lights that Plate for the side ("The Flame Plate flared for your team!"). Once per type per side. A wild Pokémon has no ring. |
+| Ascend | A knockout raises the Plate of the blow. After that turn the arena takes on that type's gym field, until the next knockout. Each Plate ascends once. |
+| Chord | The side that lights six Plates recovers 1/4 HP on its active Pokémon and sheds lowered stats, once. At five the game says one more rings it. |
+| Timed order | Kept for the bosses written around it: Arceus (`:prism_order`, three fields a bar) and Voss's Silvally (`:follow_prism`). A new boss key `:prism_timed => true` asks for it by name. |
+
+**Checked.** `tools/harness/run_prism_arena.rb`, 29 of 29 (report in `docs/prism_arena_test/`). Every other suite is where
+it was before the rework (finale bosses 96 of 98 and Mega 75 of 79 are the data failures already listed for you). In the
+real engine, Valen's Final on the new arena ran 10 turns with four ascensions (Grand Stage, Mindscape, Colosseum, Flower
+Garden), each swapping the backdrop through the bridge, no exception (`BC_ONLY=prism_arena`, battle check).
+
+**Changed outside the field file.** Bosses 002/004/005 (`apply_prism_timed`); Core `031_AudioCues.rb` (the swell also
+plays for the first ascension); `probes.rb`, `run_story_hooks.rb`, `run_finale_bosses.rb` (they counted "The Plates
+turn!"); `run_ruin_route.rb` (the last gauntlet's two-wins-in-a-row check gets eight seeded attempts, not three: the test
+party wins each bout about five times in six on the old arena and the new).
+
+**For Gemini (art and feel, your lane):**
+
+1. **The ring HUD.** Nothing on screen shows which Plates are lit. `FieldEffects.prism_ring(battle)` returns it:
+   `:lit => {0 => [types], 1 => [types]}`, `:spent`, `:ascendant`, `:pending`, `:chord`, `:chord_at`, `:mode`. Eighteen
+   pips in Plate order, lit for each side, the ascendant one raised, would do it.
+2. **A flare and an ascension animation.** Both are message-only today; the ascension has the `prism_swell` cue.
+3. **Valen's lines.** "The crystal climbs Valen's throat..." now fires at each ascension, so it follows the knockouts.
+   Read it in a full fight and say if it is too often.
+
+**Wants a tuning pass (mine, after Reuben has played it):** Valen's lead order was written to the old cycle; the
+bracket draws, Kestrel K8 and K9, and the Ruin Route's last gauntlet were tuned on the clock too. Measured so far, AI on
+both sides over 12 seeds: Valen v1 8 wins before and 10 after; Aurelius v0 11 before and 10 after.

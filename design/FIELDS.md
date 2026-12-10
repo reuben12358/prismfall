@@ -27,6 +27,15 @@ Map defaults: `FIELD_DEFAULTS.yaml`. Backdrop keys: `FIELD_BACKDROPS_NEEDED.md`.
 - **Stages** on Grand Stage (applause), Neon Grid (Blackout), Desert (Superbloom), Colosseum (Frenzy), Mindscape
   (Nightmare), Hollow Cathedral (Consecrated), New Moon (Abyss, Lamplight), Dragon's Den (Awakened), Cave (cracked
   ceiling), Wildfire (Embers), Glass Dunes (Hot Glass, Mirror Glass) and Flower Garden (5 growth stages).
+- **The Prism Arena answers the trainers (2026-12-09).** It used to be a clock: every 3 turns the next gym field, in a
+  fixed order, whoever was winning. Now the eighteen Plates react to what is played. **Flare:** the first damaging
+  move of each type a side lands is x1.3 and lights that Plate for the side. **Ascend:** a knockout raises the Plate
+  of the blow, and after that turn the arena takes on that type's gym field until the next knockout (each Plate
+  once). **Chord:** the side that lights six Plates heals 1/4 HP and sheds its lowered stats, once. So coverage is
+  paid for, the finishing move picks the next field, and a team of one type gets one flare. Wild Pokémon have no
+  ring. The timed order is kept for the bosses that are written around it: Arceus (three fields a bar, announced a
+  turn ahead) and Voss's Silvally (`:follow_prism`, the timed tour of all eighteen). `FieldEffects.prism_ring(battle)`
+  gives a HUD the ring; `tools/harness/run_prism_arena.rb` tests the rules.
 - **Every battle has a field**: see the end of this file.
 - **Revision 24: every rule has a reason a player could guess** (`FIELD_LOGIC_AUDIT.md`). The **Glass Dunes** got
   two stages: **Hot Glass** cools into **Mirror Glass** (Reborn's Mirror Arena) after 4 rounds without Fire, and Fire
@@ -73,7 +82,7 @@ effects and the old field's after-move effects, still play out as on the old fie
 | Mindscape | Nightmare stage; Inverse (Topsy-Turvy, damaging sound moves ×3 crack the dream) |
 | Hollow Cathedral | Consecrated stage (holy moves ×3); Inverse (Topsy-Turvy, Boomburst/Shadow Force ×2) |
 | Inverse | the field it came from, else Mindscape (Topsy-Turvy) |
-| The Bleed, Prism Arena | none (they borrow other fields' effects in rotation; on the Steamline and the Glass Dunes the Bleed only echoes the war's fields) |
+| The Bleed, Prism Arena | none (they borrow other fields' effects: the Bleed in rotation, and on the Steamline and the Glass Dunes only from the war's fields; the Prism Arena at each knockout, the field of the blow's type) |
 | Grand Stage, Neon Grid, New Moon | stage changes only |
 
 ## Silkwood (`:SILKWOOD`)
@@ -908,10 +917,12 @@ Bleed-scarred badlands where grime-dwellers thrive: sludge carries strange affli
 
 > The eighteen Plates blaze in a ring above Crownhaven's arena!
 
-The Festival finale. Every 3 turns the Plates turn and the arena takes on the next gym field, in a fixed order announced a turn ahead.
+The Festival finale. The eighteen Plates answer the trainers: each flares once for each side, and a knockout makes the Plate of the blow ascend.
 
-- Opening: the Plates rest for 3 turns. Then every 3 turns they turn, and the arena takes on a gym field's effects.
-- Each turn is announced one turn ahead. Fixed order: Fire, Water, Grass, Electric, Ice, Fighting, Ground, Poison, Flying, Psychic, Bug, Rock, Ghost, Dark, Fairy, Steel, Dragon, Normal.
+- Flare: the first damaging move of each type your side lands is x1.3 and lights that Plate for your side. Each Plate flares once for each side.
+- Ascend: a knockout makes the Plate of the blow ascend. After that turn the arena takes on that type's gym field, until the next knockout. Each Plate ascends once.
+- Chord: the side that lights six Plates rings them, once. Its active Pokémon recover 1/4 HP and lose their lowered stats.
+- Against Arceus the Plates turn by its own order, three to a bar, announced a turn ahead. It has no ring of its own.
 - Multitype Pokémon take the ascendant Plate's type; Judgment and Nature Power strike with it.
 - Super-effective hits on Pokémon of the ascendant type x1.2. Holding the ascendant Plate heals 1/16 HP a turn.
 - Tri Attack x1.3, Prismatic Laser x1.2. Borrowed fields never transform the arena.
@@ -1035,5 +1046,5 @@ Snowy Mountain, …).
   Borderlands blend their two kingdoms.
 - **Exceptions:** the tutorial battle (Kestrel K1 at Ferrow's Landing) has no field; gyms, bosses and set pieces set
   their own field in the event; Safari-style battles (Royal Chase) have no moves and so no field; Festival bracket
-  rounds are fought on the cycling Prism Arena, as the story has them (set per opponent in `FIELD_DEFAULTS.yaml` →
+  rounds are fought on the Prism Arena (2026-12-09: the Plates answer the trainers, see its section), as the story has them (set per opponent in `FIELD_DEFAULTS.yaml` →
   `exceptions.trainers`; the Temple-Arena's Grand Stage is only the fallback for an opponent not listed there).

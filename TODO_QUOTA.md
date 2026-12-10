@@ -40,6 +40,12 @@ entries; the numbers below are that file's):
 - [x] 3.12: the map checker's `TRIAL_<id>` assumption. Fixed 2026-12-09, and it found six quest givers that raised `No TALK entry` when spoken to (240 x2, 247, 248, 300, 306); removed, and skipped in `story_sidequests_reboot.py`.
 - [ ] **(Gemini)** 11.6: `[GLACIER_SCOUT,Sten]` in the Ch20 script against `[HARPOONER,Sten]` in the PBS. 11.5: the 18 doubles `python3 -I tools/check_duplicate_cast.py` lists.
 
+Added 2026-12-09 night, the Prism Arena rework (`gemini_recommends/2026-12-09_claude-kestrel-fight-feel-and-prism-arena/PROPOSAL.md`, Part 3):
+
+- [x] The arena answers the trainers: flare, ascend, chord (`136_Field_PrismArena.rb`; `run_prism_arena.rb` 29 of 29; Valen's Final run in the engine). Arceus and Voss keep the timed order.
+- [ ] **(Gemini)** A ring HUD from `FieldEffects.prism_ring(battle)`, and a flare and an ascension animation. Valen's crystal line now fires at each ascension: too often?
+- [ ] Tuning pass on the new rules: Valen's lead order, the bracket draws, Kestrel K8 and K9, the Ruin Route's last gauntlet.
+
 ---
 
 ## 1. Maps

@@ -75,6 +75,7 @@ module Prismfall
       apply_prism_interval(battle)
       Array(resolve(st.data[:intro])).each { |m| battle.pbDisplay(text(m, battler.pbThis)) }
       apply_prism_order_once(battle)
+      apply_prism_timed(battle)
       EventHandlers.trigger(:prismfall_boss_entered, battle, battler, st.id)
     end
 

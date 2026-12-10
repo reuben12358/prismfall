@@ -1,0 +1,694 @@
+
+Flare: Flamethrower twice, then Surf, into a Trainer's wall
+===========================================================
+
+--- Battle start ---
+  field: PRISM_ARENA | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.5 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> PRISM_ARENA
+  The eighteen Plates blaze in a ring above Crownhaven's arena!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Flamethrower!
+    HP Snorlax (foe): 60000 -> 58730 / 60000
+  The Flame Plate flared for your team!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 58730/60000]
+  Mew used Flamethrower!
+    HP Snorlax (foe): 58730 -> 57753 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Snorlax 57753/60000]
+  Mew used Surf!
+    HP Snorlax (foe): 57753 -> 56483 / 60000
+  The Splash Plate flared for your team!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Snorlax 56483/60000]
+  Mew used Surf!
+    HP Snorlax (foe): 56483 -> 55506 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 60000/60000 | Snorlax 55506/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 4 turn(s)
+
+
+Flare: a Trainer's Pokemon hits the player
+==========================================
+
+--- Battle start ---
+  field: PRISM_ARENA | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.5 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> PRISM_ARENA
+  The eighteen Plates blaze in a ring above Crownhaven's arena!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Body Slam!
+    HP Mew (player): 60000 -> 57917 / 60000
+  The Blank Plate flared for the opposing team!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 57917/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Body Slam!
+    HP Mew (player): 57917 -> 56321 / 60000
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 56321/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Body Slam!
+    HP Mew (player): 56321 -> 54725 / 60000
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 54725/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 3 turn(s)
+
+
+Flare: a wild Pokemon has no ring
+=================================
+
+--- Battle start ---
+  field: PRISM_ARENA | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.5 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> PRISM_ARENA
+  The eighteen Plates blaze in a ring above Crownhaven's arena!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Body Slam!
+    HP Mew (player): 60000 -> 58404 / 60000
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 58404/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Body Slam!
+    HP Mew (player): 58404 -> 56808 / 60000
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 56808/60000 | Snorlax 60000/60000]
+  Mew used Ember!
+    HP Snorlax (foe): 60000 -> 59998 / 60000
+  The Flame Plate flared for your team!
+  The wild Snorlax used Body Slam!
+    HP Mew (player): 56808 -> 55212 / 60000
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 55212/60000 | Snorlax 59998/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 3 turn(s)
+
+
+Ascend: knockouts with Fire, Water, Fire again, then a quiet round, then Grass
+==============================================================================
+
+--- Battle start ---
+  field: PRISM_ARENA | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Rattata!
+    >> sent out (foe): Rattata Lv.5 [RUNAWAY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> PRISM_ARENA
+  The eighteen Plates blaze in a ring above Crownhaven's arena!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Rattata 19/19]
+  Mew used Flamethrower!
+    HP Rattata (foe): 19 -> 0 / 19
+  The opposing Rattata fainted!
+    xx fainted: Rattata (foe)
+  The Flame Plate flared for your team!
+  The Flame Plate rises over the fallen! After this turn, the arena becomes the Volcanic Field!
+  Mew is at the level cap (Lv. 100) and can't gain Exp. Points.
+  (end of round)
+  The Flame Plate ascends! The arena becomes the Volcanic Field!
+  Youngster Tester sent out Rattata!
+    >> sent out (foe): Rattata Lv.5 [RUNAWAY]
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Rattata 19/19]
+  Mew used Surf!
+    HP Rattata (foe): 19 -> 0 / 19
+  The opposing Rattata fainted!
+    xx fainted: Rattata (foe)
+  The Splash Plate flared for your team!
+  The Splash Plate rises over the fallen! After this turn, the arena becomes the Water Surface!
+  (end of round)
+  The Splash Plate ascends! The arena becomes the Water Surface!
+  Youngster Tester sent out Rattata!
+    >> sent out (foe): Rattata Lv.5 [RUNAWAY]
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Rattata 19/19]
+  Mew used Ember!
+  The flames hissed into steam on the waves...
+    HP Rattata (foe): 19 -> 0 / 19
+  The opposing Rattata fainted!
+    xx fainted: Rattata (foe)
+  (end of round)
+  Youngster Tester sent out Rattata!
+    >> sent out (foe): Rattata Lv.5 [RUNAWAY]
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Rattata 19/19]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Rattata used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 60000/60000 | Rattata 19/19]
+  Mew used Energy Ball!
+    HP Rattata (foe): 19 -> 0 / 19
+  The opposing Rattata fainted!
+    xx fainted: Rattata (foe)
+  The Meadow Plate flared for your team!
+  The Meadow Plate rises over the fallen! After this turn, the arena becomes the Flower Garden!
+  (end of round)
+  The Meadow Plate ascends! The arena becomes the Flower Garden!
+  Youngster Tester sent out Rattata!
+    >> sent out (foe): Rattata Lv.5 [RUNAWAY]
+
+--- Turn 6 ---
+  [Mew 60000/60000 | Rattata 19/19]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 5 turn(s)
+
+
+No knockout: eight quiet rounds
+===============================
+
+--- Battle start ---
+  field: PRISM_ARENA | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> PRISM_ARENA
+  The eighteen Plates blaze in a ring above Crownhaven's arena!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 6 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 7 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 8 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 9 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 8 turn(s)
+
+
+Chord: six types in six rounds, the foe growling all the while
+==============================================================
+
+--- Battle start ---
+  field: PRISM_ARENA | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> PRISM_ARENA
+  The eighteen Plates blaze in a ring above Crownhaven's arena!
+
+--- Turn 1 ---
+  [Mew 20000/60000 | Snorlax 60000/60000]
+  Mew used Ember!
+    HP Snorlax (foe): 60000 -> 59961 / 60000
+  The Flame Plate flared for your team!
+  The opposing Snorlax used Growl!
+    (anim: StatDown)
+  Mew's Attack fell!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 20000/60000 | Snorlax 59961/60000]
+  Mew used Water Gun!
+    HP Snorlax (foe): 59961 -> 59922 / 60000
+  The Splash Plate flared for your team!
+  The opposing Snorlax used Growl!
+    (anim: StatDown)
+  Mew's Attack fell!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 20000/60000 | Snorlax 59922/60000]
+  Mew used Vine Whip!
+    HP Snorlax (foe): 59922 -> 59888 / 60000
+  The Meadow Plate flared for your team!
+  The opposing Snorlax used Growl!
+    (anim: StatDown)
+  Mew's Attack fell!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 20000/60000 | Snorlax 59888/60000]
+  Mew used Thunder Shock!
+    HP Snorlax (foe): 59888 -> 59849 / 60000
+  The Zap Plate flared for your team!
+  The opposing Snorlax used Growl!
+    (anim: StatDown)
+  Mew's Attack fell!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 20000/60000 | Snorlax 59849/60000]
+  Mew used Powder Snow!
+    HP Snorlax (foe): 59849 -> 59810 / 60000
+  The Icicle Plate flared for your team!
+  Five Plates burn for your team. One more rings the chord!
+  The opposing Snorlax used Growl!
+    (anim: StatDown)
+  Mew's Attack fell!
+  (end of round)
+
+--- Turn 6 ---
+  [Mew 20000/60000 | Snorlax 59810/60000]
+  Mew used Confusion!
+    HP Snorlax (foe): 59810 -> 59737 / 60000
+  The Mind Plate flared for your team!
+  Six Plates ring together! A chord sounds for your team!
+    HP Mew (player): 20000 -> 35000 / 60000
+  Mew was steadied by the chord!
+  The opposing Snorlax used Growl!
+    (anim: StatDown)
+  Mew's Attack fell!
+  (end of round)
+
+--- Turn 7 ---
+  [Mew 35000/60000 | Snorlax 59737/60000]
+  Mew used Rock Throw!
+    HP Snorlax (foe): 59737 -> 59688 / 60000
+  The Stone Plate flared for your team!
+  The opposing Snorlax used Growl!
+    (anim: StatDown)
+  Mew's Attack fell!
+  (end of round)
+
+--- Turn 8 ---
+  [Mew 35000/60000 | Snorlax 59688/60000]
+  Mew used Ember!
+    HP Snorlax (foe): 59688 -> 59658 / 60000
+  The opposing Snorlax used Growl!
+    (anim: StatDown)
+  Mew's Attack fell!
+  (end of round)
+
+--- Turn 9 ---
+  [Mew 35000/60000 | Snorlax 59658/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 8 turn(s)
+
+
+The old tour on request: set_order(nil, :curated)
+=================================================
+
+--- Battle start ---
+  field: PRISM_ARENA | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> PRISM_ARENA
+  The eighteen Plates blaze in a ring above Crownhaven's arena!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The Flame Plate begins to glow... After the next turn, the arena becomes the Volcanic Field!
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The Plates turn! The Flame Plate blazes, and the arena becomes the Volcanic Field!
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The Splash Plate begins to glow... After the next turn, the arena becomes the Water Surface!
+
+--- Turn 6 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The Plates turn! The Splash Plate blazes, and the arena becomes the Water Surface!
+
+--- Turn 7 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 8 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The Meadow Plate begins to glow... After the next turn, the arena becomes the Flower Garden!
+
+--- Turn 9 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 8 turn(s)
+
+
+A custom order (a boss's bar): two fields, timed
+================================================
+
+--- Battle start ---
+  field: PRISM_ARENA | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> PRISM_ARENA
+  The eighteen Plates blaze in a ring above Crownhaven's arena!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The Dread Plate begins to glow... After the next turn, the arena becomes the New Moon!
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The Plates turn! The Dread Plate blazes, and the arena becomes the New Moon!
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The Iron Plate begins to glow... After the next turn, the arena becomes the Factory!
+
+--- Turn 6 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The Plates turn! The Iron Plate blazes, and the arena becomes the Factory!
+
+--- Turn 7 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 8 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The Dread Plate begins to glow... After the next turn, the arena becomes the New Moon!
+
+--- Turn 9 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+  The Plates turn! The Dread Plate blazes, and the arena becomes the New Moon!
+
+--- Turn 10 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 9 turn(s)
+
+
+A boss forces the Plates in the default mode ([:turn] at a bar break)
+=====================================================================
+
+--- Battle start ---
+  field: PRISM_ARENA | weather: None | terrain: None
+  Oh! A wild Snorlax appeared!
+  Go! Mew!
+    >> sent out (player): Mew Lv.100 [SYNCHRONIZE]
+## FIELD CHANGE: NONE -> PRISM_ARENA
+  The eighteen Plates blaze in a ring above Crownhaven's arena!
+
+--- Turn 1 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 2 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  The Flame Plate ascends! The arena becomes the Volcanic Field!
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  The Splash Plate ascends! The arena becomes the Water Surface!
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  Mew used Splash!
+  But nothing happened!
+  The wild Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 5 ---
+  [Mew 60000/60000 | Snorlax 60000/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 4 turn(s)
+
+
+Contract: keys, Multitype and Judgment follow the ascendant Plate
+=================================================================
+
+--- Battle start ---
+  field: PRISM_ARENA | weather: None | terrain: None
+  You are challenged by Youngster Tester!
+  Youngster Tester sent out Rattata!
+    >> sent out (foe): Rattata Lv.5 [RUNAWAY]
+  Go! Arceus!
+    >> sent out (player): Arceus Lv.100 [MULTITYPE]
+## FIELD CHANGE: NONE -> PRISM_ARENA
+  The eighteen Plates blaze in a ring above Crownhaven's arena!
+
+--- Turn 1 ---
+  [Arceus 60000/60000 | Rattata 19/19]
+  Arceus used Flamethrower!
+    HP Rattata (foe): 19 -> 0 / 19
+  The opposing Rattata fainted!
+    xx fainted: Rattata (foe)
+  The Flame Plate flared for your team!
+  The Flame Plate rises over the fallen! After this turn, the arena becomes the Volcanic Field!
+  Arceus is at the level cap (Lv. 100) and can't gain Exp. Points.
+  (end of round)
+  The Flame Plate ascends! The arena becomes the Volcanic Field!
+  Arceus's Multitype resonated with the Flame Plate! It became the Fire type!
+  Youngster Tester sent out Snorlax!
+    >> sent out (foe): Snorlax Lv.100 [IMMUNITY]
+
+--- Turn 2 ---
+  [Arceus 60000/60000 | Snorlax 60000/60000]
+  Arceus used Judgment!
+  Arceus drew fire up from the magma!
+    HP Snorlax (foe): 60000 -> 59809 / 60000
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 3 ---
+  [Arceus 60000/60000 | Snorlax 59809/60000]
+  Arceus used Splash!
+  But nothing happened!
+  The opposing Snorlax used Splash!
+  But nothing happened!
+  (end of round)
+
+--- Turn 4 ---
+  [Arceus 60000/60000 | Snorlax 59809/60000]
+  battle result code: 3
+  
+RESULT: fled/forfeit after 3 turn(s)

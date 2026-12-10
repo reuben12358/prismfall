@@ -204,6 +204,7 @@ script first said "version 21", but 20–22 are K2. Juno's Ch21 partner is still
 - **Valen** (`CHAMPION_VALEN,Valen`, ace 96): Bronzong, Lapras "Ferry", Kingdra, Gallade (**Hard Mega Gallade**), Volcarona,
   **Zygarde** (50%, **Power Construct** → Complete Forme below half HP). Field: `:PRISM_ARENA`; party order now follows the
   arena's Plate cycle (Bronzong, Volcarona, Kingdra, Gallade, Lapras, Zygarde), see the playbook §5.
+  (2026-12-09: the arena no longer cycles on a timer, see §7's note; the order is a lead order now and is due a second look.)
 - **Voss** (`MERIDIAN_VOSS,Aurelian`, ace **100**, `:PRISM_ARENA`): Klinklang, Magnezone, Golurk "Gilder", Archaludon,
   Porygon-Z, **Silvally "NULL"** (RKS System, starts with Steel Memory, form 8). **Field-team hook ("Project NULL"):** whenever
   `:PRISM_ARENA` cycles to a gym field, if Voss owns Silvally, set its item to that field's type Memory (form follows via the
@@ -303,6 +304,16 @@ with `PRISM_PREPARED=1`, 60 fights a cell; `PRISM_FOE_NOMEGA=1` is the same figh
 MEGA_EVOLUTION.md §8.
 
 ## 7. True finale — Arceus boss spec (for Core / Field Effects / EBDX Bridge)
+
+> **2026-12-09, the arena's rework.** Outside this fight the Prism Arena no longer turns on a timer: Plates flare
+> once a side, a knockout raises the Plate of the blow, six lit Plates ring a chord (design/FIELDS.md, Prism Arena).
+> **This fight keeps its timed order** (`:prism_order` puts the arena in its `:custom` mode, three fields a bar,
+> telegraphed), so everything below still holds. What is new here: the player's Plates still flare (x1.3, once per
+> type) and the player's chord still rings at six; Arceus is a wild boss, has no ring, and gets neither. Voss keeps
+> the timed tour too (`:follow_prism` → `:curated`). **Valen does not**: his party order was written to the old
+> cycle (§6) and now only matters as a lead order, so his fight, the bracket draws, Kestrel K8/K9 and the Ruin
+> Route's last gauntlet all want a tuning pass on the new rules. Measured so far (AI on both sides, 12 seeds, the
+> Ruin Route test party): Valen v1 8/12 before, 10/12 after; Aurelius v0 11/12 before, 10/12 after.
 
 Core already runs this stage through `EliteBattle.bossBattle(:ARCEUS, 100, 1, false, options)` on `:PRISM_ARENA`
 (SYSTEMS.md §6). This section supplies the numbers and the phase logic.
