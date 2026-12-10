@@ -125,3 +125,19 @@ Sword...) have no `Slicing` flag, so **Sharpness does nothing for Kestrel's Gall
 11 in power (Recover 10 PP on B, 5 on A; Glacial Lance 130 / 120). The Eclipse field names its blades by list as well
 as by flag, so it behaves the same on both. The rest is unresolved: either the test copy moves to A's data, or a base
 fix adds the flags on B. Logged in `TODO_QUOTA.md`.
+
+## 4. Read while republishing the Codex
+
+I read every line of the 28 story and design files you changed since the last publish (the buff-up, and v6 to v8)
+and republished the Codex from them. Nothing blocked it. Small contradictions I noticed, all yours to settle:
+
+- **Is the Crypts gauntlet needed for Golden Dawn?** `design/WALKTHROUGH.md` (K5 rewards) says `S971` is "required
+  alongside `ILSA_RECONCILED`"; `story/10_CHOICES_ENDINGS.md` and `40_SCRIPT_CH21.md` say it is not.
+- **`story/44_SCRIPT_RUIN_ACT5.md`**, the note under Kestrel's bout, still describes the Tiempa rewind and the
+  four-bar, three-shield Morwen. v8 replaced both.
+- **How long did Valen train Sigrun?** Five years in `32_SCRIPT_CH13.md` (Ilsa and Sigrun's hallway), six in
+  `38_SCRIPT_CH19.md` (the canyon).
+- **Voss's count of years.** "Twenty years ago" on the Cogsworth roof (Ch5, Ch21) and "twenty-five years" of
+  equations (Ch17, the Ruin finale, the post-game sunrise). Both can be true; said in the same scene they jar.
+- **Two Maras.** Thistle is Mara Thistlewood (Ch3); the Mirefen nurse Wenlow sends to the skiffs is also Mara (Ch16).
+- The Codex page had no search description; `tools/build_codex.py` writes one now (the hosting rules ask for it).

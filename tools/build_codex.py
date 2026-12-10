@@ -168,6 +168,7 @@ def main():
     page = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Prismfall Codex</title>
+<meta name="claude:search" content="The Prismfall Codex is the reference book of Pok&eacute;mon Prismfall, a fan-made role-playing game: its story bible, chapter scripts, walkthrough, world map, battle field rules and design notes, gathered on one page. A reader picks a chapter from the contents panel, or searches, and reads it like a long book page. It looks like a calm illuminated codex in serif type. Also a game bible, design document, script collection or story wiki.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
