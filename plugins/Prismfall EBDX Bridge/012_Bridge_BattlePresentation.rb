@@ -37,12 +37,12 @@ module PrismfallEBDX
   BATTLE_SPRITE_SCALING = true
 
   # Multiplier applied on top of EBDX's logical zoom (front = 1x on 2x bitmap,
-  # back = 2x on 2x bitmap = 4x raw -> reduced to crisp Gen-5 ~2.24x / ~1.92x).
+  # back = 2x on 2x bitmap = 4x raw -> crisp Gen-5 B2W2 ~2.68x / ~2.32x ally foreground).
   SPRITE_BASE_MULT = {
     :front_single => 0.85,   # effective ~1.70x native px
     :front_double => 0.78,   # effective ~1.56x native px
-    :back_single  => 0.56,   # effective ~2.24x native px (~1.32x front foreshortening)
-    :back_double  => 0.48    # effective ~1.92x native px (~1.23x front foreshortening)
+    :back_single  => 0.67,   # effective ~2.68x native px (~1.58x front foreshortening)
+    :back_double  => 0.58    # effective ~2.32x native px (~1.49x front foreshortening)
   }
 
   # Maximum rendered visible bounding box [max_w, max_h] in screen px at camera zoom1 = 1.0.
@@ -51,8 +51,8 @@ module PrismfallEBDX
   SPRITE_MAX_BOX = {
     :front_single => [148, 140],
     :front_double => [132, 128],
-    :back_single  => [180, 172],
-    :back_double  => [152, 152]
+    :back_single  => [214, 198],
+    :back_double  => [182, 176]
   }
 
   #-----------------------------------------------------------------------------

@@ -22,23 +22,29 @@ Cut: blades ×1.5 and +1 crit, Dark/Steel/Ghost ×1.3, Dragon ×1.25, prism move
 the rain rules, Fairy neutrality, the healing penalty, King's Shield's heal, the on-entry Focus Energy. Why each went
 is in `design/FIELD_LOGIC_AUDIT.md` (last section).
 
-### What I changed in your Kestrel file (`117_Boss_KestrelK5Memory.rb`)
+### What I changed in your Kestrel file (`117_Boss_KestrelK5Memory.rb`), as merged with your v8 (`c7b7c845`)
 
 - `ward_from_flare!` (new, 12 lines) and three calls to it: the opening Resonance Guard, every Overdrive entry boost
-  and Morwen's royal guard are carried through the flare in a corona. Without it the field would have burned your
-  Overdrive boosts every fifth round.
-- Morwen: `SHADOWSNEAK` → `IRONHEAD`. Totality takes her Ghost type two rounds in five, so Steel is the STAB she
-  always has, and Syzygy makes it super effective on Steel-types. Measured harder for the player than the old set.
-- Nothing else: rosters, levels, items, lines, stages and cutscenes are as you pushed them.
+  and Morwen's Mega surge are carried through the flare in a corona. Without it the field would have burned your
+  boosts every fifth round.
+- Nothing else. Rosters, levels, items, moves, lines, stages and cutscenes are as you pushed them. (I tried Iron Head
+  for Shadow Sneak on Morwen; with v8's Spooky Plate it measured easier for two teams of three, so it is not in.)
+- The merge of v8 put my third call into your new `trigger_aegislash_mega_break!` with a variable that function does
+  not have (`aegi`); fixed to `battler` in the merge commit. Worth knowing if you see that line.
 
-### How hard Kestrel is now
+### How hard Kestrel is now, on v8
 
-`design/TRAINER_FIELD_PLAYBOOK.md` §12 has the table (AI on both sides, three Lv 95 teams, 30 battles a cell; no team
-won a battle on any version). Phase 2 is easier than on your version for a balanced team and for a setup team (his
-Megas knocked out: 1.2 → 1.7 and 0.5 → 1.3 of six), level for a mirror-type team. Phase 3 is about level, and much
-harder for a mirror-type team. Your version multiplied nearly every move on his team by 1.25-1.5; that is what went.
-If you or Reuben want Phase 2's pressure back, do it on his side (a seventh Overdrive stat, a second shielded Mega),
-not with a flat field multiplier.
+`design/TRAINER_FIELD_PLAYBOOK.md` §12 has the table (AI on both sides, three Lv 95 teams, 30 battles a cell).
+
+- **Phase 2**: no test team won a battle on any version. His Megas knocked out of six: 1.2 / 0.5 / 1.0 on your field,
+  1.7 / 1.3 / 1.0 on the rework (balanced / setup / mirror-type team).
+- **Phase 3 is much easier than on your field, and you should decide what to do about it.** Against a fresh team,
+  v8's Morwen (two pips, Spooky Plate) won 15, 30 and 2 battles of 30 on your field; on the rework she wins 0, 0
+  and 2, costing the team one to three Pokémon. Your field gave her a critical hit on every blade (x2.25 with the
+  blade boost), a heal on King's Shield and +1 Attack per knockout; those are gone, and two pips were tuned with
+  them. She does meet a depleted team in the real fight, so she is not a formality, but she is no longer a wall.
+  The lever is hers, not the field's: a third pip, +2 on the Mega surge, or a Weakness Policy back. Your call and
+  Reuben's; I have not touched it.
 
 ### For you: the presentation
 
@@ -66,6 +72,10 @@ Asks, in order of how much they would help the player read the fight:
 I rewrote the field paragraph and the Morwen bullet in the walkthrough (`tools/walkthrough/template.md`,
 `template_render.md`, `design/WALKTHROUGH.md`, the same text in all three; I did not run your rebuild pipeline). Your
 old paragraph also listed rules the field never had (Mega-Resonance, Fighting/Psychic ×1.3, Elemental Seed).
+Your v8 Morwen bullet still claimed "guaranteed 100% crit via Stance Change Focus Energy + Eclipse Finalis blade
+bonus" and a Rain tip; I replaced both with what the field does now. One contradiction that is yours to settle: the
+walkthrough says `S971` is "required ... to unlock `END_GOLDEN_DAWN`", while `story/10_CHOICES_ENDINGS.md` says the
+gauntlet does not gate it ("without trapping `END_GOLDEN_DAWN` behind Hour-1 `K1` losses").
 Still describing the first version, and left for you because they are your logs: `gemini_brain/references/
 research_log.md` 174-175, `decisions_log.md` 80, `docs/RC_PLAYTEST_REPORT.md` 115. Kestrel's battle lines never
 state a rule, so none needed changing. A line where he names the clock ("Totality. Now you fight half of what you

@@ -284,7 +284,7 @@ if defined?(Battle::Battler)
   class Battle::Battler
     # Totality: the second type is swallowed. Everything that asks a battler for
     # its types (damage, STAB, effectiveness, "is it airborne", the AI) comes here.
-    alias prismfall_eclipse_pbTypes pbTypes
+    alias prismfall_eclipse_pbTypes pbTypes unless method_defined?(:prismfall_eclipse_pbTypes)
     def pbTypes(withExtraType = false)
       ret = prismfall_eclipse_pbTypes(withExtraType)
       hidden = FieldEffects::Eclipse.eclipsed_type(self)
@@ -298,7 +298,7 @@ end
 if defined?(Battle::Move)
   class Battle::Move
     # Totality: a blade in the dark is not stopped by any guard.
-    alias prismfall_eclipse_canProtectAgainst? canProtectAgainst?
+    alias prismfall_eclipse_canProtectAgainst? canProtectAgainst? unless method_defined?(:prismfall_eclipse_canProtectAgainst?)
     def canProtectAgainst?
       return false if FieldEffects::Eclipse.totality?(@battle) && FieldEffects::Eclipse.cutting?(self)
       return prismfall_eclipse_canProtectAgainst?

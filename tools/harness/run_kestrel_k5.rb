@@ -108,22 +108,33 @@ assert_eq("Ruin Route unaffected by Festival.started?", k5.eligible_for_secret_f
 Prismfall::Festival.started_stub = false
 assert_eq("Pre-Festival Normal re-verified eligible before Festival", k5.eligible_for_secret_fight?(route: :normal), true)
 
-# 4b. Verify v7 upgrades: Textless transitions, deterministic [0,2,4]/[1,3,5] Past K1 split,
-#     Poké Ball throw on 1A/1C/1E, forced Set Mode, Eclipse Finalis field,
-#     Adv Anim #1 -> Shatter CG -> Adv Anim #2 -> REAL retriggered B2W2 Overdrive VS Cut-In
-#     (:RIVAL_KESTREL_OVERDRIVE "Unbound Blade"), Tiempa-Rewind "I will NOT lose!" ->
-#     Strong 4-Bar / 3-Shield Custom Eclipse Sovereign Aegislash ("Morwen") -> Closing Anim,
-#     Custom Battle - Kestrel Last Stand BGM, and Global 2v2 getRealVector math!
+# 4b. Verify v8 upgrades: Textless transitions (including zero text after Stage 1A KO!),
+#     deterministic [0,2,4]/[1,3,5] Past K1 split, PartyLineupEBDX 6-ball preview hook,
+#     Poké Ball throw on 1A/1C/1E, Stage 1E ends cleanly back to Map 485/482 Overworld
+#     Dialogue -> Adv Anim #1 -> Shatter CG -> Adv Anim #2 -> REAL retriggered B2W2 Overdrive
+#     VS Cut-In (:RIVAL_KESTREL_OVERDRIVE "Unbound Blade"), seamless Aegislash Return
+#     (NO literal clockwork time rewind!), 2-Shield-Pip Aegislash (bars: 2, Spooky Plate)
+#     that MEGA EVOLVES LIVE into Custom Eclipse Sovereign Aegislash when Shield Bar #1 breaks
+#     with ONE unified stat surge (~2.5s), Custom Remix-Style Battle - Kestrel Last Stand v2,
+#     larger Ally Pokémon scaling (+20%), and Global 2v2 getRealVector math!
 assert_eq("Stage 1A Normal opening challenge line", k5.opening_challenge_line.include?("settle the score"), true)
 assert_eq("Stage 1A opening dialogue line present", k5.opening_dialogue_line.include?("Voss's iron"), true)
 assert_eq("trigger_opening_resonance! defined", k5.respond_to?(:trigger_opening_resonance!), true)
+assert_eq("trigger_aegislash_mega_break! defined", k5.respond_to?(:trigger_aegislash_mega_break!), true)
 assert_eq("Present field is :ECLIPSE_FINALIS", k5::PRESENT_FIELD, :ECLIPSE_FINALIS)
-assert_eq("Phase 3 Aegislash Morwen Lv 100 spec", [k5::PHASE3_AEGISLASH_SPEC[:species], k5::PHASE3_AEGISLASH_SPEC[:name], k5::PHASE3_AEGISLASH_SPEC[:level]], [:AEGISLASH, "Morwen", 100])
+assert_eq("Phase 3 Aegislash Morwen Lv 100 Spooky Plate spec",
+          [k5::PHASE3_AEGISLASH_SPEC[:species], k5::PHASE3_AEGISLASH_SPEC[:name],
+           k5::PHASE3_AEGISLASH_SPEC[:level], k5::PHASE3_AEGISLASH_SPEC[:item]],
+          [:AEGISLASH, "Morwen", 100, :SPOOKYPLATE])
 assert_eq("Phase 3 Aegislash has King's Shield + Slicing moves", k5::PHASE3_AEGISLASH_SPEC[:moves].include?(:KINGSSHIELD) && k5::PHASE3_AEGISLASH_SPEC[:moves].include?(:SACREDSWORD), true)
-assert_eq("STAGE_END_DIALOGUE removes Past 1B/1D and Present 1C text",
-          [k5::STAGE_END_DIALOGUE[:normal][:stage_1b], k5::STAGE_END_DIALOGUE[:normal][:stage_1c], k5::STAGE_END_DIALOGUE[:normal][:stage_1d],
-           k5::STAGE_END_DIALOGUE[:ruin][:stage_1b], k5::STAGE_END_DIALOGUE[:ruin][:stage_1c], k5::STAGE_END_DIALOGUE[:ruin][:stage_1d]],
-          [[], [], [], [], [], []])
+assert_eq("STAGE_END_DIALOGUE removes Stage 1A-1E in-battle text (zero text on 1A KO -> Past 1B; 1E -> Overworld Dialogue)",
+          [k5::STAGE_END_DIALOGUE[:normal][:stage_1a], k5::STAGE_END_DIALOGUE[:normal][:stage_1b],
+           k5::STAGE_END_DIALOGUE[:normal][:stage_1c], k5::STAGE_END_DIALOGUE[:normal][:stage_1d],
+           k5::STAGE_END_DIALOGUE[:normal][:stage_1e],
+           k5::STAGE_END_DIALOGUE[:ruin][:stage_1a], k5::STAGE_END_DIALOGUE[:ruin][:stage_1b],
+           k5::STAGE_END_DIALOGUE[:ruin][:stage_1c], k5::STAGE_END_DIALOGUE[:ruin][:stage_1d],
+           k5::STAGE_END_DIALOGUE[:ruin][:stage_1e]],
+          Array.new(10) { [] })
 assert_eq("STAGE_END_DIALOGUE has stage_3 Aegislash lines", k5::STAGE_END_DIALOGUE[:normal][:stage_3].length >= 1 && k5::STAGE_END_DIALOGUE[:ruin][:stage_3].length >= 1, true)
 
 k5_src = File.read(File.join(ROOT, "plugins/Prismfall Bosses/117_Boss_KestrelK5Memory.rb"), encoding: "UTF-8")
@@ -136,18 +147,31 @@ assert_eq("Deterministic Past K1 [0, 2, 4] and [1, 3, 5] split (NO .shuffle)",
           k5_src.lines.none? { |l| !l.strip.start_with?("#") && l.include?(".shuffle") }, true)
 assert_eq("Present Stages 1C & 1E use :present_throw (real Poké Ball throw)",
           k5_src.scan("stage_kind: :present_throw").length == 2, true)
+assert_eq("Stage 1E exits cleanly to Map 485/482 Overworld Dialogue (:exit_to_intermission)",
+          k5_src.include?("transition_mode: :exit_to_intermission"), true)
+assert_eq("PartyLineupEBDX 6-ball preview hook wired for Stage 1A/1C/1E",
+          k5_src.include?("class PartyLineupEBDX") && k5_src.include?("PF_K5_PREVIEW_BALL"), true)
 assert_eq("Phase 2 uses :vs_reenter & overdrive: true",
           k5_src.include?("transition_mode: :vs_reenter") && k5_src.include?("overdrive: true"), true)
-assert_eq("Phase 3 Aegislash upgraded to 4 bars (3 Rift Shields)", k5_src.include?(":bars            => 4"), true)
+assert_eq("Phase 3 Aegislash lowered to 2 shield pips (bars: 2)", k5_src.include?(":bars            => 2, # 2 Shield Pips"), true)
+assert_eq("Phase 3 live Mega Evolution on Shield Bar #1 break wired",
+          k5_src.include?(":prismfall_boss_bar_broken") &&
+          k5_src.include?("trigger_aegislash_mega_break!") &&
+          k5_src.include?("aegislash_mega_evolved?"), true)
 assert_eq("Phase 3 custom Eclipse Sovereign sprite hook wired",
           k5_src.include?("PF_AEGISLASH_ECLIPSE_SHIELD") && k5_src.include?("PF_AEGISLASH_ECLIPSE_BLADE"), true)
 assert_eq("Custom Battle - Kestrel Last Stand BGM wired", k5_src.include?("Battle - Kestrel Last Stand"), true)
 
+bp_src = File.read(File.join(ROOT, "plugins/Prismfall EBDX Bridge/012_Bridge_BattlePresentation.rb"), encoding: "UTF-8")
+assert_eq("Ally back-sprite scaling bumped (+20% fuller foreground)",
+          bp_src.include?(":back_single  => 0.67") && bp_src.include?(":back_double  => 0.58"), true)
+
 cg_src = File.read(File.join(ROOT, "plugins/Prismfall Cutscenes/022_RebootAnimations_And_StoryCG.rb"), encoding: "UTF-8")
-assert_eq("Dual Adv Anims + Tiempa Rewind + Closing Victory Anim defined",
+assert_eq("Dual Adv Anims + Seamless Aegislash Return (NO clockwork dial!) + Closing Victory Anim defined",
           cg_src.include?("def self.kestrel_overdrive_anim_1") &&
           cg_src.include?("def self.kestrel_overdrive_anim_2") &&
-          cg_src.include?("def self.kestrel_tiempa_rewind_anim") &&
+          cg_src.include?("def self.kestrel_aegislash_return_anim") &&
+          !cg_src.include?("Minute & Hour hands whipping") &&
           cg_src.include?("def self.kestrel_final_victory_anim"), true)
 
 assert_eq("Eclipse Finalis battleback SD + HD exist on disk",
@@ -192,10 +216,10 @@ load File.join(ROOT, "plugins/Prismfall EBDX Bridge/015_Bridge_DoublesAnimFix.rb
 FakeBattle2v2 = Struct.new(:sides) { def pbSideSize(s); sides[s]; end }
 FakeScene2v2  = Struct.new(:battle, :sprites)
 fscene = FakeScene2v2.new(FakeBattle2v2.new([2, 2]), {})
-v_f1 = PrismfallEBDX.compute_real_vector(fscene, 1, false)  # ex=249 (+15 right of 234 -> shift left, vector[0] < -272)
-v_f3 = PrismfallEBDX.compute_real_vector(fscene, 3, false)  # ex=211 (-23 left of 234 -> shift right, vector[0] > -272)
-v_p0 = PrismfallEBDX.compute_real_vector(fscene, 0, true)   # ex=106 (-10 left of 116 -> shift right, vector[0] > 238)
-v_p2 = PrismfallEBDX.compute_real_vector(fscene, 2, true)   # ex=163 (+47 right of 116 -> shift left, vector[0] < 238)
+v_f1 = PrismfallEBDX.compute_real_vector(fscene, 1, false)
+v_f3 = PrismfallEBDX.compute_real_vector(fscene, 3, false)
+v_p0 = PrismfallEBDX.compute_real_vector(fscene, 0, true)
+v_p2 = PrismfallEBDX.compute_real_vector(fscene, 2, true)
 assert_eq("2v2 getRealVector foe slot 1 shifts camera left (not -96 off-screen!)", v_f1[0] < -272 && v_f1[0] > -340, true)
 assert_eq("2v2 getRealVector foe slot 3 shifts camera right (fixes stock wrong-sign bug!)", v_f3[0] > -272 && v_f3[0] < -180, true)
 assert_eq("2v2 getRealVector player slot 0 shifts camera right", v_p0[0] > 238 && v_p0[0] < 280, true)
@@ -211,4 +235,4 @@ assert_eq("Dynamic Title Ruin -> title_ruin", Prismfall::DynamicTitle.title_name
 missing_panos = Prismfall::Panoramas::MAP_PANORAMAS.values.uniq.reject { |p| pbResolveBitmap("Graphics/Panoramas/#{p}") }
 assert_eq("All 5 Parallax Panoramas exist on disk", missing_panos, [])
 
-puts "\nALL REBOOT, KESTREL K5 v7 & 2V2 ANIMATION HARNESS CHECKS PASSED 100%!"
+puts "\nALL REBOOT, KESTREL K5 v8 & 2V2 ANIMATION HARNESS CHECKS PASSED 100%!"

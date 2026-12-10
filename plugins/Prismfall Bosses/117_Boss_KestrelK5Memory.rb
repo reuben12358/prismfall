@@ -135,31 +135,26 @@ module Prismfall
     ].freeze
 
     # Act 5 Phase 3 Surprise Immediate Continuation: Kestrel's Aegislash ("Morwen")!
+    # Starts as standard Aegislash on Shield Bar 1 -> Mega Evolves LIVE into Eclipse
+    # Sovereign Aegislash the instant Shield Bar #1 breaks! (Spooky Plate avoids
+    # Weakness Policy double-stat-popup stall!)
     PHASE3_AEGISLASH_SPEC = {
       species: :AEGISLASH,
       name: "Morwen",
       level: 100,
-      item: :WEAKNESSPOLICY,
+      item: :SPOOKYPLATE,
       ability: :STANCECHANGE,
       evs: { HP: 252, ATTACK: 252, SPECIAL_DEFENSE: 4 },
-      # Iron Head, not Shadow Sneak, since the Eclipse rework (2026-12-10): Totality takes her Ghost type
-      # for two rounds in five, so a Steel attack is the STAB she always has, and Syzygy makes it super
-      # effective on the Steel-types brought in to wall her. Measured harder than the old set on that field.
-      moves: [:KINGSSHIELD, :SHADOWCLAW, :SACREDSWORD, :IRONHEAD]
+      moves: [:KINGSSHIELD, :SHADOWCLAW, :SACREDSWORD, :SHADOWSNEAK]
     }.freeze
 
     STAGE_END_DIALOGUE = {
       normal: {
-        stage_1a: [
-          "Kestrel: Wait—that footwork... you're still baiting my left shoulder?!"
-        ],
+        stage_1a: [],
         stage_1b: [],
         stage_1c: [],
         stage_1d: [],
-        stage_1e: [
-          "Kestrel: No... NOT YET! My wrist is burning right through Voss's iron—",
-          "Kestrel: If this gauntlet is what's keeping me from reaching you..."
-        ],
+        stage_1e: [],
         stage_2: [
           "Kestrel: ...All six down. Even with everything roaring at once..."
         ],
@@ -168,16 +163,11 @@ module Prismfall
         ]
       },
       ruin: {
-        stage_1a: [
-          "Kestrel: That opening... even after burning seven kingdoms, your hands still move the exact same way."
-        ],
+        stage_1a: [],
         stage_1b: [],
         stage_1c: [],
         stage_1d: [],
-        stage_1e: [
-          "Kestrel: Not here... I can't let you cross this gate while I can still stand!",
-          "Kestrel: Even if Voss's gauntlet tears my wrist apart..."
-        ],
+        stage_1e: [],
         stage_2: [
           "Kestrel: ...All six down. Still wasn't enough to stop you..."
         ],
@@ -188,13 +178,14 @@ module Prismfall
     }.freeze
 
     @active_overdrive = false
+    @aegislash_mega_evolved = false
     @active_stage_kind = nil      # nil | :open | :present_throw | :split | :overdrive | :aegislash
     @active_stage_key  = nil      # :stage_1a .. :stage_3
     @active_route      = :normal  # :normal | :ruin
     @overdrive_done    = {}
     @boss_defs_registered = false
     @last_loaded_kestrel_ver = nil
-    @transition_mode = nil        # nil | :enter | :vs_reenter | :seamless | :exit
+    @transition_mode = nil        # nil | :enter | :vs_reenter | :seamless | :exit_to_intermission | :exit
     @curtain_vp = nil
     @curtain_sp = nil
     @curtain_snap = nil
@@ -206,8 +197,11 @@ module Prismfall
     def self.transition_mode;  @transition_mode;  end
     def self.active_stage?;    !@active_stage_kind.nil?; end
     def self.stage_kind;       @active_stage_kind; end
+    def self.active_stage_key; @active_stage_key; end
     def self.active_route;     @active_route; end
     def self.overdrive_active?; !!@active_overdrive; end
+    def self.aegislash_mega_evolved?; !!@aegislash_mega_evolved; end
+    def self.set_aegislash_mega_evolved!(val); @aegislash_mega_evolved = !!val; end
     def self.last_active_indices; @last_active_indices; end
     def self.record_active_indices!(arr); @last_active_indices = arr; end
 
@@ -380,20 +374,12 @@ module Prismfall
       end
       if !Prismfall::Bosses.exists?(PHASE3_AEGISLASH_BOSS_ID)
         Prismfall::Bosses.register(PHASE3_AEGISLASH_BOSS_ID, {
-          :bars            => 4, # 3 FULL Rift Shields + Final Sovereign Bar!
+          :bars            => 2, # 2 Shield Pips on HUD: Bar 1 Standard Aegislash -> Live Mega Evolution -> Final Bar 2!
           :status_immunity => true,
           :can_run         => false,
           :vfx_theme       => :overdrive,
-          :break_message   => "Morwen's eclipse barrier shattered like thunder across Eclipse Finalis!",
-          :on_break        => [
-            { :bar => 1, :stats => { :ATTACK => 1, :DEFENSE => 1, :SPECIAL_DEFENSE => 1 }, :cure_status => :all,
-              :message => "Morwen's eclipse barrier cracked—royal steel surged across its shield!" },
-            { :bar => 2, :stats => { :ATTACK => 2, :SPEED => 1 }, :cure_status => :all,
-              :message => "Morwen's blade shrieked across Eclipse Finalis—its stance burned violet-gold!" },
-            { :bar => 3, :stats => { :ATTACK => 1, :DEFENSE => 1, :SPECIAL_DEFENSE => 1, :SPEED => 1 },
-              :cure_status => :all,
-              :message => "Kestrel: One last blade, Morwen—SHOW THEM EVERYTHING WE HAVE!" }
-          ]
+          :break_message   => "Morwen's shield shattered—blazing Resonance surged between Kestrel and his blade!",
+          :on_break        => { :cure_status => :all }
         })
       end
       @boss_defs_registered = true
@@ -622,20 +608,49 @@ module Prismfall
       ward_from_flare!(battle, foes)
     end
 
-    # Battle-start Special Mechanic on Phase 3 (:aegislash):
-    # Golden royal guard pulse right as Aegislash ("Morwen") takes the stage on its own!
+    # Battle-start beat on Phase 3 (:aegislash):
+    # Standard Aegislash ("Morwen") enters cleanly with ZERO multi-stat popup spam!
+    # Its Mega Evolution & single unified stat surge fire when Shield Bar #1 breaks.
     def self.trigger_aegislash_entry!(battle)
       return if !battle || battle.decision != 0
       aegi = battle.allOtherSideBattlers(0).find { |b| b && !b.fainted? }
       return if !aegi
-      battle.pbDisplay(_INTL("Morwen's golden blade rang across Eclipse Finalis! Its royal guard awakened!"))
-      show_anim = true
-      [:DEFENSE, :SPECIAL_DEFENSE].each do |stat_id|
-        next if !aegi.pbCanRaiseStatStage?(stat_id, aegi)
-        aegi.pbRaiseStatStage(stat_id, 1, aegi, show_anim)
-        show_anim = false
+      battle.pbDisplay(_INTL("Morwen returned to Kestrel's side—refusing to let the battle end!"))
+    end
+
+    # Live Mid-Battle Mega Evolution when Aegislash's 1st Shield Bar breaks!
+    # Standard Aegislash -> EBDX MegaEvolution2 burst -> Custom Eclipse Sovereign Aegislash
+    # + ONE unified stat-up animation & ONE crisp message (~2.5s total, zero 30s spam!).
+    def self.trigger_aegislash_mega_break!(battle, battler)
+      return if !battle || !battler || battler.fainted? || @aegislash_mega_evolved
+      if @active_route == :ruin
+        battle.pbDisplayPaused(_INTL("Kestrel: Morwen—burn through the veil! MEGA EVOLVE!"))
+      else
+        battle.pbDisplayPaused(_INTL("Kestrel: Morwen—eclipse everything! MEGA EVOLVE!"))
       end
-      ward_from_flare!(battle, aegi)
+      @aegislash_mega_evolved = true
+      if battle.scene.respond_to?(:pbCommonAnimation)
+        battle.pbCommonAnimation("MegaEvolution2", battler)
+      end
+      if battle.scene && battle.scene.respond_to?(:sprites) && !defined?(EliteBattle)
+        sp = battle.scene.sprites["pokemon_#{battler.index}"]
+        sp.setPokemonBitmap(battler.pokemon, false) if sp && sp.respond_to?(:setPokemonBitmap)
+      end
+      battle.scene.pbRefreshOne(battler.index) if battle.scene.respond_to?(:pbRefreshOne)
+      battle.pbDisplay(_INTL("Morwen Mega Evolved into Eclipse Sovereign Aegislash!"))
+
+      # Apply Mega Sovereign stats in ONE single animation + ONE single line (no 30s buff spam!)
+      raised = false
+      [:ATTACK, :DEFENSE, :SPECIAL_DEFENSE, :SPEED].each do |st_id|
+        next if battler.stages[st_id] >= 6
+        battler.stages[st_id] = [battler.stages[st_id] + 1, 6].min
+        raised = true
+      end
+      if raised
+        battle.pbCommonAnimation("StatUp", battler)
+        battle.pbDisplay(_INTL("Eclipse Resonance surged through Morwen's Attack, Defense, Sp. Def, and Speed!"))
+      end
+      ward_from_flare!(battle, battler)   # her Mega surge rides through the Diamond Ring's flare
     end
 
     # Special Action triggered on Phase 2 Singles entry: LIVE Mega Evolution + Stat Boost!
@@ -951,6 +966,7 @@ module Prismfall
                   intermediate: true, stage_kind: :split, stage_key: :stage_1d)
 
         # TRANSITION 4 (Past -> Present) -> STAGE 1E: Final Present Double Battle (Mons #5 & #6 WITH Poké Ball throw!)
+        # Ends cleanly back onto Map 485 / Map 482 so Overworld Dialogue plays BEFORE the 3-Act Intermission!
         fracture_transition(to_past: false, route: @active_route)
         $player.party = present_state.map { |b| Marshal.load(b) }
         reorder_party_preserving_leads!($player.party, present_leads)
@@ -958,15 +974,31 @@ module Prismfall
         w3 = PHASE1_ROSTER[4..5].map { |s| build_pkmn(s, shield_id: PHASE1_SHIELD_BOSS_ID) }
         t1e = build_trainer("Kestrel", w3, allow_mega: true)
         return false if !run_stage(t1e, size: "double", field: present_field, can_lose: false,
-                                   music: "Battle - Kestrel", transition_mode: :seamless,
+                                   music: "Battle - Kestrel", transition_mode: :exit_to_intermission,
                                    intermediate: true, stage_kind: :present_throw, stage_key: :stage_1e)
 
         #-----------------------------------------------------------------------
-        # 3-ACT REJUVENATION V14 DAMIEN/NIM-STYLE INTERMISSION:
-        #   Advanced Animation #1 -> Pic Text Shatter CG -> Advanced Animation #2
+        # POST-PHASE-1 OVERWORLD DIALOGUE (Back on Map 485 Crypts / Map 482 Gate!)
+        # Followed directly by the 3-Act Rejuvenation Damien/Nim Intermission:
+        #   Overworld Dialogue -> Adv Anim #1 -> Pic Text Shatter CG -> Adv Anim #2
         #   -> RETRIGGER REAL B2W2 Battle VS Cut-In (:RIVAL_KESTREL_OVERDRIVE!)
+        #   -> Phase 2 6v6 Singles!
         #-----------------------------------------------------------------------
         pbMEStop rescue nil
+        if defined?(pbMessage)
+          Prismfall::Portrait.new_conversation if defined?(Prismfall::Portrait) && Prismfall::Portrait.respond_to?(:new_conversation)
+          if @active_route == :ruin
+            pbMessage(_INTL("\\pf[KESTREL,sad]Kestrel: ...Six down. Even my old tricks couldn't slow you down for a single breath."))
+            pbMessage(_INTL("\\pf[KESTREL,angry]Kestrel: No—I can't let you cross the Eighteen Gates while I can still stand! My wrist is burning straight through Voss's iron!"))
+            pbMessage(_INTL("\\pf[KESTREL,angry]Kestrel: If breaking this gauntlet is the only way left to stop you... then so be it!"))
+          else
+            pbMessage(_INTL("\\pf[KESTREL,sad]Kestrel: ...Hah. Twelve years of grinding under Voss's iron, and you STILL read my left shoulder every single time."))
+            pbMessage(_INTL("\\pf[KESTREL,angry]Kestrel: Wait—my wrist is burning right through the latch. All six of them are screaming to come back out."))
+            pbMessage(_INTL("\\pf[KESTREL,angry]Kestrel: If this gauntlet is what's keeping me from reaching you... then watch what happens when I stop holding back!"))
+          end
+          Prismfall::Portrait.new_conversation if defined?(Prismfall::Portrait) && Prismfall::Portrait.respond_to?(:new_conversation)
+        end
+        capture_live_curtain!
         if defined?(PrismfallCutscenes) && PrismfallCutscenes.respond_to?(:kestrel_overdrive_anim_1)
           PrismfallCutscenes.kestrel_overdrive_anim_1(route: @active_route, from_snap: live_snapshot)
         end
@@ -996,14 +1028,17 @@ module Prismfall
         return false if !won_p2
 
         #-----------------------------------------------------------------------
-        # PHASE 3: TIEMPA-REWIND "I WILL NOT LOSE!" -> STRONG 4-BAR / 3-SHIELD
-        #          CUSTOM ECLIPSE SOVEREIGN AEGISLASH ("Morwen")!
-        # Zero heal! Player's exact surviving active Pokémon stays on the stage!
+        # PHASE 3: SEAMLESS BATTLE CONTINUATION — AEGISLASH ("Morwen") RETURNS!
+        # Battle refuses to end even after all 6 Phase 2 Pokémon faint (NO literal
+        # time rewind!). Standard Aegislash returns on Bar 1 (2 shield pips on HUD)
+        # and MEGA EVOLVES LIVE into Custom Eclipse Sovereign Aegislash the instant
+        # Shield Bar #1 breaks! Zero heal! Player's surviving active mon stays out!
         #-----------------------------------------------------------------------
+        @aegislash_mega_evolved = false
         p2_leads = (@last_active_indices || []).dup
         reorder_party_preserving_leads!($player.party, p2_leads)
-        if defined?(PrismfallCutscenes) && PrismfallCutscenes.respond_to?(:kestrel_tiempa_rewind_anim)
-          PrismfallCutscenes.kestrel_tiempa_rewind_anim(route: @active_route, from_snap: live_snapshot)
+        if defined?(PrismfallCutscenes) && PrismfallCutscenes.respond_to?(:kestrel_aegislash_return_anim)
+          PrismfallCutscenes.kestrel_aegislash_return_anim(route: @active_route, from_snap: live_snapshot)
         elsif defined?(PrismfallCutscenes) && PrismfallCutscenes.respond_to?(:aegislash_stage_entry_anim)
           PrismfallCutscenes.aegislash_stage_entry_anim(route: @active_route, from_snap: live_snapshot)
         end
@@ -1012,6 +1047,7 @@ module Prismfall
         won_p3 = run_stage(t3, size: PHASE3_SIZE, field: present_field, can_lose: false,
                            music: last_stand_bgm, transition_mode: :seamless,
                            intermediate: false, stage_kind: :aegislash, stage_key: :stage_3)
+        @aegislash_mega_evolved = false
         return false if !won_p3
 
         #-----------------------------------------------------------------------
@@ -1055,6 +1091,7 @@ module Prismfall
         return true
       ensure
         @active_overdrive  = false
+        @aegislash_mega_evolved = false
         @active_stage_kind = nil
         @active_stage_key  = nil
         @transition_mode   = nil
@@ -1135,7 +1172,7 @@ if defined?(Battle)
           sent = sendOuts[side][0] || []
           to_send.concat(sent)
           if side == 1 && !sent.empty?
-            pbDisplay(_INTL("Eclipse Sovereign Aegislash (Morwen) stood beside Kestrel!"))
+            pbDisplay(_INTL("Morwen (Aegislash) stepped onto the field beside Kestrel!"))
           end
         else
           # Past Flashback Stages 1B & 1D (:split): zero boilerplate challenge/sendout text!
@@ -1223,8 +1260,17 @@ if defined?(Battle)
             lines.each { |ln| pbDisplayPaused_pf_k5(ln) }
           end
           # Freeze the LIVE ending battlefield onto the curtain BEFORE Battle::Scene disposes
-          # so Timeline Conversions, Adv Anim #1, Tiempa Rewind, and Closing Anim have ZERO black blink!
-          if kmg.transition_mode != :exit
+          # so Timeline Conversions, Aegislash Return, and Closing Anim have ZERO black blink!
+          # (Stage 1E uses :exit_to_intermission to cleanly end back to Map 485 Overworld Dialogue!)
+          if kmg.transition_mode != :exit && kmg.transition_mode != :exit_to_intermission
+            if @scene && @scene.respond_to?(:sprites) && @scene.sprites
+              ["messageBox", "messageWindow", "helpwindow", "cmdWindow"].each do |k|
+                sp = @scene.sprites[k]
+                sp.visible = false if sp && !sp.disposed?
+              end
+              @scene.clearMessageWindow(true) if @scene.respond_to?(:clearMessageWindow)
+              Graphics.update if defined?(Graphics)
+            end
             kmg.capture_live_curtain!
           end
         end
@@ -1492,12 +1538,14 @@ if defined?(Battle::Scene)
 end
 
 # Custom Animated EBDX Sprite Hook for Phase 3 Rift Boss Eclipse Sovereign Aegislash ("Morwen")!
-# Swaps cleanly between PF_AEGISLASH_ECLIPSE_SHIELD (form 0) and PF_AEGISLASH_ECLIPSE_BLADE (form 1)
-# across send-out, King's Shield -> Shield Forme, attack -> Blade Forme, and shield breaks!
+# Strictly gated on aegislash_mega_evolved? so Bar 1 uses STANDARD Aegislash and
+# Shield Break #1 triggers LIVE Mega Evolution into Custom Eclipse Sovereign Aegislash
+# (PF_AEGISLASH_ECLIPSE_SHIELD / PF_AEGISLASH_ECLIPSE_BLADE) for Final Bar 2!
 if defined?(pbLoadPokemonBitmapSpecies) && !defined?(pbLoadPokemonBitmapSpecies_pf_k5_aegi)
   alias pbLoadPokemonBitmapSpecies_pf_k5_aegi pbLoadPokemonBitmapSpecies
   def pbLoadPokemonBitmapSpecies(pokemon, species, back = false, scale = EliteBattle::FRONT_SPRITE_SCALE, speed = 2)
-    if !back && pokemon && defined?(Prismfall::KestrelMemoryGauntlet) && defined?(BitmapEBDX)
+    if !back && pokemon && defined?(Prismfall::KestrelMemoryGauntlet) && defined?(BitmapEBDX) &&
+       Prismfall::KestrelMemoryGauntlet.aegislash_mega_evolved?
       pk = pokemon.respond_to?(:pokemon) ? pokemon.pokemon : pokemon
       is_morwen = (defined?(Prismfall::Bosses) && Prismfall::Bosses.respond_to?(:boss_id) &&
                    Prismfall::Bosses.boss_id(pk) == Prismfall::KestrelMemoryGauntlet::PHASE3_AEGISLASH_BOSS_ID) ||
@@ -1515,9 +1563,44 @@ if defined?(pbLoadPokemonBitmapSpecies) && !defined?(pbLoadPokemonBitmapSpecies_
   end
 end
 
+# Battle Preview Poké Ball Lineup Hook (Screenshot 1 Fix!):
+# Phase 1 splits Kestrel's 6 Present Pokémon across 3 two-mon waves (1A, 1C, 1E).
+# Show the FULL 6-ball lineup on opponent party preview:
+#   - Stage 1A: 2 active + 4 alive reserve -> 6 bright red Poké Balls!
+#   - Stage 1C: 2 fainted (1A) + 2 active + 2 alive reserve (1E)
+#   - Stage 1E: 4 fainted (1A+1C) + 2 active
+if defined?(PartyLineupEBDX) && !PartyLineupEBDX.method_defined?(:party_pf_k5_preview)
+  class PartyLineupEBDX
+    PF_K5_PREVIEW_BALL = Struct.new(:hp, :status) do
+      def egg?; false; end
+    end
+
+    alias party_pf_k5_preview party
+    def party
+      kmg = defined?(Prismfall::KestrelMemoryGauntlet) ? Prismfall::KestrelMemoryGauntlet : nil
+      if kmg && kmg.active_stage? && (@side % 2 == 1)
+        skey = kmg.active_stage_key
+        if [:stage_1a, :stage_1c, :stage_1e].include?(skey)
+          cur = @battle.pbParty(@side).clone
+          alive = PF_K5_PREVIEW_BALL.new(1, :NONE)
+          faint = PF_K5_PREVIEW_BALL.new(0, :NONE)
+          full = case skey
+                 when :stage_1a then cur + [alive, alive, alive, alive]
+                 when :stage_1c then [faint, faint] + cur + [alive, alive]
+                 when :stage_1e then [faint, faint, faint, faint] + cur
+                 end
+          return full[0, @num]
+        end
+      end
+      return party_pf_k5_preview
+    end
+  end
+end
+
 # Seamless pbBattleAnimation wrapper active ONLY during KestrelMemoryGauntlet stages:
-# eliminates ALL fade-to-black & return-to-overworld blinks across all 7 stages, AND
-# supports :vs_reenter to retrigger the REAL B2W2 PrismfallVS Battle Cut-In mid-gauntlet!
+# eliminates ALL fade-to-black & return-to-overworld blinks across seamless splits,
+# supports :exit_to_intermission to end Stage 1E cleanly back to Map 485 Overworld Dialogue,
+# AND supports :vs_reenter to retrigger the REAL B2W2 PrismfallVS Battle Cut-In mid-gauntlet!
 if defined?(pbBattleAnimation) && !defined?(pbBattleAnimation_pf_k5)
   alias pbBattleAnimation_pf_k5 pbBattleAnimation
   def pbBattleAnimation(bgm = nil, battletype = 0, foe = nil, &block)
@@ -1574,7 +1657,7 @@ if defined?(pbBattleAnimation) && !defined?(pbBattleAnimation_pf_k5)
         yield if block_given?
       end
     else
-      # Seamless stage (:seamless or :exit): ZERO pbPushFade/pbPopFade black blinks!
+      # Seamless stage (:seamless, :exit_to_intermission, or :exit): ZERO mid-gauntlet blinks!
       kmg.ensure_curtain!
       pbBGMPlay(bgm) if bgm
       yield if block_given?
@@ -1588,12 +1671,16 @@ if defined?(pbBattleAnimation) && !defined?(pbBattleAnimation_pf_k5)
     $PokemonGlobal.nextBattleBack       = nil
     $PokemonEncounters.reset_step_count if defined?($PokemonEncounters) && $PokemonEncounters
 
-    if mode == :exit
-      kmg.lower_curtain!
-      kmg.restore_map_audio!
+    if mode == :exit || mode == :exit_to_intermission
       vp_out = Viewport.new(0, 0, Graphics.width, Graphics.height)
-      vp_out.z = 99_999
+      vp_out.z = 100_030
       vp_out.color = Color.black
+      kmg.lower_curtain!
+      if mode == :exit
+        kmg.restore_map_audio!
+      else
+        pbBGMFade(0.45) rescue nil
+      end
       timer_start = System.uptime
       loop do
         Graphics.update
@@ -1609,6 +1696,16 @@ if defined?(pbBattleAnimation) && !defined?(pbBattleAnimation_pf_k5)
     $game_temp.in_battle = false
   end
 end
+
+# Live Mid-Battle Mega Evolution Hook for Phase 3 Aegislash ("Morwen"):
+# Triggers immediately when Shield Bar #1 breaks!
+EventHandlers.add(:prismfall_boss_bar_broken, :prismfall_kestrel_aegislash_mega,
+  proc { |battle, battler, boss_id, break_num, _bars_left|
+    next if boss_id != Prismfall::KestrelMemoryGauntlet::PHASE3_AEGISLASH_BOSS_ID
+    next if break_num != 1
+    Prismfall::KestrelMemoryGauntlet.trigger_aegislash_mega_break!(battle, battler)
+  }
+)
 
 # Automatic K1 6v6 Snapshot Capture & K1-K7 Win-Streak Hook
 EventHandlers.add(:on_trainer_load, :prismfall_kestrel_k1_snapshot,
