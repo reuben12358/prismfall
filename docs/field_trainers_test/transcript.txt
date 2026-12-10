@@ -152,7 +152,7 @@ Aldous Standard on CHESS_BOARD (the Grounds Ladder, Court of Wardens)
     xx fainted: Charizard (player)
   (end of round)
   Go for it, Starmie!
-    >> sent out (player): Starmie Lv.89 [ILLUMINATE]
+    >> sent out (player): Starmie Lv.89 [NATURALCURE]
   Starmie took the King's square. Every piece moves for it!
 
 --- Turn 11 ---
@@ -180,7 +180,7 @@ Aldous Standard on CHESS_BOARD (the Grounds Ladder, Court of Wardens)
     xx fainted: Starmie (player)
   (end of round)
   Go for it, Magnezone!
-    >> sent out (player): Magnezone Lv.89 [MAGNETPULL]
+    >> sent out (player): Magnezone Lv.89 [STURDY]
   Magnezone took the Bishop's long diagonal!
     (anim: StatUp)
   Magnezone's Attack rose!
@@ -190,8 +190,26 @@ Aldous Standard on CHESS_BOARD (the Grounds Ladder, Court of Wardens)
   [Magnezone 236/236 | Gallade 143/283]
   The opposing Gallade used Close Combat!
   The Queen commands the board!
-    HP Magnezone (player): 236 -> 0 / 236
+    HP Magnezone (player): 236 -> 1 / 236
   It's super effective!
+    (anim: StatDown)
+  The opposing Gallade's Defense fell!
+  The opposing Gallade's Special Defense fell!
+    [ability: Magnezone (player)'s Sturdy]
+  Magnezone endured the hit!
+  Magnezone used Thunderbolt!
+    HP Gallade (foe): 143 -> 10 / 283
+    (anim: EatBerry)
+    HP Gallade (foe): 10 -> 80 / 283
+  The opposing Gallade restored its health using its Sitrus Berry!
+  (end of round)
+
+--- Turn 14 ---
+  [Magnezone 1/236 | Gallade 80/283]
+  The opposing Gallade used Shadow Sneak!
+  The opposing Gallade played a gambit!
+  The Queen commands the board!
+    HP Magnezone (player): 1 -> 0 / 236
   Magnezone fainted!
     xx fainted: Magnezone (player)
   You have no more Pokémon that can fight!
@@ -199,7 +217,7 @@ Aldous Standard on CHESS_BOARD (the Grounds Ladder, Court of Wardens)
   You gave $3,000 to the winner...
   battle result code: 2
   
-RESULT: player lost after 12 turn(s)
+RESULT: player lost after 13 turn(s)
 
 
 Aldous Hard on CHESS_BOARD (the Grounds Ladder, Court of Wardens)
@@ -211,7 +229,7 @@ Aldous Hard on CHESS_BOARD (the Grounds Ladder, Court of Wardens)
   Wardguard Aldous sent out Falinks!
     >> sent out (foe): Falinks Lv.95 @SITRUSBERRY [DEFIANT]
   Go! Starmie!
-    >> sent out (player): Starmie Lv.89 [NATURALCURE]
+    >> sent out (player): Starmie Lv.89 [ILLUMINATE]
 ## FIELD CHANGE: NONE -> CHESS_BOARD
   The court floor is a board, and every piece is on its square.
   Your pieces: Starmie (Pawn), Magnezone (King), Lucario (Bishop), Charizard (Bishop), Garchomp (Bishop), Togekiss (Queen).
@@ -237,7 +255,7 @@ Aldous Hard on CHESS_BOARD (the Grounds Ladder, Court of Wardens)
     xx fainted: Starmie (player)
   (end of round)
   Go for it, Lucario!
-    >> sent out (player): Lucario Lv.89 [STEADFAST]
+    >> sent out (player): Lucario Lv.89 [INNERFOCUS]
   Lucario took the Bishop's long diagonal!
     (anim: StatUp)
   Lucario's Attack rose!
@@ -406,15 +424,15 @@ Aldous Casual on CHESS_BOARD (the Grounds Ladder, Court of Wardens)
   Togekiss's Attack rose!
   Togekiss's Special Attack rose!
   The opposing Falinks used Throat Chop!
-    HP Togekiss (player): 252 -> 222 / 252
+    HP Togekiss (player): 252 -> 218 / 252
   It's not very effective...
   The effects of Throat Chop prevent Togekiss from using certain moves!
   (end of round)
 
 --- Turn 3 ---
-  [Togekiss 222/252 | Falinks 170/235]
+  [Togekiss 218/252 | Falinks 170/235]
   The opposing Falinks used Rock Tomb!
-    HP Togekiss (player): 222 -> 122 / 252
+    HP Togekiss (player): 218 -> 118 / 252
   It's super effective!
     (anim: StatDown)
   Togekiss's Speed fell!
@@ -423,9 +441,9 @@ Aldous Casual on CHESS_BOARD (the Grounds Ladder, Court of Wardens)
   (end of round)
 
 --- Turn 4 ---
-  [Togekiss 122/252 | Falinks 12/235]
+  [Togekiss 118/252 | Falinks 12/235]
   The opposing Falinks used Rock Tomb!
-    HP Togekiss (player): 122 -> 32 / 252
+    HP Togekiss (player): 118 -> 28 / 252
   It's super effective!
     (anim: StatDown)
   Togekiss's Speed fell!
@@ -445,10 +463,10 @@ Aldous Casual on CHESS_BOARD (the Grounds Ladder, Court of Wardens)
   The opposing Gallade's Special Defense rose!
 
 --- Turn 5 ---
-  [Togekiss 32/252 | Gallade 242/242]
+  [Togekiss 28/252 | Gallade 242/242]
   The opposing Gallade used Leaf Blade!
   The Queen commands the board!
-    HP Togekiss (player): 32 -> 0 / 252
+    HP Togekiss (player): 28 -> 0 / 252
   It's not very effective...
   Togekiss fainted!
     xx fainted: Togekiss (player)
@@ -1582,11 +1600,21 @@ Hjal & Ama Standard on STARLIGHT (Sovereign's Ascent Summit at night)
 --- Turn 2 ---
   [Garchomp 77/284 | Altaria 219/258]
   Garchomp used Dragon Claw!
-    HP Altaria (foe): 219 -> 17 / 258
+    HP Altaria (foe): 219 -> 40 / 258
   It's super effective!
+  The opposing Altaria used Flamethrower!
+    HP Garchomp (player): 77 -> 44 / 284
+  It's not very effective...
+  (end of round)
+
+--- Turn 3 ---
+  [Garchomp 44/284 | Altaria 40/258]
+  Garchomp used Fire Fang!
+    HP Altaria (foe): 40 -> 14 / 258
+  It's not very effective...
   The opposing Altaria used Moonblast!
   The opposing Altaria called the moonlight down!
-    HP Garchomp (player): 77 -> 0 / 284
+    HP Garchomp (player): 44 -> 0 / 284
   It's super effective!
   Garchomp fainted!
     xx fainted: Garchomp (player)
@@ -1594,10 +1622,10 @@ Hjal & Ama Standard on STARLIGHT (Sovereign's Ascent Summit at night)
   Your opponent's weak! Get 'em, Starmie!
     >> sent out (player): Starmie Lv.83 [NATURALCURE]
 
---- Turn 3 ---
-  [Starmie 205/205 | Altaria 17/258]
+--- Turn 4 ---
+  [Starmie 205/205 | Altaria 14/258]
   Starmie used Thunderbolt!
-    HP Altaria (foe): 17 -> 0 / 258
+    HP Altaria (foe): 14 -> 0 / 258
   The opposing Altaria fainted!
     xx fainted: Altaria (foe)
   Starmie got 3320 Exp. Points!
@@ -1606,7 +1634,7 @@ Hjal & Ama Standard on STARLIGHT (Sovereign's Ascent Summit at night)
   Cool Couple Hjal & Ama sent out Dragapult!
     >> sent out (foe): Dragapult Lv.89 [INFILTRATOR]
 
---- Turn 4 ---
+--- Turn 5 ---
   [Starmie 205/205 | Dragapult 281/281]
   The opposing Dragapult used Shadow Ball!
     HP Starmie (player): 205 -> 0 / 205
@@ -1617,87 +1645,66 @@ Hjal & Ama Standard on STARLIGHT (Sovereign's Ascent Summit at night)
   You're in charge, Charizard!
     >> sent out (player): Charizard Lv.83 [BLAZE]
 
---- Turn 5 ---
+--- Turn 6 ---
   [Charizard 234/234 | Dragapult 281/281]
-  The opposing Dragapult used Shadow Ball!
-    HP Charizard (player): 234 -> 120 / 234
-    (anim: StatDown)
-  Charizard's Special Defense fell!
-  Charizard used Dragon Pulse!
-    HP Dragapult (foe): 281 -> 135 / 281
+  The opposing Dragapult used Thunderbolt!
+    HP Charizard (player): 234 -> 61 / 234
   It's super effective!
+  Charizard used Flamethrower!
+    HP Dragapult (foe): 281 -> 204 / 281
+  It's not very effective...
   (end of round)
 
---- Turn 6 ---
-  [Charizard 120/234 | Dragapult 135/281]
+--- Turn 7 ---
+  [Charizard 61/234 | Dragapult 204/281]
   The opposing Dragapult used Thunderbolt!
-    HP Charizard (player): 120 -> 0 / 234
+    HP Charizard (player): 61 -> 0 / 234
   It's super effective!
   Charizard fainted!
     xx fainted: Charizard (player)
   (end of round)
-  Just a little more! Hang in there, Magnezone!
+  Go for it, Magnezone!
     >> sent out (player): Magnezone Lv.83 [STURDY]
 
---- Turn 7 ---
-  [Magnezone 221/221 | Dragapult 135/281]
+--- Turn 8 ---
+  [Magnezone 221/221 | Dragapult 204/281]
   The opposing Dragapult used Flamethrower!
-    HP Magnezone (player): 221 -> 71 / 221
+    HP Magnezone (player): 221 -> 66 / 221
   It's super effective!
+    (anim: Burn)
+  Magnezone was burned!
   Magnezone used Flash Cannon!
   Flash Cannon shone like one more star in the sky!
-    HP Dragapult (foe): 135 -> 0 / 281
-  The opposing Dragapult fainted!
-    xx fainted: Dragapult (foe)
-  Magnezone got 5792 Exp. Points!
+    HP Dragapult (foe): 204 -> 33 / 281
   (end of round)
-  Cool Couple Hjal & Ama is about to send out Salamence. Will you switch your Pokémon?  [auto: No]
-  Cool Couple Hjal & Ama sent out Salamence!
-    >> sent out (foe): Salamence Lv.89 [INTIMIDATE]
-    [ability: Salamence (foe)'s Intimidate]
-    (anim: StatDown)
-  Magnezone's Attack fell!
-
---- Turn 8 ---
-  [Magnezone 71/221 | Salamence 293/293]
-  The opposing Salamence used Earthquake!
-    HP Magnezone (player): 71 -> 0 / 221
-  It's super effective!
-  Magnezone fainted!
-    xx fainted: Magnezone (player)
-  (end of round)
-  You're in charge, Togekiss!
-    >> sent out (player): Togekiss Lv.83 [HUSTLE]
+    (anim: Burn)
+    HP Magnezone (player): 66 -> 53 / 221
+  Magnezone was hurt by its burn!
 
 --- Turn 9 ---
-  [Togekiss 246/246 | Salamence 293/293]
-  The opposing Salamence used Fire Blast!
-    HP Togekiss (player): 246 -> 161 / 246
-  Togekiss used Flamethrower!
-    HP Salamence (foe): 293 -> 253 / 293
+  [Magnezone 53/221 BURN | Dragapult 33/281]
+  The opposing Dragapult used Dragon Pulse!
+    HP Magnezone (player): 53 -> 1 / 221
   It's not very effective...
-  (end of round)
-
---- Turn 10 ---
-  [Togekiss 161/246 | Salamence 253/293]
-  The opposing Salamence used Fire Blast!
-    HP Togekiss (player): 161 -> 75 / 246
-  Togekiss used Dazzling Gleam!
-  Dazzling Gleam shone like one more star in the sky!
-    HP Salamence (foe): 253 -> 0 / 293
-  It's super effective!
-  The opposing Salamence fainted!
-    xx fainted: Salamence (foe)
-  Togekiss got 5792 Exp. Points!
+  Magnezone used Volt Switch!
+    HP Dragapult (foe): 33 -> 0 / 281
+  It's not very effective...
+  The opposing Dragapult fainted!
+    xx fainted: Dragapult (foe)
+  Magnezone went back to Tester!
+    << recalled: Magnezone (player)
+  You're in charge, Togekiss!
+    >> sent out (player): Togekiss Lv.83 [HUSTLE]
+  Magnezone got 5792 Exp. Points!
   (end of round)
   Cool Couple Hjal & Ama is about to send out Baxcalibur. Will you switch your Pokémon?  [auto: No]
   Cool Couple Hjal & Ama sent out Baxcalibur!
     >> sent out (foe): Baxcalibur Lv.89 [THERMALEXCHANGE]
 
---- Turn 11 ---
-  [Togekiss 75/246 | Baxcalibur 329/329]
+--- Turn 10 ---
+  [Togekiss 246/246 | Baxcalibur 329/329]
   The opposing Baxcalibur used Icicle Crash!
-    HP Togekiss (player): 75 -> 0 / 246
+    HP Togekiss (player): 246 -> 0 / 246
   It's super effective!
   Togekiss fainted!
     xx fainted: Togekiss (player)
@@ -1705,13 +1712,24 @@ Hjal & Ama Standard on STARLIGHT (Sovereign's Ascent Summit at night)
   You're in charge, Lucario!
     >> sent out (player): Lucario Lv.83 [STEADFAST]
 
---- Turn 12 ---
+--- Turn 11 ---
   [Lucario 221/221 | Baxcalibur 329/329]
   The opposing Baxcalibur used Earthquake!
     HP Lucario (player): 221 -> 0 / 221
   It's super effective!
   Lucario fainted!
     xx fainted: Lucario (player)
+  (end of round)
+  You're in charge, Magnezone!
+    >> sent out (player): Magnezone Lv.83 [STURDY]
+
+--- Turn 12 ---
+  [Magnezone 1/221 BURN | Baxcalibur 329/329]
+  The opposing Baxcalibur used Glaive Rush!
+    HP Magnezone (player): 1 -> 0 / 221
+  It's not very effective...
+  Magnezone fainted!
+    xx fainted: Magnezone (player)
   You have no more Pokémon that can fight!
   You lost against Cool Couple Hjal & Ama!
   You gave $9,960 to the winner...
@@ -1770,104 +1788,101 @@ Hjal & Ama Hard on STARLIGHT (Sovereign's Ascent Summit at night)
 
 --- Turn 4 ---
   [Garchomp 288/288 | Dragapult 295/295]
-  The opposing Dragapult used Shadow Ball!
-    HP Garchomp (player): 288 -> 175 / 288
-  Garchomp used Earthquake!
-    HP Dragapult (foe): 295 -> 170 / 295
+  The opposing Dragapult used Dragon Pulse!
+    HP Garchomp (player): 288 -> 37 / 288
+  It's super effective!
+  Garchomp used Fire Fang!
+    HP Dragapult (foe): 295 -> 266 / 295
+  It's not very effective...
   (end of round)
 
 --- Turn 5 ---
-  [Garchomp 175/288 | Dragapult 170/295]
+  [Garchomp 37/288 | Dragapult 266/295]
+  The opposing Dragapult used Flamethrower!
+    HP Garchomp (player): 37 -> 0 / 288
+  It's not very effective...
+  Garchomp fainted!
+    xx fainted: Garchomp (player)
+  (end of round)
+  Go for it, Charizard!
+    >> sent out (player): Charizard Lv.84 [BLAZE]
+
+--- Turn 6 ---
+  [Charizard 237/237 | Dragapult 266/295]
   The opposing Dragapult used Shadow Ball!
-    HP Garchomp (player): 175 -> 54 / 288
-  Garchomp used Dragon Claw!
-    HP Dragapult (foe): 170 -> 0 / 295
+    HP Charizard (player): 237 -> 118 / 237
+    (anim: StatDown)
+  Charizard's Special Defense fell!
+  Charizard used Earthquake!
+    HP Dragapult (foe): 266 -> 211 / 295
+  (end of round)
+
+--- Turn 7 ---
+  [Charizard 118/237 | Dragapult 211/295]
+  The opposing Dragapult used Thunderbolt!
+    HP Charizard (player): 118 -> 0 / 237
+  It's super effective!
+  Charizard fainted!
+    xx fainted: Charizard (player)
+  (end of round)
+  Go for it, Magnezone!
+    >> sent out (player): Magnezone Lv.84 [MAGNETPULL]
+
+--- Turn 8 ---
+  [Magnezone 224/224 | Dragapult 211/295]
+  The opposing Dragapult used Flamethrower!
+    HP Magnezone (player): 224 -> 55 / 224
+  It's super effective!
+  Magnezone used Thunderbolt!
+    HP Dragapult (foe): 211 -> 152 / 295
+  It's not very effective...
+  (end of round)
+
+--- Turn 9 ---
+  [Magnezone 55/224 | Dragapult 152/295]
+  The opposing Dragapult used Dragon Pulse!
+    HP Magnezone (player): 55 -> 0 / 224
+  It's not very effective...
+  Magnezone fainted!
+    xx fainted: Magnezone (player)
+  (end of round)
+  Go for it, Togekiss!
+    >> sent out (player): Togekiss Lv.84 [HUSTLE]
+
+--- Turn 10 ---
+  [Togekiss 249/249 | Dragapult 152/295]
+  The opposing Dragapult used Flamethrower!
+    HP Togekiss (player): 249 -> 180 / 249
+  Togekiss used Dazzling Gleam!
+  Dazzling Gleam shone like one more star in the sky!
+    HP Dragapult (foe): 152 -> 0 / 295
   It's super effective!
   The opposing Dragapult fainted!
     xx fainted: Dragapult (foe)
-  Garchomp got 5852 Exp. Points!
+  Togekiss got 5852 Exp. Points!
   (end of round)
   Cool Couple Hjal & Ama is about to send out Baxcalibur. Will you switch your Pokémon?  [auto: No]
   Cool Couple Hjal & Ama sent out Baxcalibur!
     >> sent out (foe): Baxcalibur Lv.89 [THERMALEXCHANGE]
 
---- Turn 6 ---
-  [Garchomp 54/288 | Baxcalibur 340/340]
-  The opposing Baxcalibur used Glaive Rush!
-    HP Garchomp (player): 54 -> 0 / 288
-  It's super effective!
-  Garchomp fainted!
-    xx fainted: Garchomp (player)
-  (end of round)
-  You're in charge, Lucario!
-    >> sent out (player): Lucario Lv.84 [INNERFOCUS]
-
---- Turn 7 ---
-  [Lucario 224/224 | Baxcalibur 340/340]
-  The opposing Baxcalibur used Earthquake!
-    HP Lucario (player): 224 -> 0 / 224
-  A critical hit!
-  It's super effective!
-  Lucario fainted!
-    xx fainted: Lucario (player)
-  (end of round)
-  You're in charge, Togekiss!
-    >> sent out (player): Togekiss Lv.84 [SERENEGRACE]
-
---- Turn 8 ---
-  [Togekiss 249/249 | Baxcalibur 340/340]
+--- Turn 11 ---
+  [Togekiss 180/249 | Baxcalibur 340/340]
   The opposing Baxcalibur used Icicle Crash!
-    HP Togekiss (player): 249 -> 0 / 249
+    HP Togekiss (player): 180 -> 0 / 249
   It's super effective!
   Togekiss fainted!
     xx fainted: Togekiss (player)
   (end of round)
-  You're in charge, Charizard!
-    >> sent out (player): Charizard Lv.84 [BLAZE]
-
---- Turn 9 ---
-  [Charizard 237/237 | Baxcalibur 340/340]
-  The opposing Baxcalibur used Glaive Rush!
-    HP Charizard (player): 237 -> 0 / 237
-  Charizard fainted!
-    xx fainted: Charizard (player)
-  (end of round)
-  You're in charge, Magnezone!
-    >> sent out (player): Magnezone Lv.84 [STURDY]
-
---- Turn 10 ---
-  [Magnezone 224/224 | Baxcalibur 340/340]
-  The opposing Baxcalibur used Earthquake!
-    HP Magnezone (player): 224 -> 1 / 224
-  It's super effective!
-    [ability: Magnezone (player)'s Sturdy]
-  Magnezone endured the hit!
-  Magnezone used Flash Cannon!
-  Flash Cannon shone like one more star in the sky!
-    HP Baxcalibur (foe): 340 -> 44 / 340
-  It's super effective!
-  (end of round)
-
---- Turn 11 ---
-  [Magnezone 1/224 | Baxcalibur 44/340]
-  Cool Couple Hjal & Ama withdrew Baxcalibur!
-    << recalled: Baxcalibur (foe)
-  Cool Couple Hjal & Ama sent out Salamence!
-    >> sent out (foe): Salamence Lv.90 [INTIMIDATE]
-    [ability: Salamence (foe)'s Intimidate]
-    (anim: StatDown)
-  Magnezone's Attack fell!
-  Magnezone used Thunderbolt!
-    HP Salamence (foe): 307 -> 175 / 307
-  (end of round)
+  You're in charge, Lucario!
+    >> sent out (player): Lucario Lv.84 [STEADFAST]
 
 --- Turn 12 ---
-  [Magnezone 1/224 | Salamence 175/307]
-  The opposing Salamence used Fire Blast!
-    HP Magnezone (player): 1 -> 0 / 224
+  [Lucario 224/224 | Baxcalibur 340/340]
+  The opposing Baxcalibur used Earthquake!
+    HP Lucario (player): 224 -> 0 / 224
   It's super effective!
-  Magnezone fainted!
-    xx fainted: Magnezone (player)
+  Lucario fainted!
+    xx fainted: Lucario (player)
   You have no more Pokémon that can fight!
   You lost against Cool Couple Hjal & Ama!
   You gave $972 to the winner...
@@ -1904,7 +1919,10 @@ Hjal & Ama Casual on STARLIGHT (Sovereign's Ascent Summit at night)
   OK, Lucario! Come back!
     << recalled: Lucario (player)
   Just a little more! Hang in there, Starmie!
-    >> sent out (player): Starmie Lv.83 [NATURALCURE]
+    >> sent out (player): Starmie Lv.83 [ILLUMINATE]
+  Starmie shone back at the stars!
+    (anim: StatUp)
+  Starmie's Special Attack rose!
   The opposing Altaria used Flamethrower!
     HP Starmie (player): 205 -> 179 / 205
   It's not very effective...
@@ -1953,99 +1971,83 @@ Hjal & Ama Casual on STARLIGHT (Sovereign's Ascent Summit at night)
 
 --- Turn 6 ---
   [Garchomp 246/284 | Baxcalibur 300/300]
-  Garchomp used Dragon Claw!
-    HP Baxcalibur (foe): 300 -> 62 / 300
-  It's super effective!
-  The opposing Baxcalibur used Dragon Dance!
-    (anim: StatUp)
-  The opposing Baxcalibur's Attack rose!
-  The opposing Baxcalibur's Speed rose!
-  (end of round)
-
---- Turn 7 ---
-  [Garchomp 246/284 | Baxcalibur 62/300]
-  The opposing Baxcalibur used Glaive Rush!
+  The opposing Baxcalibur used Ice Shard!
     HP Garchomp (player): 246 -> 0 / 284
   It's super effective!
   Garchomp fainted!
     xx fainted: Garchomp (player)
   (end of round)
-  Your opponent's weak! Get 'em, Lucario!
+  You're in charge, Lucario!
     >> sent out (player): Lucario Lv.83 [INNERFOCUS]
 
---- Turn 8 ---
-  [Lucario 91/221 | Baxcalibur 62/300]
-  Lucario used Extreme Speed!
-    HP Baxcalibur (foe): 62 -> 0 / 300
-  The opposing Baxcalibur fainted!
-    xx fainted: Baxcalibur (foe)
-  Lucario got 5653 Exp. Points!
-  (end of round)
-  Cool Couple Hjal & Ama is about to send out Salamence. Will you switch your Pokémon?  [auto: No]
-  Cool Couple Hjal & Ama sent out Salamence!
-    >> sent out (foe): Salamence Lv.89 [INTIMIDATE]
-    [ability: Salamence (foe)'s Intimidate]
-    [ability: Lucario (player)'s Inner Focus]
-  Lucario's Attack cannot be lowered!
-
---- Turn 9 ---
-  [Lucario 91/221 | Salamence 268/268]
-  The opposing Salamence used Fire Blast!
+--- Turn 7 ---
+  [Lucario 91/221 | Baxcalibur 300/300]
+  The opposing Baxcalibur used Earthquake!
     HP Lucario (player): 91 -> 0 / 221
   It's super effective!
   Lucario fainted!
     xx fainted: Lucario (player)
   (end of round)
+  You're in charge, Togekiss!
+    >> sent out (player): Togekiss Lv.83 [SERENEGRACE]
+
+--- Turn 8 ---
+  [Togekiss 246/246 | Baxcalibur 300/300]
+  The opposing Baxcalibur used Icicle Crash!
+    HP Togekiss (player): 246 -> 0 / 246
+  It's super effective!
+  Togekiss fainted!
+    xx fainted: Togekiss (player)
+  (end of round)
   You're in charge, Charizard!
     >> sent out (player): Charizard Lv.83 [BLAZE]
 
---- Turn 10 ---
-  [Charizard 234/234 | Salamence 268/268]
-  The opposing Salamence used Fire Blast!
-    HP Charizard (player): 234 -> 185 / 234
-  It's not very effective...
-  Charizard used Dragon Pulse!
-    HP Salamence (foe): 268 -> 102 / 268
-  It's super effective!
-  (end of round)
-
---- Turn 11 ---
-  [Charizard 185/234 | Salamence 102/268]
-  The opposing Salamence used Draco Meteor!
-  The opposing Salamence pulled its Draco Meteor down out of the stars!
-    HP Charizard (player): 185 -> 0 / 234
-    (anim: StatDown)
-  The opposing Salamence's Special Attack harshly fell!
+--- Turn 9 ---
+  [Charizard 234/234 | Baxcalibur 300/300]
+  Charizard used Flamethrower!
+    HP Baxcalibur (foe): 300 -> 187 / 300
+    [ability: Baxcalibur (foe)'s Thermal Exchange]
+    (anim: StatUp)
+  The opposing Baxcalibur's Attack rose!
+  The opposing Baxcalibur used Icicle Crash!
+    HP Charizard (player): 234 -> 0 / 234
   Charizard fainted!
     xx fainted: Charizard (player)
   (end of round)
-  Just a little more! Hang in there, Togekiss!
-    >> sent out (player): Togekiss Lv.83 [SERENEGRACE]
+  Go for it, Magnezone!
+    >> sent out (player): Magnezone Lv.83 [STURDY]
 
---- Turn 12 ---
-  [Togekiss 246/246 | Salamence 102/268]
-  The opposing Salamence used Fire Blast!
-    HP Togekiss (player): 246 -> 210 / 246
-  Togekiss used Flamethrower!
-    HP Salamence (foe): 102 -> 57 / 268
+--- Turn 10 ---
+  [Magnezone 221/221 | Baxcalibur 187/300]
+  The opposing Baxcalibur used Icicle Crash!
+    HP Magnezone (player): 221 -> 134 / 221
   It's not very effective...
+  Magnezone used Flash Cannon!
+  Flash Cannon shone like one more star in the sky!
+    HP Baxcalibur (foe): 187 -> 0 / 300
+  It's super effective!
+  The opposing Baxcalibur fainted!
+    xx fainted: Baxcalibur (foe)
+  Magnezone got 5653 Exp. Points!
   (end of round)
+  Cool Couple Hjal & Ama sent out Salamence!
+    >> sent out (foe): Salamence Lv.89 [INTIMIDATE]
+    [ability: Salamence (foe)'s Intimidate]
+    (anim: StatDown)
+  Magnezone's Attack fell!
 
---- Turn 13 ---
-  [Togekiss 210/246 | Salamence 57/268]
-  The opposing Salamence used Fire Blast!
-    HP Togekiss (player): 210 -> 173 / 246
-  Togekiss used Air Slash!
-    HP Salamence (foe): 57 -> 0 / 268
-  The opposing Salamence fainted!
-    xx fainted: Salamence (foe)
-  Togekiss got 5792 Exp. Points!
-  You defeated Cool Couple Hjal & Ama!
-  Hjal: The stars had it. Ama: They usually do.
-  You got $6,408 for winning!
-  battle result code: 1
+--- Turn 11 ---
+  [Magnezone 134/221 | Salamence 268/268]
+  The opposing Salamence used Earthquake!
+    HP Magnezone (player): 134 -> 0 / 221
+  It's super effective!
+  Magnezone fainted!
+    xx fainted: Magnezone (player)
+  You have no more Pokémon that can fight!
+  You lost against Cool Couple Hjal & Ama!
+  battle result code: 2
   
-RESULT: player won after 12 turn(s)
+RESULT: player lost after 10 turn(s)
 
 
 Hjal & Ama Standard on DEEP_EARTH (Wyrmscar Rift)
@@ -2068,30 +2070,38 @@ Hjal & Ama Standard on DEEP_EARTH (Wyrmscar Rift)
     HP Altaria (foe): 258 -> 219 / 258
   A critical hit!
   It's not very effective...
-  The opposing Altaria used Dragon Rush!
-  The opposing Altaria came down with its whole weight!
-    HP Garchomp (player): 284 -> 0 / 284
-  It's super effective!
-  Garchomp fainted!
-    xx fainted: Garchomp (player)
-  (end of round)
-  Go for it, Starmie!
-    >> sent out (player): Starmie Lv.83 [NATURALCURE]
-
---- Turn 2 ---
-  [Starmie 205/205 | Altaria 219/258]
-  Starmie used Ice Beam!
-    HP Altaria (foe): 219 -> 32 / 258
-  It's super effective!
   The opposing Altaria used Body Slam!
   The opposing Altaria came down with its whole weight!
-    HP Starmie (player): 205 -> 112 / 205
+    HP Garchomp (player): 284 -> 199 / 284
+    (anim: Paralysis)
+  Garchomp is paralyzed! It may be unable to move!
+  (end of round)
+
+--- Turn 2 ---
+  [Garchomp 199/284 PARALYSIS | Altaria 219/258]
+  The opposing Altaria used Dragon Claw!
+    HP Garchomp (player): 199 -> 29 / 284
+  It's super effective!
+  Garchomp used Dragon Claw!
+    HP Altaria (foe): 219 -> 26 / 258
+  It's super effective!
   (end of round)
 
 --- Turn 3 ---
-  [Starmie 112/205 | Altaria 32/258]
-  Starmie used Thunderbolt!
-    HP Altaria (foe): 32 -> 0 / 258
+  [Garchomp 29/284 PARALYSIS | Altaria 26/258]
+  The opposing Altaria used Steel Wing!
+    HP Garchomp (player): 29 -> 0 / 284
+  Garchomp fainted!
+    xx fainted: Garchomp (player)
+  (end of round)
+  Your opponent's weak! Get 'em, Starmie!
+    >> sent out (player): Starmie Lv.83 [NATURALCURE]
+
+--- Turn 4 ---
+  [Starmie 205/205 | Altaria 26/258]
+  Starmie used Surf!
+    HP Altaria (foe): 26 -> 0 / 258
+  It's not very effective...
   The opposing Altaria fainted!
     xx fainted: Altaria (foe)
   Starmie got 3320 Exp. Points!
@@ -2100,24 +2110,13 @@ Hjal & Ama Standard on DEEP_EARTH (Wyrmscar Rift)
   Cool Couple Hjal & Ama sent out Dragapult!
     >> sent out (foe): Dragapult Lv.89 [INFILTRATOR]
 
---- Turn 4 ---
-  [Starmie 112/205 | Dragapult 281/281]
-  The opposing Dragapult used Dragon Darts!
-    HP Starmie (player): 112 -> 34 / 205
-    HP Starmie (player): 34 -> 0 / 205
-  Starmie fainted!
-    xx fainted: Starmie (player)
-  (end of round)
-  You're in charge, Charizard!
-    >> sent out (player): Charizard Lv.83 [BLAZE]
-
 --- Turn 5 ---
-  [Charizard 234/234 | Dragapult 281/281]
+  [Starmie 205/205 | Dragapult 281/281]
   The opposing Dragapult used Dragon Rush!
   The opposing Dragapult came down with its whole weight!
-    HP Charizard (player): 234 -> 0 / 234
-  Charizard fainted!
-    xx fainted: Charizard (player)
+    HP Starmie (player): 205 -> 0 / 205
+  Starmie fainted!
+    xx fainted: Starmie (player)
   (end of round)
   You're in charge, Togekiss!
     >> sent out (player): Togekiss Lv.83 [SERENEGRACE]
@@ -2133,14 +2132,14 @@ Hjal & Ama Standard on DEEP_EARTH (Wyrmscar Rift)
 --- Turn 7 ---
   [Togekiss 246/246 | Dragapult 281/281]
   The opposing Dragapult used Phantom Force!
-    HP Togekiss (player): 246 -> 125 / 246
+    HP Togekiss (player): 246 -> 115 / 246
   Togekiss used Flamethrower!
-    HP Dragapult (foe): 281 -> 240 / 281
+    HP Dragapult (foe): 281 -> 245 / 281
   It's not very effective...
   (end of round)
 
 --- Turn 8 ---
-  [Togekiss 125/246 | Dragapult 240/281]
+  [Togekiss 115/246 | Dragapult 245/281]
   The opposing Dragapult used Phantom Force!
   The opposing Dragapult vanished instantly!
   Togekiss used Flamethrower!
@@ -2148,76 +2147,91 @@ Hjal & Ama Standard on DEEP_EARTH (Wyrmscar Rift)
   (end of round)
 
 --- Turn 9 ---
-  [Togekiss 125/246 | Dragapult 240/281]
+  [Togekiss 115/246 | Dragapult 245/281]
   The opposing Dragapult used Phantom Force!
-    HP Togekiss (player): 125 -> 0 / 246
+    HP Togekiss (player): 115 -> 0 / 246
   Togekiss fainted!
     xx fainted: Togekiss (player)
+  (end of round)
+  Go for it, Charizard!
+    >> sent out (player): Charizard Lv.83 [BLAZE]
+
+--- Turn 10 ---
+  [Charizard 234/234 | Dragapult 245/281]
+  The opposing Dragapult used Dragon Rush!
+  The opposing Dragapult came down with its whole weight!
+    HP Charizard (player): 234 -> 0 / 234
+  Charizard fainted!
+    xx fainted: Charizard (player)
   (end of round)
   Go for it, Magnezone!
     >> sent out (player): Magnezone Lv.83 [STURDY]
 
---- Turn 10 ---
-  [Magnezone 221/221 | Dragapult 240/281]
-  The opposing Dragapult used Dragon Rush!
-  The opposing Dragapult came down with its whole weight!
-    HP Magnezone (player): 221 -> 130 / 221
-  It's not very effective...
-  Magnezone used Flash Cannon!
-    HP Dragapult (foe): 240 -> 126 / 281
-  (end of round)
-
 --- Turn 11 ---
-  [Magnezone 130/221 | Dragapult 126/281]
+  [Magnezone 221/221 | Dragapult 245/281]
   The opposing Dragapult used Dragon Rush!
   The opposing Dragapult came down with its whole weight!
-    HP Magnezone (player): 130 -> 45 / 221
+    HP Magnezone (player): 221 -> 128 / 221
   It's not very effective...
   Magnezone used Flash Cannon!
-    HP Dragapult (foe): 126 -> 11 / 281
+    HP Dragapult (foe): 245 -> 134 / 281
   (end of round)
 
 --- Turn 12 ---
-  [Magnezone 45/221 | Dragapult 11/281]
-  The opposing Dragapult used Dragon Darts!
-    HP Magnezone (player): 45 -> 12 / 221
+  [Magnezone 128/221 | Dragapult 134/281]
+  The opposing Dragapult used Dragon Rush!
+  The opposing Dragapult came down with its whole weight!
+    HP Magnezone (player): 128 -> 34 / 221
   It's not very effective...
-    HP Magnezone (player): 12 -> 0 / 221
+  Magnezone used Thunderbolt!
+    HP Dragapult (foe): 134 -> 74 / 281
+  It's not very effective...
+  (end of round)
+
+--- Turn 13 ---
+  [Magnezone 34/221 | Dragapult 74/281]
+  The opposing Dragapult used Dragon Darts!
+    HP Magnezone (player): 34 -> 3 / 221
+  It's not very effective...
+    HP Magnezone (player): 3 -> 0 / 221
   It's not very effective...
   Magnezone fainted!
     xx fainted: Magnezone (player)
   (end of round)
-  Your opponent's weak! Get 'em, Lucario!
+  Just a little more! Hang in there, Lucario!
     >> sent out (player): Lucario Lv.83 [STEADFAST]
 
---- Turn 13 ---
-  [Lucario 221/221 | Dragapult 11/281]
+--- Turn 14 ---
+  [Lucario 221/221 | Dragapult 74/281]
   The opposing Dragapult used Dragon Rush!
   The opposing Dragapult came down with its whole weight!
-    HP Lucario (player): 221 -> 83 / 221
+    HP Lucario (player): 221 -> 70 / 221
   It's not very effective...
   Lucario used Flash Cannon!
-    HP Dragapult (foe): 11 -> 0 / 281
+    HP Dragapult (foe): 74 -> 0 / 281
   The opposing Dragapult fainted!
     xx fainted: Dragapult (foe)
   Lucario got 5792 Exp. Points!
   (end of round)
-  Cool Couple Hjal & Ama sent out Baxcalibur!
-    >> sent out (foe): Baxcalibur Lv.89 [THERMALEXCHANGE]
+  Cool Couple Hjal & Ama sent out Salamence!
+    >> sent out (foe): Salamence Lv.89 [INTIMIDATE]
+    [ability: Salamence (foe)'s Intimidate]
+    (anim: StatDown)
+  Lucario's Attack fell!
 
---- Turn 14 ---
-  [Lucario 83/221 | Baxcalibur 329/329]
-  The opposing Baxcalibur used Glaive Rush!
-    HP Lucario (player): 83 -> 0 / 221
-  It's not very effective...
+--- Turn 15 ---
+  [Lucario 70/221 | Salamence 293/293]
+  The opposing Salamence used Earthquake!
+  The opposing Salamence struck with the weight of the earth above!
+    HP Lucario (player): 70 -> 0 / 221
+  It's super effective!
   Lucario fainted!
     xx fainted: Lucario (player)
   You have no more Pokémon that can fight!
   You lost against Cool Couple Hjal & Ama!
-  You gave $6,408 to the winner...
   battle result code: 2
   
-RESULT: player lost after 13 turn(s)
+RESULT: player lost after 14 turn(s)
 
 
 Hjal & Ama Hard on DEEP_EARTH (Wyrmscar Rift)
@@ -2229,7 +2243,7 @@ Hjal & Ama Hard on DEEP_EARTH (Wyrmscar Rift)
   Cool Couple Hjal & Ama sent out Altaria!
     >> sent out (foe): Altaria Lv.89 [NATURALCURE]
   Go! Starmie!
-    >> sent out (player): Starmie Lv.84 [ILLUMINATE]
+    >> sent out (player): Starmie Lv.84 [NATURALCURE]
 ## FIELD CHANGE: NONE -> DEEP_EARTH
   The deep pulls at everything. Even the air is heavy down here.
   The pull of the deep holds everything to the floor!
@@ -2280,7 +2294,7 @@ Hjal & Ama Hard on DEEP_EARTH (Wyrmscar Rift)
     xx fainted: Lucario (player)
   (end of round)
   You're in charge, Togekiss!
-    >> sent out (player): Togekiss Lv.84 [SERENEGRACE]
+    >> sent out (player): Togekiss Lv.84 [HUSTLE]
 
 --- Turn 5 ---
   [Togekiss 249/249 | Baxcalibur 340/340]
@@ -2372,189 +2386,225 @@ Hjal & Ama Casual on DEEP_EARTH (Wyrmscar Rift)
   [Lucario 221/221 | Altaria 230/230]
   Lucario used Flash Cannon!
     HP Altaria (foe): 230 -> 141 / 230
-  The opposing Altaria used Earthquake!
-  The opposing Altaria struck with the weight of the earth above!
-    HP Lucario (player): 221 -> 9 / 221
-  It's super effective!
+  The opposing Altaria used Body Slam!
+  The opposing Altaria came down with its whole weight!
+    HP Lucario (player): 221 -> 176 / 221
+  It's not very effective...
+    (anim: Paralysis)
+  Lucario is paralyzed! It may be unable to move!
   (end of round)
 
 --- Turn 2 ---
-  [Lucario 9/221 | Altaria 141/230]
-  Good job, Lucario! Come back!
-    << recalled: Lucario (player)
-  Go for it, Starmie!
-    >> sent out (player): Starmie Lv.83 [NATURALCURE]
+  [Lucario 176/221 PARALYSIS | Altaria 141/230]
   The opposing Altaria used Body Slam!
   The opposing Altaria came down with its whole weight!
-    HP Starmie (player): 205 -> 86 / 205
-  A critical hit!
+    HP Lucario (player): 176 -> 128 / 221
+  It's not very effective...
     (anim: Paralysis)
-  Starmie is paralyzed! It may be unable to move!
+  Lucario is paralyzed! It can't move!
   (end of round)
 
 --- Turn 3 ---
-  [Starmie 86/205 PARALYSIS | Altaria 141/230]
-  The opposing Altaria used Dragon Rush!
-  The opposing Altaria came down with its whole weight!
-    HP Starmie (player): 86 -> 0 / 205
-  Starmie fainted!
-    xx fainted: Starmie (player)
+  [Lucario 128/221 PARALYSIS | Altaria 141/230]
+  The opposing Altaria used Dragon Claw!
+    HP Lucario (player): 128 -> 87 / 221
+  It's not very effective...
+    (anim: Paralysis)
+  Lucario is paralyzed! It can't move!
   (end of round)
-  Go for it, Togekiss!
-    >> sent out (player): Togekiss Lv.83 [SERENEGRACE]
 
 --- Turn 4 ---
-  [Togekiss 246/246 | Altaria 141/230]
-  Togekiss used Flamethrower!
-    HP Altaria (foe): 141 -> 108 / 230
-  It's not very effective...
+  [Lucario 87/221 PARALYSIS | Altaria 141/230]
   The opposing Altaria used Body Slam!
   The opposing Altaria came down with its whole weight!
-    HP Togekiss (player): 246 -> 178 / 246
-    (anim: Paralysis)
-  Togekiss is paralyzed! It may be unable to move!
+    HP Lucario (player): 87 -> 43 / 221
+  It's not very effective...
+  Lucario used Flash Cannon!
+    HP Altaria (foe): 141 -> 51 / 230
   (end of round)
 
 --- Turn 5 ---
-  [Togekiss 178/246 PARALYSIS | Altaria 108/230]
+  [Lucario 43/221 PARALYSIS | Altaria 51/230]
   The opposing Altaria used Roost!
-    HP Altaria (foe): 108 -> 223 / 230
+    HP Altaria (foe): 51 -> 166 / 230
   The opposing Altaria's HP was restored.
-    (anim: Paralysis)
-  Togekiss is paralyzed! It can't move!
+  Lucario used Flash Cannon!
+    HP Altaria (foe): 166 -> 72 / 230
   (end of round)
 
 --- Turn 6 ---
-  [Togekiss 178/246 PARALYSIS | Altaria 223/230]
+  [Lucario 43/221 PARALYSIS | Altaria 72/230]
   The opposing Altaria used Body Slam!
   The opposing Altaria came down with its whole weight!
-    HP Togekiss (player): 178 -> 101 / 246
-  Togekiss used Flamethrower!
-    HP Altaria (foe): 223 -> 190 / 230
-  It's not very effective...
-  (end of round)
-
---- Turn 7 ---
-  [Togekiss 101/246 PARALYSIS | Altaria 190/230]
-  The opposing Altaria used Body Slam!
-  The opposing Altaria came down with its whole weight!
-    HP Togekiss (player): 101 -> 29 / 246
-  Togekiss used Dazzling Gleam!
-    HP Altaria (foe): 190 -> 18 / 230
-  It's super effective!
-  (end of round)
-
---- Turn 8 ---
-  [Togekiss 29/246 PARALYSIS | Altaria 18/230]
-  The opposing Altaria used Body Slam!
-  The opposing Altaria came down with its whole weight!
-    HP Togekiss (player): 29 -> 0 / 246
-  Togekiss fainted!
-    xx fainted: Togekiss (player)
-  (end of round)
-  Your opponent's weak! Get 'em, Magnezone!
-    >> sent out (player): Magnezone Lv.83 [STURDY]
-
---- Turn 9 ---
-  [Magnezone 221/221 | Altaria 18/230]
-  The opposing Altaria used Earthquake!
-  The opposing Altaria struck with the weight of the earth above!
-    HP Magnezone (player): 221 -> 1 / 221
-  It's super effective!
-    [ability: Magnezone (player)'s Sturdy]
-  Magnezone endured the hit!
-  Magnezone used Tri Attack!
-    HP Altaria (foe): 18 -> 0 / 230
-  The opposing Altaria fainted!
-    xx fainted: Altaria (foe)
-  Lucario got 3241 Exp. Points!
-  Magnezone got 3241 Exp. Points!
-  (end of round)
-  Cool Couple Hjal & Ama is about to send out Baxcalibur. Will you switch your Pokémon?  [auto: No]
-  Cool Couple Hjal & Ama sent out Baxcalibur!
-    >> sent out (foe): Baxcalibur Lv.88 [THERMALEXCHANGE]
-
---- Turn 10 ---
-  [Magnezone 1/221 | Baxcalibur 300/300]
-  The opposing Baxcalibur used Icicle Crash!
-  The opposing Baxcalibur came down with its whole weight!
-    HP Magnezone (player): 1 -> 0 / 221
-  It's not very effective...
-  Magnezone fainted!
-    xx fainted: Magnezone (player)
-  (end of round)
-  You're in charge, Lucario!
-    >> sent out (player): Lucario Lv.83 [INNERFOCUS]
-
---- Turn 11 ---
-  [Lucario 9/221 | Baxcalibur 300/300]
-  The opposing Baxcalibur used Glaive Rush!
-    HP Lucario (player): 9 -> 0 / 221
+    HP Lucario (player): 43 -> 0 / 221
   It's not very effective...
   Lucario fainted!
     xx fainted: Lucario (player)
   (end of round)
-  You're in charge, Charizard!
-    >> sent out (player): Charizard Lv.83 [BLAZE]
+  Just a little more! Hang in there, Starmie!
+    >> sent out (player): Starmie Lv.83 [NATURALCURE]
 
---- Turn 12 ---
-  [Charizard 234/234 | Baxcalibur 300/300]
-  Charizard used Air Slash!
-    HP Baxcalibur (foe): 300 -> 110 / 300
-  The opposing Baxcalibur flinched and couldn't move!
+--- Turn 7 ---
+  [Starmie 205/205 | Altaria 72/230]
+  Starmie used Ice Beam!
+    HP Altaria (foe): 72 -> 0 / 230
+  A critical hit!
+  It's super effective!
+  The opposing Altaria fainted!
+    xx fainted: Altaria (foe)
+  Starmie got 3241 Exp. Points!
+  (end of round)
+  Cool Couple Hjal & Ama is about to send out Dragapult. Will you switch your Pokémon?  [auto: No]
+  Cool Couple Hjal & Ama sent out Dragapult!
+    >> sent out (foe): Dragapult Lv.89 [INFILTRATOR]
+
+--- Turn 8 ---
+  [Starmie 205/205 | Dragapult 255/255]
+  The opposing Dragapult used Phantom Force!
+  The opposing Dragapult vanished instantly!
+  Starmie used Thunderbolt!
+  The opposing Dragapult avoided the attack!
   (end of round)
 
---- Turn 13 ---
-  [Charizard 234/234 | Baxcalibur 110/300]
-  Charizard used Dragon Pulse!
-    HP Baxcalibur (foe): 110 -> 0 / 300
+--- Turn 9 ---
+  [Starmie 205/205 | Dragapult 255/255]
+  The opposing Dragapult used Phantom Force!
+    HP Starmie (player): 205 -> 0 / 205
   It's super effective!
-  The opposing Baxcalibur fainted!
-    xx fainted: Baxcalibur (foe)
-  Charizard got 5653 Exp. Points!
+  Starmie fainted!
+    xx fainted: Starmie (player)
+  (end of round)
+  You're in charge, Garchomp!
+    >> sent out (player): Garchomp Lv.83 [SANDVEIL]
+
+--- Turn 10 ---
+  [Garchomp 284/284 | Dragapult 255/255]
+  The opposing Dragapult used Phantom Force!
+  The opposing Dragapult vanished instantly!
+  Garchomp used Fire Fang!
+  The opposing Dragapult avoided the attack!
+  (end of round)
+
+--- Turn 11 ---
+  [Garchomp 284/284 | Dragapult 255/255]
+  The opposing Dragapult used Phantom Force!
+    HP Garchomp (player): 284 -> 166 / 284
+  Garchomp used Fire Fang!
+    HP Dragapult (foe): 255 -> 220 / 255
+  It's not very effective...
+  (end of round)
+
+--- Turn 12 ---
+  [Garchomp 166/284 | Dragapult 220/255]
+  The opposing Dragapult used Dragon Darts!
+    HP Garchomp (player): 166 -> 36 / 284
+  It's super effective!
+    HP Garchomp (player): 36 -> 0 / 284
+  It's super effective!
+  Garchomp fainted!
+    xx fainted: Garchomp (player)
+  (end of round)
+  Go for it, Charizard!
+    >> sent out (player): Charizard Lv.83 [BLAZE]
+
+--- Turn 13 ---
+  [Charizard 234/234 | Dragapult 220/255]
+  The opposing Dragapult used Dragon Darts!
+    HP Charizard (player): 234 -> 155 / 234
+    HP Charizard (player): 155 -> 75 / 234
+  Charizard used Flamethrower!
+    HP Dragapult (foe): 220 -> 121 / 255
+  It's not very effective...
+  (end of round)
+
+--- Turn 14 ---
+  [Charizard 75/234 | Dragapult 121/255]
+  The opposing Dragapult used Dragon Darts!
+    HP Charizard (player): 75 -> 0 / 234
+  A critical hit!
+  Charizard fainted!
+    xx fainted: Charizard (player)
+  (end of round)
+  Just a little more! Hang in there, Togekiss!
+    >> sent out (player): Togekiss Lv.83 [SERENEGRACE]
+
+--- Turn 15 ---
+  [Togekiss 246/246 | Dragapult 121/255]
+  The opposing Dragapult used Sucker Punch!
+  A quick move carries no weight down here...
+    HP Togekiss (player): 246 -> 224 / 246
+  It's not very effective...
+  Togekiss used Flamethrower!
+    HP Dragapult (foe): 121 -> 72 / 255
+  It's not very effective...
+  (end of round)
+
+--- Turn 16 ---
+  [Togekiss 224/246 | Dragapult 72/255]
+  The opposing Dragapult used Sucker Punch!
+  A quick move carries no weight down here...
+    HP Togekiss (player): 224 -> 204 / 246
+  It's not very effective...
+  Togekiss used Flamethrower!
+    HP Dragapult (foe): 72 -> 22 / 255
+  It's not very effective...
+  (end of round)
+
+--- Turn 17 ---
+  [Togekiss 204/246 | Dragapult 22/255]
+  The opposing Dragapult used Sucker Punch!
+  A quick move carries no weight down here...
+    HP Togekiss (player): 204 -> 181 / 246
+  It's not very effective...
+  Togekiss used Flamethrower!
+    HP Dragapult (foe): 22 -> 0 / 255
+  It's not very effective...
+  The opposing Dragapult fainted!
+    xx fainted: Dragapult (foe)
+  Togekiss got 5792 Exp. Points!
   (end of round)
   Cool Couple Hjal & Ama is about to send out Salamence. Will you switch your Pokémon?  [auto: No]
   Cool Couple Hjal & Ama sent out Salamence!
     >> sent out (foe): Salamence Lv.89 [INTIMIDATE]
     [ability: Salamence (foe)'s Intimidate]
     (anim: StatDown)
-  Charizard's Attack fell!
+  Togekiss's Attack fell!
 
---- Turn 14 ---
-  [Charizard 234/234 | Salamence 268/268]
-  The opposing Salamence used Earthquake!
-  The opposing Salamence struck with the weight of the earth above!
-    HP Charizard (player): 234 -> 0 / 234
-  It's super effective!
-  Charizard fainted!
-    xx fainted: Charizard (player)
-  (end of round)
-  You're in charge, Garchomp!
-    >> sent out (player): Garchomp Lv.83 [SANDVEIL]
-
---- Turn 15 ---
-  [Garchomp 284/284 | Salamence 268/268]
-  The opposing Salamence used Dragon Claw!
-    HP Garchomp (player): 284 -> 40 / 284
-  It's super effective!
-  Garchomp used Fire Fang!
-    HP Salamence (foe): 268 -> 236 / 268
-  It's not very effective...
-  (end of round)
-
---- Turn 16 ---
-  [Garchomp 40/284 | Salamence 236/268]
+--- Turn 18 ---
+  [Togekiss 181/246 | Salamence 268/268]
   The opposing Salamence used Rock Slide!
   The opposing Salamence struck with the weight of the earth above!
-    HP Garchomp (player): 40 -> 0 / 284
-  It's not very effective...
-  Garchomp fainted!
-    xx fainted: Garchomp (player)
+    HP Togekiss (player): 181 -> 0 / 246
+  It's super effective!
+  Togekiss fainted!
+    xx fainted: Togekiss (player)
+  (end of round)
+  You're in charge, Magnezone!
+    >> sent out (player): Magnezone Lv.83 [STURDY]
+
+--- Turn 19 ---
+  [Magnezone 221/221 | Salamence 268/268]
+  The opposing Salamence used Earthquake!
+  The opposing Salamence struck with the weight of the earth above!
+    HP Magnezone (player): 221 -> 1 / 221
+  It's super effective!
+    [ability: Magnezone (player)'s Sturdy]
+  Magnezone endured the hit!
+  Magnezone used Tri Attack!
+    HP Salamence (foe): 268 -> 178 / 268
+  (end of round)
+
+--- Turn 20 ---
+  [Magnezone 1/221 | Salamence 178/268]
+  The opposing Salamence used Crunch!
+    HP Magnezone (player): 1 -> 0 / 221
+  Magnezone fainted!
+    xx fainted: Magnezone (player)
   You have no more Pokémon that can fight!
   You lost against Cool Couple Hjal & Ama!
   battle result code: 2
   
-RESULT: player lost after 15 turn(s)
+RESULT: player lost after 19 turn(s)
 
 
 Soldier Standard on DEEP_EARTH (Wyrmscar Rift)
@@ -2603,73 +2653,95 @@ Soldier Standard on DEEP_EARTH (Wyrmscar Rift)
 
 --- Turn 3 ---
   [Togekiss 246/246 | Haxorus 280/280]
+  The opposing Haxorus used Poison Jab!
+    HP Togekiss (player): 246 -> 45 / 246
+  It's super effective!
+    (anim: Poison)
+  Togekiss was poisoned!
+  Togekiss used Flamethrower!
+    HP Haxorus (foe): 280 -> 244 / 280
+  It's not very effective...
+    (anim: Burn)
+  The opposing Haxorus was burned!
+  (end of round)
+    (anim: Poison)
+    HP Togekiss (player): 45 -> 15 / 246
+  Togekiss was hurt by poison!
+    (anim: Burn)
+    HP Haxorus (foe): 244 -> 227 / 280
+  The opposing Haxorus was hurt by its burn!
+
+--- Turn 4 ---
+  [Togekiss 15/246 POISON | Haxorus 227/280 BURN]
   The opposing Haxorus used Rock Slide!
   The opposing Haxorus struck with the weight of the earth above!
-    HP Togekiss (player): 246 -> 0 / 246
+    HP Togekiss (player): 15 -> 0 / 246
   It's super effective!
   Togekiss fainted!
     xx fainted: Togekiss (player)
   (end of round)
-  You're in charge, Lucario!
-    >> sent out (player): Lucario Lv.83 [INNERFOCUS]
-
---- Turn 4 ---
-  [Lucario 221/221 | Haxorus 280/280]
-  The opposing Haxorus used Earthquake!
-  The opposing Haxorus struck with the weight of the earth above!
-    HP Lucario (player): 221 -> 0 / 221
-  It's super effective!
-  Lucario fainted!
-    xx fainted: Lucario (player)
-  (end of round)
-  You're in charge, Charizard!
-    >> sent out (player): Charizard Lv.83 [BLAZE]
+    (anim: Burn)
+    HP Haxorus (foe): 227 -> 210 / 280
+  The opposing Haxorus was hurt by its burn!
+  Go for it, Lucario!
+    >> sent out (player): Lucario Lv.83 [STEADFAST]
 
 --- Turn 5 ---
-  [Charizard 234/234 | Haxorus 280/280]
+  [Lucario 221/221 | Haxorus 210/280 BURN]
   The opposing Haxorus used Rock Slide!
   The opposing Haxorus struck with the weight of the earth above!
-    HP Charizard (player): 234 -> 0 / 234
-  It's super effective!
-  Charizard fainted!
-    xx fainted: Charizard (player)
+    HP Lucario (player): 221 -> 200 / 221
+  It's not very effective...
+  Lucario flinched and couldn't move!
+    [ability: Lucario (player)'s Steadfast]
+    (anim: StatUp)
+  Lucario's Speed rose!
   (end of round)
-  You're in charge, Starmie!
-    >> sent out (player): Starmie Lv.83 [ILLUMINATE]
+    (anim: Burn)
+    HP Haxorus (foe): 210 -> 193 / 280
+  The opposing Haxorus was hurt by its burn!
 
 --- Turn 6 ---
-  [Starmie 205/205 | Haxorus 280/280]
-  The opposing Haxorus used Rock Slide!
-  The opposing Haxorus struck with the weight of the earth above!
-    HP Starmie (player): 205 -> 77 / 205
-  Starmie flinched and couldn't move!
+  [Lucario 200/221 | Haxorus 193/280 BURN]
+  Lucario used Flash Cannon!
+    HP Haxorus (foe): 193 -> 102 / 280
+    (anim: EatBerry)
+    HP Haxorus (foe): 102 -> 172 / 280
+  The opposing Haxorus restored its health using its Sitrus Berry!
+  The opposing Haxorus used Dragon Claw!
+    HP Lucario (player): 200 -> 154 / 221
+  It's not very effective...
   (end of round)
+    (anim: Burn)
+    HP Haxorus (foe): 172 -> 155 / 280
+  The opposing Haxorus was hurt by its burn!
 
 --- Turn 7 ---
-  [Starmie 77/205 | Haxorus 280/280]
-  The opposing Haxorus used Earthquake!
+  [Lucario 154/221 | Haxorus 155/280 BURN]
+  Lucario used Flash Cannon!
+    HP Haxorus (foe): 155 -> 57 / 280
+  The opposing Haxorus used Rock Slide!
   The opposing Haxorus struck with the weight of the earth above!
-    HP Starmie (player): 77 -> 0 / 205
-  Starmie fainted!
-    xx fainted: Starmie (player)
+    HP Lucario (player): 154 -> 132 / 221
+  It's not very effective...
   (end of round)
-  You're in charge, Magnezone!
-    >> sent out (player): Magnezone Lv.83 [MAGNETPULL]
-  Magnezone stays off the floor, pull or no pull!
+    (anim: Burn)
+    HP Haxorus (foe): 57 -> 40 / 280
+  The opposing Haxorus was hurt by its burn!
 
 --- Turn 8 ---
-  [Magnezone 221/221 | Haxorus 280/280]
-  The opposing Haxorus used Earthquake!
-  The opposing Haxorus struck with the weight of the earth above!
-    HP Magnezone (player): 221 -> 0 / 221
-  It's super effective!
-  Magnezone fainted!
-    xx fainted: Magnezone (player)
-  You have no more Pokémon that can fight!
-  You lost against Ashkaar Soldier!
-  battle result code: 2
+  [Lucario 132/221 | Haxorus 40/280 BURN]
+  Lucario used Close Combat!
+    HP Haxorus (foe): 40 -> 0 / 280
+  The opposing Haxorus fainted!
+    xx fainted: Haxorus (foe)
+  Lucario got 5212 Exp. Points!
+  You defeated Ashkaar Soldier!
+  Sand in my teeth. Glass in my boots. Worth it.
+  You got $4,272 for winning!
+  battle result code: 1
   
-RESULT: player lost after 7 turn(s)
+RESULT: player won after 7 turn(s)
 
 
 Soldier Hard on DEEP_EARTH (Wyrmscar Rift)
@@ -2727,26 +2799,26 @@ Soldier Hard on DEEP_EARTH (Wyrmscar Rift)
 
 --- Turn 4 ---
   [Garchomp 180/284 | Haxorus 262/262]
-  The opposing Haxorus used Dragon Claw!
+  The opposing Haxorus used Low Kick!
+  The fall was twice as hard down here!
     HP Garchomp (player): 180 -> 0 / 284
-  It's super effective!
   Garchomp fainted!
     xx fainted: Garchomp (player)
   (end of round)
-  You're in charge, Togekiss!
-    >> sent out (player): Togekiss Lv.83 [SERENEGRACE]
+  You're in charge, Charizard!
+    >> sent out (player): Charizard Lv.83 [BLAZE]
 
 --- Turn 5 ---
-  [Togekiss 246/246 | Haxorus 262/262]
+  [Charizard 234/234 | Haxorus 262/262]
   The opposing Haxorus used Rock Slide!
   The opposing Haxorus struck with the weight of the earth above!
-    HP Togekiss (player): 246 -> 0 / 246
+    HP Charizard (player): 234 -> 0 / 234
   It's super effective!
-  Togekiss fainted!
-    xx fainted: Togekiss (player)
+  Charizard fainted!
+    xx fainted: Charizard (player)
   (end of round)
   You're in charge, Lucario!
-    >> sent out (player): Lucario Lv.83 [INNERFOCUS]
+    >> sent out (player): Lucario Lv.83 [STEADFAST]
 
 --- Turn 6 ---
   [Lucario 221/221 | Haxorus 262/262]
@@ -2757,17 +2829,17 @@ Soldier Hard on DEEP_EARTH (Wyrmscar Rift)
   Lucario fainted!
     xx fainted: Lucario (player)
   (end of round)
-  You're in charge, Charizard!
-    >> sent out (player): Charizard Lv.83 [BLAZE]
+  You're in charge, Togekiss!
+    >> sent out (player): Togekiss Lv.83 [HUSTLE]
 
 --- Turn 7 ---
-  [Charizard 234/234 | Haxorus 262/262]
+  [Togekiss 246/246 | Haxorus 262/262]
   The opposing Haxorus used Rock Slide!
   The opposing Haxorus struck with the weight of the earth above!
-    HP Charizard (player): 234 -> 0 / 234
+    HP Togekiss (player): 246 -> 0 / 246
   It's super effective!
-  Charizard fainted!
-    xx fainted: Charizard (player)
+  Togekiss fainted!
+    xx fainted: Togekiss (player)
   (end of round)
   You're in charge, Magnezone!
     >> sent out (player): Magnezone Lv.83 [STURDY]
@@ -2782,6 +2854,7 @@ Soldier Hard on DEEP_EARTH (Wyrmscar Rift)
     xx fainted: Magnezone (player)
   You have no more Pokémon that can fight!
   You lost against Ashkaar Soldier!
+  You gave $4,272 to the winner...
   battle result code: 2
   
 RESULT: player lost after 7 turn(s)

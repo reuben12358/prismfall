@@ -19,7 +19,7 @@
 - PASS Aldous Hard on CHESS_BOARD (the Grounds Ladder, Court of Wardens): nothing on the team is switched off by the field
 - PASS Aldous Hard on CHESS_BOARD (the Grounds Ladder, Court of Wardens): a battle runs with no engine error
 - PASS Aldous Hard on CHESS_BOARD (the Grounds Ladder, Court of Wardens): his lead is the Pawn and his last the Queen, and the King holds the King's Rock
-- PASS Aldous Casual on CHESS_BOARD (the Grounds Ladder, Court of Wardens): 2 of 2 carry a chess move or gambit
+- PASS Aldous Casual on CHESS_BOARD (the Grounds Ladder, Court of Wardens): 1 of 2 carry a chess move or gambit
 - PASS Aldous Casual on CHESS_BOARD (the Grounds Ladder, Court of Wardens): nothing on the team is switched off by the field
 - PASS Aldous Casual on CHESS_BOARD (the Grounds Ladder, Court of Wardens): a battle runs with no engine error
 - PASS Aldous Casual on CHESS_BOARD (the Grounds Ladder, Court of Wardens): his lead is the Pawn and his last the Queen
@@ -41,22 +41,22 @@
 - PASS Vela Casual on STARLIGHT (Cloudstair Summit at night): 3 of 4 Pokemon carry a move the field uses
 - PASS Vela Casual on STARLIGHT (Cloudstair Summit at night): nothing on the team is switched off by the field
 - PASS Vela Casual on STARLIGHT (Cloudstair Summit at night): a battle runs with no engine error
-- PASS Hjal & Ama Standard on STARLIGHT (Sovereign's Ascent Summit at night): 3 of 4 Pokemon carry a move the field uses
+- PASS Hjal & Ama Standard on STARLIGHT (Sovereign's Ascent Summit at night): 2 of 4 Pokemon carry a move the field uses
 - PASS Hjal & Ama Standard on STARLIGHT (Sovereign's Ascent Summit at night): nothing on the team is switched off by the field
 - PASS Hjal & Ama Standard on STARLIGHT (Sovereign's Ascent Summit at night): a battle runs with no engine error
-- PASS Hjal & Ama Hard on STARLIGHT (Sovereign's Ascent Summit at night): 3 of 4 Pokemon carry a move the field uses
+- PASS Hjal & Ama Hard on STARLIGHT (Sovereign's Ascent Summit at night): 2 of 4 Pokemon carry a move the field uses
 - PASS Hjal & Ama Hard on STARLIGHT (Sovereign's Ascent Summit at night): nothing on the team is switched off by the field
 - PASS Hjal & Ama Hard on STARLIGHT (Sovereign's Ascent Summit at night): a battle runs with no engine error
-- PASS Hjal & Ama Casual on STARLIGHT (Sovereign's Ascent Summit at night): 3 of 4 Pokemon carry a move the field uses
+- PASS Hjal & Ama Casual on STARLIGHT (Sovereign's Ascent Summit at night): 2 of 4 Pokemon carry a move the field uses
 - PASS Hjal & Ama Casual on STARLIGHT (Sovereign's Ascent Summit at night): nothing on the team is switched off by the field
 - PASS Hjal & Ama Casual on STARLIGHT (Sovereign's Ascent Summit at night): a battle runs with no engine error
-- PASS Hjal & Ama Standard on DEEP_EARTH (Wyrmscar Rift): 4 of 4 Pokemon carry a move the field uses
+- PASS Hjal & Ama Standard on DEEP_EARTH (Wyrmscar Rift): 3 of 4 Pokemon carry a move the field uses
 - PASS Hjal & Ama Standard on DEEP_EARTH (Wyrmscar Rift): nothing on the team is switched off by the field
 - PASS Hjal & Ama Standard on DEEP_EARTH (Wyrmscar Rift): a battle runs with no engine error
 - PASS Hjal & Ama Hard on DEEP_EARTH (Wyrmscar Rift): 4 of 4 Pokemon carry a move the field uses
 - PASS Hjal & Ama Hard on DEEP_EARTH (Wyrmscar Rift): nothing on the team is switched off by the field
 - PASS Hjal & Ama Hard on DEEP_EARTH (Wyrmscar Rift): a battle runs with no engine error
-- PASS Hjal & Ama Casual on DEEP_EARTH (Wyrmscar Rift): 4 of 4 Pokemon carry a move the field uses
+- PASS Hjal & Ama Casual on DEEP_EARTH (Wyrmscar Rift): 2 of 4 Pokemon carry a move the field uses
 - PASS Hjal & Ama Casual on DEEP_EARTH (Wyrmscar Rift): nothing on the team is switched off by the field
 - PASS Hjal & Ama Casual on DEEP_EARTH (Wyrmscar Rift): a battle runs with no engine error
 - PASS Soldier Standard on DEEP_EARTH (Wyrmscar Rift): 2 of 2 Pokemon carry a move the field uses
@@ -169,12 +169,12 @@
 - PASS Fuse Casual on GLITCH (Meridian Black Site): a battle runs with no engine error
 
 ## 2. The AI reaches for them
-- PASS Aldous on CHESS_BOARD: the AI chose a field move in its three battles (First Impression x2, Shadow Sneak x4)
+- PASS Aldous on CHESS_BOARD: the AI chose a field move in its three battles (First Impression x2, Shadow Sneak x5)
 - PASS Aquila on STARLIGHT: the AI chose a field move in its three battles (Crunch x6, Knock Off x2, Foul Play x3)
 - PASS Vela on STARLIGHT: the AI chose a field move in its three battles (Dark Pulse x1, Foul Play x2, Night Slash x5, Sucker Punch x1)
-- PASS Hjal & Ama on STARLIGHT: the AI chose a field move in its three battles (Moonblast x3, Draco Meteor x1)
-- PASS Hjal & Ama on DEEP_EARTH: the AI chose a field move in its three battles (Dragon Rush x6, Body Slam x7, Icicle Crash x7, Body Press x1, Earthquake x3, Rock Slide x1)
-- PASS Soldier on DEEP_EARTH: the AI chose a field move in its three battles (Rock Slide x5, Earthquake x5, Ancient Power x2)
+- PASS Hjal & Ama on STARLIGHT: the AI chose a field move in its three battles (Moonblast x3)
+- PASS Hjal & Ama on DEEP_EARTH: the AI chose a field move in its three battles (Body Slam x6, Dragon Rush x5, Earthquake x2, Icicle Crash x6, Body Press x1, Rock Slide x1)
+- PASS Soldier on DEEP_EARTH: the AI chose a field move in its three battles (Rock Slide x5, Ancient Power x2, Low Kick x1, Earthquake x2)
 - PASS Maeve on CITY: the AI chose a field move in its three battles (Body Slam x5, Flash Cannon x2)
 - PASS Ilkley on CITY: the AI chose a field move in its three battles (Flash Cannon x4)
 - PASS Penrose on CITY: the AI chose a field move in its three battles (Iron Head x9, Extreme Speed x1, Thief x2)

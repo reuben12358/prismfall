@@ -352,7 +352,7 @@ check looks Wardens up by trainer type.
 **7.1 [bug] Map 340 (Lucent, Athenaeum Quarter):** "Residence Plaque" (37,32), "Observatory Plaque" (30,38) and an
 item (36,36) cannot be reached; 64 walkable tiles (9%) are cut off from the entrances. [Gemini]
 
-**7.2 [minor] Map 928:** two events at 6,3 ("Anja (taken)"). [Claude, my layer]
+**7.2 [minor] Map 928:** two events at 6,3 ("Anja (taken)"). [Claude, my layer] **Fixed 2026-12-10:** the layer puts Anja's pages on the pavilion's own `Anja (cage)` event.
 
 **7.3 [minor] Map 100:** three pier NPCs are action events on walk-on tiles, so they only answer when stood on.
 [Claude, my layer]

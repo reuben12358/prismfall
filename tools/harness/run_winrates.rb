@@ -36,6 +36,9 @@ FIGHTS = (ENV["PRISM_FIGHTS"] || "K1,J1,G1,G2,G3,K2").split(",").map { |s| s.str
 SEEDS  = (ENV["PRISM_SEEDS"] || "20").to_i
 SEED_OFFSET = (ENV["PRISM_SEED_OFFSET"] || "0").to_i   # seeds 1+offset .. SEEDS+offset (more fights without re-running the first)
 KEEP_LOGS = ENV["PRISM_KEEP_LOGS"] == "1"
+# PRISM_TIMED=1: Prism Arena fights run the timed tour of all eighteen fields, as the arena did before 2026-12-09,
+# and not the knockout-driven default (to compare the two; the flares and the chord of the rework stay on).
+PRISM_TIMED = ENV["PRISM_TIMED"] == "1"
 PLAYER_SKILL = (ENV["PRISM_PLAYER_SKILL"] || "100").to_i
 class Player < Trainer
   def skill_level; PLAYER_SKILL; end
@@ -488,7 +491,15 @@ MODES.each do |mode|
         $bag.add(:MEGARING) if f[:r4] && f[:badges] >= 13   # SPINE Rev 21/23: the ring from Badge 13 (Megas and Z-moves)
         foe_left = nil
         log = Harness.run_battle("#{f[:label]} #{mode} #{sname} seed #{s}", :seed => seed,
-                                 :setup => proc { |b| b.ally_items = [bag.dup] }) { f[:start].call }
+                                 :setup => proc { |b|
+                                   b.ally_items = [bag.dup]
+                                   next if !PRISM_TIMED
+                                   b.define_singleton_method(:pbCommandPhase) do
+                                     pr = (FieldEffects.state(self)[:prism] rescue nil)
+                                     pr[:set_order].call(self, nil, :curated) if pr && pr[:mode] == :answer
+                                     super()
+                                   end
+                                 }) { f[:start].call }
         Prismfall::LevelCap.clear_override
         b = log.battle
         if b

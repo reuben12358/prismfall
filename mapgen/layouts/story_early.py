@@ -226,6 +226,11 @@ add(110,
 GATE = 'Customs gate'
 DOCKING = [
     'The gangway is down. Passengers queue toward a brass-and-glass gate bolted to the old stone pier. Beside it stands a green bronze plaque.',
+    # The queue's three lines were on the NPCs themselves (talk to them on the pier), where nobody could ever read
+    # them: this autorun walks the three through the gate before the player can move, and they are gone once the
+    # player is scanned. They are Through (they cross the gate events and each other), so mapgen/reach.py also
+    # reported them as STANDON. The lines are said here now, and the NPC pages have no commands.
+    N('Boy', "I'm going to be red. I've decided."), N("Boy's Mother", 'Stay in the queue, love.'),
     P('CALLA', 'neutral', "Welcome to Velmora. Step through one at a time, please. Hold still. It doesn't hurt.", '', 'Calla'),
     MV('Boy (pier)', ['up', 'up']), {'se': 'Pkmn exp full'}, 'A bar on the gate glows green.',
     P('CALLA', 'neutral', 'Insect tint. Briarwick. Thank you.', '', 'Calla'),
@@ -234,6 +239,7 @@ DOCKING = [
     MV("Boy's Mother (pier)", ['up', 'up', 'up']),
     MV('Woman with crate (pier)', ['up', 'up']), {'se': 'Pkmn exp full'}, 'The bar glows white.',
     P('CALLA', 'neutral', 'Blank tint. Saltmere. Welcome home.', '', 'Calla'),
+    N('Woman with crate', 'Home. Already I feel less grey.'),
     MV('Woman with crate (pier)', ['up', 'up', 'up']),
     {'selfswitch': ['A', True]}]
 
@@ -411,11 +417,11 @@ add(100,
             SPR['CALLA'], 'down', cond={'switch': 'PRO_SCANNED_NULL'})),
     ev('Aurelian Voss (dock)', page(['A man in a good coat waits at the back of the queue, mug in hand.'], SPR['VOSS'], 'up',
                                     cond={'switch': 'PRO_FERRY_DONE'}), page([], cond={'switch': 'PRO_SCANNED_NULL'})),
-    ev('Boy (pier)', page([N('Boy', "I'm going to be red. I've decided.")], 'NPC 02', 'up', cond={'switch': 'PRO_FERRY_DONE'}, through=True),
+    ev('Boy (pier)', page([], 'NPC 02', 'up', cond={'switch': 'PRO_FERRY_DONE'}, through=True),   # lines: DOCKING
        page([], cond={'switch': 'PRO_SCANNED_NULL'})),
-    ev("Boy's Mother (pier)", page([N("Boy's Mother", "Stay in the queue, love.")], 'NPC 04', 'up', cond={'switch': 'PRO_FERRY_DONE'}, through=True),
+    ev("Boy's Mother (pier)", page([], 'NPC 04', 'up', cond={'switch': 'PRO_FERRY_DONE'}, through=True),
        page([], cond={'switch': 'PRO_SCANNED_NULL'})),
-    ev('Woman with crate (pier)', page([N('Woman with crate', 'Home. Already I feel less grey.')], 'NPC 22', 'up', cond={'switch': 'PRO_FERRY_DONE'}, through=True),
+    ev('Woman with crate (pier)', page([], 'NPC 22', 'up', cond={'switch': 'PRO_FERRY_DONE'}, through=True),
        page([], cond={'switch': 'PRO_SCANNED_NULL'})),
     sign('Accord plaque', 'A bronze plaque, green with age.\n"EIGHTEEN IN CONCORD, ONE IN KEEPING."\n— The Accord of Velmora, AF 4\nSomeone has bolted a Meridian sunburst to the post beside it. The bolts are new.'),
     # ---- named residents

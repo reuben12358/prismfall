@@ -314,6 +314,25 @@ MEGA_EVOLUTION.md §8.
 > cycle (§6) and now only matters as a lead order, so his fight, the bracket draws, Kestrel K8/K9 and the Ruin
 > Route's last gauntlet all want a tuning pass on the new rules. Measured so far (AI on both sides, 12 seeds, the
 > Ruin Route test party): Valen v1 8/12 before, 10/12 after; Aurelius v0 11/12 before, 10/12 after.
+>
+> **Measured 2026-12-10** (`tools/harness/run_winrates.rb`; `PRISM_TIMED=1` runs the same fights on the old timed
+> tour of all eighteen; player wins of 30, three starters x 10 seeds; typical team / prepared team):
+>
+> | Fight | Standard, timed tour | Standard, knockouts (now) | Hard, timed tour | Hard, knockouts (now) |
+> |---|---|---|---|---|
+> | K8 Kestrel | 1 / 15 | 0 / 13 | 0 / 8 | 0 / 7 |
+> | K9 Kestrel, fallen | 0 / 17 | 1 / 12 | 0 / 10 | 0 / 11 |
+> | J4 Juno | 3 / 23 | 0 / 25 | 1 / 23 | 1 / 25 |
+> | Final: Valen | 0 / 0 | 0 / 0 | 0 / 1 | 0 / 0 |
+> | Hijack (Ruin): the Gilded King | 0 / 5 | 1 / 4 | 0 / 1 | 0 / 3 |
+>
+> No cell moves by more than five in thirty, which is inside the noise of thirty fights: **the rework did not change
+> how hard these fights are**, so no team was retuned for it. **Do not read the absolute numbers as today's
+> difficulty.** The cells still give the challenger the level caps of 2026-11-26 (K8 94, J4 90, Valen 96, the King
+> 100), and the teams have risen since (the Kaizo overhaul `758ee4d0`, the reboot): K8's ace is 98 now, J4's 96,
+> Valen's 100. The challenger is two to six levels under on every cell but the King's, on both sides of the
+> comparison alike. Section 9's tables and bands describe the game before those changes; `winrates_r4.rb`'s caps
+> and pools want bringing up to the reboot before anything is concluded from them.
 
 Core already runs this stage through `EliteBattle.bossBattle(:ARCEUS, 100, 1, false, options)` on `:PRISM_ARENA`
 (SYSTEMS.md §6). This section supplies the numbers and the phase logic.

@@ -596,12 +596,12 @@ two new trainers.
 
 | Field | Where | Trainer | What the team does with it |
 |---|---|---|---|
-| Chess Board | Grounds Ladder rung 11 (the rung's field was Grand Stage) | Wardguard Aldous | three gambits (×1.5): Falinks leads as the Pawn with First Impression; Gallade, his last, is the Queen (×1.5 on everything) with Shadow Sneak; on Hard, Escavalier is the King (King's Rock) with Smart Strike |
+| Chess Board | Grounds Ladder rung 11 (the rung's field was Grand Stage) | Wardguard Aldous | gambits (×1.5): Falinks leads as the Pawn with First Impression (not on Casual); Gallade, his last, is the Queen (×1.5 on everything) with Shadow Sneak; on Hard, Escavalier is the King (King's Rock) with Smart Strike |
 | Starlight Arena | Cloudstair Summit at night | Bird Keeper Aquila | Mandibuzz and Aerodactyl bring Dark moves (the type is ×1.5 under the stars): Foul Play, Knock Off, Crunch |
 | | | Ace Trainer Vela | Vullaby, Honchkrow: Dark Pulse, Night Slash, Sucker Punch; Noivern heals 3/4 with Moonlight and fires Draco Meteor (×2) |
-| | Sovereign's Ascent Summit at night (by day it is still Mountain) | Riders Hjal & Ama, **second team (version 1)** | special: Altaria Moonblast (Fairy ×1.3), Draco Meteor on three of four |
-| Deep Earth | Wyrmscar Rift (the events asked for Cave) | Riders Hjal & Ama, version 0 | heavy moves: Dragon Rush, Body Slam, Icicle Crash, Body Press, Earthquake (Ground ×1.5; the Rift grounds every flier, theirs and yours) |
-| | | Ashkaar Soldier (version 2) | Earthquake, Rock Slide, Ancient Power; Charizard and Ninetales keep Blaze and Flash Fire (the field blocks sun) |
+| | Sovereign's Ascent Summit at night (by day it is still Mountain) | Riders Hjal & Ama, **second team (version 1)** | special: Altaria Moonblast (Fairy ×1.3) and Dragon Pulse; Salamence, the ace, has the one Draco Meteor (×2) |
+| Deep Earth | Wyrmscar Rift (the events asked for Cave) | Riders Hjal & Ama, version 0 | Standard shows the rules one at a time: Altaria Body Slam and Dragapult Dragon Rush (crashing moves, ×1.5, and under Gravity they cannot miss), Baxcalibur Avalanche (a slow blow, ×1.3) and Ice Shard (a quick one, ×0.7), Salamence, the ace, Earthquake (×1.5) and Rock Slide (×1.3). The Rift grounds every flier, theirs and yours. Hard stacks them: Icicle Crash, Earthquake on three, Body Press, a Dragon Dance on the ace. Casual is Standard without the Dragon Rush |
+| | | Ashkaar Soldier (version 2) | Charizard Ancient Power (a crashing move, ×1.5) and a Focus Blast that cannot miss here; Haxorus keeps the set he had (its Rock Slide is ×1.3). Hard: Earthquake and Low Kick (×1.5, and every target weighs double). Charizard and Ninetales keep Blaze and Flash Fire (the field blocks sun) |
 | City | The Smokestack Parade | Engineer Maeve | Torkoal's Smog (never misses, badly poisons); physical Normal ×1.5: Body Slam, Rapid Spin; Steel ×1.3: Flash Cannon |
 | | | Scientist Ilkley | Electivire Facade (physical Normal ×1.5), Magnezone Flash Cannon (Steel ×1.3); Porygon2 Recycles its Sitrus Berry and gains a random stat. Tri Attack is special, so unboosted: see the note |
 | | | Director Penrose | Corviknight Iron Head, Houndoom Sludge Bomb, Mightyena Thief (turns it into the Back Alley, where her Dark moves are ×1.5) |
@@ -629,4 +629,18 @@ Notes.
   moves its field uses, nothing on it is switched off by the field, a battle on the field runs without an engine
   error, the AI picks field moves, and the built maps ask for the right field and version). The battles there are
   against a sparring team six levels under the ace: they show what the AI chooses, not how hard the fight is.
-  **No win rates were measured for these trainers**, and nothing here has been played by a person.
+- **How hard they are** is measured separately: `tools/harness/measure_field_trainers.rb` and
+  `docs/field_trainers_test/RATES.md` (six level-matched Pokémon with IV 15 and no items, two different teams,
+  30 battles a cell, old team on the old field against new team on the new field). What it found, 2026-12-10:
+  - The first sets made the Rift pair a wall on Standard: with Icicle Crash on the team the challenger won 3 of
+    60, against 48 of 60 before.
+    Most of it was one move. Icicle Crash is a crashing move on Deep Earth (×1.5), Gravity takes its miss chance
+    away, and Baxcalibur has 145 Attack; the pair's *old* team, which already knew it, dropped the challenger to
+    17 of 60 on Deep Earth without any change. So Standard and Casual do not carry it, and Hard does.
+  - Deep Earth is the strongest of the seven fields for a team built on it. The list is Rejuvenation's own, so
+    the field was left alone; a trainer placed on it later should be measured before it ships.
+  - Everything else moved the way it was meant to: harder than before on Standard and Hard, not a wall, and
+    Casual within two or three wins of where it was. The numbers are in RATES.md.
+  - The Wardguard's rung is the exception on Casual (against one of the two challenger teams). The Chess Board
+    does that, not his moves: his two Pokémon are the Pawn, which survives a hit, and the Queen, at ×1.5.
+- Nothing here has been played by a person.

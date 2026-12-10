@@ -653,6 +653,8 @@ events:
   - commands:
     - The gangway is down. Passengers queue toward a brass-and-glass gate bolted to
       the old stone pier. Beside it stands a green bronze plaque.
+    - 'Boy: I''m going to be red. I''ve decided.'
+    - 'Boy''s Mother: Stay in the queue, love.'
     - '\pf[CALLA,neutral,,Calla]Calla: Welcome to Velmora. Step through one at a time,
       please. Hold still. It doesn''t hurt.'
     - move:
@@ -688,6 +690,7 @@ events:
     - se: Pkmn exp full
     - The bar glows white.
     - '\pf[CALLA,neutral,,Calla]Calla: Blank tint. Saltmere. Welcome home.'
+    - 'Woman with crate: Home. Already I feel less grey.'
     - move:
         who: Woman with crate (pier)
         route:
@@ -797,8 +800,7 @@ events:
 - type: event
   name: Boy (pier)
   pages:
-  - commands:
-    - 'Boy: I''m going to be red. I''ve decided.'
+  - commands: []
     trigger: action
     move: fixed
     graphic:
@@ -818,8 +820,7 @@ events:
 - type: event
   name: Boy's Mother (pier)
   pages:
-  - commands:
-    - 'Boy''s Mother: Stay in the queue, love.'
+  - commands: []
     trigger: action
     move: fixed
     graphic:
@@ -839,8 +840,7 @@ events:
 - type: event
   name: Woman with crate (pier)
   pages:
-  - commands:
-    - 'Woman with crate: Home. Already I feel less grey.'
+  - commands: []
     trigger: action
     move: fixed
     graphic:

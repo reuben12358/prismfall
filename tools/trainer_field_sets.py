@@ -37,6 +37,20 @@ def same(sets):
     return {off: sets for off in ALL}
 
 
+# The Rift Riders on Standard show the field's rules without stacking them: one crashing move that Gravity also
+# makes unable to miss (Dragapult's Dragon Rush, x1.5), Altaria's Body Slam (x1.5), a slow blow (Baxcalibur's
+# Avalanche, x1.3), a quick move that carries no weight (Ice Shard, x0.7), and the ace's Earthquake (x1.5) and Rock
+# Slide (x1.3). Baxcalibur's Icicle Crash is kept for Hard: it is a crashing move, Gravity takes its miss chance
+# away, and with it on Standard this pair beat six level-matched Pokemon 57 times in 60
+# (tools/harness/measure_field_trainers.rb, 2026-12-10; docs/field_trainers_test/RATES.md has the numbers now).
+RIFT_RIDERS = {
+    'ALTARIA':    {'Moves': 'DRAGONCLAW,BODYSLAM,STEELWING,ROOST'},
+    'BAXCALIBUR': {'Moves': 'GLAIVERUSH,AVALANCHE,BRICKBREAK,ICESHARD'},
+    'DRAGAPULT':  {'Moves': 'DRAGONDARTS,PHANTOMFORCE,DRAGONRUSH,UTURN'},
+    'SALAMENCE':  {'Moves': 'DRAGONCLAW,EARTHQUAKE,ROCKSLIDE,CRUNCH'},
+}
+RIFT_RIDERS_CASUAL = dict(RIFT_RIDERS, DRAGAPULT={'Moves': 'DRAGONDARTS,PHANTOMFORCE,SUCKERPUNCH,UTURN'})   # no Dragon Rush
+
 # (trainer type, name, base version) -> {difficulty offset: {species: {key: value}}}
 # Keys are PBS keys of a Pokemon: Moves, Item, Ability, Nature. A value of None removes the line.
 EDITS = {
@@ -49,7 +63,7 @@ EDITS = {
         100: {'FALINKS': {'Moves': 'CLOSECOMBAT,FIRSTIMPRESSION,ROCKSLIDE,NORETREAT'},
               'ESCAVALIER': {'Moves': 'MEGAHORN,IRONHEAD,KNOCKOFF,SMARTSTRIKE', 'Item': 'KINGSROCK'},
               'GALLADE': {'Moves': 'CLOSECOMBAT,PSYCHOCUT,SHADOWSNEAK,SWORDSDANCE'}},
-        200: {'FALINKS': {'Moves': 'BRICKBREAK,FIRSTIMPRESSION,ROCKTOMB,THROATCHOP'},
+        200: {'FALINKS': {'Moves': 'BRICKBREAK,MEGAHORN,ROCKTOMB,THROATCHOP'},        # Casual: one gambit, the Queen's
               'GALLADE': {'Moves': 'BRICKBREAK,PSYCHOCUT,SHADOWSNEAK,LEAFBLADE'}},
     },
     # ---- Starlight (night) / Mountain (day) ---------------------------------------------------------------------
@@ -68,21 +82,30 @@ EDITS = {
         'DRAGONITE': {'Moves': 'DRAGONCLAW,EXTREMESPEED,EARTHQUAKE,ROOST'},
     }),
     # ---- Deep Earth ---------------------------------------------------------------------------------------------
-    # Gravity grounds every dragon here, so the team leans on it: Earthquake (Ground x1.5), Dragon Rush, Body Slam,
-    # Icicle Crash and Body Press (crashing moves x1.5), Rock Slide (x1.3). Nothing that needs the air.
-    ('COOLCOUPLE', 'Hjal & Ama', 0): same({
-        'ALTARIA':    {'Moves': 'DRAGONRUSH,EARTHQUAKE,BODYSLAM,ROOST'},
-        'BAXCALIBUR': {'Moves': 'GLAIVERUSH,ICICLECRASH,EARTHQUAKE,BODYPRESS'},
-        'DRAGAPULT':  {'Moves': 'DRAGONDARTS,PHANTOMFORCE,DRAGONRUSH,UTURN'},
-        'SALAMENCE':  {'Moves': 'DRAGONCLAW,EARTHQUAKE,ROCKSLIDE,DRAGONDANCE'},
-    }),
-    # No sky reaches the Rift: Solar Power, Drought and Solar Beam had nothing to work with. Ancient Power crashes
-    # down (x1.5), Earthquake and Rock Slide are the earth's, Low Kick trips a foe that weighs double.
+    # Gravity grounds every dragon here, so the team leans on it: Dragon Rush, Body Slam, Icicle Crash and Body Press
+    # (crashing moves x1.5), Rock Slide (x1.3), and Earthquake (Ground x1.5). Nothing that needs the air.
+    # TUNED 2026-12-10 (tools/harness/measure_field_trainers.rb): the first version gave three of the four
+    # Earthquake and Salamence a Dragon Dance, and an ordinary route pair then beat six level-matched Pokemon nine
+    # times in ten (it had been losing nine in ten in the Cave). On Standard and Casual only the ace carries
+    # Earthquake and nobody sets up; Hard keeps the heavier version.
+    ('COOLCOUPLE', 'Hjal & Ama', 0): {
+        0:   RIFT_RIDERS,
+        100: {'ALTARIA':    {'Moves': 'DRAGONRUSH,EARTHQUAKE,BODYSLAM,ROOST'},
+              'BAXCALIBUR': {'Moves': 'GLAIVERUSH,ICICLECRASH,EARTHQUAKE,BODYPRESS'},
+              'DRAGAPULT':  {'Moves': 'DRAGONDARTS,PHANTOMFORCE,DRAGONRUSH,UTURN'},
+              'SALAMENCE':  {'Moves': 'DRAGONCLAW,EARTHQUAKE,ROCKSLIDE,DRAGONDANCE'}},
+        200: RIFT_RIDERS_CASUAL,
+    },
+    # No sky reaches the Rift: Solar Power, Drought and Solar Beam had nothing to work with. Ancient Power and Rock
+    # Slide are the earth's (x1.3), Low Kick trips a foe that weighs double (x1.5).
+    # TUNED 2026-12-10: with Low Kick on Haxorus (x1.5 here, and every target weighs double) his two Pokemon beat
+    # six level-matched ones 26 times in 30 (5 in 30 before). On Standard Haxorus keeps the set it had (its Rock Slide is the earth's already, x1.3) and Charizard
+    # brings the one new move, Ancient Power; Hard has Earthquake and Low Kick, without the Dragon Dance.
     ('ASHKAAR_SOLDIER_M', 'Soldier', 2): {
         0:   {'CHARIZARD': {'Moves': 'FLAMETHROWER,AIRSLASH,ANCIENTPOWER,FOCUSBLAST', 'Ability': 'BLAZE'},
-              'HAXORUS':   {'Moves': 'DRAGONCLAW,EARTHQUAKE,ROCKSLIDE,LOWKICK'}},
+              'HAXORUS':   {'Moves': 'DRAGONCLAW,ROCKSLIDE,POISONJAB,PROTECT'}},
         100: {'CHARIZARD': {'Moves': 'FLAMETHROWER,AIRSLASH,ANCIENTPOWER,FOCUSBLAST', 'Ability': 'BLAZE'},
-              'HAXORUS':   {'Moves': 'DRAGONCLAW,EARTHQUAKE,ROCKSLIDE,DRAGONDANCE'},
+              'HAXORUS':   {'Moves': 'DRAGONCLAW,EARTHQUAKE,ROCKSLIDE,LOWKICK'},
               'NINETALES': {'Moves': 'FLAMETHROWER,ENERGYBALL,ENCORE,PROTECT', 'Ability': 'FLASHFIRE'}},
         200: {'CHARIZARD': {'Moves': 'FLAMETHROWER,AIRSLASH,ANCIENTPOWER,PROTECT', 'Ability': 'BLAZE'}},
     },
@@ -141,12 +164,14 @@ EDITS = {
 # New blocks: a copy of an existing block under a new version, with its own sets (and natures where the role changes).
 # (type, name, base version to copy) -> (new base version, LoseText, {species: {key: value}})
 COPIES = {
-    # The summit exhibition under the stars. Draco Meteor is x2 there, Moonblast x1.5, and two of the four turn
+    # The summit exhibition under the stars. Draco Meteor is x2 there, Moonblast x1.3, and two of the four turn
     # special to use them. By day the summit is Mountain and they are four dragons with good moves.
+    # TUNED 2026-12-10: three Draco Meteors at x2 were the whole fight (six level-matched Pokemon won two in ten).
+    # Only the ace has the meteor now; the others have Dragon Pulse, and Baxcalibur no Dragon Dance.
     ('COOLCOUPLE', 'Hjal & Ama', 0): (1, "Hjal: The stars had it. Ama: They usually do.", {
-        'ALTARIA':    {'Moves': 'MOONBLAST,DRACOMETEOR,FLAMETHROWER,ROOST', 'Nature': 'MODEST'},
-        'BAXCALIBUR': {'Moves': 'GLAIVERUSH,ICICLECRASH,EARTHQUAKE,DRAGONDANCE'},
-        'DRAGAPULT':  {'Moves': 'DRACOMETEOR,SHADOWBALL,FLAMETHROWER,THUNDERBOLT', 'Nature': 'TIMID'},
+        'ALTARIA':    {'Moves': 'MOONBLAST,DRAGONPULSE,FLAMETHROWER,ROOST', 'Nature': 'MODEST'},
+        'BAXCALIBUR': {'Moves': 'GLAIVERUSH,ICICLECRASH,EARTHQUAKE,ICESHARD'},
+        'DRAGAPULT':  {'Moves': 'DRAGONPULSE,SHADOWBALL,FLAMETHROWER,THUNDERBOLT', 'Nature': 'TIMID'},
         'SALAMENCE':  {'Moves': 'DRACOMETEOR,DRAGONCLAW,EARTHQUAKE,FIREBLAST', 'Nature': 'NAIVE'},
     }),
     # The Mirror Mere. Bubble Beam, Ice Beam and Psybeam are reflected beams; Dazzling Gleam is light; Gallade

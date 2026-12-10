@@ -15,12 +15,22 @@
 # Checkpoints: the walk saves (Game.save, as a player would) at each stretch into /home/claude/prismfall_chain/act1_saves;
 # a walk from New Game ends by saving /home/claude/prismfall_chain/ch5_end.rxdata (the chapter chain: Ch6 starts there).
 # ACT1_FROM=chN resumes from such a save to re-test a later stretch (iteration only: the report's run has no FROM).
-# ACT1_SHOTS=1: sparse PNG frames of Ch5's key beats into Captures/ch05_<beat> (every ACT1_EVERY-th, default 30).
+# ACT1_SHOTS=1: sparse PNG frames of the key beats into Captures/chNN_<beat> (every ACT1_EVERY-th, default 30):
+#   Ch5's (lowlight, gym4, gala, shatter, testimony, larch, lamplight) and, since 2026-12-10, the opening's:
+#   ch00_ferry, ch00_docking, ch01_starter, ch01_k1, ch01_orchard, ch01_seal, ch02_j1, ch02_pageant.
+# ACT1_HOUR=17 pins the game clock to that hour (pbGetTimeNow), so outdoor frames are not shaded by whatever hour
+#   of the night the capture happens to run at. A setting, like playing at that hour; nothing else changes.
 #   python3 -I mapgen/export_tilesets_rxdata.py
 #   cp maps_out/Data/Map*.rxdata maps_out/Data/system_prismfall.txt maps_out/Data/mapinfos_prismfall.txt "$RUN/game/Data/"
 #   RUN_TIMEOUT=7000 bash tools/harness/visual/intro/run_intro.sh --capture $PWD/tools/harness/visual/ch0_5/010_Act1Walk.rb --plan act1walk
 #===============================================================================
 if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
+  if ENV["ACT1_HOUR"]
+    def pbGetTimeNow
+      t = Time.now
+      return Time.new(t.year, t.month, t.day, ENV["ACT1_HOUR"].to_i, 30, 0)
+    end
+  end
   module Act1
     @battles = []; @choices = []; @text = ""; @press = nil; @maps = []
     class << self; attr_accessor :battles, :choices, :text, :press, :maps; end
@@ -411,10 +421,10 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
       log("RESULT checkpoint #{tag}: saved=#{ok} #{w_state}")
     end
 
-    def w_rec(name)
+    def w_rec(name, ch = "ch05")
       return if ENV["ACT1_SHOTS"] != "1"
-      record("ch05_#{name}")
-      log("RESULT recording ch05_#{name}")
+      record("#{ch}_#{name}")
+      log("RESULT recording #{ch}_#{name}")
     end
 
     def w_rec_off; @rec = nil; end
@@ -507,6 +517,7 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
 
     #--- Ch0: the last ferry (109) ----------------------------------------------
     def w_ch0
+      w_rec("ferry", "ch00")
       w_wait("ch0 prologue") { w_selfsw("Prologue intro") == true }
       3.times do
         break if $game_switches[101]
@@ -515,27 +526,37 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
         w_drive("off the rail") { { off => [:here, nil] } } if !$game_switches[101]
       end
       w_want("PRO_FERRY_DONE") { $game_switches[101] }
+      w_rec_off
+      w_rec("docking", "ch00")                    # the Docking autorun plays on arrival: the queue walks through the gate
       w_go(100)
     end
 
     #--- Ch1: Ferrow's Landing, the Orchard, the Hales' farm ----------------------
     def w_ch1
       w_save("ch1")
+      w_rec("docking", "ch00") if !@rec           # (a walk resumed at ch1 starts it here) then the scan: NULL
       w_settle
       w_do("Customs gate 2", :here)
       w_want("customs (S102)") { $game_switches[102] }
+      w_rec_off
       w_go(103)
+      w_rec("starter", "ch01")
       w_settle
       w_do("Starter table", :use)
       w_want("the starter (S103)") { $game_switches[103] }
+      w_rec_off
       w_go(100)
+      w_rec("k1", "ch01")
       w_wait("K1") { $game_switches[104] }
+      w_rec_off
       w_go(520, 521, 522)
+      w_rec("orchard", "ch01")
       w_settle
       w_do("Glassed Wurmple")                     # the swarm settles (SWARM)
       w_do("Lost Skwovet")                        # Biscuit (BISCUIT); he wanders
       w_do("Bleed Veil 1", :here)                 # back through the Veil: Larch's Lecture One
       w_wait("the Orchard (S105)") { $game_switches[105] }
+      w_rec_off
     end
 
     def w_ch1b
@@ -551,22 +572,28 @@ if ENV["DEMO_PLAN"].to_s.start_with?("act1walk")
     def w_ch1c
       w_save("ch1c")
       w_go(521, 520, 100, 111)
+      w_rec("seal", "ch01")
       w_settle
       w_do("Warden Kaito Ren", :use)
       w_want("the Promise Seal (badge 1)") { Prismfall.has_badge?(1) }
+      w_rec_off
     end
 
     #--- Ch2: Saltmere ------------------------------------------------------------
     def w_ch2
       w_save("ch2")
       w_go(100, 520, 527, 528, 140)
+      w_rec("j1", "ch02")
       w_settle
       w_do("Juno J1", :use)
       w_want("J1 (S109)") { $game_switches[109] }
+      w_rec_off
       w_go(147, 150, 154)
+      w_rec("pageant", "ch02")
       w_do("Curtain rope", :use)
       w_do("Dorian", :use)
       w_want("Gym 1 (S110)") { $game_switches[110] }
+      w_rec_off
     end
 
     def w_ch2b

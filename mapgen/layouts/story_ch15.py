@@ -861,7 +861,10 @@ def setpages_391():
 
 
 # ============================================================================================ 928 War 3, The Taken (8 -> 9)
-DOM, ANJA_C, HESK = 'Dominar Hrothgar', 'Anja (taken)', 'Cage-Warden Hesk'
+# Anja stands in the event the pavilion's layout made for her ('Anja (cage)', war.py / war_craft.py: "owner ...
+# :war_prisoner"). Until 2026-12-09 this layer put a second event, 'Anja (taken)', on the same tile (build warning
+# "two events at 6,3"); now it gives the cage event its pages (ANJA_PAGES, set in main()).
+DOM, ANJA_C, HESK = 'Dominar Hrothgar', 'Anja (cage)', 'Cage-Warden Hesk'
 TAKEN = [
     IF(chose('war_prisoner', 'free'), [{'jump_label': 'night'}]),                 # back after a lost fight at the cage
     # the Command Pavilion: the lacquer map table, the oath-brazier, the empty stand; in the iron cage, Anja, very straight
@@ -895,8 +898,9 @@ TAKEN = [
 
 def events_928():
     return [at(ev('The Taken', page([]), page(TAKEN, cond=V(8), trigger='autorun'), page([], cond=V(9))), 0, 0),
-            at(ev(ANJA_C, page([], through=True), page([], 'ANJA', 'up', cond=V(8)), page([], cond=V(9))), 6, 3),
             walk_on(HESK, 1, 0)]
+
+ANJA_PAGES = [page([], through=True), page([], 'ANJA', 'up', cond=V(8)), page([], cond=V(9))]
 
 # ---- :exchange, the caravan well between the lines (926 (36, 33), built)
 OSSA, ZAINAB, NEPHEW, ANJA_W = 'Elder Ossa (well)', 'Zainab (well)', "The Dominar's nephew", 'Anja (well)'
@@ -1014,6 +1018,7 @@ def main():
                      (771, events_771()), (380, events_380()), (383, events_383()), (391, events_391()), (928, events_928()),
                      (806, [walk_on(JUNO_PANE, 1, 0)])):
         print('map %d: %d events' % (mid, SL.patch(FILES[mid], mid, evs, None, TAG)))
+    sets(928, {ANJA_C: ANJA_PAGES})
     sets(770, {'Gale Post Siege Courier': COURIER_770})
     sets(771, {'Vigil Wardens Circular': CIRCULAR_771})
     sets(380, setpages_380(spec_events(380)))

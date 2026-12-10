@@ -70,8 +70,23 @@ events:
   at: [6, 3]
   pages:
   - commands: []
-  - cond: {switch: WAR_SIDE_ASH}
-    commands: []
+    trigger: action
+    move: fixed
+    through: true
+    story: ch15
+  - commands: []
+    trigger: action
+    move: fixed
+    graphic: {sprite: ANJA, dir: up}
+    cond:
+      var: [CH15_STEP, 8]
+    story: ch15
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH15_STEP, 9]
+    story: ch15
 - type: sign
   name: Map table
   at: [11, 9]
@@ -112,7 +127,7 @@ events:
     - 'Dominar: In this tent a lie is a death sentence, and I have signed eleven.'
     - 'Dominar: The Unimprinted. My daughter''s friend, they tell me, and the Thane''s sister''s.'
     - 'Dominar: Everyone''s friend. Have you come to buy a Warden?'
-    - '\pf[ANJA,neutral,,Anja (taken)]Anja: Tell my brother I''d have signed for the heaters again.'
+    - '\pf[ANJA,neutral,,Anja (cage)]Anja: Tell my brother I''d have signed for the heaters again.'
     - 'Anja: Tell him that first. Then whatever this is.'
     - choices: [Free her., Broker an exchange., Leave it.]
       branches:
@@ -130,7 +145,7 @@ events:
             who: player
             route: [turn_down, down]
             wait: true
-        - '\pf[ANJA,sad,,Anja (taken)]Anja: Count it. Somebody should.'
+        - '\pf[ANJA,sad,,Anja (cage)]Anja: Count it. Somebody should.'
         - var: [CH15_STEP, 9]
         - {script: pfm_fade_out(20)}
         - '\pf[ODESSA,neutral]Odessa: Mail''s mail. People are mail too, if you squint.'
@@ -176,26 +191,6 @@ events:
     cond:
       var: [CH15_STEP, 9]
   at: [0, 0]
-  story: ch15
-- type: event
-  name: Anja (taken)
-  pages:
-  - commands: []
-    trigger: action
-    move: fixed
-    through: true
-  - commands: []
-    trigger: action
-    move: fixed
-    graphic: {sprite: ANJA, dir: up}
-    cond:
-      var: [CH15_STEP, 8]
-  - commands: []
-    trigger: action
-    move: fixed
-    cond:
-      var: [CH15_STEP, 9]
-  at: [6, 3]
   story: ch15
 - type: event
   name: Cage-Warden Hesk
