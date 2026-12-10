@@ -8,7 +8,7 @@
 > **Sources:** `07_ACT_IV.md`, `03_CAST.md`, `09_MYSTERIES_FORESHADOWING.md`, `10_CHOICES_ENDINGS.md` (`:war_convoy`, `:ch15_kestrel`, `:war_prisoner`, `GO_ECHO`), `13_CUTSCENES.md` (`ECHO-1`), `14_WAR_AND_BLESSING.md`, `15_COMEDY.md` (Ch15 `"The Dead Are Bad at This"` + Strict No-Jokes Zone from Vane Hall through end of chapter!), `16_SIDEQUESTS_AND_BONDS.md` (`AN_SMILE_BEHIND_GLASS`, `AN_GIMMIGHOUL_COINS`, `AN_BEHIND_THE_GLASS`, `IS_SAGA_OF_THE_ICE`, `CB_YSOLDE_KESTREL`, `PD_YAMASK_VANE`).
 
 ## Conventions
-- **Portrait Cast (Multi-Expression `CAST`):** Ysolde, Kestrel, Odessa, Teo (if `TEO_SAVED`), Anja, Edda, Dominar Hrothgar (`HROTHGAR`), Morwen (`MORWEN` spirit-echo, translucent blue), Archseer Dask (`DASK`, 1-portrait), Sahar, plus PC (`\pf[PLAYER,...]` for **Authored PC Speech #2**!).
+- **Portrait Cast (Multi-Expression `CAST`):** Ysolde, Kestrel, Juno, Odessa, Teo (if `TEO_SAVED`), Anja, Edda, Dominar Hrothgar (`HROTHGAR`), Morwen (`MORWEN` spirit-echo, translucent blue), Archseer Dask (`DASK`, 1-portrait), Sahar, plus PC (`\pf[PLAYER,...]` for **Authored PC Speech #2**!).
 - **Plain `[name: X]`:** Caravan-Mother, Sled-Runners, Ashkaar Dragon-Riders, Gale Post Courier, Lantern-Priests, Spirit-Echoes (Aldous, sweeping woman, Vane Hall maid), Ines's singing echo, route/gym trainers.
 - **Gym 14 Call:** `Prismfall.gym_battle(pfm_gym(:LEADER_YSOLDE), double: true)` on `:HOLLOW_CATHEDRAL`.
 - **K6 Call:** `Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 6, field: :HOLLOW_CATHEDRAL)` (Past-Cap `Lv 82–84`, Full 6-Mon, Gauntlet flickers `:BLEED` mid-battle!).
@@ -113,19 +113,25 @@ V136 = 2.
 
 ---
 
-## Maps 380–384 — Gravenmoor: **"Louder"** & Comedy Scene (`V136 == 2 → 3`)
+## Maps 380–384 — Gravenmoor: **"Louder"**, **Ines Memory #4**, **Juno at the Gate** & Comedy Scene (`V136 == 2 → 3`)
 ```
-(Grey slate roofs, barrows, ankle-deep mist. Faint translucent spirit-echoes drift through town: a woman sweeping an absent stoop, two children repeating three hopscotch steps, a gentleman waving at blank stone.)
-(At the gate waits Archseer Imre Dask in his mirror-chip veil.)
+[Grey slate roofs, barrows, ankle-deep mist. Faint translucent spirit-echoes drift through town: a woman sweeping an absent stoop, two children repeating three hopscotch steps, a gentleman waving at blank stone.]
+[At the iron gate waits Archseer Imre Dask in his mirror-chip veil.]
 [portrait: DASK, neutral] You came by the road. Good. Roads are honest. Mirrors are not.
 [portrait: DASK, sad] The echoes are louder since the Fault — since the boy's brass glove.
 [name: Dask] Something behind the Glass is listening back.
 [portrait: DASK, neutral] You still haven't looked back. Keep not doing it.
-(Dask dissolves silently into the fog. Beneath a glowing lantern-pole waits Warden Ysolde Ashgrave in layered black lace.)
-[portrait: YSOLDE, neutral] The ferry child. I've waited ten years for you — and for him.
-[portrait: YSOLDE, sad] Kestrel arrived on Meridian's white airship. Went straight up the hill.
-[name: Ysolde] Vane Hall. Nobody's lived there since AF 290 except dust and ghosts.
-[portrait: YSOLDE, neutral] The dead aren't gone here. They're just very bad at conversation.
+[Dask dissolves silently into the fog. Beneath the glowing lantern-pole waits Warden YSOLDE ASHGRAVE in layered black lace—and standing anxiously beside her in a dew-damp green travel shawl, tiny Ralts "Veil" tucked against her collar, is JUNO HALE!]
+[portrait: JUNO, sad] \PN! Thank goodness—Odessa dropped me at the south barrow the second we heard Meridian's white airship landed Kestrel here!
+[name: Juno] Look, I know I'm supposed to stay in Verdance with the refugees... I just couldn't let him walk into his mother's empty house wearing Voss's glove all by himself!
+[portrait: YSOLDE, neutral] The ferry child—and the little Warden who refused to stay home. I've waited ten years for you, \PN—and for him.
+[Ysolde's pale, warm eyes drop to the tarnished silver Choir tuning-fork gleaming softly against your coat strap. Her breath hitches with sudden, luminous tenderness.]
+[portrait: YSOLDE, sad] ...Oh. Oh, my dear—Ines's Choir fork. You brought it all the way across the strait to "M."
+[name: Ysolde] After late rehearsals in AF 289, your mother and Morwen used to sneak into the Hollow Cathedral's dark nave at midnight, tapping that exact silver fork against the limestone pillars so Morwen's Mismagius could harmonize in the echoes.
+[name: Ysolde] And the rainy night before Ines fled down to Edda's ferry, she crept into Vane Hall's nursery, kissed six-year-old Kestrel's sleeping forehead, and whispered: "Play fair for both of them, little star."
+[portrait: YSOLDE, sad] Kestrel arrived on Meridian's white airship an hour ago. Went straight up the hill to Vane Hall—nobody's lived there since AF 290 except dust and ghosts.
+[portrait: JUNO, neutral] Let's go up together, \PN. Even if he yells at both of us, he shouldn't walk through that door alone.
+[portrait: YSOLDE, neutral] Take a slow breath first. The dead aren't gone in Gravenmoor—they're just very bad at conversation.
 V136 = 3.
 ```
 
@@ -148,24 +154,35 @@ V136 = 3.
 ## Map 383 — Vane Hall *(STRICT NO-JOKES ZONE BEGINS! `V136 == 3 → 4`)*
 *(Unlike Act I's playful Thistledown Manor, Vane Hall is genuinely aching and quiet. Zero emotes, zero speech-bubble pops!)*
 ```
-(Dust-sheeted parlor, a tall clock frozen at 11:40. In the quiet dining room, a lonely Polteageist carefully sets three empty porcelain cups around a cold table. Through the stairwell drift hushed Phantump and a weeping Yamask cradling its pale human-face mask.)
-(In the entry hall stands Kestrel in his white sponsor coat, his Meridian Resonance Gauntlet humming faintly on his left wrist. He does not turn around.)
+[Juno pauses gently at the rusted front gate beside Sweetpea: "He'll shut down completely if I crowd him inside—I'll wait by the Cathedral steps so he knows Team Compost didn't give up on him."]
+[Dust-sheeted parlor, a tall clock frozen at 11:40. In the quiet dining room, a lonely Polteageist carefully sets three empty porcelain cups around a cold table. Through the stairwell drift hushed Phantump and a weeping Yamask cradling its pale human-face mask.]
+[In the entry hall stands Kestrel in his white sponsor coat, his Meridian Resonance Gauntlet humming faintly on his left wrist. He does not turn around.]
 [portrait: KESTREL, neutral] Go away.
-(Neither of you moves.)
-[portrait: KESTREL, angry] Fine. Don't touch anything.
+[Neither of you moves.]
+[portrait: KESTREL, angry] Fine. Walk behind me if you want—just don't touch a single thing in here.
 ```
 *(Five chronological clock-rooms open in sequence: `11:00` → `11:10` → `11:25` → `11:35` → `11:40`.)*
 1. **Parlor (`11:00`):** Younger Grandmother Hesper laughing over cards. Kestrel: *"...She laughed. I forgot she did that."*
-2. **Nursery (`11:10`):** Morwen reading a ferryman story to six-year-old Kestrel. Pinned beside the bed hang **Kestrel's faded childhood crayon drawings — two little kids holding hands in front of a lighthouse: him and you.** Kestrel freezes in the doorway: *"Don't touch those."* (**Glassfall Sliver #3** behind the model ferry after he steps out.)
+2. **Nursery (`11:10`) — The Crayon Drawing & The Childhood Shadow-Puppet Memory:**
+   ```
+   [Blue twilight blooms softly across the cold nursery hearth. Morwen sits on the rug reading a ferryman story while rain lashes the leaded panes—and pinned crookedly beside the headboard hangs Kestrel's faded toddler crayon drawing: TWO LITTLE KIDS HOLDING HANDS IN FRONT OF A LIGHTHOUSE—HIM AND YOU.]
+   [Suddenly the blue hearth-echo brightens against the ceiling! MORWEN'S GOLDEN AEGISLASH tilts its gleaming shield and ribboned hilt across the lamplight—casting giant, playful SHADOW-PUPPETS across the nursery wall: a bobbing Lapras gliding over waves, then a clumsy Skwovet chasing its own tail during an AF 289 thunderstorm!]
+   [Beneath a shared wool quilt, SIX-YEAR-OLD KESTREL cries out in dismay as his fig drops into the fireplace soot—and FIVE-YEAR-OLD YOU immediately breaks your own sticky fig straight down the middle, pressing the bigger half straight into his smudged palm while Aegislash makes the shadow-Lapras bow!]
+   [Kestrel freezes utterly motionless in the nursery doorway, staring at the fading shadow-Lapras on the ceiling. His voice cracks clean in two.]
+   [portrait: KESTREL, shocked] ...The thunderstorm. AF 289.
+   [portrait: KESTREL, sad] I dropped mine in the ash, and you broke yours in half and handed me the bigger piece...
+   [portrait: KESTREL, angry] Stop. Shut up. Don't look at those drawings—don't touch them!
+   [Glassfall Sliver #3 rests behind the wooden model ferry after he stalks out.]
+   ```
 3. **Morwen's Study (`11:25`):** Morwen sealing a letter in silent tears: *Kestrel, when he's ready.* Beside her desk hovers the estate's faithful **Yamask** — hooking **`PD_YAMASK_VANE`** (*Pokédex: cries staring at the mask of the face it wore when human; helping reunite it with Morwen's concert ribbon calms the study*).
 4. **Servants' Stair (`11:35`):** Maid crying *"The Warden's not back yet!"* Hesper's voice offstage: *"Then bolt the doors."*
 5. **Main Hall (`11:40`):** The front door blows open onto empty fog; the clock stops dead. Kestrel, barely audible: *"They said she ruined us at the Festival. Then they sold the horses."*
 *(Optional Music Room: one warm teacup — static **Antique Sinistea**, `Lv 76`, Cursed Body.)*
 ```
-(At the front steps, Kestrel stares down toward the Hollow Cathedral's spire.)
-[portrait: KESTREL, neutral] Voss says that whole night is still caught in the Cathedral.
+[At the front steps, Kestrel stares down through the fog toward the Hollow Cathedral's spire.]
+[portrait: KESTREL, neutral] Voss says that whole night is still caught inside the Cathedral's stone.
 [name: Kestrel] And I've got a gauntlet tuned to play it back.
-[portrait: KESTREL, angry] Go win your badge. I'll be at the altar. You're watching with me.
+[portrait: KESTREL, angry] Go win your badge. I'll be at the altar. You're watching every second of it with me.
 V136 = 4.
 ```
 
@@ -177,10 +194,10 @@ V136 = 4.
 
 ### Map 394 — Warden Ysolde Ashgrave (`Ghost`, Double Battle, Full 6-Mon · Cap `80`)
 ```
-[portrait: YSOLDE, neutral] Morwen trained me right where you're standing.
-[name: Ysolde] She said the dead fight beside the living here — so be worth standing beside.
-[portrait: YSOLDE, sad] After we fight, Kestrel will force something I cannot stop.
-[name: Ysolde] Win cleanly, please. You'll need your strength for what follows.
+[portrait: YSOLDE, neutral] Morwen trained me right where your boots stand, \PN.
+[name: Ysolde] She taught me the dead fight beside the living in this nave—so be worth standing beside.
+[portrait: YSOLDE, sad] After our bout, Kestrel is going to force open a memory I cannot hold back for him anymore.
+[name: Ysolde] Win cleanly, please. Both of you will need every ounce of steadiness for what follows.
 BATTLE: Prismfall.gym_battle(pfm_gym(:LEADER_YSOLDE), double: true)
 # LOCKED Full 6-Mon Requiem Team (Cap 80):
 # Sableye (77) + Dusknoir (78, spirit-world radio guide!) · Gengar (78) + Froslass (79)
@@ -188,10 +205,10 @@ BATTLE: Prismfall.gym_battle(pfm_gym(:LEADER_YSOLDE), double: true)
 ```
 - **Mid-battle (Chandelure flares cobalt):** *"She would have loved you. She loved anyone who wouldn't stay down."*
 ```
-(WIN:)
+[WIN:]
 [portrait: YSOLDE, neutral] There. Morwen's nave has a worthy new name in it.
 RECEIVE: CANDLE SEAL (Badge 14 — Unlocks Player Level Cap 83!) & TM30 SHADOW BALL.
-(High in the nave, a ghostly choir swells! Ysolde's lantern flickers blue!)
+[High in the nave, a ghostly choir swells! Ysolde's lantern flickers bright cobalt blue!]
 [portrait: YSOLDE, panic] He's started at the altar. Hurry!
 V136 = 5.
 ```
@@ -200,28 +217,28 @@ V136 = 5.
 
 ## Living Nave (`391`): **The Chandelure Spirit-Echo (`ECHO-1`)** *(STRICT NO-JOKES ZONE! `V136 == 5 → 6`, `S141`)*
 ```
-(Kestrel stands before the Spooky Plate plinth, Meridian Gauntlet blazing harsh white.)
-[portrait: YSOLDE, sad] Kestrel — please, not like this! She made me swear to wait—
+[Kestrel stands before the Spooky Plate plinth, Meridian Gauntlet blazing harsh white.]
+[portrait: YSOLDE, sad] Kestrel — please, not like this! She made me swear to wait until your hands were steady—
 [portrait: KESTREL, angry] Ten years of "when he's ready," Ysolde! Watch me be ready!
-(He slams the glowing Gauntlet straight onto the plinth! Ysolde's CHANDELURE erupts in towering cobalt spirit-flame while Morwen's MISMAGIUS lifts a trembling choral hymn!)
+[He slams the glowing Gauntlet straight onto the plinth! Ysolde's CHANDELURE erupts in towering cobalt spirit-flame while Morwen's MISMAGIUS lifts a trembling choral hymn!]
 [CUTSCENE ECHO-1: "AF 290, Through Her Eyes" — Cobalt spirit-silhouettes engulf the nave!]
-(Crownhaven Basilica, AF 290, seen through Morwen Vane's eyes. Ines sings in the Prism Choir loft. Behind the velvet curtain crouch brass Meridian collector-dials and a young, eager Aurelian Voss pushing hair from his eyes as the needles climb.)
-(Valen's Crown flares blinding white — and cracks like a shattered bell! A single colorless star-splinter rockets straight into five-year-old YOU in the front row!)
-(A Glassfall wave turns forty spectators to silent crystal. Morwen dives straight across you behind her raised AEGISLASH, shielding you under her Warden's coat as Valen cries from his knees: "Find the child! Whatever it costs!")
-(Cut to a dark vestry. Morwen kneels beside sleeping, glowing five-year-old you while Ines shakes at the door.)
+[Crownhaven Basilica, AF 290, seen through Morwen Vane's eyes. Ines sings in the Prism Choir loft. Behind the velvet curtain crouch brass Meridian collector-dials and a young, eager Aurelian Voss pushing hair from his eyes as the needles climb.]
+[Valen's Crown flares blinding white — and cracks like a shattered bell! A single colorless star-splinter rockets straight into five-year-old YOU in the front row!]
+[A Glassfall wave turns forty spectators to silent crystal. Morwen dives straight across you behind her raised AEGISLASH, shielding you under her Warden's coat as Valen cries from his knees: "Find the child! Whatever it costs!"]
+[Cut to a dark vestry. Morwen kneels beside sleeping, glowing five-year-old you while Ines shakes at the door.]
 [portrait: MORWEN, neutral] Take them. Edda's boat leaves at midnight. I'll carry the name. Go!
-(Morwen's Mismagius gently waves violet mist across your sleeping eyes like a drawn curtain. The door shuts. Alone on the stone floor, Morwen bows her head.)
+[Morwen's Mismagius gently waves violet mist across your sleeping eyes like a drawn curtain. The door shuts. Alone on the stone floor, Morwen bows her head.]
 [portrait: MORWEN, sad] Kestrel. I'm sorry.
-(Sixty frames of total silence. Then, impossibly, Morwen's blue spirit-echo turns her head across ten years and looks straight at YOU.)
+[Sixty frames of total silence. Then, impossibly, Morwen's blue spirit-echo turns her head across ten years and looks straight at YOU.]
 [portrait: MORWEN, neutral] Little one. You came back.
 [name: Morwen] I told her not to let you.
-(The cobalt flames gutter out in absolute quiet.)
+[The cobalt flames gutter out in absolute quiet.]
 Switch S141 CH15_ECHO_DONE = ON. V136 = 6.
 ```
 
 ### Choir Loft — **Game Over `GO_ECHO` ("Echo")** *(Between Echo & `K6`)*
 ```
-(High in the choir loft, a translucent figure with pinned hair still sings the unbroken hymn: Ines.)
+[High in the choir loft, a translucent figure with pinned hair still sings the unbroken hymn: Ines.]
 > Stay and listen? (1st) -> Stay: "It's the warmest voice you've ever known." / Go (to K6).
 > Stay and listen? (2nd) -> Ysolde cries from afar: "Echoes only open one way!" Your hand on the rail turns see-through.
 > Stay and listen? (3rd) -> Stay: Script: Prismfall.game_over(:GO_ECHO)
@@ -230,24 +247,26 @@ Switch S141 CH15_ECHO_DONE = ON. V136 = 6.
 
 ---
 
-## Altar Step (`391`): **Rival Climax — Kestrel `K6`** *(Past-Cap `Lv 82–84` vs. Cap `80`! `V136 == 6 → 7`, `S142`)*
+## Altar Step (`391`): **Rival Climax — Kestrel `K6` & The Trio's Fracture** *(Past-Cap `Lv 82–84` vs. Cap `80`! `V136 == 6 → 7`, `S142`)*
 ```
-(Kestrel stands where the blue echo faded, Gauntlet smoking, staring at you in shattered disbelief.)
+[Kestrel stands where the blue echo faded, Gauntlet smoking, staring at you in shattered disbelief.]
 [if choice(:ch12_letter) == :send]
-  [portrait: KESTREL, angry] You mailed me her letter to your mother — and still walked in here.
+  [portrait: KESTREL, angry] You mailed me her letter to your mother — and still walked in here to watch it play out.
 [portrait: KESTREL, angry] My whole life for you.
-[name: Kestrel] They called me the Glassfall boy. Grandmother spat on her grave while I watched.
-[name: KESTREL, crying] And the whole time... she destroyed herself saving YOU!
-(His Gauntlet screams violet — beside him, his DOUBLADE / AEGISLASH shudders violently in protest, steel rings rattling against his grip!)
+[name: Kestrel] They called me the Glassfall boy. Grandmother spat on her name while I watched from the lighthouse stairs.
+[portrait: KESTREL, crying] And the whole time... she destroyed herself—she left me behind—saving YOU!
+[His brass Resonance Gauntlet screams jagged violet! Out of its antique Poké Ball glides Kestrel's DOUBLADE—and REFUSES TO FACE HIM! Its twin flat blades physically rotate 180 degrees away from Kestrel's Gauntlet-wrapped wrist, blue sashes hanging stiff and mute as steel rings rattle in agonized protest!]
+SE: steel_recoil_chime
+[portrait: KESTREL, crying] Even you won't look at me now?! Turn around, Doublade—FIGHT!
 WARNING: PAST-CAP RIVAL CLIMAX! Kestrel K6 fields Lv 82–84 Pokémon (Player Cap: 80)!
 BATTLE: Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 6, field: :HOLLOW_CATHEDRAL)
 # Full 6-Mon Past-Cap Team (Lv 82–84):
 # Weavile (82) · Chandelure (82) · Scizor (83) · Hydreigon (83) · Starter Counter (83)
-# Ace: Doublade/Aegislash "Morwen" (84 — trembles against Gauntlet; Gauntlet overloads field to :BLEED for 1 turn on Mon #4!).
+# Ace: Doublade "Morwen" (84 — physically turns away from Kestrel's Gauntlet; Gauntlet overloads field to :BLEED for 1 turn on Mon #4!).
 ```
 **Post-Battle — AUTHORED PC SPEECH #2 (`CHOICE :ch15_kestrel`)**
 ```
-(Kestrel sinks to one knee on the altar step, recalling his trembling blade without looking up.)
+[Kestrel sinks to one knee on the altar step, recalling his silently turned-away Doublade without looking up.]
 > "I'm sorry. I didn't know. I'd give it back if I could." (sorry)
   Script: pf_choose(:ch15_kestrel, :sorry)
   \pf[PLAYER,sad] I'm sorry. I didn't know. I'd give it back if I could.
@@ -260,33 +279,43 @@ BATTLE: Prismfall.rival_battle(:RIVAL_KESTREL, "Kestrel", 6, field: :HOLLOW_CATH
   Script: pf_choose(:ch15_kestrel, :resolve)
   \pf[PLAYER,neutral] ...Your mother saved my life. I'm going to make it worth it.
   [portrait: KESTREL, neutral] Then you'd better. You'd better.
-(He walks out into the mist. The heavy doors close without a sound.)
+[Kestrel pushes himself upright and walks blindly down the nave toward the open doors. Waiting on the foggy Cathedral steps stands JUNO HALE—reaching out to catch the white cuff of his Meridian coat as he brushes past.]
+[portrait: JUNO, crying] Kestrel—stop! Please don't walk back onto Voss's airship like this! We're still your friends—
+[Kestrel stops for one terrible, motionless second—looking down at Juno's green-gloved fingers gripping his sponsor coat—then pulls his arm cleanly free without meeting her eyes.]
+[portrait: KESTREL, sad] ...Let go, Hale. There isn't any Team Compost left.
+[He disappears into Gravenmoor's fog. Juno stays frozen on the cold steps, hand still raised in empty mist while Sweetpea wraps a gentle arm around her shoulders. The Act I trio fractures completely.]
+[portrait: JUNO, crying] ...He didn't even yell at me, \PN. That's how I know we're losing him.
 Switch S142 CH15_K6_DONE = ON. Variable V114 KESTREL_STAGE = 3. V136 = 7.
 ```
 
 ### Moor's Edge — **Ysolde ↔ Kestrel Healing Seed (`CB_YSOLDE_KESTREL`)**
 ```
-(From the Cathedral steps, you watch Ysolde catch up to Kestrel in the mist. She holds out two things: a Poké Ball containing Morwen's faithful MISMAGIUS, and Morwen's wax-sealed letter.)
-(Kestrel takes Mismagius — stares long and trembling at the letter — shakes his head once, and vanishes into the fog. Ysolde tucks the unbroken letter carefully inside her coat.)
+[From the Cathedral steps, you and Juno watch Ysolde catch up to Kestrel at the edge of the mist. She holds out two things: a Poké Ball containing Morwen's faithful MISMAGIUS, and Morwen's wax-sealed letter.]
+[Kestrel takes Mismagius — stares long and trembling at the letter — shakes his head once, and vanishes into the fog. Ysolde tucks the unbroken letter carefully inside her coat and walks slowly back to you.]
 [portrait: YSOLDE, sad] He thought I stole her chair for ten years.
 [name: Ysolde] Valen wanted a compliant puppet on the Ghost seat. I held it shut for Morwen.
 [name: Ysolde] She made me swear to give him that letter when he was ready.
 [portrait: YSOLDE, sad] Nobody is ever ready. Still — I'm good at keeping things.
+[portrait: JUNO, sad] I have to fly back to Verdance before Maelis moves on the refugee tents... \PN, promise me when you catch up to him next, you won't let Voss keep him.
 ```
 *(Optional sidequest **`CB_YSOLDE_KESTREL`**: Visit Morwen's study & Hospice with Ysolde afterward to recover Morwen's old concert program — deepening Ysolde's bond and unlocking bonus Ch20 Semifinal dialogue!)*
 
 ---
 
-## Barrows Below Lantern Hospice (`384`): **Morwen's Grave & Ring** (`V136 == 7 → 8`)
+## Barrows Below Lantern Hospice (`384`): **Morwen's Grave, Ines's Tuning-Fork & Morwen's Ring** (`V136 == 7 → 8`)
 ```
-(Plain grey stone carved with two letters: M.V. Kneeling in a salt-stiff sea-coat laying wet kelp-flowers on the turf is Captain Edda.)
+[Plain grey stone carved with two letters: M.V. Kneeling in a salt-stiff sea-coat laying wet kelp-flowers on the turf is Captain Edda Morrow.]
 [portrait: EDDA, neutral] Sprog. Took you out on the night ferry. Brought you back on the last.
 [name: Edda] Tide's got a sense of humour. She paid me off her own hand with this.
-(She holds out a heavy ring of black glass and silver holding a faint colorless chip.)
+[She holds out a heavy ring of black glass and silver holding a faint colorless chip.]
 [portrait: EDDA, sad] Nearly sold it twenty times. Couldn't. Her boy should have it.
 [name: Edda] Give it to him when he won't throw it in the sea.
 RECEIVE: MORWEN'S RING (Key Item — unlocks Kestrel's Mega Scizor in Ch18/20!).
-[portrait: EDDA, neutral] Dovetail's moored at Hindmoor staithe. Smuggling mail and medicine now.
+[Before rising, you draw INES'S TUNING-FORK from its salted linen and tap it softly once against the carved grey stone marked M.V.]
+SE: tuning_fork_chime
+[One pure, luminous silver note rings clean across the misty barrows—answering the sea-wind from a hundred miles away. Edda blinks fast and scrubs a rough knuckle across her cheek.]
+[portrait: EDDA, sad] ...There you go, Ines. Returned safe to "M."
+[portrait: EDDA, neutral] Dovetail's moored at Hindmoor staithe. Smuggling mail and medicine now. Come find me if you need a deck under your boots.
 V136 = 8.
 ```
 *(Opens **Edda's Hangout** at Hindmoor staithe `781`.)*

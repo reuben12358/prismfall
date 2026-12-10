@@ -1158,3 +1158,181 @@ events:
     move: fixed
     commands:
     - {script: 'pf_trial_talk(:TRIAL_NA_NOODLE_SCORE)'}
+- type: event
+  name: Four-Friend Noodle Supper
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - move:
+        who: Four-Friend Noodle Supper
+        route: [face_player]
+        wait: true
+    - move:
+        who: Juno (noodle supper)
+        route:
+        - graphic: [JUNO, 0, 8, 0]
+        - {opacity: 255}
+        - through_on
+        - turn_up
+        wait: false
+    - move:
+        who: Rook (noodle supper)
+        route:
+        - graphic: [ROOK, 0, 8, 0]
+        - {opacity: 255}
+        - through_on
+        - turn_up
+        wait: true
+    - {script: 'pfm_tone(-18, -14, 14, 16, 20)'}
+    - {wait: 14}
+    - 'Noodle-Cart Cook: Hoodie boy: three-point-five out of ten. You blow on broth like a Zenith tourist.'
+    - '\pf[ROOK,panic,sweat,Rook (noodle supper)]Rook: Hey! It''s boiling! Wait—no, I''m not rating your broth back, I''m in recovery!'
+    - 'Noodle-Cart Cook: Apprentice kid: five out of ten. Dropped a chopstick in the marsh, grabbed a spare, didn''t stop grinning. Better than Doctor Mott''s two.'
+    - '\pf[WENLOW,happy,,Four-Friend Noodle Supper]Wenlow: Five out of ten! Hear that, Chansey?! We''re practically local celebrities!'
+    - {script: 'Pokemon.play_cry(:CHANSEY) rescue nil'}
+    - move:
+        who: Chansey (noodle supper)
+        route:
+        - jump: [0, 0]
+        wait: true
+    - '\pf[JUNO,happy,,Juno (noodle supper)]Juno: Look at your Happiny all grown up into a Chansey, Wenlow! She''s already half a head taller than Sweetpea!'
+    - '\pf[WENLOW,blush,,Four-Friend Noodle Supper]Wenlow: Evolved right after our first week in the Quiet Ward! Whenever a kid''s scared of the glass lamps, she
+      hums and hands ''em a warm egg—never drops a single one, unlike me!'
+    - {wait: 24}
+    - '\pf[JUNO,sad,,Juno (noodle supper)]Juno: ...Hey. Can I ask something weird? Suppose one day... all eighteen Plates just stopped pulling so hard.'
+    - 'Juno: No Bleed. No Fixing. No Wardens having to carry whole cities on their backs. What would you guys actually do?'
+    - '\pf[JUNO,happy,,Juno (noodle supper)]Juno: Me? I''d plant an orchard where leaves actually turn orange in October and fall off the branches. And I''d make
+      Aunt Elin show me how to bake plum cake properly.'
+    - '\pf[ROOK,neutral,,Rook (noodle supper)]Rook: ...Huh. Nobody''s ever asked me what happens after the stream ends.'
+    - '\pf[ROOK,blush,,Rook (noodle supper)]Rook: Probably reopen my folks'' old appliance shop on fourth tier. Fix kettles and radios by hand. Maybe... hang some
+      decent curtains—if I know a weaver who stops yelling at me about my socks.'
+    - '\pf[JUNO,smug,,Juno (noodle supper)]Juno: Oh, Tamsin would charge you double AND fix your posture! What about you, Wenlow?'
+    - '\pf[WENLOW,happy,,Four-Friend Noodle Supper]Wenlow: Easy! A sunny clinic right by a real beach—like Ebbmouth without the stuttering river!'
+    - 'Wenlow: Wide open windows, zero leaks in the ceiling, sand tracked all across the doormat—and locking Dr. Mott''s clinic door so we force him to actually take
+      Sundays off!'
+    - 'Wenlow: You''d come visit too, right, \PN? We''ll keep four chairs on the porch!'
+    - move:
+        who: Rotom (noodle supper)
+        route:
+        - graphic: [Followers/ROTOM, 0, 2, 0]
+        - {opacity: 255}
+        - through_on
+        - step_anime_on
+        - jump: [0, 0]
+        wait: true
+    - {script: 'Pokemon.play_cry(:ROTOM) rescue nil'}
+    - {wait: 12}
+    - {script: 'pfm_flash(255, 225, 160, 8, 180)
+
+        pbSEPlay("GUI trainer card open", 85, 125)'}
+    - {wait: 18}
+    - '\pf[ROOK,shocked,sweat,Rook (noodle supper)]Rook: Whoa—hey, Rotom! Strictly off-air, buddy, I told you—'
+    - {wait: 16}
+    - '\pf[ROOK,happy,,Rook (noodle supper)]Rook: ...Actually? Hang on. That came out kinda great.'
+    - '\pf[JUNO,happy,,Juno (noodle supper)]Juno: Look at Wenlow''s noodles halfway up his nose! Can I—no, wait, Wenlow, YOU keep it!'
+    - {script: 'pbSEPlay("GUI storage pick up", 70, 105)'}
+    - {wait: 10}
+    - {script: 'pbSEPlay("GUI storage put down", 70, 95)'}
+    - {wait: 12}
+    - '\pf[WENLOW,happy,,Four-Friend Noodle Supper]Wenlow: Right under the bandages so the marsh damp can''t touch it!'
+    - 'Wenlow: For when the clinic gets too dark. Thanks, guys—best supper I''ve had all year!'
+    - move:
+        who: Juno (noodle supper)
+        route:
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Rook (noodle supper)
+        route:
+        - {opacity: 0}
+        wait: false
+    - move:
+        who: Rotom (noodle supper)
+        route:
+        - {opacity: 0}
+        wait: true
+    - {script: 'pfm_tone(0, 0, 0, 0, 20)
+
+        pfm_set(:ch8_polaroid_taken, true)
+
+        pf_bond_add(:JUNO, 1)
+
+        pbSetSelfSwitch(%EV[Chansey (noodle supper)]%, "A", true)'}
+    - selfswitch: [A, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: WENLOW, dir: up}
+    cond:
+      var: [CH7_STEP, 2]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH7_STEP, 6]
+    through: true
+  at: [14, 27]
+  story: ch8_noodle_supper
+- type: event
+  name: Chansey (noodle supper)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {script: 'Pokemon.play_cry(:CHANSEY) rescue nil'}
+    - Chansey hums warmly, nudging a spare pair of chopsticks toward Wenlow's crate.
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/CHANSEY, dir: up}
+    cond:
+      var: [CH7_STEP, 2]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH7_STEP, 6]
+    through: true
+  at: [15, 27]
+  story: ch8_noodle_supper
+- type: event
+  name: Juno (noodle supper)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [14, 28]
+  story: ch8_noodle_supper
+- type: event
+  name: Rook (noodle supper)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [15, 28]
+  story: ch8_noodle_supper
+- type: event
+  name: Rotom (noodle supper)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [14, 26]
+  story: ch8_noodle_supper

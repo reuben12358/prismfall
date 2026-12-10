@@ -56,7 +56,7 @@ from story_ch15 import at, walk_on, to, se, uncast, watcher, staged, quest, BACK
 TAG = 'ch16'
 STEP = 'CH16_STEP'
 SE.NAMES.update({'ROOK': 'Rook', 'MAGNUS': 'Magnus', 'MARCHETTI': 'Marchetti', 'QUENT': 'Quent', 'SALLOW': 'Sallow',
-                 'WENLOW': 'Wenlow'})
+                 'WENLOW': 'Wenlow', 'CORVIN': 'Corvin'})
 FILES = {400: '400_cogsworth.yaml', 407: '407_cogsworth_canteen.yaml', 413: '413_cogsworth_gym_413.yaml',
          801: '801_the_slag_mesa.yaml', 811: '811_the_smokestack_parade.yaml', 403: '403_strade_works_foundry.yaml',
          404: '404_strade_works_casting_floor.yaml', 405: '405_strade_works_drafting_vault.yaml',
@@ -602,6 +602,35 @@ def hide_for_interlude(spec_events, names):
     return out
 
 
+AFTERMATH = '(%s && $game_switches[@@CH16_PURGE_BEGUN] && pf_interlude?(4) != true)' % step_is(8)
+
+
+def to_dawn():
+    return [S('pfm_fade_out(40)'), {'wait': 44}, MV('player', [{'opacity': 255}, 'through_off']), {'selfswitch': ['B', True]},
+            IF(chose('ch16_magnus', 'expose'), [to(400, 44, 34, 'up')], [to(400, 58, 63, 'up')])]
+
+
+CORVIN_DAWN = [
+    S('pbBGMFade(0.5) rescue nil'),
+    MV('player', [{'opacity': 0}, 'through_on']),
+    S('["Corvin Mott", "Juno Hale", "Recovering Sump-Worker", "Quest: Hot Soup on the Desk", "Quest: The Gem It Won\'t Eat"].each { |n| e = pfm_event(n); e.erase if e.is_a?(Game_Event) }'),
+    S('$game_screen.weather(:Rain, 5, 0) rescue nil\npbBGSPlay("Rain", 65)'),
+    cast({'Corvin (dawn)': ('CORVIN', 12, 11, 2), 'Wenlow Tin (dawn)': ('pf_wenlow_tin', 12, 12, 2),
+          'Chansey (dawn)': ('Followers/CHANSEY', 11, 11, 6)}),
+    S('pfm_tone(-28, -24, -10, 40, 40)'), {'wait': 40},
+    se('GUI storage pick up', 65, 95), {'wait': 20},
+    se('GUI trainer card open', 60, 100), {'wait': 16},
+    S('pfm_flash(255, 225, 160, 12, 70)'),
+    "Inside the scorched bandage tin, tucked beneath three rolls of clean white gauze, lies a single slightly damp Polaroid: four laughing kids over bowls of marsh noodles, Chansey waving a wooden spoon.",
+    "Scrawled in crooked pencil along the white margin: \"For when the clinic gets too dark. — W.\"",
+    {'wait': 60},
+    se('GUI storage put down', 50, 85), {'wait': 30},
+    MV('Corvin (dawn)', ['turn_left', 'wait 14', 'turn_down', 'wait 20']),
+    S('$game_screen.weather(:None, 0, 0) rescue nil\npbBGSFade(1.0) rescue nil\npfm_set(:c16_corvin_dawn, 2)'),
+    uncast(['Corvin (dawn)', 'Wenlow Tin (dawn)', 'Chansey (dawn)']),
+    {'var': [STEP, 9]}] + to_dawn()
+
+
 def events_223():
     rounds = at(ev('Clear Air (rounds)', page([]), page(ROUNDS, cond=IL, trigger='autorun'), page([], cond={'self': 'A'})), 5, 0)
     walkers = []
@@ -623,7 +652,10 @@ def events_223():
                        page(['An iron cot with folded linen and a brass medicine tin. Wenlow always kept a spare corner ready.'],
                             'pf_wenlow_bed', 'down', cond=V(9))), 10, 6)
     door = staged('The Ward doorway', '(%s && pfm_in?(1, 10, 22, 18))' % TASKS_DONE, DOORWAY, IL, {'var': [STEP, 9]}, 6)   # the door's own tile too
-    return [rounds, door, wenlow_bed] + walkers + sweet + [walk_on(n, 7 + i, 0) for i, (n, _, _) in enumerate(SQUAD)]
+    corvin_dawn = staged('Corvin Dawn (Polaroid)', '(%s && pfm_get(:c16_corvin_dawn).to_i == 1)' % AFTERMATH, CORVIN_DAWN, V(8), V(9), 14)
+    return ([rounds, door, corvin_dawn, wenlow_bed] + walkers + sweet
+            + [walk_on(n, 7 + i, 0) for i, (n, _, _) in enumerate(SQUAD)]
+            + [walk_on('Corvin (dawn)', 15, 0), walk_on('Wenlow Tin (dawn)', 16, 0), walk_on('Chansey (dawn)', 17, 0)])
 
 
 def events_220():
@@ -634,39 +666,51 @@ def events_220():
 
 
 # ============================================================================================ the aftermath (8 -> 9), dawn (9 -> 10)
-def to_dawn():
-    return [S('pfm_fade_out(40)'), {'wait': 44}, MV('player', [{'opacity': 255}, 'through_off']), {'selfswitch': ['B', True]},
-            IF(chose('ch16_magnus', 'expose'), [to(400, 44, 34, 'up')], [to(400, 58, 63, 'up')])]
 CELL = [
+    S('pbBGMFade(0.5) rescue nil'),
     MV('player', [{'opacity': 0}, 'through_on']), S('pfm_tone(-20, -16, -4, 20, 40)'), {'wait': 50},
-    # a Directorate cell; Corvin on a bench, unmasked, his hands bandaged; a young guard at the bars, eating, chatting
-    # to nobody
     se('GUI storage put down', 30, 140), {'wait': 20},
-    N('Guard', 'They did the Mirefen last night. Your place.'),
-    se('GUI storage put down', 30, 150), {'wait': 16},                             # chewing
-    N('Guard', "Some kid in the doorway. Wouldn't move."),
-    # Corvin stands up; he walks to the bars; he doesn't say anything; the guard stops chewing
-    MV('Corvin (cell)', ['wait 40', 'down', 'wait 30']), MV('Guard (cell)', ['turn_up', {'jump': [0, 0]}]), {'wait': 90},
+    N('Guard', 'Cleared Mirefen last night. Your little clinic.'),
+    se('GUI storage put down', 30, 150), {'wait': 16},
+    N('Guard', "Some medic kid wouldn't get out of the doorway."),
+    MV('Guard (cell)', ['right', 'right', 'turn_right']), {'wait': 24},
+    cast({'Nurse (cell)': ('NPC 11', 4, 6, 8)}), {'wait': 14},
+    cast({'Wenlow Tin (cell)': ('pf_wenlow_tin', 6, 4, 2)}),
+    se('GUI storage put down', 60, 85), {'wait': 16},
+    uncast(['Nurse (cell)']),
+    MV('Corvin (cell)', ['down', 'turn_down']), {'wait': 18},
+    se('GUI storage pick up', 65, 95), {'wait': 18},
+    se('GUI trainer card open', 60, 100), {'wait': 14},
+    S('pfm_flash(255, 225, 160, 12, 70)'),
+    "Inside the dented bandage tin, tucked beneath clean white gauze, lies a single slightly damp Polaroid: four smiling kids over bowls of marsh noodles.",
+    "Scrawled in crooked pencil along the margin: \"For when the clinic gets too dark. — W.\"",
+    {'wait': 60},
+    se('GUI storage put down', 50, 85), {'wait': 20},
+    MV('Corvin (cell)', ['down', 'turn_down', 'wait 20']),
+    MV('Guard (cell)', ['left', 'left', 'turn_up', {'jump': [0, 0]}]), {'wait': 70},
+    uncast(['Wenlow Tin (cell)']),
     {'var': [STEP, 9]}] + to_dawn()
 HOSPITAL = [
+    S('pbBGMFade(0.5) rescue nil'),
     MV('player', [{'opacity': 0}, 'through_on']),
     cast({'Corvin (radio)': ('CORVIN', 38, 33, 2), 'Pip (doorway)': ('PIP', 44, 36, 4), 'Bastian (doorway)': ('BASTIAN', 45, 36, 4)}),
     S('pfm_tone(-30, -26, -6, 20, 40)'), {'wait': 50},
-    # Cragholm, the deep seams, the hospital; a radio on a pit-prop; Corvin sitting very still next to it, in his coat,
-    # the mask in his hands
     S('3.times { pbSEPlay("GUI sel buzzer", 30, 160); pbWait(0.12) }'),
     N('Radio', '...Infirmary to Cragholm. Infirmary to — is anyone —'),
-    N('Radio', 'the boy, Doctor. The boy.'),
-    # Corvin doesn't move; Pip, in the doorway, starts to come in, and Bastian, behind her, puts a hand on her
-    # shoulder and stops her
-    {'wait': 40}, MV('Pip (doorway)', ['left', 'wait 6']), MV('Bastian (doorway)', ['left']), se('Player bump', 30, 120), {'wait': 90},
-    {'var': [STEP, 9]}, uncast(['Corvin (radio)', 'Pip (doorway)', 'Bastian (doorway)'])] + to_dawn()
-AFTERMATH = '(%s && $game_switches[@@CH16_PURGE_BEGUN] && pf_interlude?(4) != true)' % step_is(8)
+    N('Radio', '...Doctor... the boy... the boy held the doorway for Ama...'),
+    {'wait': 40}, MV('Pip (doorway)', ['left', 'wait 6']), MV('Bastian (doorway)', ['left']), se('Player bump', 30, 120), {'wait': 80},
+    S('pfm_fade_out(30)'), {'wait': 34},
+    uncast(['Corvin (radio)', 'Pip (doorway)', 'Bastian (doorway)']),
+    S('pfm_set(:c16_corvin_dawn, 1)'), {'selfswitch': ['B', True]},
+    to(223, 12, 12, 'down')]
 
 
 def events_409():
     return [staged('The aftermath (cell)', AFTERMATH, CELL, V(8), V(9), 2),
-            at(ev('Corvin (cell)', page([], 'CORVIN', 'down')), 6, 2), at(ev('Guard (cell)', page([], 'trainer_MERIDIAN_DIRECTORATE', 'right')), 5, 5)]
+            at(ev('Corvin (cell)', page([], 'CORVIN', 'down')), 6, 2),
+            at(ev('Guard (cell)', page([], 'trainer_MERIDIAN_DIRECTORATE', 'right')), 5, 5),
+            walk_on('Wenlow Tin (cell)', 6, 4),
+            walk_on('Nurse (cell)', 4, 6)]
 
 
 def events_363():
@@ -693,15 +737,19 @@ ARREST = [
     S('pfm_fade_out(30)'), {'wait': 34}, MV('player', [{'script': 'moveto(58, 63)'}, 'turn_up'])]
 LIFT = [
     cast({ROOK_LIFT: ('ROOK', 59, 62, 4)}),
-    # dawn over Cogsworth; grey; the shift-whistles haven't started yet; Rook at the supply-lift, holding the cage door,
-    # his work-coat buttoned to the neck
     S('pfm_tone(-8, -4, 8, 16, 40)'), {'wait': 50},
-    P('ROOK', 'sad', 'I heard on the union band.', '', ROOK_LIFT),
-    N('Rook', 'The Mirefen. The Infirmary. A kid.'),
-    {'wait': 70},                                                                # he doesn't say anything else; he holds the door
+    P('ROOK', 'sad', 'Heard it over the lift-union band ten minutes ago. Mirefen Infirmary.', '', ROOK_LIFT),
+    N('Rook', "Corvin's kid. He jumped straight in front of an overclocked Magnezone beam for a little girl's stretcher."),
+    P('ROOK', 'crying', "We ate noodles with him on that boardwalk, \\PN... Rotom took a picture of him talking about a sunny beach clinic...", '', ROOK_LIFT),
+    N('Rook', "He wasn't even a fighter. He just carried gauze in a dented tin and refused to move."),
+    CH(["He saved every person in that ward. We're not letting Voss call that order.",
+        "I'm not going to forget him. Not one inch of the way to Crownhaven."], [
+        ['\\pf[PLAYER,angry]\\PN: He saved every single person in that ward. We\'re not letting Voss call this order.',
+         P('ROOK', 'neutral', "...Yeah. Right. No more waiting for the right camera angle. Let's tear the floor out from under him.", '', ROOK_LIFT)],
+        ['\\pf[PLAYER,sad]\\PN: I\'m not going to forget him. Not one inch of the way to Crownhaven.',
+         P('ROOK', 'sad', "...Neither am I. Come on—Nyx and Mother Gutter are still holding Underveil down there.", '', ROOK_LIFT)]], cancel=0),
+    {'wait': 30},
     se('Door slide', 70, 80), MV('player', ['through_on', 'up', 'through_off', 'turn_down']), {'wait': 20},
-    # the cage goes down; through the grille in the floor, a long way below, Nadir: the stacked districts, the drained
-    # Sump, and over the Underveil, smoke, rising straight up in the still morning air
     S('pfm_fade_out(40)'), S('pbSEPlay("Elevator moving", 70, 80) rescue nil'), {'wait': 130},
     S('pbSEPlay("Elevator end", 70, 80) rescue nil'), {'wait': 30},
     uncast([ROOK_LIFT]),

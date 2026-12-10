@@ -425,6 +425,45 @@ NIGHT = [
     S('pfm_fade_in(40)')]
 
 
+VALEN_DUSK_WALK = [
+    S('pfm_tone(28, 12, -18, 0, 30)'), {'wait': 18},
+    MV('Valen (Dusk Walk)', ['face_player']),
+    P('VALEN', 'neutral', "Walk with an old man for five minutes, \\PN? My knees stiffen up after court hours.", '', 'Valen (Dusk Walk)'),
+    MV('Valen (Dusk Walk)', ['turn_left', 'wait 16', 'face_player']),
+    P('VALEN', 'happy', "Thirty years ago I rode through this exact gate with three badges and a stubborn little Zygarde cell tucked inside my collar.", '', 'Valen (Dusk Walk)'),
+    N('Valen', "Maelis told me my boots looked muddy even back then. Some miracles never fade."),
+    {'wait': 20},
+    MV('Valen (Dusk Walk)', ['turn_left', 'wait 12', 'face_player']),
+    P('VALEN', 'sad', "You handled Juno's trial with more grace than half the Wardens I've known in three decades.", '', 'Valen (Dusk Walk)'),
+    N('Valen', "Do you know what the hardest part of wearing white robes is, child? Not the treaties. Not the crises."),
+    N('Valen', "It's watching the people you love realize you can't put the robe down even for supper."),
+    P('VALEN', 'sad', "My own daughter won't sit in the same room with me anymore. Hasn't since she was twenty-one.", '', 'Valen (Dusk Walk)'),
+    N('Valen', "I keep telling myself distance keeps her safer than warmth ever would—and every year I believe myself a little less."),
+    {'wait': 22},
+    P('VALEN', 'neutral', "Next month in Lucent, I have to preside over Rowan Ashby's Tribunal.", '', 'Valen (Dusk Walk)'),
+    N('Valen', "Half the Accord wants me to make an example so severe nobody dares touch a Plate again."),
+    N('Valen', "Half the lower wards want a martyr. Every adviser in Crownhaven is handing me a different hammer."),
+    P('VALEN', 'sad', "You walked through his garden. You watched him throw himself between that blast and his niece.", '', 'Valen (Dusk Walk)'),
+    N('Valen', "Tell an exhausted old man honestly, \\PN—what does justice look like to someone who hasn't spent thirty years rationing it?"),
+    CH(["Listen to why he broke before you judge how he broke.",
+        "He broke the law—but Meridian lit the fuse. Don't punish only the man who tried to stop it.",
+        "I don't know if I can judge him—I just don't want Juno to lose everyone."], [
+        [S('pf_bond_add(:VALEN, 2)'),
+         P('VALEN', 'sad', "...A fair hearing before a sentence. Simple enough to fit in one breath—and somehow the hardest thing in Crownhaven to buy.", '', 'Valen (Dusk Walk)'),
+         P('VALEN', 'happy', "Thank you, \\PN. I'm glad you came off that ferry.", '', 'Valen (Dusk Walk)')],
+        [S('pf_bond_add(:VALEN, 2)'),
+         P('VALEN', 'neutral', "...Sharp eyes. You see the hand behind the curtain better than half my council.", '', 'Valen (Dusk Walk)'),
+         N('Valen', "Hold onto that honesty when you reach Lucent. You're going to need it.")],
+        [S('pf_bond_add(:VALEN, 1)'),
+         P('VALEN', 'sad', "...Neither do I, child. Believe me—neither do I.", '', 'Valen (Dusk Walk)')]], cancel=3),
+    {'wait': 24},
+    P('VALEN', 'neutral', "Eat a proper supper before you take the Hart Road north. Isenmar's wind doesn't forgive thin coats.", '', 'Valen (Dusk Walk)'),
+    N('Valen', "We'll speak again in Lucent, \\PN."),
+    MV('Valen (Dusk Walk)', ['through_on', {'speed': 2}, 'left', 'left', 'left', 'up', 'up', {'opacity': 0}]),
+    S('pfm_tone(0, 0, 0, 0, 30)\npfm_set(:ch10_valen_dusk_walk, true)'),
+    {'selfswitch': ['A', True]}]
+
+
 def events_294():
     scene = lambda name, cmds, n, x: at(ev(name, page([]), page(cmds, cond=V(n), trigger='autorun'), page([], cond=V(n + 1))), x, 0)
     walk_ons = ['Valen (chapel)', 'Juno (chapel)', 'Maelis', 'Thornguard 1', 'Thornguard 2', 'Caedmon', 'Meridian Delegate',
@@ -435,7 +474,12 @@ def events_294():
             at(ev('Dear Uncle Rowan', page([]),
                   page([IF('pfm?(:ch10_night)', [{'selfswitch': ['A', True]}])], cond=V(11), trigger='parallel'),
                   page(NIGHT, cond=V(11, self='A'), trigger='autorun'),
-                  page([], cond=V(12))), 3, 0)] + \
+                  page([], cond=V(12))), 3, 0),
+            at(ev('Valen (Dusk Walk)',
+                  page([], through=True),
+                  page(VALEN_DUSK_WALK, 'VALEN', 'down', cond=V(10)),
+                  page([], cond={'self': 'A'}, through=True),
+                  page([], cond=V(11), through=True)), 21, 12)] + \
            [walk_on(n, 4 + i, 0) for i, n in enumerate(walk_ons)]
 
 
@@ -479,12 +523,12 @@ J3 = [
         P('JUNO', 'sad', "I still don't.", '', JE),
         S('pfm_fade_in(30)'),                                                        # like a pilot light, back to the room's light
         S('pbReceiveItem(:TM19)'),
-        P('JUNO', 'neutral', "Energy Ball. It's the first move I ever taught anything.", '', JE),
+        P('JUNO', 'neutral', "Giga Drain. Take only what you need to keep growing.", '', JE),
         N('Juno', "And that badge means Pokémon up to level sixty-four will listen to you."),
         N('Juno', "I checked. Twice. I'm very nervous about getting the numbers wrong."),
         S('$game_variables[@@CH10_STEP] = 9 if $game_variables[@@CH10_STEP] < 9'),
         {'selfswitch': ['A', True]}], [S('pfm_set(:ch10_j3_lost)')])]
-J3_AFTER = [P('JUNO', 'neutral', "Energy Ball. It's the first move I ever taught anything.", '', JE)]
+J3_AFTER = [P('JUNO', 'neutral', "Giga Drain. Take only what you need to keep growing.", '', JE)]
 
 
 # ============================================================================================ the Lift Road, 708, 682

@@ -208,21 +208,23 @@ Switch S129 CH11_KYOGRE_DONE = ON. V132 = 5.
 
 ## Dawn Over Net Row → **Gym 10: Warden Anja Sorrel** (`Ice`, `:FROZEN_LAKE`, Cap `64`, `V132 == 5 → 6`)
 ```
-(Map 314 — Net Row ends in open black water dotted with half-submerged roofs. Rain drips off Anja's coat as she stands on a flooded pier beside Rook and a shivering Juno cradling a rescued infant.)
-[portrait: ANJA, sad] I read the numbers. Every month Meridian sent the draw and ice-load logs.
-[name: Anja] Every month the ice grew thinner, and they wrote "within tolerance" — and I signed.
-[name: Anja] I READ them. And I signed anyway, because the heaters were warm.
-[portrait: JUNO, crying] Flowers, heaters — everything grows and stays warm, and nobody asks what pays...
-[portrait: ANJA, neutral] My brother holds court at noon. Before he strips my name, come to the Lake Hall.
-[name: Anja] The north glacier shelf still stands. You earned a Warden's test — take it while I still hold the ice.
+[Map 314 — Net Row ends in open black water dotted with half-submerged roofs. Rain drips off Anja's Mamoswine-hide coat as she stands on a flooded pier beside Rook and a shivering Juno cradling a rescued infant.]
+[portrait: ANJA, sad] I read every single page, southerners. Every month Meridian sent the draw and ice-load logs straight to my desk.
+[name: Anja] Every month the ice read thinner, and Meridian stamped "within tolerance" in tidy gold ink—and I signed at the bottom.
+[name: Anja] Ten winters back we buried four hundred and twelve elders and babies before March thaw. After those towers lit, we buried eleven.
+[portrait: ROOK, sad] [quietly, glancing at you] ...Four hundred and twelve down to eleven. Voss showed us that exact ledger in Duneholt.
+[portrait: ANJA, sad] I READ those load numbers. And I signed anyway, because my grandkids' toes were warm.
+[portrait: JUNO, crying] Flowers, heaters—everything keeps blooming and staying warm, and nobody ever tells us what's cracking underneath until it breaks...
+[portrait: ANJA, neutral] My brother holds court at noon. Before he strips my seal in front of the town, come to the Lake Hall.
+[name: Anja] The north glacier shelf still holds weight. You earned a Warden's test—take it while my name is still on the ice.
 ```
 ### Maps 310–313, 315–316 — Lake Hall Surviving Glacier Shelf (**Gym 10 — Anja Sorrel**, Cap `64`)
 *(Cracking-ice slide puzzle: "Ice remembers weight." Liv offers puzzle hints.)*
 ```
-(Map 313 — Clear glacier floor over black water. Anja stands unbowed, pipe gone, eyes hard as winter flint.)
-[portrait: ANJA, neutral] Ice remembers every step, every crack, every cowardly signature.
-[name: Anja] Southerners think frost is the enemy. No — frost kept us standing. Water's the enemy.
-[portrait: ANJA, angry] My herd knew before I admitted it. Show me whether you can hold weight!
+[Map 313 — Clear glacier floor over black water. Anja stands unbowed, pipe gone, eyes hard as winter flint.]
+[portrait: ANJA, neutral] Ice remembers every bootstep, every hairline fracture, every cowardly signature.
+[name: Anja] Southerners always think frost is the enemy. No—frost kept our roofs standing. Water's the enemy.
+[portrait: ANJA, angry] My herd warned me weeks before I admitted it. Show me whether your footing holds weight!
 ```
 ```
 BATTLE: LEADER_ANJA "Warden Anja" (Single Battle — Cap 64 — LOCKED 6-MON HERD TEAM)
@@ -235,12 +237,12 @@ Ace Line (sending out Mamoswine "Matriarch"):
 LoseText: "The ice held for you. Wish it had held for me."
 ```
 ```
-(WIN:)
+[WIN:]
 [portrait: ANJA, neutral] Clean footing. Better than mine. Take the Rime Seal.
-(Received: RIME SEAL — Badge 10! Player Level Cap raised to 68!)
-(Received: TM13 Ice Beam!)
+[Received: RIME SEAL — Badge 10! Player Level Cap raised to 68!]
+[Received: TM13 Ice Beam!]
 [name: Anja] Tell the climbers at Icewall Gate I cleared you for HM Rock Climb — and grab a Super Rod.
-[portrait: ANJA, sad] Now come to Whalebone Keep. My brother's court starts at noon.
+[portrait: ANJA, sad] Now come up to Whalebone Keep. My brother's court starts at noon.
 V132 = 6.
 ```
 
@@ -248,10 +250,10 @@ V132 = 6.
 
 ## Map 307 — Whalebone Keep: Thane's Court & **MAJOR CHOICE `:anja_exposed` / `:ch11_anja`** (`V132 == 6 → 7`)
 ```
-(Whalebone rafters loom over wet fishers, skalds, Directorate officers, a dry Meridian Delegate, and sleepless Thane Eirik. Anja stands alone in the center of the hall.)
+[Whalebone rafters loom over wet fishers, skalds, Directorate officers, a dry Meridian Delegate, and sleepless Thane Eirik. Anja stands alone in the center of the hall.]
 [portrait: EIRIK, angry] Two hundred and six people lost their homes — or worse — before dawn.
 [name: Meridian Delegate] Majesty, our towers operated strictly within tolerances signed by Warden Sorrel.
-[portrait: EIRIK, neutral] (turning to you) You stood on Tower Two beside the technician.
+[portrait: EIRIK, neutral] [turning to you] You stood on Tower Two beside the technician.
 [name: Eirik] Tell this hall what his console read before my lake split open.
 ```
 **MAJOR CHOICE `:anja_exposed`** *(compatibility alias `:ch11_anja`)*
@@ -260,26 +262,26 @@ V132 = 6.
   Script: pf_choose(:anja_exposed, :expose); pf_choose(:ch11_anja, :expose)
   [if choice(:war_warning) == :silent]
     Script: pfm_set(:ruin_seed_thaw)   # Silent Act III Ruin-route seed (parked!)
-  (You lay out the 155% draw, dead load sensor, and signed monthly logs. Tage rises trembling: "It's true. I'll swear it.")
+  [You lay out the 155% draw, dead load sensor, and signed monthly logs. Tage rises trembling: "It's true. I'll swear it."]
   [portrait: EIRIK, angry] My sister is stripped of her seat in this hall — and Meridian is EXPELLED from Isenmar!
-  (Anja pauses at the door, eyes stony.)
+  [Anja pauses at the door, eyes winter-flint.]
   [portrait: ANJA, neutral] You did right. I'd have done the same. I'll never forgive you for it.
-  (Shatters Meridian's northern backing early; hardens Eirik; costs Anja's Act V Consent!)
+  [Shatters Meridian's northern backing early; hardens Eirik; costs Anja's Act V Consent!]
 > Stay silent and let Anja face her people herself. (let_confess)
   Script: pf_choose(:anja_exposed, :let_confess); pf_choose(:ch11_anja, :let_confess)
-  (You meet Anja's eyes quietly. She squares her shoulders and looks straight at her brother.)
+  [You meet Anja's eyes quietly. She squares her shoulders and looks straight at her brother.]
   [portrait: ANJA, neutral] I knew, Eirik. Every month I read the ice load and signed anyway.
-  [name: Anja] Because our babies were warm. I'd sign again for last winter — but not for this!
-  [portrait: ANJA, angry] *(to the Delegate)* Meridian wrote "within tolerance" over my lake. GET OUT!
-  (Eirik lets the Delegate flee in silence, then gestures slowly beside his throne.)
+  [name: Anja] Four hundred coffins ten winters ago, Eirik—I signed because our babies were warm! I'd sign again for last winter, just not for this!
+  [portrait: ANJA, angry] [to the Delegate] Meridian stamped "within tolerance" over my lake and lied while my herd screamed! GET OUT!
+  [Eirik lets the Delegate flee in silence, then gestures slowly beside his carved throne.]
   [portrait: EIRIK, sad] ...Sit beside me, Anja. We have a city to move.
-  (Anja grips your shoulder like iron as she passes — earning deep redemption and Act V Consent!)
+  [Anja grips your shoulder like cold iron as she passes — earning deep redemption and Act V Consent!]
 ```
 ```
 [portrait: EIRIK, neutral] Martial law. Every family south of Tower Two evacuates into Elowen today.
 [name: Eirik] Warden Hale — walk with them so Maelis's Thornguard count them fair.
-[portrait: JUNO, neutral] I'll walk every mile with them, Thane.
-(Eirik acknowledges your `:war_warning` choice on Frostfang Pass — thanking you if `:warn_isenmar` or `:warn_both`, scowling at rumors if `:warn_ashkaar`, or remaining blind if `:silent`.)
+[portrait: JUNO, neutral] I'll walk every mile with them, Thane. Nobody's getting left in the snow.
+[Eirik acknowledges your `:war_warning` choice on Frostfang Pass — thanking you if `:warn_isenmar` or `:warn_both`, scowling at rumors if `:warn_ashkaar`, or remaining blind if `:silent`.]
 V132 = 7.
 ```
 *(Post-Court Sidequests & Tools open `V132 >= 7`: **HM Rock Climb** at `303` climbers, **Super Rod** at `300` fisher, `EL_BRIDE_TREE_HEART`, `IS_WHITE_STAG`, **`IS_YUKI_HEARTH`** [Froslass Yuki-onna!], **`CB_ANJA_HERD`** [rescuing Anja's stranded Mamoswine calves off broken floes!], `IS_ELEVEN_YEARS` [Old Torstein's Avalugg], `IS_SINKING_QUARTER`, Old Halla's Cetitan Bull Rite at `306` Tally board, AND **Wenlow's urgent Circular note `S174` / `:sq_doctors_cell`**: `"DR CORVIN WAS ARRESTED UNDER THE MANDATE. HELD ON A LAKE SALLOW BARGE. HE SAID NOT TO TELL YOU. I AM TELLING YOU. — WENLOW"`!)*

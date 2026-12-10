@@ -4,7 +4,7 @@
 > **Past-Cap Boss Law (Active):** Key story trainers, rivals, admins, and legendary multi-bar bosses field Pokémon leveled `+2` to `+4` past your cap!
 > **Tone:** Fractures turn into chasms (*Arcane* Act 2 / *Pokémon Desolation* midpoint). Kingdoms mobilize Pokémon legions, the Act I/II friend group breaks apart, your Day-1 hero's darkest secret detonates, and Velmora literally tears open at **The Fault**.
 > **World Soul Law:** 100% Pokémon-native threats, moves, Plate Splitters, Synchro-Collars, and Pokédex myths — strictly no real-world mundane weaponry anywhere in Velmora.
-> **Future Ruin Route Divergence Point (Strictly Parked per Rule #10):** The end of Chapter 13 (right before the Act V War erupts) is the clean, reserved branching seam where the future **Ruin Route** will snap irreversibly off the Main Story once Main Story + Post-Game are 100% complete!
+> **Ruin Route Divergence Point (LIVE & PLAYABLE — `12_RUIN_ROUTE.md`):** The end of Chapter 13 (right before the Act V War erupts) is the clean branching seam where the **Ruin Route** (`43_SCRIPT_RUIN_ACT4.md`, `44_SCRIPT_RUIN_ACT5.md`) enters Phase 1 (Altered Act IV) before snapping irreversibly at Ch17 Drowned Aurelia!
 
 ---
 
@@ -45,7 +45,7 @@
 - **Emotional Centerpiece:** Under her aunt's blossoms, pollen in her hair, the five growth stages of `:FLOWER_GARDEN` blooming alongside her courage:
   > *"I didn't want this seat. I wanted him in it. But the city's drowning in flowers and nobody else is coming. Please don't go easy on me — I'll cry either way."*
 - **Full 6-Pokémon Team (Cap `60` — LOCKED):**
-  `Starter-Evo (57)` · `Whimsicott (58)` · `Lilligant (58)` · `Shiinotic (59)` · `Roserade / Gardevoir "Veil" (59)` · **Ace: `Tsareena (60)`** *(grown from her Act I seed-pod!)*.
+  `Whimsicott (58)` · `Florges "Everbloom" (58)` · `Lilligant (59)` · `Shiinotic (59)` · `Roserade (59)` · **Ace: `Tsareena "Sweetpea" (60)`** *(grown from her Act I seed-pod; she catches Ralts "Veil" in Ch13!)*.
 - **Reward:** **Badge 9 — Bloom Seal (unlocks Player Cap `64`!)**.
 - **Aftermath:** Juno's first official decree expels both Meridian's Lattice and Maelis's Thornguard from the Heartgarden. In the Royal Chase (Comedy Scene Ch10 `"The Royal We"` — Gerald the Scatterbug, `15_COMEDY.md`), Queen Maelis drops a chilling hint: *"I've buried four Sovereigns. Ask yourself why the Accord needs a new champion so badly."* (**CHOICE `:ch10_succession_stance`**: press asks who should own the Plates — *Wardens / Kingdoms / Nobody* — planting the first explicit Return flag!)
 

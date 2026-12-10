@@ -471,7 +471,7 @@ module Prismfall
       [:END_LONG_VIGIL,       "choice(:ch21_final) == :keep"],
       [:END_UNFINISHED,       "choice(:ch21_final) == :return && (tally(:CONSENT) < 12 || resonance < 2 || (flag(:WAR_OCCUPATION) && !flag(:BOON_LIFTS_OCCUPATION)))"],
       [:END_EMPTY_LIGHTHOUSE, "choice(:ch21_final) == :return && flag(:KESTREL_LOST)"],
-      [:END_GOLDEN_DAWN,      "choice(:ch21_final) == :return && switch(971) && flag(:ILSA_RECONCILED)"],
+      [:END_GOLDEN_DAWN,      "choice(:ch21_final) == :return && bond(:KESTREL) >= 8 && flag(:ILSA_RECONCILED)"],
       [:END_HOMECOMING,       "choice(:ch21_final) == :return"]
     ]
     DEFAULT_ENDING = :END_UNFINISHED   # unreachable in play; a safe fallback for debug jumps

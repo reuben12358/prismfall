@@ -29,22 +29,22 @@ Mega: the player's Camerupt (AI-controlled) on the Volcanic field
   But nothing happened!
   Camerupt used Earth Power!
   Magma erupted from below!
-    HP Chansey (foe): 388 -> 225 / 388
+    HP Chansey (foe): 388 -> 254 / 388
   (end of round)
   The volcano erupted!
-    HP Chansey (foe): 225 -> 176 / 388
+    HP Chansey (foe): 254 -> 205 / 388
   Lava rained down around the wild Chansey!
   Camerupt rode the eruption!
     (anim: StatUp)
   Camerupt's Special Attack rose!
 
 --- Turn 2 ---
-  [Camerupt 172/172 | Chansey 176/388]
+  [Camerupt 172/172 | Chansey 205/388]
   The wild Chansey used Splash!
   But nothing happened!
-  Camerupt used Flamethrower!
-  Camerupt drew fire up from the magma!
-    HP Chansey (foe): 176 -> 0 / 388
+  Camerupt used Rock Slide!
+  The rocks came out superheated!
+    HP Chansey (foe): 205 -> 0 / 388
   The wild Chansey fainted!
     xx fainted: Chansey (foe)
   Camerupt got 4741 Exp. Points!
@@ -264,7 +264,7 @@ AI: Brann's Standard Camerupt (v0) alone on Volcanic: a weak Mega below Lv 50
   field: VOLCANIC | weather: None | terrain: None
   You are challenged by Forgemaster Brann!
   Forgemaster Brann sent out Camerupt!
-    >> sent out (foe): Camerupt Lv.54 @PASSHOBERRY [MAGMAARMOR]
+    >> sent out (foe): Camerupt Lv.54 @CAMERUPTITE [MAGMAARMOR]
   Go! Blissey!
     >> sent out (player): Blissey Lv.39 @LEFTOVERS [SERENEGRACE]
 ## FIELD CHANGE: NONE -> VOLCANIC
@@ -275,84 +275,26 @@ AI: Brann's Standard Camerupt (v0) alone on Volcanic: a weak Mega below Lv 50
 
 --- Turn 1 ---
   [Blissey 259/259 | Camerupt 190/190]
+  The opposing Camerupt's Cameruptite is reacting to Forgemaster Brann's Mega Ring!
+    (anim: MegaEvolution)
+    (anim: MegaEvolution2)
+  The opposing Camerupt has Mega Evolved into Mega Camerupt!
+  The opposing Camerupt's Mega Evolution stirred the magma... the volcano is about to erupt!
   Blissey used Seismic Toss!
     HP Camerupt (foe): 190 -> 151 / 190
   The opposing Camerupt used Lava Plume!
   The opposing Camerupt drew fire up from the magma!
   The lava surged up with the opposing Camerupt!
-    HP Blissey (player): 259 -> 50 / 259
-    (anim: Burn)
-  Blissey was burned!
-  The ground heaves... the volcano is about to erupt!
-  (end of round)
-    (anim: UseItem)
-    HP Blissey (player): 50 -> 66 / 259
-  Blissey restored a little HP using its Leftovers!
-    (anim: Burn)
-    HP Blissey (player): 66 -> 50 / 259
-  Blissey was hurt by its burn!
-  The opposing Camerupt basked in the magma.
-    HP Camerupt (foe): 151 -> 163 / 190
-  The volcano erupted!
-    HP Blissey (player): 50 -> 18 / 259
-  Lava rained down around Blissey!
-  The opposing Camerupt rode the eruption!
-    (anim: StatUp)
-  The opposing Camerupt's Special Attack rose!
-
---- Turn 2 ---
-  [Blissey 18/259 BURN | Camerupt 163/190]
-  Blissey used Soft-Boiled!
-    HP Blissey (player): 18 -> 148 / 259
-  Blissey's HP was restored.
-  The opposing Camerupt used Earth Power!
-  Magma erupted from below!
-    HP Blissey (player): 148 -> 0 / 259
+    HP Blissey (player): 259 -> 0 / 259
   Blissey fainted!
     xx fainted: Blissey (player)
-  The ground heaves... the volcano is about to erupt!
   You have no more Pokémon that can fight!
   You lost against Forgemaster Brann!
   You gave $312 to the winner...
   battle result code: 2
   
-RESULT: player lost after 1 turn(s)
+RESULT: player lost after 0 turn(s)
 
--- trainers.txt Mega rule, every finding (34)
-    LEADER_CELESTINE,Celestine,0: a stone and a Z-crystal
-    LEADER_CELESTINE,Celestine,100: a stone and a Z-crystal
-    RIVAL_KESTREL,Kestrel,50: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,150: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,51: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,151: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,52: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,152: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,60: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,160: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,61: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,161: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,62: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,162: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,70: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,170: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,71: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,171: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,72: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,172: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,80: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,180: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,81: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,181: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,82: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,182: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,90: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,190: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,91: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,191: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,92: has a Mega, but the story gives them no ring
-    RIVAL_KESTREL,Kestrel,192: has a Mega, but the story gives them no ring
-    LEADER_CELESTINE,Celestine,1: a stone and a Z-crystal
-    LEADER_CELESTINE,Celestine,101: a stone and a Z-crystal
 
 === 4. A Mega and a Z-move in the same battle ===
 
@@ -366,8 +308,8 @@ Mega + Z: one trainer's double (Lucario @Lucarionite, Vaporeon @Waterium Z, MEGA
     >> sent out (foe): Lucario Lv.70 @LUCARIONITE [STEADFAST]
     >> sent out (foe): Vaporeon Lv.70 @WATERIUMZ [WATERABSORB]
   Go! Blissey and Snorlax!
-    >> sent out (player): Blissey Lv.100 @LEFTOVERS [SERENEGRACE]
-    >> sent out (player): Snorlax Lv.100 @LEFTOVERS [IMMUNITY]
+    >> sent out (player): Blissey Lv.100 @LEFTOVERS [NATURALCURE]
+    >> sent out (player): Snorlax Lv.100 @LEFTOVERS [THICKFAT]
 ## FIELD CHANGE: NONE -> WATER_SURFACE
   The battle is taking place on the open water!
 
@@ -1471,7 +1413,7 @@ Field BLEED: Mega Ampharos
     >> sent out (player): Ampharos Lv.60 @AMPHAROSITE [STATIC]
 ## FIELD CHANGE: NONE -> BLEED
   Reality frays at the edges... The Bleed is spreading!
-  The Bleed convulses... echoes of the Crystal Cavern tear through the battlefield!
+  The Bleed convulses... echoes of the Neon Grid tear through the battlefield!
 
 --- Turn 1 ---
   [Ampharos 196/196 | Chansey 388/388]

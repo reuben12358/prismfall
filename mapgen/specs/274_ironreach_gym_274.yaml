@@ -90,13 +90,11 @@ events:
   - commands:
     - if: pfm?(:ch9_kaito_lost)
       then: ['\pf[KAITO,neutral,,Warden Kaito Ren]Kaito: Stand up. Again.']
-      else: ['\pf[KAITO,neutral,,Warden Kaito Ren]Kaito: You won the Open.', 'Kaito: That was for them. This isn''t.', 'Kaito: There''s nobody watching this one.',
-        'Kaito: Ironreach''s Warden is whoever wins the Iron Trial.', 'Kaito: I won it nine years ago. Every year somebody tries to take it off me.', 'Kaito: Every
-          year I''m still here.', 'Kaito: Stand up. Again. That''s all I teach. Ready?']
-    - if: 'Prismfall.gym_battle(pfm_gym(:LEADER_KAITO), double: false)'
+      else: ['\pf[KAITO,neutral,,Warden Kaito Ren]Kaito: You won the Open.', 'Kaito: You took my Promise Badge back in Ferrow''s Landing against my rookies.', 'Kaito:
+          There''s nobody watching this one. No rookies, either.', 'Kaito: Ironreach''s pit is where I brought my real squad nine years ago.', 'Kaito: Stand up. Again.
+          Show me what eight badges made of you. Ready?']
+    - if: setBattleRule("field", :COLOSSEUM); TrainerBattle.start(:LEADER_KAITO, "Kaito", 50)
       then:
-      - {script: 'Prismfall.award_badge(pfm_gym(:LEADER_KAITO))'}
-      - You received the PROMISE BADGE!
       - {script: '8.times { |i| pbSEPlay("Anim/HealBell", 70, 64 + i * 8); pbWait(0.22) }
 
           pfm_glow(60, 44, 10, 20, 20)'}
@@ -109,7 +107,7 @@ events:
       - 'Kaito: Sometimes what''s alive in a room is more than the people in it.'
       - {script: 'pbReceiveItem(:TM31)'}
       - 'Kaito: Brick Break. It goes through walls.'
-      - 'Kaito: You''ve come a long way since Ferrow''s Landing. And that seal says Pokémon up to level sixty will heed you.'
+      - 'Kaito: You''ve come a long way since Ferrow''s Landing, kid.'
       - if: $game_switches[343]
         then: &id001 ['\pf[KAITO,sad,,Warden Kaito Ren]Kaito: You opened it. It was empty, wasn''t it.', 'Kaito: ...I always hoped it would be.']
       - move:

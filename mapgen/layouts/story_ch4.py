@@ -43,7 +43,8 @@ import yaml
 
 TAG = 'ch4'
 STEP = 'CH4_STEP'
-SE.NAMES.update({'MARISOL': 'Marisol', 'TEO': 'Teo', 'KESTREL': 'Kestrel', 'LARCH': 'Larch'})
+SE.NAMES.update({'MARISOL': 'Marisol', 'TEO': 'Teo', 'KESTREL': 'Kestrel', 'LARCH': 'Larch',
+                 'WENLOW': 'Wenlow', 'TAMSIN': 'Tamsin', 'JUNO': 'Juno'})
 FILES = {566: '566_spinners_rise.yaml', 577: '577_frostwick_pass.yaml', 570: '570_frostwick.yaml',
          571: '571_frostwick_interiors.yaml', 573: '571_frostwick_interiors.yaml', 574: '571_frostwick_interiors.yaml',
          575: '571_frostwick_interiors.yaml', 578: '578_rimewood_path.yaml', 562: '562_rimewood.yaml',
@@ -809,8 +810,79 @@ VOTE_TEXT = [   # pfm_cutscene's fallback: the same beat on the map, the script'
 VOTE = [IF('pfm_cutscene(:CH4_STRIKE_VOTE)', [], VOTE_TEXT), {'var': [STEP, 3]}]
 
 
+WAILMER_RESCUE = [
+    MV('Wenlow (tide-flat)', ['face_player']),
+    S('pbSEPlay("Anim/Crash", 70, 110)'), MV('Wenlow (tide-flat)', [{'jump': [0, 0]}]),
+    P('WENLOW', 'happy', "Oh! Hey! Thanks for catching my kit—watch your thumb, the lid sticks because I dropped it off the herring pier twice! I'm Wenlow!", '', 'Wenlow (tide-flat)'),
+    N('Wenlow', "Ignore Teo—he's got saltwater where his patience should be, and he skips breakfast when he's mad. We grew up diving off these pilings together!"),
+    P('WENLOW', 'blush', "Next month I'm taking the ferry down to Nadir to apprentice under Dr. Corvin Mott! Everybody says Mirefen's Quiet Ward is gloomy, and Dr. Mott scares away every helper in a week.", '', 'Wenlow (tide-flat)'),
+    N('Wenlow', "Somebody's gotta make him sit down and eat actual dinner, right?"),
+    S('pbSEPlay("Ring Glass Harmonic", 75, 130)\npbSEPlay("Anim/Water5", 80, 75)\npfm_shake(3, 14, 12)'), {'wait': 16},
+    S('Pokemon.play_cry(:WAILMER, 0, 85, 125) rescue nil'),
+    MV('Stranded Wailmer Calf', [{'jump': [0, 0]}, 'turn_left', 'turn_right']),
+    MV('Wenlow (tide-flat)', ['turn_down']),
+    P('WENLOW', 'panic', "Oh no—a Wailmer calf got caught by the drop! Come on, come on—", 'exclaim', 'Wenlow (tide-flat)'),
+    S('pbSEPlay("Player bump", 80, 100)\npbSEPlay("Anim/Crash", 75, 120)'),
+    MV('Wenlow (tide-flat)', [{'jump': [0, 0]}, 'turn_down']),
+    P('WENLOW', 'panic', "Ow! Stars—sorry, sorry! I swear I usually only have two left feet, today I brought three—", 'sweat', 'Wenlow (tide-flat)'),
+    S('Pokemon.play_cry(:WAILMER, 0, 70, 135) rescue nil'), {'wait': 26},
+    P('WENLOW', 'neutral', "...Okay. Stop shaking. It's hurt.", '', 'Wenlow (tide-flat)'),
+    S('pbSEPlay("Battle throw", 80, 100)'), {'wait': 10},
+    S('Pokemon.play_cry(:HAPPINY) rescue nil'),
+    MV('Happiny (tide-flat)', [{'jump': [0, 0]}, 'turn_right']),
+    P('WENLOW', 'neutral', "Happiny—stay by its nose and keep it calm. \\PN, help me clear those snapping Krabby before they spook it harder!", '', 'Wenlow (tide-flat)'),
+    S('setBattleRule("field", :WATER_SURFACE)\nWildBattle.start(:KRABBY, 34, :KRABBY, 34)'),
+    IF('($game_variables[1] == 1 || $game_variables[1] == 4)', [
+        CH(["Brace your shoulder and pry the mooring timber!", "Hold the timber steady while Happiny eases its fin."], [
+            [S('pbSEPlay("Strength push", 85, 80)\npfm_shake(3, 14, 10)'), {'wait': 14}],
+            [S('pbSEPlay("Strength push", 80, 90)\npfm_shake(2, 12, 10)'), {'wait': 14}]], cancel=0),
+        S('pbSEPlay("GUI storage pick up", 70, 110)'), {'wait': 10},
+        S('pbSEPlay("Anim/HealBell", 80, 115)\npfm_flash(255, 240, 200, 10, 100)'),
+        MV('Happiny (tide-flat)', [{'jump': [0, 0]}]), {'wait': 14},
+        P('WENLOW', 'neutral', "Easy, little guy. Nice and smooth... breathe through your spout... there we go.", '', 'Wenlow (tide-flat)'),
+        P('TAMSIN', 'shocked', "...Look at his hands. Not a single knot slipped in freezing tidewater."),
+        S('pbSEPlay("Anim/Water5", 90, 95)\npfm_shake(3, 14, 10)'), {'wait': 16},
+        S('Pokemon.play_cry(:WAILMER, 0, 90, 100) rescue nil'),
+        MV('Stranded Wailmer Calf', [{'jump': [0, 0]}, 'turn_down', 'wait 8']),
+        S('pfm_vanish("Stranded Wailmer Calf", 20)\npbSetSelfSwitch(%EV[Stranded Wailmer Calf]%, "A", true)'),
+        S('pbSEPlay("Player bump", 65, 115)\npbSEPlay("Anim/Crash", 55, 130)'),
+        MV('Wenlow (tide-flat)', ['face_player', {'jump': [0, 0]}]),
+        P('WENLOW', 'happy', "Ha! Totally meant to rinse my boots! Here—Happiny, high-five!", 'sweat', 'Wenlow (tide-flat)'),
+        S('Pokemon.play_cry(:HAPPINY) rescue nil'),
+        MV('Happiny (tide-flat)', [{'jump': [0, 0]}]),
+        P('JUNO', 'happy', "Wenlow, you were AMAZING down there! Dr. Mott is going to be SO lucky to have you!"),
+        P('WENLOW', 'blush', "Aw, it was all you guys—and Happiny! She's practicing for when she evolves into a real nurse Chansey!", '', 'Wenlow (tide-flat)'),
+        P('WENLOW', 'sad', "Just... Teo's right about one thing. If that river keeps stopping, next calf might not be so lucky.", '', 'Wenlow (tide-flat)'),
+        N('Wenlow', "Hey, promise you'll come visit me and Happiny in Mirefen sometime, okay?"),
+        S('pfm_item(:ORAN_SALVE, 2, "Oran Salve Pack")\n$bag.add(:ORANBERRY, 2)\npfm_set(:ch4_wailmer_rescued, true)\npf_bond_add(:JUNO, 1)'),
+        {'selfswitch': ['A', True]}], [
+        P('WENLOW', 'panic', "Whoa, those Krabby are still snapping! Catch your breath and talk to me again—Happiny's keeping the calf steady!", 'sweat', 'Wenlow (tide-flat)')])]
+WAILMER_AFTER = [
+    MV('Wenlow (tide-flat)', ['face_player']),
+    P('WENLOW', 'happy', "Watch your thumb on the tin lid if you borrow any gauze! Promise you'll visit me and Happiny at Dr. Mott's clinic in Mirefen!", '', 'Wenlow (tide-flat)')]
+
+
 def events_167():
-    return [at(ev('The Strike Vote', page([]), page(VOTE, cond=V(2), trigger='autorun'), page([], cond=V(3))), 1, 1)]
+    return [
+        at(ev('The Strike Vote', page([]), page(VOTE, cond=V(2), trigger='autorun'), page([], cond=V(3))), 1, 1),
+        at(ev('Wenlow (tide-flat)',
+              page([], through=True),
+              page(WAILMER_RESCUE, 'WENLOW', 'down', cond=CHAP(4)),
+              page(WAILMER_AFTER, 'WENLOW', 'down', cond=CHAP(4, self='A')),
+              page([], cond=CHAP(5), through=True)), 17, 23),
+        at(ev('Happiny (tide-flat)',
+              page([], through=True),
+              page([S('Pokemon.play_cry(:HAPPINY) rescue nil'),
+                    "Happiny cradles a smooth river pebble tightly in her pouch and beams up at you."],
+                   'Followers/HAPPINY', 'down', cond=CHAP(4), step=True),
+              page([], cond=CHAP(5), through=True)), 16, 23),
+        at(ev('Stranded Wailmer Calf',
+              page([], through=True),
+              page([S('Pokemon.play_cry(:WAILMER, 0, 80, 125) rescue nil'),
+                    P('WENLOW', 'panic', "Easy, little guy—hang on! \\PN, talk to me right beside the steps so we can clear those Krabby and lift this timber!", 'sweat', 'Wenlow (tide-flat)')],
+                   'Followers/WAILMER', 'right', cond=CHAP(4), step=True),
+              page([], cond={'self': 'A'}, through=True),
+              page([], cond=CHAP(5), through=True)), 17, 24)]
 
 
 # ===================================================================================================== 161 the Center

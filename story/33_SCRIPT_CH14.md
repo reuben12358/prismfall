@@ -128,38 +128,48 @@ V135 = 3.
 ```
 - **Sidequest Hook — `CB_VOSS_LARCH_NOTEBOOK` *(Voss ↔ Larch Bond Arc)*:** Inspecting Larch's dog-eared blueprint notebooks at her bench triggers an optional tender conversation. Margins from twenty years ago hold **two handwritings** — Larch's tidy ink and young linesman **Aurelian Voss's** quick pencil jokes, pressed dried kelp, and sketches of bright lamp-lit coastal towns that never had to burn coal or fear the dark.
   ```
-  [portrait: LARCH, sad] ...Put that one down. That's from AF 280.
-  [name: Larch] Before the Syndicate bought his debt. Before he forgot what lamps were for.
-  [name: Larch] We really thought we were going to light up the whole coast together.
-  [portrait: LARCH, neutral] Don't pity him. Pity the boy he used to be. They aren't the same man.
+  [portrait: LARCH, sad] ...Put that one down, \PN. That's from AF 280—Cogsworth roof notes.
+  [name: Larch] Before the Syndicate bought his family debt. Before he forgot what a warm stove was supposed to serve.
+  [name: Larch] Look at that margin joke by the turbine draft—he drew a Wingull stealing my kelp thermos. We really thought we were going to light up the whole coast together.
+  [portrait: LARCH, neutral] Don't pity the man on the screens. Pity the boy with pencil smudges on his cuff. They stopped being the same person twenty years ago.
   ```
 - **The Lantern Hollow Gallery (`363`):**
-  - `[if ROWAN_ALIVE]` **Rowan**, gaunt with a chain-gall on his wrist: *"You broke a chain for me. I'm too tired for debt. Sit, if you like."*
-  - `[if !ROWAN_ALIVE && TEO_SAVED]` **Teo**, holding Rowan's lantern: *"He'd have known what to say. I just know where the bread is."*
+  - `[if ROWAN_ALIVE]` **Rowan**, gaunt with a chain-gall on his wrist: *"You broke a chain for me. I'm too tired for debt. Sit by the lamp, if you like."*
+  - `[if !ROWAN_ALIVE && TEO_SAVED]` **Teo**, holding Rowan's lantern: *"He'd have known what to say. I just know where the bread and blankets are."*
   - `[if !ROWAN_ALIVE && !TEO_SAVED]` **Wick & Thistle** running the Hollow badly by committee.
   - **Thistle** mending a climbing rope (`[if standing(:HOLLOW) >= 3]`: *"Sit by me. Hold this end. Don't pull."*).
 - **The Field Hospital (`363`):**
-  - `[if CORVIN_FREED]` **Corvin**, mask around his neck: *"You got me off a barge. Keeping folks alive in a hole will have to pay it back."* Beside him, **Wenlow** waves beaming with a dented tin of bandages — and drops a roll of gauze straight into his own boot! (*"Totally meant to cushion my toe, Doctor!"*)
-  - `[if !CORVIN_FREED]` **Wenlow**, running the cots alone, too bright and nervous: *"Doctor Corvin's... away. I'm in charge! I've read the book twice!"*
+  ```
+  [if CORVIN_FREED]
+    [Beside twenty neat lantern-lit cots, Corvin Mott stands with his plague-mask hanging loose around his collar while Wenlow—apron smudged with chalk, Chansey bobbing cheerfully at his heel—juggles two rolled splints and drops a gauze roll straight into his own boot!]
+    [portrait: WENLOW, happy] Totally meant to cushion my left toe, Doctor! Look, \PN's here!
+    [portrait: CORVIN, deadpan] You hauled me off a Meridian holding barge, child. Keeping half of Velmora breathing in a granite hole will have to cover the invoice.
+    [portrait: WENLOW, happy] And guess what—once we finish sorting these salve crates, Doctor Mott's letting me ride the south freight lift back down to Mirefen to check on Ama and the Quiet Ward!
+    [name: Wenlow] Still got Rotom's boardwalk picture safe under my bandages inside the tin, too—haven't let a drop of marsh fog near it!
+    [portrait: CORVIN, sad] [voice dropping quietly as Wenlow turns to fluff a pillow] ...Keep an eye out for yourself down south too, \PN. Boy thinks he's bulletproof because his Chansey never drops an egg.
+  [else]
+    [Wenlow runs the twenty cots all alone, Chansey hurrying anxiously behind him as he forces an overly bright grin.]
+    [portrait: WENLOW, sad] Hey, \PN! Doctor Corvin's... still away. I'm holding the ward down! I've read his whole apothecary book twice—and I still check our noodle photo every night!
+  ```
 - **The Salvaged Meridian Screen (`363`):**
   - Shows **the Steamline** across Ossaria's dunes: Isenmar's **Mamoswine & Lapras** frost-lines facing Ashkaar's **Salamence & Dragapult** sky-wings — and between them, Meridian wagons painted `LATTICE DEFENCE SUPPLY` delivering identical crates of **Synchro-Collars & Lattice Field-Amplifiers** to *both* camps!
   - A refugee depot clerk hands you **`COLLAR MANIFESTS`** *(alias `LANCE MANIFESTS`, evidence for Envoy Okoro)*: *"Same collars. Same pylons. Two kings paying for the same leash."*
-- **The Bread Line:** An Ossarian well-woman snaps at an Isenmar mother over stew. Bastian steps in from nowhere: *"Seam doesn't ask. Seam doesn't care. Pot's big. Next."*
+- **The Bread Line:** An Ossarian well-woman snaps at an Isenmar mother over stew. Bastian steps in from nowhere: *"Seam doesn't ask. Seam doesn't care. Pot's big, ladles are free. Next."*
 
 ---
 
 ### Day Two: **Anja's Column & The Communal Meal** (`V135 == 3 → 4`)
 ```
-(Morning in the deep seams — the miners turn the lamps up. At the timber door arrives a frostbitten column in Rimeholt furs led by a broad woman carrying the bone-carters' plain white banner.)
+[Morning in the deep seams — the miners turn the lamps up. At the timber door arrives a frostbitten column in Rimeholt furs led by a broad woman carrying the bone-carters' plain white banner.]
 [name: Zainab] Forty-one living. Six who weren't, carried to the carters' ground.
 [name: Zainab] Zainab Darzi, Bone Chronicler. Write that down, because I already did.
-(Last in line, limping, pulling a sledge with two sleeping children: Anja Sorrel.)
+[Last in line, limping, pulling a sledge with two sleeping children: Anja Sorrel.]
 [if ANJA_EXPOSED]
   [portrait: ANJA, sad] Rimeholt. Forty-one. I counted them twice.
   [name: Anja] It's the only thing I'm still allowed to count.
 [else]
   [portrait: ANJA, neutral] You let me tell them myself. I've been telling them all the way here.
-  (She pulls off a mitten and shakes your hand. Her fingers are ice.)
+  [She pulls off a mitten and shakes your hand. Her fingers are ice.]
 [portrait: ANJA, angry] I sat on the readings. I sat on them and the sea came in.
 [name: Anja] These are the ones the sea didn't take. That's my count now.
 V135 = 4.
@@ -168,39 +178,39 @@ V135 = 4.
 
 ### **The Communal Meal** (`363` Long Table, `V135 == 4`)
 ```
-(One cramped table: date-bread, miners' stew, four kingdoms shoulder to shoulder. Bastian stands at the head slicing bread with a heavy iron miner's cleaver.)
+[One cramped table: date-bread, miners' stew, four kingdoms shoulder to shoulder. Bastian stands at the head slicing crusty loaves with a heavy iron miner's cleaver.]
 [if ROWAN_ALIVE && !JUNO_ESTRANGED]
-  (Juno came down overnight on Odessa's courier rope. She sits far from Rowan. Neither speaks.)
-  (Halfway through, she passes the salt down the table without being asked. He uses it.)
+  [Juno came down overnight on Odessa's courier rope. She sits far from Rowan. Neither speaks.]
+  [Halfway through, she passes the salt down the table without being asked. He uses it.]
 [if !ROWAN_ALIVE && !JUNO_ESTRANGED]
-  (Juno sits beside Thistle, who was in Lucent's undercroft. Neither eats much.)
-  (Quietly, without asking, Thistle breaks Juno's date-bread for her like a child's.)
-[portrait: BASTIAN, happy] Eat, all of you! Deep Works can register my stew!
-[name: Bastian] Eh? What? Can't hear a thing!
+  [Juno sits beside Thistle, who was in Lucent's undercroft. Neither eats much.]
+  [Quietly, without asking, Thistle breaks Juno's date-bread for her like a child's.]
+[portrait: BASTIAN, happy] Eat up, every last one of you! Let Deep Works try taxing my turnip stew—we'll charge 'em extra for the gravy!
+[name: Bastian] Eh? What's that? Can't hear a single complaint over all this chewing!
 ```
 
 ---
 
 ## Bastian's Lamp-Room (`363`): **Bastian's AF 290 Confession** (`V135 == 4 → 5`)
 ```
-(A small stone room holding a cot, a kettle, and forty years of miners' lamps. Bastian shuts the timber door, then shuts a second hidden slate door behind it.)
-[portrait: BASTIAN, neutral] Ilsa says you walked into your own head and found a church.
-[name: Bastian] Good. Then you'll know I'm not making this up.
-[name: Bastian] Three Festivals, two Sovereigns, one Crown cracked. I saw 'em all.
-[name: Bastian] AF 290. I carried the Stone Plate up Crownhaven's nave.
-[portrait: BASTIAN, sad] Nearest the Choir loft. There was brass behind that curtain.
-[name: Bastian] Big brass collectors, with dials. No business in a church.
-[name: Bastian] Young men in white coats with little gold suns watching the needles.
-(Under your collar, your scar stings — sharp, like a cut when someone names it.)
-[portrait: BASTIAN, neutral] When Valen's Crown cracked, those dials jumped.
-[portrait: BASTIAN, angry] They weren't surprised. They were *pleased*.
-[portrait: BASTIAN, sad] Valen cried "find the child." Morwen threw her Aegislash over a kid.
-[name: Bastian] Next week Morwen was ruined. Nobody ever asked what I saw.
-[name: Bastian] I stayed quiet. Seventy-four, and I still sleep with a lamp lit.
-[portrait: BASTIAN, neutral] I'm telling you anyway.
-(He glances toward your Bag, where Ilsa's sealed Secret Articles rest.)
-[portrait: BASTIAN, deadpan] Keep Accord papers shut in here or the ceiling drops.
-[name: Bastian] That's a mining rule. I just made it up.
+[A small stone room holding a narrow cot, a whistling copper kettle, and forty years of brass miners' lamps. Bastian shuts the timber door, then eases a second hidden slate slab shut behind it with his enormous calloused palms.]
+[portrait: BASTIAN, neutral] Ilsa sent word on a glass plate you walked straight into your own head and found a church, eh?
+[name: Bastian] Good. Saves an old digger forty minutes of clearing his throat—means you'll know I'm not spinning pit-tales.
+[name: Bastian] Seventy-four winters I've been cracking shale in Ossaria, child. Seen three Festivals, two Sovereigns, one Crown split down the grain like bad slate.
+[name: Bastian] AF 290. My knees still worked back then, mostly. Carried the Stone Plate up Crownhaven's wide nave right beside the pillars.
+[portrait: BASTIAN, sad] Nearest the Choir loft—could hear your mother tuning up behind the rail, sweet as a finch. And right behind the heavy velvet curtain beside her sat brass.
+[name: Bastian] Big polished brass collectors with twitching ivory dials. Got no business in a house of song.
+[name: Bastian] Young fellows in neat white coats with little gold suns pinned on their collars, leaning over the needles like prospectors over a rich vein.
+[Under your collar, your scar stings — sharp, like a cut when someone names it.]
+[portrait: BASTIAN, neutral] Soon as Valen's Crown popped like a fired timber-prop, every single one of those brass needles jumped to the peg.
+[portrait: BASTIAN, angry] Now mark an old miner's eye, \PN. When a roof cracks, folk duck. Those lads in the gold suns didn't duck—they were *pleased*.
+[portrait: BASTIAN, sad] Valen dropped to his knees hollering "find the child." Morwen Vane threw her golden Aegislash over a tiny little mite in the front pew.
+[name: Bastian] Week later, Morwen's name was scraped off every stone in Velmora. Nobody ever once asked old deaf Bastian what he saw behind the velvet.
+[name: Bastian] I kept my mouth shut and went back underground. Seventy-four years old, and I still can't fall asleep unless two oil lamps stay burning.
+[portrait: BASTIAN, neutral] Too old to carry cowardice into my grave, though. So I'm handing it to you right here.
+[He glances toward your Bag, where Ilsa's sealed Secret Articles rest.]
+[portrait: BASTIAN, deadpan] Keep Accord papers shut in my seam or the granite ceiling gets ideas and drops.
+[name: Bastian] That's an ancient Cragholm mining law. Just invented it five seconds ago.
 V135 = 5.
 ```
 *(Optional "tell it again" cut gives the four crystal colors for Gym 13 Mastery Room `374`: amethyst, red, green, blue.)*

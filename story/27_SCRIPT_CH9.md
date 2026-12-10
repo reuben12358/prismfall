@@ -285,25 +285,58 @@ Ace Line (Doublade clashes wildly as Kestrel grips the air):
 LoseText: "Keep the title. I'm not here for a title."
 ```
 ```
-(WIN: The Pit erupts! Kaito nods in quiet approval and tosses you the OPEN CHAMPION'S CHALK. Up in the shadow of the upper shaft steps, Wenlow suddenly spots a familiar silhouette ducking into the Old Aurel Shafts!)
-[portrait: WENLOW, shocked] Wait — that's TEO! Guys, Teo's heading under the Pit!
+[WIN: The Pit erupts! Kaito nods in quiet approval and tosses you the OPEN CHAMPION'S CHALK.]
+```
+
+### EV "NEW — Pre-Vote Hallway Beat: Quiet Dread & Three Old Friends" (Map 263, Ironreach Upper Gallery)
+```
+[Evening bells toll once across the mine dome—fifteen minutes until Hollis calls the Conclave Mandate vote. Outside the roaring gallery stands a dim timber-propped alcove lit by a single oil lamp.]
+[Kestrel leans back against the cool rock wall wiping Pit chalk off his palms. Juno pauses two steps away holding two paper cups of warm cider—expecting him to snap. He doesn't.]
+[portrait: KESTREL, sad] ...Don't hand me another tart, Hale. Just stand there a minute.
+[portrait: JUNO, neutral] ...Okay. Here—hold the warm cup anyway. Your hands are freezing.
+[Kestrel stares down into the steam. For once, every sharp defense drops clean off his face.]
+[portrait: KESTREL, sad] You heard the pit rumors. The Mourner's supposed to be in Nadir tonight.
+[name: Kestrel] I've spent six years chasing a coat and a whisper across three kingdoms...
+[name: Kestrel] What if I pull that bark mask off tonight, Juno—and it IS my mother, and she looks straight through me like I'm a stranger?
+[portrait: KESTREL, sad] ...Or what if it isn't her at all, and I wasted six years yelling at nobody?
+[Juno looks down toward the Conclave bench far below—where Uncle Rowan sits flexing his bandaged left palm in the lantern light—and her voice trembles.]
+[portrait: JUNO, sad] ...I don't know which one hurts worse, Kestrel. Not finding who you loved—or finding out they were standing right beside you wearing a lie.
+[portrait: KESTREL, neutral] [glancing sideways at her wreath, voice unexpectedly gentle] Hey. Whatever happens in that vote tonight... keep your head behind the stone rail, all right?
+[portrait: JUNO, sad] ...Deal. Don't do anything reckless without us, okay?
+
+[Ten paces further down the shadowed Warden corridor, three unmistakable voices cut low and razor-sharp behind an iron pillar—BRANN HOLLOWAY, KAITO REN, and SOVEREIGN VALEN CORRIGAN.]
+[portrait: BRANN, angry] Don't give me Concordance paragraphs, Valen! You brought a fifteen-year-old into this mine shaft so Hollis can wave their scar in front of seven crowns!
+[name: Brann] You haven't even told that child what that grey glove on your left hand hides—or what sitting in your chair is doing to your ribs!
+[portrait: VALEN, sad] Lower your voice, Brann. I summoned them to Verdance so they see the truth with open eyes—not through Voss's pamphlets.
+[portrait: KAITO, angry] And the Mandate vote tonight? Handing Meridian security authority over every lower ward in Velmora?
+[name: Kaito] Fifteen years ago in AF 285 you told me one iron order would hold the Accord together, Valen.
+[name: Kaito] My Riolu still wakes shaking at midnight whenever a latch slams! Don't hand Aurelian Voss the keys to every door we swore to guard!
+[Valen stops dead. Under the oil lantern, his shoulders slump like a man carrying a roofbeam that has been groaning for thirty years.]
+[portrait: VALEN, sad] You think I like sitting ten feet from Aurelian Voss while my two oldest friends look at me like a jailer, Kaito?
+[name: Valen] The northern ice is thinning, Ashkaar's riders are sharpening lances on Ossaria's dunes, and the Crown is cracked down its heart!
+[portrait: VALEN, neutral] Give me a door that stays shut without a Mandate, Kaito—and I'll tear Hollis's motion up on the floor myself!
+[Kaito's wrapped fists clench silently. Brann exhales a long, heartbroken puff of forge-smoke and turns his face away.]
+[portrait: BRANN, sad] ...Stars help us both, old friend. You're starting to sound like Voss.
+
+[Down on the lower gallery steps, Wenlow suddenly darts back toward you, pointing frantically toward the rusted mine gate beneath the arena!]
+[portrait: WENLOW, shocked] Wait—guys, that's TEO! Teo just ducked straight under the Pit toward the Old Aurel Shafts!
 V130 = 7.
 ```
 
 ### Map 265 — The Old Aurel Shafts: **Teo & `GO_PULL_THE_NAIL`** *(STRICT NO-JOKES ZONE BEGINS!)*
 ```
-(Below the arena galleries, dusty Aurel-era mine timbers groan. Wenlow catches up to his childhood friend Teo Reyes carrying a cracked Hollow pack.)
+[Below the arena galleries, dusty Aurel-era mine timbers groan. Wenlow catches up to his childhood friend Teo Reyes carrying a cracked Hollow pack.]
 [portrait: WENLOW, panic] Teo! What are you doing down here?! Your sister's upstairs!
 [portrait: TEO, sad] Wenlow?! Get back to the main hall — NOW! Sable says we're just cutting the power lamps—
 [if standing(:HOLLOW) >= 4]
   Script: Prismfall.checkpoint
-  (From a dark side-tunnel steps SABLE, holding a humming obsidian PLATE SPLITTER.)
+  [From a dark side-tunnel steps SABLE, holding a humming obsidian PLATE SPLITTER.]
   [portrait: SABLE, smug] Unimprinted! You can walk right into the Fist Plate's Bleed untouched.
   [name: Sable] Plant this Splitter on the reliquary for us. Pull the nail out of the accord.
   > Take the Plate Splitter and plant it in the Bleed. (Game Over trap!)
     > Really? Ten thousand people are seated right above you.
       > Plant it.
-        (The Fist Plate fractures at your touch. The entire mine roof folds inward in blinding crystal.)
+        [The Fist Plate fractures at your touch. The entire mine roof folds inward in blinding crystal.]
         Script: Prismfall.game_over(:GO_PULL_THE_NAIL)
         # Epitaph: "You pulled the nail. The whole house came down."
       > Refuse!
@@ -314,12 +347,12 @@ V130 = 7.
 *(STRICT NO-JOKES ZONE! Zero emotes, zero bubbles!)*
 ```
 BGM: cuts dead!
-(Up in the Iron Pit, Chancellor Hollis calls the vote to expand Meridian's Mandate realm-wide — AND EVERY LAMP IN THE PIT SNAPS BLACK!)
+[Up in the Iron Pit, Chancellor Hollis calls the vote to expand Meridian's Mandate realm-wide — AND EVERY LAMP IN THE PIT SNAPS BLACK!]
 SE: Feedback shriek across the brass horns! SABLE'S voice blasts across ten thousand screaming spectators!
 [portrait: SABLE, smug] Voting to hand Nadir to Meridian?! Allow the Hammer to cast the deciding vote!
-(A red-violet alarm strobe ignites around the central FIST PLATE RELIQUARY on the upper ring — clamped inside a pulsing obsidian PLATE SPLITTER!)
+[A red-violet alarm strobe ignites around the central FIST PLATE RELIQUARY on the upper ring — clamped inside a pulsing obsidian PLATE SPLITTER!]
 [portrait: KAITO, angry] Evacuate the lower stands! Wardens — shield the galleries!
-(Sable drops onto the Pit floor flanked by Teo and Hammer operatives to block the reliquary stair! Kestrel darts straight to your left shoulder, Doublade flaring blue!)
+[Sable drops onto the Pit floor flanked by Teo and Hammer operatives to block the reliquary stair! Kestrel darts straight to your left shoulder, Doublade flaring blue!]
 [portrait: KESTREL, angry] That's the woman from the shafts! We break through her NOW!
 ```
 ```
@@ -332,22 +365,22 @@ Field: :COLOSSEUM.
 **[DELAYED ACT I CHOICE PAYOFF — `:ebb_teo`!]**
 ```
 [if :ebb_teo == :cover || :ebb_teo == :talk_down]
-  (Mid-battle, the Splitter's violet whine shakes the upper gallery directly above Juno and Wenlow!)
+  [Mid-battle, the Splitter's violet whine shakes the upper gallery directly above Juno and Wenlow!]
   [portrait: TEO, shocked] Wait — Sable! You told us that was a lamp-breaker! That's a PLATE SPLITTER!
   [name: Teo] My sister's in those stands! Wenlow's right there!
   [portrait: SABLE, smug] Acceptable margin, dock-boy. Finish them!
   [portrait: TEO, angry] Like hell! Sharpedo — Golisopod — TURN ON HER!
-  (Teo pivots mid-battle and drives his own Pokémon straight into Sable's flank! Sable curses softly and unleashes her Hammer Lieutenant's Krookodile 58, Skuntank 59, Grimmsnarl 59 to cover her retreat toward the reliquary!)
-  (Wenlow rushes straight through the smoke to pull his bleeding childhood friend clear of falling stone!)
+  [Teo pivots mid-battle and drives his own Pokémon straight into Sable's flank! Sable curses softly and unleashes her Hammer Lieutenant's Krookodile 58, Skuntank 59, Grimmsnarl 59 to cover her retreat toward the reliquary!]
+  [Wenlow rushes straight through the smoke to pull his bleeding childhood friend clear of falling stone!]
 [else]
-  (Teo fights bitterly beside Sable until his squad falls back into the collapsing scaffolding!)
-(WIN: Sable leaps back toward the Meridian service tunnel as falling rock seals the lower stair — leaving only you racing up the upper gallery toward the reliquary!)
+  [Teo fights bitterly beside Sable until his squad falls back into the collapsing scaffolding!]
+[WIN: Sable leaps back toward the Meridian service tunnel as falling rock seals the lower stair — leaving only you racing up the upper gallery toward the reliquary!]
 V130 = 8.
 ```
 
 #### Map 264 — The Reliquary Upper Ring: **The Mourner Boss (`Lv 59–60`) & Cutscene `IRON-1`**
 ```
-(At the pulsing Fist Plate reliquary stands THE MOURNER — ash-bark mask glowing in violet strobe light, tearing desperately with bandaged left fingers at the Splitter's steel clamp! Two Hammer grunts lie bound in thick Trevenant roots beside him!)
+[At the pulsing Fist Plate reliquary stands THE MOURNER — ash-bark mask glowing in violet strobe light, tearing desperately with bandaged left fingers at the Splitter's steel clamp! Two Hammer grunts lie bound in thick Trevenant roots beside him!]
 [portrait: MOURNER, angry] Not now — you don't understand! She locked the timer — GET BACK!
 [portrait: MOURNER, sad] Stay off the ring, child! If this blows, I can't hold the wave AND fight you!
 ```
@@ -359,22 +392,24 @@ Field: :COLOSSEUM. *(Trevenant fights defensively with Protect after Bar 1 — b
 LoseText: "Not now — you don't understand — get BACK!"
 ```
 ```
-=== CUTSCENE: IRON-1 — THE BROKEN MASK (In-Engine, ~45 s, NO-JOKES ZONE) ===
-(The Plate Splitter reaches critical pitch and DETONATES HALF THE FIST PLATE'S IMPRINT!)
+=== CUTSCENE: IRON-1 — THE BROKEN MASK & STARTER BEAT 3 (In-Engine, ~45 s, NO-JOKES ZONE) ===
+[The Plate Splitter reaches critical pitch and DETONATES HALF THE FIST PLATE'S IMPRINT!]
 SE: Cathedral-loud glass shatter + 7 px shake! Field flips :COLOSSEUM -> :BLEED!
-(A jagged tidal wave of razor crystal races straight across the Pit floor toward the lower front row — where JUNO throws her arms protectively over chalk-girl Nell!)
+[A jagged tidal wave of razor crystal races straight across the Pit floor toward the lower front row — where JUNO throws her arms protectively over chalk-girl Nell!]
 [portrait: ROOK, panic] JUNO! GET BACK!
-(THE MOURNER vaults straight off the reliquary step between Juno and the crystal surge! His towering TREVENANT plunges its roots straight through solid stone, raising an interlocking timber wall that takes the full brunt of the blast!)
-(One stray crystal lance ricochets cleanly across the Mourner's ash-bark mask.)
-(In slow motion, a white crack splits the mask down the bridge of the nose — both halves tumble onto the chalk floor beside a single crushed Verdance lily.)
+[THE MOURNER vaults straight off the reliquary step between Juno and the crystal surge! His towering TREVENANT plunges its roots straight through solid stone, raising an interlocking timber wall that takes the full brunt of the blast!]
+[One stray crystal lance ricochets cleanly across the Mourner's ash-bark mask.]
+[In slow motion, a white crack splits the mask down the bridge of the nose — both halves tumble onto the chalk floor beside a single crushed Verdance lily.]
 BGM: ABSOLUTE SILENCE. Ten thousand voices go dead quiet.
-(Revealed beneath the broken mask, bleeding and half-glassed along the shoulder, stands UNCLE ROWAN ASHBY.)
-(Beside you, KESTREL drops straight to his knees — staring at a man who is NOT his mother.)
+[Revealed beneath the broken mask, bleeding and half-glassed along the shoulder, stands UNCLE ROWAN ASHBY.]
+[Beside you, KESTREL drops straight to his knees — staring at a man who is NOT his mother.]
 [portrait: KESTREL, sad] ...It's not her.
 [if :ch7_kestrel_rumor == :warn]
   [name: Kestrel] ...You said it might not be. I hate that you were right.
-(Three paces away in the chalk dust, JUNO stares at the broken mask, trembling from head to toe.)
+[Three paces away in the chalk dust, JUNO collapses onto her knees beside the cracked bark halves, trembling violently from head to toe.]
 [portrait: JUNO, crying] ...Uncle Rowan?
+[FOREIGN NULL STARTER BEAT 3: Unbidden, your foreign Starter steps quietly out into the drifting crystal dust, lowers its head, and gently nudges collapsed Juno's shaking hand with its nose—anchoring her while the Pit reels around them.]
+[Two paces away behind kneeling Kestrel, his DOUBLADE hovers utterly motionless in the chalk haze—neither lunging nor flinching—blue sashes hanging dead still as it watches your Starter comfort Juno in complete silence.]
 Switch S124 CH9_UNMASKED = ON. V130 = 9.
 ```
 

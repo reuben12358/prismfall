@@ -763,17 +763,13 @@ MARROWGATE = [IF('$game_switches[343]', [P('KAITO', 'sad', "You opened it. It wa
 KAITO = [
     IF('pfm?(:ch9_kaito_lost)', [P('KAITO', 'neutral', "Stand up. Again.", '', KAITO_EV)], [
         P('KAITO', 'neutral', "You won the Open.", '', KAITO_EV),
-        N('Kaito', "That was for them. This isn't."),
-        N('Kaito', "There's nobody watching this one."),
-        N('Kaito', "Ironreach's Warden is whoever wins the Iron Trial."),
-        N('Kaito', "I won it nine years ago. Every year somebody tries to take it off me."),
-        N('Kaito', "Every year I'm still here."),
-        N('Kaito', "Stand up. Again. That's all I teach. Ready?")]),
-    IF('Prismfall.gym_battle(pfm_gym(:LEADER_KAITO), double: false)', [               # LEADER_KAITO, :COLOSSEUM, cap 43, single
-        # (his LoseText is the script's "...Good. Your Pokémon fight like they remember why.")
-        S('Prismfall.award_badge(pfm_gym(:LEADER_KAITO))'),
-        "You received the PROMISE BADGE!",
-        S('8.times { |i| pbSEPlay("Anim/HealBell", 70, 64 + i * 8); pbWait(0.22) }\npfm_glow(60, 44, 10, 20, 20)'),   # eight notes; the light pools in the corners
+        N('Kaito', "You took my Promise Badge back in Ferrow's Landing against my rookies."),
+        N('Kaito', "There's nobody watching this one. No rookies, either."),
+        N('Kaito', "Ironreach's pit is where I brought my real squad nine years ago."),
+        N('Kaito', "Stand up. Again. Show me what eight badges made of you. Ready?")]),
+    IF('setBattleRule("field", :COLOSSEUM); TrainerBattle.start(:LEADER_KAITO, "Kaito", 50)', [
+        # (Cap 56 Veteran Spar featuring evolved Lucario "Memory"!)
+        S('8.times { |i| pbSEPlay("Anim/HealBell", 70, 64 + i * 8); pbWait(0.22) }\npfm_glow(60, 44, 10, 20, 20)'),
         N('Kaito', "It sings."),
         N('Kaito', "Memory heard it too. Look."),
         S('pfm_face("%s", :player)' % MEMORY_EV), S('pbSEPlay("Cries/LUCARIO", 50, 90)'), {'wait': 40},   # its eyes open; on your chest
@@ -781,7 +777,7 @@ KAITO = [
         N('Kaito', "Sometimes what's alive in a room is more than the people in it."),
         S('pbReceiveItem(:TM31)'),
         N('Kaito', "Brick Break. It goes through walls."),
-        N('Kaito', "You've come a long way since Ferrow's Landing. And that seal says Pokémon up to level sixty will heed you."),
+        N('Kaito', "You've come a long way since Ferrow's Landing, kid."),
         *MARROWGATE,
         MV('player', ['turn_down']), {'wait': 20},                                       # as you turn to go
         P('KAITO', 'sad', "A fist is a promise.", '', KAITO_EV),

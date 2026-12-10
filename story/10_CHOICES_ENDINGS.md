@@ -1,7 +1,7 @@
 # Story Bible 10: Choices, Festival Draw, Game Overs & Endings
 
-> **Canonical Lock:** 2026-12-07 Story Reboot Master Bible (`00_MASTER_SPINE.md` – `05_ACT_V_SOVEREIGN_AND_POSTGAME.md`).
-> **Scope:** **100% Main Story Focus** (Prologue → Champion → Cap 100 Post-Game). The **Ruin Route** is strictly **PARKED** per Rule #10 until Main Story is 100% complete; Section 7 reserves ONLY the silent Act I–III seed flags defined in `story/12_RUIN_ROUTE.md`.
+> **Canonical Lock:** 2026-12-10 Holistic Story Buff-Up & Reboot Master Bible (`00_MASTER_SPINE.md` – `05_ACT_V_SOVEREIGN_AND_POSTGAME.md`).
+> **Difficulty & Route Status (LIVE & PLAYABLE):** **Standard, Hard, and Casual** difficulty modes AND the full two-phase **Ruin Route** (`12_RUIN_ROUTE.md`, `43_SCRIPT_RUIN_ACT4.md`, `44_SCRIPT_RUIN_ACT5.md`) are **LIVE & PLAYABLE** alongside the complete Main Story (Prologue → Champion → Cap 100 Post-Game).
 > **Pokémon-Native Law:** Zero Earth firearms, rifles, bullets, harpoon-guns, knife-fights, or mundane bombs in any prompt, war choice, or game over.
 
 ---
@@ -130,9 +130,9 @@ Sixteen entrants compete in Crownhaven's Prism Arena — **every opponent is a c
 
 | Stage | Level | Canonical Default Opponent | Dynamic Choice-Driven Alternates (First Match Wins) |
 | :--- | :-: | :--- | :--- |
-| **Round of 16** | **Lv `95`** | **Juno Hale (`J4`)** — *Tsareena, Mega Gardevoir "Veil", Ogerpon (if trusted)* | **1.** **Marisol** *(Right of Grievance if Teo died & Bond ≤ 2)* · **2.** **Anja** *(if publicly exposed in Ch11)* · **3.** **Rowan "the Gardener"** *(if spared with Mercy + High Hollow Standing; Juno yields her seat)* |
+| **Round of 16** | **Lv `95`** | **Juno Hale (`J4`)** — *Tsareena "Sweetpea", Mega Gardevoir "Veil", Ogerpon (if trusted)* | **1.** **Marisol** *(Right of Grievance if Teo died & Bond ≤ 2)* · **2.** **Anja** *(if publicly exposed in Ch11)* · **3.** **Rowan "the Gardener"** *(if spared with Mercy + High Hollow Standing; Juno yields her seat)* |
 | **Quarterfinal** | **Lv `95`** | **Kaito Ren** — ***THE 180-HOUR FULL-CIRCLE REMATCH!*** No Veteran-Swap: `Machamp, Conkeldurr, Hawlucha, Mienshao, Sawk (Sturdy), Ace: Mega Lucario (95)` *(evolved from his Gym 1 Riolu!)* | **1.** **Sigrun** *(if you broke Ashkaar's army or went deeply Ruin-leaning)* · **2.** **Ysolde** *(if Kestrel fell)* · **3.** **Odessa** *(high multi-Bond Harmony draw)* · **4.** **Celestine** *(alternate Warden draw)* |
-| **Semifinal** | **Lv `95`** | **Kestrel Vane (`K8` — Redeemed)** — tears off Meridian Gauntlet mid-match; `Aegislash ("Morwen")` accepts his hand; `Mega Scizor` via Morwen's Ring! | **Kestrel (Fallen)** *(if `KESTREL_FALLEN`: fights under Meridian's banner keeping the Gauntlet on; later harnessed into the Engine in Ch21)* |
+| **Semifinal** | **Lv `95`** | **Kestrel Vane (`K8` — Redeemed)** — tears off Meridian Gauntlet mid-match (`S971 == OFF`), OR walks onstage *already bare-handed in Team Compost colors* if Day-0 Basilica Crypts Gauntlet was cleared (`S971 == ON`); `Aegislash ("Morwen")` accepts his hand; `Mega Scizor` via Morwen's Ring! | **Kestrel (Fallen)** *(if `KESTREL_FALLEN`: fights under Meridian's banner keeping the Gauntlet on; later harnessed into the Engine in Ch21)* |
 | **Grand Final** | **Lv `100`** *(vs. Player Cap `95`!)* | **Sovereign Valen Corrigan** — `Bronzong (98), Lapras (98), Kingdra (99), Volcarona (99), Mega Gallade (99), Ace: Zygarde 50% → Complete Forme (100)` | **Brann Holloway (Lv 100)** *(if Valen collapsed early from cold audience + no Ilsa reconciliation + live telemetry)* |
 | **Hijack Boss** | **Lv `100`** | **Aurelian Voss** — `Klinklang (98), Magnezone (98), Porygon-Z (99), Golurk (99), Archaludon (99), Ace: Silvally "Project NULL" (100)` | **Dr. Percival Quent (Lv 100)** *(if Magnus exposed + Rook leaked + Night of Masques ousted Voss before Day 7)* |
 | **True Finale** | **Multi-Bar** | **Bound 18-Plate Arceus** — 6 bars of 3 Warden Plate locks in exact Gym 1–18 order (`11_FINALE_LINES.md`) | Variant scales with **Engine Cracks** (Miscalibrated / Bound / Gilded) and **Wardens' Consent** |
@@ -173,7 +173,7 @@ Every optional game over is explicitly warned in-scene, placed behind an automat
 
 ## 5. Main Story Endings Matrix
 
-Resolved in priority order after the Ch21 climax (all endings except *The Gilded Chain* unlock **Cap `100` Post-Game**; *Homecoming* unlocks the complete Post-Game suite):
+Resolved in priority order after the Ch21 climax (all endings except *The Gilded Chain* unlock **Cap `100` Post-Game**; *Homecoming* and *Golden Dawn* unlock the complete Post-Game suite):
 
 | # | Ending | Category | Trigger Condition | Outcome Summary |
 | :-: | :--- | :---: | :--- | :--- |
@@ -182,27 +182,35 @@ Resolved in priority order after the Ch21 climax (all endings except *The Gilded
 | **3** | **The Hollow Spring** | Grey | Chose *"No more gods"* (`Resonance ≤ −6`, or High Hollow Standing with radicalized Rowan / unexposed Kroll) | PC shatters the Plates outright; Imprints collapse in one violent night of fire and glass; Velmora is broken but free forever. |
 | **4** | **The Borrowed Crown** | Grey | Hesitated before Arceus with Devoted Redeemed **Kestrel** (`≥ 8`) or **Sigrun** (`≥ 6`) | Kestrel or Sigrun steps forward to bear the Crown in your place; you sail free as the person who saved you grows crystal on their hand. |
 | **5** | **The Long Vigil** | Grey | Chose *"I'll keep them"* | PC wears the mended Crown for a century; the Bleed halts as Arceus departs incomplete; final shot of the first crystal forming on the PC's hand. |
-| **6** | **Homecoming, Unfinished** | Grey | Chose *"Return"* with Wardens' Consent `< 12` OR Resonance `< +2` | Unreleased Plates wrench free with Last Shatter scars (`11_FINALE_LINES.md` §3); bitter cost, free future. |
-| **7** | **The Empty Lighthouse** | Grey | Chose *"Return"* with Consent `≥ 12` & Harmony `≥ +2`, but Fallen Kestrel burned out in the Engine | Everything heals except Kestrel's absence; Hesper lights an unneeded lamp every night; PC carries Kestrel's sheathed Aegislash. |
-| **8** | **Homecoming** | **Canon Good** | Chose *"Return"* with **Wardens' Consent `≥ 12`**, **Resonance `≥ +2`**, and Kestrel alive | All 18 Plates return to Arceus; the Bleed heals; dreaming Fixed wake (**Dex** finishes his sentence tackled by **Yamper**; **Aunt Elin** wakes under Juno's first autumn as her wreath wilts); **Bastian** dies peacefully *"with nothing in his keeping"*; quarantine lifts; plain Velmora imprints on the PC for the first time! **Unlocks Cap `100` & Full Post-Game!** |
-| **9** | **Golden Dawn (True Homecoming)** | **True Best Ending** | All **Homecoming** conditions + **Secret Kestrel K5 Dual-Timeline Gauntlet cleared (`S_KESTREL_MEMORY_CLEAR`)** + **Ilsa Reconciled (`ILSA_RECONCILED`)** | Everything in *Homecoming*, PLUS Kestrel stands bare-handed beside PC and Juno at the 18-Plate Chord from Turn 1, Morwen's restored name is rung across the Wayfarer Sanctuary bell at dawn, and the final epilogue shot frames the three childhood friends (PC, Juno, Kestrel) watching the *Dovetail* sail into an un-quarantined Velmora! |
+| **6** | **Homecoming, Unfinished** | Grey | Chose *"Return"* with Wardens' Consent `< 12` OR Resonance `< +2` OR unlifted `WAR_OCCUPATION` | Unreleased Plates wrench free with Last Shatter scars (`11_FINALE_LINES.md` §3); bitter cost, free future. |
+| **7** | **The Empty Lighthouse** | Grey | Chose *"Return"* with Consent `≥ 12` & Harmony `≥ +2`, but Fallen Kestrel burned out in the Engine (`KESTREL_LOST`) | Everything heals except Kestrel's absence; Hesper lights an unneeded lamp every night; PC carries Kestrel's sheathed Aegislash. |
+| **8** | **Homecoming** | **Canon Good** | Chose *"Return"* with **Wardens' Consent `≥ 12`**, **Resonance `≥ +2`**, no unlifted `WAR_OCCUPATION`, and Kestrel alive | All 18 Plates return to Arceus; the Bleed heals; dreaming Fixed wake (**Dex** finishes his sentence tackled by **Yamper**; **Aunt Elin** wakes under Juno's first autumn as her wreath wilts); **Bastian** dies peacefully *"with nothing in his keeping"*; quarantine lifts; plain Velmora imprints on the PC for the first time! **Unlocks Cap `100` & Full Post-Game!** |
+| **9** | **Golden Dawn (True Homecoming)** | **True Best Ending** | **Fair Narrative-Devotion Lock:** `:ch21_final == :return` + **`CONSENT >= 12`** + **`Resonance >= 2`** + **no unlifted `WAR_OCCUPATION`** + **Kestrel Redeemed (`!KESTREL_LOST`, `Bond >= 8`)** + **`ILSA_RECONCILED`** | Everything in *Homecoming*, PLUS Kestrel stands bare-handed beside PC and Juno at the 18-Plate Chord from Turn 1, Morwen's restored name is rung across the Wayfarer Sanctuary bell at dawn, and the final epilogue shot frames the three childhood friends (PC, Juno, Kestrel) watching the *Dovetail* sail into an un-quarantined Velmora! |
+
+> **Hidden Day-0 Basilica Crypts Kestrel Gauntlet (`Map 485 [18, 32]`, `S971`):** Discovering and clearing Kestrel's hidden pre-Festival dual-timeline gauntlet in the Basilica Crypts (`S971`) awards the game's **sole `LIFEORB`** (1/1 copy), unlocks the **Secret Dawn Spar epilogue** in Post-Game, and **dynamically adapts Day-6 `K8`** (Kestrel walks onstage *already bare-handed in Team Compost colors* since he already shattered Voss's Gauntlet in the Crypts!) — **without trapping `END_GOLDEN_DAWN` behind Hour-1 `K1` losses!**
 
 ---
 
 ## 6. Cap 100 Post-Game Unlocks
-- **The Concordance Registry:** Gather Velmora's remaining Zygarde Cells to earn **Zygarde** (`Valen ≥ 3` or `ILSA_RECONCILED`); break the control mask off abandoned **Type: Null (`Project NULL`)** in Cogsworth's vault; **Dorian's Grand Encore** & **Kestrel's Ghost Seat**; **Voss's sunrise** (if `PC_SPARED_VOSS`); dedicated Pokédex-myth catch quests for **Ogerpon, Pecharunt, Kyogre, Groudon, Zekrom, Reshiram, and Giratina**.
+- **The Concordance Registry:** Gather Velmora's remaining Zygarde Cells to earn **Zygarde** (`Valen ≥ 3` or `ILSA_RECONCILED`); break the control mask off abandoned **Type: Null (`Project NULL`)** in Cogsworth's vault; **Dorian's Grand Encore** & **Kestrel's Ghost Seat**; **Corvin's Sunday at Ebbmouth Beach**; **Dex & Yamper's Fizzbolt Stand beside Rook & Tamsin's Studio**; **Voss's sunrise** (if `PC_SPARED_VOSS`); dedicated Pokédex-myth catch quests for **Ogerpon, Pecharunt, Kyogre, Groudon, Zekrom, Reshiram, and Giratina**.
 - **Endgame Facilities:** **The Concordance Spire** (Crownhaven Battle Tower), **The 18-Warden Lv 100 Gauntlet** (Dorian's Lv 100 Meloetta, Kaito's Lv 100 Mega Lucario/Sawk squad), **Vesper Lindqvist's Eevee Octave Z-Move Gauntlet**, and optional sister-game cameos via Giratina's hairline Glass rifts.
 
 ---
 
-## 7. Reserved Silent Ruin-Route Seed Flags *(PARKED — DO NOT IMPLEMENT ROUTE YET!)*
+## 7. Ruin Route Seed Flags & Two-Tier Divergence *(LIVE & PLAYABLE — `12_RUIN_ROUTE.md`)*
 
-Per **Rule #10** (`12_RUIN_ROUTE.md`), the future **Ruin Route** (*ulterior motive: systematically bringing all seven kingdoms of Velmora to ruin*, diverging at the **End of Act III / Ch13 before the Act V War**) is strictly **parked** until Main Story is 100% complete. Only these silent Act I–III seed flags are reserved in Core state so no early-game refactor is ever needed:
+The full two-phase **Ruin Route** (*"Seven Crowns, Zero Light"* — `12_RUIN_ROUTE.md`, `43_SCRIPT_RUIN_ACT4.md`, `44_SCRIPT_RUIN_ACT5.md`) is **LIVE & PLAYABLE** across Standard, Hard, and Casual difficulties! Driven by the cross-save **Game Over Ledger (`Prismfall_Ledger.txt`)** and **8 silent Act I–III seed flags** (`Prismfall.ruin_seed_count`), it diverges cleanly in two tiers:
 
-- `:ruin_seed_briarwick` *(Ch3)* — Flagged if PC silences the Glass-Struck Vespiquen AND exploits Tamsin's debt to weaken Elowen's small-town trust.
-- `:ruin_seed_ebbmouth` *(Ch4)* — Flagged if PC deliberately stokes the Ebbmouth dock strike against Thane Eirik & Meridian simultaneously.
-- `:ruin_seed_lumen` *(Ch5)* — Flagged if PC gives false Lowlight testimony to maximize Accord–Hollow–Meridian panic.
-- `:ruin_seed_mirefen` *(Ch8)* — Flagged if PC weaponizes Corvin's ledger leak to pit Nadir directly against Verdance & Zenith.
-- `:ruin_seed_caldera` *(Ch9A)* — Flagged if PC destabilizes Cindervault's tap AND pushes the Light Stone toward Hrothgar to prime Ashkaar for war.
-- `:ruin_seed_thaw` *(Ch11)* — Flagged if PC humiliates Anja publicly AND withholds early warnings on Ossaria's frontier (`:ruin_seed_war_spark`).
-- `:ruin_seed_tribunal` *(Ch13)* — Flagged if PC condemns Rowan, breaks Kaito silently, and exploits the Lucent chaos — unlocking the future **End-of-Act-III Point of No Return** once Ruin Route development begins.
+- **`:ruin_seed_briarwick`** *(Ch3)* — Flagged if PC silences the Glass-Struck Vespiquen AND exploits Tamsin's debt to weaken Elowen's small-town trust.
+- **`:ruin_seed_ebbmouth`** *(Ch4)* — Flagged if PC deliberately stokes the Ebbmouth dock strike against Thane Eirik & Meridian simultaneously (`!TEO_SAVED`).
+- **`:ruin_seed_lumen`** *(Ch5)* — Flagged if PC gives false Lowlight testimony (`:mourner`) to maximize Accord–Hollow–Meridian panic.
+- **`:ruin_seed_mirefen`** *(Ch8)* — Flagged if PC weaponizes Corvin's ledger leak (or leaves Corvin imprisoned) to pit Nadir directly against Verdance & Zenith.
+- **`:ruin_seed_caldera`** *(Ch9A)* — Flagged if PC destabilizes Cindervault's tap AND pushes the Light Stone toward Hrothgar to prime Ashkaar for war.
+- **`:ruin_seed_thaw` & `:ruin_seed_war_spark`** *(Ch11)* — Flagged if PC humiliates Anja publicly AND withholds early warnings on Ossaria's frontier.
+- **`:ruin_seed_tribunal`** *(Ch13)* — Flagged if PC condemns Rowan and leaves Kaito's Marrowgate secret buried as silent leverage.
+
+### Live Ruin Route Divergence & Endings
+- **Tier 1 — Altered Act IV (`"The Hollow Mask"`, `S194`, `43_SCRIPT_RUIN_ACT4.md`):** Unlocks at the Ch13 Lucent Fault (`Map 743`) with **`>= 8` Ledger Game Overs including `:GO_LOOKING_BACK` AND `>= 5/8` silent seeds** (or `23/23` Ledger unlock). Play behind your polite 12-badge mask through 3 multi-bout Ruin Gauntlets (`:RG1_CRAGHOLM`, `:RG2_GRAVENMOOR`, `:RG3_CROSSFIRE`).
+- **Tier 2 — Full Act V Ruin Route (`"Seven Crowns, Zero Light"`, `S193`, `44_SCRIPT_RUIN_ACT5.md`):** Hard Point of No Return at Ch17 Drowned Aurelia (`Map 826`) after clearing all 3 Act IV Gauntlets + **`>= 13` Ledger Game Overs including `>= 2` Act IV GOs** (or `23/23` Ledger unlock). Cancels the Festival and culminates across 4 Climax Gauntlets (`:RG4_GLOAMWOOD`, `:RG5_GLASS_DUNES`, `:RG6_EIGHTEEN_GATES`, `:RG7_FINAL_CROWN`) into two Ruin Endings:
+  - **`END_UNMAKING` (*Zero Light / The Unimprinted World*):** Refuse even Gilded King Aurelius (`:ruin_walk == :me`), defeat Judgment Arceus, and shatter all 18 Plates into colorless snow.
+  - **`END_REFLECTION` (*The Gilded Throne*):** Accept Aurelius's Mirror Pact (`:ruin_walk == :reflection`), sealing Velmora in eternal glass silence while your Reflection claims the throne.

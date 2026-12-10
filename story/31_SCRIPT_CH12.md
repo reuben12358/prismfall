@@ -126,37 +126,54 @@ V133 = 5.
 (Midnight. Odessa taps your Center window hanging upside down from the rain-gutter; you slip across curfew roofs into Stormwatch Spire's maintenance stair. Script: Prismfall.checkpoint.)
 (Passing Map 745's riveted Spire Core cylinder, your chest scar pulses warm — and something colossal shifts heavily inside the steel casing like a sleeping dragon turning in its chains! [Zekrom — Ch16!])
 ```
-### Map 746 — Relay Crown: **The Broadcast** (`V133 == 5 → 6`)
+### Map 746 — Relay Crown: **The Broadcast & Voss's Live Hijack Duel** (`V133 == 5 → 6`)
 ```
-(Atop the spire beneath crackling purple stormheads, Larch steps to the live mic holding her stamped SUPPRESSED AF 292 dossier while Odessa throws every relay switch open!)
+[Atop the spire beneath crackling purple stormheads, Larch steps to the live mic holding her stamped SUPPRESSED AF 292 dossier while Odessa throws every brass relay switch open!]
 [portrait: ODESSA, neutral] Every Center, every plaza, every Mandate screen in Velmora — live in three!
-SCREEN (quick cuts across Ebbmouth's quay, Rimeholt's Keep, Ironreach's Pit, Verdance's Heartgarden where Juno jolts awake on a bench, and Cindervault's forge):
+[SCREEN: quick cuts across Ebbmouth's quay, Rimeholt's Keep, Ironreach's Pit, Verdance's Heartgarden where Juno jolts awake on a bench, and Cindervault's forge.]
 [portrait: LARCH, neutral] Good evening. My name is Imelda Larch. Twenty-one years ago I designed the Lattice.
 [name: Larch] Page four of my buried AF 292 report: Lattice extraction accelerates the Bleed.
 [portrait: LARCH, sad] Ebbmouth's tide. Lumen's Plate. Cindervault's caldera. Rimeholt's lake. In order.
 [name: Larch] I predicted every disaster — and took Meridian's grant to bury my own proof.
-[portrait: LARCH, neutral] Here is Tower Three's last hour from Rimeholt — overridden from Lumen!
+[portrait: LARCH, neutral] Here is Tower Three's last hour from Rimeholt — overridden straight from Lumen!
 [name: Larch] And here are Isenmar's and Ashkaar's twin heat contracts — sold off the exact same siphon!
 [portrait: LARCH, sad] I designed the Lattice. I was wrong. I'm telling you because nobody else will.
 Switch S131 CH12_LARCH_PAPERS = ON. V133 = 6.
-[portrait: LARCH, neutral] Section two: the Unimprinted — Crownhaven, AF 290, during the—
+
+[NEW — VOSS PATCHES LIVE INTO LARCH'S CONTINENT-WIDE SIGNAL!]
+SE: carrier_override_chime
+[Odessa's relay console flashes sudden, blinding gold! Split-screen snaps across every terminal in Velmora—beside rain-lashed Larch appears AURELIAN VOSS standing calm in shirtsleeves inside Lumen Spire, chipped tin mug in hand.]
+[portrait: ODESSA, shocked] What the—?! He rode our own carrier wave straight back up the Spire! I can't cut his feed!
+[portrait: VOSS, happy] Good evening, Velmora. Good evening, Imelda—still wearing that old salt-stiff oilskin in a gale, I see.
+[portrait: LARCH, angry] Stay off my signal, Aurelian! Tell every family watching why Tower Three read 155% at midnight!
+[name: Larch] Tell them why Lumen raised the tolerance line on paper instead of throttling the draw down!
+[portrait: VOSS, neutral] Because throttling Tower Three at midnight meant choosing which four hundred roofs in Rimeholt froze before dawn, Imelda.
+[name: Voss] You wrote your safety margin in a warm coastal lighthouse with kelp tea at your elbow.
+[name: Voss] I had to keep seven kingdoms breathing with the copper we actually had—not the miracle we wished existed!
+[portrait: LARCH, angry] You didn't keep them breathing—you bolted a meter onto their lungs and called the invoice mercy!
+[name: Larch] Look at Lake Rime! Look at Lowlight! Every "acceptable margin" you signed ended in glass and funerals!
+[portrait: VOSS, sad] And every year before the Lattice ended in frostbite and hunger, Imelda. Tell the mothers in Isenmar how many winters your clean conscience heated.
+[portrait: LARCH, neutral] [voice going icy, razor-sharp, lifting the final stamped folio straight up to the lens] You want to talk about mercy, Aurelian?
+[name: Larch] Fine! Then let's open Section Two live for the whole continent!
+[portrait: LARCH, angry] Tell every screen watching what young Meridian engineers were measuring behind the Choir curtain in Crownhaven Basilica in AF 290—the night Valen's Crown cracked and the Unimprinted—!
+[On the split-screen, Aurelian Voss's warm smile vanishes for ONE single, unmistakable fraction of a second—his fingers brushing one hidden brass key beside his desk.]
 ```
 ### **Kroll's Hidden Plate Splitter Detonation & Marchetti's Raid** (`V133 == 6 → 7`)
 ```
-(A piercing violet resonance shriek erupts straight inside the relay mast below the booth!)
+[A piercing violet resonance shriek erupts straight inside the relay mast ten feet below the booth!]
 SE: Shattering crystal harmonic + blinding violet Bleed arc tearing every north sky-dish cleanly off its mounts!
 SCREEN: ◆ SIGNAL LOST ◆
-[portrait: ODESSA, angry] Move! That wasn't lightning — somebody clamped a Splitter inside the mast!
-(On landing 745 amidst jagged violet scorch marks, you scoop up a smoking curved fragment!)
-(Received: SPLITTER CASING — identical housing to the Plate Splitter that cracked Lumen's Zap Plate!)
-[portrait: LARCH, shocked] That's Sable's Splitter make! Meridian framed this as a Hollow strike!
+[portrait: ODESSA, angry] Move! That wasn't lightning — somebody clamped a Splitter right inside the mast!
+[On landing 745 amidst jagged violet scorch marks, you scoop up a smoking curved fragment!]
+[Received: SPLITTER CASING — identical housing to the Plate Splitter that cracked Lumen's Zap Plate!]
+[portrait: LARCH, shocked] That's Sable's Splitter make! He let me talk about Rimeholt—and blew the whole spire the second I said AF 290!
 ```
 ```
-(Map 325 — Gale Post Hall. Spilled mail sacks, frantic Pelipper, couriers held back by iron Bastiodon shields. Commander Helene Marchetti descends the catwalk, cloudy Lattice-glass band pulsing on her wrist!)
+[Map 325 — Gale Post Hall. Spilled mail sacks, frantic Pelipper, couriers held back by iron Bastiodon shields. Commander Helene Marchetti descends the catwalk, cloudy Lattice-glass band pulsing on her wrist!]
 [portrait: MARCHETTI, neutral] Professor Larch. Warden Gale. And our Fellowship guest.
 [name: Marchetti] A Hollow Plate Splitter just wrecked Skyreach's relay. You are under "protection."
-[portrait: LARCH, angry] Protection?! Your own people planted that Splitter!
-[portrait: ODESSA, neutral] *(barely moving her lips)* Skiff gantry. Two minutes. Hold her off!
+[portrait: LARCH, angry] Protection?! Your own chairman blew the mast live on air!
+[portrait: ODESSA, neutral] [barely moving her lips] Skiff gantry. Two minutes. Hold her off!
 [portrait: MARCHETTI, neutral] Step aside — or learn what Directorate protection looks like.
 ```
 ```
@@ -165,27 +182,28 @@ BATTLE: MERIDIAN_MARCHETTI "Commander Marchetti" (Full 6-Mon Directorate Unit �
   Bastiodon (69) · Magnezone (69) · Krookodile (70) · Staraptor (70) · Houndoom (70) · Ace: Mega Manectric (71)
 Field: :STORMFRONT.
 Artificial Keystone Mega Cue:
-  (Marchetti's steel wrist-band flares harsh, ugly white — prying her Manectric's Mega Evolution open with a shrill metallic shriek instead of a crystal chime!)
+  [Marchetti's steel wrist-band flares harsh, ugly white — prying her Manectric's Mega Evolution open with a shrill metallic shriek instead of a crystal chime!]
 LoseText: "Tch. Logged as resisting Directorate protection."
 ```
 ```
-(WIN: Through the round hangar doors, Odessa's Corviknight skiff plunges off the Smugglers' Gantry straight into the lightning wall carrying Larch safely toward Cragholm!)
-LARCH (fading on the gale): —LECTURE FOURTEEN—!
+[WIN: Through the round hangar doors, Odessa's Corviknight skiff plunges off the Smugglers' Gantry straight into the lightning wall carrying Larch safely toward Cragholm!]
+[name: Larch] [fading on the gale] —LECTURE FOURTEEN—!
 [portrait: MARCHETTI, angry] Scramble an airship! NOW!
 [name: Directorate Officer] Commander, nothing survives the Stormfront except Gale Post!
 Switch S132 CH12_GALE_RAID = ON. V133 = 7.
-(Every Skyreach terminal flips crimson: ◆ FELLOWSHIP STATUS: SUSPENDED ◆ — Dawn news brands Imelda Larch a "Hollow Splitter saboteur"!)
+[Every Skyreach terminal flips crimson: ◆ FELLOWSHIP STATUS: SUSPENDED ◆ — Dawn news brands Imelda Larch a "Hollow Splitter saboteur"!]
 ```
 
 ---
 
 ## Map 334 — Dead-Letter Archive: **The Betrayal — Kestrel (`K5`, Past-Cap `Lv 70–72`!)** (`V133 == 7 → 8`)
 ```
-(Dawn. Sacks lie torn ankle-deep across the Dead-Letter Archive. By the ABROAD — QUARANTINE pigeonhole stands Kestrel in a crisp cream-and-gold Meridian sponsor coat, clutching Morwen's black-ribbon bundle — a humming Meridian Resonance Gauntlet locked over his left wrist!)
-[portrait: KESTREL, neutral] Of course it's you. Save the lecture — these letters are HERS.
-[portrait: KESTREL, angry] Voss has the full AF 290 file! Everything Valen buried about my mother!
-[name: Kestrel] All he asked was bringing these dead letters back before anybody else dug them up!
-[name: Kestrel] *(raising his glowing Gauntlet)* And he gave me this so nobody gets in my way!
+[Dawn. Mail sacks lie torn ankle-deep across the Dead-Letter Archive. By the ABROAD — QUARANTINE pigeonhole stands Kestrel in a crisp cream-and-gold Meridian sponsor coat, clutching Morwen's black-ribbon bundle — a humming brass Meridian Resonance Gauntlet locked tight over his left wrist!]
+[portrait: KESTREL, neutral] Of course it's you. Save the disappointed stare — these letters are HERS.
+[portrait: KESTREL, angry] You watched Rowan's mask break in Ironreach! Six years I chased a ghost while Valen sat up in Crownhaven hiding the truth!
+[name: Kestrel] Voss has the entire AF 290 inquest file! Everything Valen buried about my mother!
+[name: Kestrel] All he asked was bringing these dead letters back before Larch or anybody else dug them up!
+[name: Kestrel] [raising his blazing brass Resonance Gauntlet] And he gave me this so nobody stands between me and her name again!
 ```
 ```
 WARNING: PAST-CAP RIVAL CLASH! Meridian-Sponsored Kestrel (K5) fields Lv 70–72 Pokémon (Player Cap: 68)!
@@ -193,59 +211,42 @@ BATTLE: RIVAL_KESTREL "Kestrel" (K5 — Full 6-Mon Team — Past-Cap Lv 70–72!
   Staraptor (70) · Scizor (70) · Weavile (70) · Zweilous (71) · Counter-Starter (71) · Ace: Doublade (72)
 Field: :STORMFRONT (Resonance Gauntlet makes artificial field surges flare unnaturally!).
 Ace Line (sending out Doublade "Morwen"):
-  (The Gauntlet blazes gold — yet per Pokédex hilt-judgment lore, Doublade's blue cloth sash visibly flinches and recoils away from Kestrel's armored wrist!)
-  [portrait: KESTREL, angry] Stop pulling away! I'm doing this for HER!
+  [The brass Resonance Gauntlet blazes harsh violet-gold — yet per Pokédex hilt-judgment lore, Doublade's twin blades clash violently out of sync and its blue cloth sash VISIBLY RECOILS BACKWARD away from Voss's armored gauntlet with a shrill metallic cry!]
+  SE: steel_recoil_chime
+  [portrait: KESTREL, angry] Stop pulling back from me, Doublade! I'm wearing this for HER—now STRIKE!
 LoseText: "No — the Gauntlet's supposed to hold the field—!"
 ```
 ```
-(WIN: The Resonance Gauntlet sparks wildly. Kestrel scrambles up the archive roof ladder clutching the bundle and leaps cleanly onto a waiting Meridian airship — tearing the Act I trio cleanly in half.)
-(One single envelope slips from the ribbon and drifts down to your boots: Crownhaven postmark AF 290, addressed to "I.")
+[WIN: The Resonance Gauntlet sparks wildly in ugly violet static; Doublade hovers half a yard off Kestrel's bruised left arm, refusing to touch the brass casing. Kestrel snaps the Poké Ball shut, scrambles up the archive roof ladder clutching the black-ribbon bundle, and leaps cleanly onto a waiting Meridian airship — tearing the Act I trio cleanly in half.]
+[One single envelope slips from the ribbon and drifts down to your boots: Crownhaven postmark AF 290, addressed to "I."]
 LETTER: "I. — Never let the child come back. If Valen learns what lodged in that little chest, he will put a crown on it."
 LETTER: "Keep wilting, love. Keep them small and safe. I'll carry the name. — M."
-(Beneath "M." sits a tiny ink sketch of three leaves.)
+[Beneath "M." sits a tiny ink sketch of three leaves.]
 Switch S133 CH12_K5_DONE = ON. Variable V114 KESTREL_STAGE = 2.
 ```
-
-> **★ SECRET EASTER EGG OVERRIDE — "THE BLADES THAT REMEMBER" (P1 Dual-Timeline Gauntlet · Kakashi vs. Obito · Full Spec: `gemini_recommends/2026-12-07_kestrel_k5_dual_timeline_gauntlet/PROPOSAL.md`):**
-> **Triggers automatically instead of standard `K5` ONLY IF:** (1) Player entered & won **`K1`** with a full team of 6 vs. Kestrel's full team of 6 (`S_K1_WON_6V6`), (2) won EVERY Kestrel fight (`K1`–`K4`), AND (3) has **maxed Kestrel Relationship Points** through Ch12!
-> - **Phase 1 (5-Stage Seamless Present ↔ Past Gauntlet — Zero Overworld Return!):**
->   - **1A (Present Doubles, `:STORMFRONT`):** Kestrel sends out **#1 `Absol` (70) & #2 `Scizor` (70)**, each with **1 Rift Shield** (`bars: 2`).
->   - **1B (Amber Fracture → Past `K1` 3v3 Singles, `:MEADOW`):** Seamless cut to **3 random Pokémon from your saved `K1` team** vs. **3 random Pokémon from Kestrel's saved `K1` team**! The instant either side loses 3 Pokémon, snaps back to Present!
->   - **1C (Present Doubles):** Restores your Present Party vs. **#3 `Salamence` (71) & #4 `Alakazam` (71)**, each with **1 Rift Shield**.
->   - **1D (Second Amber Fracture → Past `K1` 3v3 Singles):** The **other 3 Pokémon** from your and Kestrel's `K1` teams!
->   - **1E (Present Doubles Climax):** **#5 `Mawile` (72, `Fairium Z` Z-Move!) & #6 Ace `Gallade` (73, `Galladite` Mega Evolution!)**, each with **1 Rift Shield**!
-> - **Mid-Gauntlet Advanced Animation Cutscene (`kestrel_gauntlet_shatter`):** Storm glass bursts; Voss's Resonance Gauntlet cracks open on Kestrel's arm as Morwen's letter floats between you and childhood Sanctuary silhouettes flicker across your stances; all 6 of Kestrel's Poké Balls erupt simultaneously (player party restored to full).
-> - **Phase 2 ("All-Mega Resonance Overdrive"):** Brutal rematch against the **same 6 Pokémon — ALL 6 starting ALREADY Mega Evolved (`Mega Absol 73, Mega Scizor 73, Mega Salamence 74, Mega Alakazam 74, Mega Mawile 75, Ace Mega Gallade 76`)** AND **each able to unleash 1 Z-Move (`Darkinium/Steelium/Dragonium/Psychium/Fairium/Fightinium Z`)!** Only Ace `Mega Gallade` keeps **1 Rift Shield** (`#1–#5` have `0` shields).
-> - **Post-Battle Emotional Scene (*"What Burns the Hand"*):** Juno bursts through the archive doors as the shattered brass halves of the gauntlet hit the wet marble. Kestrel lifts a warm crimson-gold **`LIFE ORB`** from Morwen's inner locket housing — **the ONLY `Life Orb` obtainable in the entire game!**
-> ```
-> [portrait: KESTREL, sad] My mother called this a Life Orb. Every swing burns a tenth of your pulse.
-> [portrait: KESTREL, sad] I wore Voss's iron over it for twelve years thinking pain proved I cared.
-> [portrait: KESTREL, neutral] Keep it. You know how to hold fire without hating yourself for it.
-> (Juno kneels without a word and wraps her green ribbon around Kestrel's scraped wrist. He doesn't pull away.)
-> (Received: LIFE ORB — 1/1 Sole Copy! Switch S_KESTREL_MEMORY_CLEAR = ON -> Unlocks True Best Ending "Golden Dawn"!)
-> ```
+*(Canon Placement Note: The optional Dual-Timeline Kestrel Superboss Gauntlet takes place in **Act V Chapter 20 — Hidden Basilica Crypts (`Map 485 [18, 32]`, switches `S970`/`S971`)**, strictly before Festival Day 1!)*
 
 **CHOICE `:ch12_letter`**
 ```
 > Keep Morwen's letter safe. (keep)
   Script: pf_choose(:ch12_letter, :keep)
-  (Received: MORWEN'S LETTER — your badge case hums softly as you tuck it beside the seals.)
+  [Received: MORWEN'S LETTER — your badge case hums softly as you tuck it beside the seals.]
 > Send it straight to Kestrel via Gale Post! (send)
   Script: pf_choose(:ch12_letter, :send)
   [name: Kit] "Kestrel Vane, Meridian Spire, Lumen." That's a real address! Delivered today!
-  (+3 Kestrel Bond — transforms K6 in Ch15!)
+  [+3 Kestrel Bond — transforms K6 in Ch15!]
 > Burn it over the desk lamp. (burn)
   > It's the last thing someone wrote. Burn it?
     > Burn it.
       Script: pf_choose(:ch12_letter, :burn)
-      (Behind you stands soaked Odessa, returned from the Stormfront, watching the three-leaf sketch curl to ash.)
+      [Behind you stands soaked Odessa, returned from the Stormfront, watching the three-leaf sketch curl to ash.]
       [portrait: ODESSA, sad] Dead letters are the last words some people ever spoke.
-      (Ruin -2; costs Odessa's Act V Plate Consent!)
+      [Ruin -2; costs Odessa's Act V Plate Consent!]
     > No.
 ```
 ```
 [if choice(:ch12_letter) != :burn]
-  (Soaked Odessa climbs back down from the roof grinning through the rain.)
+  [Soaked Odessa climbs back down from the roof grinning through the rain.]
   [portrait: ODESSA, happy] Larch is safe under Cragholm's mountain! Lectured me over the whole glacier!
   [portrait: ODESSA, smug] Let Meridian try closing the Post. The wind doesn't care.
 V133 = 8.

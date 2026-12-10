@@ -190,8 +190,13 @@ module FieldEffects
     def tearoff(battle)
       t = opposing_trainer(battle, TEAROFF[:trainer], TEAROFF[:versions])
       return if !t
-      speak(battle, t, TEAROFF[:line])
-      battle.change_field(FieldEffects::NONE, TEAROFF[:message])
+      if $game_switches && $game_switches[971]
+        speak(battle, t, "I broke Voss's iron in the crypts. Out here, it's just your team and mine.")
+        battle.change_field(FieldEffects::NONE, "Kestrel raised his bare, ribbon-bound wrist—and the Plates fell still for an honest fight.")
+      else
+        speak(battle, t, TEAROFF[:line])
+        battle.change_field(FieldEffects::NONE, TEAROFF[:message])
+      end
     end
 
     # Runs what the Plates' turn queued, once the arena has finished turning.

@@ -676,3 +676,223 @@ events:
     through: true
   at: [20, 20]
   story: ch11
+- type: event
+  name: Wenlow (tide-flat)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - move:
+        who: Wenlow (tide-flat)
+        route: [face_player]
+        wait: true
+    - {script: 'pbSEPlay("Anim/Crash", 70, 110)'}
+    - move:
+        who: Wenlow (tide-flat)
+        route:
+        - jump: [0, 0]
+        wait: true
+    - '\pf[WENLOW,happy,,Wenlow (tide-flat)]Wenlow: Oh! Hey! Thanks for catching my kit—watch your thumb, the lid sticks because I dropped it off the herring pier
+      twice! I''m Wenlow!'
+    - 'Wenlow: Ignore Teo—he''s got saltwater where his patience should be, and he skips breakfast when he''s mad. We grew up diving off these pilings together!'
+    - '\pf[WENLOW,blush,,Wenlow (tide-flat)]Wenlow: Next month I''m taking the ferry down to Nadir to apprentice under Dr. Corvin Mott! Everybody says Mirefen''s
+      Quiet Ward is gloomy, and Dr. Mott scares away every helper in a week.'
+    - 'Wenlow: Somebody''s gotta make him sit down and eat actual dinner, right?'
+    - {script: 'pbSEPlay("Ring Glass Harmonic", 75, 130)
+
+        pbSEPlay("Anim/Water5", 80, 75)
+
+        pfm_shake(3, 14, 12)'}
+    - {wait: 16}
+    - {script: 'Pokemon.play_cry(:WAILMER, 0, 85, 125) rescue nil'}
+    - move:
+        who: Stranded Wailmer Calf
+        route:
+        - jump: [0, 0]
+        - turn_left
+        - turn_right
+        wait: true
+    - move:
+        who: Wenlow (tide-flat)
+        route: [turn_down]
+        wait: true
+    - '\pf[WENLOW,panic,exclaim,Wenlow (tide-flat)]Wenlow: Oh no—a Wailmer calf got caught by the drop! Come on, come on—'
+    - {script: 'pbSEPlay("Player bump", 80, 100)
+
+        pbSEPlay("Anim/Crash", 75, 120)'}
+    - move:
+        who: Wenlow (tide-flat)
+        route:
+        - jump: [0, 0]
+        - turn_down
+        wait: true
+    - '\pf[WENLOW,panic,sweat,Wenlow (tide-flat)]Wenlow: Ow! Stars—sorry, sorry! I swear I usually only have two left feet, today I brought three—'
+    - {script: 'Pokemon.play_cry(:WAILMER, 0, 70, 135) rescue nil'}
+    - {wait: 26}
+    - '\pf[WENLOW,neutral,,Wenlow (tide-flat)]Wenlow: ...Okay. Stop shaking. It''s hurt.'
+    - {script: 'pbSEPlay("Battle throw", 80, 100)'}
+    - {wait: 10}
+    - {script: 'Pokemon.play_cry(:HAPPINY) rescue nil'}
+    - move:
+        who: Happiny (tide-flat)
+        route:
+        - jump: [0, 0]
+        - turn_right
+        wait: true
+    - '\pf[WENLOW,neutral,,Wenlow (tide-flat)]Wenlow: Happiny—stay by its nose and keep it calm. \PN, help me clear those snapping Krabby before they spook it harder!'
+    - {script: 'setBattleRule("field", :WATER_SURFACE)
+
+        WildBattle.start(:KRABBY, 34, :KRABBY, 34)'}
+    - if: ($game_variables[1] == 1 || $game_variables[1] == 4)
+      then:
+      - choices: [Brace your shoulder and pry the mooring timber!, Hold the timber steady while Happiny eases its fin.]
+        branches:
+        - - {script: 'pbSEPlay("Strength push", 85, 80)
+
+              pfm_shake(3, 14, 10)'}
+          - {wait: 14}
+        - - {script: 'pbSEPlay("Strength push", 80, 90)
+
+              pfm_shake(2, 12, 10)'}
+          - {wait: 14}
+        cancel: 0
+      - {script: 'pbSEPlay("GUI storage pick up", 70, 110)'}
+      - {wait: 10}
+      - {script: 'pbSEPlay("Anim/HealBell", 80, 115)
+
+          pfm_flash(255, 240, 200, 10, 100)'}
+      - move:
+          who: Happiny (tide-flat)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - {wait: 14}
+      - '\pf[WENLOW,neutral,,Wenlow (tide-flat)]Wenlow: Easy, little guy. Nice and smooth... breathe through your spout... there we go.'
+      - '\pf[TAMSIN,shocked]Tamsin: ...Look at his hands. Not a single knot slipped in freezing tidewater.'
+      - {script: 'pbSEPlay("Anim/Water5", 90, 95)
+
+          pfm_shake(3, 14, 10)'}
+      - {wait: 16}
+      - {script: 'Pokemon.play_cry(:WAILMER, 0, 90, 100) rescue nil'}
+      - move:
+          who: Stranded Wailmer Calf
+          route:
+          - jump: [0, 0]
+          - turn_down
+          - wait 8
+          wait: true
+      - {script: 'pfm_vanish("Stranded Wailmer Calf", 20)
+
+          pbSetSelfSwitch(%EV[Stranded Wailmer Calf]%, "A", true)'}
+      - {script: 'pbSEPlay("Player bump", 65, 115)
+
+          pbSEPlay("Anim/Crash", 55, 130)'}
+      - move:
+          who: Wenlow (tide-flat)
+          route:
+          - face_player
+          - jump: [0, 0]
+          wait: true
+      - '\pf[WENLOW,happy,sweat,Wenlow (tide-flat)]Wenlow: Ha! Totally meant to rinse my boots! Here—Happiny, high-five!'
+      - {script: 'Pokemon.play_cry(:HAPPINY) rescue nil'}
+      - move:
+          who: Happiny (tide-flat)
+          route:
+          - jump: [0, 0]
+          wait: true
+      - '\pf[JUNO,happy]Juno: Wenlow, you were AMAZING down there! Dr. Mott is going to be SO lucky to have you!'
+      - '\pf[WENLOW,blush,,Wenlow (tide-flat)]Wenlow: Aw, it was all you guys—and Happiny! She''s practicing for when she evolves into a real nurse Chansey!'
+      - '\pf[WENLOW,sad,,Wenlow (tide-flat)]Wenlow: Just... Teo''s right about one thing. If that river keeps stopping, next calf might not be so lucky.'
+      - 'Wenlow: Hey, promise you''ll come visit me and Happiny in Mirefen sometime, okay?'
+      - {script: 'pfm_item(:ORAN_SALVE, 2, "Oran Salve Pack")
+
+          $bag.add(:ORANBERRY, 2)
+
+          pfm_set(:ch4_wailmer_rescued, true)
+
+          pf_bond_add(:JUNO, 1)'}
+      - selfswitch: [A, true]
+      else: ['\pf[WENLOW,panic,sweat,Wenlow (tide-flat)]Wenlow: Whoa, those Krabby are still snapping! Catch your breath and talk to me again—Happiny''s keeping the
+          calf steady!']
+    trigger: action
+    move: fixed
+    graphic: {sprite: WENLOW, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 4]
+  - commands:
+    - move:
+        who: Wenlow (tide-flat)
+        route: [face_player]
+        wait: true
+    - '\pf[WENLOW,happy,,Wenlow (tide-flat)]Wenlow: Watch your thumb on the tin lid if you borrow any gauze! Promise you''ll visit me and Happiny at Dr. Mott''s clinic
+      in Mirefen!'
+    trigger: action
+    move: fixed
+    graphic: {sprite: WENLOW, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 4]
+      self: A
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 5]
+    through: true
+  at: [17, 23]
+  story: ch4
+- type: event
+  name: Happiny (tide-flat)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {script: 'Pokemon.play_cry(:HAPPINY) rescue nil'}
+    - Happiny cradles a smooth river pebble tightly in her pouch and beams up at you.
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/HAPPINY, dir: down}
+    cond:
+      var: [STORY_CHAPTER, 4]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 5]
+    through: true
+  at: [16, 23]
+  story: ch4
+- type: event
+  name: Stranded Wailmer Calf
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {script: 'Pokemon.play_cry(:WAILMER, 0, 80, 125) rescue nil'}
+    - '\pf[WENLOW,panic,sweat,Wenlow (tide-flat)]Wenlow: Easy, little guy—hang on! \PN, talk to me right beside the steps so we can clear those Krabby and lift this
+      timber!'
+    trigger: action
+    move: fixed
+    graphic: {sprite: Followers/WAILMER, dir: right}
+    cond:
+      var: [STORY_CHAPTER, 4]
+    step_anime: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [STORY_CHAPTER, 5]
+    through: true
+  at: [17, 24]
+  story: ch4

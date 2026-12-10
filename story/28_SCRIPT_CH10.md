@@ -347,31 +347,32 @@ Switch S127 CH10_LOYAL_THREE_DONE = ON. V131 = 7.
 ```
 ```
 [if :ch10_ogre == :ogre]
-  (Ogerpon drops into the petals panting, lifts its bark mask for one heartbeat — showing a small, tired, gentle face — wipes its eyes, and sets the mask back on. It walks quietly to Juno's side and stays.)
-  [portrait: JUNO, crying] Twelve years... You guarded Aunt Elin by yourself. Every single biscuit.
-  [name: Juno] Because Elowen's whole story was a lie.
-  (Switch S223 OGERPON_TRUSTED = ON — Ogerpon bonds with Juno as her quiet protector!)
+  [Ogerpon drops into the petals panting, lifts its bark mask for one heartbeat — showing a small, tired, gentle face — wipes its eyes, and sets the mask back on. It walks quietly to Juno's side and stays.]
+  [Juno's tall TSAREENA "SWEETPEA" steps smoothly forward, bows its leafy crown once to the masked Ogre, and gently taps Ogerpon's wooden cudgel with a soft welcoming leaf-ribbon. Ogerpon perks up and chirps happily back!]
+  [portrait: JUNO, crying] Twelve years... You guarded Aunt Elin by yourself. Every single biscuit I left on the steps.
+  [name: Juno] Look, Sweetpea already loves you! Because Elowen's whole story was a lie—you weren't the monster, you were the neighbor who stayed.
+  [Switch S223 OGERPON_TRUSTED = ON — Ogerpon bonds with Juno as her quiet protector!]
 [if :ch10_ogre == :hesitate]
-  (Sap-streaked and bruised, Ogerpon stares at you once, then climbs past you out of the grove alone.)
+  [Sap-streaked and bruised, Ogerpon stares at you once, then climbs past you out of the grove alone.]
   [portrait: JUNO, sad] It guarded her for twelve years, and we couldn't even trust it...
 ```
 
 ### **"The Plate Accepts Her"** (`V131 == 7 → 8`)
 ```
-(Juno kneels before the humming green Meadow Plate nestled inside Elin's roots, tugging off one glove.)
+[Juno kneels before the humming green Meadow Plate nestled inside Elin's roots, tugging off one glove.]
 [portrait: JUNO, sad] Nobody told me what to say to a Plate.
 > Say what you'd say to a plant.
-  [portrait: JUNO, happy] *(a wet laugh)* Hello, you. Aren't you lovely.
+  [portrait: JUNO, happy] [a wet laugh] Hello, you. Aren't you lovely.
 > Just hold it.
   [portrait: JUNO, neutral] Just hold it. Right.
-(She lays her bare palm onto the green stone.)
-(Every vine, rose, and runaway stem across Verdance exhales at once and lies softly flat. The grey Bleed Veil lifts into warm golden sunlight! Across the terraces above, a whole city sighs in relief.)
+[She lays her bare palm onto the green stone.]
+[Every vine, rose, and runaway stem across Verdance exhales at once and lies softly flat. The grey Bleed Veil lifts into warm golden sunlight! Across the terraces above, a whole city sighs in relief.]
 [portrait: JUNO, crying] Oh... it's heavy. Like holding the entire hill.
 [name: Juno] He held this twenty-four years, and I never once asked if it hurt.
-(On her finger, Rowan's ring stays dull and silent — not yet ready to answer.)
+[On her finger, Rowan's ring stays dull and silent — not yet ready to answer.]
 Switch S125 CH10_JUNO_WARDEN = ON. V106 VERDANCE_BLOOM = 2. S165 = OFF. V131 = 8.
-(At the stairhead, Valen watches beside Tamsin and Rook, tightening his grey left glove.)
-[portrait: VALEN, neutral] Warden Hale. *(quietly, to you)* Every seat looks like that from inside.
+[At the stairhead, Valen watches beside Tamsin and Rook, tightening his grey left glove.]
+[portrait: VALEN, neutral] Warden Hale. [quietly, to you] Every seat looks like that from inside.
 [name: Valen] It spends whoever holds it a piece at a time, and gives back a city.
 [portrait: VALEN, sad] I wanted you to see what it costs. Now you've seen.
 ```
@@ -382,11 +383,11 @@ Switch S125 CH10_JUNO_WARDEN = ON. V106 VERDANCE_BLOOM = 2. S165 = OFF. V131 = 8
 *(Opens at `V131 >= 8`. Watering puzzle: every hedge left intact raises the arena's starting `:FLOWER_GARDEN` stage by 1, up to Stage 5!)*
 ```
 JUNO'S SIGN (290): "Gardens gossip. Water one bed and the neighbors hear. — J.H., Warden (weird!)"
-[name: Apprentice Bram] (Juno's cousin) She made me play the bee as kids. I'm still the bee.
+[name: Apprentice Bram] [Juno's cousin] She made me play the bee as kids. I'm still the bee.
 ```
 ### Map 293 — Warden Arena: **Warden Juno Hale (`J3`)** (`V131 == 8 → 9`)
 ```
-(Sunlight streams through glass arches onto blooming beds. Pollen dusts Juno's hair; Rowan's ring sits on her hand; her Tsareena stands proud at her shoulder.)
+[Sunlight streams through glass arches onto blooming beds. Pollen dusts Juno's hair; Rowan's ring sits on her hand; her Tsareena "Sweetpea" stands proud at her shoulder.]
 [if V345 >= 3]
   [portrait: JUNO, shocked] You left the garden tall for me? Kind or tactical — I won't ask!
 [portrait: JUNO, sad] I didn't want this seat. I wanted him in it.
@@ -397,8 +398,8 @@ JUNO'S SIGN (290): "Gardens gossip. Water one bed and the neighbors hear. — J.
 ```
 Script: setBattleRule("fieldStage", 1 + [$game_variables[345], 4].min)
 BATTLE: LEADER_JUNO "Warden Juno" (J3 — Single Battle — Cap 60 — LOCKED 6-MON TEAM)
-  Starter-Evo (57) · Whimsicott (58) · Lilligant (58) · Shiinotic (59) · Roserade (59) · Ace: Tsareena (60)
-  (Note: Juno catches Ralts "Veil" in Ch13 Lucent, evolving it into Mega Gardevoir for Ch20 J4!)
+  Whimsicott (58) · Florges "Everbloom" (58) · Lilligant (59) · Shiinotic (59) · Roserade (59) · Ace: Tsareena "Sweetpea" (60)
+  (Note: Grown from her Prologue Lv 5 Bounsweet — Juno never picks a Sanctuary starter, and catches Ralts "Veil" in Ch13 Lucent!)
 Field: :FLOWER_GARDEN (5 growth stages).
 Mid-Battle (2nd mon):
   [if choice(:mirefen_ledger) == :report_larch]
@@ -407,16 +408,16 @@ Mid-Battle (2nd mon):
     [portrait: JUNO, angry] He lied to me every summer — and he still saved me!
 Field Stage 4 Line:
   [portrait: JUNO, neutral] Look! It isn't drowning anymore. It's growing!
-Ace Line (sending out Tsareena):
-  [portrait: JUNO, happy] You were a seed in my coat pocket when we met! Show \PN how tall we grew!
+Ace Line (sending out Tsareena "Sweetpea"):
+  [portrait: JUNO, happy] You were a seed in my coat pocket when we met, Sweetpea! Show \PN how tall we grew!
 LoseText: "I'm crying. I told you I would."
 ```
 ```
-(WIN:)
+[WIN:]
 [portrait: JUNO, crying] I'm crying! I warned you!
 [portrait: JUNO, happy] Take it, \PN — the Bloom Seal is yours!
-(Received: BLOOM SEAL — Badge 9! Player Level Cap raised to 64!)
-(Received: TM53 Energy Ball!)
+[Received: BLOOM SEAL — Badge 9! Player Level Cap raised to 64!]
+[Received: TM53 Energy Ball!]
 SE: Your Badge Case chimes NINE radiant notes — and its seams stay softly lit like a pilot light!
 [portrait: JUNO, neutral] It's singing! Uncle Rowan once wrote me your case would sing in every gym.
 [portrait: JUNO, sad] I still don't know what he meant.
@@ -424,14 +425,14 @@ V131 = 9.
 ```
 *(Post-Gym 9 sidequests now open across Verdance & Elowen: `EL_GERALD`, `EL_ROOTWARD_WAKE`, `EL_EVER_BLOOM`, `CB_JUNO_3`, `PD_TREVENANT_GROVE`, `SQ_BRAMBLE_REFUGEES`!)*
 
-## Map 294 — **"Little Gardener"** & CHOICE `:ch10_succession_stance` (`V131 == 9 → 10`)
+## Map 294 — **"Little Gardener"**, CHOICE `:ch10_succession_stance` & **Valen's Quiet Verdance Dusk Walk** (`V131 == 9 → 10`)
 ```
-(Outside the gym, Queen Maelis, Thornguard knights, Meridian's Delegate, and the press crowd the steps.)
+[Outside the gym, Queen Maelis, Thornguard knights, Meridian's Delegate, and the press crowd the steps.]
 [name: Meridian Delegate] Warden Hale, our Lattice stabilization offer remains open—
 [portrait: JUNO, neutral] No, thank you. I've seen Mirefen, Lumen, and Briarwick.
 [portrait: JUNO, angry] Verdance didn't need a Lattice. It needed a Warden. It has one.
 [portrait: JUNO, neutral] And Majesty? Your Thornguard are standing on my tulips.
-[portrait: MAELIS, smug] *(dry laugh like a seed-pod)* Thornguard — Chesnaughts — off the tulips.
+[portrait: MAELIS, smug] [dry laugh like a seed-pod] Thornguard — Chesnaughts — off the tulips.
 [name: Maelis] Little gardener. Let's see how long you bloom.
 ```
 **CHOICE `:ch10_succession_stance`** *(Press Clerk corners you on the steps)*
@@ -446,7 +447,43 @@ V131 = 9.
 > Nobody. (nobody)
   Script: pf_choose(:ch10_succession_stance, :nobody)
   [name: Press Clerk] [emote: question] ...Nobody? Who keeps them then?!
-  (In the back row, an old woman in moth-silk smiles brightly — disguised Celestine — and vanishes!)
+  [In the back row, an old woman in moth-silk smiles brightly — disguised Celestine — and vanishes!]
+```
+
+### EV "NEW — Valen's Quiet Verdance Dusk Walk" (Map 294, Upper Rose Terrace · Golden Dusk · Alone With the Sovereign)
+```
+[The press carts rumble downhill. Evening light turns Verdance's tamed rose hedges deep gold. Near the stone fountain overlooking Elowen's hills stands SOVEREIGN VALEN CORRIGAN—completely alone, cloak off, his single grey-gloved left hand tucked quietly behind his back.]
+[portrait: VALEN, neutral] Walk with an old man for five minutes, \PN? My knees stiffen up after court hours.
+[He falls into a slow, unhurried pace beside you along the rose-border, pausing once to straighten a bent white climbing rose with his bare right hand.]
+[portrait: VALEN, happy] Thirty years ago I rode through this exact gate with three badges and a stubborn little Zygarde cell tucked inside my collar.
+[name: Valen] Maelis told me my boots looked muddy even back then. Some miracles never fade.
+[His quiet smile dims into bone-deep, genuine weariness as he looks west toward Crownhaven's pale wall on the horizon.]
+[portrait: VALEN, sad] You handled Juno's trial with more grace than half the Wardens I've known in three decades.
+[name: Valen] Do you know what the hardest part of wearing white robes is, child? Not the treaties. Not the crises.
+[name: Valen] It's watching the people you love realize you can't put the robe down even for supper.
+[portrait: VALEN, sad] My own daughter won't sit in the same room with me anymore. Hasn't since she was twenty-one.
+[name: Valen] I keep telling myself distance keeps her safer than warmth ever would—and every year I believe myself a little less.
+[He stops by the low stone balustrade, turning honest, fatherly eyes straight onto you.]
+[portrait: VALEN, neutral] Next month in Lucent, I have to preside over Rowan Ashby's Tribunal.
+[name: Valen] Half the Accord wants me to make an example so severe nobody dares touch a Plate again.
+[name: Valen] Half the lower wards want a martyr. Every adviser in Crownhaven is handing me a different hammer.
+[portrait: VALEN, sad] You walked through his garden. You watched him throw himself between that blast and his niece.
+[name: Valen] Tell an exhausted old man honestly, \PN—what does justice look like to someone who hasn't spent thirty years rationing it?
+> "Listen to why he broke before you judge how he broke."
+  pf_bond_add(:VALEN, +2)
+  [portrait: VALEN, sad] ...A fair hearing before a sentence. Simple enough to fit in one breath—and somehow the hardest thing in Crownhaven to buy.
+  [portrait: VALEN, happy] Thank you, \PN. I'm glad you came off that ferry.
+> "He broke the law—but Meridian lit the fuse. Don't punish only the man who tried to stop it."
+  pf_bond_add(:VALEN, +2)
+  [portrait: VALEN, neutral] ...Sharp eyes. You see the hand behind the curtain better than half my council.
+  [name: Valen] Hold onto that honesty when you reach Lucent. You're going to need it.
+> "I don't know if I can judge him—I just don't want Juno to lose everyone."
+  pf_bond_add(:VALEN, +1)
+  [portrait: VALEN, sad] ...Neither do I, child. Believe me—neither do I.
+[Valen rests his bare right hand lightly on your shoulder for one warm, fatherly heartbeat—just before drawing back.]
+[portrait: VALEN, neutral] Eat a proper supper before you take the Hart Road north. Isenmar's wind doesn't forgive thin coats.
+[name: Valen] We'll speak again in Lucent, \PN.
+MOVE: Valen walks slowly back toward the chapel coach, his silhouette looking suddenly older against the fading dusk.
 V131 = 10.
 ```
 

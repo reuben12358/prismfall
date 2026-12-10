@@ -1415,3 +1415,115 @@ events:
     move: fixed
     commands:
     - {script: 'pf_trial_talk(:TRIAL_PD_SABLEYE_WARD)'}
+- type: event
+  name: Corvin Dawn (Polaroid)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+  - commands:
+    - if: '((((($game_variables[@@CH16_STEP] == 8) && $game_switches[@@CH16_PURGE_BEGUN] && pf_interlude?(4) != true) && pfm_get(:c16_corvin_dawn).to_i == 1)) ? true
+        : false)'
+      then:
+      - selfswitch: [A, true]
+      else:
+      - {wait: 10}
+    trigger: parallel
+    move: fixed
+    through: true
+    cond:
+      var: [CH16_STEP, 8]
+  - commands:
+    - {script: pbBGMFade(0.5) rescue nil}
+    - move:
+        who: player
+        route:
+        - {opacity: 0}
+        - through_on
+        wait: true
+    - {script: '["Corvin Mott", "Juno Hale", "Recovering Sump-Worker", "Quest: Hot Soup on the Desk", "Quest: The Gem It Won''t Eat"].each { |n| e = pfm_event(n);
+        e.erase if e.is_a?(Game_Event) }'}
+    - {script: '$game_screen.weather(:Rain, 5, 0) rescue nil
+
+        pbBGSPlay("Rain", 65)'}
+    - {script: 'pfm_cast({ "Corvin (dawn)" => ["CORVIN", 12, 11, 2], "Wenlow Tin (dawn)" => ["pf_wenlow_tin", 12, 12, 2], "Chansey (dawn)" => ["Followers/CHANSEY",
+        11, 11, 6] })'}
+    - {script: 'pfm_tone(-28, -24, -10, 40, 40)'}
+    - {wait: 40}
+    - {script: 'pbSEPlay("GUI storage pick up", 65, 95) rescue nil'}
+    - {wait: 20}
+    - {script: 'pbSEPlay("GUI trainer card open", 60, 100) rescue nil'}
+    - {wait: 16}
+    - {script: 'pfm_flash(255, 225, 160, 12, 70)'}
+    - 'Inside the scorched bandage tin, tucked beneath three rolls of clean white gauze, lies a single slightly damp Polaroid: four laughing kids over bowls of marsh
+      noodles, Chansey waving a wooden spoon.'
+    - 'Scrawled in crooked pencil along the white margin: "For when the clinic gets too dark. — W."'
+    - {wait: 60}
+    - {script: 'pbSEPlay("GUI storage put down", 50, 85) rescue nil'}
+    - {wait: 30}
+    - move:
+        who: Corvin (dawn)
+        route: [turn_left, wait 14, turn_down, wait 20]
+        wait: true
+    - {script: '$game_screen.weather(:None, 0, 0) rescue nil
+
+        pbBGSFade(1.0) rescue nil
+
+        pfm_set(:c16_corvin_dawn, 2)'}
+    - {script: 'pfm_cast({ "Corvin (dawn)" => ["", 0, 0, 2], "Wenlow Tin (dawn)" => ["", 0, 0, 2], "Chansey (dawn)" => ["", 0, 0, 2] })'}
+    - var: [CH16_STEP, 9]
+    - {script: pfm_fade_out(40)}
+    - {wait: 44}
+    - move:
+        who: player
+        route:
+        - {opacity: 255}
+        - through_off
+        wait: true
+    - selfswitch: [B, true]
+    - if: (pf_choice(:ch16_magnus) == :expose)
+      then:
+      - transfer: {map: 400, x: 44, y: 34, dir: up}
+      else:
+      - transfer: {map: 400, x: 58, y: 63, dir: up}
+    trigger: autorun
+    move: fixed
+    cond: {self: A}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: B}
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH16_STEP, 9]
+  at: [14, 0]
+  story: ch16
+- type: event
+  name: Corvin (dawn)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [15, 0]
+  story: ch16
+- type: event
+  name: Wenlow Tin (dawn)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [16, 0]
+  story: ch16
+- type: event
+  name: Chansey (dawn)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  at: [17, 0]
+  story: ch16

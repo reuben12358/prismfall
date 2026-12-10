@@ -64,6 +64,8 @@ module PrismfallEBDX
     [:WATER_SURFACE, :UNDERWATER]     => [0, 48, 110],      # dive
     [:UNDERWATER, :WATER_SURFACE]     => [150, 210, 255],   # surface
     [:CRYSTAL_CAVERN, :DARK_CRYSTAL]  => :black,
+    [:STARLIGHT, :NEW_MOON]           => :black,
+    [:CHESS_BOARD, :GRAND_STAGE]      => :white,
     [:FACTORY, :SCRAPYARD]            => [255, 150, 40],    # explosion flash
     [:SILKWOOD, :WILDFIRE]            => [255, 120, 30],    # the forest catches
     [:FLOWER_GARDEN, :WILDFIRE]       => [255, 120, 30],
@@ -533,6 +535,37 @@ module PrismfallEBDX
           :speed => [2, 5], :zoom => [0.5, 1.0], :opacity => [170, 255], :layers => [:back, :mid], :blend => 1 },
         { :type => :rise, :count => 12, :shape => :glow, :size => 4, :colors => PRISM,
           :speed => [0.3, 0.7], :sway => 10, :zoom => [0.4, 0.8], :opacity => [150, 230], :layers => [:back, :mid, :front], :blend => 1 }
+      ]
+    },
+    :STARLIGHT => {
+      :fallback => :DARKNESS, :tone => [-14, -10, 18, 12], :transition => :black,
+      :fx => [
+        { :type => :twinkle, :count => 34, :bitmap => "star", :area => [0, 0, 384, 158],
+          :speed => [1, 3], :zoom => [0.45, 1.1], :opacity => [150, 255], :layers => [:back], :blend => 1 },
+        { :type => :streak, :count => 3, :shape => :rect, :w => 26, :h => 1,
+          :colors => [[220, 238, 255], [255, 238, 178]], :area => [0, 0, 384, 120],
+          :angle => 24, :speed => [7, 11], :zoom => [0.7, 1.1], :opacity => [120, 210], :layers => [:back], :blend => 1 }
+      ]
+    },
+    :CHESS_BOARD => {
+      :fallback => :CHAMPION, :tone => [4, 6, 12, 0], :transition => :white,
+      :fx => [
+        { :type => :fall, :count => 10, :shape => :dot, :size => 2,
+          :colors => [[245, 240, 224], [215, 225, 245]],
+          :speed => [0.25, 0.5], :sway => 8, :zoom => [0.4, 0.8], :opacity => [90, 165],
+          :layers => [:back, :mid], :blend => 1 }
+      ]
+    },
+    :DEEP_EARTH => {
+      :fallback => :DARKNESS, :tone => [-12, -16, -10, 18], :transition => :black,
+      :fx => [
+        { :type => :fall, :count => 26, :shape => :rect, :w => 1, :h => 4,
+          :colors => [[155, 138, 125], [190, 92, 72], [108, 148, 210]],
+          :speed => [2.2, 3.8], :sway => 0, :zoom => [0.6, 1.1], :opacity => [120, 210],
+          :layers => [:back, :mid, :front] },
+        { :type => :twinkle, :count => 10, :shape => :glow, :size => 4,
+          :colors => [[210, 75, 58], [88, 135, 225]], :area => [0, 150, 384, 158],
+          :speed => [1, 3], :zoom => [0.4, 0.85], :opacity => [110, 200], :layers => [:back], :blend => 1 }
       ]
     }
   }

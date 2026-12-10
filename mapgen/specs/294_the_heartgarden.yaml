@@ -1508,3 +1508,91 @@ events:
     move: fixed
     commands:
     - {script: 'pf_trial_talk(:TRIAL_EL_EVER_BLOOM)'}
+- type: event
+  name: Valen (Dusk Walk)
+  pages:
+  - commands: []
+    trigger: action
+    move: fixed
+    through: true
+  - commands:
+    - {script: 'pfm_tone(28, 12, -18, 0, 30)'}
+    - {wait: 18}
+    - move:
+        who: Valen (Dusk Walk)
+        route: [face_player]
+        wait: true
+    - '\pf[VALEN,neutral,,Valen (Dusk Walk)]Valen: Walk with an old man for five minutes, \PN? My knees stiffen up after court hours.'
+    - move:
+        who: Valen (Dusk Walk)
+        route: [turn_left, wait 16, face_player]
+        wait: true
+    - '\pf[VALEN,happy,,Valen (Dusk Walk)]Valen: Thirty years ago I rode through this exact gate with three badges and a stubborn little Zygarde cell tucked inside
+      my collar.'
+    - 'Valen: Maelis told me my boots looked muddy even back then. Some miracles never fade.'
+    - {wait: 20}
+    - move:
+        who: Valen (Dusk Walk)
+        route: [turn_left, wait 12, face_player]
+        wait: true
+    - '\pf[VALEN,sad,,Valen (Dusk Walk)]Valen: You handled Juno''s trial with more grace than half the Wardens I''ve known in three decades.'
+    - 'Valen: Do you know what the hardest part of wearing white robes is, child? Not the treaties. Not the crises.'
+    - 'Valen: It''s watching the people you love realize you can''t put the robe down even for supper.'
+    - '\pf[VALEN,sad,,Valen (Dusk Walk)]Valen: My own daughter won''t sit in the same room with me anymore. Hasn''t since she was twenty-one.'
+    - 'Valen: I keep telling myself distance keeps her safer than warmth ever would—and every year I believe myself a little less.'
+    - {wait: 22}
+    - '\pf[VALEN,neutral,,Valen (Dusk Walk)]Valen: Next month in Lucent, I have to preside over Rowan Ashby''s Tribunal.'
+    - 'Valen: Half the Accord wants me to make an example so severe nobody dares touch a Plate again.'
+    - 'Valen: Half the lower wards want a martyr. Every adviser in Crownhaven is handing me a different hammer.'
+    - '\pf[VALEN,sad,,Valen (Dusk Walk)]Valen: You walked through his garden. You watched him throw himself between that blast and his niece.'
+    - 'Valen: Tell an exhausted old man honestly, \PN—what does justice look like to someone who hasn''t spent thirty years rationing it?'
+    - choices: [Listen to why he broke before you judge how he broke., He broke the law—but Meridian lit the fuse. Don't punish only the man who tried to stop it.,
+        I don't know if I can judge him—I just don't want Juno to lose everyone.]
+      branches:
+      - - {script: 'pf_bond_add(:VALEN, 2)'}
+        - '\pf[VALEN,sad,,Valen (Dusk Walk)]Valen: ...A fair hearing before a sentence. Simple enough to fit in one breath—and somehow the hardest thing in Crownhaven
+          to buy.'
+        - '\pf[VALEN,happy,,Valen (Dusk Walk)]Valen: Thank you, \PN. I''m glad you came off that ferry.'
+      - - {script: 'pf_bond_add(:VALEN, 2)'}
+        - '\pf[VALEN,neutral,,Valen (Dusk Walk)]Valen: ...Sharp eyes. You see the hand behind the curtain better than half my council.'
+        - 'Valen: Hold onto that honesty when you reach Lucent. You''re going to need it.'
+      - - {script: 'pf_bond_add(:VALEN, 1)'}
+        - '\pf[VALEN,sad,,Valen (Dusk Walk)]Valen: ...Neither do I, child. Believe me—neither do I.'
+      cancel: 3
+    - {wait: 24}
+    - '\pf[VALEN,neutral,,Valen (Dusk Walk)]Valen: Eat a proper supper before you take the Hart Road north. Isenmar''s wind doesn''t forgive thin coats.'
+    - 'Valen: We''ll speak again in Lucent, \PN.'
+    - move:
+        who: Valen (Dusk Walk)
+        route:
+        - through_on
+        - {speed: 2}
+        - left
+        - left
+        - left
+        - up
+        - up
+        - {opacity: 0}
+        wait: true
+    - {script: 'pfm_tone(0, 0, 0, 0, 30)
+
+        pfm_set(:ch10_valen_dusk_walk, true)'}
+    - selfswitch: [A, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: VALEN, dir: down}
+    cond:
+      var: [CH10_STEP, 10]
+  - commands: []
+    trigger: action
+    move: fixed
+    cond: {self: A}
+    through: true
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH10_STEP, 11]
+    through: true
+  at: [21, 12]
+  story: ch10

@@ -2219,6 +2219,19 @@ events:
         \ Gallery: a radiant Glassfall Sliver catching the Prism Oculus light!\"))\n\
         \  pbReceiveItem(:STARPIECE)\n  $game_switches[630] = true\n  pbMessage(_INTL(\"\
         You carefully pocket the Arena Stands Glassfall Sliver.\"))\nend"
+- type: event
+  name: 'Quest: The 18-Plate Convergence'
+  at:
+  - 11
+  - 8
+  pages:
+  - graphic:
+      sprite: NPC 14
+      dir: down
+    trigger: action
+    move: fixed
+    commands:
+    - script: pf_trial_talk(:TRIAL_PG_ARCEUS)
 - name: 'Ruin Ch21: Throne of Zero Light (Gauntlet 7 & Endings)'
   pages:
   - trigger: action
@@ -2241,17 +2254,4 @@ events:
   at:
   - 12
   - 8
-- type: event
-  name: 'Quest: The 18-Plate Convergence'
-  at:
-  - 11
-  - 8
-  pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
-    trigger: action
-    move: fixed
-    commands:
-    - script: pf_trial_talk(:TRIAL_PG_ARCEUS)
 raw: data/raw/491.npy

@@ -25,106 +25,80 @@ tileset: 56
 events:
 - type: event
   name: Goat-path
-  at:
-  - 17
-  - 27
+  at: [17, 27]
   pages:
   - trigger: touch
     through: true
     commands:
-    - se: Door exit
-    - transfer:
-        map: 926
-        x: 30
-        y: 45
-        dir: down
+    - {se: Door exit}
+    - transfer: {map: 926, x: 30, y: 45, dir: down}
 - type: event
   name: Dr. Quent
-  at:
-  - 14
-  - 9
+  at: [14, 9]
   pages:
-  - graphic:
-      sprite: trainer_SCIENTIST
-      dir: down
+  - commands: ['\pf[QUENT,neutral,,Dr. Quent]Dr. Quent: Don''t touch the dials. Meridian''s lenses are calibrated straight down onto the basin.']
     trigger: action
     move: fixed
-    commands:
-    - 'Dr. Quent: Don''t touch the dials. They are still reading. Everything down
-      there is still reading.'
-    - 'Dr. Quent: A battle? To you. To the Engine it was a calibration. A very good
-      one. Pack the lenses, Tobin.'
+    graphic: {sprite: QUENT, dir: down}
+    story: ch19
+  - commands:
+    - '\pf[QUENT,happy,,Dr. Quent]Dr. Quent: Oh, magnificent! Peak dual-legend resonance right over eighteen seals — simply lovely!'
+    - 'Dr. Quent: A battle? To you. To the Engine it was a calibration. A very good one. Pack the lenses, Tobin — Crownhaven awaits!'
+    - selfswitch: [A, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: QUENT, dir: down}
+    cond:
+      var: [CH19_STEP, 9]
+    story: ch19
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH19_STEP, 9]
+      self: A
+    through: true
+    story: ch19
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH19_STEP, 12]
+    through: true
+    story: ch19
 - type: event
   name: Observer Tobin
-  at:
-  - 21
-  - 12
+  at: [21, 12]
   pages:
-  - graphic:
-      sprite: NPC 12
-      dir: left
+  - graphic: {sprite: NPC 12, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - 'Observer Tobin: Two Imprints at full draw and a Bleed dome at the meeting point.
-      I''ve never seen the needle do that.'
-    - 'Observer Tobin: Dr. Quent says we were never here. I''ve written that down
-      too.'
+    commands: ['Observer Tobin: Two Imprints at full draw and a Bleed dome at the meeting point. I''ve never seen the needle do that.', 'Observer Tobin: Dr. Quent
+        says we were never here. I''ve written that down too.']
 - type: event
   name: Telegraphist
-  at:
-  - 27
-  - 9
+  at: [27, 9]
   pages:
-  - graphic:
-      sprite: NPC 18
-      dir: down
+  - graphic: {sprite: NPC 18, dir: down}
     trigger: action
     move: fixed
-    commands:
-    - 'Telegraphist: Tap tap tap. Meridian Spire wants it in words of one syllable.
-      ''IT WORKED.'' That''s three.'
+    commands: ['Telegraphist: Tap tap tap. Meridian Spire wants it in words of one syllable. ''IT WORKED.'' That''s three.']
 - type: sign
   name: The rim
-  at:
-  - 17
-  - 3
+  at: [17, 3]
   post: false
-  text: 'From the north rim the whole battlefield is spread out below: the white trench-lines,
-    the red camp, the Steamline''s steam, and the glass where the beams met, still
-    smoking.'
+  text: 'From the north rim the whole battlefield is spread out below: the white trench-lines, the red camp, the Steamline''s steam, and the glass where the beams
+    met, still smoking.'
 - type: sign
   name: Dial-box
-  at:
-  - 9
-  - 13
+  at: [9, 13]
   post: false
   text: A brass dial-box. Its needle is pinned hard right, past a mark labelled 'THEORETICAL'.
 - type: item
-  at:
-  - 30
-  - 20
+  at: [30, 20]
   item: RARECANDY
 - type: item
-  at:
-  - 5
-  - 20
+  at: [5, 20]
   item: STARDUST
   hidden: true
   name: HiddenItem (mesa)
-- name: 'Ch19: Observers Mesa Telemetry'
-  pages:
-  - graphic:
-      sprite: QUENT
-      dir: down
-    trigger: action
-    move: fixed
-    commands:
-    - '\pf[QUENT,happy,,Dr. Quent]Quent: Astonishing resonance readings! Eighteen
-      badges harmonizing right under a dual-legend beam clash — Director Voss will
-      be thrilled!'
-    - Quent folds his brass telemetry tripods and hurries toward the Crownhaven skiff.
-  type: event
-  at:
-  - 18
-  - 13

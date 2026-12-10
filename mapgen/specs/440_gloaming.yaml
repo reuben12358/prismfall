@@ -29,1198 +29,807 @@ tileset: 55
 events:
 - type: door
   name: Great Tree Roots Door
-  at:
-  - 23
-  - 16
+  at: [23, 16]
   link: GLOAM_ROOTS
 - type: door
   name: Gloaming PC Door
-  at:
-  - 13
-  - 36
+  at: [13, 36]
   link: C440_PC
 - type: door
   name: Gloaming Mart Door
-  at:
-  - 27
-  - 35
+  at: [27, 35]
   link: C440_MART
 - type: warp
   name: Gloaming Gym Cloister Door
-  at:
-  - 61
-  - 14
-  to:
-    map: 450
-    x: 12
-    y: 19
-    dir: up
+  at: [61, 14]
+  to: {map: 450, x: 12, y: 19, dir: up}
   se: Door enter
 - type: event
   name: West Gate to Gloamwood Verge 38
-  at:
-  - 0
-  - 38
+  at: [0, 38]
   pages:
   - trigger: touch
     commands:
     - if: pbRgssExists?("Data/Map841.rxdata")
       then:
-      - script: "pbSEPlay(\"Exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 841\n  $game_temp.player_new_x = 70\n  $game_temp.player_new_y = 65\n\
-          \  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 841\n  $game_temp.player_new_x = 70\n  $game_temp.player_new_y = 65\n\
+          \  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - The woven-thorn trail west leads back into the Gloamwood Verge, where Meridian's
-        survey flags hang quiet in the dusk.
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - The woven-thorn trail west leads back into the Gloamwood Verge, where Meridian's survey flags hang quiet in the dusk.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Gate to Gloamwood Verge 39
-  at:
-  - 0
-  - 39
+  at: [0, 39]
   pages:
   - trigger: touch
     commands:
     - if: pbRgssExists?("Data/Map841.rxdata")
       then:
-      - script: "pbSEPlay(\"Exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 841\n  $game_temp.player_new_x = 70\n  $game_temp.player_new_y = 65\n\
-          \  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 841\n  $game_temp.player_new_x = 70\n  $game_temp.player_new_y = 65\n\
+          \  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - The woven-thorn trail west leads back into the Gloamwood Verge, where Meridian's
-        survey flags hang quiet in the dusk.
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - The woven-thorn trail west leads back into the Gloamwood Verge, where Meridian's survey flags hang quiet in the dusk.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: West Gate to Gloamwood Verge 40
-  at:
-  - 0
-  - 40
+  at: [0, 40]
   pages:
   - trigger: touch
     commands:
     - if: pbRgssExists?("Data/Map841.rxdata")
       then:
-      - script: "pbSEPlay(\"Exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 841\n  $game_temp.player_new_x = 70\n  $game_temp.player_new_y = 65\n\
-          \  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 841\n  $game_temp.player_new_x = 70\n  $game_temp.player_new_y = 65\n\
+          \  $game_temp.player_new_direction = 4\n  $scene.transfer_player\nend"}
       else:
-      - The woven-thorn trail west leads back into the Gloamwood Verge, where Meridian's
-        survey flags hang quiet in the dusk.
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - The woven-thorn trail west leads back into the Gloamwood Verge, where Meridian's survey flags hang quiet in the dusk.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Gate to Gloamwood 39
-  at:
-  - 39
-  - 67
+  at: [39, 67]
   pages:
   - trigger: touch
     commands:
     - if: pbRgssExists?("Data/Map860.rxdata")
       then:
-      - script: "pbSEPlay(\"Exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 860\n  $game_temp.player_new_x = 70\n  $game_temp.player_new_y = 3\n\
-          \  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 860\n  $game_temp.player_new_x = 70\n  $game_temp.player_new_y = 3\n\
+          \  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - The Truce Road south winds through the deep Gloamwood toward the Thornwar
-        Marches and Wyrmrest.
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - The Truce Road south winds through the deep Gloamwood toward the Thornwar Marches and Wyrmrest.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Gate to Gloamwood 40
-  at:
-  - 40
-  - 67
+  at: [40, 67]
   pages:
   - trigger: touch
     commands:
     - if: pbRgssExists?("Data/Map860.rxdata")
       then:
-      - script: "pbSEPlay(\"Exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 860\n  $game_temp.player_new_x = 70\n  $game_temp.player_new_y = 3\n\
-          \  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 860\n  $game_temp.player_new_x = 70\n  $game_temp.player_new_y = 3\n\
+          \  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - The Truce Road south winds through the deep Gloamwood toward the Thornwar
-        Marches and Wyrmrest.
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - The Truce Road south winds through the deep Gloamwood toward the Thornwar Marches and Wyrmrest.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Gate to Gloamwood 41
-  at:
-  - 41
-  - 67
+  at: [41, 67]
   pages:
   - trigger: touch
     commands:
     - if: pbRgssExists?("Data/Map860.rxdata")
       then:
-      - script: "pbSEPlay(\"Exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 860\n  $game_temp.player_new_x = 70\n  $game_temp.player_new_y = 3\n\
-          \  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 860\n  $game_temp.player_new_x = 70\n  $game_temp.player_new_y = 3\n\
+          \  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - The Truce Road south winds through the deep Gloamwood toward the Thornwar
-        Marches and Wyrmrest.
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - The Truce Road south winds through the deep Gloamwood toward the Thornwar Marches and Wyrmrest.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Gate to Gloamwood 42
-  at:
-  - 42
-  - 67
+  at: [42, 67]
   pages:
   - trigger: touch
     commands:
     - if: pbRgssExists?("Data/Map860.rxdata")
       then:
-      - script: "pbSEPlay(\"Exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 860\n  $game_temp.player_new_x = 70\n  $game_temp.player_new_y = 3\n\
-          \  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 860\n  $game_temp.player_new_x = 70\n  $game_temp.player_new_y = 3\n\
+          \  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - The Truce Road south winds through the deep Gloamwood toward the Thornwar
-        Marches and Wyrmrest.
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - The Truce Road south winds through the deep Gloamwood toward the Thornwar Marches and Wyrmrest.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: South Gate to Gloamwood 43
-  at:
-  - 43
-  - 67
+  at: [43, 67]
   pages:
   - trigger: touch
     commands:
     - if: pbRgssExists?("Data/Map860.rxdata")
       then:
-      - script: "pbSEPlay(\"Exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id\
-          \ = 860\n  $game_temp.player_new_x = 70\n  $game_temp.player_new_y = 3\n\
-          \  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"
+      - {script: "pbSEPlay(\"Exit\", 80, 100)\npbFadeOutIn do\n  $game_temp.player_new_map_id = 860\n  $game_temp.player_new_x = 70\n  $game_temp.player_new_y = 3\n\
+          \  $game_temp.player_new_direction = 2\n  $scene.transfer_player\nend"}
       else:
-      - The Truce Road south winds through the deep Gloamwood toward the Thornwar
-        Marches and Wyrmrest.
-      - script: pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)
+      - The Truce Road south winds through the deep Gloamwood toward the Thornwar Marches and Wyrmrest.
+      - {script: 'pbMoveRoute($game_player, [PBMoveRoute::BACKWARD], true)'}
 - type: event
   name: Gloaming Arrival Autorun
-  at:
-  - 2
-  - 39
+  at: [2, 39]
   pages:
   - trigger: touch
     commands: []
   - cond:
-      var:
-      - 139
-      - 3
+      var: [139, 3]
     trigger: autorun
     through: true
     commands:
-    - script: "$game_screen.start_flash(Color.new(255, 224, 150, 95), 20) rescue nil\n\
-        pbSEPlay(\"Anim/HealBell\", 55, 120) rescue nil\npbWait(0.45)\nif $game_switches[223]\n\
-        \  Pokemon.play_cry(:OGERPON, 0, 80, 108) rescue nil\n  pbWait(0.45)\nend\n\
-        pbMessage(_INTL(\"\\\\pf[CELESTINE,happy]Celestine: Welcome to Gloaming, little\
-        \ walker. Houses grown, not built — and dusk that has stayed forty years.\"\
-        ))\npbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine: Remember my one\
-        \ rule in the lantern-moth market: always ask what it costs BEFORE you say\
-        \ yes. Always. Even me.\"))\npbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine:\
-        \ When you are ready, climb the upper terrace to the Storybook Cloister —\
-        \ or pause on the dusk-chapel steps, where two travellers have been waiting\
-        \ for you.\"))\n$game_variables[139] = 4\n$game_self_switches[[440, @event_id,\
-        \ \"A\"]] = true\n$game_map.need_refresh = true"
+    - {script: "$game_screen.start_flash(Color.new(255, 224, 150, 95), 20) rescue nil\npbSEPlay(\"Anim/HealBell\", 55, 120) rescue nil\npbWait(0.45)\nif $game_switches[223]\n\
+        \  Pokemon.play_cry(:OGERPON, 0, 80, 108) rescue nil\n  pbWait(0.45)\nend\npbMessage(_INTL(\"\\\\pf[CELESTINE,happy]Celestine: Welcome to Gloaming, little\
+        \ walker. Houses grown, not built — and dusk that has stayed forty years.\"))\npbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine: Remember my one rule\
+        \ in the lantern-moth market: always ask what it costs BEFORE you say yes. Always. Even me.\"))\npbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine: When\
+        \ you are ready, climb the upper terrace to the Storybook Cloister — or pause on the dusk-chapel steps, where two travellers have been waiting for you.\"\
+        ))\n$game_variables[139] = 4\n$game_self_switches[[440, @event_id, \"A\"]] = true\n$game_map.need_refresh = true"}
   - cond:
-      var:
-      - 139
-      - 4
+      var: [139, 4]
     trigger: touch
     commands: []
-  - cond:
-      self: A
+  - cond: {self: A}
     trigger: touch
     commands: []
 - type: event
   name: Envoy Hallgerd (Isenmar)
-  at:
-  - 41
-  - 14
+  at: [41, 14]
   pages:
-  - graphic:
-      sprite: trainer_ISENMAR_SOLDIER_F
-      dir: down
+  - commands: ['Hallgerd: I came south from Rimeholt under a truce-cloak. Speak with your friends at the bakery booth first, then hear us on the chapel steps.']
     trigger: action
     move: fixed
-    commands:
-    - if: $game_variables[139] == 4
-      then:
-      - script: "hal = $game_map.events.values.find { |e| e.name.to_s.include?(\"\
-          Hallgerd\") } rescue nil\ntav = $game_map.events.values.find { |e| e.name.to_s.include?(\"\
-          Tavi\") } rescue nil\npbMoveRoute(hal, [PBMoveRoute::TURN_TOWARD_PLAYER])\
-          \ rescue nil if hal\npbMoveRoute(tav, [PBMoveRoute::TURN_TOWARD_PLAYER])\
-          \ rescue nil if tav\npbMessage(_INTL(\"Hallgerd (skald): Unimprinted. The\
-          \ Thane asks. The sea-beast sleeps in the Ice Vault under Lake Rime, where\
-          \ your Primal waking left it.\"))\npbMessage(_INTL(\"Hallgerd (skald): Calm\
-          \ it for us, so it follows our horns east to the front, and the war ends\
-          \ in a morning.\"))\npbMessage(_INTL(\"Tavi (Ember-Captain): The Dominar\
-          \ asks. The white dragon sleeps in the Wyrmscar. Speak the oath with Sigrun\
-          \ early and wake it, and it will burn the sea back off our dunes, and the\
-          \ war ends in a morning.\"))\npbWait(0.45)\npbMoveRoute(hal, [PBMoveRoute::TURN_RIGHT])\
-          \ rescue nil if hal\npbMessage(_INTL(\"Hallgerd: A legend on the sands calls\
-          \ its opposite. You know the old song.\"))\npbMoveRoute(tav, [PBMoveRoute::TURN_LEFT])\
-          \ rescue nil if tav\npbMessage(_INTL(\"Tavi: I know the old song. I asked\
-          \ anyway.\"))\nch = pbMessage(_INTL(\"How do you answer the two envoys?\"\
-          ), [\n  _INTL(\"Calm Kyogre (Isenmar's ask)\"),\n  _INTL(\"Wake Reshiram\
-          \ (Ashkaar's ask)\"),\n  _INTL(\"Neither.\")\n], 3)\nif ch == 0\n  pf_choose(:war_legend,\
-          \ :calm_kyogre) if defined?(pf_choose)\n  pbMessage(_INTL(\"Hallgerd: Then\
-          \ the sea comes east, gently. As gently as a sea can.\"))\n  pbMessage(_INTL(\"\
-          Tavi: And the white one will answer it. Remember I said that.\"))\nelsif\
-          \ ch == 1\n  pf_choose(:war_legend, :wake_reshiram) if defined?(pf_choose)\n\
-          \  pbMessage(_INTL(\"Tavi: Then the fire comes west.\"))\n  pbMessage(_INTL(\"\
-          Hallgerd: And the sea will answer it. You've chosen both, Unimprinted. You\
-          \ just said one name.\"))\nelse\n  pf_choose(:war_legend, :neither) if defined?(pf_choose)\n\
-          \  pbMoveRoute(hal, [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::WAIT,\
-          \ 10, PBMoveRoute::TURN_RIGHT]) rescue nil if hal\n  pbMoveRoute(tav, [PBMoveRoute::TURN_TOWARD_PLAYER,\
-          \ PBMoveRoute::WAIT, 10, PBMoveRoute::TURN_LEFT]) rescue nil if tav\n  pbWait(0.55)\n\
-          \  pbMessage(_INTL(\"Hallgerd: ...Then we fight it with what we have.\"\
-          ))\n  pbMessage(_INTL(\"Tavi: Which is each other. That's the most honest\
-          \ thing anyone's said on these steps in a week.\"))\nend\npbMoveRoute(hal,\
-          \ [PBMoveRoute::TURN_DOWN]) rescue nil if hal\npbMoveRoute(tav, [PBMoveRoute::TURN_DOWN])\
-          \ rescue nil if tav\n$game_variables[139] = 5\n$game_self_switches[[440,\
-          \ @event_id, \"A\"]] = true\n$game_map.need_refresh = true"
-      else:
-      - 'Hallgerd (skald): In Gloaming no skald can sweeten a verse. We carry your
-        answer back to the Thane.'
-  - cond:
-      var:
-      - 139
-      - 6
-    trigger: touch
-    commands: []
+    graphic: {sprite: trainer_ISENMAR_SOLDIER_F, dir: down}
+    story: ch18
+  - commands:
+    - {script: 'pfm_face("Envoy Hallgerd (Isenmar)", :player)
+
+        pfm_face("Envoy Tavi (Ashkaar)", :player)'}
+    - 'Hallgerd: Unimprinted. Thane Eirik sends word — and because this cursed wood won''t let me pretty it up, here it is plain:'
+    - 'Hallgerd: Isenmar is out of salt, out of coal, and out of winter. Kyogre sleeps restless in the Ice Vault beneath Lake Rime.'
+    - 'Hallgerd: Calm the sea-titan to answer our horns east across Ossaria, and this war ends in one cold morning.'
+    - 'Tavi: Dominar Hrothgar sends me for the mirror of that plea — and I can''t dress it in poetry here either.'
+    - 'Tavi: Our riders are bleeding out on wet sand. Reshiram waits inside Wyrmscar Rift.'
+    - 'Tavi: Speak the oath early to wake its white fire, and boil the northern sea off our border before another squadron drowns.'
+    - 'Hallgerd: You know the old coastal rhyme, Ashkaar. Wake one titan on the dunes, and its opposite answers from the horizon.'
+    - 'Tavi: I know the rhyme by heart, skald. And my cousin died on the Rimed Sands Tuesday. I asked anyway.'
+    - choices: [Calm Kyogre for Isenmar., Wake Reshiram for Ashkaar., Neither.]
+      branches:
+      - - {script: 'pf_choose(:war_legend, :calm_kyogre)'}
+        - 'Hallgerd: ...Then the sea rides east — as gently as an angry ocean can be steered.'
+        - 'Tavi: And the white dragon will answer from the crags. Remember I told you without lying.'
+      - - {script: 'pf_choose(:war_legend, :wake_reshiram)'}
+        - 'Tavi: Then white fire flies west by dawn.'
+        - 'Hallgerd: And the deep tide rises to meet it. You called both when you named one.'
+      - - {script: 'pf_choose(:war_legend, :neither)'}
+        - '\pf[PLAYER,neutral]\PN: I''m not turning two living legends loose on soldiers who just want to go home.'
+        - 'Hallgerd: ...Then we settle it on the sand with our own teams and our own blood.'
+        - 'Tavi: Most honest thing anybody has said on these steps all week. Walk safe, kid.'
+      cancel: 3
+    - {script: '$game_variables[139] = 5 if $game_variables[139].to_i < 5
+
+        $game_map.need_refresh = true'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_ISENMAR_SOLDIER_F, dir: down}
+    cond:
+      var: [CH18_STEP, 4]
+    story: ch18
+  - commands: ['Hallgerd: Our words are spoken under Gloaming''s canopy. Earn Celestine''s Oath Seal — we ride back for Ossaria at dawn.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_ISENMAR_SOLDIER_F, dir: down}
+    cond:
+      var: [CH18_STEP, 5]
+    story: ch18
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH18_STEP, 6]
+    through: true
+    story: ch18
 - type: event
   name: Envoy Tavi (Ashkaar)
-  at:
-  - 47
-  - 14
+  at: [47, 14]
   pages:
-  - graphic:
-      sprite: trainer_ASHKAAR_SOLDIER_F
-      dir: down
+  - commands: ['Tavi: Ashkaar waits for honest ears. Catch your breath in town, then step up here when you''re ready to hear both crowns.']
     trigger: action
     move: fixed
-    commands:
-    - if: $game_variables[139] == 4
-      then:
-      - script: "hal = $game_map.events.values.find { |e| e.name.to_s.include?(\"\
-          Hallgerd\") } rescue nil\ntav = $game_map.events.values.find { |e| e.name.to_s.include?(\"\
-          Tavi\") } rescue nil\npbMoveRoute(hal, [PBMoveRoute::TURN_TOWARD_PLAYER])\
-          \ rescue nil if hal\npbMoveRoute(tav, [PBMoveRoute::TURN_TOWARD_PLAYER])\
-          \ rescue nil if tav\npbMessage(_INTL(\"Hallgerd (skald): Unimprinted. The\
-          \ Thane asks. The sea-beast sleeps in the Ice Vault under Lake Rime, where\
-          \ your Primal waking left it.\"))\npbMessage(_INTL(\"Hallgerd (skald): Calm\
-          \ it for us, so it follows our horns east to the front, and the war ends\
-          \ in a morning.\"))\npbMessage(_INTL(\"Tavi (Ember-Captain): The Dominar\
-          \ asks. The white dragon sleeps in the Wyrmscar. Speak the oath with Sigrun\
-          \ early and wake it, and it will burn the sea back off our dunes, and the\
-          \ war ends in a morning.\"))\npbWait(0.45)\npbMoveRoute(hal, [PBMoveRoute::TURN_RIGHT])\
-          \ rescue nil if hal\npbMessage(_INTL(\"Hallgerd: A legend on the sands calls\
-          \ its opposite. You know the old song.\"))\npbMoveRoute(tav, [PBMoveRoute::TURN_LEFT])\
-          \ rescue nil if tav\npbMessage(_INTL(\"Tavi: I know the old song. I asked\
-          \ anyway.\"))\nch = pbMessage(_INTL(\"How do you answer the two envoys?\"\
-          ), [\n  _INTL(\"Calm Kyogre (Isenmar's ask)\"),\n  _INTL(\"Wake Reshiram\
-          \ (Ashkaar's ask)\"),\n  _INTL(\"Neither.\")\n], 3)\nif ch == 0\n  pf_choose(:war_legend,\
-          \ :calm_kyogre) if defined?(pf_choose)\n  pbMessage(_INTL(\"Hallgerd: Then\
-          \ the sea comes east, gently. As gently as a sea can.\"))\n  pbMessage(_INTL(\"\
-          Tavi: And the white one will answer it. Remember I said that.\"))\nelsif\
-          \ ch == 1\n  pf_choose(:war_legend, :wake_reshiram) if defined?(pf_choose)\n\
-          \  pbMessage(_INTL(\"Tavi: Then the fire comes west.\"))\n  pbMessage(_INTL(\"\
-          Hallgerd: And the sea will answer it. You've chosen both, Unimprinted. You\
-          \ just said one name.\"))\nelse\n  pf_choose(:war_legend, :neither) if defined?(pf_choose)\n\
-          \  pbMoveRoute(hal, [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::WAIT,\
-          \ 10, PBMoveRoute::TURN_RIGHT]) rescue nil if hal\n  pbMoveRoute(tav, [PBMoveRoute::TURN_TOWARD_PLAYER,\
-          \ PBMoveRoute::WAIT, 10, PBMoveRoute::TURN_LEFT]) rescue nil if tav\n  pbWait(0.55)\n\
-          \  pbMessage(_INTL(\"Hallgerd: ...Then we fight it with what we have.\"\
-          ))\n  pbMessage(_INTL(\"Tavi: Which is each other. That's the most honest\
-          \ thing anyone's said on these steps in a week.\"))\nend\npbMoveRoute(hal,\
-          \ [PBMoveRoute::TURN_DOWN]) rescue nil if hal\npbMoveRoute(tav, [PBMoveRoute::TURN_DOWN])\
-          \ rescue nil if tav\n$game_variables[139] = 5\n$game_self_switches[[440,\
-          \ @event_id, \"A\"]] = true\n$game_map.need_refresh = true"
-      else:
-      - 'Tavi (Ember-Captain): I walked across Velmora to hear an honest answer. You
-        gave me one. Fair wind, Unimprinted.'
-  - cond:
-      var:
-      - 139
-      - 6
-    trigger: touch
-    commands: []
+    graphic: {sprite: trainer_ASHKAAR_SOLDIER_F, dir: down}
+    story: ch18
+  - commands:
+    - {script: 'pfm_face("Envoy Hallgerd (Isenmar)", :player)
+
+        pfm_face("Envoy Tavi (Ashkaar)", :player)'}
+    - 'Hallgerd: Unimprinted. Thane Eirik sends word — and because this cursed wood won''t let me pretty it up, here it is plain:'
+    - 'Hallgerd: Isenmar is out of salt, out of coal, and out of winter. Kyogre sleeps restless in the Ice Vault beneath Lake Rime.'
+    - 'Hallgerd: Calm the sea-titan to answer our horns east across Ossaria, and this war ends in one cold morning.'
+    - 'Tavi: Dominar Hrothgar sends me for the mirror of that plea — and I can''t dress it in poetry here either.'
+    - 'Tavi: Our riders are bleeding out on wet sand. Reshiram waits inside Wyrmscar Rift.'
+    - 'Tavi: Speak the oath early to wake its white fire, and boil the northern sea off our border before another squadron drowns.'
+    - 'Hallgerd: You know the old coastal rhyme, Ashkaar. Wake one titan on the dunes, and its opposite answers from the horizon.'
+    - 'Tavi: I know the rhyme by heart, skald. And my cousin died on the Rimed Sands Tuesday. I asked anyway.'
+    - choices: [Calm Kyogre for Isenmar., Wake Reshiram for Ashkaar., Neither.]
+      branches:
+      - - {script: 'pf_choose(:war_legend, :calm_kyogre)'}
+        - 'Hallgerd: ...Then the sea rides east — as gently as an angry ocean can be steered.'
+        - 'Tavi: And the white dragon will answer from the crags. Remember I told you without lying.'
+      - - {script: 'pf_choose(:war_legend, :wake_reshiram)'}
+        - 'Tavi: Then white fire flies west by dawn.'
+        - 'Hallgerd: And the deep tide rises to meet it. You called both when you named one.'
+      - - {script: 'pf_choose(:war_legend, :neither)'}
+        - '\pf[PLAYER,neutral]\PN: I''m not turning two living legends loose on soldiers who just want to go home.'
+        - 'Hallgerd: ...Then we settle it on the sand with our own teams and our own blood.'
+        - 'Tavi: Most honest thing anybody has said on these steps all week. Walk safe, kid.'
+      cancel: 3
+    - {script: '$game_variables[139] = 5 if $game_variables[139].to_i < 5
+
+        $game_map.need_refresh = true'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_ASHKAAR_SOLDIER_F, dir: down}
+    cond:
+      var: [CH18_STEP, 4]
+    story: ch18
+  - commands: ['Tavi: No more bargaining under twilight trees. Win your seventeenth seal; Wyrmrest waits south through the marches.']
+    trigger: action
+    move: fixed
+    graphic: {sprite: trainer_ASHKAAR_SOLDIER_F, dir: down}
+    cond:
+      var: [CH18_STEP, 5]
+    story: ch18
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH18_STEP, 6]
+    through: true
+    story: ch18
 - type: event
   name: Envoy Chapel Step Trigger 43
-  at:
-  - 43
-  - 16
+  at: [43, 16]
   pages:
   - trigger: touch
     commands: []
   - cond:
-      var:
-      - 139
-      - 4
+      var: [139, 4]
     trigger: touch
     through: true
     commands:
-    - script: "hal = $game_map.events.values.find { |e| e.name.to_s.include?(\"Hallgerd\"\
-        ) } rescue nil\ntav = $game_map.events.values.find { |e| e.name.to_s.include?(\"\
-        Tavi\") } rescue nil\npbMoveRoute(hal, [PBMoveRoute::TURN_TOWARD_PLAYER])\
-        \ rescue nil if hal\npbMoveRoute(tav, [PBMoveRoute::TURN_TOWARD_PLAYER]) rescue\
-        \ nil if tav\npbMessage(_INTL(\"Hallgerd (skald): Unimprinted. The Thane asks.\
-        \ The sea-beast sleeps in the Ice Vault under Lake Rime, where your Primal\
-        \ waking left it.\"))\npbMessage(_INTL(\"Hallgerd (skald): Calm it for us,\
-        \ so it follows our horns east to the front, and the war ends in a morning.\"\
-        ))\npbMessage(_INTL(\"Tavi (Ember-Captain): The Dominar asks. The white dragon\
-        \ sleeps in the Wyrmscar. Speak the oath with Sigrun early and wake it, and\
-        \ it will burn the sea back off our dunes, and the war ends in a morning.\"\
-        ))\npbWait(0.45)\npbMoveRoute(hal, [PBMoveRoute::TURN_RIGHT]) rescue nil if\
-        \ hal\npbMessage(_INTL(\"Hallgerd: A legend on the sands calls its opposite.\
-        \ You know the old song.\"))\npbMoveRoute(tav, [PBMoveRoute::TURN_LEFT]) rescue\
-        \ nil if tav\npbMessage(_INTL(\"Tavi: I know the old song. I asked anyway.\"\
-        ))\nch = pbMessage(_INTL(\"How do you answer the two envoys?\"), [\n  _INTL(\"\
-        Calm Kyogre (Isenmar's ask)\"),\n  _INTL(\"Wake Reshiram (Ashkaar's ask)\"\
-        ),\n  _INTL(\"Neither.\")\n], 3)\nif ch == 0\n  pf_choose(:war_legend, :calm_kyogre)\
-        \ if defined?(pf_choose)\n  pbMessage(_INTL(\"Hallgerd: Then the sea comes\
-        \ east, gently. As gently as a sea can.\"))\n  pbMessage(_INTL(\"Tavi: And\
-        \ the white one will answer it. Remember I said that.\"))\nelsif ch == 1\n\
-        \  pf_choose(:war_legend, :wake_reshiram) if defined?(pf_choose)\n  pbMessage(_INTL(\"\
-        Tavi: Then the fire comes west.\"))\n  pbMessage(_INTL(\"Hallgerd: And the\
-        \ sea will answer it. You've chosen both, Unimprinted. You just said one name.\"\
-        ))\nelse\n  pf_choose(:war_legend, :neither) if defined?(pf_choose)\n  pbMoveRoute(hal,\
-        \ [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::WAIT, 10, PBMoveRoute::TURN_RIGHT])\
-        \ rescue nil if hal\n  pbMoveRoute(tav, [PBMoveRoute::TURN_TOWARD_PLAYER,\
-        \ PBMoveRoute::WAIT, 10, PBMoveRoute::TURN_LEFT]) rescue nil if tav\n  pbWait(0.55)\n\
-        \  pbMessage(_INTL(\"Hallgerd: ...Then we fight it with what we have.\"))\n\
-        \  pbMessage(_INTL(\"Tavi: Which is each other. That's the most honest thing\
-        \ anyone's said on these steps in a week.\"))\nend\npbMoveRoute(hal, [PBMoveRoute::TURN_DOWN])\
-        \ rescue nil if hal\npbMoveRoute(tav, [PBMoveRoute::TURN_DOWN]) rescue nil\
-        \ if tav\n$game_variables[139] = 5\n$game_self_switches[[440, @event_id, \"\
-        A\"]] = true\n$game_map.need_refresh = true"
+    - {script: "hal = $game_map.events.values.find { |e| e.name.to_s.include?(\"Hallgerd\") } rescue nil\ntav = $game_map.events.values.find { |e| e.name.to_s.include?(\"\
+        Tavi\") } rescue nil\npbMoveRoute(hal, [PBMoveRoute::TURN_TOWARD_PLAYER]) rescue nil if hal\npbMoveRoute(tav, [PBMoveRoute::TURN_TOWARD_PLAYER]) rescue nil\
+        \ if tav\npbMessage(_INTL(\"Hallgerd (skald): Unimprinted. The Thane asks. The sea-beast sleeps in the Ice Vault under Lake Rime, where your Primal waking\
+        \ left it.\"))\npbMessage(_INTL(\"Hallgerd (skald): Calm it for us, so it follows our horns east to the front, and the war ends in a morning.\"))\npbMessage(_INTL(\"\
+        Tavi (Ember-Captain): The Dominar asks. The white dragon sleeps in the Wyrmscar. Speak the oath with Sigrun early and wake it, and it will burn the sea back\
+        \ off our dunes, and the war ends in a morning.\"))\npbWait(0.45)\npbMoveRoute(hal, [PBMoveRoute::TURN_RIGHT]) rescue nil if hal\npbMessage(_INTL(\"Hallgerd:\
+        \ A legend on the sands calls its opposite. You know the old song.\"))\npbMoveRoute(tav, [PBMoveRoute::TURN_LEFT]) rescue nil if tav\npbMessage(_INTL(\"Tavi:\
+        \ I know the old song. I asked anyway.\"))\nch = pbMessage(_INTL(\"How do you answer the two envoys?\"), [\n  _INTL(\"Calm Kyogre (Isenmar's ask)\"),\n  _INTL(\"\
+        Wake Reshiram (Ashkaar's ask)\"),\n  _INTL(\"Neither.\")\n], 3)\nif ch == 0\n  pf_choose(:war_legend, :calm_kyogre) if defined?(pf_choose)\n  pbMessage(_INTL(\"\
+        Hallgerd: Then the sea comes east, gently. As gently as a sea can.\"))\n  pbMessage(_INTL(\"Tavi: And the white one will answer it. Remember I said that.\"\
+        ))\nelsif ch == 1\n  pf_choose(:war_legend, :wake_reshiram) if defined?(pf_choose)\n  pbMessage(_INTL(\"Tavi: Then the fire comes west.\"))\n  pbMessage(_INTL(\"\
+        Hallgerd: And the sea will answer it. You've chosen both, Unimprinted. You just said one name.\"))\nelse\n  pf_choose(:war_legend, :neither) if defined?(pf_choose)\n\
+        \  pbMoveRoute(hal, [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::WAIT, 10, PBMoveRoute::TURN_RIGHT]) rescue nil if hal\n  pbMoveRoute(tav, [PBMoveRoute::TURN_TOWARD_PLAYER,\
+        \ PBMoveRoute::WAIT, 10, PBMoveRoute::TURN_LEFT]) rescue nil if tav\n  pbWait(0.55)\n  pbMessage(_INTL(\"Hallgerd: ...Then we fight it with what we have.\"\
+        ))\n  pbMessage(_INTL(\"Tavi: Which is each other. That's the most honest thing anyone's said on these steps in a week.\"))\nend\npbMoveRoute(hal, [PBMoveRoute::TURN_DOWN])\
+        \ rescue nil if hal\npbMoveRoute(tav, [PBMoveRoute::TURN_DOWN]) rescue nil if tav\n$game_variables[139] = 5\n$game_self_switches[[440, @event_id, \"A\"]]\
+        \ = true\n$game_map.need_refresh = true"}
   - cond:
-      var:
-      - 139
-      - 5
+      var: [139, 5]
     trigger: touch
     commands: []
 - type: event
   name: Envoy Chapel Step Trigger 44
-  at:
-  - 44
-  - 16
+  at: [44, 16]
   pages:
   - trigger: touch
     commands: []
   - cond:
-      var:
-      - 139
-      - 4
+      var: [139, 4]
     trigger: touch
     through: true
     commands:
-    - script: "hal = $game_map.events.values.find { |e| e.name.to_s.include?(\"Hallgerd\"\
-        ) } rescue nil\ntav = $game_map.events.values.find { |e| e.name.to_s.include?(\"\
-        Tavi\") } rescue nil\npbMoveRoute(hal, [PBMoveRoute::TURN_TOWARD_PLAYER])\
-        \ rescue nil if hal\npbMoveRoute(tav, [PBMoveRoute::TURN_TOWARD_PLAYER]) rescue\
-        \ nil if tav\npbMessage(_INTL(\"Hallgerd (skald): Unimprinted. The Thane asks.\
-        \ The sea-beast sleeps in the Ice Vault under Lake Rime, where your Primal\
-        \ waking left it.\"))\npbMessage(_INTL(\"Hallgerd (skald): Calm it for us,\
-        \ so it follows our horns east to the front, and the war ends in a morning.\"\
-        ))\npbMessage(_INTL(\"Tavi (Ember-Captain): The Dominar asks. The white dragon\
-        \ sleeps in the Wyrmscar. Speak the oath with Sigrun early and wake it, and\
-        \ it will burn the sea back off our dunes, and the war ends in a morning.\"\
-        ))\npbWait(0.45)\npbMoveRoute(hal, [PBMoveRoute::TURN_RIGHT]) rescue nil if\
-        \ hal\npbMessage(_INTL(\"Hallgerd: A legend on the sands calls its opposite.\
-        \ You know the old song.\"))\npbMoveRoute(tav, [PBMoveRoute::TURN_LEFT]) rescue\
-        \ nil if tav\npbMessage(_INTL(\"Tavi: I know the old song. I asked anyway.\"\
-        ))\nch = pbMessage(_INTL(\"How do you answer the two envoys?\"), [\n  _INTL(\"\
-        Calm Kyogre (Isenmar's ask)\"),\n  _INTL(\"Wake Reshiram (Ashkaar's ask)\"\
-        ),\n  _INTL(\"Neither.\")\n], 3)\nif ch == 0\n  pf_choose(:war_legend, :calm_kyogre)\
-        \ if defined?(pf_choose)\n  pbMessage(_INTL(\"Hallgerd: Then the sea comes\
-        \ east, gently. As gently as a sea can.\"))\n  pbMessage(_INTL(\"Tavi: And\
-        \ the white one will answer it. Remember I said that.\"))\nelsif ch == 1\n\
-        \  pf_choose(:war_legend, :wake_reshiram) if defined?(pf_choose)\n  pbMessage(_INTL(\"\
-        Tavi: Then the fire comes west.\"))\n  pbMessage(_INTL(\"Hallgerd: And the\
-        \ sea will answer it. You've chosen both, Unimprinted. You just said one name.\"\
-        ))\nelse\n  pf_choose(:war_legend, :neither) if defined?(pf_choose)\n  pbMoveRoute(hal,\
-        \ [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::WAIT, 10, PBMoveRoute::TURN_RIGHT])\
-        \ rescue nil if hal\n  pbMoveRoute(tav, [PBMoveRoute::TURN_TOWARD_PLAYER,\
-        \ PBMoveRoute::WAIT, 10, PBMoveRoute::TURN_LEFT]) rescue nil if tav\n  pbWait(0.55)\n\
-        \  pbMessage(_INTL(\"Hallgerd: ...Then we fight it with what we have.\"))\n\
-        \  pbMessage(_INTL(\"Tavi: Which is each other. That's the most honest thing\
-        \ anyone's said on these steps in a week.\"))\nend\npbMoveRoute(hal, [PBMoveRoute::TURN_DOWN])\
-        \ rescue nil if hal\npbMoveRoute(tav, [PBMoveRoute::TURN_DOWN]) rescue nil\
-        \ if tav\n$game_variables[139] = 5\n$game_self_switches[[440, @event_id, \"\
-        A\"]] = true\n$game_map.need_refresh = true"
+    - {script: "hal = $game_map.events.values.find { |e| e.name.to_s.include?(\"Hallgerd\") } rescue nil\ntav = $game_map.events.values.find { |e| e.name.to_s.include?(\"\
+        Tavi\") } rescue nil\npbMoveRoute(hal, [PBMoveRoute::TURN_TOWARD_PLAYER]) rescue nil if hal\npbMoveRoute(tav, [PBMoveRoute::TURN_TOWARD_PLAYER]) rescue nil\
+        \ if tav\npbMessage(_INTL(\"Hallgerd (skald): Unimprinted. The Thane asks. The sea-beast sleeps in the Ice Vault under Lake Rime, where your Primal waking\
+        \ left it.\"))\npbMessage(_INTL(\"Hallgerd (skald): Calm it for us, so it follows our horns east to the front, and the war ends in a morning.\"))\npbMessage(_INTL(\"\
+        Tavi (Ember-Captain): The Dominar asks. The white dragon sleeps in the Wyrmscar. Speak the oath with Sigrun early and wake it, and it will burn the sea back\
+        \ off our dunes, and the war ends in a morning.\"))\npbWait(0.45)\npbMoveRoute(hal, [PBMoveRoute::TURN_RIGHT]) rescue nil if hal\npbMessage(_INTL(\"Hallgerd:\
+        \ A legend on the sands calls its opposite. You know the old song.\"))\npbMoveRoute(tav, [PBMoveRoute::TURN_LEFT]) rescue nil if tav\npbMessage(_INTL(\"Tavi:\
+        \ I know the old song. I asked anyway.\"))\nch = pbMessage(_INTL(\"How do you answer the two envoys?\"), [\n  _INTL(\"Calm Kyogre (Isenmar's ask)\"),\n  _INTL(\"\
+        Wake Reshiram (Ashkaar's ask)\"),\n  _INTL(\"Neither.\")\n], 3)\nif ch == 0\n  pf_choose(:war_legend, :calm_kyogre) if defined?(pf_choose)\n  pbMessage(_INTL(\"\
+        Hallgerd: Then the sea comes east, gently. As gently as a sea can.\"))\n  pbMessage(_INTL(\"Tavi: And the white one will answer it. Remember I said that.\"\
+        ))\nelsif ch == 1\n  pf_choose(:war_legend, :wake_reshiram) if defined?(pf_choose)\n  pbMessage(_INTL(\"Tavi: Then the fire comes west.\"))\n  pbMessage(_INTL(\"\
+        Hallgerd: And the sea will answer it. You've chosen both, Unimprinted. You just said one name.\"))\nelse\n  pf_choose(:war_legend, :neither) if defined?(pf_choose)\n\
+        \  pbMoveRoute(hal, [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::WAIT, 10, PBMoveRoute::TURN_RIGHT]) rescue nil if hal\n  pbMoveRoute(tav, [PBMoveRoute::TURN_TOWARD_PLAYER,\
+        \ PBMoveRoute::WAIT, 10, PBMoveRoute::TURN_LEFT]) rescue nil if tav\n  pbWait(0.55)\n  pbMessage(_INTL(\"Hallgerd: ...Then we fight it with what we have.\"\
+        ))\n  pbMessage(_INTL(\"Tavi: Which is each other. That's the most honest thing anyone's said on these steps in a week.\"))\nend\npbMoveRoute(hal, [PBMoveRoute::TURN_DOWN])\
+        \ rescue nil if hal\npbMoveRoute(tav, [PBMoveRoute::TURN_DOWN]) rescue nil if tav\n$game_variables[139] = 5\n$game_self_switches[[440, @event_id, \"A\"]]\
+        \ = true\n$game_map.need_refresh = true"}
   - cond:
-      var:
-      - 139
-      - 5
+      var: [139, 5]
     trigger: touch
     commands: []
 - type: event
   name: Envoy Chapel Step Trigger 45
-  at:
-  - 45
-  - 16
+  at: [45, 16]
   pages:
   - trigger: touch
     commands: []
   - cond:
-      var:
-      - 139
-      - 4
+      var: [139, 4]
     trigger: touch
     through: true
     commands:
-    - script: "hal = $game_map.events.values.find { |e| e.name.to_s.include?(\"Hallgerd\"\
-        ) } rescue nil\ntav = $game_map.events.values.find { |e| e.name.to_s.include?(\"\
-        Tavi\") } rescue nil\npbMoveRoute(hal, [PBMoveRoute::TURN_TOWARD_PLAYER])\
-        \ rescue nil if hal\npbMoveRoute(tav, [PBMoveRoute::TURN_TOWARD_PLAYER]) rescue\
-        \ nil if tav\npbMessage(_INTL(\"Hallgerd (skald): Unimprinted. The Thane asks.\
-        \ The sea-beast sleeps in the Ice Vault under Lake Rime, where your Primal\
-        \ waking left it.\"))\npbMessage(_INTL(\"Hallgerd (skald): Calm it for us,\
-        \ so it follows our horns east to the front, and the war ends in a morning.\"\
-        ))\npbMessage(_INTL(\"Tavi (Ember-Captain): The Dominar asks. The white dragon\
-        \ sleeps in the Wyrmscar. Speak the oath with Sigrun early and wake it, and\
-        \ it will burn the sea back off our dunes, and the war ends in a morning.\"\
-        ))\npbWait(0.45)\npbMoveRoute(hal, [PBMoveRoute::TURN_RIGHT]) rescue nil if\
-        \ hal\npbMessage(_INTL(\"Hallgerd: A legend on the sands calls its opposite.\
-        \ You know the old song.\"))\npbMoveRoute(tav, [PBMoveRoute::TURN_LEFT]) rescue\
-        \ nil if tav\npbMessage(_INTL(\"Tavi: I know the old song. I asked anyway.\"\
-        ))\nch = pbMessage(_INTL(\"How do you answer the two envoys?\"), [\n  _INTL(\"\
-        Calm Kyogre (Isenmar's ask)\"),\n  _INTL(\"Wake Reshiram (Ashkaar's ask)\"\
-        ),\n  _INTL(\"Neither.\")\n], 3)\nif ch == 0\n  pf_choose(:war_legend, :calm_kyogre)\
-        \ if defined?(pf_choose)\n  pbMessage(_INTL(\"Hallgerd: Then the sea comes\
-        \ east, gently. As gently as a sea can.\"))\n  pbMessage(_INTL(\"Tavi: And\
-        \ the white one will answer it. Remember I said that.\"))\nelsif ch == 1\n\
-        \  pf_choose(:war_legend, :wake_reshiram) if defined?(pf_choose)\n  pbMessage(_INTL(\"\
-        Tavi: Then the fire comes west.\"))\n  pbMessage(_INTL(\"Hallgerd: And the\
-        \ sea will answer it. You've chosen both, Unimprinted. You just said one name.\"\
-        ))\nelse\n  pf_choose(:war_legend, :neither) if defined?(pf_choose)\n  pbMoveRoute(hal,\
-        \ [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::WAIT, 10, PBMoveRoute::TURN_RIGHT])\
-        \ rescue nil if hal\n  pbMoveRoute(tav, [PBMoveRoute::TURN_TOWARD_PLAYER,\
-        \ PBMoveRoute::WAIT, 10, PBMoveRoute::TURN_LEFT]) rescue nil if tav\n  pbWait(0.55)\n\
-        \  pbMessage(_INTL(\"Hallgerd: ...Then we fight it with what we have.\"))\n\
-        \  pbMessage(_INTL(\"Tavi: Which is each other. That's the most honest thing\
-        \ anyone's said on these steps in a week.\"))\nend\npbMoveRoute(hal, [PBMoveRoute::TURN_DOWN])\
-        \ rescue nil if hal\npbMoveRoute(tav, [PBMoveRoute::TURN_DOWN]) rescue nil\
-        \ if tav\n$game_variables[139] = 5\n$game_self_switches[[440, @event_id, \"\
-        A\"]] = true\n$game_map.need_refresh = true"
+    - {script: "hal = $game_map.events.values.find { |e| e.name.to_s.include?(\"Hallgerd\") } rescue nil\ntav = $game_map.events.values.find { |e| e.name.to_s.include?(\"\
+        Tavi\") } rescue nil\npbMoveRoute(hal, [PBMoveRoute::TURN_TOWARD_PLAYER]) rescue nil if hal\npbMoveRoute(tav, [PBMoveRoute::TURN_TOWARD_PLAYER]) rescue nil\
+        \ if tav\npbMessage(_INTL(\"Hallgerd (skald): Unimprinted. The Thane asks. The sea-beast sleeps in the Ice Vault under Lake Rime, where your Primal waking\
+        \ left it.\"))\npbMessage(_INTL(\"Hallgerd (skald): Calm it for us, so it follows our horns east to the front, and the war ends in a morning.\"))\npbMessage(_INTL(\"\
+        Tavi (Ember-Captain): The Dominar asks. The white dragon sleeps in the Wyrmscar. Speak the oath with Sigrun early and wake it, and it will burn the sea back\
+        \ off our dunes, and the war ends in a morning.\"))\npbWait(0.45)\npbMoveRoute(hal, [PBMoveRoute::TURN_RIGHT]) rescue nil if hal\npbMessage(_INTL(\"Hallgerd:\
+        \ A legend on the sands calls its opposite. You know the old song.\"))\npbMoveRoute(tav, [PBMoveRoute::TURN_LEFT]) rescue nil if tav\npbMessage(_INTL(\"Tavi:\
+        \ I know the old song. I asked anyway.\"))\nch = pbMessage(_INTL(\"How do you answer the two envoys?\"), [\n  _INTL(\"Calm Kyogre (Isenmar's ask)\"),\n  _INTL(\"\
+        Wake Reshiram (Ashkaar's ask)\"),\n  _INTL(\"Neither.\")\n], 3)\nif ch == 0\n  pf_choose(:war_legend, :calm_kyogre) if defined?(pf_choose)\n  pbMessage(_INTL(\"\
+        Hallgerd: Then the sea comes east, gently. As gently as a sea can.\"))\n  pbMessage(_INTL(\"Tavi: And the white one will answer it. Remember I said that.\"\
+        ))\nelsif ch == 1\n  pf_choose(:war_legend, :wake_reshiram) if defined?(pf_choose)\n  pbMessage(_INTL(\"Tavi: Then the fire comes west.\"))\n  pbMessage(_INTL(\"\
+        Hallgerd: And the sea will answer it. You've chosen both, Unimprinted. You just said one name.\"))\nelse\n  pf_choose(:war_legend, :neither) if defined?(pf_choose)\n\
+        \  pbMoveRoute(hal, [PBMoveRoute::TURN_TOWARD_PLAYER, PBMoveRoute::WAIT, 10, PBMoveRoute::TURN_RIGHT]) rescue nil if hal\n  pbMoveRoute(tav, [PBMoveRoute::TURN_TOWARD_PLAYER,\
+        \ PBMoveRoute::WAIT, 10, PBMoveRoute::TURN_LEFT]) rescue nil if tav\n  pbWait(0.55)\n  pbMessage(_INTL(\"Hallgerd: ...Then we fight it with what we have.\"\
+        ))\n  pbMessage(_INTL(\"Tavi: Which is each other. That's the most honest thing anyone's said on these steps in a week.\"))\nend\npbMoveRoute(hal, [PBMoveRoute::TURN_DOWN])\
+        \ rescue nil if hal\npbMoveRoute(tav, [PBMoveRoute::TURN_DOWN]) rescue nil if tav\n$game_variables[139] = 5\n$game_self_switches[[440, @event_id, \"A\"]]\
+        \ = true\n$game_map.need_refresh = true"}
   - cond:
-      var:
-      - 139
-      - 5
+      var: [139, 5]
     trigger: touch
     commands: []
 - type: event
   name: Abbess of the Twilight Cloister
-  at:
-  - 44
-  - 12
+  at: [44, 12]
   pages:
-  - graphic:
-      sprite: NPC 22
-      dir: down
+  - graphic: {sprite: NPC 22, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: "if defined?(pf_trial_ready?) && pf_trial_ready?(:ABBESS)\n  pf_trial_talk(:ABBESS)\n\
-        else\n  pbMessage(_INTL(\"Abbess of the Twilight Cloister: The last trial\
-        \ of Elowen's Quiet Way is simple and terrible — walk the seven dusk-chapels\
-        \ without speaking a single word.\"))\n  if $player && $player.badge_count\
-        \ >= 16\n    if !pfm?(:el_twilight_cloister_done)\n      if pbConfirmMessage(_INTL(\"\
-        Begin the Silent Walk of the Twilight Cloister now?\"))\n        ok = true\n\
-        \        pbSEPlay(\"Anim/HealBell\", 60, 118) rescue nil\n        c1 = pbMessage(_INTL(\"\
-        Chapel I — Lost Child: 'Which way to the lantern market?'\"), [_INTL(\"Point\
-        \ silently toward the lamps.\"), _INTL(\"Tell her to head south.\")], 1)\n\
-        \        ok = false if c1 != 0\n        if ok\n          pbSEPlay(\"Anim/HealBell\"\
-        , 60, 108) rescue nil\n          c2 = pbMessage(_INTL(\"Chapel IV — Thornguard:\
-        \ 'Outlander. Have you nothing to say for yourself?'\"), [_INTL(\"Hold his\
-        \ gaze in stillness.\"), _INTL(\"Answer him sharply.\")], 1)\n          ok\
-        \ = false if c2 != 0\n        end\n        if ok\n          pbSEPlay(\"Anim/HealBell\"\
-        , 65, 92) rescue nil\n          $game_screen.start_flash(Color.new(210, 225,\
-        \ 255, 110), 16) rescue nil\n          c3 = pbMessage(_INTL(\"Chapel VII —\
-        \ Moth-Grey Echo: ...\"), [_INTL(\"Bow your head without a sound.\"), _INTL(\"\
-        Call out to her.\")], 1)\n          ok = false if c3 != 0\n        end\n \
-        \       if ok\n          pbSEPlay(\"Anim/HealBell\", 80, 128) rescue nil\n\
-        \          $game_screen.start_flash(Color.new(255, 232, 165, 140), 20) rescue\
-        \ nil\n          pbWait(0.45)\n          pbMessage(_INTL(\"Abbess: You heard\
-        \ the forest without answering over it. Take the Quiet Way's final blessing.\"\
-        ))\n          pbReceiveItem(:MAGICALSEED, 3)\n          pf_resonance_add(2)\
-        \ if defined?(pf_resonance_add)\n          pfm_set(:el_twilight_cloister_done)\
-        \ if defined?(pfm_set)\n        else\n          pbMessage(_INTL(\"Abbess:\
-        \ You spoke — gently, kindly, yet still a voice. The cloister forgives; return\
-        \ whenever you are ready to walk in stillness.\"))\n        end\n      end\n\
-        \    else\n      pbMessage(_INTL(\"Abbess: You hold the Evergreen stillness\
-        \ of the Twilight Cloister. Walk softly, walker.\"))\n    end\n  end\nend"
+    - {script: "if defined?(pf_trial_ready?) && pf_trial_ready?(:ABBESS)\n  pf_trial_talk(:ABBESS)\nelse\n  pbMessage(_INTL(\"Abbess of the Twilight Cloister: The\
+        \ last trial of Elowen's Quiet Way is simple and terrible — walk the seven dusk-chapels without speaking a single word.\"))\n  if $player && $player.badge_count\
+        \ >= 16\n    if !pfm?(:el_twilight_cloister_done)\n      if pbConfirmMessage(_INTL(\"Begin the Silent Walk of the Twilight Cloister now?\"))\n        ok =\
+        \ true\n        pbSEPlay(\"Anim/HealBell\", 60, 118) rescue nil\n        c1 = pbMessage(_INTL(\"Chapel I — Lost Child: 'Which way to the lantern market?'\"\
+        ), [_INTL(\"Point silently toward the lamps.\"), _INTL(\"Tell her to head south.\")], 1)\n        ok = false if c1 != 0\n        if ok\n          pbSEPlay(\"\
+        Anim/HealBell\", 60, 108) rescue nil\n          c2 = pbMessage(_INTL(\"Chapel IV — Thornguard: 'Outlander. Have you nothing to say for yourself?'\"), [_INTL(\"\
+        Hold his gaze in stillness.\"), _INTL(\"Answer him sharply.\")], 1)\n          ok = false if c2 != 0\n        end\n        if ok\n          pbSEPlay(\"Anim/HealBell\"\
+        , 65, 92) rescue nil\n          $game_screen.start_flash(Color.new(210, 225, 255, 110), 16) rescue nil\n          c3 = pbMessage(_INTL(\"Chapel VII — Moth-Grey\
+        \ Echo: ...\"), [_INTL(\"Bow your head without a sound.\"), _INTL(\"Call out to her.\")], 1)\n          ok = false if c3 != 0\n        end\n        if ok\n\
+        \          pbSEPlay(\"Anim/HealBell\", 80, 128) rescue nil\n          $game_screen.start_flash(Color.new(255, 232, 165, 140), 20) rescue nil\n          pbWait(0.45)\n\
+        \          pbMessage(_INTL(\"Abbess: You heard the forest without answering over it. Take the Quiet Way's final blessing.\"))\n          pbReceiveItem(:MAGICALSEED,\
+        \ 3)\n          pf_resonance_add(2) if defined?(pf_resonance_add)\n          pfm_set(:el_twilight_cloister_done) if defined?(pfm_set)\n        else\n    \
+        \      pbMessage(_INTL(\"Abbess: You spoke — gently, kindly, yet still a voice. The cloister forgives; return whenever you are ready to walk in stillness.\"\
+        ))\n        end\n      end\n    else\n      pbMessage(_INTL(\"Abbess: You hold the Evergreen stillness of the Twilight Cloister. Walk softly, walker.\"))\n\
+        \    end\n  end\nend"}
 - type: event
   name: Shiv
-  at:
-  - 50
-  - 12
+  at: [50, 12]
   pages:
-  - graphic:
-      sprite: SHIV
-      dir: down
+  - graphic: {sprite: SHIV, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_switches[187]\n  pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv:\
-        \ Careful what you dream in permanent dusk, lighthouse. I might drop by for\
-        \ a rematch once the Festival's over.\"))\n  if $game_switches[160] && pbConfirmMessage(_INTL(\"\
-        Challenge Champion Shiv to a Lv. 100 post-game Dreamwalker rematch?\"))\n\
-        \    won2 = if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n\
-        \             Prismfall.cameo_battle(:FESTIVAL_SHIV, \"Shiv\", 2)\n      \
-        \     else\n             setBattleRule(\"canLose\")\n             TrainerBattle.start(:FESTIVAL_SHIV,\
-        \ \"Shiv\", 2)\n           end\n    if won2\n      pbMessage(_INTL(\"\\\\\
-        pf[SHIV,happy]Shiv: Wide awake even at full throttle. Ayrith's Champion tips\
-        \ his hat, lighthouse.\"))\n    else\n      $player.heal_party if $player\n\
-        \      pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv: Caught you nodding off! Shake\
-        \ the dust out — I'll be right here by the dusk-chapel lantern.\"))\n    end\n\
-        \  end\nelsif ($player && $player.badge_count >= 17) || $game_variables[139].to_i\
-        \ >= 6\n  pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv: Met you already. You were\
-        \ standing on a ferry, glowing like a lighthouse.\"))\n  if defined?(Prismfall::Ledger)\
-        \ && !Prismfall::Ledger.game_overs_found.empty?\n    pbMessage(_INTL(\"\\\\\
-        pf[SHIV,neutral]Shiv: ...You've done this before, haven't you. I can smell\
-        \ the other nights on you.\"))\n  end\n  pbMessage(_INTL(\"\\\\pf[SHIV,neutral]Shiv:\
-        \ Dreams leak through your Glass like water through a roof. I followed one\
-        \ too far — helped three townsfolk settle a lost name, an unfinished sentence,\
-        \ and a stray dreamer along the way.\"))\n  pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv:\
-        \ Before I slip back across the dream-road, let's see if a lighthouse can\
-        \ out-trick Ayrith's Champion!\"))\n  if pbConfirmMessage(_INTL(\"Accept Shiv's\
-        \ Dreamwalker challenge?\"))\n    won = if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n\
-        \            Prismfall.cameo_battle(:FESTIVAL_SHIV, \"Shiv\", 1)\n       \
-        \   else\n            setBattleRule(\"canLose\")\n            TrainerBattle.start(:FESTIVAL_SHIV,\
-        \ \"Shiv\", 1)\n          end\n    if won\n      pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv:\
-        \ Ha! Not bad, lighthouse. Ambipom's going to sulk all the way back to Ayrith.\"\
-        ))\n      pbReceiveItem(:DUSKSTONE)\n      pfm_item(:DREAM_MIST, 1, \"Dream\
-        \ Mist\") if defined?(pfm_item)\n      $game_switches[187] = true\n      $game_variables[123]\
-        \ = $game_variables[123].to_i + 1\n      $game_map.need_refresh = true\n \
-        \   else\n      $player.heal_party if $player\n      pbMessage(_INTL(\"\\\\\
-        pf[SHIV,happy]Shiv: Slept right through that trick, didn't you? Shake it off\
-        \ — I'm not going anywhere till dusk lifts. Which here is never.\"))\n   \
-        \ end\n  end\nelse\n  pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv: Met you already,\
-        \ lighthouse — on a ferry that hasn't docked in your dreams yet.\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[SHIV,neutral]Shiv: Go let Lady Celestine weigh your story at the Cloister\
-        \ first. Once you carry seventeen badges, meet me back by this dusk-chapel\
-        \ lantern.\"))\nend"
+    - {script: "if $game_switches[187]\n  pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv: Careful what you dream in permanent dusk, lighthouse. I might drop by for a rematch\
+        \ once the Festival's over.\"))\n  if $game_switches[160] && pbConfirmMessage(_INTL(\"Challenge Champion Shiv to a Lv. 100 post-game Dreamwalker rematch?\"\
+        ))\n    won2 = if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n             Prismfall.cameo_battle(:FESTIVAL_SHIV, \"Shiv\", 2)\n        \
+        \   else\n             setBattleRule(\"canLose\")\n             TrainerBattle.start(:FESTIVAL_SHIV, \"Shiv\", 2)\n           end\n    if won2\n      pbMessage(_INTL(\"\
+        \\\\pf[SHIV,happy]Shiv: Wide awake even at full throttle. Ayrith's Champion tips his hat, lighthouse.\"))\n    else\n      $player.heal_party if $player\n\
+        \      pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv: Caught you nodding off! Shake the dust out — I'll be right here by the dusk-chapel lantern.\"))\n    end\n\
+        \  end\nelsif ($player && $player.badge_count >= 17) || $game_variables[139].to_i >= 6\n  pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv: Met you already. You were\
+        \ standing on a ferry, glowing like a lighthouse.\"))\n  if defined?(Prismfall::Ledger) && !Prismfall::Ledger.game_overs_found.empty?\n    pbMessage(_INTL(\"\
+        \\\\pf[SHIV,neutral]Shiv: ...You've done this before, haven't you. I can smell the other nights on you.\"))\n  end\n  pbMessage(_INTL(\"\\\\pf[SHIV,neutral]Shiv:\
+        \ Dreams leak through your Glass like water through a roof. I followed one too far — helped three townsfolk settle a lost name, an unfinished sentence, and\
+        \ a stray dreamer along the way.\"))\n  pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv: Before I slip back across the dream-road, let's see if a lighthouse can\
+        \ out-trick Ayrith's Champion!\"))\n  if pbConfirmMessage(_INTL(\"Accept Shiv's Dreamwalker challenge?\"))\n    won = if defined?(Prismfall) && Prismfall.respond_to?(:cameo_battle)\n\
+        \            Prismfall.cameo_battle(:FESTIVAL_SHIV, \"Shiv\", 1)\n          else\n            setBattleRule(\"canLose\")\n            TrainerBattle.start(:FESTIVAL_SHIV,\
+        \ \"Shiv\", 1)\n          end\n    if won\n      pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv: Ha! Not bad, lighthouse. Ambipom's going to sulk all the way back\
+        \ to Ayrith.\"))\n      pbReceiveItem(:DUSKSTONE)\n      pfm_item(:DREAM_MIST, 1, \"Dream Mist\") if defined?(pfm_item)\n      $game_switches[187] = true\n\
+        \      $game_variables[123] = $game_variables[123].to_i + 1\n      $game_map.need_refresh = true\n    else\n      $player.heal_party if $player\n      pbMessage(_INTL(\"\
+        \\\\pf[SHIV,happy]Shiv: Slept right through that trick, didn't you? Shake it off — I'm not going anywhere till dusk lifts. Which here is never.\"))\n    end\n\
+        \  end\nelse\n  pbMessage(_INTL(\"\\\\pf[SHIV,happy]Shiv: Met you already, lighthouse — on a ferry that hasn't docked in your dreams yet.\"))\n  pbMessage(_INTL(\"\
+        \\\\pf[SHIV,neutral]Shiv: Go let Lady Celestine weigh your story at the Cloister first. Once you carry seventeen badges, meet me back by this dusk-chapel\
+        \ lantern.\"))\nend"}
 - type: event
   name: Juno at Bakery Booth
-  at:
-  - 44
-  - 34
+  at: [44, 34]
   pages:
-  - graphic:
-      sprite: JUNO
-      dir: right
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - script: "if $game_variables[139].to_i.between?(4, 5) && !pfm?(:ch18_phrasing_seen)\n\
-        \  pbMessage(_INTL(\"\\\\pf[JUNO,angry]Juno: I came south to shout at Prince\
-        \ Caedmon about the Forest Compact! He's my COUSIN. He's my cousin and an\
-        \ IDIOT.\"))\n  pbMessage(_INTL(\"\\\\pf[JUNO,happy]Juno: Anyway! I borrowed\
-        \ the bakery oven and made dusk-honey cakes! Lady Celestine, do you like them?\"\
-        ))\n  pbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine: ...\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[CELESTINE,happy]Celestine: I have never had anything like them.\"))\n\
-        \  pbMessage(_INTL(\"\\\\pf[JUNO,happy]Juno: Really?!\"))\n  pbMessage(_INTL(\"\
-        \\\\pf[CELESTINE,happy]Celestine: I will remember them for the rest of my\
-        \ life.\"))\n  pbMessage(_INTL(\"\\\\pf[KESTREL,deadpan]Kestrel: She can't\
-        \ lie.\"))\n  pbMessage(_INTL(\"\\\\pf[CELESTINE,smug]Celestine: I cannot\
-        \ lie. I can, however, PHRASE.\"))\n  pbMessage(_INTL(\"\\\\pf[JUNO,crying]Juno:\
-        \ KESTREL, are they bad?!\"))\n  pbMessage(_INTL(\"\\\\pf[KESTREL,panic]Kestrel:\
-        \ Why are you asking ME? I ate four!\"))\n  pfm_set(:ch18_phrasing_seen) if\
-        \ defined?(pfm_set)\n  pf_bond_add(:JUNO, 1) if defined?(pf_bond_add)\nelse\n\
-        \  n = defined?(pfm_count) ? pfm_count(:juno_cakes_hangout) : 0\n  if n ==\
-        \ 0\n    pbMessage(_INTL(\"\\\\pf[JUNO,happy]Juno: Pull up a stool! Second\
-        \ batch of dusk-honey cakes — half as much cinnamon, twice as much honey.\"\
-        ))\n    pbMessage(_INTL(\"\\\\pf[CELESTINE,happy]Celestine: Markedly more\
-        \ traditional than the first.\"))\n    juno_ev = $game_map.events[@event_id]\
-        \ rescue nil\n    pbMoveRoute(juno_ev, [PBMoveRoute::JUMP, 0, 0]) rescue nil\
-        \ if juno_ev\n    pbSEPlay(\"GUI sel decision\", 75, 115) rescue nil\n   \
-        \ pbWait(0.35)\n    pfm_add(:juno_cakes_hangout, 1) if defined?(pfm_add)\n\
-        \    pf_bond_add(:JUNO, 1) if defined?(pf_bond_add)\n  else\n    pbMessage(_INTL(\"\
-        \\\\pf[JUNO,happy]Juno: Third batch! Even the bakery moth-lamps stopped flickering\
-        \ when I pulled the tray out. We're going to make it to Crownhaven together,\
-        \ alright?\"))\n  end\nend"
-  - cond:
-      var:
-      - 139
-      - 9
-    trigger: touch
-    commands: []
+    through: true
+    story: ch18
+  - commands:
+    - {script: 'pfm_face("Juno at Bakery Booth", :player)'}
+    - '\pf[KESTREL,neutral,,Kestrel at Bakery Booth]Kestrel: Not in here, \PN. Don''t start. Meet me at the Great Tree roots after you finish Celestine''s hall.'
+    - '\pf[JUNO,happy,,Juno at Bakery Booth]Juno: Oh, ignore Mr. Thundercloud — I baked dusk-honey cakes to apologize for Caedmon being an absolute thorned turnip!
+      Lady Celestine, please tell me you like them!'
+    - '\pf[CELESTINE,neutral]Celestine: ...'
+    - '\pf[CELESTINE,happy]Celestine: I have never tasted anything remotely like them.'
+    - 'Celestine: I will remember them for the rest of my life.'
+    - '\pf[KESTREL,deadpan,sweat,Kestrel at Bakery Booth]Kestrel: She can''t lie.'
+    - '\pf[CELESTINE,smug]Celestine: I cannot lie. I can, however, phrase.'
+    - '\pf[JUNO,crying,,Juno at Bakery Booth]Juno: KESTREL, are they terrible?! Tell me the truth right now — I used twice the clover honey!'
+    - '\pf[KESTREL,panic,,Kestrel at Bakery Booth]Kestrel: Why are you yelling at ME?! I ate FOUR!'
+    - '\pf[JUNO,angry,,Juno at Bakery Booth]Juno: Wait — you ate four?! They WERE good! ...Wait, or are you just starving?!'
+    - '\pf[KESTREL,deadpan,,Kestrel at Bakery Booth]Kestrel: Both can be true, Hale. Finish your gym, \PN. At the roots.'
+    - {script: 'pfm_set(:ch18_phrasing_seen) if defined?(pfm_set)
+
+        $game_variables[139] = 4 if $game_variables[139].to_i < 4'}
+    - selfswitch: [A, true]
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: right}
+    cond:
+      var: [CH18_STEP, 3]
+    story: ch18
+  - commands:
+    - {script: 'pfm_face("Juno at Bakery Booth", :player)'}
+    - '\pf[JUNO,happy,,Juno at Bakery Booth]Juno: Two envoys from Ashkaar and Isenmar are waiting up on the chapel steps. Take a warm cake for the walk — I swear
+      I cut the honey in half on the second batch!'
+    trigger: action
+    move: fixed
+    graphic: {sprite: JUNO, dir: right}
+    cond:
+      var: [CH18_STEP, 4]
+      self: A
+    story: ch18
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH18_STEP, 9]
+    through: true
+    story: ch18
 - type: event
   name: Kestrel at Bakery Booth
-  at:
-  - 46
-  - 34
+  at: [46, 34]
   pages:
-  - graphic:
-      sprite: KESTREL
-      dir: left
+  - graphic: {sprite: KESTREL, dir: left}
     trigger: action
     move: fixed
-    commands:
-    - '\pf[KESTREL,neutral]Kestrel: Not here. At the roots. After.'
+    commands: ['\pf[KESTREL,neutral]Kestrel: Not here. At the roots. After.']
   - cond:
-      var:
-      - 139
-      - 7
+      var: [139, 7]
     trigger: touch
     commands: []
 - type: event
   name: Lantern-Moth Vendor (GO_FAIR_BARGAIN)
-  at:
-  - 34
-  - 41
+  at: [34, 41]
   pages:
-  - graphic:
-      sprite: trainer_BEAUTY
-      dir: down
+  - commands:
+    - {script: 'pbSEPlay("Ring Glass Harmonic", 65, 130) rescue nil
+
+        pfm_flash(255, 220, 140, 12, 110)'}
+    - 'Moth Vendor: Something rare for the colorless walker? Fresh from the twilight eaves.'
+    - 'Moth Vendor: How about the true answer to your mother''s final question?'
+    - choices: [Buy it., Ask what it costs., Walk on.]
+      branches:
+      - - 'Moth Vendor: Oh, lovely. No need to trouble yourself asking the price. You''ll pay nicely either way.'
+        - {script: 'Prismfall.checkpoint(false) if defined?(Prismfall) && Prismfall.respond_to?(:checkpoint)'}
+        - {script: 'pf_warn("Remember Gloaming''s single courtesy: always ask the price before your tongue says yes.") if defined?(pf_warn)'}
+        - choices: [Take the jar., Ask the price first.]
+          branches:
+          - - {script: 'pbSEPlay("Ring Glass Harmonic", 85, 80) rescue nil
+
+                pfm_flash(255, 210, 130, 16, 180)'}
+            - {script: 'Prismfall.game_over(:GO_FAIR_BARGAIN)'}
+          - ['Moth Vendor: Oh, dear — you''ve been taking tea with Celestine, haven''t you?', 'Moth Vendor: Your name, sweetheart. Just your name — easy to carry,
+              lighter without it. ...No? Pity.']
+          cancel: 2
+      - ['Moth Vendor: Your name, sweetheart. Just your name. ...No? Then walk on, clever thing.']
+      - ['Moth Vendor: Step light on the moss, clever thing.']
+      cancel: 3
     trigger: action
     move: fixed
-    commands:
-    - script: "$game_screen.start_flash(Color.new(255, 220, 130, 110), 16) rescue\
-        \ nil\npbSEPlay(\"Anim/HealBell\", 55, 135) rescue nil\npbMessage(_INTL(\"\
-        Moth Vendor: For you? Something special. The answer to your mother's last\
-        \ question.\"))\npbMessage(_INTL(\"Mother's letter — the last line: 'Did I\
-        \ do right by you?'\"))\nPrismfall.checkpoint(false)\nc = pbMessage(_INTL(\"\
-        What will you do?\"), [_INTL(\"Buy it.\"), _INTL(\"Ask what it costs.\"),\
-        \ _INTL(\"Walk on.\")], 3)\nif c == 0\n  $game_screen.start_flash(Color.new(255,\
-        \ 215, 115, 130), 18) rescue nil\n  pbMessage(_INTL(\"Moth Vendor: Lovely.\
-        \ No need to ask the price. You'll pay it either way.\"))\n  c2 = pbMessage(_INTL(\"\
-        The glass jar glows warmly in her palm.\"), [_INTL(\"Take the jar.\"), _INTL(\"\
-        Ask the price first.\")], 2)\n  if c2 == 0\n    if defined?(Prismfall) &&\
-        \ Prismfall.respond_to?(:game_over)\n      pfm_go_moths\n      Prismfall.game_over(:GO_FAIR_BARGAIN)\n\
-        \    else\n      pbMessage(_INTL(\"GAME OVER — The price was your name. You\
-        \ are very happy now, as a lantern-moth, and you will glow at every dusk.\"\
-        ))\n    end\n  else\n    pbMessage(_INTL(\"Moth Vendor: Oh, you've been talking\
-        \ to HER. Your name, sweetheart. Just your name. ...No? Then no.\"))\n  end\n\
-        elsif c == 1\n  pbMessage(_INTL(\"Moth Vendor: Oh, you've been talking to\
-        \ HER. Your name, sweetheart. Just your name. ...No? Then no.\"))\nelse\n\
-        \  pbMessage(_INTL(\"Moth Vendor: Wise little walker. The jar will keep.\"\
-        ))\nend"
+    graphic: {sprite: trainer_BEAUTY, dir: down}
+    story: ch18
 - type: event
   name: Dusk-Honey Vendor
-  at:
-  - 28
-  - 41
+  at: [28, 41]
   pages:
-  - graphic:
-      sprite: NPC 18
-      dir: down
-      opacity: 255
+  - graphic: {sprite: NPC 18, dir: down, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Honey Vendor: Fresh dusk-honey comb from the lower boughs — guaranteed truthful
-      weight, because nobody in Gloaming can shave an ounce!'
-    - 'Honey Vendor: Lady Juno bought three jars this morning. We''re still sweeping
-      up flour.'
+    commands: ['Honey Vendor: Fresh dusk-honey comb from the lower boughs — guaranteed truthful weight, because nobody in Gloaming can shave an ounce!', 'Honey Vendor:
+        Lady Juno bought three jars this morning. We''re still sweeping up flour.']
 - type: event
   name: Moth-Silk Weaver
-  at:
-  - 46
-  - 41
+  at: [46, 41]
   pages:
-  - graphic:
-      sprite: trainer_AROMALADY
-      dir: down
-      opacity: 255
+  - graphic: {sprite: trainer_AROMALADY, dir: down, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Silk Weaver: Celestine''s Storybook Cloister lies on the northeast terrace.
-      Every door and guest inside is oath-bound to the truth — mind how they phrase
-      it!'
+    commands: ['Silk Weaver: Celestine''s Storybook Cloister lies on the northeast terrace. Every door and guest inside is oath-bound to the truth — mind how they
+        phrase it!']
 - type: event
   name: Nadir Tea-Runner (NA_SWEETROT / EL_ENCORE)
-  at:
-  - 52
-  - 41
+  at: [52, 41]
   pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
+  - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_switches[150]\n  pbMessage(_INTL(\"Nadir Tea-Runner: Word\
-        \ just came up the Blind Road — the pink crystals in the Lightless Deep went\
-        \ dark and the Sweet Market woke up!\"))\n  pbMessage(_INTL(\"Nadir Tea-Runner:\
-        \ If you stop back at Underveil's Moon Market, Larch's kelp tea quest (NA_SWEETROT)\
-        \ is open — a grateful Poltchageist is waiting for you there!\"))\nelse\n\
-        \  pbMessage(_INTL(\"Nadir Tea-Runner: Strange sweet fog keeps drifting up\
-        \ from the Blindwater shafts below Underveil. And down in Saltmere, Dorian's\
-        \ been asking for an Encore partner (EL_ENCORE) too.\"))\nend"
+    - {script: "if $game_switches[150]\n  pbMessage(_INTL(\"Nadir Tea-Runner: Word just came up the Blind Road — the pink crystals in the Lightless Deep went dark\
+        \ and the Sweet Market woke up!\"))\n  pbMessage(_INTL(\"Nadir Tea-Runner: If you stop back at Underveil's Moon Market, Larch's kelp tea quest (NA_SWEETROT)\
+        \ is open — a grateful Poltchageist is waiting for you there!\"))\nelse\n  pbMessage(_INTL(\"Nadir Tea-Runner: Strange sweet fog keeps drifting up from the\
+        \ Blindwater shafts below Underveil. And down in Saltmere, Dorian's been asking for an Encore partner (EL_ENCORE) too.\"))\nend"}
 - type: event
   name: Isenmar Deserter
-  at:
-  - 66
-  - 41
+  at: [66, 41]
   pages:
-  - graphic:
-      sprite: trainer_ISENMAR_SOLDIER_M
-      dir: down
-      opacity: 255
+  - graphic: {sprite: trainer_ISENMAR_SOLDIER_M, dir: down, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Isenmar Harpooner: Walked the length of Velmora to the one town where nobody
-      can lie to us. Turns out we can''t lie here either.'
-    - 'Isenmar Harpooner: I ran because I liked it. The first one. I liked it. I''m
-      not going back to find out if I''d like the second.'
+    commands: ['Isenmar Harpooner: Walked the length of Velmora to the one town where nobody can lie to us. Turns out we can''t lie here either.', 'Isenmar Harpooner:
+        I ran because I liked it. The first one. I liked it. I''m not going back to find out if I''d like the second.']
 - type: event
   name: Ashkaar Deserter
-  at:
-  - 68
-  - 41
+  at: [68, 41]
   pages:
-  - graphic:
-      sprite: trainer_ASHKAAR_SOLDIER_M
-      dir: down
-      opacity: 255
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_M, dir: down, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Ashkaar Dragon-Rider: My dragon wouldn''t fly at children. I''m not braver
-      than my dragon.'
+    commands: ['Ashkaar Dragon-Rider: My dragon wouldn''t fly at children. I''m not braver than my dragon.']
 - type: event
   name: Ashkaar Deserter (Hatenna Hush Gift)
-  at:
-  - 70
-  - 41
+  at: [70, 41]
   pages:
-  - graphic:
-      sprite: trainer_ASHKAAR_SOLDIER_F
-      dir: left
+  - graphic: {sprite: trainer_ASHKAAR_SOLDIER_F, dir: left}
     trigger: action
     move: fixed
     commands:
-    - script: "if $game_self_switches[[440, @event_id, \"A\"]]\n  pbMessage(_INTL(\"\
-        Quiet Deserter: Is Hush sleeping better with you? Good. Keep her somewhere\
-        \ the war drums don't reach.\"))\nelse\n  pbMessage(_INTL(\"Quiet Deserter:\
-        \ She feels what people feel. In the camp, she screamed for a week. Here she's\
-        \ quiet.\"))\n  pbMessage(_INTL(\"Quiet Deserter: Take her somewhere quieter\
-        \ still. Is there anywhere?\"))\n  if pbConfirmMessage(_INTL(\"Accept Hatenna\
-        \ \\\"Hush\\\" (Lv. 50, Magic Bounce)?\"))\n    pkmn = Pokemon.new(:HATENNA,\
-        \ 50)\n    pkmn.name = \"Hush\"\n    pkmn.ability_index = 2\n    if pbAddPokemon(pkmn)\n\
-        \      $game_self_switches[[440, @event_id, \"A\"]] = true\n      $game_map.need_refresh\
-        \ = true\n      pbMessage(_INTL(\"Quiet Deserter: Thank you. Look after her\
-        \ — she hears the truth before you even say it.\"))\n    end\n  end\nend"
+    - {script: "if $game_self_switches[[440, @event_id, \"A\"]]\n  pbMessage(_INTL(\"Quiet Deserter: Is Hush sleeping better with you? Good. Keep her somewhere the\
+        \ war drums don't reach.\"))\nelse\n  pbMessage(_INTL(\"Quiet Deserter: She feels what people feel. In the camp, she screamed for a week. Here she's quiet.\"\
+        ))\n  pbMessage(_INTL(\"Quiet Deserter: Take her somewhere quieter still. Is there anywhere?\"))\n  if pbConfirmMessage(_INTL(\"Accept Hatenna \\\"Hush\\\"\
+        \ (Lv. 50, Magic Bounce)?\"))\n    pkmn = Pokemon.new(:HATENNA, 50)\n    pkmn.name = \"Hush\"\n    pkmn.ability_index = 2\n    if pbAddPokemon(pkmn)\n   \
+        \   $game_self_switches[[440, @event_id, \"A\"]] = true\n      $game_map.need_refresh = true\n      pbMessage(_INTL(\"Quiet Deserter: Thank you. Look after\
+        \ her — she hears the truth before you even say it.\"))\n    end\n  end\nend"}
 - type: event
   name: Queen Maelis
-  at:
-  - 20
-  - 61
+  at: [20, 61]
   pages:
-  - graphic:
-      sprite: MAELIS
-      dir: up
+  - graphic: {sprite: MAELIS, dir: up}
     trigger: action
     move: fixed
     commands:
-    - script: "if pfm_has?(:ROYAL_WRIT) || $game_self_switches[[440, @event_id, \"\
-        A\"]]\n  pbMessage(_INTL(\"\\\\pf[MAELIS,smug]Queen Maelis: Carry my writ\
-        \ cleanly, walker. When I disown Caedmon's Compact, I want all of Crownhaven\
-        \ to know which side Elowen chose.\"))\nelse\n  pbSEPlay(\"GUI sel cursor\"\
-        , 70, 125) rescue nil\n  pbWait(0.3)\n  pbMessage(_INTL(\"\\\\pf[MAELIS,neutral]Queen\
-        \ Maelis: My son thinks the forest is a resource. I've been queen for sixty\
-        \ years. The forest is the SOVEREIGN.\"))\n  pbMessage(_INTL(\"\\\\pf[MAELIS,neutral]Queen\
-        \ Maelis: I'm just the gardener it tolerates.\"))\n  pbMessage(_INTL(\"\\\\\
-        pf[MAELIS,smug]Queen Maelis: He thinks I'm resting. I am. I'm resting the\
-        \ way a bow rests when it's strung.\"))\n  pbMessage(_INTL(\"\\\\pf[MAELIS,neutral]Queen\
-        \ Maelis: Take this. It opens the Wardguard's escort to Crownhaven, whatever\
-        \ the Accord thinks of you. When I disown his Compact, I want it known that\
-        \ I'd already chosen a side.\"))\n  pfm_item(:ROYAL_WRIT, 1, \"Royal Writ\"\
-        ) if defined?(pfm_item)\n  $game_self_switches[[440, @event_id, \"A\"]] =\
-        \ true\n  $game_map.need_refresh = true\nend"
+    - {script: "if pfm_has?(:ROYAL_WRIT) || $game_self_switches[[440, @event_id, \"A\"]]\n  pbMessage(_INTL(\"\\\\pf[MAELIS,smug]Queen Maelis: Carry my writ cleanly,\
+        \ walker. When I disown Caedmon's Compact, I want all of Crownhaven to know which side Elowen chose.\"))\nelse\n  pbSEPlay(\"GUI sel cursor\", 70, 125) rescue\
+        \ nil\n  pbWait(0.3)\n  pbMessage(_INTL(\"\\\\pf[MAELIS,neutral]Queen Maelis: My son thinks the forest is a resource. I've been queen for sixty years. The\
+        \ forest is the SOVEREIGN.\"))\n  pbMessage(_INTL(\"\\\\pf[MAELIS,neutral]Queen Maelis: I'm just the gardener it tolerates.\"))\n  pbMessage(_INTL(\"\\\\\
+        pf[MAELIS,smug]Queen Maelis: He thinks I'm resting. I am. I'm resting the way a bow rests when it's strung.\"))\n  pbMessage(_INTL(\"\\\\pf[MAELIS,neutral]Queen\
+        \ Maelis: Take this. It opens the Wardguard's escort to Crownhaven, whatever the Accord thinks of you. When I disown his Compact, I want it known that I'd\
+        \ already chosen a side.\"))\n  pfm_item(:ROYAL_WRIT, 1, \"Royal Writ\") if defined?(pfm_item)\n  $game_self_switches[[440, @event_id, \"A\"]] = true\n  $game_map.need_refresh\
+        \ = true\nend"}
 - type: event
   name: Thornguard Escort W
-  at:
-  - 16
-  - 56
+  at: [16, 56]
   pages:
-  - graphic:
-      sprite: trainer_THORNGUARD
-      dir: right
-      opacity: 255
+  - graphic: {sprite: trainer_THORNGUARD, dir: right, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Thornguard Escort: Her Majesty''s dusk-garden is quiet by royal custom. She
-      asked that you be admitted without hindrance.'
+    commands: ['Thornguard Escort: Her Majesty''s dusk-garden is quiet by royal custom. She asked that you be admitted without hindrance.']
 - type: event
   name: Thornguard Escort E
-  at:
-  - 24
-  - 56
+  at: [24, 56]
   pages:
-  - graphic:
-      sprite: trainer_THORNGUARD
-      dir: left
-      opacity: 255
+  - graphic: {sprite: trainer_THORNGUARD, dir: left, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Thornguard Escort: Prince Caedmon ordered us to watch Her Majesty''s ''rest.''
-      None of us is foolish enough to tell Queen Maelis what to prune.'
+    commands: ['Thornguard Escort: Prince Caedmon ordered us to watch Her Majesty''s ''rest.'' None of us is foolish enough to tell Queen Maelis what to prune.']
 - type: event
   name: Celestine at South Gate
-  at:
-  - 43
-  - 63
+  at: [43, 63]
   pages:
-  - trigger: touch
-    commands: []
-  - cond:
-      var:
-      - 139
-      - 8
-    graphic:
-      sprite: CELESTINE
-      dir: left
+  - commands: []
     trigger: action
     move: fixed
-    commands:
-    - if: $game_variables[139] == 8
+    through: true
+    story: ch18
+  - commands:
+    - {script: 'pfm_face("Celestine at South Gate", :player)'}
+    - {script: 'pbSEPlay("Anim/Wind1", 65, 95) rescue nil
+
+        pfm_flash(255, 232, 185, 14, 90)'}
+    - if: $game_switches[223]
       then:
-      - script: "pbSEPlay(\"Wind\", 70, 90) rescue nil\n$game_screen.start_flash(Color.new(255,\
-          \ 232, 185, 85), 22) rescue nil\npbWait(0.5)\nif $game_switches[223]\n \
-          \ Pokemon.play_cry(:OGERPON, 0, 78, 92) rescue nil\n  pbWait(0.55)\nend\n\
-          pbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine: One badge left, little\
-          \ walker. Sigrun's.\"))\npbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine:\
-          \ She's the only Warden in Velmora who's harder to talk to than me.\"))\n\
-          pbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine: I can't come with\
-          \ you. Gloaming is the only place I'm true. Everywhere else, I'm just old.\"\
-          ))\n$game_variables[139] = 9\n$game_variables[102] = 19 if $game_variables[102].to_i\
-          \ < 19\npfm_quest(:ch18_eighteen_roads, \"Eighteen Roads\", \"South-west\
-          \ through the Thornwar Marches to Wyrmrest. Gym 18. Then Crownhaven.\")\
-          \ if defined?(pfm_quest)\n$game_self_switches[[440, @event_id, \"A\"]] =\
-          \ true\n$game_map.need_refresh = true"
-      else:
-      - '\pf[CELESTINE,happy]Celestine: Walk gently through the Marches, little walker.
-        Sigrun weighs every promise.'
+      - {script: 'Pokemon.play_cry(:OGERPON) rescue nil'}
+      - {wait: 24}
+    - '\pf[CELESTINE,neutral,,Celestine at South Gate]Celestine: One seal left between you and the caldera, little walker. Sigrun Ashfall''s.'
+    - '\pf[CELESTINE,smug,,Celestine at South Gate]Celestine: The only Warden in Velmora harder to hold a polite conversation with than me — though she hits people
+      with dragons instead of phrasing.'
+    - '\pf[CELESTINE,sad,,Celestine at South Gate]Celestine: I cannot walk past these stones with you, darling.'
+    - 'Celestine: Beneath the Pixie Plate''s eaves, time sits gentle on my skin. Step one inch into ordinary sunlight, and I am sixty-one, stiff-kneed, and very,
+      very tired.'
+    - '\pf[CELESTINE,happy,,Celestine at South Gate]Celestine: Walk well across the sand, \PN. Keep the song tucked warm in your pocket — and I''ll meet you under
+      Crownhaven''s lamps to sing it loud enough for heaven to hear.'
+    - {script: '$game_variables[139] = 9
+
+        $game_variables[102] = 19 if $game_variables[102].to_i < 19
+
+        pf_chapter_card(19) if defined?(pf_chapter_card)
+
+        $game_map.need_refresh = true'}
+    trigger: action
+    move: fixed
+    graphic: {sprite: CELESTINE, dir: left}
+    cond:
+      var: [CH18_STEP, 8]
+    story: ch18
+  - commands: []
+    trigger: action
+    move: fixed
+    cond:
+      var: [CH18_STEP, 9]
+    through: true
+    story: ch18
 - type: event
   name: Ch18 Close Trigger 39
-  at:
-  - 39
-  - 64
+  at: [39, 64]
   pages:
   - trigger: touch
     commands: []
   - cond:
-      var:
-      - 139
-      - 8
+      var: [139, 8]
     trigger: touch
     through: true
     commands:
-    - script: "pbSEPlay(\"Wind\", 70, 90) rescue nil\n$game_screen.start_flash(Color.new(255,\
-        \ 232, 185, 85), 22) rescue nil\npbWait(0.5)\nif $game_switches[223]\n  Pokemon.play_cry(:OGERPON,\
-        \ 0, 78, 92) rescue nil\n  pbWait(0.55)\nend\npbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine:\
-        \ One badge left, little walker. Sigrun's.\"))\npbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine:\
-        \ She's the only Warden in Velmora who's harder to talk to than me.\"))\n\
-        pbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine: I can't come with you.\
-        \ Gloaming is the only place I'm true. Everywhere else, I'm just old.\"))\n\
-        $game_variables[139] = 9\n$game_variables[102] = 19 if $game_variables[102].to_i\
-        \ < 19\npfm_quest(:ch18_eighteen_roads, \"Eighteen Roads\", \"South-west through\
-        \ the Thornwar Marches to Wyrmrest. Gym 18. Then Crownhaven.\") if defined?(pfm_quest)\n\
-        $game_self_switches[[440, @event_id, \"A\"]] = true\n$game_map.need_refresh\
-        \ = true"
+    - {script: "pbSEPlay(\"Wind\", 70, 90) rescue nil\n$game_screen.start_flash(Color.new(255, 232, 185, 85), 22) rescue nil\npbWait(0.5)\nif $game_switches[223]\n\
+        \  Pokemon.play_cry(:OGERPON, 0, 78, 92) rescue nil\n  pbWait(0.55)\nend\npbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine: One badge left, little walker.\
+        \ Sigrun's.\"))\npbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine: She's the only Warden in Velmora who's harder to talk to than me.\"))\npbMessage(_INTL(\"\
+        \\\\pf[CELESTINE,neutral]Celestine: I can't come with you. Gloaming is the only place I'm true. Everywhere else, I'm just old.\"))\n$game_variables[139] =\
+        \ 9\n$game_variables[102] = 19 if $game_variables[102].to_i < 19\npfm_quest(:ch18_eighteen_roads, \"Eighteen Roads\", \"South-west through the Thornwar Marches\
+        \ to Wyrmrest. Gym 18. Then Crownhaven.\") if defined?(pfm_quest)\n$game_self_switches[[440, @event_id, \"A\"]] = true\n$game_map.need_refresh = true"}
   - cond:
-      var:
-      - 139
-      - 9
+      var: [139, 9]
     trigger: touch
     commands: []
 - type: event
   name: Ch18 Close Trigger 40
-  at:
-  - 40
-  - 64
+  at: [40, 64]
   pages:
   - trigger: touch
     commands: []
   - cond:
-      var:
-      - 139
-      - 8
+      var: [139, 8]
     trigger: touch
     through: true
     commands:
-    - script: "pbSEPlay(\"Wind\", 70, 90) rescue nil\n$game_screen.start_flash(Color.new(255,\
-        \ 232, 185, 85), 22) rescue nil\npbWait(0.5)\nif $game_switches[223]\n  Pokemon.play_cry(:OGERPON,\
-        \ 0, 78, 92) rescue nil\n  pbWait(0.55)\nend\npbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine:\
-        \ One badge left, little walker. Sigrun's.\"))\npbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine:\
-        \ She's the only Warden in Velmora who's harder to talk to than me.\"))\n\
-        pbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine: I can't come with you.\
-        \ Gloaming is the only place I'm true. Everywhere else, I'm just old.\"))\n\
-        $game_variables[139] = 9\n$game_variables[102] = 19 if $game_variables[102].to_i\
-        \ < 19\npfm_quest(:ch18_eighteen_roads, \"Eighteen Roads\", \"South-west through\
-        \ the Thornwar Marches to Wyrmrest. Gym 18. Then Crownhaven.\") if defined?(pfm_quest)\n\
-        $game_self_switches[[440, @event_id, \"A\"]] = true\n$game_map.need_refresh\
-        \ = true"
+    - {script: "pbSEPlay(\"Wind\", 70, 90) rescue nil\n$game_screen.start_flash(Color.new(255, 232, 185, 85), 22) rescue nil\npbWait(0.5)\nif $game_switches[223]\n\
+        \  Pokemon.play_cry(:OGERPON, 0, 78, 92) rescue nil\n  pbWait(0.55)\nend\npbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine: One badge left, little walker.\
+        \ Sigrun's.\"))\npbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine: She's the only Warden in Velmora who's harder to talk to than me.\"))\npbMessage(_INTL(\"\
+        \\\\pf[CELESTINE,neutral]Celestine: I can't come with you. Gloaming is the only place I'm true. Everywhere else, I'm just old.\"))\n$game_variables[139] =\
+        \ 9\n$game_variables[102] = 19 if $game_variables[102].to_i < 19\npfm_quest(:ch18_eighteen_roads, \"Eighteen Roads\", \"South-west through the Thornwar Marches\
+        \ to Wyrmrest. Gym 18. Then Crownhaven.\") if defined?(pfm_quest)\n$game_self_switches[[440, @event_id, \"A\"]] = true\n$game_map.need_refresh = true"}
   - cond:
-      var:
-      - 139
-      - 9
+      var: [139, 9]
     trigger: touch
     commands: []
 - type: event
   name: Ch18 Close Trigger 41
-  at:
-  - 41
-  - 64
+  at: [41, 64]
   pages:
   - trigger: touch
     commands: []
   - cond:
-      var:
-      - 139
-      - 8
+      var: [139, 8]
     trigger: touch
     through: true
     commands:
-    - script: "pbSEPlay(\"Wind\", 70, 90) rescue nil\n$game_screen.start_flash(Color.new(255,\
-        \ 232, 185, 85), 22) rescue nil\npbWait(0.5)\nif $game_switches[223]\n  Pokemon.play_cry(:OGERPON,\
-        \ 0, 78, 92) rescue nil\n  pbWait(0.55)\nend\npbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine:\
-        \ One badge left, little walker. Sigrun's.\"))\npbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine:\
-        \ She's the only Warden in Velmora who's harder to talk to than me.\"))\n\
-        pbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine: I can't come with you.\
-        \ Gloaming is the only place I'm true. Everywhere else, I'm just old.\"))\n\
-        $game_variables[139] = 9\n$game_variables[102] = 19 if $game_variables[102].to_i\
-        \ < 19\npfm_quest(:ch18_eighteen_roads, \"Eighteen Roads\", \"South-west through\
-        \ the Thornwar Marches to Wyrmrest. Gym 18. Then Crownhaven.\") if defined?(pfm_quest)\n\
-        $game_self_switches[[440, @event_id, \"A\"]] = true\n$game_map.need_refresh\
-        \ = true"
+    - {script: "pbSEPlay(\"Wind\", 70, 90) rescue nil\n$game_screen.start_flash(Color.new(255, 232, 185, 85), 22) rescue nil\npbWait(0.5)\nif $game_switches[223]\n\
+        \  Pokemon.play_cry(:OGERPON, 0, 78, 92) rescue nil\n  pbWait(0.55)\nend\npbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine: One badge left, little walker.\
+        \ Sigrun's.\"))\npbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine: She's the only Warden in Velmora who's harder to talk to than me.\"))\npbMessage(_INTL(\"\
+        \\\\pf[CELESTINE,neutral]Celestine: I can't come with you. Gloaming is the only place I'm true. Everywhere else, I'm just old.\"))\n$game_variables[139] =\
+        \ 9\n$game_variables[102] = 19 if $game_variables[102].to_i < 19\npfm_quest(:ch18_eighteen_roads, \"Eighteen Roads\", \"South-west through the Thornwar Marches\
+        \ to Wyrmrest. Gym 18. Then Crownhaven.\") if defined?(pfm_quest)\n$game_self_switches[[440, @event_id, \"A\"]] = true\n$game_map.need_refresh = true"}
   - cond:
-      var:
-      - 139
-      - 9
+      var: [139, 9]
     trigger: touch
     commands: []
 - type: event
   name: Ch18 Close Trigger 42
-  at:
-  - 42
-  - 64
+  at: [42, 64]
   pages:
   - trigger: touch
     commands: []
   - cond:
-      var:
-      - 139
-      - 8
+      var: [139, 8]
     trigger: touch
     through: true
     commands:
-    - script: "pbSEPlay(\"Wind\", 70, 90) rescue nil\n$game_screen.start_flash(Color.new(255,\
-        \ 232, 185, 85), 22) rescue nil\npbWait(0.5)\nif $game_switches[223]\n  Pokemon.play_cry(:OGERPON,\
-        \ 0, 78, 92) rescue nil\n  pbWait(0.55)\nend\npbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine:\
-        \ One badge left, little walker. Sigrun's.\"))\npbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine:\
-        \ She's the only Warden in Velmora who's harder to talk to than me.\"))\n\
-        pbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine: I can't come with you.\
-        \ Gloaming is the only place I'm true. Everywhere else, I'm just old.\"))\n\
-        $game_variables[139] = 9\n$game_variables[102] = 19 if $game_variables[102].to_i\
-        \ < 19\npfm_quest(:ch18_eighteen_roads, \"Eighteen Roads\", \"South-west through\
-        \ the Thornwar Marches to Wyrmrest. Gym 18. Then Crownhaven.\") if defined?(pfm_quest)\n\
-        $game_self_switches[[440, @event_id, \"A\"]] = true\n$game_map.need_refresh\
-        \ = true"
+    - {script: "pbSEPlay(\"Wind\", 70, 90) rescue nil\n$game_screen.start_flash(Color.new(255, 232, 185, 85), 22) rescue nil\npbWait(0.5)\nif $game_switches[223]\n\
+        \  Pokemon.play_cry(:OGERPON, 0, 78, 92) rescue nil\n  pbWait(0.55)\nend\npbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine: One badge left, little walker.\
+        \ Sigrun's.\"))\npbMessage(_INTL(\"\\\\pf[CELESTINE,neutral]Celestine: She's the only Warden in Velmora who's harder to talk to than me.\"))\npbMessage(_INTL(\"\
+        \\\\pf[CELESTINE,neutral]Celestine: I can't come with you. Gloaming is the only place I'm true. Everywhere else, I'm just old.\"))\n$game_variables[139] =\
+        \ 9\n$game_variables[102] = 19 if $game_variables[102].to_i < 19\npfm_quest(:ch18_eighteen_roads, \"Eighteen Roads\", \"South-west through the Thornwar Marches\
+        \ to Wyrmrest. Gym 18. Then Crownhaven.\") if defined?(pfm_quest)\n$game_self_switches[[440, @event_id, \"A\"]] = true\n$game_map.need_refresh = true"}
   - cond:
-      var:
-      - 139
-      - 9
+      var: [139, 9]
     trigger: touch
     commands: []
 - type: event
   name: Lantern Keeper
-  at:
-  - 18
-  - 37
+  at: [18, 37]
   pages:
-  - graphic:
-      sprite: NPC 11
-      dir: down
-      opacity: 255
+  - graphic: {sprite: NPC 11, dir: down, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Lantern Keeper: Every lamp in Gloaming burns moth-pollen oil. Stay on the lit
-      stones when dusk thickens!'
+    commands: ['Lantern Keeper: Every lamp in Gloaming burns moth-pollen oil. Stay on the lit stones when dusk thickens!']
 - type: event
   name: Root-Gardener
-  at:
-  - 54
-  - 36
+  at: [54, 36]
   pages:
-  - graphic:
-      sprite: NPC 08
-      dir: down
-      opacity: 255
+  - graphic: {sprite: NPC 08, dir: down, opacity: 255}
     trigger: action
     move: fixed
-    commands:
-    - 'Root-Gardener: Our cottages aren''t hammered together — we sing saplings into
-      rooms over thirty winters. The Great Tree shares its bark with anyone who keeps
-      the oath.'
+    commands: ['Root-Gardener: Our cottages aren''t hammered together — we sing saplings into rooms over thirty winters. The Great Tree shares its bark with anyone
+        who keeps the oath.']
 - type: item
   name: Item (Fairy Feather)
-  at:
-  - 73
-  - 63
+  at: [73, 63]
   item: FAIRYFEATHER
   hidden: false
 - type: item
   name: Item (Shiny Stone)
-  at:
-  - 11
-  - 61
+  at: [11, 61]
   item: SHINYSTONE
   hidden: false
 - type: item
   name: HiddenItem (Magical Seed)
-  at:
-  - 53
-  - 63
+  at: [53, 63]
   item: MAGICALSEED
   hidden: true
 - type: event
   name: Quiet Way Lantern Board
-  at:
-  - 38
-  - 11
+  at: [38, 11]
   pages:
   - trigger: action
     commands:
-    - script: "if defined?(pf_trial_board)\n  pf_trial_board(:ELOWEN)\nelse\n  pbMessage(_INTL(\"\
-        QUIET WAY LANTERN BOARD — Elowen Trials posted beneath the Great Tree.\"))\n\
-        end"
+    - {script: "if defined?(pf_trial_board)\n  pf_trial_board(:ELOWEN)\nelse\n  pbMessage(_INTL(\"QUIET WAY LANTERN BOARD — Elowen Trials posted beneath the Great\
+        \ Tree.\"))\nend"}
 - type: sign
   name: Gloaming Town Sign
-  at:
-  - 16
-  - 36
+  at: [16, 36]
   post: false
-  text: GLOAMING — 'Houses grown, not built. Speak only what is true; ask what every
-    bargain costs.'
+  text: GLOAMING — 'Houses grown, not built. Speak only what is true; ask what every bargain costs.'
 - type: sign
   name: Storybook Cloister Sign
-  at:
-  - 54
-  - 14
+  at: [54, 14]
   post: false
-  text: GLOAMING GYM 17 — THE STORYBOOK CLOISTER. Warden Celestine Aubade (Fairy /
-    :FAIRY_TALE Double Battle).
+  text: GLOAMING GYM 17 — THE STORYBOOK CLOISTER. Warden Celestine Aubade (Fairy / :FAIRY_TALE Double Battle).
 - type: sign
   name: Great Tree Sign
-  at:
-  - 28
-  - 16
+  at: [28, 16]
   post: false
   text: THE GREAT TREE ROOTS — Dusk-Chapel of the Hymn of Return.
 - type: sign
   name: Dusk-Garden Sign
-  at:
-  - 16
-  - 54
+  at: [16, 54]
   post: false
   text: QUEEN MAELIS'S DUSK-GARDEN — 'Forty years of twilight roses.'
-- name: 'Ch18: Bakery Booth (Phrasing)'
+- type: event
+  name: 'Quest: Dreamwalker'
+  at: [43, 33]
   pages:
-  - graphic:
-      sprite: JUNO
-      dir: down
+  - graphic: {sprite: NPC 14, dir: down}
     trigger: action
     move: fixed
     commands:
-    - '\pf[JUNO,happy,,Juno Hale]Juno: Try the dusk-honey cakes! The baker swore they
-      were "fairly baked" and Celestine glared at him for five solid minutes.'
-    - '\pf[CELESTINE,neutral,,Celestine Aubade]Celestine: In Elowen, one does not
-      throw around the word "fair" lightly over pastries.'
-    - script: $game_variables[139] = 4 if $game_variables[139] < 4
-  type: event
-  at:
-  - 45
-  - 33
-- name: 'Ch18: Lantern-Moth Peddler (Fair Bargain)'
-  pages:
-  - graphic:
-      sprite: NPC 24
-      dir: down
-    trigger: action
-    move: fixed
-    commands:
-    - 'Lantern-Moth Peddler: A fair bargain for a weary traveler? Give me just your
-      shadow for one night, and every lantern in Gloaming will light your way.'
-    - choices:
-      - Refuse — ask what it costs first.
-      - Accept the bargain blindly.
-      cancel: 1
-      branches:
-      - - 'Lantern-Moth Peddler: Wise child. Celestine taught you well. Keep your
-          shadow.'
-      - - script: 'pfm_go_moths
-
-            Prismfall.game_over(:GO_FAIR_BARGAIN)'
-  type: event
-  at:
-  - 45
-  - 35
-- name: 'Ch18: War Envoys (Chapel Steps)'
-  pages:
-  - graphic:
-      sprite: trainer_ASHKAAR_OFFICER
-      dir: down
-    trigger: action
-    move: fixed
-    commands:
-    - 'Ashkaar Envoy: Reshiram wakes in the east, traveler! Speak for truth — bring
-      the Flame to the Glass Dunes!'
-    - 'Isenmar Envoy: Kyogre answers the northern tide! Help us calm the storm before
-      the Dry Tide breaks!'
-    - choices:
-      - Answer Ashkaar (Wake Reshiram)
-      - Answer Isenmar (Calm Kyogre)
-      - Answer neither — walk between both armies
-      cancel: 3
-      branches:
-      - - script: pf_choose(:war_legend, :wake_reshiram)
-        - 'Ashkaar Envoy: Then we meet on the Glass Dunes.'
-      - - script: pf_choose(:war_legend, :calm_kyogre)
-        - 'Isenmar Envoy: Then Isenmar''s horns will greet you on the Dry Tide.'
-      - - script: pf_choose(:war_legend, :neither)
-        - Both envoys fall silent. Celestine smiles faintly from the chapel arch.
-    - script: $game_variables[139] = 5 if $game_variables[139] < 5
-  type: event
-  at:
-  - 39
-  - 37
+    - {script: 'pf_trial_talk(:TRIAL_AN_SHIV)'}
 - name: 'Ruin Contract: Snuff the Dusk Lanterns'
   pages:
   - trigger: action
     through: true
     commands: []
-  - cond:
-      switch: RUIN_ROUTE_ACTIVE
-    graphic:
-      sprite: NPC 08
-      dir: down
+  - cond: {switch: RUIN_ROUTE_ACTIVE}
+    graphic: {sprite: NPC 08, dir: down}
     trigger: action
     move: fixed
     commands:
-    - script: pf_trial_talk(:TRIAL_RUIN_CT_MOTH_ASH)
+    - {script: 'pf_trial_talk(:TRIAL_RUIN_CT_MOTH_ASH)'}
   type: event
-  at:
-  - 42
-  - 34
-- type: event
-  name: 'Quest: Dreamwalker'
-  at:
-  - 43
-  - 33
-  pages:
-  - graphic:
-      sprite: NPC 14
-      dir: down
-    trigger: action
-    move: fixed
-    commands:
-    - script: pf_trial_talk(:TRIAL_AN_SHIV)
+  at: [42, 34]
 raw: data/raw/440.npy

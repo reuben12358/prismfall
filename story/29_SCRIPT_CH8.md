@@ -151,51 +151,91 @@ V129 = 2.
 Switch S119 CH8_WICK_DONE = ON. V129 = 3.
 ```
 
-## Map 223 — Mirefen Infirmary: **"Invoice"** → The Ledger → **`J2`** (`Lv 51–53` vs. Cap `52`!) (`V129 == 3 → 4`)
-*(Comedy Scene Ch8 `"Invoice"` from `15_COMEDY.md` gives warm breath right before Juno's heartbreak!)*
+## Map 223 & Map 220 — **"Invoice"**, **The Four-Friend Noodle Supper & Rotom's Polaroid** → The Ledger → **`J2`** (`Lv 51–53` vs. Cap `52`!) (`V129 == 3 → 4`)
+*(Comedy Scene Ch8 `"Invoice"` + warm found-family boardwalk supper give deep human warmth right before Juno's heartbreak!)*
 ```
 [portrait: CORVIN, deadpan] Sit. Tongue out. Follow the finger. Lovely. Your bill.
-(Received: INVOICE. Item 1: one heart attack, mine. Item 2: gauze. Item 3: Wenlow's face. TOTAL: ₽0.)
+[Received: INVOICE. Item 1: one heart attack, mine. Item 2: gauze. Item 3: Wenlow's face. TOTAL: ₽0.]
 > I'm fine.
   [portrait: CORVIN, angry] [emote: anger] You waded into a marsh that rains UPWARD! "Fine" is not on the menu!
-[portrait: WENLOW, happy] Doctor, they spoke to Brother Wick — and I brought hot MooMoo Milk!
-[portrait: CORVIN, deadpan] Wenlow, I am having an emotion. Do not assist.
-[portrait: WENLOW, panic] [emote: sweat] Sorry, Doctor! *(trips; tin tray clatters loudly!)*
-[portrait: CORVIN, sad] ...Item four. One tray.
+[portrait: WENLOW, happy] Doctor, they spoke to Brother Wick—and I brought hot MooMoo Milk AND Chansey helped keep the kettle warm!
+[Beside Wenlow's knee beams a round, pink CHANSEY—evolved straight from his Ch4 Ebbmouth baby Happiny, cradling a fresh egg carefully in its pouch!]
+[portrait: CORVIN, deadpan] Wenlow, I am having an emotion. Do not assist—and tell your Chansey to stop offering me eggs like I'm malnourished.
+[portrait: WENLOW, panic] [emote: sweat] Sorry, Doctor! [trips; tin tray clatters loudly—Chansey catches two cups smoothly without blinking!]
+[portrait: CORVIN, sad] ...Item four. One tray. Now take your friends outside for twenty minutes before all four of you ruin my floor.
 ```
-*(Evening in the dispensary. Juno alphabetizes Corvin's medicine records while Wenlow clears the tray. Suddenly Juno goes dead still over an off-the-books page.)*
+
+### EV "NEW — The Four-Friend Mirefen Noodle Supper & Rotom's One Polaroid" (Map 220, Lantern-Lit Boardwalk)
+```
+[Blue marsh-lanterns sway gently above four mismatched wooden crates outside Mirefen's steaming noodle cart. You, Juno, Rook, and Wenlow—with Chansey happily perched beside his apron and your foreign Starter curled warm beneath the bench—slurp bowls of Corvin's notoriously chewy 4/10 marsh noodles.]
+[name: Noodle-Cart Cook] [squinting over his ladle] Hoodie boy: three-point-five out of ten. You blow on broth like a Zenith tourist.
+[portrait: ROOK, panic] Hey! It's boiling! Wait—no, I'm not rating your broth back, I'm in recovery!
+[name: Noodle-Cart Cook] Apprentice kid: five out of ten. Dropped a chopstick in the marsh, grabbed a spare, didn't stop grinning. Better than Doctor Mott's two.
+[portrait: WENLOW, happy] Five out of ten! Hear that, Chansey?! We're practically local celebrities!
+[portrait: JUNO, happy] Look at your Happiny all grown up into a Chansey, Wenlow! She's already half a head taller than Sweetpea!
+[portrait: WENLOW, blush] Evolved right after our first week in the Quiet Ward! Whenever a kid's scared of the glass lamps, she hums and hands 'em a warm egg—never drops a single one, unlike me!
+[The laughter softens into quiet, contented clinking of spoons. Overhead, Zenith's iron underside hums far away while glowing blue marsh-spores drift past the pilings.]
+[portrait: JUNO, sad] ...Hey. Can I ask something weird? Suppose one day... all eighteen Plates just stopped pulling so hard.
+[name: Juno] No Bleed. No Fixing. No Wardens having to carry whole cities on their backs. What would you guys actually do?
+[portrait: JUNO, happy] Me? I'd plant an orchard where leaves actually turn orange in October and fall off the branches. And I'd make Aunt Elin show me how to bake plum cake properly.
+[portrait: ROOK, neutral] ...Huh. Nobody's ever asked me what happens after the stream ends.
+[portrait: ROOK, blush] Probably reopen my folks' old appliance shop on fourth tier. Fix kettles and radios by hand. Maybe... hang some decent curtains—if I know a weaver who stops yelling at me about my socks.
+[portrait: JUNO, smug] Oh, Tamsin would charge you double AND fix your posture! What about you, Wenlow?
+[Wenlow grins ear-to-ear, noodles dangling from his chopsticks as Chansey pats his elbow fondly.]
+[portrait: WENLOW, happy] Easy! A sunny clinic right by a real beach—like Ebbmouth without the stuttering river!
+[name: Wenlow] Wide open windows, zero leaks in the ceiling, sand tracked all across the doormat—and locking Dr. Mott's clinic door so we force him to actually take Sundays off!
+[name: Wenlow] You'd come visit too, right, \PN? We'll keep four chairs on the porch!
+[Without anyone asking, Rook's ROTOM drifts quietly two feet above the noodle cart. Its camera-lens doesn't blink red for broadcast—no livestream, no chat, no audience. Just one warm, sudden amber shutter-flash!]
+SE: polaroid_snap_whirr
+[A single small square of thermal photo paper slides straight out of Rotom's side slot and flutters onto the crate between the four bowls: YOU, JUNO, ROOK, AND WENLOW MID-LAUGH OVER MARSH NOODLES—Chansey waving a wooden spoon and your foreign Starter peeking joyfully over the rim.]
+[portrait: ROOK, shocked] [emote: sweat] Whoa—hey, Rotom! Strictly off-air, buddy, I told you—
+[Rook picks the warm square up—and his voice drops completely soft.]
+[portrait: ROOK, happy] ...Actually? Hang on. That came out kinda great.
+[portrait: JUNO, happy] Look at Wenlow's noodles halfway up his nose! Can I—no, wait, Wenlow, YOU keep it!
+[Wenlow takes the candid Polaroid gently with both hands, wiping broth off his thumb onto his oversized apron. He pops open the sticky lid of his dented bandage tin—pf_wenlow_tin—and tucks the photograph safely beneath the clean white gauze rolls.]
+[portrait: WENLOW, happy] Right under the bandages so the marsh damp can't touch it!
+[name: Wenlow] For when the clinic gets too dark. Thanks, guys—best supper I've had all year!
+[pf_set(:ch8_polaroid_taken, true) · pf_bond_add(:WENLOW, +2) · pf_bond_add(:ROOK, +1) · pf_bond_add(:JUNO, +1)]
+```
+
+[Evening back in the dispensary. Juno alphabetizes Corvin's medicine records while Wenlow tidies the tea shelf. Suddenly Juno goes dead still over an off-the-books page.]
 ```
 [portrait: JUNO, shocked] ...Wait.
-(Her fingers tremble along a neat line of Corvin's ink dated the exact night of Lumen's Shatter.)
+[Her fingers tremble along a neat line of Corvin's ink dated the exact night of Lumen's Shatter.]
 LEDGER ENTRY: "R.A. — severe Zap-Plate burn, left palm. Ash-bark mask. Smelled of Verdance lilies. Treated off-books."
 [portrait: JUNO, panic] R.A. ... Left palm. Verdance lilies.
-[portrait: JUNO, crying] No. No, he wrote to me! He said it was a tea kettle!
-[name: Juno] \PN — tell me it's a coincidence! Tell me somebody else has those initials!
-(Corvin steps into the doorway, face stone-still behind his mask.)
-[portrait: CORVIN, sad] ...Juno. Put the book down.
-[portrait: JUNO, angry] You TREATED him?! You knew?!
-[name: Juno] \PN — outside! Now! I can't breathe in here!
-(Juno bolts out onto the stilt-walk in the blue marsh light, tears spilling fast as she grabs her Poké Balls.)
-[portrait: JUNO, crying] Stop looking at me like you believe it too!
-[name: Juno] He's my UNCLE! He raised me! He wouldn't — he WOULDN'T!
-[name: Juno] Battle me! Right now! Don't say his name — just BATTLE me!
+[portrait: JUNO, crying] No. No, he wrote to me! He sent a letter to Duneholt! He swore he scalded it on the tea kettle!
+[name: Juno] \PN—tell me it's a coincidence! Tell me somebody else in Velmora has those exact initials!
+[Corvin steps into the doorway, face stone-still behind his half-mask.]
+[portrait: CORVIN, sad] ...Juno. Close the book.
+[portrait: JUNO, angry] You TREATED him?! You knew the whole time we were eating soup and didn't say a word?!
+[name: Juno] \PN—outside! Right now! I can't breathe in here!
+[Juno bolts out onto the wet stilt-walk in the blue marsh light, tears spilling fast as she fumbles her Poké Balls. Her hands shake so hard she nearly drops one—]
+[Out pops her loyal STEENEE "SWEETPEA", rushing straight up to Juno's knees as Juno gasps for breath!]
+[portrait: JUNO, crying] Stop looking at me like you believe it too, \PN!
+[name: Juno] He's my UNCLE! He taught me every plant name I know! He raised me—he WOULDN'T shatter a Plate! He wouldn't hurt a twelve-year-old boy!
+[Seeing Juno breaking apart on the dark planks, STEENEE plants itself fiercely beside her, throws back its head, and ERUPTS in towering emerald-and-crimson evolution light!]
+SE: evolution_fanfare_midscene
+[The stilt-walk glows vivid blossom-gold as Steenee grows tall, poised, and fiercely protective—EVOLVING INTO TSAREENA "SWEETPEA", draping one leafy ribbon gently across Juno's shaking wrist before turning blazing eyes straight onto you!]
+[portrait: JUNO, crying] ...Sweetpea? You're not letting me fall apart out here either, are you?
+[name: Juno] Battle me, \PN! Right now! Don't say his name—just BATTLE me!
 ```
 ```
 WARNING: PAST-CAP RIVAL CLASH! Panicked Juno Hale fields Lv 51–53 Pokémon (Player Cap: 52)!
 BATTLE: RIVAL_JUNO "Juno" (J2 — Full 6-Mon Team — Past-Cap Lv 51–53!)
-  Whimsicott (51) · Lilligant (51) · Starter-Evo (52) · Shiinotic (52) · Gardevoir "Veil" (52) · Ace: Tsareena (53)
+  Whimsicott (51) · Floette "Everbloom" (51) · Lilligant (52) · Shiinotic (52) · Roserade (52) · Ace: Tsareena "Sweetpea" (53)
 Field: :CORROSIVE_MIRE.
-Ace Line (sending out Tsareena):
-  [portrait: JUNO, crying] Please, Tsareena... tell me I'm wrong! Tell me he didn't do it!
+Ace Line (sending out newly evolved Tsareena "Sweetpea"):
+  [portrait: JUNO, crying] Please, Sweetpea... tell me I'm wrong! Tell me he didn't do it!
 LoseText: "...Why did it smell like lilies, \PN?"
 ```
 ```
-(WIN: Juno drops to the wet timber planks, sobbing into her sleeves. Without saying a word or making a single joke, Rook walks quietly out of the doorway, sits beside her on the boards, and sets a steaming mug of warm broth right next to her knee.)
-[portrait: ROOK, sad] ...Drink it while it's hot, Juno. I'm not saying anything. Just drink it.
-(Juno wraps both shaking hands around the mug, leaning slightly against Rook's shoulder.)
-(Behind you, Corvin rests one gaunt gloved hand on the closed off-the-books ledger.)
-[portrait: CORVIN, sad] Every night I treat hands without asking whose they are.
-[name: Corvin] If Meridian gets this page, they burn my ward down looking for the Mourner.
+[WIN: Juno drops straight onto the wet timber planks, sobbing into her sleeves while Tsareena kneels quietly beside her shoulder. Without saying a word or making a single joke, Rook walks softly out of the doorway, sits beside her on the boards, and sets a steaming mug of warm broth right next to her knee.]
+[portrait: ROOK, sad] ...Drink it while it's hot, Juno. I'm not saying anything. No advice, no spin. Just drink it.
+[Juno wraps both shaking hands around the mug, leaning her forehead gently against Rook's plain hoodie sleeve.]
+[Behind you, Corvin rests one gaunt gloved hand on the closed off-the-books ledger.]
+[portrait: CORVIN, sad] Every night I stitch hands without asking whose banners they carry.
+[name: Corvin] If Meridian's hounds see this page, they burn my Quiet Ward down looking for the Mourner.
 [name: Corvin] Tell me what you want done with it, \PN.
 ```
 **CHOICE `:mirefen_ledger`** *(Major Act II Choice; compatibility alias `:ch7_ledger`)*
@@ -203,15 +243,15 @@ LoseText: "...Why did it smell like lilies, \PN?"
 > Promise Corvin to keep his Hollow patient ledger buried. (bury)
   Script: pf_choose(:mirefen_ledger, :bury)
   [portrait: CORVIN, neutral] ...Thank you. A doctor keeps secrets or loses patients.
-  (+3 Corvin; Meridian arrests him later only on suspicion; Juno shielded until Ironreach hits full force!)
+  [+3 Corvin; Meridian arrests him later only on suspicion; Juno shielded until Ironreach hits full force!]
 > Share the Zap-burn clue with Professor Larch — she needs to know Sable set a trap. (report_larch)
   Script: pf_choose(:mirefen_ledger, :report_larch)
-  [portrait: JUNO, sad] ...You think somebody burned him on purpose? Still... you're writing his name down.
-  [portrait: CORVIN, sad] Careful who reads your mail, child. Meridian intercepts Gale Post.
-  (Accelerates Larch's discovery of Sable's false flag, softens Juno's shock slightly at Ironreach though -1 Juno now, leaks a trace to Meridian!)
+  [portrait: JUNO, sad] ...You think somebody burned him on purpose? Still... you're writing his name down on paper.
+  [portrait: CORVIN, sad] Careful who reads your mail, child. Meridian reads half the Gale Post before it dries.
+  [Accelerates Larch's discovery of Sable's false flag, softens Juno's shock slightly at Ironreach though -1 Juno now, leaks a trace to Meridian!]
 > Leak the ledger broadly to expose Verdance and Zenith both. (weaponize — silent Ruin seed!)
   Script: pf_choose(:mirefen_ledger, :report_larch); pfm_set(:ruin_seed_mirefen)
-  [portrait: CORVIN, angry] ...Cold hands, child. You've gone very cold.
+  [portrait: CORVIN, angry] ...Cold hands, child. You've gone very cold indeed.
 Switch S118 CH8_J2_DONE = ON. V129 = 4.
 ```
 
@@ -313,6 +353,6 @@ V129 = 7. V102 STORY_CHAPTER = 9.
 ## Trainers & Data Required (Chapter 8)
 - **Past-Cap Canyon Ambush (`Lv 53–54` vs. Cap `52`):** `MERIDIAN_DIRECTORATE` "Officers" (if `:ch7_drillsite == :hollow`).
 - **Past-Cap Brother Wick (`Lv 53–54` vs. Cap `52`):** `HOLLOW_WICK` (`Noctowl 53, Xatu 53, Chimecho 53, Spiritomb 54, Claydol 54, Dusknoir 54`, talkable down!).
-- **Past-Cap Rival `J2` `RIVAL_JUNO` (`Lv 51–53` vs. Cap `52`):** `Whimsicott (51), Lilligant (51), Starter-Evo (52), Shiinotic (52), Gardevoir "Veil" (52), Tsareena (53)`.
+- **Past-Cap Rival `J2` `RIVAL_JUNO` (`Lv 51–53` vs. Cap `52`):** `Whimsicott (51), Floette "Everbloom" (51), Lilligant (52), Shiinotic (52), Roserade (52), Tsareena "Sweetpea" (53)` *(evolved from Steenee right before J2!)*.
 - **Gym 7 `LEADER_CORVIN` (`Cap 52`, `:CORROSIVE_MIRE` Doubles):** `Amoonguss (49) + Crobat (49), Glimmora (50) + Drapion (50), Galarian Slowking (51) + Toxapex (52)`.
 - **Rewards:** **Vial Seal** (Badge 7, unlocks Cap `56`), `HM SURF`, `TM84 Poison Jab`.

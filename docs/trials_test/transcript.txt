@@ -50,12 +50,9 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Ashkaar Soldier Rekk sent out Sizzlipede!
     |     >> sent out (foe): Sizzlipede Lv.19 [FLASHFIRE]
     |   Go! Machoke!
-    |     >> sent out (player): Machoke Lv.23 [NOGUARD]
+    |     >> sent out (player): Machoke Lv.23 [GUTS]
     | ## FIELD CHANGE: NONE -> COLOSSEUM
     |   The crowd roars as the fighters enter the pit!
-    |   The crowd chanted for Machoke!
-    |     (anim: StatUp)
-    |   Machoke's Attack rose!
     | 
     | --- Turn 1 ---
     |   [Machoke 76/76 | Sizzlipede 52/52]
@@ -75,10 +72,9 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     | 
     | --- Turn 2 ---
     |   [Machoke 76/76 | Carkol 63/63]
-    |   Machoke used Low Sweep!
+    |   Machoke used Karate Chop!
     |   The pit erupted as Machoke pressed the attack!
     |     HP Carkol (foe): 63 -> 0 / 63
-    |   A critical hit!
     |   It's super effective!
     |   The opposing Carkol fainted!
     |     xx fainted: Carkol (foe)
@@ -98,29 +94,15 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Ashkaar Soldier Vasha sent out Capsakid!
     |     >> sent out (foe): Capsakid Lv.19 [CHLOROPHYLL]
     |   Go! Machoke!
-    |     >> sent out (player): Machoke Lv.23 [NOGUARD]
+    |     >> sent out (player): Machoke Lv.23 [GUTS]
     | ## FIELD CHANGE: NONE -> COLOSSEUM
     |   The crowd roars as the fighters enter the pit!
-    |   The crowd chanted for Machoke!
-    |     (anim: StatUp)
-    |   Machoke's Attack rose!
     | 
     | --- Turn 1 ---
     |   [Machoke 76/76 | Capsakid 52/52]
-    |   Machoke used Rock Tomb!
-    |     HP Capsakid (foe): 52 -> 1 / 52
-    |     (anim: StatDown)
-    |   The opposing Capsakid's Speed fell!
-    |   The opposing Capsakid used Growth!
-    |     (anim: StatUp)
-    |   The opposing Capsakid's Attack rose!
-    |   The opposing Capsakid's Special Attack rose!
-    |   (end of round)
-    | 
-    | --- Turn 2 ---
-    |   [Machoke 76/76 | Capsakid 1/52]
-    |   Machoke used Knock Off!
-    |     HP Capsakid (foe): 1 -> 0 / 52
+    |   Machoke used Low Sweep!
+    |   The pit erupted as Machoke pressed the attack!
+    |     HP Capsakid (foe): 52 -> 0 / 52
     |   The opposing Capsakid fainted!
     |     xx fainted: Capsakid (foe)
     |   The crowd went wild for Machoke!
@@ -132,11 +114,10 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Ashkaar Soldier Vasha sent out Houndour!
     |     >> sent out (foe): Houndour Lv.20 [EARLYBIRD]
     | 
-    | --- Turn 3 ---
+    | --- Turn 2 ---
     |   [Machoke 76/76 | Houndour 52/52]
-    |   The opposing Houndour used Bite!
-    |     HP Machoke (player): 76 -> 66 / 76
-    |   It's not very effective...
+    |   The opposing Houndour used Smog!
+    |   The opposing Houndour's attack missed!
     |   Machoke used Rock Tomb!
     |     HP Houndour (foe): 52 -> 0 / 52
     |   It's super effective!
@@ -158,21 +139,27 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Ashkaar Officer Brakka sent out Salandit!
     |     >> sent out (foe): Salandit Lv.20 [CORROSION]
     |   Go! Machoke!
-    |     >> sent out (player): Machoke Lv.23 [NOGUARD]
+    |     >> sent out (player): Machoke Lv.23 [GUTS]
     | ## FIELD CHANGE: NONE -> COLOSSEUM
     |   The crowd roars as the fighters enter the pit!
-    |   The crowd chanted for Machoke!
-    |     (anim: StatUp)
-    |   Machoke's Attack rose!
     | 
     | --- Turn 1 ---
-    |   [Machoke 66/76 | Salandit 54/54]
-    |   The opposing Salandit used Smog!
-    |     HP Machoke (player): 66 -> 58 / 76
-    |     (anim: Poison)
-    |   Machoke was poisoned!
+    |   [Machoke 76/76 | Salandit 54/54]
+    |   The opposing Salandit used Sweet Scent!
+    |     (anim: StatDown)
+    |   Machoke's evasiveness harshly fell!
+    |   Machoke used Low Sweep!
+    |   The pit erupted as Machoke pressed the attack!
+    |     HP Salandit (foe): 54 -> 27 / 54
+    |   It's not very effective...
+    |     (anim: StatDown)
+    |   The opposing Salandit's Speed fell!
+    |   (end of round)
+    | 
+    | --- Turn 2 ---
+    |   [Machoke 76/76 | Salandit 27/54]
     |   Machoke used Rock Tomb!
-    |     HP Salandit (foe): 54 -> 0 / 54
+    |     HP Salandit (foe): 27 -> 0 / 54
     |   It's super effective!
     |   The opposing Salandit fainted!
     |     xx fainted: Salandit (foe)
@@ -181,16 +168,14 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Machoke's Attack rose!
     |   Machoke got 222 Exp. Points!
     |   (end of round)
-    |     (anim: Poison)
-    |     HP Machoke (player): 58 -> 49 / 76
-    |   Machoke was hurt by poison!
     |   Ashkaar Officer Brakka is about to send out Numel. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Officer Brakka sent out Numel!
     |     >> sent out (foe): Numel Lv.20 [OBLIVIOUS]
     | 
-    | --- Turn 2 ---
-    |   [Machoke 49/76 POISON | Numel 59/59]
-    |   Machoke used Knock Off!
+    | --- Turn 3 ---
+    |   [Machoke 76/76 | Numel 59/59]
+    |   Machoke used Low Sweep!
+    |   The pit erupted as Machoke pressed the attack!
     |     HP Numel (foe): 59 -> 0 / 59
     |   The opposing Numel fainted!
     |     xx fainted: Numel (foe)
@@ -207,24 +192,20 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   Machoke forgot how to use Karate Chop. And...
     |   Machoke learned Vital Throw!
     |   (end of round)
-    |     (anim: Poison)
-    |     HP Machoke (player): 52 -> 43 / 79
-    |   Machoke was hurt by poison!
     | ## FIELD STAGE: COLOSSEUM is now stage 2
     |   Two down! The crowd is in a frenzy!
     |   Ashkaar Officer Brakka is about to send out Fletchinder. Will you switch your Pokémon?  [auto: No]
     |   Ashkaar Officer Brakka sent out Fletchinder!
     |     >> sent out (foe): Fletchinder Lv.21 [FLAMEBODY]
     | 
-    | --- Turn 3 ---
-    |   [Machoke 43/79 POISON | Fletchinder 62/62]
+    | --- Turn 4 ---
+    |   [Machoke 79/79 | Fletchinder 62/62]
     |   The opposing Fletchinder used Growl!
     |     (anim: StatDown)
     |   Machoke's Attack fell!
-    |   Machoke used Low Sweep!
-    |   The pit erupted as Machoke pressed the attack!
+    |   Machoke used Rock Tomb!
     |     HP Fletchinder (foe): 62 -> 0 / 62
-    |   It's not very effective...
+    |   It's super effective!
     |   The opposing Fletchinder fainted!
     |     xx fainted: Fletchinder (foe)
     |   The crowd went wild for Machoke!
@@ -243,19 +224,19 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |   field: COLOSSEUM | weather: None | terrain: None
     |   Oh! A wild Cinderpaw appeared!
     |   Go! Machoke!
-    |     >> sent out (player): Machoke Lv.24 [NOGUARD]
+    |     >> sent out (player): Machoke Lv.24 [GUTS]
     | ## FIELD CHANGE: NONE -> COLOSSEUM
     |   The crowd roars as the fighters enter the pit!
     |   Cinderpaw shakes its ember mane. The barge deck shudders under its paws!
-    |   The crowd chanted for Machoke!
-    |     (anim: StatUp)
-    |   Machoke's Attack rose!
     | 
     | --- Turn 1 ---
-    |   [Machoke 43/79 POISON | Cinderpaw 68/68]
-    |   The wild Cinderpaw used Headbutt!
-    |     HP Machoke (player): 43 -> 28 / 79
-    |   Machoke used Rock Tomb!
+    |   [Machoke 79/79 | Cinderpaw 68/68]
+    |   The wild Cinderpaw used Work Up!
+    |     (anim: StatUp)
+    |   The wild Cinderpaw's Attack rose!
+    |   The wild Cinderpaw's Special Attack rose!
+    |   Machoke used Low Sweep!
+    |   The pit erupted as Machoke pressed the attack!
     |     HP Cinderpaw (foe): 68 -> 1 / 68
     |   It's super effective!
     |     (anim: StatDown)
@@ -266,51 +247,22 @@ LOGIC-TEST OUTPUT (headless harness, real Essentials v21.1 code).
     |     (anim: StatUp)
     |   The wild Cinderpaw's Special Attack rose!
     |   (end of round)
-    |     (anim: Poison)
-    |     HP Machoke (player): 28 -> 19 / 79
-    |   Machoke was hurt by poison!
     | 
     | --- Turn 2 ---
-    |   [Machoke 19/79 POISON | Cinderpaw 68/68]
-    |   Good job, Machoke! Come back!
-    |     << recalled: Machoke (player)
-    |   You're in charge, Wartortle!
-    |     >> sent out (player): Wartortle Lv.23 [TORRENT]
+    |   [Machoke 79/79 | Cinderpaw 68/68]
     |   The wild Cinderpaw used Ember!
-    |     HP Wartortle (player): 67 -> 59 / 67
-    |   It's not very effective...
-    |   (end of round)
-    | 
-    | --- Turn 3 ---
-    |   [Wartortle 59/67 | Cinderpaw 68/68]
-    |   Wartortle used Water Pulse!
-    |     HP Cinderpaw (foe): 68 -> 13 / 68
-    |   It's super effective!
-    |   The wild Cinderpaw used Noble Roar!
-    |     (anim: StatDown)
-    |   Wartortle's Attack fell!
-    |   Wartortle's Special Attack fell!
-    |   (end of round)
-    | 
-    | --- Turn 4 ---
-    |   [Wartortle 59/67 | Cinderpaw 13/68]
-    |   Wartortle used Bite!
-    |     HP Cinderpaw (foe): 13 -> 1 / 68
-    |   The wild Cinderpaw flinched and couldn't move!
-    |   (end of round)
-    | 
-    | --- Turn 5 ---
-    |   [Wartortle 59/67 | Cinderpaw 1/68]
-    |   Wartortle used Aqua Tail!
-    |     HP Cinderpaw (foe): 1 -> 0 / 68
+    |     HP Machoke (player): 79 -> 57 / 79
+    |   Machoke used Vital Throw!
+    |   The pit erupted as Machoke pressed the attack!
+    |   Machoke slammed its foe into the cage!
+    |     HP Cinderpaw (foe): 68 -> 0 / 68
     |   It's super effective!
     |   The wild Cinderpaw fainted!
     |     xx fainted: Cinderpaw (foe)
-    |   The crowd went wild for Wartortle!
+    |   The crowd went wild for Machoke!
     |     (anim: StatUp)
-    |   Wartortle's Attack rose!
+    |   Machoke's Attack rose!
     |   Machoke got 270 Exp. Points!
-    |   Wartortle got 283 Exp. Points!
     |   battle result code: 1
     |   (overworld message) Tester obtained Litleo!
     |   (overworld message) Cinderpaw shakes its smoking mane, looks at the crew, looks at you... and trots over to sit at your feet.
@@ -1526,9 +1478,9 @@ RESULT: player lost after 2 turn(s)
     | 
     | --- Turn 1 ---
     |   [Snorlax 440/524 | Froslass 212/212]
-    |   The opposing Froslass used Ice Fang!
-    |   The frozen lake lent its cold to Ice Fang!
-    |     HP Snorlax (player): 440 -> 372 / 524
+    |   The opposing Froslass used Will-O-Wisp!
+    |     (anim: Burn)
+    |   Snorlax was burned!
     |   Snorlax used Heavy Slam!
     |     HP Froslass (foe): 212 -> 0 / 212
     |   It's super effective!
@@ -1538,22 +1490,47 @@ RESULT: player lost after 2 turn(s)
     |   Snorlax is at the level cap (Lv. 100) and can't gain Exp. Points.
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Snorlax (player): 372 -> 404 / 524
+    |     HP Snorlax (player): 440 -> 472 / 524
     |   Snorlax restored a little HP using its Leftovers!
+    |     (anim: Burn)
+    |     HP Snorlax (player): 472 -> 440 / 524
+    |   Snorlax was hurt by its burn!
     |   Chorister Lento is about to send out Hush. Will you switch your Pokémon?  [auto: No]
     |   Chorister Lento sent out Hush!
     |     >> sent out (foe): Hush Lv.71 @LEFTOVERS [ICEBODY]
     | 
     | --- Turn 2 ---
-    |   [Snorlax 404/524 | Hush 208/208]
+    |   [Snorlax 440/524 BURN | Hush 208/208]
     |   The opposing Hush used Freeze-Dry!
     |   The frozen lake lent its cold to Freeze-Dry!
-    |     HP Snorlax (player): 404 -> 323 / 524
+    |     HP Snorlax (player): 440 -> 354 / 524
     |   The cold sealed the cracks in the ice!
     |   Snorlax used Heavy Slam!
-    |     HP Hush (foe): 208 -> 0 / 208
+    |     HP Hush (foe): 208 -> 54 / 208
     |   It's super effective!
     |   The lake ice groaned and cracked! (2 more)
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Hush (foe): 54 -> 67 / 208
+    |   The opposing Hush restored a little HP using its Leftovers!
+    |     (anim: UseItem)
+    |     HP Snorlax (player): 354 -> 386 / 524
+    |   Snorlax restored a little HP using its Leftovers!
+    |     (anim: Burn)
+    |     HP Snorlax (player): 386 -> 354 / 524
+    |   Snorlax was hurt by its burn!
+    |     [ability: Hush (foe)'s Ice Body]
+    |     HP Hush (foe): 67 -> 80 / 208
+    |   The opposing Hush's HP was restored.
+    | 
+    | --- Turn 3 ---
+    |   [Snorlax 354/524 BURN | Hush 80/208]
+    |   The opposing Hush used Blizzard!
+    |   The frozen lake lent its cold to Blizzard!
+    |     HP Snorlax (player): 354 -> 211 / 524
+    |   The cold sealed the cracks in the ice!
+    |   Snorlax used Body Slam!
+    |     HP Hush (foe): 80 -> 0 / 208
     |   The opposing Hush fainted!
     |     xx fainted: Hush (foe)
     |   You defeated Chorister Lento!
@@ -1622,9 +1599,9 @@ RESULT: player lost after 2 turn(s)
     |   Tall grass ripples in the breeze across the meadow.
     | 
     | --- Turn 1 ---
-    |   [Snorlax 323/524 | Murkrow 127/127]
+    |   [Snorlax 211/524 BURN | Murkrow 127/127]
     |   The opposing Murkrow used Wing Attack!
-    |     HP Snorlax (player): 323 -> 303 / 524
+    |     HP Snorlax (player): 211 -> 191 / 524
     |   Snorlax used Body Slam!
     |   Snorlax stampeded through the tall grass!
     |     HP Murkrow (foe): 127 -> 0 / 127
@@ -1633,16 +1610,76 @@ RESULT: player lost after 2 turn(s)
     |   Snorlax is at the level cap (Lv. 100) and can't gain Exp. Points.
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Snorlax (player): 303 -> 335 / 524
+    |     HP Snorlax (player): 191 -> 223 / 524
     |   Snorlax restored a little HP using its Leftovers!
+    |     (anim: Burn)
+    |     HP Snorlax (player): 223 -> 191 / 524
+    |   Snorlax was hurt by its burn!
     |   Chorister Noct is about to send out Wick. Will you switch your Pokémon?  [auto: No]
     |   Chorister Noct sent out Wick!
     |     >> sent out (foe): Wick Lv.47 @SITRUSBERRY [INNERFOCUS]
     | 
     | --- Turn 2 ---
-    |   [Snorlax 335/524 | Wick 162/162]
-    |   Snorlax used Earthquake!
-    |     HP Wick (foe): 162 -> 0 / 162
+    |   [Snorlax 191/524 BURN | Wick 162/162]
+    |   Snorlax used Body Slam!
+    |   Snorlax stampeded through the tall grass!
+    |     HP Wick (foe): 162 -> 14 / 162
+    |     (anim: EatBerry)
+    |     HP Wick (foe): 14 -> 54 / 162
+    |   The opposing Wick restored its health using its Sitrus Berry!
+    |     (anim: Paralysis)
+    |   The opposing Wick is paralyzed! It may be unable to move!
+    |   The opposing Wick used Confuse Ray!
+    |     (anim: Confusion)
+    |   Snorlax became confused!
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Snorlax (player): 191 -> 223 / 524
+    |   Snorlax restored a little HP using its Leftovers!
+    |     (anim: Burn)
+    |     HP Snorlax (player): 223 -> 191 / 524
+    |   Snorlax was hurt by its burn!
+    | 
+    | --- Turn 3 ---
+    |   [Snorlax 191/524 BURN | Wick 54/162 PARALYSIS]
+    |     (anim: Confusion)
+    |   Snorlax is confused!
+    |     HP Snorlax (player): 191 -> 158 / 524
+    |   It hurt itself in its confusion!
+    |   The opposing Wick used Moonlight!
+    |     HP Wick (foe): 54 -> 135 / 162
+    |   The opposing Wick's HP was restored.
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Snorlax (player): 158 -> 190 / 524
+    |   Snorlax restored a little HP using its Leftovers!
+    |     (anim: Burn)
+    |     HP Snorlax (player): 190 -> 158 / 524
+    |   Snorlax was hurt by its burn!
+    | 
+    | --- Turn 4 ---
+    |   [Snorlax 158/524 BURN | Wick 135/162 PARALYSIS]
+    |     (anim: Confusion)
+    |   Snorlax is confused!
+    |     HP Snorlax (player): 158 -> 125 / 524
+    |   It hurt itself in its confusion!
+    |   The opposing Wick used Foul Play!
+    |     HP Snorlax (player): 125 -> 30 / 524
+    |   (end of round)
+    |     (anim: UseItem)
+    |     HP Snorlax (player): 30 -> 62 / 524
+    |   Snorlax restored a little HP using its Leftovers!
+    |     (anim: Burn)
+    |     HP Snorlax (player): 62 -> 30 / 524
+    |   Snorlax was hurt by its burn!
+    | 
+    | --- Turn 5 ---
+    |   [Snorlax 30/524 BURN | Wick 135/162 PARALYSIS]
+    |     (anim: Confusion)
+    |   Snorlax is confused!
+    |   Snorlax used Body Slam!
+    |   Snorlax stampeded through the tall grass!
+    |     HP Wick (foe): 135 -> 0 / 162
     |   The opposing Wick fainted!
     |     xx fainted: Wick (foe)
     |   You defeated Chorister Noct!
@@ -1712,60 +1749,47 @@ RESULT: player lost after 2 turn(s)
     |   Once upon a time, in a castle deep in the forest... the story begins!
     | 
     | --- Turn 1 ---
-    |   [Snorlax 335/524 | Florges 293/293]
+    |   [Snorlax 30/524 BURN | Florges 293/293]
     |   The opposing Florges used Moonblast!
     |   The storybook's magic sparkled through Moonblast!
-    |     HP Snorlax (player): 335 -> 175 / 524
-    |   Snorlax used Body Slam!
-    |     HP Florges (foe): 293 -> 100 / 293
+    |     HP Snorlax (player): 30 -> 0 / 524
+    |   Snorlax fainted!
+    |     xx fainted: Snorlax (player)
     |   (end of round)
-    |     (anim: UseItem)
-    |     HP Florges (foe): 100 -> 118 / 293
-    |   The opposing Florges restored a little HP using its Leftovers!
-    |     (anim: UseItem)
-    |     HP Snorlax (player): 175 -> 207 / 524
-    |   Snorlax restored a little HP using its Leftovers!
+    |   You're in charge, Metagross!
+    |     >> sent out (player): Metagross Lv.100 @LEFTOVERS [CLEARBODY]
     | 
     | --- Turn 2 ---
-    |   [Snorlax 207/524 | Florges 118/293]
-    |   The opposing Florges used Moonblast!
-    |   The storybook's magic sparkled through Moonblast!
-    |     HP Snorlax (player): 207 -> 45 / 524
-    |   Snorlax used Earthquake!
-    |     HP Florges (foe): 118 -> 0 / 293
+    |   [Metagross 364/364 | Florges 293/293]
+    |   The opposing Florges used Petal Blizzard!
+    |     HP Metagross (player): 364 -> 337 / 364
+    |   A critical hit!
+    |   It's not very effective...
+    |   Metagross used Meteor Mash!
+    |   Metagross charged in like a knight in shining armor!
+    |     HP Florges (foe): 293 -> 0 / 293
+    |   It's super effective!
     |   The opposing Florges fainted!
     |     xx fainted: Florges (foe)
-    |   Snorlax is at the level cap (Lv. 100) and can't gain Exp. Points.
+    |     (anim: StatUp)
+    |   Metagross's Attack rose!
+    |   Metagross is at the level cap (Lv. 100) and can't gain Exp. Points.
     |   (end of round)
     |     (anim: UseItem)
-    |     HP Snorlax (player): 45 -> 77 / 524
-    |   Snorlax restored a little HP using its Leftovers!
+    |     HP Metagross (player): 337 -> 359 / 364
+    |   Metagross restored a little HP using its Leftovers!
     |   Chorister Carol is about to send out Ribbon. Will you switch your Pokémon?  [auto: No]
     |   Chorister Carol sent out Ribbon!
     |     >> sent out (foe): Ribbon Lv.93 @SITRUSBERRY [PIXILATE]
     | 
     | --- Turn 3 ---
-    |   [Snorlax 77/524 | Ribbon 328/328]
-    |   The opposing Ribbon used Draining Kiss!
-    |   The storybook's magic sparkled through Draining Kiss!
-    |   True love's kiss!
-    |     HP Snorlax (player): 77 -> 0 / 524
-    |   Snorlax fainted!
-    |     xx fainted: Snorlax (player)
-    |   Snorlax had its energy drained!
-    |   (end of round)
-    |   You're in charge, Metagross!
-    |     >> sent out (player): Metagross Lv.100 @LEFTOVERS [CLEARBODY]
-    | 
-    | --- Turn 4 ---
-    |   [Metagross 364/364 | Ribbon 328/328]
+    |   [Metagross 359/364 | Ribbon 328/328]
     |   Metagross used Meteor Mash!
     |   Metagross charged in like a knight in shining armor!
     |     HP Ribbon (foe): 328 -> 0 / 328
     |   It's super effective!
     |   The opposing Ribbon fainted!
     |     xx fainted: Ribbon (foe)
-    |   Metagross is at the level cap (Lv. 100) and can't gain Exp. Points.
     |   You defeated Chorister Carol!
     |   And they all lived. That's the whole ending. They all lived.
     |   You got $5,580 for winning!
@@ -3029,10 +3053,13 @@ RESULT: player lost after 5 turn(s)
     |     >> sent out (player): Mightyena Lv.26 [INTIMIDATE]
     | ## FIELD CHANGE: NONE -> BLEED
     |   Reality frays at the edges... The Bleed is spreading!
-    |   The Bleed convulses... echoes of the Flower Garden tear through the battlefield!
+    |   The Bleed convulses... echoes of the Hollow Cathedral tear through the battlefield!
     |     [ability: Mightyena (player)'s Intimidate]
     |     (anim: StatDown)
     |   The wild Corsola's Attack fell!
+    |   The wild Corsola is at home among the restless dead.
+    |     (anim: StatUp)
+    |   The wild Corsola's Special Defense rose!
     | 
     | --- Turn 1 ---
     |   [Mightyena 80/80 | Corsola 68/68]
