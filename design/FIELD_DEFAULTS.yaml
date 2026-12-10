@@ -248,7 +248,7 @@ maps:
   173: {name: "Tidelock Gym - Basins (High Water)", kind: gym, field: WATER_SURFACE, built: true, battles: [trainer], source: spec, why: "world spec"}
   174: {name: "Tidelock Gym - Warden's Pool", kind: gym, field: WATER_SURFACE, built: true, battles: [trainer], source: spec, why: "world spec"}
   180: {name: "Lumen City - Concourse", kind: town, field: NEON_GRID, source: kingdom, why: "Zenith town default"}
-  181: {name: "Lumen City - Lowlight", kind: town, field: NEON_GRID, source: kingdom, why: "Zenith town default"}
+  181: {name: "Lumen City - Lowlight", kind: town, field: BACK_ALLEY, source: hand, why: "the Lowlight: the lanes under Lumen the Lattice lamps don't reach"}
   182: {name: "Lumen City Pokémon Center", kind: interior, field: NONE, source: name, why: "name: \"Pokémon Center\""}
   183: {name: "Lumen Arcade Dept. Store 1F", kind: interior, field: NONE, source: name, why: "name: \"Dept. Store\""}
   184: {name: "Lumen Arcade Dept. Store 2F", kind: interior, field: NONE, source: name, why: "name: \"Dept. Store\""}
@@ -363,9 +363,9 @@ maps:
   343: {name: "Lucent - Tribunal Ward", kind: town, field: MINDSCAPE, source: kingdom, why: "Antumbra town default"}
   344: {name: "Lucent Athenaeum - Great Reading Hall", kind: interior, field: MINDSCAPE, source: hand, why: "the Great Reading Hall: thought made real"}
   345: {name: "Lucent Athenaeum - Sealed Stacks", kind: dungeon, field: MINDSCAPE, source: hand, why: "sealed stacks of the Athenaeum"}
-  346: {name: "The Speculum - Mirror City", kind: town, field: INVERSE, source: hand, why: "the Speculum, the mirror city"}
+  346: {name: "The Speculum - Mirror City", kind: town, field: MIRROR_ARENA, source: hand, why: "the Speculum, the mirror city"}
   347: {name: "Palace of Glass - Gate of Veils", kind: town, field: INVERSE, source: name, why: "name: \"Palace\" (Antumbra)"}
-  348: {name: "Palace of Glass - Hall of Mirrors", kind: interior, field: INVERSE, source: name, why: "name: \"Palace\" (Antumbra)"}
+  348: {name: "Palace of Glass - Hall of Mirrors", kind: interior, field: MIRROR_ARENA, source: hand, why: "the Hall of Mirrors"}
   349: {name: "Palace of Glass - Veiled Throne", kind: interior, field: INVERSE, source: name, why: "name: \"Palace\" (Antumbra)"}
   350: {name: "Lucent Gym - Entrance", kind: gym, field: MINDSCAPE, source: spec, why: "world spec"}
   351: {name: "Lucent Gym - Puzzle Room 1", kind: gym, field: MINDSCAPE, source: spec, why: "world spec"}
@@ -429,7 +429,7 @@ maps:
   472: {name: "Wyrmrest Gym - Puzzle Room 2", kind: gym, field: DRAGONS_DEN, source: spec, why: "world spec"}
   473: {name: "Wyrmrest Gym - Puzzle Room 3", kind: gym, field: DRAGONS_DEN, source: spec, why: "world spec"}
   474: {name: "Wyrmrest Gym - Warden Arena", kind: gym, field: DRAGONS_DEN, source: spec, why: "world spec"}
-  480: {name: "Lower Crownhaven", kind: town, field: GRAND_STAGE, source: kingdom, why: "Crownhaven town default"}
+  480: {name: "Lower Crownhaven", kind: town, field: CITY, source: hand, why: "Lower Crownhaven: the capital's streets"}
   481: {name: "Crownhaven Pokémon Center", kind: interior, field: NONE, source: name, why: "name: \"Pokémon Center\""}
   482: {name: "Crownhaven - The Eighteen Gates", kind: town, field: GRAND_STAGE, source: kingdom, why: "Crownhaven town default"}
   483: {name: "Upper Crownhaven - Basilica Close", kind: town, field: GRAND_STAGE, source: kingdom, why: "Crownhaven town default"}
@@ -445,8 +445,8 @@ maps:
   493: {name: "Concordance Spire - Lobby (Battle Tower)", kind: interior, field: NONE, source: hand, why: "Battle Tower lobby"}
   494: {name: "Concordance Spire - Arena", kind: interior, field: GRAND_STAGE, source: hand, why: "Battle Tower arena (postgame)"}
   495: {name: "Temple-Arena of the Blessing - Processional Plaza", kind: town, field: GRAND_STAGE, source: hand, why: "Temple-Arena processional (Festival)"}
-  496: {name: "Lower Crownhaven - Market Ring", kind: town, field: GRAND_STAGE, source: name, why: "name: \"Ring\" (Crownhaven)"}
-  497: {name: "Lower Crownhaven - Pilgrims' Quarter", kind: town, field: GRAND_STAGE, source: kingdom, why: "Crownhaven town default"}
+  496: {name: "Lower Crownhaven - Market Ring", kind: town, field: CITY, source: hand, why: "Lower Crownhaven's market ring: the capital's streets"}
+  497: {name: "Lower Crownhaven - Pilgrims' Quarter", kind: town, field: CITY, source: hand, why: "the Pilgrims' Quarter: the capital's streets"}
   498: {name: "Concordance Spire - Exterior", kind: town, field: GRAND_STAGE, source: hand, why: "Concordance Spire exterior"}
   499: {name: "Festival Grounds - Court of Eight Pavilions", kind: town, field: GRAND_STAGE, source: name, why: "name: \"Court\" (Crownhaven)"}
   520: {name: "The Ferrymen's Mile", kind: route, field: MEADOW, built: true, battles: [trainer], encounters: [Land, LandNight], source: hand, why: "coastal heath, gorse and tall grass"}
@@ -537,7 +537,7 @@ maps:
   668: {name: "Emberfall", kind: bleed_zone, field: BLEED, battles: [], encounters: [Land], source: spec, why: "world spec"}
   670: {name: "Glasswake", kind: town, field: ASHEN_WASTE, source: borderland, why: "blend of Ashkaar/Ossaria"}
   671: {name: "Glasswake Pokémon Center", kind: interior, field: NONE, source: name, why: "name: \"Pokémon Center\""}
-  672: {name: "The Long Drop", kind: route, field: SCRAPYARD, battles: [trainer], encounters: [Land], source: hand, why: "ROUTES.yaml: The winding-tower and the cage lift."}
+  672: {name: "The Long Drop", kind: route, field: BACK_ALLEY, battles: [trainer], encounters: [Land], source: hand, why: "ROUTES.yaml: The winding-tower and the cage lift. The way down into Nadir, worked by burglars, gamblers and cue balls: the Back Alley"}
   673: {name: "The Wyrmtongue", kind: route, field: VOLCANIC, battles: [trainer], encounters: [Land], source: hand, why: "ROUTES.yaml: The forked spit and the Warfort's beacon."}
   680: {name: "The Rootdeep", kind: route, field: CAVE, battles: [], encounters: [Cave], source: spec, why: "world spec"}
   681: {name: "Prism Falls", kind: route, field: RAINBOW, battles: [], encounters: [GoodRod, Land, OldRod, SuperRod, Water], source: spec, why: "world spec"}
@@ -550,7 +550,7 @@ maps:
   692: {name: "The Tailings", kind: route, field: SCRAPYARD, battles: [trainer], encounters: [Land], source: hand, why: "ROUTES.yaml: Grey waste cones and the entrance to Grudgestone Quarry."}
   693: {name: "The Briarway", kind: route, field: FAIRY_TALE, battles: [trainer], encounters: [Land], source: hand, why: "ROUTES.yaml: The clipped briar walls, the royal milestones, the Kingsgate ahead."}
   698: {name: "Hollow Sanctuary", kind: dungeon, field: SILKWOOD, source: hand, why: "Hollow Sanctuary in the old forest"}
-  699: {name: "Meridian Black Site", kind: dungeon, field: FACTORY, source: hand, why: "Meridian black site laboratories"}
+  699: {name: "Meridian Black Site", kind: dungeon, field: GLITCH, source: hand, why: "Meridian black site laboratories: the Lattice left running on the room itself"}
   700: {name: "The Hart's Run", kind: route, field: MEADOW, battles: [], encounters: [Land], source: kingdom, why: "Elowen route default"}
   701: {name: "The Hoarwood", kind: route, field: SNOWY_MOUNTAIN, battles: [], encounters: [Land], source: spec, why: "world spec"}
   703: {name: "Gossamer Heartwood", kind: dungeon, field: SILKWOOD, battles: [], encounters: [Land], source: spec, why: "world spec"}
@@ -572,7 +572,7 @@ maps:
   732: {name: "The Tetherline", kind: route, field: STORMFRONT, battles: [trainer], encounters: [Land], source: hand, why: "ROUTES.yaml: Cable gantries over a long drop."}
   740: {name: "Conductors' Causeway", kind: route, field: STORMFRONT, battles: [], encounters: [Land], source: spec, why: "world spec"}
   741: {name: "The Wired Wood", kind: route, field: SILKWOOD, battles: [], encounters: [Land], source: name, why: "name: \"Wood\""}
-  742: {name: "Mirror Mere", kind: route, field: MINDSCAPE, battles: [], encounters: [Land, Water], source: hand, why: "Mirror Mere: reflections that disagree"}
+  742: {name: "Mirror Mere", kind: route, field: MIRROR_ARENA, battles: [], encounters: [Land, Water], source: hand, why: "Mirror Mere: reflections that disagree. Water so still it is one mirror from shore to shore"}
   743: {name: "Antumbra Threshold", kind: dungeon, field: INVERSE, battles: [], encounters: [Land], source: spec, why: "world spec"}
   744: {name: "Stormwatch Spire 1F", kind: dungeon, field: STORMFRONT, battles: [], encounters: [Cave], source: spec, why: "world spec"}
   745: {name: "Stormwatch Spire 2F", kind: dungeon, field: STORMFRONT, battles: [], encounters: [Cave], source: spec, why: "world spec"}
@@ -608,7 +608,7 @@ maps:
   806: {name: "Giratina's Reverse Depths", kind: dungeon, field: INVERSE, battles: [], encounters: [Land], source: spec, why: "world spec"}
   808: {name: "The Hush", kind: bleed_zone, field: BLEED, battles: [], encounters: [Land], source: spec, why: "world spec"}
   810: {name: "The Dry Tide", kind: route, field: DESERT, battles: [trainer], encounters: [Land], source: hand, why: "ROUTES.yaml: Shell pavements and a stranded ship's ribs."}
-  811: {name: "The Smokestack Parade", kind: route, field: FACTORY, battles: [trainer], encounters: [Land], source: hand, why: "ROUTES.yaml: The numbered stacks and three shift-clocks."}
+  811: {name: "The Smokestack Parade", kind: route, field: CITY, battles: [trainer], encounters: [Land], source: hand, why: "ROUTES.yaml: The numbered stacks and three shift-clocks. A working street under the smoke: the City"}
   820: {name: "The Hanging Stair", kind: route, field: SCRAPYARD, battles: [], encounters: [Land], source: spec, why: "world spec"}
   821: {name: "The Drownings", kind: route, field: WATER_SURFACE, wild: BEACH, battles: [], encounters: [GoodRod, Land, OldRod, SuperRod, Water], source: spec, why: "world spec; wild: The Drownings is open sea with islets: wild battles on the islets are on the shore (surfing/fishing -> Water Surface)"}
   822: {name: "Under the Drownings", kind: dungeon, field: UNDERWATER, battles: [], encounters: [Land], source: spec, why: "world spec"}

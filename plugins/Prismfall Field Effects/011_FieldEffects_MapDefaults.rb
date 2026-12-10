@@ -50,7 +50,7 @@ module FieldEffects
     173 => :WATER_SURFACE,   # Tidelock Gym - Basins (High Water)
     174 => :WATER_SURFACE,   # Tidelock Gym - Warden's Pool
     180 => :NEON_GRID,   # Lumen City - Concourse
-    181 => :NEON_GRID,   # Lumen City - Lowlight
+    181 => :BACK_ALLEY,   # Lumen City - Lowlight
     182 => :NONE,   # Lumen City Pok?mon Center
     183 => :NONE,   # Lumen Arcade Dept. Store 1F
     184 => :NONE,   # Lumen Arcade Dept. Store 2F
@@ -165,9 +165,9 @@ module FieldEffects
     343 => :MINDSCAPE,   # Lucent - Tribunal Ward
     344 => :MINDSCAPE,   # Lucent Athenaeum - Great Reading Hall
     345 => :MINDSCAPE,   # Lucent Athenaeum - Sealed Stacks
-    346 => :INVERSE,   # The Speculum - Mirror City
+    346 => :MIRROR_ARENA,   # The Speculum - Mirror City
     347 => :INVERSE,   # Palace of Glass - Gate of Veils
-    348 => :INVERSE,   # Palace of Glass - Hall of Mirrors
+    348 => :MIRROR_ARENA,   # Palace of Glass - Hall of Mirrors
     349 => :INVERSE,   # Palace of Glass - Veiled Throne
     350 => :MINDSCAPE,   # Lucent Gym - Entrance
     351 => :MINDSCAPE,   # Lucent Gym - Puzzle Room 1
@@ -231,7 +231,7 @@ module FieldEffects
     472 => :DRAGONS_DEN,   # Wyrmrest Gym - Puzzle Room 2
     473 => :DRAGONS_DEN,   # Wyrmrest Gym - Puzzle Room 3
     474 => :DRAGONS_DEN,   # Wyrmrest Gym - Warden Arena
-    480 => :GRAND_STAGE,   # Lower Crownhaven
+    480 => :CITY,   # Lower Crownhaven
     481 => :NONE,   # Crownhaven Pok?mon Center
     482 => :GRAND_STAGE,   # Crownhaven - The Eighteen Gates
     483 => :GRAND_STAGE,   # Upper Crownhaven - Basilica Close
@@ -247,8 +247,8 @@ module FieldEffects
     493 => :NONE,   # Concordance Spire - Lobby (Battle Tower)
     494 => :GRAND_STAGE,   # Concordance Spire - Arena
     495 => :GRAND_STAGE,   # Temple-Arena of the Blessing - Processional Plaza
-    496 => :GRAND_STAGE,   # Lower Crownhaven - Market Ring
-    497 => :GRAND_STAGE,   # Lower Crownhaven - Pilgrims' Quarter
+    496 => :CITY,   # Lower Crownhaven - Market Ring
+    497 => :CITY,   # Lower Crownhaven - Pilgrims' Quarter
     498 => :GRAND_STAGE,   # Concordance Spire - Exterior
     499 => :GRAND_STAGE,   # Festival Grounds - Court of Eight Pavilions
     520 => :MEADOW,   # The Ferrymen's Mile
@@ -339,7 +339,7 @@ module FieldEffects
     668 => :BLEED,   # Emberfall
     670 => :ASHEN_WASTE,   # Glasswake
     671 => :NONE,   # Glasswake Pok?mon Center
-    672 => :SCRAPYARD,   # The Long Drop
+    672 => :BACK_ALLEY,   # The Long Drop
     673 => :VOLCANIC,   # The Wyrmtongue
     680 => :CAVE,   # The Rootdeep
     681 => :RAINBOW,   # Prism Falls
@@ -352,7 +352,7 @@ module FieldEffects
     692 => :SCRAPYARD,   # The Tailings
     693 => :FAIRY_TALE,   # The Briarway
     698 => :SILKWOOD,   # Hollow Sanctuary
-    699 => :FACTORY,   # Meridian Black Site
+    699 => :GLITCH,   # Meridian Black Site
     700 => :MEADOW,   # The Hart's Run
     701 => :SNOWY_MOUNTAIN,   # The Hoarwood
     703 => :SILKWOOD,   # Gossamer Heartwood
@@ -374,7 +374,7 @@ module FieldEffects
     732 => :STORMFRONT,   # The Tetherline
     740 => :STORMFRONT,   # Conductors' Causeway
     741 => :SILKWOOD,   # The Wired Wood
-    742 => :MINDSCAPE,   # Mirror Mere
+    742 => :MIRROR_ARENA,   # Mirror Mere
     743 => :INVERSE,   # Antumbra Threshold
     744 => :STORMFRONT,   # Stormwatch Spire 1F
     745 => :STORMFRONT,   # Stormwatch Spire 2F
@@ -410,7 +410,7 @@ module FieldEffects
     806 => :INVERSE,   # Giratina's Reverse Depths
     808 => :BLEED,   # The Hush
     810 => :DESERT,   # The Dry Tide
-    811 => :FACTORY,   # The Smokestack Parade
+    811 => :CITY,   # The Smokestack Parade
     820 => :SCRAPYARD,   # The Hanging Stair
     821 => :WATER_SURFACE,   # The Drownings
     822 => :UNDERWATER,   # Under the Drownings

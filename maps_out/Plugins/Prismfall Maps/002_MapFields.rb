@@ -51,7 +51,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[173] = :WATER_SURFACE   # Tidelock Gym - Basins (High Water)
   FieldEffects::MAP_FIELDS[174] = :WATER_SURFACE   # Tidelock Gym - Warden's Pool
   FieldEffects::MAP_FIELDS[180] = :NEON_GRID   # Lumen City - The Concourse
-  FieldEffects::MAP_FIELDS[181] = :NEON_GRID   # Lumen City - The Lowlight
+  FieldEffects::MAP_FIELDS[181] = :BACK_ALLEY   # Lumen City - The Lowlight
   FieldEffects::MAP_FIELDS[182] = :NONE   # Lumen Pokémon Center
   FieldEffects::MAP_FIELDS[183] = :NONE   # Lumen Arcade 1F
   FieldEffects::MAP_FIELDS[184] = :NONE   # Lumen Arcade Dept. Store 2F
@@ -172,9 +172,9 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[343] = :MINDSCAPE   # Lucent - Tribunal Ward
   FieldEffects::MAP_FIELDS[344] = :MINDSCAPE   # Lucent Athenaeum - Great Reading Hall
   FieldEffects::MAP_FIELDS[345] = :MINDSCAPE   # Lucent Athenaeum - Sealed Stacks
-  FieldEffects::MAP_FIELDS[346] = :INVERSE   # The Speculum - Mirror City
+  FieldEffects::MAP_FIELDS[346] = :MIRROR_ARENA   # The Speculum - Mirror City
   FieldEffects::MAP_FIELDS[347] = :INVERSE   # Palace of Glass - Gate of Veils
-  FieldEffects::MAP_FIELDS[348] = :INVERSE   # Palace of Glass - Hall of Mirrors
+  FieldEffects::MAP_FIELDS[348] = :MIRROR_ARENA   # Palace of Glass - Hall of Mirrors
   FieldEffects::MAP_FIELDS[349] = :INVERSE   # Palace of Glass - Veiled Throne
   FieldEffects::MAP_FIELDS[350] = :MINDSCAPE   # Lucent Gym - Entrance
   FieldEffects::MAP_FIELDS[351] = :MINDSCAPE   # Lucent Gym - Puzzle Room 1
@@ -245,7 +245,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[472] = :DRAGONS_DEN   # Wyrmrest Gym - Puzzle Room 2
   FieldEffects::MAP_FIELDS[473] = :DRAGONS_DEN   # Wyrmrest Gym - Puzzle Room 3
   FieldEffects::MAP_FIELDS[474] = :DRAGONS_DEN   # Wyrmrest Gym - Warden Arena
-  FieldEffects::MAP_FIELDS[480] = :GRAND_STAGE   # Lower Crownhaven
+  FieldEffects::MAP_FIELDS[480] = :CITY   # Lower Crownhaven
   FieldEffects::MAP_FIELDS[481] = :NONE   # Crownhaven Pokémon Center
   FieldEffects::MAP_FIELDS[482] = :GRAND_STAGE   # Crownhaven - The Eighteen Gates
   FieldEffects::MAP_FIELDS[483] = :GRAND_STAGE   # Upper Crownhaven - Basilica Close
@@ -261,8 +261,8 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[493] = :NONE   # Concordance Spire - Lobby (Battle Tower)
   FieldEffects::MAP_FIELDS[494] = :GRAND_STAGE   # Concordance Spire - Arena
   FieldEffects::MAP_FIELDS[495] = :GRAND_STAGE   # Temple-Arena of the Blessing - Processional Plaza
-  FieldEffects::MAP_FIELDS[496] = :GRAND_STAGE   # Lower Crownhaven - Market Ring
-  FieldEffects::MAP_FIELDS[497] = :GRAND_STAGE   # Lower Crownhaven - Pilgrims' Quarter
+  FieldEffects::MAP_FIELDS[496] = :CITY   # Lower Crownhaven - Market Ring
+  FieldEffects::MAP_FIELDS[497] = :CITY   # Lower Crownhaven - Pilgrims' Quarter
   FieldEffects::MAP_FIELDS[498] = :GRAND_STAGE   # Concordance Spire - Exterior
   FieldEffects::MAP_FIELDS[499] = :GRAND_STAGE   # Festival Grounds - Court of Eight Pavilions
   FieldEffects::MAP_FIELDS[520] = :MEADOW   # The Ferrymen's Mile
@@ -354,7 +354,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[668] = :BLEED   # Emberfall
   FieldEffects::MAP_FIELDS[670] = :ASHEN_WASTE   # Glasswake
   FieldEffects::MAP_FIELDS[671] = :NONE   # Glasswake Pokémon Center
-  FieldEffects::MAP_FIELDS[672] = :SCRAPYARD   # The Long Drop
+  FieldEffects::MAP_FIELDS[672] = :BACK_ALLEY   # The Long Drop
   FieldEffects::MAP_FIELDS[673] = :VOLCANIC   # The Wyrmtongue
   FieldEffects::MAP_FIELDS[680] = :CAVE   # The Rootdeep
   FieldEffects::MAP_FIELDS[681] = :RAINBOW   # Prism Falls
@@ -367,7 +367,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[692] = :SCRAPYARD   # The Tailings
   FieldEffects::MAP_FIELDS[693] = :FAIRY_TALE   # The Briarway
   FieldEffects::MAP_FIELDS[698] = :SILKWOOD   # Hollow Sanctuary
-  FieldEffects::MAP_FIELDS[699] = :FACTORY   # Meridian Black Site
+  FieldEffects::MAP_FIELDS[699] = :GLITCH   # Meridian Black Site
   FieldEffects::MAP_FIELDS[700] = :MEADOW   # The Hart's Run
   FieldEffects::MAP_FIELDS[701] = :SNOWY_MOUNTAIN   # The Hoarwood
   FieldEffects::MAP_FIELDS[703] = :SILKWOOD   # Gossamer Heartwood
@@ -389,7 +389,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[732] = :STORMFRONT   # The Tetherline
   FieldEffects::MAP_FIELDS[740] = :STORMFRONT   # Conductors' Causeway
   FieldEffects::MAP_FIELDS[741] = :SILKWOOD   # The Wired Wood
-  FieldEffects::MAP_FIELDS[742] = :MINDSCAPE   # Mirror Mere
+  FieldEffects::MAP_FIELDS[742] = :MIRROR_ARENA   # Mirror Mere
   FieldEffects::MAP_FIELDS[743] = :INVERSE   # Antumbra Threshold
   FieldEffects::MAP_FIELDS[744] = :STORMFRONT   # Stormwatch Spire 1F
   FieldEffects::MAP_FIELDS[745] = :STORMFRONT   # Stormwatch Spire 2F
@@ -425,7 +425,7 @@ if defined?(FieldEffects) && FieldEffects.const_defined?(:MAP_FIELDS)
   FieldEffects::MAP_FIELDS[806] = :INVERSE   # Giratina's Reverse Depths
   FieldEffects::MAP_FIELDS[808] = :BLEED   # The Hush
   FieldEffects::MAP_FIELDS[810] = :DESERT   # The Dry Tide
-  FieldEffects::MAP_FIELDS[811] = :FACTORY   # The Smokestack Parade
+  FieldEffects::MAP_FIELDS[811] = :CITY   # The Smokestack Parade
   FieldEffects::MAP_FIELDS[820] = :SCRAPYARD   # The Hanging Stair
   FieldEffects::MAP_FIELDS[821] = :WATER_SURFACE   # The Drownings
   FieldEffects::MAP_FIELDS[822] = :UNDERWATER   # Under the Drownings

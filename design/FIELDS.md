@@ -1120,6 +1120,97 @@ The bottom of the world. Gravity never lets up, every Pokemon weighs twice what 
 
 **Seed (TELLURICSEED):** DEFENSE +1; special effect.
 
+## Back Alley (`:BACK_ALLEY`)
+
+*Synthetic field. Backdrop `field_back_alley`. Nature Power: BEATUP. Natural type: DARK.*
+
+> Eyes follow you from every doorway...
+
+The lanes nobody lights. Dirty fighting, knives and stingers and pickpockets rule; nothing mends properly here, and it is no place for fairytales. Enough noise brings the watch, and the fight spills into the open street.
+
+- Healing is cut by a third: every move, item, berry or ability that restores HP restores 2/3 of it (a full restore is not cut).
+- Physical Dark moves x1.5. Bug, Poison and Steel x1.3. Fairy x0.5. A move named below takes its own boost instead.
+- A knife in the dark x1.5: X-Scissor, Fury Cutter, Night Slash, Sacred Sword, Air Slash, Aerial Ace, Air Cutter, Leaf Blade, Razor Leaf, Slash, Cut, Cross Poison, Psycho Cut, Razor Shell, Solar Blade, Behemoth Blade, Ceaseless Edge, Stone Axe, Aqua Cutter, Dragon Claw, Dire Claw, Shadow Claw, Metal Claw, Crush Claw.
+- Watch your back x1.5: Horn Attack, Fury Attack, Poison Sting, Twineedle, Pin Missile, Peck, Drill Peck, Megahorn, Poison Jab, Needle Arm, Pluck, Drill Run, Horn Leech, Fell Stinger, Smart Strike, Branch Poke, False Surrender, Glacial Lance.
+- Street moves x1.5: Steamroller, Smog, Beat Up, Pay Day, Infestation, Spectral Thief, Shadow Sneak, Techno Blast, First Impression (also Dark type).
+- Thief and Covet x2 when there is something to take (the user holds nothing and the target's item can be taken).
+- Smog and Poison Gas never miss, and whoever they leave poisoned is badly poisoned.
+- On entry: Pickpocket and Merciless +1 Attack; Magician +1 Sp. Atk; Forewarn and Anticipation +1 Defense and +1 Sp. Def; Rattled +1 Speed. Frisk keeps the first item it finds if it holds none. Hustle is x1.75 strong and x0.67 accurate.
+- One stage more: Nasty Plot, Snarl, Smokescreen, Fake Tears, Parting Shot. Trick also gives the user +1 Attack, Switcheroo +1 Sp. Atk. A knockout with Pursuit gives +1 Speed.
+- Uproar, Hyper Voice, Echoed Voice or Boomburst brings the watch -> City.
+- Synthetic Seed: +1 Attack and +1 accuracy.
+
+**Changes:**
+- UPROAR, HYPERVOICE, ECHOEDVOICE, BOOMBURST → **City**
+
+**Seed (SYNTHETICSEED):** ATTACK +1, ACCURACY +1.
+
+## City (`:CITY`)
+
+*Synthetic field. Backdrop `field_city`. Nature Power: SMOG. Natural type: NORMAL.*
+
+> The street is loud with carts, bells and a thousand feet.
+
+The open street. Plain hard knocks, smoke and soot, the things that live in the cracks and the things made of metal. A thief on the run takes the fight down a side passage with it.
+
+- Physical Normal moves x1.5. Bug, Poison and Steel x1.3. A move named below takes its own boost instead.
+- Street moves x1.5: Steamroller, Smog, Beat Up, Pay Day, Techno Blast, First Impression (also Normal type).
+- Smog and Poison Gas never miss, and whoever they leave poisoned is badly poisoned.
+- On entry: Early Bird +1 Attack; Big Pecks +1 Defense; Rattled and Pickup +1 Speed; Frisk lowers every foe's Sp. Def one stage. Hustle is x1.75 strong and x0.67 accurate.
+- One stage more: Work Up, Autotomize, Shift Gear (Attack), Smokescreen. Recycle also raises one of the user's stats at random.
+- Thief, Covet or Pursuit: the fight follows the thief down a side passage -> Back Alley.
+- Synthetic Seed: +1 Attack and +1 accuracy.
+
+**Changes:**
+- THIEF, COVET, PURSUIT → **Back Alley**
+
+**Seed (SYNTHETICSEED):** ATTACK +1, ACCURACY +1.
+
+## Glitch (`:GLITCH`)
+
+*Synthetic field. Backdrop `field_glitch`. Nature Power: METRONOME. Natural type: NORMAL.*
+
+> LATTICE//: reading the room... r3ading... re4d1ng.
+
+A Meridian laboratory where the Lattice is left running on the room itself. It models every battle by the oldest rules there are, so those are the rules: category by type, one Special stat, and a type chart with its old errors in it.
+
+- A damaging move's category follows its type. Physical: Normal, Fighting, Poison, Ground, Flying, Bug, Rock, Ghost, Steel. Special: Fire, Water, Grass, Electric, Ice, Psychic, Dragon, Dark.
+- One Special stat: a special attack uses the higher of the attacker's Sp. Atk and Sp. Def, against the higher of the target's Sp. Def and Sp. Atk.
+- Fairy moves become ??? type: always neutral, never boosted by the user's own type, and they keep their own category.
+- The old chart: Dragon moves are always neutral. Bug is super effective on Poison and Poison on Bug. Ice is neutral on Fire. Ghost moves do nothing to Psychic types.
+- Critical hits land one stage more easily when the attacker's base Speed is higher than the target's.
+- A recharge move (Hyper Beam, Giga Impact...) needs no recharge when it knocks its target out.
+- Psychic x1.2. Blizzard is 90% accurate.
+- Explosion, Self-Destruct and Misty Explosion halve the target's Defense.
+- Roar and Whirlwind are not found.
+- Synthetic Seed: +1 Defense, +1 Sp. Def, and the holder becomes ??? type.
+
+**Seed (SYNTHETICSEED):** DEFENSE +1, SPECIAL_DEFENSE +1; special effect.
+
+## Mirror Arena (`:MIRROR_ARENA`)
+
+*Synthetic field. Backdrop `field_mirror_arena`. Nature Power: MIRRORSHOT. Natural type: STEEL.*
+
+> Every surface shows the battle back, a little wrong.
+
+A hall of reflections where nobody is quite where they seem. Hiding among the images, or seeing through them, opens the other's guard; beams glance off the glass and find the hidden anyway; a charge at a reflection ends in broken glass.
+
+- Critical hits land one stage more easily for each stage of accuracy or evasion the attacker has raised, and for each stage of either the target has lost (up to three).
+- Special moves that make no contact and strike one target always hit a target whose evasion is raised: the glass carries them round.
+- Reflected beams x2 into a target whose evasion is raised: Bubble Beam, Charge Beam, Fleur Cannon, Hyper Beam, Ice Beam, Origin Pulse, Moongeist Beam, Psybeam, Solar Beam, Tri Attack.
+- Light x1.5, and it never misses: Aurora Beam, Dazzling Gleam, Doom Desire, Flash Cannon, Luster Purge, Photon Geyser, Prismatic Laser, Signal Beam, Techno Blast. Mirror Shot x2, never misses, and always lowers accuracy.
+- A physical contact move that misses breaks a mirror: the user loses 1/4 of its max HP, and the target it missed loses a stage of raised evasion.
+- On entry: Color Change, Illusion, Magic Bounce, Sand Veil, Snow Cloak, Tangled Feet, or a held Bright Powder or Lax Incense: +1 evasion. Keen Eye, Compound Eyes, or a held Wide Lens or Zoom Lens: +1 accuracy and Laser Focus. Illuminate lowers every foe's accuracy one stage.
+- Reflect, Light Screen and Aurora Veil last 3 turns longer and give the user +1 evasion. Aurora Veil works without hail.
+- Mirror Coat that lands: +1 evasion, +1 Defense, +1 Sp. Def. Mirror Move: +1 accuracy, +1 Attack, +1 Sp. Atk. Double Team raises evasion one stage more; Flash lowers accuracy one stage more.
+- Boomburst, Hyper Voice, Bulldoze, Earthquake, Magnitude, Fissure, Explosion, Self-Destruct or Tectonic Rage shatters every mirror: each active Pokemon loses 1/4 of its max HP unless it is protecting itself or has Shell Armor or Battle Armor -> Inverse.
+- Synthetic Seed: +1 evasion and a Magic Coat for the turn.
+
+**Changes:**
+- BOOMBURST, BULLDOZE, EARTHQUAKE, EXPLOSION, FISSURE +4 more → **Inverse Field**
+
+**Seed (SYNTHETICSEED):** EVASION +1; special effect.
+
 ## Every battle has a field
 
 Data: `FIELD_DEFAULTS.yaml`. The engine picks, in order: the event's `setBattleRule("field", …)` → diving
