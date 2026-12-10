@@ -64,9 +64,12 @@ def main():
     if not os.path.exists(jpath):
         sys.exit("run first: ruby tools/trainer_gen/dump_fields.rb %s" % jpath)
     fields = json.load(open(jpath, encoding="utf-8"))
-    ref = V.RefData(V.DEFAULT_REF)
+    ref_dir = args[args.index("--ref") + 1] if "--ref" in args else V.DEFAULT_REF
+    if not os.path.isdir(ref_dir) and os.path.isdir("/home/antigravity/pf_engine_run/base/PBS"):
+        ref_dir = "/home/antigravity/pf_engine_run/base/PBS"
+    ref = V.RefData(ref_dir)
     flags_of = {}
-    for mid, sec in V.parse_sections(os.path.join(V.DEFAULT_REF, "moves.txt")).items():
+    for mid, sec in V.parse_sections(os.path.join(ref_dir, "moves.txt")).items():
         flags_of[mid] = set(f for v in sec.get("Flags", []) for f in v.split(","))
     tpath = args[args.index("--trainers") + 1] if "--trainers" in args else os.path.join(ROOT, "pbs", "trainers.txt")
     trainers = V.parse_trainers(tpath, V.Report())

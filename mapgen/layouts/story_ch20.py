@@ -90,6 +90,20 @@ def _upsert(mid, events):
     print(f'[story_ch20] map {mid}: upserted {len(events)} events')
 
 
+def _remove(mid, names):
+    fp = _spec_path(mid)
+    if not fp:
+        return
+    spec = yaml.safe_load(open(fp, encoding='utf-8'))
+    before = len(spec.get('events', []))
+    kept = [e for e in spec.get('events', []) if e.get('name') not in names]
+    if len(kept) != before:
+        spec['events'] = kept
+        with open(fp, 'w', encoding='utf-8') as f:
+            yaml.safe_dump(spec, f, sort_keys=False, allow_unicode=True)
+        print(f'[story_ch20] map {mid}: removed {before - len(kept)} stale events')
+
+
 def apply():
     # Map 482 — Eighteen Gates: Day 0 Arrival & Veil Gate stays shut (S155 OFF)
     _upsert(482, [
@@ -108,6 +122,9 @@ def apply():
             }],
         },
     ])
+
+    # Remove old open-plaza Kestrel from Map 483 (moved to hidden Basilica Crypts alcove on Map 485)
+    _remove(483, {'Ch20: Kestrel (Pre-Festival Secret Spar)'})
 
     # Map 483 — Upper Crownhaven Basilica Close: Day 0 Draw (:ch20_colors), Day 5 Night of Masques (S157), Calla Wren (:ch20_calla)
     _upsert(483, [
@@ -130,54 +147,6 @@ def apply():
                     'Festival Steward: Your colors are logged! Report to the Festival Grounds tomorrow for Day 1\'s Opening Ceremony.',
                 ],
             }],
-        },
-        {
-            'name': 'Ch20: Kestrel (Pre-Festival Secret Spar)',
-            'pages': [
-                {
-                    'graphic': {'sprite': 'KESTREL', 'dir': 'down'},
-                    'trigger': 'action',
-                    'move': 'fixed',
-                    'commands': [
-                        {'script': (
-                            'kmg = defined?(Prismfall::KestrelMemoryGauntlet) ? Prismfall::KestrelMemoryGauntlet : nil\n'
-                            'if $game_switches[482]\n'
-                            '  pbMessage(_INTL("\\\\pf[KESTREL,happy,,Kestrel Vane]Kestrel: Put that Life Orb to work in the bracket. Don\'t make me regret handing it over."))\n'
-                            'elsif kmg && kmg.festival_started?\n'
-                            '  pbMessage(_INTL("\\\\pf[KESTREL,neutral,,Kestrel Vane]Kestrel: The Festival\'s already underway and the bracket\'s sealed. That spar had to happen before opening bell—see you on the Ring."))\n'
-                            'elsif kmg && kmg.eligible_for_secret_fight?(route: :normal)\n'
-                            '  pbMessage(_INTL("\\\\pf[KESTREL,neutral,,Kestrel Vane]Kestrel: Opening bell\'s tomorrow, and Voss already sealed the draw. Before the crowds fill the Ring... fight me for real."))\n'
-                            '  pbMessage(_INTL("\\\\pf[KESTREL,angry,,Kestrel Vane]Kestrel: No refs. All six at Level 100. Once the Festival opens, this chance is gone—beat me now, and my mother\'s Life Orb is yours for the bracket."))\n'
-                            '  if pbConfirmMessage(_INTL("Challenge Kestrel\'s Lv. 100 Dual-Timeline Gauntlet now? (Locks once Festival Day 1 starts!)"))\n'
-                            '    kmg.run(route: :normal)\n'
-                            '  else\n'
-                            '    pbMessage(_INTL("\\\\pf[KESTREL,neutral,,Kestrel Vane]Kestrel: Catch me here before you talk to the Opening Ceremony Herald. After opening bell, we\'re bound by the draw."))\n'
-                            '  end\n'
-                            'else\n'
-                            '  pbMessage(_INTL("\\\\pf[KESTREL,neutral,,Kestrel Vane]Kestrel: Opening bell\'s tomorrow. Don\'t drop out before we meet in the semifinals."))\n'
-                            'end'
-                        )},
-                    ],
-                },
-                {
-                    'cond': {'switch': 156},
-                    'graphic': {'sprite': 'KESTREL', 'dir': 'down'},
-                    'trigger': 'action',
-                    'move': 'fixed',
-                    'commands': [
-                        '\\pf[KESTREL,neutral,,Kestrel Vane]Kestrel: The Festival\'s already underway and the bracket\'s sealed. That spar had to happen before opening bell—see you on the Ring.',
-                    ],
-                },
-                {
-                    'cond': {'switch': 482},
-                    'graphic': {'sprite': 'KESTREL', 'dir': 'down'},
-                    'trigger': 'action',
-                    'move': 'fixed',
-                    'commands': [
-                        '\\pf[KESTREL,happy,,Kestrel Vane]Kestrel: Put that Life Orb to work in the bracket. Don\'t make me regret handing it over.',
-                    ],
-                },
-            ],
         },
         {
             'name': 'Ch20: Dorian (Night of Masques - The Gilded King)',
@@ -208,6 +177,73 @@ def apply():
                     {'script': '$game_variables[141] = 9 if $game_variables[141] < 9'},
                 ],
             }],
+        },
+    ])
+
+    # Map 485 — Basilica Crypts: HIDDEN southern catwalk behind Princess Maren's Tomb [18, 32]
+    # Completely off-screen from the main crypt hall; accessible pre-Festival after reading the
+    # AF 290 Morwen Vane archive. Kestrel vanishes cleanly once the opening bells ring (S156).
+    _upsert(485, [
+        {
+            'name': 'Ch20: Hidden Crypt Alcove (Kestrel)',
+            'at': [18, 32],
+            'pages': [
+                {
+                    'trigger': 'action',
+                    'move': 'fixed',
+                    'through': True,
+                    'commands': [
+                        'Cold spring water laps against the pillars behind Princess Maren\'s tomb. Faint scorch-rings mark the stone where someone trained alone.',
+                    ],
+                },
+                {
+                    'cond': {'switch': 970},
+                    'graphic': {'sprite': 'KESTREL', 'dir': 'up'},
+                    'trigger': 'action',
+                    'move': 'fixed',
+                    'through': False,
+                    'commands': [
+                        {'script': (
+                            'kmg = defined?(Prismfall::KestrelMemoryGauntlet) ? Prismfall::KestrelMemoryGauntlet : nil\n'
+                            'if $game_switches[971]\n'
+                            '  pbMessage(_INTL("A neatly knotted ribbon rests on the stone rail beside the reflection pool—Kestrel\'s gauntlet clasp nowhere in sight."))\n'
+                            'elsif kmg && kmg.festival_started?\n'
+                            '  pbMessage(_INTL("The alcove behind Maren\'s tomb is empty. Only six faint scorch-rings and a torn strip of Meridian black cloth remain beside the water."))\n'
+                            'elsif kmg && kmg.eligible_for_secret_fight?(route: :normal)\n'
+                            '  pbMessage(_INTL("\\\\pf[KESTREL,neutral,,Kestrel Vane]Kestrel: ...I figured you\'d find the vault sooner or later. You read the AF 290 inquest ledger, didn\'t you?"))\n'
+                            '  pbMessage(_INTL("\\\\pf[KESTREL,sad,,Kestrel Vane]Kestrel: My mother didn\'t drop her Plate. She stepped in front of a five-year-old kid so the light wouldn\'t take us both—and Voss let me carry Meridian\'s iron for twelve years thinking I owed him a debt."))\n'
+                            '  pbMessage(_INTL("\\\\pf[KESTREL,neutral,,Kestrel Vane]Kestrel: Tomorrow the bells ring and Voss expects me up on his marble dais wearing Meridian\'s colors like a trophy. I\'m not giving him that show. Once the opening horns sound, I\'m gone from the Close."))\n'
+                            '  pbMessage(_INTL("\\\\pf[KESTREL,angry,,Kestrel Vane]Kestrel: Before I walk away from this iron for good... there\'s only one promise left from Ferrow\'s Landing I actually want to keep. No banners, no spectators—just you and me down here in the dark."))\n'
+                            '  if pbConfirmMessage(_INTL("Stand across from Kestrel and settle the score?"))\n'
+                            '    kmg.run(route: :normal)\n'
+                            '  else\n'
+                            '    pbMessage(_INTL("\\\\pf[KESTREL,neutral,,Kestrel Vane]Kestrel: I\'ll stay by Maren\'s spring until the opening bells sound. After that, the quiet\'s over."))\n'
+                            '  end\n'
+                            'else\n'
+                            '  pbMessage(_INTL("\\\\pf[KESTREL,sad,,Kestrel Vane]Kestrel: Just needed somewhere quiet before the bells ring tomorrow. Leave me with the water a little while."))\n'
+                            'end'
+                        )},
+                    ],
+                },
+                {
+                    'cond': {'switch': 156},
+                    'trigger': 'action',
+                    'move': 'fixed',
+                    'through': True,
+                    'commands': [
+                        'The alcove behind Maren\'s tomb is empty. Only six faint scorch-rings and a torn strip of Meridian black cloth remain beside the water.',
+                    ],
+                },
+                {
+                    'cond': {'switch': 971},
+                    'trigger': 'action',
+                    'move': 'fixed',
+                    'through': True,
+                    'commands': [
+                        'A neatly knotted ribbon rests on the stone rail beside the reflection pool—Kestrel\'s gauntlet clasp nowhere in sight.',
+                    ],
+                },
+            ],
         },
     ])
 

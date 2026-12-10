@@ -200,7 +200,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 2. **Tidewatch Station (103).** Larch reads Mum's Letter, pours kelp tea, and introduces **Juno Hale**.
 3. **Choose your starter (Lv 5) & J0 — First Battle vs. Juno (`RIVAL_JUNO` v0):** pick **any Gen 1–9 starter** (Grass / Fire / Water) in the Wayfarer Sanctuary and receive the **Pokédex** (`S103`). **Juno does NOT pick a starter** — she introduces her own **Lv 5 Bounsweet ("Sweetpea")** from Uncle Rowan's Verdance garden and challenges you to a friendly 1v1 first battle (`can_lose: true`, full heal afterward). Then **Kestrel Vane** drops out of the hayloft, claims the counter-type starter to complete the 6-Pokémon squad he trained on the cliffs, and dares you to meet him outside.
 4. **K1 outside Tidewatch Station** (`can_lose: true`, `S104`).
-   > **CRITICAL SECRET ROUTE TIP (Novae-1 Style Lv 20 Skill Check → Act V Kestrel Secret Dual-Timeline Gauntlet & Sole Life Orb):** **K1 is a full 6-Pokémon Level 18–20 team** (`Corvisquire 18, Mightyena 18, Sandile 19, Honedge 19, Kirlia 20, Counter-Starter Stage-1 20` — modeled on Novae Fight 1 in Rejuvenation!). Kestrel explicitly warns you and lets you defer freely (`"Wait — let me catch and train a full team of six first."`) so you can explore, catch 6 Pokémon, and train up to **Cap 20** before fighting him — or take the scripted loss cleanly (`can_lose: true`) if you rush in at Lv 5. Entering **and winning K1 6v6 at Cap 20** captures the K1 6v6 Snapshot (`SW_K1_WON_6V6 = 481`). Combined with **winning every Kestrel fight K1–K7** (and **maximising Kestrel's Bond (`≥ 6`)** on the Normal Route), this unlocks the secret **Act V Dual-Timeline Gauntlet ("The Blades That Remember")** in Chapter 20 on **BOTH Normal & Ruin routes**, the **sole Life Orb in the entire game**, and the true best ending **`END_GOLDEN_DAWN`**!
+   > **CRITICAL SECRET ROUTE TIP (Novae-1 Style Lv 20 Skill Check → Act V Kestrel Secret Dual-Timeline Gauntlet & Sole Life Orb):** **K1 is a full 6-Pokémon Level 18–20 team** (`Corvisquire 18, Mightyena 18, Sandile 19, Honedge 19, Kirlia 20, Counter-Starter Stage-1 20` — modeled on Novae Fight 1 in Rejuvenation!). Kestrel explicitly warns you and lets you defer freely (`"Wait — let me catch and train a full team of six first."`) so you can explore, catch 6 Pokémon, and train up to **Cap 20** before fighting him — or take the scripted loss cleanly (`can_lose: true`) if you rush in at Lv 5. Entering **and winning K1 6v6 at Cap 20** captures the K1 6v6 Snapshot (`SW_K1_WON_6V6 = 970`). Combined with **winning every Kestrel fight K1–K7** (and **maximising Kestrel's Bond (`≥ 6`)** on the Normal Route), this unlocks the secret **Act V Dual-Timeline Gauntlet ("The Blades That Remember")** in Chapter 20 on **BOTH Normal & Ruin routes**, the **sole Life Orb in the entire game**, and the true best ending **`END_GOLDEN_DAWN`**!
 5. Back inside Tidewatch, **Rowan Ashby** (Juno's uncle, Verdance's Grass Warden) tends a sickly Phantump from the Glasswood and gifts a **Miracle Seed** (103).
 6. **Juno's errand ("Biscuit"):** Wenna's Skwovet has bolted toward the old Pruett orchard. Juno joins your side.
 7. **Ferrymen's Mile (520).** Juno runs the catching tutorial (**Poké Ball ×5**). Fight the early route trainers and climb toward Cliffwatch Steps: the direct inland forest road to Briarwick is corded off by Glasswood frost-vines, routing challengers to the **Accord Proving Ring**.
@@ -1896,24 +1896,24 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 ---
 
-#### ★ ACT V PRE-FESTIVAL SECRET BOSS GAUNTLET — Kestrel Dual-Timeline Gauntlet ("The Blades That Remember") ★
-*(Source: `plugins/Prismfall Bosses/117_Boss_KestrelK5Memory.rb` — triggers **BEFORE the Festival starts** in **Act V Chapter 20**: speak to Kestrel at **Upper Crownhaven Basilica Close (`Map 483`)** right beside Day 0 Festival Registration **BEFORE** triggering Day 1's Opening Ceremony on Map 499! **HARD-LOCKED once Festival Day 1 starts (`S156` / `V141 >= 2`)** so winners earn the exclusive **Life Orb** to use throughout the entire Festival! On the **Ruin Route** where the Festival is cancelled, it triggers during **Gauntlet 6 Bout 4/4 "Kestrel Vane — Hero's Last Stand"** on `Map 482` before the Final Crown!)*
+#### ★ ACT V HIDDEN PRE-FESTIVAL SUPERBOSS — Kestrel Dual-Timeline Gauntlet ("The Blades That Remember") ★
+*(Source: `plugins/Prismfall Bosses/117_Boss_KestrelK5Memory.rb` — **HIDDEN** in the **Basilica Crypts (`Map 485`, `[18, 32]`)** on the secluded southern stone catwalk behind Princess Maren's Tomb, reached via `Map 483` → Basilica of First Light (`Map 484`) → Crypt stairs `[6, 15]`! Having read the unredacted **AF 290 Morwen Vane inquest ledger** in the Crypts (`[31, 18]`), Kestrel refuses to stand on Voss's opening-day Festival dais in Meridian's colors and slips away from the Close the moment the opening bells ring (**vanishes permanently once Festival Day 1 starts, `S156` / `V141 >= 2`**). Discovering and defeating him in the Crypts beforehand awards Morwen's **Life Orb** for the Festival and arms `END_GOLDEN_DAWN`! On the **Ruin Route** where the Festival is cancelled, it triggers during **Gauntlet 6 Bout 4/4 "Kestrel Vane — Hero's Last Stand"** on `Map 482` before the Final Crown!)*
 
 **Exact Unlock Prerequisites:**
-1. **Won K1 in Chapter 1 as a full 6v6 battle** (`SW_K1_WON_6V6 = 481`, saving both exact 6-Pokémon K1 teams to `$PokemonGlobal.pf_kestrel_k1_snapshot`).
+1. **Won K1 in Chapter 1 as a full 6v6 battle** (`SW_K1_WON_6V6 = 970`, saving both exact 6-Pokémon K1 teams to `$PokemonGlobal.pf_kestrel_k1_snapshot`).
 2. **Unbeaten against Kestrel across K1–K7** (`$PokemonGlobal.pf_kestrel_lost_bout == false`).
 3. **Normal Route only:**
    - Maxed Kestrel Bond (`bond(:KESTREL) >= 6`).
-   - **MUST be challenged BEFORE Festival Day 1 starts** (`!S156 && V141 < 2 && V103 < 1`). Once you speak to the Day 1 Opening Ceremony Herald on Map 499, this fight is permanently **LOCKED**! *(On the **Ruin Route**, it triggers regardless of Act IV–V bond drops.)*
+   - **MUST be found in Basilica Crypts (`Map 485`, `[18, 32]`) BEFORE Festival Day 1 starts** (`!S156 && V141 < 2 && V103 < 1`). Once you trigger the Day 1 Opening Ceremony on Map 499, Kestrel is gone from the alcove (leaving only six scorch-rings and a torn strip of Meridian black cloth beside the water). *(On the **Ruin Route**, it triggers regardless of Act IV–V bond drops.)*
 
-**Power Tuning:** **ALL of Kestrel's Present Pokémon are Level 100** against your **Act V Pre-Festival / Festival Level Cap of 90–95** — a true optional superboss that rewards winners with the game's only **Life Orb** right before entering the Festival bracket!
+**Power Tuning:** **ALL of Kestrel's Present Pokémon are Level 100** against your **Act V Pre-Festival / Festival Level Cap of 90–95** — a hidden optional superboss whose victory passes his mother's sole **Life Orb** onto your team before entering the Festival bracket!
 
 **How the 2-Phase Act V Gauntlet Plays (Zero Return to Overworld!):**
 - **Phase 1 — 5-Stage Seamless Present Doubles (ALL Lv 100) ↔ Past K1 3v3 Flashback (`:PRISM_ARENA` ↔ `:MEADOW`):**
-  - **Stage 1A (Present Doubles, `:PRISM_ARENA`, 1 Rift Shield each w/ prism-shatter VFX):** **Absol Lv 100** (`@Scope Lens`) + **Scizor Lv 100** (`@Occa Berry`).
-  - **Stage 1B (Past K1 Flashback — 3v3 Singles, `:MEADOW`, `canLose`):** Seamless Memory Fracture! Swaps to 3 Pokémon from your saved Ch1 K1 party vs 3 of Young Kestrel's Lv 18–20 K1 Pokémon.
+  - **Stage 1A (Present Doubles, `:PRISM_ARENA`, 1 Rift Shield each w/ prism-shatter VFX):** Opens with Kestrel's 9-beat sequence (*"Kestrel wants to settle the score once and for all!"* → Kestrel sends out **Absol Lv 100** `@Scope Lens` + **Scizor Lv 100** `@Occa Berry` → player send-out → `:PRISM_ARENA` Field Effect → Entry Abilities → Kestrel opening line → **Resonance Guard** battle-start aura VFX raising his openers' **Defense & Sp. Def +1**).
+  - **Stage 1B (Past K1 Flashback — 3v3 Singles, `:MEADOW`, `canLose`):** Seamless Memory Fracture! Swaps to 3 Pokémon from your saved Ch1 K1 party vs 3 of **Past Kestrel**'s Lv 18–20 K1 Pokémon.
   - **Stage 1C (Present Doubles, `:PRISM_ARENA`, 1 Rift Shield each; resumes Present HP/PP):** **Salamence Lv 100** (`@Yache Berry`) + **Alakazam Lv 100** (`@Focus Sash`).
-  - **Stage 1D (Past K1 Flashback — 3v3 Singles, `:MEADOW`, `canLose`):** The remaining 3 saved K1 Pokémon on each side!
+  - **Stage 1D (Past K1 Flashback — 3v3 Singles, `:MEADOW`, `canLose`):** The remaining 3 saved K1 Pokémon on each side against **Past Kestrel**!
   - **Stage 1E (Present Doubles, `:PRISM_ARENA`, 1 Rift Shield each):** **Mawile Lv 100** (`@Fairium Z`) + **Ace Mega Gallade Lv 100** (`@Galladite`).
 - **Mid-Gauntlet Full-Screen CG (`kestrel_gauntlet_shatter`):** Dialogue plays directly over full-screen art (no portrait, no narration) while all six prismatic Mega Orbs ignite in sequence and shatter Voss's gauntlet directly into Phase 2 (**your party receives a FULL HEAL**).
 - **Phase 2 — Resonance Overdrive 6v6 SINGLES (`:PRISM_ARENA`, ALL Lv 100):** Each Pokémon emerges from Kestrel's Poké Ball in base form and **immediately Mega Evolves LIVE + triggers a bespoke Stat Boost**, while holding its own **Z-Crystal**!
@@ -1928,8 +1928,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | **Mega Gallade (Ace)** | 100 | Fightinium Z | **Atk/Def/SpD/Spe +1** | **Yes (1 Shield + Break Surge)** |
 
 - **Rewards (Unique & Unmissable — Usable Throughout the Festival!):**
-  - **LIFE ORB** — the **sole Life Orb obtainable in the entire game**, earned **before Festival Day 1** so you can wield it across R16, QF, SF, Grand Final Valen, and Ch21!
-  - Sets **`SW_KESTREL_MEMORY_CLEAR` (`S482 = ON`)**, required alongside `ILSA_RECONCILED` and `:ch21_final == :return` to unlock the true best ending **`END_GOLDEN_DAWN` ("Golden Dawn — True Homecoming")**!
+  - **LIFE ORB** — the **sole Life Orb obtainable in the entire game**, passed to you in the Crypts **before Festival Day 1** so you can wield it across R16, QF, SF, Grand Final Valen, and Ch21!
+  - Sets **`SW_KESTREL_MEMORY_CLEAR` (`S971 = ON`)**, required alongside `ILSA_RECONCILED` and `:ch21_final == :return` to unlock the true best ending **`END_GOLDEN_DAWN` ("Golden Dawn — True Homecoming")**!
 
 ---
 
@@ -2053,8 +2053,8 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | 7 | **`END_LONG_VIGIL`** | *The Long Vigil* (Grey) | `:ch21_final == :keep` | Full Vigil (`S264`, Spire, Gauntlet, Distortion) |
 | 8 | **`END_UNFINISHED`** | *Homecoming, Unfinished* (Grey) | `:ch21_final == :return` AND (`CONSENT < 12` OR `Resonance < 2` OR unlifted `WAR_OCCUPATION`) | Full Homecoming (`S263`, Spire, Gauntlet, Distortion, Concord Zero; empty pedestals for refusers) |
 | 9 | **`END_EMPTY_LIGHTHOUSE`** | *The Empty Lighthouse* (Grey) | `:ch21_final == :return && KESTREL_LOST` | Full Homecoming (`S263`, Spire, Gauntlet, Distortion, Concord Zero) |
-| **10** | **`END_GOLDEN_DAWN`** | **★ *Golden Dawn (True Homecoming)* (True Best)** | **`:ch21_final == :return` + passes #8–#9 (`CONSENT >= 12`, `Resonance >= 2`, no unlifted `WAR_OCCUPATION`, `!KESTREL_LOST`) + `S482` (`Act V Kestrel Secret Dual-Timeline Gauntlet` clear in Ch20!) + `ILSA_RECONCILED` (`sq_little_owl`)!** | **Full Homecoming (`S263`, all post-game content!)** |
-| 11 | **`END_HOMECOMING`** | *Homecoming* (Good) | `:ch21_final == :return` (passes #8–#9, without both `S482` & `ILSA_RECONCILED`) | Full Homecoming (`S263`, all post-game content!) |
+| **10** | **`END_GOLDEN_DAWN`** | **★ *Golden Dawn (True Homecoming)* (True Best)** | **`:ch21_final == :return` + passes #8–#9 (`CONSENT >= 12`, `Resonance >= 2`, no unlifted `WAR_OCCUPATION`, `!KESTREL_LOST`) + `S971` (`Act V Kestrel Secret Dual-Timeline Gauntlet` clear in Ch20!) + `ILSA_RECONCILED` (`sq_little_owl`)!** | **Full Homecoming (`S263`, all post-game content!)** |
+| 11 | **`END_HOMECOMING`** | *Homecoming* (Good) | `:ch21_final == :return` (passes #8–#9, without both `S971` & `ILSA_RECONCILED`) | Full Homecoming (`S263`, all post-game content!) |
 
 > **Becoming Champion unlocks `S160 POSTGAME = ON` and raises your Player Level Cap from 95 to 100!**
 

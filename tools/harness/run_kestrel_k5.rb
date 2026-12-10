@@ -66,11 +66,12 @@ assert_eq("K5 Phase 2 all 6 have entry stat boosts", k5::PHASE2_ROSTER.all? { |s
 assert_eq("K5 Phase 2 ONLY Ace #6 has Rift Shield", k5::PHASE2_ROSTER.map { |s| !!s[:ace_shield] }, [false, false, false, false, false, true])
 
 $PokemonGlobal = PokemonGlobalMetadata.new
-$game_switches = Array.new(500, false)
+$game_switches = Array.new(1100, false)
 $game_variables = Array.new(300, 0)
 FakeMon = Struct.new(:name) { def egg?; false; end }
 p6 = Array.new(6) { |i| FakeMon.new("P#{i}") }
 k6 = Array.new(6) { |i| FakeMon.new("K#{i}") }
+assert_eq("K5 switches use dedicated 970/971 (no Gym 16 481/482 collision)", [k5::SW_K1_WON_6V6, k5::SW_KESTREL_MEMORY_CLEAR], [970, 971])
 assert_eq("K1 5v6 rejected for snapshot", k5.capture_k1_snapshot!(p6[0..4], k6), false)
 assert_eq("K1 6v6 captured cleanly", k5.capture_k1_snapshot!(p6, k6), true)
 assert_eq("Act 5 Normal ineligible before K1 win flag", k5.eligible_for_secret_fight?(route: :normal), false)
@@ -106,6 +107,17 @@ assert_eq("Festival.started?==true locks Normal Route spar", k5.eligible_for_sec
 assert_eq("Ruin Route unaffected by Festival.started?", k5.eligible_for_secret_fight?(route: :ruin), true)
 Prismfall::Festival.started_stub = false
 assert_eq("Pre-Festival Normal re-verified eligible before Festival", k5.eligible_for_secret_fight?(route: :normal), true)
+
+# 4b. Verify v4 Battle-Start 9-Beat API, Past Kestrel naming, and zero "Young Kestrel" regressions
+assert_eq("Stage 1A Normal opening challenge line", k5.opening_challenge_line.include?("settle the score"), true)
+assert_eq("Stage 1A opening dialogue line present", k5.opening_dialogue_line.include?("Voss's iron"), true)
+assert_eq("trigger_opening_resonance! defined", k5.respond_to?(:trigger_opening_resonance!), true)
+k5_src = File.read(File.join(ROOT, "plugins/Prismfall Bosses/117_Boss_KestrelK5Memory.rb"), encoding: "UTF-8")
+assert_eq("Zero 'Young Kestrel' strings in 117_Boss_KestrelK5Memory.rb", k5_src.include?("Young Kestrel"), false)
+assert_eq("STAGE_END_DIALOGUE uses 'Past Kestrel'", k5::STAGE_END_DIALOGUE[:normal][:stage_1b].first.start_with?("Past Kestrel:"), true)
+tt_src = File.read(File.join(ROOT, "pbs/trainer_types.txt"), encoding: "UTF-8")
+tt_young = tt_src[/\[RIVAL_KESTREL_YOUNG\][\s\S]*?(?=\n\[|\z)/]
+assert_eq("RIVAL_KESTREL_YOUNG Name is Past", tt_young && tt_young.include?("Name = Past"), true)
 
 # 5. Verify END_GOLDEN_DAWN + zero-bullet GO_INTO_THE_LINE + Dynamic Titles + Panoramas
 assert_eq("END_GOLDEN_DAWN registered", Prismfall::Narrative::ENDINGS.key?(:END_GOLDEN_DAWN), true)

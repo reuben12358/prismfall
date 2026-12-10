@@ -319,6 +319,8 @@ check("the Hijack (Aurelius v0): :PRISM_ARENA running Inverse from turn 1 (Norma
 check("...and it holds under every Plates turn", rows.map { |r| r[:borrowed] }.compact.uniq.length >= 2 && rows.all? { |r| r[:overlay] },
       rows.map { |r| [r[:turn], r[:borrowed], r[:overlay]] })
 # A test Pokemon that can't be knocked out and hits as hard as asked (a logic check, not balance).
+# Unlock Cap 100 so a Lv 100 hacked-HP test mon obeys and doesn't recalculate stats on cap-block at Cap 95.
+Prismfall::LevelCap.unlock_finale!(false)
 gch = Pokemon.new(:GARCHOMP, 100); gch.forget_all_moves; [:IRONHEAD, :DRAGONCLAW, :STONEEDGE, :FIRESPIN].each { |m| gch.learn_move(m) }
 gch.calc_stats
 { :@totalhp => 60_000, :@hp => 60_000, :@attack => 3000, :@spatk => 3000, :@speed => 999 }.each { |k, v| gch.instance_variable_set(k, v) }
