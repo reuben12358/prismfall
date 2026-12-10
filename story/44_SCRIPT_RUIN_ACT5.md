@@ -184,9 +184,10 @@
       [bubble: KESTREL, angry] "I won't let you burn what Mum died to buy! Aegislash — hold the Gate!"
       [bubble: KESTREL, crying] "Even if I have to drag you back out of that Ledger myself — I won't move!"
     # Note: Upgrades into the ALL Lv 100 Secret Act 5 Dual-Timeline Memory Gauntlet (route: :ruin, FORCED SET MODE, :ECLIPSE_FINALIS —
-    #   Stage 1A opening Poké Ball throw + 9-Beat Resonance Guard, 4 live-frame Present/Past K1 conversions, 3-Act Adv Anim 1 ->
-    #   Shatter CG -> Adv Anim 2 intermission, Phase 2 6v6 SINGLES All-Mega+Boost+6-Z Overdrive, AND immediate no-heal Phase 3
-    #   Aegislash "Morwen" 3-Bar Sovereign Finale) when undefeated K1–K7 + K1 6v6 win, awarding sole :LIFEORB before RG7_FINAL_CROWN!
+    #   Stage 1A/1C/1E Poké Ball throws, 4 textless live-frame Present/Past K1 [1,3,5]/[2,4,6] conversions, 3-Act Adv Anim 1 ->
+    #   Shatter CG -> Adv Anim 2 -> REAL Retriggered Unbound Blade VS Cut-In + Custom Battle - Kestrel Last Stand BGM, Phase 2 6v6
+    #   SINGLES All-Mega+Boost+6-Z Overdrive, AND Tiempa-Rewind "I will NOT lose!" -> 4-Bar / 3-Shield Custom Eclipse Sovereign
+    #   Aegislash "Morwen" Finale) when undefeated K1–K7 + K1 6v6 win, awarding sole :LIFEORB before RG7_FINAL_CROWN!
 
 [After clearing RG6_EIGHTEEN_GATES:]
 [Aegislash hovers gently over Kestrel's fallen knee, ringing one soft, grieving chord before folding into its Poké Ball. Kestrel presses his bleeding bare palm flat against the limestone threshold, refusing to let his forehead touch the floor.]

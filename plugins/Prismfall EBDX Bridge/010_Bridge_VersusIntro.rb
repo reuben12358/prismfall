@@ -29,6 +29,7 @@ module PrismfallVS
     :RIVAL_JUNO     => "JUNO",
     :LEADER_JUNO    => "JUNO",
     :RIVAL_KESTREL  => "KESTREL",
+    :RIVAL_KESTREL_OVERDRIVE => "KESTREL_OVERDRIVE",
     :LARCH          => "LARCH",
     :LEADER_DORIAN  => "DORIAN",
     :LEADER_TAMSIN  => "TAMSIN",
@@ -69,7 +70,7 @@ module PrismfallVS
   THEMES     = {                   # colour per cast ID (graphics/EBDX/VS/{tunnel,bandfoe,bandplayer}_<theme>.png)
     "PLAYER_A" => :teal, "PLAYER_B" => :green, "PLAYER_C" => :teal, "PLAYER_D" => :red,
     "PLAYER_E" => :violet, "PLAYER_F" => :gold,
-    "JUNO" => :rose, "KESTREL" => :blue, "DORIAN" => :violet, "TAMSIN" => :gold,
+    "JUNO" => :rose, "KESTREL" => :blue, "KESTREL_OVERDRIVE" => :red, "DORIAN" => :violet, "TAMSIN" => :gold,
     "LARCH" => :grey, "MARISOL" => :blue, "BRANN" => :red, "CELESTINE" => :violet,
     "VOSS" => :grey, "MARCHETTI" => :red, "KROLL" => :red, "ROWAN" => :green,
     "VALEN" => :gold, "MOURNER" => :green, "ROOK" => :blue, "SAHAR" => :gold,

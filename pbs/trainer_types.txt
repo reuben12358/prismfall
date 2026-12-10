@@ -758,3 +758,11 @@ Gender = Male
 BaseMoney = 60
 BattleBGM = Battle - Kestrel
 VictoryBGM = Victory - Festival
+#-------------------------------
+[RIVAL_KESTREL_OVERDRIVE]
+Name = Unbound Blade
+Gender = Male
+BaseMoney = 100
+SkillLevel = 100
+BattleBGM = Battle - Kestrel Last Stand
+VictoryBGM = Battle victory leader

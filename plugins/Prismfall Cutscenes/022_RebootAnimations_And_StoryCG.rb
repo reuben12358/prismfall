@@ -616,14 +616,15 @@ module PrismfallCutscenes
   end
 
   #-----------------------------------------------------------------------------
-  # ADVANCED ANIMATION #2 (Post-CG Resonance Overdrive Awakening -> 6v6 Singles):
+  # ADVANCED ANIMATION #2 (Post-CG Resonance Overdrive Awakening -> Real VS Cut-In):
   # Picks up seamlessly from Shatter CG's blinding white flash (ZERO black cut!):
   #   - Voss's iron Resonance Gauntlet shards scatter in slow-motion physics arcs
   #   - Bare-wristed Kestrel rises in blazing Eclipse Finalis stormlight
   #   - A rotating 6-point Mega-Resonance Hexagram locks around the burning solar
   #     eclipse and slams a colossal prism pillar straight into the arena floor
-  #   - Anime split-screen KESTREL · RESONANCE OVERDRIVE cut-in with VS bust +
-  #     speedlines + diagonal blade wipe directly into Phase 2 (6v6 Singles!).
+  #   - Surges to blinding crimson-white curtain -> hands STRAIGHT into the REAL
+  #     retriggered full-screen B2W2 PrismfallVS Battle Cut-In (:RIVAL_KESTREL_OVERDRIVE
+  #     "UNBOUND BLADE" / Kestrel with intense battle-damaged Overdrive VS art!).
   #-----------------------------------------------------------------------------
   def self.kestrel_overdrive_anim_2(route: :normal)
     return if !defined?(Viewport) || !defined?(Sprite) || !defined?(Bitmap)
@@ -636,8 +637,6 @@ module PrismfallCutscenes
     vfx_bk  = Sprite.new(vp)
     actor   = Sprite.new(vp)
     vfx_ft  = Sprite.new(vp)
-    cutin   = Sprite.new(vp)
-    bust    = Sprite.new(vp)
     bars    = Sprite.new(vp)
     flash   = Sprite.new(vp)
     owned   = []
@@ -673,7 +672,7 @@ module PrismfallCutscenes
         cw = act_bmp.width / 4
         ch = act_bmp.height / 4
         actor.bitmap = act_bmp
-        actor.src_rect.set(2 * cw, 2 * ch, cw, ch)  # Cell 10: blazing prismatic stance
+        actor.src_rect.set(2 * cw, 2 * ch, cw, ch)
         actor.ox = cw / 2
         actor.oy = ch - 4
         actor.x  = w / 2
@@ -689,26 +688,6 @@ module PrismfallCutscenes
       owned << ft_bmp
       vfx_ft.bitmap = ft_bmp
       vfx_ft.z = 15
-
-      ci_bmp = Bitmap.new(w, h)
-      owned << ci_bmp
-      cutin.bitmap = ci_bmp
-      cutin.z = 20
-      cutin.visible = false
-
-      vs_bmp = pbResolveBitmap("Graphics/EBDX/VS/KESTREL") ?
-                 (RPG::Cache.load_bitmap("", "Graphics/EBDX/VS/KESTREL") rescue nil) : nil
-      if vs_bmp
-        bust.bitmap = vs_bmp
-        bust.ox = vs_bmp.width / 2
-        bust.oy = vs_bmp.height / 2
-        bust.x  = w + 160
-        bust.y  = 186
-        bust.z  = 21
-        bust.visible = false
-      else
-        bust.visible = false
-      end
 
       bar_bmp = Bitmap.new(w, h)
       bar_bmp.fill_rect(0, 0, w, 36, Color.new(6, 5, 12, 245))
@@ -726,12 +705,10 @@ module PrismfallCutscenes
       flash.opacity = 255
       flash.z = 30
 
-      # Drop curtain now that our white flash sprite covers frame 0 cleanly!
       if defined?(Prismfall::KestrelMemoryGauntlet) && Prismfall::KestrelMemoryGauntlet.respond_to?(:lower_curtain!)
         Prismfall::KestrelMemoryGauntlet.lower_curtain!
       end
 
-      # 14 Shattered iron & brass shards of Voss's Resonance Gauntlet
       shards = 14.times.map do |k|
         ang = -Math::PI * 0.92 + (k / 13.0) * (Math::PI * 0.84)
         spd = 2.6 + (k % 5) * 1.15
@@ -753,16 +730,13 @@ module PrismfallCutscenes
 
       pbSEPlay("PF_Mask_Crack", 100, 92) rescue (pbSEPlay("Glass Shatter Burst", 100, 92) rescue nil)
 
-      total = 152
+      total = 112
       total.times do |f|
         pbSEPlay("Void Eat Bass Implosion", 98, 96) rescue nil if f == 44
         pbSEPlay("PF_Badge_Chord_18", 92, 104) rescue nil if f == 66
         pbSEPlay("Impact Hitstop Boom", 100, 98) rescue nil if f == 82
         pbSEPlay("Field Shatter", 96, 94) rescue nil if f == 84
-        pbSEPlay("VS Cutin Lightning", 100, 102) rescue nil if f == 104
-        pbSEPlay("Vs sword", 96, 105) rescue nil if f == 134
 
-        # Dramatic pullback from tight zoom (1.45x -> 1.05x)
         zm_t = [f / 80.0, 1.0].min
         zm_ease = 1.0 - ((1.0 - zm_t) ** 3)
         if bg_bmp
@@ -773,16 +747,15 @@ module PrismfallCutscenes
         if actor.visible && act_bmp
           cw = act_bmp.width / 4
           ch = act_bmp.height / 4
-          cell = (f < 48) ? 10 : ((f < 82) ? 9 : 15)  # Blazing aura -> back aura -> tall commanding stance
+          cell = (f < 48) ? 10 : ((f < 82) ? 9 : 15)
           actor.src_rect.set((cell % 4) * cw, (cell / 4) * ch, cw, ch)
           az = 2.45 - 0.40 * zm_ease
           actor.zoom_x = az
           actor.zoom_y = az
-          actor.tone = (f >= 82 && f < 96) ? Tone.new(210, 175, 110, 0) : Tone.new(0, 0, 0, 0)
+          actor.tone = (f >= 82 && f < 98) ? Tone.new(225, 180, 120, 0) : Tone.new(0, 0, 0, 0)
         end
 
-        shake_amp = if (f >= 82 && f < 96) then 8
-                    elsif (f >= 104 && f < 114) then 5
+        shake_amp = if (f >= 82 && f < 98) then 8
                     elsif (f < 10) then 4
                     else 0
                     end
@@ -794,7 +767,7 @@ module PrismfallCutscenes
         cx = w / 2
         cy = 132
 
-        # Phase A (f = 0..64): Iron gauntlet shards scattering outward + rising prism fire
+        # Phase A (f = 0..64): Iron gauntlet shards scattering outward
         if f < 64
           fade_a = (f < 42) ? 255 : [((64 - f) * 11), 0].max
           shards.each do |sh|
@@ -807,27 +780,20 @@ module PrismfallCutscenes
           end
         end
 
-        # Rising golden-crimson embers around bare-wristed Kestrel (f = 0..104)
-        if f < 106
-          16.times do |m|
-            mt = ((f * 3 + m * 13) % 60) / 60.0
-            mx = (w / 2) + (Math.sin(m * 1.7 + f * 0.08) * (42 + (m % 4) * 18)).round
-            my = (h * 0.78).to_i - (mt * 195).round
-            ma = ((1.0 - mt) * 235).to_i
-            ec = (m % 3 == 0) ? Color.new(255, 206, 92, ma) : ((m % 3 == 1) ? Color.new(255, 86, 128, ma) : Color.new(194, 118, 255, ma))
-            ft_bmp.fill_rect(mx - 2, my - 4, 4, 8, ec)
-          end
+        # Rising golden-crimson embers around bare-wristed Kestrel
+        16.times do |m|
+          mt = ((f * 3 + m * 13) % 60) / 60.0
+          mx = (w / 2) + (Math.sin(m * 1.7 + f * 0.08) * (42 + (m % 4) * 18)).round
+          my = (h * 0.78).to_i - (mt * 195).round
+          ma = ((1.0 - mt) * 235).to_i
+          ec = (m % 3 == 0) ? Color.new(255, 206, 92, ma) : ((m % 3 == 1) ? Color.new(255, 86, 128, ma) : Color.new(194, 118, 255, ma))
+          ft_bmp.fill_rect(mx - 2, my - 4, 4, 8, ec)
         end
 
-        # Phase B (f = 34..104): Rotating 6-Point Mega-Resonance Hexagram around the burning Eclipse!
-        if f >= 34 && f < 106
+        # Phase B (f = 34..111): Rotating 6-Point Mega-Resonance Hexagram + Colossal Eclipse Pillar Slam!
+        if f >= 34
           ht = [(f - 34) / 36.0, 1.0].min
-          # Snaps inward at f=82 when the colossal Eclipse Beam slams!
-          rad = if f < 82
-                  (116.0 - 18.0 * ht)
-                else
-                  [98.0 + (f - 82) * 14.0, 260.0].min
-                end
+          rad = (f < 82) ? (116.0 - 18.0 * ht) : [98.0 + (f - 82) * 14.0, 260.0].min
           rot = (f - 34) * 0.045
           hex_a = (f < 82) ? (220 * ht).to_i : [220 - (f - 82) * 10, 0].max
           if hex_a > 0
@@ -835,13 +801,10 @@ module PrismfallCutscenes
               ang = rot + k * Math::PI / 3.0
               [cx + (Math.cos(ang) * rad).round, cy + (Math.sin(ang) * rad * 0.72).round]
             end
-            # Hexagram Star (two interlocking triangles + outer hexagon)
             gold_c = Color.new(255, 202, 86, hex_a)
             viol_c = Color.new(208, 102, 255, hex_a)
             6.times do |k|
-              p1 = pts[k]
-              p2 = pts[(k + 1) % 6]
-              p3 = pts[(k + 2) % 6]
+              p1 = pts[k]; p2 = pts[(k + 1) % 6]; p3 = pts[(k + 2) % 6]
               pf_draw_pixel_line(bk_bmp, p1[0], p1[1], p2[0], p2[1], viol_c, 2)
               pf_draw_pixel_line(bk_bmp, p1[0], p1[1], p3[0], p3[1], gold_c, 2)
               nc = node_cols[k]
@@ -850,100 +813,56 @@ module PrismfallCutscenes
             end
           end
 
-          # Colossal vertical Eclipse Pillar slam (f = 82..105)
           if f >= 82
-            bt = (f - 82) / 22.0
-            bw = [(88 * (1.0 - bt * 0.65)).round, 16].max
-            ba = [((1.0 - bt) * 240).to_i, 0].max
-            bk_bmp.fill_rect(cx - bw, 0, bw * 2, h, Color.new(255, 138, 68, (ba * 0.75).to_i))
+            bt = (f - 82) / 28.0
+            bw = [(96 * (1.0 - bt * 0.45)).round, 24].max
+            ba = [((1.0 - bt * 0.5) * 245).to_i, 0].max
+            bk_bmp.fill_rect(cx - bw, 0, bw * 2, h, Color.new(255, 118, 68, (ba * 0.78).to_i))
             bk_bmp.fill_rect(cx - (bw / 2), 0, bw, h, Color.new(255, 246, 224, ba))
           end
         end
 
-        # Phase C (f = 104..151): Anime Split-Screen KESTREL · RESONANCE OVERDRIVE Cut-In!
-        if f >= 104
-          actor.visible = false
-          cutin.visible = true
-          ci_bmp.clear
-          ct = [(f - 104) / 10.0, 1.0].min
-          ce = 1.0 - ((1.0 - ct) ** 3)
-          band_h = (138 * ce).round
-          band_y = 186 - band_h / 2
-          # Deep obsidian-violet speedline slash band
-          ci_bmp.fill_rect(0, band_y, w, band_h, Color.new(12, 7, 24, 244))
-          ci_bmp.fill_rect(0, band_y, w, 4, Color.new(255, 186, 78, 255))
-          ci_bmp.fill_rect(0, band_y + band_h - 4, w, 4, Color.new(255, 92, 168, 255))
-          # High-speed anime horizontal streaks inside the band (subtle behind left typography!)
-          10.times do |si|
-            sy = band_y + 10 + (si * 12) % [band_h - 14, 1].max
-            sw = 80 + (si % 4) * 55
-            sx = w - (((f - 104) * 34 + si * 91) % (w + sw))
-            sc = si.even? ? Color.new(255, 198, 92, 72) : Color.new(212, 108, 255, 72)
-            ci_bmp.fill_rect(sx, sy, sw, 2, sc)
-          end
-          # Crisp left-aligned title typography (paired with Kestrel's VS bust on right!)
-          if band_h >= 96
-            ci_bmp.fill_rect(14, band_y + 22, 294, 84, Color.new(10, 6, 20, 175))
-            pbSetSystemFont(ci_bmp) if defined?(pbSetSystemFont)
-            ci_bmp.font.size = 26
-            ci_bmp.font.bold = true if ci_bmp.font.respond_to?(:bold=)
-            tx = 22
-            ci_bmp.font.color = Color.new(0, 0, 0, 235)
-            ci_bmp.draw_text(tx + 2, band_y + 28, 290, 36, "RESONANCE OVERDRIVE", 0)
-            ci_bmp.font.color = Color.new(255, 242, 196, 255)
-            ci_bmp.draw_text(tx, band_y + 26, 290, 36, "RESONANCE OVERDRIVE", 0)
-            ci_bmp.font.size = 19
-            ci_bmp.font.bold = true if ci_bmp.font.respond_to?(:bold=)
-            sub_str = (route == :ruin) ? "6v6 SINGLES · ECLIPSE FINALIS" : "6v6 SINGLES · 6 MEGAS · 6 Z-MOVES"
-            ci_bmp.font.color = Color.new(0, 0, 0, 235)
-            ci_bmp.draw_text(tx + 2, band_y + 70, 296, 30, sub_str, 0)
-            ci_bmp.font.color = Color.new(255, 168, 236, 255)
-            ci_bmp.draw_text(tx, band_y + 68, 296, 30, sub_str, 0)
-          end
-          # Slide Kestrel's dedicated EBDX VS bust cleanly onto the right half of the band
-          if vs_bmp
-            bust.visible = true
-            bust.x = ((w + 150) + (388 - (w + 150)) * ce).round
-            bust.y = 186
-          end
-        end
-
-        # Flash timings: smooth entry reveal (0..14), impact hit (82..94), cut-in flash (104..110), final whiteout (136..151)
         if f < 14
           flash.opacity = [255 - (f + 1) * 19, 0].max
         elsif f >= 82 && f < 94
           fl_bmp.fill_rect(0, 0, w, h, Color.new(255, 215, 145, 255)) if f == 82
-          flash.opacity = [235 - (f - 82) * 20, 0].max
-        elsif f >= 104 && f < 110
-          fl_bmp.fill_rect(0, 0, w, h, Color.new(255, 245, 255, 255)) if f == 104
-          flash.opacity = [190 - (f - 104) * 34, 0].max
-        elsif f >= 136
-          fl_bmp.fill_rect(0, 0, w, h, Color.new(255, 242, 214, 255)) if f == 136
-          flash.opacity = [((f - 135) * 17), 255].min
+          flash.opacity = [220 - (f - 82) * 18, 0].max
         else
           flash.opacity = 0
         end
         Graphics.update
       end
-      Prismfall::KestrelMemoryGauntlet.set_curtain_color!(Color.new(255, 242, 214, 255)) if defined?(Prismfall::KestrelMemoryGauntlet) && Prismfall::KestrelMemoryGauntlet.respond_to?(:set_curtain_color!)
+      # Capture the LIVE blazing Eclipse Finalis + Hexagram Beam frame onto the curtain so
+      # the retriggered B2W2 PrismfallVS lightning strikes directly across Eclipse Finalis!
+      if defined?(Prismfall::KestrelMemoryGauntlet) && Prismfall::KestrelMemoryGauntlet.respond_to?(:capture_live_curtain!)
+        Prismfall::KestrelMemoryGauntlet.capture_live_curtain!
+      end
       2.times { Graphics.update }
     ensure
       vp.ox = 0; vp.oy = 0
-      [bg, vfx_bk, actor, vfx_ft, cutin, bust, bars, flash].each { |sp| sp.dispose if sp && !sp.disposed? }
+      [bg, vfx_bk, actor, vfx_ft, bars, flash].each { |sp| sp.dispose if sp && !sp.disposed? }
       owned.each { |b| b.dispose if b && !b.disposed? }
       vp.dispose if vp && !vp.disposed?
     end
   end
 
   #-----------------------------------------------------------------------------
-  # SURPRISE PHASE 3 STAGE ENTRY: Kestrel's Aegislash ("Morwen") Takes the Stage!
-  # Plays directly on top of Phase 2's live arena right after Mega Gallade falls:
-  #   - Blinding golden diagonal sword slash tears across the live arena
-  #   - Golden Aegislash descends from above in a royal gold beam, shifts from
-  #     Shield Forme to Blade Forme with bell-chime rings + species cry!
-  #   - Short shocked spoken lines -> golden flash dissolves DIRECTLY into Phase 3!
+  # REJUVENATION TIEMPA-REWIND-STYLE PHASE 3 TWIST:
+  # "I WILL NOT LOSE!" -> BACKWARD ECLIPSE CLOCKWORK REWIND -> CUSTOM ECLIPSE
+  # SOVEREIGN AEGISLASH ("MORWEN") JOINS KESTREL!
+  #   Beat 1: Live Phase 2 victory frame freezes & drains to monochrome cold silver;
+  #           Kestrel refuses defeat ("No... I will NOT lose!").
+  #   Beat 2: Colossal luminous Clockwork Eclipse Dial manifests dead-center and
+  #           SPINS VIOLENTLY BACKWARD with reverse chimes, color-invert rewind
+  #           pulses, and horizontal temporal-rewind tear lines!
+  #   Beat 3: Crimson-gold Rift sword-slash tears open the rewound arena -> our
+  #           custom Eclipse Sovereign Aegislash (PF_AEGISLASH_ECLIPSE_SHIELD ->
+  #           PF_AEGISLASH_ECLIPSE_BLADE) descends beside Kestrel with golden
+  #           pillar, concentric bell shockwaves & cry!
+  #   Beat 4: Spoken climax ("Morwen?! ...Then stand with me!") -> golden-violet
+  #           flash straight into the strong 4-Bar / 3-Shield Phase 3 Boss fight!
   #-----------------------------------------------------------------------------
-  def self.aegislash_stage_entry_anim(route: :normal, from_snap: nil)
+  def self.kestrel_tiempa_rewind_anim(route: :normal, from_snap: nil)
     return if !defined?(Viewport) || !defined?(Sprite) || !defined?(Bitmap)
     w = Graphics.width
     h = Graphics.height
@@ -982,16 +901,22 @@ module PrismfallCutscenes
       vfx.bitmap = vfx_bmp
       vfx.z = 10
 
-      shield_bmp = pbResolveBitmap("Graphics/Pokemon/Front/AEGISLASH") ?
-                     (RPG::Cache.load_bitmap("Graphics/Pokemon/Front/", "AEGISLASH") rescue nil) : nil
-      blade_bmp  = pbResolveBitmap("Graphics/Pokemon/Front/AEGISLASH_1") ?
-                     (RPG::Cache.load_bitmap("Graphics/Pokemon/Front/", "AEGISLASH_1") rescue nil) : nil
+      shield_path = pbResolveBitmap("Graphics/Pokemon/Front/PF_AEGISLASH_ECLIPSE_SHIELD") ?
+                      "PF_AEGISLASH_ECLIPSE_SHIELD" : "AEGISLASH"
+      blade_path  = pbResolveBitmap("Graphics/Pokemon/Front/PF_AEGISLASH_ECLIPSE_BLADE") ?
+                      "PF_AEGISLASH_ECLIPSE_BLADE" : "AEGISLASH_1"
+      shield_bmp = pbResolveBitmap("Graphics/Pokemon/Front/#{shield_path}") ?
+                     (RPG::Cache.load_bitmap("Graphics/Pokemon/Front/", shield_path) rescue nil) : nil
+      blade_bmp  = pbResolveBitmap("Graphics/Pokemon/Front/#{blade_path}") ?
+                     (RPG::Cache.load_bitmap("Graphics/Pokemon/Front/", blade_path) rescue nil) : nil
       if shield_bmp
         mon.bitmap = shield_bmp
         mon.ox = shield_bmp.width / 2
         mon.oy = shield_bmp.height / 2
-        mon.x  = (w * 0.68).to_i
+        mon.x  = (w * 0.66).to_i
         mon.y  = -64
+        mon.zoom_x = (shield_bmp.width <= 104) ? 1.55 : 1.0
+        mon.zoom_y = (shield_bmp.height <= 104) ? 1.55 : 1.0
         mon.z  = 14
         mon.opacity = 0
       else
@@ -999,29 +924,158 @@ module PrismfallCutscenes
       end
 
       fl_bmp = Bitmap.new(w, h)
-      fl_bmp.fill_rect(0, 0, w, h, Color.new(255, 232, 138, 255))
+      fl_bmp.fill_rect(0, 0, w, h, Color.new(255, 236, 168, 255))
       owned << fl_bmp
       flash.bitmap = fl_bmp
       flash.opacity = 0
       flash.z = 25
 
-      # Drop underlying curtain now that we mirror from_snap at z=100_040
       if defined?(Prismfall::KestrelMemoryGauntlet) && Prismfall::KestrelMemoryGauntlet.respond_to?(:lower_curtain!)
         Prismfall::KestrelMemoryGauntlet.lower_curtain!
       end
 
-      pbSEPlay("PF_Bell_Break", 100, 108) rescue (pbSEPlay("Ring Glass Harmonic", 100, 112) rescue nil)
-      pbSEPlay("Vs sword", 95, 104) rescue nil
+      #-------------------------------------------------------------------------
+      # BEAT 1 (Freeze & Desaturate): "I will NOT lose!" over the live frame!
+      #-------------------------------------------------------------------------
+      pbBGMFade(0.8) rescue nil
+      pbSEPlay("Mirror Crack", 85, 78) rescue nil
+      22.times do |f|
+        k = (f + 1) / 22.0
+        bg.tone = Tone.new((-30 * k).round, (-32 * k).round, (-18 * k).round, (220 * k).round)
+        Graphics.update
+      end
 
-      cx = (w * 0.68).to_i
+      if defined?(pbMessage)
+        Prismfall::Portrait.new_conversation if defined?(Prismfall::Portrait) && Prismfall::Portrait.respond_to?(:new_conversation)
+        vp.z = 99_960
+        refusal = if route == :ruin
+                    [
+                      "Kestrel: ...No. My legs aren't giving out yet.",
+                      "Kestrel: I will NOT lose while you're still standing at that gate!"
+                    ]
+                  else
+                    [
+                      "Kestrel: ...No. Not like this.",
+                      "Kestrel: I will NOT lose—not until I've given you everything I have left!"
+                    ]
+                  end
+        refusal.each do |ln|
+          Prismfall::Portrait.new_conversation if defined?(Prismfall::Portrait) && Prismfall::Portrait.respond_to?(:new_conversation)
+          pbMessage(_INTL("{1}", ln))
+        end
+        vp.z = 100_040
+      end
+
+      #-------------------------------------------------------------------------
+      # BEAT 2 (Tiempa-Style Temporal Rewind! 68 frames):
+      # Colossal Golden-Violet Clockwork Eclipse Dial spins VIOLENTLY BACKWARD!
+      #-------------------------------------------------------------------------
+      pbSEPlay("PF_K5_Memory_Fracture", 100, 122) rescue (pbSEPlay("Ring Glass Harmonic", 100, 128) rescue nil)
+      dcx = w / 2
+      dcy = h / 2 - 8
+      rewind_frames = 68
+      rewind_frames.times do |f|
+        t = f / (rewind_frames - 1).to_f
+        pbSEPlay("Ace Eye-Flash Zing", 88, 92 + (f / 2)) rescue nil if f == 12 || f == 28 || f == 44
+        pbSEPlay("Void Eat Bass Implosion", 96, 118) rescue nil if f == 52
+
+        vfx_bmp.clear
+        # Accelerating COUNTER-CLOCKWISE angular velocity (backward temporal rewind!)
+        spin = -(f * f * 0.011 + f * 0.08)
+        dial_r = (36 + [t * 1.6, 1.0].min * 108).round
+        dial_a = (f < 54) ? [f * 16, 235].min : [235 - (f - 54) * 18, 0].max
+
+        # Rewind color-invert / high-voltage strobe pulses on background!
+        if f >= 44 && f < 62 && (f % 4 < 2)
+          bg.tone = Tone.new(85, -45, 115, 60)
+          vp.ox = (f.even?) ? 6 : -6
+          vp.oy = (f % 3 == 0) ? 3 : -3
+        elsif f >= 54
+          # Snaps BACK from monochrome into blazing vibrant color!
+          rem = 1.0 - (f - 54) / 14.0
+          bg.tone = Tone.new((40 * rem).round, (15 * rem).round, (50 * rem).round, (140 * rem).round)
+          vp.ox = 0; vp.oy = 0
+        else
+          bg.tone = Tone.new((-30 + 70 * t).round, (-32 + 10 * t).round, (-18 + 90 * t).round, (220 - 60 * t).round)
+          vp.ox = (f > 24) ? (((f % 2 == 0) ? 2 : -2)) : 0
+          vp.oy = 0
+        end
+
+        # Horizontal VHS / Temporal Rewind scanline tear bars!
+        10.times do |s|
+          sy = ((h - ((f * 13 + s * 39) % h)))
+          sc = s.even? ? Color.new(255, 212, 108, [dial_a / 2, 120].min) : Color.new(196, 108, 255, [dial_a / 2, 130].min)
+          vfx_bmp.fill_rect(0, sy, w, 2, sc)
+        end
+
+        if dial_a > 0
+          gold_c = Color.new(255, 210, 92, dial_a)
+          viol_c = Color.new(196, 98, 255, dial_a)
+          wht_c  = Color.new(255, 250, 232, dial_a)
+
+          # Outer & inner ornate clockwork rings
+          36.times do |k|
+            a1 = spin * 0.25 + k * Math::PI * 2.0 / 36.0
+            a2 = spin * 0.25 + (k + 1) * Math::PI * 2.0 / 36.0
+            x1 = dcx + (Math.cos(a1) * dial_r).round
+            y1 = dcy + (Math.sin(a1) * dial_r).round
+            x2 = dcx + (Math.cos(a2) * dial_r).round
+            y2 = dcy + (Math.sin(a2) * dial_r).round
+            pf_draw_pixel_line(vfx_bmp, x1, y1, x2, y2, gold_c, 3)
+
+            ir = (dial_r * 0.72).round
+            ix1 = dcx + (Math.cos(-a1) * ir).round
+            iy1 = dcy + (Math.sin(-a1) * ir).round
+            ix2 = dcx + (Math.cos(-a2) * ir).round
+            iy2 = dcy + (Math.sin(-a2) * ir).round
+            pf_draw_pixel_line(vfx_bmp, ix1, iy1, ix2, iy2, viol_c, 2)
+          end
+
+          # 12 Hour Numeral Spoke Ticks around the Eclipse Clockface
+          12.times do |k|
+            ang = spin * 0.15 + k * Math::PI / 6.0
+            r_in  = (dial_r * 0.78).round
+            r_out = (dial_r * 0.98).round
+            pf_draw_pixel_line(vfx_bmp,
+              dcx + (Math.cos(ang) * r_in).round,  dcy + (Math.sin(ang) * r_in).round,
+              dcx + (Math.cos(ang) * r_out).round, dcy + (Math.sin(ang) * r_out).round,
+              wht_c, (k % 3 == 0) ? 4 : 2)
+          end
+
+          # Minute & Hour hands whipping VIOLENTLY COUNTER-CLOCKWISE!
+          min_ang = spin * 1.4 - Math::PI / 2.0
+          hr_ang  = spin * 0.35 - Math::PI / 2.0
+          pf_draw_pixel_line(vfx_bmp, dcx, dcy,
+            dcx + (Math.cos(min_ang) * (dial_r * 0.86)).round,
+            dcy + (Math.sin(min_ang) * (dial_r * 0.86)).round, wht_c, 4)
+          pf_draw_pixel_line(vfx_bmp, dcx, dcy,
+            dcx + (Math.cos(hr_ang) * (dial_r * 0.56)).round,
+            dcy + (Math.sin(hr_ang) * (dial_r * 0.56)).round, gold_c, 5)
+          vfx_bmp.fill_rect(dcx - 6, dcy - 6, 12, 12, wht_c)
+        end
+
+        # Final white-violet temporal snap flash at end of rewind
+        flash.opacity = (f >= 58) ? [((f - 57) * 26), 255].min : 0
+        Graphics.update
+      end
+      vp.ox = 0; vp.oy = 0
+      bg.tone = Tone.new(0, 0, 0, 0)
+
+      #-------------------------------------------------------------------------
+      # BEAT 3 (Dimensional Rift Slash + Custom Eclipse Sovereign Aegislash Descends!)
+      #-------------------------------------------------------------------------
+      pbSEPlay("PF_Bell_Break", 100, 108) rescue (pbSEPlay("Ring Glass Harmonic", 100, 112) rescue nil)
+      pbSEPlay("Vs sword", 98, 104) rescue nil
+
+      cx = (w * 0.66).to_i
       cy = 152
 
-      84.times do |f|
+      86.times do |f|
         if f == 20
           pbSEPlay("Ace Eye-Flash Zing", 95, 106) rescue nil
-        elsif f == 46
+        elsif f == 48
           Pokemon.play_cry(:AEGISLASH) if defined?(Pokemon) && Pokemon.respond_to?(:play_cry)
-          pbSEPlay("PF_Blade_Pierce", 95, 102) rescue nil
+          pbSEPlay("PF_Blade_Pierce", 98, 100) rescue nil
           if blade_bmp && mon.visible
             mon.bitmap = blade_bmp
             mon.ox = blade_bmp.width / 2
@@ -1030,74 +1084,78 @@ module PrismfallCutscenes
         end
 
         vfx_bmp.clear
-        # Beat 1 (f = 0..24): Golden diagonal blade-slash cuts across the screen
+        # Blazing crimson-gold dimensional sword-slash tearing across the rewound sky!
         if f < 24
           st = [f / 10.0, 1.0].min
           sa = (f < 12) ? 255 : [255 - (f - 12) * 21, 0].max
-          x1 = (w * 0.12).to_i
-          y1 = (h * 0.64).to_i
-          x2 = (x1 + (w * 0.78) * st).to_i
-          y2 = (y1 - (h * 0.48) * st).to_i
-          pf_draw_pixel_line(vfx_bmp, x1, y1, x2, y2, Color.new(255, 198, 72, sa), 8)
-          pf_draw_pixel_line(vfx_bmp, x1, y1, x2, y2, Color.new(255, 252, 224, sa), 3)
+          x1 = (w * 0.10).to_i
+          y1 = (h * 0.68).to_i
+          x2 = (x1 + (w * 0.80) * st).to_i
+          y2 = (y1 - (h * 0.52) * st).to_i
+          pf_draw_pixel_line(vfx_bmp, x1, y1, x2, y2, Color.new(208, 72, 255, sa), 11)
+          pf_draw_pixel_line(vfx_bmp, x1, y1, x2, y2, Color.new(255, 198, 72, sa), 6)
+          pf_draw_pixel_line(vfx_bmp, x1, y1, x2, y2, Color.new(255, 252, 224, sa), 2)
         end
 
-        # Beat 2 (f = 16..72): Royal golden pillar & Aegislash descending onto Kestrel's stage!
+        # Royal golden-violet beam & Eclipse Sovereign Aegislash descending beside Kestrel!
         if f >= 16
           dt = [(f - 16) / 28.0, 1.0].min
           de = 1.0 - ((1.0 - dt) ** 3)
-          pw = (f < 48) ? (12 + de * 42).round : [54 - (f - 48) * 2, 0].max
+          pw = (f < 50) ? (14 + de * 44).round : [58 - (f - 50) * 2, 0].max
           if pw > 0
-            vfx_bmp.fill_rect(cx - pw, 0, pw * 2, cy + 56, Color.new(255, 212, 92, 105))
-            vfx_bmp.fill_rect(cx - (pw / 2), 0, pw, cy + 56, Color.new(255, 248, 210, 165))
+            vfx_bmp.fill_rect(cx - pw, 0, pw * 2, cy + 62, Color.new(178, 78, 255, 95))
+            vfx_bmp.fill_rect(cx - (pw * 2 / 3), 0, (pw * 4 / 3), cy + 62, Color.new(255, 206, 86, 130))
+            vfx_bmp.fill_rect(cx - (pw / 3), 0, (pw * 2 / 3), cy + 62, Color.new(255, 248, 218, 175))
           end
           if mon.visible
             mon.opacity = [(dt * 280).to_i, 255].min
-            mon.y = (-48 + (cy + 48) * de).round + ((f >= 46) ? (Math.sin((f - 46) * 0.25) * 3).round : 0)
-            mon.tone = (f >= 44 && f < 52) ? Tone.new(255, 235, 140, 0) : Tone.new(0, 0, 0, 0)
+            mon.y = (-48 + (cy + 48) * de).round + ((f >= 48) ? (Math.sin((f - 48) * 0.25) * 3).round : 0)
+            mon.tone = (f >= 46 && f < 54) ? Tone.new(255, 225, 150, 0) : Tone.new(0, 0, 0, 0)
           end
         end
 
-        # Beat 3 (f = 46..83): Concentric golden bell-chime shockwaves!
-        if f >= 46
-          [46, 56].each do |t0|
+        # Concentric golden-violet bell-chime shockwaves on Shield -> Blade Stance Change!
+        if f >= 48
+          [48, 58].each_with_index do |t0, idx|
             rf = f - t0
             next if rf < 0 || rf > 28
             rad = 18 + rf * 9
             ra  = [245 - rf * 9, 0].max
+            col = idx.even? ? Color.new(255, 218, 96, ra) : Color.new(208, 108, 255, ra)
             36.times do |k|
               ang = k * Math::PI * 2.0 / 36.0
               rx = cx + (Math.cos(ang) * rad).round
               ry = cy + (Math.sin(ang) * rad * 0.56).round
-              vfx_bmp.fill_rect(rx - 2, ry - 2, 5, 5, Color.new(255, 218, 96, ra))
+              vfx_bmp.fill_rect(rx - 2, ry - 2, 5, 5, col)
             end
           end
         end
 
-        vp.ox = (f >= 46 && f < 56) ? (((f % 2 == 0) ? 4 : -4)) : 0
-        flash.opacity = if f == 0 then 180
-                        elsif f < 8 then [180 - f * 25, 0].max
-                        elsif f >= 46 && f < 54 then [210 - (f - 46) * 28, 0].max
+        vp.ox = (f >= 48 && f < 58) ? (((f % 2 == 0) ? 5 : -5)) : 0
+        flash.opacity = if f < 10 then [255 - f * 26, 0].max
+                        elsif f >= 48 && f < 56 then [215 - (f - 48) * 28, 0].max
                         else 0
                         end
         Graphics.update
       end
       vp.ox = 0
 
-      # Kestrel reacts directly on-stage while Aegislash hovers ready (ZERO black cut!)
+      #-------------------------------------------------------------------------
+      # BEAT 4: Kestrel & Morwen's Last Stand Dialogue over live rewound stage!
+      #-------------------------------------------------------------------------
       if defined?(pbMessage)
         Prismfall::Portrait.new_conversation if defined?(Prismfall::Portrait) && Prismfall::Portrait.respond_to?(:new_conversation)
-        vp.z = 99_960 # Yield cleanly beneath pbMessage window (99_999)
+        vp.z = 99_960
         spoken = if route == :ruin
                    [
-                     "Kestrel: ...Morwen? Even now, you're taking my bare hand?",
-                     "Kestrel: Then we stand at the Eighteen Gates together—one last blade!"
+                     "Kestrel: ...Morwen?! You won't let me fall alone at the Eighteen Gates—",
+                     "Kestrel: Then stand beside me! One last blade against the ashes!"
                    ]
                  else
                    [
-                     "Kestrel: Wait—Morwen?! You're not even on my belt—",
-                     "Kestrel: ...No. You've been waiting ten years to see me fight without Voss's iron, haven't you?",
-                     "Kestrel: Stand ready, \\PN! My mother's blade isn't letting this end yet!"
+                     "Kestrel: Wait—Morwen?! You refused to let this end too...?!",
+                     "Kestrel: ...You've been waiting twelve years to fight beside my bare hand, haven't you?",
+                     "Kestrel: Then stand with me, Morwen—we're NOT going down, \\PN!"
                    ]
                  end
         spoken.each do |ln|
@@ -1107,16 +1165,115 @@ module PrismfallCutscenes
         vp.z = 100_040
       end
 
-      # Crisp golden flash-handoff straight into Phase 3 Aegislash live battle!
       14.times do |f|
         flash.opacity = [(f + 1) * 20, 255].min
         Graphics.update
       end
-      Prismfall::KestrelMemoryGauntlet.set_curtain_color!(Color.new(255, 232, 138, 255)) if defined?(Prismfall::KestrelMemoryGauntlet) && Prismfall::KestrelMemoryGauntlet.respond_to?(:set_curtain_color!)
+      Prismfall::KestrelMemoryGauntlet.set_curtain_color!(Color.new(255, 236, 168, 255)) if defined?(Prismfall::KestrelMemoryGauntlet) && Prismfall::KestrelMemoryGauntlet.respond_to?(:set_curtain_color!)
       2.times { Graphics.update }
     ensure
       vp.ox = 0; vp.oy = 0
       [bg, vfx, mon, flash].each { |sp| sp.dispose if sp && !sp.disposed? }
+      owned.each { |b| b.dispose if b && !b.disposed? }
+      vp.dispose if vp && !vp.disposed?
+    end
+  end
+
+  # Backwards-compatible alias for harness/caller scripts
+  def self.aegislash_stage_entry_anim(route: :normal, from_snap: nil)
+    kestrel_tiempa_rewind_anim(route: route, from_snap: from_snap)
+  end
+
+  #-----------------------------------------------------------------------------
+  # PHASE 3 CLOSING ANIMATION (Eclipse Sovereign Aura Dissipation -> Map 485):
+  # When Morwen's final bar breaks, its golden-violet storm shatters into gentle
+  # rising embers across Eclipse Finalis before fading softly back to the Crypts!
+  #-----------------------------------------------------------------------------
+  def self.kestrel_final_victory_anim(route: :normal, from_snap: nil)
+    return if !defined?(Viewport) || !defined?(Sprite) || !defined?(Bitmap)
+    w = Graphics.width
+    h = Graphics.height
+    vp = Viewport.new(0, 0, w, h)
+    vp.z = 100_040
+
+    bg    = Sprite.new(vp)
+    vfx   = Sprite.new(vp)
+    fade  = Sprite.new(vp)
+    owned = []
+
+    begin
+      if from_snap && !from_snap.disposed?
+        sb = Bitmap.new(from_snap.width, from_snap.height)
+        sb.blt(0, 0, from_snap, from_snap.rect)
+        owned << sb
+        bg.bitmap = sb
+      else
+        fb = Bitmap.new(w, h)
+        fb.fill_rect(0, 0, w, h, Color.new(16, 10, 24, 255))
+        owned << fb
+        bg.bitmap = fb
+      end
+      bg.z = 1
+
+      vb = Bitmap.new(w, h)
+      owned << vb
+      vfx.bitmap = vb
+      vfx.z = 10
+
+      fdb = Bitmap.new(w, h)
+      fdb.fill_rect(0, 0, w, h, Color.new(8, 6, 14, 255))
+      owned << fdb
+      fade.bitmap = fdb
+      fade.opacity = 0
+      fade.z = 20
+
+      if defined?(Prismfall::KestrelMemoryGauntlet) && Prismfall::KestrelMemoryGauntlet.respond_to?(:lower_curtain!)
+        Prismfall::KestrelMemoryGauntlet.lower_curtain!
+      end
+
+      pbBGMFade(1.2) rescue nil
+      pbSEPlay("Ring Glass Harmonic", 92, 108) rescue nil
+
+      cx = (w * 0.66).to_i
+      cy = 152
+      embers = 32.times.map do |k|
+        {
+          x: cx + ((k % 9) - 4) * 18 + (k % 3) * 5,
+          y: cy + ((k % 5) - 2) * 14,
+          vx: ((k % 7) - 3) * 0.45,
+          vy: -(1.2 + (k % 4) * 0.55),
+          col: (k % 2 == 0) ? Color.new(255, 224, 118, 255) : Color.new(212, 146, 255, 255)
+        }
+      end
+
+      58.times do |f|
+        vb.clear
+        if f < 26
+          rad = 16 + f * 10
+          ra  = [230 - f * 9, 0].max
+          32.times do |k|
+            ang = k * Math::PI * 2.0 / 32.0
+            rx = cx + (Math.cos(ang) * rad).round
+            ry = cy + (Math.sin(ang) * rad * 0.55).round
+            vb.fill_rect(rx - 2, ry - 2, 4, 4, Color.new(255, 226, 134, ra))
+          end
+        end
+        embers.each do |em|
+          em[:x] += em[:vx]
+          em[:y] += em[:vy]
+          ea = [(255 * (1.0 - f / 58.0)).round, 0].max
+          vb.fill_rect(em[:x].round - 2, em[:y].round - 2, 4, 4,
+                       Color.new(em[:col].red, em[:col].green, em[:col].blue, ea))
+        end
+        if f >= 34
+          fade.opacity = [((f - 33) * 11), 255].min
+        end
+        Graphics.update
+      end
+      Prismfall::KestrelMemoryGauntlet.set_curtain_color!(Color.new(8, 6, 14, 255)) if defined?(Prismfall::KestrelMemoryGauntlet) && Prismfall::KestrelMemoryGauntlet.respond_to?(:set_curtain_color!)
+      2.times { Graphics.update }
+    ensure
+      [bg, vfx, fade].each { |sp| sp.dispose if sp && !sp.disposed? }
       owned.each { |b| b.dispose if b && !b.disposed? }
       vp.dispose if vp && !vp.disposed?
     end

@@ -75,10 +75,11 @@ module PrismfallEBDX
   module_function
 
   #-----------------------------------------------------------------------------
-  # Cached visible opaque bounding box [vis_w, vis_h] of a BitmapEBDX in bitmap px.
-  # Samples start/mid/end animation frames so wide wingspans are captured cleanly.
+  # Cached visible opaque bounding box [min_x, min_y, max_x, max_y, w, h, cx, cy]
+  # of a BitmapEBDX in bitmap px. Samples start/mid/end frames so wingspans and
+  # motion arcs are captured cleanly for both scaling clamps and move targeting.
   #-----------------------------------------------------------------------------
-  def sprite_visible_size(anim)
+  def sprite_visible_bbox(anim)
     return nil if !anim
     file = anim.instance_variable_get(:@bitmapFile)
     frames = anim.instance_variable_get(:@bitmaps) || []
@@ -125,9 +126,21 @@ module PrismfallEBDX
         y += step
       end
     end
-    res = (max_x >= min_x && max_y >= min_y) ? [(max_x - min_x + step), (max_y - min_y + step)] : [w, h]
+    res = if max_x >= min_x && max_y >= min_y
+            vw = max_x - min_x + step
+            vh = max_y - min_y + step
+            [min_x, min_y, max_x, max_y, vw, vh, (min_x + max_x) / 2.0, (min_y + max_y) / 2.0]
+          else
+            [0, 0, w - 1, h - 1, w, h, w / 2.0, h / 2.0]
+          end
     @vis_bbox_cache[key] = res if key
     return res
+  end
+
+  def sprite_visible_size(anim)
+    bbox = sprite_visible_bbox(anim)
+    return nil if !bbox
+    return [bbox[4], bbox[5]]
   end
 
   #-----------------------------------------------------------------------------

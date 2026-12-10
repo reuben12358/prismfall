@@ -148,26 +148,17 @@ module Prismfall
     STAGE_END_DIALOGUE = {
       normal: {
         stage_1a: [
-          "Kestrel: Wait—that footwork... you're still baiting my left shoulder?!",
-          "Kestrel: Don't tell me you still remember Wayfarer Meadow—"
+          "Kestrel: Wait—that footwork... you're still baiting my left shoulder?!"
         ],
-        stage_1b: [
-          "Past Kestrel: Hah! Not bad at all! Don't blink—we're only halfway through!"
-        ],
-        stage_1c: [
-          "Kestrel: Tch...! Twelve years of training and you're STILL one beat ahead of me!",
-          "Kestrel: Fine—let's see if you remember how the rest of that afternoon went!"
-        ],
-        stage_1d: [
-          "Past Kestrel: One day we're gonna battle on Crownhaven's biggest stage—no holding back, deal?!"
-        ],
+        stage_1b: [],
+        stage_1c: [],
+        stage_1d: [],
         stage_1e: [
           "Kestrel: No... NOT YET! My wrist is burning right through Voss's iron—",
           "Kestrel: If this gauntlet is what's keeping me from reaching you..."
         ],
         stage_2: [
-          "Kestrel: Heheh... yeah. Even with all six roaring at once, you were still faster than the storm.",
-          "Kestrel: ...Guess that's every Poké Ball on my belt. You really—"
+          "Kestrel: ...All six down. Even with everything roaring at once..."
         ],
         stage_3: [
           "Kestrel: ...Thank you, Mum. And thank you, \\PN. That's the best fight I've ever had."
@@ -175,18 +166,11 @@ module Prismfall
       },
       ruin: {
         stage_1a: [
-          "Kestrel: That opening... even after burning seven kingdoms, your hands still move the exact same way.",
-          "Kestrel: Do you even remember who we were when you learned that?!"
+          "Kestrel: That opening... even after burning seven kingdoms, your hands still move the exact same way."
         ],
-        stage_1b: [
-          "Past Kestrel: Hey—promise me something? If either of us ever forgets why we started... hit me until I remember."
-        ],
-        stage_1c: [
-          "Kestrel: Stop looking at me like I'm just another lock on your gate! Look at what you're tearing down!"
-        ],
-        stage_1d: [
-          "Past Kestrel: We're gonna stand at the top together, right? Just the three of us... no matter what."
-        ],
+        stage_1b: [],
+        stage_1c: [],
+        stage_1d: [],
         stage_1e: [
           "Kestrel: Not here... I can't let you cross this gate while I can still stand!",
           "Kestrel: Even if Voss's gauntlet tears my wrist apart..."
@@ -201,13 +185,13 @@ module Prismfall
     }.freeze
 
     @active_overdrive = false
-    @active_stage_kind = nil      # nil | :open | :split | :overdrive | :aegislash
+    @active_stage_kind = nil      # nil | :open | :present_throw | :split | :overdrive | :aegislash
     @active_stage_key  = nil      # :stage_1a .. :stage_3
     @active_route      = :normal  # :normal | :ruin
     @overdrive_done    = {}
     @boss_defs_registered = false
     @last_loaded_kestrel_ver = nil
-    @transition_mode = nil        # nil | :enter | :seamless | :exit
+    @transition_mode = nil        # nil | :enter | :vs_reenter | :seamless | :exit
     @curtain_vp = nil
     @curtain_sp = nil
     @curtain_snap = nil
@@ -393,21 +377,31 @@ module Prismfall
       end
       if !Prismfall::Bosses.exists?(PHASE3_AEGISLASH_BOSS_ID)
         Prismfall::Bosses.register(PHASE3_AEGISLASH_BOSS_ID, {
-          :bars            => 3, # 2 Rift Shields + Final Sovereign Bar!
+          :bars            => 4, # 3 FULL Rift Shields + Final Sovereign Bar!
           :status_immunity => true,
           :can_run         => false,
           :vfx_theme       => :overdrive,
-          :break_message   => "Morwen's golden shield cracked like thunder across Eclipse Finalis!",
+          :break_message   => "Morwen's eclipse barrier shattered like thunder across Eclipse Finalis!",
           :on_break        => [
-            { :bar => 1, :stats => { :ATTACK => 1, :SPEED => 1 }, :cure_status => :all,
-              :message => "Morwen's blade sang out — its guard shattered into pure offense!" },
-            { :bar => 2, :stats => { :ATTACK => 1, :DEFENSE => 1, :SPECIAL_DEFENSE => 1, :SPEED => 1 },
+            { :bar => 1, :stats => { :ATTACK => 1, :DEFENSE => 1, :SPECIAL_DEFENSE => 1 }, :cure_status => :all,
+              :message => "Morwen's eclipse barrier cracked—royal steel surged across its shield!" },
+            { :bar => 2, :stats => { :ATTACK => 2, :SPEED => 1 }, :cure_status => :all,
+              :message => "Morwen's blade shrieked across Eclipse Finalis—its stance burned violet-gold!" },
+            { :bar => 3, :stats => { :ATTACK => 1, :DEFENSE => 1, :SPECIAL_DEFENSE => 1, :SPEED => 1 },
               :cure_status => :all,
-              :message => "Kestrel: One last strike, Morwen — show them what a Vane stands for!" }
+              :message => "Kestrel: One last blade, Morwen—SHOW THEM EVERYTHING WE HAVE!" }
           ]
         })
       end
       @boss_defs_registered = true
+    end
+
+    def self.last_stand_bgm
+      if defined?(FileTest) && FileTest.respond_to?(:audio_exist?) &&
+         FileTest.audio_exist?("Audio/BGM/Battle - Kestrel Last Stand")
+        return "Battle - Kestrel Last Stand"
+      end
+      return "Battle - Boss Final Bar"
     end
 
     # Captures exact 6v6 K1 teams when player fights Kestrel K1 with 6 mons vs 6 mons.
@@ -499,8 +493,14 @@ module Prismfall
       return p
     end
 
-    def self.build_trainer(name, party, allow_mega: false, young: false)
-      tr_type = (young && GameData::TrainerType.exists?(:RIVAL_KESTREL_YOUNG)) ? :RIVAL_KESTREL_YOUNG : :RIVAL_KESTREL
+    def self.build_trainer(name, party, allow_mega: false, young: false, overdrive: false)
+      tr_type = if overdrive && GameData::TrainerType.exists?(:RIVAL_KESTREL_OVERDRIVE)
+                  :RIVAL_KESTREL_OVERDRIVE
+                elsif young && GameData::TrainerType.exists?(:RIVAL_KESTREL_YOUNG)
+                  :RIVAL_KESTREL_YOUNG
+                else
+                  :RIVAL_KESTREL
+                end
       tr = NPCTrainer.new(name, tr_type)
       tr.party = party
       tr.items = allow_mega ? [:MEGARING] : []
@@ -698,19 +698,16 @@ module Prismfall
         accent_col = Color.new(255, 204,  88, 255)
         flash_col  = Color.new(255, 244, 200, 255)
         end_tone   = Tone.new(26, 6, -54, 155)     # Nostalgic golden sepia wash
-        tag_txt    = "TWELVE YEARS AGO  ·  WAYFARER MEADOW"
       else
         under_col  = Color.new(30, 12, 46, 255)    # Dark Eclipse Finalis void
         accent_col = Color.new(255, 148, 72, 255)
         flash_col  = Color.new(255, 210, 145, 255)
         end_tone   = Tone.new(-20, -35, 30, 80)
-        tag_txt    = (route == :ruin) ? "PRESENT  ·  EIGHTEEN GATES · ECLIPSE FINALIS" : "PRESENT  ·  ECLIPSE FINALIS"
       end
 
       under   = Sprite.new(vp)
       strips  = []
       vfx     = Sprite.new(vp)
-      banner  = Sprite.new(vp)
       flash   = Sprite.new(vp)
       owned   = []
 
@@ -746,23 +743,6 @@ module Prismfall
         vfx.bitmap = vb
         vfx.z = 12
 
-        bb = Bitmap.new(w, 38)
-        bb.fill_rect(0, 0, w, 38, Color.new(8, 6, 14, 224))
-        bb.fill_rect(0, 0, w, 2, accent_col)
-        bb.fill_rect(0, 36, w, 2, accent_col)
-        pbSetSystemFont(bb) if defined?(pbSetSystemFont)
-        bb.font.size = 18
-        bb.font.bold = true if bb.font.respond_to?(:bold=)
-        bb.font.color = Color.new(0, 0, 0, 215)
-        bb.draw_text(2, 4, w, 32, tag_txt, 1)
-        bb.font.color = flash_col
-        bb.draw_text(0, 2, w, 32, tag_txt, 1)
-        owned << bb
-        banner.bitmap = bb
-        banner.y = h / 2 - 19
-        banner.opacity = 0
-        banner.z = 18
-
         fb = Bitmap.new(w, h)
         fb.fill_rect(0, 0, w, h, flash_col)
         owned << fb
@@ -778,7 +758,7 @@ module Prismfall
           [265, 35], [210, 190], [25, 195], [-175, 190], [-265, 65]
         ]
 
-        48.times do |f|
+        44.times do |f|
           pbSEPlay("Mirror Crack", 85, to_past ? 96 : 112) rescue nil if f == 4
           vb.clear
 
@@ -800,24 +780,25 @@ module Prismfall
           end
 
           # Beat 2 (f = 6..38): Tone shift (sepia / eclipse) + 12 glass strips shear horizontally!
+          # Pure visual/audio implication — ZERO explanatory text banner!
           strips.each do |st|
             sp = st[:sp]
-            if f < 14
-              k = f / 13.0
+            if f < 12
+              k = f / 11.0
               sp.tone = Tone.new((end_tone.red * k).to_i, (end_tone.green * k).to_i,
                                  (end_tone.blue * k).to_i, (end_tone.gray * k).to_i)
-              sp.x = (f < 8) ? (((f % 2 == 0) ? 3 : -3)) : 0
+              sp.x = (f < 7) ? (((f % 2 == 0) ? 3 : -3)) : 0
             else
-              sf = [f - 14 - st[:delay], 0].max
-              shear = (sf * sf * 0.92 * st[:spd]).round
+              sf = [f - 12 - st[:delay], 0].max
+              shear = (sf * sf * 0.96 * st[:spd]).round
               sp.x = st[:dir] * shear
-              sp.opacity = [255 - sf * 9, 0].max
+              sp.opacity = [255 - sf * 10, 0].max
             end
           end
 
           # Swirling meadow petals (to_past) OR eclipse shards (to_present)
           18.times do |p|
-            pt = ((f * 4 + p * 17) % 48) / 48.0
+            pt = ((f * 4 + p * 17) % 44) / 44.0
             px = to_past ? ((w + 30) - (pt * (w + 60)).round) : ((pt * (w + 60)).round - 30)
             py = ((p * 23 + Math.sin(pt * 6.0 + p) * 28).round) % h
             pc = to_past ? ((p.even?) ? Color.new(255, 232, 130, 210) : Color.new(172, 238, 128, 210)) :
@@ -825,20 +806,11 @@ module Prismfall
             vb.fill_rect(px - 3, py - 2, 7, 4, pc)
           end
 
-          # Crisp compact timeline ribbon (f = 10..38)
-          if f >= 10 && f < 18
-            banner.opacity = [(f - 9) * 32, 255].min
-          elsif f >= 18 && f < 34
-            banner.opacity = 255
-          elsif f >= 34
-            banner.opacity = [255 - (f - 33) * 20, 0].max
-          end
-
-          # Impact hit flash (0..6) + smooth luminous handoff flash (34..47) -> zero black cut!
+          # Impact hit flash (0..6) + smooth luminous handoff flash (30..43) -> zero black cut!
           if f < 6
             flash.opacity = [200 - f * 35, 0].max
-          elsif f >= 34
-            flash.opacity = [((f - 33) * 20), 255].min
+          elsif f >= 30
+            flash.opacity = [((f - 29) * 20), 255].min
           else
             flash.opacity = 0
           end
@@ -851,7 +823,7 @@ module Prismfall
         2.times { Graphics.update }
       ensure
         strips.each { |st| st[:sp].dispose if st[:sp] && !st[:sp].disposed? }
-        [under, vfx, banner, flash].each { |sp| sp.dispose if sp && !sp.disposed? }
+        [under, vfx, flash].each { |sp| sp.dispose if sp && !sp.disposed? }
         owned.each { |b| b.dispose if b && !b.disposed? }
         vp.dispose if vp && !vp.disposed?
       end
@@ -882,11 +854,15 @@ module Prismfall
       return decision == 1
     end
 
-    # Full Act 5 Gauntlet:
-    #   Phase 1 (5 stages / 4 live Present<->Past timeline conversions on :ECLIPSE_FINALIS / :MEADOW)
+    # Full Act 5 Gauntlet v7:
+    #   Phase 1 (5 stages / 4 textless visual Present<->Past timeline conversions on
+    #            :ECLIPSE_FINALIS / :MEADOW; Past K1 exact deterministic split 1,3,5 & 2,4,6;
+    #            Kestrel throws Poké Balls cleanly on Present waves 1A, 1C, 1E!)
     #   -> Adv Anim 1 -> Pic Text Shatter CG -> Adv Anim 2
-    #   -> Phase 2 (6v6 Singles All-Mega + 6 Z-Moves on :ECLIPSE_FINALIS)
-    #   -> Surprise Phase 3 Immediate Continuation (Aegislash "Morwen" 3-Bar Sovereign Boss!)
+    #   -> RETRIGGER REAL B2W2 Battle VS Cut-In (:RIVAL_KESTREL_OVERDRIVE "UNBOUND BLADE"!)
+    #   -> Phase 2 (6v6 Singles All-Mega + 6 Z-Moves on :ECLIPSE_FINALIS, Custom Last Stand BGM!)
+    #   -> Rejuvenation Tiempa-Rewind "I will NOT lose!" -> Strong 4-Bar / 3-Shield Custom
+    #      Eclipse Sovereign Aegislash ("Morwen") -> Closing Aura Dissipation -> Map 485 Dialogue!
     def self.run(route: :normal)
       register_boss_defs!
       snap = $PokemonGlobal ? $PokemonGlobal.pf_kestrel_k1_snapshot : nil
@@ -898,10 +874,17 @@ module Prismfall
       saved_battlestyle   = (defined?($PokemonSystem) && $PokemonSystem) ? $PokemonSystem.battlestyle : nil
       $PokemonSystem.battlestyle = 1 if defined?($PokemonSystem) && $PokemonSystem # Force SET mode!
 
-      p_k1 = snap[:player].map { |b| Marshal.load(b) }.shuffle
-      k_k1 = snap[:kestrel].map { |b| Marshal.load(b) }.shuffle
+      # Exact deterministic Past K1 split (NO .shuffle!):
+      #   Past Fight 1 (Stage 1B) = Pokémon 1, 3, 5 (indices 0, 2, 4) for BOTH trainers
+      #   Past Fight 2 (Stage 1D) = Pokémon 2, 4, 6 (indices 1, 3, 5) for BOTH trainers
+      p_k1 = snap[:player].map { |b| Marshal.load(b) }
+      k_k1 = snap[:kestrel].map { |b| Marshal.load(b) }
       p_k1.each(&:heal)
       k_k1.each(&:heal)
+      p_k1_odd  = p_k1.values_at(0, 2, 4).compact
+      k_k1_odd  = k_k1.values_at(0, 2, 4).compact
+      p_k1_even = p_k1.values_at(1, 3, 5).compact
+      k_k1_even = k_k1.values_at(1, 3, 5).compact
 
       @active_overdrive = false
       @overdrive_done = {}
@@ -918,16 +901,16 @@ module Prismfall
         present_state = $player.party.map { |p| Marshal.dump(p) }
         present_leads = (@last_active_indices || []).dup
 
-        # TRANSITION 1 (Present -> Past) -> STAGE 1B: Past K1 Flashback (3v3 Singles, Group A)
+        # TRANSITION 1 (Present -> Past, pure visual implication) -> STAGE 1B: Past K1 (Mons 1, 3, 5)
         fracture_transition(to_past: true, route: @active_route)
         in_past_party = true
-        $player.party = p_k1[0..2]
-        t1b = build_trainer("Kestrel", k_k1[0..2], young: true)
+        $player.party = p_k1_odd
+        t1b = build_trainer("Kestrel", k_k1_odd, young: true)
         run_stage(t1b, size: "single", field: :MEADOW, can_lose: true,
                   music: "Battle - Trainer", transition_mode: :seamless,
                   intermediate: true, stage_kind: :split, stage_key: :stage_1b)
 
-        # TRANSITION 2 (Past -> Present) -> STAGE 1C: Present Double Battle (Mons #3 & #4)
+        # TRANSITION 2 (Past -> Present) -> STAGE 1C: Present Double Battle (Mons #3 & #4 WITH Poké Ball throw!)
         fracture_transition(to_past: false, route: @active_route)
         $player.party = present_state.map { |b| Marshal.load(b) }
         reorder_party_preserving_leads!($player.party, present_leads)
@@ -936,20 +919,20 @@ module Prismfall
         t1c = build_trainer("Kestrel", w2)
         return false if !run_stage(t1c, size: "double", field: present_field, can_lose: false,
                                    music: "Battle - Kestrel", transition_mode: :seamless,
-                                   intermediate: true, stage_kind: :split, stage_key: :stage_1c)
+                                   intermediate: true, stage_kind: :present_throw, stage_key: :stage_1c)
         present_state = $player.party.map { |p| Marshal.dump(p) }
         present_leads = (@last_active_indices || []).dup
 
-        # TRANSITION 3 (Present -> Past) -> STAGE 1D: Second Past K1 Flashback (3v3 Singles, Group B)
+        # TRANSITION 3 (Present -> Past, zero text) -> STAGE 1D: Past K1 (Mons 2, 4, 6)
         fracture_transition(to_past: true, route: @active_route)
         in_past_party = true
-        $player.party = p_k1[3..5]
-        t1d = build_trainer("Kestrel", k_k1[3..5], young: true)
+        $player.party = p_k1_even
+        t1d = build_trainer("Kestrel", k_k1_even, young: true)
         run_stage(t1d, size: "single", field: :MEADOW, can_lose: true,
                   music: "Battle - Trainer", transition_mode: :seamless,
                   intermediate: true, stage_kind: :split, stage_key: :stage_1d)
 
-        # TRANSITION 4 (Past -> Present) -> STAGE 1E: Final Present Double Battle (Mons #5 & #6)
+        # TRANSITION 4 (Past -> Present) -> STAGE 1E: Final Present Double Battle (Mons #5 & #6 WITH Poké Ball throw!)
         fracture_transition(to_past: false, route: @active_route)
         $player.party = present_state.map { |b| Marshal.load(b) }
         reorder_party_preserving_leads!($player.party, present_leads)
@@ -958,11 +941,12 @@ module Prismfall
         t1e = build_trainer("Kestrel", w3, allow_mega: true)
         return false if !run_stage(t1e, size: "double", field: present_field, can_lose: false,
                                    music: "Battle - Kestrel", transition_mode: :seamless,
-                                   intermediate: true, stage_kind: :split, stage_key: :stage_1e)
+                                   intermediate: true, stage_kind: :present_throw, stage_key: :stage_1e)
 
         #-----------------------------------------------------------------------
         # 3-ACT REJUVENATION V14 DAMIEN/NIM-STYLE INTERMISSION:
         #   Advanced Animation #1 -> Pic Text Shatter CG -> Advanced Animation #2
+        #   -> RETRIGGER REAL B2W2 Battle VS Cut-In (:RIVAL_KESTREL_OVERDRIVE!)
         #-----------------------------------------------------------------------
         pbMEStop rescue nil
         if defined?(PrismfallCutscenes) && PrismfallCutscenes.respond_to?(:kestrel_overdrive_anim_1)
@@ -977,7 +961,8 @@ module Prismfall
         end
 
         #-----------------------------------------------------------------------
-        # PHASE 2: 6v6 SINGLES — Base-form send-out -> LIVE Mega Evolution + Stat Boost + 6 Z-Moves!
+        # PHASE 2: 6v6 SINGLES — RETRIGGERED REAL OVERDRIVE VS CUT-IN ("UNBOUND BLADE")
+        #          + Custom "Battle - Kestrel Last Stand" BGM + LIVE Mega + Stat Boost!
         #-----------------------------------------------------------------------
         @active_overdrive = true
         @overdrive_done = {}
@@ -985,29 +970,54 @@ module Prismfall
         p2_party = PHASE2_ROSTER.map do |s|
           build_pkmn(s, shield_id: (s[:ace_shield] ? PHASE2_ACE_BOSS_ID : nil), pre_mega: false)
         end
-        t2 = build_trainer("Kestrel", p2_party)
+        t2 = build_trainer("Kestrel", p2_party, overdrive: true)
         won_p2 = run_stage(t2, size: PHASE2_SIZE, field: present_field, can_lose: false,
-                           music: "Battle - Boss Final Bar", transition_mode: :seamless,
+                           music: last_stand_bgm, transition_mode: :vs_reenter,
                            intermediate: true, stage_kind: :overdrive, stage_key: :stage_2)
         @active_overdrive = false
         return false if !won_p2
 
         #-----------------------------------------------------------------------
-        # PHASE 3: SURPRISE IMMEDIATE CONTINUATION — AEGISLASH ("Morwen")!
+        # PHASE 3: TIEMPA-REWIND "I WILL NOT LOSE!" -> STRONG 4-BAR / 3-SHIELD
+        #          CUSTOM ECLIPSE SOVEREIGN AEGISLASH ("Morwen")!
         # Zero heal! Player's exact surviving active Pokémon stays on the stage!
         #-----------------------------------------------------------------------
         p2_leads = (@last_active_indices || []).dup
         reorder_party_preserving_leads!($player.party, p2_leads)
-        if defined?(PrismfallCutscenes) && PrismfallCutscenes.respond_to?(:aegislash_stage_entry_anim)
+        if defined?(PrismfallCutscenes) && PrismfallCutscenes.respond_to?(:kestrel_tiempa_rewind_anim)
+          PrismfallCutscenes.kestrel_tiempa_rewind_anim(route: @active_route, from_snap: live_snapshot)
+        elsif defined?(PrismfallCutscenes) && PrismfallCutscenes.respond_to?(:aegislash_stage_entry_anim)
           PrismfallCutscenes.aegislash_stage_entry_anim(route: @active_route, from_snap: live_snapshot)
         end
         aegi_mon = build_pkmn(PHASE3_AEGISLASH_SPEC, shield_id: PHASE3_AEGISLASH_BOSS_ID, pre_mega: false)
-        t3 = build_trainer("Kestrel", [aegi_mon])
-        aegi_bgm = (FileTest.respond_to?(:audio_exist?) && FileTest.audio_exist?("Audio/BGM/Battle - Voss")) ? "Battle - Voss" : "Battle - Boss Final Bar"
+        t3 = build_trainer("Kestrel", [aegi_mon], overdrive: true)
         won_p3 = run_stage(t3, size: PHASE3_SIZE, field: present_field, can_lose: false,
-                           music: aegi_bgm, transition_mode: :exit,
+                           music: last_stand_bgm, transition_mode: :seamless,
                            intermediate: false, stage_kind: :aegislash, stage_key: :stage_3)
         return false if !won_p3
+
+        #-----------------------------------------------------------------------
+        # CLOSING AURA-DISSIPATION SEQUENCE -> SMOOTH RETURN TO MAP 485
+        #-----------------------------------------------------------------------
+        if defined?(PrismfallCutscenes) && PrismfallCutscenes.respond_to?(:kestrel_final_victory_anim)
+          PrismfallCutscenes.kestrel_final_victory_anim(route: @active_route, from_snap: live_snapshot)
+        end
+        lower_curtain!
+        restore_map_audio!
+        if defined?(Viewport) && defined?(Graphics)
+          vp_out = Viewport.new(0, 0, Graphics.width, Graphics.height)
+          vp_out.z = 99_999
+          vp_out.color = Color.new(8, 6, 14, 255)
+          t0 = System.uptime
+          loop do
+            Graphics.update
+            Input.update if defined?(Input)
+            pbUpdateSceneMap if defined?(pbUpdateSceneMap)
+            vp_out.color.alpha = [255 * (1.0 - (System.uptime - t0) / 0.45), 0].max
+            break if vp_out.color.alpha <= 0
+          end
+          vp_out.dispose
+        end
 
         # POST-BATTLE SPOKEN SCENE (ZERO narration!) + SOLE LIFE ORB + S971
         if defined?(pbMessage)
@@ -1067,6 +1077,12 @@ if defined?(Battle)
       if kind == :open
         # Beat 1: Custom challenge banner while Kestrel poses on-platform -> Beat 2 Kestrel THROWS Poké Balls!
         pbDisplayPaused(_INTL(kmg.opening_challenge_line))
+      elsif kind == :overdrive
+        # Phase 2 Overdrive: Unbound Blade Kestrel poses after the retriggered B2W2 VS Cut-In!
+        msg_od = (kmg.active_route == :ruin) ?
+                   "Unbound Blade Kestrel stands at the Eighteen Gates with everything left!" :
+                   "Unbound Blade Kestrel wants to finish this!"
+        pbDisplayPaused(_INTL(msg_od))
       end
 
       [1, 0].each do |side|
@@ -1081,21 +1097,30 @@ if defined?(Battle)
             msg = (side == 1) ? _INTL("Kestrel sent out {1}!", names) : _INTL("Go! {1}!", names)
             respond_to?(:pbDisplayExtended) ? pbDisplayExtended(msg) : pbDisplay(msg)
           end
+        elsif kind == :present_throw
+          # Present waves 1C & 1E after Past transitions: Kestrel throws his Poké Balls!
+          sent = sendOuts[side][0] || []
+          to_send.concat(sent)
+          if side == 1 && !sent.empty?
+            names = sent.map { |idx| @battlers[idx].name }.join(" and ")
+            msg = _INTL("Kestrel sent out {1}!", names)
+            respond_to?(:pbDisplayExtended) ? pbDisplayExtended(msg) : pbDisplay(msg)
+          end
         elsif kind == :overdrive
           sent = sendOuts[side][0] || []
           to_send.concat(sent)
           if !sent.empty?
-            msg = (side == 1) ? _INTL("Kestrel sent out {1}!", @battlers[sent[0]].name) : _INTL("Go! {1}!", @battlers[sent[0]].name)
+            msg = (side == 1) ? _INTL("Unbound Blade Kestrel sent out {1}!", @battlers[sent[0]].name) : _INTL("Go! {1}!", @battlers[sent[0]].name)
             respond_to?(:pbDisplayExtended) ? pbDisplayExtended(msg) : pbDisplay(msg)
           end
         elsif kind == :aegislash
           sent = sendOuts[side][0] || []
           to_send.concat(sent)
           if side == 1 && !sent.empty?
-            pbDisplay(_INTL("Aegislash (Morwen) took the stage on its own!"))
+            pbDisplay(_INTL("Eclipse Sovereign Aegislash (Morwen) stood beside Kestrel!"))
           end
         else
-          # Split Stages 1B-1E (:split): zero boilerplate challenge/sendout text!
+          # Past Flashback Stages 1B & 1D (:split): zero boilerplate challenge/sendout text!
           trainers.each_with_index do |_t, i|
             sent = sendOuts[side][i] || []
             to_send.concat(sent)
@@ -1180,7 +1205,7 @@ if defined?(Battle)
             lines.each { |ln| pbDisplayPaused_pf_k5(ln) }
           end
           # Freeze the LIVE ending battlefield onto the curtain BEFORE Battle::Scene disposes
-          # so Timeline Conversions, Adv Anim #1, and Aegislash entry have ZERO black blink!
+          # so Timeline Conversions, Adv Anim #1, Tiempa Rewind, and Closing Anim have ZERO black blink!
           if kmg.transition_mode != :exit
             kmg.capture_live_curtain!
           end
@@ -1293,9 +1318,13 @@ if defined?(Battle::Scene)
         kmg = defined?(Prismfall::KestrelMemoryGauntlet) ? Prismfall::KestrelMemoryGauntlet : nil
         return startSceneAnimation_pf_k5 if !kmg || !kmg.active_stage?
 
-        # STAGE 1A (:open): Run FULL authentic EBDX/B2W2 battle entrance so Kestrel
-        # stands on-platform, plays his animated pose, and THROWS his Poké Balls!
-        return startSceneAnimation_pf_k5 if kmg.stage_kind == :open
+        # STAGE 1A (:open) & PHASE 2 (:overdrive after retriggered B2W2 VS Cut-In!):
+        # Run FULL authentic EBDX/B2W2 battle entrance so Kestrel sweeps back from
+        # silhouette, plays his pose strip, and THROWS his Poké Balls!
+        if kmg.stage_kind == :open || kmg.stage_kind == :overdrive
+          kmg.lower_curtain! if kmg.stage_kind == :overdrive
+          return startSceneAnimation_pf_k5
+        end
 
         # Clear any VersusIntro silhouette dim/hold so seamless stages open at full brightness!
         if defined?(PrismfallVS)
@@ -1307,7 +1336,7 @@ if defined?(Battle::Scene)
         @pf_pose_t0 = System.uptime
         @pf_pose_done = true
 
-        show_opp_trainer = (kmg.stage_kind == :overdrive)
+        show_opp_trainer = (kmg.stage_kind == :present_throw)
         if @battle.opponent && @sprites
           @battle.opponent.length.times do |t|
             tr_sp = @sprites["trainer_#{t}"]
@@ -1328,9 +1357,7 @@ if defined?(Battle::Scene)
           @vector.force if @vector.respond_to?(:force)
           @vector.set(vector) if @vector.respond_to?(:set)
           @vector.inc = 0.2 if @vector.respond_to?(:inc=)
-          # Render 2 frames behind the held transition flash so camera & sprites align cleanly
           2.times { self.wait(1, true) }
-          # Dissolve the luminous timeline/overdrive/golden flash DIRECTLY onto the live arena!
           kmg.dissolve_curtain!(14, self)
         else
           kmg.lower_curtain!
@@ -1407,11 +1434,11 @@ if defined?(Battle::Scene)
         kmg = defined?(Prismfall::KestrelMemoryGauntlet) ? Prismfall::KestrelMemoryGauntlet : nil
         if kmg && kmg.active_stage?
           case kmg.stage_kind
-          when :open
-            # Stage 1A opening: REAL Kestrel Poké Ball throw!
+          when :open, :present_throw
+            # Present Stages 1A, 1C, 1E: REAL Kestrel Poké Ball throw!
             return trainerBattlerSendOut_pf_k5(sendOuts, startBattle)
           when :overdrive
-            # Phase 2 Singles: Kestrel throws Poké Ball for lead (and arcs balls for mons 2..6)
+            # Phase 2 Singles: Unbound Blade Kestrel throws Poké Ball for lead (and arcs balls for 2..6)
             # before each mon immediately triggers LIVE Mega Evolution + Stat Boost!
             if !startBattle && @sprites && @sprites["trainer_0"]
               @sprites["trainer_0"].visible = false
@@ -1419,10 +1446,10 @@ if defined?(Battle::Scene)
             end
             return trainerBattlerSendOut_pf_k5(sendOuts, startBattle)
           when :aegislash
-            # Phase 3 Surprise: Aegislash ("Morwen") takes the stage in golden light (NO Poké Ball!)
+            # Phase 3 Tiempa Rewind: Eclipse Sovereign Aegislash ("Morwen") joins in golden light (NO Poké Ball!)
             return pf_k5_fast_materialize(sendOuts, is_player: false, golden: true)
           else
-            # Mid-gauntlet Timeline Splits (:split — 1B, 1C, 1D, 1E): ZERO Poké Ball throw loops!
+            # Past Flashback Splits (:split — 1B & 1D): instant seamless materialize!
             return pf_k5_fast_materialize(sendOuts, is_player: false)
           end
         end
@@ -1434,9 +1461,10 @@ if defined?(Battle::Scene)
       alias playerBattlerSendOut_pf_k5 playerBattlerSendOut unless method_defined?(:playerBattlerSendOut_pf_k5)
       def playerBattlerSendOut(sendOuts, startBattle = false)
         kmg = defined?(Prismfall::KestrelMemoryGauntlet) ? Prismfall::KestrelMemoryGauntlet : nil
-        if kmg && kmg.active_stage? && startBattle && (kmg.stage_kind == :split || kmg.stage_kind == :aegislash)
+        if kmg && kmg.active_stage? && startBattle &&
+           [:split, :present_throw, :aegislash].include?(kmg.stage_kind)
           # Timeline conversions (1B-1E) & immediate Aegislash continuation:
-          # Player's active Pokémon stays/snaps cleanly onto the stage (no redundant re-throw)!
+          # Player's active Pokémon stays/snaps cleanly onto the stage (no redundant player re-throw)!
           return pf_k5_fast_materialize(sendOuts, is_player: true)
         end
         return playerBattlerSendOut_pf_k5(sendOuts, startBattle)
@@ -1445,8 +1473,33 @@ if defined?(Battle::Scene)
   end
 end
 
+# Custom Animated EBDX Sprite Hook for Phase 3 Rift Boss Eclipse Sovereign Aegislash ("Morwen")!
+# Swaps cleanly between PF_AEGISLASH_ECLIPSE_SHIELD (form 0) and PF_AEGISLASH_ECLIPSE_BLADE (form 1)
+# across send-out, King's Shield -> Shield Forme, attack -> Blade Forme, and shield breaks!
+if defined?(pbLoadPokemonBitmapSpecies) && !defined?(pbLoadPokemonBitmapSpecies_pf_k5_aegi)
+  alias pbLoadPokemonBitmapSpecies_pf_k5_aegi pbLoadPokemonBitmapSpecies
+  def pbLoadPokemonBitmapSpecies(pokemon, species, back = false, scale = EliteBattle::FRONT_SPRITE_SCALE, speed = 2)
+    if !back && pokemon && defined?(Prismfall::KestrelMemoryGauntlet) && defined?(BitmapEBDX)
+      pk = pokemon.respond_to?(:pokemon) ? pokemon.pokemon : pokemon
+      is_morwen = (defined?(Prismfall::Bosses) && Prismfall::Bosses.respond_to?(:boss_id) &&
+                   Prismfall::Bosses.boss_id(pk) == Prismfall::KestrelMemoryGauntlet::PHASE3_AEGISLASH_BOSS_ID) ||
+                  (species == :AEGISLASH && Prismfall::KestrelMemoryGauntlet.stage_kind == :aegislash)
+      if is_morwen
+        fm = (pk.respond_to?(:form) ? pk.form.to_i : 0)
+        custom = (fm == 1) ? "Graphics/EBDX/Battlers/Front/PF_AEGISLASH_ECLIPSE_BLADE" :
+                             "Graphics/EBDX/Battlers/Front/PF_AEGISLASH_ECLIPSE_SHIELD"
+        if pbResolveBitmap(custom)
+          return BitmapEBDX.new(custom, scale, speed)
+        end
+      end
+    end
+    return pbLoadPokemonBitmapSpecies_pf_k5_aegi(pokemon, species, back, scale, speed)
+  end
+end
+
 # Seamless pbBattleAnimation wrapper active ONLY during KestrelMemoryGauntlet stages:
-# eliminates ALL fade-to-black & return-to-overworld blinks across all 7 stages!
+# eliminates ALL fade-to-black & return-to-overworld blinks across all 7 stages, AND
+# supports :vs_reenter to retrigger the REAL B2W2 PrismfallVS Battle Cut-In mid-gauntlet!
 if defined?(pbBattleAnimation) && !defined?(pbBattleAnimation_pf_k5)
   alias pbBattleAnimation_pf_k5 pbBattleAnimation
   def pbBattleAnimation(bgm = nil, battletype = 0, foe = nil, &block)
@@ -1457,9 +1510,11 @@ if defined?(pbBattleAnimation) && !defined?(pbBattleAnimation_pf_k5)
     $game_temp.in_battle = true
     viewport = nil
 
-    if mode == :enter
+    if mode == :enter || mode == :vs_reenter
       viewport = Viewport.new(0, 0, Graphics.width, Graphics.height)
-      viewport.z = 99_999
+      # For :vs_reenter, place strictly above the live Eclipse Finalis curtain (100_020)
+      # so B2W2 lightning strikes directly across Eclipse Finalis with ZERO overworld blink!
+      viewport.z = (mode == :vs_reenter) ? 100_050 : 99_999
       multFPS = 1.0 / Graphics.frame_rate
       multFPS = 0.01 if multFPS <= 0
       viewport.color = Color.white
@@ -1471,7 +1526,7 @@ if defined?(pbBattleAnimation) && !defined?(pbBattleAnimation_pf_k5)
         end
       end
       viewport.color.alpha = 0
-      kmg.save_map_audio!
+      kmg.save_map_audio! if mode == :enter
       pbBGMPlay(bgm) if bgm
       handled = false
       if defined?(SpecialBattleIntroAnimations)
@@ -1485,13 +1540,21 @@ if defined?(pbBattleAnimation) && !defined?(pbBattleAnimation_pf_k5)
       if !handled
         viewport.color = Color.new(0, 0, 0, 255)
       end
-      pbPushFade
-      viewport.dispose if viewport && !viewport.disposed?
-      viewport = nil
-      yield if block_given?
-      # Keep live snapshot curtain locked above Scene_Map so exit into Transition #1 has ZERO black blink!
-      kmg.raise_curtain! if !kmg.live_snapshot
-      pbPopFade
+      if mode == :enter
+        pbPushFade
+        viewport.dispose if viewport && !viewport.disposed?
+        viewport = nil
+        yield if block_given?
+        kmg.raise_curtain! if !kmg.live_snapshot
+        pbPopFade
+      else
+        # :vs_reenter — swap curtain cleanly to black (matches VS tunnel end), dispose VS
+        # viewport, and yield straight into Phase 2 Battle::Scene (ZERO map blink!)
+        kmg.set_curtain_color!(Color.new(0, 0, 0, 255))
+        viewport.dispose if viewport && !viewport.disposed?
+        viewport = nil
+        yield if block_given?
+      end
     else
       # Seamless stage (:seamless or :exit): ZERO pbPushFade/pbPopFade black blinks!
       kmg.ensure_curtain!
