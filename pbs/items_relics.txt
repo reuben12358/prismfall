@@ -1,0 +1,129 @@
+# Prismfall Imprint Relics (Essentials v21.1 items.txt format). One per species; effects in
+# plugins/Prismfall Core/040_ImprintRelics.rb, design in design/IMPRINT_RELICS.md.
+# Price 0: relics can't be bought or sold. They can't be knocked off, stolen or swapped in battle.
+#-------------------------------
+[NIGHTWATCHFEATHER]
+Name = Night-Watch Feather
+NamePlural = Night-Watch Feathers
+Pocket = 1
+Price = 0
+Description = An Imprint Relic for Noctowl. Sp. Atk x1.5. In the dark or at night, its moves never miss and land critical hits more often.
+#-------------------------------
+[IMPRINTANTLER]
+Name = Imprint Antler
+NamePlural = Imprint Antlers
+Pocket = 1
+Price = 0
+Description = An Imprint Relic for Sawsbuck. Its Normal type becomes the land's type (the field's, or the season's), and so do its Normal moves, x1.2. Attack x1.2.
+#-------------------------------
+[SPINNERSSPOOL]
+Name = Spinner's Spool
+NamePlural = Spinner's Spools
+Pocket = 1
+Price = 0
+Description = An Imprint Relic for Ariados. It spins a Sticky Web on its first entry. Speed x1.5. Sure critical hits on poisoned or slowed foes.
+#-------------------------------
+[FIDDLEBOW]
+Name = Fiddle Bow
+NamePlural = Fiddle Bows
+Pocket = 1
+Price = 0
+Description = An Imprint Relic for Kricketune. Its sound moves are x1.5, and its Speed x1.2.
+#-------------------------------
+[STARGLOVE]
+Name = Star Glove
+NamePlural = Star Gloves
+Pocket = 1
+Price = 0
+Description = An Imprint Relic for Ledian. Its punches strike three times (only the first can add an effect). Under the stars, its Speed doubles.
+#-------------------------------
+[NEONFIN]
+Name = Neon Fin
+NamePlural = Neon Fins
+Pocket = 1
+Price = 0
+Description = An Imprint Relic for Lumineon. Water moves x1.3, Sp. Def x1.3. Entering in the dark or the deep, it lowers foes' accuracy.
+#-------------------------------
+[QUAKEWHISKER]
+Name = Quake Whisker
+NamePlural = Quake Whiskers
+Pocket = 1
+Price = 0
+Description = An Imprint Relic for Whiscash. Grass moves hit it only for normal damage. Attack and Sp. Atk x1.2; quake moves x1.5.
+#-------------------------------
+[OLDWORLDSCALE]
+Name = Old-World Scale
+NamePlural = Old-World Scales
+Pocket = 1
+Price = 0
+Description = An Imprint Relic for Relicanth. Attack x1.3, Sp. Def x1.5. Its Ancient Power always raises its stats.
+#-------------------------------
+[FALLSHORN]
+Name = Falls Horn
+NamePlural = Falls Horns
+Pocket = 1
+Price = 0
+Description = An Imprint Relic for Seaking. Horn and drill moves and Waterfall x1.5, and Waterfall makes foes flinch half the time.
+#-------------------------------
+[GLOWCAP]
+Name = Glowcap
+NamePlural = Glowcaps
+Pocket = 1
+Price = 0
+Description = An Imprint Relic for Shiinotic. Its draining moves restore 3/4 of the damage. Sp. Atk x1.3, Sp. Def x1.2.
+#-------------------------------
+[SANDCASTLESHELL]
+Name = Sandcastle Shell
+NamePlural = Sandcastle Shells
+Pocket = 1
+Price = 0
+Description = An Imprint Relic for Palossand. Defense x1.3. Water moves deal half and raise its Defense. In sand, it rebuilds 1/8 each turn.
+#-------------------------------
+[SUNSCALE]
+Name = Sunscale
+NamePlural = Sunscales
+Pocket = 1
+Price = 0
+Description = An Imprint Relic for Druddigon. Fire and Dragon moves x1.3. In harsh sun or on hot ground, it heals 1/8 each turn.
+#-------------------------------
+[EMBERSHELL]
+Name = Ember Shell
+NamePlural = Ember Shells
+Pocket = 1
+Price = 0
+Description = An Imprint Relic for Magcargo. Shell Smash costs it no Defense or Sp. Def. Fire moves x1.2.
+#-------------------------------
+[OLDPENDULUM]
+Name = Old Pendulum
+NamePlural = Old Pendulums
+Pocket = 1
+Price = 0
+Description = An Imprint Relic for Hypno. Hypnosis hits 90% of the time. Its attacks deal x1.5 to sleepers, and Dream Eater restores 3/4.
+#-------------------------------
+[CRYSTALSILK]
+Name = Crystal Silk
+NamePlural = Crystal Silks
+Pocket = 1
+Price = 0
+Description = An Imprint Relic for Galvantula. Electroweb and Struggle Bug double in power and never miss. Speed x1.2.
+#-------------------------------
+[FLOEPEARL]
+Name = Floe Pearl
+NamePlural = Floe Pearls
+Pocket = 1
+Price = 0
+Description = An Imprint Relic for Dewgong. Defense and Sp. Def x1.3. In snow, hail or on ice, it heals 1/8 each turn.
+#-------------------------------
+[STENCHGLAND]
+Name = Stench Gland
+NamePlural = Stench Glands
+Pocket = 1
+Price = 0
+Description = An Imprint Relic for Skuntank. Poison and Dark moves x1.3. Foes that touch it lose one stage of Attack.
+#-------------------------------
+[SUMOBELT]
+Name = Sumo Belt
+NamePlural = Sumo Belts
+Pocket = 1
+Price = 0
+Description = An Imprint Relic for Hariyama. Arm Thrust always strikes five times at double power. The first hit it takes on entering deals half.

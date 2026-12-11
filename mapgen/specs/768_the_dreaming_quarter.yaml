@@ -134,8 +134,9 @@ events:
   at: [33, 47]
   item: MOONSTONE
 - type: item
-  name: Hidden 768 MaxElixir
+  name: Relic Old Pendulum
   at: [19, 13]
-  item: MAXELIXIR
+  item: OLDPENDULUM
   hidden: true
+  story: relics
 raw: data/raw/768.npy

@@ -452,7 +452,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | **After Badge 3** (added) | Maractus 21–24 (rare, +3) |
 | **After Badge 4** (added) | Tropius 25–28 (rare, +2) |
 
-- **Items:** Potion (8,64) · Great Ball (101,18) · Repel (24,24) · Escape Rope (36,15)
+- **Items:** Sandcastle Shell (8,64) · Great Ball (101,18) · Repel (24,24) · Escape Rope (36,15)
 - **Hidden items:** Soft Sand (sledge run, 51,64) · Stardust (dune crest, 70,4)
 - **Gifts:** Sand Shovel (prop-mistress, 66,46) · Prompter's Script + Normal Gem (Prompter's Box, 22,59).
 - **Trainers** (Standard; Hard +1 level, Casual −1):
@@ -726,7 +726,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | **After Badge 3** (added) | Tauros 21–24 (rare, +3), Girafarig 21–24 (rare, +3) |
 | **After Badge 4** (added) | Bouffalant 25–28 (rare, +3), Riolu 25–28 (rare, +1) |
 
-- **Items:** Super Potion (118,27) · Poké Ball (4,34) · Great Ball (70,52)
+- **Items:** Super Potion (118,27) · Fiddle Bow (4,34) · Great Ball (70,52)
 - **Hidden items:** Great Ball (under the bridge, 26,59) · Rare Bone (the Ha-ha, 86,3)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
     - **Picnicker Edie**: Oddish 22, Budew 22, Smoliv 25
@@ -812,7 +812,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | **After Badge 3** (added) | Tangela 21–24 (rare, +3), Fomantis 21–24 (rare, +3) |
 | **After Badge 4** (added) | Phantump 25–28 (rare, +3), Shiinotic 25–28 (rare, +2) |
 
-- **Items:** Silver Powder (35,5) · Great Ball (3,5) · Ether (16,6) · TM19 Giga Drain (31,2)
+- **Items:** Silver Powder (35,5) · Star Glove (3,5) · Ether (16,6) · TM19 Giga Drain (31,2)
 - **Hidden items:** Super Potion (40,31) · Tiny Mushroom (fern bank, 5,29)
 - **Gifts:** Silver Powder & Bright Powder (Shelly, 15,26); glassed Masquerain (Lv 14) at the dew-pond.
 - **Trainers** (Standard; Hard +1 level, Casual −1):
@@ -956,7 +956,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | **After Badge 3** (added) | Ponyta 21–24 (rare, +3), Hoppip 21–24 (rare, +3) |
 | **After Badge 4** (added) | Dubwool 25–28 (rare, +3), Miltank 25–28 (rare, +2) |
 
-- **Items:** Soft Sand (15,61) · Potion (60,91) · Super Potion (24,40) · Repel (70,20)
+- **Items:** Soft Sand (15,61) · Spinner's Spool (60,91) · Super Potion (24,40) · Repel (70,20)
 - **Hidden items:** Stardust (hill fort, 36,10)
 
 *Frostwick Pass (577):* Snowy Mountain (`:SNOWY_MOUNTAIN`)
@@ -1050,7 +1050,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 | **After Badge 3** (added) | Absol 21–24 (rare, +2), Eiscue 21–24 (rare, +3) |
 | **After Badge 4** (added) | Cryogonal 25–28 (rare, +3), Milcery 25–28 (rare, +2) |
 
-- **Items:** Ice Heal (41,47) · Great Ball (8,34) · Ice Stone (26,33)
+- **Items:** Ice Heal (41,47) · Night-Watch Feather (8,34) · Ice Stone (26,33)
 - **Hidden items:** TM07 Hail (37,7)
 - **Trainers** (Standard; Hard +1 level, Casual −1):
     - **Bug Catcher Pell**: Snom 28, Tarountula 30
@@ -1107,7 +1107,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 **Gullcry Caves B1F (565):**
 
-- **Items:** TM55 Brine (3,26) · Shell Bell (28,26) · Dive Ball (16,16) · Heart Scale (4,15)
+- **Items:** TM55 Brine (3,26) · Shell Bell (28,26) · Floe Pearl (16,16) · Heart Scale (4,15)
 - **Hidden items:** Pearl (Hidden Pearl, 24,26)
 
 *Ebbmouth (160), Mill Quay (167) & Reyes Cellar (166):* Water Surface (`:WATER_SURFACE`)
@@ -1681,7 +1681,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 **Sinkfield (628):**
 
-- **Items:** Telluric Seed (7,9) · Soft Sand (28,9) · Dusk Ball (8,22) · Rare Bone (27,22)
+- **Items:** Telluric Seed (7,9) · Quake Whisker (28,9) · Dusk Ball (8,22) · Rare Bone (27,22)
 - **Hidden items:** Star Piece (bone rib socket, 18,12)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Pokémon Ranger Edmund**: Palpitoad 43, Marshtomp 44, Quagsire 45, Whiscash 46
@@ -2064,7 +2064,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 **Leechman's Walk (640):**
 
-- **Items:** Black Sludge (17,23) · Net Ball (49,41) · Full Heal (71,24)
+- **Items:** Black Sludge (17,23) · Stench Gland (49,41) · Full Heal (71,24)
 - **Hidden items:** Big Mushroom (Hidden 640 BigMushroom, 45,22)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Fisherman Gil**: Clauncher 46, Clamperl 47, Hisuian Qwilfish 48, Lanturn 49
@@ -2134,7 +2134,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 **The Cinderhorn Caldera (666):**
 
-- **Items:** TM26 Earthquake (16,25) · Star Piece (16,23)
+- **Items:** TM26 Earthquake (16,25) · Sunscale (16,23)
 - **Hidden items:** Full Restore (Hidden 666 FullRestore, 27,12)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Cool Trainer Dorn**: Salazzle 53, Simisear 54, Magmortar 55
@@ -2159,7 +2159,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 **The Cinderglass Barrens (662):**
 
-- **Items:** Fire Stone (22,65) · Ground Gem (104,65) · Hyper Potion (53,32) · Dusk Ball (112,26)
+- **Items:** Fire Stone (22,65) · Ground Gem (104,65) · Ember Shell (53,32) · Dusk Ball (112,26)
 - **Hidden items:** Stardust (Hidden 662 Stardust, 74,38)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Ruin Maniac Varrick**: Solrock 51, Garganacl 52, Hippowdon 53
@@ -2414,7 +2414,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 **Prism Falls (681):**
 
-- **Items:** Prism Scale (27,17) · Max Potion (114,63) · Pixie Plate (14,61)
+- **Items:** Prism Scale (27,17) · Falls Horn (114,63) · Pixie Plate (14,61)
 - **Hidden items:** Big Pearl (Hidden 681 BigPearl, 63,62) · Star Piece (Hidden 681 StarPiece, 106,17)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Swimmer Evander**: Octillery 54, Floatzel 55, Toxapex 56, Golduck 57
@@ -2435,7 +2435,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 **Grudgestone Quarry (684):**
 
-- **Items:** TM80 Rock Slide (10,9) · Hard Stone (8,12) · Dusk Ball (46,33)
+- **Items:** TM80 Rock Slide (10,9) · Hard Stone (8,12) · Sumo Belt (46,33)
 - **Hidden items:** Star Piece (Hidden 684 StarPiece, 27,12)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Black Belt Harlan**: Hakamo-o 56, Falinks 57, Stonjourner 58, Machamp 59
@@ -2479,7 +2479,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 **The Royal Chase (682):**
 
-- **Items:** Fairy Feather (44,36) · Leaf Stone (12,22) · Silk Scarf (20,51) · Ultra Ball (73,49)
+- **Items:** Fairy Feather (44,36) · Leaf Stone (12,22) · Silk Scarf (20,51) · Imprint Antler (73,49)
 - **Hidden items:** Big Root (Hidden 682 BigRoot, 46,39)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Tamer Gawain**: Farfetch'd 54, Purugly 55, Lopunny 56, Bouffalant 56, Exploud 57
@@ -2623,7 +2623,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 **Gossamer Heartwood (703):**
 
-- **Items:** Net Ball (58,17) · Big Root (12,49) · Honey (64,41)
+- **Items:** Crystal Silk (58,17) · Big Root (12,49) · Honey (64,41)
 - **Hidden items:** PP Up (Hidden 703 PPUp, 45,22)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Bug Catcher Silas**: Ninjask 60, Forretress 61, Vikavolt 62, Orbeetle 63
@@ -3299,7 +3299,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 **The Dreaming Quarter (768):**
 
 - **Items:** Spell Tag (58,30) · Moon Stone (33,47)
-- **Hidden items:** Max Elixir (Hidden 768 MaxElixir, 19,13)
+- **Hidden items:** Old Pendulum (Relic Old Pendulum, 19,13)
 
 **Darkglass Mine (784):**
 
@@ -3892,7 +3892,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 **Aurelia - Drowned Spires (824):**
 
 - **Items:** Relic Crown (22,47) · Splash Plate (68,28)
-- **Hidden items:** Max Revive (Hidden 824 MaxRevive, 44,46)
+- **Hidden items:** Old-World Scale (Relic Old-World Scale, 44,46)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Gilder Automaton Terrace Warden**: Bronzong 83, Klinklang 84, Golurk 84
     - **Gym Leader Amaria** + **Gym Leader Titania** (double): Ludicolo 76, Milotic 76, Kingdra 77, Lapras 78 / Corviknight 76, Mawile 76, Kingambit 77, Aegislash 78
@@ -4296,7 +4296,7 @@ All requirements count total badges held (`FIELD_MOVES_COUNT_BADGES = true`).
 
 **The Gloamwood (860):**
 
-- **Items:** Pixie Plate (15,19) · Fairy Feather (85,32) · Max Revive (16,48)
+- **Items:** Pixie Plate (15,19) · Fairy Feather (85,32) · Glowcap (16,48)
 - **Hidden items:** Shiny Stone (Hidden Shiny Stone, 24,33) · Magical Seed (Hidden Magical Seed, 97,18)
 - **Trainers** (Standard; Hard +1, Casual −1):
     - **Thornguard Captain Rowe**: Tsareena 86, Trevenant 86, Rillaboom 87

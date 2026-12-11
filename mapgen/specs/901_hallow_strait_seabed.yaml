@@ -94,8 +94,9 @@ events:
   item: PRISMSCALE
   hidden: false
 - type: item
-  name: Hidden Pearl String
+  name: Relic Neon Fin
   at: [24, 38]
-  item: PEARLSTRING
+  item: NEONFIN
   hidden: true
+  story: relics
 raw: data/raw/901.npy

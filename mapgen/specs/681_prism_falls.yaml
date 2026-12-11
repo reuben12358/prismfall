@@ -213,9 +213,10 @@ events:
   at: [27, 17]
   item: PRISMSCALE
 - type: item
-  name: Item 681 MaxPotion
+  name: Relic Falls Horn
   at: [114, 63]
-  item: MAXPOTION
+  item: FALLSHORN
+  story: relics
 - type: item
   name: Item 681 PixiePlate
   at: [14, 61]

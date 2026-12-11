@@ -36,8 +36,8 @@ events:
   pages:
   - trigger: touch
     commands:
-    - '\pf[JUNO,happy]Juno: Mum says the Thistledowns were actors. All of them. Even the dog. They played Saltmere for a hundred years and then they all
-      died in the same winter.'
+    - '\pf[JUNO,happy]Juno: Mum says the Thistledowns were actors. All of them. Even the dog. They played Saltmere for a hundred years and then they all died in the
+      same winter.'
     - '\pf[JUNO,neutral]Juno: People say they''re still up there. Rehearsing. I''d like to see that. From a distance. A long distance.'
     - selfswitch: [A, true]
   - cond: {self: A}
@@ -183,8 +183,7 @@ events:
   at: [85, 3]
   pages:
   - trigger: action
-    commands: ['The sunken wall''s ditch runs round the back of the hill to an overgrown garden. A cellar door, barred from inside. Something is digging
-        behind it.']
+    commands: ['The sunken wall''s ditch runs round the back of the hill to an overgrown garden. A cellar door, barred from inside. Something is digging behind it.']
 - type: event
   name: Greavard
   at: [80, 6]
@@ -214,7 +213,9 @@ events:
   item: SUPERPOTION
 - type: item
   at: [4, 34]
-  item: POKEBALL
+  item: FIDDLEBOW
+  name: Relic Fiddle Bow
+  story: relics
 - type: item
   at: [70, 52]
   item: GREATBALL

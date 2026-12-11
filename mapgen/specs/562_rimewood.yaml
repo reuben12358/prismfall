@@ -106,7 +106,9 @@ events:
   item: ICEHEAL
 - type: item
   at: [8, 34]
-  item: GREATBALL
+  item: NIGHTWATCHFEATHER
+  name: Relic Night-Watch Feather
+  story: relics
 - type: item
   at: [37, 7]
   item: TM07

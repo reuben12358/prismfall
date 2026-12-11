@@ -192,9 +192,10 @@ events:
   at: [104, 65]
   item: GROUNDGEM
 - type: item
-  name: Item 662 HyperPotion
+  name: Relic Ember Shell
   at: [53, 32]
-  item: HYPERPOTION
+  item: EMBERSHELL
+  story: relics
 - type: item
   name: Item 662 DuskBall
   at: [112, 26]

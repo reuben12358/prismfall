@@ -27,8 +27,8 @@ events:
   - graphic: {sprite: NPC 20, dir: right}
     trigger: action
     move: fixed
-    commands: ['Cavern Diver: The ebb pulls right down into this basin. Half of Gullcry''s tide-pools drain through these rocks.', 'Cavern Diver: Keep to
-        the old jetty boards across the middle if you''re hunting for salvage. The shell chimes carry all the way up the shaft.']
+    commands: ['Cavern Diver: The ebb pulls right down into this basin. Half of Gullcry''s tide-pools drain through these rocks.', 'Cavern Diver: Keep to the old
+        jetty boards across the middle if you''re hunting for salvage. The shell chimes carry all the way up the shaft.']
 - type: sign
   name: Smuggler Tide-Post
   at: [19, 10]
@@ -44,8 +44,9 @@ events:
   name: Shell Bell
 - type: item
   at: [16, 16]
-  item: DIVEBALL
-  name: Dive Ball
+  item: FLOEPEARL
+  name: Relic Floe Pearl
+  story: relics
 - type: item
   at: [24, 26]
   item: PEARL

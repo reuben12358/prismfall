@@ -46,7 +46,7 @@ def main():
         'abilities': parse_names(base_pbs('abilities.txt')),
         'items': parse_names(base_pbs('items.txt')),
     }
-    for f in ('items_fields.txt', 'items_zpower.txt'):
+    for f in ('items_fields.txt', 'items_zpower.txt', 'items_relics.txt'):
         n['items'].update(parse_names(repo('pbs', f)))
     if os.path.exists(base_pbs('items_prismfall.txt')):
         n['items'].update(parse_names(base_pbs('items_prismfall.txt')))

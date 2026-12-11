@@ -165,10 +165,11 @@ events:
   item: FAIRYFEATHER
   hidden: false
 - type: item
-  name: Item Max Revive
+  name: Relic Glowcap
   at: [16, 48]
-  item: MAXREVIVE
+  item: GLOWCAP
   hidden: false
+  story: relics
 - type: item
   name: Hidden Shiny Stone
   at: [24, 33]

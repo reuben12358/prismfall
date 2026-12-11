@@ -25,5 +25,5 @@ The script's own "Density" section lists these, so map and PBS agents can build 
 - **Economy:** as already decided in the Wednesday audit (stone/evo clerk, seeds, EXP Share, Relearner in Saltmere and Lumen).
 
 ## Not adopted as written
-- "Imprint Relics" (Crest clones): deferred. Megas, Z-moves and fields already carry the buff layer, and a fourth species-specific power system dilutes them. Revisit after Ch21.
+- "Imprint Relics" (Crest clones): deferred. Megas, Z-moves and fields already carry the buff layer, and a fourth species-specific power system dilutes them. Revisit after Ch21. **Built 2026-12-11** (Reuben: "u can start work on it right now"): eighteen relics, only for species with no Mega, several reading the field: design/IMPRINT_RELICS.md.
 - Grade letters stay in the benchmark doc. The floor above is the working target.

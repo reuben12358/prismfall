@@ -36,7 +36,7 @@ KIT_PLUGINS = ["Prismfall Bosses", "Prismfall Core", "Prismfall Cutscenes", "Pri
 KIT_PBS = {"trainer_types.txt": "trainer_types_prismfall.txt", "trainers.txt": "trainers_prismfall.txt",
            "items_fields.txt": "items_prismfall.txt", "encounters.txt": "encounters_prismfall.txt",
            "encounters_badgetiers.txt": "encounters_badgetiers.txt", "items_zpower.txt": "items_zpower.txt",
-           "moves_zpower.txt": "moves_zpower.txt", "trainers_trials.txt": "trainers_trials.txt"}
+           "items_relics.txt": "items_relics.txt", "moves_zpower.txt": "moves_zpower.txt", "trainers_trials.txt": "trainers_trials.txt"}
 
 
 def text(v):

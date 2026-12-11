@@ -818,3 +818,9 @@ Added 2026-12-11 night, Reuben: eclipse ideas "2] sure 3] i like that"; boss one
 - [x] **Crests:** the notes have it as "Imprint Relics" (DENSITY_STANDARD.md, Not adopted: deferred, "Megas, Z-moves and fields already carry the buff layer ... Revisit after Ch21"). Nothing built.
 - [x] **Field combos** (`Prismfall Field Effects/015_FieldEffects_Combos.rb`): sunshower -> Rainbow (by day), rain + wind -> Stormfront, moonlight + a falling star -> Starlight (at night), sleep then a dream-eater -> Mindscape, the City's lamps lit -> Neon Grid (at night), gravity + quake -> Deep Earth (Cave), Fire + Water / Fire + Grass pledges -> Rainbow / Wildfire. Field Notes list them; validator checks them. `run_field_combos.rb` 21 of 21.
 
+
+Added 2026-12-11 (later), Reuben on crests: "u can start work on it right now".
+
+- [x] **Imprint Relics** (design/IMPRINT_RELICS.md): eighteen species relics (Noctowl, Sawsbuck, Ariados, Kricketune, Ledian, Lumineon, Whiscash, Relicanth, Seaking, Shiinotic, Palossand, Druddigon, Magcargo, Hypno, Galvantula, Dewgong, Skuntank, Hariyama), none for a species with a Mega; several read the field, the clock or the weather. `Prismfall Core/040_ImprintRelics.rb`, `pbs/items_relics.txt`, placed by `mapgen/layouts/story_relics.py` on 18 maps (rebuilt), walkthrough item lists updated. `run_relics.rb` 60 of 60.
+- [ ] **(Gemini)** relic icons and optional pickup lines (`gemini_recommends/2026-12-11_claude-imprint-relics/NOTES.md`).
+- [ ] Trainers and bosses holding relics: in the boss pass.

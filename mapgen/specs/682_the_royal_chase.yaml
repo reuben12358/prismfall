@@ -261,9 +261,10 @@ events:
   at: [20, 51]
   item: SILKSCARF
 - type: item
-  name: Item 682 UltraBall
+  name: Relic Imprint Antler
   at: [73, 49]
-  item: ULTRABALL
+  item: IMPRINTANTLER
+  story: relics
 - type: item
   name: Hidden 682 BigRoot
   at: [46, 39]

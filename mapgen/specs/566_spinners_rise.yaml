@@ -187,7 +187,9 @@ events:
     - A Wooloo lamb, hidden in the cave with the best fleece. It looks at you as if you might be its shepherd.
 - type: item
   at: [60, 91]
-  item: POTION
+  item: SPINNERSSPOOL
+  name: Relic Spinner's Spool
+  story: relics
 - type: item
   at: [24, 40]
   item: SUPERPOTION

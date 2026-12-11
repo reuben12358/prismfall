@@ -67,8 +67,8 @@ events:
     - if: $game_self_switches[[525, 0, 'MASQ']]
       then:
       - '\pf[SHELLY,neutral]Shelly: You just... walked in. Where I''m from, nobody walks into the sick places and comes out the same.'
-      - '\pf[SHELLY,happy]Shelly: Before I go, could we have one practice battle? Doubles? I''m supposed to be good at this and I don''t want to be rusty
-        when I get home.'
+      - '\pf[SHELLY,happy]Shelly: Before I go, could we have one practice battle? Doubles? I''m supposed to be good at this and I don''t want to be rusty when I get
+        home.'
       - {script: 'Prismfall.cameo_battle(:FESTIVAL_SHELLY, "Shelly", 1, double: true, field: :SILKWOOD)'}
       - '\pf[SHELLY,happy]Shelly: Your forest sounds like home used to, before the city got sick. Look after it?'
       - {script: 'pbReceiveItem(:SILVERPOWDER)'}
@@ -161,7 +161,9 @@ events:
   after: Leave the webs as you found them, please.
 - type: item
   at: [3, 5]
-  item: GREATBALL
+  item: STARGLOVE
+  name: Relic Star Glove
+  story: relics
 - type: item
   at: [16, 6]
   item: ETHER
@@ -180,8 +182,7 @@ events:
   at: [10, 16]
   pages:
   - trigger: action
-    commands: [The Weft Brook comes off the upper wood in a white fall. Weavers rinsed their silk under it for a hundred years; the stones are still smooth
-        with it.]
+    commands: [The Weft Brook comes off the upper wood in a white fall. Weavers rinsed their silk under it for a hundred years; the stones are still smooth with it.]
 - type: event
   name: Old weavers' camp
   at: [10, 8]
@@ -199,8 +200,7 @@ events:
   at: [31, 24]
   pages:
   - trigger: action
-    commands: ['THE MOTH TREE. Its bark is wrapped in dyed silk to the first branch: rose, saffron and woad, faded to ghosts.', Old silk-moth nests hang
-        in its forks.]
+    commands: ['THE MOTH TREE. Its bark is wrapped in dyed silk to the first branch: rose, saffron and woad, faded to ghosts.', Old silk-moth nests hang in its forks.]
 - type: event
   name: Glass gravel
   at: [37, 22]

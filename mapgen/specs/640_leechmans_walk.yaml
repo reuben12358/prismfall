@@ -277,9 +277,10 @@ events:
   at: [17, 23]
   item: BLACKSLUDGE
 - type: item
-  name: Item 640 NetBall
+  name: Relic Stench Gland
   at: [49, 41]
-  item: NETBALL
+  item: STENCHGLAND
+  story: relics
 - type: item
   name: Item 640 FullHeal
   at: [71, 24]
